@@ -257,17 +257,17 @@
       o: ['All five', 'Three', 'Just one'], pay: 'Just *one*. But it sailed all the way *around the world*!' };
     var line = { type: 'timeline', start: 'Europe trades with Asia by a long, hard road', end: 'Today: a map of the whole world', cards: ['1492', '1519', '1522', '1607'],
       say: 'Pin each event on its year.', how: 'Tap an event, then the year it happened. The years go in order.',
-      events: [['Columbus sails west from Spain', 0, 'Reread: Columbus sailed in 1492.'], ['Spain makes every Jew leave', 0, 'Reread: that same year was a sad one for the Jews.'],
+      events: [['Columbus sails west from Spain', 0, 'Reread: Columbus sailed in 1492.'], ['Spain expels the Jews. Many go to Morocco and Turkey.', 0, 'Reread: that same year was a sad one for the Jews.'],
                ['Magellan sets out with five ships', 1, 'Reread: Magellan set out in 1519.'], ['one ship comes home, around the world', 2, 'Reread: in 1522 one of his ships came home.'],
                ['the English build Jamestown', 3, 'Reread: Jamestown was built in 1607.']] };
     b.learn = [
       { t: 'Read the story. Sail with the *explorers*.', act: D[0] },
-      { t: 'Build Mr. Halpern’s *timeline*, year by year.', act: line },
+      { t: 'Build the *timeline*. *Expelled* means forced to leave.', act: line },
       { who: { q: 'Who first sailed all the way *around the world*?', o: [['Avrumi', 'Columbus, in 1492'], ['Tzvi Hirsch', 'Magellan’s crew, by 1522']], a: 1,
         why: 'Columbus crossed *one* ocean. Magellan’s crew went all the way *around*.' } },
       { t: '*Explorers* looked for new *routes* to Asia.', act: D[1] }];
     Y[1].how = 'Remember who went around the world, and who already lived in America. *Expelled* means forced to leave.';
-    b.play = [Y[1], Y[0], Y[2], Y[4]];
+    b.play = [Y[1], Y[3], Y[2], Y[4]];
     b.done = 'You know the *explorers*, and why *1492* matters to us!';
     delete b.do; delete b.your; delete b.ready; })(BITE['SS.HIST.L05.01']);
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
@@ -282,12 +282,15 @@
     b.learn = [
       { t: 'Read how the *colonies* began.', act: D[0] },
       { t: 'England started *13 colonies* on the *Atlantic* coast.', act: map },
-      { t: 'Each group has its *colonies*. Sort them.', act: { type: 'sort', bins: ['New England', 'Middle', 'Southern'], cards: [['Massachusetts', 0], ['Connecticut', 0], ['New York', 1], ['Pennsylvania', 1], ['Virginia', 2], ['Maryland', 2]],
-        say: 'Sort each colony into its group.', how: 'New England is the north. New York and Pennsylvania are the middle. Virginia and Maryland are southern.' } },
+      { t: 'They ran down to *Georgia*. *Florida* was Spain’s then.', act: { type: 'sort', bins: ['New England', 'Middle', 'Southern'], cards: [['Massachusetts', 0], ['Connecticut', 0], ['New York', 1], ['Pennsylvania', 1], ['Virginia', 2], ['Georgia', 2]],
+        say: 'Sort each colony into its group.', how: 'Plymouth was in Massachusetts, up north. Jamestown was in Virginia. Georgia is at the bottom. New Amsterdam became New York.' } },
       { who: { q: 'Who began *Maryland*?', o: [['Tzvi Hirsch', 'Columbus'], ['Dovid', 'The Calvert family: Lord Baltimore']], a: 1,
         why: 'Their leader was *Lord Baltimore*. Our city has his name.' } },
       { t: 'In *1776* they declared: we are free! The first *13 states*.', act: Y[0] }];
-    b.play = [Y[1], Y[2], D[1], Y[3]];
+    var col = { type: 'sort', bins: ['A colony', 'Not a colony'], cards: [['Maryland in 1700', 0], ['Virginia in 1700', 0], ['England in 1700', 1], ['Maryland today', 1], ['the United States today', 1]],
+      say: 'A colony, or not? Sort each one.', how: 'A colony is ruled by a faraway country. After 1776, the colonies became free states.',
+      why: { q: 'Why is Maryland not a colony today?', o: ['The colonies became free states', 'It moved to England', 'It is too small'], a: 'The colonies became free states' } };
+    b.play = [Y[1], Y[2], D[1], col];
     b.done = 'You know how the *13 colonies* began, and how they became *states*!';
     delete b.do; delete b.your; delete b.ready; })(BITE['SS.HIST.L05.02']);
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
