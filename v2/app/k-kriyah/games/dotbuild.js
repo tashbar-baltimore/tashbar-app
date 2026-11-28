@@ -29,7 +29,7 @@ export default function setup(E, { struggled, unit, game }) {
   const helpGlow = E.glowSprite('#fff7b0', 1.6, 0); E.scene.add(helpGlow);
   let P = false, H = 2.6, letterAt = new THREE.Vector3(), dishAt = new THREE.Vector3(), shape = null, L = null, want = null, at = 'dish', busy = true, enabled = false, dragging = false, mistakes = 0, wrongInRow = 0, missed = false, help = struggled, resolveTask = null, done = 0, total = 12;
   E.onLayout(p => { P = p; H = p ? 2.1 : 2.6;
-    if (p) { E.camBase.set(0, 2.4, 10.5); E.camTarget.set(0, 1.9, 0); letterAt.set(0, 1.55, .4); stand.position.set(0, 0, .2); stand.scale.setScalar(.8); dish.position.set(E.CALM ? 0 : 1.15, 0, E.CALM ? 2.7 : 2.2);   /* calm, on a phone: the dish in front, below the letter, never beside it */ dish.scale.setScalar(.9); kid.visible = false; }
+    if (p) { E.camBase.set(0, 2.4, 10.5); E.camTarget.set(0, 1.9, 0); letterAt.set(0, 1.55, .4); stand.position.set(0, 0, .2); stand.scale.setScalar(.8); dish.position.set(E.CALM ? 1.3 : 1.15, 0, E.CALM ? 1.8 : 2.2);   /* calm, on a phone: the dish at the lower right, clear of the letter's feet */ dish.scale.setScalar(E.CALM ? .7 : .9); kid.visible = false; }
     else { E.camBase.set(0, 2.6, 9.5); E.camTarget.set(0, 1.6, 0); letterAt.set(.3, 1.62, .4); stand.position.set(.3, 0, .2); stand.scale.setScalar(1); dish.position.set(3.7, 0, 1.4); dish.scale.setScalar(1.1); kid.visible = true; kid.position.set(-4.4, 0, 1.2); }
     dishAt.copy(dish.position).add(new THREE.Vector3(0, .9 * dish.scale.x, 0));
     if (shape) { const k = shape; shape = null; setShape(k, true); }
@@ -57,6 +57,7 @@ export default function setup(E, { struggled, unit, game }) {
     dotGlow.material.opacity = .45 + Math.sin(t * 4) * .15;
     if (typeof okBtn !== 'undefined' && okBtn.style.display !== 'none') okBtn.style.transform = 'translateX(-50%) scale(' + (help && want && goodSpot(want) === at ? 1 + Math.abs(Math.sin(t * 4)) * .12 : 1) + ')';   /* with help on and the letter already right, the check button pulses */
     Object.values(rings).forEach(r => r.visible && (r.scale.setScalar(1 + Math.sin(t * 3) * .06)));
+    if (E.CALM && shape === 'ת') rings.in.visible = !!dragging;   /* calm: no empty ring inside Tuf unless he is carrying the dot */
     if (L && !E.CALM) L.rotation.y = Math.sin(t * .9) * .12;
     const g = want && enabled && help ? goodSpot(want) : null; if (g && g !== at) { helpGlow.position.copy(spotPos(g)).add(new THREE.Vector3(0, 0, -.1)); helpGlow.material.opacity = .6 + Math.sin(t * 5) * .3; } else helpGlow.material.opacity = 0;
   });
@@ -98,7 +99,7 @@ export default function setup(E, { struggled, unit, game }) {
       if (wrongInRow >= 2 || mistakes >= 3) help = true;
       if (shape === 'ש') await moveDot('dish', 450); kid.mood('calm');
       if (E.CALM && goodSpot(want) !== at) { /* show how (K-CLARITY 16): the hand carries the dot halfway to its place, then he does it */
-        const a = dot.position.clone(), b = a.clone().lerp(spotPos(goodSpot(want)), .5);
+        const a = dot.position.clone(), b = spotPos(goodSpot(want));   /* the hand carries it all the way, then it goes back for him to do */
         await E.tween(700, q => { dot.position.lerpVectors(a, b, q); const [x, y] = E.toScreen(dot.position); E.hand.at(x, y); }); await E.wait(250); E.hand.hide(); await E.tween(350, q => dot.position.lerpVectors(b, a, q)); }
       else if (E.CALM && okBtn.style.display !== 'none') { const r = okBtn.getBoundingClientRect(); E.hand.at(r.x + r.width / 2, r.y + 20, true); await E.say('It is already ' + NM(want) + '. Tap the green check!'); E.hand.hide(); }   /* already right: the hand shows the check */
       busy = false; enabled = true; await E.say((E.CALM ? 'Now you! ' : 'Try again! ') + 'Make it ' + NM(want) + '.');
@@ -107,7 +108,7 @@ export default function setup(E, { struggled, unit, game }) {
   async function task(k) {
     const sh = SHAPE_OF[k]; if (shape !== sh) { setShape(sh); at = 'dish'; dot.position.copy(spotPos(at)); await E.wait(350); }
     if (sh === 'ש' && at !== 'dish') { busy = true; await moveDot('dish'); }
-    if (sh === 'ת') { const start = Math.random() < .5 ? 'in' : 'dish'; if (start !== at) { busy = true; await moveDot(start); } if (at === 'in') { L.setKey && L.setKey('tav'); } if (L.userData.dot) L.userData.dot.visible = false; }   /* in or out at random: sometimes it is already right */
+    if (sh === 'ת') { const start = E.CALM ? 'dish' : Math.random() < .5 ? 'in' : 'dish';   /* calm: always from the dish */ if (start !== at) { busy = true; await moveDot(start); } if (at === 'in') { L.setKey && L.setKey('tav'); } if (L.userData.dot) L.userData.dot.visible = false; }   /* in or out at random: sometimes it is already right */
     okBtn.style.display = sh === 'ת' ? 'grid' : 'none';
     want = k; missed = false;
     const p = new Promise(r => resolveTask = r);

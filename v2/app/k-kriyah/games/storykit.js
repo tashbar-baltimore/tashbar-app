@@ -16,7 +16,7 @@ export function makeStory(E, unit, script) {
   let P = false; const floaters = new Set(), steps = script.steps.length + 2;
   E.onLayout(p => { P = p;
     if (p) { E.camBase.set(0, 2.4, 11.5); E.camTarget.set(0, 1.9, 0); } else { E.camBase.set(0, 2.6, 9.5); E.camTarget.set(0, 1.4, 0); }
-    if (script.layout) script.layout(E, props, p);
+    if (script.layout) script.layout(E, props, p); if (E.CALM) props.visible = !p;   /* calm, on a phone: no props beside the big letter (no room) */
   });
   E.onFrame(t => floaters.forEach(l => { if (!l.userData.base) return; if (E.CALM) { l.rotation.y = 0; return; }   /* calm: still, face-on */ l.position.y = l.userData.base.y + Math.sin(t * 2 + l.position.x) * .07; l.rotation.y = Math.sin(t * .9 + l.position.x) * .3; }));
   const float = (l, on = true) => { if (on) { l.userData.base = l.position.clone(); floaters.add(l); } else floaters.delete(l); };
@@ -39,7 +39,9 @@ export function makeStory(E, unit, script) {
   }
   async function letterDone(k) {   /* the new letters wait in a row along the top, right to left */
     const l = L[k]; float(l, false); const n = unit.letters.length, i = unit.letters.indexOf(k), gap = P ? (n > 4 ? .8 : n > 3 ? (E.CALM ? 1.12 : 1.05) : 1.45) : (n > 4 ? 1.85 : n > 3 ? 2.3 : 2.7);
-    const p0 = l.position.clone(), to = new THREE.Vector3(gap * ((n - 1) / 2 - i) + (!P && n % 2 ? gap / 2 : 0), (P ? (E.CALM ? 4.2 : 4.4) + l.userData.below * .28 : E.CALM ? 3.0 : 3.3), -.5);   /* on a Chromebook no waiting letter sits right above the big one */   /* a long leg (Kuf) waits higher, never touching the big letter */
+    const p0 = l.position.clone(), to = new THREE.Vector3(gap * ((n - 1) / 2 - i) + (!P && n % 2 ? gap / 2 : 0), (P ? (E.CALM ? 4.2 : 4.4) + l.userData.below * .28 : E.CALM ? 3.0 : 3.3), -.5);
+    if (E.CALM && !P) to.set(5.3 - i * (n > 4 ? .95 : 1.1), 2.7 + l.userData.below * .4, -.5);   /* calm: the waiting letters line up on the right, beside (never above) the big letter and below the progress dots */   /* on a Chromebook no waiting letter sits right above the big one */   /* a long leg (Kuf) waits higher, never touching the big letter */
+    if (E.CALM && P) { await E.tween(350, q => l.scale.setScalar(Math.max(.01, 1 - q))); l.visible = false; l.scale.setScalar(.36); l.position.copy(to); float(l); return; }   /* calm, on a phone: a learned letter steps away (waiting letters touched each other); all come back for the chant */
     await E.tween(600, q => { l.position.lerpVectors(p0, to, q); l.scale.setScalar(1 - q * (1 - (P ? (E.CALM ? .36 : .28) : (E.CALM ? .48 : .42))));   /* calm: waiting letters big enough to read (reviewer: 25-40 px) */ glow.material.opacity = .8 * (1 - q); }); float(l);
   }
   /* a picture that stays (the Torah is never spun or shrunk away): it steps back beside the grown-up, and its letter rises out of a soft light */
@@ -125,6 +127,10 @@ export function makeStory(E, unit, script) {
     for (const l of row) { E.sfx.drum(); E.hop(l, .3, 300); await E.say(E.LETTERS[l.userData.key].name + ',', false); await E.wait(50); }
     const names = unit.letters.map(k => E.LETTERS[k].name), list = names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
     await E.say(script.tapLine || 'Now you! Tap ' + list + '.');
+    if (E.CALM && all.length > 9) {   /* calm: he taps only this unit's new letters, shown big in one row (in the long rows they were small and touching) */
+      row.forEach(l => E.scene.remove(l)); row.length = 0; const ks = unit.letters, bs = P ? (ks.length > 4 ? .58 : .7) : 1.05, bw = ks.map(k => E.letter(k, bs)), bg = P ? .32 : .55, tot = bw.reduce((a, l) => a + l.userData.width, 0) + bg * (ks.length - 1);
+      let bx = tot / 2; bw.forEach(l => { bx -= l.userData.width / 2; l.position.set(bx, P ? 2.6 : 1.7, .4); bx -= l.userData.width / 2 + bg; E.scene.add(l); row.push(l); });
+      for (const l of row) { E.popIn(l, 1, 280); await E.wait(60); } }
     const left = row.filter(l => unit.letters.includes(l.userData.key));
     while (left.length) {
       const target = left[0]; if (E.CALM) E.handBelow(target, true); else { const [hx, hy] = E.toScreen(E.worldPos(target).add(new THREE.Vector3(.15, -.35, .5))); E.hand.at(hx, hy, true); }
