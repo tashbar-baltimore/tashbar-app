@@ -353,7 +353,7 @@
 
   (function () { var id = 'READ.LIT.L06.12';
     NL(id, {
-      hook: { kind: 'wouldyou', pic: '🔥', t: 'One orange sky. Shloimy calls the wagons a *monster*. His brother, a *parade*.', q: 'What would you call them?',
+      hook: { kind: 'wouldyou', pic: '🔥', t: 'One orange sky. Shloimy sees people *running from a monster*. His brother sees a *parade*.', q: 'What would you see?',
         o: ['A monster', 'A parade', 'Just wagons'], pay: 'Same wagons, two views! A narrator\'s *feelings* color what he tells.' },
       learn: [
         { t: 'A *narrator* tells the story. His *feelings* color it.', act: A(id, 'do', 0, {
@@ -380,17 +380,17 @@
           say: 'Who tells it: *Yankel*, *Tatty*, or *both*?', how: 'A boy *counts trips*. A father thinks of his *work*. Events are in *both*.' }) },
         { who: { q: 'Tatty tells the scene. What *changes*?', o: [['Akiva', 'What happened changes.'], ['Dov', 'What he notices and feels.']], a: 1,
           why: 'The store, policeman and wagon are in *both* tellings.' } },
-        { t: 'Each narrator *notices* what matters to *him*.', act: A(id, 'do', 1, {
+        { t: 'Each narrator *notices* what matters to *him*. He knows his own *work*.', act: A(id, 'do', 1, {
           pairs: [['Yankel, wagon leaving', '"waved at the orange sky"'], ['Tatty, wagon leaving', '"looked back at the shelves"'], ['Tatty, during the trips', '"watched the door"']],
           say: 'Match each moment to the narrator\'s *own words*.', how: 'Who would *wave*? Who would *watch* the door?' }) }],
       play: [
         A(id, 'your', 0, { why: { q: 'Why is "A new narrator changes what happened" a mistake?', o: ['The same events are in both tellings', 'Tatty was not there', 'It is too short'], a: 'The same events are in both tellings' } }),
-        { type: 'match', q: 'Three narrators, one scene. What does each notice most?', pairs: [['Yankel', 'counting every trip'], ['Tatty', 'the shelves he built'], ['Mr. Fox, the driver', 'his wagon getting heavy']],
+        { type: 'match', q: 'Three narrators, one scene. What does each notice most?', pairs: [['Yankel', 'counting every trip'], ['Tatty', 'the shelves he built'], ['If Mr. Fox told it', 'his wagon getting heavy']],
           say: 'Each narrator notices *different* things. Match them.', how: 'What does each one *care* about most?',
           why: { q: 'Why would Mr. Fox notice the wagon?', o: ['It is his wagon and his job', 'He counted the trips', 'He built the shelves'], a: 'It is his wagon and his job' } },
         A(id, 'your', 3, { q: 'Yankel says, "Twelve trips! I counted every one." Retell it as Tatty.', say: 'Tell it as *Tatty*. Which line is his?' }),
         { type: 'sort', q: 'Who could tell this part of the story?', bins: ['Only Tatty could tell', 'Only Yankel could tell', 'Both could tell'],
-          cards: [['Twenty years of work stood on the shelves.', 0], ['I felt strong, like a real man.', 1], ['A policeman shouted a warning.', 2], ['I thanked Hashem my boy was safe.', 0]],
+          cards: [['I prayed my boy was safe.', 0], ['I carried the heaviest box!', 1], ['Ash fell on the wagon.', 2], ['I locked my store one last time.', 0]],
           say: 'Who *knows* this? Only Tatty, only Yankel, or *both*?', how: 'A narrator can only tell what *he* knows or feels.',
           why: { q: 'Why could only Tatty tell about the shelves?', o: ['He built them over twenty years', 'He is taller', 'He counted the trips'], a: 'He built them over twenty years' } }],
       done: 'Yankel *counted trips*; Tatty *watched the door*. A new narrator, a new *view*.' }); })();
@@ -408,14 +408,14 @@
         { who: { q: 'The accounts focus on *different things*. So?', o: [['Pinchas', 'Only one of them can be true.'], ['Shalom', 'Each tells the same fire its own way.']], a: 1,
           why: 'Where they *share* a fact, they *agree*.' } }],
       play: [
-        A(id, 'do', 1, { say: 'Tricky! *Firsthand* or *secondhand*?', why: { q: 'Why is the old man\'s memory firsthand?', o: ['He saw the fire himself as a boy', 'He is old', 'He wrote it down'], a: 'He saw the fire himself as a boy' } }),
+        A(id, 'do', 1, { bins: ['Right', 'Mistake'], cards: [['The fireman was there: firsthand.', 0], ['The report gathered facts: secondhand.', 0], ['Mendel\'s letter is short, so secondhand.', 1], ['A secondhand account is never true.', 1]], say: 'Mistake Detective: is each claim *right*?', why: { q: 'Why is "short, so secondhand" a mistake?', o: ['Mendel was there himself', 'Short letters are always secondhand', 'It is a report'], a: 'Mendel was there himself' }}),
         A(id, 'your', 2, {}),
         { type: 'evidence', q: 'Tap the two lines that tell the same fact.', look: 'one fact two writers share',
           p: ['Fireman: "We came by train on Sunday."', 'Fireman: "Our hose end would not fit."', 'Report: "Firemen came by train from Washington."', 'Report: "More than 1,500 buildings are gone."', 'Mendel: "My little seforim store is gone."'], a: [0, 2],
           say: 'Find *one fact* told in *two* accounts.', how: 'Look for the same fact from *two different* writers.',
           why: { q: 'Why does a shared fact matter?', o: ['Two accounts agree, so we can trust it', 'It is longer', 'It is in a letter'], a: 'Two accounts agree, so we can trust it' } },
         { type: 'sort', q: 'Which account would tell this?', bins: ['The fireman', 'The report', 'Mendel\'s letter'],
-          cards: [['Why the hose end would not fit', 0], ['How many buildings were lost', 1], ['Where his family will eat', 2], ['Which cities sent firemen', 1]],
+          cards: [['Their hose would not fit', 0], ['How many buildings were lost', 1], ['Where his family will eat', 2], ['Which cities sent firemen', 1]],
           say: 'Which account would tell this? Think of its *focus*.', how: 'Fireman: the *fight*. Report: the *whole city*. Mendel: his *family*.',
           why: { q: 'Why would the report count buildings?', o: ['It tells about the whole city', 'It is about one family', 'The writer held a hose'], a: 'It tells about the whole city' } }],
       done: 'The *report* counted buildings. Many accounts, one fire, *shared facts*.' }); })();
@@ -425,7 +425,7 @@
       hook: { kind: 'story', pic: '💥', t: 'Dynamite night, 1904. A fireman writes a *report*. A boy writes a *letter*.', q: 'Why might they sound so different?',
         o: ['One of them must be wrong', 'Different writers, different reasons', 'They are about different nights'], pay: '*Who* wrote it, what he *saw*, and *why*: that changes everything.' },
       learn: [
-        { t: 'Ask three questions: *who* wrote it, what he *saw*, *why*.', act: A(id, 'do', 0, { q: 'Fireman: "I write this so next time we know what works."',
+        { t: 'Ask three questions: *who* wrote it, what he *saw*, *why*.', act: A(id, 'do', 0, { q: 'Fireman: "so that the next time, we will know what works"',
           extra: ['To share an exciting story', 'To warn the city'], say: 'Answer the *three questions* for the fireman.', how: 'He stood at the *fire line*. He wrote for his *chief*.' }) },
         { t: 'Find *why* he wrote: what should the reader *feel*?', act: A(id, 'do', 1, { mis: false,
           say: 'Tap the sentence that shows *why* Ezra wrote.', how: 'Not what he *heard*. Find what he wants his cousin to *feel*.' }) },
@@ -433,7 +433,7 @@
           why: 'What he *saw* and *why he wrote* shape it.' } }],
       play: [
         A(id, 'your', 1, { cards: [['The fireman tells which blasts helped: he was right there.', 0], ['Ezra writes BOOM to excite his cousin.', 0], ['A letter saying "Do not worry, we are safe" is written to comfort.', 0], ['Ezra is wrong because he leaves out the new fires.', 1], ['Every account should tell the same details.', 1]], why: { q: 'Why is "Every account should tell the same details" a mistake?', o: ['Each writer saw different things, for different reasons', 'Accounts never share facts', 'It is too long'], a: 'Each writer saw different things, for different reasons' } }),
-        A(id, 'your', 0, { pairs: [['"so next time we know what works"', 'To report to his chief'], ['"the most exciting night of my life!"', 'To share an exciting story'], ['Camp note: "We are all fine."', 'To comfort his family'], ['A paper for the whole city', 'To tell the news']] }),
+        A(id, 'your', 0, { pairs: [['"so next time we know what works"', 'To report to his chief'], ['"the most exciting night of my life!"', 'To share an exciting story'], ['Note to Bubby: "We are all fine."', 'To comfort his family'], ['A paper for the whole city', 'To tell the news']] }),
         { type: 'sort', q: 'How close was each writer to the fire?', bins: ['Saw it up close', 'Saw it from far away', 'Only heard about it'],
           cards: [['The fireman at the fire line', 0], ['Ezra on his back porch', 1], ['A man in Chicago, reading his newspaper', 2], ['Mendel, carrying out his seforim', 0]],
           say: 'Up close, far away, or *only heard* about it?', how: 'Picture *where* each writer was that night.' },
