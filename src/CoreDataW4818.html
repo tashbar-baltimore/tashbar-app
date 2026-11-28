@@ -326,6 +326,7 @@
       q: 'Would you quote it or use your own words?', o: ['Quote it: the words are special', 'Own words: it is just a fact'],
       pay: '*Quote it*! *Strong words* are worth keeping exactly.' };
     D[0].say = 'Match each *kind* of note to an example.';
+    D[0].pairs = D[0].pairs.map(function (p) { return p[0] === 'An expert’s own words' ? ['An expert’s view', p[1]] : p; });
     Y[1].say = '*Quote* it or *paraphrase* it? Sort each note.';
     Y[1].cards = Y[1].cards.concat([['A reservoir is a lake made by building a dam.', 0]]);
     b.learn = [
