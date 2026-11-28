@@ -299,6 +299,81 @@
       {type:'sort', q:'Book or web page?', bins:['Book entry','Web page entry'], cards:[['Toledano, Ezra. The Story of Bread. Bayside Books, 2015.',0],['Nwosu, Adam. “How Rain Forms.” Lakeside Nature Center, 3 Apr. 2022.',1],['Cohen, Raphael. Sounds of the Shofar. Lantern Books, 2018.',0],['Abergel, Ari. “How a Shofar Is Made.” Harborview Science Museum, 12 Aug. 2023.',1]],
         say:'Book or web page? Sort each entry.', how:'Quotation marks and a site name mean a web page.'}] },
   };
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): these lessons play THINK, LEARN, TRY IT, SHOW ME, DONE.
+     The good old activities are kept and sharpened; words in *stars* are key words; the check questions are unchanged. */
+  var TEACHBACK = function (t, s) { return { t: t, m: { type: 'scene', e: '🗣️', t: s } }; };
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'predict', pic: '🐝', t: 'Answer: "Bees dry nectar in the hive." One word is new: dry.',
+      q: 'What should the next question be?', o: ['"How do bees dry it?"', '"Do bees dry nectar?"', '"Why do bees sting?"'],
+      pay: '"*How do bees dry it?*" Each answer leads to a *sharper* question.' };
+    Y[0].say = 'Match each kind of *next question* to what is true.';
+    D[1].say = 'Put the steps in order to get a *sharper* question.';
+    b.learn = [
+      { t: 'A next question is *sharper*, *already answered*, or *off track*.', act: Y[0] },
+      { t: 'Find the *new word* in the answer. Ask about it.', act: D[1] },
+      { who: { q: 'Answer: dry honey does not spoil. Which next *question*?', o: [['Shimi', '"Does dry honey spoil?"'], ['Yudi', '"What makes dry honey last so long?"']], a: 1,
+        why: 'Shimi asks what was *already answered*. Yudi goes *deeper*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa how to ask sharper.', 'Read the answer. Find the new word. Ask how or why about it. Never ask what the answer already said, and stay on your main question.')];
+    b.play = [D[0], Y[2], Y[1],
+      { type: 'order', q: 'Yoni’s question chain on honey.', steps: ['How do bees make honey?', 'They dry nectar in the hive.', 'How do they dry it?', 'They fan it with their wings.'], extra: ['What color is a bee?'],
+        say: 'Build the *question chain*.', how: 'Question, answer, then a *sharper* question from it. Skip the off-track one.' },
+      Y[3]];
+    b.done = 'You let each answer lead to a *sharper* question.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L08.01']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'oddone', pic: '🔎', t: 'Three result cards come up for "honey bees dry nectar".',
+      q: 'Which one would you NOT open?', o: ['Sponsored: honey jars, 20% off', 'Museum: From Flower to Honey', 'Bee Lab: How a Hive Makes Honey'],
+      pay: 'The *sponsored* card is an *ad*. Skip it.' };
+    D[0].say = 'Which searches are *sharp*? Sort them.';
+    D[1].say = 'Match each part of a *result card* to its question.';
+    b.learn = [
+      { t: 'Search with the *key words* of your question.', act: D[0] },
+      { t: 'Read each card: *title*, *site*, *date*.', act: D[1] },
+      { who: { q: 'Question: how do whales sing? Which *search*?', o: [['Avraham', '"animals"'], ['Yosef', '"whales sing sounds"']], a: 1,
+        why: 'One general word is *too wide*. Use the *key words*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa the four search steps.', 'Write the question. Pick its key words. Read each card: is it an ad, is it about my question, who made it? Then open the best one.')];
+    Y[0].mis = true; Y[0].say = 'Sneaky ads! Which card would you open?';
+    b.play = [Y[0], Y[2], Y[1], Y[3], Y[4]];
+    b.done = 'You pick *sharp search words* and open the *right result*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L08.02']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'whatswrong', pic: '🙈', t: 'Source: "Bees fan their wings to dry nectar." Note: "Bees flap their wings to dry nectar."',
+      q: 'What is wrong with the note?', o: ['One swapped word: still copying', 'Nothing, it is new', 'It is too short'],
+      pay: 'One *swapped* word is still *copying*. Write from *memory*.' };
+    Y[0].say = 'Match each kind of *note* to what is true of it.';
+    Y[2].say = 'Build all four steps of the *fix*.';
+    b.learn = [
+      { t: 'Notes can be a *word swap*, *same shape*, or *own words*.', act: Y[0] },
+      { t: 'The fix: *read*, *cover*, *write*, *check*.', act: Y[2] },
+      { who: { q: 'Source: the queen lays up to 2,000 eggs a day. Which note is *own words*?', o: [['Boruch', '"The queen can lay up to 2,000 eggs daily."'], ['Nachum', '"Each day, a busy queen fills about 2,000 cells with eggs."']], a: 1,
+        why: 'Boruch only *swapped* one word. Nachum made a *new shape*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa the four steps.', 'Read it until you understand. Cover it. Write what you remember, in your own shape. Uncover it and check the meaning.')];
+    b.play = [D[0], Y[3], Y[1],
+      { type: 'tiles', q: 'Source: when honey is dry, bees seal each cell with wax.', w: ['A wax lid', 'means the honey', 'inside', 'is done.'], extra: ['When honey is dry,'],
+        say: 'Build a note in *your own shape*.', how: 'Start with what you *see*, not with his first words.' }];
+    b.done = 'You write notes from *memory*, in your *own words* and shape.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L08.03']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'secret', pic: '📚', t: '"Hirsch, Samuel. The Busy Hive. Harbor Press, 2021." Every part is a clue.',
+      q: 'Which part tells WHO wrote it?', o: ['Hirsch, Samuel.', 'The Busy Hive.', 'Harbor Press,'],
+      pay: '*Hirsch, Samuel*: the *author*, last name first. Then title, publisher, year.' };
+    Y[0].say = 'Match each piece of the *entry* to its job.';
+    Y[2].say = 'Put the parts of a *web page* entry in order.';
+    b.learn = [
+      { t: 'A book entry: *author*, *title*, *publisher*, *year*.', act: Y[0] },
+      { t: 'A web page: *author*, *page title*, *site*, *date*.', act: Y[2] },
+      { who: { q: 'Which book entry is *correct*?', o: [['Dov', '"Natan Levi. Trees in Fall. Oakview Books, 2020."'], ['Gil', '"Levi, Natan. Trees in Fall. Oakview Books, 2020."']], a: 1,
+        why: 'The author goes *last name first*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa the two entries.', 'Book: Last, First. Title in italics. Publisher, year. Web page: Last, First. "Page title" in quotation marks. Site, date.')];
+    b.play = [D[0], Y[3], Y[1],
+      { type: 'tiles', q: 'Build the entry for Hirsch’s book.', w: ['Hirsch, Samuel.', 'The Busy Hive.', 'Harbor Press,', '2021.'], extra: ['Samuel Hirsch.'],
+        say: 'Build a *book entry* in order.', how: '*Author*, last name first. Then title, publisher, year.' },
+      Y[4]];
+    b.done = 'You write a *source entry* the standard way, for a book and a web page.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L08.04']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();
 </script>

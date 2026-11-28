@@ -143,6 +143,24 @@
       {type:'sort', q:'For the railroad paper.', bins:['Needs a citation','No citation needed'], cards:[['the 1828 date from Brandt’s book',0],['your paraphrase of Delgado',0],['five words copied from a page',0],['your opinion of trains',1],['what you ate today',1]],
         say:'Does it need a citation? Sort each one.', how:'Did a fact, idea or words come from a source?'}] }
   };
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): these lessons play THINK, LEARN, TRY IT, SHOW ME, DONE.
+     The good old activities are kept and sharpened; words in *stars* are key words; the check questions are unchanged. */
+  var TEACHBACK = function (t, s) { return { t: t, m: { type: 'scene', e: '🗣️', t: s } }; };
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'puzzle', pic: '🗂️', t: 'Benny’s list has an entry called "The First Stone."',
+      q: 'Does it go under T or under F?', o: ['T', 'F'],
+      pay: '*F*! Skip *The*, *A* and *An*. File it by the *next word*.' };
+    Y[3].say = 'Match each *list rule* to what it means.';
+    Y[2].say = 'Put the first words in *ABC order*.';
+    b.learn = [
+      { t: 'A Works Cited list has four *rules*.', act: Y[3] },
+      { t: 'Put entries in *ABC order* by the first word.', act: Y[2] },
+      { who: { q: '"Brandt, Jonah." and "Brooks, Caleb." Which comes *first*?', o: [['Meir', 'Brooks: it is longer'], ['Akiva', 'Brandt: a comes before o']], a: 1,
+        why: 'Same first letters? Go *letter by letter*: B-r-a before B-r-o.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa the list rules.', 'ABC order by the first word. Skip A, An and The. No author? Start with the title. Every entry in the same format, with a hanging indent.')];
+    b.play = [D[0], Y[0], Y[1], D[1], Y[4]];
+    b.done = 'You list every source on one *Works Cited* list, in *ABC order*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L09.04']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
   if (window.TLCORE && TLCORE.upgrade) TLCORE.upgrade('W48', { bite: UPGRADE_BITE });
 })();

@@ -299,6 +299,78 @@
       {type:'sort', bins:['Right','Wrong point','No source'], cards:[['Under II: Dirt settles (web page).',0],['Under I: Rain and snow fill them (book).',0],['Under I: Mains run under streets (web page).',1],['Under III: Chlorine kills germs (web page).',1],['Under II: Workers test it daily.',2],['Under III: Smaller pipes reach each house.',2]],
         say:'Right, wrong point, or no source? Sort each line.', how:'Check the main point first. Then the brackets.'}] },
   };
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): these lessons play THINK, LEARN, TRY IT, SHOW ME, DONE.
+     The good old activities are kept and sharpened; words in *stars* are key words; the check questions are unchanged. */
+  var TEACHBACK = function (t, s) { return { t: t, m: { type: 'scene', e: '🗣️', t: s } }; };
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'guess', pic: '🔍', t: 'Benny’s report question: "How does water work everywhere?"',
+      q: 'Guess: how much would it take to answer?', o: ['One page', 'One short report', 'A whole library'],
+      pay: 'A *whole library*! *Narrow* it to one question a report can answer.' };
+    D[0].say = 'Match each question *mistake* to an example.';
+    Y[2].say = '*Zoom in*: match each big topic to one part.';
+    b.learn = [
+      { t: 'Three question *mistakes*: too big, yes/no, can’t be found.', act: D[0] },
+      { t: '*Zoom in*: from a big topic to one part.', act: Y[2] },
+      { who: { q: 'Topic: the yeshiva bakery. Which *question* is ready to research?', o: [['Ari', '"Is the bakery busy?"'], ['Leib', '"How does the bakery braid challah?"']], a: 1,
+        why: 'Ari’s is *yes/no*. Leib’s asks *how*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa the three tests.', 'Right size: not a whole book. Not yes/no: it asks how or why. Can be found: a book, web page or person could know.')];
+    b.play = [D[1],
+      { type: 'order', q: 'Topic: the Inner Harbor. Zoom in from topic to question.', steps: ['The Inner Harbor', 'Its skimmer boats', 'How do skimmer boats scoop up trash?'], extra: ['Is the harbor big?'],
+        say: '*Zoom in*: topic, then part, then question.', how: 'Biggest first. The *question* comes last. Skip the yes/no one.' },
+      Y[3], Y[1]];
+    b.done = 'You narrow a big topic into *one question* a report can answer.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L07.01']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'wouldyou', pic: '⚖️', t: 'Mr. Weiss calls reservoirs "the city’s savings account of water."',
+      q: 'Would you quote it or use your own words?', o: ['Quote it: the words are special', 'Own words: it is just a fact'],
+      pay: '*Quote it*! *Strong words* are worth keeping exactly.' };
+    D[0].say = 'Match each *kind* of note to an example.';
+    Y[1].say = '*Quote* it or *paraphrase* it? Sort each note.';
+    b.learn = [
+      { t: 'Quote *strong phrases* and *experts’ words*. Paraphrase plain facts.', act: D[0] },
+      { t: 'Ask: would *your own words* lose something?', act: Y[1] },
+      { who: { q: 'Note: "Workers test the water every day." Should Yoni *quote* it?', o: [['Moshe', 'Yes, put it in quotes'], ['Dovid', 'No, paraphrase the plain fact']], a: 1,
+        why: 'A *plain fact* needs no quote. Use *your words*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa when to quote.', 'Quote a strong phrase, an expert’s own view, or exact words that matter. Paraphrase plain facts in your own words.')];
+    b.play = [D[1], Y[0], Y[2], Y[4]];
+    b.done = 'You *quote* only when the exact words matter, and *paraphrase* the rest.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L07.02']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'mystery', pic: '🏷️', t: 'Yoni writes: "Experts say chlorine kills germs."',
+      q: 'Which experts? Can the reader check?', o: ['No, he cannot check', 'Yes, easily', 'It does not matter'],
+      pay: 'He *cannot*! Name the *source* inside your sentence.' };
+    D[0].say = 'Match each kind of *credit* to a sentence.';
+    Y[2].say = 'Match each source to its *signal phrase*.';
+    b.learn = [
+      { t: 'Credit can be *full*, *vague*, or missing.', act: D[0] },
+      { t: 'A *signal phrase* names the source first.', act: Y[2] },
+      { who: { q: '"A web page says the harbor has four trash wheels."', o: [['Hillel', 'Full credit'], ['Gershon', 'Vague credit: which page?']], a: 1,
+        why: '"*A web page*" is *vague*. Name its *title*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa the signal phrases.', 'Book: the author, "In his book, Weiss explains that". Web page: its title. Interview: the person. Never just "a book" or "experts say".')];
+    b.play = [D[1], Y[0], Y[4], Y[3]];
+    b.done = 'You *credit* every borrowed fact with a *signal phrase*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L07.03']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'puzzle', pic: '🗂️', t: 'Six notes on Baltimore’s water. Three are big ideas. Three are facts.',
+      q: 'What do the big ideas become?', o: ['Main points', 'Sources', 'Titles'],
+      pay: '*Main points*! The facts go *under* them, each with its *source*.' };
+    Y[1].say = '*Main point* or sub-point? Sort each line.';
+    D[0].say = 'Match each fact to its *main point*.';
+    b.learn = [
+      { t: '*Main points* cover a paragraph. *Sub-points* are facts.', act: Y[1] },
+      { t: 'Each fact goes under its *main point*.', act: D[0] },
+      { who: { q: 'Under "II. The plant", Yoni wrote "A. Mains run under the streets."', o: [['Ezra', 'Fine: it is a fact'], ['Nosson', 'Wrong point: it belongs under pipes']], a: 1,
+        why: '*Mains* are part of the *pipes*, point III.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa how an outline works.', 'Main points in order, I, II, III. Under each, its facts, A, B. Every fact has its source in brackets.')];
+    b.play = [D[1], Y[0],
+      { type: 'order', q: 'Put the water outline in order.', steps: ['I. The reservoirs store water.', 'A. Rain and snow fill them (book).', 'II. The plant cleans it.', 'A. Dirt settles (web page).'], extra: ['A. Chlorine (somewhere).'],
+        say: 'Put the outline lines in *order*.', how: '*Main point*, then its fact. Then the next main point. Every fact has a *source*.' },
+      Y[2], Y[4]];
+    b.done = 'You turn sorted notes into an *outline*, with a *source* for each line.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L07.04']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();
 </script>
