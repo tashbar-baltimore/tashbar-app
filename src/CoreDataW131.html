@@ -304,7 +304,7 @@
       { t: '*P*: Pick my idea. Pick what you *know a lot* about.', act: X(Y[1], { q: 'Avi knows maps. He knows Saba’s stories about Morocco.', say: 'Pick my idea: what does Avi *know a lot* about?', how: 'A good idea is something you *know well*. Avi knows maps.' }) },
       { t: '*O*: Organize my notes. A *note* is a few words.', act: X(D[1], { cards: [['old blue sofa', 0], ['old wall clock', 0], ['The clubhouse is in the garage and it has a sofa.', 1], ['I like pizza.', 1]], say: 'Good *note*, or a mistake?', how: 'A note is a *few words* about the idea. Long or off topic is a mistake.' }) },
       { t: '*W*: Write and *say more*. Clap the three steps!', m: { type: 'chant', lines: ['P! Pick my idea!', 'O! Organize my notes!', 'W! Write and say more!', 'That is POW power!'] },
-        act: X(Y[4], { q: undefined, say: 'Tap the sentence that *says more*.', how: '*Says more*: you can see what, where or how.' }) },
+        act: X(Y[4], { q: 'Which one says more?', say: 'Tap the sentence that *says more*.', how: '*Says more*: you can see what, where or how.' }) },
       { who: { q: 'The note says *snow boots*. Who wrote a sentence that *says more*?', o: [['Shmuli', 'I have boots.'], ['Eli', 'My warm snow boots keep my feet dry.']], a: 1,
         why: 'Shmuli? He did not say more. Eli lets you *see* the boots.' } }],
     play: [
@@ -325,7 +325,7 @@
       { t: 'A *topic sentence* covers *all* the details.', act: X(D[0], { say: 'Match the details to their *topic sentence*.', how: 'Ask: what are *all three* about?' }) },
       { t: '*One detail* is too small. A *question* does not tell.', act: X(Y[4], { say: 'Just right, *one detail*, or a *question*?', how: 'Does it cover *all three*? Is it only one? Does it ask?' }) },
       { t: 'Stand tall! The *topic sentence* goes first.', m: { type: 'move', t: 'Stand tall and point up: I go first! I tell it all!' },
-        act: X(Y[0], { q: undefined, say: 'Tap the *topic sentence*.', how: 'Find the one sentence that tells about *all* the others.' }) },
+        act: X(Y[0], { q: 'Which one is the topic sentence?', say: 'Tap the *topic sentence*.', how: 'Find the one sentence that tells about *all* the others.' }) },
       { who: { q: 'Dovid sweeps. He dries the dishes. He takes out the trash. Which *topic sentence*?', o: [['Avi', 'Dovid dries the dishes.'], ['Chaim', 'Dovid helps a lot at home.']], a: 1,
         why: 'Avi used *one detail*. Chaim covers *all three*.' } }],
     play: [
