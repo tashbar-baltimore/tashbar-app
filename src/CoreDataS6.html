@@ -266,31 +266,39 @@
       { who: { q: 'Who first sailed all the way *around the world*?', o: [['Avrumi', 'Columbus, in 1492'], ['Tzvi Hirsch', 'Magellan’s crew, by 1522']], a: 1,
         why: 'Columbus crossed *one* ocean. Magellan’s crew went all the way *around*.' } },
       { t: '*Explorers* looked for new *routes* to Asia.', act: D[1] }];
+    Y[1].cards = Y[1].cards.map(function (c) { return c[0] === 'Spain made every Jew leave that same year' ? ['Spain expelled every Jew that same year', 0] : c; });
     Y[1].how = 'Remember who went around the world, and who already lived in America. *Expelled* means forced to leave.';
+    Y[3].q = 'Which sentence tells WHY explorers sailed by sea?'; Y[3].look = 'the reason they went by sea';
+    Y[3].p = ['He hoped to reach Asia.', 'Millions of people already lived there.', 'Columbus sailed west from Spain with three small ships.', 'The trip over land was long and dangerous, so sailors set out by sea.']; Y[3].a = 3;
+    Y[3].say = 'All are true! Which one gives the reason?'; Y[3].how = 'Look for the word "so". It joins a reason to what they did.';
+    Y[4].q = 'How long was Columbus at sea?'; Y[4].proof = 'after about ten weeks at sea'; Y[4].look = 'how long the trip took'; Y[4].how = 'Find the part about Columbus.';
     b.play = [Y[1], Y[3], Y[2], Y[4]];
     b.done = 'You know the *explorers*, and why *1492* matters to us!';
     delete b.do; delete b.your; delete b.ready; })(BITE['SS.HIST.L05.01']);
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
     b.hook = { kind: 'notice', pic: '🇺🇸', t: 'Look at our flag: 50 stars, but only 13 stripes.', q: 'Why only 13 stripes?',
       o: ['One for each first colony', 'One for each big city', 'One for each President'], pay: 'One stripe for each of the first *13 colonies*.' };
-    var map = { type: 'map', map: 'colonies', text: 'S.AMER4.02', say: 'Build the colonies map. Read, then tap.', how: MAPHOW,
+    var map = { type: 'map', map: 'colonies', text: 'S.AMER4.02', say: 'Build the colonies map. Read, then tap.', how: 'Read the line from the book. Use the compass and the star. Tap the place you are asked for.',
       steps: [{ tap: 'jamestown', o: ['jamestown', 'plymouth', 'newamsterdam'], line: 'In 1607 they built Jamestown, in Virginia, the first English town in America that lasted.', say: 'Tap Jamestown, in Virginia.', hint: 'Check the compass. Virginia is south of Baltimore. Look down the coast.' },
               { tap: 'atlantic2', o: ['atlantic2', 'erie'], line: 'Over the years, England started thirteen colonies along the Atlantic coast.', say: 'Tap the ocean the colonies lined.', hint: 'A lake is not an ocean. Find the big water on the east.' },
               { tap: 'newengland', o: ['newengland', 'middle', 'southern'], line: 'The northern colonies were called New England.', say: 'Tap New England, the northern colonies.', hint: 'North is up. Find the colonies at the top.' },
-              { tap: 'southern', o: ['southern', 'middle'], line: 'In 1634, settlers sent by the Calvert family began Maryland.', say: 'The Calvert family began Maryland. Their leader: Lord Baltimore. Tap the group just under the star.', hint: 'The star is Baltimore. Look just under it. South is down on the compass.' },
-              { tap: 'middle', line: 'Over the years, England started thirteen colonies along the Atlantic coast.', say: 'The last group sits in the middle. Tap it.', hint: 'It is between New England and the southern colonies.' }] };
+              { tap: 'southern', o: ['southern', 'middle'], line: 'One colony is very close to home. In 1634, settlers sent by the Calvert family began Maryland.', say: 'The Calvert family began Maryland. Their leader: Lord Baltimore. Tap the group just under the star.', hint: 'The star is Baltimore. Look just under it. South is down on the compass.' },
+              { tap: 'middle', line: 'Over the years, England started thirteen colonies along the Atlantic coast.', say: 'One group is left, in the middle. New York is there. Tap it.', hint: 'It is between New England and the southern colonies.' }] };
     b.learn = [
       { t: 'Read how the *colonies* began.', act: D[0] },
-      { t: 'England started *13 colonies* on the *Atlantic* coast.', act: map },
+      { t: 'A *colony* is ruled by a faraway country. England had *13*.', act: map },
       { t: 'They ran down to *Georgia*. *Florida* was Spain’s then.', act: { type: 'sort', bins: ['New England', 'Middle', 'Southern'], cards: [['Massachusetts', 0], ['Connecticut', 0], ['New York', 1], ['Pennsylvania', 1], ['Virginia', 2], ['Georgia', 2]],
-        say: 'Sort each colony into its group.', how: 'Plymouth was in Massachusetts, up north. Jamestown was in Virginia. Georgia is at the bottom. New Amsterdam became New York.' } },
-      { who: { q: 'Who began *Maryland*?', o: [['Tzvi Hirsch', 'Columbus'], ['Dovid', 'The Calvert family: Lord Baltimore']], a: 1,
+        say: 'Sort each colony into its group.', how: 'Massachusetts and Connecticut are up north. Pennsylvania sits next to New York. Virginia and Georgia are down south.' } },
+      { who: { q: 'Who began *Maryland*?', o: [['Tzvi Hirsch', 'George Washington'], ['Dovid', 'The Calvert family: Lord Baltimore']], a: 1,
         why: 'Their leader was *Lord Baltimore*. Our city has his name.' } },
-      { t: 'In *1776* they declared: we are free! The first *13 states*.', act: Y[0] }];
-    var col = { type: 'sort', bins: ['A colony', 'Not a colony'], cards: [['Maryland in 1700', 0], ['Virginia in 1700', 0], ['England in 1700', 1], ['Maryland today', 1], ['the United States today', 1]],
-      say: 'A colony, or not? Sort each one.', how: 'A colony is ruled by a faraway country. After 1776, the colonies became free states.',
+      { t: 'In *1776* they declared: we are free! The first *13 states*.', act: { type: 'timeline', start: 'Before: no English towns in America', end: 'Today: 50 states', cards: ['1607', '1634', '1776'],
+        say: 'Pin each event on its year.', how: 'Tap an event, then its year. The years go in order.',
+        events: [['the English build Jamestown', 0, 'Reread: Jamestown was the first English town that lasted.'], ['the Calvert family begins Maryland', 1, 'Reread: the part close to home, about Maryland.'],
+                 ['the colonies declare independence', 2, 'Reread: the last part of the page.'], ['the colonies become the first 13 states', 2, 'Reread: they became states when they declared independence.']] } }];
+    var col = { type: 'cloze', t: 'In 1700, Maryland was a ___, ruled by England.', o: ['colony', 'state', 'country'], a: 'colony',
+      say: 'Which word fits? Tap it into the gap.', how: 'A colony is ruled by a faraway country. States came after 1776.',
       why: { q: 'Why is Maryland not a colony today?', o: ['The colonies became free states', 'It moved to England', 'It is too small'], a: 'The colonies became free states' } };
-    b.play = [Y[1], Y[2], D[1], col];
+    b.play = [Y[1], Y[2], col, Y[4]];
     b.done = 'You know how the *13 colonies* began, and how they became *states*!';
     delete b.do; delete b.your; delete b.ready; })(BITE['SS.HIST.L05.02']);
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
