@@ -329,3 +329,14 @@ Choices made in round 7:
 | Big and small: small pieces (35-48 px) needed an exact hit to grab (13) | In size sorting a finger near a small piece (48 px) still grabs it; nowhere else, so a near miss never grabs the piece next door |
 | Big and small: at "Which box has more toys?" the counted things were back in the box, overlapping (8) | The counted rows stay out, each in front of its own box and apart, until he answers |
 | Big and small: a wrong sort showed where, not why (16) | The piece and its same-kind twin throb in turn ("Small." "Big."), then the hand shows the box |
+
+**Round 9 score (a fresh reviewer):** Big and small 3.
+
+**Round 10 fixes (Big and small):**
+| What the reviewer saw (rule) | What changed |
+|---|---|
+| The row of 3 big toys looked longer than the row of 5 small ones, so the picture argued against "the small box has more" (7) | Every counted row has the same spacing, one thing per step: the 5 row is plainly longer; big toys still look big |
+| "Tap that box": a tap on the big "5" or on the row did nothing (a) | A tap on the box, its big number or its row of counted things all mean that box |
+| Lesson: a tap on the big ball when asked for the small one did nothing (i) | "Not that one. This one!": the small ball throbs and the hand points at it, then he tries again |
+| "It takes up lots of room" was abstract (b) | "This ball is big." / "This ball is small." |
+| Bonus: a lone purple circle had no small partner (e) | Removed; the bonus is the big and small cylinder |

@@ -517,8 +517,12 @@ export function startGame(cfg) {
     return new Promise(done => {
       W.tapShape = o; let nag = null;
       const remind = () => { clearTimeout(nag); nag = setTimeout(() => { if (shapeTap) { say(nagLine || 'Tap the circle.'); remind(); } }, FAST ? 1e9 : 9000); };
-      shapeTap = (cx, cy) => { const c = toScreen(o.g.getWorldPosition(new THREE.Vector3())); if (!hitOn(o, cx, cy) && Math.hypot(c.x - cx, c.y - cy) > Math.max(90, innerWidth * 0.08)) return;   /* small fingers: near it counts too */
-        shapeTap = null; clearTimeout(nag); W.shapeTaps = (W.shapeTaps || 0) + 1; hush();
+      let hinting = false;
+      shapeTap = (cx, cy) => { const c = toScreen(o.g.getWorldPosition(new THREE.Vector3())); if (!hitOn(o, cx, cy) && Math.hypot(c.x - cx, c.y - cy) > Math.max(90, innerWidth * 0.08)) {   /* small fingers: near it counts too */
+          if (!hinting && shapes.some(q => q !== o && q.g.visible && hitOn(q, cx, cy))) { hinting = true; const s0 = o.g.scale.x; showHandAt(c); W.tapHelp = (W.tapHelp || 0) + 1;   /* review 9: a tap on the OTHER thing shows which one: this one throbs and the hand points at it, then he tries again */
+            say('Not that one. This one!'); tween(900, k => o.g.scale.setScalar(s0 * (1 + 0.25 * Math.sin(Math.PI * 2 * k)))).then(() => { o.g.scale.setScalar(s0); hinting = false; if (!SHOT) hand.style.display = 'none'; }); }
+          return; }
+        shapeTap = null; clearTimeout(nag); W.shapeTaps = (W.shapeTaps || 0) + 1; hush(); if (hinting) hand.style.display = 'none';
         if (onTap) return onTap().then(done); say('Round and round!'); traceRound(o, 1400).then(done); };
       remind();
     });
@@ -1702,7 +1706,8 @@ export function startGame(cfg) {
       steps.push('The ' + word + ' box.');
       items.forEach((o, j) => steps.push(() => { pop(); if (cfg.countTags) {   /* review 4: each thing comes out and stands in a row in front of its box, apart from the others, with its own number over it: one number for one thing */
           const bx = boxAt(i), bs = (cfg.boxes[i] || {}).boxScale || 1, n = items.length, s0 = o.g.scale.x, wid = Math.max(...items.map(q => q.g.scale.x)) * 1.25;
-          const avail = BX.w * bs + (tall ? 0.2 : 0.7), sp = n > 1 ? Math.min(wid + 0.2, avail / (n - 1)) : 0, f = n > 1 && sp < wid + 0.1 ? Math.max(0.55, sp / (wid + 0.1)) : 1;
+          const avail = BX.w * bs + (tall ? 0.2 : 0.7), same = cfg.sortBy === 'size', SP = tall ? 0.7 : 1.1;   /* review 9: sorting by size, every row has the SAME spacing, so five things make a longer row than three (one thing per step), whatever their size */
+          const sp = same ? SP : n > 1 ? Math.min(wid + 0.2, avail / (n - 1)) : 0, f = same ? Math.min(1, (SP - 0.12) / wid) : n > 1 && sp < wid + 0.1 ? Math.max(0.55, sp / (wid + 0.1)) : 1;
           const sz = s0 * f; let x0 = bx.x - sp * (n - 1) / 2; const hw = 0.62 * wid * f;
           if (i > 0) { const pb = boxAt(i - 1), lim = pb.x + BX.w * ((cfg.boxes[i - 1] || {}).boxScale || 1) / 2 + 0.3 + hw; if (x0 < lim) x0 = lim; }   /* review 6: the row never starts under the box next door (a thing touching the big box looked like it belonged there) */
           if (i < boxes.length - 1) { const nb = boxAt(i + 1), lim = nb.x - BX.w * ((cfg.boxes[i + 1] || {}).boxScale || 1) / 2 - 0.3 - hw; if (x0 + sp * (n - 1) > lim) x0 = Math.max(x0 - (x0 + sp * (n - 1) - lim), i > 0 ? x0 : -1e9); }
@@ -1719,7 +1724,9 @@ export function startGame(cfg) {
       setName('count'); W.countAnswer = most; task = [cfg.mostAsk];
       let costed = false;
       const shapeTapFn = (cx, cy) => {
-        let best = -1, bd = 1e9; boxes.forEach((b, i) => { const p = toScreen(boxAt(i).clone().setY(0.6)), d = Math.hypot(p.x - cx, p.y - cy); if (d < bd) { bd = d; best = i; } });
+        let best = -1, bd = 1e9; boxes.forEach((b, i) => {   /* review 9: a tap on the box, on its big number, or on its row of counted things all mean that box */
+          const pts = [boxAt(i).clone().setY(0.6)]; if (bigTags[i]) pts.push(bigTags[i].position.clone()); counts[i].forEach(q => pts.push(q.g.getWorldPosition(new THREE.Vector3())));
+          pts.forEach(v => { const p = toScreen(v), d = Math.hypot(p.x - cx, p.y - cy); if (d < bd) { bd = d; best = i; } }); });
         if (bd > Math.max(120, innerWidth * 0.1)) return;
         if (best === most) { shapeTap = null; task = null; chime(true); burst(boxAt(best).clone().setY(1.2), 30);
           play([cfg.mostYes, () => cheer(mendy)]).then(() => { tags.forEach(t => scene.remove(t)); return Promise.all(countBack.map(([o, p, sc]) => { o.g.scale.setScalar(sc); return moveTo(o, p, 300, 0.3); })); }).then(() => done(true)); return; }   /* the things go back into their boxes */
