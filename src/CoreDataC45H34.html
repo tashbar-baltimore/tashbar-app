@@ -543,10 +543,12 @@
         say: 'Open the book. Read Chapter 3.', how: 'Read every page. Listen for Reb Shimon\'s *two reasons*.' } },
       { t: 'Sort each *detail* into what it explains.', act: M },
       { t: 'The test: can you *point* to it?', m: { type: 'scene', e: '👉', t: 'Say the reason. Then point to the words that give it. Nothing to point to? Then it is a guess.' } },
-      { who: { q: 'Why was the water *higher*?', o: [['Yitzy', 'The beacon came on. That is in the text!'], ['Gedalia', 'The tide came in, and the wind piled water up.']], a: 1,
-        why: 'The beacon *is* in the text. It never *raised* the water.' } }];
+      { who: { q: 'Why was the water *higher*?', o: [['Yitzy', 'Big waves came in. That is in the text!'], ['Gedalia', 'The tide came in, and the wind piled water up.']], a: 1,
+        why: 'The waves *are* in the text. They are never the *reason*.' } }];
+    Y[1].q = 'Which sentence shows the two reasons work together?'; Y[1].proof = 'So the tide and the surge add up'; Y[1].look = 'where the two reasons are joined';
+    Y[3].pairs = Y[3].pairs.filter(function (x) { return x[0] !== 'The house can stand a storm'; });
     b.play = [Y[0], Y[1], Y[2], Y[3],
-      { type: 'evidence', q: 'New text! Which sentence gives the real reason?', p: ['The bakery ran out of challah by noon.', 'It was raining all morning.', 'A big simcha ordered two hundred challos.', 'The baker sang while he braided.'], a: 2,
+      { type: 'evidence', q: 'New text! Which sentence gives the real reason?', p: ['The bakery ran out of challah by noon.', 'It was raining all morning.', 'That is because a big simcha ordered two hundred challos.', 'The baker sang while he braided.'], a: 2,
         look: 'why the challah ran out', say: 'Tap the sentence that gives the *real reason*.', how: 'Rain is in the text. But is it a *reason*?',
         why: { q: 'Why not "It was raining"?', o: ['The text never says rain caused it', 'It is the second sentence', 'It is too short'], a: 'The text never says rain caused it' } }];
     b.done = 'Eli guessed. You *point to the words*: the *tide* and the *surge* added up.'; });
