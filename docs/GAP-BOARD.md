@@ -55,7 +55,7 @@ _From `node tools/core/ledger.js`, 2026-11-26 14:30 UTC (coordinator). Grade 1 s
 | B2e | P1 | Re-score fixes: WRIT.PARA.L02.01, WRIT.PARA.L02.03 (Gr 1 games), WRIT.ESSAY.L03.01, READ.FLU.L05.15, READ.LIT.L09.01 (same file, #489) | TAKEN | https://claude.ai/code/session_01A6aeyh1CSsqY5yDtX8XEGE (coordinator) | 2026-11-26 01:00 | The W13 part was fixed by the W13 owner in #506. Left: READ.FLU.L05.15 and READ.LIT.L09.01, on branch claude/peaceful-cerf-yx1pgz-rescore-fixes |
 | B3 | P1 | Cold checks: no check answer shown earlier in its lesson; no 2-choice checks | OPEN | | | |
 | B4 | P1 | "Write one sentence" activity kind (teacher-scored), then add it to the end of the G lessons | OPEN | | | |
-| B5-1 | P1 | Quality baseline: fix old lessons 1–15 on tests/quality-baseline.json, shrink the list | OPEN | | | |
+| B5-1 | P1 | Quality baseline: fix old lessons 1–15 on tests/quality-baseline.json, shrink the list | TAKEN | https://claude.ai/code/session_01Cri5bRNWq3iaU3DM4mmDKK | 2026-11-28 | Claimed. Lessons 1–15 are early Math (MATH.OPS.L02.05, NUM.L01.01–06, OPS.L01.01–04, PV.L01.01, GEO.L01.01–03): adding the missing mistake activity, replacing typing-only tiles, then a fresh review and play-through |
 | B5-2 | P1 | Quality baseline: lessons 16–30 | OPEN | | | |
 | B5-3 | P1 | Quality baseline: lessons 31–45 | OPEN | | | |
 | B5-4 | P1 | Quality baseline: lessons 46–60 | OPEN | | | |
