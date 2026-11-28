@@ -324,6 +324,7 @@
     b.play[2].pairs = b.play[2].pairs.map(function (p) { return p[0] === 'Zaidy cannot tie.' ? ['Zaidy cannot tie.', 'a wall could fall in the wind'] : p; });
     b.play[3] = { type: 'tiles', q: 'Add a ticking clock.', w: ['Ten minutes', 'to Yom Tov,', 'the frame', 'tipped over.'], extra: ['Also,'],
       say: 'Build a line that shows *time running out*.', how: 'Time left first. Then what goes wrong.' };
+    b.play[2].pairs = [['The mats blow away.', 'no roof for Yom Tov'], ['A wall cracks.', 'the whole sukkah could fall'], ['Zaidy’s hands are too cold to tie.', 'no one can tie the mats back']];
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.ESSAY.L08.05']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
@@ -343,6 +344,7 @@
     b.hook.t = 'Shimon asks, "Are you tired, Zaidy?" Zaidy says, "Tired? Pass me the rope."';
     b.play[3].bins = ['Shows it', 'Mistake: tells it', 'Mistake: same voice']; b.play[3].cards = b.play[3].cards.concat([['“Again,” said Rebbi. “Again,” said Yoni.', 2]]);
     b.play[3].how = 'Do you hear the trait? Is it named? Do two people sound the *same*?';
+    Y[1].q = 'Zaidy is patient. Nachum is in a rush.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.08']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
@@ -367,6 +369,7 @@
     b.play[4] = { type: 'evidence', q: 'Yoni’s speech scene. Tap the telling detail.', look: 'a detail only this moment has',
       p: ['It was a big night.', 'I was very nervous.', 'My knees knocked the shtender.', 'Everyone was there.'], a: 2,
       say: 'Tap the one *telling* detail.', how: 'Could it be in *any* story? Then it is general.' };
+    D[1].q = 'One telling detail about the sukkah pole.'; D[1].how = 'What it was, what it did, then what it looked like.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.10']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;

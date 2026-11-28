@@ -322,6 +322,7 @@
     b.done = 'You plan one piece from many sources: *one big idea*, grouped by *category*.';
     b.hook.t = 'Akiva’s body paragraphs: the log, then Rabbi Rosen, then the fact sheet.';
     b.learn[2].who.q = 'Shloime and Yehuda each plan Yoni’s toy drive piece. Which plan is *better*?';
+    b.play[2].cards = b.play[2].cards.map(function (c) { return /^Twice as many donors/.test(c[0]) ? ['Ten parents drove the boxes to the families. (Gavriel’s chart)', 1] : c; });
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.ESSAY.L09.04']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
@@ -342,6 +343,7 @@
     b.play[3].cards = b.play[3].cards.map(function (c) { return [String(c[0]).replace('Mr. Adler’s example', 'Mr. Adler: boys read on the floor'), c[1]]; });
     b.play.push({ type: 'order', q: 'Point: the library needs more seats. Build the paragraph.', steps: ['The library needs more seats.', 'The log counts about 60 boys a day.', 'With only 30 seats, boys read on the floor.', 'So more seats would let every boy sit.'],
       say: 'Build the paragraph: point, facts, then what they show.', how: 'Point first. A sentence that says “With only” needs a fact before it.' });
+    b.play[3].cards = b.play[3].cards.map(function (c) { return [String(c[0]).replace('Yoni’s count + Gavriel’s photo', 'Yoni’s count of 60 boys + Gavriel’s photo of boys on the floor'), c[1]]; });
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L09.03']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
@@ -360,6 +362,7 @@
     b.done = 'Your transitions show each source’s *job*: same, different, or *more*.';
     b.learn[2].who.q = 'The log counts 60 boys. Mr. Adler counts about 60 too. Which *link*?';
     b.play[0].cards = b.play[0].cards.map(function (c) { return [String(c[0]).replace(/^Both say history\./, 'Both sources say history.'), c[1]]; });
+    D[0].w = ['However,', 'there are only', '30 seats.'];
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L09.04']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;

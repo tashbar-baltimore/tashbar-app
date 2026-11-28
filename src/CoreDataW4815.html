@@ -372,6 +372,8 @@
     b.learn[2].who.q = 'Akiva and Hillel each end Shmuel’s first-day memoir. Which is *honest*?';
     b.play[2].pairs = b.play[2].pairs.map(function (p) { return p[0] === 'That was the day I used it.' ? ['That was the day I first rowed alone.', p[1]] : p; });
     b.play[4].extra = ['The lesson is'];
+    b.play[1] = { type: 'tiles', q: 'Start the “now” part.', w: ['Now I understand', 'Zeidy was not slow;', 'he was teaching me', 'to wait.'], extra: ['The lesson is: be patient.'],
+      say: 'Build the start of the *writer now*.', how: 'First the words that open the gap. Then what you see now.' };
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L09.08']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();

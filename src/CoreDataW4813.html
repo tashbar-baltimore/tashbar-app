@@ -429,6 +429,7 @@
     b.play[0].cards = b.play[0].cards.map(function (c) { return c[0] === 'A conveyor belt is a moving belt.' ? ['A conveyor belt is a loop that carries things up.', c[1]] : c; });
     b.play[2] = { type: 'tiles', q: 'Add an example.', w: ['For example,', 'one foam cup', 'rode the belt', 'to the top.'], extra: ['said'],
       say: 'Build an *example* sentence.', how: '"For example," first. Then the one case.' };
+    b.play[3].cards = b.play[3].cards.map(function (c) { return c[0] === 'For example, foam cups crowd the booms after rain.' ? ['For example, last Sunday one bottle floated all the way to the wheel.', 1] : c; });
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L07.06']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
