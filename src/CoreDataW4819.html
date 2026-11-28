@@ -98,7 +98,7 @@
     {t:'write', q:'Your turn to write. Read the museum sentence twice: “Inside the hive, house bees fan their wings over the cells, and the moving air dries the nectar into thick honey.” Cover it. Write it from memory in your own words. Then uncover it and check.', min:0, checks:['🙈 I wrote with the source covered.','🔀 My note has my own shape, not his order.','🔍 I checked: same meaning, and no three of his words in a row (or I used quotation marks).'], h:'Say it out loud to yourself as if you were telling a friend. Then write what you said.'}
   ],
   check:[
-    {q:'Gavriel’s source, a museum page: “In autumn, trees stop making the green coloring, so the yellow and orange hidden in the leaf can finally show.” His note: “In fall, trees quit making the green color, so the yellow and orange hidden in the leaf can at last appear.” Is it own words, word swap, or same shape?', o:['word swap','same shape','own words'], h:'How many of the source’s words are still there?'},
+    {q:'Gavriel’s source, a museum page: “In autumn, trees stop making the green coloring, so the yellow and orange hidden in the leaf can finally show.” His note: “In fall, trees stop making the green coloring, so the yellow and orange hidden in the leaf can finally appear.” Is it own words, word swap, or same shape?', o:['word swap','same shape','own words'], h:'How many of the source’s words are still there?'},
     {q:'Same source. Eli’s note: “Leaves hide their warm colors under the green. When fall comes and the green fades, those colors show through.” Is it own words, word swap, or same shape?', o:['own words','word swap','same shape'], h:'Are the words new? Is the order his or Eli’s own?'},
     {t:'order', q:'Build Gavriel’s fix. Tap the steps in order.', tiles:['Gavriel reads the page twice.','He covers it.','He writes what he remembers.','He uncovers it and checks.'], extra:['He swaps a few words.'], h:'Read, cover, write from memory, check.'}
   ],
@@ -330,11 +330,15 @@
     b.learn = [
       { t: 'Search with the *key words* of your question.', act: D[0] },
       { t: 'Read each card: *title*, *site*, *date*.', act: D[1] },
+      { t: 'Some words have *two meanings*. Add a word to *pin* yours.', act: { type: 'match', pairs: [['bat', 'fruit bat'], ['bark', 'tree bark'], ['seal', 'harbor seal']], say: 'Pin each *two-meaning* word to one meaning.', how: 'Which added word tells the search what you mean?' } },
       { who: { q: 'Question: how do whales sing? Which *search*?', o: [['Avraham', '"animals"'], ['Yosef', '"whales sing sounds"']], a: 1,
         why: 'One general word is *too wide*. Use the *key words*.' } },
-      TEACHBACK('*Teach it back*: tell your chavrusa the four search steps.', 'Write the question. Pick its key words. Read each card: is it an ad, is it about my question, who made it? Then open the best one.')];
+      TEACHBACK('*Teach it back*: tell your chavrusa the four search steps.', 'Write the question. Pick its key words. Two meanings? Add a word. Read each card: is it an ad, is it about my question, who made it? Then open the best one.')];
     Y[0].mis = true; Y[0].say = 'Sneaky ads! Which card would you open?';
-    b.play = [Y[0], Y[2], Y[1], Y[3], Y[4]];
+    b.play = [Y[0], Y[2], Y[1], Y[3],
+      { type: 'evidence', q: 'Gavriel searched “why leaves change color fall”. Which result should he open?', look: 'the result about his question, from people who know',
+        p: ['Sponsored: Fall Leaf Garlands, 30% off', 'Leaf Crafts for Kids', 'Museum: Why Leaves Change Color', 'Best Fall Hikes in Maryland'], a: 2,
+        say: 'Tap the result Gavriel should *open*.', how: 'Skip the *ad*. Skip what is *off* his question.' }];
     b.done = 'You pick *sharp search words* and open the *right result*.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L08.02']);
 
@@ -345,11 +349,11 @@
     Y[0].say = 'Match each kind of *note* to what is true of it.';
     Y[2].say = 'Build all four steps of the *fix*.';
     b.learn = [
-      { t: 'Three kinds of notes: *word swap*, *same shape*, *own words*.', act: Y[0] },
+      { t: 'Three kinds of notes: *word swap*, *same shape*, *own words*. Swaps are *patchwriting*.', act: Y[0] },
       { t: 'The fix: *read*, *cover*, *write*, *check*.', act: Y[2] },
       { who: { q: 'Source: the queen lays up to 2,000 eggs a day. Which note is *own words*?', o: [['Boruch', '"The queen can lay up to 2,000 eggs daily."'], ['Nachum', '"Each day, a busy queen fills about 2,000 cells with eggs."']], a: 1,
         why: 'Boruch only *swapped* one word. Nachum made a *new shape*.' } },
-      TEACHBACK('*Teach it back*: tell your chavrusa the four steps.', 'Read it until you understand. Cover it. Write what you remember, in your own shape. Uncover it and check the meaning.')];
+      TEACHBACK('*Teach it back*: tell your chavrusa the four steps.', 'Read it until you understand. Cover it. Write what you remember, in your own shape. Uncover it and check the meaning. Three of his words in a row? Rewrite them or quote them.')];
     b.play = [D[0], Y[3], Y[1],
       { type: 'tiles', q: 'Source: when honey is dry, bees seal each cell with wax.', w: ['A wax lid', 'means the honey', 'inside', 'is done.'], extra: ['When honey is dry,'],
         say: 'Build a note in *your own shape*.', how: 'Start with what you *see*, not with his first words.' }];

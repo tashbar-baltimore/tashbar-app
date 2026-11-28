@@ -327,19 +327,20 @@
       pay: '*Quote it*! *Strong words* are worth keeping exactly.' };
     D[0].say = 'Match each *kind* of note to an example.';
     Y[1].say = '*Quote* it or *paraphrase* it? Sort each note.';
+    Y[1].cards = Y[1].cards.concat([['A reservoir is a lake made by building a dam.', 0]]);
     b.learn = [
-      { t: 'Quote *strong phrases* and *experts’ words*. Paraphrase plain facts.', act: D[0] },
+      { t: 'Quote *strong phrases*, *experts’ views* and *exact definitions*.', act: D[0] },
       { t: 'Ask: would *your own words* lose something?', act: Y[1] },
       { who: { q: 'Note: "Workers test the water every day." Should Yoni *quote* it?', o: [['Moshe', 'Yes, put it in quotes'], ['Dovid', 'No, paraphrase the plain fact']], a: 1,
         why: 'A *plain fact* needs no quote. Use *your words*.' } },
-      TEACHBACK('*Teach it back*: tell your chavrusa when to quote.', 'Quote a strong phrase, an expert’s own view, or exact words that matter. Paraphrase plain facts in your own words.')];
+      TEACHBACK('*Teach it back*: tell your chavrusa when to quote.', 'Quote a strong phrase, an expert’s own view, or an exact definition. Paraphrase plain facts in your own words.')];
     b.play = [D[1], Y[0], Y[2], Y[4]];
     b.done = 'You *quote* only when the exact words matter, and *paraphrase* the rest.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L07.02']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
     b.hook = { kind: 'mystery', pic: '🏷️', t: 'Yoni writes: "Experts say chlorine kills germs."',
-      q: 'Which experts? Can the reader check?', o: ['No, he cannot check', 'Yes, easily', 'It does not matter'],
+      q: 'Which experts? Can the reader check?', o: ['No, the reader cannot check', 'Yes, easily', 'It does not matter'],
       pay: 'He *cannot*! Name the *source* inside your sentence.' };
     D[0].say = 'Match each kind of *credit* to a sentence.';
     Y[2].say = 'Match each source to its *signal phrase*.';
