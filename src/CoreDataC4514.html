@@ -342,6 +342,104 @@
           why:{q:'What mood would the drums set?', o:['Tense and exciting','Sleepy and calm','Silly and funny'], a:'Tense and exciting'}}] }
   };
 
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
+     Board row R3, batch 4. Each lesson teaches on its own passage; Show me stays on its cold passage. Old activities are reused where they fit. */
+  function NL(id, x) { var b = BITE[id]; if (!b) return; Object.keys(x).forEach(function (k) { b[k] = x[k]; }); delete b.do; delete b.your; delete b.ready;
+    (b.learn || []).forEach(function (c) { if (c && c.act) { delete c.act.why; delete c.act.mis; } }); }   /* a learn card has no "tap the reason" step */
+  function A(id, part, i, over) { var b = BITE[id], src = b && b[part] && b[part][i]; if (!src) return null; var o = JSON.parse(JSON.stringify(src)); Object.keys(over || {}).forEach(function (k) { o[k] = over[k]; }); return o; }
+
+  (function () { var id = 'READ.COMP.L06.16';
+    NL(id, {
+      hook: { kind: 'challenge', pic: '⏱️', t: 'A long article on electricity. One question: *what spins a wind turbine?*', q: 'What is the fastest way to find it?',
+        o: ['Read every word from the top', 'Look at the headings first', 'Read the last line'], pay: '*Headings first!* They point to the right part in seconds.' },
+      learn: [
+        { t: '*Skim* sees the big picture. *Scan* hunts one fact.', act: A(id, 'your', 2, {
+          say: 'Skim or scan? Sort each job.', how: 'The *big picture*? Skim. *One fact*? Scan.' }) },
+        { t: 'The *headings* tell what each part is about.', act: A(id, 'your', 0, { q: 'Where Does Electricity Come From?',
+          say: 'Skim the *headings*. Match each question to its part.', how: 'Find the *key word* in the question. Which heading fits it?' }) },
+        { who: { q: '"What do transformers do?" Which *key word* do you scan for?', o: [['Shmuel', 'do'], ['Akiva', 'transformers']], a: 1,
+          why: 'Small words are *everywhere*. Scan for the *thing* it names.' } },
+        { t: 'A *who* needs a name. A *when* needs a *year*.', act: { type: 'sort', q: 'What should you scan for?', bins: ['A name', 'A year', 'A place'],
+          cards: [['Who found that a magnet makes electricity?', 0], ['When did Faraday make his discovery?', 1], ['Where is the Conowingo Dam?', 2], ['In what year was the dam built?', 1]],
+          say: 'What kind of answer does each question need?', how: '*Who*: a person. *When*: a time. *Where*: a spot on a map.' } }],
+      play: [
+        A(id, 'do', 1, { say: 'Which words are good *key words* to scan for?',
+          why: { q: 'Why not scan for "How"?', o: ['It is in almost every question', 'It is too short', 'It is a name'], a: 'It is in almost every question' } }),
+        A(id, 'your', 1, { why: { q: 'Which heading led you here?', o: ['DOWN THE WIRES', 'MAKING IT SPIN', 'WIND, WATER AND SUN'], a: 'DOWN THE WIRES' } }),
+        A(id, 'do', 0, {}),
+        A(id, 'your', 3, { say: 'What should you scan for?' })],
+      done: 'Headings first, then scan for the *key word*. *Wind* spins the turbine!' }); })();
+
+  (function () { var id = 'READ.COMP.L06.17';
+    NL(id, {
+      hook: { kind: 'riddle', pic: '📕', t: 'I have no story. I have no steps. I tell what *words mean*.', q: 'What am I?',
+        o: ['A dictionary', 'A history book', 'A how-to guide'], pay: 'A *dictionary*! Each source is made for *one kind* of answer.' },
+      learn: [
+        { t: 'Four sources, four *kinds* of answers.', act: { type: 'match', pairs: [['A dictionary', 'what a word means'], ['A history book', 'who did what, long ago'], ['A how-to guide', 'steps to follow'], ['A table of numbers', 'exact amounts']],
+          say: 'Match each source to the answer it gives.', how: 'Think: a *meaning*, the *past*, *steps* or *numbers*?' } },
+        { t: 'Ask first: what *kind* of answer do I need?', act: A(id, 'your', 1, {
+          say: 'Which source answers each question?', how: 'A *meaning*? Something from *long ago*? Or *steps*?' }) },
+        { who: { q: '"How do you change a bulb?" Which *source*?', o: [['Ari', 'Lighting Up the World. It says light!'], ['Dovi', 'Safe Science at Home. It gives steps.']], a: 1,
+          why: 'A matching *word* can trick you. Pick by the *kind* of answer.' } },
+        { t: 'Sometimes *no source* has it. Then find a *new* one.', act: { type: 'sort', q: 'Dovid\'s shelf: dictionary, history book, how-to guide, table.', bins: ['On this shelf', 'None of these'],
+          cards: [['How do you change a bulb?', 0], ['Where did Edison\'s team make its bulb?', 0], ['Where did Joseph Swan go to school?', 1], ['How is the glass for a bulb made?', 1]],
+          say: 'Can one of Dovid\'s sources answer it?', how: 'Think of each *source piece*. Does any of them tell this?' } }],
+      play: [
+        A(id, 'do', 1, { why: { q: 'Why is picking by a title word a mistake?', o: ['The source may not hold that kind of answer', 'Titles are always wrong', 'It takes too long'], a: 'The source may not hold that kind of answer' } }),
+        A(id, 'your', 0, {}),
+        A(id, 'do', 0, {}),
+        A(id, 'your', 2, { say: 'Which source should Avi use?' })],
+      done: 'The riddle was a *dictionary*. Ask what *kind* of answer, then pick the *source*.' }); })();
+
+  (function () { var id = 'READ.COMP.L06.18';
+    NL(id, {
+      hook: { kind: 'compare', pic: '♨️', t: 'A *fridge* runs all day. An *urn* heats water for Shabbos.', q: 'Which uses more watts while it runs?',
+        o: ['The fridge', 'The urn'], pay: 'The *urn*: 1,500 watts! A *table* shows it at a glance.' },
+      learn: [
+        { t: 'Read the *title* first. Then find the *row*.', act: A(id, 'do', 0, {
+          say: 'Find the fan\'s *row* and tap it.', how: 'Run your eyes down the *left side* to the fan.' }) },
+        { t: 'One thing? *One row*. Two things? *Two rows*.', act: A(id, 'your', 0, {
+          say: 'Match each question to how you read the table.', how: 'Count the things it asks about. The *most*? Check *every row*.' }) },
+        { who: { q: 'Which uses the *most* watts?', o: [['Shloimy', 'The old-style bulb. It is the first row.'], ['Moishe', 'The urn. I checked every row.']], a: 1,
+          why: 'The biggest can hide in *any row*. Check *every row*.' } },
+        { t: '*Numbers* live in the table. *Reasons* live in sentences.', act: A(id, 'do', 1, {
+          say: 'Is each answer in the *table* or the *words*?', how: 'A number? Look in a *row*. A *why*? Look in a sentence.' }) }],
+      play: [
+        { type: 'sort', mis: true, q: 'Reading a table: right, or a mistake?', bins: ['Right', 'Mistake'],
+          cards: [['Read the table\'s title first.', 0], ['To find the most, check every row.', 0], ['The first row has the biggest number.', 1], ['A table tells you why things happen.', 1]],
+          say: 'Mistake Detective: right or mistake?', how: 'Where do *numbers* live? Where do *reasons* live?',
+          why: { q: 'Why is "the first row is biggest" a mistake?', o: ['The biggest can be in any row', 'Tables have no numbers', 'The last row is biggest'], a: 'The biggest can be in any row' } },
+        A(id, 'your', 2, { why: { q: 'Why did you check every row?', o: ['The fewest or most can be in any row', 'The last row is the answer', 'Only the title tells'], a: 'The fewest or most can be in any row' } }),
+        A(id, 'your', 3, { why: { q: 'Why is "why the urn does not run all day" in the words?', o: ['It is a reason, and reasons are in sentences', 'It is a number', 'It is not true'], a: 'It is a reason, and reasons are in sentences' } }),
+        { type: 'evidence', q: 'Which uses more, the fan or the fridge? Tap the winner\'s row.', p: ['Old-style bulb: 60 watts', 'LED bulb: 9 watts', 'Ceiling fan: 40 watts', 'Fridge (running): 150 watts', 'Urn (heating): 1,500 watts'], a: 3, look: 'the bigger of the two numbers',
+          say: 'Compare *two rows*. Tap the one that uses more.', how: 'Find the *fan* row and the *fridge* row. Which number is bigger?',
+          why: { q: 'How many rows did you need?', o: ['Two rows', 'One row', 'Every row'], a: 'Two rows' } }],
+      done: 'The *urn* won with 1,500 watts. *Title* first, then the *rows*.' }); })();
+
+  (function () { var id = 'READ.LIT.L06.14';
+    NL(id, {
+      hook: { kind: 'compare', pic: '🎻', t: 'Same words: "*The lights went out.*" First with *spooky* music. Then with *happy* music.', q: 'Do they feel the same?',
+        o: ['Yes, the words are the same', 'No, the music changes it'], pay: 'The music changed the *mood*! Pictures and sound *add* to a story.' },
+      learn: [
+        { t: 'A part can have a *picture*, a *sound* and *words*.', act: { type: 'evidence', q: 'Lights Out on Glen Avenue, part 1. Which line says his homework is Chumash?',
+          p: ['PICTURE: Dovid sits at the kitchen table with his Chumash. The clock on the wall says 8:15.', 'SOUND: Rain drums on the roof. Thunder rumbles far away.', 'WORDS: Dovid was finishing his homework while the storm grew louder.'], a: 0, look: 'which homework it is',
+          say: 'The words say *homework*. Which line says *which one*?', how: 'Read all *three lines*. Which one names the *Chumash*?' } },
+        { t: 'Some lines add a *fact* the words leave out.', act: A(id, 'do', 1, { q: 'Part 2. Which line adds a fact the words leave out?',
+          say: 'Tap the line that adds a *new fact*.', how: 'Some lines *repeat* the words. Find one that tells something *new*.' }) },
+        { t: 'Some lines set the *mood*: how a part *feels*.', act: A(id, 'do', 0, {
+          say: 'Does each one add a *mood* or a *fact*?', how: 'Does it change how the part *feels*? Or tell something *new* and true?' }) },
+        { who: { q: 'Part 3: soft, slow *violin* music. What does it add?', o: [['Yitzy', 'A fact: Abba plays the violin.'], ['Eli', 'A mood: calm and safe.']], a: 1,
+          why: 'Nobody in the story *plays* it. The music sets the *mood*.' } }],
+      play: [
+        A(id, 'your', 3, { mis: true, why: { q: 'Why is "the violin music changes what happens" a mistake?', o: ['Nothing new happens; only the feeling changes', 'The violin is too quiet', 'It is in part 4'], a: 'Nothing new happens; only the feeling changes' } }),
+        A(id, 'your', 0, {}),
+        { type: 'order', q: 'Lights Out on Glen Avenue: the moods, part 1 to part 4.', steps: ['Stormy and gloomy', 'Sudden and scary', 'Calm and gentle', 'Bright and cheerful'],
+          say: 'Put the *moods* in order, part 1 to part 4.', how: 'Part 1: *thunder*. Part 2: *CRACK!* Part 3: soft *violin*. Part 4: *bright* music.' },
+        { type: 'cloze', t: 'Part 2 gets fast, pounding drums instead. They add ___.', o: ['a tense mood', 'a new fact', 'a new event'], a: 'a tense mood',
+          say: 'Challenge! What would *drums* add to part 2?', how: 'Do drums tell a *new fact*? Or change how it *feels*?',
+          why: { q: 'Why not a new fact?', o: ['Drums tell nothing new that is true', 'Drums are too loud', 'It is part 2'], a: 'Drums tell nothing new that is true' } }],
+      done: 'Same words, new music, new *mood*. Pictures add *facts*; sounds add *feelings*.' }); })();
+
   if (window.TLCORE) TLCORE.add('C45', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();
 </script>
