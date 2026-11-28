@@ -8,10 +8,10 @@
      (the same door, the same screen, nothing new paid or saved). A workstream's SHK.place with the same id replaces the stand-in.
    - Shown for grade 2 and up only (SHK.on()), on the home tab, never during a class lock, never under a K-1 game. Drawn only when the map
      redraws (SH_SYNC, from GameMap's sync), and only when something changed: nothing is drawn by script at rest.
-   - SWITCH: SH_LIVE 'off' | 'test' (made-up TEST- boys only) | 'on' (every boy grade 2 and up). Esti decides when it goes to 'on'. */
+   - SWITCH: SH_LIVE 'off' | 'test' (made-up TEST- boys only) | 'on' (every boy grade 2 and up; Esti 2026-11-28: on). */
 (function(){
 if(!window.SHK||typeof A==='undefined') return;
-if(!window.SH_LIVE) window.SH_LIVE='test';
+if(!window.SH_LIVE) window.SH_LIVE='on';   /* Esti 2026-11-28: "everything should go live as it's made" */
 const K=()=>window.TLK, esc=SHK.esc;
 function live(){ if(!SHK.on()) return false; const v=window.SH_LIVE; if(v==='on') return true; if(v==='test') return /^TEST-/i.test(String((A.st&&A.st.id)||'')); return false; }
 function locked(){ const b=document.body.classList; return b.contains('tm-on')||b.contains('yc-lock'); }
@@ -65,7 +65,7 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home .sh-city{width:100%;min-height:120px;flex-direction:row;align-items:center;gap:16px;margin-top:18px}
 #sh-home .sh-city .shk-ic{width:80px;height:80px;flex:0 0 80px}
 .sh-line{margin:0 0 14px}
-@media (max-width:600px){#sh-home .sh-now{min-height:120px}#sh-home .sh-now .shk-ic{width:64px;height:64px;flex-basis:64px}#sh-home .sh-now b{font-size:21px}#sh-home .sh-top{padding-right:52px}}`;
+@media (max-width:600px){#sh-home .sh-top .shk-plaque h1{font-size:20px}#sh-home .sh-now{min-height:120px}#sh-home .sh-now .shk-ic{width:64px;height:64px;flex-basis:64px}#sh-home .sh-now b{font-size:21px}#sh-home .sh-top{padding-right:52px}}`;
  document.head.appendChild(s); }
 function hello(){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/)[0]||'', h=new Date().getHours(); return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm0?', '+nm0:'')+'!'; }
 function homeHTML(){ const Q=K(), T=today(), kp=SHK.places('k').filter(d=>d.id!=='work'), work=SHK.places('k').find(d=>d.id==='work');
