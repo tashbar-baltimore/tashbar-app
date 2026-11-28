@@ -419,7 +419,7 @@
         cards: ['Kites', 'People fly kites in different ways.', 'India has fast paper kites.'], extra: ['I like kites.'],
         say: 'Build the *umbrella*. Tap a card, then its box.', how: '*Topic* on the handle. *Main idea* on top. *Details* fall under it.' } }],
     play: [
-      { type: 'sort', mis: true, q: 'Rebbe asks: what is the main idea of the kiddush text?', bins: ['Main idea: right', 'Mistake'],
+      { type: 'sort', mis: true, q: 'Kiddush text: Abba fills the becher. Dovid carries the challah. Shloimy sets out siddurim. Zeidy brings candies. What is the main idea?', bins: ['Main idea: right', 'Mistake'],
         cards: [['The whole family works together to get ready for kiddush.', 0], ['Kiddush.', 1], ['Zeidy brings a bag of candies.', 1], ['Everyone helps make the table ready for kiddush.', 0]],
         say: 'Mistake Detective: main idea, or a mistake?', how: 'Just the *topic* is a mistake. One *detail* is a mistake too.',
         why: { q: 'Why is "Zeidy brings a bag of candies" a mistake?', o: ['It is only one detail', 'It is not true', 'It is the topic'], a: 'It is only one detail' } },
@@ -440,22 +440,22 @@
     hook: { kind: 'riddle', pic: '🦫', t: 'Riddle: I am in every paragraph, but no sentence says me.', q: 'What am I?',
       o: ['The title', 'The hidden main idea', 'The first word'], pay: 'The *hidden main idea*! You *add up* the details to find it.' },
     learn: [
-      { t: 'Sometimes *no sentence* says the *main idea*.', act: { type: 'sort', q: 'The Beaver\'s Pond: does any sentence cover every part?', bins: ['Covers every part', 'Only one part'],
-        cards: [['A beaver chews through a young tree in a single night.', 1], ['One branch at a time, the beaver builds a dam.', 1], ['Soon the pond is full of new life.', 1], ['In the middle of the pond, the beaver builds its lodge.', 1]],
-        say: 'Does each sentence cover *every* part, or only one?', how: 'Teeth, dam, pond, animals, lodge. Does one sentence name *all* of them?' } },
+      { t: 'Sometimes *no sentence* says the *main idea*.', act: { type: 'sort', q: 'The Beaver\'s Pond: four sentences from the text, and one boy\'s sum-up. Which covers every part?', bins: ['Covers every part', 'Only one part'],
+        cards: [['Text: "A beaver chews through a young tree in a single night."', 1], ['Text: "One branch at a time, the beaver builds a dam."', 1], ['Text: "Soon the pond is full of new life."', 1], ['Text: "In the middle of the pond, the beaver builds its lodge."', 1], ['Ezra\'s sum-up: A beaver\'s hard work makes a pond full of life.', 0]],
+        say: 'Does each card cover *every* part, or only one?', how: 'Teeth, dam, pond, animals, lodge. Only a sum-up *you make* covers them all.' } },
       { t: '*Sum up* each paragraph. Then *add them up*.', act: { type: 'storymap', slots: ['Paragraph 1', 'Paragraph 2', 'Paragraph 3', 'Total: main idea'],
         cards: ['A beaver cuts and drags branches.', 'Its dam makes a quiet pond.', 'Frogs, ducks and fish move in.', 'A beaver\'s pond becomes a home for many animals.'], extra: ['Beavers sleep all summer.'],
         say: 'Add up the paragraphs. Tap a card, then its box.', how: 'Details are the *numbers*. The *main idea* is the *total*.' } },
-      { who: { q: 'What is the main idea of Moving Day?', o: [['Nosson', 'The truck came at seven.'], ['Refoel', 'The neighbors all helped the new family feel welcome.']], a: 1,
+      { who: { q: 'Moving Day: The truck came at seven. Mr. Katz carried boxes. Neighbors brought drinks and soup. Main idea?', o: [['Nosson', 'The truck came at seven.'], ['Refoel', 'The neighbors all helped the new family feel welcome.']], a: 1,
         why: 'The *first sentence* is not always it. Nosson\'s is a *detail*.' } }],
     play: [
-      { type: 'sort', mis: true, q: 'What is the main idea of Moving Day?', bins: ['Main idea: right', 'Mistake'],
-        cards: [['The neighbors all helped the new family feel welcome.', 0], ['The truck came at seven.', 1], ['Moving day.', 1], ['A whole street worked together to welcome the Adlers.', 0]],
-        say: 'Mistake Detective: main idea, or a mistake?', how: 'The *first sentence* is not always it. *Add up* every detail.',
-        why: { q: 'Why is "Moving day." a mistake?', o: ['It is only the topic', 'It is only a detail', 'It is too long'], a: 'It is only the topic' } },
       { type: 'evidence', q: 'Hidden main idea: the neighbors helped. Which clues point there?', look: 'a neighbor helping',
         p: ['The truck arrived at seven in the morning.', 'Mr. Katz from next door carried boxes up the steps.', 'The Benaim boys brought a cooler of cold drinks.', 'Binyamin\'s father made three trips in his van.', 'A pot of chicken soup appeared on the porch.'], a: [1, 2, 3, 4],
         say: 'Tap every detail that adds up to the main idea.', how: 'Ask of each sentence: is a neighbor *helping* here?' },
+      { type: 'sort', mis: true, q: 'What is the main idea of Moving Day?', bins: ['Main idea: right', 'Mistake'],
+        cards: [['The new neighbors made the Adlers feel at home.', 0], ['The truck came at seven.', 1], ['Moving day.', 1], ['The whole street pitched in to help the Adlers.', 0]],
+        say: 'Mistake Detective: main idea, or a mistake?', how: 'The *first sentence* is not always it. *Add up* every detail.',
+        why: { q: 'Why is "Moving day." a mistake?', o: ['It is only the topic', 'It is only a detail', 'It is too long'], a: 'It is only the topic' } },
       { type: 'cloze', t: 'Erev Pesach: Yosef Chaim scrubs the table. Ezra checks every coat pocket. Abba burns the last crumbs. Hidden main idea: the family works to ___.',
         o: ['clear out all the chametz', 'scrub the kitchen table', 'make a big fire'], a: 'clear out all the chametz',
         say: 'New text! Add up the details. Pick the *hidden main idea*.', how: 'Table, pockets, crumbs. What do *all three* jobs add up to?',
@@ -495,8 +495,8 @@
     done: '*No pedals* was true, but it held *nothing up*. Every detail must *hold up* the main idea.' });
 
   NL('READ.COMP.L05.13', {
-    hook: { kind: 'compare', pic: '✂️', t: 'Two boys sum up the Braille story. One uses *12 words*. One uses *40*.', q: 'Which one tells the story better?',
-      o: ['The 12-word one', 'The 40-word one'], pay: 'The *short* one won! A *GIST* tells the main idea in about *15 words*.' },
+    hook: { kind: 'compare', pic: '✂️', t: 'Eli: "A blind boy made a dot code for blind readers." Ezra lists every fact: France, soldiers, years, age fifteen...', q: 'Which one tells the story better?',
+      o: ['Eli\'s short one', 'Ezra\'s long list'], pay: 'Eli\'s *short* one won! A *GIST* tells the main idea in about *15 words*.' },
     learn: [
       { t: 'A *GIST* answers *who*, *what*, and *why it matters*.', act: { type: 'storymap', slots: ['Who?', 'What?', 'Why it matters?'],
         cards: ['Louis Braille, a blind boy', 'invented a six-dot code', 'so blind people can read'], extra: ['in France', 'at age fifteen'],
@@ -513,7 +513,7 @@
         cards: [['Braille made a dot code so the blind can read.', 0], ['Books for blind children were heavy.', 1], ['I think Louis was very smart.', 1], ['A blind boy invented the code blind people read today.', 0]],
         say: 'Mistake Detective: good GIST, or a mistake?', how: 'One small fact is a mistake. An *opinion* is a mistake too.',
         why: { q: 'Why is "I think Louis was very smart" a mistake?', o: ['It is an opinion, not what the text says', 'It is too long', 'It is a date'], a: 'It is an opinion, not what the text says' } },
-      { type: 'order', q: 'Build a GIST of "Zeidy\'s Garden Robins".', steps: ['Robins', 'work hard', 'to feed and raise', 'their chicks.'], extra: ['have light blue eggs'],
+      { type: 'order', q: 'Build a GIST of "Zeidy\'s Garden Robins".', steps: ['Robins', 'work hard', 'to feed and raise', 'their chicks.'], extra: ['have light blue eggs', 'in Zeidy\'s garden'],
         say: 'Build a *GIST* of the robin text.', how: 'Who, what they do, and why. Leave out the *pretty fact*.',
         why: { q: 'Why leave out "light blue eggs"?', o: ['It is a small detail, not the main idea', 'It is false', 'It is too long'], a: 'It is a small detail, not the main idea' } },
       { type: 'sort', q: 'Boys sum up "Moving Day". Sort each summary.', bins: ['Good summary', 'Lots of details', 'Only one detail'],
@@ -522,7 +522,7 @@
       { type: 'evidence', q: 'The Beaver\'s Pond: which one is the best GIST?', look: 'who, what and why it matters',
         p: ['A beaver chews through a tree with its orange teeth.', 'A beaver builds a dam, and its pond gives many animals a home.', 'Teeth, branches, mud, stones, frogs, ducks, fish, herons, a lodge.', 'I think beavers are the best builders.'], a: 1,
         say: 'Challenge! Tap the best *GIST* of the beaver text.', how: 'Find *who*, *what*, and *why it matters*. Skip lists and opinions.' }],
-    done: 'The *short* one won. Your *GIST*: who, what, why, in about *15 words*.' });
+    done: 'Eli\'s *short* one won. Your *GIST*: who, what, why, in about *15 words*.' });
 
   NL('READ.FLU.L05.03', {
     hook: { kind: 'fact', pic: '🍨', t: 'Did you know? Good readers read *groups of words*, not one by one.', q: 'Which sounds more like talking?',
@@ -534,7 +534,7 @@
       { t: 'A *broken phrase* stops in the *middle* of an idea.', act: { type: 'sort', bins: ['Good phrase', 'Broken phrase'],
         cards: [['an old man', 0], ['in a wool cap', 0], ['man in a', 1], ['wool cap was', 1]],
         say: 'Good phrase, or broken? Say each one out loud.', how: 'Does it make sense *by itself*?' } },
-      { t: 'A *comma* tells your voice: *pause* a little.', act: { type: 'cloze', t: '"The water was calm and gray, and the tall ships rocked." Pause after ___', o: ['gray,', 'water', 'calm'], a: 'gray,',
+      { t: 'A *comma* tells your voice: *pause* a little.', act: { type: 'cloze', t: '"The water was calm and gray, and the tall ships rocked." Pause after ___', o: ['gray', 'water', 'calm'], a: 'gray',
         say: 'Find the *comma*. That is where you pause.', how: 'A *comma* is a short rest for your voice.' } },
       { who: { q: '"An old man in a wool cap was painting." Best scoops?', o: [['Tzvi Hirsch', 'An old / man in a / wool cap was / painting.'], ['Menachem', 'An old man / in a wool cap / was painting.']], a: 1,
         why: 'Tzvi Hirsch *broke* the phrases. Menachem kept groups *whole*.' } }],
@@ -544,14 +544,14 @@
         why: { q: 'Why is "the end of" broken?', o: ['It stops before the idea is done', 'It is too short', 'It has no comma'], a: 'It stops before the idea is done' } },
       { type: 'dictation', hear: 'Seagulls circled over the fishing boats, crying loudly for scraps.', w: ['Seagulls circled', 'over the fishing boats,', 'crying loudly', 'for scraps.'], extra: ['boats crying', 'circled over'],
         say: 'Listen to the seagull sentence. Build it in *scoops*.', how: 'Keep words that go together. The *comma* ends a scoop.' },
-      { type: 'evidence', q: 'The man smiled, handed him a small brush, and said, "Then show me the sky." Which scoops end with a comma?', look: 'a scoop that ends with a comma',
-        p: ['The man smiled,', 'handed him', 'a small brush,', 'and said,', '"Then show me the sky."'], a: [0, 2, 3],
-        say: 'Tap every scoop that ends with a *comma*.', how: 'Look for the *comma* at the end of each scoop.',
-        why: { q: 'Why pause after "and said,"?', o: ['The talking is about to start', 'It is a long word', 'The sentence is over'], a: 'The talking is about to start' } },
+      { type: 'evidence', q: 'When the sun rose over the harbor the gulls woke up, and Avrumi smiled. Where does your voice pause?', look: 'a place your voice rests',
+        p: ['after "sun"', 'after "harbor"', 'after "gulls"', 'after "up,"', 'after "and"'], a: [1, 3],
+        say: 'Tap every place your voice *pauses*. One has no comma!', how: 'Pause at a *comma*. Also pause where a long *opening phrase* ends.',
+        why: { q: 'Why pause after "harbor" with no comma?', o: ['The long "when" opening ends there', 'It is a long word', 'The sentence is over'], a: 'The long "when" opening ends there' } },
       { type: 'match', q: 'Each scoop answers a question.', pairs: [['on Sunday morning', 'When?'], ['to the harbor', 'Where?'], ['with a bag of sandwiches', 'With what?']],
         say: 'Match each scoop to the question it answers.', how: 'Each *phrase* answers one question: when, where, with what.' },
       { type: 'listen', hear: 'The water was calm and gray, and the tall ships rocked gently at the dock.',
-        o: ['The water was calm and gray, / and the tall ships / rocked gently / at the dock.', 'The water / was calm and / gray and the tall / ships rocked', 'The / water / was / calm'],
+        o: ['The water was calm and gray, / and the tall ships / rocked gently / at the dock.', 'The water / was calm and / gray, and the tall / ships rocked gently at / the dock.', 'The water was calm / and gray, and the / tall ships rocked gently at / the dock.'],
         a: 'The water was calm and gray, / and the tall ships / rocked gently / at the dock.',
         say: 'Challenge! Listen. Which shows the best scoops?', how: 'Keep groups *whole*. Pause at the *comma*.' }],
     done: '*Scoops* beat robots! Read in *phrases*, and *pause* at commas.' });
