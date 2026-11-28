@@ -430,6 +430,14 @@
     b.play[2] = { type: 'tiles', q: 'Add an example.', w: ['For example,', 'one foam cup', 'rode the belt', 'to the top.'], extra: ['said'],
       say: 'Build an *example* sentence.', how: '"For example," first. Then the one case.' };
     b.play[3].cards = b.play[3].cards.map(function (c) { return c[0] === 'For example, foam cups crowd the booms after rain.' ? ['For example, last Sunday one bottle floated all the way to the wheel.', 1] : c; });
+    b.hook.t = 'Mr. Trash Wheel cleans a Baltimore stream. Point: its belt lifts trash.';
+    Y[1].cards = Y[1].cards.map(function (c) { return c[0] === 'It has worked since 2014.' ? ['Mr. Trash Wheel has worked since 2014.', c[1]] : c; });
+    b.learn[2].who.q = 'Point: the trash barge is huge. Support: 40 feet, 9 tons, 2 cranes.';
+    D[0].pairs = D[0].pairs.map(function (p) { return p[0] === 'One kind only' ? ['Example', 'one case that shows the point'] : p; });
+    D[0].say = 'Match each *kind* of support to its meaning.'; D[0].how = 'Explains a word? Shows a picture? Exact words? One case?';
+    b.play[3] = { type: 'sort', q: 'Point: Mr. Trash Wheel cleans the stream. Name each kind.', bins: ['Quote', 'Example', 'Concrete detail'],
+      cards: [['Mr. Gross said, “The belt does the lifting.”', 0], ['“I watched it for an hour,” Yoni said.', 0], ['Last Sunday, one bottle floated all the way to the wheel.', 1], ['One rainy Monday, it caught a lost soccer ball.', 1], ['Wet cups drip as they ride the belt.', 2], ['The rakes clank and scrape.', 2]],
+      say: 'Quote, example, or detail? No signal words to help!', how: 'Exact words and a speaker: *quote*. One real case: *example*. What you see or hear: *detail*.' };
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L07.06']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;

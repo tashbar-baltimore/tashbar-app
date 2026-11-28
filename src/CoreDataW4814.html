@@ -325,6 +325,9 @@
     b.play[3] = { type: 'tiles', q: 'Add a ticking clock.', w: ['Ten minutes', 'to Yom Tov,', 'the frame', 'tipped over.'], extra: ['Also,'],
       say: 'Build a line that shows *time running out*.', how: 'Time left first. Then what goes wrong.' };
     b.play[2].pairs = [['The mats blow away.', 'no roof for Yom Tov'], ['A wall cracks.', 'the whole sukkah could fall'], ['Zaidy’s hands are too cold to tie.', 'no one can tie the mats back']];
+    Y[1].cards = Y[1].cards.map(function (c) { return c[0] === 'Fall, mats fly, neighbor fixes it.' ? ['Fall, mats fly, neighbor fixes it, then decorating.', c[1]] : c[0] === 'Lost speech, dead phone, then found.' ? ['Lost speech, phone dies, Abba finds it, then cake.', c[1]] : c; });
+    b.play[0].q = 'Benny’s story: wind hits Shimon’s sukkah. What comes next?';
+    b.play[2].pairs[2] = ['Zaidy’s hands are too cold to tie.', 'the mats stay loose all Yom Tov'];
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.ESSAY.L08.05']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
@@ -370,6 +373,9 @@
       p: ['It was a big night.', 'I was very nervous.', 'My knees knocked the shtender.', 'Everyone was there.'], a: 2,
       say: 'Tap the one *telling* detail.', how: 'Could it be in *any* story? Then it is general.' };
     D[1].q = 'One telling detail about the sukkah pole.'; D[1].how = 'What it was, what it did, then what it looked like.';
+    b.play[3] = { type: 'tiles', q: 'Show that Shimon is worried.', w: ['I checked', 'the oven clock', 'four times.'], extra: ['very worried'],
+      say: 'Build a detail that *shows* he is worried.', how: 'What does he do, again and again?' };
+    b.play[0].cards = b.play[0].cards.concat([['My sister’s paper chain snapped.', 0]]);
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.10']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;

@@ -323,6 +323,8 @@
     b.hook.t = 'Akiva’s body paragraphs: the log, then Rabbi Rosen, then the fact sheet.';
     b.learn[2].who.q = 'Shloime and Yehuda each plan Yoni’s toy drive piece. Which plan is *better*?';
     b.play[2].cards = b.play[2].cards.map(function (c) { return /^Twice as many donors/.test(c[0]) ? ['Ten parents drove the boxes to the families. (Gavriel’s chart)', 1] : c; });
+    b.play[2].cards = b.play[2].cards.map(function (c) { return /^Ten parents drove/.test(c[0]) ? ['Ten parents drove the boxes. (Gavriel’s chart)', 1] : c; });
+    b.play[3].steps = ['The library is full of readers.', 'Who comes to the library.', 'About 60 boys come each day.']; b.play[3].extra = ['The gym needs mats.'];
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.ESSAY.L09.04']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
