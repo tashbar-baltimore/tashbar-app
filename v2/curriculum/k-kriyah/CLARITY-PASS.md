@@ -169,3 +169,13 @@ Partner Match (phone): the five plain letters now stand in two rows (3 + 2), big
 | Partner Match (phone) | Long legs hung onto the next row. | More room between the rows; the waiting letters lower. |
 | Beat the sun | On a Chromebook the sun was off the top of the screen; the seventh waiting car was cut at the edge; waiting cars bigger than the train's. | The sun slides under the title bar; the waiting row fits; waiting cars smaller than the train's. |
 | Shabbos table (phone) | The big letter covered the table. | No props beside the big letter on a phone. |
+
+## Round 6 (a new reviewer; 12 games): 7 score 4; what changed for the other 5
+| Where | Finding | Change |
+|---|---|---|
+| Dot Builder (Unit 8 and the Unit 9 review) | Every Suf task was "already right", so he only tapped the big green check; nothing showed where Tuf's dot goes; the dot was small on a phone. | **Choice for Esti:** every Tuf/Suf task is one clear move: Suf starts with the dot inside (he takes it out), Tuf starts with the dot in the dish (he puts it in); no check button in the calm look; the place inside Tuf shows whenever the dot is out; a bigger dot on a phone; the four tasks are mixed. |
+| Look-Alike (Hei, Ches, Tuf) | "Each one goes in its own box" while Tuf and Suf share a box. | "Put each one in its box." |
+| Partner Match | Waiting letters stood right under the rings (looked already matched); a placed letter's roof hid behind the bar; the help carried only halfway (on a phone, onto a wrong ring). | Waiting letters well below the rings; placed letters lower; the hand carries all the way into the right ring. |
+| Unit 10 bonus train | "Before the sun goes down" while the sun never set. | **Choice for Esti:** no sun race in the calm look; the game is now called "Bonus: the long train". |
+| Find the Mistake | "Good job!" right after the grown-up's own demo. | "See? Yaakov made a mistake." |
+| Story ticks | A tick under a long-legged letter crossed its leg. | The tick sits under the letter's real bottom. |
