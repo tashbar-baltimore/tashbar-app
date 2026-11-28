@@ -129,7 +129,7 @@
         {t:'sort', p:'c45_trench', q:'Slow down, or read smoothly?', bins:[{id:'w', label:'Slow down'}, {id:'s', label:'Read smoothly'}],
           items:[{label:'the Mariana Trench', bin:'w'}, {label:'Jacques Piccard and Don Walsh', bin:'w'}, {label:'almost 36,000 feet down', bin:'w'}, {label:'Deep water is heavy.', bin:'s'}, {label:'but they kept going', bin:'s'}],
           h:'Is it a new name, a long word or a big number?', how:'Slow down for names, new words and numbers. Easy words go at talking speed.'},
-        {t:'pairs', p:'c45_trench', q:'Match each hard part to what your voice should do.', pairs:[['A long, new word', 'Read it in beats, then say it whole'], ['A big number', 'Say every part clearly'], ['A short, easy sentence', 'Read it at talking speed']],
+        {t:'pairs', p:'c45_trench', q:'Match each hard part to what your voice should do.', pairs:[['A long, new word', 'Read it in beats, then say it whole'], ['A big number', 'Every part clearly'], ['A short, easy sentence', 'Talking speed']],
           h:'What makes each one hard, or easy?', how:'Good readers change speed. Match the speed to the words.'},
         {t:'sort', p:'c45_trench', q:'Mistake Detective. Good pacing, or a mistake?', bins:[{id:'g', label:'Good pacing'}, {id:'m', label:'Mistake'}],
           items:[{label:'Slows down for "Mariana Trench," then speeds up again.', bin:'g'}, {label:'Reads "Deep water is heavy." at talking speed.', bin:'g'}, {label:'Races through "almost 36,000 feet" and says it wrong.', bin:'m'}, {label:'Reads every easy sentence word by word.', bin:'m'}, {label:'Reads the whole article at one speed.', bin:'m'}],
@@ -347,23 +347,27 @@
       learn: [
         { t: 'Each *paragraph* has one *big idea*. The rest are *examples*.', act: A(id, 'your', 2, {
           say: 'Tap the *big idea* of the last paragraph.', how: 'The big idea *covers* the other sentences. They are its *examples*.' }) },
-        { t: '*Key details* explain the idea. *Extras* are just fun.', act: A(id, 'do', 0, { q: 'Why the Tide Comes In',
+        { t: 'A *key detail* tells how or why. An *example* is one case. *Extras* are just fun.', act: A(id, 'do', 0, { q: 'Why the Tide Comes In',
           say: '*Keep* it in the summary, or *leave it out*?', how: 'Keep what *explains* the big idea. Leave out *extras*.' }) },
         { who: { q: 'Which is a summary of the tides article?', o: [['Yaakov', 'Crabs live in tide pools. Fundy rises forty feet.'], ['Noach', 'Tides rise and fall, mostly from the moon\'s pull.']], a: 1,
-          why: 'Yaakov lists *extras*. Noach keeps the *big idea*.' } }],
+          why: 'Yaakov lists *extras*. Noach keeps the *big idea*. And no *opinions*, like "coolest"!' } }],
       play: [
         A(id, 'your', 0, { cards: [['Tides rise and fall each day because of the moon\'s pull, and they matter to people.', 0], ['Crabs, snails and fishermen are at the beach.', 1], ['Tides are the coolest thing in the ocean.', 1], ['The moon pulls on the ocean.', 1]],
           why: { q: 'What is wrong with "The moon pulls on the ocean"?', o: ['It tells only one part of the article', 'It is an opinion', 'It is not true'], a: 'It tells only one part of the article' } }),
-        { type: 'tiles', q: 'Build a one-sentence summary of the tides article.', w: ['Tides rise', 'and fall each day,', 'mostly from', 'the moon\'s pull.'], extra: ['crabs in pools', 'Fundy is in Canada'],
-          say: 'Build the *summary*. Leave out the *extras*.', how: 'Keep the *big idea*. Crabs and Canada are *extras*.',
+        { type: 'tiles', q: 'Build a one-sentence summary of the tides article.', w: ['Tides rise', 'and fall each day,', 'mostly from', 'the moon\'s pull.'], extra: ['the wind\'s push.', 'crabs in pools'],
+          say: 'Build the *summary*. Leave out the *extras*.', how: 'Keep the *big idea*. What *causes* tides: the wind or the moon?',
           why: { q: 'Why leave out "crabs in pools"?', o: ['It is an extra, not a big idea', 'It is not true', 'It is too long'], a: 'It is an extra, not a big idea' } },
-        A(id, 'your', 3, { q: 'Why the Tide Comes In', how: 'What tides *are* first, then their *cause*, then why they *matter*.' })],
+        A(id, 'your', 3, { q: 'Why the Tide Comes In', how: 'Which idea does the article tell *first*?' }),
+        { type: 'evidence', q: 'Draft summary of the tides article. Tap the sentence to cut.', look: 'an opinion or an extra',
+          p: ['Tides rise and fall twice a day.', 'The moon\'s pull causes most of the tide.', 'I think tides are the coolest thing ever.', 'Tides matter to fishermen and families.'], a: 2,
+          say: 'Tap the sentence that does *not* belong.', how: 'A summary has no *opinions* and no *extras*.',
+          why: { q: 'Why cut it?', o: ['It is an opinion, not a big idea', 'It is not true', 'It is too short'], a: 'It is an opinion, not a big idea' } }],
       done: 'Forty feet was an *extra*. A summary keeps the *big ideas*.' }); })();
 
   (function () { var id = 'READ.COMP.L06.11';
     NL(id, {
       hook: { kind: 'guess', pic: '🚢', t: 'Dovid makes a clay boat. He adds *marbles*, one at a time.', q: 'How many marbles until it sinks?',
-        o: ['3', '12', '50'], pay: '*Twelve*! Each marble *caused* the boat to sit lower.' },
+        o: ['3', '12', '50'], pay: '*Twelve*! Each marble *caused* the boat to sit lower, until water poured in.' },
       learn: [
         { t: 'Three links: *cause and effect*, *sequence*, *comparison*.', act: A(id, 'do', 0, { q: 'Why a Steel Ship Floats', cards: [['The ship is wide. It pushes aside lots of water.', 0], ['First a clay ball, then a clay boat.', 1], ['The ball sank, but the boat floated.', 2], ['Each marble made the boat sit lower.', 0]],
           say: 'What *kind of link* is each one?', how: '*Makes* it happen? *Time order*? *Alike or different*?' }) },
@@ -375,8 +379,8 @@
         A(id, 'your', 0, { why: { q: 'Why is "Clay ball first, then clay boat" not cause and effect?', o: ['The ball did not make the boat float', 'There is no clay', 'It is a comparison'], a: 'The ball did not make the boat float' } }),
         A(id, 'your', 1, {}),
         A(id, 'your', 2, {}),
-        { type: 'sort', q: 'New text: the moon and the tides.', bins: ['Cause and effect', 'Sequence', 'Comparison'],
-          cards: [['The moon pulls, so the water bulges.', 0], ['First low tide, then high tide.', 1], ['The sun pulls less than the moon.', 2], ['The moon is close. Its pull is strong.', 0], ['Spring tides are huge. Neap tides are small.', 2]],
+        { type: 'match', q: 'New text: the moon and the tides.',
+          pairs: [['The moon pulls, so the water bulges.', 'Cause and effect'], ['First low tide, then high tide.', 'Sequence'], ['Spring tides are huge. Neap tides are small.', 'Comparison']],
           say: 'New text! Name each *link*.', how: 'No clue word? Ask: did one *make* the other happen?' }],
       done: 'Twelve marbles *caused* the sinking. Name the link: *cause*, *sequence* or *comparison*.' }); })();
 
@@ -390,30 +394,31 @@
         { who: { q: 'Why is a catfish not kosher?', o: [['Moishe', 'Because it has whiskers.'], ['Yosef', 'The text says: fins but no scales.']], a: 1,
           why: 'Whiskers are in the *text*, but not as the *reason*.' } },
         { t: 'Now the *shark*: find the text\'s *reason*.', act: { type: 'evidence', q: 'Why are shark points not kosher scales?', look: 'the reason in the text',
-          p: ['A shark\'s skin is covered with tiny hard points.', 'They cannot be scraped off without tearing the skin.', 'Sharks swim in every ocean.'], a: 1,
+          p: ['Fins are the thin flaps a fish uses to swim and steer.', 'A kosher scale can be scraped off with a knife or a fingernail.', 'A shark\'s skin is covered with tiny hard points that cannot be removed that way, so a shark is not kosher.'], a: 2,
           say: 'Tap the sentence that gives the *reason*.', how: 'Not what sharks *have*. Find *why* it does not count.' } },
         { t: 'Build it: *answer*, the text\'s *detail*, what it *shows*.', act: A(id, 'your', 2, { q: 'Why is a shark not kosher?',
           say: 'Build the *explanation* in order.', how: '*Answer*, then the text\'s *detail*, then what it *shows*.' }) }],
       play: [
         A(id, 'your', 0, { cards: [['A catfish has no scales at all.', 0], ['Shark points cannot be scraped off.', 0], ['Catfish are not kosher because they have whiskers.', 1], ['Sharks are not kosher because they are dangerous.', 1]], how: 'Does the text give this as the *reason*?', why: { q: 'How do you spot an outside guess?', o: ['You cannot point to it in the text', 'It uses the word because', 'It is about sharks'], a: 'You cannot point to it in the text' } }),
-        { type: 'order', q: 'Why should we ask before buying fish pieces?', steps: ['We should ask first.', 'The text says, "Without the skin, you cannot see the scales."', 'So we cannot check the signs ourselves.'], extra: ['Most fish in the store are kosher.'],
-          say: 'Build the *explanation*: answer, *text detail*, what it *shows*.', how: 'Start with the *answer*. The text\'s *words* come next. Leave out the *guess*.' },
+        { type: 'combine', a: 'A catfish has fins but no scales at all.', b: 'It is not kosher.', o: ['so', 'but', 'or'], j: 'so',
+          say: 'Join the *text detail* to the *answer*.', how: 'Does the second part happen *because of* the first?',
+          why: { q: 'What does "so" show here?', o: ['The text detail is the reason', 'The two facts are opposites', 'It is a choice'], a: 'The text detail is the reason' } },
         A(id, 'your', 4, { q: 'Challenge: a new text. Why are some tides extra big?', a: 2, p: ['Twice a day, the ocean creeps up the beach, and twice a day it slides back out.', 'The moon\'s pull moves the ocean\'s water.', 'When the sun and moon line up, their pulls add together, and the tides are extra high and extra low.', 'Fishermen leave the harbor when the tide is right.'], why: { q: 'What reason does it give?', o: ['The sun\'s and moon\'s pulls add together', 'The water is warmer', 'The fishermen go out'], a: 'The sun\'s and moon\'s pulls add together' } })],
       done: 'A shark\'s points do not come off: *not kosher*. Explain with the *text\'s own words*.' }); })();
 
   (function () { var id = 'READ.FLU.L06.03';
     NL(id, {
-      hook: { kind: 'challenge', pic: '🐢', t: 'One breath: "*Jacques Piccard* (zhahk pee-KAR) and Don Walsh, *1960*."', q: 'Did you trip?',
-        o: ['Yes, I tripped', 'No, it was easy', 'I went slow and got it'], pay: 'Going *slow* on names and numbers is the *smart* way. Then go *smooth*.' },
+      hook: { kind: 'challenge', pic: '🐢', t: 'One breath: "*Jacques Piccard* (zhahk pee-KAR) and Don Walsh, *1960*."', q: 'Which part tripped you: the name or the number?',
+        o: ['The name', 'The number', 'Neither: I went slow'], pay: 'Going *slow* on names and numbers is the *smart* way. Then go *smooth*.' },
       learn: [
         { t: '*Slow down* for new names, numbers and long words.', act: A(id, 'do', 0, { q: 'The Deepest Place on Earth',
           say: '*Slow down*, or read *smoothly*?', how: 'New *names* and big *numbers* are hard. Short, easy words are not.' }) },
-        { t: 'Each hard part has its own *fix*.', act: A(id, 'do', 1, { pairs: [['A long, new word', 'Read it in beats, then whole'], ['A big number', 'Say every part clearly'], ['A short, easy sentence', 'Read it at talking speed']],
+        { t: 'Each hard part has its own *fix*.', act: A(id, 'do', 1, { pairs: [['A long, new word', 'Beats, then whole'], ['A big number', 'Every part clearly'], ['A short, easy sentence', 'Talking speed']],
           say: 'Match each part to what your *voice* does.', how: '*Hard* parts go slow. *Easy* parts go at *talking speed*.' }) },
         { t: '*Listen*: a good reader *scoops* words into phrases.', act: { type: 'dictation', hear: 'In 1960, two explorers, Jacques Piccard and Don Walsh, tried anyway.', w: ['In 1960,', 'two explorers,', 'Jacques Piccard', 'and Don Walsh,', 'tried anyway.'], extra: ['1960, two', 'explorers Jacques'],
           say: 'Listen. Build the sentence in *phrases*.', how: 'Hear the *pauses*. Each phrase is one *scoop*.' } },
-        { who: { q: 'Ari races through "*36,000 feet*" and says it wrong. Now what?', o: [['Chaim', 'Skip it and keep going.'], ['Eli', 'Slow down. Say every part clearly.']], a: 1,
-          why: 'Hard parts need a *slower speed*, not a skip.' } }],
+        { who: { q: 'Ari reads to his Zeidy. He races "*36,000 feet*" and trips. Now what?', o: [['Chaim', 'Skip it and keep going.'], ['Eli', 'Slow down. Say every part clearly.']], a: 1,
+          why: 'Hard parts need a *slower speed*, not a skip. Find them *first*. Then *reread* the whole part.' } }],
       play: [
         A(id, 'your', 0, { why: { q: 'Why is reading every easy sentence word by word a mistake?', o: ['Easy parts should sound like talking', 'It is too fast', 'It skips words'], a: 'Easy parts should sound like talking' } }),
         A(id, 'your', 1, {}),
