@@ -16,7 +16,7 @@
         {q:'At the end, the hero comes home changed. How do we know he has changed?', o:['he does for someone else what was done for him','he forgets the trip','he never travels again'], how:'The return shows the change: the hero now gives what he was given.'}
       ],
       practice:[
-        {t:'order', q:'Put the stages of the journey pattern in order.', tiles:['the call','the departure','the guide','the tests','the return'], h:'Leave, learn, come back changed.'},
+        {t:'order', q:'Put Benny\'s stages in order.', tiles:['the call','the dark moment','the guide','the tests','the return'], h:'Leave, lose hope, get help, be tested, come back changed.'},
         {t:'pairs', q:'Match each part of Benny\'s story to its stage.', pairs:[['his brother\'s chasuna, far away','the call'],['Mr. Ashkenazi','the guide'],['asking strangers for a ride','the tests'],['sharing his apple with a younger boy','the return']], h:'Which stage does each moment play?'},
         {t:'sort', q:'Stage, or just a detail?', bins:[{id:'s',label:'a stage of the pattern'},{id:'d',label:'a detail'}], items:[{label:'the bus breaks down',bin:'s'},{label:'an old man offers help',bin:'s'},{label:'the bus seats are blue',bin:'d'},{label:'he packed two apples',bin:'d'}], h:'Does it move the hero along the journey?'},
         {t:'spotall', q:'Tap every sign that the hero has changed at the return.', cells:[{label:'he helps someone else the way he was helped',ok:true},{label:'he can do alone what he could not before',ok:true},{label:'he understands something new',ok:true},{label:'he gets home on time',ok:false}], h:'Change is inside the hero, not just on the map.'},
@@ -318,7 +318,7 @@
       { who: { q: 'Who is the *hero*: Benny or Mr. Ashkenazi?', o: [['Shmuel', 'Mr. Ashkenazi: he finds the train'], ['Tzvi', 'Benny: he asks and he helps']], a: 1,
         why: 'The *guide* shows the way. The *hero* walks it.' } },
       { t: '*Teach it back*: an old book, the same road. Tell your chavrusa.', act: { type: 'match',
-        pairs: [['A boy leaves home after his father dies', 'the call'], ['A Highland fighter shows him the way', 'the guide'], ['Shipwrecked, alone on an island', 'the dark moment'], ['He comes home and claims his house', 'the return']],
+        pairs: [['A boy leaves home after his father dies', 'the call'], ['A Highland fighter shows him the way', 'the guide'], ['Shipwrecked, alone on an island', 'the dark moment'], ['He returns and claims his family\'s house', 'the return']],
         say: 'Match the old book to the stages. Then teach it.', how: 'This book is 140 years old. Same *stages*, same *road*.' } }];
     b.play = [
       { type: 'sort', mis: true, bins: ['A stage of the road', 'Just a detail'], cards: [['The bus breaks down in the rain.', 0], ['He packed two apples.', 1], ['An old man offers help.', 0], ['He packed a bag of pretzels.', 1], ['He shares his apple at the end.', 0]],
@@ -347,7 +347,7 @@
         pairs: [['a voice-over of Benny', 'shows his thoughts'], ['cut the math test', 'fits the time'], ['soft, low music', 'tells us how to feel']],
         say: 'Match each film tool to its job. Then teach it.', how: 'Ask *why* the director made each change.' } }];
     Y[2].how = 'A film can show a *face*, or use a *voice-over*. Which moment is only in his mind?';
-    D[1].cards = D[1].cards.concat([['the husband and his brother become one driver', 0]]);
+    D[1].cards = D[1].cards.concat([['the husband and his brother become one driver', 0]]); D[1].how = 'Does the story still mean the same? Two people made one saves *time*.';
     b.play = [D[1],
       { type: 'listen', hear: 'The film cuts the suitcase. Benny just gets a ride from a family.', o: ['it breaks the meaning', 'it keeps the meaning', 'it fits the music'], a: 'it breaks the meaning',
         cap: 'Is this a good cut?', say: 'Judge this cut. Does the meaning survive?', how: 'Why did the family give him a *ride*?' },
@@ -371,8 +371,9 @@
       { type: 'sort', mis: true, bins: ['The story supports it', 'The story does not'], cards: [['Benny was never afraid on the trip.', 1], ['Help comes when you help others.', 0], ['Strangers are never helpful.', 1], ['Doing hard things grows you up.', 0]],
         say: 'Watch the trap! Does the story back it up?', how: 'Check the text. Did his voice come out *small*? Who helped him?' },
       Y[0], Y[2],
-      { type: 'match', pairs: [['Benny grew up on the trip.', 'He cut his last apple in half.'], ['Asking was hard for Benny.', 'He wanted to sit down and wait.'], ['The guide made Benny act.', '"You will not walk it. You will ask."']],
-        say: 'Match each claim to its best proof.', how: 'Which *moment* shows each claim?' }];
+      { type: 'listen', hear: 'Yehuda says the story means asking is weak. His proof: Benny wanted to sit down and wait.',
+        o: ['the text points the other way: he asks anyway', 'supported: that sentence is in the story', 'it is a summary'], a: 'the text points the other way: he asks anyway',
+        cap: 'Is his reading proved?', say: 'Check his proof against the whole story.', how: 'What did Benny *do* next?' }];
     Y[0].q = 'Which sentence tells, in Benny\'s own words, what he learned about asking?';
     Y[2].how = 'Did waiting help Benny, or did *asking*?';
     Y[2].p = Y[2].p.map(function (x) { return /luck/.test(x) ? 'Waiting quietly is always the safest choice.' : x; });
@@ -387,6 +388,9 @@
       { t: 'Plan it like a speaker. How should each line *sound*?', act: { type: 'storymap', slots: ['Keep the pace', 'A beat between each part', 'Long pause, then slowly'],
         cards: ['To our parents: thank you.', 'Check it. Be fair. Tell the truth.', 'Good. Now do it better.'],
         say: 'Build the speaker\'s plan for three lines.', how: 'Thanks: *keep the pace*. A list: a *beat* each. The last line: *pause*, then slowly. Mark it: / short pause, // long pause.' } },
+      { t: 'Pause *after* a big sentence, before a new *idea*. Mark it //.', act: { type: 'evidence',
+        q: 'Akiva: "It is a good promise for a whole life. So to my friends..." Where is the long pause?', p: ['after "a whole life."', 'after "So to my"', 'after "friends"'], a: 0,
+        look: 'the end of a big idea', say: 'Where does one idea end?', how: 'Finish the big *sentence*. Then pause.' } },
       { who: { q: 'How do you read "Check it. Be fair. Tell the truth."?', o: [['Yosef', 'All in one quick breath'], ['Ari', 'Each part strong, a beat between']], a: 1,
         why: 'A list is built to be *heard*. Give each part a *beat*.' } },
       { t: '*Teach it back*: order the practice steps. Tell your chavrusa.', act: Y[3] }];
