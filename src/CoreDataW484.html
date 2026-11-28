@@ -364,6 +364,7 @@
       q: 'What is wrong with his claim?', o: ['It is too big', 'It is too small', 'Nothing is wrong'],
       pay: 'Too *big*! Five did not come. "*Most* boys" fits the evidence.' };
     D[0].say = 'Qualified, or a *mistake*? Sort each claim.';
+    delete D[0].why;   /* a learn card has no reason button; the teach-back card below covers it */
     D[1].say = 'Match each big word to an *honest limit*.';
     b.learn = [
       { t: 'A claim comes in *three sizes*.', act: D[0] },
