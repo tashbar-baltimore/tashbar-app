@@ -355,7 +355,7 @@ Read-only inventory, built from the code on 2026-11-27. "L" = approximate line i
 
 ### 6. My work (GameMap `missions` + Today's list + Today's path + Rebbe picks)
 
-| [x] | Item | Opens with | What the boy sees / can do | Server | File / L | Test |
+| [ ] | Item | Opens with | What the boy sees / can do | Server | File / L | Test |
 |---|---|---|---|---|---|---|
 | [x] | My work page | `data-gmnav="missions"` (first home tile) | Header "MY WORK TODAY" / "TODAY'S LIST", "N of M done". Rows: done ✓ (Cleared / Done), live row "Your turn" (`data-gm=play`), next rows, "Nothing left at your level today. Tell your rebbe!", rebbe picks 📌 "FROM RABBI X · Picked for you", BONUS ROUND (Arcade open/locked), Treasure chest line, CTA ▶ Next / Play round n / Keep climbing | — | missionsHTML L823-837; plan L815 | run.js `o.rounds===3`, `o.live===1` (no-list boy); tests/lib/dailyplan.js `.page()` |
 | [x] | Today's list (Grade 2 up) | `window.tlDailyPlan(ws)` | One row per thing to cover ("2 Reading, 1 Writing, 1 Math, 1 Kodesh, 1 Science"). Rows turn ✓ on local mastery; the Arcade/party opens only when the server says `complete`; result line relabeled "Daily bonus · You finished today's list" | `tdlToday(token)` after sign-in and after every save | src/DailyPlanUI.html L1-48; DailyPlan.js L102 | tests/lib/dailyplan.js `.server()` and `.page(pg,map)` |
