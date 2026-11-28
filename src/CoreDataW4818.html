@@ -349,7 +349,10 @@
       { who: { q: '"A web page says the harbor has four trash wheels."', o: [['Hillel', 'Full credit'], ['Gershon', 'Vague credit: which page?']], a: 1,
         why: '"*A web page*" is *vague*. Name its *title*.' } },
       TEACHBACK('*Teach it back*: tell your chavrusa the signal phrases.', 'Book: the author, "In his book, Weiss explains that". Web page: its title. Interview: the person. Never just "a book" or "experts say".')];
-    b.play = [D[1], Y[0], Y[4], Y[3]];
+    b.play = [D[1], Y[0], Y[4],
+      { type: 'evidence', q: 'Gavriel’s paragraph on city water. Tap the fact with only vague credit.', look: 'a source no reader could find',
+        p: ['Nathan Weiss writes that rain and snow fill the reservoirs.', 'Engineer Haddad told The Beacon that workers test the water daily.', 'According to an article, the water mains are 100 years old.', 'The web page From Reservoir to Faucet says pipes carry it home.'], a: 2,
+        say: 'Tap the fact a reader could *not* check.', how: 'Which source has no *name* or *title*? "An article" is *vague*.' }];
     b.done = 'You *credit* every borrowed fact with a *signal phrase*.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.RES.L07.03']);
 
