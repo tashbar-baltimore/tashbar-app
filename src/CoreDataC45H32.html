@@ -644,7 +644,7 @@
       q: 'What job does this moment do?', o: ['Starts the trouble', 'Fixes the trouble', 'Ends the book'],
       pay: 'It *brings the problem*! Every *scene* in a chapter has a *job*.' };
     var M = D[1]; delete M.why; M.say = 'Give each scene its *job*.'; M.how = 'Start *trouble*, add *danger*, teach a *rule*, turn it, or leave a *question*?';
-    M.slots = M.slots.map(function (x) { return x === 'Scene 4: up to the lantern room' ? 'Scene 4: the call and the climb' : x; });
+    M.slots = M.slots.map(function (x) { return x === 'Scene 4: up to the lantern room' ? 'Scene 4: the Coast Guard says "light it"' : x; });
     Y[1].steps = Y[1].steps.map(function (x) { return x === 'Reb Shimon lights the backup lamp' ? 'The Coast Guard says "light it," and he climbs up' : x; });
     Y[2].o = ['When the Coast Guard says "light it"', 'When the beam goes dark', 'When the radio first crackles']; Y[2].a = Y[2].o[0];
     Y[2].how = 'Find where help starts: "Light the backup lamp immediately."';
@@ -653,7 +653,7 @@
     b.learn = [
       { t: 'Read Chapter 5. Notice where each *scene* changes.', act: { type: 'read', text: 'C45.B5.05',
         say: 'Open the book. Read Chapter 5.', how: 'Read every page. A new *scene* starts when the action changes.' } },
-      { t: 'Every *scene* has a *job*.', m: { type: 'scene', e: '🚲', t: 'Flat tire: brings the problem. Rain, and cheder is far: more danger. Zeidy drives up: the turn.' } },
+      { t: 'Every *scene* has a *job*.', m: { type: 'scene', e: '🚲', t: 'Flat tire: *the problem*. Rain, and cheder is far: more *danger*. Ima said, "Never ride in a storm": the *rule*. Zeidy drives up: the *turn*. Then thunder booms: a *hook*!' } },
       { t: 'Now Chapter 5: each *scene* has one *job*.', act: M },
       { who: { q: 'What *job* does Reb Shimon\'s talk do?', o: [['Moshe', 'It is about Shabbos.'], ['Yehuda', 'It explains the rule: why he may light the lamp.']], a: 1,
         why: '"About Shabbos" is a *topic*. A job says what it *adds*.' } }];
