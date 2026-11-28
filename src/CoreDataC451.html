@@ -503,16 +503,16 @@
       { who: { q: '"Dovid\'s bike chain was rusty. That is why he oiled it." Why did he oil it?', o: [['Shmuli', 'Right there'], ['Chaim', 'Think and search']], a: 1,
         why: '*That is why* points back. The reason, *rusty*, is in the sentence before.' } }];
     var T = Y[2]; T.q = 'Read: "On Friday the bakery is busy. The big oven gets very hot. Shabbos is coming. Everyone wants fresh challah." Why is the bakery busy?';
-    T.w = ['Shabbos is coming', 'and', 'everyone wants fresh challah.']; T.extra = ['the big oven gets very hot', 'the bakery is on Park Avenue'];
+    T.w = ['Shabbos is coming,', 'so', 'everyone wants fresh challah.']; T.extra = ['the big oven gets very hot', 'the bakery is on Park Avenue'];
     T.how = 'Join the *reason* and what *people want*. A true fact that does not say why is a trap.';
     if (T.why) T.why = { q: T.why.q, o: ['The reason and what people want are in different sentences', 'The answer is in the title', 'You can guess it'], a: 'The reason and what people want are in different sentences' };
-    var M = Y[0]; M.q = 'Read: "The clouds were dark. The radio said rain was coming." Why did Chaim bring an umbrella?'; M.cards = [['Clouds were dark and rain was coming', 0], ['Clouds were dark', 1], ['rain was coming', 1], ['dark clouds, so rain was coming', 0]];
-    M.how = 'Count the reasons in each card. One reason is the trap.';
+    var M = Y[0]; M.q = 'Read: "Chaim saw dark clouds. The radio said rain was coming." What did Chaim see, and what did he hear?'; M.cards = [['dark clouds and a rain report', 0], ['dark clouds', 1], ['the radio said rain', 1], ['he saw dark clouds and heard rain was coming', 0]];
+    M.how = 'The question asks *two* things. Does the card give *both*?';
     b.play = [M, T, { type: 'evidence', p: ['Erev Pesach, Tatty and Avi checked the house.', 'Avi held the candle.', 'Tatty used a feather and a spoon.', 'They found ten pieces of bread.', 'In the morning they burned them.'], a: [3, 4],
       q: 'What did they find, and what did they do with it?', look: 'what they found and did', say: 'Challenge! Tap every sentence that answers.', how: 'Find what they *found*. Then what they *did* with it.',
       why: { q: 'Why did you tap two sentences?', o: ['Each holds one piece of the answer', 'One sentence has it all', 'The first sentence is always right'], a: 'Each holds one piece of the answer' } }];
     b.play.push({ type: 'sort', q: 'Read: "Avi held the candle. Tatty used a feather and a spoon. They found ten pieces of bread. In the morning they burned them."',
-      bins: ['Right there', 'Think and search'], cards: [['Who held the candle?', 0], ['What did Tatty use?', 0], ['What did Avi and Tatty each do?', 1], ['What did they find, and what did they do with it?', 1]],
+      bins: ['Right there', 'Think and search'], cards: [['Who held the candle?', 0], ['What did Tatty use?', 0], ['What did Avi and Tatty each do?', 1], ['How many pieces did they burn, and when?', 1]],
       say: 'New questions! One sentence, or pieces from two places?', how: 'Find the key word. Does one sentence hold the *whole* answer?' });
     if (b.board) b.board.one = 'Right there = key word and answer in one sentence. Think and search = pieces from 2+ places.';
     b.done = 'Moshe gave only *half*. You find *every piece*: right there, or think and search.';
@@ -536,7 +536,7 @@
         say: 'Build a proof answer: claim, because, proof.', how: 'Start with the *claim*. Then *I know because*. Then the *proof*.' } }],
     play: [
       { type: 'sort', mis: true, q: 'Claim: "Friday is busy at the bakery."', bins: ['Proves it', 'Mistake: same topic only'],
-        cards: [['People line up outside before the door opens.', 0], ['Everyone wants fresh challah for Shabbos.', 0], ['The big oven heats up to four hundred degrees.', 1], ['His family owns the kosher bakery.', 1]],
+        cards: [['People line up outside before the door opens.', 0], ['The big oven heats up to four hundred degrees.', 1], ['His family owns the kosher bakery.', 1]],
         say: 'Mistake Detective: real proof, or just about the bakery?', how: 'Ask: does it show *busy*? Same topic is not enough.',
         why: { q: 'Why is "His family owns the kosher bakery" a mistake?', o: ['It is about the bakery, but it does not show busy', 'It is not in the story', 'It is too long'], a: 'It is about the bakery, but it does not show busy' } },
       { type: 'evidence', q: 'New text! Claim: squirrels help new trees grow.', look: 'that squirrels help trees grow',
@@ -554,8 +554,8 @@
     hook: { kind: 'wouldyou', pic: '🗼', t: 'You must prove why the stone tower was built.', q: 'Which would you pick?',
       o: ['Copy the book\'s exact words', 'Say the idea my own way'], pay: '*Both* work! A *quote* copies exactly. *Own words* keep the meaning.' },
     learn: [
-      { t: 'A *quote* copies the book\'s *exact words*.', act: { type: 'evidence', q: 'Text: "Today the pipe is empty." Tap the exact quote.', look: 'the exact quote',
-        p: ['"Today the pipe is dry."', '"Today the pipe is empty."', '"Now the pipe is empty."'], a: 1,
+      { t: 'A *quote* copies the book\'s *exact words*.', act: { type: 'evidence', q: 'Book: "Today the pipe is empty. Newer pumps do the work. But the tower still stands." Quote the line about the pipe.', look: 'the exact quote',
+        p: ['"Today the pipe is dry."', '"Now the pipe is empty."', '"Today the pipe is empty."', '"Today the pipes are empty."'], a: 2,
         say: 'Tap the quote copied *exactly*, word by word.', how: 'Check every word against the text. One change breaks a *quote*.' } },
       { t: '*Own words*: new words, the *same meaning*.', act: { type: 'match', pairs: [['"Today the pipe is empty."', 'There is no water in it now.'], ['"Newer pumps do the work."', 'New machines move the water.'], ['"People can see it from miles away."', 'You can see it from far off.']],
         say: 'Match each quote to the same idea in *own words*.', how: 'Read the quote. Find the line that *means the same*.' } },
@@ -569,14 +569,14 @@
         cards: [['"The builders did not want an ugly pipe"', 0], ['"sticking up over the city"', 0], ['"The builders did not like an ugly pipe"', 1], ['"The workers did not want an ugly pipe"', 1], ['"sticking out over the city"', 1]],
         say: 'Mistake Detective: copied exactly, or a changed word?', how: 'Check *every word* against the text. One change is a mistake.',
         why: { q: 'What is wrong with "The workers did not want"?', o: ['The text says builders, not workers', 'It is too long', 'It has no comma'], a: 'The text says builders, not workers' } },
-      { type: 'order', q: 'Text: "Its weight pushed it down and out through pipes." How did the water reach the kitchens? Quote it.', steps: ['The text says,', '"its weight pushed it down', 'and out through pipes."'], extra: ['and up to the roof."'],
-        say: 'Build a sentence with a quote.', how: '*The text says*, a comma, then the *exact words*.',
+      { type: 'order', q: 'Book: "Because the water stood so high, its weight pushed it down and out through pipes." How did water reach the kitchens?', steps: ['The text says,', '"its weight pushed it down', 'and out through pipes."'], extra: ['"its weight pushed it up', 'and out through tubes."'],
+        say: 'Build a quote. Pick the chunks that match the book exactly.', how: '*The text says*, then the *exact words*. One chunk has a changed word.',
         why: { q: 'Why must the words be exact?', o: ['A quote is the text\'s own words', 'It sounds better', 'It is shorter'], a: 'A quote is the text\'s own words' } },
       { type: 'evidence', q: 'Text: "Because the water stood so high, its weight pushed it down." Which is own words that stay true?', look: 'own words that stay true',
         p: ['The water was up high, so its weight pushed it down.', '"Because the water stood so high, its weight pushed it down."', 'The water was low, so pumps pushed it up.'], a: 0,
         say: 'Tap the *own words* that stay true.', how: 'No *quotation marks*, the *same meaning*, the same facts.',
         why: { q: 'Why not the one in quotation marks?', o: ['It is a quote, not own words', 'It is not true', 'It is too short'], a: 'It is a quote, not own words' } },
-      { type: 'cloze', q: 'Text: "On clear days people can see it from miles away."', t: 'The text says, "people can see it from ___ away."', o: ['far', 'miles', 'a long way'], a: 'miles',
+      { type: 'cloze', q: 'Book: "But the tower still stands, and on clear days people can see it from miles away."', t: 'Quote it: "on clear days people can see it from ___ away."', o: ['far', 'miles', 'a long way'], a: 'miles',
         say: 'Which word makes the quote *exact*?', how: 'All three mean the same. Only *one* is the book\'s word.' }],
     done: 'You can prove it *both* ways. *Quote* = exact words. *Own words* = same meaning.' });
 
@@ -590,13 +590,13 @@
       { t: 'Climb up: *clue*, then *what I know*, then the *inference*.', act: { type: 'storymap', slots: ['Clue', 'I know', 'Inference'],
         cards: ['The cloth is folded neatly.', 'A thief in a hurry does not fold.', 'The esrog was taken carefully.'], extra: ['A bird took the esrog.'],
         say: 'Build the *ladder*. Tap a card, then its rung.', how: 'Bottom: the *clue*. Middle: what *you know*. Top: the *inference*.' } },
-      { who: { q: 'The rebbe is gone. Where is he?', o: [['Akiva', 'He went home sick.'], ['Yosef Chaim', 'He is close by. His coat is here.']], a: 1,
-        why: 'No clue says *sick*. An inference stands on a *clue*.' } }],
+      { who: { q: 'The cloth still smells of lemons, strong and fresh. When was the esrog taken?', o: [['Akiva', 'Last week.'], ['Yosef Chaim', 'A short time ago.']], a: 1,
+        why: 'No clue says *last week*. The fresh *smell* says just now.' } }],
     play: [
-      { type: 'sort', mis: true, bins: ['Inference with a clue', 'Wild guess'], cards: [['He is close: his coat is here.', 0], ['It was taken carefully: the cloth is folded.', 0], ['A bird ate the esrog.', 1], ['The rebbe sold it.', 1]],
+      { type: 'sort', mis: true, bins: ['Inference with a clue', 'Wild guess'], cards: [['They ran hard at recess: their cheeks were red.', 0], ['It was taken carefully: the cloth is folded.', 0], ['A bird ate the esrog.', 1], ['The rebbe sold it.', 1]],
         say: 'Mistake Detective: inference with a clue, or wild guess?', how: 'Ask: which *clue* holds it up? No clue means a *guess*.',
         why: { q: 'Why is "A bird ate the esrog" a wild guess?', o: ['No clue in the text holds it up', 'It is too short', 'Birds never eat fruit'], a: 'No clue in the text holds it up' } },
-      { type: 'match', pairs: [['The cloth smells fresh.', 'It was just taken.'], ['Dovid turned pale.', 'He was frightened.'], ['A wet umbrella by the door.', 'It is raining.']],
+      { type: 'match', pairs: [['His hat hook is empty.', 'He wore his hat out.'], ['Dovid turned pale.', 'He was frightened.'], ['A wet umbrella by the door.', 'It is raining.']],
         say: 'Match each clue to its *inference*.', how: 'Add what *you know* from life to each clue.' },
       { type: 'storymap', q: 'Tzvi Hirsch yawned all morning. Flour was on his sleeve.', slots: ['Clue: tired', 'Clue: flour', 'I know', 'Inference'],
         cards: ['He yawned all morning.', 'Flour was on his sleeve.', 'Bakers use flour and start early.', 'He worked early at the bakery.'], extra: ['He went swimming.'],
@@ -643,13 +643,15 @@
     learn: [
       { t: 'First, cover the parts you *know*: *prefix* and *suffix*.', act: { type: 'parts', parts: ['re', 'mark', 'able'], extra: ['rem', 'ark'], mean: 'worth noticing',
         say: 'Build *remarkable*: prefix, base, suffix.', how: '*re-* at the front. *-able* at the back. *mark* in the middle.' } },
+      { t: 'A *part* carries meaning. A *beat* is one *vowel sound*.', act: { type: 'tiles', hear: 'remarkable', w: ['re', 'mark', 'a', 'ble'], extra: ['abl'],
+        say: 'Now clap *remarkable* in *beats*.', how: 'A suffix can have two beats: *-able* = a-ble. Four beats in all.' } },
       { t: 'Each *vowel sound* is one *beat*.', act: { type: 'tiles', hear: 'invention', w: ['in', 'ven', 'tion'], extra: ['vin'],
         say: 'Build *invention*, one *beat* at a time.', how: 'Say it slowly: in, ven, shun. One *vowel sound* each.' } },
       { who: { q: 'How do you break "disaster"?', o: [['Yehuda', 'dis-ast-er'], ['Nosson', 'dis-as-ter']], a: 1,
         why: 'Two consonants between vowels? *Split between* them: as-ter.' } }],
     play: [
       { type: 'sort', mis: true, bins: ['Right', 'Mistake'], cards: [['dis-as-ter', 0], ['re-mind-ers', 0], ['com-put-er', 0], ['dis-ast-er', 1], ['remi-nde-rs', 1], ['unb-el-iev-able', 1]],
-        say: 'Mistake Detective: is each word broken right?', how: 'Keep known parts *whole*. Every beat needs *one vowel* sound.',
+        say: 'Mistake Detective: is each word broken right?', how: 'Split between sounds, never inside one. Every beat needs *one vowel* sound.',
         why: { q: 'Why is "remi-nde-rs" a mistake?', o: ['The beat "rs" has no vowel', 'It is too short', 'It has too many beats'], a: 'The beat "rs" has no vowel' } },
       { type: 'match', pairs: [['direction', '-tion'], ['wonderful', '-ful'], ['unbelievable', 'un-'], ['basement', '-ment']],
         say: 'Match each long word to the part you *know*.', how: 'Look at the *start* and the *end* of each word.' },
