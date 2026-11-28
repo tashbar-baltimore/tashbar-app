@@ -121,7 +121,7 @@
       ],
       check:[
         {p:'c45_owls', q:'Which quote is copied exactly from the text?', o:['"The mouse never hears it coming."', '"The mouse never hears the owl."', '"The mouse never hears it come."']},
-        {p:'c45_owls', q:'Which is own words that stay true to the text?', o:['One ear is a little higher, so the owl can tell where a sound is.', '"One of its ears sits a little higher than the other."', 'Both ears sit at the same height, so the owl hears well.']},
+        {p:'c45_owls', q:'Which one uses own words that stay true to the text?', o:['One ear is a little higher, so the owl can tell where a sound is.', '"One of its ears sits a little higher than the other."', 'Both ears sit at the same height, so the owl hears well.']},
         {p:'c45_owls', q:'Which quote is copied exactly from the text?', o:['"They break up the air, so the wings do not whoosh."', '"They break up the air, so the wings do not swoosh."', '"They break the air, so the wings make no whoosh."']}
       ],
       re:[
@@ -545,7 +545,7 @@
         why: { q: 'Why not "They bury each nut in a different spot"?', o: ['It never says trees grow', 'It is not about squirrels', 'It is too short'], a: 'It never says trees grow' } },
       { type: 'match', q: 'The Sukkah on Glen Avenue', pairs: [['The sukkah took a long time.', 'It took them almost two hours.'], ['Yehuda worked hard.', 'Yehuda\'s arms ached.'], ['The sisters liked the dates.', 'They clapped and asked to eat one.']],
         say: 'Match each claim to the sentence that proves it.', how: 'Read the claim. Which sentence makes it *true*?' },
-      { type: 'order', q: 'Prove it: Tzvi Hirsch loves the bakery.', steps: ['Tzvi Hirsch loves the bakery.', 'I know because', 'he says the challah smell is worth it.'], extra: ['he wakes up at five.'],
+      { type: 'order', q: 'Book: "He is tired all morning, but he never complains. He says the smell of fresh challah is worth it." Prove it: Tzvi Hirsch loves the bakery.', steps: ['Tzvi Hirsch loves the bakery.', 'I know because', 'he says the challah smell is worth it.'], extra: ['he wakes up at five.'],
         say: 'Build a proof answer: claim, because, proof.', how: 'Waking early shows *hard work*. Which proof shows *love*?',
         why: { q: 'Why not "he wakes up at five"?', o: ['It shows hard work, not love', 'It is not in the story', 'It is too short'], a: 'It shows hard work, not love' } }],
     done: 'Zeidy smiled because Binyamin won. *Proof*: "It took you *seven games*."' });
@@ -650,7 +650,7 @@
       { who: { q: 'How do you break "disaster"?', o: [['Yehuda', 'dis-ast-er'], ['Nosson', 'dis-as-ter']], a: 1,
         why: 'Two consonants between vowels? *Split between* them: as-ter.' } }],
     play: [
-      { type: 'sort', mis: true, bins: ['Right', 'Mistake'], cards: [['dis-as-ter', 0], ['re-mind-ers', 0], ['com-put-er', 0], ['dis-ast-er', 1], ['remi-nde-rs', 1], ['unb-el-iev-able', 1]],
+      { type: 'sort', mis: true, bins: ['Right', 'Mistake'], cards: [['dis-as-ter', 0], ['re-mind-ers', 0], ['bas-ket', 0], ['dis-ast-er', 1], ['remi-nde-rs', 1], ['unb-el-iev-able', 1]],
         say: 'Mistake Detective: is each word broken right?', how: 'Split between sounds, never inside one. Every beat needs *one vowel* sound.',
         why: { q: 'Why is "remi-nde-rs" a mistake?', o: ['The beat "rs" has no vowel', 'It is too short', 'It has too many beats'], a: 'The beat "rs" has no vowel' } },
       { type: 'match', pairs: [['direction', '-tion'], ['wonderful', '-ful'], ['unbelievable', 'un-'], ['basement', '-ment']],
