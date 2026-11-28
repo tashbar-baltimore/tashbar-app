@@ -384,7 +384,10 @@ export function startGame(cfg) {
   function pick(cx, cy) {
     ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); (syncCam(), ray.setFromCamera(ndc, camera));
     const hits = ray.intersectObjects(shapes.filter(o => o.g.visible && !o.inBox).map(o => o.mesh), false);
-    return hits.length ? hits[0].object.userData.shape : null;
+    if (hits.length) return hits[0].object.userData.shape;
+    if (cfg.sortBy !== 'size') return null;   /* only where small pieces must be grabbed (size sorting); elsewhere a near miss must never grab the piece next door */
+    let best = null, bd = 1e9; shapes.forEach(o => { if (!o.g.visible || o.inBox || o.busy || !o.mesh) return; const p = toScreen(o.g.getWorldPosition(new THREE.Vector3())), d = Math.hypot(p.x - cx, p.y - cy); if (d < bd) { bd = d; best = o; } });
+    return bd < 48 ? best : null;   /* review 8: a finger near a small piece still grabs it (small pieces were 35-48 px and needed an exact hit) */
   }
   const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.25), hitP = new THREE.Vector3();
   function onPlane(cx, cy) { ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); (syncCam(), ray.setFromCamera(ndc, camera)); return ray.ray.intersectPlane(dragPlane, hitP) ? hitP.clone() : null; }
@@ -1207,7 +1210,7 @@ export function startGame(cfg) {
         }
         if (!bonus) W.misses++; chime(false);
         placeAt(o, z).then(() => {
-          const steps = ['Oops! That is ' + ZWORD[z] + ' the bridge.', () => { showRing(R.where, true); showHandAt(toScreen(zoneWorld(R.where))); W.posHand = (W.posHand || 0) + 1; return wait(300); }, cap(ZWORD[R.where]) + ' is here.', () => { if (!SHOT) hand.style.display = 'none'; return goHome(o).then(() => { o.busy = false; }); }];
+          const steps = ['Oops! That is ' + ZWORD[z] + ' the bridge.', () => { showRing(R.where, true); showHandAt(toScreen(zoneWorld(R.where))); W.posHand = (W.posHand || 0) + 1; return wait(300); }, ({ top: 'Here is on top.', under: 'Here is under.', left: 'Here is next to it.', right: 'Here is next to it.', front: 'Here is in front.', behind: 'Here is behind.' })[R.where], () => { if (!SHOT) hand.style.display = 'none'; return goHome(o).then(() => { o.busy = false; }); }];
           if (W.misses >= 2 && !help.done && !bonus) { help.done = true; steps.push(cfg.remember); }
           steps.push(...ask);
           allow = false; play(steps).then(() => { if (onDrop) allow = true; });
@@ -1657,6 +1660,9 @@ export function startGame(cfg) {
       const lines = cfg.wrong(o, bi);
       goHome(o).then(() => {
         const steps = [lines[0]];
+        if (cfg.sortBy === 'size' && o.box >= 0) { const twin = shapes.find(q => q !== o && q.k === o.k && q.box >= 0 && q.box !== o.box && q.g.visible);   /* review 8: the piece and its same-kind twin throb in turn ("Small." "Big."), so he SEES why, then the hand shows the box */
+          if (twin) { const th = q => () => { const s0 = q.g.scale.x; plink(); return tween(800, k => q.g.scale.setScalar(s0 * (1 + 0.25 * Math.sin(Math.PI * 2 * k) * (1 - k * 0.3)))).then(() => q.g.scale.setScalar(s0)); };
+            steps.push(th(o), cap(cfg.boxes[o.box].word) + '.', th(twin), cap(cfg.boxes[twin.box].word) + '.'); } }
         const why = cfg.mode === 'clues' ? clueWhy(o) : null; if (why) steps.push(...why);
         const clueNoCorners = cfg.mode === 'clues' && !/corner/i.test(cfg.clues[clueN].say.join(' '));   /* a clue about sides or round: counting corners would not show why */
         if (!why && clueNoCorners && o.marks.length && /side/i.test(cfg.clues[clueN].say.join(' '))) steps.push('Look at its sides.', ...sideSteps(o));   /* the clue was about sides: show its sides */
@@ -1707,9 +1713,7 @@ export function startGame(cfg) {
         const y0 = o.g.position.y; return tween(300, k => { o.g.position.y = y0 + Math.sin(Math.PI * k) * 0.5; }); }, NUMS[j]));
       if (cfg.countTags) steps.push(() => { const bx = boxAt(i); const bt = numTag(items.length, new THREE.Vector3(bx.x, 2.45 + (tagRows(i, items.length).rows - 1) * 0.5, bx.z + 0.3), true); bigTags[i] = bt; tags.push(bt); pop(); });   /* the last number says how many: one big number for the whole box (K-CLARITY-RULES 8, 12) */
       steps.push(cap(WORDS[items.length]) + ' ' + word + '!');
-      if (cfg.countTags) steps.push(() => wait(500), () => {   /* review 7: the last box's things go back in too, so at "which box has more" both groups are in their boxes, each with its big number */   /* review 5: this box's things go back in before the next box is counted, so two count rows never crowd or hide each other (rule 8) */
-        (rowTags[i] || []).forEach(t => scene.remove(t)); rowTags[i] = [];
-        return Promise.all(countBack.filter(c => items.includes(c[0])).map(([o, p, s0]) => { const s1 = o.g.scale.x, b0 = o.busy; o.busy = true; if (s1 !== s0) tween(300, k => o.g.scale.setScalar(s1 + (s0 - s1) * k)); return moveTo(o, p, 360, 0.4).then(() => { o.busy = b0; }); })); }); });
+      });   /* review 8: the counted rows stay out, each in front of its own box and apart (they never reach under the box next door), until he answers "which box has more"; then they go back in */
     const most = counts.reduce((b, c, i) => (c.length > counts[b].length ? i : b), 0);
     return play(steps).then(ok => { if (!ok) return false; return new Promise(done => {
       setName('count'); W.countAnswer = most; task = [cfg.mostAsk];
@@ -1767,7 +1771,7 @@ export function startGame(cfg) {
     if (!M.where && !M.measure && !M.balance && !M.wide) { d.g.position.set(0.7, 2.05, 0.9); d.g.scale.setScalar(0.01); }
     if (cfg.sortBy && M.claimBox != null && d.g) { const b = boxAt(M.claimBox); d.g.position.x = b.x; }   /* the piece floats over the box the friend names, so the words match the picture (review 3) */
     if (M.wide) { friend.position.copy(mendyAt()); if (PAINTED && PATTERNED) friend.position.add(new THREE.Vector3(0.75, 0, 1.9)); if (tall) friend.position.set(-0.95, 0, 2.6); friend.rotation.set(tall ? -0.6 : 0, tall ? -0.35 : 0.5, 0); if (PATTERNED && !tall) { friend.position.set(4.3, 0, 1.0); friend.rotation.set(0, -0.5, 0); friend.userData.mirror = true; }   /* review 4: at the train's right end, facing it, his hand pointing at the cars (he was cut off at the edge, pointing away) */ friend.visible = true; mendy.visible = false; }   /* M.wide: the friend stands where Mendy stood, in front of the whole train, never hidden behind it */
-    else if (M.where || M.measure || M.balance) { friend.position.set(M.measure ? (tall ? 1.7 : 3.0) : (tall ? -1.6 : -3.4), 0, M.measure && !tall ? 0.9 : tall ? 2.6 : 1.4);   /* measuring: he stands on the right, never on the start line the question is about (review 2) */ friend.rotation.y = M.measure ? -0.5 : 0.5; friend.userData.mirror = !!M.measure;   /* on the right his picture is mirrored, so his hand points at the scarves */ friend.visible = true; mendy.visible = false; }
+    else if (M.where || M.measure || M.balance) { friend.position.set(M.measure ? (tall ? 1.7 : 3.0) : (tall ? (M.where ? -0.45 : -1.6) : -3.4), 0, M.measure && !tall ? 0.9 : tall ? (M.where ? 2.2 : 2.6) : 1.4);   /* review 8: on a phone Eli stood outside the picture; now low left, in view */   /* measuring: he stands on the right, never on the start line the question is about (review 2) */ friend.rotation.y = M.measure ? -0.5 : 0.5; friend.userData.mirror = !!M.measure;   /* on the right his picture is mirrored, so his hand points at the scarves */ friend.visible = true; mendy.visible = false; }
     else { friend.position.set(-1.3, 0, 0.6); friend.rotation.y = 0.35; friend.visible = true;
       if (side) d.g.position.x = M.join ? -0.1 : (tall ? 0.35 : 0.6);   /* big and small: clear of the friend */
       if (M.alignBottoms && side) { d.g.scale.setScalar(p[2] || 1.15); side.g.scale.setScalar(M.beside[2] || 0.5); d.g.updateMatrixWorld(true); side.g.updateMatrixWorld(true); const a = new THREE.Box3().setFromObject(d.g), b = new THREE.Box3().setFromObject(side.g); side.g.position.y += a.min.y - b.min.y; d.g.scale.setScalar(0.01); side.g.scale.setScalar(0.01); }   /* big and small: both balls sit on the same line, so only their size differs (review 3: the small ball looked farther away) */

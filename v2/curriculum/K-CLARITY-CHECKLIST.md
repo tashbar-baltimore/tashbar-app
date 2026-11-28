@@ -318,3 +318,14 @@ Choices made in round 7:
 | Where is it?: "Mendy built a bridge", but Mendy is not on screen (g) | "Here is a bridge under the sea." |
 | Big and small: pieces shrank to half size in a box, so the big ball looked hardly bigger than a loose small one (7) | Pieces keep most of their size in the box and spread to the box's own size |
 | Big and small: at "Which box has more?" one group was heaped in its box and the other stood outside (7, 12) | Both groups go back in their boxes, each with its big number; "Which box has more toys?" ... "Five is more than three." |
+
+**Round 8 scores (a fresh reviewer):** Where is it? 4, Big and small 3.
+
+**Round 9 fixes:**
+| What the reviewer saw (rule) | What changed |
+|---|---|
+| Where is it?: the help said "On top of is here." / "In front of is here." (g) | "Here is on top." / "Here is in front." / "Here is next to it." ... |
+| Where is it? (phone): Eli was outside the picture while his words were spoken (g) | He stands at the left, in view |
+| Big and small: small pieces (35-48 px) needed an exact hit to grab (13) | In size sorting a finger near a small piece (48 px) still grabs it; nowhere else, so a near miss never grabs the piece next door |
+| Big and small: at "Which box has more toys?" the counted things were back in the box, overlapping (8) | The counted rows stay out, each in front of its own box and apart, until he answers |
+| Big and small: a wrong sort showed where, not why (16) | The piece and its same-kind twin throb in turn ("Small." "Big."), then the hand shows the box |
