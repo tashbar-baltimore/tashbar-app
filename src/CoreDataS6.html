@@ -213,6 +213,8 @@
      Book and proof activities are kept. The learn cards build a picture as he reads (docs/visual-plans/S.U06.md): the regions map,
      the latitude and longitude grid, the colonies map and the timelines. Words in *stars* are key words. */
   var MAPHOW = 'Read the line from the book. Use the compass. Tap the place it names.';
+  /* a learn card plays its activity guided; the "tap the reason" step belongs in Try it, so learn copies drop it */
+  var LRN = function (x) { var c = {}; Object.keys(x).forEach(function (k) { if (k !== 'why') c[k] = x[k]; }); return c; };
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
     b.hook = { kind: 'oddone', pic: '🗺️', t: 'Florida, Georgia, Arizona. One is not like the others.', q: 'Which one does not belong?',
       o: ['Florida', 'Georgia', 'Arizona'], pay: '*Arizona*! It is in the dry *Southwest*. The other two are in the warm *Southeast*.' };
@@ -265,7 +267,7 @@
       { t: 'Build the *timeline*. *Expelled* means forced to leave.', act: line },
       { who: { q: 'Who first sailed all the way *around the world*?', o: [['Avrumi', 'Columbus, in 1492'], ['Tzvi Hirsch', 'Magellan’s crew, by 1522']], a: 1,
         why: 'Columbus crossed *one* ocean. Magellan’s crew went all the way *around*.' } },
-      { t: '*Explorers* looked for new *routes* to Asia.', act: D[1] }];
+      { t: '*Explorers* looked for new *routes* to Asia.', act: LRN(D[1]) }];
     Y[1].cards = Y[1].cards.map(function (c) { return c[0] === 'Spain made every Jew leave that same year' ? ['Spain expelled every Jew that same year', 0] : c; });
     Y[1].how = 'Remember who went around the world, and who already lived in America. *Expelled* means forced to leave.';
     Y[3].q = 'Which sentence tells WHY explorers sailed by sea?'; Y[3].look = 'the reason they went by sea';
@@ -332,7 +334,7 @@
       { t: 'Find where they landed: *New Amsterdam*.', act: map },
       { who: { q: 'Which is the oldest *shul building* in America?', o: [['Nosson', 'Lloyd Street, in Baltimore'], ['Yehuda', 'Touro, in Newport']], a: 1,
         why: 'Touro opened in *1763*. Lloyd Street is the oldest in *Maryland*.' } },
-      { t: '*Asser Levy* stood up. *Peter Stuyvesant* wanted them gone.', act: D[1] }];
+      { t: '*Asser Levy* stood up. *Peter Stuyvesant* wanted them gone.', act: LRN(D[1]) }];
     Y[2].why = { q: 'Why did standing guard matter to him?', o: ['It meant being treated the same', 'It paid a lot of money', 'It made him the governor'], a: 'It meant being treated the same' };
     b.play = [Y[1], line, Y[2], Y[3]];
     b.done = 'You know the brave *first Jews* of America. They kept the *Torah*, and they stayed!';
