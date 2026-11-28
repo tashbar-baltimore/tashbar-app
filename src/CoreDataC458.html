@@ -347,21 +347,21 @@
       learn: [
         { t: 'Each *paragraph* has one *big idea*. The rest are *examples*.', act: A(id, 'your', 2, {
           say: 'Tap the *big idea* of the last paragraph.', how: 'The big idea *covers* the other sentences. They are its *examples*.' }) },
-        { t: 'A *key detail* tells how or why. An *example* is one case. *Extras* are just fun.', act: A(id, 'do', 0, { q: 'Why the Tide Comes In',
+        { t: '*Keep* the how and why. *Leave out* extras.', act: A(id, 'do', 0, { q: 'Why the Tide Comes In',
           say: '*Keep* it in the summary, or *leave it out*?', how: 'Keep what *explains* the big idea. Leave out *extras*.' }) },
-        { who: { q: 'Which is a summary of the tides article?', o: [['Yaakov', 'Crabs live in tide pools. Fundy rises forty feet.'], ['Noach', 'Tides rise and fall, mostly from the moon\'s pull.']], a: 1,
-          why: 'Yaakov lists *extras*. Noach keeps the *big idea*. And no *opinions*, like "coolest"!' } }],
+        { who: { q: 'Which is a summary of the tides article?', o: [['Yaakov', 'Tides are the coolest! Crabs live in tide pools.'], ['Noach', 'Tides rise and fall, mostly from the moon\'s pull.']], a: 1,
+          why: 'Yaakov gives an *opinion* and *extras*. Noach keeps the *big idea*.' } }],
       play: [
-        A(id, 'your', 0, { cards: [['Tides rise and fall each day because of the moon\'s pull, and they matter to people.', 0], ['Crabs, snails and fishermen are at the beach.', 1], ['Tides are the coolest thing in the ocean.', 1], ['The moon pulls on the ocean.', 1]],
+        A(id, 'your', 0, { cards: [['Tides rise and fall, mostly from the moon\'s pull.', 0], ['Crabs and snails live at the beach.', 1], ['Tides are the coolest thing ever.', 1], ['The moon pulls on the ocean.', 1]],
           why: { q: 'What is wrong with "The moon pulls on the ocean"?', o: ['It tells only one part of the article', 'It is an opinion', 'It is not true'], a: 'It tells only one part of the article' } }),
         { type: 'tiles', q: 'Build a one-sentence summary of the tides article.', w: ['Tides rise', 'and fall each day,', 'mostly from', 'the moon\'s pull.'], extra: ['the wind\'s push.', 'crabs in pools'],
           say: 'Build the *summary*. Leave out the *extras*.', how: 'Keep the *big idea*. What *causes* tides: the wind or the moon?',
           why: { q: 'Why leave out "crabs in pools"?', o: ['It is an extra, not a big idea', 'It is not true', 'It is too long'], a: 'It is an extra, not a big idea' } },
         A(id, 'your', 3, { q: 'Why the Tide Comes In', how: 'Which idea does the article tell *first*?' }),
         { type: 'evidence', q: 'Draft summary of the tides article. Tap the sentence to cut.', look: 'an opinion or an extra',
-          p: ['Tides rise and fall twice a day.', 'The moon\'s pull causes most of the tide.', 'I think tides are the coolest thing ever.', 'Tides matter to fishermen and families.'], a: 2,
+          p: ['Tides rise and fall twice a day.', 'The moon\'s pull causes most of the tide.', 'The Bay of Fundy is in Canada.', 'Tides matter to fishermen and families.'], a: 2,
           say: 'Tap the sentence that does *not* belong.', how: 'A summary has no *opinions* and no *extras*.',
-          why: { q: 'Why cut it?', o: ['It is an opinion, not a big idea', 'It is not true', 'It is too short'], a: 'It is an opinion, not a big idea' } }],
+          why: { q: 'Why cut it?', o: ['It is an extra, not a big idea', 'It is not true', 'It is too short'], a: 'It is an extra, not a big idea' } }],
       done: 'Forty feet was an *extra*. A summary keeps the *big ideas*.' }); })();
 
   (function () { var id = 'READ.COMP.L06.11';
@@ -373,14 +373,14 @@
           say: 'What *kind of link* is each one?', how: '*Makes* it happen? *Time order*? *Alike or different*?' }) },
         { t: 'Build the *chain*: each link *causes* the next.', act: A(id, 'do', 1, { q: 'Why a Steel Ship Floats',
           say: 'Build the *link map*: each link causes the next.', how: 'Start with the *shape*. Ask: *because* of this, what happens?' }) },
-        { who: { q: 'Clay ball first, then a clay boat. The link?', o: [['Ezzy', 'Cause and effect'], ['Hillel', 'Sequence']], a: 1,
-          why: 'Coming *first* is not the same as *causing*.' } }],
+        { who: { q: 'He added marbles. Then it sank. *Sequence* or *cause*?', o: [['Ezzy', 'Sequence: one came first.'], ['Hillel', 'Cause: the marbles made it sink.']], a: 1,
+          why: 'Ask: did one *make* the other happen?' } }],
       play: [
         A(id, 'your', 0, { why: { q: 'Why is "Clay ball first, then clay boat" not cause and effect?', o: ['The ball did not make the boat float', 'There is no clay', 'It is a comparison'], a: 'The ball did not make the boat float' } }),
         A(id, 'your', 1, {}),
         A(id, 'your', 2, {}),
         { type: 'match', q: 'New text: the moon and the tides.',
-          pairs: [['The moon pulls, so the water bulges.', 'Cause and effect'], ['First low tide, then high tide.', 'Sequence'], ['Spring tides are huge. Neap tides are small.', 'Comparison']],
+          pairs: [['The moon is close. Its pull is strong.', 'Cause and effect'], ['Low tide comes. Six hours later, high tide.', 'Sequence'], ['Ocean tides are big. Lake tides are tiny.', 'Comparison']],
           say: 'New text! Name each *link*.', how: 'No clue word? Ask: did one *make* the other happen?' }],
       done: 'Twelve marbles *caused* the sinking. Name the link: *cause*, *sequence* or *comparison*.' }); })();
 
@@ -389,10 +389,10 @@
       hook: { kind: 'predict', pic: '🦈', t: 'A shark\'s skin is covered with tiny *scale-like* points.', q: 'Is a shark kosher?',
         o: ['Kosher', 'Not kosher', 'Can\'t tell'], pay: '*Not kosher*! Its points cannot come off, so they are not *scales*.' },
       learn: [
-        { t: 'Explain with the *text*, not a *guess*.', act: A(id, 'do', 0, { p: ['Behind the counter lay salmon, carp and whitefish.', 'A catfish has long whiskers and smooth skin.', 'A catfish has fins but no scales at all, so it is not kosher.', '"Which fish are kosher?" Yehuda asked.'], a: 2,
+        { t: 'Explain with the *text*, not a *guess*.', act: A(id, 'do', 0, { p: ['Behind the counter lay salmon, carp and whitefish.', 'Last week at the aquarium, I saw a shark and a long gray catfish.', 'A catfish has fins but no scales at all, so it is not kosher.', '"Which fish are kosher?" Yehuda asked.'], a: 2,
           say: 'Tap the sentence that *explains* why.', how: 'Find the sentence that says *why*, not just what it looks like.' }) },
         { who: { q: 'Why is a catfish not kosher?', o: [['Moishe', 'Because it has whiskers.'], ['Yosef', 'The text says: fins but no scales.']], a: 1,
-          why: 'Whiskers are in the *text*, but not as the *reason*.' } },
+          why: 'Whiskers are *not in the text*. That is a *guess*.' } },
         { t: 'Now the *shark*: find the text\'s *reason*.', act: { type: 'evidence', q: 'Why are shark points not kosher scales?', look: 'the reason in the text',
           p: ['Fins are the thin flaps a fish uses to swim and steer.', 'A kosher scale can be scraped off with a knife or a fingernail.', 'A shark\'s skin is covered with tiny hard points that cannot be removed that way, so a shark is not kosher.'], a: 2,
           say: 'Tap the sentence that gives the *reason*.', how: 'Not what sharks *have*. Find *why* it does not count.' } },
@@ -400,10 +400,12 @@
           say: 'Build the *explanation* in order.', how: '*Answer*, then the text\'s *detail*, then what it *shows*.' }) }],
       play: [
         A(id, 'your', 0, { cards: [['A catfish has no scales at all.', 0], ['Shark points cannot be scraped off.', 0], ['Catfish are not kosher because they have whiskers.', 1], ['Sharks are not kosher because they are dangerous.', 1]], how: 'Does the text give this as the *reason*?', why: { q: 'How do you spot an outside guess?', o: ['You cannot point to it in the text', 'It uses the word because', 'It is about sharks'], a: 'You cannot point to it in the text' } }),
-        { type: 'combine', a: 'A catfish has fins but no scales at all.', b: 'It is not kosher.', o: ['so', 'but', 'or'], j: 'so',
+        { type: 'combine', a: 'A catfish has fins but no scales at all.', b: 'It is not kosher.', o: ['so', 'because', 'but'], j: 'so',
           say: 'Join the *text detail* to the *answer*.', how: 'Does the second part happen *because of* the first?',
           why: { q: 'What does "so" show here?', o: ['The text detail is the reason', 'The two facts are opposites', 'It is a choice'], a: 'The text detail is the reason' } },
-        A(id, 'your', 4, { q: 'Challenge: a new text. Why are some tides extra big?', a: 2, p: ['Twice a day, the ocean creeps up the beach, and twice a day it slides back out.', 'The moon\'s pull moves the ocean\'s water.', 'When the sun and moon line up, their pulls add together, and the tides are extra high and extra low.', 'Fishermen leave the harbor when the tide is right.'], why: { q: 'What reason does it give?', o: ['The sun\'s and moon\'s pulls add together', 'The water is warmer', 'The fishermen go out'], a: 'The sun\'s and moon\'s pulls add together' } })],
+        A(id, 'your', 4, { q: 'Challenge: a new text. Why are some tides extra big?', a: 2, p: ['Twice a day, the ocean creeps up the beach, and twice a day it slides back out.', 'The moon\'s pull moves the ocean\'s water.', 'When the sun and moon line up, their pulls add together, and the tides are extra high and extra low.', 'Fishermen leave the harbor when the tide is right.'], why: { q: 'What reason does it give?', o: ['The sun\'s and moon\'s pulls add together', 'The water is warmer', 'The fishermen go out'], a: 'The sun\'s and moon\'s pulls add together' } }),
+        { type: 'order', q: 'Why is a catfish not kosher? Build the explanation.', steps: ['A catfish is not kosher.', 'The text says it has no scales.', 'A kosher fish needs fins and scales.'], extra: ['It has long whiskers.'],
+          say: 'Build it: *answer*, *text detail*, what it *shows*.', how: 'Start with the *answer*. Leave out the *guess*.' }],
       done: 'A shark\'s points do not come off: *not kosher*. Explain with the *text\'s own words*.' }); })();
 
   (function () { var id = 'READ.FLU.L06.03';

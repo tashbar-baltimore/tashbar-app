@@ -261,10 +261,10 @@
 
   (function () { var id = 'READ.LIT.L06.07';
     NL(id, {
-      hook: { kind: 'predict', pic: '🔥', t: '1904: a windy fire races across Baltimore toward a *stream*.', q: 'What happens at the water?',
+      hook: { kind: 'predict', pic: '🔥', t: '1904: a *windy* fire races across Baltimore toward a stream.', q: 'What happens at the water?',
         o: ['It jumps right over', 'It stops at the water', 'It turns into rain'], pay: 'It *stopped* at the stream! The *setting* shaped the story.' },
       learn: [
-        { t: 'The *setting* is where and when. Some details *make things happen*. Take one away. Does the story *change*?', act: A(id, 'do', 0, { q: 'The Fire Stops at the Water', cards: [['A strong winter wind', 0], ['Buildings built wall to wall', 0], ['Seagulls over the water', 1], ['The warehouse\'s brick front', 1]],
+        { t: 'The *setting* is where and when. Take a detail away. Does the story *change*?', act: A(id, 'do', 0, { q: 'The Fire Stops at the Water', cards: [['A strong winter wind', 0], ['Buildings built wall to wall', 0], ['Seagulls over the water', 1], ['The warehouse\'s brick front', 1]],
           say: 'Does each detail *shape* what happens?', how: 'Use the *what-if test*: take it away. Does the story change?' }) },
         { t: 'Follow the *chain*: the setting, then what it *caused*.', act: A(id, 'your', 2, { q: 'The Fire Stops at the Water',
           say: 'Build the fire\'s *chain*, in order.', how: 'Start with the *wind*. Ask: *because* of this, what happened?' }) },
@@ -287,7 +287,7 @@
       learn: [
         { t: 'Map it: each boy *before* and *after*.', act: A(id, 'your', 3, { q: 'Fast and Slow', extra: ['Reads fast, explains everything'],
           say: 'Fill in the *before and after* map.', how: 'Which boy? The *start* of the story, or the *end*?' }) },
-        { t: 'What *one* boy does changes the *other*.', act: A(id, 'do', 0, { q: 'Fast and Slow', cards: [['Binyamin asks, "What does it mean?"', 0], ['Tzvi Hirsch tells of his own wrong bracha.', 0], ['Tzvi Hirsch reads slowly at the siyum.', 1], ['Binyamin raises his hand first.', 1], ['Binyamin says, "Let\'s read it twice."', 0], ['Abba shows Moishy how to fix the chain.', 0]],
+        { t: 'What *one* boy does changes the *other*.', act: A(id, 'do', 0, { q: 'Fast and Slow', cards: [['Binyamin asks, "What does it mean?"', 0], ['Tzvi Hirsch tells of his own wrong bracha.', 0], ['Tzvi Hirsch reads slowly at the siyum.', 1], ['Binyamin raises his hand first.', 1], ['Binyamin says, "Let\'s read it twice."', 0]],
           say: 'What one boy *did*, or how the other *changed*?', how: 'An action *done to* the other boy is a *cause*. The *change* shows later.' }) },
         { who: { q: 'How do the boys change each other?', o: [['Avi', 'Tzvi Hirsch is fast, and Binyamin is slow.'], ['Dovi', 'Binyamin slows Tzvi Hirsch down. Tzvi Hirsch helps Binyamin take a chance.']], a: 1,
           why: 'Avi only *describes* them. Dovi shows *before and after*.' } }],
@@ -296,19 +296,19 @@
         A(id, 'your', 2, { why: { q: 'Who helped Binyamin change?', o: ['Tzvi Hirsch, by telling his own mistake', 'A prize from his rebbe', 'Nobody'], a: 'Tzvi Hirsch, by telling his own mistake' } }),
         A(id, 'your', 1, { q: 'What did each thing change?', pairs: [['"Let\'s read it twice."', 'Tzvi Hirsch slows down.'], ['Telling his own mistake', 'Binyamin dares to answer.'], ['A month of learning together', 'Both boys grow.']] }),
         { type: 'sort', q: 'New story: Moishy and Zeidy teach each other.', bins: ['Before the change', 'After the change'],
-          cards: [['Zeidy cannot use the tablet.', 0], ['Moishy has never played chess.', 0], ['Zeidy video-calls the family every week.', 1], ['Moishy wins at chess club.', 1]],
+          cards: [['Zeidy writes letters by hand.', 0], ['Moishy plays only checkers.', 0], ['Zeidy video-calls the family weekly.', 1], ['Moishy never loses at chess club now.', 1]],
           say: '*Before* the change, or *after*?', how: 'Before: how he was at the *start*. After: what he does *now*.' }],
       done: 'Fast and slow became *chavrusas*. Each boy *changed* the other.' }); })();
 
   (function () { var id = 'READ.LIT.L06.09';
     NL(id, {
-      hook: { kind: 'puzzle', pic: '⛰️', t: 'Plot puzzle: a wall falls. Dovid asks for help. The sukkah stands.', q: 'Which piece is the turning point?',
-        o: ['The wall falls', 'Dovid asks for help', 'The sukkah stands'], pay: '*Asking for help*! After that, things start to *get better*.' },
+      hook: { kind: 'puzzle', pic: '⛰️', t: 'Every story is a *mountain*: up, a top, then down.', q: 'Where is the biggest change?',
+        o: ['At the bottom', 'At the top', 'At the very end'], pay: 'At the *top*: the *turning point*! After it, things *change direction*.' },
       learn: [
-        { who: { q: 'What is the turning point of the sukkah story?', o: [['Mendy', 'A wall panel fell flat on the grass.'], ['Shimon', 'Dovid asks Abba, "Show me how."']], a: 1,
-          why: 'The wall is exciting, but the problem still *grows*. Asking *turns* it.' } },
         { t: 'A plot is a *mountain*: climb up, *turn*, come down.', act: A(id, 'do', 0, { q: 'The Sukkah in the Wind',
           say: 'Build the *plot mountain*. Each event in its place.', how: 'Climb up as the *problem grows*. The *turn* is at the top.' }) },
+        { who: { q: 'Akiva\'s dvar Torah: where does the story *turn*?', o: [['Mendy', 'He dreams the class is laughing.'], ['Shimon', 'He crumples his note: "I\'ll do it."']], a: 1,
+          why: 'The dream makes it *worse*. The crumpled note *turns* it.' } },
         { t: 'At the turn, things start to *get better*.', act: A(id, 'do', 1, {
           say: 'Tap the sentence where the story *turns*.', how: 'After the *turn*, the problem starts to get *fixed*.' }) }],
       play: [
