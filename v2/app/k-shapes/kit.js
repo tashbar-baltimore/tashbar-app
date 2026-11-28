@@ -1706,12 +1706,15 @@ export function startGame(cfg) {
       steps.push('The ' + word + ' box.');
       items.forEach((o, j) => steps.push(() => { pop(); if (cfg.countTags) {   /* review 4: each thing comes out and stands in a row in front of its box, apart from the others, with its own number over it: one number for one thing */
           const bx = boxAt(i), bs = (cfg.boxes[i] || {}).boxScale || 1, n = items.length, s0 = o.g.scale.x, wid = Math.max(...items.map(q => q.g.scale.x)) * 1.25;
-          const avail = BX.w * bs + (tall ? 0.2 : 0.7), same = cfg.sortBy === 'size', SP = tall ? 0.7 : 1.1;   /* review 9: sorting by size, every row has the SAME spacing, so five things make a longer row than three (one thing per step), whatever their size */
+          const avail = BX.w * bs + (tall ? 0.2 : 0.7), same = cfg.sortBy === 'size', SP = tall ? 0.95 : 1.1;   /* review 9: sorting by size, every row has the SAME spacing, so five things make a longer row than three (one thing per step), whatever their size */
           const sp = same ? SP : n > 1 ? Math.min(wid + 0.2, avail / (n - 1)) : 0, f = same ? Math.min(1, (SP - 0.12) / wid) : n > 1 && sp < wid + 0.1 ? Math.max(0.55, sp / (wid + 0.1)) : 1;
           const sz = s0 * f; let x0 = bx.x - sp * (n - 1) / 2; const hw = 0.62 * wid * f;
-          if (i > 0) { const pb = boxAt(i - 1), lim = pb.x + BX.w * ((cfg.boxes[i - 1] || {}).boxScale || 1) / 2 + 0.3 + hw; if (x0 < lim) x0 = lim; }   /* review 6: the row never starts under the box next door (a thing touching the big box looked like it belonged there) */
+          if (i > 0) { const pb = boxAt(i - 1), lim = pb.x + BX.w * ((cfg.boxes[i - 1] || {}).boxScale || 1) / 2 + 0.75 + hw;   /* review 10: a clear gap, so two rows never read as one row of eight */ if (x0 < lim) x0 = lim; }   /* review 6: the row never starts under the box next door (a thing touching the big box looked like it belonged there) */
           if (i < boxes.length - 1) { const nb = boxAt(i + 1), lim = nb.x - BX.w * ((cfg.boxes[i + 1] || {}).boxScale || 1) / 2 - 0.3 - hw; if (x0 + sp * (n - 1) > lim) x0 = Math.max(x0 - (x0 + sp * (n - 1) - lim), i > 0 ? x0 : -1e9); }
-          const at = new THREE.Vector3(x0 + sp * j, 0.62 * sz + 0.12, bx.z + BX.d * bs / 2 + 0.62 * wid * f + 0.3);
+          let rz = bx.z + BX.d * bs / 2 + 0.62 * wid * f + 0.3;
+          if (same && tall) { const maxN = Math.max(...counts.map(c => c.length)), z0 = Math.max(...boxes.map((b2, k) => boxAt(k).z + BX.d * ((cfg.boxes[k] || {}).boxScale || 1) / 2)) + 0.75;   /* review 10 (phone): side by side the rows ran off the screen; on a phone they stack, one under the other, starting at the same left edge, so each thing sits over its partner and the 5 row plainly goes further */
+            x0 = -SP * (maxN - 1) / 2; rz = z0 + i * 1.0; }
+          const at = new THREE.Vector3(x0 + sp * j, 0.62 * sz + 0.12, rz);
           countBack.push([o, o.g.position.clone(), s0]); o.inBox = false; const keepBusy = o.busy; o.busy = true;
           if (f !== 1) tween(300, k => o.g.scale.setScalar(s0 + (sz - s0) * k));
           return moveTo(o, at, 380, 0.5).then(() => { o.busy = keepBusy; o.inBox = true; o.g.rotation.set(0, 0, 0); const t = numTag(j + 1, at.clone().add(new THREE.Vector3(0, 0.62 * sz + 0.42, 0))); tags.push(t); (rowTags[i] = rowTags[i] || []).push(t); }); }

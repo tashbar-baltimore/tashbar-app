@@ -340,3 +340,25 @@ Choices made in round 7:
 | Lesson: a tap on the big ball when asked for the small one did nothing (i) | "Not that one. This one!": the small ball throbs and the hand points at it, then he tries again |
 | "It takes up lots of room" was abstract (b) | "This ball is big." / "This ball is small." |
 | Bonus: a lone purple circle had no small partner (e) | Removed; the bonus is the big and small cylinder |
+
+**Round 10 score (a fresh reviewer):** Big and small **4**.
+
+After round 10 (small, tested and looked at): the two counted rows have a clear gap (they could read as one row of eight); on a phone they stack, the big box's row over the small box's, from the same left edge, so each thing sits over its partner and the row of 5 plainly goes further (side by side, the 5 row ran off a phone screen).
+
+### Final scores, all 25 Kindergarten Shapes games (fresh reviewers who built none of it)
+| Unit | Game | Final |
+|---|---|---|
+| 1 | Find the circles, Find the triangles, Find the squares, Find the rectangles | 4, 4, 4, 4 |
+| 2 | The shape sorter, Count the corners | 4, 4 |
+| 3 | Fix the shape, Find the hexagons | 4, 4 |
+| 4 | Mystery shape, What comes next?, Copy and sing | 4, 4, 4 |
+| 5 | The solid shapes, Flat or solid? | 4, 4 |
+| 6 | Build with shapes | 4 |
+| 7 | Where is it? | 4 (round 8) |
+| 8 | Fix the pattern, Pattern train | 4, 4 (round 5) |
+| 9 | Sort by color, Big and small | 4 (round 5), 4 (round 10) |
+| 10 | Line them up | 4 (round 6) |
+| 11 | Heavy and light | 4 (round 5) |
+| 12 | Shape party 1, 2, 3, Graduation day | 4, 4, 4, 4 (round 6) |
+
+**Every game scores 4 or more.** None reached 5; the small points each reviewer still found are in the rounds above, with the choices made.
