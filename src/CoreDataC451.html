@@ -506,14 +506,14 @@
     T.w = ['Shabbos is coming', 'and', 'everyone wants fresh challah.']; T.extra = ['the big oven gets very hot', 'the bakery is on Park Avenue'];
     T.how = 'Join the *reason* and what *people want*. A true fact that does not say why is a trap.';
     if (T.why) T.why = { q: T.why.q, o: ['The reason and what people want are in different sentences', 'The answer is in the title', 'You can guess it'], a: 'The reason and what people want are in different sentences' };
-    var M = Y[0]; M.q = '"Why did Chaim bring an umbrella?"'; M.cards = [['Clouds were dark and rain was coming', 0], ['Clouds were dark', 1], ['rain was coming', 1], ['dark clouds, so rain was coming', 0]];
+    var M = Y[0]; M.q = 'Read: "The clouds were dark. The radio said rain was coming." Why did Chaim bring an umbrella?'; M.cards = [['Clouds were dark and rain was coming', 0], ['Clouds were dark', 1], ['rain was coming', 1], ['dark clouds, so rain was coming', 0]];
     M.how = 'Count the reasons in each card. One reason is the trap.';
     b.play = [M, T, { type: 'evidence', p: ['Erev Pesach, Tatty and Avi checked the house.', 'Avi held the candle.', 'Tatty used a feather and a spoon.', 'They found ten pieces of bread.', 'In the morning they burned them.'], a: [3, 4],
       q: 'What did they find, and what did they do with it?', look: 'what they found and did', say: 'Challenge! Tap every sentence that answers.', how: 'Find what they *found*. Then what they *did* with it.',
       why: { q: 'Why did you tap two sentences?', o: ['Each holds one piece of the answer', 'One sentence has it all', 'The first sentence is always right'], a: 'Each holds one piece of the answer' } }];
     b.play.push({ type: 'sort', q: 'Read: "Avi held the candle. Tatty used a feather and a spoon. They found ten pieces of bread. In the morning they burned them."',
-      bins: ['Right there', 'Think and search'], cards: [['Who held the candle?', 0], ['What did Tatty use?', 0], ['What did Avi and Tatty each do?', 1], ['What did they burn in the morning?', 1]],
-      say: 'New questions! One sentence, or pieces from two places?', how: 'Find the key word. Does one sentence hold the *whole* answer? *Them* points back.' });
+      bins: ['Right there', 'Think and search'], cards: [['Who held the candle?', 0], ['What did Tatty use?', 0], ['What did Avi and Tatty each do?', 1], ['What did they find, and what did they do with it?', 1]],
+      say: 'New questions! One sentence, or pieces from two places?', how: 'Find the key word. Does one sentence hold the *whole* answer?' });
     if (b.board) b.board.one = 'Right there = key word and answer in one sentence. Think and search = pieces from 2+ places.';
     b.done = 'Moshe gave only *half*. You find *every piece*: right there, or think and search.';
     delete b.do; delete b.your; delete b.ready; })(BITE['READ.COMP.L05.05']);
@@ -531,12 +531,12 @@
         cards: [['Slowly, a smile spread across his face.', 0], ['He reached over and shook Binyamin\'s hand.', 0], ['Zeidy leaned forward and looked at the board.', 1], ['Zeidy had won the last six games.', 1]],
         say: 'Every card is about Zeidy. Which ones *prove* proud?', how: 'Ask: does it *show* proud? Being about Zeidy is not enough.' } },
       { who: { q: 'Claim: Binyamin was careful. Which sentence proves it?', o: [['Refoel', '"He touched the rook, lifted it, and set it down."'], ['Ezra', '"Binyamin checked the move three times."']], a: 1,
-        why: 'Refoel\'s is only about the move. Ezra\'s shows *careful*.' } },
+        why: 'Lifting a piece is not careful. Checking *three times* is.' } },
       { t: 'Say it: claim, then *I know because*, then *proof*.', act: { type: 'order', q: 'Prove it: Zeidy was proud.', steps: ['Zeidy was proud.', 'I know because', 'a smile spread across his face.'], extra: ['Zeidy had a queen.'],
         say: 'Build a proof answer: claim, because, proof.', how: 'Start with the *claim*. Then *I know because*. Then the *proof*.' } }],
     play: [
       { type: 'sort', mis: true, q: 'Claim: "Friday is busy at the bakery."', bins: ['Proves it', 'Mistake: same topic only'],
-        cards: [['People line up outside before the door opens.', 0], ['Friday is the busiest day of the week.', 0], ['The big oven heats up to four hundred degrees.', 1], ['His family owns the kosher bakery.', 1]],
+        cards: [['People line up outside before the door opens.', 0], ['Everyone wants fresh challah for Shabbos.', 0], ['The big oven heats up to four hundred degrees.', 1], ['His family owns the kosher bakery.', 1]],
         say: 'Mistake Detective: real proof, or just about the bakery?', how: 'Ask: does it show *busy*? Same topic is not enough.',
         why: { q: 'Why is "His family owns the kosher bakery" a mistake?', o: ['It is about the bakery, but it does not show busy', 'It is not in the story', 'It is too long'], a: 'It is about the bakery, but it does not show busy' } },
       { type: 'evidence', q: 'New text! Claim: squirrels help new trees grow.', look: 'that squirrels help trees grow',
@@ -554,28 +554,29 @@
     hook: { kind: 'wouldyou', pic: '🗼', t: 'You must prove why the stone tower was built.', q: 'Which would you pick?',
       o: ['Copy the book\'s exact words', 'Say the idea my own way'], pay: '*Both* work! A *quote* copies exactly. *Own words* keep the meaning.' },
     learn: [
-      { t: 'A *quote* copies the book\'s *exact words*.', act: { type: 'tiles', q: 'Text: "Today the pipe is empty."', w: ['"Today', 'the', 'pipe', 'is', 'empty."'], extra: ['"Now', 'dry."'],
-        say: 'Copy the quote *exactly*, word by word.', how: 'Look at the text. Every word must *match*. Skip the look-alikes.' } },
+      { t: 'A *quote* copies the book\'s *exact words*.', act: { type: 'evidence', q: 'Text: "Today the pipe is empty." Tap the exact quote.', look: 'the exact quote',
+        p: ['"Today the pipe is dry."', '"Today the pipe is empty."', '"Now the pipe is empty."'], a: 1,
+        say: 'Tap the quote copied *exactly*, word by word.', how: 'Check every word against the text. One change breaks a *quote*.' } },
       { t: '*Own words*: new words, the *same meaning*.', act: { type: 'match', pairs: [['"Today the pipe is empty."', 'There is no water in it now.'], ['"Newer pumps do the work."', 'New machines move the water.'], ['"People can see it from miles away."', 'You can see it from far off.']],
         say: 'Match each quote to the same idea in *own words*.', how: 'Read the quote. Find the line that *means the same*.' } },
       { who: { q: 'Say it your way: "Newer pumps do the work."', o: [['Avrumi', '"New pumps do the job."'], ['Menachem', 'Modern machines move the water now.']], a: 1,
         why: 'Avrumi changed words *inside quotation marks*. Not allowed!' } },
-      { t: 'Own words must stay *true* to the text.', act: { type: 'sort', bins: ['True to the text', 'Changes the facts'],
-        cards: [['The tower hid a water pipe.', 0], ['Water flowed down to homes.', 0], ['Kings lived in the tower.', 1], ['It still pumps water today.', 1]],
+      { t: 'Own words must stay *true* to the text.', act: { type: 'sort', q: 'Text: "They wrapped it in a beautiful tower..." "Its weight pushed it... into people\'s kitchens." "Today the pipe is empty."', bins: ['True to the text', 'Changes the facts'],
+        cards: [['The tower hid a water pipe.', 0], ['The water\'s weight pushed it into homes.', 0], ['Kings lived in the tower.', 1], ['It still pumps water today.', 1]],
         say: 'Own words: *true*, or do they *change the facts*?', how: 'New words are fine. New *facts* are not.' } }],
     play: [
       { type: 'sort', mis: true, q: 'Text: "The builders did not want an ugly pipe sticking up over the city."', bins: ['Exact quote', 'Mistake: a word changed'],
         cards: [['"The builders did not want an ugly pipe"', 0], ['"sticking up over the city"', 0], ['"The builders did not like an ugly pipe"', 1], ['"The workers did not want an ugly pipe"', 1], ['"sticking out over the city"', 1]],
         say: 'Mistake Detective: copied exactly, or a changed word?', how: 'Check *every word* against the text. One change is a mistake.',
         why: { q: 'What is wrong with "The workers did not want"?', o: ['The text says builders, not workers', 'It is too long', 'It has no comma'], a: 'The text says builders, not workers' } },
-      { type: 'order', q: 'How did the water reach the kitchens? Quote it.', steps: ['The text says,', '"its weight pushed it down', 'and out through pipes."'], extra: ['and up to the roof."'],
+      { type: 'order', q: 'Text: "Its weight pushed it down and out through pipes." How did the water reach the kitchens? Quote it.', steps: ['The text says,', '"its weight pushed it down', 'and out through pipes."'], extra: ['and up to the roof."'],
         say: 'Build a sentence with a quote.', how: '*The text says*, a comma, then the *exact words*.',
         why: { q: 'Why must the words be exact?', o: ['A quote is the text\'s own words', 'It sounds better', 'It is shorter'], a: 'A quote is the text\'s own words' } },
       { type: 'evidence', q: 'Text: "Because the water stood so high, its weight pushed it down." Which is own words that stay true?', look: 'own words that stay true',
         p: ['The water was up high, so its weight pushed it down.', '"Because the water stood so high, its weight pushed it down."', 'The water was low, so pumps pushed it up.'], a: 0,
         say: 'Tap the *own words* that stay true.', how: 'No *quotation marks*, the *same meaning*, the same facts.',
         why: { q: 'Why not the one in quotation marks?', o: ['It is a quote, not own words', 'It is not true', 'It is too short'], a: 'It is a quote, not own words' } },
-      { type: 'cloze', t: 'The text says, "Today the pipe is ___."', o: ['dry', 'empty', 'bare'], a: 'empty',
+      { type: 'cloze', q: 'Text: "On clear days people can see it from miles away."', t: 'The text says, "people can see it from ___ away."', o: ['far', 'miles', 'a long way'], a: 'miles',
         say: 'Which word makes the quote *exact*?', how: 'All three mean the same. Only *one* is the book\'s word.' }],
     done: 'You can prove it *both* ways. *Quote* = exact words. *Own words* = same meaning.' });
 
@@ -583,7 +584,7 @@
     hook: { kind: 'notice', pic: '🧥', t: 'The rebbe is gone. But his *coat* still hangs on the hook.', q: 'Where do you think the rebbe is?',
       o: ['He went home', 'He is close by', 'He went on a trip'], pay: 'His coat is here, so he is *close by*. *Clue* + what you know!' },
     learn: [
-      { t: 'A *clue* is something the text *really says*.', act: { type: 'sort', q: 'The Missing Esrog', bins: ['Clue: the text says it', 'Not in the text'],
+      { t: 'A *clue* is something the text *really says*.', act: { type: 'sort', q: 'Text: "His black coat still hung on the hook. But the hook next to it, where his hat always hung, was empty."', bins: ['Clue: the text says it', 'Not in the text'],
         cards: [['His black coat still hung on the hook.', 0], ['The hook for his hat was empty.', 0], ['The rebbe went to buy lemons.', 1], ['The rebbe was angry.', 1]],
         say: 'Is it a *clue* from the text, or not?', how: 'Point to it in the story. Cannot find it? Not a *clue*.' } },
       { t: 'Climb up: *clue*, then *what I know*, then the *inference*.', act: { type: 'storymap', slots: ['Clue', 'I know', 'Inference'],
@@ -597,12 +598,12 @@
         why: { q: 'Why is "A bird ate the esrog" a wild guess?', o: ['No clue in the text holds it up', 'It is too short', 'Birds never eat fruit'], a: 'No clue in the text holds it up' } },
       { type: 'match', pairs: [['The cloth smells fresh.', 'It was just taken.'], ['Dovid turned pale.', 'He was frightened.'], ['A wet umbrella by the door.', 'It is raining.']],
         say: 'Match each clue to its *inference*.', how: 'Add what *you know* from life to each clue.' },
-      { type: 'storymap', q: 'Tzvi Hirsch yawned all morning. Flour was on his sleeve.', slots: ['Clue 1', 'Clue 2', 'I know', 'Inference'],
+      { type: 'storymap', q: 'Tzvi Hirsch yawned all morning. Flour was on his sleeve.', slots: ['Clue: tired', 'Clue: flour', 'I know', 'Inference'],
         cards: ['He yawned all morning.', 'Flour was on his sleeve.', 'Bakers use flour and start early.', 'He worked early at the bakery.'], extra: ['He went swimming.'],
         say: 'New clues! Build the ladder up to the top.', how: '*Clues* at the bottom. Then what *you know*. *Inference* on top.',
         why: { q: 'Which rung did you add yourself?', o: ['Bakers use flour and start early', 'Flour was on his sleeve', 'He yawned all morning'], a: 'Bakers use flour and start early' } },
       { type: 'evidence', q: 'Inference: it is very cold outside. Tap the two clues.', look: 'that it is cold outside',
-        p: ['Shloimy came in from the yard.', 'His nose was red and runny.', 'He pulled off his frosty gloves.', 'He put his backpack on the chair.', 'His baby brother was napping.'], a: [1, 2],
+        p: ['Shaul Dahan came in from the yard.', 'His nose was red and runny.', 'He pulled off his frosty gloves.', 'He put his backpack on the chair.', 'His baby brother was napping.'], a: [1, 2],
         say: 'Tap the *two clues* that hold up the inference.', how: 'Which sentences show *cold*? Skip what does not help.' }],
     done: 'The *coat* was the clue. You climbed up: the rebbe is *close by*.' });
 
@@ -611,12 +612,12 @@
       o: ['Embarrassed and hurt', 'Happy and proud', 'Sleepy'], pay: '*Pink cheeks* and silence show it: *embarrassed* and hurt.' },
     learn: [
       { t: 'Authors *show* feelings. They rarely *tell* them.', act: { type: 'evidence', q: 'How does Nosson feel? Find his body clues.', look: 'Nosson\'s body',
-        p: ['Nosson\'s cheeks turned pink.', 'He put the glass down on the rebbe\'s desk.', 'His shoulders were hunched up near his ears.', 'Yehuda looked at Nosson.', 'Binyamin sat next to Yehuda.'], a: [0, 2],
+        p: ['Nosson\'s cheeks turned pink.', 'He put the magnifying glass down on the rebbe\'s desk.', 'His shoulders were hunched up near his ears.', 'Yehuda looked at Nosson.', 'Binyamin sat next to Yehuda.'], a: [0, 2],
         say: 'Tap the *two body clues* about Nosson.', how: 'Look for his *face* and his *shoulders*.' } },
       { t: 'Clues come from the *body*, *actions* and *words*.', act: { type: 'sort', bins: ['Body', 'Action', 'Words'],
-        cards: [['His cheeks turned pink.', 0], ['He turned a page back.', 1], ['"Case closed."', 2], ['His face was red.', 0], ['He folded his arms.', 1]],
+        cards: [['His cheeks turned pink.', 0], ['He turned a page back.', 1], ['"Case closed."', 2], ['His face was red.', 0], ['He walked to his seat.', 1]],
         say: 'Is each clue the *body*, an *action*, or *words*?', how: 'A body part? Something he *does*? Something he *says*?' } },
-      { who: { q: '"Yehuda felt his stomach tighten." How does Yehuda feel?', o: [['Eli', 'He is hungry.'], ['Refoel', 'He feels uneasy.']], a: 1,
+      { who: { q: 'Tzvi Hirsch blamed Nosson. "Yehuda felt his stomach tighten." How does Yehuda feel?', o: [['Eli', 'He is hungry.'], ['Refoel', 'He feels uneasy.']], a: 1,
         why: 'Look at the *whole scene*. Blaming a friend is not hungry.' } },
       { t: '*Relieved* means the *worry is over*.', act: { type: 'match', pairs: [['Says "Phew!" and sits down', 'relieved'], ['Claps and cheers loudly', 'excited'], ['Face turns red, hides his eyes', 'embarrassed']],
         say: 'Match each clue to its *feeling*.', how: 'Picture a boy doing it. What does he *feel*?' } }],
@@ -625,13 +626,13 @@
         say: 'Mistake Detective: does the clue fit the feeling?', how: 'Check the clue *and* the scene. Does it really fit?',
         why: { q: 'Why is "tight stomach: hungry" a mistake?', o: ['The scene is tense, not about food', 'Stomachs are never tight', 'It is too long'], a: 'The scene is tense, not about food' } },
       { type: 'evidence', q: 'Who is excited for Akiva? Tap the clue.', look: 'who is excited for Akiva',
-        p: ['Akiva crossed the finish line first.', 'He bent over, out of breath.', 'His cousin Menachem jumped up and cheered.', 'The other runners walked slowly back.'], a: 2,
+        p: ['Akiva crossed the finish line first.', 'He bent over, out of breath.', 'His cousin Nissim jumped up and cheered.', 'The other runners walked slowly back.'], a: 2,
         say: 'Tap the clue that shows who is *excited* for Akiva.', how: 'Excited people *jump* and *cheer*. Who does that?',
         why: { q: 'What kind of clue was it?', o: ['An action', 'Words', 'A smell'], a: 'An action' } },
       { type: 'order', q: 'How does Nosson feel? Prove it.', steps: ['Nosson feels hurt', 'because he went silent', 'after he was blamed.'], extra: ['because he is new.'],
         say: 'Build a feeling answer with its *proof*.', how: 'The *feeling*, then *because*, then the *clue*.',
         why: { q: 'Why add "after he was blamed"?', o: ['The scene shows why he feels it', 'It makes it longer', 'It is a rule'], a: 'The scene shows why he feels it' } },
-      { type: 'storymap', q: 'Dovi saw his test mark. His shoulders dropped. He smiled and said, "Phew!"', slots: ['Body clue', 'Words clue', 'Feeling'],
+      { type: 'storymap', q: 'Eliyahu saw his test mark. His shoulders dropped. He smiled and said, "Phew!"', slots: ['Body clue', 'Words clue', 'Feeling'],
         cards: ['His shoulders dropped.', '"Phew!"', 'relieved'], extra: ['angry'],
         say: 'Build the feeling from the *clues*.', how: 'A *body* clue, a *words* clue. What feeling do they add up to?' }],
     done: 'Pink cheeks *showed* it: Nosson felt *embarrassed*. You read the *clues*.' });
@@ -652,10 +653,10 @@
         why: { q: 'Why is "remi-nde-rs" a mistake?', o: ['The beat "rs" has no vowel', 'It is too short', 'It has too many beats'], a: 'The beat "rs" has no vowel' } },
       { type: 'match', pairs: [['direction', '-tion'], ['wonderful', '-ful'], ['unbelievable', 'un-'], ['basement', '-ment']],
         say: 'Match each long word to the part you *know*.', how: 'Look at the *start* and the *end* of each word.' },
-      { type: 'tiles', hear: 'laboratory', w: ['lab', 'o', 'ra', 'to', 'ry'], extra: ['bor'],
-        say: 'Build *laboratory*, beat by beat.', how: 'Clap it slowly. Each *vowel sound* is one beat.',
-        why: { q: 'How many beats does laboratory have?', o: ['5', '3', '4'], a: '5' } },
-      { type: 'sort', bins: ['2 beats', '3 beats', '4 or more'], cards: [['magnet', 0], ['buzzer', 0], ['calendar', 1], ['computer', 1], ['invention', 1], ['laboratory', 2]],
+      { type: 'tiles', hear: 'refrigerator', w: ['re', 'frig', 'er', 'a', 'tor'], extra: ['fri'],
+        say: 'Build *refrigerator*, beat by beat.', how: 'Clap it slowly. Each *vowel sound* is one beat.',
+        why: { q: 'How many beats does refrigerator have?', o: ['5', '3', '4'], a: '5' } },
+      { type: 'sort', bins: ['2 beats', '3 beats', '4 or more'], cards: [['magnet', 0], ['buzzer', 0], ['calendar', 1], ['computer', 1], ['invention', 1], ['refrigerator', 2]],
         say: 'Sort the words by how many beats.', how: 'Say each word slowly. Clap each *vowel sound*.',
         why: { q: 'How did you count the beats?', o: ['One beat for each vowel sound', 'One beat for each letter', 'One beat for each consonant'], a: 'One beat for each vowel sound' } }],
     done: '*Unbelievable* has five beats. Cover the parts you know, then *clap the vowels*.' });
