@@ -122,7 +122,7 @@ export default function setup(E, { struggled, unit }) {
     if (saysRight === right) {
       if (right) { yak.mood('cheer'); E.joy(E.worldPos(board).add(new THREE.Vector3(0, 0, .8))); await E.say(E.LETTERS[shownKey].snd === 'ch' ? 'Yes! Yaakov is right. It is ' + E.LETTERS[shownKey].name + '.' : ['Yes! Yaakov is right.', ...E.nameLine(shownKey)]);   /* 12 words or fewer */ yak.mood('calm'); }
       else if (sndWrong) { E.sfx.chime(); await E.say([E.CALM ? 'Good listening! A mistake.' : 'Yes! A mistake.', E.LETTERS[shownKey].name + ' says', S(E.LETTERS[shownKey].snd), '!']); }   /* the name was right, the sound was not */
-      else { E.sfx.chime(); await E.say([(E.CALM ? 'Good job!' : 'Yes!') + ' Yaakov made a mistake. That is', E.LETTERS[shownKey].name + '.']); await fix(claim, demo); }
+      else { E.sfx.chime(); await E.say([(E.CALM ? (demo ? 'See?' : 'Good job!') : 'Yes!') + ' Yaakov made a mistake. That is', E.LETTERS[shownKey].name + '.']); await fix(claim, demo); }
     } else {
       E.sfx.boop(); if (!demo && !missed) mistakes++; missed = true; yak.mood('think'); help = help || mistakes >= 2;
       if (!(plan.both && shownKey === claim)) mark(shownKey);   /* a sound round: the shape is not the mistake */

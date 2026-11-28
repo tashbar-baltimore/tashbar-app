@@ -57,7 +57,8 @@ export default function setup(E, { struggled, unit, game }) {
     dotGlow.material.opacity = .45 + Math.sin(t * 4) * .15;
     if (typeof okBtn !== 'undefined' && okBtn.style.display !== 'none') okBtn.style.transform = 'translateX(-50%) scale(' + (help && want && goodSpot(want) === at ? 1 + Math.abs(Math.sin(t * 4)) * .12 : 1) + ')';   /* with help on and the letter already right, the check button pulses */
     Object.values(rings).forEach(r => r.visible && (r.scale.setScalar(1 + Math.sin(t * 3) * .06)));
-    if (E.CALM && shape === 'ת') rings.in.visible = !!dragging;   /* calm: no empty ring inside Tuf unless he is carrying the dot */
+    if (E.CALM && shape === 'ת') rings.in.visible = at !== 'in';   /* calm: the place inside Tuf shows whenever the dot is out */
+    if (E.CALM && !dragging && dot.scale.x !== dotS()) dot.scale.setScalar(dotS());   /* calm: no empty ring inside Tuf unless he is carrying the dot */
     if (L && !E.CALM) L.rotation.y = Math.sin(t * .9) * .12;
     const g = want && enabled && help ? goodSpot(want) : null; if (g && g !== at) { helpGlow.position.copy(spotPos(g)).add(new THREE.Vector3(0, 0, -.1)); helpGlow.material.opacity = .6 + Math.sin(t * 5) * .3; } else helpGlow.material.opacity = 0;
   });
@@ -69,7 +70,8 @@ export default function setup(E, { struggled, unit, game }) {
   const grab = new THREE.Vector3();
   E.onPointer('down', e => { if (!enabled || busy) return; if (E.pickFrom(e, [dot])) { dragging = true; const p = E.planePoint(e, dot.position.z); if (p) grab.copy(dot.position).sub(p); dot.scale.setScalar(1.25); E.sfx.pop && E.sfx.pop(); } });
   E.onPointer('move', e => { if (!dragging) return; const p = E.planePoint(e, dot.position.z); if (p) dot.position.copy(p.add(grab)); });
-  E.onPointer('up', () => { if (!dragging) return; dragging = false; dot.scale.setScalar(1); dropAt(nearest()); });
+  E.onPointer('up', () => { if (!dragging) return; dragging = false; dot.scale.setScalar(dotS()); dropAt(nearest()); });
+  const dotS = () => E.CALM && P ? 1.5 : 1;   /* calm, on a phone: a bigger dot to drag */
   function nearest() { const [dx, dy] = E.toScreen(dot.position); let best = null, bd = Math.max(70, Math.min(innerWidth, innerHeight) * .13);
     spotsFor().forEach(n => { const [x, y] = E.toScreen(spotPos(n)), d = Math.hypot(x - dx, y - dy); if (d < bd) { bd = d; best = n; } });
     if (!best && shape === 'ת') { const [lx, ly] = E.toScreen(L.position); if (Math.hypot(lx - dx, ly - dy) > Math.min(innerWidth, innerHeight) * .2) best = 'dish'; }   /* taken right off the letter: back to the dish */
@@ -78,7 +80,7 @@ export default function setup(E, { struggled, unit, game }) {
   const RULE = { shin: 'Shin’s dot goes on the right head.', sin: 'Sin’s dot goes on the left head.', tav: 'Tuf’s dot goes inside.', sav: 'Suf has no dot. Take the dot out!' };
   const SAYS = k => ['Yes! ' + NM(k) + '!', ...E.nameLine(k).slice(1)];
   async function dropAt(spot) {
-    if (!spot || spot === at) { busy = true; await moveDot(at, 300); busy = false; if (!spot && shape === 'ש') await E.say('Put the dot on top of a head!'); else if (shape === 'ת') await E.say('Already right? Tap the green check!'); return; }
+    if (!spot || spot === at) { busy = true; await moveDot(at, 300); busy = false; if (!spot && shape === 'ש') await E.say('Put the dot on top of a head!'); else if (shape === 'ת') await E.say(E.CALM ? 'Move the dot!' : 'Already right? Tap the green check!'); return; }
     busy = true; enabled = false; await moveDot(spot, 220);
     await judge();
   }
@@ -108,8 +110,8 @@ export default function setup(E, { struggled, unit, game }) {
   async function task(k) {
     const sh = SHAPE_OF[k]; if (shape !== sh) { setShape(sh); at = 'dish'; dot.position.copy(spotPos(at)); await E.wait(350); }
     if (sh === 'ש' && at !== 'dish') { busy = true; await moveDot('dish'); }
-    if (sh === 'ת') { const start = E.CALM ? 'dish' : Math.random() < .5 ? 'in' : 'dish';   /* calm: always from the dish */ if (start !== at) { busy = true; await moveDot(start); } if (at === 'in') { L.setKey && L.setKey('tav'); } if (L.userData.dot) L.userData.dot.visible = false; }   /* in or out at random: sometimes it is already right */
-    okBtn.style.display = sh === 'ת' ? 'grid' : 'none';
+    if (sh === 'ת') { const start = E.CALM ? (k === 'sav' ? 'in' : 'dish') : Math.random() < .5 ? 'in' : 'dish';   /* calm: Suf starts with the dot inside (he takes it out), Tuf from the dish (he puts it in): always one clear move, no 'already right' */ if (start !== at) { busy = true; await moveDot(start); } if (at === 'in') { L.setKey && L.setKey('tav'); } if (L.userData.dot) L.userData.dot.visible = false; }   /* in or out at random: sometimes it is already right */
+    okBtn.style.display = sh === 'ת' && !E.CALM ? 'grid' : 'none';   /* calm: no check button; every task is one move */
     want = k; missed = false;
     const p = new Promise(r => resolveTask = r);
     await E.say(k === 'sav' ? 'Make it Suf!' : ['Make it ' + NM(k) + '!']); busy = false; enabled = true; document.body.dataset.dotReady = ++done;
@@ -129,7 +131,7 @@ export default function setup(E, { struggled, unit, game }) {
       await E.say('Remember the dot? Let’s build letters again!');
       await demo('sin', 'The dot is on the left head. This is Sin.'); await moveDot('dish', 400);
       if (E.CALM) { setShape('ת'); at = 'dish'; dot.position.copy(spotPos('dish')); await E.wait(300); await demo('tav', 'The dot is inside. This is Tuf.'); await demo('sav', 'I take the dot out. No dot: this is Suf.'); }   /* calm: Tuf and Suf are shown on Tuf, not talked about over a Shin */
-      okBtn.style.display = 'grid'; { const r = okBtn.getBoundingClientRect(); E.hand.at(r.x + r.width / 2, r.y + 20, true); } if (E.CALM) { await E.say('Watch me. It is Suf already. I tap the green check.'); E.sfx.chime(); await E.wait(400); } await E.say(E.CALM ? 'Is it right already? Tap the green check!' : 'For Tuf and Suf: already right? Tap the green check!'); E.hand.hide(); okBtn.style.display = 'none'; mistakes = 0;
+      if (!E.CALM) { okBtn.style.display = 'grid'; const r = okBtn.getBoundingClientRect(); E.hand.at(r.x + r.width / 2, r.y + 20, true); } if (!E.CALM) await E.say('For Tuf and Suf: already right? Tap the green check!'); E.hand.hide(); okBtn.style.display = 'none'; mistakes = 0;
       for (const k of mix(['shin', 'tav', 'sin', 'sav', 'shin', 'tav'])) await task(k);
       const stars = mistakes <= 1 ? 3 : mistakes <= 2 ? 2 : 1;
       return { stars, line: stars >= 2 ? 'You still know the dots! Great!' : null };
@@ -145,10 +147,9 @@ export default function setup(E, { struggled, unit, game }) {
     await demo('tav', 'The dot goes inside. This is Tuf.');
     if (E.CALM) { await demo('sav', 'I take the dot out. No dot: this is Suf.'); }   /* calm: taking the dot out is shown, not only told */
     else { await E.say('Suf has no dot at all.'); await moveDot('dish', 400); }
-    okBtn.style.display = 'grid'; { const r = okBtn.getBoundingClientRect(); E.hand.at(r.x + r.width / 2, r.y + 20, true); }
-    if (E.CALM) { await E.say('Watch me. It is Suf already. I tap the green check.'); okBtn.classList.add('press'); E.sfx.chime(); await E.wait(400); okBtn.classList.remove('press'); }
-    await E.say(E.CALM ? 'Is it right already? Tap the green check!' : 'Already right? Tap the green check!'); E.hand.hide(); okBtn.style.display = 'none';
-    for (const k of ['sav', 'tav', 'sav', 'tav']) await task(k);
+    if (!E.CALM) { okBtn.style.display = 'grid'; const r = okBtn.getBoundingClientRect(); E.hand.at(r.x + r.width / 2, r.y + 20, true); }
+    if (!E.CALM) await E.say('Already right? Tap the green check!'); E.hand.hide(); okBtn.style.display = 'none';
+    for (const k of E.CALM ? mix(['sav', 'tav', 'sav', 'tav']) : ['sav', 'tav', 'sav', 'tav']) await task(k);
     await E.say('Now all four, mixed up!');
     for (const k of mix(['sin', 'sav', 'shin', 'tav'])) await task(k);
     const stars = mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1;

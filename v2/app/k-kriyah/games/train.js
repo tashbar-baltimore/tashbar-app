@@ -108,7 +108,7 @@ export default function setup(E, { struggled, unit, game = {} }) {
     const c0 = cars.find(c => c.userData.key === ORDER[0]);   /* the demo: Alef goes first */ let [x, y] = E.toScreen(c0.position); E.hand.at(x, y); await E.wait(350);
     const p0 = c0.position.clone(), p1 = slotPos(0).add(new THREE.Vector3(0, .6, .3)); await E.tween(1100, q => { c0.position.lerpVectors(p0, p1, q); const [a, b] = E.toScreen(c0.position); E.hand.at(a, b); });
     E.hand.hide(); await place(c0, 0);
-    if (game.clock) { if (E.world.sun) E.world.sun.visible = false; startClock(); await E.wait(200); const [sx, sy] = E.toScreen(sunObj.position); E.hand.at(sx - 20, sy + 30, true); await E.say('Can you finish before the sun goes down?'); E.hand.hide(); }   /* the race, said and shown */
+    if (game.clock && !E.CALM) { if (E.world.sun) E.world.sun.visible = false; startClock();   /* calm: no sun race (a sun that never set confused more than it helped) */ await E.wait(200); const [sx, sy] = E.toScreen(sunObj.position); E.hand.at(sx - 20, sy + 30, true); await E.say('Can you finish before the sun goes down?'); E.hand.hide(); }   /* the race, said and shown */
     await E.say('Now you! Which car comes next?'); wrong = 0;
     const done = new Promise(r => resolveRound = r); enabled = true; busy = false; document.body.dataset.trainReady = 1;
     await done; enabled = false;
@@ -186,7 +186,7 @@ export default function setup(E, { struggled, unit, game = {} }) {
   const derange = m => { let a; do { a = [...Array(m).keys()].sort(() => Math.random() - .5); } while (a.some((v, i) => v === i)); return a; };
   return async () => {
     const perm = derange(n); cars.forEach((c, i) => { c.userData.home = perm[i]; c.position.copy(homes[perm[i]]); });
-    await roundOne(); if (game.clock) { stopClock(); await E.say(beatSun ? 'Before the sun went down! Champion!' : E.CALM ? 'You finished the train! Champion!' : 'The sun went down, and you finished it! Great!'); E.setProgress(2, 2); }
+    await roundOne(); if (game.clock) { stopClock(); await E.say(!E.CALM && beatSun ? 'Before the sun went down! Champion!' : E.CALM ? 'You finished the train! Champion!' : 'The sun went down, and you finished it! Great!'); E.setProgress(2, 2); }
     else if (game.swap) await roundSwap(); else await roundTwo();
     const stars = wrong <= 1 ? 3 : wrong <= 3 ? 2 : 1;
     return { stars, line: stars >= 2 ? 'Choo choo! You know the Alef-Beis order!' : null };

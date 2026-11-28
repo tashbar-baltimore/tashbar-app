@@ -100,7 +100,7 @@ export default function setup(E, { struggled, unit, game }) {
     await done;
   }
   return async () => {
-    await E.say('Look-alike letters! Each one goes in its own box.');
+    await E.say(E.CALM ? 'Look-alike letters! Put each one in its box.' : 'Look-alike letters! Each one goes in its own box.');
     await playPair(pairs[0], true);
     for (const pr of pairs.slice(1)) {   /* Unit 10: many pairs, one after another, quick */
       const nm = pr.map(k => E.LETTERS[k].name); await E.say((pairs.length > 2 ? 'Next! ' : 'Great! Now ') + nm.slice(0, -1).join(', ') + ' and ' + nm[nm.length - 1] + '!');

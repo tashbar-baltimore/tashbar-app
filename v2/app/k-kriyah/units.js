@@ -110,7 +110,7 @@ export const UNITS = [
       { id: 'u10g5', name: 'Find the Mistake', kind: 'mistake', icon: 'think' },   /* new: the name AND the sound */
       { id: 'u10g6', name: 'Champion check', kind: 'mastery', icon: 'trophy', mastery: true },   /* 15 questions; 3 stars on two days opens the nekudos */
       { id: 'u10g7', name: 'My hard letters', kind: 'practice', icon: 'heart', afterTry: true },   /* new: extra practice of the letters he misses */
-      { id: 'u10g8', name: 'Bonus: beat the sun', kind: 'train', icon: 'train', bonus: true, clock: true, order: ['lamed', 'mem', 'nun', 'samech', 'ayin', 'pei', 'fei'] },   /* MAP.md: the Alef-Beis Train against a gentle clock (bonus only) */
+      { id: 'u10g8', name: 'Bonus: the long train', kind: 'train', icon: 'train', bonus: true, clock: true, order: ['lamed', 'mem', 'nun', 'samech', 'ayin', 'pei', 'fei'] },   /* MAP.md: the Alef-Beis Train against a gentle clock (bonus only) */
     ] },
 ];
 /* every game in order, each knowing its unit */
