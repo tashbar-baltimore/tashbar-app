@@ -302,6 +302,92 @@
         {type:'cloze', t:'The slow middle of a story is often where the hero is ___.', o:['tested','asleep','finished'], a:'tested', say:'Challenge! Tap the word that fits.', how:'What happens to Benny on page 3?'}] }
   };
 
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): these lessons play THINK, LEARN, TRY IT, SHOW ME, DONE.
+     Words in *stars* are key words. The check questions (Show me) are unchanged. Board row R5, batch 3. */
+  var NL = function (id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; f(b, b.do, b.your); delete b.do; delete b.your; delete b.ready; };
+
+  NL('READ.LIT.L09.11', function (b, D, Y) {
+    b.hook = { kind: 'notice', pic: '🧭', t: 'A boy leaves home. A wise man helps him. He comes home changed.',
+      q: 'What do you notice about this plot?', o: ['Many stories go this way', 'Only one story goes this way', 'It has no plot'],
+      pay: 'Many stories walk the *same road*: call, guide, tests, *return*.' };
+    b.learn = [
+      { t: 'Read Benny\'s story. Watch for each *stage* of his road.', act: D[0] },
+      { t: 'Build Benny\'s *road*: one moment for each *stage*.', act: { type: 'storymap', slots: ['The call', 'The dark moment', 'The guide', 'The tests', 'The return'],
+        cards: ['Ezra\'s chasuna, 500 miles away', 'The bus breaks down in the rain', 'Mr. Ashkenazi: "You will ask."', 'Asking strangers, lifting a suitcase', 'Half his apple for a younger boy'], extra: ['The bus seats are blue'],
+        say: 'Build Benny\'s road, stage by stage.', how: 'The *call* sends him out. At the *return*, he gives what he got.' } },
+      { who: { q: 'Who is the *hero*: Benny or Mr. Ashkenazi?', o: [['Shmuel', 'Mr. Ashkenazi: he finds the train'], ['Tzvi', 'Benny: he asks and he helps']], a: 1,
+        why: 'The *guide* shows the way. The *hero* walks it.' } },
+      { t: '*Teach it back*: an old book, the same road. Tell your chavrusa.', act: { type: 'match',
+        pairs: [['A boy leaves home after his father dies', 'the call'], ['A Highland fighter shows him the way', 'the guide'], ['Shipwrecked, alone on an island', 'the dark moment'], ['He comes home and claims his house', 'the return']],
+        say: 'Match the old book to the stages. Then teach it.', how: 'This book is 140 years old. Same *stages*, same *road*.' } }];
+    b.play = [
+      { type: 'sort', mis: true, bins: ['A stage of the road', 'Just a detail'], cards: [['The bus breaks down in the rain.', 0], ['He packed two apples.', 1], ['An old man offers help.', 0], ['The bus seats are blue.', 1], ['He shares his apple at the end.', 0]],
+        say: 'Watch the trap! A stage, or just a detail?', how: 'The apple comes twice! Ask: does it move the *hero* along his road?' },
+      Y[0],
+      { type: 'listen', hear: 'A lighthouse keeper teaches a lost boy to read the stars. Years later, that boy guides his little cousin home by the stars.',
+        o: ['the guide, then the return', 'the call, then the guide', 'the dark moment, then the call'], a: 'the guide, then the return',
+        cap: 'Which two stages are these?', say: 'A new story! Name the two stages.', how: 'Who *shows* the way? Who *gives back* what he got?' },
+      Y[4]];
+    Y[0].how = 'Read page 3: the woman with the baby.';
+    b.done = 'A new story can walk an old road: *call*, *guide*, *tests*, *return*.'; });
+
+  NL('READ.LIT.L09.12', function (b, D, Y) {
+    b.hook = { kind: 'predict', pic: '🎬', t: 'Gavriel will film Benny\'s story. He has only ten minutes.',
+      q: 'What will he have to do?', o: ['Cut some scenes', 'Keep every page', 'Make it two hours'],
+      pay: 'He *cuts* to fit the *time*. And he turns *thoughts* into pictures.' };
+    b.learn = [
+      { t: 'A book can tell *thoughts*. A film must *show* them.', act: Y[2] },
+      { t: 'Who does it better: the *book* or the *film*?', act: { type: 'sort', bins: ['The book', 'The film'],
+        cards: [['what Benny thinks as he asks', 0], ['rain drumming on the bus roof', 1], ['why asking was so hard for him', 0], ['the train rushing past fields', 1]],
+        say: 'Book or film: which shows it better?', how: '*Thoughts* need words. *Sound* and motion need a film.' } },
+      { who: { q: 'The film *cut* the math test. Is the film wrong?', o: [['Dovid', 'Yes: it changed the book'], ['Mendel', 'No: the story still means the same']], a: 1,
+        why: 'Films must *cut*. Ask: does the *meaning* survive?' } },
+      { t: '*Teach it back*: three film tools. Tell your chavrusa why.', act: { type: 'match',
+        pairs: [['a voice-over of Benny', 'shows his thoughts'], ['cut the math test', 'fits the time'], ['soft, low music', 'tells us how to feel']],
+        say: 'Match each film tool to its job. Then teach it.', how: 'Ask *why* the director made each change.' } }];
+    Y[2].how = 'A film can show a *face*, or use a *voice-over*. Which moment is only in his mind?';
+    Y[0].how = 'Read the start of page 3. Find his *feeling*, not an action.';
+    b.play = [D[1], Y[0], Y[3],
+      { type: 'order', steps: ['Read the scene in the book.', 'Watch the same scene in the film.', 'List what the film changed.', 'Ask why, and if the meaning survives.'],
+        say: 'Put the steps for comparing in order.', how: 'Book first, then film, then *why*.' }];
+    b.done = 'A film *shows* thoughts, *cuts* to fit the time, and uses *music* for mood.'; });
+
+  NL('READ.LIT.L09.13', function (b, D, Y) {
+    b.hook = { kind: 'whatswrong', pic: '💭', t: 'Yehuda says: "To me, Benny\'s story means luck."',
+      q: 'What is wrong with his reading?', o: ['The story points the other way', 'Nothing: it is his view', 'It is too short'],
+      pay: 'Benny *earned* every step: he asked, and he helped. A reading must *fit the text*.' };
+    b.learn = [
+      { t: 'A *theme* says what it *means*. A summary says what happened.', act: D[1] },
+      { t: 'Now *prove* it. Match each reading to a moment.', act: Y[1] },
+      { who: { q: 'Chaim reads it as "*Kindness opens doors*." His proof: "I just feel it."', o: [['Pinny', 'Good: it is his own reading'], ['Leibel', 'Not yet: he needs proof from the text']], a: 1,
+        why: 'Your reading is yours. The *proof* comes from the *text*.' } },
+      { t: '*Teach it back*: order the four steps. Tell your chavrusa.', act: Y[3] }];
+    Y[3].say = 'Put the steps in order. Then teach them.'; Y[3].how = 'First the *meaning*, then the *proof*, then the *check*.';
+    b.play = [
+      { type: 'sort', mis: true, bins: ['The story supports it', 'The story does not'], cards: [['Growing up means learning to ask.', 0], ['Strangers are never helpful.', 1], ['Kindness comes back to you.', 0], ['Grown-ups should solve your problems.', 1]],
+        say: 'Watch the trap! Does the story back it up?', how: 'Think of the van family and *Mr. Ashkenazi*. What did they do?' },
+      Y[0], Y[2], Y[4]];
+    Y[2].p = Y[2].p.map(function (x) { return /luck/.test(x) ? 'Waiting quietly is always the safest choice.' : x; });
+    b.done = 'Say what a story *means to you*. Then *prove* it from the text, and *check* it.'; });
+
+  NL('READ.FLU.L09.03', function (b, D, Y) {
+    b.hook = { kind: 'compare', pic: '🎤', t: 'Two boys say Akiva\'s last line. Eli rushes it. Akiva pauses, then goes slowly.',
+      q: 'Whose line will people remember?', o: ['Eli\'s fast one', 'Akiva\'s slow one', 'Both the same'],
+      pay: 'The *pause* makes room. Then the *slow* line *lands*.' };
+    b.learn = [
+      { t: 'Read Akiva\'s speech. Find his *big lines*.', act: D[0] },
+      { t: 'Plan it like a speaker. How should each line *sound*?', act: { type: 'storymap', slots: ['Keep the pace', 'A beat between each part', 'Long pause, then slowly'],
+        cards: ['To our parents: thank you.', 'Check it. Be fair. Tell the truth.', 'Good. Now do it better.'],
+        say: 'Build the speaker\'s plan for three lines.', how: 'Thanks: *keep the pace*. A list: a *beat* each. The last line: *pause*, then slowly.' } },
+      { who: { q: 'How do you read "Check it. Be fair. Tell the truth."?', o: [['Gedalya', 'All in one quick breath'], ['Ari', 'Each part strong, a beat between']], a: 1,
+        why: 'A list is built to be *heard*. Give each part a *beat*.' } },
+      { t: '*Teach it back*: order the practice steps. Tell your chavrusa.', act: Y[3] }];
+    Y[3].say = 'Put the steps in order. Then teach them.'; Y[3].how = 'Understand, *mark*, practice, then *look up* and deliver.';
+    Y[4] = { type: 'cloze', t: 'Put a long pause after an important sentence, before a new ___.', o: ['idea', 'word', 'breath'], a: 'idea',
+      say: 'Challenge! Tap the word that fits.', how: 'The pause lets the big *sentence* sink in.' };
+    b.play = [D[1], Y[1], Y[2], Y[4]];
+    b.done = '*Pause* before the big line, give a list its *beats*, and land the end *slowly*.'; });
+
   if (window.TLCORE) TLCORE.add('C68', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
   if (window.TLCORE && TLCORE.upgrade) TLCORE.upgrade('C68', { bite: UP });
 
