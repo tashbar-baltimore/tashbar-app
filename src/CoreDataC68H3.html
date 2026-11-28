@@ -329,8 +329,8 @@
         cap: 'Which two stages are these?', say: 'A new story! Name the two stages.', how: 'Who *shows* the way? Who *gives back* what he got?' },
       { type: 'evidence', q: 'Which moment shows Benny has changed?', p: ['He asks a younger boy, "Your first time traveling alone?"', 'He reaches Cleveland at nine o\'clock.', 'He changes into his suit in the car.'], a: 0,
         look: 'he gives what he was given', say: 'Find the sign that he changed.', how: 'What did *Mr. Ashkenazi* do for him? Who does Benny do it for?' }];
-    Y[0].q = 'Which sentence shows Benny helping before anyone helps him?'; Y[0].how = 'Read page 3: the woman with the baby.';
-    b.done = 'A new story can walk an old road: *call*, *guide*, *tests*, *return*.'; });
+    Y[0].q = 'Which sentence shows Benny helping someone before he gets his ride?'; Y[0].how = 'Read page 3: the woman with the baby.';
+    b.done = 'A new story can walk an old road: *call*, *dark moment*, *guide*, *tests*, *return*.'; });
 
   NL('READ.LIT.L09.12', function (b, D, Y) {
     b.hook = { kind: 'predict', pic: '🎬', t: 'Gavriel will film Benny\'s story. He has only ten minutes.',
@@ -351,7 +351,7 @@
     b.play = [D[1],
       { type: 'listen', hear: 'The film cuts the suitcase. Benny just gets a ride from a family.', o: ['it breaks the meaning', 'it keeps the meaning', 'it fits the music'], a: 'it breaks the meaning',
         cap: 'Is this a good cut?', say: 'Judge this cut. Does the meaning survive?', how: 'Why did the family give him a *ride*?' },
-      { type: 'proof', text: 'C68.JRN.01', q: 'Which sentence tells us asking was hard for Benny?', proof: 'Asking was the hardest part', look: 'Benny\'s inner feeling', say: 'Find the proof. A film must show this.', how: 'Read the start of page 3.' },
+      { type: 'proof', text: 'C68.JRN.01', q: 'Which sentence says, in plain words, that asking was Benny\'s hardest job?', proof: 'Asking was the hardest part', look: 'Benny\'s inner feeling', say: 'Find the proof. A film must show this.', how: 'Read the start of page 3.' },
       { type: 'order', steps: ['Read the scene in the book.', 'Watch the same scene in the film.', 'List what the film changed.', 'Ask why, and if the meaning survives.'],
         say: 'Put the steps for comparing in order.', how: 'Book first, then film, then *why*.' }];
     b.done = 'A film *shows* thoughts, *cuts* to fit the time, and uses *music* for mood.'; });
@@ -373,15 +373,15 @@
       Y[0], Y[2],
       { type: 'match', pairs: [['Benny grew up on the trip.', 'He cut his last apple in half.'], ['Asking was hard for Benny.', 'He wanted to sit down and wait.'], ['The guide made Benny act.', '"You will not walk it. You will ask."']],
         say: 'Match each claim to its best proof.', how: 'Which *moment* shows each claim?' }];
-    Y[0].q = 'Which sentence shows what Benny learned about asking and helping?';
+    Y[0].q = 'Which sentence tells, in Benny\'s own words, what he learned about asking?';
     Y[2].how = 'Did waiting help Benny, or did *asking*?';
     Y[2].p = Y[2].p.map(function (x) { return /luck/.test(x) ? 'Waiting quietly is always the safest choice.' : x; });
     b.done = 'Say what a story *means to you*. Then *prove* it from the text, and *check* it.'; });
 
   NL('READ.FLU.L09.03', function (b, D, Y) {
-    b.hook = { kind: 'compare', pic: '🎤', t: 'Two boys say Akiva\'s last line. Gedalya rushes it. Akiva pauses, then goes slowly.',
-      q: 'Whose line will people remember?', o: ['Gedalya\'s fast one', 'Akiva\'s slow one', 'Both the same'],
-      pay: 'The *pause* makes room. Then the *slow* line *lands*.' };
+    b.hook = { kind: 'compare', pic: '🎤', t: 'Two boys practice Akiva\'s last line. Gedalya rushes it. Nachum stops, then says it slowly.',
+      q: 'Whose line will people remember?', o: ['Gedalya\'s fast one', 'Nachum\'s slow one', 'Both the same'],
+      pay: 'Nachum wins. The *pause* makes room. Then the *slow* line *lands*.' };
     b.learn = [
       { t: 'Read Akiva\'s speech. Find his *big lines*.', act: D[0] },
       { t: 'Plan it like a speaker. How should each line *sound*?', act: { type: 'storymap', slots: ['Keep the pace', 'A beat between each part', 'Long pause, then slowly'],
@@ -393,7 +393,10 @@
     Y[3].say = 'Put the steps in order. Then teach them.'; Y[3].how = 'Understand, *mark*, practice, then *look up* and deliver.';
     Y[4] = { type: 'cloze', t: 'Put a long pause after an important sentence, before a new ___.', o: ['idea', 'word', 'breath'], a: 'idea',
       say: 'Challenge! Tap the word that fits.', how: 'The pause lets the big *sentence* sink in.' };
-    Y[1].cards = [['A newspaper is a promise.', 0], ['It is a good promise for a whole life.', 0], ['Our second issue came out two weeks late.', 1], ['Next year, new boys will sit in that room.', 1]];
+    Y[1].cards = [['A newspaper is a promise.', 0], ['It is a good promise for a whole life.', 0], ['Our second issue came out two weeks late.', 1], ['Our first issue had four spelling mistakes on the front page.', 1]];
+    Y[2] = { type: 'evidence', q: 'Akiva\'s ending. Which marked copy is ready to read aloud?',
+      p: ['Check it. / Be fair. / Tell the truth. // Good. Now do it better.', 'Check / it. Be / fair. Tell / the truth. Good. Now do it better.', 'Check it be fair tell the truth. / Good. / Now. / Do it better.'],
+      a: 0, look: 'a beat between list parts, a long pause before the last line', say: 'Pick the copy a speaker can use.', how: 'A *beat* after each part of the list. A *long pause* before the big line.' };
     b.play = [D[1], Y[1], Y[2], Y[4]];
     b.done = '*Pause* before the big line, give a list its *beats*, and land the end *slowly*.'; });
 
