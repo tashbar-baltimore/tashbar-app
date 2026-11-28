@@ -535,8 +535,8 @@
 
   NL('READ.LIT.L06.32', function (b, D, Y) {
     b.hook = { kind: 'whatswrong', pic: '🕯️', t: 'Eli says the water rose "because it rained so hard."',
-      q: 'What is wrong with Eli\'s answer?', o: ['Nothing, it is right', 'The text never says it', 'It is too short'],
-      pay: 'The text *never says* it! A strong reader uses the text\'s *own details*.' };
+      q: 'What is wrong with Eli\'s answer?', o: ['Nothing, it is right', 'The text never gives rain as a reason', 'It is too short'],
+      pay: 'Rain is in the text, but it is *never the reason*! Use the text\'s *own details*.' };
     var M = D[1]; delete M.why; M.say = 'Put each detail in the box it *explains*.'; M.how = 'Reb Shimon gives *two reasons*. Then why the house is safe.';
     b.learn = [
       { t: 'Read Chapter 3. Find *why* the water rose.', act: { type: 'read', text: 'C45.B5.03',
@@ -546,11 +546,9 @@
       { who: { q: 'Why was the water *higher*?', o: [['Yitzy', 'The beacon came on. That is in the text!'], ['Gedalia', 'The tide came in, and the wind piled water up.']], a: 1,
         why: 'The beacon *is* in the text. It never *raised* the water.' } }];
     b.play = [Y[0], Y[1], Y[2], Y[3],
-      { type: 'sort', q: 'Read: "The bakery ran out of challah by noon. Two big orders came in early. Each order took fifty challos."',
-        bins: ['The text\'s own reason', 'A guess the text never says'],
-        cards: [['Each order took fifty challos.', 0], ['Two big orders came in early.', 0], ['The baker was lazy.', 1], ['Challah is cheap.', 1]],
-        say: 'New text! The text\'s own reason, or a guess?', how: 'Can you *point* to the reason in the text?',
-        why: { q: 'Why is "the baker was lazy" a guess?', o: ['The text never says it', 'It is too short', 'Bakers are never lazy'], a: 'The text never says it' } }];
+      { type: 'evidence', q: 'New text! Which sentence gives the real reason?', p: ['The bakery ran out of challah by noon.', 'It was raining all morning.', 'A big simcha ordered two hundred challos.', 'The baker sang while he braided.'], a: 2,
+        look: 'why the challah ran out', say: 'Tap the sentence that gives the *real reason*.', how: 'Rain is in the text. But is it a *reason*?',
+        why: { q: 'Why not "It was raining"?', o: ['The text never says rain caused it', 'It is the second sentence', 'It is too short'], a: 'The text never says rain caused it' } }];
     b.done = 'Eli guessed. You *point to the words*: the *tide* and the *surge* added up.'; });
 
   if (window.TLCORE) TLCORE.add('C45', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });

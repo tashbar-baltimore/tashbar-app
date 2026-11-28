@@ -640,11 +640,14 @@
     b.done = 'He *saved* his fog story for later. Chapter 4\'s job: *plant a clue*.'; });
 
   NL('READ.LIT.L06.34', function (b, D, Y) {
-    b.hook = { kind: 'riddle', pic: '🔦', t: 'I change when the place, time or action changes. A chapter has several of me.',
+    b.hook = { kind: 'riddle', pic: '🔦', t: 'A new one of me starts when the place, time or action changes.',
       q: 'What am I?', o: ['A scene', 'A page', 'A title'],
       pay: 'A *scene*! Chapter 5 has five scenes. Each one does a *job*.' };
     var M = D[1]; delete M.why; M.say = 'Give each scene its *job*.'; M.how = 'Start *trouble*, add *danger*, teach a *rule*, turn it, or leave a *question*?';
     M.slots = M.slots.map(function (x) { return x === 'Scene 4: up to the lantern room' ? 'Scene 4: the call and the climb' : x; });
+    Y[2].o = ['When the Coast Guard says "light it" and he climbs up', 'When the beam goes dark', 'When the radio first crackles']; Y[2].a = Y[2].o[0];
+    Y[2].how = 'Find where help starts: "Light the backup lamp immediately."';
+    Y[2].why = { q: 'Why that scene?', o: ['From here, the light is coming back for the boat', 'It is the longest scene', 'It happens first'], a: 'From here, the light is coming back for the boat' };
     Y[4].why = { q: 'Which scene gives this reason?', o: ['Reb Shimon\'s talk: it explains the rule', 'The dark window', 'Nosson at the window'], a: 'Reb Shimon\'s talk: it explains the rule' };
     b.learn = [
       { t: 'Read Chapter 5. Notice where each *scene* changes.', act: { type: 'read', text: 'C45.B5.05',
@@ -657,7 +660,7 @@
       { who: { q: 'What *job* does Reb Shimon\'s talk do?', o: [['Moshe', 'It is about Shabbos.'], ['Yehuda', 'It explains the rule: why he may light the lamp.']], a: 1,
         why: '"About Shabbos" is a *topic*. A job says what it *adds*.' } }];
     b.play = [Y[0], Y[1], Y[2],
-      { type: 'match', q: 'New play: Smoke in the Kitchen', pairs: [['Scene 1: The toast starts to smoke.', 'Brings the problem'], ['Scene 2: Flames rise. Mendy reaches for water.', 'Makes it more dangerous'], ['Scene 3: Ima says, "Never put water on a grease fire."', 'Explains the rule'], ['Scene 4: Ima covers the pan with a lid.', 'Turns it around']],
+      { type: 'match', q: 'New play: Smoke in the Kitchen', pairs: [['Scene 1: The latkes in the pan start to smoke.', 'Brings the problem'], ['Scene 2: Flames rise. Mendy reaches for water.', 'Makes it more dangerous'], ['Scene 3: Ima says, "Never put water on a grease fire."', 'Explains the rule'], ['Scene 4: Ima covers the pan with a lid.', 'Turns it around']],
         say: 'New play! Match each scene to its *job*.', how: 'Trouble *starts*? More *danger*? A *rule*? Or it *turns*?' },
       Y[4]];
     b.done = 'Five *scenes*, five jobs: problem, danger, *rule*, the turn, and a *hook*.'; });
@@ -666,6 +669,7 @@
     b.hook = { kind: 'notice', pic: '🟢', t: 'Chapter 4 ends: "The beam did not come back." Chapter 5 ends with a green light drifting.',
       q: 'What do you notice?', o: ['Both stop at a scary moment', 'Both are happy endings', 'Both are about food'],
       pay: 'Both stop at the scariest moment: a *cliffhanger*! Today: how an author builds *suspense*.' };
+    Y[4].t = 'Help is still fifteen minutes away. That makes the reader ___.';
     var M = D[1]; delete M.why; M.say = 'Put each part in its place.'; M.how = 'The *problem* first, the *cliffhanger* last. Where does worry *grow*?';
     b.learn = [
       { t: 'Read Chapter 6. Feel the *worry* grow.', act: { type: 'read', text: 'C45.B5.06',
