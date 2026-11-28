@@ -348,10 +348,10 @@ After round 10 (small, tested and looked at): the two counted rows have a clear 
 ### Final scores, all 25 Kindergarten Shapes games (fresh reviewers who built none of it)
 | Unit | Game | Final |
 |---|---|---|
-| 1 | Find the circles, Find the triangles, Find the squares, Find the rectangles | 4, 4, 4, 4 |
-| 2 | The shape sorter, Count the corners | 4, 4 |
-| 3 | Fix the shape, Find the hexagons | 4, 4 |
-| 4 | Mystery shape, What comes next?, Copy and sing | 4, 4, 4 |
+| 1 | Find the circles, Find the triangles, Find the squares, Find the rectangles, The shape sorter | 4, 4, 4, 4, 4 |
+| 2 | Count the corners, Fix the shape | 4, 4 |
+| 3 | Find the hexagons, Mystery shape | 4, 4 |
+| 4 | What comes next?, Copy and sing | 4, 4 |
 | 5 | The solid shapes, Flat or solid? | 4, 4 |
 | 6 | Build with shapes | 4 |
 | 7 | Where is it? | 4 (round 8) |
