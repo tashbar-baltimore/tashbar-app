@@ -1348,13 +1348,13 @@ N('MATH.OPS.L03.04',{ today:'Count arrays: equal rows',
     pay:'*Row by row* is fast: 5, 10, *15* chairs!' },
   learn:[
     { t:'An *array* has *equal rows*. Count this one.', m:{type:'emoji', e:'🪑', n:10, group:5, rows:true}, act:{type:'cloze', t:'2 rows of 5 chairs is ___ chairs.', o:['7','10','12'], a:'10', say:'Look at the *rows*. How many chairs?', how:'Each *row* has 5. Add one 5 for *each row*. Not 2 + 5.'} },
-    { t:'*Skip count* the rows. One hop for each row.', m:{type:'emoji', e:'🪑', n:15, group:5, rows:true}, act:{type:'hop', start:0, add:15, unit:5, from:0, to:25, q:'3 rows of 5', say:'3 rows of 5. Hop by *5s*, once a row.', how:'5, 10, *15*. So 5 + 5 + 5 = 15.'} },
+    { t:'*Skip count* the rows. One hop for each row.', m:{type:'emoji', e:'🪑', n:15, group:5, rows:true}, act:{type:'hop', start:0, add:15, unit:5, from:0, to:25, q:'3 rows of 5', land:true, say:'One hop of *5* for each row. Where?', how:'Skip count once for each row: 5, 10 ... three rows. Tap there.'} },
     { t:'Clap each *row* with me: *5, 10, 15*!', m:{type:'move', t:'Clap once for each row of 5: 5, 10, 15!'} },
     { t:'Write it as *adding*: one row, again and again.', m:{type:'emoji', e:'🍪', n:12, group:4, rows:true}, act:{type:'match', pairs:[['2 rows of 4','4 + 4'],['3 rows of 4','4 + 4 + 4'],['4 rows of 2','2 + 2 + 2 + 2']], say:'Each row adds the same. Match rows to *adding*.', how:'Write one row\'s number *once for every row*.'} },
     { who:{ q:'3 rows of 5 = ?', o:[['Moshe','8'],['Tzvi','15']], a:1, why:'Moshe did *3 + 5*. Tzvi added *5 three times*.' } } ],
   play:[
     {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['5 + 5',0],['2 + 5',1],['5 + 5 + 5',1]], q:'2 rows of 5 chairs', say:'2 rows of 5 chairs. Which way is *right*?', how:'Each row has 5, and there are 2 rows: *5 + 5*. Not 2 + 5. 5 + 5 + 5 has one row too many.'},
-    {type:'hop', start:0, add:12, unit:3, from:0, to:15, q:'4 rows of 3 seforim', say:'4 rows of 3. Hop by *3s*, once a row.', how:'3, 6, 9, *12*. So 3 + 3 + 3 + 3 = 12.'},
+    {type:'hop', start:0, add:12, unit:3, from:0, to:15, q:'4 rows of 3 seforim', land:true, say:'4 rows of 3. Hop by *3s*. Where do you land?', how:'One hop of 3 for *each row*: 3, 6, 9 ... four rows. Tap there.'},
     {type:'match', pairs:[['2 + 2 + 2 + 2 + 2','10'],['4 + 4 + 4','12'],['5 + 5 + 5 + 5','20']], say:'Add the *equal rows*. Match each total.', how:'*Skip count*: 2, 4, 6, 8, 10.'},
     {type:'listen', q:'Bubby\'s cookie tray', hear:'Bubby puts 4 rows of cookies on the tray. Each row has 4. How many cookies?', o:['8','16','12'], a:'16', say:'Listen. Picture the rows. Tap how many.', how:'4 rows of 4: *4, 8, 12, 16*. Not 4 + 4 = 8.'} ],
   done:'*Equal rows*: add the same number once for *every row*.' });
@@ -1379,8 +1379,8 @@ N('MATH.OPS.L03.06',{ today:'Solve two-step stories: scene 1, then use it',
   hook:{ kind:'story', pic:'🗂️', t:'Dovid had *20* rebbe cards. He got *15*. Then he gave *8* away.', q:'How many cards does he have at the end?', o:['35','27','43'],
     pay:'*27*! Scene 1 made 35. Scene 2 took 8 away.' },
   learn:[
-    { t:'Scene 1: he *got* more. Add 15.', act:{type:'hop', start:20, add:15, unit:5, from:0, to:50, say:'Scene 1: hop *15* from 20.', how:'Each hop is 5. 20 + 15 = *35*. Keep 35 for scene 2.'} },
-    { t:'Scene 2 *starts at 35*. He gave 8 away.', act:{type:'hop', start:35, add:-8, unit:1, from:25, to:40, say:'Scene 2: hop back *8* from 35.', how:'Each hop back is 1. 35 − 8 = *27*. Scene 2 is done.'}, m:{type:'chant', lines:['Scene one, then scene two,','the first answer helps you through!']} },
+    { t:'Scene 1: he *got* more. Add 15.', act:{type:'hop', start:20, add:15, unit:5, from:0, to:50, land:true, say:'Scene 1: he got *15* more. Where does the frog land?', how:'Hop 15 by 5s in your head: 25, 30 ... Keep that number for *scene 2*.'} },
+    { t:'Scene 2 *starts at 35*. He gave 8 away.', act:{type:'hop', start:35, add:-8, unit:1, from:25, to:36, land:true, say:'Scene 2: he gave *8* away. Where do you land?', how:'Count back 8 in your head: 34, 33, 32 ... Or 35 − 5 = 30, then 3 more.'}, m:{type:'chant', lines:['Scene one, then scene two,','the first answer helps you through!']} },
     { t:'Story words tell you: *add* or *subtract*.', act:{type:'sort', bins:['Add','Subtract'], cards:[['5 more came',0],['3 went home',1],['got 4 more',0],['gave 2 away',1],['ate 6',1]], say:'Story words: *add* or *subtract*? Sort them.', how:'*Got* more or *came*: add. *Gave* away, went or ate: subtract.'} },
     { t:'*More than* Avi? Find Ari first. Then add *both*.', act:{type:'cloze', t:'Avi read 12. Ari read 5 more than Avi. Together: 12 + ___ = 29.', o:['5','17','29'], a:'17', say:'Find *Ari* first, then add *both*.', how:'Ari read 12 + 5 pages. Put *Ari\'s pages* in the gap.'} },
     { who:{ q:'Baruch read 17. Moshe read 5 more than Baruch. Together?', o:[['Chaim','22'],['Yossi','39']], a:1, why:'Chaim found *Moshe* only. Yossi added *both boys*.' } } ],
@@ -1411,10 +1411,10 @@ N('MATH.PV.L03.02',{ today:'Build numbers: 10 tens make a hundred',
   hook:{ kind:'secret', pic:'🔐', t:'Crack the lock! *4* hundreds, *13* tens, *2* ones.', q:'What is the secret number?', o:['4132','532','442'],
     pay:'The code is *532*! *13 tens* is 1 hundred and 3 tens.' },
   learn:[
-    { t:'*6 hundreds* is 600. Hop by *100s*.', act:{type:'hop', start:0, add:600, unit:100, from:0, to:1000, say:'627 has *6 hundreds*. Hop by 100s.', how:'Each hop is *100*. 6 hops land on 600.'} },
+    { t:'*6 hundreds* is 600. Hop by *100s*.', act:{type:'hop', start:0, add:600, unit:100, from:0, to:1000, land:true, say:'627 has *6 hundreds*. Six hops of 100. Where?', how:'Each hop is *100*: 100, 200, 300 ... six hops. Tap there.'} },
     { t:'Then *2 tens* and *7 ones*. That makes 627.', act:{type:'blocks', n:27, q:'627: you hopped 600. Now build 27.', say:'Build the *2 tens* and *7 ones* of 627.', how:'2 tall *tens*, then 7 small *ones*.'} },
     { t:'Point left to right: *hundreds*, *tens*, *ones*! No tens? Write *0*.', m:{type:'move', t:'Point left to right and say: hundreds, tens, ones!'} },
-    { t:'*10 tens* make *1 hundred*.', act:{type:'hop', start:0, add:100, unit:10, from:0, to:100, say:'Hop *10 tens* from 0. Where do you land?', how:'Each hop is 10. Count them: 10, 20, 30 ... How many *hundreds* is that?'} },
+    { t:'*10 tens* make *1 hundred*.', act:{type:'hop', start:0, add:100, unit:10, from:0, to:100, land:true, say:'Ten hops of *10* from 0. Where do you land?', how:'Each hop is 10: 10, 20, 30 ... ten hops. That makes *one hundred*.'} },
     { who:{ q:'3 hundreds and 12 tens = ?', o:[['Levi','3120'],['Akiva','420']], a:1, why:'*12 tens* is 1 hundred and 2 tens. 300 + 120 = *420*.' } } ],
   play:[
     {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['508',0],['58',1],['580',1]], q:'5 hundreds and 8 ones', say:'5 hundreds and 8 ones. Find the *mistakes*.', how:'58 lost the *0* in the tens. 580 put the 8 in the tens. *508* is right.'},
@@ -1443,8 +1443,8 @@ N('MATH.PV.L03.04',{ today:'Jump 10 or 100 in your head',
   hook:{ kind:'predict', pic:'🔢', t:'Look at *456*. We add *100*.', q:'Which digit will change?', o:['the 4','the 5','the 6'],
     pay:'The *4* became 5: *556*. Only the hundreds moved!' },
   learn:[
-    { t:'Add or take 100s? Only the *hundreds* move.', act:{type:'hop', start:456, add:300, unit:100, from:356, to:856, say:'Hop *3 hundreds* from 456. Watch the 4.', how:'556, 656, *756*. Only the *hundreds* digit moves.'} },
-    { t:'Take 10s away? Only the *tens* go *down*.', act:{type:'hop', start:258, add:-30, unit:10, from:188, to:268, say:'Hop back *3 tens* from 258. Watch the 5.', how:'248, 238, *228*. Only the *tens* digit moves.'}, m:{type:'chant', lines:['Plus 10? The tens go up.','Minus 10? The tens go down!']} },
+    { t:'Add or take 100s? Only the *hundreds* move.', act:{type:'hop', start:456, add:300, unit:100, from:356, to:856, land:true, say:'Hop *3 hundreds* from 456. Where do you land?', how:'Only the *hundreds* digit moves: 4 becomes 5, 6, 7. Tap there.'} },
+    { t:'Take 10s away? Only the *tens* go *down*.', act:{type:'hop', start:258, add:-30, unit:10, from:188, to:268, land:true, say:'Hop back *3 tens* from 258. Where do you land?', how:'Only the *tens* digit moves: 5 becomes 4, 3, 2. Tap there.'}, m:{type:'chant', lines:['Plus 10? The tens go up.','Minus 10? The tens go down!']} },
     { t:'Plus 10 at *9 tens*? You get *a new hundred*.', act:{type:'cloze', t:'295 + 10 = ___', o:['2105','305','395'], a:'305', say:'Careful at *9 tens*! Fill the gap.', how:'9 tens + 1 ten = *10 tens*. That makes *a new hundred*.'} },
     { t:'Minus 10 at *0 tens*? *Borrow* a hundred.', act:{type:'cloze', t:'301 − 10 = ___', o:['201','291','300'], a:'291', say:'*0 tens*! Fill the gap.', how:'301 is *30 tens* and 1. Take 1 ten: *29 tens* and 1.'} },
     { who:{ q:'10 less than 602 = ?', o:[['Nachum','502'],['Binyomin','592']], a:1, why:'Nachum took 100. 602 is 60 tens and 2. One ten less: *592*.' } } ],
@@ -1456,5 +1456,143 @@ N('MATH.PV.L03.04',{ today:'Jump 10 or 100 in your head',
   done:'Plus or minus 10 moves the *tens*. 100 moves the *hundreds*.' });
 /* Row M1: a lesson in the new shape plays THINK, LEARN, TRY IT, SHOW ME, DONE, so its old Watch Me steps and Mistake screen are dropped too (nothing reads them). */
 ['MATH.OPS.L03.02','MATH.OPS.L03.03','MATH.OPS.L03.04','MATH.OPS.L03.05','MATH.OPS.L03.06','MATH.PV.L03.01','MATH.PV.L03.02','MATH.PV.L03.03','MATH.PV.L03.04'].forEach(function(id){ var b=B[id]; if(b&&b.hook){ delete b.watch; delete b.oops; } });
+/* NEW LESSONS, row M1 batch 2 (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): Grade 2 measuring, time, money, odd and even, skip counting, shapes and bar graphs. */
+N('MATH.MEAS.L03.01',{ today:'Measure from 0 on a ruler; pick the best unit',
+  hook:{ kind:'whatswrong', pic:'🖍️', t:'Dovid lays a crayon on the ruler. It starts at *2* and ends at *7*. He says *7 inches*.', q:'What went wrong?', o:['He did not start at 0','Nothing, it is 7 inches','The ruler is too short'],
+    pay:'The crayon is *5 inches*. Start at *0*, or count the *spaces*!' },
+  learn:[
+    { t:'Line one end up with *0*. Read the other end.', m:{type:'line', from:0, to:10, hops:[0,6]},
+      act:{type:'cloze', t:'The pencil starts at 0 and ends at 6. It is ___ inches long.', o:['5','6','7'], a:'6', say:'Start at *0*. Read where it ends.', how:'The pencil starts at *0*. The end number is the length: *6 inches*.'} },
+    { t:'Not at *0*? Count the *spaces* between the ends.', m:{type:'line', from:0, to:10, hops:[2,3,4,5,6,7]},
+      act:{type:'cloze', t:'A crayon goes from 2 to 7. It is ___ inches long.', o:['7','5','6'], a:'5', say:'Count the *spaces*, not the last number.', how:'Count the orange jumps from 2 to 7. Or take away the start: 7 − 2.'} },
+    { t:'An *inch* is about 2 and a half *centimeters*.', m:{type:'move', t:'Show 1 centimeter with two fingers. Now show 1 inch: a bit wider!'} },
+    { t:'Small things: *cm* or *inches*. Long trips: *miles* or *km*.', act:{type:'sort', bins:['cm or inches','miles or km'], cards:[['📎 paper clip',0],['✏️ pencil',0],['🚗 drive to Bubby',1],['🐜 ant',0],['🛣️ road trip',1]], say:'Small thing or long trip? *Sort* them.', how:'A paper clip is small: *centimeters* or *inches*. A long trip: *miles* or *kilometers*.'} },
+    { who:{ q:'A crayon goes from 3 to 8. How long?', o:[['Shmuli','8 inches'],['Avi','5 inches']], a:1, why:'Shmuli read the *end number*. Avi counted the *spaces*.' } } ],
+  play:[
+    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['6 in',0],['9 in',1],['7 in',1]], q:'A marker starts at 3 and ends at 9.', say:'How long is the marker? Find the *mistakes*.', how:'9 read the *end number*. 7 counted the *marks*. Count the spaces: 9 − 3 = *6*.'},
+    {type:'findall', grid:['0→4','2→6','1→4','3→7','2→5','1→5'], find:['0→4','2→6','3→7','1→5'], findSay:'thing that is 4 inches long', q:'Where each thing starts → where it ends', say:'Tap every thing that is *4 inches* long.', how:'Count the *spaces* from start to end. 2 → 6: 6 − 2 = 4.'},
+    {type:'tiles', w:['1 centimeter','1 inch','10 inches','1 mile'], q:'Shortest first', say:'Put them in order, *shortest* first.', how:'A *centimeter* is shorter than an inch. A *mile* is the longest of all.'},
+    {type:'cloze', t:'Tzvi measures his new siddur. The best unit is ___.', o:['inches','miles','kilometers'], a:'inches', say:'Pick the *best unit* for a siddur.', how:'A siddur is *small*. Use inches or centimeters. Miles are for long trips.'} ],
+  done:'You measure from *0*, count the *spaces*, and pick the best unit.' });
+
+N('MATH.MEAS.L03.02',{ today:'Find how much longer, or how much is left: subtract',
+  hook:{ kind:'compare', pic:'🪢', t:'Shimon\'s rope is *15* inches. Levi\'s string is *9* inches.', q:'How much longer is the rope?', o:['24 inches','6 inches','15 inches'],
+    pay:'*6 inches* longer! *How much longer* means subtract: 15 − 9.' },
+  learn:[
+    { t:'How much longer? *Count up* from the short one.', m:{type:'line', from:8, to:16, hops:[9,10,11,12,13,14,15]},
+      act:{type:'cloze', t:'9 + ___ = 15. So the rope is that much longer.', o:['6','24','5'], a:'6', say:'*Count up* from 9 to 15. How many jumps?', how:'Count the orange jumps from 9 to 15. That is the *difference*.'} },
+    { t:'Story words tell you: *add* or *subtract*.', act:{type:'sort', bins:['Add','Subtract'], cards:[['How much longer?',1],['Both ropes together',0],['He cuts some off',1],['How much is left?',1],['How long in all?',0]], say:'Story words: *add* or *subtract*? Sort them.', how:'*Longer*, *cut off* and *left*: subtract. *Together* and *in all*: add.'} },
+    { t:'*Cut off*? Take it away: *tens first*.', act:{type:'hop', start:42, add:-7, unit:1, from:32, to:43, land:true, q:'A 52-inch string. Cut off 17. Tens first: 52 − 10 = 42.', say:'Now take the *7 ones*. Where do you land?', how:'Count back 7 in your head from 42: 41, *40*, 39 ... Or 42 − 2 = 40, then 5 more.'} },
+    { t:'Sing it! *Longer* or *cut off*? Take away!', m:{type:'chant', lines:['How much longer? Take away!','Cut some off? Take away!']} },
+    { who:{ q:'Rope 63 cm. String 34 cm. How much longer?', o:[['Eli','97 cm'],['Moshe','29 cm']], a:1, why:'Eli *added* them. How much longer means *subtract*.' } } ],
+  play:[
+    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['46 in',0],['102 in',1],['54 in',1]], q:'Rope 74 in. String 28 in. How much longer?', say:'One is right. Find the two *mistakes*.', how:'102 *added* them. 54 *flipped* 8 − 4. 74 − 20 = 54, then 54 − 8 = *46*.'},
+    {type:'order', steps:['Count up from 34 to 40: 6','Then from 40 to 63: 23','Add the jumps: 6 + 23 = 29 cm'], extra:['Add them: 63 + 34 = 97'], q:'Rope 63 cm. String 34 cm.', say:'How much longer? Put the *count up* steps in order.', how:'Jump to the next *ten* first: 34 to 40. Then to 63. Add the jumps.'},
+    {type:'findall', grid:['81−46','77−42','60−25','53−28','92−57','64−39'], find:['81−46','77−42','60−25','92−57'], findSay:'cut that leaves 35 inches', q:'String − cut off', say:'Tap every cut that leaves *35 inches*.', how:'Tens first. 81 − 40 = 41, 41 − 6 = *35*. 53 − 28 is only 25.'},
+    {type:'listen', q:'Mendy\'s string', hear:'Mendy\'s string is 54 inches. He cuts off 13 inches. How long is it now?', o:['41','67','31'], a:'41', say:'Listen. Add or *subtract*? Tap the answer.', how:'*Cut off* means subtract. 54 − 10 = 44. 44 − 3 = *41*.'} ],
+  done:'*How much longer* and *cut off*: you subtract.' });
+
+N('MATH.MEAS.L03.03',{ today:'Tell time to 5 minutes',
+  hook:{ kind:'riddle', pic:'⏰', t:'Riddle: my short hand just passed *4*. My long hand points to *3*.', q:'What time do I show?', o:['4:03','4:15','3:20'],
+    pay:'*4:15*! The long hand counts by *5s*: 5, 10, 15.' },
+  learn:[
+    { t:'The *short hand* tells the *hour*.', act:{type:'cloze', t:'The short hand just passed 4. The hour is ___.', o:['3','4','5'], a:'4', say:'Read the *short hand* first.', how:'The hour is the number the short hand *just passed*.'} },
+    { t:'The *long hand* counts by *5s*. Each number is 5 minutes.', act:{type:'hop', start:0, add:15, unit:5, from:0, to:45, land:true, q:'The long hand points to 3', say:'Long hand on 3. Three hops of *5*. Where?', how:'Each number on the clock is *5 minutes*. Count three hops: 5, 10 ... Tap there.'} },
+    { t:'Sing it! The long hand counts by *5s*.', m:{type:'chant', lines:['5, 10, 15, 20,','the long hand counts by 5s!']} },
+    { t:'*a.m.* is morning. *p.m.* is afternoon and evening.', act:{type:'sort', bins:['a.m.','p.m.'], cards:[['🌅 Shacharis',0],['⏰ Wake up',0],['🌇 Mincha',1],['🍲 Supper',1]], say:'Morning or later? *Sort* them.', how:'*a.m.* is the morning. *p.m.* is the afternoon and evening.'} },
+    { who:{ q:'Short hand past 9. Long hand on 7.', o:[['Yossi','9:07'],['Dovid','9:35']], a:1, why:'Yossi read 7 as *7 minutes*. Each number is *5*.' } } ],
+  play:[
+    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['6:25',0],['6:05',1],['5:30',1],['7:25',1]], q:'Short hand just past 6. Long hand on 5.', say:'What time is it? Find the *mistakes*.', how:'6:05: each number is *5 minutes*. 5:30 *swapped* the hands. 7:25: the hour is the one it *just passed*.'},
+    {type:'match', pairs:[['past 7, long hand on 9','7:45'],['past 9, long hand on 7','9:35'],['past 3, long hand on 11','3:55']], say:'*Short hand*, then *long hand*. Match each clock.', how:'Short hand: the hour. Long hand: count by 5s. On 9 is *45*.'},
+    {type:'hop', start:30, add:25, unit:5, from:30, to:60, land:true, q:'Long hand on 11. On the 6 it is 30.', say:'Hop from *30* on to the 11. Where?', how:'From 6 to 11 is 5 numbers. Five hops of *5*. Tap there.'},
+    {type:'findall', grid:['2:30','6:00','7:30','3:06','11:30','6:15'], find:['2:30','7:30','11:30'], findSay:'time with the long hand on the 6', say:'Tap every time with the long hand on *6*.', how:'Long hand on 6: count by 5s, *30 minutes*. 3:06 is a trap.'} ],
+  done:'Short hand: the *hour*. Long hand: count by *5s*.' });
+
+N('MATH.MEAS.L03.04',{ today:'Count coins biggest first; count up to make change',
+  hook:{ kind:'wouldyou', pic:'🪙', t:'Would you rather have *6 pennies* or *2 quarters*?', q:'Which would you pick?', o:['6 pennies','2 quarters','the same'],
+    pay:'*2 quarters* is *50¢*. 6 pennies is only 6¢. Count the *value*!' },
+  learn:[
+    { t:'Count the *value*, not the number of coins.', act:{type:'match', pairs:[['quarter','25¢'],['dime','10¢'],['nickel','5¢'],['penny','1¢']], say:'What is each coin *worth*? Match.', how:'Quarter *25¢*. Dime *10¢*. Nickel *5¢*. Penny *1¢*.'} },
+    { t:'Sing the coins! *Quarter*, *dime*, *nickel*, *penny*.', m:{type:'chant', lines:['Quarter 25, dime is 10,','nickel 5, a penny 1!']} },
+    { t:'Count the *biggest* coins first.', act:{type:'order', steps:['Quarters: 25, 50','Dime: 60','Nickel: 65','Pennies: 66, 67'], extra:['Pennies first: 1, 2'], q:'2 quarters, 1 dime, 1 nickel, 2 pennies', say:'Count Yehuda\'s coins, *biggest* first. Order the steps.', how:'Quarters first: 25, 50. Then the dime, the nickel, the pennies.'} },
+    { t:'*Change*? Count up from the price to *100*.', m:{type:'line', from:40, to:100, hops:[45,50,100]},
+      act:{type:'cloze', t:'A pencil costs 45¢. You pay $1. Your change is ___.', o:['55¢','50¢','145¢'], a:'55¢', say:'*Count up* from 45¢ to $1.', how:'45 to *50* is 5. 50 to *100* is 50. Add the jumps: 5 + 50.'} },
+    { who:{ q:'3 dimes and 2 nickels = ?', o:[['Ari','5¢'],['Shmuel','40¢']], a:1, why:'Ari counted *coins*. Shmuel counted their *value*.' } } ],
+  play:[
+    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['80¢',0],['5¢',1],['53¢',1]], q:'2 quarters and 3 dimes', say:'How many cents? Find the *mistakes*.', how:'5¢ counted *coins*. 53¢ counted dimes as *pennies*. 25, 50, 60, 70, *80*.'},
+    {type:'hop', start:75, add:40, unit:10, from:75, to:125, land:true, q:'3 quarters is 75¢. Then 4 dimes.', say:'Start at *75¢*. Add 4 dimes. Where?', how:'Each dime is *10¢*: 85, 95 ... four hops. More than 100 is fine!'},
+    {type:'order', steps:['The ruler costs 35¢','35 + 5 = 40','40 + 60 = 100','5 + 60 = 65¢ change'], extra:['100 + 35 = 135'], q:'A ruler costs 35¢. You pay with $1.', say:'How much *change*? Put the steps in order.', how:'*Count up* to the next ten: 40. Then to 100. Add the jumps.'},
+    {type:'match', pairs:[['1 quarter, 2 dimes','45¢'],['3 dimes, 1 nickel','35¢'],['4 quarters','100¢'],['2 nickels, 4 pennies','14¢']], say:'Count each purse, *biggest* coins first. Match.', how:'1 quarter, 2 dimes: 25, 35, *45*. 4 quarters: 25, 50, 75, 100.'} ],
+  done:'Count coins *biggest first*. For change, *count up* to $1.' });
+
+N('MATH.NUM.L03.01',{ today:'Odd or even: pair them up',
+  hook:{ kind:'oddone', pic:'👀', t:'Look: *14, 22, 37, 18*. One does not belong.', q:'Which is the odd one out?', o:['14','22','37','18'],
+    pay:'*37*! It is *odd*. The others pair up with nobody left.' },
+  learn:[
+    { t:'*Pair them up*. One left over? That is *odd*.', m:{type:'emoji', e:'🧒', n:9, group:2},
+      act:{type:'cloze', t:'9 boys make chavrusas: 4 pairs and ___ left over.', o:['0','1','2'], a:'1', say:'Pair them up. Is anyone *left over*?', how:'Each pair is 2. Four pairs is 8. Who is *left alone*?'} },
+    { t:'Nobody left over? That is *even*.', act:{type:'sort', bins:['Even','Odd'], cards:[['🧒🧒🧒🧒',0],['🧒🧒🧒',1],['🧒🧒🧒🧒🧒🧒',0],['🧒🧒🧒🧒🧒',1]], say:'Can they all *pair up*? Sort them.', how:'Pair them in your head. Everyone has a partner: *even*. One alone: *odd*.'} },
+    { t:'Even numbers end in *0, 2, 4, 6, 8*.', m:{type:'chant', lines:['2, 4, 6, 8,','even numbers pair up great!','Ends in 0? Even too!']} },
+    { t:'Big number? Only the *ones digit* decides.', act:{type:'cloze', t:'21 ends in 1. So 21 is ___.', o:['odd','even'], a:'odd', say:'Look only at the *last digit*.', how:'The 2 in front does not matter. *1* is odd.'} },
+    { who:{ q:'Is 30 odd or even?', o:[['Zev','odd, 3 is odd'],['Pinchas','even, it ends in 0']], a:1, why:'Only the *ones digit* decides. *0* is even.' } } ],
+  play:[
+    {type:'sort', mis:true, bins:['Even','Odd'], cards:[['21',1],['34',0],['45',1],['56',0],['67',1]], say:'Tricky! Only the *ones digit* decides. Sort them.', how:'21 starts with 2, but it ends in *1*: odd. Look only at the *last digit*.'},
+    {type:'findall', grid:['14','23','36','45','58','61','70','89'], find:['14','36','58','70'], findSay:'even number', say:'Tap every *even* number.', how:'Look at the *last digit*: 0, 2, 4, 6, 8 are even.'},
+    {type:'listen', q:'Mendy\'s seforim', hear:'Mendy\'s family has 55 seforim. Is 55 odd or even?', o:['Odd','Even'], a:'Odd', say:'Listen. Tap *odd* or *even*.', how:'55 ends in *5*. 5 is odd.'},
+    {type:'tiles', w:['30','32','34','36'], extra:['35'], q:'Even numbers from 30', say:'Even numbers from 30. Put them in *order*.', how:'Count by *2s*: 30, 32 ... 35 ends in 5: odd!'} ],
+  done:'*Pair them up*. The *ones digit* tells odd or even.' });
+
+N('MATH.NUM.L03.02',{ today:'Skip count by 5s, 10s and 100s',
+  hook:{ kind:'notice', pic:'👏', t:'Look: *35, 40, 45, 50, 55*.', q:'What do you notice about the ones digits?', o:['They go 5, 0, 5, 0','They go up by 1','They never change'],
+    pay:'*5, 0, 5, 0*! That is the beat of counting by *5s*.' },
+  learn:[
+    { t:'Count by *5s*: each jump adds 5.', act:{type:'hop', start:35, add:15, unit:5, from:30, to:60, land:true, say:'Start at *35*. Three hops of 5. Where?', how:'Count in your head: 40, 45 ... three hops. Tap there.'} },
+    { t:'After *95* comes *100*. A new hundred starts!', act:{type:'cloze', t:'Nickels for tzedakah: 85, 90, 95, ___', o:['100','910','96'], a:'100', say:'What comes after *95*?', how:'95 + 5. The ones make a *ten*, the tens make a *hundred*.'} },
+    { t:'Count by *10s*. Only the *tens* move.', act:{type:'hop', start:80, add:30, unit:10, from:70, to:130, land:true, say:'Hop *3 tens* from 80. Keep going past 100!', how:'Count: 90, *100*, then one more ten. Tap there.'} },
+    { t:'Clap it! Count by *5s* with me.', m:{type:'chant', lines:['5, 10, 15, 20,','25, 30, plenty!']} },
+    { who:{ q:'300, 400, 500, ?', o:[['Ari','501'],['Avrumi','600']], a:1, why:'By *100s*, only the *hundreds* move.' } } ],
+  play:[
+    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['100',0],['910',1],['96',1]], q:'Yehuda counts nickels: 90, 95, ?', say:'What comes after 95? Find the *mistakes*.', how:'95 + 5 = *100*. 910 wrote 9 and 10. 96 added only 1.'},
+    {type:'match', pairs:[['5, 10, 15','20'],['70, 80, 90','100'],['200, 300, 400','500'],['185, 190, 195','200']], say:'Find the *jump*. What comes next? Match.', how:'Is it 5, 10 or *100*? Add it once more.'},
+    {type:'tiles', w:['300','400','500','600'], extra:['510'], q:'Avrumi stacks seforim by 100s', say:'Count by *100s*. Put them in order.', how:'Only the *hundreds* go up: 3, 4, 5, 6. 510 is not a hundreds number.'},
+    {type:'findall', grid:['15','40','52','65','90','73','100','38'], find:['15','40','65','90','100'], findSay:'number you say counting by 5s', say:'Tap every number you say counting by *5s*.', how:'Counting by 5s, the ones digit is always *0 or 5*.'} ],
+  done:'You skip count by *5s*, *10s* and *100s*.' });
+
+N('MATH.GEO.L03.01',{ today:'Name shapes by sides; count squares in rows and columns',
+  hook:{ kind:'secret', pic:'🔐', t:'Crack the code! *Tri* means 3. *Quad* means 4.', q:'So a *penta*gon has how many sides?', o:['4','5','6'],
+    pay:'*Penta* means *5*! Shape names are a secret code.' },
+  learn:[
+    { t:'Shape names are a *code*. *Hexa* means 6.', act:{type:'match', pairs:[['3 sides','triangle'],['4 sides','quadrilateral'],['5 sides','pentagon'],['6 sides','hexagon']], say:'Crack the *code*. Match sides to names.', how:'*Tri* is 3. *Quad* is 4. *Penta* is 5. *Hexa* is 6.'} },
+    { t:'Count each *side* once. Then sort.', act:{type:'sort', bins:['3 sides','4 sides','5 or 6'], cards:[['🔺',0],['🟦',1],['⬠',2],['▬',1],['⬡',2],['◢',0]], say:'Count the *sides*. Sort each shape.', how:'Put a finger on one side. Go around: 1, 2, 3 ... Stop where you *started*.'} },
+    { t:'A *square*: 4 equal sides, 4 square corners.', m:{type:'move', t:'Draw a square in the air: 1, 2, 3, 4 sides!'} },
+    { t:'*Rows* go across. Count *row by row*.', m:{type:'emoji', e:'🟨', n:12, group:4, rows:true},
+      act:{type:'hop', start:0, add:12, unit:4, from:0, to:16, land:true, q:'3 rows of 4 squares', say:'One hop of *4* for each row. Where?', how:'Skip count by 4s, once a *row*: 4, 8 ... three rows. Tap there.'} },
+    { who:{ q:'3 rows and 4 columns of squares. How many?', o:[['Eli','7'],['Mendy','12']], a:1, why:'Eli did *3 + 4*. Mendy counted *row by row*.' } } ],
+  play:[
+    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['6: hexagon',0],['5: pentagon',1],['6: pentagon',1]], q:'⬡ How many sides? What is its name?', say:'Count the sides. Find the *mistakes*.', how:'Count each side once: 6. *Hexa* means 6. *Penta* is only 5.'},
+    {type:'findall', grid:['🟦','🔺','▬','⬠','🟩','⬡','◆','◢'], find:['🟦','▬','🟩','◆'], findSay:'quadrilateral, a shape with 4 sides', say:'Tap every *quadrilateral*: every shape with 4 sides.', how:'*Quad* means 4. Squares, rectangles and diamonds all have 4 sides.'},
+    {type:'listen', q:'Which shape?', hear:'a square: 4 equal sides and 4 square corners', o:['🟦','▬','🔺'], a:'🟦', say:'Listen. Tap the *shape* you hear.', how:'A *square* has 4 *equal* sides. A long rectangle does not.'},
+    {type:'hop', start:0, add:20, unit:5, from:0, to:25, land:true, q:'Mendy sets 4 rows of rolls, 5 in each row', say:'4 rows of 5. Hop by *5s*. Where?', how:'One hop of 5 for each *row*: 5, 10 ... four rows. Not 4 + 5!'} ],
+  done:'Shape names are a *code*. Count squares *row by row*.' });
+
+N('MATH.STAT.L03.01',{ today:'Read a bar graph: most, together, and how many more',
+  hook:{ kind:'fact', pic:'📊', t:'Did you know? A *bar graph* is a picture of numbers.', q:'Sunday\'s bar is 8. Monday\'s is 5. How many more on Sunday?', o:['3','13','5'],
+    pay:'*3* more! *How many more* means subtract: 8 − 5 = 3.' },
+  learn:[
+    { t:'Each square is *1 page*. The *longest* bar is the most.', m:{type:'bars', e:'🟦', bars:[['Sun',8],['Mon',5],['Tue',7],['Wed',3]]},
+      act:{type:'cloze', t:'Pages learned each day. The most was on ___.', o:['Sunday','Tuesday','Wednesday'], a:'Sunday', say:'Find the *longest* bar.', how:'The *longest* bar has the most squares. Count them if two look close.'} },
+    { t:'*Together* means add both bars.', m:{type:'bars', e:'🟦', bars:[['Mon',5],['Tue',7]], num:true},
+      act:{type:'cloze', t:'Monday and Tuesday together: 5 + 7 = ___ pages.', o:['12','2','57'], a:'12', say:'*Together*? Add both bars.', how:'5 + 7: make a ten. 5 + 5 = 10, then *2 more*.'} },
+    { t:'*How many more* means subtract. Compare the ends.', m:{type:'bars', e:'🟦', bars:[['Tue',7],['Wed',3]], num:true},
+      act:{type:'hop', start:3, add:4, unit:1, from:0, to:10, land:true, q:'Tuesday 7, Wednesday 3. Count up from 3.', say:'Hop from *3* up to Tuesday\'s bar. Where?', how:'The frog jumps from the *short* bar to the long one. Count the hops: that is *how many more*.'} },
+    { t:'Sing it! *Together*: add. *How many more*: subtract.', m:{type:'chant', lines:['Together? Add!','How many more? Subtract!']} },
+    { who:{ q:'Sun 8, Mon 5. How many more on Sunday?', o:[['Yanky','13'],['Shalom','3']], a:1, why:'Yanky *added* the bars. How many more means *subtract*.' } } ],
+  play:[
+    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['4',0],['10',1],['7',1]], q:'Avrumi\'s class: Tue 7, Wed 3. How many more on Tuesday?', say:'How many more? Find the *mistakes*.', how:'10 *added* the bars. 7 is just Tuesday. 7 − 3 = *4*.'},
+    {type:'match', pairs:[['Mon + Tue together','12'],['Sun more than Wed','5'],['Mon more than Thu','0'],['Sun + Wed together','11']], q:'Sun 8 · Mon 5 · Tue 7 · Wed 3 · Thu 5', say:'*Add* or *take away*? Match each one.', how:'*Together*: add both bars. *How many more*: take away. Same length: 0 more.'},
+    {type:'order', steps:['Thu: 9 pages','Sun: 8 pages','Tue: 6 pages','Mon: 4 pages'], q:'Pages: Mon 4 · Tue 6 · Thu 9 · Sun 8', say:'Put the days in order, *most* first.', how:'Find the *biggest* number first. That bar is the *longest*.'},
+    {type:'listen', q:'Shmuel\'s shiur', hear:'Shmuel\'s shiur learned 8 pages on Sunday and 6 on Monday. How many pages together?', o:['14','2','8'], a:'14', say:'Listen. *Add* or take away? Tap it.', how:'*Together* means add both: 8 + 6. Make a ten: 8 + 2, then 4 more.'} ],
+  done:'Read the bars: *together*, add. *How many more*, subtract.' });
+['MATH.MEAS.L03.01','MATH.MEAS.L03.02','MATH.MEAS.L03.03','MATH.MEAS.L03.04','MATH.NUM.L03.01','MATH.NUM.L03.02','MATH.GEO.L03.01','MATH.STAT.L03.01'].forEach(function(id){ var b=B[id]; if(b&&b.hook){ delete b.watch; delete b.oops; } });
 })(window.ONE_BITE);
 </script>
