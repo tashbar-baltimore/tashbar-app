@@ -454,6 +454,101 @@
       {type:'sort', q:'Tzvi Hirsch always rushed the bakery orders.', bins:['Shows he changed','Does not show it'], cards:[['He checks each box twice.',0],['He rushes out as usual.',1],['He counts the challos slowly.',0],['He forgets three boxes again.',1]],
         say:'Does the ending show he changed?', how:'Does he act in a new way at the end?'}] }
   };
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
+     The good old activities are kept; the learn cards build the story as he goes (the story mountain in boxes). */
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'challenge', pic: '⛰️', t: 'Ari\'s story: "My kite got stuck. I got it down. The end."',
+      q: 'Can you make this story more exciting?', o: ['No, it is fine', 'Yes, make it harder first'],
+      pay: '*Make it harder* first! A good story *climbs* to a turning point.' };
+    b.learn = [
+      { t: 'A *story mountain* climbs to a *turning point*.', act: { type: 'storymap', slots: ['Problem', 'Rising event', 'Turning point', 'End'],
+        cards: ['A storm knocks down the sukkah.', 'The walls blow down the street.', 'Dovid ties the walls to the fence.', 'The sukkah stands all Yom Tov.'],
+        say: 'Put each event on the *mountain*.', how: 'What goes wrong? What makes it *worse*? What *changes* everything? How does it end?' } },
+      { t: 'A *rising event* makes the problem *harder*.', act: D[0] },
+      { who: { q: 'Ari\'s kite is stuck in a tree. Which plan climbs?', o: [['Shaul', 'He climbs up and gets it. The end.'], ['Nosson', 'The branch is too high. Rain starts. Abba brings a ladder!']], a: 1,
+        why: 'Shaul\'s plan *skips the climb*. Nosson\'s gets *harder* first.' } }];
+    Y[2].mis = true; Y[2].say = 'Flat, skips the climb, or a mountain? Find the mistakes.';
+    b.play = [Y[2], Y[0], Y[1], Y[3]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'Ari\'s kite story can climb now. You plan a *problem*, *rising events*, a *turning point* and an *end*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.ESSAY.L06.05']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'whatswrong', pic: '🗣️', t: '"Hi," said Dovid. "Hi," said Avi. "OK," said Dovid.',
+      q: 'What is wrong with this scene?', o: ['Too much action', 'Nobody moves at all', 'It is too long'],
+      pay: '*Nobody moves*! That is *talking heads*. Add *action*.' };
+    b.learn = [
+      { t: '*Dialogue* is what he says. *Action* is what he does.', act: D[0] },
+      { t: 'The comma or mark goes *inside* the *quotation marks*.', act: D[1] },
+      { t: '*Action* can show how he *feels*.', act: Y[3] },
+      { who: { q: 'Which line lets you see Abba?', o: [['Mordy', '"Pass the salt," Abba said.'], ['Tzvi', '"Pass the salt," Abba said, smiling at the twins.']], a: 1,
+        why: 'Mordy wrote *talking heads*. Tzvi added an *action*.' } }];
+    Y[1].mis = true;
+    Y[4].why = { q: 'Why is "Hi," he said. talking heads?', o: ['He only talks; we cannot see him', 'It has a comma', 'It is too long'], a: 'He only talks; we cannot see him' };
+    b.play = [Y[1], Y[2], Y[4], Y[0]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'No more talking heads. You mix *dialogue* with *action*, and the marks go *inside*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L06.04']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'compare', pic: '🎬', t: 'A: "He caught the ball." B: "The ball flew. He stretched. Got it!"',
+      q: 'Which one feels more exciting?', o: ['A', 'B'],
+      pay: '*B*! It plays the big moment in *slow motion*.' };
+    b.learn = [
+      { t: '*Slow motion* tells the big moment second by second.', act: D[0] },
+      { t: 'Three *tools*: a small action, a sound, a thought.', act: Y[2] },
+      { t: '*Speed past* the boring part with a time jump.', act: Y[0] },
+      { who: { q: 'Shabbos at Zeidy\'s: the long walk there, then Zeidy\'s bracha for you. Which part goes slow?', o: [['Eli', 'Slow down the walk there.'], ['Yosef', 'Slow down the bracha.']], a: 1,
+        why: 'The *bracha* is the big moment. *Speed past* the walk.' } }];
+    Y[4].why = { q: 'Why does "A week later, the cast came off." speed up?', o: ['It skips a whole week', 'It zooms in on one second', 'It is a sound'], a: 'It skips a whole week' };
+    b.play = [D[1], Y[1], Y[4], Y[3]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'B won: it went *slow*. You slow down the *big moment* and *speed past* the rest.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L06.05']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'puzzle', pic: '⏳', t: '"By sundown, the sukkah stood. On Sunday, they began. Meanwhile, Ima baked."',
+      q: 'What happened first?', o: ['The sukkah stood', 'They began building', 'Ima baked'],
+      pay: '*They began* on Sunday! The *time jumps* told you the order.' };
+    b.learn = [
+      { t: 'A *time jump* tells the reader *when*.', act: Y[4] },
+      { t: 'A *clause* has a who and a doing word. A *phrase* does not.', act: Y[2] },
+      { t: '*Meanwhile* jumps to another place, at the same time.', act: Y[1] },
+      { who: { q: '"When Zeidy came we sang." What does it need?', o: [['Kalman', 'Nothing. It is fine.'], ['Baruch', 'A comma after "came".']], a: 1,
+        why: 'A time jump at the start needs a *comma* after it.' } }];
+    b.play = [D[1], D[0], Y[0], Y[3]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'Sunday came first: the *time jumps* told you. You move through time with *phrases* and *clauses*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L06.06']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'notice', pic: '🖼️', t: 'One: "Dovid walked slowly to the door." Two: "Dovid shuffled to the door."',
+      q: 'What do you notice about Two?', o: ['One word paints the picture', 'It is longer', 'It asks a question'],
+      pay: '*Shuffled* says it all! *One exact verb* paints the picture.' };
+    b.learn = [
+      { t: 'Swap *vague words* for *picture words*.', act: D[0] },
+      { t: '*One exact verb* beats two vague words.', act: Y[1] },
+      { who: { q: 'Make it better: "a very very big truck."', o: [['Shimmy', 'a really very big truck'], ['Aharon', 'a huge moving truck']], a: 1,
+        why: 'Shimmy *piled on* vague words. Aharon picked *exact* ones.' } }];
+    b.play = [D[1], Y[3], Y[2], Y[0], Y[4]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'Dovid shuffled: one word said it all. You pick *picture words* and *one exact verb*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L06.07']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'mystery', pic: '🚁', t: 'Shmuli is lost in the woods. Suddenly, a helicopter lands!',
+      q: 'How does that ending feel?', o: ['Great', 'Like a cheat', 'Scary'],
+      pay: '*Like a cheat*! It came from *nowhere*. A good ending *grows out of* the story.' };
+    b.learn = [
+      { t: 'A good ending uses what the story *set up*.', act: D[1] },
+      { t: 'Three *cheat endings*: a dream, a rescue, a stop.', act: Y[1] },
+      { who: { q: 'Yehuda practiced first aid all summer. At camp, a boy cuts his knee. Best ending?', o: [['Leib', 'A doctor happens to walk by.'], ['Moshe', 'Yehuda wraps the cut, just as he practiced.']], a: 1,
+        why: 'Leib\'s ending is a *sudden rescue*. Moshe\'s *follows*.' } },
+      { t: 'A good ending can show how he *changed*.', act: Y[4] }];
+    b.play = [D[0], Y[0], Y[2], Y[3]];
+    b.learn.forEach(function (c) { if (c.act) delete c.act.why; });
+    b.done = 'No helicopters from nowhere. Your ending *follows* from what the story *set up*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L06.08']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();
 </script>
