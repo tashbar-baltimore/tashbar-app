@@ -620,7 +620,7 @@
 
   NL('READ.LIT.L06.33', function (b, D, Y) {
     b.hook = { kind: 'mystery', pic: '🍞', t: 'Reb Shimon begins: "One night, there was a fog..." Then he stops.',
-      q: 'Why would the author stop his story?', o: ['The author forgot it', 'To save it for later', 'It was a boring story'],
+      q: 'Why would the author make Reb Shimon stop?', o: ['The author forgot it', 'To save it for later', 'It was a boring story'],
       pay: 'To *save it for later*! Even a calm chapter has a *job*. This one *plants a clue*.' };
     var E = D[1]; delete E.why; E.say = 'Tap the line that *plants a clue* for later.'; E.how = 'Which line starts something the chapter does not *finish*?';
     b.learn = [
@@ -630,7 +630,7 @@
         slots: ['Ch. 1: the lunch box is gone', 'Ch. 2: crumbs lead to the coat room', 'Ch. 3: it is locked, and recess is over', 'Ch. 4: it fell behind a bench'],
         cards: ['Sets up the problem', 'Adds a clue', 'Makes the problem harder', 'Solves the problem'],
         say: 'Give each chapter its *job*. Tap a card, then a box.', how: 'Does it *start* the trouble, add a *clue*, make it *harder*, or *fix* it?' } },
-      { t: 'Chapter 4\'s job: it *plants a clue*.', act: E },
+      { t: 'Chapter 4\'s job: it *adds a clue* for later.', act: E },
       { who: { q: 'What *job* does Chapter 4 do?', o: [['Shloimy', 'They eat chicken and sing zemiros.'], ['Ari', 'It plants a clue: the unfinished fog story.']], a: 1,
         why: 'Shloimy only *retells*. A job says what it *adds*.' } }];
     b.play = [Y[0], Y[1], Y[3],
@@ -644,37 +644,46 @@
       q: 'What am I?', o: ['A scene', 'A page', 'A title'],
       pay: 'A *scene*! Chapter 5 has five scenes. Each one does a *job*.' };
     var M = D[1]; delete M.why; M.say = 'Give each scene its *job*.'; M.how = 'Start *trouble*, add *danger*, teach a *rule*, turn it, or leave a *question*?';
+    M.slots = M.slots.map(function (x) { return x === 'Scene 4: up to the lantern room' ? 'Scene 4: the call and the climb' : x; });
+    Y[4].why = { q: 'Which scene gives this reason?', o: ['Reb Shimon\'s talk: it explains the rule', 'The dark window', 'Nosson at the window'], a: 'Reb Shimon\'s talk: it explains the rule' };
     b.learn = [
       { t: 'Read Chapter 5. Notice where each *scene* changes.', act: { type: 'read', text: 'C45.B5.05',
         say: 'Open the book. Read Chapter 5.', how: 'Read every page. A new *scene* starts when the action changes.' } },
-      { t: 'Each *scene* has one *job*.', act: M },
-      { who: { q: 'What *job* does the radio scene do?', o: [['Moshe', 'It is about a radio.'], ['Yehuda', 'It makes it more dangerous: a boat is lost.']], a: 1,
-        why: '"About a radio" is a *topic*. A *job* says what it adds.' } }];
+      { t: 'Scenes have *jobs*. Try a short play first.', act: { type: 'storymap', q: 'The Sled on the Pond (a short play)',
+        slots: ['Scene 1: the sled slides onto the pond', 'Scene 2: Yanky steps onto thin ice', 'Scene 3: Abba says, "Never walk on thin ice"', 'Scene 4: Abba pulls the sled in with a rope'],
+        cards: ['Brings the problem', 'Makes it more dangerous', 'Explains the rule', 'Turns it around'],
+        say: 'Give each scene its *job*. Tap a card, then a box.', how: 'Trouble *starts*? More *danger*? A *rule*? Or it *turns*?' } },
+      { t: 'Now Chapter 5: each *scene* has one *job*.', act: M },
+      { who: { q: 'What *job* does Reb Shimon\'s talk do?', o: [['Moshe', 'It is about Shabbos.'], ['Yehuda', 'It explains the rule: why he may light the lamp.']], a: 1,
+        why: '"About Shabbos" is a *topic*. A job says what it *adds*.' } }];
     b.play = [Y[0], Y[1], Y[2],
-      { type: 'match', q: 'New play: The Sled on the Pond', pairs: [['Scene 1: The sled slides onto the pond.', 'Brings the problem'], ['Scene 2: Yanky steps onto the thin ice.', 'Makes it more dangerous'], ['Scene 3: Abba says, "Never walk on thin ice."', 'Explains the rule'], ['Scene 4: Abba pulls the sled in with a rope.', 'Turns it around']],
+      { type: 'match', q: 'New play: Smoke in the Kitchen', pairs: [['Scene 1: The toast starts to smoke.', 'Brings the problem'], ['Scene 2: Flames rise. Mendy reaches for water.', 'Makes it more dangerous'], ['Scene 3: Ima says, "Never put water on a grease fire."', 'Explains the rule'], ['Scene 4: Ima covers the pan with a lid.', 'Turns it around']],
         say: 'New play! Match each scene to its *job*.', how: 'Trouble *starts*? More *danger*? A *rule*? Or it *turns*?' },
       Y[4]];
     b.done = 'Five *scenes*, five jobs: problem, danger, *rule*, the turn, and a *hook*.'; });
 
   NL('READ.LIT.L06.35', function (b, D, Y) {
-    b.hook = { kind: 'notice', pic: '🟢', t: 'Chapter 4 ends: "The beam did not come back." Chapter 6 ends: "The green light was gone."',
+    b.hook = { kind: 'notice', pic: '🟢', t: 'Chapter 4 ends: "The beam did not come back." Chapter 5 ends with a green light drifting.',
       q: 'What do you notice?', o: ['Both stop at a scary moment', 'Both are happy endings', 'Both are about food'],
-      pay: 'Both stop at the scariest line: a *cliffhanger*! Today: how an author builds *suspense*.' };
+      pay: 'Both stop at the scariest moment: a *cliffhanger*! Today: how an author builds *suspense*.' };
     var M = D[1]; delete M.why; M.say = 'Put each part in its place.'; M.how = 'The *problem* first, the *cliffhanger* last. Where does worry *grow*?';
     b.learn = [
       { t: 'Read Chapter 6. Feel the *worry* grow.', act: { type: 'read', text: 'C45.B5.06',
         say: 'Open the book. Read Chapter 6.', how: 'Read every page. Where do you *hold your breath*?' } },
-      { t: '*Suspense* has a shape with four parts.', act: M },
-      { who: { q: 'Which part of Chapter 6 is the *cliffhanger*?', o: [['Chaim', 'The boat drifts toward the shoal.'], ['Dovi', 'The green light is gone.']], a: 1,
-        why: 'The drifting is the *problem*. The cliffhanger is the *last* line.' } }];
-    b.play = [Y[0], Y[4], Y[2],
-      { type: 'match', q: 'New story: The Runaway Kite', pairs: [['Shmuly\'s kite string snaps.', 'The problem'], ['It dips lower, toward the tall oak.', 'Rising tension'], ['A gust lifts it over the branches!', 'The turn'], ['It lands on the shul roof. Now what?', 'The cliffhanger']],
-        say: 'New story! Match each part to its place.', how: 'Trouble *starts*, worry *grows*, it *changes*, then it stops *hanging*.' },
-      Y[3]];
+      { t: '*Suspense* has four parts. Try a short one.', act: { type: 'storymap', q: 'The Runaway Kite',
+        slots: ['The problem', 'Rising tension', 'The turn', 'The cliffhanger'], cards: ['The string snaps', 'It dips toward the tall oak', 'A gust lifts it over!', 'It lands on the shul roof. Now what?'],
+        say: 'Put each part in its place.', how: 'Trouble *starts*, worry *grows*, it *changes*, then it leaves you *hanging*.' } },
+      { t: 'Now find the four parts in *Chapter 6*.', act: M },
+      { who: { q: 'Which part of Chapter 6 is the *turn*?', o: [['Chaim', 'The boys say Tehillim.'], ['Dovi', 'The anchor holds.']], a: 1,
+        why: 'Tehillim is worry *growing*. The turn is where things *change*.' } }];
+    b.play = [Y[0], Y[3], Y[2],
+      { type: 'match', q: 'New story: The Mitten on the Ice', pairs: [['Gedalia\'s mitten blows onto the frozen lake.', 'The problem'], ['It slides closer to the open water.', 'Rising tension'], ['Abba reaches it with a long branch!', 'The turn'], ['A loud crack comes from the ice.', 'The cliffhanger']],
+        say: 'New story! Match each part to its place.', how: 'Trouble *starts*, worry *grows*, it *changes*, then it leaves you *hanging*.' },
+      Y[4]];
     b.done = 'Problem, rising *tension*, the turn, and a *cliffhanger* that pulls you on.'; });
 
   NL('READ.LIT.L06.36', function (b, D, Y) {
-    b.hook = { kind: 'compare', pic: '📓', t: 'A log says: "Anchor holding." The story says: "It\'s holding," he breathed.',
+    b.hook = { kind: 'compare', pic: '📓', t: 'A log says: "9:39 p.m. Anchor holding." The story says: "It\'s holding," he breathed.',
       q: 'Which one helps you feel the moment?', o: ['The log', 'The story'],
       pay: 'The *story* helps you feel. The *log* tells you *when*. Each does a job.' };
     var O = D[1]; delete O.why; O.say = 'Put the log entries in *time order*.'; O.how = 'A log goes by the clock. Use the *times* in the chapter.';
@@ -683,7 +692,7 @@
         say: 'Open the book. Read Chapter 7.', how: 'Read every page. Notice where the *times* stop.' } },
       { t: 'A *log* goes in *time order*.', act: O },
       { t: 'A log tells *when*. A story helps you *feel*.', act: { type: 'sort', bins: ['Log line', 'Story line'],
-        cards: [['9:22 p.m. Rescue boat about 15 minutes away.', 0], ['6:45 a.m. First light.', 0], ['He woke with Dovid\'s elbow in his ear.', 1], ['The bay was flat and gray, like metal.', 1]],
+        cards: [['9:22 p.m. Rescue boat about 15 minutes away.', 0], ['6:45 a.m. First light.', 0], ['Logs and branches floated everywhere.', 1], ['The bay was flat and gray, like metal.', 1]],
         say: 'Log line or story line? Sort each one.', how: 'A *time* and a short fact: log. A picture or *feeling*: story.' } },
       { who: { q: 'What does the *log* tell that the story leaves out?', o: [['Pinny', 'The exact time of each event'], ['Yossi', 'How the boys felt at sunrise']], a: 0,
         why: 'Logs give *times*. Feelings belong to the *story*.' } }];

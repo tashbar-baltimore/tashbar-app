@@ -521,20 +521,20 @@
         why: '*Coming first* is not a link. The text must show it.' } }];
     var ICE = ['Ice formed on the shul steps overnight.', 'Because of this, the steps were very slippery.', 'So Abba spread salt before Shacharis.', 'By Mincha, the ice had melted.'];
     b.play = [Y[0], Y[1],
-      { type: 'match', pairs: [['The wind blew harder', 'The waves grew bigger'], ['A wave broke over the side', 'Binyamin got soaked'], ['They could not get home', 'They made Shabbos at the lighthouse']],
+      { type: 'match', pairs: [['The waves grew steep and close', 'Reb Shimon picked up the radio'], ['A wave broke over the side', 'Binyamin got soaked'], ['The Coast Guard said to stay', 'Reb Shimon turned the boat around']],
         say: 'Match each idea to the idea it *leads to*.', how: 'Ask: what happened *because* of this?' },
       { type: 'evidence', p: ICE, a: 2, q: 'New text! What did the slippery steps lead to?', look: 'what happened because the steps were slippery',
         say: 'Tap the sentence the slippery steps *led to*.', how: 'Find the *link word* after the slippery steps. *So* points ahead.',
         why: { q: 'How did you find it?', o: ['The link word "So" points to it', 'It is the last sentence', 'It is the longest sentence'], a: 'The link word "So" points to it' } },
       { type: 'combine', a: 'The keeper rang the fog bell.', b: 'Ships could hear where the lighthouse was.', o: ['so that', 'but', 'or'], j: 'so that',
         r: 'The keeper rang the fog bell so that ships could hear where the lighthouse was.',
-        say: 'Join the two ideas with a *link word*.', how: 'Why did he ring it? *So that* tells the purpose.',
+        say: 'Join the two ideas with a *link word*.', how: 'Why did he ring it? *So that* (or *that way*) tells the purpose.',
         why: { q: 'What does "so that" tell you?', o: ['Why the keeper rang the bell', 'When the bell broke', 'Who rang the bell'], a: 'Why the keeper rang the bell' } }];
     Y[0].say = 'Mistake Detective: a real link, or no real link?';
-    b.done = 'The wind *led to* waves. The waves led to *Shabbos at sea*. Every idea *links*.'; });
+    b.done = 'The wind *led to* steep waves. The waves led to *Shabbos at the lighthouse*. Every idea *links*.'; });
 
   NL('READ.LIT.L06.32', function (b, D, Y) {
-    b.hook = { kind: 'whatswrong', pic: '🕯️', t: 'Eli says the water rose "because storms make the sea angry."',
+    b.hook = { kind: 'whatswrong', pic: '🕯️', t: 'Eli says the water rose "because it rained so hard."',
       q: 'What is wrong with Eli\'s answer?', o: ['Nothing, it is right', 'The text never says it', 'It is too short'],
       pay: 'The text *never says* it! A strong reader uses the text\'s *own details*.' };
     var M = D[1]; delete M.why; M.say = 'Put each detail in the box it *explains*.'; M.how = 'Reb Shimon gives *two reasons*. Then why the house is safe.';
@@ -543,12 +543,12 @@
         say: 'Open the book. Read Chapter 3.', how: 'Read every page. Listen for Reb Shimon\'s *two reasons*.' } },
       { t: 'Sort each *detail* into what it explains.', act: M },
       { t: 'The test: can you *point* to it?', m: { type: 'scene', e: '👉', t: 'Say the reason. Then point to the words that give it. Nothing to point to? Then it is a guess.' } },
-      { who: { q: 'How did Nosson know the water was *higher*?', o: [['Yitzy', 'He felt scared of the storm'], ['Gedalia', 'The weed ring was now under water']], a: 1,
-        why: 'Gedalia points to a *real detail*. Feeling scared proves nothing.' } }];
+      { who: { q: 'Why was the water *higher*?', o: [['Yitzy', 'The beacon came on. That is in the text!'], ['Gedalia', 'The tide came in, and the wind piled water up.']], a: 1,
+        why: 'The beacon *is* in the text. It never *raised* the water.' } }];
     b.play = [Y[0], Y[1], Y[2], Y[3],
       { type: 'sort', q: 'Read: "The bakery ran out of challah by noon. Two big orders came in early. Each order took fifty challos."',
         bins: ['The text\'s own reason', 'A guess the text never says'],
-        cards: [['Two big orders took a hundred challos.', 0], ['Two big orders came in early.', 0], ['The baker was lazy.', 1], ['Challah is cheap.', 1]],
+        cards: [['Each order took fifty challos.', 0], ['Two big orders came in early.', 0], ['The baker was lazy.', 1], ['Challah is cheap.', 1]],
         say: 'New text! The text\'s own reason, or a guess?', how: 'Can you *point* to the reason in the text?',
         why: { q: 'Why is "the baker was lazy" a guess?', o: ['The text never says it', 'It is too short', 'Bakers are never lazy'], a: 'The text never says it' } }];
     b.done = 'Eli guessed. You *point to the words*: the *tide* and the *surge* added up.'; });
