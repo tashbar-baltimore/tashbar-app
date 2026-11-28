@@ -61,20 +61,22 @@
       { type: 'match', pairs: [['holiday', 'Purim'], ['city', 'Baltimore'], ['country', 'Israel']], say: 'Match each plain word to a *special name*.', how: 'The special name gets the *capital*.' }],
     done: 'Mendy fixed *Purim* and *Baltimore*! Holiday and place *names* get capitals.' });
   NL('LANG.MECH.L03.03', {
-    hook: { kind: 'puzzle', pic: '📮', t: 'Avi’s letter got mixed up! Four parts are out of order.', q: 'Which part comes first?', o: ['Dear Zeidy,', 'Love,', 'Avi'],
+    hook: { kind: 'puzzle', pic: '📮', t: 'Avi’s letter got mixed up!', q: 'Which part comes first?', o: ['Dear Zeidy,', 'Love,', 'Avi'],
       pay: '*Dear Zeidy,* comes first! A letter has an *order*.' },
     learn: [
       { t: '*Greeting*: Dear, the name, then a *comma*.', m: { type: 'chant', lines: ['Dear, the name,', 'comma at the end!', 'Love, comma,', 'then sign your name!'] },
         act: { type: 'cloze', t: 'Avi starts his letter: ___', o: ['Dear Uncle Moshe,', 'Dear, Uncle Moshe', 'Dear Uncle Moshe.'], a: 'Dear Uncle Moshe,',
           say: 'Pick the right *greeting*.', how: 'The *comma* goes after the *name*.' } },
-      { t: '*Closing*: capital on the *first word* only. *Comma* last.', act: { type: 'tiles', w: ['Your grandson,', 'Avi'], extra: ['Your Grandson,'], say: 'Build the *closing*, then sign.', how: 'Capital on the *first word* only. Your *name* goes under it.' } },
+      { t: '*Closing*: capital on the *first word* only. *Comma* last.', act: { type: 'tiles', w: ['Your grandson,', 'Avi'], extra: ['Your Grandson,'], say: 'Build the *closing*, then sign.', how: 'Capital on the *first word* only. Then sign your *name*.' } },
+      { t: '*Love,* is for family. *Sincerely,* is for the menahel.', act: { type: 'sort', bins: ['Family', 'Menahel'], cards: [['Love,', 0], ['Sincerely,', 1], ['Your grandson,', 0]],
+          say: 'Who gets each *closing*?', how: 'Family gets *Love*. A grown-up like the menahel gets *Sincerely*.' } },
       { who: { q: 'Greeting: Dear Bubby', o: [['Shmuel', 'Dear, Bubby'], ['Akiva', 'Dear Bubby,']], a: 1, why: 'The *comma* goes after the *name*, not after Dear.' } }],
     play: [
       { type: 'sort', mis: true, bins: ['Right', 'Mistake'], cards: [['Dear Zeidy,', 0], ['Dear, Zeidy', 1], ['Your grandson,', 0], ['Your Grandson,', 1], ['Love,', 0], ['Love.', 1]],
         say: 'Mistake Detective! Right, or a mistake?', how: 'The *comma* goes at the very end.' },
       { type: 'cloze', t: 'Dovid ends his letter to the menahel: ___', o: ['Sincerely,', 'Sincerely', 'sincerely,'], a: 'Sincerely,', say: 'Pick the right *closing*.', how: 'A *capital* first, a *comma* last.' },
       { type: 'tiles', w: ['Dear Zeidy,', 'Thank you for the sefer.', 'Love,', 'Avi'], extra: ['Dear, Zeidy'], say: 'Build Avi’s *letter* in order.', how: '*Greeting*, message, *closing*, then your *name*.' },
-      { type: 'match', pairs: [['to the menahel', 'Sincerely,'], ['to a cousin', 'Your cousin,'], ['to Bubby', 'Your grandson,']], say: 'Match each letter to its *closing*.', how: 'Think: who is the letter *to*?' }],
+      { type: 'match', pairs: [['to the menahel', 'Sincerely,'], ['to a cousin', 'Your cousin,'], ['to Bubby', 'Your grandson,']], say: 'Match each letter to its *closing*.', how: 'Family gets *Your grandson*. The menahel gets *Sincerely*.' }],
     done: '*Dear Zeidy,* first! Greeting and closing each end with a *comma*. Then sign your *name*.' });
   NL('LANG.USE.L03.01', {
     hook: { kind: 'wouldyou', pic: '💬', t: 'Your rebbe asked if you can help.', q: 'Which would you write to him?', o: ['“Yeah, I’m gonna help.”', '“Yes, I am going to help.”'],
@@ -177,7 +179,7 @@
     learn: [
       { t: '*Exact names* get *capitals*: Rabbi Gold, Baltimore.', act: { type: 'sort', bins: ['Exact name: capital', 'Plain word: small'], cards: [['Baltimore', 0], ['city', 1], ['Mr. Halpern', 0], ['teacher', 1], ['Glen Avenue', 0], ['street', 1]],
           say: '*Exact* name, or *plain* word?', how: 'An *exact* name gets a capital. So does Rabbi or Mr. before a name.' } },
-      { t: 'In a *book title*, *joining words* stay small.', act: { type: 'tiles', w: ['Stories', 'of', 'the', 'Gedolim'], extra: ['Of'], say: 'Build the book *title*.', how: 'Joining words: a, an, the, and, of, in, on, to, for.' } },
+      { t: 'In a *book title*, *joining words* stay small.', act: { type: 'tiles', w: ['Stories', 'of', 'the', 'Gedolim'], extra: ['Of'], say: 'Build the book *title*.', how: '*First word*: capital. Joining words stay small: a, an, the, and, of, at, in, on, to, for.' } },
       { who: { q: 'Title: the boy and the sukkah', o: [['Yossi', 'The Boy And The Sukkah'], ['Avi', 'The Boy and the Sukkah']], a: 1, why: '*Joining words* like *and*, *the* stay small inside.' } }],
     play: [
       { type: 'sort', mis: true, bins: ['Right', 'Mistake'], cards: [['A Day at the Zoo', 0], ['A Day At The Zoo', 1], ['We visited Lakewood.', 0], ['We visited lakewood.', 1]],
@@ -190,7 +192,7 @@
       { type: 'tiles', w: ['Rabbi Gold', 'drove us', 'to', 'Lake Erie.'], extra: ['lake erie.'], say: 'Build the sentence.', how: 'A *name* starts it. A *place name* ends it.' }],
     done: '*Lost in the Snow*! Exact names get capitals. Joining words in a title stay small.' });
   NL('LANG.USE.L05.04', {
-    hook: { kind: 'wouldyou', pic: '✉️', t: 'You are writing to your best friend.', q: 'Which would you send?', o: ['Dear Sir, I request your company.', 'Hi! Want to play later?'],
+    hook: { kind: 'wouldyou', pic: '✉️', t: 'You are writing to your best friend.', q: 'Which would you send?', o: ['Thank you for your kind invitation.', 'Hi! Want to play later?'],
       pay: '*Hi!* A friend gets *friendly* words. The menahel gets *formal*.' },
     learn: [
       { t: 'Ask: who is my *reader*?', act: { type: 'sort', bins: ['Formal', 'Friendly'], cards: [['a letter to the menahel', 0], ['a note to your brother', 1], ['a speech to the whole school', 0], ['a postcard to your cousin', 1]],
@@ -201,7 +203,7 @@
     play: [
       { type: 'sort', mis: true, bins: ['Fits', 'Mistake'], cards: [['Rabbi Feldman, thank you for your help.', 0], ['Hey, Rabbi Feldman, thanks a bunch!', 1], ['Hi, Avrumi! Want to play ball later?', 0], ['Avrumi, I request that you play ball with me.', 1]],
         say: 'Mistake Detective! Does the style fit the reader?', how: 'A *rebbe*, or a *friend*?' },
-      { type: 'evidence', q: 'Which lines are too friendly for the menahel?', p: ['Dear Rabbi Stern,', 'Thanks a bunch for the trip!', 'The boys learned a lot.', 'It was super awesome!', 'Thank you for planning it.'], a: [1, 3], look: 'words too relaxed for the menahel',
+      { type: 'evidence', q: 'Which lines are too friendly for the menahel?', p: ['Dear Rabbi Stern,', 'Thanks a bunch for the trip!', 'The boys learned many things.', 'It was super awesome!', 'Thank you for planning it.'], a: [1, 3], look: 'words too relaxed for the menahel',
         say: 'Tap every line too *friendly* for the menahel.', how: 'Look for *relaxed* words like thanks a bunch.',
         why: { q: 'Why fix those lines?', o: ['The menahel is a reader you respect', 'They are too long', 'They have names'], a: 'The menahel is a reader you respect' } },
       { type: 'match', pairs: [['Thank you very much.', 'Thanks a lot!'], ['I am unable to come.', "I can't make it."], ['May I borrow your pencil?', 'Can I borrow your pencil?']],
