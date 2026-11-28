@@ -151,3 +151,9 @@ Partner Match (phone): the five plain letters now stand in two rows (3 + 2), big
 | Dot Builder review | The dot in its dish sat beside Tuf on a phone; faint rings on a phone; Suf never shown in the review. | The dish in front, below the letter; strong orange rings on every screen; the review shows taking the dot out and pressing the check. |
 | My hard letters (phone) | Neighbouring discs overlapped; bubbles started cut off; the end line pointed to the wrong next game. | Two lanes, smaller discs, no sway, bubbles start on screen; "Great practice! You know your hard letters better now." |
 | Beat the sun | The sun sank toward the cars. | It slides across high up and never sinks. |
+
+## Round 5 (a new reviewer; 9 games that had scored 2 or 3): 7 now score 4; what changed for the other two
+| Game | Finding | Change |
+|---|---|---|
+| Look-Alike (Hei, Ches, Tuf) | Tuf and Suf touched on their shared label, feet on the box edge, one arrow for two letters; the first card's big gold dot outshone the foot. | Tuf and Suf apart on the label, feet well above the edge, an arrow at each foot; the first card in Tuf's box is Suf (no dot), so the foot is all he sees. |
+| Alef-Beis Train (Unit 8) | A Shin/Sin mix-up said "Sin has a dot. Shin has none." (wrong: both have a dot); the waiting row reached the engine; a tap on a right car in the mix-up round showed nothing. | "Shin’s dot is on the right. Sin’s dot is on the left."; the waiting row moves left, clear of the engine; the first wrong tap already shows a mixed-up car ("This one is mixed up. Now you!"). |
