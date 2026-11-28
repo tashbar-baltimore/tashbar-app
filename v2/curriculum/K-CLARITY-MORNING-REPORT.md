@@ -27,6 +27,9 @@ A look link refreshes itself after each change once the tests pass (about an hou
 - Calm worlds: no butterflies, sparkles or scattered props; the painting behind is paler. The game's name is always on screen.
 - Comparisons can't be argued: big and small are the same thing in two sizes; Heavy and light is a real balloon against a rock; in Fix the shape the right stick now LOOKS exactly as long as the gap (before, it looked 30% longer).
 - Solids are plain solids, standing up; an upside-down cone shows its round base, so it never looks like a flat triangle.
+- A wrong move SHOWS why: a curvy edge is traced, corners are counted, a big and a small twin throb ("Small." "Big."), the scarf slides to the start line. Counted corners and sides light in a colour that stands out from the piece.
+- Where is it?: a drop is judged by where it lands round the bridge (a right drop behind it used to count as "under"); "behind" is a big ball plainly hidden by the bridge.
+- Big and small: no labels on the boxes; counted rows one step per thing, so 5 small things look like more than 3 big ones.
 
 **Numbers**
 - No apples hang on the orchard trees (only the apples to count), the camera comes in close, no apple hides behind another, the see-saw apples sit in rows of five.
@@ -40,7 +43,7 @@ A look link refreshes itself after each change once the tests pass (about an hou
 
 Fresh reviewers who built none of the games score each one 1–5: "Would a 5-year-old know exactly what to do, and what is taught, without an adult?" A game is ready only at 4 or 5. Full tables are in each branch's `K-CLARITY-CHECKLIST.md`.
 
-**Shapes (25 games).** Round 1: Find the triangles, Find the hexagons, What comes next? and Heavy and light scored 4; the other 21 scored 3, none lower. Every problem they named was fixed (plain tick and X buttons, every side lights when the voice says "sides", the first wrong move shows how, cones stand up, a real balloon against rocks, no kite that fits the rectangle clue, calmer backdrops, bigger phone pieces). Round 2 (fresh reviewers again, new pictures of every game): 20 games 4, five 3s (Find the squares, Copy and sing, The solid shapes, Line them up, Shape party 3). Units 1-6 after fixes and re-scores: **every game 4 or 5** (Copy and sing took two more rounds: now after a wrong cupcake a gold ring sits on the cupcake to copy and on the same one in the tray, then the hand shows where it goes). Units 7-12: fixed and being re-scored; their scores follow here.
+**Shapes (25 games).** Round 1: Find the triangles, Find the hexagons, What comes next? and Heavy and light scored 4; the other 21 scored 3, none lower. Every problem they named was fixed (plain tick and X buttons, every side lights when the voice says "sides", the first wrong move shows how, cones stand up, a real balloon against rocks, no kite that fits the rectangle clue, calmer backdrops, bigger phone pieces). Round 2 (fresh reviewers again, new pictures of every game): 20 games 4, five 3s (Find the squares, Copy and sing, The solid shapes, Line them up, Shape party 3). Units 1-6 after fixes and re-scores: **every game 4 or 5** (Copy and sing took two more rounds: now after a wrong cupcake a gold ring sits on the cupcake to copy and on the same one in the tray, then the hand shows where it goes). Units 7-12: Saturday, up to ten rounds of fixes and fresh reviewers, until **every game was 4** (Where is it? and Big and small started at 2). **All 25 Shapes games now score 4 or more**; none reached 5. Full table in #301's description and the Shapes checklist.
 
 **Numbers (Units 1–8): done, every game 4 or 5.** Round 1: most 4, some 3, one 2. Round 2: Units 1–5 and 8 all 4 or 5. Round 3 (three more fresh reviewers, every round pictured): the last seven 3s and Unit 8's Review time (a 2: its ten-frame rounds sat off the screen) were fixed and re-scored until each was 4. What changed most: wrong-move help now SHOWS how (Shmuel gets Dovid's apples and one drops in; Avi's hops are counted "one hop, two hops"), a pointing hand that stayed on screen is gone, the ten-frame and hands fill the screen, and the voice never says a number a stone does not show. Full tables in the Numbers checklist and #618's description.
 
@@ -52,6 +55,7 @@ Fresh reviewers who built none of the games score each one 1–5: "Would a 5-yea
 
 - ABC is also being rebuilt "the calm way" (#620, a sample). The 3D ABC units stay until you decide which way to go.
 - ABC Unit 3, the i hunt: one picture is an iguana, which many children call a "lizard". The other choice (a fish) is clearly wrong, so it can still be solved. Tell us if you want a different i picture.
+- Shapes, small things left as they are (all games still 4): the party rug has soft pink blotches; on a phone some small pieces are 35-45 px and the Line them up scarves about 40 px tall; the Heavy and light pan strings pass the edge of a big balloon.
 - Kriyah and ABC notes "seen, not changed" are listed in each checklist.
 - The very first ABC sample (tashbar-baltimore/tashbar-app#252, "Meet the snake sound", with grass blades and butterflies) is still open. Everything in it is also in #595 and #620, which already had the clarity pass, so it was not changed again. You can close it, or tell your Claude to.
 
