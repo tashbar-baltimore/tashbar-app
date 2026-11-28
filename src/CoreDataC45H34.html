@@ -501,6 +501,30 @@
           why:{q:'Why is it the best explanation?', o:['Both parts come from the chapter','It is the longest','It has a number'], a:'Both parts come from the chapter'}}] }
   };
 
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
+     Board row R3, batch 4: READ.LIT.L06.30 only (Lighthouse 2-12 are row R4). Show me stays on its cold passage (the museum card). */
+  (function () { var id = 'READ.LIT.L06.30', b = BITE[id]; if (!b) return;
+    var A = function (part, i, over) { var o = JSON.parse(JSON.stringify(b[part][i])); Object.keys(over || {}).forEach(function (k) { o[k] = over[k]; }); return o; };
+    b.hook = { kind: 'fact', pic: '🗼', t: 'Did you know? Some lighthouses stand on *iron legs*, far out in the water!', q: 'Why legs, and not a stone tower?',
+      o: ['Legs cost less', 'The mud is too soft', 'Legs look nicer'], pay: '*Soft mud*! A stone tower would sink. That is a *big idea*.' };
+    b.learn = [
+      { t: 'Read *Chapter 1*. Hunt for *big ideas* about the legs.', act: A('do', 0, { say: 'Open the book. Read Chapter 1.', how: 'Ask: what do the *legs* do? Look for *two* jobs.' }) },
+      { t: 'A *big idea* is a main point. A *key detail* proves it.', act: A('do', 1, {
+        say: 'Put each *big idea* and its *detail* in its box.', how: 'First find the two *main points*. Then the fact that *proves* each.' }) },
+      { who: { q: '"Built in *1883*." Big idea, or small detail?', o: [['Shaya', 'A big idea. It is a real fact.'], ['Nosson', 'A small detail. No main point needs it.']], a: 1,
+        why: 'A *small detail* is true, but holds up *no* main point.' } },
+      { t: 'Three kinds: *big idea*, *key detail*, *small detail*.', act: { type: 'sort', q: 'Shabbos at the Lighthouse, Chapter 1', bins: ['Big idea', 'Key detail', 'Small detail'],
+        cards: [['Screw legs keep it from sinking.', 0], ['The legs let waves pass under.', 0], ['The bay bottom is soft mud.', 1], ['Each leg ends in a giant screw.', 1], ['The roof is red.', 2], ['Ima packed a babka.', 2]],
+        say: 'Big idea, key detail, or small detail?', how: 'A main *point*? A fact that *proves* one? Or proves *nothing*?' } }];
+    b.play = [
+      A('your', 2, { why: { q: 'Why does "soft mud" go with the stone tower?', o: ['Heavy stone would sink in soft mud', 'Mud is brown', 'The tower is old'], a: 'Heavy stone would sink in soft mud' } }),
+      A('your', 0, {}),
+      A('your', 1, {}),
+      A('your', 3, {})];
+    b.learn.forEach(function (c) { if (c.act) { delete c.act.why; delete c.act.mis; } });
+    delete b.do; delete b.your; delete b.ready;
+    b.done = 'Soft mud, so *screw legs*. Find the *big ideas*, then the *details* that prove them.'; })();
+
   if (window.TLCORE) TLCORE.add('C45', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();
 </script>
