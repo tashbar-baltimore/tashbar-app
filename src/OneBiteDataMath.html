@@ -142,7 +142,7 @@ B["MATH.STAT.L03.01"]={"band": "B23", "pic": "📊", "today": "Read bar graphs a
 function K(id,d,y){ var b=B[id]; if(!b){ return; } b.do=d; b.your=y; }
 K('MATH.OPS.L02.05',[
   {type:'tenframe', n:13, start:9, say:'9 + 4. Fill the ten, then the rest.', how:'Move 1 dot to fill the ten. 3 are left: 13.'},
-  {type:'match', pairs:[['9 and ?','1'],['8 and ?','2'],['7 and ?','3']], say:'How many to make 10? Match them.', how:'Count the empty boxes in the ten-frame.'}],[
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['8 + 5 = 13',0],['8 + 5 = 15',1],['9 + 4 = 13',0],['9 + 4 = 14',1]], say:'Avi filled the ten first. Right or oops?', how:'8 needs only 2 to fill the ten. 3 are left: 13.'}],[
   {type:'tenframe', n:12, start:7, say:'7 + 5. Fill the ten first.', how:'7 needs 3. Take 3 from the 5. 2 left: 12.'},
   {type:'match', pairs:[['7 + 9','10 + 6'],['8 + 5','10 + 3'],['9 + 6','10 + 5']], say:'Match each one to its make-ten fact.', how:'Fill the ten. What is left goes with the 10.'},
   {type:'tenframe', n:16, start:7, say:'7 + 9. Add 9 dots.', how:'Fill the ten with 3. 6 are left: 16.'},
@@ -152,7 +152,7 @@ K('MATH.OPS.L02.05',[
 K('MATH.NUM.L01.01',[
   {type:'count', n:4, pic:'🍽️', o:['3','4','5'], say:'Each plate needs one spoon. Count the plates.', how:'Touch each plate once. You need that many spoons.'},
   {type:'sort', bins:['Just right','Not enough','Too many'], cards:[['3🍽️ 3🥄',0],['3🍽️ 2🥄',1],['2🍽️ 3🥄',2]], say:'One spoon for each plate? Sort them.', how:'Same number: just right. Fewer spoons: not enough. More spoons: too many.'}],[
-  {type:'count', n:5, pic:'📚', o:['4','5','6'], say:'Each book gets one pencil. Count the books.', how:'One pencil for each book. Count the books to know.'},
+  {type:'sort', mis:true, bins:['Same','Not the same'], cards:[['3🍉 3🍇',0],['3🐘 3🐭',0],['2🍉 4🍇',1]], say:'Big things are not more things. Same number?', how:'Count each group. 3 big and 3 small are the same.'},
   {type:'sort', bins:['Just right','Not enough','Too many'], cards:[['3🐑 4🔔',2],['4🐑 2🔔',1],['2🐑 2🔔',0]], say:'One bell for each sheep? Sort them.', how:'One bell for each sheep. Bells left over? Too many. Sheep left over? Not enough.'},
   {type:'match', pairs:[['🐑🐑🐑','🔔🔔🔔'],['🐑🐑','🔔🔔'],['🐑🐑🐑🐑','🔔🔔🔔🔔']], say:'Give each group of sheep one bell each.', how:'Count the sheep. Find the bells with the same number.'},
   {type:'tenframe', n:6, say:'6 baskets. Put one apple for each basket.', how:'Put in one dot for each basket: 1, 2, 3, 4, 5, 6.'},
@@ -161,7 +161,7 @@ K('MATH.NUM.L01.01',[
 K('MATH.NUM.L01.02',[
   {type:'count', n:4, pic:'🎈', o:['3','4','5'], say:'Touch each balloon and count. How many?', how:'One touch, one number. The last number tells how many.'},
   {type:'tenframe', n:5, say:'Put 5 dots in the frame. Count out loud.', how:'Say one number for each dot you put in.'}],[
-  {type:'count', n:7, pic:'📚', o:['6','7','8'], say:'How many books? Touch and count.', how:'Go left to right so you never count one twice.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['●●● 1, 2, 3',0],['●●● 1, 2, 3, 4',1],['●● 1, 2',0],['●● 1, 2, 3',1]], say:'One number for each dot. Right or oops?', how:'Touch each dot once. An extra number means a dot got two.'},
   {type:'tenframe', n:8, say:'Put 8 dots in the frame.', how:'Fill the top row: 5. Then 6, 7, 8 on the bottom.'},
   {type:'count', n:6, pic:'🐑', o:['5','6','7'], say:'How many sheep? Touch and count.', how:'Touch each sheep once. The last number is how many.'},
   {type:'hop', start:0, add:5, from:0, to:10, say:'Count 5 hops with the frog.', how:'Say a number with each hop: 1, 2, 3, 4, 5.'},
@@ -169,7 +169,7 @@ K('MATH.NUM.L01.02',[
 
 K('MATH.NUM.L01.03',[
   {type:'listen', hear:'fourteen', o:['14','41','4'], a:'14', say:'Listen. Tap the number you hear.', how:'Teen numbers start with a 1. Fourteen is 1, then 4.'},
-  {type:'tiles', w:['1','7'], extra:['6'], say:'Build seventeen. Teen numbers start with 1.', how:'Seven-teen: a 1 first, then a 7.'}],[
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['twelve: 12',0],['twelve: 21',1],['sixteen: 16',0],['sixteen: 61',1]], say:'Teen numbers start with 1. Right or oops?', how:'Twelve is a 1, then a 2: 12. 21 is twenty-one.'}],[
   {type:'match', pairs:[['6','six'],['11','eleven'],['17','seventeen']], say:'Match each number to its name.', how:'Tap a name to hear it. Find its number.'},
   {type:'trace', glyph:'4', say:'Trace four with your finger.', how:'Down, across, then one long line down.'},
   {type:'listen', hear:'five', o:['5','2','9'], a:'5', say:'Listen. Tap the number you hear.', how:'Five is one whole hand. Find 5.'},
@@ -179,7 +179,7 @@ K('MATH.NUM.L01.03',[
 K('MATH.NUM.L01.04',[
   {type:'sort', bins:['More 🍎','Same','More 🍐'], cards:[['5🍎 3🍐',0],['3🍎 3🍐',1],['2🍎 4🍐',2]], say:'More apples, more pears, or the same? Sort them.', how:'The number you say later when you count is more. Same number? Same.'},
   {type:'hop', start:6, add:1, from:0, to:10, say:'Frog is on 6. Hop 1. Is 7 more?', how:'Hopping on goes to more. 7 comes after 6, so 7 is more.'}],[
-  {type:'tiles', w:['3','5','7'], say:'Line them up from fewest to most.', how:'Count 1, 2, 3… Who comes first? Who comes last is most.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['9 is more than 5',0],['5 is more than 9',1],['6 is more than 2',0],['2 is more than 6',1]], say:'Dani says 5 is more than 9. Right or oops?', how:'Count up. The number you say later is more: 9 comes after 5.'},
   {type:'sort', bins:['More ⭐','Same','More 🌙'], cards:[['2⭐ 5🌙',2],['4⭐ 4🌙',1],['6⭐ 2🌙',0]], say:'More stars, more moons, or the same? Sort them.', how:'4 and 4 are the same. 6 is more than 2.'},
   {type:'hop', start:9, add:1, from:0, to:10, say:'Frog is on 9. Hop 1 more.', how:'One more than 9 is 10. So 10 is more than 9.'},
   {type:'findall', grid:['2','8','4','9','1','7'], find:['8','9','7'], findSay:'number more than 5', say:'Tap every number more than 5.', how:'Count to 5. Numbers you say after 5 are more.'},
@@ -188,7 +188,7 @@ K('MATH.NUM.L01.04',[
 K('MATH.NUM.L01.05',[
   {type:'hop', start:10, add:30, unit:10, from:0, to:100, say:'Hop by tens: 10, 20, 30, 40!', how:'Each hop is ten. Say: twenty, thirty, forty.'},
   {type:'tiles', w:['37','38','39','40'], say:'Put them in counting order.', how:'Count up by ones. After 39 a new ten starts: 40.'}],[
-  {type:'blocks', n:40, say:'Build forty with ten-sticks.', how:'Forty is 4 tens. Count the sticks: 10, 20, 30, 40.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['after 59 comes 60',0],['after 59 comes fifty-ten',1],['after 39 comes 40',0],['after 39 comes thirty-ten',1]], say:'What comes after 59? Right or oops?', how:'After 9 ones, a new ten starts: 59, 60.'},
   {type:'hop', start:73, add:1, from:70, to:80, say:'What comes right after 73? Hop 1.', how:'Right after means one more: 73, 74.'},
   {type:'tiles', w:['60','70','80','90'], say:'Count by tens. Put them in order.', how:'Sixty, seventy, eighty, ninety. Only the tens change.'},
   {type:'hop', start:37, add:1, from:30, to:40, say:'What comes right after 37? Hop 1.', how:'Right after 37 is one more: 38.'},
@@ -198,7 +198,7 @@ K('MATH.NUM.L01.06',[
   {type:'hop', start:9, add:3, from:5, to:15, say:'Start at 9. Hop 3: 10, 11, 12!', how:'Do not count the start. Count each new hop.'},
   {type:'tiles', w:['72','73','74','75'], say:'Keep counting. Put them in order.', how:'Start at the smallest. Count up one at a time.'}],[
   {type:'hop', start:74, add:-1, from:70, to:80, say:'What comes right before 74? Hop back 1.', how:'Right before means one back: 74, then 73.'},
-  {type:'tiles', w:['56','57','58'], say:'Put them in counting order.', how:'Count up: 56, 57, 58.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['6, 2 more: 7, 8',0],['6, 2 more: 6, 7',1],['9, 3 more: 10, 11, 12',0],['9, 3 more: 9, 10, 11',1]], say:'Count on from the start. Right or oops?', how:'Do not count the start. Say the new numbers: 7, 8.'},
   {type:'hop', start:69, add:3, from:65, to:75, say:'Start at 69. Hop 3. A new ten starts!', how:'After 69 comes 70. Then 71, 72.'},
   {type:'match', pairs:[['right before 74','73'],['right before 58','57'],['right after 11','12']], say:'Match each one to its number.', how:'Before is one back. After is one more.'},
   {type:'hop', start:58, add:-1, from:50, to:60, say:'What comes right before 58? Hop back 1.', how:'One back from 58 is 57.'}]);
@@ -206,7 +206,7 @@ K('MATH.NUM.L01.06',[
 K('MATH.OPS.L01.01',[
   {type:'tenframe', n:10, start:3, say:'3 + 7. Three dots are in. Add 7 more.', how:'Put in 7 more dots. Count them all: 10!'},
   {type:'hop', start:7, add:-3, from:0, to:10, say:'7 − 3. Start at 7. Hop back 3.', how:'Minus hops back: 6, 5, 4. You land on 4.'}],[
-  {type:'count', n:9, pic:'🍎', o:['8','9','10'], say:'8 apples and 1 more. How many?', how:'Start at 8. One more is 9.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['2 + 7 = 9',0],['2 + 7 = 8',1],['3 + 5 = 8',0],['3 + 5 = 7',1]], say:'Start at the big number. Right or oops?', how:'Start at 7. Say the new numbers: 8, 9. Do not say 7 again.'},
   {type:'hop', start:5, add:-3, from:0, to:10, say:'5 − 3. Start at 5. Hop back 3.', how:'Hop back: 4, 3, 2. You land on 2.'},
   {type:'tenframe', n:8, start:6, say:'6 + 2. Add 2 dots.', how:'Start at 6. Count on: 7, 8.'},
   {type:'hop', start:7, add:3, from:0, to:10, say:'3 + 7. Start at the big number, 7. Hop 3.', how:'Start big, count on small: 8, 9, 10.'},
@@ -215,7 +215,7 @@ K('MATH.OPS.L01.01',[
 K('MATH.OPS.L01.02',[
   {type:'count', n:4, pic:'📚', o:['3','4','5'], say:'3 books and 1 more. Count them all.', how:'Put together makes more. Count every book.'},
   {type:'hop', start:5, add:-1, from:0, to:10, say:'5 fish. 1 swims away. Hop back 1.', how:'Take away makes fewer. You land on 4.'}],[
-  {type:'count', n:5, pic:'🍎', o:['4','5','6'], say:'Zeidy brings 2 apples. Bubby brings 3. How many?', how:'Put them in one bowl. Count them all.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['4 take away 1 is 3',0],['4 take away 1 is 5',1],['3 and 1 more is 4',0],['5 take away 2 is 7',1]], say:'Take away makes fewer. Right or oops?', how:'Take away: fewer, hop back. Put together: more, hop on.'},
   {type:'hop', start:2, add:-1, from:0, to:10, say:'2 fish. 1 swims away. Hop back 1.', how:'Take 1 away from 2. You land on 1.'},
   {type:'tenframe', start:1, n:5, say:'1 book and 4 more. Add 4 dots.', how:'Start at 1. Count on: 2, 3, 4, 5.'},
   {type:'sort', bins:['Put together','Take away'], cards:[['🍎 ➕ 🍎🍎',0],['🎈🎈🎈 ➖ 🎈',1],['📚📚 ➕ 📚',0],['🐟🐟 ➖ 🐟',1]], say:'More or fewer? Sort them.', how:'Plus puts together: more. Minus takes away: fewer.'},
@@ -226,7 +226,7 @@ K('MATH.OPS.L01.03',[
   {type:'count', n:5, pic:'🍐', o:['4','5','6'], say:'6 pears. 1 is in the bag. Count the rest.', how:'The two parts make 6. Count the part you see.'}],[
   {type:'tenframe', n:5, start:4, say:'5 is 4 and how many? Add dots to 5.', how:'Start at 4. One more makes 5.'},
   {type:'match', pairs:[['5','4 and 1'],['3','2 and 1'],['6','3 and 3']], say:'Match each number to its two parts.', how:'Count the two parts together. Which number do they make?'},
-  {type:'count', n:5, pic:'⭐', o:['4','5','6'], say:'6 stars. 1 is hiding. Count the rest.', how:'6 is 1 and 5. Count the stars you see.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['5 is 2 and 3',0],['5 is 2 and 7',1],['6 is 4 and 2',0],['6 is 4 and 10',1]], say:'A part is smaller than the whole. Right or oops?', how:'2 and 7 make 9, not 5. A part is never bigger than the whole.'},
   {type:'tenframe', n:8, start:3, say:'8 is 3 and how many? Add dots to 8.', how:'Start at 3. Count up: 4, 5, 6, 7, 8. That is 5.'},
   {type:'sort', bins:['Makes 5','Makes 6'], cards:[['4 and 1',0],['3 and 3',1],['2 and 3',0],['5 and 1',1]], say:'Which parts make 5? Which make 6?', how:'Put the parts together on your fingers and count.'}]);
 
@@ -234,7 +234,7 @@ K('MATH.OPS.L01.04',[
   {type:'tenframe', n:10, start:7, say:'7 and how many make 10? Fill the frame.', how:'Count the empty boxes. That is the ten friend.'},
   {type:'match', pairs:[['1','9'],['2','8'],['6','4']], say:'Match the ten friends.', how:'Sing the song: 1 and 9, 2 and 8, 4 and 6.'}],[
   {type:'tenframe', n:10, start:5, say:'5 and how many make 10? Fill it.', how:'One row is full. The other row needs 5.'},
-  {type:'match', pairs:[['3','7'],['5','5'],['1','9']], say:'Match the ten friends.', how:'Together they fill the whole frame: 10.'},
+  {type:'sort', mis:true, bins:['Ten friends','Oops'], cards:[['4 and 6',0],['4 and 5',1],['3 and 7',0],['3 and 6',1]], say:'Do they make 10? Ten friends or oops?', how:'4 and 5 make only 9. One box is still empty.'},
   {type:'tenframe', n:10, start:6, say:'6 and how many make 10? Fill it.', how:'Count the empty boxes: 1, 2, 3, 4.'},
   {type:'hop', start:8, add:2, from:0, to:10, say:'8 and 2 more. Hop 2. Land on 10!', how:'8 and 2 are ten friends.'},
   {type:'tenframe', n:10, start:1, say:'1 and how many make 10? Fill it.', how:'Only 1 dot is in. 9 boxes are empty.'}]);
@@ -243,16 +243,16 @@ K('MATH.PV.L01.01',[
   {type:'blocks', n:16, say:'Build 16: one ten-stick and 6 ones.', how:'The 1 means one ten. The 6 means 6 ones.'},
   {type:'tenframe', n:13, start:10, say:'13 is ten and how many ones? Add dots.', how:'One frame is full: 10. Count the extra dots.'}],[
   {type:'blocks', n:19, say:'Build 19 with a ten-stick and ones.', how:'19 is ten and 9 ones.'},
-  {type:'tenframe', n:18, start:10, say:'18 is ten and how many ones?', how:'Fill to 18. The full frame is 10. Count the rest.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['18 is 10 and 8',0],['18 is 10 and 1',1],['14 is 10 and 4',0],['14 is 10 and 1',1]], say:'The 1 is the ten. Right or oops?', how:'In 18, the 1 is one ten. The ones are the 8.'},
   {type:'blocks', n:11, say:'Build 11.', how:'Eleven is ten and 1 one.'},
-  {type:'tiles', w:['1','7'], extra:['0'], say:'Ten and 7 ones. Build the number.', how:'The 1 shows the ten. Then the 7 ones: 17.'},
+  {type:'match', pairs:[['10 and 7','17'],['10 and 2','12'],['10 and 5','15']], say:'Ten and some ones. Match each number.', how:'The 1 shows the ten. The other digit is the ones.'},
   {type:'blocks', n:15, say:'Build 15.', how:'Fifteen is ten and 5 ones.'}]);
 
 K('MATH.GEO.L01.01',[
   {type:'findall', grid:['🔺','🟦','🔺','⚪','🔺','🟦'], find:'🔺', say:'Tap every triangle.', how:'A triangle has 3 sides and 3 corners.'},
   {type:'sort', bins:['Has corners','No corners'], cards:[['🔺',0],['⚪',1],['🟦',0],['🟢',1]], say:'Corners or no corners? Sort them.', how:'Run your finger around. A circle never turns a corner.'}],[
   {type:'findall', grid:['⚪','🔺','🟢','🟦','⚫','🔺'], find:['⚪','🟢','⚫'], findSay:'circle', say:'Tap every circle.', how:'A circle is round with no corners.'},
-  {type:'sort', bins:['Flat','Solid'], cards:[['⚽',1],['🔺',0],['🎲',1],['🟦',0]], say:'Flat shape or solid? Sort them.', how:'A solid you can hold and turn, like a ball.'},
+  {type:'sort', mis:true, bins:['Square','Not a square'], cards:[['🟥',0],['▪️',0],['🟩',0],['🔺',1]], say:'Rafi says a red one is not a square. Sort them.', how:'Color and size never change the name. 4 equal sides: square.'},
   {type:'match', pairs:[['⚽','sphere'],['🎲','cube'],['🥫','cylinder']], say:'Match each solid to its name.', how:'A ball is a sphere. A die is a cube. A can is a cylinder.'},
   {type:'findall', grid:['🟦','⚪','🟥','🔺','🟩','⚪'], find:['🟦','🟥','🟩'], findSay:'square', say:'Tap every square.', how:'A square has 4 equal sides. Color does not matter.'},
   {type:'sort', bins:['3 sides','4 sides'], cards:[['🔺',0],['🟦',1],['🔻',0],['🟥',1]], say:'Count the sides. Sort them.', how:'Touch each side and count: 3 is a triangle, 4 is a square.'}]);
@@ -262,7 +262,7 @@ K('MATH.GEO.L01.02',[
   {type:'listen', hear:'beside', o:['↔️','⬆️','⬇️'], a:'↔️', say:'Listen. Tap the arrow for the word.', how:'Beside means right next to it: side to side.'}],[
   {type:'match', pairs:[['above','⬆️'],['beside','↔️'],['below','⬇️']], say:'Match each word to its arrow.', how:'Up high: above. Next to: beside. Down low: below.'},
   {type:'listen', hear:'above', o:['⬇️','⬆️','↔️'], a:'⬆️', say:'Listen. Tap the arrow for the word.', how:'Above means higher up, like the ball on top of the box.'},
-  {type:'sort', bins:['Above me','Beside me','Below me'], cards:[['☁️',0],['🧒',1],['🐜',2]], say:'Above you, beside you, or below you? Sort them.', how:'Clouds are up high. A friend stands beside you. An ant is down low.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['🐱 next to 🐶: beside',0],['🐱 next to 🐶: above',1],['☁️ over the 🏠: above',0],['🐜 under the 🪑: beside',1]], say:'Next to is beside. Right or oops?', how:'Next to: beside. Up high: above. Under: below.'},
   {type:'listen', hear:'below', o:['↔️','⬇️','⬆️'], a:'⬇️', say:'Listen. Tap the arrow for the word.', how:'Below means lower down, under it.'},
   {type:'sort', bins:['In front of me','Behind me'], cards:[['before me in line',0],['after me in line',1],['I see it ahead',0],['at my back',1]], say:'In a line. In front of you or behind you? Sort them.', how:'Right before you in line: in front. Right after you: behind.'}]);
 
@@ -271,7 +271,7 @@ K('MATH.GEO.L01.03',[
   {type:'sort', bins:['Can make from squares','Cannot'], cards:[['▬',0],['⬛',0],['⚪',1]], say:'Can squares make it? Sort them.', how:'Squares have straight sides. A circle is round, so no.'}],[
   {type:'tiles', w:['🟦','🟦'], extra:['⚪'], say:'Build a rectangle from 2 squares.', how:'Slide 2 squares side by side. Leave the circle out.'},
   {type:'findall', grid:['🟦','⚪','🟦','🔺','⚪','🟦'], find:'🟦', say:'Tap every square.', how:'4 equal sides and 4 corners: a square.'},
-  {type:'sort', bins:['Can make from squares','Cannot'], cards:[['⬛',0],['🟡',1],['▬',0],['🔵',1]], say:'Can squares make it? Sort them.', how:'Round shapes cannot be built from straight sides.'},
+  {type:'sort', mis:true, bins:['Right','Oops'], cards:[['🔺🔻 make a square',0],['⚪⚪ make a square',1],['🟦🟦 make a rectangle',0],['⚪⚪ make a rectangle',1]], say:'Yonah says two circles make a square. Right or oops?', how:'Circles have no straight sides. They cannot make a square.'},
   {type:'tiles', w:['🔺','🔻'], extra:['⚪'], say:'Make a square from 2 triangles.', how:'Put the 2 triangles together, long sides touching.'},
   {type:'match', pairs:[['🔺🔻','square'],['🟦🟦','rectangle'],['⚪⚪','not a square']], say:'What do the pieces make? Match them.', how:'Circles have no straight sides to join.'}]);
 
