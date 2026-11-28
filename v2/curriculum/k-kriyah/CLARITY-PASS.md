@@ -157,3 +157,15 @@ Partner Match (phone): the five plain letters now stand in two rows (3 + 2), big
 |---|---|---|
 | Look-Alike (Hei, Ches, Tuf) | Tuf and Suf touched on their shared label, feet on the box edge, one arrow for two letters; the first card's big gold dot outshone the foot. | Tuf and Suf apart on the label, feet well above the edge, an arrow at each foot; the first card in Tuf's box is Suf (no dot), so the foot is all he sees. |
 | Alef-Beis Train (Unit 8) | A Shin/Sin mix-up said "Sin has a dot. Shin has none." (wrong: both have a dot); the waiting row reached the engine; a tap on a right car in the mix-up round showed nothing. | "Shin’s dot is on the right. Sin’s dot is on the left."; the waiting row moves left, clear of the engine; the first wrong tap already shows a mixed-up car ("This one is mixed up. Now you!"). |
+
+## Round 5, part 2 (9 games; My hard letters now 4): what changed for the rest
+| Where | Finding | Change |
+|---|---|---|
+| Story end (every unit with a long Alef-Beis row) | He tapped tiny, touching letters in the long rows. | After the chant, only this unit's new letters come back, big, in one row, and he taps those. |
+| Story waiting letters | On a Chromebook they sat on the big letter's corner; on a phone Shin and Sin touched. | On a Chromebook they wait in a row on the right, beside the big letter; on a phone a learned letter steps away until the chant. |
+| Dot Builder | On a phone the dish hid Tuf's foot; an empty ring stayed inside Tuf; the help carried the dot halfway and back; a Tuf/Suf task could start with the dot already in. | The dish at the lower right, clear of the letter; the inside ring shows only while he carries the dot; the hand carries it all the way; every Tuf/Suf task starts from the dish. |
+| Find the Mistake (Shin, Sin) | The letter was shrunk to fit; its dot was a speck. | Wide letters get the wide sign, full size, the dot well inside the face; the cards include the dot with room above it; no sign shadow. |
+| Find the Mistake (Unit 10) | The wrong-name kind (with its drag) was never shown. | A second "Watch me": "This is Daled, not Reish!" with the hand dragging the fix. |
+| Partner Match (phone) | Long legs hung onto the next row. | More room between the rows; the waiting letters lower. |
+| Beat the sun | On a Chromebook the sun was off the top of the screen; the seventh waiting car was cut at the edge; waiting cars bigger than the train's. | The sun slides under the title bar; the waiting row fits; waiting cars smaller than the train's. |
+| Shabbos table (phone) | The big letter covered the table. | No props beside the big letter on a phone. |
