@@ -328,6 +328,8 @@
     Y[1].cards = Y[1].cards.map(function (c) { return c[0] === 'Fall, mats fly, neighbor fixes it.' ? ['Fall, mats fly, neighbor fixes it, then decorating.', c[1]] : c[0] === 'Lost speech, dead phone, then found.' ? ['Lost speech, phone dies, Abba finds it, then cake.', c[1]] : c; });
     b.play[0].q = 'Benny’s story: wind hits Shimon’s sukkah. What comes next?';
     b.play[2].pairs[2] = ['Zaidy’s hands are too cold to tie.', 'the mats stay loose all Yom Tov'];
+    Y[1].cards = Y[1].cards.map(function (c) { return c[0] === 'Lost speech, dead phone, “Next!”' ? ['Lost speech, dead phone, then his name is called.', c[1]] : c; });
+    b.play[1].steps[2] = 'With five minutes left, Abba’s phone, with the speech on it, dies.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.ESSAY.L08.05']);
 
   (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
