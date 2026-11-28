@@ -179,3 +179,9 @@ Partner Match (phone): the five plain letters now stand in two rows (3 + 2), big
 | Unit 10 bonus train | "Before the sun goes down" while the sun never set. | **Choice for Esti:** no sun race in the calm look; the game is now called "Bonus: the long train". |
 | Find the Mistake | "Good job!" right after the grown-up's own demo. | "See? Yaakov made a mistake." |
 | Story ticks | A tick under a long-legged letter crossed its leg. | The tick sits under the letter's real bottom. |
+
+## Round 7 (a new reviewer; the last 5 games): 3 score 4; what changed for the other 2
+| Game | Finding | Change |
+|---|---|---|
+| Dot Builder | Sin's left-head dot was only told, then asked first; empty orange rings stayed beside a finished letter; no "Now you!" before the Tuf/Suf tasks. | "Watch me" for Sin too (the hand puts the dot on the left head); the rings show only while there is a dot to place; "Now you!" before the Tuf/Suf tasks (and in the review). |
+| Partner Match | On a Chromebook the waiting letters' long legs ran off the bottom; on a phone they were small and bunched. | The camera shows a little more floor, the waiting letters whole with their legs; on a phone bigger, in two clear rows. |

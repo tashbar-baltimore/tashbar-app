@@ -57,7 +57,7 @@ export default function setup(E, { struggled, unit, game }) {
     dotGlow.material.opacity = .45 + Math.sin(t * 4) * .15;
     if (typeof okBtn !== 'undefined' && okBtn.style.display !== 'none') okBtn.style.transform = 'translateX(-50%) scale(' + (help && want && goodSpot(want) === at ? 1 + Math.abs(Math.sin(t * 4)) * .12 : 1) + ')';   /* with help on and the letter already right, the check button pulses */
     Object.values(rings).forEach(r => r.visible && (r.scale.setScalar(1 + Math.sin(t * 3) * .06)));
-    if (E.CALM && shape === 'ת') rings.in.visible = at !== 'in';   /* calm: the place inside Tuf shows whenever the dot is out */
+    if (E.CALM) { if (shape === 'ת') rings.in.visible = !!dragging || (want === 'tav' && at !== 'in'); else { rings.right.visible = rings.left.visible = !!dragging || (!!want && at === 'dish'); } }   /* calm: the places show only while there is a dot to place; no empty ring beside a finished letter */
     if (E.CALM && !dragging && dot.scale.x !== dotS()) dot.scale.setScalar(dotS());   /* calm: no empty ring inside Tuf unless he is carrying the dot */
     if (L && !E.CALM) L.rotation.y = Math.sin(t * .9) * .12;
     const g = want && enabled && help ? goodSpot(want) : null; if (g && g !== at) { helpGlow.position.copy(spotPos(g)).add(new THREE.Vector3(0, 0, -.1)); helpGlow.material.opacity = .6 + Math.sin(t * 5) * .3; } else helpGlow.material.opacity = 0;
@@ -132,6 +132,7 @@ export default function setup(E, { struggled, unit, game }) {
       await demo('sin', 'The dot is on the left head. This is Sin.'); await moveDot('dish', 400);
       if (E.CALM) { setShape('ת'); at = 'dish'; dot.position.copy(spotPos('dish')); await E.wait(300); await demo('tav', 'The dot is inside. This is Tuf.'); await demo('sav', 'I take the dot out. No dot: this is Suf.'); }   /* calm: Tuf and Suf are shown on Tuf, not talked about over a Shin */
       if (!E.CALM) { okBtn.style.display = 'grid'; const r = okBtn.getBoundingClientRect(); E.hand.at(r.x + r.width / 2, r.y + 20, true); } if (!E.CALM) await E.say('For Tuf and Suf: already right? Tap the green check!'); E.hand.hide(); okBtn.style.display = 'none'; mistakes = 0;
+      if (E.CALM) await E.say('Now you!');
       for (const k of mix(['shin', 'tav', 'sin', 'sav', 'shin', 'tav'])) await task(k);
       const stars = mistakes <= 1 ? 3 : mistakes <= 2 ? 2 : 1;
       return { stars, line: stars >= 2 ? 'You still know the dots! Great!' : null };
@@ -140,7 +141,9 @@ export default function setup(E, { struggled, unit, game }) {
     setShape('ש'); at = 'dish'; dot.position.copy(spotPos('dish'));
     await E.say('The dot makes the letter! Let’s build letters with a dot.');
     await demo('shin', 'The dot is on the right head. This is Shin.');
-    await moveDot('dish', 450); await E.say('And Sin’s dot goes on the left head.'); await E.say('Now you! Listen, and put the dot in its place.'); mistakes = 0;
+    if (E.CALM) { await moveDot('dish', 450); await demo('sin', 'The dot is on the left head. This is Sin.'); await moveDot('dish', 450); }   /* calm: Sin is shown too, not only told */
+    else { await moveDot('dish', 450); await E.say('And Sin’s dot goes on the left head.'); }
+    await E.say('Now you! Listen, and put the dot in its place.'); mistakes = 0;
     for (const k of mix(['sin', 'shin', 'sin', 'shin'], 'sin')) await task(k);
     await E.say('Great! Now Tuf and Suf.');
     setShape('ת'); at = 'dish'; dot.position.copy(spotPos('dish')); await E.wait(300);
@@ -149,6 +152,7 @@ export default function setup(E, { struggled, unit, game }) {
     else { await E.say('Suf has no dot at all.'); await moveDot('dish', 400); }
     if (!E.CALM) { okBtn.style.display = 'grid'; const r = okBtn.getBoundingClientRect(); E.hand.at(r.x + r.width / 2, r.y + 20, true); }
     if (!E.CALM) await E.say('Already right? Tap the green check!'); E.hand.hide(); okBtn.style.display = 'none';
+    if (E.CALM) await E.say('Now you!');
     for (const k of E.CALM ? mix(['sav', 'tav', 'sav', 'tav']) : ['sav', 'tav', 'sav', 'tav']) await task(k);
     await E.say('Now all four, mixed up!');
     for (const k of mix(['sin', 'sav', 'shin', 'tav'])) await task(k);
