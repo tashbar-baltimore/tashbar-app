@@ -451,18 +451,18 @@
         say: 'Tap *both* sentences that explain why.', how: 'His *job* is in one sentence. The *time* is in another.' } },
       { who: { q: '"Dovid\'s bike chain was rusty. That is why he oiled it." Why did he oil it?', o: [['Shmuli', 'Right there'], ['Chaim', 'Think and search']], a: 1,
         why: '*That is why* points back. The reason, *rusty*, is in the sentence before.' } }];
-    var T = Y[2]; T.q = 'Read: "On Friday the bakery is busy. The oven is hot by 5. Shabbos is coming. Everyone wants fresh challah." Why is the bakery busy?';
-    T.w = ['Shabbos is coming', 'and', 'everyone wants fresh challah.']; T.extra = ['the oven is hot by 5', 'the bakery is on Park Avenue'];
+    var T = Y[2]; T.q = 'Read: "On Friday the bakery is busy. The big oven gets very hot. Shabbos is coming. Everyone wants fresh challah." Why is the bakery busy?';
+    T.w = ['Shabbos is coming,', 'so', 'everyone wants fresh challah.']; T.extra = ['the big oven gets very hot', 'the bakery is on Park Avenue'];
     T.how = 'Join the *reason* and what *people want*. A true fact that does not say why is a trap.';
     if (T.why) T.why = { q: T.why.q, o: ['The reason and what people want are in different sentences', 'The answer is in the title', 'You can guess it'], a: 'The reason and what people want are in different sentences' };
-    var M = Y[0]; M.q = '"Why did Chaim bring an umbrella?"'; M.cards = [['Clouds were dark and rain was coming', 0], ['Clouds were dark', 1], ['rain was coming', 1], ['dark clouds, so rain was coming', 0]];
-    M.how = 'Count the reasons in each card. One reason is the trap.';
+    var M = Y[0]; M.q = 'Read: "Chaim saw dark clouds. The radio said rain was coming." What did Chaim see, and what did he hear?'; M.cards = [['dark clouds and a rain report', 0], ['dark clouds', 1], ['the radio said rain', 1], ['he saw dark clouds and heard rain was coming', 0]];
+    M.how = 'The question asks *two* things. Does the card give *both*?';
     b.play = [M, T, { type: 'evidence', p: ['Erev Pesach, Tatty and Avi checked the house.', 'Avi held the candle.', 'Tatty used a feather and a spoon.', 'They found ten pieces of bread.', 'In the morning they burned them.'], a: [3, 4],
       q: 'What did they find, and what did they do with it?', look: 'what they found and did', say: 'Challenge! Tap every sentence that answers.', how: 'Find what they *found*. Then what they *did* with it.',
       why: { q: 'Why did you tap two sentences?', o: ['Each holds one piece of the answer', 'One sentence has it all', 'The first sentence is always right'], a: 'Each holds one piece of the answer' } }];
     b.play.push({ type: 'sort', q: 'Read: "Avi held the candle. Tatty used a feather and a spoon. They found ten pieces of bread. In the morning they burned them."',
-      bins: ['Right there', 'Think and search'], cards: [['Who held the candle?', 0], ['What did Tatty use?', 0], ['What did Avi and Tatty each do?', 1], ['What did they burn in the morning?', 1]],
-      say: 'New questions! One sentence, or pieces from two places?', how: 'Find the key word. Does one sentence hold the *whole* answer? *Them* points back.' });
+      bins: ['Right there', 'Think and search'], cards: [['Who held the candle?', 0], ['What did Tatty use?', 0], ['What did Avi and Tatty each do?', 1], ['How many pieces did they burn, and when?', 1]],
+      say: 'New questions! One sentence, or pieces from two places?', how: 'Find the key word. Does one sentence hold the *whole* answer?' });
     if (b.board) b.board.one = 'Right there = key word and answer in one sentence. Think and search = pieces from 2+ places.';
     b.done = 'Moshe gave only *half*. You find *every piece*: right there, or think and search.';
     delete b.do; delete b.your; delete b.ready; })(BITE['READ.COMP.L05.05']);
