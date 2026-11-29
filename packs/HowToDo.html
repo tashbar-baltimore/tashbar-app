@@ -1086,13 +1086,15 @@ Object.assign(TL_DO, (function(){
     return 'A square has 4 equal sides. A rhombus has slanted corners.\nWhich shape has square corners, with 2 long sides and 2 short sides?\nTap it.';
    return ''; }) },
 
- 'MATH.ALG.L04.01': { s: 'For a number pattern, find the jump between numbers and add it once more.\nFor a rule, try it with small numbers.\nTap or type your answer.',
+ 'MATH.ALG.L04.01': { s: 'A number pattern? Find the jump and check it on every pair.\nAn always-rule? Try it with two small numbers.\nThen tap or type your answer.',
   f: SA(function(it){ var q = Q(it), m;
    if (/comes next/i.test(q)){ var n = nums(q); if (n.length < 3) return ''; var d = n[1] - n[0], last = n[n.length - 1];
     for (var i = 2; i < n.length; i++) if (n[i] - n[i - 1] !== d) return '';
     return 'Find the jump between two numbers next to each other.\nCheck it on the next pair too.\nLike 2, 5, 8: the jump is 3, so next is 11. Do the same here.'; }
+   if (/is missing/i.test(q)) return 'Find the jump between two numbers next to each other.\nCheck it on another pair.\nAdd the jump to the number just before the gap.';
    if (/even number plus an even/i.test(q)) return 'Pick two small even numbers and add them.\nDo every coin find a partner in the answer?\nTry one more pair to be sure.';
    if (/odd number plus an odd/i.test(q)) return 'Pick two small odd numbers and add them.\nDo the two left-over coins find each other?\nTry one more pair to be sure.';
+   if (/9 times table/i.test(q)) return 'Write a few answers of the 9 times table.\nAdd the two digits of each one.\nWhat do you get each time?';
    if ((m = q.match(/In the (\d+) times table/i))){ var k = +m[1];
     return 'Write the first few answers of the ' + k + ' times table yourself.\nLook at them side by side.\nWhat is the same every time?'; }
    return ''; }) },

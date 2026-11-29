@@ -18,8 +18,8 @@
 | Style | `teachback` (under-used, PATTERNS.md) |
 | Setting (A7) | Erev Shabbos at home: Eli drops coins in the pushka and writes the total; Shimon saves too; Moshe writes the 9s table |
 | Hook | `notice`, no buttons: Eli's pushka list (week 1: 5 ... week 4: 20) |
-| Learn | findall on a 1-20 number chart (the 5s make a stripe) · sort the odd/even rules (with the coin-pairs picture) · move (fingers pair up: odd + odd) |
-| Try it | graph (build the pushka bar graph: equal steps) · cloze (Shimon's missing week) · edit (catch the wrong answer in the 9s table) · write (teach Moshe why 7 + 9 is even) |
+| Learn | findall on a 1-20 number chart (the 5s make a stripe) · sort the odd/even rules (with the coin-pairs picture) · the 9s digit picture · move (two friends, each a left-over coin, link arms: a pair) |
+| Try it | graph (weeks 1-3 shown; he builds weeks 4 and 5 by the rule) · cloze (Shimon's missing week) · edit (catch the wrong answer in the 9s table) · write (teach Moshe why 7 + 9 is even) |
 | Real making | graph, write (gate R2_REAL), plus edit |
 | New kit kinds | graph, edit, write |
 | Retrieval | MATH.NUM.L03.02 skip counting by 5s (learn 1) and Grade 2 odd/even (learn 2) |
@@ -28,28 +28,28 @@
 | New words (A3, Grade 3: at most 2) | *rule*, *pattern* (in the hook pay and learn); odd and even are Grade 2 words |
 | Visuals | the number chart with its 5s stripe, the coin-pairs picture, the bar graph he builds, the 9s list |
 
-## Every text, in full
+## Every text, in full (the built data)
 ### MATH.ALG.L04.01 Number Patterns (`teachback`)
 - **today:** Find the rule in a number pattern
-- **Hook** (`notice`, pic 🪙, no buttons): m scene {type:'scene',e:'🪙📋',t:'Eli’s pushka list: week 1: 5. Week 2: 10. Week 3: 15. Week 4: 20.'} · t: "Every Erev Shabbos, Eli drops coins in the pushka. He writes the total." · q: "What do you notice about his numbers?" · pay: "They grow by *5* each week. That *rule* tells what comes next!"
-- **Learn 1** t: "Count by *5s*: they end in *0* or *5*. The 10s end in 0." act `findall` {q:'Eli’s number chart.',grid:['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'],find:['5','10','15','20'],findSay:'number you say counting by 5s'} · say: "Tap every number you say when you count by 5s." · how: "Start at 5. Add 5 each time.,Look down the row: what do they end in?"
+- **Hook** (`notice`, pic 🪙, no buttons): m scene {type:'scene',e:'🪙📋',t:'Eli’s pushka list: Week 1: 5. Week 2: 10. Week 3: 15. Week 4: 20.'} · t: "Every Erev Shabbos, Eli drops coins in the pushka. He writes the total." · q: "What do you notice about his numbers?" · pay: "They grow by *5* each week. That *rule* makes a *pattern*."
+- **Learn 1** t: "Count by *5s*: they end in *0* or *5*. Count by 10s: they end in 0." act `findall` {q:'Eli’s number chart.',grid:['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'],find:['5','10','15','20'],findSay:'number you say counting by 5s'} · say: "Tap every number you say when you count by 5s." · how: "Start at 5. Add 5 each time.,Look down the right side: what do they end in?"
 - **Learn 2** t: "*Even*: every coin has a partner. *Odd*: one is left over." act `sort` {bins:['Always even','Always odd'],cards:[['odd + odd',0],['even + even',0],['odd + even',1],['any number × 2',0],['odd × odd',1]]} · say: "Sort each rule. Try it with small numbers first." · how: "Try 3 + 5. Do all the coins find a partner?,Try each rule with two small numbers."
-- **Learn 3** t: "Odd + odd: the two left-over coins *pair up*." m move: "Hold up 3 fingers and 5 fingers. Touch them in pairs. The last two meet too!"
-- **Try 1** `graph` {kind:'bar',title:'Eli’s pushka',cats:['Week 1','Week 2','Week 3','Week 4'],data:[5,10,15,20],scale:5,source:'table'} · say: "Build the graph of Eli’s pushka." · how: "Read the table. Make each bar as tall as its number.,Look at the steps: they go up the same each week."
-- **Try 2** `cloze` {t:'Shimon saves too: 8, 14, ___, 26, 32.',o:['20','18','24'],a:'20'} · say: "Fill in Shimon’s missing week." · how: "Find the rule: 14 − 8.,Then check it on the next two numbers."
-- **Try 3** `edit` {q:'Moshe wrote the 9s table. One answer is wrong.',t:'9, 18, 27, 37, 45, 54',fix:[{at:'37',to:'36',o:['38','35'],why:'9s digits add to 9: 3 + 6 = 9.'}]} · say: "Find the wrong number. Tap it and fix it." · how: "Add the digits of each answer.,In the 9s up to 9 × 9, they make 9."
-- **Try 4** `write` {q:'Moshe says: 7 + 9 is odd, because 7 and 9 are odd.',keys:[{w:['even'],tip:'Is 7 + 9 odd or even? Count it out.'},{w:['odd','pair','pairs','partner','partners','left','leftover','16'],tip:'Say why: what happens to the left-over coins?'}],min:4,max:16,caps:true,sentence:false,model:'Odd plus odd is always even, so 7 + 9 = 16 is even.'} · say: "Write the rule for Moshe, and say why." · how: "Add 7 + 9 first.,Odd plus odd: the two left-over coins pair up."
-- **done:** "Find what changes each time. That *rule* tells what comes next."
-
+- **Learn 3** t: "In the *9s*, add the digits: you get *9*." m scene: "18: 1 + 8 = 9. 27: 2 + 7 = 9. 36: 3 + 6 = 9."
+- **Learn 4** t: "Odd + odd: the two left-over coins *pair up*." m move: "You and a friend are each one left-over coin. Link arms: now you are a pair!"
+- **Try 1** `graph` {kind:'bar',title:'Eli’s pushka',q:'Week 1: 5. Week 2: 10. Week 3: 15. Eli keeps his rule.',cats:['Week 1','Week 2','Week 3','Week 4','Week 5'],data:[5,10,15,20,25],scale:5,source:'none',show:[0,1,2]} · say: "Build weeks 4 and 5 by Eli’s rule." · how: "Find the jump from one week to the next.,Add it again for each new week."
+- **Try 2** `cloze` {t:'Shimon’s pushka list: 8, 14, ___, 26, 32.',o:['20','18','24'],a:'20'} · say: "Fill in Shimon’s missing week." · how: "Find the rule: 14 − 8.,Then check it on the next two numbers."
+- **Try 3** `edit` {q:'Rafael wrote the 9s table. One answer is wrong.',t:'9, 18, 27, 37, 45, 54',fix:[{at:'37',to:'36',o:['38','35'],why:'9s digits add to 9: 3 + 6 = 9.'}]} · say: "Find the wrong number. Tap it and fix it." · how: "Add the digits of each answer.,In the 9s up to 9 × 9, they make 9."
+- **Try 4** `write` {q:'Moshe says 7 + 9 is odd. 7 and 9 are odd.',keys:[{w:['even'],tip:'Is 7 + 9 odd or even? Count it out.'},{w:['odd','pair','pairs','partner','partners','left','leftover','extra','extras','match','two','16'],tip:'Say why: what happens to the left-over coins?'}],traps:[{w:['15','is right','odd plus odd is odd','odd and odd is odd'],tip:'Look again: add 7 + 9. Is Moshe right?'}],min:4,max:16,caps:true,sentence:false,model:'Odd plus odd is always even, so 7 + 9 = 16 is even.'} · say: "Tell Moshe the right answer, and say why." · how: "Add 7 + 9 first.,Think of the coins. What happens to each left-over one?"
+- **done:** "Check the jump on every pair. Then use it to go on."
 
 ## Which check question each part teaches
-- k0 what comes next: hook (grows by 5), Try 1 graph (equal steps), Try 2 (find the rule, check it).
+- k0 what comes next: Try 1 graph (he builds weeks 4 and 5 by the rule), Try 2 (find the rule, check it).
 - k1 missing number: Try 2.
 - k2 odd/even rules (all five): learn 2 sort (all five rules, tried with small numbers), learn 3 move, Try 4 write.
-- k3 times-table patterns: learn 1 (5s end in 0 or 5; the 10s end in 0), learn 2 (any number × 2 is even), Try 3 (9s digits add to 9).
+- k3 times-table patterns: learn 1 (5s end in 0 or 5; count by 10s: they end in 0), learn 2 (any number × 2 is even), learn 3 (9s: add the digits, 9), Try 3 (catch the wrong 9s answer).
 
 ## Write screen probed (answer → the kit's verdict)
-Pass: "7 + 9 = 16 and 16 is even.", "It is even because the left over coins make a pair.", "Odd and odd make even.", "7 plus 9 is 16 which is even.", the model. Refused: "7 + 9 is odd." (tip: is it odd or even?), "No, it is even, not odd." and "Even plus even is even." (tip: say why).
+Pass: "7 is odd and 9 is odd but 16 is even.", "7 + 9 is even because the extras match.", "Odd and odd make even.", "It is even because the left over coins make a pair.", the model. Refused: "Moshe is right, 7 + 9 is odd and even.", "7 + 9 = 15, so it is odd.", "Odd plus odd is odd, even plus even is even." (tip: add 7 + 9; is Moshe right?), "7 + 9 is odd." (tip: odd or even?).
 
 ## Checks
 - Read-aloud: pushka, Erev Shabbos (home words); rule, pattern (taught); odd, even (Grade 2). Card sentences 10 words or fewer.
@@ -57,4 +57,4 @@ Pass: "7 + 9 = 16 and 16 is even.", "It is even because the left over coins make
 - Visual support: order and sizes (the pattern) HIGH: he builds the graph; the chart stripe.
 
 ## Plan review
-(waiting)
+**Fresh reviewer (2026-11-29 21:20): not ready.** Required, all fixed: "what comes next" never practised (the graph now has him build weeks 4 and 5 from weeks 1-3, not copy a table); the 9s digit rule judged but never taught (new learn card with 18, 27, 36); the write screen passed wrong sentences (traps for 15, "is right", "odd plus odd is odd"; probed); the move card misdescribed the pairing and was the stock finger look (now two friends link arms); the done line repeated the pay (reworded); the check help for the missing-number branch gave the wrong method (HowToDo: a missing branch and a 9s line). Also: "Look down the right side", "Count by 10s", the cloze names Shimon's pushka list, the write question is 10 words, a second name (Rafael). What is checked in the write screen: the answer must say even and give a reason word (odd, pair, partner, left, extra, match, two, 16); "because 16 is even" counts as a reason.
