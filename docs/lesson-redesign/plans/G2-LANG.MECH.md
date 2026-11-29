@@ -46,3 +46,21 @@ Names: Zeidy, Bubby, Shimon, Moshe, Refoel, Yaakov, Ari, Eli, Rabbi Gold. Places
 ## Which check question each part teaches
 - .02 (1) Shavuos: learn 1 (Pesach), learn 2 sort, Try 1 (Purim), Try 2 (Sukkos), Try 3 (sukkos fixed). (2) Park Heights Avenue: learn 1, learn 3 (every big word), Try 2 (Main Street). (3) family stays small: learn 1 (plain words), learn 2 (holiday, city, street stay small), Try 2 (plain-word column).
 - .03 (1) comma after Dear Rabbi Gold: hook pay, learn 1 label tells, Try 2 (he builds "Dear Rabbi Gold,"). (2) comma after the closing: learn 1 label tell, learn 3 sort, Try 1 (With love needs a comma). (3) Your grandson,: learn 2 (first word only, picture), Try 3 (Your grandson, in order), Try 4 edit when DONE.
+
+## Plan review (fresh reviewer, round 1) and what was built
+Gate: would pass. REQUIRED points and fixes (the table above is the first draft; the lesson data is the truth):
+1. .02 Who's right printed the answer and copied check 2 (Shimon, Park Heights Avenue) → "How do you write the name of Dovid's *street*?" Moshe "Old court road" / Refoel "Old Court Road".
+2. .03 dictation "Dear Rabbi Gold," was check 1's answer and thin → "Dear Bubby and Zeidy," (4 tiles, extras Zeidy without its comma, dear); the How no longer names the mark ("A greeting ends with a little mark").
+3. .02 dictation was nearly check 3 → "In Toronto we ate latkes on Chanukah." (extras toronto, chanukah.).
+4. .02 hook pay missed we/love/zeidy → a little brother's postcard: "Bubby took us to monsey for shavuos!" (only Monsey and Shavuos are wrong).
+5. "Yom Tov" was taught as a name → "So do names of *holidays* and places!"; done: "Names of holidays, places and things get *capitals*."
+6. .02 sort cards showed the capitals → all in small letters (purim, holiday, toronto, city, ohio, state): he sorts by meaning.
+7. .02 chart decoy was on the filled row → decoy "Elm street" on the empty street row.
+8. Retry 2 (Maryland) was untaught → a state row in learn 1 (Maryland) and in the chart (New Jersey), and ohio in the sort.
+9. .03 "Your grandson," was never his choice → the order strip has the decoy "Your Grandson,"; story "One closing is wrong."
+10. .03 findall repeated the sort → .03 has no findall now.
+11. .03 retrieval was from a later lesson → retrieval is Big Names (.02, earlier for the boy): Zeidy, Rabbi Cohen, Bubby get capitals.
+12. The two lessons felt alike → .03 Try it is order, dictation, write (he writes the message line of a real thank-you letter: thank + game, capital and period checked); .02 Try it is dictation, organizer, findall. First Try it kinds differ (dictation / order).
+Optional taken: plain How words ("names just one: Baltimore" / "names any one: a city"); the findall text is in `story:`; the move lists 6 words to react to; a 4th label spot (the message) so the last label never places itself; the letter has a date (Sunday).
+
+Built (CoreDataG5.html): .02 learn table / sort / Who's right / move; Try dictation / organizer / findall (+ edit WAITING-KIT). .03 learn label / picture / sort / move; Try order / dictation / write (+ edit WAITING-KIT). Real making: .02 dictation, organizer; .03 label, dictation, write. Judging: .02 one (Who's right), .03 none.
