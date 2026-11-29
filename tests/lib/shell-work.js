@@ -16,6 +16,7 @@ module.exports.page = async function (pg, map) {
     const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {}, K = window.SHK;
     if (!K || !window.SHW) { o.missing = true; return o; }
     const keep = { st: A.st, view: A.view, tok: SRV.token, map: window.TL_MAP, play: A.play, ov: A.overlay, ol: K.openLesson };
+    const body0 = new Set(document.body.children);   /* a lesson or game window this test opens (a panel's lesson can open the Kriyah games) is closed again at the end */
     const G = window.google.script.run, D0 = Object.getOwnPropertyDescriptor(window.google.script, 'run'), calls = [], ans = {};
     const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
       if (ans[k]) return (...a) => { calls.push([k].concat(a)); setTimeout(() => okf && okf(ans[k](...a)), 20); };
@@ -107,6 +108,7 @@ module.exports.page = async function (pg, map) {
       K.closeAll(); M.grade = 1; o.g1 = K.places('k').filter(d => d.id === 'work' || d.id === 'map').length;
     } catch (e) { o.err = String(e && e.stack || e).slice(0, 300); }
     finally {
+      [...document.body.children].forEach(el => { if (!body0.has(el) && el.querySelector && el.querySelector('iframe')) el.remove(); });
       K.closeAll(); K.openLesson = keep.ol; if (D0) Object.defineProperty(window.google.script, 'run', D0);
       window.TL_MAP = keep.map; SRV.token = keep.tok; A.st = keep.st; A.play = keep.play; A.overlay = keep.ov; A.view = keep.view === 'play' ? 'hub' : keep.view; try { render(); } catch (e) {}
       await sleep(30); o.left = K.open.length;
