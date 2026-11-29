@@ -22,7 +22,7 @@
 if(window.__w3d||typeof render!=='function'||typeof A==='undefined') return; window.__w3d=true;
 var W3=window.W3D={};
 var RM=function(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
-var off=function(){ return window.TL_W3D===false; };
+var off=function(){ return window.TL_W3D===false||window.TL_GATE!==false; };   /* Esti 2026-11-29: the bright kingdom Gate behind the keypad for every boy; the galaxy rests (TL_GATE=false brings it back) */
 var E=function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 
 /* ---------- which screen are we on ---------- */
@@ -169,7 +169,7 @@ function sync(){ var m=want(), b=document.body; if(!b) return;
    if(m==='si'&&was==='warp'){ spd=1; }
    start(); if(RM()) still(); } }
  if(document.hidden) stop();
- deco(); }
+ deco(); gate(); }
 W3.sync=sync;
 
 /* the welcome: a gyroscope with his first letter where the sun was */
@@ -328,6 +328,51 @@ setInterval(sync,400);
 +'html body.w3d-home #gm-nav button b{transition:transform .15s}html body.w3d-home #gm-nav button:hover b{transform:translateY(-4px) scale(1.12)}'
 +'@media (max-width:760px){html body.w3d-si .sg5L{transform:none}html body.w3d-si .sg5card{transform:rotateY(calc(var(--tx,0)*5deg)) rotateX(calc(var(--ty,0)*-4deg))}.w3orb b{display:none}html body.w3d-wel .wjsun{width:150px!important;height:150px!important}.w3gy b{font-size:58px}}'
 +'@media (prefers-reduced-motion: reduce){.w3orb i,.w3orb b,.w3tun i,.w3gy,.w3gy i,.w3gy b,html body.w3d-si .sg5card::before,html body.w3d-si .sg5cells i.on,html body.w3d-wel .wjname span,html body.w3d-wel .wjchip,html body.w3d-home #gm .gm-n.now,html body.w3d-home #gm .gm-n.now::before,html body.w3d-home #gm .gm-goal::after{animation:none!important}.w3gyw .w3gy,html body.w3d-wel .gmw *{animation:none!important}.w3tun i{opacity:1;transform:scale(calc(.4 + var(--i,0)*.15))}}';
+document.head.appendChild(s); })();
+/* ---------- THE GATE (Esti 2026-11-29, for every boy: "switch everyone to the bright kingdom gate") ----------
+   The keypad stands in front of the Mountain Kingdom's Gate (docs/WORLD.md): a bright, sharp picture (art: ycw-k-gate, three slices),
+   the logo on a carved wooden sign, the code pad on a warm parchment card, honey-gold keys. When the 4th number goes in, the camera
+   moves slowly toward the Gate while his day opens. Looks only: every key, data-act, typing, A.busy / A.err are exactly as before.
+   Drawn only when the page redraws (no timer); never catches a tap; reduce motion: no camera move. Off switch: window.TL_GATE = false. */
+function gate(){ var b=document.body; if(!b) return; var si=false; try{ si=window.TL_GATE!==false&&A.view==='signin'&&!A.staffUrl; }catch(e){} var busy=si&&!!A.busy;
+ if(b.classList.contains('ycg-si')!==si) b.classList.toggle('ycg-si',si);
+ if(b.classList.contains('ycg-open')!==busy) b.classList.toggle('ycg-open',busy);
+ var g=document.getElementById('ycg-bg');
+ if(si&&!g){ g=document.createElement('div'); g.id='ycg-bg'; g.setAttribute('aria-hidden','true');
+  g.innerHTML='<div class="ycg-pic">'+[1,2,3].map(function(n){ return '<img src="/pics/ycw-k-gate-'+n+'.webp" alt="" draggable="false" decoding="async">'; }).join('')+'</div>'; b.insertBefore(g,b.firstChild); }
+ if(!si&&g) g.remove();
+ if(busy){ var t=document.querySelector('.sg5open b'); if(t&&t.textContent!=='The gate is opening…') t.textContent='The gate is opening…'; } }
+W3.gate=gate;
+(function(){ var s=document.createElement('style'); s.id='ycg-css'; s.textContent=''
++'html body.ycg-si{background:#CFE8FF!important}'
++'#ycg-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#9ED3FF,#E7F5FF 60%,#F5EBD0)}'
++'#ycg-bg .ycg-pic{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);display:flex;transition:transform 2.8s cubic-bezier(.4,0,.6,1)}'
++'#ycg-bg .ycg-pic img{flex:1 1 0;min-width:0;height:100%;object-fit:fill;margin-right:-1px;user-select:none}'
++'html body.ycg-open #ycg-bg .ycg-pic{transform:translate(-50%,-50%) scale(1.22)}'
++'html body.ycg-si #sg6bg,html body.ycg-si #w3d,html body.ycg-si .sg6launch{display:none!important}'
++'html body.ycg-si #tl-tourhint{display:none!important}'
++'html body.ycg-si .sg6hype span{font-size:clamp(18px,2.4vw,26px)!important;line-height:1.15!important}'
++'html body.ycg-si #sg6mu{background:rgba(255,251,240,.95)!important;color:#1E1B4B!important;text-shadow:none!important;border:2px solid #E9C46A!important}'
++'html body.ycg-si #sg6mu i{background:#C9921A!important}'
++'html body.ycg-si #app{position:relative;z-index:1;background:transparent!important}'
++'html body.ycg-si .sg5,html body.ycg-si .sg5.sg6{background:transparent!important;box-shadow:none!important}'
++'html body.ycg-si .sg5L{background:linear-gradient(180deg,#7A4E27,#4E3118)!important;border:4px solid #C9962E!important;border-radius:24px!important;padding:16px 20px 18px!important;box-shadow:0 18px 40px rgba(60,35,10,.35),inset 0 0 0 2px rgba(255,220,150,.25)!important;color:#FFF6E0!important}'
++'html body.ycg-si .sg5hi,html body.ycg-si .sg5day,html body.ycg-si .sg5hi span{color:#FFF6E0!important;text-shadow:none!important}'
++'html body.ycg-si .sg6hype{background:rgba(255,251,240,.95)!important;color:#1E1B4B!important;border-radius:999px!important;padding:6px 14px!important;text-shadow:none!important;box-shadow:0 4px 14px rgba(30,27,75,.15)!important}'
++'html body.ycg-si .sg6hype span{color:#1E1B4B!important;background:none!important;-webkit-text-fill-color:#1E1B4B!important;animation:none!important}'
++'html body.ycg-si .sg5card{background:#FFFBF0!important;color:#1E1B4B!important;border:3px solid #E9C46A!important;border-radius:26px!important;box-shadow:0 22px 50px rgba(30,27,75,.28)!important;backdrop-filter:none!important}'
++'html body.ycg-si .sg5card::before,html body.ycg-si .sg5card::after{display:none!important}'
++'html body.ycg-si .sg5card h1{color:#1E1B4B!important;text-shadow:none!important;-webkit-text-fill-color:#1E1B4B!important;background:none!important}'
++'html body.ycg-si .sg5sub,html body.ycg-si .sg5open b{color:#475569!important;text-shadow:none!important}'
++'html body.ycg-si .sg5cells i{background:#FFF!important;border:3px solid #E9C46A!important;box-shadow:none!important}'
++'html body.ycg-si .sg5cells i.on{background:radial-gradient(circle at 35% 30%,#FFF3B0,#F5B82E 60%,#C9921A)!important;border-color:#C9921A!important}'
++'html body.ycg-si .sg5keys button{background:#FFFFFF!important;color:#1E1B4B!important;border:2px solid #E7D8AE!important;border-radius:18px!important;box-shadow:0 5px 0 #E3CC8E,0 10px 18px rgba(30,27,75,.14)!important;text-shadow:none!important;font-weight:900!important;-webkit-text-fill-color:#1E1B4B!important;background-image:none!important}'
++'html body.ycg-si .sg5keys button:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #E3CC8E,0 4px 8px rgba(30,27,75,.14)!important}'
++'html body.ycg-si .sg5keys button:focus-visible,html body.ycg-si .sg5go:focus-visible{outline:4px solid #FDE047!important;outline-offset:2px!important}'
++'html body.ycg-si .sg5go{background:linear-gradient(180deg,#FFD86B,#F5B82E)!important;color:#3E2C00!important;-webkit-text-fill-color:#3E2C00!important;border:0!important;border-radius:18px!important;box-shadow:0 6px 0 #C9921A,0 12px 24px rgba(201,146,26,.35)!important;text-shadow:none!important;font-weight:900!important}'
++'html body.ycg-si .sg5go[disabled]{opacity:.55!important}'
++'html body.ycg-si .sg5err{color:#B91C1C!important;text-shadow:none!important}'
++'@media (prefers-reduced-motion:reduce){#ycg-bg .ycg-pic{transition:none!important}html body.ycg-open #ycg-bg .ycg-pic{transform:translate(-50%,-50%)!important}}';
 document.head.appendChild(s); })();
 try{ sync(); }catch(e){}
 })();
