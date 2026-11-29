@@ -24,6 +24,9 @@ module.exports = async function (pg, shots) {
       ["kite, tree, shed, pole, brother, afternoon", "kite tree brother kite tree brother", "I like to fly my kite near a tree with my brother.", "Shimon's kite got stuck in a tree and he never flew it again.",
         "Shimon's kite got stuck in a tree and his brother could not help.", "Shimon's kite got stuck in a tree for a few minutes.", "Shimon got his kite back from his brother."]
         .forEach(t => { const r = judge(kite, t); if (r.ok) out.bad.push('write: a wrong answer was marked right: "' + t + '"'); else if (!/look|try|write/i.test(r.msg || '')) out.bad.push('write: a miss must say what to do ("' + r.msg + '")'); });
+      { const s = OBK.init(kite); s.text = 'Shimon got his kite back from his brother.'; const a = W.judge(kite, s), b = W.judge(kite, s);
+        if (!a.soft || !b.soft || !s.compare || s.misses !== 2) out.bad.push('write: a missing idea must coach (soft, counted as a try), and after 2 tries show one good way to compare');
+        if (W.tap(kite, s, 'self', '1') !== 'ok') out.bad.push('write: "Mine has every part" must finish the activity after the compare'); }
       const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
       if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
