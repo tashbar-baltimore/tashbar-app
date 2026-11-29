@@ -1,8 +1,8 @@
 /* barmodel (src/CoreKitActs.html, KIT-WISHLIST line 6, HoS 2026-11-29): a word problem he solves with a bar model, inside the REAL One Bite player,
    by tap only, as a TEST- boy. Every shape (join, compare, times) and asked place plays to "mastered". A wrong move at each step (model, place, sign,
    answer) gets a message that says what to look at; only wrong answers count as misses, so two wrong ANSWERS show the answer. The two parts of a join go either way round, and a number
-   can be dragged onto its place. Bad data is refused. No sideways scroll, every control 44 px or more, and on a Chromebook every control sits above
-   the Check bar. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
+   can be dragged onto its place. Bad data is refused. No sideways scroll, every control 44 px or more and above the Check bar (on a Chromebook without
+   scrolling; on a phone once he scrolls to the bottom). Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
 module.exports = async function (pg) {
   const fails = [], oks = [];
   const r = await pg.evaluate(async (stepSrc) => {
@@ -33,6 +33,10 @@ module.exports = async function (pg) {
       const j18 = s.pool.indexOf('18'), j27 = s.pool.indexOf('27'), jq = s.pool.indexOf('?');
       OBK.tap(d, s, 'tile', String(j27), { a: 'slot', k: 'part' }); OBK.tap(d, s, 'tile', String(j18), { a: 'slot', k: 'part2' }); OBK.tap(d, s, 'tile', String(jq), { a: 'slot', k: 'whole' });
       if (s.step !== 'solve') out.bad.push('join: the parts the other way round (or a drop) was not accepted'); }
+    /* on a Chromebook nothing may need scrolling; on a phone (the page scrolls) every control must come above the Check bar at the bottom */
+    const hiddenUnder = (els) => { const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight);
+      const ft = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+      const bad = els.filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.bottom > ft + 1; }); if (phone) scrollTo(0, 0); return bad; };
     const app = document.getElementById('app'), FIX = 'MATH.OPS.L02.09', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
     const base = { band: 'B23', pic: '📊', today: 'Kit test lesson', why: 'Testing the bar model.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
     const cloze = { type: 'cloze', t: 'A bar model shows the ___.', o: ['story', 'sky'], a: 'story' }, order = { type: 'order', steps: ['Read the story.', 'Draw the bars.', 'Solve.'] };
@@ -52,7 +56,7 @@ module.exports = async function (pg) {
               const small = ctl.filter(el => { const b = el.getBoundingClientRect(); return Math.min(b.width, b.height) < 44; });
               if (small.length) { err = d.shape + ' (' + s0.step + '): a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               const ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
-              const under = ctl.filter(el => el.getBoundingClientRect().bottom > ft + 1); if (under.length) { err = d.shape + ' (' + s0.step + '): a control is under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
+              const under = hiddenUnder(ctl); if (under.length) { err = d.shape + ' (' + s0.step + '): a control is under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
               if (d.ask === 'times' && app.querySelectorAll('.cka-bm-cells .cell').length) { err = 'times: the drawing shows the copies, so it gives the answer away'; break; } } }
           /* one wrong move at each step in "do" (model, place, sign, answer); a second wrong answer shows the answer */
           let w = false, ws = '';
