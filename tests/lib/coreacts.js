@@ -13,6 +13,20 @@ module.exports = async function (pg, shots) {
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
       parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
+    /* write: fair answers pass and bad ones are refused (two strict reviews, 2026-11-29); every miss says what to do */
+    { const W = OBK.types.write, kite = { type: 'write', what: 'GIST', q: 'Write the GIST.', min: 6, max: 18, model: "Shimon's kite got stuck in a tree, and his brother helped get it down.",
+        keys: [{ w: ['kite', 'kit'], tip: 'Look again: name it.' }, { w: ['stuck', 'caught', 'tangled', 'trapped', 'in a tree', 'in the tree', 'from the tree', 'out of the tree', 'into a tree'], tip: 'Look again: add the problem.' },
+          { w: ['brother', 'Yehuda', 'boys', 'help', 'pole'], tip: 'Look again: who helped?' }, { w: ['down', 'got it', 'get it', 'free', 'flew', 'again', 'rescue', 'out of the tree', 'from the tree'], tip: 'Look again: add the end.' }] };
+      const judge = (d, t) => { const s = OBK.init(d); s.text = t; return W.judge(d, s) || {}; };
+      ["Shimons kite got stuck in a tree and Yehuda got it down.", "Shimon’s kite got stuk in a tre and his bruther helpt get it down.", "Yehuda helped free Shimon's stuck kite.", "Shimon's kite was trapped up high until Yehuda rescued it.",
+        "Shimon couldn't reach his kite in the tree, so his brother got it.", "Shimon got his kite back from the tree with Yehuda's help.", "The kite got stuck, Yehuda got the kite down, and Shimon flew the kite again."]
+        .forEach(t => { const r = judge(kite, t); if (!r.ok) out.bad.push('write: a fair answer was refused: "' + t + '" (' + r.msg + ')'); });
+      ["kite, tree, shed, pole, brother, afternoon", "kite tree brother kite tree brother", "I like to fly my kite near a tree with my brother.", "Shimon's kite got stuck in a tree and he never flew it again.",
+        "Shimon's kite got stuck in a tree and his brother could not help.", "Shimon's kite got stuck in a tree for a few minutes.", "Shimon got his kite back from his brother."]
+        .forEach(t => { const r = judge(kite, t); if (r.ok) out.bad.push('write: a wrong answer was marked right: "' + t + '"'); else if (!/look|try|write/i.test(r.msg || '')) out.bad.push('write: a miss must say what to do ("' + r.msg + '")'); });
+      const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
+      ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
+      if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
       evidence: [{ type: 'evidence', q: 'Which sentence shows Dovid was surprised?', p: ['Dovid walked to shul.', 'Dovid gasped.', 'He sat down.'], a: 1, look: 'how Dovid felt' }, ['sent', 0], [['sent', 1]]],
@@ -24,7 +38,7 @@ module.exports = async function (pg, shots) {
       order: [{ type: 'order', steps: ['Dovid saw paw prints.', 'He followed them.', 'He found Biscuit.'] }, null, 'seq'],
       map: [{ type: 'map', map: 'eretz', extra: ['arabia'], steps: [{ tap: 'lebanon', line: 'To the north is Lebanon.', say: 'Tap Lebanon.' }, { tap: 'egypt', line: 'To the southwest is Egypt.', say: 'Tap Egypt.' }] }, ['place', 'arabia'], 'gm'],
       timeline: [{ type: 'timeline', start: 'Start', end: 'Today', cards: ['Bavel', 'Persia', 'Greece'], open: 2, events: [['the first Churban', 0, 'Reread: Bavel did it.'], ['Koresh lets them go home', 1], ['Purim', 1]] }, null, 'tl'],
-      write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [['seed', 'seeds'], { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'] };
+      write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'] };
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; el.click(); return true; };
     /* one tap toward solving the current screen of one of the new kinds */
     function step(d, s, wrongOnce) {
