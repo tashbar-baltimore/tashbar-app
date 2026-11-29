@@ -86,6 +86,21 @@ function model(m){ if(!m||typeof m!=='object') return '';
     const step=Math.max(1,Math.ceil((b-a)/10)); for(let v=a;v<=b;v+=step){ s+='<line x1="'+sx(v)+'" y1="44" x2="'+sx(v)+'" y2="56" stroke="currentColor" stroke-width="2"/><text x="'+sx(v)+'" y="68" font-size="11" text-anchor="middle" fill="currentColor">'+v+'</text>'; }
     for(let k=0;k+1<hops.length;k++){ const x1=sx(hops[k]), x2=sx(hops[k+1]), mx=(x1+x2)/2; s+='<path d="M'+x1+' 46 Q'+mx+' '+(10)+' '+x2+' 46" fill="none" stroke="#FF7A3D" stroke-width="3"/><circle cx="'+x2+'" cy="46" r="4" fill="#FF7A3D"/>'; }
     return s+'</svg>'; }
+  if(m.type==='ruler'){   /* a ruler (inches or cm) with things lying on it: {type:'ruler', unit:'in'|'cm', to:8, objs:[[0,6,'pencil'],[2,7,'crayon']], arrow:3} (G2-MATH.MEAS) */
+    const cm=m.unit==='cm', to=Math.max(2,Math.min(cm?60:12,+m.to||(cm?20:8))), ob=(m.objs||[]).slice(0,3).map(o=>Array.isArray(o)?{a:+o[0]||0,b:+o[1]||0,n:o[2]}:{a:+o.a||0,b:+o.b||0,n:o.n}).filter(o=>o.b>o.a&&o.b<=to);
+    const W=360, pad=18, room=cm?30:52, sx=v=>pad+v*(W-2*pad-room)/to, top=8, rowH=28, ry=top+ob.length*rowH+(m.arrow!=null?22:6), H=ry+52, COL=['#F2B705','#E85D75','#4C8DF0'];
+    let s='<svg class="ob-ruler" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+E(m.label||('a ruler in '+(cm?'centimeters':'inches')+ob.map(o=>', '+(o.n||'a thing')+' from '+o.a+' to '+o.b).join('')))+'">';
+    ob.forEach((o,i)=>{ const x1=sx(o.a), x2=sx(o.b), y=top+i*rowH, c=COL[i%3];
+      s+='<line x1="'+x1+'" y1="'+(y+22)+'" x2="'+x1+'" y2="'+ry+'" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="'+x2+'" y1="'+(y+22)+'" x2="'+x2+'" y2="'+ry+'" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="3 3"/>';
+      s+='<rect x="'+x1+'" y="'+(y+2)+'" width="'+Math.max(4,x2-x1)+'" height="20" rx="6" fill="'+c+'" stroke="#1F2A44" stroke-width="2"/>';
+      if(o.n&&x2-x1>54) s+='<text x="'+((x1+x2)/2)+'" y="'+(y+17)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1F2A44">'+E(o.n)+'</text>'; });
+    if(m.arrow!=null&&+m.arrow>=0&&+m.arrow<=to){ const x=sx(+m.arrow); s+='<path d="M'+(x-7)+' '+(ry-16)+' L'+(x+7)+' '+(ry-16)+' L'+x+' '+(ry-3)+' Z" fill="#D62E1F"/>'; }
+    s+='<rect x="'+(pad-10)+'" y="'+ry+'" width="'+(W-2*pad+20)+'" height="44" rx="6" fill="#F7D24A" stroke="#B48A00" stroke-width="2"/>';
+    const minor=1, lab=cm?(to>30?10:to>15?5:1):1, mid=cm&&lab>5?5:0;
+    for(let v=0;v<=to+1e-9;v+=minor){ const x=sx(v), big=Math.abs(v/lab-Math.round(v/lab))<1e-9, md=!big&&mid&&v%mid===0; s+='<line x1="'+x+'" y1="'+ry+'" x2="'+x+'" y2="'+(ry+(big?18:md?13:8))+'" stroke="#3A2A00" stroke-width="'+(big?2:md?1.6:1)+'"/>';
+      if(big) s+='<text x="'+x+'" y="'+(ry+36)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#3A2A00">'+v+'</text>'; }
+    s+='<text x="'+(W-pad+6)+'" y="'+(ry+36)+'" font-size="13" font-weight="700" text-anchor="end" fill="#7A5A00">'+(cm?'cm':'inches')+'</text>';
+    return s+'</svg>'; }
   if(m.type==='blocks'){ const t=Math.min(9,+m.tens||0), o=Math.min(19,+m.ones||0); let h='<div class="ob-bl" role="img" aria-label="'+t+' tens and '+o+' ones">'; for(let i=0;i<t;i++) h+='<span class="ten"></span>'; for(let i=0;i<o;i++) h+='<span class="one"></span>'; return h+'</div>'; }
   if(m.type==='fbar'){ const n=Math.max(0,+m.n||0), d=Math.max(1,Math.min(16,+m.d||1)); let h='<div class="ob-fb" role="img" aria-label="'+n+' out of '+d+'">'; for(let i=0;i<d;i++) h+='<i class="'+(i<n?'a':'')+'"></i>'; return h+'</div>'; }
   if(m.type==='tiles'){ return '<div class="ob-tiles'+(m.he?' he':'')+'">'+(m.w||[]).map((w,i)=>'<span class="'+((m.hi||[]).indexOf(i)>=0?'hi':'')+'">'+E(w)+'</span>').join('')+'</div>'; }
@@ -99,6 +114,8 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
   if(m.type==='graph'&&window.TLCORE&&TLCORE.graphModel) return TLCORE.graphModel(m);   /* a finished graph to read (src/CoreKitActs.html) */
   if(m.type==='area'&&window.TLCORE&&TLCORE.areaModel) return TLCORE.areaModel(m);   /* a shape covered with unit squares (src/CoreKitActs.html) */
+  if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
+  if(m.type==='sequence'&&window.TLCORE&&TLCORE.sequenceModel) return TLCORE.sequenceModel(m);   /* real pictures of a process, in order (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
@@ -311,7 +328,7 @@ function autoSay(){ try{ const p=P(); if(!p) return; if(BANDS[p.ob.bite.band].re
 
 /* ---------- taps ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data-obk]'); if(!b) return;
-  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }
+  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined'&&b.dataset.obk!=='vtick') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }   /* vtick: a kind redraws itself (voice); no click sound */
   const a=b.dataset.ob, p=P(); e.preventDefault(); e.stopPropagation();
   try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){}
   if(a==='say') return say(b.dataset.text);
@@ -388,6 +405,7 @@ function kitTap(a,k,drop){ const p=P(); if(!p||!p.ob.kit||!/^(do|your|learn)$/.t
   if(a==='help'){ s.help=true; s.hn=(s.hn||0)+1; return render(); }
   if(a==='why'){ if(s.phase!=='why') return; const j=+k; if(String(d.why.o[j])===String(d.why.a)){ s.phase=''; s.whyOk=true; return actDone(p,true); }
     s.whyOff=Object.assign({},s.whyOff,{[j]:1}); s.msg='Not that reason. Think about what you did.'; return render(); }
+  if(s.over&&s.phase!=='why'){ const ot=OBK.types[d.type]; if(ot&&ot.overTaps&&ot.overTaps.indexOf(a)>=0){ OBK.tap(d,s,a,k,drop,kctx(p)); render(); } return; }   /* a kind may keep a few buttons alive on its finished screen (voice: hear the reader, hear mine) */
   if(s.over||s.phase==='why') return;
   if(a==='check'){ if(!OBK.ready(d,s)) return; const r=OBK.judge(d,s)||{}; if(r.ok) return actOk(p); if(r.soft){ s.msg=r.msg||''; return render(); } return actMiss(p,r.msg,true); }
   s.msg=''; const r=OBK.tap(d,s,a,k,drop,kctx(p));
@@ -438,9 +456,11 @@ function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!
 function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfade"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
 /* a long top line (4+ words) is the story: it is read, so it goes in READ; a short one ("368 + 254") stays with the work */
 function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
-function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=d.find?'<p class="ob-find">'+K(d.find)+'</p>':'';
-  const pic=d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
-  if(!st&&!fd&&!extraTop&&!how&&!pic) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+fd+(how||'')+'</section>'; }
+function findQ(d){ return d&&d.type!=='findall'&&typeof d.find==='string'?d.find:''; }   /* the question to find; a findall's find is its answer list, never shown */
+function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'';
+  const pic=d.pic&&d.type!=='count'&&d.type!=='label'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
+  const mm=d.m?[].concat(d.m).map(model).join(''):'';   /* a picture model on a Try it (G2-MATH.MEAS: the rulers he reads) */
+  if(!st&&!fd&&!extraTop&&!how&&!pic&&!mm) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+mm+fd+(how||'')+'</section>'; }
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
   const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
   const tag=nf?'Practice '+(kit.i+1)+' of '+kit.acts.length:guided?'With me '+(kit.i+1)+' of '+kit.acts.length:'Your turn';
@@ -449,12 +469,12 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   let strip;
   if(s.over&&s.ok) strip=nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok',tag);
   else if(s.msg&&s.phase!=='why') strip=nowStrip(E(s.msg),s.msg,'slip',tag);
-  else strip=nowStrip(sayWords(OBK.say(d)),OBK.say(d),'',tag);
+  else strip=nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'',tag);
   let why='';
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
-  const rd=readPanel(d,stars,howBox(f,nf?K:E));
+  const rd=readPanel(d,stars+(nf&&d.m?model(d.m):''),howBox(f,nf?K:E));   /* a new-shape Try it may carry a picture m (his graph, a chart): it is read, so it sits in READ */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
@@ -499,8 +519,8 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
   let body='', btn='', sayT='';
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d)),OBK.say(d),'');
-    const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(d.find?'<p class="ob-find">'+K(d.find)+'</p>':'');
+    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'');
+    const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'');
     const lhow=howBox(lf,K);
     body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+
       '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div></div>';
@@ -575,6 +595,7 @@ body.ob-on .wrap{ max-width:760px; margin:0 auto; padding:0 !important; backgrou
 .ob-tf{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; } .ob-tf-f{ display:grid; grid-template-columns:repeat(5,34px); gap:4px; padding:6px; background:#fff; border:3px solid #1F2A44; border-radius:8px; }
 .ob-tf i{ width:34px; height:34px; border:1px solid #D8D1C2; border-radius:4px; display:block; position:relative; } .ob-tf i.a::after,.ob-tf i.b::after{ content:''; position:absolute; inset:5px; border-radius:50%; background:#C2453D; } .ob-tf i.b::after{ background:#3B6FD8; }
 .ob-nl{ width:100%; max-width:420px; color:#1F2A44; align-self:center; }
+.ob-ruler{ width:100%; max-width:430px; align-self:center; display:block; margin:6px auto; }
 .ob-svgm{ width:100%; max-width:420px; align-self:center; display:block; margin:0 auto; }
 .ob-svgm.ob-sq{ max-width:300px; }
 .ob-tbl{ border-collapse:separate; border-spacing:4px; margin:0 auto; font-size:calc(var(--fs) * 1.05); }

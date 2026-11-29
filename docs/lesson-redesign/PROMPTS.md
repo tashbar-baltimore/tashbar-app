@@ -2,13 +2,14 @@
 
 **Round 2 (HoS 2026-11-29): every session, on every account, runs the MASTER PROMPT below, and nothing else.** The Round 1 Builder and Coordinator prompts further down are kept only as history: do not use them.
 
-## Master prompt (version 4.1, HoS 2026-11-29)
+## Master prompt (version 4.2, HoS 2026-11-29)
 
 ```
-TASHBAR LEARNING: THE MASTER PROMPT, version 4.1 (HoS 2026-11-29)
+TASHBAR LEARNING: THE MASTER PROMPT, version 4.2 (HoS 2026-11-29)
 Paste this whole prompt, unchanged, into a fresh Claude session with the repository tashbar-baltimore/tashbar-app selected. Every account gets the same prompt, all at once if you like. Each session picks its own job; claims are instant, so sessions never collide.
 ART: picture orders go by email to the HoS's image account: (the HoS's own pasted copy has the address here; it is never written in the repository, which is public)
 NEWEST VERSION WINS: at every wake-up, read docs/lesson-redesign/PROMPTS.md on a fresh origin/main. If its master prompt is a newer version than this one, follow it instead (the ART line above still holds).
+WHY VERSION 4.2: batches kept clashing in the same shared files (one file held every math lesson, one pack every "How to do it" box) and waited in loops of re-merging and re-testing. Now ONE FILE PER UNIT (Part C): the HoS: "do any other upgrades and switches that can make this go very fast."
 WHY VERSION 4.1: the HoS loosened the ship rule ("definitely loosen it and lift that hold"): a batch with no wrong answer and no score below 3 goes live by itself (A9); and every screen now has one clear place to read and one orange instruction on the work (DESIGN.md 6b, gate rule nowline).
 WHY VERSION 4: after Round 2's first lessons the HoS asked: "Are we falling back again into the whole, let's do a song, everything has a song? Is the text right for his age? Are we repeating?" The honest answer was yes: a new routine had started. Part A0 lists every problem we have hit so far. Every rule below exists to stop one of them.
 
@@ -147,6 +148,7 @@ PART C. EVERY ROLE, EVERY TIME
 - Read: CLAUDE.md (all), CONTRIBUTING.md, docs/lesson-redesign/DESIGN.md, PATTERNS.md, KIT-WISHLIST.md, docs/VISUAL-SUPPORT.md, docs/BUTTON-SYSTEM.md, art/README.md, and the reviewed sample plans in docs/lesson-redesign/plans/ (with their reviewers' verdicts).
 - Branches: claude/work-<row or seat>-<n>. Push work-in-progress there at least every 30 minutes, with HANDOFF.md at the branch root (done, next, problems). Delete HANDOFF.md in the last commit before the pull request. Pushing a branch never goes live; a pull request does.
 - Open a pull request ONLY when the batch is finished, reviewed and seen as a boy. Never a draft. One topic per pull request; 3-5 lessons, or one kit kind.
+- ONE FILE PER UNIT (HoS 2026-11-29, version 4.2): your unit's lessons and its check-question "How to do it" fixes go ONLY in your unit's own file, src/U_<row>.html (row G2-MATH.GEO -> src/U_G2_MATH_GEO.html; copy docs/lesson-redesign/UNIT-FILE-TEMPLATE.html; L(id, lesson) and HOW(id, {question: steps})). It loads after every other lesson file, so it replaces an older version of the same lesson. Never put a Round 2 lesson in OneBiteData*.html, CoreData*.html or packs/HowToDo.html (and so never touch a TL_PACKS line for it); src/Units.js already names every unit, so you edit no list. A change to the kit, the player or a shared check is a separate small pull request. Merge origin/main before your last push.
 - SHARED FILES (problem 11): never add lines to docs/lesson-redesign/HOS-QUESTIONS.md, BOARD.md or ROLES.md (put "HOS QUESTION:" lines in your pull request description; the coordinator copies them; a quote of the HoS's request is not a question, so never start it with those words). In shared registration lists (tests/lib/core.js, obquality.js, onebite.js, coreacts.js, KIT-WISHLIST.md's kit count line) add your entry at the END of its list or block, on its own line. Merge origin/main right before the last push, and again if another pull request goes live first; keep everyone's entries.
 - Keep a pull request small enough that its online test finishes well under 60 minutes; a cancelled test at 60 minutes means split it.
 - Tests: the online test on the pull request is the gate. On your machine, run PART=1/4 to PART=4/4 of node tests/run.js one at a time (never side by side with other heavy work; "Target crashed" means memory, not your code). A failed online test: fix the cause on the same branch. A test failing that your change cannot touch: re-run once; if it fails again, add the label hold, put a "HOS QUESTION:" line in the description, and move on. Never skip, weaken or quarantine a test, never add to tests/quality-baseline.json.

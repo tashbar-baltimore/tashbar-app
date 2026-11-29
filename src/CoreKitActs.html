@@ -62,9 +62,19 @@
              He taps the level each column reaches; Check; wrong columns shake with 'Look again: count ...'. m:{type:'graph'} draws it filled.
    fbar      {type:'fbar', d:4, a:3} shade a of d equal parts; {type:'fbar', cut:4, a:1, shape:'pie'} cut the whole, then shade; {type:'fbar', eq:[1,2], d:4} shade to equal 1/2;
              {type:'fbar', x:[1,2], y:[3,8]} shade two same-size bars, then tap which is more (KIT-WISHLIST line 5). The fraction he made shows as he works.
+   edit      {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.'}]}
+             he taps the wrong words in a real text and picks each fix (KIT-WISHLIST line 8); a right word tapped is a miss.
    area      {type:'area', w:4, h:3, unit:'square feet', ask:'count'}   (KIT-WISHLIST 9)
              he COVERS the shape (a rectangle, or shape rows of x and .) with unit squares, then picks the area (count) or the
              equation rows x columns (multiply). m:{type:'area'} draws the covered shape.
+   sequence  {type:'sequence', steps:[{pic:'apple-blossom-branch', cap:'Blossoms open', why:'...'}, ...], words:['In spring','Next','Later','Finally'], cycle:false}
+             real pictures of a process (KIT-WISHLIST line 13): he puts each picture in its frame, in order (3-6 steps; cycle draws the way back
+             to the start). m:{type:'sequence', ...} draws it in order, as a picture. Details at T.sequence below.
+   voice     {type:'voice', text:'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus:'scoops'}
+             read it out loud (KIT-WISHLIST line 14): he hears the reader, picks the good one of two readers, reads it, taps his hard words and hears them, reads it again.
+             " / " marks the scoops. The microphone is OFF until the HoS decides (TLCORE.voiceMic). Details at T.voice below.
+   coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
+             fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -1154,7 +1164,7 @@
     how: function (d) { return 'Think it first. Say it softly. Then type it' + (d.bank ? ', or tap the words' : '') + '. ' + wrMin(d) + ' to ' + wrMax(d) + ' words.'; },
     label: function (d) { return 'Write: ' + S(d.q); },
     mine: function (d, s) { return d.start ? S(s.text).replace(/^\s+/, '') : S(s.text); },
-    view: function (d, s, c) { c = c || {}; var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
+    view: function (d, s, c) { c = c || {}; var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full) - (d.start ? wrCount(d.start) : 0), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
       var h = '<div class="cka-wr">';
       if (P.length) h += '<div class="cka-wrp' + (s.over ? ' over' : s.compare ? ' cmp' : '') + '"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
       if (s.over) {
@@ -1185,7 +1195,7 @@
     mount: function (root, d, s) { var box = root && root.querySelector && root.querySelector('.cka-wrin'); if (!box) return;
       var n0 = root.querySelector('.cka-wrn'), rd = root.querySelector('[data-obk=readme]');
       if (s.bad) setTimeout(function () { s.bad = false; }, 0);   /* the shake plays once, not on every later draw */
-      var sync = function () { s.text = box.value; if (s.selfOk && s.text !== s.checked) { s.selfOk = false; var fb = root.querySelector('[data-obk=self][data-k="1"]'); if (fb) fb.remove(); Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check]'), function (b) { b.style.visibility = ''; }); }   /* the tip stays until the next Check: on a phone it is his reminder while he fixes it */ var n = wrCount(wrFull(d, s.text)), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
+      var sync = function () { s.text = box.value; if (s.selfOk && s.text !== s.checked) { s.selfOk = false; var fb = root.querySelector('[data-obk=self][data-k="1"]'); if (fb) fb.remove(); Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check]'), function (b) { b.style.visibility = ''; }); }   /* the tip stays until the next Check: on a phone it is his reminder while he fixes it */ var n = wrCount(wrFull(d, s.text)) - (d.start ? wrCount(d.start) : 0), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
         if (n0) { n0.innerHTML = n + ' word' + (n === 1 ? '' : 's') + ' <small>(' + wrMin(d) + ' to ' + wrMax(d) + ')</small>'; n0.className = 'cka-wrn' + (ok ? ' ok' : ''); }
         if (rd) rd.disabled = !n;
         Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check],[data-k1c=check],[data-cu=kcheck]'), function (b) { if (b.hasAttribute('aria-disabled') || b.getAttribute('data-k1c') || b.getAttribute('data-cu')) b.setAttribute('aria-disabled', ready ? 'false' : 'true'); if (b.getAttribute('data-obk')) b.disabled = !ready; }); };
@@ -1237,6 +1247,7 @@
        compare   a chart with 2 columns (or 3: A, Both, B) and 1-4 rows (3 columns: at most 3), at most 9 boxes; card i goes in row floor(i / cols), column i % cols.
                  Under 4 boxes (one row) it needs 1-2 extra cards that fit no box, so the last card is never forced.
        web       the main idea in the middle, details around it, joined by lines. center:'...' gives the middle; else card 0 is the main idea.
+                 hub:'Root word' renames the middle's label and slots:[...] names the detail boxes (for a web that is not about a main idea, like a word family).
                  Details may go on any detail box (no slot gives the answer away).
        mountain  a story mountain of 3-5 boxes: it climbs to the big moment, then comes down
        page      a mini book page: heading on top, the picture (img), a caption beside it, an optional fact box
@@ -1336,7 +1347,7 @@
         d.rows.forEach(function (r, ri) { if (!nolab) h += '<div class="cko-rh' + (S(r) ? '' : ' none') + '">' + E(r) + '</div>'; for (var k = 0; k < C; k++) h += slot(ri * C + k, 'cell k' + (C === 3 && k === 1 ? 'b' : k ? '2' : '1'), true); });
         h += '</div>'; }
       else if (sp === 'web') { var det = idx(n).filter(function (i) { return orgGroup(d, i); }), half = Math.ceil(det.length / 2);
-        var mid = d.center ? '<div class="cko-wc cko-slot given full"><b>Main idea</b><span>' + E(d.center) + '</span></div>' : slot(0, 'cko-wc');
+        var mid = d.center ? '<div class="cko-wc cko-slot given full"><b>' + E(d.hub || 'Main idea') + '</b><span>' + E(d.center) + '</span></div>' : slot(0, 'cko-wc');
         h = '<div class="cko-web"><svg class="cko-webl" aria-hidden="true"></svg><div class="cko-wrow a">' + det.slice(0, half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div>' +
           '<div class="cko-wrow mid">' + mid + '</div><div class="cko-wrow b">' + det.slice(half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div></div>'; }
       else if (sp === 'mountain') { var L = MTN_UP[n], top = Math.max.apply(null, L), pts = L.map(function (v, i) { return ((i + 0.5) * 100 / n).toFixed(1) + ',' + (56 - v * 22).toFixed(1); });
@@ -1346,7 +1357,7 @@
       else { var pic = W.OBK && W.OBK.pic ? W.OBK.pic(d.img) : E(d.img);
         h = '<div class="cko-page"><div class="cko-paper n' + n + '">' + slot(0, 'head') + '<div class="cko-pic">' + pic + '</div>' + idx(n).slice(1).map(function (i) { return slot(i, i === 2 ? 'fact' : 'cap'); }).join('') + '</div></div>'; }
       if (d.title) h = '<div class="cko-title">' + E(d.title) + '</div>' + h;
-      if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? 'Main idea: ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
+      if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? S(d.hub || 'Main idea') + ': ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
       var left = s.pool.filter(function (t, j) { return !s.used[j]; }).length, pool = '';
       if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
         return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
@@ -1469,7 +1480,18 @@
         return g + '<ellipse cx="400" cy="350" rx="74" ry="104" fill="#B5652E" stroke="#6E3B18" stroke-width="4"/><path d="M332 322Q400 336 468 322M330 364Q400 378 470 364M342 404Q400 416 458 404" fill="none" stroke="#8A4A1F" stroke-width="3"/>' +
           '<ellipse cx="400" cy="220" rx="50" ry="44" fill="#C47436" stroke="#6E3B18" stroke-width="4"/><circle cx="400" cy="134" r="42" fill="#C47436" stroke="#6E3B18" stroke-width="4"/>' +
           '<circle cx="380" cy="122" r="9" fill="#1F2A44"/><circle cx="420" cy="122" r="9" fill="#1F2A44"/><circle cx="377" cy="119" r="3" fill="#fff"/><circle cx="417" cy="119" r="3" fill="#fff"/>' +
-          '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } } };
+          '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } },
+    decor: { W: 900, H: 460, alt: 'four paper shapes hanging on a string in a sukkah',
+      at: { pentagon: { n: 'pentagon', p: [135, 215], l: [135, 400], h: 'Count its sides. A pentagon has 5 sides.' },
+        quadrilateral: { n: 'quadrilateral', p: [345, 215], l: [345, 400], h: 'Count its sides. A quadrilateral has 4 sides.' },
+        triangle: { n: 'triangle', p: [555, 225], l: [555, 400], h: 'Count its sides. A triangle has 3 sides.' },
+        hexagon: { n: 'hexagon', p: [735, 250], l: [765, 400], h: 'Count its sides. A hexagon has 6 sides.' } },
+      svg: function () { var g = '<rect width="900" height="460" fill="#FFF8E8"/><path d="M10 52Q450 92 890 52" fill="none" stroke="#8A5A2B" stroke-width="5"/>';
+        var shp = function (cx, pts, fill) { var top = Math.min.apply(null, pts.map(function (q) { return q[1]; }));
+          var h = '<path d="M' + cx + ' 70V' + top + '" stroke="#8A5A2B" stroke-width="3"/><polygon points="' + pts.map(function (q) { return q[0] + ',' + q[1]; }).join(' ') + '" fill="' + fill + '" stroke="#1F2A44" stroke-width="6" stroke-linejoin="round"/>';
+          pts.forEach(function (q) { h += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="6" fill="#1F2A44"/>'; }); return h; };
+        return g + shp(135, [[135, 130], [205, 190], [205, 290], [65, 290], [65, 190]], '#E8433A') + shp(345, [[290, 150], [410, 132], [430, 290], [275, 262]], '#14A3A3') +
+          shp(555, [[600, 140], [640, 300], [470, 270]], '#FF8A3D') + shp(765, [[705, 130], [762, 130], [762, 215], [830, 215], [830, 290], [705, 290]], '#9B5DE5'); } } };
   function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
   function lbPic(d) { if (d.photo) { var P = (W.TL_PICS || {})[d.photo]; return P ? { W: +P.w || 100, H: +P.h || 100, alt: P.alt || 'a picture', img: '/pics/' + P.file } : null; } return LD[d.pic] || null; }
   function lbSpots(d) { var L = lbPic(d); return (d.spots || []).map(function (x) { x = x || {};
@@ -1904,7 +1926,86 @@
     '@media (max-width:640px){.ckg-row{flex-direction:column;gap:10px}.ckg-key{display:flex;margin:4px auto 0;width:max-content}.ckg-srcw{max-width:none}.ckg-src.table,.ckg-src.tally{flex-direction:row;flex-wrap:wrap;justify-content:center}.ckg-tr{flex-direction:column;gap:2px}.ckg-tr b,.ckg-tr span{text-align:center;padding:4px 8px;font-size:15px}.ckg{gap:0 4px}.ckg-bar{grid-template-columns:28px repeat(var(--n),minmax(44px,1fr))}.ckg-bar:after{left:28px}.ckg-cat{font-size:13px}.ckg-c{font-size:20px}.ckg-wrap .cko-miss{display:block}}';
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.graphErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.graph.err(m); };   /* a picture is never built, so show only marks the columns drawn */
+  /* m:{type:'tally', rows:[['Sun',6],['Mon',3]]}: tally marks to read (a picture, no buttons; 2-6 rows, 0-20 each), drawn like the graph's tally source */
+  W.TLCORE.tallyModel = function (m) { try { var R = isArr(m.rows) ? m.rows : []; if (R.length < 2 || R.length > 6 || R.some(function (r) { return !isArr(r) || !S(r[0]).trim() || !(num(r[1]) && r[1] >= 0 && r[1] <= 20 && r[1] % 1 === 0); })) { try { console.warn('tally picture: rows must be 2 to 6 [name, 0-20]'); } catch (e) {} return ''; } css();
+    return '<div class="ckg-row"><div class="ckg-srcw" style="max-width:none"><div class="ckg-src tally" style="flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px" role="img" aria-label="' + E('Tally marks. ' + R.map(function (r) { return r[0] + ': ' + r[1]; }).join(', ')) + '">' + R.map(function (r) { return '<div><b>' + E(r[0]) + '</b>' + tallyMarks(r[1]) + '</div>'; }).join('') + '</div></div></div>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- edit: he finds the mistakes in a real sentence and fixes each one (KIT-WISHLIST line 8, kit-2, HoS 2026-11-29) ---------- */
+  /* {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.', hint:'Say: Yesterday I...'}]}
+     t: the text (3 to 40 words). fix: 1 to 5 mistakes. at: the wrong word as written in t (n: which one, 0 = first, when it is in t more than once);
+     to: the right word (it may add a mark, as at:'park' to:'park.'); o: 1 to 3 wrong choices shown with it; why: the rule, shown after he fixes it; hint: said after a wrong choice. hear: the text read aloud (a Hear it button).
+     He taps a word: a right word is a miss ("that word is right"); a wrong word opens its choices. The count says how many mistakes are left, so he knows when to stop looking. */
+  function edTok(d) { return S(d.t).trim().split(/\s+/); }
+  function edCore(w) { return S(w).replace(/^[^A-Za-z0-9֐-׿']+|[^A-Za-z0-9֐-׿']+$/g, ''); }
+  function edFind(d) { var tk = edTok(d); return (d.fix || []).map(function (f) { var at = S(f && f.at), hit = [];
+    tk.forEach(function (w, i) { if (w === at || edCore(w) === at) hit.push(i); }); return { hit: hit, i: hit[f && f.n != null ? f.n : 0] }; }); }
+  function edShort(v) { return S(v).split(/[.!?]+/).every(function (q) { return q.trim().split(/\s+/).length <= 10; }); }
+  function edPut(w, at, to) { return w === at ? to : w.replace(at, function () { return to; }); }
+  T.edit = {
+    err: function (d) { var tk = edTok(d);
+      if (typeof d.t !== 'string' || tk.length < 3 || tk.length > 40) return 't must be a text of 3 to 40 words';
+      if (!isArr(d.fix) || d.fix.length < 1 || d.fix.length > 5) return 'fix must be a list of 1 to 5 mistakes';
+      if (d.hear != null && (typeof d.hear !== 'string' || !d.hear.trim())) return 'hear must be the text to read aloud';
+      if (!edShort(d.t)) return 't: each sentence must be 10 words or fewer';
+      if (/[\u0590-\u05FF]/.test(S(d.t))) return 'edit is for English text (Hebrew reads right to left: not yet)';
+      var e = '', seen = {}, F = edFind(d);
+      d.fix.forEach(function (f, i) { if (e) return; var nm = 'fix ' + (i + 1) + ': ';
+        if (!f || typeof f !== 'object' || !S(f.at).trim()) { e = nm + 'at (the wrong word) is missing'; return; }
+        if (!F[i].hit.length) { e = nm + '"' + f.at + '" is not a word in t'; return; }
+        if (F[i].hit.length > 1 && f.n == null) { e = nm + '"' + f.at + '" is in t ' + F[i].hit.length + ' times: add n (0 = the first)'; return; }
+        if (f.n != null && !(typeof f.n === 'number' && f.n === Math.floor(f.n) && f.n >= 0 && f.n < F[i].hit.length)) { e = nm + 'n must be a number, 0 to ' + (F[i].hit.length - 1); return; }
+        if (seen[F[i].i]) { e = nm + 'that word is already fixed by another fix'; return; } seen[F[i].i] = 1;
+        if (!S(f.to).trim() || S(f.to).trim() === S(f.at).trim() || S(f.to) !== S(f.to).trim()) { e = nm + 'to (the right word) must be given, with no spaces around it, and differ from at'; return; }
+        var tw = edTok(d)[F[i].i]; if (tw !== S(f.at) && edCore(S(f.to)) !== S(f.to) && edCore(tw) !== tw) { e = nm + '"' + tw + '" already has a mark: put the whole word in at'; return; }
+        if (!isArr(f.o) || f.o.length < 1 || f.o.length > 3) { e = nm + 'o must list 1 to 3 wrong choices'; return; }
+        var os = {}; os[S(f.to)] = 1; os[S(f.at)] = 1;   /* the mistake word itself is not a choice */ f.o.forEach(function (x) { var k = S(x).trim(); if (!e && (!k || os[k] || k !== S(x))) e = nm + 'choice "' + S(x) + '" is empty, twice, the same as to or at, or has spaces around it'; os[k] = 1; });
+        if (!e && f.why != null && (!S(f.why).trim() || !edShort(f.why))) e = nm + 'why must be a short line (10 words or fewer per sentence)';
+        if (!e && f.hint != null && (!S(f.hint).trim() || !edShort(f.hint))) e = nm + 'hint must be a short line (10 words or fewer per sentence)';
+        if (!e && f.hint != null && (' ' + S(f.hint).toLowerCase().replace(/[^a-z0-9']+/g, ' ') + ' ').indexOf(' ' + S(f.to).toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim() + ' ') >= 0) e = nm + 'hint must not say the answer (' + edCore(S(f.to)) + '): name the rule'; });
+      return e; },
+    opts: function (d) { var o = []; (d.fix || []).forEach(function (f) { var t = [S(f.to)].concat((f.o || []).map(S)); if (t.length > o.length) o = t; }); return o; },   /* the choices he sees at once: the biggest tray */
+    init: function (d) { return { ch: (d.fix || []).map(function (f) { return shuf([S(f.to)].concat((f.o || []).map(S))); }), done: {}, off: {}, sel: -1, bad: -1, badO: -1, last: -1, mw: 0, mf: 0 }; },   /* mw: word misses since his last fix; mf: wrong choices in the open tray */
+    say: function (d) { var n = d.fix.length, w = ['', 'one', 'two', 'three', 'four', 'five'][n];
+      return n === 1 ? 'Find the one mistake. Tap it and fix it.' : 'Find the ' + w + ' mistakes. Tap each one and fix it.'; },
+    how: function () { return 'Read it out loud. Tap a word that sounds wrong. Then pick the right word.'; },
+    label: function (d) { return 'Fix: ' + d.fix.map(function (f) { return S(f.at) + ' → ' + S(f.to); }).join(', '); },
+    view: function (d, s, c) { var tk = edTok(d), F = edFind(d), at = {}, n = d.fix.length, got = Object.keys(s.done).length, over = got >= n;
+      F.forEach(function (x, i) { at[x.i] = i; });
+      var next = d.fix.findIndex(function (f, i) { return !s.done[i]; }), hot = s.mw >= 2 && !over ? next : -1;   /* only after 2 wrong words since his last fix: the next mistake glows */
+      var lf = s.last >= 0 ? d.fix[s.last] : null;
+      var top = over ? '<div class="cka-gq done"><div class="cka-gt">✓ You fixed every mistake!</div>' + d.fix.filter(function (f) { return f.why; }).map(function (f) { return '<div class="cka-gl">' + E(f.why) + '</div>'; }).join('') + '</div>' :
+        lf ? '<div class="cka-gq yes"><div class="cka-gt">✓ ' + E(lf.to) + '</div>' + (lf.why ? '<div class="cka-gl">' + E(lf.why) + '</div>' : '') + '</div>' :
+        d.fix.some(function (f) { return f.why; }) ? '<div class="cka-gq"><div class="cka-gt">Your fixes</div><div class="cka-gl">Each fix shows its rule here.</div></div>' : '';   /* the panel keeps its place, so the text never jumps */
+      var txt = tk.map(function (w, i) { var f = at[i];
+        if (f != null && s.done[f]) return '<span class="cke-w fixed" aria-label="fixed: ' + E(edPut(w, S(d.fix[f].at), S(d.fix[f].to))) + '"><s aria-hidden="true">' + E(edCore(w) === S(d.fix[f].at) ? edCore(w) : w) + '</s>' + E(edPut(w, S(d.fix[f].at), S(d.fix[f].to))) + '</span>';
+        return '<button type="button" class="cke-w' + (w.length <= 3 ? ' sh' + w.length : '') + (f != null && s.sel === f ? ' sel' : '') + (s.bad === i ? ' obk-shake' : '') + (f != null && f === hot && s.sel < 0 ? ' obk-pulse' : '') + '" data-obk="w" data-k="' + i + '"' + (over ? ' disabled' : '') + '>' + E(w) + '</button>'; }).join(' ');
+      var tray = '';
+      if (s.sel >= 0 && !over) { var fw = d.fix[s.sel];
+        tray = '<div class="cke-tray"><p class="obk-note">Pick the right word for “' + E(fw.at) + '”:</p><div class="cka-lbpool">' + s.ch[s.sel].map(function (o, j) {
+          var off = (s.off[s.sel] || {})[j]; return '<button type="button" class="cka-lbt' + (off ? ' off' : '') + (s.badO === j ? ' obk-shake' : '') + (s.mf >= 2 && o === S(fw.to) ? ' obk-pulse' : '') + '" data-obk="fx" data-k="' + j + '"' + (off ? ' disabled aria-disabled="true"' : '') + '>' + E(o) + '</button>'; }).join('') + '</div></div>'; }
+      return top + (over ? '' : '<div class="cke-bar">' + (d.hear ? '<button type="button" class="obk-btn obk-hear" data-obk="hear" aria-label="Hear it">🔊 Hear it</button>' : '') + '</div>') + '<div class="cke-txt">' + txt + '</div>' + tray +
+        '<p class="obk-count sm" aria-live="polite">Fixed ' + got + ' of ' + n + ' mistake' + (n === 1 ? '' : 's') + '</p>'; },
+    tap: function (d, s, a, k) { var F = edFind(d), n = d.fix.length;
+      if (a === 'w') { var i = +k, f = F.findIndex(function (x) { return x.i === i; }); if (!(i >= 0 && i < edTok(d).length)) return; s.badO = -1;
+        if (f >= 0) { if (s.done[f]) return; s.bad = -1; if (s.sel !== f) s.mf = 0; s.sel = s.sel === f ? -1 : f; return; }
+        s.sel = -1; s.bad = i; s.mw++; s.msg = '“' + (edCore(edTok(d)[i]) || edTok(d)[i]) + '” is right. Read it out loud: which word sounds wrong?'; return 'bump'; }
+      if (a === 'fx') { if (s.sel < 0) return; var fx = d.fix[s.sel], o = s.ch[s.sel][+k]; if (o == null) return; s.bad = -1;
+        if (o === S(fx.to)) { s.done[s.sel] = 1; s.last = s.sel; s.sel = -1; s.badO = -1; s.mw = 0; s.mf = 0; return Object.keys(s.done).length >= n ? 'ok' : undefined; }
+        if ((s.off[s.sel] || {})[+k]) return; (s.off[s.sel] = s.off[s.sel] || {})[+k] = 1; s.badO = +k; s.mf++;   /* a choice he got wrong fades out: he never repeats it */
+        s.msg = '“' + o + '” does not fit here. ' + (fx.hint ? fx.hint + ' ' : '') + 'Try again.'; return 'bump'; } },
+    /* on a short screen the tray may open below the fold: bring it into view (only when it is not already seen) */
+    mount: function (root) { var t = root && root.querySelector && root.querySelector('.cke-tray'); if (!t || !t.scrollIntoView) return; var r = t.getBoundingClientRect(), f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect(), bot = fr && fr.top > 0 && fr.top < W.innerHeight ? fr.top : W.innerHeight;
+      if (r.bottom > bot - 4) t.scrollIntoView({ block: 'nearest' }); },
+    solve: function (d, s) { d.fix.forEach(function (f, i) { s.done[i] = 1; }); s.sel = -1; s.bad = -1; s.badO = -1; }
+  };
+  CSS += '.cke-txt{direction:ltr;max-width:720px;margin:4px auto 0;padding:14px 16px;border-radius:14px;background:#FFFDF6;border:3px solid #1F2A44;font-size:24px;line-height:1.9;color:#1F2A44;text-align:left}' +
+    '.cke-w{all:unset;box-sizing:border-box;display:inline-block;min-height:44px;min-width:44px;padding:0 3px;margin:0 -1px;border-radius:10px;border:2px solid transparent;line-height:40px;text-align:center;cursor:pointer;font-weight:600;vertical-align:middle}' +
+    '@media (hover:hover){button.cke-w:hover{background:#FFF1D6;border-color:#EAD9AE}}button.cke-w:focus-visible{outline:3px solid #3B6FD8}' +
+    '.cke-w{position:relative;z-index:1}.cke-w.sh1,.cke-w.sh2{z-index:0}.cke-w.sh1{margin:0 -11px}.cke-w.sh2{margin:0 -8px}.cke-w.sh3{margin:0 -3px}button.cke-w.obk-pulse{border-color:#E0AE4F;background:#FFF1C9;box-shadow:0 0 0 3px #E0AE4F}.cke-w.sel{background:#3B6FD8;color:#fff;border-color:#23488F}.cke-w[disabled]{cursor:default}' +
+    '.cke-w.fixed{cursor:default;background:#DDF4E6;border-color:#7CC59A;color:#14532D;font-weight:800;line-height:1.1;padding:2px 8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}' +
+    '.cke-w.fixed s{font-size:14px;font-weight:600;color:#9A3A2B;text-decoration-thickness:2px}' +
+    '.cke-tray{margin:10px auto 0;max-width:720px;padding:10px 12px;border-radius:14px;background:#EAF1FF;border:2px solid #B9CCF2}.cke-tray .cka-lbt{font-size:20px;min-width:96px}.cke-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.cke-bar .obk-note{margin:0}.cke-bar .obk-hear{min-height:48px;padding:6px 16px;font-size:18px}.cke-tray .cka-lbt.off{opacity:.4;cursor:default;text-decoration:line-through}.cke-tray .obk-note{margin:0 0 6px}' +
+    '@media (max-width:480px){.cke-txt{font-size:20px;padding:10px 10px;line-height:2}}';
 
   /* ---------- area: he COVERS a shape with unit squares, then counts or multiplies (KIT-WISHLIST line 9, kit-3, HoS 2026-11-29) ----------
      {type:'area', w:4, h:3, unit:'square feet', ask:'count'}
@@ -2000,6 +2101,323 @@
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.areaErr = function (m) { return T.area.err(m); };
   W.TLCORE.areaModel = function (m) { try { var bad = T.area.err(m); if (bad) { try { console.warn('area picture: ' + bad); } catch (e) {} return ''; } css(); return T.area.view(m, { on: {} }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- sequence: real pictures of a process, put in order (KIT-WISHLIST line 13, kit-3, 2026-11-29) ----------
+     {type:'sequence', steps:[{pic:'apple-blossom-branch', cap:'In spring, blossoms open.', why:'Look: blossoms come first.'}, ...],
+      words:['1st','2nd','3rd','4th'], show:[0]}   or a life cycle: {type:'sequence', steps:[eggs, tadpoles, frog], cycle:true, end:'The frog lays new eggs!'}
+     steps = 3 to 6 real pictures from the shared library (TL_PICS ids, src/RealPics.html), in the RIGHT order; cap = the words under
+     each picture (6 words or fewer, so he can read it; every cap different). He taps a picture, then the frame it goes in (or drags it).
+     Each frame wears its word (words, or 1st, 2nd ... when left out); arrows run frame to frame. Right: it locks in. Wrong: it goes back,
+     and he hears that step's why line (or "Look at the picture again. Does it come before or after the others?"). cycle:true draws the arrow from the
+     last frame back to the first (a life cycle), with end said and shown when he finishes. show = steps already in their frames (a worked
+     step). Every picture must show its own stage: two pictures that could fairly swap are a broken activity. With cycle:true the FIRST
+     frame must still be the true start (a seed, an egg); if the ring could fairly start anywhere, leave cycle off. Frame words must never
+     name a picture (no "Seed", "Sprout"): use time words or leave words out. All pictures of one process show the same thing (one plant, one animal). In a lesson, sequence counts with order: at most one of the two (tests/lib/obquality.js capped). m:{type:'sequence', ...}
+     on a learn card draws it filled in, as a picture. */
+  function sqPic(id) { var P = (W.TL_PICS || {})[id]; return P && +P.w > 0 && +P.h > 0 ? P : null; }
+  function sqWords(d) { return isArr(d.words) ? d.words.map(S) : d.steps.map(function (x, i) { return ['1st', '2nd', '3rd', '4th', '5th', '6th'][i]; }); }
+  function sqImg(x) { var P = sqPic(x.pic); return '<img src="/pics/' + E(P.file) + '" alt="' + E(P.alt || x.cap) + '" draggable="false" loading="lazy">'; }
+  function sqWc(t) { return S(t).trim().split(/\s+/).filter(Boolean).length; }
+  T.sequence = {
+    err: function (d) {
+      if (!isArr(d.steps) || d.steps.length < 3 || d.steps.length > 6) return 'steps must be 3 to 6 pictures, in the right order';
+      var e = '', seen = {}, caps = {};
+      d.steps.forEach(function (x, i) { if (e) return;
+        if (!x || typeof x !== 'object') { e = 'step ' + (i + 1) + ' must be {pic, cap}'; return; }
+        if (!sqPic(x.pic)) { e = 'step ' + (i + 1) + ': pic must be a picture id in TL_PICS (src/RealPics.html) with its w and h'; return; }
+        if (seen[x.pic]) { e = 'step ' + (i + 1) + ': the same picture twice (' + x.pic + ')'; return; } seen[x.pic] = 1;
+        var c = S(x.cap).trim(); if (!c) { e = 'step ' + (i + 1) + ' needs cap (the words under the picture)'; return; }
+        if (sqWc(c) > 6 || c.length > 40) { e = 'step ' + (i + 1) + ': cap must be 6 words or fewer'; return; }
+        if (caps[c.toLowerCase()]) { e = 'step ' + (i + 1) + ': two steps have the same cap'; return; } caps[c.toLowerCase()] = 1;
+        if (x.why != null && (!S(x.why).trim() || sqWc(x.why) > 16)) e = 'step ' + (i + 1) + ': why must be a short line (16 words or fewer)'; });
+      if (e) return e;
+      if (d.words != null) { if (!isArr(d.words) || d.words.length !== d.steps.length) return 'words must have one word for each step';
+        var ws = {}; for (var j = 0; j < d.words.length; j++) { var w = S(d.words[j]).trim(); if (!w || w.length > 18) return 'each word is a short frame name (like First or The next morning)'; if (ws[w.toLowerCase()]) return 'two frames have the same word'; ws[w.toLowerCase()] = 1; } }
+      if (d.cycle != null && typeof d.cycle !== 'boolean') return 'cycle must be true or false';
+      if (d.end != null && (!d.cycle || !S(d.end).trim() || sqWc(d.end) > 12)) return 'end is only for cycle:true, a short line (12 words or fewer)';
+      if (d.show != null) { if (!isArr(d.show)) return 'show must be a list of step numbers from 0';
+        var sh = {}; for (var k = 0; k < d.show.length; k++) { var n = d.show[k]; if (!(n === +n && n >= 0 && n < d.steps.length && n % 1 === 0) || sh[n]) return 'show must be a list of step numbers from 0, each once'; sh[n] = 1; }
+        if (d.steps.length - d.show.length < 2) return 'show must leave at least 2 pictures for him to place'; }
+      return ''; },
+    init: function (d) { var s = { sel: -1, at: {}, bad: -1 }; (d.show || []).forEach(function (n) { s.at[n] = 1; });
+      s.ord = shufNot(idx(d.steps.length).filter(function (j) { return !s.at[j]; })); return s; },
+    say: function () { return 'Put each picture in its box, in order.'; },
+    how: function () { return 'Look at each picture. Find the one that comes first. Tap it, then tap its box.'; },
+    label: function (d) { return 'Order ' + d.steps.length + ' pictures'; },
+    view: function (d, s, c) { c = c || {}; var n = d.steps.length, wd = sqWords(d), still = !!c.still, left = 0, i;
+      for (i = 0; i < n; i++) if (!s.at[i]) left++;
+      var want = -1; if (c.hint && !still) { if (s.sel >= 0) want = s.sel; else for (i = 0; i < n; i++) if (!s.at[i]) { want = i; break; } }
+      var h = '';   /* a miss line shows in the player's strip on the work (screen layout 6b), never twice */
+      if (left && !still) { h += '<p class="obk-note cka-sqn">' + (s.sel >= 0 ? 'Now tap the box it goes in.' : 'Tap a picture:') + '</p><div class="cka-sqp" style="--pn:' + (left <= 4 ? left : Math.ceil(left / 2)) + '">';
+        s.ord.forEach(function (j) { if (s.at[j]) return; var x = d.steps[j];
+          h += '<button type="button" class="cka-sqc' + (s.sel === j ? ' sel' : '') + (s.bad === j ? ' obk-shake' : '') + (want === j && s.sel < 0 ? ' obk-pulse' : '') + '" data-obk="pic" data-k="' + j + '" data-obk-drag="pic" aria-pressed="' + (s.sel === j) + '" aria-label="' + E(x.cap) + '">' + sqImg(x) + '<span>' + E(x.cap) + '</span></button>'; });
+        h += '</div>'; }
+      h += '<div class="cka-sq' + (still ? ' still' : '') + (d.cycle ? ' cyc' : '') + (!left ? ' lit' : '') + '" style="--n:' + n + '">';
+      for (i = 0; i < n; i++) { var x = d.steps[i], on = !!s.at[i] || still, pre = (d.show || []).indexOf(i) >= 0;
+        var inner = '<b class="cka-sqw">' + E(wd[i]) + '</b>' + (on ? sqImg(x) + '<span>' + E(x.cap) + '</span>' : '<i class="cka-sqe" aria-hidden="true">?</i>');
+        if (still || on) h += '<div class="cka-sqf on' + (pre && !still ? ' pre' : '') + '">' + inner + '</div>';
+        else h += '<button type="button" class="cka-sqf' + (want === i && s.sel >= 0 ? ' obk-pulse' : '') + '" data-obk="box" data-k="' + i + '" data-obk-drop="box" aria-label="box ' + (i + 1) + ': ' + E(wd[i]) + ', empty">' + inner + '</button>';
+      }
+      h += '</div>';
+      if (d.cycle) h += '<p class="cka-sqback' + (!left ? ' lit' : '') + '">↺ ' + (!left && d.end ? E(d.end) : 'Then it starts again.') + '</p>';
+      return h; },
+    tap: function (d, s, a, k, drop) {
+      var place = function (j, i) { if (s.at[j] || s.at[i]) return; s.sel = -1;
+        if (i === j) { s.at[j] = 1; s.bad = -1; var all = true; for (var q = 0; q < d.steps.length; q++) if (!s.at[q]) all = false;
+          if (all) { if (d.cycle && d.end) s.msg = S(d.end); return 'ok'; } return; }
+        s.bad = j; s.msg = S(d.steps[j].why) || 'Look at the picture again. Does it come before or after the others?'; return 'bump'; };
+      if (a === 'pic') { var j = +k; if (!(j >= 0 && j < d.steps.length) || s.at[j]) return; if (drop && drop.a === 'box') return place(j, +drop.k); s.bad = -1; s.sel = s.sel === j ? -1 : j; return; }
+      if (a === 'box') { var i = +k; if (!(i >= 0 && i < d.steps.length)) return; if (s.sel < 0) { s.bad = -1; s.msg = 'First tap a picture. Then tap its box.'; return; } return place(s.sel, i); } },
+    solve: function (d, s) { d.steps.forEach(function (x, j) { s.at[j] = 1; }); s.sel = -1; s.bad = -1; }
+  };
+  CSS += '.cka-sqp{display:grid;grid-template-columns:repeat(var(--pn,4),minmax(0,150px));gap:10px;justify-content:center;max-width:900px;margin:0 auto 12px}' +
+    '.cka-sqc{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-rows:auto auto;gap:4px;padding:6px;border-radius:14px;background:#fff;border:3px solid #E0C98F;box-shadow:0 4px 0 #E0C98F;cursor:pointer;touch-action:none;text-align:center}' +
+    '.cka-sqc img,.cka-sqf img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px;background:#F2EEE3;pointer-events:none}' +
+    '.cka-sqc span,.cka-sqf span{font-weight:800;font-size:15px;line-height:1.2;color:#1F2A44}' +
+    '.cka-sqc.sel{border-color:#3B6FD8;box-shadow:0 0 0 3px #3B6FD8,0 4px 0 #2A54A8;transform:translateY(-2px)}.cka-sqc:focus-visible,.cka-sqf:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
+    '.cka-sq{width:100%;max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:22px;row-gap:10px;align-items:stretch;box-sizing:border-box;position:relative}' +
+    '.cka-sqf{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:4px;min-height:128px;padding:6px;border-radius:14px;background:#F7FAFF;border:3px dashed #9DB7E8;cursor:pointer;text-align:center}' +
+    '.cka-sqf.on{background:#fff;border:3px solid #3FA36B;cursor:default}.cka-sqf.pre{border-color:#9DB7E8}.cka-sqf.obk-hot{border-color:#3B6FD8;background:#EAF1FF}' +
+    '.cka-sqw{display:block;font-weight:900;font-size:16px;color:#2A54A8;letter-spacing:.2px}' +
+    '.cka-sqe{flex:1;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:30px;color:#9DB7E8;min-height:70px}' +
+    '.cka-sq .cka-sqf:not(:last-child):after{content:"➜";position:absolute;right:-21px;top:50%;transform:translateY(-50%);font-size:18px;color:#3B6FD8;pointer-events:none}' +
+    '.cka-sq.lit .cka-sqf{box-shadow:0 0 0 3px rgba(63,163,107,.3)}' +
+    '.cka-sqback{max-width:980px;margin:8px auto 0;padding:8px 12px;border-radius:12px;background:#EAF1FF;border:2px dashed #9DB7E8;font-weight:800;font-size:16px;color:#2A54A8;text-align:center}.cka-sqback.lit{background:#E7F6EC;border:2px solid #3FA36B;color:#1E7A46}' +
+    '.cka-sq.still{max-width:760px}.cka-sq.still .cka-sqf{min-height:0}.cka-sq.still span{font-size:14px}' +
+    '.cka-sq .obk-pulse,.cka-sqp .obk-pulse{outline:4px dashed #0E7C86;outline-offset:2px}' +
+    '@media (max-width:640px){.cka-sqp{grid-template-columns:repeat(var(--pn,4),minmax(0,1fr))}.cka-sqp{gap:6px}.cka-sqc{padding:3px;gap:2px}.cka-sqc span{font-size:13px;line-height:1.15}.cka-sqf span{font-size:14px}' +
+    '.cka-sq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.cka-sq .cka-sqf:nth-child(2n):after{content:none}.cka-sqf{min-height:96px}.cka-sqw{font-size:14px}.cka-sqe{min-height:44px;font-size:28px}}';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.sequenceErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.sequence.err(m); };
+  W.TLCORE.sequenceModel = function (m) { try { var bad = W.TLCORE.sequenceErr(m); if (bad) { try { console.warn('sequence picture: ' + bad); } catch (e) {} return ''; } css(); return T.sequence.view(m, { at: {}, sel: -1, ord: [] }, { still: true }); } catch (e) { return ''; } };
+
+  /* ---------- voice: hear a good reader, read it out loud, find the hard words, read it again (KIT-WISHLIST line 14, kit-4, 2026-11-29) ----------
+     {type:'voice', text:'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus:'scoops', tell:'Smooth scoops sound like talking!'}
+     Repeated reading with a model, the way a rebbe does it at the table, in 5 steps (a step bar shows where he is; the orange line says what to do now):
+     (1) LISTEN: he hears the reader (the words light up as they are read); "My turn" comes only when the reader has finished.
+     (2) WHICH ONE: he hears two readers, one good and one broken (with scoops: pauses in the middle of the scoops; without: a robot, word. by. word.)
+         and taps the good one. A wrong tap is a miss ("Listen again ..."): this is the step he can get wrong.
+     (3) READ: he reads it out loud and taps Done (a timer runs). (4) HARD WORDS: he taps every word that was hard for him and hears each one.
+     (5) READ AGAIN, and he sees both times side by side ("2 seconds faster!"). Faster than half a second a word (Grade 2-3; less for older boys) is not reading: he is asked
+     to read every word and tap Done again (a note, never a miss).
+     text = 3 to 40 words in English, read by the computer voice: never Hebrew, and leave out Yiddish and Hebrew words it says wrong (challah,
+     Zaidy, Shabbos). " / " marks the scoops (phrases): they show as groups, and the reader pauses there. focus (optional) = one tip:
+     scoops, marks (periods and question marks), feel (read it the way the person feels), pace, words. goal (optional) = seconds to beat on
+     the second read (3 to 120; for Grade 2 allow about a second a word). tell (optional) = a line shown at the end (12 words or fewer).
+     Put a 4+ word q (what to read for) so the READ panel says it.
+     THE MICROPHONE IS OFF (school decision, src/Pathfinder5.js "Stage C": recording a boy waits for the microphone permission and the parent
+     notice from the HoS). With TLCORE.voiceMic false (the default) nothing is recorded and the browser never asks for the microphone.
+     Only the HoS may turn it on. When on, each read is recorded in the page's memory only ("Hear mine" plays it back next to the reader);
+     nothing is ever saved or sent; the microphone stops when he taps Done, when the screen changes, and when the next voice activity starts. */
+  var V_TIPS = { scoops: 'Read each scoop together. Pause between scoops.', marks: 'Stop at a period. At a question mark, let your voice go up.', feel: 'Read it the way the person feels.', pace: 'Not too fast, not too slow: read like you talk.', words: 'Read every word just as it is written.' };
+  var VREC = { mr: null, stream: null, chunks: [], urls: {}, timer: 0, id: 0, lt: 0, safe: 0, watch: 0, drop: false, gen: 0, tok: 0, talking: false, tt: 0 };
+  function vToks(d) { var out = [], sc = 0; S(d.text).trim().split(/\s+/).forEach(function (w) { if (w === '/') { sc++; return; } out.push({ w: w, sc: sc }); }); return out; }
+  function vHasSc(d) { var t = vToks(d); return t.length && t[t.length - 1].sc > 0; }
+  /* the words as spoken: mode 'good' pauses at the scoops; 'bad' pauses in the middle of each scoop (or, with no scoops, a robot: word. by. word.) */
+  function vSpoken(d, mode) { var t = vToks(d), str = '', at = [], sc = vHasSc(d);
+    t.forEach(function (x, i) { var w = x.w;
+      if (i) { var p = t[i - 1], cut = mode === 'bad' ? (sc ? (i >= 2 && t[i - 1].sc !== t[i - 2].sc && p.sc === x.sc) : true) : p.sc !== x.sc;
+        if (mode === 'bad' && !sc) { str = str.replace(/[,.;:!?]?$/, '.') + ' '; } else str += (cut && !/[,.;:!?]$/.test(p.w)) ? ', ' : ' '; }
+      if (mode === 'bad' && sc) w = w.replace(/[,;:]$/, '');
+      at.push(str.length); str += w; });
+    return { str: str, at: at }; }
+  function vMin(d, band) { var per = band === 'M68' ? 0.3 : band === 'E45' ? 0.35 : 0.5; return Math.max(2, vToks(d).length * per); }   /* faster than this is not reading aloud (Grade 2: about 120 words a minute is already quick) */
+  function vMicOn() { return !!(W.TLCORE && W.TLCORE.voiceMic === true && W.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && W.MediaRecorder); }
+  function vKill() { try { if (VREC.mr && VREC.mr.state !== 'inactive') VREC.mr.stop(); } catch (e) {} try { if (VREC.stream) VREC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} VREC.mr = null; VREC.stream = null; }
+  function vRefresh() { try { var b = document.querySelector('[data-obk="vtick"]'); if (b) b.click(); } catch (e) {} }
+  function vLight(i) { try { Array.prototype.forEach.call(document.querySelectorAll('.cka-vw'), function (el) { el.classList.toggle('on', +el.getAttribute('data-i') === i); }); } catch (e) {} }
+  function vHush() { VREC.gen++; clearTimeout(VREC.lt); clearTimeout(VREC.safe); try { speechSynthesis.cancel(); } catch (e) {} vLight(-1); }   /* the reader stops and no word stays lit */
+  /* when the voice screen is gone (Next, Back, a new lesson), the reader stops talking and the microphone stops */
+  function vWatch() { clearInterval(VREC.watch); VREC.watch = setInterval(function () { if (document.querySelector('.cka-vtext')) return; clearInterval(VREC.watch); VREC.gen++; clearTimeout(VREC.lt); clearTimeout(VREC.safe); if (VREC.talking) { VREC.talking = false; try { speechSynthesis.cancel(); } catch (e) {} } vKill(); }, 400); }   /* cancel only our own reader: the next screen may already be reading its line */
+  function vModel(d, mode, done) {   /* mode 'good' | 'bad' | a word number (one hard word); done() runs when the reader has finished */
+    vHush(); vWatch();
+    if (typeof mode === 'number') { VREC.talking = true; clearTimeout(VREC.tt); VREC.tt = setTimeout(function () { VREC.talking = false; }, 2500); return speakIt(vToks(d)[mode].w.replace(/[^A-Za-z0-9'\-]/g, '')); }
+    var sp = vSpoken(d, mode), n = sp.at.length, seen = false, k = -1, fin = false, gen = VREC.gen;   /* an old reading (gen changed) never lights a word again */
+    VREC.talking = true;
+    var end = function () { if (fin || gen !== VREC.gen) return; fin = true; VREC.talking = false; clearTimeout(VREC.lt); clearTimeout(VREC.safe); vLight(-1); if (done) done(); };
+    var wait = function () { if (gen !== VREC.gen) return; var sp = false; try { sp = speechSynthesis.speaking; } catch (e) {} if (sp) VREC.lt = setTimeout(wait, 300); else end(); };   /* the lights ran out first: wait for the voice */
+    var step = function () { if (gen !== VREC.gen) return; k++; if (k >= n) { vLight(-1); wait(); return; } vLight(k); VREC.lt = setTimeout(step, mode === 'bad' && !vHasSc(d) ? 650 : 420); };
+    try { var u = new SpeechSynthesisUtterance(sp.str); u.rate = .85;
+      u.onboundary = function (e) { if (gen !== VREC.gen || (e.name && e.name !== 'word')) return; if (!seen) { seen = true; clearTimeout(VREC.lt); } var j = 0; while (j + 1 < n && sp.at[j + 1] <= e.charIndex) j++; vLight(j); };
+      u.onend = end; u.onerror = function () { if (!seen && k < 0) { clearTimeout(VREC.lt); step(); } };
+      speechSynthesis.speak(u); } catch (e) {}
+    VREC.lt = setTimeout(function () { if (!seen && k < 0) step(); }, 700);
+    VREC.safe = setTimeout(end, 2500 + n * 700); }   /* a voice that never says "finished" still lets him go on */
+  T.voice = {
+    err: function (d) {
+      if (d.he) return 'Hebrew reading needs a recorded reader (no computer voice); not in voice yet';
+      if (typeof d.text !== 'string' || !d.text.trim()) return 'text must be the words he reads out loud';
+      if (/[֐-׿]/.test(d.text)) return 'text has Hebrew letters: the computer voice cannot read them';
+      var raw = d.text.trim().split(/\s+/), t = vToks(d);
+      if (t.length < 3 || t.length > 40) return 'text must be 3 to 40 words';
+      if (raw[0] === '/' || raw[raw.length - 1] === '/') return 'a scoop mark (" / ") goes between words, never first or last';
+      for (var i = 1; i < raw.length; i++) if (raw[i] === '/' && raw[i - 1] === '/') return 'two scoop marks in a row';
+      if (/[^\s]\/|\/[^\s]/.test(d.text)) return 'a scoop mark needs a space on each side (" / ")';
+      if (t.some(function (x) { return !/[A-Za-z]/.test(x.w); })) return 'every word needs letters (write numbers as words: three, not 3; no lone dash or mark)';
+      if (/[^\x00-\x7F\u2018\u2019\u201C\u201D]/.test(d.text)) return 'text must be plain English letters (no accents or emoji): the reader says them wrong';
+      if (t.some(function (x) { return x.w.length > 24; })) return 'a word is too long';
+      if (d.focus != null && !V_TIPS[d.focus]) return 'focus must be one of ' + Object.keys(V_TIPS).join(', ');
+      if (d.goal != null && !(d.goal === +d.goal && d.goal % 1 === 0 && d.goal >= 3 && d.goal <= 120)) return 'goal must be whole seconds from 3 to 120';
+      if (d.goal != null && d.goal < vMin(d)) return 'goal is shorter than anyone can read it (half a second a word)';
+      if (d.focus === 'scoops' && !vHasSc(d)) return 'focus scoops needs scoop marks (" / ") in text';
+      if (d.focus === 'marks' && !/[.?!]/.test(d.text)) return 'focus marks needs a period, question mark or ! in text';
+      if (/\bbites?\b/i.test(S(d.text) + ' ' + S(d.tell))) return 'never the word "bite" where a boy sees it';
+      if (d.tell != null && (!S(d.tell).trim() || sqWc(d.tell) > 12)) return 'tell must be a short line (12 words or fewer)';
+      return ''; },
+    init: function (d) { vKill(); vHush(); Object.keys(VREC.urls).forEach(function (k) { (VREC.urls[k] || []).forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); }); VREC.urls = {};
+      VREC.id++; return { vid: VREC.id, step: 0, heard: false, play: '', h: {}, good: Math.random() < 0.5 ? 0 : 1, off: {}, rec: false, t0: 0, sec: [], hard: {}, prac: {}, nomic: !vMicOn() }; },
+    say: function () { return 'Listen to the reader read it.'; },
+    sayNow: function (d, s) { if (s.over) return ''; var sc = vHasSc(d);   /* the orange line follows the step he is on */
+      if (s.step === 1) return sc ? 'Hear both readers. Tap the one with good scoops.' : 'Hear both readers. Tap the one that sounds like talking.';
+      if (s.step === 2) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Tap Start. Then read it out loud.';
+      if (s.step === 3) return Object.keys(s.hard).some(function (k) { return s.hard[k]; }) ? 'Hear each hard word. Say it after the reader.' : 'Tap each word that was hard for you.';
+      if (s.step === 4) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Tap Read it again. Make it smoother this time.';
+      return ''; },
+    how: function (d) { return (d.focus ? V_TIPS[d.focus] + ' ' : '') + 'Hear it, then read it. Tap the words that were hard. Read it again.'; },
+    label: function (d) { return 'Read out loud: ' + vToks(d).slice(0, 4).map(function (x) { return x.w; }).join(' ') + ' ...'; },
+    view: function (d, s, c) { c = c || {}; var t = vToks(d), st = s.over ? 5 : s.step, i, h = '';
+      var names = ['Listen', 'Which one?', 'Read', 'Hard words', 'Read again'];
+      h += '<div class="cka-voice' + (st === 3 ? ' pickstep' : '') + '"><ol class="cka-vsteps" aria-label="Steps">' + names.map(function (nm, j) { return '<li class="' + (j < st ? 'done' : j === st ? 'now' : '') + '"' + (j === st ? ' aria-current="step"' : '') + '><b>' + (j < st ? '✓' : (j + 1)) + '</b><span>' + nm + '</span></li>'; }).join('') + '</ol>';
+      if (d.focus && (st === 2 || st === 4)) h += '<p class="cka-vtip">💡 ' + E(V_TIPS[d.focus]) + '</p>';
+      h += '<div class="cka-vtext' + (s.rec ? ' rec' : '') + (st === 3 ? ' pick' : '') + '">';
+      var sc = -1;
+      for (i = 0; i < t.length; i++) { if (t[i].sc !== sc) { if (sc >= 0) h += '</span>'; sc = t[i].sc; h += '<span class="cka-vsc">'; }
+        if (st === 3) h += '<button type="button" class="cka-vw' + (s.hard[i] ? ' hard' : '') + '" data-obk="word" data-k="' + i + '" data-i="' + i + '" aria-pressed="' + !!s.hard[i] + '">' + E(t[i].w) + '</button>';
+        else h += '<span class="cka-vw' + (s.hard[i] && st > 3 ? ' was' : '') + '" data-i="' + i + '">' + E(t[i].w) + '</span>'; }
+      h += '</span></div>';
+      var mine = function (n) { return (VREC.urls[s.vid] || [])[n] ? '<button type="button" class="obk-btn" data-obk="mine" data-k="' + n + '">▶ Hear mine' + (n ? ' (2nd)' : '') + '</button>' : ''; };
+      var hearing = function (who) { return s.play === who ? ' aria-busy="true"' : ''; };
+      h += '<div class="cka-vbar">';
+      if (st === 0) h += '<button type="button" class="obk-btn' + (s.heard ? '' : ' obk-pri') + '" data-obk="model"' + hearing('good') + '>🔊 ' + (s.play === 'good' ? 'Listening ...' : s.heard ? 'Hear it again' : 'Hear the reader') + '</button>' + (s.heard ? '<button type="button" class="obk-btn obk-pri" data-obk="go">Next: two readers ➜</button>' : '');
+      else if (st === 1) { var both = s.h[0] && s.h[1];
+        h += [0, 1].map(function (j) { return '<span class="cka-vab' + (s.off[j] ? ' off' : '') + '"><button type="button" class="obk-btn" data-obk="ab" data-k="' + j + '"' + hearing('ab' + j) + '>🔊 Reader ' + (j + 1) + (s.h[j] ? ' ✓' : '') + '</button>' +
+          (both ? '<button type="button" class="obk-btn obk-pri' + (c.hint && Object.keys(s.off).length && j === s.good ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>This one</button>' : '') + '</span>'; }).join('');
+        if (!both) h += '<p class="cka-vnote">Hear Reader 1 and Reader 2.</p>'; }
+      else if (st === 2 || st === 4) {
+        if (s.rec) h += '<span class="cka-vt" aria-live="off">' + Math.floor((Date.now() - s.t0) / 1000) + ' s</span><button type="button" class="obk-btn obk-pri" data-obk="stop">■ Done</button>';
+        else h += '<button type="button" class="obk-btn obk-pri" data-obk="go">' + (s.nomic ? '📖 ' : '🎙 ') + (st === 2 ? 'Start' : 'Read it again') + '</button>'; }
+      else if (st === 3) { var hk = Object.keys(s.hard).filter(function (k) { return s.hard[k]; }), left = hk.filter(function (k) { return !s.prac[k]; }).length;
+        h += '<span class="cka-vt">1st read: ' + s.sec[0] + ' s</span>' + mine(0);
+        h += hk.map(function (k) { return '<button type="button" class="obk-btn' + (s.prac[k] || !c.hint ? '' : ' obk-pulse') + '" data-obk="vsay" data-k="' + k + '">🔊 ' + E(t[+k].w.replace(/[^A-Za-z0-9'\-]/g, '')) + (s.prac[k] ? ' ✓' : '') + '</button>'; }).join('');
+        h += '<button type="button" class="obk-btn obk-pri" data-obk="next"' + (left ? ' disabled' : '') + '>' + (hk.length ? (left ? 'Hear each one first' : 'Next ➜') : 'No hard words ➜') + '</button>'; }
+      else { var a = s.sec[0], b = s.sec[1];
+        h += '<span class="cka-vres"><b>1st read</b>' + a + ' s</span><span class="cka-vres"><b>2nd read</b>' + b + ' s</span>' + mine(0) + mine(1) + '<button type="button" class="obk-btn" data-obk="model">🔊 The reader</button>';
+        var sum = (d.goal && b <= d.goal ? 'You beat the goal (' + d.goal + ' s). ' : d.goal ? 'Goal: ' + d.goal + ' s. ' : '') + (d.tell ? S(d.tell) : '');
+        h += '<p class="cka-vsum">' + E(sum.trim() || 'You read it two times!') + '</p>'; }
+      h += '</div></div><button type="button" class="cka-vtick" data-obk="vtick" hidden aria-hidden="true" tabindex="-1"></button>';
+      return h; },
+    mount: function (root, d, s) { clearInterval(VREC.timer); if (s.vid !== VREC.id) { vKill(); vHush(); }
+      if (s.rec && !s.over) VREC.timer = setInterval(function () { var el = root.querySelector('.cka-vt'); if (!el || !s.rec) { clearInterval(VREC.timer); return; } el.textContent = Math.floor((Date.now() - s.t0) / 1000) + ' s'; }, 250); },
+    overTaps: ['model', 'mine', 'vtick'],   /* still work on the finished screen (src/OneBite.html kitTap) */
+    tap: function (d, s, a, k, drop, c) { var t = vToks(d), vid = s.vid, band = (c && c.band) || 'B23';
+      var fin = function (f) { return function () { if (VREC.id !== vid) return; s.play = ''; f(); vRefresh(); }; };
+      if (a === 'vtick') return;
+      if (s.over && a !== 'model' && a !== 'mine' && a !== 'vtick') return;
+      if (a === 'model') { s.play = 'good'; vModel(d, 'good', fin(function () { s.heard = true; })); return; }
+      if (a === 'ab') { var j = +k; if (s.step !== 1 || !(j === 0 || j === 1)) return; s.play = 'ab' + j; vModel(d, j === s.good ? 'good' : 'bad', fin(function () { s.h[j] = 1; })); return; }
+      if (a === 'pick') { var p = +k; if (s.step !== 1 || !(s.h[0] && s.h[1]) || s.off[p]) return; vHush(); s.play = '';
+        if (p === s.good) { s.step = 2; return; }
+        s.off[p] = 1; s.msg = vHasSc(d) ? 'Listen again. That reader stopped in the middle of a scoop.' : 'Listen again. That reader sounds like a robot.'; return 'miss'; }
+      if (a === 'mine') { var u = (VREC.urls[s.vid] || [])[+k]; if (u) try { vHush(); new Audio(u).play(); } catch (e) {} return; }
+      if (a === 'go') { if (s.step === 0) { if (!s.heard) return; vHush(); s.play = ''; s.step = 1; return; }
+        if (s.step !== 2 && s.step !== 4) return; vHush(); s.play = '';
+        if (!s.nomic) { var n = s.step === 2 ? 0 : 1, tok = ++VREC.tok;   /* the microphone only when the HoS turned it on (TLCORE.voiceMic); one token for each Start */
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            if (VREC.id !== vid || !s.rec || tok !== VREC.tok) { stream.getTracks().forEach(function (x) { x.stop(); }); return; }   /* he tapped Done (or left) before the browser answered */
+            VREC.stream = stream; VREC.chunks = []; VREC.drop = false; var mr = VREC.mr = new MediaRecorder(stream);
+            mr.ondataavailable = function (e) { if (e.data && e.data.size) VREC.chunks.push(e.data); };
+            mr.onstop = function () { var keep = !VREC.drop; try { var bl = new Blob(VREC.chunks, { type: mr.mimeType || 'audio/webm' }); if (keep && VREC.id === vid && bl.size) { (VREC.urls[vid] = VREC.urls[vid] || [])[n] = URL.createObjectURL(bl); } } catch (e) {} try { stream.getTracks().forEach(function (x) { x.stop(); }); } catch (e) {} if (keep) vRefresh(); };
+            mr.start(); vWatch(); })
+            ['catch'](function () { s.nomic = true; vRefresh(); }); }
+        s.rec = true; s.t0 = Date.now(); s.msg = ''; vWatch(); return; }
+      if (a === 'stop') { if (!s.rec) return; var sec = Math.round((Date.now() - s.t0) / 100) / 10; VREC.tok++;
+        if (sec < vMin(d, band)) { s.rec = false; VREC.drop = true; vKill(); s.msg = 'Too fast! Read every word out loud. Then tap Done.'; return; }
+        s.rec = false; try { if (VREC.mr && VREC.mr.state !== 'inactive') VREC.mr.stop(); } catch (e) {}
+        if (s.step === 2) { s.sec[0] = sec; s.step = 3; return; }
+        s.sec[1] = sec; s.step = 5; if (d.tell) s.msg = S(d.tell); return 'ok'; }
+      if (a === 'word') { if (s.step !== 3) return; var i = +k; if (!(i >= 0 && i < t.length)) return; s.hard[i] = !s.hard[i]; if (!s.hard[i]) delete s.prac[i]; return; }
+      if (a === 'vsay') { if (s.step !== 3 || !s.hard[+k]) return; vModel(d, +k); s.prac[+k] = 1; return; }
+      if (a === 'next') { if (s.step !== 3) return; var left = Object.keys(s.hard).filter(function (x) { return s.hard[x] && !s.prac[x]; }); if (left.length) { s.msg = 'Hear each hard word first. Say it after the reader.'; return; } s.step = 4; return; } },
+    solve: function (d, s) { vKill(); vHush(); s.rec = false; s.play = ''; if (s.sec[0] == null) s.sec[0] = Math.round(vMin(d) * 2); if (s.sec[1] == null) s.sec[1] = s.sec[0]; s.step = 5; }
+  };
+  CSS += '.cka-voice{display:flex;flex-direction:column}.cka-vsteps{list-style:none;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 auto 10px;padding:0}' +
+    '.cka-vsteps li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:#F1F4F9;color:#6A7891;font-weight:800;font-size:14px}' +
+    '.cka-vsteps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#D9E1EE;color:#4B5B78;font-size:13px}' +
+    '.cka-vsteps li.now{background:#EAF1FF;color:#2A54A8;box-shadow:0 0 0 2px #3B6FD8}.cka-vsteps li.now b{background:#3B6FD8;color:#fff}.cka-vsteps li.done{color:#1E7A46}.cka-vsteps li.done b{background:#3FA36B;color:#fff}' +
+    '.cka-vtip{max-width:720px;margin:0 auto 8px;font-weight:800;font-size:16px;color:#7A5A12;text-align:center}' +
+    '.cka-vtext{max-width:760px;margin:0 auto;padding:12px 16px;border-radius:16px;background:#FFFDF6;border:3px solid #F0D58A;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-weight:800;font-size:28px;line-height:1.5;color:#1F2A44}' +
+    '.cka-vtext.rec{border-color:#D9534F;box-shadow:0 0 0 5px rgba(217,83,79,.15)}' +
+    '.cka-vsc{display:inline-flex;flex-wrap:wrap;gap:0 9px;padding:0 6px;border-bottom:4px solid #F0D58A;border-radius:4px}' +
+    '.cka-vw{border-radius:8px;padding:0 2px;transition:background .15s}.cka-vw.on{background:#FFE08A}.cka-vw.was{text-decoration:underline 3px #E0AE4F}' +
+    '.cka-vtext.pick{gap:6px 18px;line-height:1.3}.cka-vtext.pick .cka-vsc{gap:6px}.cka-vtext.pick .cka-vw{all:unset;box-sizing:border-box;min-height:46px;min-width:44px;padding:0 8px;border-radius:10px;border:2px solid #E4DED2;background:#fff;cursor:pointer;text-align:center}' +
+    '.cka-vtext.pick .cka-vw.hard{background:#FFE7E0;border-color:#D9534F;color:#A33A2C}.cka-vtext.pick .cka-vw:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
+    '.cka-vbar{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:center;margin:12px auto 0;max-width:760px}' +
+    '.cka-vab{display:inline-flex;flex-direction:column;gap:6px;align-items:stretch;padding:6px;border-radius:16px;background:#F1F4F9}.cka-vab.off{opacity:.55}' +
+    '.cka-vnote{flex-basis:100%;text-align:center;margin:0;font-weight:700;font-size:15px;color:#4B5B78}' +
+    '.cka-vt{font-weight:900;font-size:20px;color:#2A54A8;text-align:center}' +
+    '.cka-vres{display:grid;gap:0;padding:4px 14px;border-radius:14px;background:#F1F4F9;font-weight:900;font-size:22px;line-height:1.2;color:#1F2A44;text-align:center}' +
+    '.cka-vres b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4B5B78}.cka-vres.up{background:#E7F6EC;color:#1E7A46}' +
+    '.cka-vsum{flex-basis:100%;text-align:center;margin:0;font-weight:900;font-size:18px;color:#1E7A46}' +
+    '@media (max-width:640px){.cka-vtext{font-size:19px;line-height:1.35;gap:4px 12px;padding:8px}.cka-vsc{gap:0 6px;padding:0 3px}.cka-vsteps{margin-bottom:6px}.cka-vsteps li{font-size:13px;padding:3px}.cka-vsteps li:not(.now) span{display:none}.cka-vsteps li.now{padding-right:10px}' +
+    '.cka-vtext.pick{font-size:18px;gap:4px}.cka-vtext.pick .cka-vsc{display:contents}.cka-vtext.pick .cka-vw{min-height:44px;padding:0 6px}.cka-vsteps{display:none}.cka-voice.pickstep .cka-vt{display:none}.cka-vbar{order:-1;margin:0 auto 8px}.cka-vtip{display:none}.cka-vsum{font-size:16px}}';
+  W.TLCORE = W.TLCORE || {}; W.TLCORE.voiceSpoken = vSpoken;   /* for the tests: the good and the broken reader's words */
+  if (W.TLCORE.voiceMic == null) W.TLCORE.voiceMic = false;   /* the microphone stays OFF until the HoS decides (see voice above) */
+  /* ---------- coins: tap (or drag) coins into the purse to make an amount; drawn coins, not emoji (KIT-WISHLIST line 11, kit-4) ----------
+     Ported from the 2026-11-22 start on branch claude/ob-kit-coins. {type:'coins', total:37, coins:['q','d','n','p'], fewest:false}; 'D' = a dollar bill. */
+const COIN={p:{v:1,name:'penny',r:19,fill:'#C8834A',ring:'#8F552A',edge:'smooth'},n:{v:5,name:'nickel',r:21,fill:'#CDD1D7',ring:'#7D848E',edge:'smooth'},d:{v:10,name:'dime',r:17,fill:'#DDE1E6',ring:'#8D949E',edge:'reeded'},
+  q:{v:25,name:'quarter',r:24,fill:'#D3D7DC',ring:'#7E858F',edge:'reeded'},D:{v:100,name:'dollar',bill:true}};
+/* real-looking coins: true relative sizes, copper penny, smooth thick-rimmed nickel, reeded (ridged) dime and quarter; no value printed on the
+   coin (knowing a coin by its look and size IS the skill); the value is in the label under a bank coin unless the lesson hides it (hide:true) */
+function coinArt(k,sz){ const c=COIN[k]; if(c.bill) return '<svg class="obk-coin" width="'+(sz*1.6).toFixed(0)+'" height="'+sz+'" viewBox="0 0 64 40" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="37" rx="4" fill="#CFE8C6" stroke="#4E8A3E" stroke-width="3"/><rect x="7" y="7" width="50" height="26" rx="3" fill="none" stroke="#7BAF6B" stroke-width="1.5"/><ellipse cx="32" cy="20" rx="9" ry="10" fill="#B7D9AA" stroke="#4E8A3E" stroke-width="2"/><g transform="translate(23.6 11.6) scale(.165 .16)" fill="#4E8A3E" opacity=".55">'+COIN_HEAD+'</g></svg>';
+  const r=c.r, w=(sz*r/24).toFixed(0), m=r+2, rim=c.edge==='reeded'?'<circle cx="'+m+'" cy="'+m+'" r="'+(r-1)+'" fill="none" stroke="'+c.ring+'" stroke-width="3" stroke-dasharray="1.6 1.4"/>':'<circle cx="'+m+'" cy="'+m+'" r="'+(r-1.5)+'" fill="none" stroke="'+c.ring+'" stroke-width="'+(k==='n'?4:3)+'"/>';
+  return '<svg class="obk-coin" width="'+w+'" height="'+w+'" viewBox="0 0 '+(2*m)+' '+(2*m)+'" aria-hidden="true"><circle cx="'+m+'" cy="'+m+'" r="'+r+'" fill="'+c.fill+'"/>'+rim+
+    '<g transform="translate('+(m+(k==='p'?r*0.66:-r*0.66)).toFixed(1)+' '+(m-r*0.62).toFixed(1)+') scale('+(k==='p'?-1:1)*(r*1.32/100).toFixed(3)+' '+(r*1.22/100).toFixed(3)+')"><g fill="'+c.ring+'" opacity=".55">'+COIN_HEAD+'</g><g fill="#fff" opacity=".4">'+(COIN_MARK[k]||'')+'</g></g></svg>'; }
+/* the raised side profile every US coin has (the penny faces right, the others left), with one mark of its own: a beard (penny), a ponytail (quarter),
+   a collar (nickel), a hairline (dime). A silhouette, no eyes or mouth, so it never reads as a funny face. */
+const COIN_HEAD='<path d="M48 14 C64 14 76 26 76 44 C76 56 72 66 66 74 C76 80 84 88 86 100 L30 100 C30 92 36 86 42 82 L42 76 C36 76 30 73 29 69 L27 64 L29 61 L26 58 L28 55 L19 52 L27 42 C26 26 36 14 48 14 Z"/>';
+const COIN_MARK={p:'<path d="M30 70 C33 80 44 83 52 77 L58 70 C50 75 38 76 30 70 Z"/>',q:'<path d="M74 56 C86 58 87 70 77 73 L72 64 Z"/>',n:'<path d="M40 85 L62 80 L70 90 L44 94 Z"/>',d:'<path d="M36 24 C44 18 58 18 66 24 C58 22 44 22 36 24 Z"/>'};
+function coinCount(b){ const nb=b.filter(k=>COIN[k].bill).length, nc=b.length-nb, w=(n,a)=>n+' '+a+(n===1?'':'s'); return nb&&nc?w(nb,'bill')+', '+w(nc,'coin'):nb?w(nb,'bill'):w(nc,'coin'); }
+function coinWord(d){ return T.coins.kinds(d).indexOf('D')>=0?'coins and bills':'coins'; }
+function coinCues(d){ const C={p:' Copper is a penny.',d:' The dime is smallest.',n:' The nickel has a thick, smooth rim.',q:' The quarter is biggest, with ridges.'}, ks=T.coins.kinds(d);
+  return ks.filter(k=>C[k]).length>1?ks.map(k=>C[k]||'').join(''):''; }   /* only the coins this lesson shows */
+function coinMoney(c){ return c<100?c+'¢':'$'+(c/100).toFixed(2); }
+function coinSay(c){ if(c<100) return c+(c===1?' cent':' cents'); const D=Math.floor(c/100), C=c%100; return D+(D===1?' dollar':' dollars')+(C?' and '+C+(C===1?' cent':' cents'):''); }
+function coinBest(d){ const ks=T.coins.kinds(d), best=[[]]; for(let c=1;c<=d.total;c++){ let b=null; ks.forEach(k=>{ const v=COIN[k].v; if(v<=c&&best[c-v]&&(!b||best[c-v].length+1<b.length)) b=best[c-v].concat(k); }); best[c]=b; }
+  return best[d.total] ? best[d.total].slice().sort((x,y)=>COIN[y].v-COIN[x].v) : null; }   /* the fewest coins for this amount and coin set (any set, not only the biggest-first trick) */
+function coinGreedy(d){ let left=d.total, n=0; T.coins.kinds(d).forEach(k=>{ while(COIN[k].v<=left){ left-=COIN[k].v; n++; } }); return left?Infinity:n; }   /* the biggest-first way the How line teaches */
+T.coins={ check:true,
+  kinds(d){ return (isArr(d.coins)?d.coins:(d.total>=100?['D','q','d','n','p']:['q','d','n','p'])).filter(k=>COIN[k]).sort((a,b)=>COIN[b].v-COIN[a].v); },
+  fewest(d){ const b=coinBest(d); return b?b.length:Infinity; },
+  err(d){ if(!num(d.total)||d.total<1||d.total>500||d.total%1) return 'total must be whole cents from 1 to 500 ($5.00)';
+    if(d.coins!=null&&(!isArr(d.coins)||!d.coins.length||d.coins.some(k=>!COIN[k]))) return "coins must be a list of 'p','n','d','q','D' (penny, nickel, dime, quarter, dollar)";
+    if(isArr(d.coins)&&new Set(d.coins).size!==d.coins.length) return 'coins may not repeat';
+    if(d.fewest!=null&&typeof d.fewest!=='boolean') return 'fewest is true or false';
+    if(d.hide!=null&&typeof d.hide!=='boolean') return 'hide is true or false';
+    if(isArr(d.coins)&&d.coins.indexOf('D')>=0&&d.total<100) return 'the dollar bill can never be used for less than a dollar: leave it out';
+    if(!coinBest(d)) return 'that amount cannot be made with those coins';
+    if(coinGreedy(d)===Infinity) return 'biggest-first cannot make this amount with these coins, so the How line would mislead him: add a smaller coin (a nickel or a penny)';
+    if(d.fewest&&coinGreedy(d)!==T.coins.fewest(d)) return 'fewest: with these coins, biggest-first is not the fewest, so the How line would mislead him; add the missing coin (a nickel) or drop fewest';
+    if(T.coins.fewest(d)>20||coinGreedy(d)>20) return 'that needs more than 20 coins (the purse holds 20): add bigger coins or a smaller total'; return ''; },
+  init(){ return {bag:[],soft:0}; },
+  sum(s){ return s.bag.reduce((a,k)=>a+COIN[k].v,0); },
+  say(d){ return 'Make '+coinSay(d.total)+(d.fewest?'. Use the fewest '+coinWord(d)+'.':'.'); },
+  how(d){ return 'Start with the biggest '+(T.coins.kinds(d)[0]==='D'?'coin or bill':'coin')+' that is not too much. Count on as you add each coin. Stop at '+coinMoney(d.total)+'.'+(d.fewest?' Use big coins, so you need fewer.':'')+(d.hide?coinCues(d):'')+' Tap a coin in the purse to take it out.'; },   /* the way, never this answer's coins or running totals: the box shows from the start in Do it with me */
+  label(d){ return 'Coins: make '+coinMoney(d.total)+(d.fewest?' (fewest)':''); },
+  view(d,s,c){ const sz=c.k1?52:44, tot=T.coins.sum(s); s.g=!!c.guided;   /* judge() gets no context: the gentle fewest nudge is for Do it with me only */
+    let h='<div class="obk-bank">'+T.coins.kinds(d).map(k=>'<button class="obk-cb" data-obk="add" data-k="'+k+'" data-obk-drag="add" aria-label="add a '+COIN[k].name+(d.hide?'':', '+coinSay(COIN[k].v))+'">'+coinArt(k,sz)+'<span>'+COIN[k].name+(d.hide?'':' '+coinMoney(COIN[k].v))+'</span></button>').join('')+'</div>';   /* the coins first, right under the orange line, so on a phone he sees them without scrolling; they go down into the purse */
+    h+='<div class="obk-purse" role="group" data-obk-drop="purse" aria-label="the purse, '+coinCount(s.bag)+'">'+(s.bag.length?s.bag.map((k,i)=>'<button class="obk-pc'+(COIN[k].bill?' bill':'')+'" data-obk="rm" data-k="'+i+'" aria-label="'+COIN[k].name+', tap to take it out">'+coinArt(k,42)+'</button>').join(''):'<span class="obk-note">The purse</span>')+'</div>';
+    h+='<p class="obk-count sm" aria-live="polite">'+((c.guided&&!d.hide)||s.over?'In the purse: '+coinMoney(tot):coinCount(s.bag))+'</p>';
+    return h; },
+  tap(d,s,a,k,drop){ if(a==='add'){ if(!COIN[k]) return; if(s.bag.length>=20){ s.msg='The purse is full. Take a coin out first.'; return; } s.bag.push(k); return; } if(a==='rm'){ const i=+k; if(Number.isInteger(i)&&i>=0&&i<s.bag.length) s.bag.splice(i,1); } },
+  ready(d,s){ return s.bag.length>0; },
+  judge(d,s){ const t=T.coins.sum(s);
+    if(t===d.total){ const f=T.coins.fewest(d); if(d.fewest&&s.bag.length>f){ s.soft=(s.soft||0)+1;
+        if(s.g&&s.soft<2) return {ok:false,soft:true,msg:'Right amount! Now look: can one bigger coin replace small ones?'};
+        return {ok:false,msg:'Look: it can be done with just '+f+' '+coinWord(d)+'. Trade small coins for a bigger one.'}; }   /* with me: one gentle nudge, then a counted miss; on his own it is a counted miss at once (so never "right first time"); two misses show the fewest coins */
+      return {ok:true}; }
+    const big=T.coins.kinds(d)[0]==='D'?'dollar':'biggest coin';
+    return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your '+big+', then take a coin out.':'Look: that is not enough yet. Count on from your '+big+' and add more.'}; },   /* no totals: counting is his job */
+  solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
+  CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } @media (max-width:640px){ .obk-bank{ flex-wrap:nowrap; gap:6px; } .obk-bank .obk-cb{ flex:1 1 0; min-width:0; padding:4px 2px; border-radius:14px; } .obk-bank .obk-cb svg{ max-width:100%; height:auto; } .obk-bank .obk-cb span{ font-size:13px; line-height:1.1; text-align:center; } .obk-purse{ min-height:72px; } } .obk-coin{ display:block; }';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).

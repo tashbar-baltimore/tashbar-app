@@ -42,8 +42,45 @@ function pic(x){ x=x==null||x===''?'⭐':S(x);
     if(d>1) for(let t=0;t<d;t++) g+='<line x1="0" y1="0" x2="'+pt(t).split(' ')[0]+'" y2="'+pt(t).split(' ')[1]+'" stroke="#1F2A44" stroke-width="5" stroke-linecap="round"/>';
     g+='<circle r="'+R+'" fill="none" stroke="#1F2A44" stroke-width="6"/>';
     return '<svg class="obk-pie" viewBox="-50 -50 100 100" role="img" aria-label="a pizza cut into '+d+' equal slices'+(a?', '+a+' colored':'')+'">'+g+'</svg>'; }
+  m=/^shape:([A-Za-z]+)([#!]?)$/.exec(x);
+  if(m&&SHAPES[m[1]]) return shapeSvg(m[1],m[2]);
+  if(x==='draw:trike') return TRIKE;
+  m=/^grid:([1-6])x([1-6])$/.exec(x);
+  if(m) return gridSvg(+m[1],+m[2]);
   if(/^art:/.test(x)&&window.KMG&&KMG.ART){ const f=KMG.ART[x.slice(4)]; if(typeof f==='function') try{ return '<span class="obk-art">'+f()+'</span>'; }catch(e){} return '⭐'; }
   return E(x); }
+/* shape:NAME = a big drawn shape with a dot on every corner (so a boy can count sides and corners); shape:NAME# numbers the sides;
+   shape:NAME! adds the math marks: a little box on each square corner and tick marks on equal sides. The spoken label is only "a shape".
+   grid:RxC = a rectangle cut into R rows and C columns of equal squares, one color per row (R and C 1 to 6). HoS 2026-11-29 Round 2: drawn, not emoji. */
+const SHAPES={
+  tri:[[0,-40],[44,36],[-44,36]], sq:[[-36,-36],[36,-36],[36,36],[-36,36]], sqs:[[-26,-20],[26,-20],[26,32],[-26,32]], sqr:[[-19.13,-41.01],[41.01,-19.13],[19.13,41.01],[-41.01,19.13]], rectn:[[-38,-30],[38,-30],[38,30],[-38,30]], sqt:[[0,-46],[46,0],[0,46],[-46,0]],
+  rect:[[-48,-22],[48,-22],[48,22],[-48,22]], rhomb:[[-19.25,-30],[46.75,-30],[19.25,30],[-46.75,30]], trap:[[-24,-28],[24,-28],[46,28],[-46,28]],
+  kite:[[0,-46],[30,-14],[0,46],[-30,-14]], quad:[[-40,-30],[30,-42],[44,34],[-30,24]],
+  pent:[0,1,2,3,4].map(k=>{ const a=(-90+72*k)*Math.PI/180; return [+(46*Math.cos(a)).toFixed(2),+(46*Math.sin(a)).toFixed(2)]; }),
+  house:[[0,-44],[40,-8],[40,40],[-40,40],[-40,-8]],
+  hex:[0,1,2,3,4,5].map(k=>{ const a=(-90+60*k)*Math.PI/180; return [+(46*Math.cos(a)).toFixed(2),+(46*Math.sin(a)).toFixed(2)]; }),
+  hexL:[[-40,-44],[-6,-44],[-6,10],[40,10],[40,44],[-40,44]] };
+const SHAPE_FILL={ tri:'#FF8A3D', sq:'#3B8FE8', sqs:'#FF8A3D', sqr:'#FFC940', rectn:'#14A3A3', sqt:'#3B8FE8', rect:'#4CB944', rhomb:'#9B5DE5', trap:'#FFC940', kite:'#E8433A', quad:'#14A3A3', pent:'#FFC940', house:'#E8433A', hex:'#9B5DE5', hexL:'#14A3A3' };
+function shapeSvg(name,mark){ const P=SHAPES[name], n=P.length, f=v=>(+v).toFixed(1); let g='<polygon points="'+P.map(p=>f(p[0])+','+f(p[1])).join(' ')+'" fill="'+SHAPE_FILL[name]+'" stroke="#1F2A44" stroke-width="5" stroke-linejoin="round"/>';
+  const side=i=>{ const a=P[i], b=P[(i+1)%n], dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy); return {a:a,b:b,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2,ux:dx/L,uy:dy/L,L:L}; };
+  if(mark==='!'){ const lens=[]; for(let i=0;i<n;i++){ const L=Math.round(side(i).L); if(lens.indexOf(L)<0) lens.push(L); }
+    for(let i=0;i<n;i++){ const s=side(i), same=P.filter((_,j)=>Math.round(side(j).L)===Math.round(s.L)).length; if(same<2) continue; const k=lens.indexOf(Math.round(s.L))+1;
+      for(let t=0;t<k;t++){ const o=(t-(k-1)/2)*8, cx=s.mx+s.ux*o, cy=s.my+s.uy*o; g+='<line x1="'+f(cx-s.uy*9)+'" y1="'+f(cy+s.ux*9)+'" x2="'+f(cx+s.uy*9)+'" y2="'+f(cy-s.ux*9)+'" stroke="#1F2A44" stroke-width="4.5" stroke-linecap="round"/>'; } }
+    for(let i=0;i<n;i++){ const v=P[i], s1=side(i), s0=side((i+n-1)%n), ax=s1.ux, ay=s1.uy, bx=-s0.ux, by=-s0.uy; if(Math.abs(ax*bx+ay*by)>0.02) continue; const q=14;
+      g+='<path d="M'+f(v[0])+' '+f(v[1])+' L'+f(v[0]+ax*q)+' '+f(v[1]+ay*q)+' L'+f(v[0]+ax*q+bx*q)+' '+f(v[1]+ay*q+by*q)+' L'+f(v[0]+bx*q)+' '+f(v[1]+by*q)+' Z" fill="#fff" fill-opacity=".85" stroke="#1F2A44" stroke-width="4"/>'; } }
+  if(mark==='#') for(let i=0;i<n;i++){ const s=side(i), cx=s.mx*1.32, cy=s.my*1.32; g+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="8.5" fill="#fff" stroke="#1F2A44" stroke-width="2"/><text x="'+f(cx)+'" y="'+f(cy+4.5)+'" font-size="13" font-weight="800" text-anchor="middle" fill="#1F2A44">'+(i+1)+'</text>'; }
+  P.forEach(p=>{ g+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="4.5" fill="#1F2A44"/>'; });
+  return '<svg class="obk-shape" width="1.7em" height="1.7em" viewBox="-62 -62 124 124" role="img" aria-label="a shape">'+g+'</svg>'; }
+/* draw:trike = a tricycle with its 3 wheels plain to count (a THINK picture for the "tri" code). */
+const TRIKE='<svg class="obk-shape" width="1.7em" height="1.7em" viewBox="0 0 120 100" role="img" aria-label="a tricycle">'+
+  '<path d="M21 79 L50 79 M36 79 L60 46 L84 40 M92 72 L80 24 M71 22 L89 22" fill="none" stroke="#E8433A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<rect x="50" y="40" width="20" height="7" rx="3" fill="#1F2A44"/>'+
+  [[92,72,20],[21,79,12],[50,79,12]].map(w=>'<circle cx="'+w[0]+'" cy="'+w[1]+'" r="'+w[2]+'" fill="#fff" stroke="#1F2A44" stroke-width="5"/><circle cx="'+w[0]+'" cy="'+w[1]+'" r="3" fill="#1F2A44"/>').join('')+'</svg>';
+function gridSvg(r,c){ const s=20, cols=['#FF8A3D','#3B8FE8','#4CB944','#9B5DE5','#FFC940','#E8433A']; let g='';
+  for(let i=0;i<r;i++) for(let j=0;j<c;j++) g+='<rect x="'+(2+j*s)+'" y="'+(2+i*s)+'" width="'+s+'" height="'+s+'" fill="'+cols[i]+'" stroke="#1F2A44" stroke-width="1.5"/>';
+  g+='<rect x="2" y="2" width="'+(c*s)+'" height="'+(r*s)+'" fill="none" stroke="#1F2A44" stroke-width="3.5"/>';
+  return '<svg class="obk-grid" viewBox="0 0 '+(c*s+4)+' '+(r*s+4)+'" width="'+(c*0.62).toFixed(2)+'em" height="'+(r*0.62).toFixed(2)+'em" role="img" aria-label="a rectangle with '+r+' rows and '+c+' columns of squares">'+g+'</svg>'; }
+const alt=x=>/^(shape|grid|bar|pie|art):/.test(S(x))?'a picture':S(x);   /* spoken name of a card: never the picture code */
 const tp=x=>/^(bar|pie):/.test(S(x))?pic(x):E(x);   /* tiles: text, or a bar/pie picture */
 function numChoices(n){ const set=[n]; [n+1,n-1,n+2,n-2].forEach(v=>{ if(set.length<3&&v>=0&&set.indexOf(v)<0) set.push(v); }); return shuf(set).map(String); }
 function heCls(d){ return d.he?' obk-he':''; }
@@ -212,7 +249,7 @@ T.sort={
   say(){ return 'Where does it go? Tap the right box.'; },
   how(){ return 'Look at the card. Which box is it like? Tap that box, or drag the card into it.'; },
   label(d){ return 'Sort into '+d.bins.join(' / '); },
-  view(d,s,c){ const cur=T.sort.cur(s); let h='<div class="obk-card-wrap">'+(cur==null?'<span class="obk-note">All sorted!</span>':'<button class="obk-card'+(s.bad?' obk-shake':'')+'" data-obk="card" data-k="'+cur+'" data-obk-drag="card" aria-label="card: '+E(d.cards[cur][0])+'">'+pic(d.cards[cur][0])+'</button>')+'</div>';
+  view(d,s,c){ const cur=T.sort.cur(s); let h='<div class="obk-card-wrap">'+(cur==null?'<span class="obk-note">All sorted!</span>':'<button class="obk-card'+(s.bad?' obk-shake':'')+'" data-obk="card" data-k="'+cur+'" data-obk-drag="card" aria-label="card: '+E(alt(d.cards[cur][0]))+'">'+pic(d.cards[cur][0])+'</button>')+'</div>';
     h+='<div class="obk-bins n'+d.bins.length+'">'+d.bins.map((b,j)=>'<button class="obk-bin'+(c.hint&&cur!=null&&d.cards[cur][1]===j?' obk-pulse':'')+'" data-obk="bin" data-k="'+j+'" data-obk-drop="bin"><span class="obk-bin-t">'+E(b)+'</span><span class="obk-bin-in">'+
       Object.keys(s.place).filter(i=>s.place[i]===j).map(i=>'<i>'+pic(d.cards[i][0])+'</i>').join('')+'</span></button>').join('')+'</div>';
     return h; },
@@ -296,7 +333,7 @@ const OBK=window.OBK={
     return ''; },
   init(d,c){ const s=ty(d).init(d,c||{}); return Object.assign(s,{misses:0,msg:'',over:false,ok:false,solved:false}); },
   isCheck(d){ const c=ty(d).check; return !!(typeof c==='function'?c(d):c); },   /* a kind may have Check for some of its tasks only (scene3d) */
-  say(d){ return d.say||ty(d).say(d); },
+  say(d,s){ const t=ty(d); return (s&&t.sayNow&&t.sayNow(d,s))||d.say||t.say(d); },   /* a kind with steps (voice) may say what to do on each step */
   how(d){ return d.how||ty(d).how(d); },
   label(d){ return d.label||ty(d).label(d); },
   view(d,s,c){ return ty(d).view(d,s,c||{}); },
@@ -354,6 +391,8 @@ OBK.css=function(){ if(document.getElementById('obk-css')) return; const s=docum
 .obk-bar{ display:flex; width:3.6em; max-width:100%; height:.9em; border:3px solid #1F2A44; border-radius:6px; overflow:hidden; background:#fff; margin:auto; box-sizing:border-box; }
 .obk-bar .p{ display:block; min-width:0; border-right:3px solid #1F2A44; background:#fff; } .obk-bar .p:last-child{ border-right:0; } .obk-bar .p.a{ background:#FFB347; }
 .obk-pie{ display:block; width:1.5em; height:1.5em; margin:auto; }
+.obk-shape{ display:block; width:1.7em; height:1.7em; margin:auto; } .obk-grid{ display:block; max-width:100%; margin:auto; }
+.ob-kpic .obk-shape{ width:2.8em; height:2.8em; } .obk-card .obk-shape{ width:2.8em; height:2.8em; } .obk-opt .obk-shape{ width:3.2em; height:3.2em; max-width:100%; } .obk-fc .obk-shape{ width:2.6em; height:2.6em; max-width:100%; max-height:100%; }
 .obk-tf{ display:flex; flex-direction:column; gap:10px; align-items:center; }
 .obk-tf-f{ display:grid; grid-template-columns:repeat(5,minmax(0,var(--cell))); gap:5px; padding:6px; background:#fff; border:3px solid #1F2A44; border-radius:10px; --cell:min(64px,calc((100vw - 84px) / 5)); }
 .obk-cell{ width:var(--cell); height:var(--cell); border:2px solid #D8D1C2; border-radius:8px; background:#FBF9F4; position:relative; padding:0; }
