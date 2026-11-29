@@ -37,6 +37,11 @@
              a picture he labels (KIT-WISHLIST line 2): numbered pins with lines to the parts; he puts each label on its pin, and each right label
              teaches with its tell line. Pictures drawn here: plant, letter (words: the letter's real lines), insect; or photo:'<TL_PICS id>' with
              spots {x, y, lx, ly, box, name} in % of the picture. 2-6 spots, up to 3 extra labels.
+   barmodel  {type:'barmodel', story:'...', shape:'join'|'compare'|'times', vals:{part:24, part2:15}, ask:'whole', unit:'stickers', names:{big:'Moshe'}}
+             a word problem he solves with a bar model (KIT-WISHLIST line 6): picks the model, puts each number and the ? on the bars, picks the sign, types the answer.
+   graph     {type:'graph', kind:'bar', cats:['Sun','Mon','Tue'], data:[8,5,7], scale:1, source:'table'}   (KIT-WISHLIST 7)
+             he BUILDS the graph from the data: bar (on an axis), picture (key: each pic = scale), line (a line plot from raw measurements).
+             He taps the level each column reaches; Check; wrong columns shake with 'Look again: count ...'. m:{type:'graph'} draws it filled.
    fbar      {type:'fbar', d:4, a:3} shade a of d equal parts; {type:'fbar', cut:4, a:1, shape:'pie'} cut the whole, then shade; {type:'fbar', eq:[1,2], d:4} shade to equal 1/2;
              {type:'fbar', x:[1,2], y:[3,8]} shade two same-size bars, then tap which is more (KIT-WISHLIST line 5). The fraction he made shows as he works.
    No double slash in this file (HtmlService rule). */
@@ -944,6 +949,282 @@
     '.cka-fb.many{flex-direction:column;width:132px;height:auto}.cka-fb.many .cka-fbc{flex:none;height:46px;border-right:0;border-bottom:3px solid #1F2A44}.cka-fb.many .cka-fbc:last-child{border-bottom:0}' +
     '.cka-fbs.cmp .cka-fb{flex-direction:column;width:110px;height:var(--fbh,400px)}.cka-fbs.cmp .cka-fbc{flex:1 1 0;height:auto;border-right:0;border-bottom:3px solid #1F2A44}.cka-fbs.cmp .cka-fbc:last-child{border-bottom:0}.cka-fbs.cmp .cka-fb.many .cka-fbc{flex:1 1 0;height:auto}' +
     '.cka-fbs.cmp>.cka-fbmsg{display:block;grid-column:1/-1}.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel,.cka-fbs.cmp>.cka-gq{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare stand side by side, the SAME height (the same whole) */
+
+  /* ---------- barmodel: he builds the bar model for a word problem, then solves (KIT-WISHLIST line 6, kit-4, HoS 2026-11-29) ----------
+     {type:'barmodel', story:'Avi has 24 stickers. Moshe has 15 more than Avi. How many does Moshe have?', shape:'compare', vals:{small:24, diff:15}, ask:'big', unit:'stickers', names:{big:'Moshe', small:'Avi'}}
+     shapes and their three places: join (part, part2, whole) · compare (big, small, diff) · times (small, times, big: big = small × times).
+     vals gives exactly two of the three; ask is the third (whole numbers above 0; division must come out even). The story must hold both known numbers
+     and must not hold the answer. choose: the shapes he picks from (default all three). names: who the compare or times bars belong to (words only).
+     He does what a problem solver does: 1. picks the model that fits the story, 2. puts each number and the ? on its place on the bars (tap-tap or drag;
+     the two parts of a join may go either way round), 3. picks the sign the bars show, types the answer on the keypad, Check.
+     A wrong model, place or sign tells him what HIS pick means (never which one is right); only after two wrong tries in that step does the right one
+     glow. Those taps are not counted as misses (they go in s.tries, which the player does not read): the player shows the answer at the second counted miss of a Check kind, and that must take
+     two wrong ANSWERS. A story that asks "how many times" gets one long bar, not copies, so the drawing never shows the answer. */
+  var BM_PL = { join: ['part', 'part2', 'whole'], compare: ['big', 'small', 'diff'], times: ['small', 'times', 'big'] };
+  var BM_LAB = { part: 'Part', part2: 'Part', whole: 'Total', big: 'More', small: 'Less', diff: 'How many more', times: 'How many times' };
+  var BM_SHAPE = { join: 'Put together', compare: 'Compare', times: 'Equal groups' };
+  var BM_MEANS = { join: 'Put together is for parts and a total.', compare: 'Compare is for two people or things: who has more?', times: 'Equal groups is for one amount again and again, or shared out evenly.' };
+  var BM_RIGHT = { join: 'This story has parts and a total.', compare: 'This story compares two people or things.', times: 'This story has equal groups: the same amount again and again.' };
+  function bmAll(d) { var v = {}, k; for (k in d.vals) v[k] = d.vals[k]; var a = d.ask;
+    if (d.shape === 'join') v[a] = a === 'whole' ? v.part + v.part2 : v.whole - (a === 'part' ? v.part2 : v.part);
+    else if (d.shape === 'compare') v[a] = a === 'big' ? v.small + v.diff : a === 'small' ? v.big - v.diff : v.big - v.small;
+    else v[a] = a === 'big' ? v.small * v.times : a === 'small' ? v.big / v.times : v.big / v.small;
+    return v; }
+  function bmOp(d) { var a = d.ask; return d.shape === 'join' ? (a === 'whole' ? '+' : '−') : d.shape === 'compare' ? (a === 'big' ? '+' : '−') : (a === 'big' ? '×' : '÷'); }
+  /* the two known numbers, bigger first (the same order before and after he picks the sign) */
+  function bmEq(d) { var P = BM_PL[d.shape].filter(function (p) { return p !== d.ask; }), x = d.vals[P[0]], y = d.vals[P[1]]; return x >= y ? [x, y] : [y, x]; }
+  var BM_LABT = { small: 'One group', big: 'All of them', times: 'How many groups' };
+  function bmLab(d, p) { return d.shape === 'times' ? BM_LABT[p] : BM_LAB[p]; }
+  function bmName(d, p) { return (d.names && d.names[p]) || bmLab(d, p); }
+  /* how a place reads in a sentence: "the total", "Moshe's amount", "how many more" */
+  /* what a place holds, for the messages: "that box holds the total. Is 30 the total?" */
+  function bmSay(d, p) { var nm = d.names || {};
+    if (d.shape === 'times') return { small: 'how many are in one group', big: 'how many there are in all', times: 'how many groups there are' }[p];
+    if (d.shape === 'compare' && (p === 'big' || p === 'small')) return 'how many ' + nm[p] + ' has';   /* names the person, never "the smaller amount" (15 IS smaller than 24) */
+    return { part: 'one part', part2: 'one part', whole: 'the total', diff: 'how many more ' + nm.big + ' has' }[p]; }
+  function bmFits(d, tile, p) { var want = function (q) { return q === d.ask ? '?' : String(d.vals[q]); };
+    if (d.shape === 'join' && (p === 'part' || p === 'part2')) return tile === want('part') || tile === want('part2');
+    return tile === want(p); }
+  function bmTry(s, k) { s.tryN = s.tryN || {}; s.tryN[k] = (s.tryN[k] || 0) + 1; s.tries = (s.tries || 0) + 1; }
+  function bmHelp(s, k, c) { return !!c.hint || (s.tryN && s.tryN[k] >= 2); }   /* the right one glows only after two wrong tries in this step */
+  T.barmodel = {
+    check: true,
+    err: function (d) { if (!BM_PL[d.shape]) return 'shape must be join, compare or times';
+      if (!d.story || S(d.story).length < 10) return 'story (the word problem) is missing';
+      var P = BM_PL[d.shape]; if (P.indexOf(d.ask) < 0) return 'ask must be one of ' + P.join(', ');
+      if (!d.vals || typeof d.vals !== 'object') return 'vals must give the two known numbers';
+      var known = P.filter(function (p) { return p !== d.ask; });
+      if (known.some(function (p) { return !(num(d.vals[p]) && d.vals[p] > 0 && d.vals[p] % 1 === 0); })) return 'vals must give ' + known.join(' and ') + ' as whole numbers above 0';
+      if (Object.keys(d.vals).some(function (k) { return known.indexOf(k) < 0; })) return 'vals may only give ' + known.join(' and ');
+      var all = bmAll(d), v = all[d.ask]; if (!(v > 0 && v % 1 === 0)) return 'the answer must be a whole number above 0';
+      if (v > 9999) return 'the answer must be 9999 or less';
+      if (d.shape === 'times' && (all.times < 2 || all.times > 10)) return 'the number of groups must be from 2 to 10';
+      if (d.shape === 'times' && all.small < 2) return 'one group must hold 2 or more';
+      var plain = S(d.story).replace(/(\d),(\d)/g, '$1$2'), has = function (n) { return new RegExp('(^|[^0-9])' + n + '([^0-9]|$)').test(plain); };
+      if (known.some(function (p) { return !has(d.vals[p]); })) return 'the story must hold both known numbers (' + known.map(function (p) { return d.vals[p]; }).join(' and ') + ')';
+      if (known.some(function (p) { return d.vals[p] === v; })) return 'the answer (' + v + ') may not equal a number in the story: he could not tell the two ' + v + 's apart on the bars';
+      if (has(v)) return 'the story must not hold the answer (' + v + ')';
+      if (d.shape === 'compare' && !(d.names && d.names.big && d.names.small)) return 'a compare story needs names: who has more (big) and who has less (small)';
+      if (d.names != null) { if (typeof d.names !== 'object') return 'names is {place: word}';
+        var bad = Object.keys(d.names).filter(function (k) { return d.shape === 'join' || (k !== 'big' && k !== 'small') || !d.names[k] || /[0-9]/.test(S(d.names[k])) || S(d.names[k]).length > 14; });
+        if (bad.length) return 'names may only name big and small (compare or times), in words (no numbers), 14 letters or fewer'; }
+      if (d.choose && (!isArr(d.choose) || d.choose.length < 2 || d.choose.indexOf(d.shape) < 0 || d.choose.some(function (c, i) { return !BM_PL[c] || d.choose.indexOf(c) !== i; }))) return 'choose is 2 or 3 different shapes, including the right one';
+      return ''; },
+    opts: function (d) { return d.choose || ['join', 'compare', 'times']; },
+    init: function (d) { var P = BM_PL[d.shape]; if (!d.hear) d.hear = S(d.story);   /* the read-aloud tool on the story reads the word problem (kitTap 'hear') */ return { step: 'shape', offS: {}, at: {}, sel: -1, usedJ: {}, pool: shufNot(P.map(function (p) { return p === d.ask ? '?' : String(d.vals[p]); })), op: '', offOp: {}, typed: '', bad: '', tries: 0, tryN: {} }; },
+    say: function () { return 'Build the bar model. Then solve the story.'; },
+    how: function () { return 'Pick the bars that fit the story. Put each number on its bar. Then pick the sign and type the answer.'; },
+    label: function (d) { return 'Bar model: ' + S(d.story); },
+    view: function (d, s, c) { var v = bmAll(d), spk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+      var h = '<div class="cka-bm-storyrow"><p class="cka-bm-story' + (s.step === 'solve' ? ' tight' : '') + '">' + E(d.story) + '</p>' + (W.TLK && W.TLK.tool ? W.TLK.tool(spk, 'Read the story to me', 'data-obk="hear"') : '<button type="button" class="obk-btn" data-obk="hear" aria-label="Read the story to me">' + spk + '</button>') + '</div>';
+      if (s.step === 'shape') { var hs = bmHelp(s, 'shape', c);
+        h += '<p class="obk-note">Which bars fit the story?</p><div class="cka-bm-shapes">' + (d.choose || ['join', 'compare', 'times']).map(function (sh) {
+          return '<button type="button" class="obk-btn cka-bm-sh' + (s.bad === sh ? ' obk-shake' : '') + (hs && sh === d.shape ? ' obk-pulse' : '') + '" data-obk="shape" data-k="' + sh + '"' + (s.offS[sh] ? ' disabled' : '') + '>' + T.barmodel.mini(sh) + '<span>' + BM_SHAPE[sh] + '</span></button>'; }).join('') + '</div>';
+        return h; }
+      h += T.barmodel.bars(d, s, c, v);
+      if (s.step === 'place') {
+        h += '<p class="obk-note">' + (s.sel >= 0 ? 'Now tap its place on the bars.' : 'Tap a number, then its place on the bars.') + '</p><div class="cka-bm-pool">' + s.pool.map(function (x, j) {
+          return s.usedJ[j] ? '' : '<button type="button" class="obk-tile cka-bm-t' + (s.sel === j ? ' sel' : '') + (s.bad === 't' + j ? ' obk-shake' : '') + '" data-obk="tile" data-k="' + j + '" data-obk-drag="tile">' + E(x) + '</button>'; }).join('') + '</div>';
+        return h; }
+      var eq = bmEq(d);
+      h += '<div class="cka-bm-eq" aria-live="polite"><span>' + eq[0] + '</span>' + (s.op ? '<span class="op">' + s.op + '</span>' : '<span class="gap">?</span>') + '<span>' + eq[1] + '</span><span>=</span><span class="ans' + (s.typed ? '' : ' empty') + '">' + (s.typed ? E(s.typed) : '?') + '</span></div>';
+      if (!s.op) { var ho = bmHelp(s, 'op', c);
+        h += '<p class="obk-note cka-bm-opnote">Which sign do the bars show?</p><div class="cka-bm-ops">' + ['+', '−', '×', '÷'].map(function (o) {
+          return '<button type="button" class="obk-btn cka-bm-o' + (s.bad === 'o' + o ? ' obk-shake' : '') + (ho && o === bmOp(d) ? ' obk-pulse' : '') + '" data-obk="op" data-k="' + o + '"' + (s.offOp[o] ? ' disabled' : '') + ' aria-label="' + ({ '+': 'plus', '−': 'minus', '×': 'times', '÷': 'divided by' })[o] + '">' + o + '</button>'; }).join('') + '</div>'; }
+      else h += '<div class="cka-bm-keys">' + '1234567890'.split('').map(function (k) { return '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="' + k + '">' + k + '</button>'; }).join('') +
+        '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="del" aria-label="Rub out"' + (s.typed ? '' : ' disabled') + '>⌫</button></div>';
+      return h; },
+    mini: function (sh) { var r = function (x, y, w, f) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="14" rx="3" fill="' + f + '" stroke="#1F2A44" stroke-width="1.5"/>'; };
+      var g = sh === 'join' ? r(4, 18, 46, '#8DB4F2') + r(50, 18, 30, '#F2C65C') + '<path d="M4 10h76M4 10v5M80 10v5" stroke="#1F2A44" stroke-width="1.5" fill="none"/>'
+        : sh === 'compare' ? r(4, 8, 76, '#8DB4F2') + r(4, 28, 46, '#F2C65C') + '<path d="M52 35h28" stroke="#1F2A44" stroke-width="1.5" stroke-dasharray="3 2"/>'
+        : r(4, 8, 22, '#F2C65C') + r(4, 28, 22, '#8DB4F2') + r(26, 28, 22, '#8DB4F2') + r(48, 28, 22, '#8DB4F2');
+      return '<svg viewBox="0 0 84 46" width="84" height="46" aria-hidden="true">' + g + '</svg>'; },
+    /* the bars, drawn to scale inside one shared area per row (so rows line up); each place is a kit slot he taps or drops a number on */
+    bars: function (d, s, c, v) { var hp = bmHelp(s, 'place', c), slot = function (p) { var j = s.at[p];
+        return '<button type="button" class="obk-slot cka-bm-slot' + (j != null ? ' full' : '') + (s.step === 'place' && hp && s.sel >= 0 && j == null && bmFits(d, s.pool[s.sel], p) ? ' obk-pulse' : '') + '" data-obk="slot" data-k="' + p + '" data-obk-drop="slot"' + (s.step !== 'place' || j != null ? ' disabled' : '') + ' aria-label="' + E(bmLab(d, p)) + (j != null ? ': ' + E(s.pool[j]) : ', empty') + '">' + (j != null ? E(s.pool[j] === '?' && s.ans ? s.ans : s.pool[j]) : '') + '<small>' + E(bmLab(d, p)) + '</small></button>'; };
+      var pct = function (x, of) { return Math.max(26, Math.min(100, Math.round(x / of * 1000) / 10)) + '%'; }, who = function () { return ''; };   /* names stay off the bars: deciding who has more is his job */
+      var h = '<div class="cka-bm' + (s.step === 'solve' ? ' tight' : '') + '">';
+      if (d.shape === 'join') {
+        var put = function (p) { var j = s.at[p]; return j == null ? 0 : s.pool[j] === '?' ? v[d.ask] : +s.pool[j]; }, f1 = put('part'), f2 = put('part2'), both = f1 && f2;   /* equal parts until both are in, then sized to what HE placed */
+        h += '<div class="cka-bm-brace">' + slot('whole') + '</div><div class="cka-bm-row"><div class="cka-bm-bar a" style="flex:' + (both ? Math.max(f1, (f1 + f2) * 0.18) : 1) + '">' + slot('part') + '</div><div class="cka-bm-bar b" style="flex:' + (both ? Math.max(f2, (f1 + f2) * 0.18) : 1) + '">' + slot('part2') + '</div></div>'; }
+      else if (d.shape === 'compare') {
+        h += '<div class="cka-bm-row">' + who('big') + '<div class="cka-bm-area"><div class="cka-bm-bar a" style="width:100%">' + slot('big') + '</div></div></div>' +
+          '<div class="cka-bm-row">' + who('small') + '<div class="cka-bm-area"><div class="cka-bm-bar b" style="width:' + pct(v.small, v.big) + '">' + slot('small') + '</div><div class="cka-bm-diff">' + slot('diff') + '</div></div></div>'; }
+      else { var k = v.times, open = d.ask === 'times', cells = '';
+        for (var i = 0; i < k; i++) cells += '<div class="cka-bm-bar a cell"></div>';
+        h += '<div class="cka-bm-row">' + who('small') + '<div class="cka-bm-area"><div class="cka-bm-bar b" style="width:' + (open ? '22' : (100 / k).toFixed(2)) + '%"></div>' + slot('small') + '<span class="cka-bm-sp"></span>' + slot('times') + '</div><div class="cka-bm-end"></div></div>' +
+          '<div class="cka-bm-row">' + who('big') + '<div class="cka-bm-area">' + (open ? '<div class="cka-bm-bar a broken" style="width:100%"><span>not to scale</span></div>' : '<div class="cka-bm-cells">' + cells + '</div>') + '</div><div class="cka-bm-end">' + slot('big') + '</div></div>'; }
+      return h + '</div>'; },
+    tap: function (d, s, a, k, drop) { s.bad = ''; var P = BM_PL[d.shape];
+      if (s.step === 'shape') { if (a !== 'shape' || s.offS[k]) return;
+        if (k === d.shape) { s.step = 'place'; return; }
+        s.offS[k] = 1; s.bad = k; bmTry(s, 'shape'); s.msg = 'Look: ' + BM_MEANS[k] + (s.tryN.shape >= 2 ? ' ' + BM_RIGHT[d.shape] : ' Read the story again.'); return; }
+      if (s.step === 'place') {
+        var put = function (j, p) { if (s.at[p] != null || s.usedJ[j]) return;
+          if (bmFits(d, s.pool[j], p)) { s.sel = -1; s.at[p] = j; s.usedJ[j] = 1; if (P.every(function (q) { return s.at[q] != null; })) s.step = 'solve'; return; }
+          s.sel = j; s.bad = 't' + j; bmTry(s, 'place');   /* his number stays picked, so he can try another place */
+          s.msg = s.pool[j] === '?' ? 'Look: the ? is what the question asks. Does it ask for ' + bmSay(d, p) + '?' : 'Look: that box holds ' + bmSay(d, p) + '. Is ' + s.pool[j] + ' ' + bmSay(d, p) + '?'; return; };
+        if (a === 'tile') { var j = +k; if (drop && drop.a === 'slot') return put(j, drop.k); s.sel = s.sel === j ? -1 : j; return; }
+        if (a === 'slot') { if (s.sel < 0) { s.msg = 'First tap a number. Then tap its place.'; return; } return put(s.sel, k); }
+        return; }
+      if (!s.op) { if (a !== 'op' || s.offOp[k]) return; if (k === bmOp(d)) { s.op = k; return; }
+        s.offOp[k] = 1; s.bad = 'o' + k; bmTry(s, 'op'); s.msg = 'Look: ' + T.barmodel.opMeans(k) + (s.tryN.op >= 2 ? ' On these bars, ' + T.barmodel.opWhy(d) : ' Is the ? that here?'); return; }
+      if (a === 'key') { if (k === 'del') s.typed = s.typed.slice(0, -1); else if (s.typed.length < 4) s.typed = (s.typed === '0' ? '' : s.typed) + k; } },
+    opMeans: function (o) { return { '+': '+ finds a total of both.', '−': '− finds what is left, or how many more.', '×': '× finds how many in all the groups.', '÷': '÷ finds one group, or how many groups.' }[o]; },
+    opWhy: function (d) { var o = bmOp(d);
+      return o === '+' ? (d.shape === 'join' ? 'the total is both parts together.' : 'the bigger bar is the smaller bar and how many more.')
+        : o === '−' ? (d.shape === 'join' ? 'take the part you know away from the total.' : d.ask === 'diff' ? 'how many more is the bigger bar take away the smaller.' : 'the smaller bar is the bigger bar without how many more.')
+        : o === '×' ? 'the long bar is the short bar ' + d.vals.times + ' times.' : d.ask === 'times' ? 'how many short bars fit in the long bar?' : 'the long bar shares into ' + d.vals.times + ' equal pieces.'; },
+    ready: function (d, s) { return s.step === 'solve' && !!s.op && s.typed.length > 0; },
+    judge: function (d, s) { var want = bmAll(d)[d.ask], got = +s.typed, eq = bmEq(d);
+      if (got === want) { s.ans = String(want); s.note = eq[0] + ' ' + s.op + ' ' + eq[1] + ' = ' + want + (d.unit ? ' ' + d.unit : '') + '.'; return { ok: true }; }
+      var sense = (s.op === '+' || s.op === '×') && got <= eq[0] ? ' It must be more than ' + eq[0] + '.' : (s.op === '−' || s.op === '÷') && got >= eq[0] ? ' It must be less than ' + eq[0] + '.' : '';
+      var how = { '+': ' Start at ' + eq[0] + ' and count on ' + eq[1] + '.', '−': ' Count up from ' + eq[1] + ' to ' + eq[0] + '.', '×': ' Skip count by ' + eq[1] + ', ' + eq[0] + ' times.', '÷': ' How many ' + eq[1] + 's make ' + eq[0] + '?' }[s.op];
+      if (s.op === '×') how = ' Skip count by ' + Math.max(eq[0], eq[1]) + ', ' + Math.min(eq[0], eq[1]) + ' times.';
+      s.typed = ''; return { ok: false, msg: 'Look: work out ' + eq[0] + ' ' + s.op + ' ' + eq[1] + ' again.' + sense + how }; },
+    solve: function (d, s) { var P = BM_PL[d.shape]; s.step = 'solve'; s.usedJ = {}; s.at = {};
+      P.forEach(function (p) { var j = s.pool.findIndex(function (x, jj) { return !s.usedJ[jj] && bmFits(d, x, p); }); s.at[p] = j; s.usedJ[j] = 1; });
+      s.op = bmOp(d); s.typed = String(bmAll(d)[d.ask]); s.ans = s.typed; s.bad = ''; }
+  };
+  CSS += '.cka-bm-story{max-width:640px;margin:0 auto;font-weight:600;font-size:19px;line-height:1.45;color:#1F2A44;text-align:left;background:#FFFDF6;border:2px solid #F0E2BC;border-radius:14px;padding:10px 14px}' +
+    '.cka-bm-storyrow{display:flex;gap:8px;align-items:flex-start;width:100%;max-width:640px;margin:0 auto}.cka-bm-storyrow .cka-bm-story{flex:1;margin:0}.cka-bm-storyrow svg{width:22px;height:22px;display:block}' +
+    '.cka-bm-shapes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.obk .cka-bm-sh{flex-direction:column;min-width:120px;min-height:96px;padding:8px 12px;font-size:16px}.obk .cka-bm-sh:disabled{opacity:.45}' +
+    '.cka-bm{width:100%;max-width:640px;margin:0 auto;display:grid;gap:10px}.cka-bm-row{display:flex;align-items:center;gap:6px;width:100%}.cka-bm-area{flex:1;min-width:0;display:flex;align-items:stretch}' +
+    '.cka-bm-who{flex:0 0 72px;font-weight:800;font-size:14px;color:#4B5B78;text-align:right;overflow-wrap:anywhere}.cka-bm-who:empty{flex-basis:0}' +
+    '.cka-bm-end{flex:0 0 auto;display:flex;justify-content:center;min-width:96px}.cka-bm-row.x{justify-content:flex-end;gap:10px}.cka-bm-sp{flex:1}.cka-bm-bar.broken{background-image:repeating-linear-gradient(115deg,transparent 0 46%,rgba(255,255,255,.9) 46% 50%,transparent 50% 100%);background-size:60px 100%;background-position:center}.cka-bm-bar.broken span{font:700 12px/1 system-ui,sans-serif;color:#1F2A44;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px}.cka-bm-xl{margin-left:auto;padding:0 6px;align-self:center;font-weight:800;font-size:15px;color:#4B5B78;white-space:nowrap}' +
+    '.cka-bm-bar{box-sizing:border-box;min-height:56px;display:flex;align-items:center;justify-content:center;border:2px solid #1F2A44;border-radius:8px;background:#8DB4F2}.cka-bm-bar.b{background:#F2C65C}.cka-bm-bar.cell{flex:1;min-width:0}' +
+    '.cka-bm-row>.cka-bm-bar.a+.cka-bm-bar.b{border-left-width:0;border-radius:0 8px 8px 0}.cka-bm-row>.cka-bm-bar.a:first-child{border-radius:8px 0 0 8px}' +
+    '.cka-bm-cells{flex:1;display:flex;gap:0}.cka-bm-cells .cell+.cell{border-left-width:0}' +
+    '.cka-bm-brace{display:flex;justify-content:center;border-bottom:3px solid #1F2A44;border-left:3px solid #1F2A44;border-right:3px solid #1F2A44;border-radius:0 0 10px 10px;padding:0 0 6px}' +
+    '.cka-bm-diff{flex:1;display:flex;justify-content:center;border:2px dashed #1F2A44;border-radius:8px;min-height:56px;align-items:center}' +
+    '.obk .cka-bm-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;height:auto;min-height:48px;padding:2px 8px;font-size:20px;line-height:1.1}' +
+    '.cka-bm-slot small{font:700 12px/1.1 system-ui,sans-serif;color:#4B5B78}.cka-bm-slot.obk-hot{border-color:#3B6FD8}' +
+    '.cka-bm-pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.cka-bm-t.sel{background:#3B6FD8;color:#fff;border-color:#3B6FD8}' +
+    '.cka-bm-eq{display:flex;gap:10px;justify-content:center;align-items:center;font-weight:900;font-size:26px;color:#1F2A44}.cka-bm-eq .gap,.cka-bm-eq .ans.empty{min-width:48px;text-align:center;border-bottom:3px solid #1F2A44;color:#9AA6BA}.cka-bm-eq .op{color:#3B6FD8}.cka-bm-eq .ans{min-width:48px;text-align:center}' +
+    '.cka-bm-ops,.cka-bm-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:720px;margin:0 auto}.obk .cka-bm-o{font-size:28px;min-width:56px}.obk .cka-bm-k{min-width:46px;width:46px;height:44px;min-height:44px;padding:0;font-size:22px}.cka-bm-story.tight{font-size:16px;padding:6px 10px}' +
+    '.cka-bm.tight{gap:4px}.cka-bm.tight .cka-bm-bar,.cka-bm.tight .cka-bm-diff{min-height:44px}.obk .cka-bm.tight .cka-bm-slot{min-height:44px;font-size:18px}' +
+    '@media (max-width:480px){.cka-bm-story{font-size:16px;padding:8px 10px}.cka-bm-who{flex-basis:54px;font-size:12px}.obk .cka-bm-slot{min-width:52px;font-size:18px}.cka-bm-end{min-width:60px}.cka-bm-xl{font-size:13px}}';
+  /* ---------- graph: he BUILDS the graph from the data (KIT-WISHLIST line 7, kit-3, HoS 2026-11-29) ----------
+     {type:'graph', kind:'bar', title:'Pages learned', cats:['Sun','Mon','Tue'], data:[8,5,7], scale:1, max:8, source:'table'}
+     kind     bar (bars on an axis), picture (columns of pictures, key "each pic = scale"), line (a line plot: Xs over each mark)
+     cats     2-6 names under the columns (line: the marks on the number line, in order, e.g. ['1/4','1/2','3/4','1'])
+     data     the value of each column (bar, picture: multiples of scale; line: how many Xs). Line may give raw instead:
+     raw      the list of measurements (each one of cats); data is then counted from it. He counts them himself.
+     scale    bar: the axis step (1, 2, 5 or 10); picture: what one picture stands for (1, 2, 5 or 10). Line: always 1.
+     max      the top of the graph (a multiple of scale; at most 8 steps). Made from the data if left out.
+     source   where he reads the data: table (default for bar and picture), tally (tally marks), list (default for line), none (it is in q).
+     pic      picture: the picture (emoji); label: bar: what the axis counts ('pages'). show: [columns] already built (a worked column).
+     tell     {column name: line} said after 'Look again: ' when that column is wrong.
+     Whole steps only (no half pictures or half bars yet): every value is a multiple of the scale.
+     He taps the level each column reaches (tap the top again to lower it by one), then Check. Only wrong columns shake; right ones stay.
+     m:{type:'graph', ...} on a learn card draws the finished graph, information only (a graph to read). */
+  var GR_KINDS = ['bar', 'picture', 'line'], GR_SCALES = [1, 2, 5, 10];
+  function grData(d) { if (d.kind === 'line' && isArr(d.raw) && !isArr(d.data)) return (d.cats || []).map(function (c) { return d.raw.filter(function (x) { return S(x) === S(c); }).length; }); return isArr(d.data) ? d.data.map(Number) : []; }
+  function grScale(d) { return d.kind === 'line' ? 1 : (num(d.scale) ? d.scale : 1); }
+  function grMax(d) { var sc = grScale(d), dt = grData(d), top = Math.max.apply(null, dt.concat([0])); if (num(d.max)) return d.max; var m = Math.ceil(top / sc) * sc; return Math.max(m, sc * (d.kind === 'line' ? 3 : 4)); }
+  function grNum(x) { var t = S(x).trim(), m;   /* 2, 1/4, 10/8, 1 1/2 (a whole number and a fraction need a space between them) */
+    if ((m = /^(\d+)$/.exec(t))) return +m[1];
+    if ((m = /^(\d+)\s*\/\s*(\d+)$/.exec(t))) return +m[2] ? +m[1] / +m[2] : null;
+    if ((m = /^(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(t))) return +m[3] ? +m[1] + +m[2] / +m[3] : null;
+    return null; }
+  function grSource(d) { return d.source || (d.kind === 'line' && isArr(d.raw) ? 'list' : 'table'); }
+  function grShown(d) { var o = {}; (isArr(d.show) ? d.show : []).forEach(function (i) { o[i] = 1; }); return o; }
+  function tallyMarks(n) { var h = ''; for (var g = 0; g < Math.floor(n / 5); g++) h += '<span class="ckg-t5" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>'; var r = n % 5; if (r) { h += '<span class="ckg-t" aria-hidden="true">'; for (var k = 0; k < r; k++) h += '<i></i>'; h += '</span>'; } return h || '<span class="ckg-none">none</span>'; }
+  T.graph = { check: true,
+    err: function (d) { var k = d.kind, sc = grScale(d), dt;
+      if (GR_KINDS.indexOf(k) < 0) return 'kind must be bar, picture or line';
+      if (!isArr(d.cats) || d.cats.length < 2 || d.cats.length > 6) return 'cats must be 2 to 6 column names';
+      var lim = d.cats.length >= 5 ? 6 : 14;
+      if (d.cats.some(function (c) { return !S(c).trim() || S(c).length > lim; })) return 'every column name must be words, ' + lim + ' letters or fewer' + (lim < 14 ? ' when there are 5 or 6 columns (e.g. Wed)' : '');
+      if (k === 'line') { var nums = d.cats.map(grNum); if (nums.some(function (v) { return v == null; })) return 'line plot marks must be numbers or fractions (like 2 or 1/4)';
+        var st = nums[1] - nums[0]; if (!(st > 0) || nums.some(function (v, i) { return i && Math.abs(v - nums[i - 1] - st) > 1e-9; })) return 'line plot marks must go up in order by equal steps (like 1/4, 1/2, 3/4, 1)'; }
+      if (new Set(d.cats.map(function (c) { return S(c).trim(); })).size < d.cats.length) return 'two columns have the same name';
+      if (k === 'line' && isArr(d.raw)) { if (d.raw.length < 3 || d.raw.length > 20) return 'raw must be 3 to 20 measurements'; if (d.raw.some(function (x) { return d.cats.map(S).indexOf(S(x)) < 0; })) return 'every raw measurement must be one of cats (the marks on the line)'; if (isArr(d.data)) return 'give raw or data, not both'; }
+      else if (!isArr(d.data) || d.data.length !== d.cats.length) return 'data must have one value per column';
+      dt = grData(d);
+      if (d.scale != null && (d.kind === 'line' || GR_SCALES.indexOf(d.scale) < 0)) return d.kind === 'line' ? 'a line plot has no scale (one X is one)' : 'scale must be the number 1, 2, 5 or 10';
+      if (dt.some(function (v) { return !(v >= 0) || v !== Math.floor(v) || v % sc; })) return 'every value must be a whole number' + (sc > 1 ? ' and a multiple of the scale (' + sc + ')' : '');
+      var mx = grMax(d); if (!num(d.max) && mx / sc > 8) return d.kind === 'line' ? 'a line plot can stack at most 8 Xs over one mark' : 'the biggest value needs more than 8 steps: use a bigger scale'; if (mx % sc || mx / sc < 2 || mx / sc > 8) return 'max must be a multiple of the scale, 2 to 8 steps high';
+      if (dt.some(function (v) { return v > mx; })) return 'a value is above max';
+      if (!dt.some(function (v) { return v > 0; })) return 'at least one column must have a value';
+      if (k === 'picture' && !d.pic) return 'a picture graph needs pic (the picture, e.g. an emoji)';
+      if (['table', 'tally', 'list', 'none'].indexOf(grSource(d)) < 0) return 'source must be table, tally, list or none';
+      if (grSource(d) === 'list' && !(k === 'line' && isArr(d.raw))) return 'source list needs a line plot with raw';
+      if (grSource(d) === 'none' && !d.q) return 'source none needs the data in q';
+      if (d.title != null && S(d.title).length > 60) return 'keep title under 60 letters';
+      if (d.label != null && S(d.label).length > 16) return 'keep label (what the axis counts) under 16 letters';
+      if (d.show != null && (!isArr(d.show) || d.show.some(function (i) { return !(i >= 0 && i < d.cats.length && i === Math.floor(i)); }))) return 'show must be column numbers (from 0)';
+      if (d.cats.length - Object.keys(grShown(d)).length < 2) return 'leave at least 2 columns for him to build';
+      if (d.tell != null) { if (typeof d.tell !== 'object' || isArr(d.tell)) return 'tell must be {column name: what to say when it is wrong}'; var tk = Object.keys(d.tell); for (var q = 0; q < tk.length; q++) { if (d.cats.map(S).indexOf(tk[q]) < 0) return 'tell names a column that is not in cats: ' + tk[q]; if (!S(d.tell[tk[q]]).trim() || S(d.tell[tk[q]]).length > 90) return 'each tell line must be words, under 90 letters'; } }
+      return ''; },
+    init: function (d) { var sh = grShown(d), sc = grScale(d), dt = grData(d); return { at: d.cats.map(function (c, i) { return sh[i] ? dt[i] / sc : 0; }), any: false, wrong: {}, hintLeft: 0, last: -1, lastMiss: '' }; },
+    say: function (d) { return d.kind === 'line' ? 'Build the line plot. One X for each.' : d.kind === 'picture' ? 'Build the picture graph from the data.' : 'Build the bar graph from the data.'; },
+    how: function (d) { var sc = grScale(d);
+      if (d.kind === 'line') return 'Count how many of each. Tap the box where its stack of Xs should end.';
+      if (d.kind === 'picture') return 'Each picture stands for ' + sc + '. Tap the picture where each column should end.';
+      return 'Find each number' + (sc > 1 ? ' (the lines go up by ' + sc + ')' : '') + '. Tap where each bar should end.'; },
+    label: function (d) { return (d.kind === 'line' ? 'Line plot' : d.kind === 'picture' ? 'Picture graph' : 'Bar graph') + ': ' + (d.title ? S(d.title) : d.cats.join(', ')); },
+    view: function (d, s, c) { c = c || {}; var still = !!c.still, sc = grScale(d), dt = grData(d), L = grMax(d) / sc, sh = grShown(d), k = d.kind, n = d.cats.length;
+      var at = still ? dt.map(function (v, i) { return isArr(d.show) && !sh[i] ? 0 : v / sc; }) : s.at,   /* a picture with show draws only those columns: a graph being built */ hot = -1, hotL = 0;
+      if (!still && (c.hint || s.hintLeft > 0)) { for (var i = 0; i < n; i++) if (!sh[i] && at[i] * sc !== dt[i]) { hot = i; hotL = dt[i] / sc || at[i]; break; } }   /* an empty column: the glow sits on its top cell (tap it to take it down) */
+      var src = '', so = grSource(d);
+      if (so === 'table') src = '<div class="ckg-src table" role="table" aria-label="the data">' + d.cats.map(function (x, i) { return '<div class="ckg-tr" role="row"><b role="cell">' + E(x) + '</b><span role="cell">' + dt[i] + '</span></div>'; }).join('') + '</div>';
+      if (so === 'tally') src = '<div class="ckg-src tally">' + d.cats.map(function (x, i) { return '<div><b>' + E(x) + '</b>' + tallyMarks(dt[i]) + '<span class="ckg-sr">' + dt[i] + '</span></div>'; }).join('') + '</div>';
+      if (so === 'list') src = '<div class="ckg-src list" aria-label="the measurements"><p class="ckg-lh">Tap one to cross it off as you count.</p>' + d.raw.map(function (x, j) { var off = !still && s.crossed && s.crossed[j]; return still ? '<span>' + E(x) + '</span>' : '<button type="button" class="ckg-m' + (off ? ' off' : '') + '" data-obk="raw" data-k="' + j + '" aria-pressed="' + !!off + '" aria-label="' + E(x) + (off ? ', crossed off' : '') + '">' + E(x) + '</button>'; }).join('') + '</div>';
+      if (still) src = '';
+      var g = '<div class="ckg ckg-' + k + '" style="--n:' + n + ';--L:' + L + '">';
+      if (k === 'bar') { g += '<div class="ckg-ax" aria-hidden="true">'; for (var l = L; l >= 1; l--) g += '<span class="ckg-ac"><i>' + l * sc + '</i></span>'; g += '<span class="ckg-a0"><i>0</i></span></div>'; }
+      d.cats.forEach(function (cat, i) {
+        g += '<div class="ckg-col' + (s.wrong && s.wrong[i] && !still ? ' cka-shake off' : '') + (sh[i] && !still ? ' given' : '') + '">';
+        for (var l = L; l >= 1; l--) { var on = l <= at[i], inner = k === 'picture' ? (on ? (W.OBK && W.OBK.pic ? W.OBK.pic(d.pic) : E(d.pic)) : '') : k === 'line' ? (on ? '✕' : '') : '';
+          var cls = 'ckg-c' + (on ? ' on' : '') + (l === at[i] ? ' top' : '') + (hot === i && l === hotL ? ' obk-pulse' : '');
+          if (still || sh[i]) g += '<div class="' + cls + '" aria-hidden="true">' + inner + '</div>';
+          else g += '<button type="button" class="' + cls + '" data-obk="cell" data-k="' + i + '-' + l + '" aria-label="' + E(cat) + ': ' + l * sc + '">' + inner + '</button>'; }
+        g += '<div class="ckg-cat">' + E(cat) + '' + (sh[i] && !still ? '<i class="cko-ex">example</i>' : '') + '</div></div>'; });
+      g += '</div>';
+      var key = k === 'picture' ? '<span class="ckg-key">Key: each ' + (W.OBK && W.OBK.pic ? W.OBK.pic(d.pic) : E(d.pic)) + ' = ' + sc + (d.label ? ' ' + E(d.label) : '') + '</span>' : '';
+      var t = (d.title || key ? '<div class="cko-title">' + E(d.title || '') + key + '</div>' : '') + (k === 'bar' && d.label ? '<p class="ckg-yl">' + E(d.label) + ' ↑</p>' : '');
+      key = '';   /* the key now sits in the title line; do not draw it again under the graph */
+      if (still) return '<div class="ckg-wrap still" role="img" aria-label="' + E(T.graph.label(d) + '. ' + d.cats.map(function (x, i) { return x + ': ' + dt[i]; }).join(', ')) + '">' + t + g + key + '</div>';
+      return '<div class="ckg-row">' + (src ? '<div class="ckg-srcw">' + src + '</div>' : '') + '<div class="ckg-wrap' + (s.ok ? ' lit' : '') + '">' + (s.lastMiss && !s.ok ? '<p class="cko-miss" role="status">' + E(s.lastMiss) + '</p>' : '') + t + g + key + '</div></div>'; },
+    tap: function (d, s, act, k) { if (act === 'raw') { var j = +k; s.crossed = s.crossed || {}; s.crossed[j] = !s.crossed[j]; if (s.crossed[j]) speakIt(S(d.raw[j])); return; }
+      if (act !== 'cell') return; var p = S(k).split('-'), i = +p[0], l = +p[1], sh = grShown(d); if (!(i >= 0 && i < d.cats.length) || sh[i] || !(l >= 1)) return;
+      if (s.wrong) delete s.wrong[i]; s.any = true; s.at[i] = s.at[i] === l ? l - 1 : l; s.last = i; s.hintLeft = 0; s.lastMiss = ''; var n = s.at[i]; speakIt(d.kind === 'picture' ? S(d.cats[i]) + ', ' + n + (n === 1 ? ' picture' : ' pictures') : d.kind === 'line' ? 'Above ' + S(d.cats[i]) + ': ' + n + (n === 1 ? ' X' : ' Xs') : S(d.cats[i]) + ', ' + n * grScale(d)); },
+    ready: function (d, s) { return !!s.any; },
+    judge: function (d, s) { var sh = grShown(d), sc = grScale(d), dt = grData(d), bad = -1; s.wrong = {};
+      d.cats.forEach(function (c, i) { if (!sh[i] && s.at[i] * sc !== dt[i]) { s.wrong[i] = 1; if (bad < 0) bad = i; } });
+      if (bad < 0) return { ok: true };
+      var cat = S(d.cats[bad]), so = grSource(d), where = so === 'tally' ? 'the tally marks' : so === 'list' ? 'the list' : so === 'table' ? 'the table' : 'the question';
+      var nb = Object.keys(s.wrong).length;
+      s.hintLeft = 1; s.lastMiss = (nb > 1 ? nb + ' ' + (d.kind === 'line' ? 'stacks' : d.kind === 'picture' ? 'columns' : 'bars') + ' are off (marked). ' : '') + 'Look again: ' + (d.tell && d.tell[cat] ? S(d.tell[cat]) : (d.kind === 'line' ? 'count the ' + cat + 's in ' + where + '. Your plot shows ' + s.at[bad] + (s.at[bad] === 1 ? ' X.' : ' Xs.') : dt[bad] === 0 ? cat + ' has none. Take its ' + (d.kind === 'picture' ? 'pictures' : 'bar') + ' all the way down.' : 'count ' + cat + ' in ' + where + '. Your graph shows ' + s.at[bad] * sc + '.'));
+      return { ok: false, msg: s.lastMiss }; },
+    solve: function (d, s) { var sc = grScale(d); s.at = grData(d).map(function (v) { return v / sc; }); s.wrong = {}; s.any = true; }
+  };
+  CSS += '.ckg-wrap{width:100%;max-width:700px;margin:0 auto;box-sizing:border-box}.ckg-wrap *{box-sizing:border-box}' +
+    '.ckg-row{display:flex;gap:18px;align-items:center;justify-content:center;width:100%}.ckg-srcw{flex:0 0 auto;max-width:200px}.ckg-row .ckg-wrap{flex:1 1 auto;min-width:0;margin:0}' +
+    '.ckg-src.table{display:flex;flex-direction:column;gap:4px}.ckg-tr{display:flex;gap:4px}.ckg-tr b,.ckg-tr span{padding:6px 10px;border-radius:8px;font-weight:800;font-size:17px;color:#1F2A44}.ckg-tr b{flex:1;background:#EEF1F6}.ckg-tr span{min-width:44px;text-align:center;background:#FAF5E8}' +
+    '.ckg-src.tally{display:flex;flex-direction:column;gap:6px}.ckg-src.tally>div{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#FAF5E8;border-radius:10px;font-size:16px}' +
+    '.ckg-t,.ckg-t5{position:relative;display:inline-flex;gap:4px;height:24px;margin-right:6px}.ckg-t i,.ckg-t5 i{width:3px;height:24px;background:#1F2A44;border-radius:2px}.ckg-t5 b{position:absolute;left:-3px;right:-3px;top:10px;height:3px;background:#1F2A44;transform:rotate(-28deg)}.ckg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ckg-none{color:#6B7890}' +
+    '.ckg-src.list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ckg-src.list span{padding:4px 10px;border-radius:8px;background:#FAF5E8;font-weight:800;font-size:17px}.ckg-lh{flex-basis:100%;margin:0 0 2px;text-align:center;font-weight:700;font-size:13px;color:#55607A}' +
+    '.ckg-m{all:unset;box-sizing:border-box;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 8px;border-radius:10px;background:#FFFDF6;border:2px solid #E0C98F;box-shadow:0 3px 0 #E0C98F;font-weight:800;font-size:17px;color:#1F2A44;cursor:pointer}.ckg-m.off{background:#EEF0F3;border-color:#C9CED8;box-shadow:none;color:#8A93A6;text-decoration:line-through 3px}.ckg-m:focus-visible{outline:3px solid #E0AE4F}' +
+    '.ckg-col.off{outline:3px dashed #B42318;outline-offset:2px;border-radius:6px}' +
+    '.ckg{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(48px,1fr));gap:0 8px;align-items:stretch;padding:6px 4px 0}.ckg-bar{grid-template-columns:34px repeat(var(--n),minmax(48px,1fr))}' +
+    '.ckg:after{content:"";position:absolute;left:0;right:0;bottom:var(--cat,56px);height:3px;background:#4B5B78;pointer-events:none}.ckg-bar:after{left:34px}' +
+    '.ckg-ax{display:flex;flex-direction:column;justify-content:flex-end;font:700 13px/1 system-ui,sans-serif;color:#4B5B78;text-align:right;border-right:3px solid #4B5B78;margin-bottom:var(--cat,56px);padding-right:4px}' +
+    '.ckg-ac{position:relative;height:44px;flex:none}.ckg-a0{position:relative;height:0;flex:none}.ckg-ac i,.ckg-a0 i{position:absolute;right:2px;top:0;transform:translateY(-50%);font-style:normal}' +
+    '.ckg-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}.ckg-c{all:unset;box-sizing:border-box;display:grid;place-items:center;height:44px;border:1px dashed #C9D3E0;border-bottom:0;cursor:pointer;font-size:24px;line-height:1;color:#1F2A44}' +
+    '.ckg-c:focus-visible{outline:3px solid #E0AE4F;outline-offset:-3px}.ckg-bar .ckg-c.on{background:#D98A55;border:1px solid #B86A35;border-bottom:0}.ckg-bar .ckg-c.on.top{border-top:3px solid #7A3F1A}' +
+    '.ckg-line .ckg-c,.ckg-picture .ckg-c{border:0;border-radius:8px}.ckg-line button.ckg-c:not(.on),.ckg-picture button.ckg-c:not(.on){outline:1px dashed #D3DAE6;outline-offset:-4px}.ckg-line .ckg-c.on{font-weight:900;color:#2E3B57}' +
+    '.ckg-cat{position:relative;height:var(--cat,56px);overflow:hidden;overflow-wrap:anywhere;text-align:center;padding:7px 2px 0;font-weight:800;font-size:15px;line-height:1.15;color:#1F2A44}.ckg-line .ckg-cat:before{content:"";position:absolute;left:50%;top:-5px;width:3px;height:10px;margin-left:-1px;background:#4B5B78}.ckg-line .ckg-cat{padding-top:9px}' +
+    '.ckg-v{display:block;font-size:13px;font-weight:700;color:#55607A}.ckg-col.given .ckg-c{cursor:default}.ckg-col .cko-ex{position:static;display:inline-block;margin-top:2px}' +
+    '.ckg-key{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-weight:800;font-size:15px;color:#2E3B57;background:#FAF5E8;border:2px solid #EAD9AE;border-radius:10px;padding:2px 8px}.ckg-key .obk-art,.ckg-key svg{display:inline-block;height:20px;vertical-align:middle}' +
+    '.ckg-yl{margin:0 0 2px;font:800 13px/1.2 system-ui,sans-serif;color:#4B5B78;text-align:left}' +
+    '.ckg-wrap.lit .ckg-col{box-shadow:0 0 0 3px rgba(63,163,107,.35);border-radius:6px}.ckg-wrap.still{max-width:520px}.ckg-wrap.still .ckg{--cat:36px}.ckg-wrap.still .ckg-c{cursor:default;height:24px;font-size:16px}.ckg-wrap.still .ckg-ac{height:24px}' +
+    '.ckg .obk-pulse{outline:4px dashed #0E7C86;outline-offset:-4px}' +
+    '@media (max-width:640px){.ckg-row{flex-direction:column;gap:10px}.ckg-key{display:flex;margin:4px auto 0;width:max-content}.ckg-srcw{max-width:none}.ckg-src.table,.ckg-src.tally{flex-direction:row;flex-wrap:wrap;justify-content:center}.ckg-tr{flex-direction:column;gap:2px}.ckg-tr b,.ckg-tr span{text-align:center;padding:4px 8px;font-size:15px}.ckg{gap:0 4px}.ckg-bar{grid-template-columns:28px repeat(var(--n),minmax(44px,1fr))}.ckg-bar:after{left:28px}.ckg-cat{font-size:13px}.ckg-c{font-size:20px}.ckg-wrap .cko-miss{display:block}}';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.graphErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.graph.err(m); };   /* a picture is never built, so show only marks the columns drawn */
+  W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
