@@ -1,0 +1,59 @@
+<script>
+/* U_G3_READ_LIT.html: Grade 3 the moral of a story, READ.LIT.L04 (Round 2). Built by session_01A28b32R7TvgSnuWDfUuEWw.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* plan: docs/lesson-redesign/plans/G3-READ.LIT.md. He builds a moral from the hard choice and how it ends, then proves it. */
+  L('READ.LIT.L04.01', { band: 'B23', pic: '🪁', style: 'build',
+    today: 'Find the moral a story teaches, and prove it',
+    why: 'Every good story has a lesson you can use in your own life.',
+    bridge: 'READ.LIT.L03.01', bridgeName: 'Retell It',
+    board: { one: 'The moral is a lesson for everyone. Find his hard choice and how it ends.', activity: 'Read a short story. Each boy finishes "We should..." and proves it with one clue from the end of the story.', mistakes: ['Giving a detail instead of a lesson', 'Telling what happened, not what we learn', 'Picking a clue that does not show why the choice mattered'] },
+    hook: { kind: 'story', pic: '🪁', t: 'Yehuda got a new kite.',
+      m: { type: 'scene', e: '🪁', t: 'His little brother Meir flew it. Meir tripped. Snap! The kite broke. Yehuda wanted to yell. Then he saw Meir\'s tears. "You matter more than a kite," he said. They taped it, and both boys laughed.' },
+      q: 'Yehuda did not yell. What can you learn from him?',
+      pay: 'Yehuda chose kind words. Any boy can learn that: it is the *moral*!' },
+    learn: [
+      { t: 'A *moral* is a lesson for everyone. His choice and the end show it.',
+        m: { type: 'organizer', shape: 'chain', cards: ['Meir broke the kite.', 'Yehuda chose kind words.', 'Both boys laughed.', 'Be kind when others make a mistake.'], slots: ['The problem', 'His choice', 'How it ended', 'The moral'], join: 'then' } },
+      { t: 'Akiva could not read his Mishnah. He read one line each night. At the siyum, there was cake. Akiva read a whole perek!',
+        act: { type: 'organizer', shape: 'web', cards: ['Keep trying, even when it is hard.', 'He read one line each night.', 'Akiva read a whole perek!'], slots: ['The moral', 'Clue', 'Clue'], show: [0], extra: ['There was cake.'],
+          say: 'Put the clues that prove the moral around it.', how: 'A clue shows his choice or how it ended. Skip small facts.' } },
+      { t: 'Now take the lesson from the story to *you*.',
+        m: { type: 'move', t: 'Point at the story: what did he choose? Now point at yourself: what can I learn?' } },
+      { who: { q: 'Yehuda and the kite. What is the moral?',
+        o: [['Moti', 'Meir tripped and the kite broke.'], ['Ezra', 'Be kind when someone makes a mistake.']], a: 1,
+        why: 'The broken kite is one *small fact* from this story. A moral fits any boy.' } } ],
+    play: [
+      { type: 'evidence', q: 'Dani and the change: which clue shows the moral best?',
+        p: ['Dani bought milk at the store.', 'The man gave him too much change.', 'Dani could buy candy with it.', 'Dani walked back and gave the money back.', 'The man smiled. "Your parents must be proud!"'], a: 4, look: 'how his choice ended',
+        say: 'Tap the clue that shows the moral best.', how: 'Find the end. How did someone feel about his choice?' },
+      { type: 'combine', a: 'Tell the truth.', b: 'It is hard.', o: ['even when', 'so', 'because'], j: 'even when', r: 'Tell the truth, even when it is hard.',
+        say: 'Join the two parts to make Dani\'s moral strong.', how: 'A strong moral fits hard times too. Which words say that?' },
+      { type: 'write', what: 'moral', pic: '🪑', q: 'Chaim and the chair',
+        story: 'At the wedding, an old man had no seat. Chaim was tired from dancing. He stood up and gave the man his chair. The man patted his hand. "Thank you, young man!"',
+        start: 'We should', keys: [{ w: ['help', 'give', 'care', 'respect', 'kind', 'others', 'older', 'old', 'elders', 'think of', 'share', 'seat', 'chair', 'stand up'], tip: 'Tell what any boy should do, like Chaim did.' }],
+        traps: [{ w: ['dancing is', 'dance more', 'sit down'], tip: 'That is not what Chaim chose. Look at his choice again.' }],
+        caps: true, min: 4, max: 15, bank: ['help', 'others', 'older people', 'even when'],
+        model: 'We should help older people, even when we are tired.',
+        say: 'Write the moral of Chaim\'s story for any boy.', how: 'What did Chaim choose? Say it as a lesson: We should...' } ],
+    done: 'Find the hard choice. See how it ends. Then say the *moral* for everyone!' });
+
+  HOW('READ.LIT.L04.01', {
+    'Read the story. What did Eli do? || Thank You, Mr. Katz\nEvery morning, Mr. Katz the bus driver w': 'Find the part where the boy decides to do something.\nRead what he did there, and for whom.\nTap the choice that tells it.',
+    'Read the story. What is the moral? || Thank You, Mr. Katz\nEvery morning, Mr. Katz the bus driver w': 'Ask: what did the boy choose to do?\nAsk: how did it end for the other person?\nTap the lesson that fits any boy, not one fact.',
+    'Read the story. Which clue shows the moral best? || Thank You, Mr. Katz\nEvery morning, Mr. Katz the bus driver w': 'A clue for the moral shows why his choice mattered.\nLook near the end: how did someone feel?\nA number or a time is just a small fact.' });
+
+  /* L('MATH.GEO.L03.01', { style: 'discover', band: 'B23', today: '...', why: '...', pic: '...', hook: {...}, learn: [...], play: [...], done: '...' }); */
+  /* HOW('MATH.GEO.L03.01', { 'How many sides does a hexagon have?': 'Count each side once. Touch each side as you count.' }); */
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

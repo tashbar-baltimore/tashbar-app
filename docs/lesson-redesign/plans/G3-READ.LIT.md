@@ -1,0 +1,42 @@
+# G3-READ.LIT: Grade 3 the moral of a story (READ.LIT.L04.01), Round 2 unit plan
+
+**What the HoS asked for, in his words:** "Easy and fun for kids, based on real methods that actually teach ... no repetition, no routine, not so much judging. Boys learning and producing: building, explaining, solving."
+**The one-line check for this unit:** a Grade 3 boy BUILDS a moral from a story's hard choice and how it ended, PROVES it with clues, MAKES a moral strong ("even when it is hard"), and WRITES the moral of a new story in his own words.
+
+## Read this first
+- **One lesson** in the unit: `READ.LIT.L04.01` (old shape in `src/OneBiteDataRead2.html`). The new shape lives only in `src/U_G3_READ_LIT.html` (master prompt 4.2).
+- **Check questions** (no `GEN`; `BANK_ALL` from `packs/ReadMore.html` line 1024; names swap at run time, e.g. Eli to Shloimy). All three use the story "Thank You, Mr. Katz", which the check page shows:
+  1. "What did Eli do?" **he made a thank-you card for Mr. Katz** / he drove the bus / he came early every day.
+  2. "What is the moral?" **Thank the people who help you** / Buses are slow / It is fine to be late.
+  3. "Which clue shows the moral best?" **Mr. Katz's eyes shone when he read the card** / Mr. Katz drove for thirty years / Eli sat down on the bus.
+  All three are fair (one right answer each, nothing typed). **But two "How to do it" boxes walked him to the answer** (1: "Find the words That night, Eli made"; 3: "The moral is about saying thank you ... Look at Mr. Katz's face"). Fixed with `HOW()` in the unit file: the method only, no story words. The lesson never uses a bus, a driver, a thank-you card or the word "thank" in a moral.
+
+## The plan
+
+| | **READ.LIT.L04.01** Moral of the Story |
+|---|---|
+| **Skill** | Find the moral (central message) of a story and prove it with a clue (RL.3.2). |
+| **What a person with this skill does** | Notices the character's hard choice, sees how it ended (how someone felt), says the lesson as a rule for anyone ("We should ..."), checks it is not one small fact, and points to the clue that proves it. |
+| **Method** | I do: the hook story, then a filled chain (problem, his choice, how it ended, the moral). We do: he builds a web of clues around a given moral (Akiva's Mishnah), with a small-fact trap card. Move: from the story to me. Who's right: small fact vs moral. You do: find the best clue (evidence), make a moral strong (combine), write a moral for a new story (write, model after). |
+| **Style** | `build` (he builds the moral, piece by piece) |
+| **Setting (A7)** | Everyday moments of a frum boy: a kite in the park with a little brother, a siyum, the grocery change, a wedding. Names: Yehuda, Meir, Akiva, Moti, Ezra, Dani, Chaim. No wrapper word (code, secret, mission, detective, expert: 0). |
+| **Hook kind and look** | `story`, no buttons. Kite picture, the story in a scene box (Meir breaks Yehuda's new kite; Yehuda wanted to yell, saw Meir's tears, "You matter more than a kite"; they tape it and laugh). Q: "Yehuda did not yell. What can you learn from him?" Pay: "Yehuda chose kind words. Any boy can learn that: it is the *moral*!" |
+| **Learn cards** | 1. "A *moral* is a lesson for everyone. His choice and the end show it." Picture: organizer chain, filled: The problem / His choice / How it ended / The moral. 2. Akiva's story (could not read his Mishnah; one line each night; cake at the siyum; read a whole perek). He builds the web: moral in the middle (given), two clues around it, "There was cake." is the trap. 3. Move: point at the story (what did he choose?), point at yourself (what can I learn?). 4. Who's right: Moti "Meir tripped and the kite broke." vs Ezra "Be kind when someone makes a mistake." Why: one *small fact* vs a moral for any boy. |
+| **Try it** | 1. `evidence`: Dani gets too much change and gives it back; tap the clue that shows the moral best (the man smiles: "Your parents must be proud!"). 2. `combine`: "Tell the truth." + "It is hard." with even when / so / because. 3. `write`: Chaim gives his chair to an old man at a wedding; "We should ..." (4-15 words, capital and period), model "We should help older people, even when we are tired." |
+| **Real making (A4)** | organizer web (learn 2), combine (Try 2), write (Try 3): **3**. New kit kinds: organizer, write. |
+| **Visuals** | Kite scene (hook), filled chain (learn 1), the web he builds (learn 2), story in the READ card for each Try it; chair picture on the write. All drawn in code or emoji; nothing to order. |
+| **Retrieval** | Grade 2 READ.LIT.L03.01 (retell: problem, then how it ends) in the chain; "even when" joins two sentences like Grade 2 LANG.SENT (because / but / so). |
+| **Judging screen** | One: the Who's right (small fact vs moral, the heart of check question 2). |
+| **Move or chant (A8)** | Move: point at the story, then at yourself (acts out taking a lesson from a story). No chant. |
+| **New words (Grade 3: at most 2)** | *moral* (key word, hook and learn 1), *small fact* (everyday words, key on the Who's right). Clue, choice, lesson: everyday. Mishnah, siyum, perek: every Tashbar boy reads them daily. |
+
+## Which check question each part teaches
+- Q1 (what did he do?): the chain's "His choice" box; the move ("what did he choose?"); evidence's How box.
+- Q2 (the moral): hook pay, chain, Who's right (small fact vs lesson), combine, write.
+- Q3 (the clue that shows the moral best): the web (clues vs the cake fact), evidence (how his choice ended: someone's feeling).
+
+## Read-aloud check (A3, a Grade 3 boy reading alone)
+Words he might stumble on: *moral* (taught, key word), *Mishnah*, *siyum*, *perek* (daily words at Tashbar), *patted*, *proud*, *wedding*, *tripped* (Grade 3 everyday words). Removed: "detail" (it would clash with the organizer's own box names; now "small fact"), "central message", "prove" on a card (kept only in the instruction "prove the moral", said aloud).
+
+## Capped-list and pattern check (A5, PATTERNS.md)
+No hop, no order strip, no tiles, no storymap, no barmodel. Sort and match: 0. Hook: no buttons. The left-card/right-tiles screen: evidence and combine; the web and the write give the whole work area to one model. No kind twice. One judging screen. Move not a finger-count. G2 READ.LIT (the unit before in this strand): teachback, Zaidy's table, story hook, mountain, timeline. This one: build, organizer chain and web (not mountain), evidence, combine, no timeline, no Zaidy.
