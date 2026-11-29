@@ -93,11 +93,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   L('READ.PHON.L03.12', {
     style: 'workshop',
     today: 'Read ph, which says fff',
-    hook: { kind: 'puzzle', pic: '📷', m: { type: 'kpic', p: ['📷', '📖'] }, t: 'The class book of the siyum says *PHOTOS*.', q: 'There is no f in it. What makes the fff sound?', pay: '*P* and *h* side by side say *fff*.' },
+    hook: { kind: 'puzzle', pic: '📷', m: { type: 'kpic', p: ['📷', '📖'] }, t: 'The class book of the siyum says *PHOTOS*.', q: 'There is no f. Which two letters say fff?', pay: '*P* and *h* side by side say *fff*.' },
     learn: [
       { t: 'Two letters, *p* and *h*, make one sound: *fff*. Like kn, two letters work as one.', m: { type: 'tiles', w: ['p', 'h', '=', 'fff'], hi: [0, 1] }, act: { type: 'tiles', w: ['ph', 'o', 'n', 'e'], extra: ['f'], hear: 'phone', pic: '☎️', say: 'Build the word with the tiles.', how: ['It starts with fff.', 'Here, two letters on one tile make that sound.'] } },
       { t: 'Fan your hand when you see *ph*.', m: { type: 'move', t: 'Fan your hand by your mouth. Say fff for every ph you read!' } },
-      { t: 'Some words spell fff with *ph*. Learn how they look.', act: { type: 'cloze', t: 'Avi took a ___ of the Sefer Torah.', o: ['photo', 'foto'], a: 'photo', say: 'Pick the spelling from the class book.', how: ['Think of the title: PHOTOS.', 'How did it spell fff?'] } }],
+      { t: 'Some words spell fff with *ph*. Learn how they look.', act: { type: 'cloze', t: 'Avi took a ___ of the Sefer Torah.', o: ['photo', 'foto'], a: 'photo', say: 'Pick the spelling from the class book.', how: ['Fff can be spelled f or ph.', 'How did the class book spell it?'] } }],
     play: [
       { type: 'trace', glyph: 'ph', q: 'Every word in the class book needs a ph.', say: 'Draw *ph* on the dots. Say fff as you go.', how: ['Go down the long stick of the p first.', 'Then the tall h. Breathe out fff.'] },
       { type: 'organizer', shape: 'web', center: 'ph, like phone', cards: ['dolphin', 'elephant', 'alphabet'], extra: ['fish', 'fan'], q: 'Rabbi Pinto puts up a ph chart for the siyum.', say: 'Put each *ph* word around the middle.', how: ['Look for p and h side by side.', 'Some fff words use f.'] },
@@ -115,7 +115,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'A word with no *quiet e* keeps all its letters.', act: { type: 'sort', q: 'Words from Tatty\'s challah card', bins: ['Drop the e', 'Just add the ending'], cards: [['shape', 0], ['braid', 1], ['wave', 0], ['mix', 1], ['smile', 0], ['twist', 1]], say: 'Sort the words: *quiet e*, or not.', how: ['Look at the last letter.', 'Is it a quiet e?'] } }],
     play: [
       { type: 'parts', parts: ['ris', 'ing'], roles: ['part', 'part'], extra: ['rise', 'ed'], mean: 'getting bigger', q: 'The challah grows big in the pan.', say: 'Make rise + ing.', how: ['Rise ends in a quiet e.', 'Which letter goes away before ing?'] },
-      { type: 'findall', mis: true, q: 'Yehuda wrote the Friday list. Some words kept an extra e.', grid: ['waveing', 'baked', 'smileing', 'sliced', 'rideing', 'tasting'], find: ['waveing', 'smileing', 'rideing'], findSay: 'word with a mistake', say: 'Find the three *mistakes* on the list.', how: ['Look at the letters before ing or ed.', 'Did a quiet e stay?'] },
+      { type: 'findall', mis: true, q: 'Yehuda wrote the Friday list. Three words are spelled wrong.', grid: ['waveing', 'baked', 'smileing', 'sliced', 'hopeed', 'tasting'], find: ['waveing', 'smileing', 'hopeed'], findSay: 'word with a mistake', say: 'Find the three *mistakes* on the list.', how: ['Find the main word inside each one.', 'Did a quiet e stay before the ending?'] },
       { type: 'dictation', q: 'The challah is ready for its braid.', hear: 'Tatty and I shaped the challah.', w: ['Tatty', 'and', 'I', 'shaped', 'the', 'challah.'], extra: ['shapped', 'shapeed'], say: 'Build what you and Tatty did.', how: ['Listen to the whole sentence.', 'Shape ends in a quiet e.'] }],
     done: 'A *quiet e* drops before -ing and -ed.',
     watch: undefined, oops: undefined, ways: undefined });
@@ -123,29 +123,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   L('READ.PHON.L03.14', {
     style: 'teachback',
     today: 'Double the last letter, then add -ing',
-    hook: { kind: 'notice', pic: '⚽', m: { type: 'tiles', w: ['t', 'a', 'p', 'p', 'i', 'n', 'g'], hi: [2, 3] }, t: 'At recess, Shmuel is *tapping* the ball. Dani is *taping* it.', q: 'Look at the two words. What do you notice?', pay: 'Tapping has *two p\'s*. They keep the a *short*.' },
+    hook: { kind: 'notice', pic: '⚽', m: { type: 'tiles', w: ['tapping', '·', 'taping'] }, t: 'At recess, Shmuel is *tapping* the ball. Dani is *taping* it.', q: 'Look at the two words. What do you notice?', pay: 'Tapping has *two p\'s*. They keep the a *short*.' },
     learn: [
       { t: 'Grab has a *short a* and one last letter. That letter gets *doubled*.', act: { type: 'tiles', w: ['gra', 'b', 'b', 'ing'], extra: ['e'], hear: 'grabbing', say: 'Spell grab + ing.', how: ['Keep the a short.', 'Give the b a partner. Then add ing.'] } },
       { t: 'Clap two times for the *two* letters!', m: { type: 'move', t: 'Say hop: one short hop. Say hopping: clap two times for the two p\'s!' } },
-      { who: { q: 'Dani is happy. Add -ing to *smile*.', o: [['Shmuel', 'smilling'], ['Dani', 'smiling']], a: 1, why: 'Smile has a *quiet e*. It drops. Nothing doubles.' } }],
+      { who: { q: 'Add -ing to *smile*.', o: [['Shmuel', 'smilling'], ['Dani', 'smiling']], a: 1, why: 'Smile has a *quiet e*. It drops. Nothing doubles.' } }],
     play: [
-      { type: 'organizer', shape: 'chain', q: 'Dani hugged his friend after the game.', cards: ['Hug has a short u and one g at the end.', 'So the g gets a partner: gg.', 'Then ed goes on: hugged.'], extra: ['Hug ends in a quiet e.'], tell: { 'Hug ends in a quiet e.': 'Hug ends in g, not e.' }, say: 'Make the chain for *hug + ed*.', how: ['What do you see at the end of hug?', 'What does that make you do?'] },
+      { type: 'organizer', shape: 'chain', q: 'Dani hugs his friend after the game.', cards: ['Hug has a short u and one g at the end.', 'So the g gets a partner.', 'Then ed goes on at the end.'], extra: ['Hug ends in a quiet e.'], tell: { 'Hug ends in a quiet e.': 'Hug ends in g, not e.' }, say: 'Make the chain for *hug + ed*.', how: ['What do you see at the end of hug?', 'What does that make you do?'] },
       { type: 'storymap', q: 'The recess scoreboard needs its words.', slots: ['hit + ing', 'kick + ed', 'skate + ing', 'bat + ed'], cards: ['hitting', 'kicked', 'skating', 'batted'], extra: ['skatting', 'kickked'], say: 'Fill the scoreboard with the right spellings.', how: ['Look at the end of each word.', 'One letter after a short vowel?'] },
-      { type: 'write', what: 'answer', sentence: true, keys: [{ w: ['short'], tip: 'Tell about the vowel in get. Is it short?' }, { w: ['double', 'doubled', 'two', 'twice', 'another', 'partner'], tip: 'Tell what you do to the last letter.' }], min: 5, max: 16, model: 'Get has a short vowel, so you double the last letter.', say: 'Write the rule for *getting* in your words.', how: ['First tell what you see in get.', 'Then what you do to the last letter.'], q: 'Why does get become getting?' }],
+      { type: 'write', what: 'answer', sentence: true, keys: [{ w: ['short'], tip: 'Tell about the vowel in get. Is it short?' }, { w: ['double', 'doubled', 'two', 'twice', 'another', 'partner'], tip: 'Tell what you do to the last letter.' }], min: 3, max: 16, model: 'Get has a short vowel, so you double the last letter.', say: 'Write the rule for *getting* in your words.', how: ['First tell what you see in get.', 'Then what you do to the last letter.'], q: 'Why does get become getting?' }],
     done: 'One last letter after a short vowel gets *doubled*. A quiet e drops instead.',
     watch: undefined, oops: undefined, ways: undefined });
 
   L('READ.PHON.L03.15', {
     style: 'levels',
     today: 'Change y to i before -es or -ed',
-    hook: { kind: 'wouldyou', pic: '🫐', m: { type: 'emoji', e: '🍒', n: 6 }, t: 'Eliyahu Ohana\'s family picks fruit at the *berry* farm.', q: 'Would you pick one berry, or a whole basket?', o: ['One berry', 'A whole basket'], pay: 'Pick more than one, and you have *berries*. The y turned into an *i*.' },
+    hook: { kind: 'wouldyou', pic: '🫐', m: { type: 'emoji', e: '🫐', n: 6 }, t: 'Eliyahu Ohana\'s family picks fruit at the *berry* farm.', q: 'Would you pick one berry, or a whole basket?', o: ['One berry', 'A whole basket'], pay: 'Pick more than one, and you have *berries*. The y turned into an *i*.' },
     learn: [
       { t: 'After a *consonant*, y turns into *i* before -es.', m: { type: 'tiles', w: ['ch', 'e', 'rr', 'y'], hi: [2, 3] }, act: { type: 'tiles', w: ['ch', 'e', 'rr', 'i', 'es'], extra: ['y', 's'], hear: 'cherries', say: 'Make the fruit word for many.', how: ['Cherry ends in r, then y.', 'The y changes before the ending.'] } },
       { t: 'Watch the *y* become an *i*!', m: { type: 'move', t: 'Write a big y in the air. Rub out its tail. Put a dot on top: now it is an i!' } },
-      { t: 'Before -ed, the *y* turns into *i* too.', act: { type: 'findall', grid: ['cried', 'fried', 'plays', 'tryed', 'spyed', 'babys'], find: ['cried', 'fried', 'plays'], findSay: 'word spelled right', say: 'Find the three words spelled *right*.', how: ['Look at the letter before the y.', 'A consonant before y? It turns to i before ed.'] } }],
+      { t: 'Before -ed, the *y* turns into *i* too.', act: { type: 'findall', grid: ['cried', 'fried', 'dried', 'tryed', 'spyed', 'dryed'], find: ['cried', 'fried', 'dried'], findSay: 'word spelled right', say: 'Find the three words spelled *right*.', how: ['Look at the letter before the y.', 'A consonant before y? It turns to i before ed.'] } }],
     play: [
       { type: 'parts', parts: ['berr', 'ies'], roles: ['part', 'part'], extra: ['berry', 's'], mean: 'more than one berry', q: 'Level 1: fill the basket.', say: 'Build the word for many berries.', how: ['Berry ends in r, then y.', 'Change the y, then add the ending.'] },
-      { type: 'organizer', shape: 'compare', q: 'Level 2: Ima\'s jam chart.', cols: ['Change y to i', 'Keep the y'], rows: ['dry', 'fry'], cards: ['dried', 'drying', 'fried', 'frying'], say: 'Fill Ima\'s jam chart, one word in each *box*.', how: ['Look at the ending: ed or ing?', 'With ing, the y stays.'] },
+      { type: 'organizer', shape: 'compare', q: 'Level 2: Ima\'s kitchen chart.', cols: ['Change y to i', 'Keep the y'], rows: ['dry', 'fry'], cards: ['dried', 'drying', 'fried', 'frying'], say: 'Fill Ima\'s kitchen chart, one word in each *box*.', how: ['Look at the ending: ed or ing?', 'With ing, the y stays.'] },
       { type: 'sort', q: 'Last level: Ima\'s word list.', bins: ['Change y to i', 'Keep the y'], cards: [['fly + es', 0], ['fly + ing', 1], ['hurry + ed', 0], ['hurry + ing', 1], ['play + ed', 1], ['puppy + es', 0]], say: 'Sort each word: change the *y*, or keep it.', how: ['Look at the letter before the y.', 'A vowel before y keeps the y.'] }],
     done: '*Y* after a consonant turns to *i* before -es and -ed. *-ing* keeps it.',
     watch: undefined, oops: undefined, ways: undefined });
@@ -230,13 +230,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Read "gift". What does the g say?': 'Look at the letter after g.\nE, i or y: try juh first. Is it a word?\nIf not, try guh.',
     'Read "sponge". What does the g say?': 'Look at the letter after g.\nE, i or y: try juh first. Is it a word?\nIf not, try guh.' });
 
+  HOW('READ.PHON.L03.13', {
+    'Add -ing to "make". Which is right?': 'Look at the end of the word.\nDoes it end in a quiet e?\nWhat happens to a quiet e before an ending?',
+    'Add -ed to "hope". Which is right?': 'Look at the end of the word.\nDoes it end in a quiet e?\nWhat happens to a quiet e before an ending?',
+    'Add -ing to "shine". Which is right?': 'Look at the end of the word.\nDoes it end in a quiet e?\nWhat happens to a quiet e before an ending?',
+    'Add -ing to "hike". Which is right?': 'Look at the end of the word.\nDoes it end in a quiet e?\nWhat happens to a quiet e before an ending?',
+    'Add -ed to "wave". Which is right?': 'Look at the end of the word.\nDoes it end in a quiet e?\nWhat happens to a quiet e before an ending?',
+    'Add -ing to "slide". Which is right?': 'Look at the end of the word.\nDoes it end in a quiet e?\nWhat happens to a quiet e before an ending?' });
   HOW('READ.PHON.L03.14', {
-    'Add -ing to "run". Which is right?': 'Is the vowel short or long?\nHow many consonants come after it?\nShort vowel and one consonant: double it. If not, do not.',
-    'Add -ed to "stop". Which is right?': 'Is the vowel short or long?\nHow many consonants come after it?\nShort vowel and one consonant: double it. If not, do not.',
-    'Add -ing to "hope". Which is right?': 'Is the vowel short or long?\nHow many consonants come after it?\nShort vowel and one consonant: double it. If not, do not.',
-    'Add -ing to "swim". Which is right?': 'Is the vowel short or long?\nHow many consonants come after it?\nShort vowel and one consonant: double it. If not, do not.',
-    'Add -ed to "clap". Which is right?': 'Is the vowel short or long?\nHow many consonants come after it?\nShort vowel and one consonant: double it. If not, do not.',
-    'Add -ed to "help". Which is right?': 'Is the vowel short or long?\nHow many consonants come after it?\nShort vowel and one consonant: double it. If not, do not.' });
+    'Add -ing to "run". Which is right?': 'Does it end in a quiet e? Drop it first.\nIs the vowel short? How many consonants come after it?\nShort vowel and one consonant: double it.',
+    'Add -ed to "stop". Which is right?': 'Does it end in a quiet e? Drop it first.\nIs the vowel short? How many consonants come after it?\nShort vowel and one consonant: double it.',
+    'Add -ing to "hope". Which is right?': 'Does it end in a quiet e? Drop it first.\nIs the vowel short? How many consonants come after it?\nShort vowel and one consonant: double it.',
+    'Add -ing to "swim". Which is right?': 'Does it end in a quiet e? Drop it first.\nIs the vowel short? How many consonants come after it?\nShort vowel and one consonant: double it.',
+    'Add -ed to "clap". Which is right?': 'Does it end in a quiet e? Drop it first.\nIs the vowel short? How many consonants come after it?\nShort vowel and one consonant: double it.',
+    'Add -ed to "help". Which is right?': 'Does it end in a quiet e? Drop it first.\nIs the vowel short? How many consonants come after it?\nShort vowel and one consonant: double it.' });
   HOW('READ.PHON.L03.15', {
     'Add -es to "bunny". Which is right?': 'Which ending are you adding?\nWhat letter comes right before the y?\nA consonant, then -es or -ed: change y to i. If not, keep the y.',
     'Add -ed to "try". Which is right?': 'Which ending are you adding?\nWhat letter comes right before the y?\nA consonant, then -es or -ed: change y to i. If not, keep the y.',
