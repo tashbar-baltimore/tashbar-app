@@ -8,7 +8,7 @@
 - Word tiles to build a sentence in every lesson, plain table charts lesson after lesson, numbered order strips lesson after lesson (found by the fresh reviewer of the Grade 2 reading sample plan).
 - 3 choices that just ask the check question again (multiple choice in disguise; found by the reviewer of the Grade 2 place-value sample plan).
 
-**Shares so far** (the coordinator fills this in)
+**Shares so far** (the coordinator fills this in). 2026-11-29 05:16 UTC: Round 2 has just started; no Round 2 lessons (`style:`) are on main or in open pull requests yet, so there is nothing to count. Plan from the AVOID NOW list above.
 
 | | Most used | Share | Least used that builders should reach for |
 |---|---|---|---|
