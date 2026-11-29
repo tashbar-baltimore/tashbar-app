@@ -96,10 +96,11 @@
         say: 'Mistake Detective! Real past, or a mistake?', how: 'These verbs *change* instead of adding -ed.' },
       { type: 'cloze', t: 'Yesterday, Naftali ___ a cake to the siyum.', o: ['brought', 'bringed', 'brings'], a: 'brought', say: 'Fill the gap with the past of *bring*.', how: 'Bring → *brought*.' },
       { type: 'tiles', w: ['Last night,', 'we', 'sang', 'zemiros.'], extra: ['singed'], say: 'Build it with the past of *sing*.', how: 'Sing → *sang*.' },
-      { type: 'edit', t: 'Last Sukkos, Shmuli\u2019s family eated in the sukkah. Zeidy bringed his old lulav. We singed zemiros until late.',
-        fix: [{ at: 'eated', to: 'ate', o: ['eaten', 'eat'], why: 'Eat changes: ate.' }, { at: 'bringed', to: 'brought', o: ['brang', 'bring'], why: 'Bring is in the -ought family: brought.', hint: 'Say: Yesterday I...' },
-          { at: 'singed', to: 'sang', o: ['sung', 'sing'], why: 'Only the vowel changes: sing, sang.', hint: 'Sing, sang. Swim, swam.' }],
-        say: 'Fix Shmuli\u2019s *Sukkos* story. Find *three* mistakes.', how: 'Say *Yesterday I*... Does each verb sound right?' }],
+      { type: 'edit', t: 'Before Sukkos, Shmuli and Zeidy rided the bus. Zeidy buyed a beautiful esrog. Shmuli thinked it smelled like lemons.', hear: 'Before Sukkos, Shmuli and Zeidy rided the bus. Zeidy buyed a beautiful esrog. Shmuli thinked it smelled like lemons.',
+        fix: [{ at: 'rided', to: 'rode', o: ['ride', 'rides'], why: 'Only the vowel changes: ride, rode.', hint: 'Ride is like swim: swim, swam.' },
+          { at: 'buyed', to: 'bought', o: ['brought', 'buy'], why: 'Buy is in the -ought family: bought.', hint: 'Bring and buy sound close. Which is buy?' },
+          { at: 'thinked', to: 'thought', o: ['think', 'thinks'], why: 'Think is in the -ought family: thought.', hint: 'Say the chant: Bring, brought! Think...' }],
+        say: 'Fix the Sukkos story. Find three *past tense* *mistakes*.', how: 'Say *Yesterday I*... Does each verb sound right?' }],
     done: 'Not bringed: *brought*! Some verbs *change*: sang, swam, wrote, thought.' });
   NL('LANG.GRAM.L05.04', {
     hook: { kind: 'fact', pic: '🚚', t: 'Did you know? Describing words line up in a *secret order*.', q: 'Which sounds right?', o: ['a big old red truck', 'a red old big truck'],
