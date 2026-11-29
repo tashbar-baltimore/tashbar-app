@@ -48,13 +48,18 @@ module.exports = async function (pg, shots) {
     /* the area kind refuses each kind of bad data, and names it */
     [{ type: 'area' }, { type: 'area', w: 1, h: 1 }, { type: 'area', w: 6, h: 6 }, { type: 'area', shape: ['xx', 'x'] }, { type: 'area', shape: ['xo', 'xx'] }, { type: 'area', shape: ['xx', 'x.'], w: 2, h: 2 },
      { type: 'area', w: 3, h: 2, ask: 'guess' }, { type: 'area', shape: ['xx', 'x.'], ask: 'multiply' }, { type: 'area', w: 3, h: 2, o: ['6', '5'], a: '7' }, { type: 'area', w: 3, h: 2, o: ['6', '6'], a: '6' },
-     { type: 'area', shape: ['xx', 'x.'], sides: true }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
+     { type: 'area', shape: ['xx', 'x.'], sides: true }, { type: 'area', shape: ['x.', '.x'] }, { type: 'area', shape: ['xxx', '...'] }, { type: 'area', w: 7, h: 2 },
+     { type: 'area', w: 3, h: 2, unit_side: 'a very long side unit' }, { type: 'area', w: 3, h: 2, ask: 'none', o: ['6', '5'], a: '6' }, { type: 'area', w: 3, h: 2, a: '6' }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
     { const a = { type: 'area', w: 4, h: 3, unit: 'square feet' }, u = OBK.init(a); if (u.order.indexOf('12') < 0 || u.order.indexOf('7') < 0) out.bad.push('area: the choices must hold the area (12) and the add-the-sides mistake (7)');
       OBK.tap(a, u, 'sq', 999); if (Object.keys(u.on).length) out.bad.push('area: a square outside the shape could be covered');
       OBK.tap(a, u, 'sq', 0); OBK.tap(a, u, 'sq', 0); if (u.on[0]) out.bad.push('area: tapping a mat again did not lift it');
       [0, 1, 2, 3, 100, 101, 102, 103, 200, 201, 202, 203].forEach(k => OBK.tap(a, u, 'sq', k)); if (u.phase !== 'ask') out.bad.push('area: covering every square did not move on to the question');
       const wr = OBK.tap(a, u, 'pick', u.order.indexOf('7')); if (wr !== 'bump' || !/not the sides/.test(u.msg)) out.bad.push('area: adding the sides did not get its own Look again line');
       if (OBK.tap(a, u, 'pick', u.order.indexOf('12')) !== 'ok') out.bad.push('area: the right area was not accepted');
+      /* no generated wrong choice may be true: every size, both modes */
+      for (let w = 1; w <= 6; w++) for (let h = 1; h <= 8; h++) { if (w * h < 2 || w * h > 30) continue; ['count', 'multiply'].forEach(ask => { const d = { type: 'area', w, h, ask }; if (OBK.err(d, 'B23')) return; const st = OBK.init(d), right = ask === 'multiply' ? h + ' × ' + w + ' = ' + w * h : String(w * h);
+        st.order.forEach(o => { if (o === right) return; const v = ask === 'multiply' ? +o.split('=')[1] : +o; const true2 = ask === 'multiply' ? v === w * h : v === w * h; if (true2) out.bad.push('area: a wrong choice is also true for ' + w + 'x' + h + ' ' + ask + ': ' + o); }); }); }
+      { const e = { type: 'area', w: 4, h: 3 }, es = OBK.init(e); [0, 1, 2, 3, 100, 101, 102, 103, 200, 201, 202, 203].forEach(k => OBK.tap(e, es, 'sq', k)); OBK.tap(e, es, 'pick', es.order.indexOf('14')); if (!/edge around it/.test(es.msg)) out.bad.push('area: the edge mistake (14) did not get its own line'); }
       if (!(window.OB && OB.model && /cka-ac on/.test(OB.model({ type: 'area', shape: ['xxx', 'x..'], unit: 'square feet' })))) out.bad.push('area: the picture did not draw on a learn card'); }
     /* the graph refuses each kind of bad data, and names it */
     [{ type: 'graph', kind: 'pie', cats: ['A', 'B'], data: [1, 2] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [3, 4], scale: 2 },
@@ -107,6 +112,7 @@ module.exports = async function (pg, shots) {
       area: [{ type: 'area', w: 4, h: 3, unit: 'square feet', sides: true, unit_side: 'ft' }, null, 'ar'],
       areaL: [{ type: 'area', shape: ['xxxx', 'xx..', 'xx..'], unit: 'square units' }, null, 'ar'],
       areaMul: [{ type: 'area', w: 5, h: 2, ask: 'multiply' }, null, 'ar'],
+      areaWide: [{ type: 'area', w: 6, h: 2, unit: 'square feet', sides: true, unit_side: 'ft' }, null, 'ar'],
       orgPage: [{ type: 'organizer', shape: 'page', img: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'],
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
       fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
@@ -171,7 +177,7 @@ module.exports = async function (pg, shots) {
                     { do: ['organizer', 'cloze'], your: ['orgCompare', 'order', 'orgWeb', 'evidence', 'orgMountain'], wrongAt: { do0: 1, your2: 1, your4: 1 } },
                     { do: ['orgPage', 'cloze'], your: ['orgWeb', 'combine', 'organizer', 'parts', 'orgCompare'], wrongAt: { your0: 1, your4: 1 } },
                     { do: ['orgOneRow', 'cloze'], your: ['orgMountain', 'order', 'orgPage', 'evidence', 'organizer'], wrongAt: { do0: 1, your0: 1 } } ,
-                    { do: ['area', 'cloze'], your: ['areaL', 'order', 'areaMul', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1, your2: 1 } },
+                    { do: ['area', 'cloze'], your: ['areaL', 'order', 'areaMul', 'evidence', 'areaWide'], wrongAt: { do0: 1, your0: 1, your2: 1 } },
                     { do: ['graph', 'cloze'], your: ['grLine', 'order', 'grPic', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1, your2: 1 } },
                     { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } } ,
                     { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
