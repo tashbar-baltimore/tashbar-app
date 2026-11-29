@@ -69,6 +69,9 @@
    sequence  {type:'sequence', steps:[{pic:'apple-blossom-branch', cap:'Blossoms open', why:'...'}, ...], words:['In spring','Next','Later','Finally'], cycle:false}
              real pictures of a process (KIT-WISHLIST line 13): he puts each picture in its frame, in order (3-6 steps; cycle draws the way back
              to the start). m:{type:'sequence', ...} draws it in order, as a picture. Details at T.sequence below.
+   voice     {type:'voice', text:'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus:'scoops'}
+             read it out loud (KIT-WISHLIST line 14): he hears the reader, picks the good one of two readers, reads it, taps his hard words and hears them, reads it again.
+             " / " marks the scoops. The microphone is OFF until the HoS decides (TLCORE.voiceMic). Details at T.voice below.
    coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
              fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
    polygon   {type:'polygon', want:'pentagon'|'square'|..., cols:6, rows:5}   (KIT-WISHLIST 16)
@@ -1962,6 +1965,177 @@
   W.TLCORE.sequenceErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.sequence.err(m); };
   W.TLCORE.sequenceModel = function (m) { try { var bad = W.TLCORE.sequenceErr(m); if (bad) { try { console.warn('sequence picture: ' + bad); } catch (e) {} return ''; } css(); return T.sequence.view(m, { at: {}, sel: -1, ord: [] }, { still: true }); } catch (e) { return ''; } };
 
+  /* ---------- voice: hear a good reader, read it out loud, find the hard words, read it again (KIT-WISHLIST line 14, kit-4, 2026-11-29) ----------
+     {type:'voice', text:'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus:'scoops', tell:'Smooth scoops sound like talking!'}
+     Repeated reading with a model, the way a rebbe does it at the table, in 5 steps (a step bar shows where he is; the orange line says what to do now):
+     (1) LISTEN: he hears the reader (the words light up as they are read); "My turn" comes only when the reader has finished.
+     (2) WHICH ONE: he hears two readers, one good and one broken (with scoops: pauses in the middle of the scoops; without: a robot, word. by. word.)
+         and taps the good one. A wrong tap is a miss ("Listen again ..."): this is the step he can get wrong.
+     (3) READ: he reads it out loud and taps Done (a timer runs). (4) HARD WORDS: he taps every word that was hard for him and hears each one.
+     (5) READ AGAIN, and he sees both times side by side ("2 seconds faster!"). Faster than half a second a word (Grade 2-3; less for older boys) is not reading: he is asked
+     to read every word and tap Done again (a note, never a miss).
+     text = 3 to 40 words in English, read by the computer voice: never Hebrew, and leave out Yiddish and Hebrew words it says wrong (challah,
+     Zaidy, Shabbos). " / " marks the scoops (phrases): they show as groups, and the reader pauses there. focus (optional) = one tip:
+     scoops, marks (periods and question marks), feel (read it the way the person feels), pace, words. goal (optional) = seconds to beat on
+     the second read (3 to 120; for Grade 2 allow about a second a word). tell (optional) = a line shown at the end (12 words or fewer).
+     Put a 4+ word q (what to read for) so the READ panel says it.
+     THE MICROPHONE IS OFF (school decision, src/Pathfinder5.js "Stage C": recording a boy waits for the microphone permission and the parent
+     notice from the HoS). With TLCORE.voiceMic false (the default) nothing is recorded and the browser never asks for the microphone.
+     Only the HoS may turn it on. When on, each read is recorded in the page's memory only ("Hear mine" plays it back next to the reader);
+     nothing is ever saved or sent; the microphone stops when he taps Done, when the screen changes, and when the next voice activity starts. */
+  var V_TIPS = { scoops: 'Read each scoop together. Pause between scoops.', marks: 'Stop at a period. At a question mark, let your voice go up.', feel: 'Read it the way the person feels.', pace: 'Not too fast, not too slow: read like you talk.', words: 'Read every word just as it is written.' };
+  var VREC = { mr: null, stream: null, chunks: [], urls: {}, timer: 0, id: 0, lt: 0, safe: 0, watch: 0, drop: false, gen: 0, tok: 0, talking: false, tt: 0 };
+  function vToks(d) { var out = [], sc = 0; S(d.text).trim().split(/\s+/).forEach(function (w) { if (w === '/') { sc++; return; } out.push({ w: w, sc: sc }); }); return out; }
+  function vHasSc(d) { var t = vToks(d); return t.length && t[t.length - 1].sc > 0; }
+  /* the words as spoken: mode 'good' pauses at the scoops; 'bad' pauses in the middle of each scoop (or, with no scoops, a robot: word. by. word.) */
+  function vSpoken(d, mode) { var t = vToks(d), str = '', at = [], sc = vHasSc(d);
+    t.forEach(function (x, i) { var w = x.w;
+      if (i) { var p = t[i - 1], cut = mode === 'bad' ? (sc ? (i >= 2 && t[i - 1].sc !== t[i - 2].sc && p.sc === x.sc) : true) : p.sc !== x.sc;
+        if (mode === 'bad' && !sc) { str = str.replace(/[,.;:!?]?$/, '.') + ' '; } else str += (cut && !/[,.;:!?]$/.test(p.w)) ? ', ' : ' '; }
+      if (mode === 'bad' && sc) w = w.replace(/[,;:]$/, '');
+      at.push(str.length); str += w; });
+    return { str: str, at: at }; }
+  function vMin(d, band) { var per = band === 'M68' ? 0.3 : band === 'E45' ? 0.35 : 0.5; return Math.max(2, vToks(d).length * per); }   /* faster than this is not reading aloud (Grade 2: about 120 words a minute is already quick) */
+  function vMicOn() { return !!(W.TLCORE && W.TLCORE.voiceMic === true && W.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && W.MediaRecorder); }
+  function vKill() { try { if (VREC.mr && VREC.mr.state !== 'inactive') VREC.mr.stop(); } catch (e) {} try { if (VREC.stream) VREC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} VREC.mr = null; VREC.stream = null; }
+  function vRefresh() { try { var b = document.querySelector('[data-obk="vtick"]'); if (b) b.click(); } catch (e) {} }
+  function vLight(i) { try { Array.prototype.forEach.call(document.querySelectorAll('.cka-vw'), function (el) { el.classList.toggle('on', +el.getAttribute('data-i') === i); }); } catch (e) {} }
+  function vHush() { VREC.gen++; clearTimeout(VREC.lt); clearTimeout(VREC.safe); try { speechSynthesis.cancel(); } catch (e) {} vLight(-1); }   /* the reader stops and no word stays lit */
+  /* when the voice screen is gone (Next, Back, a new lesson), the reader stops talking and the microphone stops */
+  function vWatch() { clearInterval(VREC.watch); VREC.watch = setInterval(function () { if (document.querySelector('.cka-vtext')) return; clearInterval(VREC.watch); VREC.gen++; clearTimeout(VREC.lt); clearTimeout(VREC.safe); if (VREC.talking) { VREC.talking = false; try { speechSynthesis.cancel(); } catch (e) {} } vKill(); }, 400); }   /* cancel only our own reader: the next screen may already be reading its line */
+  function vModel(d, mode, done) {   /* mode 'good' | 'bad' | a word number (one hard word); done() runs when the reader has finished */
+    vHush(); vWatch();
+    if (typeof mode === 'number') { VREC.talking = true; clearTimeout(VREC.tt); VREC.tt = setTimeout(function () { VREC.talking = false; }, 2500); return speakIt(vToks(d)[mode].w.replace(/[^A-Za-z0-9'\-]/g, '')); }
+    var sp = vSpoken(d, mode), n = sp.at.length, seen = false, k = -1, fin = false, gen = VREC.gen;   /* an old reading (gen changed) never lights a word again */
+    VREC.talking = true;
+    var end = function () { if (fin || gen !== VREC.gen) return; fin = true; VREC.talking = false; clearTimeout(VREC.lt); clearTimeout(VREC.safe); vLight(-1); if (done) done(); };
+    var wait = function () { if (gen !== VREC.gen) return; var sp = false; try { sp = speechSynthesis.speaking; } catch (e) {} if (sp) VREC.lt = setTimeout(wait, 300); else end(); };   /* the lights ran out first: wait for the voice */
+    var step = function () { if (gen !== VREC.gen) return; k++; if (k >= n) { vLight(-1); wait(); return; } vLight(k); VREC.lt = setTimeout(step, mode === 'bad' && !vHasSc(d) ? 650 : 420); };
+    try { var u = new SpeechSynthesisUtterance(sp.str); u.rate = .85;
+      u.onboundary = function (e) { if (gen !== VREC.gen || (e.name && e.name !== 'word')) return; if (!seen) { seen = true; clearTimeout(VREC.lt); } var j = 0; while (j + 1 < n && sp.at[j + 1] <= e.charIndex) j++; vLight(j); };
+      u.onend = end; u.onerror = function () { if (!seen && k < 0) { clearTimeout(VREC.lt); step(); } };
+      speechSynthesis.speak(u); } catch (e) {}
+    VREC.lt = setTimeout(function () { if (!seen && k < 0) step(); }, 700);
+    VREC.safe = setTimeout(end, 2500 + n * 700); }   /* a voice that never says "finished" still lets him go on */
+  T.voice = {
+    err: function (d) {
+      if (d.he) return 'Hebrew reading needs a recorded reader (no computer voice); not in voice yet';
+      if (typeof d.text !== 'string' || !d.text.trim()) return 'text must be the words he reads out loud';
+      if (/[֐-׿]/.test(d.text)) return 'text has Hebrew letters: the computer voice cannot read them';
+      var raw = d.text.trim().split(/\s+/), t = vToks(d);
+      if (t.length < 3 || t.length > 40) return 'text must be 3 to 40 words';
+      if (raw[0] === '/' || raw[raw.length - 1] === '/') return 'a scoop mark (" / ") goes between words, never first or last';
+      for (var i = 1; i < raw.length; i++) if (raw[i] === '/' && raw[i - 1] === '/') return 'two scoop marks in a row';
+      if (/[^\s]\/|\/[^\s]/.test(d.text)) return 'a scoop mark needs a space on each side (" / ")';
+      if (t.some(function (x) { return !/[A-Za-z]/.test(x.w); })) return 'every word needs letters (write numbers as words: three, not 3; no lone dash or mark)';
+      if (/[^\x00-\x7F\u2018\u2019\u201C\u201D]/.test(d.text)) return 'text must be plain English letters (no accents or emoji): the reader says them wrong';
+      if (t.some(function (x) { return x.w.length > 24; })) return 'a word is too long';
+      if (d.focus != null && !V_TIPS[d.focus]) return 'focus must be one of ' + Object.keys(V_TIPS).join(', ');
+      if (d.goal != null && !(d.goal === +d.goal && d.goal % 1 === 0 && d.goal >= 3 && d.goal <= 120)) return 'goal must be whole seconds from 3 to 120';
+      if (d.goal != null && d.goal < vMin(d)) return 'goal is shorter than anyone can read it (half a second a word)';
+      if (d.focus === 'scoops' && !vHasSc(d)) return 'focus scoops needs scoop marks (" / ") in text';
+      if (d.focus === 'marks' && !/[.?!]/.test(d.text)) return 'focus marks needs a period, question mark or ! in text';
+      if (/\bbites?\b/i.test(S(d.text) + ' ' + S(d.tell))) return 'never the word "bite" where a boy sees it';
+      if (d.tell != null && (!S(d.tell).trim() || sqWc(d.tell) > 12)) return 'tell must be a short line (12 words or fewer)';
+      return ''; },
+    init: function (d) { vKill(); vHush(); Object.keys(VREC.urls).forEach(function (k) { (VREC.urls[k] || []).forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); }); VREC.urls = {};
+      VREC.id++; return { vid: VREC.id, step: 0, heard: false, play: '', h: {}, good: Math.random() < 0.5 ? 0 : 1, off: {}, rec: false, t0: 0, sec: [], hard: {}, prac: {}, nomic: !vMicOn() }; },
+    say: function () { return 'Listen to the reader read it.'; },
+    sayNow: function (d, s) { if (s.over) return ''; var sc = vHasSc(d);   /* the orange line follows the step he is on */
+      if (s.step === 1) return sc ? 'Hear both readers. Tap the one with good scoops.' : 'Hear both readers. Tap the one that sounds like talking.';
+      if (s.step === 2) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Tap Start. Then read it out loud.';
+      if (s.step === 3) return Object.keys(s.hard).some(function (k) { return s.hard[k]; }) ? 'Hear each hard word. Say it after the reader.' : 'Tap each word that was hard for you.';
+      if (s.step === 4) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Tap Read it again. Make it smoother this time.';
+      return ''; },
+    how: function (d) { return (d.focus ? V_TIPS[d.focus] + ' ' : '') + 'Hear it, then read it. Tap the words that were hard. Read it again.'; },
+    label: function (d) { return 'Read out loud: ' + vToks(d).slice(0, 4).map(function (x) { return x.w; }).join(' ') + ' ...'; },
+    view: function (d, s, c) { c = c || {}; var t = vToks(d), st = s.over ? 5 : s.step, i, h = '';
+      var names = ['Listen', 'Which one?', 'Read', 'Hard words', 'Read again'];
+      h += '<div class="cka-voice' + (st === 3 ? ' pickstep' : '') + '"><ol class="cka-vsteps" aria-label="Steps">' + names.map(function (nm, j) { return '<li class="' + (j < st ? 'done' : j === st ? 'now' : '') + '"' + (j === st ? ' aria-current="step"' : '') + '><b>' + (j < st ? '✓' : (j + 1)) + '</b><span>' + nm + '</span></li>'; }).join('') + '</ol>';
+      if (d.focus && (st === 2 || st === 4)) h += '<p class="cka-vtip">💡 ' + E(V_TIPS[d.focus]) + '</p>';
+      h += '<div class="cka-vtext' + (s.rec ? ' rec' : '') + (st === 3 ? ' pick' : '') + '">';
+      var sc = -1;
+      for (i = 0; i < t.length; i++) { if (t[i].sc !== sc) { if (sc >= 0) h += '</span>'; sc = t[i].sc; h += '<span class="cka-vsc">'; }
+        if (st === 3) h += '<button type="button" class="cka-vw' + (s.hard[i] ? ' hard' : '') + '" data-obk="word" data-k="' + i + '" data-i="' + i + '" aria-pressed="' + !!s.hard[i] + '">' + E(t[i].w) + '</button>';
+        else h += '<span class="cka-vw' + (s.hard[i] && st > 3 ? ' was' : '') + '" data-i="' + i + '">' + E(t[i].w) + '</span>'; }
+      h += '</span></div>';
+      var mine = function (n) { return (VREC.urls[s.vid] || [])[n] ? '<button type="button" class="obk-btn" data-obk="mine" data-k="' + n + '">▶ Hear mine' + (n ? ' (2nd)' : '') + '</button>' : ''; };
+      var hearing = function (who) { return s.play === who ? ' aria-busy="true"' : ''; };
+      h += '<div class="cka-vbar">';
+      if (st === 0) h += '<button type="button" class="obk-btn' + (s.heard ? '' : ' obk-pri') + '" data-obk="model"' + hearing('good') + '>🔊 ' + (s.play === 'good' ? 'Listening ...' : s.heard ? 'Hear it again' : 'Hear the reader') + '</button>' + (s.heard ? '<button type="button" class="obk-btn obk-pri" data-obk="go">Next: two readers ➜</button>' : '');
+      else if (st === 1) { var both = s.h[0] && s.h[1];
+        h += [0, 1].map(function (j) { return '<span class="cka-vab' + (s.off[j] ? ' off' : '') + '"><button type="button" class="obk-btn" data-obk="ab" data-k="' + j + '"' + hearing('ab' + j) + '>🔊 Reader ' + (j + 1) + (s.h[j] ? ' ✓' : '') + '</button>' +
+          (both ? '<button type="button" class="obk-btn obk-pri' + (c.hint && Object.keys(s.off).length && j === s.good ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>This one</button>' : '') + '</span>'; }).join('');
+        if (!both) h += '<p class="cka-vnote">Hear Reader 1 and Reader 2.</p>'; }
+      else if (st === 2 || st === 4) {
+        if (s.rec) h += '<span class="cka-vt" aria-live="off">' + Math.floor((Date.now() - s.t0) / 1000) + ' s</span><button type="button" class="obk-btn obk-pri" data-obk="stop">■ Done</button>';
+        else h += '<button type="button" class="obk-btn obk-pri" data-obk="go">' + (s.nomic ? '📖 ' : '🎙 ') + (st === 2 ? 'Start' : 'Read it again') + '</button>'; }
+      else if (st === 3) { var hk = Object.keys(s.hard).filter(function (k) { return s.hard[k]; }), left = hk.filter(function (k) { return !s.prac[k]; }).length;
+        h += '<span class="cka-vt">1st read: ' + s.sec[0] + ' s</span>' + mine(0);
+        h += hk.map(function (k) { return '<button type="button" class="obk-btn' + (s.prac[k] || !c.hint ? '' : ' obk-pulse') + '" data-obk="vsay" data-k="' + k + '">🔊 ' + E(t[+k].w.replace(/[^A-Za-z0-9'\-]/g, '')) + (s.prac[k] ? ' ✓' : '') + '</button>'; }).join('');
+        h += '<button type="button" class="obk-btn obk-pri" data-obk="next"' + (left ? ' disabled' : '') + '>' + (hk.length ? (left ? 'Hear each one first' : 'Next ➜') : 'No hard words ➜') + '</button>'; }
+      else { var a = s.sec[0], b = s.sec[1];
+        h += '<span class="cka-vres"><b>1st read</b>' + a + ' s</span><span class="cka-vres"><b>2nd read</b>' + b + ' s</span>' + mine(0) + mine(1) + '<button type="button" class="obk-btn" data-obk="model">🔊 The reader</button>';
+        var sum = (d.goal && b <= d.goal ? 'You beat the goal (' + d.goal + ' s). ' : d.goal ? 'Goal: ' + d.goal + ' s. ' : '') + (d.tell ? S(d.tell) : '');
+        h += '<p class="cka-vsum">' + E(sum.trim() || 'You read it two times!') + '</p>'; }
+      h += '</div></div><button type="button" class="cka-vtick" data-obk="vtick" hidden aria-hidden="true" tabindex="-1"></button>';
+      return h; },
+    mount: function (root, d, s) { clearInterval(VREC.timer); if (s.vid !== VREC.id) { vKill(); vHush(); }
+      if (s.rec && !s.over) VREC.timer = setInterval(function () { var el = root.querySelector('.cka-vt'); if (!el || !s.rec) { clearInterval(VREC.timer); return; } el.textContent = Math.floor((Date.now() - s.t0) / 1000) + ' s'; }, 250); },
+    overTaps: ['model', 'mine', 'vtick'],   /* still work on the finished screen (src/OneBite.html kitTap) */
+    tap: function (d, s, a, k, drop, c) { var t = vToks(d), vid = s.vid, band = (c && c.band) || 'B23';
+      var fin = function (f) { return function () { if (VREC.id !== vid) return; s.play = ''; f(); vRefresh(); }; };
+      if (a === 'vtick') return;
+      if (s.over && a !== 'model' && a !== 'mine' && a !== 'vtick') return;
+      if (a === 'model') { s.play = 'good'; vModel(d, 'good', fin(function () { s.heard = true; })); return; }
+      if (a === 'ab') { var j = +k; if (s.step !== 1 || !(j === 0 || j === 1)) return; s.play = 'ab' + j; vModel(d, j === s.good ? 'good' : 'bad', fin(function () { s.h[j] = 1; })); return; }
+      if (a === 'pick') { var p = +k; if (s.step !== 1 || !(s.h[0] && s.h[1]) || s.off[p]) return; vHush(); s.play = '';
+        if (p === s.good) { s.step = 2; return; }
+        s.off[p] = 1; s.msg = vHasSc(d) ? 'Listen again. That reader stopped in the middle of a scoop.' : 'Listen again. That reader sounds like a robot.'; return 'miss'; }
+      if (a === 'mine') { var u = (VREC.urls[s.vid] || [])[+k]; if (u) try { vHush(); new Audio(u).play(); } catch (e) {} return; }
+      if (a === 'go') { if (s.step === 0) { if (!s.heard) return; vHush(); s.play = ''; s.step = 1; return; }
+        if (s.step !== 2 && s.step !== 4) return; vHush(); s.play = '';
+        if (!s.nomic) { var n = s.step === 2 ? 0 : 1, tok = ++VREC.tok;   /* the microphone only when the HoS turned it on (TLCORE.voiceMic); one token for each Start */
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+            if (VREC.id !== vid || !s.rec || tok !== VREC.tok) { stream.getTracks().forEach(function (x) { x.stop(); }); return; }   /* he tapped Done (or left) before the browser answered */
+            VREC.stream = stream; VREC.chunks = []; VREC.drop = false; var mr = VREC.mr = new MediaRecorder(stream);
+            mr.ondataavailable = function (e) { if (e.data && e.data.size) VREC.chunks.push(e.data); };
+            mr.onstop = function () { var keep = !VREC.drop; try { var bl = new Blob(VREC.chunks, { type: mr.mimeType || 'audio/webm' }); if (keep && VREC.id === vid && bl.size) { (VREC.urls[vid] = VREC.urls[vid] || [])[n] = URL.createObjectURL(bl); } } catch (e) {} try { stream.getTracks().forEach(function (x) { x.stop(); }); } catch (e) {} if (keep) vRefresh(); };
+            mr.start(); vWatch(); })
+            ['catch'](function () { s.nomic = true; vRefresh(); }); }
+        s.rec = true; s.t0 = Date.now(); s.msg = ''; vWatch(); return; }
+      if (a === 'stop') { if (!s.rec) return; var sec = Math.round((Date.now() - s.t0) / 100) / 10; VREC.tok++;
+        if (sec < vMin(d, band)) { s.rec = false; VREC.drop = true; vKill(); s.msg = 'Too fast! Read every word out loud. Then tap Done.'; return; }
+        s.rec = false; try { if (VREC.mr && VREC.mr.state !== 'inactive') VREC.mr.stop(); } catch (e) {}
+        if (s.step === 2) { s.sec[0] = sec; s.step = 3; return; }
+        s.sec[1] = sec; s.step = 5; if (d.tell) s.msg = S(d.tell); return 'ok'; }
+      if (a === 'word') { if (s.step !== 3) return; var i = +k; if (!(i >= 0 && i < t.length)) return; s.hard[i] = !s.hard[i]; if (!s.hard[i]) delete s.prac[i]; return; }
+      if (a === 'vsay') { if (s.step !== 3 || !s.hard[+k]) return; vModel(d, +k); s.prac[+k] = 1; return; }
+      if (a === 'next') { if (s.step !== 3) return; var left = Object.keys(s.hard).filter(function (x) { return s.hard[x] && !s.prac[x]; }); if (left.length) { s.msg = 'Hear each hard word first. Say it after the reader.'; return; } s.step = 4; return; } },
+    solve: function (d, s) { vKill(); vHush(); s.rec = false; s.play = ''; if (s.sec[0] == null) s.sec[0] = Math.round(vMin(d) * 2); if (s.sec[1] == null) s.sec[1] = s.sec[0]; s.step = 5; }
+  };
+  CSS += '.cka-voice{display:flex;flex-direction:column}.cka-vsteps{list-style:none;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 auto 10px;padding:0}' +
+    '.cka-vsteps li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:#F1F4F9;color:#6A7891;font-weight:800;font-size:14px}' +
+    '.cka-vsteps b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#D9E1EE;color:#4B5B78;font-size:13px}' +
+    '.cka-vsteps li.now{background:#EAF1FF;color:#2A54A8;box-shadow:0 0 0 2px #3B6FD8}.cka-vsteps li.now b{background:#3B6FD8;color:#fff}.cka-vsteps li.done{color:#1E7A46}.cka-vsteps li.done b{background:#3FA36B;color:#fff}' +
+    '.cka-vtip{max-width:720px;margin:0 auto 8px;font-weight:800;font-size:16px;color:#7A5A12;text-align:center}' +
+    '.cka-vtext{max-width:760px;margin:0 auto;padding:12px 16px;border-radius:16px;background:#FFFDF6;border:3px solid #F0D58A;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-weight:800;font-size:28px;line-height:1.5;color:#1F2A44}' +
+    '.cka-vtext.rec{border-color:#D9534F;box-shadow:0 0 0 5px rgba(217,83,79,.15)}' +
+    '.cka-vsc{display:inline-flex;flex-wrap:wrap;gap:0 9px;padding:0 6px;border-bottom:4px solid #F0D58A;border-radius:4px}' +
+    '.cka-vw{border-radius:8px;padding:0 2px;transition:background .15s}.cka-vw.on{background:#FFE08A}.cka-vw.was{text-decoration:underline 3px #E0AE4F}' +
+    '.cka-vtext.pick{gap:6px 18px;line-height:1.3}.cka-vtext.pick .cka-vsc{gap:6px}.cka-vtext.pick .cka-vw{all:unset;box-sizing:border-box;min-height:46px;min-width:44px;padding:0 8px;border-radius:10px;border:2px solid #E4DED2;background:#fff;cursor:pointer;text-align:center}' +
+    '.cka-vtext.pick .cka-vw.hard{background:#FFE7E0;border-color:#D9534F;color:#A33A2C}.cka-vtext.pick .cka-vw:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
+    '.cka-vbar{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:center;margin:12px auto 0;max-width:760px}' +
+    '.cka-vab{display:inline-flex;flex-direction:column;gap:6px;align-items:stretch;padding:6px;border-radius:16px;background:#F1F4F9}.cka-vab.off{opacity:.55}' +
+    '.cka-vnote{flex-basis:100%;text-align:center;margin:0;font-weight:700;font-size:15px;color:#4B5B78}' +
+    '.cka-vt{font-weight:900;font-size:20px;color:#2A54A8;text-align:center}' +
+    '.cka-vres{display:grid;gap:0;padding:4px 14px;border-radius:14px;background:#F1F4F9;font-weight:900;font-size:22px;line-height:1.2;color:#1F2A44;text-align:center}' +
+    '.cka-vres b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4B5B78}.cka-vres.up{background:#E7F6EC;color:#1E7A46}' +
+    '.cka-vsum{flex-basis:100%;text-align:center;margin:0;font-weight:900;font-size:18px;color:#1E7A46}' +
+    '@media (max-width:640px){.cka-vtext{font-size:19px;line-height:1.35;gap:4px 12px;padding:8px}.cka-vsc{gap:0 6px;padding:0 3px}.cka-vsteps{margin-bottom:6px}.cka-vsteps li{font-size:13px;padding:3px}.cka-vsteps li:not(.now) span{display:none}.cka-vsteps li.now{padding-right:10px}' +
+    '.cka-vtext.pick{font-size:18px;gap:4px}.cka-vtext.pick .cka-vsc{display:contents}.cka-vtext.pick .cka-vw{min-height:44px;padding:0 6px}.cka-vsteps{display:none}.cka-voice.pickstep .cka-vt{display:none}.cka-vbar{order:-1;margin:0 auto 8px}.cka-vtip{display:none}.cka-vsum{font-size:16px}}';
+  W.TLCORE = W.TLCORE || {}; W.TLCORE.voiceSpoken = vSpoken;   /* for the tests: the good and the broken reader's words */
+  if (W.TLCORE.voiceMic == null) W.TLCORE.voiceMic = false;   /* the microphone stays OFF until the HoS decides (see voice above) */
   /* ---------- coins: tap (or drag) coins into the purse to make an amount; drawn coins, not emoji (KIT-WISHLIST line 11, kit-4) ----------
      Ported from the 2026-11-22 start on branch claude/ob-kit-coins. {type:'coins', total:37, coins:['q','d','n','p'], fewest:false}; 'D' = a dollar bill. */
 const COIN={p:{v:1,name:'penny',r:19,fill:'#C8834A',ring:'#8F552A',edge:'smooth'},n:{v:5,name:'nickel',r:21,fill:'#CDD1D7',ring:'#7D848E',edge:'smooth'},d:{v:10,name:'dime',r:17,fill:'#DDE1E6',ring:'#8D949E',edge:'reeded'},
