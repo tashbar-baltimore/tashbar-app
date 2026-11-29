@@ -424,7 +424,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   else if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
   else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
   const inner='<div class="obk-top"><div class="ob-tag">'+tag+'</div>'+stars+'</div>'+(d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'')+
-    (d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<h2 class="ob-q obk-say">'+words+'</h2>'+how+
+    (d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+(nf&&d.m?model(d.m):'')+'<h2 class="ob-q obk-say">'+words+'</h2>'+how+
     '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+fb;
   let btn='';
   if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
