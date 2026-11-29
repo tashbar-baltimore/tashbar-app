@@ -74,3 +74,12 @@ REQUIRED and fixed:
 - .03 the same letter three times → the label letter is to Bubby (a warm hat), Try 1 is Avi's letter to Uncle Shlomo (a siddur).
 - .03 Try 3 had the instruction twice → the top line is the story ("Bubby and Zeidy sent you a new game."), the orange line the one instruction.
 Optional taken: the hook postcard is one line (the question shows on a Chromebook); the move says "Say each word"; the label's body is called "the body" in its tell; learn 2 shows ❌ Your Grandson, beside ✅ Your grandson,.
+
+## Lesson review round 2 (a new fresh reviewer) and fixes
+No wrong answer key. Scores .02: 4 4 4 4 4 4 5 4 4 4 3, fun 3. .03: 3 4 4 3 4 4 5 5 5 4 3, fun 3.
+REQUIRED and fixed:
+1. .03 Try 3 (write) never asked for a comma → replaced by `findall` on a new letter (Dovid to Rabbi Katz): "Tap each line that needs a comma." (Dear Rabbi Katz, With thanks; not the message, "Thank you!", or the name). .03 learn 3 is now a guided `cloze` "With love___" (, . ?) so the learn sort and the find screen are not the same job. Real making in .03: label, dictation (the edit screen joins when the kit is DONE).
+2. .03 Try 2 How line 1 helps alone now: "Only the first word gets a capital."
+3. .02 Show me 1 showed a July calendar for Shavuos: the shared keyword picture for calendar/week/month/year (src/Pictures.html) is now 🗓️ (no date on it) instead of 📅 (which shows July 17), for every lesson.
+4. .02 learn 1 table's last row sat under the Next bar → the street row is gone (street is taught by Who's right and the chart), so "Sunny Day juice" shows.
+Optional taken: the chart's How line 1 is "Find a special name for each plain word."
