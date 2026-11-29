@@ -631,7 +631,7 @@
           ' style="' + (!L.img ? (x.l[0] > 50 ? 'right:1%' : 'left:1%') + ';transform:translateY(-50%);max-width:60%' : (x.l[0] > 50 ? 'right:' + (100 - x.l[0]).toFixed(2) + '%;transform:translate(50%,-50%)' : 'left:' + x.l[0].toFixed(2) + '%') + ';max-width:' + mw.toFixed(1) + '%') + ';top:' + x.l[1].toFixed(2) + '%" aria-label="spot ' + (i + 1) + (on ? ': ' + E(x.n) : ', empty') + '">' + (on ? '✓ ' + E(x.n) : (i + 1)) + '</button>'; }).join('');
       var w = Math.min(100, 44 * L.W / L.H);
       var pic = (L.img ? '<img src="' + E(L.img) + '" alt="' + E(L.alt) + '" draggable="false">' : '') + '<svg viewBox="0 0 ' + L.W + ' ' + L.H + '"' + (L.img ? ' class="over" aria-hidden="true"' : ' role="img" aria-label="' + E(L.alt) + '"') + '>' + g + '</svg>';
-      return pool + top + '<div class="cka-lb" style="width:min(100%,680px,' + w.toFixed(1) + 'vh)">' + pic + pins + '</div>' +
+      return pool + top + '<div class="cka-lb" data-ar="' + (L.W / L.H).toFixed(4) + '" style="width:min(100%,680px,' + w.toFixed(1) + 'vh)">' + pic + pins + '</div>' +
         '<p class="obk-count sm" aria-live="polite">Labeled ' + got + ' of ' + n + '</p>'; },
     tap: function (d, s, a, k, drop) { var sp = lbSpots(d), n = sp.length;
       var place = function (j, i) { var x = s.pool[j]; if (!x || s.used[j] || s.at[i] != null || !(i >= 0 && i < n)) return; s.sel = -1; s.ssel = -1;
@@ -639,6 +639,12 @@
         s.bad = j; s.msg = x.i < 0 ? '“' + x.t + '” is not a part of this picture. Look again and try another label.' : 'Not that spot. ' + (sp[x.i].h || 'Look where each line points, then try again.'); return 'bump'; };
       if (a === 'lab') { var j = +k; if (s.used[j]) return; if (drop && drop.a === 'spot') return place(j, +drop.k); if (s.ssel >= 0) return place(j, s.ssel); s.bad = -1; s.sel = s.sel === j ? -1 : j; return; }
       if (a === 'spot') { var i = +k; if (s.at[i] != null) return; if (s.sel >= 0) return place(s.sel, i); s.bad = -1; s.ssel = s.ssel === i ? -1 : i; return; } },
+    /* on a wide screen the whole picture fits above the footer, so he never scrolls between a label and its pin (the player may show the kit larger, so measure) */
+    mount: function (root) { var el = root && root.querySelector && root.querySelector('.cka-lb'); if (!el || W.innerWidth < 700) return;
+      var r = el.getBoundingClientRect(), z = el.offsetWidth ? r.width / el.offsetWidth : 1, ar = +el.getAttribute('data-ar') || 1.4, f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect();
+      var bot = Math.min(W.innerHeight, fr && fr.top > r.top ? fr.top : W.innerHeight) - 14, room = bot - r.top - 30;
+      if (r.top < 0 || room <= 0 || r.height <= room) return;
+      el.style.width = 'min(100%,' + Math.max(300, Math.round(room / z * ar)) + 'px)'; },
     solve: function (d, s) { s.pool.forEach(function (x, j) { if (x.i >= 0) { s.at[x.i] = j; s.used[j] = 1; } }); s.sel = -1; s.ssel = -1; }
   };
   CSS += '.cka-lb{position:relative;margin:6px auto 0;max-width:100%;border-radius:14px;overflow:hidden;border:3px solid #1F2A44;box-sizing:border-box;background:#fff;touch-action:manipulation}' +
