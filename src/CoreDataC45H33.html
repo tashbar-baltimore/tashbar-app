@@ -595,8 +595,8 @@
 
   NL('READ.LIT.L06.37', function (b, D, Y) {
     b.hook = { kind: 'secret', pic: '⚓', t: 'A pencil note in an old log: "S.G. 1971. This light saved my life."',
-      q: 'Who is S.G.?', o: ['A keeper from 1904', 'Shimon Gold', 'The Coast Guard'],
-      pay: '*Shimon Gold*! Now he tells his own story, with *I* and *my*.' };
+      q: 'Who is S.G.?', o: ['A sailor', 'A keeper', 'A cook'],
+      pay: 'A sailor: *Shimon Gold*! Now he tells his own story, with *I* and *my*.' };
     var M = D[1]; delete M.why; M.say = 'What could he know down in the *engine room*?'; M.how = 'He was *below deck*. What could he see and hear there?';
     b.learn = [
       { t: 'Read Chapter 8. Who is *telling* the story now?', act: { type: 'read', text: 'C45.B5.08',
@@ -604,18 +604,18 @@
       { t: '*I* and *my*: a *first-person narrator*.', act: { type: 'sort', bins: ['First person (I, my)', 'Third person (he, his)'],
         cards: [['"I loved the engines."', 0], ['"My hands were shaking."', 0], ['Reb Shimon took off his glasses.', 1], ['He closed his sefer.', 1]],
         say: 'Who is talking? Sort each line.', how: 'Look for *I* and *my*. Then the teller is in the story.' } },
-      { t: 'He tells only what *he* could *know*.', act: M },
+      { t: '*Feelings* are not *facts*. He knows only what he saw.', act: M },
       { who: { q: '"My hands were *shaking*." What does that show?', o: [['Eli', 'The engine shook the room.'], ['Moshe', 'He was afraid.']], a: 1,
         why: 'He never says *afraid*. His *hands* show it.' } }];
-    b.play = [Y[0], Y[1], Y[4], Y[5],
-      { type: 'evidence', q: 'New text! Which lines show he was nervous?', p: ['I told everyone the test was easy.', 'But I checked my answers five times.', 'Then I chewed my pencil until it broke.', 'Rebbe smiled and handed back the papers.'], a: [1, 2],
+    b.play = [Y[0], Y[1], Y[3], Y[4],
+      { type: 'evidence', q: 'New text! Which lines show he was nervous?', p: ['The test was on Tuesday morning.', 'I checked my answers five times.', 'Then I chewed my pencil until it broke.', 'Rebbe smiled and handed back the papers.'], a: [1, 2],
         look: 'a feeling he never says', say: 'Tap the lines that show a *feeling* he never says.', how: 'He never says "nervous." What do his *actions* show?',
         why: { q: 'Can he tell us why Rebbe smiled?', o: ['No, he can only tell what he saw', 'Yes, he knows everything', 'Yes, Rebbe told him'], a: 'No, he can only tell what he saw' } }];
     b.done = '*S.G.* was Shimon Gold! He told it with *I*: his *feelings*, and only what he knew.'; });
 
   NL('READ.LIT.L06.38', function (b, D, Y) {
     b.hook = { kind: 'wouldyou', pic: '🎣', t: 'Same storm, two seats: the lighthouse window, or the drifting boat.',
-      q: 'Which seat would you pick to know the boat\'s story?', o: ['The lighthouse window', 'The drifting boat'],
+      q: 'Which seat would you pick to see the engine die?', o: ['The lighthouse window', 'The drifting boat'],
       pay: 'The *boat*! Another *narrator* adds what only *he* could know.' };
     var E = Y[0]; delete E.why; E.say = 'Tap the sentence only the *captain* could tell.'; E.how = 'Which one needs you to be *on the boat*?';
     b.learn = [
@@ -648,10 +648,10 @@
       { who: { q: 'The newspaper never mentions the boys. Is it *wrong*?', o: [['Shloimy', 'Yes, it is wrong'], ['Ari', 'Not wrong, it leaves things out']], a: 1,
         why: 'Leaving out is not *wrong*. It is *not the whole story*.' } }];
     b.play = [
-      { type: 'sort', mis: true, bins: ['Labeled right', 'Mistake'], cards: [['Captain\'s story: firsthand', 0], ['Bay Courier: secondhand', 0], ['Bay Courier: firsthand', 1], ['Keeper\'s log: secondhand', 1]],
+      { type: 'sort', mis: true, bins: ['Labeled right', 'Mistake'], cards: [['Captain\'s story: firsthand', 0], ['Coast Guard spokesman\'s words, retold in the paper: secondhand', 0], ['Captain\'s story: secondhand', 1], ['Reporter\'s article: firsthand', 1]],
         say: 'Mistake Detective: is each account labeled right?', how: 'Was the writer *there*? Firsthand. Heard it later? *Secondhand*.',
-        why: { q: 'Why is the Bay Courier secondhand?', o: ['The reporter heard it on the phone', 'It is printed', 'It is short'], a: 'The reporter heard it on the phone' } },
-      Y[2], Y[1], Y[4],
+        why: { q: 'Why is the captain\'s story firsthand?', o: ['He was on the boat that night', 'He told it out loud', 'He is a captain'], a: 'He was on the boat that night' } },
+      Y[2], Y[1], Y[3],
       { type: 'listen', q: 'New accounts! Where do they differ?', hear: 'Account A: The bus came at 8:05. It was the yellow bus, and it was raining. Account B: The yellow bus came at 8:20, in the rain. Where do they differ?',
         o: ['the clock time', 'the color of the bus', 'the weather'], a: 'the clock time',
         say: 'New accounts! Where do they *differ*?', how: 'Check each *fact* in both accounts.',
@@ -662,18 +662,18 @@
     b.hook = { kind: 'fact', pic: '🔥', t: 'The Great Fire burned over fifteen hundred buildings. The keeper wrote twelve words.',
       q: 'Why did he write so few words?', o: ['He was lazy', 'He could see only a glow', 'He did not care'],
       pay: 'He was *five miles away*! *Where he stood* shaped his whole account.' };
-    var M = D[1]; delete M.why; M.say = 'Could the keeper see it from the *lighthouse*?'; M.how = 'He was *five miles* out in the water.';
+    var M = D[1]; delete M.why; delete M.mis; M.bins = ['Could see it', 'Could not see it']; M.say = 'Could the keeper see it from the *lighthouse*?'; M.how = 'He was *five miles* out in the water.';
     var Q = Y[0]; Q.say = 'Match each *question* to its example.'; Q.how = 'Which *question* does each example answer?';
     b.learn = [
       { t: 'Read Chapter 11. An old log meets the *Great Fire*.', act: { type: 'read', text: 'C45.B5.11',
         say: 'Open the book. Read Chapter 11.', how: 'Read every page. Ask: where did each writer *stand*?' } },
       { t: '*Where he stood* decides what he could *see*.', act: M },
       { t: 'Four questions: *who*, *where*, *what he saw*, *why*.', act: Q },
-      { who: { q: 'Why do the 1904 log and the newspapers *differ*?', o: [['Yitzy', 'One of them was lying.'], ['Gedalia', 'They stood in different places.']], a: 1,
-        why: '*Different* is not *lying*. Ask where he *stood*.' } }];
+      { who: { q: 'Why do the 1904 log and the newspapers *differ*?', o: [['Yitzy', 'One of them was lying.'], ['Gedalia', 'They saw and heard different things.']], a: 1,
+        why: '*Different* is not *lying*. Ask what each could *see*.' } }];
     b.play = [
       { type: 'sort', mis: true, bins: ['Labeled right', 'Mistake'],
-        cards: [['"I write so you won\'t worry": why he wrote it', 0], ['"Five miles out in the bay": where he stood', 0], ['"Five miles out in the bay": who wrote it', 1], ['"A keeper, not a reporter": why he wrote it', 1]],
+        cards: [['"Only a red glow": what he could see', 0], ['"Five miles out in the bay": where he stood', 0], ['"Five miles out in the bay": who wrote it', 1], ['"A keeper, not a reporter": why he wrote it', 1]],
         say: 'Mistake Detective: is each clue labeled right?', how: 'Ask the four questions. Which one does the clue *answer*?',
         why: { q: 'Why is "five miles out: who wrote it" a mistake?', o: ['It tells where he stood', 'It is too long', 'It is about 1933'], a: 'It tells where he stood' } },
       Y[2], Y[1], Y[3], Y[4]];
@@ -681,27 +681,23 @@
 
   NL('READ.LIT.L06.41', function (b, D, Y) {
     b.hook = { kind: 'oddone', pic: '🔔', t: 'Three are big lessons. One just happened in the story.',
-      q: 'Which is the odd one out?', o: ['Thank people who help you', 'Listen to every side', 'The clapper came home', 'Nobody sees everything'],
-      pay: 'The *clapper* is an *event*. The other three are *lessons*: themes!' };
+      q: 'Which is the odd one out?', o: ['Thank people who help you', 'Listen to every side', 'The anchor held', 'Nobody sees everything'],
+      pay: 'The *anchor* is an *event*. The other three are *lessons*: themes!' };
     var M = D[1]; delete M.why; M.say = 'Put each museum card under its *frame*.'; M.how = 'Each card tells *who* wrote it and *how*.';
-    var T = Y[0]; delete T.why; T.say = 'A big lesson, or just an *event*?'; T.how = 'Is it a lesson for *life*, or something that *happened*?';
     b.learn = [
       { t: 'Read Chapter 12, the last one. Find the *big lesson*.', act: { type: 'read', text: 'C45.B5.12',
         say: 'Open the book. Read Chapter 12.', how: 'Read every page. What does the *wall* teach?' } },
       { t: 'Each *account* shows only part of the night.', act: M },
-      { t: 'A *theme* is a lesson. An *event* just happened.', act: T },
-      { who: { q: 'Captain Turner never saw the boys at the window. Is his story *made up*?', o: [['Pinny', 'Yes, it is missing things'], ['Shimmy', 'No, nobody saw everything']], a: 1,
-        why: 'Every *account* misses something. Missing is not *made up*.' } }];
-    b.play = [
-      { type: 'sort', mis: true, bins: ['Labeled right', 'Mistake'], cards: [['Tzvi Hirsch\'s page: firsthand', 0], ['Captain\'s story: firsthand', 0], ['Bay Courier: firsthand', 1], ['Keeper\'s log: secondhand', 1]],
-        say: 'Mistake Detective: is each account labeled right?', how: 'Was the writer *there* that night?',
-        why: { q: 'Why is Tzvi Hirsch\'s page firsthand?', o: ['He was in the lighthouse that night', 'He wrote it by hand', 'It hangs at the bottom'], a: 'He was in the lighthouse that night' } },
-      Y[1], Y[2],
-      { type: 'sort', q: 'Read: "Zeidy fixed my bike on Sunday. He used a red wrench. A good friend helps without being asked."',
-        bins: ['A big lesson', 'An event', 'A small detail'], cards: [['A good friend helps without being asked.', 0], ['Zeidy fixed my bike on Sunday.', 1], ['He used a red wrench.', 2]],
-        say: 'New text! A big lesson, an event, or a detail?', how: 'A *lesson* is for life. An *event* happened. A *detail* is a small fact.' },
-      Y[4]];
-    b.done = 'The clapper was an *event*. The *theme*: say *thank you*, and hear *every account*.'; });
+      { t: 'A *theme* is a lesson. An *event* just happened.', act: { type: 'sort', q: 'Read: "Zeidy fixed my bike on Sunday. He used a red wrench. A good friend helps without being asked."',
+        bins: ['A big lesson', 'An event', 'A key detail'], cards: [['A good friend helps without being asked.', 0], ['Zeidy fixed my bike on Sunday.', 1], ['He used a red wrench.', 2]],
+        say: 'A big lesson, an event, or a key detail?', how: 'A *lesson* is for life. An *event* happened. A *detail* is a small fact.' } },
+      { who: { q: 'What is the *theme* of the book?', o: [['Pinny', 'The bell rang again'], ['Shimmy', 'Thank those who help you']], a: 1,
+        why: 'The bell is an *event*. A *theme* is a *lesson*.' } }];
+    b.play = [Y[0], Y[1],
+      { type: 'sort', bins: ['Firsthand', 'Secondhand'], cards: [['Tzvi Hirsch\'s page', 0], ['Captain\'s story', 0], ['Bay Courier article', 1]],
+        say: 'Was the writer *there*? Sort each account.', how: 'Was he *there* that night? Then it is *firsthand*.' },
+      Y[2], Y[4]];
+    b.done = 'The anchor held: an *event*. The *theme*: say *thank you*, and hear *every account*.'; });
 
   if (window.TLCORE) TLCORE.add('C45', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();
