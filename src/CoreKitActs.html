@@ -537,7 +537,7 @@
   var LD = {
     plant: { W: 800, H: 560, alt: 'a flowering plant growing in the soil',
       at: { flower: { n: 'flower', p: [400, 120], l: [140, 82], h: 'Look at the very top. The flower is the bright part with petals.' },
-        petal: { n: 'petal', p: [452, 70], l: [660, 64], h: 'A petal is one colored piece of the flower.' },
+        petal: { n: 'petal', p: [446, 100], l: [660, 64], h: 'A petal is one colored piece of the flower.' },
         bud: { n: 'bud', p: [350, 182], l: [140, 196], h: 'A bud is a flower that has not opened yet. Look for the small closed one.' },
         leaf: { n: 'leaf', p: [478, 226], l: [660, 214], h: 'A leaf is a flat green part on the stem.' },
         stem: { n: 'stem', p: [402, 352], l: [140, 334], h: 'The stem is the tall part. It holds the plant up.' },
@@ -604,15 +604,15 @@
         else if (x.tell != null && !S(x.tell).trim()) e = 'spot ' + (i + 1) + ': tell is empty';
         if (!d.photo) seen['@' + x.at] = 1; });
       if (e) return e;
-      lbSpots(d).forEach(function (x, i) { var k = x.n.toLowerCase(); if (!e && !k.trim()) e = 'spot ' + (i + 1) + ' has no name'; if (!e && seen[k]) e = 'two spots have the same label "' + x.n + '"'; seen[k] = 1; });
+      lbSpots(d).forEach(function (x, i) { var k = x.n.trim().toLowerCase(); if (!e && !k) e = 'spot ' + (i + 1) + ' has no name'; if (!e && seen[k]) e = 'two spots have the same label "' + x.n + '"'; seen[k] = 1; });
       if (!e && d.extra != null && (!isArr(d.extra) || d.extra.length > 3)) e = 'extra must be a list of at most 3 labels';
-      if (!e) (d.extra || []).forEach(function (x) { if (!e && (!S(x).trim() || seen[S(x).toLowerCase()])) e = 'extra label "' + S(x) + '" is empty or is also a spot'; });
-      if (!e && d.words && (typeof d.words !== 'object' || d.pic !== 'letter')) e = 'words are only for the letter picture';
+      if (!e) (d.extra || []).forEach(function (x) { var k = S(x).trim().toLowerCase(); if (!e && (!k || seen[k])) e = 'extra label "' + S(x) + '" is empty, twice, or also a spot'; seen[k] = 1; });
+      if (!e && d.words && (typeof d.words !== 'object' || isArr(d.words) || d.pic !== 'letter')) e = 'words are only for the letter picture';
       if (!e && d.words) Object.keys(d.words).forEach(function (k) { var v = S(d.words[k]); if (!e && (!LD.letter.at[k] || !v.trim() || (k === 'body' ? lbWrap(v).length > 3 || lbWrap(v).some(function (L) { return L.length > 30; }) : v.length > 20))) e = 'words: ' + k + ' must be a part of the letter, with a short line (20 letters; the body 3 short lines, about 75 letters)'; });
       return e; },
     opts: function (d) { return lbSpots(d).map(function (x) { return x.n; }).concat((d.extra || []).map(S)); },
     init: function (d) { var p = lbSpots(d).map(function (x, i) { return { t: x.n, i: i }; }).concat((d.extra || []).map(function (x) { return { t: S(x), i: -1 }; }));
-      return { pool: shufNot(p), at: {}, used: {}, sel: -1, ssel: -1, bad: -1, last: -1 }; },
+      return { pool: shufNot(p), num: shufNot(idx(p.filter(function (x) { return x.i >= 0; }).length)), at: {}, used: {}, sel: -1, ssel: -1, bad: -1, last: -1 }; },   /* pin numbers are mixed, so top-to-bottom order never gives the answer */
     say: function () { return 'Label the picture. Put each label on its part.'; },
     how: function () { return 'Tap a label. Then tap the number on its part. Look where each line points.'; },
     label: function (d) { return 'Label: ' + lbSpots(d).map(function (x) { return x.n; }).join(', '); },
@@ -621,8 +621,8 @@
       var top = done ? '<div class="cka-gq done"><div class="cka-gt">✓ You labeled the picture!</div>' + (s.last >= 0 && sp[s.last].t ? '<div class="cka-gl">' + E(sp[s.last].t) + '</div>' : '') + '</div>' :
         s.last >= 0 && sp[s.last].t ? '<div class="cka-gq yes"><div class="cka-gt">✓ ' + E(sp[s.last].n) + '</div><div class="cka-gl">' + E(sp[s.last].t) + '</div></div>' : '';
       var pool = '';
-      if (!done) { pool = '<p class="obk-note">' + (s.sel >= 0 ? 'Now tap its number on the picture.' : s.ssel >= 0 ? 'Now tap the label for spot ' + (s.ssel + 1) + '.' : 'Tap a label:') + '</p><div class="cka-lbpool">';
-        s.pool.forEach(function (x, j) { if (s.used[j]) return; pool += '<button type="button" class="cka-lbt' + (s.sel === j ? ' sel' : '') + (s.bad === j ? ' obk-shake' : '') + (c.hint && s.sel < 0 && s.ssel < 0 && x.i >= 0 && !s.at[x.i] && j === s.pool.findIndex(function (y, jj) { return y.i >= 0 && !s.used[jj]; }) ? ' obk-pulse' : '') + (c.hint && s.ssel >= 0 && x.i === s.ssel ? ' obk-pulse' : '') + '" data-obk="lab" data-k="' + j + '" data-obk-drag="lab">' + E(x.t) + '</button>'; });
+      if (!done) { pool = '<p class="obk-note">' + (s.sel >= 0 ? 'Now tap its number on the picture.' : s.ssel >= 0 ? 'Now tap the label for spot ' + (s.num[s.ssel] + 1) + '.' : 'Tap a label:') + '</p><div class="cka-lbpool">';
+        s.pool.forEach(function (x, j) { if (s.used[j]) return; pool += '<button type="button" class="cka-lbt' + (s.sel === j ? ' sel' : '') + (s.bad === j ? ' obk-shake' : '') + (c.hint && s.sel < 0 && s.ssel < 0 && x.i >= 0 && s.at[x.i] == null && j === s.pool.findIndex(function (y, jj) { return y.i >= 0 && !s.used[jj]; }) ? ' obk-pulse' : '') + (c.hint && s.ssel >= 0 && x.i === s.ssel ? ' obk-pulse' : '') + '" data-obk="lab" data-k="' + j + '" data-obk-drag="lab">' + E(x.t) + '</button>'; });
         pool += '</div>'; }
       var g = L.img ? '' : L.svg(d);
       sp.forEach(function (x, i) { var a = [x.l[0] * L.W / 100, x.l[1] * L.H / 100], b = [x.p[0] * L.W / 100, x.p[1] * L.H / 100], on = s.at[i] != null, k = Math.max(L.W, L.H) / 800;
@@ -631,7 +631,7 @@
         g += '<circle cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="' + (9 * k).toFixed(1) + '" fill="' + (on ? '#1E7A46' : '#E0AE4F') + '" stroke="#fff" stroke-width="' + (4 * k).toFixed(1) + '"/>'; });
       var pins = sp.map(function (x, i) { var on = s.at[i] != null, mw = Math.max(18, 2 * Math.min(x.l[0], 100 - x.l[0]) - 2);
         return '<button type="button" class="cka-lbp' + (on ? ' on' : '') + (s.ssel === i ? ' sel' : '') + (hot === i ? ' obk-pulse' : '') + '" data-obk="spot" data-k="' + i + '"' + (on ? ' disabled' : ' data-obk-drop="spot"') +
-          ' style="' + (!L.img ? (x.l[0] > 50 ? 'right:1%' : 'left:1%') + ';transform:translateY(-50%);max-width:60%' : (x.l[0] > 50 ? 'right:' + (100 - x.l[0]).toFixed(2) + '%;transform:translate(50%,-50%)' : 'left:' + x.l[0].toFixed(2) + '%') + ';max-width:' + mw.toFixed(1) + '%') + ';top:' + x.l[1].toFixed(2) + '%" aria-label="spot ' + (i + 1) + (on ? ': ' + E(x.n) : ', empty') + '">' + (on ? '✓ ' + E(x.n) : (i + 1)) + '</button>'; }).join('');
+          ' style="' + (!L.img && on ? (x.l[0] > 50 ? 'right:1%' : 'left:1%') + ';transform:translateY(-50%);max-width:60%' : !L.img ? 'left:' + x.l[0].toFixed(2) + '%' : (x.l[0] > 50 ? 'right:' + (100 - x.l[0]).toFixed(2) + '%;transform:translate(50%,-50%)' : 'left:' + x.l[0].toFixed(2) + '%') + ';max-width:' + mw.toFixed(1) + '%') + ';top:' + x.l[1].toFixed(2) + '%" aria-label="spot ' + (s.num[i] + 1) + (on ? ': ' + E(x.n) : ', empty, pointing at a part of the picture') + '">' + (on ? '✓ ' + E(x.n) : (s.num[i] + 1)) + '</button>'; }).join('');
       var w = Math.min(100, 44 * L.W / L.H);
       var pic = (L.img ? '<img src="' + E(L.img) + '" alt="' + E(L.alt) + '" draggable="false">' : '') + '<svg viewBox="0 0 ' + L.W + ' ' + L.H + '"' + (L.img ? ' class="over" aria-hidden="true"' : ' role="img" aria-label="' + E(L.alt) + '"') + '>' + g + '</svg>';
       return pool + top + '<div class="cka-lb" data-ar="' + (L.W / L.H).toFixed(4) + '" style="width:min(100%,680px,' + w.toFixed(1) + 'vh)">' + pic + pins + '</div>' +
@@ -645,7 +645,7 @@
     /* on a wide screen the whole picture fits above the footer, so he never scrolls between a label and its pin (the player may show the kit larger, so measure) */
     mount: function (root) { var el = root && root.querySelector && root.querySelector('.cka-lb'); if (!el || W.innerWidth < 700) return;
       var r = el.getBoundingClientRect(), z = el.offsetWidth ? r.width / el.offsetWidth : 1, ar = +el.getAttribute('data-ar') || 1.4, f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect();
-      var bot = Math.min(W.innerHeight, fr && fr.top > r.top ? fr.top : W.innerHeight) - 14, room = bot - r.top - 30;
+      var bot = Math.min(W.innerHeight, fr && fr.top > r.top ? fr.top : W.innerHeight) - 14, room = bot - r.top - 50;
       if (r.top < 0 || room <= 0 || r.height <= room) return;
       el.style.width = 'min(100%,' + Math.max(300, Math.round(room / z * ar)) + 'px)'; },
     solve: function (d, s) { s.pool.forEach(function (x, j) { if (x.i >= 0) { s.at[x.i] = j; s.used[j] = 1; } }); s.sel = -1; s.ssel = -1; s.bad = -1; }
