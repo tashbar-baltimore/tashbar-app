@@ -24,7 +24,7 @@
 ## Step by step
 1. Pick an issue from the Work Queue and say you are taking it.
 2. Make a branch: `yourname/short-topic`.
-3. Make the change. Run `node tests/run.js`. To play your own lessons to the end, add `PLAY=LK.CHU.L03` (an id or the start of an id).
+3. Make the change. GitHub's `test` check runs the whole test kit on every pull request and is the gate (Esti 2026-11-29); a full local `node tests/run.js` first is not needed. To play your own lessons to the end locally, run `PLAY=LK.CHU.L03 node tests/run.js` (an id or the start of an id).
 4. Take a phone-size screenshot (390 px wide) of anything students see.
 5. Open a pull request with the template filled in. Link the issue.
 6. A lead approves and merges. You never publish.
