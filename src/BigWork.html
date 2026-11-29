@@ -13,7 +13,7 @@
    that holds kit buttons. No words, answers, rules or money change. No double slash in this file (HtmlService rule). */
 (function(){
 if(window.TL_BIGWORK) return; window.TL_BIGWORK=1;
-const LEFT=/^(qrow|pxrow|tlpic|rp|tbnudge|akwe|lf-help)$/;
+const LEFT=/^(qrow|pxrow|tlpic|rp|tbnudge|akwe|lf-help|how|ob-peek|ob-rescue)$/;   /* screen layout (HoS 2026-11-29): How to do it, Need the steps and the rescue steps are READ, on the left */
 /* Show me (the engine's own question card): left = the question and its picture or page, right = How to do it and the answers. Only on a wide
    screen (a phone card is never touched); the wrappers are display:contents below that size. Not split when a passage already sits beside the card. */
 const WIDE='(min-width:1024px) and (min-height:560px) and (orientation:landscape)';
@@ -74,6 +74,15 @@ body.ob-on:not(.ob-b-K1) .wrap{ max-width:none !important; }
 .ob:not(.ob-K1) .obk .obk-trace{ max-width:340px; }
 .ob:not(.ob-K1) .obk .obk-tf-f{ --cell:64px; }
 .ob:not(.ob-K1) .obk .obk-obj{ --o:var(--tap); }
+/* screen layout (HoS 2026-11-29): READ and DO side by side, the same height, filling the screen between the top bar and the bottom bar */
+.ob:not(.ob-K1) .ob-main:has(> .ob-zones){ zoom:calc(var(--bw-z) - .2); display:flex; flex-direction:column; gap:12px; flex:1 0 auto; margin:0; padding-top:14px; padding-bottom:calc(140px / (var(--bw-z) - .2)); min-height:calc((100vh - 70px) / (var(--bw-z) - .2)); }   /* two panels need room: a little less zoom than one column */
+.ob:not(.ob-K1) .ob-main:has(> .ob-tag + .ob-lgrid .ob-zones){ zoom:calc(var(--bw-z) - .2); padding-bottom:calc(140px / (var(--bw-z) - .2)); }
+.ob:not(.ob-K1) .ob-read > .ob-story{ font-size:calc(var(--fs) * 1.35) !important; }
+/* a short Chromebook tab (under 720 px tall): tighter strip and padding so the work never hides under the bottom bar */
+@media (max-height:720px){ .ob:not(.ob-K1) .ob-main:has(> .ob-zones){ padding-top:6px; gap:6px; } .ob:not(.ob-K1) .ob-now{ padding:6px 14px; } .ob:not(.ob-K1) .ob-now .ob-noww{ font-size:var(--fs); } .ob:not(.ob-K1) .ob-work{ padding:8px 12px; gap:8px; min-height:0; } .ob:not(.ob-K1) .ob-read{ padding:12px 16px; gap:10px; } }
+.ob:not(.ob-K1) .ob-main > .ob-zones{ flex:1 1 auto; column-gap:32px; }
+.ob:not(.ob-K1) .ob-read > .obk-q{ text-align:left; } .ob:not(.ob-K1) .ob-read > .obk-say{ font-size:calc(var(--fs) * 1.4); line-height:1.35; }
+.ob:not(.ob-K1) .ob-do:has(> .obk-why) > .obk{ zoom:.75; }
 /* "Tap the reason": the reason question takes the right column; the finished activity moves left, smaller and dimmed */
 .ob:not(.ob-K1) .ob-main:has(> .obk-why) > .obk-why{ grid-column:2; grid-row:1 / -1; align-self:center; margin:0; }
 .ob:not(.ob-K1) .ob-main:has(> .obk-why) > .obk{ grid-column:1; grid-row:auto; zoom:.75; margin:0 0 16px; }
@@ -86,7 +95,12 @@ body.ob-on .play.ob-play:not(.ob-K1) > .stage{ zoom:calc(var(--bw-z) - .2); max-
 body.ob-on .play.ob-play:not(.ob-K1) > .ob-qtag{ zoom:calc(var(--bw-z) - .2); margin:8px 28px 0; }
 body.ob-on .play.ob-play:not(.ob-K1) .qcard.bw-split{ display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); column-gap:40px; align-items:center; }
 .qcard.bw-split > .bw-l,.qcard.bw-split > .bw-r{ display:flex; flex-direction:column; gap:14px; min-width:0; }
-.qcard.bw-split > .bw-l{ align-self:start; }
+.qcard.bw-split > .bw-l{ align-self:stretch; }
+/* screen layout (HoS 2026-11-29): the question card becomes the two places, READ (white card) and DO (blue work mat), the same height */
+body.ob-on .play.ob-play:not(.ob-K1) .qcard.bw-split{ align-items:stretch; background:none; box-shadow:none; border:0; padding:0; }
+.qcard.bw-split > .bw-l{ background:#fff; border:2px solid #E4DED2; border-radius:20px; padding:18px 20px; box-shadow:0 2px 0 #E4DED2; justify-content:flex-start; }
+.qcard.bw-split > .bw-r{ background:#EEF3FB; border:2px solid #D3DEF2; border-radius:20px; padding:18px; justify-content:center; }
+.qcard.bw-split > .bw-l > :is(.how,.ob-peek,.ob-rescue){ order:0; } .qcard.bw-split > .bw-l > .ob-peek{ align-self:flex-start; }
 .qcard.bw-split > .bw-r > .opts{ margin-top:0; } .qcard.bw-split > .bw-r > .opts:has(> :nth-child(4)){ grid-template-columns:repeat(2,minmax(0,1fr)); }
 .qcard.bw-split > .bw-r > *{ margin-top:0; }
 .qcard.bw-split > .bw-l > .qrow{ order:-2; flex-wrap:wrap; } .qcard.bw-split > .bw-l > .qrow > .qtext{ flex:1 1 100%; min-width:0; } .qcard.bw-split > .bw-r > :is(.ob-peek,.how){ order:-2; } .qcard.bw-split > .bw-r > .ob-peek{ align-self:flex-start; } .qcard.bw-split > .bw-l > :is(.pxrow,.tlpic,.rp,.akwe){ order:-1; }
