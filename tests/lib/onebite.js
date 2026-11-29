@@ -72,6 +72,12 @@ function obkStep(wrong) {
       if (s.sel !== j) return tap('lab', j); if (w) { const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); if (o >= 0) return tap('spot', o); } return tap('spot', i); }
     case 'map': { const st = d.steps[s.k]; if (!st) return 'map has no step left'; if (w) { const o = [...document.querySelectorAll('.cka-pin[data-obk=place]')].map(x => x.dataset.k).find(k => k !== st.tap); if (o) return tap('place', o); }
       return tap('place', st.tap); }
+    /* write (src/CoreKitActs.html): he types into the box (an input event, as a keyboard sends); a wrong first try leaves a key idea out */
+    case 'write': { const box = app.querySelector('.cka-wrin'); if (!box) return 'no writing box';
+      const mine = d.start ? S(d.model).trim().slice(S(d.start).trim().length).trim() : S(d.model), want = w ? 'I think so.' : mine;
+      if (s.compare && s.selfOk && box.value === mine) return tap('self', 1);
+      if (box.value !== want) { box.value = want; box.dispatchEvent(new Event('input', { bubbles: true })); return 'type'; }
+      return check(); }
     /* barmodel (src/CoreKitActs.html, KIT-WISHLIST line 6): pick the shape, place the numbers, pick the sign, type the answer, Check */
     case 'barmodel': { const T = OBK.types.barmodel, P = { join: ['part', 'part2', 'whole'], compare: ['big', 'small', 'diff'], times: ['small', 'times', 'big'] }[d.shape];
       if (s.step === 'shape') return tap('shape', w ? (d.choose || ['join', 'compare', 'times']).find(x => x !== d.shape) : d.shape);
