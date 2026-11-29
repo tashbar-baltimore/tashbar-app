@@ -138,4 +138,12 @@ New words with pictures: fraction, equal parts (.02, the cut pizza); number line
 - .05 (0) same bottom sign (including =): learn 1, Try 1. (1) same top sign: learn 2-3, Try 3. (2) kugel story: hook, Try 2.
 
 ## Plan review
-(fresh reviewer's verdict below)
+**Round 1 (fresh strict reviewer, 2026-11-29): NOT READY.** Scores 2-5; correct and clear 2 in four lessons (arguable cards, screens that would show code, kit-check failures); no plainly wrong answer, so no second plan review (A9). Every REQUIRED point fixed in the build (the lesson data is the final text; where it differs from the tables above, the data wins):
+- The `m tiles` pictures with `bar:`/`pie:` would print as text → `m:{type:'kpic', p:[...]}` (drawn by the kit). The .03 hook is now a scene, so it no longer looks like the .02 hook.
+- .05 cloze needs a `___` gap; .04 Try 2 say was a question; .01 learn 1 sentence was 11 words: all fixed.
+- .01 "the 2nd mark" was arguable (does 0 count?) → "a dot is 2 jumps from 0"; Try 2 says "3 jumps from 0", no trap that could fire on a right answer; learn 1 is a real number line picture (graph line, 0 to 1 in fourths, labelled marks); the text-line match (its emoji made jumps look unequal) became a tiles build (8 jumps, dot 5 jumps from 0 → 5/8). **WAITING-KIT:** a fraction number line where he taps the point on an unlabelled line (KIT-WISHLIST line in the pull request); the graph line plot stands in now.
+- .04 hook pay no longer solves the case; the orders in Try 1 are new (6/3, 4/1, 7/7); Try 3 is a 3-bin sort (exactly 1, more, less) instead of a third "fraction to whole" screen; the one-line check now says he fills one whole and counts wholes.
+- .02 learn 3 how no longer says "3/4"; .05 says "First / Next / Last", not "Level" three times; .05 hook and Try 2 use new pairs (no "Yehuda says ... so more" twice in the unit; Try 2 is 1/4 vs 1/8).
+- .03 check question 1 (multiply, not add): learn 2 now says "top and bottom both double: 2/4 = 4/8".
+- More help lines that gave the answer: HowToDo .02 challah ("Tap the fraction with a on top ...") and the practice rescue hints in MathMore (.02 k2, .01 k2, .04 k1, .05 k2) now show the way only. (.04 n/1 is already replaced by the KindsMore2 fix.)
+Not changed: fbar in every lesson (the fraction model; a different job each time); write in 4 of 5 (the bored-boy test checks it).
