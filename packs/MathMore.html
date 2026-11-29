@@ -20,9 +20,9 @@ const L4={
 how:['To round to the nearest 10, look at the ones digit.','0 to 4 rounds down; 5 to 9 rounds up. 47 rounds to 50, 43 rounds to 40.','To round to the nearest 100, look at the tens digit: 238 rounds to 200, 262 rounds to 300.'],
 gen(){ const k=RI(0,3);
 if(k===0||k===3){ let n=k===0?RI(11,99):RI(101,989); if(n%10===0) n+=RI(1,9); const lo=Math.floor(n/10)*10, o=n%10;
- return N(`Round ${n} to the nearest 10.`, r10(n), `The ones digit is ${o}. 5 or more goes up to ${lo+10}; 4 or less goes down to ${lo}.`, {pic:`${lo}  ◀──  ${n}  ──▶  ${lo+10}`}); }
+ return N(`Round ${n} to the nearest 10.`, r10(n), `The ones digit is ${o}. 5 or more goes up to ${lo+10}; 4 or less goes down to ${lo}.`, {pic:`${lo} ◀─ ${n} ─▶ ${lo+10}`,picw:1}); }
 if(k===1){ let n=RI(101,949); if(n%100===0) n+=RI(1,99); const lo=Math.floor(n/100)*100, t=Math.floor(n/10)%10;
- return N(`Round ${n} to the nearest 100.`, r100(n), `Look at the tens digit, ${t}. 5 or more goes up to ${lo+100}; 4 or less goes down to ${lo}.`, {pic:`${lo}  ◀──  ${n}  ──▶  ${lo+100}`}); }
+ return N(`Round ${n} to the nearest 100.`, r100(n), `Look at the tens digit, ${t}. 5 or more goes up to ${lo+100}; 4 or less goes down to ${lo}.`, {pic:`${lo} ◀─ ${n} ─▶ ${lo+100}`,picw:1}); }
 let n=RI(21,98); if(n%10===0) n+=3; const x=nm();
 return N(`${x}'s shul has ${n} seforim on the shelf. About how many is that, to the nearest 10?`, r10(n), `Is ${n} closer to ${Math.floor(n/10)*10} or to ${Math.floor(n/10)*10+10}? Look at the ones digit.`, {pic:'\u{1F4DA}'}); }},
 'MATH.OPS.L04.03':{name:'Good Guess',

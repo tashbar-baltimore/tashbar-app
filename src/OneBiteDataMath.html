@@ -1141,6 +1141,24 @@ B['MATH.PV.L04.01']={ band:'B23', pic:'🎈', today:'Round to the nearest 10 or 
     {type:'tiles', w:['6','0','0'], extra:['1','7'], q:'Round 611 to the nearest 100', say:'611 to the nearest 100. Build it.', how:'611 has 1 ten. 1 rounds down: 600.'},
     {type:'listen', hear:'Round 85 to the nearest 10', o:['90','80','85'], a:'90', say:'Listen. Tap the rounded number.', how:'85 has 5 ones. 5 rounds up: 90.'}] };
 
+/* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G3-MATH.PV.md */
+N('MATH.PV.L04.01',{ style:'story', today:'Round to the nearest 10 or 100',
+  hook:{ kind:'notice', pic:'🥫', t:'Yehuda\'s class has 47 cans for *Tomchei Shabbos*.',
+    m:{type:'tiles', w:['40','41','42','43','44','45','46','47','48','49','50'], hi:[7]},
+    q:'Is 47 nearer to 40 or to 50?',
+    pay:'*50*! 47 is 3 from 50 and 7 from 40. About 50 cans.' },
+  learn:[
+    { t:'*Rounding* finds the nearest ten. Hop to it!',
+      act:{type:'hop', start:47, add:3, unit:1, from:40, to:50, land:true, say:'Hop from 47 to the nearer ten.', how:['Count the hops to 50.','Count the hops back to 40.','Which ten is fewer hops away?']} },
+    { t:'*Halfway* between tens is 5. 5 or more rounds up.', m:{type:'tiles', w:['40','41','42','43','44','45','46','47','48','49','50'], hi:[5]} },
+    { who:{ q:'Round 25 to the nearest ten.', o:[['Avi','20'],['Ezra','30']], a:1, why:'25 is right at *halfway*. Halfway rounds up: 30.' } },
+    { t:'Ones digit *5 to 9*? Round up!', m:{type:'move', t:'Ones digit 0 to 4: hands on your head, rest. 5 to 9: jump up!'} } ],
+  play:[
+    {type:'blocks', n:70, story:'Monday the class has 67 cans.', find:'About how many is that, to the nearest ten?', say:'Build 67 rounded to the nearest ten.', how:['Find the two tens around 67.','Which ten is nearer? Build that many tens.']},
+    {type:'findall', story:'The whole school counts its cans.', grid:['262','349','351','238','250','412'], find:['262','349','250'], findSay:'number that rounds to 300', say:'Tap every number that rounds to 300.', how:['To round to a hundred, look at the tens digit.','Tens 5 to 9 round up. Tens 0 to 4 round down.']},
+    {type:'write', q:'Round 345 to the nearest ten.', story:'The newsletter says the school has 345 cans.', keys:[{w:['350'], tip:'What does 345 round to?'},{w:['5','five','halfway','up'], tip:'Tell why: look at the ones digit.'}], traps:[{w:['340'], tip:'5 in the ones rounds up, not down.'}], min:4, max:14, model:'345 rounds to 350 because 5 rounds up.', say:'Write the rounded number and why.', how:['Look at the ones digit.','5 or more rounds up.','Write: 345 rounds to ... because ...']} ],
+  done:'You round to the nearest *ten* and *hundred*.' });
+
 B['MATH.ALG.L04.01']={ band:'B23', pic:'🔁', today:'Find the rule in a number pattern', why:'Patterns are hiding in the times tables. Find the rule and you can see what comes next.',
   ready:[{q:'5, 10, 15, ?', o:['20','16','25'], a:'20'},{q:'Is 8 odd or even?', o:['Even','Odd'], a:'Even'}],
   bridge:'MATH.NUM.L03.02', bridgeName:'Skip counting',
