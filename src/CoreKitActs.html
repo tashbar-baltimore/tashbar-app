@@ -626,7 +626,7 @@
           if (i) h += '<span class="cko-arr" aria-hidden="true"><svg viewBox="0 0 44 24"><path d="M3 12h30M25 4l10 8-10 8"/></svg><em>' + E(d.join || 'so') + '</em></span>';
           h += slot(i, i ? (i === n - 1 ? 'eff last' : 'eff') : 'cause'); }); h += '</div>'; }
       else if (sp === 'compare') { var C = d.cols.length, nolab = d.rows.length === 1 && !S(d.rows[0]).trim(); h = '<div class="cko-cmp c' + C + (nolab ? ' nolab' : '') + '" style="--cols:' + C + '">' + (nolab ? '' : '<div class="cko-corner"></div>');
-        d.cols.forEach(function (x, k) { var both = C === 3 && k === 1; h += '<div class="cko-ch h' + (both ? 'b' : k ? '2' : '1') + '">' + (both ? '<span aria-hidden="true">◀ </span>' + E(x) + '<span aria-hidden="true"> ▶</span>' : E(x)) + '</div>'; });
+        d.cols.forEach(function (x, k) { var both = C === 3 && k === 1; h += '<div class="cko-ch h' + (both ? 'b' : k ? '2' : '1') + '">' + E(x) + '</div>'; });
         d.rows.forEach(function (r, ri) { if (!nolab) h += '<div class="cko-rh' + (S(r) ? '' : ' none') + '">' + E(r) + '</div>'; for (var k = 0; k < C; k++) h += slot(ri * C + k, 'cell k' + (C === 3 && k === 1 ? 'b' : k ? '2' : '1'), true); });
         h += '</div>'; }
       else if (sp === 'web') { var det = idx(n).filter(function (i) { return orgGroup(d, i); }), half = Math.ceil(det.length / 2);
@@ -665,10 +665,10 @@
     '.cko-slot{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border-radius:14px;background:#fff;border:3px dashed #C9D3E0;cursor:pointer;text-align:left;z-index:1}' +
     '.cko-slot b{font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4B5B78}' +
     '.cko-slot span{font-weight:600;font-size:17px;line-height:1.3;color:#1F2A44;overflow-wrap:break-word}.cko-slot.empty span{color:#9AA6BA}' +
-    '.cko-slot.full,.cko-slot.given{border-style:solid}.cko-slot.given{cursor:default;background:#F6F8FC}.cko-ex{position:absolute;top:-10px;right:8px;font:700 13px/1 system-ui,sans-serif;font-style:normal;background:#EEF2F8;color:#55607A;padding:3px 6px;border-radius:8px}' +
+    '.cko-slot.full,.cko-slot.given{border-style:solid}.cko-slot.given{cursor:default;background:#F6F8FC}.cko-ex{position:absolute;top:-10px;right:8px;font:700 13px/1 system-ui,sans-serif;font-style:normal;background:#FAF5E8;color:#6B5A2E;padding:3px 6px;border-radius:8px}' +
     '.cko-slot:focus-visible{outline:3px solid #E0AE4F;outline-offset:2px}' +
     '.cko.lit .cko-slot{border-color:#3FA36B;background:#F1FBF5}' +
-    '.cko-pool{margin:0 auto 12px;max-width:900px;gap:8px}.cko-pool .cka-card{max-width:none}.cko-pool .cka-card.gone{display:none}' +
+    '.cko-pool{margin:0 auto 12px;max-width:900px;gap:8px}.cko-pool .cka-card{max-width:calc(50% - 6px)}.cko-pool .cka-card.gone{display:none}' +
     '.cko-cmp .cko-slot{min-height:50px;padding:6px 10px}.cko-cmp .cko-slot span{font-size:16px}' +
     /* chain: cause (warm) -> effects (blue) -> last effect (green), joined by arrows */
     '.cko-chain{display:flex;align-items:stretch;gap:4px}.cko-chain .cko-slot{flex:1 1 0;min-width:0}' +
@@ -679,7 +679,7 @@
     /* compare: a real chart, coloured column heads */
     '.cko-cmp{display:grid;grid-template-columns:minmax(70px,110px) repeat(var(--cols),1fr);gap:6px 8px}.cko-cmp.nolab{grid-template-columns:repeat(var(--cols),1fr);max-width:620px;margin:0 auto}' +
     '.cko .obk-pulse,.cko-pool .obk-pulse{outline:4px dashed #0E7C86;outline-offset:3px}.cko-corner{min-height:1px}' +
-    '.cko-cmp.c3 .cko-ch.hb{border-bottom-style:double;border-bottom-width:6px}.cko-ch{font-weight:900;font-size:16px;line-height:1.2;text-align:center;padding:8px 6px;border-bottom:4px solid #6B7A99;border-radius:8px 8px 0 0;background:#EEF1F6;color:#2E3B57}' +
+    '.cko-cmp.c3 .cko-ch.hb{border-bottom-style:double;border-bottom-width:7px;background:#E2E7F0}.cko-ch{font-weight:900;font-size:16px;line-height:1.2;text-align:center;padding:8px 6px;border-bottom:4px solid #6B7A99;border-radius:8px 8px 0 0;background:#EEF1F6;color:#2E3B57}' +
     '.cko-rh{font-weight:800;font-size:15px;color:#1F2A44;display:flex;align-items:center;padding:4px 6px;background:#F1F3F8;border-radius:10px}.cko-rh.none{background:none}' +
     '.cko-cmp .cell{border-color:#A9B6CF}' +
     /* web: the big idea in the middle, lines out to every detail */
@@ -696,14 +696,14 @@
     '.cko-page{display:flex;justify-content:center}.cko-paper{width:100%;max-width:620px;display:grid;grid-template-columns:200px 1fr;align-items:start;gap:10px;padding:16px;border-radius:6px 18px 18px 6px;background:#FFFDF6;border:2px solid #E7DDC2;box-shadow:inset 10px 0 0 #F1E8CF,0 8px 18px rgba(31,42,68,.12)}' +
     '.cko-paper .head{grid-column:1/-1}.cko-pic{grid-row:span 2;display:grid;place-items:center;min-height:140px;font-size:64px;line-height:1;background:#fff;border:2px solid #EFE6CC;border-radius:10px}.cko-pic img,.cko-pic svg{max-width:100%;max-height:170px}.cko-paper.n1 .cko-pic{grid-row:auto}' +
     '.cko-paper .head span{font-size:22px;font-weight:900}.cko-paper .cap span{font-style:italic}.cko-paper .fact{border-color:#CDBB8E;background:#FAF5E8}' +
-    '.cko.still .cko-slot{cursor:default}' +
+    '.cko.still .cko-slot{cursor:default;border:0;background:#F1F3F7}' +
     '@media (max-width:640px){.cko-poolw{position:sticky;top:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:0 -4px 8px;max-height:34vh;overflow:auto;border-bottom:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
     '.cko-cmp{grid-template-columns:repeat(var(--cols),1fr)}.cko-corner{display:none}.cko-rh{grid-column:1/-1}.cko-rh.none{display:none}.cko-ch{font-size:15px;padding:8px 4px}' +
     '.cko-mtn{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:6px}.cko-mbg{display:none}.cko-mstep{flex-direction:row;align-items:center;margin:0 0 0 calc(var(--lv) * 22px)}.cko-mstep .cko-slot{flex:1}' +
     '.cko-paper{grid-template-columns:1fr}.cko-pic{grid-row:auto;min-height:100px;font-size:56px}.cko-web{grid-template-columns:1fr;gap:22px}.cko-wrow{flex-direction:row;flex-wrap:wrap;justify-content:center}.cko-wrow .cko-slot{flex:1 1 140px;max-width:230px}.cko-slot span{font-size:16px}}';
   W.TLCORE = W.TLCORE || {};
-  W.TLCORE.orgModel = function (m) { try { m = Object.assign({}, m); if (m.shape === 'compare' && !m.extra) m.extra = ['(picture only)'];   /* a picture shows no pool, so a small chart needs no decoys */
-    var bad = T.organizer.err(m); if (bad) { try { console.warn('organizer picture: ' + bad); } catch (e) {} return ''; } css(); return T.organizer.view(m, { pool: [], at: [], used: {}, sel: -1, wrong: {} }, { still: true }); } catch (e) { return ''; } };
+  W.TLCORE.orgErr = function (m) { m = Object.assign({}, m); if (m.shape === 'compare' && !m.extra) m.extra = ['(picture only)']; return T.organizer.err(m); };   /* a picture shows no pool, so a small chart needs no decoys; tests/lib/onebite.js checks every lesson's pictures with it */
+  W.TLCORE.orgModel = function (m) { try { var bad = W.TLCORE.orgErr(m); m = Object.assign({}, m); if (m.shape === 'compare' && !m.extra) m.extra = ['(picture only)']; if (bad) { try { console.warn('organizer picture: ' + bad); } catch (e) {} return ''; } css(); return T.organizer.view(m, { pool: [], at: [], used: {}, sel: -1, wrong: {} }, { still: true }); } catch (e) { return ''; } };
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
