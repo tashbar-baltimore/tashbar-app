@@ -582,18 +582,19 @@
       if (d.join != null && (!S(d.join).trim() || S(d.join).length > 10)) return 'join must be a short word (10 letters or fewer), like so';
       if (d.extra && (!isArr(d.extra) || d.extra.length > 2)) return 'extra must be a list of at most 2 cards';
       if (d.cards.concat(d.extra || []).some(function (c) { return S(c).length > 80; })) return 'keep every card under 80 letters';
-      if ((d.extra || []).some(function (x) { return d.cards.map(S).indexOf(S(x)) >= 0; })) return 'an extra card is the same as a real card';
+      if ((d.extra || []).some(function (x) { return d.cards.map(function (c) { return S(c).trim(); }).indexOf(S(x).trim()) >= 0; })) return 'an extra card is the same as a real card';
       if (sh === 'chain' && (n < 2 || n > 5)) return 'a chain has 2 to 5 boxes';
       if (sh === 'compare') { if (!isArr(d.cols) || d.cols.length < 2 || d.cols.length > 3) return 'cols must be 2 or 3 column names (3 = A, Both, B)';
         if (!isArr(d.rows) || d.rows.length < 1 || d.rows.length > 4) return 'rows must be 1 to 4 row names (3 columns: at most 3 rows)';
         if (n !== d.rows.length * d.cols.length) return 'cards must have one card per box, row by row (' + d.rows.length * d.cols.length + ' cards)';
         if (n > 9) return 'a compare chart has at most 9 boxes';
         if (new Set(d.cols.map(function (x) { return S(x).trim(); })).size < d.cols.length) return 'two columns have the same name';
+        if (d.rows.length > 1 && new Set(d.rows.map(function (x) { return S(x).trim(); })).size < d.rows.length) return 'two rows have the same name';
         if (d.slots != null) return 'a compare chart takes its box names from cols and rows; leave out slots';
         if (d.cols.concat(d.rows.length > 1 ? d.rows : []).some(function (x) { return !S(x).trim(); })) return 'every column (and row, when there are 2 or more) needs a name';
         if (n < 4 && !(d.extra || []).length) return 'a compare chart under 4 boxes needs 1 or 2 extra cards that fit no box, or it is only a sort';
         }
-      if (sh !== 'web' && new Set(d.cards.map(S)).size < n) return 'the same card text is in two boxes; make each card fit one box';
+      if (sh !== 'web' && new Set(d.cards.map(function (x) { return S(x).trim(); })).size < n) return 'the same card text is in two boxes; make each card fit one box';
       if ((d.extra || []).length && new Set(d.extra.map(function (x) { return S(x).trim(); })).size < d.extra.length) return 'the two extra cards are the same';
       if (d.center != null && d.cards.map(S).indexOf(S(d.center)) >= 0) return 'center (the big idea) is also a detail card';
       if (d.center != null && (!S(d.center).trim() || S(d.center).length > 80)) return 'center must be the big idea in words (under 80 letters)';
@@ -657,7 +658,7 @@
         if (orgGroup(d, i)) { if (need[t] > 0) need[t]--; else { bad++; s.wrong[i] = 1; } } else if (t !== S(d.cards[i])) { bad++; s.wrong[i] = 1; } });
       if (!bad) return { ok: true };
       s.at.forEach(function (j, i) { if (s.wrong[i]) { delete s.used[j]; s.at[i] = -1; } }); s.last = -1; s.hintLeft = 1;
-      return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Those cards went back. Who tells it: one side, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
+      return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Who tells it: one side, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
     solve: function (d, s) { var sh = orgShown(d); s.used = {}; s.at = d.cards.map(function (t, i) { if (sh[i]) return -1; var j = s.pool.findIndex(function (x, jj) { return x === S(t) && !s.used[jj]; }); s.used[j] = 1; return j; }); s.wrong = {}; s.sel = -1; }
   };
   CSS += '.cko{width:100%;max-width:760px;margin:0 auto;box-sizing:border-box}.cko *{box-sizing:border-box}' +
