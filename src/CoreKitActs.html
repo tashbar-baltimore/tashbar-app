@@ -536,45 +536,44 @@
      Right: the label snaps on and the spot's tell line teaches what that part does. Wrong: the hint for where that label belongs. 2-6 spots; extra = up to 3 labels that fit no spot. */
   var LD = {
     plant: { W: 800, H: 560, alt: 'a flowering plant growing in the soil',
-      at: { flower: { n: 'flower', p: [400, 120], l: [140, 82], h: 'Look at the very top. The flower is the bright part with petals.' },
+      at: { flower: { n: 'flower', p: [308, 82], b: [308, 26, 184, 184], l: [140, 82], h: 'Look at the very top. The flower is the bright part with petals.' },
         petal: { n: 'petal', p: [446, 100], l: [660, 64], h: 'A petal is one colored piece of the flower.' },
-        bud: { n: 'bud', p: [350, 182], l: [140, 196], h: 'A bud is a flower that has not opened yet. Look for the small closed one.' },
+        bud: { n: 'bud', p: [328, 234], l: [140, 222], h: 'A bud is a flower that has not opened yet. Look for the small closed one.' },
         leaf: { n: 'leaf', p: [478, 226], l: [660, 214], h: 'A leaf is a flat green part on the stem.' },
-        stem: { n: 'stem', p: [402, 352], l: [140, 334], h: 'The stem is the tall part. It holds the plant up.' },
+        stem: { n: 'stem', p: [402, 366], l: [140, 362], h: 'The stem is the tall part. It holds the plant up.' },
         roots: { n: 'roots', p: [446, 470], l: [660, 474], h: 'Roots grow under the ground. Look below the grass line.' },
         soil: { n: 'soil', p: [250, 520], l: [140, 498], h: 'Soil is the brown ground the roots grow in.' } },
       svg: function () { var g = '<rect width="800" height="400" fill="#EEF6FF"/><rect y="400" width="800" height="160" fill="#B98552"/>' +
           '<path d="M0 440H800M0 486H800M0 530H800" stroke="#A37143" stroke-width="3" stroke-dasharray="26 18"/><rect y="394" width="800" height="12" fill="#6DB66F"/>';
         g += '<g fill="none" stroke="#F3E6C4" stroke-linecap="round"><path d="M400 404V524" stroke-width="9"/><path d="M400 422C382 452 352 470 318 500M400 434C422 462 452 482 486 512M400 470C388 490 374 502 356 520M400 476C414 494 428 506 444 524" stroke-width="6"/>' +
           '<path d="M340 482l-14 4M466 496l12-6M372 458l-12 10M430 456l12 8" stroke-width="3"/></g>';
-        g += '<path d="M400 400C392 330 408 250 400 170" fill="none" stroke="#3E9B4F" stroke-width="14" stroke-linecap="round"/>' +
-          '<path d="M398 214C384 200 366 190 352 184" fill="none" stroke="#3E9B4F" stroke-width="7" stroke-linecap="round"/>' +
-          '<path d="M352 184C336 182 326 170 330 156C340 158 352 166 356 178Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M330 156C334 150 342 152 344 160" fill="#F28CA8" stroke="#C9557A" stroke-width="2"/>';
-        g += '<path d="M402 300C362 250 312 250 290 268C318 304 360 314 402 300Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M402 300C364 284 326 274 296 270" fill="none" stroke="#2F7D3B" stroke-width="2"/>' +
+        g += '<path d="M400 400C392 330 408 250 400 170" fill="none" stroke="#3E9B4F" stroke-width="14" stroke-linecap="round"/>';
+        g += '<path d="M402 322C362 272 312 272 290 290C318 326 360 336 402 322Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M402 322C364 306 326 296 296 292" fill="none" stroke="#2F7D3B" stroke-width="2"/>' +
           '<path d="M400 252C440 204 492 200 516 216C490 252 446 264 400 252Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M400 252C438 236 478 224 510 218" fill="none" stroke="#2F7D3B" stroke-width="2"/>';
         for (var i = 0; i < 8; i++) g += '<ellipse cx="400" cy="70" rx="24" ry="42" fill="' + (i % 2 ? '#F7A1B9' : '#F28CA8') + '" stroke="#C9557A" stroke-width="3" transform="rotate(' + (i * 45 + 22.5) + ' 400 120)"/>';
-        return g + '<circle cx="400" cy="120" r="30" fill="#F6C343" stroke="#C8962A" stroke-width="3"/><g fill="#C8962A"><circle cx="392" cy="112" r="3.5"/><circle cx="408" cy="114" r="3.5"/><circle cx="398" cy="128" r="3.5"/><circle cx="412" cy="128" r="3.5"/></g>'; } },
+        return g + '<circle cx="400" cy="120" r="30" fill="#F6C343" stroke="#C8962A" stroke-width="3"/><g fill="#C8962A"><circle cx="392" cy="112" r="3.5"/><circle cx="408" cy="114" r="3.5"/><circle cx="398" cy="128" r="3.5"/><circle cx="412" cy="128" r="3.5"/></g>' + '<path d="M399 252C384 248 366 244 352 242" fill="none" stroke="#3E9B4F" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M352 242C334 246 314 238 310 218C326 216 344 224 354 236Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M310 218C312 208 324 208 328 220" fill="#F28CA8" stroke="#C9557A" stroke-width="2"/>'; } },
     letter: { W: 800, H: 600, alt: 'a friendly letter on a sheet of paper',
-      at: { date: { n: 'date', p: [632, 87], b: [454, 66, 178, 42], l: [716, 70], h: 'The date goes at the top, on the right.' },
-        greeting: { n: 'greeting', p: [222, 154], b: [222, 134, 180, 40], l: [84, 154], h: 'The greeting says hello: Dear and a name. It is near the top, on the left.' },
-        body: { n: 'body', p: [222, 250], b: [222, 186, 414, 130], l: [84, 268], h: 'The body is the middle, the biggest part. It says why you write.' },
-        closing: { n: 'closing', p: [608, 444], b: [418, 424, 190, 40], l: [716, 420], h: 'The closing says goodbye. It comes right after the body.' },
-        name: { n: 'your name', p: [608, 506], b: [418, 482, 190, 48], l: [716, 536], h: 'Your name comes last, under the closing.' } },
+      at: { date: { n: 'date', p: [634, 86], b: [420, 62, 214, 48], l: [716, 70], h: 'The date goes at the top, on the right.' },
+        greeting: { n: 'greeting', p: [222, 152], b: [222, 128, 210, 48], l: [84, 154], h: 'The greeting says hello: Dear and a name. It is near the top, on the left.' },
+        body: { n: 'body', p: [222, 256], b: [222, 188, 418, 144], l: [84, 268], h: 'The body is the middle, the biggest part. It says why you write.' },
+        closing: { n: 'closing', p: [622, 452], b: [418, 428, 204, 48], l: [716, 420], h: 'The closing says goodbye. It comes right after the body.' },
+        name: { n: 'name', p: [622, 516], b: [418, 488, 204, 56], l: [716, 536], h: 'Your name comes last, under the closing.' } },
       svg: function (d) { var w = d.words || {}, g = '<rect x="208" y="36" width="450" height="540" rx="8" fill="#1F2A44" opacity=".12"/><rect x="200" y="28" width="450" height="540" rx="8" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
-        var txt = function (x, y, t, anc, it) { return '<text x="' + x + '" y="' + y + '" font-size="' + (it ? 36 : 28) + '" font-weight="' + (it ? 700 : 500) + '"' + (it ? ' font-style="italic"' : '') + ' fill="#1F2A44" text-anchor="' + (anc || 'start') + '" font-family="Georgia,serif">' + E(t) + '</text>'; };
+        var txt = function (x, y, t, anc, it) { return '<text x="' + x + '" y="' + y + '" font-size="' + (it ? 42 : 34) + '" font-weight="' + (it ? 700 : 500) + '"' + (it ? ' font-style="italic"' : '') + ' fill="#1F2A44" text-anchor="' + (anc || 'start') + '" font-family="Georgia,serif">' + E(t) + '</text>'; };
         var bar = function (x1, x2, y) { return '<path d="M' + x1 + ' ' + y + 'H' + x2 + '" stroke="#A9B4C6" stroke-width="12" stroke-linecap="round"/>'; };
-        g += w.date ? txt(620, 96, w.date, 'end') : bar(490, 610, 87);
-        g += w.greeting ? txt(232, 164, w.greeting) : bar(236, 380, 154);
-        if (w.body) lbWrap(w.body).slice(0, 3).forEach(function (L, i) { g += txt(i ? 232 : 264, 222 + i * 38, L); });
-        else [0, 1, 2].forEach(function (i) { g += bar(i ? 236 : 268, i === 2 ? 480 : 616, 214 + i * 38); });
-        g += w.closing ? txt(430, 454, w.closing) : bar(432, 570, 444);
-        g += w.name ? txt(430, 518, w.name, 'start', 1) : '<path d="M434 518c10-26 20-30 24-8s8 20 18-4 14-22 18 2 10 12 22-10 16 4 26 6" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/>';
+        g += w.date ? txt(622, 98, w.date, 'end') : bar(470, 612, 86);
+        g += w.greeting ? txt(232, 164, w.greeting) : bar(236, 400, 152);
+        if (w.body) lbWrap(w.body).slice(0, 3).forEach(function (L, i) { g += txt(i ? 232 : 260, 226 + i * 44, L); });
+        else [0, 1, 2].forEach(function (i) { g += bar(i ? 236 : 264, i === 2 ? 480 : 620, 214 + i * 44); });
+        g += w.closing ? txt(430, 464, w.closing) : bar(434, 590, 452);
+        g += w.name ? txt(430, 530, w.name, 'start', 1) : '<path d="M434 524c10-26 20-30 24-8s8 20 18-4 14-22 18 2 10 12 22-10 16 4 26 6" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/>';
         return g; } },
     insect: { W: 800, H: 520, alt: 'an insect seen from above',
       at: { antenna: { n: 'antenna', p: [318, 42], l: [120, 44], h: 'An antenna is a long feeler on the head. An insect has two.' },
-        eye: { n: 'eye', p: [370, 132], l: [120, 166], h: 'Look at the head. The eyes are the two dark dots.' },
+        eye: { n: 'eye', p: [374, 128], r: 4, l: [120, 166], h: 'Look at the head. The eyes are the two dark dots.' },
         leg: { n: 'leg', p: [300, 298], l: [120, 306], h: 'An insect has six legs. They all grow from the middle part.' },
-        head: { n: 'head', p: [426, 150], l: [680, 112], h: 'The head is the front part. It has the eyes.' },
+        head: { n: 'head', p: [404, 160], l: [680, 112], h: 'The head is the front part. It has the eyes.' },
         thorax: { n: 'thorax', p: [440, 224], l: [680, 240], h: 'The thorax is the middle part. The legs grow from it.' },
         abdomen: { n: 'abdomen', p: [448, 372], l: [680, 384], h: 'The abdomen is the back part, the biggest one.' } },
       svg: function () { var g = '<rect width="800" height="520" fill="#F4F1E8"/><g fill="none" stroke="#5B3A22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
@@ -584,10 +583,10 @@
           '<ellipse cx="400" cy="220" rx="50" ry="44" fill="#C47436" stroke="#6E3B18" stroke-width="4"/><circle cx="400" cy="134" r="42" fill="#C47436" stroke="#6E3B18" stroke-width="4"/>' +
           '<circle cx="380" cy="122" r="9" fill="#1F2A44"/><circle cx="420" cy="122" r="9" fill="#1F2A44"/><circle cx="377" cy="119" r="3" fill="#fff"/><circle cx="417" cy="119" r="3" fill="#fff"/>' +
           '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } } };
-  function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 28 : 25) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
+  function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
   function lbPic(d) { if (d.photo) { var P = (W.TL_PICS || {})[d.photo]; return P ? { W: +P.w || 100, H: +P.h || 100, alt: P.alt || 'a picture', img: '/pics/' + P.file } : null; } return LD[d.pic] || null; }
   function lbSpots(d) { var L = lbPic(d); return (d.spots || []).map(function (x) { x = x || {};
-    if (L && !d.photo) { var a = L.at[x.at] || {}; return { p: [a.p ? a.p[0] / L.W * 100 : 0, a.p ? a.p[1] / L.H * 100 : 0], l: [a.l ? a.l[0] / L.W * 100 : 0, a.l ? a.l[1] / L.H * 100 : 0], b: a.b ? [a.b[0] / L.W * 100, a.b[1] / L.H * 100, a.b[2] / L.W * 100, a.b[3] / L.H * 100] : null, n: S(x.name || a.n), h: x.hint || a.h, t: x.tell }; }
+    if (L && !d.photo) { var a = L.at[x.at] || {}; return { p: [a.p ? a.p[0] / L.W * 100 : 0, a.p ? a.p[1] / L.H * 100 : 0], l: [a.l ? a.l[0] / L.W * 100 : 0, a.l ? a.l[1] / L.H * 100 : 0], r: a.r, b: a.b ? [a.b[0] / L.W * 100, a.b[1] / L.H * 100, a.b[2] / L.W * 100, a.b[3] / L.H * 100] : null, n: S(x.name || a.n), h: x.hint || a.h, t: x.tell }; }
     return { p: [+x.x, +x.y], l: [num(x.lx) ? x.lx : +x.x, num(x.ly) ? x.ly : +x.y], b: isArr(x.box) && x.box.length === 4 ? x.box.map(Number) : null, n: S(x.name), h: x.hint, t: x.tell }; }); }
   T.label = {
     err: function (d) { var L = lbPic(d);
@@ -608,7 +607,7 @@
       if (!e && d.extra != null && (!isArr(d.extra) || d.extra.length > 3)) e = 'extra must be a list of at most 3 labels';
       if (!e) (d.extra || []).forEach(function (x) { var k = S(x).trim().toLowerCase(); if (!e && (!k || seen[k])) e = 'extra label "' + S(x) + '" is empty, twice, or also a spot'; seen[k] = 1; });
       if (!e && d.words && (typeof d.words !== 'object' || isArr(d.words) || d.pic !== 'letter')) e = 'words are only for the letter picture';
-      if (!e && d.words) Object.keys(d.words).forEach(function (k) { var v = S(d.words[k]); if (!e && (!LD.letter.at[k] || !v.trim() || (k === 'body' ? lbWrap(v).length > 3 || lbWrap(v).some(function (L) { return L.length > 30; }) : v.length > 20))) e = 'words: ' + k + ' must be a part of the letter, with a short line (20 letters; the body 3 short lines, about 75 letters)'; });
+      if (!e && d.words) Object.keys(d.words).forEach(function (k) { var v = S(d.words[k]); if (!e && (!LD.letter.at[k] || !v.trim() || (k === 'body' ? lbWrap(v).length > 3 || lbWrap(v).some(function (L) { return L.length > 24; }) : v.length > 14))) e = 'words: ' + k + ' must be a part of the letter, with a short line (14 letters; the body 3 short lines, about 60 letters)'; });
       return e; },
     opts: function (d) { return lbSpots(d).map(function (x) { return x.n; }).concat((d.extra || []).map(S)); },
     init: function (d) { var p = lbSpots(d).map(function (x, i) { return { t: x.n, i: i }; }).concat((d.extra || []).map(function (x) { return { t: S(x), i: -1 }; }));
@@ -617,7 +616,7 @@
     how: function () { return 'Tap a label. Then tap the number on its part. Look where each line points.'; },
     label: function (d) { return 'Label: ' + lbSpots(d).map(function (x) { return x.n; }).join(', '); },
     view: function (d, s, c) { var L = lbPic(d), sp = lbSpots(d), n = sp.length, got = Object.keys(s.at).length, done = got >= n;
-      var want = s.sel >= 0 ? s.pool[s.sel].i : -1, hot = (c.hint || c.guided) && want >= 0 ? want : -1;
+      var want = s.sel >= 0 ? s.pool[s.sel].i : -1, hot = c.hint && want >= 0 ? want : -1;   /* only after 2 misses: a learn card must not glow the answer */
       var top = done ? '<div class="cka-gq done"><div class="cka-gt">✓ You labeled the picture!</div>' + (s.last >= 0 && sp[s.last].t ? '<div class="cka-gl">' + E(sp[s.last].t) + '</div>' : '') + '</div>' :
         s.last >= 0 && sp[s.last].t ? '<div class="cka-gq yes"><div class="cka-gt">✓ ' + E(sp[s.last].n) + '</div><div class="cka-gl">' + E(sp[s.last].t) + '</div></div>' : '';
       var pool = '';
@@ -628,7 +627,7 @@
       sp.forEach(function (x, i) { var a = [x.l[0] * L.W / 100, x.l[1] * L.H / 100], b = [x.p[0] * L.W / 100, x.p[1] * L.H / 100], on = s.at[i] != null, k = Math.max(L.W, L.H) / 800;
         if (x.b) g += '<rect x="' + (x.b[0] * L.W / 100).toFixed(1) + '" y="' + (x.b[1] * L.H / 100).toFixed(1) + '" width="' + (x.b[2] * L.W / 100).toFixed(1) + '" height="' + (x.b[3] * L.H / 100).toFixed(1) + '" rx="' + (8 * k).toFixed(1) + '" fill="' + (on ? 'rgba(63,163,107,.12)' : 'none') + '" stroke="' + (on ? '#1E7A46' : '#E0AE4F') + '" stroke-width="' + (3 * k).toFixed(1) + '"' + (on ? '' : ' stroke-dasharray="' + (10 * k).toFixed(1) + ' ' + (7 * k).toFixed(1) + '"') + '/>';
         if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > 2) g += '<path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" stroke="#fff" stroke-width="' + (9 * k).toFixed(1) + '" stroke-linecap="round"/><path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" stroke="' + (on ? '#1E7A46' : '#1F2A44') + '" stroke-width="' + (4 * k).toFixed(1) + '" stroke-linecap="round"/>';
-        g += '<circle cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="' + (9 * k).toFixed(1) + '" fill="' + (on ? '#1E7A46' : '#E0AE4F') + '" stroke="#fff" stroke-width="' + (4 * k).toFixed(1) + '"/>'; });
+        g += '<circle cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="' + ((x.r || 9) * k).toFixed(1) + '" fill="' + (on ? '#1E7A46' : '#E0AE4F') + '" stroke="#fff" stroke-width="' + ((x.r ? 2 : 4) * k).toFixed(1) + '"/>'; });
       var pins = sp.map(function (x, i) { var on = s.at[i] != null, mw = Math.max(18, 2 * Math.min(x.l[0], 100 - x.l[0]) - 2);
         return '<button type="button" class="cka-lbp' + (on ? ' on' : '') + (s.ssel === i ? ' sel' : '') + (hot === i ? ' obk-pulse' : '') + '" data-obk="spot" data-k="' + i + '"' + (on ? ' disabled' : ' data-obk-drop="spot"') +
           ' style="' + (!L.img && on ? (x.l[0] > 50 ? 'right:1%' : 'left:1%') + ';transform:translateY(-50%);max-width:60%' : !L.img ? 'left:' + x.l[0].toFixed(2) + '%' : (x.l[0] > 50 ? 'right:' + (100 - x.l[0]).toFixed(2) + '%;transform:translate(50%,-50%)' : 'left:' + x.l[0].toFixed(2) + '%') + ';max-width:' + mw.toFixed(1) + '%') + ';top:' + x.l[1].toFixed(2) + '%" aria-label="spot ' + (s.num[i] + 1) + (on ? ': ' + E(x.n) : ', empty, pointing at a part of the picture') + '">' + (on ? '✓ ' + E(x.n) : (s.num[i] + 1)) + '</button>'; }).join('');
