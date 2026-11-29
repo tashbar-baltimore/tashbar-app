@@ -91,10 +91,11 @@ module.exports = async function (pg, shots) {
       orgMountain: [{ type: 'organizer', shape: 'mountain', cards: ['Avi loses his siddur.', 'He looks everywhere.', 'Shloimy finds it in the car.', 'Avi says thank you.'] }, null, 'org'],
       orgOneRow: [{ type: 'organizer', shape: 'compare', cols: ['Only the paper', 'Both', 'Only Avi'], rows: [''], cards: ['They walked for miles', 'They were out all night', 'They stayed put'], extra: ['They blew whistles', 'Moshe felt better'] }, null, 'org'],
       orgPage: [{ type: 'organizer', shape: 'page', img: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'],
-      edit: [{ type: 'edit', hear: 'Yesterday Avi bringed his siddur.', t: 'Yesterday Avi bringed his siddur to shul. We singed zemiros.', fix: [{ at: 'bringed', to: 'brought', o: ['brang', 'bring'], why: 'Bring changes: brought.' }, { at: 'singed', to: 'sang', o: ['sung'], hint: 'Sing, sang.' }] }, null, 'ed'],
+      edit: [{ type: 'edit', hear: 'Yesterday Avi bringed his siddur.', t: 'Yesterday Avi bringed his siddur to shul. We singed zemiros.', fix: [{ at: 'bringed', to: 'brought', o: ['brang', 'bring'], why: 'Bring changes: brought.' }, { at: 'singed', to: 'sang', o: ['sung'], hint: 'Sing is like swim.' }] }, null, 'ed'],
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
       fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
       fbarCut: [{ type: 'fbar', cut: 4, a: 1, shape: 'pie' }, null, 'fb'], fbarEq: [{ type: 'fbar', eq: [1, 2], d: 4 }, null, 'fb'], fbarShade: [{ type: 'fbar', d: 6, a: 4 }, null, 'fb'] };
+    Object.keys(F).forEach(k => { const e = OBK.err(F[k][0], 'B23'); if (e) out.bad.push('test fixture ' + k + ' is refused by its own kind (' + e + '): it would never be played'); });
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
     /* one tap toward solving the current screen of one of the new kinds */
     function step(d, s, wrongOnce) {
