@@ -248,6 +248,7 @@ var A={
  classes:['🏫','Class lists and grades','Who is in which class and grade; move boys up a grade.','#giBtn'],
  groups:['👥','Groups','Boys working on the same step right now: teach them together.','[data-act=grp]','app'],
  mycls:['🧑‍🏫','My classes','The classes you teach: who is in each one.','[data-sx=cls]','app'],
+ yc:['🕐','Your Classes & Bucket','Teacher Time, the work you assign, worksheets, and Independent Study buckets.','[data-yc=open]','app'],
  now:['📱','Walk-around','Big, simple view of who needs you, for walking the room.','tab:now'],
  today:['📊','Today in detail','The full grid: every boy, every subject, today.','tab:today'],
  picks:['📌','Picked lessons','The lessons you picked for boys, and which are done.','tab:today'],
@@ -303,7 +304,7 @@ setInterval(function(){ document.querySelectorAll('#sh-page [data-sh=do][data-k]
 
 /* HoS 2026-11-20: "simple where everything is ... simple what everything means, next steps". Home: 3 steps, then where each area is and what it is for. */
 function howHTML(){ return '<div class="sh-how"><span><b>1</b> Find a boy: his card has every action</span><span><b>2</b> Work down “Needs me today”</span><span><b>3</b> Teaching a class? 📅 Today → Start a class lesson</span></div>'; }
-var WHERE=[['students','🧑‍🎓','Students','Find a boy and set his level.'],['today','📅','Today','Who is working now and who is stuck, and start a class lesson.'],['curriculum','🌳','What we teach','Every skill K–8: built or coming, and where the boys are.'],['reports','📊','Reports','Who is growing and who is slipping.'],['school','🏫','School','Store, canteen and accounts.']];
+var WHERE=[['students','🧑‍🎓','Students','Find a boy and set his level.'],['today','📅','Today','Who is working and who is stuck. Start a class lesson, or set your afternoon classes.'],['curriculum','🌳','What we teach','Every skill K–8: built or coming, and where the boys are.'],['reports','📊','Reports','Who is growing and who is slipping.'],['school','🏫','School','Store, canteen and accounts.']];
 function toolList(title,keys){ var k=(keys||[]).filter(function(x){ return !!A[x]; }); if(!k.length) return ''; return '<h3 class="sh-tl">'+E(title)+'</h3><div class="sh-tlist">'+k.map(function(x){ var a=A[x]; return '<button type="button" data-sh="do" data-k="'+x+'"'+hid(x)+'><i>'+a[0]+'</i><span><b>'+E(a[1])+'</b><small>'+E(a[2])+'</small></span><em>›</em></button>'; }).join('')+'</div>'; }
 function whereHTML(){ return '<h3 class="sh-wh">Where everything is</h3><div class="sh-where">'+WHERE.map(function(w){ return '<button type="button" data-sh="area" data-v="'+w[0]+'"><span class="i">'+w[1]+'</span><span class="t"><b>'+w[2]+'</b><small>'+w[3]+'</small></span><span class="go">Open ›</span></button>'; }).join('')+'</div>'; }
 function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar'); if(bar&&p.contains(bar)) body().appendChild(bar);   /* keep the search bar: a redraw must not throw it away */
@@ -398,7 +399,7 @@ function lvChips(b){ var out=[]; LV.forEach(function(x){ var p=b.place&&b.place[
 function studentsHTML(){ return '<div class="st-head"><div><h1>Students</h1><p class="why">Find a boy and set his level.</p><p class="lead" style="margin:0" id="st-count">Loading the boys…</p></div><div class="st-acts">'+btn('add','shb')+btn('classes','shb alt')+btn('groups','shb alt')+'</div></div>'
   +'<div class="st-tools"><input id="st-q" type="search" placeholder="Search by name…" aria-label="Search students" value="'+E(ST.q)+'">'+grpSlot()+'<button type="button" class="chip'+(ST.f==='all'?' on':'')+'" data-st="f" data-v="all">Everyone</button><button type="button" class="chip'+(ST.f==='nolevel'?' on':'')+'" data-st="f" data-v="nolevel">No level yet<em id="st-nl"></em></button><select id="st-g" aria-label="Grade"><option value="all">All grades</option>'+['0','1','2','3','4','5','6','7','8'].map(function(g){ return '<option value="'+g+'"'+(ST.g===g?' selected':'')+'>'+(g==='0'?'Kindergarten':'Grade '+g)+'</option>'; }).join('')+'</select></div>'
   +'<div class="st-list" id="st-list"><div class="st-empty">Loading…</div></div>'
-  +'<h3>More for students</h3>'+tilesHTML(['mycls','levels']); }
+  +'<h3>More for students</h3>'+tilesHTML(['mycls','yc','levels']); }
 function drawStudents(){ var L=q('#st-list'); if(!L) return; var c=q('#st-count'), nl=q('#st-nl');
   if(ST.err){ L.innerHTML='<div class="st-empty">Could not load the boys: '+E(ST.err)+'</div>'; return; }
   if(!ST.list){ L.innerHTML='<div class="st-empty">Loading…</div>'; return; }
@@ -454,9 +455,9 @@ function loadToday(){ var t=tok(); if(!t) return;
   var X=todayData(), N=nowData(); if(X&&N&&X.at&&Date.now()-X.at<120000&&N.at&&Date.now()-N.at<120000){ TD.today=X; TD.now=N; TD.at=Math.min(X.at,N.at); drawToday(); return; }   /* the staff screen already has today (sgToday) and who needs you (sgNow), refreshed every minute: no second call */
   Promise.all([srv('sgToday',[t]).catch(function(){ return null; }),srv('sgNow',[t]).catch(function(){ return null; })]).then(function(r){ TD.today=r[0]; TD.now=r[1]; TD.at=Date.now(); drawToday(); }); }
 function todayHTML(){ var d=new Date(), day=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-  return '<div class="st-head"><div><h1>Today</h1><p class="why">Who is working now and who is stuck, and start a class lesson.</p><p class="lead" style="margin:0">'+E(day)+' · <span id="td-at">loading…</span></p></div><div class="st-acts">'+btn('start','shb')+btn('msg','shb alt')+btn('points','shb alt')+grpSlot()+'</div></div>'
+  return '<div class="st-head"><div><h1>Today</h1><p class="why">Who is working now and who is stuck, and start a class lesson.</p><p class="lead" style="margin:0">'+E(day)+' · <span id="td-at">loading…</span></p></div><div class="st-acts">'+btn('start','shb')+btn('yc','shb alt')+btn('msg','shb alt')+btn('points','shb alt')+grpSlot()+'</div></div>'
    +'<div id="td-body"><div class="st-empty">Loading today…</div></div>'
-   +toolList('More for today',['wk','now','picks']); }
+   +toolList('More for today',['yc','wk','now','picks']); }
 function drawToday(){ var B=q('#td-body'); if(!B) return; var at=q('#td-at'); if(at) at.textContent=TD.at?'updated '+new Date(TD.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'loading…';
   var d=S0(), boys=(d.boys||[]).filter(function(b){ return !b.test&&inG(b.id); }), T={}; ((TD.today&&TD.today.boys)||[]).forEach(function(x){ T[x.id]=x; });
   var need=((TD.now&&TD.now.list)||[]).filter(function(x){ return x.kind!=='idle'; }), idle=((TD.now&&TD.now.list)||[]).filter(function(x){ return x.kind==='idle'; }), needIx={}; need.forEach(function(x){ needIx[x.sid]=x; });
