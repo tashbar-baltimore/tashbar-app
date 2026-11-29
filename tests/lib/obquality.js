@@ -99,7 +99,7 @@ module.exports = async function (pg) {
         if (all.filter(a => R2_MAKE.indexOf(ty(a)) >= 0 && !(ty(a) === 'scene3d' && a.model === 'box')).length < 2) v.push('make');   /* the 3D box tasks are finding, not making */
         if (!L.some(c => c && (c.m || (c.act && R2_VISUAL.indexOf(c.act.type) >= 0)))) v.push('visual');
         if (all.filter(a => R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('realmake');
-        if (R2_CAPPED.some(k => all.filter(a => ty(a) === k).length > 1)) v.push('capped');
+        if (R2_CAPPED.some(k => all.filter(a => (ty(a) === 'sequence' ? 'order' : ty(a)) === k).length > 1)) v.push('capped');   /* pictures in order (sequence) count with the order strip: at most 1 of the two (A5) */
         const shown = seenText([h, L, Y]);
         if (!/^COMP\./.test(id) && (shown.match(GIMMICK) || []).length > 2) v.push('gimmick');
         if ((b.band === 'K1' || b.band === 'B23') && KIDWORDS.test(shown)) v.push('words');

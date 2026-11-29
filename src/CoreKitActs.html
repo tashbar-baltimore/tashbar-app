@@ -1687,7 +1687,9 @@
      Each frame wears its word (words, or 1st, 2nd ... when left out); arrows run frame to frame. Right: it locks in. Wrong: it goes back,
      and he hears that step's why line (or "Look at the picture again. Does it come before or after the others?"). cycle:true draws the arrow from the
      last frame back to the first (a life cycle), with end said and shown when he finishes. show = steps already in their frames (a worked
-     step). Every picture must show its own stage: two pictures that could fairly swap are a broken activity. m:{type:'sequence', ...}
+     step). Every picture must show its own stage: two pictures that could fairly swap are a broken activity. With cycle:true the FIRST
+     frame must still be the true start (a seed, an egg); if the ring could fairly start anywhere, leave cycle off. Frame words must never
+     name a picture (no "Seed", "Sprout"): use time words or leave words out. All pictures of one process show the same thing (one plant, one animal). In a lesson, sequence counts with order: at most one of the two (tests/lib/obquality.js capped). m:{type:'sequence', ...}
      on a learn card draws it filled in, as a picture. */
   function sqPic(id) { var P = (W.TL_PICS || {})[id]; return P && +P.w > 0 && +P.h > 0 ? P : null; }
   function sqWords(d) { return isArr(d.words) ? d.words.map(S) : d.steps.map(function (x, i) { return ['1st', '2nd', '3rd', '4th', '5th', '6th'][i]; }); }
@@ -1707,7 +1709,7 @@
         if (x.why != null && (!S(x.why).trim() || sqWc(x.why) > 16)) e = 'step ' + (i + 1) + ': why must be a short line (16 words or fewer)'; });
       if (e) return e;
       if (d.words != null) { if (!isArr(d.words) || d.words.length !== d.steps.length) return 'words must have one word for each step';
-        var ws = {}; for (var j = 0; j < d.words.length; j++) { var w = S(d.words[j]).trim(); if (!w || w.length > 14) return 'each word is a short frame name (like First or After that)'; if (ws[w.toLowerCase()]) return 'two frames have the same word'; ws[w.toLowerCase()] = 1; } }
+        var ws = {}; for (var j = 0; j < d.words.length; j++) { var w = S(d.words[j]).trim(); if (!w || w.length > 18) return 'each word is a short frame name (like First or The next morning)'; if (ws[w.toLowerCase()]) return 'two frames have the same word'; ws[w.toLowerCase()] = 1; } }
       if (d.cycle != null && typeof d.cycle !== 'boolean') return 'cycle must be true or false';
       if (d.end != null && (!d.cycle || !S(d.end).trim() || sqWc(d.end) > 12)) return 'end is only for cycle:true, a short line (12 words or fewer)';
       if (d.show != null) { if (!isArr(d.show)) return 'show must be a list of step numbers from 0';
@@ -1718,12 +1720,12 @@
       s.ord = shufNot(idx(d.steps.length).filter(function (j) { return !s.at[j]; })); return s; },
     say: function (d) { return d.cycle ? 'Put the pictures in order. Then it starts again!' : 'Put the pictures in order. What happens first?'; },
     how: function () { return 'Look at each picture. Find the one that comes first. Tap it, then tap its box.'; },
-    label: function (d) { return 'Pictures in order: ' + d.steps.map(function (x) { return S(x.cap); }).join(', '); },
+    label: function (d) { return 'Order ' + d.steps.length + ' pictures'; },
     view: function (d, s, c) { c = c || {}; var n = d.steps.length, wd = sqWords(d), still = !!c.still, left = 0, i;
       for (i = 0; i < n; i++) if (!s.at[i]) left++;
       var want = -1; if (c.hint && !still) { if (s.sel >= 0) want = s.sel; else for (i = 0; i < n; i++) if (!s.at[i]) { want = i; break; } }
       var h = s.bad >= 0 && s.msg && !still ? '<p class="cka-sqmiss" role="status">' + E(s.msg) + '</p>' : '';   /* on a phone the player's own message sits far below: say it here too */
-      if (left && !still) { h += '<p class="obk-note cka-sqn">' + (s.sel >= 0 ? 'Now tap the box it goes in.' : 'Tap a picture:') + '</p><div class="cka-sqp">';
+      if (left && !still) { h += '<p class="obk-note cka-sqn">' + (s.sel >= 0 ? 'Now tap the box it goes in.' : 'Tap a picture:') + '</p><div class="cka-sqp" style="--pn:' + (left <= 4 ? left : Math.ceil(left / 2)) + '">';
         s.ord.forEach(function (j) { if (s.at[j]) return; var x = d.steps[j];
           h += '<button type="button" class="cka-sqc' + (s.sel === j ? ' sel' : '') + (s.bad === j ? ' obk-shake' : '') + (want === j && s.sel < 0 ? ' obk-pulse' : '') + '" data-obk="pic" data-k="' + j + '" data-obk-drag="pic" aria-pressed="' + (s.sel === j) + '" aria-label="' + E(x.cap) + '">' + sqImg(x) + '<span>' + E(x.cap) + '</span></button>'; });
         h += '</div>'; }
@@ -1745,23 +1747,23 @@
       if (a === 'box') { var i = +k; if (!(i >= 0 && i < d.steps.length)) return; if (s.sel < 0) { s.msg = 'First tap a picture. Then tap its box.'; return; } return place(s.sel, i); } },
     solve: function (d, s) { d.steps.forEach(function (x, j) { s.at[j] = 1; }); s.sel = -1; s.bad = -1; }
   };
-  CSS += '.cka-sqp{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px;margin:0 auto 12px}' +
-    '.cka-sqc{all:unset;box-sizing:border-box;flex:none;width:148px;max-width:100%;display:grid;grid-template-rows:auto auto;gap:4px;padding:6px;border-radius:14px;background:#fff;border:3px solid #E0C98F;box-shadow:0 4px 0 #E0C98F;cursor:pointer;touch-action:none;text-align:center}' +
-    '.cka-sqc img,.cka-sqf img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;background:#F2EEE3;pointer-events:none}' +
-    '.cka-sqc span,.cka-sqf span{font-weight:800;font-size:16px;line-height:1.25;color:#1F2A44}' +
+  CSS += '.cka-sqp{display:grid;grid-template-columns:repeat(var(--pn,4),minmax(0,150px));gap:10px;justify-content:center;max-width:900px;margin:0 auto 12px}' +
+    '.cka-sqc{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-rows:auto auto;gap:4px;padding:6px;border-radius:14px;background:#fff;border:3px solid #E0C98F;box-shadow:0 4px 0 #E0C98F;cursor:pointer;touch-action:none;text-align:center}' +
+    '.cka-sqc img,.cka-sqf img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px;background:#F2EEE3;pointer-events:none}' +
+    '.cka-sqc span,.cka-sqf span{font-weight:800;font-size:15px;line-height:1.2;color:#1F2A44}' +
     '.cka-sqc.sel{border-color:#3B6FD8;box-shadow:0 0 0 3px #3B6FD8,0 4px 0 #2A54A8;transform:translateY(-2px)}.cka-sqc:focus-visible,.cka-sqf:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
     '.cka-sq{width:100%;max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:22px;row-gap:10px;align-items:stretch;box-sizing:border-box;position:relative}' +
-    '.cka-sqf{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:5px;min-height:150px;padding:6px;border-radius:14px;background:#F7FAFF;border:3px dashed #9DB7E8;cursor:pointer;text-align:center}' +
+    '.cka-sqf{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:4px;min-height:128px;padding:6px;border-radius:14px;background:#F7FAFF;border:3px dashed #9DB7E8;cursor:pointer;text-align:center}' +
     '.cka-sqf.on{background:#fff;border:3px solid #3FA36B;cursor:default}.cka-sqf.pre{border-color:#9DB7E8}.cka-sqf.obk-hot{border-color:#3B6FD8;background:#EAF1FF}' +
     '.cka-sqw{display:block;font-weight:900;font-size:16px;color:#2A54A8;letter-spacing:.2px}' +
-    '.cka-sqe{flex:1;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:34px;color:#9DB7E8;min-height:90px}' +
+    '.cka-sqe{flex:1;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:30px;color:#9DB7E8;min-height:70px}' +
     '.cka-sq .cka-sqf:not(:last-child):after{content:"➜";position:absolute;right:-21px;top:50%;transform:translateY(-50%);font-size:18px;color:#3B6FD8;pointer-events:none}' +
     '.cka-sq.lit .cka-sqf{box-shadow:0 0 0 3px rgba(63,163,107,.3)}' +
     '.cka-sqback{max-width:980px;margin:8px auto 0;padding:8px 12px;border-radius:12px;background:#EAF1FF;border:2px dashed #9DB7E8;font-weight:800;font-size:16px;color:#2A54A8;text-align:center}.cka-sqback.lit{background:#E7F6EC;border:2px solid #3FA36B;color:#1E7A46}' +
     '.cka-sqmiss{display:none}' +
     '.cka-sq.still{max-width:760px}.cka-sq.still .cka-sqf{min-height:0}.cka-sq.still span{font-size:14px}' +
     '.cka-sq .obk-pulse,.cka-sqp .obk-pulse{outline:4px dashed #0E7C86;outline-offset:2px}' +
-    '@media (max-width:640px){.cka-sqmiss{display:block;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#FFF4E5;border:2px solid #F2C185;font-weight:800;font-size:16px;line-height:1.3;color:#7A3F1A;text-align:left}.cka-sqp{gap:6px}.cka-sqc{width:calc((100% - 12px) / 3);padding:4px}.cka-sqc span,.cka-sqf span{font-size:14px}' +
+    '@media (max-width:640px){.cka-sqp{grid-template-columns:repeat(3,minmax(0,1fr))}.cka-sqmiss{display:block;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#FFF4E5;border:2px solid #F2C185;font-weight:800;font-size:16px;line-height:1.3;color:#7A3F1A;text-align:left}.cka-sqp{gap:6px}.cka-sqc{padding:4px}.cka-sqc span,.cka-sqf span{font-size:14px}' +
     '.cka-sq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.cka-sq .cka-sqf:nth-child(2n):after{content:none}.cka-sqf{min-height:96px}.cka-sqw{font-size:14px}.cka-sqe{min-height:44px;font-size:28px}}';
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.sequenceErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.sequence.err(m); };

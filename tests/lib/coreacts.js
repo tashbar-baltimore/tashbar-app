@@ -112,24 +112,24 @@ module.exports = async function (pg, shots) {
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
       if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
     /* sequence: real pictures of a process in order (KIT-WISHLIST line 13); bad data refused, a wrong frame teaches, a right one locks */
-    { const P3 = [{ pic: 'pea-pod-open', cap: 'Seeds in a pod' }, { pic: 'bean-sprout-pushing-up-from-soil', cap: 'A sprout pops up' }, { pic: 'pea-plant-flowers', cap: 'Flowers open' }];
+    { const P3 = [{ pic: 'frog-eggs-in-pond', cap: 'Eggs in the pond' }, { pic: 'tadpoles', cap: 'Tadpoles swim' }, { pic: 'bullfrog', cap: 'A grown frog' }];
       [{ type: 'sequence' }, { type: 'sequence', steps: P3.slice(0, 2) }, { type: 'sequence', steps: P3.concat(P3, P3).slice(0, 7) }, { type: 'sequence', steps: [P3[0], P3[0], P3[2]] },
-       { type: 'sequence', steps: [P3[0], P3[1], { pic: 'pea-plant-flowers' }] }, { type: 'sequence', steps: [P3[0], P3[1], { pic: 'pea-plant-flowers', cap: 'Seeds in a pod' }] },
-       { type: 'sequence', steps: [P3[0], P3[1], { pic: 'pea-plant-flowers', cap: 'The pretty pink and purple flowers open up' }] }, { type: 'sequence', steps: P3, words: ['First', 'Next'] },
+       { type: 'sequence', steps: [P3[0], P3[1], { pic: 'bullfrog' }] }, { type: 'sequence', steps: [P3[0], P3[1], { pic: 'bullfrog', cap: 'Eggs in the pond' }] },
+       { type: 'sequence', steps: [P3[0], P3[1], { pic: 'bullfrog', cap: 'The big green frog sits on the dry grass' }] }, { type: 'sequence', steps: P3, words: ['First', 'Next'] },
        { type: 'sequence', steps: P3, words: ['First', 'First', 'Last'] }, { type: 'sequence', steps: P3, cycle: 'yes' }, { type: 'sequence', steps: P3, end: 'And again!' },
        { type: 'sequence', steps: P3, show: [0, 1] }, { type: 'sequence', steps: P3, show: [3] }, { type: 'sequence', steps: P3, show: [0, 0] }, { type: 'sequence', steps: [P3[0], P3[1], Object.assign({}, P3[2], { why: ' ' })] },
-       { type: 'sequence', steps: ['pea-pod-open', 'pea-plant-flowers', 'tadpoles'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('sequence: bad data was not refused (' + JSON.stringify(d).slice(0, 140) + ')'); });
-      const ok = { type: 'sequence', steps: P3, words: ['First', 'Next', 'Finally'], cycle: true, end: 'Then new pods grow!' };
+       { type: 'sequence', steps: ['frog-eggs-in-pond', 'tadpoles', 'bullfrog'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('sequence: bad data was not refused (' + JSON.stringify(d).slice(0, 140) + ')'); });
+      const ok = { type: 'sequence', steps: P3, words: ['First', 'Next', 'Finally'], cycle: true, end: 'The frog lays new eggs!' };
       if (OBK.err(ok, 'B23')) out.bad.push('sequence: good data was refused (' + OBK.err(ok, 'B23') + ')');
       const T = OBK.types.sequence, s = OBK.init(ok);
       if (s.ord.length !== 3 || s.ord.every((j, i) => j === i)) out.bad.push('sequence: the pictures must start shuffled, never in the right order');
       if (T.tap(ok, s, 'box', '0') || !/First tap a picture/.test(s.msg || '')) out.bad.push('sequence: tapping a box first must say to tap a picture first');
       T.tap(ok, s, 'pic', '2'); if (T.tap(ok, s, 'box', '0') !== 'bump' || s.at[2] || !/Look at the picture again/.test(s.msg || '') || !/cka-sqmiss/.test(T.view(ok, s, {}))) out.bad.push('sequence: a picture in the wrong box must go back and say what to look at');
-      const w2 = Object.assign({}, ok, { steps: [P3[0], Object.assign({}, P3[1], { why: 'Look: a sprout needs a seed first.' }), P3[2]] }), s2 = OBK.init(w2);
-      T.tap(w2, s2, 'pic', '1'); T.tap(w2, s2, 'box', '0'); if (s2.msg !== 'Look: a sprout needs a seed first.') out.bad.push('sequence: a wrong box must teach with that step\'s why line');
+      const w2 = Object.assign({}, ok, { steps: [P3[0], Object.assign({}, P3[1], { why: 'Look: tadpoles hatch from the eggs.' }), P3[2]] }), s2 = OBK.init(w2);
+      T.tap(w2, s2, 'pic', '1'); T.tap(w2, s2, 'box', '0'); if (s2.msg !== 'Look: tadpoles hatch from the eggs.') out.bad.push('sequence: a wrong box must teach with that step\'s why line');
       T.tap(ok, s, 'pic', '0'); if (T.tap(ok, s, 'box', '0') !== undefined || !s.at[0]) out.bad.push('sequence: the right picture in its box must lock in');
       if (T.tap(ok, s, 'pic', '1', { a: 'box', k: '1' }) !== undefined || !s.at[1]) out.bad.push('sequence: dragging the right picture to its box must lock it in');
-      T.tap(ok, s, 'pic', '2'); if (T.tap(ok, s, 'box', '2') !== 'ok' || s.msg !== 'Then new pods grow!') out.bad.push('sequence: the last picture must finish it and say the end line');
+      T.tap(ok, s, 'pic', '2'); if (T.tap(ok, s, 'box', '2') !== 'ok' || s.msg !== 'The frog lays new eggs!') out.bad.push('sequence: the last picture must finish it and say the end line');
       const v = T.view(ok, s, {}); if (!/cka-sqback lit/.test(v) || (v.match(/<img /g) || []).length !== 3) out.bad.push('sequence: when done, every picture shows in its frame and the cycle arrow lights');
       const h = OBK.init(ok); if (!/obk-pulse/.test(T.view(ok, h, { hint: true }))) out.bad.push('sequence: after 2 misses the next picture must glow');
       const sh = Object.assign({}, ok, { show: [0] }), ss = OBK.init(sh); if (ss.ord.indexOf(0) >= 0 || !ss.at[0]) out.bad.push('sequence: a shown step starts in its frame');
@@ -158,7 +158,8 @@ module.exports = async function (pg, shots) {
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
       fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
       fbarCut: [{ type: 'fbar', cut: 4, a: 1, shape: 'pie' }, null, 'fb'], fbarEq: [{ type: 'fbar', eq: [1, 2], d: 4 }, null, 'fb'], fbarShade: [{ type: 'fbar', d: 6, a: 4 }, null, 'fb'],
-      sequence: [{ type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds in a pod' }, { pic: 'bean-sprout-pushing-up-from-soil', cap: 'A sprout pops up', why: 'Look: a sprout needs a seed first.' }, { pic: 'young-bean-plants-garden-bed', cap: 'Leaves grow' }, { pic: 'pea-plant-flowers', cap: 'Flowers open' }], words: ['First', 'Next', 'After that', 'Finally'], cycle: true, end: 'Then new pods grow, with new seeds!' }, null, 'sq'],
+      sequence: [{ type: 'sequence', steps: [{ pic: 'apple-blossom-branch', cap: 'Blossoms open' }, { pic: 'tiny-green-apples-on-branch', cap: 'Tiny apples grow', why: 'Look: tiny apples come after the blossoms.' }, { pic: 'apple-tree-with-apples', cap: 'The apples turn red' }, { pic: 'apple-barrels-orchard', cap: 'We pick the apples' }], words: ['In spring', 'Next', 'Later', 'Finally'] }, null, 'sq'],
+      seqCycle: [{ type: 'sequence', steps: [{ pic: 'frog-eggs-in-pond', cap: 'Eggs in the pond' }, { pic: 'tadpoles', cap: 'Tadpoles swim' }, { pic: 'bullfrog', cap: 'A grown frog' }], cycle: true, end: 'The frog lays new eggs!' }, null, 'sq'],
       seqShow: [{ type: 'sequence', steps: [{ pic: 'hen-in-nest-box-with-eggs', cap: 'A hen sits on eggs' }, { pic: 'chick-hatching-egg', cap: 'A chick hatches' }, { pic: 'yellow-chicks-eggshells', cap: 'Chicks dry off' }], show: [0] }, null, 'sq'],
       write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'] };
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
@@ -230,7 +231,7 @@ module.exports = async function (pg, shots) {
                     { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
                     { do: ['fbarCut', 'cloze'], your: ['fbarEq', 'order', 'fbarShade', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } },
                     { do: ['write', 'cloze'], your: ['order', 'write', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
-                    { do: ['sequence', 'cloze'], your: ['order', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } } ];
+                    { do: ['sequence', 'cloze'], your: ['seqCycle', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1, your1: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
