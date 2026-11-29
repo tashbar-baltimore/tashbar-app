@@ -16,7 +16,8 @@ module.exports = async function (pg, shots) {
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
      { type: 'organizer', shape: 'compare', cols: ['A'], rows: ['x'], cards: ['1'] }, { type: 'organizer', shape: 'page', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'page', pic: '🐸', img: '🐸', cards: ['Frogs', 'A frog sits.'] },
-     { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['1', '2', '1', '3'] },
+     { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'a', 'b'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], extra: ['z', 'z'] },
+     { type: 'organizer', shape: 'page', img: ' ', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'web', center: 'd1', cards: ['d1', 'd2'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['1', '2', '1', '3'] },
      { type: 'organizer', shape: 'chain', cards: ['a', {}] }, { type: 'organizer', shape: 'web', cards: ['big', 'big', 'd2'] }, { type: 'organizer', shape: 'web', center: '  ', cards: ['d1', 'd2'] },
      { type: 'organizer', shape: 'mountain', cards: ['a', 'b'] }, { type: 'organizer', shape: 'web', cards: ['big', 'd1'] },
      { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [0, 1] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['a'] },
@@ -97,6 +98,7 @@ module.exports = async function (pg, shots) {
           const wrong = !!plan.wrongAt[st + k.i] && !k.s.__w;
           const a = step(d, k.s, wrong);
           if (d.type === 'organizer' && !plan.wrongAt[st + k.i] && k.s.misses) { err = 'organizer ' + d.shape + ': a right answer was marked wrong'; break; }
+          if (d.type === 'organizer' && OBK.ready(d, k.s) && document.documentElement.scrollWidth > innerWidth + 1) { err = 'organizer ' + d.shape + ': the filled chart scrolls sideways at ' + innerWidth + ' px'; break; }
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }
           if (a === 'wrong') { await sleep(10); const msg = (Q('.ob-soft') || {}).textContent || k.s.msg || ''; if (!/look|read|does it make sense|try/i.test(msg)) err = d.type + ': a miss must say what to do next (got "' + msg + '")'; if (err) break; }
           await sleep(3); continue; }
