@@ -537,10 +537,10 @@
   var LD = {
     plant: { W: 800, H: 560, alt: 'a flowering plant growing in the soil',
       at: { flower: { n: 'flower', p: [400, 120], l: [140, 82], h: 'Look at the very top. The flower is the bright part with petals.' },
-        petal: { n: 'petal', p: [452, 70], l: [660, 64], h: 'A petal is one colored piece around the middle of the flower.' },
+        petal: { n: 'petal', p: [452, 70], l: [660, 64], h: 'A petal is one colored piece of the flower.' },
         bud: { n: 'bud', p: [350, 182], l: [140, 196], h: 'A bud is a flower that has not opened yet. Look for the small closed one.' },
-        leaf: { n: 'leaf', p: [478, 226], l: [660, 214], h: 'A leaf is the flat green part that sticks out of the stem.' },
-        stem: { n: 'stem', p: [402, 352], l: [140, 334], h: 'The stem is the tall green part that holds the plant up.' },
+        leaf: { n: 'leaf', p: [478, 226], l: [660, 214], h: 'A leaf is a flat green part on the stem.' },
+        stem: { n: 'stem', p: [402, 352], l: [140, 334], h: 'The stem is the tall part. It holds the plant up.' },
         roots: { n: 'roots', p: [446, 470], l: [660, 474], h: 'Roots grow under the ground. Look below the grass line.' },
         soil: { n: 'soil', p: [250, 520], l: [140, 498], h: 'Soil is the brown ground the roots grow in.' } },
       svg: function () { var g = '<rect width="800" height="400" fill="#EEF6FF"/><rect y="400" width="800" height="160" fill="#B98552"/>' +
@@ -572,9 +572,9 @@
         return g; } },
     insect: { W: 800, H: 520, alt: 'an insect seen from above',
       at: { antenna: { n: 'antenna', p: [318, 42], l: [120, 44], h: 'An antenna is a long feeler on the head. An insect has two.' },
-        eye: { n: 'eye', p: [376, 124], l: [120, 166], h: 'Look at the head. The eyes are the two dark dots.' },
+        eye: { n: 'eye', p: [370, 132], l: [120, 166], h: 'Look at the head. The eyes are the two dark dots.' },
         leg: { n: 'leg', p: [300, 298], l: [120, 306], h: 'An insect has six legs. They all grow from the middle part.' },
-        head: { n: 'head', p: [426, 150], l: [680, 112], h: 'The head is the front part, with the eyes and the feelers.' },
+        head: { n: 'head', p: [426, 150], l: [680, 112], h: 'The head is the front part. It has the eyes.' },
         thorax: { n: 'thorax', p: [440, 224], l: [680, 240], h: 'The thorax is the middle part. The legs grow from it.' },
         abdomen: { n: 'abdomen', p: [448, 372], l: [680, 384], h: 'The abdomen is the back part, the biggest one.' } },
       svg: function () { var g = '<rect width="800" height="520" fill="#F4F1E8"/><g fill="none" stroke="#5B3A22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
@@ -594,12 +594,15 @@
       if (d.photo ? !L : !LD[d.pic]) return d.photo ? 'photo must be a picture id in TL_PICS (src/RealPics.html)' : 'pic must be one of ' + Object.keys(LD).join(', ') + ' (or use photo)';
       if (!isArr(d.spots) || d.spots.length < 2 || d.spots.length > 6) return 'spots must be a list of 2 to 6 spots';
       var e = '', seen = {};
+      if (d.photo && !(+W.TL_PICS[d.photo].w > 0 && +W.TL_PICS[d.photo].h > 0)) return 'photo ' + d.photo + ' needs its w and h in TL_PICS';
       d.spots.forEach(function (x, i) { if (e) return; if (!x || typeof x !== 'object') { e = 'spot ' + (i + 1) + ' is not a spot'; return; }
         if (!d.photo && !L.at[x.at]) e = 'spot ' + (i + 1) + ': at must be a part of the ' + d.pic + ' (' + Object.keys(L.at).join(', ') + ')';
+        else if (!d.photo && seen['@' + x.at]) e = 'spot ' + (i + 1) + ': ' + x.at + ' is asked twice';
         else if (d.photo && (!x.name || !(x.x >= 0 && x.x <= 100) || !(x.y >= 0 && x.y <= 100))) e = 'spot ' + (i + 1) + ': a photo spot needs name, x and y (0 to 100, in % of the picture)';
         else if (d.photo && ((x.lx != null && !(x.lx >= 0 && x.lx <= 100)) || (x.ly != null && !(x.ly >= 0 && x.ly <= 100)))) e = 'spot ' + (i + 1) + ': lx and ly are 0 to 100';
         else if (d.photo && x.box != null && (!isArr(x.box) || x.box.length !== 4 || x.box.some(function (v) { return !(v >= 0 && v <= 100); }))) e = 'spot ' + (i + 1) + ': box is [x, y, width, height], 0 to 100';
-        else if (x.tell != null && !S(x.tell).trim()) e = 'spot ' + (i + 1) + ': tell is empty'; });
+        else if (x.tell != null && !S(x.tell).trim()) e = 'spot ' + (i + 1) + ': tell is empty';
+        if (!d.photo) seen['@' + x.at] = 1; });
       if (e) return e;
       lbSpots(d).forEach(function (x, i) { var k = x.n.toLowerCase(); if (!e && !k.trim()) e = 'spot ' + (i + 1) + ' has no name'; if (!e && seen[k]) e = 'two spots have the same label "' + x.n + '"'; seen[k] = 1; });
       if (!e && d.extra != null && (!isArr(d.extra) || d.extra.length > 3)) e = 'extra must be a list of at most 3 labels';
@@ -636,7 +639,7 @@
     tap: function (d, s, a, k, drop) { var sp = lbSpots(d), n = sp.length;
       var place = function (j, i) { var x = s.pool[j]; if (!x || s.used[j] || s.at[i] != null || !(i >= 0 && i < n)) return; s.sel = -1; s.ssel = -1;
         if (x.i === i) { s.at[i] = j; s.used[j] = 1; s.bad = -1; s.last = i; return Object.keys(s.at).length >= n ? 'ok' : undefined; }
-        s.bad = j; s.msg = x.i < 0 ? '“' + x.t + '” is not a part of this picture. Look again and try another label.' : 'Not that spot. ' + (sp[x.i].h || 'Look where each line points, then try again.'); return 'bump'; };
+        s.bad = j; s.last = -1; s.msg = x.i < 0 ? '“' + x.t + '” is not a part of this picture. Look again and try another label.' : 'Not that spot. ' + (sp[x.i].h || 'Look where each line points, then try again.'); return 'bump'; };
       if (a === 'lab') { var j = +k; if (s.used[j]) return; if (drop && drop.a === 'spot') return place(j, +drop.k); if (s.ssel >= 0) return place(j, s.ssel); s.bad = -1; s.sel = s.sel === j ? -1 : j; return; }
       if (a === 'spot') { var i = +k; if (s.at[i] != null) return; if (s.sel >= 0) return place(s.sel, i); s.bad = -1; s.ssel = s.ssel === i ? -1 : i; return; } },
     /* on a wide screen the whole picture fits above the footer, so he never scrolls between a label and its pin (the player may show the kit larger, so measure) */
@@ -645,7 +648,7 @@
       var bot = Math.min(W.innerHeight, fr && fr.top > r.top ? fr.top : W.innerHeight) - 14, room = bot - r.top - 30;
       if (r.top < 0 || room <= 0 || r.height <= room) return;
       el.style.width = 'min(100%,' + Math.max(300, Math.round(room / z * ar)) + 'px)'; },
-    solve: function (d, s) { s.pool.forEach(function (x, j) { if (x.i >= 0) { s.at[x.i] = j; s.used[j] = 1; } }); s.sel = -1; s.ssel = -1; }
+    solve: function (d, s) { s.pool.forEach(function (x, j) { if (x.i >= 0) { s.at[x.i] = j; s.used[j] = 1; } }); s.sel = -1; s.ssel = -1; s.bad = -1; }
   };
   CSS += '.cka-lb{position:relative;margin:6px auto 0;max-width:100%;border-radius:14px;overflow:hidden;border:3px solid #1F2A44;box-sizing:border-box;background:#fff;touch-action:manipulation}' +
     '.cka-lb svg{display:block;width:100%;height:auto}.cka-lb img{display:block;width:100%;height:auto}.cka-lb svg.over{position:absolute;inset:0;height:100%}' +
