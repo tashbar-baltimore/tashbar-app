@@ -501,6 +501,59 @@
           why:{q:'Why is it the best explanation?', o:['Both parts come from the chapter','It is the longest','It has a number'], a:'Both parts come from the chapter'}}] }
   };
 
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
+     Board row R4. Each lesson reads its chapter in the Reader (a learn card), then builds the skill. Show me stays on its cold passage. */
+  function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; f(b, b.do, b.your); delete b.do; delete b.your; delete b.ready; }
+
+  NL('READ.LIT.L06.31', function (b, D, Y) {
+    b.hook = { kind: 'predict', pic: '🌊', t: 'The wind grows stronger. Reb Shimon watches his small boat bob.',
+      q: 'What will Reb Shimon decide?', o: ['Keep painting the railing', 'Go home right now', 'Ring the fog bell again'],
+      pay: '"We are going *home* now!" The wind *led to* his choice. Ideas link like a *chain*.' };
+    b.learn = [
+      { t: 'Read Chapter 2. Watch how one thing *leads to* the next.', act: { type: 'read', text: 'C45.B5.02',
+        say: 'Open the book. Read Chapter 2.', how: 'Read every page. Watch the *wind*. What does it lead to?' } },
+      { t: 'Build the *link map*. Each idea causes the next.', act: { type: 'order', q: 'Chapter 2: why they stayed',
+        steps: ['The wind blows harder', 'The waves grow steep', 'The ride is too rough for a small boat', 'The Coast Guard says to stay', 'They make Shabbos at the lighthouse'],
+        say: 'Build the chain. The first idea goes at the top.', how: 'Start with the *wind*. Ask: *so* what happened next?' } },
+      { t: '*Link words* join one idea to the next.', act: { type: 'cloze', t: 'The waves were too steep, ___ the Coast Guard said to stay.', o: ['so', 'but', 'or'], a: 'so',
+        say: 'Tap the *link word* that fits.', how: 'Does the first part *cause* the second? Then it is *so*.' } },
+      { who: { q: 'Dovid rang the fog bell. Later the storm came. Are they *linked*?', o: [['Shmuli', 'Yes, the bell came first'], ['Avi', 'No, the text never says so']], a: 1,
+        why: '*Coming first* is not a link. The text must show it.' } }];
+    var ICE = ['Ice formed on the shul steps overnight.', 'Because of this, the steps were very slippery.', 'So Abba spread salt before Shacharis.', 'By Mincha, the ice had melted.'];
+    b.play = [Y[0], Y[1],
+      { type: 'match', pairs: [['The waves grew steep and close', 'Reb Shimon picked up the radio'], ['A wave broke over the side', 'Binyamin got soaked'], ['The Coast Guard said to stay', 'Reb Shimon turned the boat around']],
+        say: 'Match each idea to the idea it *leads to*.', how: 'Ask: what happened *because* of this?' },
+      { type: 'evidence', p: ICE, a: 2, q: 'New text! What did the slippery steps lead to?', look: 'what happened because the steps were slippery',
+        say: 'Tap the sentence the slippery steps *led to*.', how: 'Find the *link word* after the slippery steps. *So* points ahead.',
+        why: { q: 'How did you find it?', o: ['The link word "So" points to it', 'It is the last sentence', 'It is the longest sentence'], a: 'The link word "So" points to it' } },
+      { type: 'combine', a: 'The keeper rang the fog bell.', b: 'Ships could hear where the lighthouse was.', o: ['so that', 'but', 'or'], j: 'so that',
+        r: 'The keeper rang the fog bell so that ships could hear where the lighthouse was.',
+        say: 'Join the two ideas with a *link word*.', how: 'Why did he ring it? *So that* (or *that way*) tells the purpose.',
+        why: { q: 'What does "so that" tell you?', o: ['Why the keeper rang the bell', 'When the bell broke', 'Who rang the bell'], a: 'Why the keeper rang the bell' } }];
+    Y[0].say = 'Mistake Detective: a real link, or no real link?';
+    b.done = 'The wind *led to* steep waves. The waves led to *Shabbos at the lighthouse*. Every idea *links*.'; });
+
+  NL('READ.LIT.L06.32', function (b, D, Y) {
+    b.hook = { kind: 'whatswrong', pic: '🕯️', t: 'Eli says the water rose "because it rained so hard."',
+      q: 'What is wrong with Eli\'s answer?', o: ['Nothing, it is right', 'The text never gives rain as a reason', 'It is too short'],
+      pay: 'Rain is in the text, but it is *never the reason*! Use the text\'s *own details*.' };
+    var M = D[1]; delete M.why; M.say = 'Put each detail in the box it *explains*.'; M.how = 'Reb Shimon gives *two reasons*. Then why the house is safe.';
+    b.learn = [
+      { t: 'Read Chapter 3. Find *why* the water rose.', act: { type: 'read', text: 'C45.B5.03',
+        say: 'Open the book. Read Chapter 3.', how: 'Read every page. Listen for Reb Shimon\'s *two reasons*.' } },
+      { t: 'Sort each *detail* into what it explains.', act: M },
+      { t: 'The test: can you *point* to it?', m: { type: 'scene', e: '👉', t: 'Say the reason. Then point to the words that give it. Nothing to point to? Then it is a guess.' } },
+      { who: { q: 'Why was the water *higher*?', o: [['Yitzy', 'Big waves came in. That is in the text!'], ['Gedalia', 'The tide came in, and the wind piled water up.']], a: 1,
+        why: 'The waves *are* in the text. They are never the *reason*.' } }];
+    Y[1].q = 'Which sentence does Binyamin say to join the two reasons?'; Y[1].proof = 'So the tide and the surge add up'; Y[1].look = 'what Binyamin says after the two reasons'; Y[1].how = 'Find what *Binyamin* says right after Reb Shimon\'s two reasons.';
+    b.play = [Y[0], Y[1], Y[2],
+      { type: 'listen', q: 'Challenge: explain with the text.', hear: 'Why will the house stand tonight?', o: ['Its legs have stood 140 years of storms.', 'Reb Shimon is very brave.', 'Lighthouses never fall.'], a: 'Its legs have stood 140 years of storms.',
+        say: 'Challenge! Which answer can you point to?', how: 'Find what Reb Shimon says about the *legs*.' },
+      { type: 'evidence', q: 'New text! Which sentence gives the real reason?', p: ['The bakery ran out of challah by noon.', 'It was raining all morning.', 'That is because a big simcha ordered two hundred challos.', 'The baker sang while he braided.'], a: 2,
+        look: 'why the challah ran out', say: 'Tap the sentence that gives the *real reason*.', how: 'Rain is in the text. But is it a *reason*?',
+        why: { q: 'Why not "It was raining"?', o: ['The text never says rain caused it', 'It is the second sentence', 'It is too short'], a: 'The text never says rain caused it' } }];
+    b.done = 'Eli guessed. You *point to the words*: the *tide* and the *surge* added up.'; });
+
   if (window.TLCORE) TLCORE.add('C45', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();
 </script>
