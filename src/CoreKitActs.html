@@ -622,6 +622,7 @@
     return ''; }
   T.write = { check: true, selfCheck: true,
     err: function (d) {
+      if (!d || typeof d !== 'object') return 'the activity data is missing';
       if (!d.q) return 'put the question in q (what to write)';
       if (!S(d.model).trim()) return 'model (a good answer, shown after) is missing';
       if (!isArr(d.keys) || d.keys.length < 1 || d.keys.length > 5) return 'keys must be a list of 1 to 5 key ideas (each a list of words that count)';
@@ -631,7 +632,7 @@
       if (d.min != null && !(num(d.min) && d.min >= 1 && d.min <= 30)) return 'min must be 1 to 30 words';
       if (d.max != null && !(num(d.max) && d.max >= wrMin(d) && d.max <= 40)) return 'max must be from min to 40 words';
       if (d.p != null && !(typeof d.p === 'string' ? d.p.trim() : isArr(d.p) && d.p.length >= 1 && d.p.length <= 8 && d.p.every(function (x) { return S(x).trim(); }))) return 'p (the text he writes about) must be a short text or a list of 1 to 8 sentences';
-      if (d.bank != null && !(isArr(d.bank) && d.bank.length >= 2 && d.bank.length <= 10)) return 'bank must be 2 to 10 helper words';
+      if (d.bank != null && !(isArr(d.bank) && d.bank.length >= 2 && d.bank.length <= 10 && d.bank.every(function (x) { return typeof x === 'string' && x.trim(); }))) return 'bank must be 2 to 10 helper words';
       if (d.lines != null && [1, 2, 3, 4].indexOf(d.lines) < 0) return 'lines must be 1 to 4';
       if (d.plan != null && !(isArr(d.plan) && d.plan.length >= 2 && d.plan.length <= 4 && d.plan.every(function (x) { return S(x).trim(); }))) return 'plan must be 2 to 4 short parts (like Who, What went wrong, How it ended)';
       if (d.traps != null && !(isArr(d.traps) && d.traps.length <= 5 && d.traps.every(function (k) { return k && isArr(k.w) && k.w.length && S(k.tip).trim(); }))) return 'traps must be up to 5 wrong ideas, each {w:[words or phrases], tip:"what to look at again"}';
@@ -645,7 +646,7 @@
     mine: function (d, s) { return d.start ? S(s.text).replace(/^\s+/, '') : S(s.text); },
     view: function (d, s, c) { c = c || {}; var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
       var h = '<div class="cka-wr">';
-      if (P.length) h += '<div class="cka-wrp' + (s.over ? ' over' : '') + '"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
+      if (P.length) h += '<div class="cka-wrp' + (s.over ? ' over' : s.compare ? ' cmp' : '') + '"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
       if (s.over) {
         if (s.solved) { if (wrCount(full)) h += '<div class="cka-wrm cka-wrmine"><b class="cka-wrt">Yours</b>' + E(full) + '</div>'; h += '<div class="cka-out lit cka-snap" role="status"><b class="cka-wrt">One good way</b>' + E(d.model) + '</div>'; return h + '</div>'; }
         if (!s.self) { if (wrCount(full)) h += '<div class="cka-wrm cka-wrmine"><b class="cka-wrt">Yours</b>' + E(full) + '</div>'; h += '<div class="cka-out lit cka-snap" role="status"><b class="cka-wrt">One good way</b>' + E(d.model) + '</div>'; return h + '</div>'; }   /* a 4th try that missed: his words are not shown as right */
@@ -680,14 +681,14 @@
       box.addEventListener('input', sync);
       box.addEventListener('keydown', function (e) { e.stopPropagation(); });   /* Space and Enter type; they never press the lesson's buttons */
       Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check]'), function (b) { b.style.visibility = s.selfOk ? 'hidden' : ''; });   /* while he compares, his two choices are the only buttons */
-      if (s.compare) { var cm = root.querySelector('.cka-wrbox'); if (cm && cm.scrollIntoView) try { cm.scrollIntoView({ block: 'start' }); window.scrollBy(0, -90); } catch (e) {} if (s.selfOk) s.focus = false; }
+      if (s.compare) { var cm = root.querySelector('.cka-wrself') || root.querySelector('.cka-wrq'); if (cm && cm.getBoundingClientRect) try { var rb = cm.getBoundingClientRect().bottom - (window.innerHeight - 100); if (rb > 0) window.scrollBy(0, rb); } catch (e) {}   /* his choices and one good way in view; the story (smaller now) stays above */ if (s.selfOk) s.focus = false; }
       if (s.focus) { s.focus = false; try { box.focus(); box.setSelectionRange(box.value.length, box.value.length); } catch (e) {} } },
     ready: function (d, s) { return wrCount(T.write.mine(d, s)) >= 1; },
     judge: function (d, s) { try { return T.write.judge0(d, s); } catch (e) { try { console.warn('write judge', e); } catch (x) {} return { soft: true, msg: 'Look again at yours, then tap Check.' }; } },
     judge0: function (d, s) { var full = wrFull(d, s.text); if (!wrCount(T.write.mine(d, s))) return { soft: true, msg: 'Type your ' + S(d.what || 'answer') + ' first.' };
       if (s.compare) s.sawModel = true; var sawModel = !!s.sawModel, m = wrCheck(d, full); s.focus = true; s.selfOk = false; s.checked = null; s.compare = (s.coach || 0) >= 2;
-      if (!m && sawModel) { var mw = wrWords(d.model), hw = wrWords(full), same = hw.filter(function (w) { return mw.indexOf(w) >= 0; }).length;
-        if (hw.length && same >= 0.8 * hw.length && hw.length >= 0.7 * mw.length) { s.copies = (s.copies || 0) + 1;
+      if (!m && sawModel) { var big = function (w) { return WR_GLUE.indexOf(w) < 0 && w.length > 2; }, mw = wrWords(d.model).filter(big), hw = wrWords(full).filter(big), same = hw.filter(function (w) { return mw.indexOf(w) >= 0; }).length;
+        if (hw.length && same >= 0.9 * hw.length && hw.length >= 0.8 * mw.length) { s.copies = (s.copies || 0) + 1;
           if (s.copies >= 2) { s.misses = (s.misses || 0) + 1; s.tip = ''; s.selfOk = true; s.checked = S(s.text); s.compare = true; return { soft: true, msg: 'OK. Next time, try to say it your way.' }; }   /* never stuck: the 2nd copy may finish, and it counts as a try */
           return { soft: true, msg: 'That is the good way word for word. Now say it your way.' }; } }
       /* NO free answer is marked right by key words alone (a computer cannot read meaning): when every part is found he compares his own with
@@ -716,6 +717,7 @@
     '.cka-wrplan i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#2F5FB3;color:#fff;font:800 14px/1 system-ui,sans-serif}.cka-wrplan li:nth-child(2) i{background:#C85A26}.cka-wrplan li:nth-child(3) i{background:#1E7A46}.cka-wrplan li:nth-child(4) i{background:#7A4FB3}' +
     '.cka-wrin[readonly]{color:#33415C}.cka-wrmine{background:#fff;border-color:#D9E1EE}.cka-wrq{margin:0;font-weight:700;font-size:17px;color:#1F2A44;text-align:center}.cka-wrself{margin:0}' +
     '.cka-wrhm{margin-left:8px;vertical-align:middle}.cka-wrm .cka-wrt{display:flex;align-items:center;gap:6px}' +
+    '.cka-wrp.cmp{font-size:15px;line-height:1.35;padding:6px 10px}.cka-wrp.cmp .cka-wrh{min-height:44px;min-width:44px;padding:0 8px}' +
     '.cka-wrp.over{font-size:16px;padding:8px 12px;opacity:.85}.cka-wrp.over .cka-wrh{display:none}' +
     '@media (max-width:700px){.cka-wrtip{display:block}.cka-wrp.over{display:none}}' +
     '@media (max-width:480px){.cka-wrin{font-size:19px}.cka-wrp{font-size:17px}}';
