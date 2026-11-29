@@ -73,6 +73,8 @@ function css(){ if(document.getElementById('shk-css')) return; const s=document.
 /* THE GLASS LEDGE (Esti 2026-11-29): the picture stays open; everything to tap sits on one clear glass ledge at the bottom */
 .shk-ledge{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;width:min(1180px,calc(100% - 28px));box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:14px 16px 12px;border-radius:26px;
  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.6),0 18px 40px rgba(30,27,75,.18)}
+.shk-ledge:not(:has(.shk-lmain)){width:fit-content;min-width:min(420px,calc(100% - 28px));max-width:min(1180px,calc(100% - 28px))}
+.shk-ledge:not(:has(.shk-lmain)) .shk-ltags{justify-content:center}
 .shk-ledge.shk-shattered{visibility:hidden}
 .shk-ledge.shk-reform{animation:shkreform .45s ease-out}
 @keyframes shkreform{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%)}}
@@ -96,8 +98,8 @@ function css(){ if(document.getElementById('shk-css')) return; const s=document.
 .shk-tag .shk-tlab{background:rgba(255,251,240,.97);color:#1E1B4B;border-radius:10px;padding:3px 8px;font-weight:800;font-size:14px;line-height:1.2;box-shadow:0 2px 6px rgba(30,27,75,.14);max-width:100px;box-sizing:border-box;overflow-wrap:break-word}
 .shk-tag .shk-tbadge{position:absolute;top:-9px;right:-12px;white-space:nowrap}.shk-tag .shk-tbadge .tlk-pill{font-size:11px;padding:2px 7px}
 .shk-tag.shk-more .shk-stone{background:rgba(255,255,255,.3);border:2px dashed rgba(255,255,255,.95);box-shadow:0 10px 18px rgba(30,27,75,.15);font-size:26px;font-weight:900;color:#1E1B4B}
-.shk-ledge:not(.open) .shk-extra{display:none}
-.shk-ledge.open .shk-more{display:none}
+:is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge:not(.open) .tlk.tlk-tile.shk-extra{display:none}
+:is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge.open .tlk.tlk-tile.shk-more{display:none}
 .shk-tag.yclocked{opacity:.6;cursor:default}
 /* his money: a bigger glass badge with a gold coin */
 .shk-cash{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.65),0 8px 20px rgba(30,27,75,.18)}
@@ -111,7 +113,7 @@ body.shk-on #tlcash,body.shk-on .shm-badge,body:has(.shk-ledge) #tlclock{display
 .shk-shard{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);clip-path:var(--c);background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(210,235,255,.35) 45%,rgba(255,255,255,.7));box-shadow:inset 0 0 0 2px rgba(255,255,255,.95);animation:shkshard .85s cubic-bezier(.35,0,.75,1) forwards;animation-delay:var(--d)}
 @keyframes shkshard{0%{transform:none;opacity:1}15%{transform:translate(calc(var(--dx)*.15),-6px) rotate(calc(var(--r)*.1));opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media (max-width:600px){.shk-ledge{width:calc(100% - 16px);padding:10px;gap:8px;bottom:max(8px,env(safe-area-inset-bottom,0px))}.shk-lrow{flex-direction:column;align-items:stretch;gap:10px}.shk-lmain{flex:none}
- .shk-ltags{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 2px 4px;scrollbar-width:none}.shk-ledge .shk-extra{display:flex}.shk-ledge .shk-more{display:none}
+ .shk-ltags{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 2px 4px;scrollbar-width:none}:is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge .tlk.tlk-tile.shk-extra{display:flex}:is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-ledge .tlk.tlk-tile.shk-more{display:none}
  :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-tag{width:86px;flex:0 0 86px}.shk-tag .shk-stone{width:64px;height:64px;border-radius:20px}.shk-tag .shk-stone .shk-ic{width:44px;height:44px;font-size:30px}.shk-tag .shk-tlab{font-size:12.5px;max-width:86px}
  :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-lmt{min-height:104px}.shk-lmt .shk-ic{width:54px;height:54px;flex-basis:54px}.shk-lmain .shk-lgo{left:84px}.shk-cash .tlk-pill{font-size:17px}.shk-cash>img{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){:is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-lmt{animation:none}.shk-ledge.shk-reform{animation:none}}
@@ -239,10 +241,10 @@ if(typeof window.render==='function'){ const r0=window.render; window.render=fun
 /* THE GLASS LEDGE: ledge({note, main:{icon, emoji, sub, name, pill, attrs, go, goAttrs}, tags:[{icon, emoji, label, attrs, badge, cls}], max})
    main: the ONE glowing "Do this now" card (a kit tile; with go, a kit main button sits on it). tags: small stone tags (kit tiles).
    More than max tags (6): the rest wait behind a "More" tag on a Chromebook; on a phone the tags scroll sideways. */
-function tagHTML(t,extra){ return `<button type="button" class="tlk tlk-tile shk-tile shk-tag${t.cls?' '+t.cls:''}${extra?' shk-extra':''}" ${t.attrs||''}><span class="shk-stone">${ic(t.icon||'⭐',t.emoji)}${t.badge?`<span class="shk-tbadge">${t.badge}</span>`:''}</span><span class="shk-tlab">${esc(t.label||'')}</span></button>`; }
+function tagHTML(t,extra){ return `<button type="button" class="tlk tlk-tile shk-tile shk-tag${t.cls?' '+t.cls:''}${extra?' shk-extra':''}" ${t.attrs||''}><span class="shk-stone">${ic(t.icon||t.emoji||'⭐',t.emoji)}${t.badge?`<span class="shk-tbadge">${t.badge}</span>`:''}</span><span class="shk-tlab">${esc(t.label||'')}</span></button>`; }
 function placeTag(id){ const d=PL.find(x=>x.id===id); if(!d) return null; return {icon:d.icon,emoji:d.emoji,label:d.name,attrs:`data-shgo="${esc(d.id)}"${d.door?` data-shdoor="${esc(d.door)}"`:''}`}; }
 function ledge(o){ o=o||{}; const K=window.TLK, m=o.main, max=o.max||6, tags=(o.tags||[]).filter(Boolean), more=tags.length>max+1?tags.length-max:0;
- const main=m?`<div class="shk-lmain${m.go?' shk-hasgo':''}"><button type="button" class="tlk tlk-tile shk-tile shk-lmt${m.cls?' '+m.cls:''}" ${m.attrs||''}>${ic(m.icon||'⭐',m.emoji)}<span class="shk-ltx">${m.sub?`<small>${esc(m.sub)}</small>`:''}<b>${esc(m.name||'')}</b>${m.pill||''}</span></button>${m.go&&K?`<span class="shk-lgo">${K.main(m.go,m.goAttrs||'')}</span>`:''}</div>`:'';
+ const main=m?`<div class="shk-lmain${m.go?' shk-hasgo':''}"><button type="button" class="tlk tlk-tile shk-tile shk-lmt${m.cls?' '+m.cls:''}" ${m.attrs||''}>${ic(m.icon||m.emoji||'⭐',m.emoji)}<span class="shk-ltx">${m.sub?`<small>${esc(m.sub)}</small>`:''}<b>${esc(m.name||'')}</b>${m.pill||''}</span></button>${m.go&&K?`<span class="shk-lgo">${K.main(m.go,m.goAttrs||'')}</span>`:''}</div>`:'';
  const tg=tags.map((t,i)=>tagHTML(t,more&&i>=max)).join('')+(more?`<button type="button" class="tlk tlk-tile shk-tile shk-tag shk-more" data-shk-more="1" aria-label="${more} more"><span class="shk-stone">+${more}</span><span class="shk-tlab">More</span></button>`:'');
  return `<div class="shk-ledge">${o.note?`<div class="shk-lnote">${o.note}</div>`:''}<div class="shk-lrow">${main}${tg?`<div class="shk-ltags">${tg}</div>`:''}</div></div>`; }
 /* his money, prominent: a glass badge with a gold coin (information, not a button; the server's amount) */
