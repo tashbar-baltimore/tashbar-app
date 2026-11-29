@@ -182,7 +182,7 @@ const s=RI(3,12); return N(`A rhombus has one side ${s} cm long. How long are al
 'MATH.ALG.L04.01':{name:'Number Patterns',
 how:['Find the rule: what changes from one number to the next?','4, 8, 12, 16 … adds 4 each time, so the next one is 20.','Odd + odd is even. Any number times 2 is even.'],
 gen(){ const k=RI(0,3);
-if(k===0){ const s=RI(1,20), d=RI(2,9), q=[0,1,2,3].map(i=>s+i*d); return N(`What comes next?   ${q.join(', ')}, ?`, s+4*d, `How much does it go up each time? ${q[1]} ${S} ${q[0]} = ${d}. Add that to ${q[3]}.`); }
+if(k===0){ const s=RI(1,20), d=RI(2,9), q=[0,1,2,3].map(i=>s+i*d); return N(`What comes next?   ${q.join(', ')}, ?`, s+4*d, 'Find how much it goes up each time. Then add that to the last number.'); }
 if(k===1){ const s=RI(2,30), d=RI(2,9), q=[0,1,2,3,4].map(i=>s+i*d), i=RI(1,3); const sh=q.map((x,j)=>j===i?'?':x); return N(`What number is missing?   ${sh.join(', ')}`, q[i], `Find the rule from two numbers next to each other, then fill in the gap.`); }
 if(k===2){ const [qq,r]=PICK([['An odd number plus an odd number','even'],['An even number plus an even number','even'],['An odd number plus an even number','odd'],['Any number times 2','even'],['An odd number times an odd number','odd']]);
  return MX(`${qq} is always…`, op(r,['even','odd','zero']), 'Try it with small numbers: 3 + 5, 2 + 4, 3 + 4, 3 × 5. Look at the answers.'); }
