@@ -180,7 +180,7 @@ module.exports = async function (pg, shots) {
     { const P = { type: 'partition', rows: 2, cols: 3, unit: 'panes' };
       [[{ type: 'partition', rows: 0, cols: 3 }, /1 to 6/], [{ type: 'partition', rows: 2, cols: 7 }, /1 to 6/], [{ type: 'partition', rows: 2.5, cols: 3 }, /whole numbers/], [{ type: 'partition', rows: 1, cols: 1 }, /nothing to split/],
        [{ type: 'partition', rows: 2, cols: 3, ask: 'add' }, /ask must be/], [{ type: 'partition', rows: 1, cols: 4, ask: 'multiply' }, /at least 2 rows/], [{ type: 'partition', rows: 2, cols: 3, ask: 'none', o: ['6', '5'], a: '6' }, /leave out o and a/],
-       [{ type: 'partition', rows: 2, cols: 3, a: '6' }, /needs o/], [{ type: 'partition', rows: 2, cols: 3, o: ['5', '7'], a: '6' }, /must be one of o/], [{ type: 'partition', rows: 2, cols: 3, unit: ' ' }, /unit must be/]]
+       [{ type: 'partition', rows: 2, cols: 3, a: '6' }, /needs o/], [{ type: 'partition', rows: 2, cols: 3, o: ['5', '7'], a: '6' }, /must be one of o/], [{ type: 'partition', rows: 2, cols: 3, unit: ' ' }, /unit must be/], [{ type: 'partition', rows: 2, cols: 3, o: ['5', '6'], a: '5' }, /true answer: 6/], [{ type: 'partition', rows: 2, cols: 3, ask: 'multiply', o: ['2 × 3 = 6', '2 + 3 = 5'], a: '2 + 3 = 5' }, /true answer/]]
         .forEach(x => { const e = OBK.err(x[0], 'B23'); if (!e || !x[1].test(e)) out.bad.push('partition: bad data was not refused with its reason (' + JSON.stringify(x[0]) + ' got "' + e + '")'); });
       if (OBK.err(P, 'B23')) out.bad.push('partition: good data was refused (' + OBK.err(P, 'B23') + ')');
       const T = OBK.types.partition, s = OBK.init(P);
@@ -191,14 +191,20 @@ module.exports = async function (pg, shots) {
       T.tap(P, s, 'cut', 'c1'); T.tap(P, s, 'cut', 'c4'); const r1 = T.tap(P, s, 'cut', 'r2');
       if (r1 !== 'bump' || !/not the same size/.test(s.msg || '') || !s.bad.c1 || s.bad.c4) out.bad.push('partition: lines that make unequal parts must be a miss, the wrong line turning red');
       const r2 = T.tap(P, s, 'cut', 'c5'); if (r2 !== undefined || !/need 2 lines/.test(s.msg || '')) out.bad.push('partition: too many lines must be a note (how many lines), never a miss');
-      T.tap(P, s, 'cut', 'c5'); T.tap(P, s, 'cut', 'c1'); const r3 = T.tap(P, s, 'cut', 'c2');
-      if (r3 !== undefined || s.phase !== 'ask') out.bad.push('partition: equal lines must fill the squares and ask how many');
+      if (!s.bad.c1) out.bad.push('partition: a red line must stay red until he moves it');
+      const st2 = OBK.init(P); ['r2', 'c2', 'c3'].forEach(k => T.tap(P, st2, 'cut', k)); const r3 = T.tap(P, st2, 'cut', 'c4');   /* r2, c2, c3, c4: one line too many */
+      if (r3 !== undefined || st2.phase !== 'cut' || !/Tap a dot again/.test(st2.msg || '')) out.bad.push('partition: one line too many must not finish it, and the note says to tap a dot again');
+      const r4 = T.tap(P, st2, 'cut', 'c3');   /* take the extra away: the right lines are left */
+      if (r4 !== undefined || st2.phase !== 'ask') out.bad.push('partition: taking away the extra line must check it at once (it was stuck with the right lines on screen)');
+      s.c = { 2: 1, 4: 1 }; s.r = { 2: 1 }; s.bad = {}; s.phase = 'ask';
       const v1 = T.view(P, s, {}); if ((v1.match(/class="cka-ptq"/g) || []).length !== 6 || !/How many panes in all/.test(v1)) out.bad.push('partition: after equal lines, the 6 squares fill in and he is asked how many panes');
       const wj = s.order.findIndex(o => o !== '6'); if (T.tap(P, s, 'pick', String(wj)) !== 'bump' || !/Look again/.test(s.msg || '')) out.bad.push('partition: a wrong count must be a miss that says what to look at');
       if (T.tap(P, s, 'pick', String(s.order.indexOf('6'))) !== 'ok') out.bad.push('partition: the right count must finish it');
       const N = { type: 'partition', rows: 3, cols: 1, ask: 'none' }, sn = OBK.init(N); T.tap(N, sn, 'cut', 'r2'); if (T.tap(N, sn, 'cut', 'r4') !== 'ok') out.bad.push('partition: with ask none, equal lines finish it');
       const M = { type: 'partition', rows: 2, cols: 4, ask: 'multiply' }; if (OBK.err(M, 'B23') || T.opts(M).indexOf('2 × 4 = 8') < 0) out.bad.push('partition: ask multiply must offer rows × columns');
       const h = OBK.init(P); if ((T.view(P, h, { hint: true }).match(/obk-pulse/g) || []).length !== 3) out.bad.push('partition: after two misses the right dots glow (2 on top, 1 on the side)');
+      const h2 = OBK.init(P); T.tap(P, h2, 'cut', 'c1'); if ((T.view(P, h2, { hint: true }).match(/obk-pulse/g) || []).length !== 4) out.bad.push('partition: with the hint, the dot of a line in the wrong place glows too');
+      if (/Skip one dot|every other dot/i.test(T.how(P) + OBK.say(P))) out.bad.push('partition: the help must not give away the spacing ("skip one dot")');
       const sv = OBK.init(P); T.solve(P, sv); if (!/cka-ptq/.test(T.view(P, sv, {}))) out.bad.push('partition: Show me must draw the equal parts'); }
     /* voice: hear the reader, pick the good reader, read it out loud, tap the hard words and hear them, read it again (KIT-WISHLIST line 14); the microphone stays off */
     { const V = { type: 'voice', text: 'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus: 'scoops', goal: 9, tell: 'Smooth scoops sound like talking!' };
@@ -311,9 +317,12 @@ module.exports = async function (pg, shots) {
         return click(Q('.cka-sqf[data-obk=box][data-k="' + j + '"]')) ? 'box' : 'no box'; }
       if (f[2] === 'pt') { const D = OBK.types.partition, tapK = (a, k) => click(Q('[data-obk="' + a + '"][data-k="' + k + '"]'));
         if (s.phase === 'ask') { const want = String(d.rows * d.cols); if (wrongOnce && !s.__w) { s.__w = 1; return tapK('pick', s.order.findIndex(o => o !== want)) ? 'wrong' : 'no pick'; } return tapK('pick', s.order.indexOf(want)) ? 'pick' : 'no pick'; }
-        if (wrongOnce && !s.__w && !Object.keys(s.c).length) { s.__w = 1; const st = Q('.cka-pts.c'); if (!st) return 'no top strip'; const r = st.getBoundingClientRect();
-          st.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + r.width / (2 * d.cols) + 1, clientY: r.top + 10 })); return Object.keys(s.c).length ? 'tap on the strip' : 'no line: a tap on the strip drew nothing'; }
+        if (!s.__strip && !Object.keys(s.c).length) { s.__strip = 1; const st = Q('.cka-pts.c'); if (!st) return 'no top strip'; const r = st.getBoundingClientRect();   /* a real tap on the strip, a third of the way along, lands on the nearest dot */
+          st.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + r.width * 2 / (2 * d.cols) + 1, clientY: r.top + 10 })); return s.c[2] ? 'tap on the strip' : 'no line: a tap on the strip did not draw the line at its dot'; }
+        if (wrongOnce && !s.__w) { const nc = Object.keys(s.c).length, nr = Object.keys(s.r).length;   /* the last line goes one dot off: a counted miss with a red line */
+          if (nc === d.cols - 1 && nr === d.rows - 2) { s.__w = 1; return tapK('cut', 'r1') ? 'wrong' : 'no dot button'; } }
         for (const k of Object.keys(s.c)) if (+k % 2) return tapK('cut', 'c' + k) ? 'lift' : 'no line button';
+        for (const k of Object.keys(s.r)) if (+k % 2) return tapK('cut', 'r' + k) ? 'lift' : 'no line button';
         for (let i = 1; i < d.cols; i++) if (!s.c[i * 2]) return tapK('cut', 'c' + i * 2) ? 'line' : 'no dot button';
         for (let i = 1; i < d.rows; i++) if (!s.r[i * 2]) return tapK('cut', 'r' + i * 2) ? 'line' : 'no dot button';
         return 'no step'; }
