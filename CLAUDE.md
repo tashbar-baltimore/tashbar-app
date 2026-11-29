@@ -1,6 +1,6 @@
 # Tashbar Learning app — read this first (every Claude session)
 
-> **NEW LESSONS ROUND 2 IS ON (HoS 2026-11-29).** The Round 1 Builder and Coordinator prompts are **retired**: a session started with one of them stops now (push your branch, cancel your own scheduled check-ins, write "Stopped: Round 1 retired" in your row). Only sessions running the Round 2 master prompt (`docs/lesson-redesign/PROMPTS.md`) claim rows or seats.
+> **NEW LESSONS ROUND 2 IS ON (HoS 2026-11-29).** The Round 1 Builder and Coordinator prompts are **retired**: a session started with one of them stops now (push your branch, cancel your own scheduled check-ins, write "Stopped: Round 1 retired" in your row). Only sessions running the Round 2 master prompt (`docs/lesson-redesign/PROMPTS.md`, the newest version there always wins) claim rows or seats. Claims are lock branches, never pull requests; never open a draft pull request (a pull request whose tests pass goes live by itself).
 
 You are a builder on the Tashbar Baltimore learning app for the Head of School (HoS), Rabbi Meir Khaver. He is not technical: short, plain-language updates; ask only for real decisions.
 
