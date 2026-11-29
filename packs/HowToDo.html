@@ -962,7 +962,7 @@ Object.assign(TL_DO, (function(){
  'MATH.FRAC.L04.02': { s: 'Count all the equal parts. That number goes on the bottom.\nCount the parts that are shaded or eaten. That number goes on the top.\nTap or type your answer.',
   f: SA(function(it){ var q = Q(it), m;
    if ((m = q.match(/into (\d+) equal pieces and ate (\d+)/i)))
-    return 'The challah has ' + m[1] + ' equal pieces. That number goes on the bottom.\nHe ate ' + m[2] + '. That number goes on the top.\nTap the fraction with ' + m[2] + ' on top and ' + m[1] + ' on the bottom.';
+    return 'The challah has ' + m[1] + ' equal pieces. That number goes on the bottom.\nHe ate ' + m[2] + '. That number goes on the top.\nTap the fraction that matches.';
    if (/fraction of the bar is blue/i.test(q))
     return 'Count all the boxes in the bar, blue and white. That number goes on the bottom.\nCount only the blue boxes. That number goes on the top.\nTap the fraction that matches.';
    if (/how many equal parts/i.test(q))
