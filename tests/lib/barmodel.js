@@ -29,7 +29,7 @@ module.exports = async function (pg) {
       B({ story: 'A small box holds 5 pencils. A big box holds 35. How many times as many?', shape: 'times', vals: { small: 5, big: 35 }, ask: 'times' })];
     A3.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
     /* the named reasons for the key refusals, and fair equal numbers allowed */
-    [[B({ shape: 'compare', vals: { small: 5, diff: 7 }, ask: 'big' }), /names/], [B({ shape: 'times', vals: { small: 1, times: 5 }, ask: 'big' }), /2 or more/],
+    [[B({ shape: 'compare', vals: { small: 5, diff: 7 }, ask: 'big' }), /names/], [B({ story: '16 shared into 4 equal groups.', shape: 'times', vals: { big: 16, times: 4 }, ask: 'small' }), /may not equal a number in the story/], [B({ shape: 'times', vals: { small: 1, times: 5 }, ask: 'big' }), /2 or more/],
      [B({ story: 'Avi has 5 and 9.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }), /must hold both/], [B({ story: 'Avi has 5 and 7: 12 in all.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }), /must not hold the answer/]]
       .forEach(([d, re]) => { const e = OBK.err(d, 'B23'); if (!re.test(e)) out.bad.push('refused for the wrong reason (want ' + re + '): ' + e); });
     if (OBK.err(B({ story: 'Avi has 12 red and 12 blue. How many in all?', shape: 'join', vals: { part: 12, part2: 12 }, ask: 'whole' }), 'B23')) out.bad.push('equal parts (12 + 12) were refused');
