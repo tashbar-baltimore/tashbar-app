@@ -590,16 +590,16 @@ K('MATH.GEO.L03.01',[
   {type:'hop', start:0, add:20, unit:5, from:0, to:25, q:'4 rows and 5 columns of squares', say:'Challenge! 4 rows, 5 squares in each. Hop by 5s.', how:'Each row has 5 squares. Hop once per row: 5, 10, 15, 20.'}]);
 /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.GEO.md: drawn shapes (shape:) and grids (grid:) from OBK.pic. */
 N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by their sides; count rows and columns',
-  hook:{ kind:'secret', pic:'shape:tri', t:'A *tri*cycle. A *tri*pod. A *tri*angle. A *secret code*!', q:'How many does *tri* mean?', o:['2','3','4'],
+  hook:{ kind:'secret', t:'A *tri*cycle. A *tri*pod. *Tri* is a *secret code*!', q:'How many does *tri* mean?', o:['2','3','4'],
     pay:'*Tri* means 3. A *tri*angle has 3 sides!' },
   learn:[
     { t:'A *side* is straight. A *corner* is where sides meet.', m:{type:'kpic', p:['shape:tri','shape:pent']},
       act:{type:'storymap', slots:['Triangle: sides','Triangle: corners','Pentagon: sides','Pentagon: corners'], cards:['3','3','5','5'], extra:['4'], say:'Count the *sides*. Then count the *corners*.', how:'Each corner has a dot. Go around once. Count sides, then dots.'} },
     { t:'Sides and corners: always the *same number*! The *name* tells it.', m:{type:'chant', lines:['Tri is 3: a triangle!','Quad is 4: a quadrilateral!','Penta 5: a pentagon! Hexa 6: a hexagon!','Gon means shape. Count, then name!']} },
     { t:'A *square* needs 4 *equal sides* and 4 *square corners*.', m:{type:'kpic', p:['shape:sq!']},
-      act:{type:'sort', bins:['Square','Not a square'], cards:[['shape:sq!',0],['shape:rect!',1],['shape:sqt!',0],['shape:rhomb!',1]], say:'Check *both* rules. Is it a square?', how:'Same tick marks? *Equal sides*. Little boxes? *Square corners*. It needs both.'} },
+      act:{type:'sort', bins:['Square','Not a square'], cards:[['shape:sqs!',0],['shape:rect!',1],['shape:sqt!',0],['shape:rhomb!',1]], say:'Check *both* rules. Is it a square?', how:'Same tick marks? *Equal sides*. Little boxes? *Square corners*. It needs both.'} },
     { t:'*Rows* go across. *Columns* go up and down.', m:{type:'kpic', p:['grid:3x4']},
-      act:{type:'hop', start:0, add:12, unit:4, from:0, to:16, land:true, q:'3 rows, 4 columns', say:'Hop one *row* at a time. Where do you land?', how:'4 columns means 4 squares in each *row*. Skip count by 4s, like before.'} } ],
+      act:{type:'tiles', q:'3 rows, 4 columns', w:['4','+ 4','+ 4','= 12'], extra:['+ 3','= 7'], say:'Build the sum *row by row*.', how:'Each *row* has 4 squares. Add 4 once for each row.'} } ],
   play:[
     {type:'findall', grid:['shape:sq','shape:pent','shape:rect','shape:tri','shape:rhomb','shape:hex','shape:trap','shape:house','shape:kite','shape:quad'], find:['shape:sq','shape:rect','shape:rhomb','shape:trap','shape:kite','shape:quad'], findSay:'quadrilateral', say:'Find every *quadrilateral*. Check each one.', how:'*Quad* means 4. Squares and long rectangles count. Exactly 4 sides? Tap it.'},
     {type:'parts', pic:'shape:house', q:'What is this shape called?', parts:['penta','gon'], extra:['hexa','quad'], roles:['part','part'], mean:'a shape with 5 sides', say:'Snap the number *code* onto gon.', how:'Go around the house once. Which code means that number? Then add gon.'},

@@ -48,6 +48,7 @@ function picFor(it,c){ if(!it||it.pic||it.tape!==undefined) return []; const opt
  if(opts.some(o=>picHasEmoji(o))) return []; /* boy is choosing a picture: don't give it away */
  if(c==='READ'&&/match(es)? the picture|which picture|build the word|sound|letter|rhym|spell|syllable|split/i.test(it.q)) return []; /* decoding: the word must be read, not seen */
  if(it.t==='order'&&/word/i.test(it.q)) return [];
+ if(c==='MATH'&&/\b(sides?|corners?)\b/i.test(it.q)) return []; /* a shape question: any small picture has its own sides and corners and would mislead */
  const said=opts.map(o=>String(o).toLowerCase()).join(' | '), words=picWords(it.q+' '+(it.p||''),3).filter(x=>!new RegExp('\\b'+x[1].toLowerCase()+'s?\\b').test(said)); /* a choice is never captioned under a picture: that would print the answer */
  let l=(c==='MATH'?picMath(it,it.phase):[]).concat(words).slice(0,3); if(!l.length) l=picFallback(c,it); return l; }
 function picDots(n,color,gone){ let h=''; for(let k=0;k<n;k++) h+=`<i class="pxd${gone&&k>=n-gone?' gone':''}" style="background:${color}"></i>`; return h; }
