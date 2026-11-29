@@ -32,7 +32,13 @@ module.exports = async function (pg, shots) {
       if (!/data-obk-drop="slot"/.test(OBK.view(d, s, {})) || !/data-obk-drag="card"/.test(OBK.view(d, s, {}))) out.bad.push('organizer: boxes or cards lost their drag-and-drop marks');
       OBK.tap(d, s, 'slot', 1); if (s.at[1] !== -1 || s.used[j]) out.bad.push('organizer: tapping a filled box did not send its card back');
       const c = { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['a1', 'b1', 'a2', 'b2'] }, t = OBK.init(c), q = t.pool.indexOf('b2');
-      OBK.tap(c, t, 'card', q, { a: 'slot', k: 3 }); if (t.at[3] !== q) out.bad.push('organizer: a card dragged onto a chart box did not go in'); }
+      OBK.tap(c, t, 'card', q, { a: 'slot', k: 3 }); if (t.at[3] !== q) out.bad.push('organizer: a card dragged onto a chart box did not go in');
+      /* every box full but wrong: the note must not say which cards are right */
+      const w = { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: [''], cards: ['a', 'b'], extra: ['z'] }, u = OBK.init(w);
+      OBK.tap(w, u, 'card', u.pool.indexOf('z'), { a: 'slot', k: 0 }); OBK.tap(w, u, 'card', u.pool.indexOf('b'), { a: 'slot', k: 1 }); const note = OBK.view(w, u, {});
+      if (!/Every box is full/.test(note) || /fit no box/i.test(note)) out.bad.push('organizer: with every box full the note gives the answer away');
+      OBK.judge(w, u); u.misses = 1; if (!/obk-pulse/.test(OBK.view(w, u, {}))) out.bad.push('organizer: no glow after a miss');
+      OBK.tap(w, u, 'card', u.pool.indexOf('a'), { a: 'slot', k: 0 }); if (/obk-pulse/.test(OBK.view(w, u, {}))) out.bad.push('organizer: the glow stays on after his next placement'); }
     ['chain', 'compare', 'web', 'mountain', 'page'].forEach(sh => { const m = { type: 'organizer', shape: sh, cards: sh === 'compare' ? ['a', 'b', 'c', 'd'] : sh === 'mountain' ? ['a', 'b', 'c'] : ['a', 'b', 'c'] };
       if (sh === 'compare') Object.assign(m, { cols: ['A', 'B'], rows: ['x', 'y'] }); if (sh === 'page') m.img = '🐝';
       if (!(window.OB && OB.model && /cko-slot/.test(OB.model(m)))) out.bad.push('organizer: the ' + sh + ' picture did not draw on a learn card'); });

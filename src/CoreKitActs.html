@@ -545,7 +545,7 @@
      As a learn-card picture: m:{type:'organizer', ...the same data...} draws it filled in, information only (TLCORE.orgModel). */
   var ORG_SHAPES = ['chain', 'compare', 'web', 'mountain', 'page'];
   var MTN = { 3: ['Beginning', 'Big moment', 'End'], 4: ['Beginning', 'Problem grows', 'Big moment', 'End'], 5: ['Beginning', 'Problem grows', 'Big moment', 'After that', 'End'] };
-  var MTN_UP = { 3: [0, 2, 0], 4: [0, 1, 2, 1], 5: [0, 1, 2, 1, 0] };
+  var MTN_UP = { 3: [0, 2, 0], 4: [0, 1, 2, 0], 5: [0, 1, 2, 1, 0] };
   var ORG_SAY = { chain: 'Build the chain. What made it happen?', compare: 'Fill in the chart. Where does each card go?', web: 'Build the web around the big idea.', mountain: 'Build the story mountain, from start to end.', page: 'Make the book page. Fill each box.' };
   var ORG_HOW = { chain: 'Find what happened first. Then what it caused. Tap a card, then its box.',
     compare: 'Read the card. Which side is it about? Which row? Tap the card, then the box.',
@@ -614,7 +614,7 @@
       if (!orgGroup(d, i)) return t === S(d.cards[i]);
       var need = 0, have = 0; d.cards.forEach(function (c, k) { if (!sh[k] && orgGroup(d, k) && S(c) === t) need++; }); s.at.forEach(function (jj, k) { if (jj >= 0 && orgGroup(d, k) && s.pool[jj] === t) have++; }); return have < need; },
     view: function (d, s, c) { c = c || {}; var n = orgN(d), names = orgNames(d), sh = orgShown(d), still = !!c.still, F = T.organizer.fits;
-      var hot = {}; if (!still && (c.hint || s.misses >= 1)) {   /* after his first miss the right card or box glows (the player solves a check kind at 2 misses) */
+      var hot = {}; if (!still && (c.hint || s.hintLeft > 0)) {   /* after a miss the right card or box glows for his NEXT placement only (the player solves a check kind at 2 misses) */
          var j0 = s.sel; if (j0 < 0) { var e0 = s.at.findIndex(function (j, i) { return j < 0 && !sh[i]; }); if (e0 >= 0) { var want = s.pool.findIndex(function (t, j) { return !s.used[j] && F(d, s, j, e0); }); if (want >= 0) hot['c' + want] = 1; } }
         else { var to = idx(n).filter(function (i) { return F(d, s, j0, i); })[0]; if (to != null) hot['s' + to] = 1; } }
       var slot = function (i, cls, noName) { var txt = still || sh[i] ? S(d.cards[i]) : s.at[i] >= 0 ? s.pool[s.at[i]] : '', nm = noName ? '' : '<b>' + E(names[i]) + '</b>';
@@ -626,7 +626,7 @@
           if (i) h += '<span class="cko-arr" aria-hidden="true"><svg viewBox="0 0 44 24"><path d="M3 12h30M25 4l10 8-10 8"/></svg><em>' + E(d.join || 'so') + '</em></span>';
           h += slot(i, i ? (i === n - 1 ? 'eff last' : 'eff') : 'cause'); }); h += '</div>'; }
       else if (sp === 'compare') { var C = d.cols.length, nolab = d.rows.length === 1 && !S(d.rows[0]).trim(); h = '<div class="cko-cmp c' + C + (nolab ? ' nolab' : '') + '" style="--cols:' + C + '">' + (nolab ? '' : '<div class="cko-corner"></div>');
-        d.cols.forEach(function (x, k) { h += '<div class="cko-ch h' + (C === 3 && k === 1 ? 'b' : k ? '2' : '1') + '">' + E(x) + '</div>'; });
+        d.cols.forEach(function (x, k) { var both = C === 3 && k === 1; h += '<div class="cko-ch h' + (both ? 'b' : k ? '2' : '1') + '">' + (both ? '<span aria-hidden="true">◀ </span>' + E(x) + '<span aria-hidden="true"> ▶</span>' : E(x)) + '</div>'; });
         d.rows.forEach(function (r, ri) { if (!nolab) h += '<div class="cko-rh' + (S(r) ? '' : ' none') + '">' + E(r) + '</div>'; for (var k = 0; k < C; k++) h += slot(ri * C + k, 'cell k' + (C === 3 && k === 1 ? 'b' : k ? '2' : '1'), true); });
         h += '</div>'; }
       else if (sp === 'web') { var det = idx(n).filter(function (i) { return orgGroup(d, i); }), half = Math.ceil(det.length / 2);
@@ -642,12 +642,12 @@
       if (d.title) h = '<div class="cko-title">' + E(d.title) + '</div>' + h;
       if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? 'Main idea: ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
       var left = s.pool.filter(function (t, j) { return !s.used[j]; }).length, pool = '';
-      if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'These cards fit no box. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
+      if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
         return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
       return pool + '<div class="cko' + (s.ok ? ' lit' : '') + '">' + h + '</div>'; },
     mount: function (root) { orgSoon(); try { var hd = document.querySelector('.ob-head'), pw = (root || document).querySelector('.cko-poolw'); if (pw) pw.style.top = (hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px'; } catch (e) {} },   /* the phone card pool sticks just under the lesson header, never over it */
     tap: function (d, s, act, k, drop) { s.wrong = {}; var sh = orgShown(d);
-      var put = function (j, i) { if (!(i >= 0 && i < orgN(d)) || sh[i] || s.used[j]) return; var old = s.at[i]; if (old >= 0) delete s.used[old]; s.at[i] = j; s.used[j] = 1; s.sel = -1; s.last = i; };
+      var put = function (j, i) { if (!(i >= 0 && i < orgN(d)) || sh[i] || s.used[j]) return; var old = s.at[i]; if (old >= 0) delete s.used[old]; s.at[i] = j; s.used[j] = 1; s.sel = -1; s.last = i; s.hintLeft = 0; };
       if (act === 'card') { var j = +k; if (s.used[j]) return; if (drop) { if (drop.a === 'slot') put(j, +drop.k); return; } s.sel = s.sel === j ? -1 : j; if (s.sel === j) speakIt(s.pool[j]); return; }
       if (act === 'slot') { var i = +k; if (sh[i]) return; if (s.sel < 0) { var old = s.at[i]; if (old >= 0) { delete s.used[old]; s.at[i] = -1; s.last = -1; } else { s.msg = 'First tap a card. Then tap its box.'; speakIt(orgNames(d)[i]); } return; } put(s.sel, i); } },
     ready: function (d, s) { var sh = orgShown(d); return s.at.every(function (j, i) { return sh[i] || j >= 0; }); },
@@ -656,7 +656,7 @@
       s.at.forEach(function (j, i) { if (sh[i]) return; var t = s.pool[j];
         if (orgGroup(d, i)) { if (need[t] > 0) need[t]--; else { bad++; s.wrong[i] = 1; } } else if (t !== S(d.cards[i])) { bad++; s.wrong[i] = 1; } });
       if (!bad) return { ok: true };
-      s.at.forEach(function (j, i) { if (s.wrong[i]) { delete s.used[j]; s.at[i] = -1; } }); s.last = -1;
+      s.at.forEach(function (j, i) { if (s.wrong[i]) { delete s.used[j]; s.at[i] = -1; } }); s.last = -1; s.hintLeft = 1;
       return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Those cards went back. Who tells it: one side, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
     solve: function (d, s) { var sh = orgShown(d); s.used = {}; s.at = d.cards.map(function (t, i) { if (sh[i]) return -1; var j = s.pool.findIndex(function (x, jj) { return x === S(t) && !s.used[jj]; }); s.used[j] = 1; return j; }); s.wrong = {}; s.sel = -1; }
   };
@@ -679,7 +679,7 @@
     /* compare: a real chart, coloured column heads */
     '.cko-cmp{display:grid;grid-template-columns:minmax(70px,110px) repeat(var(--cols),1fr);gap:6px 8px}.cko-cmp.nolab{grid-template-columns:repeat(var(--cols),1fr);max-width:620px;margin:0 auto}' +
     '.cko .obk-pulse,.cko-pool .obk-pulse{outline:4px dashed #0E7C86;outline-offset:3px}.cko-corner{min-height:1px}' +
-    '.cko-ch{font-weight:900;font-size:16px;line-height:1.2;text-align:center;padding:8px 6px;border-bottom:4px solid #6B7A99;border-radius:8px 8px 0 0;background:#EEF1F6;color:#2E3B57}' +
+    '.cko-cmp.c3 .cko-ch.hb{border-bottom-style:double;border-bottom-width:6px}.cko-ch{font-weight:900;font-size:16px;line-height:1.2;text-align:center;padding:8px 6px;border-bottom:4px solid #6B7A99;border-radius:8px 8px 0 0;background:#EEF1F6;color:#2E3B57}' +
     '.cko-rh{font-weight:800;font-size:15px;color:#1F2A44;display:flex;align-items:center;padding:4px 6px;background:#F1F3F8;border-radius:10px}.cko-rh.none{background:none}' +
     '.cko-cmp .cell{border-color:#A9B6CF}' +
     /* web: the big idea in the middle, lines out to every detail */
@@ -697,12 +697,13 @@
     '.cko-paper .head{grid-column:1/-1}.cko-pic{grid-row:span 2;display:grid;place-items:center;min-height:140px;font-size:64px;line-height:1;background:#fff;border:2px solid #EFE6CC;border-radius:10px}.cko-pic img,.cko-pic svg{max-width:100%;max-height:170px}.cko-paper.n1 .cko-pic{grid-row:auto}' +
     '.cko-paper .head span{font-size:22px;font-weight:900}.cko-paper .cap span{font-style:italic}.cko-paper .fact{border-color:#CDBB8E;background:#FAF5E8}' +
     '.cko.still .cko-slot{cursor:default}' +
-    '@media (max-width:640px){.cko-poolw{position:sticky;top:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:0 -4px 8px;max-height:42vh;overflow:auto;border-bottom:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
+    '@media (max-width:640px){.cko-poolw{position:sticky;top:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:0 -4px 8px;max-height:34vh;overflow:auto;border-bottom:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
     '.cko-cmp{grid-template-columns:repeat(var(--cols),1fr)}.cko-corner{display:none}.cko-rh{grid-column:1/-1}.cko-rh.none{display:none}.cko-ch{font-size:15px;padding:8px 4px}' +
     '.cko-mtn{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:6px}.cko-mbg{display:none}.cko-mstep{flex-direction:row;align-items:center;margin:0 0 0 calc(var(--lv) * 22px)}.cko-mstep .cko-slot{flex:1}' +
     '.cko-paper{grid-template-columns:1fr}.cko-pic{grid-row:auto;min-height:100px;font-size:56px}.cko-web{grid-template-columns:1fr;gap:22px}.cko-wrow{flex-direction:row;flex-wrap:wrap;justify-content:center}.cko-wrow .cko-slot{flex:1 1 140px;max-width:230px}.cko-slot span{font-size:16px}}';
   W.TLCORE = W.TLCORE || {};
-  W.TLCORE.orgModel = function (m) { try { if (T.organizer.err(m)) return ''; css(); return T.organizer.view(m, { pool: [], at: [], used: {}, sel: -1, wrong: {} }, { still: true }); } catch (e) { return ''; } };
+  W.TLCORE.orgModel = function (m) { try { m = Object.assign({}, m); if (m.shape === 'compare' && !m.extra) m.extra = ['(picture only)'];   /* a picture shows no pool, so a small chart needs no decoys */
+    var bad = T.organizer.err(m); if (bad) { try { console.warn('organizer picture: ' + bad); } catch (e) {} return ''; } css(); return T.organizer.view(m, { pool: [], at: [], used: {}, sel: -1, wrong: {} }, { still: true }); } catch (e) { return ''; } };
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
