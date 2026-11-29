@@ -20,7 +20,7 @@ Rules: `docs/VISUAL-SUPPORT.md`. Unit plan: `docs/lesson-redesign/plans/G2-MATH.
 - V1: learn 1 (a drawn triangle and pentagon; he counts and fills in sides and corners), Try 1 (ten drawn shapes; he finds the 4-sided ones), Try 3 (the L-shape: 6 sides, counted round the bend).
 - V2: learn 2 (the code chant), Try 2 (he names the house shape: penta + gon).
 - V3: learn 3 (square with marks; he hears the rule and taps the turned square among a rectangle and a rhombus), Try 4 (new shapes: square or not, by the marks).
-- V4: learn 4 (2 × 4 grid; he builds 4 + 4 = 8), Try 5 (4 × 5 sukkah-wall grid read from the picture; he hops 5s, once per row).
+- V4: learn 4 (2 × 4 grid; he builds 4 + 4 = 8), Try 5 (3 × 4 sukkah-wall grid read from the picture: rows, then columns; he hops 4s, once per row).
 - V5: learn 4's extra tiles (+ 2, = 6) show the rows-plus-columns mistake.
 
 ## 4. Book / question / fact mismatches

@@ -590,7 +590,7 @@ K('MATH.GEO.L03.01',[
   {type:'hop', start:0, add:20, unit:5, from:0, to:25, q:'4 rows and 5 columns of squares', say:'Challenge! 4 rows, 5 squares in each. Hop by 5s.', how:'Each row has 5 squares. Hop once per row: 5, 10, 15, 20.'}]);
 /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.GEO.md: drawn shapes (shape:) and grids (grid:) from OBK.pic. */
 N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by their sides; count rows and columns',
-  hook:{ kind:'secret', pic:'draw:trike', t:'Look at the *tri*cycle. *Tri* is a *secret code*!', q:'What number does *tri* mean?', o:['2','3','4'],
+  hook:{ kind:'secret', pic:'draw:trike', t:'Yehuda rides his *tri*cycle. *Tri* is a *secret code*!', q:'What number does *tri* mean?', o:['2','3','4'],
     pay:'*Tri* means 3. A *tri*angle has 3 sides!' },
   learn:[
     { t:'A *side* is straight. A *corner* is where sides meet.', m:{type:'kpic', p:['shape:tri','shape:pent']},
@@ -601,11 +601,11 @@ N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by their sides; count
     { t:'*Rows* go across. *Columns* go up and down.', m:{type:'kpic', p:['grid:2x4']},
       act:{type:'tiles', q:'2 rows, 4 columns', w:['4','+ 4','= 8'], extra:['+ 2','= 6'], say:'Build the sum *row by row*.', how:'Each *row* has 4 squares. Add 4 once for each row.'} } ],
   play:[
-    {type:'findall', grid:['shape:sq','shape:pent','shape:rect','shape:tri','shape:rhomb','shape:hex','shape:trap','shape:house','shape:kite','shape:quad'], find:['shape:sq','shape:rect','shape:rhomb','shape:trap','shape:kite','shape:quad'], findSay:'quadrilateral', say:'Find every *quadrilateral*. Check each one.', how:'*Quad* means 4. Count each shape\'s sides. Exactly 4? Tap it.'},
-    {type:'parts', pic:'shape:house', q:'What is this shape called?', parts:['penta','gon'], extra:['hexa'], roles:['part','part'], mean:'a shape with 5 sides', say:'Snap the number *code* onto gon.', how:'Go around the house once. Which code means that number? Then add gon.'},
+    {type:'findall', q:'Shmuel sorts the blocks in his building set.', grid:['shape:sq','shape:pent','shape:rect','shape:tri','shape:rhomb','shape:hex','shape:trap','shape:house','shape:kite','shape:quad'], find:['shape:sq','shape:rect','shape:rhomb','shape:trap','shape:kite','shape:quad'], findSay:'quadrilateral', say:'Find every *quadrilateral*. Check each one.', how:'*Quad* means 4. Count each shape\'s sides. Exactly 4? Tap it.'},
+    {type:'parts', pic:'shape:house', q:'Eli\'s block looks like a house. What is it called?', parts:['penta','gon'], extra:['hexa'], roles:['part','part'], mean:'a shape with 5 sides', say:'Snap the number *code* onto gon.', how:'Go around the house once. Which code means that number? Then add gon.'},
     {type:'order', pic:'shape:hexL', q:'Name this shape like a math expert.', steps:['Start at a dot. Count each side.','Back at the start: 6 sides in all.','Hexa means 6: a hexagon!'], extra:['Back at the start: 4 sides in all.','Quad means 4: a quadrilateral!'], say:'Put the expert\'s steps in *order*.', how:'Start at a corner. Go all the way around. Count every side, even inside the bend.'},
-    {type:'sort', q:'Read the marks. Which ones are squares?', bins:['Square','Not a square'], cards:[['shape:sqr!',0],['shape:rectn!',1],['shape:kite',1],['shape:sq!',0]], say:'Square or not? Check *both* rules.', how:'Same tick mark on all 4 sides, and a box in every corner? Turned or not, check both.'},
-    {type:'hop', pic:'grid:4x5', q:'Avraham tapes colored squares on the sukkah wall.', start:0, add:20, unit:5, from:0, to:30, land:true, say:'Read the picture. How many squares in all?', how:'Count the squares in one row. Hop that many for each row.'} ],
+    {type:'sort', q:'Refoel picks tiles for the sukkah floor. Which are squares?', bins:['Square','Not a square'], cards:[['shape:sqr!',0],['shape:rectn!',1],['shape:kite',1],['shape:sq!',0]], say:'Square or not? Check *both* rules.', how:'Same tick mark on all 4 sides, and a box in every corner? Turned or not, check both.'},
+    {type:'hop', pic:'grid:3x4', q:'Avraham\'s sukkah wall: count the rows, then the columns.', start:0, add:12, unit:4, from:0, to:20, land:true, say:'Rows? Columns? Then hop once per row. How many?', how:'Rows go across: count them. Columns go up and down: count those. Hop that many for each row.'} ],
   done:'You name shapes by *sides* and count *rows* of squares.' });
 
 Q('MATH.MEAS.L03.01',{ today:'Measure from 0 on a ruler; pick the best unit', watch:{ q:'Dovid measures his new pencil for school. It starts at 0 and ends at 6.', m:{type:'line',from:0,to:10,hops:[0,6]}, steps:[
