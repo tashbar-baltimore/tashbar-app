@@ -38,18 +38,18 @@
     hook: { kind: 'whatswrong', pic: '🏃', m: { type: 'tiles', w: ['Gavriel ran', 'quick.'], hi: [1] }, t: 'Lag BaOmer race! Look at Shimon\'s note.',
       q: 'Something sounds wrong. Can you hear it?', pay: 'Gavriel ran *quickly*! A how word often ends in *-ly*.' },
     learn: [
-      { t: 'An *adjective* tells about a thing: a *quick* boy.', m: { type: 'scene', e: '🏃', t: 'a quick boy' } },
+      { t: 'An *adjective* tells about a thing: a *quick* boy.', m: { type: 'organizer', shape: 'compare', cols: ['What kind (a thing)', 'How (a doing word)'], rows: ['quick', 'soft'], cards: ['🏃 a quick boy', 'he ran quickly', '🤫 a soft voice', 'he spoke softly'] } },
       { t: 'An *adverb* tells *how* he did it.', act: { type: 'tiles', w: ['quick', 'ly'], extra: ['er'], say: 'Build the word that tells *how*.', how: 'Put the ending after quick. Now it tells how he ran.' } },
       { t: 'A *how* word tells about a doing word.', act: { type: 'evidence', p: ['Gavriel has fast feet.', 'He ran quickly to the line.', 'Shimon has a loud voice.', 'He cheered loudly.'], a: [1, 3], q: 'Shimon\'s notes from the race', look: 'how',
           say: 'Tap each sentence that tells *how*.', how: 'Ask: does a word tell how someone *did* something?' } },
       { t: 'Feel *how* with your feet and hands.', m: { type: 'move', t: 'Walk in place slowly. Now quickly! Clap softly. Now loudly!' } } ],
     play: [
       { type: 'write', q: 'How did Naftali throw the ball to Gavriel?', pic: '🏐', start: 'Naftali threw the ball',
-        keys: [{ w: ['quickly', 'strongly', 'carefully', 'gently', 'softly', 'slowly', 'proudly', 'happily', 'powerfully', 'perfectly', 'easily', 'nicely', 'wildly', 'neatly', 'calmly', 'quietly', 'loudly', 'safely', 'smoothly', 'hard', 'fast', 'high', 'well'], tip: 'Add a *how* word. Many end in -ly.' }],
-        traps: [{ w: ['careful', 'gentle', 'perfect', 'powerful', 'quick', 'slow', 'soft', 'loud', 'happy', 'proud', 'neat', 'calm', 'quiet', 'safe', 'smooth', 'easy', 'nice', 'wild', 'strong', 'good'], tip: 'That word tells what kind. Add *-ly* to tell how.' }],
+        keys: [{ w: ['quickly', 'strongly', 'carefully', 'gently', 'softly', 'slowly', 'proudly', 'happily', 'powerfully', 'perfectly', 'easily', 'nicely', 'wildly', 'neatly', 'calmly', 'quietly', 'loudly', 'safely', 'smoothly', 'swiftly', 'lightly', 'gracefully', 'sadly', 'bravely', 'firmly', 'gladly', 'kindly', 'rapidly', 'silently', 'excitedly', 'eagerly', 'badly', 'skillfully', 'hard', 'fast', 'high', 'well', 'far', 'low', 'straight', 'far away', 'with all his might'], tip: 'Add a *how* word. Many end in -ly.' }],
+        traps: [{ w: ['fastly'], tip: 'Fast already tells how. Say *fast*.' }, { w: ['careful', 'gentle', 'perfect', 'powerful', 'quick', 'slow', 'soft', 'loud', 'happy', 'proud', 'neat', 'calm', 'quiet', 'safe', 'smooth', 'easy', 'nice', 'wild', 'strong', 'good'], tip: 'That word tells what kind. Add *-ly* to tell how.' }],
         min: 1, max: 6, model: 'Naftali threw the ball carefully.', say: 'Finish it with a *how* word.', how: 'Ask: *how* did he throw? Many how words end in *-ly*.' },
       { type: 'dictation', hear: 'Shimon cheered loudly for his team.', w: ['Shimon', 'cheered', 'loudly', 'for', 'his', 'team.'], extra: ['loud'], say: 'Listen. Build the sentence you hear.', how: 'It tells *how* he cheered. Pick the word with *-ly*.' },
-      { type: 'storymap', q: 'A turtle 🐢 and a rabbit 🐇 race at the park.', slots: ['a ___ turtle', 'the turtle walked ___', 'a ___ rabbit', 'the rabbit ran ___'], cards: ['slow', 'slowly', 'quick', 'quickly'],
+      { type: 'storymap', q: 'A turtle 🐢 and a rabbit 🐇 race at the park. The turtle crawls. The rabbit zooms!', slots: ['a ___ turtle', 'the turtle walked ___', 'a ___ rabbit', 'the rabbit ran ___'], cards: ['slow', 'slowly', 'quick', 'quickly'],
         say: 'Fill each gap with a what-kind word or a how word.', how: 'Before a thing: what kind. After a doing word: *how*. A turtle is slow!' } ],
     done: 'Quick tells what kind. *Quickly* tells how: an *adverb*.',
     one: 'Adjective = what kind (a quick boy). Adverb = how (he ran quickly); many add -ly.' });
@@ -63,13 +63,13 @@
       { who: { q: 'Bubby\'s blanket is ___.', o: [['Mendy', 'cozy'], ['Yaakov', 'delicious']], a: 0, why: 'Delicious is strong, but a blanket is not food! It must *make sense*.' } },
       { t: 'Act out each *strong* word.', m: { type: 'move', t: 'A towering tree: reach up high! Freezing: hug and shiver! Run in place swiftly!' } } ],
     play: [
-      { type: 'sort', bins: ['Paints a clear picture', 'Tells very little'], cards: [['freezing', 0], ['nice', 1], ['steaming', 0], ['okay', 1], ['crispy', 0], ['good', 1]],
+      { type: 'sort', bins: ['Paints a clear picture', 'Tells very little'], cards: [['freezing', 0], ['nice', 1], ['sizzling', 0], ['okay', 1], ['crispy', 0], ['good', 1]],
         say: 'Sort the words: a clear picture, or very little.', how: 'Can you see, feel or taste it? Then it paints a picture.' },
       { type: 'write', q: 'How big is Bubby\'s tree?', pic: '🌲', p: ['Mendy\'s thank-you note to Bubby: The tree in your yard is big.'],
-        keys: [{ w: ['towering', 'enormous', 'huge', 'giant', 'gigantic', 'massive', 'mighty', 'humongous', 'tremendous', 'immense', 'colossal', 'reaches the sky', 'touches the sky', 'touches the clouds', 'reaches the clouds'], tip: 'Swap *big* for a stronger word. How big is it?' }, { w: ['tree', 'oak'], tip: 'Keep the tree in your line.' }],
+        keys: [{ w: ['towering', 'enormous', 'huge', 'giant', 'gigantic', 'massive', 'mighty', 'humongous', 'tremendous', 'immense', 'colossal', 'reaches the sky', 'touches the sky', 'touches the clouds', 'reaches the clouds', 'ginormous', 'super tall', 'taller than', 'tall as', 'so tall'], tip: 'Swap *big* for a stronger word. How big is it?' }, { w: ['tree', 'oak'], tip: 'Keep the tree in your line.' }],
         traps: [{ w: ['big'], tip: 'Big is weak. Show how big!', soft: true }], min: 4, max: 12, caps: true, model: 'The enormous tree in Bubby\'s yard sways.',
-        say: 'Write Mendy\'s line again with a *strong word*.', how: 'Keep the tree. Swap *big* for a word that shows *how* big.' },
-      { type: 'dictation', hear: 'The steaming soup warmed us on a freezing night.', w: ['The', 'steaming', 'soup', 'warmed', 'us', 'on', 'a', 'freezing', 'night.'], extra: ['good', 'nice'], say: 'Listen. Build Mendy\'s strong sentence.', how: 'Listen for the two *strong words*. Good and nice are weak.' } ],
+        say: 'Write Mendy\'s line again with a *strong word*.', how: ['Swap *big* for a word that shows how big.', 'Keep the tree in your line.'] },
+      { type: 'dictation', hear: 'Bubby\'s cozy blanket kept us warm on a freezing night.', w: ['Bubby\'s', 'cozy', 'blanket', 'kept', 'us', 'warm', 'on', 'a', 'freezing', 'night.'], extra: ['good', 'nice'], say: 'Listen. Build Mendy\'s strong sentence.', how: 'Listen for the two *strong words*. Good and nice are weak.' } ],
     done: 'Strong words paint a picture, like *steaming* soup. Make sure they *fit*!',
     one: 'A strong describing word paints a clear picture, and it must make sense.' });
   NL('LANG.GRAM.L04.06', {

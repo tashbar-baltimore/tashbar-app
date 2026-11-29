@@ -37,7 +37,7 @@
   function NL(id, o) { var b = BITE[id]; if (!b) return; Object.keys(o).forEach(function (k) { b[k] = o[k]; }); delete b.do; delete b.your; delete b.ready; }
   /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-LANG.GRAM.md */
   NL('LANG.GRAM.L03.03', { style: 'discover', today: 'Name a whole group with one word',
-    hook: { kind: 'notice', pic: '🦓', m: { type: 'scene', e: '🦓🦓🦓🦓🦓', t: 'Five zebras drink by the water.' }, t: 'Chol HaMoed at the zoo! Look at all the zebras.',
+    hook: { kind: 'notice', pic: '🦓', m: { type: 'scene', e: '🦓🦓🦓🦓🦓', t: 'Zebras stand together in the dry grass.' }, t: 'Chol HaMoed at the zoo! Look at all the zebras.',
       q: 'Can *one* word name them all?', pay: 'Yes! A *herd*. One word for the whole group.' },
     learn: [
       { t: 'One zebra. Many zebras make one *group*.', act: { type: 'label', photo: 'zebra-herd',
@@ -48,9 +48,9 @@
       { t: 'One group is *one* thing. Say *is*.', act: { type: 'tiles', w: ['The herd', 'is', 'drinking water.'], extra: ['are'], say: 'Build it. The herd is one group.', how: 'One group takes *is*, just like one zebra.' } },
       { t: 'Many make *one*! Squeeze them together.', m: { type: 'move', t: 'Wiggle all ten fingers: many! Squeeze them into one fist: one group!' } } ],
     play: [
-      { type: 'write', q: 'What are the boys doing?', pic: '🚌', p: ['Twenty boys ride a bus to the zoo.', 'They learn together with Rabbi Abergel every day.'],
-        keys: [{ w: ['class', 'shiur', 'group'], tip: 'Use one word for all the boys who learn together.' }], traps: [{ w: ['class are', 'shiur are', 'class were', 'shiur were', 'boys are', 'class have', 'shiur have'], tip: 'One group is one thing. Say *is* or *was*.' }],
-        min: 3, max: 10, caps: true, model: 'Our class rides a bus to the zoo.', say: 'Write one line. Use one word for all the boys.', how: 'Boys who learn together with a rebbe: what one word names them? One group takes *is*.' },
+      { type: 'write', q: 'Ezra\'s photo from the zoo bus', pic: '🚌', p: ['Twenty boys ride a bus to the zoo.', 'They learn together with Rabbi Abergel every day.'],
+        keys: [{ w: ['class', 'shiur', 'group'], tip: 'Use one word for all the boys who learn together.' }], traps: [{ w: ['class are', 'shiur are', 'class were', 'shiur were', 'class have', 'shiur have', 'group are', 'group were'], tip: 'One group is one thing. Say *is* or *was*, like one boy.' }],
+        min: 3, max: 10, caps: true, model: 'Our class rides a bus to the zoo.', say: 'Write one line. Use one word for all the boys.', how: ['Boys who learn together: one word names them all.', 'One group takes *is*, like one boy.'] },
       { type: 'sort', bins: ['A whole group', 'Just one'], cards: [['choir (singers)', 0], ['shoe', 1], ['team', 0], ['cousin', 1], ['family', 0], ['bench', 1]],
         say: 'Sort each word: a whole group, or just one.', how: 'A group word names *many* as one thing.' },
       { type: 'evidence', mis: true, q: 'Shloimy wrote about the trip.', p: ['Our class is at the zoo.', 'A herd of cows is in the barn.', 'A crowd are at the gate.', 'My family is near the lions.'], a: 2, look: 'the mistake',
@@ -61,17 +61,17 @@
     hook: { kind: 'mystery', pic: '🪞', m: { type: 'scene', e: '🪞👦', t: 'Netanel smiles at the mirror.' }, t: 'Erev Shabbos! Netanel fixes his collar at the mirror.',
       q: 'Who does Netanel see?', o: ['his brother', 'himself', 'Abba'], pay: '*Himself*! The word points back to Netanel.' },
     learn: [
-      { t: '*Myself* points back to me, the one who did it.', act: { type: 'parts', parts: ['my', 'self'], extra: ['me'], roles: ['part', 'part'], mean: 'I made my bed by myself!',
-          say: 'Build the word that points back to me.', how: 'One block says *my*. One block says *self*. *Me* does not go here.' } },
-      { t: 'The *doer* is who did it. Two boys? Use *-selves*.', m: { type: 'scene', e: '👦 → himself   👦👦 → themselves', t: 'I → myself · he → himself · we → ourselves · Ari and Dovi (they) → themselves. Never hisself or theirselves!' } },
+      { t: '*Himself* points back to the one who did it.', act: { type: 'parts', parts: ['him', 'self'], extra: ['his'], roles: ['part', 'part'], mean: 'Netanel fixed his collar himself!',
+          say: 'Build the word that points back to Netanel.', how: ['One block names the boy.', 'One block says *self*.'] } },
+      { t: 'The *doer* is who did it. Two boys? Use *-selves*.', m: { type: 'scene', e: '👦 → himself   👦👦 → themselves', t: 'I → myself · you → yourself · he → himself · we → ourselves · Ari and Dovi (they) → themselves. Never hisself or theirselves!' } },
       { who: { q: 'Ari and Dovi made ___ a snack.', o: [['Yossi', 'themselves'], ['Benny', 'theirselves']], a: 0, why: '*Theirselves* is not a real word. They → *themselves*.' } },
       { t: 'Its big name is *reflexive pronoun*. It points back!', m: { type: 'move', t: 'Pat your chest: I did it to myself! Now give yourself a hug!' } } ],
     play: [
       { type: 'tiles', w: ['Yaakov', 'and', 'I', 'dressed', 'ourselves', 'for Shabbos.'], extra: ['ourself', 'myself'], say: 'Build it. Yaakov and I got dressed.', how: 'Yaakov and I are *we*. We point back with -selves.' },
-      { type: 'match', pairs: [['Chaim', 'himself'], ['Ima and I', 'ourselves'], ['I', 'myself']], say: 'Match each doer to its -self word.', how: 'Find who did it first. Then find the word that points back.' },
-      { type: 'write', q: 'What did little Shua do?', pic: '👟', p: ['Shua is four.', 'He put on his shoes.', 'Nobody helped him!'],
-        keys: [{ w: ['himself'], tip: 'Shua is *he*. Which -self word goes with he?' }, { w: ['shoes', 'shoe', 'sneakers', 'sneaker', 'dressed'], tip: 'Tell what Shua put on.' }], traps: [{ w: ['hisself'], tip: '*Hisself* is not a real word.' }],
-        min: 3, max: 12, caps: true, model: 'Shua put on his shoes by himself.', say: 'Write what Shua did. Nobody helped him!', how: 'Who did it? Shua. Point the sentence back to him.' } ],
+      { type: 'match', pairs: [['Moshe and I', 'ourselves'], ['I', 'myself'], ['you', 'yourself']], say: 'Match each doer to its -self word.', how: 'Find who did it first. Then find the word that points back.' },
+      { type: 'write', q: 'What did you do by yourself today?', pic: '🛏️',
+        keys: [{ w: ['myself'], tip: 'You are *I*. Which -self word goes with I?' }], traps: [{ w: ['meself', 'hisself', 'mineself'], tip: 'Say *myself*: I did it myself.' }],
+        min: 3, max: 12, caps: true, model: 'I made my bed by myself.', say: 'Write one thing you did all by yourself.', how: ['Start with I.', 'End with a word that points back to you.'] } ],
     done: 'It points back to the doer: a *reflexive pronoun*. Myself, himself, *themselves*!',
     one: 'A -self word points back to the doer: I-myself, he-himself, we-ourselves, they-themselves.' });
   NL('LANG.GRAM.L04.04', {
