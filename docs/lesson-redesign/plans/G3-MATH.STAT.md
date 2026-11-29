@@ -51,3 +51,10 @@ Review: taught-then-asked 2 and correct 2, progression and mistakes 3, the rest 
 - Kept: the Who's right (pictures vs logs is the heart of "how many more" with a key); the player's look is the same for every lesson.
 - **Check-question screens 09 and 10** (the generator's star picture is tall, so the key line sits below the fold on the first view, then fits after it settles, as picture 11 shows): a player layout matter for every generated graph question, noted for the coordinator, not changed here.
 - Taken off `tests/quality-baseline.json` (it now passes every rule): 85 → 84.
+
+## Lesson review round 2 (a new fresh agent)
+Correct and clear 1 (write keys; the count card drew exactly the answer), progression, thinking, taught-then-asked, visuals, fun 3, the rest 4. Every answer key right. Fixed:
+- Write: "longer than 3 1/2 feet" and "6 are not" are now traps; "3 1/2 feet or longer", "4 or 3 1/2 feet", "taller than 3" count; the false "or longer / and longer" traps are gone ("3 feet or longer" is still a trap). Re-tested on 11 answers. Left (kit limit: the checker splits sentences at "and" and "then"): "3 1/2 feet and longer" and "longer then 3 feet" get the tip "Tell that they are longer than 3 feet".
+- Learn 4: the count card drew exactly 3 Xs (the answer). It is now a findall over Hillel's six sticks ("A: 2 feet", "B: 3 feet", ...): he taps every stick longer than 2 feet, and the How names the mistake ("A 2-foot stick is not longer than 2").
+- Learn 5: the move pointed at a graph not on screen; now "Hold up one hand: one 🪵 is 5 logs! Two hands: 10. Keep counting by 5s!"
+- Noted for the coordinator, not changed here: on one check screen the generator's star rows can run together in the big-picture style (src/Shine.html / QuestPage .tlpic); the same branch shows correctly on another screen.
