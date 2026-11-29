@@ -75,8 +75,8 @@ module.exports = async function (pg) {
    an action word, never a question ("Tap one step or two steps.", not "Does the story need one step or two?") */
 const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color|colour|label|fill|find|pick|choose|match|sort|count|read|say|hop|trade|add|take|show|circle|place|line|look|listen|hear|split|share|fold|mark|use|work|solve|check|order|tell|name|give|plan|fix|edit|record|measure|cover|turn|open|follow|compare|group|start|set|clap|stand|jump|hold|point|press|spin|break|join|slide|swap|zoom|lift|cross|underline|highlight|copy|finish|try|think|decide|guess|sound|blend|spell|say)\b/i;
     const R2_STYLES = ['build', 'case', 'story', 'workshop', 'discover', 'levels', 'teachback', 'mission', 'immersive'];
-    const R2_MAKE = ['blocks', 'count', 'hop', 'tenframe', 'tiles', 'trace', 'combine', 'dictation', 'map', 'order', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'write', 'scene3d', 'area', 'sequence', 'clock'];
-    const R2_VISUAL = ['blocks', 'count', 'hop', 'tenframe', 'trace', 'map', 'timeline', 'storymap', 'parts', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'clock'];
+    const R2_MAKE = ['blocks', 'count', 'hop', 'tenframe', 'tiles', 'trace', 'combine', 'dictation', 'map', 'order', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'write', 'scene3d', 'area', 'sequence', 'coins', 'clock'];
+    const R2_VISUAL = ['blocks', 'count', 'hop', 'tenframe', 'trace', 'map', 'timeline', 'storymap', 'parts', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock'];
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(window.OB && OB.isNF && OB.isNF(b))) return;
       const v = [], h = b.hook, L = b.learn, Y = b.play, r2 = b.style != null;
       if (!KINDS[h.kind] || !h.q || !h.pay || (h.o && (!Array.isArray(h.o) || h.o.length < 2 || h.o.length > 4)) || maxW(h.t) > 12 || maxW(h.q) > 12) v.push('hook');
@@ -108,7 +108,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (R2_CAPPED.some(k => all.filter(a => (ty(a) === 'sequence' ? 'order' : ty(a)) === k).length > 1)) v.push('capped');   /* pictures in order (sequence) count with the order strip: at most 1 of the two (A5) */
         const shown = seenText([h, L, Y]);
         if (!/^COMP\./.test(id) && (shown.match(GIMMICK) || []).length > 2) v.push('gimmick');
-        if ((b.band === 'K1' || b.band === 'B23') && KIDWORDS.test(shown)) v.push('words');
+        if ((b.band === 'K1' || b.band === 'B23') && KIDWORDS.test(shown.replace(/"[a-z]+:[a-z0-9#._-]+"/gi, '""'))   /* picture names ("shape:tri") are not words he reads */) v.push('words');
         if (all.some(a => { const w = S(a && a.say).replace(/\*/g, '').trim(); return !NOW_VERB.test(w) || /\?\s*$/.test(w); })) v.push('nowline');
         const set2 = id.replace(/\.\d+$/, ''); (r2Sets[set2] = r2Sets[set2] || []).push(id); }
       const set = id.replace(/\.\d+$/, ''); (nfSets[set] = nfSets[set] || []).push(id);

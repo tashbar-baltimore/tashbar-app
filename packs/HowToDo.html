@@ -765,11 +765,12 @@ Object.assign(TL_DO, (function(){
     return 'More came, so add: ' + p + ' + ' + r + ' = ' + (p + r) + '.\nThen ' + t + ' went away, so take away: ' + (p + r) + ' − ' + t + ' = ?\nType it.'; }
    return ''; }) },
 
- 'MATH.MEAS.L03.01': { s: 'An inch is about as long as the top of your thumb. A centimeter is much smaller.\nOn a ruler, start at 0 and count the big numbered marks.\nPick or type your answer.',
+ 'MATH.MEAS.L03.01': { s: 'An inch is about as long as the top of your thumb. A centimeter is much smaller.\nOn a ruler, count the inch spaces from the start to the end.\nPick or type your answer.',
   f: SA(function(it){ var q = Q(it), m;
    if (/which is longer/i.test(q)) return 'An inch is about as long as the top part of your thumb.\nA centimeter is about as wide as your little fingernail.\nWhich one is bigger? Tap it.';
-   if (/arrow points/i.test(q)) return 'Find 0 at the start of the ruler.\nCount the big numbered marks from 0 to the arrow.\nType the number the arrow points to.';
-   if ((m = q.match(/measuring an? ([\w ]+)\?/i))) return 'A ' + m[1] + ' is small. Small things need a small unit.\nKilometers and miles are for long trips on the road.\nTap the small unit.';
+   if (/arrow points/i.test(q)) return 'Find 0 at the start of the ruler.\nCount the inch spaces from 0 to the arrow.\nType how many inches.';
+   if ((m = q.match(/measuring an? ([\w ]+)\?/i))) return 'Think: is a ' + m[1] + ' small, or as long as a road?\nPick the unit that fits its size.\nTap it.';
+   if (/starts at \d+ and ends at \d+/i.test(q)) return 'It does not start at 0.\nCount the spaces from the start to the end.\nOr take the start number away from the end number.';
    return ''; }) },
 
  'MATH.MEAS.L03.02': { s: 'Cutting off or "how much longer" both mean take away.\nTake away the tens first, then the ones.\nType what is left.',
@@ -804,9 +805,15 @@ Object.assign(TL_DO, (function(){
  'MATH.GEO.L03.01': { s: 'A square has 4 sides all the same length and 4 square corners, like the corner of a page.\nFor rows and columns, add the squares in one row, once for each row.\nPick or type your answer.',
   f: SA(function(it){ var q = Q(it), m;
    if ((m = q.match(/(\d+) rows and (\d+) columns/i))){ var r = +m[1], c = +m[2];
-    return 'Each row has ' + c + ' squares, one in each column. There are ' + r + ' rows.\nAdd ' + c + ', ' + r + ' times: ' + plusList(c, r) + '.\nAdd them up and type the total.'; }
+    return 'Each row has ' + c + ' squares, one in each column. There are ' + r + ' rows.\nAdd one row of squares once for each row, or skip count.\nType the total.'; }
    if (/4 equal sides and 4 square corners/i.test(q))
-    return 'Look at each shape and count its sides.\nAre all 4 sides the same length? Are the corners square, like the corner of a page?\nTap the shape that has both.';
+    return 'Picture each shape in your head.\nWhich one has all 4 sides the same length?\nDoes it also have square corners, like a page? Tap that one.';
+   if (/how many corners/i.test(q))
+    return 'A corner is where two sides meet.\nA shape has the same number of corners as sides.\nPicture the shape. Count its sides one by one. Type the number.';
+   if (/how many sides/i.test(q))
+    return 'Picture the shape. Draw it in the air if it helps.\nCount each side once as you go around.\nType the number.';
+   if (/sides\. What is its name/i.test(q))
+    return 'Think of the shapes you named.\nA triangle has 3 sides. Which name goes with this many sides?\nTap that name.';
    return ''; }) },
 
  // ---------------- Canteen crew ----------------

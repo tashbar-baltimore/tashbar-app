@@ -563,7 +563,7 @@ Q('MATH.MEAS.L03.04',{ today:'Count coins biggest first; count up to make change
     {t:'Chant it: Quarter 25, dime is 10, nickel 5, a penny 1!', m:{type:'chant',lines:['Quarter 25, dime is 10,','nickel 5, a penny 1!']}}], a:'67¢' } });
 K('MATH.MEAS.L03.04',[
   {type:'match', pairs:[['quarter','25¢'],['dime','10¢'],['nickel','5¢'],['penny','1¢']], say:'Match each coin to what it is worth.', how:'Quarter 25¢, dime 10¢, nickel 5¢, penny 1¢.'},
-  {type:'hop', start:0, add:75, unit:25, from:0, to:100, q:'3 quarters', say:'Count 3 quarters. Hop by 25s.', how:'25, 50, 75. 3 quarters is 75¢.'}],[
+  {type:'coins', total:136, coins:['D','q','d','n','p'], q:'Yehuda pays $1.36 for juice and cups.', say:'Make $1.36 with a bill and coins.', how:'Start with the dollar bill. Then add the biggest coin that is not too much. Count on from $1.00 as you add each coin.'}],[
   {type:'sort', bins:['Right','Mistake'], cards:[['40¢',0],['5¢',1],['32¢',1]], q:'3 dimes and 2 nickels', mis:true, say:'How many cents? Which answers are mistakes?', how:'5¢ counted coins, not value. 32¢ treated nickels as pennies. 10, 20, 30, 35, 40.'},
   {type:'tiles', w:['Quarters: 25, 50','Dimes: 60, 70','Nickel: 75','Penny: 76'], extra:['Pennies first: 1'], q:'2 quarters, 2 dimes, 1 nickel, 1 penny', say:'Biggest coins first. Put the counting steps in order.', how:'Start with quarters: 25, 50. Dimes: 60, 70. Nickel: 75. Penny: 76¢.'},
   {type:'hop', start:20, add:80, unit:10, from:0, to:100, q:'A sticker costs 20¢. You pay with $1.', say:'Count up from 20¢ to 100¢. That is the change.', how:'Hop by 10s from 20 to 100: 8 hops is 80¢.'},
@@ -588,6 +588,23 @@ K('MATH.GEO.L03.01',[
   {type:'listen', hear:'a square: 4 equal sides and 4 square corners', o:['🟦','▬','🔺'], a:'🟦', say:'Listen. Tap the shape you hear.', how:'A square has 4 equal sides. A long rectangle does not.'},
   {type:'findall', grid:['🟦','🔺','▬','⬠','🟩','⬡','◆','◢'], find:['🟦','▬','🟩','◆'], findSay:'quadrilateral, a shape with 4 sides', say:'Tap every quadrilateral: every shape with 4 sides.', how:'Quad means 4. Squares, rectangles and diamonds all have 4 sides.'},
   {type:'hop', start:0, add:20, unit:5, from:0, to:25, q:'4 rows and 5 columns of squares', say:'Challenge! 4 rows, 5 squares in each. Hop by 5s.', how:'Each row has 5 squares. Hop once per row: 5, 10, 15, 20.'}]);
+/* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.GEO.md: drawn shapes (shape:) and grids (grid:) from OBK.pic. */
+N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by counting their sides; rows and columns',
+  hook:{ kind:'notice', pic:'✂️', m:{type:'kpic', p:['shape:hexL','shape:house','shape:kite']}, t:'Avraham cut paper shapes for the sukkah.', q:'Put a finger on one corner. Go around. What do you notice?',
+    pay:'Every shape has *sides* and *corners*. Count them to name it.' },
+  learn:[
+    { t:'A *side* is straight. A *corner* is where sides meet.', m:{type:'kpic', p:['shape:tri#','shape:pent']},
+      act:{type:'storymap', slots:['Left shape: sides','Left shape: corners','Right shape: sides','Right shape: corners'], cards:['3','3','5','5'], extra:['4'], say:'Count the sides. Then count the corners.', how:'The triangle shows how: 1, 2, 3. Count the other shape the same way.'} },
+    { t:'Corners always match sides. 3 sides: triangle. 4 sides: *quadrilateral*. 5: *pentagon*. 6: hexagon.', m:{type:'kpic', p:['shape:tri','shape:quad','shape:pent','shape:hex']} },
+    { t:'A *square* has 4 equal sides and 4 square corners.', m:{type:'move', t:'Trace a square in the air. Count each side: 1, 2, 3, 4!'},
+      act:{type:'sort', bins:['Square','Not a square'], cards:[['shape:sqt!',0],['shape:rect!',1],['shape:sqs!',0],['shape:rhomb!',1]], say:'Check both rules. Then tap: square or not.', how:'Same mark on all 4 sides? A box in every corner? It needs both.'} },
+    { t:'*Rows* go across. *Columns* go up and down.', m:{type:'kpic', p:['grid:3x4']},
+      act:{type:'cloze', t:'This window has 3 rows and ___ columns.', o:['3','4','12'], a:'4', say:'Count the columns: up and down.', how:'A column is one line of squares going up and down.'} } ],
+  play:[
+    {type:'label', pic:'decor', q:'Avraham hangs his shapes on a string.', spots:[{at:'pentagon'},{at:'quadrilateral'},{at:'triangle'},{at:'hexagon'}], say:'Count each shape\'s sides. Put on its name.', how:'Count the sides first. Then find the name for that many.'},
+    {type:'tenframe', n:10, q:'The small sukkah window: 2 rows, 5 panes in each.', say:'Fill every pane of the window.', how:'Fill the top row: 5 panes. Then the bottom row: 5 more.'},
+    {type:'tiles', pic:'grid:4x5', q:'The big sukkah window. Count its rows first.', w:['5','+ 5','+ 5','+ 5','= 20'], extra:['= 9','= 25'], say:'Add *one row* at a time. Count all the squares.', how:'Count the squares in one row. Add that once for every row.'} ],
+  done:'You name shapes by their *sides* and count *rows* of squares.' });
 
 Q('MATH.MEAS.L03.01',{ today:'Measure from 0 on a ruler; pick the best unit', watch:{ q:'Dovid measures his new pencil for school. It starts at 0 and ends at 6.', m:{type:'line',from:0,to:10,hops:[0,6]}, steps:[
     {t:'Line up the end with 0. Read where it ends: 6.', m:{type:'line',from:0,to:10,hops:[0,6]}},
@@ -626,6 +643,50 @@ K('MATH.MEAS.L03.02',[
   {type:'match', pairs:[['74 vs 28 in','46 in'],['81, cut 46','35 in'],['55, cut 24','31 in']], say:'Subtract each one. Match it to its answer.', how:'Both mean subtract. 74 − 28: 74 − 20 = 54, 54 − 8 = 46.'},
   {type:'findall', grid:['81−46','77−42','60−25','53−28','92−57','64−39'], find:['81−46','77−42','60−25','92−57'], findSay:'cut that leaves 35 inches', q:'String − cut off', say:'Tap every cut that leaves 35 inches.', how:'81 − 46: 81 − 40 = 41, 41 − 6 = 35. 53 − 28 is only 25.'},
   {type:'tiles', w:['83 − 48 = 35','35 − 30 = 5'], extra:['48 − 30 = 18'], q:'Shmuel\'s string is 83 in. He cuts off 48. Yossi\'s is 30 in. How much longer is Shmuel\'s now?', say:'Challenge! Put the two steps in order.', how:'First the cut: 83 − 48 = 35. Then how much longer: 35 − 30 = 5.'}]);
+
+/* NEW LESSONS ROUND 2, row G2-MATH.MEAS (HoS 2026-11-29; plan: docs/lesson-redesign/plans/G2-MATH.MEAS.md). Grade 2 length: measure from 0, then how much longer. */
+N('MATH.MEAS.L03.01',{ style:'workshop', today:'Measure from 0 in inches and centimeters',
+  hook:{ kind:'puzzle', pic:'✏️', m:{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']]}, t:'Yaakov\'s pencil starts at the *1*. It ends at the 7.', q:'How long is his pencil?', o:['7 inches','6 inches'],
+    pay:'*6 inches*! Count the spaces. Or slide it to *0*.' },
+  learn:[
+    { t:'Line it up at *0*. Read the number at the *end*.', m:{type:'ruler', unit:'in', to:8, objs:[[0,6,'pencil']], arrow:6} },
+    { t:'Each *inch* is one space. Count spaces, not lines.',
+      act:{type:'hop', start:2, add:3, unit:1, from:0, to:8, land:true, q:'Shimshon\'s eraser starts at the 2. It is 3 inches long.', say:'Tap the number where the eraser *ends*.', how:'Hop one space for each inch: 3 spaces from the 2.'} },
+    { t:'A *centimeter* is tiny. One small cube is 1 cm.', m:{type:'ruler', unit:'cm', to:20, objs:[[0,13,'crayon']], label:'a crayon on a cm ruler'},
+      act:{type:'blocks', n:13, q:'How long is the crayon? Build it with cm rods and cubes.', say:'Read the ruler. Build the crayon with *cm* blocks.', how:'A rod is 10 cm. A cube is 1 cm. Count the small spaces after 10, one by one.'} },
+    { t:'Show *1 inch* and *1 centimeter* with your fingers.', m:{type:'move', t:'1 inch: the top of your thumb. 1 centimeter: your pinky nail!'} } ],
+  play:[
+    {type:'organizer', shape:'compare', q:'Yaakov measured his pencil with two rulers.', m:[{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']], label:'a pencil on an inch ruler'},{type:'ruler', unit:'cm', to:20, objs:[[2,17,'pencil']], label:'the same pencil on a cm ruler'}],
+      cols:['Inches','Centimeters'], rows:['Size of one','The pencil is'], cards:['big','tiny','6','15'], extra:['the same'],
+      say:'Count the spaces on both rulers. Fill in the chart.', how:'Big inches: fewer fit. Tiny cm: more fit.'},
+    {type:'graph', kind:'line', title:'Our family\'s pencils (inches)', cats:['4','5','6','7'], raw:['6','5','7','6','4','6','5','7','6'], q:'Shimshon\'s family measured 9 pencils from 0.',
+      say:'Show the pencils: one X for each one.', how:'One X for each pencil. Find its inches on the line. Put the X above it.'},
+    {type:'findall', q:'Where does each crayon start and end?', m:{type:'ruler', unit:'in', to:8, objs:[[1,3,'crayon']], label:'a crayon from 1 to 3: 2 inches'}, grid:['0 to 4','2 to 6','1 to 4','3 to 7','2 to 5','1 to 5'], find:['0 to 4','2 to 6','3 to 7','1 to 5'], findSay:'crayon that is 4 inches long',
+      say:'Tap every crayon that is *4 inches* long.', how:'Count the spaces from start to end. 1 to 3 is 2 spaces.'},
+    {type:'storymap', q:'Give each thing a length that makes sense.', slots:['A paper clip','Yaakov\'s Chumash','A long drive'], cards:['3 centimeters','11 inches','190 miles'], extra:['3 miles'],
+      say:'Put a length that *makes sense* on each thing.', how:'Small things: centimeters or inches. A *mile* is very long: a long drive.'} ],
+  done:'Zero first, then read the *end*: *inches* or *centimeters*.' });
+
+N('MATH.MEAS.L03.02',{ style:'story', today:'How much longer? Line up at 0, then subtract',
+  hook:{ kind:'mystery', pic:'✂️', m:{type:'ruler', unit:'cm', to:50, objs:[[0,45,'before'],[0,28,'now']]}, q:'Eli\'s chain was *45 cm*, now *28 cm*. How much is missing?',
+    pay:'The missing piece is *17 cm*. You found it by *taking away*!' },
+  learn:[
+    { t:'Show *how much longer* with your arms.', m:{type:'move', t:'One arm long, one arm short. Wiggle the extra part!'} },
+    { t:'*How much longer*? Line both up at 0.', m:{type:'ruler', unit:'cm', to:60, objs:[[0,52,'Eli'],[0,30,'Pinchas']]},
+      act:{type:'barmodel', story:'Eli\'s chain is 52 cm. Pinchas\'s chain is 30 cm. How much longer is Eli\'s chain?', shape:'compare', choose:['join','compare'], vals:{big:52, small:30}, ask:'diff', unit:'cm', names:{big:'Eli', small:'Pinchas'},
+        say:'Build the bars. Find the *extra* part.', how:'Eli\'s bar is longer. The extra piece is how much longer.'} },
+    { t:'Eli\'s next chain: 54 cm. Gedalya\'s: 36 cm. *Count up*: 4 + 10 + 4 = *18*.', m:{type:'line', from:34, to:54, hops:[36,40,50,54]} },
+    { t:'*Cut off* means take away. What is *left*?', m:{type:'ruler', unit:'cm', to:50, objs:[[0,35,'left'],[35,50,'cut off']], label:'a 50 cm chain with 15 cm cut off'},
+      act:{type:'blocks', n:35, q:'Eli\'s last chain is 50 cm. He cuts off 15 cm.', say:'Build the chain that is *left*.', how:'Look at the ruler: where does the cut start? Build what is left.'} } ],
+  play:[
+    {type:'storymap', q:'Eli\'s Rebbe cuts a piece off each chain.', slots:['61 cm, cut off 27','74 in, cut off 30','52 cm, cut off 16'], cards:['34 cm','44 in','36 cm'], extra:['88 cm'],
+      say:'Put what is *left* of each chain in its box.', how:'Take away the cut. 83 − 25: 83 − 20 = 63. Then 63 − 5 = 58.'},
+    {type:'findall', q:'Pairs of chains for the sukkah', grid:['40 and 28','35 and 23','52 and 40','61 and 50','47 and 35','30 and 12'], find:['40 and 28','35 and 23','52 and 40','47 and 35'], findSay:'pair 12 cm apart',
+      say:'Find each pair where one chain is *12 cm longer*.', how:'Take the short one from the long one. 61 − 50 is only 11.'},
+    {type:'write', q:'Eli\'s chain was 45 cm. Now it is 28 cm.', m:{type:'ruler', unit:'cm', to:50, objs:[[0,45,'before'],[0,28,'now']], label:'Eli\'s chain before and now'}, start:'The missing piece is', keys:[{w:['17','seventeen','17cm'], tip:'Count up from 28 to 45.'},{w:['cm','centimeters','centimeter','17cm'], tip:'Say the unit: cm.'}],
+      traps:[{w:['73'], tip:'73 adds them. Take 28 away from 45.'}], min:1, max:8, model:'The missing piece is 17 cm long.',
+      say:'Write how long the *missing piece* is.', how:'Count up from 28 to 45. Or take 28 from 45.'} ],
+  done:'Line up at 0. Find the *extra*. *Take away*.' });
 
 Q('MATH.MEAS.L03.03',{ watch:{ q:'Short hand just past 4. Long hand on 3.', m:{type:'clock',h:4,m:15}, steps:[
     {t:'The short hand shows the hour. It just passed 4.', m:{type:'clock',h:4,m:15}},
