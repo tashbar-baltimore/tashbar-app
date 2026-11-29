@@ -1313,18 +1313,19 @@ B['MATH.STAT.L04.01']={ band:'B23', pic:'⭐', today:'Read graphs where a pictur
     {type:'listen', hear:'Sunday 20, Monday 60, Tuesday 20. How many in all?', o:['100','80','60'], a:'100', say:'Listen. Add them up. Tap the total.', how:'20 + 60 + 20 = 100.'}] };
 /* NEW LESSONS, row M1 batch 1 (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): Grade 2 adding, subtracting and place value in the new shape. */
 N('MATH.OPS.L03.02',{ style:'case', today:'Add and take away 3-digit numbers: trade when you need to',
-  hook:{ kind:'mystery', pic:'🔍', t:'The shul had *524* seforim. *163* were lent out.', q:'The gabbai counts 461 left. Is he right?',
+  hook:{ kind:'mystery', pic:'🥖', t:'Bubby\'s bakery baked *524* rolls. They sold *163*.', q:'Bubby\'s note says 461 are left. Is she right?',
     pay:'Line it up and take away, place by place. Then you will know.' },
   learn:[
-    { t:'10 ones make a ten. So *trade* them!', m:{type:'blocks', tens:1, ones:2},
+    { t:'10 ones make a ten. So *trade* them!', m:{type:'move', t:'Ten small claps become one big stomp: a trade!'},
       act:{type:'cloze', t:'8 + 4 = 12 ones. Trade 10 ones for ___ ten.', o:['1','2','12'], a:'1', say:'12 ones: how many *tens* can you make?', how:'Take 10 of the ones. They become one ten.'} },
-    { t:'Line up: ones, tens, *hundreds*. Start at the ones.', m:{type:'move', t:'Ten small claps become one big stomp: a trade!'} },
-    { t:'368 + 254: fill in each place, ones first.',
-      act:{type:'storymap', slots:['Ones: 8 + 4','Tens: 6 + 5 + 1','Hundreds: 3 + 2 + 1','Total'], cards:['12','12','6','622'], extra:['612'], say:'Add each place. Carry when it makes *10*.', how:'Ones make 12: write 2, carry 1 ten. Tens make 12: write 2, carry 1 hundred.'} } ],
+    { t:'Line up: *hundreds*, tens, ones. Start at the ones.', m:{type:'table', head:['','Hundreds','Tens','Ones'], rows:[['368','3','6','8'],['254','2','5','4']], hi:[[0,3],[1,3]]},
+      act:{type:'storymap', slots:['Ones: 8 + 4','Tens: 6 + 5 + 1','Hundreds: 3 + 2 + 1','Total'], cards:['12','12','6','622'], extra:['612'], say:'368 + 254: add each place, ones first.', how:'Ones make 12: write 2, trade for 1 ten. Tens make 12: write 2, trade for 1 hundred.'} },
+    { t:'Taking away, not enough ones? Trade a ten for *10 ones*.',
+      act:{type:'tenframe', start:13, n:5, q:'53 − 8: trade a ten. Now 13 ones − 8.', say:'Take away 8 of the 13 ones.', how:'Tap off 8 dots. How many ones are left?'} } ],
   play:[
-    {type:'tiles', q:'Avi takes away: 450 − 178.', w:['Ones: break a ten, 10 − 8 = 2','Tens: break a hundred, 14 − 7 = 7','Hundreds: 3 − 1 = 2','Answer: 272'], extra:['Answer: 382'], say:'Put the take-away steps in *order*.', how:'Ones first. Top too small? Break one from the next place.'},
-    {type:'barmodel', story:'The shul had 524 seforim. 163 were lent out. How many are left?', shape:'join', choose:['join','compare'], vals:{whole:524, part:163}, ask:'part2', unit:'seforim', say:'Build the bar. Then take away, place by place.', how:'524 is the whole. 163 is one part. Is the gabbai\'s 461 right?'},
-    {type:'findall', q:'Which problems need a trade?', grid:['368 + 254','421 + 135','575 − 238','864 − 422','149 + 237','703 − 356'], find:['368 + 254','575 − 238','149 + 237','703 − 356'], findSay:'problem that needs a trade', say:'Tap every problem that needs a *trade*.', how:'Adding: do the ones make 10 or more? Taking away: is the top ones digit too small?'} ],
+    {type:'match', q:'Bubby checks three bakery sums.', pairs:[['450 − 178','272'],['524 − 163','361'],['368 + 254','622']], say:'Work each one out. *Match* its answer.', how:'Line up the places. Start at the ones. Trade when you need to.'},
+    {type:'barmodel', story:'The bakery baked 524 rolls. They sold 163. How many are left?', shape:'join', choose:['join','compare'], vals:{whole:524, part:163}, ask:'part2', unit:'rolls', say:'Build the bar. Then take away, place by place.', how:'524 is the whole. 163 is one part. Is Bubby\'s 461 right?'},
+    {type:'findall', q:'Which sums need a trade?', grid:['368 + 254','421 + 135','575 − 238','864 − 422','149 + 237','703 − 356'], find:['368 + 254','575 − 238','149 + 237','703 − 356'], findSay:'sum that needs a trade', say:'Tap every one that needs a *trade*.', how:'Adding: do the ones make 10 or more? Taking away: is the top ones digit too small?'} ],
   done:'You add and take away big numbers, *trading* when you need to.' });
 
 N('MATH.OPS.L03.03',{ today:'Know your facts to 20 fast',
@@ -1359,20 +1360,20 @@ N('MATH.OPS.L03.04',{ today:'Count arrays: equal rows',
     {type:'listen', q:'Bubby\'s cookie tray', hear:'Bubby puts 4 rows of cookies on the tray. Each row has 4. How many cookies?', o:['8','16','12'], a:'16', say:'Listen. Picture the rows. Tap how many.', how:'4 rows of 4: *4, 8, 12, 16*. Not 4 + 4 = 8.'} ],
   done:'*Equal rows*: add the same number once for *every row*.' });
 
-N('MATH.OPS.L03.05',{ style:'mission', today:'Add up to four numbers: ones column, then tens',
-  hook:{ kind:'challenge', pic:'🪙', m:{type:'table', head:['Class','Tzedakah'], rows:[['Rabbi Levi','23'],['Rabbi Toledano','18'],['Rabbi Weiss','35'],['Rabbi Cohen','12']]}, t:'Four classes gave *tzedakah* this week.', q:'How would you add all four at once?',
-    pay:'Stack them in a tower. Add the *ones* first, then the *tens*.' },
+N('MATH.OPS.L03.05',{ style:'mission', today:'Add up to four numbers: all the tens, all the ones, together',
+  hook:{ kind:'challenge', pic:'🪙', m:{type:'table', head:['Class','Tzedakah'], rows:[['Rabbi Levi','23'],['Rabbi Toledano','18'],['Rabbi Weiss','35'],['Rabbi Cohen','12']]}, t:'Four classes gave *tzedakah* this week.', q:'How would you add all four?',
+    pay:'Add *all the tens*, then *all the ones*. Then put them together.' },
   learn:[
     { t:'Two piles together: *tens* with tens, *ones* with ones.',
-      act:{type:'blocks', n:41, q:'23 + 18', say:'Build 23 and 18 on one mat.', how:'Put the rods together. Then the cubes. Trade 10 cubes for a rod.'} },
-    { t:'In a tower, the *ones* go under the ones.', m:{type:'move', t:'Point down the ones column. Then down the tens column!'} },
-    { t:'The ones make more than 9? Carry a *new ten*.', m:{type:'table', head:['','Tens','Ones'], rows:[['23','2','3'],['18','1','8'],['35','3','5']], hi:[[0,2],[1,2],[2,2]]},
-      act:{type:'cloze', t:'Ones: 3 + 8 + 5 = 16. Write 6, carry ___ ten.', o:['1','6','16'], a:'1', say:'16 ones: how many *tens* inside?', how:'16 is one ten and 6 ones.'} } ],
+      act:{type:'blocks', n:41, q:'23 + 18', say:'Build 23 and 18 on one mat.', how:'Put all the rods together. Then all the cubes. Trade 10 cubes for a rod.'} },
+    { t:'Count the *tens* first. Then count the *ones*.', m:{type:'move', t:'Big steps for each ten: 10, 20, 30. Small steps for each one!'} },
+    { t:'Three numbers: add *all the tens*, then *all the ones*.', m:{type:'table', head:['','Tens','Ones'], rows:[['23','20','3'],['18','10','8'],['35','30','5']]},
+      act:{type:'cloze', t:'Tens: 20 + 10 + 30 = 60. Ones: 3 + 8 + 5 = 16. Together: ___', o:['66','76','616'], a:'76', say:'Put the tens and the ones *together*.', how:'60 and 16. 60 + 10 = 70, then 6 more.'} } ],
   play:[
-    {type:'sort', mis:true, q:'The gabbai checks the tzedakah towers.', bins:['Right','Forgot the carried ten'], cards:[['27 + 18 + 36 = 81',0],['27 + 18 + 36 = 71',1],['15 + 26 + 19 = 60',0],['15 + 26 + 19 = 50',1]], say:'Right, or did they *forget* the carried ten?', how:'Add the ones column. More than 9? One ten goes up to the tens.'},
-    {type:'tiles', q:'Add the tower: 23 + 18 + 35.', w:['Ones: 3 + 8 + 5 = 16','Carry 1 ten','Tens: 1 + 2 + 1 + 3 = 7','Total: 76'], extra:['Total: 66'], say:'Put the tower steps in *order*.', how:'Ones first. Carry the new ten. Then the tens, with the carried one.'},
-    {type:'barmodel', story:'Rabbi Levi\'s class gave 35 dollars. Rabbi Cohen\'s class gave 28 dollars. How many dollars in all?', shape:'join', choose:['join','compare'], vals:{part:35, part2:28}, ask:'whole', unit:'dollars', say:'Build the bar model. Then add the two parts.', how:'35 and 28 are the parts. The total is the whole bar.'} ],
-  done:'You add a tower of numbers: *ones* first, carry, then *tens*.' });
+    {type:'findall', q:'Which tzedakah towers add up to 90?', grid:['24 + 18 + 36 + 12','30 + 25 + 35','41 + 29 + 20','19 + 19 + 19','33 + 33 + 24','27 + 28 + 25'], find:['24 + 18 + 36 + 12','30 + 25 + 35','41 + 29 + 20','33 + 33 + 24'], findSay:'tower that makes 90', say:'Tap every tower that makes *90*.', how:'Add all the tens. Add all the ones. Put them together.'},
+    {type:'storymap', q:'All four classes gave again: 27 + 18 + 36 + 12.', slots:['All the tens','All the ones','Total'], cards:['70','23','93'], extra:['83','63'], say:'Add *four* numbers: tens, ones, then together.', how:'Tens: 20 + 10 + 30 + 10. Ones: 7 + 8 + 6 + 2. Then add the two.'},
+    {type:'barmodel', story:'Rabbi Toledano\'s class gave 18 dollars. Rabbi Weiss\'s class gave 35 dollars. How many dollars in all?', shape:'join', choose:['join','compare'], vals:{part:18, part2:35}, ask:'whole', unit:'dollars', say:'Build the bar model. Then add the two parts.', how:'18 and 35 are the parts. The total is the whole bar.'} ],
+  done:'You add a tower of numbers: *all the tens*, *all the ones*, together.' });
 
 N('MATH.OPS.L03.06',{ style:'workshop', today:'Two-step stories: step 1, then use its answer',
   hook:{ kind:'guess', pic:'📒', t:'Avi had 45 stickers. He gave 12 away. Then he got 20.', q:'How many steps is this story?', o:['1 step','2 steps','3 steps'],
@@ -1381,11 +1382,11 @@ N('MATH.OPS.L03.06',{ style:'workshop', today:'Two-step stories: step 1, then us
     { t:'Step 1: build the *first part* of the story.',
       act:{type:'barmodel', story:'Avi had 45 stickers. He gave 12 to Dovi. How many does Avi have now?', shape:'join', choose:['join','compare'], vals:{whole:45, part:12}, ask:'part2', unit:'stickers', say:'Build step 1 as a bar model.', how:'45 is the whole. 12 went away. The other part is what he has.'} },
     { t:'Step 2 *uses* the answer from step 1.', m:{type:'move', t:'Step 1: hold up one finger. Step 2: two fingers. Done: thumbs up!'} },
-    { who:{ q:'45 − 12, then he got *20 more*. How many now?', o:[['Moshe','33: that is step 1'],['Eli','53: 33 and 20 more']], a:1, why:'Use step 1\'s *33*. Then do step 2.' } } ],
+    { who:{ q:'45 − 12, then he got *20 more*. How many now?', o:[['Moshe','33'],['Eli','53']], a:1, why:'Use step 1\'s *33*. Then add the 20.' } } ],
   play:[
-    {type:'storymap', q:'The shelf had 30 seforim. 15 more came. Then 12 went to the beis medrash.', slots:['Step 1','Step 2','Seforim now'], cards:['30 + 15 = 45','45 − 12 = 33','33'], extra:['30 + 12 = 42'], say:'Write each *step*. Then the answer.', how:'Step 1: the 15 that came. Step 2: take away the 12 from that answer.'},
-    {type:'blocks', q:'Yossi read 14 pages. Dovi read 6 more than Yossi. How many pages together?', n:34, say:'Find Dovi\'s pages first. Then build *both* boys\' pages.', how:'Dovi: 14 + 6 = 20. Together: 14 + 20.'},
-    {type:'sort', q:'One step or two steps?', bins:['One step','Two steps'], cards:[['Eli has 12 nuts. He gets 5 more.',0],['Eli has 12 nuts. He gets 5, then eats 3.',1],['Shmuel reads 9 pages, then 8 more.',0],['Shmuel reads 9 pages. Avi reads 4 more than Shmuel. Together?',1]], say:'Does the story need *one* step or *two*?', how:'Count the things that happen to the numbers. Two changes: two steps.'} ],
+    {type:'storymap', q:'Avi had 30 stickers. He got 15 more. Then he gave 12 to Dovi.', slots:['Step 1','Step 2','Stickers now'], cards:['30 + 15','45 − 12','33'], extra:['30 + 12','27'], say:'Pick each *step*. Then the answer.', how:'Step 1: the 15 he got. Step 2: take the 12 from that answer.'},
+    {type:'blocks', q:'Avi has 14 stickers. Dovi has 6 more than Avi. How many together?', n:34, say:'Find Dovi\'s stickers first. Then build *both* boys\'.', how:'Step 1: how many does Dovi have? Step 2: add both boys.'},
+    {type:'sort', q:'Avi\'s sticker stories: one step or two?', bins:['One step','Two steps'], cards:[['Avi has 12. He gets 5 more.',0],['Avi has 12. He gets 5, then gives 3 away.',1],['Avi had 9. Then he got 8 more.',0],['Avi had 20. He gave 5 away, then got 10.',1]], say:'Does the story need *one* step or *two*?', how:'How many times does his number change? Once: one step. Twice: two steps.'} ],
   done:'You solve *two-step* stories: step 1, then use its answer.' });
 
 N('MATH.PV.L03.01',{ today:'Know each digit\'s place, then compare',
