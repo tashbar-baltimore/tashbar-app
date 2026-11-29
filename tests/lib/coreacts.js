@@ -25,7 +25,8 @@ module.exports = async function (pg, shots) {
       map: [{ type: 'map', map: 'eretz', extra: ['arabia'], steps: [{ tap: 'lebanon', line: 'To the north is Lebanon.', say: 'Tap Lebanon.' }, { tap: 'egypt', line: 'To the southwest is Egypt.', say: 'Tap Egypt.' }] }, ['place', 'arabia'], 'gm'],
       timeline: [{ type: 'timeline', start: 'Start', end: 'Today', cards: ['Bavel', 'Persia', 'Greece'], open: 2, events: [['the first Churban', 0, 'Reread: Bavel did it.'], ['Koresh lets them go home', 1], ['Purim', 1]] }, null, 'tl'],
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
-      fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'] };
+      fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
+      fbarCut: [{ type: 'fbar', cut: 4, a: 1, shape: 'pie' }, null, 'fb'], fbarEq: [{ type: 'fbar', eq: [1, 2], d: 4 }, null, 'fb'], fbarShade: [{ type: 'fbar', d: 6, a: 4 }, null, 'fb'] };
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; el.click(); return true; };
     /* one tap toward solving the current screen of one of the new kinds */
     function step(d, s, wrongOnce) {
@@ -40,7 +41,10 @@ module.exports = async function (pg, shots) {
         return click(Q('.cka-tlc[data-obk=card][data-k="' + d.events[j][1] + '"]')) ? 'card' : 'no card'; }
       if (f[2] === 'fb') { const rel = () => { const v = d.x[0] * d.y[1] - d.y[0] * d.x[1]; return v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq'; }, B = d.x ? [d.x, d.y] : d.eq ? [[d.eq[0] * d.d / d.eq[1], d.d]] : [[d.a, d.d || d.cut]];
         if (d.cut && s.n[0] !== d.cut) return click(Q('[data-obk=cut][data-k="' + (s.n[0] < d.cut ? 1 : -1) + '"]')) ? 'cut' : 'no cut';
-        for (let b = 0; b < B.length; b++) { const c = Object.keys(s.sh[b]).length; if (B[b][0] && c < B[b][0]) return click(Q('[data-obk=part][data-k="' + (d.x ? b + ':' + c : c) + '"]')) ? 'part' : 'no part'; }
+        const extra = wrongOnce && !s.__w && !d.x ? 1 : 0;   /* the wrong try for one bar: one part too many, then Check; after the miss, take it back */
+        for (let b = 0; b < B.length; b++) { const c = Object.keys(s.sh[b]).length, want = (B[b][0] || 0) + (b === 0 ? extra : 0), key = j => d.shape === 'pie' ? j : b + ':' + j;
+          if (want && c < want) return click(Q('[data-obk=part][data-k="' + key(c) + '"]')) ? 'part' : 'no part';
+          if (B[b][0] && c > want) return click(Q('[data-obk=part][data-k="' + key(c - 1) + '"]')) ? 'part' : 'no part'; }
         const wantRel = d.x ? (wrongOnce && !s.__w ? (rel() === 'gt' ? 'lt' : 'gt') : rel()) : '';
         if (d.x && s.rel !== wantRel) return click(Q('[data-obk=rel][data-k="' + wantRel + '"]')) ? 'rel' : 'no rel';
         if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; }
@@ -64,7 +68,8 @@ module.exports = async function (pg, shots) {
                     { do: ['map', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['timeline', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } },
-                    { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } } ];
+                    { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
+                    { do: ['fbarCut', 'cloze'], your: ['fbarEq', 'order', 'fbarShade', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
