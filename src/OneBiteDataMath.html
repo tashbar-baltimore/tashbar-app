@@ -1556,7 +1556,7 @@ N('MATH.FRAC.L04.02',{ style:'build', today:'A fraction names equal parts of a w
   hook:{ kind:'notice', pic:'🍕', m:{type:'kpic', p:['bar:3,1,1,1']}, t:'Yossi cut the pizza strip for 4 boys.', q:'Look at the pieces. Is it fair?',
     pay:'Not fair! A *fraction* needs *equal parts*.' },
   learn:[
-    { t:'First cut the whole into *equal parts*.', act:{type:'fbar', cut:4, shape:'pie', say:'Cut the pizza into 4 equal slices.', how:['Tap fewer or more until there are 4.', 'Every slice must be the same size.']} },
+    { t:'First cut the whole into *equal parts*.', act:{type:'fbar', cut:4, say:'Cut the pizza strip into 4 equal pieces.', how:['Tap fewer or more until there are 4.', 'Every piece must be the same size.']} },
     { t:'The *bottom* number counts all the equal parts. This pizza has 4.', m:{type:'kpic', p:['pie:4']} },
     { t:'Dovi ate 3 slices. The *top* number counts them.', act:{type:'count', n:3, pic:'🍕', o:['2','3','4'], say:'Count the slices Dovi ate.', how:['Tap each slice once.', 'That count goes on top.']} },
     { t:'Make a pizza with your *hands*!', m:{type:'move', t:'Draw a big circle in the air. Chop it into 4 equal slices!'} } ],
@@ -1569,7 +1569,7 @@ N('MATH.FRAC.L04.01',{ style:'discover', today:'Find fractions on a number line'
   hook:{ kind:'predict', pic:'🕍', m:{type:'scene', e:'🏠 · · · 🕍', t:'Home is 0. Shul is 1.'}, t:'Avi walks from home to shul. He stops at the middle.', q:'What part of the way did he walk?', o:['1/2 of the way','1/4 of the way','all the way'],
     pay:'*1/2* of the way! The path is a *number line*.' },
   learn:[
-    { t:'The path is a *number line*. Home is 0. Shul is 1.', m:{type:'graph', kind:'line', cats:['0','1/4','2/4','3/4','1'], raw:['3/4'], source:'list'} },
+    { t:'The path is a *number line*. Home is 0. Shul is 1.', act:{type:'graph', kind:'line', cats:['0','1/4','2/4','3/4','1'], raw:['3/4','1/4'], source:'list', q:'Avi stopped 3 jumps from home. Zeidy stopped 1 jump from home.', say:'Put an X on each stop.', how:['Start at 0: home.', 'Each jump is one fourth.']} },
     { who:{ q:'0 to 1 has 3 equal jumps. A dot is 2 jumps from 0.', o:[['Shmuli','2/3'],['Ari','2/4']], a:0, why:'Ari counted 4 *marks*. Count the 3 *jumps*.' } },
     { t:'Each equal *jump* is one part: 1/4.', act:{type:'fbar', d:4, a:3, q:'Avi walked 3 of the 4 equal jumps.', say:'Shade the 3 jumps Avi walked.', how:['Start at 0, on the left.', 'Shade one part for each jump.']} },
     { t:'Walk the *jumps* with your feet!', m:{type:'move', t:'Take 4 equal steps across the room: one fourth, two fourths, three fourths, one whole!'} } ],
@@ -1579,7 +1579,7 @@ N('MATH.FRAC.L04.01',{ style:'discover', today:'Find fractions on a number line'
     {type:'tiles', w:['5','/','8'], extra:['9','3'], q:'A line from 0 to 1 has 8 equal jumps. Mendy\'s dot is 5 jumps from 0.', say:'Build the fraction for Mendy\'s dot.', how:['Jumps from 0 to the dot go on top.', 'All the jumps go on the bottom.']} ],
   done:'Avi stopped at *1/2* of the way. Count the equal *jumps* from 0 to 1.' });
 N('MATH.FRAC.L04.03',{ style:'story', today:'Equal fractions cover the same amount',
-  hook:{ kind:'story', pic:'🍫', m:{type:'scene', e:'🍫 🍫', t:'Two same trays of brownies'}, t:'Moshe took 1/2 of a brownie tray. Dovid took 2/4.', q:'Dovid has 2 pieces. Does he have more?',
+  hook:{ kind:'story', pic:'🍫', m:{type:'scene', e:'🍫 🍫', t:'Two same trays of brownies'}, t:'Moshe took 1/2 of a brownie tray. Dovid took 2/4.', q:'Does Dovid have more?',
     pay:'Same amount! Two names for one share.' },
   learn:[
     { t:'Moshe\'s half. Cover the *same amount* in fourths.', act:{type:'fbar', eq:[1,2], d:4, say:'Shade Dovid\'s tray to match Moshe\'s half.', how:['Look at the blue bar.', 'Shade until yours covers the same.']} },
@@ -1588,12 +1588,12 @@ N('MATH.FRAC.L04.03',{ style:'story', today:'Equal fractions cover the same amou
     { t:'One whole, cut again and again: *same size*!', m:{type:'move', t:'Stretch your arms wide: one whole. Chop in half. Chop again. Still the same arms!'} } ],
   play:[
     {type:'write', q:'Dovid still says 2/4 is more than 1/2.', keys:[{w:['same','equal'], tip:'Tell how the two amounts compare.'},{w:['smaller','small','half','cut'], tip:'Tell what happened to the pieces.'}], min:6, max:18, model:'The pieces are smaller, so 2/4 is the same as 1/2.', say:'Write why 2/4 and 1/2 are the same.', how:['Think about the size of each piece.', 'More pieces means smaller pieces.']},
-    {type:'organizer', shape:'web', center:'1/2', cards:['2/4','3/6','4/8'], extra:['2/3','1/4'], q:'Moshe\'s tray is 1/2. It has many names.', say:'Put every name for 1/2 around it.', how:['Picture each fraction on a bar.', 'Does it cover exactly half?']},
+    {type:'findall', grid:['2/4','2/3','4/8','1/4','3/6','3/4'], find:['2/4','4/8','3/6'], findSay:'name for 1/2', q:'Moshe\'s tray is 1/2. It has many names.', say:'Tap every name for 1/2.', how:['Picture each fraction on a bar.', 'Does it cover exactly half?']},
     {type:'fbar', eq:[2,3], d:6, q:'Dovid\'s tray has 2/3 left. Moshe cuts his in 6.', say:'Shade Moshe\'s tray to match 2/3.', how:['Each third becomes 2 small pieces.', 'Shade the same amount.']} ],
   done:'Moshe and Dovid had the *same amount*. 1/2 and 2/4 are *equivalent*.' });
 N('MATH.FRAC.L04.04',{ style:'case', today:'Spot whole numbers dressed as fractions',
   hook:{ kind:'mystery', pic:'📝', m:{type:'scene', e:'📝🥖', t:'Order: 8/4 challah'}, t:'Mrs. Toledano got an order: 8/4 challah.', q:'How much challah is that?', o:['less than 1','1 whole','2 wholes'],
-    pay:'Let\'s follow the *clues* to find out!' },
+    pay:'*2 wholes*! 8 fourths fill 2 challahs.' },
   learn:[
     { t:'Clue 1: fill one challah. Fourths make *1 whole*.', act:{type:'fbar', d:4, a:4, win:'4/4 = 1 whole.', say:'Shade every piece of one challah.', how:['Tap each piece.', 'Read the fraction under the challah.']} },
     { t:'Clue 2: top and bottom the *same*? That is *1 whole*.', m:{type:'kpic', p:['bar:1,1,1,1,1,1*6']} },
