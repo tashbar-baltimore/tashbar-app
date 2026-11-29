@@ -70,6 +70,51 @@ function css(){ if(document.getElementById('shk-css')) return; const s=document.
 .shk-card.shk-card:has(.tlk-tile,.tlk-main,.tlk-quiet,.shk-tiles){background:rgba(255,255,255,.10);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 32px rgba(30,27,75,.14),inset 0 0 0 1.5px rgba(255,255,255,.75)}
 .shk-card.shk-card:has(.tlk-tile,.tlk-main,.tlk-quiet,.shk-tiles)>:is(p,h2,h3,h4,label),.shk-card.shk-card:has(.tlk-tile,.tlk-main,.tlk-quiet,.shk-tiles) :is(h3,h4):not(.tlk *){width:fit-content;max-width:100%;box-sizing:border-box;background:rgba(255,251,240,.96);color:#1E1B4B;padding:7px 14px;border-radius:14px;box-shadow:0 3px 10px rgba(30,27,75,.14)}
 .shk-pop>.shk-card.shk-card{background:rgba(255,255,255,.97);box-shadow:0 10px 34px rgba(30,27,75,.16)}
+/* THE GLASS LEDGE (Esti 2026-11-29): the picture stays open; everything to tap sits on one clear glass ledge at the bottom */
+.shk-ledge{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;width:min(1180px,calc(100% - 28px));box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:14px 16px 12px;border-radius:26px;
+ background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.6),0 18px 40px rgba(30,27,75,.18)}
+.shk-ledge.shk-shattered{visibility:hidden}
+.shk-ledge.shk-reform{animation:shkreform .45s ease-out}
+@keyframes shkreform{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%)}}
+.shk-lnote{align-self:center;max-width:100%;box-sizing:border-box;background:rgba(255,251,240,.96);color:#1E1B4B;border-radius:14px;padding:7px 14px;font-weight:600;font-size:16px;text-align:center;box-shadow:0 3px 10px rgba(30,27,75,.15)}
+.shk-lrow{display:flex;align-items:flex-end;gap:16px;min-width:0}
+.shk-lmain{position:relative;flex:0 0 320px;max-width:100%}
+:is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-lmt{width:100%;min-height:128px;flex-direction:row;align-items:center;gap:14px;border-image:none;border:2px solid #E9C46A;background:linear-gradient(180deg,#FFF8E6,#FCEBC2);border-radius:22px;padding:14px 16px;
+ box-shadow:0 0 0 4px rgba(255,214,90,.45),0 0 34px rgba(255,200,60,.6),0 10px 22px rgba(30,27,75,.2);animation:shkglow 3.4s ease-in-out infinite}
+:is(#sh-home,.shk-page,.shk-pop,.ycn) .shk-lmain.shk-hasgo .tlk.tlk-tile.shk-lmt{padding-bottom:66px;align-items:flex-start}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.ycw)>.shk-ledge,.ycn>.shk-ledge.shk-ledge{position:fixed}
+@keyframes shkglow{50%{box-shadow:0 0 0 6px rgba(255,214,90,.32),0 0 46px rgba(255,200,60,.78),0 10px 22px rgba(30,27,75,.2)}}
+.shk-lmt .shk-ic{width:68px;height:68px;flex:0 0 68px;object-fit:contain;font-size:48px;display:grid;place-items:center}
+.shk-ltx{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;text-align:left}
+.shk-ltx small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1D4ED8}.shk-ltx b{font-size:19px;line-height:1.2;overflow-wrap:break-word}
+.shk-lmain .shk-lgo{position:absolute;left:98px;bottom:14px}
+.shk-ltags{display:flex;gap:10px;flex:1;min-width:0;flex-wrap:wrap;align-items:flex-start;align-self:flex-end;justify-content:flex-start}
+:is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-tag{width:100px;min-height:0;flex:0 0 100px;flex-direction:column;align-items:center;gap:6px;padding:2px 0 0;border:0;border-image:none;background:transparent;box-shadow:none;text-align:center}
+.shk-tag .shk-stone{position:relative;width:80px;height:80px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(180deg,#FFFBF0,#F3E6C4);border:2px solid #E7D3A0;box-shadow:0 6px 0 #D9C08A,0 10px 18px rgba(30,27,75,.2);transition:transform .15s}
+.shk-tag:hover .shk-stone{transform:translateY(-3px)}.shk-tag:active .shk-stone{transform:translateY(3px);box-shadow:0 2px 0 #D9C08A,0 4px 8px rgba(30,27,75,.2)}
+.shk-tag .shk-stone .shk-ic{width:56px;height:56px;object-fit:contain;font-size:38px;display:grid;place-items:center}
+.shk-tag .shk-tlab{background:rgba(255,251,240,.97);color:#1E1B4B;border-radius:10px;padding:3px 8px;font-weight:800;font-size:14px;line-height:1.2;box-shadow:0 2px 6px rgba(30,27,75,.14);max-width:100px;box-sizing:border-box;overflow-wrap:break-word}
+.shk-tag .shk-tbadge{position:absolute;top:-9px;right:-12px;white-space:nowrap}.shk-tag .shk-tbadge .tlk-pill{font-size:11px;padding:2px 7px}
+.shk-tag.shk-more .shk-stone{background:rgba(255,255,255,.3);border:2px dashed rgba(255,255,255,.95);box-shadow:0 10px 18px rgba(30,27,75,.15);font-size:26px;font-weight:900;color:#1E1B4B}
+.shk-ledge:not(.open) .shk-extra{display:none}
+.shk-ledge.open .shk-more{display:none}
+.shk-tag.yclocked{opacity:.6;cursor:default}
+/* his money: a bigger glass badge with a gold coin */
+.shk-cash{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.65),0 8px 20px rgba(30,27,75,.18)}
+.shk-cash>img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(120,80,0,.35))}.shk-cash>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.shk-cash small{white-space:nowrap;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#1E1B4B;background:rgba(255,251,240,.9);border-radius:6px;padding:0 5px}
+.shk-cash .tlk-pill{font-size:20px;font-weight:900;padding:3px 10px}
+.shk-top .shk-cash{margin-left:auto}
+body.shk-on #tlcash,body.shk-on .shm-badge,body:has(.shk-ledge) #tlclock{display:none!important}
+/* THE SHATTER: when he leaves, the glass ledge breaks into clear shards that fall and fade (under a second); reduce motion: none */
+.shk-shards{position:fixed;inset:0;z-index:2147483300;pointer-events:none;overflow:hidden}
+.shk-shard{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);clip-path:var(--c);background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(210,235,255,.35) 45%,rgba(255,255,255,.7));box-shadow:inset 0 0 0 2px rgba(255,255,255,.95);animation:shkshard .85s cubic-bezier(.35,0,.75,1) forwards;animation-delay:var(--d)}
+@keyframes shkshard{0%{transform:none;opacity:1}15%{transform:translate(calc(var(--dx)*.15),-6px) rotate(calc(var(--r)*.1));opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (max-width:600px){.shk-ledge{width:calc(100% - 16px);padding:10px;gap:8px;bottom:max(8px,env(safe-area-inset-bottom,0px))}.shk-lrow{flex-direction:column;align-items:stretch;gap:10px}.shk-lmain{flex:none}
+ .shk-ltags{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 2px 4px;scrollbar-width:none}.shk-ledge .shk-extra{display:flex}.shk-ledge .shk-more{display:none}
+ :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-tag{width:86px;flex:0 0 86px}.shk-tag .shk-stone{width:64px;height:64px;border-radius:20px}.shk-tag .shk-stone .shk-ic{width:44px;height:44px;font-size:30px}.shk-tag .shk-tlab{font-size:12.5px;max-width:86px}
+ :is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-lmt{min-height:104px}.shk-lmt .shk-ic{width:54px;height:54px;flex-basis:54px}.shk-lmain .shk-lgo{left:84px}.shk-cash .tlk-pill{font-size:17px}.shk-cash>img{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){:is(#sh-home,.shk-page,.shk-pop,.ycn) .tlk.tlk-tile.shk-tile.shk-lmt{animation:none}.shk-ledge.shk-reform{animation:none}}
 .shk-pop .shk-plaque{margin:0 52px 12px 0}
 .shk-scrim{position:absolute;inset:0;background:rgba(30,27,75,.28)}
 .shk-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
@@ -132,7 +177,7 @@ function mark(){ const v=stack.length>0||!!document.getElementById('sh-home'), b
 function mount(el,o){ const old=document.getElementById(el.id); if(old) old.remove(); document.body.appendChild(el); stack.push({id:el.id,o:o}); mark(); return el; }
 function page(o){ o=o||{}; const K=window.TLK, w=W(o.world), el=document.createElement('div'); el.id='shk-'+o.id; el.className='shk-page shk-w-'+w+(o.cls?' '+o.cls:'');
  el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label',o.title||'');
- const top=`<div class="shk-top">${o.back&&K?K.back('data-shk="back"','',young()):''}${K?K.home('data-shk="home"','',young()):''}<div class="shk-plaque">${o.icon?ic(o.icon):''}<h1>${esc(o.title||'')}</h1></div>${o.right||''}</div>`;
+ const top=`<div class="shk-top">${o.back&&K?K.back('data-shk="back"','',young()):''}${K?K.home('data-shk="home"','',young()):''}<div class="shk-plaque">${o.icon?ic(o.icon):''}<h1>${esc(o.title||'')}</h1></div>${o.right!=null?o.right:(o.cash===false?'':cash())}</div>`;
  el.innerHTML=scene(o.scene,w,o)+top+`<div class="shk-body">${o.body||''}</div>`; return mount(el,o); }
 function pop(o){ o=o||{}; const K=window.TLK, w=W(o.world), el=document.createElement('div'); el.id='shk-'+o.id; el.className='shk-pop shk-w-'+w+(o.cls?' '+o.cls:'');
  el.innerHTML=`<div class="shk-scrim" data-shk="x"></div><div class="shk-card" role="dialog" aria-modal="true" aria-label="${esc(o.title||'')}">${K?K.x('data-shk="x"','tr'):''}<div class="shk-plaque">${o.icon?ic(o.icon):''}<h2>${esc(o.title||'')}</h2></div><div class="shk-body" style="padding:0">${o.body||''}</div></div>`;
@@ -191,6 +236,26 @@ if(typeof window.render==='function'){ const r0=window.render; window.render=fun
   const back=v==='hub'&&(lastView==='result'||lastView==='play'); const was=lastView; lastView=v;
   if(back&&homeLive()){ GM.tab='home'; GM.sig=''; GM.from=null; closeAll(); landed=was==='result'&&lastId?{id:lastId}:null; const out=r0.apply(this,arguments); fly('k',null,{short:true}); return out; } }catch(e){ console.error('SHK land',e); }
  return r0.apply(this,arguments); }; }
-window.SHK={get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+/* THE GLASS LEDGE: ledge({note, main:{icon, emoji, sub, name, pill, attrs, go, goAttrs}, tags:[{icon, emoji, label, attrs, badge, cls}], max})
+   main: the ONE glowing "Do this now" card (a kit tile; with go, a kit main button sits on it). tags: small stone tags (kit tiles).
+   More than max tags (6): the rest wait behind a "More" tag on a Chromebook; on a phone the tags scroll sideways. */
+function tagHTML(t,extra){ return `<button type="button" class="tlk tlk-tile shk-tile shk-tag${t.cls?' '+t.cls:''}${extra?' shk-extra':''}" ${t.attrs||''}><span class="shk-stone">${ic(t.icon||'⭐',t.emoji)}${t.badge?`<span class="shk-tbadge">${t.badge}</span>`:''}</span><span class="shk-tlab">${esc(t.label||'')}</span></button>`; }
+function placeTag(id){ const d=PL.find(x=>x.id===id); if(!d) return null; return {icon:d.icon,emoji:d.emoji,label:d.name,attrs:`data-shgo="${esc(d.id)}"${d.door?` data-shdoor="${esc(d.door)}"`:''}`}; }
+function ledge(o){ o=o||{}; const K=window.TLK, m=o.main, max=o.max||6, tags=(o.tags||[]).filter(Boolean), more=tags.length>max+1?tags.length-max:0;
+ const main=m?`<div class="shk-lmain${m.go?' shk-hasgo':''}"><button type="button" class="tlk tlk-tile shk-tile shk-lmt${m.cls?' '+m.cls:''}" ${m.attrs||''}>${ic(m.icon||'⭐',m.emoji)}<span class="shk-ltx">${m.sub?`<small>${esc(m.sub)}</small>`:''}<b>${esc(m.name||'')}</b>${m.pill||''}</span></button>${m.go&&K?`<span class="shk-lgo">${K.main(m.go,m.goAttrs||'')}</span>`:''}</div>`:'';
+ const tg=tags.map((t,i)=>tagHTML(t,more&&i>=max)).join('')+(more?`<button type="button" class="tlk tlk-tile shk-tile shk-tag shk-more" data-shk-more="1" aria-label="${more} more"><span class="shk-stone">+${more}</span><span class="shk-tlab">More</span></button>`:'');
+ return `<div class="shk-ledge">${o.note?`<div class="shk-lnote">${o.note}</div>`:''}<div class="shk-lrow">${main}${tg?`<div class="shk-ltags">${tg}</div>`:''}</div></div>`; }
+/* his money, prominent: a glass badge with a gold coin (information, not a button; the server's amount) */
+function cash(){ const K=window.TLK; return `<span class="shk-cash" aria-label="My money ${esc(money())}">${has('ycw-ui-coin')?img('ycw-ui-coin'):''}<span><small>${esc(K&&K.WORDS&&K.WORDS.money||'My money')}</small>${K?K.pill('money',money()):esc(money())}</span></span>`; }
+function shatter(el){ try{ if(!el||REDUCE) return; const r=el.getBoundingClientRect(); if(!r.width) return; const box=document.createElement('div'); box.className='shk-shards'; box.setAttribute('aria-hidden','true');
+ const cols=r.width>700?9:5, rows=3, w=r.width/cols, h=r.height/rows; let seed=Math.floor(Math.random()*9999)+1; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; }; let html='';
+ for(let i=0;i<cols*rows;i++){ const cx=i%cols, cy=Math.floor(i/cols), pts=[[0,0],[100,0],[100,100],[0,100]].map(p=>[Math.max(0,Math.min(100,p[0]+(rnd()-.5)*40)),Math.max(0,Math.min(100,p[1]+(rnd()-.5)*40))]);
+  html+=`<i class="shk-shard" style="--x:${(r.left+cx*w-3).toFixed(0)}px;--y:${(r.top+cy*h-3).toFixed(0)}px;--w:${(w+6).toFixed(0)}px;--h:${(h+6).toFixed(0)}px;--c:polygon(${pts.map(p=>p[0].toFixed(0)+'% '+p[1].toFixed(0)+'%').join(',')});--dx:${((rnd()-.5)*160).toFixed(0)}px;--dy:${(120+rnd()*320).toFixed(0)}px;--r:${((rnd()-.5)*120).toFixed(0)}deg;--d:${(rnd()*.08).toFixed(2)}s"></i>`; }
+ box.innerHTML=html; document.body.appendChild(box); el.classList.add('shk-shattered'); setTimeout(()=>box.remove(),1000);
+ setTimeout(()=>{ if(document.contains(el)){ el.classList.remove('shk-shattered'); el.classList.add('shk-reform'); setTimeout(()=>el.classList.remove('shk-reform'),500); } },950);
+ try{ if(window.SND&&SND.on!==false&&SND.t) [2093,2637,3136,2349].forEach((f,i)=>SND.t(f,.18,'sine',i*.05,.025)); }catch(e){} }catch(e){} }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; const mr=t.closest('[data-shk-more]'); if(mr){ const l=mr.closest('.shk-ledge'); if(l) l.classList.add('open'); return; }
+ const b=t.closest('.shk-ledge button'); if(b&&!b.disabled&&!b.classList.contains('yclocked')) shatter(b.closest('.shk-ledge')); },true);
+window.SHK={ledge,placeTag,cash,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>

@@ -315,11 +315,15 @@ function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)
  ${crystals}<div class="shk-card ycq-head"><p class="ycn-why">${E(why)}</p>${pill('prog','Done '+done+' of '+B.core.length)}</div>${ycBar(s)}${board}</section>`; }
 /* TEACHER TIME in the Teacher Time Hall: the whole hall behind a clean board of what his teacher picked */
 function ycHTML(){ if(TMC.s.bucket) return ycISHTML(); const s=TMC.s, y=s.yc, sk=SKILLS(), K=window.TLK;
- const papers=sk.map((id,i)=>ycPaper({skill:id,title:nameOf(id),sub:(SUBJ[subjOf(id)]||['',''])[1],i,done:(s.handed&&s.handed[id])||(typeof mastered==='function'&&A.st&&mastered(A.st,id))})).join('');
- const go=sk.length===1&&K?`<div class="ycgo">${K.main(K.WORDS&&K.WORDS.start||'Start','data-tm="go" data-id="'+E(sk[0])+'"')}</div>`:'';
- return `<section class="ycw ycn shk-w-k">${ycScene('ycw-k-hall')}${ycTop(s,y.label,y.cls||s.clsName||s.name)}${ycBar(s)}
- <div class="shk-card ycn-board"><p class="ycn-why">With ${E(s.by)}. ${sk.length===1?'Your teacher picked this for now.':'Your teacher picked these for now. Tap one to start.'}</p>
- <div class="shk-tiles ycn-tiles">${papers}</div>${go}${doorTiles()}</div></section>`; }
+ /* THE GLASS LEDGE (Esti 2026-11-29): the Teacher Time Hall stays open; the lesson to do now glows on the ledge with Start,
+    his other lessons and the places his teacher opened are stone tags beside it */
+ const done=id=>!!((s.handed&&s.handed[id])||(typeof mastered==='function'&&A.st&&mastered(A.st,id))), first=sk.find(id=>!done(id))||sk[0];
+ const sj=id=>SUBJ[subjOf(id)]||['📘',''], pill=(k,t)=>K?K.pill(k,t):'';
+ const main=first?{icon:ICONART[subjOf(first)]||'',emoji:sj(first)[0],attrs:'data-tm="go" data-id="'+E(first)+'"',sub:sj(first)[1]||'',name:nameOf(first),pill:done(first)?pill('prog','Done'):pill('now','Do this now'),go:K&&K.WORDS&&K.WORDS.start||'Start',goAttrs:'data-tm="go" data-id="'+E(first)+'"'}:null;
+ const tags=sk.filter(id=>id!==first).map(id=>({icon:ICONART[subjOf(id)]||'',emoji:sj(id)[0],label:nameOf(id),attrs:'data-tm="go" data-id="'+E(id)+'"',badge:done(id)?pill('prog','Done'):''}))
+  .concat(doorList().map(k=>({icon:DOORART[k]||'',emoji:DOORS[k].i,label:DOORS[k].n,attrs:'data-ycdoor="'+k+'"',cls:'ycdoor',badge:pill('now','Open')})));
+ const note='With '+E(s.by)+'. '+(sk.length===1?'Your teacher picked this for now.':'Start here, or tap another lesson.');
+ return `<section class="ycw ycn shk-w-k">${ycScene('ycw-k-hall')}${ycTop(s,y.label,y.cls||s.clsName||s.name)}${ycBar(s)}${window.SHK&&SHK.ledge?SHK.ledge({note,main,tags}):''}</section>`; }
 function lockHTML(){ const s=TMC.s, sk=SKILLS(); if(s.yc) return ycHTML(); if(sk.length>1) return lockManyHTML(); const sj=SUBJ[subjOf(s.skill)]||['📘',s.subj], did=TMC.done>0||(typeof mastered==='function'&&A.st&&mastered(A.st,s.skill));
  return `<section class="tmw"><div class="tmc"><div class="top"><small>🧑‍🏫 Class lesson</small><h2>${E(s.name)}</h2><p>${E(sj[1])} · with ${E(s.by)}</p></div>
  <div class="ic" aria-hidden="true">${sj[0]}</div><p class="sub">Your class is learning this lesson together. Look at the board and follow your teacher.</p>
@@ -436,6 +440,7 @@ setInterval(()=>{ try{ const g=window.TL_MAP&&TL_MAP.grade, b=document.body;
  }catch(e){} },600);
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-ycdoor]'); if(!b) return; const D=DOORS[b.dataset.ycdoor]; if(D&&D.go&&doorOpen(b.dataset.ycdoor)){ try{ SND.tap(); }catch(x){} doorCss(); if(typeof ycwGo==='function'&&document.body.classList.contains('yc-world')&&!YCW.reduce){ ycwGo('city',()=>D.go()); } else D.go(); } },true);   /* the flight up to the Golden City, then the door */
 /* the doors a teacher opened, as tiles on his class screen */
+function doorList(){ const s=TMC.s; return (s&&s.doors||[]).filter(k=>DOORS[k]&&DOORS[k].go&&doorOpen(k)); }
 function doorTiles(side){ const s=TMC.s, ds=(s&&s.doors||[]).filter(k=>DOORS[k]&&DOORS[k].go&&doorOpen(k)); if(!ds.length) return '';
  return `<div class="ycn-doors" aria-label="Open for you now"><h3>Open for you now</h3><div class="shk-tiles ycn-tiles">${ds.map(k=>`<button type="button" class="tlk tlk-tile shk-tile ycdoor" data-ycdoor="${k}"><span class="ycn-ic" aria-hidden="true">${YCI(DOORART[k])||DOORS[k].i}</span><span class="ycn-tx"><b>${E(DOORS[k].n)}</b><small>Your teacher opened this</small></span></button>`).join('')}</div></div>`; }
 function strip(r){ TMC.closed=r&&r.closed||[]; const s=r&&r.open?null:r; setTimeout(doorCss,0); return s; }
