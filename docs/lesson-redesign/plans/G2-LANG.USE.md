@@ -109,3 +109,11 @@ Scores: goal 5, method 4, progression 4, thinking 4, mistakes 4, age fit 3, taug
 3. Three names for one idea (school writing, the school way, full words) → **school writing** everywhere a boy sees a name (sort bin, dictation, write, check question 2 "How do we write \"wanna\" in school writing?"); "full words" stays only as a plain description in help boxes.
 Suggested, done: menahel → "his rebbe" (check 1) and "your rebbe" (retry 3); "jokes with his cousin on the bus" (not at the seder); the table rows use 👍 🗓️ like the chart, columns "To a friend / For Rabbi Mizrahi"; one dictation decoy (gonna), so both tile rows show at 1366x768.
 Not changed: the Show me picture chips (picked by the player, not the lesson); the findall and the sort are noticing and choosing, not mistake hunts (judging screens 0).
+
+## Lesson review (fresh reviewer, round 3, the last: A9) and fixes
+Scores: goal 4, method 4, progression 4, thinking 4, mistakes 4, age fit 4, taught then asked 4, correct and clear 4 (no wrong answer), warm 5, variety and making 4, **visuals 3**, **fun 3**. Fixes:
+1. The chart's "wanted" decoy could be defended (a school word about wanting) → the help says "The same words, written out in full, on the right." (and its tell: "Wanted already happened. Wanna means want to.").
+2. "a thank-you letter to the baker" in the School writing bin was arguable for a literal boy → "a page for the class newsletter".
+3. Suggested, done: learn 1's table also shows ⭐ wanna → want to (taught before check question 2); "squishes" → "is short for"; Yanky's line fits the bus ride ("Yeah, I wanna go back! I dunno when.").
+4. Visuals 3: every picture is emoji or drawn in code; no real scene of Eliyahu and Yanky. Two pictures ordered in `docs/art-orders/QUEUE.md` (the bus scene, the report page). Fun 3: not fixed by a 4th round (A9); the pull request carries the label hold and one HOS QUESTION.
+Player-side, not lesson data: Show me picture chips, "LEVEL CLEAR!" on the done screen, the text-left layout on every kit activity.
