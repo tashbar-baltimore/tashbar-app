@@ -1410,7 +1410,7 @@
 
   /* ---------- coins: tap (or drag) coins into the purse to make an amount; drawn coins, not emoji (KIT-WISHLIST line 11, kit-4) ----------
      Ported from the 2026-11-22 start on branch claude/ob-kit-coins. {type:'coins', total:37, coins:['q','d','n','p'], fewest:false}; 'D' = a dollar bill. */
-const COIN={p:{v:1,name:'penny',r:19,fill:'#C8834A',ring:'#8F552A',edge:'smooth'},n:{v:5,name:'nickel',r:21,fill:'#B9BEC6',ring:'#7D848E',edge:'smooth'},d:{v:10,name:'dime',r:17,fill:'#DDE1E6',ring:'#8D949E',edge:'reeded'},
+const COIN={p:{v:1,name:'penny',r:19,fill:'#C8834A',ring:'#8F552A',edge:'smooth'},n:{v:5,name:'nickel',r:21,fill:'#CDD1D7',ring:'#7D848E',edge:'smooth'},d:{v:10,name:'dime',r:17,fill:'#DDE1E6',ring:'#8D949E',edge:'reeded'},
   q:{v:25,name:'quarter',r:24,fill:'#D3D7DC',ring:'#7E858F',edge:'reeded'},D:{v:100,name:'dollar',bill:true}};
 /* real-looking coins: true relative sizes, copper penny, smooth thick-rimmed nickel, reeded (ridged) dime and quarter; no value printed on the
    coin (knowing a coin by its look and size IS the skill); the value is in the label under a bank coin unless the lesson hides it (hide:true) */
@@ -1421,7 +1421,8 @@ function coinArt(k,sz){ const c=COIN[k]; if(c.bill) return '<svg class="obk-coin
 function money(c){ return c<100?c+'¢':'$'+(c/100).toFixed(2); }
 function moneySay(c){ if(c<100) return c+(c===1?' cent':' cents'); const D=Math.floor(c/100), C=c%100; return D+(D===1?' dollar':' dollars')+(C?' and '+C+(C===1?' cent':' cents'):''); }
 function coinBest(d){ const ks=T.coins.kinds(d), best=[[]]; for(let c=1;c<=d.total;c++){ let b=null; ks.forEach(k=>{ const v=COIN[k].v; if(v<=c&&best[c-v]&&(!b||best[c-v].length+1<b.length)) b=best[c-v].concat(k); }); best[c]=b; }
-  return best[d.total] ? best[d.total].slice().sort((x,y)=>COIN[y].v-COIN[x].v) : null; }   /* the fewest coins for this amount and coin set (any set, not only the biggest-first trick) */
+  return best[d.total] ? best[d.total].slice().sort((x,y)=>COIN[y].v-COIN[x].v) : null; }
+function coinGreedy(d){ let left=d.total, n=0; T.coins.kinds(d).forEach(k=>{ while(COIN[k].v<=left){ left-=COIN[k].v; n++; } }); return left?Infinity:n; }   /* the biggest-first way the How line teaches */   /* the fewest coins for this amount and coin set (any set, not only the biggest-first trick) */
 T.coins={ check:true,
   kinds(d){ return (isArr(d.coins)?d.coins:(d.total>=100?['D','q','d','n','p']:['q','d','n','p'])).filter(k=>COIN[k]).sort((a,b)=>COIN[b].v-COIN[a].v); },
   fewest(d){ const b=coinBest(d); return b?b.length:Infinity; },
@@ -1431,26 +1432,27 @@ T.coins={ check:true,
     if(d.fewest!=null&&typeof d.fewest!=='boolean') return 'fewest is true or false';
     if(d.hide!=null&&typeof d.hide!=='boolean') return 'hide is true or false';
     if(!coinBest(d)) return 'that amount cannot be made with those coins';
+    if(d.fewest&&coinGreedy(d)!==T.coins.fewest(d)) return 'fewest: with these coins, biggest-first is not the fewest, so the How line would mislead him; add the missing coin (a nickel) or drop fewest';
     if(T.coins.fewest(d)>20) return 'that needs more than 20 coins: add bigger coins'; return ''; },
   init(){ return {bag:[],soft:0}; },
   sum(s){ return s.bag.reduce((a,k)=>a+COIN[k].v,0); },
   say(d){ return 'Make '+moneySay(d.total)+(d.fewest?'. Use the fewest coins.':'.'); },
-  how(d){ return 'Start with the biggest coin that fits. Count on as you add each coin. Stop at '+money(d.total)+'.'+(d.fewest?' Use big coins, so you need fewer.':'')+' Tap a coin in the purse to take it out.'; },   /* the way, never this answer's coins or running totals: the box shows from the start in Do it with me */
+  how(d){ return 'Start with the biggest '+(T.coins.kinds(d)[0]==='D'?'coin or bill':'coin')+' that fits. Count on as you add each coin. Stop at '+money(d.total)+'.'+(d.fewest?' Use big coins, so you need fewer.':'')+' Tap a coin in the purse to take it out.'; },   /* the way, never this answer's coins or running totals: the box shows from the start in Do it with me */
   label(d){ return 'Coins: make '+money(d.total)+(d.fewest?' (fewest)':''); },
   view(d,s,c){ const sz=c.k1?52:44, tot=T.coins.sum(s);
     let h='<div class="obk-purse" role="group" data-obk-drop="purse" aria-label="the purse, '+s.bag.length+(s.bag.length===1?' coin':' coins')+'">'+(s.bag.length?s.bag.map((k,i)=>'<button class="obk-pc'+(COIN[k].bill?' bill':'')+'" data-obk="rm" data-k="'+i+'" aria-label="'+COIN[k].name+', tap to take it out">'+coinArt(k,42)+'</button>').join(''):'<span class="obk-note">The purse</span>')+'</div>';
     h+='<p class="obk-count sm" aria-live="polite">'+(c.guided||s.over?'In the purse: '+money(tot):s.bag.length+(s.bag.length===1?' coin':' coins'))+'</p>';
-    return h+'<div class="obk-bank">'+T.coins.kinds(d).map(k=>'<button class="obk-cb" data-obk="add" data-k="'+k+'" data-obk-drag="add" aria-label="add a '+COIN[k].name+'">'+coinArt(k,sz)+'<span>'+COIN[k].name+(d.hide?'':' '+money(COIN[k].v))+'</span></button>').join('')+'</div>'; },
-  tap(d,s,a,k,drop){ if(a==='add'){ if(!COIN[k]) return; if(s.bag.length>=20){ s.msg='The purse is full. Take a coin out first.'; return; } s.bag.push(k); return; } if(a==='rm'){ s.bag.splice(+k,1); } },
+    return h+'<div class="obk-bank">'+T.coins.kinds(d).map(k=>'<button class="obk-cb" data-obk="add" data-k="'+k+'" data-obk-drag="add" aria-label="add a '+COIN[k].name+(d.hide?'':', '+moneySay(COIN[k].v))+'">'+coinArt(k,sz)+'<span>'+COIN[k].name+(d.hide?'':' '+money(COIN[k].v))+'</span></button>').join('')+'</div>'; },
+  tap(d,s,a,k,drop){ if(a==='add'){ if(!COIN[k]) return; if(s.bag.length>=20){ s.msg='The purse is full. Take a coin out first.'; return; } s.bag.push(k); return; } if(a==='rm'){ const i=+k; if(Number.isInteger(i)&&i>=0&&i<s.bag.length) s.bag.splice(i,1); } },
   ready(d,s){ return s.bag.length>0; },
   judge(d,s){ const t=T.coins.sum(s);
     if(t===d.total){ const f=T.coins.fewest(d); if(d.fewest&&s.bag.length>f){ s.soft=(s.soft||0)+1;
-        if(s.soft<=2) return {ok:false,soft:true,msg:s.soft<2?'Right amount! Now look: can one bigger coin replace small ones?':'Look: it can be done with just '+f+' coins. Trade small coins for a bigger one.'};
-        return {ok:false,msg:'Look: the fewest is '+f+' coins: '+coinBest(d).map(k=>COIN[k].name).join(', ')+'.'}; }   /* never stuck: after two nudges it counts, and the answer comes */
+        if(s.soft<2) return {ok:false,soft:true,msg:'Right amount! Now look: can one bigger coin replace small ones?'};
+        return {ok:false,msg:'Look: it can be done with just '+f+' coins. Trade small coins for a bigger one.'}; }   /* one gentle nudge, then it counts as a miss (so it is not "right first time"); two misses show the fewest coins */
       return {ok:true}; }
     return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your biggest coin, then take a coin out.':'Look: that is not enough yet. Count on from your biggest coin and add more.'}; },   /* no totals: counting is his job */
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
-  CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:14px; font-weight:800; color:#5B6478; } .obk-coin{ display:block; }';
+  CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } .obk-coin{ display:block; }';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).

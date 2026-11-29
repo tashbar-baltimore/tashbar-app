@@ -18,17 +18,18 @@ module.exports = async function (pg) {
       if (sums.some(v => h.includes((v < 100 ? v + '¢' : '$' + (v / 100).toFixed(2))))) out.bad.push('the How line gives away the running totals of the answer (shown from the start in Do it with me): "' + h + '"'); });
     { const d = C[1], s = OBK.init(d); ['d', 'd', 'd', 'd', 'd', 'd', 'n'].forEach(k => OBK.tap(d, s, 'add', k)); const j = OBK.judge(d, s);
       if (j.ok || !j.soft || !/look/i.test(j.msg)) out.bad.push('65¢ with 7 coins (fewest) must be a soft nudge, not right and not a miss'); else out.did.soft = 1;
-      const j2 = OBK.judge(d, s), j3 = OBK.judge(d, s);   /* never stuck: the 2nd nudge names the count, the 3rd counts as a miss and names the coins */
-      if (!j2.soft || !/4 coins/.test(j2.msg) || j3.soft || j3.ok || !/quarter, quarter, dime, nickel/.test(j3.msg)) out.bad.push('fewest: the nudges do not step down to the answer (' + [j2.msg, j3.msg].join(' | ') + ')'); }
+      const j2 = OBK.judge(d, s);   /* one gentle nudge only; the next counts as a miss (not "right first time") and names how many; two misses show the answer */
+      if (j2.soft || j2.ok || !/4 coins/.test(j2.msg)) out.bad.push('fewest: the second Check must be a counted miss naming 4 coins (' + j2.msg + ')'); }
     /* a wrong amount: no totals in the message (counting is his job) */
-    { const d = C[0], s = OBK.init(d); OBK.tap(d, s, 'add', 'q'); const lo = OBK.judge(d, s); OBK.tap(d, s, 'add', 'q'); const hi = OBK.judge(d, s);
+    { const d = C[0], s = OBK.init(d); OBK.tap(d, s, 'add', 'q'); OBK.tap(d, s, 'rm', 'x'); OBK.tap(d, s, 'rm', '5'); if (s.bag.length !== 1) out.bad.push('a bad remove index took a coin out'); const lo = OBK.judge(d, s); OBK.tap(d, s, 'add', 'q'); const hi = OBK.judge(d, s);
       if (/\d/.test(lo.msg + hi.msg) || !/not enough/.test(lo.msg) || !/too much/.test(hi.msg)) out.bad.push('wrong-amount messages must say too much / not enough without numbers (' + lo.msg + ' | ' + hi.msg + ')');
       OBK.tap(d, s, 'rm', '1'); if (s.bag.length !== 1) out.bad.push('tapping a coin in the purse did not take it out'); }
     /* the purse holds 20 and says so */
     { const d = C[0], s = OBK.init(d); for (let i = 0; i < 21; i++) { s.msg = ''; OBK.tap(d, s, 'add', 'p'); } if (s.bag.length !== 20 || !/full/.test(s.msg)) out.bad.push('the 21st coin must not go in, and the purse must say it is full'); }
     /* the fewest-coins count works for any coin set (no nickel), and solve() uses it */
-    { const d1 = { type: 'coins', total: 30, coins: ['q', 'd'] }, d2 = { type: 'coins', total: 30, coins: ['q', 'd', 'p'], fewest: true };
+    { const d1 = { type: 'coins', total: 30, coins: ['q', 'd'] }, d2 = { type: 'coins', total: 30, coins: ['q', 'd', 'p'] };
       if (OBK.err(d1, 'B23')) out.bad.push('30¢ with quarters and dimes was refused: ' + OBK.err(d1, 'B23'));
+      if (!OBK.err(Object.assign({ fewest: true }, d2), 'B23')) out.bad.push('fewest with q, d, p for 30¢ must be refused: biggest-first (quarter + 5 pennies) is not the fewest (3 dimes)');
       const s2 = OBK.init(d2); OBK.solve(d2, s2); if (OBK.types.coins.fewest(d2) !== 3 || s2.bag.join('') !== 'ddd') out.bad.push('30¢ from q, d, p: the fewest is 3 dimes (got ' + s2.bag.join('') + ')'); }
     /* hide:true leaves the values off the bank labels */
     { const d = { type: 'coins', total: 41, hide: true }, s = OBK.init(d), h = OBK.view(d, s, {}); if (/¢/.test(h.replace(/aria-label="[^"]*"/g, ''))) out.bad.push('hide:true still shows coin values'); }
