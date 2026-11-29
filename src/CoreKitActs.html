@@ -706,7 +706,7 @@
           h += '</div>'; }
         if (m === 'cut') h += '<div class="cka-fbcut"><button type="button" class="obk-tile" data-obk="cut" data-k="-1"' + (n <= 1 ? ' disabled' : '') + '>− fewer</button><button type="button" class="obk-tile" data-obk="cut" data-k="1"' + (n >= 8 ? ' disabled' : '') + '>+ more</button></div>';
         h += '</div>'; });
-      if (m === 'compare') h += '<p class="obk-note">Which shades more of the bar?</p><div class="obk-opts cka-fbrel">' + [['gt', 'First is more'], ['lt', 'Second is more'], ['eq', 'The same']].map(function (o) { return '<button type="button" class="obk-opt' + (s.rel === o[0] ? ' right' : '') + '" data-obk="rel" data-k="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+      if (m === 'compare') h += '<p class="obk-note">Which shades more of the bar?</p><div class="obk-opts cka-fbrel">' + [['gt', 'First is more'], ['lt', 'Second is more'], ['eq', 'The same']].map(function (o) { return '<button type="button" class="obk-opt' + (s.rel === o[0] ? ' cka-on' : '') + '" data-obk="rel" data-k="' + o[0] + '" aria-pressed="' + (s.rel === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
       return '<div class="cka-fbs' + (m === 'compare' || m === 'equal' ? ' two' : '') + ((m === 'compare' || m === 'equal') && !pie && Math.max(s.n[0], s.n[1] || 0) >= 7 ? ' cmp' : '') + '">' + h + '</div>'; },
     tap: function (d, s, a, k) { var m = fbMode(d); s.bad = -1;
       if (a === 'part') { var bk = 0, j = +k; if (String(k).indexOf(':') > 0) { bk = +String(k).split(':')[0]; j = +String(k).split(':')[1]; }
@@ -734,7 +734,7 @@
     '.cka-fb.ref{height:52px;opacity:.9}.cka-fb.ref .cka-fbc{cursor:default}.cka-fb.ref .cka-fbc.on{background:#9DC3F0}.cka-fbc:hover{background:#FFF1D6}.cka-fbc.on{background:#FFB347}.cka-fbc:focus-visible{outline:4px solid #3B6FD8;outline-offset:-6px}' +
     '.cka-fbp{display:block;width:min(260px,70vw);height:auto}.cka-fbp [data-obk]:hover{opacity:.85}' +
     '.cka-fbs.two{gap:8px}.cka-fbs.two .cka-fbw{gap:4px}.cka-fbs.two .cka-fb{height:60px}.cka-fbs.two .cka-fq{font-size:21px}.cka-fbs.two .obk-note{margin:2px 0 0}' +
-    '.cka-fbcut{display:flex;gap:12px;justify-content:center}.cka-fbcut .obk-tile{font-size:18px;padding:0 16px}.cka-fbrel .obk-opt{font-size:18px}' +
+    '.cka-fbcut{display:flex;gap:12px;justify-content:center}.cka-fbcut .obk-tile{font-size:18px;padding:0 16px}.cka-fbrel .obk-opt{font-size:18px}.cka-fbrel .obk-opt.cka-on{background:#3B6FD8;color:#fff;border-color:#23488F}' +
     '@media (max-width:480px){.cka-fb{height:72px}.cka-fbh{font-size:16px}.cka-fbh em{font-size:14px}' +
     '.cka-fb.many{flex-direction:column;width:132px;height:auto}.cka-fb.many .cka-fbc{flex:none;height:46px;border-right:0;border-bottom:3px solid #1F2A44}.cka-fb.many .cka-fbc:last-child{border-bottom:0}' +
     '.cka-fbs.cmp .cka-fb{flex-direction:column;width:110px;height:400px}.cka-fbs.cmp .cka-fbc{flex:1 1 0;height:auto;border-right:0;border-bottom:3px solid #1F2A44}.cka-fbs.cmp .cka-fbc:last-child{border-bottom:0}' +
