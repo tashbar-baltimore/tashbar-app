@@ -596,7 +596,7 @@
         }
       if (sh !== 'web' && new Set(d.cards.map(function (x) { return S(x).trim(); })).size < n) return 'the same card text is in two boxes; make each card fit one box';
       if ((d.extra || []).length && new Set(d.extra.map(function (x) { return S(x).trim(); })).size < d.extra.length) return 'the two extra cards are the same';
-      if (d.center != null && d.cards.map(S).indexOf(S(d.center)) >= 0) return 'center (the big idea) is also a detail card';
+      if (d.center != null && d.cards.map(function (c) { return S(c).trim(); }).indexOf(S(d.center).trim()) >= 0) return 'center (the big idea) is also a detail card';
       if (d.center != null && (!S(d.center).trim() || S(d.center).length > 80)) return 'center must be the big idea in words (under 80 letters)';
       if (sh === 'web' && (d.center ? (n < 2 || n > 6) : (n < 3 || n > 7))) return d.center ? 'a web with a center has 2 to 6 detail cards' : 'a web has the main idea (card 0) and 2 to 6 details';
       if (sh === 'web' && !d.center && d.cards.slice(1).map(S).indexOf(S(d.cards[0])) >= 0) return 'the main idea (card 0) is also a detail card';
@@ -609,7 +609,7 @@
     init: function (d) { var sh = orgShown(d), pool = []; d.cards.forEach(function (c, i) { if (!sh[i]) pool.push(S(c)); });
       return { pool: shufNot(pool.concat((d.extra || []).map(S))), at: d.cards.map(function () { return -1; }), used: {}, sel: -1, wrong: {}, last: -1 }; },
     say: function (d) { return ORG_SAY[d.shape] || ORG_SAY.chain; },
-    how: function (d) { return ORG_HOW[d.shape] || ORG_HOW.chain; },
+    how: function (d) { return d.shape === 'compare' && isArr(d.rows) && d.rows.length === 1 ? 'Read the card. Which side is it about, or both? Tap the card, then the box.' : ORG_HOW[d.shape] || ORG_HOW.chain; },
     label: function (d) { return 'Organizer (' + S(d.shape) + '): ' + (d.title ? S(d.title) : orgNames(d).join(' / ')); },
     fits: function (d, s, j, i) { var sh = orgShown(d); if (sh[i] || s.at[i] >= 0 || j < 0) return false; var t = s.pool[j];
       if (!orgGroup(d, i)) return t === S(d.cards[i]);
@@ -658,7 +658,7 @@
         if (orgGroup(d, i)) { if (need[t] > 0) need[t]--; else { bad++; s.wrong[i] = 1; } } else if (t !== S(d.cards[i])) { bad++; s.wrong[i] = 1; } });
       if (!bad) return { ok: true };
       s.at.forEach(function (j, i) { if (s.wrong[i]) { delete s.used[j]; s.at[i] = -1; } }); s.last = -1; s.hintLeft = 1;
-      return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Who tells it: one side, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
+      return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Which side is it, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
     solve: function (d, s) { var sh = orgShown(d); s.used = {}; s.at = d.cards.map(function (t, i) { if (sh[i]) return -1; var j = s.pool.findIndex(function (x, jj) { return x === S(t) && !s.used[jj]; }); s.used[j] = 1; return j; }); s.wrong = {}; s.sel = -1; }
   };
   CSS += '.cko{width:100%;max-width:760px;margin:0 auto;box-sizing:border-box}.cko *{box-sizing:border-box}' +
@@ -677,7 +677,7 @@
     '.cko-chain .cause.empty{background:#FDF8F4}.cko-chain .eff.empty{background:#FAFBFD}' +
     '.cko-arr{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;color:#C0631F}.cko-arr svg{width:40px;height:22px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}' +
     '.cko-arr em{font-style:normal;font-weight:900;font-size:14px}' +
-    /* compare: a real chart, coloured column heads */
+    /* compare: a real chart; the Both column is marked as the shared middle */
     '.cko-cmp{display:grid;grid-template-columns:minmax(70px,110px) repeat(var(--cols),1fr);gap:6px 8px}.cko-cmp.nolab{grid-template-columns:repeat(var(--cols),1fr);max-width:620px;margin:0 auto}' +
     '.cko .obk-pulse,.cko-pool .obk-pulse{outline:4px dashed #0E7C86;outline-offset:3px}.cko-corner{min-height:1px}' +
     '.cko-cmp.c3 .cko-ch.hb{border-bottom-style:double;border-bottom-width:7px;background:#E2E7F0}.cko-ch{font-weight:900;font-size:16px;line-height:1.2;text-align:center;padding:8px 6px;border-bottom:4px solid #6B7A99;border-radius:8px 8px 0 0;background:#EEF1F6;color:#2E3B57}' +
