@@ -17,7 +17,7 @@ module.exports = async function (pg, shots) {
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
      { type: 'organizer', shape: 'compare', cols: ['A'], rows: ['x'], cards: ['1'] }, { type: 'organizer', shape: 'page', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'page', pic: '🐸', img: '🐸', cards: ['Frogs', 'A frog sits.'] },
      { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'a', 'b'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], extra: ['z', 'z'] },
-     { type: 'organizer', shape: 'page', img: ' ', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'web', center: 'd1', cards: ['d1', 'd2'] },
+     { type: 'organizer', shape: 'page', img: ' ', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'web', center: 'd1', cards: ['d1', 'd2'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'A'], rows: ['x', 'y'], cards: ['1', '2', '3', '4'] },
      { type: 'organizer', shape: 'chain', title: 'x'.repeat(61), cards: ['a', 'b'] }, { type: 'organizer', shape: 'chain', join: 'therefore so', cards: ['a', 'b'] }, { type: 'organizer', shape: 'chain', cards: ['a'.repeat(81), 'b'] },
      { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['x', 'y', 'z'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [3] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['1', '2', '3', '4', '5'], cards: '0123456789'.split('') },
      { type: 'organizer', shape: 'compare', cols: ['A', 'B', 'C'], rows: ['1', '2', '3', '4'], cards: 'abcdefghijkl'.split('') }, { type: 'organizer', shape: 'compare', cols: ['A', 'B', 'C'], rows: [''], cards: ['a', 'b', 'c'], extra: ['z', 'z '] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['1', '2', '1', '3'] },
@@ -29,7 +29,13 @@ module.exports = async function (pg, shots) {
     { const d = { type: 'organizer', shape: 'chain', cards: ['A1', 'B2', 'C3'], show: [0] }, s = OBK.init(d), j = s.pool.indexOf('B2');
       OBK.tap(d, s, 'card', j, { a: 'slot', k: 0 }); if (s.at[0] !== -1) out.bad.push('organizer: a card dropped on an example box went in');
       OBK.tap(d, s, 'card', j, { a: 'slot', k: 1 }); if (s.at[1] !== j) out.bad.push('organizer: a card dragged onto its box did not go in');
-      if (!/data-obk-drop="slot"/.test(OBK.view(d, s, {})) || !/data-obk-drag="card"/.test(OBK.view(d, s, {}))) out.bad.push('organizer: boxes or cards lost their drag-and-drop marks'); }
+      if (!/data-obk-drop="slot"/.test(OBK.view(d, s, {})) || !/data-obk-drag="card"/.test(OBK.view(d, s, {}))) out.bad.push('organizer: boxes or cards lost their drag-and-drop marks');
+      OBK.tap(d, s, 'slot', 1); if (s.at[1] !== -1 || s.used[j]) out.bad.push('organizer: tapping a filled box did not send its card back');
+      const c = { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['a1', 'b1', 'a2', 'b2'] }, t = OBK.init(c), q = t.pool.indexOf('b2');
+      OBK.tap(c, t, 'card', q, { a: 'slot', k: 3 }); if (t.at[3] !== q) out.bad.push('organizer: a card dragged onto a chart box did not go in'); }
+    ['chain', 'compare', 'web', 'mountain', 'page'].forEach(sh => { const m = { type: 'organizer', shape: sh, cards: sh === 'compare' ? ['a', 'b', 'c', 'd'] : sh === 'mountain' ? ['a', 'b', 'c'] : ['a', 'b', 'c'] };
+      if (sh === 'compare') Object.assign(m, { cols: ['A', 'B'], rows: ['x', 'y'] }); if (sh === 'page') m.img = '🐝';
+      if (!(window.OB && OB.model && /cko-slot/.test(OB.model(m)))) out.bad.push('organizer: the ' + sh + ' picture did not draw on a learn card'); });
     if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
     if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
@@ -64,7 +70,7 @@ module.exports = async function (pg, shots) {
         return click(Q('.cka-tlc[data-obk=card][data-k="' + d.events[j][1] + '"]')) ? 'card' : 'no card'; }
       if (f[2] === 'org') { const n = d.cards.length, sh = {}; (d.show || []).forEach(i => { sh[i] = 1; }); const open = [...Array(n).keys()].filter(i => !sh[i]);
         if (OBK.ready(d, s)) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
-        const i = open.find(x => s.at[x] < 0), want = String(d.cards[wrongOnce && !s.__w ? open[(open.indexOf(i) + 1) % open.length] : i]);
+        const i = open.find(x => s.at[x] < 0), want = String(wrongOnce && !s.__w ? ((d.extra || []).length && i === open[0] ? d.extra[0] : d.cards[open[(open.indexOf(i) + 1) % open.length]]) : d.cards[i]);   /* the wrong try puts a decoy in the first box when there is one */
         const fit = (j) => wrongOnce && !s.__w ? s.pool[j] === want && !s.used[j] : !s.used[j] && OBK.types.organizer.fits(d, s, j, i);
         if (s.sel < 0 || !(wrongOnce && !s.__w ? s.pool[s.sel] === want : OBK.types.organizer.fits(d, s, s.sel, i))) { const j = s.pool.findIndex((x, jj) => fit(jj)); return click(Q('.cka-card[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; }
         return click(Q('.cko-slot[data-obk=slot][data-k="' + i + '"]')) ? 'slot' : 'no slot'; }
