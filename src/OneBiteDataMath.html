@@ -498,21 +498,21 @@ K('MATH.OPS.L03.01',[
 function N(id,f){ var b=B[id]; if(!b){ return; } delete b.do; delete b.your; delete b.ready; for(var k in f){ b[k]=f[k]; } }
 N('MATH.OPS.L03.01',{ style:'story', today:'Add and subtract within 100: tens, then ones',
   hook:{ kind:'story', pic:'📚', t:'The shul library has *47* seforim. Families bring *28* more.', q:'About how many seforim now?', o:['about 60','about 75','about 90'],
-    pay:'*75*! Tens first: 47 + 20 = 67. Then 8 more.' },
+    pay:'Close to *75*! Now let\'s learn the fast way.' },
   learn:[
     { t:'Every number has *tens* and *ones*.',
-      act:{type:'blocks', n:47, q:'47 seforim on the shelf', say:'Build the *47* seforim.', how:'4 rods of ten, then 7 ones.'} },
-    { t:'Add the *tens* first: 47 + 20.',
-      act:{type:'hop', start:47, add:20, unit:10, from:37, to:87, land:true, say:'Hop 2 tens from 47. Where do you land?', how:'Each hop is *10*: 57, 67.'} },
-    { t:'Then the *ones*: 67 + 8. *Make ten* first!',
-      act:{type:'cloze', t:'67 + 3 = 70. Then ___ more makes 75.', o:['3','5','8'], a:'5', say:'Split the 8 to *make ten*.', how:'8 is 3 and 5. 67 + 3 = 70.'} },
+      act:{type:'blocks', n:36, q:'36 seforim on the shelf', say:'Build the *36* seforim.', how:'Rods are tens. Cubes are ones.'} },
+    { t:'47 more come. Add the *tens* first: 36 + 40.',
+      act:{type:'hop', start:36, add:40, unit:10, from:26, to:86, land:true, say:'Hop 4 tens from 36. Where do you land?', how:'Each hop is *10*. Count the hops.'} },
+    { t:'Then the *ones*: 76 + 7. *Make ten* first!',
+      act:{type:'cloze', t:'76 + 4 = 80. Then ___ more makes the 7.', o:['3','4','7'], a:'3', say:'Split the 7 to *make ten*.', how:'7 is two parts. One part gets you to 80.'} },
     { t:'Lending seforim? Take away *tens*, then *ones*.', m:{type:'chant', lines:['Split the second number,','tens first, then the ones,','make a ten, and you are done!']},
-      act:{type:'hop', start:75, add:-20, unit:10, from:45, to:85, land:true, q:'75 − 26', say:'First take away 2 tens. Where do you land?', how:'Hop back 10 twice: 65, 55. Then take the 6 ones.'} } ],
+      act:{type:'hop', start:63, add:-5, unit:1, from:55, to:66, land:true, q:'83 − 25: 83 − 20 = 63. Now − 5.', say:'Take away the *5 ones* from 63. Where?', how:'Hop back to *60* first. Then keep going.'} } ],
   play:[
-    {type:'order', q:'The Cohens bring 27 more seforim to the 56.', steps:['56 + 27','Split 27: 20 and 7','Tens: 56 + 20 = 76','Ones: 76 + 7 = 83'], say:'Put the steps for *56 + 27* in order.', how:'The problem first. Split, then *tens*, then *ones*.'},
-    {type:'blocks', q:'83 seforim. Boys borrow 25. How many stay?', n:58, say:'Take away tens, then ones. Build what *stays*.', how:'83 − 20 = 63. Then − 5: take 3 to get 60, then 2 more.'},
-    {type:'sort', mis:true, q:'The gabbai checks the boys\' adding.', bins:['Right','Forgot the new ten'], cards:[['38 + 25 = 63',0],['38 + 25 = 53',1],['46 + 37 = 83',0],['46 + 37 = 73',1]], say:'Right, or did they *forget the new ten*?', how:'8 + 5 = 13: that makes a *new ten*. Add it to the tens.'},
-    {type:'hop', q:'Check it: 58 stay, 25 come back. Is it 83?', start:58, add:25, unit:5, from:53, to:88, land:true, say:'Add back by 5s. Do you land on 83?', how:'Adding back checks a take-away. Each hop is 5.'} ],
+    {type:'blocks', q:'46 seforim. The Levins bring 38 more.', n:84, say:'Add the tens, then the ones. Build the *total*.', how:'46 + 30 first. Then add the 8: make ten on the way.'},
+    {type:'order', q:'92 seforim. Boys borrow 37.', steps:['92 − 37','Split 37: 30 and 7','Tens: 92 − 30 = 62','Ones: 62 − 7 = 55'], extra:['Ones: 62 − 7 = 65'], say:'Put the take-away steps in *order*.', how:'Problem first. Split, take the tens, then the ones. Cross 60 carefully.'},
+    {type:'sort', mis:true, q:'The gabbai checks the boys\' adding.', bins:['Right','Forgot the new ten'], cards:[['38 + 25 = 63',0],['38 + 25 = 53',1],['46 + 37 = 83',0],['46 + 37 = 73',1]], say:'Right, or did they *forget the new ten*?', how:'8 + 5 makes more than 10: a *new ten*. Add it to the tens.'},
+    {type:'tiles', q:'Check 92 − 37 = 55 by adding back.', w:['55','+ 37','= 92'], extra:['− 37','= 82'], say:'Build the *add-back* check.', how:'Add back what was taken. You should get the start number.'} ],
   done:'You add and take away big numbers: *tens first*, then *ones*.' });
 if(B['MATH.OPS.L03.01']&&B['MATH.OPS.L03.01'].board){ B['MATH.OPS.L03.01'].board.one='Split the second number. Tens first, then ones.'; }
 
@@ -688,19 +688,19 @@ K('MATH.OPS.L03.03',[
 /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.OPS.md */
 N('MATH.OPS.L03.03',{ style:'discover', today:'Facts within 20: make ten, doubles, think addition',
   hook:{ kind:'puzzle', pic:'🧠', t:'Moshe says *7 + 8* is easy: 7 + 7, then one more.', q:'What trick is Moshe using?', o:['a double','counting fingers','a lucky guess'],
-    pay:'A *double*! 7 + 7 = 14. One more makes 15.' },
+    pay:'A *double*! He knows 7 + 7. One more is quick.' },
   learn:[
     { t:'*Make ten*: fill the frame first. Then add the rest.',
-      act:{type:'tenframe', n:13, start:8, q:'8 + 5', say:'Start with 8. Add 5 more dots.', how:'8 needs 2 to make *10*. Then 3 more.'} },
+      act:{type:'tenframe', n:13, start:8, q:'8 + 5', say:'Start with 8. Add 5 more dots.', how:'8 needs 2 to make *10*. How many of the 5 are left?'} },
     { t:'Know a *double*? Then one more is easy.',
-      act:{type:'order', q:'7 + 8', steps:['7 + 8','7 + 7 = 14','14 + 1 = 15'], extra:['7 + 1 = 8'], say:'Put Moshe\'s *double* steps in order.', how:'Start with the problem. Use the double 7 + 7. Then add the extra 1.'} },
-    { t:'Taking away? Think of the *add fact*.',
-      act:{type:'storymap', slots:['5 + 8 =','8 + 5 =','13 − 5 =','13 − 8 ='], cards:['13','13','8','5'], extra:['3'], say:'Fill in the whole *fact family*.', how:'5 + 8 = 13. So 13 take away 5 leaves 8.'} },
+      act:{type:'order', q:'6 + 7', steps:['6 + 7','6 + 6 = 12','12 + 1 = 13'], extra:['6 + 1 = 7'], say:'Put the *double* steps in order.', how:'Start with the problem. Use the double 6 + 6. Then add the extra 1.'} },
+    { t:'Taking away? Think of the *add fact*.', m:{type:'emoji', e:'🍎', n:13, group:5},
+      act:{type:'storymap', slots:['5 + 8 =','8 + 5 =','13 − 5 =','13 − 8 ='], cards:['13','13','8','5'], extra:['3'], say:'Fill in the whole *fact family*.', how:'Find the add facts first. A take-away uses the same three numbers.'} },
     { t:'Three tricks: *make ten*, *doubles*, *think addition*.', m:{type:'chant', lines:['Make a ten, or use a double,','think addition: no more trouble!']} } ],
   play:[
-    {type:'sort', q:'Which trick fits best?', bins:['Use a double','Make ten'], cards:[['6 + 7',0],['9 + 4',1],['8 + 8',0],['9 + 6',1],['5 + 6',0],['8 + 3',1]], say:'Pick the *trick* for each fact.', how:'Two numbers side by side, like 6 and 7? A double. A 9 or an 8? Make ten.'},
-    {type:'tenframe', q:'Bubby baked 15 rolls. Neighbors take 7.', start:15, n:8, say:'Take away 7 rolls. How many are left?', how:'Take 5 to get back to 10. Then take 2 more.'},
-    {type:'findall', q:'Eli needs 12 nuts for each kugel.', grid:['6 + 6','7 + 5','8 + 3','9 + 3','4 + 8','5 + 6','10 + 2','7 + 4'], find:['6 + 6','7 + 5','9 + 3','4 + 8','10 + 2'], findSay:'fact that makes 12', say:'Tap every fact that makes *12*.', how:'Use a trick: double, make ten, or think addition.'} ],
+    {type:'match', q:'Shmuel picks a trick for each fact.', pairs:[['9 + 5','9 + 1 + 4'],['6 + 7','6 + 6 + 1'],['14 − 6','6 + 8 = 14']], say:'Match each fact to its *first step*.', how:'A 9? Make ten. Numbers side by side? A double. Taking away? Think addition.'},
+    {type:'tenframe', q:'Bubby baked 15 rolls. Neighbors take 7.', start:15, n:8, say:'Think: 7 + ? = 15. Then take away 7.', how:'Find the add fact first. Then check it on the frames.'},
+    {type:'findall', q:'Eli needs 8 nuts left for each kugel.', grid:['15 − 7','16 − 8','13 − 6','17 − 9','14 − 5','12 − 4','11 − 4','10 − 2'], find:['15 − 7','16 − 8','17 − 9','12 − 4','10 − 2'], findSay:'take-away that leaves 8', say:'Tap every take-away that leaves *8*.', how:'Think addition: 8 + what makes the big number?'} ],
   done:'You use *make ten*, *doubles* and *think addition* for fast facts.' });
 
 W('MATH.OPS.L03.04',{t:'Clap the rows with me: 5, 10, 15!', m:{type:'move',t:'Clap once for each row of 5: 5, 10, 15!'}});
@@ -712,22 +712,21 @@ K('MATH.OPS.L03.04',[
   {type:'hop', start:0, add:20, unit:5, from:0, to:25, q:'4 rows of 5 cookies', say:'Count by rows: hop by 5s, once for each row.', how:'5, 10, 15, 20. Not 4 + 5 = 9.'},
   {type:'match', pairs:[['2+2+2+2+2','10'],['4+4+4','12'],['5+5+5+5+5','25']], say:'Add the equal rows. Match each total.', how:'Skip count: 2, 4, 6, 8, 10.'},
   {type:'hop', start:0, add:20, unit:4, from:0, to:20, q:'5 rows of 4 seforim', say:'Challenge! 5 rows of 4 seforim. Hop by 4s.', how:'4, 8, 12, 16, 20. 5 rows of 4 is 20.'}]);
-N('MATH.OPS.L03.04',{ style:'build', today:'Arrays: equal rows, repeated adding',
-  hook:{ kind:'notice', pic:'🪑', m:{type:'emoji', e:'🪑', n:12, rows:true, group:4}, t:'The shul set up chairs for a *bris*.', q:'What do you notice?', o:['Every row has 4','The rows are different','There are 3 chairs'],
-    pay:'Every row has *4*. Equal rows make an *array*!' },
+N('MATH.OPS.L03.04',{ style:'levels', today:'Arrays: equal rows, repeated adding',
+  hook:{ kind:'notice', pic:'🪑', m:{type:'emoji', e:'🪑', n:12, rows:true, group:4}, t:'The shul set up chairs for a *bris*.', q:'What do you notice?', o:['Every row has 4','The rows are different','There are 3 rows'],
+    pay:'*3 rows*, and *4* in every row. Equal rows make an *array*!' },
   learn:[
-    { t:'An *array*: rows with the *same number* in each.', m:{type:'emoji', e:'🍪', n:12, rows:true, group:4},
-      act:{type:'tiles', q:'3 rows of 4 cookies', w:['4','+ 4','+ 4','= 12'], extra:['+ 3','= 7'], say:'Add *one row* at a time.', how:'Each row has 4. Add 4 for each row.'} },
-    { t:'Faster: *skip count*, once for each row.',
-      act:{type:'hop', start:0, add:15, unit:5, from:0, to:25, land:true, q:'3 rows of 5 chairs', say:'Hop by 5s, once per *row*. Where do you land?', how:'5, 10, 15. One hop for each *row*.'} },
-    { who:{ q:'*3 rows of 4*, or *4 rows of 3*: same total?', o:[['Moshe','No: they are different'],['Eli','Yes: both make 12']], a:1, why:'Turn the array. *Same chairs*, same total.' } },
-    { t:'Rows of the *same*? Add them up, or *skip count*!', m:{type:'move', t:'Clap once for each row: 5, 10, 15!'} } ],
+    { t:'Level 1: an *array* has *equal rows*. Add a row each time.', m:{type:'kpic', p:['grid:3x5']},
+      act:{type:'tiles', q:'3 rows of 5 tiles', w:['5','+ 5','+ 5','= 15'], extra:['+ 3','= 8'], say:'Add *one row* at a time.', how:'Count one row. Add that number once for each row.'} },
+    { t:'Level 2: *skip count*, once for each row.', m:{type:'kpic', p:['grid:4x3']},
+      act:{type:'hop', start:0, add:12, unit:3, from:0, to:15, land:true, q:'4 rows of 3', say:'Hop by 3s, once per *row*. Where do you land?', how:'One hop for each *row*. Each hop is 3.'} },
+    { who:{ q:'*2 rows of 6*, or *6 rows of 2*: same total?', o:[['Moshe','No: 6 rows is more'],['Eli','Yes: the same tiles, turned']], a:1, why:'Turn the array. *Same tiles*, same total.' } },
+    { t:'Rows of the *same*? Add them, or *skip count*!', m:{type:'move', t:'Clap once for each row: 5, 10, 15!'} } ],
   play:[
-    {type:'storymap', q:'The shul has 4 rows. Each row has 5 chairs.', slots:['Repeated adding','Chairs in all'], cards:['5 + 5 + 5 + 5','20'], extra:['4 + 5','9'], say:'Write the adding. Then the *total*.', how:'Add 5 once for each of the 4 rows.'},
-    {type:'match', q:'Bubby\'s cookie trays', pairs:[['2 rows of 5','5 + 5'],['3 rows of 2','2 + 2 + 2'],['4 rows of 3','3 + 3 + 3 + 3']], say:'Match each tray to its *adding*.', how:'The number in each row is what you add. Add it once per row.'},
-    {type:'hop', q:'Shmuli lines up 6 rows of 2 shoes.', start:0, add:12, unit:2, from:0, to:14, land:true, say:'Skip count the *rows* of 2. How many shoes?', how:'Hop by 2s, once for each row.'},
-    {type:'findall', q:'Avi has 12 chairs. How can he make an array?', grid:['3 rows of 4','2 rows of 6','4 rows of 3','5 rows of 2','6 rows of 2','2 rows of 5','3 rows of 3','12 rows of 1'], find:['3 rows of 4','2 rows of 6','4 rows of 3','6 rows of 2','12 rows of 1'], findSay:'array of 12', say:'Tap every array that uses *12* chairs.', how:'Skip count each one. Does it land on 12?'} ],
-  done:'You build *arrays*: equal rows, added or skip counted.' });
+    {type:'match', q:'Level 3: Bubby\'s trays of rugelach', pairs:[['grid:2x5','5 + 5'],['grid:3x4','4 + 4 + 4'],['grid:4x2','2 + 2 + 2 + 2']], say:'Match each tray to its *adding*.', how:'Count one row. That is the number you add, once for each row.'},
+    {type:'storymap', pic:'grid:4x5', q:'Avi\'s sticker chart. Look at the rows.', slots:['Stickers in each row','Rows','Stickers in all'], cards:['5','4','20'], extra:['9'], say:'Read the *array*. Fill in each box.', how:'Count across for one row. Count the rows. Then skip count.'},
+    {type:'hop', pic:'grid:5x2', q:'Shmuli lines up his shoes in rows of 2.', start:0, add:10, unit:2, from:0, to:14, land:true, say:'Count the *rows*. Skip count by 2s.', how:'How many rows? Hop 2 for each one.'} ],
+  done:'You read *arrays*: equal rows, added or skip counted.' });
 
 Q('MATH.OPS.L03.05',{ why:'Add up all the pages the boys learned this week: four numbers, one tower.',
   watch:{ q:'27 + 18 + 36 = ?', m:{type:'blocks',tens:2,ones:1}, steps:[

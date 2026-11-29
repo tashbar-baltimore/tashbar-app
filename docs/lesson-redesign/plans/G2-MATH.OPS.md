@@ -30,3 +30,12 @@ No check question is unfair.
 
 ## Visual support
 Ten frames, blocks, number lines and drawn rows of chairs and cookies; he builds each one before a question depends on it.
+
+## Fresh reviewer round 1 (batch 1) and fixes
+Scores .03: 4,3,4,3,3,4,3,3,4,4,3, fun 3 · .04: 2,3,3,2,3,4,4,4,4,3,2, fun 3 · .01: 4,3,3,3,4,4,3,3,4,3,4, fun 3. Every answer key correct.
+**Fixes:**
+- **Round 1 left its own .03/.04 blocks later in the file** (they overrode the new ones); removed.
+- **.03:** the Show me help box taught counting on fingers (`packs/HowToDo.html`): now make ten, doubles, think addition (TL_PACKS updated; HowToDo is `github-only`, as in the G2-MATH.GEO branch). Learn 2 uses a fresh double (6 + 7). The fact family has a picture (13 apples) and its how no longer prints the answer. Try it: match each fact to its first step (make ten / double / think addition) → take away 7 from 15 rolls, thinking 7 + ? = 15 → take-aways that leave 8 (think addition practised; no more "12" ending like .04).
+- **.04 (now `levels`):** drawn arrays (`grid:RxC`, the same kit picture code as the G2-MATH.GEO branch; `src/OneBiteKit.html` is identical to that branch, so the two merge cleanly) on learn 1, learn 2, and every Try it screen: match tray pictures to their adding, read the sticker-chart array (5 / 4 / 20), shoes in 5 rows of 2. Totals vary (15, 12, 10, 12, 8, 20, 10). The Who's right has a reason on both sides (2 rows of 6 vs 6 rows of 2). The hook's third card is now "There are 3 rows". There is still no kit activity where he *builds* an array himself (see KIT-WISHLIST line 16, partition), so the style is `levels`, not `build`.
+- **.01:** the hook pays off with an estimate only; learn uses a fresh sum (36 + 47) and finishes the take-away ones step on the line (63 − 5, crossing 60). Try it: blocks 46 + 38 → order the take-away steps for 92 − 37 (extra: 62 − 7 = 65) → the new-ten sort → tiles: the add-back check 55 + 37 = 92. Frog lines down to 2.
+- **Check picture:** the .04 check question's cookie rows ran together (the Hebrew focus-line add-on); `packs/KodeshMore.html` fix ported from the G2-MATH.GEO branch, identical file and TL_PACKS line.
