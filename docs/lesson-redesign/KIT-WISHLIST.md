@@ -21,3 +21,4 @@ The kit today (30 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 12 | balance | Puts weights on a balance to make both sides equal | Equations, equal sign (MATH.OPS, MATH.ALG) | | OPEN |
 | 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | | OPEN |
 | 14 | voice | Records himself reading and plays it back next to the model | Fluency (READ.FLU.*) | | OPEN |
+| 15 | write: missing-word check | When a boy writes his own sentence, `write` notices a missing small word (to, at, the, a: "I went shul", "sleeping your house") and tells him to read it out loud. Today a phrase key or trap may skip one word, so a missing word can never be trapped without refusing the right sentence | WRIT.ESSAY.L03.07 Try it 3 (he writes his own line for Bubby; today Read mine carries it), every K-3 writing lesson | | OPEN |
