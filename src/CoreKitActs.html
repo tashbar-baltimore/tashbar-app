@@ -836,7 +836,7 @@
       if (k === 'side') { s.lit.side = 1; s.note = 'Yes! The curved side unrolls into a *rectangle*.'; return 'ok'; }
       s.bad = k; s.msg = s.keep = 'Look: that circle was a flat face. Find the curved side.'; return 'bump'; }
     if (d.task === 'vertices') { s.bad = k; s.msg = s.keep = 'Look: that is a flat face. A corner is a point where edges meet.'; return 'bump'; }
-    if (!e.flat) { s.bad = k; s.msg = s.keep = 'Look: the side is curved, so it is not a face. A ' + m + ' has ' + s3Count(F.faces, 'flat face', 'flat faces') + '.'; return 'bump'; }
+    if (!e.flat) { s.bad = k; s.msg = s.keep = 'Look: that side is curved. It is not a face. A ' + m + ' has ' + s3Count(F.faces, 'flat face', 'flat faces') + '.'; return 'bump'; }
     if (s.lit[k]) { s.note = 'You counted that face. Turn it to find a new one.'; return; }
     s.n++; s.lit[k] = s.n;
     if (s.n >= F.faces) { s.note = m === 'pyramid' ? 'A pyramid has *5 faces*: 1 square and 4 triangles.' : 'A ' + m + ' has *' + s3Count(F.faces, 'flat face', 'flat faces') + '*.' + (F.curved ? ' The side is curved.' : ''); return 'ok'; }
@@ -949,7 +949,8 @@
       if (d.model !== 'box' && !s3IsSol(d)) { fit(); setTimeout(fit, 60); setTimeout(fit, 300); setTimeout(fit, 900); }   /* the box and the solids have nothing under them, and their faces must stay 44 px */
       var g = null, dragged = false, pts = {}, pinch = null, zm = st.querySelector('.s3-zoom'), bills = [].slice.call(st.querySelectorAll('.s3-bill'));
       var setCam = function () { cam.style.transform = s3Cam(s); s.tf.cam = s3Cam(s); bills.forEach(function (b) { b.style.transform = s.tf.bill = 'rotateY(' + (-s.ry) + 'deg) rotateX(' + (-s.rx) + 'deg)'; }); };
-      var setZoom = function (z) { z = s3ZClamp(d, z); if (z === s.zoom) return; s.zoom = z; zm.style.transform = s.tf.zoom = s3Zm(s); };
+      var setZoom = function (z) { z = s3ZClamp(d, z); if (z === s.zoom) return; s.zoom = z; zm.style.transform = s.tf.zoom = s3Zm(s);
+        [].slice.call(st.querySelectorAll('[data-obk=zoom]')).forEach(function (b) { b.disabled = b.getAttribute('data-k') === 'in' ? z >= 1.8 : z <= s3ZLo(d); }); };   /* the tools follow a pinch or the wheel */
       var dist = function () { var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]]; return Math.max(1, Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y))); };
       st.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('button')) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
         if (Object.keys(pts).length === 2) { pinch = { d0: dist(), z0: s.zoom || 1 }; if (g) { g = null; dragged = true; } st.classList.add('s3-free'); return; }   /* two fingers: pinch to zoom */
