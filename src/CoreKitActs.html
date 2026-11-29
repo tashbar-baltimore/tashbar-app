@@ -61,6 +61,8 @@
              He taps the level each column reaches; Check; wrong columns shake with 'Look again: count ...'. m:{type:'graph'} draws it filled.
    fbar      {type:'fbar', d:4, a:3} shade a of d equal parts; {type:'fbar', cut:4, a:1, shape:'pie'} cut the whole, then shade; {type:'fbar', eq:[1,2], d:4} shade to equal 1/2;
              {type:'fbar', x:[1,2], y:[3,8]} shade two same-size bars, then tap which is more (KIT-WISHLIST line 5). The fraction he made shows as he works.
+   edit      {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.'}]}
+             he taps the wrong words in a real text and picks each fix (KIT-WISHLIST line 8); a right word tapped is a miss.
    area      {type:'area', w:4, h:3, unit:'square feet', ask:'count'}   (KIT-WISHLIST 9)
              he COVERS the shape (a rectangle, or shape rows of x and .) with unit squares, then picks the area (count) or the
              equation rows x columns (multiply). m:{type:'area'} draws the covered shape.
@@ -1688,7 +1690,86 @@
     '@media (max-width:640px){.ckg-row{flex-direction:column;gap:10px}.ckg-key{display:flex;margin:4px auto 0;width:max-content}.ckg-srcw{max-width:none}.ckg-src.table,.ckg-src.tally{flex-direction:row;flex-wrap:wrap;justify-content:center}.ckg-tr{flex-direction:column;gap:2px}.ckg-tr b,.ckg-tr span{text-align:center;padding:4px 8px;font-size:15px}.ckg{gap:0 4px}.ckg-bar{grid-template-columns:28px repeat(var(--n),minmax(44px,1fr))}.ckg-bar:after{left:28px}.ckg-cat{font-size:13px}.ckg-c{font-size:20px}.ckg-wrap .cko-miss{display:block}}';
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.graphErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.graph.err(m); };   /* a picture is never built, so show only marks the columns drawn */
+  /* m:{type:'tally', rows:[['Sun',6],['Mon',3]]}: tally marks to read (a picture, no buttons; 2-6 rows, 0-20 each), drawn like the graph's tally source */
+  W.TLCORE.tallyModel = function (m) { try { var R = isArr(m.rows) ? m.rows : []; if (R.length < 2 || R.length > 6 || R.some(function (r) { return !isArr(r) || !S(r[0]).trim() || !(num(r[1]) && r[1] >= 0 && r[1] <= 20 && r[1] % 1 === 0); })) { try { console.warn('tally picture: rows must be 2 to 6 [name, 0-20]'); } catch (e) {} return ''; } css();
+    return '<div class="ckg-row"><div class="ckg-srcw" style="max-width:none"><div class="ckg-src tally" style="flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px" role="img" aria-label="' + E('Tally marks. ' + R.map(function (r) { return r[0] + ': ' + r[1]; }).join(', ')) + '">' + R.map(function (r) { return '<div><b>' + E(r[0]) + '</b>' + tallyMarks(r[1]) + '</div>'; }).join('') + '</div></div></div>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- edit: he finds the mistakes in a real sentence and fixes each one (KIT-WISHLIST line 8, kit-2, HoS 2026-11-29) ---------- */
+  /* {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.', hint:'Say: Yesterday I...'}]}
+     t: the text (3 to 40 words). fix: 1 to 5 mistakes. at: the wrong word as written in t (n: which one, 0 = first, when it is in t more than once);
+     to: the right word (it may add a mark, as at:'park' to:'park.'); o: 1 to 3 wrong choices shown with it; why: the rule, shown after he fixes it; hint: said after a wrong choice. hear: the text read aloud (a Hear it button).
+     He taps a word: a right word is a miss ("that word is right"); a wrong word opens its choices. The count says how many mistakes are left, so he knows when to stop looking. */
+  function edTok(d) { return S(d.t).trim().split(/\s+/); }
+  function edCore(w) { return S(w).replace(/^[^A-Za-z0-9֐-׿']+|[^A-Za-z0-9֐-׿']+$/g, ''); }
+  function edFind(d) { var tk = edTok(d); return (d.fix || []).map(function (f) { var at = S(f && f.at), hit = [];
+    tk.forEach(function (w, i) { if (w === at || edCore(w) === at) hit.push(i); }); return { hit: hit, i: hit[f && f.n != null ? f.n : 0] }; }); }
+  function edShort(v) { return S(v).split(/[.!?]+/).every(function (q) { return q.trim().split(/\s+/).length <= 10; }); }
+  function edPut(w, at, to) { return w === at ? to : w.replace(at, function () { return to; }); }
+  T.edit = {
+    err: function (d) { var tk = edTok(d);
+      if (typeof d.t !== 'string' || tk.length < 3 || tk.length > 40) return 't must be a text of 3 to 40 words';
+      if (!isArr(d.fix) || d.fix.length < 1 || d.fix.length > 5) return 'fix must be a list of 1 to 5 mistakes';
+      if (d.hear != null && (typeof d.hear !== 'string' || !d.hear.trim())) return 'hear must be the text to read aloud';
+      if (!edShort(d.t)) return 't: each sentence must be 10 words or fewer';
+      if (/[\u0590-\u05FF]/.test(S(d.t))) return 'edit is for English text (Hebrew reads right to left: not yet)';
+      var e = '', seen = {}, F = edFind(d);
+      d.fix.forEach(function (f, i) { if (e) return; var nm = 'fix ' + (i + 1) + ': ';
+        if (!f || typeof f !== 'object' || !S(f.at).trim()) { e = nm + 'at (the wrong word) is missing'; return; }
+        if (!F[i].hit.length) { e = nm + '"' + f.at + '" is not a word in t'; return; }
+        if (F[i].hit.length > 1 && f.n == null) { e = nm + '"' + f.at + '" is in t ' + F[i].hit.length + ' times: add n (0 = the first)'; return; }
+        if (f.n != null && !(typeof f.n === 'number' && f.n === Math.floor(f.n) && f.n >= 0 && f.n < F[i].hit.length)) { e = nm + 'n must be a number, 0 to ' + (F[i].hit.length - 1); return; }
+        if (seen[F[i].i]) { e = nm + 'that word is already fixed by another fix'; return; } seen[F[i].i] = 1;
+        if (!S(f.to).trim() || S(f.to).trim() === S(f.at).trim() || S(f.to) !== S(f.to).trim()) { e = nm + 'to (the right word) must be given, with no spaces around it, and differ from at'; return; }
+        var tw = edTok(d)[F[i].i]; if (tw !== S(f.at) && edCore(S(f.to)) !== S(f.to) && edCore(tw) !== tw) { e = nm + '"' + tw + '" already has a mark: put the whole word in at'; return; }
+        if (!isArr(f.o) || f.o.length < 1 || f.o.length > 3) { e = nm + 'o must list 1 to 3 wrong choices'; return; }
+        var os = {}; os[S(f.to)] = 1; os[S(f.at)] = 1;   /* the mistake word itself is not a choice */ f.o.forEach(function (x) { var k = S(x).trim(); if (!e && (!k || os[k] || k !== S(x))) e = nm + 'choice "' + S(x) + '" is empty, twice, the same as to or at, or has spaces around it'; os[k] = 1; });
+        if (!e && f.why != null && (!S(f.why).trim() || !edShort(f.why))) e = nm + 'why must be a short line (10 words or fewer per sentence)';
+        if (!e && f.hint != null && (!S(f.hint).trim() || !edShort(f.hint))) e = nm + 'hint must be a short line (10 words or fewer per sentence)';
+        if (!e && f.hint != null && (' ' + S(f.hint).toLowerCase().replace(/[^a-z0-9']+/g, ' ') + ' ').indexOf(' ' + S(f.to).toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim() + ' ') >= 0) e = nm + 'hint must not say the answer (' + edCore(S(f.to)) + '): name the rule'; });
+      return e; },
+    opts: function (d) { var o = []; (d.fix || []).forEach(function (f) { var t = [S(f.to)].concat((f.o || []).map(S)); if (t.length > o.length) o = t; }); return o; },   /* the choices he sees at once: the biggest tray */
+    init: function (d) { return { ch: (d.fix || []).map(function (f) { return shuf([S(f.to)].concat((f.o || []).map(S))); }), done: {}, off: {}, sel: -1, bad: -1, badO: -1, last: -1, mw: 0, mf: 0 }; },   /* mw: word misses since his last fix; mf: wrong choices in the open tray */
+    say: function (d) { var n = d.fix.length, w = ['', 'one', 'two', 'three', 'four', 'five'][n];
+      return n === 1 ? 'Find the one mistake. Tap it and fix it.' : 'Find the ' + w + ' mistakes. Tap each one and fix it.'; },
+    how: function () { return 'Read it out loud. Tap a word that sounds wrong. Then pick the right word.'; },
+    label: function (d) { return 'Fix: ' + d.fix.map(function (f) { return S(f.at) + ' → ' + S(f.to); }).join(', '); },
+    view: function (d, s, c) { var tk = edTok(d), F = edFind(d), at = {}, n = d.fix.length, got = Object.keys(s.done).length, over = got >= n;
+      F.forEach(function (x, i) { at[x.i] = i; });
+      var next = d.fix.findIndex(function (f, i) { return !s.done[i]; }), hot = s.mw >= 2 && !over ? next : -1;   /* only after 2 wrong words since his last fix: the next mistake glows */
+      var lf = s.last >= 0 ? d.fix[s.last] : null;
+      var top = over ? '<div class="cka-gq done"><div class="cka-gt">✓ You fixed every mistake!</div>' + d.fix.filter(function (f) { return f.why; }).map(function (f) { return '<div class="cka-gl">' + E(f.why) + '</div>'; }).join('') + '</div>' :
+        lf ? '<div class="cka-gq yes"><div class="cka-gt">✓ ' + E(lf.to) + '</div>' + (lf.why ? '<div class="cka-gl">' + E(lf.why) + '</div>' : '') + '</div>' :
+        d.fix.some(function (f) { return f.why; }) ? '<div class="cka-gq"><div class="cka-gt">Your fixes</div><div class="cka-gl">Each fix shows its rule here.</div></div>' : '';   /* the panel keeps its place, so the text never jumps */
+      var txt = tk.map(function (w, i) { var f = at[i];
+        if (f != null && s.done[f]) return '<span class="cke-w fixed" aria-label="fixed: ' + E(edPut(w, S(d.fix[f].at), S(d.fix[f].to))) + '"><s aria-hidden="true">' + E(edCore(w) === S(d.fix[f].at) ? edCore(w) : w) + '</s>' + E(edPut(w, S(d.fix[f].at), S(d.fix[f].to))) + '</span>';
+        return '<button type="button" class="cke-w' + (w.length <= 3 ? ' sh' + w.length : '') + (f != null && s.sel === f ? ' sel' : '') + (s.bad === i ? ' obk-shake' : '') + (f != null && f === hot && s.sel < 0 ? ' obk-pulse' : '') + '" data-obk="w" data-k="' + i + '"' + (over ? ' disabled' : '') + '>' + E(w) + '</button>'; }).join(' ');
+      var tray = '';
+      if (s.sel >= 0 && !over) { var fw = d.fix[s.sel];
+        tray = '<div class="cke-tray"><p class="obk-note">Pick the right word for “' + E(fw.at) + '”:</p><div class="cka-lbpool">' + s.ch[s.sel].map(function (o, j) {
+          var off = (s.off[s.sel] || {})[j]; return '<button type="button" class="cka-lbt' + (off ? ' off' : '') + (s.badO === j ? ' obk-shake' : '') + (s.mf >= 2 && o === S(fw.to) ? ' obk-pulse' : '') + '" data-obk="fx" data-k="' + j + '"' + (off ? ' disabled aria-disabled="true"' : '') + '>' + E(o) + '</button>'; }).join('') + '</div></div>'; }
+      return top + (over ? '' : '<div class="cke-bar">' + (d.hear ? '<button type="button" class="obk-btn obk-hear" data-obk="hear" aria-label="Hear it">🔊 Hear it</button>' : '') + '</div>') + '<div class="cke-txt">' + txt + '</div>' + tray +
+        '<p class="obk-count sm" aria-live="polite">Fixed ' + got + ' of ' + n + ' mistake' + (n === 1 ? '' : 's') + '</p>'; },
+    tap: function (d, s, a, k) { var F = edFind(d), n = d.fix.length;
+      if (a === 'w') { var i = +k, f = F.findIndex(function (x) { return x.i === i; }); if (!(i >= 0 && i < edTok(d).length)) return; s.badO = -1;
+        if (f >= 0) { if (s.done[f]) return; s.bad = -1; if (s.sel !== f) s.mf = 0; s.sel = s.sel === f ? -1 : f; return; }
+        s.sel = -1; s.bad = i; s.mw++; s.msg = '“' + (edCore(edTok(d)[i]) || edTok(d)[i]) + '” is right. Read it out loud: which word sounds wrong?'; return 'bump'; }
+      if (a === 'fx') { if (s.sel < 0) return; var fx = d.fix[s.sel], o = s.ch[s.sel][+k]; if (o == null) return; s.bad = -1;
+        if (o === S(fx.to)) { s.done[s.sel] = 1; s.last = s.sel; s.sel = -1; s.badO = -1; s.mw = 0; s.mf = 0; return Object.keys(s.done).length >= n ? 'ok' : undefined; }
+        if ((s.off[s.sel] || {})[+k]) return; (s.off[s.sel] = s.off[s.sel] || {})[+k] = 1; s.badO = +k; s.mf++;   /* a choice he got wrong fades out: he never repeats it */
+        s.msg = '“' + o + '” does not fit here. ' + (fx.hint ? fx.hint + ' ' : '') + 'Try again.'; return 'bump'; } },
+    /* on a short screen the tray may open below the fold: bring it into view (only when it is not already seen) */
+    mount: function (root) { var t = root && root.querySelector && root.querySelector('.cke-tray'); if (!t || !t.scrollIntoView) return; var r = t.getBoundingClientRect(), f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect(), bot = fr && fr.top > 0 && fr.top < W.innerHeight ? fr.top : W.innerHeight;
+      if (r.bottom > bot - 4) t.scrollIntoView({ block: 'nearest' }); },
+    solve: function (d, s) { d.fix.forEach(function (f, i) { s.done[i] = 1; }); s.sel = -1; s.bad = -1; s.badO = -1; }
+  };
+  CSS += '.cke-txt{direction:ltr;max-width:720px;margin:4px auto 0;padding:14px 16px;border-radius:14px;background:#FFFDF6;border:3px solid #1F2A44;font-size:24px;line-height:1.9;color:#1F2A44;text-align:left}' +
+    '.cke-w{all:unset;box-sizing:border-box;display:inline-block;min-height:44px;min-width:44px;padding:0 3px;margin:0 -1px;border-radius:10px;border:2px solid transparent;line-height:40px;text-align:center;cursor:pointer;font-weight:600;vertical-align:middle}' +
+    '@media (hover:hover){button.cke-w:hover{background:#FFF1D6;border-color:#EAD9AE}}button.cke-w:focus-visible{outline:3px solid #3B6FD8}' +
+    '.cke-w{position:relative;z-index:1}.cke-w.sh1,.cke-w.sh2{z-index:0}.cke-w.sh1{margin:0 -11px}.cke-w.sh2{margin:0 -8px}.cke-w.sh3{margin:0 -3px}button.cke-w.obk-pulse{border-color:#E0AE4F;background:#FFF1C9;box-shadow:0 0 0 3px #E0AE4F}.cke-w.sel{background:#3B6FD8;color:#fff;border-color:#23488F}.cke-w[disabled]{cursor:default}' +
+    '.cke-w.fixed{cursor:default;background:#DDF4E6;border-color:#7CC59A;color:#14532D;font-weight:800;line-height:1.1;padding:2px 8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}' +
+    '.cke-w.fixed s{font-size:14px;font-weight:600;color:#9A3A2B;text-decoration-thickness:2px}' +
+    '.cke-tray{margin:10px auto 0;max-width:720px;padding:10px 12px;border-radius:14px;background:#EAF1FF;border:2px solid #B9CCF2}.cke-tray .cka-lbt{font-size:20px;min-width:96px}.cke-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.cke-bar .obk-note{margin:0}.cke-bar .obk-hear{min-height:48px;padding:6px 16px;font-size:18px}.cke-tray .cka-lbt.off{opacity:.4;cursor:default;text-decoration:line-through}.cke-tray .obk-note{margin:0 0 6px}' +
+    '@media (max-width:480px){.cke-txt{font-size:20px;padding:10px 10px;line-height:2}}';
 
   /* ---------- area: he COVERS a shape with unit squares, then counts or multiplies (KIT-WISHLIST line 9, kit-3, HoS 2026-11-29) ----------
      {type:'area', w:4, h:3, unit:'square feet', ask:'count'}
