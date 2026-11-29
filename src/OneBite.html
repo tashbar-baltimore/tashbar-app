@@ -429,7 +429,7 @@ function pointHand(root){ try{ const w=root.querySelector('.ob-work'), t=w&&w.qu
   const h=document.createElement('span'); h.className='ob-hand'; h.setAttribute('aria-hidden','true'); h.textContent='👆';
   h.style.left=((r.left-wr.left)/z+Math.min(r.width/z*0.6,60))+'px'; h.style.top=Math.max(0,(r.bottom-wr.top)/z-38)+'px'; w.appendChild(h); }catch(e){} }
 function nowStrip(html,txt,cls,tag){ const T=window.TLK, sp=T?KC(T.tool('🔊','Read it to me','data-ob="say" data-text="'+sayAttr(txt)+'"'),'ob-nowsp'):'<button type="button" class="ob-nowsp" data-ob="say" data-text="'+sayAttr(txt)+'" aria-label="Read it to me">🔊</button>';
-  return '<div class="ob-now'+(cls?' '+cls:'')+'" role="status">'+sp+'<span class="ob-noww">'+html+'</span>'+(tag?'<span class="ob-nowtag">'+E(tag)+'</span>':'')+'</div>'; }
+  return '<div class="ob-now'+(cls?' '+cls:'')+'" role="status">'+sp+'<span class="ob-noww'+(cls==='slip'?' ob-soft obk-msg':cls==='ok'?' ob-good obk-msg':'')+'">'+html+'</span>'+(tag?'<span class="ob-nowtag">'+E(tag)+'</span>':'')+'</div>'; }
 function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!L.length||s.over) return {L,n:0};
   const guided=kctx(p).guided, nf=ob.bite.nf; let n;
   if(guided) n=L.length; else if(nf) n=kit.i===0?L.length:kit.i===1?1:0; else n=0;
@@ -437,9 +437,9 @@ function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!
 function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfade"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
 /* a long top line (4+ words) is the story: it is read, so it goes in READ; a short one ("368 + 254") stays with the work */
 function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
-function readPanel(d,extraTop){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story">'+K(sv)+'</div>':'', fd=d.find?'<p class="ob-find">'+K(d.find)+'</p>':'';
+function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=d.find?'<p class="ob-find">'+K(d.find)+'</p>':'';
   const pic=d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
-  if(!st&&!fd&&!extraTop) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+fd+'</section>'; }
+  if(!st&&!fd&&!extraTop&&!how&&!pic) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+fd+(how||'')+'</section>'; }
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
   const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
   const tag=nf?'Practice '+(kit.i+1)+' of '+kit.acts.length:guided?'With me '+(kit.i+1)+' of '+kit.acts.length:'Your turn';
@@ -452,8 +452,9 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   let why='';
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
-  const rd=readPanel(d,stars);
-  const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+howBox(f,nf?K:E)+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
+  /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
+  const rd=readPanel(d,stars,howBox(f,nf?K:E));
+  const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
   let btn='';
@@ -498,8 +499,9 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
     const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d)),OBK.say(d),'');
-    const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story">'+K(d.story||d.q)+'</div>':'')+(d.find?'<p class="ob-find">'+K(d.find)+'</p>':'');
-    body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+howBox(lf,K)+
+    const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(d.find?'<p class="ob-find">'+K(d.find)+'</p>':'');
+    const lhow=howBox(lf,K);
+    body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+
       '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div></div>';
     if(s.msg&&!s.over) slipSay(p,'L'+ob.li+':'+s.msg,s.msg);
     if(s.over) btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+goTxt+'</button>';
@@ -646,7 +648,8 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-now .ob-noww{ flex:1; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.25; } .ob-now .ob-noww mark{ background:rgba(255,255,255,.25); color:#fff; border-radius:6px; padding:0 4px; }
 .ob-now .ob-nowsp{ flex:none; } .ob-nowtag{ flex:none; font-size:15px; font-weight:900; background:rgba(255,255,255,.22); padding:5px 11px; border-radius:999px; white-space:nowrap; }
 .ob-now.slip{ background:#FFF3D9; color:#14203A; border-bottom:2px solid #F0CD7A; } .ob-now.slip .ob-nowtag{ background:#F7E2B0; }
-.ob-now.ok{ background:#178553; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
+.ob-now.ok{ background:#178553; } .ob-now .ob-noww.ob-soft,.ob-now .ob-noww.ob-good{ color:inherit; margin:0; }
+.ob-read .ob-story.obk-q{ font-size:calc(var(--fs) * 1.2); font-weight:600; text-align:left; letter-spacing:0; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
 .ob-work{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:18px; min-height:160px; }
 .ob-work > .obk{ margin:0; } .ob-work > .obk-q{ margin:0; }
 .ob-work{ position:relative; }

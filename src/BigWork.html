@@ -77,7 +77,9 @@ body.ob-on:not(.ob-b-K1) .wrap{ max-width:none !important; }
 /* screen layout (HoS 2026-11-29): READ and DO side by side, the same height, filling the screen between the top bar and the bottom bar */
 .ob:not(.ob-K1) .ob-main:has(> .ob-zones){ zoom:calc(var(--bw-z) - .2); display:flex; flex-direction:column; gap:12px; flex:1 0 auto; margin:0; padding-top:14px; padding-bottom:calc(140px / (var(--bw-z) - .2)); min-height:calc((100vh - 70px) / (var(--bw-z) - .2)); }   /* two panels need room: a little less zoom than one column */
 .ob:not(.ob-K1) .ob-main:has(> .ob-tag + .ob-lgrid .ob-zones){ zoom:calc(var(--bw-z) - .2); padding-bottom:calc(140px / (var(--bw-z) - .2)); }
-.ob:not(.ob-K1) .ob-read > .ob-story{ font-size:calc(var(--fs) * 1.35); }
+.ob:not(.ob-K1) .ob-read > .ob-story{ font-size:calc(var(--fs) * 1.35) !important; }
+/* a short Chromebook tab (under 720 px tall): tighter strip and padding so the work never hides under the bottom bar */
+@media (max-height:720px){ .ob:not(.ob-K1) .ob-main:has(> .ob-zones){ padding-top:6px; gap:6px; } .ob:not(.ob-K1) .ob-now{ padding:6px 14px; } .ob:not(.ob-K1) .ob-now .ob-noww{ font-size:var(--fs); } .ob:not(.ob-K1) .ob-work{ padding:8px 12px; gap:8px; min-height:0; } .ob:not(.ob-K1) .ob-read{ padding:12px 16px; gap:10px; } }
 .ob:not(.ob-K1) .ob-main > .ob-zones{ flex:1 1 auto; column-gap:32px; }
 .ob:not(.ob-K1) .ob-read > .obk-q{ text-align:left; } .ob:not(.ob-K1) .ob-read > .obk-say{ font-size:calc(var(--fs) * 1.4); line-height:1.35; }
 .ob:not(.ob-K1) .ob-do:has(> .obk-why) > .obk{ zoom:.75; }
