@@ -1,0 +1,31 @@
+# G2-MATH.NUM: Grade 2 number sense (MATH.NUM.L03.01-.02), Round 2 unit plan
+
+**What the HoS asked for, in his words:** "Easy and fun for kids, based on real methods that actually teach ... colorful visuals ... boys learning and producing: building, explaining, solving. Every screen should look different."
+**The one-line check for this unit:** a Grade 2 boy PAIRS things up to tell odd from even, then uses the ONES DIGIT; he SKIP COUNTS by 5s, 10s and 100s, past 100, and names the jump.
+
+Boy's order = id order (.01 then .02). Retrieval: Gr 1 ten frame and counting by 2s (.01); .01's "ones digit" and Gr 2 blocks (.02).
+
+| | **L03.01 Odd or even** | **L03.02 Skip count by 5s, 10s, 100s** |
+|---|---|---|
+| **What an expert does** | Pairs things up and looks for one left over; for a big number, looks only at the ones digit | Finds the jump (what changes: ones, tens or hundreds), adds it again, and crosses 100 correctly (95 → 100, not 910) |
+| **Method** | Concrete (ten-frame seats in pairs) → picture (number line by 2s) → abstract (ones digit); the 21 mistake as the one judging card | Three rising levels (5s, 10s, 100s), each I do / we do in learn, you do in Try it; concrete 10s with blocks |
+| **Style** | `mission` (Rebbe's job: pair up chavrusas) | `levels` |
+| **Hook** | `predict` · 9 boys drawn: will every boy get a partner? | `guess` · Zaidy's 9 nickels in the pushka: about how many cents? |
+| **Learn** | 1 tenframe: seat 9 boys two by two (picture of 9 boys in pairs). 2 hop by 2s to 10. 3 Who's right: 21 odd or even (Moshe: even, it starts with 2; Eli: odd, it ends in 1). 4 chant: "0, 2, 4, 6, 8: even numbers pair up great! 1, 3, 5, 7, 9: one is left to wait in line!" | 1 hop 5 nickels by 5s. 2 tiles 90, 95, 100, 105 (extra 910). 3 chant (5s ones, 10s tens, 100s hundreds) + findall: the numbers you say by 10s from 70. 4 hop by 100s from 200 to 600 |
+| **Try it** | 1 storymap: pairs and left over for classes of 12 and 15 (6, 0, 7, 1; extra 5). 2 sort: odd and even sides of Chaim's street (21 34 45 56 70 89). 3 findall: odd seats in the hundreds (105 347 563). 4 tiles: chairs by 2s from 30 (extras 35, 33) | 1 hop: 85¢ + 3 nickels = 100. 2 blocks: 7 bags of 10 rugelach = 70. 3 order: boxes of 100 seforim, 300-600 (extras 510, 3100). 4 sort: what is each count's jump (5s / 10s / 100s, 2 cards each, including 95-100-105 and 90-100-110) |
+| **Making screens** | tenframe, hop, storymap, tiles: 4 | hop, tiles, hop, hop, blocks, order: 6 |
+| **Judging** | 1 (the 21 Who's right) | 0 |
+| **Song** | chant | chant |
+
+## Variety check
+- Styles mission / levels; hooks predict / guess (a drawn class / a coin); first Try it storymap / hop; Try orders storymap-sort-findall-tiles / hop-blocks-order-sort.
+- Who's right in 1 of 2 lessons; no mistake activity; no "Challenge" or "Mistake Detective".
+- Each lesson: Try it kinds all different; sort + match 1; a model he works with (ten frame, number lines, blocks).
+
+## Which check question each part teaches
+- **L03.01** "Is n odd or even?" (n 1-60; a picture of n shoes when n ≤ 12): learn 1 (pairs), learn 2 (evens by 2s), Who's right + chant (ones digit), Try 1-4.
+- **L03.02** "Skip count by s: a, a+s, a+2s, ?" (s 5, 10 or 100; by 10s up to 150, so it can cross 100; by 100s up to 800): learn 1-4 (each level), Try 1 (5s past 100), Try 2 (10s), Try 3 (100s), Try 4 (find the jump first).
+No check question is unfair.
+
+## Visual support
+`docs/visual-plans/MATH.NUM.L03.md`.
