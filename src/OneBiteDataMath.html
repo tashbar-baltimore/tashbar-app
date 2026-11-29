@@ -629,12 +629,12 @@ K('MATH.MEAS.L03.02',[
 
 /* NEW LESSONS ROUND 2, row G2-MATH.MEAS (HoS 2026-11-29; plan: docs/lesson-redesign/plans/G2-MATH.MEAS.md). Grade 2 length: measure from 0, then how much longer. */
 N('MATH.MEAS.L03.01',{ style:'workshop', today:'Measure from 0 in inches and centimeters',
-  hook:{ kind:'puzzle', pic:'✏️', m:{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']]}, t:'Yaakov\'s pencil ends at the *7*. It starts at the 1.', q:'How long is his pencil?', o:['7 inches','6 inches','8 inches'],
+  hook:{ kind:'puzzle', pic:'✏️', m:{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']]}, t:'Yaakov\'s pencil starts at the 1. It ends at the *7*.', q:'How long is his pencil?', o:['7 inches','6 inches','8 inches'],
     pay:'*6 inches*! Count the spaces. Or slide it to *0*.' },
   learn:[
     { t:'Line it up at *0*. Read the number at the *end*.', m:{type:'ruler', unit:'in', to:8, objs:[[0,6,'pencil']], arrow:6} },
-    { t:'Each *inch* is one space. Count spaces, not lines.', m:{type:'ruler', unit:'in', to:10, objs:[[2,5,'eraser']]},
-      act:{type:'hop', start:2, add:3, unit:1, from:0, to:10, land:true, q:'Dovi\'s eraser starts at the 2. It is 3 inches long.', say:'Where does the eraser *end*? Tap that number.', how:'Hop one space for each inch: 3 spaces from the 2.'} },
+    { t:'Each *inch* is one space. Count spaces, not lines.',
+      act:{type:'hop', start:2, add:3, unit:1, from:0, to:8, land:true, q:'Dovi\'s eraser starts at the 2. It is 3 inches long.', say:'Where does the eraser *end*? Tap that number.', how:'Hop one space for each inch: 3 spaces from the 2.'} },
     { t:'A *centimeter* is tiny. One small cube is 1 cm.', m:{type:'ruler', unit:'cm', to:20, objs:[[0,15,'pencil']]},
       act:{type:'blocks', n:15, q:'Yaakov\'s pencil is 15 cm long.', say:'Build 15 cm with rods and cubes.', how:'A rod is 10 cm long. Then add 5 cubes: 1 cm each.'} },
     { t:'Show *1 inch* and *1 centimeter* with your fingers.', m:{type:'move', t:'1 inch: the top of your thumb. 1 centimeter: your pinky nail!'} } ],
