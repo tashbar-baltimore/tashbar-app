@@ -10,18 +10,18 @@ Rules: `docs/VISUAL-SUPPORT.md`. Unit plan: `docs/lesson-redesign/plans/G2-MATH.
 
 | # | What the boy must picture | Visual he works with | Priority |
 |---|---|---|---|
-| V1 | How many sides and corners a shape has | Drawn shapes with a dot on every corner; the first one has its sides numbered (I do), the rest he counts himself | **HIGH** |
-| V2 | A shape name stands for a number of sides (tri, quad, penta, hexa) | The name built from its code part right beside the drawn shape | **HIGH** |
+| V1 | How many sides and corners a shape has | Drawn shapes with a dot on every corner; he counts them himself | **HIGH** |
+| V2 | A shape name stands for a number of sides (tri, quad, penta, hexa) | The code chant, then the name built from its code part beside a drawn shape | **HIGH** |
 | V3 | A square: 4 equal sides AND 4 square corners, even when turned | Shapes with the math marks: tick marks for equal sides, little boxes for square corners | **HIGH** |
-| V4 | R rows and C columns of equal squares | A colored grid, one color per row, beside a number line he hops row by row | **HIGH** |
-| V5 | Running total row by row (not rows + columns) | The same grid beside boxes "After row 1 / 2 / 3" he fills in | MEDIUM |
+| V4 | R rows and C columns of equal squares | A colored grid, one color per row: a row-by-row sum he builds, then a number line he hops row by row | **HIGH** |
+| V5 | Count row by row, not rows + columns | The sum tiles include the rows + columns mistake (+ 2, = 6) | MEDIUM |
 
-## 3. Where each one is built
-- V1: learn 1 (numbered pentagon, he counts the corners), Try 1 (ten drawn shapes; he finds the 4-sided ones), Try 2 (the L-shape: 6 sides).
-- V2: learn 2 (hexagon + code chant + he builds "hexagon").
-- V3: learn 3 (square with marks; he sorts square / not a square, including a turned square).
-- V4: learn 4 (3 × 4 grid, hop 4s), Try 3 (4 × 5 tray grid, hop 5s).
-- V5: Try 4 (3 × 5 sukkah-wall grid, totals 5, 10, 15; 8 is the rows + columns trap).
+## 3. Where each one is built (the lesson as shipped)
+- V1: learn 1 (a drawn triangle and pentagon; he counts and fills in sides and corners), Try 1 (ten drawn shapes; he finds the 4-sided ones), Try 3 (the L-shape: 6 sides, counted round the bend).
+- V2: learn 2 (the code chant), Try 2 (he names the house shape: penta + gon).
+- V3: learn 3 (square with marks; he hears the rule and taps the turned square among a rectangle and a rhombus), Try 4 (new shapes: square or not, by the marks).
+- V4: learn 4 (2 × 4 grid; he builds 4 + 4 = 8), Try 5 (4 × 5 sukkah-wall grid read from the picture; he hops 5s, once per row).
+- V5: learn 4's extra tiles (+ 2, = 6) show the rows-plus-columns mistake.
 
 ## 4. Book / question / fact mismatches
 None found. The check question's grid picture (rows of yellow squares) matches its words; every grid in the lesson has 2–4 rows and 2–5 columns like the check questions.
