@@ -31,6 +31,7 @@ On 3D: "Not a tacky, silly little kindergarten thing. When a concept is being ta
 PART A0. THE PROBLEMS WE KEEP HITTING (read every line before you plan)
 ==================================================================
 Each was found in real lessons. Next to each: the rule that stops it.
+THE AUTOMATIC CHECK NOW ENFORCES THE WORST OF THESE (tests/lib/obquality.js, HoS 2026-11-29): a Round 2 lesson cannot go live if it has fewer than 2 real making screens (realmake), a hop, order strip or tiles twice (capped), a wrapper word (code, secret, mission, detective, expert) 3 or more times (gimmick), K-3 word-part codes or school words (words), or, across its unit, a hop, a guess-button hook or a chant two lessons in a row (hoprepeat, guessrepeat, chantrepeat), or order strips in more than a third of the unit (ordermix). Passing the check is the floor, not the goal: everything else here still applies.
  1. ONE ROUTINE (Round 1): 250 lessons became hook, match, sort, "Who's right?", "Mistake Detective"; sort and match were 45% of everything. Stop: A1, A5, A6.
  2. A NEW ROUTINE (Round 2, first 3 lessons): the number-line frog hop in all 3 lessons (twice in one); "put them in order" strips and word tiles in most; every screen a card on the left and tap-tiles on the right; every hook a 2-3 button guess. Stop: A5 (the CAPPED list), A6.
  3. CHECKLIST FILLER: a chant card in every K-3 lesson because the quality gate asks for "a song or move", written as rhyming text with music-note icons that nobody sings ("Tri is 3: a triangle!", "By 5s: add 5!"). Stop: A8.
@@ -106,7 +107,7 @@ Give a NEW fresh agent the screen pictures (docs/screens/...) of every lesson in
 
 A7. ONE REAL SETTING, NO GIMMICK WRAPPERS (problem 4)
 - Each lesson lives in one real moment from a frum boy's life (the sukkah, the siyum, the pushka, a chavrusa, Bubby's kitchen, the shul, the bus to yeshiva), with a wide mix of Ashkenazi and Sefardi names, modest, warm, kosher food.
-- The lesson style (build, case, story, workshop, discover, levels, teachback, mission, immersive) shapes WHAT HAPPENS, not the words. Do not pour a theme word ("code", "secret", "mission", "detective", "level", "challenge", "expert") through the text: at most once per lesson, and never in the help boxes.
+- The lesson style (build, case, story, workshop, discover, levels, teachback, mission, immersive) shapes WHAT HAPPENS, not the words. Do not pour a theme word ("code", "secret", "mission", "detective", "expert", "level", "challenge") through the text: at most twice per lesson (the check fails a third), and never in the help boxes.
 - No two lessons in a row share a setting or a wrapper idea.
 
 A8. SONG OR MOVE: ONLY WHEN IT HELPS (problem 3)
