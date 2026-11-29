@@ -83,3 +83,20 @@ REQUIRED and fixed:
 3. .02 Show me 1 showed a July calendar for Shavuos: the shared keyword picture for calendar/week/month/year (src/Pictures.html) is now 🗓️ (no date on it) instead of 📅 (which shows July 17), for every lesson.
 4. .02 learn 1 table's last row sat under the Next bar → the street row is gone (street is taught by Who's right and the chart), so "Sunny Day juice" shows.
 Optional taken: the chart's How line 1 is "Find a special name for each plain word."
+
+## Lesson review round 3 (a new fresh reviewer, the last round)
+No wrong answer key; nothing below 3. REQUIRED and fixed: .02 Show me 3 and retry 3 printed their answer (only the right word was capitalized / small) → both now show every word in small letters ("our family drove to lakewood for purim." Which word stays small? / Which word needs a capital? jerusalem, city, street); .02 done line said all names of things get capitals → "*Special names* of holidays, places and things get capitals." Optional taken: .03 learn 3 card no longer says "comma" above the question ("ends with the same mark as the *greeting*"); .02 find-all uses a new brand (crunchy time pretzels) so he applies the rule instead of copying learn 1.
+| # | Point | .02 R1 | R2 | R3 | .03 R1 | R2 | R3 |
+|---|---|---|---|---|---|---|---|
+| 1 | Goal | 4 | 4 | 4 | 2 | 3 | 4 |
+| 2 | Method | 4 | 4 | 4 | 4 | 4 | 4 |
+| 3 | Progression | 4 | 4 | 4 | 3 | 4 | 4 |
+| 4 | Thinking | 3 | 4 | 4 | 3 | 3 | 3 |
+| 5 | Mistakes used well | 3 | 4 | 4 | 3 | 4 | 4 |
+| 6 | Age fit and supports | 4 | 4 | 4 | 4 | 4 | 4 |
+| 7 | Taught then asked | 4 | 5 | 5 | 4 | 5 | 5 |
+| 8 | Correct and clear | 1 | 4 | 3 → fixed | 4 | 5 | 4 |
+| 9 | Warm | 5 | 4 | 4 | 5 | 5 | 5 |
+| 10 | Variety and real making | 4 | 4 | 4 | 3 | 4 | 3 |
+| 11 | Visuals | 3 | 3 | 3 | 4 | 3 | 4 |
+| | Fun | 3 | 3 | 3 | 3 | 3 | 3 |
