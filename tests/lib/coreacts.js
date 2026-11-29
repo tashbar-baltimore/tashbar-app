@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'clock'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'clock'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, clock: { type: 'clock', h: 13, m: 0 } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' }, clock: { type: 'clock', h: 13, m: 0 } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
@@ -93,6 +93,44 @@ module.exports = async function (pg, shots) {
       if (!/\+30 minutes/.test(OBK.view(e, es, {})) || !/ckc-arc/.test(OBK.view(e, es, {}))) out.bad.push('clock: elapsed shows no +30 minutes counter or no shaded arc');
       const ej = OBK.judge(e, es); if (ej.ok || !/30 minutes.*15 minutes more/.test(ej.msg)) out.bad.push('clock: an elapsed miss did not say how far he went and how far to go (' + ej.msg + ')');
       OBK.tap(e, es, 'drag', '45'); if (!OBK.judge(e, es).ok) out.bad.push('clock: a drag to 45 minutes later was not accepted'); }
+    /* write: fair answers pass and bad ones are refused (two strict reviews, 2026-11-29); every miss says what to do */
+    { const W = OBK.types.write, kite = { type: 'write', what: 'GIST', q: 'Write the GIST.', min: 6, max: 18, model: "Shimon's kite got stuck in a tree, and his brother helped get it down.",
+        keys: [{ neg: false, w: ['kite', 'kit'], tip: 'Look again: name it.' }, { neg: false, w: ['stuck', 'caught', 'tangled', 'trapped', 'in a tree', 'in the tree', 'from the tree', 'out of the tree', 'into a tree'], tip: 'Look again: add the problem.' },
+          { w: ['brother', 'Yehuda', 'boys', 'help', 'pole'], tip: 'Look again: who helped?' }, { w: ['down', 'got it', 'get it', 'free', 'flew', 'again', 'rescue', 'out of the tree', 'from the tree'], tip: 'Look again: add the end.' }] };
+      const judge = (d, t) => { const s = OBK.init(d); s.text = t; const r = W.judge(d, s) || {}; return { ok: !!(s.selfOk && !s.coach), soft: !!r.soft && !s.coach, msg: r.msg }; };
+      ["Shimons kite got stuck in a tree and Yehuda got it down.", "Shimon’s kite got stuk in a tre and his bruther helpt get it down.", "Yehuda helped free Shimon's stuck kite.", "Shimon's kite was trapped up high until Yehuda rescued it.",
+        "Shimon couldn't reach his kite in the tree, so his brother got it.", "Shimon got his kite back from the tree with Yehuda's help.", "The kite got stuck, Yehuda got the kite down, and Shimon flew the kite again."]
+        .forEach(t => { const r = judge(kite, t); if (!r.ok) out.bad.push('write: a fair answer was refused: "' + t + '" (' + r.msg + ')'); });
+      ["kite, tree, shed, pole, brother, afternoon", "kite tree brother kite tree brother", "I like to fly my kite near a tree with my brother.", "Shimon's kite got stuck in a tree and he never flew it again.",
+        "Shimon's kite got stuck in a tree and his brother could not help.", "Shimon's kite got stuck in a tree for a few minutes.", "Shimon got his kite back from his brother."]
+        .forEach(t => { const r = judge(kite, t); if (r.ok) out.bad.push('write: a wrong answer was marked right: "' + t + '"'); else if (!/look|try|write/i.test(r.msg || '')) out.bad.push('write: a miss must say what to do ("' + r.msg + '")'); });
+      { const s = OBK.init(kite); s.text = 'Shimon got his kite back from his brother.'; const a = W.judge(kite, s), b = W.judge(kite, s);
+        if (!a.soft || !b.soft || !s.compare || s.misses !== 2) out.bad.push('write: a missing idea must coach (soft, counted as a try), and after 2 tries show one good way to compare');
+        const j = OBK.init(kite); j.text = 'asdf asdf asdf qwer qwer qwer'; W.judge(kite, j); W.judge(kite, j); if (W.tap(kite, j, 'self', '1') === 'ok') out.bad.push('write: junk must never finish with "Mine says it all"');
+        const g = OBK.init(kite); g.text = kite.model; const r = W.judge(kite, g); if (r.ok || !g.compare || !g.selfOk) out.bad.push('write: even a complete answer is checked by the boy against one good way, never marked right by key words alone');
+        const g2b = OBK.init(kite); g2b.text = kite.model; W.judge(kite, g2b); g2b.text = 'asdf qwer zxcv'; if (W.tap(kite, g2b, 'self', '1') === 'ok') out.bad.push('write: changing the words after Check must take away "Mine says it all"');
+        const nm = OBK.init(kite); nm.text = "Shimon's kite got stuck in a tree."; W.judge(kite, nm); W.judge(kite, nm); if (nm.selfOk) out.bad.push('write: an answer still missing a part must never be offered "Mine says it all"');
+        if (W.tap(kite, g, 'self', '1') !== 'ok') out.bad.push('write: "Mine says it all" must finish a complete answer'); }
+      ["Shimon's kite got stuck in a tree, and Yehuda got it", "Shimon's kite got stuck in a tree and his brother used a pole to get"].forEach(t => { const s = OBK.init(kite); s.text = t; try { W.judge0(kite, s); } catch (e) { out.bad.push('write: Check crashed on an answer with no end mark: "' + t + '" (' + e + ')'); } });
+      ["Shimon's kite got stuck in a tree, and his brother almost got it down.", "Shimon's kite got stuck in a tree, and they never got it back.", "Kite. Stuck. Tree. Got it down.", "asdf kite stuck tree got it down qwer zxcv"]
+        .concat(["Kite stuck, asked Yehuda, got a pole, pulled it down, flew it again", "blah blah kite stuck in a tree, got it down"])
+        .forEach(t => { if (judge(kite, t).ok) out.bad.push('write: a wrong or junk answer was offered the finish: "' + t + '"'); });
+      if (!judge(kite, "Shimon's kite got stuck in a tree, and his brothr helped get it down.").ok) out.bad.push('write: the slip "brothr" must still count as brother');
+      { const f4 = OBK.init(kite); f4.text = 'Shimon got his kite back from his brother.'; for (let i = 0; i < 4; i++) W.judge(kite, f4); f4.over = true;
+        const v = W.view(kite, f4, {}); if (/Another good way/.test(v) || /cka-out lit[^>]*>[^<]*<b class="cka-wrt">Your/.test(v)) out.bad.push('write: after a 4th miss his words must not look right (no green box, no "Another good way")'); }
+      ['kite stuck tree brother got it down the a', 'kite stuck they got it down a a'].forEach(t => { if (judge(kite, t).ok) out.bad.push('write: a word list padded with small words was offered the finish: "' + t + '"'); });
+      { const c = OBK.init(kite); c.text = 'Shimon got his kite back from his brother.'; W.judge(kite, c); W.judge(kite, c); c.text = kite.model; const r1 = W.judge(kite, c), r2 = W.judge(kite, c);
+        if (r2.ok === false || !c.selfOk || c.misses !== 3) out.bad.push('write: a word-for-word copy, twice, must never fail him: he may finish, and it counts one try');
+        const nc = OBK.init(kite); nc.text = 'Shimon got his kite back from his brother.'; W.judge(kite, nc); W.judge(kite, nc); nc.text = "Shimon's kite got stuck in a tree, and Yehuda helped get it down."; const n1 = W.judge(kite, nc);
+        if (/word for word/.test(n1.msg || '') || !nc.selfOk) out.bad.push('write: a near copy in his own words was called a copy');
+        const q = OBK.init(kite); q.text = kite.model; W.judge(kite, q); if (!/data-obk="hearq"/.test(W.view(kite, q, {}))) out.bad.push('write: the compare question needs its read-aloud button'); }
+      { const o = OBK.init(kite); o.text = "Shimon's kite got stuck in a tree and his brother helped him get it down."; W.judge(kite, o); W.tap(kite, o, 'self', '0'); const r1 = W.judge(kite, o), r2 = W.judge(kite, o);
+        if (r1.ok === false || r2.ok === false || /word for word|your way/i.test((r1.msg || '') + (r2.msg || '')) || !o.selfOk) out.bad.push('write: his own words, checked again after "Let me fix mine", were called a copy'); }
+      { const k = OBK.init(kite); k.text = 'kite stuck'; for (let i = 0; i < 3; i++) W.judge(kite, k); if (!k.compare) out.bad.push('write: after 3 soft notes he must see one good way as help'); }
+      { const h = OBK.init(kite); h.text = 'קייט נתקע בעץ'; const r = W.judge(kite, h); if (!/English/.test(r.msg || '')) out.bad.push('write: a Hebrew answer must be asked for in English'); }
+      const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
+      ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
+      if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
       evidence: [{ type: 'evidence', q: 'Which sentence shows Dovid was surprised?', p: ['Dovid walked to shul.', 'Dovid gasped.', 'He sat down.'], a: 1, look: 'how Dovid felt' }, ['sent', 0], [['sent', 1]]],
@@ -117,6 +155,7 @@ module.exports = async function (pg, shots) {
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
       fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
       fbarCut: [{ type: 'fbar', cut: 4, a: 1, shape: 'pie' }, null, 'fb'], fbarEq: [{ type: 'fbar', eq: [1, 2], d: 4 }, null, 'fb'], fbarShade: [{ type: 'fbar', d: 6, a: 4 }, null, 'fb'],
+      write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'],
       clock: [{ type: 'clock', h: 7, m: 35 }, null, 'ck'], clockAdd: [{ type: 'clock', h: 2, m: 15, add: 45 }, null, 'ck'] };
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
     /* one tap toward solving the current screen of one of the new kinds */
@@ -130,6 +169,11 @@ module.exports = async function (pg, shots) {
       if (f[2] === 'tl') { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (s.sel !== j) return click(Q('.cka-tle[data-obk=ev][data-k="' + j + '"]')) ? 'event' : 'no event';
         if (wrongOnce && !s.__w) { s.__w = 1; return click(Q('.cka-tlc[data-obk=card][data-k="' + ((d.events[j][1] + 1) % 2) + '"]')) ? 'wrong' : 'no card'; }
         return click(Q('.cka-tlc[data-obk=card][data-k="' + d.events[j][1] + '"]')) ? 'card' : 'no card'; }
+      if (f[2] === 'wr') { const box = Q('.cka-wrin'); if (!box) return 'no writing box';
+        if (s.compare && s.selfOk && box.value === d.model) return click(Q('[data-obk=self][data-k="1"]')) ? 'self' : 'no "Mine says it all" button';
+        const want = wrongOnce && !s.__w ? 'Water is good.' : d.model; if (box.value !== want) { box.value = want; box.dispatchEvent(new Event('input', { bubbles: true })); return 'type'; }
+        if (!Q('.ob-foot [data-obk=check]:not([disabled])')) return 'no check: typing did not turn the Check button on';
+        if (want !== d.model) { s.__w = 1; click(Q('.ob-foot [data-obk=check]')); return 'wrong'; } return chk(); }
       if (f[2] === 'fb') { const rel = () => { const v = d.x[0] * d.y[1] - d.y[0] * d.x[1]; return v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq'; }, B = d.x ? [d.x, d.y] : d.eq ? [[d.eq[0] * d.d / d.eq[1], d.d]] : [[d.a, d.d || d.cut]];
         if (d.cut && s.n[0] !== d.cut) return click(Q('[data-obk=cut][data-k="' + (s.n[0] < d.cut ? 1 : -1) + '"]')) ? 'cut' : 'no cut';
         const extra = wrongOnce && !s.__w && !d.x ? 1 : 0;   /* the wrong try for one bar: one part too many, then Check; after the miss, take it back */
@@ -184,6 +228,7 @@ module.exports = async function (pg, shots) {
                     { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } } ,
                     { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
                     { do: ['fbarCut', 'cloze'], your: ['fbarEq', 'order', 'fbarShade', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } },
+                    { do: ['write', 'cloze'], your: ['order', 'write', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['clock', 'cloze'], your: ['clockAdd', 'order', 'clock', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
@@ -219,9 +264,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'clock'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'clock'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars and the clock (set the hands, elapsed time) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way) and the clock (set the hands, elapsed time) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
