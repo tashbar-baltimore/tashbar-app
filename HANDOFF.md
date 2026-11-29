@@ -9,3 +9,6 @@ Plan (area): "Covers a shape with unit squares, then counts or multiplies" (MATH
 - picture: m:{type:'area', ...} draws the tiled shape with its side labels.
 - Real lesson: a MATH.MEAS area lesson (find one where the boy only reads a number); show it there.
 Next: read MATH.MEAS / MATH.GEO area lessons and the 'rect' model (src/OneBite.html MODELS2), then build T.area.
+
+Done (15:55 UTC): T.area built (rect + shape, count/multiply/none, picture), tests registered, MATH.MEAS.L04.01 watch picture + do[0]; pictures looked at both sizes; wishlist DONE.
+Next: full tests, fresh review, docs/screens/kit-area, PR.

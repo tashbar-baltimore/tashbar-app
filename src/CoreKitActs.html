@@ -1232,6 +1232,7 @@
     if (rows) rows.forEach(function (r, y) { r.split('').forEach(function (ch, x) { if (ch === 'x') o.push(y * 100 + x); }); });
     else for (var y = 0; y < d.h; y++) for (var x = 0; x < d.w; x++) o.push(y * 100 + x);
     return o; }
+  function arOne(u) { u = S(u); return /feet$/.test(u) ? u.replace(/feet$/, 'foot') : /inches$/.test(u) ? u.replace(/inches$/, 'inch') : u.replace(/s$/, ''); }   /* square feet -> square foot */
   function arDims(d) { return isArr(d.shape) ? { w: S(d.shape[0]).length, h: d.shape.length } : { w: d.w, h: d.h }; }
   function arOpts(d) { var n = arCells(d).length, D = arDims(d);
     if (isArr(d.o)) return d.o.map(S);
@@ -1270,11 +1271,11 @@
       g += '</div>';
       var unitS = d.unit_side ? ' ' + E(d.unit_side) : '';
       if (d.sides && !isArr(d.shape)) g = '<div class="cka-arw"><div class="cka-ars top">' + D.w + unitS + '</div><div class="cka-arm">' + g + '<div class="cka-ars side">' + D.h + unitS + '</div></div></div>';
-      var key = d.unit ? '<p class="cka-ark"><span class="cka-ac on mini" aria-hidden="true"></span> = 1 ' + E(String(d.unit).replace(/s$/, '')) + '</p>' : '';
+      var key = d.unit ? '<p class="cka-ark"><span class="cka-ac on mini" aria-hidden="true"></span> = 1 ' + E(arOne(d.unit)) + '</p>' : '';
       if (still) return '<div class="cka-arwrap still" role="img" aria-label="' + E(T.area.label(d) + (d.unit ? ', ' + cells.length + ' ' + d.unit : '')) + '">' + g + key + '</div>';
       var low = '';
       if (s.phase === 'tile') low = '<p class="obk-note" aria-live="polite">' + (done ? 'Keep covering. No gaps!' : 'Tap a square to lay a mat.') + '</p>';
-      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts">' + s.order.map(function (o, j) {
+      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
           return '<button class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && o === arAns(d) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + E(o) + '</button>'; }).join('') + '</div>';
       return '<div class="cka-arwrap' + (s.ok ? ' lit' : '') + '">' + g + key + low + '</div>'; },
     tap: function (d, s, act, k) { var cells = arCells(d);
@@ -1294,7 +1295,7 @@
     '.cka-ac.bt{border-top:3px solid #1F2A44}.cka-ac.bb{border-bottom:3px solid #1F2A44}.cka-ac.bl{border-left:3px solid #1F2A44}.cka-ac.br{border-right:3px solid #1F2A44}' +
     '.cka-ac.on{background:#7CAE5B;background-image:linear-gradient(135deg,rgba(255,255,255,.18) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.18) 75%,transparent 75%);background-size:12px 12px;box-shadow:inset 0 0 0 2px #5E8F44}' +
     '.cka-ac:focus-visible{outline:3px solid #E0AE4F;outline-offset:-3px}.cka-ac.mini{display:inline-block;width:20px;height:20px;vertical-align:middle;border:0}' +
-    '.cka-ark{margin:0;font-weight:800;font-size:15px;color:#2E3B57}.cka-arq{margin:4px 0 0;font-size:19px;font-weight:900;color:#1F2A44;text-align:center}' +
+    '.cka-areq .obk-opt{white-space:nowrap;font-size:18px;padding-left:10px;padding-right:10px}.cka-ark{margin:0;font-weight:800;font-size:15px;color:#2E3B57}.cka-arq{margin:4px 0 0;font-size:19px;font-weight:900;color:#1F2A44;text-align:center}' +
     '.cka-arw{display:inline-flex;flex-direction:column;align-items:center}.cka-arm{display:flex;align-items:center;gap:8px}.cka-ars{font-weight:800;font-size:15px;color:#2E3B57}.cka-ars.top{margin-bottom:4px}' +
     '.cka-arwrap.lit .cka-ar{box-shadow:0 0 0 4px rgba(63,163,107,.3)}.cka-arwrap.still .cka-ac{width:30px;height:30px}.cka-arwrap.still .cka-ar{grid-template-columns:repeat(var(--aw),30px);grid-auto-rows:30px}' +
     '@media (max-width:480px){.cka-ar{grid-template-columns:repeat(var(--aw),minmax(36px,44px))}}';
