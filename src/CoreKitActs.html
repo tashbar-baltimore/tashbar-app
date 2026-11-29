@@ -747,7 +747,7 @@
       var fit = function () { try { if (!st.isConnected) return; var foot = document.querySelector('.ob-foot'), ctl = [].slice.call(root.querySelectorAll('.obk button[data-obk]:not([data-obk=turn])')), h0 = +st.getAttribute('data-h'), mn = d.model === 'blocks' ? 190 : 170;
         if (foot && ctl.length && h0) { var ft = foot.getBoundingClientRect().top, lo = Math.max.apply(null, ctl.map(function (b) { return b.getBoundingClientRect().bottom; })), cur = st.offsetHeight, sc = st.getBoundingClientRect().height / (cur || 1) || 1;   /* the player may scale the whole screen up: work in layout px */
           if (lo > ft - 6 && cur > mn) { var nh = Math.max(mn, cur - (lo - ft + 10) / sc); if (nh >= cur) return; s.fitK = nh / h0; st.style.height = Math.round(nh) + 'px'; st.querySelector('.s3-fit').style.transform = 'scale(' + s.fitK + ')'; } } } catch (x) {} };
-      if (d.model !== 'box') { fit(); setTimeout(fit, 60); setTimeout(fit, 300); }   /* the box has nothing under it, and its faces must stay 44 px */
+      if (d.model !== 'box') { fit(); setTimeout(fit, 60); setTimeout(fit, 300); setTimeout(fit, 900); }   /* the box has nothing under it, and its faces must stay 44 px */
       var g = null, dragged = false;
       st.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('button')) return; g = { x: e.clientX, y: e.clientY, rx: s.rx, ry: s.ry, id: e.pointerId }; dragged = false; });
       st.addEventListener('pointermove', function (e) { if (!g || e.pointerId !== g.id) return; var dx = e.clientX - g.x, dy = e.clientY - g.y;

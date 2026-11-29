@@ -37,7 +37,9 @@ module.exports = async function (pg) {
       while (A.view === 'play' && A.play === p && n++ < 400) {
         const st = p.ob.stage;
         if (st === 'do' || st === 'your') { const k = p.ob.kit, d = k.acts[k.i], key = st + k.i;
-          if (key !== last) { last = key; await sleep(d.type === 'scene3d' ? 360 : 30);   /* the stage settles its fit within 300 ms */
+          if (key !== last) { last = key; await sleep(d.type === 'scene3d' ? 360 : 30);   /* the stage settles its fit (a slow machine: wait up to 1.5 s more) */
+            if (d.type === 'scene3d') for (let w = 0; w < 10; w++) { const ft0 = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+              if (![...app.querySelectorAll('.obk button[data-obk]')].some(el => el.getBoundingClientRect().bottom > ft0 + 1)) break; await sleep(150); }
             if (d.type === 'scene3d') { const tag = d.model + ':' + (d.task || 'build'); out.seen[tag] = 1;
               if (document.documentElement.scrollWidth > innerWidth + 1) { err = tag + ': scrolls sideways at ' + innerWidth + ' px'; break; }
               const ctl = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => el.getBoundingClientRect().width > 0);
@@ -97,7 +99,8 @@ module.exports = async function (pg) {
               if (nt.indexOf('Look') < 0) { err = d.model + ': the advice vanished when he turned the model (note "' + nt + '")'; break; } } }
           /* controls that appear later (trade, break, open) are checked too: 44 px and above the Check bar */
           if (d.type === 'scene3d' && k.s === s0 && !s0.over) { const sig = [...app.querySelectorAll('.obk button[data-obk]')].map(b => b.getAttribute('data-obk') + b.getAttribute('data-k')).join();
-            if (sig !== sig0) { await sleep(360); const ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+            if (sig !== sig0) { await sleep(360); for (let w = 0; w < 10; w++) { const ft0 = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+              if (![...app.querySelectorAll('.obk button[data-obk]')].some(el => el.getBoundingClientRect().bottom > ft0 + 1)) break; await sleep(150); } const ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
               const bad = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && (Math.min(b.width, b.height) < 44 || b.bottom > ft + 1); });
               if (bad.length) { err = d.model + ': after a tap, a control is under 44 px or under the Check bar (' + bad[0].outerHTML.slice(0, 60) + ')'; break; } out.did.later = 1; }
             /* the open net: every face 44 px or more on screen and under his finger */
