@@ -41,3 +41,6 @@ REQUIRED and fixed: (1) the hop's 10 land buttons wrapped under the Check bar (b
 Also: the story days are in order (Monday 72, Tuesday 67).
 The 3s: progression, mistakes used well, age fit, taught then asked, correct and clear (all for the fixed items above), visuals (number tiles and blocks, no new pictures), fun.
 Real making: blocks, write. Judging: 1.
+
+## Bored-boy test (A6) and fixes
+Shared with 2+ other lessons: the right-hand boy always wins Who's right; reused names (Yehuda, Avi, Ezra); a stand/jump-style move; the 40-50 strip twice in this lesson; app-wide layout (hook, done screen, screen order). Fixed: the right answer is on the left (Gavriel 30 / Meir 20); Rabbi Toledano's class; the move is thumbs down / thumbs up; the halfway card uses 30-40 (35). Kept: blocks, findall and write are the right tools (build the rounded number, find the ones that round, explain why).

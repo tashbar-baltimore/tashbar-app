@@ -1143,16 +1143,16 @@ B['MATH.PV.L04.01']={ band:'B23', pic:'🎈', today:'Round to the nearest 10 or 
 
 /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G3-MATH.PV.md */
 N('MATH.PV.L04.01',{ style:'story', today:'Round to the nearest 10 or 100',
-  hook:{ kind:'notice', pic:'🥫', t:'Yehuda\'s class collects cans of food for Shabbos. They have 47.',
+  hook:{ kind:'notice', pic:'🥫', t:'Rabbi Toledano\'s class collects cans of food for Shabbos. They have 47.',
     m:{type:'tiles', w:['40','41','42','43','44','45','46','47','48','49','50'], hi:[7]},
     q:'Is 47 nearer to 40 or to 50?',
     pay:'*50*! 47 is 3 from 50 and 7 from 40. About 50 cans.' },
   learn:[
     { t:'*Rounding* finds the nearer ten. Monday they have 72 cans.', m:{type:'tiles', w:['70','71','72','73','74','75','76','77','78','79','80'], hi:[2]},
       act:{type:'cloze', t:'72 is nearer to ___.', o:['70','80'], a:'70', say:'Tap the nearer ten.', how:['Count from 72 back to 70.','Count from 72 up to 80.','Which is fewer steps?']} },
-    { t:'A 5 in the ones is *halfway*: 5 from 40, 5 from 50.', m:{type:'tiles', w:['40','41','42','43','44','45','46','47','48','49','50'], hi:[5]} },
-    { t:'Ones digit 0 to 4? Round *down*. 5 to 9? Round up!', m:{type:'move', t:'Round down? Hands on head. Round up? Jump! Try 43, 48, 41, 46, 45.'} },
-    { who:{ q:'Round 25 to the nearest ten.', o:[['Avi','20'],['Ezra','30']], a:1, why:'25 is right at *halfway*. Halfway rounds up: 30.' } },
+    { t:'A 5 in the ones is *halfway*: 5 from 30, 5 from 40.', m:{type:'tiles', w:['30','31','32','33','34','35','36','37','38','39','40'], hi:[5]} },
+    { t:'Ones digit 0 to 4? Round *down*. 5 to 9? Round up!', m:{type:'move', t:'Round down? Thumbs down. Round up? Thumbs up! Try 43, 48, 41, 46, 45.'} },
+    { who:{ q:'Round 25 to the nearest ten.', o:[['Gavriel','30'],['Meir','20']], a:0, why:'25 is right at *halfway*. Halfway rounds up: 30.' } },
     { t:'For hundreds, look at the *tens* digit.',
       act:{type:'sort', bins:['Rounds to 200','Rounds to 300'], cards:[['238',0],['262',1],['250',1],['211',0]], say:'Sort each number to its nearer hundred.', how:['Look at the tens digit.','Tens 0 to 4: round down to 200.','Tens 5 to 9: round up to 300.']} } ],
   play:[
