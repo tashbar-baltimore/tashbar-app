@@ -100,3 +100,6 @@ No wrong answer key; nothing below 3. REQUIRED and fixed: .02 Show me 3 and retr
 | 10 | Variety and real making | 4 | 4 | 4 | 3 | 4 | 3 |
 | 11 | Visuals | 3 | 3 | 3 | 4 | 3 | 4 |
 | | Fun | 3 | 3 | 3 | 3 | 3 | 3 |
+
+## Bored-boy test (A6) and fixes
+Shared items found: find-all as the third Try it in both lessons (and in NUM, OPS, USE); dictation in both (and USE); grandparents in every setting; Dovid in both lessons, Avi in math too; one rule repeated 3+ times in help boxes; .03 bridged to "Proper Names". Fixed: .03 Try order is now find-all, order, dictation (no shared last screen; first Try it differs from .02's dictation); the .02 postcard is a family trip (no Bubby), the .03 label letter goes to a cousin (Dovid, "Your cousin,"), the order letter is Shmuli's, the find-all letter Moshe's, the Who's right street Nosson's; the chart's How no longer repeats "every big word"; .03's bridge is Big Names (LANG.MECH.L03.02). Kept: dictation in both (building the heard sentence IS writing capitals and commas); the app's own screen order.
