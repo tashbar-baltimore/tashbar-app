@@ -932,7 +932,7 @@
     how: function (d) { return 'Think it first. Say it softly. Then type it' + (d.bank ? ', or tap the words' : '') + '. ' + wrMin(d) + ' to ' + wrMax(d) + ' words.'; },
     label: function (d) { return 'Write: ' + S(d.q); },
     mine: function (d, s) { return d.start ? S(s.text).replace(/^\s+/, '') : S(s.text); },
-    view: function (d, s, c) { c = c || {}; var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
+    view: function (d, s, c) { c = c || {}; var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full) - (d.start ? wrCount(d.start) : 0), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
       var h = '<div class="cka-wr">';
       if (P.length) h += '<div class="cka-wrp' + (s.over ? ' over' : s.compare ? ' cmp' : '') + '"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
       if (s.over) {
@@ -963,7 +963,7 @@
     mount: function (root, d, s) { var box = root && root.querySelector && root.querySelector('.cka-wrin'); if (!box) return;
       var n0 = root.querySelector('.cka-wrn'), rd = root.querySelector('[data-obk=readme]');
       if (s.bad) setTimeout(function () { s.bad = false; }, 0);   /* the shake plays once, not on every later draw */
-      var sync = function () { s.text = box.value; if (s.selfOk && s.text !== s.checked) { s.selfOk = false; var fb = root.querySelector('[data-obk=self][data-k="1"]'); if (fb) fb.remove(); Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check]'), function (b) { b.style.visibility = ''; }); }   /* the tip stays until the next Check: on a phone it is his reminder while he fixes it */ var n = wrCount(wrFull(d, s.text)), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
+      var sync = function () { s.text = box.value; if (s.selfOk && s.text !== s.checked) { s.selfOk = false; var fb = root.querySelector('[data-obk=self][data-k="1"]'); if (fb) fb.remove(); Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check]'), function (b) { b.style.visibility = ''; }); }   /* the tip stays until the next Check: on a phone it is his reminder while he fixes it */ var n = wrCount(wrFull(d, s.text)) - (d.start ? wrCount(d.start) : 0), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
         if (n0) { n0.innerHTML = n + ' word' + (n === 1 ? '' : 's') + ' <small>(' + wrMin(d) + ' to ' + wrMax(d) + ')</small>'; n0.className = 'cka-wrn' + (ok ? ' ok' : ''); }
         if (rd) rd.disabled = !n;
         Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check],[data-k1c=check],[data-cu=kcheck]'), function (b) { if (b.hasAttribute('aria-disabled') || b.getAttribute('data-k1c') || b.getAttribute('data-cu')) b.setAttribute('aria-disabled', ready ? 'false' : 'true'); if (b.getAttribute('data-obk')) b.disabled = !ready; }); };
