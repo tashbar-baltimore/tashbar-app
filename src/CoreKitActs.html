@@ -1438,14 +1438,15 @@ T.coins={ check:true,
     if(d.hide!=null&&typeof d.hide!=='boolean') return 'hide is true or false';
     if(isArr(d.coins)&&d.coins.indexOf('D')>=0&&d.total<100) return 'the dollar bill can never be used for less than a dollar: leave it out';
     if(!coinBest(d)) return 'that amount cannot be made with those coins';
+    if(coinGreedy(d)===Infinity) return 'biggest-first cannot make this amount with these coins, so the How line would mislead him: add a smaller coin (a nickel or a penny)';
     if(d.fewest&&coinGreedy(d)!==T.coins.fewest(d)) return 'fewest: with these coins, biggest-first is not the fewest, so the How line would mislead him; add the missing coin (a nickel) or drop fewest';
     if(T.coins.fewest(d)>20) return 'that needs more than 20 coins: add bigger coins'; return ''; },
   init(){ return {bag:[],soft:0}; },
   sum(s){ return s.bag.reduce((a,k)=>a+COIN[k].v,0); },
   say(d){ return 'Make '+coinSay(d.total)+(d.fewest?'. Use the fewest coins.':'.'); },
-  how(d){ return 'Start with the biggest '+(T.coins.kinds(d)[0]==='D'?'coin or bill':'coin')+' that fits. Count on as you add each coin. Stop at '+coinMoney(d.total)+'.'+(d.fewest?' Use big coins, so you need fewer.':'')+(d.hide?' Copper is a penny. The smallest is a dime. Big and smooth is a nickel. Biggest, with ridges, is a quarter.':'')+' Tap a coin in the purse to take it out.'; },   /* the way, never this answer's coins or running totals: the box shows from the start in Do it with me */
+  how(d){ return 'Start with the biggest '+(T.coins.kinds(d)[0]==='D'?'coin or bill':'coin')+' that fits. Count on as you add each coin. Stop at '+coinMoney(d.total)+'.'+(d.fewest?' Use big coins, so you need fewer.':'')+(d.hide?' Copper is a penny. The dime is smallest. The nickel has a thick, smooth rim. The quarter is biggest, with ridges.':'')+' Tap a coin in the purse to take it out.'; },   /* the way, never this answer's coins or running totals: the box shows from the start in Do it with me */
   label(d){ return 'Coins: make '+coinMoney(d.total)+(d.fewest?' (fewest)':''); },
-  view(d,s,c){ const sz=c.k1?52:44, tot=T.coins.sum(s);
+  view(d,s,c){ const sz=c.k1?52:44, tot=T.coins.sum(s); s.g=!!c.guided;   /* judge() gets no context: the gentle fewest nudge is for Do it with me only */
     let h='<div class="obk-purse" role="group" data-obk-drop="purse" aria-label="the purse, '+coinCount(s.bag)+'">'+(s.bag.length?s.bag.map((k,i)=>'<button class="obk-pc'+(COIN[k].bill?' bill':'')+'" data-obk="rm" data-k="'+i+'" aria-label="'+COIN[k].name+', tap to take it out">'+coinArt(k,42)+'</button>').join(''):'<span class="obk-note">The purse</span>')+'</div>';
     h+='<p class="obk-count sm" aria-live="polite">'+((c.guided&&!d.hide)||s.over?'In the purse: '+coinMoney(tot):coinCount(s.bag))+'</p>';
     return h+'<div class="obk-bank">'+T.coins.kinds(d).map(k=>'<button class="obk-cb" data-obk="add" data-k="'+k+'" data-obk-drag="add" aria-label="add a '+COIN[k].name+(d.hide?'':', '+coinSay(COIN[k].v))+'">'+coinArt(k,sz)+'<span>'+COIN[k].name+(d.hide?'':' '+coinMoney(COIN[k].v))+'</span></button>').join('')+'</div>'; },
@@ -1453,8 +1454,8 @@ T.coins={ check:true,
   ready(d,s){ return s.bag.length>0; },
   judge(d,s){ const t=T.coins.sum(s);
     if(t===d.total){ const f=T.coins.fewest(d); if(d.fewest&&s.bag.length>f){ s.soft=(s.soft||0)+1;
-        if(s.soft<2) return {ok:false,soft:true,msg:'Right amount! Now look: can one bigger coin replace small ones?'};
-        return {ok:false,msg:'Look: it can be done with just '+f+' coins. Trade small coins for a bigger one.'}; }   /* one gentle nudge, then it counts as a miss (so it is not "right first time"); two misses show the fewest coins */
+        if(s.g&&s.soft<2) return {ok:false,soft:true,msg:'Right amount! Now look: can one bigger coin replace small ones?'};
+        return {ok:false,msg:'Look: it can be done with just '+f+' coins. Trade small coins for a bigger one.'}; }   /* with me: one gentle nudge, then a counted miss; on his own it is a counted miss at once (so never "right first time"); two misses show the fewest coins */
       return {ok:true}; }
     return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your biggest coin, then take a coin out.':'Look: that is not enough yet. Count on from your biggest coin and add more.'}; },   /* no totals: counting is his job */
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
