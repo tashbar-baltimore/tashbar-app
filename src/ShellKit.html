@@ -148,7 +148,7 @@ function fly(world,open,o){ o=o||{}; const w=W(world); if(flying){ flying.end();
  try{ open&&open(); }catch(e){ console.error('SHK open',e); }
  if(o.skip||(!on()&&!o.force)) return;
  const f=document.createElement('div'); f.className='shk-fly shk-w-'+w; f.setAttribute('aria-hidden','true');
- const up=!!o.up||(w==='c'&&o.from!=='c'), d=up?2600:1900;
+ const up=!!o.up||(w==='c'&&o.from!=='c'), d=up?2600:o.short?1200:1900;
  if(REDUCE){ f.classList.add('fade'); document.body.appendChild(f); setTimeout(()=>f.remove(),520); return; }
  f.style.setProperty('--d',d+'ms'); f.style.setProperty('--cl',up?'1':'.55');
  f.innerHTML=`<div class="shk-paint"></div><div class="shk-l shk-f1">${pic('ycw-'+w+'-sky')}</div><div class="shk-l shk-f1">${pic('ycw-'+w+'-far')}</div><div class="shk-l shk-f2">${pic('ycw-'+w+'-mid')}</div><div class="shk-l shk-f3">${pic('ycw-'+w+'-near')}</div><div class="shk-l shk-f3 shk-arch">${pic('ycw-'+w+'-arch')}</div><div class="shk-l shk-fc">${pic('ycw-fx-cloudwall')}</div>`;
@@ -164,7 +164,7 @@ function unplace(id){ const i=PL.findIndex(x=>x.id===id); if(i>=0) PL.splice(i,1
 function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&val(d.show,true)!==false); }
 function tile(id,extra){ const d=PL.find(x=>x.id===id); if(!d) return ''; const sub=val(d.sub,''), pl=val(d.pill,'');
  return `<button type="button" class="tlk tlk-tile shk-tile${extra?' '+extra:''}" data-shgo="${esc(d.id)}"${d.door?` data-shdoor="${esc(d.door)}"`:''}>${ic(d.icon||'⭐',d.emoji)}<b>${esc(d.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}${pl||''}</button>`; }
-function go(id){ const d=PL.find(x=>x.id===id); if(!d) return false; const from=stack.length?(document.getElementById(stack[stack.length-1].id)||{}).className||'':'';
+function go(id){ const d=PL.find(x=>x.id===id); if(!d) return false; landed=null; const from=stack.length?(document.getElementById(stack[stack.length-1].id)||{}).className||'':'';
  fly(d.world,()=>d.open(d),{from:/shk-w-c/.test(from)?'c':'k'}); return true; }
 /* HIS WORK IS DONE TODAY (issue #650): one shared answer for the home, My work and the city games (the Arcade rule "Opens when your work is done").
    The same plan the map uses (GameMap plan(ws): Today's list, or 3 rounds, or nothing left to do). null when the map is not there yet. */
@@ -177,6 +177,17 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) retu
  const s=stack.find(x=>x.id===box.id); if(k==='back'&&s&&s.o.onBack){ s.o.onBack(); return; }
  if(k==='home'||k==='x'||k==='back') close(id,k); });
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||!stack.length) return; const top=document.getElementById(stack[stack.length-1].id); if(top&&top.classList.contains('shk-pop')) close(stack[stack.length-1].id.replace(/^shk-/,''),'x'); });
-window.SHK={ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+/* WHERE A FINISHED LESSON LANDS (the seam's way out: the done screen's data-act="tohub", and Leave; docs/SHELL-AND-LESSONS.md).
+   Back on the Great Terrace (never the old map home) with a short flight; the home shows what he just finished until he opens a place.
+   Only for a boy the new home is live for, never in a class lock, never for K-1. Nothing in the lesson changes: this runs when the page redraws. */
+let lastView='', lastId='', landed=null;
+function homeLive(){ if(!on()||!window.GM) return false; const v=window.SH_LIVE, b=document.body.classList; if(b.contains('k1-home')||b.contains('tm-on')||b.contains('yc-lock')) return false;
+ return v==='on'||(v==='test'&&/^TEST-/i.test(String((typeof A!=='undefined'&&A.st&&A.st.id)||''))); }
+if(typeof window.render==='function'){ const r0=window.render; window.render=function(){
+ try{ const v=A.view; if(v==='play'&&A.play&&A.play.id) lastId=A.play.id;
+  const back=v==='hub'&&(lastView==='result'||lastView==='play'); const was=lastView; lastView=v;
+  if(back&&homeLive()){ GM.tab='home'; GM.sig=''; GM.from=null; closeAll(); landed=was==='result'&&lastId?{id:lastId}:null; const out=r0.apply(this,arguments); fly('k',null,{short:true}); return out; } }catch(e){ console.error('SHK land',e); }
+ return r0.apply(this,arguments); }; }
+window.SHK={get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>
