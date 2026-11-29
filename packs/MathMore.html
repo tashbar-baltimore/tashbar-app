@@ -160,7 +160,7 @@ if(k===0){ const [it,u]=PICK([['the water in a bathtub','liters'],['the soup in 
  return MX(`Which unit is best for measuring ${it}?`, op(u,['liters','grams','kilograms']), 'Liquid that fills a container: liters. Light things: grams. Heavy things: kilograms.'); }
 if(k===1){ const a=RI(2,12), b=RI(2,12); return N(`${nm()} pours ${a} liters of water into the urn for Shabbos, then ${b} liters more. How many liters are in the urn?`, a+b, `Put the two amounts together: ${a} + ${b}.`, {pic:'\u{1FAD7}'}); }
 if(k===2){ const a=RI(5,20), b=RI(1,a-1); return N(`A bag of flour weighs ${a} kilograms. ${nm()}'s father uses ${b} kilograms for challah. How many kilograms are left?`, a-b, `Start with ${a} and take away ${b}.`, {pic:'\u{1F35E}'}); }
-const g=RI(2,9)*100, n=RI(2,4); return N(`Each bag of pretzels weighs ${g} grams. How many grams do ${n} bags weigh?`, g*n, `${n} bags of ${g} grams: ${g} ${X} ${n}. Do ${g/100} ${X} ${n} first, then put two 0s on the end.`); }},
+const g=RI(2,9)*10, n=RI(2,4); return N(`Each small bag of pretzels weighs ${g} grams. How many grams do ${n} bags weigh?`, g*n, `${n} bags of ${g} grams: ${g} ${X} ${n}. Do ${g/10} ${X} ${n} first, then put one 0 on the end.`); }},   /* multiples of 10: Grade 3 (3.NBT.3) */
 'MATH.STAT.L04.01':{name:'Scaled Graphs',
 how:['Read the key first: each picture can stand for more than 1.','If each ⭐ = 5, then ⭐⭐⭐ = 15.','On a line plot, each ✖️ is one thing, placed above its measurement.'],
 gen(){ const k=RI(0,3);
