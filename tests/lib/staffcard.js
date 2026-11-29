@@ -25,8 +25,8 @@ module.exports = async function staffCard(browser) {
       const t = document.querySelector('#app aside.drawer'); o.tmTitle = t ? ((t.querySelector('h2') || {}).textContent || '') : ''; o.tmStart = !!(t && [...t.querySelectorAll('button')].some(b => /Start class lesson/.test(b.textContent)));
       o.alt = t ? t.querySelectorAll('.sh-alt button').length : 0; o.chooser = !!document.querySelector('#sh-dlg [data-shs=cls].opt');
       const tx = document.querySelector('#app aside.drawer button.x'); if (tx) tx.click(); await sleep(400); const bk = document.querySelector('#sh-back [data-sh=back]'); if (bk) bk.click(); await sleep(300);
-      tab('What we teach'); for (let i = 0; i < 40 && !document.querySelector('#wt .wt-sk'); i++) await sleep(150);
-      o.wtSum = ((document.querySelector('#wt .wt-sum h2') || {}).textContent || ''); o.wtGrades = document.querySelectorAll('#wt [data-wt=grade]').length; o.wtSkills = document.querySelectorAll('#wt .wt-sk').length;
+      tab('Teach'); for (let i = 0; i < 40 && !document.querySelector('#wt .wt-sk'); i++) await sleep(150);
+      o.wtSum = ((document.querySelector('#wt .wt-sum h2') || {}).textContent || ''); o.wtHead = (() => { try { return !!(new Function('try{ return S&&S.d&&S.d.head; }catch(e){ return false; }'))(); } catch (e) { return false; } })(); o.wtAny = /skills built|Check only/.test((document.querySelector('#wt') || {}).textContent || ''); o.wtGrades = document.querySelectorAll('#wt [data-wt=grade]').length; o.wtSkills = document.querySelectorAll('#wt .wt-sk').length;
       o.wtTiles = document.querySelectorAll('#sh-page .tiles .tile').length; const sk = document.querySelector('#wt .wt-sk'); if (sk) { sk.click(); await sleep(200); }
       o.wtHow = !!document.querySelector('#wt .wt-det .how'); o.wtPlay = !!document.querySelector('#wt .wt-det [data-mp=play]');
       return o; });
@@ -36,7 +36,7 @@ module.exports = async function staffCard(browser) {
     if (!o.focus || o.shown.length !== 1 || !/Sign-in code/.test(o.shown[0] || '')) fails.push('staff boy card: "Sign-in code" must open ONLY that part of the old card (got ' + JSON.stringify(o.shown) + ')');
     if (!o.back) fails.push('staff boy card: closing a part must bring his card back');
     if (!/Start a class lesson/.test(o.tmTitle || '') || !o.tmStart || o.chooser) fails.push('staff: "Start a class lesson" must open the pick-boys / pick-lesson / Start screen at once (got "' + o.tmTitle + '", start button ' + o.tmStart + ', chooser ' + o.chooser + ')');
-    if (!/skills built/.test(o.wtSum || '') || o.wtGrades < 5 || o.wtSkills < 5) fails.push('What we teach: needs a "N of M skills built" summary, a coverage chip per grade and the grade\'s skills (got "' + o.wtSum + '", ' + o.wtGrades + ' grades, ' + o.wtSkills + ' skills)');
+    if ((o.wtHead ? !/skills built/.test(o.wtSum || '') : o.wtAny) || o.wtGrades < 5 || o.wtSkills < 5) fails.push('What we teach: needs a "N of M skills built" summary for the Head of School only (teachers see no build counts; Esti 2026-11-29), a coverage chip per grade and the grade\'s skills (got "' + o.wtSum + '", ' + o.wtGrades + ' grades, ' + o.wtSkills + ' skills)');
     if (o.wtTiles) fails.push('What we teach: no tile wall on the curriculum area (got ' + o.wtTiles + ' tiles)');
     if (!o.wtHow || !o.wtPlay) fails.push('What we teach: one tap on a skill must show its How to do it and "See it as a boy"');
     (await pg.evaluate(() => window.__srvErr)).forEach(e => fails.push('staff card: server call failed: ' + e)); S.errs.forEach(e => fails.push('staff card page: ' + e));
