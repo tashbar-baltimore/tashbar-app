@@ -1,7 +1,7 @@
 # G2-LANG.USE: Grade 2 word choice (LANG.USE.L03.01 "Talk or Write?"), Round 2 unit plan
 
 **What the HoS asked for, in his words:** "Easy and fun for kids, based on real methods that actually teach ... boys learning and producing: building, explaining, solving. Every screen should look different." "Simple, quick, super kid-friendly language."
-**The one-line check for this unit:** a Grade 2 boy asks "who will read it?", then BUILDS a chart of friend words and their full school words, and REWRITES a friend-talk line into school writing for his rebbe; friend talk stays fine for friends.
+**The one-line check for this unit:** a Grade 2 boy asks "who is it for?", then BUILDS a chart of friend words and their full school words, and REWRITES a friend-talk line into school writing for his rebbe; friend talk stays fine for friends.
 
 ## Read this first
 - **One lesson.** In the boy's order it comes after LANG.MECH.L03.03 "Dear and Love" (commas in a letter), a different row still in the old shape, so no Round 2 neighbour rule applies inside this unit. Its bridge lesson is LANG.SENT.L03.01 "Whole Thought".
@@ -18,14 +18,14 @@
 
 | | **L03.01 Talk or Write?** |
 |---|---|
-| **Skill** | Tell friend talk (yeah, gonna, wanna, dunno) from school writing (full words, whole sentences); pick the way by who will read it; change friend words into full words |
-| **What an expert does** | Before he writes, asks "who will read it?" A friend: he talks the easy way. His rebbe, a report, a thank-you letter: he writes full words in whole sentences, and fixes any friend word he catches in his draft |
+| **Skill** | Tell friend talk (yeah, gonna, wanna, dunno) from school writing (full words, whole sentences); pick the way by who it is for; change friend words into full words |
+| **What an expert does** | Before he writes, asks "who is it for?" A friend: he talks the easy way. His rebbe, a report, a thank-you letter: he writes full words in whole sentences, and fixes any friend word he catches in his draft |
 | **Method** | I do (the friend words lit on Eliyahu's bus line; the same line in full words), we do (he taps the friend words; he builds the school sentence from what he hears, help showing), you do (he builds the chart, picks the way for each reader, rewrites the report line himself, help hidden until he asks). Retrieval: a whole sentence with a capital and a period (LANG.SENT.L03.01, LANG.MECH). Feedback shows why: the chart's tell line, the write box's tips |
 | **Style** | `workshop`: he makes a real thing (Eliyahu's report for Rabbi Mizrahi) and improves it |
 | **Setting** | One real moment: the bus home from the class trip to the matzah bakery before Pesach. Eliyahu tells his friend Yanky about it, then writes about it for Rabbi Mizrahi |
 | **Hook** | `story`, **no buttons**: a bus scene (m scene 🚌) with Eliyahu's words in a speech line. A story moment, then "Let's find out!" |
-| **Learn cards** | 1. we do, `findall`: tap Eliyahu's friend words. 2. I do, model (m tiles, the full words lit). 3. move. 4. we do + retrieval, `dictation`: build the school sentence he hears |
-| **Try it** (no kind twice) | 1. `organizer` compare: build the friend talk / school writing chart. 2. `sort`: who will read it? (6 real moments). 3. `write`: fix Eliyahu's report line for Rabbi Mizrahi |
+| **Learn cards** | 1. I do, model (m tiles: the bus line, friend words lit; gonna squishes going to). 2. we do, `findall`: tap Yanky's friend words. 3. move (who is it for? friend talk is fine with friends). 4. we do + retrieval, `dictation`: the bus line the school way |
+| **Try it** (no kind twice) | 1. `organizer` compare: build the friend talk / school writing chart. 2. `sort`: who is it for? (6 real moments). 3. `write`: fix Eliyahu's report line for Rabbi Mizrahi |
 | **Real making screens** (A4) | dictation (learn 4), organizer chart (Try 1), write (Try 3): **3**. New kit kinds used: **organizer**, **write** (both DONE in the last 7 days) |
 | **Visuals** | Bus scene (hook); the friend line as word tiles with friend words lit (learn 1-2); the move figure; the compare chart with a row per meaning (👍 🗓️ ⭐ 🤷) he fills (the big model of the lesson, whole screen); bins with a friend 👦 and a page 📝; the report page with Eliyahu's line. No library art needed; nothing ordered |
 | **Retrieval** | LANG.SENT.L03.01 Whole Thought and LANG.MECH (capital first, period last): learn 4 |
@@ -35,7 +35,7 @@
 
 ## Every text, in full
 
-**today:** "Friend talk or school writing: who will read it?"
+**today:** "Friend talk or school writing: who is it for?"
 
 **Hook** (`kind:'story'`, `pic:'🚌'`, no `o`):
 - m: `{type:'scene', e:'🚌', t:'"Yeah! The matzah bakery was fun. We are gonna bake again!"'}`
@@ -44,17 +44,18 @@
 - pay: "Not the same! *Friend talk* for Yanky. *School writing* for Rabbi Mizrahi."
 
 **Learn**
-1. t: "On the bus, Eliyahu uses *friend talk*." act `findall`: q: "Eliyahu: \"Yeah! I wanna go back. We are gonna bake again!\"", grid: Yeah, I, wanna, go, back, We, gonna, bake; find: Yeah, wanna, gonna; findSay: "friend word". say: "Tap every *friend word* Eliyahu said." how: "Friend words are quick, easy words. Would a book say it?"
-2. t: "*School writing* uses *full words*." m tiles: Yes! · We · are · going to · bake · again. (Yes! and going to lit). (I do: the same line, the school way.)
-3. t: "First ask: *who* will read it?" m move: "Turn and wave to a friend: friend talk! Sit up tall, pencil up: school writing!"
-4. t: "School writing is a *whole sentence*." act `dictation`: hear "We are going to bake again.", w: We, are, going, to, bake, again.; extra: gonna. say: "Hear it. Build it the *school way*." how: "A capital first. Full words. A period at the end."
+1. I do: t: "*Friend words* are quick. *Gonna* squishes *going to*." m tiles: Eliyahu's bus line, Yeah! The bakery was fun. We are gonna bake again! (Yeah! and gonna lit).
+2. We do, `findall`: t: "Now Yanky uses *friend talk*." q: "Yanky: \"Yeah, I wanna come! I dunno the way.\"", grid: Yeah, wanna, come, dunno, the, way; find: Yeah, wanna, dunno; findSay: "friend word". say: "Tap every *friend word* Yanky said." how: "Would you write it for your rebbe? Squished words are friend words."
+3. Move: t: "First ask: *who* is it for? Friend talk is fine with friends." m move: "Turn and wave to a friend: friend talk! Sit up tall, pencil up: school writing!"
+4. We do + retrieval, `dictation` (the bus line, the school way): t: "For Rabbi Mizrahi: a *whole sentence*, *full words*." hear "We are going to bake again.", w: We, are, going, to, bake, again.; extra: gonna, we (the small-letter decoy makes the capital count). say: "Hear it. Build it the *school way*." how: "A capital first. Full words. A period at the end."
 
 **Try it**
-1. `organizer`, shape compare, pic 📒. q: "Eliyahu makes a chart for his desk." cols: Friend talk, School writing. rows: 👍 Saying OK, 🗓️ A plan, ⭐ Wishing, 🤷 Not sure. cards (row by row): yeah, yes, gonna, going to, wanna, want to, dunno, do not know. show: row 1 (yeah, yes) as the worked example. extra: wanted. tell: wanted → "Wanted already happened. Wanna means want to." say: "Build the chart: each word in its row." how: "Read the row. Friend word on the left. Full words on the right."
-2. `sort`, pic 🤔. q: "Who will read it? Pick the way." bins: 👦 Friend talk, 📝 School writing. cards: a joke with Yanky at recess (friend) · a report for Rabbi Mizrahi (school) · a thank-you letter to the baker (school) · a game with his little brother (friend) · a story for the class book (school) · a note to his cousin: come play! (friend). say: "Who will read it? Friend talk or school writing?" how: "A friend or family at play: friend talk. Rebbe, a book, a letter: school writing."
-3. `write`, pic 📝. q: "Eliyahu's report has friend talk. Write it for Rabbi Mizrahi." p: "Yeah, we wanna bake matzah again!" keys: want (tip: "Wanna is friend talk. Write the full words: want to."). traps: wanna, gonna (tip: "That is friend talk. Use the full words."), yeah (tip: "Yeah is friend talk. Write yes, or start with We."). caps: true. min 4, max 10. model: "Yes, we want to bake matzah again!" say: "Write his line the *school way*." how: "Change each friend word to full words. Keep the rest."
+1. `organizer`, shape compare, pic 📒. q: "Eliyahu makes a chart for his desk." cols: Friend talk, School writing. rows: 👍 Saying OK, 🗓️ A plan, ⭐ Wanting, 🤷 Not sure. cards (row by row): yeah, yes, gonna, going to, wanna, want to, dunno, don't know. show: row 1 (yeah, yes) as the worked example. extra: wanted. tell: wanted → "Wanted already happened. Wanna means want to." say: "Build the chart: each word in its row." how: "Read the row. Friend word on the left. Full words on the right. Don't is fine in school writing." (don't know, not do not know: a contraction is NOT friend talk.)
+2. `sort`, pic 🤔. q: "Who is it for? Pick the way." bins: 👦 Friend talk, 📝 School writing. cards: a joke with Yanky at recess (friend) · a report for Rabbi Mizrahi (school) · a thank-you letter to the baker (school) · a game with his little brother (friend) · a story for the class book (school) · jokes with his cousin at the seder (friend). say: "Who is it for? Friend talk or school writing?" how: "Playing with friends or family: friend talk. Rebbe, a book, a letter: school writing."
+3. `write`, pic 📝. q: "Eliyahu's report has friend talk. Write it for Rabbi Mizrahi." p: "Yeah, we wanna bake matzah again!" keys (both neg:false): want / would like / hope / wish (tip: "Wanna is friend talk. Write the full words: want to."); bake / matzah (tip: "Keep the rest: bake matzah again."). traps: wanna, gonna, gotta, kinda (tip: "That is friend talk. Use the full words."); yeah, ya, yah, yea, yup, yep (tip: "Yeah is friend talk. Leave it out, and start with We."). caps: true. min 4, max 10. model: "We want to bake matzah again!" say: "Write his line the *school way*." how: "Change each friend word to full words. Keep the rest."
+   Checked with the kit's own write check: passes "We want to ...", "Yes, we want to ...", "We would like to ...", "We hope to ...", "We would want to ...", "We really want to ..."; stops "Yup/Yeah, we want to ..." and "We wanna ..." (trap), "We want to go home." (keep the rest); a missing capital or period is a soft note.
 
-**done:** "You ask *who* will read it, then pick your words."
+**done:** "You ask *who* it is for, then pick your words."
 
 ## Read-aloud check (A3), every line as a Grade 2 boy reading alone
 - Names: Eliyahu, Yanky, Rabbi Mizrahi are read aloud by 🔊; the boy does not need to sound them out to do the task.
@@ -74,9 +75,19 @@ No untaught hard word left.
 ## Which check question each part teaches
 | Check | Taught by |
 |---|---|
-| 1. a science report → school writing | Hook (writing for Rabbi Mizrahi), learn 3 (who will read it?), Try 2 (a report for Rabbi Mizrahi, a story for the class book) |
+| 1. a science report → school writing | Hook (writing for Rabbi Mizrahi), learn 3 (who is it for?), Try 2 (a report for Rabbi Mizrahi, a story for the class book) |
 | 2. wanna → want to | Learn 1 (wanna is a friend word), Try 1 (the ⭐ row: wanna / want to; the wanted trap), Try 3 (he writes want to) |
 | 3. "Yeah, the game was fun!" at recess → friend talk | Hook and learn 1 (yeah on the bus), Try 1 (the 👍 row), Try 2 (a joke with Yanky at recess) |
 
-## Plan review
-(Fresh reviewer's verdict and fixes are added below.)
+## Plan review (fresh reviewer, round 1)
+Verdict: not ready (correct and clear 2; method 3; age fit 3; the rest 4-5). Required fixes, all done above:
+1. write: fair answers failed (only key want; would/hope cancelled it) → keys want / would like / hope / wish, neg:false.
+2. write: Yup/Yep/Yea passed, and "We want to go home." passed → more traps; a second key bake / matzah ("keep the rest").
+3. sort: how said "a letter" is school writing but a note to his cousin was friend talk → the card is now "jokes with his cousin at the seder".
+4. sort: "Who will read it?" did not fit a joke or a game → "Who is it for?" (also the re item's words), and the move card too.
+5. learn help "Would a book say it?" was not true → "Would you write it for your rebbe?"
+6. contractions: dunno → do not know hinted don't is friend talk → don't know, and the chart's help says don't is fine; learn 1 names the idea: gonna squishes going to.
+7. row "Wishing" was the wrong meaning → "Wanting".
+8. we do came before I do → learn 1 is now the model (the bus line, friend words lit), then Yanky's new line to find.
+9. "Yes!" as a report opening → the school line drops Yeah ("We are going to bake again.", "We want to bake matzah again!").
+Suggested, done: dictation decoy "we" (the capital counts); one bus line all the way (hook, learn 1, learn 4); "friend talk is fine with friends" said once (learn 3). Not done: "Hey → Dear" (one idea per lesson; the letter is in Try 2).
