@@ -127,3 +127,11 @@ A fresh agent, as a 9-year-old who did these and the 5 newest Round 2 lessons (G
 
 ## Screen layout (HoS 2026-11-29, DESIGN 6b)
 Retaken in the new layout: every `say` is one orange instruction that starts with an action word and is not a question (gate rule nowline); the Try it rulers sit in the READ panel; no help line gives the answer.
+
+## Batch 2a: L03.04 Count money, make change (built 2026-11-29 in src/U_G2_MATH_MEAS.html, one file per unit; .03 still waits for the clock kind)
+Built as planned with these changes: `coins` appears once (A5: no kind twice), so the count-on step is a `hop` by dimes after 2 quarters (the one hop of batch 2; .02 has none) and change is a `barmodel` (we do) after a count-up picture (I do).
+- Hook `story`, no buttons: "Erev Purim! Shmuel buys grape juice at the makolet." / "It costs *65¢*. He pays with *$1*. What comes back?" Pay: "*35¢* comes back. That is his *change*!"
+- Learn: 1 chant "Penny 1, nickel 5, / dime is 10, / quarter 25!" (the unit's only chant, a real fact); 2 `hop` land: 2 quarters and 3 dimes, start 50, +3 tens, lands 80; 3 picture: candy 70¢, count up 70 → 80 → 90 → 100 (line 50-100 by 5s); 4 `barmodel` join: pays 100 cents, pretzels 80 cents, change 20.
+- Try it: 1 `coins` 41¢ (hamantaschen), 2 `findall` piles worth 50¢ (2 quarters; 5 dimes; 4 dimes, 2 nickels; 1 quarter, 5 nickels; not 1 quarter, 2 dimes = 45; not 3 dimes, 3 nickels = 45), 3 `storymap` change from $1: juice 75¢ → 25¢, cookie 40¢ → 60¢, candy 15¢ → 85¢, extra 115¢ (added).
+- Real making: barmodel, coins, storymap. Judging: none. Names: Shmuel, Betzalel, Mordechai (none used elsewhere in the unit). New words: *change*, cents (¢).
+- Check questions: "How many cents? q quarters, d dimes, n nickels, p pennies" (learn 1-2, Try 1-2); "A ___ costs pr¢. You pay with $1. How much change?" (hook, learn 3-4, Try 3).
