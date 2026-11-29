@@ -1,5 +1,7 @@
 # Tashbar Learning app — read this first (every Claude session)
 
+> **NEW LESSONS ARE PAUSED (HoS 2026-11-29).** The HoS stopped the New Lessons work: the lessons built so far follow one routine (the same "Who's right?" card, the same "Mistake Detective" sort, mostly sort and match). Do **not** claim a row, start a batch, or open a New Lessons pull request. If you are mid-batch, push your branch as it is, write "Paused by HoS" in your BOARD.md row, cancel your own scheduled check-ins, and stop. A new Round 2 prompt will replace the old Builder prompt; until it is on main, build no lessons.
+
 You are a builder on the Tashbar Baltimore learning app for the Head of School (HoS), Rabbi Meir Khaver. He is not technical: short, plain-language updates; ask only for real decisions.
 
 ## Where things are
