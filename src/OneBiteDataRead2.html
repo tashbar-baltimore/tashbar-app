@@ -144,9 +144,9 @@ B['READ.LIT.L03.01']={ band:'B23', pic:'⛰️', style:'teachback', today:'Retel
     { t:'Retell with your *body*, beginning to end!', m:{type:'move', t:'Bend down low: First, the beginning! Reach up high: Then, the middle! Bend down again: At the end!'} },
     { t:'A *lesson* tells us what we *should* do.',
       act:{type:'sort', pic:'🧱', q:'Ovadia\'s tower fell. He built it again with his brother.', bins:['This story\'s lesson','Not this story\'s lesson'], cards:[['Do not give up. Try again.',0],['Work together.',0],['Towers can fall down.',1],['Never build tall towers.',1]],
-        say:'Which ones does Ovadia\'s story teach us?', how:'A *lesson* is a good thing to do, from this story. A fact is not a lesson.'} } ],
+        say:'Which ones does Ovadia\'s story teach us?', how:'A *lesson* is a good thing to do, from this story. Just telling what happened is not a lesson.'} } ],
   play:[
-    {type:'timeline', q:'On Monday, Yoni walked to the bus stop. Oh no! The bus was already gone. Yoni walked back home, sad. His neighbor, Mr. Dahan, got his car keys. Mr. Dahan drove Yoni to school. He came just in time for davening.',
+    {type:'timeline', q:'On Monday, Yoni walked to the bus stop. Oh no! The bus was already gone. Yoni walked back home, sad. His neighbor, Mr. Dahan, got his car keys. Mr. Dahan drove Yoni to school. Yoni came just in time for davening.',
       start:'Monday morning', end:'Davening starts', cards:['Beginning','Middle','End'],
       events:[['Yoni walked to the bus stop.',0],['The bus was already gone!',1],['Yoni walked back home, sad.',1],['Mr. Dahan drove him, just in time.',2]],
       say:'Put each part of Yoni\'s story on the retell line.', how:'How does it *start*? What goes *wrong*? How does it *end*?'},
@@ -156,9 +156,9 @@ B['READ.LIT.L03.01']={ band:'B23', pic:'⛰️', style:'teachback', today:'Retel
     {type:'write', what:'retell', pic:'🧩', q:'Zaidy asks: what happened with Shalom\'s puzzle?',
       p:['Shalom got a puzzle with 100 pieces.','The box had a picture of a ship.','He tried and tried, but nothing fit!','Shalom wanted to give up.','His cousin Akiva sat down next to him.','"Start with the edges," said Akiva.','Piece by piece, they finished it together.'],
       plan:['First: the beginning','Then: the middle','At the end: how it ends','The lesson'],
-      keys:[{w:['first','at the end','in the end','beginning','next','last','finally'], tip:'Look again: start with First. End with At the end.'},{w:['puzzle','pieces','piece'], tip:'Look again: what did Shalom get?'},{neg:false, w:['fit','nothing','hard','give up','gave up','quit','stuck','could not','upset','tried'], tip:'Look again: what went wrong in the middle?'},{w:['akiva','cousin','edges','edge','together','finished','helped','help'], tip:'Look again: how did it end? Who helped?'},{neg:false, w:['should','lesson','learn','always','must','say','you','we','ask','keep','do not','dont','never'], tip:'Look again: end with the lesson. What should we do?'}],
-      traps:[{w:['ship'], soft:true, tip:'The ship picture is a small detail. A retell can skip it.'}],
-      min:10, max:40, model:'First Shalom got a big puzzle. Then nothing fit, and he wanted to give up. At the end Akiva helped, and they finished it. Keep trying, and ask for help.',
+      keys:[{w:['puzzle','pieces','piece'], tip:'Look again: what did Shalom get?'},{neg:false, w:['fit','nothing','hard','give up','gave up','quit','stuck','could not','upset','tried'], tip:'Look again: what went wrong in the middle?'},{w:['akiva','cousin','edges','edge','together','finished','helped','help'], tip:'Look again: how did it end? Who helped?'},{neg:false, w:['should','lesson','learn','always','must','ask','keep','do not','dont','never','again','good','work'], tip:'Look again: end with the lesson. What should we do?'}],
+      traps:[{w:['ship'], soft:true, tip:'The ship picture is a small detail. A retell skips it.'}],
+      bank:['puzzle','Akiva','edges','finished','First','Then','At the end','Keep trying'], min:10, max:40, model:'First Shalom got a big puzzle. Then nothing fit, and he wanted to give up. At the end Akiva helped, and they finished it. Keep trying, and ask for help.',
       say:'Write Shalom\'s story for Zaidy, with the lesson at the end.', how:'Use *First*, *Then*, *At the end*. Then say the *lesson*.'} ],
   done:'Moishy told only the end. You can tell it *all*: beginning, middle, end, and the *lesson*!' };
 
