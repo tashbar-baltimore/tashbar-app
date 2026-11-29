@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'fbar'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, fbar: { type: 'fbar', d: 12, a: 1 } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
@@ -45,6 +45,32 @@ module.exports = async function (pg, shots) {
     ['chain', 'compare', 'web', 'mountain', 'page'].forEach(sh => { const m = { type: 'organizer', shape: sh, cards: sh === 'compare' ? ['a', 'b', 'c', 'd'] : sh === 'mountain' ? ['a', 'b', 'c'] : ['a', 'b', 'c'] };
       if (sh === 'compare') Object.assign(m, { cols: ['A', 'B'], rows: ['x', 'y'] }); if (sh === 'page') m.img = '🐝';
       if (!(window.OB && OB.model && /cko-slot/.test(OB.model(m)))) out.bad.push('organizer: the ' + sh + ' picture did not draw on a learn card'); });
+    /* the graph refuses each kind of bad data, and names it */
+    [{ type: 'graph', kind: 'pie', cats: ['A', 'B'], data: [1, 2] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [3, 4], scale: 2 },
+     { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [3, 4], scale: 3 }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [9, 4], max: 8 }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], max: 20 },
+     { type: 'graph', kind: 'picture', cats: ['A', 'B'], data: [1, 2] }, { type: 'graph', kind: 'line', cats: ['1', '2'], raw: ['1', '3', '2'] }, { type: 'graph', kind: 'bar', cats: ['A', 'A'], data: [1, 2] },
+     { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [0, 0] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], show: [0] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], tell: { C: 'x' } },
+     { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], source: 'list' }, { type: 'graph', kind: 'line', cats: ['1/2', '1/4', '3/4'], data: [1, 2, 1] },
+     { type: 'graph', kind: 'line', cats: ['1', '2', '4'], data: [1, 2, 1] }, { type: 'graph', kind: 'bar', cats: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], data: [1, 2, 3, 4, 5] },
+     { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [2, 4], scale: '2' }, { type: 'graph', kind: 'line', cats: ['1', '2'], data: [1, 2], scale: 2 }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('graph: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    { const g = { type: 'graph', kind: 'bar', cats: ['A', 'B', 'C'], data: [2, 3, 1], tell: { B: 'B has three.' } }, u = OBK.init(g);
+      OBK.tap(g, u, 'cell', '0-2'); OBK.tap(g, u, 'cell', '1-2'); OBK.tap(g, u, 'cell', '2-1'); const j = OBK.judge(g, u);
+      if (j.ok || !/^Look again: B has three/.test(j.msg) || u.at[0] !== 2 || !u.wrong[1] || u.wrong[0]) out.bad.push('graph: a wrong column did not shake alone with its tell line (' + JSON.stringify(j) + ')');
+      OBK.tap(g, u, 'cell', '1-3'); if (!OBK.judge(g, u).ok) out.bad.push('graph: the right graph was not accepted');
+      OBK.tap(g, u, 'cell', '2-1'); if (u.at[2] !== 0) out.bad.push('graph: tapping the top of a column did not lower it'); }
+    { const f5 = { type: 'graph', kind: 'bar', cats: ['A', 'B', 'C'], data: [15, 25, 10], scale: 5 }, v5 = OBK.view(f5, OBK.init(f5), {});
+      if (OBK.err(f5, 'B23') || !/<i>25<\/i>/.test(v5) || !/<i>5<\/i>/.test(v5) || /<i>30<\/i>/.test(v5)) out.bad.push('graph: a scale-5 bar axis is not 0 to 25 by fives');
+      const f8 = { type: 'graph', kind: 'line', cats: ['8/8', '9/8', '10/8', '11/8'], data: [1, 2, 1, 1] }; if (OBK.err(f8, 'B23')) out.bad.push('graph: a 10/8 line plot was refused: ' + OBK.err(f8, 'B23'));
+      if (!OBK.err({ type: 'graph', kind: 'line', cats: ['2', '21/2', '3'], data: [1, 1, 1] }, 'B23')) out.bad.push('graph: marks 2, 21/2, 3 were accepted (21/2 is not 2 1/2)');
+      { const two = { type: 'graph', kind: 'bar', cats: ['A', 'B', 'C'], data: [2, 3, 1] }, t2 = OBK.init(two); OBK.tap(two, t2, 'cell', '0-3'); OBK.tap(two, t2, 'cell', '1-2'); OBK.tap(two, t2, 'cell', '2-1'); const r2 = OBK.judge(two, t2);
+        if (!/^2 bars are off/.test(r2.msg)) out.bad.push('graph: two wrong bars were not both named (' + r2.msg + ')'); OBK.tap(two, t2, 'cell', '0-2'); if (!t2.wrong[1] || t2.wrong[0]) out.bad.push('graph: fixing one bar cleared the mark on the other'); }
+      { const ln = { type: 'graph', kind: 'line', cats: ['1', '2'], raw: ['1', '2', '2'] }, ls = OBK.init(ln); OBK.tap(ln, ls, 'raw', 1); if (!ls.crossed[1] || !/ckg-m off/.test(OBK.view(ln, ls, {}))) out.bad.push('graph: a measurement could not be crossed off'); }
+      const fr = { type: 'graph', kind: 'line', cats: ['1/4', '1/2', '3/4', '1'], raw: ['1/4', '1/2', '1/2', '1'] }; if (OBK.err(fr, 'B23')) out.bad.push('graph: a fraction line plot in order was refused: ' + OBK.err(fr, 'B23'));
+      const z = { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [0, 2] }, zs = OBK.init(z); OBK.tap(z, zs, 'cell', '0-1'); OBK.tap(z, zs, 'cell', '1-2'); const zj = OBK.judge(z, zs); zs.misses = 1;
+      if (zj.ok || !/all the way down/.test(zj.msg) || !/obk-pulse[^>]*data-k="0-1"|data-k="0-1"[^>]*obk-pulse/.test(OBK.view(z, zs, {})) && !/class="[^"]*obk-pulse[^"]*" data-obk="cell" data-k="0-1"/.test(OBK.view(z, zs, {}))) out.bad.push('graph: an empty column that is wrong gets no glow or no "take it down" line');
+      const ld = { type: 'graph', kind: 'line', cats: ['1', '2'], data: [1, 2] }; if (OBK.err(ld, 'B23')) out.bad.push('graph: a line plot with data and no source was refused: ' + OBK.err(ld, 'B23')); }
+    ['bar', 'picture', 'line'].forEach(kd => { const m = kd === 'line' ? { type: 'graph', kind: 'line', cats: ['1', '2', '3'], raw: ['1', '2', '2', '3'] } : { type: 'graph', kind: kd, cats: ['A', 'B'], data: [2, 4], scale: 2, pic: '🍎' };
+      if (!(window.OB && OB.model && /ckg-c/.test(OB.model(m)))) out.bad.push('graph: the ' + kd + ' picture did not draw on a learn card'); });
     if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
     if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
@@ -64,6 +90,9 @@ module.exports = async function (pg, shots) {
       orgWeb: [{ type: 'organizer', shape: 'web', cards: ['Bees help plants', 'They carry pollen', 'They make seeds grow', 'They help fruit form'], extra: ['Bees can sting'] }, null, 'org'],
       orgMountain: [{ type: 'organizer', shape: 'mountain', cards: ['Avi loses his siddur.', 'He looks everywhere.', 'Shloimy finds it in the car.', 'Avi says thank you.'] }, null, 'org'],
       orgOneRow: [{ type: 'organizer', shape: 'compare', cols: ['Only the paper', 'Both', 'Only Avi'], rows: [''], cards: ['They walked for miles', 'They were out all night', 'They stayed put'], extra: ['They blew whistles', 'Moshe felt better'] }, null, 'org'],
+      graph: [{ type: 'graph', kind: 'bar', title: 'Pages learned', cats: ['Sun', 'Mon', 'Tue'], data: [8, 5, 7], source: 'table', label: 'pages' }, null, 'gr'],
+      grPic: [{ type: 'graph', kind: 'picture', cats: ['Moshe', 'Eli', 'Dov'], data: [4, 8, 6], scale: 2, pic: '🍎', source: 'tally', show: [0] }, null, 'gr'],
+      grLine: [{ type: 'graph', kind: 'line', title: 'Sprout heights (inches)', cats: ['1', '2', '3', '4'], raw: ['2', '3', '2', '1', '3', '2', '4'] }, null, 'gr'],
       orgPage: [{ type: 'organizer', shape: 'page', img: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'],
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
       fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
@@ -99,6 +128,12 @@ module.exports = async function (pg, shots) {
       if (f[2] === 'lb') { const i = d.spots.findIndex((x, ii) => s.at[ii] == null), j = s.pool.findIndex((x, jj) => x.i === i && !s.used[jj]); if (s.sel !== j) return click(Q('.cka-lbt[data-obk=lab][data-k="' + j + '"]')) ? 'label' : 'no label';
         if (wrongOnce && !s.__w) { s.__w = 1; const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); return click(Q('.cka-lbp[data-obk=spot][data-k="' + o + '"]')) ? 'wrong' : 'no spot'; }
         return click(Q('.cka-lbp[data-obk=spot][data-k="' + i + '"]')) ? 'spot' : 'no spot'; }
+      if (f[2] === 'gr') { const sc = d.kind === 'line' ? 1 : (d.scale || 1), dt = (d.kind === 'line' && d.raw) ? d.cats.map(c => d.raw.filter(x => String(x) === String(c)).length) : d.data, sh = {}; (d.show || []).forEach(i => { sh[i] = 1; });
+        const L = OBK.types.graph.view ? Math.round((d.max || Math.max(Math.ceil(Math.max(...dt) / sc) * sc, sc * (d.kind === 'line' ? 3 : 4))) / sc) : 4, first = d.cats.findIndex((c, i) => !sh[i]);
+        const want = d.cats.map((c, i) => wrongOnce && !s.__w && i === first ? (dt[i] / sc === L ? L - 1 : dt[i] / sc + 1) : dt[i] / sc);
+        const i = d.cats.findIndex((c, k) => !sh[k] && s.at[k] !== want[k]);
+        if (i < 0) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+        return click(Q('.ckg-c[data-obk=cell][data-k="' + i + '-' + (want[i] > 0 ? want[i] : 1) + '"]')) ? 'cell' : 'no cell'; }
       if (f[2] === 'gm') { const st = d.steps[s.k]; return st && click(Q('.cka-pin[data-obk=place][data-k="' + st.tap + '"]')) ? 'pin' : 'no pin'; }
       if (f[2] === 'cloze') { if (OBK.ready(d, s)) return chk(); return click(Q('[data-obk=word][data-k="' + d.a + '"]')) ? 'word' : 'no word'; }
       if (f[2] === 'map') { if (OBK.ready(d, s)) return chk(); const i = s.at.indexOf(-1), want = d.cards[i]; if (s.sel < 0) { const j = s.pool.findIndex((x, jj) => x === want && !s.used[jj]); return click(Q('[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; } return click(Q('[data-obk=box][data-k="' + i + '"]')) ? 'box' : 'no box'; }
@@ -117,7 +152,8 @@ module.exports = async function (pg, shots) {
                     { do: ['organizer', 'cloze'], your: ['orgCompare', 'order', 'orgWeb', 'evidence', 'orgMountain'], wrongAt: { do0: 1, your2: 1, your4: 1 } },
                     { do: ['orgPage', 'cloze'], your: ['orgWeb', 'combine', 'organizer', 'parts', 'orgCompare'], wrongAt: { your0: 1, your4: 1 } },
                     { do: ['orgOneRow', 'cloze'], your: ['orgMountain', 'order', 'orgPage', 'evidence', 'organizer'], wrongAt: { do0: 1, your0: 1 } } ,
-                    { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } },
+                    { do: ['graph', 'cloze'], your: ['grLine', 'order', 'grPic', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1, your2: 1 } },
+                    { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } } ,
                     { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
                     { do: ['fbarCut', 'cloze'], your: ['fbarEq', 'order', 'fbarShade', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } } ];
     for (const plan of plans) {
@@ -154,9 +190,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'fbar'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page) and fraction bars play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot) and fraction bars play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };

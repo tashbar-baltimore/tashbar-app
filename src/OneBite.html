@@ -97,6 +97,7 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='chant'){ return '<div class="ob-chant">'+(m.lines||[]).map(l=>'<p>🎵 '+E(l)+'</p>').join('')+'</div>'; }
   if(m.type==='move'){ return '<div class="ob-move"><span>🧍</span><p>'+E(m.t||'Stand up!')+'</p></div>'; }
   if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
+  if(m.type==='graph'&&window.TLCORE&&TLCORE.graphModel) return TLCORE.graphModel(m);   /* a finished graph to read (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
