@@ -30,6 +30,8 @@ function shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor
 function shufNot(a){ if(a.length<2) return a.slice(); let b, t=0; do{ b=shuf(a); t++; }while(t<10&&b.every((x,i)=>x===a[i])); return b; }
 function idx(n){ return Array.from({length:n},(_,i)=>i); }
 function pic(x){ x=x==null||x===''?'⭐':S(x);
+  /* clock:7:45 = a still clock showing that time (the clock kind's face, src/CoreKitActs.html) */
+  let ck=/^clock:(\d{1,2}):(\d{2})$/.exec(x); if(ck&&window.TLCORE&&TLCORE.clockModel){ const svg=TLCORE.clockModel({h:+ck[1],m:+ck[2],sm:true}); if(svg) return svg; }
   /* bar:3,3 = one whole bar cut into parts of those sizes (always the same width, so it is the same whole); bar:1,1,1,1*1 colors the first part.
      pie:4 = one pizza cut into 4 equal slices; pie:4*1 colors 1 slice. Drawn like the Watch Me fraction bars. */
   let m=/^bar:(\d+(?:,\d+){0,11})(?:\*(\d+))?$/.exec(x);

@@ -87,6 +87,7 @@ module.exports = async function (pg, shots) {
       if (/count by 5s/.test(msg({ type: 'clock', h: 7, m: 30 }, 420))) out.bad.push('clock: a half-hour clock must not say "count by 5s"');
       { const cm = TLCORE.clockModel({ type: 'clock', h: 7, m: 45 }); if (!/ckc-still/.test(cm) || !/between 7 and 8/.test(cm)) out.bad.push('clock: the still clock picture (m:{type:clock}) did not draw 7:45 with the short hand between 7 and 8');
         if (TLCORE.clockModel({ type: 'clock', h: 13, m: 0 })) out.bad.push('clock: the still clock picture drew bad data');
+        if (!/ckc-sm/.test(OBK.pic('clock:7:45'))) out.bad.push('clock: pic "clock:7:45" (a still clock on a card) did not draw a clock');
         if (!/^Show /.test(OBK.say({ type: 'clock', h: 2, m: 15, add: 45 }))) out.bad.push('clock: the elapsed say line must start with an action word'); }
       { const ce = { type: 'clock', h: 9, m: 5, add: 45 }; if (!/Count the minutes/.test(OBK.types.clock.how(ce)) || /next hour/.test(OBK.types.clock.how(ce))) out.bad.push('clock: the elapsed "How to do it" must not send him to the next hour first'); }
       if (!/just before 3\. It is still the 2 o.clock hour/.test(msg({ type: 'clock', h: 2, m: 50 }, 230))) out.bad.push('clock: 3:50 for 2:50 did not get the next-hour message (' + msg({ type: 'clock', h: 2, m: 50 }, 230) + ')');

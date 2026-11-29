@@ -1678,7 +1678,7 @@
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.graphErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.graph.err(m); };   /* a picture is never built, so show only marks the columns drawn */
   W.TLCORE.clockModel = function (m) { try { var d = { type: 'clock', h: m && m.h, m: m && m.m }; if (T.clock.err(d)) { try { console.warn('clock picture: ' + T.clock.err(d)); } catch (e) {} return ''; } css(); var t = ckGoal(d);   /* a still clock to look at (m:{type:'clock', h, m}) */
-    return '<svg class="ckc-face ckc-still" viewBox="-116 -116 232 232" role="img" aria-label="A clock: the short hand ' + (t % 60 ? 'is between ' + ckH(t) + ' and ' + (ckH(t) % 12 + 1) : 'points at the ' + ckH(t)) + ', the long hand points at the ' + (t % 60 ? (t % 60) / 5 : 12) + '">' + T.clock.face(d, { t: t }) + '</svg>'; } catch (e) { return ''; } };
+    return '<svg class="ckc-face ckc-still' + (m.sm ? ' ckc-sm' : '') + '" viewBox="-116 -116 232 232" role="img" aria-label="A clock: the short hand ' + (t % 60 ? 'is between ' + ckH(t) + ' and ' + (ckH(t) % 12 + 1) : 'points at the ' + ckH(t)) + ', the long hand points at the ' + (t % 60 ? (t % 60) / 5 : 12) + '">' + T.clock.face(d, { t: t }) + '</svg>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
 
   /* ---------- clock: he sets the hands of a real, geared clock; or shows elapsed time (KIT-WISHLIST line 10, kit-1, HoS 2026-11-29) ----------
@@ -1790,7 +1790,7 @@
   };
   CSS += '.ckc-wrap{width:100%;max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:nowrap;box-sizing:border-box}.ckc-wrap *{box-sizing:border-box}' +
     '.ckc-facebox{display:grid;justify-items:center;gap:6px}.ckc-face{display:block;width:min(240px,72vw,40vh);min-width:190px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;box-shadow:0 6px 18px rgba(31,42,68,.16)}' +
-    '.ckc-face:active{cursor:grabbing}.ckc-face.ckc-still{cursor:default;margin:6px auto;width:min(200px,60vw)}.ckc-wrap.lit .ckc-face{box-shadow:0 0 0 6px rgba(63,163,107,.35)}' +
+    '.ckc-face:active{cursor:grabbing}.ckc-face.ckc-still{cursor:default;margin:6px auto;width:min(200px,60vw)}.ckc-face.ckc-still.ckc-sm{width:96px;min-width:0;margin:2px auto;box-shadow:none}.ckc-wrap.lit .ckc-face{box-shadow:0 0 0 6px rgba(63,163,107,.35)}' +
     '.ckc-ctl{display:grid;gap:12px;justify-items:center}.ckc-row{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center}.ckc-row .obk-btn{flex:none;white-space:nowrap;min-width:76px}' +
     '.ckc-lab{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:#4B5B78}.ckc-sw{display:inline-block;border-radius:4px}.ckc-sw.long{width:30px;height:6px;background:#2F5FB3}.ckc-sw.short{width:18px;height:10px;background:#1F2A44}' +
     '.ckc-tip{margin:0;font-weight:700;font-size:14px;color:#6B7890;text-align:center}' +
