@@ -2051,7 +2051,7 @@ T.coins={ check:true,
       return ''; },
     init: function (d) { return { v: [], closed: false }; },
     say: function (d) { return 'Draw ' + pgName(d) + ' on the dots.'; },
-    how: function (d) { var k = pgSides(d); return 'Tap a dot for each corner: ' + k + ' corners. Go around in order. Tap your first dot to close it.' + (d.want === 'square' ? ' Make all 4 sides the same length.' : ''); },
+    how: function (d) { return 'Count its sides first. Put one dot at each corner. Go around the shape. Tap your first dot to end it.' + (d.want === 'square' ? ' Make all 4 sides the same length.' : ''); },   /* never the number: knowing it is the skill (DESIGN 6b) */
     label: function (d) { return 'Draw ' + pgName(d); },
     view: function (d, s, c) { c = c || {}; var cols = d.cols || 6, rows = d.rows || 5, v = s.v, done = !!(s.ok || s.over), i;
       var key = function (p) { return p[0] + ',' + p[1]; }, used = {}; v.forEach(function (p, i2) { used[key(p)] = i2 + 1; });
@@ -2063,10 +2063,10 @@ T.coins={ check:true,
         g += '<button type="button" class="ckp-dot' + (u ? ' on' : '') + (first ? ' first' : '') + '" data-obk="dot" data-k="' + x + ',' + y + '"' + (done ? ' disabled' : '') +
           ' aria-label="dot ' + (x + 1) + ' across, ' + (y + 1) + ' down' + (u ? ', corner ' + u : '') + (first ? ', tap to close the shape' : '') + '"><i></i></button>'; }
       g += '</div>';
-      var note = done && s.closed ? 'It has ' + pgShape(v).corners.length + ' sides and ' + pgShape(v).corners.length + ' corners.' : s.closed ? 'Closed! It has ' + pgShape(v).corners.length + ' corners. Tap Check.' : v.length === 0 ? 'Tap a dot to start.' : v.length >= 3 ? 'Corners: ' + v.length + '. Tap your first dot to close it.' : 'Corners: ' + v.length + '. Tap the next dot.';
-      var h = '<div class="ckp">' + g + '<p class="obk-note ckp-note" aria-live="polite">' + E(note) + '</p>';
+      var note = done && s.closed ? 'It has ' + pgShape(v).corners.length + ' sides and ' + pgShape(v).corners.length + ' corners.' : s.closed ? 'Your shape is done. Tap Check.' : v.length === 0 ? 'Tap a dot to start.' : v.length >= 3 ? 'Tap the next dot, or your first dot to end the shape.' : 'Tap the next dot.';   /* no count before Check: counting is his job */
+      var h = '<div class="ckp">';   /* the buttons sit above the dots, so on a phone they never hide under the Check bar */
       if (!done) h += '<div class="ckp-row"><button type="button" class="obk-btn ckp-b" data-obk="back"' + (v.length ? '' : ' disabled') + '>↶ Take back</button><button type="button" class="obk-btn ckp-b" data-obk="clear"' + (v.length ? '' : ' disabled') + '>Start again</button></div>';
-      return h + '</div>'; },
+      return h + '<p class="obk-note ckp-note" aria-live="polite">' + E(note) + '</p>' + g + '</div>'; },
     tap: function (d, s, a, k) { if (s.ok || s.over) return;
       if (a === 'back') { if (s.closed) s.closed = false; else s.v.pop(); return; }
       if (a === 'clear') { s.v = []; s.closed = false; return; }
@@ -2075,15 +2075,16 @@ T.coins={ check:true,
       if (p.length !== 2 || !(p[0] >= 0 && p[0] < cols && p[1] >= 0 && p[1] < rows)) return;
       var at = s.v.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; });
       if (at === 0 && s.v.length >= 3) { s.closed = true; return; }
-      if (at === 0) { s.msg = 'Make at least 3 corners first. Then tap your first dot.'; return; }
+      if (at === 0) { s.msg = 'Make at least 3 corners first. Then tap your first dot to end the shape.'; return; }
       if (at > 0) { s.msg = 'That dot is already a corner. Tap a new dot, or your first dot to close it.'; return; }
-      if (s.v.length >= 12) { s.msg = 'That is a lot of corners. Take some back.'; return; }
+      if (s.v.length >= 12) { s.msg = 'That is a lot of dots. Take some back.'; return; }
       s.v.push(p); },
     ready: function (d, s) { return s.closed; },
     judge: function (d, s) { var g = pgShape(s.v), n = g.corners.length, k = pgSides(d), sq = function (a, b) { return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]); };
       var open = function (m) { s.closed = false; return { ok: false, msg: m }; };
-      if (g.crossed) return open('Look: two of your sides cross. Take back a corner and go around the outside.');
-      if (n !== k) return open('Look: your shape has ' + n + ' sides' + (g.straight ? ' (dots on one straight line make one side)' : '') + '. ' + (typeof d.want === 'number' ? 'You need ' + k + '.' : 'A ' + d.want + ' has ' + k + '.') + ' Count them as you go.');
+      if (g.crossed) return open('Look: two of your sides cross. Tap the dots in order, around the shape.');
+      if (n < 3) return open('Look: that is a straight line, not a shape. Take back a dot and make a corner.');
+      if (n !== k) return open('Look: your shape has ' + n + ' sides' + (g.straight ? ' (dots on one straight line make one side)' : '') + '. ' + (typeof d.want === 'number' ? 'You need ' + k + '.' : 'A ' + d.want + ' has ' + k + '.') + ' Count the sides.');
       if (d.want === 'square' || d.want === 'rectangle') { var c = g.corners, right = true, eq = true;
         for (var i = 0; i < 4; i++) { var a = c[(i + 3) % 4], b = c[i], e = c[(i + 1) % 4]; if ((a[0] - b[0]) * (e[0] - b[0]) + (a[1] - b[1]) * (e[1] - b[1]) !== 0) right = false; if (sq(c[i], c[(i + 1) % 4]) !== sq(c[0], c[1])) eq = false; }
         if (!right) return open('Look: every corner of a ' + d.want + ' is a square corner, like the corner of a page.');
