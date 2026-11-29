@@ -54,6 +54,10 @@ function obkStep(wrong) {
       return tap(d.type === 'parts' ? 'part' : d.type === 'order' ? 'strip' : 'tile', s.pool.findIndex((x, jj) => x === want && !s.used[jj])); }
     case 'timeline': { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (j < 0) return 'timeline has no event left'; if (s.sel !== j) return tap('ev', j);
       return tap('card', w ? (d.events[j][1] + 1) % Math.min(d.cards.length, d.open || d.cards.length) : d.events[j][1]); }
+    case 'edit': { const tk = d.t.trim().split(/\s+/), core = x => x.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, ''), wi = x => tk.map((t, ii) => t === x.at || core(t) === x.at ? ii : -1).filter(ii => ii >= 0)[x.n || 0];
+      const i = d.fix.findIndex((x, ii) => !s.done[ii]); if (i < 0) return 'edit has no mistake left';
+      if (s.sel !== i) { if (w) { const o = tk.findIndex((t, ii) => !d.fix.some(x => wi(x) === ii)); if (o >= 0) return tap('w', o); } return tap('w', wi(d.fix[i])); }
+      return tap('fx', w ? s.ch[i].findIndex((o, j) => o !== String(d.fix[i].to) && !(s.off[i] || {})[j]) : s.ch[i].indexOf(String(d.fix[i].to))); }
     case 'label': { const i = d.spots.findIndex((x, ii) => s.at[ii] == null); if (i < 0) return 'label has no spot left'; const j = s.pool.findIndex((x, jj) => x.i === i && !s.used[jj]);
       if (s.sel !== j) return tap('lab', j); if (w) { const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); if (o >= 0) return tap('spot', o); } return tap('spot', i); }
     case 'map': { const st = d.steps[s.k]; if (!st) return 'map has no step left'; if (w) { const o = [...document.querySelectorAll('.cka-pin[data-obk=place]')].map(x => x.dataset.k).find(k => k !== st.tap); if (o) return tap('place', o); }

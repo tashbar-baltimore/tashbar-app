@@ -1,7 +1,7 @@
 # Activity kit wishlist (HoS 2026-11-29)
 
 Builders: when a skill needs something a boy should DO that the kit cannot do yet, never fake it with sort or match. Use the closest real activity and add one line here in your pull request. KIT BUILDERS build from the top (order set by the HoS 2026-11-29: short writing first, then the kinds reading needs, then 3D), one kind per pull request; lock a line with the branch `claude/kit-<kind>`; mark the line DONE in the same pull request.
-The kit today (23 kinds): blocks, count, hop, tenframe, trace, tiles, listen, match, sort, findall (src/OneBiteKit.html); cloze, combine, dictation, evidence, map, order, organizer, parts, proof, read, storymap, timeline, label (src/CoreKitActs.html).
+The kit today (24 kinds): blocks, count, hop, tenframe, trace, tiles, listen, match, sort, findall (src/OneBiteKit.html); cloze, combine, dictation, evidence, map, order, organizer, parts, proof, read, storymap, timeline, label, edit (src/CoreKitActs.html).
 
 | # | New kind (name) | What the boy does | Skills and lessons waiting | Kit seat building it | Status |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@ The kit today (23 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 5 | fbar | Cuts a bar or circle into equal parts, shades parts, compares two bars | Fractions Grades 2-5 (MATH.FRAC.*) | | OPEN (a start exists: branch `claude/ob-kit-fbar`, 2026-11-22, never opened; check it and reuse what is good) |
 | 6 | barmodel | Builds a bar model for a word problem, then solves | Word problems Grades 2-6 (MATH.OPS.*) | | OPEN |
 | 7 | graph | Builds a picture graph, bar graph or line plot from data | Data (MATH.STAT.*), science | | OPEN |
-| 8 | edit | Taps a word in a real sentence and fixes it (spelling, capital, punctuation, word choice) | Grammar and mechanics (LANG.*), writing revising | | OPEN |
+| 8 | edit | Taps a word in a real sentence and fixes it (spelling, capital, punctuation, word choice) | Grammar and mechanics (LANG.*), writing revising | kit-2 | DONE (2026-11-29): `{type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang','bring'], why:'Bring changes: brought.', hint:'Say: Yesterday I...'}]}`; 1 to 5 mistakes in a text of 3 to 40 words; `to` may add a mark (`at:'park', to:'park.'`), `n` picks a word that is there twice. A right word tapped is a miss ("that word is right"); the count shows how many are left; each fix shows the old word crossed out and its rule. First used in LANG.GRAM.L04.07 (Try it 4) |
 | 9 | area | Covers a shape with unit squares, then counts or multiplies | Area and perimeter (MATH.MEAS, MATH.GEO) | | OPEN |
 | 10 | clock | Moves the hands of a clock to a time | Time (MATH.MEAS.L03-L04) | | OPEN (a start exists: branch `claude/ob-kit-clock`, 2026-11-22, never opened; check it and reuse what is good) |
 | 11 | coins | Drags coins and bills to make an amount | Money (MATH.MEAS.L03) | | OPEN (a start exists: branch `claude/ob-kit-coins`, 2026-11-22, never opened; check it and reuse what is good) |

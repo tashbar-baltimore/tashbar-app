@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'edit'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
@@ -25,6 +25,12 @@ module.exports = async function (pg, shots) {
      { type: 'organizer', shape: 'mountain', cards: ['a', 'b'] }, { type: 'organizer', shape: 'web', cards: ['big', 'd1'] },
      { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [0, 1] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['a'] },
      { type: 'organizer', shape: 'chain', cards: ['a', 'b'], slots: ['only one name'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('organizer: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    [{ type: 'edit', t: 'Hi there', fix: [{ at: 'Hi', to: 'Hello', o: ['Hey'] }] }, { type: 'edit', t: 'The cat and the dog ran.', fix: [{ at: 'the', to: 'a', o: ['an'] }] },
+     { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sat', o: ['sit'] }] }, { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit', o: ['sit'] }] },
+     { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit', o: [] }] }, { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit', o: ['x'] }, { at: 'sat', to: 'set', o: ['y'] }] },
+     { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit', o: ['x'], why: 'one two three four five six seven eight nine ten eleven' }] }, { type: 'edit', t: 'The cat sat down.', fix: [] },
+     { type: 'edit', t: 'The cat and the dog ran.', fix: [{ at: 'the', n: 2, to: 'a', o: ['an'] }] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('edit: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    if (OBK.err({ type: 'edit', t: 'On pesach we went to the park', fix: [{ at: 'pesach', to: 'Pesach', o: ['PESACH'] }, { at: 'park', to: 'park.', o: ['park?'] }] }, 'B23')) out.bad.push('edit: good data (a capital and an end mark) was refused');
     /* drag: a card dropped on a box goes in; dropped on a filled-in example box it does not */
     { const d = { type: 'organizer', shape: 'chain', cards: ['A1', 'B2', 'C3'], show: [0] }, s = OBK.init(d), j = s.pool.indexOf('B2');
       OBK.tap(d, s, 'card', j, { a: 'slot', k: 0 }); if (s.at[0] !== -1) out.bad.push('organizer: a card dropped on an example box went in');
@@ -65,6 +71,7 @@ module.exports = async function (pg, shots) {
       orgMountain: [{ type: 'organizer', shape: 'mountain', cards: ['Avi loses his siddur.', 'He looks everywhere.', 'Shloimy finds it in the car.', 'Avi says thank you.'] }, null, 'org'],
       orgOneRow: [{ type: 'organizer', shape: 'compare', cols: ['Only the paper', 'Both', 'Only Avi'], rows: [''], cards: ['They walked for miles', 'They were out all night', 'They stayed put'], extra: ['They blew whistles', 'Moshe felt better'] }, null, 'org'],
       orgPage: [{ type: 'organizer', shape: 'page', img: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'],
+      edit: [{ type: 'edit', t: 'Yesterday Avi bringed his siddur to shul. We singed zemiros.', fix: [{ at: 'bringed', to: 'brought', o: ['brang', 'bring'], why: 'Bring changes: brought.' }, { at: 'singed', to: 'sang', o: ['sung'], hint: 'Sing, sang.' }] }, null, 'ed'],
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'] };
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; el.click(); return true; };
     /* one tap toward solving the current screen of one of the new kinds */
@@ -84,6 +91,12 @@ module.exports = async function (pg, shots) {
         const fit = (j) => wrongOnce && !s.__w ? s.pool[j] === want && !s.used[j] : !s.used[j] && OBK.types.organizer.fits(d, s, j, i);
         if (s.sel < 0 || !(wrongOnce && !s.__w ? s.pool[s.sel] === want : OBK.types.organizer.fits(d, s, s.sel, i))) { const j = s.pool.findIndex((x, jj) => fit(jj)); return click(Q('.cka-card[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; }
         return click(Q('.cko-slot[data-obk=slot][data-k="' + i + '"]')) ? 'slot' : 'no slot'; }
+      if (f[2] === 'ed') { const tk = d.t.trim().split(/\s+/), core = w => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, ''), wi = x => tk.map((w, ii) => w === x.at || core(w) === x.at ? ii : -1).filter(ii => ii >= 0)[x.n || 0];
+        const i = d.fix.findIndex((x, ii) => !s.done[ii]); if (i < 0) return 'no mistake left';
+        if (wrongOnce && !s.__w) { s.__w = 1; if (s.sel === i) return click(Q('.cke-tray [data-obk=fx][data-k="' + s.ch[i].findIndex((o, j) => o !== String(d.fix[i].to) && !(s.off[i] || {})[j]) + '"]')) ? 'wrong' : 'no fix';
+          return click(Q('.cke-w[data-obk=w][data-k="' + tk.findIndex((w, ii) => !d.fix.some(x => wi(x) === ii)) + '"]')) ? 'wrong' : 'no word'; }
+        if (s.sel !== i) return click(Q('.cke-w[data-obk=w][data-k="' + wi(d.fix[i]) + '"]')) ? 'word' : 'no word';
+        return click(Q('.cke-tray [data-obk=fx][data-k="' + s.ch[i].indexOf(String(d.fix[i].to)) + '"]')) ? 'fix' : 'no fix'; }
       if (f[2] === 'lb') { const i = d.spots.findIndex((x, ii) => s.at[ii] == null), j = s.pool.findIndex((x, jj) => x.i === i && !s.used[jj]); if (s.sel !== j) return click(Q('.cka-lbt[data-obk=lab][data-k="' + j + '"]')) ? 'label' : 'no label';
         if (wrongOnce && !s.__w) { s.__w = 1; const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); return click(Q('.cka-lbp[data-obk=spot][data-k="' + o + '"]')) ? 'wrong' : 'no spot'; }
         return click(Q('.cka-lbp[data-obk=spot][data-k="' + i + '"]')) ? 'spot' : 'no spot'; }
@@ -105,7 +118,8 @@ module.exports = async function (pg, shots) {
                     { do: ['organizer', 'cloze'], your: ['orgCompare', 'order', 'orgWeb', 'evidence', 'orgMountain'], wrongAt: { do0: 1, your2: 1, your4: 1 } },
                     { do: ['orgPage', 'cloze'], your: ['orgWeb', 'combine', 'organizer', 'parts', 'orgCompare'], wrongAt: { your0: 1, your4: 1 } },
                     { do: ['orgOneRow', 'cloze'], your: ['orgMountain', 'order', 'orgPage', 'evidence', 'organizer'], wrongAt: { do0: 1, your0: 1 } } ,
-                    { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } } ];
+                    { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } },
+                    { do: ['edit', 'cloze'], your: ['order', 'edit', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
@@ -140,9 +154,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'edit'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture and the organizer (chain, compare, web, mountain, page) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page) and fix-the-mistakes (edit) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
