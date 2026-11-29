@@ -74,7 +74,9 @@ module.exports = async function (pg, shots) {
         const v = W.view(kite, f4, {}); if (/Another good way/.test(v) || /cka-out lit[^>]*>[^<]*<b class="cka-wrt">Your/.test(v)) out.bad.push('write: after a 4th miss his words must not look right (no green box, no "Another good way")'); }
       ['kite stuck tree brother got it down the a', 'kite stuck they got it down a a'].forEach(t => { if (judge(kite, t).ok) out.bad.push('write: a word list padded with small words was offered the finish: "' + t + '"'); });
       { const c = OBK.init(kite); c.text = 'Shimon got his kite back from his brother.'; W.judge(kite, c); W.judge(kite, c); c.text = kite.model; const r1 = W.judge(kite, c), r2 = W.judge(kite, c);
-        if (r2.ok !== false || !c.misses) out.bad.push('write: copying one good way twice must end the activity, never be scored right');
+        if (r2.ok === false || !c.selfOk || c.misses !== 3) out.bad.push('write: a word-for-word copy, twice, must never fail him: he may finish, and it counts one try');
+        const nc = OBK.init(kite); nc.text = 'Shimon got his kite back from his brother.'; W.judge(kite, nc); W.judge(kite, nc); nc.text = "Shimon's kite got stuck in a tree, and Yehuda helped get it down."; const n1 = W.judge(kite, nc);
+        if (/word for word/.test(n1.msg || '') || !nc.selfOk) out.bad.push('write: a near copy in his own words was called a copy');
         const q = OBK.init(kite); q.text = kite.model; W.judge(kite, q); if (!/data-obk="hearq"/.test(W.view(kite, q, {}))) out.bad.push('write: the compare question needs its read-aloud button'); }
       { const o = OBK.init(kite); o.text = "Shimon's kite got stuck in a tree and his brother helped him get it down."; W.judge(kite, o); W.tap(kite, o, 'self', '0'); const r1 = W.judge(kite, o), r2 = W.judge(kite, o);
         if (r1.ok === false || r2.ok === false || /word for word|your way/i.test((r1.msg || '') + (r2.msg || '')) || !o.selfOk) out.bad.push('write: his own words, checked again after "Let me fix mine", were called a copy'); }
