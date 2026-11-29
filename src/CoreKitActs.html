@@ -1774,7 +1774,7 @@
       var tray = '';
       if (s.sel >= 0 && !over) { var fw = d.fix[s.sel];
         tray = '<div class="cke-tray"><p class="obk-note">' + (wk ? 'Pick a stronger word for “' : 'Pick the right word for “') + E(fw.at) + '”:</p><div class="cka-lbpool">' + s.ch[s.sel].map(function (o, j) {
-          var off = (s.off[s.sel] || {})[j]; return '<button type="button" class="cka-lbt' + (off ? ' off' : '') + (s.badO === j ? ' obk-shake' : '') + (s.mf >= 2 && o === S(fw.to) ? ' obk-pulse' : '') + '" data-obk="fx" data-k="' + j + '"' + (off ? ' disabled aria-disabled="true"' : '') + '>' + E(o) + '</button>'; }).join('') + '</div></div>'; }
+          var off = (s.off[s.sel] || {})[j]; return '<button type="button" class="cka-lbt' + (off ? ' off' : '') + (s.badO === j ? ' obk-shake' : '') + (s.mf >= 2 && edRight(fw).indexOf(o) >= 0 ? ' obk-pulse' : '') + '" data-obk="fx" data-k="' + j + '"' + (off ? ' disabled aria-disabled="true"' : '') + '>' + E(o) + '</button>'; }).join('') + '</div></div>'; }
       return top + (over ? '' : '<div class="cke-bar">' + (d.hear ? '<button type="button" class="obk-btn obk-hear" data-obk="hear" aria-label="Hear it">🔊 Hear it</button>' : '') + '</div>') + '<div class="cke-txt">' + txt + '</div>' + tray +
         '<p class="obk-count sm" aria-live="polite">' + (wk ? 'Made ' + got + ' of ' + n + ' word' + (n === 1 ? '' : 's') + ' stronger' : 'Fixed ' + got + ' of ' + n + ' mistake' + (n === 1 ? '' : 's')) + '</p>'; },
     tap: function (d, s, a, k) { var F = edFind(d), n = d.fix.length;
@@ -1784,10 +1784,12 @@
       if (a === 'fx') { if (s.sel < 0) return; var fx = d.fix[s.sel], o = s.ch[s.sel][+k]; if (o == null) return; s.bad = -1;
         if (edRight(fx).indexOf(o) >= 0) { s.done[s.sel] = 1; (s.pick = s.pick || {})[s.sel] = o; s.last = s.sel; s.sel = -1; s.badO = -1; s.mw = 0; s.mf = 0; return Object.keys(s.done).length >= n ? 'ok' : undefined; }
         if ((s.off[s.sel] || {})[+k]) return; (s.off[s.sel] = s.off[s.sel] || {})[+k] = 1; s.badO = +k; s.mf++;   /* a choice he got wrong fades out: he never repeats it */
-        s.msg = '“' + o + '” does not fit here. ' + (fx.hint ? fx.hint + ' ' : '') + 'Try again.'; return 'bump'; } },
+        s.msg = '“' + o + (d.mode === 'weak' ? '” does not show this moment. ' : '” does not fit here. ') + (fx.hint ? fx.hint + ' ' : '') + 'Try again.'; return 'bump'; } },
     /* on a short screen the tray may open below the fold: bring it into view (only when it is not already seen) */
-    mount: function (root) { var t = root && root.querySelector && root.querySelector('.cke-tray'); if (!t || !t.scrollIntoView) return; var r = t.getBoundingClientRect(), f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect(), bot = fr && fr.top > 0 && fr.top < W.innerHeight ? fr.top : W.innerHeight;
-      if (r.bottom > bot - 4) t.scrollIntoView({ block: 'nearest' }); },
+    mount: function (root) { var go = function () { var t = root && root.querySelector && root.querySelector('.cke-tray'); if (!t || !t.isConnected || !t.scrollIntoView) return; var cn = t.nextElementSibling; if (cn && /obk-count/.test(cn.className)) t = cn;
+        var r = t.getBoundingClientRect(), f = document.querySelector('.ob-foot'), bot = W.innerHeight - (f && f.offsetHeight < W.innerHeight / 2 ? f.offsetHeight : 0);   /* the footer's height, even while it slides in */
+        if (r.bottom > bot - 4) { if (W.scrollBy) W.scrollBy(0, Math.ceil(r.bottom - bot + 12)); else t.scrollIntoView({ block: 'nearest' }); } };   /* scroll by the gap, so it ends above the footer, not under it */
+      go(); setTimeout(go, 150); },   /* and again once the page has settled (the strip and help box may grow after the first draw) */
     solve: function (d, s) { d.fix.forEach(function (f, i) { s.done[i] = 1; }); s.sel = -1; s.bad = -1; s.badO = -1; }
   };
   CSS += '.cke-txt{direction:ltr;max-width:720px;margin:4px auto 0;padding:14px 16px;border-radius:14px;background:#FFFDF6;border:3px solid #1F2A44;font-size:24px;line-height:1.9;color:#1F2A44;text-align:left}' +

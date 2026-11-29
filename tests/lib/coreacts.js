@@ -66,7 +66,7 @@ module.exports = async function (pg, shots) {
       if (T('w', 0) !== 'bump' || !/^“Bubby” is fine\. Look for a word that tells very little\.$/.test(s.msg)) e.push('a word not on the list must be "fine", not "right ... sounds wrong" (got "' + s.msg + '")');
       T('w', 4); if (!/Pick a stronger word for “nice”/.test(V())) e.push('the tray must ask for a stronger word');
       if (s.ch[0].length !== 4 || s.ch[0].indexOf('warm') < 0) e.push('the tray must hold to, ok and o (got ' + s.ch[0].join(', ') + ')');
-      if (T('fx', s.ch[0].indexOf('delicious')) !== 'bump' || !/How does a blanket feel\?/.test(s.msg)) e.push('a word that does not fit must be a miss with its hint');
+      if (T('fx', s.ch[0].indexOf('delicious')) !== 'bump' || !/^“delicious” does not show this moment\. How does a blanket feel\?/.test(s.msg)) e.push('a word that does not fit must be a miss that says it does not show this moment, with its hint (got "' + s.msg + '")');
       if (T('fx', s.ch[0].indexOf('warm')) !== undefined || !s.done[0]) e.push('an ok word that fits (warm) was not accepted');
       if (!/cke-w fixed weak" aria-label="made stronger: warm"><i aria-hidden="true">nice<\/i>warm/.test(V()) || /<s[ >]/.test(V())) e.push('the swap must show "warm" with the old word in grey, never crossed out (and not the to word cozy)');
       if (!/✓ warm/.test(V())) e.push('the top panel must show the word he picked');
