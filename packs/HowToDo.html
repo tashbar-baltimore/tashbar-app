@@ -1092,7 +1092,7 @@ Object.assign(TL_DO, (function(){
     for (var i = 2; i < n.length; i++) if (n[i] - n[i - 1] !== d) return '';
     return 'Find the jump between two numbers next to each other.\nCheck it on the next pair too.\nLike 2, 5, 8: the jump is 3, so next is 11. Do the same here.'; }
    if (/is missing/i.test(q)) return 'Find the jump between two numbers next to each other.\nCheck it on another pair.\nAdd the jump to the number just before the gap.';
-   if (/even number plus an even/i.test(q)) return 'Pick two small even numbers and add them.\nDo every coin find a partner in the answer?\nTry one more pair to be sure.';
+   if (/even number plus an even/i.test(q)) return 'Pick two small even numbers and add them.\nDoes every coin find a partner in the answer?\nTry one more pair to be sure.';
    if (/odd number plus an even/i.test(q)) return 'Pick one small odd number and one small even number.\nAdd them. Does one coin stay left over?\nTry one more pair to be sure.';
    if (/times 2/i.test(q)) return 'Times 2 is two equal groups.\nTry 4 × 2 and 7 × 2. Can every coin find a partner?\nThen tap your answer.';
    if (/odd number times an odd/i.test(q)) return 'Pick two small odd numbers and multiply them.\nIs one left over when you pair them up?\nTry one more pair to be sure.';
