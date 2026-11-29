@@ -72,3 +72,5 @@ The unit has one lesson, so the across-the-unit gate rules (stylerepeat, firstre
 | 10 | Variety and real making | 5 | 5 | 5 |
 | 11 | Visuals | 3 | 4 | 5 |
 | | Fun | 4 | 4 | 4 |
+
+**Screen layout (HoS 2026-11-29, DESIGN.md 6b, live after round 3):** every Try it line is now an action (Count, Build, Make, Write), never a question; stories and questions sit in the READ panel (`story:`, `find:`); help is a list of short steps that fades (no step gives the answer); his week 2 picture on Try 2-4 sits in READ. Played again at both sizes on the new layout: mastered, 0 errors, all 13 screens looked at.
