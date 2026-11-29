@@ -17,7 +17,10 @@ module.exports = async function (pg, shots) {
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
      { type: 'organizer', shape: 'compare', cols: ['A'], rows: ['x'], cards: ['1'] }, { type: 'organizer', shape: 'page', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'page', pic: '🐸', img: '🐸', cards: ['Frogs', 'A frog sits.'] },
      { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'a', 'b'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], extra: ['z', 'z'] },
-     { type: 'organizer', shape: 'page', img: ' ', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'web', center: 'd1', cards: ['d1', 'd2'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['1', '2', '1', '3'] },
+     { type: 'organizer', shape: 'page', img: ' ', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'web', center: 'd1', cards: ['d1', 'd2'] },
+     { type: 'organizer', shape: 'chain', title: 'x'.repeat(61), cards: ['a', 'b'] }, { type: 'organizer', shape: 'chain', join: 'therefore so', cards: ['a', 'b'] }, { type: 'organizer', shape: 'chain', cards: ['a'.repeat(81), 'b'] },
+     { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['x', 'y', 'z'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [3] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['1', '2', '3', '4', '5'], cards: '0123456789'.split('') },
+     { type: 'organizer', shape: 'compare', cols: ['A', 'B', 'C'], rows: ['1', '2', '3', '4'], cards: 'abcdefghijkl'.split('') }, { type: 'organizer', shape: 'compare', cols: ['A', 'B', 'C'], rows: [''], cards: ['a', 'b', 'c'], extra: ['z', 'z '] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['1', '2', '1', '3'] },
      { type: 'organizer', shape: 'chain', cards: ['a', {}] }, { type: 'organizer', shape: 'web', cards: ['big', 'big', 'd2'] }, { type: 'organizer', shape: 'web', center: '  ', cards: ['d1', 'd2'] },
      { type: 'organizer', shape: 'mountain', cards: ['a', 'b'] }, { type: 'organizer', shape: 'web', cards: ['big', 'd1'] },
      { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [0, 1] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['a'] },
@@ -27,6 +30,7 @@ module.exports = async function (pg, shots) {
       OBK.tap(d, s, 'card', j, { a: 'slot', k: 0 }); if (s.at[0] !== -1) out.bad.push('organizer: a card dropped on an example box went in');
       OBK.tap(d, s, 'card', j, { a: 'slot', k: 1 }); if (s.at[1] !== j) out.bad.push('organizer: a card dragged onto its box did not go in');
       if (!/data-obk-drop="slot"/.test(OBK.view(d, s, {})) || !/data-obk-drag="card"/.test(OBK.view(d, s, {}))) out.bad.push('organizer: boxes or cards lost their drag-and-drop marks'); }
+    if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
     if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
@@ -44,6 +48,7 @@ module.exports = async function (pg, shots) {
       orgCompare: [{ type: 'organizer', shape: 'compare', cols: ['Frogs', 'Both', 'Toads'], rows: ['Skin', 'Eggs'], cards: ['smooth and wet', 'need water or damp', 'bumpy and dry', 'in a jelly clump', 'laid in water', 'in long strings'] }, null, 'org'],
       orgWeb: [{ type: 'organizer', shape: 'web', cards: ['Bees help plants', 'They carry pollen', 'They make seeds grow', 'They help fruit form'], extra: ['Bees can sting'] }, null, 'org'],
       orgMountain: [{ type: 'organizer', shape: 'mountain', cards: ['Avi loses his siddur.', 'He looks everywhere.', 'Shloimy finds it in the car.', 'Avi says thank you.'] }, null, 'org'],
+      orgOneRow: [{ type: 'organizer', shape: 'compare', cols: ['Only the paper', 'Both', 'Only Avi'], rows: [''], cards: ['They walked for miles', 'They were out all night', 'They stayed put'], extra: ['They blew whistles', 'Moshe felt better'] }, null, 'org'],
       orgPage: [{ type: 'organizer', shape: 'page', img: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'] };
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; el.click(); return true; };
     /* one tap toward solving the current screen of one of the new kinds */
@@ -79,7 +84,8 @@ module.exports = async function (pg, shots) {
                     { do: ['map', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['timeline', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['organizer', 'cloze'], your: ['orgCompare', 'order', 'orgWeb', 'evidence', 'orgMountain'], wrongAt: { do0: 1, your2: 1, your4: 1 } },
-                    { do: ['orgPage', 'cloze'], your: ['orgWeb', 'combine', 'organizer', 'parts', 'orgCompare'], wrongAt: { your0: 1, your4: 1 } } ];
+                    { do: ['orgPage', 'cloze'], your: ['orgWeb', 'combine', 'organizer', 'parts', 'orgCompare'], wrongAt: { your0: 1, your4: 1 } },
+                    { do: ['orgOneRow', 'cloze'], your: ['orgMountain', 'order', 'orgPage', 'evidence', 'organizer'], wrongAt: { do0: 1, your0: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
@@ -100,6 +106,7 @@ module.exports = async function (pg, shots) {
           if (d.type === 'organizer' && !plan.wrongAt[st + k.i] && k.s.misses) { err = 'organizer ' + d.shape + ': a right answer was marked wrong'; break; }
           if (d.type === 'organizer' && OBK.ready(d, k.s) && document.documentElement.scrollWidth > innerWidth + 1) { err = 'organizer ' + d.shape + ': the filled chart scrolls sideways at ' + innerWidth + ' px'; break; }
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }
+          if (a === 'wrong' && d.type === 'organizer') { await sleep(10); if (!app.querySelector('.cko .obk-pulse, .cko-pool .obk-pulse')) { err = 'organizer ' + d.shape + ': no glow on the right card or box after a miss'; break; } }
           if (a === 'wrong') { await sleep(10); const msg = (Q('.ob-soft') || {}).textContent || k.s.msg || ''; if (!/look|read|does it make sense|try/i.test(msg)) err = d.type + ': a miss must say what to do next (got "' + msg + '")'; if (err) break; }
           await sleep(3); continue; }
         if (st !== 'q') { const opt2 = Q('[data-ob=rpick]:not([disabled])'); if (opt2) { const q = p.ob.bite.ready[p.ob.ri]; click(Q('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]')); await sleep(3); continue; }
