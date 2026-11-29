@@ -1781,8 +1781,8 @@
       var H = ckH(t), M = t % 60, Hg = ckH(g), Mg = g % 60;
       if (M === Mg) { if (Mg >= 30 && H === Hg % 12 + 1) return { ok: false, msg: 'At ' + ckFmt(g) + ', the short hand is ' + (Mg >= 40 ? 'just before ' : 'between ' + Hg + ' and ') + (Hg % 12 + 1) + '. It is still the ' + Hg + ' o’clock hour.' };
         return { ok: false, msg: 'The long hand is right. Look at the short hand: which hour?' }; }
-      var ad = function (x, y) { var v = Math.abs(((x - y) % 360 + 360) % 360); return Math.min(v, 360 - v); };   /* hands swapped: his short hand sits on the goal's minute mark and his long hand on the goal's hour */
-      if (ad((t / 2) % 360, Mg * 6) <= 10 && ad(M * 6, (Hg % 12) * 30) <= 15) return { ok: false, msg: 'The long hand shows minutes. The short hand shows the hour. Swap them.' };
+      var ad = function (x, y) { var v = Math.abs(((x - y) % 360 + 360) % 360); return Math.min(v, 360 - v); };   /* hands swapped: his short hand sits on the goal's minute mark and his long hand on the goal's hour (and his hour is not already right: 8:40 for 8:45 is not a swap) */
+      if (H !== Hg && ad((t / 2) % 360, Mg * 6) <= 10 && ad(M * 6, (Hg % 12) * 30) <= 15) return { ok: false, msg: 'The long hand shows minutes. The short hand shows the hour. Swap them.' };
       var cnt = st === 5 ? 'count by 5s.' : st >= 30 ? 'is it on 12 or 6?' : 'count by ' + st + 's.';
       if (H === Hg) return { ok: false, msg: 'The hour is right. Look at the long hand: ' + cnt };
       return { ok: false, msg: 'Look at the long hand first: ' + cnt + ' Then the short hand.' }; },
