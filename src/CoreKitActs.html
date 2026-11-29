@@ -970,7 +970,7 @@
         if (!e && f.hint != null && (' ' + S(f.hint).toLowerCase().replace(/[^a-z0-9']+/g, ' ') + ' ').indexOf(' ' + S(f.to).toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim() + ' ') >= 0) e = nm + 'hint must not say the answer (' + edCore(S(f.to)) + '): name the rule'; });
       return e; },
     opts: function (d) { var o = []; (d.fix || []).forEach(function (f) { var t = [S(f.to)].concat((f.o || []).map(S)); if (t.length > o.length) o = t; }); return o; },   /* the choices he sees at once: the biggest tray */
-    init: function (d) { return { ch: (d.fix || []).map(function (f) { return shufNot([S(f.to)].concat((f.o || []).map(S))); }), done: {}, off: {}, sel: -1, bad: -1, badO: -1, last: -1, mw: 0, mf: 0 }; },   /* mw: word misses since his last fix; mf: wrong choices in the open tray */
+    init: function (d) { return { ch: (d.fix || []).map(function (f) { return shuf([S(f.to)].concat((f.o || []).map(S))); }), done: {}, off: {}, sel: -1, bad: -1, badO: -1, last: -1, mw: 0, mf: 0 }; },   /* mw: word misses since his last fix; mf: wrong choices in the open tray */
     say: function (d) { var n = d.fix.length, w = ['', 'one', 'two', 'three', 'four', 'five'][n];
       return n === 1 ? 'Find the one mistake. Tap it and fix it.' : 'Find the ' + w + ' mistakes. Tap each one and fix it.'; },
     how: function () { return 'Read it out loud. Tap a word that sounds wrong. Then pick the right word.'; },
@@ -1007,7 +1007,7 @@
   CSS += '.cke-txt{direction:ltr;max-width:720px;margin:4px auto 0;padding:14px 16px;border-radius:14px;background:#FFFDF6;border:3px solid #1F2A44;font-size:24px;line-height:1.9;color:#1F2A44;text-align:left}' +
     '.cke-w{all:unset;box-sizing:border-box;display:inline-block;min-height:44px;min-width:44px;padding:0 3px;margin:0 -1px;border-radius:10px;border:2px solid transparent;line-height:40px;text-align:center;cursor:pointer;font-weight:600;vertical-align:middle}' +
     '@media (hover:hover){button.cke-w:hover{background:#FFF1D6;border-color:#EAD9AE}}button.cke-w:focus-visible{outline:3px solid #3B6FD8}' +
-    '.cke-w.sh{margin:0 -6px}button.cke-w.obk-pulse{border-color:#E0AE4F;background:#FFF1C9;box-shadow:0 0 0 3px #E0AE4F}.cke-w.sel{background:#3B6FD8;color:#fff;border-color:#23488F}.cke-w[disabled]{cursor:default}' +
+    '.cke-w.sh{margin:0 -3px}button.cke-w.obk-pulse{border-color:#E0AE4F;background:#FFF1C9;box-shadow:0 0 0 3px #E0AE4F}.cke-w.sel{background:#3B6FD8;color:#fff;border-color:#23488F}.cke-w[disabled]{cursor:default}' +
     '.cke-w.fixed{cursor:default;background:#DDF4E6;border-color:#7CC59A;color:#14532D;font-weight:800;line-height:1.1;padding:2px 8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}' +
     '.cke-w.fixed s{font-size:14px;font-weight:600;color:#9A3A2B;text-decoration-thickness:2px}' +
     '.cke-tray{margin:10px auto 0;max-width:720px;padding:10px 12px;border-radius:14px;background:#EAF1FF;border:2px solid #B9CCF2}.cke-tray .cka-lbt{font-size:20px;min-width:96px}.cke-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.cke-bar .obk-note{margin:0}.cke-bar .obk-hear{min-height:48px;padding:6px 16px;font-size:18px}.cke-tray .cka-lbt.off{opacity:.4;cursor:default;text-decoration:line-through}.cke-tray .obk-note{margin:0 0 6px}' +
