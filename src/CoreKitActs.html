@@ -1281,12 +1281,13 @@
       if (el) h += '<p class="ckc-plus" aria-live="polite">' + E(T.clock.plus(d, s)) + '</p>';
       if (show) h += '<p class="ckc-read" aria-live="polite">' + (el && (s.over || s.solved) ? ckFmt(ckGoal(d)) + ' → ' : '') + ckFmt(t) + '</p>';
       h += '</div><div class="ckc-ctl">';
+      var off = function (no) { return no || s.over || s.solved ? ' disabled' : ''; };   /* when he has finished, the hands stay still */
       if (st < 60) h += '<div class="ckc-row"><span class="ckc-lab"><i class="ckc-sw long"></i>Long hand: minutes</span>' +
-        '<button type="button" class="obk-btn" data-obk="mb" aria-label="Long hand back ' + st + ' minutes"' + (el && s.e <= 0 ? ' disabled' : '') + '>◀ ' + st + '</button>' +
-        '<button type="button" class="obk-btn obk-pri" data-obk="mf" aria-label="Long hand forward ' + st + ' minutes"' + (el && s.e + st > 719 ? ' disabled' : '') + '>' + st + ' ▶</button></div>';
-      h += '<div class="ckc-row"><span class="ckc-lab"><i class="ckc-sw short"></i>' + (el ? 'Jump a whole hour' : 'Short hand: hour') + '</span>' +
-        '<button type="button" class="obk-btn" data-obk="hb" aria-label="Back one hour"' + (el && s.e < 60 ? ' disabled' : '') + '>◀' + (el ? ' 1 hour' : '') + '</button>' +
-        '<button type="button" class="obk-btn obk-pri" data-obk="hf" aria-label="Forward one hour"' + (el && s.e + 60 > 719 ? ' disabled' : '') + '>' + (el ? '1 hour ' : '') + '▶</button></div>';
+        '<button type="button" class="obk-btn" data-obk="mb" aria-label="Long hand back ' + st + ' minutes"' + off(el && s.e <= 0) + '>◀ ' + st + '</button>' +
+        '<button type="button" class="obk-btn obk-pri" data-obk="mf" aria-label="Long hand forward ' + st + ' minutes"' + off(el && s.e + st > 719) + '>' + st + ' ▶</button></div>';
+      h += '<div class="ckc-row"><span class="ckc-lab"><i class="ckc-sw short"></i>' + (el ? 'Jump 60 minutes (1 hour)' : 'Short hand: hour') + '</span>' +
+        '<button type="button" class="obk-btn" data-obk="hb" aria-label="Back one hour"' + off(el && s.e < 60) + '>◀' + (el ? ' 60' : '') + '</button>' +
+        '<button type="button" class="obk-btn obk-pri" data-obk="hf" aria-label="Forward one hour"' + off(el && s.e + 60 > 719) + '>' + (el ? '60 ' : '') + '▶</button></div>';
       if (st < 60) h += '<p class="ckc-tip">Or drag the long hand round the clock.</p>';
       h += '<span class="ckc-drag" data-obk="drag" data-k="" hidden></span></div></div>';
       return h; },
@@ -1315,7 +1316,7 @@
         return { ok: false, msg: 'You moved ' + ckDur(e) + '. That is ' + ckDur(e - want) + ' too many. Look again.' }; }
       var t = ckN(s.t); if (t === g) return { ok: true };
       var H = ckH(t), M = t % 60, Hg = ckH(g), Mg = g % 60;
-      if (M === Mg) { if (Mg >= 30 && H === Hg % 12 + 1) return { ok: false, msg: 'Look: the short hand is ' + (Mg >= 40 ? 'just before ' : 'between ' + Hg + ' and ') + (Hg % 12 + 1) + '. It is still the ' + Hg + ' o’clock hour.' };
+      if (M === Mg) { if (Mg >= 30 && H === Hg % 12 + 1) return { ok: false, msg: 'At ' + ckFmt(g) + ', the short hand is ' + (Mg >= 40 ? 'just before ' : 'between ' + Hg + ' and ') + (Hg % 12 + 1) + '. It is still the ' + Hg + ' o’clock hour.' };
         return { ok: false, msg: 'The long hand is right. Look at the short hand: which hour?' }; }
       var hrL = Math.floor(M / 5) || 12, mnS = (Math.round(((t / 2) % 360) / 6 / st) * st) % 60;   /* his clock read with the jobs of the hands swapped */
       if (hrL === Hg && mnS === Mg) return { ok: false, msg: 'The long hand shows minutes. The short hand shows the hour. Swap them.' };
@@ -1323,16 +1324,16 @@
       return { ok: false, msg: 'Look at the long hand first: count by 5s. Then the short hand.' }; },
     solve: function (d, s) { if (d.add != null) s.e = d.add; else s.t = ckGoal(d); s.moved = true; }
   };
-  CSS += '.ckc-wrap{width:100%;max-width:720px;margin:0 auto;display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;box-sizing:border-box}.ckc-wrap *{box-sizing:border-box}' +
-    '.ckc-facebox{display:grid;justify-items:center;gap:6px}.ckc-face{display:block;width:min(270px,76vw,44vh);min-width:200px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;box-shadow:0 6px 18px rgba(31,42,68,.16)}' +
+  CSS += '.ckc-wrap{width:100%;max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:nowrap;box-sizing:border-box}.ckc-wrap *{box-sizing:border-box}' +
+    '.ckc-facebox{display:grid;justify-items:center;gap:6px}.ckc-face{display:block;width:min(240px,72vw,40vh);min-width:190px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;box-shadow:0 6px 18px rgba(31,42,68,.16)}' +
     '.ckc-face:active{cursor:grabbing}.ckc-wrap.lit .ckc-face{box-shadow:0 0 0 6px rgba(63,163,107,.35)}' +
-    '.ckc-ctl{display:grid;gap:12px;justify-items:center}.ckc-row{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center}.ckc-row .obk-btn{flex:none;white-space:nowrap;min-width:84px}' +
+    '.ckc-ctl{display:grid;gap:12px;justify-items:center}.ckc-row{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center}.ckc-row .obk-btn{flex:none;white-space:nowrap;min-width:76px}' +
     '.ckc-lab{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:#4B5B78}.ckc-sw{display:inline-block;border-radius:4px}.ckc-sw.long{width:30px;height:6px;background:#2F5FB3}.ckc-sw.short{width:18px;height:10px;background:#1F2A44}' +
     '.ckc-tip{margin:0;font-weight:700;font-size:14px;color:#6B7890;text-align:center}' +
     '.ckc-start{margin:0;font-weight:800;font-size:17px;color:#4B5B78}.ckc-start b{color:#1F2A44}' +
     '.ckc-plus{margin:0;padding:4px 14px;border-radius:999px;background:#FFF1D6;border:2px solid #F0C27A;font-weight:900;font-size:20px;color:#8A4B08}' +
     '.ckc-read{margin:0;font:900 30px/1.1 system-ui,sans-serif;letter-spacing:.04em;color:#1F2A44;background:#EEF3FB;border:2px solid #C9D6EE;border-radius:12px;padding:4px 14px;font-variant-numeric:tabular-nums}' +
-    '@media (max-width:640px){.ckc-wrap{gap:12px}.ckc-ctl{gap:8px}.ckc-face{width:min(250px,70vw)}}';
+    '@media (max-width:640px){.ckc-wrap{flex-direction:column;gap:10px}.ckc-ctl{gap:8px}.ckc-face{width:min(240px,66vw)}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
