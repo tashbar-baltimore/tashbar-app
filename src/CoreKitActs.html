@@ -1677,6 +1677,8 @@
     '@media (max-width:640px){.ckg-row{flex-direction:column;gap:10px}.ckg-key{display:flex;margin:4px auto 0;width:max-content}.ckg-srcw{max-width:none}.ckg-src.table,.ckg-src.tally{flex-direction:row;flex-wrap:wrap;justify-content:center}.ckg-tr{flex-direction:column;gap:2px}.ckg-tr b,.ckg-tr span{text-align:center;padding:4px 8px;font-size:15px}.ckg{gap:0 4px}.ckg-bar{grid-template-columns:28px repeat(var(--n),minmax(44px,1fr))}.ckg-bar:after{left:28px}.ckg-cat{font-size:13px}.ckg-c{font-size:20px}.ckg-wrap .cko-miss{display:block}}';
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.graphErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.graph.err(m); };   /* a picture is never built, so show only marks the columns drawn */
+  W.TLCORE.clockModel = function (m) { try { var d = { type: 'clock', h: m && m.h, m: m && m.m }; if (T.clock.err(d)) { try { console.warn('clock picture: ' + T.clock.err(d)); } catch (e) {} return ''; } css(); var t = ckGoal(d);   /* a still clock to look at (m:{type:'clock', h, m}) */
+    return '<svg class="ckc-face ckc-still" viewBox="-116 -116 232 232" role="img" aria-label="A clock: the short hand ' + (t % 60 ? 'is between ' + ckH(t) + ' and ' + (ckH(t) % 12 + 1) : 'points at the ' + ckH(t)) + ', the long hand points at the ' + (t % 60 ? (t % 60) / 5 : 12) + '">' + T.clock.face(d, { t: t }) + '</svg>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
 
   /* ---------- clock: he sets the hands of a real, geared clock; or shows elapsed time (KIT-WISHLIST line 10, kit-1, HoS 2026-11-29) ----------
@@ -1713,7 +1715,7 @@
     hands: function (d, s) { var t = ckTime(d, s); return { hour: (t / 2) % 360, min: (t % 60) * 6, time: ckFmt(t) }; },   /* the hour hand turns half a degree each minute: geared */
     init: function (d) { if (d.add != null) return { e: 0, moved: false };
       return { t: ckGoal(d) < 60 ? 360 : 0, moved: false }; },   /* he starts from 12:00 (from 6:00 when the goal is in the 12 o'clock hour) */
-    say: function (d) { return d.add != null ? 'It is ' + ckFmt(ckGoal(d)) + '. Show the time ' + ckDur(d.add) + ' later.' : 'Set the clock to ' + ckSay(ckGoal(d)) + '.'; },
+    say: function (d) { return d.add != null ? 'Show the time ' + ckDur(d.add) + ' after ' + ckFmt(ckGoal(d)) + '.' : 'Set the clock to ' + ckSay(ckGoal(d)) + '.'; },
     how: function (d) { var st = ckStep(d);
       if (d.add != null) return 'Move the long hand forward. Count the minutes as you go.' + (d.add >= 60 ? ' Use 60 for each whole hour.' : '');
       if (st >= 30) return 'The short hand shows the hour. Long hand on 12 is o’clock. Long hand on 6 is half past.';
@@ -1729,8 +1731,8 @@
         g += L(a0, 0, R - 14, 3, '#8A93A6', ' stroke-dasharray="6 5" stroke-linecap="round"'); }   /* where the long hand started */
       for (i = 0; i < 60; i++) { var big = i % 5 === 0; g += L(i * 6, R - (big ? 14 : 8), R - 3, big ? 3.5 : 1.5, '#1F2A44'); }
       for (i = 1; i <= 12; i++) { var p = P(i * 30, R - 32); g += '<text x="' + p[0] + '" y="' + p[1] + '" dy=".36em" text-anchor="middle" font-size="24" font-weight="800" fill="#1F2A44" font-family="system-ui,sans-serif">' + i + '</text>'; }
-      g += '<g class="ckc-hh" transform="rotate(' + hA.toFixed(2) + ')"><line x1="0" y1="10" x2="0" y2="-56" stroke="#1F2A44" stroke-width="10" stroke-linecap="round"/></g>';
-      g += '<g class="ckc-mh" transform="rotate(' + mA.toFixed(2) + ')"><line x1="0" y1="14" x2="0" y2="-92" stroke="#2F5FB3" stroke-width="6" stroke-linecap="round"/></g>';
+      g += '<g class="ckc-hh" transform="rotate(' + hA.toFixed(2) + ')"><line x1="0" y1="10" x2="0" y2="-44" stroke="#1F2A44" stroke-width="10" stroke-linecap="round"/></g>';
+      g += '<g class="ckc-mh" transform="rotate(' + mA.toFixed(2) + ')"><line x1="0" y1="14" x2="0" y2="-64" stroke="#2F5FB3" stroke-width="6" stroke-linecap="round"/></g>';
       g += '<circle r="8" fill="#1F2A44"/><circle r="3" fill="#FFFFFF"/>';
       return g; },
     plus: function (d, s) { return '+' + s.e + (s.e === 1 ? ' minute' : ' minutes') + (s.e >= 60 ? ' (' + ckDur(s.e) + ')' : ''); },
@@ -1788,7 +1790,7 @@
   };
   CSS += '.ckc-wrap{width:100%;max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:nowrap;box-sizing:border-box}.ckc-wrap *{box-sizing:border-box}' +
     '.ckc-facebox{display:grid;justify-items:center;gap:6px}.ckc-face{display:block;width:min(240px,72vw,40vh);min-width:190px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;box-shadow:0 6px 18px rgba(31,42,68,.16)}' +
-    '.ckc-face:active{cursor:grabbing}.ckc-wrap.lit .ckc-face{box-shadow:0 0 0 6px rgba(63,163,107,.35)}' +
+    '.ckc-face:active{cursor:grabbing}.ckc-face.ckc-still{cursor:default;margin:6px auto;width:min(200px,60vw)}.ckc-wrap.lit .ckc-face{box-shadow:0 0 0 6px rgba(63,163,107,.35)}' +
     '.ckc-ctl{display:grid;gap:12px;justify-items:center}.ckc-row{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center}.ckc-row .obk-btn{flex:none;white-space:nowrap;min-width:76px}' +
     '.ckc-lab{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:#4B5B78}.ckc-sw{display:inline-block;border-radius:4px}.ckc-sw.long{width:30px;height:6px;background:#2F5FB3}.ckc-sw.short{width:18px;height:10px;background:#1F2A44}' +
     '.ckc-tip{margin:0;font-weight:700;font-size:14px;color:#6B7890;text-align:center}' +
