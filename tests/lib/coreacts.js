@@ -33,7 +33,9 @@ module.exports = async function (pg, shots) {
         if (W.tap(kite, g, 'self', '1') !== 'ok') out.bad.push('write: "Mine says it all" must finish a complete answer'); }
       ["Shimon's kite got stuck in a tree, and Yehuda got it", "Shimon's kite got stuck in a tree and his brother used a pole to get"].forEach(t => { const s = OBK.init(kite); s.text = t; try { W.judge0(kite, s); } catch (e) { out.bad.push('write: Check crashed on an answer with no end mark: "' + t + '" (' + e + ')'); } });
       ["Shimon's kite got stuck in a tree, and his brother almost got it down.", "Shimon's kite got stuck in a tree, and they never got it back.", "Kite. Stuck. Tree. Got it down.", "asdf kite stuck tree got it down qwer zxcv"]
+        .concat(["Kite stuck, asked Yehuda, got a pole, pulled it down, flew it again", "blah blah kite stuck in a tree, got it down"])
         .forEach(t => { if (judge(kite, t).ok) out.bad.push('write: a wrong or junk answer was offered the finish: "' + t + '"'); });
+      if (!judge(kite, "Shimon's kite got stuck in a tree, and his brothr helped get it down.").ok) out.bad.push('write: the slip "brothr" must still count as brother');
       const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
       if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
