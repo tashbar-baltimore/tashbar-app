@@ -12,7 +12,7 @@ boy:'👦',boys:'👦',man:'👨',men:'👨',father:'👨',abba:'👨',dad:'👨
 /* Yiddishkeit */
 shul:'🕍',synagogue:'🕍',torah:'📜',sefer:'📖',siddur:'📖',candle:'🕯️',candles:'🕯️',shabbos:'🕯️',shabbat:'🕯️',menorah:'🕎',chanukah:'🕎',challah:'🍞',kiddush:'🍷',sukkah:'🛖',shofar:'📯',matzah:'🫓',matzo:'🫓',mitzvah:'⭐',chesed:'💛',tzedakah:'🪙',bracha:'🙌',brachah:'🙌',beracha:'🙌',
 /* school & home */
-book:'📖',books:'📚',paragraph:'📝',story:'📖',stories:'📚',poem:'📜',pencil:'✏️',pen:'🖊️',paper:'📄',notebook:'📓',ruler:'📏',scissors:'✂️',glue:'🧴',backpack:'🎒',bag:'🎒',desk:'🪑',chair:'🪑',table:'🪑',school:'🏫',classroom:'🏫',computer:'💻',clock:'🕒',time:'🕒',hour:'🕐',hours:'🕐',minute:'⏱️',minutes:'⏱️',calendar:'📅',week:'📅',weeks:'📅',month:'📅',months:'📅',year:'📅',years:'📅',
+book:'📖',books:'📚',paragraph:'📝',story:'📖',stories:'📚',poem:'📜',pencil:'✏️',pen:'🖊️',paper:'📄',notebook:'📓',ruler:'📏',scissors:'✂️',glue:'🧴',backpack:'🎒',bag:'🎒',desk:'🪑',chair:'🪑',table:'🪑',school:'🏫',classroom:'🏫',computer:'💻',clock:'🕒',time:'🕒',hour:'🕐',hours:'🕐',minute:'⏱️',minutes:'⏱️',calendar:'🗓️',week:'🗓️',weeks:'🗓️',month:'🗓️',months:'🗓️',year:'🗓️',years:'🗓️',
 house:'🏠',home:'🏠',door:'🚪',window:'🪟',bed:'🛏️',lamp:'💡',key:'🔑',box:'📦',boxes:'📦',basket:'🧺',bucket:'🪣',cup:'🥤',cups:'🥤',bottle:'🍼',plate:'🍽️',plates:'🍽️',bowl:'🥣',spoon:'🥄',fork:'🍴',pot:'🍲',pan:'🍳',jar:'🫙',jars:'🫙',bell:'🔔',gift:'🎁',ball:'⚽',balls:'⚽',kite:'🪁',bike:'🚲',bicycle:'🚲',toy:'🧸',toys:'🧸',hat:'🎩',cap:'🧢',coat:'🧥',shirt:'👕',shoe:'👟',shoes:'👟',sock:'🧦',socks:'🧦',umbrella:'☂️',map:'🗺️',flag:'🚩',
 /* money & canteen */
 money:'💵',dollar:'💵',dollars:'💵',cent:'🪙',cents:'🪙',coin:'🪙',coins:'🪙',penny:'🪙',pennies:'🪙',nickel:'🪙',dime:'🪙',quarter:'🪙',bank:'🏦',store:'🏪',shop:'🏪',price:'🏷️',cost:'🏷️',buy:'🛒',bought:'🛒',sell:'🏷️',sold:'🏷️',
@@ -37,11 +37,13 @@ add:'➕',plus:'➕',sum:'➕',total:'➕',subtract:'➖',minus:'➖',difference
 /* feelings & actions */
 happy:'😊',sad:'😢',tired:'😴',sick:'🤒',hurt:'🤕',angry:'😠',scared:'😨',run:'🏃‍♂️',runs:'🏃‍♂️',ran:'🏃‍♂️',write:'✍️',writes:'✍️',wrote:'✍️',sing:'🎵',sang:'🎵',sleep:'😴',slept:'😴',eat:'🍽️',ate:'🍽️',bake:'🧁',baked:'🧁',build:'🔨',built:'🔨',fix:'🔧',fixed:'🔧',swim:'🏊‍♂️',jump:'🤸‍♂️',climb:'🧗‍♂️',throw:'⚾',catch:'🧤',kick:'⚽',win:'🏆',won:'🏆',think:'💭',help:'🤝',helped:'🤝',share:'🤝',shared:'🤝',give:'🎁',gave:'🎁',walk:'🚶‍♂️',walked:'🚶‍♂️',wash:'🧼',washed:'🧼',grow:'🌱',grew:'🌱'
 };
+/* HoS 2026-11-29: a picture of a person for every name ("Yaakov") teaches nothing and looks like a button: names get no picture */
+const PIC_PERSON=/^(\u{1F466}|\u{1F468}|\u{1F474}|\u{1F9D4}|\u{1F9D1}|\u{1F476}|\u{1F471})/u;
 function picWords(text,max){ const out=[], seen=new Set(); const toks=String(text||'').replace(/[’]/g,"'").match(/[A-Za-z]+/g)||[];
  toks.forEach((tok,k)=>{ if(out.length>=max) return; const w=tok.toLowerCase(); let e=PIC_W[w], lab=tok;
   if(!e&&w.length>3&&w.endsWith('s')&&PIC_W[w.slice(0,-1)]) e=PIC_W[w.slice(0,-1)];
   if(w==='beis'&&(toks[k+1]||'').toLowerCase()==='medrash') lab=tok+' '+toks[k+1];
-  if(!e||seen.has(e)||PIC_BAN.test(e)) return; seen.add(e); out.push([e,lab]); });
+  if(!e||seen.has(e)||PIC_BAN.test(e)||PIC_PERSON.test(e)) return; seen.add(e); out.push([e,lab]); });
  return out; }
 function picHasEmoji(s){ return /\p{Extended_Pictographic}/u.test(String(s||'')); }
 function picFor(it,c){ if(!it||it.pic||it.tape!==undefined) return []; const opts=(it.shown||it.o||[]);
