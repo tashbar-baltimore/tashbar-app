@@ -357,10 +357,10 @@ K('MATH.OPS.L02.07',[
   {type:'hop', start:10, add:6, from:5, to:20, say:'7 + 3 + 6. You made 10. Hop 6.', how:'7 + 3 = 10. Then hop on 6: 16.'}]);
 
 K('MATH.OPS.L02.08',[
-  {type:'sort', bins:['True','False'], cards:[['4 + 1 = 5 + 2',1],['6 + 1 = 5 + 2',0],['7 = 7',0]], mis:true, say:'Avi wrote 4 + 1 = 5 + 2. Sort each card.', how:'Work out BOTH sides. 4 + 1 is 5. 5 + 2 is 7. Not the same: false!'},
-  {type:'balance', left:[6, 3], right:[5, '?'], pool:[1, 3, 6], say:'6 + 3 = 5 + what? Make both sides the same.', how:'6 + 3 makes 9. What goes with 5 to make 9? Build it from two blocks.'}],[
+  {type:'sort', bins:['True','False'], cards:[['4 + 1 = 5 + 2',1],['6 + 1 = 5 + 2',0],['7 = 7',0]], mis:true, story:'Avi wrote 4 + 1 = 5 + 2.', say:'Sort each card: true or false.', how:'Work out BOTH sides. 4 + 1 is 5. 5 + 2 is 7. Not the same: false!'},
+  {type:'balance', left:[6, 3], right:[5, '?'], pool:[1, 3, 6], q:'6 + 3 = 5 + ?', say:'Fill the cup so both sides weigh the same.', how:'6 + 3 makes 9. What goes with 5 to make 9? Build it from two blocks.'}],[
   {type:'hop', start:6, add:2, from:0, to:10, say:'6 + 2 = 5 + 3? Hop 6 + 2.', how:'You land on 8. And 5 + 3 is 8 too. Same: true!'},
-  {type:'balance', left:['?', 2], right:[3, 6], pool:[3, 4, 7], say:'Something + 2 = 3 + 6. Fill the cup to balance.', how:'3 + 6 makes 9. What goes with 2 to make 9? More than one way works.'},
+  {type:'balance', left:['?', 2], right:[3, 6], pool:[3, 4, 7], q:'? + 2 = 3 + 6', say:'Put blocks in the cup to balance the scale.', how:'3 + 6 makes 9. What goes with 2 to make 9? More than one way works.'},
   {type:'sort', bins:['True','False'], cards:[['6 + 3 = 6 + 3',0],['4 + 3 = 4 + 4',1],['1 + 4 = 3 + 2',0],['6 + 7 = 9 + 5',1]], say:'True or false? Sort them.', how:'Left side: work it out. Right side: work it out. Compare.'},
   {type:'match', pairs:[['8 + 1','5 + 4'],['6 + 6','10 + 2'],['9 + 9','10 + 8']], say:'Match the sides that balance.', how:'Find the number each side makes.'},
   {type:'sort', bins:['True','False'], cards:[['9 + 9 = 3 + 16',1],['5 + 7 = 9 + 3',0],['5 + 7 = 9 + 4',1]], say:'Balanced or not? Sort them.', how:'Both sides must be worth the same.'}]);

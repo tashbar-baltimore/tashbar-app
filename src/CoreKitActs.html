@@ -1455,24 +1455,25 @@
     label: function (d) { return 'Balance: ' + d.left.join(' + ') + ' = ' + d.right.join(' + '); },
     deg: function (s) { return s.tilt * BAL_DEG; },
     /* the line under the scale: what happened, what it means, or what to do next */
-    tell: function (d, s) { var c = balCup(d, s), t = s.tilt, qL = d.left.indexOf('?') >= 0;
+    tell: function (d, s) { var c = balCup(d, s);   /* only what HAPPENED: the orange strip holds the one instruction and the slip reason (DESIGN.md 6b) */
       if (s.ok || s.even || s.solved) return (s.solved && !s.ok && !s.even ? 'This way balances. ' : '') + 'Both sides weigh ' + balSum(d.left, c) + '.';
-      if (s.full) return 'The cup holds ' + BAL_MAX + '. Take one out first.';
-      if (t) { var less = (t < 0) === qL; return '⬇ The ' + (t < 0 ? 'left' : 'right') + ' side is heavier. ' + (less ? (s.cup.length > 1 ? 'Take one out.' : 'Take it out. Try a smaller one.') : s.cup.length >= BAL_MAX ? 'Swap one for a bigger one.' : 'The cup needs more.'); }
-      return s.over ? '' : s.cup.length ? 'Check to see if it balances.' : 'Tap a block to put it in the ? cup.'; },
+      return s.full ? 'The cup holds ' + BAL_MAX + '. Take one out first.' : ''; },
+    /* the slip reason (the kit's msg, shown in the strip): what happened, why, what to do */
+    why: function (d, s) { var t = s.tilt, qL = d.left.indexOf('?') >= 0, less = (t < 0) === qL, side = t < 0 ? 'left' : 'right';
+      return 'The ' + side + ' side went down. ' + (less ? (s.cup.length > 1 ? 'Take one out.' : 'Try a smaller block.') : s.cup.length >= BAL_MAX ? 'Swap for a bigger block.' : 'Put more in the cup.'); },
     view: function (d, s) { var c = balCup(d, s), t = s.tilt, good = s.ok || s.even || s.solved, done = good || s.over, from = s.drawn || 0;
       var pan = function (a, side) { return '<div class="cka-bal-hang ' + side + '" style="transform:translateX(' + (side === 'l' ? '-' : '') + '50%) rotate(' + (-from) + 'deg)"><i></i><div class="cka-bal-pan">' + a.map(function (x) {
           if (x !== '?') return '<span class="cka-bal-w">' + x + '</span>';
           return '<div class="cka-bal-cup' + (s.cup.length ? ' full' : '') + '" data-obk-drop="cup">' +
             (s.cup.length ? s.cup.map(function (j) { return '<button type="button" class="obk-tile cka-bal-b in" data-obk="out" data-k="' + j + '" aria-label="take out ' + d.pool[j] + '"' + (done ? ' disabled' : '') + '>' + d.pool[j] + '</button>'; }).join('') : '<span class="cka-bal-q">?</span>') + '</div>'; }).join('') + '</div></div>'; };
       var say = function (a) { return a.map(function (x) { return x === '?' ? 'the cup' + (s.cup.length ? ' with ' + c : '') : x; }).join(' and '); };
-      var h = '<div class="cka-bal-wrap"><div class="cka-bal-l"><div class="cka-bal' + (s.ok || s.even ? ' level' : '') + (!t && !good ? ' propped' : '') + '"><span class="cka-sr">Left side: ' + E(say(d.left)) + '. Right side: ' + E(say(d.right)) + '.</span>' +
+      var h = '<div class="cka-bal-box"><div class="cka-bal-wrap"><div class="cka-bal-l"><div class="cka-bal' + (s.ok || s.even ? ' level' : '') + (!t && !good ? ' propped' : '') + '"><span class="cka-sr">Left side: ' + E(say(d.left)) + '. Right side: ' + E(say(d.right)) + '.</span>' +
         '<div class="cka-bal-stand"></div><div class="cka-bal-prop l"></div><div class="cka-bal-prop r"></div><span class="cka-bal-lock" aria-hidden="true">?</span><div class="cka-bal-beam" data-deg="' + T.balance.deg(s) + '" style="transform:rotate(' + from + 'deg)">' + pan(d.left, 'l') + pan(d.right, 'r') + '</div></div>';
       if (d.eq !== false) h += '<p class="cka-bal-eq">' + balEq(d, s) + '</p>';
       var tell = T.balance.tell(d, s);
       h += '<p class="cka-bal-tell' + (good ? ' ok' : t ? ' tip' : '') + '" aria-live="polite">' + tell + '</p></div>';
       h += '<div class="cka-bal-pool">' + d.pool.map(function (x, j) {
-        var used = s.cup.indexOf(j) >= 0; return '<button type="button" class="obk-tile cka-bal-b' + (used ? ' used' : '') + '" data-obk="blk" data-k="' + j + '" data-obk-drag="blk"' + (used || done ? ' disabled' : '') + ' aria-label="block ' + x + '">' + x + '</button>'; }).join('') + '</div></div>';
+        var used = s.cup.indexOf(j) >= 0; return '<button type="button" class="obk-tile cka-bal-b' + (used ? ' used' : '') + '" data-obk="blk" data-k="' + j + '" data-obk-drag="blk"' + (used || done ? ' disabled' : '') + ' aria-label="block ' + x + '">' + x + '</button>'; }).join('') + '</div></div></div>';
       return h; },
     /* the swing: the scale is drawn where it was, then turns to where it is now (render() redraws the screen, so the turn happens here) */
     mount: function (root, d, s) { var b = root.querySelector('.cka-bal-beam'); if (!b) return; var to = T.balance.deg(s); if (to === (s.drawn || 0)) return;
@@ -1486,7 +1487,7 @@
     judge: function (d, s) { var c = balCup(d, s), L = balSum(d.left, c), R = balSum(d.right, c);
       if (L === R) { s.tilt = 0; s.even = true; return { ok: true }; }
       s.tilt = L > R ? -1 : 1;
-      return { ok: false, msg: 'Look at the scale.' }; },
+      return { ok: false, msg: T.balance.why(d, s) }; },
     solve: function (d, s) { s.cup = balWay(d) || []; s.tilt = 0; }
   };
   CSS += '.cka-bal{position:relative;width:100%;max-width:560px;margin:0 auto;height:158px}' +
@@ -1495,7 +1496,7 @@
     '.cka-bal-stand::before{content:"";position:absolute;left:-9px;top:-14px;border:16px solid transparent;border-bottom:18px solid #6B4F2A;border-top:0}' +
     '.cka-bal-stand::after{content:"";position:absolute;left:-58px;right:-58px;bottom:0;height:14px;background:#6B4F2A;border-radius:7px}' +
     '.cka-bal-beam{position:absolute;left:24%;right:24%;top:12px;height:12px;background:#6B4F2A;border-radius:6px;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 50%}' +
-    '.cka-bal-hang{position:absolute;top:6px;height:116px;width:min(220px,38vw);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transform-origin:50% 0;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}' +
+    '.cka-bal-hang{position:absolute;top:6px;height:116px;width:77%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transform-origin:50% 0;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}' +
     '.cka-bal-hang.l{left:0}.cka-bal-hang.r{right:0}' +
     '.cka-bal-hang>i{display:block;flex:1 1 auto;min-height:8px;width:70%;border:2px solid #6B4F2A;border-bottom:0;border-radius:40% 40% 0 0 / 100% 100% 0 0}' +
     '.cka-bal-pan{width:100%;min-height:58px;display:flex;flex-wrap:wrap;align-content:flex-end;gap:4px 6px;align-items:flex-end;justify-content:center;padding:5px;border:3px solid #6B4F2A;border-top-width:4px;border-radius:0 0 40px 40px;background:#FFF6E0;box-sizing:border-box}' +
@@ -1513,10 +1514,10 @@
     '.cka-bal-prop{position:absolute;bottom:0;width:34px;height:30px;margin-left:-17px;background:#A9875A;border:2px solid #6B4F2A;border-bottom:0;border-radius:6px 6px 0 0;box-sizing:border-box;display:none}.cka-bal-prop.l{left:24%}.cka-bal-prop.r{left:76%}.cka-bal.propped .cka-bal-prop{display:block}' +
     '.cka-bal.level .cka-bal-pan{background:#E6F7EC}' +
     '@media (prefers-reduced-motion:reduce){.cka-bal-beam,.cka-bal-hang{transition:none}}' +
-    '.cka-bal{margin-bottom:16px}.cka-bal-wrap{width:100%;display:grid;gap:8px}.cka-bal-l{display:grid;gap:4px;min-width:0}' +
-    '@media (min-width:900px){.cka-bal-wrap{grid-template-columns:minmax(0,560px) auto;justify-content:center;align-items:center;gap:28px}.cka-bal-pool{display:grid;grid-template-columns:repeat(2,auto);gap:10px}}' +   /* wide screens: the blocks stand beside the scale, so everything stays above Check */
-    '@media (min-width:900px){.ob-K1 .cka-bal{height:132px}.ob-K1 .cka-bal-hang{height:100px}.ob-K1 .cka-bal-prop{height:26px}.ob-K1 .cka-bal-eq{font-size:21px}}' +   /* K1 screens are zoomed 1.3x on a Chromebook (src/K1Only.html): keep the blocks above Check */
-    '@media (max-width:480px){.cka-bal{height:156px}.cka-bal-beam{left:23%;right:23%}.cka-bal-prop.l{left:23%}.cka-bal-prop.r{left:77%}.cka-bal-hang{width:40vw;height:116px}.cka-bal-pan{padding:3px;gap:3px 4px}.cka-bal-w{min-width:36px;height:36px;font-size:18px;padding:0 4px}.cka-bal-cup{min-width:48px;padding:1px}.cka-bal-eq{font-size:22px}.cka-bal-tell{font-size:15px}.cka-bal-stand::after{left:-40px;right:-40px}}';
+    '.cka-bal{margin-bottom:16px}.cka-bal-box{width:100%;container-type:inline-size}.cka-bal-wrap{width:100%;display:grid;gap:8px}.cka-bal-l{display:grid;gap:4px;min-width:0}' +
+    '@media (min-width:900px){.cka-bal-wrap{grid-template-columns:minmax(0,520px) auto;justify-content:center;align-items:start;gap:16px}.cka-bal-pool{display:grid;grid-template-columns:repeat(2,auto);gap:8px}}' +   /* Chromebook: the blocks stand beside the scale, so everything stays above Check (phones scroll) */
+    '@media (min-width:900px){.ob-K1 .cka-bal{height:142px;margin-bottom:8px}.ob-K1 .cka-bal-hang{height:112px}.ob-K1 .cka-bal-prop{height:26px}.ob-K1 .cka-bal-eq{font-size:21px}}' +   /* K1 screens are zoomed 1.3x on a Chromebook (src/K1Only.html): keep the blocks above Check */
+    '@container (max-width:440px){.cka-bal{height:156px}.cka-bal-beam{left:23%;right:23%}.cka-bal-prop.l{left:23%}.cka-bal-prop.r{left:77%}.cka-bal-hang{width:74%;height:116px}.cka-bal-pan{padding:3px;gap:3px 4px}.cka-bal-w{min-width:36px;height:36px;font-size:18px;padding:0 4px}.cka-bal-cup{min-width:48px;padding:1px}.cka-bal-eq{font-size:22px}.cka-bal-tell{font-size:15px}.cka-bal-stand::after{left:-40px;right:-40px}}';
   /* ---------- barmodel: he builds the bar model for a word problem, then solves (KIT-WISHLIST line 6, kit-4, HoS 2026-11-29) ----------
      {type:'barmodel', story:'Avi has 24 stickers. Moshe has 15 more than Avi. How many does Moshe have?', shape:'compare', vals:{small:24, diff:15}, ask:'big', unit:'stickers', names:{big:'Moshe', small:'Avi'}}
      shapes and their three places: join (part, part2, whole) · compare (big, small, diff) · times (small, times, big: big = small × times).
