@@ -151,8 +151,10 @@ async function page(pg, rep) {
   try { const qw = await require('./quickwrite.js')(pg); qw.fails.forEach(f => fails.push(f)); qw.oks.forEach(o => oks.push(o)); } catch (e) { fail('quick writes crashed: ' + String(e).slice(0, 200)); }   /* W13 helper, HoS 2026-11-27: src/CoreDataW13H7.html */
   await pg.setViewportSize({ width: 390, height: 844 });
   try { const ca = await require('./coreacts.js')(pg); ca.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('new activity kinds (390 px) crashed: ' + String(e).slice(0, 200)); }
+  try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('scene3d (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 4 */
   await pg.setViewportSize({ width: 1366, height: 768 });
   try { const ca = await require('./coreacts.js')(pg); ca.fails.forEach(f => fails.push(f)); ca.oks.forEach(o => oks.push(o)); } catch (e) { fail('new activity kinds crashed: ' + String(e).slice(0, 200)); }
+  try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push(f)); s3.oks.forEach(o => oks.push(o)); } catch (e) { fail('scene3d crashed: ' + String(e).slice(0, 200)); }
   /* TLCORE.upgrade: a One Bite lesson for a skill that already has its lesson (job S), with nothing replaced; refusals are named */
   {
     const u = await pg.evaluate(() => {

@@ -53,6 +53,24 @@ function obkStep(wrong) {
       return tap('card', w ? (d.events[j][1] + 1) % Math.min(d.cards.length, d.open || d.cards.length) : d.events[j][1]); }
     case 'map': { const st = d.steps[s.k]; if (!st) return 'map has no step left'; if (w) { const o = [...document.querySelectorAll('.cka-pin[data-obk=place]')].map(x => x.dataset.k).find(k => k !== st.tap); if (o) return tap('place', o); }
       return tap('place', st.tap); }
+    /* scene3d (src/CoreKitActs.html, KIT-WISHLIST line 4): the 3D models, played by tap only (faces, rows, layers, place buttons, Check) */
+    case 'scene3d': {
+      if (d.model === 'box') { const F = ['front', 'right', 'back', 'left', 'top', 'bottom'], dm = f => (f === 'top' || f === 'bottom' ? [d.l, d.w] : f === 'front' || f === 'back' ? [d.l, d.h] : [d.w, d.h]).slice().sort((x, y) => x - y).join('x');
+        if (d.task === 'faces') return tap('face', F.find(f => !s.lit[f]));
+        if (s.step !== 'twin') return tap('face', ['top', 'front', 'back', 'left', 'right'].find(f => s.fold[f]));
+        const bad = F.find(f => f !== s.glow && dm(f) !== dm(s.glow)), good = F.find(f => f !== s.glow && dm(f) === dm(s.glow));
+        return tap('face', w && bad ? bad : good); }
+      if (d.model === 'volume') { const per = d.l * d.w;
+        if (d.task === 'fill') return tap(s.layers ? 'layer' : 'row');
+        if (s.layers === 0) return tap('row');
+        if (w && s.layers * per < d.v && !s.rows) return check();
+        if (s.layers * per < d.v) return tap('layer'); if (s.layers * per > d.v) return tap('less'); return check(); }
+      if (d.model === 'blocks') { const want = { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 };
+        if (w && OBK.ready(d, s) && s.h * 100 + s.t * 10 + s.o !== d.n) return check();
+        if (s.o >= 10) return tap('trade', 'o'); if (s.t >= 10) return tap('trade', 't');
+        for (const k of ['h', 't', 'o']) { if (s[k] < want[k]) return tap('add', k); if (s[k] > want[k]) return tap('rm', k); }
+        return check(); }
+      return 'unknown scene3d model ' + d.model; }
     /* the two Reader kinds (src/CoreKitActs.html): the book opens over the lesson; read every page to the end, or tap the proof sentence */
     case 'read': case 'proof': { const R = window.TLCORE && TLCORE.reader, cr = document.getElementById('crd'), cq = sel => cr && cr.querySelector(sel);
       if (R && R.isOpen() && cr) { const st = R.state();
