@@ -101,3 +101,11 @@ Scores: goal 3, method 4, progression 4, thinking 3, mistakes 3, age fit 4, taug
 5. Word chips three times → learn 1 is now a two-column table (Eliyahu said / For Rabbi Mizrahi: Yeah! → leave it out, gonna → going to), which also explains Yeah.
 6. Hook key word is *friend*, not the name; the sort no longer says "Who is it for?" twice.
 Not fixable in lesson data: the player lays every kit activity out as text left, activity right on a Chromebook, so with the gate's minimum (2 hands-on learn cards, 3 Try it) 5 of 8 screens use that layout. The hook, learn 1 (table) and learn 3 (move) are whole-width. A kit-level change, noted in the pull request.
+
+## Lesson review (fresh reviewer, round 2) and fixes
+Scores: goal 5, method 4, progression 4, thinking 4, mistakes 4, age fit 3, taught then asked 3, correct and clear 3 (no wrong key), warm 5, variety and making 4, visuals 3, fun 4. Fixes:
+1. "yeah" was taught two ways (leave it out / yes) → one rule everywhere: *Yeah* becomes *yes* (learn 1 table, the chart's example, the write tip, retry 2).
+2. "telling Rabbi Mizrahi about the trip" fought "Talk or Write?" → back to "a story for the class book"; the move card is again friends / school writing.
+3. Three names for one idea (school writing, the school way, full words) → **school writing** everywhere a boy sees a name (sort bin, dictation, write, check question 2 "How do we write \"wanna\" in school writing?"); "full words" stays only as a plain description in help boxes.
+Suggested, done: menahel → "his rebbe" (check 1) and "your rebbe" (retry 3); "jokes with his cousin on the bus" (not at the seder); the table rows use 👍 🗓️ like the chart, columns "To a friend / For Rabbi Mizrahi"; one dictation decoy (gonna), so both tile rows show at 1366x768.
+Not changed: the Show me picture chips (picked by the player, not the lesson); the findall and the sort are noticing and choosing, not mistake hunts (judging screens 0).
