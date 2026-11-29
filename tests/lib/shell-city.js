@@ -14,7 +14,8 @@ module.exports.page = async function (pg, map) {
   const o = await pg.evaluate(async (KM) => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [] }, K = window.SHK;
     if (!K || !window.SHC) { o.missing = true; return o; }
-    const keep = { st: A.st, view: A.view, ov: A.overlay || null, play: A.play, tok: SRV.token, map: window.TL_MAP, av: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })(), ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, rvDue: window.TLREVIEW && TLREVIEW.due, rvMix: window.TLREVIEW && TLREVIEW.startMix, ol: K.openLesson };
+    const keep = { st: A.st, view: A.view, ov: A.overlay || null, play: A.play, tok: SRV.token, map: window.TL_MAP, av: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })(), ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, rvDue: window.TLREVIEW && TLREVIEW.due, rvMix: window.TLREVIEW && TLREVIEW.startMix, ol: K.openLesson, wd: K.workDone };
+    delete K.workDone;   /* this test checks the city's own "work done" rule with its made-up boys; the kit's shared SHK.workDone is checked in shell-kit.js and put back below */
     const bad = m => o.bad.push(m), log = [];
     const READ = Object.keys(BANK_ALL).filter(id => /^READ\./.test(id) && BANK_ALL[id].name);
     const qs = n => Array.from({ length: n }, (_, i) => ({ q: 'Made-up question ' + (i + 1), o: ['right ' + i, 'wrong ' + i, 'other ' + i], pic: '', a: 0, id: READ[i % READ.length] }));
@@ -155,7 +156,7 @@ module.exports.page = async function (pg, map) {
       await ws('MADEUP-W1', 5, 3); click('workshop', '[data-cy="clab"]'); await sleep(80); o.clOpen = !!document.getElementById('clab') && !pageOf('workshop'); try { CLAB.close(); } catch (e) {}
       o.calls = [...new Set(log.map(x => x[0]))].sort();
     } catch (e) { o.err = String(e && e.stack || e).slice(0, 400); }
-    K.closeAll(); K.openLesson = keep.ol; if (window.TLREVIEW && keep.rvDue) { TLREVIEW.due = keep.rvDue; TLREVIEW.startMix = keep.rvMix; }
+    K.closeAll(); K.openLesson = keep.ol; if (keep.wd) K.workDone = keep.wd; if (window.TLREVIEW && keep.rvDue) { TLREVIEW.due = keep.rvDue; TLREVIEW.startMix = keep.rvMix; }
     try { if (keep.av == null) localStorage.removeItem('arAv'); else localStorage.setItem('arAv', keep.av); } catch (e) {}
     if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G;
     if (keep.ev) SRV.pendingEv = keep.ev; window.TL_MAP = keep.map; A.st = keep.st; A.view = keep.view || 'hub'; A.play = null; A.overlay = keep.ov; SRV.token = keep.tok; render();
