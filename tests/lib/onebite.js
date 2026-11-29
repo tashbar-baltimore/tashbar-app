@@ -48,7 +48,9 @@ function obkStep(wrong) {
     case 'storymap': { if (OBK.ready(d, s)) return check(); const i = s.at.indexOf(-1), want = S(d.cards[i]);
       if (s.sel < 0) return tap('card', s.pool.findIndex((x, jj) => x === want && !s.used[jj])); return tap('box', i); }
     case 'graph': { const sc = d.kind === 'line' ? 1 : (d.scale || 1), dt = (d.kind === 'line' && d.raw && !d.data) ? d.cats.map(c => d.raw.filter(x => String(x) === String(c)).length) : d.data;
-      const i = d.cats.findIndex((c, k) => s.at[k] * sc !== dt[k]); if (i < 0) return check(); const want = dt[i] / sc; return tap('cell', i + '-' + (want > 0 ? want : 1)); }
+      const sh = {}; (d.show || []).forEach(k => { sh[k] = 1; }); const first = d.cats.findIndex((c, k) => !sh[k]);
+      const want = d.cats.map((c, k) => w && k === first ? (dt[k] / sc ? dt[k] / sc - 1 : 1) : dt[k] / sc);   /* a wrong try: the first column one step off */
+      const i = d.cats.findIndex((c, k) => !sh[k] && s.at[k] !== want[k]); if (i < 0) return check(); return tap('cell', i + '-' + (want[i] > 0 ? want[i] : 1)); }
     case 'organizer': { if (OBK.ready(d, s)) return check(); const sh = {}; (d.show || []).forEach(i => { sh[i] = 1; });
       const i = s.at.findIndex((j, k) => j < 0 && !sh[k]), F = OBK.types.organizer.fits;
       if (s.sel < 0 || !F(d, s, s.sel, i)) return tap('card', s.pool.findIndex((x, jj) => !s.used[jj] && F(d, s, jj, i))); return tap('slot', i); }

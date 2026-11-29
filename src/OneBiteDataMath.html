@@ -780,10 +780,10 @@ K('MATH.PV.L03.04',[
   {type:'match', pairs:[['569 + 10','579'],['579 + 100','679'],['602 − 10','592']], say:'Challenge! Which digit moves? Match each answer.', how:'602 − 10: no tens, so hop back 10 from 602: 592.'}]);
 
 Q('MATH.STAT.L03.01',{ why:'Rebbe tracks the pages Yehuda\'s class learns each day. The graph shows it at a glance.', today:'Read a bar graph: most, together, and how many more', watch:{ q:'Pages learned each day. Sunday bar: 8. Monday bar: 5.', m:{type:'graph',kind:'bar',title:'Pages learned',cats:['Sun','Mon'],data:[8,5],label:'pages'}, steps:[
-    'Find the day\'s bar. Read the number at its top. Each line up = 1 page.',
+    'Find the day\'s bar. Each square is 1 page. Read the number at its top.',
     'Sunday: the bar reaches 8. 8 pages.',
     'Monday: the bar reaches 5. 5 pages.',
-    'To build a bar: Sun is 8 in the table. Fill Sun\'s bar up to the 8 line.',
+    {t:'To build a bar: Sun has 8 pages. Fill Sun\'s bar up to the 8 line.', m:{type:'graph',kind:'bar',title:'Building it: Sun first',cats:['Sun','Mon'],data:[8,5],show:[0],label:'pages'}},
     'Which day had the most? The tallest bar: Sunday.',
     {t:'How many more on Sunday than on Monday? Count up from 5 to 8: 3.', m:{type:'line',from:0,to:10,hops:[5,6,7,8]}},
     'How many more means subtract: 8 − 5 = 3. Not 13!',
@@ -792,7 +792,7 @@ Q('MATH.STAT.L03.01',{ why:'Rebbe tracks the pages Yehuda\'s class learns each d
     {t:'Chant it: Together? Add! How many more? Subtract!', m:{type:'chant',lines:['Together? Add!','How many more? Subtract!']}}], a:'3' },
   oops:{ q:'Sunday 8, Monday 5. How many more on Sunday?', wrong:'13 (added the bars)', right:'3', why:'How many more means subtract: 8 − 5 = 3. Together means add.' } });
 K('MATH.STAT.L03.01',[
-  {type:'graph', kind:'bar', title:'Pages learned', cats:['Sun','Mon','Tue','Wed'], data:[8,5,7,3], label:'pages', q:'Rebbe wrote the pages in a table. Make his bar graph.', say:'Build the bar graph from the table.', how:'Find each day in the table. Tap where its bar should end.',
+  {type:'graph', kind:'bar', title:'Pages learned', cats:['Sun','Mon','Tue','Wed'], data:[8,5,7,3], label:'pages', say:'Rebbe wrote a table. Build his bar graph.', how:'Find each day in the table. Tap where its bar should end.',
     tell:{Sun:'Sun is 8 in the table. Fill Sun\'s bar up to the 8 line.', Mon:'Mon is 5 in the table. Fill Mon\'s bar up to the 5 line.', Tue:'Tue is 7 in the table. Fill Tue\'s bar up to the 7 line.', Wed:'Wed is 3 in the table. Fill Wed\'s bar up to the 3 line.'}},
   {type:'tiles', w:['Sun 8','Tue 7','Mon 5','Wed 3'], q:'Which day had the most? Put the days in order, most first.', say:'Tallest bar first. Put the days in order.', how:'Find the biggest number first. That day had the most.'}],[
   {type:'hop', start:5, add:3, unit:1, from:0, to:10, q:'Sunday\'s bar is 8. Monday\'s bar is 5. How many more on Sunday?', say:'Hop from the shorter bar to the taller bar.', how:'Start at 5. Hop until you reach 8. Count your hops.'},

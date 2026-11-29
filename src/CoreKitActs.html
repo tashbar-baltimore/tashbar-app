@@ -872,6 +872,7 @@
   function grData(d) { if (d.kind === 'line' && isArr(d.raw) && !isArr(d.data)) return (d.cats || []).map(function (c) { return d.raw.filter(function (x) { return S(x) === S(c); }).length; }); return isArr(d.data) ? d.data.map(Number) : []; }
   function grScale(d) { return d.kind === 'line' ? 1 : (num(d.scale) ? d.scale : 1); }
   function grMax(d) { var sc = grScale(d), dt = grData(d), top = Math.max.apply(null, dt.concat([0])); if (num(d.max)) return d.max; var m = Math.ceil(top / sc) * sc; return Math.max(m, sc * (d.kind === 'line' ? 3 : 4)); }
+  function grNum(x) { var m = /^\s*(\d+)?\s*(?:(\d+)\s*\/\s*(\d+))?\s*$/.exec(S(x)); if (!m || (m[1] == null && m[2] == null) || (m[3] && +m[3] === 0)) return null; return (m[1] ? +m[1] : 0) + (m[2] ? +m[2] / +m[3] : 0); }   /* 2, 1/4, 1 1/2 */
   function grSource(d) { return d.source || (d.kind === 'line' && isArr(d.raw) ? 'list' : 'table'); }
   function grShown(d) { var o = {}; (isArr(d.show) ? d.show : []).forEach(function (i) { o[i] = 1; }); return o; }
   function tallyMarks(n) { var h = ''; for (var g = 0; g < Math.floor(n / 5); g++) h += '<span class="ckg-t5" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>'; var r = n % 5; if (r) { h += '<span class="ckg-t" aria-hidden="true">'; for (var k = 0; k < r; k++) h += '<i></i>'; h += '</span>'; } return h || '<span class="ckg-none">none</span>'; }
@@ -879,14 +880,17 @@
     err: function (d) { var k = d.kind, sc = grScale(d), dt;
       if (GR_KINDS.indexOf(k) < 0) return 'kind must be bar, picture or line';
       if (!isArr(d.cats) || d.cats.length < 2 || d.cats.length > 6) return 'cats must be 2 to 6 column names';
-      if (d.cats.some(function (c) { return !S(c).trim() || S(c).length > 14; })) return 'every column name must be words, 14 letters or fewer';
+      var lim = d.cats.length >= 5 ? 6 : 14;
+      if (d.cats.some(function (c) { return !S(c).trim() || S(c).length > lim; })) return 'every column name must be words, ' + lim + ' letters or fewer' + (lim < 14 ? ' when there are 5 or 6 columns (e.g. Wed)' : '');
+      if (k === 'line') { var nums = d.cats.map(grNum); if (nums.some(function (v) { return v == null; })) return 'line plot marks must be numbers or fractions (like 2 or 1/4)';
+        var st = nums[1] - nums[0]; if (!(st > 0) || nums.some(function (v, i) { return i && Math.abs(v - nums[i - 1] - st) > 1e-9; })) return 'line plot marks must go up in order by equal steps (like 1/4, 1/2, 3/4, 1)'; }
       if (new Set(d.cats.map(function (c) { return S(c).trim(); })).size < d.cats.length) return 'two columns have the same name';
       if (k === 'line' && isArr(d.raw)) { if (d.raw.length < 3 || d.raw.length > 20) return 'raw must be 3 to 20 measurements'; if (d.raw.some(function (x) { return d.cats.map(S).indexOf(S(x)) < 0; })) return 'every raw measurement must be one of cats (the marks on the line)'; if (isArr(d.data)) return 'give raw or data, not both'; }
       else if (!isArr(d.data) || d.data.length !== d.cats.length) return 'data must have one value per column';
       dt = grData(d);
-      if (d.kind !== 'line' && GR_SCALES.indexOf(sc) < 0) return 'scale must be 1, 2, 5 or 10';
+      if (d.scale != null && (d.kind === 'line' || GR_SCALES.indexOf(d.scale) < 0)) return d.kind === 'line' ? 'a line plot has no scale (one X is one)' : 'scale must be the number 1, 2, 5 or 10';
       if (dt.some(function (v) { return !(v >= 0) || v !== Math.floor(v) || v % sc; })) return 'every value must be a whole number' + (sc > 1 ? ' and a multiple of the scale (' + sc + ')' : '');
-      var mx = grMax(d); if (!num(d.max) && mx / sc > 8) return 'the biggest value needs more than 8 steps: use a bigger scale'; if (mx % sc || mx / sc < 2 || mx / sc > 8) return 'max must be a multiple of the scale, 2 to 8 steps high';
+      var mx = grMax(d); if (!num(d.max) && mx / sc > 8) return d.kind === 'line' ? 'a line plot can stack at most 8 Xs over one mark' : 'the biggest value needs more than 8 steps: use a bigger scale'; if (mx % sc || mx / sc < 2 || mx / sc > 8) return 'max must be a multiple of the scale, 2 to 8 steps high';
       if (dt.some(function (v) { return v > mx; })) return 'a value is above max';
       if (!dt.some(function (v) { return v > 0; })) return 'at least one column must have a value';
       if (k === 'picture' && !d.pic) return 'a picture graph needs pic (the picture, e.g. an emoji)';
@@ -907,8 +911,8 @@
       return 'Find each number' + (sc > 1 ? ' (the lines go up by ' + sc + ')' : '') + '. Tap where each bar should end.'; },
     label: function (d) { return (d.kind === 'line' ? 'Line plot' : d.kind === 'picture' ? 'Picture graph' : 'Bar graph') + ': ' + (d.title ? S(d.title) : d.cats.join(', ')); },
     view: function (d, s, c) { c = c || {}; var still = !!c.still, sc = grScale(d), dt = grData(d), L = grMax(d) / sc, sh = grShown(d), k = d.kind, n = d.cats.length;
-      var at = still ? dt.map(function (v) { return v / sc; }) : s.at, hot = -1, hotL = 0;
-      if (!still && (c.hint || s.hintLeft > 0)) { for (var i = 0; i < n; i++) if (!sh[i] && at[i] * sc !== dt[i]) { hot = i; hotL = dt[i] / sc; break; } }
+      var at = still ? dt.map(function (v, i) { return isArr(d.show) && !sh[i] ? 0 : v / sc; }) : s.at,   /* a picture with show draws only those columns: a graph being built */ hot = -1, hotL = 0;
+      if (!still && (c.hint || s.hintLeft > 0)) { for (var i = 0; i < n; i++) if (!sh[i] && at[i] * sc !== dt[i]) { hot = i; hotL = dt[i] / sc || at[i]; break; } }   /* an empty column: the glow sits on its top cell (tap it to take it down) */
       var src = '', so = grSource(d);
       if (so === 'table') src = '<div class="ckg-src table" role="table" aria-label="the data">' + d.cats.map(function (x, i) { return '<div class="ckg-tr" role="row"><b role="cell">' + E(x) + '</b><span role="cell">' + dt[i] + '</span></div>'; }).join('') + '</div>';
       if (so === 'tally') src = '<div class="ckg-src tally">' + d.cats.map(function (x, i) { return '<div><b>' + E(x) + '</b>' + tallyMarks(dt[i]) + '<span class="ckg-sr">' + dt[i] + '</span></div>'; }).join('') + '</div>';
@@ -922,21 +926,21 @@
           var cls = 'ckg-c' + (on ? ' on' : '') + (l === at[i] ? ' top' : '') + (hot === i && l === hotL ? ' obk-pulse' : '');
           if (still || sh[i]) g += '<div class="' + cls + '" aria-hidden="true">' + inner + '</div>';
           else g += '<button type="button" class="' + cls + '" data-obk="cell" data-k="' + i + '-' + l + '" aria-label="' + E(cat) + ': ' + l * sc + '">' + inner + '</button>'; }
-        g += '<div class="ckg-cat">' + E(cat) + (still || sh[i] || k !== 'bar' ? '' : '<span class="ckg-v">' + at[i] * sc + '</span>') + (sh[i] && !still ? '<i class="cko-ex">example</i>' : '') + '</div></div>'; });
+        g += '<div class="ckg-cat">' + E(cat) + '' + (sh[i] && !still ? '<i class="cko-ex">example</i>' : '') + '</div></div>'; });
       g += '</div>';
       var key = k === 'picture' ? '<span class="ckg-key">Key: each ' + (W.OBK && W.OBK.pic ? W.OBK.pic(d.pic) : E(d.pic)) + ' = ' + sc + (d.label ? ' ' + E(d.label) : '') + '</span>' : '';
       var t = (d.title || key ? '<div class="cko-title">' + E(d.title || '') + key + '</div>' : '') + (k === 'bar' && d.label ? '<p class="ckg-yl">' + E(d.label) + ' ↑</p>' : '');
-      key = '';
+      key = '';   /* the key now sits in the title line; do not draw it again under the graph */
       if (still) return '<div class="ckg-wrap still" role="img" aria-label="' + E(T.graph.label(d) + '. ' + d.cats.map(function (x, i) { return x + ': ' + dt[i]; }).join(', ')) + '">' + t + g + key + '</div>';
       return '<div class="ckg-row">' + (src ? '<div class="ckg-srcw">' + src + '</div>' : '') + '<div class="ckg-wrap' + (s.ok ? ' lit' : '') + '">' + (s.lastMiss && !s.ok ? '<p class="cko-miss" role="status">' + E(s.lastMiss) + '</p>' : '') + t + g + key + '</div></div>'; },
     tap: function (d, s, act, k) { if (act !== 'cell') return; var p = S(k).split('-'), i = +p[0], l = +p[1], sh = grShown(d); if (!(i >= 0 && i < d.cats.length) || sh[i] || !(l >= 1)) return;
-      s.wrong = {}; s.any = true; s.at[i] = s.at[i] === l ? l - 1 : l; s.last = i; s.hintLeft = 0; s.lastMiss = ''; var n = s.at[i]; speakIt(d.kind === 'picture' ? S(d.cats[i]) + ', ' + n + (n === 1 ? ' picture' : ' pictures') : d.kind === 'line' ? S(d.cats[i]) + (d.label ? ' ' + S(d.label) : '') + ': ' + n + (n === 1 ? ' X' : ' Xs') : S(d.cats[i]) + ', ' + n * grScale(d)); },
+      s.wrong = {}; s.any = true; s.at[i] = s.at[i] === l ? l - 1 : l; s.last = i; s.hintLeft = 0; s.lastMiss = ''; var n = s.at[i]; speakIt(d.kind === 'picture' ? S(d.cats[i]) + ', ' + n + (n === 1 ? ' picture' : ' pictures') : d.kind === 'line' ? 'Above ' + S(d.cats[i]) + ': ' + n + (n === 1 ? ' X' : ' Xs') : S(d.cats[i]) + ', ' + n * grScale(d)); },
     ready: function (d, s) { return !!s.any; },
     judge: function (d, s) { var sh = grShown(d), sc = grScale(d), dt = grData(d), bad = -1; s.wrong = {};
       d.cats.forEach(function (c, i) { if (!sh[i] && s.at[i] * sc !== dt[i]) { s.wrong[i] = 1; if (bad < 0) bad = i; } });
       if (bad < 0) return { ok: true };
       var cat = S(d.cats[bad]), so = grSource(d), where = so === 'tally' ? 'the tally marks' : so === 'list' ? 'the list' : so === 'table' ? 'the table' : 'the question';
-      s.hintLeft = 1; s.lastMiss = 'Look again: ' + (d.tell && d.tell[cat] ? S(d.tell[cat]) : 'count ' + cat + ' in ' + where + '. Your graph shows ' + s.at[bad] * sc + '.');
+      s.hintLeft = 1; s.lastMiss = 'Look again: ' + (d.tell && d.tell[cat] ? S(d.tell[cat]) : (d.kind === 'line' ? 'count the ' + cat + 's in ' + where + '. Your plot shows ' + s.at[bad] + (s.at[bad] === 1 ? ' X.' : ' Xs.') : dt[bad] === 0 ? cat + ' has none. Take its ' + (d.kind === 'picture' ? 'pictures' : 'bar') + ' all the way down.' : 'count ' + cat + ' in ' + where + '. Your graph shows ' + s.at[bad] * sc + '.'));
       return { ok: false, msg: s.lastMiss }; },
     solve: function (d, s) { var sc = grScale(d); s.at = grData(d).map(function (v) { return v / sc; }); s.wrong = {}; s.any = true; }
   };
@@ -953,7 +957,7 @@
     '.ckg-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}.ckg-c{all:unset;box-sizing:border-box;display:grid;place-items:center;height:44px;border:1px dashed #C9D3E0;border-bottom:0;cursor:pointer;font-size:24px;line-height:1;color:#1F2A44}' +
     '.ckg-c:focus-visible{outline:3px solid #E0AE4F;outline-offset:-3px}.ckg-bar .ckg-c.on{background:#D98A55;border:1px solid #B86A35;border-bottom:0}.ckg-bar .ckg-c.on.top{border-top:3px solid #7A3F1A}' +
     '.ckg-line .ckg-c,.ckg-picture .ckg-c{border:0;border-radius:8px}.ckg-line button.ckg-c:not(.on),.ckg-picture button.ckg-c:not(.on){outline:1px dashed #D3DAE6;outline-offset:-4px}.ckg-line .ckg-c.on{font-weight:900;color:#2E3B57}' +
-    '.ckg-cat{position:relative;height:var(--cat,56px);overflow:hidden;text-align:center;padding:7px 2px 0;font-weight:800;font-size:15px;line-height:1.15;color:#1F2A44}.ckg-line .ckg-cat:before{content:"";position:absolute;left:50%;top:-6px;width:3px;height:14px;margin-left:-1px;background:#4B5B78}' +
+    '.ckg-cat{position:relative;height:var(--cat,56px);overflow:hidden;text-align:center;padding:7px 2px 0;font-weight:800;font-size:15px;line-height:1.15;color:#1F2A44}.ckg-line .ckg-cat:before{content:"";position:absolute;left:50%;top:-5px;width:3px;height:10px;margin-left:-1px;background:#4B5B78}.ckg-line .ckg-cat{padding-top:9px}' +
     '.ckg-v{display:block;font-size:13px;font-weight:700;color:#55607A}.ckg-col.given .ckg-c{cursor:default}.ckg-col .cko-ex{position:static;display:inline-block;margin-top:2px}' +
     '.ckg-key{display:inline-flex;align-items:center;gap:4px;margin-left:10px;font-weight:800;font-size:15px;color:#2E3B57;background:#FAF5E8;border:2px solid #EAD9AE;border-radius:10px;padding:2px 8px}.ckg-key .obk-art,.ckg-key svg{display:inline-block;height:20px;vertical-align:middle}' +
     '.ckg-yl{margin:0 0 2px;font:800 13px/1.2 system-ui,sans-serif;color:#4B5B78;text-align:left}' +
@@ -961,8 +965,8 @@
     '.ckg .obk-pulse{outline:4px dashed #0E7C86;outline-offset:-4px}' +
     '@media (max-width:640px){.ckg-row{flex-direction:column;gap:10px}.ckg-key{display:flex;margin:4px auto 0;width:max-content}.ckg-srcw{max-width:none}.ckg-src.table,.ckg-src.tally{flex-direction:row;flex-wrap:wrap;justify-content:center}.ckg-tr{flex-direction:column;gap:2px}.ckg-tr b,.ckg-tr span{text-align:center;padding:4px 8px;font-size:15px}.ckg{gap:0 4px}.ckg-bar{grid-template-columns:28px repeat(var(--n),minmax(44px,1fr))}.ckg-bar:after{left:28px}.ckg-cat{font-size:13px}.ckg-c{font-size:20px}.ckg-wrap .cko-miss{display:block}}';
   W.TLCORE = W.TLCORE || {};
-  W.TLCORE.graphErr = function (m) { return T.graph.err(m); };
-  W.TLCORE.graphModel = function (m) { try { var bad = T.graph.err(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
+  W.TLCORE.graphErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.graph.err(m); };   /* a picture is never built, so show only marks the columns drawn */
+  W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).

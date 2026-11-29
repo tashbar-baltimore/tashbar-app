@@ -50,7 +50,9 @@ module.exports = async function (pg, shots) {
      { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [3, 4], scale: 3 }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [9, 4], max: 8 }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], max: 20 },
      { type: 'graph', kind: 'picture', cats: ['A', 'B'], data: [1, 2] }, { type: 'graph', kind: 'line', cats: ['1', '2'], raw: ['1', '3', '2'] }, { type: 'graph', kind: 'bar', cats: ['A', 'A'], data: [1, 2] },
      { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [0, 0] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], show: [0] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], tell: { C: 'x' } },
-     { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], source: 'list' }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('graph: bad data was not refused (' + JSON.stringify(d) + ')'); });
+     { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], source: 'list' }, { type: 'graph', kind: 'line', cats: ['1/2', '1/4', '3/4'], data: [1, 2, 1] },
+     { type: 'graph', kind: 'line', cats: ['1', '2', '4'], data: [1, 2, 1] }, { type: 'graph', kind: 'bar', cats: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], data: [1, 2, 3, 4, 5] },
+     { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [2, 4], scale: '2' }, { type: 'graph', kind: 'line', cats: ['1', '2'], data: [1, 2], scale: 2 }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('graph: bad data was not refused (' + JSON.stringify(d) + ')'); });
     { const g = { type: 'graph', kind: 'bar', cats: ['A', 'B', 'C'], data: [2, 3, 1], tell: { B: 'B has three.' } }, u = OBK.init(g);
       OBK.tap(g, u, 'cell', '0-2'); OBK.tap(g, u, 'cell', '1-2'); OBK.tap(g, u, 'cell', '2-1'); const j = OBK.judge(g, u);
       if (j.ok || !/^Look again: B has three/.test(j.msg) || u.at[0] !== 2 || !u.wrong[1] || u.wrong[0]) out.bad.push('graph: a wrong column did not shake alone with its tell line (' + JSON.stringify(j) + ')');
@@ -58,6 +60,9 @@ module.exports = async function (pg, shots) {
       OBK.tap(g, u, 'cell', '2-1'); if (u.at[2] !== 0) out.bad.push('graph: tapping the top of a column did not lower it'); }
     { const f5 = { type: 'graph', kind: 'bar', cats: ['A', 'B', 'C'], data: [15, 25, 10], scale: 5 }, v5 = OBK.view(f5, OBK.init(f5), {});
       if (OBK.err(f5, 'B23') || !/<i>25<\/i>/.test(v5) || !/<i>5<\/i>/.test(v5) || /<i>30<\/i>/.test(v5)) out.bad.push('graph: a scale-5 bar axis is not 0 to 25 by fives');
+      const fr = { type: 'graph', kind: 'line', cats: ['1/4', '1/2', '3/4', '1'], raw: ['1/4', '1/2', '1/2', '1'] }; if (OBK.err(fr, 'B23')) out.bad.push('graph: a fraction line plot in order was refused: ' + OBK.err(fr, 'B23'));
+      const z = { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [0, 2] }, zs = OBK.init(z); OBK.tap(z, zs, 'cell', '0-1'); OBK.tap(z, zs, 'cell', '1-2'); const zj = OBK.judge(z, zs); zs.misses = 1;
+      if (zj.ok || !/all the way down/.test(zj.msg) || !/obk-pulse[^>]*data-k="0-1"|data-k="0-1"[^>]*obk-pulse/.test(OBK.view(z, zs, {})) && !/class="[^"]*obk-pulse[^"]*" data-obk="cell" data-k="0-1"/.test(OBK.view(z, zs, {}))) out.bad.push('graph: an empty column that is wrong gets no glow or no "take it down" line');
       const ld = { type: 'graph', kind: 'line', cats: ['1', '2'], data: [1, 2] }; if (OBK.err(ld, 'B23')) out.bad.push('graph: a line plot with data and no source was refused: ' + OBK.err(ld, 'B23')); }
     ['bar', 'picture', 'line'].forEach(kd => { const m = kd === 'line' ? { type: 'graph', kind: 'line', cats: ['1', '2', '3'], raw: ['1', '2', '2', '3'] } : { type: 'graph', kind: kd, cats: ['A', 'B'], data: [2, 4], scale: 2, pic: '🍎' };
       if (!(window.OB && OB.model && /ckg-c/.test(OB.model(m)))) out.bad.push('graph: the ' + kd + ' picture did not draw on a learn card'); });
