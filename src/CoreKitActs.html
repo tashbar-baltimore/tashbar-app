@@ -27,6 +27,10 @@
              usa (the five regions; Baltimore is "You are here"), usagrid (latitude and longitude lines), colonies (the 13 colonies on the Atlantic coast).
    timeline  {type:'timeline', start:'...', end:'...', cards:['Bavel','Persia','Greece','Rome'], open:2, show:[[event, card]], events:[[event, card, hint]]}
              a timeline he builds as he reads: each event onto its card; cards in order with Start, End and "then" arrows; no dates (HoS).
+   label     {type:'label', pic:'plant', spots:[{at:'flower', tell:'The flower makes the seeds.'}, {at:'roots'}], extra:['trunk']}
+             a picture he labels (KIT-WISHLIST line 2): numbered pins with lines to the parts; he puts each label on its pin, and each right label
+             teaches with its tell line. Pictures drawn here: plant, letter (words: the letter's real lines), insect; or photo:'<TL_PICS id>' with
+             spots {x, y, lx, ly, box, name} in % of the picture. 2-6 spots, up to 3 extra labels.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -522,6 +526,142 @@
     '.cka-tlpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:0 auto}.cka-tle{all:unset;box-sizing:border-box;min-height:48px;padding:10px 14px;border-radius:12px;background:#FFF8E6;border:2px solid #EAD9AE;font-weight:700;font-size:17px;line-height:1.3;color:#1F2A44;cursor:pointer;max-width:100%}' +
     '.cka-tle.sel{background:#3B6FD8;color:#fff;border-color:#3B6FD8}.cka-tle:focus-visible{outline:3px solid #E0AE4F}' +
     '';
+
+  /* ---------- label: he puts each label on its part of a picture (KIT-WISHLIST line 2, kit-2, HoS 2026-11-29) ---------- */
+  /* {type:'label', pic:'plant', spots:[{at:'flower', tell:'The flower makes the seeds.'}, {at:'roots', hint:'Look under the ground.'}], extra:['trunk']}
+     {type:'label', pic:'letter', words:{date:'November 26', greeting:'Dear Zeidy,', body:'...', closing:'With love,', name:'Naftali'}, spots:[{at:'date'}, ...]}
+     {type:'label', photo:'<a TL_PICS id>', spots:[{x:40, y:22, lx:12, ly:10, name:'Rashi', tell:'...'}]}   (x, y = the part; lx, ly = where the label sits; box = [x, y, w, h] around the part; in % of the picture)
+     pic = a diagram drawn here in code (plant, letter, insect); photo = a picture from the shared library (src/RealPics.html TL_PICS, art/pics, shown from /pics/).
+     Each spot is a numbered pin with a line to its part. He taps a label (or drags it), then its pin; or the pin first, then the label.
+     Right: the label snaps on and the spot's tell line teaches what that part does. Wrong: the hint for where that label belongs. 2-6 spots; extra = up to 3 labels that fit no spot. */
+  var LD = {
+    plant: { W: 800, H: 560, alt: 'a flowering plant growing in the soil',
+      at: { flower: { n: 'flower', p: [400, 120], b: [308, 26, 184, 184], l: [140, 82], h: 'Look at the very top. The flower is the bright part with petals.' },
+        petal: { n: 'petal', p: [446, 100], l: [660, 64], h: 'A petal is one colored piece of the flower.' },
+        bud: { n: 'bud', p: [322, 208], l: [140, 222], h: 'A bud is a flower that has not opened yet. Look for the small closed one.' },
+        leaf: { n: 'leaf', p: [478, 226], l: [660, 214], h: 'A leaf is a flat green part on the stem.' },
+        stem: { n: 'stem', p: [402, 366], l: [140, 362], h: 'The stem is the tall part. It holds the plant up.' },
+        roots: { n: 'roots', p: [446, 470], l: [660, 474], h: 'Roots grow under the ground. Look below the grass line.' },
+        soil: { n: 'soil', p: [250, 520], l: [140, 498], h: 'Soil is the brown ground the roots grow in.' } },
+      svg: function () { var g = '<rect width="800" height="400" fill="#EEF6FF"/><rect y="400" width="800" height="160" fill="#B98552"/>' +
+          '<path d="M0 440H800M0 486H800M0 530H800" stroke="#A37143" stroke-width="3" stroke-dasharray="26 18"/><rect y="394" width="800" height="12" fill="#6DB66F"/>';
+        g += '<g fill="none" stroke="#F3E6C4" stroke-linecap="round"><path d="M400 404V524" stroke-width="9"/><path d="M400 422C382 452 352 470 318 500M400 434C422 462 452 482 486 512M400 470C388 490 374 502 356 520M400 476C414 494 428 506 444 524" stroke-width="6"/>' +
+          '<path d="M340 482l-14 4M466 496l12-6M372 458l-12 10M430 456l12 8" stroke-width="3"/></g>';
+        g += '<path d="M400 400C392 330 408 250 400 170" fill="none" stroke="#3E9B4F" stroke-width="14" stroke-linecap="round"/>';
+        g += '<path d="M402 322C362 272 312 272 290 290C318 326 360 336 402 322Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M402 322C364 306 326 296 296 292" fill="none" stroke="#2F7D3B" stroke-width="2"/>' +
+          '<path d="M400 252C440 204 492 200 516 216C490 252 446 264 400 252Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M400 252C438 236 478 224 510 218" fill="none" stroke="#2F7D3B" stroke-width="2"/>';
+        for (var i = 0; i < 8; i++) g += '<ellipse cx="400" cy="70" rx="24" ry="42" fill="' + (i % 2 ? '#F7A1B9' : '#F28CA8') + '" stroke="#C9557A" stroke-width="3" transform="rotate(' + (i * 45 + 22.5) + ' 400 120)"/>';
+        return g + '<circle cx="400" cy="120" r="30" fill="#F6C343" stroke="#C8962A" stroke-width="3"/><g fill="#C8962A"><circle cx="392" cy="112" r="3.5"/><circle cx="408" cy="114" r="3.5"/><circle cx="398" cy="128" r="3.5"/><circle cx="412" cy="128" r="3.5"/></g>' + '<path d="M399 252C384 248 366 244 352 242" fill="none" stroke="#3E9B4F" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M350 236C330 238 306 222 306 196C326 196 348 212 352 230Z" fill="#F28CA8" stroke="#C9557A" stroke-width="3"/><path d="M318 202C330 208 342 218 348 230" fill="none" stroke="#C9557A" stroke-width="2"/>' +
+          '<path d="M354 242C340 246 326 240 322 228C334 226 346 230 356 236Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/>'; } },
+    letter: { W: 800, H: 600, alt: 'a friendly letter on a sheet of paper',
+      at: { date: { n: 'date', p: [634, 86], b: [420, 62, 214, 48], l: [716, 70], h: 'The date goes at the top, on the right.' },
+        greeting: { n: 'greeting', p: [244, 152], b: [244, 128, 210, 48], l: [84, 154], h: 'The greeting says hello: Dear and a name. It is near the top, on the left.' },
+        body: { n: 'body', p: [244, 256], b: [244, 188, 398, 144], l: [84, 268], h: 'The body is the middle, the biggest part. It says why you write.' },
+        closing: { n: 'closing', p: [646, 452], b: [418, 428, 228, 48], l: [716, 420], h: 'The closing says goodbye. It comes right after the body.' },
+        name: { n: 'name', p: [622, 516], b: [418, 488, 204, 56], l: [716, 536], h: 'Your name comes last, under the closing.' } },
+      svg: function (d) { var w = d.words || {}, g = '<rect x="228" y="36" width="430" height="540" rx="8" fill="#1F2A44" opacity=".12"/><rect x="220" y="28" width="430" height="540" rx="8" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
+        var txt = function (x, y, t, anc, it, fs) { return '<text x="' + x + '" y="' + y + '" font-size="' + (fs || (it ? 42 : 34)) + '" font-weight="' + (it ? 700 : 500) + '"' + (it ? ' font-style="italic"' : '') + ' fill="#1F2A44" text-anchor="' + (anc || 'start') + '" font-family="Georgia,serif">' + E(t) + '</text>'; };
+        var bar = function (x1, x2, y) { return '<path d="M' + x1 + ' ' + y + 'H' + x2 + '" stroke="#A9B4C6" stroke-width="12" stroke-linecap="round"/>'; };
+        g += w.date ? txt(622, 98, w.date, 'end') : bar(470, 612, 86);
+        g += w.greeting ? txt(254, 164, w.greeting) : bar(258, 420, 152);
+        if (w.body) lbWrap(w.body).slice(0, 3).forEach(function (L, i) { g += txt(i ? 254 : 280, 226 + i * 44, L); });
+        else [0, 1, 2].forEach(function (i) { g += bar(i ? 258 : 284, i === 2 ? 480 : 620, 214 + i * 44); });
+        g += w.closing ? txt(430, 464, w.closing, 'start', 0, S(w.closing).length > 11 ? 29 : 0) : bar(434, 590, 452);
+        g += w.name ? txt(430, 530, w.name, 'start', 1) : '<path d="M434 524c10-26 20-30 24-8s8 20 18-4 14-22 18 2 10 12 22-10 16 4 26 6" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/>';
+        return g; } },
+    insect: { W: 800, H: 520, alt: 'an insect seen from above',
+      at: { antenna: { n: 'antenna', p: [318, 42], l: [120, 44], h: 'An antenna is a long feeler on the head. An insect has two.' },
+        eye: { n: 'eye', p: [374, 128], r: 4, l: [120, 166], h: 'Look at the head. The eyes are the two dark dots.' },
+        leg: { n: 'leg', p: [300, 298], l: [120, 306], h: 'An insect has six legs. They all grow from the middle part.' },
+        head: { n: 'head', p: [402, 148], l: [680, 112], h: 'The head is the front part. It has the eyes.' },
+        thorax: { n: 'thorax', p: [440, 224], l: [680, 240], h: 'The thorax is the middle part. The legs grow from it.' },
+        abdomen: { n: 'abdomen', p: [448, 372], l: [680, 384], h: 'The abdomen is the back part, the biggest one.' } },
+      svg: function () { var g = '<rect width="800" height="520" fill="#F4F1E8"/><g fill="none" stroke="#5B3A22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M386 100C364 64 340 48 318 42M414 100C436 64 460 48 482 42" stroke-width="5"/>' +
+          '<path d="M360 200L310 184L288 150M440 200L490 184L512 158M356 222L300 232L262 220M444 222L500 232L538 220M362 244L312 290L290 340M438 244L488 290L510 340"/></g>';
+        return g + '<ellipse cx="400" cy="350" rx="74" ry="104" fill="#B5652E" stroke="#6E3B18" stroke-width="4"/><path d="M332 322Q400 336 468 322M330 364Q400 378 470 364M342 404Q400 416 458 404" fill="none" stroke="#8A4A1F" stroke-width="3"/>' +
+          '<ellipse cx="400" cy="220" rx="50" ry="44" fill="#C47436" stroke="#6E3B18" stroke-width="4"/><circle cx="400" cy="134" r="42" fill="#C47436" stroke="#6E3B18" stroke-width="4"/>' +
+          '<circle cx="380" cy="122" r="9" fill="#1F2A44"/><circle cx="420" cy="122" r="9" fill="#1F2A44"/><circle cx="377" cy="119" r="3" fill="#fff"/><circle cx="417" cy="119" r="3" fill="#fff"/>' +
+          '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } } };
+  function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
+  function lbPic(d) { if (d.photo) { var P = (W.TL_PICS || {})[d.photo]; return P ? { W: +P.w || 100, H: +P.h || 100, alt: P.alt || 'a picture', img: '/pics/' + P.file } : null; } return LD[d.pic] || null; }
+  function lbSpots(d) { var L = lbPic(d); return (d.spots || []).map(function (x) { x = x || {};
+    if (L && !d.photo) { var a = L.at[x.at] || {}; return { p: [a.p ? a.p[0] / L.W * 100 : 0, a.p ? a.p[1] / L.H * 100 : 0], l: [a.l ? a.l[0] / L.W * 100 : 0, a.l ? a.l[1] / L.H * 100 : 0], r: a.r, b: a.b ? [a.b[0] / L.W * 100, a.b[1] / L.H * 100, a.b[2] / L.W * 100, a.b[3] / L.H * 100] : null, n: S(x.name || a.n), h: x.hint || a.h, t: x.tell }; }
+    return { p: [+x.x, +x.y], l: [num(x.lx) ? x.lx : +x.x, num(x.ly) ? x.ly : +x.y], b: isArr(x.box) && x.box.length === 4 ? x.box.map(Number) : null, n: S(x.name), h: x.hint, t: x.tell }; }); }
+  T.label = {
+    err: function (d) { var L = lbPic(d);
+      if (d.photo ? !L : !Object.prototype.hasOwnProperty.call(LD, S(d.pic))) return d.photo ? 'photo must be a picture id in TL_PICS (src/RealPics.html)' : 'pic must be one of ' + Object.keys(LD).join(', ') + ' (or use photo)';
+      if (!isArr(d.spots) || d.spots.length < 2 || d.spots.length > 6) return 'spots must be a list of 2 to 6 spots';
+      var e = '', seen = {};
+      if (d.photo && !(+W.TL_PICS[d.photo].w > 0 && +W.TL_PICS[d.photo].h > 0)) return 'photo ' + d.photo + ' needs its w and h in TL_PICS';
+      d.spots.forEach(function (x, i) { if (e) return; if (!x || typeof x !== 'object') { e = 'spot ' + (i + 1) + ' is not a spot'; return; }
+        if (!d.photo && !Object.prototype.hasOwnProperty.call(L.at, S(x.at))) e = 'spot ' + (i + 1) + ': at must be a part of the ' + d.pic + ' (' + Object.keys(L.at).join(', ') + ')';
+        else if (!d.photo && seen['@' + x.at]) e = 'spot ' + (i + 1) + ': ' + x.at + ' is asked twice';
+        else if (d.photo && (!x.name || !(x.x >= 0 && x.x <= 100) || !(x.y >= 0 && x.y <= 100))) e = 'spot ' + (i + 1) + ': a photo spot needs name, x and y (0 to 100, in % of the picture)';
+        else if (d.photo && ((x.lx != null && !(x.lx >= 0 && x.lx <= 100)) || (x.ly != null && !(x.ly >= 0 && x.ly <= 100)))) e = 'spot ' + (i + 1) + ': lx and ly are 0 to 100';
+        else if (d.photo && x.box != null && (!isArr(x.box) || x.box.length !== 4 || x.box.some(function (v) { return !(v >= 0 && v <= 100); }))) e = 'spot ' + (i + 1) + ': box is [x, y, width, height], 0 to 100';
+        else if (x.tell != null && !S(x.tell).trim()) e = 'spot ' + (i + 1) + ': tell is empty';
+        else if (x.tell != null && S(x.tell).split(/[.!?]+/).some(function (q) { return q.trim().split(/\s+/).length > 10; })) e = 'spot ' + (i + 1) + ': tell sentences must be 10 words or fewer';
+        if (!d.photo) seen['@' + x.at] = 1; });
+      if (e) return e;
+      lbSpots(d).forEach(function (x, i) { var k = x.n.trim().toLowerCase(); if (!e && !k) e = 'spot ' + (i + 1) + ' has no name'; if (!e && seen[k]) e = 'two spots have the same label "' + x.n + '"'; seen[k] = 1; });
+      if (!e && d.extra != null && (!isArr(d.extra) || d.extra.length > 3)) e = 'extra must be a list of at most 3 labels';
+      if (!e) (d.extra || []).forEach(function (x) { var k = S(x).trim().toLowerCase(); if (!e && (!k || seen[k])) e = 'extra label "' + S(x) + '" is empty, twice, or also a spot'; seen[k] = 1; });
+      if (!e && d.words && (typeof d.words !== 'object' || isArr(d.words) || d.pic !== 'letter')) e = 'words are only for the letter picture';
+      if (!e && d.words) Object.keys(d.words).forEach(function (k) { var v = S(d.words[k]); if (!e && (!LD.letter.at[k] || !v.trim() || (k === 'body' ? lbWrap(v).length > 3 || lbWrap(v).some(function (L) { return L.length > 24; }) : v.length > (k === 'name' ? 10 : k === 'closing' ? 14 : 12)))) e = 'words: ' + k + ' must be a part of the letter, with a short line (12 letters, the closing 14, the name 10; the body 3 short lines, about 60 letters)'; });
+      return e; },
+    opts: function (d) { return lbSpots(d).map(function (x) { return x.n; }).concat((d.extra || []).map(S)); },
+    init: function (d) { var p = lbSpots(d).map(function (x, i) { return { t: x.n, i: i }; }).concat((d.extra || []).map(function (x) { return { t: S(x), i: -1 }; }));
+      return { pool: shufNot(p), num: shufNot(idx(p.filter(function (x) { return x.i >= 0; }).length)), at: {}, used: {}, sel: -1, ssel: -1, bad: -1, last: -1, mr: 0, lm: -1 }; },   /* pin numbers are mixed, so top-to-bottom order never gives the answer */
+    say: function () { return 'Label the picture. Put each label on its part.'; },
+    how: function () { return 'Tap a label. Then tap the number on its part. Look where each line points.'; },
+    label: function (d) { return 'Label: ' + lbSpots(d).map(function (x) { return x.n; }).join(', '); },
+    view: function (d, s, c) { var L = lbPic(d), sp = lbSpots(d), n = sp.length, got = Object.keys(s.at).length, done = got >= n;
+      var want = s.sel >= 0 ? s.pool[s.sel].i : -1, hot = s.mr >= 2 && want >= 0 ? want : -1;   /* only after 2 misses: a learn card must not glow the answer */
+      var top = done ? '<div class="cka-gq done"><div class="cka-gt">✓ You labeled the picture!</div>' + (s.last >= 0 && sp[s.last].t ? '<div class="cka-gl">' + E(sp[s.last].t) + '</div>' : '') + '</div>' :
+        s.last >= 0 && sp[s.last].t ? '<div class="cka-gq yes"><div class="cka-gt">✓ ' + E(sp[s.last].n) + '</div><div class="cka-gl">' + E(sp[s.last].t) + '</div></div>' :
+        sp.some(function (x) { return x.t; }) ? '<div class="cka-gq"><div class="cka-gt">Label each part.</div><div class="cka-gl">A right label tells what that part does.</div></div>' : '';   /* the panel keeps its place, so the picture never jumps */
+      var pool = '';
+      if (!done) { pool = '<p class="obk-note">' + (s.sel >= 0 ? 'Now tap its number on the picture.' : s.ssel >= 0 ? 'Now tap the label for spot ' + (s.num[s.ssel] + 1) + '.' : 'Tap a label:') + '</p><div class="cka-lbpool">';
+        s.pool.forEach(function (x, j) { if (s.used[j]) return; pool += '<button type="button" class="cka-lbt' + (s.sel === j ? ' sel' : '') + (s.bad === j ? ' obk-shake' : '') + (s.mr >= 2 && s.sel < 0 && s.ssel < 0 && x.i >= 0 && s.at[x.i] == null && j === (s.lm >= 0 && !s.used[s.lm] ? s.lm : s.pool.findIndex(function (y, jj) { return y.i >= 0 && !s.used[jj]; })) ? ' obk-pulse' : '') + (s.mr >= 2 && s.ssel >= 0 && x.i === s.ssel ? ' obk-pulse' : '') + '" data-obk="lab" data-k="' + j + '" data-obk-drag="lab">' + E(x.t) + '</button>'; });
+        pool += '</div>'; }
+      var g = L.img ? '' : L.svg(d);
+      sp.forEach(function (x, i) { var a = [x.l[0] * L.W / 100, x.l[1] * L.H / 100], b = [x.p[0] * L.W / 100, x.p[1] * L.H / 100], on = s.at[i] != null, k = Math.max(L.W, L.H) / 800;
+        if (x.b) g += '<rect x="' + (x.b[0] * L.W / 100).toFixed(1) + '" y="' + (x.b[1] * L.H / 100).toFixed(1) + '" width="' + (x.b[2] * L.W / 100).toFixed(1) + '" height="' + (x.b[3] * L.H / 100).toFixed(1) + '" rx="' + (8 * k).toFixed(1) + '" fill="' + (on ? 'rgba(63,163,107,.12)' : 'none') + '" stroke="' + (on ? '#1E7A46' : '#E0AE4F') + '" stroke-width="' + (3 * k).toFixed(1) + '"' + (on ? '' : ' stroke-dasharray="' + (10 * k).toFixed(1) + ' ' + (7 * k).toFixed(1) + '"') + '/>';
+        if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > 2) g += '<path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" stroke="#fff" stroke-width="' + (9 * k).toFixed(1) + '" stroke-linecap="round"/><path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" stroke="' + (on ? '#1E7A46' : '#1F2A44') + '" stroke-width="' + (4 * k).toFixed(1) + '" stroke-linecap="round"/>';
+        g += '<circle cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="' + ((x.r || 9) * k).toFixed(1) + '" fill="' + (on ? '#1E7A46' : '#E0AE4F') + '" stroke="#fff" stroke-width="' + ((x.r ? 2 : 4) * k).toFixed(1) + '"/>'; });
+      var pins = sp.map(function (x, i) { var on = s.at[i] != null, mw = Math.max(18, 2 * Math.min(x.l[0], 100 - x.l[0]) - 2);
+        return '<button type="button" class="cka-lbp' + (on ? ' on' : '') + (s.ssel === i ? ' sel' : '') + (hot === i ? ' obk-pulse' : '') + '" data-obk="spot" data-k="' + i + '"' + (on ? ' disabled' : ' data-obk-drop="spot"') +
+          ' style="' + (!L.img && on ? (x.l[0] > 50 ? 'right:1%' : 'left:1%') + ';transform:translateY(-50%);max-width:60%' : !L.img ? 'left:' + x.l[0].toFixed(2) + '%' : (x.l[0] > 50 ? 'right:' + (100 - x.l[0]).toFixed(2) + '%;transform:translate(50%,-50%)' : 'left:' + x.l[0].toFixed(2) + '%') + ';max-width:' + mw.toFixed(1) + '%') + ';top:' + x.l[1].toFixed(2) + '%" aria-label="spot ' + (s.num[i] + 1) + (on ? ': ' + E(x.n) : ', empty, pointing at a part of the picture') + '">' + (on ? '✓ ' + E(x.n) : (s.num[i] + 1)) + '</button>'; }).join('');
+      var w = Math.min(100, 44 * L.W / L.H);
+      var pic = (L.img ? '<img src="' + E(L.img) + '" alt="' + E(L.alt) + '" draggable="false">' : '') + '<svg viewBox="0 0 ' + L.W + ' ' + L.H + '"' + (L.img ? ' class="over" aria-hidden="true"' : ' role="img" aria-label="' + E(L.alt) + '"') + '>' + g + '</svg>';
+      return pool + top + '<div class="cka-lb" data-ar="' + (L.W / L.H).toFixed(4) + '" style="width:min(100%,680px,' + w.toFixed(1) + 'vh)">' + pic + pins + '</div>' +
+        '<p class="obk-count sm" aria-live="polite">Labeled ' + got + ' of ' + n + '</p>'; },
+    tap: function (d, s, a, k, drop) { var sp = lbSpots(d), n = sp.length;
+      var place = function (j, i) { var x = s.pool[j]; if (!x || s.used[j] || s.at[i] != null || !(i >= 0 && i < n)) return; s.sel = -1; s.ssel = -1;
+        if (x.i === i) { s.at[i] = j; s.used[j] = 1; s.bad = -1; s.last = i; s.mr = 0; return Object.keys(s.at).length >= n ? 'ok' : undefined; }
+        s.bad = j; s.last = -1; s.mr = (s.mr || 0) + 1; s.lm = x.i >= 0 ? j : s.lm; s.msg = x.i < 0 ? '“' + x.t + '” is not a part of this picture. Look again and try another label.' : 'Not that spot. ' + (sp[x.i].h || 'Look where each line points, then try again.'); return 'bump'; };
+      if (a === 'lab') { var j = +k; if (s.used[j]) return; if (drop) return drop.a === 'spot' ? place(j, +drop.k) : undefined; if (s.ssel >= 0) return place(j, s.ssel); s.bad = -1; s.sel = s.sel === j ? -1 : j; return; }
+      if (a === 'spot') { var i = +k; if (s.at[i] != null) return; if (s.sel >= 0) return place(s.sel, i); s.bad = -1; s.ssel = s.ssel === i ? -1 : i; return; } },
+    /* on a wide screen the whole picture fits above the footer, so he never scrolls between a label and its pin (the player may show the kit larger, so measure) */
+    mount: function (root) { var el = root && root.querySelector && root.querySelector('.cka-lb'); if (!el || W.innerWidth < 700) return;
+      var r = el.getBoundingClientRect(), z = el.offsetWidth ? r.width / el.offsetWidth : 1, ar = +el.getAttribute('data-ar') || 1.4, f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect();
+      var bot = Math.min(W.innerHeight, fr && fr.top > r.top ? fr.top : W.innerHeight) - 14, room = bot - r.top - 50;
+      if (r.top < 0 || room <= 0 || r.height <= room) return;
+      el.style.width = 'min(100%,' + Math.max(Math.round(420 / z), Math.round(room / z * ar)) + 'px)'; },
+    solve: function (d, s) { s.pool.forEach(function (x, j) { if (x.i >= 0) { s.at[x.i] = j; s.used[j] = 1; } }); s.sel = -1; s.ssel = -1; s.bad = -1; }
+  };
+  CSS += '.cka-lb{position:relative;margin:6px auto 0;max-width:100%;border-radius:14px;overflow:hidden;border:3px solid #1F2A44;box-sizing:border-box;background:#fff;touch-action:manipulation}' +
+    '.cka-lb svg{display:block;width:100%;height:auto}.cka-lb img{display:block;width:100%;height:auto}.cka-lb svg.over{position:absolute;inset:0;height:100%}' +
+    '.cka-lbp{all:unset;box-sizing:border-box;position:absolute;transform:translate(-50%,-50%);min-width:46px;min-height:46px;padding:4px 10px;border-radius:999px;background:#fff;border:4px solid #3B6FD8;color:#3B6FD8;font-weight:900;font-size:22px;line-height:1.1;text-align:center;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}' +
+    '.cka-lbp.on{border-color:#1E7A46;background:#DDF4E6;color:#14532D;font-size:15px;padding:2px 8px;font-weight:800;cursor:default;white-space:nowrap}' +
+    '.cka-lbp.sel{background:#3B6FD8;color:#fff}.cka-lbp:hover:not(.on){background:#EAF1FF}.cka-lbp.sel:hover{background:#3B6FD8}.cka-lbp:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
+    '.cka-lbpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;margin:0 auto}' +
+    '.cka-lbt{all:unset;box-sizing:border-box;min-height:48px;min-width:64px;padding:10px 16px;border-radius:12px;background:#FFF8E6;border:2px solid #EAD9AE;box-shadow:0 3px 0 #EAD9AE;font-weight:800;font-size:18px;line-height:1.2;color:#1F2A44;text-align:center;cursor:pointer}' +
+    '.cka-lbt.sel{background:#3B6FD8;color:#fff;border-color:#3B6FD8;box-shadow:0 3px 0 #23488F}.cka-lbt:focus-visible{outline:3px solid #E0AE4F}' +
+    '.cka-gq.yes{background:#F1FBF5;border-color:#7CC59A}' +
+    '@media (max-width:480px){.cka-lbp{font-size:18px;padding:2px 8px}.cka-lbp.on{font-size:14px}.cka-lbt{font-size:17px;padding:8px 12px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
