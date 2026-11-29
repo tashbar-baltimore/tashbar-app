@@ -25,7 +25,7 @@ module.exports.page = async function (pg, map) {
       const h = home(); o.shown = !!h;
       if (h) {
         const btns = [...h.querySelectorAll('button')]; o.allKit = btns.every(b => b.classList.contains('tlk'));
-        o.money = h.querySelectorAll('.sh-top .tlk-money').length; o.out = h.querySelectorAll('[data-gm="pfout"]').length; o.tour = h.querySelectorAll('[data-gm="pftour"]').length;
+        o.money = h.querySelectorAll('.sh-top .sh-me .tlk-money').length; o.out = h.querySelectorAll('[data-gm="pfout"]').length; o.tour = h.querySelectorAll('[data-gm="pftour"]').length;
         const tiles = [...h.querySelectorAll('.shk-tile')]; o.first = tiles[0] && tiles[0].getAttribute('data-shgo'); o.nowPill = !!(tiles[0] && /Do this now|Done for today/.test(tiles[0].textContent));
         o.nows = h.querySelectorAll('.sh-now').length; o.city = h.querySelectorAll('[data-shgo="city"]').length; o.tiles = tiles.length;
         const need = { bank: 'store', trophies: 'profile', profile: 'profile' }; o.doors = Object.keys(need).every(k => { const t = h.querySelector(`[data-shgo="${k}"]`); return t && t.getAttribute('data-shdoor') === need[k]; });
