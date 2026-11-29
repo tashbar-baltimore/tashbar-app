@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'area'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, area: { type: 'area', w: 9, h: 2 } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
@@ -45,6 +45,17 @@ module.exports = async function (pg, shots) {
     ['chain', 'compare', 'web', 'mountain', 'page'].forEach(sh => { const m = { type: 'organizer', shape: sh, cards: sh === 'compare' ? ['a', 'b', 'c', 'd'] : sh === 'mountain' ? ['a', 'b', 'c'] : ['a', 'b', 'c'] };
       if (sh === 'compare') Object.assign(m, { cols: ['A', 'B'], rows: ['x', 'y'] }); if (sh === 'page') m.img = '🐝';
       if (!(window.OB && OB.model && /cko-slot/.test(OB.model(m)))) out.bad.push('organizer: the ' + sh + ' picture did not draw on a learn card'); });
+    /* the area kind refuses each kind of bad data, and names it */
+    [{ type: 'area' }, { type: 'area', w: 1, h: 1 }, { type: 'area', w: 6, h: 6 }, { type: 'area', shape: ['xx', 'x'] }, { type: 'area', shape: ['xo', 'xx'] }, { type: 'area', shape: ['xx', 'x.'], w: 2, h: 2 },
+     { type: 'area', w: 3, h: 2, ask: 'guess' }, { type: 'area', shape: ['xx', 'x.'], ask: 'multiply' }, { type: 'area', w: 3, h: 2, o: ['6', '5'], a: '7' }, { type: 'area', w: 3, h: 2, o: ['6', '6'], a: '6' },
+     { type: 'area', shape: ['xx', 'x.'], sides: true }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    { const a = { type: 'area', w: 4, h: 3, unit: 'square feet' }, u = OBK.init(a); if (u.order.indexOf('12') < 0 || u.order.indexOf('7') < 0) out.bad.push('area: the choices must hold the area (12) and the add-the-sides mistake (7)');
+      OBK.tap(a, u, 'sq', 999); if (Object.keys(u.on).length) out.bad.push('area: a square outside the shape could be covered');
+      OBK.tap(a, u, 'sq', 0); OBK.tap(a, u, 'sq', 0); if (u.on[0]) out.bad.push('area: tapping a mat again did not lift it');
+      [0, 1, 2, 3, 100, 101, 102, 103, 200, 201, 202, 203].forEach(k => OBK.tap(a, u, 'sq', k)); if (u.phase !== 'ask') out.bad.push('area: covering every square did not move on to the question');
+      const wr = OBK.tap(a, u, 'pick', u.order.indexOf('7')); if (wr !== 'bump' || !/not the sides/.test(u.msg)) out.bad.push('area: adding the sides did not get its own Look again line');
+      if (OBK.tap(a, u, 'pick', u.order.indexOf('12')) !== 'ok') out.bad.push('area: the right area was not accepted');
+      if (!(window.OB && OB.model && /cka-ac on/.test(OB.model({ type: 'area', shape: ['xxx', 'x..'], unit: 'square feet' })))) out.bad.push('area: the picture did not draw on a learn card'); }
     /* the graph refuses each kind of bad data, and names it */
     [{ type: 'graph', kind: 'pie', cats: ['A', 'B'], data: [1, 2] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1] }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [3, 4], scale: 2 },
      { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [3, 4], scale: 3 }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [9, 4], max: 8 }, { type: 'graph', kind: 'bar', cats: ['A', 'B'], data: [1, 2], max: 20 },
@@ -93,6 +104,9 @@ module.exports = async function (pg, shots) {
       graph: [{ type: 'graph', kind: 'bar', title: 'Pages learned', cats: ['Sun', 'Mon', 'Tue'], data: [8, 5, 7], source: 'table', label: 'pages' }, null, 'gr'],
       grPic: [{ type: 'graph', kind: 'picture', cats: ['Moshe', 'Eli', 'Dov'], data: [4, 8, 6], scale: 2, pic: '🍎', source: 'tally', show: [0] }, null, 'gr'],
       grLine: [{ type: 'graph', kind: 'line', title: 'Sprout heights (inches)', cats: ['1', '2', '3', '4'], raw: ['2', '3', '2', '1', '3', '2', '4'] }, null, 'gr'],
+      area: [{ type: 'area', w: 4, h: 3, unit: 'square feet', sides: true, unit_side: 'ft' }, null, 'ar'],
+      areaL: [{ type: 'area', shape: ['xxxx', 'xx..', 'xx..'], unit: 'square units' }, null, 'ar'],
+      areaMul: [{ type: 'area', w: 5, h: 2, ask: 'multiply' }, null, 'ar'],
       orgPage: [{ type: 'organizer', shape: 'page', img: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'],
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
       fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
@@ -134,6 +148,11 @@ module.exports = async function (pg, shots) {
         const i = d.cats.findIndex((c, k) => !sh[k] && s.at[k] !== want[k]);
         if (i < 0) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
         return click(Q('.ckg-c[data-obk=cell][data-k="' + i + '-' + (want[i] > 0 ? want[i] : 1) + '"]')) ? 'cell' : 'no cell'; }
+      if (f[2] === 'ar') { const cells = []; if (Array.isArray(d.shape)) d.shape.forEach((r, y) => String(r).split('').forEach((ch, x) => { if (ch === 'x') cells.push(y * 100 + x); })); else for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) cells.push(y * 100 + x);
+        if (s.phase === 'tile') { const k = cells.find(c => !s.on[c]); return click(Q('.cka-ac[data-obk=sq][data-k="' + k + '"]')) ? 'sq' : 'no square'; }
+        const n = cells.length, W0 = Array.isArray(d.shape) ? String(d.shape[0]).length : d.w, H0 = Array.isArray(d.shape) ? d.shape.length : d.h, ans = d.ask === 'multiply' ? H0 + ' × ' + W0 + ' = ' + n : String(n);
+        if (wrongOnce && !s.__w) { s.__w = 1; const j = s.order.findIndex(o => o !== ans); return click(Q('[data-obk=pick][data-k="' + j + '"]')) ? 'wrong' : 'no pick'; }
+        return click(Q('[data-obk=pick][data-k="' + s.order.indexOf(ans) + '"]')) ? 'pick' : 'no pick'; }
       if (f[2] === 'gm') { const st = d.steps[s.k]; return st && click(Q('.cka-pin[data-obk=place][data-k="' + st.tap + '"]')) ? 'pin' : 'no pin'; }
       if (f[2] === 'cloze') { if (OBK.ready(d, s)) return chk(); return click(Q('[data-obk=word][data-k="' + d.a + '"]')) ? 'word' : 'no word'; }
       if (f[2] === 'map') { if (OBK.ready(d, s)) return chk(); const i = s.at.indexOf(-1), want = d.cards[i]; if (s.sel < 0) { const j = s.pool.findIndex((x, jj) => x === want && !s.used[jj]); return click(Q('[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; } return click(Q('[data-obk=box][data-k="' + i + '"]')) ? 'box' : 'no box'; }
@@ -152,6 +171,7 @@ module.exports = async function (pg, shots) {
                     { do: ['organizer', 'cloze'], your: ['orgCompare', 'order', 'orgWeb', 'evidence', 'orgMountain'], wrongAt: { do0: 1, your2: 1, your4: 1 } },
                     { do: ['orgPage', 'cloze'], your: ['orgWeb', 'combine', 'organizer', 'parts', 'orgCompare'], wrongAt: { your0: 1, your4: 1 } },
                     { do: ['orgOneRow', 'cloze'], your: ['orgMountain', 'order', 'orgPage', 'evidence', 'organizer'], wrongAt: { do0: 1, your0: 1 } } ,
+                    { do: ['area', 'cloze'], your: ['areaL', 'order', 'areaMul', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1, your2: 1 } },
                     { do: ['graph', 'cloze'], your: ['grLine', 'order', 'grPic', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1, your2: 1 } },
                     { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } } ,
                     { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
@@ -190,9 +210,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'area'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot) and fraction bars play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars and cover-the-area play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
