@@ -18,7 +18,7 @@ const K=window.SHK, E=K.esc;
 const L=()=>window.TLK;
 const M=(t,a,x)=>L().main(t,a,x), Q=(t,a,x)=>L().quiet(t,a,x), P=(k,t)=>L().pill(k,t), BX=(k,l,v)=>L().box(k,l,v);
 const icon=(n,f)=>K.has(n)?n:f;
-const tile=(ic,t,sub,attrs,extra)=>`<button type="button" class="tlk tlk-tile shk-tile cy-tile" ${attrs}><span class="cy-band" aria-hidden="true"></span><span class="cy-tin">${K.ic(ic)}<b>${E(t)}</b>${sub?`<small>${E(sub)}</small>`:''}${extra?`<span class="cy-pills">${extra}</span>`:''}</span></button>`;
+const tile=(ic,t,sub,attrs,extra)=>`<button type="button" class="tlk tlk-tile shk-tile cy-tile" ${attrs}><span class="cy-tin">${K.ic(ic)}<b>${E(t)}</b>${sub?`<small>${E(sub)}</small>`:''}${extra?`<span class="cy-pills">${extra}</span>`:''}</span></button>`;
 const card=(h,cls)=>`<div class="shk-card cy-card${cls?' '+cls:''}">${h}</div>`;
 const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -411,7 +411,7 @@ document.addEventListener('keydown',e=>{ const open=K.open, top=open[open.length
 .cy-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.cy-tro{margin-top:10px}
 .cy-bar{display:block;height:10px;border-radius:9px;background:rgba(30,27,75,.10);overflow:hidden;margin:8px 0 6px}.cy-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#F2B84B,#FFE08A);transition:width .6s ease}
 .cy-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-.cy-band{display:block;height:6px;background:var(--cy-c,#F2B84B)}.cy-tin{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px 16px;min-height:118px;box-sizing:border-box}
+.cy-tin{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px 16px;min-height:118px;box-sizing:border-box}
 .cy-tin .shk-ic{width:56px;height:56px;object-fit:contain;font-size:40px;line-height:56px}.cy-tin b{font-size:19px}.cy-tin small{font-size:14px;opacity:.85}.cy-tin .cy-pills{margin:2px 0 0}
 .cy-menu{grid-template-columns:repeat(3,1fr)}.cy-menu>.cy-tile:first-child:nth-last-child(5){grid-column:span 2}
 .cy-avs{display:flex;flex-wrap:wrap;gap:6px}
