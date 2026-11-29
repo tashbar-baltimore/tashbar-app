@@ -1015,6 +1015,7 @@
        compare   a chart with 2 columns (or 3: A, Both, B) and 1-4 rows (3 columns: at most 3), at most 9 boxes; card i goes in row floor(i / cols), column i % cols.
                  Under 4 boxes (one row) it needs 1-2 extra cards that fit no box, so the last card is never forced.
        web       the main idea in the middle, details around it, joined by lines. center:'...' gives the middle; else card 0 is the main idea.
+                 hub:'Root word' renames the middle's label and slots:[...] names the detail boxes (for a web that is not about a main idea, like a word family).
                  Details may go on any detail box (no slot gives the answer away).
        mountain  a story mountain of 3-5 boxes: it climbs to the big moment, then comes down
        page      a mini book page: heading on top, the picture (img), a caption beside it, an optional fact box
@@ -1114,7 +1115,7 @@
         d.rows.forEach(function (r, ri) { if (!nolab) h += '<div class="cko-rh' + (S(r) ? '' : ' none') + '">' + E(r) + '</div>'; for (var k = 0; k < C; k++) h += slot(ri * C + k, 'cell k' + (C === 3 && k === 1 ? 'b' : k ? '2' : '1'), true); });
         h += '</div>'; }
       else if (sp === 'web') { var det = idx(n).filter(function (i) { return orgGroup(d, i); }), half = Math.ceil(det.length / 2);
-        var mid = d.center ? '<div class="cko-wc cko-slot given full"><b>Main idea</b><span>' + E(d.center) + '</span></div>' : slot(0, 'cko-wc');
+        var mid = d.center ? '<div class="cko-wc cko-slot given full"><b>' + E(d.hub || 'Main idea') + '</b><span>' + E(d.center) + '</span></div>' : slot(0, 'cko-wc');
         h = '<div class="cko-web"><svg class="cko-webl" aria-hidden="true"></svg><div class="cko-wrow a">' + det.slice(0, half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div>' +
           '<div class="cko-wrow mid">' + mid + '</div><div class="cko-wrow b">' + det.slice(half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div></div>'; }
       else if (sp === 'mountain') { var L = MTN_UP[n], top = Math.max.apply(null, L), pts = L.map(function (v, i) { return ((i + 0.5) * 100 / n).toFixed(1) + ',' + (56 - v * 22).toFixed(1); });
@@ -1124,7 +1125,7 @@
       else { var pic = W.OBK && W.OBK.pic ? W.OBK.pic(d.img) : E(d.img);
         h = '<div class="cko-page"><div class="cko-paper n' + n + '">' + slot(0, 'head') + '<div class="cko-pic">' + pic + '</div>' + idx(n).slice(1).map(function (i) { return slot(i, i === 2 ? 'fact' : 'cap'); }).join('') + '</div></div>'; }
       if (d.title) h = '<div class="cko-title">' + E(d.title) + '</div>' + h;
-      if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? 'Main idea: ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
+      if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? S(d.hub || 'Main idea') + ': ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
       var left = s.pool.filter(function (t, j) { return !s.used[j]; }).length, pool = '';
       if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
         return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
