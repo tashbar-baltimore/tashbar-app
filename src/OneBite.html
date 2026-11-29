@@ -113,6 +113,7 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='move'){ return '<div class="ob-move"><span>🧍</span><p>'+E(m.t||'Stand up!')+'</p></div>'; }
   if(m.type==='photo'&&typeof rpHTML==='function'&&window.TL_PICS){ if(!TL_PICS[m.id]&&m.file) TL_PICS[m.id]={file:m.file,w:+m.w||4,h:+m.h||3,alt:m.alt||''}; return rpHTML({id:m.id,cap:m.cap}); }   /* a picture from the shared art library (src/RealPics.html figure); a unit file may give file, w, h, alt itself */
   if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
+  if(m.type==='paper'&&window.TLCORE&&TLCORE.paperModel) return TLCORE.paperModel(m);   /* a short note on writing paper (src/CoreKitActs.html) */
   if(m.type==='graph'&&window.TLCORE&&TLCORE.graphModel) return TLCORE.graphModel(m);   /* a finished graph to read (src/CoreKitActs.html) */
   if(m.type==='area'&&window.TLCORE&&TLCORE.areaModel) return TLCORE.areaModel(m);   /* a shape covered with unit squares (src/CoreKitActs.html) */
   if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
