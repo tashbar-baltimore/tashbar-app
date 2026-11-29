@@ -7,7 +7,8 @@
 ```
 TASHBAR LEARNING: THE MASTER PROMPT (HoS 2026-11-29)
 Paste this whole prompt, unchanged, into a fresh Claude session with the repository tashbar-baltimore/tashbar-app selected.
-ART: picture orders go by email to the HoS's image account: (the HoS's own pasted copy has the address here; it is never written in the repository, which is public) Every account gets the same prompt, all at the same time if you like. Each session picks its own job; claims are instant, so sessions never collide.
+ART: picture orders go by email to the HoS's image account: (the HoS's own pasted copy has the address here; it is never written in the repository, which is public)
+Every account gets the same prompt, all at the same time if you like. Each session picks its own job; claims are instant, so sessions never collide.
 
 ==================================================================
 WHO YOU ARE AND HOW YOU WORK
