@@ -34,7 +34,8 @@ module.exports.page = async function (pg, map) {
       o.cityClosed = !document.getElementById('shk-city');
       document.querySelectorAll('.shk-fly').forEach(f => f.click()); await sleep(400);
       const bank = home() && home().querySelector('[data-shgo="bank"]'); if (bank) { bank.click(); await sleep(150); }
-      o.bankTab = GM.tab; o.bankHidesHome = !home();
+      o.bankTab = GM.tab; o.bankNew = !!document.getElementById('shk-bank'); o.bankHidesHome = o.bankNew || !home();   /* a stand-in opens today's money page; the rebuilt place (workstream A) opens its own page over the home */
+      if (o.bankNew) { SHK.closeAll(); document.querySelectorAll('.shk-fly').forEach(f => f.remove()); }
       document.querySelectorAll('.shk-fly').forEach(f => f.click()); await sleep(400);
       await goHome(); o.backHome = !!home();
     } finally {
@@ -54,7 +55,7 @@ module.exports.page = async function (pg, map) {
     chk(o.quiet, 'drawing again with nothing changed changes nothing');
     chk(o.hiddenForReal && o.hiddenK1 && o.hiddenLock, 'with the switch on test only TEST- boys see it; never grade 1; never during a class lock');
     chk(o.cityOpen && o.cityHouse === 1 && o.cityKit && (o.cityTiles || []).includes('store') && (o.cityTiles || []).includes('canteen') && o.cityClosed, 'the Golden City page: a tile per city place (Store, Canteen, ...), one house that brings him home');
-    chk(o.bankTab === 'money' && o.bankHidesHome && o.backHome, "My money opens today's money page, and the home comes back when he goes home");
+    chk((o.bankTab === 'money' || o.bankNew) && o.bankHidesHome && o.backHome, "My money opens (today's money page, or the rebuilt Treasury), and the home comes back when he goes home");
     chk(!o.leftOver, 'the page is restored afterwards');
   }
   if (!fails.length) oks.push('new shell home: the Great Terrace for every boy grade 2 and up: one "Do this now" first, kingdom tiles with their class-lock doors, the Golden City page, kit buttons only; hidden for K-1 and during a class lock (and for non-TEST boys when the switch is on test); stand-ins open today\'s screens');
