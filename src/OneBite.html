@@ -457,7 +457,7 @@ function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfad
 function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
 function findQ(d){ return d&&d.type!=='findall'&&typeof d.find==='string'?d.find:''; }   /* the question to find; a findall's find is its answer list, never shown */
 function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'';
-  const pic=d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
+  const pic=d.pic&&d.type!=='count'&&d.type!=='label'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
   const mm=d.m?[].concat(d.m).map(model).join(''):'';   /* a picture model on a Try it (G2-MATH.MEAS: the rulers he reads) */
   if(!st&&!fd&&!extraTop&&!how&&!pic&&!mm) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+mm+fd+(how||'')+'</section>'; }
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
