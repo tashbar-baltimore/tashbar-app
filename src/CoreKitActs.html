@@ -841,12 +841,12 @@
     return s3Stage(d, s, inner, 'A ' + m + (net ? ', opened flat into its net' : ''), c, ov + open); };
   function s3Count(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   S3.solidTap = function (d, s, a, k) { var g = s3Geo(d), m = d.model, F = S3_FACT[m];
-    if (a === 'open') { if (d.task !== 'unfold' || s.step !== 'open') return; s.step = 'net'; s.opening = 1; s.rx = m === 'pyramid' ? -74 : -12; s.ry = 0;
+    if (a === 'open') { if (d.task !== 'unfold' || s.step !== 'open') return; s.step = 'net'; s.opening = 1; s.rx = m === 'pyramid' ? -74 : 0; s.ry = 0;
       s.note = m === 'pyramid' ? 'Flat! This is the pyramid\'s *net*. Tap each face.' : 'Flat! This is the cylinder\'s *net*.'; return; }
     if (a === 'vert') { var v = g.verts[+k]; if (!v) return; var pt = s3VPart(d, v);
       if (d.task === 'explore') return s3Learn(d, s, pt, '', +k);
       if (d.task !== 'vertices') return;
-      if (s.vl[+k]) { s.note = 'You counted that corner. Turn it to find a new one.'; return; }
+      if (s.vl[+k]) { s.note = 'You counted that corner. Find one with no number.'; return; }
       s.n++; s.vl[+k] = s.n;
       if (s.n >= F.verts) { s.note = '*' + F.verts + ' corners*! A corner is also called a *vertex*.'; return 'ok'; }
       s.note = s3Count(s.n, 'corner', 'corners') + ' so far.'; return; }
@@ -854,18 +854,18 @@
     if (d.task === 'explore') return s3Learn(d, s, e.part, k, -1);
     if (d.task === 'unfold' && s.step === 'open') { s.note = 'First tap *Open it*. Watch it lie flat.'; return; }
     if (d.task === 'unfold' && m === 'cylinder') {
-      if (k === 'side') { s.lit.side = 1; s.note = 'Yes! The curved side unrolls into a *rectangle*.'; return 'ok'; }
+      if (k === 'side') { s.lit.side = true; s.note = 'Yes! The curved side unrolls into a *rectangle*.'; return 'ok'; }
       s.bad = k; s.msg = s.keep = 'Look: that circle was a flat face. Find the curved side.'; return 'bump'; }
     if (d.task === 'vertices') { s.bad = k; s.msg = s.keep = 'Look: that is a flat face. A corner is a point where edges meet.'; return 'bump'; }
     if (!e.flat) { s.bad = k; s.msg = s.keep = 'Look: that side is curved. It is not a face. A ' + m + ' has ' + s3Count(F.faces, 'flat face', 'flat faces') + '.'; return 'bump'; }
-    if (s.lit[k]) { s.note = 'You counted that face. Turn it to find a new one.'; return; }
+    if (s.lit[k]) { s.note = 'You counted that face.' + (d.task === 'unfold' ? ' Tap one with no number.' : ' Find one with no number.'); return; }
     s.n++; s.lit[k] = s.n;
     if (s.n >= F.faces) { s.note = m === 'pyramid' ? 'A pyramid has *5 faces*: 1 square and 4 triangles.' : 'A ' + m + ' has *' + s3Count(F.faces, 'flat face', 'flat faces') + '*.' + (F.curved ? ' The side is curved.' : ''); return 'ok'; }
     s.note = s3Count(s.n, 'flat face', 'flat faces') + ' so far.'; };
   /* explore: the part lights up, its learn line shows under the model (the model's one place for words) and is read aloud */
   function s3Learn(d, s, pt, k, vi) { var line = d.parts[pt]; s.sel = k; s.selV = vi;
     if (!line) { s.note = 'That is the *' + S3_PNAME[pt] + '*.'; return; }
-    s.seen[pt] = 1; s.note = line; speakIt(S(line).replace(/\*/g, '')); if (k) s.lit[k] = 1;   /* a part he has learned stays lit; the one he just tapped glows */
+    s.seen[pt] = 1; s.note = line; speakIt(S(line).replace(/\*/g, '')); if (k) s.lit[k] = true;   /* lit with no number (numbers are counts); a part he has learned stays lit; the one he just tapped glows */
     if (Object.keys(d.parts).every(function (p) { return s.seen[p]; })) return 'ok'; }
   function s3ErrSol(d) { var m = d.model, F = S3_FACT[m];
     if (S3_TASKS[m].indexOf(d.task) < 0) return m === 'sphere' ? 'a sphere has no flat faces or corners: its task must be explore'
@@ -920,7 +920,7 @@
       if (d.model === 'box') return d.task === 'faces' ? 'Tap a face. Then turn the box and find its twin.' : 'Open the box flat. Then find the twin.';
       if (d.model === 'volume') return 'Build a box of ' + d.v + ' cubes.';
       return 'Build ' + d.n + ' with hundreds, tens and ones.'; },
-    how: function (d) { if (s3IsSol(d)) return d.task === 'faces' ? 'A face is a flat side. Turn it to see the hidden faces. A curved side is not a face.'
+    how: function (d) { if (s3IsSol(d)) return d.task === 'faces' ? 'A face is a flat side. Turn it to see the hidden faces.' + (S3_FACT[d.model] && S3_FACT[d.model].curved ? ' A curved side is not a face.' : '')
         : d.task === 'vertices' ? 'A corner is a point where edges meet. Turn it to find the hidden corners.'
         : d.task === 'unfold' ? (d.model === 'pyramid' ? 'Tap Open it and watch. Then tap each flat face once.' : 'Tap Open it. Watch the curved side unroll flat.')
         : 'Tap a part and read about it. Turn and zoom to see more.';
@@ -950,7 +950,7 @@
       return { ok: false, msg: 'Look at your ' + nm + '. What digit is in the ' + nm + ' place of ' + d.n + '?' }; },
     solve: function (d, s) { s.bad = ''; s.newKey = '';
       if (s3IsSol(d)) { var g = s3Geo(d); Object.keys(g.els).forEach(function (k) { if (g.els[k].flat || d.task === 'explore') s.lit[k] = 1; }); g.verts.forEach(function (v, i) { s.vl[i] = i + 1; });
-        if (d.task === 'explore') Object.keys(d.parts).forEach(function (p) { s.seen[p] = 1; }); if (d.task === 'unfold') { s.step = 'net'; s.rx = d.model === 'pyramid' ? -74 : -12; s.ry = 0; if (d.model === 'cylinder') s.lit = { side: 1 }; } }
+        if (d.task === 'explore') Object.keys(d.parts).forEach(function (p) { s.seen[p] = 1; }); if (d.task === 'unfold') { s.step = 'net'; s.rx = d.model === 'pyramid' ? -74 : 0; s.ry = 0; if (d.model === 'cylinder') s.lit = { side: true }; } }
       else if (d.model === 'box') { S3_FACES.forEach(function (f) { s.lit[f] = 1; }); s.sel = ''; s.note = 'Each face has a *twin*: the same size, on the other side.';
         if (d.task === 'unfold') { s.fold = { front: 0, back: 0, left: 0, right: 0, top: 0 }; s.step = 'twin'; s.rx = -74; s.ry = 0; } }
       else if (d.model === 'volume') { s.rows = 0; s.layers = d.v / (d.l * d.w); s.note = '*' + s.layers + ' layers* of ' + d.l * d.w + ' = *' + d.v + ' cubes*.'; }
