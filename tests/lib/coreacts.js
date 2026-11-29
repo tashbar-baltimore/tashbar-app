@@ -76,6 +76,9 @@ module.exports = async function (pg, shots) {
       { const c = OBK.init(kite); c.text = 'Shimon got his kite back from his brother.'; W.judge(kite, c); W.judge(kite, c); c.text = kite.model; const r1 = W.judge(kite, c), r2 = W.judge(kite, c);
         if (r2.ok !== false || !c.misses) out.bad.push('write: copying one good way twice must end the activity, never be scored right');
         const q = OBK.init(kite); q.text = kite.model; W.judge(kite, q); if (!/data-obk="hearq"/.test(W.view(kite, q, {}))) out.bad.push('write: the compare question needs its read-aloud button'); }
+      { const o = OBK.init(kite); o.text = "Shimon's kite got stuck in a tree and his brother helped him get it down."; W.judge(kite, o); W.tap(kite, o, 'self', '0'); const r1 = W.judge(kite, o), r2 = W.judge(kite, o);
+        if (r1.ok === false || r2.ok === false || /word for word|your way/i.test((r1.msg || '') + (r2.msg || '')) || !o.selfOk) out.bad.push('write: his own words, checked again after "Let me fix mine", were called a copy'); }
+      { const k = OBK.init(kite); k.text = 'kite stuck'; for (let i = 0; i < 3; i++) W.judge(kite, k); if (!k.compare) out.bad.push('write: after 3 soft notes he must see one good way as help'); }
       { const h = OBK.init(kite); h.text = 'קייט נתקע בעץ'; const r = W.judge(kite, h); if (!/English/.test(r.msg || '')) out.bad.push('write: a Hebrew answer must be asked for in English'); }
       const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });

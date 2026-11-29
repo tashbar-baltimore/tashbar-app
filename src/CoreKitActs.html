@@ -603,6 +603,7 @@
     if (/[\u0590-\u05FF]/.test(full) && !/[A-Za-z]/.test(full)) return { soft: true, msg: 'Write it in English, please. Then tap Check.' };
     if (n < mn) return { soft: true, msg: 'Write a little more: at least ' + mn + ' words. Try again.' };
     if (n > mx) return { soft: true, msg: 'Too long: ' + n + ' words. Try to say it in ' + mx + ' words or fewer.' };
+    if (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (n >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > n)) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };
     var cnt = {}; if (ws.some(function (w) { if (WR_SMALL.indexOf(w) >= 0) return false; cnt[w] = (cnt[w] || 0) + 1; return cnt[w] >= (WR_KEYW(d).indexOf(w) >= 0 ? 4 : 3); })) return { soft: true, msg: 'A word comes again and again. Look again: say each idea once.' };
     if (ws.some(function (w) { return WR_JUNK.indexOf(w) >= 0; })) return { soft: true, msg: 'Some words are not part of your ' + S(d.what || 'answer') + '. Take them out.' };
     if (ws.some(function (w) { return w.length >= 3 && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
@@ -621,7 +622,7 @@
     if (d.own) { var me = ws.join(' '); if (wrPass(d).some(function (x) { var b = wrWords(x).join(' '); return b.split(' ').length >= 3 && (' ' + me + ' ').indexOf(' ' + b + ' ') >= 0; })) return { msg: 'Those are the text\'s words. Try to say it in your own words.' }; }
     if (d.caps) { var t = S(full).trim(); if (!d.start && !/^["“]?[A-Z0-9א-ת]/.test(t)) return { soft: true, msg: 'Look at the first letter. Start with a capital letter.' }; if (wrSent(d) && !/[.!?]["”]?$/.test(t)) return { soft: true, msg: 'Look at the end. Finish with a period, ? or !' }; }
     return ''; }
-  function wrQ(d, s) { return (s.selfOk ? 'Read both. Does yours tell every part' + (d.plan ? ' of the plan' : '') + '?' + (/^(gist|summary)$/i.test(S(d.what)) ? ' Did you leave out small steps?' : '') + ' Is it true to the story? Your own words are fine.' : 'Which part is missing from yours? Add it, then tap Check.'); }
+  function wrQ(d, s) { return (s.selfOk ? 'Read both. Does yours tell every part?' + (/^(gist|summary)$/i.test(S(d.what)) ? ' No small steps?' : '') + ' Is it true to the story?' : 'Which part is missing from yours? Add it, then tap Check.'); }
   T.write = { check: true, selfCheck: true,
     err: function (d) {
       if (!d || typeof d !== 'object') return 'the activity data is missing';
@@ -689,15 +690,15 @@
     ready: function (d, s) { return wrCount(T.write.mine(d, s)) >= 1; },
     judge: function (d, s) { try { return T.write.judge0(d, s); } catch (e) { try { console.warn('write judge', e); } catch (x) {} return { soft: true, msg: 'Look again at yours, then tap Check.' }; } },
     judge0: function (d, s) { var full = wrFull(d, s.text); if (!wrCount(T.write.mine(d, s))) return { soft: true, msg: 'Type your ' + S(d.what || 'answer') + ' first.' };
-      if (s.compare) s.sawModel = true; var sawModel = !!s.sawModel, m = wrCheck(d, full); s.focus = true; s.selfOk = false; s.checked = null; s.compare = (s.coach || 0) >= 2;
-      if (!m && sawModel) { var big = function (w) { return WR_GLUE.indexOf(w) < 0 && w.length > 2; }, mw = wrWords(d.model).filter(big), hw = wrWords(full).filter(big), same = hw.filter(function (w) { return mw.indexOf(w) >= 0; }).length;
-        if (hw.length && same >= 0.9 * hw.length && hw.length >= 0.8 * mw.length) { s.copies = (s.copies || 0) + 1;
+      if (s.compare) s.sawModel = true; if (!s.sawModel) s.mine0 = (s.mine0 || []).concat(wrWords(full)); var sawModel = !!s.sawModel, m = wrCheck(d, full); s.focus = true; s.selfOk = false; s.checked = null; s.compare = (s.coach || 0) >= 2;
+      if (!m && sawModel) { var big = function (w) { return WR_GLUE.indexOf(w) < 0 && w.length > 2; }, mw = wrWords(d.model).filter(big), hw = wrWords(full).filter(big), his = hw.filter(function (w) { return (s.mine0 || []).indexOf(w) < 0; }), same = hw.filter(function (w) { return mw.indexOf(w) >= 0; }).length;
+        if (hw.length && his.length && same >= 0.9 * hw.length && hw.length >= 0.8 * mw.length) { s.copies = (s.copies || 0) + 1;
           if (s.copies >= 2) { s.misses = (s.misses || 0) + 1; s.tip = ''; return { ok: false, msg: 'Next time, say it your way.' }; }   /* never stuck: the 2nd copy ends it, shown with one good way, but a copy is never scored right */
           return { soft: true, msg: 'That is the good way word for word. Now say it your way.' }; } }
       /* NO free answer is marked right by key words alone (a computer cannot read meaning): when every part is found he compares his own with
          one good way and taps "Mine says it all" (only for the exact words that passed) or fixes it. The words decide the tip. */
-      if (!m) { s.tip = ''; s.compare = true; s.sawModel = true; s.selfOk = true; s.checked = S(s.text); return { soft: true, msg: 'Now check yours with one good way.' }; }
-      s.tip = m.msg; if (m.soft) return { soft: true, msg: m.msg };
+      if (!m) { s.tip = ''; s.compare = true; s.selfOk = true; s.checked = S(s.text); return { soft: true, msg: 'Now check yours with one good way.' }; }
+      s.tip = m.msg; if (m.soft) { s.softs = (s.softs || 0) + 1; if (s.softs >= 3) { s.compare = true; return { soft: true, msg: m.msg + ' Look at one good way for help.' }; } return { soft: true, msg: m.msg }; }   /* a boy stuck on soft notes (too short, a list) gets the model as a help, never a dead end */
       s.bad = true; s.coach = (s.coach || 0) + 1;
       if (s.coach > 3) { s.misses = s.coach - 2; return { ok: false, msg: m.msg }; }   /* the player adds this last try */   /* the 4th try that still misses: the player shows his words and one good way */
       s.misses = (s.misses || 0) + 1; s.compare = s.coach >= 2;
