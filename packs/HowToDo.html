@@ -74,8 +74,8 @@ function subTO(a, b){
   var st = [];
   if (bt) st.push('Take away the tens first: ' + a + ' ' + MI + ' ' + bt + ' = ' + m + '.');
   if (!bo){ st[st.length - 1] = 'Take away the tens: ' + a + ' ' + MI + ' ' + bt + ' = ?'; st.push('Type your number.'); return J(st); }
-  if (mo >= bo || !mo) st.push('Now take away the ' + bo + ' ones: ' + m + ' ' + MI + ' ' + bo + ' = ?');
-  else st.push('Now take away the ' + bo + ' ones in two jumps: ' + m + ' ' + MI + ' ' + mo + ' = ' + (m - mo) + ', then ' + (m - mo) + ' ' + MI + ' ' + (bo - mo) + ' = ?');
+  if (mo >= bo || !mo) st.push('Now take away the ' + bo + (bo === 1 ? ' one: ' : ' ones: ') + m + ' ' + MI + ' ' + bo + ' = ?');
+  else st.push('Now take away the ' + bo + (bo === 1 ? ' one' : ' ones') + ' in two jumps: ' + m + ' ' + MI + ' ' + mo + ' = ' + (m - mo) + ', then ' + (m - mo) + ' ' + MI + ' ' + (bo - mo) + ' = ?');
   st.push('Type your number.');
   return J(st);
 }
@@ -141,9 +141,9 @@ function wnum(w){ return /^\d+$/.test(w) ? +w : WORDN[String(w).toLowerCase()]; 
 return {
 
 'MATH.OPS.L03.01': {
- s: 'Adding: add the tens, then add the ones, then put them together.\nTaking away: take away the tens first, then the ones.\nNow type your number.',
+ s: 'Adding: split the second number. Add its tens, then its ones.\nTaking away: take away the tens first, then the ones.\nNow type your number.',
  f: function(it){ try{ var m = Q(it).match(/^(\d+) ([+−-]) (\d+) = \?$/); if (!m) return '';
-   var a = +m[1], b = +m[3]; return m[2] === '+' ? addTO(a, b) : subTO(a, b); }catch(e){ return ''; } } },
+   var a = +m[1], b = +m[3]; if (m[2] === '+'){ var t = b - b % 10, o = b % 10; return 'Split ' + b + ': ' + t + ' and ' + o + '.\nAdd the tens first: ' + a + ' + ' + t + ' = ' + (a + t) + '.\nThen add the ' + o + (o === 1 ? ' one' : ' ones') + '. Make ten if you cross a ten. Type it.'; } return subTO(a, b); }catch(e){ return ''; } } },
 
 'MATH.PV.L03.01': {
  s: 'Look at the hundreds first, then the tens, then the ones.\nThe first place that is different tells you which number is bigger.\nNow give your answer.',
