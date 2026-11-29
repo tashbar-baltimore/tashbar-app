@@ -91,3 +91,13 @@ Verdict: not ready (correct and clear 2; method 3; age fit 3; the rest 4-5). Req
 8. we do came before I do → learn 1 is now the model (the bus line, friend words lit), then Yanky's new line to find.
 9. "Yes!" as a report opening → the school line drops Yeah ("We are going to bake again.", "We want to bake matzah again!").
 Suggested, done: dictation decoy "we" (the capital counts); one bus line all the way (hook, learn 1, learn 4); "friend talk is fine with friends" said once (learn 3). Not done: "Hey → Dear" (one idea per lesson; the letter is in Try 2).
+
+## Lesson review (fresh reviewer, round 1) and fixes
+Scores: goal 3, method 4, progression 4, thinking 3, mistakes 3, age fit 4, taught then asked 3, correct and clear **1**, warm 5, variety and making 4, visuals 3, fun 3. Fixes (the lesson data in `src/CoreDataG5.html` is now the source; texts above that differ are replaced by these):
+1. write accepted "We wanted to..." and "We want bake..." → key phrases want to / would like / hope to / wish to; trap wanted ("Wanted already happened."); bake and matzah are two keys, so "We want to eat matzah." is stopped.
+2. chart: don't know broke the squish idea → do not know; the help no longer mentions contractions, and "squished words are friend words" is gone from the findall help ("Would you write it for your rebbe? If not, it is a friend word.").
+3. Check question 1 printed its answer ("a science report for school") with a throwaway choice → "Chaim writes a thank-you letter to the menahel. Which way should he write?" school writing / friend talk / silly jokes (`LESSONS` in the same file).
+4. The goal is who it is for, not talking vs writing → the move card: "Your rebbe: *full words*, even out loud."; the sort's school bin is "🎓 The school way" and has "telling Rabbi Mizrahi about the trip".
+5. Word chips three times → learn 1 is now a two-column table (Eliyahu said / For Rabbi Mizrahi: Yeah! → leave it out, gonna → going to), which also explains Yeah.
+6. Hook key word is *friend*, not the name; the sort no longer says "Who is it for?" twice.
+Not fixable in lesson data: the player lays every kit activity out as text left, activity right on a Chromebook, so with the gate's minimum (2 hands-on learn cards, 3 Try it) 5 of 8 screens use that layout. The hook, learn 1 (table) and learn 3 (move) are whole-width. A kit-level change, noted in the pull request.
