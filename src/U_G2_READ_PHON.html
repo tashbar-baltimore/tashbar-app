@@ -20,7 +20,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Hide the *le* end. Read the front part.', m: { type: 'move', t: 'Cover the le end with your hand. Read the front part out loud!' } },
       { t: 'A front part ending in a consonant is *closed*: short.', act: { type: 'listen', hear: 'puddle', q: 'pud | dle', o: ['short u, like up', 'long u, like its name'], a: 'short u, like up', say: 'Listen, then pick how the *u* sounds.', how: ['Cover the le part with your hand.', 'Does the front end with a consonant?'] } }],
     play: [
-      { type: 'parts', parts: ['siz', 'zle'], roles: ['part', 'part'], extra: ['si', 'sle'], mean: 'the hiss of latkes in hot oil', q: 'Level 1: the latkes are frying.', say: 'Make the frying sound in two parts.', how: ['Le takes one letter before it.', 'Look at what stays in front.'] },
+      { type: 'parts', parts: ['siz', 'zle'], roles: ['part', 'part'], extra: ['si', 'sle'], mean: 'the hiss of latkes in hot oil', q: 'Level 1: the latkes are frying.', say: 'Make the frying sound in two parts.', how: ['Le takes one letter before it.', 'Look at what stays in front.'], hear: 'sizzle' },
       { type: 'organizer', shape: 'compare', cols: ['Open front part: long', 'Closed front part: short'], rows: ['a words', 'i words'], cards: ['table', 'apple', 'title', 'little'], q: 'Level 2: the party words.', say: 'Sort the party words into the *open* and closed chart.', how: ['Cover the consonant and le.', 'Does the front end with a vowel?'] },
       { type: 'match', pairs: [['candle', '🕯️'], ['bottle', '🍼'], ['puzzle', '🧩'], ['bubble', '🫧']], q: 'Last step: the party table.', say: 'Match each *le* word to its picture.', how: ['Split before the consonant and le.', 'Read the front, then the end.'] }],
     done: 'Le takes one *consonant*. Then the front part tells you: *open* is long, closed is short.',
@@ -37,17 +37,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Short vowel, short *step*. Long vowel, long step!', m: { type: 'move', t: 'Say catch: take one quick step. Say coach: take one long, slow step. Short vowels are closed, like a closed door!' } }],
     play: [
       { type: 'dictation', hear: 'Abba will pitch the ball by the hedge.', w: ['Abba', 'will', 'pitch', 'the', 'ball', 'by', 'the', 'hedge.'], extra: ['pich', 'hej.'], q: 'At the park, Abba gets the ball game ready.', say: 'Build what Abba says, word by word.', how: ['Listen to the whole sentence first.', 'Short vowel before the end? Use the longer ending.'] },
-      { type: 'findall', mis: true, q: 'Ari Mizrachi made signs for the trip. Some are spelled wrong.', grid: ['fech', 'stage', 'juge', 'coach', 'bage', 'watch'], find: ['fech', 'juge', 'bage'], findSay: 'mistake', say: 'Find the three *mistakes* on the signs.', how: ['Say each word out loud.', 'Listen to the vowel before the end.'] },
-      { type: 'storymap', q: 'Pack the trip bag. Each word has its own pocket.', slots: ['Short a, then ch', 'Long a, then j', 'Short e, then j', 'Long e, then ch'], cards: ['match', 'cage', 'ledge', 'beach'], extra: ['mach'], say: 'Put each word in its *pocket*.', how: ['Say the vowel first. Short or long?', 'Then listen for ch or j.'] }],
+      { type: 'findall', mis: true, q: 'Ari Mizrachi made signs for the trip. Some are spelled wrong.', grid: ['fech', 'stage', 'coatch', 'coach', 'bridg', 'badge'], find: ['fech', 'coatch', 'bridg'], findSay: 'mistake', say: 'Find the three *mistakes* on the signs.', how: ['Say each word out loud. Short or long vowel?', 'Short vowel: the end needs tch or dge.', 'Long vowel: just ch or ge.'] },
+      { type: 'storymap', q: 'Pack the trip bag. Each word has its own pocket.', slots: ['Short a, then ch', 'Long a, then j', 'Short e, then j', 'Long e, then ch'], cards: ['match', 'cage', 'ledge', 'beach'], extra: ['huge'], say: 'Put each word in its *pocket*.', how: ['Say the vowel first. Short or long?', 'Then listen for ch or j.'] }],
     done: 'After a short vowel: *tch* or *dge*. After a long vowel: just ch or ge.',
     watch: undefined, oops: undefined, ways: undefined });
 
   L('READ.PHON.L03.09', {
     style: 'discover',
     today: 'Read soft c and hard c',
-    hook: { kind: 'oddone', pic: '🛒', m: { type: 'kpic', p: ['🛒', '🍰', '🥕', '🍚', '🌽'] }, t: 'Natan\'s Shabbos list: *cake, carrots, rice, corn*.', q: 'Which c word sounds different?', o: ['rice', 'cake', 'corn'], pay: '*Rice*! Its c says sss. Let\'s see why.' },
+    hook: { kind: 'oddone', pic: '🛒', m: { type: 'kpic', p: ['🛒', '🍰', '🥕', '🍚', '🌽'] }, t: 'Natan\'s Shabbos list: *cake, carrots, rice, corn*.', q: 'Which c word sounds different?', o: ['rice', 'cake', 'corn'], pay: '*Rice*! Its c says sss. The c in cake and corn says kuh.' },
     learn: [
-      { t: 'Look at the letter *after* the c.', act: { type: 'tiles', w: ['c', 'i', 't', 'y'], extra: ['s'], hear: 'city', pic: '🏙️', say: 'Spell the *city* word.', how: ['Look at the rule tiles.', 'Which letter says sss before an i?'] } },
+      { t: 'Look at the letter *after* the c.', act: { type: 'tiles', w: ['c', 'i', 't', 'y'], extra: ['s'], hear: 'city', pic: '🏙️', say: 'Listen. Spell the word you hear.', how: ['It starts with sss.', 'Which letter can say sss before i?'] } },
       { t: 'E, i or y after c makes a *soft c*.', m: { type: 'tiles', w: ['ce', 'ci', 'cy'], hi: [0, 1, 2] } },
       { t: 'Sing the *soft c* rule.', m: { type: 'chant', lines: ['Ce, ci, cy: a soft sss,', 'like city, cell and ice.', 'Ca, co, cu: a hard kuh,', 'like cake and corn and cup.'] } },
       { t: 'A word can have *two* c\'s. Check each one.', act: { type: 'listen', hear: 'circus', q: 'cir | cus', o: ['sss, then kuh', 'kuh, then sss', 'sss, then sss'], a: 'sss, then kuh', say: 'Pick what *each* c says in circus.', how: ['Look at the letter after each c.', 'An i makes it soft. A u keeps it hard.'] } }],
@@ -65,12 +65,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'At the zoo, Yoni sees a *goat* and a giraffe. Goat has *guh*. Giraffe has juh.', m: { type: 'scene', e: '🐐 🦒', t: 'g, then o: guh. g, then i: juh.' } },
       { t: 'Jump for *juh*, gallop for *guh*!', m: { type: 'move', t: 'Zeidy reads: gate, gem, gum, giant. Hear juh? Jump up! Hear guh? Gallop in place!' } },
-      { t: 'Like soft c, *soft g* comes before e or i.', act: { type: 'findall', grid: ['gem', 'gum', 'gel', 'gas', 'gym', 'goat'], find: ['gem', 'gel', 'gym'], findSay: 'soft g word', say: 'Find three words that start with a *soft g*.', how: ['Look at the letter after the g.', 'E, i or y often makes it juh.'] } },
+      { t: 'Like c, *g* goes soft before e, i or y.', act: { type: 'findall', grid: ['gem', 'gum', 'gel', 'gas', 'gym', 'goat'], find: ['gem', 'gel', 'gym'], findSay: 'soft g word', say: 'Find three words that start with a *soft g*.', how: ['Look at the letter after the g.', 'E, i or y often makes it juh.'] } },
       { t: 'At the *end*, ge says juh too.', act: { type: 'tiles', w: ['c', 'a', 'ge'], extra: ['g', 'j'], hear: 'cage', say: 'Build the word for the lion\'s home.', how: ['Say it slowly.', 'Long a, then juh at the end.'] } }],
     play: [
-      { type: 'parts', parts: ['gen', 'tle'], roles: ['part', 'part'], extra: ['jen', 'gle'], mean: 'soft and kind', q: 'The zoo sign says: be soft and kind with the baby goats.', say: 'Spell the sign word that means *soft and kind*.', how: ['It starts with juh.', 'Then le takes the letter before it.'] },
+      { type: 'parts', parts: ['gen', 'tle'], roles: ['part', 'part'], extra: ['gan', 'gle'], mean: 'soft and kind', q: 'The zoo sign says: be soft and kind with the baby goats.', say: 'Spell the sign word that means *soft and kind*.', how: ['It starts with juh.', 'Then le takes the letter before it.'] },
       { type: 'organizer', shape: 'web', center: 'g says juh, like jam', cards: ['germ', 'giant', 'page'], extra: ['gate', 'gum'], q: 'Yoni makes a chart from the zoo map.', say: 'Put each *juh* word around the middle.', how: ['Look at the letter after the g.', 'A, o or u keeps it guh.'] },
-      { type: 'cloze', t: 'Yoni saw a ___ eat leaves from a tall tree.', o: ['giraffe', 'gate', 'gum'], a: 'giraffe', say: 'Pick the animal word that fits.', how: ['Read each g word.', 'Which one eats leaves from tall trees?'], find: 'Which animal eats leaves?' }],
+      { type: 'listen', mis: true, q: 'Dovi reads *gym* with guh. Shmuli reads it with juh.', hear: 'Who is right?', o: ['Shmuli: juh', 'Dovi: guh'], a: 'Shmuli: juh', say: 'Tap the boy who is right.', how: ['Look at the letter after the g.', 'E, i or y: try juh first. Is it a word?'] }],
     done: 'G before e, i or y can say *juh*. G before a, o or u says *guh*.',
     watch: undefined, oops: undefined, ways: undefined });
 
@@ -84,11 +84,26 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'In *mb*, the b is quiet, like in comb.', act: { type: 'tiles', w: ['l', 'a', 'mb'], extra: ['m', 'b'], hear: 'lamb', pic: '🐑', say: 'Make the animal word with a *quiet* b.', how: ['Say l, a, mmm.', 'The mmm at the end has a quiet letter.'] } },
       { t: '*Quiet* letters make no sound. Show it!', m: { type: 'move', t: 'Say knee, write, lamb. Put a finger on your lips for each quiet letter.' } }],
     play: [
-      { type: 'write', q: 'The boy wrote a note. One word is missing.', start: 'I ', keys: [['wrote', 'write']], min: 3, max: 10, model: 'I wrote this note for you.', say: 'Finish the note. Mind the *quiet* letter.', how: ['The word starts with rrr.', 'A quiet letter comes first.'] },
+      { type: 'write', q: 'The note says: I ___ this note for you.', start: 'I ', keys: [['wrote', 'write']], min: 3, max: 10, model: 'I wrote this note for you.', say: 'Write the whole note. Spell the missing word.', how: ['What do you do with a pencil?', 'The word starts with rrr. A quiet letter comes first.'] },
       { type: 'trace', glyph: 'mb', q: 'The note has a thumb print at the bottom.', say: 'Draw *mb* on the dots. Say only mmm.', how: ['Draw the m with its two humps.', 'Add the tall b, but keep it silent.'] },
       { type: 'evidence', q: 'Read the clues on the note.', p: ['The note has a thumb print.', 'The thumb print is very small.', 'Abba has big hands.', 'Little Dudi has small hands.'], a: 3, look: 'who has a small hand', say: 'Tap the sentence that names *who* left it.', how: ['A small print needs a small hand.', 'Who in the story is small?'], find: 'Who left the note?' }],
     done: 'Little Dudi left it! In *kn*, *wr* and mb, one letter is *quiet*.',
     watch: undefined, oops: undefined, ways: undefined });
+
+  HOW('READ.PHON.L03.07', {
+    'Read "bugle". Is the first part open or closed?': 'Le takes the g.\nWhat is left in the first part?\nDoes it end with a vowel or a consonant?',
+    'Read "jungle". How does the u sound?': 'Le takes the g.\nWhat is left in the first part?\nDoes it end with a vowel or a consonant?',
+    'Read "giggle". How does the first i sound?': 'Le takes one g.\nWhat is left in the first part?\nDoes it end with a vowel or a consonant?',
+    'Read "cradle". Is the first part open or closed?': 'Le takes the d.\nWhat is left in the first part?\nDoes it end with a vowel or a consonant?',
+    'Read "nibble". How does the i sound?': 'Le takes one b.\nWhat is left in the first part?\nDoes it end with a vowel or a consonant?',
+    'Read "stable". How does the a sound?': 'Le takes the b.\nWhat is left in the first part?\nDoes it end with a vowel or a consonant?' });
+  HOW('READ.PHON.L03.10', {
+    'Read "ginger". What does the first g say?': 'Look at the letter after the first g.\nE, i or y: try juh first. Is it a word?\nIf not, try guh.',
+    'Read "gallon". What does the g say?': 'Look at the letter after g.\nE, i or y: try juh first. Is it a word?\nIf not, try guh.',
+    'Read "orange". What does the g say?': 'Look at the letter after g.\nE, i or y: try juh first. Is it a word?\nIf not, try guh.',
+    'Read "gerbil". What does the g say?': 'Look at the letter after g.\nE, i or y: try juh first. Is it a word?\nIf not, try guh.',
+    'Read "gift". What does the g say?': 'Look at the letter after g.\nE, i or y: try juh first. Is it a word?\nIf not, try guh.',
+    'Read "sponge". What does the g say?': 'Look at the letter after g.\nE, i or y: try juh first. Is it a word?\nIf not, try guh.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
