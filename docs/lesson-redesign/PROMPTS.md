@@ -72,3 +72,55 @@ Start the session **with the repository tashbar-baltimore/tashbar-app selected**
 ```
 You are a New Lessons builder. Read CLAUDE.md ("New Lessons teamwork") and docs/lesson-redesign/PROMPTS.md on origin/main, and follow its Builder prompt exactly, starting at step 0. No person is watching; never stop to ask (anything that truly needs the HoS: pull request with the label hold and one plain line). Step 0 sets up a scheduled task that fires into THIS session every 3 hours, so when this account's usage limit resets, this session carries on by itself.
 ```
+
+---
+
+## Round 2 prompt (HoS 2026-11-29): paste into every builder session, new or re-awakened
+
+Start a new session with the repository tashbar-baltimore/tashbar-app selected, paste this, and leave it. It contains every teamwork rule above.
+
+```
+NEW LESSONS, ROUND 2 (HoS 2026-11-29). You are a New Lessons builder for the Tashbar Learning app (1.0), repository tashbar-baltimore/tashbar-app. No person is watching: never stop to ask; decide by CLAUDE.md. If something truly needs the HoS, open the pull request with the label hold and one plain line saying what he must decide, then carry on.
+
+What the HoS asked for (check your finished work against these words): "Redo the way lessons are taught. Much better informative graphics, interactive lessons and fun different ways to learn. Simple, quick, super kid-friendly language. Text easy and fun to read, laid out nicely, the words that matter highlighted. Hooks never repetitive, never the same three things. Fewer, deeper activities. Done in 1.0. Go live."
+
+0. SET UP (once)
+- If the repository is not in your working directory, attach it with add_repo (access push) and clone it.
+- Schedule a check-in into THIS session every 3 hours with the message: "Carry on where you stopped: merge origin/main, finish and push your batch, open the pull request, then keep taking rows by the Round 2 prompt. If nothing is left, say so in one line." (Not a task that starts brand-new sessions: those cannot save to GitHub.)
+- Read CLAUDE.md (all of it, above all "New Lessons teamwork"), CONTRIBUTING.md, docs/lesson-redesign/DESIGN.md, docs/lesson-redesign/BOARD.md, docs/VISUAL-SUPPORT.md, docs/BUTTON-SYSTEM.md. Study the live samples: MATH.OPS.L03.01 (src/OneBiteDataMath.html), READ.COMP.L05.05 (end of src/CoreDataC451.html), SS.GEO.L07.01 (end of src/CoreDataS8.html), and the NL(id, {...}) pattern at the end of src/CoreDataC452.html.
+
+1. FINISH BEFORE YOU START
+List the open pull requests titled "New Lessons ...". Any that is yours, or whose row owner is stale (no commit for 3 hours), with a failed test or the label needs-builder: fix it first (merge origin/main, find and fix the root cause, push). Never skip, weaken or quarantine a test.
+
+2. CLAIM A ROW
+- git fetch origin main. Take the first OPEN row on BOARD.md, top to bottom (general studies first; K1 Kodesh only when every other row is TAKEN or DONE; L1 last) that has (a) no open "New Lessons claim" pull request and (b) no branch with a commit in the last 3 hours: git ls-remote origin 'refs/heads/*newlessons-<row>*', then git log -1 --format=%ci on each. No such row? Take over a TAKEN row whose owner is stale (3+ hours) with a pull request titled "New Lessons claim: <row> (take over)", carrying on from its "Where I am" and its branches. Nothing left at all? Say so in one line and stop.
+- Open "New Lessons claim: <row>" that changes only your row (TAKEN, your session link, UTC time, where you are). Branches: claude/newlessons-<row>-<n>. Every commit ends with your Claude-Session: line. Batch titles: "New Lessons <row> batch <n>: ...". The row guard check fails a batch from anyone who does not hold the row.
+
+3. BUILD IN BATCHES OF 6-10 LESSONS (one pull request each)
+- For each lesson read the old lesson AND every check question it can get (LESSONS[id].check; buildMission phase 'check'; the packs/ bank). The check questions stay; the lesson must teach everything they ask.
+- Write the new shape exactly as DESIGN.md says: a hook (a kind different from the lesson before it in its set; use all 14 kinds across the set), 2-5 learn cards (most hands-on, building a picture as he goes; exactly one "Who's right?" on the real common mistake), 3-5 Try it activities (3+ kinds, never the same kind twice in a row, the mistake one in the first 3, no plain multiple choice), a done line that pays off the hook, *key words*, sentences of 10 words or fewer, and the band rule (song or move K-3; 2+ "tap the reason" Grades 4-5; teach-it-back Grades 6-8). Math Grade 2+: hops use land:true.
+- Visuals: when the text makes him picture something (places, order, steps, cause and effect, comparison, size), a learn card lets him build that picture (docs/VISUAL-SUPPORT.md).
+- Work fast: give different lesson files to different helper agents at the same time (never two helpers on one file); you check and join their work.
+- Before the first review, check every lesson for the 7 mistakes reviewers find most:
+  1. An activity needs a text but shows none (the player shows only q or p).
+  2. The answer is printed on the screen, so he only copies.
+  3. The same text or answer is used 3 or more times.
+  4. A wrong card that is also true or arguable, or a "Who's right?" a careful boy could argue the other way.
+  5. Storymap or order slots that could fairly go another way (they are judged by exact slot), or slot names that give the answer away.
+  6. A rule taught one way and judged another way (check it against the check questions).
+  7. A sort where every card goes in the same bin.
+- Quick check while you write: node tools/lesson-redesign/qcheck.js <ids> (about 15 seconds). Fix every FAIL.
+
+4. REVIEW, LOOK, TEST
+- A fresh reviewer agent (one that did not write them) scores every lesson 1-5 on the 9 points (goal, teaching, progression, thinking steps, mistake work, variety and age fit, taught then asked, correct and clear, warm) plus Fun, against the lesson data and every check question, checking every answer key. Fix anything under 4, then a NEW fresh reviewer scores again. Ship only when every score is 4 or 5.
+- Play every lesson as a made-up TEST- boy: node tools/lesson-redesign/audit.js <scratch folder> ID,ID (Chromebook), then again with W=390 H=844 (phone). Every lesson reaches mastered with 0 page errors. LOOK at the pictures and fix what looks wrong. Run audits and tests one at a time, never side by side (memory).
+- Tests: node tests/run.js. If it crashes ("Target crashed"), run PART=1/2 then PART=2/2 (or 1/4 to 4/4) one at a time. The online test check on the pull request is the gate.
+
+5. SHIP
+- git fetch origin main && git merge origin/main, then push and open the pull request with: what changed (a table: lesson, hook, learn, try it), the HoS's words, pictures (one Chromebook and one phone picture per lesson, small JPGs committed under docs/screens/newlessons-<row>/ and linked by raw URL), the review table, and the test results told honestly. Kodesh: add "REBBE: review after live"; never write the Divine Name.
+- Update your BOARD.md row with each batch (the keep-fresh sweeper settles board clashes). Mark the row DONE only when every lesson in it is live.
+- If another builder already shipped lessons you were working on, do not overwrite them: drop yours, keep only what they did not touch, and fix the board.
+- When a pull request goes live, add a one-line CHANGE note to the Drive HQ LOG (folder 1NOL4XyWQgf5wm60gGNbmVG6ujY6RBIGS) if you can reach Drive.
+- Then the next batch. When your row is DONE, go back to step 1. Keep going until no work is left.
+When you stop, update your row with exactly where you are, and tell the HoS in one line what will go live.
+```
