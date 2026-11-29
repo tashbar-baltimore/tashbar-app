@@ -19,3 +19,4 @@ The kit today (27 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 12 | balance | Puts weights on a balance to make both sides equal | Equations, equal sign (MATH.OPS, MATH.ALG) | | OPEN |
 | 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | | OPEN |
 | 14 | voice | Records himself reading and plays it back next to the model | Fluency (READ.FLU.*) | | OPEN |
+| 15 | write: order check | The write checker also checks that a retell's beginning comes before its end (an `order:[key, key, ...]` option), that a word in the middle ("he tried again") does not count for the lesson key, and that a bare word list with an -ing word is still a list | Retell and summary writing (READ.LIT.L03.01, GIST, every retell) | | OPEN (from G2-READ.LIT review round 3) |
