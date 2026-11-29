@@ -83,6 +83,9 @@ module.exports = async function (pg, shots) {
       if (!/ckc-read/.test(OBK.view(d, s, { guided: true }))) out.bad.push('clock: no digital time in "Do it with me"');
       const msg = (dd, t) => (OBK.types.clock.judge(dd, Object.assign(OBK.init(dd), { t, moved: true })) || {}).msg || '';
       if (!/Swap them/.test(msg({ type: 'clock', h: 3, m: 0 }, 15))) out.bad.push('clock: swapped hands (12:15 for 3:00) did not say "Swap them" (' + msg({ type: 'clock', h: 3, m: 0 }, 15) + ')');
+      [[{ type: 'clock', h: 7, m: 40 }, 455], [{ type: 'clock', h: 8, m: 45 }, 520], [{ type: 'clock', h: 12, m: 30 }, 180], [{ type: 'clock', h: 6, m: 0 }, 90]].forEach(([dd, t]) => { if (/Swap them/.test(msg(dd, t))) out.bad.push('clock: "Swap them" said when the hands are not swapped (' + dd.h + ':' + dd.m + ' with his clock at ' + t + ' minutes)'); });
+      if (/count by 5s/.test(msg({ type: 'clock', h: 7, m: 30 }, 420))) out.bad.push('clock: a half-hour clock must not say "count by 5s"');
+      { const ce = { type: 'clock', h: 9, m: 5, add: 45 }; if (!/Count the minutes/.test(OBK.types.clock.how(ce)) || /next hour/.test(OBK.types.clock.how(ce))) out.bad.push('clock: the elapsed "How to do it" must not send him to the next hour first'); }
       if (!/just before 3\. It is still the 2 o.clock hour/.test(msg({ type: 'clock', h: 2, m: 50 }, 230))) out.bad.push('clock: 3:50 for 2:50 did not get the next-hour message (' + msg({ type: 'clock', h: 2, m: 50 }, 230) + ')');
       if (!/hour is right/.test(msg({ type: 'clock', h: 2, m: 50 }, 160))) out.bad.push('clock: right hour, wrong minutes did not say the hour is right');
       if (!/long hand is right/.test(msg({ type: 'clock', h: 2, m: 50 }, 350))) out.bad.push('clock: right minutes, wrong hour did not say the long hand is right');

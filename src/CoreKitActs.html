@@ -1254,7 +1254,7 @@
       return { t: ckGoal(d) < 60 ? 360 : 0, moved: false }; },   /* he starts from 12:00 (from 6:00 when the goal is in the 12 o'clock hour) */
     say: function (d) { return d.add != null ? 'It is ' + ckFmt(ckGoal(d)) + '. Show the time ' + ckDur(d.add) + ' later.' : 'Set the clock to ' + ckSay(ckGoal(d)) + '.'; },
     how: function (d) { var st = ckStep(d);
-      if (d.add != null) return 'Move the long hand forward. Jump to the next hour first. Then count on the rest.';
+      if (d.add != null) return 'Move the long hand forward. Count the minutes as you go.' + (d.add >= 60 ? ' Use 60 for each whole hour.' : '');
       if (st >= 30) return 'The short hand shows the hour. Long hand on 12 is o’clock. Long hand on 6 is half past.';
       return 'The short hand shows the hour. The long hand shows the minutes. Count by 5s, one count for each number.'; },
     label: function (d) { return d.add != null ? 'Clock: ' + ckFmt(ckGoal(d)) + ' + ' + ckDur(d.add) : 'Clock: set ' + ckFmt(ckGoal(d)); },
@@ -1297,7 +1297,7 @@
       var angle = function (e) { var r = sv.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2); if (x * x + y * y < 16) return null; return (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360; };
       var paint = function () { var ss = el ? { e: val } : { t: val }, hd = T.clock.hands(d, ss); sv.innerHTML = T.clock.face(d, ss); sv.setAttribute('data-hour', hd.hour.toFixed(1)); sv.setAttribute('data-min', hd.min);
         var pl = root.querySelector('.ckc-plus'), rd = root.querySelector('.ckc-read'); if (pl) pl.textContent = T.clock.plus(d, ss); if (rd) rd.textContent = ckFmt(ckTime(d, ss)); };
-      var move = function (e, first) { var a = angle(e); if (a == null) return; var mm = (Math.round(a / 6 / st) * st) % 60, cur = (el ? ckN(ckGoal(d) + val) : ckN(val)) % 60, dl = mm - cur;
+      var move = function (e, first) { var a = angle(e); if (a == null) return; var sm = el ? ckGoal(d) % 60 : 0, mm = (sm + Math.round((((a / 6 - sm) % 60) + 60) % 60 / st) * st) % 60, cur = (el ? ckN(ckGoal(d) + val) : ckN(val)) % 60, dl = mm - cur;
         if (first && el) dl = ((dl % 60) + 60) % 60; else { if (dl > 30) dl -= 60; if (dl <= -30) dl += 60; }   /* a tap in elapsed goes forward; a drag follows the finger the short way round */
         if (!dl) return; val = el ? Math.max(0, Math.min(top, val + dl)) : ckN(val + dl); paint(); };
       sv.addEventListener('pointerdown', function (e) { if (s.over || s.solved) return; e.preventDefault(); down = true; val = el ? s.e : s.t; try { sv.setPointerCapture(e.pointerId); } catch (x) {} move(e, true); });
@@ -1318,10 +1318,11 @@
       var H = ckH(t), M = t % 60, Hg = ckH(g), Mg = g % 60;
       if (M === Mg) { if (Mg >= 30 && H === Hg % 12 + 1) return { ok: false, msg: 'At ' + ckFmt(g) + ', the short hand is ' + (Mg >= 40 ? 'just before ' : 'between ' + Hg + ' and ') + (Hg % 12 + 1) + '. It is still the ' + Hg + ' o’clock hour.' };
         return { ok: false, msg: 'The long hand is right. Look at the short hand: which hour?' }; }
-      var hrL = Math.floor(M / 5) || 12, mnS = (Math.round(((t / 2) % 360) / 6 / st) * st) % 60;   /* his clock read with the jobs of the hands swapped */
-      if (hrL === Hg && mnS === Mg) return { ok: false, msg: 'The long hand shows minutes. The short hand shows the hour. Swap them.' };
-      if (H === Hg) return { ok: false, msg: 'The hour is right. Look at the long hand: count by 5s.' };
-      return { ok: false, msg: 'Look at the long hand first: count by 5s. Then the short hand.' }; },
+      var ad = function (x, y) { var v = Math.abs(((x - y) % 360 + 360) % 360); return Math.min(v, 360 - v); };   /* hands swapped: his short hand sits on the goal's minute mark and his long hand on the goal's hour */
+      if (ad((t / 2) % 360, Mg * 6) <= 10 && ad(M * 6, (Hg % 12) * 30) <= 15) return { ok: false, msg: 'The long hand shows minutes. The short hand shows the hour. Swap them.' };
+      var cnt = st === 5 ? 'count by 5s.' : st >= 30 ? 'is it on 12 or 6?' : 'count by ' + st + 's.';
+      if (H === Hg) return { ok: false, msg: 'The hour is right. Look at the long hand: ' + cnt };
+      return { ok: false, msg: 'Look at the long hand first: ' + cnt + ' Then the short hand.' }; },
     solve: function (d, s) { if (d.add != null) s.e = d.add; else s.t = ckGoal(d); s.moved = true; }
   };
   CSS += '.ckc-wrap{width:100%;max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:nowrap;box-sizing:border-box}.ckc-wrap *{box-sizing:border-box}' +
