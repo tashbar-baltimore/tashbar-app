@@ -72,6 +72,9 @@
    voice     {type:'voice', text:'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus:'scoops'}
              read it out loud (KIT-WISHLIST line 14): he hears the reader, picks the good one of two readers, reads it, taps his hard words and hears them, reads it again.
              " / " marks the scoops. The microphone is OFF until the HoS decides (TLCORE.voiceMic). Details at T.voice below.
+   clock     {type:'clock', h:7, m:35} he sets the hands of a geared clock (drags the long hand, or uses the arrows); {type:'clock', h:2, m:15, add:45}
+             elapsed: from 2:15 he moves the long hand 45 minutes on; the face shades the time passed (KIT-WISHLIST line 10). step: 5|10|15|30|60.
+             The digital time shows only in "Do it with me" and after he finishes. Misses teach (which hand, swapped hands, the next-hour mistake).
    coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
              fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
    No double slash in this file (HtmlService rule). */
@@ -1702,6 +1705,8 @@
   /* m:{type:'tally', rows:[['Sun',6],['Mon',3]]}: tally marks to read (a picture, no buttons; 2-6 rows, 0-20 each), drawn like the graph's tally source */
   W.TLCORE.tallyModel = function (m) { try { var R = isArr(m.rows) ? m.rows : []; if (R.length < 2 || R.length > 6 || R.some(function (r) { return !isArr(r) || !S(r[0]).trim() || !(num(r[1]) && r[1] >= 0 && r[1] <= 20 && r[1] % 1 === 0); })) { try { console.warn('tally picture: rows must be 2 to 6 [name, 0-20]'); } catch (e) {} return ''; } css();
     return '<div class="ckg-row"><div class="ckg-srcw" style="max-width:none"><div class="ckg-src tally" style="flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px" role="img" aria-label="' + E('Tally marks. ' + R.map(function (r) { return r[0] + ': ' + r[1]; }).join(', ')) + '">' + R.map(function (r) { return '<div><b>' + E(r[0]) + '</b>' + tallyMarks(r[1]) + '</div>'; }).join('') + '</div></div></div>'; } catch (e) { return ''; } };
+  W.TLCORE.clockModel = function (m) { try { var d = { type: 'clock', h: m && m.h, m: m && m.m }; if (T.clock.err(d)) { try { console.warn('clock picture: ' + T.clock.err(d)); } catch (e) {} return ''; } css(); var t = ckGoal(d);   /* a still clock to look at (m:{type:'clock', h, m}) */
+    return '<svg class="ckc-face ckc-still' + (m.sm ? ' ckc-sm' : '') + '" viewBox="-116 -116 232 232" role="img" aria-label="A clock: the short hand ' + (t % 60 ? 'is between ' + ckH(t) + ' and ' + (ckH(t) % 12 + 1) : 'points at the ' + ckH(t)) + ', the long hand points at the ' + (t % 60 ? (t % 60) / 5 : 12) + '">' + T.clock.face(d, { t: t }) + '</svg>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
   /* ---------- edit: he finds the mistakes in a real sentence and fixes each one (KIT-WISHLIST line 8, kit-2, HoS 2026-11-29) ---------- */
   /* {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.', hint:'Say: Yesterday I...'}]}
@@ -2134,6 +2139,124 @@
     '.cka-vtext.pick{font-size:18px;gap:4px}.cka-vtext.pick .cka-vsc{display:contents}.cka-vtext.pick .cka-vw{min-height:44px;padding:0 6px}.cka-vsteps{display:none}.cka-voice.pickstep .cka-vt{display:none}.cka-vbar{order:-1;margin:0 auto 8px}.cka-vtip{display:none}.cka-vsum{font-size:16px}}';
   W.TLCORE = W.TLCORE || {}; W.TLCORE.voiceSpoken = vSpoken;   /* for the tests: the good and the broken reader's words */
   if (W.TLCORE.voiceMic == null) W.TLCORE.voiceMic = false;   /* the microphone stays OFF until the HoS decides (see voice above) */
+
+  /* ---------- clock: he sets the hands of a real, geared clock; or shows elapsed time (KIT-WISHLIST line 10, kit-1, HoS 2026-11-29) ----------
+     set:     {type:'clock', h:7, m:35}           he sets the hands to 7:35. step (minutes per long-hand move) is 30 for :00 and :30, 15 for :15 and :45,
+                                                   else 5; or step:5|10|15|30|60 (60: hour only, the long hand stays on 12).
+     elapsed: {type:'clock', h:2, m:15, add:45}    the clock starts at 2:15; he moves the long hand forward to show 45 minutes later. The face shades
+                                                   the time that passed and counts "+N minutes". add is a multiple of the step, above 0, under 12 hours.
+     Geared like a real clock: the hour hand moves with the minute hand. He drags the long hand round the face (it snaps to the step), or uses
+     the arrows (long hand by the step, short hand by an hour). The digital time shows only in "Do it with me" (guided) and after he finishes.
+     A miss teaches: which hand is right, hands swapped, or the next-hour mistake (2:50 is still the 2 o'clock hour). */
+  function ckInt(v, lo, hi) { return typeof v === 'number' && v === Math.floor(v) && v >= lo && v <= hi; }
+  function ckN(t) { return ((t % 720) + 720) % 720; }
+  function ckH(t) { return Math.floor(ckN(t) / 60) || 12; }
+  function ckFmt(t) { t = ckN(t); var m = t % 60; return ckH(t) + ':' + (m < 10 ? '0' : '') + m; }
+  function ckSay(t) { t = ckN(t); var h = ckH(t), m = t % 60, nx = h % 12 + 1;
+    return m === 0 ? h + ' o’clock' : m === 30 ? ckFmt(t) + ', half past ' + h : m === 15 ? ckFmt(t) + ', quarter past ' + h : m === 45 ? ckFmt(t) + ', quarter to ' + nx : ckFmt(t); }
+  function ckDur(a) { var h = Math.floor(a / 60), m = a % 60; return (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && m ? ' and ' : '') + (m || !h ? m + (m === 1 ? ' minute' : ' minutes') : ''); }
+  function ckGoal(d) { return ckN((d.h % 12) * 60 + d.m); }
+  function ckStep(d) { if (d.step != null) return d.step; var x = d.add != null ? d.add : d.m; return x % 30 === 0 ? 30 : x % 15 === 0 ? 15 : 5; }
+  function ckTime(d, s) { return d.add != null ? ckN(ckGoal(d) + s.e) : ckN(s.t); }
+  var CK_R = 110;
+  T.clock = { check: true,
+    err: function (d) {
+      if (!ckInt(d.h, 1, 12)) return 'h must be a whole hour, 1 to 12';
+      if (!ckInt(d.m, 0, 59)) return 'm must be whole minutes, 0 to 59';
+      if (d.m % 5) return 'm must be a multiple of 5 (the clock moves by 5 minutes at least)';
+      if (d.step != null && [5, 10, 15, 30, 60].indexOf(d.step) < 0) return 'step must be 5, 10, 15, 30 or 60 minutes';
+      var st = ckStep(d);
+      if (d.add != null) { if (!ckInt(d.add, 1, 719)) return 'add must be whole minutes, above 0 and under 12 hours (720)';
+        if (d.add % st) return 'add must be a multiple of the step (' + st + ')'; return ''; }
+      if (d.m % st) return 'm must be a multiple of the step (' + st + ')';
+      return ''; },
+    step: ckStep, fmt: ckFmt, goal: ckGoal,
+    hands: function (d, s) { var t = ckTime(d, s); return { hour: (t / 2) % 360, min: (t % 60) * 6, time: ckFmt(t) }; },   /* the hour hand turns half a degree each minute: geared */
+    init: function (d) { if (d.add != null) return { e: 0, moved: false };
+      return { t: ckGoal(d) < 60 ? 360 : 0, moved: false }; },   /* he starts from 12:00 (from 6:00 when the goal is in the 12 o'clock hour) */
+    say: function (d) { return d.add != null ? 'Show the time ' + ckDur(d.add) + ' after ' + ckFmt(ckGoal(d)) + '.' : 'Set the clock to ' + ckSay(ckGoal(d)) + '.'; },
+    how: function (d) { var st = ckStep(d);
+      if (d.add != null) return 'Move the long hand forward. Count the minutes as you go.' + (d.add >= 60 ? ' Use 60 for each whole hour.' : '');
+      if (st >= 30) return 'The short hand shows the hour. Long hand on 12 is o’clock. Long hand on 6 is half past.';
+      return 'The short hand shows the hour. The long hand shows the minutes. Count by 5s, one count for each number.'; },
+    label: function (d) { return d.add != null ? 'Clock: ' + ckFmt(ckGoal(d)) + ' + ' + ckDur(d.add) : 'Clock: set ' + ckFmt(ckGoal(d)); },
+    face: function (d, s) { var t = ckTime(d, s), hA = (t / 2) % 360, mA = (t % 60) * 6, g = '', i, R = CK_R;
+      var P = function (a, r) { var q = (a - 90) * Math.PI / 180; return [(r * Math.cos(q)).toFixed(2), (r * Math.sin(q)).toFixed(2)]; };
+      var L = function (a, r1, r2, w, col, extra) { var p = P(a, r1), q = P(a, r2); return '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="' + col + '" stroke-width="' + w + '"' + (extra || '') + '/>'; };
+      g += '<circle r="' + R + '" fill="#FFFFFF" stroke="#1F2A44" stroke-width="6"/>';
+      if (d.add != null && s.e > 0) { var a0 = (ckGoal(d) % 60) * 6, laps = Math.floor(s.e / 60), rest = s.e % 60, rr = R - 8, p0 = P(a0, rr), p1 = P(a0 + rest * 6, rr);
+        if (laps) g += '<circle class="ckc-lap" r="' + (rr / 2) + '" fill="none" stroke="#FFD9A0" stroke-width="' + rr + '"/>';   /* a whole hour went by: the whole face is shaded */
+        if (rest) g += '<path class="ckc-arc" d="M0 0L' + p0[0] + ' ' + p0[1] + 'A' + rr + ' ' + rr + ' 0 ' + (rest > 30 ? 1 : 0) + ' 1 ' + p1[0] + ' ' + p1[1] + 'Z" fill="#FFB347" fill-opacity=".55"/>';
+        g += L(a0, 0, R - 14, 3, '#8A93A6', ' stroke-dasharray="6 5" stroke-linecap="round"'); }   /* where the long hand started */
+      for (i = 0; i < 60; i++) { var big = i % 5 === 0; g += L(i * 6, R - (big ? 14 : 8), R - 3, big ? 3.5 : 1.5, '#1F2A44'); }
+      for (i = 1; i <= 12; i++) { var p = P(i * 30, R - 32); g += '<text x="' + p[0] + '" y="' + p[1] + '" dy=".36em" text-anchor="middle" font-size="24" font-weight="800" fill="#1F2A44" font-family="system-ui,sans-serif">' + i + '</text>'; }
+      g += '<g class="ckc-hh" transform="rotate(' + hA.toFixed(2) + ')"><line x1="0" y1="10" x2="0" y2="-44" stroke="#1F2A44" stroke-width="10" stroke-linecap="round"/></g>';
+      g += '<g class="ckc-mh" transform="rotate(' + mA.toFixed(2) + ')"><line x1="0" y1="14" x2="0" y2="-64" stroke="#2F5FB3" stroke-width="6" stroke-linecap="round"/></g>';
+      g += '<circle r="8" fill="#1F2A44"/><circle r="3" fill="#FFFFFF"/>';
+      return g; },
+    plus: function (d, s) { return '+' + s.e + (s.e === 1 ? ' minute' : ' minutes') + (s.e >= 60 ? ' (' + ckDur(s.e) + ')' : ''); },
+    view: function (d, s, c) { c = c || {}; var st = ckStep(d), el = d.add != null, t = ckTime(d, s), show = !!c.guided || s.over || s.solved, h = '';
+      var hd = T.clock.hands(d, s);
+      h += '<div class="ckc-wrap' + (s.over && s.ok ? ' lit' : '') + '"><div class="ckc-facebox">';
+      if (el) h += '<p class="ckc-start">Start: <b>' + ckFmt(ckGoal(d)) + '</b></p>';
+      h += '<svg class="ckc-face" viewBox="-116 -116 232 232" role="img" data-hour="' + hd.hour.toFixed(1) + '" data-min="' + hd.min + '" aria-label="A clock' + (show ? ' showing ' + ckFmt(t) : '') + '. Drag the long hand.">' + T.clock.face(d, s) + '</svg>';
+      if (el) h += '<p class="ckc-plus" aria-live="polite">' + E(T.clock.plus(d, s)) + '</p>';
+      if (show) h += '<p class="ckc-read" aria-live="polite">' + (el && (s.over || s.solved) ? ckFmt(ckGoal(d)) + ' → ' : '') + ckFmt(t) + '</p>';
+      h += '</div><div class="ckc-ctl">';
+      var off = function (no) { return no || s.over || s.solved ? ' disabled' : ''; };   /* when he has finished, the hands stay still */
+      if (st < 60) h += '<div class="ckc-row"><span class="ckc-lab"><i class="ckc-sw long"></i>Long hand: minutes</span>' +
+        '<button type="button" class="obk-btn" data-obk="mb" aria-label="Long hand back ' + st + ' minutes"' + off(el && s.e <= 0) + '>◀ ' + st + '</button>' +
+        '<button type="button" class="obk-btn obk-pri" data-obk="mf" aria-label="Long hand forward ' + st + ' minutes"' + off(el && s.e + st > 719) + '>' + st + ' ▶</button></div>';
+      h += '<div class="ckc-row"><span class="ckc-lab"><i class="ckc-sw short"></i>' + (el ? 'Jump 60 minutes (1 hour)' : 'Short hand: hour') + '</span>' +
+        '<button type="button" class="obk-btn" data-obk="hb" aria-label="Back one hour"' + off(el && s.e < 60) + '>◀' + (el ? ' 60' : '') + '</button>' +
+        '<button type="button" class="obk-btn obk-pri" data-obk="hf" aria-label="Forward one hour"' + off(el && s.e + 60 > 719) + '>' + (el ? '60 ' : '') + '▶</button></div>';
+      if (st < 60) h += '<p class="ckc-tip">Or drag the long hand round the clock.</p>';
+      h += '<span class="ckc-drag" data-obk="drag" data-k="" hidden></span></div></div>';
+      return h; },
+    /* drag the long hand: the face redraws as he turns it; when he lets go, the hidden "drag" tap tells the player (one render, one Check button) */
+    mount: function (root, d, s) { var sv = root && root.querySelector ? root.querySelector('svg.ckc-face') : null; if (!sv || sv.__ckc || ckStep(d) >= 60) return; sv.__ckc = 1;
+      var st = ckStep(d), el = d.add != null, down = false, val = el ? s.e : s.t, top = 719 - (719 % st);
+      var angle = function (e) { var r = sv.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2); if (x * x + y * y < 16) return null; return (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360; };
+      var paint = function () { var ss = el ? { e: val } : { t: val }, hd = T.clock.hands(d, ss); sv.innerHTML = T.clock.face(d, ss); sv.setAttribute('data-hour', hd.hour.toFixed(1)); sv.setAttribute('data-min', hd.min);
+        var pl = root.querySelector('.ckc-plus'), rd = root.querySelector('.ckc-read'); if (pl) pl.textContent = T.clock.plus(d, ss); if (rd) rd.textContent = ckFmt(ckTime(d, ss)); };
+      var move = function (e, first) { var a = angle(e); if (a == null) return; var sm = el ? ckGoal(d) % 60 : 0, mm = (sm + Math.round((((a / 6 - sm) % 60) + 60) % 60 / st) * st) % 60, cur = (el ? ckN(ckGoal(d) + val) : ckN(val)) % 60, dl = mm - cur;
+        if (first && el) dl = ((dl % 60) + 60) % 60; else { if (dl > 30) dl -= 60; if (dl <= -30) dl += 60; }   /* a tap in elapsed goes forward; a drag follows the finger the short way round */
+        if (!dl) return; val = el ? Math.max(0, Math.min(top, val + dl)) : ckN(val + dl); paint(); };
+      sv.addEventListener('pointerdown', function (e) { if (s.over || s.solved) return; e.preventDefault(); down = true; val = el ? s.e : s.t; try { sv.setPointerCapture(e.pointerId); } catch (x) {} move(e, true); });
+      sv.addEventListener('pointermove', function (e) { if (down) { e.preventDefault(); move(e, false); } });
+      var up = function () { if (!down) return; down = false; var sp = root.querySelector('.ckc-drag'); if (sp && val !== (el ? s.e : s.t)) { sp.setAttribute('data-k', String(val)); sp.click(); } };
+      sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up); },
+    tap: function (d, s, a, k) { var st = ckStep(d), el = d.add != null, dv = 0;
+      if (a === 'drag') { var v = +k; if (!(v >= 0 && v < 720 && v === Math.floor(v))) return; if (el) { if (v % st) return; s.e = v; } else s.t = ckN(v); s.moved = true; return; }
+      if (a === 'mf') dv = st; else if (a === 'mb') dv = -st; else if (a === 'hf') dv = 60; else if (a === 'hb') dv = -60; else return;
+      if (el) { var n = s.e + dv; if (n < 0 || n > 719) return; s.e = n; } else s.t = ckN(s.t + dv); s.moved = true; },
+    ready: function (d, s) { return d.add != null ? s.e > 0 : !!s.moved; },
+    judge: function (d, s) { var g = ckGoal(d), st = ckStep(d);
+      if (d.add != null) { var e = s.e, want = d.add;
+        if (e === want) return { ok: true };
+        if (e < want) return { ok: false, msg: 'You moved ' + ckDur(e) + '. Look: go ' + ckDur(want - e) + ' more.' };
+        return { ok: false, msg: 'You moved ' + ckDur(e) + '. That is ' + ckDur(e - want) + ' too many. Look again.' }; }
+      var t = ckN(s.t); if (t === g) return { ok: true };
+      var H = ckH(t), M = t % 60, Hg = ckH(g), Mg = g % 60;
+      if (M === Mg) { if (Mg >= 30 && H === Hg % 12 + 1) return { ok: false, msg: 'At ' + ckFmt(g) + ', the short hand is ' + (Mg >= 40 ? 'just before ' : 'between ' + Hg + ' and ') + (Hg % 12 + 1) + '. It is still the ' + Hg + ' o’clock hour.' };
+        return { ok: false, msg: 'The long hand is right. Look at the short hand: which hour?' }; }
+      var ad = function (x, y) { var v = Math.abs(((x - y) % 360 + 360) % 360); return Math.min(v, 360 - v); };   /* hands swapped: his short hand sits on the goal's minute mark and his long hand on the goal's hour (and his hour is not already right: 8:40 for 8:45 is not a swap) */
+      if (H !== Hg && ad((t / 2) % 360, Mg * 6) <= 10 && ad(M * 6, (Hg % 12) * 30) <= 15) return { ok: false, msg: 'The long hand shows minutes. The short hand shows the hour. Swap them.' };
+      var cnt = st === 5 ? 'count by 5s.' : st >= 30 ? 'is it on 12 or 6?' : 'count by ' + st + 's.';
+      if (H === Hg) return { ok: false, msg: 'The hour is right. Look at the long hand: ' + cnt };
+      return { ok: false, msg: 'Look at the long hand first: ' + cnt + ' Then the short hand.' }; },
+    solve: function (d, s) { if (d.add != null) s.e = d.add; else s.t = ckGoal(d); s.moved = true; }
+  };
+  CSS += '.ckc-wrap{width:100%;max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:nowrap;box-sizing:border-box}.ckc-wrap *{box-sizing:border-box}' +
+    '.ckc-facebox{display:grid;justify-items:center;gap:6px}.ckc-face{display:block;width:min(240px,72vw,40vh);min-width:190px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;box-shadow:0 6px 18px rgba(31,42,68,.16)}' +
+    '.ckc-face:active{cursor:grabbing}.ckc-face.ckc-still{cursor:default;margin:6px auto;width:min(200px,60vw)}.ckc-face.ckc-still.ckc-sm{width:96px;min-width:0;margin:2px auto;box-shadow:none}.ckc-wrap.lit .ckc-face{box-shadow:0 0 0 6px rgba(63,163,107,.35)}' +
+    '.ckc-ctl{display:grid;gap:12px;justify-items:center}.ckc-row{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center}.ckc-row .obk-btn{flex:none;white-space:nowrap;min-width:76px}' +
+    '.ckc-lab{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;color:#4B5B78}.ckc-sw{display:inline-block;border-radius:4px}.ckc-sw.long{width:30px;height:6px;background:#2F5FB3}.ckc-sw.short{width:18px;height:10px;background:#1F2A44}' +
+    '.ckc-tip{margin:0;font-weight:700;font-size:14px;color:#6B7890;text-align:center}' +
+    '.ckc-start{margin:0;font-weight:800;font-size:17px;color:#4B5B78}.ckc-start b{color:#1F2A44}' +
+    '.ckc-plus{margin:0;padding:4px 14px;border-radius:999px;background:#FFF1D6;border:2px solid #F0C27A;font-weight:900;font-size:20px;color:#8A4B08}' +
+    '.ckc-read{margin:0;font:900 30px/1.1 system-ui,sans-serif;letter-spacing:.04em;color:#1F2A44;background:#EEF3FB;border:2px solid #C9D6EE;border-radius:12px;padding:4px 14px;font-variant-numeric:tabular-nums}' +
+    '@media (max-width:640px){.ckc-wrap{flex-direction:column;gap:10px}.ckc-ctl{gap:8px}.ckc-face{width:min(240px,66vw)}}';
   /* ---------- coins: tap (or drag) coins into the purse to make an amount; drawn coins, not emoji (KIT-WISHLIST line 11, kit-4) ----------
      Ported from the 2026-11-22 start on branch claude/ob-kit-coins. {type:'coins', total:37, coins:['q','d','n','p'], fewest:false}; 'D' = a dollar bill. */
 const COIN={p:{v:1,name:'penny',r:19,fill:'#C8834A',ring:'#8F552A',edge:'smooth'},n:{v:5,name:'nickel',r:21,fill:'#CDD1D7',ring:'#7D848E',edge:'smooth'},d:{v:10,name:'dime',r:17,fill:'#DDE1E6',ring:'#8D949E',edge:'reeded'},
