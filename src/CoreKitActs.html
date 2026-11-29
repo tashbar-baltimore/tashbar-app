@@ -613,7 +613,7 @@
       var slot = function (i, cls, noName) { var txt = still || sh[i] ? S(d.cards[i]) : s.at[i] >= 0 ? s.pool[s.at[i]] : '', nm = noName ? '' : '<b>' + E(names[i]) + '</b>';
         if (still || sh[i]) return '<div class="cko-slot ' + cls + (still ? ' full' : ' given') + '">' + nm + '<span>' + E(txt) + '</span>' + (sh[i] && !still ? '<i class="cko-ex">example</i>' : '') + '</div>';
         return '<button type="button" class="cko-slot ' + cls + (txt ? ' full' + (s.last === i ? ' cka-snap' : '') : ' empty') + (s.ok ? ' lit' : '') + (s.wrong[i] ? ' cka-shake' : '') + (hot['s' + i] ? ' obk-pulse' : '') +
-          '" data-obk="slot" data-k="' + i + '" data-obk-drop="slot" aria-label="' + E(names[i]) + ': ' + (txt ? E(txt) : 'empty') + '">' + nm + '<span>' + (txt ? E(txt) : c.guided ? 'Tap a card, then here' : '…') + '</span></button>'; };
+          '" data-obk="slot" data-k="' + i + '" data-obk-drop="slot" aria-label="' + E(names[i]) + ': ' + (txt ? E(txt) : 'empty') + '">' + nm + '<span>' + (txt ? E(txt) : c.guided && i === s.at.findIndex(function (j, k) { return j < 0 && !sh[k]; }) ? 'Tap a card, then here' : '…') + '</span></button>'; };
       var h = '', sp = d.shape;
       if (sp === 'chain') { h = '<div class="cko-chain n' + n + '">'; idx(n).forEach(function (i) {
           if (i) h += '<span class="cko-arr" aria-hidden="true"><svg viewBox="0 0 44 24"><path d="M3 12h30M25 4l10 8-10 8"/></svg><em>' + E(d.join || 'so') + '</em></span>';
@@ -661,7 +661,8 @@
     '.cko-slot.full,.cko-slot.given{border-style:solid}.cko-slot.given{cursor:default;background:#F6F8FC}.cko-ex{position:absolute;top:-10px;right:8px;font:700 11px/1 system-ui,sans-serif;font-style:normal;background:#EEF2F8;color:#55607A;padding:3px 6px;border-radius:8px}' +
     '.cko-slot:focus-visible{outline:3px solid #E0AE4F;outline-offset:2px}.cko-slot.obk-hot{border-color:#3B6FD8;background:#EEF4FF}' +
     '.cko.lit .cko-slot{border-color:#3FA36B;background:#F1FBF5}.cko-pool .cka-card.sel{background:#3B6FD8;color:#fff;border-color:#2F5FB3;box-shadow:0 4px 0 #2F5FB3}' +
-    '.cko-pool{margin:0 auto 14px;max-width:900px}.cko-pool .cka-card.gone{display:none}' +
+    '.cko-pool{margin:0 auto 12px;max-width:900px;gap:8px}.cko-pool .cka-card{padding:6px 12px;font-size:15px;min-height:44px;max-width:none}.cko-pool .cka-card.gone{display:none}' +
+    '.cko-cmp .cko-slot{min-height:50px;padding:6px 10px}.cko-cmp .cko-slot span{font-size:16px}.cko-ch{font-size:15px!important;line-height:1.2}' +
     /* chain: cause (warm) -> effects (blue) -> last effect (green), joined by arrows */
     '.cko-chain{display:flex;align-items:stretch;gap:4px}.cko-chain .cko-slot{flex:1 1 0;min-width:0}' +
     '.cko-chain .cause{border-color:#F0A766;background:#FFF6EC}.cko-chain .eff{border-color:#8DB0EC;background:#F3F7FF}.cko-chain .eff.last{border-color:#7CC59A;background:#F1FBF5}' +
@@ -669,7 +670,7 @@
     '.cko-arr{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;color:#C0631F}.cko-arr svg{width:40px;height:22px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}' +
     '.cko-arr em{font-style:normal;font-weight:900;font-size:14px}' +
     /* compare: a real chart, coloured column heads */
-    '.cko-cmp{display:grid;grid-template-columns:minmax(70px,auto) repeat(var(--cols),1fr);gap:8px}.cko-corner{min-height:1px}' +
+    '.cko-cmp{display:grid;grid-template-columns:minmax(70px,110px) repeat(var(--cols),1fr);gap:6px 8px}.cko-corner{min-height:1px}' +
     '.cko-ch{font-weight:900;font-size:17px;text-align:center;padding:8px 6px;border-bottom:4px solid;border-radius:8px 8px 0 0}.cko-ch.h1{background:#EAF1FF;color:#22489A;border-color:#5B8FE0}.cko-ch.h2{background:#E6F6EC;color:#1C6B43;border-color:#4DB07A}.cko-ch.hb{background:#F3ECFC;color:#5B3A92;border-color:#A27BD9}' +
     '.cko-rh{font-weight:800;font-size:15px;color:#1F2A44;display:flex;align-items:center;padding:4px 6px;background:#F1F3F8;border-radius:10px}.cko-rh.none{background:none}' +
     '.cko-cmp .cell.k1{border-color:#9DB7E8}.cko-cmp .cell.k2{border-color:#8FD0AA}.cko-cmp .cell.kb{border-color:#C3A8E6;background:#FBF8FF}' +
