@@ -65,20 +65,20 @@ B['WRIT.ESSAY.L07.02']={ band:'M68', pic:'⚖️', today:'Quote evidence, then e
   b.hook={ kind:'wouldyou', pic:'📸', t:'Two lines for Shmuel\'s *sukkah* picture:',
     m:{type:'tiles', w:['The sukkah has lights.','The cozy sukkah has tiny golden lights.']},
     q:'Which one helps you see it?',
-    pay:'The second one! *Adjectives* like cozy and golden paint the picture.' };
+    pay:'The cozy sukkah with tiny golden lights! *Adjectives* paint the picture.' };
   b.learn=[
     { t:'An *adjective* tells what kind: a fluffy cat.',
       m:{type:'table', head:['','Plain','With an adjective'], rows:[['🐈','a cat','a fluffy cat'],['💡','lights','golden lights'],['🎩','a hat','a tall hat']], hi:[[0,2],[1,2],[2,2]]} },
     { t:'An *adverb* tells how something is done.',
-      act:{type:'sort', bins:['🎨 Adjective: what kind','💨 Adverb: how it is done'], cards:[['bright',0],['softly',1],['round',0],['carefully',1],['friendly',0],['loudly',1]],
-        say:'Sort each word into its jar.', how:['Try it in: a ___ sukkah. If it fits, it is an adjective.','Try it in: he sang ___. If it fits, it is an adverb.','Careful: not every -ly word is an adverb.']} },
+      act:{type:'sort', bins:['🎨 Adjective: what kind','💨 Adverb: how it is done'], cards:[['bright',0],['neatly',1],['round',0],['carefully',1],['friendly',0],['loudly',1]],
+        say:'Sort each word into its jar.', how:['Try it in: It is ___. If it fits, it is an adjective.','Try it in: he sang ___. If it fits, it is an adverb.','Careful: not every -ly word is an adverb.']} },
     { who:{ q:'The rain fell on the sukkah. Which is right?', o:[['Eli','The rain fell heavy.'],['Dani','The rain fell heavily.']], a:1, why:'*Heavily* is the adverb: it tells how the rain fell.' } },
-    { t:'*Tall* and *tiny* are adjectives. *Slowly* is an adverb.', m:{type:'move', t:'Stand tall! Now make yourself tiny! Walk in place slowly, then quickly.'} } ];
+    { t:'*Tall* and *tiny* are adjectives. *Slowly* is an adverb.', m:{type:'move', t:'Be a tall tree! Now be a tiny mouse! Walk slowly, then quickly.'} } ];
   b.play=[
     {type:'write', q:'The cat sat.', story:'Spice up the line under Shmuel\'s cat picture.', m:{type:'emoji', e:'🐈', n:1}, what:'caption', sentence:true,
       bank:['fluffy','gray','sleepy','tiny','calmly','softly','happily','The','cat','sat'],
-      keys:[{w:['cat'], tip:'Keep the cat in it.'},{w:['sat'], tip:'Keep what the cat did: sat.'},{w:['fluffy','gray','sleepy','tiny','orange','big','little','soft','white','black','brown','cute','old','lazy','happy','furry','fat','small','sweet','warm','fuzzy','striped','hungry','pretty','cozy','golden','spotted','young','calm','quiet','tired'], tip:'Add an adjective: what kind of cat?'},{w:['quietly','softly','happily','calmly','sleepily','slowly','peacefully','patiently','gently','lazily','nicely','sweetly','silently','comfortably','still','quickly','proudly'], tip:'Add an adverb: how did the cat sit?'}],
-      traps:[{w:['calmly cat','softly cat','happily cat','quietly cat','sleepily cat','slowly cat'], tip:'The adverb goes after sat, not before cat.'}],
+      keys:[{w:['cat'], tip:'Keep the cat in it.'},{w:['sat'], tip:'Keep what the cat did: sat.'},{w:['fluffy','gray','sleepy','tiny','orange','big','little','soft','white','black','brown','cute','old','lazy','happy','furry','fat','small','sweet','warm','fuzzy','striped','hungry','pretty','cozy','golden','spotted','young','calm','quiet','tired','bright','round','friendly','tall','nice','good','beautiful','cuddly','playful','silly','sad','red','skinny','grumpy'], tip:'Add an adjective: what kind of cat?'},{w:['quietly','softly','happily','calmly','sleepily','slowly','peacefully','patiently','gently','lazily','nicely','sweetly','silently','comfortably','still','quickly','proudly','carefully','loudly','neatly','sadly','gracefully','politely'], tip:'Add an adverb: how did the cat sit?'}],
+      traps:[{w:['calmly cat','softly cat','happily cat','quietly cat','sleepily cat','slowly cat','gently cat','lazily cat','sweetly cat','peacefully cat','proudly cat'], tip:'The adverb goes after sat, not before cat.'},{w:['sat fluffy','sat gray','sat sleepy','sat tiny'], tip:'The adjective goes right before cat.'}],
       caps:true, min:4, max:10, model:'The fluffy cat sat calmly.',
       say:'Write the cat sentence with an adjective and an adverb.', how:['Put an adjective right before cat.','Put an adverb after sat.','Tap the words, or type them.']},
     {type:'edit', story:'Shmuel\'s little brother wrote a note. Two words are wrong.', t:'The baby cried soft in the sukkah. Zeidy smiled happy at him.',
