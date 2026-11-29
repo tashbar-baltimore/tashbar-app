@@ -9,7 +9,8 @@ module.exports = async function (pg) {
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
     if (!OBK.types.coins) { out.bad.push('coins did not join the Activity Kit'); return out; }
     [{ type: 'coins', total: 0 }, { type: 'coins', total: 501 }, { type: 'coins', total: 7, coins: ['x'] }, { type: 'coins', total: 3, coins: ['n', 'd'] }, { type: 'coins', total: 99, coins: ['p'] },
-     { type: 'coins', total: 50, coins: ['q', 'q'] }, { type: 'coins', total: 50, fewest: 'yes' }]
+     { type: 'coins', total: 50, coins: ['q', 'q'] }, { type: 'coins', total: 50, fewest: 'yes' }, { type: 'coins', total: 2.5 }, { type: 'coins', total: 50, coins: [] },
+     { type: 'coins', total: 50, hide: 'yes' }, { type: 'coins', total: 50, coins: ['D', 'q'] }]
       .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('bad data was not refused: ' + JSON.stringify(d)); });
     const C = [{ type: 'coins', total: 41 }, { type: 'coins', total: 65, fewest: true }, { type: 'coins', total: 135, hide: true }];
     C.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
@@ -32,7 +33,7 @@ module.exports = async function (pg) {
       if (!OBK.err(Object.assign({ fewest: true }, d2), 'B23')) out.bad.push('fewest with q, d, p for 30¢ must be refused: biggest-first (quarter + 5 pennies) is not the fewest (3 dimes)');
       const s2 = OBK.init(d2); OBK.solve(d2, s2); if (OBK.types.coins.fewest(d2) !== 3 || s2.bag.join('') !== 'ddd') out.bad.push('30¢ from q, d, p: the fewest is 3 dimes (got ' + s2.bag.join('') + ')'); }
     /* hide:true leaves the values off the bank labels */
-    { const d = { type: 'coins', total: 41, hide: true }, s = OBK.init(d), h = OBK.view(d, s, {}); if (/¢/.test(h.replace(/aria-label="[^"]*"/g, ''))) out.bad.push('hide:true still shows coin values'); }
+    { const d = { type: 'coins', total: 41, hide: true }, s = OBK.init(d), h = OBK.view(d, s, {}); const s9 = OBK.init({ type: 'coins', total: 135 }); s9.bag = ['D', 'q']; if (!/1 bill, 1 coin/.test(OBK.view({ type: 'coins', total: 135 }, s9, {}))) out.bad.push('the purse count must say bills and coins'); if (/¢/.test(h.replace(/aria-label="[^"]*"/g, ''))) out.bad.push('hide:true still shows coin values'); }
     const T0 = (d, s) => s.bag.reduce((a, k) => a + ({ p: 1, n: 5, d: 10, q: 25, D: 100 })[k], 0);
     const app = document.getElementById('app'), FIX = 'MATH.PV.L03.02', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
     const base = { band: 'B23', pic: '🪙', today: 'Kit test lesson', why: 'Testing coins.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
@@ -53,7 +54,7 @@ module.exports = async function (pg) {
               if (small.length) { err = 'coins: a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               if (st === 'your' && /¢|\$/.test((app.querySelector('.obk-count') || {}).textContent || '')) { err = 'coins: practice shows the purse total (counting is his job)'; break; } } }
           if (d.type === 'coins') { const bill = app.querySelector('.obk-pc.bill'); if (bill) { const b = bill.getBoundingClientRect(), g = bill.querySelector('svg').getBoundingClientRect(); if (g.width > b.width + 1) { err = 'coins: the dollar bill spills out of its place in the purse'; break; } out.did.bill = 1; }
-            if (d.hide && /¢|\$/.test([...app.querySelectorAll('.obk-cb span')].map(e => e.textContent).join(' '))) { err = 'coins: hide:true still shows coin values in the player'; break; } }
+            if (d.hide && /¢|\$/.test([...app.querySelectorAll('.obk-cb span')].map(e => e.textContent).join(' ') + (s0.over ? '' : (app.querySelector('.obk-count') || {}).textContent || ''))) { err = 'coins: hide:true still shows coin values in the player'; break; } }
           const w = d.type === 'coins' && st === 'do' && s0.misses < 2 && s0.bag.length > 0 && !k.s.over && T0(d, s0) !== d.total, before = s0.misses, cb = app.querySelector('.ob-foot [data-obk=check]:not([disabled])');
           const a = w && before > 0 && cb ? (cb.click(), 'check') : step(w);   /* obkStep makes only the first wrong Check; the second is a plain Check */
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }
