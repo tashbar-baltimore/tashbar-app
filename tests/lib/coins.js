@@ -61,6 +61,8 @@ module.exports = async function (pg) {
               const small = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && Math.min(b.width, b.height) < 44; });
               if (small.length) { err = 'coins: a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               const ctl = () => [...app.querySelectorAll('.obk button[data-obk]')].filter(el => el.getBoundingClientRect().width > 0);
+              { const cb = app.querySelector('.obk-bank [data-obk=add]'), ft0 = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;   /* the first coin is in sight before any scrolling (review 2026-11-29) */
+                if (cb && cb.getBoundingClientRect().bottom > Math.min(ft0, innerHeight) + 1) { err = 'coins: the first coin is hidden under the Check bar at ' + innerWidth + ' px before scrolling'; break; } }
               { const under = hiddenUnder(ctl()); if (under.length) { err = 'coins: a coin is under the Check bar at ' + innerWidth + ' px even after scrolling (' + under[0].outerHTML.slice(0, 60) + ')'; break; } }
               if (st === 'do' && d.total >= 100 && !out.did.full) { const pb = app.querySelector('.obk-bank [data-obk=add][data-k=p]');   /* a nearly full purse (19 coins) pushes the bank down: still reachable */
                 for (let i = 0; i < 19; i++) { pb && app.querySelector('.obk-bank [data-obk=add][data-k=p]').click(); await sleep(5); }
