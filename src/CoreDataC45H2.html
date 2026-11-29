@@ -698,7 +698,8 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
 
   /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
      Board row R4, batch 3. LEARN card 1 keeps the 3 readings of the passage; then the boy builds one fluency skill. Show me stays on its cold passage. */
-  function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; f(b, b.do, b.your); delete b.do; delete b.your; delete b.ready; }
+  function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; f(b, b.do, b.your); delete b.do; delete b.your; delete b.ready;
+    (b.learn || []).forEach(function (c) { if (c && c.act) delete c.act.why; }); }
   function R3(D, w) { return { t: 'Read it *3 times*: listen, read along, then alone.', act: D[0] }; }
 
   NL('READ.FLU.L06.11', function (b, D, Y) {
