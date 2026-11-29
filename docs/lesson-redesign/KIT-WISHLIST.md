@@ -19,3 +19,4 @@ The kit today (27 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 12 | balance | Puts weights on a balance to make both sides equal | Equations, equal sign (MATH.OPS, MATH.ALG) | | OPEN |
 | 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | | OPEN |
 | 14 | voice | Records himself reading and plays it back next to the model | Fluency (READ.FLU.*) | | OPEN |
+| 15 | ruler | Slides a thing to 0 on a drawn ruler (inches or cm) and reads or types its length; a thing that does not start at 0 teaches counting the spaces | Measurement (MATH.MEAS.L03.01 has a WAITING-KIT screen; Grade 3-4 measuring to the half and quarter inch, MATH.MEAS.L04) | | OPEN |
