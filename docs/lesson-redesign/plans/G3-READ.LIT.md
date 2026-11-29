@@ -58,3 +58,11 @@ Scores: goal 4, method 3, progression 3, thinking 2, mistakes 3, age fit 4, taug
 5. Combine "even if" was never taught. Done: learn 2's How now teaches "A strong moral says *even when* it is hard."; combine is "Be honest." + "No one is watching." with even when / so / because (a new moral, the taught joining words).
 6. The check page's story box: the shared Show me page (not this lesson's data); the story is read aloud and scrolls in its box. Noted for the layout seat.
 Optional taken: Done says "his choice", as Learn does.
+
+## Lesson review round 3 (a new fresh strict reviewer, 2026-11-29): the last round (A9)
+Scores: goal 4, method 3, progression 3, thinking 3, mistakes 3, age fit 4, taught then asked 4, correct 1 (the write passed opposite morals), warm 5, variety and making 4, visuals 3, fun 3. Fixed after round 3 (no 4th round):
+1. Write passed opposite morals with one bare key ("let old people wait", "think of ourselves first", "help ourselves to cake"). Done: two keys, both needed: a kind action (help, give, offer, share, make room, respect, honor, mitzvah, mensch ...) AND someone else (old, older, elders, others, people, zaidy, grownup ...); mitzvah, chesed, mensch, unselfish count for both; traps for ourselves-first, wait, their own, cake, man stand and the rest. Run through the kit's real matcher on all three reviewers' answers plus 23 more: every fair moral accepted (only the spelling "mentsch" is refused by the kit's spelling check; "mensch" passes), every wrong one refused. min is 2 ("be unselfish").
+2. Fair frum morals were refused. Done: mitzvah, mitzvos, mensch, unselfish, offer, share, make room, put (others first).
+3. "even when" in 5 places. Done: the write model is now "We should give our seat to older people."
+Optional taken: Try 1 asks "who felt something about his choice?" (the last card is no longer a fair pick); check question 3's How no longer says "a number or a time is just a small fact".
+Left at 3: method, progression, mistakes, visuals and fun. Thinking went from 2 to 3. It is one lesson for a whole skill with drawn pictures only, and every activity has one fair answer. Under the 4.1 ship rule (no wrong answer, nothing below 3 after fixes) it ships without hold and lists the 3s.

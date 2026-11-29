@@ -33,24 +33,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         o: [['Moti', 'Shmuel left his lunch at home.'], ['Ezra', 'Share with a friend who needs it.']], a: 1,
         why: 'The lost lunch is one *small fact*. A moral fits any boy.' } } ],
     play: [
-      { type: 'evidence', q: 'Dani and the change: how did his choice end?',
+      { type: 'evidence', q: 'Dani and the change: who felt something about his choice?',
         p: ['Dani bought milk at the store.', 'The man gave him too much change.', 'Dani counted it twice.', 'He could buy candy with it.', 'Dani walked back and gave the money back.', 'The man smiled. "Your parents must be proud!"', 'Dani walked home with the milk.'], a: 5, look: 'how someone felt about his choice',
-        say: 'Tap the clue that shows how his choice ended.', how: 'Who felt something about his choice? Find that sentence.' },
+        say: 'Tap the clue that shows how someone felt about his choice.', how: 'Find a feeling: a smile, tears, or kind words.' },
       { type: 'combine', story: 'Dani got too much change. No one was watching. He gave it back.', a: 'Be honest.', b: 'No one is watching.', o: ['even when', 'so', 'because'], j: 'even when', r: 'Be honest, even when no one is watching.',
         say: 'Join the two parts to make Dani\'s moral strong.', how: 'Which joining words make a moral strong, like Akiva\'s?' },
       { type: 'write', what: 'moral', pic: '🪑', q: 'Chaim and the chair',
         story: 'At the wedding, an old man had no seat. Chaim was tired from dancing. He stood up and gave the man his chair. The man patted his hand. "Thank you, young man!"',
-        start: 'We should', keys: [{ w: ['help', 'give our', 'give my', 'give your', 'give them', 'give a', 'give up our', 'give up my', 'care', 'respect', 'honor', 'kind', 'nice', 'polite', 'chesed', 'others', 'other people', 'older', 'old', 'elderly', 'elders', 'grown', 'grownup', 'grownups', 'adult', 'adults', 'zaidy', 'bubby', 'everyone', 'someone', 'think of', 'think about', 'first', 'let'], tip: 'Tell what any boy should do, like Chaim did.' }],
-        traps: [{ w: ['dancing is', 'dance more', 'dance at', 'when dancing', 'give up when', 'the man a chair', 'all our money', 'best seat'], tip: 'That is not what Chaim chose. Look at his choice again.' }],
-        caps: true, min: 3, max: 15, bank: ['people', 'when', 'because', 'always'],
-        model: 'We should help older people, even when we are tired.',
+        start: 'We should', keys: [{ w: ['help', 'give', 'offer', 'share', 'care for', 'care about', 'take care of', 'respect', 'honor', 'honour', 'kind', 'nice', 'polite', 'chesed', 'mitzvah', 'mitzvos', 'mensch', 'unselfish', 'think of', 'think about', 'let', 'make room', 'room', 'seat', 'put'], tip: 'Tell what to DO, like Chaim did.' },
+          { w: ['old', 'older', 'elderly', 'elders', 'others', 'other people', 'people', 'someone', 'everyone', 'grown', 'grownup', 'grownups', 'adult', 'adults', 'zaidy', 'bubby', 'men', 'man', 'chesed', 'mitzvah', 'mitzvos', 'mensch', 'unselfish'], tip: 'Who should we do it for? Tell that too.' }],
+        traps: [{ w: ['help ourselves', 'kind to ourselves', 'care of ourselves', 'ourselves first', 'the man a chair', 'wait', 'their own', 'our own', 'first in line', 'cake', 'the band', 'respect the chair', 'our feet', 'let others dance', 'think about dancing', 'man stand', 'men stand', 'people stand', 'give up when', 'all our money', 'best seat', 'dance at', 'dance more'], tip: 'That is not what Chaim chose. Look at his choice again.' }],
+        caps: true, min: 2, max: 15, bank: ['people', 'when', 'because', 'always'],
+        model: 'We should give our seat to older people.',
         say: 'Write the moral of Chaim\'s story for any boy.', how: 'What did Chaim choose? Say it as a lesson: We should...' } ],
     done: 'Find his choice. See how it ends. Then say the *moral* for everyone!' });
 
   HOW('READ.LIT.L04.01', {
     'Read the story. What did Shloimy do? || Thank You, Mr. Katz\nEvery morning, Mr. Katz the bus driver w': 'Find the part where the boy decides to do something.\nRead what he did there, and for whom.\nTap the choice that tells it.',
     'Read the story. What is the moral? || Thank You, Mr. Katz\nEvery morning, Mr. Katz the bus driver w': 'Ask: what did the boy choose to do?\nAsk: how did it end for the other person?\nTap the lesson that fits any boy, not one fact.',
-    'Read the story. Which clue shows the moral best? || Thank You, Mr. Katz\nEvery morning, Mr. Katz the bus driver w': 'A clue for the moral shows why his choice mattered.\nLook near the end: how did someone feel?\nA number or a time is just a small fact.' });
+    'Read the story. Which clue shows the moral best? || Thank You, Mr. Katz\nEvery morning, Mr. Katz the bus driver w': 'A clue for the moral shows why his choice mattered.\nLook near the end: how did someone feel?\nTap the clue that shows that feeling.' });
 
   /* L('MATH.GEO.L03.01', { style: 'discover', band: 'B23', today: '...', why: '...', pic: '...', hook: {...}, learn: [...], play: [...], done: '...' }); */
   /* HOW('MATH.GEO.L03.01', { 'How many sides does a hexagon have?': 'Count each side once. Touch each side as you count.' }); */
