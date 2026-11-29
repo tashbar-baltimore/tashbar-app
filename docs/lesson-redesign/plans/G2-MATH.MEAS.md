@@ -41,7 +41,7 @@
 
 ### L03.02 How much longer? (`case`, built in batch 1)
 - **Hook** (`mystery`, no buttons; ruler picture in cm: "before" 0-45, "now" 0-28): "Eli made a *45 cm* paper chain for the sukkah." **Q:** "Now it is only *28 cm*. How long is the missing piece?" **Pay (Done):** "The missing piece is *17 cm*. You found it by *subtracting*!"
-- **Learn 1 (I do, picture, number line 34-54 by 2s, hops 36 → 40 → 50 → 54):** "Shua's chain is 36 cm. Nissim's is 54. *Count up*: 4, then 10, then 4."
+- **Learn 1 (I do, picture, number line 34-54 by 2s, hops 36 → 40 → 50 → 54):** "Shua's chain is 36 cm. Nissim's is 54. *Count up*: 4 + 10 + 4 = 18."
 - **Learn 2 (we do, `barmodel` compare, NEW kit kind):** "*How much longer*? Line both up at 0." Ruler picture: Moshe 0-52, Avi 0-30. Act story: "Moshe's chain is 52 cm. Avi's chain is 30 cm. How much longer is Moshe's chain?" (picks Compare from Put together / Compare; 52 − 30 = 22). Say: "Build the bars. Find the *extra* part." How: "Moshe's bar is longer. The extra piece is how much longer."
 - **Learn 3 (we do, `blocks` 35):** "*Cut off* means take away. What is *left*?" Act: "Avi's chain is 50 cm. He cuts off 15 cm." Say: "Build the chain that is *left*." How: "Start at 50. Take away 1 ten, then 5 ones. Build what is left." (Blocks start on an empty mat until the K1 `start` lands, so the take-away is in his head and the blocks show what is left; blocks is kept because the cm cube is the unit he met in .01, and no cutting kind exists yet.)
 - **Learn 4 (move):** "Show *how much longer* with your arms." Move: "One arm long, one arm short. Wiggle the extra part!"
