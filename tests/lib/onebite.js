@@ -58,7 +58,7 @@ function obkStep(wrong) {
       if (d.model === 'box') {
         if (d.task === 'faces') { if (!s.sel) return tap('face', F.find(f => !s.lit[f]));
           return tap('face', w ? F.find(f => !s.lit[f] && f !== s.sel && f !== TW[s.sel]) : TW[s.sel]); }
-        if (s.step !== 'twin') return tap('face', ['top', 'front', 'back', 'left', 'right'].find(f => s.fold[f]));
+        if (s.step !== 'twin') return tap('open');
         return tap('face', w ? F.find(f => f !== s.glow && f !== TW[s.glow]) : TW[s.glow]); }
       if (d.model === 'volume') { const per = d.l * d.w;
         if (s.layers === 0) return tap('row');

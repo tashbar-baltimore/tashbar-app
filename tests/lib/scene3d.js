@@ -2,8 +2,9 @@
    Every model and task plays to "mastered": the box (a face, then its twin; unfold to the net, then the twin of the glowing face), volume (build v cubes,
    then Check) and 3D place-value blocks (trade, break). Wrong moves are misses whose message says what to look at; two misses show the answer with a
    matching picture and note. Bad data is refused (equal sides, a start that is already the answer...). The arrows and a drag turn the model, and a drag
-   is never taken as a tap. No sideways scroll; every control is 44 px or more and, on a Chromebook, above the Check bar without scrolling; every face is
-   44 px or more. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
+   is never taken as a tap; the advice after a miss stays while he turns. No sideways scroll; every control is 44 px or more and above the Check bar
+   without scrolling, at both sizes; every face, turned toward him, is 44 px or more on screen and is the thing under his finger; Enter on a face works
+   and keeps focus; a right number that still needs a trade is a nudge, not a miss. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
 module.exports = async function (pg) {
   const fails = [], oks = [];
   const r = await pg.evaluate(async (stepSrc) => {
@@ -34,18 +35,33 @@ module.exports = async function (pg) {
       while (A.view === 'play' && A.play === p && n++ < 400) {
         const st = p.ob.stage;
         if (st === 'do' || st === 'your') { const k = p.ob.kit, d = k.acts[k.i], key = st + k.i;
-          if (key !== last) { last = key; await sleep(30);
+          if (key !== last) { last = key; await sleep(d.type === 'scene3d' ? 360 : 30);   /* the stage settles its fit within 300 ms */
             if (d.type === 'scene3d') { const tag = d.model + ':' + (d.task || 'build'); out.seen[tag] = 1;
               if (document.documentElement.scrollWidth > innerWidth + 1) { err = tag + ': scrolls sideways at ' + innerWidth + ' px'; break; }
               const ctl = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => el.getBoundingClientRect().width > 0);
               const small = ctl.filter(el => { const b = el.getBoundingClientRect(); return Math.min(b.width, b.height) < 44; });
               if (small.length) { err = tag + ': a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               const foot = app.querySelector('.ob-foot'), ft = foot ? foot.getBoundingClientRect().top : innerHeight;
-              if (innerWidth > 1000) { const under = ctl.filter(el => el.getBoundingClientRect().bottom > ft + 1); if (under.length) { err = tag + ': a control is hidden under the Check bar (' + under[0].outerHTML.slice(0, 60) + ')'; break; } }
+              const under = ctl.filter(el => el.getBoundingClientRect().bottom > ft + 1); if (under.length) { err = tag + ': a control is hidden under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
               const tu = [...app.querySelectorAll('[data-obk=turn]')].map(el => el.getBoundingClientRect());
               if (tu.some((a, x) => tu.some((b, y) => x < y && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom))) { err = tag + ': the turn arrows overlap'; break; }
-              const thin = [...app.querySelectorAll('.s3-face')].filter(el => Math.min(el.offsetWidth, el.offsetHeight) < 44);
-              if (thin.length) { err = tag + ': a face of the box is smaller than 44 px'; break; }
+              /* every face, turned toward him, is 44 px or more ON SCREEN and really under his finger */
+              if (d.model === 'box' && d.task === 'faces' && !out.did.reach) { const V = { front: [0, 0], back: [0, 180], right: [0, -90], left: [0, 90], top: [-88, 0], bottom: [88, 0] }, rx0 = k.s.rx, ry0 = k.s.ry;
+                for (const f of Object.keys(V)) { k.s.rx = V[f][0]; k.s.ry = V[f][1]; k.s.tf.cam = 'rotateX(' + k.s.rx + 'deg) rotateY(' + k.s.ry + 'deg)'; render(); await sleep(40);
+                  const el = app.querySelector('.s3-face[data-k="' + f + '"]'), b = el.getBoundingClientRect();
+                  if (Math.min(b.width, b.height) < 44) { err = tag + ': the ' + f + ' face is only ' + Math.round(Math.min(b.width, b.height)) + ' px on screen when turned toward him'; break; }
+                  const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2), hf = hit && hit.closest && hit.closest('.s3-face');
+                  if (!hf || hf.getAttribute('data-k') !== f) { err = tag + ': turned toward him, the ' + f + ' face is not the thing under his finger'; break; } }
+                if (err) break; k.s.rx = rx0; k.s.ry = ry0; k.s.tf.cam = 'rotateX(' + rx0 + 'deg) rotateY(' + ry0 + 'deg)'; render(); await sleep(30); out.did.reach = 1;
+                /* the keyboard: Enter on a face picks it, and focus stays on that face after the redraw; Enter again lets it go */
+                const kf = app.querySelector('.s3-face[data-k=front]'); kf.focus(); kf.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await sleep(40);
+                if (k.s.sel !== 'front') { err = tag + ': Enter on a face did not pick it'; break; }
+                if (!document.activeElement || document.activeElement.getAttribute('data-k') !== 'front') { err = tag + ': focus was lost after Enter'; break; }
+                document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await sleep(40); if (k.s.sel) { err = tag + ': Enter again did not let the face go'; break; } out.did.keys = 1; }
+              /* a correct number that still needs a trade is a gentle nudge, not a miss */
+              if (d.model === 'blocks' && d.start && (d.start.t >= 10 || d.start.o >= 10) && !out.did.trade) { const m0 = k.s.misses; app.querySelector('.ob-foot [data-obk=check]').click(); await sleep(20);
+                if (k.s.misses !== m0) { err = tag + ': a right number that needs a trade was counted as a miss'; break; }
+                if (!/trade/i.test(k.s.msg || '')) { err = tag + ': no "trade" nudge (got "' + k.s.msg + '")'; break; } out.did.trade = 1; }
               /* the arrows turn it, and a drag turns it without counting as a tap */
               if (!out.did.turn) { const t0 = camT(); app.querySelector('[data-obk=turn][data-k=r]').click(); await sleep(60); if (camT() === t0) { err = tag + ': the right arrow did not turn the model'; break; } out.did.turn = 1; }
               if (!out.did.drag && d.model === 'box') { const stg = app.querySelector('[data-s3-stage]'), f = app.querySelector('.s3-face'), b = stg.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, ry0 = k.s.ry, m0 = k.s.misses, lit0 = JSON.stringify(k.s.lit) + k.s.sel;
@@ -57,18 +73,23 @@ module.exports = async function (pg) {
           if (d.type === 'scene3d' && d.brk && !k.s.broke && k.s.t > 0 && k.s.o <= 9) { k.s.broke = 1; const o0 = k.s.o; const bt = app.querySelector('[data-obk=break][data-k=t]'); if (!bt) { err = 'blocks: no Break a ten button'; break; } bt.click(); await sleep(10);
             if (k.s.o !== o0 + 10) { err = 'blocks: Break a ten did not make 10 ones'; break; } out.did.brk = 1; continue; }
           /* wrong moves: one for the box tasks and blocks; two for volume in "do", so the answer is shown */
-          const want = d.type !== 'scene3d' ? 0 : d.model === 'volume' && st === 'do' ? 2 : 1;
+          const want = d.type !== 'scene3d' ? 0 : d.model !== 'box' && st === 'do' ? 2 : 1;
           const can = d.type === 'scene3d' && !k.s.over && !!((d.model === 'box' && d.task === 'faces' && k.s.sel) || (d.model === 'box' && d.task === 'unfold' && k.s.step === 'twin') ||
-            (d.model === 'volume' && k.s.layers >= 1 && !k.s.rows && k.s.layers * d.l * d.w !== d.v) || (d.model === 'blocks' && OBK.ready(d, k.s) && (k.s.h * 100 + k.s.t * 10 + k.s.o !== d.n || k.s.o >= 10 || k.s.t >= 10)));
+            (d.model === 'volume' && k.s.layers >= 1 && !k.s.rows && k.s.layers * d.l * d.w !== d.v) || (d.model === 'blocks' && OBK.ready(d, k.s) && k.s.h * 100 + k.s.t * 10 + k.s.o !== d.n));
           const w = can && (wrongs[key] || 0) < want;
           const s0 = k.s, before = s0.misses, cb = app.querySelector('.ob-foot [data-obk=check]'), a = w && before > 0 && cb ? (cb.click(), 'check') : step(w);   /* obkStep makes only the first wrong move; the second is a plain Check */
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }
           if (w) { wrongs[key] = (wrongs[key] || 0) + 1; await sleep(10);
             if (s0.misses <= before) { err = d.model + ': the wrong move was not a miss'; break; }
             if (s0.solved) { out.did.solved = 1; const note = (app.querySelector('.s3-note') || {}).textContent || '';
-              if (d.model === 'volume' && (s0.layers * d.l * d.w !== d.v || note.indexOf(String(d.v)) < 0)) { err = 'volume: after two misses the picture or note does not show ' + d.v + ' cubes (note "' + note + '")'; break; } }
-            else if (!/look/i.test(s0.msg || '')) { err = d.model + ': a miss must say what to look at (got "' + s0.msg + '")'; break; }
-            if (/trade/.test(s0.msg || '')) out.did.trade = 1; }
+              if (d.model === 'volume' && (s0.layers * d.l * d.w !== d.v || note.indexOf(String(d.v)) < 0)) { err = 'volume: after two misses the picture or note does not show ' + d.v + ' cubes (note "' + note + '")'; break; }
+              if (d.model === 'blocks' && (s0.h * 100 + s0.t * 10 + s0.o !== d.n || s0.t > 9 || s0.o > 9 || note.indexOf(String(d.n)) < 0)) { err = 'blocks: after two misses the picture or note does not show ' + d.n + ' (note "' + note + '")'; break; }
+              out.did['solved-' + d.model] = 1; }
+            else { const m = s0.msg || '', need = d.model === 'box' ? /\d by \d/ : d.model === 'volume' ? new RegExp('each layer has ' + d.l * d.w) : /look at/i;
+              if (!/look/i.test(m) || !need.test(m)) { err = d.model + ': the miss message does not say what to look at (got "' + m + '")'; break; } }
+            /* the advice stays while he turns the box to follow it */
+            if (d.model === 'box' && !s0.over && !out.did.keep) { app.querySelector('[data-obk=turn][data-k=l]').click(); await sleep(30); const nt = (app.querySelector('.s3-note') || {}).textContent || '';
+              if (nt.indexOf('Look') < 0) { err = 'box: the advice vanished when he turned the box (note "' + nt + '")'; break; } out.did.keep = 1; } }
           await sleep(3); continue; }
         if (st !== 'q') { const o = app.querySelector('[data-ob=rpick]:not([disabled])'); if (o) { const q = p.ob.bite.ready[p.ob.ri]; app.querySelector('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]').click(); await sleep(3); continue; }
           const go = app.querySelector('.ob-foot .ob-go'); if (!go) { err = st + ': no forward button'; break; } go.click(); await sleep(3); continue; }
@@ -82,7 +103,7 @@ module.exports = async function (pg) {
     return out;
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   r.bad.forEach(b => fails.push('scene3d: ' + b));
-  const missing = ['box:faces', 'box:unfold', 'volume:make', 'blocks:build'].filter(k => !r.seen[k]).concat(['turn', 'drag', 'brk', 'trade', 'solved'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
+  const missing = ['box:faces', 'box:unfold', 'volume:make', 'blocks:build'].filter(k => !r.seen[k]).concat(['turn', 'drag', 'brk', 'trade', 'solved-volume', 'solved-blocks', 'reach', 'keys', 'keep'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
   if (missing.length) fails.push('scene3d: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('scene3d (3D models): the box (face and twin; unfold to its net, find the twin), volume (build v cubes) and 3D blocks (trade, break) play by tap to "mastered"; arrows and drag turn it; misses say what to look at; two misses show the answer; bad data refused');
   return { fails, oks };
