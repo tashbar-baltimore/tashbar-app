@@ -64,9 +64,9 @@ function shapeSvg(name,mark){ const P=SHAPES[name], n=P.length, f=v=>(+v).toFixe
   const side=i=>{ const a=P[i], b=P[(i+1)%n], dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy); return {a:a,b:b,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2,ux:dx/L,uy:dy/L,L:L}; };
   if(mark==='!'){ const lens=[]; for(let i=0;i<n;i++){ const L=Math.round(side(i).L); if(lens.indexOf(L)<0) lens.push(L); }
     for(let i=0;i<n;i++){ const s=side(i), same=P.filter((_,j)=>Math.round(side(j).L)===Math.round(s.L)).length; if(same<2) continue; const k=lens.indexOf(Math.round(s.L))+1;
-      for(let t=0;t<k;t++){ const o=(t-(k-1)/2)*6, cx=s.mx+s.ux*o, cy=s.my+s.uy*o; g+='<line x1="'+f(cx-s.uy*7)+'" y1="'+f(cy+s.ux*7)+'" x2="'+f(cx+s.uy*7)+'" y2="'+f(cy-s.ux*7)+'" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>'; } }
-    for(let i=0;i<n;i++){ const v=P[i], s1=side(i), s0=side((i+n-1)%n), ax=s1.ux, ay=s1.uy, bx=-s0.ux, by=-s0.uy; if(Math.abs(ax*bx+ay*by)>0.02) continue; const q=9;
-      g+='<path d="M'+f(v[0]+ax*q)+' '+f(v[1]+ay*q)+' L'+f(v[0]+ax*q+bx*q)+' '+f(v[1]+ay*q+by*q)+' L'+f(v[0]+bx*q)+' '+f(v[1]+by*q)+'" fill="none" stroke="#1F2A44" stroke-width="3"/>'; } }
+      for(let t=0;t<k;t++){ const o=(t-(k-1)/2)*8, cx=s.mx+s.ux*o, cy=s.my+s.uy*o; g+='<line x1="'+f(cx-s.uy*9)+'" y1="'+f(cy+s.ux*9)+'" x2="'+f(cx+s.uy*9)+'" y2="'+f(cy-s.ux*9)+'" stroke="#1F2A44" stroke-width="4.5" stroke-linecap="round"/>'; } }
+    for(let i=0;i<n;i++){ const v=P[i], s1=side(i), s0=side((i+n-1)%n), ax=s1.ux, ay=s1.uy, bx=-s0.ux, by=-s0.uy; if(Math.abs(ax*bx+ay*by)>0.02) continue; const q=14;
+      g+='<path d="M'+f(v[0])+' '+f(v[1])+' L'+f(v[0]+ax*q)+' '+f(v[1]+ay*q)+' L'+f(v[0]+ax*q+bx*q)+' '+f(v[1]+ay*q+by*q)+' L'+f(v[0]+bx*q)+' '+f(v[1]+by*q)+' Z" fill="#fff" fill-opacity=".85" stroke="#1F2A44" stroke-width="4"/>'; } }
   if(mark==='#') for(let i=0;i<n;i++){ const s=side(i), cx=s.mx*1.32, cy=s.my*1.32; g+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="8.5" fill="#fff" stroke="#1F2A44" stroke-width="2"/><text x="'+f(cx)+'" y="'+f(cy+4.5)+'" font-size="13" font-weight="800" text-anchor="middle" fill="#1F2A44">'+(i+1)+'</text>'; }
   P.forEach(p=>{ g+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="4.5" fill="#1F2A44"/>'; });
   return '<svg class="obk-shape" width="1.7em" height="1.7em" viewBox="-62 -62 124 124" role="img" aria-label="a shape">'+g+'</svg>'; }
