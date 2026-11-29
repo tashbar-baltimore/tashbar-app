@@ -61,6 +61,14 @@
              He taps the level each column reaches; Check; wrong columns shake with 'Look again: count ...'. m:{type:'graph'} draws it filled.
    fbar      {type:'fbar', d:4, a:3} shade a of d equal parts; {type:'fbar', cut:4, a:1, shape:'pie'} cut the whole, then shade; {type:'fbar', eq:[1,2], d:4} shade to equal 1/2;
              {type:'fbar', x:[1,2], y:[3,8]} shade two same-size bars, then tap which is more (KIT-WISHLIST line 5). The fraction he made shows as he works.
+   edit      {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.'}]}
+             he taps the wrong words in a real text and picks each fix (KIT-WISHLIST line 8); a right word tapped is a miss.
+   area      {type:'area', w:4, h:3, unit:'square feet', ask:'count'}   (KIT-WISHLIST 9)
+             he COVERS the shape (a rectangle, or shape rows of x and .) with unit squares, then picks the area (count) or the
+             equation rows x columns (multiply). m:{type:'area'} draws the covered shape.
+   sequence  {type:'sequence', steps:[{pic:'apple-blossom-branch', cap:'Blossoms open', why:'...'}, ...], words:['In spring','Next','Later','Finally'], cycle:false}
+             real pictures of a process (KIT-WISHLIST line 13): he puts each picture in its frame, in order (3-6 steps; cycle draws the way back
+             to the start). m:{type:'sequence', ...} draws it in order, as a picture. Details at T.sequence below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -89,7 +97,7 @@
     '.cka-box span{font-weight:600;font-size:17px;line-height:1.3;color:#1F2A44}.cka-box.empty span{color:#9AA6BA}.cka-box.lit{border-color:#3FA36B;background:#F1FBF5}' +
     '.cka-box.sel,.cka-card.sel{outline:3px solid #2F5FB3;outline-offset:2px}' +
     '.cka-cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}' +
-    '.cka-card{all:unset;box-sizing:border-box;padding:10px 14px;border-radius:12px;background:#FFFDF6;border:2px solid #E0C98F;box-shadow:0 4px 0 #E0C98F;font-weight:600;font-size:17px;line-height:1.3;color:#1F2A44;cursor:pointer;min-height:48px;max-width:300px}' +
+    '.cka-card{all:unset;box-sizing:border-box;padding:10px 14px;border-radius:12px;background:#FFFDF6;border:2px solid #E0C98F;box-shadow:0 4px 0 #E0C98F;font-weight:600;font-size:17px;line-height:1.3;color:#1F2A44;cursor:pointer;min-height:48px;min-width:48px;text-align:center;max-width:300px}' +
     '.cka-card.gone{visibility:hidden}' +
     '.cka-word{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}' +
     '.cka-pslot{all:unset;box-sizing:border-box;min-width:96px;min-height:64px;padding:6px 10px;border-radius:12px;border:3px dashed #C9D3E0;display:grid;place-items:center;cursor:pointer;font-weight:800;font-size:26px;line-height:1;color:#1F2A44}' +
@@ -1656,7 +1664,7 @@
     '.ckg-src.tally{display:flex;flex-direction:column;gap:6px}.ckg-src.tally>div{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#FAF5E8;border-radius:10px;font-size:16px}' +
     '.ckg-t,.ckg-t5{position:relative;display:inline-flex;gap:4px;height:24px;margin-right:6px}.ckg-t i,.ckg-t5 i{width:3px;height:24px;background:#1F2A44;border-radius:2px}.ckg-t5 b{position:absolute;left:-3px;right:-3px;top:10px;height:3px;background:#1F2A44;transform:rotate(-28deg)}.ckg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.ckg-none{color:#6B7890}' +
     '.ckg-src.list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ckg-src.list span{padding:4px 10px;border-radius:8px;background:#FAF5E8;font-weight:800;font-size:17px}.ckg-lh{flex-basis:100%;margin:0 0 2px;text-align:center;font-weight:700;font-size:13px;color:#55607A}' +
-    '.ckg-m{all:unset;box-sizing:border-box;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 8px;border-radius:10px;background:#FFFDF6;border:2px solid #E0C98F;box-shadow:0 3px 0 #E0C98F;font-weight:800;font-size:17px;color:#1F2A44;cursor:pointer}.ckg-m.off{background:#EEF0F3;border-color:#C9CED8;box-shadow:none;color:#8A93A6;text-decoration:line-through 3px}.ckg-m:focus-visible{outline:3px solid #E0AE4F}' +
+    '.ckg-m{all:unset;box-sizing:border-box;min-width:44px;min-height:44px;display:grid;place-items:center;padding:0 8px;border-radius:10px;background:#FFFDF6;border:2px solid #E0C98F;box-shadow:0 3px 0 #E0C98F;font-weight:800;font-size:17px;color:#1F2A44;cursor:pointer}.ckg-m.off{background:#EEF0F3;border-color:#C9CED8;box-shadow:none;color:#8A93A6;text-decoration:line-through 3px}.ckg-m:focus-visible{outline:3px solid #E0AE4F}.obk .ckg-m.ckg-m{min-width:44px!important;min-height:44px!important;flex-shrink:0!important}.obk .ckg-wrap:not(.still){overflow-x:auto}.obk .ckg-wrap:not(.still) .ckg-col{min-width:44px}.obk .ckg-wrap:not(.still) .ckg-c.ckg-c{min-width:44px!important;min-height:44px!important}' +
     '.ckg-col.off{outline:3px dashed #B42318;outline-offset:2px;border-radius:6px}' +
     '.ckg{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(48px,1fr));gap:0 8px;align-items:stretch;padding:6px 4px 0}.ckg-bar{grid-template-columns:34px repeat(var(--n),minmax(48px,1fr))}' +
     '.ckg:after{content:"";position:absolute;left:0;right:0;bottom:var(--cat,56px);height:3px;background:#4B5B78;pointer-events:none}.ckg-bar:after{left:34px}' +
@@ -1674,7 +1682,269 @@
     '@media (max-width:640px){.ckg-row{flex-direction:column;gap:10px}.ckg-key{display:flex;margin:4px auto 0;width:max-content}.ckg-srcw{max-width:none}.ckg-src.table,.ckg-src.tally{flex-direction:row;flex-wrap:wrap;justify-content:center}.ckg-tr{flex-direction:column;gap:2px}.ckg-tr b,.ckg-tr span{text-align:center;padding:4px 8px;font-size:15px}.ckg{gap:0 4px}.ckg-bar{grid-template-columns:28px repeat(var(--n),minmax(44px,1fr))}.ckg-bar:after{left:28px}.ckg-cat{font-size:13px}.ckg-c{font-size:20px}.ckg-wrap .cko-miss{display:block}}';
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.graphErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.graph.err(m); };   /* a picture is never built, so show only marks the columns drawn */
+  /* m:{type:'tally', rows:[['Sun',6],['Mon',3]]}: tally marks to read (a picture, no buttons; 2-6 rows, 0-20 each), drawn like the graph's tally source */
+  W.TLCORE.tallyModel = function (m) { try { var R = isArr(m.rows) ? m.rows : []; if (R.length < 2 || R.length > 6 || R.some(function (r) { return !isArr(r) || !S(r[0]).trim() || !(num(r[1]) && r[1] >= 0 && r[1] <= 20 && r[1] % 1 === 0); })) { try { console.warn('tally picture: rows must be 2 to 6 [name, 0-20]'); } catch (e) {} return ''; } css();
+    return '<div class="ckg-row"><div class="ckg-srcw" style="max-width:none"><div class="ckg-src tally" style="flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px" role="img" aria-label="' + E('Tally marks. ' + R.map(function (r) { return r[0] + ': ' + r[1]; }).join(', ')) + '">' + R.map(function (r) { return '<div><b>' + E(r[0]) + '</b>' + tallyMarks(r[1]) + '</div>'; }).join('') + '</div></div></div>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- edit: he finds the mistakes in a real sentence and fixes each one (KIT-WISHLIST line 8, kit-2, HoS 2026-11-29) ---------- */
+  /* {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.', hint:'Say: Yesterday I...'}]}
+     t: the text (3 to 40 words). fix: 1 to 5 mistakes. at: the wrong word as written in t (n: which one, 0 = first, when it is in t more than once);
+     to: the right word (it may add a mark, as at:'park' to:'park.'); o: 1 to 3 wrong choices shown with it; why: the rule, shown after he fixes it; hint: said after a wrong choice. hear: the text read aloud (a Hear it button).
+     He taps a word: a right word is a miss ("that word is right"); a wrong word opens its choices. The count says how many mistakes are left, so he knows when to stop looking. */
+  function edTok(d) { return S(d.t).trim().split(/\s+/); }
+  function edCore(w) { return S(w).replace(/^[^A-Za-z0-9֐-׿']+|[^A-Za-z0-9֐-׿']+$/g, ''); }
+  function edFind(d) { var tk = edTok(d); return (d.fix || []).map(function (f) { var at = S(f && f.at), hit = [];
+    tk.forEach(function (w, i) { if (w === at || edCore(w) === at) hit.push(i); }); return { hit: hit, i: hit[f && f.n != null ? f.n : 0] }; }); }
+  function edShort(v) { return S(v).split(/[.!?]+/).every(function (q) { return q.trim().split(/\s+/).length <= 10; }); }
+  function edPut(w, at, to) { return w === at ? to : w.replace(at, function () { return to; }); }
+  T.edit = {
+    err: function (d) { var tk = edTok(d);
+      if (typeof d.t !== 'string' || tk.length < 3 || tk.length > 40) return 't must be a text of 3 to 40 words';
+      if (!isArr(d.fix) || d.fix.length < 1 || d.fix.length > 5) return 'fix must be a list of 1 to 5 mistakes';
+      if (d.hear != null && (typeof d.hear !== 'string' || !d.hear.trim())) return 'hear must be the text to read aloud';
+      if (!edShort(d.t)) return 't: each sentence must be 10 words or fewer';
+      if (/[\u0590-\u05FF]/.test(S(d.t))) return 'edit is for English text (Hebrew reads right to left: not yet)';
+      var e = '', seen = {}, F = edFind(d);
+      d.fix.forEach(function (f, i) { if (e) return; var nm = 'fix ' + (i + 1) + ': ';
+        if (!f || typeof f !== 'object' || !S(f.at).trim()) { e = nm + 'at (the wrong word) is missing'; return; }
+        if (!F[i].hit.length) { e = nm + '"' + f.at + '" is not a word in t'; return; }
+        if (F[i].hit.length > 1 && f.n == null) { e = nm + '"' + f.at + '" is in t ' + F[i].hit.length + ' times: add n (0 = the first)'; return; }
+        if (f.n != null && !(typeof f.n === 'number' && f.n === Math.floor(f.n) && f.n >= 0 && f.n < F[i].hit.length)) { e = nm + 'n must be a number, 0 to ' + (F[i].hit.length - 1); return; }
+        if (seen[F[i].i]) { e = nm + 'that word is already fixed by another fix'; return; } seen[F[i].i] = 1;
+        if (!S(f.to).trim() || S(f.to).trim() === S(f.at).trim() || S(f.to) !== S(f.to).trim()) { e = nm + 'to (the right word) must be given, with no spaces around it, and differ from at'; return; }
+        var tw = edTok(d)[F[i].i]; if (tw !== S(f.at) && edCore(S(f.to)) !== S(f.to) && edCore(tw) !== tw) { e = nm + '"' + tw + '" already has a mark: put the whole word in at'; return; }
+        if (!isArr(f.o) || f.o.length < 1 || f.o.length > 3) { e = nm + 'o must list 1 to 3 wrong choices'; return; }
+        var os = {}; os[S(f.to)] = 1; os[S(f.at)] = 1;   /* the mistake word itself is not a choice */ f.o.forEach(function (x) { var k = S(x).trim(); if (!e && (!k || os[k] || k !== S(x))) e = nm + 'choice "' + S(x) + '" is empty, twice, the same as to or at, or has spaces around it'; os[k] = 1; });
+        if (!e && f.why != null && (!S(f.why).trim() || !edShort(f.why))) e = nm + 'why must be a short line (10 words or fewer per sentence)';
+        if (!e && f.hint != null && (!S(f.hint).trim() || !edShort(f.hint))) e = nm + 'hint must be a short line (10 words or fewer per sentence)';
+        if (!e && f.hint != null && (' ' + S(f.hint).toLowerCase().replace(/[^a-z0-9']+/g, ' ') + ' ').indexOf(' ' + S(f.to).toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim() + ' ') >= 0) e = nm + 'hint must not say the answer (' + edCore(S(f.to)) + '): name the rule'; });
+      return e; },
+    opts: function (d) { var o = []; (d.fix || []).forEach(function (f) { var t = [S(f.to)].concat((f.o || []).map(S)); if (t.length > o.length) o = t; }); return o; },   /* the choices he sees at once: the biggest tray */
+    init: function (d) { return { ch: (d.fix || []).map(function (f) { return shuf([S(f.to)].concat((f.o || []).map(S))); }), done: {}, off: {}, sel: -1, bad: -1, badO: -1, last: -1, mw: 0, mf: 0 }; },   /* mw: word misses since his last fix; mf: wrong choices in the open tray */
+    say: function (d) { var n = d.fix.length, w = ['', 'one', 'two', 'three', 'four', 'five'][n];
+      return n === 1 ? 'Find the one mistake. Tap it and fix it.' : 'Find the ' + w + ' mistakes. Tap each one and fix it.'; },
+    how: function () { return 'Read it out loud. Tap a word that sounds wrong. Then pick the right word.'; },
+    label: function (d) { return 'Fix: ' + d.fix.map(function (f) { return S(f.at) + ' → ' + S(f.to); }).join(', '); },
+    view: function (d, s, c) { var tk = edTok(d), F = edFind(d), at = {}, n = d.fix.length, got = Object.keys(s.done).length, over = got >= n;
+      F.forEach(function (x, i) { at[x.i] = i; });
+      var next = d.fix.findIndex(function (f, i) { return !s.done[i]; }), hot = s.mw >= 2 && !over ? next : -1;   /* only after 2 wrong words since his last fix: the next mistake glows */
+      var lf = s.last >= 0 ? d.fix[s.last] : null;
+      var top = over ? '<div class="cka-gq done"><div class="cka-gt">✓ You fixed every mistake!</div>' + d.fix.filter(function (f) { return f.why; }).map(function (f) { return '<div class="cka-gl">' + E(f.why) + '</div>'; }).join('') + '</div>' :
+        lf ? '<div class="cka-gq yes"><div class="cka-gt">✓ ' + E(lf.to) + '</div>' + (lf.why ? '<div class="cka-gl">' + E(lf.why) + '</div>' : '') + '</div>' :
+        d.fix.some(function (f) { return f.why; }) ? '<div class="cka-gq"><div class="cka-gt">Your fixes</div><div class="cka-gl">Each fix shows its rule here.</div></div>' : '';   /* the panel keeps its place, so the text never jumps */
+      var txt = tk.map(function (w, i) { var f = at[i];
+        if (f != null && s.done[f]) return '<span class="cke-w fixed" aria-label="fixed: ' + E(edPut(w, S(d.fix[f].at), S(d.fix[f].to))) + '"><s aria-hidden="true">' + E(edCore(w) === S(d.fix[f].at) ? edCore(w) : w) + '</s>' + E(edPut(w, S(d.fix[f].at), S(d.fix[f].to))) + '</span>';
+        return '<button type="button" class="cke-w' + (w.length <= 3 ? ' sh' + w.length : '') + (f != null && s.sel === f ? ' sel' : '') + (s.bad === i ? ' obk-shake' : '') + (f != null && f === hot && s.sel < 0 ? ' obk-pulse' : '') + '" data-obk="w" data-k="' + i + '"' + (over ? ' disabled' : '') + '>' + E(w) + '</button>'; }).join(' ');
+      var tray = '';
+      if (s.sel >= 0 && !over) { var fw = d.fix[s.sel];
+        tray = '<div class="cke-tray"><p class="obk-note">Pick the right word for “' + E(fw.at) + '”:</p><div class="cka-lbpool">' + s.ch[s.sel].map(function (o, j) {
+          var off = (s.off[s.sel] || {})[j]; return '<button type="button" class="cka-lbt' + (off ? ' off' : '') + (s.badO === j ? ' obk-shake' : '') + (s.mf >= 2 && o === S(fw.to) ? ' obk-pulse' : '') + '" data-obk="fx" data-k="' + j + '"' + (off ? ' disabled aria-disabled="true"' : '') + '>' + E(o) + '</button>'; }).join('') + '</div></div>'; }
+      return top + (over ? '' : '<div class="cke-bar">' + (d.hear ? '<button type="button" class="obk-btn obk-hear" data-obk="hear" aria-label="Hear it">🔊 Hear it</button>' : '') + '</div>') + '<div class="cke-txt">' + txt + '</div>' + tray +
+        '<p class="obk-count sm" aria-live="polite">Fixed ' + got + ' of ' + n + ' mistake' + (n === 1 ? '' : 's') + '</p>'; },
+    tap: function (d, s, a, k) { var F = edFind(d), n = d.fix.length;
+      if (a === 'w') { var i = +k, f = F.findIndex(function (x) { return x.i === i; }); if (!(i >= 0 && i < edTok(d).length)) return; s.badO = -1;
+        if (f >= 0) { if (s.done[f]) return; s.bad = -1; if (s.sel !== f) s.mf = 0; s.sel = s.sel === f ? -1 : f; return; }
+        s.sel = -1; s.bad = i; s.mw++; s.msg = '“' + (edCore(edTok(d)[i]) || edTok(d)[i]) + '” is right. Read it out loud: which word sounds wrong?'; return 'bump'; }
+      if (a === 'fx') { if (s.sel < 0) return; var fx = d.fix[s.sel], o = s.ch[s.sel][+k]; if (o == null) return; s.bad = -1;
+        if (o === S(fx.to)) { s.done[s.sel] = 1; s.last = s.sel; s.sel = -1; s.badO = -1; s.mw = 0; s.mf = 0; return Object.keys(s.done).length >= n ? 'ok' : undefined; }
+        if ((s.off[s.sel] || {})[+k]) return; (s.off[s.sel] = s.off[s.sel] || {})[+k] = 1; s.badO = +k; s.mf++;   /* a choice he got wrong fades out: he never repeats it */
+        s.msg = '“' + o + '” does not fit here. ' + (fx.hint ? fx.hint + ' ' : '') + 'Try again.'; return 'bump'; } },
+    /* on a short screen the tray may open below the fold: bring it into view (only when it is not already seen) */
+    mount: function (root) { var t = root && root.querySelector && root.querySelector('.cke-tray'); if (!t || !t.scrollIntoView) return; var r = t.getBoundingClientRect(), f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect(), bot = fr && fr.top > 0 && fr.top < W.innerHeight ? fr.top : W.innerHeight;
+      if (r.bottom > bot - 4) t.scrollIntoView({ block: 'nearest' }); },
+    solve: function (d, s) { d.fix.forEach(function (f, i) { s.done[i] = 1; }); s.sel = -1; s.bad = -1; s.badO = -1; }
+  };
+  CSS += '.cke-txt{direction:ltr;max-width:720px;margin:4px auto 0;padding:14px 16px;border-radius:14px;background:#FFFDF6;border:3px solid #1F2A44;font-size:24px;line-height:1.9;color:#1F2A44;text-align:left}' +
+    '.cke-w{all:unset;box-sizing:border-box;display:inline-block;min-height:44px;min-width:44px;padding:0 3px;margin:0 -1px;border-radius:10px;border:2px solid transparent;line-height:40px;text-align:center;cursor:pointer;font-weight:600;vertical-align:middle}' +
+    '@media (hover:hover){button.cke-w:hover{background:#FFF1D6;border-color:#EAD9AE}}button.cke-w:focus-visible{outline:3px solid #3B6FD8}' +
+    '.cke-w{position:relative;z-index:1}.cke-w.sh1,.cke-w.sh2{z-index:0}.cke-w.sh1{margin:0 -11px}.cke-w.sh2{margin:0 -8px}.cke-w.sh3{margin:0 -3px}button.cke-w.obk-pulse{border-color:#E0AE4F;background:#FFF1C9;box-shadow:0 0 0 3px #E0AE4F}.cke-w.sel{background:#3B6FD8;color:#fff;border-color:#23488F}.cke-w[disabled]{cursor:default}' +
+    '.cke-w.fixed{cursor:default;background:#DDF4E6;border-color:#7CC59A;color:#14532D;font-weight:800;line-height:1.1;padding:2px 8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}' +
+    '.cke-w.fixed s{font-size:14px;font-weight:600;color:#9A3A2B;text-decoration-thickness:2px}' +
+    '.cke-tray{margin:10px auto 0;max-width:720px;padding:10px 12px;border-radius:14px;background:#EAF1FF;border:2px solid #B9CCF2}.cke-tray .cka-lbt{font-size:20px;min-width:96px}.cke-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.cke-bar .obk-note{margin:0}.cke-bar .obk-hear{min-height:48px;padding:6px 16px;font-size:18px}.cke-tray .cka-lbt.off{opacity:.4;cursor:default;text-decoration:line-through}.cke-tray .obk-note{margin:0 0 6px}' +
+    '@media (max-width:480px){.cke-txt{font-size:20px;padding:10px 10px;line-height:2}}';
+
+  /* ---------- area: he COVERS a shape with unit squares, then counts or multiplies (KIT-WISHLIST line 9, kit-3, HoS 2026-11-29) ----------
+     {type:'area', w:4, h:3, unit:'square feet', ask:'count'}
+     w, h     a rectangle w squares wide and h squares tall (1-8 each)        or
+     shape    rows of the shape, 'x' inside and '.' outside, e.g. ['xxxx','xx..'] (an L); 1-8 rows of equal length 1-8
+     ask      count (default): after he covers it, he picks the area. multiply (rectangles only): he picks the matching equation
+              (rows x squares in a row). none: covering it is the whole task.
+     unit     what one square is ('square feet'); sides:true labels the two sides of a rectangle (w and h, with unit_side, e.g. 'ft')
+     o        the answer choices (2-4, the right one included); made from the common mistakes when left out (adding the sides, the edge).
+     He taps every square inside the outline (tap again to lift a mat). Only inside squares can be tapped, so no gaps and no overlaps.
+     m:{type:'area', ...} on a learn card draws the covered shape (sides labelled when sides:true): information only. */
+  function arCells(d) { var rows = isArr(d.shape) ? d.shape.map(S) : null, o = [];
+    if (rows) rows.forEach(function (r, y) { r.split('').forEach(function (ch, x) { if (ch === 'x') o.push(y * 100 + x); }); });
+    else for (var y = 0; y < d.h; y++) for (var x = 0; x < d.w; x++) o.push(y * 100 + x);
+    return o; }
+  function arOne(u) { u = S(u); return /feet$/.test(u) ? u.replace(/feet$/, 'foot') : /inches$/.test(u) ? u.replace(/inches$/, 'inch') : u.replace(/s$/, ''); }   /* square feet -> square foot */
+  function arDims(d) { return isArr(d.shape) ? { w: S(d.shape[0]).length, h: d.shape.length } : { w: d.w, h: d.h }; }
+  function arOpts(d) { var n = arCells(d).length, D = arDims(d);
+    if (isArr(d.o)) return d.o.map(S);
+    if (d.ask === 'multiply') { var r = D.h, c = D.w, mo = [r + ' × ' + c + ' = ' + n]; if (r + c !== n) mo.push(r + ' + ' + c + ' = ' + (r + c)); mo.push((r + 1) + ' × ' + c + ' = ' + (r + 1) * c); if (mo.length < 3) mo.push(r + ' × ' + (c + 1) + ' = ' + r * (c + 1)); return mo; }   /* a wrong choice is never a true way to find this area */
+    var edge = isArr(d.shape) ? null : 2 * (D.w + D.h); var o = [String(n)], add = function (v) { if (v > 0 && o.indexOf(String(v)) < 0) o.push(String(v)); };
+    add(D.w + D.h); if (edge) add(edge); add(n + D.w); return o.slice(0, 4); }
+  function arAns(d) { var n = arCells(d).length, D = arDims(d); if (isArr(d.o)) return S(d.a); return d.ask === 'multiply' ? D.h + ' × ' + D.w + ' = ' + n : String(n); }
+  T.area = {
+    err: function (d) { var rect = !isArr(d.shape);
+      if (rect) { if (!(d.w >= 1 && d.w <= 6 && d.w === Math.floor(d.w)) || !(d.h >= 1 && d.h <= 8 && d.h === Math.floor(d.h))) return 'give w (1 to 6 wide, so it fits a phone) and h (1 to 8), or shape (rows of x and .)'; }
+      else { if (d.shape.length < 1 || d.shape.length > 8) return 'shape must be 1 to 8 rows'; var L = S(d.shape[0]).length;
+        if (!(L >= 1 && L <= 6) || d.shape.some(function (r) { return S(r).length !== L || /[^x.]/.test(S(r)); })) return 'every shape row must be the same length (1 to 6, so it fits a phone) and use only x (inside) and . (outside)';
+        if (d.w != null || d.h != null) return 'give shape or w and h, not both';
+        if (/^\.*$/.test(S(d.shape[0])) || /^\.*$/.test(S(d.shape[d.shape.length - 1])) || [0, L - 1].some(function (x) { return d.shape.every(function (r) { return S(r).charAt(x) === '.'; }); })) return 'trim the shape: no empty row or column at its edge';
+        var cs = arCells(d), seen = {}, st = [cs[0]]; seen[cs[0]] = 1; while (st.length) { var q = st.pop(); [q - 100, q + 100, q - 1, q + 1].forEach(function (z) { if (cs.indexOf(z) >= 0 && !seen[z] && Math.abs((z % 100) - (q % 100)) <= 1) { seen[z] = 1; st.push(z); } }); }
+        if (Object.keys(seen).length < cs.length) return 'the shape is in pieces: every square must touch another'; }
+      var n = arCells(d).length; if (n < 2 || n > 30) return 'the shape must have 2 to 30 squares';
+      if (['count', 'multiply', 'none'].indexOf(d.ask || 'count') < 0) return 'ask must be count, multiply or none';
+      if (d.ask === 'multiply' && !rect) return 'ask multiply is for rectangles (w and h)';
+      if (d.unit_side != null && (!S(d.unit_side).trim() || S(d.unit_side).length > 8)) return 'unit_side must be a short word (like ft), 8 letters or fewer';
+      if ((d.ask || 'count') === 'none' && (d.o != null || d.a != null)) return 'ask none has no question: leave out o and a';
+      if (d.a != null && d.o == null) return 'a (the right answer) needs o (the choices)';
+      if (d.o != null) { if (!isArr(d.o) || d.o.length < 2 || d.o.length > 4) return 'o must be 2 to 4 answer choices'; if (d.o.map(S).indexOf(S(d.a)) < 0) return 'a (the right answer) must be one of o'; if (new Set(d.o.map(S)).size < d.o.length) return 'two answer choices are the same'; }
+      else if ((d.ask || 'count') !== 'none' && arOpts(d).length < 2) return 'could not make answer choices: give o and a';
+      if (d.unit != null && (!S(d.unit).trim() || S(d.unit).length > 16)) return 'unit must be words, 16 letters or fewer (like square feet)';
+      if (d.sides && !rect) return 'sides labels are for rectangles';
+      return ''; },
+    opts: function (d) { return (d.ask || 'count') === 'none' ? null : arOpts(d); },
+    init: function (d) { return { on: {}, phase: 'tile', order: shufNot(arOpts(d)), off: {} }; },
+    say: function (d) { return (d.ask || 'count') === 'none' ? 'Cover the whole shape with squares.' : 'Cover the shape with squares. Then find the area.'; },
+    how: function (d) { return d.ask === 'multiply' ? 'Tap every square inside the line. Then count the rows and the squares in each row.' : isArr(d.shape) ? 'Tap every square inside the line. Then count each part and add.' : 'Tap every square inside the line. Then count them, row by row.'; },
+    label: function (d) { var D = arDims(d); return 'Area: ' + (isArr(d.shape) ? 'a shape of ' + arCells(d).length + ' squares' : D.w + ' by ' + D.h); },
+    view: function (d, s, c) { c = c || {}; var still = !!c.still, D = arDims(d), cells = arCells(d), inside = {}, done = 0, first = -1;
+      cells.forEach(function (k) { inside[k] = 1; if (still || s.on[k]) done++; else if (first < 0) first = k; });
+      var g = '<div class="cka-ar" style="--aw:' + D.w + ';--ah:' + D.h + '">', rowsum = [];
+      for (var y = 0; y < D.h; y++) { var rc = cells.filter(function (q) { return Math.floor(q / 100) === y; }); rowsum.push(rc.length && rc.every(function (q) { return still || s.on[q]; }) ? rc.length : 0); }
+      for (var y = 0; y < D.h; y++) for (var x = 0; x < D.w; x++) { var k = y * 100 + x;
+        if (!inside[k]) { g += '<span class="cka-ac out" aria-hidden="true"></span>'; continue; }
+        var b = (inside[(y - 1) * 100 + x] ? '' : ' bt') + (inside[(y + 1) * 100 + x] ? '' : ' bb') + (inside[k - 1] && x > 0 ? '' : ' bl') + (inside[k + 1] && x < D.w - 1 ? '' : ' br');
+        var on = still || s.on[k];
+        if (still || s.phase !== 'tile') g += '<span class="cka-ac' + b + (on ? ' on' : '') + '" aria-hidden="true"></span>';
+        else g += '<button type="button" class="cka-ac' + b + (on ? ' on' : '') + (c.hint && k === first ? ' obk-pulse' : '') + '" data-obk="sq" data-k="' + k + '" aria-label="square ' + (y + 1) + ', ' + (x + 1) + (on ? ', covered' : '') + '"></button>'; }
+      g += '</div>';
+      var tot = still ? '' : '<div class="cka-art" aria-hidden="true">' + rowsum.map(function (v) { return '<span>' + (v ? v : '') + '</span>'; }).join('') + '</div>';   /* a row fully covered shows how many squares it has */
+      var unitS = d.unit_side ? ' ' + E(d.unit_side) : '';
+      if (d.sides && !isArr(d.shape)) g = '<div class="cka-arm"><div class="cka-ars side">' + D.h + unitS + '</div><div class="cka-arc"><div class="cka-ars top">' + D.w + unitS + '</div>' + g + '</div>' + tot + '</div>';
+      else g = '<div class="cka-arm">' + g + tot + '</div>';
+      var key = d.unit ? '<p class="cka-ark"><span class="cka-ac on mini" aria-hidden="true"></span> = 1 ' + E(arOne(d.unit)) + '</p>' : '';
+      if (still) return '<div class="cka-arwrap still" role="img" aria-label="' + E(T.area.label(d) + (d.unit ? ', ' + cells.length + ' ' + d.unit : '')) + '">' + g + key + '</div>';
+      var low = '';
+      if (s.phase === 'tile') low = '<p class="obk-note" aria-live="polite">' + (done ? 'Keep covering. Each full row shows its count.' : 'Tap a square to lay a mat.') + '</p>';
+      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
+          return '<button class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && o === arAns(d) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + E(o) + '</button>'; }).join('') + '</div>';
+      return '<div class="cka-arwrap' + (s.ok ? ' lit' : '') + '">' + g + key + low + '</div>'; },
+    tap: function (d, s, act, k) { var cells = arCells(d);
+      if (act === 'sq' && s.phase === 'tile') { var q = +k; if (cells.indexOf(q) < 0) return; if (s.on[q]) delete s.on[q]; else s.on[q] = 1;
+        if (cells.every(function (x) { return s.on[x]; })) { if ((d.ask || 'count') === 'none') return 'ok'; s.phase = 'ask'; speakIt(d.ask === 'multiply' ? 'Covered! Which one finds the area?' : 'Covered! What is the area?'); } return; }
+      if (act === 'pick' && s.phase === 'ask') { var j = +k, pick = s.order[j]; if (s.off[j]) return;
+        if (pick === arAns(d)) return 'ok';
+        s.off[j] = 1; var D = arDims(d), n = cells.length;
+        s.msg = d.ask === 'multiply' ? 'Look again: count the rows (' + D.h + '), then the squares in each row (' + D.w + '). Multiply them.' :
+          /\+/.test(pick) || +pick === D.w + D.h ? 'Look again: area counts every square inside, not the sides. Count row by row.' : !isArr(d.shape) && +pick === 2 * (D.w + D.h) ? 'Look again: that counts the edge around it, not the squares inside.' : 'Look again: count every square inside, row by row. Try again.';
+        return 'bump'; } },
+    solve: function (d, s) { arCells(d).forEach(function (k) { s.on[k] = 1; }); s.phase = 'done'; }
+  };
+  CSS += '.cka-arwrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}' +
+    '.cka-ar{display:grid;grid-template-columns:repeat(var(--aw),44px);grid-auto-rows:44px;gap:0}' +
+    '.cka-ac{all:unset;box-sizing:border-box;display:block;width:44px;height:44px;background:#FFFDF6;border:1px dashed #D8CBA6;cursor:pointer}.cka-ac.out{background:transparent;border:0;cursor:default}' +
+    '.cka-ac.bt{border-top:3px solid #1F2A44}.cka-ac.bb{border-bottom:3px solid #1F2A44}.cka-ac.bl{border-left:3px solid #1F2A44}.cka-ac.br{border-right:3px solid #1F2A44}' +
+    '.cka-ac.on{background:#7CAE5B;background-image:linear-gradient(135deg,rgba(255,255,255,.18) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.18) 75%,transparent 75%);background-size:12px 12px;box-shadow:inset 0 0 0 2px #5E8F44}' +
+    '.cka-ac:focus-visible{outline:3px solid #E0AE4F;outline-offset:-3px}.cka-ac.mini{display:inline-block;width:20px;height:20px;vertical-align:middle;border:0}' +
+    '.cka-areq .obk-opt{white-space:nowrap;font-size:18px;padding-left:10px;padding-right:10px}.cka-ark{margin:0;font-weight:800;font-size:15px;color:#2E3B57}.cka-arq{margin:4px 0 0;font-size:19px;font-weight:900;color:#1F2A44;text-align:center}' +
+    '.cka-arm{display:flex;align-items:flex-end;gap:6px}.cka-arc{display:flex;flex-direction:column;align-items:center}.cka-ars{font-weight:800;font-size:15px;color:#2E3B57}.cka-ars.top{margin-bottom:4px}.cka-ars.side{align-self:center;width:34px;text-align:right}' +
+    '.cka-art{display:grid;grid-auto-rows:44px;width:34px}.cka-art span{display:flex;align-items:center;font-weight:900;font-size:16px;color:#3E6E2A}.cka-arwrap.still .cka-art{display:none}' +
+    '.cka-arwrap.lit .cka-ar{box-shadow:0 0 0 4px rgba(63,163,107,.3)}.cka-arwrap.still .cka-ac{width:30px;height:30px}.cka-arwrap .cka-ac.mini{width:20px;height:20px}.cka-arwrap.still .cka-ar{grid-template-columns:repeat(var(--aw),30px);grid-auto-rows:30px}' +
+    '';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.areaErr = function (m) { return T.area.err(m); };
+  W.TLCORE.areaModel = function (m) { try { var bad = T.area.err(m); if (bad) { try { console.warn('area picture: ' + bad); } catch (e) {} return ''; } css(); return T.area.view(m, { on: {} }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- sequence: real pictures of a process, put in order (KIT-WISHLIST line 13, kit-3, 2026-11-29) ----------
+     {type:'sequence', steps:[{pic:'apple-blossom-branch', cap:'In spring, blossoms open.', why:'Look: blossoms come first.'}, ...],
+      words:['1st','2nd','3rd','4th'], show:[0]}   or a life cycle: {type:'sequence', steps:[eggs, tadpoles, frog], cycle:true, end:'The frog lays new eggs!'}
+     steps = 3 to 6 real pictures from the shared library (TL_PICS ids, src/RealPics.html), in the RIGHT order; cap = the words under
+     each picture (6 words or fewer, so he can read it; every cap different). He taps a picture, then the frame it goes in (or drags it).
+     Each frame wears its word (words, or 1st, 2nd ... when left out); arrows run frame to frame. Right: it locks in. Wrong: it goes back,
+     and he hears that step's why line (or "Look at the picture again. Does it come before or after the others?"). cycle:true draws the arrow from the
+     last frame back to the first (a life cycle), with end said and shown when he finishes. show = steps already in their frames (a worked
+     step). Every picture must show its own stage: two pictures that could fairly swap are a broken activity. With cycle:true the FIRST
+     frame must still be the true start (a seed, an egg); if the ring could fairly start anywhere, leave cycle off. Frame words must never
+     name a picture (no "Seed", "Sprout"): use time words or leave words out. All pictures of one process show the same thing (one plant, one animal). In a lesson, sequence counts with order: at most one of the two (tests/lib/obquality.js capped). m:{type:'sequence', ...}
+     on a learn card draws it filled in, as a picture. */
+  function sqPic(id) { var P = (W.TL_PICS || {})[id]; return P && +P.w > 0 && +P.h > 0 ? P : null; }
+  function sqWords(d) { return isArr(d.words) ? d.words.map(S) : d.steps.map(function (x, i) { return ['1st', '2nd', '3rd', '4th', '5th', '6th'][i]; }); }
+  function sqImg(x) { var P = sqPic(x.pic); return '<img src="/pics/' + E(P.file) + '" alt="' + E(P.alt || x.cap) + '" draggable="false" loading="lazy">'; }
+  function sqWc(t) { return S(t).trim().split(/\s+/).filter(Boolean).length; }
+  T.sequence = {
+    err: function (d) {
+      if (!isArr(d.steps) || d.steps.length < 3 || d.steps.length > 6) return 'steps must be 3 to 6 pictures, in the right order';
+      var e = '', seen = {}, caps = {};
+      d.steps.forEach(function (x, i) { if (e) return;
+        if (!x || typeof x !== 'object') { e = 'step ' + (i + 1) + ' must be {pic, cap}'; return; }
+        if (!sqPic(x.pic)) { e = 'step ' + (i + 1) + ': pic must be a picture id in TL_PICS (src/RealPics.html) with its w and h'; return; }
+        if (seen[x.pic]) { e = 'step ' + (i + 1) + ': the same picture twice (' + x.pic + ')'; return; } seen[x.pic] = 1;
+        var c = S(x.cap).trim(); if (!c) { e = 'step ' + (i + 1) + ' needs cap (the words under the picture)'; return; }
+        if (sqWc(c) > 6 || c.length > 40) { e = 'step ' + (i + 1) + ': cap must be 6 words or fewer'; return; }
+        if (caps[c.toLowerCase()]) { e = 'step ' + (i + 1) + ': two steps have the same cap'; return; } caps[c.toLowerCase()] = 1;
+        if (x.why != null && (!S(x.why).trim() || sqWc(x.why) > 16)) e = 'step ' + (i + 1) + ': why must be a short line (16 words or fewer)'; });
+      if (e) return e;
+      if (d.words != null) { if (!isArr(d.words) || d.words.length !== d.steps.length) return 'words must have one word for each step';
+        var ws = {}; for (var j = 0; j < d.words.length; j++) { var w = S(d.words[j]).trim(); if (!w || w.length > 18) return 'each word is a short frame name (like First or The next morning)'; if (ws[w.toLowerCase()]) return 'two frames have the same word'; ws[w.toLowerCase()] = 1; } }
+      if (d.cycle != null && typeof d.cycle !== 'boolean') return 'cycle must be true or false';
+      if (d.end != null && (!d.cycle || !S(d.end).trim() || sqWc(d.end) > 12)) return 'end is only for cycle:true, a short line (12 words or fewer)';
+      if (d.show != null) { if (!isArr(d.show)) return 'show must be a list of step numbers from 0';
+        var sh = {}; for (var k = 0; k < d.show.length; k++) { var n = d.show[k]; if (!(n === +n && n >= 0 && n < d.steps.length && n % 1 === 0) || sh[n]) return 'show must be a list of step numbers from 0, each once'; sh[n] = 1; }
+        if (d.steps.length - d.show.length < 2) return 'show must leave at least 2 pictures for him to place'; }
+      return ''; },
+    init: function (d) { var s = { sel: -1, at: {}, bad: -1 }; (d.show || []).forEach(function (n) { s.at[n] = 1; });
+      s.ord = shufNot(idx(d.steps.length).filter(function (j) { return !s.at[j]; })); return s; },
+    say: function () { return 'Put each picture in its box, in order.'; },
+    how: function () { return 'Look at each picture. Find the one that comes first. Tap it, then tap its box.'; },
+    label: function (d) { return 'Order ' + d.steps.length + ' pictures'; },
+    view: function (d, s, c) { c = c || {}; var n = d.steps.length, wd = sqWords(d), still = !!c.still, left = 0, i;
+      for (i = 0; i < n; i++) if (!s.at[i]) left++;
+      var want = -1; if (c.hint && !still) { if (s.sel >= 0) want = s.sel; else for (i = 0; i < n; i++) if (!s.at[i]) { want = i; break; } }
+      var h = '';   /* a miss line shows in the player's strip on the work (screen layout 6b), never twice */
+      if (left && !still) { h += '<p class="obk-note cka-sqn">' + (s.sel >= 0 ? 'Now tap the box it goes in.' : 'Tap a picture:') + '</p><div class="cka-sqp" style="--pn:' + (left <= 4 ? left : Math.ceil(left / 2)) + '">';
+        s.ord.forEach(function (j) { if (s.at[j]) return; var x = d.steps[j];
+          h += '<button type="button" class="cka-sqc' + (s.sel === j ? ' sel' : '') + (s.bad === j ? ' obk-shake' : '') + (want === j && s.sel < 0 ? ' obk-pulse' : '') + '" data-obk="pic" data-k="' + j + '" data-obk-drag="pic" aria-pressed="' + (s.sel === j) + '" aria-label="' + E(x.cap) + '">' + sqImg(x) + '<span>' + E(x.cap) + '</span></button>'; });
+        h += '</div>'; }
+      h += '<div class="cka-sq' + (still ? ' still' : '') + (d.cycle ? ' cyc' : '') + (!left ? ' lit' : '') + '" style="--n:' + n + '">';
+      for (i = 0; i < n; i++) { var x = d.steps[i], on = !!s.at[i] || still, pre = (d.show || []).indexOf(i) >= 0;
+        var inner = '<b class="cka-sqw">' + E(wd[i]) + '</b>' + (on ? sqImg(x) + '<span>' + E(x.cap) + '</span>' : '<i class="cka-sqe" aria-hidden="true">?</i>');
+        if (still || on) h += '<div class="cka-sqf on' + (pre && !still ? ' pre' : '') + '">' + inner + '</div>';
+        else h += '<button type="button" class="cka-sqf' + (want === i && s.sel >= 0 ? ' obk-pulse' : '') + '" data-obk="box" data-k="' + i + '" data-obk-drop="box" aria-label="box ' + (i + 1) + ': ' + E(wd[i]) + ', empty">' + inner + '</button>';
+      }
+      h += '</div>';
+      if (d.cycle) h += '<p class="cka-sqback' + (!left ? ' lit' : '') + '">↺ ' + (!left && d.end ? E(d.end) : 'Then it starts again.') + '</p>';
+      return h; },
+    tap: function (d, s, a, k, drop) {
+      var place = function (j, i) { if (s.at[j] || s.at[i]) return; s.sel = -1;
+        if (i === j) { s.at[j] = 1; s.bad = -1; var all = true; for (var q = 0; q < d.steps.length; q++) if (!s.at[q]) all = false;
+          if (all) { if (d.cycle && d.end) s.msg = S(d.end); return 'ok'; } return; }
+        s.bad = j; s.msg = S(d.steps[j].why) || 'Look at the picture again. Does it come before or after the others?'; return 'bump'; };
+      if (a === 'pic') { var j = +k; if (!(j >= 0 && j < d.steps.length) || s.at[j]) return; if (drop && drop.a === 'box') return place(j, +drop.k); s.bad = -1; s.sel = s.sel === j ? -1 : j; return; }
+      if (a === 'box') { var i = +k; if (!(i >= 0 && i < d.steps.length)) return; if (s.sel < 0) { s.bad = -1; s.msg = 'First tap a picture. Then tap its box.'; return; } return place(s.sel, i); } },
+    solve: function (d, s) { d.steps.forEach(function (x, j) { s.at[j] = 1; }); s.sel = -1; s.bad = -1; }
+  };
+  CSS += '.cka-sqp{display:grid;grid-template-columns:repeat(var(--pn,4),minmax(0,150px));gap:10px;justify-content:center;max-width:900px;margin:0 auto 12px}' +
+    '.cka-sqc{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-rows:auto auto;gap:4px;padding:6px;border-radius:14px;background:#fff;border:3px solid #E0C98F;box-shadow:0 4px 0 #E0C98F;cursor:pointer;touch-action:none;text-align:center}' +
+    '.cka-sqc img,.cka-sqf img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px;background:#F2EEE3;pointer-events:none}' +
+    '.cka-sqc span,.cka-sqf span{font-weight:800;font-size:15px;line-height:1.2;color:#1F2A44}' +
+    '.cka-sqc.sel{border-color:#3B6FD8;box-shadow:0 0 0 3px #3B6FD8,0 4px 0 #2A54A8;transform:translateY(-2px)}.cka-sqc:focus-visible,.cka-sqf:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
+    '.cka-sq{width:100%;max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:22px;row-gap:10px;align-items:stretch;box-sizing:border-box;position:relative}' +
+    '.cka-sqf{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:4px;min-height:128px;padding:6px;border-radius:14px;background:#F7FAFF;border:3px dashed #9DB7E8;cursor:pointer;text-align:center}' +
+    '.cka-sqf.on{background:#fff;border:3px solid #3FA36B;cursor:default}.cka-sqf.pre{border-color:#9DB7E8}.cka-sqf.obk-hot{border-color:#3B6FD8;background:#EAF1FF}' +
+    '.cka-sqw{display:block;font-weight:900;font-size:16px;color:#2A54A8;letter-spacing:.2px}' +
+    '.cka-sqe{flex:1;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:30px;color:#9DB7E8;min-height:70px}' +
+    '.cka-sq .cka-sqf:not(:last-child):after{content:"➜";position:absolute;right:-21px;top:50%;transform:translateY(-50%);font-size:18px;color:#3B6FD8;pointer-events:none}' +
+    '.cka-sq.lit .cka-sqf{box-shadow:0 0 0 3px rgba(63,163,107,.3)}' +
+    '.cka-sqback{max-width:980px;margin:8px auto 0;padding:8px 12px;border-radius:12px;background:#EAF1FF;border:2px dashed #9DB7E8;font-weight:800;font-size:16px;color:#2A54A8;text-align:center}.cka-sqback.lit{background:#E7F6EC;border:2px solid #3FA36B;color:#1E7A46}' +
+    '.cka-sq.still{max-width:760px}.cka-sq.still .cka-sqf{min-height:0}.cka-sq.still span{font-size:14px}' +
+    '.cka-sq .obk-pulse,.cka-sqp .obk-pulse{outline:4px dashed #0E7C86;outline-offset:2px}' +
+    '@media (max-width:640px){.cka-sqp{grid-template-columns:repeat(var(--pn,4),minmax(0,1fr))}.cka-sqp{gap:6px}.cka-sqc{padding:3px;gap:2px}.cka-sqc span{font-size:13px;line-height:1.15}.cka-sqf span{font-size:14px}' +
+    '.cka-sq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.cka-sq .cka-sqf:nth-child(2n):after{content:none}.cka-sqf{min-height:96px}.cka-sqw{font-size:14px}.cka-sqe{min-height:44px;font-size:28px}}';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.sequenceErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.sequence.err(m); };
+  W.TLCORE.sequenceModel = function (m) { try { var bad = W.TLCORE.sequenceErr(m); if (bad) { try { console.warn('sequence picture: ' + bad); } catch (e) {} return ''; } css(); return T.sequence.view(m, { at: {}, sel: -1, ord: [] }, { still: true }); } catch (e) { return ''; } };
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).

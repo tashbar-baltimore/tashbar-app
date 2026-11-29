@@ -20,8 +20,20 @@
   var inpage=Array.prototype.some.call(document.querySelectorAll('[data-act="signout"]'),function(x){ return x!==fb&&x.offsetParent!==null; });
   fb.style.display=on&&!inpage?'':'none';
   Array.prototype.forEach.call(document.querySelectorAll('a,button'),function(x){ if(x!==fb&&/Placement/.test(x.textContent||'')&&fixedUp(x)) x.style.display='none'; });
-  if(on&&Date.now()-last>IDLE){ last=Date.now(); doOut(); }
+  if(on&&Date.now()-last>IDLE){ last=Date.now(); warn(false); doOut(); }
+  else warn(on&&Date.now()-last>IDLE-30000);
  }
+ /* "Still there?" (shell overhaul, 2026-11-29): 30 seconds before the quiet sign-out, a calm note on a card; any tap keeps him signed in.
+   Same rule as before (5 quiet minutes, his work saved first). Added and removed only when it changes; never over a K-1 game. */
+ function warn(show){ var w=document.getElementById('tl-still'); if(show&&document.body.classList.contains('k1-home')) show=false;
+  if(!show){ if(w) w.remove(); return; } if(w) return;
+  w=document.createElement('div'); w.id='tl-still'; w.setAttribute('role','status');
+  w.innerHTML='<div class="tl-still-c"><b>Still there?</b><span>Tap anywhere to keep going.</span></div>'; document.body.appendChild(w); }
+ var wcss=document.createElement('style');
+ wcss.textContent='#tl-still{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;z-index:2147483002;pointer-events:none;padding:0 16px}'
+ +'#tl-still .tl-still-c{display:flex;flex-direction:column;align-items:center;gap:2px;background:#FFFBF0;color:#1E1B4B;border:2px solid #E9C46A;border-radius:18px;padding:12px 22px;box-shadow:0 12px 30px rgba(30,27,75,.22);font:600 17px var(--body,system-ui),sans-serif;text-align:center}'
+ +'#tl-still b{font-size:20px;font-weight:900}';
+ document.head.appendChild(wcss);
  setInterval(tick,1000); tick();
 })();
 </script>
