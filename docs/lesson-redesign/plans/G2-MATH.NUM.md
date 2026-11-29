@@ -43,3 +43,10 @@ Fixes: the kit's ten frame fills row by row, so 13 seats showed 3 boys alone: no
 Scores .01: 5,4,3,3,4,4,4,4,5,4,4, fun 3. .02: 5,4,4,3,3,4,4,4,4,3,4, fun 3. Every answer key correct.
 Fixes: the chant ("tens always pair up, so check the ones digit") now comes before the Who's right card, whose why links pairs to the digit ("20 makes pairs. The 1 is left over."); the list's help box no longer prints 5 and 1; learn 1's words match how the frame fills; the stuck-together trap (910) is used once, the other extras are new (101, 111; 950, 1100).
 Open (judgment, not fixed): the ten frame only checks the count, not "is one left over"; the coin setting repeats; the order/tiles screens feel alike; the 5s check questions stop at 75.
+
+## Redo by master prompt version 4 (HoS sent it back 2026-11-29: "send back the stuff that had these gimmicks ... switch it up")
+- **Repeats (A5):** one frog hop in the whole unit (.02 Try 3, 75¢ + 6 nickels); no order strips at all; tiles once (.02 learn 1).
+- **Song (A8):** both rhyme cards are gone: .01 has a move (count to 10, stand on odd, jump on even); .02 a move (one clap per nickel).
+- **Hooks:** .01's hook has no buttons (9 boys come to the beis medrash, each needs a chavrusa: what happens?); .02 keeps its coin guess (not two guess hooks in a row).
+- **Real making (A4) with the new kit kinds:** .01 ten frame (learn), storymap (the chavrusa list) and **graph** (a picture graph where each picture is a pair of boys, so every column is even); .02 blocks (7 bags of 10) and **graph** (each 📚 stands for 10 seforim: he builds each day by counting 10s).
+**As built:** .01 THINK notice · LEARN tenframe 9 → move → Who's right 21 · TRY IT storymap → graph (pairs) → sort the street → findall odd seats. .02 THINK guess · LEARN tiles past 95 (+ move) → blocks 70 → cloze 400 (boxes) · TRY IT match jumps → graph (10s) → hop 75 → 105.
