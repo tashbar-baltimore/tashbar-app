@@ -278,7 +278,9 @@
      NL(id, f): f gets the old do and your lists (good activities are kept) and returns hook, learn, play and done. X(a, o) copies a with changes. */
   function X(a, o) { if (!a) throw new Error('W13 new lesson: missing activity'); return Object.assign({}, a, o || {}); }
   function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; var n = f(b.do, b.your);
-    b.hook = n.hook; b.learn = n.learn; b.play = n.play; b.done = n.done; if (n.one && b.board) b.board.one = n.one; delete b.do; delete b.your; delete b.ready; }
+    b.hook = n.hook; b.learn = n.learn; b.play = n.play; b.done = n.done; if (n.one && b.board) b.board.one = n.one;
+    if (n.style) b.style = n.style; if (n.today) b.today = n.today;   /* Round 2 lessons (HoS 2026-11-29) */
+    delete b.do; delete b.your; delete b.ready; }
 
   NL('WRIT.PARA.L03.15', function (D, Y) { return {
     hook: { kind: 'notice', pic: '✉️', t: 'Zeidy found a note on his table. It said only: “Thanks for the gears.”',
@@ -303,42 +305,68 @@
       X(Y[3], { t: 'Dear Uncle Moshe, Thank you for the book. ___ Dovid', o: ['Your friend,', 'your friend,', 'Your friend.'], a: 'Your friend,', say: 'Pick the *closing* written right.', how: 'A closing needs a *capital* and a *comma*.' })],
     done: 'Date, *greeting*, body, *closing*, name: all five!' }; });
 
-  NL('WRIT.RES.L03.01', function (D, Y) { return {
-    hook: { kind: 'mystery', pic: '🐦', t: 'Dovid wonders what cardinals love to eat. The book knows!',
-      q: 'How can Dovid find out for sure?', o: ['Look in the book', 'Guess again', 'Ask a cardinal'],
-      pay: 'The book says: “Cardinals love *sunflower seeds*.” Now he *knows*, not guesses.' },
+  NL('WRIT.RES.L03.01', function () { return { style: 'story', today: 'Find the answer in a book: key word, page, check',
+    hook: { kind: 'story', pic: '🍯', t: 'It is Rosh Hashanah at Zeidy\'s house. Zeidy smiles. The bees did a job for these apples!',
+      m: { type: 'kpic', p: ['🍯', '🍎', '🌴'] },
+      q: 'What job? The book will tell us.', pay: 'Bees help the flowers turn into *apples*! You found it. No guessing!' },
     learn: [
-      { t: 'Here is the *book*. Read it first.', act: X(D[0], { say: 'Read the *article* about birds at the feeder.', how: 'Read every page. Tap a word to see what it means.' }) },
-      { t: 'Find the *key word* in your question.', act: { type: 'cloze', t: 'Question: Where do chickadees eat? Key word: ___', o: ['chickadees', 'where', 'do'], a: 'chickadees',
-        say: 'Pick the *key word* to look for.', how: 'The *key word* names what the question is *about*.' } },
-      { t: '*Key word*, *look*, *check*! Hunt with me.', m: { type: 'chant', lines: ['Key word!', 'Look for it!', 'Check: does it answer?'] },
-        act: X(D[1], { say: 'Find what cardinals *eat* in the article.', how: 'Look for the *key word*: cardinals. Read page 2.' }) },
-      { who: { q: 'Question: What do cardinals eat? Who found the *answer*?', o: [['Avi', 'A cardinal has a short, thick beak.'], ['Chaim', 'Cardinals love sunflower seeds.']], a: 1,
-        why: 'Avi’s line has the *key word*. But it does *not answer*.' } }],
+      { t: 'Zeidy finds answers in *four* steps.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['My question', 'Key word', 'Page', 'The answer'],
+          cards: ['Where do dates grow?', 'dates', 'The Dates page', 'Dates grow on tall palm trees.'] } },
+      { t: 'Skip the asking word. Find the *key word*.', act: { type: 'cloze', story: 'Ovadia asks: What is inside a pomegranate?', t: 'The key word is ___.', o: ['pomegranate', 'what', 'is'], a: 'pomegranate',
+          say: 'Pick the *key word* in Ovadia\'s question.', how: ['Skip the asking words, like what and is.', 'Which word names what Ovadia asks about?'] } },
+      { t: 'This is the Pomegranates page. That name is its *heading*. Check each sentence.', act: { type: 'evidence', q: 'Bubby asks: What color are the seeds?',
+          p: ['A pomegranate is a red fruit.', 'It has a thick skin.', 'Inside are hundreds of seeds.', 'Each seed is juicy and red.'], a: 3, look: 'the color of the seeds',
+          say: 'Tap the sentence that tells the seeds\' color.', how: ['The heading, Pomegranates, sent you to this page.', 'Two sentences say red. Which one is about the seeds?'] } },
+      { t: '*Slide* your finger to the key word.', m: { type: 'move', t: 'Point at the page. Slide your finger down. Stop at the key word! Read that sentence.' } }],
     play: [
-      X(Y[0], { say: 'Does it *answer* the question, or not?', how: 'It must tell *how* a chickadee eats. A key word alone is not enough.' }),
-      X(Y[1], { say: 'Find *where* to hang the feeder.', how: 'Look for the *key word*: feeder. Read page 3.' }),
-      X(Y[4], { say: 'Pick the *answer* from the article.', how: 'Look for the key word *cardinal* on page 2.' }),
-      X(Y[3], { say: 'Challenge! Put the *finding steps* in order.', how: 'Question first. Then *key word*, look, and *check*.' })],
-    done: '*Key word*, look, *check*: find it in the book.' }; });
+      { type: 'organizer', shape: 'chain', join: 'then', slots: ['My question', 'Key word', 'Page', 'The answer'],
+        story: 'Honey page: Honey is sticky and gold. Apples page: Bees fly to the flowers. They help the flowers turn into apples. Apples can be red, green or yellow.',
+        cards: ['What job do bees do for apples?', 'apples', 'The Apples page', 'They help the flowers turn into apples.'], show: [0],
+        extra: ['The Honey page', 'Apples can be red, green or yellow.'],
+        tell: { 'apples': 'The key word names what Zeidy asks about.', 'The Apples page': 'Open the page named for your key word.',
+          'They help the flowers turn into apples.': 'This is the answer. It tells the job.', 'The Honey page': 'That page is about honey. Your key word is apples.',
+          'Apples can be red, green or yellow.': 'It has the key word, but tells no job.' },
+        say: 'Build Ovadia\'s path to Zeidy\'s answer.', how: ['Start with the word that names what Zeidy asks about.', 'The answer must tell what bees do.'] },
+      { type: 'proof', text: 'W13.SIMAN.01', q: 'Bubby asks: What color is honey?', proof: 'Honey is sticky and gold', look: 'a color',
+        say: 'Find Bubby\'s answer in the book.', how: 'Look for the key word, honey. Does that sentence tell a color?' },
+      { type: 'write', q: 'What do bees do with the juice at home?', what: 'answer',
+        p: ['Honey comes from bees.', 'A bee drinks sweet juice from flowers.', 'Back home in the hive, bees fan the juice.', 'They fan it with their wings.', 'The juice gets thick.', 'Then it is honey!', 'Honey is sticky and gold.'],
+        keys: [{ w: ['fan', 'fans', 'flap', 'flaps', 'wings'], tip: 'What do the bees do with their wings?' }, { w: ['thick', 'thicker', 'honey'], tip: 'What happens to the juice?' }],
+        min: 4, max: 16, model: 'They fan it with their wings until it is thick.',
+        say: 'Write what the bees do, from the page.', how: ['Find the sentences about their home.', 'Tell what the wings do, then what the juice becomes.'] }],
+    done: '*Key word*, the right page, then *check*. Found it!' }; });
 
-  NL('WRIT.RES.L03.02', function (D, Y) { return {
-    hook: { kind: 'compare', pic: '🗒️', t: 'Two note cards. One says “cardinals: sunflower seeds.” One copies a whole sentence.',
-      q: 'Which note is better?', o: ['The short one', 'The long copied one'],
-      pay: 'The *short one*! A note is a few *key words*. Then you write it *your own way*.' },
+  NL('WRIT.RES.L03.02', function () { return { style: 'workshop', today: 'Take fact notes in a few key words',
+    hook: { kind: 'challenge', pic: '🗒️', t: 'After Kiddush Levana, Abba points up. Yosef wants a moon card! His card is tiny. The book sentence is long!',
+      m: { type: 'scene', e: '🌕 🗒️', t: 'The moon shines with light from the sun.' },
+      q: 'Can the fact fit on his card?', pay: 'It fit! *moon: light from sun*' },
     learn: [
-      { t: 'A *note* is a few *key words*. Not a whole sentence.', act: X(D[1], { say: 'Match each sentence to its *short note*.', how: 'Find the few *key words* from each sentence.' }) },
-      { t: 'Keep the *key words*. Leave out the little words.', act: X(Y[1], { say: 'Tap the *best note*.', how: 'Keep the *key words*. Leave out the little words.' }) },
-      { t: 'Squeeze it *small*. Later, write it *your own way*.', m: { type: 'move', t: 'Squeeze your hands close together: make the note short!' },
-        act: X(Y[0], { say: 'Build a *short note* about chickadees.', how: 'Only the *key words*. Later you make a sentence in *your own words*.' }) },
-      { who: { q: 'The book says: “Cardinals love sunflower seeds.” Who wrote a good *note*?', o: [['Avi', 'Cardinals love sunflower seeds.'], ['Yossi', 'cardinals: sunflower seeds']], a: 1,
-        why: 'Avi *copied* the sentence. Yossi kept the *key words*.' } }],
+      { t: 'A *note* keeps the key words. Then say it *my own* way.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Book sentence', 'Note', 'Fact in my words'],
+          cards: ['The moon is covered with gray dust.', 'moon: gray dust', 'Moon ground is dusty and gray.'] } },
+      { t: 'Leave the little words out.', act: { type: 'tiles', story: 'The book: The moon is much smaller than the Earth.', w: ['moon:', 'smaller', 'than Earth'], extra: ['is much', 'the'],
+          say: 'Build Yosef\'s note with only the *key words*.', how: ['Keep the words that hold the fact.', 'Little words like is and the stay out.'] } },
+      { t: 'A note still keeps the *fact*.', act: { type: 'cloze', story: 'The book: The moon has no wind or rain.', t: 'Yosef\'s note: moon: no ___, no rain', o: ['wind', 'has', 'the'], a: 'wind',
+          say: 'Finish Yosef\'s note with a *key word*.', how: ['Which word holds the fact?', 'Little words like has and the stay out.'] } },
+      { t: '*Clap* on the key words only.', m: { type: 'move', t: 'Read the sentence out loud. Clap only on the key words!' } }],
     play: [
-      X(D[0], { say: 'Good note, or a *mistake*: copied?', how: 'A good note is a few *key words*. A whole sentence is *copied*.' }),
-      X(Y[2], { say: 'Find the sentence this *note* came from.', how: 'Look for the *key word* bugs, on page 1.' }),
-      X(Y[3], { say: 'A *note*, or a sentence in *my own words*?', how: 'A note is a few words. *My own sentence* is a whole thought.' }),
-      X(Y[4], { say: 'Challenge! Finish the note with a *key word*.', how: 'Which word tells about *chickadees*?' })],
-    done: 'Notes are *key words*. Then write it *your own way*.' }; });
+      { type: 'write', q: 'Yosef asks: How long is one trip around the Earth?', what: 'note', sentence: false,
+        p: ['The moon goes around the Earth.', 'One trip takes about a month.'],
+        keys: [{ w: ['month'], tip: 'How long does one trip take?' }, { w: ['trip', 'around', 'earth', 'moon'], tip: 'What is the note about?' }],
+        traps: [{ w: ['one trip takes about'], tip: 'That copies the book. Keep only the key words.' }, { w: ['the moon goes around'], tip: 'That copies the book. Keep only the key words.' }],
+        min: 2, max: 6, model: 'moon trip: about a month',
+        say: 'Write Yosef\'s note with only the key words.', how: ['Find the sentence that answers Yosef.', 'Keep the words that hold the fact. Drop the and takes.'] },
+      { type: 'organizer', shape: 'chain', join: 'then', slots: ['Book sentence', 'Note', 'Fact in my words'],
+        story: 'Rabbi Mizrahi says: note first. Then say it your way.',
+        cards: ['The moon seems to change shape. But it stays round.', 'moon: always round', 'The moon is a ball, even when it looks thin.'], show: [0],
+        extra: ['The moon seems to change shape.', 'I like the moon.'],
+        tell: { 'moon: always round': 'A note: a few key words that keep the fact.', 'The moon is a ball, even when it looks thin.': 'New words, same fact: the fact in my words.',
+          'The moon seems to change shape.': 'Those are the book\'s words, copied.', 'I like the moon.': 'That tells no fact from the book.' },
+        say: 'Build Yosef\'s card from book to note to his words.', how: ['The note is the shortest card with the fact.', 'The fact in my words uses new words.'] },
+      { type: 'evidence', mis: true, q: 'Rabbi Mizrahi hangs only notes on the moon wall. No copies!',
+        p: ['moon: gray dust', 'The moon has no wind or rain.', 'moon trip: about a month', 'moon: It has no air to breathe.', 'moon: smaller than Earth', 'moon: is the a', 'moon: no air'],
+        a: [0, 2, 4, 6], look: 'a fact in a few key words',
+        say: 'Tap every note for the moon wall.', how: ['A note is a few key words with a fact.', 'A whole book sentence is copied. Leave it off.'] }],
+    done: 'Book sentence, then a *note*, then *my own* words.' }; });
 
   NL('WRIT.PARA.L03.16', function (D, Y) { return {
     hook: { kind: 'wouldyou', pic: '📚', t: 'Eli says: “The book was good.” Avi says: “Dovid laughed so loud Ari woke up!”',
