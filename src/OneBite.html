@@ -452,7 +452,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   let strip;
   if(s.over&&s.ok) strip=nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok',tag);
   else if(s.msg&&s.phase!=='why') strip=nowStrip(E(s.msg),s.msg,'slip',tag);
-  else strip=nowStrip(sayWords(OBK.say(d)),OBK.say(d),'',tag);
+  else strip=nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'',tag);
   let why='';
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
@@ -502,7 +502,7 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
   let body='', btn='', sayT='';
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d)),OBK.say(d),'');
+    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'');
     const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'');
     const lhow=howBox(lf,K);
     body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+

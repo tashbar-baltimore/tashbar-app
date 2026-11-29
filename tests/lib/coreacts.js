@@ -176,40 +176,61 @@ module.exports = async function (pg, shots) {
       const h = OBK.init(ok); if (!/obk-pulse/.test(T.view(ok, h, { hint: true }))) out.bad.push('sequence: after 2 misses the next picture must glow');
       const sh = Object.assign({}, ok, { show: [0] }), ss = OBK.init(sh); if (ss.ord.indexOf(0) >= 0 || !ss.at[0]) out.bad.push('sequence: a shown step starts in its frame');
       if (!(window.OB && OB.model && /cka-sq still/.test(OB.model(Object.assign({ type: 'sequence' }, ok))))) out.bad.push('sequence: the picture did not draw on a learn card'); }
-    /* voice: hear the reader, read it out loud, tap the hard words and hear them, read it again (KIT-WISHLIST line 14); the microphone stays off */
-    { const V = { type: 'voice', text: 'Zaidy and Avi / baked challah / in the kitchen / on Friday.', focus: 'scoops', goal: 6, tell: 'Smooth scoops sound like talking!' };
-      [{ type: 'voice' }, { type: 'voice', text: 'Go now' }, { type: 'voice', text: '/ Avi ran home.' }, { type: 'voice', text: 'Avi ran home. /' }, { type: 'voice', text: 'Avi / / ran home.' },
-       { type: 'voice', text: 'Avi/ran home today.' }, { type: 'voice', text: 'Avi ran home.', focus: 'loud' }, { type: 'voice', text: 'Avi ran home.', goal: 200 }, { type: 'voice', text: 'Avi ran home.', goal: 2.5 },
-       { type: 'voice', text: 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen', goal: 3 }, { type: 'voice', text: 'Avi ran home.', tell: ' ' },
-       { type: 'voice', text: 'Avi ran home.', he: true }, { type: 'voice', text: new Array(42).join('word ') }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('voice: bad data was not refused (' + JSON.stringify(d).slice(0, 120) + ')'); });
+    /* voice: hear the reader, pick the good reader, read it out loud, tap the hard words and hear them, read it again (KIT-WISHLIST line 14); the microphone stays off */
+    { const V = { type: 'voice', text: 'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus: 'scoops', goal: 9, tell: 'Smooth scoops sound like talking!' };
+      const bad = [[{ type: 'voice' }, /text must be/], [{ type: 'voice', text: 'Go now' }, /3 to 40/], [{ type: 'voice', text: '/ Avi ran home.' }, /never first or last/], [{ type: 'voice', text: 'Avi ran home. /' }, /never first or last/],
+        [{ type: 'voice', text: 'Avi / / ran home.' }, /two scoop marks/], [{ type: 'voice', text: 'Avi/ran home today.' }, /space on each side/], [{ type: 'voice', text: 'Avi ran home.', focus: 'loud' }, /focus must be/],
+        [{ type: 'voice', text: 'Avi ran home.', goal: 200 }, /whole seconds/], [{ type: 'voice', text: 'Avi ran home.', goal: 2.5 }, /whole seconds/], [{ type: 'voice', text: 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen', goal: 3 }, /quarter second/],
+        [{ type: 'voice', text: 'Avi ran home.', tell: ' ' }, /tell must/], [{ type: 'voice', text: 'Avi ran home.', tell: 'one two three four five six seven eight nine ten eleven twelve thirteen' }, /tell must/], [{ type: 'voice', text: 'Avi ran home.', he: true }, /Hebrew/],
+        [{ type: 'voice', text: 'Avi said שלום to Moshe.' }, /Hebrew letters/], [{ type: 'voice', text: 'Avi ran — home fast.' }, /needs letters/], [{ type: 'voice', text: new Array(42).join('word ') }, /3 to 40/]];
+      const VOICE_LEFT = () => { try { return speechSynthesis.speaking; } catch (e) { return false; } };
+      bad.forEach(x => { const e = OBK.err(x[0], 'B23'); if (!e || !x[1].test(e)) out.bad.push('voice: bad data was not refused with its reason (' + JSON.stringify(x[0]).slice(0, 90) + ' got "' + e + '")'); });
       if (OBK.err(V, 'B23')) out.bad.push('voice: good data was refused (' + OBK.err(V, 'B23') + ')');
       const T = OBK.types.voice, md = navigator.mediaDevices; let asked = 0; const gum = md && md.getUserMedia;
+      const stage = document.createElement('div'); stage.className = 'cka-vtext'; stage.hidden = true; document.body.appendChild(stage);   /* the voice screen is "on" while these taps run (the reader stops when it is gone) */
       if (md) md.getUserMedia = function () { asked++; return Promise.reject(new Error('no')); };
-      const s = OBK.init(V);
+      const s = OBK.init(V), sayAt = () => OBK.say(Object.assign({ say: 'Listen to the reader read the scoops.' }, V), s);
       if (TLCORE.voiceMic !== false || !s.nomic) out.bad.push('voice: the microphone must be OFF until the HoS decides (TLCORE.voiceMic false, nothing recorded)');
-      T.tap(V, s, 'go'); if (s.step !== 0 || s.rec) out.bad.push('voice: he must hear the reader before his turn');
-      T.tap(V, s, 'model'); if (!s.heard) out.bad.push('voice: hearing the reader did not count');
-      T.tap(V, s, 'go'); if (s.step !== 1 || !s.rec) out.bad.push('voice: "My turn" did not start his reading');
+      if (sayAt() !== 'Listen to the reader read the scoops.') out.bad.push('voice: on the first step the orange line must be the lesson\'s own say');
+      T.tap(V, s, 'go'); if (s.step !== 0) out.bad.push('voice: he must hear the reader to the end before going on');
+      T.tap(V, s, 'model'); if (s.heard || s.play !== 'good') out.bad.push('voice: tapping the reader must not count until the reader has finished');
+      for (let w = 0; w < 120 && !s.heard; w++) await sleep(50);
+      if (!s.heard) out.bad.push('voice: the reader never finished (no speech and no fallback in 6 s)');
+      T.tap(V, s, 'go'); if (s.step !== 1) out.bad.push('voice: after the reader, the two readers did not open');
+      if (!/good scoops/.test(sayAt())) out.bad.push('voice: on the two-readers step the orange line must say to pick the one with good scoops');
+      if (T.tap(V, s, 'pick', '0') !== undefined || s.step !== 1) out.bad.push('voice: he must hear both readers before he picks');
+      s.h = { 0: 1, 1: 1 };
+      const g = T.tap(V, s, 'pick', String(1 - s.good)); if (g !== 'miss' || !/middle of a scoop/.test(s.msg || '') || !s.off[1 - s.good]) out.bad.push('voice: picking the broken reader must be a miss that says why');
+      T.tap(V, s, 'pick', String(s.good)); if (s.step !== 2) out.bad.push('voice: picking the good reader did not open his turn');
+      T.tap(V, s, 'go'); if (!s.rec) out.bad.push('voice: Start did not start his reading');
       if (asked) out.bad.push('voice: the browser was asked for the microphone while it is off');
-      if (T.tap(V, s, 'stop') !== undefined || s.rec || s.step !== 1 || !/too fast/.test(s.msg || '')) out.bad.push('voice: Done right away (faster than anyone reads) must say to read every word, and start that read over');
-      T.tap(V, s, 'go'); s.t0 = Date.now() - 5000; T.tap(V, s, 'stop'); if (s.step !== 2 || !(s.sec[0] >= 4.9)) out.bad.push('voice: the first read did not save its time and move to the hard words');
-      T.tap(V, s, 'word', '3'); T.tap(V, s, 'next'); if (s.step !== 2 || !/each hard word/.test(s.msg || '')) out.bad.push('voice: he must hear each hard word he tapped before the next step');
+      if (!/Tap Done/.test(sayAt())) out.bad.push('voice: while he reads the orange line must say to tap Done at the end');
+      if (T.tap(V, s, 'stop') !== undefined || s.rec || s.step !== 2 || !/Too fast/.test(s.msg || '')) out.bad.push('voice: Done right away (faster than anyone reads) must say to read every word, never a miss, and start that read over');
+      T.tap(V, s, 'go'); s.t0 = Date.now() - 12000; T.tap(V, s, 'stop'); if (s.step !== 3 || !(s.sec[0] >= 11.9)) out.bad.push('voice: the first read did not save its time and move to the hard words');
+      if (!/hard for you/.test(sayAt())) out.bad.push('voice: on the hard-words step the orange line must say to tap the hard words');
+      T.tap(V, s, 'word', '3'); T.tap(V, s, 'next'); if (s.step !== 3 || !/each hard word/i.test(s.msg || '')) out.bad.push('voice: he must hear each hard word he tapped before the next step');
       if (!/data-obk="next" disabled/.test(T.view(V, s, {}))) out.bad.push('voice: Next must stay off until he heard each hard word');
-      T.tap(V, s, 'vsay', '3'); T.tap(V, s, 'next'); if (s.step !== 3) out.bad.push('voice: after hearing the hard words, the second read did not open');
-      T.tap(V, s, 'go'); s.t0 = Date.now() - 3000; const r = T.tap(V, s, 'stop');
+      T.tap(V, s, 'vsay', '3'); T.tap(V, s, 'next'); if (s.step !== 4) out.bad.push('voice: after hearing the hard words, the second read did not open');
+      T.tap(V, s, 'go'); s.t0 = Date.now() - 8000; const r = T.tap(V, s, 'stop');
       if (r !== 'ok' || s.msg !== V.tell) out.bad.push('voice: the second read must finish it and say the tell line');
-      s.over = true; const v = T.view(V, s, {}); if (!/1st read<\/b>5 s|1st read<\/b>5\.\d s/.test(v) || !/seconds faster!/.test(v) || !/You beat the goal/.test(v)) out.bad.push('voice: the end must show both times, how much faster, and the goal');
-      if ((T.view(V, OBK.init(V), {}).match(/class="cka-vsc"/g) || []).length !== 4) out.bad.push('voice: the scoops must show as 4 groups');
-      if (/[\/]/.test(T.view(V, OBK.init(V), {}).replace(/<\/[a-z]+>/g, '').replace(/\/>/g, ''))) out.bad.push('voice: a scoop mark (/) is printed on screen');
-      /* the HoS may turn the microphone on later: then each read is recorded in memory only, and "Hear mine" plays it */
-      if (md && window.MediaRecorder) { const MR0 = window.MediaRecorder; let started = 0;
+      s.over = true; const v = T.view(V, s, {}); if (!/1st read<\/b>12 s/.test(v) || !/4 seconds faster!/.test(v) || !/You beat the goal/.test(v) || /tomorrow/i.test(v)) out.bad.push('voice: the end must show both times, how much faster, and the goal (and promise nothing for tomorrow)');
+      const s0 = OBK.init(V), v0 = T.view(V, s0, {});
+      if ((v0.match(/class="cka-vsc"/g) || []).length !== 4) out.bad.push('voice: the scoops must show as 4 groups');
+      if (/[\/]/.test(v0.replace(/<\/[a-z]+>/g, ''))) out.bad.push('voice: a scoop mark (/) is printed on screen');
+      /* the HoS may turn the microphone on later: then each read is recorded in memory only, "Hear mine" plays it, and the microphone stops */
+      if (md && window.MediaRecorder) { const MR0 = window.MediaRecorder; let started = 0, stopped = 0; const track = () => ({ getTracks: () => [{ stop() { stopped++; } }] });
         window.MediaRecorder = function () { const me = this; me.state = 'inactive'; me.mimeType = 'audio/webm'; me.start = () => { started++; me.state = 'recording'; }; me.stop = () => { me.state = 'inactive'; me.ondataavailable({ data: new Blob(['x'], { type: 'audio/webm' }) }); me.onstop(); }; };
-        md.getUserMedia = () => Promise.resolve({ getTracks: () => [{ stop() {} }] });
-        TLCORE.voiceMic = true; const m = OBK.init(V); T.tap(V, m, 'model'); T.tap(V, m, 'go'); await sleep(30);
+        md.getUserMedia = () => Promise.resolve(track());
+        TLCORE.voiceMic = true; const m = OBK.init(V); m.heard = true; T.tap(V, m, 'go'); m.h = { 0: 1, 1: 1 }; T.tap(V, m, 'pick', String(m.good)); T.tap(V, m, 'go'); await sleep(30);
         m.t0 = Date.now() - 5000; T.tap(V, m, 'stop'); await sleep(30);
         if (m.nomic || !started || !/data-obk="mine"/.test(T.view(V, m, {}))) out.bad.push('voice: with the microphone on, his reading must be recorded and "Hear mine" offered');
+        if (!stopped) out.bad.push('voice: with the microphone on, Done must stop the microphone');
+        stopped = 0; let resolve; md.getUserMedia = () => new Promise(x => { resolve = x; });
+        const m2 = OBK.init(V); m2.heard = true; T.tap(V, m2, 'go'); m2.h = { 0: 1, 1: 1 }; T.tap(V, m2, 'pick', String(m2.good)); T.tap(V, m2, 'go'); T.tap(V, m2, 'stop'); resolve(track()); await sleep(30);
+        if (!stopped) out.bad.push('voice: Done before the browser answered must still stop the microphone when it answers');
         TLCORE.voiceMic = false; window.MediaRecorder = MR0; OBK.init(V); }
-      if (md) md.getUserMedia = gum; }
+      if (md) md.getUserMedia = gum;
+      stage.remove(); await sleep(450); if (VOICE_LEFT()) out.bad.push('voice: when the voice screen is gone, the reader must stop'); }
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
       evidence: [{ type: 'evidence', q: 'Which sentence shows Dovid was surprised?', p: ['Dovid walked to shul.', 'Dovid gasped.', 'He sat down.'], a: 1, look: 'how Dovid felt' }, ['sent', 0], [['sent', 1]]],
@@ -242,7 +263,7 @@ module.exports = async function (pg, shots) {
       sequence: [{ type: 'sequence', steps: [{ pic: 'apple-blossom-branch', cap: 'Blossoms open' }, { pic: 'tiny-green-apples-on-branch', cap: 'Tiny apples grow', why: 'Look: tiny apples come after the blossoms.' }, { pic: 'apple-tree-with-apples', cap: 'The apples turn red' }, { pic: 'apple-barrels-orchard', cap: 'We pick the apples' }], words: ['In spring', 'Next', 'Later', 'Finally'] }, null, 'sq'],
       seqCycle: [{ type: 'sequence', steps: [{ pic: 'frog-eggs-in-pond', cap: 'Eggs in the pond' }, { pic: 'tadpoles', cap: 'Tadpoles swim' }, { pic: 'bullfrog', cap: 'A grown frog' }], cycle: true, end: 'The frog lays new eggs!' }, null, 'sq'],
       seqShow: [{ type: 'sequence', steps: [{ pic: 'hen-in-nest-box-with-eggs', cap: 'A hen waits by her eggs' }, { pic: 'chick-hatching-egg', cap: 'A chick hatches' }, { pic: 'yellow-chicks-eggshells', cap: 'Chicks dry off' }], show: [0] }, null, 'sq'],
-      voice: [{ type: 'voice', text: 'Mendy and Yossi / swept the porch / before Shabbos.', focus: 'scoops', goal: 5 }, null, 'vo'],
+      voice: [{ type: 'voice', text: 'Mendy and Yossi / swept the porch / after lunch.', focus: 'scoops', q: 'Read it in scoops: who, did what, when.' }, null, 'vo'],
       write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'] };
     Object.keys(F).forEach(k => { const e = OBK.err(F[k][0], 'B23'); if (e) out.bad.push('test fixture ' + k + ' is refused by its own kind (' + e + '): it would never be played'); });
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
@@ -258,9 +279,11 @@ module.exports = async function (pg, shots) {
         if (s.sel !== j) return click(Q('.cka-sqc[data-obk=pic][data-k="' + j + '"]')) ? 'picture' : 'no picture';
         if (wrongOnce && !s.__w) { s.__w = 1; const o = d.steps.findIndex((x, ii) => ii !== j && !s.at[ii]); return click(Q('.cka-sqf[data-obk=box][data-k="' + o + '"]')) ? 'wrong' : 'no box'; }
         return click(Q('.cka-sqf[data-obk=box][data-k="' + j + '"]')) ? 'box' : 'no box'; }
-      if (f[2] === 'vo') { if (s.step === 0) return click(Q(s.heard ? '[data-obk=go]' : '[data-obk=model]')) ? 'listen' : 'no reader button';
-        if (s.step === 1 || s.step === 3) { if (!s.rec) return click(Q('[data-obk=go]')) ? 'start' : 'no start'; s.t0 = Date.now() - 9000; return click(Q('[data-obk=stop]')) ? 'done' : 'no Done'; }
-        if (s.step === 2) { if (!Object.keys(s.hard).length) return click(Q('[data-obk=word][data-k="1"]')) ? 'hard word' : 'no word to tap';
+      if (f[2] === 'vo') { if (s.step === 0) { if (!s.heard) { s.heard = true; return click(Q('[data-obk=model]')) ? 'listen' : 'no reader button'; } return click(Q('[data-obk=go]')) ? 'go on' : 'no go-on button'; }
+        if (s.step === 1) { if (!(s.h[0] && s.h[1])) { s.h = { 0: 1, 1: 1 }; return click(Q('[data-obk=ab][data-k="0"]')) ? 'hear' : 'no reader 1'; }
+          if (wrongOnce && !s.__w) { s.__w = 1; return click(Q('[data-obk=pick][data-k="' + (1 - s.good) + '"]')) ? 'wrong' : 'no pick'; } return click(Q('[data-obk=pick][data-k="' + s.good + '"]')) ? 'pick' : 'no pick'; }
+        if (s.step === 2 || s.step === 4) { if (!s.rec) return click(Q('[data-obk=go]')) ? 'start' : 'no start'; s.t0 = Date.now() - 9000; return click(Q('[data-obk=stop]')) ? 'done' : 'no Done'; }
+        if (s.step === 3) { if (!Object.keys(s.hard).length) return click(Q('[data-obk=word][data-k="1"]')) ? 'hard word' : 'no word to tap';
           if (!s.prac[1]) return click(Q('[data-obk=vsay][data-k="1"]')) ? 'hear word' : 'no hard-word button'; return click(Q('[data-obk=next]')) ? 'next' : 'no next'; }
         return 'no step'; }
       if (f[2] === 'tl') { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (s.sel !== j) return click(Q('.cka-tle[data-obk=ev][data-k="' + j + '"]')) ? 'event' : 'no event';
@@ -332,7 +355,7 @@ module.exports = async function (pg, shots) {
                     { do: ['fbarCut', 'cloze'], your: ['fbarEq', 'order', 'fbarShade', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } },
                     { do: ['write', 'cloze'], your: ['order', 'write', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['sequence', 'cloze'], your: ['seqCycle', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1, your1: 1 } },
-                    { do: ['voice', 'cloze'], your: ['order', 'voice', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1 } } ];
+                    { do: ['voice', 'cloze'], your: ['order', 'voice', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
