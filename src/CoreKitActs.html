@@ -974,19 +974,15 @@
     /* paper (handwriting, Grade 2 WRIT.HAND): a neat note on three-line writing paper: the indent, finger spaces, letters sitting on the line,
        tall and tail letters, and a word that did not fit moved down whole. Every word is drawn at a set width (textLength), so the pins
        land on the same letters with any font. */
-    paper: { W: 1000, H: 650, alt: 'a neat note on writing paper with three lines for each row',
-      at: { indent: { n: 'indent', p: [195, 197], b: [149, 160, 92, 74], l: [60, 197], h: 'Look at the start of the first row. It begins in a bit.' },
-        space: { n: 'finger space', p: [489, 203], b: [470, 172, 38, 62], l: [489, 62], h: 'Look between two words. A finger fits there.' },
-        line: { n: 'the line', p: [845, 390], l: [940, 390], h: 'Find the red line. The letters sit on it.' },
-        tall: { n: 'tall letter', p: [579, 350], l: [940, 290], h: 'A tall letter reaches up to the top line.' },
-        tail: { n: 'tail letter', p: [651, 566], l: [940, 580], h: 'A tail letter dips below the red line.' },
-        whole: { n: 'whole word', p: [232, 360], b: [141, 322, 182, 82], l: [60, 390], h: 'One word did not fit on the first row. Where did it go?' } },
-      svg: function () { var g = '<rect x="133" y="118" width="750" height="516" rx="10" fill="#1F2A44" opacity=".1"/><rect x="125" y="110" width="750" height="516" rx="10" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
-        var rows = [[225, [[245, 221, 'Bubby'], [512, 121, 'lets'], [679, 108, 'me']]], [390, [[145, 174, 'braid'], [365, 108, 'the'], [519, 269, 'challah.']]], [555, [[145, 43, 'It'], [234, 221, 'smells'], [501, 82, 'so'], [629, 195, 'good!']]]];
-        rows.forEach(function (r) { var b = r[0];
-          g += '<path d="M135 ' + (b - 58) + 'H865" stroke="#7FA7E8" stroke-width="4"/><path d="M135 ' + (b - 40) + 'H865" stroke="#9DB7E8" stroke-width="4" stroke-dasharray="14 10"/><path d="M135 ' + b + 'H865" stroke="#D9534F" stroke-width="5"/>';
-          r[1].forEach(function (w) { g += '<text x="' + w[0] + '" y="' + b + '" textLength="' + w[1] + '" lengthAdjust="spacingAndGlyphs" font-size="78" font-weight="700" fill="#1F2A44" font-family="Nunito,\'Arial Rounded MT Bold\',Arial,sans-serif">' + w[2] + '</text>'; }); });
-        return g + '<path d="M805 200C865 220 865 290 775 308C615 328 395 310 331 322" fill="none" stroke="#8E97AA" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/><path d="M345 312L329 323L345 333" fill="none" stroke="#8E97AA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; } } };
+    paper: { W: 1150, H: 650, alt: 'a neat note on writing paper with three lines for each row',
+      at: { indent: { n: 'indent', p: [270, 197], b: [224, 160, 92, 74], l: [80, 197], h: 'Look at the start of the first line. It begins in a bit.' },
+        space: { n: 'finger space', p: [564, 203], b: [545, 172, 38, 62], l: [564, 62], h: 'Look between two words. A finger fits there.' },
+        line: { n: 'the line', p: [920, 390], l: [1070, 390], h: 'Find the red line. The letters sit on it.' },
+        tall: { n: 'tall letter', p: [654, 350], l: [1070, 290], h: 'A tall letter reaches up to the top line.' },
+        tail: { n: 'tail letter', p: [726, 566], l: [1070, 580], h: 'A tail letter dips below the red line.' },
+        whole: { n: 'whole word', p: [307, 404], b: [216, 322, 182, 92], l: [80, 470], h: 'One word did not fit on the first line. Where did it go?' } },
+      svg: function () { return W.TLCORE.paperSvg([[225, 100, [['Bubby', 221], ['lets', 121], ['me', 108]]], [390, 0, [['braid', 174], ['the', 108], ['challah.', 269]]], [555, 0, [['It', 43], ['smells', 221], ['so', 82], ['good!', 195]]]], 200, 950, 78) +
+          '<path d="M880 200C940 220 940 290 850 308C690 328 470 310 406 322" fill="none" stroke="#8E97AA" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/><path d="M420 312L404 323L420 333" fill="none" stroke="#8E97AA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; } } };
   function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
   function lbPic(d) { if (d.photo) { var P = (W.TL_PICS || {})[d.photo]; return P ? { W: +P.w || 100, H: +P.h || 100, alt: P.alt || 'a picture', img: '/pics/' + P.file } : null; } return LD[d.pic] || null; }
   function lbSpots(d) { var L = lbPic(d); return (d.spots || []).map(function (x) { x = x || {};
@@ -1421,6 +1417,19 @@
     '@media (max-width:640px){.ckg-row{flex-direction:column;gap:10px}.ckg-key{display:flex;margin:4px auto 0;width:max-content}.ckg-srcw{max-width:none}.ckg-src.table,.ckg-src.tally{flex-direction:row;flex-wrap:wrap;justify-content:center}.ckg-tr{flex-direction:column;gap:2px}.ckg-tr b,.ckg-tr span{text-align:center;padding:4px 8px;font-size:15px}.ckg{gap:0 4px}.ckg-bar{grid-template-columns:28px repeat(var(--n),minmax(44px,1fr))}.ckg-bar:after{left:28px}.ckg-cat{font-size:13px}.ckg-c{font-size:20px}.ckg-wrap .cko-miss{display:block}}';
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.graphErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.graph.err(m); };   /* a picture is never built, so show only marks the columns drawn */
+  /* writing paper (handwriting, Grade 2 WRIT.HAND): rows [[baseline y, indent, [[word, width], ...]], ...] on paper from x0 to x1; a blue top line,
+     a dashed middle line and the red line letters sit on. Every word is drawn at its set width (textLength), so it looks the same with any font. */
+  W.TLCORE.paperSvg = function (rows, x0, x1, fs) { var g = '<rect x="' + (x0 + 8) + '" y="118" width="' + (x1 - x0) + '" height="' + (rows.length * 165 + 21) + '" rx="10" fill="#1F2A44" opacity=".1"/><rect x="' + x0 + '" y="110" width="' + (x1 - x0) + '" height="' + (rows.length * 165 + 21) + '" rx="10" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
+    rows.forEach(function (r) { var b = r[0], x = x0 + 20 + r[1];
+      g += '<path d="M' + (x0 + 10) + ' ' + (b - 58) + 'H' + (x1 - 10) + '" stroke="#7FA7E8" stroke-width="4"/><path d="M' + (x0 + 10) + ' ' + (b - 40) + 'H' + (x1 - 10) + '" stroke="#9DB7E8" stroke-width="4" stroke-dasharray="14 10"/><path d="M' + (x0 + 10) + ' ' + b + 'H' + (x1 - 10) + '" stroke="#D9534F" stroke-width="5"/>';
+      r[2].forEach(function (w) { g += '<text x="' + x + '" y="' + (b + (w[2] || 0)) + '" textLength="' + w[1] + '" lengthAdjust="spacingAndGlyphs" font-size="' + fs + '" font-weight="700" fill="#1F2A44" font-family="Nunito,\'Arial Rounded MT Bold\',Arial,sans-serif" xml:space="preserve">' + E(w[0]) + '</text>'; x += w[1] + (w[3] == null ? 46 : w[3]); }); });
+    return g; };
+  /* m:{type:'paper', rows:[['Bubbyletsme', 'b r a i d', 'chal-'], ['lah.']]} on a learn card or hook: a short note on writing paper, as a picture
+     (each row a list of the chunks as he wrote them; a chunk keeps its own inside spaces; up to 3 rows of about 26 letters) */
+  W.TLCORE.paperModel = function (m) { try { var R = (m && m.rows) || []; if (!isArr(R) || !R.length || R.length > 3) return '';
+      var fs = 54, rows = R.map(function (r, i) { return [225 + i * 165, i === 0 && m.indent ? 90 : 0, (isArr(r) ? r : [r]).map(function (w) { w = S(w); return [w, Math.round(w.replace(/ /g, '').length * fs * .56 + (w.match(/ /g) || []).length * fs * .3)]; })]; });
+      var H = 110 + R.length * 165 + 40;
+      return '<div class="cka-paper" role="img" aria-label="' + E(m.alt || ('a note on writing paper: ' + R.map(function (r) { return (isArr(r) ? r : [r]).join(' '); }).join(' / '))) + '" style="max-width:460px;margin:4px auto"><svg viewBox="40 80 920 ' + (H - 70) + '" style="width:100%;display:block">' + W.TLCORE.paperSvg(rows, 60, 940, fs) + '</svg></div>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
