@@ -2198,7 +2198,8 @@ T.coins={ check:true,
   /* ---------- partition: he splits a rectangle into equal rows and columns by tapping where the lines go, then counts the squares (KIT-WISHLIST line 17, kit-4, 2026-11-29) ----------
      {type:'partition', rows:3, cols:5, ask:'multiply', unit:'panes'}
      rows, cols  how many equal rows and columns (1 to 6 each, not both 1); the rectangle is drawn empty and grows to fit its card
-                 (keep cols 5 or fewer for a phone: then the dots stay at least 28 px apart).
+                 (squares 40 to 72 px). KNOWN EXCEPTION to the 44 px rule: a dot's tap zone is half a square (20 to 36 px; about 25 px on a
+                 390 px phone with 5 columns), because equal parts need a dot every half square. So a slip is never a miss: it is a note.
      Along the top and the left side runs a strip with a dot every half square, all dots alike. He taps the strip: a line goes from the
      nearest dot across the rectangle (tap its dot again to take it away). Equal parts means the same number of dots between lines, which
      he must find himself. When the right number of lines is there (after any tap, adding or taking away) it checks itself: equal, the
@@ -2269,7 +2270,7 @@ T.coins={ check:true,
           e.preventDefault(); s.kb = side; Array.prototype.forEach.call(st.querySelectorAll('.cka-ptd'), function (el, j) { el.classList.toggle('kb', j + 1 === s.cur[side]); }); });
         if (s.kb === side) try { st.focus({ preventScroll: true }); } catch (x) {} }); },
     tap: function (d, s, a, k) {
-      if (a === 'clear' && s.phase === 'cut') { s.c = {}; s.r = {}; s.bad = {}; return; }
+      if (a === 'clear' && s.phase === 'cut') { s.c = {}; s.r = {}; s.bad = {}; s.slips = 0; return; }
       if (a === 'cut' && s.phase === 'cut') { var side = S(k).charAt(0), p = +S(k).slice(1), n = side === 'c' ? d.cols : d.rows, set = side === 'c' ? s.c : s.r;
         if ((side !== 'c' && side !== 'r') || !(p >= 1 && p <= 2 * n - 1)) return;
         if (set[p]) { delete set[p]; delete s.bad[side + p]; } else set[p] = 1;
