@@ -15,7 +15,8 @@ module.exports = async function (pg) {
      [B({ left: [8], right: [3, '?'], pool: [1] }), /pool is 2-6/], [B({ left: [8], right: [3, '?'], pool: [1, 2, 3, 4, 5, 6, 7] }), /pool is 2-6/],
      [B({ left: [8], right: [9, '?'], pool: [1, 2] }), /already as heavy/], [B({ left: [8], right: [3, '?'], pool: [1, 3] }), /no blocks in the pool/],
      [B({ left: [21], right: ['?'], pool: [1, 2] }), /1-4 weights/], [B({ left: [], right: ['?'], pool: [1, 2] }), /1-4 weights/], [B({ left: [8.5], right: ['?'], pool: [1, 2] }), /1-4 weights/],
-     [B({ left: [20, 20, 20, 10], right: ['?', 20, 20], pool: [10, 20] }), /60 or less/], [B({ left: [8], right: [3, '?'], pool: [5, 1], eq: 'yes' }), /eq is true or false/]]
+     [B({ left: [20, 20, 20, 10], right: ['?', 20, 20], pool: [10, 20] }), /60 or less/], [B({ left: [8], right: [3, '?'], pool: [5, 1], eq: 'yes' }), /eq is true or false/],
+     [B({ left: [9], right: [1, 1, 1, '?'], pool: [6, 2] }), /at most 2 weights besides the cup/], [B({ left: [10], right: ['?'], pool: [1, 2, 3, 4] }), /3 blocks or fewer/]]
       .forEach(([d, re]) => { const e = OBK.err(d, 'B23'); if (!re.test(e)) out.bad.push('bad data not refused for its reason (want ' + re + '): ' + (e || 'accepted') + ' ' + JSON.stringify(d)); });
     const G = [B({ left: [8], right: [3, '?'], pool: [2, 4, 5, 6], say: '8 = 3 + ?. Make both sides the same, then Check.' }),   /* a long say, as real lessons have, must still fit above Check */
        B({ left: ['?', 4], right: [10], pool: [3, 6, 7] }), B({ left: [5, 4], right: [2, '?'], pool: [3, 4, 6] }),
@@ -29,6 +30,12 @@ module.exports = async function (pg) {
       if (j.ok || s.tilt !== -1 || !/left side went down/.test(j.msg) || !/needs more/.test(j.msg)) out.bad.push('too little in the cup: the left side must go down and the message must say the cup needs more (got ' + s.tilt + ', "' + j.msg + '")');
       OBK.tap(d, s, 'out', '0'); OBK.tap(d, s, 'blk', '2'); const j2 = OBK.judge(d, s);
       if (j2.ok || s.tilt !== 1 || !/Take something out/.test(j2.msg)) out.bad.push('too much in the cup: the right side must go down and the message must say take something out (got "' + j2.msg + '")'); }
+    { const d = B({ left: ['?'], right: [7], pool: [3, 4, 9] }), s = OBK.init(d); OBK.tap(d, s, 'blk', '0'); const j = OBK.judge(d, s);   /* the cup on the LEFT */
+      if (j.ok || s.tilt !== 1 || !/right side went down/.test(j.msg) || !/needs more/.test(j.msg)) out.bad.push('cup on the left, too little: the right side must go down and the cup needs more (got ' + s.tilt + ', "' + j.msg + '")');
+      OBK.tap(d, s, 'out', '0'); OBK.tap(d, s, 'blk', '2'); const j2 = OBK.judge(d, s);
+      if (j2.ok || s.tilt !== -1 || !/left side went down/.test(j2.msg) || !/Take something out/.test(j2.msg)) out.bad.push('cup on the left, too much: the left side must go down and say take something out (got "' + j2.msg + '")'); }
+    { const d = B({ left: [12], right: ['?'], pool: [1, 2, 3, 6] }), s = OBK.init(d); ['0', '1', '2', '3'].forEach(k => OBK.tap(d, s, 'blk', k));
+      if (s.cup.length !== 3) out.bad.push('the cup must hold 3 blocks at most (it took ' + s.cup.length + ')'); }
     /* in the real player, at this screen size */
     const hiddenUnder = (els) => { const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight);
       const ft = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
@@ -53,7 +60,13 @@ module.exports = async function (pg) {
               if (small.length) { err = 'a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               const under = hiddenUnder(ctl); if (under.length) { err = 'a control is under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
               if (d.eq !== false && !app.querySelector('.cka-bal-eq')) { err = 'the number sentence is missing'; break; }
-              if (d.eq === false && app.querySelector('.cka-bal-eq')) { err = 'eq:false still shows the number sentence'; break; } }
+              if (d.eq === false && app.querySelector('.cka-bal-eq')) { err = 'eq:false still shows the number sentence'; break; }
+              await sleep(700);   /* after the swing */
+              const spill = [...app.querySelectorAll('.cka-bal-hang')].find(g => { const pan = g.querySelector('.cka-bal-pan').getBoundingClientRect(), hg = g.getBoundingClientRect();
+                return pan.top < hg.top + 6 || [...g.querySelectorAll('.cka-bal-pan > *')].some(c => { const b = c.getBoundingClientRect(); return b.top < pan.top - 1 || b.bottom > pan.bottom + 1 || b.left < pan.left - 1 || b.right > pan.right + 1; }); });
+              if (spill) { err = 'a block spills out of its pan at ' + innerWidth + ' px (cup: ' + s0.cup.length + ')'; break; }
+              const sign = (app.querySelector('.cka-bal-eq i') || {}).textContent;
+              if (d.eq !== false && (s0.ok ? sign !== '=' : s0.tilt ? sign !== '≠' : s0.cup.length && sign === '=')) { err = 'the number sentence shows "' + sign + '" when it should not (= only when it balances)'; break; } }
             /* in "do": one wrong Check (it must tip and teach), and in the first lesson a second one (it must show a way that balances) */
             const sum = a => a.reduce((t, x) => t + (x === '?' ? 0 : +x), 0), qL = d.left.indexOf('?') >= 0, need = sum(qL ? d.right : d.left) - sum(qL ? d.left : d.right);
             const cup = () => s0.cup.reduce((t, j) => t + d.pool[j], 0), wantWrong = st === 'do' && !s0.over && wrongs < (i === 0 ? 2 : 1);
@@ -63,8 +76,11 @@ module.exports = async function (pg) {
               const cb = app.querySelector('.ob-foot [data-obk=check]:not([disabled])'); if (!cb) { err = 'no Check after putting a block in the cup'; break; } cb.click(); await sleep(15); wrongs++;
               if (s0.misses <= before) { err = 'a wrong Check was not counted'; break; }
               if (s0.solved) { out.did.solved = 1; if (cup() !== need) { err = 'after two wrong Checks the cup does not show a way that balances'; break; } }
-              else { await sleep(600); const heavy = cup() > need ? (qL ? 'l' : 'r') : (qL ? 'r' : 'l'), y = c => { const e = app.querySelector('.cka-bal-hang.' + c + ' .cka-bal-pan'); return e ? e.getBoundingClientRect().top : 0; };
-                if (!(y(heavy) > y(heavy === 'l' ? 'r' : 'l') + 8)) { err = 'after a wrong Check the heavier side did not go down on screen'; break; }
+              else { const heavy = cup() > need ? (qL ? 'l' : 'r') : (qL ? 'r' : 'l'), y = c => { const e = app.querySelector('.cka-bal-hang.' + c + ' .cka-bal-pan'); return e ? e.getBoundingClientRect().top : 0; };
+                const mid = y(heavy) - y(heavy === 'l' ? 'r' : 'l'); await sleep(700); const end = y(heavy) - y(heavy === 'l' ? 'r' : 'l');
+                if (!(end > 12)) { err = 'after a wrong Check the heavier side did not go down on screen'; break; }
+                if (!(end > mid + 3)) { err = 'the scale did not swing (it was drawn already tipped)'; break; } out.did.swing = 1;
+                const tl = app.querySelector('.cka-bal-tell'); if (!tl || !/heavier/.test(tl.textContent) || hiddenUnder([tl]).length) { err = 'the line that says which side is heavier is missing or under the Check bar at ' + innerWidth + ' px'; break; }
                 if (!/^Look/.test(s0.msg || '')) { err = 'the wrong Check does not say what to look at (got "' + s0.msg + '")'; break; } out.did.tip = 1; }
               continue; }
             const a = step(false); if (/^no |unknown|balance:/.test(a || '')) { err = st + ' ' + (k.i + 1) + ': ' + a; break; }
@@ -81,7 +97,7 @@ module.exports = async function (pg) {
     return out;
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   r.bad.forEach(b => fails.push('balance: ' + b));
-  const missing = ['left', 'right'].filter(k => !r.seen[k]).map(k => 'the ? cup on the ' + k).concat(['tip', 'solved'].filter(k => !r.did[k]).map(k => 'the ' + k + ' step'));
+  const missing = ['left', 'right'].filter(k => !r.seen[k]).map(k => 'the ? cup on the ' + k).concat(['tip', 'swing', 'solved'].filter(k => !r.did[k]).map(k => 'the ' + k + ' step'));
   if (missing.length) fails.push('balance: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('balance: the ? cup on either side plays by tap to "mastered"; the scale stays still while he works, a wrong Check tips to the heavier side and says why, two wrong Checks show a way that balances; any blocks that balance are right; bad data refused for its reason');
   return { fails, oks };

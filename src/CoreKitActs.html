@@ -52,7 +52,7 @@
              teaches with its tell line. Pictures drawn here: plant, letter (words: the letter's real lines), insect; or photo:'<TL_PICS id>' with
              spots {x, y, lx, ly, box, name} in % of the picture. 2-6 spots, up to 3 extra labels.
    balance   {type:'balance', left:[8], right:[3,'?'], pool:[2,4,5,6]}   (KIT-WISHLIST line 12)
-             he makes both sides weigh the same: blocks into the ? cup, Check; the scale tips to the heavier side. Any blocks that balance are right.
+             he makes both sides weigh the same: blocks into the ? cup (3 at most), Check; the scale swings down on the heavier side. Any blocks that balance are right.
    barmodel  {type:'barmodel', story:'...', shape:'join'|'compare'|'times', vals:{part:24, part2:15}, ask:'whole', unit:'stickers', names:{big:'Moshe'}}
              a word problem he solves with a bar model (KIT-WISHLIST line 6): picks the model, puts each number and the ? on the bars, picks the sign, types the answer.
    graph     {type:'graph', kind:'bar', cats:['Sun','Mon','Tue'], data:[8,5,7], scale:1, source:'table'}   (KIT-WISHLIST 7)
@@ -1134,74 +1134,95 @@
 
   /* ---------- balance: he makes both sides of a balance weigh the same (KIT-WISHLIST line 12, kit-2, HoS 2026-11-29) ----------
      {type:'balance', left:[8], right:[3,'?'], pool:[2,4,5,6]}
-     left, right  1-4 weights on each pan: whole numbers 1-20, and exactly one '?' cup on one of the two sides.
-     pool         2-6 blocks (whole numbers 1-20) he may put in the ? cup; some of them must make it balance. More than one way may be right
-                  (5, or 2 and ... ): any blocks that make both sides the same are right, because that is what = means.
-     eq           false hides the number sentence under the scale (default: shown, e.g. 8 = 3 + ?, and it fills in as he works).
+     left, right  1-4 weights on each pan: whole numbers 1-20, and exactly one '?' cup on one of the two sides (that side: at most 2 weights
+                  besides the cup, so a full cup still fits in its pan on a phone).
+     pool         2-6 blocks (whole numbers 1-20) he may put in the ? cup (it holds 3 at most); 1-3 of them must make it balance. More than one
+                  way may be right (7, or 3 and 4): any blocks that make both sides the same are right, because that is what = means.
+     eq           false hides the number sentence under the scale (default: shown: 8 = 3 + ? while the cup is empty; a grey ? in place of =
+                  while he works; ≠ after a Check that tips; = only when it balances).
      He does what "=" means: he puts blocks in the ? cup (tap or drag; tap a block in the cup to take it out), then Check. The scale does not
-     move while he works (no guessing by watching it): on Check it tips to the heavier side and says what that means; the second wrong Check
-     shows a way that balances. */
+     move while he works (no guessing by watching it): on Check it swings down on the heavier side, and a line under it says what that means;
+     the second wrong Check shows a way that balances. */
   function balSum(a, cup) { return a.reduce(function (t, x) { return t + (x === '?' ? cup : +x); }, 0); }
   function balCup(d, s) { return s.cup.reduce(function (t, j) { return t + d.pool[j]; }, 0); }
   function balNeed(d) { var qL = d.left.indexOf('?') >= 0, mine = qL ? d.left : d.right, other = qL ? d.right : d.left; return balSum(other, 0) - balSum(mine, 0); }
   function balWay(d) { var n = d.pool.length, need = balNeed(d), best = null;
     for (var m = 1; m < (1 << n); m++) { var t = 0, js = []; for (var i = 0; i < n; i++) if (m & (1 << i)) { t += d.pool[i]; js.push(i); } if (t === need && (!best || js.length < best.length)) best = js; }
     return best; }
-  function balEq(d, s, fill) { var c = balCup(d, s), side = function (a) { return a.map(function (x) { return x === '?' ? (fill && s.cup.length ? '<b class="cup">' + c + '</b>' : '<b class="q">?</b>') : String(x); }).join(' + '); };
-    return side(d.left) + ' <i>=</i> ' + side(d.right); }
+  /* the number sentence: = only when it is true */
+  function balEq(d, s) { var c = balCup(d, s), side = function (a) { return a.map(function (x) { return x === '?' ? (s.cup.length ? '<b class="cup">' + c + '</b>' : '<b class="q">?</b>') : String(x); }).join(' + '); };
+    var sign = !s.cup.length || s.ok ? '<i class="eq">=</i>' : s.tilt ? '<i class="ne" aria-label="is not equal to">≠</i>' : '<i class="ask" aria-label="equal? Check to see">?</i>';
+    return side(d.left) + ' ' + sign + ' ' + side(d.right); }
+  var BAL_DEG = 10, BAL_MAX = 3;
   T.balance = { check: true,
     err: function (d) { var ok = function (x) { return num(x) && x >= 1 && x <= 20 && x % 1 === 0; }, side = function (a) { return isArr(a) && a.length >= 1 && a.length <= 4 && a.every(function (x) { return x === '?' || ok(x); }); };
       if (!side(d.left) || !side(d.right)) return 'left and right are 1-4 weights each: whole numbers 1-20, or the ? cup';
       if (d.left.concat(d.right).filter(function (x) { return x === '?'; }).length !== 1) return 'exactly one ? cup, on the left or the right';
+      if ((d.left.indexOf('?') >= 0 ? d.left : d.right).length > 3) return 'the side with the ? cup holds at most 2 weights besides the cup';
       if (!isArr(d.pool) || d.pool.length < 2 || d.pool.length > 6 || !d.pool.every(ok)) return 'pool is 2-6 blocks, whole numbers 1-20';
       var need = balNeed(d); if (need < 1) return 'the ? side is already as heavy as the other side: nothing could go in the cup';
       if (balSum(d.left, need) > 60) return 'each side must weigh 60 or less';
-      if (!balWay(d)) return 'no blocks in the pool make it balance (the cup needs ' + need + ')';
+      var way = balWay(d); if (!way) return 'no blocks in the pool make it balance (the cup needs ' + need + ')';
+      if (way.length > BAL_MAX) return 'it must balance with ' + BAL_MAX + ' blocks or fewer (the cup holds ' + BAL_MAX + ')';
       if (d.eq != null && typeof d.eq !== 'boolean') return 'eq is true or false';
       return ''; },
-    init: function () { return { cup: [], tilt: 0, sel: -1 }; },
+    init: function () { return { cup: [], tilt: 0, drawn: 0 }; },
     say: function () { return 'Make both sides weigh the same.'; },
     how: function () { return 'Tap blocks into the ? cup. Then Check. The heavy side goes down.'; },
     label: function (d) { return 'Balance: ' + d.left.join(' + ') + ' = ' + d.right.join(' + '); },
-    view: function (d, s) { var c = balCup(d, s), t = s.tilt;
-      var deg = t * 6, pan = function (a, side) { return '<div class="cka-bal-hang ' + side + '" style="transform:translateX(' + (side === 'l' ? '-' : '') + '50%) rotate(' + (-deg) + 'deg)"><i></i><div class="cka-bal-pan">' + a.map(function (x) {
-          if (x !== '?') return '<span class="cka-bal-w" aria-label="weight ' + x + '">' + x + '</span>';
-          return '<div class="cka-bal-cup' + (s.cup.length ? ' full' : '') + '" data-obk-drop="cup" aria-label="the ? cup' + (s.cup.length ? ': ' + c : ', empty') + '">' +
-            (s.cup.length ? s.cup.map(function (j) { return '<button type="button" class="obk-btn cka-bal-b in" data-obk="out" data-k="' + j + '" aria-label="take out ' + d.pool[j] + '">' + d.pool[j] + '</button>'; }).join('') : '<span class="cka-bal-q">?</span>') + '</div>'; }).join('') + '</div></div>'; };
-      var h = '<div class="cka-bal' + (t ? ' tipped' : '') + (s.ok ? ' level' : '') + '" role="img" aria-label="' + (t ? (t < 0 ? 'The left side is down.' : 'The right side is down.') : s.ok ? 'The scale is level.' : 'A balance scale.') + '">' +
-        '<div class="cka-bal-stand"></div><div class="cka-bal-beam" style="transform:rotate(' + deg + 'deg)">' + pan(d.left, 'l') + pan(d.right, 'r') + '</div></div>';
-      if (d.eq !== false) h += '<p class="cka-bal-eq" aria-live="polite">' + balEq(d, s, true) + '</p>';
-      h += '<p class="obk-note">' + (s.cup.length ? 'Tap a block in the cup to take it out.' : 'Tap a block to put it in the ? cup.') + '</p><div class="cka-bal-pool">' + d.pool.map(function (x, j) {
-        var used = s.cup.indexOf(j) >= 0; return '<button type="button" class="obk-btn cka-bal-b' + (used ? ' used' : '') + '" data-obk="blk" data-k="' + j + '" data-obk-drag="blk"' + (used ? ' disabled' : '') + ' aria-label="block ' + x + '">' + x + '</button>'; }).join('') + '</div>';
+    deg: function (s) { return s.tilt * BAL_DEG; },
+    view: function (d, s) { var c = balCup(d, s), t = s.tilt, done = s.ok || s.solved || s.over, from = s.drawn || 0, qL = d.left.indexOf('?') >= 0;
+      var pan = function (a, side) { return '<div class="cka-bal-hang ' + side + '" style="transform:translateX(' + (side === 'l' ? '-' : '') + '50%) rotate(' + (-from) + 'deg)"><i></i><div class="cka-bal-pan">' + a.map(function (x) {
+          if (x !== '?') return '<span class="cka-bal-w">' + x + '</span>';
+          return '<div class="cka-bal-cup' + (s.cup.length ? ' full' : '') + '" data-obk-drop="cup">' +
+            (s.cup.length ? s.cup.map(function (j) { return '<button type="button" class="obk-tile cka-bal-b in" data-obk="out" data-k="' + j + '" aria-label="take out ' + d.pool[j] + '"' + (done ? ' disabled' : '') + '>' + d.pool[j] + '</button>'; }).join('') : '<span class="cka-bal-q">?</span>') + '</div>'; }).join('') + '</div></div>'; };
+      var say = function (a) { return a.map(function (x) { return x === '?' ? 'the cup' + (s.cup.length ? ' with ' + c : '') : x; }).join(' and '); };
+      var h = '<div class="cka-bal' + (s.ok ? ' level' : '') + '"><span class="cka-sr">Left side: ' + E(say(d.left)) + '. Right side: ' + E(say(d.right)) + '.</span>' +
+        '<div class="cka-bal-stand"></div><div class="cka-bal-beam" data-deg="' + T.balance.deg(s) + '" style="transform:rotate(' + from + 'deg)">' + pan(d.left, 'l') + pan(d.right, 'r') + '</div></div>';
+      if (d.eq !== false) h += '<p class="cka-bal-eq">' + balEq(d, s) + '</p>';
+      var tell = s.ok ? 'Both sides weigh ' + balSum(d.left, c) + '. Balanced!' : t ? '⬇ The ' + (t < 0 ? 'left' : 'right') + ' side is heavier. ' + ((t < 0) === qL ? 'Take some out.' : 'The cup needs more.') : '';
+      h += '<p class="cka-bal-tell' + (s.ok ? ' ok' : '') + '" aria-live="polite">' + tell + '</p>';
+      h += '<div class="cka-bal-pool">' + d.pool.map(function (x, j) {
+        var used = s.cup.indexOf(j) >= 0; return '<button type="button" class="obk-tile cka-bal-b' + (used ? ' used' : '') + '" data-obk="blk" data-k="' + j + '" data-obk-drag="blk"' + (used || done ? ' disabled' : '') + ' aria-label="block ' + x + '">' + x + '</button>'; }).join('') + '</div>';
+      h += '<p class="obk-note">' + (done ? '' : s.cup.length >= BAL_MAX ? 'The cup is full. Tap a block in it to take it out.' : s.cup.length ? 'Tap a block in the cup to take it out.' : 'Tap a block to put it in the ? cup.') + '</p>';
       return h; },
-    tap: function (d, s, a, k) { var j = +k; s.tilt = 0;
-      if (a === 'blk' && d.pool[j] != null && s.cup.indexOf(j) < 0) s.cup.push(j);
+    /* the swing: the scale is drawn where it was, then turns to where it is now (render() redraws the screen, so the turn happens here) */
+    mount: function (root, d, s) { var b = root.querySelector('.cka-bal-beam'); if (!b) return; var to = T.balance.deg(s); if (to === (s.drawn || 0)) return;
+      void b.offsetWidth; b.style.transform = 'rotate(' + to + 'deg)';
+      Array.prototype.forEach.call(b.querySelectorAll('.cka-bal-hang'), function (g) { g.style.transform = 'translateX(' + (g.classList.contains('l') ? '-' : '') + '50%) rotate(' + (-to) + 'deg)'; });
+      s.drawn = to; },
+    tap: function (d, s, a, k) { var j = +k; if (s.ok || s.solved) return; s.tilt = 0;
+      if (a === 'blk' && d.pool[j] != null && s.cup.indexOf(j) < 0) { if (s.cup.length >= BAL_MAX) { s.msg = 'The cup holds ' + BAL_MAX + ' blocks. Take one out first.'; return; } s.cup.push(j); }
       else if (a === 'out') s.cup = s.cup.filter(function (x) { return x !== j; }); },
     ready: function (d, s) { return s.cup.length > 0; },
     judge: function (d, s) { var c = balCup(d, s), L = balSum(d.left, c), R = balSum(d.right, c), qL = d.left.indexOf('?') >= 0;
-      if (L === R) { s.tilt = 0; s.note = 'Both sides weigh ' + L + '. ' + balEq(d, s, true).replace(/<[^>]+>/g, '') + '.'; return { ok: true }; }
+      if (L === R) { s.tilt = 0; return { ok: true }; }
       s.tilt = L > R ? -1 : 1; var cupHeavy = (L > R) === qL;
       return { ok: false, msg: 'Look: the ' + (L > R ? 'left' : 'right') + ' side went down, so it is heavier. ' + (cupHeavy ? 'Take something out of the ? cup.' : 'The ? cup needs more.') }; },
     solve: function (d, s) { s.cup = balWay(d) || []; s.tilt = 0; }
   };
-  CSS += '.cka-bal{position:relative;width:100%;max-width:560px;margin:0 auto;height:164px}' +
+  CSS += '.cka-bal{position:relative;width:100%;max-width:560px;margin:0 auto;height:150px}' +
+    '.cka-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '.cka-bal-stand{position:absolute;left:50%;top:14px;bottom:0;width:14px;margin-left:-7px;background:#6B4F2A;border-radius:7px 7px 0 0}' +
     '.cka-bal-stand::before{content:"";position:absolute;left:-9px;top:-14px;border:16px solid transparent;border-bottom:18px solid #6B4F2A;border-top:0}' +
     '.cka-bal-stand::after{content:"";position:absolute;left:-58px;right:-58px;bottom:0;height:14px;background:#6B4F2A;border-radius:7px}' +
-    '.cka-bal-beam{position:absolute;left:24%;right:24%;top:12px;height:12px;background:#6B4F2A;border-radius:6px;transition:transform .5s ease;transform-origin:50% 50%}' +
-    '.cka-bal-hang{position:absolute;top:6px;width:min(220px,38vw);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transition:transform .5s ease}' +
+    '.cka-bal-beam{position:absolute;left:24%;right:24%;top:12px;height:12px;background:#6B4F2A;border-radius:6px;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 50%}' +
+    '.cka-bal-hang{position:absolute;top:6px;height:116px;width:min(220px,38vw);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transform-origin:50% 0;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}' +
     '.cka-bal-hang.l{left:0}.cka-bal-hang.r{right:0}' +
-    '.cka-bal-hang>i{display:block;width:70%;height:22px;border:2px solid #6B4F2A;border-bottom:0;border-radius:40% 40% 0 0 / 100% 100% 0 0}' +
-    '.cka-bal-pan{width:100%;height:62px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px 6px;align-items:flex-end;justify-content:center;padding:6px;border:3px solid #6B4F2A;border-top-width:4px;border-radius:0 0 44px 44px;background:#FFF6E0;box-sizing:border-box}' +
-    '.cka-bal-w{min-width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;border-radius:10px;background:#8DB4F2;border:2px solid #1F2A44;font:800 22px/1 system-ui,sans-serif;color:#1F2A44;box-sizing:border-box}' +
-    '.cka-bal-cup{min-width:60px;min-height:54px;display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:3px;border:3px dashed #3B6FD8;border-radius:12px;background:#fff;box-sizing:border-box}.cka-bal-cup.full{border-style:solid}' +
-    '.cka-bal-q{font:900 26px/1 system-ui,sans-serif;color:#3B6FD8}' +
-    '.obk .cka-bal-b{min-width:52px;width:auto;height:48px;min-height:48px;padding:0 10px;font-size:22px;font-weight:800;background:#F2C65C;border-color:#1F2A44;color:#1F2A44}.obk .cka-bal-b.in{min-width:44px;height:44px;min-height:44px;padding:0 6px}.obk .cka-bal-b.used{opacity:.3}' +
+    '.cka-bal-hang>i{display:block;flex:1 1 auto;min-height:8px;width:70%;border:2px solid #6B4F2A;border-bottom:0;border-radius:40% 40% 0 0 / 100% 100% 0 0}' +
+    '.cka-bal-pan{width:100%;min-height:58px;display:flex;flex-wrap:wrap;align-content:flex-end;gap:4px 6px;align-items:flex-end;justify-content:center;padding:5px;border:3px solid #6B4F2A;border-top-width:4px;border-radius:0 0 40px 40px;background:#FFF6E0;box-sizing:border-box}' +
+    '.cka-bal-w{min-width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;border-radius:9px;background:#8DB4F2;border:2px solid #1F2A44;font:800 20px/1 system-ui,sans-serif;color:#1F2A44;box-sizing:border-box}' +
+    '.cka-bal-cup{min-width:52px;min-height:46px;display:inline-flex;gap:4px;align-items:center;justify-content:center;padding:2px;border:3px dashed #3B6FD8;border-radius:12px;background:#fff;box-sizing:border-box}.cka-bal-cup.full{border-style:solid}' +
+    '.cka-bal-q{font:900 24px/1 system-ui,sans-serif;color:#3B6FD8}' +
+    '.obk .cka-bal-b{min-width:52px}.obk .cka-bal-b.in{min-width:44px;width:44px;height:44px;padding:0;font-size:20px}.obk .cka-bal-b.used{opacity:.3}' +
     '.cka-bal-pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}' +
-    '.cka-bal-eq{margin:0;text-align:center;font:800 24px/1.15 system-ui,sans-serif;color:#1F2A44}.cka-bal-eq i{font-style:normal;color:#3B6FD8;margin:0 4px}.cka-bal-eq b.q,.cka-bal-eq b.cup{display:inline-block;min-width:38px;border-bottom:3px solid #3B6FD8;color:#3B6FD8}' +
+    '.cka-bal-eq{margin:0;text-align:center;font:800 24px/1.15 system-ui,sans-serif;color:#1F2A44}.cka-bal-eq i{display:inline-block;min-width:28px;font-style:normal;margin:0 4px}.cka-bal-eq i.eq{color:#3B6FD8}.cka-bal-eq i.ne{color:#C0392B}' +
+    '.cka-bal-eq i.ask{color:#7A8499;border:2px solid #C9CFDA;border-radius:8px;font-size:18px;line-height:24px}' +
+    '.cka-bal-eq b.q,.cka-bal-eq b.cup{display:inline-block;min-width:34px;border-bottom:3px solid #3B6FD8;color:#3B6FD8}' +
+    '.cka-bal-tell{margin:0;min-height:1.3em;text-align:center;font-weight:800;font-size:17px;color:#B4471F}.cka-bal-tell.ok{color:#1E8E4E}' +
     '.cka-bal.level .cka-bal-pan{background:#E6F7EC}' +
     '@media (prefers-reduced-motion:reduce){.cka-bal-beam,.cka-bal-hang{transition:none}}' +
-    '@media (max-width:480px){.cka-bal{height:170px}.cka-bal-beam{left:23%;right:23%}.cka-bal-hang{width:40vw}.cka-bal-hang>i{height:22px}.cka-bal-pan{height:60px;padding:4px}.cka-bal-w{min-width:44px;height:44px;font-size:20px}.cka-bal-eq{font-size:22px}.cka-bal-stand::after{left:-40px;right:-40px}}';
+    '@media (max-width:480px){.cka-bal{height:146px}.cka-bal-beam{left:23%;right:23%}.cka-bal-hang{width:40vw;height:112px}.cka-bal-pan{padding:4px}.cka-bal-eq{font-size:22px}.cka-bal-tell{font-size:15px}.cka-bal-stand::after{left:-40px;right:-40px}}';
   /* ---------- barmodel: he builds the bar model for a word problem, then solves (KIT-WISHLIST line 6, kit-4, HoS 2026-11-29) ----------
      {type:'barmodel', story:'Avi has 24 stickers. Moshe has 15 more than Avi. How many does Moshe have?', shape:'compare', vals:{small:24, diff:15}, ask:'big', unit:'stickers', names:{big:'Moshe', small:'Avi'}}
      shapes and their three places: join (part, part2, whole) · compare (big, small, diff) · times (small, times, big: big = small × times).
