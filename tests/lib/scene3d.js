@@ -27,7 +27,6 @@ module.exports = async function (pg) {
     const app = document.getElementById('app'), FIX = 'MATH.PV.L03.02', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
     const base = { band: 'B23', pic: '🧊', today: 'Kit test lesson', why: 'Testing the 3D models.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
     const cloze = { type: 'cloze', t: 'A box has six ___.', o: ['faces', 'wheels'], a: 'faces' }, order = { type: 'order', steps: ['Cover the floor.', 'Stack the layers.', 'Count the cubes.'] };
-    const camT = () => { const c = app.querySelector('.s3-cam'); return c ? c.style.transform : ''; };
     for (let i = 0; i < A3.length; i++) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: [Object.assign({}, A3[i]), Object.assign({}, cloze)], your: [Object.assign({}, A3[(i + 1) % A3.length]), Object.assign({}, order), Object.assign({}, cloze)] });
       A.overlay = null; A.play = null; A.res = null; SRV.token = 't'; SRV.states = {}; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.view = 'hub'; render();
@@ -66,7 +65,8 @@ module.exports = async function (pg) {
                 if (k.s.misses !== m0) { err = tag + ': a right number that needs a trade was counted as a miss'; break; }
                 if (!/trade/i.test(k.s.msg || '')) { err = tag + ': no "trade" nudge (got "' + k.s.msg + '")'; break; } out.did.trade = 1; }
               /* the arrows turn it, and a drag turns it without counting as a tap */
-              if (!out.did.turn) { const t0 = camT(); app.querySelector('[data-obk=turn][data-k=r]').click(); await sleep(60); if (camT() === t0) { err = tag + ': the right arrow did not turn the model'; break; } out.did.turn = 1; }
+              if (!out.did.turn) { const ry0 = k.s.ry; app.querySelector('[data-obk=turn][data-k=r]').click(); await sleep(60); const c = app.querySelector('.s3-cam');
+                if (k.s.ry !== ry0 + 45 || !c || c.getAttribute('data-s3to') !== 'rotateX(' + k.s.rx + 'deg) rotateY(' + k.s.ry + 'deg)') { err = tag + ': the right arrow did not turn the model'; break; } out.did.turn = 1; }
               if (!out.did.drag && d.model === 'box') { const stg = app.querySelector('[data-s3-stage]'), f = app.querySelector('.s3-face'), b = stg.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, ry0 = k.s.ry, m0 = k.s.misses, lit0 = JSON.stringify(k.s.lit) + k.s.sel;
                 const ev = (t, dx) => stg.dispatchEvent(new PointerEvent(t, { clientX: x + dx, clientY: y, bubbles: true, pointerId: 9, isPrimary: true }));
                 ev('pointerdown', 0); ev('pointermove', 30); ev('pointermove', 80); ev('pointerup', 80); f.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x + 80, clientY: y })); await sleep(30);
