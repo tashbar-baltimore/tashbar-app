@@ -586,11 +586,12 @@
     mine: function (d, s) { return d.start ? S(s.text).replace(/^\s+/, '') : S(s.text); },
     view: function (d, s, c) { var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
       var h = '<div class="cka-wr">';
-      if (P.length) h += '<div class="cka-wrp"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
+      if (P.length && !s.over) h += '<div class="cka-wrp"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
       if (s.over) {
         h += '<div class="cka-out lit cka-snap" role="status"><b class="cka-wrt">' + (s.solved ? 'Here is one good way' : 'Your ' + E(d.what || 'answer')) + '</b>' + E(s.solved ? d.model : full) + '</div>';
         if (!s.solved && wrWords(full).join(' ') !== wrWords(d.model).join(' ')) h += '<div class="cka-wrm"><b class="cka-wrt">Another good way</b>' + E(d.model) + '</div>';
         return h + '</div>'; }
+      if (s.tip) h += '<p class="cka-wrtip">💡 ' + E(s.tip) + '</p>';   /* on a phone the lesson\'s own message sits below the fold: the tip shows by the box too */
       h += '<label class="cka-wrbox' + (s.bad ? ' cka-shake' : '') + '">' + (d.start ? '<span class="cka-wrs">' + E(d.start) + '</span>' : '') +
         '<textarea class="cka-wrin" rows="' + rows + '" spellcheck="true" autocomplete="off" aria-label="' + E('Your ' + (d.what || 'answer')) + '" placeholder="' + (c.guided || c.hint ? 'Type here…' : '') + '">' + E(s.text) + '</textarea></label>';
       h += '<div class="cka-wrbar"><span class="cka-wrn' + (good ? ' ok' : '') + '" aria-live="polite">' + n + ' word' + (n === 1 ? '' : 's') + ' <small>(' + wrMin(d) + ' to ' + wrMax(d) + ')</small></span>' +
@@ -612,7 +613,7 @@
       if (s.focus) { s.focus = false; try { box.focus(); box.setSelectionRange(box.value.length, box.value.length); } catch (e) {} } },
     ready: function (d, s) { return wrCount(T.write.mine(d, s)) >= 1 && wrCount(wrFull(d, s.text)) >= wrMin(d); },
     judge: function (d, s) { var full = wrFull(d, s.text); if (!wrCount(T.write.mine(d, s))) return { soft: true, msg: 'Type your ' + S(d.what || 'answer') + ' first.' };
-      var m = wrCheck(d, full); if (!m) return { ok: true }; s.bad = true; s.focus = true; return { ok: false, msg: m }; },
+      var m = wrCheck(d, full); if (!m) return { ok: true }; s.bad = true; s.focus = true; s.tip = m; return { ok: false, msg: m }; },
     solve: function (d, s) { s.text = d.start ? S(d.model).trim().slice(S(d.start).trim().length).trim() : S(d.model); }
   };
   CSS += '.cka-wr{width:100%;max-width:680px;margin:0 auto;display:grid;gap:10px}' +
@@ -620,12 +621,14 @@
     '.cka-wrbox{display:block;border-radius:16px;background:#fff;border:3px solid #9DB7E8;padding:10px 14px;text-align:left;cursor:text}.cka-wrbox:focus-within{border-color:#2F5FB3;box-shadow:0 0 0 4px rgba(47,95,179,.18)}' +
     '.cka-wrs{display:inline-block;font-weight:800;font-size:20px;color:#2A55B0;margin:0 0 4px}' +
     '.cka-wrin{all:unset;box-sizing:border-box;display:block;width:100%;min-height:48px;font-family:inherit;font-weight:600;font-size:21px;line-height:1.5;color:#1F2A44;white-space:pre-wrap;overflow-wrap:anywhere;resize:none}' +
-    '.cka-wrin::placeholder{color:#9AA6BA}' +
+    '.cka-wrin::placeholder{color:#9AA6BA}.cka-wrin:focus,.cka-wrin:focus-visible{outline:none !important;box-shadow:none !important}' +
     '.cka-wrbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}' +
     '.cka-wrn{font-weight:800;font-size:17px;color:#6B7890}.cka-wrn small{font-weight:600;font-size:14px}.cka-wrn.ok{color:#0E7A4F}' +
     '.cka-wrbank{margin:0}.cka-wrbank .obk-tile{font-size:calc(var(--fs) * 1.05)}' +
     '.cka-wrt{display:block;font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4B5B78;margin-bottom:4px}' +
     '.cka-wrm{max-width:640px;width:100%;margin:0 auto;box-sizing:border-box;padding:12px 16px;border-radius:14px;background:#EAF1FF;border:2px solid #9DB7E8;font-weight:600;font-size:19px;line-height:1.45;text-align:left;color:#1F2A44}' +
+    '.cka-wrtip{display:none;margin:0;padding:8px 12px;border-radius:12px;background:#FFF8E6;border:2px solid #F2D58A;font-weight:700;font-size:17px;line-height:1.4;color:#5B4708;text-align:left}' +
+    '@media (max-width:700px){.cka-wrtip{display:block}}' +
     '@media (max-width:480px){.cka-wrin{font-size:19px}.cka-wrp{font-size:17px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
