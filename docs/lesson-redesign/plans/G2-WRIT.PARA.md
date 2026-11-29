@@ -212,3 +212,8 @@ Suggested points also taken: .04 Try 1 two sentences start with "Abba" (not solv
 Not taken (noted): .05 Try 3 stays a cloze (the unit's retrieval of .04 in one quick tap; .05 already has 2 real making screens); .15 edit shows the letter on one line (kit limit; the layout is taught by label and order).
 
 **Builder's own check after the fixes (2026-11-29):** all five `write` activities loaded into the real kit (`T.write.err`, then the kit's own check on each answer): every model passes; 38 test answers behave as planned (fair answers pass, e.g. "He makes sure his stuff has no chametz.", "I want a picture of the Kosel please."; copies, questions, off-topic and made-up proof are refused). A9: no second plan review is needed for wording; the lesson review comes after the build.
+
+## Built: batch 1 changes after review (.04, .05, .06)
+- The lessons live in `src/U_G2_WRIT_PARA.html` (master prompt 4.2, one file per unit). `src/CoreDataW131.html` keeps only the .05 check-option fix.
+- Lesson review round 1 and round 2 fixes: fair `write` keys (a question cannot pass as a topic sentence; an off-topic "we went to the park" cannot pass as a mishloach manos detail; good closings with "enjoy", "can not wait" or no feeling word now pass); balanced .05 check options using the reasons the lesson teaches; hooks fit above the fold.
+- Bored-boy fixes: .04 learn 3 is the unit's one "Who's right?" (Savta's Pesach kitchen) instead of a third sort; the .05 "Who's right?" was dropped (never two in a row); .04 has a chant instead of a move (moves stay in .05 and .06); fewer "covers all" and "Ask:" lines; Abba, Bubby and Zeidy no longer repeat across lessons.
