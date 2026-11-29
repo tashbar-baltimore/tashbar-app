@@ -389,12 +389,12 @@
       oops:{ q:'The two tellings differ. Does that mean one boy is lying?', wrong:'Yes, if they differ, one must be lying.', right:'No. Each tells what he noticed. Both can be true.', why:'Accounts often differ because each teller sees and feels different things.' },
       ways:['real book (the Reader)','compare two accounts','worked example','Mistake Detective','tap the reason','evidence in the text'],
       done:'You finished the whole book, and you can compare accounts! Tell your chavrusa: what would you have done on the mountain?',
-      board:{ one:'To compare two accounts: find what both agree on, find what only one tells, then ask why they differ.', activity:'Two-column chart: the class lists what the newspaper and Tzvi Hirsch agree on, and what only one tells, then circles the line that was wrong and why.', mistakes:['Thinking different accounts mean someone is lying','Believing the more exciting account','Comparing only what is the same and missing what differs'] },
+      board:{ one:'To compare two accounts: find what both agree on, find what only one tells, then ask why they differ.', activity:'Three-column chart: the class lists what only the newspaper tells, what both agree on, and what only Tzvi Hirsch tells, then circles the line that was wrong and why.', mistakes:['Thinking different accounts mean someone is lying','Believing the more exciting account','Comparing only what is the same and missing what differs'] },
       do:[
         {type:'read', text:'C45.B2.10', say:'Open the book. Read the last chapter.', how:TELL},
-        {type:'organizer', shape:'compare', title:'Two accounts of one night', cols:['Only the newspaper','Both agree','Only Tzvi Hirsch'], rows:['What it tells'],
-          cards:['They wandered for miles','Two boys were lost and found','He ran after his cap without thinking'],
-          say:'Fill in the chart. Who tells each line?', how:'Is it in both accounts, or in only one? Tap a line, then its box.',
+        {type:'organizer', shape:'compare', title:'Two accounts of one event', cols:['Only the newspaper','Both agree','Only Tzvi Hirsch'], rows:['What happened','All night long'],
+          cards:['A drone found them','Two boys were lost and found','He ran after his cap without thinking','They wandered for miles','They were out all night','They stayed in one spot'],
+          say:'Fill in the chart. Who tells each card?', how:'Is it in both accounts, or in only one? Tap a card, then its box.',
           why:{q:'Why does only Tzvi Hirsch know about the cap?', o:['He was there and did it himself','The newspaper hid it','It is not true'], a:'He was there and did it himself'}}],
       your:[
         {type:'sort', mis:true, bins:['Fair way to compare','Mistake in comparing'], cards:[['Find what both accounts say',0],['Ask who was there',0],['They differ, so one must be lying',1],['The exciting one must be true',1]],
