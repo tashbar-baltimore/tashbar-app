@@ -58,3 +58,12 @@ Correct and clear 1 (write keys; the count card drew exactly the answer), progre
 - Learn 4: the count card drew exactly 3 Xs (the answer). It is now a findall over Hillel's six sticks ("A: 2 feet", "B: 3 feet", ...): he taps every stick longer than 2 feet, and the How names the mistake ("A 2-foot stick is not longer than 2").
 - Learn 5: the move pointed at a graph not on screen; now "Hold up one hand: one 🪵 is 5 logs! Two hands: 10. Keep counting by 5s!"
 - Noted for the coordinator, not changed here: on one check screen the generator's star rows can run together in the big-picture style (src/Shine.html / QuestPage .tlpic); the same branch shows correctly on another screen.
+
+## Moved to its own unit file (master prompt 4.2)
+The lesson now lives in `src/U_G3_MATH_STAT.html` (`L()`), not in `src/OneBiteDataMath.html`. The player fix (a Try it picture drawn twice) is its own pull request (#791), and so is the check fix below (#795).
+
+## Lesson review round 3 (a new fresh agent; the last round, A9)
+Correct and clear 2, progression, taught-then-asked, fun 3, the rest 4; every answer key right. Fixed after round 3:
+- Write: the trap "are not" caught a true sentence ("6 sticks are longer than 3 feet and 2 are not."): now only "6 are not"; the trap "3 or 4" caught "3½ or 4" (the kit drops ½): removed (a false "3 or 4 feet" still fails, with "Use the words longer than 3 feet."); "at least 3 1/2" counts. Re-tested.
+- Check question (branches 0-2): the key line sat below the fold on a Chromebook's first view: the generator now puts "Key: ..." first (#795, packs/MathMore.html and its TL_PACKS line).
+Points that stay at 3, and why (no hold, master prompt 4.1/4.2): progression and taught-then-asked (how many more is taught by the Who's right and the key, and key 10 only in Done; the generator's line-plot branch draws rows of ✖️ and writes 3½, while the lesson's plot is a number line with 3 1/2: same idea, a different picture); fun (calm practice). Kit limits: "longer then 3 feet" and "3 1/2 feet and longer" get the tip "Use the words longer than 3 feet" (the checker splits at "then" and "and").
