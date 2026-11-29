@@ -81,7 +81,7 @@ module.exports = async function (pg) {
         if (whos + Y.filter(a => a && a.mis === true).length > 1) v.push('judge');
         if (new Set(Y.map(ty)).size < Y.length) v.push('kinds2');
         if (all.filter(a => ty(a) === 'sort' || ty(a) === 'match').length > 1) v.push('sortmatch');
-        if (all.filter(a => R2_MAKE.indexOf(ty(a)) >= 0).length < 2) v.push('make');
+        if (all.filter(a => R2_MAKE.indexOf(ty(a)) >= 0 && !(ty(a) === 'scene3d' && a.model === 'box')).length < 2) v.push('make');   /* the 3D box tasks are finding, not making */
         if (!L.some(c => c && (c.m || (c.act && R2_VISUAL.indexOf(c.act.type) >= 0)))) v.push('visual');
         const set2 = id.replace(/\.\d+$/, ''); (r2Sets[set2] = r2Sets[set2] || []).push(id); }
       const set = id.replace(/\.\d+$/, ''); (nfSets[set] = nfSets[set] || []).push(id);

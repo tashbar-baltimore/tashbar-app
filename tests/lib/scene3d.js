@@ -2,7 +2,7 @@
    Every model and task plays to "mastered": the box (a face, then its twin; unfold to the net, then the twin of the glowing face), volume (build v cubes,
    then Check) and 3D place-value blocks (trade, break). Wrong moves are misses whose message says what to look at; two misses show the answer with a
    matching picture and note. Bad data is refused (equal sides, a start that is already the answer...). The arrows and a drag turn the model, and a drag
-   is never taken as a tap; the advice after a miss stays while he turns. No sideways scroll; every control is 44 px or more and above the Check bar
+   is never taken as a tap; the advice after a miss stays while he turns (box, volume, blocks). No sideways scroll; every control is 44 px or more and above the Check bar
    without scrolling, at both sizes; every face, turned toward him, is 44 px or more on screen and is the thing under his finger; Enter on a face works
    and keeps focus; a right number that still needs a trade is a nudge, not a miss; with reduce-motion the box opens with no animation. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
 module.exports = async function (pg) {
@@ -89,12 +89,12 @@ module.exports = async function (pg) {
               if (d.model === 'volume' && (s0.layers * d.l * d.w !== d.v || note.indexOf(String(d.v)) < 0)) { err = 'volume: after two misses the picture or note does not show ' + d.v + ' cubes (note "' + note + '")'; break; }
               if (d.model === 'blocks' && (s0.h * 100 + s0.t * 10 + s0.o !== d.n || s0.t > 9 || s0.o > 9 || note.indexOf(String(d.n)) < 0)) { err = 'blocks: after two misses the picture or note does not show ' + d.n + ' (note "' + note + '")'; break; }
               out.did['solved-' + d.model] = 1; }
-            else { const m = s0.msg || '', need = d.model === 'box' ? /\d by \d/ : d.model === 'volume' ? new RegExp('each layer has ' + d.l * d.w) : s0.o >= 10 || s0.t >= 10 ? /trade/i : /how many/i;
+            else { const m = s0.msg || '', need = d.model === 'box' ? /\d by \d/ : d.model === 'volume' ? new RegExp('each layer has ' + d.l * d.w) : s0.o >= 10 || s0.t >= 10 ? /trade|too many/i : /what digit/i;
               if (/trade/i.test(m) && d.model === 'blocks') out.did.tradeMiss = 1;
               if (!/look/i.test(m) || !need.test(m)) { err = d.model + ': the miss message does not say what to look at (got "' + m + '")'; break; } }
-            /* the advice stays while he turns the box to follow it */
-            if (d.model === 'box' && !s0.over && !out.did.keep) { app.querySelector('[data-obk=turn][data-k=l]').click(); await sleep(30); const nt = (app.querySelector('.s3-note') || {}).textContent || '';
-              if (nt.indexOf('Look') < 0) { err = 'box: the advice vanished when he turned the box (note "' + nt + '")'; break; } out.did.keep = 1; } }
+            /* the advice stays while he turns the model to follow it */
+            if (!s0.over && !out.did['keep-' + d.model] && app.querySelector('[data-obk=turn][data-k=l]')) { out.did['keep-' + d.model] = 1; app.querySelector('[data-obk=turn][data-k=l]').click(); await sleep(30); const nt = (app.querySelector('.s3-note') || {}).textContent || '';
+              if (nt.indexOf('Look') < 0) { err = d.model + ': the advice vanished when he turned the model (note "' + nt + '")'; break; } } }
           /* controls that appear later (trade, break, open) are checked too: 44 px and above the Check bar */
           if (d.type === 'scene3d' && k.s === s0 && !s0.over) { const sig = [...app.querySelectorAll('.obk button[data-obk]')].map(b => b.getAttribute('data-obk') + b.getAttribute('data-k')).join();
             if (sig !== sig0) { await sleep(360); const ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
@@ -132,7 +132,7 @@ module.exports = async function (pg) {
     if (rm) r.bad.push(rm); } catch (e) { r.bad.push('reduce-motion check crashed: ' + String(e).slice(0, 200)); }
   try { await pg.emulateMedia({ reducedMotion: null }); } catch (e) {}
   r.bad.forEach(b => fails.push('scene3d: ' + b));
-  const missing = ['box:faces', 'box:unfold', 'volume:make', 'blocks:build'].filter(k => !r.seen[k]).concat(['turn', 'drag', 'brk', 'trade', 'solved-volume', 'solved-blocks', 'reach', 'keys', 'keep', 'later', 'net', 'tradeMiss'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
+  const missing = ['box:faces', 'box:unfold', 'volume:make', 'blocks:build'].filter(k => !r.seen[k]).concat(['turn', 'drag', 'brk', 'trade', 'solved-volume', 'solved-blocks', 'reach', 'keys', 'keep-box', 'keep-volume', 'keep-blocks', 'later', 'net', 'tradeMiss'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
   if (missing.length) fails.push('scene3d: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('scene3d (3D models): the box (face and twin; unfold to its net, find the twin), volume (build v cubes) and 3D blocks (trade, break) play by tap to "mastered"; arrows and drag turn it; misses say what to look at; two misses show the answer; bad data refused');
   return { fails, oks };

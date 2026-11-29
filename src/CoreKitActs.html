@@ -578,7 +578,7 @@
   function s3Face(d, s, c, f, sty, key, to, kids) { var dm = s3Dims(d, f), tw = s.step === 'twin';
     var lit = !!(s.lit[f] || (tw && f === s.glow)), glow = tw && f === s.glow, sized = lit;
     var sel = d.task === 'faces' && s.sel === f;
-    if (sel) { lit = true; glow = true; }
+    if (sel) { lit = true; glow = true; sized = true; }
     var hint = c.hint && (d.task === 'faces' ? !!s.sel && f === S3_TWIN[s.sel] : tw && f === S3_TWIN[s.glow]);   /* a hint for this pair only, never a free ride */
     var ac = tw && (f === 'left' || f === 'right') ? [dm[1], dm[0]] : dm, lab = sized ? '<span class="s3-lab">' + ac[0] + ' × ' + ac[1] + '</span>' : '';   /* the open net reads across × down */
     var from = key && s.tf[key] != null ? s.tf[key] : to;
@@ -651,16 +651,17 @@
     html = s3Stage(d, s, '<div class="s3-model" style="transform:translate3d(' + px(-0.6 * U) + ',' + px(phone ? -1.5 * U : S3.trades(d, s, c) ? -0.8 * U : 1.5 * U) + ',0px)">' + h + '</div>',
       pl(s.h, 'hundred', 'hundreds') + ', ' + pl(s.t, 'ten', 'tens') + ' and ' + pl(s.o, 'one', 'ones'), c, S3.trades(d, s, c), guide);
     var want = { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 };
-    html += '<div class="s3-places">' + S3_PL.map(function (p) { var n = s[p[0]], hp = (c.hint || s.misses > 0) && s.o < 10 && s.t < 10 && n !== want[p[0]];   /* with 10 or more in a place, only the trade button pulses */
+    html += '<div class="s3-places">' + S3_PL.map(function (p) { var n = s[p[0]], hp = (c.hint || s.misses > 0) && !s3Trade(s) && n !== want[p[0]];   /* while a trade is possible, only the trade button pulses */
       return '<div class="s3-pl s3-pl-' + p[0] + '"><b>' + p[1] + '</b><span class="n">' + n + '</span><span class="pm">' +
         '<button type="button" class="obk-btn s3-pm' + (hp && n > want[p[0]] ? ' obk-pulse' : '') + '" data-obk="rm" data-k="' + p[0] + '" aria-label="Take away ' + p[2] + '"' + (n ? '' : ' disabled') + '>−</button>' +
         '<button type="button" class="obk-btn s3-pm' + (hp && n < want[p[0]] ? ' obk-pulse' : '') + '" data-obk="add" data-k="' + p[0] + '" aria-label="Add ' + p[2] + '"' + (n >= p[3] ? ' disabled' : '') + '>+</button></span></div>'; }).join('') + '</div>';
     return html; };
   /* trade and break sit on the mat itself (bottom of the stage), so they never fall under the Check bar */
+  function s3Trade(s) { return s.o >= 10 && s.t < 19 ? 'o' : s.t >= 10 && s.h < 9 ? 't' : ''; }   /* a trade he can make right now */
   S3.trades = function (d, s, c) { var tb = '', bt = function (a, k, txt, lab, pulse) { return '<button type="button" class="obk-btn' + (pulse ? ' obk-pulse' : '') + '" data-obk="' + a + '" data-k="' + k + '" aria-label="' + lab + '">' + txt + '</button>'; };
     var hx = c.hint || s.misses > 0;
     if (s.o >= 10 && s.t < 19) tb += bt('trade', 'o', 'Trade 10 ones', 'Trade 10 ones for a ten', hx);
-    if (s.t >= 10 && s.h < 9) tb += bt('trade', 't', 'Trade 10 tens', 'Trade 10 tens for a hundred', hx && !(s.o >= 10 && s.t < 19));
+    if (s.t >= 10 && s.h < 9) tb += bt('trade', 't', 'Trade 10 tens', 'Trade 10 tens for a hundred', hx && s3Trade(s) === 't');
     var one = (W.innerWidth || 800) < 600;   /* on a phone the mat is small: one button at a time, trades first */
     if (d.brk && s.t > 0 && s.o <= 9 && !(one && tb)) tb += bt('break', 't', 'Break a ten', 'Break a ten into 10 ones');
     if (d.brk && s.h > 0 && s.t <= 9 && !(one && tb)) tb += bt('break', 'h', 'Break a hundred', 'Break a hundred into 10 tens');
@@ -709,7 +710,7 @@
     how: function (d) { if (d.model === 'box') return d.task === 'faces' ? 'A twin is the same size, on the other side. Use the arrows to turn the box.'
         : 'Tap Open the box and watch it lie flat. Then tap the face the same size as the glowing one.';
       if (d.model === 'volume') return 'Cover the floor with rows. Every layer has the same number of cubes. Stack layers, then tap Check.';
-      return 'A hundred is a flat of 10 tens. A ten is a rod of 10 ones. Ten ones snap into a ten.'; },
+      return 'Tap + or − under each place. Ten ones snap into a ten: tap Trade. Then tap Check.'; },
     label: function (d) { return d.model === 'box' ? 'In 3D: a ' + d.l + ' × ' + d.w + ' × ' + d.h + ' box (' + d.task + ')' : d.model === 'volume' ? 'In 3D: volume, ' + d.v + ' cubes' : 'In 3D: build ' + d.n; },
     view: function (d, s, c) { return S3[d.model](d, s, c || {}); },
     tap: function (d, s, a, k, drop, c) { if (a !== 'turn' && s.dragEnd && Date.now() - s.dragEnd < 400) { if (s.keep) s.note = s.keep; return; }   /* the click that ends a drag is not a tap */
@@ -717,16 +718,18 @@
       if (a === 'turn') { if (k === 'l') s.ry -= 45; else if (k === 'r') s.ry += 45; else if (k === 'u') s.rx = Math.max(-80, s.rx - 30); else if (k === 'd') s.rx = Math.min(70, s.rx + 30); return; }
       return S3[d.model + 'Tap'](d, s, a, k, c || {}); },
     ready: function (d, s) { if (d.model === 'volume') return s.layers > 0 && s.rows === 0; if (d.model === 'blocks') return s.h + s.t + s.o > 0; return false; },
-    judge: function (d, s) {
+    judge: function (d, s) { var r = T.scene3d.judge0(d, s); s.keep = r.ok ? '' : r.msg; return r; },   /* the advice stays while he turns the model (kitTap clears msg) */
+    judge0: function (d, s) {
       if (d.model === 'volume') { var per = d.l * d.w, got = s.layers * per;
         if (got === d.v) { s.note = '*' + s.layers + ' layers* of ' + per + ' = *' + d.v + ' cubes*.'; return { ok: true }; }
         s.note = ''; return { ok: false, msg: got < d.v ? 'Not enough yet. Look: each layer has ' + per + ' cubes. Count by ' + per + 's, then add a layer.' : 'Too many. Look: each layer has ' + per + ' cubes. Count by ' + per + 's, then take a layer off.' }; }
-      var v = s.h * 100 + s.t * 10 + s.o; s.note = '';
+      var v = s.h * 100 + s.t * 10 + s.o, tr = s3Trade(s); s.note = '';
       if (v === d.n && s.o < 10 && s.t < 10) return { ok: true };
-      if (v === d.n) return { ok: false, soft: true, msg: 'Yes, that is ' + d.n + '! Now look: ' + (s.o >= 10 && s.t < 19 ? 'trade 10 ones for 1 ten.' : s.t >= 10 && s.h < 9 ? 'trade 10 tens for 1 hundred.' : 'make each place 9 or less.') };
-      if (s.o < 10 && s.t < 10) { var w2 = { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 }, P = S3_PL.filter(function (p) { return s[p[0]] !== w2[p[0]]; })[0];
-        return { ok: false, msg: 'Look at your ' + P[1].toLowerCase() + '. How many ' + P[1].toLowerCase() + ' are in ' + d.n + '?' }; }
-      return { ok: false, msg: s.o >= 10 && s.t < 19 ? 'Look: you have ' + s.o + ' ones. Trade 10 ones for a ten first.' : 'Look: you have ' + s.t + ' tens. Trade 10 tens for a hundred first.' }; },
+      if (v === d.n) return { ok: false, soft: true, msg: 'Yes, that is ' + d.n + '! Now look: ' + (tr === 'o' ? 'trade 10 ones for 1 ten.' : 'trade 10 tens for 1 hundred.') };
+      if (tr) return { ok: false, msg: tr === 'o' ? 'Look: you have ' + s.o + ' ones. Trade 10 ones for a ten first.' : 'Look: you have ' + s.t + ' tens. Trade 10 tens for a hundred first.' };
+      var w2 = { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 }, P = S3_PL.filter(function (p) { return s[p[0]] !== w2[p[0]]; })[0], nm = P[1].toLowerCase();
+      if (s[P[0]] > 9) return { ok: false, msg: 'Look at your ' + nm + ': ' + s[P[0]] + ' is too many. Take some away.' };
+      return { ok: false, msg: 'Look at your ' + nm + '. What digit is in the ' + nm + ' place of ' + d.n + '?' }; },
     solve: function (d, s) { s.bad = ''; s.newKey = '';
       if (d.model === 'box') { S3_FACES.forEach(function (f) { s.lit[f] = 1; }); s.sel = ''; s.note = 'Each face has a *twin*: the same size, on the other side.';
         if (d.task === 'unfold') { s.fold = { front: 0, back: 0, left: 0, right: 0, top: 0 }; s.step = 'twin'; s.rx = -74; s.ry = 0; } }
