@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson screen mockup</title>
+<style>
+:root{--ink:#16213A;--soft:#4A5672;--key:#B4470F;--keybg:#FFE3C2;--go:#1A8F5A;--go2:#137148;--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.5);--edge:rgba(255,255,255,.9);--line:rgba(22,33,58,.10);--blue:#2F5FD0;
+  --t-read:clamp(22px,1.25vw + 10px,28px);--t-job:clamp(23px,1.4vw + 10px,30px);--t-label:18px;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Nunito,Inter,system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 700px at 15% 10%,#FFE7C7 0%,transparent 60%),radial-gradient(900px 600px at 90% 90%,#D9E6FF 0%,transparent 60%),linear-gradient(160deg,#FFF6EA,#EEF3FF);
+  min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+/* a soft picture of the setting behind the glass (the bakery): big, blurred, quiet */
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.scene span{position:absolute;font-size:340px;filter:blur(14px) saturate(.9);opacity:.28}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1.5px solid var(--edge);box-shadow:0 10px 30px rgba(22,33,58,.10),inset 0 1px 0 #fff}
+/* TOP: one thin glass bar */
+.top{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:10px 18px;margin:12px 16px 0;border-radius:20px}
+.rb{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:20px;font-weight:800;color:var(--ink);display:grid;place-items:center}
+.rb.v{background:#5B47E0;color:#fff}
+.prog{flex:1;display:flex;align-items:center;gap:12px}
+.steps{display:flex;gap:6px;flex:1;max-width:420px}
+.steps i{flex:1;height:10px;border-radius:6px;background:rgba(22,33,58,.12)} .steps i.d{background:var(--go)} .steps i.n{background:#FF8A3D}
+.stage{font-size:18px;font-weight:900;white-space:nowrap}
+.coin{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;padding:8px 14px;border-radius:999px;background:rgba(255,236,170,.85);border:1.5px solid #F4D06F}
+.coin b{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFE680,#E3A21A);display:grid;place-items:center;font-size:14px;color:#7A4A00}
+/* MAIN: the two places */
+main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;padding:16px 16px 0;min-height:0}
+.read,.do{border-radius:28px;padding:26px 30px;display:flex;flex-direction:column;min-height:0}
+.read{justify-content:center;gap:18px}
+.do{background:rgba(232,240,255,.62);justify-content:center;align-items:center;gap:22px}
+.pic{font-size:64px;line-height:1}
+.story{font-size:var(--t-read);line-height:1.5;margin:0;font-weight:600}
+.story p{margin:0 0 6px}
+.story b{font-weight:900}
+.job{display:flex;gap:14px;align-items:flex-start;padding-top:18px;border-top:2px solid var(--line);font-size:var(--t-job);font-weight:900;line-height:1.35}
+.job .ic{flex:none;width:44px;height:44px;border-radius:14px;background:#FF8A3D;color:#fff;display:grid;place-items:center;font-size:22px}
+mark{background:var(--keybg);color:var(--key);padding:0 6px;border-radius:8px}
+.dolab{font-size:20px;font-weight:900;color:var(--soft);letter-spacing:.02em;margin:0}
+/* the bar model, big */
+.bars{width:100%;max-width:620px;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;height:76px;border-radius:16px;overflow:hidden;box-shadow:0 2px 0 rgba(22,33,58,.12)}
+.bar div{display:grid;place-items:center;font-size:30px;font-weight:900}
+.whole{background:#7FA3F0;color:#0E2A6B}
+.part1{background:#FFC65C;color:#6B3A00;flex:163}.part2{background:#fff;border:3px dashed #7FA3F0;color:#2F5FD0;flex:361}
+.cap{display:flex;justify-content:space-between;font-size:var(--t-label);font-weight:800;color:var(--soft)}
+.tiles{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.tile{min-width:120px;height:72px;padding:0 20px;border-radius:18px;background:#fff;border:2.5px solid #D7DEEC;box-shadow:0 4px 0 #D7DEEC;font-size:30px;font-weight:900;display:grid;place-items:center}
+.tile.on{border-color:var(--blue);box-shadow:0 4px 0 var(--blue);background:#EEF3FF}
+/* BOTTOM: one glass bar, same spot always */
+.foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px;padding:12px 14px;border-radius:22px}
+.help{height:60px;padding:0 24px;border-radius:18px;border:2px solid #D7DEEC;background:#fff;font-size:20px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px}
+.check{height:60px;min-width:280px;padding:0 34px;border-radius:18px;border:0;background:linear-gradient(#FFD04D,#F5B70F);box-shadow:0 5px 0 #C98F00;font-size:24px;font-weight:900;color:#3A2600}
+.check.wait{background:rgba(255,255,255,.7);box-shadow:none;border:2.5px dashed #C9D2E3;color:var(--soft);font-size:20px;font-weight:800}
+/* check question: the help steps, one at a time, big */
+.howbox{border-radius:20px;background:rgba(255,248,225,.85);border:2px solid #F4D06F;padding:18px 22px}
+.howbox h3{margin:0 0 10px;font-size:18px;letter-spacing:.06em;color:#8A5A00;display:flex;align-items:center;gap:10px}
+.howbox ol{margin:0;padding-left:1.3em;font-size:var(--t-read);line-height:1.45;font-weight:600}
+.howbox li{margin:0 0 8px}.howbox li.later{opacity:.35}
+.ans{display:flex;gap:14px;align-items:center}
+.ans input{width:240px;height:84px;border-radius:20px;border:3px solid var(--blue);font:900 40px Nunito,Inter,sans-serif;text-align:center;color:var(--ink);background:#fff}
+.ans .check{height:84px;min-width:170px}
+.ex{font-size:var(--t-label);color:var(--soft);font-weight:700;text-align:center;margin:0}
+.pad{display:grid;grid-template-columns:repeat(3,92px);gap:12px}
+.pad span{height:64px;border-radius:16px;background:#fff;box-shadow:0 4px 0 #D7DEEC;display:grid;place-items:center;font-size:30px;font-weight:900}
+.pad span.ok{background:#E6F6EE;box-shadow:0 4px 0 #9BD3B5;color:var(--go)}
+@media (max-width:700px){.pad{grid-template-columns:repeat(3,1fr);width:100%;gap:8px}.pad span{height:54px;font-size:26px}}
+/* learn: place value table */
+.pv{border-collapse:separate;border-spacing:10px;font-size:34px;font-weight:900}
+.pv th{font-size:20px;color:var(--soft);font-weight:900}
+.pv td{width:110px;height:76px;text-align:center;background:#fff;border-radius:16px;box-shadow:0 3px 0 #D7DEEC}
+.pv td.o{background:#FFE9D6;box-shadow:0 3px 0 #F3B98A}
+.pv td.l{background:none;box-shadow:none;color:var(--soft);font-size:26px;width:auto}
+.pv tr.sum td{background:#EEF3FF;box-shadow:0 3px 0 #BFD0F5;color:var(--blue)}
+.pv tr.sum td.q{border:3px dashed var(--blue);background:#fff}
+/* phone */
+@media (max-width:700px){
+  body{overflow:auto}
+  main{grid-template-columns:1fr;gap:12px;padding:10px 10px 0}
+  .read,.do{padding:18px 18px;border-radius:22px}
+  .top{margin:8px 8px 0;padding:8px 10px;gap:8px}.rb{width:44px;height:44px}.steps{display:none}.stage{font-size:16px}
+  .pic{font-size:44px}.story{font-size:21px}.job{font-size:22px;padding-top:12px}
+  .bar{height:60px}.bar div{font-size:24px}.tile{min-width:88px;height:60px;font-size:24px}
+  .foot{position:sticky;bottom:0;margin:10px 8px 8px}.help{height:56px;padding:0 16px;font-size:18px}.check{min-width:0;flex:1;height:56px;font-size:20px}
+  .ans input{width:150px;height:72px;font-size:34px}.ans .check{height:72px;min-width:110px}
+  .pv{font-size:26px;border-spacing:6px}.pv td{width:72px;height:60px}
+}
+</style></head><body>
+<div class="scene" id="scene"></div>
+<div class="top glass"><button class="rb">✕</button>
+  <div class="prog"><div class="steps" id="steps"></div><span class="stage" id="stage"></span></div>
+  <span class="coin"><b>$</b>$0.40</span><button class="rb v">🔊</button><button class="rb v">Aa</button></div>
+<main id="main"></main>
+<div class="foot glass" id="foot"></div>
+<script>
+const S={
+ try:{stage:'Try it · 2 of 3',dot:2,scene:['🥖','🍞'],
+  read:`<div class="pic">🥖</div><div class="story"><p>Bubby baked <b>524</b> rolls.</p><p>She sold <b>163</b>.</p><p>How many are left?</p></div>
+   <div class="job"><span class="ic">✋</span><span>Put the numbers on the bars. Then <mark>take away</mark>.</span></div>`,
+  do:`<p class="dolab">The whole: all the rolls she baked</p>
+   <div class="bars"><div class="bar"><div class="whole" style="flex:1">524</div></div>
+   <div class="bar"><div class="part1">163</div><div class="part2">?</div></div>
+   <div class="cap"><span>sold</span><span>left</span></div></div>
+   <div class="tiles"><span class="tile on">524</span><span class="tile">163</span><span class="tile">?</span></div>`,
+  foot:`<button class="help">👀 Need help?</button><button class="check wait">Fill the bars first</button>`},
+ learn:{stage:'Learn · 2 of 3',dot:1,scene:['🥖','🧁'],
+  read:`<div class="story"><p><b>Line up</b> the numbers:</p><p>hundreds, tens, ones.</p><p>Start at the <mark>ones</mark>.</p></div>
+   <div class="job"><span class="ic">✋</span><span>8 + 4 = 12 ones. <mark>Trade</mark> 10 ones for 1 ten.</span></div>`,
+  do:`<table class="pv"><tr><th></th><th>Hundreds</th><th>Tens</th><th>Ones</th></tr>
+   <tr><td class="l">368</td><td>3</td><td>6</td><td class="o">8</td></tr>
+   <tr><td class="l">+ 254</td><td>2</td><td>5</td><td class="o">4</td></tr>
+   <tr class="sum"><td class="l"></td><td class="q">?</td><td class="q">?</td><td>2</td></tr></table>
+   <p class="ex">The 1 new ten goes up to the tens.</p>`,
+  foot:`<button class="help">👀 Need help?</button><button class="check">Next</button>`},
+ check:{stage:'Show me · 1 of 3',dot:3,scene:['📚','📖'],
+  read:`<div class="pic">📚</div><div class="story"><p>Chaim read <b>17</b> pages.</p><p>Yossi read <b>13</b> more than Chaim.</p><p>How many pages did they read <mark>together</mark>?</p></div>
+   <div class="howbox"><h3>💡 HOW TO DO IT</h3><ol><li>Find Yossi's pages first.</li><li class="later">Then add both boys.</li></ol></div>`,
+  do:`<div class="ans"><input value="4" aria-label="Your answer"><button class="check">Check</button></div>
+   <div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(n=>'<span'+(n==='✓'?' class="ok"':'')+'>'+n+'</span>').join('')}</div>`,
+  foot:`<button class="help">👀 Show the next step</button><span></span>`}
+};
+const k=(location.hash||'#try').slice(1), s=S[k];
+document.getElementById('stage').textContent=s.stage;
+document.getElementById('steps').innerHTML=[0,1,2,3,4].map(i=>'<i class="'+(i<s.dot?'d':i===s.dot?'n':'')+'"></i>').join('');
+document.getElementById('main').innerHTML='<section class="read glass">'+s.read+'</section><section class="do glass">'+s.do+'</section>';
+document.getElementById('foot').innerHTML=s.foot;
+document.getElementById('scene').innerHTML='<span style="left:-60px;top:-40px">'+s.scene[0]+'</span><span style="right:-80px;bottom:-90px">'+s.scene[1]+'</span>';
+</script></body></html>
