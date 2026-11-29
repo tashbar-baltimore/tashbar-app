@@ -17,9 +17,9 @@
 ## Rows
 | Row | Grade | Unit (lessons) | Lessons | Round 1 | Status | Owner (session link) | Last update (UTC) | Where I am / pull requests |
 |---|---|---|---|---|---|---|---|---|
-| G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | CLAIMED | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 05:13 | Planning (branch claude/work-G2-MATH.GEO-1) |
+| G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 08:47 | Built; pull request #731 on hold for the HoS's look after 11 reviews (all answers right). Coordinator look 09:20: plays to mastered at both sizes, 0 errors, correct and warm; weak on making (mostly tap-to-judge) until the polygon and partition kit kinds exist |
 | G2-MATH.MEAS | 2 | MATH.MEAS.L03 | 4 | 0 | OPEN | | | |
-| G2-MATH.NUM | 2 | MATH.NUM.L03 | 2 | 0 | OPEN | | | |
+| G2-MATH.NUM | 2 | MATH.NUM.L03 | 2 | 0 | IN REVIEW | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 10:46 | Built; pull request #733 on hold for the HoS's look (3 reviews, all answers right; fun, thinking and variety scored 3). Coordinator look 12:20: both lessons reach mastered at both sizes, 0 errors; frog hop in both, order strip twice in L03.02 |
 | G2-MATH.OPS | 2 | MATH.OPS.L03 | 6 | 6 of 6 (UPGRADE) | OPEN | | | |
 | G2-MATH.PV | 2 | MATH.PV.L03 | 4 | 4 of 4 (UPGRADE) | SAMPLE (built by the HoS session; copy its quality) | | | |
 | G2-MATH.STAT | 2 | MATH.STAT.L03 | 1 | 0 | OPEN | | | |

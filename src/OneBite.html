@@ -96,6 +96,7 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='scene'){ return '<div class="ob-scene"><span class="ob-scene-e">'+E(m.e||'🏠')+'</span><p>'+E(m.t||'')+'</p></div>'; }
   if(m.type==='chant'){ return '<div class="ob-chant">'+(m.lines||[]).map(l=>'<p>🎵 '+E(l)+'</p>').join('')+'</div>'; }
   if(m.type==='move'){ return '<div class="ob-move"><span>🧍</span><p>'+E(m.t||'Stand up!')+'</p></div>'; }
+  if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
@@ -396,6 +397,7 @@ function actDone(p,ok){ const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s; s
   kit.n++; if(kit.list==='your') kit.streak=first?kit.streak+1:0;
   const L=CHEER[ob.bite.band]||CHEER.B23; s.cheer=ok?L[(at+kit.n)%L.length]:''; render(); if(ok&&ob.bite.band==='K1') say(s.cheer);
   /* a learn card: when he gets it, the next card comes by itself (he can also tap Next) */
+  if(d.win&&kit.list==='learn'){ setTimeout(()=>{ if(P()===p&&p.ob.kit===kit) say(d.win); },500); return; }   /* a learn card with a win line (the rule he just found) waits for Next and reads it to him */
   if(ok&&kit.list==='learn') setTimeout(()=>{ if(P()===p&&p.ob.stage==='learn'&&p.ob.kit===kit&&kit.s.over){ learnNext(p); render(); toCard(); autoSay(); } },1400); }
 function kitNext(p){ const ob=p.ob, kit=ob.kit; if(!kit||!kit.s||!kit.s.over) return;
   if(kit.list==='learn'){ learnNext(p); return; }
