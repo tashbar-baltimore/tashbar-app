@@ -257,7 +257,7 @@ Asked for (Esti, with the Head of School, 2026-11-27): "Delete all the old layer
 | 22 | `ycw-ic-lessons.png` | All my lessons | 1024 x 1024, TRANSPARENT | A glossy 3D icon: a neat stack of three books with blank colourful covers and a gold ribbon bookmark. |
 | 23 | `ycw-ic-arena.png` | Chavrusa Arena | 1024 x 1024, TRANSPARENT | A glossy 3D icon: a small round golden arena with two glowing podiums facing each other. |
 
-## Order YCB-5 (2026-11-29) · Independent Study: the quest board and the spring crystals · status: SENT
+## Order YCB-5 (2026-11-29) · Independent Study: the quest board and the spring crystals · status: ARRIVED 2026-11-29, in use
 Asked for (Esti, 2026-11-29): the crystal bucket made the papers hard to see and the words fall off it; instead, "the quest board, with the spring's crystals lighting up as he goes". Boys see "My bucket list" on a wooden quest board at the Bucket Spring; teachers keep "Buckets". Style and rules: the same as YCB-4 (no words, no people, no crosses: board planks one way only; TRANSPARENT PNGs).
 
 | # | File | Screen | Size | Prompt |

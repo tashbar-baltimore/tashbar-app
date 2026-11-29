@@ -234,8 +234,8 @@ body:has(.ycn) #app .tl-logo,body:has(.ycn) .hl2-logo{display:none!important}
 .ycn>.shk-bg{position:fixed;inset:0;z-index:0}
 .ycn>*:not(.shk-bg){position:relative;z-index:1}
 .ycn-top{display:flex;align-items:center;justify-content:center;gap:12px;max-width:1100px;margin:0 auto 14px;padding-right:96px}
-.ycn-plaque{display:inline-flex;text-align:center;max-width:min(680px,100%)}
-.ycn-plaque h2{margin:4px 0 0;font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.15;overflow-wrap:break-word}
+.ycn-plaque{display:inline-flex;flex:0 1 auto;justify-content:center;text-align:center;max-width:min(760px,100%);box-sizing:border-box}.ycn-plaque>div{min-width:0}
+.ycn-plaque h2{margin:4px 0 0;white-space:normal;font-size:clamp(20px,2.6vw,30px);font-weight:900;line-height:1.15;overflow-wrap:break-word}
 .ycn .ycw-ring{position:absolute;top:0;right:0}
 .ycn-board,.ycn-list{max-width:1100px;margin:0 auto}
 .ycn-why{margin:0 0 12px;font-size:17px;font-weight:600}
@@ -266,19 +266,21 @@ body:has(.ycn) #app .tl-logo,body:has(.ycn) .hl2-logo{display:none!important}
 .ycq-cr i{display:block;width:62%;height:86%;clip-path:polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%);background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(170,220,235,.75) 45%,rgba(120,185,210,.8));box-shadow:inset 0 0 12px rgba(255,255,255,.8)}
 .ycq-cr.lit i{background:linear-gradient(160deg,#FFFBE8,#7FE7FF 40%,#FFC64A);filter:drop-shadow(0 0 14px rgba(255,210,80,.95))}
 .ycq-cr.lit{transform:translateY(-4px)}
+.ycq-cr.lit img{filter:drop-shadow(0 0 14px rgba(255,205,80,.95)) drop-shadow(0 6px 8px rgba(0,60,80,.25))}
 .ycq-board{position:relative;max-width:1100px;margin:0 auto;padding:22px 24px 24px;border-radius:18px;background:linear-gradient(180deg,#F5E6C8,#EBD3A6);border:10px solid #8A5A2B;box-shadow:0 18px 40px rgba(60,35,10,.35),inset 0 0 0 2px rgba(255,235,190,.6);box-sizing:border-box}
-.ycq-board.ycq-pic{border:solid transparent;border-width:28px 30px;border-image:url(/pics/ycw-k-board.webp) 120 fill / 28px 30px stretch;background:transparent;box-shadow:none;filter:drop-shadow(0 18px 30px rgba(60,35,10,.35))}
+.ycq-board.ycq-pic{border:solid transparent;border-width:78px 40px 40px;border-image:url(/pics/ycw-k-board.webp) 136 76 76 fill / 78px 40px 40px stretch;padding:6px 10px 10px;background:transparent;box-shadow:none;filter:drop-shadow(0 18px 30px rgba(60,35,10,.35))}
 .ycq-board.ycq-glow{box-shadow:0 0 0 4px rgba(255,214,90,.9),0 0 60px rgba(255,200,60,.8),0 18px 40px rgba(60,35,10,.35)}
 .ycq-rays{position:absolute;inset:-12%;width:124%;height:124%;object-fit:fill;pointer-events:none;z-index:0;opacity:.85}
 .ycq-board>*:not(.ycq-rays){position:relative;z-index:1}
-.ycq-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ycq-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:1100px;margin:0 auto 12px;padding:12px 16px}
+.ycq-board>h3:first-of-type{margin-top:22px}
 .ycq-head .ycn-why{margin:0}
 .ycq-board .ycn-tiles{padding-top:10px;row-gap:22px}
 .ycq-board .tlk.tlk-tile.ycn-paper{overflow:visible}
 .ycq-pin{position:absolute;top:-15px;left:50%;z-index:2;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B0,#E0A82E 55%,#9A6A10);box-shadow:0 2px 3px rgba(0,0,0,.35)}
 .ycq-pin img{width:30px;height:30px;margin:-4px;object-fit:contain;display:block}
 .ycq-pin:has(img){background:none;box-shadow:none}
-@media (max-width:760px){.ycq-board{padding:14px 12px;border-width:7px}.ycq-board.ycq-pic{border-width:18px 18px}.ycq-crystals{min-height:70px}}
+@media (max-width:760px){.ycq-board{padding:14px 12px;border-width:7px}.ycq-board.ycq-pic{border-width:54px 24px 26px;border-image-width:54px 24px 26px;padding:4px 4px 8px}.ycq-crystals{min-height:70px}}
 @media (max-width:760px){.ycn-is{grid-template-columns:1fr}.ycn-bucket{position:relative;max-width:260px;margin:0 auto}.ycn-top{padding-right:86px;justify-content:flex-start}.ycn-tiles{grid-template-columns:1fr}.ycn .ycw-bar{right:12px}}
 `; document.head.appendChild(st); }
 /* THE SCENE behind the afternoon: the new shell's full-screen picture (the old pieced world layer stays hidden behind it) */
@@ -302,13 +304,12 @@ function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)
  const crystals=`<div class="ycq-crystals" aria-label="${done} of ${B.core.length} crystals lit">${B.core.map((x,i)=>ycCrystal(i<done,i)).join('')}</div>`;
  const board=`<div class="ycq-board${complete?' ycq-glow':''}${window.SHK&&SHK.has('ycw-k-board')?' ycq-pic':''}">
    ${complete&&window.SHK&&SHK.has('ycw-k-board-glow')?'<img class="ycq-rays" src="/pics/ycw-k-board-glow.webp" alt="">':''}
-   <div class="ycq-head"><p class="ycn-why">${E(why)}</p>${pill('prog','Done '+done+' of '+B.core.length)}</div>
    ${todo.length?`<h3>My core · any order</h3><div class="shk-tiles ycn-tiles">${todo.map(x=>ycPaper({skill:x.skill,title:title(x),sub:sub(x),pin:true})).join('')}</div>`:''}
    ${finished.length?`<h3>Done</h3><div class="shk-tiles ycn-tiles ycn-donelist">${finished.map(x=>ycPaper({skill:x.skill,title:title(x),sub:sub(x),done:true})).join('')}</div>`:''}
    ${B.addons.length?`<h3>Add-ons${complete?'':' · open after your core'}</h3><div class="shk-tiles ycn-tiles">${B.addons.map(x=>ycPaper({skill:x.skill,title:title(x),sub:sub(x),locked:!complete,pin:complete})).join('')}</div>`:''}
    ${doorTiles('side')}</div>`;
  return `<section class="ycw ycn shk-w-k">${ycScene('ycw-k-spring')}${ycTop(s,'Independent Study',complete?'Your bucket list is done!':'My bucket list')}
- ${crystals}${board}${ycBar(s)}</section>`; }
+ ${crystals}<div class="shk-card ycq-head"><p class="ycn-why">${E(why)}</p>${pill('prog','Done '+done+' of '+B.core.length)}</div>${board}${ycBar(s)}</section>`; }
 /* TEACHER TIME in the Teacher Time Hall: the whole hall behind a clean board of what his teacher picked */
 function ycHTML(){ if(TMC.s.bucket) return ycISHTML(); const s=TMC.s, y=s.yc, sk=SKILLS(), K=window.TLK;
  const papers=sk.map((id,i)=>ycPaper({skill:id,title:nameOf(id),sub:(SUBJ[subjOf(id)]||['',''])[1],i,done:(s.handed&&s.handed[id])||(typeof mastered==='function'&&A.st&&mastered(A.st,id))})).join('');
