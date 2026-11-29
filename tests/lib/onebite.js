@@ -54,19 +54,18 @@ function obkStep(wrong) {
     case 'map': { const st = d.steps[s.k]; if (!st) return 'map has no step left'; if (w) { const o = [...document.querySelectorAll('.cka-pin[data-obk=place]')].map(x => x.dataset.k).find(k => k !== st.tap); if (o) return tap('place', o); }
       return tap('place', st.tap); }
     /* scene3d (src/CoreKitActs.html, KIT-WISHLIST line 4): the 3D models, played by tap only (faces, rows, layers, place buttons, Check) */
-    case 'scene3d': {
-      if (d.model === 'box') { const F = ['front', 'right', 'back', 'left', 'top', 'bottom'], dm = f => (f === 'top' || f === 'bottom' ? [d.l, d.w] : f === 'front' || f === 'back' ? [d.l, d.h] : [d.w, d.h]).slice().sort((x, y) => x - y).join('x');
-        if (d.task === 'faces') return tap('face', F.find(f => !s.lit[f]));
+    case 'scene3d': { const TW = { bottom: 'top', top: 'bottom', front: 'back', back: 'front', left: 'right', right: 'left' }, F = ['front', 'right', 'back', 'left', 'top', 'bottom'];
+      if (d.model === 'box') {
+        if (d.task === 'faces') { if (!s.sel) return tap('face', F.find(f => !s.lit[f]));
+          return tap('face', w ? F.find(f => !s.lit[f] && f !== s.sel && f !== TW[s.sel]) : TW[s.sel]); }
         if (s.step !== 'twin') return tap('face', ['top', 'front', 'back', 'left', 'right'].find(f => s.fold[f]));
-        const bad = F.find(f => f !== s.glow && dm(f) !== dm(s.glow)), good = F.find(f => f !== s.glow && dm(f) === dm(s.glow));
-        return tap('face', w && bad ? bad : good); }
+        return tap('face', w ? F.find(f => f !== s.glow && f !== TW[s.glow]) : TW[s.glow]); }
       if (d.model === 'volume') { const per = d.l * d.w;
-        if (d.task === 'fill') return tap(s.layers ? 'layer' : 'row');
         if (s.layers === 0) return tap('row');
-        if (w && s.layers * per < d.v && !s.rows) return check();
+        if (w && s.layers * per !== d.v && !s.rows) return check();
         if (s.layers * per < d.v) return tap('layer'); if (s.layers * per > d.v) return tap('less'); return check(); }
       if (d.model === 'blocks') { const want = { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 };
-        if (w && OBK.ready(d, s) && s.h * 100 + s.t * 10 + s.o !== d.n) return check();
+        if (w && OBK.ready(d, s) && (s.h * 100 + s.t * 10 + s.o !== d.n || s.o >= 10 || s.t >= 10)) return check();
         if (s.o >= 10) return tap('trade', 'o'); if (s.t >= 10) return tap('trade', 't');
         for (const k of ['h', 't', 'o']) { if (s[k] < want[k]) return tap('add', k); if (s[k] > want[k]) return tap('rm', k); }
         return check(); }
