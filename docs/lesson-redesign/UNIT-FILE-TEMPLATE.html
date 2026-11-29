@@ -1,0 +1,18 @@
+<script>
+/* U_<ROW>.html: <the unit, e.g. Grade 2 shapes, MATH.GEO.L03> (Round 2). Built by <your session link>.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* L('MATH.GEO.L03.01', { style: 'discover', band: 'B23', today: '...', why: '...', pic: '...', hook: {...}, learn: [...], play: [...], done: '...' }); */
+  /* HOW('MATH.GEO.L03.01', { 'How many sides does a hexagon have?': 'Count each side once. Touch each side as you count.' }); */
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
