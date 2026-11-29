@@ -90,9 +90,9 @@
     {t:'write', q:'Your turn. Here is a topic: “Erev Shabbos is busy at my house.” Write 3 details that belong. Then check: does every one fit?', min:0, checks:['Every detail tells how Erev Shabbos is busy.','I did not add a detail that wanders off.','I read it again after I wrote it.'], h:'For each detail, ask: does it show Erev Shabbos is busy?'}
   ],
   check:[
-    {q:'Topic: The shul is ready for Simchas Torah. Detail: “The shul has a brown door.” Keep it or cut it?', o:['Cut it: it does not show the shul is ready','Keep it: it is about the shul','Cut it: the sentence is too short'], h:'It is about the shul. But does it show the shul is ready?'},
-    {q:'Topic: Dovid helps Naftali’s Zeidy in the workshop. Detail: “Dovid’s shoes are new.” Keep it or cut it?', o:['Cut it: it does not show how he helps','Keep it: it is about Dovid','Cut it: it names Dovid'], h:'It is about Dovid. But does it tell how he helps Zeidy?'},
-    {q:'Topic: Chaim gets ready for shul. Detail: “Chaim puts his siddur in his bag.” Keep it or cut it?', o:['Keep it: it shows Chaim getting ready','Cut it: it does not fit the topic','Keep it: it is a long sentence'], h:'Does it show Chaim getting ready for shul?'}
+    {q:'Topic: The shul is ready for Simchas Torah. Detail: “The shul has a brown door.” Keep it or cut it?', o:['Cut it: it does not fit the topic','Keep it: it is about the shul','Cut it: the sentence is too short'], h:'It is about the shul. But does it show the shul is ready?'},
+    {q:'Topic: Dovid helps Naftali’s Zeidy in the workshop. Detail: “Dovid’s shoes are new.” Keep it or cut it?', o:['Cut it: it does not fit the topic','Keep it: it is about Dovid','Cut it: it names Dovid'], h:'It is about Dovid. But does it tell how he helps Zeidy?'},
+    {q:'Topic: Chaim gets ready for shul. Detail: “Chaim puts his siddur in his bag.” Keep it or cut it?', o:['Keep it: it fits the topic','Cut it: it does not fit the topic','Keep it: it is a long sentence'], h:'Does it show Chaim getting ready for shul?'}
   ],
   re:[
     {how:'A new way: the topic sentence is a target. Each detail is an arrow. Cut the arrow that misses.', q:'Target: the club’s Sunday trip to the park. Which arrow misses?', o:['Naftali’s math test','They fed the ducks','They walked by the river']},
@@ -359,9 +359,9 @@
 
   NL('WRIT.PARA.L03.05', function () { return { style: 'workshop',
     hook: { kind: 'whatswrong', pic: '🎭',
-      t: 'Shmuel’s page: We brought mishloach manos on Purim. First, we filled baskets. My lion costume has a long tail. Next, we rang doorbells.',
-      q: 'What is wrong with Shmuel’s page?', o: ['One sentence does not belong', 'It needs more sentences', 'Nothing is wrong'],
-      pay: 'The *lion costume*! It is Purim, but not *bringing* mishloach manos.' },
+      t: 'Shmuel’s page: We gave out mishloach manos. First, we filled baskets. My costume has a tail. Next, we rang bells.',
+      q: 'What is wrong?', o: ['One sentence does not belong', 'It needs more sentences', 'Nothing is wrong'],
+      pay: 'The *costume*! It is Purim, but not *giving out* mishloach manos.' },
     learn: [
       { t: 'A *paragraph* is about one idea. *Keep* the details that fit.',
         act: { type: 'organizer', shape: 'web', pic: '🧺', slots: ['Topic sentence', 'Detail', 'Detail', 'Detail'],
@@ -372,10 +372,10 @@
         why: 'Being about Shmuel is not enough. It must show *helping*.' } },
       { t: 'Fits? *Thumbs up*! Does not fit? *Snip*!', m: { type: 'move', t: 'Read a detail. Fits the topic? Thumbs up! Does not fit? Snip, snip!' } }],
     play: [
-      { type: 'write', pic: '🧺', q: 'Shmuel cut the costume sentence. Now his page has a hole.', p: ['We brought mishloach manos on Purim.', 'First, we filled baskets.', '(a new detail goes here)', 'Next, we rang doorbells.'],
+      { type: 'write', pic: '🧺', q: 'Shmuel cut the costume sentence. Now his page has a hole.', p: ['We gave out mishloach manos.', 'First, we filled baskets.', '(a new detail goes here)', 'Next, we rang bells.'],
         start: 'Then,', caps: true, own: true, min: 4, max: 14,
         keys: [{ w: ['gave', 'give', 'brought', 'bring', 'delivered', 'deliver', 'took', 'carried', 'handed', 'walked', 'went', 'ran', 'rode', 'dropped', 'left', 'drove', 'visited', 'knocked', 'said'], neg: false, tip: 'Tell one more thing about bringing mishloach manos.' }],
-        traps: [{ w: ['costume', 'mask', 'lion', 'tail'], soft: true, tip: 'That is Purim, but not bringing mishloach manos.' }, { w: ['doorbell', 'doorbells', 'filled baskets'], tip: 'Shmuel already has that one. Write a new detail.' }],
+        traps: [{ w: ['costume', 'mask', 'lion', 'tail'], soft: true, tip: 'That is Purim, but not giving out mishloach manos.' }, { w: ['doorbell', 'doorbells', 'rang bells', 'filled baskets'], tip: 'Shmuel already has that one. Write a new detail.' }],
         model: 'Then, we walked to Zeidy’s house with a big basket.',
         say: 'Write one new detail that fits Shmuel’s topic.',
         how: ['Read the topic sentence first.', 'Think: what else did they do to bring mishloach manos?'] },
@@ -396,7 +396,7 @@
       pay: 'With a *closing sentence*! It says goodbye to the paragraph.' },
     learn: [
       { t: 'A paragraph has a *start* and an *end*. The *closing sentence* is last.',
-        act: { type: 'timeline', pic: '📖', q: 'Before Akiva, his friend Binyamin read his paragraph.', start: 'The reader starts', end: 'The reader is done',
+        act: { type: 'timeline', pic: '📖', q: 'This is Binyamin’s paragraph about his class.', start: 'The reader starts', end: 'The reader is done',
           cards: ['Topic sentence', 'Details', 'Closing sentence'],
           events: [['Our class learned hard all year.', 0], ['We learned every morning.', 1], ['Now you know how hard our class worked.', 2]],
           say: 'Put each of Binyamin’s sentences in its part.',
