@@ -335,7 +335,7 @@ const OBK=window.OBK={
     return ''; },
   init(d,c){ const s=ty(d).init(d,c||{}); return Object.assign(s,{misses:0,msg:'',over:false,ok:false,solved:false}); },
   isCheck(d){ const c=ty(d).check; return !!(typeof c==='function'?c(d):c); },   /* a kind may have Check for some of its tasks only (scene3d) */
-  say(d){ return d.say||ty(d).say(d); },
+  say(d,s){ const t=ty(d); return (s&&t.sayNow&&t.sayNow(d,s))||d.say||t.say(d); },   /* a kind with steps (voice) may say what to do on each step */
   how(d){ return d.how||ty(d).how(d); },
   label(d){ return d.label||ty(d).label(d); },
   view(d,s,c){ return ty(d).view(d,s,c||{}); },
