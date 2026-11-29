@@ -74,8 +74,8 @@ function subTO(a, b){
   var st = [];
   if (bt) st.push('Take away the tens first: ' + a + ' ' + MI + ' ' + bt + ' = ' + m + '.');
   if (!bo){ st[st.length - 1] = 'Take away the tens: ' + a + ' ' + MI + ' ' + bt + ' = ?'; st.push('Type your number.'); return J(st); }
-  if (mo >= bo || !mo) st.push('Now take away the ' + bo + ' ones: ' + m + ' ' + MI + ' ' + bo + ' = ?');
-  else st.push('Now take away the ' + bo + ' ones in two jumps: ' + m + ' ' + MI + ' ' + mo + ' = ' + (m - mo) + ', then ' + (m - mo) + ' ' + MI + ' ' + (bo - mo) + ' = ?');
+  if (mo >= bo || !mo) st.push('Now take away the ' + bo + (bo === 1 ? ' one: ' : ' ones: ') + m + ' ' + MI + ' ' + bo + ' = ?');
+  else st.push('Now take away the ' + bo + (bo === 1 ? ' one' : ' ones') + ' in two jumps: ' + m + ' ' + MI + ' ' + mo + ' = ' + (m - mo) + ', then ' + (m - mo) + ' ' + MI + ' ' + (bo - mo) + ' = ?');
   st.push('Type your number.');
   return J(st);
 }
@@ -141,9 +141,9 @@ function wnum(w){ return /^\d+$/.test(w) ? +w : WORDN[String(w).toLowerCase()]; 
 return {
 
 'MATH.OPS.L03.01': {
- s: 'Adding: add the tens, then add the ones, then put them together.\nTaking away: take away the tens first, then the ones.\nNow type your number.',
+ s: 'Adding: split the second number. Add its tens, then its ones.\nTaking away: take away the tens first, then the ones.\nNow type your number.',
  f: function(it){ try{ var m = Q(it).match(/^(\d+) ([+−-]) (\d+) = \?$/); if (!m) return '';
-   var a = +m[1], b = +m[3]; return m[2] === '+' ? addTO(a, b) : subTO(a, b); }catch(e){ return ''; } } },
+   var a = +m[1], b = +m[3]; if (m[2] === '+'){ var t = b - b % 10, o = b % 10; return 'Split ' + b + ': ' + t + ' and ' + o + '.\nAdd the tens first: ' + a + ' + ' + t + ' = ' + (a + t) + '.\nThen add the ' + o + (o === 1 ? ' one' : ' ones') + '. Make ten if you cross a ten. Type it.'; } return subTO(a, b); }catch(e){ return ''; } } },
 
 'MATH.PV.L03.01': {
  s: 'Look at the hundreds first, then the tens, then the ones.\nThe first place that is different tells you which number is bigger.\nNow give your answer.',
@@ -696,14 +696,15 @@ Object.assign(TL_DO, (function(){
 
  return {
  // ---------------- Level 3 ----------------
- 'MATH.OPS.L03.03': { s: 'Plus: start at the bigger number and count up.\nTake away: start at the small number and count up to the big one.\nType your number.',
+ 'MATH.OPS.L03.03': { s: 'Plus: make ten, or use a double.\nTake away: think addition. What adds to the small number to make the big one?\nType your number.',
   f: SA(function(it){ var q = Q(it), m = q.match(/(\d+)\s*([+−])\s*(\d+)/); if (!m) return '';
    var a = +m[1], b = +m[3];
    if (m[2] === '+'){ var hi = Math.max(a, b), lo = Math.min(a, b);
     if (a + b > 10 && hi < 10){ var need = 10 - hi, left = lo - need;
      return 'Start at ' + hi + '. ' + hi + ' needs ' + need + ' more to make 10.\nTake ' + need + ' from the ' + lo + '. ' + left + ' is left.\n10 and ' + left + ' more is how many? Type it.'; }
-    return 'Start at the bigger number, ' + hi + '.\nCount up ' + lo + ' more on your fingers.\nThe last number you say is the answer. Type it.'; }
-   return 'Think: ' + b + ' plus what makes ' + a + '?\nStart at ' + b + ' and count up to ' + a + ' on your fingers.\nHow many fingers did you use? Type that number.'; }) },
+    if (a === b || Math.abs(a - b) === 1) return 'Use a double: ' + lo + ' + ' + lo + ' is a fact you know.\nAdd the extra one if the numbers are next to each other.\nType it.';
+    return 'Use a fact you know: a double, or make ten.\nIf one number is 8 or 9, make ten first.\nType it.'; }
+   return 'Think addition: ' + b + ' plus what makes ' + a + '?\nUse a fact you know: make ten from ' + b + ', or a double.\nType that number.'; }) },
 
  'MATH.NUM.L03.01': { s: 'Look at the last digit of the number.\nEven numbers end in 0, 2, 4, 6 or 8. Odd numbers end in 1, 3, 5, 7 or 9.\nTap odd or even.',
   f: SA(function(it){ var n = nums(Q(it))[0]; if (n == null) return ''; var d = String(n).slice(-1);

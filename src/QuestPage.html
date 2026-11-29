@@ -1321,9 +1321,9 @@ const N=(q,a,h,extra)=>Object.assign({t:'num',q,a,h},extra||{});
 const M=(q,o,h)=>({q,o,h});
 const GEN = {
 'MATH.OPS.L03.01': {name:'Add and subtract within 100',
-how:['To add, add the tens, then the ones: 47 + 28 → 60 + 15 = 75.','To subtract, take away the tens, then the ones: 83 − 25 → 63 − 5 = 58.','Check subtraction by adding back: 58 + 25 = 83.'],
-gen(){ if(Math.random()<.5){ const a=RI(12,68), b=RI(11,99-a); return N(`${a} + ${b} = ?`, a+b, 'Add the tens first, then add the ones.'); }
-const a=RI(31,99), b=RI(11,a-6); return N(`${a} − ${b} = ?`, a-b, 'Take away the tens, then the ones. Regroup a ten if you need more ones.'); }},
+how:['To add, split the second number: tens first, then ones: 47 + 28 → 67, then 75.','To take away, take the tens, then the ones: 83 − 25 → 63, then 58.','Make ten when the ones cross a ten: 67 + 8 → 70, then 5 more.'],
+gen(){ if(Math.random()<.5){ const a=RI(12,68), b=RI(11,99-a); return N(`${a} + ${b} = ?`, a+b, 'Split the second number: add the tens first, then the ones.'); }
+const a=RI(31,99), b=RI(11,a-6); return N(`${a} − ${b} = ?`, a-b, 'Take away the tens, then the ones. Cross the ten carefully.'); }},
 'MATH.PV.L03.01': {name:'Read, write and compare numbers to 1,000',
 how:['Each digit has a place: 482 = 4 hundreds, 8 tens, 2 ones.','To compare, look at the hundreds first. If they match, look at the tens.','> means greater than. < means less than. The open side faces the bigger number.'],
 gen(){ const k=RI(0,2);
