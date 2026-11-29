@@ -19,3 +19,5 @@ The kit today (21 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 12 | balance | Puts weights on a balance to make both sides equal | Equations, equal sign (MATH.OPS, MATH.ALG) | | OPEN |
 | 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | | OPEN |
 | 14 | voice | Records himself reading and plays it back next to the model | Fluency (READ.FLU.*) | | OPEN |
+
+DONE (not a new kind): **blocks to 999** (decision K1, for G2-MATH.PV and every place-value and regrouping lesson after it). `{type:'blocks', n:407}` adds a + 100 flat; `start:[h,t,o]` begins with a model on the mat and adds Break (a hundred into 10 tens, a ten into 10 ones); Trade shows with 10 tens or 10 ones; right only with fewer than 10 tens and 10 ones ("That is 520, but trade 10 tens for 1 hundred."). Picture model: `m:{type:'blocks', hundreds:4, tens:0, ones:7}`. Under 100 with no start: unchanged.

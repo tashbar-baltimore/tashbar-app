@@ -14,6 +14,7 @@
              {type:'hop', ..., land:true}                     he taps the number where the frog will land; the hops then draw (one thinking tap, Gr 2+)
    count     {type:'count', n:6, pic:'🍎', o:['5','6','7']}   tap each picture to count, then pick the number
    blocks    {type:'blocks', n:14}                            build n with tens and ones
+             {type:'blocks', n:407}  {type:'blocks', n:592, start:[6,0,2]}   to 999: + 100 flats, Trade and Break; start = [h,t,o] already on the mat
    tiles     {type:'tiles', w:['c','a','t'], extra:['b'], he:false, hear:'cat'}   put tiles in order
    findall   {type:'findall', grid:['b','d','b','p'], find:'b'}   tap every target
    match     {type:'match', pairs:[['🍎','a'],['🐝','b']]}    pair each left with its right
@@ -129,24 +130,62 @@ T.count={
     if(a==='pick'){ const j=+k; if(s.off[j]) return; if(s.o[j]===S(d.n)) return 'ok'; s.off[j]=1; s.msg='Not '+s.o[j]+'. Touch each one and count again.'; return 'miss'; } },
   solve(d,s){ s.tap=idx(d.n); } };
 
-/* ---------- blocks: build a number with tens and ones ---------- */
+/* ---------- blocks: build a number with tens and ones (1-99), or with hundreds, tens and ones (to 999, decision K1, 2026-11-29) ----------
+   Under 100 with no start it is exactly the old tens-and-ones mat. n of 100 or more, or a start:[h,t,o] (a model already on the mat),
+   opens the big mat: a +100 flat (when n is 100 or more), Trade when there are 10 tens or 10 ones (10 tens for 1 hundred, 10 ones for 1 ten),
+   and, on a screen with a start, Break (1 hundred for 10 tens, 1 ten for 10 ones). Right only when the value is n with fewer than 10 tens and fewer than 10 ones. */
+const bl3=d=>d.n>=100||isArr(d.start);
+const blName=(v,w)=>v+' '+(w==='hundred'?(v===1?'hundred':'hundreds'):w==='ten'?(v===1?'ten':'tens'):(v===1?'one':'ones'));
 T.blocks={ check:true,
-  err(d){ if(!num(d.n)||d.n<1||d.n>99||d.n%1) return 'n must be a whole number from 1 to 99'; return ''; },
-  init(){ return {t:0,o:0}; },
-  say(d){ return 'Build '+d.n+' with tens and ones.'; },
-  how(d){ const t=Math.floor(d.n/10), o=d.n%10; return 'A ten is a tall stick of 10. A one is a little cube. '+d.n+' is '+t+(t===1?' ten':' tens')+' and '+o+(o===1?' one.':' ones.'); },
+  err(d){ if(!num(d.n)||d.n<1||d.n>999||d.n%1) return 'n must be a whole number from 1 to 999';
+    if(d.start!=null){ const st=d.start; if(!isArr(st)||st.length!==3||st.some(v=>!num(v)||v<0||v%1)||st[0]>9||st[1]>19||st[2]>19) return 'start must be [hundreds, tens, ones]: hundreds 0 to 9, tens and ones 0 to 19';
+      if(st[0]*100+st[1]*10+st[2]===d.n&&st[1]<10&&st[2]<10) return 'start already shows n: the boy has nothing to do';
+      if(d.n<100&&st[0]>0&&st[0]*100+st[1]*10+st[2]<100) return 'start is not valid'; }
+    return ''; },
+  init(d){ if(!bl3(d)) return {t:0,o:0}; const st=isArr(d.start)?d.start:[0,0,0]; return {h:st[0],t:st[1],o:st[2]}; },
+  say(d){ if(!bl3(d)) return 'Build '+d.n+' with tens and ones.'; return isArr(d.start)?'Change the blocks to show '+d.n+'.':'Build '+d.n+' with hundreds, tens and ones.'; },
+  how(d){ const t=Math.floor(d.n/10), o=d.n%10; if(!bl3(d)) return 'A ten is a tall stick of 10. A one is a little cube. '+d.n+' is '+t+(t===1?' ten':' tens')+' and '+o+(o===1?' one.':' ones.');
+    const H=Math.floor(d.n/100), T2=Math.floor(d.n/10)%10;
+    return 'A hundred is a flat of 10 tens. A ten is a stick of 10. A one is a little cube. '+d.n+' is '+blName(H,'hundred')+', '+blName(T2,'ten')+' and '+blName(o,'one')+'.'+
+      (isArr(d.start)?' Trade 10 small blocks for 1 big one. Break 1 big block into 10 small ones.':''); },
   label(d){ return 'Blocks: build '+d.n; },
-  view(d,s,c){ let m='<div class="obk-mat" data-obk-drop="mat" aria-label="your mat">';
+  view(d,s,c){ if(!bl3(d)){ let m='<div class="obk-mat" data-obk-drop="mat" aria-label="your mat">';
     for(let i=0;i<s.t;i++) m+='<button class="obk-tb" data-obk="rmt" data-k="'+i+'" aria-label="a ten, tap to take it away"><span class="obk-ten"></span></button>';
     m+='<span class="obk-ones">'; for(let i=0;i<s.o;i++) m+='<button class="obk-ob" data-obk="rmo" data-k="'+i+'" aria-label="a one, tap to take it away"><span class="obk-one"></span></button>'; m+='</span>';
     if(!s.t&&!s.o) m+='<span class="obk-note">Your mat</span>'; m+='</div>';
     const lab=s.t+(s.t===1?' ten':' tens')+' and '+s.o+(s.o===1?' one':' ones')+(c.guided?' = '+(s.t*10+s.o):'');
-    return m+'<p class="obk-count sm" aria-live="polite">'+lab+'</p><div class="obk-row"><button class="obk-btn" data-obk="ten" data-obk-drag="ten" aria-label="Add a ten"><span class="obk-ten mini"></span> + 10</button><button class="obk-btn" data-obk="one" data-obk-drag="one" aria-label="Add a one"><span class="obk-one mini"></span> + 1</button></div>'; },
-  tap(d,s,a){ if(a==='ten'&&s.t<9) s.t++; else if(a==='one'&&s.o<19) s.o++; else if(a==='rmt'&&s.t>0) s.t--; else if(a==='rmo'&&s.o>0) s.o--; },
-  ready(d,s){ return s.t+s.o>0; },
-  judge(d,s){ const v=s.t*10+s.o; if(v===d.n&&s.o<10) return {ok:true}; if(v===d.n) return {ok:false,msg:'That is '+d.n+', but trade 10 ones for 1 ten.'};
-    return {ok:false,msg:v<d.n?'Not enough yet. Count your tens and ones.':'Too many. Tap a block to take it away.'}; },
-  solve(d,s){ s.t=Math.floor(d.n/10); s.o=d.n%10; } };
+    return m+'<p class="obk-count sm" aria-live="polite">'+lab+'</p><div class="obk-row"><button class="obk-btn" data-obk="ten" data-obk-drag="ten" aria-label="Add a ten"><span class="obk-ten mini"></span> + 10</button><button class="obk-btn" data-obk="one" data-obk-drag="one" aria-label="Add a one"><span class="obk-one mini"></span> + 1</button></div>'; }
+    /* the big mat: hundreds (flats), tens (sticks), ones (cubes), left to right like the digits */
+    const v=s.h*100+s.t*10+s.o, untraded=v===d.n&&(s.t>=10||s.o>=10);
+    let m='<div class="obk-mat big'+(s.h>5||s.t>12||s.o>12?' many':'')+'" data-obk-drop="mat" aria-label="your mat"><span class="obk-grp obk-huns">';
+    for(let i=0;i<s.h;i++) m+='<button class="obk-hb" data-obk="rmh" data-k="'+i+'" aria-label="a hundred, tap to take it away"><span class="obk-hun"></span></button>';
+    m+='</span><span class="obk-grp obk-tens">'; for(let i=0;i<s.t;i++) m+='<button class="obk-tb" data-obk="rmt" data-k="'+i+'" aria-label="a ten, tap to take it away"><span class="obk-ten"></span></button>';
+    m+='</span><span class="obk-ones">'; for(let i=0;i<s.o;i++) m+='<button class="obk-ob" data-obk="rmo" data-k="'+i+'" aria-label="a one, tap to take it away"><span class="obk-one"></span></button>'; m+='</span>';
+    if(!v) m+='<span class="obk-note">Your mat</span>'; m+='</div>';
+    const lab=blName(s.h,'hundred')+', '+blName(s.t,'ten')+' and '+blName(s.o,'one')+(c.guided?' = '+v:'');
+    const pulse=(c.hint||c.guided)&&untraded?' obk-pri obk-pulse':' obk-pri';
+    let tools='';
+    if(s.t>=10&&s.h<9) tools+='<button class="obk-btn'+pulse+'" data-obk="trt" aria-label="Trade 10 tens for 1 hundred">Trade 10 tens</button>';
+    if(s.o>=10&&s.t<19) tools+='<button class="obk-btn'+(s.t>=10&&s.h<9?' obk-pri':pulse)+'" data-obk="tro" aria-label="Trade 10 ones for 1 ten">Trade 10 ones</button>';
+    if(isArr(d.start)&&s.h>0&&s.t<=9) tools+='<button class="obk-btn" data-obk="brh" aria-label="Break a hundred into 10 tens">Break a hundred</button>';
+    if(isArr(d.start)&&s.t>0&&s.o<=9) tools+='<button class="obk-btn" data-obk="brt" aria-label="Break a ten into 10 ones">Break a ten</button>';
+    return m+'<p class="obk-count sm" aria-live="polite">'+lab+'</p><div class="obk-row">'+
+      (d.n>=100?'<button class="obk-btn" data-obk="hun" data-obk-drag="hun" aria-label="Add a hundred"><span class="obk-hun mini"></span> + 100</button>':'')+
+      '<button class="obk-btn" data-obk="ten" data-obk-drag="ten" aria-label="Add a ten"><span class="obk-ten mini"></span> + 10</button><button class="obk-btn" data-obk="one" data-obk-drag="one" aria-label="Add a one"><span class="obk-one mini"></span> + 1</button></div>'+
+      (tools?'<div class="obk-row obk-trade">'+tools+'</div>':''); },
+  tap(d,s,a){ if(!bl3(d)){ if(a==='ten'&&s.t<9) s.t++; else if(a==='one'&&s.o<19) s.o++; else if(a==='rmt'&&s.t>0) s.t--; else if(a==='rmo'&&s.o>0) s.o--; return; }
+    if(a==='hun'&&s.h<9&&d.n>=100) s.h++; else if(a==='ten'&&s.t<19) s.t++; else if(a==='one'&&s.o<19) s.o++;
+    else if(a==='rmh'&&s.h>0) s.h--; else if(a==='rmt'&&s.t>0) s.t--; else if(a==='rmo'&&s.o>0) s.o--;
+    else if(a==='trt'&&s.t>=10&&s.h<9){ s.t-=10; s.h++; } else if(a==='tro'&&s.o>=10&&s.t<19){ s.o-=10; s.t++; }
+    else if(a==='brh'&&isArr(d.start)&&s.h>0&&s.t<=9){ s.h--; s.t+=10; } else if(a==='brt'&&isArr(d.start)&&s.t>0&&s.o<=9){ s.t--; s.o+=10; } },
+  ready(d,s){ return (s.h||0)+s.t+s.o>0; },
+  judge(d,s){ if(!bl3(d)){ const v=s.t*10+s.o; if(v===d.n&&s.o<10) return {ok:true}; if(v===d.n) return {ok:false,msg:'That is '+d.n+', but trade 10 ones for 1 ten.'};
+      return {ok:false,msg:v<d.n?'Not enough yet. Count your tens and ones.':'Too many. Tap a block to take it away.'}; }
+    const v=s.h*100+s.t*10+s.o;
+    if(v===d.n&&s.t<10&&s.o<10) return {ok:true};
+    if(v===d.n) return {ok:false,msg:'That is '+d.n+', but trade '+(s.t>=10?'10 tens for 1 hundred.':'10 ones for 1 ten.')};
+    return {ok:false,msg:v<d.n?'Not enough yet. Count your hundreds, tens and ones.':'Too many. Tap a block to take it away, or break one.'}; },
+  solve(d,s){ if(bl3(d)) s.h=Math.floor(d.n/100); s.t=Math.floor(d.n/10)%(bl3(d)?10:100); s.o=d.n%10; } };
 
 /* ---------- tiles: build a word or number in order ---------- */
 T.tiles={ check:true,
@@ -371,6 +410,15 @@ OBK.css=function(){ if(document.getElementById('obk-css')) return; const s=docum
 .obk-ten{ display:block; width:26px; height:130px; padding:0; box-sizing:border-box; border:2px solid #2A55B0; border-radius:4px; background:repeating-linear-gradient(#3B6FD8 0 11px,#fff 11px 13px); }
 .obk-one{ display:block; width:28px; height:28px; padding:0; box-sizing:border-box; border:2px solid #C85A26; border-radius:4px; background:#FF7A3D; }
 .obk-ten.mini{ width:12px; height:36px; display:inline-block; } .obk-one.mini{ width:16px; height:16px; display:inline-block; }
+.obk-hun{ display:block; width:80px; height:80px; box-sizing:border-box; border:2px solid #6E3BB8; border-radius:4px; background:linear-gradient(90deg,transparent 6px,#fff 6px) 0 0/8px 8px,linear-gradient(transparent 6px,#fff 6px) 0 0/8px 8px,#9B5DE5; }
+.obk-hun.mini{ width:30px; height:30px; display:inline-block; border-width:1px; background-size:3px 3px; background-image:linear-gradient(90deg,transparent 2px,#fff 2px),linear-gradient(transparent 2px,#fff 2px); }
+.obk-mat.big{ max-width:720px; gap:10px 16px; align-items:flex-end; } .obk-grp{ display:flex; flex-wrap:wrap; gap:4px; align-items:flex-end; justify-content:center; } .obk-grp:empty{ display:none; }
+.obk-hb{ width:88px; height:88px; padding:0; border:0; background:none; display:grid; place-items:center; }
+.obk-mat.big .obk-tens{ gap:0; padding-right:18px; } .obk-mat.big .obk-tb{ height:88px; margin-right:-18px; } .obk-mat.big .obk-ten{ width:18px; height:80px; background:repeating-linear-gradient(#3B6FD8 0 6px,#fff 6px 8px); }
+.obk-mat.big .obk-ones{ grid-template-columns:repeat(5,30px); grid-auto-rows:30px; padding:7px; } .obk-mat.big .obk-ob{ width:44px; height:44px; margin:-7px; } .obk-mat.big .obk-one{ width:20px; height:20px; }
+.obk-mat.many .obk-hun{ width:60px; height:60px; background-size:6px 6px; background-image:linear-gradient(90deg,transparent 4.5px,#fff 4.5px),linear-gradient(transparent 4.5px,#fff 4.5px); } .obk-mat.many .obk-hb{ width:64px; height:64px; }
+.obk-mat.many .obk-tens{ padding-right:22px; } .obk-mat.many .obk-tb{ height:64px; margin-right:-22px; } .obk-mat.many .obk-ten{ width:14px; height:60px; background:repeating-linear-gradient(#3B6FD8 0 4px,#fff 4px 6px); }
+.obk-mat.many .obk-ones{ grid-template-columns:repeat(10,26px); grid-auto-rows:26px; padding:9px; } .obk-mat.many .obk-ob{ margin:-9px; } .obk-mat.many .obk-one{ width:16px; height:16px; }
 .obk-slots,.obk-pool{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; width:100%; }
 .obk-slot{ min-width:var(--tap); height:var(--tap); padding:0 8px; border-radius:14px; border:3px dashed #B9B1A2; background:#FBF9F4; font-size:calc(var(--fs) * 1.4); font-weight:900; }
 .obk-slot.full{ border-style:solid; border-color:#3B6FD8; background:#EEF3FD; } .obk-slot .ghost{ opacity:.25; }

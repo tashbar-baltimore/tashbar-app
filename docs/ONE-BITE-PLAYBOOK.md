@@ -39,7 +39,7 @@ The **built-in visual models** are in `OneBite.html` (`m:` on a watch step or a 
 |---|---|---|
 | Ten-frame | `{type:'tenframe', n:9, n2:1}` | K–2 counting, making ten |
 | Number line | `{type:'line', from:0, to:20, hops:[8,10,15]}` | adding and subtracting, integers |
-| Base-ten blocks | `{type:'blocks', tens:3, ones:4}` | place value, regrouping |
+| Base-ten blocks | `{type:'blocks', tens:3, ones:4}`; to 999: `{type:'blocks', hundreds:4, tens:0, ones:7}` | place value, regrouping |
 | Fraction bar | `{type:'fbar', n:3, d:4}` | fractions |
 | Letter or part tiles | `{type:'tiles', w:['ro','bot'], hi:[0], he:false}` | phonics, syllables, Hebrew letters (`he:true`) |
 | Picture count | `{type:'emoji', e:'🍎', n:7, group:5}` | K counting, arrays (`group`) |
@@ -115,6 +115,7 @@ Every activity may have: `say` (spoken instruction; a good default is made), `ho
 | `hop` | `{type:'hop', start:3, add:4, unit:1, from, to}` (add < 0 hops back; unit 2, 5, 10 for skip counting; at most 20 hops wide) | taps Hop ▶ / ◀ Hop, counting hops, then Check |
 | `count` | `{type:'count', n:6, pic:'🍎', name:'apple', o:['5','6','7']}` (`o` optional) | taps each picture (it gets a number), then picks how many |
 | `blocks` | `{type:'blocks', n:14}` | adds tens and ones (tap a block to take it away), then Check; 14 ones is "trade 10 ones for a ten" |
+| `blocks` to 999 | `{type:'blocks', n:407}` · `{type:'blocks', n:592, start:[6,0,2]}` | n 100 to 999 adds a + 100 flat; Trade shows with 10 tens or 10 ones; `start:[h,t,o]` begins with blocks on the mat and adds Break a hundred / Break a ten; right only with fewer than 10 tens and 10 ones ("That is 520, but trade 10 tens for 1 hundred.") |
 | `tiles` | `{type:'tiles', w:['c','a','t'], extra:['b'], hear:'cat', he:false}` | taps tiles into the slots in order, then Check (numbers work too: `w:['2','4','6']`) |
 | `findall` | `{type:'findall', grid:['b','d','b','p'], find:'b', findSay:'b'}` (`find` can be a list; up to 20 cells) | taps every target |
 | `match` | `{type:'match', pairs:[['🍎','a'],['🐝','b']]}` (2–4 pairs; K1 3 at most) | taps one, then its partner (or drags) |
