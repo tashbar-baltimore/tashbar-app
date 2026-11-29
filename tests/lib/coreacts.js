@@ -119,9 +119,9 @@ module.exports = async function (pg, shots) {
             const shotKey = d.type === 'organizer' ? 'organizer-' + d.shape : d.type;
             if (window.__ckaShotsOn && !(window.__ckaShot || {})[shotKey]) { (window.__ckaShot = window.__ckaShot || {})[shotKey] = 1; out.shots.push(shotKey); window.__ckaWait = shotKey; for (let w = 0; w < 100 && window.__ckaWait; w++) await sleep(30); } }
           const wrong = !!plan.wrongAt[st + k.i] && !k.s.__w;
-          const a = step(d, k.s, wrong);
-          if (d.type === 'organizer' && !plan.wrongAt[st + k.i] && k.s.misses) { err = 'organizer ' + d.shape + ': a right answer was marked wrong'; break; }
-          if (d.type === 'organizer' && OBK.ready(d, k.s) && document.documentElement.scrollWidth > innerWidth + 1) { err = 'organizer ' + d.shape + ': the filled chart scrolls sideways at ' + innerWidth + ' px'; break; }
+          const s0 = k.s, a = step(d, k.s, wrong);   /* s0: this activity's own state (after a finishing tap the player may already show the next one) */
+          if (d.type === 'organizer' && !plan.wrongAt[key] && s0.misses) { err = 'organizer ' + d.shape + ': a right answer was marked wrong'; break; }
+          if (d.type === 'organizer' && k.s === s0 && OBK.ready(d, s0) && document.documentElement.scrollWidth > innerWidth + 1) { err = 'organizer ' + d.shape + ': the filled chart scrolls sideways at ' + innerWidth + ' px'; break; }
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }
           if (a === 'wrong' && d.type === 'organizer') { await sleep(10); if (!app.querySelector('.cko .obk-pulse, .cko-pool .obk-pulse')) { err = 'organizer ' + d.shape + ': no glow on the right card or box after a miss'; break; } }
           if (a === 'wrong') { await sleep(10); const msg = (Q('.ob-soft') || {}).textContent || k.s.msg || ''; if (!/look|read|does it make sense|try/i.test(msg)) err = d.type + ': a miss must say what to do next (got "' + msg + '")'; if (err) break; }
