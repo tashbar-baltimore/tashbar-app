@@ -7,12 +7,19 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'organizer'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
+    /* the organizer refuses each kind of bad data, and names it */
+    [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
+     { type: 'organizer', shape: 'compare', cols: ['A'], rows: ['x'], cards: ['1'] }, { type: 'organizer', shape: 'page', cards: ['Frogs', 'A frog sits.'] },
+     { type: 'organizer', shape: 'mountain', cards: ['a', 'b'] }, { type: 'organizer', shape: 'web', cards: ['big', 'd1'] },
+     { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [0, 1] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['a'] },
+     { type: 'organizer', shape: 'chain', cards: ['a', 'b'], slots: ['only one name'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('organizer: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
       evidence: [{ type: 'evidence', q: 'Which sentence shows Dovid was surprised?', p: ['Dovid walked to shul.', 'Dovid gasped.', 'He sat down.'], a: 1, look: 'how Dovid felt' }, ['sent', 0], [['sent', 1]]],
@@ -23,7 +30,13 @@ module.exports = async function (pg, shots) {
       dictation: [{ type: 'dictation', hear: 'The cat sat on the mat.', w: ['The', 'cat', 'sat', 'on', 'the', 'mat.'], extra: ['sit'] }, null, 'seq'],
       order: [{ type: 'order', steps: ['Dovid saw paw prints.', 'He followed them.', 'He found Biscuit.'] }, null, 'seq'],
       map: [{ type: 'map', map: 'eretz', extra: ['arabia'], steps: [{ tap: 'lebanon', line: 'To the north is Lebanon.', say: 'Tap Lebanon.' }, { tap: 'egypt', line: 'To the southwest is Egypt.', say: 'Tap Egypt.' }] }, ['place', 'arabia'], 'gm'],
-      timeline: [{ type: 'timeline', start: 'Start', end: 'Today', cards: ['Bavel', 'Persia', 'Greece'], open: 2, events: [['the first Churban', 0, 'Reread: Bavel did it.'], ['Koresh lets them go home', 1], ['Purim', 1]] }, null, 'tl'] };
+      timeline: [{ type: 'timeline', start: 'Start', end: 'Today', cards: ['Bavel', 'Persia', 'Greece'], open: 2, events: [['the first Churban', 0, 'Reread: Bavel did it.'], ['Koresh lets them go home', 1], ['Purim', 1]] }, null, 'tl'],
+      /* the organizer, one fixture per shape (all type 'organizer'; the keys only name the shape) */
+      organizer: [{ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.', 'The men wore their coats.'], show: [0], extra: ['It was Purim.'] }, null, 'org'],
+      orgCompare: [{ type: 'organizer', shape: 'compare', cols: ['Frogs', 'Both', 'Toads'], rows: ['Skin'], cards: ['smooth and wet', 'lay eggs', 'bumpy and dry'] }, null, 'org'],
+      orgWeb: [{ type: 'organizer', shape: 'web', cards: ['Bees help plants', 'They carry pollen', 'They make seeds grow', 'They help fruit form'], extra: ['Bees can sting'] }, null, 'org'],
+      orgMountain: [{ type: 'organizer', shape: 'mountain', cards: ['Avi loses his siddur.', 'He looks everywhere.', 'Shloimy finds it in the car.', 'Avi says thank you.'] }, null, 'org'],
+      orgPage: [{ type: 'organizer', shape: 'page', pic: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'] };
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; el.click(); return true; };
     /* one tap toward solving the current screen of one of the new kinds */
     function step(d, s, wrongOnce) {
@@ -36,6 +49,11 @@ module.exports = async function (pg, shots) {
       if (f[2] === 'tl') { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (s.sel !== j) return click(Q('.cka-tle[data-obk=ev][data-k="' + j + '"]')) ? 'event' : 'no event';
         if (wrongOnce && !s.__w) { s.__w = 1; return click(Q('.cka-tlc[data-obk=card][data-k="' + ((d.events[j][1] + 1) % 2) + '"]')) ? 'wrong' : 'no card'; }
         return click(Q('.cka-tlc[data-obk=card][data-k="' + d.events[j][1] + '"]')) ? 'card' : 'no card'; }
+      if (f[2] === 'org') { const n = d.cards.length, sh = {}; (d.show || []).forEach(i => { sh[i] = 1; }); const open = [...Array(n).keys()].filter(i => !sh[i]);
+        if (OBK.ready(d, s)) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+        const i = open.find(x => s.at[x] < 0), want = String(d.cards[wrongOnce && !s.__w ? open[(open.indexOf(i) + 1) % open.length] : i]);
+        if (s.sel < 0 || s.pool[s.sel] !== want) { const j = s.pool.findIndex((x, jj) => x === want && !s.used[jj]); return click(Q('.cka-card[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; }
+        return click(Q('.cko-slot[data-obk=slot][data-k="' + i + '"]')) ? 'slot' : 'no slot'; }
       if (f[2] === 'gm') { const st = d.steps[s.k]; return st && click(Q('.cka-pin[data-obk=place][data-k="' + st.tap + '"]')) ? 'pin' : 'no pin'; }
       if (f[2] === 'cloze') { if (OBK.ready(d, s)) return chk(); return click(Q('[data-obk=word][data-k="' + d.a + '"]')) ? 'word' : 'no word'; }
       if (f[2] === 'map') { if (OBK.ready(d, s)) return chk(); const i = s.at.indexOf(-1), want = d.cards[i]; if (s.sel < 0) { const j = s.pool.findIndex((x, jj) => x === want && !s.used[jj]); return click(Q('[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; } return click(Q('[data-obk=box][data-k="' + i + '"]')) ? 'box' : 'no box'; }
@@ -50,7 +68,9 @@ module.exports = async function (pg, shots) {
     const plans = [ { do: ['evidence', 'combine'], your: ['storymap', 'parts', 'cloze', 'dictation', 'order'], wrongAt: { do0: 1, do1: 1 } },
                     { do: ['order', 'cloze'], your: ['combine', 'evidence', 'dictation', 'parts', 'storymap'], wrongAt: { your0: 1, your1: 1 } },
                     { do: ['map', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
-                    { do: ['timeline', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } } ];
+                    { do: ['timeline', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
+                    { do: ['organizer', 'cloze'], your: ['orgCompare', 'order', 'orgWeb', 'evidence', 'orgMountain'], wrongAt: { do0: 1, your2: 1, your4: 1 } },
+                    { do: ['orgPage', 'cloze'], your: ['orgWeb', 'combine', 'organizer', 'parts', 'orgCompare'], wrongAt: { your0: 1, your4: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
@@ -63,7 +83,9 @@ module.exports = async function (pg, shots) {
             if (document.documentElement.scrollWidth > innerWidth + 1) { err = d.type + ': scrolls sideways at ' + innerWidth + ' px'; break; }
             const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
             if (small.length) { err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ')'; break; }
-            if (window.__ckaShotsOn && !(window.__ckaShot || {})[d.type]) { (window.__ckaShot = window.__ckaShot || {})[d.type] = 1; out.shots.push(d.type); window.__ckaWait = d.type; for (let w = 0; w < 100 && window.__ckaWait; w++) await sleep(30); } }
+          if (d.type === 'organizer') out.shapes = Object.assign(out.shapes || {}, { [d.shape]: 1 });
+            const shotKey = d.type === 'organizer' ? 'organizer-' + d.shape : d.type;
+            if (window.__ckaShotsOn && !(window.__ckaShot || {})[shotKey]) { (window.__ckaShot = window.__ckaShot || {})[shotKey] = 1; out.shots.push(shotKey); window.__ckaWait = shotKey; for (let w = 0; w < 100 && window.__ckaWait; w++) await sleep(30); } }
           const wrong = !!plan.wrongAt[st + k.i] && !k.s.__w; const before = k.s.misses;
           const a = step(d, k.s, wrong);
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }
@@ -80,8 +102,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'organizer'].filter(k => !r.kinds[k]);
+  const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map and the timeline play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline and the organizer (chain, compare, web, mountain, page) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
