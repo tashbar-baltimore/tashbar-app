@@ -174,3 +174,9 @@ The reviewer found, and version 2 fixes:
 - **Routine:** see the counts above.
 - Optional points taken: "bot" gone, "pat your knee", "night" not used before igh is taught, the .02 chant does not use the check words fly or bunny, the .05 label has no "sidewalk".
 - Not taken: the scope note (src/CgIntent.html also lists oi/oy and ie): the lessons keep their own goals and check questions, which do not ask about them.
+
+## Lesson reviews (A9: three rounds, then ship)
+- **Round 1** (no lesson passed): answers in open help boxes, write screens refusing fair answers, igh not practised in Try it, an arguable team count (seaside), a stray *are* in the note, the content guard's 💬 for *mouth*. All fixed.
+- **Bored-boy test** (after round 1): the move card always last, fill-in-the-gap in 4 lessons, listen in 4, the same help line on both sentence builders, two family notes, the same grown-ups as the math lessons. Fixed (see version 3 tables; Nona in .06; a park sign in .03).
+- **Round 2** (no lesson passed): .04's write accepted non-rhymes (moon, spoon) as rhymes for new: a wrong answer. Also printed answers (walk; check help for chalk, small, bruise), grids not shuffled, peanut pre-cut, thin pictures. All fixed (photos in .01, .03, .05; word webs in .02, .04).
+- **Round 3** (scores in the pull request): .01-.05 pass the ship rule (no wrong answer, nothing below 3). .06 had an arguable chart (word cards: *hear* read with air is *hair*) and an arguable retry question (*year* read with air is the name *Yair*): the chart now uses short sentences ("I hear the bell."), the help says "keep the one that makes sense", and the retry asks about *beard*. Also fixed: .03's help line "before l, a says aw" (false for crawl), .04's out-of-order "Next/Last" headings. No 4th round (A9).
