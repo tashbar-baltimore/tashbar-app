@@ -83,3 +83,12 @@ Optional taken: "long rectangles" named in Try 1's how; Done line 10 words; Try 
 - **SHOW ME** 5 generator kinds (sides; corners; name from sides; rows × columns; the square), each with its own How to do it box that does not give the answer.
 - Judging screens 0 · sort + match 1 · making screens 5 (storymap, tiles, parts, order, hop).
 - Review rounds: 1 plan review + 10 lesson reviews by fresh reviewers. Every answer key was correct in every round; fixes were about printed answers, untaught words, misleading check pictures, help boxes and variety. Open follow-ups (need new kit kinds, KIT-WISHLIST 15 and 16): he draws a shape himself, and he splits a rectangle into rows and columns himself. Check-question pictures are emoji text (the drawn pictures exist only inside lessons).
+
+## Redo by master prompt version 4 (HoS sent it back 2026-11-29: "the stuff that had these gimmicks. Switch it up.")
+- **Words (A3) and gimmick (A7):** the word-part "code" (tri, quad, penta, hexa, "gon means corners", "crack the code") is gone from the hook, learn, chant, help boxes and check hints. He learns triangle, quadrilateral, pentagon and hexagon by counting sides on pictures (learn 2 matches each drawn shape to "triangle: 3 sides" and so on).
+- **One real setting:** Avraham cuts paper shapes for the sukkah, hangs them on a string, and counts the sukkah window's panes.
+- **Hook:** no buttons: four drawn shapes, "Look at the sides. What do you notice?"
+- **Song (A8):** the chant is replaced by a move: trace a square in the air, count each side.
+- **Real making (A4):** learn 1 storymap (sides and corners) and Try 2 **label** (a newly DONE kit kind): he puts each name on its shape on the decoration string (`decor`, a new diagram for the label kind). Tiles once (the window rows); no hop, no order strip; no kind twice.
+- **Player fix:** a label activity's `pic` (the diagram name) was also printed as a big word above it ("decor", "plant"); the player no longer shows it for label.
+**As built:** THINK notice (no buttons) · LEARN storymap → match names → listen for the square (+ move) · TRY IT findall quadrilaterals → label the string → tiles 4 + 4 + 4 = 12.
