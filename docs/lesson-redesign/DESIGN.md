@@ -42,7 +42,7 @@ Colorful and informative, never decoration: a model he works with, a scene, a di
 | `levels` | Three rising levels toward a goal. |
 | `teachback` | He explains the steps in order, with the reason. |
 | `mission` | A real job from frum family life. |
-| `immersive` | (HoS 2026-11-29: "immersive 3D teaching") He steps INTO a 3D scene and learns inside it: walks the map, turns the model, opens the shul, stands at the place in the story, rotates the shape. Built with the `scene3d` kit kind (CSS 3D, like the 3D canteen: nothing downloaded). Until `scene3d` is DONE on KIT-WISHLIST.md, use the best 3D-feeling picture model and order the art. |
+| `immersive` | The concept comes alive in 3D so he can see and touch it (HoS 2026-11-29: "not tacky, not a silly kindergarten thing; only an enhancement to understand what is being taught, more tangible, especially for special education"). The cubes become real blocks he turns and regroups; a sentence becomes pieces that fit together; he stands inside the story's place; he turns the science model and sees inside. Use it only when the 3D shows something about THIS concept a flat picture cannot. Calm, clean, real-looking; no gimmicks. Built with the `scene3d` kit kind. |
 The player still shows THINK, LEARN, TRY IT, SHOW ME, DONE. The style decides what happens inside.
 
 ### 6. The rules the quality gate checks for a Round 2 lesson (`tests/lib/obquality.js`)
