@@ -298,6 +298,14 @@ function shatter(el){ try{ if(!el||REDUCE) return; const r=el.getBoundingClientR
  try{ if(window.SND&&SND.on!==false&&SND.t) [2093,2637,3136,2349].forEach((f,i)=>SND.t(f,.18,'sine',i*.05,.025)); }catch(e){} }catch(e){} }
 document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; const mr=t.closest('[data-shk-more]'); if(mr){ const l=mr.closest('.shk-ledge'); if(l) l.classList.add('open'); return; }
  const b=t.closest('.shk-ledge button'); if(b&&!b.disabled&&!b.classList.contains('yclocked')) shatter(b.closest('.shk-ledge')); },true);
+/* SOUNDS OF THE WORLD (docs/WORLD.md): a soft whoosh on every flight and a warm chime on a check mark. Made in the browser (no files).
+   Quiet when his sound is off (SND.on, the corner menu's Sound). Added only if the page does not have them yet. */
+try{ if(typeof SND!=='undefined'&&SND&&typeof SND.t==='function'){
+ if(!SND.whoosh) SND.whoosh=function(){ if(!this.on) return; try{ this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)(); const c=this.ctx, n=Math.floor(c.sampleRate*.9), b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n); const s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(), t=c.currentTime; s.buffer=b; f.type='bandpass'; f.Q.value=1.1;
+  f.frequency.setValueAtTime(320,t); f.frequency.exponentialRampToValueAtTime(1600,t+.45); f.frequency.exponentialRampToValueAtTime(520,t+.9); g.gain.value=.07; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }catch(e){} };
+ if(!SND.chime) SND.chime=function(){ [784,1175,1568].forEach((f,i)=>this.t(f,.5,'sine',i*.07,.045)); };
+} }catch(e){}
 window.SHK={ledge,placeTag,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>
