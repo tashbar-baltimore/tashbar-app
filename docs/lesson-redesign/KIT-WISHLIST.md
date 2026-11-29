@@ -19,3 +19,5 @@ The kit today (21 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 12 | balance | Puts weights on a balance to make both sides equal | Equations, equal sign (MATH.OPS, MATH.ALG) | | OPEN |
 | 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | | OPEN |
 | 14 | voice | Records himself reading and plays it back next to the model | Fluency (READ.FLU.*) | | OPEN |
+| 15 | polygon | Draws a shape by tapping dots on a dot grid (a shape with 5 sides, a square), checked by its sides and corners | Shapes Grades 2-4 (MATH.GEO.L03.01 learn and Try it: today he can only find and name drawn shapes) | | OPEN |
+| 16 | partition | Splits a rectangle into equal rows and columns by tapping where the lines go, then counts the squares | Rows and columns, area (MATH.GEO.L03.01, MATH.MEAS area); today the lesson shows a ready-made grid | | OPEN |
