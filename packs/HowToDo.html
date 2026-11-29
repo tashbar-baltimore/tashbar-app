@@ -1090,11 +1090,11 @@ Object.assign(TL_DO, (function(){
   f: SA(function(it){ var q = Q(it), m;
    if (/comes next/i.test(q)){ var n = nums(q); if (n.length < 3) return ''; var d = n[1] - n[0], last = n[n.length - 1];
     for (var i = 2; i < n.length; i++) if (n[i] - n[i - 1] !== d) return '';
-    return 'Find the jump: ' + n[1] + ' − ' + n[0] + ' = ' + d + '.\nCheck: every number grows by ' + d + '.\nAdd ' + d + ' to the last number: ' + last + ' + ' + d + ' = ? Type it.'; }
-   if (/even number plus an even/i.test(q)) return 'Try it with small even numbers: 2 + 4 = 6, 4 + 6 = 10, 6 + 8 = 14.\nLook at each answer. Is it odd or even?\nTap your answer.';
-   if (/odd number plus an odd/i.test(q)) return 'Try it with small odd numbers: 1 + 3 = 4, 3 + 5 = 8, 5 + 9 = 14.\nLook at each answer. Is it odd or even?\nTap your answer.';
+    return 'Find the jump between two numbers next to each other.\nCheck it on the next pair too.\nLike 2, 5, 8: the jump is 3, so next is 11. Do the same here.'; }
+   if (/even number plus an even/i.test(q)) return 'Pick two small even numbers and add them.\nDo every coin find a partner in the answer?\nTry one more pair to be sure.';
+   if (/odd number plus an odd/i.test(q)) return 'Pick two small odd numbers and add them.\nDo the two left-over coins find each other?\nTry one more pair to be sure.';
    if ((m = q.match(/In the (\d+) times table/i))){ var k = +m[1];
-    return 'Write some: ' + [1, 2, 3, 4].map(function(i){ return k + ' × ' + i + ' = ' + (k * i); }).join(', ') + '.\nLook at the last digit of each answer.\nTap the choice that matches.'; }
+    return 'Write the first few answers of the ' + k + ' times table yourself.\nLook at them side by side.\nWhat is the same every time?'; }
    return ''; }) },
 
  // ---------------- Level 6 ----------------
