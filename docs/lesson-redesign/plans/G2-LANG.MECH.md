@@ -103,3 +103,9 @@ No wrong answer key; nothing below 3. REQUIRED and fixed: .02 Show me 3 and retr
 
 ## Bored-boy test (A6) and fixes
 Shared items found: find-all as the third Try it in both lessons (and in NUM, OPS, USE); dictation in both (and USE); grandparents in every setting; Dovid in both lessons, Avi in math too; one rule repeated 3+ times in help boxes; .03 bridged to "Proper Names". Fixed: .03 Try order is now find-all, order, dictation (no shared last screen; first Try it differs from .02's dictation); the .02 postcard is a family trip (no Bubby), the .03 label letter goes to a cousin (Dovid, "Your cousin,"), the order letter is Shmuli's, the find-all letter Moshe's, the Who's right street Nosson's; the chart's How no longer repeats "every big word"; .03's bridge is Big Names (LANG.MECH.L03.02). Kept: dictation in both (building the heard sentence IS writing capitals and commas); the app's own screen order.
+
+## WAITING-KIT screens added (kit `edit` live, #761) and the find-all fix live (#764)
+- .02 Try 4 `edit`: "On purim we drove to chicago on bay street." He fixes Purim, Chicago, Bay, Street (choices are the all-capitals spelling; each fix shows its rule).
+- .03 Try 4 `edit`: Ari's letter to Uncle Eli: "Dear Uncle Eli Thank you for the book. Your Nephew Ari" → Eli, and nephew, (choices Eli. / Eli? and Nephew, / nephew.).
+- Real making now: .02 dictation, organizer, edit; .03 label, dictation, edit. Played again at both sizes: mastered, 0 page errors; the find-all screens no longer show their answers. These two screens were added after review round 3 (A9: no 4th round); I checked their keys myself.
+- Known small: the edit kit has no line breaks, so on a phone Ari's letter reads as one run of words.
