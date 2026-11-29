@@ -38,7 +38,7 @@ module.exports = async function (pg, shots) {
       if (f[2] === 'tl') { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (s.sel !== j) return click(Q('.cka-tle[data-obk=ev][data-k="' + j + '"]')) ? 'event' : 'no event';
         if (wrongOnce && !s.__w) { s.__w = 1; return click(Q('.cka-tlc[data-obk=card][data-k="' + ((d.events[j][1] + 1) % 2) + '"]')) ? 'wrong' : 'no card'; }
         return click(Q('.cka-tlc[data-obk=card][data-k="' + d.events[j][1] + '"]')) ? 'card' : 'no card'; }
-      if (f[2] === 'fb') { const rel = () => { const v = d.x[0] * d.y[1] - d.y[0] * d.x[1]; return v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq'; }, B = d.x ? [d.x, d.y] : [[d.a, d.d || d.cut]];
+      if (f[2] === 'fb') { const rel = () => { const v = d.x[0] * d.y[1] - d.y[0] * d.x[1]; return v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq'; }, B = d.x ? [d.x, d.y] : d.eq ? [[d.eq[0] * d.d / d.eq[1], d.d]] : [[d.a, d.d || d.cut]];
         if (d.cut && s.n[0] !== d.cut) return click(Q('[data-obk=cut][data-k="' + (s.n[0] < d.cut ? 1 : -1) + '"]')) ? 'cut' : 'no cut';
         for (let b = 0; b < B.length; b++) { const c = Object.keys(s.sh[b]).length; if (B[b][0] && c < B[b][0]) return click(Q('[data-obk=part][data-k="' + (d.x ? b + ':' + c : c) + '"]')) ? 'part' : 'no part'; }
         const wantRel = d.x ? (wrongOnce && !s.__w ? (rel() === 'gt' ? 'lt' : 'gt') : rel()) : '';
