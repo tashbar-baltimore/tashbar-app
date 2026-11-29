@@ -30,6 +30,12 @@
    scene3d   {type:'scene3d', model:'box', l:4, w:3, h:2, task:'faces'|'unfold', glow:'front'}
              {type:'scene3d', model:'volume', l:4, w:3, v:24, task:'make'}   {type:'scene3d', model:'blocks', n:243, start:{h:0,t:0,o:14}, brk:true}
              the concept comes alive in 3D (KIT-WISHLIST line 4): he turns a real-looking model and works with it. Details at T.scene3d below.
+   organizer {type:'organizer', shape:'chain', cards:['The heater broke.','The shul got cold.','The men wore coats.'], show:[0], extra:['It was Purim.']}
+             a reading organizer that LOOKS like its idea (KIT-WISHLIST 3): shape chain (cause, effect, effect with arrows; join:'so'),
+             compare (cols:['Frogs','Toads'] or 3 with 'Both' in the middle, rows:['Skin','Home']; cards row by row), web (center:'big idea',
+             details go on any box; or card 0 is the main idea), mountain (3-5 boxes climbing to the big moment), page (a book page:
+             heading, img (its picture), caption, fact). Every card fits one box only. show = boxes already filled (a worked step). Tap a card, then its box (or drag), then Check.
+             m:{type:'organizer', ...} on a learn card draws it filled in, as a picture.
    label     {type:'label', pic:'plant', spots:[{at:'flower', tell:'The flower makes the seeds.'}, {at:'roots'}], extra:['trunk']}
              a picture he labels (KIT-WISHLIST line 2): numbered pins with lines to the parts; he puts each label on its pin, and each right label
              teaches with its tell line. Pictures drawn here: plant, letter (words: the letter's real lines), insect; or photo:'<TL_PICS id>' with
@@ -797,6 +803,188 @@
     '.s3-pl-h{border-color:#8DB4F2}.s3-pl-t{border-color:#F2C65C}.s3-pl-o{border-color:#7CC59A}.s3-pl .pm{display:flex;gap:6px}' +
     '@media (max-width:480px){.s3-pl b{font-size:11px}.s3-places{gap:4px}.s3-pl{padding:4px 2px}.s3-pl .pm{gap:4px}.obk .s3-pm{padding:0;min-width:46px;width:46px}}' +
     '@media (prefers-reduced-motion:reduce){.s3-cam,.s3-face,.s3-model{transition:none}.s3-in.new{animation:none}.s3-face.s3-bad>.s3-side{animation:none;box-shadow:inset 0 0 0 6px #E0533D}}';
+  /* ---------- organizer: a reading organizer that LOOKS like its idea (KIT-WISHLIST line 3, HoS 2026-11-29) ----------
+     He builds it as he reads: tap a card, then its box (or drag it there), then Check. The picture is the idea itself:
+       chain     cause, then effect, then effect: linked boxes with arrows (join word on the arrow, default "so")
+       compare   a chart with 2 columns (or 3: A, Both, B) and 1-4 rows (3 columns: at most 3), at most 9 boxes; card i goes in row floor(i / cols), column i % cols.
+                 Under 4 boxes (one row) it needs 1-2 extra cards that fit no box, so the last card is never forced.
+       web       the main idea in the middle, details around it, joined by lines. center:'...' gives the middle; else card 0 is the main idea.
+                 Details may go on any detail box (no slot gives the answer away).
+       mountain  a story mountain of 3-5 boxes: it climbs to the big moment, then comes down
+       page      a mini book page: heading on top, the picture (img), a caption beside it, an optional fact box
+     Fair boxes (builders): every card must fit ONE box only. Chain: each box causes the NEXT box (not two effects of one cause).
+       Mountain: the big moment is the turning point, not yet the fix. Page: the caption names what is IN the picture; the fact adds
+       something the picture cannot show, and must match the picture (a bee alone is not 'a bee on a flower'). No card text twice (web details may repeat).
+     show: [box numbers] start filled in (I do / we do: a worked step he reads first). Leave at least 2 boxes for him.
+     tell: {'card text': 'why it does not go there'}: when that card is in a wrong box, he hears that line (after 'Look again: ') instead of the general one.
+     As a learn-card picture: m:{type:'organizer', ...the same data...} draws it filled in, information only (TLCORE.orgModel). */
+  var ORG_SHAPES = ['chain', 'compare', 'web', 'mountain', 'page'];
+  var MTN = { 3: ['Beginning', 'Big moment', 'End'], 4: ['Beginning', 'Problem grows', 'Big moment', 'End'], 5: ['Beginning', 'Problem grows', 'Big moment', 'After that', 'End'] };
+  var MTN_UP = { 3: [0, 2, 0], 4: [0, 1, 2, 0], 5: [0, 1, 2, 1, 0] };
+  var ORG_SAY = { chain: 'Build the chain. What made it happen?', compare: 'Fill in the chart. Where does each card go?', web: 'Build the web around the big idea.', mountain: 'Build the story mountain, from start to end.', page: 'Make the book page. Fill each box.' };
+  var ORG_HOW = { chain: 'Find what happened first. Then what it caused. Tap a card, then its box.',
+    compare: 'Read the card. Which side is it about? Which row? Tap the card, then the box.',
+    web: 'The middle holds the big idea. Details tell more about it. Tap a card, then a box.',
+    mountain: 'The story starts low. The problem climbs to the big moment. Then it comes down.',
+    page: 'The heading names the whole page. The caption tells about the picture.' };
+  var ORG_MISS = { chain: 'Those cards went back. Read the chain: each box makes the next one happen.',
+    compare: 'Those cards went back. Look at the top: whose side is it? Then the row.',
+    web: 'Those cards went back. Look again: the middle is the big idea. Details tell more about it.',
+    mountain: 'Those cards went back. Read the story again. What happens first, then next?',
+    page: 'Those cards went back. Look again: the heading names the page. The caption tells what is in the picture.' };
+  function orgN(d) { return isArr(d.cards) ? d.cards.length : 0; }
+  function orgNames(d) { var n = orgN(d);
+    if (d.shape === 'compare') { var o = []; (d.rows || []).forEach(function (r) { (d.cols || []).forEach(function (c) { o.push((S(r) ? S(r) + ', ' : '') + S(c)); }); }); return o; }
+    if (isArr(d.slots) && d.slots.length === n) return d.slots.map(S);
+    if (d.shape === 'chain') return idx(n).map(function (i) { return !i ? 'Cause' : i === n - 1 ? 'Effect' : 'So then'; });
+    if (d.shape === 'mountain') return (MTN[n] || []).slice();
+    if (d.shape === 'web') return idx(n).map(function (i) { return i || d.center ? 'Detail' : 'Main idea'; });
+    return n === 2 ? ['Heading', 'Caption'] : ['Heading', 'Caption', 'Fact']; }
+  function orgShown(d) { var o = {}; (isArr(d.show) ? d.show : []).forEach(function (i) { o[i] = 1; }); return o; }
+  function orgGroup(d, i) { return d.shape === 'web' && (!!d.center || i > 0); }   /* detail boxes of a web take any detail */
+  function orgLines() { try { document.querySelectorAll('.cko-web').forEach(function (w) { var sv = w.querySelector('.cko-webl'), mid = w.querySelector('.cko-wc'); if (!sv || !mid) return;
+      var R = w.getBoundingClientRect(), m = mid.getBoundingClientRect(); if (!R.width) return; var cx = (m.left + m.width / 2 - R.left).toFixed(1), cy = (m.top + m.height / 2 - R.top).toFixed(1), h = '';
+      w.querySelectorAll('.cko-wd').forEach(function (el) { var r = el.getBoundingClientRect(); h += '<line x1="' + (r.left + r.width / 2 - R.left).toFixed(1) + '" y1="' + (r.top + r.height / 2 - R.top).toFixed(1) + '" x2="' + cx + '" y2="' + cy + '"/>'; });
+      sv.setAttribute('viewBox', '0 0 ' + R.width.toFixed(1) + ' ' + R.height.toFixed(1)); sv.innerHTML = h; }); } catch (e) {} }
+  var orgResize = false;
+  function orgSoon() { setTimeout(orgLines, 0); setTimeout(orgLines, 250); if (!orgResize) { orgResize = true; try { W.addEventListener('resize', function () { setTimeout(orgLines, 60); }); } catch (e) {} } }
+  T.organizer = { check: true,
+    err: function (d) { var sh = d.shape, n = orgN(d);
+      if (ORG_SHAPES.indexOf(sh) < 0) return 'shape must be one of ' + ORG_SHAPES.join(', ');
+      if (!isArr(d.cards) || !n) return 'cards must be a list (card i goes in box i)';
+      if (d.cards.concat(d.extra || []).some(function (c) { return (typeof c !== 'string' && typeof c !== 'number') || !S(c).trim(); })) return 'every card must be words (a string)';
+      if (d.title != null && S(d.title).length > 60) return 'keep title under 60 letters';
+      if (d.join != null && (!S(d.join).trim() || S(d.join).length > 10)) return 'join must be a short word (10 letters or fewer), like so';
+      if (d.extra && (!isArr(d.extra) || d.extra.length > 2)) return 'extra must be a list of at most 2 cards';
+      if (d.cards.concat(d.extra || []).some(function (c) { return S(c).length > 80; })) return 'keep every card under 80 letters';
+      if ((d.extra || []).some(function (x) { return d.cards.map(function (c) { return S(c).trim(); }).indexOf(S(x).trim()) >= 0; })) return 'an extra card is the same as a real card';
+      if (sh === 'chain' && (n < 2 || n > 5)) return 'a chain has 2 to 5 boxes';
+      if (sh === 'compare') { if (!isArr(d.cols) || d.cols.length < 2 || d.cols.length > 3) return 'cols must be 2 or 3 column names (3 = A, Both, B)';
+        if (!isArr(d.rows) || d.rows.length < 1 || d.rows.length > 4) return 'rows must be 1 to 4 row names (3 columns: at most 3 rows)';
+        if (n !== d.rows.length * d.cols.length) return 'cards must have one card per box, row by row (' + d.rows.length * d.cols.length + ' cards)';
+        if (n > 9) return 'a compare chart has at most 9 boxes';
+        if (new Set(d.cols.map(function (x) { return S(x).trim(); })).size < d.cols.length) return 'two columns have the same name';
+        if (d.rows.length > 1 && new Set(d.rows.map(function (x) { return S(x).trim(); })).size < d.rows.length) return 'two rows have the same name';
+        if (d.slots != null) return 'a compare chart takes its box names from cols and rows; leave out slots';
+        if (d.cols.concat(d.rows.length > 1 ? d.rows : []).some(function (x) { return !S(x).trim(); })) return 'every column (and row, when there are 2 or more) needs a name';
+        if (n < 4 && !(d.extra || []).length) return 'a compare chart under 4 boxes needs 1 or 2 extra cards that fit no box, or it is only a sort';
+        }
+      if (sh !== 'web' && new Set(d.cards.map(function (x) { return S(x).trim(); })).size < n) return 'the same card text is in two boxes; make each card fit one box';
+      if ((d.extra || []).length && new Set(d.extra.map(function (x) { return S(x).trim(); })).size < d.extra.length) return 'the two extra cards are the same';
+      if (d.center != null && d.cards.map(function (c) { return S(c).trim(); }).indexOf(S(d.center).trim()) >= 0) return 'center (the big idea) is also a detail card';
+      if (d.center != null && (!S(d.center).trim() || S(d.center).length > 80)) return 'center must be the big idea in words (under 80 letters)';
+      if (sh === 'web' && (d.center ? (n < 2 || n > 6) : (n < 3 || n > 7))) return d.center ? 'a web with a center has 2 to 6 detail cards' : 'a web has the main idea (card 0) and 2 to 6 details';
+      if (sh === 'web' && !d.center && d.cards.slice(1).map(S).indexOf(S(d.cards[0])) >= 0) return 'the main idea (card 0) is also a detail card';
+      if (sh === 'mountain' && !MTN[n]) return 'a story mountain has 3 to 5 boxes';
+      if (sh === 'page') { if (n < 2 || n > 3) return 'a book page has 2 or 3 boxes (heading, caption, fact)'; if (!S(d.img).trim()) return 'a book page needs img (the picture on the page; not pic, which the lesson shows big beside the question)'; if (d.pic) return 'a book page uses img for its picture; leave out pic (it would show the picture twice)'; }
+      if (d.slots != null && sh !== 'compare' && (!isArr(d.slots) || d.slots.length !== n || d.slots.some(function (x) { return !S(x).trim(); }))) return 'slots (the box names) must have one name per card';
+      if (d.show != null && (!isArr(d.show) || d.show.some(function (i) { return !(i >= 0 && i < n && i === Math.floor(i)); }))) return 'show must be a list of box numbers (from 0) that start filled in';
+      if (n - Object.keys(orgShown(d)).length < 2) return 'leave at least 2 boxes for him to fill';
+      if (d.tell != null) { if (typeof d.tell !== 'object' || isArr(d.tell)) return 'tell must be {card text: what to say when that card is in a wrong box}';
+        var all = d.cards.concat(d.extra || []).map(S), tk = Object.keys(d.tell); for (var q = 0; q < tk.length; q++) { if (all.indexOf(tk[q]) < 0) return 'tell names a card that is not in cards or extra: ' + tk[q]; if (!S(d.tell[tk[q]]).trim() || S(d.tell[tk[q]]).length > 90) return 'each tell line must be words, under 90 letters'; } }
+      return ''; },
+    init: function (d) { var sh = orgShown(d), pool = []; d.cards.forEach(function (c, i) { if (!sh[i]) pool.push(S(c)); });
+      return { pool: shufNot(pool.concat((d.extra || []).map(S))), at: d.cards.map(function () { return -1; }), used: {}, sel: -1, wrong: {}, last: -1 }; },
+    say: function (d) { return ORG_SAY[d.shape] || ORG_SAY.chain; },
+    how: function (d) { return d.shape === 'compare' && isArr(d.rows) && d.rows.length === 1 ? 'Read the card. Which side is it about, or both? Tap the card, then the box.' : ORG_HOW[d.shape] || ORG_HOW.chain; },
+    label: function (d) { return 'Organizer (' + S(d.shape) + '): ' + (d.title ? S(d.title) : orgNames(d).join(' / ')); },
+    fits: function (d, s, j, i) { var sh = orgShown(d); if (sh[i] || s.at[i] >= 0 || j < 0) return false; var t = s.pool[j];
+      if (!orgGroup(d, i)) return t === S(d.cards[i]);
+      var need = 0, have = 0; d.cards.forEach(function (c, k) { if (!sh[k] && orgGroup(d, k) && S(c) === t) need++; }); s.at.forEach(function (jj, k) { if (jj >= 0 && orgGroup(d, k) && s.pool[jj] === t) have++; }); return have < need; },
+    view: function (d, s, c) { c = c || {}; var n = orgN(d), names = orgNames(d), sh = orgShown(d), still = !!c.still, F = T.organizer.fits;
+      var hot = {}; if (!still && (c.hint || s.hintLeft > 0)) {   /* after a miss the right card or box glows for his NEXT placement only (the player solves a check kind at 2 misses) */
+         var j0 = s.sel; if (j0 < 0) { var e0 = s.at.findIndex(function (j, i) { return j < 0 && !sh[i]; }); if (e0 >= 0) { var want = s.pool.findIndex(function (t, j) { return !s.used[j] && F(d, s, j, e0); }); if (want >= 0) hot['c' + want] = 1; } }
+        else { var to = idx(n).filter(function (i) { return F(d, s, j0, i); })[0]; if (to != null) hot['s' + to] = 1; } }
+      var slot = function (i, cls, noName) { var txt = still || sh[i] ? S(d.cards[i]) : s.at[i] >= 0 ? s.pool[s.at[i]] : '', nm = noName ? '' : '<b>' + E(names[i]) + '</b>';
+        if (still || sh[i]) return '<div class="cko-slot ' + cls + (still ? ' full' : ' given') + '">' + nm + '<span>' + E(txt) + '</span>' + (sh[i] && !still ? '<i class="cko-ex">example</i>' : '') + '</div>';
+        return '<button type="button" class="cko-slot ' + cls + (txt ? ' full' + (s.last === i ? ' cka-snap' : '') : ' empty') + (s.ok ? ' lit' : '') + (s.wrong[i] ? ' cka-shake' : '') + (hot['s' + i] ? ' obk-pulse' : '') +
+          '" data-obk="slot" data-k="' + i + '" data-obk-drop="slot" aria-label="' + E(names[i]) + ': ' + (txt ? E(txt) : 'empty') + '">' + nm + '<span>' + (txt ? E(txt) : c.guided && i === s.at.findIndex(function (j, k) { return j < 0 && !sh[k]; }) ? 'Tap a card, then here' : '…') + '</span></button>'; };
+      var h = '', sp = d.shape;
+      if (sp === 'chain') { h = '<div class="cko-chain n' + n + '">'; idx(n).forEach(function (i) {
+          if (i) h += '<span class="cko-arr" aria-hidden="true"><svg viewBox="0 0 44 24"><path d="M3 12h30M25 4l10 8-10 8"/></svg><em>' + E(d.join || 'so') + '</em></span>';
+          h += slot(i, i ? (i === n - 1 ? 'eff last' : 'eff') : 'cause'); }); h += '</div>'; }
+      else if (sp === 'compare') { var C = d.cols.length, nolab = d.rows.length === 1 && !S(d.rows[0]).trim(); h = '<div class="cko-cmp c' + C + (nolab ? ' nolab' : '') + '" style="--cols:' + C + '">' + (nolab ? '' : '<div class="cko-corner"></div>');
+        d.cols.forEach(function (x, k) { var both = C === 3 && k === 1; h += '<div class="cko-ch h' + (both ? 'b' : k ? '2' : '1') + '">' + E(x) + '</div>'; });
+        d.rows.forEach(function (r, ri) { if (!nolab) h += '<div class="cko-rh' + (S(r) ? '' : ' none') + '">' + E(r) + '</div>'; for (var k = 0; k < C; k++) h += slot(ri * C + k, 'cell k' + (C === 3 && k === 1 ? 'b' : k ? '2' : '1'), true); });
+        h += '</div>'; }
+      else if (sp === 'web') { var det = idx(n).filter(function (i) { return orgGroup(d, i); }), half = Math.ceil(det.length / 2);
+        var mid = d.center ? '<div class="cko-wc cko-slot given full"><b>Main idea</b><span>' + E(d.center) + '</span></div>' : slot(0, 'cko-wc');
+        h = '<div class="cko-web"><svg class="cko-webl" aria-hidden="true"></svg><div class="cko-wrow a">' + det.slice(0, half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div>' +
+          '<div class="cko-wrow mid">' + mid + '</div><div class="cko-wrow b">' + det.slice(half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div></div>'; }
+      else if (sp === 'mountain') { var L = MTN_UP[n], top = Math.max.apply(null, L), pts = L.map(function (v, i) { return ((i + 0.5) * 100 / n).toFixed(1) + ',' + (56 - v * 22).toFixed(1); });
+        h = '<div class="cko-mtn n' + n + '"><svg class="cko-mbg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,60 ' + pts.join(' ') + ' 100,60"/><polyline points="' + pts.join(' ') + '"/></svg>';
+        idx(n).forEach(function (i) { var g = !i ? '●' : L[i] === top ? '▲' : L[i] > L[i - 1] ? '↗' : '↘'; h += '<div class="cko-mstep" style="--lv:' + L[i] + '"><span class="cko-mg" aria-hidden="true">' + g + '</span>' + slot(i, 'lv' + L[i]) + '</div>'; });
+        h += '</div>'; }
+      else { var pic = W.OBK && W.OBK.pic ? W.OBK.pic(d.img) : E(d.img);
+        h = '<div class="cko-page"><div class="cko-paper n' + n + '">' + slot(0, 'head') + '<div class="cko-pic">' + pic + '</div>' + idx(n).slice(1).map(function (i) { return slot(i, i === 2 ? 'fact' : 'cap'); }).join('') + '</div></div>'; }
+      if (d.title) h = '<div class="cko-title">' + E(d.title) + '</div>' + h;
+      if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? 'Main idea: ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
+      var left = s.pool.filter(function (t, j) { return !s.used[j]; }).length, pool = '';
+      if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
+        return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
+      return pool + '<div class="cko' + (s.ok ? ' lit' : '') + '">' + (s.lastMiss && !s.ok ? '<p class="cko-miss" role="status">' + E(s.lastMiss) + '</p>' : '') + h + '</div>'; },   /* phone: the miss line sits right above the chart, never under the Check bar */
+    mount: function (root) { orgSoon(); try { var ft = document.querySelector('.ob-foot'), pw = (root || document).querySelector('.cko-poolw'); if (pw) pw.style.bottom = (ft && getComputedStyle(ft).position === 'fixed' ? ft.offsetHeight : 0) + 'px'; } catch (e) {} },   /* phone: the cards sit under the chart and stick just above the Check bar, so the boxes show first and the cards never hide */
+    tap: function (d, s, act, k, drop) { s.wrong = {}; var sh = orgShown(d);
+      var put = function (j, i) { if (!(i >= 0 && i < orgN(d)) || sh[i] || s.used[j]) return; var old = s.at[i]; if (old >= 0) delete s.used[old]; s.at[i] = j; s.used[j] = 1; s.sel = -1; s.last = i; s.hintLeft = 0; s.lastMiss = ''; };
+      if (act === 'card') { var j = +k; if (s.used[j]) return; if (drop) { if (drop.a === 'slot') put(j, +drop.k); return; } s.sel = s.sel === j ? -1 : j; if (s.sel === j) speakIt(s.pool[j]); return; }
+      if (act === 'slot') { var i = +k; if (sh[i]) return; if (s.sel < 0) { var old = s.at[i]; if (old >= 0) { delete s.used[old]; s.at[i] = -1; s.last = -1; } else { s.msg = 'First tap a card. Then tap its box.'; speakIt(orgNames(d)[i]); } return; } put(s.sel, i); } },
+    ready: function (d, s) { var sh = orgShown(d); return s.at.every(function (j, i) { return sh[i] || j >= 0; }); },
+    judge: function (d, s) { var sh = orgShown(d), bad = 0, need = {};
+      d.cards.forEach(function (c, i) { if (!sh[i] && orgGroup(d, i)) need[S(c)] = (need[S(c)] || 0) + 1; });
+      s.at.forEach(function (j, i) { if (sh[i]) return; var t = s.pool[j];
+        if (orgGroup(d, i)) { if (need[t] > 0) need[t]--; else { bad++; s.wrong[i] = 1; } } else if (t !== S(d.cards[i])) { bad++; s.wrong[i] = 1; } });
+      if (!bad) return { ok: true };
+      var told = ''; if (d.tell) s.at.forEach(function (j, i) { if (!told && s.wrong[i] && d.tell[s.pool[j]]) told = S(d.tell[s.pool[j]]); });   /* the teaching line of the first wrong card, if the builder gave one */
+      s.at.forEach(function (j, i) { if (s.wrong[i]) { delete s.used[j]; s.at[i] = -1; } }); s.last = -1; s.hintLeft = 1;
+      if (told) { s.lastMiss = 'Look again: ' + told; return { ok: false, msg: s.lastMiss }; }
+      s.lastMiss = d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Which side is it, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain;
+      return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Which side is it, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
+    solve: function (d, s) { var sh = orgShown(d); s.used = {}; s.at = d.cards.map(function (t, i) { if (sh[i]) return -1; var j = s.pool.findIndex(function (x, jj) { return x === S(t) && !s.used[jj]; }); s.used[j] = 1; return j; }); s.wrong = {}; s.sel = -1; }
+  };
+  CSS += '.cko{width:100%;max-width:760px;margin:0 auto;box-sizing:border-box}.cko *{box-sizing:border-box}' +
+    '.cko-title{font-weight:800;font-size:18px;color:#1F2A44;text-align:center;margin:0 0 10px}' +
+    '.cko-slot{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border-radius:14px;background:#fff;border:3px dashed #C9D3E0;cursor:pointer;text-align:left;z-index:1}' +
+    '.cko-slot b{font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4B5B78}' +
+    '.cko-slot span{font-weight:600;font-size:17px;line-height:1.3;color:#1F2A44;overflow-wrap:break-word}.cko-slot.empty span{color:#9AA6BA}' +
+    '.cko-slot.full,.cko-slot.given{border-style:solid}.cko-slot.given{cursor:default;background:#F6F8FC}.cko-ex{position:absolute;top:-10px;right:8px;font:700 13px/1 system-ui,sans-serif;font-style:normal;background:#FAF5E8;color:#6B5A2E;padding:3px 6px;border-radius:8px}' +
+    '.cko-slot:focus-visible{outline:3px solid #E0AE4F;outline-offset:2px}' +
+    '.cko.lit .cko-slot{border-color:#3FA36B;background:#F1FBF5}' +
+    '.cko-pool{margin:0 auto 12px;max-width:900px;gap:8px}.cko-pool .cka-card{max-width:calc(50% - 6px)}.cko-pool .cka-card.gone{display:none}' +
+    '.cko-cmp .cko-slot{min-height:50px;padding:6px 10px}.cko-cmp .cko-slot span{font-size:16px}' +
+    /* chain: cause (warm) -> effects (blue) -> last effect (green), joined by arrows */
+    '.cko-chain{display:flex;align-items:stretch;gap:4px}.cko-chain .cko-slot{flex:1 1 0;min-width:0}' +
+    '.cko-chain .cause{border-color:#D98A55;background:#FBF1EA}.cko-chain .eff{border-color:#8796B4;background:#F3F5F9}' +
+    '.cko-chain .cause.empty{background:#FDF8F4}.cko-chain .eff.empty{background:#FAFBFD}' +
+    '.cko-arr{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;color:#C0631F}.cko-arr svg{width:40px;height:22px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}' +
+    '.cko-arr em{font-style:normal;font-weight:900;font-size:14px}' +
+    /* compare: a real chart; the Both column is marked as the shared middle */
+    '.cko-cmp{display:grid;grid-template-columns:minmax(70px,110px) repeat(var(--cols),1fr);gap:6px 8px}.cko-cmp.nolab{grid-template-columns:repeat(var(--cols),1fr);max-width:620px;margin:0 auto}' +
+    '.cko .obk-pulse,.cko-pool .obk-pulse{outline:4px dashed #0E7C86;outline-offset:3px}.cko-corner{min-height:1px}' +
+    '.cko-cmp.c3 .cko-ch.hb{border-bottom-style:double;border-bottom-width:7px;background:#E2E7F0}.cko-ch{font-weight:900;font-size:16px;line-height:1.2;text-align:center;padding:8px 6px;border-bottom:4px solid #6B7A99;border-radius:8px 8px 0 0;background:#EEF1F6;color:#2E3B57}' +
+    '.cko-rh{font-weight:800;font-size:15px;color:#1F2A44;display:flex;align-items:center;padding:4px 6px;background:#F1F3F8;border-radius:10px}.cko-rh.none{background:none}' +
+    '.cko-cmp .cell{border-color:#A9B6CF}' +
+    /* web: the big idea in the middle, lines out to every detail */
+    '.cko-web{position:relative;display:grid;grid-template-columns:1fr minmax(170px,1fr) 1fr;align-items:center;gap:10px 36px;padding:6px 0}.cko-webl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;stroke:#A9B6CF;stroke-width:4;stroke-linecap:round}' +
+    '.cko-wrow{display:flex;flex-direction:column;gap:12px;justify-content:center}.cko-wrow .cko-slot{min-width:0}.cko-wrow.mid .cko-wc{width:100%}' +
+    '.cko-wc{max-width:360px!important;border-color:#2E3B57!important;background:#FFFDF6!important;border-radius:999px!important;padding:14px 24px!important;text-align:center!important;align-items:center}.cko-wc span{font-size:19px;font-weight:800}' +
+    '.cko-wd{border-color:#8796B4}' +
+    /* mountain: boxes climb to the big moment and come down */
+    '.cko-mtn{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);align-items:end;gap:8px;min-height:150px;padding:0 4px 6px}.cko-mtn.n3{--n:3}.cko-mtn.n4{--n:4}.cko-mtn.n5{--n:5}' +
+    '.cko-mbg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0}.cko-mbg polygon{fill:#EEF0F3}.cko-mbg polyline{fill:none;stroke:#8796B4;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:6 5}' +
+    '.cko-mstep{position:relative;z-index:1;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-bottom:calc(var(--lv) * 30px)}.cko-mg{align-self:center;font-weight:900;font-size:16px;line-height:1;color:#4B5B78}.cko-mtn .cko-slot{min-height:56px;padding:6px 8px;gap:2px}.cko-mtn .cko-slot b{font-size:12px}.cko-mtn .cko-slot span{font-size:15px;line-height:1.25}' +
+    '.cko-mtn .lv2{border-color:#D98A55;background:#FBF1EA}.cko-mtn .lv1{border-color:#8796B4}.cko-mtn .lv0{border-color:#A9B6CF}' +
+    /* page: a little book page */
+    '.cko-page{display:flex;justify-content:center}.cko-paper{width:100%;max-width:620px;display:grid;grid-template-columns:200px 1fr;align-items:start;gap:10px;padding:16px;border-radius:6px 18px 18px 6px;background:#FFFDF6;border:2px solid #E7DDC2;box-shadow:inset 10px 0 0 #F1E8CF,0 8px 18px rgba(31,42,68,.12)}' +
+    '.cko-paper .head{grid-column:1/-1}.cko-pic{grid-row:span 2;display:grid;place-items:center;min-height:140px;font-size:64px;line-height:1;background:#fff;border:2px solid #EFE6CC;border-radius:10px}.cko-pic img,.cko-pic svg{max-width:100%;max-height:170px}' +
+    '.cko-paper .head span{font-size:22px;font-weight:900}.cko-paper .cap span{font-style:italic}.cko-paper .fact{border-color:#CDBB8E;background:#FAF5E8}' +
+    '.cko.still .cko-slot{cursor:default;border:0;background:#F1F3F7}.cko-miss{display:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFF8E6;border:2px solid #EAD9AE;font-weight:700;font-size:16px;line-height:1.35;color:#1F2A44}' +
+    '@media (max-width:640px){.cko{order:1}.cko-miss{display:block}.cko-poolw{order:2;position:sticky;top:auto;bottom:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:8px -4px 0;max-height:34vh;overflow:auto;border-top:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
+    '.cko-cmp{grid-template-columns:repeat(var(--cols),1fr)}.cko-corner{display:none}.cko-rh{grid-column:1/-1}.cko-rh.none{display:none}.cko-ch{font-size:15px;padding:8px 4px}' +
+    '.cko-mtn{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:6px}.cko-mbg{display:none}.cko-mstep{flex-direction:row;align-items:center;margin:0 0 0 calc(var(--lv) * 22px)}.cko-mstep .cko-slot{flex:1}' +
+    '.cko-paper{grid-template-columns:1fr}.cko-pic{grid-row:auto;min-height:100px;font-size:56px}.cko-web{grid-template-columns:1fr;gap:22px}.cko-wrow{flex-direction:row;flex-wrap:wrap;justify-content:center}.cko-wrow .cko-slot{flex:1 1 140px;max-width:230px}.cko-slot span{font-size:16px}}';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.orgErr = function (m) { m = Object.assign({}, m); if (m.shape === 'compare' && !m.extra) m.extra = ['(picture only)']; return T.organizer.err(m); };   /* a picture shows no pool, so a small chart needs no decoys; tests/lib/onebite.js checks every lesson's pictures with it */
+  W.TLCORE.orgModel = function (m) { try { var bad = W.TLCORE.orgErr(m); m = Object.assign({}, m); if (m.shape === 'compare' && !m.extra) m.extra = ['(picture only)']; if (bad) { try { console.warn('organizer picture: ' + bad); } catch (e) {} return ''; } css(); return T.organizer.view(m, { pool: [], at: [], used: {}, sel: -1, wrong: {} }, { still: true }); } catch (e) { return ''; } };
   /* ---------- label: he puts each label on its part of a picture (KIT-WISHLIST line 2, kit-2, HoS 2026-11-29) ---------- */
   /* {type:'label', pic:'plant', spots:[{at:'flower', tell:'The flower makes the seeds.'}, {at:'roots', hint:'Look under the ground.'}], extra:['trunk']}
      {type:'label', pic:'letter', words:{date:'November 26', greeting:'Dear Zeidy,', body:'...', closing:'With love,', name:'Naftali'}, spots:[{at:'date'}, ...]}
@@ -942,7 +1130,7 @@
   W.TLCORE.joinActs = function () {
     if (!W.OBK || !W.OBK.types) return false;
     if (!W.TLCORE.actsJoined) css();
-    Object.keys(T).forEach(function (k) { if (!W.OBK.types[k]) W.OBK.types[k] = T[k]; }); W.TLCORE.actsJoined = true; return true;   /* OBK.list stays the first ten (tests/lib/onebite.js plays those); these seven are played by tests/lib/coreacts.js */
+    Object.keys(T).forEach(function (k) { if (!W.OBK.types[k]) W.OBK.types[k] = T[k]; }); W.TLCORE.actsJoined = true; return true;   /* OBK.list stays the first ten (tests/lib/onebite.js plays those); these are played by tests/lib/coreacts.js */
   };
   var tries = 0;
   (function join() {
