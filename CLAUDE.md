@@ -57,6 +57,15 @@ HoS: "I want the graphics for 1.0 and 2.0 to all be shared." All art (pictures, 
 - (g) **What the picture rules are for (HoS 2026-11-26):** "The point of these rules is that pictures we didn't review first shouldn't go in without us realizing it", not to stop a creator from using content he or she feels is suitable. So when a picture breaks a rule, never use it quietly and never drop it quietly: show it to the creator of that lesson (the staff member who asked for it or built it), name the rule it breaks, and ask. The creator may allow it as a one-time exception for that picture in that place, having seen it first. Write the exception in the catalog row; until the creator answers, leave the picture out. How: `docs/HANDOFF-PICS.md`, "Exceptions".
 - Any future app follows the same rule: its art lives in `art/`. `node tests/run.js` fails on a library file with no catalog row, a row with a missing file, an item with no source, licence or alt text, a picture over its size limit, or the same file twice.
 
+## New Lessons teamwork (HoS 2026-11-29, binding on every account: new, old or re-awakened)
+HoS: "make it that even if new accounts join the work, or we reawaken old accounts, they won't fall into the same problems." Full steps: `docs/lesson-redesign/PROMPTS.md`.
+- **Wake yourself first.** Before any work, schedule a check-in into THIS session every 3 hours ("Carry on where you stopped ..."), so you carry on after a usage limit resets. A scheduled task that starts brand-new sessions cannot save to GitHub.
+- **Finish before you start.** Before you claim a new row, fix your own open New Lessons pull requests that have a failed test or the label `needs-builder`.
+- **Claim first, by the board.** Check `BOARD.md` on a fresh `origin/main`, the open "New Lessons claim" pull requests, AND the branches: `git ls-remote origin 'refs/heads/*newlessons-<row>*'`. A branch with a commit in the last 3 hours means the row is taken. A batch pull request is titled `New Lessons <row> batch <n>: ...`, and every commit ends with your `Claude-Session:` line. The **row guard** check fails a batch from anyone who does not hold the row (`tools/lesson-redesign/rowguard.js`).
+- **Small and often.** 6–10 lessons per pull request, pushed as soon as they pass. Never sit on finished drafts. A row with no commit, pull request or update for **3 hours** is stale and may be taken over.
+- **The sweeper** (`.github/workflows/keep-fresh.yml`, every 2 hours) brings stuck pull requests up to date with main, settles board-only clashes and starts their test again. It labels anything else `needs-builder`.
+- **Tests on this machine:** the full kit runs out of memory here ("Target crashed"). Run `PART=1/4` … `PART=4/4` one at a time (or `1/2`, `2/2`). The online `test` check is the gate.
+
 ## Never
 - Real student names, codes or data in the repo, tests, screenshots, issues or chat.
 - Ask anyone for a password or a 2-step code. Change Google Cloud permissions, billing or organization policies — tell the HoS what to click.

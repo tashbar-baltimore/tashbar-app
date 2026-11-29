@@ -136,7 +136,7 @@ async function kidTests(browser) {
      and played side by side (the kit had grown past 40 minutes on one page). Every lesson is still played once, with the same checks. */
   const kidPage = async () => { const P = await openPage(browser, K.page, K, 0); await P.pg.goto('http://app.test/');
     await P.pg.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 }); await P.pg.waitForTimeout(20000); return P; };
-  const [main, ...extra] = await Promise.all(Array.from({ length: Math.max(1, Number(process.env.PAGES || 4)) }, kidPage));
+  const [main, ...extra] = await Promise.all(Array.from({ length: Math.max(1, Number(process.env.PAGES || (process.env.CI ? 4 : 2))) }, kidPage));   /* 4 kid pages on the CI machines, 2 elsewhere: a builder's machine runs out of memory with 4 (HoS 2026-11-29) */
   const { ctx, pg, errs } = main, pages = [pg].concat(extra.map(P => P.pg));
   const audit = await pg.evaluate(() => { const out = { skills: 0, broken: [], untaught: [] }; const low = x => String(x == null ? '' : x).toLowerCase().replace(/\s+/g, ' ').trim();
     for (const id of Object.keys(BANK_ALL)) { out.skills++; let items; try { items = buildMission(id); } catch (e) { out.broken.push(id + ': cannot build (' + String(e).slice(0, 80) + ')'); continue; }
@@ -274,6 +274,9 @@ async function kidTests(browser) {
   /* ONE BITE player (tests/lib/onebite.js) */
   try { const ob = await require('./lib/onebite.js')(pg, pages.slice(1), PART); ob.fails.forEach(fail); ob.oks.forEach(ok); Object.assign(report.counts, ob.counts); }
   catch (e) { fail('One Bite test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* MEMORY (HoS 2026-11-29): the extra kid pages only play lessons (sampled lessons and One Bite above). Close them now, so the checks below run with
+     one page and room to spare; keeping all of them open to the end made a builder's machine kill the browser ("Target crashed"). */
+  for (const P of extra.splice(0)) { try { (await P.pg.evaluate(() => window.__srvErr)).forEach(e => fail('server call failed: ' + e)); } catch (e) {} P.errs.forEach(e => fail('kid page: ' + e)); await P.ctx.close().catch(() => {}); }
   /* PICS-2 teaching pictures (tests/lib/teachpics.js): TODAY WE LEARN, WATCH ME and passages show a linked picture and do not break the screen */
   try { const tp = await require('./lib/teachpics.js')(pg); tp.fails.forEach(fail); tp.oks.forEach(ok); }
   catch (e) { fail('teaching pictures test crashed: ' + String(e && e.stack || e).slice(0, 300)); }

@@ -2,6 +2,8 @@ name: auto-publish
 # Head of School decision (2026-11-18): anything a builder sends goes live by itself — no review, no clicks.
 # When the `test` check passes on a pull request from this repository: merge it, then publish (server + site, from
 # this repository). If the tests fail, nothing is merged or published and the failure stays on the pull request.
+# keep-fresh (HoS 2026-11-29) starts the test by hand (workflow_dispatch) after it brings a stuck pull request up to date; that run
+# counts too: the step below still finds the open pull request for that branch and checks the tested commit is its newest one.
 # To pause auto-publishing: add the label "hold" to a pull request (that one waits), or set repository variable AUTO_PUBLISH = off.
 on:
   workflow_run:
@@ -15,7 +17,7 @@ permissions:
 jobs:
   merge-and-publish:
     if: >-
-      github.event.workflow_run.event == 'pull_request' &&
+      (github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'workflow_dispatch') &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
       vars.AUTO_PUBLISH != 'off'

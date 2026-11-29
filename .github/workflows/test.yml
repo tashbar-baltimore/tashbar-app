@@ -23,6 +23,17 @@ jobs:
             if grep -q '^keser/' <<<"$files" && ! grep -Eqv '^(keser|art)/' <<<"$files"; then lane=keser; fi
           fi
           echo "lane: $lane"; echo "lane=$lane" >> "$GITHUB_OUTPUT"
+  # ROW GUARD (HoS 2026-11-29): a "New Lessons <row> batch" pull request goes in only for the builder who holds that row on
+  # docs/lesson-redesign/BOARD.md (tools/lesson-redesign/rowguard.js says exactly what it checks). Other pull requests pass at once.
+  rowguard:
+    name: row guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: The builder holds this New Lessons row
+        env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}', PR: '${{ github.event.pull_request.number }}', BRANCH: '${{ github.ref_name }}' }
+        run: node tools/lesson-redesign/rowguard.js
   # The kit runs in 2 parts, each on its own machine at the same time. Every part runs every check; the lessons that are
   # played start to finish (the sampled lessons and every One Bite bite) are shared out between the parts (PART in tests/run.js).
   kit:
@@ -70,13 +81,14 @@ jobs:
   # The one check named `test`: auto-publish (workflow_run on this workflow) and v2-gate (check run "test") wait for it.
   # It passes only when every part passed (or, for a keser/ + art/ change, when the Keser lane passed).
   test:
-    needs: [scope, kit, keser]
+    needs: [scope, kit, keser, rowguard]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Every part of the test kit passed (or the Keser lane, for a keser/ + art/ change)
         run: |
-          echo "lane: ${{ needs.scope.outputs.lane }} · test kit parts: ${{ needs.kit.result }} · Keser lane: ${{ needs.keser.result }}"
+          echo "lane: ${{ needs.scope.outputs.lane }} · row guard: ${{ needs.rowguard.result }} · test kit parts: ${{ needs.kit.result }} · Keser lane: ${{ needs.keser.result }}"
           [ "${{ needs.scope.result }}" = success ] || exit 1
+          [ "${{ needs.rowguard.result }}" = success ] || { echo "row guard failed: see its job for the reason"; exit 1; }
           if [ "${{ needs.scope.outputs.lane }}" = keser ]; then [ "${{ needs.keser.result }}" = success ]; else [ "${{ needs.kit.result }}" = success ]; fi

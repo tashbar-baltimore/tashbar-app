@@ -1,0 +1,67 @@
+name: keep-fresh
+# SWEEPER (HoS 2026-11-29: "everything that was worked on should be pushed through", and new or re-awakened accounts must not
+# fall into the same problems). Finished pull requests used to sit stuck for hours: a clash on the shared board file, or a test
+# that failed on an older main and was never run again. Every 2 hours (or by hand), for each open 1.0 pull request from this
+# repository (not draft, no "hold" label, not touching v2/ or keser/, which have their own approvers):
+#   - a clash with main: merge main in. If the only clash is docs/lesson-redesign/BOARD.md, keep main's board plus the
+#     pull request's own rows (tools/lesson-redesign/boardmerge.py) and push. Any other clash: label "needs-builder".
+#   - a failed test, and main has moved on since: bring the branch up to date with main (once per 2 hours at most).
+#   then start its test again. auto-publish puts it live by itself when the test passes, exactly as for any pull request.
+# It never changes lesson content, never skips a test and never merges anything itself.
+on:
+  schedule: [{ cron: '17 */2 * * *' }]
+  workflow_dispatch:
+concurrency: { group: keep-fresh, cancel-in-progress: false }
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Bring stuck pull requests up to date and test them again
+        run: |
+          git config user.name "keep-fresh"; git config user.email "keep-fresh@users.noreply.github.com"
+          cp tools/lesson-redesign/boardmerge.py /tmp/boardmerge.py
+          now=$(date -u +%s)
+          for n in $(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" --jq '.[] | select(.draft|not) | select(.head.repo.full_name == "'"$REPO"'") | select([.labels[].name] | index("hold") | not) | .number'); do
+            if gh api --paginate "repos/$REPO/pulls/$n/files" --jq '.[].filename' | grep -Eq '^(v2|keser)/'; then continue; fi
+            pr=$(gh api "repos/$REPO/pulls/$n"); [ "$(jq -r .mergeable <<<"$pr")" = null ] && { sleep 3; pr=$(gh api "repos/$REPO/pulls/$n"); }
+            br=$(jq -r .head.ref <<<"$pr"); sha=$(jq -r .head.sha <<<"$pr"); state=$(jq -r .mergeable_state <<<"$pr")
+            test=$(gh api "repos/$REPO/commits/$sha/check-runs?check_name=test" --jq '.check_runs[0].conclusion // "none"')
+            age=$(( now - $(date -u -d "$(jq -r .updated_at <<<"$pr")" +%s) ))
+            behind=$(gh api "repos/$REPO/compare/$sha...main" --jq .ahead_by)
+            act=""
+            if [ "$state" = dirty ]; then act=merge
+            elif [ "$test" = failure ] && [ "$behind" -gt 0 ] && [ "$age" -gt 7200 ]; then act=update; fi
+            [ -n "$act" ] || continue
+            echo "::group::#$n $br ($state, test $test, $behind behind): $act"
+            if [ "$act" = update ]; then
+              gh api -X PUT "repos/$REPO/pulls/$n/update-branch" -f expected_head_sha="$sha" --jq .message || { echo "::endgroup::"; continue; }
+            else
+              git fetch -q origin "$br" && git checkout -q -B "sweep-$n" "origin/$br"
+              if git merge -q --no-edit origin/main; then :
+              elif [ "$(git diff --name-only --diff-filter=U)" = docs/lesson-redesign/BOARD.md ] && python3 /tmp/boardmerge.py; then
+                git commit -q --no-edit -m "Merge main (keep-fresh: main's board plus this pull request's own rows)"
+              else
+                git merge --abort
+                if ! jq -r '.labels[].name' <<<"$pr" | grep -qx needs-builder; then
+                  gh api -X POST "repos/$REPO/issues/$n/labels" -f "labels[]=needs-builder" >/dev/null
+                  gh api -X POST "repos/$REPO/issues/$n/comments" -f body="keep-fresh: this pull request clashes with main in a file other than the board ($(git diff --name-only origin/main...origin/$br | head -5 | tr '\n' ' ')). A builder must merge main into it by hand. Nothing was changed." >/dev/null
+                fi
+                git checkout -q main; echo "::endgroup::"; continue
+              fi
+              git push -q origin "HEAD:$br" || { git checkout -q main; echo "::endgroup::"; continue; }
+              git checkout -q main
+            fi
+            sleep 5
+            gh workflow run test.yml --ref "$br" && echo "test started for #$n"
+            echo "::endgroup::"
+          done

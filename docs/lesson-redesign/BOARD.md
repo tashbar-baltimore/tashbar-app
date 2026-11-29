@@ -11,7 +11,9 @@ The prompts for builder accounts are in `PROMPTS.md`.
 3. Open a pull request titled `New Lessons claim: <ID>` that changes **only your row**: status `TAKEN`, your session link, the time (UTC) and "where I am". It is docs only and goes live by itself.
 4. Redo the row's lessons in batches of about 6–10 (one pull request per batch). Update your row each time you ship and when you stop. Mark it `DONE` only when every lesson in the row is live on main in the new shape.
 
-**Stale:** a `TAKEN` row with no commit, no open pull request and no update for **6 hours** is `OPEN` again. The next builder carries on from where it stopped.
+**Stale (HoS 2026-11-29):** a `TAKEN` row with no commit, no open pull request and no update for **3 hours** is `OPEN` again. The next builder carries on from where it stopped.
+
+**Before you claim** (CLAUDE.md, "New Lessons teamwork"): also check the branches, `git ls-remote origin 'refs/heads/*newlessons-<row>*'`. A branch with a commit in the last 3 hours means the row is taken. A batch pull request from anyone who does not hold its row fails the **row guard** check.
 
 ## Progress
 _Lessons in the new shape: the test prints `newShapeLessons` (tests/lib/obquality.js). About 734 lessons have activities._
