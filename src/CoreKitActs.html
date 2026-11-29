@@ -671,7 +671,9 @@
      vals gives exactly two of the three; ask is the third (whole numbers; division must come out even). choose: the shapes he picks from (default all three).
      names: optional words for the places, e.g. {big:'Moshe', small:'Avi'} (never the answer).
      He does what a problem solver does: 1. picks the model that fits the story, 2. puts each number and the ? on its place on the bars (tap-tap or drag;
-     the two parts of a join may go either way round), 3. picks the sign the bars show, types the answer on the keypad, Check. Every miss explains with the model. */
+     the two parts of a join may go either way round), 3. picks the sign the bars show, types the answer on the keypad, Check. Every miss explains with the model.
+     A wrong model, place or sign shows its message but is not counted as a miss (s.tries): the player shows the answer at the second counted miss of a
+     Check kind, and that must take two wrong ANSWERS, not one wrong place and one wrong answer. */
   var BM_PL = { join: ['part', 'part2', 'whole'], compare: ['big', 'small', 'diff'], times: ['small', 'times', 'big'] };
   var BM_LAB = { part: 'Part', part2: 'Part', whole: 'Total', big: 'More', small: 'Less', diff: 'How many more', times: 'Times' };
   var BM_SHAPE = { join: 'Put together', compare: 'Compare', times: 'Times as many' };
@@ -711,7 +713,7 @@
     how: function () { return 'Pick the bars that fit the story. Put each number on its bar. Then pick the sign and type the answer.'; },
     label: function (d) { return 'Bar model: ' + S(d.story); },
     view: function (d, s, c) { var P = BM_PL[d.shape], v = bmAll(d), h = '<p class="cka-bm-story">' + E(d.story) + '</p>';
-      var hint = c.hint || s.misses > 0;
+      var hint = c.hint || s.misses > 0 || s.tries > 0;
       if (s.step === 'shape') {
         h += '<p class="obk-note">Which bars fit the story?</p><div class="cka-bm-shapes">' + (d.choose || ['join', 'compare', 'times']).map(function (sh) {
           return '<button type="button" class="cka-bm-sh' + (s.offS[sh] ? ' off' : '') + (s.bad === sh ? ' obk-shake' : '') + (c.hint && sh === d.shape ? ' obk-pulse' : '') + '" data-obk="shape" data-k="' + sh + '"' + (s.offS[sh] ? ' disabled' : '') + '>' + T.barmodel.mini(sh) + '<b>' + BM_SHAPE[sh] + '</b></button>'; }).join('') + '</div>';
@@ -736,8 +738,8 @@
       return '<svg viewBox="0 0 84 46" width="84" height="46" aria-hidden="true">' + g + '</svg>'; },
     /* the bars, drawn to scale; each place is a box he can tap (or drop a number on) */
     bars: function (d, s, c, v) { var P = BM_PL[d.shape], slot = function (p) { var j = s.at[p];
-        return '<button type="button" class="cka-bm-slot' + (j != null ? ' full' : '') + (s.step === 'place' && (c.hint || s.misses > 0) && s.sel >= 0 && j == null && bmFits(d, s.pool[s.sel], p) ? ' obk-pulse' : '') + '" data-obk="slot" data-k="' + p + '" data-obk-drop="slot"' + (s.step !== 'place' || j != null ? ' disabled' : '') + ' aria-label="' + E(bmName(d, p)) + (j != null ? ': ' + E(s.pool[j]) : ', empty') + '">' + (j != null ? E(s.pool[j]) : '') + '<small>' + E(bmName(d, p)) + '</small></button>'; };
-      var pct = function (x, of) { return Math.max(14, Math.round(x / of * 1000) / 10) + '%'; }, h = '<div class="cka-bm">';
+        return '<button type="button" class="cka-bm-slot' + (j != null ? ' full' : '') + (s.step === 'place' && (c.hint || s.misses > 0 || s.tries > 0) && s.sel >= 0 && j == null && bmFits(d, s.pool[s.sel], p) ? ' obk-pulse' : '') + '" data-obk="slot" data-k="' + p + '" data-obk-drop="slot"' + (s.step !== 'place' || j != null ? ' disabled' : '') + ' aria-label="' + E(bmName(d, p)) + (j != null ? ': ' + E(s.pool[j]) : ', empty') + '">' + (j != null ? E(s.pool[j]) : '') + '<small>' + E(bmName(d, p)) + '</small></button>'; };
+      var pct = function (x, of) { return Math.max(14, Math.round(x / of * 1000) / 10) + '%'; }, h = '<div class="cka-bm' + (s.step === 'solve' ? ' tight' : '') + '">';   /* solving: the bars get shorter so the keypad fits */
       if (d.shape === 'join') { var W = v.whole;
         h += '<div class="cka-bm-brace">' + slot('whole') + '</div><div class="cka-bm-row"><div class="cka-bm-bar a" style="flex:' + v.part + '">' + slot('part') + '</div><div class="cka-bm-bar b" style="flex:' + v.part2 + '">' + slot('part2') + '</div></div>'; }
       else if (d.shape === 'compare') {
@@ -745,22 +747,22 @@
           '<div class="cka-bm-row"><span class="cka-bm-who">' + E(bmName(d, 'small')) + '</span><div class="cka-bm-bar b" style="width:' + pct(v.small, v.big) + '">' + slot('small') + '</div><div class="cka-bm-diff">' + slot('diff') + '</div></div>'; }
       else { var k = Math.min(v.times, 10), cells = '';
         for (var i = 0; i < k; i++) cells += '<div class="cka-bm-bar a cell"></div>';
-        h += '<div class="cka-bm-row"><span class="cka-bm-who">' + E(bmName(d, 'small')) + '</span><div class="cka-bm-bar b" style="width:' + pct(1, k) + '"></div>' + slot('small') + '</div>' +
-          '<div class="cka-bm-row"><span class="cka-bm-who">' + E(bmName(d, 'big')) + '</span><div class="cka-bm-cells">' + cells + '</div></div><div class="cka-bm-row ends">' + slot('times') + slot('big') + '</div>'; }
+        h += '<div class="cka-bm-row"><span class="cka-bm-who">' + E(bmName(d, 'small')) + '</span><div class="cka-bm-bar b" style="width:' + pct(1, k + 2) + '"></div>' + slot('small') + '<span class="cka-bm-x">copies:</span>' + slot('times') + '</div>' +
+          '<div class="cka-bm-row"><span class="cka-bm-who">' + E(bmName(d, 'big')) + '</span><div class="cka-bm-cells">' + cells + '</div>' + slot('big') + '</div>'; }
       return h + '</div>'; },
     tap: function (d, s, a, k, drop) { s.bad = ''; var P = BM_PL[d.shape];
       if (s.step === 'shape') { if (a !== 'shape' || s.offS[k]) return;
         if (k === d.shape) { s.step = 'place'; s.usedJ = {}; return; }
-        s.offS[k] = 1; s.bad = k; s.msg = 'Look at the story again: ' + BM_WHY[d.shape].replace(/^the story/, 'it'); return 'bump'; }
+        s.offS[k] = 1; s.bad = k; s.msg = 'Look at the story again: ' + BM_WHY[d.shape].replace(/^the story/, 'it'); s.tries = (s.tries || 0) + 1; return; }
       if (s.step === 'place') {
         var put = function (j, p) { if (s.at[p] != null || s.usedJ[j]) return; s.sel = -1;
           if (bmFits(d, s.pool[j], p)) { s.at[p] = j; s.usedJ[j] = 1; if (P.every(function (q) { return s.at[q] != null; })) { s.step = 'solve'; } return; }
-          s.bad = 't' + j; s.msg = s.pool[j] === '?' ? 'Look: the ? is what the story asks. Is the ' + bmName(d, p).toLowerCase() + ' what it asks for?' : 'Look: that place is the ' + bmName(d, p).toLowerCase() + '. Is ' + s.pool[j] + ' the ' + bmName(d, p).toLowerCase() + ' in the story?'; return 'bump'; };
+          s.bad = 't' + j; s.msg = s.pool[j] === '?' ? 'Look: the ? is what the story asks. Is the ' + bmName(d, p).toLowerCase() + ' what it asks for?' : 'Look: that place is the ' + bmName(d, p).toLowerCase() + '. Is ' + s.pool[j] + ' the ' + bmName(d, p).toLowerCase() + ' in the story?'; s.tries = (s.tries || 0) + 1; return; };
         if (a === 'tile') { var j = +k; if (drop && drop.a === 'slot') return put(j, drop.k); s.sel = s.sel === j ? -1 : j; return; }
         if (a === 'slot') { if (s.sel < 0) { s.msg = 'First tap a number. Then tap its place.'; return; } return put(s.sel, k); }
         return; }
       if (!s.op) { if (a !== 'op' || s.offOp[k]) return; if (k === bmOp(d)) { s.op = k; return; }
-        s.offOp[k] = 1; s.bad = 'o' + k; s.msg = 'Look at the bars: ' + T.barmodel.opWhy(d); return 'bump'; }
+        s.offOp[k] = 1; s.bad = 'o' + k; s.msg = 'Look at the bars: ' + T.barmodel.opWhy(d); s.tries = (s.tries || 0) + 1; return; }
       if (a === 'key') { if (k === 'del') s.typed = s.typed.slice(0, -1); else if (s.typed.length < 4) s.typed = (s.typed === '0' ? '' : s.typed) + k; } },
     opWhy: function (d) { var o = bmOp(d);
       return o === '+' ? (d.shape === 'join' ? 'the total is both parts together.' : 'the bigger bar is the smaller bar and the extra piece.')
@@ -782,14 +784,16 @@
     '.cka-bm-who{flex:0 0 76px;font-weight:800;font-size:14px;color:#4B5B78;text-align:right;overflow-wrap:anywhere}' +
     '.cka-bm-bar{box-sizing:border-box;min-height:56px;display:flex;align-items:center;justify-content:center;border:2px solid #1F2A44;border-radius:8px;background:#8DB4F2}.cka-bm-bar.b{background:#F2C65C}.cka-bm-bar.cell{flex:1;min-width:0}' +
     '.cka-bm-row>.cka-bm-bar.a+.cka-bm-bar.b{border-left-width:0;border-radius:0 8px 8px 0}.cka-bm-row>.cka-bm-bar.a:first-child{border-radius:8px 0 0 8px}' +
-    '.cka-bm-cells{flex:1;display:flex;gap:0}.cka-bm-cells .cell+.cell{border-left-width:0}' +
+    '.cka-bm-x{font-weight:800;font-size:14px;color:#4B5B78;margin-left:auto}.cka-bm-cells{flex:1;display:flex;gap:0}.cka-bm-cells .cell+.cell{border-left-width:0}' +
     '.cka-bm-brace{display:flex;justify-content:center;border-bottom:3px solid #1F2A44;border-left:3px solid #1F2A44;border-right:3px solid #1F2A44;border-radius:0 0 10px 10px;padding:0 0 6px;height:auto}' +
     '.cka-bm-diff{flex:1;display:flex;justify-content:center;border:2px dashed #1F2A44;border-radius:8px;min-height:56px;align-items:center}' +
     '.cka-bm-slot{all:unset;box-sizing:border-box;min-width:64px;min-height:48px;padding:4px 8px;border-radius:10px;background:rgba(255,255,255,.9);border:2px dashed #4B5B78;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#1F2A44;cursor:pointer}' +
     '.cka-bm-slot small{font:700 11px/1.1 system-ui,sans-serif;color:#4B5B78}.cka-bm-slot.full{border-style:solid;border-color:#3FA36B;background:#F1FBF5;cursor:default}.cka-bm-slot:focus-visible{outline:3px solid #E0AE4F}.cka-bm-slot.obk-hot{border-color:#3B6FD8}' +
     '.cka-bm-pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.cka-bm-t.sel{background:#3B6FD8;color:#fff;border-color:#3B6FD8}' +
     '.cka-bm-eq{display:flex;gap:10px;justify-content:center;align-items:center;font-weight:900;font-size:30px;color:#1F2A44}.cka-bm-eq .gap,.cka-bm-eq .ans.empty{min-width:48px;text-align:center;border-bottom:3px solid #1F2A44;color:#9AA6BA}.cka-bm-eq .op{color:#3B6FD8}.cka-bm-eq .ans{min-width:48px;text-align:center}' +
-    '.cka-bm-ops,.cka-bm-keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:720px;margin:0 auto}.cka-bm-o{font-size:28px;min-width:56px}.cka-bm-o.off{opacity:.4}.cka-bm-k{min-width:52px;font-size:22px}' +
+    '.cka-bm-ops,.cka-bm-keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:720px;margin:0 auto}.cka-bm-o{font-size:28px;min-width:56px}.cka-bm-o.off{opacity:.4}.obk .cka-bm-k{min-width:48px;width:48px;padding:0;font-size:22px}' +
+    '.cka-bm.tight{gap:4px}.cka-bm.tight .cka-bm-bar,.cka-bm.tight .cka-bm-diff{min-height:44px}.cka-bm.tight .cka-bm-slot{min-height:44px;padding:2px 6px;font-size:18px}.cka-bm.tight .cka-bm-slot small{display:none}' +
+    '.cka-bm-eq{font-size:26px}' +
     '@media (max-width:480px){.cka-bm-story{font-size:17px}.cka-bm-who{flex-basis:56px;font-size:12px}.cka-bm-slot{min-width:52px;font-size:18px}.cka-bm-k{min-width:48px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
