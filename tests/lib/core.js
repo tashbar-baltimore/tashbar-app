@@ -155,6 +155,9 @@ async function page(pg, rep) {
   await pg.setViewportSize({ width: 1366, height: 768 });
   try { const ca = await require('./coreacts.js')(pg); ca.fails.forEach(f => fails.push(f)); ca.oks.forEach(o => oks.push(o)); } catch (e) { fail('new activity kinds crashed: ' + String(e).slice(0, 200)); }
   try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push(f)); s3.oks.forEach(o => oks.push(o)); } catch (e) { fail('scene3d crashed: ' + String(e).slice(0, 200)); }
+  await pg.setViewportSize({ width: 1366, height: 650 });   /* a real Chromebook tab is shorter than its screen */
+  try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push('1366x650: ' + f)); } catch (e) { fail('scene3d (1366x650) crashed: ' + String(e).slice(0, 200)); }
+  await pg.setViewportSize({ width: 1366, height: 768 });
   /* TLCORE.upgrade: a One Bite lesson for a skill that already has its lesson (job S), with nothing replaced; refusals are named */
   {
     const u = await pg.evaluate(() => {

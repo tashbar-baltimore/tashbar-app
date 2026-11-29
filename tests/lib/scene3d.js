@@ -4,7 +4,7 @@
    matching picture and note. Bad data is refused (equal sides, a start that is already the answer...). The arrows and a drag turn the model, and a drag
    is never taken as a tap; the advice after a miss stays while he turns. No sideways scroll; every control is 44 px or more and above the Check bar
    without scrolling, at both sizes; every face, turned toward him, is 44 px or more on screen and is the thing under his finger; Enter on a face works
-   and keeps focus; a right number that still needs a trade is a nudge, not a miss. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
+   and keeps focus; a right number that still needs a trade is a nudge, not a miss; with reduce-motion nothing animates. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
 module.exports = async function (pg) {
   const fails = [], oks = [];
   const r = await pg.evaluate(async (stepSrc) => {
@@ -100,7 +100,7 @@ module.exports = async function (pg) {
             /* the open net: every face 44 px or more on screen and under his finger */
             if (d.task === 'unfold' && s0.step === 'twin' && !out.did.net) { await sleep(2600);
               for (const f of ['front', 'right', 'back', 'left', 'top', 'bottom']) { const el = app.querySelector('.s3-face[data-k="' + f + '"]'), b = el.getBoundingClientRect();
-                const hf = OBK.types.scene3d.faceAt(b.left + b.width / 2, b.top + b.height / 2, app.querySelector('[data-s3-stage]')), hit = hf;   /* the same finder a real tap uses (Chrome's single-point test misses the net's back and lid) */
+                const px0 = b.left + b.width / 2, py0 = b.top + b.height / 2, hit = document.elementFromPoint(px0, py0), hf = (hit && hit.closest && hit.closest('.s3-face')) || OBK.types.scene3d.faceAt(px0, py0, app.querySelector('[data-s3-stage]'));   /* a real tap's path: the face hit, else the finder (Chrome's single-point test misses the net's back and lid) */
                 if (Math.min(b.width, b.height) < 44 || !hf || hf.getAttribute('data-k') !== f) { err = 'unfold: in the open net the ' + f + ' face is too small or not under his finger (' + Math.round(b.width) + 'x' + Math.round(b.height) + ', hit ' + (hf ? hf.getAttribute('data-k') : hit && hit.className) + ')'; break; } }
               if (err) break; out.did.net = 1; } }
           await sleep(3); continue; }
@@ -115,6 +115,19 @@ module.exports = async function (pg) {
     A.overlay = null; A.play = null; A.view = 'hub'; render();
     return out;
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
+  /* reduce-motion: the box opens with no animation (every face is already where it goes) */
+  try { await pg.emulateMedia({ reducedMotion: 'reduce' });
+    const rm = await pg.evaluate(async () => { const sleep = ms => new Promise(x => setTimeout(x, ms)), FIX = 'MATH.PV.L03.02', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test'; let bad = '';
+      ONE_BITE[FIX] = { band: 'B23', pic: '🧊', today: 'Kit test lesson', why: 'Test.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'],
+        do: [{ type: 'scene3d', model: 'box', l: 4, w: 3, h: 2, task: 'unfold' }, { type: 'cloze', t: 'A ___ box.', o: ['big', 'sky'], a: 'big' }], your: [{ type: 'order', steps: ['A.', 'B.'] }, { type: 'cloze', t: 'A ___ cat.', o: ['big', 'sky'], a: 'big' }, { type: 'order', steps: ['C.', 'D.'] }] };
+      A.overlay = null; A.play = null; SRV.token = 't'; SRV.states = {}; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.view = 'hub'; render(); await sleep(15); startMission('MATH', FIX, 'skill'); await sleep(20);
+      for (let n = 0; n < 40 && A.play.ob.stage !== 'do'; n++) { document.querySelector('#app .ob-foot .ob-go').click(); await sleep(30); }
+      const op = document.querySelector('[data-obk=open]'); if (!op) bad = 'no Open the box button'; else { op.click(); await sleep(60);
+        const moving = [...document.querySelectorAll('.s3-face, .s3-cam')].filter(el => parseFloat(getComputedStyle(el).transitionDuration) > 0.05 || (el.getAttribute('data-s3to') && el.style.transform !== el.getAttribute('data-s3to')));
+        if (moving.length) bad = 'with reduce-motion the box still animates (' + moving[0].className + ' ' + getComputedStyle(moving[0]).transitionDuration + ' ' + moving[0].style.transform + ' vs ' + moving[0].getAttribute('data-s3to') + ')'; }
+      if (keep) ONE_BITE[FIX] = keep; else delete ONE_BITE[FIX]; window.OB_LIVE = prev; A.play = null; A.view = 'hub'; render(); return bad; });
+    if (rm) r.bad.push(rm); } catch (e) { r.bad.push('reduce-motion check crashed: ' + String(e).slice(0, 200)); }
+  try { await pg.emulateMedia({ reducedMotion: null }); } catch (e) {}
   r.bad.forEach(b => fails.push('scene3d: ' + b));
   const missing = ['box:faces', 'box:unfold', 'volume:make', 'blocks:build'].filter(k => !r.seen[k]).concat(['turn', 'drag', 'brk', 'trade', 'solved-volume', 'solved-blocks', 'reach', 'keys', 'keep', 'later', 'net'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
   if (missing.length) fails.push('scene3d: never played: ' + missing.join(', '));
