@@ -4,6 +4,80 @@
 
 **HoS decisions (2026-11-27):** fewer, deeper activities instead of the fixed 2 + 5 · the fixed six steps change · done in 1.0 · go live.
 
+## Round 2 (HoS 2026-11-29): rich, varied, real teaching. This section wins over anything below it.
+**The HoS:** "Lessons made in ways that are easy and fun for kids, based on real methods that actually teach: deeply educational, deeply special education, what the dream is in education." "A lot more colorful visuals, beautiful, informative visuals. The more the better." "No repetition, no routine, not so much judging. Boys learning and producing: building, explaining, solving. Constant variety, not just the opening. Every screen should look different."
+
+**Why Round 2:** the Round 1 lessons all became one routine. All 233 had the same "Who's right?" card, 190 of 233 opened Try it with the same "Mistake Detective" sort, and sort and match were 45% of all activities. A boy could predict every screen by lesson 5.
+
+### 1. Start from the skill
+First write, in one line: "What does a person who has this skill actually DO?" The activities are that doing. An activity that would look the same for a different skill is the wrong activity. Examples are in the master prompt (PROMPTS.md).
+
+### 2. Teach the way that works
+- "I do, we do, you do" (explicit teaching with a gradual hand-over).
+- Concrete, then picture, then abstract in math.
+- Structured literacy (sound by sound; see it, say it, build it, write it).
+- Worked examples, then fading.
+- A quick pull from an EARLIER lesson in every lesson.
+- Small steps; discovery where it fits.
+- Feedback that shows why.
+- For every boy, in the spirit of special education: read-aloud, few things on a screen, hints that step down, no time pressure, early success.
+
+### 3. He makes things
+At least 2 screens where he builds, solves, places, writes or explains. Judging ("Who's right?", a mistake activity) is at most one screen, and only when that mistake is the heart of the skill.
+
+### 4. Visuals on every screen
+Colorful and informative, never decoration: a model he works with, a scene, a diagram, a map, a timeline.
+- Reuse `art/` first.
+- Draw diagrams, number lines, bar models, maps and fraction bars in code, and add them to `art/` with a catalog row.
+- Order the rest in `docs/art-orders/QUEUE.md`; the art desk sends the orders.
+
+### 5. Lesson styles (`style:` on the lesson; the gate needs it; 9 styles)
+| style | What happens |
+|---|---|
+| `build` | He builds the model step by step, then harder ones alone. |
+| `case` | One rich scene or text; every screen adds a clue; he solves it at the end. |
+| `story` | One short story runs through every screen; the skill helps the character. |
+| `workshop` | He makes something real (a sentence, headline, summary, plan, map), then improves it. |
+| `discover` | He tries examples, finds the pattern, then the rule gets its name. |
+| `levels` | Three rising levels toward a goal. |
+| `teachback` | He explains the steps in order, with the reason. |
+| `mission` | A real job from frum family life. |
+| `immersive` | The concept comes alive in 3D so he can see and touch it (HoS 2026-11-29: "not tacky, not a silly kindergarten thing; only an enhancement to understand what is being taught, more tangible, especially for special education"). The cubes become real blocks he turns and regroups; a sentence becomes pieces that fit together; he stands inside the story's place; he turns the science model and sees inside. Use it only when the 3D shows something about THIS concept a flat picture cannot. Calm, clean, real-looking; no gimmicks. Built with the `scene3d` kit kind. |
+The player still shows THINK, LEARN, TRY IT, SHOW ME, DONE. The style decides what happens inside.
+
+### 6. The rules the quality gate checks for a Round 2 lesson (`tests/lib/obquality.js`)
+Every Round 1 rule still applies (hook, learn, count, kinds, repeat, typing, say, song, why, teach, bite), EXCEPT two:
+- "Who's right?" becomes optional: at most one.
+- The mistake activity is no longer required.
+
+Inside a lesson:
+- `style` is one of the 9 styles.
+- `judge`: judging screens ("Who's right?" plus mistake activities with `mis:true`) are at most 1.
+- `kinds2`: no Try it kind twice.
+- `sortmatch`: sort and match together are at most 1 screen.
+- `make`: at least 2 making screens (blocks, count, hop, tenframe, tiles, trace, combine, dictation, map, order, organizer, parts, storymap, timeline, label, graph, fbar, write, or new kit kinds).
+- `visual`: at least one learn card with a picture model or a model he works with.
+
+Across the unit (its Round 2 lessons in lesson order):
+- `stylerepeat`: a style differs from the lesson before. `stylemix`: a unit of 4+ uses at least 4 styles.
+- `firstrepeat`: the first Try it kind differs from the lesson before. `orderrepeat`: no Try it order repeats.
+- `whorepeat`: "Who's right?" never two lessons in a row, and in at most half the unit.
+- `mismix`: mistake activities in at most half the unit.
+- `phrase`: "Mistake Detective" at most once per unit, and no Try it line starting "Challenge" two lessons in a row.
+
+**The side-by-side test** (a person, not the gate): put one screen from each lesson of the unit side by side. If a boy would feel a pattern by lesson 5, redesign.
+
+### 7. Process
+1. Plan the unit in `plans/<row>.md`, and have a fresh reviewer check the plan.
+2. Build 3–5 lessons per pull request.
+3. A fresh reviewer scores 11 points (PROMPTS.md), all 4 or 5.
+4. Look as a boy at both sizes, plus the side-by-side test.
+5. Ship.
+
+Rows are on `BOARD.md`, seats on `ROLES.md`, new activity kinds on `KIT-WISHLIST.md`.
+
+## Round 1 (2026-11-27)
+
 ## What was wrong (audit, `AUDIT.md`)
 A live lesson takes 39–48 taps. About 4 in 10 are "Next" taps that only show more words (Watch Me alone: 8 "Next step" taps of text). Many "your turn" screens are the same match or sort with new numbers. A boy can click through by pattern.
 
