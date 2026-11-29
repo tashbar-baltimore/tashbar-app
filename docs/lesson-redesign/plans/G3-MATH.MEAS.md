@@ -5,8 +5,8 @@
 
 ## Read this first
 - **Order:** the boy's order is the id order (area by squares, area by multiplying, perimeter, elapsed time, liters and grams). The gate checks the five as one set.
-- **File:** all five are One Bite lessons in `src/OneBiteDataMath.html` (`B['MATH.MEAS.L04.0N']`); all five were on `tests/quality-baseline.json` and come off it (the list only shrinks: 85 → 80).
-- **Check questions:** each lesson has a generator (`packs/MathMore.html`, lines 129-162). I read every branch and dumped them in the app. **Two were unfair, fixed here** (with the pack's `TL_PACKS` sha256 + bytes line in `src/ContentPacks.js`):
+- **File (master prompt 4.2, one file per unit):** all five live in `src/U_G3_MATH_MEAS.html` (`L(id, lesson)`), which loads after `src/OneBiteDataMath.html` and replaces the old versions there (left untouched). All five were on `tests/quality-baseline.json` and come off it (the list only shrinks: 85 → 80).
+- **Check questions:** each lesson has a generator (`packs/MathMore.html`, lines 129-162). I read every branch and dumped them in the app. **Two were unfair, fixed in a separate small pull request** (4.2: a shared check is its own pull request; `packs/MathMore.html` with its `TL_PACKS` sha256 + bytes line in `src/ContentPacks.js`):
   1. Perimeter, branch 0: the garden picture was cut off at 10 × 5 squares (a "9 meters wide" garden had 5 rows) and showed border squares, which count 4 short of the perimeter even when it fits. Now: no picture; the numbers are in the sentence.
   2. Liters and grams, branch 0: "Which unit is best for measuring a pencil?" (a boy could fairly think of its length). Now: "measuring how heavy a pencil is", "the water in a bathtub".
   The other branches are fair (one right answer; the typed answers are whole numbers).
