@@ -1214,22 +1214,22 @@ B['MATH.GEO.L04.01']={ band:'B23', pic:'🔷', today:'Name four-sided shapes by 
 B['MATH.MEAS.L04.01']={ band:'B23', pic:'🟩', today:'Area: count the squares that cover it', why:'How many mats cover the sukkah floor? That is the area.',
   ready:[{q:'2 rows of 5. How many?', o:['10','7','25'], a:'10', m:{type:'emoji',e:'🟩',n:10,group:5}},{q:'5 + 5 + 5 = ?', o:['15','10','20'], a:'15'}],
   bridge:'MATH.OPS.L03.04', bridgeName:'Arrays',
-  watch:{ q:'The sukkah floor: how many mats?', m:{type:'emoji',e:'🟫',n:12,group:4}, steps:[
+  watch:{ q:'The sukkah floor: how many mats?', m:{type:'area',w:4,h:3,unit:'square feet'}, steps:[
     'Area is how many unit squares cover a shape.',
     'No gaps and no overlaps, like mats on the sukkah floor.',
     'Count the squares inside: 3 rows of 4 is 12 squares.',
-    'The area is 12 square feet. Each 🟫 is 1 square foot.',
+    'The area is 12 square feet. Each mat is 1 square foot.',
     {t:'Tile the floor with me: tap, tap, tap, no gaps!', m:{type:'move',t:'Tap the table like laying mats: tap, tap, tap, no gaps!'}}], a:'12 square feet' },
   oops:{ q:'Area of a 3 by 4 rug', wrong:'7 (3 + 4)', right:'12 squares', why:'Area counts every square inside, not the sides.' },
   ways:['square tiles','family scene','move','Mistake Detective'], done:'You can find area by counting squares.',
   board:{ one:'Area: squares inside, no gaps, no overlaps.', activity:'Cover a book with sticky notes and count them.', mistakes:['Counting the edge only','Gaps or overlaps','Adding the side lengths'] },
   do:[
-    {type:'count', n:10, pic:'🟫', q:'Each 🟫 is 1 square foot', o:['8','10','12'], say:'Count every mat on the sukkah floor.', how:'Touch each square once. 2 rows of 5 is 10 square feet.'},
+    {type:'area', w:5, h:2, unit:'square feet', q:'Lay mats on the sukkah floor. Each mat is 1 square foot.', say:'Cover it with mats. Then find its area.', how:'Tap every square inside the line. Then count them row by row.'},
     {type:'tenframe', n:10, say:'Cover the whole frame with squares. No gaps!', how:'Fill every box. 10 boxes is an area of 10 squares.'}],
   your:[
     {type:'count', n:20, pic:'🟩', q:'Each 🟩 is 1 square unit', o:['16','20','24'], say:'What is the area of this rug? Count the squares.', how:'Count row by row: 5, 10, 15, 20.'},
     {type:'sort', bins:['Area','Not area'], cards:[['🟩🟩🟩🟩',0],['🟩⬜🟩⬜',1],['🟨🟨🟨🟨',0]], say:'No gaps allowed. Which ones show area well?', how:'Area squares touch, with no gaps and no overlaps.'},
-    {type:'count', n:15, pic:'🟨', q:'Each 🟨 is 1 square unit', o:['12','15','16'], say:'Count the squares. What is the area?', how:'3 rows of 5: 15 square units.'},
+    {type:'area', shape:['xxxx','xxxx','xx..'], unit:'square units', q:'An L-shaped rug: two parts.', say:'Cover the L-shaped rug. Find its area.', how:'Cover it. Count the big part, then the small part. Add them.'},
     {type:'hop', start:0, add:16, unit:4, from:0, to:20, q:'4 rows of 4 mats', say:'4 rows of 4 mats. Hop by 4s.', how:'4, 8, 12, 16. The area is 16 square feet.'},
     {type:'listen', hear:'A floor has 3 rows of 3 mats. What is the area?', o:['9','6','12'], a:'9', say:'Listen. Tap the area.', how:'3 + 3 + 3 = 9 square feet.'}] };
 
