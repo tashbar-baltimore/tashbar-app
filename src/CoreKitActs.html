@@ -74,7 +74,7 @@
              " / " marks the scoops. The microphone is OFF until the HoS decides (TLCORE.voiceMic). Details at T.voice below.
    partition {type:'partition', rows:3, cols:5, ask:'multiply', unit:'panes'}   (KIT-WISHLIST 17)
              he splits an empty rectangle into equal rows and columns by tapping dots on its edges (a dot every half square), then counts
-             the squares (count) or picks rows x columns (multiply). Unequal parts are a miss and their lines turn red. Details at T.partition below.
+             the squares (count) or picks rows x columns (multiply). Unequal parts get a note and their lines turn red. Details at T.partition below.
    coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
              fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
    No double slash in this file (HtmlService rule). */
@@ -2202,8 +2202,8 @@ T.coins={ check:true,
      Along the top and the left side runs a strip with a dot every half square, all dots alike. He taps the strip: a line goes from the
      nearest dot across the rectangle (tap its dot again to take it away). Equal parts means the same number of dots between lines, which
      he must find himself. When the right number of lines is there (after any tap, adding or taking away) it checks itself: equal, the
-     squares fill in; parts that are not the same size are a miss ("Look: the parts are not the same size"), the wrong lines turn red until
-     he moves them. Too many lines is a note, never a miss. Keyboard: Tab to a strip, arrows move the ring, Enter or Space puts a line.
+     squares fill in; parts that are not the same size get a note, not a miss ("Look: the parts are not the same size"; a finger can land one dot off),
+     and the wrong lines turn red until he moves them; after two such slips the right dots glow. Too many lines is a note, never a miss. Keyboard: Tab to a strip, arrows move the ring, Enter or Space puts a line.
      ask   count (default): then he picks how many squares; multiply: he picks rows x columns; none: drawing the lines is the whole task.
      unit  what one square is ('panes', 'tiles'), shown in the question; o and a: your own choices (2-4); a must be the true answer.
      After two misses the right dots glow, and so do the dots of lines in the wrong place. */
@@ -2212,11 +2212,11 @@ T.coins={ check:true,
   function ptAD(d) { return { w: d.cols, h: d.rows, ask: d.ask, o: d.o, a: d.a }; }   /* the counting step speaks area's language: the same choices and answers */
   function ptTrue(d) { return d.ask === 'multiply' ? d.rows + ' × ' + d.cols + ' = ' + d.rows * d.cols : String(d.rows * d.cols); }
   function ptCheck(d, s) { var nc = Object.keys(s.c).length, nr = Object.keys(s.r).length;   /* runs after every tap on a dot */
-    if (nc > d.cols - 1 || nr > d.rows - 1) { var C = nc > d.cols - 1, need = C ? d.cols - 1 : d.rows - 1; s.msg = (C ? d.cols + ' columns' : d.rows + ' rows') + ' need ' + need + ' line' + (need === 1 ? '' : 's') + '. Tap a dot again to take its line away.'; return; }
+    if (nc > d.cols - 1 || nr > d.rows - 1) { var C = nc > d.cols - 1, need = C ? d.cols - 1 : d.rows - 1; s.msg = (C ? d.cols + ' columns' : d.rows + ' rows') + ' need ' + need + ' line' + (need === 1 ? '' : 's') + '. Tap a dot to take one away.'; return; }
     if (nc < d.cols - 1 || nr < d.rows - 1) return;
     if (ptOk(d, s)) { s.bad = {}; if ((d.ask || 'count') === 'none') { s.phase = 'done'; return 'ok'; } s.phase = 'ask'; speakIt(d.ask === 'multiply' ? 'Equal parts! Which one finds how many squares?' : 'Equal parts! How many squares?'); return; }
     s.bad = {}; Object.keys(s.c).forEach(function (q) { if (+q % 2) s.bad['c' + q] = 1; }); Object.keys(s.r).forEach(function (q) { if (+q % 2) s.bad['r' + q] = 1; });
-    s.msg = 'Look: the parts are not the same size. Move the red lines.'; return 'bump'; }
+    s.slips = (s.slips || 0) + 1; s.msg = 'Look: the parts are not the same size. Move the red lines.'; return; }   /* a note, not a miss: on a phone a finger can land one dot off */
   T.partition = {
     err: function (d) {
       if (!(d.rows >= 1 && d.rows <= 6 && d.rows % 1 === 0) || !(d.cols >= 1 && d.cols <= 6 && d.cols % 1 === 0)) return 'rows and cols must be whole numbers from 1 to 6 (so it fits a phone)';
@@ -2234,9 +2234,10 @@ T.coins={ check:true,
     init: function (d) { return { c: {}, r: {}, bad: {}, cur: { c: 1, r: 1 }, phase: 'cut', order: shufNot(arOpts(ptAD(d))), off: {} }; },
     say: function (d) { return d.rows > 1 && d.cols > 1 ? 'Cut it into ' + d.rows + ' equal rows and ' + d.cols + ' equal columns.' : d.cols > 1 ? 'Cut it into ' + d.cols + ' equal columns.' : 'Cut it into ' + d.rows + ' equal rows.'; },
     how: function (d) { return 'Tap the dots on the edge to draw lines. Make every part the same size: count the dots between your lines.'; },
+    sayNow: function (d, s) { return s.phase === 'ask' ? (d.ask === 'multiply' ? 'Pick the one that finds how many squares.' : 'Count the squares. Pick how many.') : ''; },   /* the orange line follows the step */
     label: function (d) { return 'Rows and columns: ' + d.rows + ' by ' + d.cols; },
     view: function (d, s, c) { c = c || {}; var h = '', i, done = s.phase !== 'cut', hint = c.hint && !done;
-      var dots = function (n, side) { var o = '', set = side === 'c' ? s.c : s.r; for (i = 1; i < 2 * n; i++) { var on = set[i], glow = hint && ((i % 2 === 0 && !on) || (i % 2 && on));
+      hint = hint || ((s.slips || 0) >= 2 && !done); var dots = function (n, side) { var o = '', set = side === 'c' ? s.c : s.r; for (i = 1; i < 2 * n; i++) { var on = set[i], glow = hint && ((i % 2 === 0 && !on) || (i % 2 && on));
           o += '<i class="cka-ptd' + (on ? ' on' : '') + (glow ? ' obk-pulse' : '') + (!done && s.kb === side && s.cur[side] === i ? ' kb' : '') + '" style="' + (side === 'c' ? 'left:' : 'top:') + 'calc(var(--u) * ' + (i / 2) + ')"></i>'; } return o; };
       var line = function (pos, side) { return '<i class="cka-ptl ' + side + (s.bad[side + pos] ? ' bad' : '') + '" style="' + (side === 'c' ? 'left:' : 'top:') + 'calc(var(--u) * ' + (pos / 2) + ')"></i>'; };
       h += '<div class="cka-pt' + (done ? ' lit' : '') + '" style="--c:' + d.cols + ';--r:' + d.rows + '">';
@@ -2275,7 +2276,7 @@ T.coins={ check:true,
         s.cur[side] = p; return ptCheck(d, s); }
       if (a === 'pick' && s.phase === 'ask') { var j = +k, pick = s.order[j], A = ptAD(d); if (s.off[j]) return;
         if (pick === arAns(A)) { s.phase = 'done'; return 'ok'; }
-        s.off[j] = 1; s.msg = d.ask === 'multiply' ? 'Look again: ' + d.rows + ' rows, ' + d.cols + ' squares in each row. Multiply them.' : /\+/.test(pick) || +pick === d.rows + d.cols ? 'Look again: count the squares, not the rows and columns.' : 'Look again: count one row, then add it for every row.';
+        s.off[j] = 1; s.msg = d.ask === 'multiply' ? 'Look again: count the rows, then the squares in one row.' : /\+/.test(pick) || +pick === d.rows + d.cols ? 'Look again: count the squares, not the rows and columns.' : 'Look again: count one row, then add it for every row.';
         return 'bump'; } },
     solve: function (d, s) { var i; s.c = {}; s.r = {}; for (i = 1; i < d.cols; i++) s.c[i * 2] = 1; for (i = 1; i < d.rows; i++) s.r[i * 2] = 1; s.bad = {}; s.phase = 'done'; }
   };

@@ -189,22 +189,22 @@ module.exports = async function (pg, shots) {
       if (/cka-ptd half|cka-ptd [a-z]*half/.test(v0)) out.bad.push('partition: whole-square dots must look the same as half-square dots (no give-away)');
       T.tap(P, s, 'cut', 'c3'); T.tap(P, s, 'cut', 'c3'); if (Object.keys(s.c).length) out.bad.push('partition: tapping a line again must take it away');
       T.tap(P, s, 'cut', 'c1'); T.tap(P, s, 'cut', 'c4'); const r1 = T.tap(P, s, 'cut', 'r2');
-      if (r1 !== 'bump' || !/not the same size/.test(s.msg || '') || !s.bad.c1 || s.bad.c4) out.bad.push('partition: lines that make unequal parts must be a miss, the wrong line turning red');
+      if (r1 !== undefined || !/not the same size/.test(s.msg || '') || !s.bad.c1 || s.bad.c4) out.bad.push('partition: lines that make unequal parts get a note (not a miss: a finger can slip one dot), the wrong line turning red');
       const r2 = T.tap(P, s, 'cut', 'c5'); if (r2 !== undefined || !/need 2 lines/.test(s.msg || '')) out.bad.push('partition: too many lines must be a note (how many lines), never a miss');
       if (!s.bad.c1) out.bad.push('partition: a red line must stay red until he moves it');
       const st2 = OBK.init(P); ['r2', 'c2', 'c3'].forEach(k => T.tap(P, st2, 'cut', k)); const r3 = T.tap(P, st2, 'cut', 'c4');   /* r2, c2, c3, c4: one line too many */
-      if (r3 !== undefined || st2.phase !== 'cut' || !/Tap a dot again/.test(st2.msg || '')) out.bad.push('partition: one line too many must not finish it, and the note says to tap a dot again');
+      if (r3 !== undefined || st2.phase !== 'cut' || !/Tap a dot to take one away/.test(st2.msg || '')) out.bad.push('partition: one line too many must not finish it, and the note says to tap a dot to take one away');
       const r4 = T.tap(P, st2, 'cut', 'c3');   /* take the extra away: the right lines are left */
       if (r4 !== undefined || st2.phase !== 'ask') out.bad.push('partition: taking away the extra line must check it at once (it was stuck with the right lines on screen)');
       s.c = { 2: 1, 4: 1 }; s.r = { 2: 1 }; s.bad = {}; s.phase = 'ask';
-      const v1 = T.view(P, s, {}); if ((v1.match(/class="cka-ptq"/g) || []).length !== 6 || !/How many panes in all/.test(v1)) out.bad.push('partition: after equal lines, the 6 squares fill in and he is asked how many panes');
+      const v1 = T.view(P, s, {}); if (!/Count the squares/.test(OBK.say(P, s))) out.bad.push('partition: on the counting step the orange line must say to count'); if ((v1.match(/class="cka-ptq"/g) || []).length !== 6 || !/How many panes in all/.test(v1)) out.bad.push('partition: after equal lines, the 6 squares fill in and he is asked how many panes');
       const wj = s.order.findIndex(o => o !== '6'); if (T.tap(P, s, 'pick', String(wj)) !== 'bump' || !/Look again/.test(s.msg || '')) out.bad.push('partition: a wrong count must be a miss that says what to look at');
       if (T.tap(P, s, 'pick', String(s.order.indexOf('6'))) !== 'ok') out.bad.push('partition: the right count must finish it');
       const N = { type: 'partition', rows: 3, cols: 1, ask: 'none' }, sn = OBK.init(N); T.tap(N, sn, 'cut', 'r2'); if (T.tap(N, sn, 'cut', 'r4') !== 'ok') out.bad.push('partition: with ask none, equal lines finish it');
       const M = { type: 'partition', rows: 2, cols: 4, ask: 'multiply' }; if (OBK.err(M, 'B23') || T.opts(M).indexOf('2 × 4 = 8') < 0) out.bad.push('partition: ask multiply must offer rows × columns');
       const h = OBK.init(P); if ((T.view(P, h, { hint: true }).match(/obk-pulse/g) || []).length !== 3) out.bad.push('partition: after two misses the right dots glow (2 on top, 1 on the side)');
       const h2 = OBK.init(P); T.tap(P, h2, 'cut', 'c1'); if ((T.view(P, h2, { hint: true }).match(/obk-pulse/g) || []).length !== 4) out.bad.push('partition: with the hint, the dot of a line in the wrong place glows too');
-      if (/Skip one dot|every other dot/i.test(T.how(P) + OBK.say(P))) out.bad.push('partition: the help must not give away the spacing ("skip one dot")');
+      if (/Skip one dot|every other dot/i.test(T.how(P) + OBK.say(P)) || [...Object.values(ONE_BITE)].some(b => [].concat(b.play || [], b.do || [], b.your || []).some(a => a && a.type === 'partition' && /Skip one dot|every other dot/i.test(String(a.how) + String(a.say))))) out.bad.push('partition: the help must not give away the spacing ("skip one dot")');
       const sv = OBK.init(P); T.solve(P, sv); if (!/cka-ptq/.test(T.view(P, sv, {}))) out.bad.push('partition: Show me must draw the equal parts'); }
     /* voice: hear the reader, pick the good reader, read it out loud, tap the hard words and hear them, read it again (KIT-WISHLIST line 14); the microphone stays off */
     { const V = { type: 'voice', text: 'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus: 'scoops', goal: 9, tell: 'Smooth scoops sound like talking!' };
@@ -319,8 +319,8 @@ module.exports = async function (pg, shots) {
         if (s.phase === 'ask') { const want = String(d.rows * d.cols); if (wrongOnce && !s.__w) { s.__w = 1; return tapK('pick', s.order.findIndex(o => o !== want)) ? 'wrong' : 'no pick'; } return tapK('pick', s.order.indexOf(want)) ? 'pick' : 'no pick'; }
         if (!s.__strip && !Object.keys(s.c).length) { s.__strip = 1; const st = Q('.cka-pts.c'); if (!st) return 'no top strip'; const r = st.getBoundingClientRect();   /* a real tap on the strip, a third of the way along, lands on the nearest dot */
           st.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.left + r.width * 2 / (2 * d.cols) + 1, clientY: r.top + 10 })); return s.c[2] ? 'tap on the strip' : 'no line: a tap on the strip did not draw the line at its dot'; }
-        if (wrongOnce && !s.__w) { const nc = Object.keys(s.c).length, nr = Object.keys(s.r).length;   /* the last line goes one dot off: a counted miss with a red line */
-          if (nc === d.cols - 1 && nr === d.rows - 2) { s.__w = 1; return tapK('cut', 'r1') ? 'wrong' : 'no dot button'; } }
+        if (!s.__slip) { const nc = Object.keys(s.c).length, nr = Object.keys(s.r).length;   /* the last line goes one dot off: a note and a red line, never a miss */
+          if (nc === d.cols - 1 && nr === d.rows - 2) { s.__slip = 1; const m0 = s.misses; if (!tapK('cut', 'r1')) return 'no dot button'; return s.misses === m0 && Q('.cka-ptl.bad') ? 'slip' : 'no red line, or a slip one dot off was counted as a miss'; } }
         for (const k of Object.keys(s.c)) if (+k % 2) return tapK('cut', 'c' + k) ? 'lift' : 'no line button';
         for (const k of Object.keys(s.r)) if (+k % 2) return tapK('cut', 'r' + k) ? 'lift' : 'no line button';
         for (let i = 1; i < d.cols; i++) if (!s.c[i * 2]) return tapK('cut', 'c' + i * 2) ? 'line' : 'no dot button';
@@ -403,7 +403,7 @@ module.exports = async function (pg, shots) {
                     { do: ['write', 'cloze'], your: ['order', 'write', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['sequence', 'cloze'], your: ['seqCycle', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1, your1: 1 } },
                     { do: ['voice', 'cloze'], your: ['order', 'voice', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
-                    { do: ['partition', 'cloze'], your: ['partNone', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1 } } ];
+                    { do: ['partition', 'cloze'], your: ['partNone', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, do1: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
