@@ -765,11 +765,12 @@ Object.assign(TL_DO, (function(){
     return 'More came, so add: ' + p + ' + ' + r + ' = ' + (p + r) + '.\nThen ' + t + ' went away, so take away: ' + (p + r) + ' − ' + t + ' = ?\nType it.'; }
    return ''; }) },
 
- 'MATH.MEAS.L03.01': { s: 'An inch is about as long as the top of your thumb. A centimeter is much smaller.\nOn a ruler, start at 0 and count the big numbered marks.\nPick or type your answer.',
+ 'MATH.MEAS.L03.01': { s: 'An inch is about as long as the top of your thumb. A centimeter is much smaller.\nOn a ruler, count the inch spaces from the start to the end.\nPick or type your answer.',
   f: SA(function(it){ var q = Q(it), m;
    if (/which is longer/i.test(q)) return 'An inch is about as long as the top part of your thumb.\nA centimeter is about as wide as your little fingernail.\nWhich one is bigger? Tap it.';
-   if (/arrow points/i.test(q)) return 'Find 0 at the start of the ruler.\nCount the big numbered marks from 0 to the arrow.\nType the number the arrow points to.';
-   if ((m = q.match(/measuring an? ([\w ]+)\?/i))) return 'A ' + m[1] + ' is small. Small things need a small unit.\nKilometers and miles are for long trips on the road.\nTap the small unit.';
+   if (/arrow points/i.test(q)) return 'Find 0 at the start of the ruler.\nCount the inch spaces from 0 to the arrow.\nType how many inches.';
+   if ((m = q.match(/measuring an? ([\w ]+)\?/i))) return 'Think: is a ' + m[1] + ' small, or as long as a road?\nPick the unit that fits its size.\nTap it.';
+   if (/starts at \d+ and ends at \d+/i.test(q)) return 'It does not start at 0.\nCount the spaces from the start to the end.\nOr take the start number away from the end number.';
    return ''; }) },
 
  'MATH.MEAS.L03.02': { s: 'Cutting off or "how much longer" both mean take away.\nTake away the tens first, then the ones.\nType what is left.',
