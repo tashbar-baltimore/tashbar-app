@@ -199,37 +199,37 @@ B['READ.PHON.L03.02'] = {
   hook: { kind: 'story', pic: '🚜', m: { type: 'scene', e: '🚜', t: 'The class bus stops at Mr. Toledano\'s farm.' }, t: 'Class trip! Mr. Toledano opens his big red *barn*.', q: 'Barn and bat both have an a. Do they sound alike?', o: ['No, they sound different', 'Yes, they sound alike'], pay: 'Different! In barn, the *r* changes the a to *ar*.' },
   learn: [
     { t: 'Cat has a short a. Take off the t. Put *r* after the a: car! The r is *bossy*.', m: { type: 'tiles', w: ['c', 'ar'], hi: [1] } },
-    { t: 'The cows eat *corn*. O and r make one sound.', act: { type: 'trace', glyph: 'or', say: 'Trace *or* and say its sound.', how: 'Draw the o first, round and round. Then the r. Say or, like corn.' } },
-    { t: '*Er*, *ir* and *ur* all sound the same, like her.', act: { type: 'findall', grid: ['bird', 'her', 'fur', 'barn', 'fork', 'hen'], find: ['bird', 'her', 'fur'], findSay: 'word that says er', say: 'Find the three words that say *er*.', how: 'Look for e, i or u with r right after it. Say the word.' } },
+    { t: 'The cows eat *corn*. O and r make one sound.', act: { type: 'trace', glyph: 'or', say: 'Draw *or* on the dots and say its sound.', how: ['Draw the o first, round and round.', 'Then draw the r.', 'Say or, like corn.'] } },
+    { t: '*Er*, *ir* and *ur* all sound the same, like her.', act: { type: 'findall', grid: ['bird', 'her', 'fur', 'barn', 'fork', 'hen'], find: ['bird', 'her', 'fur'], findSay: 'word that says er', say: 'Find the three words that say *er*.', how: ['Look for e, i or u with r right after it.', 'Say each word out loud.'] } },
     { t: 'A *bossy r* pulls the vowel. Show the pull!', m: { type: 'move', t: 'Hold out a hand for the vowel. Pull it close as you say car, corn, bird!' } }],
   play: [
-    { type: 'dictation', hear: 'The horse ate corn in the barn.', w: ['The', 'horse', 'ate', 'corn', 'in', 'the', 'barn.'], extra: ['harse', 'burn'], q: 'Mr. Toledano tells what the horse did.', say: 'Hear what the *horse* did. Build the sentence.', how: 'Say each word. Horse and corn have or. Barn has ar.' },
-    { type: 'organizer', shape: 'web', center: 'or, like corn', cards: ['horn 📯', 'fork', 'storm', 'north'], extra: ['barn', 'bird'], q: 'Make the class chart of or words from the trip.', say: 'Put each *or* word around the middle.', how: 'Read each card. Do o and r make or, like corn? It goes on the web.' },
-    { type: 'cloze', t: 'Avi rode home in the farm ___.', o: ['cart', 'card', 'cat'], a: 'cart', say: 'Read the sentence. Which word fits?', how: 'Read each word with its r. Which one can you ride in?' }],
+    { type: 'dictation', hear: 'The horse ate corn in the barn.', w: ['The', 'horse', 'ate', 'corn', 'in', 'the', 'barn.'], extra: ['harse', 'burn'], q: 'Mr. Toledano tells what the horse did.', say: 'Build the sentence about the *horse*.', how: ['Listen to the whole sentence first.', 'Horse and corn have or. Barn has ar.'] },
+    { type: 'organizer', shape: 'web', center: 'or, like corn', cards: ['horn 📯', 'fork', 'storm', 'north'], extra: ['barn', 'bird'], q: 'Make the class chart of or words from the trip.', say: 'Put each *or* word around the middle.', how: ['Read each card.', 'Do o and r make or, like corn?'] },
+    { type: 'cloze', t: 'Avi rode home in the farm ___.', o: ['cart', 'card', 'cat'], a: 'cart', say: 'Pick the word that fits the sentence.', how: ['Read each word with its r.', 'Which one can you ride in?'], find: 'What did Avi ride home in?' }],
   done: 'Bossy r gives *ar* in barn, *or* in corn, er in bird.',
   board: { one: 'The r bosses the vowel: ar, or, er, ir, ur.', activity: 'Bossy R game: one boy is the r and stands next to a vowel boy, who must change his sound.', mistakes: ['Reading the vowel short (fox for fork)', 'Reading the r as a separate sound', 'Thinking er, ir and ur sound different'] },
   style: 'story' };
 
-B['READ.PHON.L03.03'] = {
-  band: 'B23',
-  pic: '🔪',
-  today: 'Read soft c and quiet letters',
-  why: 'Knee, knife, rice, face: tricky spellings stop tricking you once you know the spy letters.',
-  bridge: 'READ.PHON.L02.04',
-  hook: { kind: 'mystery', pic: '📜', m: { type: 'kpic', p: ['📜', '🌧️'] }, t: 'Rain smudged Bubby\'s *cooking card*: "Cut with a _nife. Pla_e it in a pan."', q: 'Which letters are missing? Look closely.', pay: 'Quiet letters and *soft c* will fill the gaps.' },
-  learn: [
-    { t: 'Act out the *quiet* letters first!', m: { type: 'move', t: 'Hiss like a snake when c says sss. Cover your mouth for a quiet k!' } },
-    { t: '*C* before e, i or y says *sss*, like city.', act: { type: 'tiles', w: ['m', 'i', 'c', 'e'], extra: ['k', 's'], hear: 'mice', say: 'Hear the word. Build it with the tiles.', how: 'M, then long i, then the sss sound, spelled with c. A quiet e at the end.' } },
-    { t: 'In *kn*, the k is *quiet*. Kn says nnn.', act: { type: 'listen', hear: 'knit', o: ['knit', 'kit', 'nut'], a: 'knit', say: 'Which word did Bubby say?', how: 'Bubby\'s word starts with nnn. The k in kn makes no sound.' } },
-    { t: 'Read the whole *sentence*. Then answer.', act: { type: 'cloze', q: 'Gavi was hot after the game.', t: 'Ima gave him cold ___.', o: ['juice', 'jug'], a: 'juice', say: 'Read it. Which word makes *sense*?', how: 'Read the sentence with each word. Can you drink it?' } }],
-  play: [
-    { type: 'storymap', q: 'Fill in the case file from Bubby\'s card.', slots: ['the k is quiet', 'the w is quiet', 'c says sss'], cards: ['knife', 'wrap', 'place'], extra: ['cake'], say: 'Put each word in its *box*. Read each word.', how: 'Look at the start of each word, and at the letter after any c.' },
-    { type: 'findall', mis: true, q: 'Avi copied Bubby\'s card. Some words are wrong.', grid: ['wrap', 'nife', 'cut', 'plase', 'pan', 'rite'], find: ['nife', 'plase', 'rite'], findSay: 'mistake', say: 'Check Avi\'s copy. Find his three *mistakes*.', how: 'Look for the quiet letters and the soft c. Is one missing, or swapped for s?' },
-    { type: 'trace', glyph: 'kn', say: 'Trace *kn*. The k is quiet. Say nnn.', how: 'Draw the k with its two short lines. Then the n. Only the n makes a sound.' },
-    { type: 'write', q: 'What did Ima give Dov? Write it.', p: ['Dov fell and hurt his finger.', 'Ima cleaned it.', 'Then she gave him a slice of cake.'], keys: [{ w: ['slice'], tip: 'Read the last sentence. What did she give him?' }, { w: ['cake'], tip: 'A slice of what?' }], min: 3, max: 12, model: 'Ima gave Dov a slice of cake.', say: 'Read the story. Write what Ima gave *Dov*.', how: 'Find the word gave. Read what comes next. Slice has a soft c.' }],
-  done: 'Bubby\'s card is fixed! You read *soft c* and *quiet letters*.',
-  board: { one: 'Kn says nnn. C before e, i or y says sss.', activity: 'Spy hunt: boys find silent letters in a short story and cross them out lightly.', mistakes: ['Saying the k in kn', 'Reading soft c as k (kity for city)', 'Forgetting to check the letter after c'] },
-  style: 'case' };
+B['READ.PHON.L03.03']={ band:'B23', pic:'🔪', today:'Read silent letters and soft c', why:'Knee, knife, rice, face: tricky spellings stop tricking you once you know the spy letters.',
+  ready:[{q:'What sound does c make in cat?', o:['k','s','ch'], a:'k'},{q:'Which word has a long i?', o:['ride','rid','red'], a:'ride'}],
+  bridge:'READ.PHON.L02.04',
+  watch:{ q:'knot, rice', m:{type:'tiles',w:['kn','o','t'],hi:[0]}, steps:[
+    {t:'I see k and n at the start. Kn says nnn. The k is a spy: it hides and says nothing. Knot!', m:{type:'tiles',w:['kn','o','t'],hi:[0]}},
+    {t:'I see c. I look at the letter after it. In rice and ice, e comes after c. C before e, i or y says sss. Rice! Ice!', m:{type:'tiles',w:['r','i','c','e'],hi:[2]}},
+    {t:'In cat, a comes after c. So c says kuh. That is hard c.'},
+    {t:'My rule: check the letter after c. E, i, y: s. Any other letter: k.'}], a:'kn = nnn; c before e, i, y = sss' },
+  oops:{ q:'Knot: how does it start?', wrong:'k sound', right:'n sound', why:'The k is the spy. It hides and says nothing.' },
+  ways:['think-aloud','hear and tap','build words with tiles','sort soft and hard c','Mistake Detective'], done:'You can read silent letters and soft c!',
+  board:{ one:'Kn says nnn. C before e, i or y says sss.', activity:'Spy hunt: boys find silent letters in a short story and cross them out lightly.', mistakes:['Saying the k in kn','Reading soft c as k (kity for city)','Forgetting to check the letter after c'] },
+  do:[
+    {type:'listen', hear:'race', o:['race','rack','rake'], a:'race', say:'Listen. Tap the word you hear.', how:'R, a, c, e. E comes right after c, so c says sss. Race!'},
+    {type:'tiles', w:['kn','i','t'], extra:['k'], hear:'knit', say:'Listen. Build the word knit.', how:'Kn, then i, then t. Kn is one tile. It says nnn.'}],
+  your:[
+    {type:'sort', bins:['soft c: sss','hard c: kuh'], cards:[['rice',0],['cat',1],['face',0],['cup',1],['city',0],['cake',1]], say:'Look at the letter after c. Does it say s, or k?', how:'Look at the letter RIGHT after c. Rice, face, city: e or i after c, so s. Cake has an e, but a comes after c, so k.'},
+    {type:'tiles', w:['m','i','c','e'], extra:['k'], hear:'mice', pic:'🐭', say:'Listen. Build the word mice.', how:'M, i, c, e. The c has e after it, so it says sss.'},
+    {type:'listen', q:'Dov can turn the knob.', hear:'What can Dov turn?', o:['knob','knit','kid'], a:'knob', say:'Mistake Detective: read it, then tap.', how:'Do not say the k. Kn says nnn: nob. Knob.'},
+    {type:'findall', grid:['knee','kite','knew','kid','know','king','knit','kit'], find:['knee','knew','know','knit'], findSay:'word with a silent k', say:'Mistake Detective: tap every word with a silent k.', how:'The mistake is saying the k. Look for k then n at the start: the k is a spy.'},
+    {type:'listen', q:'Challenge: Bubby knelt to tie Eli\'s lace.', hear:'Read it. What did Bubby tie?', o:['lace','face','cake'], a:'lace', say:'Challenge! Read it, then tap what Bubby tied.', how:'Knelt: the k is a spy. Lace: e comes after c, so c says sss. Read each choice to the end.'}] };
 
 
 /* ---- GRADE 3 (L04, band B23) ---- */
