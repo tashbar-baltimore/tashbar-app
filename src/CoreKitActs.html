@@ -977,12 +977,12 @@
     paper: { W: 1150, H: 650, alt: 'a neat note on writing paper with three lines for each row',
       at: { indent: { n: 'indent', p: [270, 197], b: [224, 160, 92, 74], l: [80, 197], h: 'Look at the start of the first line. It begins in a bit.' },
         space: { n: 'finger space', p: [564, 203], b: [545, 172, 38, 62], l: [564, 62], h: 'Look between two words. A finger fits there.' },
-        line: { n: 'the line', p: [920, 390], l: [1070, 390], h: 'Find the red line. The letters sit on it.' },
+        line: { n: 'the line', p: [912, 390], l: [1070, 446], h: 'Find the red line. The letters sit on it.' },
         tall: { n: 'tall letter', p: [654, 350], l: [1070, 290], h: 'A tall letter reaches up to the top line.' },
         tail: { n: 'tail letter', p: [726, 566], l: [1070, 580], h: 'A tail letter dips below the red line.' },
         whole: { n: 'whole word', p: [307, 404], b: [216, 322, 182, 92], l: [80, 470], h: 'One word did not fit on the first line. Where did it go?' } },
       svg: function () { return W.TLCORE.paperSvg([[225, 100, [['Bubby', 221], ['lets', 121], ['me', 108]]], [390, 0, [['braid', 174], ['the', 108], ['challah.', 269]]], [555, 0, [['It', 43], ['smells', 221], ['so', 82], ['good!', 195]]]], 200, 950, 78) +
-          '<path d="M880 200C940 220 940 290 850 308C690 328 470 310 406 322" fill="none" stroke="#8E97AA" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/><path d="M420 312L404 323L420 333" fill="none" stroke="#8E97AA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; } } };
+          '<path d="M880 200C940 220 940 290 850 308C690 328 470 310 406 322" fill="none" stroke="#6B7890" stroke-width="5" stroke-dasharray="9 10" stroke-linecap="round"/><path d="M420 312L404 323L420 333" fill="none" stroke="#6B7890" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'; } } };
   function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
   function lbPic(d) { if (d.photo) { var P = (W.TL_PICS || {})[d.photo]; return P ? { W: +P.w || 100, H: +P.h || 100, alt: P.alt || 'a picture', img: '/pics/' + P.file } : null; } return LD[d.pic] || null; }
   function lbSpots(d) { var L = lbPic(d); return (d.spots || []).map(function (x) { x = x || {};
@@ -1425,9 +1425,9 @@
       r[2].forEach(function (w) { g += '<text x="' + x + '" y="' + (b + (w[2] || 0)) + '" textLength="' + w[1] + '" lengthAdjust="spacingAndGlyphs" font-size="' + fs + '" font-weight="700" fill="#1F2A44" font-family="Nunito,\'Arial Rounded MT Bold\',Arial,sans-serif" xml:space="preserve">' + E(w[0]) + '</text>'; x += w[1] + (w[3] == null ? 46 : w[3]); }); });
     return g; };
   /* m:{type:'paper', rows:[['Bubbyletsme', 'b r a i d', 'chal-'], ['lah.']]} on a learn card or hook: a short note on writing paper, as a picture
-     (each row a list of the chunks as he wrote them; a chunk keeps its own inside spaces; up to 3 rows of about 26 letters) */
+     (each row a list of the chunks as he wrote them; a chunk keeps its own inside spaces; '^word' floats above the line; up to 3 rows of about 26 letters) */
   W.TLCORE.paperModel = function (m) { try { var R = (m && m.rows) || []; if (!isArr(R) || !R.length || R.length > 3) return '';
-      var fs = 54, rows = R.map(function (r, i) { return [225 + i * 165, i === 0 && m.indent ? 90 : 0, (isArr(r) ? r : [r]).map(function (w) { w = S(w); return [w, Math.round(w.replace(/ /g, '').length * fs * .56 + (w.match(/ /g) || []).length * fs * .3)]; })]; });
+      var fs = 54, rows = R.map(function (r, i) { return [225 + i * 165, i === 0 && m.indent ? 90 : 0, (isArr(r) ? r : [r]).map(function (w) { w = S(w); var up = /^\^/.test(w) ? -Math.round(fs * .45) : 0; w = w.replace(/^\^/, ''); return [w, Math.round(w.replace(/ /g, '').length * fs * .56 + (w.match(/ /g) || []).length * fs * .3), up]; })]; });   /* '^word' floats above the line */
       var H = 110 + R.length * 165 + 40;
       return '<div class="cka-paper" role="img" aria-label="' + E(m.alt || ('a note on writing paper: ' + R.map(function (r) { return (isArr(r) ? r : [r]).join(' '); }).join(' / '))) + '" style="max-width:460px;margin:4px auto"><svg viewBox="40 80 920 ' + (H - 70) + '" style="width:100%;display:block">' + W.TLCORE.paperSvg(rows, 60, 940, fs) + '</svg></div>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
