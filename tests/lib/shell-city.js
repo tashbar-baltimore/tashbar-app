@@ -14,7 +14,7 @@ module.exports.page = async function (pg, map) {
   const o = await pg.evaluate(async (KM) => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [] }, K = window.SHK;
     if (!K || !window.SHC) { o.missing = true; return o; }
-    const keep = { st: A.st, view: A.view, play: A.play, tok: SRV.token, map: window.TL_MAP, av: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })(), ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, rvDue: window.TLREVIEW && TLREVIEW.due, rvMix: window.TLREVIEW && TLREVIEW.startMix, ol: K.openLesson };
+    const keep = { st: A.st, view: A.view, ov: A.overlay || null, play: A.play, tok: SRV.token, map: window.TL_MAP, av: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })(), ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, rvDue: window.TLREVIEW && TLREVIEW.due, rvMix: window.TLREVIEW && TLREVIEW.startMix, ol: K.openLesson };
     const bad = m => o.bad.push(m), log = [];
     const READ = Object.keys(BANK_ALL).filter(id => /^READ\./.test(id) && BANK_ALL[id].name);
     const qs = n => Array.from({ length: n }, (_, i) => ({ q: 'Made-up question ' + (i + 1), o: ['right ' + i, 'wrong ' + i, 'other ' + i], pic: '', a: 0, id: READ[i % READ.length] }));
@@ -158,8 +158,9 @@ module.exports.page = async function (pg, map) {
     K.closeAll(); K.openLesson = keep.ol; if (window.TLREVIEW && keep.rvDue) { TLREVIEW.due = keep.rvDue; TLREVIEW.startMix = keep.rvMix; }
     try { if (keep.av == null) localStorage.removeItem('arAv'); else localStorage.setItem('arAv', keep.av); } catch (e) {}
     if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G;
-    if (keep.ev) SRV.pendingEv = keep.ev; window.TL_MAP = keep.map; A.st = keep.st; A.view = 'hub'; A.play = null; A.overlay = null; SRV.token = keep.tok; render();
-    await sleep(2800); document.querySelectorAll('.shk-fly,#kkov,#bbx,#clab').forEach(x => x.remove()); o.left = K.open.length;
+    if (keep.ev) SRV.pendingEv = keep.ev; window.TL_MAP = keep.map; A.st = keep.st; A.view = keep.view || 'hub'; A.play = null; A.overlay = keep.ov; SRV.token = keep.tok; render();
+    await sleep(2800); document.querySelectorAll('.shk-fly,#kkov,#bbx,#clab').forEach(x => x.remove());
+    if (A.overlay !== keep.ov) { A.overlay = keep.ov; render(); await sleep(80); }   /* the old app's morning card can pop up after render(); put the page back exactly as it was */ o.left = K.open.length;
     return o;
   }, map);
   if (process.env.CYDEBUG) console.log(JSON.stringify(o));
