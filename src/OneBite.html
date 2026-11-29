@@ -328,7 +328,7 @@ function autoSay(){ try{ const p=P(); if(!p) return; if(BANDS[p.ob.bite.band].re
 
 /* ---------- taps ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data-obk]'); if(!b) return;
-  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }
+  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined'&&b.dataset.obk!=='vtick') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }   /* vtick: a kind redraws itself (voice); no click sound */
   const a=b.dataset.ob, p=P(); e.preventDefault(); e.stopPropagation();
   try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){}
   if(a==='say') return say(b.dataset.text);
@@ -405,6 +405,7 @@ function kitTap(a,k,drop){ const p=P(); if(!p||!p.ob.kit||!/^(do|your|learn)$/.t
   if(a==='help'){ s.help=true; s.hn=(s.hn||0)+1; return render(); }
   if(a==='why'){ if(s.phase!=='why') return; const j=+k; if(String(d.why.o[j])===String(d.why.a)){ s.phase=''; s.whyOk=true; return actDone(p,true); }
     s.whyOff=Object.assign({},s.whyOff,{[j]:1}); s.msg='Not that reason. Think about what you did.'; return render(); }
+  if(s.over&&s.phase!=='why'){ const ot=OBK.types[d.type]; if(ot&&ot.overTaps&&ot.overTaps.indexOf(a)>=0){ OBK.tap(d,s,a,k,drop,kctx(p)); render(); } return; }   /* a kind may keep a few buttons alive on its finished screen (voice: hear the reader, hear mine) */
   if(s.over||s.phase==='why') return;
   if(a==='check'){ if(!OBK.ready(d,s)) return; const r=OBK.judge(d,s)||{}; if(r.ok) return actOk(p); if(r.soft){ s.msg=r.msg||''; return render(); } return actMiss(p,r.msg,true); }
   s.msg=''; const r=OBK.tap(d,s,a,k,drop,kctx(p));
@@ -457,7 +458,7 @@ function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfad
 function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
 function findQ(d){ return d&&d.type!=='findall'&&typeof d.find==='string'?d.find:''; }   /* the question to find; a findall's find is its answer list, never shown */
 function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'';
-  const pic=d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
+  const pic=d.pic&&d.type!=='count'&&d.type!=='label'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
   const mm=d.m?[].concat(d.m).map(model).join(''):'';   /* a picture model on a Try it (G2-MATH.MEAS: the rulers he reads) */
   if(!st&&!fd&&!extraTop&&!how&&!pic&&!mm) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+mm+fd+(how||'')+'</section>'; }
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
@@ -468,7 +469,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   let strip;
   if(s.over&&s.ok) strip=nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok',tag);
   else if(s.msg&&s.phase!=='why') strip=nowStrip(E(s.msg),s.msg,'slip',tag);
-  else strip=nowStrip(sayWords(OBK.say(d)),OBK.say(d),'',tag);
+  else strip=nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'',tag);
   let why='';
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
@@ -518,7 +519,7 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
   let body='', btn='', sayT='';
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d)),OBK.say(d),'');
+    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'');
     const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'');
     const lhow=howBox(lf,K);
     body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+
