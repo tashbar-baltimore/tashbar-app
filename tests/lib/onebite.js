@@ -48,8 +48,8 @@ function obkStep(wrong) {
     case 'storymap': { if (OBK.ready(d, s)) return check(); const i = s.at.indexOf(-1), want = S(d.cards[i]);
       if (s.sel < 0) return tap('card', s.pool.findIndex((x, jj) => x === want && !s.used[jj])); return tap('box', i); }
     case 'organizer': { if (OBK.ready(d, s)) return check(); const sh = {}; (d.show || []).forEach(i => { sh[i] = 1; });
-      const i = s.at.findIndex((j, k) => j < 0 && !sh[k]), want = S(d.cards[i]);
-      if (s.sel < 0 || s.pool[s.sel] !== want) return tap('card', s.pool.findIndex((x, jj) => x === want && !s.used[jj])); return tap('slot', i); }
+      const i = s.at.findIndex((j, k) => j < 0 && !sh[k]), F = OBK.types.organizer.fits;
+      if (s.sel < 0 || !F(d, s, s.sel, i)) return tap('card', s.pool.findIndex((x, jj) => !s.used[jj] && F(d, s, jj, i))); return tap('slot', i); }
     case 'parts': case 'dictation': case 'order': { if (OBK.ready(d, s)) return check(); const list = d.parts || d.w || d.steps, i = s.slots.indexOf(-1), want = S(list[i]);
       return tap(d.type === 'parts' ? 'part' : d.type === 'order' ? 'strip' : 'tile', s.pool.findIndex((x, jj) => x === want && !s.used[jj])); }
     case 'timeline': { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (j < 0) return 'timeline has no event left'; if (s.sel !== j) return tap('ev', j);

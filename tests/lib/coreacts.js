@@ -52,7 +52,8 @@ module.exports = async function (pg, shots) {
       if (f[2] === 'org') { const n = d.cards.length, sh = {}; (d.show || []).forEach(i => { sh[i] = 1; }); const open = [...Array(n).keys()].filter(i => !sh[i]);
         if (OBK.ready(d, s)) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
         const i = open.find(x => s.at[x] < 0), want = String(d.cards[wrongOnce && !s.__w ? open[(open.indexOf(i) + 1) % open.length] : i]);
-        if (s.sel < 0 || s.pool[s.sel] !== want) { const j = s.pool.findIndex((x, jj) => x === want && !s.used[jj]); return click(Q('.cka-card[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; }
+        const fit = (j) => wrongOnce && !s.__w ? s.pool[j] === want && !s.used[j] : !s.used[j] && OBK.types.organizer.fits(d, s, j, i);
+        if (s.sel < 0 || !(wrongOnce && !s.__w ? s.pool[s.sel] === want : OBK.types.organizer.fits(d, s, s.sel, i))) { const j = s.pool.findIndex((x, jj) => fit(jj)); return click(Q('.cka-card[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; }
         return click(Q('.cko-slot[data-obk=slot][data-k="' + i + '"]')) ? 'slot' : 'no slot'; }
       if (f[2] === 'gm') { const st = d.steps[s.k]; return st && click(Q('.cka-pin[data-obk=place][data-k="' + st.tap + '"]')) ? 'pin' : 'no pin'; }
       if (f[2] === 'cloze') { if (OBK.ready(d, s)) return chk(); return click(Q('[data-obk=word][data-k="' + d.a + '"]')) ? 'word' : 'no word'; }

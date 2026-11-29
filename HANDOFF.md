@@ -8,4 +8,4 @@ Done:
 - Real lesson: READ.LIT.L05.39 do[1] storymap -> organizer compare (newspaper / both / Tzvi Hirsch).
 
 Next: run PART=1/4..4/4; screenshots at 1366x768 and 390 of all 5 shapes + the real lesson (docs/screens/kit-organizer/); fresh reviewer; mark KIT-WISHLIST line 3 DONE; PR.
-Problems: none yet.
+Problems: first PART=1/4 run: web wrong-then-right path in tests/lib/coreacts.js could not find a detail already in a group box; fixed (uses fits). Rerunning all 4 parts + pictures.
