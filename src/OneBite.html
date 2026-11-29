@@ -276,7 +276,7 @@ render=function(){
   const p=P();
   if(p&&p.ob.stage!=='q'){ css(); const el=document.getElementById('app'); bodyCls(true,p);
     const st=p.ob.stage; el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
-    if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); }
+    if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); if(kctx(p).hint) setTimeout(()=>pointHand(el),60); }
     if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html); return; }
   if(A.view==='result'&&A.res&&OB.res&&OB.res.id===A.res.id&&A.res.kind!=='boss'&&OB.res.live){ css(); bodyCls(true,{ob:OB.res}); A.res.shown=true; A.overlay=null;
     document.getElementById('app').innerHTML=vDone(); return; }
@@ -373,7 +373,10 @@ function needWiggle(ob){ return ob.bite.band==='K1'&&!ob.wiggled&&!hasSong(ob.bi
 function postWatch(p){ const ob=p.ob; if(ob.kitOn){ if(ob.kitDo.length) return startKit(p,'do'); return needWiggle(ob)?'wiggle':startYour(p); } return needWiggle(ob)?'wiggle':'q'; }
 function startKit(p,list){ const ob=p.ob, acts=list==='do'?ob.kitDo:ob.kitYour; ob.kit={list,acts,i:0,streak:0,n:0,s:null}; ob.kit.s=OBK.init(acts[0],kctx(p)); return list; }
 function startYour(p){ const ob=p.ob; if(!ob.kitYour.length){ toChecks(p); return 'q'; } return startKit(p,'your'); }
-function kctx(p){ const ob=p.ob, k=ob.kit; return {guided:!!k&&(k.list==='do'||k.list==='learn'), band:ob.bite.band, k1:ob.bite.band==='K1', hint:!!(k&&k.s&&k.s.misses>=2)}; }
+/* hint = the right piece or place glows orange and the hand points at it (screen layout, HoS 2026-11-29). It fades like the help:
+   learn cards always (I do / we do); the first Try it after one slip; later Try its after two slips; and any time he taps "Show me" */
+function kctx(p){ const ob=p.ob, k=ob.kit, s=k&&k.s; return {guided:!!k&&(k.list==='do'||k.list==='learn'), band:ob.bite.band, k1:ob.bite.band==='K1',
+  hint:!!(s&&!s.over&&(s.misses>=2||(s.hn||0)>0||k.list==='learn'||(ob.bite.nf&&k.i===0&&s.misses>=1)))}; }
 function toChecks(p){ const ob=p.ob; const checks=p.items.filter(x=>x.phase==='check'); p.items=ob.krec.concat(checks); p.i=ob.krec.length;
   p.fb=null; p.sel=null; p.tried=[]; p.order=[]; p.tries=0; p.cool=0; p.shownAt=Date.now(); ob.stage='q'; ob.kit=null; A.overlay=null; }
 const CHEER={K1:['Yes! You did it!','Great job!','You got it!','Wow, yes!'],B23:['Yes!','You got it!','Nice work!'],E45:['Right!','Exactly.','Solid.'],M68:['Correct.','Exactly.','Well done.']};
@@ -418,6 +421,11 @@ function sayWords(t){ let on=false, out=''; String(t==null?'':t).split(/\s+/).fi
    After a slip the strip turns yellow with the reason; when he is right it turns green.
    HELP FADES (I do, we do, you do): learn cards and the first Try it show every "How to do it" line; the second shows the first line;
    from the third, none. "Show me" in the bottom bar opens one more line each tap, and a slip opens one. ---------- */
+/* the hand: points at the first glowing piece or place on the work (never on a phone keyboard, never moving with reduce-motion) */
+function pointHand(root){ try{ const w=root.querySelector('.ob-work'), t=w&&w.querySelector('.obk-pulse'); if(!w||!t||w.querySelector('.ob-hand')) return;
+  const wr=w.getBoundingClientRect(), r=t.getBoundingClientRect(); if(!r.width) return; const z=parseFloat(getComputedStyle(w).zoom)||1;
+  const h=document.createElement('span'); h.className='ob-hand'; h.setAttribute('aria-hidden','true'); h.textContent='👆';
+  h.style.left=((r.left-wr.left)/z+Math.min(r.width/z*0.6,60))+'px'; h.style.top=Math.max(0,(r.bottom-wr.top)/z-38)+'px'; w.appendChild(h); }catch(e){} }
 function nowStrip(html,txt,cls,tag){ const T=window.TLK, sp=T?KC(T.tool('🔊','Read it to me','data-ob="say" data-text="'+sayAttr(txt)+'"'),'ob-nowsp'):'<button type="button" class="ob-nowsp" data-ob="say" data-text="'+sayAttr(txt)+'" aria-label="Read it to me">🔊</button>';
   return '<div class="ob-now'+(cls?' '+cls:'')+'" role="status">'+sp+'<span class="ob-noww">'+html+'</span>'+(tag?'<span class="ob-nowtag">'+E(tag)+'</span>':'')+'</div>'; }
 function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!L.length||s.over) return {L,n:0};
@@ -445,7 +453,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   const rd=readPanel(d,stars);
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+howBox(f,nf?K:E)+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
-  const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
+  const peek=!s.over&&(hasMore||!c.hint)?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
   let btn='';
   if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
     btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(lastDo?'Your turn':endYour?(!nf&&kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
@@ -639,6 +647,11 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-now.ok{ background:#178553; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
 .ob-work{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:18px; min-height:160px; }
 .ob-work > .obk{ margin:0; } .ob-work > .obk-q{ margin:0; }
+.ob-work{ position:relative; }
+.ob .ob-work .obk-pulse{ outline:4px solid #E85A10 !important; outline-offset:3px; box-shadow:0 0 0 10px rgba(232,90,16,.18) !important; border-radius:14px; }
+.ob-hand{ position:absolute; z-index:3; font-size:44px; line-height:1; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(0,0,0,.28)); animation:obTap 1.1s ease-in-out infinite; }
+@keyframes obTap{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(0,-10px); } }
+@media (prefers-reduced-motion: reduce){ .ob-hand{ animation:none; } }
 .ob-howfade{ margin:0; } .ob-howfade ol{ margin:4px 0 0; padding-left:1.3em; } .ob-howfade li{ margin:0 0 4px; }
 .ob-card .ob-cardtxt.ob-read{ border:0; box-shadow:none; padding:0; background:none; }   /* a learn card is already the white READ card */
 .ob-card .ob-cardact.ob-do{ border:2px solid #E6E9F0; box-shadow:none; }
