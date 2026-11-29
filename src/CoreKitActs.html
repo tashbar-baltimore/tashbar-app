@@ -1423,6 +1423,9 @@ function coinArt(k,sz){ const c=COIN[k]; if(c.bill) return '<svg class="obk-coin
 const COIN_HEAD='<path d="M48 14 C64 14 76 26 76 44 C76 56 72 66 66 74 C76 80 84 88 86 100 L30 100 C30 92 36 86 42 82 L42 76 C36 76 30 73 29 69 L27 64 L29 61 L26 58 L28 55 L19 52 L27 42 C26 26 36 14 48 14 Z"/>';
 const COIN_MARK={p:'<path d="M30 70 C33 80 44 83 52 77 L58 70 C50 75 38 76 30 70 Z"/>',q:'<path d="M74 56 C86 58 87 70 77 73 L72 64 Z"/>',n:'<path d="M40 85 L62 80 L70 90 L44 94 Z"/>',d:'<path d="M36 24 C44 18 58 18 66 24 C58 22 44 22 36 24 Z"/>'};
 function coinCount(b){ const nb=b.filter(k=>COIN[k].bill).length, nc=b.length-nb, w=(n,a)=>n+' '+a+(n===1?'':'s'); return nb&&nc?w(nb,'bill')+', '+w(nc,'coin'):nb?w(nb,'bill'):w(nc,'coin'); }
+function coinWord(d){ return T.coins.kinds(d).indexOf('D')>=0?'coins and bills':'coins'; }
+function coinCues(d){ const C={p:' Copper is a penny.',d:' The dime is smallest.',n:' The nickel has a thick, smooth rim.',q:' The quarter is biggest, with ridges.'}, ks=T.coins.kinds(d);
+  return ks.filter(k=>C[k]).length>1?ks.map(k=>C[k]||'').join(''):''; }   /* only the coins this lesson shows */
 function coinMoney(c){ return c<100?c+'¢':'$'+(c/100).toFixed(2); }
 function coinSay(c){ if(c<100) return c+(c===1?' cent':' cents'); const D=Math.floor(c/100), C=c%100; return D+(D===1?' dollar':' dollars')+(C?' and '+C+(C===1?' cent':' cents'):''); }
 function coinBest(d){ const ks=T.coins.kinds(d), best=[[]]; for(let c=1;c<=d.total;c++){ let b=null; ks.forEach(k=>{ const v=COIN[k].v; if(v<=c&&best[c-v]&&(!b||best[c-v].length+1<b.length)) b=best[c-v].concat(k); }); best[c]=b; }
@@ -1440,11 +1443,11 @@ T.coins={ check:true,
     if(!coinBest(d)) return 'that amount cannot be made with those coins';
     if(coinGreedy(d)===Infinity) return 'biggest-first cannot make this amount with these coins, so the How line would mislead him: add a smaller coin (a nickel or a penny)';
     if(d.fewest&&coinGreedy(d)!==T.coins.fewest(d)) return 'fewest: with these coins, biggest-first is not the fewest, so the How line would mislead him; add the missing coin (a nickel) or drop fewest';
-    if(T.coins.fewest(d)>20) return 'that needs more than 20 coins: add bigger coins'; return ''; },
+    if(T.coins.fewest(d)>20||coinGreedy(d)>20) return 'that needs more than 20 coins (the purse holds 20): add bigger coins or a smaller total'; return ''; },
   init(){ return {bag:[],soft:0}; },
   sum(s){ return s.bag.reduce((a,k)=>a+COIN[k].v,0); },
-  say(d){ return 'Make '+coinSay(d.total)+(d.fewest?'. Use the fewest coins.':'.'); },
-  how(d){ return 'Start with the biggest '+(T.coins.kinds(d)[0]==='D'?'coin or bill':'coin')+' that fits. Count on as you add each coin. Stop at '+coinMoney(d.total)+'.'+(d.fewest?' Use big coins, so you need fewer.':'')+(d.hide?' Copper is a penny. The dime is smallest. The nickel has a thick, smooth rim. The quarter is biggest, with ridges.':'')+' Tap a coin in the purse to take it out.'; },   /* the way, never this answer's coins or running totals: the box shows from the start in Do it with me */
+  say(d){ return 'Make '+coinSay(d.total)+(d.fewest?'. Use the fewest '+coinWord(d)+'.':'.'); },
+  how(d){ return 'Start with the biggest '+(T.coins.kinds(d)[0]==='D'?'coin or bill':'coin')+' that fits. Count on as you add each coin. Stop at '+coinMoney(d.total)+'.'+(d.fewest?' Use big coins, so you need fewer.':'')+(d.hide?coinCues(d):'')+' Tap a coin in the purse to take it out.'; },   /* the way, never this answer's coins or running totals: the box shows from the start in Do it with me */
   label(d){ return 'Coins: make '+coinMoney(d.total)+(d.fewest?' (fewest)':''); },
   view(d,s,c){ const sz=c.k1?52:44, tot=T.coins.sum(s); s.g=!!c.guided;   /* judge() gets no context: the gentle fewest nudge is for Do it with me only */
     let h='<div class="obk-purse" role="group" data-obk-drop="purse" aria-label="the purse, '+coinCount(s.bag)+'">'+(s.bag.length?s.bag.map((k,i)=>'<button class="obk-pc'+(COIN[k].bill?' bill':'')+'" data-obk="rm" data-k="'+i+'" aria-label="'+COIN[k].name+', tap to take it out">'+coinArt(k,42)+'</button>').join(''):'<span class="obk-note">The purse</span>')+'</div>';
@@ -1455,7 +1458,7 @@ T.coins={ check:true,
   judge(d,s){ const t=T.coins.sum(s);
     if(t===d.total){ const f=T.coins.fewest(d); if(d.fewest&&s.bag.length>f){ s.soft=(s.soft||0)+1;
         if(s.g&&s.soft<2) return {ok:false,soft:true,msg:'Right amount! Now look: can one bigger coin replace small ones?'};
-        return {ok:false,msg:'Look: it can be done with just '+f+' coins. Trade small coins for a bigger one.'}; }   /* with me: one gentle nudge, then a counted miss; on his own it is a counted miss at once (so never "right first time"); two misses show the fewest coins */
+        return {ok:false,msg:'Look: it can be done with just '+f+' '+coinWord(d)+'. Trade small coins for a bigger one.'}; }   /* with me: one gentle nudge, then a counted miss; on his own it is a counted miss at once (so never "right first time"); two misses show the fewest coins */
       return {ok:true}; }
     return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your biggest coin, then take a coin out.':'Look: that is not enough yet. Count on from your biggest coin and add more.'}; },   /* no totals: counting is his job */
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };

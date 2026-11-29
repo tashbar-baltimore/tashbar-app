@@ -10,8 +10,9 @@ module.exports = async function (pg) {
     if (!OBK.types.coins) { out.bad.push('coins did not join the Activity Kit'); return out; }
     [{ type: 'coins', total: 0 }, { type: 'coins', total: 501 }, { type: 'coins', total: 7, coins: ['x'] }, { type: 'coins', total: 3, coins: ['n', 'd'] }, { type: 'coins', total: 99, coins: ['p'] },
      { type: 'coins', total: 50, coins: ['q', 'q'] }, { type: 'coins', total: 50, fewest: 'yes' }, { type: 'coins', total: 2.5 }, { type: 'coins', total: 50, coins: [] },
-     { type: 'coins', total: 50, hide: 'yes' }, { type: 'coins', total: 50, coins: ['D', 'q'] }]
-      .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('bad data was not refused: ' + JSON.stringify(d)); });
+     { type: 'coins', total: 50, hide: 'yes' }, { type: 'coins', total: 50, coins: ['D', 'q'] }, { type: 'coins', total: 455, coins: ['q', 'd', 'p'] }]
+      .forEach((d, i) => { const e = OBK.err(d, 'B23'), why = [/whole cents/, /whole cents/, /list of/, /cannot be made/, /more than 20/, /repeat/, /true or false/, /whole cents/, /list of/, /true or false/, /dollar bill/, /more than 20/][i];
+        if (!e || !why.test(e)) out.bad.push('bad data was not refused for the right reason: ' + JSON.stringify(d) + ' -> ' + (e || 'accepted')); });
     const C = [{ type: 'coins', total: 41 }, { type: 'coins', total: 65, fewest: true }, { type: 'coins', total: 135, hide: true }];
     C.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
     C.forEach(d => { const h = OBK.how(d), b = OBK.types.coins; if (!/count on/i.test(h)) out.bad.push('the How line does not say to count on (got "' + h + '")');
@@ -34,6 +35,8 @@ module.exports = async function (pg) {
       if (OBK.err(d2, 'B23')) out.bad.push('30¢ with q, d, p (no fewest) was refused: ' + OBK.err(d2, 'B23'));
       if (!OBK.err(Object.assign({ fewest: true }, d2), 'B23')) out.bad.push('fewest with q, d, p for 30¢ must be refused: biggest-first (quarter + 5 pennies) is not the fewest (3 dimes)');
       const s2 = OBK.init(d2); OBK.solve(d2, s2); if (OBK.types.coins.fewest(d2) !== 3 || s2.bag.join('') !== 'ddd') out.bad.push('30¢ from q, d, p: the fewest is 3 dimes (got ' + s2.bag.join('') + ')'); }
+    { const h = OBK.how({ type: 'coins', total: 35, coins: ['q', 'd'], hide: true }); if (/penny|nickel/.test(h) || !/dime/.test(h)) out.bad.push('hide: the How line names coins the lesson does not show (' + h + ')'); }
+    if (!/fewest coins and bills/.test(OBK.say({ type: 'coins', total: 135, fewest: true }))) out.bad.push('with a bill, fewest must say coins and bills');
     /* hide:true leaves the values off the bank labels */
     { const d = { type: 'coins', total: 41, hide: true }, s = OBK.init(d), h = OBK.view(d, s, {}); const s9 = OBK.init({ type: 'coins', total: 135 }); s9.bag = ['D', 'q']; if (!/1 bill, 1 coin/.test(OBK.view({ type: 'coins', total: 135 }, s9, {}))) out.bad.push('the purse count must say bills and coins'); if (/¢/.test(h.replace(/aria-label="[^"]*"/g, ''))) out.bad.push('hide:true still shows coin values'); }
     const hiddenUnder = (els) => { const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight);
