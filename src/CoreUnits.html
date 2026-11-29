@@ -40,7 +40,7 @@
     if (u.review && (!Array.isArray(u.review) || u.review.length > 4)) return 'review must list at most 4 skill ids';
     if (u.n != null && !(u.n >= 6 && u.n <= 12)) return 'n (questions in the unit check) must be 6 to 12';
     if (u.task && W.TLCORE && W.TLCORE.write && W.TLCORE.write.err) { var te = W.TLCORE.write.err(u.task); if (te) return 'task (the unit project): ' + te; }
-    if (u.items && W.OBK) { for (var i = 0; i < u.items.length; i++) { var it = u.items[i], ty = it && OBK.types[it.type]; if (ty && ty.reader) return 'items: ' + it.type + ' opens the Reader; use it in a lesson, not in a unit check'; } }
+    if (u.items && W.OBK) { for (var i = 0; i < u.items.length; i++) { var it = u.items[i], ty = it && OBK.types[it.type]; if (ty && ty.reader) return 'items: ' + it.type + ' opens the Reader; use it in a lesson, not in a unit check'; if (ty && ty.selfCheck) return 'items: ' + it.type + ' ends with the boy checking his own words; use it in a lesson, not in a unit check'; } }
     return '';
   };
   U.add = function (u) { var e = U.err(u); if (e) { console.error('Unit ' + (u && u.id) + ': ' + e); return false; } if (BY[u.id]) return false;
