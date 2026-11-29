@@ -99,3 +99,14 @@ Round 3 left four points at 3 (progression, thinking, taught then asked, correct
 
 ## Takeover (2026-11-29, session_01A28b32R7TvgSnuWDfUuEWw)
 The row went stale after round 3 (3+ hours, no pull request). Carried on from claude/work-G2-WRIT.HAND-1: merged main (the new screen layout), played it again to mastered at 1366x768 and 390x844 with 0 page errors, fresh pictures, bored-boy test.
+
+## Bored-boy test after the takeover (a new fresh agent, 2026-11-29): WRIT.HAND.L03.01 against READ.VOC.L03.01, LANG.MECH.L03.02, .03, LANG.USE.L03.01, LANG.SENT.L03.02
+Items in this lesson and in 2+ of the others, and the fixes:
+1. A card or letter to Bubby with an envelope (also LANG.MECH x2, LANG.USE). Fixed: the setting is now the class fish tank sign Yosef made fast (hook, neat label picture, write tip). No Bubby, no challah.
+2. The body chant with colons ("d: stretch up tall! ...") (also READ.VOC, LANG.SENT, LANG.MECH). Fixed: the move is now writing dip in the air with his whole arm, reaching high for d and low for p.
+3. "Tap every tail letter" with Found 0 (also READ.VOC, LANG.USE). Fixed: Try it 1 is a sort onto three shelves: tall, small, tail (sort and match together: 1 screen).
+4. Word tiles into empty boxes (also READ.VOC, LANG.USE, LANG.SENT). Fixed: Try it 2 is the new edit kind: he fixes Yosef's new sign, finding the two squished words and choosing the spaced spelling.
+5-6. Tap, build, type in that order (also READ.VOC, LANG.SENT, LANG.USE). Now sort, fix, write.
+7. Yom tov and Shabbos example words. Fixed: Who's right uses playground; the card's challah is gone (the check question's sukkah stays; it is in the pack).
+Also fixed: the hook's answer (shown again on Done) read like rules to break; it now says what Yosef forgot.
+Kept, with reason: the typed tip with a word bank (Try it 3) is the lesson's writing; "Labeled 0 of 4" sits just below the fold at 1366x768 on the label card (the kit's layout, he scrolls; noted for the layout seat); "A right label tells what that part does" is the label kit's line.
