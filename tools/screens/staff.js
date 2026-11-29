@@ -28,7 +28,7 @@ function school() {
   /* levels: Math 3/4/5 and Reading 3/4 so the level groups and "lessons at their level" have something to show */
   boys.forEach((b, i) => { try { call('sgLevel', 'st-head', b[0], 'MATH', 3 + (i % 3)); call('sgLevel', 'st-head', b[0], 'READ', 3 + (i % 2)); } catch (e) {} });
   const A = call('crSaveClass', 'st-t1', { name: 'Made-up Math 4', subject: 'Math', sids: boys.slice(0, 6).map(b => b[0]) })[0];
-  call('crSaveClass', 'st-t1', { name: 'Made-up Reading', subject: 'Reading', sids: [] });
+  call('crSaveClass', 'st-t1', { name: 'Made-up Reading', subject: 'Reading', sids: boys.slice(6, 8).map(b => b[0]) });
   try { call('ycSetPeriod', 'st-t1', A.id, 'T1'); } catch (e) {}
   return { rt, call };
 }
