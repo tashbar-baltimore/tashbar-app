@@ -1,0 +1,94 @@
+<script>
+/* U_G2_READ_PHON.html: Grade 2 phonics and spelling patterns, READ.PHON.L03 (Round 2). Built by claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth). The old Watch, Oops and Ways parts are cleared: the new shape does not use them.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Unit plan: docs/lesson-redesign/plans/G2-READ.PHON.md. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  L('READ.PHON.L03.07', {
+    style: 'levels',
+    today: 'Read le words: long or short?',
+    hook: { kind: 'compare', pic: '🕎', m: { type: 'tiles', w: ['ta', 'ble', '·', 'pud', 'dle'], hi: [1, 4] }, t: 'Chanukah party! Wax drips down into a little *puddle*.', q: 'Which word has a long first part?', o: ['table', 'puddle'], pay: '*Table*! Ta is open: long a. Pud is closed: short u.' },
+    learn: [
+      { t: 'Le takes the *consonant* before it: can | dle.', m: { type: 'tiles', w: ['can', 'dle'], hi: [1] } },
+      { t: 'Le grabs one letter. The *front part* is what is left.', act: { type: 'tiles', w: ['ma', 'ple'], extra: ['pel', 'map'], hear: 'maple', say: 'Spell the tree word in two parts.', how: ['Le takes the letter just before it.', 'Build the front part with what is left.'] } },
+      { t: 'Hide the *le* end. Read the front part.', m: { type: 'move', t: 'Cover the le end with your hand. Read the front part out loud!' } },
+      { t: 'A front part ending in a consonant is *closed*: short.', act: { type: 'listen', hear: 'puddle', q: 'pud | dle', o: ['short u, like up', 'long u, like its name'], a: 'short u, like up', say: 'Listen, then pick how the *u* sounds.', how: ['Cover the le part with your hand.', 'Does the front end with a consonant?'] } }],
+    play: [
+      { type: 'parts', parts: ['siz', 'zle'], roles: ['part', 'part'], extra: ['si', 'sle'], mean: 'the hiss of latkes in hot oil', q: 'Level 1: the latkes are frying.', say: 'Make the frying sound in two parts.', how: ['Le takes one letter before it.', 'Look at what stays in front.'] },
+      { type: 'organizer', shape: 'compare', cols: ['Open front part: long', 'Closed front part: short'], rows: ['a words', 'i words'], cards: ['table', 'apple', 'title', 'little'], q: 'Level 2: the party words.', say: 'Sort the party words into the *open* and closed chart.', how: ['Cover the consonant and le.', 'Does the front end with a vowel?'] },
+      { type: 'match', pairs: [['candle', '🕯️'], ['bottle', '🍼'], ['puzzle', '🧩'], ['bubble', '🫧']], q: 'Last step: the party table.', say: 'Match each *le* word to its picture.', how: ['Split before the consonant and le.', 'Read the front, then the end.'] }],
+    done: 'Le takes one *consonant*. Then the front part tells you: *open* is long, closed is short.',
+    watch: undefined, oops: undefined, ways: undefined });
+
+  L('READ.PHON.L03.08', {
+    style: 'mission',
+    today: 'Spell tch and dge after short vowels',
+    hook: { kind: 'whatswrong', pic: '🌉', m: { type: 'scene', e: '🌉', t: 'This way to the BRIGE' }, t: 'Lag BaOmer at the park! The sign says *BRIGE*.', q: 'What is wrong with the sign?', pay: 'A *d* is missing! After a short i, the j sound is spelled *dge*.' },
+    learn: [
+      { t: 'Short a in catch. The ch sound gets a *t*: tch.', act: { type: 'trace', glyph: 'tch', say: 'Draw *tch* on the dots. Say ch as you go.', how: ['Begin with the tall t and its cross.', 'Then the c, then the h.'] } },
+      { t: 'A long vowel needs just *ch*. Coach has no t.', m: { type: 'tiles', w: ['c', 'oa', 'ch'], hi: [1, 2] } },
+      { t: 'After a short vowel, the j sound is spelled *dge*.', act: { type: 'cloze', t: 'Mud left a smu___ on Ari\'s shirt.', o: ['dge', 'ge'], a: 'dge', say: 'Pick the ending for the word.', how: ['Say smu. Listen to the u.', 'Short vowels take the longer ending.'], find: 'Is the u short?' } },
+      { t: 'Short vowel, short *step*. Long vowel, long step!', m: { type: 'move', t: 'Say catch: take one quick step. Say coach: take one long, slow step. Short vowels are closed, like a closed door!' } }],
+    play: [
+      { type: 'dictation', hear: 'Abba will pitch the ball by the hedge.', w: ['Abba', 'will', 'pitch', 'the', 'ball', 'by', 'the', 'hedge.'], extra: ['pich', 'hej.'], q: 'At the park, Abba gets the ball game ready.', say: 'Build what Abba says, word by word.', how: ['Listen to the whole sentence first.', 'Short vowel before the end? Use the longer ending.'] },
+      { type: 'findall', mis: true, q: 'Ari Mizrachi made signs for the trip. Some are spelled wrong.', grid: ['fech', 'stage', 'juge', 'coach', 'bage', 'watch'], find: ['fech', 'juge', 'bage'], findSay: 'mistake', say: 'Find the three *mistakes* on the signs.', how: ['Say each word out loud.', 'Listen to the vowel before the end.'] },
+      { type: 'storymap', q: 'Pack the trip bag. Each word has its own pocket.', slots: ['Short a, then ch', 'Long a, then j', 'Short e, then j', 'Long e, then ch'], cards: ['match', 'cage', 'ledge', 'beach'], extra: ['mach'], say: 'Put each word in its *pocket*.', how: ['Say the vowel first. Short or long?', 'Then listen for ch or j.'] }],
+    done: 'After a short vowel: *tch* or *dge*. After a long vowel: just ch or ge.',
+    watch: undefined, oops: undefined, ways: undefined });
+
+  L('READ.PHON.L03.09', {
+    style: 'discover',
+    today: 'Read soft c and hard c',
+    hook: { kind: 'oddone', pic: '🛒', m: { type: 'kpic', p: ['🛒', '🍰', '🥕', '🍚', '🌽'] }, t: 'Natan\'s Shabbos list: *cake, carrots, rice, corn*.', q: 'Which c word sounds different?', o: ['rice', 'cake', 'corn'], pay: '*Rice*! Its c says sss. Let\'s see why.' },
+    learn: [
+      { t: 'Look at the letter *after* the c.', act: { type: 'tiles', w: ['c', 'i', 't', 'y'], extra: ['s'], hear: 'city', pic: '🏙️', say: 'Spell the *city* word.', how: ['Look at the rule tiles.', 'Which letter says sss before an i?'] } },
+      { t: 'E, i or y after c makes a *soft c*.', m: { type: 'tiles', w: ['ce', 'ci', 'cy'], hi: [0, 1, 2] } },
+      { t: 'Sing the *soft c* rule.', m: { type: 'chant', lines: ['Ce, ci, cy: a soft sss,', 'like city, cell and ice.', 'Ca, co, cu: a hard kuh,', 'like cake and corn and cup.'] } },
+      { t: 'A word can have *two* c\'s. Check each one.', act: { type: 'listen', hear: 'circus', q: 'cir | cus', o: ['sss, then kuh', 'kuh, then sss', 'sss, then sss'], a: 'sss, then kuh', say: 'Pick what *each* c says in circus.', how: ['Look at the letter after each c.', 'An i makes it soft. A u keeps it hard.'] } }],
+    play: [
+      { type: 'organizer', shape: 'compare', cols: ['Soft c: sss', 'Hard c: kuh'], rows: ['c at the start', 'c near the end'], cards: ['cent', 'carrots', 'rice', 'garlic'], q: 'Fill in Natan\'s shopping chart.', say: 'Sort each card into *soft c* or hard c.', how: ['Look right after the c.', 'E, i or y makes it soft.'] },
+      { type: 'evidence', q: 'Natan goes shopping for Shabbos.', p: ['Natan went to the store.', 'He bought a cake and some corn.', 'He paid ten cents.'], a: 2, look: 'a soft c', say: 'Tap the sentence with a *soft c*.', how: ['Find each c in the story.', 'Look at the letter after it.'] },
+      { type: 'parts', parts: ['spi', 'cy'], roles: ['part', 'part'], extra: ['sy', 'ky'], mean: 'hot in your mouth, like pepper', q: 'Abba likes his soup hot.', say: 'Make the hot-soup word in two parts.', how: ['The end says sss-ee.', 'Which letter says sss before a y?'] }],
+    done: 'An e, i or y right after c makes it *sss*. Other letters keep it *kuh*.',
+    watch: undefined, oops: undefined, ways: undefined });
+
+  L('READ.PHON.L03.10', {
+    style: 'story',
+    today: 'Read soft g and hard g',
+    hook: { kind: 'fact', pic: '🦒', m: { type: 'emoji', e: '🦒', n: 1 }, t: 'Did you know? A *giraffe* is the tallest animal in the world!', q: 'What sound does the g in giraffe make?', pay: '*Juh*! The i after g makes it soft.' },
+    learn: [
+      { t: 'At the zoo, Yoni sees a *goat* and a giraffe. Goat has *guh*. Giraffe has juh.', m: { type: 'scene', e: '🐐 🦒', t: 'g, then o: guh. g, then i: juh.' } },
+      { t: 'Jump for *juh*, gallop for *guh*!', m: { type: 'move', t: 'Zeidy reads: gate, gem, gum, giant. Hear juh? Jump up! Hear guh? Gallop in place!' } },
+      { t: 'Like soft c, *soft g* comes before e or i.', act: { type: 'findall', grid: ['gem', 'gum', 'gel', 'gas', 'gym', 'goat'], find: ['gem', 'gel', 'gym'], findSay: 'soft g word', say: 'Find three words that start with a *soft g*.', how: ['Look at the letter after the g.', 'E, i or y often makes it juh.'] } },
+      { t: 'At the *end*, ge says juh too.', act: { type: 'tiles', w: ['c', 'a', 'ge'], extra: ['g', 'j'], hear: 'cage', say: 'Build the word for the lion\'s home.', how: ['Say it slowly.', 'Long a, then juh at the end.'] } }],
+    play: [
+      { type: 'parts', parts: ['gen', 'tle'], roles: ['part', 'part'], extra: ['jen', 'gle'], mean: 'soft and kind', q: 'The zoo sign says: be soft and kind with the baby goats.', say: 'Spell the sign word that means *soft and kind*.', how: ['It starts with juh.', 'Then le takes the letter before it.'] },
+      { type: 'organizer', shape: 'web', center: 'g says juh, like jam', cards: ['germ', 'giant', 'page'], extra: ['gate', 'gum'], q: 'Yoni makes a chart from the zoo map.', say: 'Put each *juh* word around the middle.', how: ['Look at the letter after the g.', 'A, o or u keeps it guh.'] },
+      { type: 'cloze', t: 'Yoni saw a ___ eat leaves from a tall tree.', o: ['giraffe', 'gate', 'gum'], a: 'giraffe', say: 'Pick the animal word that fits.', how: ['Read each g word.', 'Which one eats leaves from tall trees?'], find: 'Which animal eats leaves?' }],
+    done: 'G before e, i or y can say *juh*. G before a, o or u says *guh*.',
+    watch: undefined, oops: undefined, ways: undefined });
+
+  L('READ.PHON.L03.11', {
+    style: 'case',
+    today: 'Read words with quiet letters',
+    hook: { kind: 'predict', pic: '🚪', m: { type: 'scene', e: '🚪 ✉️', t: 'A note sits on the front step.' }, t: 'Erev Shabbos. Someone *knocks*, then runs away!', q: 'Who left the note on the step?', o: ['a friend from shul', 'a little boy', 'the mailman'], pay: 'Every clue has a *quiet* letter. Read on!' },
+    learn: [
+      { t: 'In *kn*, the k is quiet. Kn says nnn.', act: { type: 'listen', hear: 'knife', q: 'knife', o: ['nnn, like nut', 'kuh, then nnn'], a: 'nnn, like nut', say: 'Listen, then pick how the word starts.', how: ['The k in kn makes no sound.', 'Start with nnn.'] } },
+      { t: 'The note says *wrote*. The w is quiet. The e is quiet too, like a quiet e!', m: { type: 'tiles', w: ['w', 'r', 'o', 't', 'e'], hi: [0, 4] } },
+      { t: 'In *mb*, the b is quiet, like in comb.', act: { type: 'tiles', w: ['l', 'a', 'mb'], extra: ['m', 'b'], hear: 'lamb', pic: '🐑', say: 'Make the animal word with a *quiet* b.', how: ['Say l, a, mmm.', 'The mmm at the end has a quiet letter.'] } },
+      { t: '*Quiet* letters make no sound. Show it!', m: { type: 'move', t: 'Say knee, write, lamb. Put a finger on your lips for each quiet letter.' } }],
+    play: [
+      { type: 'write', q: 'The boy wrote a note. One word is missing.', start: 'I ', keys: [['wrote', 'write']], min: 3, max: 10, model: 'I wrote this note for you.', say: 'Finish the note. Mind the *quiet* letter.', how: ['The word starts with rrr.', 'A quiet letter comes first.'] },
+      { type: 'trace', glyph: 'mb', q: 'The note has a thumb print at the bottom.', say: 'Draw *mb* on the dots. Say only mmm.', how: ['Draw the m with its two humps.', 'Add the tall b, but keep it silent.'] },
+      { type: 'evidence', q: 'Read the clues on the note.', p: ['The note has a thumb print.', 'The thumb print is very small.', 'Abba has big hands.', 'Little Dudi has small hands.'], a: 3, look: 'who has a small hand', say: 'Tap the sentence that names *who* left it.', how: ['A small print needs a small hand.', 'Who in the story is small?'], find: 'Who left the note?' }],
+    done: 'Little Dudi left it! In *kn*, *wr* and mb, one letter is *quiet*.',
+    watch: undefined, oops: undefined, ways: undefined });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
