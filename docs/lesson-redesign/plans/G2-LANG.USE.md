@@ -22,7 +22,7 @@
 | **What an expert does** | Before he writes, asks "who is it for?" A friend: he talks the easy way. His rebbe, a report, a thank-you letter: he writes full words in whole sentences, and fixes any friend word he catches in his draft |
 | **Method** | I do (the friend words lit on Eliyahu's bus line; the same line in full words), we do (he taps the friend words; he builds the school sentence from what he hears, help showing), you do (he builds the chart, picks the way for each reader, rewrites the report line himself, help hidden until he asks). Retrieval: a whole sentence with a capital and a period (LANG.SENT.L03.01, LANG.MECH). Feedback shows why: the chart's tell line, the write box's tips |
 | **Style** | `workshop`: he makes a real thing (Eliyahu's report for Rabbi Mizrahi) and improves it |
-| **Setting** | One real moment: the bus home from the class trip to the matzah bakery before Pesach. Eliyahu tells his friend Yanky about it, then writes about it for Rabbi Mizrahi |
+| **Setting** | One real moment: the bus home from the class trip to a farm (it was the matzah bakery until the bored-boy test: baking is in 3 other new lessons). Eliyahu tells his friend Yanky about it, then writes about it for Rabbi Mizrahi |
 | **Hook** | `story`, **no buttons**: a bus scene (m scene 🚌) with Eliyahu's words in a speech line. A story moment, then "Let's find out!" |
 | **Learn cards** | 1. I do, model (m tiles: the bus line, friend words lit; gonna squishes going to). 2. we do, `findall`: tap Yanky's friend words. 3. move (who is it for? friend talk is fine with friends). 4. we do + retrieval, `dictation`: the bus line the school way |
 | **Try it** (no kind twice) | 1. `organizer` compare: build the friend talk / school writing chart. 2. `sort`: who is it for? (6 real moments). 3. `write`: fix Eliyahu's report line for Rabbi Mizrahi |
@@ -117,3 +117,11 @@ Scores: goal 4, method 4, progression 4, thinking 4, mistakes 4, age fit 4, taug
 3. Suggested, done: learn 1's table also shows ⭐ wanna → want to (taught before check question 2); "squishes" → "is short for"; Yanky's line fits the bus ride ("Yeah, I wanna go back! I dunno when.").
 4. Visuals 3: every picture is emoji or drawn in code; no real scene of Eliyahu and Yanky. Two pictures ordered in `docs/art-orders/QUEUE.md` (the bus scene, the report page). Fun 3: not fixed by a 4th round (A9); the pull request carries the label hold and one HOS QUESTION.
 Player-side, not lesson data: Show me picture chips, "LEVEL CLEAR!" on the done screen, the text-left layout on every kit activity.
+
+## Bored-boy test (A6)
+A fresh agent saw every screen of this lesson and of MATH.GEO.L03.01, MATH.NUM.L03.01-.02, MATH.OPS.L03.01, .03, .04 (other builders). Same in this lesson and 2+ of theirs, and what was done:
+- **Baking** (matzah here; rugelach, cookies, rolls in NUM.02, OPS.03, OPS.04) → the trip is now **a farm**: "Yeah! The farm was fun. We are gonna visit again!", the dictation "We are going to visit again.", the write line "Yeah, we wanna pet the goats again!" (keys pet and goats, tested). The two picture orders follow (goats, a red barn).
+- **The move card is always learn card 3** → here it is learn card 2, before the boy practises.
+- **"Name: rule." beats** ("First ask: who ...") → "Before you write, ask: *who* is it for?"
+- Two-bin sort (also GEO, NUM.01): kept as the one sort (A5 allows one); it is the reader choice, not a shape or number rule.
+- Player-side, not lesson data (for the coordinator and kit seats): the same frame on every lesson (cream page, yellow button, dots, coins), "FIRST TRY!" / streak banners and coins covering the words, the "Remember?" + "You ___" done screen, "LEVEL CLEAR!", the Show me picture chips (a chain link for "help", a blue circle for a name).
