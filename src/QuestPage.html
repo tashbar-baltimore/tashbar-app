@@ -1571,12 +1571,12 @@ how:['Touch each one and say one number for each: 1, 2, 3.','The last number you
 gen(){ const [e,en]=PICK(TLO), n=RI(1,10); return N(`How many ${en}?`, n, 'Touch each one once and count. The last number is the answer.', {pic:grp(e,n)}); }},
 'MATH.NUM.L01.03':{name:'Number names to 20',
 how:['Every number has a name: 7 is seven, 12 is twelve.','Teen numbers: 13 thirteen, 14 fourteen, 15 fifteen.','Twenty is 20: two tens.'],
-gen(){ const n=RI(0,20); if(Math.random()<.5) return N(`Type the number: ${TLW[n]}`, n, `Say it slowly: ${TLW[n]}. Which number has that name?`);
+gen(){ const n=RI(1,20); if(Math.random()<.5) return N(`Type the number: ${TLW[n]}`, n, `Say it slowly: ${TLW[n]}. Which number has that name?`);
 return MX(`Which word is ${n}?`, three(TLW[n],[TLW[Math.min(20,n+1)],TLW[Math.max(0,n-1)],TLW[(n+10)%21]]), 'Read each word out loud and count to it.'); }},
 'MATH.NUM.L01.04':{name:'Which is more?',
 how:['Line the two groups up. The row that sticks out has more.','When you count, the number that comes later is more: 8 is more than 5.','If the rows match exactly, they are the same.'],
 gen(){ const a=RI(1,10); let b=Math.random()<.15?a:RI(1,10); if(Math.random()<.5){ const [e]=PICK(TLO); const right=a===b?'Same':a>b?'Top row':'Bottom row'; return MX('Which row has more?', three(right,['Top row','Bottom row','Same']), 'Count each row. Which number is bigger?', {pic:e.repeat(a)+'\n'+e.repeat(b)}); }
-while(b===a) b=RI(1,10); return MX(`Which is more: ${a} or ${b}?`, [String(Math.max(a,b)),String(Math.min(a,b))], 'Count up from 1. The one you reach later is more.'); }},
+while(b===a) b=RI(1,10); let c=RI(1,10); while(c===a||c===b) c=RI(1,10); const L=[a,b,c].sort((x,y)=>y-x); return MX(`Which is the most: ${a}, ${b} or ${c}?`, L.map(String), 'Count up from 1. The one you reach last is the most.'); }},
 'MATH.NUM.L01.05':{name:'Count to 100',
 how:['Count by ones: 37, 38, 39, 40.','Count by tens: 10, 20, 30, 40, 50.','After 9 ones comes a new ten: 29, then 30.'],
 gen(){ if(Math.random()<.5){ const t=RI(1,6)*10; return N(`Count by tens: ${t}, ${t+10}, ${t+20}, ?`, t+30, 'Add one more ten. The tens digit goes up by one.'); }
@@ -1586,23 +1586,23 @@ how:['You can start counting from any number: 23, 24, 25.','Keep going one at a 
 gen(){ const n=RI(5,95); if(Math.random()<.7) return N(`Keep counting: ${n}, ${n+1}, ${n+2}, ?`, n+3, 'Say the numbers out loud and say one more.'); return N(`What number comes right before ${n}?`, n-1, 'Count back one.'); }},
 'MATH.OPS.L01.02':{name:'Put together, take away',
 how:['Put together: 2 apples and 1 more apple make 3 apples.','Take away: 4 balloons, 1 flies away, 3 are left.','Count what you have at the end.'],
-gen(){ const [e,en]=PICK(TLO); if(Math.random()<.5){ const a=RI(1,4), b=RI(1,5-a); return N(`${a} ${en} and ${b} more. How many in all?`, a+b, 'Count all of them together.', {pic:e.repeat(a)+'  ➕  '+e.repeat(b)}); }
-const a=RI(2,5), b=RI(1,a); return N(`${a} ${en}. ${b} go away. How many are left?`, a-b, `Cover ${b} with your finger and count the rest.`, {pic:e.repeat(a)}); }},
+gen(){ const [e,en]=PICK(TLO); if(Math.random()<.5){ const a=RI(2,4), b=RI(1,5-a); return N(`${a} ${en} and ${b} more. How many in all?`, a+b, 'Count all of them together.', {pic:e.repeat(a)+'  ➕  '+e.repeat(b)}); }
+let [e2,en2]=PICK(TLO); while(en2==='books') [e2,en2]=PICK(TLO); const a=RI(2,5), b=RI(1,a); return N(`${a} ${en2}. ${b} ${b===1?'goes':'go'} away. How many are left?`, a-b, `Cover ${b} with your finger and count the rest.`, {pic:e2.repeat(a)}); }},
 'MATH.OPS.L01.01':{name:'Add and subtract within 10',
 how:['3 + 4: start at 3, count on 4 more: 4, 5, 6, 7.','8 '+'−'+' 3: start at 8, count back 3: 7, 6, 5.','Use your fingers or picture the objects.'],
 gen(){ if(Math.random()<.5){ const a=RI(1,8), b=RI(1,10-a); return N(`${a} + ${b} = ?`, a+b, `Start at ${a} and count on ${b}.`); } const a=RI(3,10), b=RI(1,a); return N(`${a} ${MI} ${b} = ?`, a-b, `Start at ${a} and count back ${b}.`); }},
 'MATH.OPS.L01.03':{name:'Break it apart',
 how:['7 can be 5 and 2, or 4 and 3, or 6 and 1.','The two parts together make the whole.','Whole minus one part gives the other part.'],
-gen(){ const n=RI(3,10), a=RI(1,n-1), [e]=PICK(TLO); return N(`${n} is ${a} and how many more?`, n-a, `Count up from ${a} to ${n}.`, {pic:e.repeat(a)+'  |  '+'⚪'.repeat(n-a)}); }},
+gen(){ const n=RI(3,10), a=RI(1,n-1), [e]=PICK(TLO); return N(`${n} is ${a} and how many more?`, n-a, `Count up from ${a} to ${n}.`, {pic:e.repeat(a)+'  +  ❔'}); }},
 'MATH.OPS.L01.04':{name:'Ten friends',
 how:['Ten friends are two numbers that make 10: 6 and 4, 7 and 3.','Look at the ten frame: count the empty spaces.','1+9, 2+8, 3+7, 4+6, 5+5.'],
-gen(){ const a=RI(1,9), f=('\u{1F535}'.repeat(a)+'⚪'.repeat(10-a)); return N(`${a} and how many more make 10?`, 10-a, 'Count the empty circles in the ten frame.', {pic:f.slice(0,f.length/2)+'\n'+f.slice(f.length/2)}); }},
+gen(){ const a=RI(1,9), f=('\u{1F535}'.repeat(a)+'⚪'.repeat(10-a)); return N(`${a} and how many more make 10?`, 10-a, 'Count the empty circles in the ten frame.', {pic:Array.from(f).slice(0,5).join('')+'\n'+Array.from(f).slice(5).join('')}); }},
 'MATH.PV.L01.01':{name:'Teen numbers: ten and some ones',
 how:['13 is one ten and 3 ones.','17 is one ten and 7 ones.','Ten and 5 more is 15.'],
 gen(){ const o=RI(1,9); if(Math.random()<.5) return N(`${10+o} is ten and how many ones?`, o, `Look at the ones digit of ${10+o}.`, {pic:'\u{1F51F} '+'\u{1F7E1}'.repeat(o)}); return N(`Ten and ${o} more make what number?`, 10+o, `A 1 for the ten, then ${o} ones.`, {pic:'\u{1F51F} '+'\u{1F7E1}'.repeat(o)}); }},
 'MATH.GEO.L01.01':{name:'Shape names',
 how:['A triangle has 3 sides and 3 corners.','A square has 4 equal sides. A circle is round with no corners.','Solid shapes: a die is a cube, a ball is a sphere, a can is a cylinder.'],
-gen(){ const Q=[['\u{1F53A}','What shape is this?','Triangle',['Square','Circle']],['\u{1F7E6}','What shape is this?','Square',['Triangle','Circle']],['⚪','What shape is this?','Circle',['Square','Triangle']],['\u{1F3B2}','A die is shaped like a…','Cube',['Sphere','Cylinder']],['⚽','A ball is shaped like a…','Sphere',['Cube','Cylinder']],['\u{1F96B}','A can is shaped like a…','Cylinder',['Cube','Sphere']],['','Which shape has 3 sides?','Triangle',['Square','Circle']],['','Which shape is round and has no corners?','Circle',['Square','Triangle']]];
+gen(){ const Q=[['\u{1F53A}','What shape is this?','Triangle',['Square','Circle']],['\u{1F7E6}','What shape is this?','Square',['Triangle','Circle']],['⚪','What shape is this?','Circle',['Square','Triangle']],['\u{1F3B2}','A die is shaped like a…','Cube',['Sphere','Cylinder']],['⚽','A ball is shaped like a…','Sphere',['Cube','Cylinder']],['\u{1F96B}','A can is shaped like a…','Cylinder',['Cube','Sphere']],['','Which shape has 3 sides?','Triangle',['Square','Circle']],['','Which shape is round and has no corners?','Circle',['Square','Triangle']],['\u{1F310}','A globe is shaped like a…','Sphere',['Cube','Cylinder']],['\u{1F9CA}','An ice cube is shaped like a…','Cube',['Sphere','Cylinder']],['','Which shape has 4 equal sides and 4 corners?','Square',['Triangle','Circle']],['\u{1F7E9}','What shape is this?','Square',['Triangle','Circle']]];
 const [pic,q,r,w]=PICK(Q); return MX(q,[r].concat(w),'Count the sides and corners.',pic?{pic}:undefined); }},
 'MATH.GEO.L01.02':{name:'Where is it?',
 how:['Above means higher up. Below means lower down.','Beside means right next to it.','In front of means before it; behind means after it.'],
@@ -1619,7 +1619,7 @@ if(Math.random()<.6) return N(`How many ${b[1]}?`, nb, `Find only the ${b[1]}. T
 return MX(`Are there more ${an} or more ${b[1]}?`, three(na===nb?'Same':na>nb?an:b[1],[an,b[1],'Same']), 'Count each kind, then compare.', {pic:mixd}); }},
 'MATH.GEO.L01.03':{name:'Build shapes',
 how:['Small shapes can join to make bigger shapes.','2 squares side by side make a rectangle.','2 triangles can make a square.'],
-gen(){ const Q=[['Put 2 squares side by side. What shape do they make?','Rectangle',['Circle','Triangle']],['2 triangles can be put together to make a…','Square',['Circle','Line']],['Which shape can you NOT make from squares?','Circle',['Rectangle','Bigger square']]];
+gen(){ const Q=[['Put 2 squares side by side. What shape do they make?','Rectangle',['Circle','Triangle']],['2 triangles can be put together to make a…','Square',['Circle','Line']],['Which shape can you NOT make from squares?','Circle',['Rectangle','Bigger square']],['Put 3 squares in a row. What shape do they make?','Rectangle',['Circle','Triangle']],['Which 2 pieces can make a square?','2 triangles',['2 circles','1 circle']]];
 if(Math.random()<.35) return N('A big square is 2 small squares wide and 2 small squares tall. How many small squares?',4,'2 on top and 2 on the bottom.',{pic:'\u{1F7E6}\u{1F7E6}\n\u{1F7E6}\u{1F7E6}'});
 const [q,r,w]=PICK(Q); return MX(q,[r].concat(w),'Picture the pieces moving together.'); }},
 'MATH.NUM.L02.01':{name:'Count to 120',
