@@ -106,11 +106,10 @@ function coinSteps(kinds){
 function coinsFrom(q, names){
   var out = [], VAL = {quarters: [25, 'count by 25s', 'quarter'], dimes: [10, 'count by tens', 'dime'], nickels: [5, 'count by fives', 'nickel'], pennies: [1, 'count by ones', 'penny']};
   for (var i = 0; i < names.length; i++){
-    var m = q.match(new RegExp('(\\d+) ' + names[i]));
-    if (!m) return null;
-    out.push([names[i], VAL[names[i]][0], +m[1], VAL[names[i]][1], VAL[names[i]][2]]);
+    var m = q.match(new RegExp('(\\d+) (' + names[i] + '|' + VAL[names[i]][2] + ')\\b'));   /* "2 dimes" or "1 dime"; a coin not named counts 0 (G2-MATH.MEAS) */
+    out.push([names[i], VAL[names[i]][0], m ? +m[1] : 0, VAL[names[i]][1], VAL[names[i]][2]]);
   }
-  return out;
+  return out.some(function(k){ return k[2] > 0; }) ? out : null;
 }
 /* division by chunks: n / d */
 function chunk(n, d){
