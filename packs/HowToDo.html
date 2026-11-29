@@ -190,7 +190,7 @@ return {
  f: function(it){ try{ var q = Q(it), m;
    if ((m = q.match(/costs (\d+)¢\. You pay with \$1/))){ var p = +m[1];
      return J(['$1 is 100 cents. Change is what is left: 100 ' + MI + ' ' + p + ' = ?',
-       'Count up from ' + p + ' cents to 100 cents. ' + (p % 10 ? 'First jump to the next ten (' + (p - p % 10 + 10) + '), then jump by tens.' : 'Jump by tens: ' + (p + 10) + (p + 10 < 100 ? ', ' + (p + 20) : '') + '...'),
+       'Count up from ' + p + ' cents to 100 cents. ' + (p % 10 ? 'First jump to the next ten (' + (p - p % 10 + 10) + ')' + (p - p % 10 + 10 < 100 ? ', then jump by tens.' : '.') : 'Jump by tens to 100, and count your jumps.'),
        'Add up all your jumps and type the cents.']); }
    var k = coinsFrom(q, ['quarters', 'dimes', 'nickels', 'pennies']);
    if (k) return coinSteps(k);
