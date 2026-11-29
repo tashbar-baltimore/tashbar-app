@@ -1,7 +1,7 @@
 # Activity kit wishlist (HoS 2026-11-29)
 
 Builders: when a skill needs something a boy should DO that the kit cannot do yet, never fake it with sort or match. Use the closest real activity and add one line here in your pull request. KIT BUILDERS build from the top (order set by the HoS 2026-11-29: short writing first, then the kinds reading needs, then 3D), one kind per pull request; lock a line with the branch `claude/kit-<kind>`; mark the line DONE in the same pull request.
-The kit today (30 kinds): blocks, count, hop, tenframe, trace, tiles, listen, match, sort, findall (src/OneBiteKit.html); cloze, combine, dictation, evidence, map, order, organizer, parts, proof, read, storymap, timeline, label, graph, fbar, barmodel, write, scene3d, area, edit (src/CoreKitActs.html).
+The kit today (31 kinds): blocks, count, hop, tenframe, trace, tiles, listen, match, sort, findall (src/OneBiteKit.html); cloze, combine, dictation, evidence, map, order, organizer, parts, proof, read, storymap, timeline, label, graph, fbar, barmodel, write, scene3d, area, edit, sequence (src/CoreKitActs.html).
 
 | # | New kind (name) | What the boy does | Skills and lessons waiting | Kit seat building it | Status |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@ The kit today (30 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 10 | clock | Moves the hands of a clock to a time | Time (MATH.MEAS.L03-L04) | | OPEN (a start exists: branch `claude/ob-kit-clock`, 2026-11-22, never opened; check it and reuse what is good) |
 | 11 | coins | Drags coins and bills to make an amount | Money (MATH.MEAS.L03) | | OPEN (a start exists: branch `claude/ob-kit-coins`, 2026-11-22, never opened; check it and reuse what is good) |
 | 12 | balance | Puts weights on a balance to make both sides equal | Equations, equal sign (MATH.OPS, MATH.ALG) | | OPEN |
-| 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | | OPEN |
+| 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | kit-3 | DONE (2026-11-29): `{type:'sequence', steps:[{pic:'<TL_PICS id>', cap, why}], words, cycle, end, show}`: he puts real pictures of a process in their frames, in order (3-6); cycle:true for a life cycle; `m:{type:'sequence'}` draws it in order. Counts with `order` on the capped list (at most one of the two per lesson). First used in WRIT.PARA.L04.08 (Saba's apple tree). Rules in the header of src/CoreKitActs.html |
 | 14 | voice | Records himself reading and plays it back next to the model | Fluency (READ.FLU.*) | | OPEN |
 | 15 | polygon | Draws a shape by tapping dots on a dot grid (a shape with 5 sides, a square), checked by its sides and corners | Shapes Grades 2-4 (MATH.GEO.L03.01 learn and Try it: today he can only find and name drawn shapes) | | OPEN |
 | 16 | partition | Splits a rectangle into equal rows and columns by tapping where the lines go, then counts the squares | Rows and columns, area (MATH.GEO.L03.01, MATH.MEAS area); today the lesson shows a ready-made grid | | OPEN |
