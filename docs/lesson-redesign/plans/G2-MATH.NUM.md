@@ -29,3 +29,8 @@ No check question is unfair.
 
 ## Visual support
 `docs/visual-plans/MATH.NUM.L03.md`.
+
+## Fresh reviewer round 1 (2026-11-29) and fixes
+Scores .01: goal 5, method 4, progression 4, thinking 3, mistakes 4, age fit 3, taught-then-asked 4, correct 4, warm 5, variety 3, visuals 3, fun 3. Scores .02: 5, 4, 4, 3, 4, 4, 4, **2**, 5, **2**, 4, 3. No answer key wrong.
+Fixes: (.02) "only the tens move" was false across 100: every level now says "add 5 / add 10 / add 100 each time"; the jump sort that judged by "what changes" became a match by how much each count grows (95-100-105, 90-100-110, 800-900-1000); blocks moved into learn (7 bags of 10); Try it is now match → hop (75¢ + 6 nickels = 105¢, not a memorized 100) → tiles (by 100s past 1000). (.01) the 9 boys are no longer drawn already paired; new Try 1 ten frame: he seats 13 boys in pairs, then Try 2 fills pairs and left over for 13 and 12 from his own seats; the skip-count tiles screen is gone. Across the unit sort, findall and storymap now appear in one lesson only; hop appears in .02 and one learn card of .01.
+**As built:** .01 learn tenframe 9 · hop by 2s · Who's right 21 · chant; Try tenframe 13 · storymap 13/12 · sort street · findall odd seats. .02 learn hop 5s · tiles past 100 · chant + blocks 70 · hop 100s; Try match jumps · hop 75 → 105 · tiles 700-1000.
