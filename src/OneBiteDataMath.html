@@ -639,8 +639,8 @@ N('MATH.MEAS.L03.01',{ style:'workshop', today:'Measure from 0 in inches and cen
       act:{type:'blocks', n:13, q:'How long is the crayon? Build it with cm rods and cubes.', say:'Read the ruler. Build the crayon with *cm* blocks.', how:'A rod is 10 cm. A cube is 1 cm. Count the small spaces after 10, one by one.'} },
     { t:'Show *1 inch* and *1 centimeter* with your fingers.', m:{type:'move', t:'1 inch: the top of your thumb. 1 centimeter: your pinky nail!'} } ],
   play:[
-    {type:'ruler', unit:'in', to:8, from:2, len:5, name:'crayon', q:'Yaakov finds a crayon in his new pencil case.',
-      say:'Slide the *crayon* to *0*. Type how long it is.', how:'Tap ◀ until it starts at 0. Read the number at its end. Type it, then Check.'},
+    {type:'ruler', unit:'in', to:8, from:3, len:4, name:'crayon', q:'Yaakov finds a crayon in his new pencil case.',
+      say:'Slide the *crayon* to *0*.', how:'Tap ◀ until it starts at 0. Read the number at its end. Type it, then Check.'},
     {type:'organizer', shape:'compare', q:'Yaakov measured his pencil with two rulers.', m:[{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']], label:'a pencil on an inch ruler'},{type:'ruler', unit:'cm', to:20, objs:[[2,17,'pencil']], label:'the same pencil on a cm ruler'}],
       cols:['Inches','Centimeters'], rows:['Size of one','The pencil is'], cards:['big','tiny','6','15'], extra:['the same'],
       say:'Count the spaces on both rulers. Fill in the chart.', how:'Big inches: fewer fit. Tiny cm: more fit.'},

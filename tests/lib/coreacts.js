@@ -154,9 +154,9 @@ module.exports = async function (pg, shots) {
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
       if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
     /* ruler: slide to 0, type the length (KIT-WISHLIST line 15); bad data refused, each mistake named */
-    { [{ type: 'ruler' }, { type: 'ruler', unit: 'mm', to: 8, from: 0, len: 3, name: 'x' }, { type: 'ruler', unit: 'in', to: 13, from: 0, len: 3, name: 'x' }, { type: 'ruler', unit: 'cm', to: 31, from: 0, len: 3, name: 'x' },
-       { type: 'ruler', unit: 'in', to: 8, from: 1.5, len: 3, name: 'x' }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 0, name: 'x' }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3 },
-       { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'a very long name of a thing' }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'x', slide: 'no' }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'x', slide: false }]
+    { [{ type: 'ruler' }, { type: 'ruler', unit: 'mm', to: 8, from: 1, len: 3, name: 'x' }, { type: 'ruler', unit: 'in', to: 13, from: 1, len: 3, name: 'x' }, { type: 'ruler', unit: 'cm', to: 31, from: 1, len: 3, name: 'x' },
+       { type: 'ruler', unit: 'in', to: 8, from: 1.5, len: 3, name: 'x' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 0, name: 'x' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3 },
+       { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3, name: 'a very long name of a thing' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3, name: 'x', slide: 'no' }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'x', slide: false }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'x' }]
        .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('ruler: bad data was not refused (' + JSON.stringify(d) + ')'); });
       const R = OBK.types.ruler, d = { type: 'ruler', unit: 'in', to: 8, from: 2, len: 5, name: 'crayon' }; if (OBK.err(d, 'B23')) out.bad.push('ruler: good data was refused (' + OBK.err(d, 'B23') + ')');
       const s = OBK.init(d); if (s.pos !== 2) out.bad.push('ruler: the thing must start where the data puts it');
