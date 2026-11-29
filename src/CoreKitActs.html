@@ -37,6 +37,8 @@
              a picture he labels (KIT-WISHLIST line 2): numbered pins with lines to the parts; he puts each label on its pin, and each right label
              teaches with its tell line. Pictures drawn here: plant, letter (words: the letter's real lines), insect; or photo:'<TL_PICS id>' with
              spots {x, y, lx, ly, box, name} in % of the picture. 2-6 spots, up to 3 extra labels.
+   fbar      {type:'fbar', d:4, a:3} shade a of d equal parts; {type:'fbar', cut:4, a:1, shape:'pie'} cut the whole, then shade; {type:'fbar', eq:[1,2], d:4} shade to equal 1/2;
+             {type:'fbar', x:[1,2], y:[3,8]} shade two same-size bars, then tap which is more (KIT-WISHLIST line 5). The fraction he made shows as he works.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -850,6 +852,87 @@
     '.cka-lbt.sel{background:#3B6FD8;color:#fff;border-color:#3B6FD8;box-shadow:0 3px 0 #23488F}.cka-lbt:focus-visible{outline:3px solid #E0AE4F}' +
     '.cka-gq.yes{background:#F1FBF5;border-color:#7CC59A}' +
     '@media (max-width:480px){.cka-lbp{font-size:18px;padding:2px 8px}.cka-lbp.on{font-size:14px}.cka-lbt{font-size:17px;padding:8px 12px}}';
+  /* ---------- fbar: he cuts, shades and compares fraction bars and pies (KIT-WISHLIST line 5, kit-2, HoS 2026-11-29) ---------- */
+  /* shade:   {type:'fbar', d:4, a:3, shape:'bar'}            one whole already cut into d equal parts; he shades a parts (shape 'pie' = a round pizza)
+     cut:     {type:'fbar', cut:4, a:1, shape:'pie'}          the whole starts uncut; he makes cut equal parts (fewer / more), then shades a (a is optional)
+     equal:   {type:'fbar', eq:[1, 2], d:6}                  a blue bar shows 1/2; he shades his bar (cut in 6) until it covers the same (3/6)
+     compare: {type:'fbar', x:[1, 2], y:[3, 8]}               two bars, the same whole; he shades x[0] of x[1] and y[0] of y[1], then taps which is more (or same)
+     Under each whole, the fraction he has made so far (shaded over parts) grows as he works, so the picture and the numbers stay joined.
+     win: an optional line shown after he gets it (the rule he just found). Parts are 2 to 10 (on a phone, 7 or more parts stand up, so a part is never under 44 px). Check judges; a miss says which number to look at. */
+  function fbInt(v, lo, hi) { return typeof v === 'number' && v === Math.floor(v) && v >= lo && v <= hi; }
+  function fbMode(d) { return d.x || d.y ? 'compare' : d.eq ? 'equal' : d.cut != null ? 'cut' : 'shade'; }
+  function fbBars(d) { var m = fbMode(d); return m === 'compare' ? [{ a: d.x[0], d: d.x[1] }, { a: d.y[0], d: d.y[1] }] : m === 'cut' ? [{ a: d.a, d: d.cut }] : m === 'equal' ? [{ a: d.eq[0] * d.d / d.eq[1], d: d.d }] : [{ a: d.a, d: d.d }]; }
+  function fbFrac(t, b, cls) { return '<span class="cka-fq' + (cls ? ' ' + cls : '') + '" aria-label="' + t + ' over ' + b + '"><b>' + t + '</b><i></i><b>' + b + '</b></span>'; }
+  T.fbar = { check: true,
+    err: function (d) { var m = fbMode(d);
+      if (d.shape != null && d.shape !== 'bar' && d.shape !== 'pie') return 'shape must be bar or pie';
+      if (d.win != null && (!S(d.win).trim() || S(d.win).split(/[.!?]+/).some(function (q) { return q.trim().split(/\s+/).length > 10; }))) return 'win must be a short line (10 words or fewer per sentence)';
+      if (m === 'compare') { if (!isArr(d.x) || !isArr(d.y) || d.x.length !== 2 || d.y.length !== 2) return 'compare needs x and y, each [top, bottom]';
+        if (d.shape === 'pie') return 'compare uses bars (the same whole, side by side)';
+        var bad = [d.x, d.y].some(function (f) { return !fbInt(f[1], 2, 10) || !fbInt(f[0], 1, f[1]); }); return bad ? 'x and y: bottom 2 to 10, top 1 to the bottom' : ''; }
+      if (m === 'equal') { if (!isArr(d.eq) || d.eq.length !== 2 || !fbInt(d.eq[1], 2, 10) || !fbInt(d.eq[0], 1, d.eq[1] - 1)) return 'eq is the fraction to match, [top, bottom], bottom 2 to 10';
+        if (!fbInt(d.d, 2, 10) || d.d === d.eq[1] || (d.eq[0] * d.d) % d.eq[1]) return 'd (his bar\u2019s parts) must be 2 to 10, different from eq, and able to match it exactly'; if (d.shape === 'pie') return 'equal uses bars, one above the other'; return ''; }
+      if (m === 'cut') { if (!fbInt(d.cut, 2, 10)) return 'cut must be 2 to 10 equal parts'; if (d.a != null && !fbInt(d.a, 1, d.cut)) return 'a (parts to shade) must be 1 to cut'; return ''; }
+      if (!fbInt(d.d, 2, 10)) return 'd (equal parts) must be 2 to 10'; if (!fbInt(d.a, 1, d.d)) return 'a (parts to shade) must be 1 to d'; return ''; },
+    opts: function (d) { return fbMode(d) === 'compare' ? ['first', 'second', 'same'] : null; },
+    init: function (d) { var m = fbMode(d); return { n: fbBars(d).map(function (b) { return m === 'cut' ? 1 : b.d; }), sh: fbBars(d).map(function () { return {}; }), rel: '' }; },
+    say: function (d) { var m = fbMode(d), f = function (x) { return x[0] + '/' + x[1]; };   /* the numbers are always spoken and shown: the screen must say what to make */
+      return m === 'equal' ? 'Shade your bar to equal ' + f(d.eq) + '.' : m === 'compare' ? 'Shade ' + f(d.x) + ' and ' + f(d.y) + '. Which is more?' : m === 'cut' ? 'Cut it into ' + d.cut + ' equal parts.' + (d.a ? ' Shade ' + d.a + '/' + d.cut + '.' : '') : 'Shade ' + d.a + '/' + d.d + '. Tap the parts.'; },
+    how: function (d) { var m = fbMode(d); return m === 'equal' ? 'Your parts are a different size. Shade until it covers the same amount.' : m === 'compare' ? 'The bottom number cuts the bar. The top number says how many to shade.' : m === 'cut' ? 'The bottom number tells how many equal parts. Tap more or fewer.' : 'The top number tells how many parts to shade.'; },
+    label: function (d) { return 'Fraction bar: ' + fbBars(d).map(function (b) { return (b.a || 0) + '/' + b.d; }).join(' and '); },
+    view: function (d, s, c) { var m = fbMode(d), B = fbBars(d), pie = d.shape === 'pie', h = '';
+      if (m === 'equal') { h += '<div class="cka-fbw"><div class="cka-fbh"><span>Match this</span>' + fbFrac(d.eq[0], d.eq[1]) + '<em>this much is shaded</em></div><div class="cka-fb ref" aria-label="a bar with ' + d.eq[0] + ' of ' + d.eq[1] + ' parts shaded">';
+        for (var q = 0; q < d.eq[1]; q++) h += '<span class="cka-fbc' + (q < d.eq[0] ? ' on' : '') + '"></span>'; h += '</div></div>'; }
+      B.forEach(function (b, k) { var n = s.n[k], sh = s.sh[k], cnt = Object.keys(sh).length, wrong = s.bad === k;
+        var name = m === 'compare' ? (k ? 'Second bar' : 'First bar') : m === 'equal' ? 'Your bar' : (d.whole ? S(d.whole) : pie ? 'The pizza' : 'The bar');
+        h += '<div class="cka-fbw' + (wrong ? ' cka-shake' : '') + '"><div class="cka-fbh"><span>' + E(name) + '</span>' + fbFrac(cnt, n, n === 1 ? 'one' : '') + '<em>' + (n === 1 ? 'one whole, not cut yet' : cnt + ' of ' + n + ' equal parts shaded') + '</em></div>';
+        if (pie) { var R = 100, pt = function (t) { var r = (t / n * 360 - 90) * Math.PI / 180; return (R * Math.cos(r)).toFixed(2) + ' ' + (R * Math.sin(r)).toFixed(2); }, g = '';
+          for (var i = 0; i < n; i++) { var on = !!sh[i], fill = on ? '#FFB347' : '#FFFDF6';
+            g += n === 1 ? '<circle r="' + R + '" fill="' + fill + '" data-obk="part" data-k="0" style="cursor:pointer"/>' :
+              '<path d="M0 0L' + pt(i) + 'A' + R + ' ' + R + ' 0 ' + (1 / n > 0.5 ? 1 : 0) + ' 1 ' + pt(i + 1) + 'Z" fill="' + fill + '" stroke="#1F2A44" stroke-width="4" stroke-linejoin="round" data-obk="part" data-k="' + i + '" data-b="' + k + '" style="cursor:pointer" role="button" aria-label="part ' + (i + 1) + (on ? ', shaded' : '') + '"/>'; }
+          h += '<svg class="cka-fbp" viewBox="-110 -110 220 220" role="group" aria-label="' + E(name) + ' cut into ' + n + ' equal parts">' + g + '<circle r="' + R + '" fill="none" stroke="#1F2A44" stroke-width="6" pointer-events="none"/></svg>'; }
+        else { h += '<div class="cka-fb' + (n >= 7 ? ' many' : '') + '" role="group" aria-label="' + E(name) + ' cut into ' + n + ' equal parts">';
+          for (var j = 0; j < n; j++) h += '<button type="button" class="cka-fbc' + (sh[j] ? ' on' : '') + '" data-obk="part" data-k="' + k + ':' + j + '" aria-label="part ' + (j + 1) + (sh[j] ? ', shaded' : '') + '"></button>';
+          h += '</div>'; }
+        if (m === 'cut') h += '<div class="cka-fbcut"><button type="button" class="obk-tile" data-obk="cut" data-k="-1"' + (n <= 1 ? ' disabled' : '') + '>− fewer</button><button type="button" class="obk-tile" data-obk="cut" data-k="1"' + (n >= 10 ? ' disabled' : '') + '>+ more</button></div>';
+        h += '</div>'; });
+      var won = s.over && d.win ? '<div class="cka-gq done"><div class="cka-gt">' + E(d.win) + '</div></div>' : '';   /* win: the rule he just found, said after he finds it */
+      if (m === 'compare') h += (won || '<p class="obk-note">Which bar has more shaded?</p>') + '<div class="obk-opts cka-fbrel">' + [['gt', 'First is more'], ['lt', 'Second is more'], ['eq', 'The same']].map(function (o) { return '<button type="button" class="obk-opt' + (s.rel === o[0] ? ' cka-on' : '') + '" data-obk="rel" data-k="' + o[0] + '" aria-pressed="' + (s.rel === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+      if (won && m !== 'compare') h += won;
+      if (s.msg && !s.over) h += '<p class="cka-fbmsg" aria-hidden="true">' + E(s.msg) + '</p>';   /* on a phone the upright bars are tall: the miss line shows again right under them */
+      return '<div class="cka-fbs' + (m === 'compare' || m === 'equal' ? ' two' : '') + ((m === 'compare' || m === 'equal') && !pie && Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) >= 7 ? ' cmp' : '') + '" style="--fbh:' + Math.max(400, 48 * Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) + 8) + 'px">' + h + '</div>'; },
+    tap: function (d, s, a, k) { var m = fbMode(d); s.bad = -1;
+      if (a === 'part') { var bk = 0, j = +k; if (String(k).indexOf(':') > 0) { bk = +String(k).split(':')[0]; j = +String(k).split(':')[1]; }
+        if (!(j >= 0 && j < s.n[bk])) return; if (m === 'cut' && s.n[bk] === 1) { s.msg = 'First cut the whole into equal parts.'; return; }
+        if (s.sh[bk][j]) delete s.sh[bk][j]; else s.sh[bk][j] = 1; return; }
+      if (a === 'cut' && m === 'cut') { s.n[0] = Math.max(1, Math.min(10, s.n[0] + (+k))); s.sh[0] = {}; return; }
+      if (a === 'rel' && m === 'compare') { s.rel = S(k); } },
+    ready: function (d, s) { var m = fbMode(d); if (m === 'compare') return !!s.rel && s.sh.every(function (x) { return Object.keys(x).length > 0; });
+      if (m === 'cut') return s.n[0] > 1 && (!d.a || Object.keys(s.sh[0]).length > 0); return Object.keys(s.sh[0]).length > 0; },
+    judge: function (d, s) { var m = fbMode(d), B = fbBars(d);
+      if (m === 'cut' && s.n[0] !== d.cut) { s.bad = 0; return { ok: false, msg: 'You made ' + s.n[0] + ' parts. Look at the bottom number: how many equal parts?' }; }
+      for (var k = 0; k < B.length; k++) { var cnt = Object.keys(s.sh[k]).length; if (B[k].a && cnt !== B[k].a) { s.bad = k;
+        return { ok: false, msg: m === 'equal' ? 'You shaded ' + cnt + ' of ' + s.n[0] + '. Look at the blue bar: does yours cover the same?' : (m === 'compare' ? (k ? 'The second bar: you shaded ' : 'The first bar: you shaded ') : 'You shaded ') + cnt + '. Look at the top number: how many parts to shade?' }; } }
+      if (m === 'compare') { var v = d.x[0] * d.y[1] - d.y[0] * d.x[1], want = v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq';
+        if (s.rel !== want) return { ok: false, msg: 'Look how much of each bar is orange, not how many parts. Try again.' }; }
+      return { ok: true }; },
+    solve: function (d, s) { var m = fbMode(d); fbBars(d).forEach(function (b, k) { s.n[k] = b.d; s.sh[k] = {}; for (var i = 0; i < (b.a || 0); i++) s.sh[k][i] = 1; });
+      if (m === 'compare') { var v = d.x[0] * d.y[1] - d.y[0] * d.x[1]; s.rel = v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq'; } s.bad = -1; }
+  };
+  CSS += '.cka-fbs{width:100%;max-width:620px;margin:0 auto;display:grid;gap:14px}.cka-fbw{display:grid;gap:8px;justify-items:center}' +
+    '.cka-fbh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:18px;color:#1F2A44}.cka-fbh em{font-style:normal;font-weight:600;font-size:16px;color:#4B5B78}' +
+    '.cka-fq{display:inline-grid;justify-items:center;line-height:1;font-weight:900;font-size:26px;color:#B4232F;min-width:30px}.cka-fq i{display:block;width:100%;min-width:26px;height:3px;background:#B4232F;margin:3px 0;border-radius:2px}.cka-fq.one{color:#7A879C}.cka-fq.one i{background:#7A879C}' +
+    '.cka-fb{display:flex;width:100%;height:84px;border:4px solid #1F2A44;border-radius:10px;overflow:hidden;background:#FFFDF6;box-sizing:border-box}' +
+    '.cka-fbc{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;height:100%;border-right:3px solid #1F2A44;cursor:pointer;background:#FFFDF6;transition:background .15s}.cka-fbc:last-child{border-right:0}' +
+    '.cka-fb.ref{height:52px;opacity:.9}.cka-fb.ref .cka-fbc{cursor:default}.cka-fb.ref .cka-fbc.on{background:#9DC3F0}@media (hover:hover){.cka-fb:not(.ref) .cka-fbc:hover{background:#FFF1D6}}.cka-fbc.on,.cka-fbc.on:hover{background:#FFB347}.cka-fbc:focus-visible{outline:4px solid #3B6FD8;outline-offset:-6px}' +
+    '.cka-fbp{display:block;width:min(260px,70vw);height:auto}.cka-fbp [data-obk]:hover{opacity:.85}' +
+    '.cka-fbs.two{gap:8px}.cka-fbs.two .cka-fbw{gap:4px}.cka-fbs.two .cka-fb{height:60px}.cka-fbs.two .cka-fq{font-size:21px}.cka-fbs.two .obk-note{margin:2px 0 0}' +
+    '.cka-fbmsg{display:none;margin:0;padding:10px 14px;border-radius:12px;background:#FFF1E6;border:2px solid #F0B48A;font-weight:700;font-size:17px;line-height:1.35;color:#7A3410;text-align:center}' +
+    '.cka-fbcut{display:flex;gap:12px;justify-content:center}.cka-fbcut .obk-tile{font-size:18px;padding:0 16px}.cka-fbrel .obk-opt{font-size:18px}.cka-fbrel .obk-opt.cka-on{background:#3B6FD8;color:#fff;border-color:#23488F}' +
+    '@media (max-width:480px){.cka-fb{height:72px}.cka-fbh{font-size:16px}.cka-fbh em{font-size:14px}' +
+    '.cka-fb.many{flex-direction:column;width:132px;height:auto}.cka-fb.many .cka-fbc{flex:none;height:46px;border-right:0;border-bottom:3px solid #1F2A44}.cka-fb.many .cka-fbc:last-child{border-bottom:0}' +
+    '.cka-fbs.cmp .cka-fb{flex-direction:column;width:110px;height:var(--fbh,400px)}.cka-fbs.cmp .cka-fbc{flex:1 1 0;height:auto;border-right:0;border-bottom:3px solid #1F2A44}.cka-fbs.cmp .cka-fbc:last-child{border-bottom:0}.cka-fbs.cmp .cka-fb.many .cka-fbc{flex:1 1 0;height:auto}' +
+    '.cka-fbs.cmp>.cka-fbmsg{display:block;grid-column:1/-1}.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel,.cka-fbs.cmp>.cka-gq{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare stand side by side, the SAME height (the same whole) */
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).

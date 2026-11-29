@@ -54,6 +54,11 @@ function obkStep(wrong) {
       return tap(d.type === 'parts' ? 'part' : d.type === 'order' ? 'strip' : 'tile', s.pool.findIndex((x, jj) => x === want && !s.used[jj])); }
     case 'timeline': { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (j < 0) return 'timeline has no event left'; if (s.sel !== j) return tap('ev', j);
       return tap('card', w ? (d.events[j][1] + 1) % Math.min(d.cards.length, d.open || d.cards.length) : d.events[j][1]); }
+    case 'fbar': { const B = d.x ? [d.x, d.y] : d.eq ? [[d.eq[0] * d.d / d.eq[1], d.d]] : [[d.a, d.d || d.cut]], rel = () => { const v = d.x[0] * d.y[1] - d.y[0] * d.x[1]; return v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq'; };
+      if (d.cut && s.n[0] !== d.cut) return tap('cut', s.n[0] < d.cut ? 1 : -1);
+      for (let b = 0; b < B.length; b++) { const c = Object.keys(s.sh[b]).length; if (B[b][0] && c < B[b][0]) return tap('part', d.shape === 'pie' ? c : b + ':' + c); }
+      if (d.x) { const want = w ? (rel() === 'gt' ? 'lt' : 'gt') : rel(); if (s.rel !== want) return tap('rel', want); }
+      return check(); }
     case 'label': { const i = d.spots.findIndex((x, ii) => s.at[ii] == null); if (i < 0) return 'label has no spot left'; const j = s.pool.findIndex((x, jj) => x.i === i && !s.used[jj]);
       if (s.sel !== j) return tap('lab', j); if (w) { const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); if (o >= 0) return tap('spot', o); } return tap('spot', i); }
     case 'map': { const st = d.steps[s.k]; if (!st) return 'map has no step left'; if (w) { const o = [...document.querySelectorAll('.cka-pin[data-obk=place]')].map(x => x.dataset.k).find(k => k !== st.tap); if (o) return tap('place', o); }
