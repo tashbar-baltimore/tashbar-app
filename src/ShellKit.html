@@ -265,14 +265,13 @@ document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||!stack.length) ret
 /* WHERE A FINISHED LESSON LANDS (the seam's way out: the done screen's data-act="tohub", and Leave; docs/SHELL-AND-LESSONS.md).
    Back on the Great Terrace (never the old map home) with a short flight; the home shows what he just finished until he opens a place.
    Only for a boy the new home is live for, never in a class lock, never for K-1. Nothing in the lesson changes: this runs when the page redraws. */
-let lastView='', lastId='', landed=null;
+let landed=null;
 function homeLive(){ if(!on()||!window.GM) return false; const v=window.SH_LIVE, b=document.body.classList; if(b.contains('k1-home')||b.contains('tm-on')||b.contains('yc-lock')) return false;
  return v==='on'||(v==='test'&&/^TEST-/i.test(String((typeof A!=='undefined'&&A.st&&A.st.id)||''))); }
-if(typeof window.render==='function'){ const r0=window.render; window.render=function(){
- try{ const v=A.view; if(v==='play'&&A.play&&A.play.id) lastId=A.play.id;
-  const back=v==='hub'&&(lastView==='result'||lastView==='play'); const was=lastView; lastView=v;
-  if(back&&homeLive()){ GM.tab='home'; GM.sig=''; GM.from=null; closeAll(); landed=was==='result'&&lastId?{id:lastId}:null; const out=r0.apply(this,arguments); fly('k',null,{short:true}); return out; } }catch(e){ console.error('SHK land',e); }
- return r0.apply(this,arguments); }; }
+/* only the real ways out of a lesson: the done screen's "tohub" and Leave ("quit-yes"); the lesson's own handler runs first, then he lands home */
+document.addEventListener('click',e=>{ const t=e.target, b=t&&t.closest&&t.closest('[data-act="tohub"],[data-act="quit-yes"]'); if(!b) return;
+ let id=''; try{ id=(A.play&&A.play.id)||(A.res&&(A.res.id||A.res.skill))||''; }catch(x){} const done=b.getAttribute('data-act')==='tohub';
+ setTimeout(()=>{ try{ if(A.view!=='hub'||!homeLive()) return; GM.tab='home'; GM.sig=''; GM.from=null; closeAll(); landed=done&&id?{id}:null; render(); fly('k',null,{short:true}); }catch(x){ console.error('SHK land',x); } },0); },true);
 /* THE GLASS LEDGE: ledge({note, main:{icon, emoji, sub, name, pill, attrs, go, goAttrs}, tags:[{icon, emoji, label, attrs, badge, cls}], max})
    main: the ONE glowing "Do this now" card (a kit tile; with go, a kit main button sits on it). tags: small stone tags (kit tiles).
    More than max tags (6): the rest wait behind a "More" tag on a Chromebook; on a phone the tags scroll sideways. */

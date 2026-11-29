@@ -46,7 +46,7 @@ module.exports.page = async function (pg, map) {
       /* a lesson he leaves (or finishes) lands back on the Great Terrace, never the old map home (docs/SHELL-AND-LESSONS.md, the way out) */
       const lid = Object.keys(BANK_ALL).find(id => /^MATH\./.test(id) && BANK_ALL[id].name);
       if (lid) { GM.tab = 'map'; GM.sig = ''; try { startMission('MATH', lid, 'skill'); } catch (e) {} await sleep(300); o.inLesson = A.view === 'play'; { const pf = document.getElementById('pf-cf'); if (pf) pf.remove(); }
-        A.view = 'hub'; A.play = null; A.overlay = null; try { render(); } catch (e) {} await sleep(150); SH_SYNC();
+        { const q = document.createElement('button'); q.setAttribute('data-act', 'quit-yes'); q.style.display = 'none'; document.body.appendChild(q); q.click(); q.remove(); } await sleep(200); SH_SYNC();
         o.landTab = GM.tab; o.landHome = !!home(); o.landFly = !!document.querySelector('.shk-fly'); document.querySelectorAll('.shk-fly').forEach(f => f.remove()); }
     } finally {
       SHK.closeAll(); TL_MAP.grade = keep.grade; A.st.id = keep.id; window.SH_LIVE = keep.live; GM.tab = keep.tab || 'home'; document.querySelectorAll('.shk-fly').forEach(f => f.remove());
