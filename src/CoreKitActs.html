@@ -980,7 +980,7 @@
         line: { n: 'the line', p: [912, 390], l: [1070, 446], h: 'Find the red line. The letters sit on it.' },
         tall: { n: 'tall letter', p: [654, 350], l: [1070, 290], h: 'A tall letter reaches up to the top line.' },
         tail: { n: 'tail letter', p: [726, 566], l: [1070, 580], h: 'A tail letter dips below the red line.' },
-        whole: { n: 'whole word', p: [307, 404], b: [216, 322, 182, 92], l: [80, 470], h: 'One word did not fit on the first line. Where did it go?' } },
+        whole: { n: 'whole word', p: [307, 356], b: [216, 322, 182, 92], l: [80, 470], h: 'One word did not fit on the first line. Where did it go?' } },
       svg: function () { return W.TLCORE.paperSvg([[225, 100, [['Bubby', 221], ['lets', 121], ['me', 108]]], [390, 0, [['braid', 174], ['the', 108], ['challah.', 269]]], [555, 0, [['It', 43], ['smells', 221], ['so', 82], ['good!', 195]]]], 200, 950, 78) +
           '<path d="M880 200C940 220 940 290 850 308C690 328 470 310 406 322" fill="none" stroke="#6B7890" stroke-width="5" stroke-dasharray="9 10" stroke-linecap="round"/><path d="M420 312L404 323L420 333" fill="none" stroke="#6B7890" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'; } } };
   function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
