@@ -1250,7 +1250,18 @@
         return g + '<ellipse cx="400" cy="350" rx="74" ry="104" fill="#B5652E" stroke="#6E3B18" stroke-width="4"/><path d="M332 322Q400 336 468 322M330 364Q400 378 470 364M342 404Q400 416 458 404" fill="none" stroke="#8A4A1F" stroke-width="3"/>' +
           '<ellipse cx="400" cy="220" rx="50" ry="44" fill="#C47436" stroke="#6E3B18" stroke-width="4"/><circle cx="400" cy="134" r="42" fill="#C47436" stroke="#6E3B18" stroke-width="4"/>' +
           '<circle cx="380" cy="122" r="9" fill="#1F2A44"/><circle cx="420" cy="122" r="9" fill="#1F2A44"/><circle cx="377" cy="119" r="3" fill="#fff"/><circle cx="417" cy="119" r="3" fill="#fff"/>' +
-          '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } } };
+          '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } },
+    decor: { W: 900, H: 460, alt: 'four paper shapes hanging on a string in a sukkah',
+      at: { pentagon: { n: 'pentagon', p: [135, 215], l: [135, 400], h: 'Count its sides. A pentagon has 5 sides.' },
+        quadrilateral: { n: 'quadrilateral', p: [345, 215], l: [345, 400], h: 'Count its sides. A quadrilateral has 4 sides.' },
+        triangle: { n: 'triangle', p: [555, 225], l: [555, 400], h: 'Count its sides. A triangle has 3 sides.' },
+        hexagon: { n: 'hexagon', p: [735, 250], l: [765, 400], h: 'Count its sides. A hexagon has 6 sides.' } },
+      svg: function () { var g = '<rect width="900" height="460" fill="#FFF8E8"/><path d="M10 52Q450 92 890 52" fill="none" stroke="#8A5A2B" stroke-width="5"/>';
+        var shp = function (cx, pts, fill) { var top = Math.min.apply(null, pts.map(function (q) { return q[1]; }));
+          var h = '<path d="M' + cx + ' 70V' + top + '" stroke="#8A5A2B" stroke-width="3"/><polygon points="' + pts.map(function (q) { return q[0] + ',' + q[1]; }).join(' ') + '" fill="' + fill + '" stroke="#1F2A44" stroke-width="6" stroke-linejoin="round"/>';
+          pts.forEach(function (q) { h += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="6" fill="#1F2A44"/>'; }); return h; };
+        return g + shp(135, [[135, 130], [205, 190], [205, 290], [65, 290], [65, 190]], '#E8433A') + shp(345, [[290, 150], [410, 132], [430, 290], [275, 262]], '#14A3A3') +
+          shp(555, [[600, 140], [640, 300], [470, 270]], '#FF8A3D') + shp(765, [[705, 130], [762, 130], [762, 215], [830, 215], [830, 290], [705, 290]], '#9B5DE5'); } } };
   function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
   function lbPic(d) { if (d.photo) { var P = (W.TL_PICS || {})[d.photo]; return P ? { W: +P.w || 100, H: +P.h || 100, alt: P.alt || 'a picture', img: '/pics/' + P.file } : null; } return LD[d.pic] || null; }
   function lbSpots(d) { var L = lbPic(d); return (d.spots || []).map(function (x) { x = x || {};
