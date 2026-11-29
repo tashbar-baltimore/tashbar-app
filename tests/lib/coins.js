@@ -11,9 +11,11 @@ module.exports = async function (pg) {
     [{ type: 'coins', total: 0 }, { type: 'coins', total: 501 }, { type: 'coins', total: 7, coins: ['x'] }, { type: 'coins', total: 3, coins: ['n', 'd'] }, { type: 'coins', total: 99, coins: ['p'] },
      { type: 'coins', total: 50, coins: ['q', 'q'] }, { type: 'coins', total: 50, fewest: 'yes' }]
       .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('bad data was not refused: ' + JSON.stringify(d)); });
-    const C = [{ type: 'coins', total: 41 }, { type: 'coins', total: 65, fewest: true }, { type: 'coins', total: 135 }];
+    const C = [{ type: 'coins', total: 41 }, { type: 'coins', total: 65, fewest: true }, { type: 'coins', total: 135, hide: true }];
     C.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
-    if (!/25¢, 35¢, 40¢, 41¢/.test(OBK.how(C[0]))) out.bad.push('the How line does not count on to 41¢ (got "' + OBK.how(C[0]) + '")');
+    C.forEach(d => { const h = OBK.how(d), b = OBK.types.coins; if (!/count on/i.test(h)) out.bad.push('the How line does not say to count on (got "' + h + '")');
+      const s = OBK.init(d); b.solve(d, s); let run = 0; const sums = s.bag.slice(0, -1).map(k => (run += ({ p: 1, n: 5, d: 10, q: 25, D: 100 })[k])).filter(v => v !== d.total);
+      if (sums.some(v => h.includes((v < 100 ? v + '¢' : '$' + (v / 100).toFixed(2))))) out.bad.push('the How line gives away the running totals of the answer (shown from the start in Do it with me): "' + h + '"'); });
     { const d = C[1], s = OBK.init(d); ['d', 'd', 'd', 'd', 'd', 'd', 'n'].forEach(k => OBK.tap(d, s, 'add', k)); const j = OBK.judge(d, s);
       if (j.ok || !j.soft || !/look/i.test(j.msg)) out.bad.push('65¢ with 7 coins (fewest) must be a soft nudge, not right and not a miss'); else out.did.soft = 1;
       const j2 = OBK.judge(d, s), j3 = OBK.judge(d, s);   /* never stuck: the 2nd nudge names the count, the 3rd counts as a miss and names the coins */
@@ -49,7 +51,8 @@ module.exports = async function (pg) {
               const small = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && Math.min(b.width, b.height) < 44; });
               if (small.length) { err = 'coins: a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               if (st === 'your' && /¢|\$/.test((app.querySelector('.obk-count') || {}).textContent || '')) { err = 'coins: practice shows the purse total (counting is his job)'; break; } } }
-          if (d.type === 'coins') { const bill = app.querySelector('.obk-pc.bill'); if (bill) { const b = bill.getBoundingClientRect(), g = bill.querySelector('svg').getBoundingClientRect(); if (g.width > b.width + 1) { err = 'coins: the dollar bill spills out of its place in the purse'; break; } out.did.bill = 1; } }
+          if (d.type === 'coins') { const bill = app.querySelector('.obk-pc.bill'); if (bill) { const b = bill.getBoundingClientRect(), g = bill.querySelector('svg').getBoundingClientRect(); if (g.width > b.width + 1) { err = 'coins: the dollar bill spills out of its place in the purse'; break; } out.did.bill = 1; }
+            if (d.hide && /¢|\$/.test([...app.querySelectorAll('.obk-cb span')].map(e => e.textContent).join(' '))) { err = 'coins: hide:true still shows coin values in the player'; break; } }
           const w = d.type === 'coins' && st === 'do' && s0.misses < 2 && s0.bag.length > 0 && !k.s.over && T0(d, s0) !== d.total, before = s0.misses, cb = app.querySelector('.ob-foot [data-obk=check]:not([disabled])');
           const a = w && before > 0 && cb ? (cb.click(), 'check') : step(w);   /* obkStep makes only the first wrong Check; the second is a plain Check */
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }

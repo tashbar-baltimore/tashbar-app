@@ -15,7 +15,7 @@ The kit today (27 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 8 | edit | Taps a word in a real sentence and fixes it (spelling, capital, punctuation, word choice) | Grammar and mechanics (LANG.*), writing revising | | OPEN |
 | 9 | area | Covers a shape with unit squares, then counts or multiplies | Area and perimeter (MATH.MEAS, MATH.GEO) | | OPEN |
 | 10 | clock | Moves the hands of a clock to a time | Time (MATH.MEAS.L03-L04) | | OPEN (a start exists: branch `claude/ob-kit-clock`, 2026-11-22, never opened; check it and reuse what is good) |
-| 11 | coins | Drags coins and bills to make an amount | Money (MATH.MEAS.L03) | kit-4 | DONE (2026-11-29): `{type:'coins', total, coins:['q','d','n','p','D'], fewest}`. He taps drawn coins (and a dollar bill) into the purse to make the amount; fewest asks for the fewest coins. Ported from the 2026-11-22 start. Data: top of `src/CoreKitActs.html` |
+| 11 | coins | Drags coins and bills to make an amount | Money (MATH.MEAS.L03) | kit-4 | DONE (2026-11-29): `{type:'coins', total, coins:['q','d','n','p','D'], fewest, hide}`. He taps drawn coins (and a dollar bill) into the purse to make the amount; `fewest:true` asks for the fewest coins; `hide:true` leaves the values off the coin names, so he knows each coin by its look. Ported from the 2026-11-22 start. Data: top of `src/CoreKitActs.html` |
 | 12 | balance | Puts weights on a balance to make both sides equal | Equations, equal sign (MATH.OPS, MATH.ALG) | | OPEN |
 | 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | | OPEN |
 | 14 | voice | Records himself reading and plays it back next to the model | Fluency (READ.FLU.*) | | OPEN |
