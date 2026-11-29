@@ -64,3 +64,13 @@ Gate: would pass. REQUIRED points and fixes (the table above is the first draft;
 Optional taken: plain How words ("names just one: Baltimore" / "names any one: a city"); the findall text is in `story:`; the move lists 6 words to react to; a 4th label spot (the message) so the last label never places itself; the letter has a date (Sunday).
 
 Built (CoreDataG5.html): .02 learn table / sort / Who's right / move; Try dictation / organizer / findall (+ edit WAITING-KIT). .03 learn label / picture / sort / move; Try order / dictation / write (+ edit WAITING-KIT). Real making: .02 dictation, organizer; .03 label, dictation, write. Judging: .02 one (Who's right), .03 none.
+
+## Lesson review round 1 (fresh strict reviewer) and fixes
+Scores .02: 4 4 4 3 3 4 4 **1** 5 4 3, fun 3 (wrong key). .03: **2** 4 3 3 3 4 4 4 5 3 4, fun 3.
+REQUIRED and fixed:
+- .02 Try 3: "we" starts the sentence, so "every word that needs a capital" had a wrong key → the line starts with a capital and the task is "Tap every word of a special name": "We got sunny day juice on main street." (find sunny, day, main, street; juice stays small). This also teaches "things" and breaks the "went to [place] for [Yom Tov]" pattern (optional 3, 4).
+- .02 Try 2: the plain-word cards matched the row labels → plain words are filled in (rows are pictures only) and he puts each special name next to its plain word; decoys Elm street and jerusalem.
+- .03 Try it did not practise commas → Try 1 order has comma decoys ("With love" without its comma, "Dear, Uncle Shlomo"); Try 2 dictation builds a closing, "Your loving grandson," (extras grandson without the comma, Grandson,). Try 3 write stays: he writes a real line of his own letter.
+- .03 the same letter three times → the label letter is to Bubby (a warm hat), Try 1 is Avi's letter to Uncle Shlomo (a siddur).
+- .03 Try 3 had the instruction twice → the top line is the story ("Bubby and Zeidy sent you a new game."), the orange line the one instruction.
+Optional taken: the hook postcard is one line (the question shows on a Chromebook); the move says "Say each word"; the label's body is called "the body" in its tell; learn 2 shows ❌ Your Grandson, beside ✅ Your grandson,.
