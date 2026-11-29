@@ -13,8 +13,9 @@ module.exports.page = async function (pg, map) {
   if (!map) return { fails: ['new shell B: no made-up map to test with'], oks };
   const o = await pg.evaluate(async M0 => {
     const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { errs: [] }, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-    const K = window.SHK; o.kit = !!(K && window.SHP); if (!o.kit) return o;
+    const K = window.SHK; o.kit = !!(K && window.SHPR); if (!o.kit) return o;
     const keep = { sch: window.TL_MYSCHOOL, st: A.st, view: A.view, tok: SRV.token, map: window.TL_MAP, rp: window.tlRP, chm: window.tlChm, tour: window.TLTOUR, go: K.go, ol: K.openLesson, menu: window.TL_MENU && Object.assign({}, window.TL_MENU.actions), arAv: (() => { try { return localStorage.getItem('arAv'); } catch (e) { return null; } })() };
+    const stInfo0 = window.TLSTORE ? TLSTORE.info : undefined; if (window.TLSTORE) TLSTORE.info = null;   /* start without a store list another test left behind; put back at the end */
     const G = window.google.script.run, D0 = Object.getOwnPropertyDescriptor(window.google.script, 'run'), calls = [];
     const BANK = Object.keys(BANK_ALL), lkPar = BANK.find(id => /^LK\.PAR\./.test(id)) || BANK.find(id => /^LK\./.test(id));
     const ANS = {
@@ -95,13 +96,13 @@ module.exports.page = async function (pg, map) {
     } catch (e) { o.errs.push(String(e && e.stack || e).slice(0, 300)); }
     K.closeAll(); K.go = keep.go; K.openLesson = keep.ol; window.tlRP = keep.rp; window.tlChm = keep.chm; window.TLTOUR = keep.tour; if (window.TL_MENU && keep.menu) TL_MENU.actions = keep.menu;
     try { if (keep.arAv == null) localStorage.removeItem('arAv'); else localStorage.setItem('arAv', keep.arAv); } catch (e) {}
-    await sleep(2300); /* the last flight home ends */ if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G;
+    await sleep(2300); /* the last flight home ends */ if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G; if (window.TLSTORE) TLSTORE.info = stInfo0;
     window.TL_MYSCHOOL = keep.sch; window.TL_MAP = keep.map; A.st = keep.st; A.view = keep.view; SRV.token = keep.tok; A.play = null; try { render(); } catch (e) {} await sleep(30); o.left = K.open.length;
     o.lessons = lessons; return o;
   }, map);
   const J = x => JSON.stringify(x).slice(0, 500);
   const chk = (c, m, x) => { if (!c) fails.push('new shell B: ' + m + ' (got ' + J(x) + ')'); };
-  chk(o.kit, 'window.SHK / window.SHP missing (src/ShProfile.html did not load)', o);
+  chk(o.kit, 'window.SHK / window.SHPR missing (src/ShProfile.html did not load)', o);
   if (!o.kit) return { fails, oks };
   chk(!o.errs.length, 'the test crashed on the page', o.errs);
   chk(o.listed && o.doors === 'profile,profile,torah' && o.tilesKit, 'My profile, the Trophy Hall and Torah Tracks are places with kit tiles and their class-lock doors (profile, profile, torah)', { listed: o.listed, doors: o.doors });

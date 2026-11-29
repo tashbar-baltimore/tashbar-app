@@ -12,7 +12,7 @@
    Lessons open only with SHK.openLesson(id). Buttons only from the kit (window.TLK). No money is set here: every amount is the server's.
    Nothing is drawn by script at rest (no timers). Grade 2 and up only (SHK.on()). Only this workstream edits this file. No double slash in this file. */
 (function(){
-if(typeof A==='undefined'||!window.SHK||window.SHP) return;
+if(typeof A==='undefined'||!window.SHK||window.SHPR) return;
 const K=window.SHK, esc=K.esc;
 const Q=()=>window.TLK;
 /* a picture on order (YCB-4) shows its emoji until it is in the library (SHK.ART) */
@@ -403,6 +403,6 @@ K.place({id:'trophies',name:'Trophy Hall',world:'k',get icon(){ return IC('ycw-i
 K.place({id:'passport',name:'Torah Tracks',world:'k',get icon(){ return IC('ycw-ic-passport'); },scene:'ycw-k-library',door:'torah',order:64,
  sub:()=>'My passport, Taryag Quest, Torah Plus',pill:()=>{ const a=allStations(); return pill('prog',a.filter(id=>done(id)).length+' of '+a.length+' stamps'); },show:()=>K.on(),open:()=>openPassport(false)});
 /* for the home and others: his picture (the same one on the page, the home tile and the Arena) */
-window.SHP={av,avHTML,AVS,profile:openProfile,trophies:openTrophies,passport:openPassport};
+window.SHPR={av,avHTML,AVS,profile:openProfile,trophies:openTrophies,passport:openPassport};
 })();
 </script>
