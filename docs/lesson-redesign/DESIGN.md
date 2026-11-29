@@ -31,7 +31,7 @@ Colorful and informative, never decoration: a model he works with, a scene, a di
 - Draw diagrams, number lines, bar models, maps and fraction bars in code, and add them to `art/` with a catalog row.
 - Order the rest in `docs/art-orders/QUEUE.md`; the art desk sends the orders.
 
-### 5. Lesson styles (`style:` on the lesson; the gate needs it)
+### 5. Lesson styles (`style:` on the lesson; the gate needs it; 9 styles)
 | style | What happens |
 |---|---|
 | `build` | He builds the model step by step, then harder ones alone. |
@@ -42,6 +42,7 @@ Colorful and informative, never decoration: a model he works with, a scene, a di
 | `levels` | Three rising levels toward a goal. |
 | `teachback` | He explains the steps in order, with the reason. |
 | `mission` | A real job from frum family life. |
+| `immersive` | (HoS 2026-11-29: "immersive 3D teaching") He steps INTO a 3D scene and learns inside it: walks the map, turns the model, opens the shul, stands at the place in the story, rotates the shape. Built with the `scene3d` kit kind (CSS 3D, like the 3D canteen: nothing downloaded). Until `scene3d` is DONE on KIT-WISHLIST.md, use the best 3D-feeling picture model and order the art. |
 The player still shows THINK, LEARN, TRY IT, SHOW ME, DONE. The style decides what happens inside.
 
 ### 6. The rules the quality gate checks for a Round 2 lesson (`tests/lib/obquality.js`)
@@ -50,7 +51,7 @@ Every Round 1 rule still applies (hook, learn, count, kinds, repeat, typing, say
 - The mistake activity is no longer required.
 
 Inside a lesson:
-- `style` is one of the 8 styles.
+- `style` is one of the 9 styles.
 - `judge`: judging screens ("Who's right?" plus mistake activities with `mis:true`) are at most 1.
 - `kinds2`: no Try it kind twice.
 - `sortmatch`: sort and match together are at most 1 screen.
