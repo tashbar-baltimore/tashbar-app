@@ -546,6 +546,7 @@
        Mountain: the big moment is the turning point, not yet the fix. Page: the caption names what is IN the picture; the fact adds
        something the picture cannot show, and must match the picture (a bee alone is not 'a bee on a flower'). No card text twice (web details may repeat).
      show: [box numbers] start filled in (I do / we do: a worked step he reads first). Leave at least 2 boxes for him.
+     tell: {'card text': 'why it does not go there'}: when that card is in a wrong box, he hears that line (after 'Look again: ') instead of the general one.
      As a learn-card picture: m:{type:'organizer', ...the same data...} draws it filled in, information only (TLCORE.orgModel). */
   var ORG_SHAPES = ['chain', 'compare', 'web', 'mountain', 'page'];
   var MTN = { 3: ['Beginning', 'Big moment', 'End'], 4: ['Beginning', 'Problem grows', 'Big moment', 'End'], 5: ['Beginning', 'Problem grows', 'Big moment', 'After that', 'End'] };
@@ -609,6 +610,8 @@
       if (d.slots != null && sh !== 'compare' && (!isArr(d.slots) || d.slots.length !== n || d.slots.some(function (x) { return !S(x).trim(); }))) return 'slots (the box names) must have one name per card';
       if (d.show != null && (!isArr(d.show) || d.show.some(function (i) { return !(i >= 0 && i < n && i === Math.floor(i)); }))) return 'show must be a list of box numbers (from 0) that start filled in';
       if (n - Object.keys(orgShown(d)).length < 2) return 'leave at least 2 boxes for him to fill';
+      if (d.tell != null) { if (typeof d.tell !== 'object' || isArr(d.tell)) return 'tell must be {card text: what to say when that card is in a wrong box}';
+        var all = d.cards.concat(d.extra || []).map(S), tk = Object.keys(d.tell); for (var q = 0; q < tk.length; q++) { if (all.indexOf(tk[q]) < 0) return 'tell names a card that is not in cards or extra: ' + tk[q]; if (!S(d.tell[tk[q]]).trim() || S(d.tell[tk[q]]).length > 90) return 'each tell line must be words, under 90 letters'; } }
       return ''; },
     init: function (d) { var sh = orgShown(d), pool = []; d.cards.forEach(function (c, i) { if (!sh[i]) pool.push(S(c)); });
       return { pool: shufNot(pool.concat((d.extra || []).map(S))), at: d.cards.map(function () { return -1; }), used: {}, sel: -1, wrong: {}, last: -1 }; },
@@ -650,7 +653,7 @@
       if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
         return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
       return pool + '<div class="cko' + (s.ok ? ' lit' : '') + '">' + h + '</div>'; },
-    mount: function (root) { orgSoon(); try { var hd = document.querySelector('.ob-head'), pw = (root || document).querySelector('.cko-poolw'); if (pw) pw.style.top = (hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px'; } catch (e) {} },   /* the phone card pool sticks just under the lesson header, never over it */
+    mount: function (root) { orgSoon(); try { var ft = document.querySelector('.ob-foot'), pw = (root || document).querySelector('.cko-poolw'); if (pw) pw.style.bottom = (ft && getComputedStyle(ft).position === 'fixed' ? ft.offsetHeight : 0) + 'px'; } catch (e) {} },   /* phone: the cards sit under the chart and stick just above the Check bar, so the boxes show first and the cards never hide */
     tap: function (d, s, act, k, drop) { s.wrong = {}; var sh = orgShown(d);
       var put = function (j, i) { if (!(i >= 0 && i < orgN(d)) || sh[i] || s.used[j]) return; var old = s.at[i]; if (old >= 0) delete s.used[old]; s.at[i] = j; s.used[j] = 1; s.sel = -1; s.last = i; s.hintLeft = 0; };
       if (act === 'card') { var j = +k; if (s.used[j]) return; if (drop) { if (drop.a === 'slot') put(j, +drop.k); return; } s.sel = s.sel === j ? -1 : j; if (s.sel === j) speakIt(s.pool[j]); return; }
@@ -661,7 +664,9 @@
       s.at.forEach(function (j, i) { if (sh[i]) return; var t = s.pool[j];
         if (orgGroup(d, i)) { if (need[t] > 0) need[t]--; else { bad++; s.wrong[i] = 1; } } else if (t !== S(d.cards[i])) { bad++; s.wrong[i] = 1; } });
       if (!bad) return { ok: true };
+      var told = ''; if (d.tell) s.at.forEach(function (j, i) { if (!told && s.wrong[i] && d.tell[s.pool[j]]) told = S(d.tell[s.pool[j]]); });   /* the teaching line of the first wrong card, if the builder gave one */
       s.at.forEach(function (j, i) { if (s.wrong[i]) { delete s.used[j]; s.at[i] = -1; } }); s.last = -1; s.hintLeft = 1;
+      if (told) return { ok: false, msg: 'Look again: ' + told };
       return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Which side is it, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
     solve: function (d, s) { var sh = orgShown(d); s.used = {}; s.at = d.cards.map(function (t, i) { if (sh[i]) return -1; var j = s.pool.findIndex(function (x, jj) { return x === S(t) && !s.used[jj]; }); s.used[j] = 1; return j; }); s.wrong = {}; s.sel = -1; }
   };
@@ -702,7 +707,7 @@
     '.cko-paper .head{grid-column:1/-1}.cko-pic{grid-row:span 2;display:grid;place-items:center;min-height:140px;font-size:64px;line-height:1;background:#fff;border:2px solid #EFE6CC;border-radius:10px}.cko-pic img,.cko-pic svg{max-width:100%;max-height:170px}' +
     '.cko-paper .head span{font-size:22px;font-weight:900}.cko-paper .cap span{font-style:italic}.cko-paper .fact{border-color:#CDBB8E;background:#FAF5E8}' +
     '.cko.still .cko-slot{cursor:default;border:0;background:#F1F3F7}' +
-    '@media (max-width:640px){.cko-poolw{position:sticky;top:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:0 -4px 8px;max-height:34vh;overflow:auto;border-bottom:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
+    '@media (max-width:640px){.cko{order:1}.cko-poolw{order:2;position:sticky;top:auto;bottom:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:8px -4px 0;max-height:34vh;overflow:auto;border-top:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
     '.cko-cmp{grid-template-columns:repeat(var(--cols),1fr)}.cko-corner{display:none}.cko-rh{grid-column:1/-1}.cko-rh.none{display:none}.cko-ch{font-size:15px;padding:8px 4px}' +
     '.cko-mtn{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:6px}.cko-mbg{display:none}.cko-mstep{flex-direction:row;align-items:center;margin:0 0 0 calc(var(--lv) * 22px)}.cko-mstep .cko-slot{flex:1}' +
     '.cko-paper{grid-template-columns:1fr}.cko-pic{grid-row:auto;min-height:100px;font-size:56px}.cko-web{grid-template-columns:1fr;gap:22px}.cko-wrow{flex-direction:row;flex-wrap:wrap;justify-content:center}.cko-wrow .cko-slot{flex:1 1 140px;max-width:230px}.cko-slot span{font-size:16px}}';
