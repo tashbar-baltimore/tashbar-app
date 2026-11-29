@@ -27,7 +27,7 @@ module.exports.page = async function (pg) {
     K.pop({ id: 'zz-pop', title: 'Again' }); const sc = document.querySelector('#shk-zz-pop .shk-scrim'); sc && sc.click(); await sleep(30); o.outClosed = !document.getElementById('shk-zz-pop');
     let opened = 0; K.fly('c', () => { opened++; }, { force: true }); o.flyOpenedFirst = opened === 1; await sleep(80);
     const f = document.querySelector('.shk-fly'); o.flyShown = !!f; f && f.click(); await sleep(500); o.flyGone = !document.querySelector('.shk-fly');
-    K.unplace('zz-test'); o.unlisted = !K.places().some(d => d.id === 'zz-test'); o.left = K.open.length;
+    o.workDone = typeof K.workDone === 'function' && [true, false, null].includes(K.workDone()); K.unplace('zz-test'); o.unlisted = !K.places().some(d => d.id === 'zz-test'); o.left = K.open.length;
     return o;
   });
   const chk = (c, m) => { if (!c) fails.push('new shell kit: ' + m + ' (got ' + JSON.stringify(o) + ')'); };
@@ -39,6 +39,7 @@ module.exports.page = async function (pg) {
     chk(o.popOpen && o.xs === 1 && o.xTR && o.popKit, 'a pop-up has one round x top right and only kit buttons');
     chk(o.escClosed && o.outClosed, 'Escape and a tap outside close a pop-up');
     chk(o.flyOpenedFirst && o.flyShown && o.flyGone, 'a flight opens the place at once, shows, and leaves nothing behind when tapped');
+    chk(o.workDone, 'SHK.workDone() answers true, false or null (the shared "his work is done" signal)');
     chk(o.unlisted && o.left === 0, 'the test place is gone and no page is left open');
   }
   if (!fails.length) oks.push('new shell kit: tiles are the kit\'s with their class-lock door; a page has one house top left, a pop-up one x top right (Escape and outside tap close it); only kit buttons; a flight leaves nothing behind');

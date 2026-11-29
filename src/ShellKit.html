@@ -59,7 +59,8 @@ function css(){ if(document.getElementById('shk-css')) return; const s=document.
 @keyframes shk-breathe{from{opacity:.35}to{opacity:.65}}
 .shk-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.30) 45%,rgba(255,255,255,.50) 100%)}
 :is(#sh-home,.shk-page,.shk-pop).shk-w-c .shk-veil{background:linear-gradient(180deg,rgba(255,250,235,.10),rgba(255,250,235,.42))}.shk-noveil{display:none}
-.shk-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.shk-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 60px 6px 16px}
+.shk-top{flex-wrap:wrap}.shk-top .shk-plaque{min-width:0;max-width:100%}
 .shk-plaque{display:inline-flex;align-items:center;gap:10px;padding:10px 26px;border-radius:999px;background:rgba(255,253,245,.9);box-shadow:0 6px 22px rgba(80,60,10,.18);border:2px solid #E9C46A}
 .shk-plaque img{width:40px;height:40px;object-fit:contain}.shk-plaque h1,.shk-plaque h2{margin:0;font-size:clamp(20px,2.6vw,30px);font-weight:900;letter-spacing:.2px}
 .shk-body{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:8px 16px 40px;box-sizing:border-box}
@@ -109,8 +110,9 @@ body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-o
 :is(#sh-home,.shk-page,.shk-pop).shk-w-c .shk-plaque{border-image-source:url(/pics/ycw-ui-plaque-city.webp)}
 .shk-float{z-index:1;opacity:.9;animation:shk-float 38s ease-in-out infinite alternate}
 @keyframes shk-float{from{transform:translate3d(-2%,-3%,0)}to{transform:translate3d(2%,3%,0)}}
+@media (max-width:600px){:is(#sh-home,.shk-page,.shk-pop) .shk-plaque{border-width:8px 20px;padding:2px 4px}}
 @media (prefers-reduced-motion: reduce){.shk-drift,.shk-drift2,.shk-cl,.shk-rays,.shk-sp,.shk-float{animation:none!important}}
-@media (max-width:600px){.shk-tiles{grid-template-columns:1fr 1fr;gap:10px}.shk-tile{min-height:104px}.shk-top{padding:10px 12px 4px}.shk-plaque{padding:8px 16px}}`; document.head.appendChild(s); }
+@media (max-width:600px){.shk-tiles{grid-template-columns:1fr 1fr;gap:10px}.shk-tile{min-height:104px}.shk-top{padding:10px 52px 4px 12px;gap:8px}.shk-plaque{padding:8px 16px}.shk-top .shk-plaque h1{font-size:18px}.shk-top .shk-plaque img{width:30px;height:30px}}`; document.head.appendChild(s); }
 css();
 /* Who he is: grade from his own map (the same rule ClassMode uses); the shell is for grade 2 and up, never under a K-1 game. */
 function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade; }catch(e){} return null; }
@@ -163,6 +165,9 @@ function tile(id,extra){ const d=PL.find(x=>x.id===id); if(!d) return ''; const 
  return `<button type="button" class="tlk tlk-tile shk-tile${extra?' '+extra:''}" data-shgo="${esc(d.id)}"${d.door?` data-shdoor="${esc(d.door)}"`:''}>${ic(d.icon||'⭐',d.emoji)}<b>${esc(d.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}${pl||''}</button>`; }
 function go(id){ const d=PL.find(x=>x.id===id); if(!d) return false; const from=stack.length?(document.getElementById(stack[stack.length-1].id)||{}).className||'':'';
  fly(d.world,()=>d.open(d),{from:/shk-w-c/.test(from)?'c':'k'}); return true; }
+/* HIS WORK IS DONE TODAY (issue #650): one shared answer for the home, My work and the city games (the Arcade rule "Opens when your work is done").
+   The same plan the map uses (GameMap plan(ws): Today's list, or 3 rounds, or nothing left to do). null when the map is not there yet. */
+function workDone(){ try{ const S=window.GM_STATE&&GM_STATE(); if(!S||!S.P) return null; return !!S.P.open; }catch(e){ return null; } }
 /* THE SEAM: lessons open only through startMission (via the map's own Play). The shell's pages close first; the lesson draws its own frame. */
 function openLesson(id){ closeAll(); if(typeof window.GM_PLAY==='function') return window.GM_PLAY(id); }
 document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return;
@@ -171,6 +176,6 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) retu
  const s=stack.find(x=>x.id===box.id); if(k==='back'&&s&&s.o.onBack){ s.o.onBack(); return; }
  if(k==='home'||k==='x'||k==='back') close(id,k); });
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||!stack.length) return; const top=document.getElementById(stack[stack.length-1].id); if(top&&top.classList.contains('shk-pop')) close(stack[stack.length-1].id.replace(/^shk-/,''),'x'); });
-window.SHK={ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+window.SHK={ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>

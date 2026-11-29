@@ -51,6 +51,7 @@ Each workstream edits **only its own files**. Nothing else.
 | `SHK.fly(world, open)` | the flight (about 2 s, tap skips, reduce motion fades); opens the place at once under it |
 | `SHK.openLesson(skillId)` | the seam: opens a lesson exactly as the map's Play does |
 | `SHK.call(fn, ...args)` | a server call with his token (a Promise) |
+| `SHK.workDone()` | true when his work is done today (the map's own plan: Today's list, 3 rounds, or nothing left); null if the map is not ready. The rule for the city games ("Opens when your work is done") |
 | `SHK.on()`, `SHK.grade()`, `SHK.young()`, `SHK.money()`, `SHK.esc(text)` | is the shell for him; his grade; K–3; his money as the server last sent it; safe text |
 
 ## Seeing it as a boy (before you say "done")
