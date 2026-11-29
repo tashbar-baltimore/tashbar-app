@@ -49,7 +49,8 @@
              m:{type:'organizer', ...} on a learn card draws it filled in, as a picture.
    label     {type:'label', pic:'plant', spots:[{at:'flower', tell:'The flower makes the seeds.'}, {at:'roots'}], extra:['trunk']}
              a picture he labels (KIT-WISHLIST line 2): numbered pins with lines to the parts; he puts each label on its pin, and each right label
-             teaches with its tell line. Pictures drawn here: plant, letter (words: the letter's real lines), insect; or photo:'<TL_PICS id>' with
+             teaches with its tell line. Pictures drawn here: plant, letter (words: the letter's real lines), insect, paper (a neat note on
+             writing lines: indent, space, line, tall, tail, whole); or photo:'<TL_PICS id>' with
              spots {x, y, lx, ly, box, name} in % of the picture. 2-6 spots, up to 3 extra labels.
    barmodel  {type:'barmodel', story:'...', shape:'join'|'compare'|'times', vals:{part:24, part2:15}, ask:'whole', unit:'stickers', names:{big:'Moshe'}}
              a word problem he solves with a bar model (KIT-WISHLIST line 6): picks the model, puts each number and the ? on the bars, picks the sign, types the answer.
@@ -969,7 +970,23 @@
         return g + '<ellipse cx="400" cy="350" rx="74" ry="104" fill="#B5652E" stroke="#6E3B18" stroke-width="4"/><path d="M332 322Q400 336 468 322M330 364Q400 378 470 364M342 404Q400 416 458 404" fill="none" stroke="#8A4A1F" stroke-width="3"/>' +
           '<ellipse cx="400" cy="220" rx="50" ry="44" fill="#C47436" stroke="#6E3B18" stroke-width="4"/><circle cx="400" cy="134" r="42" fill="#C47436" stroke="#6E3B18" stroke-width="4"/>' +
           '<circle cx="380" cy="122" r="9" fill="#1F2A44"/><circle cx="420" cy="122" r="9" fill="#1F2A44"/><circle cx="377" cy="119" r="3" fill="#fff"/><circle cx="417" cy="119" r="3" fill="#fff"/>' +
-          '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } } };
+          '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } },
+    /* paper (handwriting, Grade 2 WRIT.HAND): a neat note on three-line writing paper: the indent, finger spaces, letters sitting on the line,
+       tall and tail letters, and a word that did not fit moved down whole. Every word is drawn at a set width (textLength), so the pins
+       land on the same letters with any font. */
+    paper: { W: 1000, H: 650, alt: 'a neat note on writing paper with three lines for each row',
+      at: { indent: { n: 'indent', p: [195, 197], b: [149, 160, 92, 74], l: [60, 197], h: 'Look at the start of the first row. It begins in a bit.' },
+        space: { n: 'finger space', p: [489, 203], b: [470, 172, 38, 62], l: [489, 62], h: 'Look between two words. A finger fits there.' },
+        line: { n: 'the line', p: [845, 390], l: [940, 390], h: 'Find the red line. The letters sit on it.' },
+        tall: { n: 'tall letter', p: [579, 350], l: [940, 290], h: 'A tall letter reaches up to the top line.' },
+        tail: { n: 'tail letter', p: [651, 566], l: [940, 580], h: 'A tail letter dips below the red line.' },
+        whole: { n: 'whole word', p: [232, 360], b: [141, 322, 182, 82], l: [60, 390], h: 'One word did not fit on the first row. Where did it go?' } },
+      svg: function () { var g = '<rect x="133" y="118" width="750" height="516" rx="10" fill="#1F2A44" opacity=".1"/><rect x="125" y="110" width="750" height="516" rx="10" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
+        var rows = [[225, [[245, 221, 'Bubby'], [512, 121, 'lets'], [679, 108, 'me']]], [390, [[145, 174, 'braid'], [365, 108, 'the'], [519, 269, 'challah.']]], [555, [[145, 43, 'It'], [234, 221, 'smells'], [501, 82, 'so'], [629, 195, 'good!']]]];
+        rows.forEach(function (r) { var b = r[0];
+          g += '<path d="M135 ' + (b - 58) + 'H865" stroke="#7FA7E8" stroke-width="4"/><path d="M135 ' + (b - 40) + 'H865" stroke="#9DB7E8" stroke-width="4" stroke-dasharray="14 10"/><path d="M135 ' + b + 'H865" stroke="#D9534F" stroke-width="5"/>';
+          r[1].forEach(function (w) { g += '<text x="' + w[0] + '" y="' + b + '" textLength="' + w[1] + '" lengthAdjust="spacingAndGlyphs" font-size="78" font-weight="700" fill="#1F2A44" font-family="Nunito,\'Arial Rounded MT Bold\',Arial,sans-serif">' + w[2] + '</text>'; }); });
+        return g + '<path d="M805 200C865 220 865 290 775 308C615 328 395 310 331 322" fill="none" stroke="#8E97AA" stroke-width="3" stroke-dasharray="4 9" stroke-linecap="round"/><path d="M345 312L329 323L345 333" fill="none" stroke="#8E97AA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; } } };
   function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
   function lbPic(d) { if (d.photo) { var P = (W.TL_PICS || {})[d.photo]; return P ? { W: +P.w || 100, H: +P.h || 100, alt: P.alt || 'a picture', img: '/pics/' + P.file } : null; } return LD[d.pic] || null; }
   function lbSpots(d) { var L = lbPic(d); return (d.spots || []).map(function (x) { x = x || {};

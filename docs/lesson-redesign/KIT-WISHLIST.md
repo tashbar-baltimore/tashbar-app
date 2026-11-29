@@ -19,3 +19,4 @@ The kit today (27 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 12 | balance | Puts weights on a balance to make both sides equal | Equations, equal sign (MATH.OPS, MATH.ALG) | | OPEN |
 | 13 | sequence-photo | Puts real pictures of a process in order (an experiment, a recipe, a life cycle) | Science, procedural reading and writing | | OPEN |
 | 14 | voice | Records himself reading and plays it back next to the model | Fluency (READ.FLU.*) | | OPEN |
+| 15 | lines | Copies a short sentence onto three-line writing paper: taps each word onto the row; the kit checks the indent, one finger space between words, and that a word that will not fit moves down whole (no split word) | Handwriting (WRIT.HAND.L02-L04): WRIT.HAND.L03.01 Try it 4 (WAITING-KIT) | | OPEN |
