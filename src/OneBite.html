@@ -473,7 +473,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
-  const rd=readPanel(d,stars+(nf&&d.m?model(d.m):''),howBox(f,nf?K:E));   /* a new-shape Try it may carry a picture m (his graph, a chart): it is read, so it sits in READ */
+  const rd=readPanel(d,stars,howBox(f,nf?K:E));   /* a Try it's picture m (his graph, a chart) is read, so readPanel puts it in READ, once */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';

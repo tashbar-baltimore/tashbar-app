@@ -1,0 +1,42 @@
+# G3-MATH.STAT: Grade 3 scaled graphs and line plots (MATH.STAT.L04.01), Round 2 unit plan
+
+**What the HoS asked for, in his words:** "Boys learning and producing: building, explaining, solving. No repetition, no routine, not so much judging."
+**The one-line check:** a Grade 3 boy READS a key, BUILDS a picture graph where one picture stands for 5, BUILDS a line plot with halves, WRITES what it shows, and BUILDS a total with tens when one picture stands for 10.
+
+## Read this first
+- One lesson: `B['MATH.STAT.L04.01']` in `src/OneBiteDataMath.html`, rebuilt with `N()` (drops do, your, ready). Not on the quality baseline.
+- **Check questions** come from the generator in `packs/MathMore.html` ('MATH.STAT.L04.01', 4 branches, all typed numbers): (0) a star picture graph, key 2, 5 or 10, 3-5 days: how many on one day; (1) how many more on one day than another; (2) how many in all; (3) a line plot of pencil lengths (3 in, 3½ in, 4 in): how many longer than 3 inches. All fair: one answer, nothing printed. The lesson teaches each without its numbers or its setting (mishnayos, pencils).
+- **Kit:** graph (picture and line), write, blocks: all DONE. The graph kind is used twice (a picture graph in learn 2, a line plot in Try 1): one tool, two different models that look and work differently; the generator asks about both.
+- **Player fix in this pull request:** a Try it's picture `m` was drawn twice in the READ panel since the screen layout change (`src/OneBite.html`, vKit: readPanel already adds it). One line; it also fixes the live MATH.STAT.L03.01 and MATH.MEAS screens.
+
+## The plan
+| | **MATH.STAT.L04.01 Logs for the Bonfire** |
+|---|---|
+| Skill | Read a key; picture and bar graphs with a scale (2, 5, 10): one value, how many more, in all; a line plot with halves: how many in a range (3.MD.3, 3.MD.4) |
+| What an expert does | Reads the key first, counts by it, builds a column as value ÷ key pictures, compares by extra pictures × key; places each measure as an X above its mark, then counts the Xs in the range ("longer than 3" = 3½ and 4) |
+| Method | Concrete → picture: a filled graph (I do, key 2), he builds one (we do, key 5, first column shown), Who's right on "how many more" (pictures vs logs), a clapping move that counts by the key; then you do: line plot, a written answer, a total built as tens (key 10: one 🪵 = one ten) |
+| Style | `build` (G2-MATH.STAT before it is `workshop`) |
+| Setting (A7) | A Grade 3 class gathers wood for the Lag BaOmer bonfire (Amram, Hillel, Yonasan, Rabbi Bitton). Not pages, not the siyum (G2-MATH.STAT), not mishnayos or pencils (the check) |
+| Hook | `notice`, no buttons · scene 🪵🪵🪵🪵🪵🪵 "Amram's graph: Monday, 30 logs": t "Lag BaOmer is coming! Amram drew 6 logs for Monday." q "How can 6 pictures mean 30 logs?" pay "Each 🪵 stands for *5* logs. That is the *key*." |
+| Learn | 1. m graph picture, key 2: Sun 4, Mon 10, Tue 6 ("Read the *key* first. Here each 🪵 is 2 logs."). 2. act graph picture, key 5, from a table: Sun 10 (shown), Mon 25, Tue 15, Wed 20; tell lines count by 5s. 3. Who's right: "Mon has 5 🪵, Tue has 3 🪵. Each 🪵 is 5. How many more logs on Monday?" Hillel "2 more" / Yonasan "10 more" (right): "Monday has 2 more 🪵. Each is *5*: 10 logs." 4. move: "Clap once for each 🪵. Count by 5s as you clap: 5, 10, 15, 20, 25!" |
+| Try it | 1. graph line: stick lengths in feet (3, 3 1/2, 4) from Rabbi Bitton's list of 8: he puts each X. 2. write (the plot shown): "How many sticks are longer than 3 feet?" key 6 (six) and longer / more than / over / 3 1/2 / or 4; model "6 sticks are longer than 3 feet." 3. blocks n 60 (graph key 10: Bunk A 20, B 30, C 10): "How many logs did all three bunks bring?" |
+| Real making | graph (learn 2), graph line (Try 1), write, blocks: 4 |
+| Judging | one Who's right (pictures vs logs: the heart of "how many more" with a key) |
+| Move | clap the key (acts out counting by 5s) |
+| New words (Grade 3, at most 2) | *key*, *line plot* |
+| Done | "Six 🪵 showed 30 logs, because each was *5*. Read the *key* first!" |
+
+## Which check question each part teaches
+- One day's value (key 2, 5, 10): learn 1 (key 2), learn 2 (key 5), Try 3 (key 10), hook.
+- How many more: Who's right (count the extra pictures, times the key), the move.
+- How many in all: Try 3 (all the 🪵 as tens).
+- Line plot, longer than 3: Try 1 (he builds it, halves), Try 2 (3½ and 4 only).
+
+## Read-aloud check
+Words: key (taught), line plot (taught), measured, bonfire, Lag BaOmer, bunk, gathered: everyday for a Tashbar Grade 3 boy. Sentences 10 words or fewer.
+
+## Capped list and patterns
+No hop, no order strip, no tiles, no sort or match, no barmodel or storymap (both on the capped list). Hook without buttons. Move acts out the skill. First Try it is a graph he builds (PATTERNS "reach for": graph, write, blocks he builds).
+
+## Visual support
+`docs/visual-plans/MATH.STAT.L04.md`: the key and counting by it (HIGH, the graphs he builds); halves on a line plot (HIGH, the line plot he builds).
