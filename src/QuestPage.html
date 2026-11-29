@@ -1740,8 +1740,8 @@ const E=[['Shacharis at 8:00 in the morning','a.m.'],['Supper at 6:00 in the eve
 'MATH.STAT.L03.01':{name:'Bar graphs',
 how:['Each square in the bar stands for one.','Read each bar by counting its squares.','Compare bars by subtracting.'],
 gen(){ const D=['Sun','Mon','Tue','Wed','Thu'], v=D.map(()=>RI(1,8)), pic=D.map((d,i)=>`${d} ${'\u{1F7E6}'.repeat(v[i])}`).join('\n'); let i=RI(0,4), j=RI(0,4); while(j===i) j=RI(0,4); if(v[i]<v[j]) [i,j]=[j,i];
-const k=RI(0,2); if(k===0) return N(`Pages learned each day. How many more pages on ${D[i]} than on ${D[j]}?`, v[i]-v[j], 'Count both bars, then subtract.', {pic}); if(k===1) return N(`Pages learned each day. How many pages on ${D[i]} and ${D[j]} together?`, v[i]+v[j], 'Count both bars, then add.', {pic});
-const mx=Math.max(...v), days=D.filter((d,x)=>v[x]===mx); if(days.length>3) return this.gen(); return MX('Pages learned each day. Which day had the most?', three(days[0], D.filter(d=>!days.includes(d))), 'Find the longest bar.', {pic}); }},
+const k=RI(0,2); if(k===0) return N(`Pages learned each day. How many more pages on ${D[i]} than on ${D[j]}?`, v[i]-v[j], 'Count both rows, then subtract.', {pic,picw:1}); if(k===1) return N(`Pages learned each day. How many pages on ${D[i]} and ${D[j]} together?`, v[i]+v[j], 'Count both rows, then add.', {pic,picw:1});
+const mx=Math.max(...v), days=D.filter((d,x)=>v[x]===mx); if(days.length>3) return this.gen(); return MX('Pages learned each day. Which day had the most?', three(days[0], D.filter(d=>!days.includes(d))), 'Find the row with the most squares.', {pic,picw:1}); }},
 'MATH.GEO.L03.01':{name:'Sides, corners, rows and columns',
 how:['Triangle 3 sides, square and rectangle 4, pentagon 5, hexagon 6.','A square has 4 equal sides and 4 square corners.','A rectangle cut into 3 rows of 4 squares has 12 squares.'],
 gen(){ const k=RI(0,2); if(k===0){ const S=[['pentagon',5],['hexagon',6],['triangle',3],['quadrilateral',4]], [s,n]=PICK(S); return N(`How many sides does a ${s} have?`, n, 'tri = 3, quad = 4, penta = 5, hexa = 6.'); }
@@ -2051,7 +2051,7 @@ let passage='';
 if(it.p){ const P=PASS[it.p]; const T=P?P.title:'Read', X=P?P.text:it.p; passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 const how= it.phase==='teach'&&it.how?`<div class="how"><b>How to do it</b><p>${esc(it.how)}</p></div>`:'';
 let body='';
-if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic" aria-hidden="true">'+esc(it.pic)+'</div>';
+if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic'+(it.picw?' tlpic-long':'')+'" aria-hidden="true">'+esc(it.pic)+'</div>';
 if(it.t==='mc') body+=`<div class="opts">${it.shown.map((o,k)=>{ let cls=''; if(locked&&o===it.correct) cls=p.fb.ok?'right':'reveal'; if(locked&&!p.fb.ok&&o===p.sel) cls='miss';
 return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${locked||cooling?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>`;
 if(it.t==='num') body+=`<form class="numrow" data-act="numform"><label for="numin" class="vh">Your answer</label><input id="numin" class="numin ${locked&&p.fb.ok?'ok':''}" inputmode="decimal" autocomplete="off" placeholder="${it.unit==='$'?'$':it.unit==='¢'?'¢':'Your answer'}" ${locked||cooling?'disabled':''} value="${locked?esc(p.sel||''):''}"><button class="btn go" ${locked?'disabled':''}>Check</button></form>${locked||cooling?'':tlPhotoTools()}`;
