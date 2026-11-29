@@ -140,29 +140,25 @@
   };
 
   var BITE = {
-    'READ.PHON.L03.12':{ band:'B23', pic:'📱', today:'Read ph, which says fff',
-      why:'Phone, photo, dolphin, elephant: once you know ph says fff, these words are easy.',
-      ready:[{q:'Which word starts with fff?', o:['fish','dish','wish'], a:'fish'},{q:'Read "knee". Which letter is quiet?', o:['k','n','e'], a:'k'}],
-      bridge:'READ.PHON.L03.11', bridgeName:'Knock, Write, Lamb',
-      watch:{ q:'ph says fff', m:{type:'tiles',w:['ph','o','n','e'],hi:[0]}, steps:[
-        {t:'Phone. P and h side by side say fff. Phone!', m:{type:'tiles',w:['ph','o','n','e'],hi:[0]}},
-        {t:'Graph. Ph at the end says fff too.', m:{type:'tiles',w:['g','r','a','ph'],hi:[3]}},
-        {t:'Dolphin. Ph in the middle: dol-fin.', m:{type:'tiles',w:['d','o','l','ph','i','n'],hi:[3]}},
-        {t:'Uphill: p ends up, and h starts hill. Then no fff!', m:{type:'tiles',w:['up','hill'],hi:[0,1]}},
-        {t:'Most fff words use f: fish, fan. Some use ph: phone, photo. Learn how they look.'},
-        {t:'Hold up a pretend phone with Dovid and chant!', m:{type:'chant', lines:['P and h, side by side,','say fff in phone and photo!','Dolphin, graph and elephant too:','ph says fff for me and you!']}}], a:'P and h side by side say fff.' },
-      oops:{ q:'Read: phone', wrong:'puh-hone', right:'fff-ohn', why:'P and h side by side say fff.' },
-      ways:['think-aloud','chant with a pretend phone','match to pictures','build with tiles','Mistake Detective'], done:'You can read ph, which says fff!',
-      board:{ one:'P and h side by side say fff: phone, graph, dolphin.', activity:'Phone call: the rebbe writes phone, graph, dolphin, uphill and fan. Boys hold up a pretend phone when ph says fff, and shake their heads for uphill.', mistakes:['Reading ph as puh-huh: puh-hone','Spelling phone as fone or photo as foto','Reading uphill as u-fill: p ends up, h starts hill'] },
-      do:[
-        {type:'match', pairs:[['phone','📱'],['dolphin','🐬'],['elephant','🐘'],['trophy','🏆']], say:'Read each word. Match it to its picture.', how:'Ph says fff. Read the word, then find the picture.'},
-        {type:'tiles', w:['ph','o','t','o'], extra:['f'], hear:'photo', pic:'📷', say:'Listen. Build the word you hear.', how:'This word spells fff with two letters. Which ones?'}],
-      your:[
-        {type:'listen', q:'Avi read "phone" as "puh-hone".', hear:'What should ph say?', o:['fff','puh','huh'], a:'fff', mis:true, say:'Mistake Detective! What should ph say?', how:'Find p and h side by side. They make one sound.'},
-        {type:'cloze', t:'Dovid can say the whole ___ from A to Z.', o:['alphabet','alfabet','alpabet'], a:'alphabet', say:'Tap the right spelling into the gap.', how:'This word spells fff with ph.'},
-        {type:'findall', grid:['graph','uphill','dolphin','push','phone','path'], find:['graph','dolphin','phone'], findSay:'ph that says fff', say:'Tap every word where ph says fff.', how:'P and h side by side say fff. P ending up, h starting hill: no fff.'},
-        {type:'tiles', w:['el','e','ph','ant'], extra:['f'], hear:'elephant', say:'Listen. Build the word you hear.', how:'Say it slowly. Which two letters spell fff?'},
-        {type:'sort', bins:['Ph says fff','P and h in two parts'], cards:[['photo',0],['uphill',1],['trophy',0],['cupholder',1]], say:'Challenge! Does ph say fff here?', how:'Does p end one small word and h start the next, like up + hill? Then no fff.'}] },
+    'READ.PHON.L03.12':{
+      band: 'B23',
+      pic: '📱',
+      today: 'Read ph, which says fff',
+      why: 'Phone, photo, dolphin, elephant: once you know ph says fff, these words are easy.',
+      bridge: 'READ.PHON.L03.11',
+      bridgeName: 'Knock, Write, Lamb',
+      hook: { kind: 'puzzle', pic: '📷', m: { type: 'kpic', p: ['📷', '📖'] }, t: 'The class book of the siyum says *PHOTOS*.', q: 'There is no f in it. What makes the fff sound?', pay: '*P* and *h* side by side say *fff*.' },
+      learn: [
+        { t: 'Two letters, *p* and *h*, make one sound: *fff*. Like kn, two letters work as one.', m: { type: 'tiles', w: ['p', 'h', '=', 'fff'], hi: [0, 1] }, act: { type: 'tiles', w: ['ph', 'o', 'n', 'e'], extra: ['f'], hear: 'phone', pic: '☎️', say: 'Hear the word. Build it with the tiles.', how: 'It starts with fff. Here, two letters on one tile make that sound.' } },
+        { t: 'Fan your hand when you see *ph*.', m: { type: 'move', t: 'Fan your hand by your mouth. Say fff for every ph you read!' } },
+        { t: 'Some words spell fff with *ph*. Learn how they look.', act: { type: 'cloze', t: 'Avi took a ___ of the Sefer Torah.', o: ['photo', 'foto'], a: 'photo', say: 'Which spelling is in the class book?', how: 'Think of the title: PHOTOS. It used two letters for fff.' } }],
+      play: [
+        { type: 'trace', glyph: 'ph', q: 'Every word in the class book needs a ph.', say: 'Trace *ph*. Say fff as you go.', how: 'Go down the long stick of the p first. Then the tall h. Breathe out fff.' },
+        { type: 'organizer', shape: 'web', center: 'ph, like phone', cards: ['dolphin', 'elephant', 'alphabet'], extra: ['fish', 'fan'], q: 'Rabbi Pinto puts up a ph chart for the siyum.', say: 'Put each *ph* word around the middle.', how: 'Look for p and h side by side. Fish and fan spell fff with f.' },
+        { type: 'parts', parts: ['tro', 'phy'], roles: ['part', 'part'], extra: ['fy', 'trof'], mean: 'a prize cup', q: 'The class won a prize cup for learning all year.', say: 'Build the *prize* word in two parts.', how: 'Tro is open: long o. The end says fee. Use the two letters for fff.' }],
+      done: 'You read *ph* as *fff*: two letters, one sound.',
+      board: { one: 'P and h side by side say fff: phone, graph, dolphin.', activity: 'Phone call: the rebbe writes phone, graph, dolphin, uphill and fan. Boys hold up a pretend phone when ph says fff, and shake their heads for uphill.', mistakes: ['Reading ph as puh-huh: puh-hone', 'Spelling phone as fone or photo as foto', 'Reading uphill as u-fill: p ends up, h starts hill'] },
+      style: 'workshop' },
 
     'READ.FLU.L03.02':{ band:'B23', pic:'🥄', today:'Read in scoops: words that go together',
       why:'When you scoop the words that go together, reading sounds like talking and makes sense.',
