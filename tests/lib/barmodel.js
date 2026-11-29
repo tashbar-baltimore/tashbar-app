@@ -13,14 +13,20 @@ module.exports = async function (pg) {
     [B({ shape: 'ring', vals: {}, ask: 'x' }), B({ shape: 'join', vals: { part: 5, part2: 7 }, ask: 'big' }), B({ shape: 'join', vals: { part: 5 }, ask: 'whole' }),
      B({ shape: 'join', vals: { part: 6, part2: 6 }, ask: 'whole' }), B({ shape: 'compare', vals: { big: 10, small: 12 }, ask: 'diff' }), B({ shape: 'times', vals: { big: 10, times: 3 }, ask: 'small' }),
      B({ shape: 'times', vals: { small: 2, times: 12 }, ask: 'big' }), B({ shape: 'join', vals: { part: 5, part2: 7, whole: 12 }, ask: 'whole' }), B({ story: 'Hi', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }),
-     B({ shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole', choose: ['compare', 'times'] })]
+     B({ shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole', choose: ['compare', 'times'] }), B({ shape: 'join', vals: { part: 0, part2: 7 }, ask: 'whole' }),
+     B({ story: 'Avi has 5 apples and 9 pears.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }), B({ story: 'Avi has 5 apples and 7 pears: 12 in all.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }),
+     B({ story: 'Avi has 5. Eli has 7 more.', shape: 'compare', vals: { small: 5, diff: 7 }, ask: 'big', names: { big: 'Eli 2' } }), B({ story: 'Avi has 5. Eli has 7 more.', shape: 'compare', vals: { small: 5, diff: 7 }, ask: 'big', names: { whole: 'Eli' } }),
+     B({ story: 'Avi has 5 apples and 7 pears.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole', choose: ['join', 'join'] })]
       .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('bad data was not refused: ' + JSON.stringify(d)); });
     const A3 = [B({ story: 'Avi has 24 stickers. Moshe has 15 more than Avi. How many does Moshe have?', shape: 'compare', vals: { small: 24, diff: 15 }, ask: 'big', names: { big: 'Moshe', small: 'Avi' } }),
       B({ story: 'Shira baked 18 rolls. Then she baked 27 more. How many rolls in all?', shape: 'join', vals: { part: 18, part2: 27 }, ask: 'whole' }),
       B({ story: 'Dovid has 6 seforim. His shul has 4 times as many. How many does the shul have?', shape: 'times', vals: { small: 6, times: 4 }, ask: 'big' }),
       B({ story: 'There are 52 boys. 30 are in the shul. How many are outside?', shape: 'join', vals: { whole: 52, part: 30 }, ask: 'part2', choose: ['join', 'compare'] }),
       B({ story: 'Eli read 45 pages. Yossi read 28. How many more did Eli read?', shape: 'compare', vals: { big: 45, small: 28 }, ask: 'diff' }),
-      B({ story: 'The shul has 24 chairs in 4 equal rows. How many in each row?', shape: 'times', vals: { big: 24, times: 4 }, ask: 'small' })];
+      B({ story: 'The shul has 24 chairs in 4 equal rows. How many in each row?', shape: 'times', vals: { big: 24, times: 4 }, ask: 'small' }),
+      B({ story: 'Yehuda got 14 marbles. Now he has 31. How many did he have at first?', shape: 'join', vals: { part2: 14, whole: 31 }, ask: 'part' }),
+      B({ story: 'Chaim has 50 cards. That is 18 more than Naftali. How many does Naftali have?', shape: 'compare', vals: { big: 50, diff: 18 }, ask: 'small', names: { big: 'Chaim', small: 'Naftali' } }),
+      B({ story: 'A small box holds 5 pencils. A big box holds 35. How many times as many?', shape: 'times', vals: { small: 5, big: 35 }, ask: 'times' })];
     A3.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
     /* the two parts of a join either way round; a drop works like tap-tap */
     { const d = A3[1], s = OBK.init(d); OBK.tap(d, s, 'shape', 'join');
@@ -46,7 +52,8 @@ module.exports = async function (pg) {
               const small = ctl.filter(el => { const b = el.getBoundingClientRect(); return Math.min(b.width, b.height) < 44; });
               if (small.length) { err = d.shape + ' (' + s0.step + '): a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               const ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
-              if (innerWidth > 1000) { const under = ctl.filter(el => el.getBoundingClientRect().bottom > ft + 1); if (under.length) { err = d.shape + ' (' + s0.step + '): a control is under the Check bar (' + under[0].outerHTML.slice(0, 60) + ')'; break; } } } }
+              const under = ctl.filter(el => el.getBoundingClientRect().bottom > ft + 1); if (under.length) { err = d.shape + ' (' + s0.step + '): a control is under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
+              if (d.ask === 'times' && app.querySelectorAll('.cka-bm-cells .cell').length) { err = 'times: the drawing shows the copies, so it gives the answer away'; break; } } }
           /* one wrong move at each step in "do" (model, place, sign, answer); a second wrong answer shows the answer */
           let w = false, ws = '';
           if (d.type === 'barmodel' && st === 'do' && !s0.over) { ws = s0.step === 'solve' ? (s0.op ? 'ans' : 'op') : s0.step;
@@ -69,6 +76,8 @@ module.exports = async function (pg) {
             if (s0.solved) { out.did.solved = 1; const want = (() => { const v = Object.assign({}, d.vals), q = d.ask; if (d.shape === 'join') v[q] = q === 'whole' ? v.part + v.part2 : v.whole - (q === 'part' ? v.part2 : v.part); else if (d.shape === 'compare') v[q] = q === 'big' ? v.small + v.diff : q === 'small' ? v.big - v.diff : v.big - v.small; else v[q] = q === 'big' ? v.small * v.times : q === 'small' ? v.big / v.times : v.big / v.small; return v[q]; })();
               if (s0.typed !== String(want) || PL.some(z => s0.at[z] == null)) { err = d.shape + ': after two wrong answers the picture does not show the answer'; break; } }
             else if (!/look/i.test(s0.msg || '')) { err = d.shape + ': the ' + ws + ' miss does not say what to look at (got "' + s0.msg + '")'; break; }
+            else if ((d.names && Object.values(d.names).some(n => s0.msg.indexOf(' ' + n.toLowerCase()) >= 0)) || /\bthe (how|times)\b/.test(s0.msg)) { err = d.shape + ': the ' + ws + ' message reads badly ("' + s0.msg + '")'; break; }
+            else if (ws !== 'ans' && (s0.tryN || {})[ws] === 1 && app.querySelector('.obk .obk-pulse')) { err = d.shape + ': after ONE wrong ' + ws + ' the right one already glows'; break; }
             else out.did[ws] = 1; }
           await sleep(3); continue; }
         if (st !== 'q') { const o = app.querySelector('[data-ob=rpick]:not([disabled])'); if (o) { const q = p.ob.bite.ready[p.ob.ri]; app.querySelector('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]').click(); await sleep(3); continue; }
@@ -82,7 +91,7 @@ module.exports = async function (pg) {
     return out;
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   r.bad.forEach(b => fails.push('barmodel: ' + b));
-  const missing = ['compare:big', 'join:whole', 'times:big', 'join:part2', 'compare:diff', 'times:small'].filter(k => !r.seen[k]).concat(['shape', 'place', 'op', 'ans', 'solved'].filter(k => !r.did[k]).map(k => 'the ' + k + ' miss'));
+  const missing = ['compare:big', 'join:whole', 'times:big', 'join:part2', 'compare:diff', 'times:small', 'join:part', 'compare:small', 'times:times'].filter(k => !r.seen[k]).concat(['shape', 'place', 'op', 'ans', 'solved'].filter(k => !r.did[k]).map(k => 'the ' + k + ' miss'));
   if (missing.length) fails.push('barmodel: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('barmodel: join, compare and times bar models (every asked place) play by tap to "mastered"; misses at the model, place, sign and answer say what to look at; two wrong answers show the answer; join parts go either way; a drop places a number; bad data refused');
   return { fails, oks };
