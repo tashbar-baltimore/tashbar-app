@@ -99,6 +99,8 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
   if(m.type==='graph'&&window.TLCORE&&TLCORE.graphModel) return TLCORE.graphModel(m);   /* a finished graph to read (src/CoreKitActs.html) */
   if(m.type==='area'&&window.TLCORE&&TLCORE.areaModel) return TLCORE.areaModel(m);   /* a shape covered with unit squares (src/CoreKitActs.html) */
+  if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
+  if(m.type==='sequence'&&window.TLCORE&&TLCORE.sequenceModel) return TLCORE.sequenceModel(m);   /* real pictures of a process, in order (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
@@ -438,7 +440,8 @@ function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!
 function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfade"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
 /* a long top line (4+ words) is the story: it is read, so it goes in READ; a short one ("368 + 254") stays with the work */
 function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
-function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=d.find?'<p class="ob-find">'+K(d.find)+'</p>':'';
+function findQ(d){ return d&&d.type!=='findall'&&typeof d.find==='string'?d.find:''; }   /* the question to find; a findall's find is its answer list, never shown */
+function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'';
   const pic=d.pic&&d.type!=='count'&&d.type!=='label'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
   if(!st&&!fd&&!extraTop&&!how&&!pic) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+fd+(how||'')+'</section>'; }
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
@@ -454,7 +457,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
-  const rd=readPanel(d,stars,howBox(f,nf?K:E));
+  const rd=readPanel(d,stars+(nf&&d.m?model(d.m):''),howBox(f,nf?K:E));   /* a new-shape Try it may carry a picture m (his graph, a chart): it is read, so it sits in READ */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
@@ -500,7 +503,7 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
     const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d)),OBK.say(d),'');
-    const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(d.find?'<p class="ob-find">'+K(d.find)+'</p>':'');
+    const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'');
     const lhow=howBox(lf,K);
     body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+
       '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div></div>';
