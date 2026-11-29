@@ -28,6 +28,8 @@ module.exports = async function (pg, shots) {
         if (!a.soft || !b.soft || !s.compare || s.misses !== 2) out.bad.push('write: a missing idea must coach (soft, counted as a try), and after 2 tries show one good way to compare');
         const j = OBK.init(kite); j.text = 'asdf asdf asdf qwer qwer qwer'; W.judge(kite, j); W.judge(kite, j); if (W.tap(kite, j, 'self', '1') === 'ok') out.bad.push('write: junk must never finish with "Mine says it all"');
         const g = OBK.init(kite); g.text = kite.model; const r = W.judge(kite, g); if (r.ok || !g.compare || !g.selfOk) out.bad.push('write: even a complete answer is checked by the boy against one good way, never marked right by key words alone');
+        const g2b = OBK.init(kite); g2b.text = kite.model; W.judge(kite, g2b); g2b.text = 'asdf qwer zxcv'; if (W.tap(kite, g2b, 'self', '1') === 'ok') out.bad.push('write: changing the words after Check must take away "Mine says it all"');
+        const nm = OBK.init(kite); nm.text = "Shimon's kite got stuck in a tree."; W.judge(kite, nm); W.judge(kite, nm); if (nm.selfOk) out.bad.push('write: an answer still missing a part must never be offered "Mine says it all"');
         if (W.tap(kite, g, 'self', '1') !== 'ok') out.bad.push('write: "Mine says it all" must finish a complete answer'); }
       const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
