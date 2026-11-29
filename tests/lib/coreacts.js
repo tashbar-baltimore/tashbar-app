@@ -56,6 +56,9 @@ module.exports = async function (pg, shots) {
       if (j.ok || !/^Look again: B has three/.test(j.msg) || u.at[0] !== 2 || !u.wrong[1] || u.wrong[0]) out.bad.push('graph: a wrong column did not shake alone with its tell line (' + JSON.stringify(j) + ')');
       OBK.tap(g, u, 'cell', '1-3'); if (!OBK.judge(g, u).ok) out.bad.push('graph: the right graph was not accepted');
       OBK.tap(g, u, 'cell', '2-1'); if (u.at[2] !== 0) out.bad.push('graph: tapping the top of a column did not lower it'); }
+    { const f5 = { type: 'graph', kind: 'bar', cats: ['A', 'B', 'C'], data: [15, 25, 10], scale: 5 }, v5 = OBK.view(f5, OBK.init(f5), {});
+      if (OBK.err(f5, 'B23') || !/<i>25<\/i>/.test(v5) || !/<i>5<\/i>/.test(v5) || /<i>30<\/i>/.test(v5)) out.bad.push('graph: a scale-5 bar axis is not 0 to 25 by fives');
+      const ld = { type: 'graph', kind: 'line', cats: ['1', '2'], data: [1, 2] }; if (OBK.err(ld, 'B23')) out.bad.push('graph: a line plot with data and no source was refused: ' + OBK.err(ld, 'B23')); }
     ['bar', 'picture', 'line'].forEach(kd => { const m = kd === 'line' ? { type: 'graph', kind: 'line', cats: ['1', '2', '3'], raw: ['1', '2', '2', '3'] } : { type: 'graph', kind: kd, cats: ['A', 'B'], data: [2, 4], scale: 2, pic: '🍎' };
       if (!(window.OB && OB.model && /ckg-c/.test(OB.model(m)))) out.bad.push('graph: the ' + kd + ' picture did not draw on a learn card'); });
     if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
