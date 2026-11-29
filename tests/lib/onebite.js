@@ -27,6 +27,12 @@ function obkStep(wrong) {
     case 'hop': { const b = d.start + d.add; if (d.land) { if (s.pos !== b) return tap('land', w ? b + (d.unit || 1) * (d.add > 0 ? 1 : -1) : b); return check(); } if (s.pos < b) return tap('fwd'); if (s.pos > b) return tap('back'); return check(); }
     case 'count': { if (s.tap.length < d.n) { for (let i = 0; i < d.n; i++) if (s.tap.indexOf(i) < 0) return tap('obj', i); }
       const j = w ? s.o.findIndex((o, k) => o !== S(d.n) && !s.off[k]) : s.o.indexOf(S(d.n)); return tap('pick', j); }
+    case 'balance': { const sum = a => a.reduce((t, x) => t + (x === '?' ? 0 : +x), 0), qL = d.left.indexOf('?') >= 0, need = sum(qL ? d.right : d.left) - sum(qL ? d.left : d.right), cup = s.cup.reduce((t, j) => t + d.pool[j], 0);
+      if (w) { if (!s.cup.length) { const j = d.pool.findIndex(x => x !== need); if (j >= 0) return tap('blk', j); } else if (cup !== need) return check(); }   /* a wrong try: one block that does not balance, then Check */
+      if (s.cup.length && cup === need) return check();
+      let best = null; for (let m = 1; m < 1 << d.pool.length; m++) { let t = 0; const js = []; d.pool.forEach((x, i) => { if (m & 1 << i) { t += x; js.push(i); } }); if (t === need && (!best || js.length < best.length)) best = js; }
+      if (!best) return 'balance: no way to balance'; const out = s.cup.find(j => best.indexOf(j) < 0); if (out != null) return tap('out', out);
+      return tap('blk', best.find(j => s.cup.indexOf(j) < 0)); }
     case 'blocks': { const T = Math.floor(d.n / 10), O = d.n % 10; if (s.t < T) return tap('ten'); if (s.t > T) return tap('rmt', 0); if (s.o < O) return tap('one'); if (s.o > O) return tap('rmo', 0); return check(); }
     case 'tiles': { for (let i = 0; i < d.w.length; i++) { const j = s.slots[i]; if (j >= 0 && s.pool[j] !== S(d.w[i])) return tap('slot', i);
         if (j < 0) { const k = s.pool.findIndex((t, kk) => t === S(d.w[i]) && !s.used[kk]); return tap('tile', k); } } return check(); }

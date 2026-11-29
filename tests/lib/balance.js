@@ -1,0 +1,88 @@
+/* balance (src/CoreKitActs.html, KIT-WISHLIST line 12, kit-2, HoS 2026-11-29): he makes both sides of a balance weigh the same, inside the REAL
+   One Bite player, by tap only, as a TEST- boy. Every layout (the ? cup on the left or the right, one block or several) plays to "mastered".
+   The scale does not move while he works; a wrong Check tips it to the heavier side and says what that means; a second wrong Check shows a way
+   that balances. Any blocks that balance are right. Bad data is refused, with its reason. No sideways scroll, every control 44 px or more and
+   above the Check bar. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
+module.exports = async function (pg) {
+  const fails = [], oks = [];
+  const r = await pg.evaluate(async (stepSrc) => {
+    const out = { bad: [], seen: {}, did: {} }, sleep = ms => new Promise(x => setTimeout(x, ms)), step = (0, eval)('(' + stepSrc + ')');
+    for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
+    if (!OBK.types.balance) { out.bad.push('balance did not join the Activity Kit'); return out; }
+    const B = o => Object.assign({ type: 'balance' }, o);
+    /* bad data, each refused for its own reason */
+    [[B({ left: [8], right: [3, 5], pool: [1, 2] }), /exactly one \? cup/], [B({ left: ['?'], right: ['?'], pool: [1, 2] }), /exactly one \? cup/],
+     [B({ left: [8], right: [3, '?'], pool: [1] }), /pool is 2-6/], [B({ left: [8], right: [3, '?'], pool: [1, 2, 3, 4, 5, 6, 7] }), /pool is 2-6/],
+     [B({ left: [8], right: [9, '?'], pool: [1, 2] }), /already as heavy/], [B({ left: [8], right: [3, '?'], pool: [1, 3] }), /no blocks in the pool/],
+     [B({ left: [21], right: ['?'], pool: [1, 2] }), /1-4 weights/], [B({ left: [], right: ['?'], pool: [1, 2] }), /1-4 weights/], [B({ left: [8.5], right: ['?'], pool: [1, 2] }), /1-4 weights/],
+     [B({ left: [20, 20, 20, 10], right: ['?', 20, 20], pool: [10, 20] }), /60 or less/], [B({ left: [8], right: [3, '?'], pool: [5, 1], eq: 'yes' }), /eq is true or false/]]
+      .forEach(([d, re]) => { const e = OBK.err(d, 'B23'); if (!re.test(e)) out.bad.push('bad data not refused for its reason (want ' + re + '): ' + (e || 'accepted') + ' ' + JSON.stringify(d)); });
+    const G = [B({ left: [8], right: [3, '?'], pool: [2, 4, 5, 6], say: '8 = 3 + ?. Make both sides the same, then Check.' }),   /* a long say, as real lessons have, must still fit above Check */
+       B({ left: ['?', 4], right: [10], pool: [3, 6, 7] }), B({ left: [5, 4], right: [2, '?'], pool: [3, 4, 6] }),
+      B({ left: [12], right: ['?'], pool: [5, 7, 9, 2] }), B({ left: [6, 6], right: [5, '?'], pool: [1, 2, 4, 8], eq: false }), B({ left: ['?'], right: [9, 6], pool: [10, 5, 4, 1] })];
+    G.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
+    /* the rules themselves: any blocks that balance are right; a wrong Check tips to the heavier side and says why, without moving while he works */
+    { const d = B({ left: [7], right: ['?'], pool: [3, 4, 7] }), s = OBK.init(d);
+      OBK.tap(d, s, 'blk', '0'); if (s.tilt) out.bad.push('the scale moved while he worked (before Check)');
+      OBK.tap(d, s, 'blk', '1'); if (!OBK.judge(d, s).ok) out.bad.push('3 and 4 balance 7 but were marked wrong (any blocks that balance are right)'); }
+    { const d = B({ left: [7], right: ['?'], pool: [3, 4, 9] }), s = OBK.init(d); OBK.tap(d, s, 'blk', '0'); const j = OBK.judge(d, s);
+      if (j.ok || s.tilt !== -1 || !/left side went down/.test(j.msg) || !/needs more/.test(j.msg)) out.bad.push('too little in the cup: the left side must go down and the message must say the cup needs more (got ' + s.tilt + ', "' + j.msg + '")');
+      OBK.tap(d, s, 'out', '0'); OBK.tap(d, s, 'blk', '2'); const j2 = OBK.judge(d, s);
+      if (j2.ok || s.tilt !== 1 || !/Take something out/.test(j2.msg)) out.bad.push('too much in the cup: the right side must go down and the message must say take something out (got "' + j2.msg + '")'); }
+    /* in the real player, at this screen size */
+    const hiddenUnder = (els) => { const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight);
+      const ft = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+      const bad = els.filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.bottom > ft + 1; }); if (phone) scrollTo(0, 0); return bad; };
+    const app = document.getElementById('app'), FIX = 'MATH.OPS.L02.09', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
+    const base = { band: 'B23', pic: '⚖️', today: 'Kit test lesson', why: 'Testing the balance.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
+    const cloze = { type: 'cloze', t: 'Equal means the ___ on both sides.', o: ['same', 'most'], a: 'same' }, order = { type: 'order', steps: ['Look at both sides.', 'Fill the cup.', 'Check.'] };
+    for (let i = 0; i < G.length; i++) {
+      ONE_BITE[FIX] = Object.assign({}, base, { do: [Object.assign({}, G[i]), Object.assign({}, cloze)], your: [Object.assign({}, G[(i + 1) % G.length]), Object.assign({}, order), Object.assign({}, cloze)] });
+      A.overlay = null; A.play = null; A.res = null; SRV.token = 't'; SRV.states = {}; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.view = 'hub'; render();
+      await sleep(15); startMission('MATH', FIX, 'skill'); await sleep(20);
+      const p = A.play; if (!p || !p.ob) { out.bad.push('the made-up lesson did not open'); break; }
+      let n = 0, err = '', lastSig = '', wrongs = 0;
+      while (A.view === 'play' && A.play === p && n++ < 400) {
+        const st = p.ob.stage;
+        if (st === 'do' || st === 'your') { const k = p.ob.kit, d = k.acts[k.i], s0 = k.s;
+          if (d.type === 'balance') { const sig = st + k.i + ':' + s0.cup.join(',') + ':' + s0.tilt;
+            if (sig !== lastSig) { lastSig = sig; await sleep(30); out.seen[(d.left.indexOf('?') >= 0 ? 'left' : 'right')] = 1;
+              if (document.documentElement.scrollWidth > innerWidth + 1) { err = 'scrolls sideways at ' + innerWidth + ' px'; break; }
+              const ctl = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => el.getBoundingClientRect().width > 0);
+              const small = ctl.filter(el => { const b = el.getBoundingClientRect(); return Math.min(b.width, b.height) < 44; });
+              if (small.length) { err = 'a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
+              const under = hiddenUnder(ctl); if (under.length) { err = 'a control is under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
+              if (d.eq !== false && !app.querySelector('.cka-bal-eq')) { err = 'the number sentence is missing'; break; }
+              if (d.eq === false && app.querySelector('.cka-bal-eq')) { err = 'eq:false still shows the number sentence'; break; } }
+            /* in "do": one wrong Check (it must tip and teach), and in the first lesson a second one (it must show a way that balances) */
+            const sum = a => a.reduce((t, x) => t + (x === '?' ? 0 : +x), 0), qL = d.left.indexOf('?') >= 0, need = sum(qL ? d.right : d.left) - sum(qL ? d.left : d.right);
+            const cup = () => s0.cup.reduce((t, j) => t + d.pool[j], 0), wantWrong = st === 'do' && !s0.over && wrongs < (i === 0 ? 2 : 1);
+            if (wantWrong) { const before = s0.misses;
+              if (!s0.cup.length || cup() === need) { while (s0.cup.length) { app.querySelector('[data-obk=out]').click(); await sleep(3); }
+                const j = d.pool.findIndex(x => x !== need); if (j < 0) { err = 'no wrong block to try'; break; } app.querySelector('[data-obk=blk][data-k="' + j + '"]').click(); await sleep(5); }
+              const cb = app.querySelector('.ob-foot [data-obk=check]:not([disabled])'); if (!cb) { err = 'no Check after putting a block in the cup'; break; } cb.click(); await sleep(15); wrongs++;
+              if (s0.misses <= before) { err = 'a wrong Check was not counted'; break; }
+              if (s0.solved) { out.did.solved = 1; if (cup() !== need) { err = 'after two wrong Checks the cup does not show a way that balances'; break; } }
+              else { await sleep(600); const heavy = cup() > need ? (qL ? 'l' : 'r') : (qL ? 'r' : 'l'), y = c => { const e = app.querySelector('.cka-bal-hang.' + c + ' .cka-bal-pan'); return e ? e.getBoundingClientRect().top : 0; };
+                if (!(y(heavy) > y(heavy === 'l' ? 'r' : 'l') + 8)) { err = 'after a wrong Check the heavier side did not go down on screen'; break; }
+                if (!/^Look/.test(s0.msg || '')) { err = 'the wrong Check does not say what to look at (got "' + s0.msg + '")'; break; } out.did.tip = 1; }
+              continue; }
+            const a = step(false); if (/^no |unknown|balance:/.test(a || '')) { err = st + ' ' + (k.i + 1) + ': ' + a; break; }
+            await sleep(3); continue; }
+          const a = step(false); if (/^no |unknown/.test(a || '')) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; } await sleep(3); continue; }
+        if (st !== 'q') { const o = app.querySelector('[data-ob=rpick]:not([disabled])'); if (o) { const q = p.ob.bite.ready[p.ob.ri]; app.querySelector('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]').click(); await sleep(3); continue; }
+          const go = app.querySelector('.ob-foot .ob-go'); if (!go) { err = st + ': no forward button'; break; } go.click(); await sleep(3); continue; }
+        const it = p.items[p.i]; p.shownAt = 0; p.cool = 0; if (it.t === 'write') p.text = new Array((it.min || 5) + 2).join('word ');
+        answer(it.t === 'num' ? String(it.a) : it.t === 'write' ? p.text : it.correct); await sleep(2); next(); await sleep(2); }
+      if (!err && !(A.st.skills[FIX] && A.st.skills[FIX].m)) err = 'the lesson did not reach "mastered" (stage ' + (A.play && A.play.ob && A.play.ob.stage) + ')';
+      if (err) out.bad.push('lesson ' + (i + 1) + ': ' + err);
+    }
+    if (keep) ONE_BITE[FIX] = keep; else delete ONE_BITE[FIX]; window.OB_LIVE = prev; A.overlay = null; A.play = null; A.view = 'hub'; render();
+    return out;
+  }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
+  r.bad.forEach(b => fails.push('balance: ' + b));
+  const missing = ['left', 'right'].filter(k => !r.seen[k]).map(k => 'the ? cup on the ' + k).concat(['tip', 'solved'].filter(k => !r.did[k]).map(k => 'the ' + k + ' step'));
+  if (missing.length) fails.push('balance: never played: ' + missing.join(', '));
+  if (!fails.length) oks.push('balance: the ? cup on either side plays by tap to "mastered"; the scale stays still while he works, a wrong Check tips to the heavier side and says why, two wrong Checks show a way that balances; any blocks that balance are right; bad data refused for its reason');
+  return { fails, oks };
+};
