@@ -91,7 +91,7 @@ module.exports = async function (pg, shots) {
       orgMountain: [{ type: 'organizer', shape: 'mountain', cards: ['Avi loses his siddur.', 'He looks everywhere.', 'Shloimy finds it in the car.', 'Avi says thank you.'] }, null, 'org'],
       orgOneRow: [{ type: 'organizer', shape: 'compare', cols: ['Only the paper', 'Both', 'Only Avi'], rows: [''], cards: ['They walked for miles', 'They were out all night', 'They stayed put'], extra: ['They blew whistles', 'Moshe felt better'] }, null, 'org'],
       orgPage: [{ type: 'organizer', shape: 'page', img: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'],
-      edit: [{ type: 'edit', hear: 'Yesterday Avi bringed his siddur.', t: 'Yesterday Avi bringed his siddur to shul. We singed zemiros.', fix: [{ at: 'bringed', to: 'brought', o: ['brang', 'bring'], why: 'Bring changes: brought.' }, { at: 'singed', to: 'sang', o: ['sung'], hint: 'Sing is like swim.' }] }, null, 'ed'],
+      edit: [{ type: 'edit', hear: 'Yesterday Avi bringed a siddur.', t: 'Yesterday Avi bringed a siddur to shul. We swimmed a lap.', fix: [{ at: 'bringed', to: 'brought', o: ['brang', 'bring'], why: 'Bring changes: brought.' }, { at: 'swimmed', to: 'swam', o: ['swum'], hint: 'Swim is like sing.' }] }, null, 'ed'],
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
       fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
       fbarCut: [{ type: 'fbar', cut: 4, a: 1, shape: 'pie' }, null, 'fb'], fbarEq: [{ type: 'fbar', eq: [1, 2], d: 4 }, null, 'fb'], fbarShade: [{ type: 'fbar', d: 6, a: 4 }, null, 'fb'] };
@@ -166,7 +166,7 @@ module.exports = async function (pg, shots) {
             if (document.documentElement.scrollWidth > innerWidth + 1) { err = d.type + ': scrolls sideways at ' + innerWidth + ' px'; break; }
             const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
             if (small.length) { err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ')'; break; }
-            if (d.type === 'edit') { const hid = [...app.querySelectorAll('.cke-w[data-obk=w]')].filter(el => el.textContent.length > 3).find(el => { const r = el.getBoundingClientRect(); return [r.left + 3, r.right - 3].some(x => { const h = document.elementFromPoint(x, r.top + r.height / 2); return h && h.closest('.cke-w') && h.closest('.cke-w') !== el; }); });
+            if (d.type === 'edit') { const hid = [...app.querySelectorAll('.cke-w[data-obk=w]')].filter(el => el.textContent.length > 3).find(el => { const r = el.getBoundingClientRect(); return [r.left + 1, r.right - 1].some(x => { const h = document.elementFromPoint(x, r.top + r.height / 2); return h && h.closest('.cke-w') && h.closest('.cke-w') !== el; }); });
               if (hid) { err = 'edit: the edge of "' + hid.textContent + '" is covered by the word next to it (a tap there hits the wrong word)'; break; } }
           if (d.type === 'organizer') out.shapes = Object.assign(out.shapes || {}, { [d.shape]: 1 });
             const shotKey = d.type === 'organizer' ? 'organizer-' + d.shape : d.type;
