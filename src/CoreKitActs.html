@@ -583,7 +583,7 @@
     var ac = tw && (f === 'left' || f === 'right') ? [dm[1], dm[0]] : dm, lab = sized ? '<span class="s3-lab">' + ac[0] + ' × ' + ac[1] + '</span>' : '';   /* the open net reads across × down */
     var from = key && s.tf[key] != null ? s.tf[key] : to;
     return '<div class="s3-face pr-' + S3_PAIR[f] + (lit ? ' lit' : '') + (glow ? ' glow' : '') + (s.bad === f ? ' s3-bad' : '') + (hint ? ' obk-pulse' : '') +
-      '" data-obk="face" data-k="' + f + '" role="button" tabindex="0" aria-label="' + E(S3_NAME[f] + ', ' + dm[0] + ' by ' + dm[1] + ' squares') + '"' + (S3_DELAY[f] && s.opening ? ' data-s3d="' + S3_DELAY[f] + '"' : '') +
+      '" data-obk="face" data-k="' + f + '" role="button" tabindex="0" aria-label="' + E(S3_NAME[f] + ', ' + ac[0] + ' by ' + ac[1] + ' squares') + '"' + (S3_DELAY[f] && s.opening ? ' data-s3d="' + S3_DELAY[f] + '"' : '') +
       (key ? ' data-s3k="' + key + '" data-s3to="' + to + '"' : '') + ' style="' + sty + ';transform:' + (key ? from : to) + '">' +
       '<span class="s3-side a">' + lab + '</span><span class="s3-side b">' + lab + '</span>' + (kids || '') + '</div>'; }
   function s3Pos(w, h, l, t, o) { return 'width:' + px(w) + ';height:' + px(h) + ';left:' + px(l) + ';top:' + px(t) + (o ? ';transform-origin:' + o : ''); }
@@ -597,7 +597,7 @@
     var inner = '<div class="s3-model"' + s3Tf(s, 'model', flat ? 'translate3d(0px,' + px(-H / 2) + ',' + px(D / 2) + ')' : 'translate3d(0px,0px,0px)') + '>' +
       '<div class="s3-table" style="' + s3Pos(T2, T2, -T2 / 2, -T2 / 2) + ';transform:translateY(' + px(H / 2 + 2) + ') rotateX(90deg)"></div>' +
       F('bottom', s3Pos(L, D, -L / 2, -D / 2), '', 'translateY(' + px(H / 2) + ') rotateX(90deg)', kids) + '</div>';
-    var open = d.task === 'unfold' && !flat ? '<div class="s3-acts"><button type="button" class="obk-btn' + (c.hint ? ' obk-pulse' : '') + '" data-obk="open">Open the box</button></div>' : '';
+    var open = d.task === 'unfold' && !flat ? '<div class="s3-acts"><button type="button" class="obk-btn" data-obk="open">Open the box</button></div>' : '';
     return s3Stage(d, s, inner, 'A ' + d.l + ' by ' + d.w + ' by ' + d.h + ' box' + (flat ? ', opened flat into its net' : ''), c, open); };
   S3.boxTap = function (d, s, a, k, c) {
     if (a === 'open' && d.task === 'unfold' && s.step !== 'twin') { s.fold = { front: 0, back: 0, left: 0, right: 0, top: 0 }; s.opening = 1; s.step = 'twin'; s.rx = -74; s.ry = 0;
@@ -618,7 +618,7 @@
     if (k === S3_TWIN[s.glow]) { s.lit[k] = 1; s.lit[s.glow] = 1; s.note = 'Yes! Both are *' + g[0] + ' × ' + g[1] + '*. Twins!'; return 'ok'; }
     s.bad = k; s.msg = s.keep = 'Look again: the glowing face is ' + g[0] + ' by ' + g[1] + ' squares. Find the other face that size.'; return 'bump'; };
 
-  /* volume: a glass box (fill) or a bare floor (make); rows of cubes cover the floor, then whole layers stack */
+  /* volume: a bare floor; rows of cubes cover it, then whole layers stack */
   S3.volume = function (d, s, c) { var U = s3U(d), L = d.l * U, D = d.w * U, top = 5 * U, y0 = -top / 2, T2 = Math.max(L, D) * 3;
     var h = '<div class="s3-table" style="' + s3Pos(T2, T2, -T2 / 2, -T2 / 2) + ';transform:translateY(' + px(top / 2 + 2) + ') rotateX(90deg)"></div>' +
       '<div class="s3-floor" style="' + s3Pos(L, D, -L / 2, -D / 2) + ';transform:translateY(' + px(top / 2 + 1) + ') rotateX(90deg)"></div>';
@@ -627,8 +627,8 @@
     var html = s3Stage(d, s, h, 'A floor ' + d.l + ' by ' + d.w + ' with ' + s.layers + ' layers and ' + s.rows + ' rows of cubes', c);
     var cap = 6, b = function (act, txt, lab, off, pulse) { return '<button type="button" class="obk-btn' + (pulse ? ' obk-pulse' : '') + '" data-obk="' + act + '" aria-label="' + lab + '"' + (off ? ' disabled' : '') + '>' + txt + '</button>'; };
     var floor = s.layers === 0;
-    return html + '<div class="s3-ctl">' + (floor ? b('row', '+ a row of ' + d.l, 'Add a row of ' + d.l + ' cubes', false, c.hint)
-      : b('layer', '+ a layer', 'Add a layer of ' + d.l * d.w + ' cubes', s.layers >= cap, (c.hint || s.misses > 0) && s.layers * d.l * d.w < d.v)) +
+    return html + '<div class="s3-ctl">' + (floor ? b('row', 'Add a row', 'Add a row of ' + d.l + ' cubes', false, c.hint)
+      : b('layer', 'Add a layer', 'Add a layer of ' + d.l * d.w + ' cubes', s.layers >= cap, (c.hint || s.misses > 0) && s.layers * d.l * d.w < d.v)) +
       b('less', 'Take one off', 'Take the last row or layer off', !s.rows && !s.layers, (c.hint || s.misses > 0) && s.layers * d.l * d.w > d.v) + '</div>'; };
   S3.volumeTap = function (d, s, a, k, c) { var per = d.l * d.w, tot = function (n) { return c.guided ? ' = *' + n * per + ' cubes*.' : ' cubes.'; };
     if (a === 'row') { if (s.layers) return; s.rows++; s.newKey = 'r' + s.rows;
@@ -651,15 +651,16 @@
     html = s3Stage(d, s, '<div class="s3-model" style="transform:translate3d(' + px(-0.6 * U) + ',' + px(phone ? -1.5 * U : S3.trades(d, s, c) ? -0.8 * U : 1.5 * U) + ',0px)">' + h + '</div>',
       pl(s.h, 'hundred', 'hundreds') + ', ' + pl(s.t, 'ten', 'tens') + ' and ' + pl(s.o, 'one', 'ones'), c, S3.trades(d, s, c), guide);
     var want = { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 };
-    html += '<div class="s3-places">' + S3_PL.map(function (p) { var n = s[p[0]], hp = (c.hint || s.misses > 0) && n !== want[p[0]] && !(p[0] === 'o' && s.o >= 10) && !(p[0] === 't' && s.t >= 10);
+    html += '<div class="s3-places">' + S3_PL.map(function (p) { var n = s[p[0]], hp = (c.hint || s.misses > 0) && s.o < 10 && s.t < 10 && n !== want[p[0]];   /* with 10 or more in a place, only the trade button pulses */
       return '<div class="s3-pl s3-pl-' + p[0] + '"><b>' + p[1] + '</b><span class="n">' + n + '</span><span class="pm">' +
         '<button type="button" class="obk-btn s3-pm' + (hp && n > want[p[0]] ? ' obk-pulse' : '') + '" data-obk="rm" data-k="' + p[0] + '" aria-label="Take away ' + p[2] + '"' + (n ? '' : ' disabled') + '>−</button>' +
         '<button type="button" class="obk-btn s3-pm' + (hp && n < want[p[0]] ? ' obk-pulse' : '') + '" data-obk="add" data-k="' + p[0] + '" aria-label="Add ' + p[2] + '"' + (n >= p[3] ? ' disabled' : '') + '>+</button></span></div>'; }).join('') + '</div>';
     return html; };
   /* trade and break sit on the mat itself (bottom of the stage), so they never fall under the Check bar */
   S3.trades = function (d, s, c) { var tb = '', bt = function (a, k, txt, lab, pulse) { return '<button type="button" class="obk-btn' + (pulse ? ' obk-pulse' : '') + '" data-obk="' + a + '" data-k="' + k + '" aria-label="' + lab + '">' + txt + '</button>'; };
-    if (s.o >= 10 && s.t < 19) tb += bt('trade', 'o', 'Trade 10 ones', 'Trade 10 ones for a ten', c.hint);
-    if (s.t >= 10 && s.h < 9) tb += bt('trade', 't', 'Trade 10 tens', 'Trade 10 tens for a hundred', c.hint);
+    var hx = c.hint || s.misses > 0;
+    if (s.o >= 10 && s.t < 19) tb += bt('trade', 'o', 'Trade 10 ones', 'Trade 10 ones for a ten', hx);
+    if (s.t >= 10 && s.h < 9) tb += bt('trade', 't', 'Trade 10 tens', 'Trade 10 tens for a hundred', hx && !(s.o >= 10 && s.t < 19));
     var one = (W.innerWidth || 800) < 600;   /* on a phone the mat is small: one button at a time, trades first */
     if (d.brk && s.t > 0 && s.o <= 9 && !(one && tb)) tb += bt('break', 't', 'Break a ten', 'Break a ten into 10 ones');
     if (d.brk && s.h > 0 && s.t <= 9 && !(one && tb)) tb += bt('break', 'h', 'Break a hundred', 'Break a hundred into 10 tens');
@@ -677,7 +678,7 @@
       if (d.model === 'box') { if (!s3Int(d.l, 1, 6) || !s3Int(d.w, 1, 6) || !s3Int(d.h, 1, 6)) return 'box needs l, w and h: whole numbers from 1 to 6';
         if (d.task !== 'faces' && d.task !== 'unfold') return 'box task must be faces or unfold';
         if (d.l === d.w || d.w === d.h || d.l === d.h) return 'l, w and h must all be different, so each face has exactly one twin';
-        var mn = Math.min(d.l, d.w, d.h), u = d.task === 'unfold' ? Math.min(300 / (d.l + 2 * d.h), 250 / (2 * d.w + 2 * d.h)) : 250 * 0.62 / Math.sqrt(d.l * d.l + d.w * d.w + d.h * d.h);
+        var mn = Math.min(d.l, d.w, d.h), u = d.task === 'unfold' ? 0.96 * Math.min(210 / (d.l + 2 * d.h), 250 / (2 * d.w + 2 * d.h)) : 190 / Math.sqrt(d.l * d.l + d.w * d.w + d.h * d.h);   /* the stage on a 390 px phone */
         if (mn * u < 44) return 'the box is too thin to tap on a phone: make its smallest side bigger, or the others smaller';
         if (d.glow != null && d.task !== 'unfold') return 'glow is only for the unfold task';
         if (d.glow != null && !Object.prototype.hasOwnProperty.call(S3_PAIR, d.glow)) return 'glow must be front, back, left, right, top or bottom';
@@ -724,8 +725,8 @@
       if (v === d.n && s.o < 10 && s.t < 10) return { ok: true };
       if (v === d.n) return { ok: false, soft: true, msg: 'Yes, that is ' + d.n + '! Now look: ' + (s.o >= 10 && s.t < 19 ? 'trade 10 ones for 1 ten.' : s.t >= 10 && s.h < 9 ? 'trade 10 tens for 1 hundred.' : 'make each place 9 or less.') };
       if (s.o < 10 && s.t < 10) { var w2 = { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 }, P = S3_PL.filter(function (p) { return s[p[0]] !== w2[p[0]]; })[0];
-        return { ok: false, msg: 'Look at the ' + P[1].toLowerCase() + ': ' + d.n + ' needs ' + w2[P[0]] + '. You have ' + s[P[0]] + '.' }; }
-      return { ok: false, msg: v < d.n ? 'Not enough yet. Look at the hundreds, then the tens, then the ones.' : 'Too many. Look at each place and take some away.' }; },
+        return { ok: false, msg: 'Look at your ' + P[1].toLowerCase() + '. How many ' + P[1].toLowerCase() + ' are in ' + d.n + '?' }; }
+      return { ok: false, msg: s.o >= 10 && s.t < 19 ? 'Look: you have ' + s.o + ' ones. Trade 10 ones for a ten first.' : 'Look: you have ' + s.t + ' tens. Trade 10 tens for a hundred first.' }; },
     solve: function (d, s) { s.bad = ''; s.newKey = '';
       if (d.model === 'box') { S3_FACES.forEach(function (f) { s.lit[f] = 1; }); s.sel = ''; s.note = 'Each face has a *twin*: the same size, on the other side.';
         if (d.task === 'unfold') { s.fold = { front: 0, back: 0, left: 0, right: 0, top: 0 }; s.step = 'twin'; s.rx = -74; s.ry = 0; } }
@@ -745,7 +746,7 @@
           if (lo > ft - 6 && cur > mn) { var nh = Math.max(mn, cur - (lo - ft + 10) / sc); if (nh >= cur) return; s.fitK = nh / h0; st.style.height = Math.round(nh) + 'px'; st.querySelector('.s3-fit').style.transform = 'scale(' + s.fitK + ')'; } } } catch (x) {} };
       if (d.model !== 'box') { fit(); setTimeout(fit, 60); setTimeout(fit, 300); }   /* the box has nothing under it, and its faces must stay 44 px */
       var g = null, dragged = false;
-      st.addEventListener('pointerdown', function (e) { g = { x: e.clientX, y: e.clientY, rx: s.rx, ry: s.ry, id: e.pointerId }; dragged = false; });
+      st.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('button')) return; g = { x: e.clientX, y: e.clientY, rx: s.rx, ry: s.ry, id: e.pointerId }; dragged = false; });
       st.addEventListener('pointermove', function (e) { if (!g || e.pointerId !== g.id) return; var dx = e.clientX - g.x, dy = e.clientY - g.y;
         if (!dragged && dx * dx + dy * dy < 64) return; if (!dragged) { dragged = true; try { st.setPointerCapture(g.id); } catch (x) {} cam.classList.add('s3-free'); }
         s.ry = Math.round(g.ry + dx * 0.45); s.rx = Math.round(Math.max(-80, Math.min(70, g.rx - dy * 0.45))); cam.style.transform = s3Cam(s); s.tf.cam = s3Cam(s); });

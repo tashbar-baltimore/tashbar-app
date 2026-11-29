@@ -4,7 +4,7 @@
    matching picture and note. Bad data is refused (equal sides, a start that is already the answer...). The arrows and a drag turn the model, and a drag
    is never taken as a tap; the advice after a miss stays while he turns. No sideways scroll; every control is 44 px or more and above the Check bar
    without scrolling, at both sizes; every face, turned toward him, is 44 px or more on screen and is the thing under his finger; Enter on a face works
-   and keeps focus; a right number that still needs a trade is a nudge, not a miss; with reduce-motion nothing animates. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
+   and keeps focus; a right number that still needs a trade is a nudge, not a miss; with reduce-motion the box opens with no animation. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
 module.exports = async function (pg) {
   const fails = [], oks = [];
   const r = await pg.evaluate(async (stepSrc) => {
@@ -16,11 +16,13 @@ module.exports = async function (pg) {
       { type: 'scene3d', model: 'box', l: 4, w: 3, h: 2, task: 'unfold', glow: 'bottom' }, { type: 'scene3d', model: 'volume', l: 3, w: 2, v: 7, task: 'make' },
       { type: 'scene3d', model: 'volume', l: 3, w: 2, h: 2, task: 'fill' }, { type: 'scene3d', model: 'volume', l: 2, w: 1, v: 14, task: 'make' },
       { type: 'scene3d', model: 'blocks', n: 1000 }, { type: 'scene3d', model: 'blocks', n: 40, start: { o: 25 } }, { type: 'scene3d', model: 'blocks', n: 243, start: { h: 2, t: 4, o: 3 } },
-      { type: 'scene3d', model: 'volume', l: 3, w: 2, v: 6, task: 'make' }, { type: 'scene3d', model: 'volume', l: 1, w: 1, v: 3, task: 'make' }, { type: 'scene3d', model: 'box', l: 4, w: 3, h: 2, task: 'unfold', glow: 'constructor' }];
+      { type: 'scene3d', model: 'volume', l: 3, w: 2, v: 6, task: 'make' }, { type: 'scene3d', model: 'volume', l: 1, w: 1, v: 3, task: 'make' }, { type: 'scene3d', model: 'box', l: 4, w: 3, h: 2, task: 'unfold', glow: 'constructor' },
+      { type: 'scene3d', model: 'box', l: 4, w: 2, h: 3, task: 'unfold' }, { type: 'scene3d', model: 'box', l: 5, w: 2, h: 3, task: 'unfold' }];
     bad.forEach(d => { if (!OBK.err(d, 'E45')) out.bad.push('bad data was not refused: ' + JSON.stringify(d)); });
     const A3 = [{ type: 'scene3d', model: 'box', l: 4, w: 3, h: 2, task: 'faces' }, { type: 'scene3d', model: 'box', l: 4, w: 3, h: 2, task: 'unfold', glow: 'left' },
       { type: 'scene3d', model: 'volume', l: 3, w: 2, v: 18, task: 'make' }, { type: 'scene3d', model: 'blocks', n: 350, start: { h: 2, t: 15, o: 0 } },
-      { type: 'scene3d', model: 'blocks', n: 124, start: { h: 1, t: 3, o: 0 }, brk: true }, { type: 'scene3d', model: 'volume', l: 4, w: 1, v: 8, task: 'make' }, { type: 'scene3d', model: 'box', l: 5, w: 3, h: 2, task: 'unfold', glow: 'top' }];
+      { type: 'scene3d', model: 'blocks', n: 124, start: { h: 1, t: 3, o: 0 }, brk: true }, { type: 'scene3d', model: 'volume', l: 4, w: 1, v: 8, task: 'make' }, { type: 'scene3d', model: 'box', l: 5, w: 3, h: 2, task: 'unfold', glow: 'top' },
+      { type: 'scene3d', model: 'blocks', n: 243, start: { h: 1, t: 13, o: 3 } }];
     A3.forEach(d => { const e = OBK.err(d, 'E45'); if (e) out.bad.push('good data was refused: ' + e); });
     const app = document.getElementById('app'), FIX = 'MATH.PV.L03.02', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
     const base = { band: 'B23', pic: '🧊', today: 'Kit test lesson', why: 'Testing the 3D models.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
@@ -47,7 +49,7 @@ module.exports = async function (pg) {
               const tu = [...app.querySelectorAll('[data-obk=turn]')].map(el => el.getBoundingClientRect());
               if (tu.some((a, x) => tu.some((b, y) => x < y && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom))) { err = tag + ': the turn arrows overlap'; break; }
               /* every face, turned toward him, is 44 px or more ON SCREEN and really under his finger */
-              if (d.model === 'box' && d.task === 'faces' && !out.did.reach) { const V = { front: [0, 0], back: [0, 180], right: [0, -90], left: [0, 90], top: [-80, 0], bottom: [70, 0] }   /* the views his arrows can reach (tilt -80 to 70) */, rx0 = k.s.rx, ry0 = k.s.ry;
+              if (d.model === 'box' && d.task === 'faces' && !out.did.reach) { const V = { front: [0, 0], back: [0, 180], right: [0, -90], left: [0, 90], top: [-80, 0], bottom: [70, 0] }   /* straight views of each face (tilt kept inside the arrows' -80 to 70) */, rx0 = k.s.rx, ry0 = k.s.ry;
                 for (const f of Object.keys(V)) { k.s.rx = V[f][0]; k.s.ry = V[f][1]; k.s.tf.cam = 'rotateX(' + k.s.rx + 'deg) rotateY(' + k.s.ry + 'deg)'; render(); await sleep(40);
                   const el = app.querySelector('.s3-face[data-k="' + f + '"]'), b = el.getBoundingClientRect();
                   if (Math.min(b.width, b.height) < 44) { err = tag + ': the ' + f + ' face is only ' + Math.round(Math.min(b.width, b.height)) + ' px on screen when turned toward him'; break; }
@@ -87,7 +89,8 @@ module.exports = async function (pg) {
               if (d.model === 'volume' && (s0.layers * d.l * d.w !== d.v || note.indexOf(String(d.v)) < 0)) { err = 'volume: after two misses the picture or note does not show ' + d.v + ' cubes (note "' + note + '")'; break; }
               if (d.model === 'blocks' && (s0.h * 100 + s0.t * 10 + s0.o !== d.n || s0.t > 9 || s0.o > 9 || note.indexOf(String(d.n)) < 0)) { err = 'blocks: after two misses the picture or note does not show ' + d.n + ' (note "' + note + '")'; break; }
               out.did['solved-' + d.model] = 1; }
-            else { const m = s0.msg || '', need = d.model === 'box' ? /\d by \d/ : d.model === 'volume' ? new RegExp('each layer has ' + d.l * d.w) : /look at/i;
+            else { const m = s0.msg || '', need = d.model === 'box' ? /\d by \d/ : d.model === 'volume' ? new RegExp('each layer has ' + d.l * d.w) : s0.o >= 10 || s0.t >= 10 ? /trade/i : /how many/i;
+              if (/trade/i.test(m) && d.model === 'blocks') out.did.tradeMiss = 1;
               if (!/look/i.test(m) || !need.test(m)) { err = d.model + ': the miss message does not say what to look at (got "' + m + '")'; break; } }
             /* the advice stays while he turns the box to follow it */
             if (d.model === 'box' && !s0.over && !out.did.keep) { app.querySelector('[data-obk=turn][data-k=l]').click(); await sleep(30); const nt = (app.querySelector('.s3-note') || {}).textContent || '';
@@ -129,7 +132,7 @@ module.exports = async function (pg) {
     if (rm) r.bad.push(rm); } catch (e) { r.bad.push('reduce-motion check crashed: ' + String(e).slice(0, 200)); }
   try { await pg.emulateMedia({ reducedMotion: null }); } catch (e) {}
   r.bad.forEach(b => fails.push('scene3d: ' + b));
-  const missing = ['box:faces', 'box:unfold', 'volume:make', 'blocks:build'].filter(k => !r.seen[k]).concat(['turn', 'drag', 'brk', 'trade', 'solved-volume', 'solved-blocks', 'reach', 'keys', 'keep', 'later', 'net'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
+  const missing = ['box:faces', 'box:unfold', 'volume:make', 'blocks:build'].filter(k => !r.seen[k]).concat(['turn', 'drag', 'brk', 'trade', 'solved-volume', 'solved-blocks', 'reach', 'keys', 'keep', 'later', 'net', 'tradeMiss'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
   if (missing.length) fails.push('scene3d: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('scene3d (3D models): the box (face and twin; unfold to its net, find the twin), volume (build v cubes) and 3D blocks (trade, break) play by tap to "mastered"; arrows and drag turn it; misses say what to look at; two misses show the answer; bad data refused');
   return { fails, oks };

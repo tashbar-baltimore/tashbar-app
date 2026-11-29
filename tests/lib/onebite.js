@@ -66,7 +66,7 @@ function obkStep(wrong) {
         if (s.layers * per < d.v) return tap('layer'); if (s.layers * per > d.v) return tap('less'); return check(); }
       if (d.model === 'blocks') { const want = { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 };
         if (w && OBK.ready(d, s) && (s.h * 100 + s.t * 10 + s.o !== d.n || s.o >= 10 || s.t >= 10)) return check();
-        if (s.o >= 10) return tap('trade', 'o'); if (s.t >= 10) return tap('trade', 't');
+        if (s.o >= 10 && s.t < 19) return tap('trade', 'o'); if (s.t >= 10) return tap('trade', 't');
         for (const k of ['h', 't', 'o']) { if (s[k] < want[k]) return tap('add', k); if (s[k] > want[k]) return tap('rm', k); }
         return check(); }
       return 'unknown scene3d model ' + d.model; }
