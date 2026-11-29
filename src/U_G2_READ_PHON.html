@@ -173,7 +173,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'A *prefix* sits in front. The main word is the *base word*.', m: { type: 'tiles', w: ['re', 'fill'], hi: [0] }, act: { type: 'tiles', w: ['re', 'paint'], extra: ['un'], hear: 'repaint', say: 'Make the word for painting again.', how: ['Hear the front part first.', 'Then the base word.'] } },
       { t: 'Peel the *front* like a banana skin!', m: { type: 'move', t: 'Hold a pretend banana. Peel the front! Peel the back! Read the middle!' } },
-      { t: '*Pre* is a hint for *before*.', act: { type: 'listen', hear: 'Zeidy will prewash the bike. He will paint it. When does he wash it?', q: 'Zeidy will prewash the bike. He will paint it.', o: ['before he paints', 'after he paints'], a: 'before he paints', say: 'Listen, then pick *when* he washes it.', how: ['Peel off pre. What is left?', 'What does pre tell you?'], find: 'When does Zeidy wash the bike?' } },
+      { t: '*Pre* is a hint for *before*.', act: { type: 'listen', hear: 'Zeidy painted the bike. He had prewashed it. When did he wash it?', q: 'Zeidy painted the bike. He had prewashed it.', o: ['before he painted', 'after he painted'], a: 'before he painted', say: 'Listen, then pick *when* he washes it.', how: ['Peel off pre. What is left?', 'What does pre tell you?'], find: 'When does Zeidy wash the bike?' } },
       { t: '*Dis* is a hint for *not*. *Re* is a hint for *again*.', m: { type: 'scene', e: '🛞', t: 'Eli dislikes flat tires. Zeidy fills them again: refill!' } }],
     play: [
       { type: 'parts', parts: ['un', 'pack', 'ing'], roles: ['prefix', 'part', 'suffix'], extra: ['re'], mean: 'taking things out', q: 'Zeidy takes the tools out of the bag.', say: 'Build it: *prefix*, base word, then the ending.', how: ['The prefix goes first.', 'The base word sits in the middle.'] },
@@ -185,7 +185,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   L('READ.PHON.L03.18', {
     style: 'workshop',
     today: 'Hear a word and spell its pattern',
-    hook: { kind: 'challenge', pic: '✉️', m: { type: 'tiles', w: ['dge', 'tch', 'ies', 'pp'], hi: [0, 1, 2, 3] }, t: 'Shimon writes a *thank-you letter* to Dod Eli in Yerushalayim.', q: 'Can you help him spell the tricky words?', pay: 'You can! Hear it, think of the *pattern*, then spell.' },
+    hook: { kind: 'challenge', pic: '✉️', m: { type: 'tiles', w: ['dge', 'ies', 'pp'], hi: [0, 1, 2] }, t: 'Shimon writes a *thank-you letter* to Dod Eli in Yerushalayim.', q: 'Can you help him spell the tricky words?', pay: 'You can! Hear it, think of the *pattern*, then spell.' },
     learn: [
       { t: 'After a short vowel, the j sound is spelled *dge*.', m: { type: 'tiles', w: ['h', 'e', 'dge'], hi: [2] }, act: { type: 'trace', glyph: 'dge', say: 'Draw *dge* on the dots. Say the j sound.', how: ['Make the round d with its tall stick.', 'The g hangs low. End with a small e.'] } },
       { t: 'One last letter after a short vowel gets *doubled*.', act: { type: 'evidence', q: 'Shimon wrote three lines for Zeidy.', p: ['On Sunday, we went swimming.', 'Then we were eating lunch.', 'Dod Eli\'s note was coming.'], a: 0, look: 'a double letter before ing', say: 'Tap the sentence with a *double* letter before ing.', how: ['Find the word that ends in ing.', 'Look at the letters just before ing.'] } },
