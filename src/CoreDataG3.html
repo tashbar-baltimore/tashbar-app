@@ -49,8 +49,8 @@
       { t: 'Many make *one*! Squeeze them together.', m: { type: 'move', t: 'Wiggle all ten fingers: many! Squeeze them into one fist: one group!' } } ],
     play: [
       { type: 'write', q: 'Ezra\'s photo from the zoo bus', pic: '🚌', p: ['Twenty boys ride a bus to the zoo.', 'They learn together with Rabbi Abergel every day.'],
-        keys: [{ w: ['class', 'shiur', 'group'], tip: 'Use one word for all the boys who learn together.' }], traps: [{ w: ['class are', 'shiur are', 'class were', 'shiur were', 'class have', 'shiur have', 'group are', 'group were'], tip: 'One group is one thing. Say *is* or *was*, like one boy.' }],
-        min: 3, max: 10, caps: true, model: 'Our class rides a bus to the zoo.', say: 'Write one line. Use one word for all the boys.', how: ['Boys who learn together: one word names them all.', 'One group takes *is*, like one boy.'] },
+        keys: [{ w: ['class', 'shiur', 'group'], tip: 'Use one word for all the boys who learn together.' }, { w: ['is', 'was'], tip: 'Use *is*: one group is one thing.' }], traps: [{ w: ['class are', 'shiur are', 'class were', 'shiur were', 'class have', 'shiur have', 'group are', 'group were'], tip: 'One group is one thing. Say *is* or *was*, like one boy.' }],
+        min: 3, max: 7, caps: true, model: 'Our class is on the bus.', say: 'Write a short line with *is* about who rides the bus.', how: ['Boys who learn together: one word names them all.', 'One group takes *is*, like one boy.'] },
       { type: 'sort', bins: ['A whole group', 'Just one'], cards: [['choir (singers)', 0], ['shoe', 1], ['team', 0], ['cousin', 1], ['family', 0], ['bench', 1]],
         say: 'Sort each word: a whole group, or just one.', how: 'A group word names *many* as one thing.' },
       { type: 'evidence', mis: true, q: 'Shloimy wrote about the trip.', p: ['Our class is at the zoo.', 'A herd of cows is in the barn.', 'A crowd are at the gate.', 'My family is near the lions.'], a: 2, look: 'the mistake',
@@ -63,14 +63,14 @@
     learn: [
       { t: '*Himself* points back to the one who did it.', act: { type: 'parts', parts: ['him', 'self'], extra: ['his'], roles: ['part', 'part'], mean: 'Netanel fixed his collar himself!',
           say: 'Build the word that points back to Netanel.', how: ['One block names the boy.', 'One block says *self*.'] } },
-      { t: 'The *doer* is who did it. Two boys? Use *-selves*.', m: { type: 'scene', e: '👦 → himself   👦👦 → themselves', t: 'I → myself · you → yourself · he → himself · we → ourselves · Ari and Dovi (they) → themselves. Never hisself or theirselves!' } },
+      { t: 'The *doer* is who did it. Two boys? Use *-selves*.', m: { type: 'scene', e: '👦 → himself   👦👦 → themselves', t: 'I → myself. You → yourself. He → himself. We → ourselves. They → themselves. Never hisself or theirselves!' } },
       { who: { q: 'Ari and Dovi made ___ a snack.', o: [['Yossi', 'themselves'], ['Benny', 'theirselves']], a: 0, why: '*Theirselves* is not a real word. They → *themselves*.' } },
       { t: 'Its big name is *reflexive pronoun*. It points back!', m: { type: 'move', t: 'Pat your chest: I did it to myself! Now give yourself a hug!' } } ],
     play: [
       { type: 'tiles', w: ['Yaakov', 'and', 'I', 'dressed', 'ourselves', 'for Shabbos.'], extra: ['ourself', 'myself'], say: 'Build it. Yaakov and I got dressed.', how: 'Yaakov and I are *we*. We point back with -selves.' },
       { type: 'match', pairs: [['Moshe and I', 'ourselves'], ['I', 'myself'], ['you', 'yourself']], say: 'Match each doer to its -self word.', how: 'Find who did it first. Then find the word that points back.' },
-      { type: 'write', q: 'What did you do by yourself today?', pic: '🛏️',
-        keys: [{ w: ['myself'], tip: 'You are *I*. Which -self word goes with I?' }], traps: [{ w: ['meself', 'hisself', 'mineself'], tip: 'Say *myself*: I did it myself.' }],
+      { type: 'write', q: 'Your morning', pic: '🛏️',
+        keys: [{ w: ['myself'], tip: 'You are *I*. Which -self word goes with I?' }], traps: [{ w: ['meself', 'hisself', 'mineself'], tip: 'Say *myself*: I did it myself.' }, { w: ['my self'], tip: 'Write it as one word: *myself*.' }, { w: ['myself made', 'myself did', 'myself got', 'myself put', 'myself tied'], tip: 'Start with *I*: I made it myself.' }],
         min: 3, max: 12, caps: true, model: 'I made my bed by myself.', say: 'Write one thing you did all by yourself.', how: ['Start with I.', 'End with a word that points back to you.'] } ],
     done: 'It points back to the doer: a *reflexive pronoun*. Myself, himself, *themselves*!',
     one: 'A -self word points back to the doer: I-myself, he-himself, we-ourselves, they-themselves.' });
