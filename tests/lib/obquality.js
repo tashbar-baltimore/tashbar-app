@@ -26,6 +26,21 @@
      hookrepeat the same hook kind as the lesson before it in its set (same subject and level, in lesson order)
      hookmix    one hook kind is more than a third of a set's hooks (sets of 4 or more)
    and kinds, repeat, mistake (in Try it 1-3), typing, say, song (a chant or move card), why, teach (a learn card) and bite as above.
+   ROUND 2 (HoS 2026-11-29: "no repetition, no routine, not so much judging; boys learning and producing; constant variety; every screen should
+   look different"; docs/lesson-redesign/DESIGN.md, "Round 2"). A new-shape lesson that names its lesson style (style: one of R2_STYLES) is a
+   Round 2 lesson. It is checked by the rules above EXCEPT that "Who's right?" becomes optional (at most one) and the mistake activity is no
+   longer required, and ALSO by:
+     style      a lesson style from R2_STYLES
+     judge      judging screens (a "Who's right?" card plus mistake activities, mis:true) at most 1
+     kinds2     no activity kind twice in Try it
+     sortmatch  sort and match together at most 1 screen (learn and Try it)
+     make       at least 2 screens where he makes something (R2_MAKE kinds, learn or Try it)
+     visual     at least one learn card with a picture model (m) or a model he works with (R2_VISUAL kinds)
+   and, across its set (Round 2 lessons of the same subject and level, in lesson order):
+     stylerepeat  the same style as the lesson before;  stylemix  a set of 4+ uses fewer than 4 styles
+     firstrepeat  Try it starts with the same kind as the lesson before;  orderrepeat  the same Try it order as an earlier lesson
+     whorepeat    "Who's right?" two lessons in a row, or in more than half the set;  mismix  mistake activities in more than half the set
+     phrase       "Mistake Detective" in more than one lesson of the set, or a Try it line starting "Challenge" two lessons in a row
    It cannot judge everything (is it really a game? is it warm? does it build from easy to hard?): that still needs a person or an independent
    reviewer looking at the pictures (CLAUDE.md, "Quality guardrails"). */
 const fs = require('fs'), path = require('path');
@@ -37,12 +52,15 @@ module.exports = async function (pg) {
     const S = x => String(x == null ? '' : x), words = s => S(s).trim().split(/\s+/).filter(Boolean).length;
     const MIS = /mistake|wrong|flipped|forgot|dropped|oops|mixed up|look-?alike|sneaky|tricky|trap|not right|is it right|which (one )?is right|right or|fix it|find the error|silly|❌|✗|✘/i;
     const res = {}, sent = t => S(t).replace(/\*/g, '').split(/(?<=[.!?]["”']?)\s+/).filter(x => x.trim()), maxW = t => Math.max(0, ...sent(t).map(words));
-    const KINDS = (window.OB && OB.HOOKS) || {}, nfSets = {};
+    const KINDS = (window.OB && OB.HOOKS) || {}, nfSets = {}, r2Sets = {};
+    const R2_STYLES = ['build', 'case', 'story', 'workshop', 'discover', 'levels', 'teachback', 'mission', 'immersive'];
+    const R2_MAKE = ['blocks', 'count', 'hop', 'tenframe', 'tiles', 'trace', 'combine', 'dictation', 'map', 'order', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel'];
+    const R2_VISUAL = ['blocks', 'count', 'hop', 'tenframe', 'trace', 'map', 'timeline', 'storymap', 'parts', 'label', 'organizer', 'graph', 'fbar', 'barmodel'];
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(window.OB && OB.isNF && OB.isNF(b))) return;
-      const v = [], h = b.hook, L = b.learn, Y = b.play;
+      const v = [], h = b.hook, L = b.learn, Y = b.play, r2 = b.style != null;
       if (!KINDS[h.kind] || !h.q || !h.pay || (h.o && (!Array.isArray(h.o) || h.o.length < 2 || h.o.length > 4)) || maxW(h.t) > 12 || maxW(h.q) > 12) v.push('hook');
       const hands = L.filter(c => c && (c.act || c.who)).length, whos = L.filter(c => c && c.who).length;
-      if (L.length < 2 || L.length > 5 || hands * 2 < L.length || whos !== 1 ||
+      if (L.length < 2 || L.length > 5 || hands * 2 < L.length || (r2 ? whos > 1 : whos !== 1) ||
         L.some(c => !c || !/\*[^*]+\*/.test(JSON.stringify(c.who ? [c.who.q, c.who.why, c.who.o] : [c.t, c.act && c.act.say, c.act && c.act.how])) || maxW(c.t) > 10 ||
           (c.who && (!Array.isArray(c.who.o) || c.who.o.length < 2 || !c.who.o[+c.who.a] || !c.who.why || maxW(c.who.why) > 10)) ||
           (c.act && (!c.act.say || !c.act.how || words(c.act.say) > 12 || (window.OBK && OBK.err(c.act, b.band)))) || (!c.act && !c.who && !c.m))) v.push('learn');
@@ -51,13 +69,21 @@ module.exports = async function (pg) {
       let ord = Y; try { ord = OB.kitOrder(id); } catch (e) {}
       if (ord.length < Y.length) v.push('count');
       for (let k = 1; k < ord.length; k++) if (ord[k] && ord[k - 1] && ord[k].type === ord[k - 1].type) { v.push('repeat'); break; }
-      if (!Y.slice(0, 3).some(a => a && (a.mis === true || MIS.test(JSON.stringify([a.bins, a.say, a.how, a.q, a.pairs, a.findSay, a.hear, a.cap]))))) v.push('mistake');
+      if (!r2 && !Y.slice(0, 3).some(a => a && (a.mis === true || MIS.test(JSON.stringify([a.bins, a.say, a.how, a.q, a.pairs, a.findSay, a.hear, a.cap]))))) v.push('mistake');
       if (Y.some(a => a && a.type === 'tiles' && Array.isArray(a.w) && a.w.length >= 2 && a.w.every(t => /^\d$/.test(S(t))))) v.push('typing');
       if (Y.some(a => !a || !a.say || words(S(a.say).replace(/\*/g, '')) > 12 || !a.how)) v.push('say');
       if ((b.band === 'K1' || b.band === 'B23') && !/"type":"(chant|move)"/.test(JSON.stringify(L))) v.push('song');
       if (b.band === 'E45' && Y.filter(a => a && a.why).length < 2) v.push('why');
       if (b.band === 'M68' && !L.some(c => /chavrusa|teach it back|teach-it-back|tell (it to )?a (friend|partner)/i.test(JSON.stringify(c)))) v.push('teach');
       if (/\bbites?\b/i.test(JSON.stringify([b.today, b.done, h, L, Y.map(a => a && [a.say, a.how, a.q, a.bins, a.cards, a.pairs, a.o, a.grid, a.w, a.steps])]))) v.push('bite');
+      if (r2) { const acts = L.filter(c => c && c.act).map(c => c.act), all = acts.concat(Y.filter(Boolean)), ty = a => a && a.type;
+        if (R2_STYLES.indexOf(b.style) < 0) v.push('style');
+        if (whos + Y.filter(a => a && a.mis === true).length > 1) v.push('judge');
+        if (new Set(Y.map(ty)).size < Y.length) v.push('kinds2');
+        if (all.filter(a => ty(a) === 'sort' || ty(a) === 'match').length > 1) v.push('sortmatch');
+        if (all.filter(a => R2_MAKE.indexOf(ty(a)) >= 0).length < 2) v.push('make');
+        if (!L.some(c => c && (c.m || (c.act && R2_VISUAL.indexOf(c.act.type) >= 0)))) v.push('visual');
+        const set2 = id.replace(/\.\d+$/, ''); (r2Sets[set2] = r2Sets[set2] || []).push(id); }
       const set = id.replace(/\.\d+$/, ''); (nfSets[set] = nfSets[set] || []).push(id);
       if (v.length) res[id] = [...new Set(v)]; });
     Object.keys(nfSets).forEach(set => { const ids = nfSets[set].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })), kinds = ids.map(id => ONE_BITE[id].hook.kind), cnt = {};
@@ -65,6 +91,18 @@ module.exports = async function (pg) {
       ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
         if (i && kinds[i] === kinds[i - 1]) add('hookrepeat');
         if (ids.length >= 4 && cnt[kinds[i]] * 3 > ids.length && kinds.slice(0, i).filter(k => k === kinds[i]).length * 3 >= ids.length) add('hookmix'); }); });
+    Object.keys(r2Sets).forEach(set => { const ids = r2Sets[set].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })), n = ids.length;
+      const B = ids.map(id => ONE_BITE[id]), st = B.map(b => b.style), first = B.map(b => (b.play[0] || {}).type), seq = B.map(b => b.play.map(a => a && a.type).join(' '));
+      const who = B.map(b => b.learn.some(c => c && c.who)), mis = B.map(b => b.play.some(a => a && a.mis === true)), txt = B.map(b => JSON.stringify(b.play) + JSON.stringify(b.learn));
+      const chal = B.map(b => b.play.some(a => a && /^\s*challenge/i.test(String(a.say || '')))), md = txt.map(t => /mistake detective/i.test(t));
+      ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
+        if (i && st[i] === st[i - 1]) add('stylerepeat');
+        if (n >= 4 && new Set(st).size < 4) add('stylemix');
+        if (i && first[i] === first[i - 1]) add('firstrepeat');
+        if (seq.slice(0, i).indexOf(seq[i]) >= 0) add('orderrepeat');
+        if (who[i] && ((i && who[i - 1]) || (n >= 2 && who.filter(Boolean).length * 2 > n))) add('whorepeat');
+        if (mis[i] && n >= 2 && mis.filter(Boolean).length * 2 > n) add('mismix');
+        if ((md[i] && md.filter(Boolean).length > 1) || (chal[i] && i && chal[i - 1])) add('phrase'); }); });
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(b.do || b.your) || (window.OB && OB.isNF && OB.isNF(b))) return;
       const D = b.do || [], Y = b.your || [], all = D.concat(Y), v = [];
       if (D.length !== 2 || Y.length !== 5) v.push('count');
@@ -83,7 +121,8 @@ module.exports = async function (pg) {
       if (/\bbites?\b/i.test(seen)) v.push('bite');
       if (v.length) res[id] = v; });
     const nf = Object.keys(ONE_BITE || {}).filter(id => window.OB && OB.isNF && OB.isNF(ONE_BITE[id])).length;
-    return { res, nf, total: Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && (ONE_BITE[id].do || ONE_BITE[id].your || (window.OB && OB.isNF && OB.isNF(ONE_BITE[id])))).length };
+    const r2 = Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && ONE_BITE[id].style != null && window.OB && OB.isNF && OB.isNF(ONE_BITE[id])).length;
+    return { res, nf, r2, total: Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && (ONE_BITE[id].do || ONE_BITE[id].your || (window.OB && OB.isNF && OB.isNF(ONE_BITE[id])))).length };
   });
   let base = { frozen: 0, lessons: {} };
   try { base = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) {}
@@ -102,7 +141,7 @@ module.exports = async function (pg) {
   }
   bad.forEach(x => out.fails.push('QUALITY GATE: ' + x));
   const fixed = Object.keys(listed).filter(id => !now[id]).length;
-  out.counts.qualityLessonsChecked = found.total; out.counts.newShapeLessons = found.nf; out.counts.qualityLessonsToFix = Object.keys(now).length;
-  if (!bad.length) out.oks.push('Quality gate: ' + found.total + ' lessons with activities checked; ' + (found.total - Object.keys(now).length) + ' meet every rule (' + found.nf + ' in the new shape), ' + Object.keys(now).length + ' on the to-fix list (none new, none worse' + (fixed ? ', ' + fixed + ' fixed since the list was made' : '') + ')');
+  out.counts.qualityLessonsChecked = found.total; out.counts.newShapeLessons = found.nf; out.counts.round2Lessons = found.r2; out.counts.qualityLessonsToFix = Object.keys(now).length;
+  if (!bad.length) out.oks.push('Quality gate: ' + found.total + ' lessons with activities checked; ' + (found.total - Object.keys(now).length) + ' meet every rule (' + found.nf + ' in the new shape, ' + found.r2 + ' of them Round 2), ' + Object.keys(now).length + ' on the to-fix list (none new, none worse' + (fixed ? ', ' + fixed + ' fixed since the list was made' : '') + ')');
   return out;
 };
