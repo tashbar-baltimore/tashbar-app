@@ -126,27 +126,41 @@ B['READ.VOC.L03.01']={ band:'B23', pic:'🔁', today:'Snap on un or re to change
     {type:'match', q:'Challenge: Mordy\'s trip home', pairs:[['relocked door','locked again'],['unlocked door','not locked'],['repacked bag','packed again'],['unpacked bag','took it all out']], say:'Challenge! The prefix decides. Match them.', how:'The base word is the same. Look at the prefix: re means again, un means not or undo.'}] };
 
 
-B['READ.LIT.L03.01']={ band:'B23', pic:'⛰️', today:'Retell a story: beginning, middle, end and lesson', why:'When you can retell a story in order, you really understand it, and you can share it at the Shabbos table.',
-  ready:[{q:'"Chaim flew his kite." Who is in the story?', o:['Chaim','the kite','the sky'], a:'Chaim'},{q:'"Then the kite got stuck." What happened?', o:['the kite got stuck','Chaim ate','it rained'], a:'the kite got stuck'}],
+/* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-READ.LIT.md: he tells stories back to Zaidy at the Shabbos table. */
+B['READ.LIT.L03.01']={ band:'B23', pic:'⛰️', style:'teachback', today:'Retell a story: beginning, problem, end and lesson', why:'When you can retell a story in order, you really understand it, and you can share it at the Shabbos table.',
   bridge:'READ.LIT.L02.01',
-  watch:{ q:'Chaim\'s Kite', m:{type:'scene',e:'🪁',t:'Chaim flew his kite. It got stuck in a tree. Zaidy brought a long stick. The kite came down, and Chaim said thank you.'}, steps:[
-    {t:'I crouch low for the beginning. I ask: how does it start? Chaim flew his kite.', m:{type:'move',t:'Crouch: beginning! Stand: middle! Reach up: end!'}},
-    {t:'I stand tall for the middle. I ask: what is the problem? The kite got stuck in a tree.'},
-    {t:'I reach up high for the end. I ask: how is it solved? Zaidy brought a stick, and the kite came down.'},
-    {t:'I ask: what can we learn? A lesson tells us what to DO. Kites are fun is a fact, not a lesson. Ask for help tells us what to do. That is the lesson.'},
-    {t:'Now I say it with First, Then, At the end: First Chaim flew his kite. Then it got stuck. At the end Zaidy got it down. Ask for help. A retell of The Lost Coin sounds the same: First Ezriel found a coin. Then he asked who lost it. At the end he gave it back and felt good. Give back what is lost.'}], a:'Beginning, middle, end, lesson.' },
-  oops:{ q:'Which retell is best?', wrong:'The kite came down.', right:'First Chaim flew his kite. Then it got stuck. At the end Zaidy got it down.', why:'One part is not a retell. A retell tells the beginning, the middle and the end, in order.' },
-  ways:['think-aloud','story mountain movement','order the story','find the lesson','Mistake Detective'], done:'You can retell a story in order, with its lesson!',
-  board:{ one:'Retell = beginning, middle, end, and the lesson, in order.', activity:'Story mountain: boys crouch, stand and reach as they retell a story the teacher reads.', mistakes:['Telling only one part, like the end','Telling small details instead of the big parts','Mixing up the order'] },
-  do:[
-    {type:'sort', q:'Chaim\'s Kite', bins:['Beginning','Middle','End'], cards:[['flies his kite',0],['kite gets stuck',1],['Zaidy gets it down',2],['kite comes down',2]], say:'Is this the beginning, the middle, or the end?', how:'Beginning: how it starts. Middle: the problem. End: how the problem is solved.'},
-    {type:'tiles', w:['spills','gets towel','wipes up'], hear:'At supper, Avi spilled his juice. He ran to get a towel. Then he wiped it all up, and Mommy smiled.', q:'Avi\'s Spill', say:'Listen. Put Avi\'s story in order.', how:'Beginning: he spilled the juice. Middle: he got a towel. End: he wiped it up.'}],
-  your:[
-    {type:'listen', hear:'Yossi fell off his bike. He got up and tried again. Now he can ride! What is the lesson?', o:['Try again','Bikes roll','Stay home'], a:'Try again', say:'Listen to the story. Tap the lesson.', how:'A lesson is what the story teaches us to do. Bikes roll is a fact. Yossi did not give up: try again.'},
-    {type:'tiles', w:['lost hat','checks shul','asks Ima','found it'], hear:'Dovid lost his Shabbos hat. First he looked in shul. Then he asked Ima. At last he found it under his bed.', q:'Dovid and the Hat', say:'Listen. Put Dovid\'s story in order.', how:'Listen for First, Then, At last. The problem starts, he tries two ways, then it is solved.'},
-    {type:'listen', hear:'Retell one: Mendy found his mitten. Retell two: Mendy found his mitten. Then he lost it. Then he looked in his room. Retell three: First Mendy lost his mitten. Then he looked in his room. At the end he found it in his coat. Which retell is best?', o:['one','two','three'], a:'three', say:'Mistake Detective: which retell is best?', how:'Retell one tells only the end. Retell two is mixed up. Retell three tells the beginning, middle and end, in order.'},
-    {type:'match', pairs:[['Beginning','how it starts'],['Middle','the problem'],['End','how it is solved'],['Lesson','what to do']], say:'Match each part of a retell to what it tells.', how:'Crouch for beginning, stand for middle, reach up for end. The lesson tells us what to do.'},
-    {type:'tiles', w:['rain','tent leaks','move bags','laugh'], extra:['green tent'], hear:'At camp, rain came in the night. Their tent was green. The tent leaked. Shimon and Tzvi moved everyone\'s bags to a dry corner. In the morning, they laughed about it.', q:'Challenge: camp', say:'Challenge! Retell the big parts in order.', how:'A retell tells the big parts. The green tent is a small detail: leave it out. Beginning: the rain. Middle: the leak. End: they fixed it and laughed.'}] };
+  board:{ one:'Retell = beginning, problem, end, and the lesson, in order.', activity:'Story mountain: boys bend down, reach up and bend down again as they retell a story the teacher reads.', mistakes:['Telling only one part, like the end','Telling small details instead of the big parts','Mixing up the order'] },
+  hook:{ kind:'story', pic:'🕯️', t:'Friday night. Little Moishy tells Zaidy a story.', m:{type:'scene', e:'🍞', t:'Moishy says: "The challah was yummy. The end!"'},
+    q:'Zaidy laughs. What did Moishy leave out?',
+    pay:'Almost all of it! A *retell* tells the *beginning*, the *problem* and the *end*.' },
+  learn:[
+    { t:'Zaidy tells Shimon\'s story *all* the way. It climbs like a *mountain*.',
+      m:{type:'organizer', shape:'mountain', title:'Shimon\'s Challah', slots:['First: the beginning','Then: the problem','At the end: the fix'], cards:['Shimon and Bubby made challah.','His braid kept falling apart!','Bubby helped. He tried again. It worked!']} },
+    { t:'Now you find the *big parts*. Skip the *small details*.',
+      act:{type:'organizer', shape:'mountain', title:'Natan\'s Tower', q:'Natan built a tall tower of blocks. It had a red flag on top. Then his baby brother crawled over. Crash! The tower fell down. Natan wanted to cry. Then he had an idea. The two boys built it again, together.',
+        slots:['First: the beginning','Then: the problem','At the end: the fix'], cards:['Natan built a tall tower.','His baby brother knocked it down.','They built it again, together.'], show:[0], extra:['It had a red flag on top.'],
+        tell:{'It had a red flag on top.':'The red flag is a small detail. A retell skips it.'},
+        say:'Build the story *mountain* for Natan\'s tower.', how:'Find how it starts, the *problem*, and the fix. Skip small details.'} },
+    { t:'Retell with your body, like a *mountain*!', m:{type:'move', t:'Bend down low: First! Reach up high: Then, the problem! Bend down again: At the end!'} },
+    { t:'A *lesson* tells us what to *do*.',
+      act:{type:'sort', q:'Natan\'s tower fell. He built it again with his brother.', bins:['A lesson: what to do','Not the lesson'], cards:[['Do not stay mad. Try again.',0],['Work together.',0],['The flag was red.',1],['Stay mad and give up.',1]],
+        say:'Which ones teach us what to *do*?', how:'A *lesson* is a good thing to do. A fact is not a lesson.'} } ],
+  play:[
+    {type:'timeline', q:'On Monday, Yoni walked to the bus stop. Oh no! The bus was already gone. Yoni walked back home, sad. Zaidy got his car keys. Zaidy drove Yoni to school. He came just in time for davening.',
+      start:'Zaidy: Tell me Yoni\'s story!', end:'Zaidy: Yasher koach!', cards:['First','Then','At the end'],
+      events:[['Yoni walked to the bus stop.',0],['The bus was gone!',1],['Zaidy drove him to school.',2],['He made it in time to daven.',2]],
+      say:'Put each part of Yoni\'s story on the retell line.', how:'*First*: how it starts. *Then*: the problem. *At the end*: the fix.'},
+    {type:'tiles', q:'At the Shabbos table, Dovid reached for the challah. His elbow hit his cup. Grape juice spilled on the white cloth! The cup was silver. Dovid said, "I am sorry, Ima." He got a towel and wiped it up. Ima smiled at him.',
+      w:['Say sorry','and help','clean it up.'], extra:['The cup','is silver.'],
+      say:'Build the *lesson* of Dovid\'s story.', how:'A lesson tells what to *do*. The silver cup is only a detail.'},
+    {type:'write', what:'retell', q:'Zaidy asks: what happened to Dovid?',
+      p:['At the Shabbos table, Dovid reached for the challah.','His elbow hit his cup.','Grape juice spilled on the white cloth!','The cup was silver.','Dovid said, "I am sorry, Ima."','He got a towel and wiped it up.','Ima smiled at him.'],
+      plan:['First: how it starts','Then: the problem','At the end: the fix'],
+      keys:[{w:['spill','spilled','spilt','spills','knocked','juice','grape'], tip:'Look again: what happened to the juice?'},{w:['sorry'], tip:'Look again: what did Dovid say to Ima?'},{w:['towel','wipe','wiped','clean','cleaned','help','helped'], tip:'Look again: how did Dovid fix it?'}],
+      traps:[{w:['silver'], soft:true, tip:'The silver cup is a small detail. A retell can skip it.'}],
+      min:10, max:40, model:'First Dovid spilled grape juice at the Shabbos table. Then he said sorry to Ima. At the end he wiped it up with a towel.',
+      say:'Write Dovid\'s story for Zaidy: First, Then, At the end.', how:'Use *First*, *Then*, *At the end*. Tell only the big parts.'} ],
+  done:'Moishy told only the end. You can tell it *all*: beginning, problem, end, and the *lesson*!' };
 
 B['READ.LV.L03.01']={ band:'B23', pic:'🦉', today:'Read the vowel teams oo, ow and ou', why:'Moon, snow, mouth: these teams are in hundreds of words you read every day.',
   ready:[{q:'Which word has the ai team?', o:['rain','ran','run'], a:'rain'},{q:'Oa says long o. Which word has oa?', o:['goat','got','gate'], a:'goat'}],
