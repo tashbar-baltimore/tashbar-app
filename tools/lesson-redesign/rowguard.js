@@ -26,8 +26,11 @@ const sessions = new Set();
 sh(`gh api --paginate repos/${REPO}/pulls/${PR}/commits --jq '.[].commit.message'`).split('\n')
   .forEach(l => { const s = /^\s*Claude-Session:.*?(session_[A-Za-z0-9]+)/.exec(l); if (s) sessions.add(s[1]); });
 const board = ref => { try { return sh(`gh api "repos/${REPO}/contents/docs/lesson-redesign/BOARD.md?ref=${ref}" -H "Accept: application/vnd.github.raw"`); } catch (e) { return ''; } };
-const rowOf = text => { const line = text.split('\n').find(l => l.startsWith('| ' + row + ' |')); if (!line) return null;
-  const c = line.split('|').map(x => x.trim()); return { status: c[5] || '', owner: ((c[6] || '').match(/session_[A-Za-z0-9]+/) || [''])[0] }; };
+const rowOf = text => { const lines = text.split('\n'), line = lines.find(l => l.split('|').map(x => x.trim())[1] === row); if (!line) return null;
+  /* the columns are found by their headings (Round 1 and Round 2 boards differ): the header row above the row that has "Status" */
+  const hdr = lines.slice(0, lines.indexOf(line)).reverse().find(l => /\|\s*Status\s*\|/.test(l)) || '', h = hdr.split('|').map(x => x.trim());
+  const c = line.split('|').map(x => x.trim()), si = h.indexOf('Status') > 0 ? h.indexOf('Status') : 5, oi = h.findIndex(x => /^Owner/.test(x)) > 0 ? h.findIndex(x => /^Owner/.test(x)) : 6;
+  return { status: c[si] || '', owner: ((c[oi] || '').match(/session_[A-Za-z0-9]+/) || [''])[0] }; };
 
 const onMain = rowOf(board('main'));
 if (!onMain) done(true, `row guard: row ${row} is not on BOARD.md, nothing to check.`);

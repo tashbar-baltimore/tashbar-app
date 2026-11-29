@@ -19,8 +19,9 @@ def rows(text):
     out = {}
     for line in text.split('\n'):
         c = line.split('|')
-        if line.startswith('| ') and len(c) > 3 and c[1].strip() and c[1].strip()[0].isalpha() and len(c[1].strip()) <= 4:
-            out[c[1].strip()] = line
+        k = c[1].strip() if len(c) > 3 else ''
+        if line.startswith('| ') and k and k[0].isalpha() and k not in ('Row', 'Seat', '#') and not k.startswith('-') and ' ' not in k:
+            out[k] = line
     return out
 
 
