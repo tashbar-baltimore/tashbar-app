@@ -9,9 +9,9 @@ module.exports = async function (pg) {
     const out = { bad: [], seen: {}, did: {} }, sleep = ms => new Promise(x => setTimeout(x, ms)), step = (0, eval)('(' + stepSrc + ')');
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
     if (!OBK.types.barmodel) { out.bad.push('barmodel did not join the Activity Kit'); return out; }
-    const B = (o) => Object.assign({ type: 'barmodel', story: 'A short story about some numbers.' }, o);
+    const B = (o) => Object.assign({ type: 'barmodel', story: 'The story has ' + Object.values(o.vals || {}).join(' and ') + ' in it.' }, o);   /* holds its numbers, so each bad case fails for its own reason */
     [B({ shape: 'ring', vals: {}, ask: 'x' }), B({ shape: 'join', vals: { part: 5, part2: 7 }, ask: 'big' }), B({ shape: 'join', vals: { part: 5 }, ask: 'whole' }),
-     B({ shape: 'join', vals: { part: 6, part2: 6 }, ask: 'whole' }), B({ shape: 'compare', vals: { big: 10, small: 12 }, ask: 'diff' }), B({ shape: 'times', vals: { big: 10, times: 3 }, ask: 'small' }),
+     B({ shape: 'compare', vals: { big: 10, small: 12 }, ask: 'diff' }), B({ shape: 'times', vals: { big: 10, times: 3 }, ask: 'small' }),
      B({ shape: 'times', vals: { small: 2, times: 12 }, ask: 'big' }), B({ shape: 'join', vals: { part: 5, part2: 7, whole: 12 }, ask: 'whole' }), B({ story: 'Hi', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }),
      B({ shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole', choose: ['compare', 'times'] }), B({ shape: 'join', vals: { part: 0, part2: 7 }, ask: 'whole' }),
      B({ story: 'Avi has 5 apples and 9 pears.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }), B({ story: 'Avi has 5 apples and 7 pears: 12 in all.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }),
@@ -22,12 +22,17 @@ module.exports = async function (pg) {
       B({ story: 'Shira baked 18 rolls. Then she baked 27 more. How many rolls in all?', shape: 'join', vals: { part: 18, part2: 27 }, ask: 'whole' }),
       B({ story: 'Dovid has 6 seforim. His shul has 4 times as many. How many does the shul have?', shape: 'times', vals: { small: 6, times: 4 }, ask: 'big' }),
       B({ story: 'There are 52 boys. 30 are in the shul. How many are outside?', shape: 'join', vals: { whole: 52, part: 30 }, ask: 'part2', choose: ['join', 'compare'] }),
-      B({ story: 'Eli read 45 pages. Yossi read 28. How many more did Eli read?', shape: 'compare', vals: { big: 45, small: 28 }, ask: 'diff' }),
+      B({ story: 'Eli read 45 pages. Yossi read 28. How many more did Eli read?', shape: 'compare', vals: { big: 45, small: 28 }, ask: 'diff', names: { big: 'Eli', small: 'Yossi' } }),
       B({ story: 'The shul has 24 chairs in 4 equal rows. How many in each row?', shape: 'times', vals: { big: 24, times: 4 }, ask: 'small' }),
       B({ story: 'Yehuda got 14 marbles. Now he has 31. How many did he have at first?', shape: 'join', vals: { part2: 14, whole: 31 }, ask: 'part' }),
       B({ story: 'Chaim has 50 cards. That is 18 more than Naftali. How many does Naftali have?', shape: 'compare', vals: { big: 50, diff: 18 }, ask: 'small', names: { big: 'Chaim', small: 'Naftali' } }),
       B({ story: 'A small box holds 5 pencils. A big box holds 35. How many times as many?', shape: 'times', vals: { small: 5, big: 35 }, ask: 'times' })];
     A3.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
+    /* the named reasons for the key refusals, and fair equal numbers allowed */
+    [[B({ shape: 'compare', vals: { small: 5, diff: 7 }, ask: 'big' }), /names/], [B({ shape: 'times', vals: { small: 1, times: 5 }, ask: 'big' }), /2 or more/],
+     [B({ story: 'Avi has 5 and 9.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }), /must hold both/], [B({ story: 'Avi has 5 and 7: 12 in all.', shape: 'join', vals: { part: 5, part2: 7 }, ask: 'whole' }), /must not hold the answer/]]
+      .forEach(([d, re]) => { const e = OBK.err(d, 'B23'); if (!re.test(e)) out.bad.push('refused for the wrong reason (want ' + re + '): ' + e); });
+    if (OBK.err(B({ story: 'Avi has 12 red and 12 blue. How many in all?', shape: 'join', vals: { part: 12, part2: 12 }, ask: 'whole' }), 'B23')) out.bad.push('equal parts (12 + 12) were refused');
     /* the two parts of a join either way round; a drop works like tap-tap */
     { const d = A3[1], s = OBK.init(d); OBK.tap(d, s, 'shape', 'join');
       const j18 = s.pool.indexOf('18'), j27 = s.pool.indexOf('27'), jq = s.pool.indexOf('?');
