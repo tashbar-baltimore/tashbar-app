@@ -12,7 +12,7 @@ Rules: `docs/VISUAL-SUPPORT.md`. Unit plan: `docs/lesson-redesign/plans/G2-WRIT.
 | # | Where | What the boy must picture | Visual he builds | Priority |
 |---|---|---|---|---|
 | V1 | .04 (all screens; check Q1-Q3) | A topic sentence covers ALL the details; one detail is "too small" | A web: the label (then the topic sentence) in the middle, the details around it (`organizer` web, learn 1; the same web drawn filled, learn 2) | **HIGH** |
-| V2 | .05 (check Q1-Q3) | The details that fit stand under the topic sentence; a stray stays out | The page frame he rebuilds: Topic sentence, First, Next, Last; the two strays left outside (`storymap`, learn 2) | **HIGH** |
+| V2 | .05 (check Q1-Q3) | The details that fit stand around the topic sentence; a stray stays out | An idea web with the topic sentence in the middle; he places the details that fit and leaves two strays out (`organizer` web, learn 2) | **HIGH** |
 | V3 | .06 (check Q1-Q3) | A paragraph runs from a start to an end; the closing is the end | A timeline with Start ("The reader starts") and End ("The reader is done") anchors: Topic sentence, Details, Closing sentence (`timeline`, learn 1) | **HIGH** |
 | V4 | .15 (check Q1, Q3) | Where each part of a letter sits on the page, top to bottom | The letter he labels (`label` pic `letter`, learn 1), then a new letter he lays out (`order`, Try 3) | **HIGH** |
 | V5 | .16 (check Q2, Q3) | What really happens in the story, in order | The story mountain he builds from its events, one made-up event left out (`organizer` mountain, Try 2) | **HIGH** |
