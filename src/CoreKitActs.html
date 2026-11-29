@@ -736,12 +736,12 @@
   function s3Words(t) { return S(t).replace(/\*/g, '').trim().split(/\s+/).filter(Boolean).length; }
   var S3_LIGHT = [-0.42, -0.78, 0.46];   /* the light comes from above, left and front (y is down) */
   function s3Shade(n) { var l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1, dt = (n[0] * S3_LIGHT[0] + n[1] * S3_LIGHT[1] + n[2] * S3_LIGHT[2]) / l;
-    return Math.round((0.3 - 0.3 * Math.max(0, dt)) * 100) / 100; }
+    return Math.round((0.24 - 0.24 * Math.max(0, dt)) * 100) / 100; }
   /* does a face with outward normal n face him after the camera turn (rotateX(rx) rotateY(ry))? */
   function s3Faces(n, rx, ry) { var l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1, a = rx * Math.PI / 180, b = ry * Math.PI / 180;
     var z1 = (-n[0] * Math.sin(b) + n[2] * Math.cos(b)) / l, y1 = n[1] / l; return y1 * Math.sin(a) + z1 * Math.cos(a) > 0.04; }
   /* the solid's parts: els (tap targets: part, flat, name, normal) and verts (corners: point, part, the faces that meet there) */
-  function s3Geo(d) { var z = s3Size(d), un = d.task === 'unfold', a = un ? Math.min(z.w - 112, z.h * 1.02) / (d.model === 'pyramid' ? 3.3 : 2.95) : Math.min(z.w, z.h) * 0.44;
+  function s3Geo(d) { var z = s3Size(d), un = d.task === 'unfold', a = un ? Math.min(z.w - 112, z.h * 1.02) / (d.model === 'pyramid' ? 3.6 : 2.95) : Math.min(z.w, z.h) * 0.44;
     var g = { a: a, els: {}, verts: [], N: 24 }, m = d.model;
     if (m === 'cube') { var c = a * 0.48, CN = { f: [0, 0, 1], k: [0, 0, -1], r: [1, 0, 0], l: [-1, 0, 0], t: [0, -1, 0], b: [0, 1, 0] };
       g.c = c; Object.keys(CN).forEach(function (k) { g.els[k] = { part: 'face', flat: true, n: CN[k], nm: 'flat face' }; });
@@ -769,9 +769,9 @@
   function s3SF(s, k, tk, sty, to, inner, cls, lab, tab, more) { var from = tk && s.tf[tk] != null ? s.tf[tk] : to;
     return '<div class="s3-face s3-sf ' + cls + '" data-obk="face" data-k="' + k + '" role="button" tabindex="' + (tab === false ? '-1' : '0') + '" aria-label="' + E(lab) + '"' + (more || '') + (tk ? ' data-s3k="' + tk + '" data-s3to="' + to + '"' : '') +
       ' style="' + sty + ';transform:' + from + '">' + inner + '</div>'; }
-  function s3Sk(s, k, sh, tri) { var n = s.lit[k] && typeof s.lit[k] === 'number' ? '<b class="s3-n">' + s.lit[k] + '</b>' : '';
+  function s3Sk(s, k, sh, tri) { var n = s.lit[k] && typeof s.lit[k] === 'number' ? '<b class="s3-n' + (k === 't' || k === 'top' ? ' s3-up' : '') + '">' + s.lit[k] + '</b>' : '';   /* the count shows on both sides (an open net is seen from inside) */
     var svg = tri ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,99 1,99" vector-effect="non-scaling-stroke"/></svg>' : '';
-    return '<span class="s3-sk a" style="--d:' + sh + '">' + svg + n + '</span><span class="s3-sk b" style="--d:' + sh + '">' + svg + '</span>'; }
+    return '<span class="s3-sk a" style="--d:' + sh + '">' + svg + n + '</span><span class="s3-sk b" style="--d:' + sh + '">' + svg + n + '</span>'; }
   function s3VPart(d, v) { return d.model === 'pyramid' && v.part === 'apex' && !(d.parts && d.parts.apex) ? 'vertex' : v.part; }
   /* the next thing to light for a hint (after two slips, or on a learn card): a part that faces him first */
   function s3Hint(d, s, g, c) { s.hintK = ''; s.hintV = -1; if (!c.hint || s.over) return;
@@ -782,7 +782,7 @@
       if (d.task === 'explore') return d.parts[e.part] && !s.seen[e.part]; if (d.task === 'unfold' && d.model === 'cylinder') return k === 'side'; return e.flat && !s.lit[k]; });
     if (d.task === 'explore' && !ks.length) { var pv = idx.filter(function (i) { var p = s3VPart(d, g.verts[i]); return d.parts[p] && !s.seen[p]; }), pvv = pv.filter(seesV); s.hintV = pvv.length ? pvv[0] : pv.length ? pv[0] : -1; return; }
     var vis = ks.filter(function (k) { return s.step === 'net' || s3Faces(g.els[k].n, s.rx, s.ry); }); s.hintK = vis.length ? vis[0] : ks.length ? ks[0] : ''; }
-  S3.solid = function (d, s, c) { var g = s3Geo(d), m = d.model, h = '', net = s.step === 'net', sh = function (k) { return s3Shade(g.els[k].n); };
+  S3.solid = function (d, s, c) { var g = s3Geo(d), m = d.model, h = '', net = s.step === 'net', sh = function (k) { return net ? 0.05 : s3Shade(g.els[k].n); };   /* an open net lies flat: one even light */
     s3Hint(d, s, g, c);
     var hasV = d.task === 'vertices' || (d.task === 'explore' && g.verts.some(function (v) { return d.parts[s3VPart(d, v)]; }));
     var low = m === 'cube' ? g.c : m === 'sphere' ? g.r : g.h / 2, T2 = g.a * 3.2;
@@ -790,15 +790,17 @@
     if (m === 'cube') { var c2 = 2 * g.c, TF = { f: 'translateZ(' + px(g.c) + ')', k: 'rotateY(180deg) translateZ(' + px(g.c) + ')', r: 'rotateY(90deg) translateZ(' + px(g.c) + ')', l: 'rotateY(-90deg) translateZ(' + px(g.c) + ')', t: 'rotateX(90deg) translateZ(' + px(g.c) + ')', b: 'rotateX(-90deg) translateZ(' + px(g.c) + ')' };
       Object.keys(TF).forEach(function (k) { h += s3SF(s, k, '', s3Pos(c2, c2, -g.c, -g.c), TF[k], s3Sk(s, k, sh(k)), 'sq' + s3Cls(s, k), g.els[k].nm); }); }
     else if (m === 'pyramid') { var hb = g.b / 2, DL = { k: '', l: '0.5', r: '0.9', f: '1.2' };   /* it opens one face after another */
-      h += s3SF(s, 'base', '', s3Pos(g.b, g.b, -hb, -hb), 'translateY(' + px(g.h / 2) + ') rotateX(90deg)', s3Sk(s, 'base', sh('base')), 'sq' + s3Cls(s, 'base'), g.els.base.nm);
+      h += s3SF(s, 'base', '', s3Pos(g.b, g.b, -hb, -hb), 'translateY(' + px(g.h / 2) + ') rotateX(-90deg)', s3Sk(s, 'base', sh('base')), 'sq' + s3Cls(s, 'base'), g.els.base.nm);
       [['f', 0], ['r', 90], ['k', 180], ['l', 270]].forEach(function (q) { var k = q[0], to = 'rotateY(' + q[1] + 'deg) translateZ(' + px(hb) + ') rotateX(' + (net ? '-90deg' : Math.round(g.phi * 10) / 10 + 'deg') + ')';
         h += s3SF(s, k, 'p' + k, s3Pos(g.b, g.sl, -hb, g.h / 2 - g.sl, '50% 100%'), to, s3Sk(s, k, sh(k), true), 'tri' + s3Cls(s, k), g.els[k].nm, true, s.opening && DL[k] ? ' data-s3d="' + DL[k] + '"' : ''); }); }
     else if (m === 'cylinder' || m === 'cone') { var N = g.N, w = 2 * g.r * Math.tan(Math.PI / N), ap = g.r * Math.cos(Math.PI / N), d2 = 2 * g.r, cone = m === 'cone';
-      var circ = function (k, y, flatY) { var to = net ? 'translate3d(0px,' + px(flatY) + ',' + px(ap) + ') rotateX(0deg)' : 'translate3d(0px,' + px(y) + ',0px) rotateX(90deg)';
+      var circ = function (k, y, flatY) { var to = net ? 'translate3d(0px,' + px(flatY) + ',' + px(ap) + ') rotateX(0deg)' : 'translate3d(0px,' + px(y) + ',0px) rotateX(' + (y < 0 ? 90 : -90) + 'deg)';   /* the outside of each circle faces out */
         return s3SF(s, k, 'c' + k, s3Pos(d2, d2, -g.r, -g.r), to, s3Sk(s, k, sh(k)), 'rd' + s3Cls(s, k), g.els[k].nm, true, net ? ' data-s3d="0.5"' : ''); };
       if (cone) h += circ('base', g.h / 2, 0); else h += circ('top', -g.h / 2, -g.h / 2 - g.r) + circ('bot', g.h / 2, g.h / 2 + g.r);
       var sl = Math.sqrt(g.h * g.h + ap * ap), phi = Math.round(Math.atan(ap / g.h) * 1800 / Math.PI) / 10, sc = s3Cls(s, 'side');
-      for (var i = 0; i < N; i++) { var th = Math.round((-180 + (i + 0.5) * 360 / N) * 10) / 10, n = [Math.sin(th * Math.PI / 180), cone ? -g.r / g.h : 0, Math.cos(th * Math.PI / 180)], shd = s3Shade(n);
+      var shAt = function (t) { return net ? 0.05 : s3Shade([Math.sin(t * Math.PI / 180), cone ? -g.r / g.h : 0, Math.cos(t * Math.PI / 180)]); };
+      for (var i = 0; i < N; i++) { var th = Math.round((-180 + (i + 0.5) * 360 / N) * 10) / 10, dt = 180 / N;
+        var shd = '0;background:linear-gradient(90deg,rgba(28,44,72,' + shAt(th - dt) + '),rgba(28,44,72,' + shAt(th + dt) + ')),var(--f)';   /* smooth light across each strip: the side reads as one curved surface */
         var to = cone ? 'rotateY(' + th + 'deg) translateZ(' + px(ap) + ') rotateX(' + phi + 'deg)' : net ? 'translate3d(' + px((i + 0.5 - N / 2) * w) + ',0px,0px) rotateY(0deg) translateZ(' + px(ap) + ')' : 'translate3d(0px,0px,0px) rotateY(' + th + 'deg) translateZ(' + px(ap) + ')';
         h += s3SF(s, 'side', cone ? '' : 's' + i, cone ? s3Pos(w + 1, sl, -(w + 1) / 2, g.h / 2 - sl, '50% 100%') : s3Pos(w + 0.8, g.h, -(w + 0.8) / 2, -g.h / 2), to,
           '<span class="s3-sk a" style="--d:' + shd + '"></span><span class="s3-sk b" style="--d:' + shd + '"></span>', 'st' + (cone ? ' tri' : '') + sc, g.els.side.nm, i === N / 2); } }
@@ -809,8 +811,9 @@
     if (hasV) g.verts.forEach(function (v, i) { var pt = s3VPart(d, v); if (d.task === 'explore' && !d.parts[pt]) return;
       h += '<i class="s3-va" data-v="' + i + '" style="transform:translate3d(' + px(v.p[0]) + ',' + px(v.p[1]) + ',' + px(v.p[2]) + ')"></i>';
       var lit = d.task === 'explore' ? s.seen[pt] : s.vl[i];
-      ov += '<span class="s3-vx' + (d.task === 'explore' ? ' show' : '') + (lit ? ' lit' : '') + (s.selV === i ? ' glow' : '') + (s.hintV === i ? ' obk-pulse' : '') + '" role="button" tabindex="0" data-obk="vert" data-k="' + i +
+      ov += '<span class="s3-vx' + (d.task === 'explore' ? ' show' : '') + (lit ? ' lit' : '') + (s.selV === i ? ' glow' : '') + (s.hintV === i ? ' obk-pulse' : '') + '" role="button" tabindex="0" data-obk="vert" data-part="' + pt + '" data-k="' + i +
         '" aria-label="' + (pt === 'apex' ? 'the point' : 'a corner') + '"><i>' + (d.task === 'vertices' && s.vl[i] ? s.vl[i] : '') + '</i></span>'; });
+    Object.keys(g.els).forEach(function (k) { h = h.split('data-obk="face" data-k="' + k + '"').join('data-obk="face" data-k="' + k + '" data-part="' + g.els[k].part + '"'); });
     var flat = net ? (m === 'pyramid' ? 'translate3d(0px,' + px(-g.h / 2) + ',0px)' : 'translate3d(0px,0px,' + px(-g.r) + ')') : 'translate3d(0px,0px,0px)';
     var inner = '<div class="s3-model"' + s3Tf(s, 'model', flat) + '>' + h + '</div>';
     var open = d.task === 'unfold' && !net ? '<div class="s3-acts"><button type="button" class="obk-btn' + (c.hint ? ' obk-pulse' : '') + '" data-obk="open">Open it</button></div>' : '';
@@ -973,6 +976,10 @@
          take the face that elementsFromPoint says is under his finger */
       st.addEventListener('click', function (e) { if (!e.isTrusted && !e.s3Probe) return; if (e.target.closest && e.target.closest('[data-obk]')) return;
         var f = T.scene3d.faceAt(e.clientX, e.clientY, st); if (f) f.click(); }); },
+    /* the solid's facts, as drawn (tests/lib/scene3d2.js checks them against S3_FACT and the real numbers) */
+    facts: function (d) { if (!s3IsSol(d)) return null; var g = s3Geo(d), ks = Object.keys(g.els);
+      return { table: S3_FACT[d.model], flat: ks.filter(function (k) { return g.els[k].flat; }).length, curved: ks.filter(function (k) { return !g.els[k].flat; }).length,
+        corners: d.model === 'cone' ? 0 : g.verts.length, apex: g.verts.filter(function (v) { return v.part === 'apex'; }).length, edges: s3Edges(d) }; },
     faceAt: function (x, y, st) { var all = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
       for (var i = 0; i < all.length; i++) { if (st && !st.contains(all[i])) continue; var f = all[i].closest && all[i].closest('.s3-face'); if (f && st.contains(f)) return f; } return null; }
   };
@@ -1012,9 +1019,9 @@
     '.s3-sk{position:absolute;inset:0;display:grid;place-items:center;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--f);border:2px solid var(--e);box-shadow:inset 0 0 0 999px rgba(28,44,72,var(--d,0))}' +
     '.s3-sk.b{transform:rotateY(180deg)}.s3-sf.rd .s3-sk{border-radius:50%}.s3-sf.glow .s3-sk{border-width:4px}' +
     '.s3-sf.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}.s3-sf.tri .s3-sk{background:none;border:0;box-shadow:none}.s3-sk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}' +
-    '.s3-sk polygon{fill:var(--f);stroke:var(--e);stroke-width:2.5;stroke-linejoin:round}.s3-sf.glow .s3-sk polygon{stroke-width:5}.s3-sf.tri .s3-sk:before{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:rgba(28,44,72,var(--d,0));pointer-events:none}' +
-    '.s3-sf.st .s3-sk{border:0}.s3-sf.st.tri .s3-sk{background:var(--f)}.s3-sf.st.tri .s3-sk:before{display:none}.s3-sf.st.tri .s3-sk{box-shadow:inset 0 0 0 999px rgba(28,44,72,var(--d,0))}' +
-    '.s3-sf.st.glow .s3-sk,.s3-sf.st.lit .s3-sk{border:0}.s3-sf.tri .s3-sk.a{z-index:1}.s3-sf.tri .s3-n{position:relative;top:18%}' +
+    '.s3-sk polygon{fill:var(--f);stroke:var(--e);stroke-width:2.5;stroke-linejoin:round}.s3-sf.glow .s3-sk polygon{stroke-width:5}.s3-sf.tri .s3-sk:after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:rgba(28,44,72,var(--d,0));pointer-events:none}' +
+    '.s3-sf.st .s3-sk{border:0}.s3-sf.st.tri .s3-sk{background:var(--f)}.s3-sf.st.tri .s3-sk:after{display:none}.s3-sf.st .s3-sk{box-shadow:none}' +
+    '.s3-sf.st.glow .s3-sk,.s3-sf.st.lit .s3-sk{border:0}.s3-sf.tri .s3-sk.a{z-index:1}.s3-n{position:relative;z-index:1}.s3-sf.tri .s3-n{top:18%}.s3-n.s3-up,.s3-sk.b .s3-n{transform:rotate(180deg)}.s3-sk.b .s3-n.s3-up{transform:none}' +
     '.s3-n{font:900 clamp(15px,3vw,22px)/1 system-ui,sans-serif;color:#1F2A44;background:rgba(255,255,255,.92);min-width:30px;padding:4px 7px;border-radius:999px;text-align:center;box-sizing:border-box}' +
     '.s3-sf.s3-bad .s3-sk{animation:s3Bad .6s}.s3-sf.s3-bad .s3-sk polygon{stroke:#E0533D;stroke-width:6}' +
     '.s3-bill{position:absolute;left:0;top:0;transition:transform .6s cubic-bezier(.3,.7,.3,1)}.s3-sf.ball .s3-sk{border:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFFFFF 0,#DCE6F3 22%,#A9BCD6 62%,#6F87AA 100%)}' +
