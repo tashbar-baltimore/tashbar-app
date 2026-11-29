@@ -131,6 +131,7 @@ module.exports.page = async function (pg, map) {
   chk(o.startWord === 'Start' && o.workPlay, 'DO THIS NOW\'s Start opens his lesson through SHK.openLesson and the shell steps away (got ' + J([o.startWord, o.workPlay]) + ')');
   chk(o.lRows === 6 && o.lLive === 1, 'with Today\'s list, one row per thing on the list, one live (got ' + o.lRows + ' rows, ' + o.lLive + ' live)');
   chk(/TODAY'S LIST/.test(o.lHead || '') && /0 of 6 done/.test(o.lHead || ''), 'the top says "TODAY\'S LIST · 0 of 6 done" (got "' + o.lHead + '")');
+  chk(o.lToday && / · /.test(o.lToday.next || '') && !/[A-Z]{2,}\.[A-Z0-9]+\./.test(o.lToday.next), 'SHK.today().next names his next lesson for the home (subject · lesson, never a skill code) (got ' + J(o.lToday && o.lToday.next) + ')');
   chk(o.lToday && o.lToday.line === '0 of 6 done today' && /6 more things on today's list/.test(o.lToday.lock), 'SHK.today() gives the home "0 of 6 done today" and the lock "6 more things on today\'s list" (got ' + J(o.lToday) + ')');
   chk(o.lFirst === map.subjects.READ.now, 'the first live row is his next Reading step, core first (got ' + o.lFirst + ')');
   chk(o.lRead && o.lRead.length === 2 && o.lRead[0] !== o.lRead[1], 'two Reading lines are this step and the one after it (got ' + J(o.lRead) + ')');

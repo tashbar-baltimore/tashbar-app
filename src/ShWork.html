@@ -31,7 +31,8 @@ function mast(id){ const s=st(), x=s&&s.skills&&s.skills[id]; return !!(x&&x.m)|
 function known(id){ const m=M(); return !!(m&&m.lc&&m.lc.known&&m.lc.known.indexOf(id)>=0)&&!mast(id); }
 function done(id){ return mast(id)||known(id); }
 function lcOf(w){ return w&&!w.isK&&w.now&&typeof window.tlLevelCheckFor==='function'?window.tlLevelCheckFor(w.now):null; }
-function nm(id){ const m=M(), n=m&&m.names&&m.names[id]; if(n) return n; try{ if(typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name) return [BANK_ALL[id].name,'']; }catch(e){} return [String(id),'']; }
+function nm(id){ const m=M(), n=m&&m.names&&m.names[id]; if(n) return n; try{ if(typeof BANK_ALL!=='undefined'&&BANK_ALL[id]&&BANK_ALL[id].name) return [BANK_ALL[id].name,'']; }catch(e){}
+ try{ if(typeof GEN!=='undefined'&&GEN[id]&&GEN[id].name) return [GEN[id].name,'']; }catch(e){} return ['A lesson','']; }   /* never a skill code on his screen */
 const realLevel=n=>!!(n[1]&&/ Level \d+$/.test(n[1]));
 function day(at){ const d=new Date(Number(at)||0); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 const today=()=>day(Date.now());
@@ -80,7 +81,7 @@ function plan(ws){ let p=null; try{ p=listPlan(ws); }catch(e){ console.error('Sh
  for(let i=0;i<ROUNDS;i++){ if(i<n){ out.push({won:true,id:dt[i]}); continue; } out.push({w:order[(i-n)%order.length]}); }
  return {rounds:out,done:n,total:ROUNDS,open:n>=ROUNDS,left:ROUNDS-n}; }
 function lockText(P){ return P.list?`Finish ${P.left} more thing${P.left===1?'':'s'} on today's list to open the Game Pavilion!`:`Clear ${P.left} more round${P.left===1?'':'s'} of your work to open the Game Pavilion!`; }
-K.today=function(){ const ws=worlds(), P=plan(ws); return {done:P.done,total:P.total||ROUNDS,left:P.left,open:!!P.open,list:!!P.list,line:P.rounds.length?(P.open?'All your work is done today!':P.done+' of '+(P.total||ROUNDS)+' done today'):'',lock:P.open?'':lockText(P)}; };
+K.today=function(){ const ws=worlds(), P=plan(ws), r=P.rounds.find(x=>!x.won&&x.w); return {next:r&&r.w.now?r.w.name+' · '+nm(r.w.now)[0]:'',done:P.done,total:P.total||ROUNDS,left:P.left,open:!!P.open,list:!!P.list,line:P.rounds.length?(P.open?'All your work is done today!':P.done+' of '+(P.total||ROUNDS)+' done today'):'',lock:P.open?'':lockText(P)}; };
 
 /* ---------- server calls this place needs (the old hidden home used to make them) ---------- */
 function redraw(){ try{ if(K.open.indexOf('work')>=0) K.body('work',workHTML()); if(K.open.indexOf('map')>=0) K.body('map',mapHTML()); }catch(e){ console.error('ShWork redraw',e); } }
@@ -205,7 +206,7 @@ function workHTML(){ const ws=worlds(), P=plan(ws), pk=pick(ws), T=P.total||ROUN
  if(live) now=nowCard(live.w,live.w.now,P.list&&live.name?live.name:live.w.name,P.list?'Next':'Start','');
  else if(pk&&pk.now) now=nowCard(pk,pk.now,pk.name,'Start',P.open?'Your work is done. Keep climbing!':'');
  else now=`<section class="shk-card shw-card shw-now" aria-label="Do this now"><div class="shw-k">${pill('prog','All clear')}</div><h2>${M()?'Every subject is cleared!':'Your map is almost ready!'}</h2><p>${M()?'Your rebbe or teacher opens your next unit.':'Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.'}</p></section>`;
- const todayCard=`<section class="shk-card shw-card shw-today"><div class="shw-head"><div>${head}</div>${pill('prog',P.rounds.length?P.done+' of '+T+' done':'All clear')}</div><p>${E(why)}</p><div class="shw-rows">${rows}</div>${chest}</section>`;
+ const todayCard=`<section class="shk-card shw-card shw-today"><div class="shw-head"><div>${head}</div></div><p>${E(why)}</p><div class="shw-rows">${rows}</div>${chest}</section>`;
  return `<div class="shw-wrap">${now}${todayCard}${pathHTML()}${rebbeHTML()}${moreWorkHTML()}</div>`; }
 /* TODAY'S PATH (Pathfinder D): only boys the server sends a path to (TEST- boys today). Kodesh first, one stop per subject, a booster stop last. */
 function pathHTML(){ const d=pfdData(), s=st(); if(!d||!Array.isArray(d.stops)||!d.stops.length||!s) return '';
@@ -234,7 +235,7 @@ function rebbeHTML(){ const d=desk(); if(!d) return ''; const P=d.picks||[], S=d
  h+=goals.map(s=>{ const p=s.progress, pc=Math.round(100*p.done/Math.max(1,p.total)), ok=p.done>=p.total; return `<div class="shw-shout"><span class="ic" aria-hidden="true">${ok?'🏆':'🎯'}</span><span class="tx"><small>${ok?'Goal reached!':'My goal'} · from ${E(s.by)}</small><b>${E(s.text)}</b><span class="shw-bar"><i style="width:${Math.max(3,pc)}%"></i></span><small>${E(p.track)} through Level ${E(p.level)}: ${p.done} of ${p.total} lessons${ok?'':' · '+(p.total-p.done)+' to go!'}</small></span></div>`; }).join('');
  h+=rest.map(s=>`<div class="shw-shout"><span class="ic" aria-hidden="true">${s.kind==='torah'?'📜':s.kind==='shabbos'?'🕯️':s.kind==='goal'?'🎯':'🎉'}</span><span class="tx"><b>${E(s.text)}</b><small>${s.kind==='torah'?'Torah moment':s.kind==='shabbos'?'Good Shabbos':s.kind==='goal'?'Your goal':'Shout-out'} from ${E(s.by)} · ${E(ago(s.at))}</small></span>${ty(s)}</div>`).join('');
  const open=P.filter(p=>!pickDone(p)).slice(0,4), fin=P.filter(pickDone).slice(0,2);
- if(open.length||fin.length) h+=`<div class="shw-tiles">${open.map(p=>{ const n=nm(p.id)[0]!==p.id?nm(p.id)[0]:(p.name||p.id); return `<button type="button" class="tlk tlk-tile shw-tile shw-pick" data-shw="play" data-id="${E(p.id)}"><span class="ic" aria-hidden="true">📌</span><b>${E(n)}</b><small>From ${E(p.by||'your rebbe')}</small>${p.note?`<q>${E(p.note)}</q>`:''}${pill('now','Picked for you')}</button>`; }).join('')}${fin.map(p=>`<div class="shk-card shw-tile" style="box-shadow:none"><span class="ic" aria-hidden="true">✅</span><b>${E(nm(p.id)[0]!==p.id?nm(p.id)[0]:(p.name||p.id))}</b><small>Done! ${E(p.by||'Your rebbe')} will see it</small></div>`).join('')}</div>`;
+ if(open.length||fin.length) h+=`<div class="shw-tiles">${open.map(p=>{ const n=nm(p.id)[0]!=='A lesson'?nm(p.id)[0]:(p.name||'A lesson'); return `<button type="button" class="tlk tlk-tile shw-tile shw-pick" data-shw="play" data-id="${E(p.id)}"><span class="ic" aria-hidden="true">📌</span><b>${E(n)}</b><small>From ${E(p.by||'your rebbe')}</small>${p.note?`<q>${E(p.note)}</q>`:''}${pill('now','Picked for you')}</button>`; }).join('')}${fin.map(p=>`<div class="shk-card shw-tile" style="box-shadow:none"><span class="ic" aria-hidden="true">✅</span><b>${E(nm(p.id)[0]!==p.id?nm(p.id)[0]:(p.name||p.id))}</b><small>Done! ${E(p.by||'Your rebbe')} will see it</small></div>`).join('')}</div>`;
  return `<section class="shk-card shw-card"><h3>💌 From my rebbe</h3><div class="shw-list">${h}</div></section>`; }
 /* more for his day: the Daily Mix (review he already knows) and the school goal */
 function moreWorkHTML(){ let h='';
@@ -383,15 +384,15 @@ if(typeof window.GM_PLAY!=='function') window.GM_PLAY=function(id){
  try{ if(window.GM&&typeof GM.sync==='function'){ GM.tab='lib'; GM.sig=''; GM.sync(); } }catch(e){} };
 
 /* ========== THE TWO PLACES ========== */
-K.place({id:'work',name:'My work',world:'k',icon:'ycw-ic-work',scene:'ycw-k-study',order:1,
+K.place({id:'work',emoji:'✏️',name:'My work',world:'k',icon:'ycw-ic-work',scene:'ycw-k-study',order:1,
  show:()=>K.on(),
- sub:()=>{ const ws=worlds(), P=plan(ws), r=P.rounds.find(x=>!x.won&&x.w); return r?nm(r.w.now)[0]:P.open?'All your work is done today!':''; },
+ sub:()=>{ const t=K.today(); return t.next||(t.open?'All your work is done today!':''); },
  pill:()=>{ const t=K.today(); return t.left&&!t.open?pill('now','Do this now'):pill('prog',t.open?'All done':t.line); },
  open:()=>{ css(); K.page({id:'work',world:'k',scene:'ycw-k-study',title:'My work',icon:'ycw-ic-work',body:workHTML()}); refreshWork(); bigShout(); }});
-K.place({id:'map',name:'My map',world:'k',icon:'ycw-ic-trail',scene:'ycw-k-trail',order:2,
+K.place({id:'map',emoji:'🗺️',name:'My map',world:'k',icon:'ycw-ic-trail',scene:'ycw-k-trail',order:2,
  show:()=>K.on(),
  sub:()=>{ const ws=worlds(), w=curWorld(ws); return w?w.name+' · Level '+w.level:'Your map is almost ready'; },
- pill:()=>{ const w=curWorld(worlds()); return w&&w.now?pill('prog',toBoss(w)+' to the boss'):''; },
+ pill:()=>{ const w=curWorld(worlds()); if(!w||!w.now) return ''; const n=toBoss(w); return n?pill('prog',n+' to the boss'):pill('now','Boss now!'); },
  open:openMap});
 /* the Trail on one subject or its skill tree, for other places (My profile's levels, Skill tree) */
 K.trail=function(k,view){ if(k) W.world=k; if(view==='tree'){ K.go('map'); openTree(k); return; } K.go('map'); };
