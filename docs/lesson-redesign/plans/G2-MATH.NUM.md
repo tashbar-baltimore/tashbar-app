@@ -38,3 +38,8 @@ Fixes: (.02) "only the tens move" was false across 100: every level now says "ad
 ## Fresh reviewer round 2 and fixes
 Scores .01: 5,4,3,3,4,4,4,3,5,4,3,4. .02: 5,4,4,3,4,4,3,4,5,3,4,3. No answer key wrong.
 Fixes: the kit's ten frame fills row by row, so 13 seats showed 3 boys alone: now 11 boys (one full frame, then exactly one alone) and the list asks for 11 and 10 from his seats; the street sort uses 23 (21 is the Who's right card). (.02) learn 2 no longer prints the answer before he tries; learn 1 pulls the ones digit from .01 (0, 5, 0, 5) and carries the chant; level 3 has its own picture (boxes of 100 seforim, cloze 400); a 10s counting-on screen past 100 (Yossi's dimes 80-120); hops down to 2; Try it now 4 screens: match → tiles (dimes) → hop (75 → 105) → order (100s to 1000); the hook asks exactly, not "about".
+
+## Fresh reviewer round 3 and fixes
+Scores .01: 5,4,3,3,4,4,4,4,5,4,4, fun 3. .02: 5,4,4,3,3,4,4,4,4,3,4, fun 3. Every answer key correct.
+Fixes: the chant ("tens always pair up, so check the ones digit") now comes before the Who's right card, whose why links pairs to the digit ("20 makes pairs. The 1 is left over."); the list's help box no longer prints 5 and 1; learn 1's words match how the frame fills; the stuck-together trap (910) is used once, the other extras are new (101, 111; 950, 1100).
+Open (judgment, not fixed): the ten frame only checks the count, not "is one left over"; the coin setting repeats; the order/tiles screens feel alike; the 5s check questions stop at 75.
