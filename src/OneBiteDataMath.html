@@ -800,6 +800,31 @@ K('MATH.STAT.L03.01',[
   {type:'tenframe', n:15, start:8, q:'Sunday 8, Tuesday 7. How many pages on Sunday and Tuesday together?', say:'How many together? Use the ten-frames.', how:'Start with 8. Fill to 10, then keep going. Count all the dots.'},
   {type:'match', pairs:[['Mon + Tue together','12'],['Sun more than Wed','5'],['Mon more than Thu','0']], q:'Sun 8 · Mon 5 · Tue 7 · Wed 3 · Thu 5', say:'Add or take away? Match each to its answer.', how:'Together means add both bars. How many more means take away. Same height: none more.'},
   {type:'listen', hear:'Shmuel\'s shiur: Sunday 8 pages, Monday 6. How many together?', o:['14','2','8'], a:'14', say:'Challenge! Listen. Add or take away? Tap it.', how:'Together or how many more? Together means add both bars.'}]);
+/* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.STAT.md */
+N('MATH.STAT.L03.01',{ style:'workshop', pic:'📊', today:'Build a bar graph and read it',
+  hook:{ kind:'story', pic:'📒', t:'Our class is almost at the *siyum*! Rebbe wrote down our pages.',
+    m:{type:'table', head:['Day','Pages'], rows:[['Sun','6'],['Mon','3'],['Tue','7'],['Wed','3'],['Thu','5']]},
+    q:'Which day did we learn the most? Find it fast!',
+    pay:'*Tuesday*: 7 pages. On a *bar graph*, it jumps right out.' },
+  learn:[
+    { t:'Rebbe colors one *square* for each page. Count each row.',
+      m:{type:'table', head:['Day','Pages learned'], rows:[['Sun','🟦🟦🟦🟦🟦🟦'],['Mon','🟦🟦🟦'],['Tue','🟦🟦🟦🟦🟦🟦🟦'],['Wed','🟦🟦🟦'],['Thu','🟦🟦🟦🟦🟦']]} },
+    { t:'A *bar graph* stands the rows up. Read across to the number.',
+      m:{type:'graph', kind:'bar', title:'Pages learned', cats:['Sun','Mon','Tue','Wed','Thu'], data:[6,3,7,3,5], label:'pages'},
+      act:{type:'cloze', t:'Thursday\'s bar goes up to ___ pages.', o:['4','5','6'], a:'5', say:'Find Thursday\'s bar. What number is at its top?', how:'Put your finger on the top of the bar. Slide across to the side.'} },
+    { who:{ q:'Tue 7, Mon 3. *How many more* on Tuesday?', o:[['Yehuda','10'],['Nissim','4']], a:1, why:'Yehuda added the bars. *How many more* means take away: 7 − 3 = 4.' } },
+    { t:'*How many more*? Take the short bar away. Same height? 0 more.', m:{type:'move', t:'Hold up 7 fingers. Fold down 3. Count the ones still up: 4!'} } ],
+  play:[
+    {type:'graph', kind:'bar', title:'Pages learned, week 2', cats:['Sun','Mon','Tue','Wed','Thu'], data:[5,8,4,6,2], label:'pages', source:'tally',
+      q:'Week 2! Rebbe kept tally marks. Make the siyum chart.', say:'Build each day\'s bar from Rebbe\'s *tally* marks.', how:'Count the marks. A bundle of 5 is 5. Tap where the bar ends.',
+      tell:{Sun:'Sun has one bundle of 5. That is 5.', Mon:'Mon has a bundle of 5 and 3 more: 8.', Tue:'Tue has 4 marks.', Wed:'Wed has a bundle of 5 and 1 more: 6.', Thu:'Thu has 2 marks.'}},
+    {type:'tenframe', n:11, start:5, q:'Week 2: Sunday 5 pages. Wednesday 6 pages.', say:'Sunday and Wednesday *together*? Put in Wednesday\'s pages.', how:'The 5 dots are Sunday. Add 6 more for Wednesday. Count them all.', why:{q:'So how many pages together?', o:['11','1','10'], a:'11'}},
+    {type:'barmodel', shape:'compare', story:'Monday the class learned 8 pages. Thursday they learned 2. How many more on Monday?', vals:{big:8, small:2}, ask:'diff', unit:'pages', names:{big:'Monday', small:'Thursday'},
+      say:'Build a bar model. How many more on Monday?', how:'Compare two bars. Take the short one away from the long one.'},
+    {type:'write', q:'Rebbe hangs your week 2 chart on the wall.', p:['Sun 5 pages. Mon 8 pages. Tue 4 pages.','Wed 6 pages. Thu 2 pages.'],
+      keys:[{w:['Monday','Mon'], tip:'Find the tallest bar. Which day is it?'},{w:['most','tallest','longest','biggest','best'], tip:'Tell that it had the most pages.'}],
+      min:3, max:12, model:'Monday had the most pages.', say:'Write one sentence for the chart: which day had the *most*?', how:'Find the biggest number. Write its day and the word most.'} ],
+  done:'You build *bar graphs*. You find the most, together, and how many more.' });
 
 /* ---- ROUND 2, LANE B, batch 4 (2026-11-22): Grade 3 (L04), band B23. Whole bites (round-1 fields) plus do/your activities. ---- */
 B['MATH.OPS.L04.01']={ band:'B23', pic:'🏆', today:'Know your times facts to 10 × 10', why:'Rows of chumashim, packs of pencils: times facts count them fast.',

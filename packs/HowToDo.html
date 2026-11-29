@@ -790,12 +790,12 @@ Object.assign(TL_DO, (function(){
     return 'a.m. is the morning, before 12 noon.\np.m. is after 12 noon: afternoon and night.\nIs this time in the morning, or after noon? Tap a.m. or p.m.';
    return ''; }) },
 
- 'MATH.STAT.L03.01': { s: 'Find each day\'s bar. Look across from the top of the bar to the number on the side.\n"Together" means add. "How many more" means take away the smaller from the bigger.\nType your number.',
+ 'MATH.STAT.L03.01': { s: 'Find each day\'s row. Count its squares: one square is one page.\n"Together" means add. "How many more" means take away the smaller from the bigger.\nType your number.',
   f: SA(function(it){ var q = Q(it), m;
    if ((m = q.match(/on (\w+) and (\w+) together/i)))
-    return 'Find the ' + m[1] + ' bar. Look across from its top to the number on the side.\nDo the same for ' + m[2] + '.\nTogether means add the two numbers. Type the total.';
+    return 'Find the ' + m[1] + ' row. Count its squares.\nDo the same for ' + m[2] + '.\nTogether means add the two numbers. Type the total.';
    if ((m = q.match(/more \w+ on (\w+) than on (\w+)/i)))
-    return 'Find the ' + m[1] + ' bar and read its number on the side.\nRead the ' + m[2] + ' bar the same way.\nHow many more means take away: ' + m[1] + ' minus ' + m[2] + '. Type it.';
+    return 'Find the ' + m[1] + ' row and count its squares.\nCount the ' + m[2] + ' row the same way.\nHow many more means take away: ' + m[1] + ' minus ' + m[2] + '. Same length? 0 more. Type it.';
    return ''; }) },
 
  'MATH.GEO.L03.01': { s: 'A square has 4 sides all the same length and 4 square corners, like the corner of a page.\nFor rows and columns, add the squares in one row, once for each row.\nPick or type your answer.',
