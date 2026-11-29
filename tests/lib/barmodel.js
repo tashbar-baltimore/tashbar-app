@@ -57,11 +57,12 @@ module.exports = async function (pg) {
               if (small.length) { err = d.shape + ' (' + s0.step + '): a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               const ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
               const under = hiddenUnder(ctl); if (under.length) { err = d.shape + ' (' + s0.step + '): a control is under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
-              if (d.ask === 'times' && app.querySelectorAll('.cka-bm-cells .cell').length) { err = 'times: the drawing shows the copies, so it gives the answer away'; break; } } }
+              if (d.ask === 'times' && s0.step !== 'shape' && (app.querySelectorAll('.cka-bm-cells .cell').length || !app.querySelector('.cka-bm-bar.broken'))) { err = 'times: the drawing shows the copies or is to scale, so it gives the answer away'; break; }
+              const hb = app.querySelector('[data-obk=hear]'); if (!hb || d.hear !== d.story) { err = d.shape + ': no read-aloud for the story'; break; } out.did.hear = 1; } }
           /* one wrong move at each step in "do" (model, place, sign, answer); a second wrong answer shows the answer */
           let w = false, ws = '';
           if (d.type === 'barmodel' && st === 'do' && !s0.over) { ws = s0.step === 'solve' ? (s0.op ? 'ans' : 'op') : s0.step;
-            w = (wrongs[ws] || 0) < (ws === 'ans' ? 2 : 1) && !(ws === 'place' && s0.sel >= 0); }
+            w = (wrongs[ws] || 0) < (ws === 'ans' || (ws === 'shape' && !d.choose) ? 2 : 1) && !(ws === 'place' && s0.sel >= 0); }
           const before = ws === 'ans' ? s0.misses : (s0.tries || 0), Q = sel => app.querySelector(sel), PL = { join: ['part', 'part2', 'whole'], compare: ['big', 'small', 'diff'], times: ['small', 'times', 'big'] }[d.shape];
           const fits = (x, q) => { const want = z => z === d.ask ? '?' : String(d.vals[z]); return d.shape === 'join' && (q === 'part' || q === 'part2') ? (x === want('part') || x === want('part2')) : x === want(q); };
           let a = '';
@@ -82,7 +83,9 @@ module.exports = async function (pg) {
             else if (!/look/i.test(s0.msg || '')) { err = d.shape + ': the ' + ws + ' miss does not say what to look at (got "' + s0.msg + '")'; break; }
             else if ((d.names && Object.values(d.names).some(n => s0.msg.indexOf(' ' + n.toLowerCase()) >= 0)) || /\bthe (how|times)\b/.test(s0.msg)) { err = d.shape + ': the ' + ws + ' message reads badly ("' + s0.msg + '")'; break; }
             else if (ws !== 'ans' && (s0.tryN || {})[ws] === 1 && app.querySelector('.obk .obk-pulse')) { err = d.shape + ': after ONE wrong ' + ws + ' the right one already glows'; break; }
-            else out.did[ws] = 1; }
+            else { out.did[ws] = 1;
+              /* after a SECOND wrong model pick, the message names the right kind of story and the right model glows */
+              if (ws === 'shape' && (s0.tryN || {}).shape === 2) { if (!app.querySelector('.cka-bm-sh.obk-pulse[data-k="' + d.shape + '"]') || !/This story/.test(s0.msg)) { err = d.shape + ': after two wrong models there is no glow or no reason'; break; } out.did.step2 = 1; } } }
           await sleep(3); continue; }
         if (st !== 'q') { const o = app.querySelector('[data-ob=rpick]:not([disabled])'); if (o) { const q = p.ob.bite.ready[p.ob.ri]; app.querySelector('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]').click(); await sleep(3); continue; }
           const go = app.querySelector('.ob-foot .ob-go'); if (!go) { err = st + ': no forward button'; break; } go.click(); await sleep(3); continue; }
@@ -95,7 +98,7 @@ module.exports = async function (pg) {
     return out;
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   r.bad.forEach(b => fails.push('barmodel: ' + b));
-  const missing = ['compare:big', 'join:whole', 'times:big', 'join:part2', 'compare:diff', 'times:small', 'join:part', 'compare:small', 'times:times'].filter(k => !r.seen[k]).concat(['shape', 'place', 'op', 'ans', 'solved'].filter(k => !r.did[k]).map(k => 'the ' + k + ' miss'));
+  const missing = ['compare:big', 'join:whole', 'times:big', 'join:part2', 'compare:diff', 'times:small', 'join:part', 'compare:small', 'times:times'].filter(k => !r.seen[k]).concat(['shape', 'place', 'op', 'ans', 'solved', 'hear', 'step2'].filter(k => !r.did[k]).map(k => 'the ' + k + ' miss'));
   if (missing.length) fails.push('barmodel: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('barmodel: join, compare and times bar models (every asked place) play by tap to "mastered"; misses at the model, place, sign and answer say what to look at; two wrong answers show the answer; join parts go either way; a drop places a number; bad data refused');
   return { fails, oks };

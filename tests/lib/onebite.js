@@ -61,6 +61,7 @@ function obkStep(wrong) {
       if (s.step === 'place') { const p = P.find(q => s.at[q] == null), want = q => q === d.ask ? '?' : String(d.vals[q]);
         const ok = (x, q) => d.shape === 'join' && (q === 'part' || q === 'part2') ? (x === want('part') || x === want('part2')) : x === want(q);
         if (s.sel < 0) { const j = s.pool.findIndex((x, jj) => !s.usedJ[jj] && (w ? !ok(x, p) : ok(x, p))); return tap('tile', j >= 0 ? j : s.pool.findIndex((x, jj) => !s.usedJ[jj] && ok(x, p))); }
+        if (!ok(s.pool[s.sel], p)) return tap('tile', s.sel);   /* a wrong pick stays picked after a miss: let it go first */
         return tap('slot', p); }
       const op = { join: d.ask === 'whole' ? '+' : '−', compare: d.ask === 'big' ? '+' : '−', times: d.ask === 'big' ? '×' : '÷' }[d.shape];
       if (!s.op) return tap('op', w ? ['+', '−', '×', '÷'].find(o => o !== op) : op);

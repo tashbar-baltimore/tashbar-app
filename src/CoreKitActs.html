@@ -678,8 +678,8 @@
   var BM_PL = { join: ['part', 'part2', 'whole'], compare: ['big', 'small', 'diff'], times: ['small', 'times', 'big'] };
   var BM_LAB = { part: 'Part', part2: 'Part', whole: 'Total', big: 'More', small: 'Less', diff: 'How many more', times: 'How many times' };
   var BM_SHAPE = { join: 'Put together', compare: 'Compare', times: 'Times as many' };
-  var BM_MEANS = { join: 'Put together is for amounts that join into one total.', compare: 'Compare is for two amounts where one has more.', times: 'Times as many is for one amount copied again and again.' };
-  var BM_RIGHT = { join: 'This story puts amounts together into one total.', compare: 'This story compares two amounts: one has more.', times: 'This story says one amount is so many times another.' };
+  var BM_MEANS = { join: 'Put together is for amounts that join into one total.', compare: 'Compare is for two amounts where one has more.', times: 'Times as many is for equal groups: one amount again and again.' };
+  var BM_RIGHT = { join: 'This story puts amounts together into one total.', compare: 'This story compares two amounts: one has more.', times: 'This story has equal groups: one amount again and again.' };
   function bmAll(d) { var v = {}, k; for (k in d.vals) v[k] = d.vals[k]; var a = d.ask;
     if (d.shape === 'join') v[a] = a === 'whole' ? v.part + v.part2 : v.whole - (a === 'part' ? v.part2 : v.part);
     else if (d.shape === 'compare') v[a] = a === 'big' ? v.small + v.diff : a === 'small' ? v.big - v.diff : v.big - v.small;
@@ -692,8 +692,9 @@
   function bmLab(d, p) { return d.shape === 'times' ? BM_LABT[p] : BM_LAB[p]; }
   function bmName(d, p) { return (d.names && d.names[p]) || bmLab(d, p); }
   /* how a place reads in a sentence: "the total", "Moshe's amount", "how many more" */
-  function bmSay(d, p) { if (d.names && d.names[p]) return d.names[p] + '’s amount';
-    return d.shape === 'times' ? { small: 'the short bar', big: 'the long bar', times: 'how many times' }[p] : { part: 'a part', part2: 'a part', whole: 'the total', big: 'the bigger amount', small: 'the smaller amount', diff: 'how many more' }[p]; }
+  /* what a place holds, for the messages: "that box holds the total. Is 30 the total?" */
+  function bmSay(d, p) { return d.shape === 'times' ? { small: 'one short bar', big: 'the whole long bar', times: 'how many short bars fit' }[p]
+      : { part: 'one part', part2: 'one part', whole: 'the total', big: 'the bigger amount', small: 'the smaller amount', diff: 'the difference' }[p]; }
   function bmFits(d, tile, p) { var want = function (q) { return q === d.ask ? '?' : String(d.vals[q]); };
     if (d.shape === 'join' && (p === 'part' || p === 'part2')) return tile === want('part') || tile === want('part2');
     return tile === want(p); }
@@ -711,20 +712,21 @@
       var all = bmAll(d), v = all[d.ask]; if (!(v > 0 && v % 1 === 0)) return 'the answer must be a whole number above 0';
       if (v > 9999) return 'the answer must be 9999 or less';
       if (d.shape === 'times' && (all.times < 2 || all.times > 10)) return 'times must be from 2 to 10 (the long bar shows that many copies)';
-      var has = function (n) { return new RegExp('(^|[^0-9])' + n + '([^0-9]|$)').test(S(d.story)); };
+      var plain = S(d.story).replace(/(\d),(\d)/g, '$1$2'), has = function (n) { return new RegExp('(^|[^0-9])' + n + '([^0-9]|$)').test(plain); };
       if (known.some(function (p) { return !has(d.vals[p]); })) return 'the story must hold both known numbers (' + known.map(function (p) { return d.vals[p]; }).join(' and ') + ')';
       if (has(v) && known.every(function (p) { return d.vals[p] !== v; })) return 'the story must not hold the answer (' + v + ')';
       if (d.names != null) { if (typeof d.names !== 'object') return 'names is {place: word}';
-        var bad = Object.keys(d.names).filter(function (k) { return P.indexOf(k) < 0 || !d.names[k] || /[0-9]/.test(S(d.names[k])) || S(d.names[k]).length > 14; });
-        if (bad.length) return 'names may only name ' + P.join(', ') + ', in words (no numbers), 14 letters or fewer'; }
+        var bad = Object.keys(d.names).filter(function (k) { return d.shape === 'join' || (k !== 'big' && k !== 'small') || !d.names[k] || /[0-9]/.test(S(d.names[k])) || S(d.names[k]).length > 14; });
+        if (bad.length) return 'names may only name big and small (compare or times), in words (no numbers), 14 letters or fewer'; }
       if (d.choose && (!isArr(d.choose) || d.choose.length < 2 || d.choose.indexOf(d.shape) < 0 || d.choose.some(function (c, i) { return !BM_PL[c] || d.choose.indexOf(c) !== i; }))) return 'choose is 2 or 3 different shapes, including the right one';
       return ''; },
     opts: function (d) { return d.choose || ['join', 'compare', 'times']; },
-    init: function (d) { var P = BM_PL[d.shape]; return { step: 'shape', offS: {}, at: {}, sel: -1, usedJ: {}, pool: shufNot(P.map(function (p) { return p === d.ask ? '?' : String(d.vals[p]); })), op: '', offOp: {}, typed: '', bad: '', tries: 0, tryN: {} }; },
+    init: function (d) { var P = BM_PL[d.shape]; if (!d.hear) d.hear = S(d.story);   /* the read-aloud tool on the story reads the word problem (kitTap 'hear') */ return { step: 'shape', offS: {}, at: {}, sel: -1, usedJ: {}, pool: shufNot(P.map(function (p) { return p === d.ask ? '?' : String(d.vals[p]); })), op: '', offOp: {}, typed: '', bad: '', tries: 0, tryN: {} }; },
     say: function () { return 'Build the bar model. Then solve the story.'; },
     how: function () { return 'Pick the bars that fit the story. Put each number on its bar. Then pick the sign and type the answer.'; },
     label: function (d) { return 'Bar model: ' + S(d.story); },
-    view: function (d, s, c) { var v = bmAll(d), h = '<p class="cka-bm-story' + (s.step === 'solve' ? ' tight' : '') + '">' + E(d.story) + '</p>';
+    view: function (d, s, c) { var v = bmAll(d), spk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+      var h = '<div class="cka-bm-storyrow"><p class="cka-bm-story' + (s.step === 'solve' ? ' tight' : '') + '">' + E(d.story) + '</p>' + (W.TLK && W.TLK.tool ? W.TLK.tool(spk, 'Read the story to me', 'data-obk="hear"') : '<button type="button" class="obk-btn" data-obk="hear" aria-label="Read the story to me">' + spk + '</button>') + '</div>';
       if (s.step === 'shape') { var hs = bmHelp(s, 'shape', c);
         h += '<p class="obk-note">Which bars fit the story?</p><div class="cka-bm-shapes">' + (d.choose || ['join', 'compare', 'times']).map(function (sh) {
           return '<button type="button" class="obk-btn cka-bm-sh' + (s.bad === sh ? ' obk-shake' : '') + (hs && sh === d.shape ? ' obk-pulse' : '') + '" data-obk="shape" data-k="' + sh + '"' + (s.offS[sh] ? ' disabled' : '') + '>' + T.barmodel.mini(sh) + '<span>' + BM_SHAPE[sh] + '</span></button>'; }).join('') + '</div>';
@@ -749,8 +751,8 @@
       return '<svg viewBox="0 0 84 46" width="84" height="46" aria-hidden="true">' + g + '</svg>'; },
     /* the bars, drawn to scale inside one shared area per row (so rows line up); each place is a kit slot he taps or drops a number on */
     bars: function (d, s, c, v) { var hp = bmHelp(s, 'place', c), slot = function (p) { var j = s.at[p];
-        return '<button type="button" class="obk-slot cka-bm-slot' + (j != null ? ' full' : '') + (s.step === 'place' && hp && s.sel >= 0 && j == null && bmFits(d, s.pool[s.sel], p) ? ' obk-pulse' : '') + '" data-obk="slot" data-k="' + p + '" data-obk-drop="slot"' + (s.step !== 'place' || j != null ? ' disabled' : '') + ' aria-label="' + E(bmName(d, p)) + (j != null ? ': ' + E(s.pool[j]) : ', empty') + '">' + (j != null ? E(s.pool[j]) : '') + '<small>' + E(bmLab(d, p)) + '</small></button>'; };
-      var pct = function (x, of) { return Math.max(12, Math.min(100, Math.round(x / of * 1000) / 10)) + '%'; }, who = function (p) { return '<span class="cka-bm-who">' + E(d.names && d.names[p] || '') + '</span>'; };
+        return '<button type="button" class="obk-slot cka-bm-slot' + (j != null ? ' full' : '') + (s.step === 'place' && hp && s.sel >= 0 && j == null && bmFits(d, s.pool[s.sel], p) ? ' obk-pulse' : '') + '" data-obk="slot" data-k="' + p + '" data-obk-drop="slot"' + (s.step !== 'place' || j != null ? ' disabled' : '') + ' aria-label="' + E(bmName(d, p)) + (j != null ? ': ' + E(s.pool[j]) : ', empty') + '">' + (j != null ? E(s.pool[j] === '?' && s.ans ? s.ans : s.pool[j]) : '') + '<small>' + E(bmLab(d, p)) + '</small></button>'; };
+      var pct = function (x, of) { return Math.max(12, Math.min(100, Math.round(x / of * 1000) / 10)) + '%'; }, who = function () { return ''; };   /* names stay off the bars: deciding who has more is his job */
       var h = '<div class="cka-bm' + (s.step === 'solve' ? ' tight' : '') + '">';
       if (d.shape === 'join') {
         h += '<div class="cka-bm-brace">' + slot('whole') + '</div><div class="cka-bm-row"><div class="cka-bm-bar a" style="flex:' + v.part + '">' + slot('part') + '</div><div class="cka-bm-bar b" style="flex:' + v.part2 + '">' + slot('part2') + '</div></div>'; }
@@ -759,18 +761,18 @@
           '<div class="cka-bm-row">' + who('small') + '<div class="cka-bm-area"><div class="cka-bm-bar b" style="width:' + pct(v.small, v.big) + '">' + slot('small') + '</div><div class="cka-bm-diff">' + slot('diff') + '</div></div></div>'; }
       else { var k = v.times, open = d.ask === 'times', cells = '';
         for (var i = 0; i < k; i++) cells += '<div class="cka-bm-bar a cell"></div>';
-        h += '<div class="cka-bm-row">' + who('small') + '<div class="cka-bm-area"><div class="cka-bm-bar b" style="width:' + (100 / k).toFixed(2) + '%"></div><span class="cka-bm-xl">× how many?</span>' + slot('times') + '</div><div class="cka-bm-end">' + slot('small') + '</div></div>' +
-          '<div class="cka-bm-row">' + who('big') + '<div class="cka-bm-area">' + (open ? '<div class="cka-bm-bar a" style="width:100%"></div>' : '<div class="cka-bm-cells">' + cells + '</div>') + '</div><div class="cka-bm-end">' + slot('big') + '</div></div>'; }
+        h += '<div class="cka-bm-row">' + who('small') + '<div class="cka-bm-area"><div class="cka-bm-bar b" style="width:' + (open ? '22' : (100 / k).toFixed(2)) + '%"></div><span class="cka-bm-sp"></span>' + slot('times') + '</div><div class="cka-bm-end">' + slot('small') + '</div></div>' +
+          '<div class="cka-bm-row">' + who('big') + '<div class="cka-bm-area">' + (open ? '<div class="cka-bm-bar a broken" style="width:100%"><span>not to scale</span></div>' : '<div class="cka-bm-cells">' + cells + '</div>') + '</div><div class="cka-bm-end">' + slot('big') + '</div></div>'; }
       return h + '</div>'; },
     tap: function (d, s, a, k, drop) { s.bad = ''; var P = BM_PL[d.shape];
       if (s.step === 'shape') { if (a !== 'shape' || s.offS[k]) return;
         if (k === d.shape) { s.step = 'place'; return; }
         s.offS[k] = 1; s.bad = k; bmTry(s, 'shape'); s.msg = 'Look: ' + BM_MEANS[k] + (s.tryN.shape >= 2 ? ' ' + BM_RIGHT[d.shape] : ' Read the story again.'); return; }
       if (s.step === 'place') {
-        var put = function (j, p) { if (s.at[p] != null || s.usedJ[j]) return; s.sel = -1;
-          if (bmFits(d, s.pool[j], p)) { s.at[p] = j; s.usedJ[j] = 1; if (P.every(function (q) { return s.at[q] != null; })) s.step = 'solve'; return; }
-          s.bad = 't' + j; bmTry(s, 'place');
-          s.msg = s.pool[j] === '?' ? 'Look: the ? is what the question asks. Does it ask for ' + bmSay(d, p) + '?' : 'Look: that box is ' + bmSay(d, p) + '. Is ' + s.pool[j] + ' ' + bmSay(d, p) + '?'; return; };
+        var put = function (j, p) { if (s.at[p] != null || s.usedJ[j]) return;
+          if (bmFits(d, s.pool[j], p)) { s.sel = -1; s.at[p] = j; s.usedJ[j] = 1; if (P.every(function (q) { return s.at[q] != null; })) s.step = 'solve'; return; }
+          s.sel = j; s.bad = 't' + j; bmTry(s, 'place');   /* his number stays picked, so he can try another place */
+          s.msg = s.pool[j] === '?' ? 'Look: the ? is what the question asks. Does it ask for ' + bmSay(d, p) + '?' : 'Look: that box holds ' + bmSay(d, p) + '. Is ' + s.pool[j] + ' ' + bmSay(d, p) + '?'; return; };
         if (a === 'tile') { var j = +k; if (drop && drop.a === 'slot') return put(j, drop.k); s.sel = s.sel === j ? -1 : j; return; }
         if (a === 'slot') { if (s.sel < 0) { s.msg = 'First tap a number. Then tap its place.'; return; } return put(s.sel, k); }
         return; }
@@ -784,18 +786,19 @@
         : o === '×' ? 'the long bar is the short bar ' + d.vals.times + ' times.' : d.ask === 'times' ? 'how many short bars fit in the long bar?' : 'the long bar shares into ' + d.vals.times + ' equal pieces.'; },
     ready: function (d, s) { return s.step === 'solve' && !!s.op && s.typed.length > 0; },
     judge: function (d, s) { var want = bmAll(d)[d.ask], got = +s.typed, eq = bmEq(d);
-      if (got === want) { s.note = eq[0] + ' ' + s.op + ' ' + eq[1] + ' = ' + want + (d.unit ? ' ' + d.unit : '') + '.'; return { ok: true }; }
+      if (got === want) { s.ans = String(want); s.note = eq[0] + ' ' + s.op + ' ' + eq[1] + ' = ' + want + (d.unit ? ' ' + d.unit : '') + '.'; return { ok: true }; }
       var sense = (s.op === '+' || s.op === '×') && got <= eq[0] ? ' It must be more than ' + eq[0] + '.' : (s.op === '−' || s.op === '÷') && got >= eq[0] ? ' It must be less than ' + eq[0] + '.' : '';
       s.typed = ''; return { ok: false, msg: 'Look: work out ' + eq[0] + ' ' + s.op + ' ' + eq[1] + ' again.' + sense }; },
     solve: function (d, s) { var P = BM_PL[d.shape]; s.step = 'solve'; s.usedJ = {}; s.at = {};
       P.forEach(function (p) { var j = s.pool.findIndex(function (x, jj) { return !s.usedJ[jj] && bmFits(d, x, p); }); s.at[p] = j; s.usedJ[j] = 1; });
-      s.op = bmOp(d); s.typed = String(bmAll(d)[d.ask]); s.bad = ''; }
+      s.op = bmOp(d); s.typed = String(bmAll(d)[d.ask]); s.ans = s.typed; s.bad = ''; }
   };
   CSS += '.cka-bm-story{max-width:640px;margin:0 auto;font-weight:600;font-size:19px;line-height:1.45;color:#1F2A44;text-align:left;background:#FFFDF6;border:2px solid #F0E2BC;border-radius:14px;padding:10px 14px}' +
+    '.cka-bm-storyrow{display:flex;gap:8px;align-items:flex-start;width:100%;max-width:640px;margin:0 auto}.cka-bm-storyrow .cka-bm-story{flex:1;margin:0}.cka-bm-storyrow svg{width:22px;height:22px;display:block}' +
     '.cka-bm-shapes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.obk .cka-bm-sh{flex-direction:column;min-width:120px;min-height:96px;padding:8px 12px;font-size:16px}.obk .cka-bm-sh:disabled{opacity:.45}' +
     '.cka-bm{width:100%;max-width:640px;margin:0 auto;display:grid;gap:10px}.cka-bm-row{display:flex;align-items:center;gap:6px;width:100%}.cka-bm-area{flex:1;min-width:0;display:flex;align-items:stretch}' +
     '.cka-bm-who{flex:0 0 72px;font-weight:800;font-size:14px;color:#4B5B78;text-align:right;overflow-wrap:anywhere}.cka-bm-who:empty{flex-basis:0}' +
-    '.cka-bm-end{flex:0 0 auto;display:flex;justify-content:center;min-width:96px}.cka-bm-row.x{justify-content:flex-end;gap:10px}.cka-bm-xl{margin-left:auto;padding:0 6px;align-self:center;font-weight:800;font-size:15px;color:#4B5B78;white-space:nowrap}' +
+    '.cka-bm-end{flex:0 0 auto;display:flex;justify-content:center;min-width:96px}.cka-bm-row.x{justify-content:flex-end;gap:10px}.cka-bm-sp{flex:1}.cka-bm-bar.broken{background-image:repeating-linear-gradient(115deg,transparent 0 46%,rgba(255,255,255,.9) 46% 50%,transparent 50% 100%);background-size:60px 100%;background-position:center}.cka-bm-bar.broken span{font:700 12px/1 system-ui,sans-serif;color:#1F2A44;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px}.cka-bm-xl{margin-left:auto;padding:0 6px;align-self:center;font-weight:800;font-size:15px;color:#4B5B78;white-space:nowrap}' +
     '.cka-bm-bar{box-sizing:border-box;min-height:56px;display:flex;align-items:center;justify-content:center;border:2px solid #1F2A44;border-radius:8px;background:#8DB4F2}.cka-bm-bar.b{background:#F2C65C}.cka-bm-bar.cell{flex:1;min-width:0}' +
     '.cka-bm-row>.cka-bm-bar.a+.cka-bm-bar.b{border-left-width:0;border-radius:0 8px 8px 0}.cka-bm-row>.cka-bm-bar.a:first-child{border-radius:8px 0 0 8px}' +
     '.cka-bm-cells{flex:1;display:flex;gap:0}.cka-bm-cells .cell+.cell{border-left-width:0}' +
@@ -807,7 +810,7 @@
     '.cka-bm-eq{display:flex;gap:10px;justify-content:center;align-items:center;font-weight:900;font-size:26px;color:#1F2A44}.cka-bm-eq .gap,.cka-bm-eq .ans.empty{min-width:48px;text-align:center;border-bottom:3px solid #1F2A44;color:#9AA6BA}.cka-bm-eq .op{color:#3B6FD8}.cka-bm-eq .ans{min-width:48px;text-align:center}' +
     '.cka-bm-ops,.cka-bm-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:720px;margin:0 auto}.obk .cka-bm-o{font-size:28px;min-width:56px}.obk .cka-bm-k{min-width:46px;width:46px;height:44px;min-height:44px;padding:0;font-size:22px}.cka-bm-story.tight{font-size:16px;padding:6px 10px}' +
     '.cka-bm.tight{gap:4px}.cka-bm.tight .cka-bm-bar,.cka-bm.tight .cka-bm-diff{min-height:44px}.obk .cka-bm.tight .cka-bm-slot{min-height:44px;font-size:18px}' +
-    '@media (max-width:480px){.cka-bm-opnote{display:none}.cka-bm-story{font-size:16px;padding:8px 10px}.cka-bm-who{flex-basis:54px;font-size:12px}.obk .cka-bm-slot{min-width:52px;font-size:18px}.cka-bm-end{min-width:60px}.cka-bm-xl{font-size:13px}}';
+    '@media (max-width:480px){.cka-bm-story{font-size:16px;padding:8px 10px}.cka-bm-who{flex-basis:54px;font-size:12px}.obk .cka-bm-slot{min-width:52px;font-size:18px}.cka-bm-end{min-width:60px}.cka-bm-xl{font-size:13px}}';
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
      Gap A6 (2026-11-26): the parts loader (Speed.js) HOLDS every timer a piece starts until all pieces have run, then replays a boy's
