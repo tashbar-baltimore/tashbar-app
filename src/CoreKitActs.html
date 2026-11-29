@@ -800,7 +800,7 @@
     var ks = Object.keys(g.els).filter(function (k) { var e = g.els[k];
       if (d.task === 'explore') return d.parts[e.part] && !s.seen[e.part]; if (d.task === 'unfold' && d.model === 'cylinder') return k === 'side'; return e.flat && !s.lit[k]; });
     if (d.task === 'explore' && !ks.length) { var pv = idx.filter(function (i) { var p = s3VPart(d, g.verts[i]); return d.parts[p] && !s.seen[p]; }), pvv = pv.filter(seesV); s.hintV = pvv.length ? pvv[0] : pv.length ? pv[0] : -1; return; }
-    var vis = ks.filter(function (k) { return s.step === 'net' || s3Faces(g.els[k].n, s.rx, s.ry); }); s.hintK = vis.length ? vis[0] : ks.length ? ks[0] : ''; }
+    var vis = ks.filter(function (k) { return s.step === 'net' || s3Faces(g.els[k].n, s.rx, s.ry); }); s.hintK = vis.length ? vis[0] : ''; if (!vis.length && ks.length) s.note = 'Use the arrows to turn it. Look underneath too.'; }   /* never glow a face he cannot see: tell him to turn it */
   S3.solid = function (d, s, c) { var g = s3Geo(d), m = d.model, h = '', net = s.step === 'net', sh = function (k) { return net ? 0.05 : s3Shade(g.els[k].n); };   /* an open net lies flat: one even light */
     s3Hint(d, s, g, c);
     var hasV = d.task === 'vertices' || (d.task === 'explore' && g.verts.some(function (v) { return d.parts[s3VPart(d, v)]; }));
@@ -857,7 +857,7 @@
       if (k === 'side') { s.lit.side = true; s.note = 'Yes! The curved side unrolls into a *rectangle*.'; return 'ok'; }
       s.bad = k; s.msg = s.keep = 'Look: that circle was a flat face. Find the curved side.'; return 'bump'; }
     if (d.task === 'vertices') { s.bad = k; s.msg = s.keep = 'Look: that is a flat face. A corner is a point where edges meet.'; return 'bump'; }
-    if (!e.flat) { s.bad = k; s.msg = s.keep = 'Look: that side is curved. It is not a face. Turn it. A ' + m + ' has ' + s3Count(F.faces, 'flat face', 'flat faces') + '.'; return 'bump'; }
+    if (!e.flat) { s.bad = k; s.msg = s.keep = 'That side is curved, not a face. Use the arrows to turn it. A ' + m + ' has ' + s3Count(F.faces, 'flat face', 'flat faces') + '.'; return 'bump'; }
     if (s.lit[k]) { s.note = 'You counted that face.' + (d.task === 'unfold' ? ' Tap one with no number.' : ' Find one with no number.'); return; }
     s.n++; s.lit[k] = s.n;
     if (s.n >= F.faces) { s.note = m === 'pyramid' ? 'A pyramid has *5 faces*: 1 square and 4 triangles.' : 'A ' + m + ' has *' + s3Count(F.faces, 'flat face', 'flat faces') + '*.' + (F.curved ? ' The side is curved.' : ''); return 'ok'; }
