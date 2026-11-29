@@ -24,9 +24,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'A *moral* is a lesson for everyone. His choice and the end show it.',
         m: { type: 'organizer', shape: 'chain', cards: ['Meir broke the kite.', 'Yehuda chose kind words.', 'Both boys laughed.', 'Be kind when others make a mistake.'], slots: ['The problem', 'His choice', 'How it ended', 'The moral'], join: 'then' } },
-      { t: 'Akiva found his Mishnah hard to read. He read one line each night. At the siyum, Akiva read a whole perek! Then everyone had cake.',
-        act: { type: 'organizer', shape: 'web', cards: ['Keep trying, even when it is hard.', 'He read one line each night.', 'Akiva read a whole perek!'], slots: ['The moral', 'Clue', 'Clue'], show: [0], extra: ['Everyone had cake.'],
-          say: 'Put the clues that prove the moral around it.', how: 'A clue shows his choice or how it ended. Skip small facts.' } },
+      { t: 'Akiva found his Mishnah hard to read. Mommy baked a cake. He read one line each night. At the siyum, Akiva read a whole perek!',
+        act: { type: 'organizer', shape: 'web', cards: ['Keep trying, even when it is hard.', 'He read one line each night.', 'Akiva read a whole perek!'], slots: ['The moral', 'Clue', 'Clue'], show: [0], extra: ['Mommy baked a cake.'],
+          say: 'Put the clues that prove the moral around it.', how: 'A clue shows his choice or how it ended. Skip small facts. A strong moral says *even when* it is hard.' } },
       { t: 'Now take the lesson from the story to *you*.',
         m: { type: 'move', t: 'Point at the story: what did he choose? Now point at yourself: what can I learn?' } },
       { who: { q: 'Shmuel forgot his lunch. Avi shared his sandwich. What is the moral?',
@@ -34,18 +34,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: 'The lost lunch is one *small fact*. A moral fits any boy.' } } ],
     play: [
       { type: 'evidence', q: 'Dani and the change: how did his choice end?',
-        p: ['Dani bought milk at the store.', 'The man gave him too much change.', 'Dani could buy candy with it.', 'Dani walked back and gave the money back.', 'The man smiled. "Your parents must be proud!"'], a: 4, look: 'how his choice ended',
-        say: 'Tap the clue that shows how his choice ended.', how: 'Find the end. How did someone feel about his choice?' },
-      { type: 'combine', story: 'Dani got too much change. No one would know. He gave it back.', a: 'Be honest.', b: 'No one would know.', o: ['even if', 'so', 'because'], j: 'even if', r: 'Be honest, even if no one would know.',
-        say: 'Join the two parts to make Dani\'s moral strong.', how: 'A strong moral still counts when nobody is watching.' },
+        p: ['Dani bought milk at the store.', 'The man gave him too much change.', 'Dani counted it twice.', 'He could buy candy with it.', 'Dani walked back and gave the money back.', 'The man smiled. "Your parents must be proud!"', 'Dani walked home with the milk.'], a: 5, look: 'how someone felt about his choice',
+        say: 'Tap the clue that shows how his choice ended.', how: 'Who felt something about his choice? Find that sentence.' },
+      { type: 'combine', story: 'Dani got too much change. No one was watching. He gave it back.', a: 'Be honest.', b: 'No one is watching.', o: ['even when', 'so', 'because'], j: 'even when', r: 'Be honest, even when no one is watching.',
+        say: 'Join the two parts to make Dani\'s moral strong.', how: 'Which joining words make a moral strong, like Akiva\'s?' },
       { type: 'write', what: 'moral', pic: '🪑', q: 'Chaim and the chair',
         story: 'At the wedding, an old man had no seat. Chaim was tired from dancing. He stood up and gave the man his chair. The man patted his hand. "Thank you, young man!"',
-        start: 'We should', keys: [{ w: ['help', 'give', 'care', 'respect', 'honor', 'kind', 'nice', 'polite', 'chesed', 'others', 'other people', 'older', 'old', 'elderly', 'elders', 'everyone', 'someone', 'think of', 'think about'], tip: 'Tell what any boy should do, like Chaim did.' }],
-        traps: [{ w: ['dancing is', 'dance more', 'dance at'], tip: 'That is not what Chaim chose. Look at his choice again.' }],
-        caps: true, min: 4, max: 15, bank: ['help', 'others', 'older people', 'even when'],
+        start: 'We should', keys: [{ w: ['help', 'give our', 'give my', 'give your', 'give them', 'give a', 'give up our', 'give up my', 'care', 'respect', 'honor', 'kind', 'nice', 'polite', 'chesed', 'others', 'other people', 'older', 'old', 'elderly', 'elders', 'grown', 'grownup', 'grownups', 'adult', 'adults', 'zaidy', 'bubby', 'everyone', 'someone', 'think of', 'think about', 'first', 'let'], tip: 'Tell what any boy should do, like Chaim did.' }],
+        traps: [{ w: ['dancing is', 'dance more', 'dance at', 'when dancing', 'give up when', 'the man a chair', 'all our money', 'best seat'], tip: 'That is not what Chaim chose. Look at his choice again.' }],
+        caps: true, min: 3, max: 15, bank: ['people', 'when', 'because', 'always'],
         model: 'We should help older people, even when we are tired.',
         say: 'Write the moral of Chaim\'s story for any boy.', how: 'What did Chaim choose? Say it as a lesson: We should...' } ],
-    done: 'Find the hard choice. See how it ends. Then say the *moral* for everyone!' });
+    done: 'Find his choice. See how it ends. Then say the *moral* for everyone!' });
 
   HOW('READ.LIT.L04.01', {
     'Read the story. What did Shloimy do? || Thank You, Mr. Katz\nEvery morning, Mr. Katz the bus driver w': 'Find the part where the boy decides to do something.\nRead what he did there, and for whom.\nTap the choice that tells it.',

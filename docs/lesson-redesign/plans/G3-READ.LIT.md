@@ -48,3 +48,13 @@ Scores: goal 4, method 4, progression 4, thinking 3, mistakes 3, age fit 4, taug
 3. Evidence: Dani's choice was a fair "best clue" (learn 2 counts the choice as a clue). Done: the question is now "how did his choice end?", which has one answer.
 4. Who's right repeated the kite moral word for word from learn 1. Done: a new story (Shmuel forgot his lunch, Avi shared): "Shmuel left his lunch at home" (small fact) vs "Share with a friend who needs it."
 Optional taken: combine is now "Be honest" + "No one would know" with even if / because / so (not the web's "even when"), with Dani's story on the READ card; Akiva's story in order (hard to read, one line a night, a whole perek, then cake); the hook question fits above the button bar.
+
+## Lesson review round 2 (a new fresh strict reviewer, 2026-11-29)
+Scores: goal 4, method 3, progression 3, thinking 2, mistakes 3, age fit 4, taught then asked 3, correct 1 (the write), warm 5, variety and making 3, visuals 3, fun 3. Required, and what was done:
+1. Write: "respect our elders" (3 words), "let a grown up have our seat", "let a zaidy sit" were refused; "give the man a chair", "give up when we are tired", "give away all our money" passed. Done: min 3; keys grown, grownup, adult, zaidy, bubby, first, let, and "give" only as give our / my / your / them / a / up our; traps give up when, the man a chair, all our money, best seat. Run through the kit's real matcher: 15 of 15 fair morals accepted, 8 of 9 wrong ones refused ("always be nice when dancing" passes, and is a kind moral).
+2. Write bank built the model. Done: the bank is people / when / because / always.
+3. Evidence: the answer was the last card. Done: two more cards ("Dani counted it twice." in the middle, "Dani walked home with the milk." at the end); the How asks who felt something about his choice.
+4. Web: the cake was the story's ending, a fair "how it ended". Done: "Mommy baked a cake." sits mid-story.
+5. Combine "even if" was never taught. Done: learn 2's How now teaches "A strong moral says *even when* it is hard."; combine is "Be honest." + "No one is watching." with even when / so / because (a new moral, the taught joining words).
+6. The check page's story box: the shared Show me page (not this lesson's data); the story is read aloud and scrolls in its box. Noted for the layout seat.
+Optional taken: Done says "his choice", as Learn does.
