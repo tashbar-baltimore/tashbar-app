@@ -614,7 +614,7 @@
       s.note = 'Twins! The ' + sn + ' and ' + nm + ' are both *' + sd[0] + ' × ' + sd[1] + '*. ' + pairs + ' of 3 pairs.'; return; }
     if (s.step !== 'twin') { s.note = 'First tap *Open the box*. Watch it open flat.'; return; }
     if (k === s.glow) { s.note = 'That is the glowing face. Find its *twin*: the same size.'; return; }
-    var g = s3Dims(d, s.glow);
+    var g = s3Dims(d, s.glow); if (s.glow === 'left' || s.glow === 'right') g = [g[1], g[0]];   /* as the open net reads: across × down */
     if (k === S3_TWIN[s.glow]) { s.lit[k] = 1; s.lit[s.glow] = 1; s.note = 'Yes! Both are *' + g[0] + ' × ' + g[1] + '*. Twins!'; return 'ok'; }
     s.bad = k; s.msg = s.keep = 'Look again: the glowing face is ' + g[0] + ' by ' + g[1] + ' squares. Find the other face that size.'; return 'bump'; };
 
