@@ -177,6 +177,14 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) retu
  const s=stack.find(x=>x.id===box.id); if(k==='back'&&s&&s.o.onBack){ s.o.onBack(); return; }
  if(k==='home'||k==='x'||k==='back') close(id,k); });
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||!stack.length) return; const top=document.getElementById(stack[stack.length-1].id); if(top&&top.classList.contains('shk-pop')) close(stack[stack.length-1].id.replace(/^shk-/,''),'x'); });
-window.SHK={ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+/* SOUNDS OF THE WORLD (docs/WORLD.md): a soft whoosh on every flight and a warm chime on a check mark. Made in the browser (no files).
+   Quiet when his sound is off (SND.on, the corner menu's Sound). Added only if the page does not have them yet. */
+try{ if(typeof SND!=='undefined'&&SND&&typeof SND.t==='function'){
+ if(!SND.whoosh) SND.whoosh=function(){ if(!this.on) return; try{ this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)(); const c=this.ctx, n=Math.floor(c.sampleRate*.9), b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n); const s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(), t=c.currentTime; s.buffer=b; f.type='bandpass'; f.Q.value=1.1;
+  f.frequency.setValueAtTime(320,t); f.frequency.exponentialRampToValueAtTime(1600,t+.45); f.frequency.exponentialRampToValueAtTime(520,t+.9); g.gain.value=.07; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }catch(e){} };
+ if(!SND.chime) SND.chime=function(){ [784,1175,1568].forEach((f,i)=>this.t(f,.5,'sine',i*.07,.045)); };
+} }catch(e){}
+window.SHK={has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>
