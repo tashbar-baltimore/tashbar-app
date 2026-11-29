@@ -300,7 +300,7 @@ function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)
  const sub=x=>x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
  const todo=B.core.filter(x=>!isDone(x)), finished=B.core.filter(isDone);
  if(complete&&ycCelebrated!==s.id){ ycCelebrated=s.id; setTimeout(ycConfetti,500); }
- if(ycDoneSeen.id===s.id&&done>ycDoneSeen.n&&!complete){ try{ SND.chime&&SND.chime(); }catch(e){} } ycDoneSeen={id:s.id,n:done};   /* a warm chime when a crystal lights (docs/WORLD.md) */
+ const bkId=String(s.id||'').replace(/:\d+c?$/,''); if(ycDoneSeen.id===bkId&&done>ycDoneSeen.n&&!complete){ try{ SND.chime&&SND.chime(); }catch(e){} } ycDoneSeen={id:bkId,n:done};   /* a warm chime when a crystal lights (docs/WORLD.md) */
  const why=y.why==='empty'?'No class work right now, so it is time for your bucket list.':y.why==='now'?'Your teacher sent you to your bucket list.':complete?'Your core is done. Your add-ons are open!':'Do your core tasks in any order. Each one you finish lights a crystal.';
  const crystals=`<div class="ycq-crystals" aria-label="${done} of ${B.core.length} crystals lit">${B.core.map((x,i)=>ycCrystal(i<done,i)).join('')}</div>`;
  const board=`<div class="ycq-board${complete?' ycq-glow':''}${window.SHK&&SHK.has('ycw-k-board')?' ycq-pic':''}">
