@@ -13,7 +13,7 @@
 | Method | I do (table: plain → spiced up), we do (sort with How showing; Who's right heavy/heavily), you do (he writes the cat caption, fixes two adverbs in a real note, builds a heard sentence). Retrieval: a whole sentence tells who did what (WRIT.SENT.L02.01) and Describing Words (Gr 1) |
 | Style | `build` |
 | Setting | Shmuel's captions for his sukkah pictures; his little brother's note |
-| Hook | `compare`, two captions as tiles: "The sukkah has lights." / "The cozy sukkah has tiny golden lights." No buttons. q: "Which one can you see in your head?" Pay: "The second one! *Adjectives* like cozy and golden paint the picture." |
+| Hook | `wouldyou`, 📸, two lines as tiles: "The sukkah has lights." / "The cozy sukkah has tiny golden lights." No buttons. q: "Which one helps you see it?" Pay: "The second one! *Adjectives* like cozy and golden paint the picture." |
 | Learn 1 | Table (Plain / Spiced up): adjective a cat → a fluffy cat; lights → golden lights; adverb she sang → she sang sweetly; he walked → he walked slowly. t: "An *adjective* tells what a thing is like: a fluffy cat." |
 | Learn 2 | `sort` (Adjective: what it is like / Adverb: how it is done): cozy, softly, golden, carefully, tall, loudly. t: "An *adverb* tells how. Many adverbs end in -ly." |
 | Learn 3 | Who's right: "The rain fell on the sukkah." Eli "The rain fell heavy." / Dani "The rain fell heavily." Why: "*Heavily* is the adverb: it tells how the rain fell." |
@@ -32,3 +32,8 @@
 **Which check question each part teaches.** (1) adjective in a sentence: learn 1 (right before the naming word), learn 2 sort, Try 1 (adjective before cat), Try 3 (big brother). (2) adverb that fits (gently, not gentle): Who's right (heavily, not heavy), Try 2 edit (quietly, happily), Try 3 (quietly, not quiet). (3) a sentence with both: hook (cozy, tiny, golden), Try 1 (he writes both), Try 3 (big ... quietly).
 
 Visual Support Plan: `docs/visual-plans/WRIT.SENT.L03.md`.
+
+## Review round 1 (fresh strict reviewer: plan and lesson) and fixes
+No wrong answer key. Scores: goal 5, method 4, progression 3, thinking 3, mistakes 4, age fit 4, taught then asked 5, correct and clear 3, warm 5, variety and making 5, visuals 3, fun 4.
+REQUIRED and fixed: (1) the sort's How named cozy as an adjective and golden was labelled earlier → new cards bright, softly, round, carefully, friendly (an adjective that ends in -ly, so he sorts by meaning), loudly; the How is a test frame ("Try it in: a ___ sukkah" / "he sang ___"). (2) Only the right dictation tile had the period → the decoy is "clear." too; the sentence is now "My big brother read clearly." (3) quietly was used 3+ times → the write model is "calmly", the edit fixes soft → softly and happy → happily (decoys softest, happiest, not defendable), the move uses tall / tiny / slowly / quickly. (4) The write keys refused fair sentences → the adjective and adverb lists are much longer (furry, warm, hungry, cozy, golden ...; peacefully, gently, lazily, sweetly ...), and a trap catches an adverb before cat ("calmly cat"). (6) The hook showed a hut (🛖) and its question sat under the button → a camera (📸), kind `wouldyou` ("YOU PICK", which fits "Which one helps you see it?"), a one-line top text; the question now shows.
+Optional taken: learn 1 shows adjectives only, with pictures (🐈 a fluffy cat, 💡 golden lights, 🎩 a tall hat), and says "what kind" (the check hint's words); the adverb is defined on learn 2; the move acts out both words; the write screen shows a cat picture; no "caption" word on screen.
