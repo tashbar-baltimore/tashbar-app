@@ -128,3 +128,9 @@ A fresh agent saw every screen of this lesson and of MATH.GEO.L03.01, MATH.NUM.L
 
 ## Screen layout (DESIGN.md 6b, master prompt 4.1)
 After the new layout went live (#756): every orange instruction starts with an action word and is never a question (the sort: "Put each one in its bin: friend talk or *school writing*."); every help box is a list of short steps whose first line helps alone and none gives the answer; the sort has no second instruction in the read panel; the write's read panel says only "Eliyahu's report for Rabbi Mizrahi has friend talk." The new read panel printed a find-all's answers (it shows `find:`); fixed in the player in #764 (also merged here). Ship rule 4.1: no wrong answer and no score below 3, so no hold; the 3s (visuals, fun) are listed in the pull request.
+
+## Batch 2 (after going live in #758): the ordered picture, one file per unit
+- The lesson now lives in `src/U_G2_LANG_USE.html` (master prompt 4.2, one file per unit). The copy in `src/CoreDataG5.html` stays as a fallback; the unit file wins.
+- The hook shows the art desk's picture `lang-use-bus-chat` (order A1: Eliyahu and Yanky on the bus, the farm outside), with the friend line as the hook's text.
+- Player: a `photo` picture model (`m:{type:'photo', id, file, w, h, alt, cap}`, drawn with the shared RealPics figure) and no big emoji over a hook whose model is a photo.
+- `lang-use-report-page` (same order) is not used yet: on the write screen it showed twice and pushed the typing box down. It stays in the library for a later look.

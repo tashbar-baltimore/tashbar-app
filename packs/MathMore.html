@@ -164,8 +164,8 @@ const g=RI(2,9)*100, n=RI(2,4); return N(`Each bag of pretzels weighs ${g} grams
 'MATH.STAT.L04.01':{name:'Scaled Graphs',
 how:['Read the key first: each picture can stand for more than 1.','If each ⭐ = 5, then ⭐⭐⭐ = 15.','On a line plot, each ✖️ is one thing, placed above its measurement.'],
 gen(){ const k=RI(0,3);
-if(k<3){ const key=PICK([2,5,10]), lab=['Sun','Mon','Tue','Wed','Thu'].slice(0,RI(3,5)), c=lab.map(()=>RI(1,6)); let pic=lab.map((d,i)=>`${d}:  ${rep('⭐',c[i])}`).join('\n')+`\nKey: ⭐ = ${key} mishnayos`;
- const i=RI(0,lab.length-1); let j=RI(0,lab.length-1); while(j===i) j=RI(0,lab.length-1); if(c[j]===c[i]){ c[j]=c[i]>1?c[i]-1:c[i]+1; pic=lab.map((d,x)=>`${d}:  ${rep('⭐',c[x])}`).join('\n')+`\nKey: ⭐ = ${key} mishnayos`; }
+if(k<3){ const key=PICK([2,5,10]), lab=['Sun','Mon','Tue','Wed','Thu'].slice(0,RI(3,5)), c=lab.map(()=>RI(1,6)); let pic=`Key: ⭐ = ${key} mishnayos\n`+lab.map((d,i)=>`${d}:  ${rep('⭐',c[i])}`).join('\n');
+ const i=RI(0,lab.length-1); let j=RI(0,lab.length-1); while(j===i) j=RI(0,lab.length-1); if(c[j]===c[i]){ c[j]=c[i]>1?c[i]-1:c[i]+1; pic=`Key: ⭐ = ${key} mishnayos\n`+lab.map((d,x)=>`${d}:  ${rep('⭐',c[x])}`).join('\n'); }
  if(k===0) return N(`The class learned mishnayos each day. How many mishnayos on ${lab[i]}?`, c[i]*key, `Count the stars on ${lab[i]} (${c[i]}). Each star stands for ${key}, so count by ${key}s.`, {pic});
  if(k===1){ const hi=c[i]>=c[j]?i:j, lo=hi===i?j:i; return N(`How many more mishnayos on ${lab[hi]} than on ${lab[lo]}?`, (c[hi]-c[lo])*key, `${lab[hi]} has ${c[hi]-c[lo]} more stars than ${lab[lo]}. Each star is ${key}.`, {pic}); }
  return N('How many mishnayos did the class learn in all these days?', c.reduce((p,x)=>p+x,0)*key, `Count all the stars, then multiply by ${key} (each star is ${key}).`, {pic}); }

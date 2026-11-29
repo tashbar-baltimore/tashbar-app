@@ -80,6 +80,12 @@ function obkStep(wrong) {
       for (let b = 0; b < B.length; b++) { const c = Object.keys(s.sh[b]).length; if (B[b][0] && c < B[b][0]) return tap('part', d.shape === 'pie' ? c : b + ':' + c); }
       if (d.x) { const want = w ? (rel() === 'gt' ? 'lt' : 'gt') : rel(); if (s.rel !== want) return tap('rel', want); }
       return check(); }
+    /* clock (src/CoreKitActs.html, KIT-WISHLIST line 10): the arrows move the long hand (by the step) and the short hand (by an hour); a wrong try is one step off */
+    case 'clock': { const C = OBK.types.clock, st = C.step(d);
+      if (d.add != null) { const want = d.add - (w ? st : 0); if (s.e !== want) return tap(s.e < want ? 'mf' : 'mb'); return check(); }
+      const g = C.goal(d), want = w ? (g % 60 >= st ? g - st : g + st) : g, t = s.t;
+      if (t !== want) { const dm = ((want % 60) - (t % 60) + 60) % 60; if (dm) return tap(dm <= 30 ? 'mf' : 'mb'); return tap(((want - t) + 720) % 720 <= 360 ? 'hf' : 'hb'); }
+      return check(); }
     case 'label': { const i = d.spots.findIndex((x, ii) => s.at[ii] == null); if (i < 0) return 'label has no spot left'; const j = s.pool.findIndex((x, jj) => x.i === i && !s.used[jj]);
       if (s.sel !== j) return tap('lab', j); if (w) { const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); if (o >= 0) return tap('spot', o); } return tap('spot', i); }
     case 'map': { const st = d.steps[s.k]; if (!st) return 'map has no step left'; if (w) { const o = [...document.querySelectorAll('.cka-pin[data-obk=place]')].map(x => x.dataset.k).find(k => k !== st.tap); if (o) return tap('place', o); }
