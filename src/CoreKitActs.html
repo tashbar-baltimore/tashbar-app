@@ -1968,7 +1968,7 @@
      Only the HoS may turn it on. When on, each read is recorded in the page's memory only ("Hear mine" plays it back next to the reader);
      nothing is ever saved or sent; the microphone stops when he taps Done, when the screen changes, and when the next voice activity starts. */
   var V_TIPS = { scoops: 'Read each scoop together. Pause between scoops.', marks: 'Stop at a period. At a question mark, let your voice go up.', feel: 'Read it the way the person feels.', pace: 'Not too fast, not too slow: read like you talk.', words: 'Read every word just as it is written.' };
-  var VREC = { mr: null, stream: null, chunks: [], urls: {}, timer: 0, id: 0, lt: 0, safe: 0, watch: 0, drop: false, gen: 0, tok: 0 };
+  var VREC = { mr: null, stream: null, chunks: [], urls: {}, timer: 0, id: 0, lt: 0, safe: 0, watch: 0, drop: false, gen: 0, tok: 0, talking: false, tt: 0 };
   function vToks(d) { var out = [], sc = 0; S(d.text).trim().split(/\s+/).forEach(function (w) { if (w === '/') { sc++; return; } out.push({ w: w, sc: sc }); }); return out; }
   function vHasSc(d) { var t = vToks(d); return t.length && t[t.length - 1].sc > 0; }
   /* the words as spoken: mode 'good' pauses at the scoops; 'bad' pauses in the middle of each scoop (or, with no scoops, a robot: word. by. word.) */
@@ -1986,12 +1986,13 @@
   function vLight(i) { try { Array.prototype.forEach.call(document.querySelectorAll('.cka-vw'), function (el) { el.classList.toggle('on', +el.getAttribute('data-i') === i); }); } catch (e) {} }
   function vHush() { VREC.gen++; clearTimeout(VREC.lt); clearTimeout(VREC.safe); try { speechSynthesis.cancel(); } catch (e) {} vLight(-1); }   /* the reader stops and no word stays lit */
   /* when the voice screen is gone (Next, Back, a new lesson), the reader stops talking and the microphone stops */
-  function vWatch() { clearInterval(VREC.watch); VREC.watch = setInterval(function () { if (document.querySelector('.cka-vtext')) return; clearInterval(VREC.watch); vHush(); vKill(); }, 400); }
+  function vWatch() { clearInterval(VREC.watch); VREC.watch = setInterval(function () { if (document.querySelector('.cka-vtext')) return; clearInterval(VREC.watch); VREC.gen++; clearTimeout(VREC.lt); clearTimeout(VREC.safe); if (VREC.talking) { VREC.talking = false; try { speechSynthesis.cancel(); } catch (e) {} } vKill(); }, 400); }   /* cancel only our own reader: the next screen may already be reading its line */
   function vModel(d, mode, done) {   /* mode 'good' | 'bad' | a word number (one hard word); done() runs when the reader has finished */
     vHush(); vWatch();
-    if (typeof mode === 'number') return speakIt(vToks(d)[mode].w.replace(/[^A-Za-z'\-]/g, ''));
+    if (typeof mode === 'number') { VREC.talking = true; clearTimeout(VREC.tt); VREC.tt = setTimeout(function () { VREC.talking = false; }, 2500); return speakIt(vToks(d)[mode].w.replace(/[^A-Za-z0-9'\-]/g, '')); }
     var sp = vSpoken(d, mode), n = sp.at.length, seen = false, k = -1, fin = false, gen = VREC.gen;   /* an old reading (gen changed) never lights a word again */
-    var end = function () { if (fin || gen !== VREC.gen) return; fin = true; clearTimeout(VREC.lt); clearTimeout(VREC.safe); vLight(-1); if (done) done(); };
+    VREC.talking = true;
+    var end = function () { if (fin || gen !== VREC.gen) return; fin = true; VREC.talking = false; clearTimeout(VREC.lt); clearTimeout(VREC.safe); vLight(-1); if (done) done(); };
     var wait = function () { if (gen !== VREC.gen) return; var sp = false; try { sp = speechSynthesis.speaking; } catch (e) {} if (sp) VREC.lt = setTimeout(wait, 300); else end(); };   /* the lights ran out first: wait for the voice */
     var step = function () { if (gen !== VREC.gen) return; k++; if (k >= n) { vLight(-1); wait(); return; } vLight(k); VREC.lt = setTimeout(step, mode === 'bad' && !vHasSc(d) ? 650 : 420); };
     try { var u = new SpeechSynthesisUtterance(sp.str); u.rate = .85;
@@ -2010,7 +2011,8 @@
       if (raw[0] === '/' || raw[raw.length - 1] === '/') return 'a scoop mark (" / ") goes between words, never first or last';
       for (var i = 1; i < raw.length; i++) if (raw[i] === '/' && raw[i - 1] === '/') return 'two scoop marks in a row';
       if (/[^\s]\/|\/[^\s]/.test(d.text)) return 'a scoop mark needs a space on each side (" / ")';
-      if (t.some(function (x) { return !/[A-Za-z0-9]/.test(x.w); })) return 'every word needs letters (no lone dash or mark)';
+      if (t.some(function (x) { return !/[A-Za-z]/.test(x.w); })) return 'every word needs letters (write numbers as words: three, not 3; no lone dash or mark)';
+      if (/[^\x00-\x7F\u2018\u2019\u201C\u201D]/.test(d.text)) return 'text must be plain English letters (no accents or emoji): the reader says them wrong';
       if (t.some(function (x) { return x.w.length > 24; })) return 'a word is too long';
       if (d.focus != null && !V_TIPS[d.focus]) return 'focus must be one of ' + Object.keys(V_TIPS).join(', ');
       if (d.goal != null && !(d.goal === +d.goal && d.goal % 1 === 0 && d.goal >= 3 && d.goal <= 120)) return 'goal must be whole seconds from 3 to 120';
@@ -2027,7 +2029,7 @@
       if (s.step === 1) return sc ? 'Hear both readers. Tap the one with good scoops.' : 'Hear both readers. Tap the one that sounds like talking.';
       if (s.step === 2) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Tap Start. Then read it out loud.';
       if (s.step === 3) return Object.keys(s.hard).some(function (k) { return s.hard[k]; }) ? 'Hear each hard word. Say it after the reader.' : 'Tap each word that was hard for you.';
-      if (s.step === 4) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Read it again, smoother. Tap Read it again.';
+      if (s.step === 4) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Tap Read it again. Make it smoother this time.';
       return ''; },
     how: function (d) { return (d.focus ? V_TIPS[d.focus] + ' ' : '') + 'Hear it, then read it. Tap the words that were hard. Read it again.'; },
     label: function (d) { return 'Read out loud: ' + vToks(d).slice(0, 4).map(function (x) { return x.w; }).join(' ') + ' ...'; },
@@ -2054,7 +2056,7 @@
         else h += '<button type="button" class="obk-btn obk-pri" data-obk="go">' + (s.nomic ? '📖 ' : '🎙 ') + (st === 2 ? 'Start' : 'Read it again') + '</button>'; }
       else if (st === 3) { var hk = Object.keys(s.hard).filter(function (k) { return s.hard[k]; }), left = hk.filter(function (k) { return !s.prac[k]; }).length;
         h += '<span class="cka-vt">1st read: ' + s.sec[0] + ' s</span>' + mine(0);
-        h += hk.map(function (k) { return '<button type="button" class="obk-btn' + (s.prac[k] || !c.hint ? '' : ' obk-pulse') + '" data-obk="vsay" data-k="' + k + '">🔊 ' + E(t[+k].w.replace(/[^A-Za-z'\-]/g, '')) + (s.prac[k] ? ' ✓' : '') + '</button>'; }).join('');
+        h += hk.map(function (k) { return '<button type="button" class="obk-btn' + (s.prac[k] || !c.hint ? '' : ' obk-pulse') + '" data-obk="vsay" data-k="' + k + '">🔊 ' + E(t[+k].w.replace(/[^A-Za-z0-9'\-]/g, '')) + (s.prac[k] ? ' ✓' : '') + '</button>'; }).join('');
         h += '<button type="button" class="obk-btn obk-pri" data-obk="next"' + (left ? ' disabled' : '') + '>' + (hk.length ? (left ? 'Hear each one first' : 'Next ➜') : 'No hard words ➜') + '</button>'; }
       else { var a = s.sec[0], b = s.sec[1];
         h += '<span class="cka-vres"><b>1st read</b>' + a + ' s</span><span class="cka-vres"><b>2nd read</b>' + b + ' s</span>' + mine(0) + mine(1) + '<button type="button" class="obk-btn" data-obk="model">🔊 The reader</button>';
