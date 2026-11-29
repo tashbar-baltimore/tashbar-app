@@ -1,0 +1,87 @@
+<title>Tashbar Flyby</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a status page the Head of School skims every 6 hours
+   IDEA the school's morning board: the headline counts, what needs him, then every new lesson as a strip of real screens
+   PICTURE the real screens a boy sees, five per lesson, in a row
+   COLOUR white ground, black ink; green live, amber waiting for you, blue being built, red blocked or quiet
+   TYPE Archivo wide 800 for heads, Archivo for text
+   LAYOUT laptop: title left, five counts right; needs-you list; new lessons; repeats beside who is working. Phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--ink:light-dark(#111,#f1f1f1);--soft:light-dark(#5c5c5c,#adadad);--line:light-dark(#e4e4e4,#2b2b2b);--card:light-dark(#f7f7f5,#181818);--live:light-dark(#0b7a3b,#53d18a);--wait:light-dark(#b15c00,#ffb45e);--build:light-dark(#1d4fd8,#8eaaff);--bad:light-dark(#c62828,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;border-bottom:4px solid var(--ink);padding-bottom:20px}
+h1{font-stretch:118%;font-weight:800;font-size:clamp(36px,5vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0}
+.sub{margin:8px 0 0;color:var(--soft)}
+.counts{display:grid;grid-template-columns:repeat(5,minmax(0,auto));gap:20px}
+.counts div{border-top:3px solid currentColor;padding-top:6px;min-width:84px}
+.counts b{display:block;font-size:36px;font-weight:800;line-height:1;font-stretch:118%}
+.counts span{font-size:13px;color:var(--ink)}
+.k-live{color:var(--live)}.k-wait{color:var(--wait)}.k-build{color:var(--build)}.k-u,.k-p{color:var(--ink)}
+h2{font-stretch:112%;font-weight:800;font-size:26px;line-height:1.15;margin:0 0 12px}
+.asks{margin:0;padding-left:20px}.asks li{margin:4px 0}.asks a{color:var(--ink);font-weight:600}
+.les{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;margin:0 0 14px}
+.les.new{border-left:5px solid var(--wait)}
+.lh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+h3{font-size:19px;line-height:1.25;margin:0}
+.meta{font-size:13px;color:var(--soft);margin:2px 0 0}
+.chip{font-size:13px;font-weight:600;border:2px solid currentColor;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.chip a{color:inherit}
+.c-live{color:var(--live)}.c-wait{color:var(--wait)}.c-soon{color:var(--build)}.c-build{color:var(--soft)}
+.acts{font-size:14px;margin:8px 0}
+.gate{font-size:14px;color:var(--bad);font-weight:600;margin:4px 0 8px}
+.shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.shots img{display:block;width:100%;border-radius:6px;border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px}
+.rep{margin-bottom:16px}.rep h4{font-size:15px;margin:0 0 6px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar i{display:block;height:12px;background:var(--build);border-radius:3px;min-width:2px}
+.bar.hot i{background:var(--bad)}.bar.hot span{color:var(--bad);font-weight:600}
+.bar b{font-weight:600;text-align:right;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-bottom:1px solid var(--line);padding:6px 4px}
+.stale{color:var(--bad)}
+.kits{list-style:none;padding:0;margin:0;font-size:14px}.kits li{padding:5px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.kits li span{color:var(--soft)}.kits li.done span{color:var(--live);font-weight:600}
+.unit{border-top:1px solid var(--line);padding:10px 0}.unit summary{cursor:pointer;font-size:16px;padding:4px 0}.unit .les{margin-top:10px}
+footer{font-size:13px;color:var(--soft)}
+@media(max-width:900px){header .wrap{grid-template-columns:minmax(0,1fr)}.counts{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.lh{grid-template-columns:minmax(0,1fr)}.chip{justify-self:start}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div><h1>Tashbar Flyby</h1><p class="sub">All the new Round 2 curriculum, at a glance. Updated {{STAMP}}, about every 3 hours.</p></div>
+  <div class="counts">
+    <div class="k-live"><b>{{LIVE}}</b><span>lessons live</span></div>
+    <div class="k-wait"><b>{{WAIT}}</b><span>waiting for you</span></div>
+    <div class="k-build"><b>{{BUILD}}</b><span>being built</span></div>
+    <div class="k-u"><b>{{UNITS}}</b><span>units moving</span></div>
+    <div class="k-p"><b>{{PEOPLE}}</b><span>sessions working</span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Needs you</h2>
+  <ul class="asks">{{ASKS}}</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>New since the last few hours</h2>
+  {{NEW}}
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2>What is repeating</h2><p class="meta" style="margin-bottom:12px">Red = over 15%: builders are told to avoid it now.</p>{{REPEATS}}</div>
+  <div><h2>Who is working</h2><table>{{PEOPLELIST}}</table>
+    <h2 style="margin-top:24px">Activity tools</h2><ul class="kits">{{KITS}}</ul></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Every unit</h2>
+  {{UNITLIST}}
+</div></section>
+
+<footer class="band"><div class="wrap">Built by the Round 2 coordinator with tools/lesson-redesign/flyby.js from the repository: lessons on main are live; lessons on work branches are being built. Pictures are a made-up TEST- boy playing each lesson at Chromebook size. Tap a picture to see it full size. This page only reports: nothing waits for it, and lessons go live by themselves when their tests pass.</div></footer>
