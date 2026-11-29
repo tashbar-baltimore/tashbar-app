@@ -56,6 +56,7 @@ function obkStep(wrong) {
     /* write (src/CoreKitActs.html): he types into the box (an input event, as a keyboard sends); a wrong first try leaves a key idea out */
     case 'write': { const box = app.querySelector('.cka-wrin'); if (!box) return 'no writing box';
       const mine = d.start ? S(d.model).trim().slice(S(d.start).trim().length).trim() : S(d.model), want = w ? 'I think so.' : mine;
+      if (s.compare && s.selfOk && box.value === mine) return tap('self', 1);
       if (box.value !== want) { box.value = want; box.dispatchEvent(new Event('input', { bubbles: true })); return 'type'; }
       return check(); }
     /* the two Reader kinds (src/CoreKitActs.html): the book opens over the lesson; read every page to the end, or tap the proof sentence */

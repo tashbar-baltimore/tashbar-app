@@ -35,8 +35,10 @@
              what ('GIST', 'headline', 'caption' ...; names the box), lines (1-4 rows). A sentence (any what but headline, caption, title, label, topic;
              or sentence:true/false) needs small joining words, so a bare list of key words is refused; a key word after not or never does not count. Nothing he writes is ever a
              strike that ends the activity: too short, too long, a word 4 times, a missing capital or end mark is a soft note; a missing idea gives
-             its tip and counts as a try, and after 2 tries "One good way" shows and he checks his own against it ("Mine has every part" or "Let me
-             fix mine"), because no computer can read every fair way to say it. A phrase key may skip one word ("from a tall tree"). With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
+             its tip and counts as a try, and after 2 tries "One good way" shows. NO answer is marked right by key words alone: when every
+             key is found he still compares his own with one good way and taps "Mine says it all" (offered only when the words look complete and
+             hit no trap) or "Let me fix mine"; a 4th try that still misses shows his words and one good way. traps:[{w:[...], tip}] name wrong
+             ideas (a GIST or summary also catches "I think", "boring"). With a starter, min and max count his own words. A phrase key may skip one word ("from a tall tree"). With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
              (-s, -ed, -ing) still count; numbers must be exact. After a right answer the model shows as "Another good way". The model must pass its own
              check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
    No double slash in this file (HtmlService rule). */
@@ -552,24 +554,30 @@
       if (pp && i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) q[j] = Math.min(q[j], pp[j - 2] + 1); } pp = p; p = q; } return p[b.length]; }   /* two swapped letters count as one slip */
   function wrSame(w, f) { if (w === f) return true; if (/\d/.test(f) || /\d/.test(w)) return false;   /* numbers must be exact */
     var near = function (x) { if (w === x) return true; if (w.charAt(0) !== x.charAt(0)) return false;   /* a slip keeps the first letter */
+      if (/(er|est)$/.test(w) && !/(er|est)$/.test(x)) return false;   /* denser is not dense */
       if (x.length <= 4 || w.length <= 3) return x.length === 4 && w.length === 4 && lev(w, x) <= 1;   /* short words: one changed or swapped letter, same length */
       return lev(w, x) <= (x.length >= 9 ? 2 : 1); };
     if (WR_SMALL.indexOf(w) >= 0 || WR_REAL.indexOf(w) >= 0) return false;   /* a real everyday word is never a misspelling of a key */
     if (near(f)) return true; for (var e = 0; e < WR_END.length; e++) if (w.length > f.length && near(f + WR_END[e])) return true;
     return /e$/.test(f) && w.length > f.length && (near(f.slice(0, -1) + 'ing') || near(f + 'd')); }   /* make -> making, bake -> baked */
-  var WR_REAL = 'few ran safe same sale pile pale poke pill poll fee fled flow fold sore sure pal kits fly flu flew bother other mother father brunch stack stick stock track tree three there these where were here hire kit cat car hat bat sat mat bake make take lake cake need seed feed weed read bead grow crow glow flow blow show snow down town gown back pack sack rack tack lack help kelp yelp free tree flee pole hole mole role pull full bull dull'.split(' ');
+  var WR_REAL = 'side slid dent lose lost sad rope ripe few ran safe same sale pile pale poke pill poll fee fled flow fold sore sure pal kits fly flu flew bother other mother father brunch stack stick stock track tree three there these where were here hire kit cat car hat bat sat mat bake make take lake cake need seed feed weed read bead grow crow glow flow blow show snow down town gown back pack sack rack tack lack help kelp yelp free tree flee pole hole mole role pull full bull dull'.split(' ');
   /* ws = his words, with '|' where a clause ends (, ; . ! ? but so); a phrase key may skip one extra word between its words ("from a tall tree");
-     a key up to 2 words after not, never or no, or up to 6 after cannot, nobody, nothing, refused, failed or without, in the same clause, does not count ("nobody could get it down") */
-  function wrHas(ws, form) { var f = wrWords(form); if (!f.length) return false;
+     a key up to 6 words after not, never, no, nobody, refused, failed, tried, too ... in the same clause (clauses end at , ; . but so and then
+     until because when) does not count; a key with neg:false is never cancelled ("couldn't reach his kite" still names the kite) ("nobody could get it down") */
+  function wrHas(ws, form, noNeg) { var f = wrWords(form); if (!f.length) return false;
     var eq = function (w, x) { return w !== '|' && (w === x || wrSame(w, x)); };
     for (var i = 0; i < ws.length; i++) { if (!eq(ws[i], f[0])) continue; var at = i, ok = true;
       for (var j = 1; j < f.length && ok; j++) { if (eq(ws[at + 1], f[j])) at++; else if (ws[at + 1] !== '|' && eq(ws[at + 2], f[j])) at += 2; else ok = false; }
-      if (!ok) continue; var neg = false;
-      for (var b = i - 1; b >= 0 && b >= i - 6 && ws[b] !== '|'; b--) { if (WR_NOT.indexOf(ws[b]) >= (i - b > 2 ? 3 : 0) && !(ws[b] === 'not' && /^(as|only)$/.test(ws[b + 1] || '')) && !(ws[b] === 'no' && ws[b + 1] === 'longer')) neg = true; }
+      if (!ok) continue; var neg = false; if (noNeg) return true;
+      for (var b = i - 1; b >= 0 && b >= i - 6 && ws[b] !== '|'; b--) { if (WR_NOT.indexOf(ws[b]) >= 0 && !(ws[b] === 'not' && /^(as|only)$/.test(ws[b + 1] || '')) && !(ws[b] === 'no' && ws[b + 1] === 'longer')) neg = true; }
       if (!neg) return true; } return false; }
-  var WR_NOT = ['not', 'never', 'no', 'cannot', 'nobody', 'nothing', 'refused', 'failed', 'without'];
-  function wrClauses(t) { return wrWords(S(t).replace(/[,;.!?]+|\b(but|so)\b/gi, ' qqclause ')).map(function (w) { return w === 'qqclause' ? '|' : w; }); }
-  function wrKeys(d) { return (d.keys || []).map(function (k) { return isArr(k) ? { w: k.map(S) } : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip }; }); }
+  var WR_NOT = ['not', 'never', 'no', 'cannot', 'nobody', 'nothing', 'refused', 'failed', 'without', 'too', 'tried', 'almost'];
+  function wrClauses(t) { return wrWords(S(t).replace(/[,;.!?]+|\b(but|so|and|then|until|because|when|while)\b/gi, ' qqclause ')).map(function (w) { return w === 'qqclause' ? '|' : w; }); }
+  function wrKeys(d) { return (d.keys || []).map(function (k) { return isArr(k) ? { w: k.map(S) } : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip, neg: !(k && k.neg === false) }; }); }
+  function wrTraps(d) { var t = (d.traps || []).map(function (k) { return { w: (isArr(k && k.w) ? k.w : []).map(S), tip: S(k && k.tip) }; });
+    if (/^(gist|summary)$/i.test(S(d.what))) t.push({ w: ['i think', 'i like', 'i feel', 'boring', 'my favorite', 'in my opinion'], tip: 'A ' + S(d.what) + ' tells what happened, not what you think. Look again.' });
+    return t; }
+  function wrKeyHit(cw, k) { return k.w.some(function (f) { return wrHas(cw, f, k.neg === false); }); }
   function wrNeed(d) { var n = wrKeys(d).length; return num(d.need) ? Math.min(d.need, n) : n; }
   function wrMin(d) { return num(d.min) ? d.min : 3; }
   function wrMax(d) { return num(d.max) ? d.max : 20; }
@@ -578,18 +586,20 @@
   var WR_VERB = 'made took ran ate saw went came fell gave found flew sat put won lost told said left brought bought caught built wrote broke kept slept grew rode sang drank drove fed hid hit hung knew led let lit met paid read rose sent shook shot shut sold spent stood stuck swam taught thought threw tore wore woke can will could would should must'.split(' ');
   function wrSent(d) { return d.sentence != null ? !!d.sentence : !/^(headline|caption|title|label|list|word|words|topic)$/i.test(S(d.what)); }
   /* the whole check, used by judge() and by err() on the model: returns '' (good) or {msg, soft}; soft = only the length, not a miss */
-  function wrCheck(d, full) { var n = wrCount(full), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);
+  function wrCheck(d, full) { var n = wrCount(full) - (d.start ? wrCount(d.start) : 0), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);   /* with a starter, min and max count his own words */
     if (n < mn) return { soft: true, msg: 'Write a little more: at least ' + mn + ' words. Try again.' };
     if (n > mx) return { soft: true, msg: 'Too long: ' + n + ' words. Try to say it in ' + mx + ' words or fewer.' };
     var cnt = {}; if (ws.some(function (w) { if (WR_SMALL.indexOf(w) >= 0) return false; cnt[w] = (cnt[w] || 0) + 1; return cnt[w] >= 4; })) return { soft: true, msg: 'A word comes 4 times. Look again: say each idea once.' };
     var small = ws.filter(function (w) { return WR_SMALL.indexOf(w) >= 0; }).length, verb = ws.some(function (w) { return (w.length > 4 && /ed$/.test(w)) || WR_VERB.indexOf(w) >= 0; }), commas = (S(full).match(/,/g) || []).length;
     var verbish = ws.slice(1).some(function (w) { return /(s|ed|ing)$/.test(w); });
     if (wrSent(d) && ((commas >= 2 && small < 2 && !verb) || (n >= 4 && !small && !verb && !verbish))) return { msg: 'That is a list of words. Look again: make one sentence that tells who did what.' };
-    var cw = wrClauses(full), hit = K.filter(function (k) { return k.w.some(function (f) { return wrHas(cw, f); }); }).length;
-    if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !k.w.some(function (f) { return wrHas(cw, f); }); })[0];
-      return { msg: (miss && miss.tip) || 'Look at it again. Something big is missing. Try to add it.' }; }
+    var cw = wrClauses(full), trap = wrTraps(d).filter(function (k) { return k.w.some(function (f) { return wrHas(cw, f, true); }); })[0];
+    if (trap) return { msg: trap.tip || 'Look again: is that what really happened?', trap: true };
+    var hit = K.filter(function (k) { return wrKeyHit(cw, k); }).length;
+    if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !wrKeyHit(cw, k); })[0];
+      return { msg: (miss && miss.tip) || 'Look at it again. Something big is missing. Try to add it.', near: hit >= wrNeed(d) - 1 }; }
     if (d.own) { var me = ws.join(' '); if (wrPass(d).some(function (x) { var b = wrWords(x).join(' '); return b.split(' ').length >= 3 && (' ' + me + ' ').indexOf(' ' + b + ' ') >= 0; })) return { msg: 'Those are the text\'s words. Try to say it in your own words.' }; }
-    if (d.caps) { var t = S(full).trim(); if (!/^["“]?[A-Z0-9א-ת]/.test(t)) return { soft: true, msg: 'Look at the first letter. Start with a capital letter.' }; if (wrSent(d) && !/[.!?]["”]?$/.test(t)) return { soft: true, msg: 'Look at the end. Finish with a period, ? or !' }; }
+    if (d.caps) { var t = S(full).trim(); if (!d.start && !/^["“]?[A-Z0-9א-ת]/.test(t)) return { soft: true, msg: 'Look at the first letter. Start with a capital letter.' }; if (wrSent(d) && !/[.!?]["”]?$/.test(t)) return { soft: true, msg: 'Look at the end. Finish with a period, ? or !' }; }
     return ''; }
   T.write = { check: true,
     err: function (d) {
@@ -605,6 +615,7 @@
       if (d.bank != null && !(isArr(d.bank) && d.bank.length >= 2 && d.bank.length <= 10)) return 'bank must be 2 to 10 helper words';
       if (d.lines != null && [1, 2, 3, 4].indexOf(d.lines) < 0) return 'lines must be 1 to 4';
       if (d.plan != null && !(isArr(d.plan) && d.plan.length >= 2 && d.plan.length <= 4 && d.plan.every(function (x) { return S(x).trim(); }))) return 'plan must be 2 to 4 short parts (like Who, What went wrong, How it ended)';
+      if (d.traps != null && !(isArr(d.traps) && d.traps.length <= 5 && d.traps.every(function (k) { return k && isArr(k.w) && k.w.length && S(k.tip).trim(); }))) return 'traps must be up to 5 wrong ideas, each {w:[words or phrases], tip:"what to look at again"}';
       if (d.start && S(d.model).trim().indexOf(S(d.start).trim()) !== 0) return 'model must begin with the sentence starter (start)';
       var m = wrCheck(d, S(d.model)); if (m) return 'the model does not pass its own check: ' + m.msg;
       return ''; },
@@ -613,35 +624,35 @@
     how: function (d) { return 'Think it first. Say it softly. Then type it' + (d.bank ? ', or tap the words' : '') + '. ' + wrMin(d) + ' to ' + wrMax(d) + ' words.'; },
     label: function (d) { return 'Write: ' + S(d.q); },
     mine: function (d, s) { return d.start ? S(s.text).replace(/^\s+/, '') : S(s.text); },
-    view: function (d, s, c) { var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
+    view: function (d, s, c) { c = c || {}; var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
       var h = '<div class="cka-wr">';
       if (P.length) h += '<div class="cka-wrp' + (s.over ? ' over' : '') + '"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
       if (s.over) {
         if (s.solved) { if (wrCount(full)) h += '<div class="cka-wrm cka-wrmine"><b class="cka-wrt">Yours</b>' + E(full) + '</div>'; h += '<div class="cka-out lit cka-snap" role="status"><b class="cka-wrt">One good way</b>' + E(d.model) + '</div>'; return h + '</div>'; }
-        h += '<div class="cka-out lit cka-snap" role="status"><b class="cka-wrt">Your ' + E(d.what || 'answer') + '</b>' + E(full) + '</div>';
+        h += '<div class="cka-out lit cka-snap" role="status"><b class="cka-wrt">Your ' + E(d.what || 'answer') + (s.self ? ': you checked it with one good way' : '') + '</b>' + E(full) + '</div>';
         if (wrWords(full).join(' ') !== wrWords(d.model).join(' ')) h += '<div class="cka-wrm"><b class="cka-wrt">Another good way</b>' + E(d.model) + '</div>';
         return h + '</div>'; }
-      if (s.compare) h += '<div class="cka-wrm"><b class="cka-wrt">One good way</b>' + E(d.model) + '</div>' +
-        '<p class="cka-wrq">Does yours tell every part' + (d.plan ? ' of the plan' : '') + '? Your own words are fine.</p>' +
-        '<div class="cka-join cka-wrself"><button class="obk-btn obk-pri" data-obk="self" data-k="1">✓ Mine has every part</button><button class="obk-btn" data-obk="self" data-k="0">✏️ Let me fix mine</button></div>';
       if (d.plan) h += '<ol class="cka-wrplan" aria-label="Your plan">' + d.plan.map(function (x, i) { return '<li><i>' + (i + 1) + '</i>' + E(x) + '</li>'; }).join('') + '</ol>';
       if (s.tip) h += '<p class="cka-wrtip">💡 ' + E(s.tip) + '</p>';   /* on a phone the lesson\'s own message sits below the fold: the tip shows by the box too */
       h += '<label class="cka-wrbox' + (s.bad ? ' cka-shake' : '') + '">' + (d.start ? '<span class="cka-wrs">' + E(d.start) + '</span>' : '') +
         '<textarea class="cka-wrin" rows="' + rows + '" spellcheck="true" autocomplete="off" aria-label="' + E('Your ' + (d.what || 'answer')) + '" placeholder="' + (c.guided || c.hint ? 'Type here…' : '') + '">' + E(s.text) + '</textarea></label>';
       h += '<div class="cka-wrbar"><span class="cka-wrn' + (good ? ' ok' : '') + '" aria-live="polite">' + n + ' word' + (n === 1 ? '' : 's') + ' <small>(' + wrMin(d) + ' to ' + wrMax(d) + ')</small></span>' +
         '<button class="obk-btn" data-obk="readme"' + (n ? '' : ' disabled') + '>🔊 Read mine</button></div>';
+      if (s.compare) h += '<div class="cka-wrm"><b class="cka-wrt">One good way</b>' + E(d.model) + '</div>' +
+        '<p class="cka-wrq">' + (s.selfOk ? 'Does yours tell every part' + (d.plan ? ' of the plan' : '') + '? Your own words are fine.' : 'Which part is missing from yours? Add it, then tap Check.') + '</p>' +
+        '<div class="cka-join cka-wrself"><button class="obk-btn" data-obk="self" data-k="0">✏️ Let me fix mine</button>' + (s.selfOk ? '<button class="obk-btn obk-pri" data-obk="self" data-k="1">✓ Mine says it all</button>' : '') + '</div>';
       if (d.bank) h += '<div class="cka-join cka-wrbank">' + d.bank.map(function (w, j) { return '<button class="obk-tile" data-obk="bank" data-k="' + j + '">' + E(w) + '</button>'; }).join('') + '</div>';
       return h + '</div>'; },
     tap: function (d, s, act, k) { s.bad = false;
-      if (act === 'self') { if (+k !== 1) { s.focus = true; s.msg = 'Fix yours. Then tap Check, or tap "Mine has every part".'; return; }
-        var f0 = wrFull(d, s.text), m0 = wrCheck(d, f0); if (wrCount(f0) < wrMin(d) || (m0 && m0.soft)) { s.msg = (m0 && m0.msg) || 'Write a little more first. Try again.'; return; } return 'ok'; }
+      if (act === 'self') { if (+k !== 1) { s.focus = true; s.msg = 'Fix yours. Then tap Check.'; return; }
+        if (!s.compare || !s.selfOk) { s.focus = true; s.msg = 'First add the part that is missing. Then tap Check.'; return; } s.self = true; return 'ok'; }
       if (act === 'hearp') { speakIt(wrPass(d).join(' ')); return; }
       if (act === 'readme') { speakIt(wrFull(d, s.text)); return; }
       if (act === 'bank') { var w = S((d.bank || [])[+k]); if (!w) return; var t = S(s.text).replace(/\s+$/, ''); s.text = (t ? t + (/^[.,!?;:]/.test(w) ? '' : ' ') : '') + w; s.focus = true; } },
     mount: function (root, d, s) { var box = root && root.querySelector && root.querySelector('.cka-wrin'); if (!box) return;
       var n0 = root.querySelector('.cka-wrn'), rd = root.querySelector('[data-obk=readme]');
       if (s.bad) setTimeout(function () { s.bad = false; }, 0);   /* the shake plays once, not on every later draw */
-      var sync = function () { s.text = box.value; if (s.tip) { s.tip = ''; var tp = root.querySelector('.cka-wrtip'); if (tp) tp.remove(); }   /* he is fixing it: the old tip goes */ var n = wrCount(wrFull(d, s.text)), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
+      var sync = function () { s.text = box.value;   /* the tip stays until the next Check: on a phone it is his reminder while he fixes it */ var n = wrCount(wrFull(d, s.text)), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
         if (n0) { n0.innerHTML = n + ' word' + (n === 1 ? '' : 's') + ' <small>(' + wrMin(d) + ' to ' + wrMax(d) + ')</small>'; n0.className = 'cka-wrn' + (ok ? ' ok' : ''); }
         if (rd) rd.disabled = !n;
         Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check],[data-k1c=check],[data-cu=kcheck]'), function (b) { if (b.hasAttribute('aria-disabled') || b.getAttribute('data-k1c') || b.getAttribute('data-cu')) b.setAttribute('aria-disabled', ready ? 'false' : 'true'); if (b.getAttribute('data-obk')) b.disabled = !ready; }); };
@@ -650,12 +661,15 @@
       if (s.focus) { s.focus = false; try { box.focus(); box.setSelectionRange(box.value.length, box.value.length); } catch (e) {} } },
     ready: function (d, s) { return wrCount(T.write.mine(d, s)) >= 1; },
     judge: function (d, s) { var full = wrFull(d, s.text); if (!wrCount(T.write.mine(d, s))) return { soft: true, msg: 'Type your ' + S(d.what || 'answer') + ' first.' };
-      var m = wrCheck(d, full); s.focus = true; if (!m) { s.tip = ''; return { ok: true }; } s.tip = m.msg; if (m.soft) return { soft: true, msg: m.msg };
-      /* a missing idea is coaching, never a strike: a computer cannot read every fair way to say it. His try still counts (misses), the activity
-         never ends on it, and after 2 tries "one good way" shows so he checks his own against it, part by part, and says if his has every part */
-      s.bad = true; s.misses = (s.misses || 0) + 1; s.coach = (s.coach || 0) + 1;
-      if (s.coach >= 2) { s.compare = true; s.tip = ''; return { soft: true, msg: 'Look at one good way. Check yours, part by part.' }; }
-      return { soft: true, msg: m.msg }; },
+      var m = wrCheck(d, full); s.focus = true;
+      /* NO free answer is marked right by key words alone (a computer cannot read meaning): every answer ends with him comparing his own
+         with one good way and saying "Mine says it all" or fixing it. The words decide the tip, and whether "Mine says it all" is offered. */
+      if (!m) { s.tip = ''; s.compare = true; s.selfOk = true; return { soft: true, msg: 'Good! Now check yours with one good way.' }; }
+      s.tip = m.msg; if (m.soft) return { soft: true, msg: m.msg };
+      s.bad = true; s.coach = (s.coach || 0) + 1; s.selfOk = !!m.near && !m.trap && s.coach >= 2;
+      if (s.coach > 3) return { ok: false, msg: m.msg };   /* the 4th try that still misses: the player shows his words and one good way */
+      s.misses = (s.misses || 0) + 1; if (s.coach >= 2) s.compare = true;
+      return { soft: true, msg: m.msg + (s.compare ? ' Look at one good way too.' : '') }; },
     solve: function () {}   /* his own words stay; the view shows them with "One good way" under them */
   };
   CSS += '.cka-wr{width:100%;max-width:680px;margin:0 auto;display:grid;gap:10px;padding-bottom:84px;box-sizing:border-box}' +

@@ -15,9 +15,9 @@ module.exports = async function (pg, shots) {
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* write: fair answers pass and bad ones are refused (two strict reviews, 2026-11-29); every miss says what to do */
     { const W = OBK.types.write, kite = { type: 'write', what: 'GIST', q: 'Write the GIST.', min: 6, max: 18, model: "Shimon's kite got stuck in a tree, and his brother helped get it down.",
-        keys: [{ w: ['kite', 'kit'], tip: 'Look again: name it.' }, { w: ['stuck', 'caught', 'tangled', 'trapped', 'in a tree', 'in the tree', 'from the tree', 'out of the tree', 'into a tree'], tip: 'Look again: add the problem.' },
+        keys: [{ neg: false, w: ['kite', 'kit'], tip: 'Look again: name it.' }, { neg: false, w: ['stuck', 'caught', 'tangled', 'trapped', 'in a tree', 'in the tree', 'from the tree', 'out of the tree', 'into a tree'], tip: 'Look again: add the problem.' },
           { w: ['brother', 'Yehuda', 'boys', 'help', 'pole'], tip: 'Look again: who helped?' }, { w: ['down', 'got it', 'get it', 'free', 'flew', 'again', 'rescue', 'out of the tree', 'from the tree'], tip: 'Look again: add the end.' }] };
-      const judge = (d, t) => { const s = OBK.init(d); s.text = t; return W.judge(d, s) || {}; };
+      const judge = (d, t) => { const s = OBK.init(d); s.text = t; const r = W.judge(d, s) || {}; return { ok: !!(s.selfOk && !s.coach), soft: !!r.soft && !s.coach, msg: r.msg }; };
       ["Shimons kite got stuck in a tree and Yehuda got it down.", "Shimon’s kite got stuk in a tre and his bruther helpt get it down.", "Yehuda helped free Shimon's stuck kite.", "Shimon's kite was trapped up high until Yehuda rescued it.",
         "Shimon couldn't reach his kite in the tree, so his brother got it.", "Shimon got his kite back from the tree with Yehuda's help.", "The kite got stuck, Yehuda got the kite down, and Shimon flew the kite again."]
         .forEach(t => { const r = judge(kite, t); if (!r.ok) out.bad.push('write: a fair answer was refused: "' + t + '" (' + r.msg + ')'); });
@@ -26,7 +26,9 @@ module.exports = async function (pg, shots) {
         .forEach(t => { const r = judge(kite, t); if (r.ok) out.bad.push('write: a wrong answer was marked right: "' + t + '"'); else if (!/look|try|write/i.test(r.msg || '')) out.bad.push('write: a miss must say what to do ("' + r.msg + '")'); });
       { const s = OBK.init(kite); s.text = 'Shimon got his kite back from his brother.'; const a = W.judge(kite, s), b = W.judge(kite, s);
         if (!a.soft || !b.soft || !s.compare || s.misses !== 2) out.bad.push('write: a missing idea must coach (soft, counted as a try), and after 2 tries show one good way to compare');
-        if (W.tap(kite, s, 'self', '1') !== 'ok') out.bad.push('write: "Mine has every part" must finish the activity after the compare'); }
+        const j = OBK.init(kite); j.text = 'asdf asdf asdf qwer qwer qwer'; W.judge(kite, j); W.judge(kite, j); if (W.tap(kite, j, 'self', '1') === 'ok') out.bad.push('write: junk must never finish with "Mine says it all"');
+        const g = OBK.init(kite); g.text = kite.model; const r = W.judge(kite, g); if (r.ok || !g.compare || !g.selfOk) out.bad.push('write: even a complete answer is checked by the boy against one good way, never marked right by key words alone');
+        if (W.tap(kite, g, 'self', '1') !== 'ok') out.bad.push('write: "Mine says it all" must finish a complete answer'); }
       const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
       if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
@@ -55,6 +57,7 @@ module.exports = async function (pg, shots) {
         if (wrongOnce && !s.__w) { s.__w = 1; return click(Q('.cka-tlc[data-obk=card][data-k="' + ((d.events[j][1] + 1) % 2) + '"]')) ? 'wrong' : 'no card'; }
         return click(Q('.cka-tlc[data-obk=card][data-k="' + d.events[j][1] + '"]')) ? 'card' : 'no card'; }
       if (f[2] === 'wr') { const box = Q('.cka-wrin'); if (!box) return 'no writing box';
+        if (s.compare && s.selfOk && box.value === d.model) return click(Q('[data-obk=self][data-k="1"]')) ? 'self' : 'no "Mine says it all" button';
         const want = wrongOnce && !s.__w ? 'Water is good.' : d.model; if (box.value !== want) { box.value = want; box.dispatchEvent(new Event('input', { bubbles: true })); return 'type'; }
         if (!Q('.ob-foot [data-obk=check]:not([disabled])')) return 'no check: typing did not turn the Check button on';
         if (want !== d.model) { s.__w = 1; click(Q('.ob-foot [data-obk=check]')); return 'wrong'; } return chk(); }
