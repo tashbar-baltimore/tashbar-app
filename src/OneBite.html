@@ -313,7 +313,7 @@ function autoSay(){ try{ const p=P(); if(!p) return; if(BANDS[p.ob.bite.band].re
 
 /* ---------- taps ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data-obk]'); if(!b) return;
-  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }
+  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined'&&b.dataset.obk!=='vtick') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }   /* vtick: a kind redraws itself (voice); no click sound */
   const a=b.dataset.ob, p=P(); e.preventDefault(); e.stopPropagation();
   try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){}
   if(a==='say') return say(b.dataset.text);
@@ -390,6 +390,7 @@ function kitTap(a,k,drop){ const p=P(); if(!p||!p.ob.kit||!/^(do|your|learn)$/.t
   if(a==='help'){ s.help=true; s.hn=(s.hn||0)+1; return render(); }
   if(a==='why'){ if(s.phase!=='why') return; const j=+k; if(String(d.why.o[j])===String(d.why.a)){ s.phase=''; s.whyOk=true; return actDone(p,true); }
     s.whyOff=Object.assign({},s.whyOff,{[j]:1}); s.msg='Not that reason. Think about what you did.'; return render(); }
+  if(s.over&&s.phase!=='why'){ const ot=OBK.types[d.type]; if(ot&&ot.overTaps&&ot.overTaps.indexOf(a)>=0){ OBK.tap(d,s,a,k,drop,kctx(p)); render(); } return; }   /* a kind may keep a few buttons alive on its finished screen (voice: hear the reader, hear mine) */
   if(s.over||s.phase==='why') return;
   if(a==='check'){ if(!OBK.ready(d,s)) return; const r=OBK.judge(d,s)||{}; if(r.ok) return actOk(p); if(r.soft){ s.msg=r.msg||''; return render(); } return actMiss(p,r.msg,true); }
   s.msg=''; const r=OBK.tap(d,s,a,k,drop,kctx(p));

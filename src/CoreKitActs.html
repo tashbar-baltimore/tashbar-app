@@ -1956,7 +1956,7 @@
      (2) WHICH ONE: he hears two readers, one good and one broken (with scoops: pauses in the middle of the scoops; without: a robot, word. by. word.)
          and taps the good one. A wrong tap is a miss ("Listen again ..."): this is the step he can get wrong.
      (3) READ: he reads it out loud and taps Done (a timer runs). (4) HARD WORDS: he taps every word that was hard for him and hears each one.
-     (5) READ AGAIN, and he sees both times side by side ("2 seconds faster!"). Faster than a quarter second a word is not reading: he is asked
+     (5) READ AGAIN, and he sees both times side by side ("2 seconds faster!"). Faster than half a second a word (Grade 2-3; less for older boys) is not reading: he is asked
      to read every word and tap Done again (a note, never a miss).
      text = 3 to 40 words in English, read by the computer voice: never Hebrew, and leave out Yiddish and Hebrew words it says wrong (challah,
      Zaidy, Shabbos). " / " marks the scoops (phrases): they show as groups, and the reader pauses there. focus (optional) = one tip:
@@ -1968,7 +1968,7 @@
      Only the HoS may turn it on. When on, each read is recorded in the page's memory only ("Hear mine" plays it back next to the reader);
      nothing is ever saved or sent; the microphone stops when he taps Done, when the screen changes, and when the next voice activity starts. */
   var V_TIPS = { scoops: 'Read each scoop together. Pause between scoops.', marks: 'Stop at a period. At a question mark, let your voice go up.', feel: 'Read it the way the person feels.', pace: 'Not too fast, not too slow: read like you talk.', words: 'Read every word just as it is written.' };
-  var VREC = { mr: null, stream: null, chunks: [], urls: {}, timer: 0, id: 0, lt: 0, safe: 0, watch: 0, drop: false, gen: 0 };
+  var VREC = { mr: null, stream: null, chunks: [], urls: {}, timer: 0, id: 0, lt: 0, safe: 0, watch: 0, drop: false, gen: 0, tok: 0 };
   function vToks(d) { var out = [], sc = 0; S(d.text).trim().split(/\s+/).forEach(function (w) { if (w === '/') { sc++; return; } out.push({ w: w, sc: sc }); }); return out; }
   function vHasSc(d) { var t = vToks(d); return t.length && t[t.length - 1].sc > 0; }
   /* the words as spoken: mode 'good' pauses at the scoops; 'bad' pauses in the middle of each scoop (or, with no scoops, a robot: word. by. word.) */
@@ -1979,7 +1979,7 @@
       if (mode === 'bad' && sc) w = w.replace(/[,;:]$/, '');
       at.push(str.length); str += w; });
     return { str: str, at: at }; }
-  function vMin(d) { return Math.max(1.5, vToks(d).length * 0.25); }
+  function vMin(d, band) { var per = band === 'M68' ? 0.3 : band === 'E45' ? 0.35 : 0.5; return Math.max(2, vToks(d).length * per); }   /* faster than this is not reading aloud (Grade 2: about 120 words a minute is already quick) */
   function vMicOn() { return !!(W.TLCORE && W.TLCORE.voiceMic === true && W.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && W.MediaRecorder); }
   function vKill() { try { if (VREC.mr && VREC.mr.state !== 'inactive') VREC.mr.stop(); } catch (e) {} try { if (VREC.stream) VREC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} VREC.mr = null; VREC.stream = null; }
   function vRefresh() { try { var b = document.querySelector('[data-obk="vtick"]'); if (b) b.click(); } catch (e) {} }
@@ -1992,7 +1992,8 @@
     if (typeof mode === 'number') return speakIt(vToks(d)[mode].w.replace(/[^A-Za-z'\-]/g, ''));
     var sp = vSpoken(d, mode), n = sp.at.length, seen = false, k = -1, fin = false, gen = VREC.gen;   /* an old reading (gen changed) never lights a word again */
     var end = function () { if (fin || gen !== VREC.gen) return; fin = true; clearTimeout(VREC.lt); clearTimeout(VREC.safe); vLight(-1); if (done) done(); };
-    var step = function () { if (gen !== VREC.gen) return; k++; if (k >= n) { end(); return; } vLight(k); VREC.lt = setTimeout(step, mode === 'bad' && !vHasSc(d) ? 650 : 420); };
+    var wait = function () { if (gen !== VREC.gen) return; var sp = false; try { sp = speechSynthesis.speaking; } catch (e) {} if (sp) VREC.lt = setTimeout(wait, 300); else end(); };   /* the lights ran out first: wait for the voice */
+    var step = function () { if (gen !== VREC.gen) return; k++; if (k >= n) { vLight(-1); wait(); return; } vLight(k); VREC.lt = setTimeout(step, mode === 'bad' && !vHasSc(d) ? 650 : 420); };
     try { var u = new SpeechSynthesisUtterance(sp.str); u.rate = .85;
       u.onboundary = function (e) { if (gen !== VREC.gen || (e.name && e.name !== 'word')) return; if (!seen) { seen = true; clearTimeout(VREC.lt); } var j = 0; while (j + 1 < n && sp.at[j + 1] <= e.charIndex) j++; vLight(j); };
       u.onend = end; u.onerror = function () { if (!seen && k < 0) { clearTimeout(VREC.lt); step(); } };
@@ -2013,7 +2014,10 @@
       if (t.some(function (x) { return x.w.length > 24; })) return 'a word is too long';
       if (d.focus != null && !V_TIPS[d.focus]) return 'focus must be one of ' + Object.keys(V_TIPS).join(', ');
       if (d.goal != null && !(d.goal === +d.goal && d.goal % 1 === 0 && d.goal >= 3 && d.goal <= 120)) return 'goal must be whole seconds from 3 to 120';
-      if (d.goal != null && d.goal < vMin(d)) return 'goal is shorter than anyone can read it (a quarter second a word)';
+      if (d.goal != null && d.goal < vMin(d)) return 'goal is shorter than anyone can read it (half a second a word)';
+      if (d.focus === 'scoops' && !vHasSc(d)) return 'focus scoops needs scoop marks (" / ") in text';
+      if (d.focus === 'marks' && !/[.?!]/.test(d.text)) return 'focus marks needs a period, question mark or ! in text';
+      if (/\bbites?\b/i.test(S(d.text) + ' ' + S(d.tell))) return 'never the word "bite" where a boy sees it';
       if (d.tell != null && (!S(d.tell).trim() || sqWc(d.tell) > 12)) return 'tell must be a short line (12 words or fewer)';
       return ''; },
     init: function (d) { vKill(); vHush(); Object.keys(VREC.urls).forEach(function (k) { (VREC.urls[k] || []).forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); }); VREC.urls = {};
@@ -2021,7 +2025,7 @@
     say: function () { return 'Listen to the reader read it.'; },
     sayNow: function (d, s) { if (s.over) return ''; var sc = vHasSc(d);   /* the orange line follows the step he is on */
       if (s.step === 1) return sc ? 'Hear both readers. Tap the one with good scoops.' : 'Hear both readers. Tap the one that sounds like talking.';
-      if (s.step === 2) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Your turn. Tap Start and read it out loud.';
+      if (s.step === 2) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Tap Start. Then read it out loud.';
       if (s.step === 3) return Object.keys(s.hard).some(function (k) { return s.hard[k]; }) ? 'Hear each hard word. Say it after the reader.' : 'Tap each word that was hard for you.';
       if (s.step === 4) return s.rec ? 'Read every word out loud. Tap Done at the end.' : 'Read it again, smoother. Tap Read it again.';
       return ''; },
@@ -2043,26 +2047,28 @@
       if (st === 0) h += '<button type="button" class="obk-btn' + (s.heard ? '' : ' obk-pri') + '" data-obk="model"' + hearing('good') + '>🔊 ' + (s.play === 'good' ? 'Listening ...' : s.heard ? 'Hear it again' : 'Hear the reader') + '</button>' + (s.heard ? '<button type="button" class="obk-btn obk-pri" data-obk="go">Next: two readers ➜</button>' : '');
       else if (st === 1) { var both = s.h[0] && s.h[1];
         h += [0, 1].map(function (j) { return '<span class="cka-vab' + (s.off[j] ? ' off' : '') + '"><button type="button" class="obk-btn" data-obk="ab" data-k="' + j + '"' + hearing('ab' + j) + '>🔊 Reader ' + (j + 1) + (s.h[j] ? ' ✓' : '') + '</button>' +
-          (both ? '<button type="button" class="obk-btn obk-pri' + (c.hint && j === s.good ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>This one</button>' : '') + '</span>'; }).join('');
+          (both ? '<button type="button" class="obk-btn obk-pri' + (c.hint && Object.keys(s.off).length && j === s.good ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>This one</button>' : '') + '</span>'; }).join('');
         if (!both) h += '<p class="cka-vnote">Hear Reader 1 and Reader 2.</p>'; }
       else if (st === 2 || st === 4) {
         if (s.rec) h += '<span class="cka-vt" aria-live="off">' + Math.floor((Date.now() - s.t0) / 1000) + ' s</span><button type="button" class="obk-btn obk-pri" data-obk="stop">■ Done</button>';
-        else h += (st === 4 ? '<button type="button" class="obk-btn" data-obk="model">🔊 Hear it</button>' : '') + '<button type="button" class="obk-btn obk-pri" data-obk="go">' + (s.nomic ? '📖 ' : '🎙 ') + (st === 2 ? 'Start' : 'Read it again') + '</button>'; }
+        else h += '<button type="button" class="obk-btn obk-pri" data-obk="go">' + (s.nomic ? '📖 ' : '🎙 ') + (st === 2 ? 'Start' : 'Read it again') + '</button>'; }
       else if (st === 3) { var hk = Object.keys(s.hard).filter(function (k) { return s.hard[k]; }), left = hk.filter(function (k) { return !s.prac[k]; }).length;
         h += '<span class="cka-vt">1st read: ' + s.sec[0] + ' s</span>' + mine(0);
         h += hk.map(function (k) { return '<button type="button" class="obk-btn' + (s.prac[k] || !c.hint ? '' : ' obk-pulse') + '" data-obk="vsay" data-k="' + k + '">🔊 ' + E(t[+k].w.replace(/[^A-Za-z'\-]/g, '')) + (s.prac[k] ? ' ✓' : '') + '</button>'; }).join('');
         h += '<button type="button" class="obk-btn obk-pri" data-obk="next"' + (left ? ' disabled' : '') + '>' + (hk.length ? (left ? 'Hear each one first' : 'Next ➜') : 'No hard words ➜') + '</button>'; }
-      else { var a = s.sec[0], b = s.sec[1], diff = Math.round((a - b) * 10) / 10;
-        h += '<span class="cka-vres"><b>1st read</b>' + a + ' s</span><span class="cka-vres' + (b < a ? ' up' : '') + '"><b>2nd read</b>' + b + ' s</span>' + mine(0) + mine(1) + '<button type="button" class="obk-btn" data-obk="model">🔊 The reader</button>';
-        var sum = (diff >= 0.5 ? diff + ' seconds faster! ' : '') + (d.goal && b <= d.goal ? 'You beat the goal (' + d.goal + ' s). ' : d.goal ? 'Goal: ' + d.goal + ' s. ' : '') + (d.tell ? S(d.tell) : '');
-        if (sum.trim()) h += '<p class="cka-vsum">' + E(sum.trim()) + '</p>'; }
+      else { var a = s.sec[0], b = s.sec[1];
+        h += '<span class="cka-vres"><b>1st read</b>' + a + ' s</span><span class="cka-vres"><b>2nd read</b>' + b + ' s</span>' + mine(0) + mine(1) + '<button type="button" class="obk-btn" data-obk="model">🔊 The reader</button>';
+        var sum = (d.goal && b <= d.goal ? 'You beat the goal (' + d.goal + ' s). ' : d.goal ? 'Goal: ' + d.goal + ' s. ' : '') + (d.tell ? S(d.tell) : '');
+        h += '<p class="cka-vsum">' + E(sum.trim() || 'You read it two times!') + '</p>'; }
       h += '</div></div><button type="button" class="cka-vtick" data-obk="vtick" hidden aria-hidden="true" tabindex="-1"></button>';
       return h; },
     mount: function (root, d, s) { clearInterval(VREC.timer); if (s.vid !== VREC.id) { vKill(); vHush(); }
       if (s.rec && !s.over) VREC.timer = setInterval(function () { var el = root.querySelector('.cka-vt'); if (!el || !s.rec) { clearInterval(VREC.timer); return; } el.textContent = Math.floor((Date.now() - s.t0) / 1000) + ' s'; }, 250); },
-    tap: function (d, s, a, k) { var t = vToks(d), vid = s.vid;
+    overTaps: ['model', 'mine', 'vtick'],   /* still work on the finished screen (src/OneBite.html kitTap) */
+    tap: function (d, s, a, k, drop, c) { var t = vToks(d), vid = s.vid, band = (c && c.band) || 'B23';
       var fin = function (f) { return function () { if (VREC.id !== vid) return; s.play = ''; f(); vRefresh(); }; };
       if (a === 'vtick') return;
+      if (s.over && a !== 'model' && a !== 'mine' && a !== 'vtick') return;
       if (a === 'model') { s.play = 'good'; vModel(d, 'good', fin(function () { s.heard = true; })); return; }
       if (a === 'ab') { var j = +k; if (s.step !== 1 || !(j === 0 || j === 1)) return; s.play = 'ab' + j; vModel(d, j === s.good ? 'good' : 'bad', fin(function () { s.h[j] = 1; })); return; }
       if (a === 'pick') { var p = +k; if (s.step !== 1 || !(s.h[0] && s.h[1]) || s.off[p]) return; vHush(); s.play = '';
@@ -2071,17 +2077,17 @@
       if (a === 'mine') { var u = (VREC.urls[s.vid] || [])[+k]; if (u) try { vHush(); new Audio(u).play(); } catch (e) {} return; }
       if (a === 'go') { if (s.step === 0) { if (!s.heard) return; vHush(); s.play = ''; s.step = 1; return; }
         if (s.step !== 2 && s.step !== 4) return; vHush(); s.play = '';
-        if (!s.nomic) { var n = s.step === 2 ? 0 : 1;   /* the microphone only when the HoS turned it on (TLCORE.voiceMic) */
+        if (!s.nomic) { var n = s.step === 2 ? 0 : 1, tok = ++VREC.tok;   /* the microphone only when the HoS turned it on (TLCORE.voiceMic); one token for each Start */
           navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-            if (VREC.id !== vid || !s.rec) { stream.getTracks().forEach(function (x) { x.stop(); }); return; }   /* he tapped Done (or left) before the browser answered */
+            if (VREC.id !== vid || !s.rec || tok !== VREC.tok) { stream.getTracks().forEach(function (x) { x.stop(); }); return; }   /* he tapped Done (or left) before the browser answered */
             VREC.stream = stream; VREC.chunks = []; VREC.drop = false; var mr = VREC.mr = new MediaRecorder(stream);
             mr.ondataavailable = function (e) { if (e.data && e.data.size) VREC.chunks.push(e.data); };
             mr.onstop = function () { var keep = !VREC.drop; try { var bl = new Blob(VREC.chunks, { type: mr.mimeType || 'audio/webm' }); if (keep && VREC.id === vid && bl.size) { (VREC.urls[vid] = VREC.urls[vid] || [])[n] = URL.createObjectURL(bl); } } catch (e) {} try { stream.getTracks().forEach(function (x) { x.stop(); }); } catch (e) {} if (keep) vRefresh(); };
             mr.start(); vWatch(); })
             ['catch'](function () { s.nomic = true; vRefresh(); }); }
         s.rec = true; s.t0 = Date.now(); s.msg = ''; vWatch(); return; }
-      if (a === 'stop') { if (!s.rec) return; var sec = Math.round((Date.now() - s.t0) / 100) / 10;
-        if (sec < vMin(d)) { s.rec = false; VREC.drop = true; vKill(); s.msg = 'Too fast! Read every word out loud. Then tap Done.'; return; }
+      if (a === 'stop') { if (!s.rec) return; var sec = Math.round((Date.now() - s.t0) / 100) / 10; VREC.tok++;
+        if (sec < vMin(d, band)) { s.rec = false; VREC.drop = true; vKill(); s.msg = 'Too fast! Read every word out loud. Then tap Done.'; return; }
         s.rec = false; try { if (VREC.mr && VREC.mr.state !== 'inactive') VREC.mr.stop(); } catch (e) {}
         if (s.step === 2) { s.sec[0] = sec; s.step = 3; return; }
         s.sec[1] = sec; s.step = 5; if (d.tell) s.msg = S(d.tell); return 'ok'; }
@@ -2108,9 +2114,9 @@
     '.cka-vres{display:grid;gap:0;padding:4px 14px;border-radius:14px;background:#F1F4F9;font-weight:900;font-size:22px;line-height:1.2;color:#1F2A44;text-align:center}' +
     '.cka-vres b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4B5B78}.cka-vres.up{background:#E7F6EC;color:#1E7A46}' +
     '.cka-vsum{flex-basis:100%;text-align:center;margin:0;font-weight:900;font-size:18px;color:#1E7A46}' +
-    '@media (max-width:640px){.cka-vtext{font-size:22px;gap:4px 14px;padding:10px}.cka-vsteps{margin-bottom:6px}.cka-vsteps li{font-size:13px;padding:3px}.cka-vsteps li:not(.now) span{display:none}.cka-vsteps li.now{padding-right:10px}' +
-    '.cka-vtext.pick{font-size:19px;gap:6px}.cka-vtext.pick .cka-vsc{display:contents}.cka-vtext.pick .cka-vw{min-height:44px;padding:0 6px}.cka-vsteps{order:-2}.cka-vbar{order:-1;margin:0 auto 8px}.cka-voice.pickstep .cka-vbar{order:0;margin:8px auto 0}.cka-vtip{display:none}.cka-vsum{font-size:16px}}';
-  W.TLCORE = W.TLCORE || {};
+    '@media (max-width:640px){.cka-vtext{font-size:19px;line-height:1.35;gap:4px 12px;padding:8px}.cka-vsc{gap:0 6px;padding:0 3px}.cka-vsteps{margin-bottom:6px}.cka-vsteps li{font-size:13px;padding:3px}.cka-vsteps li:not(.now) span{display:none}.cka-vsteps li.now{padding-right:10px}' +
+    '.cka-vtext.pick{font-size:18px;gap:4px}.cka-vtext.pick .cka-vsc{display:contents}.cka-vtext.pick .cka-vw{min-height:44px;padding:0 6px}.cka-vsteps{display:none}.cka-voice.pickstep .cka-vt{display:none}.cka-vbar{order:-1;margin:0 auto 8px}.cka-vtip{display:none}.cka-vsum{font-size:16px}}';
+  W.TLCORE = W.TLCORE || {}; W.TLCORE.voiceSpoken = vSpoken;   /* for the tests: the good and the broken reader's words */
   if (W.TLCORE.voiceMic == null) W.TLCORE.voiceMic = false;   /* the microphone stays OFF until the HoS decides (see voice above) */
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;

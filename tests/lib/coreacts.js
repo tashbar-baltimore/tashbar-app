@@ -180,7 +180,7 @@ module.exports = async function (pg, shots) {
     { const V = { type: 'voice', text: 'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus: 'scoops', goal: 9, tell: 'Smooth scoops sound like talking!' };
       const bad = [[{ type: 'voice' }, /text must be/], [{ type: 'voice', text: 'Go now' }, /3 to 40/], [{ type: 'voice', text: '/ Avi ran home.' }, /never first or last/], [{ type: 'voice', text: 'Avi ran home. /' }, /never first or last/],
         [{ type: 'voice', text: 'Avi / / ran home.' }, /two scoop marks/], [{ type: 'voice', text: 'Avi/ran home today.' }, /space on each side/], [{ type: 'voice', text: 'Avi ran home.', focus: 'loud' }, /focus must be/],
-        [{ type: 'voice', text: 'Avi ran home.', goal: 200 }, /whole seconds/], [{ type: 'voice', text: 'Avi ran home.', goal: 2.5 }, /whole seconds/], [{ type: 'voice', text: 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen', goal: 3 }, /quarter second/],
+        [{ type: 'voice', text: 'Avi ran home.', goal: 200 }, /whole seconds/], [{ type: 'voice', text: 'Avi ran home.', goal: 2.5 }, /whole seconds/], [{ type: 'voice', text: 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen', goal: 3 }, /half a second/], [{ type: 'voice', text: 'Avi ran home.', focus: 'scoops' }, /needs scoop marks/], [{ type: 'voice', text: 'Avi ran home', focus: 'marks' }, /needs a period/], [{ type: 'voice', text: 'Avi took a bite of cake.' }, /bite/],
         [{ type: 'voice', text: 'Avi ran home.', tell: ' ' }, /tell must/], [{ type: 'voice', text: 'Avi ran home.', tell: 'one two three four five six seven eight nine ten eleven twelve thirteen' }, /tell must/], [{ type: 'voice', text: 'Avi ran home.', he: true }, /Hebrew/],
         [{ type: 'voice', text: 'Avi said שלום to Moshe.' }, /Hebrew letters/], [{ type: 'voice', text: 'Avi ran — home fast.' }, /needs letters/], [{ type: 'voice', text: new Array(42).join('word ') }, /3 to 40/]];
       const VOICE_LEFT = () => { try { return speechSynthesis.speaking; } catch (e) { return false; } };
@@ -213,7 +213,7 @@ module.exports = async function (pg, shots) {
       T.tap(V, s, 'vsay', '3'); T.tap(V, s, 'next'); if (s.step !== 4) out.bad.push('voice: after hearing the hard words, the second read did not open');
       T.tap(V, s, 'go'); s.t0 = Date.now() - 8000; const r = T.tap(V, s, 'stop');
       if (r !== 'ok' || s.msg !== V.tell) out.bad.push('voice: the second read must finish it and say the tell line');
-      s.over = true; const v = T.view(V, s, {}); if (!/1st read<\/b>12 s/.test(v) || !/4 seconds faster!/.test(v) || !/You beat the goal/.test(v) || /tomorrow/i.test(v)) out.bad.push('voice: the end must show both times, how much faster, and the goal (and promise nothing for tomorrow)');
+      s.over = true; const v = T.view(V, s, {}); if (!/1st read<\/b>12 s/.test(v) || !/You beat the goal/.test(v) || /tomorrow|faster/i.test(v)) out.bad.push('voice: the end must show both times and the goal (no speed race, nothing promised for tomorrow)');
       const s0 = OBK.init(V), v0 = T.view(V, s0, {});
       if ((v0.match(/class="cka-vsc"/g) || []).length !== 4) out.bad.push('voice: the scoops must show as 4 groups');
       if (/[\/]/.test(v0.replace(/<\/[a-z]+>/g, ''))) out.bad.push('voice: a scoop mark (/) is printed on screen');
@@ -222,7 +222,7 @@ module.exports = async function (pg, shots) {
         window.MediaRecorder = function () { const me = this; me.state = 'inactive'; me.mimeType = 'audio/webm'; me.start = () => { started++; me.state = 'recording'; }; me.stop = () => { me.state = 'inactive'; me.ondataavailable({ data: new Blob(['x'], { type: 'audio/webm' }) }); me.onstop(); }; };
         md.getUserMedia = () => Promise.resolve(track());
         TLCORE.voiceMic = true; const m = OBK.init(V); m.heard = true; T.tap(V, m, 'go'); m.h = { 0: 1, 1: 1 }; T.tap(V, m, 'pick', String(m.good)); T.tap(V, m, 'go'); await sleep(30);
-        m.t0 = Date.now() - 5000; T.tap(V, m, 'stop'); await sleep(30);
+        m.t0 = Date.now() - 8000; T.tap(V, m, 'stop'); await sleep(30);
         if (m.nomic || !started || !/data-obk="mine"/.test(T.view(V, m, {}))) out.bad.push('voice: with the microphone on, his reading must be recorded and "Hear mine" offered');
         if (!stopped) out.bad.push('voice: with the microphone on, Done must stop the microphone');
         stopped = 0; let resolve; md.getUserMedia = () => new Promise(x => { resolve = x; });
@@ -230,6 +230,10 @@ module.exports = async function (pg, shots) {
         if (!stopped) out.bad.push('voice: Done before the browser answered must still stop the microphone when it answers');
         TLCORE.voiceMic = false; window.MediaRecorder = MR0; OBK.init(V); }
       if (md) md.getUserMedia = gum;
+      { const sp = TLCORE.voiceSpoken, g1 = sp(V, 'good').str, b1 = sp(V, 'bad').str, r1 = sp({ text: 'Avi ran home fast.' }, 'bad').str;
+        if (!/Moshe, baked muffins, in the kitchen, on Friday/.test(g1)) out.bad.push('voice: the good reader must pause at the end of each scoop (got "' + g1 + '")');
+        if (!/baked, muffins/.test(b1) || /Moshe,/.test(b1)) out.bad.push('voice: the broken reader must pause in the middle of the scoops (got "' + b1 + '")');
+        if (r1 !== 'Avi. ran. home. fast.') out.bad.push('voice: with no scoops the broken reader must read like a robot (got "' + r1 + '")'); }
       stage.remove(); await sleep(450); if (VOICE_LEFT()) out.bad.push('voice: when the voice screen is gone, the reader must stop'); }
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
@@ -269,6 +273,7 @@ module.exports = async function (pg, shots) {
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
     /* one tap toward solving the current screen of one of the new kinds */
     function step(d, s, wrongOnce) {
+      if (s.over && d.type === 'voice' && !s.__end) { s.__end = 1; click(Q('[data-obk=model]')); return s.play === 'good' ? 'reader on the last screen' : 'no sound: the reader button on the finished screen did nothing'; }
       if (s.over) return click(Q('.ob-foot [data-ob=knext]')) ? 'next' : 'no next';
       if (s.phase === 'why') { const j = d.why.o.indexOf(d.why.a); return click(Q('[data-obk=why][data-k="' + j + '"]')) ? 'why' : 'no why'; }
       const f = F[d.type]; if (!f) return 'unknown';
