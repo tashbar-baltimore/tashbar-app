@@ -72,7 +72,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards: [['He set the long table.', 0], ['His Purim mask is green.', 1], ['He carried in the soup.', 0], ['Eli is seven years old.', 1], ['He put out the challah.', 0]],
         say: 'Sort Eli’s details: keep it or cut it.',
         how: ['Does each one show getting the seudah ready?'] },
-      { type: 'cloze', pic: '📜', t: '___ Mr. Peretz hung up the Megillah sign. Boys set out the chairs. Yosef brought the groggers.',
+      { type: 'cloze', pic: '📜', t: '___ Mr. Peretz hung up the Megillah sign. Boys set out the chairs. Nachum brought the groggers.',
         o: ['The shul got ready for the Megillah.', 'Boys set out the chairs.', 'Is the shul ready?'], a: 'The shul got ready for the Megillah.',
         say: 'Pick the topic sentence for the shul page.',
         how: ['Which one tells what all three details are about?'] }],
@@ -128,11 +128,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
             { at: 'name', tell: 'Your name comes last. Now Yosef knows who wrote it!' }],
           say: 'Label the five parts of Refael’s letter.',
           how: ['Read each line from the top.', 'Dear says hello. Goodbye comes just before the name.'] } },
-      { t: 'A *greeting* starts with a capital. A *comma* ends it.',
-        act: { type: 'dictation', pic: '👂', hear: 'Dear Uncle Avraham,', w: ['Dear', 'Uncle', 'Avraham,'], extra: ['dear', 'Avraham.'],
-          say: 'Hear the greeting. Build it.',
-          how: ['Dear starts with a capital.', 'A comma comes after the name.'] } },
-      { t: 'Say the *five parts* in order.', m: { type: 'chant', lines: ['Date, then Dear,', 'the body, the news,', 'Closing says bye,', 'then my name: done!'] } }],
+      { t: 'A *greeting* and a *closing* end with a *comma*.', m: { type: 'chant', lines: ['Date, then Dear,', 'the body, the news,', 'Closing says bye,', 'then my name: done!'] } }],
     play: [
       { type: 'edit', pic: '📝', q: 'Yosef wrote back fast. Four words need fixing.', t: 'May 20 dear refael. Your tooth story made me laugh. your friend. Yosef',
         fix: [{ at: 'dear', to: 'Dear', o: ['Deer'], why: 'Dear starts with a capital.' },
@@ -147,23 +143,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         model: 'Please send me a picture of the Kosel.',
         say: 'Write the body. Ask Yosef for a Kosel picture.',
         how: ['The body tells why you write.', 'Ask nicely, in one sentence.'] },
-      { type: 'order', pic: '✉️', q: 'Refael writes to Rabbi Ohana.', steps: ['October 2', 'Dear Rabbi Ohana,', 'May our class visit your sukkah?', 'Your student,', 'Refael'],
+      { type: 'order', pic: '📮', q: 'Refael writes to Uncle Avraham.', steps: ['March 3', 'Dear Uncle Avraham,', 'May I come to you for Shabbos?', 'Your nephew,', 'Refael'],
         say: 'Put Refael’s letter in order, top to bottom.',
         how: ['The date is on top.', 'Your name is last.'] }],
     done: 'Date, *greeting*, body, *closing*, name: all five!' });
 
   L('WRIT.PARA.L03.16', { style: 'levels',
-    hook: { kind: 'wouldyou', pic: '📚', t: 'Two boys left cards in a book. Card 1: “Good book.” Card 2: “Funny! A squirrel came for the challah!”',
+    hook: { kind: 'wouldyou', pic: '🔖', t: 'Two boys left cards in a book. Card 1: “Good book.” Card 2: “Funny! A squirrel came for the challah!”',
       q: 'Which card makes you want to read it?', o: ['Card 1', 'Card 2'],
       pay: 'Card 2 *proves* it with the story. Today you write one.' },
     learn: [
       { t: 'Read the story. Do you *like* it? Think why.',
         act: { type: 'read', text: 'C23.ST.01', say: 'Read the story “The Noise in the Sukkah”.', how: ['Read every page.', 'Tap a blue word to see what it means.'] } },
       { t: 'Say what you *think*. Then *prove* it with a detail from the story.',
-        m: { type: 'organizer', shape: 'chain', join: 'because', slots: ['What I think', 'Proof'], cards: ['The story had a big surprise.', 'Two shiny eyes looked back at Dovid.'] } },
-      { who: { q: 'Opinion: The squirrel was *hungry*. Who proved it with the story?', o: [['Gavriel', 'The squirrel ate a big carrot.'], ['Avi', 'It was holding a piece of challah.']], a: 1,
+        m: { type: 'organizer', shape: 'chain', join: 'because', slots: ['What I think', 'Proof'], cards: ['The story had a big surprise.', 'A squirrel was sitting on the table.'] } },
+      { who: { q: 'Opinion: The squirrel was *hungry*. Who proved it with the story?', o: [['Gavriel', 'The squirrel ate a big carrot.'], ['Elchanan', 'It was holding a piece of challah.']], a: 1,
         why: 'Gavriel’s carrot is *not in the story*. Look back to check.' } },
-      { t: 'Your heart tells what you *think*. The book gives the *proof*.', m: { type: 'move', t: 'Hand on your heart: what I think. Tap the book: here is my proof!' } }],
+      { t: 'Your heart tells what you *think*. The book gives the *proof*.', m: { type: 'move', t: 'Point to your head when you say what you think. Then point to the book for the proof.' } }],
     play: [
       { type: 'proof', pic: '🔦', text: 'C23.ST.01', q: 'Opinion: Dovid thought the squirrel was funny. Find what Dovid did.', proof: 'Dovid laughed so loud that Ari woke up',
         look: 'what Dovid did when he saw the squirrel',
@@ -174,7 +170,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put what happened on the story mountain.',
         how: ['What happens first? It starts low.', 'The big moment is the most exciting part. It goes on top.', 'One card is not in the story.'] },
       { type: 'write', pic: '✏️', q: 'Write a card for the book.', plan: ['What I think', 'Because ...', 'Proof from the story'], lines: 3, min: 8, max: 30,
-        bank: ['because', 'In the story,'],
+        bank: ['because', 'I think', 'For example,'],
         keys: [{ w: ['like', 'liked', 'love', 'loved', 'funny', 'scary', 'great', 'fun', 'best', 'exciting', 'surprise', 'enjoyed', 'good', 'cool'], neg: false, tip: 'Say what you think of the story.' },
           { w: ['flashlight', 'challah', 'shiny eyes', 'scratch', 'laughed', 'woke up', 'big tail', 'snoring', 'blanket', 'schach', 'tight lid', 'small guest', 'noise', 'gray squirrel', 'little squirrel', 'box', 'guest', 'whispered', 'squirrel in', 'in the sukkah', 'up the wall', 'ran up', 'pine', 'stars', 'brave', 'scared', 'Shabbos Street', 'club', 'sleeping', 'asleep'], neg: false, tip: 'Prove it with something that really happens in the story.' }],
         traps: [{ w: ['carrot', 'shoe', 'cookie', 'in a tree', 'up a tree', 'into a tree', 'into the tree', 'nuts', 'dog', 'caught'], tip: 'Is that really in the story? Look back.' }],
@@ -182,6 +178,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write your card: what you think, because, and proof.',
         how: ['Say what you think.', 'Add because and why.', 'Then tell a detail from the story.'] }],
     done: 'Say what you *think*. *Prove* it with the book.' });
+
+  HOW('WRIT.PARA.L03.15', {
+    'Naftali wrote “Your friend,” just before his name. Which part of the letter is it?': 'Say the five parts in order.\nWhich part comes just before the name?',
+    'Which closing is written right?': 'Look at the first letter. Is it a capital?\nLook at the end. Is there a comma?',
+    'What goes at the very top of a friendly letter?': 'Picture Refael’s letter.\nWhat did you label at the top?' });
+  HOW('WRIT.PARA.L03.16', {
+    'Avi wrote: “I liked the story because it was good.” What is missing?': 'He said what he thinks. He said because.\nDid he prove it with the story?',
+    'Opinion: At first, the story was a little scary. Avi proves it with “Dovid pulled his blanket up to his nose.” What is that sentence?': 'Does it tell what someone thinks?\nOr what really happens in the book?',
+    'Avi wrote: “The squirrel hid in Ari’s shoe.” Is that detail really in the story?': 'Look back at the story.\nWhere did the squirrel go at the end?' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
