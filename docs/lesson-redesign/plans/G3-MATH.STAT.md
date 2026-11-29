@@ -40,3 +40,14 @@ No hop, no order strip, no tiles, no sort or match, no barmodel or storymap (bot
 
 ## Visual support
 `docs/visual-plans/MATH.STAT.L04.md`: the key and counting by it (HIGH, the graphs he builds); halves on a line plot (HIGH, the line plot he builds).
+
+## Lesson review round 1 (fresh agent) and the bored-boy test
+Review: taught-then-asked 2 and correct 2, progression and mistakes 3, the rest 4-5; every answer key right. Fixed:
+- **Line plots were never taught:** learn 4 is now a filled line plot ("A *line plot*: one X above each stick's length.", sticks 2, 2 1/2, 3 feet) where he counts the Xs longer than 2 feet (`count`, the "skip the Xs above 2" mistake named in How). Learn cards: 5, 3 hands-on.
+- **The write accepted false sentences** ("longer than 4 feet", "3 1/2 feet long", "3 or 4 feet"): the second key is now "longer / more / over than 3" or "3 1/2 and/or 4"; traps for "than 4", "than 2", "3 or 4", "and longer", "or longer"; max 15. Re-tested on 10 more answers.
+- **"In all" was only practised with key 10:** Try 3 is now key 5 (15 + 20 + 10 = 45, nine 🪵, built as 4 tens and 5 ones). Keys 2 (learn 1), 5 (hook, learn 2, Try 3), 10 (named in Done) are all met; key 10 is the easiest of the three.
+- Hook text shortened so the question is not under the buttons; "pictures" for the 🪵 and "logs" for real logs in the Who's right; the three graphs are "First week", "Second week", the bunks; learn 1 shows the counting ("Mon: 2, 4, 6, 8, 10."); learn 2's card line no longer repeats the strip.
+- Bored-boy: the move is now pointing at each 🪵 and counting by 5s (not the clap/stand body chant of L03.01); the Done line no longer repeats the hook ("Read the *key* first, then count by it: 2s, 5s or 10s!").
+- Kept: the Who's right (pictures vs logs is the heart of "how many more" with a key); the player's look is the same for every lesson.
+- **Check-question screens 09 and 10** (the generator's star picture is tall, so the key line sits below the fold on the first view, then fits after it settles, as picture 11 shows): a player layout matter for every generated graph question, noted for the coordinator, not changed here.
+- Taken off `tests/quality-baseline.json` (it now passes every rule): 85 → 84.

@@ -1430,25 +1430,28 @@ B['MATH.STAT.L04.01']={ band:'B23', pic:'⭐', today:'Read graphs where a pictur
     {type:'listen', hear:'Sunday 20, Monday 60, Tuesday 20. How many in all?', o:['100','80','60'], a:'100', say:'Listen. Add them up. Tap the total.', how:'20 + 60 + 20 = 100.'}] };
 /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G3-MATH.STAT.md: wood for the Lag BaOmer bonfire. */
 N('MATH.STAT.L04.01',{ style:'build', pic:'🪵', today:'Read and build graphs where one picture stands for more',
-  hook:{ kind:'notice', pic:'🔥', m:{type:'scene', e:'🪵🪵🪵🪵🪵🪵', t:'Amram\'s graph: Monday, 30 logs'}, t:'Lag BaOmer is coming! Amram drew 6 logs for Monday.',
-    q:'How can 6 pictures mean 30 logs?', pay:'Each 🪵 stands for *5* logs. That is the *key*.' },
+  hook:{ kind:'notice', pic:'🔥', m:{type:'scene', e:'🪵🪵🪵🪵🪵🪵', t:'Monday: 30 logs'}, t:'Lag BaOmer! Amram drew 6 🪵 for Monday.',
+    q:'How can 6 pictures mean 30?', pay:'Each 🪵 stands for *5* logs. That is the *key*.' },
   learn:[
-    { t:'Read the *key* first. Here each 🪵 is 2 logs.', m:{type:'graph', kind:'picture', title:'Logs on the first days', cats:['Sun','Mon','Tue'], data:[4,10,6], scale:2, pic:'🪵'} },
-    { t:'Now *build* it. Each 🪵 is 5 logs.', act:{type:'graph', kind:'picture', title:'Logs we gathered', cats:['Sun','Mon','Tue','Wed'], data:[10,25,15,20], scale:5, pic:'🪵', source:'table', show:[0],
+    { t:'Read the *key* first. Each 🪵 is 2. Mon: 2, 4, 6, 8, 10.', m:{type:'graph', kind:'picture', title:'First week', cats:['Sun','Mon','Tue'], data:[4,10,6], scale:2, pic:'🪵'} },
+    { t:'Now *build* it. Count by 5s to each number.', act:{type:'graph', kind:'picture', title:'Second week', cats:['Sun','Mon','Tue','Wed'], data:[10,25,15,20], scale:5, pic:'🪵', source:'table', show:[0],
         say:'Build each day with 🪵. Each one is 5 logs.', how:['Read the number in the table.','Count by 5s: one 🪵 for each 5.'],
         tell:{Mon:'25 is 5, 10, 15, 20, 25: five 🪵.', Tue:'15 is 5, 10, 15: three 🪵.', Wed:'20 is 5, 10, 15, 20: four 🪵.'}} },
-    { who:{ q:'Mon has 5 🪵, Tue has 3 🪵. Each 🪵 is 5. *How many more* logs on Monday?', o:[['Hillel','2 more'],['Yonasan','10 more']], a:1, why:'Monday has 2 more 🪵. Each is *5*: 10 logs.' } },
-    { t:'Count by the *key* with your hands.', m:{type:'move', t:'Clap once for each 🪵. Count by 5s as you clap: 5, 10, 15, 20, 25!'} } ],
+    { who:{ q:'Mon has 5 pictures, Tue has 3. Each 🪵 = 5 logs. *How many more* logs on Monday?', o:[['Hillel','2 more'],['Yonasan','10 more']], a:1, why:'Monday has 2 more pictures. Each is *5* logs: 10.' } },
+    { t:'A *line plot*: one X above each stick\'s length.', m:{type:'graph', kind:'line', title:'Sticks Hillel found (feet)', cats:['2','2 1/2','3'], data:[3,1,2]},
+      act:{type:'count', n:3, pic:'✖️', name:'X', o:['2','3','6'], q:'Sticks longer than 2 feet', say:'Count the Xs above 2 1/2 and 3.', how:['Longer than 2 means 2 1/2 and 3.','Skip the Xs above 2.']} },
+    { t:'Point and count by the *key*.', m:{type:'move', t:'Monday has 5 🪵. Point at each one and count by 5s: 5, 10, 15, 20, 25!'} } ],
   play:[
     {type:'graph', kind:'line', title:'Stick lengths (feet)', cats:['3','3 1/2','4'], raw:['3','3 1/2','4','3 1/2','3 1/2','4','3','3 1/2'], source:'list',
       story:'Rabbi Bitton measured each stick for the fire, in feet.', say:'Put an X above each stick\'s length.', how:['Read one stick\'s length.','Find that mark on the line.','Put one X above it.'],
       tell:{'3':'Two sticks are 3 feet.', '3 1/2':'Four sticks are 3 1/2 feet.', '4':'Two sticks are 4 feet.'}},
     {type:'write', q:'How many sticks are longer than 3 feet?', m:{type:'graph', kind:'line', title:'Stick lengths (feet)', cats:['3','3 1/2','4'], data:[2,4,2]},
-      keys:[{w:['6','six'], tip:'Count the Xs above 3 1/2 and above 4.'},{w:['longer','more than','bigger','over','taller','3 1/2','or 4','and 4'], tip:'Tell that they are longer than 3 feet.'}],
-      min:3, max:12, model:'6 sticks are longer than 3 feet.', say:'Write the answer in a sentence for Rabbi Bitton.', how:['Longer than 3 means 3 1/2 and 4.','Count those Xs. Then write how many.']},
-    {type:'blocks', n:60, m:{type:'graph', kind:'picture', title:'Logs from each bunk', cats:['Bunk A','Bunk B','Bunk C'], data:[20,30,10], scale:10, pic:'🪵'},
-      story:'Now each 🪵 is 10 logs!', find:'How many logs did all three bunks bring?', say:'Build all the logs with tens.', how:['Each 🪵 is 10: one ten for each 🪵.','Count all the 🪵. That many tens.']} ],
-  done:'Six 🪵 showed 30 logs, because each was *5*. Read the *key* first!' });
+      keys:[{w:['6','six'], tip:'Count the Xs above 3 1/2 and above 4.'},{w:['longer than 3','more than 3','over 3','bigger than 3','longer than three','more than three','over three','3 1/2 and 4','3 1/2 or 4'], tip:'Tell that they are longer than 3 feet.'}],
+      traps:[{w:['than 4','than four','than 2','than two','3 or 4','and longer','or longer'], tip:'Look again: longer than 3 feet means 3 1/2 and 4 only.'}],
+      min:3, max:15, model:'6 sticks are longer than 3 feet.', say:'Write the answer in a sentence for Rabbi Bitton.', how:['Longer than 3 means 3 1/2 and 4.','Count those Xs. Then write how many.']},
+    {type:'blocks', n:45, m:{type:'graph', kind:'picture', title:'Logs from each bunk', cats:['Bunk A','Bunk B','Bunk C'], data:[15,20,10], scale:5, pic:'🪵'},
+      story:'Each 🪵 is 5 logs.', find:'How many logs did all three bunks bring?', say:'Build all the logs with tens and ones.', how:['Count all the 🪵.','Count by 5s, one 5 for each 🪵.','Build that number with tens and ones.']} ],
+  done:'Read the *key* first, then count by it: 2s, 5s or 10s!' });
 
 
 /* NEW LESSONS, row M1 batch 1 (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): Grade 2 adding, subtracting and place value in the new shape. */
