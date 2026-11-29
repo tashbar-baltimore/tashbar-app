@@ -259,7 +259,7 @@ body:has(.ycn) #app .tl-logo,body:has(.ycn) .hl2-logo{display:none!important}
 .ycn-spark{position:absolute;inset:-10%;width:120%;height:120%;object-fit:contain;pointer-events:none}
 .ycn-count{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center}
 .ycn-doors{margin-top:6px}
-.ycn .ycw-bar{position:fixed;left:12px;right:110px;bottom:12px;top:auto;justify-content:center}
+.ycn .ycw-bar.ycw-bar{position:relative;left:auto;right:auto;bottom:auto;top:auto;justify-content:center;flex-wrap:wrap;max-width:1100px;margin:0 auto 12px}
 .ycq-crystals{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,22px);max-width:1100px;margin:0 auto 10px;min-height:96px}
 .ycq-cr{width:clamp(48px,6vw,72px);height:clamp(72px,9vw,108px);display:grid;place-items:end center;transition:transform .5s,filter .5s}
 .ycq-cr img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,60,80,.25))}
@@ -281,7 +281,7 @@ body:has(.ycn) #app .tl-logo,body:has(.ycn) .hl2-logo{display:none!important}
 .ycq-pin img{width:30px;height:30px;margin:-4px;object-fit:contain;display:block}
 .ycq-pin:has(img){background:none;box-shadow:none}
 @media (max-width:760px){.ycq-board{padding:14px 12px;border-width:7px}.ycq-board.ycq-pic{border-width:54px 24px 26px;border-image-width:54px 24px 26px;padding:4px 4px 8px}.ycq-crystals{min-height:70px}}
-@media (max-width:760px){.ycn-is{grid-template-columns:1fr}.ycn-bucket{position:relative;max-width:260px;margin:0 auto}.ycn-top{padding-right:86px;justify-content:flex-start}.ycn-tiles{grid-template-columns:1fr}.ycn .ycw-bar{right:12px}}
+@media (max-width:760px){.ycn-is{grid-template-columns:1fr}.ycn-bucket{position:relative;max-width:260px;margin:0 auto}.ycn-top{padding-right:52px;justify-content:flex-start}.ycn-plaque{flex:1 1 auto;padding-left:22px;padding-right:22px}.ycn-tiles{grid-template-columns:1fr}}
 `; document.head.appendChild(st); }
 /* THE SCENE behind the afternoon: the new shell's full-screen picture (the old pieced world layer stays hidden behind it) */
 function ycScene(n){ ycnCss(); return window.SHK&&SHK.scene?SHK.scene(n,'k'):''; }
@@ -309,14 +309,14 @@ function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)
    ${B.addons.length?`<h3>Add-ons${complete?'':' · open after your core'}</h3><div class="shk-tiles ycn-tiles">${B.addons.map(x=>ycPaper({skill:x.skill,title:title(x),sub:sub(x),locked:!complete,pin:complete})).join('')}</div>`:''}
    ${doorTiles('side')}</div>`;
  return `<section class="ycw ycn shk-w-k">${ycScene('ycw-k-spring')}${ycTop(s,'Independent Study',complete?'Your bucket list is done!':'My bucket list')}
- ${crystals}<div class="shk-card ycq-head"><p class="ycn-why">${E(why)}</p>${pill('prog','Done '+done+' of '+B.core.length)}</div>${board}${ycBar(s)}</section>`; }
+ ${crystals}<div class="shk-card ycq-head"><p class="ycn-why">${E(why)}</p>${pill('prog','Done '+done+' of '+B.core.length)}</div>${ycBar(s)}${board}</section>`; }
 /* TEACHER TIME in the Teacher Time Hall: the whole hall behind a clean board of what his teacher picked */
 function ycHTML(){ if(TMC.s.bucket) return ycISHTML(); const s=TMC.s, y=s.yc, sk=SKILLS(), K=window.TLK;
  const papers=sk.map((id,i)=>ycPaper({skill:id,title:nameOf(id),sub:(SUBJ[subjOf(id)]||['',''])[1],i,done:(s.handed&&s.handed[id])||(typeof mastered==='function'&&A.st&&mastered(A.st,id))})).join('');
  const go=sk.length===1&&K?`<div class="ycgo">${K.main(K.WORDS&&K.WORDS.start||'Start','data-tm="go" data-id="'+E(sk[0])+'"')}</div>`:'';
- return `<section class="ycw ycn shk-w-k">${ycScene('ycw-k-hall')}${ycTop(s,y.label,y.cls||s.clsName||s.name)}
+ return `<section class="ycw ycn shk-w-k">${ycScene('ycw-k-hall')}${ycTop(s,y.label,y.cls||s.clsName||s.name)}${ycBar(s)}
  <div class="shk-card ycn-board"><p class="ycn-why">With ${E(s.by)}. ${sk.length===1?'Your teacher picked this for now.':'Your teacher picked these for now. Tap one to start.'}</p>
- <div class="shk-tiles ycn-tiles">${papers}</div>${go}${doorTiles()}</div>${ycBar(s)}</section>`; }
+ <div class="shk-tiles ycn-tiles">${papers}</div>${go}${doorTiles()}</div></section>`; }
 function lockHTML(){ const s=TMC.s, sk=SKILLS(); if(s.yc) return ycHTML(); if(sk.length>1) return lockManyHTML(); const sj=SUBJ[subjOf(s.skill)]||['📘',s.subj], did=TMC.done>0||(typeof mastered==='function'&&A.st&&mastered(A.st,s.skill));
  return `<section class="tmw"><div class="tmc"><div class="top"><small>🧑‍🏫 Class lesson</small><h2>${E(s.name)}</h2><p>${E(sj[1])} · with ${E(s.by)}</p></div>
  <div class="ic" aria-hidden="true">${sj[0]}</div><p class="sub">Your class is learning this lesson together. Look at the board and follow your teacher.</p>
