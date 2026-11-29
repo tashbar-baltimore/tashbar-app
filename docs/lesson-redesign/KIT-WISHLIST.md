@@ -1,7 +1,7 @@
 # Activity kit wishlist (HoS 2026-11-29)
 
 Builders: when a skill needs something a boy should DO that the kit cannot do yet, never fake it with sort or match. Use the closest real activity and add one line here in your pull request. KIT BUILDERS build from the top (order set by the HoS 2026-11-29: short writing first, then the kinds reading needs, then 3D), one kind per pull request; lock a line with the branch `claude/kit-<kind>`; mark the line DONE in the same pull request.
-The kit today (25 kinds): blocks, count, hop, tenframe, trace, tiles, listen, match, sort, findall (src/OneBiteKit.html); cloze, combine, dictation, evidence, map, order, organizer, parts, proof, read, scene3d, storymap, timeline, label, fbar (src/CoreKitActs.html).
+The kit today (26 kinds): blocks, count, hop, tenframe, trace, tiles, listen, match, sort, findall (src/OneBiteKit.html); cloze, combine, dictation, evidence, map, order, organizer, parts, proof, read, storymap, timeline, label, graph, fbar, scene3d (src/CoreKitActs.html).
 
 | # | New kind (name) | What the boy does | Skills and lessons waiting | Kit seat building it | Status |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@ The kit today (25 kinds): blocks, count, hop, tenframe, trace, tiles, listen, ma
 | 4b | scene3d, part 2 | Zoom; tap a part to open a learn card; models for other subjects (a sentence whose parts lift apart, a place he stands in, a science model he sees inside, solids beyond the box) | Reading, grammar, social studies, science (`immersive` style) | | OPEN |
 | 5 | fbar | Cuts a bar or circle into equal parts, shades parts, compares two bars | Fractions Grades 2-5 (MATH.FRAC.*) | kit-2 | DONE (2026-11-29): shade `{type:'fbar', d:4, a:3}`, cut `{type:'fbar', cut:4, a:1, shape:'pie'}`, equal `{type:'fbar', eq:[1,2], d:6}` (the idea of the old `claude/ob-kit-fbar` start), compare `{type:'fbar', x:[1,2], y:[2,4]}`; the fraction he made shows as he works. First used in MATH.FRAC.L05.01 learn card 1 |
 | 6 | barmodel | Builds a bar model for a word problem, then solves | Word problems Grades 2-6 (MATH.OPS.*) | | OPEN |
-| 7 | graph | Builds a picture graph, bar graph or line plot from data | Data (MATH.STAT.*), science | | OPEN |
+| 7 | graph | Builds a picture graph, bar graph or line plot from data | Data (MATH.STAT.*), science | kit-3 | DONE (2026-11-29): `{type:'graph', kind:'bar'\|'picture'\|'line', cats, data (or raw for a line plot), scale, source:'table'\|'tally'\|'list', pic, label, show, tell}`; he builds it from the data; `m:{type:'graph', ...}` draws a finished graph to read. Rules in the header of src/CoreKitActs.html |
 | 8 | edit | Taps a word in a real sentence and fixes it (spelling, capital, punctuation, word choice) | Grammar and mechanics (LANG.*), writing revising | | OPEN |
 | 9 | area | Covers a shape with unit squares, then counts or multiplies | Area and perimeter (MATH.MEAS, MATH.GEO) | | OPEN |
 | 10 | clock | Moves the hands of a clock to a time | Time (MATH.MEAS.L03-L04) | | OPEN (a start exists: branch `claude/ob-kit-clock`, 2026-11-22, never opened; check it and reuse what is good) |
