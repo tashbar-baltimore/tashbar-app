@@ -217,10 +217,10 @@ body.gm-k2 #gm-nav{--gmhalo:70px}
 #gm-nav .cnt{position:absolute;top:6px;left:calc(50% + 8px);min-width:20px;height:20px;border-radius:10px;background:#FF2E63;color:#fff;font-size:12px;line-height:20px;text-align:center;padding:0 5px;letter-spacing:0}
 #gm-cel{position:fixed;inset:0;z-index:10010;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-family:var(--display,'Rubik'),'Inter',system-ui,sans-serif;
  background:radial-gradient(circle at 50% 38%,#FFB800 0%,#FF3C7A 38%,#4A0A6A 75%,#14042A 100%)}
-#gm-cel .rays{position:absolute;left:50%;top:38%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:gmspin 1.6s cubic-bezier(.2,.8,.3,1) both}
+#gm-cel:not(.shw-cel) .rays{position:absolute;left:50%;top:38%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:gmspin 1.6s cubic-bezier(.2,.8,.3,1) both}
 #gm-cel .bx{position:relative;width:min(440px,calc(100% - 32px));text-align:center}
 #gm-cel .s{font-size:14px;font-weight:900;letter-spacing:.24em;color:#FFF3A6}
-#gm-cel h1{margin:6px 0 0;font-size:58px;line-height:.92;font-weight:900;font-style:italic;text-transform:uppercase;text-shadow:0 6px 0 #7A0B3A,0 0 30px rgba(255,255,255,.4);animation:gmpop .55s cubic-bezier(.2,1.6,.4,1) both}
+#gm-cel:not(.shw-cel) h1{margin:6px 0 0;font-size:58px;line-height:.92;font-weight:900;font-style:italic;text-transform:uppercase;text-shadow:0 6px 0 #7A0B3A,0 0 30px rgba(255,255,255,.4);animation:gmpop .55s cubic-bezier(.2,1.6,.4,1) both}
 #gm-cel .ic{font-size:110px;line-height:1.1;margin:14px 0 4px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));animation:gmpop .6s .12s cubic-bezier(.2,1.6,.4,1) both}
 #gm-cel .stars{font-size:44px;letter-spacing:6px}
 #gm-cel .loot{margin:14px 0 0;background:rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.3);border-radius:22px;padding:10px 14px;text-align:left}
@@ -228,9 +228,9 @@ body.gm-k2 #gm-nav{--gmhalo:70px}
 #gm-cel .loot b{color:#FFE259;text-align:right}
 #gm-cel .loot .paid b{color:#39FF88}
 #gm-cel .row{display:flex;gap:8px;margin-top:16px}
-#gm-cel button{flex:1;border:0;border-radius:18px;padding:15px 10px;font-family:inherit;font-weight:900;font-size:22px;font-style:italic;text-transform:uppercase;color:#2B1400;background:linear-gradient(180deg,#FFF06A,#FFB800);box-shadow:0 6px 0 #B36B00;cursor:pointer}
-#gm-cel button.alt{flex:0 0 auto;font-size:16px;color:#fff;background:rgba(0,0,0,.3);box-shadow:0 6px 0 rgba(0,0,0,.35)}
-#gm-cel button:active{transform:translateY(5px);box-shadow:0 1px 0 #B36B00}
+#gm-cel:not(.shw-cel) button{flex:1;border:0;border-radius:18px;padding:15px 10px;font-family:inherit;font-weight:900;font-size:22px;font-style:italic;text-transform:uppercase;color:#2B1400;background:linear-gradient(180deg,#FFF06A,#FFB800);box-shadow:0 6px 0 #B36B00;cursor:pointer}
+#gm-cel:not(.shw-cel) button.alt{flex:0 0 auto;font-size:16px;color:#fff;background:rgba(0,0,0,.3);box-shadow:0 6px 0 rgba(0,0,0,.35)}
+#gm-cel:not(.shw-cel) button:active{transform:translateY(5px);box-shadow:0 1px 0 #B36B00}
 #gm-cel .cf{position:absolute;top:-20px;width:10px;height:6px;border-radius:2px;animation:gmfall 1.8s cubic-bezier(.3,.6,.5,1) both}
 @keyframes gmspin{from{transform:rotate(-30deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
 @keyframes gmpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
@@ -1005,8 +1005,8 @@ function shCss(){ if(document.getElementById('shw-css')) return; const s=documen
 .ocard:has(.shw) .oband{display:none}
 .gmw.shw{color:#1E1B4B;font-family:var(--body,'Barlow'),system-ui,sans-serif;text-align:center;padding:8px 12px 14px}
 .gmw.shw>.shk-bg{position:fixed;inset:0;z-index:-1}
-.gmw.shw .shk-plaque{display:block;margin:0 auto 12px}
-.gmw.shw h2{margin:6px 0 0;font:900 clamp(26px,6vw,40px)/1.08 var(--display,'Barlow'),system-ui,sans-serif;color:#1E1B4B;text-transform:none;font-style:normal;text-shadow:none}
+.gmw.shw .shk-plaque{display:block;width:fit-content;max-width:100%;margin:0 auto 12px;padding:8px 24px;border-radius:22px;box-sizing:border-box}
+.gmw.shw h2{margin:4px 0 0;font:900 clamp(22px,4vw,32px)/1.12 var(--display,'Barlow'),system-ui,sans-serif;color:#1E1B4B;text-transform:none;font-style:normal;text-shadow:none}
 .gmw.shw .shw-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
 .gmw.shw .shk-card{padding:14px 16px;margin:0 0 12px;text-align:center}
 .gmw.shw .shw-nx small{display:block;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#7C5A0B}
