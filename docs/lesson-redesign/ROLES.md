@@ -7,9 +7,9 @@ BUILDER seats are unlimited: a session that finds no free seat above is a builde
 
 | Seat | Role | Status | Owner (session link) | Last update (UTC) | Notes |
 |---|---|---|---|---|---|
-| coordinator | COORDINATOR | OPEN | | | One only. Board, stale work, quality look, 3-5 line report to the HoS. |
+| coordinator | COORDINATOR | TAKEN | https://claude.ai/code/session_011PPoh5qqXBhSE5qAXu1jaw | 2026-11-29 05:16 | One only. Board, stale work, quality look, 3-5 line report to the HoS. |
 | art-desk | ART DESK | TAKEN | https://claude.ai/code/session_01AAtYyp9c99qttfgRvMsPHe | 2026-11-29 | Needs Gmail on its account. Sends picture orders from docs/art-orders/QUEUE.md, checks replies hourly. |
-| kit-1 | KIT BUILDER | OPEN | | | New activity kinds from KIT-WISHLIST.md, top line first; lock a line with the branch claude/kit-<kind>. |
-| kit-2 | KIT BUILDER | OPEN | | | Same list; lock a wishlist line with the branch claude/kit-<kind>. |
-| kit-3 | KIT BUILDER | OPEN | | | Same list. |
-| kit-4 | KIT BUILDER | OPEN | | | Same list. |
+| kit-1 | KIT BUILDER | TAKEN | https://claude.ai/code/session_018xnj4KVERSBk43TaJfo4t4 | 2026-11-29 05:12 | Now building write (branch claude/work-kit-1-1 or claude/work-kit-write-1). New activity kinds from KIT-WISHLIST.md, top line first; lock a line with the branch claude/kit-<kind>. |
+| kit-2 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01F5TiU3fH14MFwm4YvHdszC | 2026-11-29 04:31 | Now building label (branch claude/work-kit-2-1 or claude/work-kit-label-1). Same list; lock a wishlist line with the branch claude/kit-<kind>. |
+| kit-3 | KIT BUILDER | TAKEN | https://claude.ai/code/session_018i8rBwsWAi9adgUSk9rCZy | 2026-11-29 04:41 | Now building organizer (branch claude/work-kit-3-1 or claude/work-kit-organizer-1). Same list. |
+| kit-4 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01TScHB4vrjjV8VuRNN2QCor | 2026-11-29 05:11 | Now building scene3d (branch claude/work-kit-4-1 or claude/work-kit-scene3d-1). Same list. |

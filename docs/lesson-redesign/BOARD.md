@@ -17,7 +17,7 @@
 ## Rows
 | Row | Grade | Unit (lessons) | Lessons | Round 1 | Status | Owner (session link) | Last update (UTC) | Where I am / pull requests |
 |---|---|---|---|---|---|---|---|---|
-| G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | OPEN | | | |
+| G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | CLAIMED | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 05:13 | Planning (branch claude/work-G2-MATH.GEO-1) |
 | G2-MATH.MEAS | 2 | MATH.MEAS.L03 | 4 | 0 | OPEN | | | |
 | G2-MATH.NUM | 2 | MATH.NUM.L03 | 2 | 0 | OPEN | | | |
 | G2-MATH.OPS | 2 | MATH.OPS.L03 | 6 | 6 of 6 (UPGRADE) | OPEN | | | |
