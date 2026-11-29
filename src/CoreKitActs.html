@@ -41,6 +41,16 @@
              ideas (a GIST or summary also catches "I think", "boring"). With a starter, min and max count his own words. A phrase key may skip one word ("from a tall tree"). With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
              (-s, -ed, -ing) still count; numbers must be exact. After a right answer the model shows as "Another good way". The model must pass its own
              check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
+   organizer {type:'organizer', shape:'chain', cards:['The heater broke.','The shul got cold.','The men wore coats.'], show:[0], extra:['It was Purim.']}
+             a reading organizer that LOOKS like its idea (KIT-WISHLIST 3): shape chain (cause, effect, effect with arrows; join:'so'),
+             compare (cols:['Frogs','Toads'] or 3 with 'Both' in the middle, rows:['Skin','Home']; cards row by row), web (center:'big idea',
+             details go on any box; or card 0 is the main idea), mountain (3-5 boxes climbing to the big moment), page (a book page:
+             heading, img (its picture), caption, fact). Every card fits one box only. show = boxes already filled (a worked step). Tap a card, then its box (or drag), then Check.
+             m:{type:'organizer', ...} on a learn card draws it filled in, as a picture.
+   label     {type:'label', pic:'plant', spots:[{at:'flower', tell:'The flower makes the seeds.'}, {at:'roots'}], extra:['trunk']}
+             a picture he labels (KIT-WISHLIST line 2): numbered pins with lines to the parts; he puts each label on its pin, and each right label
+             teaches with its tell line. Pictures drawn here: plant, letter (words: the letter's real lines), insect; or photo:'<TL_PICS id>' with
+             spots {x, y, lx, ly, box, name} in % of the picture. 2-6 spots, up to 3 extra labels.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -705,6 +715,323 @@
     '.cka-wrp.over{font-size:16px;padding:8px 12px;opacity:.85}.cka-wrp.over .cka-wrh{display:none}' +
     '@media (max-width:700px){.cka-wrtip{display:block}.cka-wrp.over{display:none}}' +
     '@media (max-width:480px){.cka-wrin{font-size:19px}.cka-wrp{font-size:17px}}';
+  /* ---------- organizer: a reading organizer that LOOKS like its idea (KIT-WISHLIST line 3, HoS 2026-11-29) ----------
+     He builds it as he reads: tap a card, then its box (or drag it there), then Check. The picture is the idea itself:
+       chain     cause, then effect, then effect: linked boxes with arrows (join word on the arrow, default "so")
+       compare   a chart with 2 columns (or 3: A, Both, B) and 1-4 rows (3 columns: at most 3), at most 9 boxes; card i goes in row floor(i / cols), column i % cols.
+                 Under 4 boxes (one row) it needs 1-2 extra cards that fit no box, so the last card is never forced.
+       web       the main idea in the middle, details around it, joined by lines. center:'...' gives the middle; else card 0 is the main idea.
+                 Details may go on any detail box (no slot gives the answer away).
+       mountain  a story mountain of 3-5 boxes: it climbs to the big moment, then comes down
+       page      a mini book page: heading on top, the picture (img), a caption beside it, an optional fact box
+     Fair boxes (builders): every card must fit ONE box only. Chain: each box causes the NEXT box (not two effects of one cause).
+       Mountain: the big moment is the turning point, not yet the fix. Page: the caption names what is IN the picture; the fact adds
+       something the picture cannot show, and must match the picture (a bee alone is not 'a bee on a flower'). No card text twice (web details may repeat).
+     show: [box numbers] start filled in (I do / we do: a worked step he reads first). Leave at least 2 boxes for him.
+     tell: {'card text': 'why it does not go there'}: when that card is in a wrong box, he hears that line (after 'Look again: ') instead of the general one.
+     As a learn-card picture: m:{type:'organizer', ...the same data...} draws it filled in, information only (TLCORE.orgModel). */
+  var ORG_SHAPES = ['chain', 'compare', 'web', 'mountain', 'page'];
+  var MTN = { 3: ['Beginning', 'Big moment', 'End'], 4: ['Beginning', 'Problem grows', 'Big moment', 'End'], 5: ['Beginning', 'Problem grows', 'Big moment', 'After that', 'End'] };
+  var MTN_UP = { 3: [0, 2, 0], 4: [0, 1, 2, 0], 5: [0, 1, 2, 1, 0] };
+  var ORG_SAY = { chain: 'Build the chain. What made it happen?', compare: 'Fill in the chart. Where does each card go?', web: 'Build the web around the big idea.', mountain: 'Build the story mountain, from start to end.', page: 'Make the book page. Fill each box.' };
+  var ORG_HOW = { chain: 'Find what happened first. Then what it caused. Tap a card, then its box.',
+    compare: 'Read the card. Which side is it about? Which row? Tap the card, then the box.',
+    web: 'The middle holds the big idea. Details tell more about it. Tap a card, then a box.',
+    mountain: 'The story starts low. The problem climbs to the big moment. Then it comes down.',
+    page: 'The heading names the whole page. The caption tells about the picture.' };
+  var ORG_MISS = { chain: 'Those cards went back. Read the chain: each box makes the next one happen.',
+    compare: 'Those cards went back. Look at the top: whose side is it? Then the row.',
+    web: 'Those cards went back. Look again: the middle is the big idea. Details tell more about it.',
+    mountain: 'Those cards went back. Read the story again. What happens first, then next?',
+    page: 'Those cards went back. Look again: the heading names the page. The caption tells what is in the picture.' };
+  function orgN(d) { return isArr(d.cards) ? d.cards.length : 0; }
+  function orgNames(d) { var n = orgN(d);
+    if (d.shape === 'compare') { var o = []; (d.rows || []).forEach(function (r) { (d.cols || []).forEach(function (c) { o.push((S(r) ? S(r) + ', ' : '') + S(c)); }); }); return o; }
+    if (isArr(d.slots) && d.slots.length === n) return d.slots.map(S);
+    if (d.shape === 'chain') return idx(n).map(function (i) { return !i ? 'Cause' : i === n - 1 ? 'Effect' : 'So then'; });
+    if (d.shape === 'mountain') return (MTN[n] || []).slice();
+    if (d.shape === 'web') return idx(n).map(function (i) { return i || d.center ? 'Detail' : 'Main idea'; });
+    return n === 2 ? ['Heading', 'Caption'] : ['Heading', 'Caption', 'Fact']; }
+  function orgShown(d) { var o = {}; (isArr(d.show) ? d.show : []).forEach(function (i) { o[i] = 1; }); return o; }
+  function orgGroup(d, i) { return d.shape === 'web' && (!!d.center || i > 0); }   /* detail boxes of a web take any detail */
+  function orgLines() { try { document.querySelectorAll('.cko-web').forEach(function (w) { var sv = w.querySelector('.cko-webl'), mid = w.querySelector('.cko-wc'); if (!sv || !mid) return;
+      var R = w.getBoundingClientRect(), m = mid.getBoundingClientRect(); if (!R.width) return; var cx = (m.left + m.width / 2 - R.left).toFixed(1), cy = (m.top + m.height / 2 - R.top).toFixed(1), h = '';
+      w.querySelectorAll('.cko-wd').forEach(function (el) { var r = el.getBoundingClientRect(); h += '<line x1="' + (r.left + r.width / 2 - R.left).toFixed(1) + '" y1="' + (r.top + r.height / 2 - R.top).toFixed(1) + '" x2="' + cx + '" y2="' + cy + '"/>'; });
+      sv.setAttribute('viewBox', '0 0 ' + R.width.toFixed(1) + ' ' + R.height.toFixed(1)); sv.innerHTML = h; }); } catch (e) {} }
+  var orgResize = false;
+  function orgSoon() { setTimeout(orgLines, 0); setTimeout(orgLines, 250); if (!orgResize) { orgResize = true; try { W.addEventListener('resize', function () { setTimeout(orgLines, 60); }); } catch (e) {} } }
+  T.organizer = { check: true,
+    err: function (d) { var sh = d.shape, n = orgN(d);
+      if (ORG_SHAPES.indexOf(sh) < 0) return 'shape must be one of ' + ORG_SHAPES.join(', ');
+      if (!isArr(d.cards) || !n) return 'cards must be a list (card i goes in box i)';
+      if (d.cards.concat(d.extra || []).some(function (c) { return (typeof c !== 'string' && typeof c !== 'number') || !S(c).trim(); })) return 'every card must be words (a string)';
+      if (d.title != null && S(d.title).length > 60) return 'keep title under 60 letters';
+      if (d.join != null && (!S(d.join).trim() || S(d.join).length > 10)) return 'join must be a short word (10 letters or fewer), like so';
+      if (d.extra && (!isArr(d.extra) || d.extra.length > 2)) return 'extra must be a list of at most 2 cards';
+      if (d.cards.concat(d.extra || []).some(function (c) { return S(c).length > 80; })) return 'keep every card under 80 letters';
+      if ((d.extra || []).some(function (x) { return d.cards.map(function (c) { return S(c).trim(); }).indexOf(S(x).trim()) >= 0; })) return 'an extra card is the same as a real card';
+      if (sh === 'chain' && (n < 2 || n > 5)) return 'a chain has 2 to 5 boxes';
+      if (sh === 'compare') { if (!isArr(d.cols) || d.cols.length < 2 || d.cols.length > 3) return 'cols must be 2 or 3 column names (3 = A, Both, B)';
+        if (!isArr(d.rows) || d.rows.length < 1 || d.rows.length > 4) return 'rows must be 1 to 4 row names (3 columns: at most 3 rows)';
+        if (n !== d.rows.length * d.cols.length) return 'cards must have one card per box, row by row (' + d.rows.length * d.cols.length + ' cards)';
+        if (n > 9) return 'a compare chart has at most 9 boxes';
+        if (new Set(d.cols.map(function (x) { return S(x).trim(); })).size < d.cols.length) return 'two columns have the same name';
+        if (d.rows.length > 1 && new Set(d.rows.map(function (x) { return S(x).trim(); })).size < d.rows.length) return 'two rows have the same name';
+        if (d.slots != null) return 'a compare chart takes its box names from cols and rows; leave out slots';
+        if (d.cols.concat(d.rows.length > 1 ? d.rows : []).some(function (x) { return !S(x).trim(); })) return 'every column (and row, when there are 2 or more) needs a name';
+        if (n < 4 && !(d.extra || []).length) return 'a compare chart under 4 boxes needs 1 or 2 extra cards that fit no box, or it is only a sort';
+        }
+      if (sh !== 'web' && new Set(d.cards.map(function (x) { return S(x).trim(); })).size < n) return 'the same card text is in two boxes; make each card fit one box';
+      if ((d.extra || []).length && new Set(d.extra.map(function (x) { return S(x).trim(); })).size < d.extra.length) return 'the two extra cards are the same';
+      if (d.center != null && d.cards.map(function (c) { return S(c).trim(); }).indexOf(S(d.center).trim()) >= 0) return 'center (the big idea) is also a detail card';
+      if (d.center != null && (!S(d.center).trim() || S(d.center).length > 80)) return 'center must be the big idea in words (under 80 letters)';
+      if (sh === 'web' && (d.center ? (n < 2 || n > 6) : (n < 3 || n > 7))) return d.center ? 'a web with a center has 2 to 6 detail cards' : 'a web has the main idea (card 0) and 2 to 6 details';
+      if (sh === 'web' && !d.center && d.cards.slice(1).map(S).indexOf(S(d.cards[0])) >= 0) return 'the main idea (card 0) is also a detail card';
+      if (sh === 'mountain' && !MTN[n]) return 'a story mountain has 3 to 5 boxes';
+      if (sh === 'page') { if (n < 2 || n > 3) return 'a book page has 2 or 3 boxes (heading, caption, fact)'; if (!S(d.img).trim()) return 'a book page needs img (the picture on the page; not pic, which the lesson shows big beside the question)'; if (d.pic) return 'a book page uses img for its picture; leave out pic (it would show the picture twice)'; }
+      if (d.slots != null && sh !== 'compare' && (!isArr(d.slots) || d.slots.length !== n || d.slots.some(function (x) { return !S(x).trim(); }))) return 'slots (the box names) must have one name per card';
+      if (d.show != null && (!isArr(d.show) || d.show.some(function (i) { return !(i >= 0 && i < n && i === Math.floor(i)); }))) return 'show must be a list of box numbers (from 0) that start filled in';
+      if (n - Object.keys(orgShown(d)).length < 2) return 'leave at least 2 boxes for him to fill';
+      if (d.tell != null) { if (typeof d.tell !== 'object' || isArr(d.tell)) return 'tell must be {card text: what to say when that card is in a wrong box}';
+        var all = d.cards.concat(d.extra || []).map(S), tk = Object.keys(d.tell); for (var q = 0; q < tk.length; q++) { if (all.indexOf(tk[q]) < 0) return 'tell names a card that is not in cards or extra: ' + tk[q]; if (!S(d.tell[tk[q]]).trim() || S(d.tell[tk[q]]).length > 90) return 'each tell line must be words, under 90 letters'; } }
+      return ''; },
+    init: function (d) { var sh = orgShown(d), pool = []; d.cards.forEach(function (c, i) { if (!sh[i]) pool.push(S(c)); });
+      return { pool: shufNot(pool.concat((d.extra || []).map(S))), at: d.cards.map(function () { return -1; }), used: {}, sel: -1, wrong: {}, last: -1 }; },
+    say: function (d) { return ORG_SAY[d.shape] || ORG_SAY.chain; },
+    how: function (d) { return d.shape === 'compare' && isArr(d.rows) && d.rows.length === 1 ? 'Read the card. Which side is it about, or both? Tap the card, then the box.' : ORG_HOW[d.shape] || ORG_HOW.chain; },
+    label: function (d) { return 'Organizer (' + S(d.shape) + '): ' + (d.title ? S(d.title) : orgNames(d).join(' / ')); },
+    fits: function (d, s, j, i) { var sh = orgShown(d); if (sh[i] || s.at[i] >= 0 || j < 0) return false; var t = s.pool[j];
+      if (!orgGroup(d, i)) return t === S(d.cards[i]);
+      var need = 0, have = 0; d.cards.forEach(function (c, k) { if (!sh[k] && orgGroup(d, k) && S(c) === t) need++; }); s.at.forEach(function (jj, k) { if (jj >= 0 && orgGroup(d, k) && s.pool[jj] === t) have++; }); return have < need; },
+    view: function (d, s, c) { c = c || {}; var n = orgN(d), names = orgNames(d), sh = orgShown(d), still = !!c.still, F = T.organizer.fits;
+      var hot = {}; if (!still && (c.hint || s.hintLeft > 0)) {   /* after a miss the right card or box glows for his NEXT placement only (the player solves a check kind at 2 misses) */
+         var j0 = s.sel; if (j0 < 0) { var e0 = s.at.findIndex(function (j, i) { return j < 0 && !sh[i]; }); if (e0 >= 0) { var want = s.pool.findIndex(function (t, j) { return !s.used[j] && F(d, s, j, e0); }); if (want >= 0) hot['c' + want] = 1; } }
+        else { var to = idx(n).filter(function (i) { return F(d, s, j0, i); })[0]; if (to != null) hot['s' + to] = 1; } }
+      var slot = function (i, cls, noName) { var txt = still || sh[i] ? S(d.cards[i]) : s.at[i] >= 0 ? s.pool[s.at[i]] : '', nm = noName ? '' : '<b>' + E(names[i]) + '</b>';
+        if (still || sh[i]) return '<div class="cko-slot ' + cls + (still ? ' full' : ' given') + '">' + nm + '<span>' + E(txt) + '</span>' + (sh[i] && !still ? '<i class="cko-ex">example</i>' : '') + '</div>';
+        return '<button type="button" class="cko-slot ' + cls + (txt ? ' full' + (s.last === i ? ' cka-snap' : '') : ' empty') + (s.ok ? ' lit' : '') + (s.wrong[i] ? ' cka-shake' : '') + (hot['s' + i] ? ' obk-pulse' : '') +
+          '" data-obk="slot" data-k="' + i + '" data-obk-drop="slot" aria-label="' + E(names[i]) + ': ' + (txt ? E(txt) : 'empty') + '">' + nm + '<span>' + (txt ? E(txt) : c.guided && i === s.at.findIndex(function (j, k) { return j < 0 && !sh[k]; }) ? 'Tap a card, then here' : '…') + '</span></button>'; };
+      var h = '', sp = d.shape;
+      if (sp === 'chain') { h = '<div class="cko-chain n' + n + '">'; idx(n).forEach(function (i) {
+          if (i) h += '<span class="cko-arr" aria-hidden="true"><svg viewBox="0 0 44 24"><path d="M3 12h30M25 4l10 8-10 8"/></svg><em>' + E(d.join || 'so') + '</em></span>';
+          h += slot(i, i ? (i === n - 1 ? 'eff last' : 'eff') : 'cause'); }); h += '</div>'; }
+      else if (sp === 'compare') { var C = d.cols.length, nolab = d.rows.length === 1 && !S(d.rows[0]).trim(); h = '<div class="cko-cmp c' + C + (nolab ? ' nolab' : '') + '" style="--cols:' + C + '">' + (nolab ? '' : '<div class="cko-corner"></div>');
+        d.cols.forEach(function (x, k) { var both = C === 3 && k === 1; h += '<div class="cko-ch h' + (both ? 'b' : k ? '2' : '1') + '">' + E(x) + '</div>'; });
+        d.rows.forEach(function (r, ri) { if (!nolab) h += '<div class="cko-rh' + (S(r) ? '' : ' none') + '">' + E(r) + '</div>'; for (var k = 0; k < C; k++) h += slot(ri * C + k, 'cell k' + (C === 3 && k === 1 ? 'b' : k ? '2' : '1'), true); });
+        h += '</div>'; }
+      else if (sp === 'web') { var det = idx(n).filter(function (i) { return orgGroup(d, i); }), half = Math.ceil(det.length / 2);
+        var mid = d.center ? '<div class="cko-wc cko-slot given full"><b>Main idea</b><span>' + E(d.center) + '</span></div>' : slot(0, 'cko-wc');
+        h = '<div class="cko-web"><svg class="cko-webl" aria-hidden="true"></svg><div class="cko-wrow a">' + det.slice(0, half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div>' +
+          '<div class="cko-wrow mid">' + mid + '</div><div class="cko-wrow b">' + det.slice(half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div></div>'; }
+      else if (sp === 'mountain') { var L = MTN_UP[n], top = Math.max.apply(null, L), pts = L.map(function (v, i) { return ((i + 0.5) * 100 / n).toFixed(1) + ',' + (56 - v * 22).toFixed(1); });
+        h = '<div class="cko-mtn n' + n + '"><svg class="cko-mbg" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,60 ' + pts.join(' ') + ' 100,60"/><polyline points="' + pts.join(' ') + '"/></svg>';
+        idx(n).forEach(function (i) { var g = !i ? '●' : L[i] === top ? '▲' : L[i] > L[i - 1] ? '↗' : '↘'; h += '<div class="cko-mstep" style="--lv:' + L[i] + '"><span class="cko-mg" aria-hidden="true">' + g + '</span>' + slot(i, 'lv' + L[i]) + '</div>'; });
+        h += '</div>'; }
+      else { var pic = W.OBK && W.OBK.pic ? W.OBK.pic(d.img) : E(d.img);
+        h = '<div class="cko-page"><div class="cko-paper n' + n + '">' + slot(0, 'head') + '<div class="cko-pic">' + pic + '</div>' + idx(n).slice(1).map(function (i) { return slot(i, i === 2 ? 'fact' : 'cap'); }).join('') + '</div></div>'; }
+      if (d.title) h = '<div class="cko-title">' + E(d.title) + '</div>' + h;
+      if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? 'Main idea: ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
+      var left = s.pool.filter(function (t, j) { return !s.used[j]; }).length, pool = '';
+      if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
+        return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
+      return pool + '<div class="cko' + (s.ok ? ' lit' : '') + '">' + (s.lastMiss && !s.ok ? '<p class="cko-miss" role="status">' + E(s.lastMiss) + '</p>' : '') + h + '</div>'; },   /* phone: the miss line sits right above the chart, never under the Check bar */
+    mount: function (root) { orgSoon(); try { var ft = document.querySelector('.ob-foot'), pw = (root || document).querySelector('.cko-poolw'); if (pw) pw.style.bottom = (ft && getComputedStyle(ft).position === 'fixed' ? ft.offsetHeight : 0) + 'px'; } catch (e) {} },   /* phone: the cards sit under the chart and stick just above the Check bar, so the boxes show first and the cards never hide */
+    tap: function (d, s, act, k, drop) { s.wrong = {}; var sh = orgShown(d);
+      var put = function (j, i) { if (!(i >= 0 && i < orgN(d)) || sh[i] || s.used[j]) return; var old = s.at[i]; if (old >= 0) delete s.used[old]; s.at[i] = j; s.used[j] = 1; s.sel = -1; s.last = i; s.hintLeft = 0; s.lastMiss = ''; };
+      if (act === 'card') { var j = +k; if (s.used[j]) return; if (drop) { if (drop.a === 'slot') put(j, +drop.k); return; } s.sel = s.sel === j ? -1 : j; if (s.sel === j) speakIt(s.pool[j]); return; }
+      if (act === 'slot') { var i = +k; if (sh[i]) return; if (s.sel < 0) { var old = s.at[i]; if (old >= 0) { delete s.used[old]; s.at[i] = -1; s.last = -1; } else { s.msg = 'First tap a card. Then tap its box.'; speakIt(orgNames(d)[i]); } return; } put(s.sel, i); } },
+    ready: function (d, s) { var sh = orgShown(d); return s.at.every(function (j, i) { return sh[i] || j >= 0; }); },
+    judge: function (d, s) { var sh = orgShown(d), bad = 0, need = {};
+      d.cards.forEach(function (c, i) { if (!sh[i] && orgGroup(d, i)) need[S(c)] = (need[S(c)] || 0) + 1; });
+      s.at.forEach(function (j, i) { if (sh[i]) return; var t = s.pool[j];
+        if (orgGroup(d, i)) { if (need[t] > 0) need[t]--; else { bad++; s.wrong[i] = 1; } } else if (t !== S(d.cards[i])) { bad++; s.wrong[i] = 1; } });
+      if (!bad) return { ok: true };
+      var told = ''; if (d.tell) s.at.forEach(function (j, i) { if (!told && s.wrong[i] && d.tell[s.pool[j]]) told = S(d.tell[s.pool[j]]); });   /* the teaching line of the first wrong card, if the builder gave one */
+      s.at.forEach(function (j, i) { if (s.wrong[i]) { delete s.used[j]; s.at[i] = -1; } }); s.last = -1; s.hintLeft = 1;
+      if (told) { s.lastMiss = 'Look again: ' + told; return { ok: false, msg: s.lastMiss }; }
+      s.lastMiss = d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Which side is it, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain;
+      return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Which side is it, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
+    solve: function (d, s) { var sh = orgShown(d); s.used = {}; s.at = d.cards.map(function (t, i) { if (sh[i]) return -1; var j = s.pool.findIndex(function (x, jj) { return x === S(t) && !s.used[jj]; }); s.used[j] = 1; return j; }); s.wrong = {}; s.sel = -1; }
+  };
+  CSS += '.cko{width:100%;max-width:760px;margin:0 auto;box-sizing:border-box}.cko *{box-sizing:border-box}' +
+    '.cko-title{font-weight:800;font-size:18px;color:#1F2A44;text-align:center;margin:0 0 10px}' +
+    '.cko-slot{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:4px;min-height:72px;padding:10px 12px;border-radius:14px;background:#fff;border:3px dashed #C9D3E0;cursor:pointer;text-align:left;z-index:1}' +
+    '.cko-slot b{font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4B5B78}' +
+    '.cko-slot span{font-weight:600;font-size:17px;line-height:1.3;color:#1F2A44;overflow-wrap:break-word}.cko-slot.empty span{color:#9AA6BA}' +
+    '.cko-slot.full,.cko-slot.given{border-style:solid}.cko-slot.given{cursor:default;background:#F6F8FC}.cko-ex{position:absolute;top:-10px;right:8px;font:700 13px/1 system-ui,sans-serif;font-style:normal;background:#FAF5E8;color:#6B5A2E;padding:3px 6px;border-radius:8px}' +
+    '.cko-slot:focus-visible{outline:3px solid #E0AE4F;outline-offset:2px}' +
+    '.cko.lit .cko-slot{border-color:#3FA36B;background:#F1FBF5}' +
+    '.cko-pool{margin:0 auto 12px;max-width:900px;gap:8px}.cko-pool .cka-card{max-width:calc(50% - 6px)}.cko-pool .cka-card.gone{display:none}' +
+    '.cko-cmp .cko-slot{min-height:50px;padding:6px 10px}.cko-cmp .cko-slot span{font-size:16px}' +
+    /* chain: cause (warm) -> effects (blue) -> last effect (green), joined by arrows */
+    '.cko-chain{display:flex;align-items:stretch;gap:4px}.cko-chain .cko-slot{flex:1 1 0;min-width:0}' +
+    '.cko-chain .cause{border-color:#D98A55;background:#FBF1EA}.cko-chain .eff{border-color:#8796B4;background:#F3F5F9}' +
+    '.cko-chain .cause.empty{background:#FDF8F4}.cko-chain .eff.empty{background:#FAFBFD}' +
+    '.cko-arr{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;color:#C0631F}.cko-arr svg{width:40px;height:22px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}' +
+    '.cko-arr em{font-style:normal;font-weight:900;font-size:14px}' +
+    /* compare: a real chart; the Both column is marked as the shared middle */
+    '.cko-cmp{display:grid;grid-template-columns:minmax(70px,110px) repeat(var(--cols),1fr);gap:6px 8px}.cko-cmp.nolab{grid-template-columns:repeat(var(--cols),1fr);max-width:620px;margin:0 auto}' +
+    '.cko .obk-pulse,.cko-pool .obk-pulse{outline:4px dashed #0E7C86;outline-offset:3px}.cko-corner{min-height:1px}' +
+    '.cko-cmp.c3 .cko-ch.hb{border-bottom-style:double;border-bottom-width:7px;background:#E2E7F0}.cko-ch{font-weight:900;font-size:16px;line-height:1.2;text-align:center;padding:8px 6px;border-bottom:4px solid #6B7A99;border-radius:8px 8px 0 0;background:#EEF1F6;color:#2E3B57}' +
+    '.cko-rh{font-weight:800;font-size:15px;color:#1F2A44;display:flex;align-items:center;padding:4px 6px;background:#F1F3F8;border-radius:10px}.cko-rh.none{background:none}' +
+    '.cko-cmp .cell{border-color:#A9B6CF}' +
+    /* web: the big idea in the middle, lines out to every detail */
+    '.cko-web{position:relative;display:grid;grid-template-columns:1fr minmax(170px,1fr) 1fr;align-items:center;gap:10px 36px;padding:6px 0}.cko-webl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;stroke:#A9B6CF;stroke-width:4;stroke-linecap:round}' +
+    '.cko-wrow{display:flex;flex-direction:column;gap:12px;justify-content:center}.cko-wrow .cko-slot{min-width:0}.cko-wrow.mid .cko-wc{width:100%}' +
+    '.cko-wc{max-width:360px!important;border-color:#2E3B57!important;background:#FFFDF6!important;border-radius:999px!important;padding:14px 24px!important;text-align:center!important;align-items:center}.cko-wc span{font-size:19px;font-weight:800}' +
+    '.cko-wd{border-color:#8796B4}' +
+    /* mountain: boxes climb to the big moment and come down */
+    '.cko-mtn{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),1fr);align-items:end;gap:8px;min-height:150px;padding:0 4px 6px}.cko-mtn.n3{--n:3}.cko-mtn.n4{--n:4}.cko-mtn.n5{--n:5}' +
+    '.cko-mbg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0}.cko-mbg polygon{fill:#EEF0F3}.cko-mbg polyline{fill:none;stroke:#8796B4;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:6 5}' +
+    '.cko-mstep{position:relative;z-index:1;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-bottom:calc(var(--lv) * 30px)}.cko-mg{align-self:center;font-weight:900;font-size:16px;line-height:1;color:#4B5B78}.cko-mtn .cko-slot{min-height:56px;padding:6px 8px;gap:2px}.cko-mtn .cko-slot b{font-size:12px}.cko-mtn .cko-slot span{font-size:15px;line-height:1.25}' +
+    '.cko-mtn .lv2{border-color:#D98A55;background:#FBF1EA}.cko-mtn .lv1{border-color:#8796B4}.cko-mtn .lv0{border-color:#A9B6CF}' +
+    /* page: a little book page */
+    '.cko-page{display:flex;justify-content:center}.cko-paper{width:100%;max-width:620px;display:grid;grid-template-columns:200px 1fr;align-items:start;gap:10px;padding:16px;border-radius:6px 18px 18px 6px;background:#FFFDF6;border:2px solid #E7DDC2;box-shadow:inset 10px 0 0 #F1E8CF,0 8px 18px rgba(31,42,68,.12)}' +
+    '.cko-paper .head{grid-column:1/-1}.cko-pic{grid-row:span 2;display:grid;place-items:center;min-height:140px;font-size:64px;line-height:1;background:#fff;border:2px solid #EFE6CC;border-radius:10px}.cko-pic img,.cko-pic svg{max-width:100%;max-height:170px}' +
+    '.cko-paper .head span{font-size:22px;font-weight:900}.cko-paper .cap span{font-style:italic}.cko-paper .fact{border-color:#CDBB8E;background:#FAF5E8}' +
+    '.cko.still .cko-slot{cursor:default;border:0;background:#F1F3F7}.cko-miss{display:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFF8E6;border:2px solid #EAD9AE;font-weight:700;font-size:16px;line-height:1.35;color:#1F2A44}' +
+    '@media (max-width:640px){.cko{order:1}.cko-miss{display:block}.cko-poolw{order:2;position:sticky;top:auto;bottom:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:8px -4px 0;max-height:34vh;overflow:auto;border-top:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
+    '.cko-cmp{grid-template-columns:repeat(var(--cols),1fr)}.cko-corner{display:none}.cko-rh{grid-column:1/-1}.cko-rh.none{display:none}.cko-ch{font-size:15px;padding:8px 4px}' +
+    '.cko-mtn{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:6px}.cko-mbg{display:none}.cko-mstep{flex-direction:row;align-items:center;margin:0 0 0 calc(var(--lv) * 22px)}.cko-mstep .cko-slot{flex:1}' +
+    '.cko-paper{grid-template-columns:1fr}.cko-pic{grid-row:auto;min-height:100px;font-size:56px}.cko-web{grid-template-columns:1fr;gap:22px}.cko-wrow{flex-direction:row;flex-wrap:wrap;justify-content:center}.cko-wrow .cko-slot{flex:1 1 140px;max-width:230px}.cko-slot span{font-size:16px}}';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.orgErr = function (m) { m = Object.assign({}, m); if (m.shape === 'compare' && !m.extra) m.extra = ['(picture only)']; return T.organizer.err(m); };   /* a picture shows no pool, so a small chart needs no decoys; tests/lib/onebite.js checks every lesson's pictures with it */
+  W.TLCORE.orgModel = function (m) { try { var bad = W.TLCORE.orgErr(m); m = Object.assign({}, m); if (m.shape === 'compare' && !m.extra) m.extra = ['(picture only)']; if (bad) { try { console.warn('organizer picture: ' + bad); } catch (e) {} return ''; } css(); return T.organizer.view(m, { pool: [], at: [], used: {}, sel: -1, wrong: {} }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- label: he puts each label on its part of a picture (KIT-WISHLIST line 2, kit-2, HoS 2026-11-29) ---------- */
+  /* {type:'label', pic:'plant', spots:[{at:'flower', tell:'The flower makes the seeds.'}, {at:'roots', hint:'Look under the ground.'}], extra:['trunk']}
+     {type:'label', pic:'letter', words:{date:'November 26', greeting:'Dear Zeidy,', body:'...', closing:'With love,', name:'Naftali'}, spots:[{at:'date'}, ...]}
+     {type:'label', photo:'<a TL_PICS id>', spots:[{x:40, y:22, lx:12, ly:10, name:'Rashi', tell:'...'}]}   (x, y = the part; lx, ly = where the label sits; box = [x, y, w, h] around the part; in % of the picture)
+     pic = a diagram drawn here in code (plant, letter, insect); photo = a picture from the shared library (src/RealPics.html TL_PICS, art/pics, shown from /pics/).
+     Each spot is a numbered pin with a line to its part. He taps a label (or drags it), then its pin; or the pin first, then the label.
+     Right: the label snaps on and the spot's tell line teaches what that part does. Wrong: the hint for where that label belongs. 2-6 spots; extra = up to 3 labels that fit no spot. */
+  var LD = {
+    plant: { W: 800, H: 560, alt: 'a flowering plant growing in the soil',
+      at: { flower: { n: 'flower', p: [400, 120], b: [308, 26, 184, 184], l: [140, 82], h: 'Look at the very top. The flower is the bright part with petals.' },
+        petal: { n: 'petal', p: [446, 100], l: [660, 64], h: 'A petal is one colored piece of the flower.' },
+        bud: { n: 'bud', p: [322, 208], l: [140, 222], h: 'A bud is a flower that has not opened yet. Look for the small closed one.' },
+        leaf: { n: 'leaf', p: [478, 226], l: [660, 214], h: 'A leaf is a flat green part on the stem.' },
+        stem: { n: 'stem', p: [402, 366], l: [140, 362], h: 'The stem is the tall part. It holds the plant up.' },
+        roots: { n: 'roots', p: [446, 470], l: [660, 474], h: 'Roots grow under the ground. Look below the grass line.' },
+        soil: { n: 'soil', p: [250, 520], l: [140, 498], h: 'Soil is the brown ground the roots grow in.' } },
+      svg: function () { var g = '<rect width="800" height="400" fill="#EEF6FF"/><rect y="400" width="800" height="160" fill="#B98552"/>' +
+          '<path d="M0 440H800M0 486H800M0 530H800" stroke="#A37143" stroke-width="3" stroke-dasharray="26 18"/><rect y="394" width="800" height="12" fill="#6DB66F"/>';
+        g += '<g fill="none" stroke="#F3E6C4" stroke-linecap="round"><path d="M400 404V524" stroke-width="9"/><path d="M400 422C382 452 352 470 318 500M400 434C422 462 452 482 486 512M400 470C388 490 374 502 356 520M400 476C414 494 428 506 444 524" stroke-width="6"/>' +
+          '<path d="M340 482l-14 4M466 496l12-6M372 458l-12 10M430 456l12 8" stroke-width="3"/></g>';
+        g += '<path d="M400 400C392 330 408 250 400 170" fill="none" stroke="#3E9B4F" stroke-width="14" stroke-linecap="round"/>';
+        g += '<path d="M402 322C362 272 312 272 290 290C318 326 360 336 402 322Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M402 322C364 306 326 296 296 292" fill="none" stroke="#2F7D3B" stroke-width="2"/>' +
+          '<path d="M400 252C440 204 492 200 516 216C490 252 446 264 400 252Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/><path d="M400 252C438 236 478 224 510 218" fill="none" stroke="#2F7D3B" stroke-width="2"/>';
+        for (var i = 0; i < 8; i++) g += '<ellipse cx="400" cy="70" rx="24" ry="42" fill="' + (i % 2 ? '#F7A1B9' : '#F28CA8') + '" stroke="#C9557A" stroke-width="3" transform="rotate(' + (i * 45 + 22.5) + ' 400 120)"/>';
+        return g + '<circle cx="400" cy="120" r="30" fill="#F6C343" stroke="#C8962A" stroke-width="3"/><g fill="#C8962A"><circle cx="392" cy="112" r="3.5"/><circle cx="408" cy="114" r="3.5"/><circle cx="398" cy="128" r="3.5"/><circle cx="412" cy="128" r="3.5"/></g>' + '<path d="M399 252C384 248 366 244 352 242" fill="none" stroke="#3E9B4F" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M350 236C330 238 306 222 306 196C326 196 348 212 352 230Z" fill="#F28CA8" stroke="#C9557A" stroke-width="3"/><path d="M318 202C330 208 342 218 348 230" fill="none" stroke="#C9557A" stroke-width="2"/>' +
+          '<path d="M354 242C340 246 326 240 322 228C334 226 346 230 356 236Z" fill="#5DBB63" stroke="#2F7D3B" stroke-width="3"/>'; } },
+    letter: { W: 800, H: 600, alt: 'a friendly letter on a sheet of paper',
+      at: { date: { n: 'date', p: [634, 86], b: [420, 62, 214, 48], l: [716, 70], h: 'The date goes at the top, on the right.' },
+        greeting: { n: 'greeting', p: [244, 152], b: [244, 128, 210, 48], l: [84, 154], h: 'The greeting says hello: Dear and a name. It is near the top, on the left.' },
+        body: { n: 'body', p: [244, 256], b: [244, 188, 398, 144], l: [84, 268], h: 'The body is the middle, the biggest part. It says why you write.' },
+        closing: { n: 'closing', p: [646, 452], b: [418, 428, 228, 48], l: [716, 420], h: 'The closing says goodbye. It comes right after the body.' },
+        name: { n: 'name', p: [622, 516], b: [418, 488, 204, 56], l: [716, 536], h: 'Your name comes last, under the closing.' } },
+      svg: function (d) { var w = d.words || {}, g = '<rect x="228" y="36" width="430" height="540" rx="8" fill="#1F2A44" opacity=".12"/><rect x="220" y="28" width="430" height="540" rx="8" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
+        var txt = function (x, y, t, anc, it, fs) { return '<text x="' + x + '" y="' + y + '" font-size="' + (fs || (it ? 42 : 34)) + '" font-weight="' + (it ? 700 : 500) + '"' + (it ? ' font-style="italic"' : '') + ' fill="#1F2A44" text-anchor="' + (anc || 'start') + '" font-family="Georgia,serif">' + E(t) + '</text>'; };
+        var bar = function (x1, x2, y) { return '<path d="M' + x1 + ' ' + y + 'H' + x2 + '" stroke="#A9B4C6" stroke-width="12" stroke-linecap="round"/>'; };
+        g += w.date ? txt(622, 98, w.date, 'end') : bar(470, 612, 86);
+        g += w.greeting ? txt(254, 164, w.greeting) : bar(258, 420, 152);
+        if (w.body) lbWrap(w.body).slice(0, 3).forEach(function (L, i) { g += txt(i ? 254 : 280, 226 + i * 44, L); });
+        else [0, 1, 2].forEach(function (i) { g += bar(i ? 258 : 284, i === 2 ? 480 : 620, 214 + i * 44); });
+        g += w.closing ? txt(430, 464, w.closing, 'start', 0, S(w.closing).length > 11 ? 29 : 0) : bar(434, 590, 452);
+        g += w.name ? txt(430, 530, w.name, 'start', 1) : '<path d="M434 524c10-26 20-30 24-8s8 20 18-4 14-22 18 2 10 12 22-10 16 4 26 6" fill="none" stroke="#1F2A44" stroke-width="4" stroke-linecap="round"/>';
+        return g; } },
+    insect: { W: 800, H: 520, alt: 'an insect seen from above',
+      at: { antenna: { n: 'antenna', p: [318, 42], l: [120, 44], h: 'An antenna is a long feeler on the head. An insect has two.' },
+        eye: { n: 'eye', p: [374, 128], r: 4, l: [120, 166], h: 'Look at the head. The eyes are the two dark dots.' },
+        leg: { n: 'leg', p: [300, 298], l: [120, 306], h: 'An insect has six legs. They all grow from the middle part.' },
+        head: { n: 'head', p: [402, 148], l: [680, 112], h: 'The head is the front part. It has the eyes.' },
+        thorax: { n: 'thorax', p: [440, 224], l: [680, 240], h: 'The thorax is the middle part. The legs grow from it.' },
+        abdomen: { n: 'abdomen', p: [448, 372], l: [680, 384], h: 'The abdomen is the back part, the biggest one.' } },
+      svg: function () { var g = '<rect width="800" height="520" fill="#F4F1E8"/><g fill="none" stroke="#5B3A22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M386 100C364 64 340 48 318 42M414 100C436 64 460 48 482 42" stroke-width="5"/>' +
+          '<path d="M360 200L310 184L288 150M440 200L490 184L512 158M356 222L300 232L262 220M444 222L500 232L538 220M362 244L312 290L290 340M438 244L488 290L510 340"/></g>';
+        return g + '<ellipse cx="400" cy="350" rx="74" ry="104" fill="#B5652E" stroke="#6E3B18" stroke-width="4"/><path d="M332 322Q400 336 468 322M330 364Q400 378 470 364M342 404Q400 416 458 404" fill="none" stroke="#8A4A1F" stroke-width="3"/>' +
+          '<ellipse cx="400" cy="220" rx="50" ry="44" fill="#C47436" stroke="#6E3B18" stroke-width="4"/><circle cx="400" cy="134" r="42" fill="#C47436" stroke="#6E3B18" stroke-width="4"/>' +
+          '<circle cx="380" cy="122" r="9" fill="#1F2A44"/><circle cx="420" cy="122" r="9" fill="#1F2A44"/><circle cx="377" cy="119" r="3" fill="#fff"/><circle cx="417" cy="119" r="3" fill="#fff"/>' +
+          '<ellipse cx="382" cy="320" rx="20" ry="44" fill="#fff" opacity=".12"/>'; } } };
+  function lbWrap(t) { var lines = [], cur = ''; S(t).trim().split(/\s+/).forEach(function (x) { if ((cur + ' ' + x).trim().length > (lines.length ? 23 : 21) && cur) { lines.push(cur); cur = x; } else cur = (cur + ' ' + x).trim(); }); if (cur) lines.push(cur); return lines; }   /* the letter's body: 3 lines at most */
+  function lbPic(d) { if (d.photo) { var P = (W.TL_PICS || {})[d.photo]; return P ? { W: +P.w || 100, H: +P.h || 100, alt: P.alt || 'a picture', img: '/pics/' + P.file } : null; } return LD[d.pic] || null; }
+  function lbSpots(d) { var L = lbPic(d); return (d.spots || []).map(function (x) { x = x || {};
+    if (L && !d.photo) { var a = L.at[x.at] || {}; return { p: [a.p ? a.p[0] / L.W * 100 : 0, a.p ? a.p[1] / L.H * 100 : 0], l: [a.l ? a.l[0] / L.W * 100 : 0, a.l ? a.l[1] / L.H * 100 : 0], r: a.r, b: a.b ? [a.b[0] / L.W * 100, a.b[1] / L.H * 100, a.b[2] / L.W * 100, a.b[3] / L.H * 100] : null, n: S(x.name || a.n), h: x.hint || a.h, t: x.tell }; }
+    return { p: [+x.x, +x.y], l: [num(x.lx) ? x.lx : +x.x, num(x.ly) ? x.ly : +x.y], b: isArr(x.box) && x.box.length === 4 ? x.box.map(Number) : null, n: S(x.name), h: x.hint, t: x.tell }; }); }
+  T.label = {
+    err: function (d) { var L = lbPic(d);
+      if (d.photo ? !L : !Object.prototype.hasOwnProperty.call(LD, S(d.pic))) return d.photo ? 'photo must be a picture id in TL_PICS (src/RealPics.html)' : 'pic must be one of ' + Object.keys(LD).join(', ') + ' (or use photo)';
+      if (!isArr(d.spots) || d.spots.length < 2 || d.spots.length > 6) return 'spots must be a list of 2 to 6 spots';
+      var e = '', seen = {};
+      if (d.photo && !(+W.TL_PICS[d.photo].w > 0 && +W.TL_PICS[d.photo].h > 0)) return 'photo ' + d.photo + ' needs its w and h in TL_PICS';
+      d.spots.forEach(function (x, i) { if (e) return; if (!x || typeof x !== 'object') { e = 'spot ' + (i + 1) + ' is not a spot'; return; }
+        if (!d.photo && !Object.prototype.hasOwnProperty.call(L.at, S(x.at))) e = 'spot ' + (i + 1) + ': at must be a part of the ' + d.pic + ' (' + Object.keys(L.at).join(', ') + ')';
+        else if (!d.photo && seen['@' + x.at]) e = 'spot ' + (i + 1) + ': ' + x.at + ' is asked twice';
+        else if (d.photo && (!x.name || !(x.x >= 0 && x.x <= 100) || !(x.y >= 0 && x.y <= 100))) e = 'spot ' + (i + 1) + ': a photo spot needs name, x and y (0 to 100, in % of the picture)';
+        else if (d.photo && ((x.lx != null && !(x.lx >= 0 && x.lx <= 100)) || (x.ly != null && !(x.ly >= 0 && x.ly <= 100)))) e = 'spot ' + (i + 1) + ': lx and ly are 0 to 100';
+        else if (d.photo && x.box != null && (!isArr(x.box) || x.box.length !== 4 || x.box.some(function (v) { return !(v >= 0 && v <= 100); }))) e = 'spot ' + (i + 1) + ': box is [x, y, width, height], 0 to 100';
+        else if (x.tell != null && !S(x.tell).trim()) e = 'spot ' + (i + 1) + ': tell is empty';
+        else if (x.tell != null && S(x.tell).split(/[.!?]+/).some(function (q) { return q.trim().split(/\s+/).length > 10; })) e = 'spot ' + (i + 1) + ': tell sentences must be 10 words or fewer';
+        if (!d.photo) seen['@' + x.at] = 1; });
+      if (e) return e;
+      lbSpots(d).forEach(function (x, i) { var k = x.n.trim().toLowerCase(); if (!e && !k) e = 'spot ' + (i + 1) + ' has no name'; if (!e && seen[k]) e = 'two spots have the same label "' + x.n + '"'; seen[k] = 1; });
+      if (!e && d.extra != null && (!isArr(d.extra) || d.extra.length > 3)) e = 'extra must be a list of at most 3 labels';
+      if (!e) (d.extra || []).forEach(function (x) { var k = S(x).trim().toLowerCase(); if (!e && (!k || seen[k])) e = 'extra label "' + S(x) + '" is empty, twice, or also a spot'; seen[k] = 1; });
+      if (!e && d.words && (typeof d.words !== 'object' || isArr(d.words) || d.pic !== 'letter')) e = 'words are only for the letter picture';
+      if (!e && d.words) Object.keys(d.words).forEach(function (k) { var v = S(d.words[k]); if (!e && (!LD.letter.at[k] || !v.trim() || (k === 'body' ? lbWrap(v).length > 3 || lbWrap(v).some(function (L) { return L.length > 24; }) : v.length > (k === 'name' ? 10 : k === 'closing' ? 14 : 12)))) e = 'words: ' + k + ' must be a part of the letter, with a short line (12 letters, the closing 14, the name 10; the body 3 short lines, about 60 letters)'; });
+      return e; },
+    opts: function (d) { return lbSpots(d).map(function (x) { return x.n; }).concat((d.extra || []).map(S)); },
+    init: function (d) { var p = lbSpots(d).map(function (x, i) { return { t: x.n, i: i }; }).concat((d.extra || []).map(function (x) { return { t: S(x), i: -1 }; }));
+      return { pool: shufNot(p), num: shufNot(idx(p.filter(function (x) { return x.i >= 0; }).length)), at: {}, used: {}, sel: -1, ssel: -1, bad: -1, last: -1, mr: 0, lm: -1 }; },   /* pin numbers are mixed, so top-to-bottom order never gives the answer */
+    say: function () { return 'Label the picture. Put each label on its part.'; },
+    how: function () { return 'Tap a label. Then tap the number on its part. Look where each line points.'; },
+    label: function (d) { return 'Label: ' + lbSpots(d).map(function (x) { return x.n; }).join(', '); },
+    view: function (d, s, c) { var L = lbPic(d), sp = lbSpots(d), n = sp.length, got = Object.keys(s.at).length, done = got >= n;
+      var want = s.sel >= 0 ? s.pool[s.sel].i : -1, hot = s.mr >= 2 && want >= 0 ? want : -1;   /* only after 2 misses: a learn card must not glow the answer */
+      var top = done ? '<div class="cka-gq done"><div class="cka-gt">✓ You labeled the picture!</div>' + (s.last >= 0 && sp[s.last].t ? '<div class="cka-gl">' + E(sp[s.last].t) + '</div>' : '') + '</div>' :
+        s.last >= 0 && sp[s.last].t ? '<div class="cka-gq yes"><div class="cka-gt">✓ ' + E(sp[s.last].n) + '</div><div class="cka-gl">' + E(sp[s.last].t) + '</div></div>' :
+        sp.some(function (x) { return x.t; }) ? '<div class="cka-gq"><div class="cka-gt">Label each part.</div><div class="cka-gl">A right label tells what that part does.</div></div>' : '';   /* the panel keeps its place, so the picture never jumps */
+      var pool = '';
+      if (!done) { pool = '<p class="obk-note">' + (s.sel >= 0 ? 'Now tap its number on the picture.' : s.ssel >= 0 ? 'Now tap the label for spot ' + (s.num[s.ssel] + 1) + '.' : 'Tap a label:') + '</p><div class="cka-lbpool">';
+        s.pool.forEach(function (x, j) { if (s.used[j]) return; pool += '<button type="button" class="cka-lbt' + (s.sel === j ? ' sel' : '') + (s.bad === j ? ' obk-shake' : '') + (s.mr >= 2 && s.sel < 0 && s.ssel < 0 && x.i >= 0 && s.at[x.i] == null && j === (s.lm >= 0 && !s.used[s.lm] ? s.lm : s.pool.findIndex(function (y, jj) { return y.i >= 0 && !s.used[jj]; })) ? ' obk-pulse' : '') + (s.mr >= 2 && s.ssel >= 0 && x.i === s.ssel ? ' obk-pulse' : '') + '" data-obk="lab" data-k="' + j + '" data-obk-drag="lab">' + E(x.t) + '</button>'; });
+        pool += '</div>'; }
+      var g = L.img ? '' : L.svg(d);
+      sp.forEach(function (x, i) { var a = [x.l[0] * L.W / 100, x.l[1] * L.H / 100], b = [x.p[0] * L.W / 100, x.p[1] * L.H / 100], on = s.at[i] != null, k = Math.max(L.W, L.H) / 800;
+        if (x.b) g += '<rect x="' + (x.b[0] * L.W / 100).toFixed(1) + '" y="' + (x.b[1] * L.H / 100).toFixed(1) + '" width="' + (x.b[2] * L.W / 100).toFixed(1) + '" height="' + (x.b[3] * L.H / 100).toFixed(1) + '" rx="' + (8 * k).toFixed(1) + '" fill="' + (on ? 'rgba(63,163,107,.12)' : 'none') + '" stroke="' + (on ? '#1E7A46' : '#E0AE4F') + '" stroke-width="' + (3 * k).toFixed(1) + '"' + (on ? '' : ' stroke-dasharray="' + (10 * k).toFixed(1) + ' ' + (7 * k).toFixed(1) + '"') + '/>';
+        if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > 2) g += '<path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" stroke="#fff" stroke-width="' + (9 * k).toFixed(1) + '" stroke-linecap="round"/><path d="M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1) + '" stroke="' + (on ? '#1E7A46' : '#1F2A44') + '" stroke-width="' + (4 * k).toFixed(1) + '" stroke-linecap="round"/>';
+        g += '<circle cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="' + ((x.r || 9) * k).toFixed(1) + '" fill="' + (on ? '#1E7A46' : '#E0AE4F') + '" stroke="#fff" stroke-width="' + ((x.r ? 2 : 4) * k).toFixed(1) + '"/>'; });
+      var pins = sp.map(function (x, i) { var on = s.at[i] != null, mw = Math.max(18, 2 * Math.min(x.l[0], 100 - x.l[0]) - 2);
+        return '<button type="button" class="cka-lbp' + (on ? ' on' : '') + (s.ssel === i ? ' sel' : '') + (hot === i ? ' obk-pulse' : '') + '" data-obk="spot" data-k="' + i + '"' + (on ? ' disabled' : ' data-obk-drop="spot"') +
+          ' style="' + (!L.img && on ? (x.l[0] > 50 ? 'right:1%' : 'left:1%') + ';transform:translateY(-50%);max-width:60%' : !L.img ? 'left:' + x.l[0].toFixed(2) + '%' : (x.l[0] > 50 ? 'right:' + (100 - x.l[0]).toFixed(2) + '%;transform:translate(50%,-50%)' : 'left:' + x.l[0].toFixed(2) + '%') + ';max-width:' + mw.toFixed(1) + '%') + ';top:' + x.l[1].toFixed(2) + '%" aria-label="spot ' + (s.num[i] + 1) + (on ? ': ' + E(x.n) : ', empty, pointing at a part of the picture') + '">' + (on ? '✓ ' + E(x.n) : (s.num[i] + 1)) + '</button>'; }).join('');
+      var w = Math.min(100, 44 * L.W / L.H);
+      var pic = (L.img ? '<img src="' + E(L.img) + '" alt="' + E(L.alt) + '" draggable="false">' : '') + '<svg viewBox="0 0 ' + L.W + ' ' + L.H + '"' + (L.img ? ' class="over" aria-hidden="true"' : ' role="img" aria-label="' + E(L.alt) + '"') + '>' + g + '</svg>';
+      return pool + top + '<div class="cka-lb" data-ar="' + (L.W / L.H).toFixed(4) + '" style="width:min(100%,680px,' + w.toFixed(1) + 'vh)">' + pic + pins + '</div>' +
+        '<p class="obk-count sm" aria-live="polite">Labeled ' + got + ' of ' + n + '</p>'; },
+    tap: function (d, s, a, k, drop) { var sp = lbSpots(d), n = sp.length;
+      var place = function (j, i) { var x = s.pool[j]; if (!x || s.used[j] || s.at[i] != null || !(i >= 0 && i < n)) return; s.sel = -1; s.ssel = -1;
+        if (x.i === i) { s.at[i] = j; s.used[j] = 1; s.bad = -1; s.last = i; s.mr = 0; return Object.keys(s.at).length >= n ? 'ok' : undefined; }
+        s.bad = j; s.last = -1; s.mr = (s.mr || 0) + 1; s.lm = x.i >= 0 ? j : s.lm; s.msg = x.i < 0 ? '“' + x.t + '” is not a part of this picture. Look again and try another label.' : 'Not that spot. ' + (sp[x.i].h || 'Look where each line points, then try again.'); return 'bump'; };
+      if (a === 'lab') { var j = +k; if (s.used[j]) return; if (drop) return drop.a === 'spot' ? place(j, +drop.k) : undefined; if (s.ssel >= 0) return place(j, s.ssel); s.bad = -1; s.sel = s.sel === j ? -1 : j; return; }
+      if (a === 'spot') { var i = +k; if (s.at[i] != null) return; if (s.sel >= 0) return place(s.sel, i); s.bad = -1; s.ssel = s.ssel === i ? -1 : i; return; } },
+    /* on a wide screen the whole picture fits above the footer, so he never scrolls between a label and its pin (the player may show the kit larger, so measure) */
+    mount: function (root) { var el = root && root.querySelector && root.querySelector('.cka-lb'); if (!el || W.innerWidth < 700) return;
+      var r = el.getBoundingClientRect(), z = el.offsetWidth ? r.width / el.offsetWidth : 1, ar = +el.getAttribute('data-ar') || 1.4, f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect();
+      var bot = Math.min(W.innerHeight, fr && fr.top > r.top ? fr.top : W.innerHeight) - 14, room = bot - r.top - 50;
+      if (r.top < 0 || room <= 0 || r.height <= room) return;
+      el.style.width = 'min(100%,' + Math.max(Math.round(420 / z), Math.round(room / z * ar)) + 'px)'; },
+    solve: function (d, s) { s.pool.forEach(function (x, j) { if (x.i >= 0) { s.at[x.i] = j; s.used[j] = 1; } }); s.sel = -1; s.ssel = -1; s.bad = -1; }
+  };
+  CSS += '.cka-lb{position:relative;margin:6px auto 0;max-width:100%;border-radius:14px;overflow:hidden;border:3px solid #1F2A44;box-sizing:border-box;background:#fff;touch-action:manipulation}' +
+    '.cka-lb svg{display:block;width:100%;height:auto}.cka-lb img{display:block;width:100%;height:auto}.cka-lb svg.over{position:absolute;inset:0;height:100%}' +
+    '.cka-lbp{all:unset;box-sizing:border-box;position:absolute;transform:translate(-50%,-50%);min-width:46px;min-height:46px;padding:4px 10px;border-radius:999px;background:#fff;border:4px solid #3B6FD8;color:#3B6FD8;font-weight:900;font-size:22px;line-height:1.1;text-align:center;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}' +
+    '.cka-lbp.on{border-color:#1E7A46;background:#DDF4E6;color:#14532D;font-size:15px;padding:2px 8px;font-weight:800;cursor:default;white-space:nowrap}' +
+    '.cka-lbp.sel{background:#3B6FD8;color:#fff}.cka-lbp:hover:not(.on){background:#EAF1FF}.cka-lbp.sel:hover{background:#3B6FD8}.cka-lbp:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
+    '.cka-lbpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;margin:0 auto}' +
+    '.cka-lbt{all:unset;box-sizing:border-box;min-height:48px;min-width:64px;padding:10px 16px;border-radius:12px;background:#FFF8E6;border:2px solid #EAD9AE;box-shadow:0 3px 0 #EAD9AE;font-weight:800;font-size:18px;line-height:1.2;color:#1F2A44;text-align:center;cursor:pointer}' +
+    '.cka-lbt.sel{background:#3B6FD8;color:#fff;border-color:#3B6FD8;box-shadow:0 3px 0 #23488F}.cka-lbt:focus-visible{outline:3px solid #E0AE4F}' +
+    '.cka-gq.yes{background:#F1FBF5;border-color:#7CC59A}' +
+    '@media (max-width:480px){.cka-lbp{font-size:18px;padding:2px 8px}.cka-lbp.on{font-size:14px}.cka-lbt{font-size:17px;padding:8px 12px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
@@ -715,7 +1042,7 @@
   W.TLCORE.joinActs = function () {
     if (!W.OBK || !W.OBK.types) return false;
     if (!W.TLCORE.actsJoined) css();
-    Object.keys(T).forEach(function (k) { if (!W.OBK.types[k]) W.OBK.types[k] = T[k]; }); W.TLCORE.actsJoined = true; return true;   /* OBK.list stays the first ten (tests/lib/onebite.js plays those); these seven are played by tests/lib/coreacts.js */
+    Object.keys(T).forEach(function (k) { if (!W.OBK.types[k]) W.OBK.types[k] = T[k]; }); W.TLCORE.actsJoined = true; return true;   /* OBK.list stays the first ten (tests/lib/onebite.js plays those); these are played by tests/lib/coreacts.js */
   };
   var tries = 0;
   (function join() {
