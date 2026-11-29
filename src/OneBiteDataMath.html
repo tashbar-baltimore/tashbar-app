@@ -588,6 +588,25 @@ K('MATH.GEO.L03.01',[
   {type:'listen', hear:'a square: 4 equal sides and 4 square corners', o:['🟦','▬','🔺'], a:'🟦', say:'Listen. Tap the shape you hear.', how:'A square has 4 equal sides. A long rectangle does not.'},
   {type:'findall', grid:['🟦','🔺','▬','⬠','🟩','⬡','◆','◢'], find:['🟦','▬','🟩','◆'], findSay:'quadrilateral, a shape with 4 sides', say:'Tap every quadrilateral: every shape with 4 sides.', how:'Quad means 4. Squares, rectangles and diamonds all have 4 sides.'},
   {type:'hop', start:0, add:20, unit:5, from:0, to:25, q:'4 rows and 5 columns of squares', say:'Challenge! 4 rows, 5 squares in each. Hop by 5s.', how:'Each row has 5 squares. Hop once per row: 5, 10, 15, 20.'}]);
+/* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.GEO.md: drawn shapes (shape:) and grids (grid:) from OBK.pic. */
+N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by their sides; count rows and columns',
+  hook:{ kind:'secret', pic:'shape:tri', t:'Shape names hide a *secret code*.', q:'A *tri*cycle has 3 wheels. What could *tri* mean?', o:['3','2','10'],
+    pay:'*Tri* means 3. A *tri*angle has 3 sides!' },
+  learn:[
+    { t:'A *side* is straight. A *corner* is a dot.', m:{type:'kpic', p:['shape:tri','shape:pent']},
+      act:{type:'storymap', slots:['Triangle: sides','Triangle: corners','Pentagon: sides','Pentagon: corners'], cards:['3','3','5','5'], extra:['4'], say:'Count the *sides*. Then count the *corners*.', how:'Put a finger on one corner. Go around once. Count each side, then each dot.'} },
+    { t:'Sides and corners: always the *same number*! The *name* tells it.', m:{type:'chant', lines:['Tri is 3: a triangle!','Quad is 4: a quadrilateral!','Penta 5, hexa 6:','count the sides, then say the name!']} },
+    { t:'A *square* needs 4 *equal sides* and 4 *square corners*.', m:{type:'kpic', p:['shape:sq!']},
+      act:{type:'sort', bins:['Square','Not a square'], cards:[['shape:sq!',0],['shape:rect!',1],['shape:sqt!',0],['shape:rhomb!',1]], say:'Check *both* rules. Is it a square?', how:'Same tick marks? *Equal sides*. Little boxes? *Square corners*. It needs both.'} },
+    { t:'*Rows* go across. *Columns* go up and down.', m:{type:'kpic', p:['grid:3x4']},
+      act:{type:'hop', start:0, add:12, unit:4, from:0, to:16, land:true, q:'3 rows, 4 columns', say:'Hop one *row* at a time. Where do you land?', how:'4 columns means 4 squares in each *row*. Hop 4s, once for each row.'} } ],
+  play:[
+    {type:'findall', grid:['shape:sq','shape:pent','shape:rect','shape:tri','shape:rhomb','shape:hex','shape:trap','shape:house','shape:kite','shape:quad'], find:['shape:sq','shape:rect','shape:rhomb','shape:trap','shape:kite','shape:quad'], findSay:'quadrilateral', say:'Tap every *quadrilateral*. Count the sides!', how:'*Quad* means 4. Squares and long rectangles count. Exactly 4 sides? Tap it.'},
+    {type:'parts', pic:'shape:house', q:'Count the sides. Build its name.', parts:['penta','gon'], extra:['hexa','quad'], roles:['prefix','root'], mean:'a shape with 5 sides', say:'Count the sides. Snap the *code* onto the name.', how:'Count each side once. Which code means that number? Then add gon.'},
+    {type:'order', pic:'shape:hexL', q:'Name this shape like a math expert.', steps:['Put a finger on one corner.','Go around. Count each side.','Stop back at that corner.','6 sides in all.','Hexa means 6: a hexagon!'], extra:['5 sides in all.','Penta means 5: a pentagon!'], say:'Put the expert\'s steps in *order*.', how:'Start at a corner. Go all the way around. Count every side, even inside the bend.'},
+    {type:'hop', pic:'grid:4x5', q:'Mendy\'s Shabbos tray: 4 rows, 5 columns of rolls.', start:0, add:20, unit:5, from:0, to:30, land:true, say:'Hop one *row* at a time. How many rolls?', how:'5 columns means 5 rolls in each row. Skip count by 5s.'},
+    {type:'storymap', pic:'grid:2x3', q:'Avraham\'s pictures on the sukkah wall. Look closely!', slots:['In each row','Rows','Pictures in all'], cards:['3','2','6'], extra:['5'], say:'Read the picture. Fill in each box.', how:'Count across for one row. Count the rows. Then add one row at a time.'} ],
+  done:'You name shapes by *sides* and count *rows* of squares.' });
 
 Q('MATH.MEAS.L03.01',{ today:'Measure from 0 on a ruler; pick the best unit', watch:{ q:'Dovid measures his new pencil for school. It starts at 0 and ends at 6.', m:{type:'line',from:0,to:10,hops:[0,6]}, steps:[
     {t:'Line up the end with 0. Read where it ends: 6.', m:{type:'line',from:0,to:10,hops:[0,6]}},
