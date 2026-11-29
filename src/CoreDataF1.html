@@ -25,7 +25,7 @@
         {t:'order', q:'Build the word: open part first, then closed part.', tiles:['ro','bot'], h:'Which part keeps its door open? That one makes the long o.'}
       ],
       check:[
-        {q:'The first part of "lady" is "la". Is it open or closed?', o:[OPEN, CLOSED]},
+        {q:'The first part of "lady" is "la". Is it open or closed?', o:[OPEN, CLOSED], pic:'🚪'},
         {q:'Look at "fun". Is it open or closed?', o:[CLOSED, OPEN]},
         {q:'The first part of "pilot" is "pi". How does the i sound?', o:['long i, like its name','short i, like it']}
       ],
@@ -148,7 +148,7 @@
       hook: { kind: 'notice', pic: '📦', m: { type: 'tiles', w: ['g', 'o', 't'], hi: [2] }, t: 'Moving day! Yosef Dahan writes *GO* on a box. Chaim adds a *t*.', q: 'Look at the new word. What happened to the o sound?', pay: 'The *t* closed the door! The o went short.' },
       learn: [
         { t: 'Some o sounds say their *name*. Some are short.', act: { type: 'findall', grid: ['no', 'not', 'so', 'sob', 'go', 'hop'], find: ['no', 'so', 'go'], findSay: 'word where o says its name', say: 'Tap the words where *o* says its name.', how: ['Say each word out loud.', 'Do you hear the letter name, O?'] } },
-        { t: 'A vowel at the end leaves the door *open*. A consonant *closes* it.', m: { type: 'tiles', w: ['h', 'i', '|', 'h', 'i', 't'], hi: [1, 5] } },
+        { t: 'A vowel at the end leaves the door *open*. A consonant *closes* it.', m: { type: 'scene', e: '🚪', t: 'hi ends with i: the door stays open. hit ends with t: the t closes the door.' } },
         { t: 'Open door: *open hand*. Closed door: a fist.', m: { type: 'move', t: 'Ima reads: me, met, hi, hit, so, sob. Open your hand or make a fist!' } },
         { t: 'Big words have doors too. *Ti* in tiger is open.', act: { type: 'listen', hear: 'tiger', q: 'Ti | ger', o: ['long i, like its name', 'short i, like in it'], a: 'long i, like its name', say: 'Listen to the word, then pick the *i* sound.', how: ['Look at the end of the part ti.', 'A vowel at the end: the door is open.'], find: 'Ti ends with i. How does the i sound?' } }],
       play: [
@@ -166,15 +166,15 @@
       why: 'Robot, tiger, wagon, lemon: one trick lets you read hundreds of long words.',
       bridge: 'READ.PHON.L03.04',
       bridgeName: 'Open Door, Closed Door',
-      hook: { kind: 'predict', pic: '🍋', m: { type: 'scene', e: '🍋', t: 'Little Shloimy reads a word at the Shabbos table.' }, t: 'Shloimy reads *lemon* as "lee-mon". Everyone smiles.', q: 'How can Shloimy fix it?', o: ['Snip it in another place', 'Say it louder', 'Skip the word'], pay: 'Snip it in another place! Move the line over one letter.' },
+      hook: { kind: 'predict', pic: '🍋', m: { type: 'scene', e: '🍋', t: 'Little Shloimy reads a word at the Shabbos table.' }, t: 'Shloimy reads *lemon* as "lee-mon". Abba helps him.', q: 'How can Shloimy fix it?', o: ['Snip it in another place', 'Say it louder', 'Skip the word'], pay: 'Snip it in another place! Move the line over one letter.' },
       learn: [
-        { t: 'With one letter in the middle, *split before* it. Ro is open, so o is long: robot!', m: { type: 'tiles', w: ['ro', 'bot'], hi: [0] } },
+        { t: 'One consonant in the middle? *Split before* it. Ro is open, so o is long: robot!', m: { type: 'tiles', w: ['ro', 'bot'], hi: [0] } },
         { t: 'Chop, then *slide*. Try it with your hand!', m: { type: 'move', t: 'Chop your hand before the middle letter. Not a real word yet? Slide your hand over one!' } },
-        { t: 'See-ven is not a word. Slide the line one letter *later*.', act: { type: 'tiles', w: ['sev', 'en'], extra: ['se', 'ven'], hear: 'seven', say: 'Spell *seven* in two parts.', how: ['Read se | ven. Is see-ven a word?', 'Move the line one letter later.'] } },
-        { who: { q: 'Shloimy reads *salad* at lunch. Who is right?', o: [['Shloimy', 'sa | lad'], ['Avraham', 'sal | ad']], a: 1, why: 'Say-lad is not a word. *Slide after* the l: sal | ad.' } }],
+        { t: 'See-ven is not a word. Slide the line *over one* letter.', act: { type: 'tiles', w: ['sev', 'en'], extra: ['se', 'van'], hear: 'seven', say: 'Spell *seven* in two parts.', how: ['Read se | ven. Is see-ven a word?', 'Move the line over one letter.'] } },
+        { who: { q: 'Yanky reads *salad* at lunch. Who is right?', o: [['Yanky', 'sa | lad'], ['Avraham', 'sal | ad']], a: 1, why: 'Say-lad is not a word. *Slide after* the l: sal | ad.' } }],
       play: [
-        { type: 'timeline', start: 'Shloimy sees a long word: cabin', end: 'He reads it: cabin!', cards: ['First', 'Next', 'Then', 'Last'], events: [['Find the one consonant in the middle: b', 0, 'What do you look for first in a long word?'], ['Split before it: ca | bin', 1, 'Where does the line go first?'], ['Read it long: kay-bin. That is not a word', 2, 'Now read the first part long.'], ['Slide after the b: cab | in', 3, 'It was not a word. What is the last step?']], say: 'Put each step in its place for Shloimy.', how: ['What do you look for first in a long word?', 'The slide comes last.'] },
-        { type: 'organizer', shape: 'web', center: 'Slide the line: short first part', cards: ['robin', 'visit', 'radish'], extra: ['paper', 'tiger'], q: 'Shloimy\'s chart of slide words.', say: 'Put each *slide* word on the web.', how: ['Split before the middle letter. Read it long.', 'Not a word that way? It is a slide word.'] },
+        { type: 'timeline', start: 'Shloimy sees a long word: cabin', end: 'He reads it: cabin!', cards: ['First', 'Next', 'Then', 'Last'], events: [['Find the one consonant in the middle: b', 0, 'What do you look for first in a long word?'], ['Split before it: ca | bin', 1, 'Where does the line go first?'], ['Read it long: kay-bin. That is not a word', 2, 'Now read the first part long.'], ['Slide after the b: cab | in', 3, 'It was not a word. What is the last step?']], say: 'Put each step in its place for Shloimy.', how: ['What do you look for first in a long word?', 'What do you do when it is not a word?'] },
+        { type: 'organizer', shape: 'web', center: 'Slide the line: short first part', cards: ['robin', 'visit', 'radish'], extra: ['paper', 'tiger'], q: 'Shloimy\'s chart of slide words.', say: 'Put each *slide* word on the web.', how: ['Split before the middle letter. Read it long.', 'Not a word that way? It is a slide word.'], slots: ['slide word', 'slide word', 'slide word'] },
         { type: 'evidence', p: ['Shloimy split it: ro | bin.', 'He read it long: row-bin.', '"That is not a word," he said.', 'He moved the line: rob | in.', 'Now he read robin, all by himself!'], a: 3, look: 'the fix', say: 'Tap the sentence where Shloimy *fixes* it.', how: ['Read each sentence.', 'Which sentence changes where the line goes?'], q: 'Which sentence shows the fix?' }],
       done: 'First *split before* and read it long. No word? *Slide after*. Shloimy can do it now!',
       board: { one: 'One consonant between two vowels: split before it, read long. Not a word? Slide the line, read short.', activity: 'Sliding-door cards: boys move a paper line on robot, cabin, music, lemon.', mistakes: ['Keeping a split that is not a real word', 'Always splitting after the consonant', 'Reading both parts short'] },
@@ -192,9 +192,9 @@
         { t: 'Split between two middle letters, like rab | bit. Rise has a *quiet e*.', m: { type: 'tiles', w: ['sun', 'rise'], hi: [1] } },
         { t: 'The *quiet e* reaches back over one letter. Show it!', m: { type: 'move', t: 'Point back over one letter, like the quiet e: cake!' } },
         { t: 'The quiet e makes its vowel say its *name*.', act: { type: 'listen', hear: 'mistake', q: 'mis | take', o: ['a', 'i'], a: 'a', say: 'Tap the vowel that says its name.', how: ['Find the part that ends with a quiet e.', 'Its vowel says its name.'], find: 'In mis | take, which vowel says its name?' } },
-        { t: 'Build the treat for Rabbi Elbaz\'s *basket*.', act: { type: 'tiles', w: ['pan', 'cake'], extra: ['pane', 'cak'], hear: 'pancake', pic: '🥞', say: 'Make the treat from its two parts.', how: ['The first part is closed: short a.', 'The second part ends with a quiet e.'] } }],
+        { t: 'Build a treat for Rabbi Elbaz\'s *box*.', act: { type: 'tiles', w: ['pan', 'cake'], extra: ['pane', 'cak'], hear: 'pancake', pic: '🥞', say: 'Make the treat from its two parts.', how: ['The first part is closed: short a.', 'The second part ends with a quiet e.'] } }],
       play: [
-        { type: 'write', what: 'label', q: 'Dovid baked cookies at home. Write the label for the box.', keys: [{ w: ['homemade', 'home-made'], tip: 'Cookies made at home: home and made.' }], min: 1, max: 6, model: 'Homemade cookies for Rabbi Elbaz', say: 'Write the *label* for Dovid\'s basket.', how: ['Say the word in two parts: home, made.', 'Both parts end with a quiet e.'] },
+        { type: 'write', what: 'label', q: 'Dovid baked cookies at home. Write the label for the box.', keys: [{ w: ['homemade', 'home-made'], tip: 'Cookies made at home: one word, two parts.' }], min: 1, max: 6, model: 'Homemade cookies for Rabbi Elbaz', say: 'Write the *label* for Dovid\'s basket.', how: ['Say the word slowly.', 'Spell each part. Each one ends with a quiet e.'] },
         { type: 'parts', parts: ['in', 'vite'], roles: ['part', 'part'], extra: ['vit', 'iv'], mean: 'ask someone to come', q: 'Dovid writes a Purim card to his cousin.', say: 'Build the word that asks him to come.', how: ['The first part is closed: short i.', 'The second part has a quiet e.'] },
         { type: 'findall', q: 'Bubby\'s Purim note has six long words.', grid: ['inside', 'basket', 'baseball', 'napkin', 'bedtime', 'muffin'], find: ['inside', 'baseball', 'bedtime'], findSay: 'word with a quiet e part', say: 'Find the three words with a *quiet e* part.', how: ['Split each word in two.', 'Does one part end with a quiet e?'] }],
       done: 'In long words, the part with a *quiet e* is long.',
