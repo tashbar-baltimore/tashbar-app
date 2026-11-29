@@ -21,4 +21,4 @@
 | Picture models | number line (3 of 3), arrays, ten frame, shape drawings | maps, timelines, organizers, bar models, labelled diagrams |
 | Judging screens per lesson | 0 to 2 ("Who's right?" in 1 of 3) | 0 or 1 |
 
-**Kit kinds just DONE** (use them): **label** (label the picture: plant, letter, insect and photo spots; live 2026-11-29, #729). Coming soon: organizer (#734), write (seat open), scene3d (waits for the HoS), fbar, barmodel; blocks to 999 with hundreds (when #726 is live).
+**Kit kinds just DONE** (2026-11-29 15:45; every lesson uses at least one where it fits the skill, A4): **write** (he writes a short answer, #741), **barmodel** (#732), **graph** (#737), **fbar** (#736), **organizer** (#734), **label** (#729). Testing now: **scene3d** (#730, the HoS said ship). Being built: clock (kit-1), edit (kit-2), area (kit-3), coins (kit-4). Not yet: balance, sequence-photo, voice.

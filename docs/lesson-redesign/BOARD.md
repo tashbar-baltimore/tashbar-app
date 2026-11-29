@@ -17,10 +17,10 @@
 ## Rows
 | Row | Grade | Unit (lessons) | Lessons | Round 1 | Status | Owner (session link) | Last update (UTC) | Where I am / pull requests |
 |---|---|---|---|---|---|---|---|---|
-| G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 08:47 | Built; pull request #731 on hold for the HoS's look after 11 reviews (all answers right). Coordinator look 09:20: plays to mastered at both sizes, 0 errors, correct and warm; weak on making (mostly tap-to-judge) until the polygon and partition kit kinds exist |
+| G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 15:24 | Redone by master prompt v4 after the HoS sent it back (no word-part "code", move not chant, no hop, no order strip, 3 making screens). #731 on hold: every answer right, final review still 3 on method, progression, thinking, age fit, making, fun. Waits for the HoS (HOS-QUESTIONS.md). |
 | G2-MATH.MEAS | 2 | MATH.MEAS.L03 | 4 | 0 | OPEN | | | |
-| G2-MATH.NUM | 2 | MATH.NUM.L03 | 2 | 0 | IN REVIEW | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 10:46 | Built; pull request #733 on hold for the HoS's look (3 reviews, all answers right; fun, thinking and variety scored 3). Coordinator look 12:20: both lessons reach mastered at both sizes, 0 errors; frog hop in both, order strip twice in L03.02 |
-| G2-MATH.OPS | 2 | MATH.OPS.L03 | 6 | 6 of 6 (UPGRADE) | OPEN | | | |
+| G2-MATH.NUM | 2 | MATH.NUM.L03 | 2 | 0 | IN REVIEW | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 15:10 | Redone by v4 after the HoS sent it back (one hop in the unit, no order strips, moves, graph kind in both). #733 on hold: answers right, still 3 on method, progression, thinking, making, fun. Waits for the HoS. |
+| G2-MATH.OPS | 2 | MATH.OPS.L03 | 6 | 6 of 6 (UPGRADE) | BUILDING | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 15:38 | Batch 1 (.03, .04, .01) #739 on hold: answers right, barmodel used twice, still 3 on several points. Batch 2 in review round 1 (branch claude/work-G2-MATH.OPS-2). |
 | G2-MATH.PV | 2 | MATH.PV.L03 | 4 | 4 of 4 (UPGRADE) | SAMPLE (built by the HoS session; copy its quality) | | | |
 | G2-MATH.STAT | 2 | MATH.STAT.L03 | 1 | 0 | OPEN | | | |
 | G2-READ.COMP | 2 | READ.COMP.L03 | 6 | 0 | SAMPLE (built by the HoS session; copy its quality) | | | |

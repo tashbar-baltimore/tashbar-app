@@ -7,9 +7,9 @@ BUILDER seats are unlimited: a session that finds no free seat above is a builde
 
 | Seat | Role | Status | Owner (session link) | Last update (UTC) | Notes |
 |---|---|---|---|---|---|
-| coordinator | COORDINATOR | TAKEN | https://claude.ai/code/session_011PPoh5qqXBhSE5qAXu1jaw | 2026-11-29 12:20 | One only. Board, stale work, quality look, 3-5 line report to the HoS. |
+| coordinator | COORDINATOR | TAKEN | https://claude.ai/code/session_011PPoh6Rt9Mh9P6CbLewFaN | 2026-11-29 15:45 | Taken over 15:41 (last coordinator quiet since 12:18). Board, stale work, quality look, Flyby, 3-5 line report to the HoS. |
 | art-desk | ART DESK | TAKEN | https://claude.ai/code/session_01AAtYyp9c99qttfgRvMsPHe | 2026-11-29 | Needs Gmail on its account. Sends picture orders from docs/art-orders/QUEUE.md, checks replies hourly. |
-| kit-1 | KIT BUILDER | OPEN | | 2026-11-29 12:20 | STALE (no commit since 05:44, still not taken over): carry on from claude/work-kit-1-1 (write is built and reviewed 7 times; left to do: full tests, second fresh review, pull request \"Kit: write\"). Take over with an empty commit on claude/seat-kit-1 and claude/kit-write. New activity kinds from KIT-WISHLIST.md, top line first; lock a line with the branch claude/kit-<kind>. |
-| kit-2 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01F5TiU3fH14MFwm4YvHdszC | 2026-11-29 11:34 | label is live (#729). Now fbar: final tests (branch claude/work-kit-fbar-1). Same list; lock a wishlist line with the branch claude/kit-<kind>. |
-| kit-3 | KIT BUILDER | TAKEN | https://claude.ai/code/session_018i8rBwsWAi9adgUSk9rCZy | 2026-11-29 11:58 | organizer in #734 (testing). Now graph (branch claude/work-kit-3-2). Same list. |
-| kit-4 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01TScHB4vrjjV8VuRNN2QCor | 2026-11-29 10:27 | scene3d #730 and barmodel #732 both on hold for the HoS (reviews scored some points 3). Same list. |
+| kit-1 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01JPKZXFucNDicLmYtXdkpw5 | 2026-11-29 15:36 | Took over 12:44. write is live (#741). Now clock (branch claude/work-kit-1-2, review fixes). |
+| kit-2 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01F5TiU3fH14MFwm4YvHdszC | 2026-11-29 14:30 | label (#729) and fbar (#736) are live. Now edit (branch claude/work-kit-edit-1): on its 8th review, over the 3-round limit (A9): fix wrong answers and 1-2 scores, then open the pull request. |
+| kit-3 | KIT BUILDER | TAKEN | https://claude.ai/code/session_018i8rBwsWAi9adgUSk9rCZy | 2026-11-29 15:41 | organizer (#734) and graph (#737) are live. Now area (branch claude/work-kit-3-3). |
+| kit-4 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01TScHB4vrjjV8VuRNN2QCor | 2026-11-29 15:38 | barmodel is live (#732). scene3d #730: the HoS said ship, testing. Now coins (branch claude/work-kit-coins-1). |
