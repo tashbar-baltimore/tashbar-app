@@ -670,7 +670,7 @@
      equal:   {type:'fbar', eq:[1, 2], d:6}                  a blue bar shows 1/2; he shades his bar (cut in 6) until it covers the same (3/6)
      compare: {type:'fbar', x:[1, 2], y:[3, 8]}               two bars, the same whole; he shades x[0] of x[1] and y[0] of y[1], then taps which is more (or same)
      Under each whole, the fraction he has made so far (shaded over parts) grows as he works, so the picture and the numbers stay joined.
-     win: an optional line shown after he gets it (the rule he just found). Parts are 2 to 8 (a bar part never narrower than 44 px on a phone). Check judges; a miss says which number to look at. */
+     win: an optional line shown after he gets it (the rule he just found). Parts are 2 to 10 (on a phone, 7 or more parts stand up, so a part is never under 44 px). Check judges; a miss says which number to look at. */
   function fbInt(v, lo, hi) { return typeof v === 'number' && v === Math.floor(v) && v >= lo && v <= hi; }
   function fbMode(d) { return d.x || d.y ? 'compare' : d.eq ? 'equal' : d.cut != null ? 'cut' : 'shade'; }
   function fbBars(d) { var m = fbMode(d); return m === 'compare' ? [{ a: d.x[0], d: d.x[1] }, { a: d.y[0], d: d.y[1] }] : m === 'cut' ? [{ a: d.a, d: d.cut }] : m === 'equal' ? [{ a: d.eq[0] * d.d / d.eq[1], d: d.d }] : [{ a: d.a, d: d.d }]; }
@@ -681,11 +681,11 @@
       if (d.win != null && (!S(d.win).trim() || S(d.win).split(/[.!?]+/).some(function (q) { return q.trim().split(/\s+/).length > 10; }))) return 'win must be a short line (10 words or fewer per sentence)';
       if (m === 'compare') { if (!isArr(d.x) || !isArr(d.y) || d.x.length !== 2 || d.y.length !== 2) return 'compare needs x and y, each [top, bottom]';
         if (d.shape === 'pie') return 'compare uses bars (the same whole, side by side)';
-        var bad = [d.x, d.y].some(function (f) { return !fbInt(f[1], 2, 8) || !fbInt(f[0], 1, f[1]); }); return bad ? 'x and y: bottom 2 to 8, top 1 to the bottom' : ''; }
-      if (m === 'equal') { if (!isArr(d.eq) || d.eq.length !== 2 || !fbInt(d.eq[1], 2, 8) || !fbInt(d.eq[0], 1, d.eq[1] - 1)) return 'eq is the fraction to match, [top, bottom], bottom 2 to 8';
-        if (!fbInt(d.d, 2, 8) || d.d === d.eq[1] || (d.eq[0] * d.d) % d.eq[1]) return 'd (his bar\u2019s parts) must be 2 to 8, different from eq, and able to match it exactly'; if (d.shape === 'pie') return 'equal uses bars, one above the other'; return ''; }
-      if (m === 'cut') { if (!fbInt(d.cut, 2, 8)) return 'cut must be 2 to 8 equal parts'; if (d.a != null && !fbInt(d.a, 1, d.cut)) return 'a (parts to shade) must be 1 to cut'; return ''; }
-      if (!fbInt(d.d, 2, 8)) return 'd (equal parts) must be 2 to 8'; if (!fbInt(d.a, 1, d.d)) return 'a (parts to shade) must be 1 to d'; return ''; },
+        var bad = [d.x, d.y].some(function (f) { return !fbInt(f[1], 2, 10) || !fbInt(f[0], 1, f[1]); }); return bad ? 'x and y: bottom 2 to 10, top 1 to the bottom' : ''; }
+      if (m === 'equal') { if (!isArr(d.eq) || d.eq.length !== 2 || !fbInt(d.eq[1], 2, 10) || !fbInt(d.eq[0], 1, d.eq[1] - 1)) return 'eq is the fraction to match, [top, bottom], bottom 2 to 10';
+        if (!fbInt(d.d, 2, 10) || d.d === d.eq[1] || (d.eq[0] * d.d) % d.eq[1]) return 'd (his bar\u2019s parts) must be 2 to 8, different from eq, and able to match it exactly'; if (d.shape === 'pie') return 'equal uses bars, one above the other'; return ''; }
+      if (m === 'cut') { if (!fbInt(d.cut, 2, 10)) return 'cut must be 2 to 10 equal parts'; if (d.a != null && !fbInt(d.a, 1, d.cut)) return 'a (parts to shade) must be 1 to cut'; return ''; }
+      if (!fbInt(d.d, 2, 10)) return 'd (equal parts) must be 2 to 10'; if (!fbInt(d.a, 1, d.d)) return 'a (parts to shade) must be 1 to d'; return ''; },
     opts: function (d) { return fbMode(d) === 'compare' ? ['first', 'second', 'same'] : null; },
     init: function (d) { var m = fbMode(d); return { n: fbBars(d).map(function (b) { return m === 'cut' ? 1 : b.d; }), sh: fbBars(d).map(function () { return {}; }), rel: '' }; },
     say: function (d) { var m = fbMode(d), f = function (x) { return x[0] + '/' + x[1]; };   /* the numbers are always spoken and shown: the screen must say what to make */
@@ -706,24 +706,24 @@
         else { h += '<div class="cka-fb' + (n >= 7 ? ' many' : '') + '" role="group" aria-label="' + E(name) + ' cut into ' + n + ' equal parts">';
           for (var j = 0; j < n; j++) h += '<button type="button" class="cka-fbc' + (sh[j] ? ' on' : '') + '" data-obk="part" data-k="' + k + ':' + j + '" aria-label="part ' + (j + 1) + (sh[j] ? ', shaded' : '') + '"></button>';
           h += '</div>'; }
-        if (m === 'cut') h += '<div class="cka-fbcut"><button type="button" class="obk-tile" data-obk="cut" data-k="-1"' + (n <= 1 ? ' disabled' : '') + '>− fewer</button><button type="button" class="obk-tile" data-obk="cut" data-k="1"' + (n >= 8 ? ' disabled' : '') + '>+ more</button></div>';
+        if (m === 'cut') h += '<div class="cka-fbcut"><button type="button" class="obk-tile" data-obk="cut" data-k="-1"' + (n <= 1 ? ' disabled' : '') + '>− fewer</button><button type="button" class="obk-tile" data-obk="cut" data-k="1"' + (n >= 10 ? ' disabled' : '') + '>+ more</button></div>';
         h += '</div>'; });
       var won = s.over && d.win ? '<div class="cka-gq done"><div class="cka-gt">' + E(d.win) + '</div></div>' : '';   /* win: the rule he just found, said after he finds it */
-      if (m === 'compare') h += (won || '<p class="obk-note">Which shades more of the bar?</p>') + '<div class="obk-opts cka-fbrel">' + [['gt', 'First is more'], ['lt', 'Second is more'], ['eq', 'The same']].map(function (o) { return '<button type="button" class="obk-opt' + (s.rel === o[0] ? ' cka-on' : '') + '" data-obk="rel" data-k="' + o[0] + '" aria-pressed="' + (s.rel === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+      if (m === 'compare') h += (won || '<p class="obk-note">Which bar has more shaded?</p>') + '<div class="obk-opts cka-fbrel">' + [['gt', 'First is more'], ['lt', 'Second is more'], ['eq', 'The same']].map(function (o) { return '<button type="button" class="obk-opt' + (s.rel === o[0] ? ' cka-on' : '') + '" data-obk="rel" data-k="' + o[0] + '" aria-pressed="' + (s.rel === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
       if (won && m !== 'compare') h += won;
-      return '<div class="cka-fbs' + (m === 'compare' || m === 'equal' ? ' two' : '') + ((m === 'compare' || m === 'equal') && !pie && Math.max(s.n[0], s.n[1] || 0) >= 7 ? ' cmp' : '') + '">' + h + '</div>'; },
+      return '<div class="cka-fbs' + (m === 'compare' || m === 'equal' ? ' two' : '') + ((m === 'compare' || m === 'equal') && !pie && Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) >= 7 ? ' cmp' : '') + '" style="--fbh:' + Math.max(400, 48 * Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) + 8) + 'px">' + h + '</div>'; },
     tap: function (d, s, a, k) { var m = fbMode(d); s.bad = -1;
       if (a === 'part') { var bk = 0, j = +k; if (String(k).indexOf(':') > 0) { bk = +String(k).split(':')[0]; j = +String(k).split(':')[1]; }
         if (!(j >= 0 && j < s.n[bk])) return; if (m === 'cut' && s.n[bk] === 1) { s.msg = 'First cut the whole into equal parts.'; return; }
         if (s.sh[bk][j]) delete s.sh[bk][j]; else s.sh[bk][j] = 1; return; }
-      if (a === 'cut' && m === 'cut') { s.n[0] = Math.max(1, Math.min(8, s.n[0] + (+k))); s.sh[0] = {}; return; }
+      if (a === 'cut' && m === 'cut') { s.n[0] = Math.max(1, Math.min(10, s.n[0] + (+k))); s.sh[0] = {}; return; }
       if (a === 'rel' && m === 'compare') { s.rel = S(k); } },
     ready: function (d, s) { var m = fbMode(d); if (m === 'compare') return !!s.rel && s.sh.every(function (x) { return Object.keys(x).length > 0; });
       if (m === 'cut') return s.n[0] > 1 && (!d.a || Object.keys(s.sh[0]).length > 0); return Object.keys(s.sh[0]).length > 0; },
     judge: function (d, s) { var m = fbMode(d), B = fbBars(d);
       if (m === 'cut' && s.n[0] !== d.cut) { s.bad = 0; return { ok: false, msg: 'You made ' + s.n[0] + ' parts. Look at the bottom number: how many equal parts?' }; }
       for (var k = 0; k < B.length; k++) { var cnt = Object.keys(s.sh[k]).length; if (B[k].a && cnt !== B[k].a) { s.bad = k;
-        return { ok: false, msg: m === 'equal' ? 'You shaded ' + cnt + ' of ' + s.n[0] + '. Look at the blue bar: does yours cover the same?' : (m === 'compare' ? (k ? 'The second bar: ' : 'The first bar: ') : '') + 'you shaded ' + cnt + '. Look at the top number: how many parts to shade?' }; } }
+        return { ok: false, msg: m === 'equal' ? 'You shaded ' + cnt + ' of ' + s.n[0] + '. Look at the blue bar: does yours cover the same?' : (m === 'compare' ? (k ? 'The second bar: you shaded ' : 'The first bar: you shaded ') : 'You shaded ') + cnt + '. Look at the top number: how many parts to shade?' }; } }
       if (m === 'compare') { var v = d.x[0] * d.y[1] - d.y[0] * d.x[1], want = v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq';
         if (s.rel !== want) return { ok: false, msg: 'Look how much of each bar is orange, not how many parts. Try again.' }; }
       return { ok: true }; },
@@ -741,7 +741,7 @@
     '.cka-fbcut{display:flex;gap:12px;justify-content:center}.cka-fbcut .obk-tile{font-size:18px;padding:0 16px}.cka-fbrel .obk-opt{font-size:18px}.cka-fbrel .obk-opt.cka-on{background:#3B6FD8;color:#fff;border-color:#23488F}' +
     '@media (max-width:480px){.cka-fb{height:72px}.cka-fbh{font-size:16px}.cka-fbh em{font-size:14px}' +
     '.cka-fb.many{flex-direction:column;width:132px;height:auto}.cka-fb.many .cka-fbc{flex:none;height:46px;border-right:0;border-bottom:3px solid #1F2A44}.cka-fb.many .cka-fbc:last-child{border-bottom:0}' +
-    '.cka-fbs.cmp .cka-fb{flex-direction:column;width:110px;height:400px}.cka-fbs.cmp .cka-fbc{flex:1 1 0;height:auto;border-right:0;border-bottom:3px solid #1F2A44}.cka-fbs.cmp .cka-fbc:last-child{border-bottom:0}.cka-fbs.cmp .cka-fb.many .cka-fbc{flex:1 1 0;height:auto}' +
+    '.cka-fbs.cmp .cka-fb{flex-direction:column;width:110px;height:var(--fbh,400px)}.cka-fbs.cmp .cka-fbc{flex:1 1 0;height:auto;border-right:0;border-bottom:3px solid #1F2A44}.cka-fbs.cmp .cka-fbc:last-child{border-bottom:0}.cka-fbs.cmp .cka-fb.many .cka-fbc{flex:1 1 0;height:auto}' +
     '.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare stand side by side, the SAME height (the same whole) */
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
