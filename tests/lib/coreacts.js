@@ -7,12 +7,46 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'fbar'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'fbar'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, fbar: { type: 'fbar', d: 12, a: 1 } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, fbar: { type: 'fbar', d: 12, a: 1 } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
+    /* the organizer refuses each kind of bad data, and names it */
+    [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
+     { type: 'organizer', shape: 'compare', cols: ['A'], rows: ['x'], cards: ['1'] }, { type: 'organizer', shape: 'page', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'page', pic: '🐸', img: '🐸', cards: ['Frogs', 'A frog sits.'] },
+     { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'a', 'b'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], extra: ['z', 'z'] },
+     { type: 'organizer', shape: 'page', img: ' ', cards: ['Frogs', 'A frog sits.'] }, { type: 'organizer', shape: 'web', center: 'd1', cards: ['d1', 'd2'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'A'], rows: ['x', 'y'], cards: ['1', '2', '3', '4'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'x'], cards: ['1', '2', '3', '4'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['a '] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], tell: { q: 'not a card' } }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], tell: ['a'] },
+     { type: 'organizer', shape: 'chain', title: 'x'.repeat(61), cards: ['a', 'b'] }, { type: 'organizer', shape: 'chain', join: 'therefore so', cards: ['a', 'b'] }, { type: 'organizer', shape: 'chain', cards: ['a'.repeat(81), 'b'] },
+     { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['x', 'y', 'z'] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [3] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['1', '2', '3', '4', '5'], cards: '0123456789'.split('') },
+     { type: 'organizer', shape: 'compare', cols: ['A', 'B', 'C'], rows: ['1', '2', '3', '4'], cards: 'abcdefghijkl'.split('') }, { type: 'organizer', shape: 'compare', cols: ['A', 'B', 'C'], rows: [''], cards: ['a', 'b', 'c'], extra: ['z', 'z '] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['1', '2', '1', '3'] },
+     { type: 'organizer', shape: 'chain', cards: ['a', {}] }, { type: 'organizer', shape: 'web', cards: ['big', 'big', 'd2'] }, { type: 'organizer', shape: 'web', center: '  ', cards: ['d1', 'd2'] },
+     { type: 'organizer', shape: 'mountain', cards: ['a', 'b'] }, { type: 'organizer', shape: 'web', cards: ['big', 'd1'] },
+     { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [0, 1] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['a'] },
+     { type: 'organizer', shape: 'chain', cards: ['a', 'b'], slots: ['only one name'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('organizer: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    /* drag: a card dropped on a box goes in; dropped on a filled-in example box it does not */
+    { const d = { type: 'organizer', shape: 'chain', cards: ['A1', 'B2', 'C3'], show: [0] }, s = OBK.init(d), j = s.pool.indexOf('B2');
+      OBK.tap(d, s, 'card', j, { a: 'slot', k: 0 }); if (s.at[0] !== -1) out.bad.push('organizer: a card dropped on an example box went in');
+      OBK.tap(d, s, 'card', j, { a: 'slot', k: 1 }); if (s.at[1] !== j) out.bad.push('organizer: a card dragged onto its box did not go in');
+      if (!/data-obk-drop="slot"/.test(OBK.view(d, s, {})) || !/data-obk-drag="card"/.test(OBK.view(d, s, {}))) out.bad.push('organizer: boxes or cards lost their drag-and-drop marks');
+      OBK.tap(d, s, 'slot', 1); if (s.at[1] !== -1 || s.used[j]) out.bad.push('organizer: tapping a filled box did not send its card back');
+      const c = { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x', 'y'], cards: ['a1', 'b1', 'a2', 'b2'] }, t = OBK.init(c), q = t.pool.indexOf('b2');
+      OBK.tap(c, t, 'card', q, { a: 'slot', k: 3 }); if (t.at[3] !== q) out.bad.push('organizer: a card dragged onto a chart box did not go in');
+      /* every box full but wrong: the note must not say which cards are right */
+      const w = { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: [''], cards: ['a', 'b'], extra: ['z'] }, u = OBK.init(w);
+      OBK.tap(w, u, 'card', u.pool.indexOf('z'), { a: 'slot', k: 0 }); OBK.tap(w, u, 'card', u.pool.indexOf('b'), { a: 'slot', k: 1 }); const note = OBK.view(w, u, {});
+      if (!/Every box is full/.test(note) || /fit no box/i.test(note)) out.bad.push('organizer: with every box full the note gives the answer away');
+      OBK.judge(w, u); u.misses = 1; if (!/obk-pulse/.test(OBK.view(w, u, {}))) out.bad.push('organizer: no glow after a miss');
+      const tw = { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: [''], cards: ['a', 'b'], extra: ['z'], tell: { z: 'Moshe told that, not A or B.' } }, tu = OBK.init(tw);
+      OBK.tap(tw, tu, 'card', tu.pool.indexOf('z'), { a: 'slot', k: 0 }); OBK.tap(tw, tu, 'card', tu.pool.indexOf('b'), { a: 'slot', k: 1 }); const tj = OBK.judge(tw, tu);
+      if (tj.ok || !/^Look again: Moshe told that/.test(tj.msg) || tu.at[0] !== -1 || tu.at[1] < 0) out.bad.push('organizer: a wrong card with a tell line did not teach with it (' + JSON.stringify(tj) + ')');
+      OBK.tap(w, u, 'card', u.pool.indexOf('a'), { a: 'slot', k: 0 }); if (/obk-pulse/.test(OBK.view(w, u, {}))) out.bad.push('organizer: the glow stays on after his next placement'); }
+    ['chain', 'compare', 'web', 'mountain', 'page'].forEach(sh => { const m = { type: 'organizer', shape: sh, cards: sh === 'compare' ? ['a', 'b', 'c', 'd'] : sh === 'mountain' ? ['a', 'b', 'c'] : ['a', 'b', 'c'] };
+      if (sh === 'compare') Object.assign(m, { cols: ['A', 'B'], rows: ['x', 'y'] }); if (sh === 'page') m.img = '🐝';
+      if (!(window.OB && OB.model && /cko-slot/.test(OB.model(m)))) out.bad.push('organizer: the ' + sh + ' picture did not draw on a learn card'); });
+    if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
+    if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
       evidence: [{ type: 'evidence', q: 'Which sentence shows Dovid was surprised?', p: ['Dovid walked to shul.', 'Dovid gasped.', 'He sat down.'], a: 1, look: 'how Dovid felt' }, ['sent', 0], [['sent', 1]]],
@@ -24,6 +58,13 @@ module.exports = async function (pg, shots) {
       order: [{ type: 'order', steps: ['Dovid saw paw prints.', 'He followed them.', 'He found Biscuit.'] }, null, 'seq'],
       map: [{ type: 'map', map: 'eretz', extra: ['arabia'], steps: [{ tap: 'lebanon', line: 'To the north is Lebanon.', say: 'Tap Lebanon.' }, { tap: 'egypt', line: 'To the southwest is Egypt.', say: 'Tap Egypt.' }] }, ['place', 'arabia'], 'gm'],
       timeline: [{ type: 'timeline', start: 'Start', end: 'Today', cards: ['Bavel', 'Persia', 'Greece'], open: 2, events: [['the first Churban', 0, 'Reread: Bavel did it.'], ['Koresh lets them go home', 1], ['Purim', 1]] }, null, 'tl'],
+      /* the organizer, one fixture per shape (all type 'organizer'; the keys only name the shape) */
+      organizer: [{ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.', 'The men wore their coats.'], show: [0], extra: ['It was Purim.'] }, null, 'org'],
+      orgCompare: [{ type: 'organizer', shape: 'compare', cols: ['Frogs', 'Both', 'Toads'], rows: ['Skin', 'Eggs'], cards: ['smooth and wet', 'need water or damp', 'bumpy and dry', 'in a jelly clump', 'laid in water', 'in long strings'] }, null, 'org'],
+      orgWeb: [{ type: 'organizer', shape: 'web', cards: ['Bees help plants', 'They carry pollen', 'They make seeds grow', 'They help fruit form'], extra: ['Bees can sting'] }, null, 'org'],
+      orgMountain: [{ type: 'organizer', shape: 'mountain', cards: ['Avi loses his siddur.', 'He looks everywhere.', 'Shloimy finds it in the car.', 'Avi says thank you.'] }, null, 'org'],
+      orgOneRow: [{ type: 'organizer', shape: 'compare', cols: ['Only the paper', 'Both', 'Only Avi'], rows: [''], cards: ['They walked for miles', 'They were out all night', 'They stayed put'], extra: ['They blew whistles', 'Moshe felt better'] }, null, 'org'],
+      orgPage: [{ type: 'organizer', shape: 'page', img: '🐝', cards: ['How Bees Help', 'A bee carries pollen to a flower.'] }, null, 'org'],
       label: [{ type: 'label', pic: 'plant', extra: ['trunk'], spots: [{ at: 'flower', tell: 'The flower makes the seeds.' }, { at: 'leaf' }, { at: 'roots', hint: 'Look under the ground.' }] }, null, 'lb'],
       fbar: [{ type: 'fbar', x: [1, 2], y: [3, 8] }, null, 'fb'],
       fbarCut: [{ type: 'fbar', cut: 4, a: 1, shape: 'pie' }, null, 'fb'], fbarEq: [{ type: 'fbar', eq: [1, 2], d: 4 }, null, 'fb'], fbarShade: [{ type: 'fbar', d: 6, a: 4 }, null, 'fb'] };
@@ -49,6 +90,12 @@ module.exports = async function (pg, shots) {
         if (d.x && s.rel !== wantRel) return click(Q('[data-obk=rel][data-k="' + wantRel + '"]')) ? 'rel' : 'no rel';
         if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; }
         return chk(); }
+      if (f[2] === 'org') { const n = d.cards.length, sh = {}; (d.show || []).forEach(i => { sh[i] = 1; }); const open = [...Array(n).keys()].filter(i => !sh[i]);
+        if (OBK.ready(d, s)) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+        const i = open.find(x => s.at[x] < 0), want = String(wrongOnce && !s.__w ? ((d.extra || []).length && i === open[0] ? d.extra[0] : d.cards[open[(open.indexOf(i) + 1) % open.length]]) : d.cards[i]);   /* the wrong try puts a decoy in the first box when there is one */
+        const fit = (j) => wrongOnce && !s.__w ? s.pool[j] === want && !s.used[j] : !s.used[j] && OBK.types.organizer.fits(d, s, j, i);
+        if (s.sel < 0 || !(wrongOnce && !s.__w ? s.pool[s.sel] === want : OBK.types.organizer.fits(d, s, s.sel, i))) { const j = s.pool.findIndex((x, jj) => fit(jj)); return click(Q('.cka-card[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; }
+        return click(Q('.cko-slot[data-obk=slot][data-k="' + i + '"]')) ? 'slot' : 'no slot'; }
       if (f[2] === 'lb') { const i = d.spots.findIndex((x, ii) => s.at[ii] == null), j = s.pool.findIndex((x, jj) => x.i === i && !s.used[jj]); if (s.sel !== j) return click(Q('.cka-lbt[data-obk=lab][data-k="' + j + '"]')) ? 'label' : 'no label';
         if (wrongOnce && !s.__w) { s.__w = 1; const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); return click(Q('.cka-lbp[data-obk=spot][data-k="' + o + '"]')) ? 'wrong' : 'no spot'; }
         return click(Q('.cka-lbp[data-obk=spot][data-k="' + i + '"]')) ? 'spot' : 'no spot'; }
@@ -67,6 +114,9 @@ module.exports = async function (pg, shots) {
                     { do: ['order', 'cloze'], your: ['combine', 'evidence', 'dictation', 'parts', 'storymap'], wrongAt: { your0: 1, your1: 1 } },
                     { do: ['map', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['timeline', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
+                    { do: ['organizer', 'cloze'], your: ['orgCompare', 'order', 'orgWeb', 'evidence', 'orgMountain'], wrongAt: { do0: 1, your2: 1, your4: 1 } },
+                    { do: ['orgPage', 'cloze'], your: ['orgWeb', 'combine', 'organizer', 'parts', 'orgCompare'], wrongAt: { your0: 1, your4: 1 } },
+                    { do: ['orgOneRow', 'cloze'], your: ['orgMountain', 'order', 'orgPage', 'evidence', 'organizer'], wrongAt: { do0: 1, your0: 1 } } ,
                     { do: ['cloze', 'label'], your: ['order', 'label', 'evidence', 'combine', 'parts'], wrongAt: { do1: 1, your1: 1 } },
                     { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
                     { do: ['fbarCut', 'cloze'], your: ['fbarEq', 'order', 'fbarShade', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } } ];
@@ -82,10 +132,15 @@ module.exports = async function (pg, shots) {
             if (document.documentElement.scrollWidth > innerWidth + 1) { err = d.type + ': scrolls sideways at ' + innerWidth + ' px'; break; }
             const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
             if (small.length) { err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ')'; break; }
-            if (window.__ckaShotsOn && !(window.__ckaShot || {})[d.type]) { (window.__ckaShot = window.__ckaShot || {})[d.type] = 1; out.shots.push(d.type); window.__ckaWait = d.type; for (let w = 0; w < 100 && window.__ckaWait; w++) await sleep(30); } }
-          const wrong = !!plan.wrongAt[st + k.i] && !k.s.__w; const before = k.s.misses;
-          const a = step(d, k.s, wrong);
+          if (d.type === 'organizer') out.shapes = Object.assign(out.shapes || {}, { [d.shape]: 1 });
+            const shotKey = d.type === 'organizer' ? 'organizer-' + d.shape : d.type;
+            if (window.__ckaShotsOn && !(window.__ckaShot || {})[shotKey]) { (window.__ckaShot = window.__ckaShot || {})[shotKey] = 1; out.shots.push(shotKey); window.__ckaWait = shotKey; for (let w = 0; w < 100 && window.__ckaWait; w++) await sleep(30); } }
+          const wrong = !!plan.wrongAt[st + k.i] && !k.s.__w;
+          const s0 = k.s, a = step(d, k.s, wrong);   /* s0: this activity's own state (after a finishing tap the player may already show the next one) */
+          if (d.type === 'organizer' && !plan.wrongAt[key] && s0.misses) { err = 'organizer ' + d.shape + ': a right answer was marked wrong'; break; }
+          if (d.type === 'organizer' && k.s === s0 && OBK.ready(d, s0) && document.documentElement.scrollWidth > innerWidth + 1) { err = 'organizer ' + d.shape + ': the filled chart scrolls sideways at ' + innerWidth + ' px'; break; }
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }
+          if (a === 'wrong' && d.type === 'organizer') { await sleep(10); if (!app.querySelector('.cko .obk-pulse, .cko-pool .obk-pulse')) { err = 'organizer ' + d.shape + ': no glow on the right card or box after a miss'; break; } }
           if (a === 'wrong') { await sleep(10); const msg = (Q('.ob-soft') || {}).textContent || k.s.msg || ''; if (!/look|read|does it make sense|try/i.test(msg)) err = d.type + ': a miss must say what to do next (got "' + msg + '")'; if (err) break; }
           await sleep(3); continue; }
         if (st !== 'q') { const opt2 = Q('[data-ob=rpick]:not([disabled])'); if (opt2) { const q = p.ob.bite.ready[p.ob.ri]; click(Q('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]')); await sleep(3); continue; }
@@ -99,8 +154,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'fbar'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'fbar'].filter(k => !r.kinds[k]);
+  const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture and fraction bars play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page) and fraction bars play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
