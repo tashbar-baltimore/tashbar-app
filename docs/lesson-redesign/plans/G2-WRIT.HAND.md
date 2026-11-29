@@ -95,4 +95,7 @@ Scores: goal 4, method 4, progression 3, thinking 3, mistakes 4, age fit 4, taug
 3. Try it 2 claimed to rebuild Ari's card but used the neat card's words, and "letsme" could be ruled out by counting tiles. Done: "Build the neat card again"; every twin fills one tile.
 4. Tail letters were never practised by him (check question: pond). Done: Try it 1 is now "Tap every tail letter".
 - Optional taken: "In our writing" is in the Who's right question itself.
-Because round 3 still scored four points at 3 (progression, thinking, taught then asked, correct), the ship rule is not met: the pull request carries the label hold and one HOS QUESTION line (A9). No 4th review round.
+Round 3 left four points at 3 (progression, thinking, taught then asked, correct) and none below 3, with no wrong answer. Under the loosened ship rule (master prompt 4.1, HoS 2026-11-29) the pull request goes in WITHOUT hold and lists the 3s; the HoS sends back from the Flyby what he does not like. No 4th review round.
+
+## Takeover (2026-11-29, session_01A28b32R7TvgSnuWDfUuEWw)
+The row went stale after round 3 (3+ hours, no pull request). Carried on from claude/work-G2-WRIT.HAND-1: merged main (the new screen layout), played it again to mastered at 1366x768 and 390x844 with 0 page errors, fresh pictures, bored-boy test.
