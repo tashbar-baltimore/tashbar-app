@@ -1,5 +1,5 @@
 /* coins (src/CoreKitActs.html, KIT-WISHLIST line 11): make an amount with drawn coins (and a dollar bill) inside the REAL One Bite player, by tap only,
-   as a TEST- boy. Plain, fewest-coins and dollar amounts play to "mastered"; a wrong Check is a miss that says what to look at; the right amount with
+   as a TEST- boy. Plain, fewest-coins and dollar amounts play to "mastered"; a wrong Check is a miss that says what to look at (no totals), and two show the answer; the purse takes 20 and says when it is full; the right amount with
    too many coins (fewest) is a soft nudge, not a miss; the How line counts on to THIS amount; bad data is refused. No sideways scroll, every control
    44 px or more. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
 module.exports = async function (pg) {
@@ -8,13 +8,29 @@ module.exports = async function (pg) {
     const out = { bad: [], seen: {}, did: {} }, sleep = ms => new Promise(x => setTimeout(x, ms)), step = (0, eval)('(' + stepSrc + ')');
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
     if (!OBK.types.coins) { out.bad.push('coins did not join the Activity Kit'); return out; }
-    [{ type: 'coins', total: 0 }, { type: 'coins', total: 501 }, { type: 'coins', total: 7, coins: ['x'] }, { type: 'coins', total: 3, coins: ['n', 'd'] }, { type: 'coins', total: 99, coins: ['p'] }]
+    [{ type: 'coins', total: 0 }, { type: 'coins', total: 501 }, { type: 'coins', total: 7, coins: ['x'] }, { type: 'coins', total: 3, coins: ['n', 'd'] }, { type: 'coins', total: 99, coins: ['p'] },
+     { type: 'coins', total: 50, coins: ['q', 'q'] }, { type: 'coins', total: 50, fewest: 'yes' }]
       .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('bad data was not refused: ' + JSON.stringify(d)); });
     const C = [{ type: 'coins', total: 41 }, { type: 'coins', total: 65, fewest: true }, { type: 'coins', total: 135 }];
     C.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
     if (!/25¢, 35¢, 40¢, 41¢/.test(OBK.how(C[0]))) out.bad.push('the How line does not count on to 41¢ (got "' + OBK.how(C[0]) + '")');
     { const d = C[1], s = OBK.init(d); ['d', 'd', 'd', 'd', 'd', 'd', 'n'].forEach(k => OBK.tap(d, s, 'add', k)); const j = OBK.judge(d, s);
-      if (j.ok || !j.soft || !/look/i.test(j.msg)) out.bad.push('65¢ with 7 coins (fewest) must be a soft nudge, not right and not a miss'); else out.did.soft = 1; }
+      if (j.ok || !j.soft || !/look/i.test(j.msg)) out.bad.push('65¢ with 7 coins (fewest) must be a soft nudge, not right and not a miss'); else out.did.soft = 1;
+      const j2 = OBK.judge(d, s), j3 = OBK.judge(d, s);   /* never stuck: the 2nd nudge names the count, the 3rd counts as a miss and names the coins */
+      if (!j2.soft || !/4 coins/.test(j2.msg) || j3.soft || j3.ok || !/quarter, quarter, dime, nickel/.test(j3.msg)) out.bad.push('fewest: the nudges do not step down to the answer (' + [j2.msg, j3.msg].join(' | ') + ')'); }
+    /* a wrong amount: no totals in the message (counting is his job) */
+    { const d = C[0], s = OBK.init(d); OBK.tap(d, s, 'add', 'q'); const lo = OBK.judge(d, s); OBK.tap(d, s, 'add', 'q'); const hi = OBK.judge(d, s);
+      if (/\d/.test(lo.msg + hi.msg) || !/not enough/.test(lo.msg) || !/too much/.test(hi.msg)) out.bad.push('wrong-amount messages must say too much / not enough without numbers (' + lo.msg + ' | ' + hi.msg + ')');
+      OBK.tap(d, s, 'rm', '1'); if (s.bag.length !== 1) out.bad.push('tapping a coin in the purse did not take it out'); }
+    /* the purse holds 20 and says so */
+    { const d = C[0], s = OBK.init(d); for (let i = 0; i < 21; i++) { s.msg = ''; OBK.tap(d, s, 'add', 'p'); } if (s.bag.length !== 20 || !/full/.test(s.msg)) out.bad.push('the 21st coin must not go in, and the purse must say it is full'); }
+    /* the fewest-coins count works for any coin set (no nickel), and solve() uses it */
+    { const d1 = { type: 'coins', total: 30, coins: ['q', 'd'] }, d2 = { type: 'coins', total: 30, coins: ['q', 'd', 'p'], fewest: true };
+      if (OBK.err(d1, 'B23')) out.bad.push('30¢ with quarters and dimes was refused: ' + OBK.err(d1, 'B23'));
+      const s2 = OBK.init(d2); OBK.solve(d2, s2); if (OBK.types.coins.fewest(d2) !== 3 || s2.bag.join('') !== 'ddd') out.bad.push('30¢ from q, d, p: the fewest is 3 dimes (got ' + s2.bag.join('') + ')'); }
+    /* hide:true leaves the values off the bank labels */
+    { const d = { type: 'coins', total: 41, hide: true }, s = OBK.init(d), h = OBK.view(d, s, {}); if (/¢/.test(h.replace(/aria-label="[^"]*"/g, ''))) out.bad.push('hide:true still shows coin values'); }
+    const T0 = (d, s) => s.bag.reduce((a, k) => a + ({ p: 1, n: 5, d: 10, q: 25, D: 100 })[k], 0);
     const app = document.getElementById('app'), FIX = 'MATH.PV.L03.02', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
     const base = { band: 'B23', pic: '🪙', today: 'Kit test lesson', why: 'Testing coins.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
     const cloze = { type: 'cloze', t: 'A dime is ___ cents.', o: ['10', '5'], a: '10' }, order = { type: 'order', steps: ['Quarters first.', 'Then dimes.', 'Then pennies.'] };
@@ -31,11 +47,15 @@ module.exports = async function (pg) {
             if (d.type === 'coins') { out.seen[d.total] = 1;
               if (document.documentElement.scrollWidth > innerWidth + 1) { err = 'coins: scrolls sideways at ' + innerWidth + ' px'; break; }
               const small = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && Math.min(b.width, b.height) < 44; });
-              if (small.length) { err = 'coins: a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; } } }
-          const w = d.type === 'coins' && st === 'do' && !s0.misses && s0.bag.length > 0 && !k.s.over, before = s0.misses, a = step(w);
+              if (small.length) { err = 'coins: a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
+              if (st === 'your' && /¢|\$/.test((app.querySelector('.obk-count') || {}).textContent || '')) { err = 'coins: practice shows the purse total (counting is his job)'; break; } } }
+          if (d.type === 'coins') { const bill = app.querySelector('.obk-pc.bill'); if (bill) { const b = bill.getBoundingClientRect(), g = bill.querySelector('svg').getBoundingClientRect(); if (g.width > b.width + 1) { err = 'coins: the dollar bill spills out of its place in the purse'; break; } out.did.bill = 1; } }
+          const w = d.type === 'coins' && st === 'do' && s0.misses < 2 && s0.bag.length > 0 && !k.s.over && T0(d, s0) !== d.total, before = s0.misses, cb = app.querySelector('.ob-foot [data-obk=check]:not([disabled])');
+          const a = w && before > 0 && cb ? (cb.click(), 'check') : step(w);   /* obkStep makes only the first wrong Check; the second is a plain Check */
           if (/^no |unknown/.test(a)) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; }
           if (w && a === 'check') { await sleep(10); if (s0.misses <= before) { err = 'coins: a wrong amount was not a miss'; break; }
-            if (!/look/i.test(s0.msg || '')) { err = 'coins: the miss does not say what to look at (got "' + s0.msg + '")'; break; } out.did.miss = 1; }
+            if (s0.solved) { if (T0(d, s0) !== d.total) { err = 'coins: after two misses the purse does not show the answer'; break; } out.did.solved = 1; }
+            else if (!/look/i.test(s0.msg || '')) { err = 'coins: the miss does not say what to look at (got "' + s0.msg + '")'; break; } out.did.miss = 1; }
           await sleep(3); continue; }
         if (st !== 'q') { const o = app.querySelector('[data-ob=rpick]:not([disabled])'); if (o) { const q = p.ob.bite.ready[p.ob.ri]; app.querySelector('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]').click(); await sleep(3); continue; }
           const go = app.querySelector('.ob-foot .ob-go'); if (!go) { err = st + ': no forward button'; break; } go.click(); await sleep(3); continue; }
@@ -48,7 +68,7 @@ module.exports = async function (pg) {
     return out;
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   r.bad.forEach(b => fails.push('coins: ' + b));
-  const missing = ['41', '65', '135'].filter(k => !r.seen[k]).concat(['miss', 'soft'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
+  const missing = ['41', '65', '135'].filter(k => !r.seen[k]).concat(['miss', 'soft', 'solved', 'bill'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
   if (missing.length) fails.push('coins: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('coins: make 41¢, 65¢ (fewest) and $1.35 with drawn coins and a bill, by tap to "mastered"; a wrong amount says what to look at; too many coins is a nudge; bad data refused');
   return { fails, oks };

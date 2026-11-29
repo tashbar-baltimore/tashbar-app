@@ -1218,35 +1218,48 @@
 
   /* ---------- coins: tap (or drag) coins into the purse to make an amount; drawn coins, not emoji (KIT-WISHLIST line 11, kit-4) ----------
      Ported from the 2026-11-22 start on branch claude/ob-kit-coins. {type:'coins', total:37, coins:['q','d','n','p'], fewest:false}; 'D' = a dollar bill. */
-const COIN={p:{v:1,name:'penny',r:19,fill:'#C8834A',ring:'#9A5B2B',t:'1¢'},n:{v:5,name:'nickel',r:21,fill:'#C9CDD3',ring:'#8D949E',t:'5¢'},d:{v:10,name:'dime',r:17,fill:'#D9DDE2',ring:'#8D949E',t:'10¢'},
-  q:{v:25,name:'quarter',r:24,fill:'#D2D6DB',ring:'#7E858F',t:'25¢'},D:{v:100,name:'dollar',bill:true,t:'$1'}};
-function coinArt(k,sz){ const c=COIN[k]; if(c.bill) return '<svg class="obk-coin" width="'+(sz*1.6).toFixed(0)+'" height="'+sz+'" viewBox="0 0 64 40" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="37" rx="4" fill="#CFE8C6" stroke="#4E8A3E" stroke-width="3"/><circle cx="32" cy="20" r="10" fill="none" stroke="#4E8A3E" stroke-width="2"/><text x="32" y="25" font-size="13" font-weight="900" text-anchor="middle" fill="#2F5E24">$1</text></svg>';
-  const r=c.r, w=(sz*r/24).toFixed(0); return '<svg class="obk-coin" width="'+w+'" height="'+w+'" viewBox="0 0 '+(2*r+4)+' '+(2*r+4)+'" aria-hidden="true"><circle cx="'+(r+2)+'" cy="'+(r+2)+'" r="'+r+'" fill="'+c.fill+'" stroke="'+c.ring+'" stroke-width="3"/><circle cx="'+(r+2)+'" cy="'+(r+2)+'" r="'+(r-5)+'" fill="none" stroke="'+c.ring+'" stroke-width="1" stroke-dasharray="2 2"/><text x="'+(r+2)+'" y="'+(r+2+r*0.3).toFixed(1)+'" font-size="'+(r*0.78).toFixed(1)+'" font-weight="900" text-anchor="middle" fill="#1F2A44">'+c.t+'</text></svg>'; }
+const COIN={p:{v:1,name:'penny',r:19,fill:'#C8834A',ring:'#8F552A',edge:'smooth'},n:{v:5,name:'nickel',r:21,fill:'#B9BEC6',ring:'#7D848E',edge:'smooth'},d:{v:10,name:'dime',r:17,fill:'#DDE1E6',ring:'#8D949E',edge:'reeded'},
+  q:{v:25,name:'quarter',r:24,fill:'#D3D7DC',ring:'#7E858F',edge:'reeded'},D:{v:100,name:'dollar',bill:true}};
+/* real-looking coins: true relative sizes, copper penny, smooth thick-rimmed nickel, reeded (ridged) dime and quarter; no value printed on the
+   coin (knowing a coin by its look and size IS the skill); the value is in the label under a bank coin unless the lesson hides it (hide:true) */
+function coinArt(k,sz){ const c=COIN[k]; if(c.bill) return '<svg class="obk-coin" width="'+(sz*1.6).toFixed(0)+'" height="'+sz+'" viewBox="0 0 64 40" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="37" rx="4" fill="#CFE8C6" stroke="#4E8A3E" stroke-width="3"/><rect x="7" y="7" width="50" height="26" rx="3" fill="none" stroke="#7BAF6B" stroke-width="1.5"/><ellipse cx="32" cy="20" rx="9" ry="10" fill="#B7D9AA" stroke="#4E8A3E" stroke-width="2"/></svg>';
+  const r=c.r, w=(sz*r/24).toFixed(0), m=r+2, rim=c.edge==='reeded'?'<circle cx="'+m+'" cy="'+m+'" r="'+(r-1)+'" fill="none" stroke="'+c.ring+'" stroke-width="3" stroke-dasharray="1.6 1.4"/>':'<circle cx="'+m+'" cy="'+m+'" r="'+(r-1.5)+'" fill="none" stroke="'+c.ring+'" stroke-width="'+(k==='n'?4:3)+'"/>';
+  return '<svg class="obk-coin" width="'+w+'" height="'+w+'" viewBox="0 0 '+(2*m)+' '+(2*m)+'" aria-hidden="true"><circle cx="'+m+'" cy="'+m+'" r="'+r+'" fill="'+c.fill+'"/>'+rim+
+    '<circle cx="'+m+'" cy="'+m+'" r="'+(r*0.55).toFixed(1)+'" fill="none" stroke="'+c.ring+'" stroke-width="1.2" opacity=".7"/><path d="M'+(m-r*0.25).toFixed(1)+' '+(m+r*0.25).toFixed(1)+' q'+(r*0.25).toFixed(1)+' '+(-r*0.5).toFixed(1)+' '+(r*0.5).toFixed(1)+' 0" fill="none" stroke="'+c.ring+'" stroke-width="1.4" opacity=".8"/></svg>'; }
 function money(c){ return c<100?c+'¢':'$'+(c/100).toFixed(2); }
-function moneySay(c){ return c<100?c+' cents':(c%100?'$'+(c/100).toFixed(2):(c/100)+(c===100?' dollar':' dollars')); }
+function moneySay(c){ if(c<100) return c+(c===1?' cent':' cents'); const D=Math.floor(c/100), C=c%100; return D+(D===1?' dollar':' dollars')+(C?' and '+C+(C===1?' cent':' cents'):''); }
+function coinBest(d){ const ks=T.coins.kinds(d), best=[[]]; for(let c=1;c<=d.total;c++){ let b=null; ks.forEach(k=>{ const v=COIN[k].v; if(v<=c&&best[c-v]&&(!b||best[c-v].length+1<b.length)) b=best[c-v].concat(k); }); best[c]=b; }
+  return best[d.total] ? best[d.total].slice().sort((x,y)=>COIN[y].v-COIN[x].v) : null; }   /* the fewest coins for this amount and coin set (any set, not only the biggest-first trick) */
 T.coins={ check:true,
-  kinds(d){ return (isArr(d.coins)?d.coins:(d.total>=100?['D','q','d','n','p']:['q','d','n','p'])).filter(k=>COIN[k]); },
-  fewest(d){ let r=d.total, n=0; T.coins.kinds(d).map(k=>COIN[k].v).sort((a,b)=>b-a).forEach(v=>{ n+=Math.floor(r/v); r%=v; }); return r?Infinity:n; },
+  kinds(d){ return (isArr(d.coins)?d.coins:(d.total>=100?['D','q','d','n','p']:['q','d','n','p'])).filter(k=>COIN[k]).sort((a,b)=>COIN[b].v-COIN[a].v); },
+  fewest(d){ const b=coinBest(d); return b?b.length:Infinity; },
   err(d){ if(!num(d.total)||d.total<1||d.total>500||d.total%1) return 'total must be whole cents from 1 to 500 ($5.00)';
     if(d.coins!=null&&(!isArr(d.coins)||!d.coins.length||d.coins.some(k=>!COIN[k]))) return "coins must be a list of 'p','n','d','q','D' (penny, nickel, dime, quarter, dollar)";
-    const vs=T.coins.kinds(d).map(k=>COIN[k].v), ok=[true]; for(let c=1;c<=d.total;c++) ok[c]=vs.some(v=>v<=c&&ok[c-v]); if(!ok[d.total]) return 'that amount cannot be made with those coins';
+    if(isArr(d.coins)&&new Set(d.coins).size!==d.coins.length) return 'coins may not repeat';
+    if(d.fewest!=null&&typeof d.fewest!=='boolean') return 'fewest is true or false';
+    if(d.hide!=null&&typeof d.hide!=='boolean') return 'hide is true or false';
+    if(!coinBest(d)) return 'that amount cannot be made with those coins';
     if(T.coins.fewest(d)>20) return 'that needs more than 20 coins: add bigger coins'; return ''; },
-  init(){ return {bag:[]}; },
+  init(){ return {bag:[],soft:0}; },
   sum(s){ return s.bag.reduce((a,k)=>a+COIN[k].v,0); },
-  say(d){ return 'Make '+moneySay(d.total)+(d.fewest?'. Use the fewest coins.':' with coins.'); },
-  how(d){ let r=d.total, run=0; const seq=[]; T.coins.kinds(d).sort((a,b)=>COIN[b].v-COIN[a].v).forEach(k=>{ while(COIN[k].v<=r&&seq.length<6){ r-=COIN[k].v; run+=COIN[k].v; seq.push(money(run)); } });
-    return 'Start with the biggest coin that fits. Then count on: '+seq.join(', ')+(r?' …':'')+'. Tap a coin in the purse to take it out.'; },   /* the count-on example is THIS amount */
+  say(d){ return 'Make '+moneySay(d.total)+(d.fewest?'. Use the fewest coins.':'.'); },
+  how(d){ const b=coinBest(d)||[]; let run=0; const seq=b.map(k=>money(run+=COIN[k].v));
+    return 'Start with the biggest coin that fits. Then count on: '+(seq.length>8?seq.slice(0,4).join(', ')+' … '+seq[seq.length-1]:seq.join(', '))+'. Tap a coin in the purse to take it out.'; },   /* counts on to THIS amount */
   label(d){ return 'Coins: make '+money(d.total)+(d.fewest?' (fewest)':''); },
   view(d,s,c){ const sz=c.k1?52:44, tot=T.coins.sum(s);
-    let h='<div class="obk-purse" data-obk-drop="purse" aria-label="the purse">'+(s.bag.length?s.bag.map((k,i)=>'<button class="obk-pc" data-obk="rm" data-k="'+i+'" aria-label="'+COIN[k].name+', tap to take it out">'+coinArt(k,36)+'</button>').join(''):'<span class="obk-note">The purse</span>')+'</div>';
+    let h='<div class="obk-purse" role="group" data-obk-drop="purse" aria-label="the purse, '+s.bag.length+(s.bag.length===1?' coin':' coins')+'">'+(s.bag.length?s.bag.map((k,i)=>'<button class="obk-pc'+(COIN[k].bill?' bill':'')+'" data-obk="rm" data-k="'+i+'" aria-label="'+COIN[k].name+', tap to take it out">'+coinArt(k,36)+'</button>').join(''):'<span class="obk-note">The purse</span>')+'</div>';
     h+='<p class="obk-count sm" aria-live="polite">'+(c.guided||s.over?'In the purse: '+money(tot):s.bag.length+(s.bag.length===1?' coin':' coins'))+'</p>';
-    return h+'<div class="obk-bank">'+T.coins.kinds(d).map(k=>'<button class="obk-cb" data-obk="add" data-k="'+k+'" data-obk-drag="add" aria-label="add a '+COIN[k].name+'">'+coinArt(k,sz)+'<span>'+COIN[k].name+'</span></button>').join('')+'</div>'; },
-  tap(d,s,a,k,drop){ if(a==='add'){ if(COIN[k]&&s.bag.length<20) s.bag.push(k); return; } if(a==='rm'){ s.bag.splice(+k,1); } },
+    return h+'<div class="obk-bank">'+T.coins.kinds(d).map(k=>'<button class="obk-cb" data-obk="add" data-k="'+k+'" data-obk-drag="add" aria-label="add a '+COIN[k].name+'">'+coinArt(k,sz)+'<span>'+COIN[k].name+(d.hide?'':' '+money(COIN[k].v))+'</span></button>').join('')+'</div>'; },
+  tap(d,s,a,k,drop){ if(a==='add'){ if(!COIN[k]) return; if(s.bag.length>=20){ s.msg='The purse is full. Take a coin out first.'; return; } s.bag.push(k); return; } if(a==='rm'){ s.bag.splice(+k,1); } },
   ready(d,s){ return s.bag.length>0; },
-  judge(d,s){ const t=T.coins.sum(s); if(t===d.total){ if(d.fewest&&s.bag.length>T.coins.fewest(d)) return {ok:false,soft:true,msg:'Yes, that makes '+money(t)+'! Now look: can a bigger coin take the place of small ones?'}; return {ok:true}; }
-    return {ok:false,msg:t>d.total?'Look: count your coins again. That is '+money(t)+', too much. Tap a coin to take it out.':'Look: count your coins again. That is '+money(t)+'. You need '+money(d.total-t)+' more.'}; },
-  solve(d,s){ let r=d.total; s.bag=[]; T.coins.kinds(d).sort((a,b)=>COIN[b].v-COIN[a].v).forEach(k=>{ while(COIN[k].v<=r){ s.bag.push(k); r-=COIN[k].v; } }); } };
-  CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:14px; font-weight:800; color:#5B6478; } .obk-coin{ display:block; }';
+  judge(d,s){ const t=T.coins.sum(s);
+    if(t===d.total){ const f=T.coins.fewest(d); if(d.fewest&&s.bag.length>f){ s.soft=(s.soft||0)+1;
+        if(s.soft<=2) return {ok:false,soft:true,msg:s.soft<2?'Yes, that is the right amount! Now look: can a bigger coin take the place of small ones?':'Look: it can be done with just '+f+' coins. Trade small coins for a bigger one.'};
+        return {ok:false,msg:'Look: the fewest is '+f+' coins: '+coinBest(d).map(k=>COIN[k].name).join(', ')+'.'}; }   /* never stuck: after two nudges it counts, and the answer comes */
+      return {ok:true}; }
+    return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your biggest coin, then take a coin out.':'Look: that is not enough yet. Count on from your biggest coin and add more.'}; },   /* no totals: counting is his job */
+  solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
+  CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:64px; } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:14px; font-weight:800; color:#5B6478; } .obk-coin{ display:block; }';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
