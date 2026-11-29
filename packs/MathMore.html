@@ -98,7 +98,7 @@ const x=nm(); return MX(`${x} cut a challah into ${b} equal pieces and ate ${a}.
 'MATH.FRAC.L04.01':{name:'Fraction Trail',
 how:['Cut the line from 0 to 1 into equal jumps.','If there are 4 equal jumps, each jump is 1/4.','The dot 3 jumps from 0 is at 3/4.'],
 gen(){ const b=PICK([2,3,4,6,8]), a=RI(1,b-1), k=RI(0,2);
-let line='0 ├'; for(let i=1;i<b;i++) line+='──'+(i===a&&k===0?'\u{1F534}':'┼'); line+='──┤ 1';
+const sg=b>=6?'─':'──'; let line='0 ├'; for(let i=1;i<b;i++) line+=sg+(i===a&&k===0?'\u{1F534}':'┼'); line+=sg+'┤ 1';
 if(k===0) return MX('Where is the red dot?', op(`${a}/${b}`,[`${a}/${b-1}`,`${a}/${b+1}`,`${b}/${a}`,`1/${b}`]), `Count the equal jumps from 0 to 1: that is the bottom. Count the jumps from 0 to the dot: that is the top.`, {picw:1,pic:line});
 if(k===1) return N('The line from 0 to 1 is cut into equal jumps. How many jumps?', b, 'Count the spaces between the marks, not the marks themselves.', {picw:1,pic:line});
 return MX('Each jump on this line is what fraction?', op(`1/${b}`,[`1/${b-1}`,`1/${b+1}`,`${b}/1`]), `Count the equal jumps from 0 to 1: that is the bottom. One jump is one of those parts.`, {picw:1,pic:line}); }},
