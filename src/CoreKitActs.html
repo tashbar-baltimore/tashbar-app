@@ -863,7 +863,7 @@
   function edFind(d) { var tk = edTok(d); return (d.fix || []).map(function (f) { var at = S(f && f.at), hit = [];
     tk.forEach(function (w, i) { if (w === at || edCore(w) === at) hit.push(i); }); return { hit: hit, i: hit[f && f.n != null ? f.n : 0] }; }); }
   function edShort(v) { return S(v).split(/[.!?]+/).every(function (q) { return q.trim().split(/\s+/).length <= 10; }); }
-  function edPut(w, at, to) { return w === at ? to : w.replace(at, to); }
+  function edPut(w, at, to) { return w === at ? to : w.replace(at, function () { return to; }); }
   T.edit = {
     err: function (d) { var tk = edTok(d);
       if (typeof d.t !== 'string' || tk.length < 3 || tk.length > 40) return 't must be a text of 3 to 40 words';
@@ -883,7 +883,8 @@
         if (!isArr(f.o) || f.o.length < 1 || f.o.length > 3) { e = nm + 'o must list 1 to 3 wrong choices'; return; }
         var os = {}; os[S(f.to)] = 1; f.o.forEach(function (x) { var k = S(x).trim(); if (!e && (!k || os[k] || k !== S(x))) e = nm + 'choice "' + S(x) + '" is empty, twice, the same as to, or has spaces around it'; os[k] = 1; });
         if (!e && f.why != null && (!S(f.why).trim() || !edShort(f.why))) e = nm + 'why must be a short line (10 words or fewer per sentence)';
-        if (!e && f.hint != null && (!S(f.hint).trim() || !edShort(f.hint))) e = nm + 'hint must be a short line (10 words or fewer per sentence)'; });
+        if (!e && f.hint != null && (!S(f.hint).trim() || !edShort(f.hint))) e = nm + 'hint must be a short line (10 words or fewer per sentence)';
+        if (!e && f.hint != null && S(f.hint).toLowerCase().split(/[^a-z0-9']+/).indexOf(edCore(S(f.to)).toLowerCase()) >= 0) e = nm + 'hint must not say the answer (' + edCore(S(f.to)) + '): name the rule'; });
       return e; },
     opts: function (d) { var o = []; (d.fix || []).forEach(function (f) { var t = [S(f.to)].concat((f.o || []).map(S)); if (t.length > o.length) o = t; }); return o; },   /* the choices he sees at once: the biggest tray */
     init: function (d) { return { ch: (d.fix || []).map(function (f) { return shufNot([S(f.to)].concat((f.o || []).map(S))); }), done: {}, off: {}, sel: -1, bad: -1, badO: -1, last: -1, mw: 0, mf: 0 }; },   /* mw: word misses since his last fix; mf: wrong choices in the open tray */
@@ -915,12 +916,15 @@
         if (o === S(fx.to)) { s.done[s.sel] = 1; s.last = s.sel; s.sel = -1; s.badO = -1; s.mw = 0; s.mf = 0; return Object.keys(s.done).length >= n ? 'ok' : undefined; }
         if ((s.off[s.sel] || {})[+k]) return; (s.off[s.sel] = s.off[s.sel] || {})[+k] = 1; s.badO = +k; s.mf++;   /* a choice he got wrong fades out: he never repeats it */
         s.msg = '“' + o + '” does not fit here. ' + (fx.hint ? fx.hint + ' ' : '') + 'Try again.'; return 'bump'; } },
+    /* on a short screen the tray may open below the fold: bring it into view (only when it is not already seen) */
+    mount: function (root) { var t = root && root.querySelector && root.querySelector('.cke-tray'); if (!t || !t.scrollIntoView) return; var r = t.getBoundingClientRect(), f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect(), bot = fr && fr.top > 0 && fr.top < W.innerHeight ? fr.top : W.innerHeight;
+      if (r.bottom > bot - 4) t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); },
     solve: function (d, s) { d.fix.forEach(function (f, i) { s.done[i] = 1; }); s.sel = -1; s.bad = -1; s.badO = -1; }
   };
   CSS += '.cke-txt{direction:ltr;max-width:720px;margin:4px auto 0;padding:14px 16px;border-radius:14px;background:#FFFDF6;border:3px solid #1F2A44;font-size:24px;line-height:1.9;color:#1F2A44;text-align:left}' +
     '.cke-w{all:unset;box-sizing:border-box;display:inline-block;min-height:44px;min-width:44px;padding:0 3px;margin:0 -1px;border-radius:10px;border:2px solid transparent;line-height:40px;text-align:center;cursor:pointer;font-weight:600;vertical-align:middle}' +
     '@media (hover:hover){button.cke-w:hover{background:#FFF1D6;border-color:#EAD9AE}}button.cke-w:focus-visible{outline:3px solid #3B6FD8}' +
-    '.cke-w.sel{background:#3B6FD8;color:#fff;border-color:#23488F}.cke-w[disabled]{cursor:default}' +
+    'button.cke-w.obk-pulse{border-color:#E0AE4F;background:#FFF1C9;box-shadow:0 0 0 3px #E0AE4F}.cke-w.sel{background:#3B6FD8;color:#fff;border-color:#23488F}.cke-w[disabled]{cursor:default}' +
     '.cke-w.fixed{cursor:default;background:#DDF4E6;border-color:#7CC59A;color:#14532D;font-weight:800;line-height:1.1;padding:2px 8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}' +
     '.cke-w.fixed s{font-size:14px;font-weight:600;color:#9A3A2B;text-decoration-thickness:2px}' +
     '.cke-tray{margin:10px auto 0;max-width:720px;padding:10px 12px;border-radius:14px;background:#EAF1FF;border:2px solid #B9CCF2}.cke-tray .cka-lbt{font-size:20px;min-width:96px}.cke-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.cke-bar .obk-note{margin:0}.cke-bar .obk-hear{min-height:48px;padding:6px 16px;font-size:18px}.cke-tray .cka-lbt.off{opacity:.4;cursor:default;text-decoration:line-through}.cke-tray .obk-note{margin:0 0 6px}' +
