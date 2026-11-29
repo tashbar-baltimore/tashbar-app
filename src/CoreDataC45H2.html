@@ -700,7 +700,7 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
      Board row R4, batch 3. LEARN card 1 keeps the 3 readings of the passage; then the boy builds one fluency skill. Show me stays on its cold passage. */
   function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; f(b, b.do, b.your); delete b.do; delete b.your; delete b.ready;
     (b.learn || []).forEach(function (c) { if (c && c.act) delete c.act.why; }); }
-  function R3(D, w) { return { t: 'Read it *3 times*: listen, read along, then alone.', act: D[0] }; }
+  function R3(D) { return { t: 'Three readings make you *smooth*. Start here.', act: D[0] }; }
 
   NL('READ.FLU.L06.11', function (b, D, Y) {
     b.hook = { kind: 'challenge', pic: '✉️', t: 'One sentence in the letter has more than forty words.', q: 'How do good readers read a long sentence?',
