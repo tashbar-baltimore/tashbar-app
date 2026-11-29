@@ -188,7 +188,7 @@ function head(d,title,sayTxt){ const T=window.TLK; if(T) return '<div class="ob-
   '<button class="ob-say" data-ob="say" data-text="'+sayAttr(sayTxt||title)+'" aria-label="Read it to me">🔊</button><button class="ob-aa" data-ob="font" aria-label="Easy-read letters" title="Easy-read letters">Aa</button></div>'; }
 function shell(d,inner,btn,sayTxt,extra){ const p=A.play, b=p.ob.bite;
   return '<div class="ob ob-'+b.band+(b.nf?' ob-nf':'')+'" data-dot="'+d+'">'+head(d,b.title,sayTxt)+'<main class="ob-main">'+inner+'</main>'+
-  (btn?'<footer class="ob-foot">'+(extra||'')+btn+'</footer>':'')+'</div>'; }
+  (btn||extra?'<footer class="ob-foot">'+(extra||'')+(btn||'')+'</footer>':'')+'</div>'; }
 
 /* ---------- screens before the questions ---------- */
 function vToday(p){ const b=p.ob.bite;
@@ -417,20 +417,22 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
   const words=sayWords(OBK.say(d));
   const showHow=guided||s.help||s.misses>0||s.over;
-  const how=showHow?'<div class="obk-how"><b>HOW TO DO IT</b><p>'+(nf?K(OBK.how(d)):E(OBK.how(d)))+'</p></div>':'<button class="ob-peek" data-obk="help">👀 Need help?</button>';
+  const how=showHow?'<div class="obk-how"><b>HOW TO DO IT</b><p>'+(nf?K(OBK.how(d)):E(OBK.how(d)))+'</p></div>':'', peek=showHow||s.over?'':'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Need help?</button>';
   let fb='';
   if(s.phase==='why') fb='<div class="obk-why"><p class="ob-good">'+E(s.cheer||'Right!')+'</p><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   else if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
   else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-  const inner='<div class="obk-top"><div class="ob-tag">'+tag+'</div>'+stars+'</div>'+(d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'')+
-    (d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<h2 class="ob-q obk-say">'+words+'</h2>'+how+
-    '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+fb;
+  /* screen layout (HoS 2026-11-29: "clearly defined places"): READ = one card (picture, question, How to do it); DO = the work mat (the activity and what he gets back) */
+  const inner='<div class="obk-top"><div class="ob-tag">'+tag+'</div>'+stars+'</div><div class="ob-zones">'+
+    '<section class="ob-read" aria-label="Read">'+(d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'')+
+    (d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<h2 class="ob-q obk-say">'+words+'</h2>'+how+'</section>'+
+    '<section class="ob-do" aria-label="Do"><div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+fb+'</section></div>';
   let btn='';
   if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
     btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(lastDo?'Your turn':endYour?(!nf&&kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
   else if(OBK.isCheck(d)&&s.phase!=='why') btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
-  return shell(dot,inner,btn,kitSay(d)); }
+  return shell(dot,inner,btn,kitSay(d),peek); }
 function vWiggle(p){ const M=['Stand up! Reach up high. Touch your toes. Sit down.','Clap 5 times: 1, 2, 3, 4, 5!','Wiggle your fingers. Shake your hands. Ready!','Hop 3 times in place. Now sit and get ready.'];
   let h=0; String(p.id).split('').forEach(ch=>{ h=(h*31+ch.charCodeAt(0))%997; }); const t=M[h%M.length];
   const inner='<div class="ob-tag">🧍 WIGGLE BREAK</div><div class="ob-bigpic" aria-hidden="true">🤸</div>'+model({type:'move',t})+'<p class="ob-why">Your body is ready. Now your turn!</p>';
@@ -462,8 +464,8 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
   let body='', btn='', sayT='';
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-    body='<div class="ob-cardcols"><div class="ob-cardtxt">'+(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+(d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<h2 class="ob-q obk-say">'+sayWords(OBK.say(d))+'</h2>'+
-      '<div class="obk-how"><b>HOW TO DO IT</b><p>'+K(OBK.how(d))+'</p></div>'+fb+'</div><div class="ob-cardact"><div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div>';
+    body='<div class="ob-cardcols ob-zones"><div class="ob-cardtxt ob-read">'+(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+(d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<h2 class="ob-q obk-say">'+sayWords(OBK.say(d))+'</h2>'+
+      '<div class="obk-how"><b>HOW TO DO IT</b><p>'+K(OBK.how(d))+'</p></div>'+fb+'</div><div class="ob-cardact ob-do"><div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div>';
     if(s.over) btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+goTxt+'</button>';
     else if(OBK.isCheck(d)) btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
     sayT=(c.t?c.t+' ':'')+OBK.say(d); }
@@ -592,6 +594,28 @@ body.ob-dys .ob-today, body.ob-dys .ob-q, body.ob-dys .play.ob-play .qtext{ font
 .ob-card{ background:#fff; border:2px solid #FF7A3D; border-radius:22px; padding:18px; display:flex; flex-direction:column; gap:14px; box-shadow:0 8px 22px rgba(255,122,61,.15); animation:obIn .35s ease; }
 .ob-lt{ font-size:calc(var(--fs) * 1.2); line-height:1.5; margin:0; font-weight:700; color:#1F2A44; }
 .ob-card .obk-how{ margin:0; }
+/* ---------- screen layout (HoS 2026-11-29): every screen has clear places that never move.
+   TOP bar: where he is, money, Read it to me. READ: one white card (picture, question, How to do it). DO: the blue work mat (the activity, what he gets back).
+   BOTTOM bar: Need help and Check. Phone: READ on top, DO under it. Chromebook (BigWork.html): READ left, DO right, the same height, filling the screen. ---------- */
+.ob-zones{ display:flex; flex-direction:column; gap:14px; }
+.ob-read{ background:#fff; border:2px solid #E4DED2; border-radius:20px; padding:16px 18px; display:flex; flex-direction:column; gap:12px; min-width:0; box-shadow:0 2px 0 #E4DED2; }
+.ob-read > .ob-bigpic{ margin:0; } .ob-read > .obk-how{ margin:0; }
+.ob-do{ background:#EEF3FB; border:2px solid #D3DEF2; border-radius:20px; padding:16px; display:flex; flex-direction:column; justify-content:center; gap:12px; min-width:0; min-height:180px; }
+.ob-do > .obk{ margin:0; } .ob-do > .obk-msg,.ob-do > .obk-why{ margin:0; text-align:center; }
+.ob-card .ob-cardtxt.ob-read{ border:0; box-shadow:none; padding:0; background:none; }   /* a learn card is already the white READ card */
+.ob-card .ob-cardact.ob-do{ min-height:0; }
+.ob-foot .ob-help{ flex:none; }
+/* How to do it, easy to read (HoS 2026-11-29: "very small ... hard to read"): bigger, darker letters, roomy steps, the heading on one line */
+body.ob-on .play.ob-play .qcard .how{ display:block !important; background:#FFFBEB !important; border:2px solid #F2D58A !important; border-radius:18px !important; padding:16px 20px !important; font-size:clamp(20px,1.2vw + 8px,24px) !important; line-height:1.5; color:#1F2A44; }
+body.ob-on .play.ob-play .qcard .how b{ display:inline-block !important; font-size:15px !important; letter-spacing:.08em; color:#8A6A10 !important; margin:0 8px 8px 0; }
+body.ob-on .play.ob-play .qcard .how :is(ol,ul){ margin:6px 0 0; padding-left:1.4em; } body.ob-on .play.ob-play .qcard .how li{ margin:0 0 10px; padding-left:4px; } body.ob-on .play.ob-play .qcard .how li::marker{ font-weight:900; color:#B45309; }
+body.ob-on .play.ob-play .qcard .how b{ white-space:nowrap; } body.ob-on .play.ob-play .qcard .how .htdh{ display:flex !important; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+/* HoS 2026-11-29 ("silly ... looks like a button"): word pictures on the check questions (a gift for "gave", a number block for "math") teach nothing and look tappable; only real models (dots, blocks) stay */
+body.ob-on .play.ob-play .pxrow .px:not(.pxm){ display:none !important; } body.ob-on .play.ob-play .pxrow:not(:has(.pxm)){ display:none !important; }
+.ob .obk-how{ font-size:calc(var(--fs) * .95); line-height:1.5; color:#1F2A44; } .ob .obk-how b{ margin-bottom:4px; }
+body.ob-on .play.ob-play .qcard:not(.bw-split){ display:flex; flex-direction:column; } body.ob-on .play.ob-play .qcard:not(.bw-split) > .qrow{ order:-2; } body.ob-on .play.ob-play .qcard:not(.bw-split) > :is(.pxrow,.tlpic,.rp,.akwe){ order:-1; }   /* phone: the question first, then How to do it */
+@media (min-width:900px){ .ob-zones{ display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:26px; align-items:stretch; } .ob-card .ob-zones.ob-cardcols{ align-items:stretch; } }
+
 .ob-whotag{ align-self:flex-start; font-weight:900; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#4C1D95; }
 .ob-whos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
 .ob-who{ display:flex; flex-direction:column; align-items:center; gap:6px; min-height:110px; padding:14px; border-radius:20px; border:3px solid #E4DED2; background:#FBFAF7; color:#1F2A44; cursor:pointer; font-family:inherit; font-size:var(--fs); }
