@@ -9,11 +9,13 @@ require('fs').mkdirSync(OUT, { recursive: true });
 (async () => {
   for (const [w, h, nm] of [[1366, 768, 'cb'], [390, 844, 'ph']]) {
     const { browser, pg, errs } = await S.kidPage({ width: w, height: h, pics: true, grade: GR });
+    await pg.waitForTimeout(6500); await pg.evaluate(() => { const g = document.getElementById('ycgate'); if (g) g.remove(); });
     if (process.env.SETUP) { try { await pg.evaluate(process.env.SETUP); } catch (e) { console.log('SETUP failed', String(e).slice(0, 200)); } }
     for (const id of IDS) {
       await pg.evaluate(() => { try { SHK.closeAll(); } catch (e) {} });
       const opened = await pg.evaluate(id => { if (id === 'home') { try { render(); } catch (e) {} return true; } return !!(window.SHK && SHK.go(id)); }, id);
       await pg.waitForTimeout(3200);   /* the flight (about 2 s) and the pictures */
+      await pg.evaluate(() => { const g = document.getElementById('ycgate'); if (g) g.remove(); document.querySelectorAll('.shk-fly').forEach(f => f.remove()); });   /* the sign-in Gate fly-through and any flight still fading */
       await pg.screenshot({ path: `${OUT}/${TAG}-${id}-${nm}.png` });
       const nonKit = await pg.evaluate(() => [...document.querySelectorAll('.shk-page button,.shk-pop button')].filter(b => b.offsetParent && !b.classList.contains('tlk')).map(b => b.outerHTML.slice(0, 80)));
       console.log(nm, id, 'opened:', opened, 'house/back:', JSON.stringify(await pg.evaluate(require('./overlap-home.js'))), 'x:', JSON.stringify(await pg.evaluate(require('./overlap.js'))), nonKit.length ? 'NOT KIT: ' + JSON.stringify(nonKit) : '');

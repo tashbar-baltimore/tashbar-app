@@ -53,7 +53,9 @@ function school() {
     const click = async sel => { const ok = await pg.evaluate(s => { const b = document.querySelector(s); if (!b) return false; b.click(); return true; }, sel); if (!ok) console.log('  (not found: ' + sel + ')'); await pg.waitForTimeout(900); return ok; };
     const steps = STEPS.split(',');
     if (steps.includes('home')) await shot('home');
-    if (steps.includes('today')) { await click('#sh-top [data-sh=area][data-v=today]'); await shot('today'); }
+    for (const a of ['students','today','curriculum','reports','school']) if (steps.includes(a)) { await click('#sh-top [data-sh=area][data-v=' + a + ']'); await pg.waitForTimeout(1500); await shot(a); await pg.evaluate(() => window.scrollTo(0, 900)); await shot(a + '-2'); await pg.evaluate(() => window.scrollTo(0, 0)); }
+    if (steps.includes('famall')) { await click('#sh-top [data-sh=area][data-v=school]'); await pg.waitForTimeout(800); await click('[data-sh=do][data-k=famall]'); await shot('famall'); await pg.evaluate(() => { const d = document.getElementById('sh-dlg'); if (d) d.remove(); }); }
+    if (steps.some(s => ['yc', 'assign', 'pick', 'bkt', 'acc', 'settings'].includes(s))) await click('#sh-top [data-sh=area][data-v=today]');
     if (steps.some(s => ['yc', 'assign', 'pick', 'bkt', 'acc', 'settings'].includes(s))) {
       await click('[data-sh=do][data-k=yc]') || await click('[data-yc=open]'); await pg.waitForTimeout(1500);
       if (steps.includes('yc')) { await shot('yc'); await pg.evaluate(() => { const d = document.querySelector('aside.drawer'); if (d) d.scrollTop = 99999; }); await shot('yc-end'); await pg.evaluate(() => { const d = document.querySelector('aside.drawer'); if (d) d.scrollTop = 0; }); }
