@@ -29,30 +29,30 @@
 ### L03.01 Inches and centimeters (`workshop`, built in batch 1)
 - **Hook** (`puzzle`, ruler picture: pencil from 1 to 7 inches): "Yaakov's pencil ends at the *7*. It starts at the 1." **Q:** "How long is his pencil?" **Guesses:** 7 inches / 6 inches / 8 inches. **Pay:** "*6 inches*! Count the spaces. Or slide it to *0*."
 - **Learn 1 (I do, picture):** "Line it up at *0*. Read the number at the *end*." Ruler picture: pencil from 0 to 6, red arrow on 6.
-- **Learn 2 (we do, `hop` land, the one hop of the unit's first two lessons):** "Each *inch* is one space. Count spaces, not lines." Ruler picture: eraser from 2 to 5. Act: "Dovi's eraser starts at the 2. It is 3 inches long." Say: "Where does the eraser *end*? Tap that number." How: "Hop one space for each inch: 3 spaces from the 2." (lands on 5)
-- **Learn 3 (we do, `blocks` 15):** "A *centimeter* is tiny. One small cube is 1 cm." Ruler picture in cm: pencil from 0 to 15. Act: "Yaakov's pencil is 15 cm long." Say: "Build 15 cm with rods and cubes." How: "A rod is 10 cm long. Then add 5 cubes: 1 cm each."
+- **Learn 2 (we do, `hop` land, the one hop of the unit's first two lessons):** "Each *inch* is one space. Count spaces, not lines." No picture (a picture would show the end). Line 0-8. Act: "Dovi's eraser starts at the 2. It is 3 inches long." Say: "Where does the eraser *end*? Tap that number." How: "Hop one space for each inch: 3 spaces from the 2." (lands on 5)
+- **Learn 3 (we do, `blocks` 13):** "A *centimeter* is tiny. One small cube is 1 cm." Ruler picture in cm (labels 0, 5, 10, 15, 20): a crayon from 0 to 13. Act: "How long is the crayon? Build it with cm rods and cubes." Say: "Read the ruler. Build the crayon with *cm* blocks." How: "A rod is 10 cm. A cube is 1 cm. Count the small marks after 10." He reads the ruler himself (13 is not printed), then builds the length from cm units.
 - **Learn 4 (move):** "Show *1 inch* and *1 centimeter* with your fingers." Move: "1 inch: the top of your thumb. 1 centimeter: your pinky nail!"
-- **Try 1 (`organizer` compare, real making):** "Yaakov measured one pencil with two rulers." Columns Inches / Centimeters; rows "One unit is" / "The pencil is"; cards bigger, smaller, 6, 15. Say: "Same pencil, two rulers. Fill in the chart." How: "Big units: fewer fit. Tiny units: more fit."
+- **Try 1 (`organizer` compare, real making):** "Yaakov measured one pencil with two rulers." Columns Inches / Centimeters; rows "One unit is" / "The pencil is"; cards bigger, smaller, 6, 15. Say: "Same pencil, two rulers. Fill in the chart." How: "Big inches: fewer fit. Tiny cm: more fit." (The 6 and 15 come from reasoning: the bigger unit gives the smaller number. That is the point of the screen.)
 - **Try 2 (`graph` line plot, real making, NEW kit kind):** "Rabbi Dayan's class measured 9 pencils." Title "Pencils in Rabbi Dayan's class (inches)"; marks 4, 5, 6, 7; the list 6, 5, 7, 6, 4, 6, 5, 7, 6 (1, 2, 4, 2). Say: "Show the pencils: one X for each one." How: "Find its inches on the line. Put one X above that number."
-- **Try 3 (`storymap`, real making):** "Give each thing a length that makes sense." Boxes: A paper clip / Yaakov's Chumash / The road to New York; cards 3 centimeters, 11 inches, 190 miles; extra 3 miles. Say: "Which length *makes sense*? Put each one on its thing." How: "Small things: centimeters or inches. Long roads: miles or kilometers."
+- **Try 3 (`storymap`, real making):** "Give each thing a length that makes sense." Boxes: A paper clip / Yaakov's Chumash / The road to New York; cards 3 centimeters, 11 inches, 190 miles; extra 3 miles. Say: "Which length *makes sense*? Put each one on its thing." How: "Small things: centimeters or inches. Long roads: miles."
 - **WAITING-KIT (`ruler`, added when the kind is DONE, as Try 1):** "Slide Yaakov's crayon to 0. How long is it?" (a crayon lying from 2 to 7 inches; he drags it to 0 and types 5).
 - **Done:** "You measure from *0*, in *inches* and *centimeters*."
 - Real making: blocks, organizer, graph, storymap (4). Capped: one hop. Judging: none. New kit kinds used: organizer, graph.
 
 ### L03.02 How much longer? (`case`, built in batch 1)
 - **Hook** (`mystery`, no buttons; ruler picture in cm: "before" 0-45, "now" 0-28): "Eli made a *45 cm* paper chain for the sukkah." **Q:** "Now it is only *28 cm*. How long is the missing piece?" **Pay (Done):** "The missing piece is *17 cm*. You found it by *subtracting*!"
-- **Learn 1 (we do, `barmodel` compare, NEW kit kind):** "*How much longer*? Line both up at 0." Ruler picture: Moshe 0-52, Avi 0-30. Act story: "Moshe's chain is 52 cm. Avi's chain is 30 cm. How much longer is Moshe's chain?" (picks Compare from Put together / Compare; 52 − 30 = 22). Say: "Build the bars. Find the *extra* part." How: "Moshe's bar is longer. The extra piece is how much longer."
-- **Learn 2 (I do, picture, number line 30-60, hops 36 → 40 → 50 → 54):** "*Count up*: 36 to 40 to 50 to 54. That is 18!"
-- **Learn 3 (we do, `blocks` 35):** "*Cut off* means take away. What is *left*?" Act: "Avi's chain is 50 cm. He cuts off 15 cm." Say: "Build the chain that is *left*." How: "50 − 10 = 40. Then 40 − 5 = 35."
+- **Learn 1 (I do, picture, number line 34-54 by 2s, hops 36 → 40 → 50 → 54):** "Shua's chain is 36 cm. Nissim's is 54. *Count up*: 4, then 10, then 4."
+- **Learn 2 (we do, `barmodel` compare, NEW kit kind):** "*How much longer*? Line both up at 0." Ruler picture: Moshe 0-52, Avi 0-30. Act story: "Moshe's chain is 52 cm. Avi's chain is 30 cm. How much longer is Moshe's chain?" (picks Compare from Put together / Compare; 52 − 30 = 22). Say: "Build the bars. Find the *extra* part." How: "Moshe's bar is longer. The extra piece is how much longer."
+- **Learn 3 (we do, `blocks` 35):** "*Cut off* means take away. What is *left*?" Act: "Avi's chain is 50 cm. He cuts off 15 cm." Say: "Build the chain that is *left*." How: "Start at 50. Take away 1 ten, then 5 ones. Build what is left." (Blocks start on an empty mat until the K1 `start` lands, so the take-away is in his head and the blocks show what is left; blocks is kept because the cm cube is the unit he met in .01, and no cutting kind exists yet.)
 - **Learn 4 (move):** "Show *how much longer* with your arms." Move: "One arm long, one arm short. Wiggle the extra part!"
-- **Try 1 (`storymap`, real making), clue 1:** "Rebbe cuts each chain to fit the sukkah door." Boxes 61 cm, cut off 27 / 74 cm, cut off 30 / 52 cm, cut off 16; cards 34 cm, 44 cm, 36 cm; extra 88 cm (the add-instead mistake). Say: "*Cut off* each chain. How much is *left*?" How: "Take away the cut. 61 − 20 = 41. Then 41 − 7 = 34."
+- **Try 1 (`storymap`, real making), clue 1:** "Rebbe cuts each chain to fit the sukkah door." Boxes 61 cm, cut off 27 / 74 cm, cut off 30 / 52 cm, cut off 16; cards 34 cm, 44 cm, 36 cm; extra 88 cm (the add-instead mistake). Say: "*Cut off* each chain. How much is *left*?" How: "Take away the cut. 83 − 27: 83 − 20 = 63. Then 63 − 7 = 56." (a worked example that is not on the screen)
 - **Try 2 (`findall`), clue 2:** "Which two chains are 12 cm apart?" 40 and 28, 35 and 23, 52 and 40, 61 and 50, 47 and 35, 30 and 12 (find the first, second, third and fifth). Say: "Tap every pair where one is *12 cm longer*." How: "Take the short one from the long one. 61 − 50 is only 11."
-- **Try 3 (`write`, real making, NEW kit kind), the case solved:** "Eli's chain was 45 cm. Now it is 28 cm." Starter "The missing piece is"; keys 17, and the unit (cm); trap 73 (added). Model: "The missing piece is 17 cm long." Say: "Solve the case! How long is the *missing piece*?" How: "Count up from 28 to 45. Or take 28 from 45."
+- **Try 3 (`write`, real making, NEW kit kind), the case solved:** "Eli's chain was 45 cm. Now it is 28 cm." Starter "The missing piece is"; keys 17, and the unit (cm); trap 73 (tip: "73 adds them. Take 28 away from 45."). Model: "The missing piece is 17 cm long." Say: "Solve the case! How long is the *missing piece*?" How: "Count up from 28 to 45. Or take 28 from 45."
 - **Done:** "You find *how much longer*: line up at 0, then *subtract*."
 - Real making: barmodel, blocks, storymap, write (4). Capped: no hop, order or tiles. Judging: findall only. New kit kinds used: barmodel, write.
 
 ### L03.03 Time to 5 minutes (`story`, batch 2, WAITING-KIT clock), planned
-- Hook `riddle` (clock, long hand on 3: 3 / 15 / 30 minutes). Learn: move (arm is the long hand), `clock` we do (set 4:15 for Mincha, digital time showing), picture: "just past 4" is still the 4 o'clock hour, `timeline` a.m. / p.m. of the day (Shacharis 7:35, recess 10:20, Mincha 1:45, supper 6:10). Try it: `clock` you do (7:35, time hidden) · `label`-style or `storymap` "the day's clocks" (long hand on 9 = :45) · `write` "When is Mincha?" (only if write is not in the lesson before: .02 has it, so this becomes a different kind). Real making: clock, timeline, storymap. No hop (none in .02 either, so it is allowed but not needed).
+- Hook `riddle` (clock, long hand on 3: 3 / 15 / 30 minutes). Learn: move (arm is the long hand), `clock` we do (set 4:15 for Mincha, digital time showing), picture: "just past 4" is still the 4 o'clock hour, `timeline` a.m. / p.m. of the day (Shacharis 7:35, recess 10:20, Mincha 1:45, supper 6:10). Try it: `clock` you do (7:35, time hidden) · `label` on a clock face (the hour hand, the minute hand, the 15-minute mark). Not storymap (it is in .01 and .02) and not write (it is in .02). The a.m./p.m. `timeline` stays in learn. Real making: clock, timeline, label. No hop (none in .02 either, so it is allowed but not needed).
 
 ### L03.04 Count money, make change (`mission`, batch 2, WAITING-KIT coins), planned
 - Hook `story` no buttons (the makolet shelf). Learn: chant (coin values), `coins` we do (make 41¢), picture: count biggest first. Try it: `coins` fewest (65¢) · `hop` count up by 5s from the price to 100 (the one hop of batch 2; .03 has none) · `barmodel` join for change (whole 100, part 65, ask the other part). Real making: coins, barmodel.
@@ -74,17 +74,45 @@
 **Pattern check against PATTERNS.md:** no frog hop in two lessons, no order strip, no tiles, no "Who's right?", no Mistake Detective, no guess hook in two lessons in a row. New kit kinds used: organizer, graph (.01), barmodel, write (.02).
 
 ## Read-aloud check (A3: a Grade 2 boy reading alone)
-Words a Grade 2 boy may stumble on, and what each gets: *inch*, *centimeter* (taught with the ruler picture the first time, key words); *Chumash*, *sukkah* (everyday frum words); *kilometers* (How line only, next to "long roads"); *organizer* and *line plot* do not appear on screen (the kit says "chart"; Try 2 says "Show the pencils"). No word-parts, no school words (identify, determine ...).
+Words a Grade 2 boy may stumble on, and what each gets: *inch*, *centimeter* (taught with the ruler picture the first time, key words); *Chumash*, *sukkah* (everyday frum words); *organizer* and *line plot* do not appear on screen (the kit says "chart"; Try 2 says "Show the pencils"). No word-parts, no school words (identify, determine ...).
 
 ## Which check question each part teaches
 **L03.01** (generator, three kinds):
 - "The arrow points to how many inches?" (a tape from 0, arrow on 1-3): learn 1 (line up at 0, read the end, red arrow), learn 2 (count spaces), hook (not starting at 0), Try 2 (reading inch marks on the line).
-- "Which unit is best for measuring a pencil / a paper clip?" (Centimeters / Kilometers / Miles): Try 3 (small things: centimeters; long roads: miles or kilometers), learn 3.
+- "Which unit is best for measuring a pencil / a paper clip?" (Centimeters / Kilometers / Miles): Try 3 (small things: centimeters; long roads: miles, so kilometers is out too), learn 3.
 - "Which is longer? 1 inch / 1 centimeter": learn 3 (a cm is tiny), learn 4 (thumb vs pinky nail), Try 1 (one unit is bigger / smaller; 6 inches = 15 cm).
-**L03.02** (two kinds, a from 30 to 90, b from 10 to a − 5, so most need a ten broken):
+**L03.02** (two kinds, a from 30 to 90, b from 10 to a − 5, so about half need a ten broken):
 - "One rope is a cm. Another is b cm. How many cm longer is the first?": learn 1 (bar model), learn 2 (count up across a ten), Try 2 (pairs 12 apart), Try 3 (45 − 28, a ten broken).
 - "x's string is a inches. He cuts off b inches. How long is it now?": learn 3 (cut off = take away), Try 1 (61 − 27 and 52 − 16 need a ten broken; 88 is the add trap).
 No check question is unfair. Note: the .01 "Which is longer?" item has two choices; that is fine.
 
 ## Fresh plan reviewer's verdict
-(below)
+Reviewer: fresh plan reviewer, 2026-11-29 (read only; checked against master prompt v4, DESIGN Round 2, PATTERNS, the PV sample, every GEN branch, the kit err/view code and the ruler drawing). Verdict: not ready until the required points were fixed.
+
+| Point | Score |
+|---|---|
+| Skill-true activities | 3 |
+| Real teaching method | 3 |
+| He produces (not judges) | 4 |
+| Visuals | 3 |
+| Variety inside lessons | 4 |
+| Variety across the unit | 3 |
+| Check questions fully taught | 4 |
+| Correctness of every number | 3 |
+| Kid-friendly language, frum life | 4 |
+| Gate will pass | 3 (not run by the reviewer) |
+
+**Required, and what was done**
+1. .01 learn 2 printed the answer (eraser 2-5 in the picture): the picture is gone; the hop line is the ruler (0-8).
+2. .01 learn 3 was place value, not centimeters: now he reads a crayon (0-13) on a cm ruler labelled by 5s, then builds it with cm rods and cubes; no number printed.
+3. .02 count-up line was labelled by 3s (30, 33, ...): now 34-54 by 2s, hops 36, 40, 50, 54 all on labels, tied to two chains, and it is the first card (I do before we do).
+4. .02 learn 3 help printed 35: now "Start at 50. Take away 1 ten, then 5 ones." The plan says why blocks stays.
+5. .02 Try 1 help solved slot 1: now a worked example not on the screen (83 − 27).
+6. Read-aloud: kilometers dropped; "units" became "Big inches ... tiny cm"; "difference" became "Take 28 away from 45".
+7. Routine: .03 Try 3 is fixed now as a `label` on a clock (not storymap, not write); blocks in .01 and .02 kept on purpose (the cm cube), stated above; the three move cards are three different body moves, and .04 has the chant.
+
+**Optional, decided**
+- .01 Try 3 (three lengths, one trap card): kept; he must judge the sense of a size. Passed to the lesson reviewer.
+- .02 case with clues: Try 1 and Try 2 practise the two moves the case needs (take away, count up); the case is solved only in Try 3.
+- write "17cm" with no space: checked in the lesson review.
+- .04 check question "1 quarters, 0 dimes": fixed with batch 2.
