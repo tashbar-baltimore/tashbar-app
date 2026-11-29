@@ -96,7 +96,7 @@ function model(m){ if(!m||typeof m!=='object') return '';
       if(o.n&&x2-x1>54) s+='<text x="'+((x1+x2)/2)+'" y="'+(y+17)+'" font-size="13" font-weight="700" text-anchor="middle" fill="#1F2A44">'+E(o.n)+'</text>'; });
     if(m.arrow!=null&&+m.arrow>=0&&+m.arrow<=to){ const x=sx(+m.arrow); s+='<path d="M'+(x-7)+' '+(ry-16)+' L'+(x+7)+' '+(ry-16)+' L'+x+' '+(ry-3)+' Z" fill="#D62E1F"/>'; }
     s+='<rect x="'+(pad-10)+'" y="'+ry+'" width="'+(W-2*pad+20)+'" height="44" rx="6" fill="#F7D24A" stroke="#B48A00" stroke-width="2"/>';
-    const minor=cm?1:0.5, lab=cm?(to>30?10:to>15?5:1):1, mid=cm&&lab>5?5:0;
+    const minor=1, lab=cm?(to>30?10:to>15?5:1):1, mid=cm&&lab>5?5:0;
     for(let v=0;v<=to+1e-9;v+=minor){ const x=sx(v), big=Math.abs(v/lab-Math.round(v/lab))<1e-9, md=!big&&mid&&v%mid===0; s+='<line x1="'+x+'" y1="'+ry+'" x2="'+x+'" y2="'+(ry+(big?18:md?13:8))+'" stroke="#3A2A00" stroke-width="'+(big?2:md?1.6:1)+'"/>';
       if(big) s+='<text x="'+x+'" y="'+(ry+36)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#3A2A00">'+v+'</text>'; }
     s+='<text x="'+(W-pad+6)+'" y="'+(ry+36)+'" font-size="13" font-weight="700" text-anchor="end" fill="#7A5A00">'+(cm?'cm':'inches')+'</text>';
