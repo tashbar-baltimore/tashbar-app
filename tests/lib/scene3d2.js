@@ -11,6 +11,12 @@ module.exports = async function (pg) {
   const fails = [], oks = [];
   const r = await pg.evaluate(async (stepSrc) => {
     const out = { bad: [], seen: {}, did: {} }, sleep = ms => new Promise(x => setTimeout(x, ms)), step = (0, eval)('(' + stepSrc + ')');
+    /* speech off while this test plays: the voice layer (VoicePro) makes a new audio element for every line spoken, and this test speaks
+       hundreds of lines in the one shared kid page; Chrome then refuses new media players and every later test logs that error.
+       It comes back on at the end, whatever happens. */
+    const ss = window.speechSynthesis, realSpeak = ss && ss.speak;
+    if (ss) ss.speak = function () {};
+    try {
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
     const T = OBK.types.scene3d; if (!T || !T.facts) { out.bad.push('scene3d has no solids (facts)'); return out; }
     /* 1. the facts, as drawn */
@@ -113,6 +119,7 @@ module.exports = async function (pg) {
       if (e) out.bad.push('learn card lesson: ' + e); }
     if (keep) ONE_BITE[FIX] = keep; else delete ONE_BITE[FIX]; window.OB_LIVE = prev; A.overlay = null; A.play = null; A.view = 'hub'; render();
     return out;
+    } finally { if (ss) ss.speak = realSpeak; }
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   r.bad.forEach(b => fails.push('scene3d part 2: ' + b));
   if (!r.bad.length) { const missing = ['cube:faces', 'cube:vertices', 'pyramid:faces', 'pyramid:vertices', 'pyramid:unfold', 'cylinder:faces', 'cylinder:unfold', 'cone:faces', 'sphere:explore', 'cone:explore:learn'].filter(k => !r.seen[k])
