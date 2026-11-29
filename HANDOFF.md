@@ -13,5 +13,8 @@ Plan (graph): he BUILDS the graph from data, then the graph is the picture.
 - Real lessons: MATH.STAT.L03.01 / L04.01 / L05.01 (src/OneBiteDataMath*.html) — pick one where a do/your item asks him to read a graph he never built.
 - 1366x768 + 390 px, 44 px targets, read-aloud, How, bad data refused and named, tests at both sizes; pictures; fresh review; one kind per PR.
 
-Done: nothing yet (plan only).
-Next: read MATH.STAT lessons + the lplot/table models in src/OneBite.html (MODELS2), then build T.graph.
+Done: T.graph in src/CoreKitActs.html (bar, picture, line plot; table/tally/list source beside the graph; tap the level; tell lines;
+still model via TLCORE.graphModel + OneBite.html model hook; TLCORE.graphErr walked in tests/lib/onebite.js). Tests registered (coreacts
+fixtures graph/grPic/grLine + bad data + tell/lower unit checks, onebite step, obquality lists). Real lesson MATH.STAT.L03.01: watch picture is a
+real bar graph; do[0] builds Rebbe's graph from the table. Pictures looked at both sizes.
+Next: full tests (4 parts, one at a time), fresh review, KIT-WISHLIST line 7 DONE + DESIGN make list, docs/screens/kit-graph JPGs, PR.
