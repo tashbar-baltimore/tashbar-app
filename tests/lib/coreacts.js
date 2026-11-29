@@ -25,7 +25,7 @@ module.exports = async function (pg, shots) {
      { type: 'organizer', shape: 'mountain', cards: ['a', 'b'] }, { type: 'organizer', shape: 'web', cards: ['big', 'd1'] },
      { type: 'organizer', shape: 'chain', cards: ['a', 'b', 'c'], show: [0, 1] }, { type: 'organizer', shape: 'chain', cards: ['a', 'b'], extra: ['a'] },
      { type: 'organizer', shape: 'chain', cards: ['a', 'b'], slots: ['only one name'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('organizer: bad data was not refused (' + JSON.stringify(d) + ')'); });
-    [{ type: 'edit', t: 'Hi there', fix: [{ at: 'Hi', to: 'Hello', o: ['Hey'] }] }, { type: 'edit', t: 'the cat and the dog ran.', fix: [{ at: 'the', to: 'a', o: ['an'] }] }, { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit ', o: ['sit'] }] }, { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', n: '0', to: 'sit', o: ['set'] }] }, { type: 'edit', t: 'The cat sat down.', hear: 7, fix: [{ at: 'sat', to: 'sit', o: ['set'] }] },
+    [{ type: 'edit', t: 'Hi there', fix: [{ at: 'Hi', to: 'Hello', o: ['Hey'] }] }, { type: 'edit', t: 'the cat and the dog ran.', fix: [{ at: 'the', to: 'a', o: ['an'] }] }, { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit ', o: ['sit'] }] }, { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', n: '0', to: 'sit', o: ['set'] }] }, { type: 'edit', t: 'The cat sat down.', hear: 7, fix: [{ at: 'sat', to: 'sit', o: ['set'] }] }, { type: 'edit', t: 'We went to the park, then home.', fix: [{ at: 'park', to: 'park.', o: ['park?'] }] }, { type: 'edit', t: 'one two three four five six seven eight nine ten eleven.', fix: [{ at: 'one', to: 'One', o: ['ONE'] }] },
      { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sat', o: ['sit'] }] }, { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit', o: ['sit'] }] },
      { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit', o: [] }] }, { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit', o: ['x'] }, { at: 'sat', to: 'set', o: ['y'] }] },
      { type: 'edit', t: 'The cat sat down.', fix: [{ at: 'sat', to: 'sit', o: ['x'], why: 'one two three four five six seven eight nine ten eleven' }] }, { type: 'edit', t: 'The cat sat down.', fix: [] },
@@ -36,6 +36,7 @@ module.exports = async function (pg, shots) {
       const e = [];
       if (OBK.err(d, 'B23')) e.push('refused good data: ' + OBK.err(d, 'B23'));
       if (T('w', 1) !== 'bump' || Object.keys(s.done).length) e.push('a right word was not a miss, or it fixed something');
+      if (!/^“boy” is right\. Read it out loud/.test(s.msg)) e.push('a right word tapped must say “word” is right, read it out loud (got "' + s.msg + '")');
       if (/obk-pulse/.test(V())) e.push('a mistake glows after only 1 miss (even when the player says hint)');
       if (T('w', 0) !== 'bump') e.push('"the" (the first one, not asked) was not a miss: n was ignored');
       if (!/cke-w[^"]*obk-pulse" data-obk="w" data-k="3"/.test(V())) e.push('after 2 wrong words the next mistake (word 4) does not glow');

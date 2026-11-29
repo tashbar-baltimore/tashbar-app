@@ -869,6 +869,7 @@
       if (typeof d.t !== 'string' || tk.length < 3 || tk.length > 40) return 't must be a text of 3 to 40 words';
       if (!isArr(d.fix) || d.fix.length < 1 || d.fix.length > 5) return 'fix must be a list of 1 to 5 mistakes';
       if (d.hear != null && (typeof d.hear !== 'string' || !d.hear.trim())) return 'hear must be the text to read aloud';
+      if (!edShort(d.t)) return 't: each sentence must be 10 words or fewer';
       if (/[\u0590-\u05FF]/.test(S(d.t))) return 'edit is for English text (Hebrew reads right to left: not yet)';
       var e = '', seen = {}, F = edFind(d);
       d.fix.forEach(function (f, i) { if (e) return; var nm = 'fix ' + (i + 1) + ': ';
@@ -878,6 +879,7 @@
         if (f.n != null && !(typeof f.n === 'number' && f.n === Math.floor(f.n) && f.n >= 0 && f.n < F[i].hit.length)) { e = nm + 'n must be a number, 0 to ' + (F[i].hit.length - 1); return; }
         if (seen[F[i].i]) { e = nm + 'that word is already fixed by another fix'; return; } seen[F[i].i] = 1;
         if (!S(f.to).trim() || S(f.to).trim() === S(f.at).trim() || S(f.to) !== S(f.to).trim()) { e = nm + 'to (the right word) must be given, with no spaces around it, and differ from at'; return; }
+        var tw = edTok(d)[F[i].i]; if (tw !== S(f.at) && edCore(S(f.to)) !== S(f.to) && edCore(tw) !== tw) { e = nm + '"' + tw + '" already has a mark: put the whole word in at'; return; }
         if (!isArr(f.o) || f.o.length < 1 || f.o.length > 3) { e = nm + 'o must list 1 to 3 wrong choices'; return; }
         var os = {}; os[S(f.to)] = 1; f.o.forEach(function (x) { var k = S(x).trim(); if (!e && (!k || os[k] || k !== S(x))) e = nm + 'choice "' + S(x) + '" is empty, twice, the same as to, or has spaces around it'; os[k] = 1; });
         if (!e && f.why != null && (!S(f.why).trim() || !edShort(f.why))) e = nm + 'why must be a short line (10 words or fewer per sentence)';
@@ -908,7 +910,7 @@
     tap: function (d, s, a, k) { var F = edFind(d), n = d.fix.length;
       if (a === 'w') { var i = +k, f = F.findIndex(function (x) { return x.i === i; }); if (!(i >= 0 && i < edTok(d).length)) return; s.badO = -1;
         if (f >= 0) { if (s.done[f]) return; s.bad = -1; if (s.sel !== f) s.mf = 0; s.sel = s.sel === f ? -1 : f; return; }
-        s.sel = -1; s.bad = i; s.mw++; s.msg = '“' + edTok(d)[i] + '” is right. Read it out loud: which word sounds wrong?'; return 'bump'; }
+        s.sel = -1; s.bad = i; s.mw++; s.msg = '“' + (edCore(edTok(d)[i]) || edTok(d)[i]) + '” is right. Read it out loud: which word sounds wrong?'; return 'bump'; }
       if (a === 'fx') { if (s.sel < 0) return; var fx = d.fix[s.sel], o = s.ch[s.sel][+k]; if (o == null) return; s.bad = -1;
         if (o === S(fx.to)) { s.done[s.sel] = 1; s.last = s.sel; s.sel = -1; s.badO = -1; s.mw = 0; s.mf = 0; return Object.keys(s.done).length >= n ? 'ok' : undefined; }
         if ((s.off[s.sel] || {})[+k]) return; (s.off[s.sel] = s.off[s.sel] || {})[+k] = 1; s.badO = +k; s.mf++;   /* a choice he got wrong fades out: he never repeats it */
