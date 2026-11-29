@@ -668,7 +668,7 @@
       if (d.bank) h += '<div class="cka-join cka-wrbank">' + d.bank.map(function (w, j) { return '<button class="obk-tile" data-obk="bank" data-k="' + j + '">' + E(w) + '</button>'; }).join('') + '</div>';
       return h + '</div>'; },
     tap: function (d, s, act, k) { s.bad = false;
-      if (act === 'self') { if (+k !== 1) { s.focus = true; s.selfOk = false; s.checked = null; s.compare = (s.coach || 0) >= 2 || (s.softs || 0) >= 3; s.msg = 'Fix yours. Then tap Check.'; return; }
+      if (act === 'self') { if (+k !== 1) { s.sawModel = true; s.focus = true; s.selfOk = false; s.checked = null; s.compare = (s.coach || 0) >= 2 || (s.softs || 0) >= 3; s.msg = 'Fix yours. Then tap Check.'; return; }
         if (!s.selfOk || s.checked !== S(s.text) || wrCheck(d, wrFull(d, s.text))) { s.focus = true; s.selfOk = false; s.msg = 'Tap Check first.'; return; } s.self = true; return 'ok'; }
       if (act === 'hearp') { speakIt(wrPass(d).join(' ')); return; }
       if (act === 'readme') { speakIt(wrFull(d, s.text)); return; }
@@ -690,8 +690,8 @@
     ready: function (d, s) { return wrCount(T.write.mine(d, s)) >= 1; },
     judge: function (d, s) { try { return T.write.judge0(d, s); } catch (e) { try { console.warn('write judge', e); } catch (x) {} return { soft: true, msg: 'Look again at yours, then tap Check.' }; } },
     judge0: function (d, s) { var full = wrFull(d, s.text); if (!wrCount(T.write.mine(d, s))) return { soft: true, msg: 'Type your ' + S(d.what || 'answer') + ' first.' };
-      if (s.compare) s.sawModel = true; if (!s.sawModel) s.mine0 = (s.mine0 || []).concat(wrWords(full)); var sawModel = !!s.sawModel, m = wrCheck(d, full); s.focus = true; s.selfOk = false; s.checked = null; s.compare = (s.coach || 0) >= 2 || (s.softs || 0) >= 3;
-      if (!m && sawModel && wrWords(full).join(' ') === wrWords(d.model).join(' ')) { s.copies = (s.copies || 0) + 1;   /* only a true word-for-word copy; a near copy is his own */
+      if (s.compare) s.sawModel = true; if (!s.sawModel) s.mine0 = wrWords(full).join(' '); var sawModel = !!s.sawModel, m = wrCheck(d, full); s.focus = true; s.selfOk = false; s.checked = null; s.compare = (s.coach || 0) >= 2 || (s.softs || 0) >= 3;
+      if (!m && sawModel && wrWords(full).join(' ') === wrWords(d.model).join(' ') && s.mine0 !== wrWords(full).join(' ')) { s.copies = (s.copies || 0) + 1;   /* only a true word-for-word copy; a near copy is his own */
         if (s.copies >= 2) { s.misses = (s.misses || 0) + 1; s.tip = ''; s.selfOk = true; s.checked = S(s.text); s.compare = true; return { soft: true, msg: 'OK. Next time, say it your way.' }; }   /* never stuck and never failed: he may finish, and it counts as one try */
         return { soft: true, msg: 'That is the good way word for word. Now say it your way.' }; }
       /* NO free answer is marked right by key words alone (a computer cannot read meaning): when every part is found he compares his own with
