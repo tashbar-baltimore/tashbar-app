@@ -70,6 +70,9 @@ module.exports = async function (pg, shots) {
         .concat(["Kite stuck, asked Yehuda, got a pole, pulled it down, flew it again", "blah blah kite stuck in a tree, got it down"])
         .forEach(t => { if (judge(kite, t).ok) out.bad.push('write: a wrong or junk answer was offered the finish: "' + t + '"'); });
       if (!judge(kite, "Shimon's kite got stuck in a tree, and his brothr helped get it down.").ok) out.bad.push('write: the slip "brothr" must still count as brother');
+      { const f4 = OBK.init(kite); f4.text = 'Shimon got his kite back from his brother.'; for (let i = 0; i < 4; i++) W.judge(kite, f4); f4.over = true;
+        const v = W.view(kite, f4, {}); if (/Another good way/.test(v) || /cka-out lit[^>]*>[^<]*<b class="cka-wrt">Your/.test(v)) out.bad.push('write: after a 4th miss his words must not look right (no green box, no "Another good way")'); }
+      { const h = OBK.init(kite); h.text = 'קייט נתקע בעץ'; const r = W.judge(kite, h); if (!/English/.test(r.msg || '')) out.bad.push('write: a Hebrew answer must be asked for in English'); }
       const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
       if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
