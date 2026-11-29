@@ -82,7 +82,7 @@ HoS: "Every time I look at a page, I'm not going to wonder, what do they want fr
 
 ### 7. Process
 1. Plan the unit in `plans/<row>.md`, and have a fresh reviewer check the plan.
-2. Build 3–5 lessons per pull request.
+2. Build 3–5 lessons per pull request, in your unit's own file `src/U_<row>.html` (template `UNIT-FILE-TEMPLATE.html`; never a shared data file or pack).
 3. A fresh reviewer scores 11 points (PROMPTS.md): no wrong answer, nothing below 3 (CLAUDE.md ship rule, HoS 2026-11-29). 3s are listed in the PR, not held.
 4. Look as a boy at both sizes, plus the side-by-side test.
 5. Ship.
