@@ -397,6 +397,7 @@ function actDone(p,ok){ const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s; s
   kit.n++; if(kit.list==='your') kit.streak=first?kit.streak+1:0;
   const L=CHEER[ob.bite.band]||CHEER.B23; s.cheer=ok?L[(at+kit.n)%L.length]:''; render(); if(ok&&ob.bite.band==='K1') say(s.cheer);
   /* a learn card: when he gets it, the next card comes by itself (he can also tap Next) */
+  if(d.win&&kit.list==='learn'){ setTimeout(()=>{ if(P()===p&&p.ob.kit===kit) say(d.win); },500); return; }   /* a learn card with a win line (the rule he just found) waits for Next and reads it to him */
   if(ok&&kit.list==='learn') setTimeout(()=>{ if(P()===p&&p.ob.stage==='learn'&&p.ob.kit===kit&&kit.s.over){ learnNext(p); render(); toCard(); autoSay(); } },1400); }
 function kitNext(p){ const ob=p.ob, kit=ob.kit; if(!kit||!kit.s||!kit.s.over) return;
   if(kit.list==='learn'){ learnNext(p); return; }
