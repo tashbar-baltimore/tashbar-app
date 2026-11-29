@@ -629,47 +629,47 @@ K('MATH.MEAS.L03.02',[
 
 /* NEW LESSONS ROUND 2, row G2-MATH.MEAS (HoS 2026-11-29; plan: docs/lesson-redesign/plans/G2-MATH.MEAS.md). Grade 2 length: measure from 0, then how much longer. */
 N('MATH.MEAS.L03.01',{ style:'workshop', today:'Measure from 0 in inches and centimeters',
-  hook:{ kind:'puzzle', pic:'✏️', m:{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']]}, t:'Yaakov\'s pencil starts at the 1. It ends at the *7*.', q:'How long is his pencil?', o:['7 inches','6 inches'],
+  hook:{ kind:'puzzle', pic:'✏️', m:{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']]}, t:'Yaakov\'s pencil starts at the *1*. It ends at the 7.', q:'How long is his pencil?', o:['7 inches','6 inches'],
     pay:'*6 inches*! Count the spaces. Or slide it to *0*.' },
   learn:[
     { t:'Line it up at *0*. Read the number at the *end*.', m:{type:'ruler', unit:'in', to:8, objs:[[0,6,'pencil']], arrow:6} },
     { t:'Each *inch* is one space. Count spaces, not lines.',
-      act:{type:'hop', start:2, add:3, unit:1, from:0, to:8, land:true, q:'Dovi\'s eraser starts at the 2. It is 3 inches long.', say:'Where does the eraser *end*? Tap that number.', how:'Hop one space for each inch: 3 spaces from the 2.'} },
+      act:{type:'hop', start:2, add:3, unit:1, from:0, to:8, land:true, q:'Shimshon\'s eraser starts at the 2. It is 3 inches long.', say:'Where does the eraser *end*? Tap that number.', how:'Hop one space for each inch: 3 spaces from the 2.'} },
     { t:'A *centimeter* is tiny. One small cube is 1 cm.', m:{type:'ruler', unit:'cm', to:20, objs:[[0,13,'crayon']], label:'a crayon on a cm ruler'},
-      act:{type:'blocks', n:13, q:'How long is the crayon? Build it with cm rods and cubes.', say:'Read the ruler. Build the crayon with *cm* blocks.', how:'A rod is 10 cm. A cube is 1 cm. Count the small marks after 10.'} },
+      act:{type:'blocks', n:13, q:'How long is the crayon? Build it with cm rods and cubes.', say:'Read the ruler. Build the crayon with *cm* blocks.', how:'A rod is 10 cm. A cube is 1 cm. Count the small spaces after 10: 11, 12, 13.'} },
     { t:'Show *1 inch* and *1 centimeter* with your fingers.', m:{type:'move', t:'1 inch: the top of your thumb. 1 centimeter: your pinky nail!'} } ],
   play:[
-    {type:'organizer', shape:'compare', q:'Yaakov measured his pencil with two rulers.', m:[{type:'ruler', unit:'in', to:8, objs:[[0,6,'pencil']], label:'a pencil on an inch ruler'},{type:'ruler', unit:'cm', to:20, objs:[[0,15,'pencil']], label:'the same pencil on a cm ruler'}],
+    {type:'organizer', shape:'compare', q:'Yaakov measured his pencil with two rulers.', m:[{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']], label:'a pencil on an inch ruler'},{type:'ruler', unit:'cm', to:20, objs:[[2,17,'pencil']], label:'the same pencil on a cm ruler'}],
       cols:['Inches','Centimeters'], rows:['Size of one','The pencil is'], cards:['big','tiny','6','15'], extra:['the same'],
-      say:'Read both rulers. Then fill in the chart.', how:'Big inches: fewer fit. Tiny cm: more fit.'},
-    {type:'graph', kind:'line', title:'Pencils in Rabbi Dayan\'s class (inches)', cats:['4','5','6','7'], raw:['6','5','7','6','4','6','5','7','6'], q:'Rabbi Dayan\'s boys measured 9 pencils from 0.',
+      say:'Count the spaces on both rulers. Fill in the chart.', how:'Big inches: fewer fit. Tiny cm: more fit.'},
+    {type:'graph', kind:'line', title:'Our family\'s pencils (inches)', cats:['4','5','6','7'], raw:['6','5','7','6','4','6','5','7','6'], q:'Shimshon\'s family measured 9 pencils from 0.',
       say:'Show the pencils: one X for each one.', how:'One X for each pencil. Find its inches on the line. Put the X above it.'},
-    {type:'findall', q:'Where each crayon starts and ends, in inches', m:{type:'ruler', unit:'in', to:8, objs:[[1,3,'crayon']], label:'a crayon from 1 to 3: 2 inches'}, grid:['0 to 4','2 to 6','1 to 4','3 to 7','2 to 5','1 to 5'], find:['0 to 4','2 to 6','3 to 7','1 to 5'], findSay:'crayon that is 4 inches long',
+    {type:'findall', q:'Where does each crayon start and end?', m:{type:'ruler', unit:'in', to:8, objs:[[1,3,'crayon']], label:'a crayon from 1 to 3: 2 inches'}, grid:['0 to 4','2 to 6','1 to 4','3 to 7','2 to 5','1 to 5'], find:['0 to 4','2 to 6','3 to 7','1 to 5'], findSay:'crayon that is 4 inches long',
       say:'Tap every crayon that is *4 inches* long.', how:'Count the spaces from start to end. 1 to 3 is 2 spaces.'},
-    {type:'storymap', q:'Give each thing a length that makes sense.', slots:['A paper clip','Yaakov\'s Chumash','Drive: Baltimore to New York'], cards:['3 centimeters','11 inches','190 miles'], extra:['3 miles'],
+    {type:'storymap', q:'Give each thing a length that makes sense.', slots:['A paper clip','Yaakov\'s Chumash','A long drive'], cards:['3 centimeters','11 inches','190 miles'], extra:['3 miles'],
       say:'Which length *makes sense*? Put each one on its thing.', how:'Small things: centimeters or inches. A *mile* is very long: a long drive.'} ],
-  done:'You measure from *0*, in *inches* and *centimeters*.' });
+  done:'Zero first, then read the *end*: *inches* or *centimeters*.' });
 
 N('MATH.MEAS.L03.02',{ style:'story', today:'How much longer? Line up at 0, then subtract',
   hook:{ kind:'mystery', pic:'✂️', m:{type:'ruler', unit:'cm', to:50, objs:[[0,45,'before'],[0,28,'now']]}, q:'Eli\'s chain was *45 cm*, now *28 cm*. How much is missing?',
     pay:'The missing piece is *17 cm*. You found it by *taking away*!' },
   learn:[
-    { t:'*How much longer*? Line both up at 0.', m:{type:'ruler', unit:'cm', to:60, objs:[[0,52,'Moshe'],[0,30,'Avi']]},
-      act:{type:'barmodel', story:'Moshe\'s chain is 52 cm. Avi\'s chain is 30 cm. How much longer is Moshe\'s chain?', shape:'compare', choose:['join','compare'], vals:{big:52, small:30}, ask:'diff', unit:'cm', names:{big:'Moshe', small:'Avi'},
-        say:'Build the bars. Find the *extra* part.', how:'Moshe\'s bar is longer. The extra piece is how much longer.'} },
-    { t:'Shua\'s chain is 36 cm. Nissim\'s is 54 cm. *Count up*: 4 + 10 + 4. Nissim\'s is 18 cm longer.', m:{type:'line', from:34, to:54, hops:[36,40,50,54]} },
-    { t:'*Cut off* means take away. What is *left*?',
-      act:{type:'blocks', n:35, q:'Ari\'s chain is 50 cm. He cuts off 15 cm.', say:'Build the chain that is *left*.', how:'Find 50 − 15 in your head: 50 − 10, then − 5. Build what is left.'} },
-    { t:'Show *how much longer* with your arms.', m:{type:'move', t:'One arm long, one arm short. Wiggle the extra part!'} } ],
+    { t:'Show *how much longer* with your arms.', m:{type:'move', t:'One arm long, one arm short. Wiggle the extra part!'} },
+    { t:'*How much longer*? Line both up at 0.', m:{type:'ruler', unit:'cm', to:60, objs:[[0,52,'Eli'],[0,30,'Pinchas']]},
+      act:{type:'barmodel', story:'Eli\'s chain is 52 cm. Pinchas\'s chain is 30 cm. How much longer is Eli\'s chain?', shape:'compare', choose:['join','compare'], vals:{big:52, small:30}, ask:'diff', unit:'cm', names:{big:'Eli', small:'Pinchas'},
+        say:'Build the bars. Find the *extra* part.', how:'Eli\'s bar is longer. The extra piece is how much longer.'} },
+    { t:'Eli\'s next chain: 54 cm. Gedalya\'s: 36 cm. *Count up*: 4 + 10 + 4 = *18*.', m:{type:'line', from:34, to:54, hops:[36,40,50,54]} },
+    { t:'*Cut off* means take away. What is *left*?', m:{type:'ruler', unit:'cm', to:50, objs:[[0,35,'left'],[35,50,'cut off']], label:'a 50 cm chain with 15 cm cut off'},
+      act:{type:'blocks', n:35, q:'Eli\'s last chain is 50 cm. He cuts off 15 cm.', say:'Build the chain that is *left*.', how:'Look at the ruler: where does the cut start? Build what is left.'} } ],
   play:[
-    {type:'storymap', q:'Eli\'s Rebbe cuts each chain to fit the sukkah door.', slots:['61 cm, cut off 27','74 cm, cut off 30','52 cm, cut off 16'], cards:['34 cm','44 cm','36 cm'], extra:['88 cm'],
+    {type:'storymap', q:'Eli\'s Rebbe cuts a piece off each chain.', slots:['61 cm, cut off 27','74 in, cut off 30','52 cm, cut off 16'], cards:['34 cm','44 in','36 cm'], extra:['88 cm'],
       say:'*Cut off* each chain. How much is *left*?', how:'Take away the cut. 83 − 25: 83 − 20 = 63. Then 63 − 5 = 58.'},
     {type:'findall', q:'Pairs of chains for the sukkah', grid:['40 and 28','35 and 23','52 and 40','61 and 50','47 and 35','30 and 12'], find:['40 and 28','35 and 23','52 and 40','47 and 35'], findSay:'pair 12 cm apart',
-      say:'Tap every pair where one chain is *12 cm longer*.', how:'Take the short one from the long one. 61 − 50 is only 11.'},
+      say:'Find each pair where one chain is *12 cm longer*.', how:'Take the short one from the long one. 61 − 50 is only 11.'},
     {type:'write', q:'Eli\'s chain was 45 cm. Now it is 28 cm.', m:{type:'ruler', unit:'cm', to:50, objs:[[0,45,'before'],[0,28,'now']], label:'Eli\'s chain before and now'}, start:'The missing piece is', keys:[{w:['17','seventeen','17cm'], tip:'Count up from 28 to 45.'},{w:['cm','centimeters','centimeter','17cm'], tip:'Say the unit: cm.'}],
       traps:[{w:['73'], tip:'73 adds them. Take 28 away from 45.'}], min:1, max:8, model:'The missing piece is 17 cm long.',
       say:'Now find it! How long is the *missing piece*?', how:'Count up from 28 to 45. Or take 28 from 45.'} ],
-  done:'You find *how much longer*: line up at 0, then *subtract*.' });
+  done:'Line up at 0. Find the *extra*. *Take away*.' });
 
 Q('MATH.MEAS.L03.03',{ watch:{ q:'Short hand just past 4. Long hand on 3.', m:{type:'scene',e:'⏰',t:'Mincha starts soon. What time does the clock show?'}, steps:[
     'The short hand shows the hour. It just passed 4.',
