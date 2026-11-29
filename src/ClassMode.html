@@ -238,6 +238,8 @@ body:has(.ycn) #app .tl-logo,body:has(.ycn) .hl2-logo{display:none!important}
 .ycn-plaque{display:inline-flex;flex:0 1 auto;justify-content:center;text-align:center;max-width:min(760px,100%);box-sizing:border-box}.ycn-plaque>div{min-width:0}
 .ycn-plaque h2{margin:4px 0 0;white-space:normal;font-size:clamp(20px,2.6vw,30px);font-weight:900;line-height:1.15;overflow-wrap:break-word}
 .ycn .ycw-ring{position:absolute;top:0;right:0}
+.ycn-clock{position:absolute;top:14px;left:0}
+@media (max-width:760px){.ycn-clock{display:none}}
 .ycn-board,.ycn-list{max-width:1100px;margin:0 auto}
 .ycn-why{margin:0 0 12px;font-size:17px;font-weight:600}
 .ycn h3{margin:16px 0 8px;font-size:17px;font-weight:900}
@@ -289,7 +291,7 @@ body:has(.ycn) #app .tl-logo,body:has(.ycn) .hl2-logo{display:none!important}
 /* THE SCENE behind the afternoon: the new shell's full-screen picture (the old pieced world layer stays hidden behind it) */
 function ycScene(n){ ycnCss(); return window.SHK&&SHK.scene?SHK.scene(n,'k'):''; }
 function ycTop(s,label,title){ const K=window.TLK, pill=(k,t)=>K?K.pill(k,t):`<span>${E(t)}</span>`;
- return `<header class="ycn-top"><div class="shk-plaque ycn-plaque"><div>${pill('now',label)}<h2>${E(title)}</h2></div></div>${ycRing(s)}</header>`; }
+ return `<header class="ycn-top"><div class="shk-plaque ycn-plaque"><div>${pill('now',label)}<h2>${E(title)}</h2></div></div><span class="ycn-clock">${window.SHK&&SHK.clock?SHK.clock():''}</span>${ycRing(s)}</header>`; }
 /* INDEPENDENT STUDY at the Bucket Spring: HIS BUCKET LIST on a wooden quest board (Esti, 2026-11-29: the quest board, with the
    spring's crystals lighting up as he goes). His core tasks are pinned on the board as cards (any order); each one he finishes gets the
    gold seal, moves to "Done", and lights one crystal by the spring. Core done: the board glows and the add-ons open. Pictures: order YCB-5
