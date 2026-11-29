@@ -1,6 +1,9 @@
 # G2-WRIT.HAND: Grade 2 handwriting, a neat paragraph (WRIT.HAND.L03.01), Round 2 unit plan
 
 **What the HoS asked for, in his words:** "Easy and fun for kids, based on real methods that actually teach ... a lot more colorful visuals ... no repetition, no routine, not so much judging. Boys learning and producing: building, explaining, solving."
+
+> **Changed after the bored-boy test (takeover, 2026-11-29):** the setting is now the class fish tank sign Yosef made fast (not a card to Bubby); the move writes dip in the air; Try it is sort (tall, small, tail), edit (fix the squished sign), write a tip; Who's right uses playground. The table below is the plan as first reviewed; the section at the end lists every change.
+
 **The one-line check for this unit:** a Grade 2 boy LABELS the four parts of a neat page on real writing paper, TRACES a word on writing lines so tall, small and tail letters land where they belong, FIXES Ari's card word by word (whole, ungapped words), and EXPLAINS one rule in his own written words.
 
 The unit is one lesson. The skill map puts it after LANG.MECH.L03.01 (capitals and end marks) and after Grade 1 WRIT.HAND.L02.01 (Neat Lines).
