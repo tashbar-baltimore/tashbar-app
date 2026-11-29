@@ -190,27 +190,25 @@ B['READ.LV.L03.02']={ band:'B23', pic:'💡', today:'Read igh, and y at the end 
     {type:'match', pairs:[['night','time to sleep'],['candy','a Purim treat'],['baby','a little one'],['sky','up above us']], say:'Read each word. Match it to what it means.', how:'Read the word first: igh says eye, end y says eye or e. Then think what it means.'},
     {type:'listen', q:'Challenge: Baby Shira may cry at night.', hear:'Which word has a y that says e?', o:['baby','cry','night'], a:'baby', say:'Challenge! Read it. Which word has y saying e?', how:'Clap baby: ba, by. Two beats, so y says ee. Cry has one beat.'}] };
 
-B['READ.PHON.L03.02']={ band:'B23', pic:'🌽', today:'Read words with Bossy R', why:'Car, corn, bird, shirt: Bossy R is in so many words you use every day.',
-  ready:[{q:'Which word has a short a?', o:['cat','cake','car'], a:'cat'},{q:'Which word has a short o?', o:['fox','for','foe'], a:'fox'}],
-  bridge:'READ.PHON.L02.04',
-  watch:{ q:'car, corn, bird', m:{type:'tiles',w:['c','ar'],hi:[1]}, steps:[
-    {t:'I see a vowel with r right after it. That r is Bossy R. He tells the vowel what to say.'},
-    {t:'C, a, r: the a does not say a like cat. Ar says ar. Car!', m:{type:'tiles',w:['c','ar'],hi:[1]}},
-    {t:'C, o, r, n: or says or. Corn!', m:{type:'tiles',w:['c','or','n'],hi:[1]}},
-    {t:'B, i, r, d: ir says er. Bird! I read the vowel and the r together, as one sound.', m:{type:'tiles',w:['b','ir','d'],hi:[1]}},
-    {t:'F, ur: fur. H, er: her. Er, ir, ur look different, but they say the same sound.', m:{type:'tiles',w:['f','ur'],hi:[1]}}], a:'ar, or, er/ir/ur' },
-  oops:{ q:'Fork or fox?', wrong:'fox', right:'fork', why:'Fork has or. Bossy R makes the o say or, not the short o in fox.' },
-  ways:['think-aloud','hear and tap','build words with tiles','sort by sound','Mistake Detective'], done:'You can read Bossy R words!',
-  board:{ one:'The r bosses the vowel: ar, or, er, ir, ur.', activity:'Bossy R game: one boy is the r and stands next to a vowel boy, who must change his sound.', mistakes:['Reading the vowel short (fox for fork)','Reading the r as a separate sound','Thinking er, ir and ur sound different'] },
-  do:[
-    {type:'listen', hear:'car', o:['car','cat','cab'], a:'car', pic:'🚗', say:'Listen. Tap the word you hear.', how:'Car has ar. Bossy R makes the a say ar.'},
-    {type:'tiles', w:['f','or','k'], extra:['o'], hear:'fork', pic:'🍴', say:'Listen. Build the word fork.', how:'F, then or, then k. Or is one tile.'}],
-  your:[
-    {type:'sort', bins:['ar','or','er, ir, ur'], cards:[['star',0],['corn',1],['bird',2],['farm',0],['fork',1],['turn',2]], say:'Which Bossy R sound is in this word?', how:'Find the vowel with the r after it. Ar, or, or the er sound?'},
-    {type:'tiles', w:['b','ar','n'], extra:['a'], hear:'barn', say:'Listen. Build the word barn.', how:'B, then ar, then n. Ar is one tile.'},
-    {type:'listen', q:'Mordy got a shirt for Shabbos.', hear:'What did Mordy get?', o:['shirt','shut','shot'], a:'shirt', say:'Mistake Detective: read it, then tap.', how:'Look for r after the vowel: sh-ir-t. Not shut, not shot.'},
-    {type:'sort', bins:['Bossy R','Short vowel'], cards:[['fork',0],['fox',1],['park',0],['pack',1],['hurt',0],['hut',1]], say:'Mistake Detective: is there a Bossy R?', how:'The mistake is reading the short vowel. Look for r after the vowel: fork, not fox.'},
-    {type:'findall', q:'Challenge: after Shabbos, find the stars!', grid:['dark','ran','star','frog','corn','trip','bird','drum'], find:['dark','star','corn','bird'], findSay:'Bossy R word', say:'Challenge! Tap every Bossy R word.', how:'Bossy R comes right AFTER the vowel: d-ar-k. In ran, frog, trip and drum, the r comes before the vowel. No boss!'}] };
+B['READ.PHON.L03.02'] = {
+  band: 'B23',
+  pic: '🌽',
+  today: 'Read words with bossy r',
+  why: 'Car, corn, bird, shirt: Bossy R is in so many words you use every day.',
+  bridge: 'READ.PHON.L02.04',
+  hook: { kind: 'story', pic: '🚜', m: { type: 'scene', e: '🚜', t: 'The class bus stops at Mr. Toledano\'s farm.' }, t: 'Class trip! Mr. Toledano opens his big red *barn*.', q: 'Barn and bat both have an a. Do they sound alike?', o: ['No, they sound different', 'Yes, they sound alike'], pay: 'Different! In barn, the *r* changes the a to *ar*.' },
+  learn: [
+    { t: 'Cat has a short a. Take off the t. Put *r* after the a: car! The r is *bossy*.', m: { type: 'tiles', w: ['c', 'ar'], hi: [1] } },
+    { t: 'The cows eat *corn*. O and r make one sound.', act: { type: 'trace', glyph: 'or', say: 'Trace *or* and say its sound.', how: 'Draw the o first, round and round. Then the r. Say or, like corn.' } },
+    { t: '*Er*, *ir* and *ur* all sound the same, like her.', act: { type: 'findall', grid: ['bird', 'her', 'fur', 'barn', 'fork', 'hen'], find: ['bird', 'her', 'fur'], findSay: 'word that says er', say: 'Find the three words that say *er*.', how: 'Look for e, i or u with r right after it. Say the word.' } },
+    { t: 'A *bossy r* pulls the vowel. Show the pull!', m: { type: 'move', t: 'Hold out a hand for the vowel. Pull it close as you say car, corn, bird!' } }],
+  play: [
+    { type: 'dictation', hear: 'The horse ate corn in the barn.', w: ['The', 'horse', 'ate', 'corn', 'in', 'the', 'barn.'], extra: ['harse', 'burn'], q: 'Mr. Toledano tells what the horse did.', say: 'Hear what the *horse* did. Build the sentence.', how: 'Say each word. Horse and corn have or. Barn has ar.' },
+    { type: 'organizer', shape: 'web', center: 'or, like corn', cards: ['horn 📯', 'fork', 'storm', 'north'], extra: ['barn', 'bird'], q: 'Make the class chart of or words from the trip.', say: 'Put each *or* word around the middle.', how: 'Read each card. Do o and r make or, like corn? It goes on the web.' },
+    { type: 'cloze', t: 'Avi rode home in the farm ___.', o: ['cart', 'card', 'cat'], a: 'cart', say: 'Read the sentence. Which word fits?', how: 'Read each word with its r. Which one can you ride in?' }],
+  done: 'Bossy r gives *ar* in barn, *or* in corn, er in bird.',
+  board: { one: 'The r bosses the vowel: ar, or, er, ir, ur.', activity: 'Bossy R game: one boy is the r and stands next to a vowel boy, who must change his sound.', mistakes: ['Reading the vowel short (fox for fork)', 'Reading the r as a separate sound', 'Thinking er, ir and ur sound different'] },
+  style: 'story' };
 
 B['READ.PHON.L03.03']={ band:'B23', pic:'🔪', today:'Read silent letters and soft c', why:'Knee, knife, rice, face: tricky spellings stop tricking you once you know the spy letters.',
   ready:[{q:'What sound does c make in cat?', o:['k','s','ch'], a:'k'},{q:'Which word has a long i?', o:['ride','rid','red'], a:'ride'}],
