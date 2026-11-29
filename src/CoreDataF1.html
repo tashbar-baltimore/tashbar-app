@@ -332,73 +332,51 @@
         'Read "railroad". Is "rail | road" a good split?':'Find the teams.\nIs each one whole?',
         'Read "steamboat". How many vowel teams are in it?':'Look for vowel teams like ai, ea, oa, oo, ow, ay.\nCount each team once.' } };
 
-  BITE['READ.LV.L03.03'] = { band:'B23', pic:'🐾', today:'Read and spell aw, au and al',
+  BITE['READ.LV.L03.03'] = { band:'B23', pic:'🐾', style:'workshop', today:'Read and spell aw, au and al',
     why:'Saw, sauce, ball: one sound with three spellings. Know them all, and you can read and spell them.',
-    ready:[{q:'Which word has a vowel team?', o:['rain','ran','run'], a:'rain'},{q:'Which word has oo, like moon?', o:['spoon','spin','span'], a:'spoon'}],
     bridge:'READ.LV.L02.02', bridgeName:'Vowel Teams 1',
-    watch:{ q:'three aw spellings', m:{type:'tiles',w:['s','aw'],hi:[1]}, steps:[
-      {t:'Saw. Aw at the end: spell it aw.', m:{type:'tiles',w:['s','aw'],hi:[1]}},
-      {t:'Haul. Aw inside the word? Most times, spell it au.', m:{type:'tiles',w:['h','au','l'],hi:[1]}},
-      {t:'Ball. In all, a says aw too!', m:{type:'tiles',w:['b','a','ll'],hi:[1]}},
-      {t:'Yawn with Avi and sing!', m:{type:'chant', lines:['At the end, aw: saw and draw!','Inside, au: sauce and haul!','All, alk, alt: ball and walk!']}}], a:'aw at the end, au inside, al in ball, walk, salt' },
-    oops:{ q:'Read: haul', wrong:'hay-ool', right:'hawl', why:'A and u are a team. Together they say aw.' },
-    ways:['think-aloud','chant','build with tiles','sort','Mistake Detective'], done:'You can read and spell aw, au and al!',
-    board:{ one:'Aw at the end, au inside, a in all, alk, alt: all say aw.', activity:'Spelling sort: boys hold up an aw or au card for each word the rebbe says.', mistakes:['Reading au as two sounds','Spelling sauce with aw','Reading ball like pal'] },
-    do:[
-      {type:'tiles', w:['d','r','aw'], extra:['au'], hear:'draw', pic:'✏️', say:'Listen. Build the word you hear.', how:'Where is the aw sound: at the end, or inside?'},
-      {type:'listen', q:'Zaidy put salt in the soup.', hear:'Which word has the aw sound?', o:['salt','soup','put'], a:'salt', say:'Read it. Find the aw sound.', how:'Say each word. Listen for aw, like ball.'}],
-    your:[
-      {type:'match', pairs:[['straw','🥤'],['paw','🐾'],['ball','⚽'],['saw','🪚']], say:'Read each word. Match it to its picture.', how:'Find the team. It says aw. Blend the word.'},
-      {type:'listen', q:'Dovid read "sauce" as "say-oos".', hear:'How should sauce sound?', o:['s-aw-s','say-oos','sock'], a:'s-aw-s', mis:true, say:'Mistake Detective! What should he say?', how:'A and u are a team. What sound do they make?'},
-      {type:'tiles', w:['l','au','n','ch'], extra:['aw'], hear:'launch', pic:'🚀', say:'Listen. Build the word you hear.', how:'Where is the aw sound: at the end, or inside?'},
-      {type:'findall', grid:['hawk','hay','talk','tack','cause','cane','yawn','yarn'], find:['hawk','talk','cause','yawn'], findSay:'word with the aw sound', say:'Tap every word with the aw sound.', how:'Look for aw, au, or al like ball.'},
-      {type:'sort', bins:['aw','au','al'], cards:[['str__',0],['j__',0],['l__nch',1],['h__l',1],['w__k',2],['t__k',2]], say:'Challenge! Which team fills the blank?', how:'Try each team in the blank. Which one makes a real word?'}] };
-
-  BITE['READ.LV.L03.04'] = { band:'B23', pic:'🧃', today:'Read ew, ue and ui',
+    board:{ one:'Aw at the end, au inside, a in all, alk, alt: all say aw.', activity:'Toes or belly: boys touch their toes for aw at the end and their belly for au inside as the rebbe says each word.', mistakes:['Reading au as two sounds','Spelling sauce with aw','Reading ball like pal'] },
+    hook:{ kind:'whatswrong', pic:'📝', t:'Avi wrote a note: *I can drau a ball.*', q:'One word looks wrong. Which one?', pay:'*Drau* should be *draw*! At the *end*, spell it aw.' },
+    learn:[
+      { t:'At the *end* of a word, spell it *aw*.', m:{type:'tiles', w:['d','r','aw'], hi:[2]} },
+      { t:'*Inside* the word, spell it *au*.', act:{type:'sort', bins:['aw at the end','au inside'], cards:[['claw',0],['sauce',1],['straw',0],['launch',1],['jaw',0],['haul',1]], say:'Where is the aw sound? Sort each word.', how:'Say it. Last sound: *aw*. Inside the word: *au*.'} },
+      { t:'In *all*, *alk* and *alt*, a says aw.', act:{type:'cloze', t:'Zaidy and Avi go for a ___ in the park.', o:['walk','wake','week'], a:'walk', say:'Read it. Which word fits?', how:'In *alk*, a says aw: walk.'} },
+      { t:'Yawn big: *aw*! Show where it goes.', m:{type:'move', t:'Touch your toes: at the end, aw! Touch your belly: inside, au!'} } ],
+    play:[
+      {type:'label', photo:'core-f-l0303-today', spots:[{x:34, y:49, lx:47, ly:30, name:'straw', tell:'Avi sips juice with a straw.'},{x:10, y:78, lx:20, ly:93, name:'ball', tell:'A ball to kick on the grass.'},{x:62, y:86, lx:80, ly:93, name:'paw prints', tell:'A dog walked here in the mud.'},{x:55, y:7, lx:60, ly:20, name:'fall leaves', tell:'In the fall, leaves come down.'}], extra:['claw','sauce'], say:'Label Zaidy\'s photo. Read each word first.', how:'Every label has the *aw* sound. Find its thing in the picture.'},
+      {type:'dictation', hear:'Avi saw paw prints in the bright sun.', w:['Avi','saw','paw','prints','in','the','bright','sun.'], extra:['sau','brite'], say:'Listen. Build what Avi told Zaidy.', how:'Saw and paw end in *aw*. Bright has *igh*.'},
+      {type:'tiles', w:['l','au','n','ch'], extra:['aw'], hear:'launch', pic:'🚀', say:'Listen. Build the word launch.', how:'Is the aw sound at the end, or inside? Inside: *au*.'}],
+    done:'You spell aw three ways: *aw* at the end, *au* inside, *al* in ball.' };
+  BITE['READ.LV.L03.04'] = { band:'B23', pic:'🧃', style:'levels', today:'Read ew, ue and ui',
     why:'New, blue, fruit: these teams are in words you read every day.',
-    ready:[{q:'Which word has the aw sound?', o:['saw','say','sat'], a:'saw'},{q:'Which word has oo, like moon?', o:['food','fed','fad'], a:'food'}],
     bridge:'READ.LV.L03.03', bridgeName:'Saw, Haul, Ball',
-    watch:{ q:'oo teams', m:{type:'tiles',w:['n','ew'],hi:[1]}, steps:[
-      {t:'New. E and w at the end say oo.', m:{type:'tiles',w:['n','ew'],hi:[1]}},
-      {t:'Blue. U and e at the end say oo too.', m:{type:'tiles',w:['b','l','ue'],hi:[2]}},
-      {t:'Fruit. U and i inside the word say oo.', m:{type:'tiles',w:['f','r','ui','t'],hi:[2]}},
-      {t:'Round your mouth with Chaim and chant!', m:{type:'chant', lines:['E-w, u-e, u-i too,','three little teams that can say oo!']}}], a:'ew, ue and ui all say oo, like moon' },
-    oops:{ q:'Read: chew', wrong:'cheh-w', right:'choo', why:'E and w are a team. They say oo together.' },
-    ways:['think-aloud','chant','sort','build with tiles','Mistake Detective'], done:'You can read ew, ue and ui!',
-    board:{ one:'Ew, ue and ui all say oo, like moon.', activity:'Team hunt: boys find ew, ue and ui words in a short story and sort them on the board.', mistakes:['Reading ew as eh-w','Reading ue as two sounds','Reading ui like the i in sit'] },
-    do:[
-      {type:'listen', q:'grew', hear:'Which word rhymes with grew?', o:['blue','grow','green'], a:'blue', say:'Read it. Find the word that rhymes.', how:'Read both words. Do they end with the same sound?'},
-      {type:'tiles', w:['b','l','ue'], extra:['ui'], hear:'blue', pic:'🔵', say:'Listen. Build the word you hear.', how:'Say it slowly. Which team says oo at the end?'}],
-    your:[
-      {type:'sort', bins:['oo, like moon','oh, like snow'], cards:[['grew',0],['grow',1],['blew',0],['blow',1],['chew',0],['show',1]], say:'Read it. Does it say oo or oh?', how:'Read the word. Listen to the vowel sound.'},
-      {type:'listen', q:'Avi read "fruit" as "frit".', hear:'Is Avi right?', o:['No: froot','Yes, frit','No: frowt'], a:'No: froot', mis:true, say:'Mistake Detective! Is he right?', how:'U and i are a team here. What do they say?'},
-      {type:'match', pairs:[['juice','🧃'],['suitcase','🧳'],['screw','🔩'],['fruit','🍐']], say:'Read each word. Match it to its picture.', how:'Find the team. It says oo. Blend the word.'},
-      {type:'findall', grid:['flew','flow','clue','club','suit','sit','moon','mint'], find:['flew','clue','suit','moon'], findSay:'word with the oo sound', say:'Tap every word with the oo sound.', how:'Read each word. Do you hear oo, like moon?'},
-      {type:'match', pairs:[['crew','glue'],['suit','boot'],['juice','loose']], say:'Challenge! Match the words that rhyme.', how:'Read both words. Do they end with the same sound?'}] };
-
-  BITE['READ.LV.L03.05'] = { band:'B23', pic:'🌈', today:'Read long words with vowel teams',
+    board:{ one:'Ew, ue and ui all say oo, like moon.', activity:'Shoe touch: boys touch a shoe each time the rebbe reads a word with the oo sound.', mistakes:['Reading ew as eh-w','Reading ue as two sounds','Reading ui like the i in sit'] },
+    hook:{ kind:'oddone', pic:'👔', t:'Chaim has a *new* suit for Yom Tov!', q:'Which word does not rhyme with new?', o:['blue','glue','snow'], pay:'*Snow*! New, blue and glue all say *oo*.' },
+    learn:[
+      { t:'Three teams say *oo*, like *moon*: ew, ue, ui.', m:{type:'tiles', w:['ew','ue','ui'], hi:[0,1,2]}, act:{type:'sort', bins:['ew','ue','ui'], cards:[['flew',0],['glue',1],['suit',2],['chew',0],['true',1],['juice',2]], say:'Find the oo team in each word. Sort it.', how:'Look for the two letters side by side: *ew*, *ue* or *ui*.'} },
+      { t:'Level 1: *hear* it. Rhymes end the same.', act:{type:'listen', hear:'Which word rhymes with grew?', o:['blue','grow','green'], a:'blue', say:'Listen. Tap the word that rhymes with grew.', how:'Grew ends with *oo*. Blue ends with oo too.'} },
+      { t:'Touch your *shoe* each time you hear oo!', m:{type:'move', t:'New! Blue! Fruit! Touch your shoe for each oo.'} } ],
+    play:[
+      {type:'tiles', w:['f','r','ui','t'], extra:['oo'], hear:'fruit', pic:'🍐', say:'Level 2: build it. Listen, then build fruit.', how:'F, r, then the *ui* team, then t. Ui says oo.'},
+      {type:'findall', q:'Rhymes with new', grid:['blue','grow','true','now','flew','toe','chew','sit'], find:['blue','true','flew','chew'], findSay:'word that rhymes with new', say:'Tap every word that rhymes with new.', how:'Read the end of each word. Does it say *oo*?'},
+      {type:'storymap', q:'Chaim got a new blue suit for Yom Tov. At lunch, he drank fruit juice. Oh no! The juice spilled on his suit. Bubby wiped it with a damp cloth. The suit looked new again!', slots:['Who','When','Problem','Fix'], cards:['Chaim','at lunch on Yom Tov','Juice spilled on his suit.','Bubby wiped it clean.'], extra:['He flew a kite.'], say:'Level 3: read it. Fill in Chaim\'s story map.', how:'Read slowly. The teams say oo: *new*, *blue*, *fruit*, *juice*.'},
+      {type:'write', q:'What spilled on Chaim\'s suit? Write a sentence.', what:'sentence', model:'Fruit juice spilled on his suit.', keys:[{w:['juice'], tip:'What spilled? Add the juice.'},{w:['suit'], tip:'Where did it spill? Add his suit.'}], min:4, max:12, say:'Write what spilled, and where.', how:'Use two oo words from the story: *juice* and *suit*.'}],
+    done:'You read *ew*, *ue* and *ui*. They all say oo!' };
+  BITE['READ.LV.L03.05'] = { band:'B23', pic:'🌈', style:'build', today:'Read long words with vowel teams',
     why:'Rainbow, peanut, seaweed: big words get easy when every team stays together.',
-    ready:[{q:'Which one is a vowel team?', o:['ai','at','an'], a:'ai'},{q:'Is "ra | bbit" a good split?', o:['no','yes'], a:'no'}],
     bridge:'READ.PHON.L03.01', bridgeName:'Syllable Splitter',
-    watch:{ q:'rainbow and peanut', m:{type:'tiles',w:['rain','bow'],hi:[0]}, steps:[
-      {t:'Rainbow. Find the teams: ai and ow.', m:{type:'tiles',w:['r','ai','n','b','ow'],hi:[1,4]}},
-      {t:'Keep each team whole. Two small words: rain, bow!', m:{type:'tiles',w:['rain','bow'],hi:[0]}},
-      {t:'Peanut. The team ea stays in pea. Pea, nut!', m:{type:'tiles',w:['pea','nut'],hi:[0]}},
-      {t:'Teacher. Not two small words, but keep ea whole: tea, cher!', m:{type:'tiles',w:['tea','cher'],hi:[0]}},
-      {t:'Clasp your hands like a team, and chant!', m:{type:'chant', lines:['A team holds hands, it stays as one.','Split between, and the word is done!']}}], a:'Keep every team whole: rain | bow, pea | nut.' },
-    oops:{ q:'Read: raincoat', wrong:'ra | incoat', right:'rain | coat', why:'Ai is a team. A team is never cut in half.' },
-    ways:['think-aloud','chant with movement','sort','build with tiles','Mistake Detective'], done:'You can read long words with vowel teams!',
-    board:{ one:'A vowel team stays in one part. Split between the two small words.', activity:'Team scissors: boys cut word cards so no team is split.', mistakes:['Cutting a team in half','Reading each vowel of a team alone','Splitting in the middle of a small word'] },
-    do:[
-      {type:'tiles', w:['tea','pot'], extra:['te'], hear:'teapot', pic:'🫖', say:'Listen. Build the word you hear.', how:'Find the team. Keep it in one part.'},
-      {type:'sort', bins:['Team stays together','Team cut in half'], cards:[['oat | meal',0],['o | atmeal',1],['day | time',0],['da | ytime',1]], say:'Is the team kept whole?', how:'Find each team. Is it whole, or cut in half?'}],
-    your:[
-      {type:'listen', q:'Abba made oatmeal on a rainy day.', hear:'Which word has two vowel teams?', o:['oatmeal','rainy','made'], a:'oatmeal', say:'Which word has two teams?', how:'Look for teams like ai, ea, oa. Count them.'},
-      {type:'sort', bins:['Team stays together','Team cut in half'], cards:[['ex | plain',0],['expla | in',1],['tea | cher',0],['te | acher',1],['sleep | y',0],['sle | epy',1]], say:'Is the team kept whole?', how:'Find each team. Is it whole, or cut in half?'},
-      {type:'listen', q:'Moishe split seaweed as "se, aweed".', hear:'Where should the split go?', o:['sea | weed','se | aweed','seaw | eed'], a:'sea | weed', mis:true, say:'Mistake Detective! Fix his split.', how:'Find the teams. Is any team cut in half?'},
-      {type:'findall', grid:['rain','rab','pea','pic','sea','sun'], find:['rain','pea','sea'], findSay:'part with a vowel team', say:'Tap every part with a vowel team.', how:'Look for a vowel team like ai, ea, oa or ee.'},
-      {type:'tiles', w:['row','boat'], extra:['ro','oat'], hear:'rowboat', pic:'🚣', say:'Listen. Build the word you hear.', how:'Find both teams. Keep each one whole.'}] };
-
+    board:{ one:'A vowel team stays in one part. Split between the two small words.', activity:'Team hands: boys clasp hands for a team, then chop between the two small words as the rebbe reads.', mistakes:['Cutting a team in half','Reading each vowel of a team alone','Splitting in the middle of a small word'] },
+    hook:{ kind:'puzzle', pic:'🌈', t:'Two small words hide in *rainbow*.', q:'Can you find them?', pay:'*Rain* and *bow*! Each team stays whole.' },
+    learn:[
+      { t:'First, find every *vowel team*.', m:{type:'tiles', w:['r','ai','n','c','oa','t'], hi:[1,4]}, act:{type:'findall', q:'raincoat', grid:['r','ai','n','c','oa','t'], find:['ai','oa'], findSay:'vowel team', say:'Tap each vowel team in raincoat.', how:'Two vowels side by side make a *team*.'} },
+      { who:{ q:'Where do you *split* seaweed?', o:[['Moishe','se | aweed'],['Dovid','sea | weed']], a:1, why:'Moishe cut the *ea* team in half.' } },
+      { t:'A team holds *hands*. Chop between the small words!', m:{type:'move', t:'Clasp your hands: a team! Now chop: rain | bow.'} } ],
+    play:[
+      {type:'parts', parts:['rain','coat'], roles:['part','part'], extra:['ra','incoat'], mean:'a coat for a rainy day', say:'Build raincoat. Keep each team whole.', how:'Find *ai* and *oa*. Each team stays in one part.'},
+      {type:'label', photo:'core-f-l0305b-today', spots:[{x:71, y:18, lx:82, ly:36, name:'rainbow', tell:'After rain, Dovid sees a rainbow.'},{x:25, y:58, lx:9, ly:70, name:'raincoat', tell:'His raincoat keeps him dry.'},{x:33, y:45, lx:47, ly:48, name:'peanuts', tell:'A bag of peanuts for a snack.'},{x:50, y:92, lx:72, ly:84, name:'sidewalk', tell:'Puddles shine on the sidewalk.'}], extra:['seashell','mailbox'], say:'Read each long word. Label the picture.', how:'Read part by part. Keep each *team* whole.'},
+      {type:'sort', bins:['Team stays whole','Team cut in half'], cards:[['rail | road',0],['ra | ilroad',1],['oat | meal',0],['o | atmeal',1],['sun | beam',0],['sunbe | am',1]], say:'Is each team whole? Sort the splits.', how:'Find the teams first. A good split never *cuts* one.'},
+      {type:'listen', q:'Read: sailboat', hear:'How many vowel teams are in sailboat?', o:['1','2','3'], a:'2', say:'Count the vowel teams in sailboat.', how:'*Ai* is one team. *Oa* is one more. Count each team once.'}],
+    done:'You read long words! Keep each *team* whole, then split.' };
   /* ===== Grade 2 Unit 3 "Bossy r and tricky endings" (F-map section 5): air/are/ear, consonant-le, tch/dge ===== */
   var SHC = 'short: it is closed', LGN = 'long: it says its name';
 
@@ -524,29 +502,21 @@
         'Which ending finishes the word? The bird is in a ca… .':'Say the word.\nIs the vowel short or long?',
         'Which ending finishes the word? We ate a sweet pea… .':'Say the word.\nIs the vowel short or long?' } };
 
-  BITE['READ.LV.L03.06'] = { band:'B23', pic:'🪑', today:'Read air, are and ear',
+  BITE['READ.LV.L03.06'] = { band:'B23', pic:'🪑', style:'case', today:'Read air, are and ear',
     why:'Chair, share, bear: these teams are in words you read and say every day.',
-    ready:[{q:'Which word has bossy r?', o:['car','cat','cap'], a:'car'},{q:'Which word has a vowel team?', o:['rain','ran','run'], a:'rain'}],
     bridge:'READ.PHON.L03.02', bridgeName:'Bossy R',
-    watch:{ q:'air teams', m:{type:'tiles',w:['ch','air'],hi:[1]}, steps:[
-      {t:'Chair. A, i, r together say air.', m:{type:'tiles',w:['ch','air'],hi:[1]}},
-      {t:'Share. A, r, e say air too. The e is quiet.', m:{type:'tiles',w:['sh','are'],hi:[1]}},
-      {t:'Bear. E, a, r can say air as well!', m:{type:'tiles',w:['b','ear'],hi:[1]}},
-      {t:'Ear can also say eer, like hear. Try eer first!', m:{type:'tiles',w:['h','ear'],hi:[1]}},
-      {t:'Point to a chair with Naftali and chant!', m:{type:'chant', lines:['Air and are and ear say air,','chair and share and a big brown bear!']}}], a:'air, are and ear say air; ear can also say eer' },
-    oops:{ q:'Read: share', wrong:'shar-eh', right:'shair', why:'A, r, e is a team. The e is quiet. Together they say air.' },
-    ways:['think-aloud','chant with pointing','sort by sound','build with tiles','Mistake Detective'], done:'You can read air, are and ear!',
     board:{ one:'Air, are and ear can say air. Ear can also say eer: try eer first, then pick the word that makes sense.', activity:'Air or eer: boys stand up for air words and sit for eer words as the rebbe reads.', mistakes:['Saying the quiet e in are','Reading every ear as eer','Reading air as two sounds'] },
-    do:[
-      {type:'sort', bins:['air, like chair','eer, like hear'], cards:[['a big bear',0],['a pear to eat',0],['I hear you',1],['dear Abba',1],['a long beard',1],['near the door',1]], say:'Read each one. Does ear say air or eer?', how:'Try eer, then air. Which word fits?'},
-      {type:'tiles', w:['ch','air'], extra:['are'], hear:'chair', pic:'🪑', say:'Listen. Build the word you hear.', how:'Both teams say air. Which one did chair use in the lesson?'}],
-    your:[
-      {type:'listen', q:'Chaim read "pear" as "peer".', hear:'What should ear say here?', o:['air','eer','ar'], a:'air', mis:true, say:'Mistake Detective! What should ear say?', how:'Try both sounds. Which one is the fruit?'},
-      {type:'match', pairs:[['chair','🪑'],['pear','🍐'],['square','⬛'],['bear','🐻']], say:'Read each word. Match it to its picture.', how:'Find the team. It says air. Blend the word.'},
-      {type:'tiles', w:['s','qu','are'], extra:['air'], hear:'square', pic:'⬛', say:'Listen. Build the word you hear.', how:'Both teams say air. How did square look in the match?'},
-      {type:'findall', grid:['hair','her','care','car','pear','peek'], find:['hair','care','pear'], findSay:'word with the air sound', say:'Tap every word with the air sound.', how:'Read each word. Do you hear air, like chair?'},
-      {type:'listen', q:'Zaidy will repair the old chair.', hear:'Which two words have the air sound?', o:['repair, chair','old, will','Zaidy, repair'], a:'repair, chair', say:'Challenge! Find both air words.', how:'Read each word. Listen for air.'}] };
-
+    hook:{ kind:'mystery', pic:'✉️', t:'Bubby\'s note says: *I can hear a bear.*', q:'Do hear and bear rhyme?', o:['Yes','No'], pay:'No! *Hear* says eer. *Bear* says air. Same letters!' },
+    learn:[
+      { t:'Remember Bossy R? *Care* is not *car*.', act:{type:'listen', hear:'care', o:['car','care','core'], a:'care', say:'Listen. Tap the word you hear.', how:'Care has a *quiet* e. Are says air.'} },
+      { t:'*air* and *are* both say air.', m:{type:'tiles', w:['ch','air'], hi:[1]}, act:{type:'tiles', w:['ch','air'], extra:['ar','or'], hear:'chair', pic:'🪑', say:'Bubby needs a chair. Build chair.', how:'Ch, then the *air* team. Air says air.'} },
+      { t:'*ear* has two sounds. Try *eer* first!', act:{type:'cloze', t:'Come sit ___ me, says Bubby.', o:['near','bear','pear'], a:'near', say:'Read it. Which ear word makes sense?', how:'Try *eer*: near. Sit near me makes sense.'} },
+      { t:'Sing the *ear* rule with Naftali!', m:{type:'chant', lines:['Ear, ear, try eer first: hear, near, dear!','Not a word? Then air: bear, pear, wear!']} } ],
+    play:[
+      {type:'findall', q:'Bubby\'s chair', grid:['bear','near','pear','car','wear','hear','stair','star'], find:['bear','pear','wear','stair'], findSay:'word that rhymes with chair', say:'Tap every word that rhymes with chair.', how:'Chair ends in *air*. Read each word. Does it say air?'},
+      {type:'organizer', shape:'compare', title:'Ear says two sounds', cols:['ear says air, like bear','ear says eer, like hear'], rows:['an animal','you do it'], cards:['bear','deer','wear','hear'], extra:['year','pear'], say:'Read each ear word. Put it in its box.', how:'Try *eer*, then *air*. Then ask: an animal, or something you do?'},
+      {type:'write', q:'Bubby asks: what will you share on Shabbos?', what:'sentence', bank:['share','pear','chair','care'], model:'I will share my pear with Bubby.', keys:[{w:['share'], tip:'Use the word share. What will you share?', neg:false}], min:4, max:12, say:'Write what you will share. Use the word share.', how:'Start with *I will share*. End with a dot.'}],
+    done:'You read *air*, *are* and *ear*. For ear, try eer first!' };
   BITE['READ.PHON.L03.07'] = { band:'B23', pic:'🕯️', today:'Read words that end in consonant-le',
     why:'Table, candle, puzzle, little: hundreds of words end this way.',
     ready:[{q:'Is "ta" open or closed?', o:['open','closed'], a:'open'},{q:'Is "pud" open or closed?', o:['closed','open'], a:'closed'}],

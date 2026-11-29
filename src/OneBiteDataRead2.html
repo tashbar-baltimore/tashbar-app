@@ -148,47 +148,36 @@ B['READ.LIT.L03.01']={ band:'B23', pic:'⛰️', today:'Retell a story: beginnin
     {type:'match', pairs:[['Beginning','how it starts'],['Middle','the problem'],['End','how it is solved'],['Lesson','what to do']], say:'Match each part of a retell to what it tells.', how:'Crouch for beginning, stand for middle, reach up for end. The lesson tells us what to do.'},
     {type:'tiles', w:['rain','tent leaks','move bags','laugh'], extra:['green tent'], hear:'At camp, rain came in the night. Their tent was green. The tent leaked. Shimon and Tzvi moved everyone\'s bags to a dry corner. In the morning, they laughed about it.', q:'Challenge: camp', say:'Challenge! Retell the big parts in order.', how:'A retell tells the big parts. The green tent is a small detail: leave it out. Beginning: the rain. Middle: the leak. End: they fixed it and laughed.'}] };
 
-B['READ.LV.L03.01']={ band:'B23', pic:'🦉', today:'Read the vowel teams oo, ow and ou', why:'Moon, snow, mouth: these teams are in hundreds of words you read every day.',
-  ready:[{q:'Which word has the ai team?', o:['rain','ran','run'], a:'rain'},{q:'Oa says long o. Which word has oa?', o:['goat','got','gate'], a:'goat'}],
+B['READ.LV.L03.01']={ band:'B23', pic:'🦉', style:'discover', today:'Read the vowel teams oo, ow and ou', why:'Moon, snow, mouth: these teams are in hundreds of words you read every day.',
   bridge:'READ.LV.L02.02',
-  watch:{ q:'moon, snow, mouth', m:{type:'tiles',w:['m','oo','n'],hi:[1]}, steps:[
-    {t:'Listen: oo. I make a round mouth: oo. Now I look: o and o together spell that one sound. Moon!', m:{type:'tiles',w:['m','oo','n'],hi:[1]}},
-    {t:'I see o and w at the end: snow. Ow can say o, like snow.', m:{type:'tiles',w:['s','n','ow'],hi:[2]}},
-    {t:'C, ow. Does it say co? Not a word. Try ow: cow! I try both sounds and keep the real word.', m:{type:'tiles',w:['c','ow'],hi:[1]}},
-    {t:'I see o and u: ou says ow, like mouth. I blend: m, ou, th. Mouth!', m:{type:'tiles',w:['m','ou','th'],hi:[1]}}], a:'oo = moon, ow = snow or cow, ou = mouth' },
-  oops:{ q:'Snow or snap?', wrong:'snap', right:'snow', why:'Read all the way to the end. Snow ends with the ow team. Here ow says oh.' },
-  ways:['think-aloud','hear and tap','build words with tiles','sort by sound','Mistake Detective'], done:'You can read oo, ow and ou!',
-  board:{ one:'Two letters, one sound: oo (moon), ow (snow, cow), ou (mouth).', activity:'Team hunt: boys circle oo, ow and ou in a short story and sort the words on the board.', mistakes:['Guessing from the first letters (snap for snow)','Reading the two letters as two sounds','Forgetting that ow has two sounds'] },
-  do:[
-    {type:'listen', hear:'cow', o:['cow','cot','cub'], a:'cow', pic:'🐄', say:'Listen. Tap the word you hear.', how:'C, ow. Try co: not a word. Try ow: cow! Ow says ow here.'},
-    {type:'tiles', w:['b','r','oo','m'], extra:['o'], hear:'broom', pic:'🧹', say:'Help Ima sweep! Build the word broom.', how:'Say it slowly: b, r, oo, m. The oo team is one tile.'}],
-  your:[
-    {type:'sort', bins:['ow says oh','ow says ow'], cards:[['grow',0],['cow',1],['show',0],['town',1],['blow',0],['down',1]], say:'Try both sounds. Which one makes a real word?', how:'Grow, show, blow: ow says oh. Cow, town, down: ow says ow.'},
-    {type:'tiles', w:['c','l','ou','d'], extra:['oo'], hear:'cloud', pic:'☁️', say:'Listen. Build the word cloud.', how:'C, l, then the ou team, then d. Ou says ow.'},
-    {type:'listen', q:'Zaidy saw a brown cow in town.', hear:'What did Zaidy see?', o:['a cow','a crow','a cloud'], a:'a cow', say:'Mistake Detective: read it, then tap.', how:'Read to the end. C, ow: cow. Crow has an r.'},
-    {type:'match', pairs:[['the moon is out','🌙'],['a cow in town','🐄'],['Zaidy\'s house','🏠'],['snow on a roof','❄️']], say:'Read each one. Match it to its picture.', how:'Find the team in each word: oo, ou or ow. Blend, then read it all.'},
-    {type:'findall', q:'Challenge: ow says ow, like cow!', grid:['how','snow','now','show','wow','grow','town','low'], find:['how','now','wow','town'], findSay:'ow that says ow', say:'Challenge! Tap every word where ow says ow.', how:'Try both sounds. How, now, wow, town: ow says ow. Snow, show, grow, low: ow says oh.'}] };
+  board:{ one:'Two letters, one sound: oo (moon), ow (snow, cow), ou (mouth).', activity:'Two sounds of ow: boys put hands on cheeks for oh (snow) and bump a knee for ow (cow) as the rebbe reads.', mistakes:['Guessing from the first letters (snap for snow)','Reading the two letters as two sounds','Forgetting that ow has two sounds'] },
+  hook:{ kind:'notice', pic:'❄️ 🐄', t:'Look: *snow* and *cow*. Both end in *ow*.', q:'Say them. What do you notice?', pay:'Same letters, *two* sounds: oh and ow! Today you try both.' },
+  learn:[
+    { t:'Two letters, *one* sound: a *vowel team*.', act:{type:'listen', hear:'boat', o:['boat','bat','bot'], a:'boat', pic:'⛵', say:'Listen. Tap the word with the oa team.', how:'O and a team up. They say *o*, like boat.'} },
+    { t:'*oo* says oo, like *moon*. *ou* says ow.', m:{type:'tiles', w:['m','oo','n'], hi:[1]}, act:{type:'tiles', w:['h','oo','t'], extra:['ou'], hear:'hoot', pic:'🦉', say:'The owl says hoot. Build hoot.', how:'Say it slowly: h, *oo*, t. The oo team is one tile.'} },
+    { t:'*ow* has two sounds. Try *both*!', act:{type:'sort', bins:['ow says oh, like snow','ow says ow, like cow'], cards:[['snow',0],['cow',1],['grow',0],['brown',1],['slow',0],['town',1]], say:'Try both sounds. Keep the real word.', how:'Read it with *oh*. Read it with *ow*. Which one is a word?'} },
+    { who:{ q:'Abba points: a *brown* cow. How do you read *brown*?', o:[['Ezra','brone, like snow'],['Shmuel','brown, like cow']], a:1, why:'Brone is not a word. *Ow* like cow is.' } },
+    { t:'Act out the *two* sounds of ow!', m:{type:'move', t:'Hands on cheeks: oh, snow! Bump your knee: ow, cow!'} } ],
+  play:[
+    {type:'dictation', q:'At the farm', hear:'The brown cow says moo.', w:['The','brown','cow','says','moo.'], extra:['moon','crow'], say:'Listen. Build what Shmuel heard at the farm.', how:'Find the teams: *ow* in brown and cow, *oo* in moo.'},
+    {type:'findall', q:'The farmer\'s mouse!', grid:['house','hose','mouse','moss','out','oat','round','road'], find:['house','mouse','out','round'], findSay:'word where ou says ow', say:'Tap every word where ou says ow.', how:'Look for o and u side by side. *Ou* says ow, like mouth.'},
+    {type:'write', q:'The owl wakes up at night. What does it say?', what:'sentence', bank:['owl','hoot','night'], model:'The owl says hoot.', keys:[{w:['owl'], tip:'Who says it? Add the owl.'},{w:['hoot','hoo'], tip:'What sound does an owl make? Add it.'}], min:3, max:10, say:'Write what the owl says. Use the word owl.', how:'Start with a capital. Tell *who* and *what* it says.'} ],
+  done:'You read *oo*, *ow* and *ou*! For ow, try both sounds.' };
 
-B['READ.LV.L03.02']={ band:'B23', pic:'💡', today:'Read igh, and y at the end of a word', why:'Night, light, fly, happy: you will find these in every storybook.',
-  ready:[{q:'Ou says ow. Which word has ou?', o:['out','oat','at'], a:'out'},{q:'Which word has oo?', o:['moon','man','men'], a:'moon'}],
+B['READ.LV.L03.02']={ band:'B23', pic:'💡', style:'story', today:'Read igh, and y at the end of a word', why:'Night, light, fly, happy: you will find these in every storybook.',
   bridge:'READ.LV.L03.01', bridgeName:'Vowel Teams 2',
-  watch:{ q:'light, cry, bunny', m:{type:'tiles',w:['l','igh','t'],hi:[1]}, steps:[
-    {t:'Listen: i, like night. Three letters spell that one sound: i, g, h. The g and h are quiet. Light!', m:{type:'tiles',w:['l','igh','t'],hi:[1]}},
-    {t:'I see y at the end of cry. I clap it: one beat. A short word, so y says eye. Cry!', m:{type:'tiles',w:['c','r','y'],hi:[2]}},
-    {t:'I see y at the end of bunny. I clap it: bun, ny. Two beats, a long word, so y says ee. Bunny!', m:{type:'tiles',w:['b','u','n','n','y'],hi:[4]}},
-    {t:'Y at the start says yuh, like yes. Y at the end is a vowel. My rule: clap first. One beat: y says eye. Two beats: y says ee.'}], a:'igh = eye; end y says eye (one beat) or ee (two beats)' },
-  oops:{ q:'Cry: what does y say?', wrong:'e', right:'i', why:'Cry is a short word, one beat. Short word: y says eye.' },
-  ways:['think-aloud','clap the beats','build words with tiles','sort by sound','Mistake Detective'], done:'You can read igh and the end y!',
   board:{ one:'Igh says eye. End y: one beat says eye, two beats says ee.', activity:'Clap and sort: boys clap each y word and stand on the i side or the e side.', mistakes:['Using e for short words like fly','Saying the g and h in igh','Reading end y as y-uh'] },
-  do:[
-    {type:'listen', hear:'spy', o:['spy','spin','sip'], a:'spy', say:'Listen. Tap the word you hear.', how:'Clap spy: one beat. Short word, so y says eye. Spy!'},
-    {type:'tiles', w:['b','r','igh','t'], extra:['i'], hear:'bright', say:'Listen. Build the word bright.', how:'B, r, then igh, then t. Igh is one tile. It says eye.'}],
-  your:[
-    {type:'sort', bins:['y says eye','y says ee'], cards:[['cry',0],['dry',0],['my',0],['funny',1],['happy',1],['puppy',1]], say:'Help Ima sort! Clap it. Does y say i, or e?', how:'One beat: y says eye. Two beats: y says ee.'},
-    {type:'tiles', w:['p','u','p','p','y'], extra:['i'], hear:'puppy', pic:'🐶', say:'Listen. Build the word puppy.', how:'Clap it: pup, py. Two p letters in the middle. The y at the end says ee.'},
-    {type:'findall', grid:['my','yes','by','cry','copy','shy','body','try'], find:['my','by','cry','shy','try'], findSay:'y that says eye', say:'Mistake Detective: tap every word where y says eye.', how:'The mistake is saying e in short words. Clap: my, by, cry, shy, try have one beat, so y says eye. In yes, y is at the start: it says yuh.'},
-    {type:'match', pairs:[['night','time to sleep'],['candy','a Purim treat'],['baby','a little one'],['sky','up above us']], say:'Read each word. Match it to what it means.', how:'Read the word first: igh says eye, end y says eye or e. Then think what it means.'},
-    {type:'listen', q:'Challenge: Baby Shira may cry at night.', hear:'Which word has a y that says e?', o:['baby','cry','night'], a:'baby', say:'Challenge! Read it. Which word has y saying e?', how:'Clap baby: ba, by. Two beats, so y says ee. Cry has one beat.'}] };
+  hook:{ kind:'riddle', pic:'🕯️', t:'Shabbos is over. Abba lights me. I am bright!', q:'What am I?', o:['the Havdalah light','the moon','a kite'], pay:'The *light*! Light, bright, night: they all have *igh*.' },
+  learn:[
+    { t:'*igh* says i, like *night*. G and h are *quiet*.', m:{type:'tiles', w:['n','igh','t'], hi:[1]}, act:{type:'trace', glyph:'igh', name:'igh team', say:'Trace igh. Say i as you trace.', how:'Trace i, then g, then h. Only *i* makes a sound.'} },
+    { t:'Yossi hears a *y* at the end. Clap it!', act:{type:'listen', q:'Baby Moshe will cry.', hear:'Clap cry. One beat or two?', o:['one beat: y says i','two beats: y says ee'], a:'one beat: y says i', say:'Clap cry. Then tap what y says.', how:'Cry has *one* beat. One beat: y says i.'} },
+    { t:'Clap and sing the *y* rule!', m:{type:'chant', lines:['One clap: my, fly, cry: y says i!','Two claps: hap-py, bun-ny: y says ee!']} } ],
+  play:[
+    {type:'organizer', shape:'mountain', title:'Yossi\'s Motzei Shabbos', cards:['Shabbos is over. Yossi spots three stars.','Abba lights the bright light. Moshe starts to cry.','Yossi holds Moshe up high to see the light.','Moshe is happy. He claps his hands!'], extra:['Yossi flies a kite in the sun.'], say:'Read each part. Build Yossi\'s story mountain.', how:'Read the *igh* and *y* words. Start at the bottom. Climb to the big moment.'},
+    {type:'tiles', w:['s','l','ee','p','y'], extra:['i'], hear:'sleepy', pic:'😴', say:'Moshe is sleepy now. Build sleepy.', how:'Clap it: sleep-y. Two beats, so y says *ee*. Ee is one tile.'},
+    {type:'findall', q:'Clap each word.', grid:['my','yes','sky','happy','try','bunny','shy','yard'], find:['my','sky','try','shy'], findSay:'word where y says i', say:'Tap every word where y says i.', how:'One beat: y says *i*. Y at the start says yuh, like yes.'},
+    {type:'cloze', t:'Now Yossi is in bed. He sees the ___.', o:['moon','moan','man'], a:'moon', say:'Read it. Which word makes sense?', how:'*Oo* says oo, like moon. Read each word in the gap.'} ],
+  done:'You read *igh* and end *y*! Clap to find what y says.' };
 
 B['READ.PHON.L03.02']={ band:'B23', pic:'🌽', today:'Read words with Bossy R', why:'Car, corn, bird, shirt: Bossy R is in so many words you use every day.',
   ready:[{q:'Which word has a short a?', o:['cat','cake','car'], a:'cat'},{q:'Which word has a short o?', o:['fox','for','foe'], a:'fox'}],
