@@ -141,8 +141,8 @@ return N(`A rectangle has an area of ${l*w} square inches. One side is ${l} inch
 'MATH.MEAS.L04.03':{name:'Perimeter',
 how:['Perimeter is the distance all the way around a shape.','Add every side: a 5 by 3 rectangle is 5 + 3 + 5 + 3 = 16.','For a square, all 4 sides are the same: multiply one side by 4.'],
 gen(){ const k=RI(0,3);
-if(k===0){ const l=RI(3,12), w=RI(2,9); const pic=[rep('\u{1F7EB}',Math.min(l,10))].concat(Array(Math.min(w,5)-2>0?Math.min(w,5)-2:0).fill('\u{1F7EB}'+rep('⬜',Math.min(l,10)-2)+'\u{1F7EB}'),[rep('\u{1F7EB}',Math.min(l,10))]).join('\n');
- return N(`${nm()} walks all the way around a garden ${l} meters long and ${w} meters wide. How many meters does he walk?`, 2*(l+w), `Add all 4 sides: ${l} + ${w} + ${l} + ${w}.`, {pic}); }
+if(k===0){ const l=RI(3,12), w=RI(2,9);   /* no picture: a drawing of border squares could be counted as the perimeter (it is 4 short) */
+ return N(`${nm()} walks all the way around a garden ${l} meters long and ${w} meters wide. How many meters does he walk?`, 2*(l+w), `Add all 4 sides: ${l} + ${w} + ${l} + ${w}.`); }
 if(k===1){ const s=RI(2,12); return N(`A square challah board has sides of ${s} inches. What is its perimeter?`, 4*s, `A square has 4 equal sides: ${s} ${X} 4.`); }
 if(k===2){ const n=RI(3,6), sd=[...Array(n)].map(()=>RI(2,12)); return N(`A shape has ${n} sides: ${sd.join(' cm, ')} cm. What is its perimeter in cm?`, sd.reduce((p,c)=>p+c,0), 'Add up every side. Go one side at a time.'); }
 const l=RI(4,12), w=RI(2,l-1), P=2*(l+w); return N(`A rectangle has a perimeter of ${P} feet. Its length is ${l} feet. What is its width?`, w, `The two lengths make ${l} + ${l} = ${2*l}. The two widths make ${P} ${S} ${2*l}. Split that in half.`); }},
@@ -156,7 +156,7 @@ return MX(`${ev[0].toUpperCase()+ev.slice(1)} starts at ${t1} and takes ${e} min
 'MATH.MEAS.L04.05':{name:'Liters and Grams',
 how:['Liters (L) measure how much liquid a container holds. A big water bottle holds about 1 liter.','Grams (g) and kilograms (kg) measure how heavy something is. A paper clip is about 1 gram; a big Gemara is about 1 kilogram.','Add and subtract liters, grams and kilograms like regular numbers.'],
 gen(){ const k=RI(0,3);
-if(k===0){ const [it,u]=PICK([['a bathtub full of water','liters'],['a pot of chicken soup','liters'],['a bucket of water','liters'],['a raisin','grams'],['a pencil','grams'],['a grape','grams'],['a watermelon','kilograms'],['a big bag of flour for challah','kilograms'],['a boy','kilograms']]);
+if(k===0){ const [it,u]=PICK([['the water in a bathtub','liters'],['the soup in a pot','liters'],['the water in a bucket','liters'],['how heavy a raisin is','grams'],['how heavy a pencil is','grams'],['how heavy a grape is','grams'],['how heavy a watermelon is','kilograms'],['how heavy a big bag of flour is','kilograms'],['how heavy a boy is','kilograms']]);
  return MX(`Which unit is best for measuring ${it}?`, op(u,['liters','grams','kilograms']), 'Liquid that fills a container: liters. Light things: grams. Heavy things: kilograms.'); }
 if(k===1){ const a=RI(2,12), b=RI(2,12); return N(`${nm()} pours ${a} liters of water into the urn for Shabbos, then ${b} liters more. How many liters are in the urn?`, a+b, `Put the two amounts together: ${a} + ${b}.`, {pic:'\u{1FAD7}'}); }
 if(k===2){ const a=RI(5,20), b=RI(1,a-1); return N(`A bag of flour weighs ${a} kilograms. ${nm()}'s father uses ${b} kilograms for challah. How many kilograms are left?`, a-b, `Start with ${a} and take away ${b}.`, {pic:'\u{1F35E}'}); }
