@@ -496,22 +496,22 @@ K('MATH.OPS.L03.01',[
 /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): N(id, lesson) gives a lesson the new shape (hook, learn, play, done).
    The old do/your lists are dropped, so the lesson plays THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words. */
 function N(id,f){ var b=B[id]; if(!b){ return; } delete b.do; delete b.your; delete b.ready; for(var k in f){ b[k]=f[k]; } }
-N('MATH.OPS.L03.01',{ today:'Add and subtract: tens first, then ones',
-  hook:{ kind:'guess', pic:'🎟️', t:'Yossi has *38* stickers. Zaidy gives him *45* more.', q:'About how many does he have now?', o:['about 60','about 80','about 100'],
-    pay:'He has *83*! Tens first, then ones. Quick and easy.' },
+N('MATH.OPS.L03.01',{ style:'story', today:'Add and subtract within 100: tens, then ones',
+  hook:{ kind:'story', pic:'📚', t:'The shul library has *47* seforim. Families bring *28* more.', q:'About how many seforim now?', o:['about 60','about 75','about 90'],
+    pay:'It is *75*: tens first, then the ones.' },
   learn:[
-    { t:'Every number has *tens* and *ones*.', m:{type:'blocks', tens:3, ones:8}, act:{type:'cloze', t:'38 is ___ tens and 8 ones.', o:['3','8','38'], a:'3', say:'Look at the blocks. How many *tens*?', how:'Count the tall sticks. Each one is *10*.'} },
-    { t:'Split *45*: 40 and 5. Add the *tens*: 38 + 40 = 78.', act:{type:'hop', start:38, add:40, unit:10, from:30, to:90, land:true, say:'Hop *4 tens* from 38. Where do you land?', how:'Each hop is *10*. Count 48, 58 ... four hops. Tap there.'} },
-    { t:'Then the *5 ones*. Hop past *80* to *83*.', m:{type:'chant', lines:['Split the second number,','hop the tens,','then add the ones!']},
-      act:{type:'hop', start:78, add:5, unit:1, from:75, to:86, land:true, say:'Hop *5 ones* from 78. Where do you land?', how:'Count in your head: 79, *80*, 81, 82, 83. Tap *83*.'} },
-    { t:'Taking away *25*? Split it: 20 and 5. Back *2 tens* first.', act:{type:'hop', start:83, add:-20, unit:10, from:50, to:90, land:true, say:'Hop back *2 tens* from 83. Where do you land?', how:'Each hop back is *10*. Count 73, *63*. Tap there.'} },
-    { who:{ q:'83 − 25 = ?', o:[['Moshe','62'],['Eli','58']], a:1, why:'Moshe *flipped the ones*: he did 5 − 3. Eli took 20, then *5*.'} } ],
+    { t:'Every number has *tens* and *ones*.',
+      act:{type:'blocks', n:47, q:'47 seforim on the shelf', say:'Build the *47* seforim.', how:'Rods are tens. Cubes are ones.'} },
+    { t:'28 more come. Add the *tens* first: 47 + 20.',
+      act:{type:'hop', start:47, add:20, unit:10, from:37, to:87, land:true, say:'Hop 2 tens from 47. Tap where you land.', how:'Each hop is *10*. Count the hops.'} },
+    { t:'Then the *ones*: 67 + 8. *Make ten* first!', m:{type:'move', t:'Clap 3 times to reach 70. Then 5 more claps!'},
+      act:{type:'cloze', t:'67 + 3 = 70. Then ___ more makes the 8.', o:['3','5','8'], a:'5', say:'Split the 8 to *make ten*.', how:'8 is two parts. One part gets you to 70.'} },
+    { t:'Taking away? *Tens* first, then *ones*. 75 − 26: 55, then 49.', m:{type:'blocks', tens:4, ones:9} } ],
   play:[
-    {type:'sort', mis:true, bins:['Right','Flipped the ones'], cards:[['52−17=35',0],['52−17=45',1],['74−38=36',0],['74−38=44',1]], say:'Right, or did they *flip the ones*?', how:'You can\'t take 7 from 2. Take the *tens* first: 52 − 10 = 42. Then the *ones*.'},
-    {type:'blocks', n:73, q:'Shmuli has 46 stickers. He gets 27 more. How many now?', say:'Build the total: *tens first*, then ones.', how:'Split 27: 20 and 7. 46 + 20 = *66*. Then 66 + 7: count on 67, 68, 69, 70 ... Build that number.'},
-    {type:'order', steps:['57 + 26','Split 26: 20 and 6','Tens: 57 + 20 = 77','Ones: 77 + 6 = 83'], say:'Put the steps for *57 + 26* in order.', how:'Start with the problem. *Split* it, add the *tens*, then the *ones*.'},
-    {type:'hop', start:32, add:-7, unit:1, from:23, to:34, q:'Bubby baked 52 rugelach. The family ate 27. 52 − 20 = 32.', land:true, say:'Hop back *7 ones* from 32. Where do you land?', how:'Count back in your head: 31, *30*, 29 ... seven hops. Tap there.'} ],
-  done:'You add and subtract big numbers: *tens first*, then *ones*.' });
+    {type:'barmodel', story:'The library had 75 seforim. Boys took out 26. How many are left?', shape:'join', choose:['join','compare'], vals:{whole:75, part:26}, ask:'part2', unit:'seforim', say:'Build the bar model. Then take away: tens, then ones.', how:'75 is the whole bar. 26 is one part. 75 − 20, then take the 6.'},
+    {type:'order', q:'92 seforim. Boys take out 37.', steps:['92 − 37','Split 37: 30 and 7','Tens: 92 − 30 = 62','Ones: 62 − 7 = 55'], extra:['Ones: 62 − 7 = 65'], say:'Put the take-away steps in *order*.', how:'Problem first. Split, take the tens, then the ones. Cross 60 carefully.'},
+    {type:'sort', q:'The gabbai checks the boys\' adding.', bins:['Right','Forgot the new ten'], cards:[['38 + 25 = 63',0],['38 + 25 = 53',1],['46 + 37 = 83',0],['46 + 37 = 73',1]], say:'Check each one. Tap right, or *forgot the new ten*.', how:'38 + 20 = 58. Adding 5 more crosses *60*: a new ten.'} ],
+  done:'You add and take away big numbers: *tens first*, then *ones*.' });
 if(B['MATH.OPS.L03.01']&&B['MATH.OPS.L03.01'].board){ B['MATH.OPS.L03.01'].board.one='Split the second number. Tens first, then ones.'; }
 
 Q('MATH.PV.L03.01',{ today:'Read, build and compare numbers to 1,000',
@@ -563,7 +563,7 @@ Q('MATH.MEAS.L03.04',{ today:'Count coins biggest first; count up to make change
     {t:'Chant it: Quarter 25, dime is 10, nickel 5, a penny 1!', m:{type:'chant',lines:['Quarter 25, dime is 10,','nickel 5, a penny 1!']}}], a:'67¢' } });
 K('MATH.MEAS.L03.04',[
   {type:'match', pairs:[['quarter','25¢'],['dime','10¢'],['nickel','5¢'],['penny','1¢']], say:'Match each coin to what it is worth.', how:'Quarter 25¢, dime 10¢, nickel 5¢, penny 1¢.'},
-  {type:'hop', start:0, add:75, unit:25, from:0, to:100, q:'3 quarters', say:'Count 3 quarters. Hop by 25s.', how:'25, 50, 75. 3 quarters is 75¢.'}],[
+  {type:'coins', total:136, coins:['D','q','d','n','p'], q:'Yehuda pays $1.36 for juice and cups.', say:'Make $1.36 with a bill and coins.', how:'Start with the dollar bill. Then add the biggest coin that is not too much. Count on from $1.00 as you add each coin.'}],[
   {type:'sort', bins:['Right','Mistake'], cards:[['40¢',0],['5¢',1],['32¢',1]], q:'3 dimes and 2 nickels', mis:true, say:'How many cents? Which answers are mistakes?', how:'5¢ counted coins, not value. 32¢ treated nickels as pennies. 10, 20, 30, 35, 40.'},
   {type:'tiles', w:['Quarters: 25, 50','Dimes: 60, 70','Nickel: 75','Penny: 76'], extra:['Pennies first: 1'], q:'2 quarters, 2 dimes, 1 nickel, 1 penny', say:'Biggest coins first. Put the counting steps in order.', how:'Start with quarters: 25, 50. Dimes: 60, 70. Nickel: 75. Penny: 76¢.'},
   {type:'hop', start:20, add:80, unit:10, from:0, to:100, q:'A sticker costs 20¢. You pay with $1.', say:'Count up from 20¢ to 100¢. That is the change.', how:'Hop by 10s from 20 to 100: 8 hops is 80¢.'},
@@ -588,6 +588,23 @@ K('MATH.GEO.L03.01',[
   {type:'listen', hear:'a square: 4 equal sides and 4 square corners', o:['🟦','▬','🔺'], a:'🟦', say:'Listen. Tap the shape you hear.', how:'A square has 4 equal sides. A long rectangle does not.'},
   {type:'findall', grid:['🟦','🔺','▬','⬠','🟩','⬡','◆','◢'], find:['🟦','▬','🟩','◆'], findSay:'quadrilateral, a shape with 4 sides', say:'Tap every quadrilateral: every shape with 4 sides.', how:'Quad means 4. Squares, rectangles and diamonds all have 4 sides.'},
   {type:'hop', start:0, add:20, unit:5, from:0, to:25, q:'4 rows and 5 columns of squares', say:'Challenge! 4 rows, 5 squares in each. Hop by 5s.', how:'Each row has 5 squares. Hop once per row: 5, 10, 15, 20.'}]);
+/* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.GEO.md: drawn shapes (shape:) and grids (grid:) from OBK.pic. */
+N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by counting their sides; rows and columns',
+  hook:{ kind:'notice', pic:'✂️', m:{type:'kpic', p:['shape:hexL','shape:house','shape:kite']}, t:'Avraham cut paper shapes for the sukkah.', q:'Put a finger on one corner. Go around. What do you notice?',
+    pay:'Every shape has *sides* and *corners*. Count them to name it.' },
+  learn:[
+    { t:'A *side* is straight. A *corner* is where sides meet.', m:{type:'kpic', p:['shape:tri#','shape:pent']},
+      act:{type:'storymap', slots:['Left shape: sides','Left shape: corners','Right shape: sides','Right shape: corners'], cards:['3','3','5','5'], extra:['4'], say:'Count the sides. Then count the corners.', how:'The triangle shows how: 1, 2, 3. Count the other shape the same way.'} },
+    { t:'Corners always match sides. 3 sides: triangle. 4 sides: *quadrilateral*. 5: *pentagon*. 6: hexagon.', m:{type:'kpic', p:['shape:tri','shape:quad','shape:pent','shape:hex']} },
+    { t:'A *square* has 4 equal sides and 4 square corners.', m:{type:'move', t:'Trace a square in the air. Count each side: 1, 2, 3, 4!'},
+      act:{type:'sort', bins:['Square','Not a square'], cards:[['shape:sqt!',0],['shape:rect!',1],['shape:sqs!',0],['shape:rhomb!',1]], say:'Check both rules. Then tap: square or not.', how:'Same mark on all 4 sides? A box in every corner? It needs both.'} },
+    { t:'*Rows* go across. *Columns* go up and down.', m:{type:'kpic', p:['grid:3x4']},
+      act:{type:'cloze', t:'This window has 3 rows and ___ columns.', o:['3','4','12'], a:'4', say:'Count the columns: up and down.', how:'A column is one line of squares going up and down.'} } ],
+  play:[
+    {type:'label', pic:'decor', q:'Avraham hangs his shapes on a string.', spots:[{at:'pentagon'},{at:'quadrilateral'},{at:'triangle'},{at:'hexagon'}], say:'Count each shape\'s sides. Put on its name.', how:'Count the sides first. Then find the name for that many.'},
+    {type:'tenframe', n:10, q:'The small sukkah window: 2 rows, 5 panes in each.', say:'Fill every pane of the window.', how:'Fill the top row: 5 panes. Then the bottom row: 5 more.'},
+    {type:'tiles', pic:'grid:4x5', q:'The big sukkah window. Count its rows first.', w:['5','+ 5','+ 5','+ 5','= 20'], extra:['= 9','= 25'], say:'Add *one row* at a time. Count all the squares.', how:'Count the squares in one row. Add that once for every row.'} ],
+  done:'You name shapes by their *sides* and count *rows* of squares.' });
 
 Q('MATH.MEAS.L03.01',{ today:'Measure from 0 on a ruler; pick the best unit', watch:{ q:'Dovid measures his new pencil for school. It starts at 0 and ends at 6.', m:{type:'line',from:0,to:10,hops:[0,6]}, steps:[
     {t:'Line up the end with 0. Read where it ends: 6.', m:{type:'line',from:0,to:10,hops:[0,6]}},
@@ -1427,37 +1444,34 @@ N('MATH.OPS.L03.02',{ style:'case', today:'Add and take away 3-digit numbers. Tr
     {type:'match', q:'Bubby\'s hardest problems: two trades each.', pairs:[['832 − 475','357'],['561 − 284','277'],['734 − 268','466']], say:'Work each one out. *Match* its answer.', how:'Ones first: trade a ten. Then tens: trade a hundred.'} ],
   done:'You add and take away big numbers, *trading* when you need to.' });
 
-N('MATH.OPS.L03.03',{ today:'Know your facts to 20 fast',
-  hook:{ kind:'challenge', pic:'⚡', t:'Challenge! Quick: *8 + 6*.', q:'Which way is fastest?', o:['count on my fingers','make a ten','just guess'],
-    pay:'*Make a ten*: 8 + 2 = 10, then 4 more. *14*!' },
+N('MATH.OPS.L03.03',{ style:'discover', today:'Facts within 20: make ten, doubles, think addition',
+  hook:{ kind:'puzzle', pic:'🧠', t:'Moshe says *7 + 8* is easy. He never counts on fingers.', q:'How could he know it so fast?',
+    pay:'A *double*: 7 + 7 = 14. One more is 15.' },
   learn:[
-    { t:'*Make a ten*. 8 needs *2* to fill the frame.', act:{type:'tenframe', n:14, start:8, say:'8 + 6. Fill the *ten*, then the rest.', how:'8 needs *2* to make 10. *4* are left: 14.'} },
-    { t:'*Doubles* are fast. 6 + 6 = 12. So 6 + 7 is *1 more*.', act:{type:'match', pairs:[['6 + 7','13'],['8 + 9','17'],['5 + 6','11']], say:'Use the *double*, then 1 more. Match.', how:'6 + 7 is 6 + 6 + *1*: 12, then 13.'} },
-    { t:'Subtract? *Think addition*. 17 − 9? Ask: 9 + *what* = 17?', act:{type:'cloze', t:'9 + ___ = 17. So 17 − 9 is the same.', o:['7','8','9'], a:'8', say:'*Think addition* to subtract. Fill the gap.', how:'What plus 9 makes 17? *Count up* from 9 to 17.'} },
-    { t:'Sing it! *Make a ten*, or use a *double*.', m:{type:'chant', lines:['Make a ten, or use a double,','facts come fast without trouble!']} },
-    { who:{ q:'13 − 5 = ?', o:[['Dovi','9'],['Yanky','8']], a:1, why:'Dovi counted 13 too. Think addition: 5 + *8* = 13.' } } ],
+    { t:'*Make ten*: fill the frame first. Then add the rest.',
+      act:{type:'tenframe', n:13, start:8, q:'8 + 5', say:'Start with 8. Add 5 more dots.', how:'8 needs 2 to make *10*. How many of the 5 are left?'} },
+    { t:'*Doubles*: 4 + 4 = 8. So 4 + 5 is one more.', m:{type:'move', t:'Hold up 4 fingers on each hand: a double, 8! Now one more.'} },
+    { t:'Taking away? Think of the *add fact*.', m:{type:'kpic', p:['🍎🍎🍎🍎🍎🍎','🍐🍐🍐🍐🍐🍐🍐🍐🍐']},
+      act:{type:'storymap', slots:['6 + 9 =','9 + 6 =','15 − 6 =','15 − 9 ='], cards:['15','15','9','6'], extra:['3'], say:'Fill in all four facts for 6 apples and 9 pears.', how:'Find the add facts first. A take-away uses the same three numbers.'} } ],
   play:[
-    {type:'tenframe', n:8, start:15, q:'15 − 7', say:'Take *5* to get to 10. Then *2* more.', how:'15 − 5 = 10. 10 − 2 = *8*. Check: 7 + 8 = 15.'},
-    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['8',0],['9',1],['7',1]], q:'14 − 6 = ?', say:'One answer is right. Which ones are *mistakes*?', how:'9 counted *14* too. 7 took away one too many. Think *6 + 8 = 14*.'},
-    {type:'findall', grid:['6 + 6','7 + 5','8 + 5','9 + 3','4 + 7','3 + 9'], find:['6 + 6','7 + 5','9 + 3','3 + 9'], findSay:'fact that makes 12', say:'Tap every fact that makes *12*.', how:'Use a *double* or *make a ten*. 7 + 5: 7 + 3 = 10, 2 more is 12.'},
-    {type:'sort', bins:['Makes 8','Not 8'], cards:[['15 − 7',0],['16 − 8',0],['13 − 6',1],['17 − 9',0],['14 − 5',1]], say:'Challenge! *Think addition*. Which ones make 8?', how:'15 − 7: what plus 7 is 15? *8*. 13 − 6 is 7, not 8.'} ],
-  done:'Facts come fast: *make a ten*, use a *double*, *think addition*.' });
+    {type:'sort', mis:true, q:'Moshe checks Yaakov\'s take-aways.', bins:['Right','Mistake'], cards:[['15 − 6 = 9',0],['15 − 6 = 8',1],['13 − 5 = 8',0],['13 − 5 = 9',1],['14 − 7 = 7',0],['14 − 7 = 6',1]], say:'Think addition. Tap each fact: right or *mistake*.', how:'Check it: does the answer plus the small number make the big one?'},
+    {type:'barmodel', story:'Bubby baked 14 rolls. She gave 9 to friends. How many are left?', shape:'join', choose:['join','compare'], vals:{whole:14, part:9}, ask:'part2', unit:'rolls', say:'Build the bar: the whole, one part, and the part you need.', how:'14 is the whole. 9 is one part. Think: 9 + what makes 14?'},
+    {type:'tiles', q:'Write the add fact that solves 16 − 9.', w:['9','+ 7','= 16'], extra:['+ 8','= 15'], say:'Build the *add fact* for 16 − 9.', how:'Start with 9. What do you add to make 16?'} ],
+  done:'You use *make ten*, *doubles* and *think addition* for fast facts.' });
 
-N('MATH.OPS.L03.04',{ today:'Count arrays: equal rows',
-  hook:{ kind:'wouldyou', pic:'🪑', t:'The shul has *3 rows* of chairs. *5* in each row.', q:'Would you count one by one, or row by row?', o:['one by one','row by row','I would guess'],
-    pay:'*Row by row* is fast: 5, 10, *15* chairs!' },
+N('MATH.OPS.L03.04',{ style:'levels', today:'Arrays: equal rows, repeated adding',
+  hook:{ kind:'notice', pic:'🪑', m:{type:'emoji', e:'🪑', n:12, rows:true, group:4}, t:'The shul set up chairs for a *bris*.', q:'How would you count them fast?',
+    pay:'Count *one row*, then add the rows. Equal rows make an *array*.' },
   learn:[
-    { t:'An *array* has *equal rows*. Count this one.', m:{type:'emoji', e:'🪑', n:10, group:5, rows:true}, act:{type:'cloze', t:'2 rows of 5 chairs is ___ chairs.', o:['7','10','12'], a:'10', say:'Look at the *rows*. How many chairs?', how:'Each *row* has 5. Add one 5 for *each row*. Not 2 + 5.'} },
-    { t:'*Skip count* the rows. One hop for each row.', m:{type:'emoji', e:'🪑', n:15, group:5, rows:true}, act:{type:'hop', start:0, add:15, unit:5, from:0, to:25, q:'3 rows of 5', say:'3 rows of 5. Hop by *5s*, once a row.', how:'5, 10, *15*. So 5 + 5 + 5 = 15.'} },
-    { t:'Clap each *row* with me: *5, 10, 15*!', m:{type:'move', t:'Clap once for each row of 5: 5, 10, 15!'} },
-    { t:'Write it as *adding*: one row, again and again.', m:{type:'emoji', e:'🍪', n:12, group:4, rows:true}, act:{type:'match', pairs:[['2 rows of 4','4 + 4'],['3 rows of 4','4 + 4 + 4'],['4 rows of 2','2 + 2 + 2 + 2']], say:'Each row adds the same. Match rows to *adding*.', how:'Write one row\'s number *once for every row*.'} },
-    { who:{ q:'3 rows of 5 = ?', o:[['Moshe','8'],['Tzvi','15']], a:1, why:'Moshe did *3 + 5*. Tzvi added *5 three times*.' } } ],
+    { t:'An *array* has equal rows. Add a row each time.', m:{type:'kpic', p:['grid:3x5']},
+      act:{type:'tiles', q:'3 rows of 5 tiles', w:['5','+ 5','+ 5','= 15'], extra:['+ 3','= 8'], say:'Add *one row* at a time.', how:'Count one row. Add that number once for each row.'} },
+    { t:'Faster: *skip count*, once for each row.', m:{type:'move', t:'Clap once for each row of 3: 3, 6, 9, 12!'} },
+    { who:{ q:'*2 rows of 6*, or *6 rows of 2*: same total?', o:[['Shimon','No: 6 rows is more'],['Eli','Yes: the same tiles, turned']], a:1, why:'Turn the array. *Same tiles*, same total.' } } ],
   play:[
-    {type:'sort', mis:true, bins:['Right','Mistake'], cards:[['5 + 5',0],['2 + 5',1],['5 + 5 + 5',1]], q:'2 rows of 5 chairs', say:'2 rows of 5 chairs. Which way is *right*?', how:'Each row has 5, and there are 2 rows: *5 + 5*. Not 2 + 5. 5 + 5 + 5 has one row too many.'},
-    {type:'hop', start:0, add:12, unit:3, from:0, to:15, q:'4 rows of 3 seforim', say:'4 rows of 3. Hop by *3s*, once a row.', how:'3, 6, 9, *12*. So 3 + 3 + 3 + 3 = 12.'},
-    {type:'match', pairs:[['2 + 2 + 2 + 2 + 2','10'],['4 + 4 + 4','12'],['5 + 5 + 5 + 5','20']], say:'Add the *equal rows*. Match each total.', how:'*Skip count*: 2, 4, 6, 8, 10.'},
-    {type:'listen', q:'Bubby\'s cookie tray', hear:'Bubby puts 4 rows of cookies on the tray. Each row has 4. How many cookies?', o:['8','16','12'], a:'16', say:'Listen. Picture the rows. Tap how many.', how:'4 rows of 4: *4, 8, 12, 16*. Not 4 + 4 = 8.'} ],
-  done:'*Equal rows*: add the same number once for *every row*.' });
+    {type:'storymap', pic:'grid:4x5', q:'Avi\'s sticker chart. Look at the rows.', slots:['Stickers in each row','Rows','Stickers in all'], cards:['5','4','20'], extra:['9'], say:'Read the *array*. Fill in each box.', how:'Count across for one row. Count the rows. Then skip count.'},
+    {type:'tenframe', n:10, q:'Savta\'s tray holds 2 rows of 5 rugelach.', say:'Fill the tray: 2 rows of 5.', how:'Fill the top row: 5. Then the bottom row: 5 more.'},
+    {type:'match', q:'Savta\'s trays of cookies', pairs:[['grid:2x5','5 + 5'],['grid:3x4','4 + 4 + 4'],['grid:4x2','2 + 2 + 2 + 2']], say:'Match each tray to its *adding*.', how:'Count one row. That is the number you add, once for each row.'} ],
+  done:'You read *arrays*: equal rows, added or skip counted.' });
 
 N('MATH.OPS.L03.05',{ style:'mission', today:'Add four numbers: all tens, all ones, then together.',
   hook:{ kind:'challenge', pic:'🪙', m:{type:'table', head:['Class','Tzedakah'], rows:[['Rabbi Levi','23'],['Rabbi Toledano','18'],['Rabbi Weiss','35'],['Rabbi Cohen','12']]}, t:'Four classes gave *tzedakah* this week.', q:'How would you add all four?',
