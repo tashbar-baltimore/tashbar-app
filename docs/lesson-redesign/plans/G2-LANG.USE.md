@@ -125,3 +125,6 @@ A fresh agent saw every screen of this lesson and of MATH.GEO.L03.01, MATH.NUM.L
 - **"Name: rule." beats** ("First ask: who ...") → "Before you write, ask: *who* is it for?"
 - Two-bin sort (also GEO, NUM.01): kept as the one sort (A5 allows one); it is the reader choice, not a shape or number rule.
 - Player-side, not lesson data (for the coordinator and kit seats): the same frame on every lesson (cream page, yellow button, dots, coins), "FIRST TRY!" / streak banners and coins covering the words, the "Remember?" + "You ___" done screen, "LEVEL CLEAR!", the Show me picture chips (a chain link for "help", a blue circle for a name).
+
+## Screen layout (DESIGN.md 6b, master prompt 4.1)
+After the new layout went live (#756): every orange instruction starts with an action word and is never a question (the sort: "Put each one in its bin: friend talk or *school writing*."); every help box is a list of short steps whose first line helps alone and none gives the answer; the sort has no second instruction in the read panel; the write's read panel says only "Eliyahu's report for Rabbi Mizrahi has friend talk." The new read panel printed a find-all's answers (it shows `find:`); fixed in the player in #764 (also merged here). Ship rule 4.1: no wrong answer and no score below 3, so no hold; the 3s (visuals, fun) are listed in the pull request.
