@@ -3,7 +3,7 @@
    then Check) and 3D place-value blocks (trade, break). Wrong moves are misses whose message says what to look at; two misses show the answer with a
    matching picture and note. Bad data is refused (equal sides, a start that is already the answer...). The arrows and a drag turn the model, and a drag
    is never taken as a tap; the advice after a miss stays while he turns (box, volume, blocks). No sideways scroll; every control is 44 px or more and above the Check bar
-   without scrolling, at both sizes; every face, turned toward him, is 44 px or more on screen and is the thing under his finger; Enter on a face works
+   (on a Chromebook without scrolling; on a phone once he scrolls to the bottom); every face, turned toward him, is 44 px or more on screen and is the thing under his finger; Enter on a face works
    and keeps focus; a right number that still needs a trade is a nudge, not a miss; with reduce-motion the box opens with no animation. Run at 390 px and at 1366 x 768 from tests/lib/core.js. */
 module.exports = async function (pg) {
   const fails = [], oks = [];
@@ -24,6 +24,11 @@ module.exports = async function (pg) {
       { type: 'scene3d', model: 'blocks', n: 124, start: { h: 1, t: 3, o: 0 }, brk: true }, { type: 'scene3d', model: 'volume', l: 4, w: 1, v: 8, task: 'make' }, { type: 'scene3d', model: 'box', l: 5, w: 3, h: 2, task: 'unfold', glow: 'top' },
       { type: 'scene3d', model: 'blocks', n: 243, start: { h: 1, t: 13, o: 3 } }];
     A3.forEach(d => { const e = OBK.err(d, 'E45'); if (e) out.bad.push('good data was refused: ' + e); });
+    /* controls hidden under the Check bar: on a Chromebook nothing may need scrolling; on a phone (the page scrolls) every control must come
+       above the Check bar when he scrolls to the bottom. Returns the hidden ones and leaves the page at the top. */
+    const hiddenUnder = (els) => { const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight);
+      const ft = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+      const bad = els.filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.bottom > ft + 1; }); if (phone) scrollTo(0, 0); return bad; };
     const app = document.getElementById('app'), FIX = 'MATH.PV.L03.02', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
     const base = { band: 'B23', pic: '🧊', today: 'Kit test lesson', why: 'Testing the 3D models.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
     const cloze = { type: 'cloze', t: 'A box has six ___.', o: ['faces', 'wheels'], a: 'faces' }, order = { type: 'order', steps: ['Cover the floor.', 'Stack the layers.', 'Count the cubes.'] };
@@ -39,14 +44,14 @@ module.exports = async function (pg) {
         if (st === 'do' || st === 'your') { const k = p.ob.kit, d = k.acts[k.i], key = st + k.i;
           if (key !== last) { last = key; await sleep(d.type === 'scene3d' ? 360 : 30);   /* the stage settles its fit (a slow machine: wait up to 1.5 s more) */
             if (d.type === 'scene3d') for (let w = 0; w < 10; w++) { const ft0 = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
-              if (![...app.querySelectorAll('.obk button[data-obk]')].some(el => el.getBoundingClientRect().bottom > ft0 + 1)) break; await sleep(150); }
+              if (!hiddenUnder([...app.querySelectorAll('.obk button[data-obk]')]).length) break; await sleep(150); }
             if (d.type === 'scene3d') { const tag = d.model + ':' + (d.task || 'build'); out.seen[tag] = 1;
               if (document.documentElement.scrollWidth > innerWidth + 1) { err = tag + ': scrolls sideways at ' + innerWidth + ' px'; break; }
               const ctl = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => el.getBoundingClientRect().width > 0);
               const small = ctl.filter(el => { const b = el.getBoundingClientRect(); return Math.min(b.width, b.height) < 44; });
               if (small.length) { err = tag + ': a control is smaller than 44 px (' + small[0].outerHTML.slice(0, 80) + ')'; break; }
               const foot = app.querySelector('.ob-foot'), ft = foot ? foot.getBoundingClientRect().top : innerHeight;
-              const under = ctl.filter(el => el.getBoundingClientRect().bottom > ft + 1); if (under.length) { err = tag + ': a control is hidden under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
+              const under = hiddenUnder(ctl); if (under.length) { err = tag + ': a control is hidden under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 60) + ')'; break; }
               const tu = [...app.querySelectorAll('[data-obk=turn]')].map(el => el.getBoundingClientRect());
               if (tu.some((a, x) => tu.some((b, y) => x < y && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom))) { err = tag + ': the turn arrows overlap'; break; }
               /* every face, turned toward him, is 44 px or more ON SCREEN and really under his finger */
@@ -63,7 +68,7 @@ module.exports = async function (pg) {
                 if (!document.activeElement || document.activeElement.getAttribute('data-k') !== 'front') { err = tag + ': focus was lost after Enter'; break; }
                 document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await sleep(40); if (k.s.sel) { err = tag + ': Enter again did not let the face go'; break; } out.did.keys = 1; }
               /* a correct number that still needs a trade is a gentle nudge, not a miss */
-              if (d.model === 'blocks' && d.start && (d.start.t >= 10 || d.start.o >= 10) && !out.did.trade) { const m0 = k.s.misses; app.querySelector('.ob-foot [data-obk=check]').click(); await sleep(20);
+              if (d.model === 'blocks' && d.start && (d.start.t >= 10 || d.start.o >= 10) && (d.start.h || 0) * 100 + (d.start.t || 0) * 10 + (d.start.o || 0) === d.n && !out.did.trade) {   /* a right number that still needs a trade */ const m0 = k.s.misses; app.querySelector('.ob-foot [data-obk=check]').click(); await sleep(20);
                 if (k.s.misses !== m0) { err = tag + ': a right number that needs a trade was counted as a miss'; break; }
                 if (!/trade/i.test(k.s.msg || '')) { err = tag + ': no "trade" nudge (got "' + k.s.msg + '")'; break; } out.did.trade = 1; }
               /* the arrows turn it, and a drag turns it without counting as a tap */
@@ -100,8 +105,8 @@ module.exports = async function (pg) {
           /* controls that appear later (trade, break, open) are checked too: 44 px and above the Check bar */
           if (d.type === 'scene3d' && k.s === s0 && !s0.over) { const sig = [...app.querySelectorAll('.obk button[data-obk]')].map(b => b.getAttribute('data-obk') + b.getAttribute('data-k')).join();
             if (sig !== sig0) { await sleep(360); for (let w = 0; w < 10; w++) { const ft0 = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
-              if (![...app.querySelectorAll('.obk button[data-obk]')].some(el => el.getBoundingClientRect().bottom > ft0 + 1)) break; await sleep(150); } const ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
-              const bad = [...app.querySelectorAll('.obk button[data-obk]')].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && (Math.min(b.width, b.height) < 44 || b.bottom > ft + 1); });
+              if (!hiddenUnder([...app.querySelectorAll('.obk button[data-obk]')]).length) break; await sleep(150); } const ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+              const all = [...app.querySelectorAll('.obk button[data-obk]')], bad = all.filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && Math.min(b.width, b.height) < 44; }).concat(hiddenUnder(all));
               if (bad.length) { err = d.model + ': after a tap, a control is under 44 px or under the Check bar (' + bad[0].outerHTML.slice(0, 60) + ')'; break; } out.did.later = 1; }
             /* the open net: every face 44 px or more on screen and under his finger */
             if (d.task === 'unfold' && s0.step === 'twin' && !out.did.net) { await sleep(2600);

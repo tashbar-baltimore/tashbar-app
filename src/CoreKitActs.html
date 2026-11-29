@@ -550,7 +550,7 @@
   function s3Dims(d, f) { return f === 'top' || f === 'bottom' ? [d.l, d.w] : f === 'front' || f === 'back' ? [d.l, d.h] : [d.w, d.h]; }
   function s3Size(d) { var vw = Math.min(W.innerWidth || 800, 1400), vh = W.innerHeight || 800, w = Math.round(Math.max(260, Math.min(vw - 56, 560)));
     var room = vw < 600 ? (d && d.model === 'blocks' ? 560 : d && d.model === 'volume' ? 520 : 470) : (d && d.model === 'blocks' ? 520 : d && d.model === 'volume' ? 450 : 400);   /* what the screen needs above and under the stage */
-    return { w: w, h: Math.round(Math.max(200, Math.min(w * 0.82, vw < 600 ? 300 : 340, vh - room))) }; }
+    return { w: w, h: Math.round(Math.max(d && d.model === 'box' ? 262 : 200, Math.min(w * 0.82, vw < 600 ? 300 : 340, vh - room))) }; }   /* the box keeps its faces 44 px even on a short phone (nothing sits under it) */
   function s3U(d) { var z = s3Size(d), m = Math.min(z.w, z.h);
     if (d.model === 'box') { if (d.task === 'unfold') return Math.floor(Math.min((z.w - 120) / (d.l + 2 * d.h), z.h * 0.92 / (2 * d.w + 2 * d.h)));
       return Math.floor(m * 0.72 / Math.sqrt(d.l * d.l + d.w * d.w + d.h * d.h)); }
