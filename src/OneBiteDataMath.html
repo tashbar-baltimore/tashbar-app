@@ -656,6 +656,22 @@ K('MATH.NUM.L03.01',[
   {type:'tiles', w:['30','32','34','36'], extra:['35'], say:'Even numbers from 30. Put them in order.', how:'30 ends in 0: even. Then 32, 34, 36. 35 ends in 5: odd.'},
   {type:'listen', hear:'Mendy\'s family has 55 seforim. Is 55 odd or even?', o:['Odd','Even'], a:'Odd', say:'Listen. Tap odd or even.', how:'55 ends in 5. 5 is odd.'},
   {type:'findall', grid:['105','212','347','480','563','718'], find:['105','347','563'], findSay:'odd number', say:'Challenge! Tap every odd number.', how:'Big numbers too: only the last digit decides. 1, 3, 5, 7, 9 are odd.'}]);
+/* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.NUM.md */
+N('MATH.NUM.L03.01',{ style:'mission', today:'Odd or even: pair them up',
+  hook:{ kind:'notice', pic:'👦', m:{type:'emoji', e:'👦', n:9}, t:'9 boys come to the beis medrash to learn.', q:'Each boy needs a chavrusa. What happens?',
+    pay:'One boy is *left over*. 9 is *odd*.' },
+  learn:[
+    { t:'Two more boys come: 11. Seat them in *pairs*.', m:{type:'emoji', e:'👦', n:11},
+      act:{type:'tenframe', n:11, say:'Put all 11 boys in pairs. Look for a boy alone.', how:'Two seats, one above the other, make a pair. Is one seat alone?'} },
+    { t:'*Even*: everyone has a pair. *Odd*: one is left.', m:{type:'move', t:'Count to 10. Stand still on odd. Jump on even!'} },
+    { t:'Tens always pair up. Only the *ones* can be left.', m:{type:'blocks', tens:2, ones:3} },
+    { who:{ q:'Is *21* odd or even?', o:[['Moshe','Even: it starts with 2'],['Eli','Odd: it ends in 1']], a:1, why:'20 makes pairs. The *1* is left over.' } } ],
+  play:[
+    {type:'storymap', q:'Rebbe writes his chavrusa list. Think of your 11 seats.', slots:['11 boys: pairs','11 boys: left over','10 boys: pairs','10 boys: left over'], cards:['5','1','5','0'], extra:['6'], say:'Count the *pairs*. Then count the boys left over.', how:'Count by 2s. How many pairs fit? Is one boy alone?'},
+    {type:'graph', kind:'picture', title:'Chavrusas in each class', cats:['Rabbi Levi','Rabbi Toledano','Rabbi Weiss'], data:[8,6,10], scale:2, pic:'👬', source:'table', q:'Each picture is one pair: 2 boys.', say:'Build each class with *pairs* of boys.', how:'One picture is 2 boys. Count by 2s up the column.'},
+    {type:'sort', q:'Chaim\'s street: odd houses here, even houses there.', bins:['Odd side','Even side'], cards:[['23',0],['34',1],['45',0],['56',1],['70',1],['89',0]], say:'Look at the *ones digit*. Then pick the side of the street.', how:'Ends in 0, 2, 4, 6 or 8: even side. Ends in 1, 3, 5, 7 or 9: odd side.'},
+    {type:'findall', q:'The big shul has seat numbers in the hundreds.', grid:['105','212','347','480','563','718'], find:['105','347','563'], findSay:'odd number', say:'Tap every *odd* seat. Big numbers too!', how:'Only the last digit decides. 1, 3, 5, 7, 9 are odd.'} ],
+  done:'You know *odd* and *even*: make pairs, or check the *ones digit*.' });
 
 Q('MATH.NUM.L03.02',{ watch:{ q:'35, 40, 45, ?', m:{type:'line',from:30,to:55,hops:[35,40,45,50]}, steps:[
     {t:'By 5s, each clap jumps 5: 90, 95, 100. After 95 comes 100!', m:{type:'line',from:85,to:105,hops:[90,95,100]}},
@@ -670,6 +686,21 @@ K('MATH.NUM.L03.02',[
   {type:'tiles', w:['300','400','500','600'], extra:['510'], q:'Avrumi stacks seforim by 100s', say:'Count by 100s. Put them in order.', how:'Only the hundreds go up: 3, 4, 5, 6. 510 is not a hundreds number.'},
   {type:'match', pairs:[['5, 10, 15','20'],['70, 80, 90','100'],['200, 300, 400','500']], say:'What comes next? Match them.', how:'Find the jump: 5, 10 or 100. Add it once more.'},
   {type:'hop', start:85, add:15, unit:5, from:50, to:150, q:'Count Zaidy\'s nickels by 5s: 85, 90, 95, ?', say:'Challenge! Start at 85. Hop by 5s 3 times.', how:'85, 90, 95, then 100. After 95 comes 100, not 910.'}]);
+N('MATH.NUM.L03.02',{ style:'levels', today:'Skip count by 5s, 10s and 100s',
+  hook:{ kind:'guess', pic:'🪙', t:'Zaidy drops *9 nickels* in the pushka. A nickel is *5¢*.', q:'How many cents is that?', o:['15¢','45¢','90¢'],
+    pay:'*45¢*! Count by 5s: 5, 10, 15 ... 45.' },
+  learn:[
+    { t:'By *5s*, the ones digit goes 0, 5, 0, 5.', m:{type:'move', t:'Hold up a hand for each nickel. Say 5, 10, 15, 20!'},
+      act:{type:'tiles', w:['20','25','30','35'], extra:['32'], say:'Count Zaidy\'s nickels by 5s.', how:'Add 5 each time. The ones digit goes 0, 5, 0, 5.'} },
+    { t:'By *10s*: add 10 each time.',
+      act:{type:'blocks', n:70, q:'Bubby fills 7 bags of 10 rugelach.', say:'Build 7 bags. One rod is a bag of *10*.', how:'Count as you build: 10, 20, 30 ... seven rods.'} },
+    { t:'By *100s*: each box holds 100 seforim.', m:{type:'emoji', e:'📦', n:4},
+      act:{type:'cloze', t:'4 boxes of 100 make ___ seforim.', o:['4','40','400'], a:'400', say:'Count the boxes by *100s*.', how:'100, 200, 300 ... one hundred for each *box*.'} } ],
+  play:[
+    {type:'sort', mis:true, q:'Yossi wrote the next number in each count.', bins:['Right','Mistake'], cards:[['95 → 100',0],['95 → 910',1],['390 → 400',0],['390 → 3100',1],['700 → 800',0],['700 → 710',1]], say:'Check each next number. Tap right or *mistake*.', how:'95 and 5 more is a new hundred: 100. 390 and 10 more is 400.'},
+    {type:'graph', kind:'picture', title:'Seforim given to the shul', cats:['Sunday','Monday','Tuesday'], data:[30,50,20], scale:10, pic:'📚', source:'table', q:'Each book picture stands for 10 seforim.', say:'Build each day. Count by *10s* as you go.', how:'One picture is 10 seforim. Count 10, 20, 30 up the column.'},
+    {type:'hop', q:'Zaidy has 75¢. He adds 6 more nickels.', start:75, add:30, unit:5, from:70, to:120, land:true, say:'Hop 6 nickels from 75. Tap where you land.', how:'One hop is 5¢. Count the hops: 80, 85 ... past *100*.'} ],
+  done:'You skip count by *5s*, *10s* and *100s*, even past 100.' });
 
 W('MATH.OPS.L03.03',
   'Doubles are fast too: 6 + 6 = 12, so 6 + 7 is one more: 13.',
@@ -1183,22 +1214,22 @@ B['MATH.GEO.L04.01']={ band:'B23', pic:'🔷', today:'Name four-sided shapes by 
 B['MATH.MEAS.L04.01']={ band:'B23', pic:'🟩', today:'Area: count the squares that cover it', why:'How many mats cover the sukkah floor? That is the area.',
   ready:[{q:'2 rows of 5. How many?', o:['10','7','25'], a:'10', m:{type:'emoji',e:'🟩',n:10,group:5}},{q:'5 + 5 + 5 = ?', o:['15','10','20'], a:'15'}],
   bridge:'MATH.OPS.L03.04', bridgeName:'Arrays',
-  watch:{ q:'The sukkah floor: how many mats?', m:{type:'emoji',e:'🟫',n:12,group:4}, steps:[
+  watch:{ q:'The sukkah floor: how many mats?', m:{type:'area',w:4,h:3,unit:'square feet'}, steps:[
     'Area is how many unit squares cover a shape.',
     'No gaps and no overlaps, like mats on the sukkah floor.',
     'Count the squares inside: 3 rows of 4 is 12 squares.',
-    'The area is 12 square feet. Each 🟫 is 1 square foot.',
+    'The area is 12 square feet. Each mat is 1 square foot.',
     {t:'Tile the floor with me: tap, tap, tap, no gaps!', m:{type:'move',t:'Tap the table like laying mats: tap, tap, tap, no gaps!'}}], a:'12 square feet' },
   oops:{ q:'Area of a 3 by 4 rug', wrong:'7 (3 + 4)', right:'12 squares', why:'Area counts every square inside, not the sides.' },
   ways:['square tiles','family scene','move','Mistake Detective'], done:'You can find area by counting squares.',
   board:{ one:'Area: squares inside, no gaps, no overlaps.', activity:'Cover a book with sticky notes and count them.', mistakes:['Counting the edge only','Gaps or overlaps','Adding the side lengths'] },
   do:[
-    {type:'count', n:10, pic:'🟫', q:'Each 🟫 is 1 square foot', o:['8','10','12'], say:'Count every mat on the sukkah floor.', how:'Touch each square once. 2 rows of 5 is 10 square feet.'},
+    {type:'area', w:5, h:2, unit:'square feet', q:'Lay mats on the sukkah floor. Each mat is 1 square foot.', say:'Cover it with mats. Then find its area.', how:'Tap every square inside the line. Then count them row by row.'},
     {type:'tenframe', n:10, say:'Cover the whole frame with squares. No gaps!', how:'Fill every box. 10 boxes is an area of 10 squares.'}],
   your:[
     {type:'count', n:20, pic:'🟩', q:'Each 🟩 is 1 square unit', o:['16','20','24'], say:'What is the area of this rug? Count the squares.', how:'Count row by row: 5, 10, 15, 20.'},
     {type:'sort', bins:['Area','Not area'], cards:[['🟩🟩🟩🟩',0],['🟩⬜🟩⬜',1],['🟨🟨🟨🟨',0]], say:'No gaps allowed. Which ones show area well?', how:'Area squares touch, with no gaps and no overlaps.'},
-    {type:'count', n:15, pic:'🟨', q:'Each 🟨 is 1 square unit', o:['12','15','16'], say:'Count the squares. What is the area?', how:'3 rows of 5: 15 square units.'},
+    {type:'area', shape:['xxxx','xxxx','xx..'], unit:'square units', q:'An L-shaped rug: two parts.', say:'Cover the L-shaped rug. Find its area.', how:'Cover it. Count the big part, then the small part. Add them.'},
     {type:'hop', start:0, add:16, unit:4, from:0, to:20, q:'4 rows of 4 mats', say:'4 rows of 4 mats. Hop by 4s.', how:'4, 8, 12, 16. The area is 16 square feet.'},
     {type:'listen', hear:'A floor has 3 rows of 3 mats. What is the area?', o:['9','6','12'], a:'9', say:'Listen. Tap the area.', how:'3 + 3 + 3 = 9 square feet.'}] };
 
