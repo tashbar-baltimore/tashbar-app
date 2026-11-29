@@ -101,6 +101,13 @@ A7. STILL BINDING
 - Visual support (docs/VISUAL-SUPPORT.md): when a text makes him picture something and a question depends on it, he builds that picture, with its anchors.
 - Warm, modest frum family life, a wide mix of names (Ashkenazi and Sefardi), kosher food. Never write the Divine Name (ה׳; אלקים). Kodesh pull requests say "REBBE: review after live".
 - Buttons only from the button kit (src/UiKit.html, docs/BUTTON-SYSTEM.md). Never the word "bite" where a boy sees it. No real student names or data anywhere.
+- PLAYER FACTS (found by the sample reviewers; plan around them, or the screen will not work):
+  * A question's q is ONE short bold headline line (shown big, centered, no line breaks). Never put a passage in q: passages go in evidence p, a learn card's m scene, or the Reader (texts/ with read / proof).
+  * Text in q, tiles and the table model is plain: *bold* is not drawn there. A lesson about bold words, headings or captions shows them in the Reader or a picture model.
+  * The hook's pay-off line shows at the END of the lesson ("Remember? You guessed..."), not right after the hook: write it as an end-of-lesson pay-off.
+  * Kit default words leak in: give every activity its own say and how, every timeline event its own hint, every findall a findSay, every storymap its own how.
+  * evidence with two right sentences must say "tap the two sentences".
+  * A typed check answer accepts other spellings only if the pack converter keeps alt (packs/KindsMore.html conv): test any alt you add.
 - The 8 mistakes reviewers find most: a screen that needs a text but shows none; the answer printed on screen; the same text or answer used 3+ times; a wrong card that is also true or arguable; slots that could fairly go another way, or slot names that give the answer; a rule taught one way and judged another; a sort where every card goes in one bin; the case solved before the end.
 
 ==================================================================

@@ -27,7 +27,12 @@ function obkStep(wrong) {
     case 'hop': { const b = d.start + d.add; if (d.land) { if (s.pos !== b) return tap('land', w ? b + (d.unit || 1) * (d.add > 0 ? 1 : -1) : b); return check(); } if (s.pos < b) return tap('fwd'); if (s.pos > b) return tap('back'); return check(); }
     case 'count': { if (s.tap.length < d.n) { for (let i = 0; i < d.n; i++) if (s.tap.indexOf(i) < 0) return tap('obj', i); }
       const j = w ? s.o.findIndex((o, k) => o !== S(d.n) && !s.off[k]) : s.o.indexOf(S(d.n)); return tap('pick', j); }
-    case 'blocks': { const T = Math.floor(d.n / 10), O = d.n % 10; if (s.t < T) return tap('ten'); if (s.t > T) return tap('rmt', 0); if (s.o < O) return tap('one'); if (s.o > O) return tap('rmo', 0); return check(); }
+    case 'blocks': { if (s.h == null) { const T = Math.floor(d.n / 10), O = d.n % 10; if (s.t < T) return tap('ten'); if (s.t > T) return tap('rmt', 0); if (s.o < O) return tap('one'); if (s.o > O) return tap('rmo', 0); return check(); }
+      /* to 999 (decision K1): trade or break first, then add or take away */
+      const H = Math.floor(d.n / 100), T = Math.floor(d.n / 10) % 10, O = d.n % 10;
+      if (s.h > H) return s.t <= 9 ? tap('brh') : tap('rmh', 0); if (s.h < H) return s.t >= 10 ? tap('trt') : tap('hun');
+      if (s.t > T) return tap('rmt', 0); if (s.t < T) return s.o >= 10 ? tap('tro') : tap('ten');
+      if (s.o < O) return tap('one'); if (s.o > O) return tap('rmo', 0); return check(); }
     case 'tiles': { for (let i = 0; i < d.w.length; i++) { const j = s.slots[i]; if (j >= 0 && s.pool[j] !== S(d.w[i])) return tap('slot', i);
         if (j < 0) { const k = s.pool.findIndex((t, kk) => t === S(d.w[i]) && !s.used[kk]); return tap('tile', k); } } return check(); }
     case 'findall': { const t = (Array.isArray(d.find) ? d.find : [d.find]).map(S); const i = d.grid.findIndex((x, k) => (w ? t.indexOf(S(x)) < 0 : t.indexOf(S(x)) >= 0 && !s.found[k])); return tap('cell', i); }
@@ -183,6 +188,38 @@ async function oneBiteSetup(worker) {
         your: [{ type: 'tiles', w: ['2', '4', '6', '8'] }, { type: 'count', n: 12, pic: 'art:apple', o: ['11', '12', '13', '14'] }, { type: 'tenframe', n: 13, start: 9 }] } },
       { name: 'ten-frame take-away (start > n, n = 0), \\n line breaks in cards, a thin Hebrew letter traced', want: { kit: 5, your: 3 }, bite: { do: [{ type: 'tenframe', n: 4, start: 9 }, { type: 'sort', bins: ['Ball on top', 'Box on top'], cards: [['⚽\n📦', 0], ['📦\n⚽', 1]] }],
         your: [{ type: 'tenframe', n: 0, start: 3 }, { type: 'match', pairs: [['one hundred thirteen', '113'], ['one hundred four', '104'], ['seventeen', '17']] }, { type: 'trace', glyph: 'ז', name: 'Zayin', he: true }] } } ];
+    /* blocks to 999 (decision K1): a flat to build, a break, a trade, played by tap at 390 px like every kit screen */
+    fixtures.push({ name: 'blocks to 999: build with flats, break a hundred, trade 10 tens', want: { kit: 5, your: 3 }, bite: { band: 'B23', do: [{ type: 'blocks', n: 407 }, { type: 'tiles', w: ['4', '0', '7'] }],
+      your: [{ type: 'blocks', n: 592, start: [6, 0, 2], q: '602 − 10' }, { type: 'count', n: 6, pic: '🍎' }, { type: 'blocks', n: 520, start: [4, 12, 0] }] } });
+    /* blocks to 999, tap by tap through the kit itself: what each button does and what Check says */
+    try { const bb = m => o.bad.push('blocks to 999: ' + m), ctx = { guided: true }, T3 = (d, taps) => { const s = OBK.init(d, ctx); taps.forEach(a => OBK.tap(d, s, a, 0, null, ctx)); return s; };
+      const val = s => (s.h || 0) * 100 + s.t * 10 + s.o, J = (d, s) => OBK.judge(d, s) || {};
+      let d = { type: 'blocks', n: 407 }, s = T3(d, ['hun', 'hun', 'hun', 'hun', 'one', 'one', 'one', 'one', 'one', 'one', 'one']), html = OBK.view(d, s, ctx);
+      if (OBK.err(d)) bb('n 407 refused: ' + OBK.err(d)); if (!/data-obk="hun"/.test(html) || !/\+ 100/.test(html)) bb('no "+ 100" button for n 407');
+      if ((html.match(/class="obk-hun"/g) || []).length !== 4) bb('407 does not draw 4 hundreds flats'); if (!J(d, s).ok) bb('4 hundreds and 7 ones is not right for 407');
+      if (/data-obk="(trt|tro)"/.test(html)) bb('a Trade button shows with nothing to trade');
+      d = { type: 'blocks', n: 520, start: [4, 12, 0] }; s = OBK.init(d, ctx); if (OBK.err(d)) bb('start [4,12,0] refused: ' + OBK.err(d));
+      let r = J(d, s); if (r.ok || r.msg !== 'That is 520, but trade 10 tens for 1 hundred.') bb('untraded 520 was not refused with the trade message (got ' + JSON.stringify(r) + ')');
+      if (!/data-obk="trt"/.test(OBK.view(d, s, ctx))) bb('no Trade button with 12 tens on the mat');
+      OBK.tap(d, s, 'trt', 0, null, ctx); if (s.h !== 5 || s.t !== 2 || s.o !== 0 || !J(d, s).ok) bb('Trade 10 tens did not make 5 hundreds and 2 tens (' + [s.h, s.t, s.o] + ')');
+      d = { type: 'blocks', n: 592, start: [6, 0, 2] }; s = OBK.init(d, ctx); html = OBK.view(d, s, ctx);
+      if (!/data-obk="brh"/.test(html)) bb('no Break button with a hundred on the mat'); if (val(s) !== 602) bb('start [6,0,2] is not 602 on the mat');
+      OBK.tap(d, s, 'brh', 0, null, ctx); if (s.h !== 5 || s.t !== 10 || s.o !== 2) bb('Break a hundred did not make 10 tens (' + [s.h, s.t, s.o] + ')');
+      OBK.tap(d, s, 'rmt', 0, null, ctx); if (val(s) !== 592 || !J(d, s).ok) bb('602 − 10 by breaking a hundred did not give 592 (' + [s.h, s.t, s.o] + ')');
+      d = { type: 'blocks', n: 30, start: [0, 2, 10] }; s = OBK.init(d, ctx); r = J(d, s); if (r.ok || !/trade 10 ones for 1 ten/.test(r.msg || '')) bb('untraded ones were not refused');
+      OBK.tap(d, s, 'tro', 0, null, ctx); if (s.t !== 3 || s.o !== 0 || !J(d, s).ok) bb('Trade 10 ones did not make a ten');
+      OBK.tap(d, s, 'brt', 0, null, ctx); if (s.t !== 2 || s.o !== 10) bb('Break a ten did not make 10 ones');
+      if (!OBK.err({ type: 'blocks', n: 1000 }) || !OBK.err({ type: 'blocks', n: 52, start: [0, 5, 2] }) || !OBK.err({ type: 'blocks', n: 52, start: [0, 5] })) bb('bad data (n 1000, start already the answer, short start) was not refused');
+      /* under 100 with no start: exactly the old mat (no hundreds, no Trade or Break, same caps and messages) */
+      d = { type: 'blocks', n: 47 }; s = OBK.init(d, ctx); if (s.h !== undefined || JSON.stringify(Object.keys(s).filter(k => k === 't' || k === 'o')) !== '["t","o"]') bb('47 does not start with the old tens-and-ones state');
+      ['ten', 'ten', 'ten', 'ten', 'one', 'one', 'one', 'one', 'one', 'one', 'one', 'hun', 'trt'].forEach(a => OBK.tap(d, s, a, 0, null, ctx)); html = OBK.view(d, s, ctx);
+      if (/obk-hun|data-obk="(hun|trt|tro|brh|brt)"|obk-mat big/.test(html)) bb('47 shows a hundreds, Trade or Break part'); if (s.t !== 4 || s.o !== 7 || !J(d, s).ok) bb('47 no longer builds as 4 tens and 7 ones');
+      if (OBK.say(d) !== 'Build 47 with tens and ones.' || !/4 tens and 7 ones = 47<\/p><div class="obk-row"><button class="obk-btn" data-obk="ten"/.test(html)) bb('47 says or looks different from before');
+      for (let i = 0; i < 12; i++) OBK.tap(d, s, 'ten', 0, null, ctx); if (s.t !== 9) bb('the tens cap under 100 changed (got ' + s.t + ', want 9)');
+      s = OBK.init({ type: 'blocks', n: 14 }, ctx); for (let i = 0; i < 14; i++) OBK.tap({ type: 'blocks', n: 14 }, s, 'one', 0, null, ctx);
+      if ((J({ type: 'blocks', n: 14 }, s).msg || '') !== 'That is 14, but trade 10 ones for 1 ten.') bb('14 ones under 100 lost its old trade message');
+      if (!o.bad.some(x => /^blocks to 999/.test(x))) o.blocks999 = true;
+    } catch (e) { o.bad.push('blocks to 999: ' + String(e && e.stack || e).slice(0, 200)); }
     for (const f of fixtures) {
       ONE_BITE[FIX] = Object.assign({}, base, f.bite);
       try { const s = await play(FIX, f.opt); if (s.err) o.bad.push('Activity Kit (' + f.name + '): ' + s.err);
@@ -249,6 +286,7 @@ module.exports = async function oneBiteTests(pg, more, part) {
   r.bad.forEach(b => out.fails.push('One Bite: ' + b));
   if (r.notTest !== false) out.fails.push('One Bite: a boy who is not a TEST- boy must not get One Bite while OB_LIVE is "test" (got ' + r.notTest + ')');
   out.counts = { oneBiteHandWritten: r.bites, oneBiteWithActivities: r.kitBites, oneBitePlayed: r.played, oneBiteMastered: r.mastered };
+  if (r.blocks999) out.oks.push('Activity Kit: blocks to 999 (+ 100 flats, Trade 10 tens and 10 ones, Break a hundred and a ten, start on the mat, untraded refused with the trade message), and under 100 unchanged');
   if (!out.fails.length) out.oks.push('One Bite: ' + r.bites + ' hand-written bites well-formed (' + r.kitBites + ' with activities); Activity Kit: all ' + Object.keys(r.kitTypes).length + ' activity types played by tap at 390 px, 3-in-a-row stop works; ' + r.mastered + ' of ' + (r.played) + ' bites' + ((part && part.tag) || '') + ' played through all 6 steps to Bite Done (one button, 6 dots, read-aloud, no pop-ups); real boys untouched while in test');
   return out;
 };
