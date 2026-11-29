@@ -1320,12 +1320,12 @@ N('MATH.OPS.L03.02',{ style:'case', today:'Add and take away 3-digit numbers: tr
       act:{type:'cloze', t:'8 + 4 = 12 ones. Trade 10 ones for ___ ten.', o:['1','2','12'], a:'1', say:'12 ones: how many *tens* can you make?', how:'Take 10 of the ones. They become one ten.'} },
     { t:'Line up: *hundreds*, tens, ones. Start at the ones.', m:{type:'table', head:['','Hundreds','Tens','Ones'], rows:[['368','3','6','8'],['254','2','5','4']], hi:[[0,3],[1,3]]},
       act:{type:'storymap', slots:['Ones: 8 + 4','Tens: 6 + 5 + 1','Hundreds: 3 + 2 + 1','Total'], cards:['12','12','6','622'], extra:['612'], say:'368 + 254: add each place, ones first.', how:'Ones make 12: write 2, trade for 1 ten. Tens make 12: write 2, trade for 1 hundred.'} },
-    { t:'Taking away, not enough ones? Trade a ten for *10 ones*.',
+    { t:'Taking away, not enough ones? Trade a ten for *10 ones*.', m:{type:'table', head:['450 − 178','Hundreds','Tens','Ones'], rows:[['450','4','5','0'],['After trades','3','14','10'],['− 178','1','7','8'],['Left','2','7','2']]},
       act:{type:'tenframe', start:13, n:5, q:'53 − 8: trade a ten. Now 13 ones − 8.', say:'Take away 8 of the 13 ones.', how:'Tap off 8 dots. How many ones are left?'} } ],
   play:[
-    {type:'match', q:'Bubby checks three bakery sums.', pairs:[['450 − 178','272'],['524 − 163','361'],['368 + 254','622']], say:'Work each one out. *Match* its answer.', how:'Line up the places. Start at the ones. Trade when you need to.'},
+    {type:'findall', q:'Which problems need a trade?', grid:['368 + 254','421 + 135','575 − 238','864 − 422','149 + 237','703 − 356'], find:['368 + 254','575 − 238','149 + 237','703 − 356'], findSay:'problem that needs a trade', say:'Tap every one that needs a *trade*.', how:'Adding: do the ones make 10 or more? Taking away: is the top ones digit too small?'},
     {type:'barmodel', story:'The bakery baked 524 rolls. They sold 163. How many are left?', shape:'join', choose:['join','compare'], vals:{whole:524, part:163}, ask:'part2', unit:'rolls', say:'Build the bar. Then take away, place by place.', how:'524 is the whole. 163 is one part. Is Bubby\'s 461 right?'},
-    {type:'findall', q:'Which sums need a trade?', grid:['368 + 254','421 + 135','575 − 238','864 − 422','149 + 237','703 − 356'], find:['368 + 254','575 − 238','149 + 237','703 − 356'], findSay:'sum that needs a trade', say:'Tap every one that needs a *trade*.', how:'Adding: do the ones make 10 or more? Taking away: is the top ones digit too small?'} ],
+    {type:'match', q:'Bubby\'s hardest problems.', pairs:[['450 − 178','272'],['703 − 356','347'],['615 + 287','902']], say:'Work each one out. *Match* its answer.', how:'Line up the places. Start at the ones. Trade when you need to. 0 tens? Trade a hundred first.'} ],
   done:'You add and take away big numbers, *trading* when you need to.' });
 
 N('MATH.OPS.L03.03',{ today:'Know your facts to 20 fast',
@@ -1370,9 +1370,9 @@ N('MATH.OPS.L03.05',{ style:'mission', today:'Add up to four numbers: all the te
     { t:'Three numbers: add *all the tens*, then *all the ones*.', m:{type:'table', head:['','Tens','Ones'], rows:[['23','20','3'],['18','10','8'],['35','30','5']]},
       act:{type:'cloze', t:'Tens: 20 + 10 + 30 = 60. Ones: 3 + 8 + 5 = 16. Together: ___', o:['66','76','616'], a:'76', say:'Put the tens and the ones *together*.', how:'60 and 16. 60 + 10 = 70, then 6 more.'} } ],
   play:[
-    {type:'findall', q:'Which tzedakah towers add up to 90?', grid:['24 + 18 + 36 + 12','30 + 25 + 35','41 + 29 + 20','19 + 19 + 19','33 + 33 + 24','27 + 28 + 25'], find:['24 + 18 + 36 + 12','30 + 25 + 35','41 + 29 + 20','33 + 33 + 24'], findSay:'tower that makes 90', say:'Tap every tower that makes *90*.', how:'Add all the tens. Add all the ones. Put them together.'},
-    {type:'storymap', q:'All four classes gave again: 27 + 18 + 36 + 12.', slots:['All the tens','All the ones','Total'], cards:['70','23','93'], extra:['83','63'], say:'Add *four* numbers: tens, ones, then together.', how:'Tens: 20 + 10 + 30 + 10. Ones: 7 + 8 + 6 + 2. Then add the two.'},
-    {type:'barmodel', story:'Rabbi Toledano\'s class gave 18 dollars. Rabbi Weiss\'s class gave 35 dollars. How many dollars in all?', shape:'join', choose:['join','compare'], vals:{part:18, part2:35}, ask:'whole', unit:'dollars', say:'Build the bar model. Then add the two parts.', how:'18 and 35 are the parts. The total is the whole bar.'} ],
+    {type:'sort', q:'Which tzedakah sums make 90?', bins:['Makes 90','Not 90'], cards:[['30 + 25 + 35',0],['41 + 29 + 20',0],['19 + 19 + 19',1],['27 + 28 + 25',1]], say:'Add each one. Does it make *90*?', how:'Add all the tens. Add all the ones. Put them together.'},
+    {type:'tiles', q:'All four classes gave again: 27 + 18 + 36 + 12.', w:['Tens: 20 + 10 + 30 + 10 = 70','Ones: 7 + 8 + 6 + 2 = 23','Total: 70 + 23 = 93'], extra:['Total: 70 + 13 = 83'], say:'Add *four* numbers: tens, ones, then together.', how:'Add every tens part. Add every ones part. Then put the two together.'},
+    {type:'barmodel', story:'Rabbi Levi and Rabbi Toledano\'s classes gave 41 dollars. The other two classes gave 47 dollars. How many in all?', shape:'join', choose:['join','compare'], vals:{part:41, part2:47}, ask:'whole', unit:'dollars', say:'Build the bar. Find what all *four* classes gave.', how:'41 and 47 are the two parts. The whole bar is all four classes.'} ],
   done:'You add a tower of numbers: *all the tens*, *all the ones*, together.' });
 
 N('MATH.OPS.L03.06',{ style:'workshop', today:'Two-step stories: step 1, then use its answer',
@@ -1380,11 +1380,11 @@ N('MATH.OPS.L03.06',{ style:'workshop', today:'Two-step stories: step 1, then us
     pay:'*2 steps*: first the giving away, then the getting.' },
   learn:[
     { t:'Step 1: build the *first part* of the story.',
-      act:{type:'barmodel', story:'Avi had 45 stickers. He gave 12 to Dovi. How many does Avi have now?', shape:'join', choose:['join','compare'], vals:{whole:45, part:12}, ask:'part2', unit:'stickers', say:'Build step 1 as a bar model.', how:'45 is the whole. 12 went away. The other part is what he has.'} },
-    { t:'Step 2 *uses* the answer from step 1.', m:{type:'move', t:'Step 1: hold up one finger. Step 2: two fingers. Done: thumbs up!'} },
-    { who:{ q:'45 − 12, then he got *20 more*. How many now?', o:[['Moshe','33'],['Eli','53']], a:1, why:'Use step 1\'s *33*. Then add the 20.' } } ],
+      act:{type:'barmodel', story:'Avi has 14 stickers. Dovi has 6 more than Avi. How many does Dovi have?', shape:'compare', choose:['join','compare'], vals:{small:14, diff:6}, ask:'big', unit:'stickers', names:{big:'Dovi', small:'Avi'}, say:'Build step 1: *more than* is a longer bar.', how:'Avi\'s bar is 14. Dovi\'s bar is 6 longer.'} },
+    { t:'Step 2 *uses* the answer from step 1.', m:{type:'move', t:'Step 1: take a step forward. Step 2: one more step. Say the answer!'} },
+    { who:{ q:'Avi had 30, gave 8 away, then got *15 more*. How many?', o:[['Moshe','22'],['Eli','37']], a:1, why:'Step 1 gives *22*. Then add the 15.' } } ],
   play:[
-    {type:'storymap', q:'Avi had 30 stickers. He got 15 more. Then he gave 12 to Dovi.', slots:['Step 1','Step 2','Stickers now'], cards:['30 + 15','45 − 12','33'], extra:['30 + 12','27'], say:'Pick each *step*. Then the answer.', how:'Step 1: the 15 he got. Step 2: take the 12 from that answer.'},
+    {type:'storymap', q:'Avi had 25 stickers. He got 10 more. Then he gave 6 to Dovi.', slots:['Step 1','Step 2','Stickers now'], cards:['25 + 10','35 − 6','29'], extra:['25 + 6','31'], say:'Pick each *step*. Then the answer.', how:'Step 1: the 10 he got. Step 2: take the 6 from that answer.'},
     {type:'blocks', q:'Avi has 14 stickers. Dovi has 6 more than Avi. How many together?', n:34, say:'Find Dovi\'s stickers first. Then build *both* boys\'.', how:'Step 1: how many does Dovi have? Step 2: add both boys.'},
     {type:'sort', q:'Avi\'s sticker stories: one step or two?', bins:['One step','Two steps'], cards:[['Avi has 12. He gets 5 more.',0],['Avi has 12. He gets 5, then gives 3 away.',1],['Avi had 9. Then he got 8 more.',0],['Avi had 20. He gave 5 away, then got 10.',1]], say:'Does the story need *one* step or *two*?', how:'How many times does his number change? Once: one step. Twice: two steps.'} ],
   done:'You solve *two-step* stories: step 1, then use its answer.' });
