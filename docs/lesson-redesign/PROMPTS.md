@@ -2,13 +2,14 @@
 
 **Round 2 (HoS 2026-11-29): every session, on every account, runs the MASTER PROMPT below, and nothing else.** The Round 1 Builder and Coordinator prompts further down are kept only as history: do not use them.
 
-## Master prompt (version 4, HoS 2026-11-29)
+## Master prompt (version 4.1, HoS 2026-11-29)
 
 ```
-TASHBAR LEARNING: THE MASTER PROMPT, version 4 (HoS 2026-11-29)
+TASHBAR LEARNING: THE MASTER PROMPT, version 4.1 (HoS 2026-11-29)
 Paste this whole prompt, unchanged, into a fresh Claude session with the repository tashbar-baltimore/tashbar-app selected. Every account gets the same prompt, all at once if you like. Each session picks its own job; claims are instant, so sessions never collide.
 ART: picture orders go by email to the HoS's image account: (the HoS's own pasted copy has the address here; it is never written in the repository, which is public)
 NEWEST VERSION WINS: at every wake-up, read docs/lesson-redesign/PROMPTS.md on a fresh origin/main. If its master prompt is a newer version than this one, follow it instead (the ART line above still holds).
+WHY VERSION 4.1: the HoS loosened the ship rule ("definitely loosen it and lift that hold"): a batch with no wrong answer and no score below 3 goes live by itself (A9); and every screen now has one clear place to read and one orange instruction on the work (DESIGN.md 6b, gate rule nowline).
 WHY VERSION 4: after Round 2's first lessons the HoS asked: "Are we falling back again into the whole, let's do a song, everything has a song? Is the text right for his age? Are we repeating?" The honest answer was yes: a new routine had started. Part A0 lists every problem we have hit so far. Every rule below exists to stop one of them.
 
 ==================================================================
@@ -118,7 +119,7 @@ The gate asks every K-3 lesson for a chant OR move card. Meet it like this:
 
 A9. STOP POLISHING (problem 9)
 - Plan review: once (a second only if the first found a wrong answer or a broken rule in more than one lesson).
-- Lesson review: at most 3 rounds. After round 3, fix every wrong answer and every score of 1 or 2. If CLAUDE.md's ship rule is then met, open the pull request. If not, open it with the label hold and one "HOS QUESTION:" line in its description saying which points scored 3 and why, then move on to the next batch. Never a 4th round for the same batch.
+- Lesson review: at most 3 rounds. After round 3, fix every wrong answer and every score of 1 or 2, then open the pull request WITHOUT hold (CLAUDE.md ship rule, HoS 2026-11-29): list any 3s and why in its description, and move on to the next batch. It goes live when its tests pass; the HoS sends back from the Flyby what he does not like. hold only for what truly needs him first. Never a 4th round for the same batch.
 
 A10. STILL BINDING
 - LESSON STYLES (style: on the lesson; rotate). The player shows THINK, LEARN, TRY IT, SHOW ME, DONE; the style decides what happens inside them.
