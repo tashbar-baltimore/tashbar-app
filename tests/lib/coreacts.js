@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'write'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
@@ -23,7 +23,8 @@ module.exports = async function (pg, shots) {
       dictation: [{ type: 'dictation', hear: 'The cat sat on the mat.', w: ['The', 'cat', 'sat', 'on', 'the', 'mat.'], extra: ['sit'] }, null, 'seq'],
       order: [{ type: 'order', steps: ['Dovid saw paw prints.', 'He followed them.', 'He found Biscuit.'] }, null, 'seq'],
       map: [{ type: 'map', map: 'eretz', extra: ['arabia'], steps: [{ tap: 'lebanon', line: 'To the north is Lebanon.', say: 'Tap Lebanon.' }, { tap: 'egypt', line: 'To the southwest is Egypt.', say: 'Tap Egypt.' }] }, ['place', 'arabia'], 'gm'],
-      timeline: [{ type: 'timeline', start: 'Start', end: 'Today', cards: ['Bavel', 'Persia', 'Greece'], open: 2, events: [['the first Churban', 0, 'Reread: Bavel did it.'], ['Koresh lets them go home', 1], ['Purim', 1]] }, null, 'tl'] };
+      timeline: [{ type: 'timeline', start: 'Start', end: 'Today', cards: ['Bavel', 'Persia', 'Greece'], open: 2, events: [['the first Churban', 0, 'Reread: Bavel did it.'], ['Koresh lets them go home', 1], ['Purim', 1]] }, null, 'tl'],
+      write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [['seed', 'seeds'], { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'] };
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; el.click(); return true; };
     /* one tap toward solving the current screen of one of the new kinds */
     function step(d, s, wrongOnce) {
@@ -36,6 +37,10 @@ module.exports = async function (pg, shots) {
       if (f[2] === 'tl') { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (s.sel !== j) return click(Q('.cka-tle[data-obk=ev][data-k="' + j + '"]')) ? 'event' : 'no event';
         if (wrongOnce && !s.__w) { s.__w = 1; return click(Q('.cka-tlc[data-obk=card][data-k="' + ((d.events[j][1] + 1) % 2) + '"]')) ? 'wrong' : 'no card'; }
         return click(Q('.cka-tlc[data-obk=card][data-k="' + d.events[j][1] + '"]')) ? 'card' : 'no card'; }
+      if (f[2] === 'wr') { const box = Q('.cka-wrin'); if (!box) return 'no writing box';
+        const want = wrongOnce && !s.__w ? 'Water is good.' : d.model; if (box.value !== want) { box.value = want; box.dispatchEvent(new Event('input', { bubbles: true })); return 'type'; }
+        if (!Q('.ob-foot [data-obk=check]:not([disabled])')) return 'no check: typing did not turn the Check button on';
+        if (want !== d.model) { s.__w = 1; click(Q('.ob-foot [data-obk=check]')); return 'wrong'; } return chk(); }
       if (f[2] === 'gm') { const st = d.steps[s.k]; return st && click(Q('.cka-pin[data-obk=place][data-k="' + st.tap + '"]')) ? 'pin' : 'no pin'; }
       if (f[2] === 'cloze') { if (OBK.ready(d, s)) return chk(); return click(Q('[data-obk=word][data-k="' + d.a + '"]')) ? 'word' : 'no word'; }
       if (f[2] === 'map') { if (OBK.ready(d, s)) return chk(); const i = s.at.indexOf(-1), want = d.cards[i]; if (s.sel < 0) { const j = s.pool.findIndex((x, jj) => x === want && !s.used[jj]); return click(Q('[data-obk=card][data-k="' + j + '"]')) ? 'card' : 'no card'; } return click(Q('[data-obk=box][data-k="' + i + '"]')) ? 'box' : 'no box'; }
@@ -50,7 +55,8 @@ module.exports = async function (pg, shots) {
     const plans = [ { do: ['evidence', 'combine'], your: ['storymap', 'parts', 'cloze', 'dictation', 'order'], wrongAt: { do0: 1, do1: 1 } },
                     { do: ['order', 'cloze'], your: ['combine', 'evidence', 'dictation', 'parts', 'storymap'], wrongAt: { your0: 1, your1: 1 } },
                     { do: ['map', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
-                    { do: ['timeline', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } } ];
+                    { do: ['timeline', 'cloze'], your: ['order', 'evidence', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
+                    { do: ['write', 'cloze'], your: ['order', 'write', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
@@ -80,8 +86,8 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'write'].filter(k => !r.kinds[k]);
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map and the timeline play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline and short writing (typed, checked for key ideas and length) play by tap and typing inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };

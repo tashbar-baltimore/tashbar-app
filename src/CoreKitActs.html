@@ -27,6 +27,13 @@
              usa (the five regions; Baltimore is "You are here"), usagrid (latitude and longitude lines), colonies (the 13 colonies on the Atlantic coast).
    timeline  {type:'timeline', start:'...', end:'...', cards:['Bavel','Persia','Greece','Rome'], open:2, show:[[event, card]], events:[[event, card, hint]]}
              a timeline he builds as he reads: each event onto its card; cards in order with Start, End and "then" arrows; no dates (HoS).
+   write     {type:'write', q:'Write a headline for this paragraph.', p:['Seeds need water.','Then they sprout.'], keys:[['seed','seeds'],{w:['grow','sprout'], tip:'Tell what the seeds do.'}], min:3, max:10, model:'Seeds sprout when they get water.'}
+             he WRITES a short answer (a sentence, a headline, a caption) in a big box. Check looks for each key idea (any one word of each key; need: how
+             many keys must be there, default all), the length (min, max words; default 3 to 20), and if asked a capital and end mark (caps:true) or
+             his own words, not the text's (own:true). Optional: p (the text he writes about, 🔊 reads it), start (a sentence starter he finishes),
+             bank (2-10 helper words he can tap in), what ('headline', 'caption' ...; names the box), lines (1-4 rows). Small spelling slips in words of 5+ letters and endings
+             (-s, -ed, -ing) still count; numbers must be exact. After a right answer the model shows as "Another good way". The model must pass its own
+             check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -522,6 +529,104 @@
     '.cka-tlpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:0 auto}.cka-tle{all:unset;box-sizing:border-box;min-height:48px;padding:10px 14px;border-radius:12px;background:#FFF8E6;border:2px solid #EAD9AE;font-weight:700;font-size:17px;line-height:1.3;color:#1F2A44;cursor:pointer;max-width:100%}' +
     '.cka-tle.sel{background:#3B6FD8;color:#fff;border-color:#3B6FD8}.cka-tle:focus-visible{outline:3px solid #E0AE4F}' +
     '';
+
+  /* ---------- write: he writes a short answer (a sentence, a headline, a caption) ---------- */
+  /* KIT-WISHLIST line 1 (HoS 2026-11-29, short writing first). He types into a big box (or taps words from the word bank), Check looks for
+     the key ideas (any one form of each key counts; small spelling slips and endings like -s, -ed, -ing are fine), the length, and, if asked,
+     a capital and an end mark, or his own words instead of the text's. A miss names what to add or fix, never just "wrong". Right: his
+     sentence lights up and the model answer shows as "Another good way". The model must pass its own check (err() tries it), so the answer
+     key can never be wrong. Typing never re-draws the screen: mount() keeps s.text, the word count and the Check button up to date. */
+  var WR_END = ['s', 'es', 'ed', 'd', 'ing'];
+  function wrWords(t) { return S(t).toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).map(function (w) { return w.replace(/^'+|'+$/g, ''); }).filter(Boolean); }
+  function wrCount(t) { return S(t).trim().split(/\s+/).filter(function (w) { return /[A-Za-z0-9]/.test(w); }).length; }
+  function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; var p = idx(b.length + 1), i, j;
+    var pp = null; for (i = 1; i <= a.length; i++) { var q = [i]; for (j = 1; j <= b.length; j++) { q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      if (pp && i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) q[j] = Math.min(q[j], pp[j - 2] + 1); } pp = p; p = q; } return p[b.length]; }   /* two swapped letters count as one slip */
+  function wrSame(w, f) { if (w === f) return true; if (/\d/.test(f) || /\d/.test(w)) return false;   /* numbers must be exact */
+    var near = function (x) { return w === x || lev(w, x) <= (x.length >= 9 ? 2 : x.length >= 5 ? 1 : 0); };
+    if (near(f)) return true; for (var e = 0; e < WR_END.length; e++) if (w.length > f.length && near(f + WR_END[e])) return true;
+    return /e$/.test(f) && w.length > f.length && (near(f.slice(0, -1) + 'ing') || near(f + 'd')); }   /* make -> making, bake -> baked */
+  function wrHas(ws, form) { var f = wrWords(form); if (!f.length) return false;
+    for (var i = 0; i + f.length <= ws.length; i++) { var ok = true; for (var j = 0; j < f.length && ok; j++) ok = wrSame(ws[i + j], f[j]); if (ok) return true; } return false; }
+  function wrKeys(d) { return (d.keys || []).map(function (k) { return isArr(k) ? { w: k.map(S) } : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip }; }); }
+  function wrNeed(d) { var n = wrKeys(d).length; return num(d.need) ? Math.min(d.need, n) : n; }
+  function wrMin(d) { return num(d.min) ? d.min : 3; }
+  function wrMax(d) { return num(d.max) ? d.max : 20; }
+  function wrPass(d) { return isArr(d.p) ? d.p.map(S) : d.p ? [S(d.p)] : []; }
+  function wrFull(d, t) { return d.start ? (S(d.start).trim() + ' ' + S(t).trim()).trim() : S(t).trim(); }
+  /* the whole check, used by judge() and by err() on the model: returns '' (good) or the message that tells him what to do */
+  function wrCheck(d, full) { var n = wrCount(full), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);
+    if (n < mn) return 'Write a little more: at least ' + mn + ' words. Try again.';
+    if (n > mx) return 'Too long: ' + n + ' words. Try to say it in ' + mx + ' words or fewer.';
+    var hit = K.filter(function (k) { return k.w.some(function (f) { return wrHas(ws, f); }); }).length;
+    if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !k.w.some(function (f) { return wrHas(ws, f); }); })[0];
+      return (miss && miss.tip) || 'Look at it again. Something big is missing. Try to add it.'; }
+    if (d.own) { var me = ws.join(' '); if (wrPass(d).some(function (x) { var b = wrWords(x).join(' '); return b.split(' ').length >= 3 && (' ' + me + ' ').indexOf(' ' + b + ' ') >= 0; })) return 'Those are the text\'s words. Try to say it in your own words.'; }
+    if (d.caps) { var t = S(full).trim(); if (!/^["“]?[A-Z0-9]/.test(t)) return 'Look at the first letter. Start with a capital letter.'; if (!/[.!?]["”]?$/.test(t)) return 'Look at the end. Finish with a period, ? or !'; }
+    return ''; }
+  T.write = { check: true,
+    err: function (d) {
+      if (!d.q) return 'put the question in q (what to write)';
+      if (!S(d.model).trim()) return 'model (a good answer, shown after) is missing';
+      if (!isArr(d.keys) || d.keys.length < 1 || d.keys.length > 5) return 'keys must be a list of 1 to 5 key ideas (each a list of words that count)';
+      if (wrKeys(d).some(function (k) { return !k.w.length || k.w.some(function (f) { return !wrWords(f).length; }); })) return 'each key is a list of words or short phrases, or {w:[...], tip:"what to add"}';
+      if (d.need != null && !(num(d.need) && d.need >= 1 && d.need <= d.keys.length)) return 'need must be from 1 to the number of keys';
+      if (d.min != null && !(num(d.min) && d.min >= 1 && d.min <= 30)) return 'min must be 1 to 30 words';
+      if (d.max != null && !(num(d.max) && d.max >= wrMin(d) && d.max <= 40)) return 'max must be from min to 40 words';
+      if (d.p != null && !(typeof d.p === 'string' ? d.p.trim() : isArr(d.p) && d.p.length >= 1 && d.p.length <= 8 && d.p.every(function (x) { return S(x).trim(); }))) return 'p (the text he writes about) must be a short text or a list of 1 to 8 sentences';
+      if (d.bank != null && !(isArr(d.bank) && d.bank.length >= 2 && d.bank.length <= 10)) return 'bank must be 2 to 10 helper words';
+      if (d.lines != null && [1, 2, 3, 4].indexOf(d.lines) < 0) return 'lines must be 1 to 4';
+      if (d.start && S(d.model).trim().indexOf(S(d.start).trim()) !== 0) return 'model must begin with the sentence starter (start)';
+      var m = wrCheck(d, S(d.model)); if (m) return 'the model does not pass its own check: ' + m;
+      return ''; },
+    init: function () { return { text: '' }; },
+    say: function (d) { return 'Write your ' + S(d.what || 'answer') + '. Then tap Check.'; },
+    how: function (d) { return 'Think it first. Say it softly. Then type it' + (d.bank ? ', or tap the words' : '') + '. ' + wrMin(d) + ' to ' + wrMax(d) + ' words.'; },
+    label: function (d) { return 'Write: ' + S(d.q); },
+    mine: function (d, s) { return d.start ? S(s.text).replace(/^\s+/, '') : S(s.text); },
+    view: function (d, s, c) { var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
+      var h = '<div class="cka-wr">';
+      if (P.length) h += '<div class="cka-wrp"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
+      if (s.over) {
+        h += '<div class="cka-out lit cka-snap" role="status"><b class="cka-wrt">' + (s.solved ? 'Here is one good way' : 'Your ' + E(d.what || 'answer')) + '</b>' + E(s.solved ? d.model : full) + '</div>';
+        if (!s.solved && wrWords(full).join(' ') !== wrWords(d.model).join(' ')) h += '<div class="cka-wrm"><b class="cka-wrt">Another good way</b>' + E(d.model) + '</div>';
+        return h + '</div>'; }
+      h += '<label class="cka-wrbox' + (s.bad ? ' cka-shake' : '') + '">' + (d.start ? '<span class="cka-wrs">' + E(d.start) + '</span>' : '') +
+        '<textarea class="cka-wrin" rows="' + rows + '" spellcheck="true" autocomplete="off" aria-label="' + E('Your ' + (d.what || 'answer')) + '" placeholder="' + (c.guided || c.hint ? 'Type here…' : '') + '">' + E(s.text) + '</textarea></label>';
+      h += '<div class="cka-wrbar"><span class="cka-wrn' + (good ? ' ok' : '') + '" aria-live="polite">' + n + ' word' + (n === 1 ? '' : 's') + ' <small>(' + wrMin(d) + ' to ' + wrMax(d) + ')</small></span>' +
+        '<button class="obk-btn" data-obk="readme"' + (n ? '' : ' disabled') + '>🔊 Read mine</button></div>';
+      if (d.bank) h += '<div class="cka-join cka-wrbank">' + d.bank.map(function (w, j) { return '<button class="obk-tile" data-obk="bank" data-k="' + j + '">' + E(w) + '</button>'; }).join('') + '</div>';
+      return h + '</div>'; },
+    tap: function (d, s, act, k) { s.bad = false;
+      if (act === 'hearp') { speakIt(wrPass(d).join(' ')); return; }
+      if (act === 'readme') { speakIt(wrFull(d, s.text)); return; }
+      if (act === 'bank') { var w = S((d.bank || [])[+k]); if (!w) return; var t = S(s.text).replace(/\s+$/, ''); s.text = (t ? t + (/^[.,!?;:]/.test(w) ? '' : ' ') : '') + w; } },
+    mount: function (root, d, s) { var box = root && root.querySelector && root.querySelector('.cka-wrin'); if (!box) return;
+      var n0 = root.querySelector('.cka-wrn'), rd = root.querySelector('[data-obk=readme]');
+      var sync = function () { s.text = box.value; var n = wrCount(wrFull(d, s.text)), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
+        if (n0) { n0.innerHTML = n + ' word' + (n === 1 ? '' : 's') + ' <small>(' + wrMin(d) + ' to ' + wrMax(d) + ')</small>'; n0.className = 'cka-wrn' + (ok ? ' ok' : ''); }
+        if (rd) rd.disabled = !n;
+        Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check],[data-k1c=check],[data-cu=kcheck]'), function (b) { if (b.hasAttribute('aria-disabled') || b.getAttribute('data-k1c') || b.getAttribute('data-cu')) b.setAttribute('aria-disabled', ready ? 'false' : 'true'); if (b.getAttribute('data-obk')) b.disabled = !ready; }); };
+      box.addEventListener('input', sync);
+      box.addEventListener('keydown', function (e) { e.stopPropagation(); });   /* Space and Enter type; they never press the lesson's buttons */
+      if (s.focus) { s.focus = false; try { box.focus(); box.setSelectionRange(box.value.length, box.value.length); } catch (e) {} } },
+    ready: function (d, s) { return wrCount(T.write.mine(d, s)) >= 1 && wrCount(wrFull(d, s.text)) >= wrMin(d); },
+    judge: function (d, s) { var full = wrFull(d, s.text); if (!wrCount(T.write.mine(d, s))) return { soft: true, msg: 'Type your ' + S(d.what || 'answer') + ' first.' };
+      var m = wrCheck(d, full); if (!m) return { ok: true }; s.bad = true; s.focus = true; return { ok: false, msg: m }; },
+    solve: function (d, s) { s.text = d.start ? S(d.model).trim().slice(S(d.start).trim().length).trim() : S(d.model); }
+  };
+  CSS += '.cka-wr{width:100%;max-width:680px;margin:0 auto;display:grid;gap:10px}' +
+    '.cka-wrp{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#F4F7FC;border:2px solid #D9E1EE;font-weight:500;font-size:19px;line-height:1.5;color:#1F2A44;text-align:left}.cka-wrh{flex:none;padding:6px 12px}' +
+    '.cka-wrbox{display:block;border-radius:16px;background:#fff;border:3px solid #9DB7E8;padding:10px 14px;text-align:left;cursor:text}.cka-wrbox:focus-within{border-color:#2F5FB3;box-shadow:0 0 0 4px rgba(47,95,179,.18)}' +
+    '.cka-wrs{display:inline-block;font-weight:800;font-size:20px;color:#2A55B0;margin:0 0 4px}' +
+    '.cka-wrin{all:unset;box-sizing:border-box;display:block;width:100%;min-height:48px;font-family:inherit;font-weight:600;font-size:21px;line-height:1.5;color:#1F2A44;white-space:pre-wrap;overflow-wrap:anywhere;resize:none}' +
+    '.cka-wrin::placeholder{color:#9AA6BA}' +
+    '.cka-wrbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}' +
+    '.cka-wrn{font-weight:800;font-size:17px;color:#6B7890}.cka-wrn small{font-weight:600;font-size:14px}.cka-wrn.ok{color:#0E7A4F}' +
+    '.cka-wrbank{margin:0}.cka-wrbank .obk-tile{font-size:calc(var(--fs) * 1.05)}' +
+    '.cka-wrt{display:block;font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4B5B78;margin-bottom:4px}' +
+    '.cka-wrm{max-width:640px;width:100%;margin:0 auto;box-sizing:border-box;padding:12px 16px;border-radius:14px;background:#EAF1FF;border:2px solid #9DB7E8;font-weight:600;font-size:19px;line-height:1.45;text-align:left;color:#1F2A44}' +
+    '@media (max-width:480px){.cka-wrin{font-size:19px}.cka-wrp{font-size:17px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
