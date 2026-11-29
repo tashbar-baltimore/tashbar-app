@@ -66,6 +66,11 @@
    area      {type:'area', w:4, h:3, unit:'square feet', ask:'count'}   (KIT-WISHLIST 9)
              he COVERS the shape (a rectangle, or shape rows of x and .) with unit squares, then picks the area (count) or the
              equation rows x columns (multiply). m:{type:'area'} draws the covered shape.
+   sequence  {type:'sequence', steps:[{pic:'apple-blossom-branch', cap:'Blossoms open', why:'...'}, ...], words:['In spring','Next','Later','Finally'], cycle:false}
+             real pictures of a process (KIT-WISHLIST line 13): he puts each picture in its frame, in order (3-6 steps; cycle draws the way back
+             to the start). m:{type:'sequence', ...} draws it in order, as a picture. Details at T.sequence below.
+   coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
+             fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -929,7 +934,7 @@
     how: function (d) { return 'Think it first. Say it softly. Then type it' + (d.bank ? ', or tap the words' : '') + '. ' + wrMin(d) + ' to ' + wrMax(d) + ' words.'; },
     label: function (d) { return 'Write: ' + S(d.q); },
     mine: function (d, s) { return d.start ? S(s.text).replace(/^\s+/, '') : S(s.text); },
-    view: function (d, s, c) { c = c || {}; var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
+    view: function (d, s, c) { c = c || {}; var P = wrPass(d), full = wrFull(d, s.text), n = wrCount(full) - (d.start ? wrCount(d.start) : 0), good = n >= wrMin(d) && n <= wrMax(d), rows = d.lines || (wrMax(d) > 14 ? 3 : 2);
       var h = '<div class="cka-wr">';
       if (P.length) h += '<div class="cka-wrp' + (s.over ? ' over' : s.compare ? ' cmp' : '') + '"><button class="obk-btn cka-wrh" data-obk="hearp" aria-label="Hear the text">🔊</button><div>' + P.map(function (x) { return E(x); }).join(' ') + '</div></div>';
       if (s.over) {
@@ -960,7 +965,7 @@
     mount: function (root, d, s) { var box = root && root.querySelector && root.querySelector('.cka-wrin'); if (!box) return;
       var n0 = root.querySelector('.cka-wrn'), rd = root.querySelector('[data-obk=readme]');
       if (s.bad) setTimeout(function () { s.bad = false; }, 0);   /* the shake plays once, not on every later draw */
-      var sync = function () { s.text = box.value; if (s.selfOk && s.text !== s.checked) { s.selfOk = false; var fb = root.querySelector('[data-obk=self][data-k="1"]'); if (fb) fb.remove(); Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check]'), function (b) { b.style.visibility = ''; }); }   /* the tip stays until the next Check: on a phone it is his reminder while he fixes it */ var n = wrCount(wrFull(d, s.text)), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
+      var sync = function () { s.text = box.value; if (s.selfOk && s.text !== s.checked) { s.selfOk = false; var fb = root.querySelector('[data-obk=self][data-k="1"]'); if (fb) fb.remove(); Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check]'), function (b) { b.style.visibility = ''; }); }   /* the tip stays until the next Check: on a phone it is his reminder while he fixes it */ var n = wrCount(wrFull(d, s.text)) - (d.start ? wrCount(d.start) : 0), ok = n >= wrMin(d) && n <= wrMax(d), ready = T.write.ready(d, s);
         if (n0) { n0.innerHTML = n + ' word' + (n === 1 ? '' : 's') + ' <small>(' + wrMin(d) + ' to ' + wrMax(d) + ')</small>'; n0.className = 'cka-wrn' + (ok ? ' ok' : ''); }
         if (rd) rd.disabled = !n;
         Array.prototype.forEach.call(document.querySelectorAll('[data-obk=check],[data-k1c=check],[data-cu=kcheck]'), function (b) { if (b.hasAttribute('aria-disabled') || b.getAttribute('data-k1c') || b.getAttribute('data-cu')) b.setAttribute('aria-disabled', ready ? 'false' : 'true'); if (b.getAttribute('data-obk')) b.disabled = !ready; }); };
@@ -1012,6 +1017,7 @@
        compare   a chart with 2 columns (or 3: A, Both, B) and 1-4 rows (3 columns: at most 3), at most 9 boxes; card i goes in row floor(i / cols), column i % cols.
                  Under 4 boxes (one row) it needs 1-2 extra cards that fit no box, so the last card is never forced.
        web       the main idea in the middle, details around it, joined by lines. center:'...' gives the middle; else card 0 is the main idea.
+                 hub:'Root word' renames the middle's label and slots:[...] names the detail boxes (for a web that is not about a main idea, like a word family).
                  Details may go on any detail box (no slot gives the answer away).
        mountain  a story mountain of 3-5 boxes: it climbs to the big moment, then comes down
        page      a mini book page: heading on top, the picture (img), a caption beside it, an optional fact box
@@ -1111,7 +1117,7 @@
         d.rows.forEach(function (r, ri) { if (!nolab) h += '<div class="cko-rh' + (S(r) ? '' : ' none') + '">' + E(r) + '</div>'; for (var k = 0; k < C; k++) h += slot(ri * C + k, 'cell k' + (C === 3 && k === 1 ? 'b' : k ? '2' : '1'), true); });
         h += '</div>'; }
       else if (sp === 'web') { var det = idx(n).filter(function (i) { return orgGroup(d, i); }), half = Math.ceil(det.length / 2);
-        var mid = d.center ? '<div class="cko-wc cko-slot given full"><b>Main idea</b><span>' + E(d.center) + '</span></div>' : slot(0, 'cko-wc');
+        var mid = d.center ? '<div class="cko-wc cko-slot given full"><b>' + E(d.hub || 'Main idea') + '</b><span>' + E(d.center) + '</span></div>' : slot(0, 'cko-wc');
         h = '<div class="cko-web"><svg class="cko-webl" aria-hidden="true"></svg><div class="cko-wrow a">' + det.slice(0, half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div>' +
           '<div class="cko-wrow mid">' + mid + '</div><div class="cko-wrow b">' + det.slice(half).map(function (i) { return slot(i, 'cko-wd'); }).join('') + '</div></div>'; }
       else if (sp === 'mountain') { var L = MTN_UP[n], top = Math.max.apply(null, L), pts = L.map(function (v, i) { return ((i + 0.5) * 100 / n).toFixed(1) + ',' + (56 - v * 22).toFixed(1); });
@@ -1121,7 +1127,7 @@
       else { var pic = W.OBK && W.OBK.pic ? W.OBK.pic(d.img) : E(d.img);
         h = '<div class="cko-page"><div class="cko-paper n' + n + '">' + slot(0, 'head') + '<div class="cko-pic">' + pic + '</div>' + idx(n).slice(1).map(function (i) { return slot(i, i === 2 ? 'fact' : 'cap'); }).join('') + '</div></div>'; }
       if (d.title) h = '<div class="cko-title">' + E(d.title) + '</div>' + h;
-      if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? 'Main idea: ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
+      if (still) { if (sp === 'web') orgSoon(); return '<div class="cko still" role="img" aria-label="' + E(T.organizer.label(d) + '. ' + (d.center ? S(d.hub || 'Main idea') + ': ' + S(d.center) + '. ' : '') + names.map(function (x, i) { return x + ': ' + S(d.cards[i]); }).join('. ')) + '">' + h + '</div>'; }
       var left = s.pool.filter(function (t, j) { return !s.used[j]; }).length, pool = '';
       if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
         return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
@@ -1854,6 +1860,152 @@
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.areaErr = function (m) { return T.area.err(m); };
   W.TLCORE.areaModel = function (m) { try { var bad = T.area.err(m); if (bad) { try { console.warn('area picture: ' + bad); } catch (e) {} return ''; } css(); return T.area.view(m, { on: {} }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- sequence: real pictures of a process, put in order (KIT-WISHLIST line 13, kit-3, 2026-11-29) ----------
+     {type:'sequence', steps:[{pic:'apple-blossom-branch', cap:'In spring, blossoms open.', why:'Look: blossoms come first.'}, ...],
+      words:['1st','2nd','3rd','4th'], show:[0]}   or a life cycle: {type:'sequence', steps:[eggs, tadpoles, frog], cycle:true, end:'The frog lays new eggs!'}
+     steps = 3 to 6 real pictures from the shared library (TL_PICS ids, src/RealPics.html), in the RIGHT order; cap = the words under
+     each picture (6 words or fewer, so he can read it; every cap different). He taps a picture, then the frame it goes in (or drags it).
+     Each frame wears its word (words, or 1st, 2nd ... when left out); arrows run frame to frame. Right: it locks in. Wrong: it goes back,
+     and he hears that step's why line (or "Look at the picture again. Does it come before or after the others?"). cycle:true draws the arrow from the
+     last frame back to the first (a life cycle), with end said and shown when he finishes. show = steps already in their frames (a worked
+     step). Every picture must show its own stage: two pictures that could fairly swap are a broken activity. With cycle:true the FIRST
+     frame must still be the true start (a seed, an egg); if the ring could fairly start anywhere, leave cycle off. Frame words must never
+     name a picture (no "Seed", "Sprout"): use time words or leave words out. All pictures of one process show the same thing (one plant, one animal). In a lesson, sequence counts with order: at most one of the two (tests/lib/obquality.js capped). m:{type:'sequence', ...}
+     on a learn card draws it filled in, as a picture. */
+  function sqPic(id) { var P = (W.TL_PICS || {})[id]; return P && +P.w > 0 && +P.h > 0 ? P : null; }
+  function sqWords(d) { return isArr(d.words) ? d.words.map(S) : d.steps.map(function (x, i) { return ['1st', '2nd', '3rd', '4th', '5th', '6th'][i]; }); }
+  function sqImg(x) { var P = sqPic(x.pic); return '<img src="/pics/' + E(P.file) + '" alt="' + E(P.alt || x.cap) + '" draggable="false" loading="lazy">'; }
+  function sqWc(t) { return S(t).trim().split(/\s+/).filter(Boolean).length; }
+  T.sequence = {
+    err: function (d) {
+      if (!isArr(d.steps) || d.steps.length < 3 || d.steps.length > 6) return 'steps must be 3 to 6 pictures, in the right order';
+      var e = '', seen = {}, caps = {};
+      d.steps.forEach(function (x, i) { if (e) return;
+        if (!x || typeof x !== 'object') { e = 'step ' + (i + 1) + ' must be {pic, cap}'; return; }
+        if (!sqPic(x.pic)) { e = 'step ' + (i + 1) + ': pic must be a picture id in TL_PICS (src/RealPics.html) with its w and h'; return; }
+        if (seen[x.pic]) { e = 'step ' + (i + 1) + ': the same picture twice (' + x.pic + ')'; return; } seen[x.pic] = 1;
+        var c = S(x.cap).trim(); if (!c) { e = 'step ' + (i + 1) + ' needs cap (the words under the picture)'; return; }
+        if (sqWc(c) > 6 || c.length > 40) { e = 'step ' + (i + 1) + ': cap must be 6 words or fewer'; return; }
+        if (caps[c.toLowerCase()]) { e = 'step ' + (i + 1) + ': two steps have the same cap'; return; } caps[c.toLowerCase()] = 1;
+        if (x.why != null && (!S(x.why).trim() || sqWc(x.why) > 16)) e = 'step ' + (i + 1) + ': why must be a short line (16 words or fewer)'; });
+      if (e) return e;
+      if (d.words != null) { if (!isArr(d.words) || d.words.length !== d.steps.length) return 'words must have one word for each step';
+        var ws = {}; for (var j = 0; j < d.words.length; j++) { var w = S(d.words[j]).trim(); if (!w || w.length > 18) return 'each word is a short frame name (like First or The next morning)'; if (ws[w.toLowerCase()]) return 'two frames have the same word'; ws[w.toLowerCase()] = 1; } }
+      if (d.cycle != null && typeof d.cycle !== 'boolean') return 'cycle must be true or false';
+      if (d.end != null && (!d.cycle || !S(d.end).trim() || sqWc(d.end) > 12)) return 'end is only for cycle:true, a short line (12 words or fewer)';
+      if (d.show != null) { if (!isArr(d.show)) return 'show must be a list of step numbers from 0';
+        var sh = {}; for (var k = 0; k < d.show.length; k++) { var n = d.show[k]; if (!(n === +n && n >= 0 && n < d.steps.length && n % 1 === 0) || sh[n]) return 'show must be a list of step numbers from 0, each once'; sh[n] = 1; }
+        if (d.steps.length - d.show.length < 2) return 'show must leave at least 2 pictures for him to place'; }
+      return ''; },
+    init: function (d) { var s = { sel: -1, at: {}, bad: -1 }; (d.show || []).forEach(function (n) { s.at[n] = 1; });
+      s.ord = shufNot(idx(d.steps.length).filter(function (j) { return !s.at[j]; })); return s; },
+    say: function () { return 'Put each picture in its box, in order.'; },
+    how: function () { return 'Look at each picture. Find the one that comes first. Tap it, then tap its box.'; },
+    label: function (d) { return 'Order ' + d.steps.length + ' pictures'; },
+    view: function (d, s, c) { c = c || {}; var n = d.steps.length, wd = sqWords(d), still = !!c.still, left = 0, i;
+      for (i = 0; i < n; i++) if (!s.at[i]) left++;
+      var want = -1; if (c.hint && !still) { if (s.sel >= 0) want = s.sel; else for (i = 0; i < n; i++) if (!s.at[i]) { want = i; break; } }
+      var h = '';   /* a miss line shows in the player's strip on the work (screen layout 6b), never twice */
+      if (left && !still) { h += '<p class="obk-note cka-sqn">' + (s.sel >= 0 ? 'Now tap the box it goes in.' : 'Tap a picture:') + '</p><div class="cka-sqp" style="--pn:' + (left <= 4 ? left : Math.ceil(left / 2)) + '">';
+        s.ord.forEach(function (j) { if (s.at[j]) return; var x = d.steps[j];
+          h += '<button type="button" class="cka-sqc' + (s.sel === j ? ' sel' : '') + (s.bad === j ? ' obk-shake' : '') + (want === j && s.sel < 0 ? ' obk-pulse' : '') + '" data-obk="pic" data-k="' + j + '" data-obk-drag="pic" aria-pressed="' + (s.sel === j) + '" aria-label="' + E(x.cap) + '">' + sqImg(x) + '<span>' + E(x.cap) + '</span></button>'; });
+        h += '</div>'; }
+      h += '<div class="cka-sq' + (still ? ' still' : '') + (d.cycle ? ' cyc' : '') + (!left ? ' lit' : '') + '" style="--n:' + n + '">';
+      for (i = 0; i < n; i++) { var x = d.steps[i], on = !!s.at[i] || still, pre = (d.show || []).indexOf(i) >= 0;
+        var inner = '<b class="cka-sqw">' + E(wd[i]) + '</b>' + (on ? sqImg(x) + '<span>' + E(x.cap) + '</span>' : '<i class="cka-sqe" aria-hidden="true">?</i>');
+        if (still || on) h += '<div class="cka-sqf on' + (pre && !still ? ' pre' : '') + '">' + inner + '</div>';
+        else h += '<button type="button" class="cka-sqf' + (want === i && s.sel >= 0 ? ' obk-pulse' : '') + '" data-obk="box" data-k="' + i + '" data-obk-drop="box" aria-label="box ' + (i + 1) + ': ' + E(wd[i]) + ', empty">' + inner + '</button>';
+      }
+      h += '</div>';
+      if (d.cycle) h += '<p class="cka-sqback' + (!left ? ' lit' : '') + '">↺ ' + (!left && d.end ? E(d.end) : 'Then it starts again.') + '</p>';
+      return h; },
+    tap: function (d, s, a, k, drop) {
+      var place = function (j, i) { if (s.at[j] || s.at[i]) return; s.sel = -1;
+        if (i === j) { s.at[j] = 1; s.bad = -1; var all = true; for (var q = 0; q < d.steps.length; q++) if (!s.at[q]) all = false;
+          if (all) { if (d.cycle && d.end) s.msg = S(d.end); return 'ok'; } return; }
+        s.bad = j; s.msg = S(d.steps[j].why) || 'Look at the picture again. Does it come before or after the others?'; return 'bump'; };
+      if (a === 'pic') { var j = +k; if (!(j >= 0 && j < d.steps.length) || s.at[j]) return; if (drop && drop.a === 'box') return place(j, +drop.k); s.bad = -1; s.sel = s.sel === j ? -1 : j; return; }
+      if (a === 'box') { var i = +k; if (!(i >= 0 && i < d.steps.length)) return; if (s.sel < 0) { s.bad = -1; s.msg = 'First tap a picture. Then tap its box.'; return; } return place(s.sel, i); } },
+    solve: function (d, s) { d.steps.forEach(function (x, j) { s.at[j] = 1; }); s.sel = -1; s.bad = -1; }
+  };
+  CSS += '.cka-sqp{display:grid;grid-template-columns:repeat(var(--pn,4),minmax(0,150px));gap:10px;justify-content:center;max-width:900px;margin:0 auto 12px}' +
+    '.cka-sqc{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-rows:auto auto;gap:4px;padding:6px;border-radius:14px;background:#fff;border:3px solid #E0C98F;box-shadow:0 4px 0 #E0C98F;cursor:pointer;touch-action:none;text-align:center}' +
+    '.cka-sqc img,.cka-sqf img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px;background:#F2EEE3;pointer-events:none}' +
+    '.cka-sqc span,.cka-sqf span{font-weight:800;font-size:15px;line-height:1.2;color:#1F2A44}' +
+    '.cka-sqc.sel{border-color:#3B6FD8;box-shadow:0 0 0 3px #3B6FD8,0 4px 0 #2A54A8;transform:translateY(-2px)}.cka-sqc:focus-visible,.cka-sqf:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
+    '.cka-sq{width:100%;max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:22px;row-gap:10px;align-items:stretch;box-sizing:border-box;position:relative}' +
+    '.cka-sqf{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:4px;min-height:128px;padding:6px;border-radius:14px;background:#F7FAFF;border:3px dashed #9DB7E8;cursor:pointer;text-align:center}' +
+    '.cka-sqf.on{background:#fff;border:3px solid #3FA36B;cursor:default}.cka-sqf.pre{border-color:#9DB7E8}.cka-sqf.obk-hot{border-color:#3B6FD8;background:#EAF1FF}' +
+    '.cka-sqw{display:block;font-weight:900;font-size:16px;color:#2A54A8;letter-spacing:.2px}' +
+    '.cka-sqe{flex:1;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:30px;color:#9DB7E8;min-height:70px}' +
+    '.cka-sq .cka-sqf:not(:last-child):after{content:"➜";position:absolute;right:-21px;top:50%;transform:translateY(-50%);font-size:18px;color:#3B6FD8;pointer-events:none}' +
+    '.cka-sq.lit .cka-sqf{box-shadow:0 0 0 3px rgba(63,163,107,.3)}' +
+    '.cka-sqback{max-width:980px;margin:8px auto 0;padding:8px 12px;border-radius:12px;background:#EAF1FF;border:2px dashed #9DB7E8;font-weight:800;font-size:16px;color:#2A54A8;text-align:center}.cka-sqback.lit{background:#E7F6EC;border:2px solid #3FA36B;color:#1E7A46}' +
+    '.cka-sq.still{max-width:760px}.cka-sq.still .cka-sqf{min-height:0}.cka-sq.still span{font-size:14px}' +
+    '.cka-sq .obk-pulse,.cka-sqp .obk-pulse{outline:4px dashed #0E7C86;outline-offset:2px}' +
+    '@media (max-width:640px){.cka-sqp{grid-template-columns:repeat(var(--pn,4),minmax(0,1fr))}.cka-sqp{gap:6px}.cka-sqc{padding:3px;gap:2px}.cka-sqc span{font-size:13px;line-height:1.15}.cka-sqf span{font-size:14px}' +
+    '.cka-sq{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.cka-sq .cka-sqf:nth-child(2n):after{content:none}.cka-sqf{min-height:96px}.cka-sqw{font-size:14px}.cka-sqe{min-height:44px;font-size:28px}}';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.sequenceErr = function (m) { if (isArr(m.show)) { m = Object.assign({}, m); delete m.show; } return T.sequence.err(m); };
+  W.TLCORE.sequenceModel = function (m) { try { var bad = W.TLCORE.sequenceErr(m); if (bad) { try { console.warn('sequence picture: ' + bad); } catch (e) {} return ''; } css(); return T.sequence.view(m, { at: {}, sel: -1, ord: [] }, { still: true }); } catch (e) { return ''; } };
+
+  /* ---------- coins: tap (or drag) coins into the purse to make an amount; drawn coins, not emoji (KIT-WISHLIST line 11, kit-4) ----------
+     Ported from the 2026-11-22 start on branch claude/ob-kit-coins. {type:'coins', total:37, coins:['q','d','n','p'], fewest:false}; 'D' = a dollar bill. */
+const COIN={p:{v:1,name:'penny',r:19,fill:'#C8834A',ring:'#8F552A',edge:'smooth'},n:{v:5,name:'nickel',r:21,fill:'#CDD1D7',ring:'#7D848E',edge:'smooth'},d:{v:10,name:'dime',r:17,fill:'#DDE1E6',ring:'#8D949E',edge:'reeded'},
+  q:{v:25,name:'quarter',r:24,fill:'#D3D7DC',ring:'#7E858F',edge:'reeded'},D:{v:100,name:'dollar',bill:true}};
+/* real-looking coins: true relative sizes, copper penny, smooth thick-rimmed nickel, reeded (ridged) dime and quarter; no value printed on the
+   coin (knowing a coin by its look and size IS the skill); the value is in the label under a bank coin unless the lesson hides it (hide:true) */
+function coinArt(k,sz){ const c=COIN[k]; if(c.bill) return '<svg class="obk-coin" width="'+(sz*1.6).toFixed(0)+'" height="'+sz+'" viewBox="0 0 64 40" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="37" rx="4" fill="#CFE8C6" stroke="#4E8A3E" stroke-width="3"/><rect x="7" y="7" width="50" height="26" rx="3" fill="none" stroke="#7BAF6B" stroke-width="1.5"/><ellipse cx="32" cy="20" rx="9" ry="10" fill="#B7D9AA" stroke="#4E8A3E" stroke-width="2"/><g transform="translate(23.6 11.6) scale(.165 .16)" fill="#4E8A3E" opacity=".55">'+COIN_HEAD+'</g></svg>';
+  const r=c.r, w=(sz*r/24).toFixed(0), m=r+2, rim=c.edge==='reeded'?'<circle cx="'+m+'" cy="'+m+'" r="'+(r-1)+'" fill="none" stroke="'+c.ring+'" stroke-width="3" stroke-dasharray="1.6 1.4"/>':'<circle cx="'+m+'" cy="'+m+'" r="'+(r-1.5)+'" fill="none" stroke="'+c.ring+'" stroke-width="'+(k==='n'?4:3)+'"/>';
+  return '<svg class="obk-coin" width="'+w+'" height="'+w+'" viewBox="0 0 '+(2*m)+' '+(2*m)+'" aria-hidden="true"><circle cx="'+m+'" cy="'+m+'" r="'+r+'" fill="'+c.fill+'"/>'+rim+
+    '<g transform="translate('+(m+(k==='p'?r*0.66:-r*0.66)).toFixed(1)+' '+(m-r*0.62).toFixed(1)+') scale('+(k==='p'?-1:1)*(r*1.32/100).toFixed(3)+' '+(r*1.22/100).toFixed(3)+')"><g fill="'+c.ring+'" opacity=".55">'+COIN_HEAD+'</g><g fill="#fff" opacity=".4">'+(COIN_MARK[k]||'')+'</g></g></svg>'; }
+/* the raised side profile every US coin has (the penny faces right, the others left), with one mark of its own: a beard (penny), a ponytail (quarter),
+   a collar (nickel), a hairline (dime). A silhouette, no eyes or mouth, so it never reads as a funny face. */
+const COIN_HEAD='<path d="M48 14 C64 14 76 26 76 44 C76 56 72 66 66 74 C76 80 84 88 86 100 L30 100 C30 92 36 86 42 82 L42 76 C36 76 30 73 29 69 L27 64 L29 61 L26 58 L28 55 L19 52 L27 42 C26 26 36 14 48 14 Z"/>';
+const COIN_MARK={p:'<path d="M30 70 C33 80 44 83 52 77 L58 70 C50 75 38 76 30 70 Z"/>',q:'<path d="M74 56 C86 58 87 70 77 73 L72 64 Z"/>',n:'<path d="M40 85 L62 80 L70 90 L44 94 Z"/>',d:'<path d="M36 24 C44 18 58 18 66 24 C58 22 44 22 36 24 Z"/>'};
+function coinCount(b){ const nb=b.filter(k=>COIN[k].bill).length, nc=b.length-nb, w=(n,a)=>n+' '+a+(n===1?'':'s'); return nb&&nc?w(nb,'bill')+', '+w(nc,'coin'):nb?w(nb,'bill'):w(nc,'coin'); }
+function coinWord(d){ return T.coins.kinds(d).indexOf('D')>=0?'coins and bills':'coins'; }
+function coinCues(d){ const C={p:' Copper is a penny.',d:' The dime is smallest.',n:' The nickel has a thick, smooth rim.',q:' The quarter is biggest, with ridges.'}, ks=T.coins.kinds(d);
+  return ks.filter(k=>C[k]).length>1?ks.map(k=>C[k]||'').join(''):''; }   /* only the coins this lesson shows */
+function coinMoney(c){ return c<100?c+'¢':'$'+(c/100).toFixed(2); }
+function coinSay(c){ if(c<100) return c+(c===1?' cent':' cents'); const D=Math.floor(c/100), C=c%100; return D+(D===1?' dollar':' dollars')+(C?' and '+C+(C===1?' cent':' cents'):''); }
+function coinBest(d){ const ks=T.coins.kinds(d), best=[[]]; for(let c=1;c<=d.total;c++){ let b=null; ks.forEach(k=>{ const v=COIN[k].v; if(v<=c&&best[c-v]&&(!b||best[c-v].length+1<b.length)) b=best[c-v].concat(k); }); best[c]=b; }
+  return best[d.total] ? best[d.total].slice().sort((x,y)=>COIN[y].v-COIN[x].v) : null; }   /* the fewest coins for this amount and coin set (any set, not only the biggest-first trick) */
+function coinGreedy(d){ let left=d.total, n=0; T.coins.kinds(d).forEach(k=>{ while(COIN[k].v<=left){ left-=COIN[k].v; n++; } }); return left?Infinity:n; }   /* the biggest-first way the How line teaches */
+T.coins={ check:true,
+  kinds(d){ return (isArr(d.coins)?d.coins:(d.total>=100?['D','q','d','n','p']:['q','d','n','p'])).filter(k=>COIN[k]).sort((a,b)=>COIN[b].v-COIN[a].v); },
+  fewest(d){ const b=coinBest(d); return b?b.length:Infinity; },
+  err(d){ if(!num(d.total)||d.total<1||d.total>500||d.total%1) return 'total must be whole cents from 1 to 500 ($5.00)';
+    if(d.coins!=null&&(!isArr(d.coins)||!d.coins.length||d.coins.some(k=>!COIN[k]))) return "coins must be a list of 'p','n','d','q','D' (penny, nickel, dime, quarter, dollar)";
+    if(isArr(d.coins)&&new Set(d.coins).size!==d.coins.length) return 'coins may not repeat';
+    if(d.fewest!=null&&typeof d.fewest!=='boolean') return 'fewest is true or false';
+    if(d.hide!=null&&typeof d.hide!=='boolean') return 'hide is true or false';
+    if(isArr(d.coins)&&d.coins.indexOf('D')>=0&&d.total<100) return 'the dollar bill can never be used for less than a dollar: leave it out';
+    if(!coinBest(d)) return 'that amount cannot be made with those coins';
+    if(coinGreedy(d)===Infinity) return 'biggest-first cannot make this amount with these coins, so the How line would mislead him: add a smaller coin (a nickel or a penny)';
+    if(d.fewest&&coinGreedy(d)!==T.coins.fewest(d)) return 'fewest: with these coins, biggest-first is not the fewest, so the How line would mislead him; add the missing coin (a nickel) or drop fewest';
+    if(T.coins.fewest(d)>20||coinGreedy(d)>20) return 'that needs more than 20 coins (the purse holds 20): add bigger coins or a smaller total'; return ''; },
+  init(){ return {bag:[],soft:0}; },
+  sum(s){ return s.bag.reduce((a,k)=>a+COIN[k].v,0); },
+  say(d){ return 'Make '+coinSay(d.total)+(d.fewest?'. Use the fewest '+coinWord(d)+'.':'.'); },
+  how(d){ return 'Start with the biggest '+(T.coins.kinds(d)[0]==='D'?'coin or bill':'coin')+' that is not too much. Count on as you add each coin. Stop at '+coinMoney(d.total)+'.'+(d.fewest?' Use big coins, so you need fewer.':'')+(d.hide?coinCues(d):'')+' Tap a coin in the purse to take it out.'; },   /* the way, never this answer's coins or running totals: the box shows from the start in Do it with me */
+  label(d){ return 'Coins: make '+coinMoney(d.total)+(d.fewest?' (fewest)':''); },
+  view(d,s,c){ const sz=c.k1?52:44, tot=T.coins.sum(s); s.g=!!c.guided;   /* judge() gets no context: the gentle fewest nudge is for Do it with me only */
+    let h='<div class="obk-bank">'+T.coins.kinds(d).map(k=>'<button class="obk-cb" data-obk="add" data-k="'+k+'" data-obk-drag="add" aria-label="add a '+COIN[k].name+(d.hide?'':', '+coinSay(COIN[k].v))+'">'+coinArt(k,sz)+'<span>'+COIN[k].name+(d.hide?'':' '+coinMoney(COIN[k].v))+'</span></button>').join('')+'</div>';   /* the coins first, right under the orange line, so on a phone he sees them without scrolling; they go down into the purse */
+    h+='<div class="obk-purse" role="group" data-obk-drop="purse" aria-label="the purse, '+coinCount(s.bag)+'">'+(s.bag.length?s.bag.map((k,i)=>'<button class="obk-pc'+(COIN[k].bill?' bill':'')+'" data-obk="rm" data-k="'+i+'" aria-label="'+COIN[k].name+', tap to take it out">'+coinArt(k,42)+'</button>').join(''):'<span class="obk-note">The purse</span>')+'</div>';
+    h+='<p class="obk-count sm" aria-live="polite">'+((c.guided&&!d.hide)||s.over?'In the purse: '+coinMoney(tot):coinCount(s.bag))+'</p>';
+    return h; },
+  tap(d,s,a,k,drop){ if(a==='add'){ if(!COIN[k]) return; if(s.bag.length>=20){ s.msg='The purse is full. Take a coin out first.'; return; } s.bag.push(k); return; } if(a==='rm'){ const i=+k; if(Number.isInteger(i)&&i>=0&&i<s.bag.length) s.bag.splice(i,1); } },
+  ready(d,s){ return s.bag.length>0; },
+  judge(d,s){ const t=T.coins.sum(s);
+    if(t===d.total){ const f=T.coins.fewest(d); if(d.fewest&&s.bag.length>f){ s.soft=(s.soft||0)+1;
+        if(s.g&&s.soft<2) return {ok:false,soft:true,msg:'Right amount! Now look: can one bigger coin replace small ones?'};
+        return {ok:false,msg:'Look: it can be done with just '+f+' '+coinWord(d)+'. Trade small coins for a bigger one.'}; }   /* with me: one gentle nudge, then a counted miss; on his own it is a counted miss at once (so never "right first time"); two misses show the fewest coins */
+      return {ok:true}; }
+    const big=T.coins.kinds(d)[0]==='D'?'dollar':'biggest coin';
+    return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your '+big+', then take a coin out.':'Look: that is not enough yet. Count on from your '+big+' and add more.'}; },   /* no totals: counting is his job */
+  solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
+  CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } @media (max-width:640px){ .obk-bank{ flex-wrap:nowrap; gap:6px; } .obk-bank .obk-cb{ flex:1 1 0; min-width:0; padding:4px 2px; border-radius:14px; } .obk-bank .obk-cb svg{ max-width:100%; height:auto; } .obk-bank .obk-cb span{ font-size:13px; line-height:1.1; text-align:center; } .obk-purse{ min-height:72px; } } .obk-coin{ display:block; }';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
