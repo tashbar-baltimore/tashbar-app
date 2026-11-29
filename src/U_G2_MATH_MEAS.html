@@ -8,25 +8,27 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
 
   L('MATH.MEAS.L03.04', { style: 'mission', band: 'B23', pic: '🛒', today: 'Count coins biggest first; count up to make change',
-    hook: { kind: 'story', pic: '🛒', t: 'Erev Purim! Shmuel buys grape juice at the makolet.', q: 'It costs *65¢*. He pays with *$1*. What comes back?',
-      pay: '*35¢* comes back. That is his *change*!' },
+    hook: { kind: 'story', pic: '🛒', t: 'Erev Purim! Shmuel buys grape juice at the store.', q: 'It costs *45¢*. He pays with *$1*. What comes back?',
+      pay: '*55¢* comes back. That is his *change*!' },
     learn: [
-      { t: 'Sing what each coin is *worth*!', m: { type: 'chant', lines: ['Penny 1, nickel 5,', 'dime is 10,', 'quarter 25!'] } },
-      { t: '*Count on*: the biggest coins first.',
-        act: { type: 'hop', start: 50, add: 30, unit: 10, from: 0, to: 100, land: true, q: 'Betzalel has 2 quarters and 3 dimes.',
-          say: 'Tap where you land after the *3 dimes*.', how: ['2 quarters are 50¢. Start at 50.', 'Each dime is 10 more.'] } },
-      { t: 'Candy costs 70¢. *Count up* to 100: 10, 20, 30 back!', m: { type: 'line', from: 50, to: 100, hops: [70, 80, 90, 100] } },
+      { t: 'Sing what each *coin* is worth!', m: { type: 'chant', lines: ['Penny 1, nickel 5,', 'dime is 10,', 'quarter 25!'] } },
+      { t: 'Count the *biggest* coins first.',
+        act: { type: 'coins', total: 80, coins: ['q', 'd', 'n', 'p'], q: 'Betzalel puts 80¢ in the Purim pushka.', say: 'Put *80¢* in the purse.',
+          how: ['Start with quarters: 25, 50.', 'Then add dimes, counting on by 10s.'] } },
+      { t: '*$1* is 100¢. Candy is 65¢. Count up: 5, 10, 10, 10. That is 35¢ back.', m: { type: 'line', from: 50, to: 100, hops: [65, 70, 80, 90, 100] } },
       { t: 'What comes back is the *change*.',
         act: { type: 'barmodel', story: 'Shmuel pays 100 cents. His pretzels cost 80 cents. How much change does he get?', shape: 'join', choose: ['join', 'compare'],
           vals: { whole: 100, part: 80 }, ask: 'part2', unit: 'cents', say: 'Build the bars. Find his *change*.', how: ['100 cents is the whole bar.', 'The price is one part. The change is the other part.'] } } ],
     play: [
-      { type: 'coins', total: 41, coins: ['q', 'd', 'n', 'p'], q: 'Mordechai buys hamantaschen for 41¢.', say: 'Put *41¢* in the purse.',
-        how: ['Start with the biggest coin that fits.', 'Count on as you add each coin.'] },
-      { type: 'findall', q: 'Coin piles for the Purim pushka', grid: ['2 quarters', '5 dimes', '1 quarter, 2 dimes', '4 dimes, 2 nickels', '1 quarter, 5 nickels', '3 dimes, 3 nickels'],
-        find: ['2 quarters', '5 dimes', '4 dimes, 2 nickels', '1 quarter, 5 nickels'], findSay: 'pile worth 50¢',
+      { type: 'write', q: 'Yosef has 6 pennies. Ari has 1 quarter and 1 dime.', find: 'Who has more money? How much?',
+        keys: [{ w: ['Ari'], tip: 'Count what each coin is worth, not how many coins.' }, { w: ['35'], tip: 'A quarter and a dime: 25, then 35.' }],
+        traps: [{ w: ['Yosef'], tip: 'Yosef has more coins, but 6 pennies are only 6¢.' }], min: 3, max: 14,
+        model: 'Ari has more money. He has 35 cents.', say: 'Write who has more money, and how much.', how: ['Count what each coin is worth.', 'More coins is not always more money.'] },
+      { type: 'findall', q: 'Coin piles for the Purim pushka', grid: ['2 quarters', '5 dimes', '1 quarter, 2 dimes', '4 dimes, 2 nickels', '50 pennies', '9 nickels'],
+        find: ['2 quarters', '5 dimes', '4 dimes, 2 nickels', '50 pennies'], findSay: 'pile worth 50¢',
         say: 'Tap every pile worth *50¢*.', how: ['Count the biggest coins first.', 'Then count on by each coin.'] },
-      { type: 'storymap', q: 'Each boy pays with $1 at the makolet.', slots: ['Juice: 75¢', 'Cookie: 40¢', 'Candy: 15¢'], cards: ['25¢', '60¢', '85¢'], extra: ['115¢'],
-        say: 'Put each boy\'s *change* in its box.', how: ['Count up from the price to 100.', 'Or take the price away from 100.'] } ],
+      { type: 'storymap', q: 'Shmuel pays $1 for each one.', slots: ['Juice: 75¢', 'Cookie: 40¢', 'Candy: 15¢'], cards: ['25¢', '60¢', '85¢'], extra: ['115¢'],
+        say: 'Put the *change* for each one in its box.', how: ['Count up from the price to 100.', 'Or take the price away from 100.'] } ],
     done: 'Biggest coins first, then *count on*. Count up for *change*.' });
 
 })(window.ONE_BITE, window.TL_DO);
