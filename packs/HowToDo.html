@@ -795,7 +795,7 @@ Object.assign(TL_DO, (function(){
    if ((m = q.match(/on (\w+) and (\w+) together/i)))
     return 'Find the ' + m[1] + ' row. Count its squares.\nDo the same for ' + m[2] + '.\nTogether means add the two numbers. Type the total.';
    if (/which day had the most/i.test(q))
-    return 'Find the longest row: it has the most squares.\nTap its day.';
+    return 'Find the longest row: it has the most squares.\nTwo rows tie for longest? Tap the one you see in the answers.\nTap its day.';
    if ((m = q.match(/more \w+ on (\w+) than on (\w+)/i)))
     return 'Find the ' + m[1] + ' row and count its squares.\nCount the ' + m[2] + ' row the same way.\nHow many more means take away: ' + m[1] + ' minus ' + m[2] + '. Same length? 0 more. Type it.';
    return ''; }) },
