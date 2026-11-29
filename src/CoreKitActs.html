@@ -683,7 +683,7 @@
         if (d.shape === 'pie') return 'compare uses bars (the same whole, side by side)';
         var bad = [d.x, d.y].some(function (f) { return !fbInt(f[1], 2, 10) || !fbInt(f[0], 1, f[1]); }); return bad ? 'x and y: bottom 2 to 10, top 1 to the bottom' : ''; }
       if (m === 'equal') { if (!isArr(d.eq) || d.eq.length !== 2 || !fbInt(d.eq[1], 2, 10) || !fbInt(d.eq[0], 1, d.eq[1] - 1)) return 'eq is the fraction to match, [top, bottom], bottom 2 to 10';
-        if (!fbInt(d.d, 2, 10) || d.d === d.eq[1] || (d.eq[0] * d.d) % d.eq[1]) return 'd (his bar\u2019s parts) must be 2 to 8, different from eq, and able to match it exactly'; if (d.shape === 'pie') return 'equal uses bars, one above the other'; return ''; }
+        if (!fbInt(d.d, 2, 10) || d.d === d.eq[1] || (d.eq[0] * d.d) % d.eq[1]) return 'd (his bar\u2019s parts) must be 2 to 10, different from eq, and able to match it exactly'; if (d.shape === 'pie') return 'equal uses bars, one above the other'; return ''; }
       if (m === 'cut') { if (!fbInt(d.cut, 2, 10)) return 'cut must be 2 to 10 equal parts'; if (d.a != null && !fbInt(d.a, 1, d.cut)) return 'a (parts to shade) must be 1 to cut'; return ''; }
       if (!fbInt(d.d, 2, 10)) return 'd (equal parts) must be 2 to 10'; if (!fbInt(d.a, 1, d.d)) return 'a (parts to shade) must be 1 to d'; return ''; },
     opts: function (d) { return fbMode(d) === 'compare' ? ['first', 'second', 'same'] : null; },
@@ -742,7 +742,7 @@
     '@media (max-width:480px){.cka-fb{height:72px}.cka-fbh{font-size:16px}.cka-fbh em{font-size:14px}' +
     '.cka-fb.many{flex-direction:column;width:132px;height:auto}.cka-fb.many .cka-fbc{flex:none;height:46px;border-right:0;border-bottom:3px solid #1F2A44}.cka-fb.many .cka-fbc:last-child{border-bottom:0}' +
     '.cka-fbs.cmp .cka-fb{flex-direction:column;width:110px;height:var(--fbh,400px)}.cka-fbs.cmp .cka-fbc{flex:1 1 0;height:auto;border-right:0;border-bottom:3px solid #1F2A44}.cka-fbs.cmp .cka-fbc:last-child{border-bottom:0}.cka-fbs.cmp .cka-fb.many .cka-fbc{flex:1 1 0;height:auto}' +
-    '.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare stand side by side, the SAME height (the same whole) */
+    '.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel,.cka-fbs.cmp>.cka-gq{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare stand side by side, the SAME height (the same whole) */
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
