@@ -688,10 +688,12 @@
   function bmOp(d) { var a = d.ask; return d.shape === 'join' ? (a === 'whole' ? '+' : '−') : d.shape === 'compare' ? (a === 'big' ? '+' : '−') : (a === 'big' ? '×' : '÷'); }
   /* the two known numbers, bigger first (the same order before and after he picks the sign) */
   function bmEq(d) { var P = BM_PL[d.shape].filter(function (p) { return p !== d.ask; }), x = d.vals[P[0]], y = d.vals[P[1]]; return x >= y ? [x, y] : [y, x]; }
-  function bmName(d, p) { return (d.names && d.names[p]) || BM_LAB[p]; }
+  var BM_LABT = { small: 'Short bar', big: 'Long bar', times: 'How many times' };
+  function bmLab(d, p) { return d.shape === 'times' ? BM_LABT[p] : BM_LAB[p]; }
+  function bmName(d, p) { return (d.names && d.names[p]) || bmLab(d, p); }
   /* how a place reads in a sentence: "the total", "Moshe's amount", "how many more" */
   function bmSay(d, p) { if (d.names && d.names[p]) return d.names[p] + '’s amount';
-    return { part: 'a part', part2: 'a part', whole: 'the total', big: 'the bigger amount', small: 'the smaller amount', diff: 'how many more', times: 'how many times' }[p]; }
+    return d.shape === 'times' ? { small: 'the short bar', big: 'the long bar', times: 'how many times' }[p] : { part: 'a part', part2: 'a part', whole: 'the total', big: 'the bigger amount', small: 'the smaller amount', diff: 'how many more' }[p]; }
   function bmFits(d, tile, p) { var want = function (q) { return q === d.ask ? '?' : String(d.vals[q]); };
     if (d.shape === 'join' && (p === 'part' || p === 'part2')) return tile === want('part') || tile === want('part2');
     return tile === want(p); }
@@ -747,7 +749,7 @@
       return '<svg viewBox="0 0 84 46" width="84" height="46" aria-hidden="true">' + g + '</svg>'; },
     /* the bars, drawn to scale inside one shared area per row (so rows line up); each place is a kit slot he taps or drops a number on */
     bars: function (d, s, c, v) { var hp = bmHelp(s, 'place', c), slot = function (p) { var j = s.at[p];
-        return '<button type="button" class="obk-slot cka-bm-slot' + (j != null ? ' full' : '') + (s.step === 'place' && hp && s.sel >= 0 && j == null && bmFits(d, s.pool[s.sel], p) ? ' obk-pulse' : '') + '" data-obk="slot" data-k="' + p + '" data-obk-drop="slot"' + (s.step !== 'place' || j != null ? ' disabled' : '') + ' aria-label="' + E(bmName(d, p)) + (j != null ? ': ' + E(s.pool[j]) : ', empty') + '">' + (j != null ? E(s.pool[j]) : '') + '<small>' + E(BM_LAB[p]) + '</small></button>'; };
+        return '<button type="button" class="obk-slot cka-bm-slot' + (j != null ? ' full' : '') + (s.step === 'place' && hp && s.sel >= 0 && j == null && bmFits(d, s.pool[s.sel], p) ? ' obk-pulse' : '') + '" data-obk="slot" data-k="' + p + '" data-obk-drop="slot"' + (s.step !== 'place' || j != null ? ' disabled' : '') + ' aria-label="' + E(bmName(d, p)) + (j != null ? ': ' + E(s.pool[j]) : ', empty') + '">' + (j != null ? E(s.pool[j]) : '') + '<small>' + E(bmLab(d, p)) + '</small></button>'; };
       var pct = function (x, of) { return Math.max(12, Math.min(100, Math.round(x / of * 1000) / 10)) + '%'; }, who = function (p) { return '<span class="cka-bm-who">' + E(d.names && d.names[p] || '') + '</span>'; };
       var h = '<div class="cka-bm' + (s.step === 'solve' ? ' tight' : '') + '">';
       if (d.shape === 'join') {
