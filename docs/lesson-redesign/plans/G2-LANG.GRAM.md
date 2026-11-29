@@ -8,7 +8,7 @@
 - **The boy's order is the id order** (`src/CoreDataG.js`: .03 after L03.01, .05 after .04): .03 → .04 → .05 → .06. Every "different from the lesson before" rule is checked once.
 - **Check questions** are the fixed `check` lists in `LESSONS[id]` (3 each, first option right). All 12 are below, with the `re` (retry) items; every one is taught. None is unfair (see the end).
 - **Kit facts checked in the code (plan review):** organizer `compare` needs `rows` as a list of names; `parts` roles are only prefix / root / suffix / part; the hook and learn `m` pictures have no photo type (photos only inside `label`); `label` photos need x, y (and lx, ly) in %; an `m` tiles picture does not count for `capped`.
-- **Kit gap:** `edit` (KIT-WISHLIST line 8) is not DONE yet: .06 Try 1 is **WAITING-KIT (edit)**, with a fallback.
+- **Kit gap:** .06 wants `edit` with a weak-word mode (today's edit calls every tapped word a mistake). Planned as WAITING-KIT; a sort stands in its place now; one KIT-WISHLIST line goes in the pull request.
 - **Screen layout first (HoS 2026-11-29, #752):** nothing here is built until the new screen layout is live.
 
 ## The 12 check questions (and the `re` items)
@@ -29,11 +29,11 @@
 | **Style** | `discover` | `story` | `build` | `workshop` |
 | **Setting** (A7) | Chol HaMoed Sukkos trip to the zoo with Rabbi Abergel's class | Erev Shabbos at the Peretz home: everyone gets ready by himself | Lag BaOmer at the park: Rabbi Toledano's class, a race, a turtle and a rabbit | Motzei Shabbos: Mendy writes a thank-you note to Bubby |
 | **Hook kind and look** | `notice`, **no buttons** · scene 🦓🦓🦓🦓🦓 (a big row of zebras) | `mystery`, **3 buttons** · scene 🪞👦 | `whatswrong`, **no buttons** · Shimon's note (m tiles, "quick." lit) | `wouldyou`, **2 buttons** · scene 🍲🍲 two bowls |
-| **Try it** (no kind twice in the lesson) | 1 `write` · 2 `sort` · 3 `evidence` (mis) | 1 `tiles` · 2 `match` · 3 `write` | 1 `write` · 2 `dictation` · 3 `storymap` | 1 `edit` (WAITING-KIT) · 2 `write` · 3 `dictation` |
+| **Try it** (no kind twice in the lesson) | 1 `write` · 2 `sort` · 3 `evidence` (mis) | 1 `tiles` · 2 `match` · 3 `write` | 1 `write` · 2 `dictation` · 3 `storymap` | 1 `sort` (edit with a weak-word mode is WAITING-KIT) · 2 `write` · 3 `dictation` |
 | **Real making screens** (A4; R2_REAL) | label (learn 1), write: **2** | parts (learn 1), write: **2** | write, dictation, storymap: **3** | label (learn 1), write, dictation: **3** |
-| **New kit kinds used** (DONE in the last 7 days) | label, write, organizer (picture) | write | write | label, write; edit when DONE |
-| **Visuals** | zebras; label on the real photo `zebra-herd`; filled compare chart (cows, boys, players → herd, class, team); zoo bus 🚌 | mirror scene; parts blocks him + self snapping together; doer scene (I, he, we, they, two boys) | race note card; a running boy; tiles quick + ly snapping into quickly; turtle 🐢 and rabbit 🐇 | two bowls; label on the real photo `kettle-with-steam`; Mendy's note (edit); a tree 🌲 |
-| **Retrieval** | Grade 1 LANG.GRAM.L02.01 One or Many (one zebra / all of them; label) | LANG.GRAM.L03.02 irregular past (taught, the Who's right sentence) and .03 (Our *family* is ready, tiles) | Grade 1 adjectives (a quick boy) | .05 (a strong *how* word, swiftly, on the move card) and adjectives |
+| **New kit kinds used** (DONE in the last 7 days) | label, write, organizer (picture) | write | write | label, write |
+| **Visuals** | zebras; label on the real photo `zebra-herd`; filled compare chart (cows, boys, players → herd, class, team); zoo bus 🚌 | mirror scene; parts blocks him + self snapping together; doer scene (I, he, we, they, two boys) | race note card; a running boy; tiles quick + ly snapping into quickly; turtle 🐢 and rabbit 🐇 | two bowls; label on the real photo `kettle-with-steam`; a tree 🌲 |
+| **Retrieval** | Grade 1 LANG.GRAM.L02.01 One or Many (one zebra / all of them; label) | LANG.GRAM.L03.02 irregular past (taught, in the Who's right sentence) | Grade 1 adjectives (a quick boy) | .05 (a strong *how* word, swiftly, on the move card) and adjectives |
 | **Judging screen** | the evidence Try 3 (one mistake in Shloimy's trip note, mis) | **Who's right** (theirselves vs themselves) | none | **Who's right** (strong but does not make sense) |
 | **Song or move** (B23; A8) | move: many fingers squeeze into one fist | move: pat your chest, hug yourself (pointing back to me) | move: walk slowly, then quickly; clap softly, then loudly | move: tiny ant, towering tree, shiver freezing, run swiftly |
 | **New words** (A3, at most 2) | *collective noun*, *herd* | *reflexive pronoun*, *doer* | *adverb* | *steaming* (photo), *towering* (tree and move) |
@@ -49,12 +49,12 @@ Names across the unit: Ezra, Shloimy, Rabbi Abergel; Eli, Chaim, Ari, Dovi, Yoss
   - q: "Can *one* word name them all?" (no buttons)
   - pay: "Yes! A *herd*. One word for the whole group."
 - **learn**
-  1. t: "One zebra. Many zebras make one *group*." act `label`, photo `zebra-herd` (1100x623), spots: {x 86, y 52, lx 86, ly 90, name "one zebra", tell "Just *one* animal."}, {x 48, y 45, lx 30, ly 8, box true, name "the herd", tell "All of them together: one *herd*."}, extra ["a bus"]. say: "Label one zebra. Then label the whole group." how: "One animal is one zebra. All of them together is the herd."
-  2. t: "A word for a whole group is a *collective noun*." m `organizer` compare (filled picture): cols ["Many ...", "One group word"], rows ["Cows", "Boys", "Players"], cards ["🐄🐄🐄 cows", "a herd", "👦👦👦 boys who learn together", "a class", "⚽ players on one side", "a team"].
+  1. t: "One zebra. Many zebras make one *group*." act `label`, photo `zebra-herd` (1100x623), spots: {x 86, y 52, lx 86, ly 90, name "one zebra", tell "Just *one* animal."}, {x 48, y 45, lx 30, ly 8, box [2, 18, 96, 72], name "the herd", tell "All of them together: one *herd*."}, extra ["a bus"]. say: "Label one zebra. Then label the whole group." how: "One animal is one zebra. All of them together is the herd."
+  2. t: "A word for a whole group is a *collective noun*." m `organizer` compare (filled picture): cols ["What we see", "One group word"], rows ["Cows", "Boys", "Players"], cards ["🐄🐄🐄", "a herd", "👦👦👦 learning together", "a class", "⚽ 👦👦👦 on one side", "a team"].
   3. t: "One group is *one* thing. Say *is*." act `tiles`: w ["The herd", "is", "drinking water."], extra ["are"]. say: "Build it. The herd is one group." how: "One group takes *is*, just like one zebra."
   4. t: "Many make *one*! Show it with your hands." m `move`: "Wiggle all ten fingers: many! Squeeze them into one fist: one *group*!"
 - **play**
-  1. `write`: q "Write a line for Ezra's picture.", pic 🚌, p ["👦👦👦👦 Twenty boys ride the bus to the zoo.", "They learn together with Rabbi Abergel every day."], keys [{w: ["class", "shiur"], tip: "Use the one word for boys who learn together."}], min 3, max 10, caps true, model "Our class rides the bus to the zoo." say: "Write one line. Use a *group word* for the boys." how: "Look back at the chart. Which one word names boys who learn together?"
+  1. `write`: q "Ezra took a picture on the bus. Write a line for it.", pic 🚌, p ["Twenty boys ride the bus to the zoo.", "They learn together with Rabbi Abergel every day."], keys [{w: ["class", "shiur", "group"], tip: "Use one word for the whole group of boys."}], traps [{w: ["class are", "group are", "shiur are"], tip: "One group takes *is*."}], min 3, max 10, caps true, model "Our class rides the bus to the zoo." say: "Write one line. Use a *group word* for the boys." how: "Look back at the chart. Which one word names boys who learn together?"
   2. `sort`: bins ["A whole group", "Just one"], cards [["crowd", 0], ["shoe", 1], ["team", 0], ["cousin", 1], ["family", 0], ["bench", 1]]. say: "A whole group, or just one?" how: "A group word names *many* as one thing."
   3. `evidence` mis: q "Shloimy wrote about the trip. Which sentence has a mistake?", p ["Our class is at the zoo.", "A herd of cows is in the barn.", "A crowd are at the gate.", "My family is near the lions."], a 2, look "the mistake". say: "Tap the sentence with a *mistake*." how: "Find each group word. Is it one group? Then check the next word."
 - **done:** "The zebras were a *herd*! A *collective noun* names a whole group as one."
@@ -69,11 +69,11 @@ Names across the unit: Ezra, Shloimy, Rabbi Abergel; Eli, Chaim, Ari, Dovi, Yoss
 - **learn**
   1. t: "*Himself* points back to the one who did it." act `parts`: parts ["him", "self"], extra ["his"], roles ["part", "part"], mean "Eli fixed himself up: Eli did it, and Eli got it!" say: "Build the word that points back to Eli." how: "One block names the boy. One block says *self*. *His* does not go here."
   2. t: "The *doer* is who did it. Two boys? Use *-selves*." m scene e "👦 → himself   👦👦 → themselves", t "I → myself · he → himself · we → ourselves · Ari and Dovi (they) → themselves".
-  3. who: q "Ari and Dovi taught ___ a new niggun." o [["Yossi", "themselves"], ["Benny", "theirselves"]], a 0, why: "*Theirselves* is not a real word. Two boys are they: *themselves*."
+  3. who: q "Chaim taught ___ to whistle." o [["Yossi", "himself"], ["Benny", "hisself"]], a 0, why: "*Hisself* is not a real word. He → *himself*."
   4. t: "Its big name is *reflexive pronoun*. It points back!" m `move`: "Pat your chest: I did it to *myself*! Now give yourself a hug!"
 - **play**
-  1. `tiles`: w ["Our family", "is ready.", "Ari and Dovi", "dressed", "themselves."], extra ["are ready.", "theirselves."]. say: "Build it. Two boys got dressed." how: "Our family is one group. Two boys are *they*: -selves."
-  2. `match`: pairs [["Chaim", "himself"], ["Ima and I", "ourselves"], ["Ari and Dovi", "themselves"], ["I", "myself"]]. say: "Match each doer to its -self word." how: "One boy: him. You and me: our. Two boys: them."
+  1. `tiles`: w ["Ari and Dovi", "dressed", "themselves", "for Shabbos."], extra ["theirselves", "himself"]. say: "Build it. Two boys got dressed." how: "Two boys are *they*. They point back with -selves."
+  2. `match`: pairs [["Chaim", "himself"], ["Ima and I", "ourselves"], ["I", "myself"]]. say: "Match each doer to its -self word." how: "Find who did it first. Then find the word that points back."
   3. `write`: q "Tell what Chaim did. Use a -self word.", pic 👟, p ["Chaim is four.", "He put on his shoes.", "Nobody helped him!"], keys [{w: ["himself"], tip: "Chaim is *he*. Which -self word goes with he?"}, {w: ["shoes", "shoe"], tip: "Tell what Chaim put on."}], traps [{w: ["hisself"], tip: "*Hisself* is not a real word."}], min 4, max 12, caps true, model "Chaim put on his shoes by himself." say: "Write what Chaim did. Nobody helped him!" how: "Who did it? Chaim. Point the sentence back to him."
 - **done:** "Eli saw *himself*! A *reflexive pronoun* points back to the doer."
 - **one:** "A -self word points back to the doer: I-myself, he-himself, we-ourselves, they-themselves."
@@ -87,10 +87,10 @@ Names across the unit: Ezra, Shloimy, Rabbi Abergel; Eli, Chaim, Ari, Dovi, Yoss
 - **learn**
   1. t: "An *adjective* tells about a thing: a *quick* boy." m scene e "🏃", t "a quick boy".
   2. t: "An *adverb* tells *how* he did it." act `tiles`: w ["quick", "ly"], extra ["er"]. say: "Build the word that tells *how*." how: "Put the ending after quick. Now it tells how he ran."
-  3. t: "Ask: is it a *thing*, or *how*?" act `evidence`: p ["Avi is a quick runner.", "He ran quickly to the line.", "Shimon has a loud voice.", "He cheered loudly."], a [1, 3], q "Which sentences tell HOW someone did it?", look "how". say: "Tap each sentence that tells *how*." how: "Ask: does a word tell how someone *did* something?"
+  3. t: "Ask: is it a *thing*, or *how*?" act `evidence`: p ["Avi has fast feet.", "He ran quickly to the line.", "Shimon has a loud voice.", "He cheered loudly."], a [1, 3], q "Which sentences tell HOW someone did it?", look "how". say: "Tap each sentence that tells *how*." how: "Ask: does a word tell how someone *did* something?"
   4. t: "Show *how* with your body!" m `move`: "Walk in place *slowly*. Now *quickly*! Clap *softly*. Now *loudly*!"
 - **play**
-  1. `write`: q "Naftali threw the ball to Avi. Tell how he threw it.", pic 🏐, start "Naftali threw the ball", keys [{w: ["quickly", "strongly", "carefully", "gently", "softly", "slowly", "proudly", "happily", "powerfully", "perfectly", "easily", "nicely", "wildly", "neatly", "calmly", "quietly", "loudly", "safely", "smoothly", "hard", "fast", "high", "well"], tip: "Add a *how* word, like quickly."}], min 1, max 6, model "Naftali threw the ball carefully." say: "Finish it with a *how* word." how: "Ask: *how* did he throw? Many how words end in *-ly*."
+  1. `write`: q "Naftali threw the ball to Avi. Tell how he threw it.", pic 🏐, start "Naftali threw the ball", keys [{w: ["quickly", "strongly", "carefully", "gently", "softly", "slowly", "proudly", "happily", "powerfully", "perfectly", "easily", "nicely", "wildly", "neatly", "calmly", "quietly", "loudly", "safely", "smoothly", "hard", "fast", "high", "well"], tip: "Add a *how* word. Many end in -ly."}], min 1, max 6, model "Naftali threw the ball carefully." say: "Finish it with a *how* word." how: "Ask: *how* did he throw? Many how words end in *-ly*."
   2. `dictation`: hear "Shimon cheered loudly for his team.", w ["Shimon", "cheered", "loudly", "for", "his", "team."], extra ["loud"]. say: "Listen. Build the sentence you hear." how: "It tells *how* he cheered. Pick the word with *-ly*."
   3. `storymap`: q "A turtle 🐢 and a rabbit 🐇 race at the park.", slots ["a ___ turtle", "the turtle walked ___", "a ___ rabbit", "the rabbit ran ___"], cards ["slow", "slowly", "quick", "quickly"]. say: "Fill each gap: what kind, or how?" how: "Before a thing: what kind. After a doing word: *how*. A turtle is slow!"
 - **done:** "Avi ran *quickly*! An *adjective* tells what kind. An *adverb* tells how."
@@ -103,12 +103,13 @@ Names across the unit: Ezra, Shloimy, Rabbi Abergel; Eli, Chaim, Ari, Dovi, Yoss
   - q: "Which soup do you want?" o ["Soup 1: a good soup", "Soup 2: a steaming soup"]
   - pay: "*Steaming* helps you see it and taste it. That is a *strong word*!"
 - **learn**
-  1. t: "*Steaming* is a strong word. You can see the steam!" act `label`, photo `kettle-with-steam` (1100x477), spots: {x 20, y 45, lx 20, ly 88, name "steaming", tell "Hot water makes *steam*. Steaming!"}, {x 93, y 30, lx 75, ly 8, name "shiny", tell "It shines like a new coin."}, extra ["fluffy"]. say: "Label the kettle with strong words." how: "Look at the picture. Which word can you *see* there?"
+  1. t: "*Steaming* is a strong word. You can see the steam!" act `label`, photo `kettle-with-steam` (1100x477), spots: {x 20, y 45, lx 20, ly 88, name "steaming", tell "Hot water makes *steam*. Steaming!"}, {x 93, y 30, lx 75, ly 8, name "shiny", tell "It shines like a new coin."}, extra ["crunchy"]. say: "Label the kettle with strong words." how: "Look at the picture. Which word can you *see* there?"
   2. who: q "Bubby's blanket is ___." o [["Mendy", "cozy"], ["Yaakov", "delicious"]], a 0, why: "Delicious is strong, but a blanket is not food! It must *make sense*."
   3. t: "Strong words show *exactly*. Show them with your body!" m `move`: "A *tiny* ant: two fingers. A *towering* tree: reach up high! *Freezing*: hug and shiver! Run in place *swiftly*: super fast!"
 - **play**
-  1. `edit` **WAITING-KIT (edit, KIT-WISHLIST 8)**: t "Thank you for the good soup, Bubby! The walk home was cold. Your soup made us warm.", fix [{at: "good", to: "steaming", o: ["towering"], why: "Hot soup steams. A towering soup? No!"}, {at: "cold", to: "freezing", o: ["cozy"], why: "Freezing means very, very cold. Cozy is warm."}]. say: "Tap each weak word in Mendy's note. Make it stronger." how: "Find good and cold. Pick the word that paints a *clearer* picture." **Fallback if edit is not DONE at build time:** `cloze` t "Thank you for the ___ soup, Bubby!", o ["steaming", "good", "towering"], a "steaming", say "Which word paints the *clearest* picture?"
-  2. `write`: q "Make Mendy's line stronger.", pic 🌲, p ["Mendy wrote: The tree in Bubby's yard is big."], keys [{w: ["towering", "enormous", "huge", "giant", "gigantic", "massive", "mighty", "humongous", "tremendous", "immense", "colossal"], tip: "Swap *big* for a stronger word. How big is it?"}, {w: ["tree"], tip: "Keep the tree in your line."}], traps [{w: ["big"], tip: "Big is weak. Show how big!", soft: true}], min 4, max 12, caps true, model "The towering tree in Bubby's yard sways." say: "Write it again with a *strong word*." how: "Keep the tree. Swap *big* for a word like huge or enormous."
+  1. `sort`: bins ["Paints a clear picture", "Tells very little"], cards [["freezing", 0], ["nice", 1], ["steaming", 0], ["okay", 1], ["crispy", 0], ["good", 1]]. say: "Which words paint a clear picture?" how: "Can you see, feel or taste it? Then it paints a picture."
+  - **WAITING-KIT (edit, weak-word mode):** the planned screen is Mendy's note ("Thank you for the good soup, Bubby! The walk home was cold.") where he taps the weak words and picks stronger ones. Today's `edit` says "Tap a word that is wrong" and "mistakes"; good and cold are not wrong, so it would teach the rule one way and judge it another. A wishlist line asks for a weak-word mode. When it is DONE, it replaces this sort.
+  2. `write`: q "Make Mendy's line stronger.", pic 🌲, p ["Mendy wrote: The tree in Bubby's yard is big."], keys [{w: ["towering", "enormous", "huge", "giant", "gigantic", "massive", "mighty", "humongous", "tremendous", "immense", "colossal"], tip: "Swap *big* for a stronger word. How big is it?"}, {w: ["tree"], tip: "Keep the tree in your line."}], traps [{w: ["big"], tip: "Big is weak. Show how big!", soft: true}], min 4, max 12, caps true, model "The enormous tree in Bubby's yard sways." say: "Write it again with a *strong word*." how: "Keep the tree. Swap *big* for a word that shows *how* big."
   3. `dictation`: hear "The towering tree shook in the freezing wind.", w ["The", "towering", "tree", "shook", "in", "the", "freezing", "wind."], extra ["big", "nice"]. say: "Listen. Build Mendy's strong sentence." how: "Listen for the two *strong words*. Big and nice are weak."
 - **done:** "Bubby's soup is *steaming*! Pick a strong word, and make sure it fits."
 - **one:** "A strong describing word paints a clear picture, and it must make sense."
@@ -122,16 +123,16 @@ Names across the unit: Ezra, Shloimy, Rabbi Abergel; Eli, Chaim, Ari, Dovi, Yoss
 | .03 | discover | 1 (evidence mis) | label, tiles, write, sort, evidence | 1 | 2 | tiles 1 | yes (chart) | 2 of 4 | move |
 | .04 | story | 1 (who) | parts, who, tiles, match, write | 1 | 2 | tiles 1 | yes (scene) | 2 of 4 | move |
 | .05 | build | 0 | tiles, evidence, write, dictation, storymap | 0 | 3 | tiles 1 | yes (scene, tiles) | 2 of 4 | move |
-| .06 | workshop | 1 (who) | label, who, edit, write, dictation | 0 | 3 | none | yes (photo label) | 2 of 3 | move |
+| .06 | workshop | 1 (who) | label, who, sort, write, dictation | 1 | 3 | none | yes (photo label) | 2 of 3 | move |
 
 **Across the unit (the boy's order is the id order)**
 - Styles: discover, story, build, workshop (stylemix met).
 - Hooks: notice (no buttons), mystery (buttons), whatswrong (no buttons), wouldyou (buttons): 4 kinds, 4 looks; guess buttons never two in a row.
-- First Try it: write, tiles, write, edit (never the same twice in a row).
-- Try it orders: [write, sort, evidence], [tiles, match, write], [write, dictation, storymap], [edit, write, dictation]: no two alike.
+- First Try it: write, tiles, write, sort (never the same twice in a row).
+- Try it orders: [write, sort, evidence], [tiles, match, write], [write, dictation, storymap], [sort, write, dictation]: no two alike.
 - Who's right: .04 and .06 (half, never two in a row). Mistake activities (mis): .03 only (1 of 4).
 - Chants: none. Moves: 4, each with its own words and each acting out THIS skill.
-- Compare chart: 1 of 4 lessons (.03, a picture). Photo label: 2 (zebras, kettle: different photos, different jobs). Storymap 1, sort 1, match 1; no hop, no order strip, no barmodel.
+- Compare chart: 1 of 4 lessons (.03, a picture). Photo label: 2 (zebras, kettle: different photos, different jobs). Storymap 1, sort 2 (.03, .06, never in a row), match 1; no hop, no order strip, no barmodel.
 - Wrapper words (code, secret, mission, detective, expert): none.
 - Settings: zoo on Chol HaMoed, Erev Shabbos, Lag BaOmer park, Bubby's note: no two alike.
 
@@ -145,9 +146,9 @@ Names across the unit: Ezra, Shloimy, Rabbi Abergel; Eli, Chaim, Ari, Dovi, Yoss
 
 ## Which check question each part teaches
 - .03 Q1 (choir is): learn 3, Try 3. Q2 (family is the group word): learn 2, Try 2. Q3 (a whole group as one thing): learn 1 (one zebra vs the herd), learn 2, move. Retry: herd of cows (learn 2 chart), team (learn 2, Try 2), class is (learn 2, Try 1, Try 3).
-- .04 Q1 (two names → themselves): learn 2 (Ari and Dovi → themselves), learn 3, Try 1, Try 2. Q2 (I → myself): learn 2, move, Try 2. Q3 (points back to the doer): hook, learn 1, learn 4. Retry: himself (learn 1, Try 2, Try 3), ourselves (learn 2, Try 2), they → themselves (learn 2, Try 1).
+- .04 Q1 (two names → themselves): learn 2 (Ari and Dovi → themselves), Try 1 (with theirselves as the trap). Q2 (I → myself): learn 2, move, Try 2. Q3 (points back to the doer): hook, learn 1, learn 4. Retry: himself (learn 1, learn 3, Try 2, Try 3), ourselves (learn 2, Try 2), they → themselves (learn 2, Try 1).
 - .05 Q1 (gently is an adverb): learn 2, learn 3, Try 1 keys. Q2 (brave is an adjective): learn 1, Try 3. Q3 (neatly): learn 2, Try 1, Try 2. Retry: loudly (Try 2, move), noisy (Try 3: before a thing), quietly (learn 3, Try 3).
-- .06 Q1 (freezing): move, Try 1, Try 3. Q2 (steaming kugel): hook, learn 1, Try 1. Q3 (a towering ant does not make sense): Who's right, Try 1 (a towering soup), move. Retry: enormous (Try 2), cozy (Who's right), swiftly (move).
+- .06 Q1 (freezing): move, Try 1 sort, Try 3. Q2 (steaming kugel): hook, learn 1, Try 1. Q3 (a towering ant does not make sense): Who's right, move, learn 1 decoy. Retry: enormous (Try 2), cozy (Who's right), swiftly (move).
 
 ## Check-question fairness
 All 12 read; each has one right answer and nothing printed on the page. No change needed.
@@ -160,3 +161,5 @@ All 12 read; each has one right answer and nothing printed on the page. No chang
 - .05: storymap could go two ways (loud / gentle) → turtle and rabbit, where only one card fits each gap; write printed "very far" and refused fair words → new story and a wide list of how words; three tile pictures in a row → learn 1 is a scene; how line no longer says "every -ly word".
 - .06: freezing never taught → move, edit fix (cold → freezing) and the dictation sentence; "big or tiny" taught two ways → "strong words show exactly"; the soup web with a defensible extra → a dictation of a strong sentence; write keys widened and "tall" removed; hook soup 2 has one strong word; edit note has no greeting line.
 Not changed: write in all 4 lessons (it is the writing tool, and each use is a different job: a line for a photo, a -self sentence, a how word, a stronger rewrite).
+
+**Round 2 (a new fresh reviewer, the last plan review under A9): NOT READY, local fixes.** Fixed: the herd label box is 4 numbers and takes in every zebra; .04 tiles are one sentence (no fair second order); the match how no longer gives the answers, and "themselves" is no longer the answer 4 times (the Who's right is now about hisself); .03 write accepts "group" and traps "class are"; .06 Try 1 no longer uses today's edit (its words call weak words "mistakes"): a sort stands in, and edit with a weak-word mode is WAITING-KIT; no multiple-choice fallback. Suggested points taken: decoy "crunchy", no answer in the .06 write how, "enormous" in the model, no "like quickly" tip, a clearer "thing" sentence in .05 learn 3, chart headings, no emoji read aloud in .03 Try 1. Not taken: write in all 4 lessons (each a different job; the bored-boy test will check it).
