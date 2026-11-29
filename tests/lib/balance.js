@@ -7,6 +7,8 @@ module.exports = async function (pg) {
   const fails = [], oks = [];
   const r = await pg.evaluate(async (stepSrc) => {
     const out = { bad: [], seen: {}, did: {} }, sleep = ms => new Promise(x => setTimeout(x, ms)), step = (0, eval)('(' + stepSrc + ')');
+    /* speech off while this test plays 18 lessons: each spoken line makes a new sound player, and Chrome refuses new ones after a few hundred (GitHub's run then fails with 'too many WebMediaPlayers'). Turned back on below. */
+    if (window.speechSynthesis && !window.__balSpeak) { window.__balSpeak = speechSynthesis.speak; speechSynthesis.speak = u => { try { if (u && u.onend) u.onend(); } catch (e) {} }; }
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
     if (!OBK.types.balance) { out.bad.push('balance did not join the Activity Kit'); return out; }
     const B = o => Object.assign({ type: 'balance' }, o);
@@ -121,6 +123,7 @@ module.exports = async function (pg) {
     if (keep) ONE_BITE[FIX] = keep; else delete ONE_BITE[FIX]; window.OB_LIVE = prev; A.overlay = null; A.play = null; A.view = 'hub'; render();
     return out;
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
+  await pg.evaluate(() => { if (window.__balSpeak && window.speechSynthesis) { speechSynthesis.speak = window.__balSpeak; delete window.__balSpeak; } }).catch(() => {});   /* speech back on, even after a crash */
   r.bad.forEach(b => fails.push('balance: ' + b));
   const missing = ['left', 'right'].filter(k => !r.seen[k]).map(k => 'the ? cup on the ' + k).concat(['tip', 'swing', 'solved'].filter(k => !r.did[k]).map(k => 'the ' + k + ' step'));
   if (missing.length) fails.push('balance: never played: ' + missing.join(', '));
