@@ -35,40 +35,45 @@
   BITE['LANG.GRAM.L09.06'] = {"band": "M68", "pic": "⚖️", "today": "Find and fix shifts in voice and mood", "why": "Shifts make writing wobble. Steady voice and mood sound confident.", "ready": [{"q": "\"The story was written by Benny.\" Active or passive?", "o": ["passive", "active", "a question", "a command"], "a": "passive"}], "bridge": "LANG.GRAM.L09.05", "bridgeName": "If I Were", "watch": {"q": "Akiva checked the facts, and the headline was written by him.", "m": {"type": "tiles", "w": ["Akiva checked the facts,", "and", "the headline was written by him."], "hi": [2]}, "steps": [{"t": "Akiva checked: active. Was written by him: passive. A shift in voice.", "m": {"type": "tiles", "w": ["Akiva checked the facts,", "and", "the headline was written by him."], "hi": [0, 2]}}, {"t": "Fix: keep both parts active. Akiva checked the facts and wrote the headline.", "m": {"type": "tiles", "w": ["Akiva", "checked the facts", "and", "wrote the headline."], "hi": [3]}}, {"t": "Mood can shift too: \"Check every fact, and you should print it.\" Command, then statement."}, {"t": "Fix: keep both commands. Check every fact, and then print it."}, {"t": "Teach it back: tell your chavrusa the two kinds of shift and how to fix each."}], "a": "Akiva checked the facts and wrote the headline."}, "oops": {"q": "Gavriel took the photos, and the captions were written by him.", "wrong": "Fine: both parts are past", "right": "Gavriel took the photos and wrote the captions.", "why": "The tense matches, but the voice shifts to passive. Keep it active."}, "ways": ["worked example", "sort", "match", "build with tiles", "teach it back", "Mistake Detective"], "done": "You can find and fix shifts in voice and mood!", "board": {"one": "Keep voice steady (active) and mood steady (all commands or all statements).", "activity": "Editors' desk: pairs get a Beacon paragraph with 3 shifts and race to fix them.", "mistakes": ["Passive slipping into the second half", "Command then \"you should\"", "Fixing tense but missing voice"]}, "do": [{"type": "sort", "bins": ["Steady", "Shifts"], "cards": [["Benny wrote the story and took the photos.", 0], ["Benny wrote it, and the photos were taken by him.", 1], ["Open the archive and dust the shelves.", 0], ["Open the archive, and you should dust it.", 1]], "say": "Steady, or does it shift?", "how": "Check voice and mood."}, {"type": "match", "mis": true, "pairs": [["Eli wrote it, and it was edited by him.", "mistake: shift in voice"], ["Print it, and you should fold it.", "mistake: shift in mood"], ["Print it and fold it.", "steady"]], "say": "Mistake Detective! Match each to its verdict.", "how": "Active to passive, or command to statement?"}], "your": [{"type": "tiles", "w": ["Gavriel", "took the photos", "and", "wrote the captions."], "extra": ["were written"], "say": "Fix the shift. Keep it active.", "how": "Gavriel does both actions."}, {"type": "sort", "bins": ["Shift in voice", "Shift in mood"], "cards": [["Eli wrote it, and it was edited by him.", 0], ["Print it, and you should fold it.", 1], ["Yoni asked, and answers were given by him.", 0], ["Call him, and you should thank him.", 1]], "say": "Which kind of shift?", "how": "Active to passive, or command to statement?"}, {"type": "match", "pairs": [["Eli wrote it, and it was edited by him.", "Eli wrote and edited it."], ["Print it, and you should fold it.", "Print it and fold it."], ["Yoni asked, and answers were given by him.", "Yoni asked and answered."]], "say": "Match each shift to its fix.", "how": "Keep both parts the same."}, {"type": "tiles", "w": ["Open the archive", "and", "dust the shelves."], "extra": ["you should"], "say": "Fix the shift. Keep both commands.", "how": "Two commands, no \"you should\"."}, {"type": "sort", "bins": ["Fixed", "Still shifts"], "cards": [["Akiva checked and printed it.", 0], ["Akiva checked it, and it was printed.", 1], ["Read the draft and sign your name.", 0], ["Read the draft, and you should sign it.", 1]], "say": "Is the shift really fixed?", "how": "Both parts must match."}]};
   /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words. */
   function NL(id, o) { var b = BITE[id]; if (!b) return; Object.keys(o).forEach(function (k) { b[k] = o[k]; }); delete b.do; delete b.your; delete b.ready; }
-  NL('LANG.GRAM.L03.03', {
-    hook: { kind: 'riddle', pic: '🐦', t: 'I am one word. I name many birds flying together.', q: 'What word am I?', o: ['flock', 'herd', 'bird'],
-      pay: 'I am *flock*! One word for a *whole group*.' },
+  /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-LANG.GRAM.md */
+  NL('LANG.GRAM.L03.03', { style: 'discover', today: 'Name a whole group with one word',
+    hook: { kind: 'notice', pic: '🦓', m: { type: 'scene', e: '🦓🦓🦓🦓🦓', t: 'Zebras stand together in the dry grass.' }, t: 'Chol HaMoed at the zoo! Look at all the zebras.',
+      q: 'Can *one* word name them all?', pay: 'Yes! A *herd*. One word for the whole group.' },
     learn: [
-      { t: 'A *group word* names a whole group as one thing.', m: { type: 'chant', lines: ['Birds in a flock,', 'cows in a herd,', 'bees in a swarm:', 'one group word!'] },
-        act: { type: 'match', pairs: [['flock', 'birds'], ['herd', 'cows'], ['swarm', 'bees']], say: 'Match each *group word* to its group.', how: 'Flying birds, mooing cows, buzzing bees.' } },
-      { t: 'Its real name: a *collective noun*.', act: { type: 'sort', bins: ['Names a group', 'Names one person or thing'], cards: [['class', 0], ['boy', 1], ['family', 0], ['brother', 1], ['crowd', 0], ['chair', 1]],
-          say: 'A whole *group*, or just one?', how: 'A *collective noun* names *many* as one.' } },
-      { t: 'One group is *one* thing. It takes *is*.', act: { type: 'tiles', w: ['The class', 'is', 'davening.'], extra: ['are'], say: 'Build it. One group takes *is*.', how: 'The class is *one* group: *is*.' } },
-      { who: { q: '“The team ___ ready.”', o: [['Shaya', 'are'], ['Pinchas', 'is']], a: 1, why: 'A team is *one* group. One takes *is*.' } }],
+      { t: 'One zebra. Many zebras make one *group*.', act: { type: 'label', photo: 'zebra-herd',
+          spots: [{ x: 86, y: 52, lx: 86, ly: 90, name: 'one zebra', tell: 'Just *one* animal.' }, { x: 48, y: 45, lx: 30, ly: 8, box: [2, 18, 96, 72], name: 'the herd', tell: 'All of them together: one *herd*.' }], extra: ['a bus'],
+          say: 'Label one zebra. Then label the whole group.', how: 'One animal is one zebra. All of them together is the herd.' } },
+      { t: 'A word for a whole group is a *collective noun*.', m: { type: 'organizer', shape: 'compare', cols: ['What we see', 'One group word'], rows: ['Cows', 'Boys', 'Players'],
+          cards: ['🐄🐄🐄', 'a herd', '👦👦👦 learning together', 'a class', '⚽ 👦👦👦 on one side', 'a team'] } },
+      { t: 'One group is *one* thing. Say *is*.', act: { type: 'tiles', w: ['The herd', 'is', 'drinking water.'], extra: ['are'], say: 'Build it. The herd is one group.', how: 'One group takes *is*, just like one zebra.' } },
+      { t: 'Many make *one*! Squeeze them together.', m: { type: 'move', t: 'Wiggle all ten fingers: many! Squeeze them into one fist: one group!' } } ],
     play: [
-      { type: 'findall', q: 'The class saw a flock of geese and a herd of deer.', grid: ['The', 'class', 'saw', 'a', 'flock', 'of', 'geese', 'and', 'a', 'herd', 'of', 'deer.'], find: ['class', 'flock', 'herd'], findSay: 'group word',
-        say: 'Tap every *group word*.', how: 'Which words name a *whole group*?' },
-      { type: 'cloze', t: 'Abba saw a ___ of cows in the field.', o: ['herd', 'flock', 'swarm'], a: 'herd', say: 'Pick the right *group word*.', how: 'Cows move together in a *herd*.' },
-      { type: 'sort', mis: true, bins: ['Right', 'Mistake'], cards: [['The team is ready.', 0], ['The team are ready.', 1], ['The family is home.', 0], ['The cousins is home.', 1]],
-        say: 'Mistake Detective! *Is* or *are*?', how: 'One group: *is*. Many people: *are*.' },
-      { type: 'match', pairs: [['a choir of', 'singers'], ['a team of', 'players'], ['a pack of', 'wolves']], say: 'Match each group to what is in it.', how: 'Read them together. Does it make sense?' }],
-    done: 'The riddle word was *flock*! A *collective noun* names a whole group, and it takes *is*.' });
-  NL('LANG.GRAM.L03.04', {
-    hook: { kind: 'whatswrong', pic: '🪞', t: 'Dovid said: “I made it all by hisself!”', q: 'What is wrong?', o: ['hisself is not a real word', 'made should be make', 'nothing is wrong'],
-      pay: '*Hisself* is not a word! Say *himself*.' },
+      { type: 'write', q: 'Ezra\'s photo from the zoo bus', pic: '🚌', p: ['Twenty boys ride a bus to the zoo.', 'They learn together with Rabbi Abergel every day.'],
+        keys: [{ w: ['class', 'shiur', 'group'], tip: 'Use one word for all the boys who learn together.' }, { w: ['is', 'was'], tip: 'Use *is*: one group is one thing.' }], traps: [{ w: ['class are', 'shiur are', 'class were', 'shiur were', 'class have', 'shiur have', 'group are', 'group were'], tip: 'One group is one thing. Say *is* or *was*, like one boy.' }],
+        min: 3, max: 7, caps: true, model: 'Our class is on the bus.', say: 'Write a short line with *is* about who rides the bus.', how: ['Boys who learn together: one word names them all.', 'One group takes *is*, like one boy.'] },
+      { type: 'sort', bins: ['A whole group', 'Just one'], cards: [['choir (singers)', 0], ['shoe', 1], ['team', 0], ['cousin', 1], ['family', 0], ['bench', 1]],
+        say: 'Sort each word: a whole group, or just one.', how: 'A group word names *many* as one thing.' },
+      { type: 'evidence', mis: true, q: 'Shloimy wrote about the trip.', p: ['Our class is at the zoo.', 'A herd of cows is in the barn.', 'A crowd are at the gate.', 'My family is near the lions.'], a: 2, look: 'the mistake',
+        say: 'Tap the sentence with a *mistake*.', how: 'Find each group word. Is it one group? Then check the next word.' } ],
+    done: 'One word for many: a *collective noun*, like a *herd*.',
+    one: 'A collective noun names a whole group as one thing, and it takes is.' });
+  NL('LANG.GRAM.L03.04', { style: 'story', today: 'Use myself, himself and themselves',
+    hook: { kind: 'mystery', pic: '🪞', m: { type: 'scene', e: '🪞👦', t: 'Netanel smiles at the mirror.' }, t: 'Erev Shabbos! Netanel fixes his collar at the mirror.',
+      q: 'Who does Netanel see?', o: ['his brother', 'himself', 'Abba'], pay: '*Himself*! The word points back to Netanel.' },
     learn: [
-      { t: 'A *reflexive pronoun* points back to the *doer*.', act: { type: 'cloze', t: 'Eli washed ___ before supper.', o: ['himself', 'myself', 'hisself'], a: 'himself',
-          say: 'Eli is *he*. Pick the right word.', how: 'He → *himself*. It *points back* to Eli.' } },
-      { t: 'Match the *doer*. One: *-self*. Many: *-selves*.', m: { type: 'chant', lines: ['I, myself!', 'He, himself!', 'We, ourselves!', 'They, themselves!'] },
-        act: { type: 'match', pairs: [['I', 'myself'], ['he', 'himself'], ['we', 'ourselves'], ['they', 'themselves']], say: 'Match each *doer* to its -self word.', how: 'One doer: *-self*. Many doers: *-selves*.' } },
-      { who: { q: 'The boys washed ___.', o: [['Ari', 'theirselves'], ['Shloimy', 'themselves']], a: 1, why: '*Theirselves* is not a real word. Say *themselves*.' } }],
+      { t: '*Himself* points back to the one who did it.', act: { type: 'parts', parts: ['him', 'self'], extra: ['his'], roles: ['part', 'part'], mean: 'Netanel fixed his collar himself!',
+          say: 'Build the word that points back to Netanel.', how: ['One block names the boy.', 'One block says *self*.'] } },
+      { t: 'The *doer* is who did it. Two boys? Use *-selves*.', m: { type: 'scene', e: '👦 → himself   👦👦 → themselves', t: 'I → myself. You → yourself. He → himself. We → ourselves. They → themselves. Never hisself or theirselves!' } },
+      { who: { q: 'Ari and Dovi made ___ a snack.', o: [['Yossi', 'themselves'], ['Benny', 'theirselves']], a: 0, why: '*Theirselves* is not a real word. They → *themselves*.' } },
+      { t: 'Its big name is *reflexive pronoun*. It points back!', m: { type: 'move', t: 'Pat your chest: I did it to myself! Now give yourself a hug!' } } ],
     play: [
-      { type: 'sort', mis: true, bins: ['Right', 'Mistake'], cards: [['He saw himself in the mirror.', 0], ['He saw hisself in the mirror.', 1], ['They dried themselves off.', 0], ['They dried theirselves off.', 1]],
-        say: 'Mistake Detective! Right, or a mistake?', how: '*Hisself* and *theirselves* are not real words.' },
-      { type: 'tiles', w: ['The boys', 'dressed', 'themselves.'], extra: ['theirselves.'], say: 'Build it. The boys are *many*.', how: 'They → *themselves*.' },
-      { type: 'cloze', t: 'Naftali taught ___ to whistle.', o: ['himself', 'hisself', 'myself'], a: 'himself', say: 'Find the *doer*. Pick the -self word.', how: 'Naftali is *he*: *himself*.' },
-      { type: 'match', pairs: [['Chaim dressed', 'himself.'], ['We helped', 'ourselves.'], ['I surprised', 'myself.']], say: 'Match each start to its ending.', how: 'The -self word matches the *doer*.' }],
-    done: 'Not *hisself*: *himself*! A *reflexive pronoun* points back to the doer.' });
+      { type: 'tiles', w: ['Yaakov', 'and', 'I', 'dressed', 'ourselves', 'for Shabbos.'], extra: ['ourself', 'myself'], say: 'Build it. Yaakov and I got dressed.', how: 'Yaakov and I are *we*. We point back with -selves.' },
+      { type: 'match', pairs: [['Moshe and I', 'ourselves'], ['I', 'myself'], ['you', 'yourself']], say: 'Match each doer to its -self word.', how: 'Find who did it first. Then find the word that points back.' },
+      { type: 'write', q: 'Your morning', pic: '🛏️',
+        keys: [{ w: ['myself'], tip: 'You are *I*. Which -self word goes with I?' }], traps: [{ w: ['meself', 'hisself', 'mineself'], tip: 'Say *myself*: I did it myself.' }, { w: ['my self'], tip: 'Write it as one word: *myself*.' }, { w: ['myself made', 'myself did', 'myself got', 'myself put', 'myself tied'], tip: 'Start with *I*: I made it myself.' }],
+        min: 3, max: 12, caps: true, model: 'I made my bed by myself.', say: 'Write one thing you did all by yourself.', how: ['Start with I.', 'End with a word that points back to you.'] } ],
+    done: 'It points back to the doer: a *reflexive pronoun*. Myself, himself, *themselves*!',
+    one: 'A -self word points back to the doer: I-myself, he-himself, we-ourselves, they-themselves.' });
   NL('LANG.GRAM.L04.04', {
     hook: { kind: 'puzzle', pic: '🧰', t: '“Dovid ran fast.” “Dovid has a fast bike.”', q: 'Does “fast” do the same job both times?', o: ['Yes, the same job', 'No, two different jobs'],
       pay: 'Two jobs! A word’s *job* depends on the *sentence*.' },
