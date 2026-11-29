@@ -18,6 +18,9 @@ const ART={
  'ycw-ui-plaque-kingdom':1,'ycw-ui-plaque-city':1,'ycw-ui-ring':1,'ycw-ui-coin':1,'ycw-ui-star':1,
  'ycb-cloud-1':1,'ycb-cloud-2':1,'ycb-cloud-3':1,'ycb-cloud-4':1,'ycb-confetti':1,'ycb-sparkles':1,
  'ycb-ic-math':1,'ycb-ic-reading':1,'ycb-ic-writing':1,'ycb-ic-chumash':1,'ycb-ic-science':1,'ycb-ic-trades':1,'ycb-ic-electives':1,'ycb-ic-canteen':1,'ycb-ic-duels':1,'ycb-ic-store':1,'ycb-ic-lock':1,'ycb-ic-worksheet':1,
+ 'ycw-k-vault':3,'ycw-k-trophies':3,'ycw-k-room':3,'ycw-k-post':3,'ycw-k-study':3,'ycw-c-music':3,'ycw-k-arch':3,'ycw-c-arch':3,'ycw-fx-petals':3,'ycw-fx-glints':3,
+ 'ycw-k-vault-door':1,'ycw-k-passport':1,'ycw-k-seal':1,'ycw-k-chest':1,'ycw-k-cup':1,
+ 'ycw-ic-bank':1,'ycw-ic-trophy':1,'ycw-ic-passport':1,'ycw-ic-kodesh':1,'ycw-ic-week':1,'ycw-ic-skills':1,'ycw-ic-lessons':1,'ycw-ic-arena':1,
  'ycw-btn-k-main':1,'ycw-btn-k-quiet':1,'ycw-btn-k-round':1,'ycw-btn-k-tile':1,'ycw-btn-c-main':1,'ycw-btn-c-quiet':1,'ycw-btn-c-round':1,'ycw-btn-c-tile':1,'ycw-btn-ic-home':1,'ycw-btn-ic-back':1,'ycw-btn-ic-speak':1,'ycw-btn-ic-hint':1,'ycw-btn-ic-music':1,
  'ycw-ic-trail':1,'ycw-ic-work':1,'ycw-ic-profile':1,'ycw-ic-library':1,'ycw-ic-music':1,'ycw-ic-calm':1,'ycw-ic-blocks':1,'ycw-ic-lab':1,'ycw-ic-games':1,'ycw-ic-detective':1,'ycw-ic-tracks':1,'ycw-ic-talk':1
 };
@@ -32,7 +35,8 @@ function scene(name,world,o){ const w=W(world); o=o||{};
  const place=name&&has(name)?`<div class="shk-l shk-drift">${pic(name)}</div>`:`<div class="shk-l">${pic('ycw-'+w+'-sky')}</div><div class="shk-l shk-drift">${pic('ycw-'+w+'-far')}</div><div class="shk-l shk-drift2">${pic('ycw-'+w+'-mid')}</div>`;
  const clouds=has('ycb-cloud-3')?`<div class="shk-l shk-clouds">${img('ycb-cloud-3','shk-cl shk-cl1')}${img('ycb-cloud-2','shk-cl shk-cl2')}</div>`:'';
  const light=w==='k'?(has('ycw-fx-rays')?`<div class="shk-l shk-rays">${pic('ycw-fx-rays')}</div>`:''):(has('ycb-sparkles')?`<div class="shk-l shk-glow">${img('ycb-sparkles','shk-sp')}</div>`:'');
- return `<div class="shk-bg shk-w-${w}" aria-hidden="true"><div class="shk-paint"></div>${place}${clouds}${light}<div class="shk-veil${o.veil===false?' shk-noveil':''}"></div></div>`; }
+ const drift=has('ycw-fx-'+(w==='k'?'petals':'glints'))?`<div class="shk-l shk-float">${pic('ycw-fx-'+(w==='k'?'petals':'glints'))}</div>`:'';   /* petals drift in the kingdom, gold sparkles in the city (CSS only) */
+ return `<div class="shk-bg shk-w-${w}" aria-hidden="true"><div class="shk-paint"></div>${place}${clouds}${light}${drift}<div class="shk-veil${o.veil===false?' shk-noveil':''}"></div></div>`; }
 function css(){ if(document.getElementById('shk-css')) return; const s=document.createElement('style'); s.id='shk-css'; s.textContent=`
 .shk-page,.shk-pop,.shk-fly{position:fixed;inset:0;box-sizing:border-box;font-family:inherit;color:#1E1B4B}
 .shk-page{z-index:2147481000;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
@@ -103,7 +107,9 @@ body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-o
 :is(#sh-home,.shk-page,.shk-pop).shk-w-c [data-gm="pftour"].tlk-tool{background-image:url(/pics/ycw-btn-ic-hint.webp),url(/pics/ycw-btn-c-round.webp)}
 :is(#sh-home,.shk-page,.shk-pop) .shk-plaque{border:solid transparent;border-width:12px 34px;border-image:url(/pics/ycw-ui-plaque-kingdom.webp) 50 90 fill / 12px 34px stretch;background:transparent;box-shadow:none;border-radius:0;padding:4px 6px}
 :is(#sh-home,.shk-page,.shk-pop).shk-w-c .shk-plaque{border-image-source:url(/pics/ycw-ui-plaque-city.webp)}
-@media (prefers-reduced-motion: reduce){.shk-drift,.shk-drift2,.shk-cl,.shk-rays,.shk-sp{animation:none!important}}
+.shk-float{z-index:1;opacity:.9;animation:shk-float 38s ease-in-out infinite alternate}
+@keyframes shk-float{from{transform:translate3d(-2%,-3%,0)}to{transform:translate3d(2%,3%,0)}}
+@media (prefers-reduced-motion: reduce){.shk-drift,.shk-drift2,.shk-cl,.shk-rays,.shk-sp,.shk-float{animation:none!important}}
 @media (max-width:600px){.shk-tiles{grid-template-columns:1fr 1fr;gap:10px}.shk-tile{min-height:104px}.shk-top{padding:10px 12px 4px}.shk-plaque{padding:8px 16px}}`; document.head.appendChild(s); }
 css();
 /* Who he is: grade from his own map (the same rule ClassMode uses); the shell is for grade 2 and up, never under a K-1 game. */
@@ -142,7 +148,7 @@ function fly(world,open,o){ o=o||{}; const w=W(world); if(flying){ flying.end();
  const up=!!o.up||(w==='c'&&o.from!=='c'), d=up?2600:1900;
  if(REDUCE){ f.classList.add('fade'); document.body.appendChild(f); setTimeout(()=>f.remove(),520); return; }
  f.style.setProperty('--d',d+'ms'); f.style.setProperty('--cl',up?'1':'.55');
- f.innerHTML=`<div class="shk-paint"></div><div class="shk-l shk-f1">${pic('ycw-'+w+'-sky')}</div><div class="shk-l shk-f1">${pic('ycw-'+w+'-far')}</div><div class="shk-l shk-f2">${pic('ycw-'+w+'-mid')}</div><div class="shk-l shk-f3">${pic('ycw-'+w+'-near')}</div><div class="shk-l shk-fc">${pic('ycw-fx-cloudwall')}</div>`;
+ f.innerHTML=`<div class="shk-paint"></div><div class="shk-l shk-f1">${pic('ycw-'+w+'-sky')}</div><div class="shk-l shk-f1">${pic('ycw-'+w+'-far')}</div><div class="shk-l shk-f2">${pic('ycw-'+w+'-mid')}</div><div class="shk-l shk-f3">${pic('ycw-'+w+'-near')}</div><div class="shk-l shk-f3 shk-arch">${pic('ycw-'+w+'-arch')}</div><div class="shk-l shk-fc">${pic('ycw-fx-cloudwall')}</div>`;
  document.body.appendChild(f); void f.offsetWidth; f.classList.add('go');
  let done=false; const end=()=>{ if(done) return; done=true; flying=null; f.classList.add('out'); setTimeout(()=>f.remove(),360); };
  flying={end}; f.addEventListener('click',e=>{ e.stopPropagation(); end(); }); setTimeout(end,d);

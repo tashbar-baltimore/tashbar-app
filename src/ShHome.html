@@ -39,7 +39,7 @@ const STAND=[
  {id:'store',emoji:'🛍️',name:'Store',world:'c',icon:'ycb-ic-store',scene:'ycw-c-market',door:'store',order:30,pill:()=>K()?K().pill('money',SHK.money()):'',open:()=>door('store')},
  {id:'canteen',emoji:'🥪',name:'Canteen',world:'c',icon:'ycb-ic-canteen',scene:'ycw-c-canteen',door:'canteen',order:31,sub:'Buy food with your money',open:()=>door('canteen')},
  {id:'games',emoji:'🎮',name:'Game Pavilion',world:'c',icon:'ycw-ic-games',scene:'ycw-c-pavilion',door:'games',order:32,pill:()=>K()?(today().open?K().pill('now','Open! Go play.'):K().pill('lock','After your work')):'',open:()=>nav('games')},
- {id:'arena',emoji:'⚔️',name:'Chavrusa Arena',world:'c',icon:'ycb-ic-duels',scene:'ycw-c-arena',door:'arena',order:33,sub:'Learning duels',open:()=>door('arena')},
+ {id:'arena',emoji:'⚔️',name:'Chavrusa Arena',world:'c',icon:'ycw-ic-arena',scene:'ycw-c-arena',door:'arena',order:33,sub:'Learning duels',open:()=>door('arena')},
  {id:'workshop',emoji:'🧱',name:'The Workshop',world:'c',icon:'ycw-ic-blocks',scene:'ycw-c-workshop',order:34,sub:'Block Builders and Chumash Lab',show:()=>!!(document.querySelector('#bbx-door')||document.querySelector('#clab-door')),open:workshop},
  {id:'music',emoji:'🎵',name:'Music',world:'c',icon:'ycw-ic-music',scene:'ycw-c-music',door:'music',order:35,sub:'Songs to learn with',show:()=>!!document.querySelector('[data-act="mubtn"]'),open:()=>tap('[data-act="mubtn"]')},
  {id:'olamhaba',emoji:'☁️',name:'Olam Haba',world:'c',icon:'ycw-ic-calm',scene:'ycw-c-calm',door:'olamhaba',order:36,sub:'Your light keeps growing',show:()=>!!document.querySelector('#ohsky,#ohb'),open:()=>tap('#ohb')||tap('#ohsky')}
@@ -54,7 +54,7 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home{position:fixed;inset:0;z-index:40;overflow-y:auto;overflow-x:hidden;color:#1E1B4B}
 #sh-home .sh-ui{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:16px 16px 40px;box-sizing:border-box}
 #sh-home .sh-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding-right:56px}
-#sh-home .sh-top .shk-plaque{flex:1 1 auto;max-width:640px;padding:4px 18px}
+#sh-home .sh-top .shk-plaque{flex:1 1 auto;max-width:640px;padding:6px 44px}
 #sh-home .sh-top .shk-plaque p{margin:4px 0 0;font-size:15px}
 #sh-home .sh-me{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #sh-home .sh-now{min-height:150px;width:100%;flex-direction:row;align-items:center;gap:18px;margin:0 0 6px}
