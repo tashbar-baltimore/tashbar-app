@@ -49,7 +49,7 @@ OB.live=live;
 /* ---------- age bands ---------- */
 function lvl(id){ const m=String(id||'').match(/\.L(\d+)/); return m?+m[1]:3; }
 function band(id){ const b=(window.ONE_BITE[id]||{}).band; if(b) return b; const L=lvl(id); return L<=2?'K1':L<=4?'B23':L<=6?'E45':'M68'; }
-const BANDS={ K1:{name:'Little Learners',read:true,min:'3-5'}, B23:{name:'Builders',read:false,min:'5'}, E45:{name:'Explorers',read:false,min:'5-7'}, M68:{name:'Masters',read:false,min:'7-10'} };
+const BANDS={ K1:{name:'Little Learners',read:true,min:'3-5'}, B23:{name:'Builders',read:true,min:'5'}, E45:{name:'Explorers',read:false,min:'5-7'}, M68:{name:'Masters',read:false,min:'7-10'} };
 OB.band=band;
 
 /* ---------- the bite: hand-written, or built from the lesson's own teaching ---------- */
@@ -98,6 +98,8 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='move'){ return '<div class="ob-move"><span>🧍</span><p>'+E(m.t||'Stand up!')+'</p></div>'; }
   if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
   if(m.type==='graph'&&window.TLCORE&&TLCORE.graphModel) return TLCORE.graphModel(m);   /* a finished graph to read (src/CoreKitActs.html) */
+  if(m.type==='area'&&window.TLCORE&&TLCORE.areaModel) return TLCORE.areaModel(m);   /* a shape covered with unit squares (src/CoreKitActs.html) */
+  if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
@@ -188,7 +190,7 @@ function head(d,title,sayTxt){ const T=window.TLK; if(T) return '<div class="ob-
   '<button class="ob-say" data-ob="say" data-text="'+sayAttr(sayTxt||title)+'" aria-label="Read it to me">🔊</button><button class="ob-aa" data-ob="font" aria-label="Easy-read letters" title="Easy-read letters">Aa</button></div>'; }
 function shell(d,inner,btn,sayTxt,extra){ const p=A.play, b=p.ob.bite;
   return '<div class="ob ob-'+b.band+(b.nf?' ob-nf':'')+'" data-dot="'+d+'">'+head(d,b.title,sayTxt)+'<main class="ob-main">'+inner+'</main>'+
-  (btn?'<footer class="ob-foot">'+(extra||'')+btn+'</footer>':'')+'</div>'; }
+  (btn||extra?'<footer class="ob-foot">'+(extra||'')+(btn||'')+'</footer>':'')+'</div>'; }
 
 /* ---------- screens before the questions ---------- */
 function vToday(p){ const b=p.ob.bite;
@@ -276,7 +278,7 @@ render=function(){
   const p=P();
   if(p&&p.ob.stage!=='q'){ css(); const el=document.getElementById('app'); bodyCls(true,p);
     const st=p.ob.stage; el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
-    if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); }
+    if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); if(kctx(p).hint) setTimeout(()=>pointHand(el),60); }
     if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html); return; }
   if(A.view==='result'&&A.res&&OB.res&&OB.res.id===A.res.id&&A.res.kind!=='boss'&&OB.res.live){ css(); bodyCls(true,{ob:OB.res}); A.res.shown=true; A.overlay=null;
     document.getElementById('app').innerHTML=vDone(); return; }
@@ -373,13 +375,18 @@ function needWiggle(ob){ return ob.bite.band==='K1'&&!ob.wiggled&&!hasSong(ob.bi
 function postWatch(p){ const ob=p.ob; if(ob.kitOn){ if(ob.kitDo.length) return startKit(p,'do'); return needWiggle(ob)?'wiggle':startYour(p); } return needWiggle(ob)?'wiggle':'q'; }
 function startKit(p,list){ const ob=p.ob, acts=list==='do'?ob.kitDo:ob.kitYour; ob.kit={list,acts,i:0,streak:0,n:0,s:null}; ob.kit.s=OBK.init(acts[0],kctx(p)); return list; }
 function startYour(p){ const ob=p.ob; if(!ob.kitYour.length){ toChecks(p); return 'q'; } return startKit(p,'your'); }
-function kctx(p){ const ob=p.ob, k=ob.kit; return {guided:!!k&&(k.list==='do'||k.list==='learn'), band:ob.bite.band, k1:ob.bite.band==='K1', hint:!!(k&&k.s&&k.s.misses>=2)}; }
+/* hint = the right piece or place glows orange and the hand points at it (screen layout, HoS 2026-11-29). The glow shows the ANSWER, so
+   (HoS: "why can't a student just use the hand to get the right answers? ... He'll learn how to rely on the hand"):
+   learn cards always (I do / we do: he watches the move); in Try it ONLY as the old rescue after two slips. "Show me" never lights the
+   answer: it opens the next "How to do it" line (the way, not the answer). The check questions have no hand at all. */
+function kctx(p){ const ob=p.ob, k=ob.kit, s=k&&k.s; return {guided:!!k&&(k.list==='do'||k.list==='learn'), band:ob.bite.band, k1:ob.bite.band==='K1',
+  hint:!!(s&&!s.over&&(s.misses>=2||k.list==='learn'))}; }
 function toChecks(p){ const ob=p.ob; const checks=p.items.filter(x=>x.phase==='check'); p.items=ob.krec.concat(checks); p.i=ob.krec.length;
   p.fb=null; p.sel=null; p.tried=[]; p.order=[]; p.tries=0; p.cool=0; p.shownAt=Date.now(); ob.stage='q'; ob.kit=null; A.overlay=null; }
 const CHEER={K1:['Yes! You did it!','Great job!','You got it!','Wow, yes!'],B23:['Yes!','You got it!','Nice work!'],E45:['Right!','Exactly.','Solid.'],M68:['Correct.','Exactly.','Well done.']};
 function kitTap(a,k,drop){ const p=P(); if(!p||!p.ob.kit||!/^(do|your|learn)$/.test(p.ob.stage)||!window.OBK) return; const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s;
   if(a==='hear') return OBK.hear(d);
-  if(a==='help'){ s.help=true; return render(); }
+  if(a==='help'){ s.help=true; s.hn=(s.hn||0)+1; return render(); }
   if(a==='why'){ if(s.phase!=='why') return; const j=+k; if(String(d.why.o[j])===String(d.why.a)){ s.phase=''; s.whyOk=true; return actDone(p,true); }
     s.whyOff=Object.assign({},s.whyOff,{[j]:1}); s.msg='Not that reason. Think about what you did.'; return render(); }
   if(s.over||s.phase==='why') return;
@@ -412,25 +419,56 @@ function sayWords(t){ let on=false, out=''; String(t==null?'':t).split(/\s+/).fi
     const m=on&&/\*([^A-Za-z0-9]*)$/.exec(x); if(m){ tail=m[1]; x=x.slice(0,m.index); post='</mark>'; on=false; }
     out+=(i?' ':'')+pre+'<span>'+E(x.replace(/\*/g,''))+'</span>'+post+(tail?'<span>'+E(tail)+'</span>':''); });
   return out+(on?'</mark>':''); }
+/* ---------- the screen (HoS 2026-11-29, docs/lesson-redesign/DESIGN.md "Screen layout"):
+   READ panel (only when there is something to read): the picture, the story (d.story), the question (d.find).
+   DO panel: the orange NOW strip on top (the one thing to do now: d.say, read aloud by itself for K-3), then the work.
+   After a slip the strip turns yellow with the reason; when he is right it turns green.
+   HELP FADES (I do, we do, you do): learn cards and the first Try it show every "How to do it" line; the second shows the first line;
+   from the third, none. "Show me" in the bottom bar opens one more line each tap, and a slip opens one. ---------- */
+/* the hand: points at the first glowing piece or place on the work (never on a phone keyboard, never moving with reduce-motion) */
+function pointHand(root){ try{ const w=root.querySelector('.ob-work'), t=w&&w.querySelector('.obk-pulse'); if(!w||!t||w.querySelector('.ob-hand')) return;
+  const wr=w.getBoundingClientRect(), r=t.getBoundingClientRect(); if(!r.width) return; const z=parseFloat(getComputedStyle(w).zoom)||1;
+  const h=document.createElement('span'); h.className='ob-hand'; h.setAttribute('aria-hidden','true'); h.textContent='👆';
+  h.style.left=((r.left-wr.left)/z+Math.min(r.width/z*0.6,60))+'px'; h.style.top=Math.max(0,(r.bottom-wr.top)/z-38)+'px'; w.appendChild(h); }catch(e){} }
+function nowStrip(html,txt,cls,tag){ const T=window.TLK, sp=T?KC(T.tool('🔊','Read it to me','data-ob="say" data-text="'+sayAttr(txt)+'"'),'ob-nowsp'):'<button type="button" class="ob-nowsp" data-ob="say" data-text="'+sayAttr(txt)+'" aria-label="Read it to me">🔊</button>';
+  return '<div class="ob-now'+(cls?' '+cls:'')+'" role="status">'+sp+'<span class="ob-noww'+(cls==='slip'?' ob-soft obk-msg':cls==='ok'?' ob-good obk-msg':'')+'">'+html+'</span>'+(tag?'<span class="ob-nowtag">'+E(tag)+'</span>':'')+'</div>'; }
+function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!L.length||s.over) return {L,n:0};
+  const guided=kctx(p).guided, nf=ob.bite.nf; let n;
+  if(guided) n=L.length; else if(nf) n=kit.i===0?L.length:kit.i===1?1:0; else n=0;
+  n=Math.max(n,(s.hn||0)+(s.help&&!s.hn?1:0),s.misses>0?Math.min(L.length,(s.misses||0)):0); return {L,n:Math.min(n,L.length)}; }
+function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfade"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
+/* a long top line (4+ words) is the story: it is read, so it goes in READ; a short one ("368 + 254") stays with the work */
+function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
+function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=sv?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(sv)+'</div>':'', fd=d.find?'<p class="ob-find">'+K(d.find)+'</p>':'';
+  const pic=d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
+  if(!st&&!fd&&!extraTop&&!how&&!pic) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+fd+(how||'')+'</section>'; }
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
-  const tag=nf?'🎮 TRY IT · '+(kit.i+1)+' of '+kit.acts.length:guided?'🤝 DO IT WITH ME · '+(kit.i+1)+' of '+kit.acts.length:'✋ YOUR TURN';
   const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
-  const words=sayWords(OBK.say(d));
-  const showHow=guided||s.help||s.misses>0||s.over;
-  const how=showHow?'<div class="obk-how"><b>HOW TO DO IT</b><p>'+(nf?K(OBK.how(d)):E(OBK.how(d)))+'</p></div>':'<button class="ob-peek" data-obk="help">👀 Need help?</button>';
-  let fb='';
-  if(s.phase==='why') fb='<div class="obk-why"><p class="ob-good">'+E(s.cheer||'Right!')+'</p><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
+  const tag=nf?'Practice '+(kit.i+1)+' of '+kit.acts.length:guided?'With me '+(kit.i+1)+' of '+kit.acts.length:'Your turn';
+  const f=howFade(p,d,s), hasMore=!s.over&&f.L.length>f.n;
+  /* the strip: what to do now; after a slip, why; when right, the cheer */
+  let strip;
+  if(s.over&&s.ok) strip=nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok',tag);
+  else if(s.msg&&s.phase!=='why') strip=nowStrip(E(s.msg),s.msg,'slip',tag);
+  else strip=nowStrip(sayWords(OBK.say(d)),OBK.say(d),'',tag);
+  let why='';
+  if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
-  else if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-  else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-  const inner='<div class="obk-top"><div class="ob-tag">'+tag+'</div>'+stars+'</div>'+(d.pic&&d.type!=='count'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'')+
-    (d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<h2 class="ob-q obk-say">'+words+'</h2>'+how+
-    '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+fb;
+  /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
+  const rd=readPanel(d,stars+(nf&&d.m?model(d.m):''),howBox(f,nf?K:E));   /* a new-shape Try it may carry a picture m (his graph, a chart): it is read, so it sits in READ */
+  const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
+  const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
+  const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
   let btn='';
   if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
     btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(lastDo?'Your turn':endYour?(!nf&&kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
   else if(OBK.isCheck(d)&&s.phase!=='why') btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
-  return shell(dot,inner,btn,kitSay(d)); }
+  if(s.msg&&!s.over) slipSay(p,kit.i+':'+s.msg,s.msg);
+  return shell(dot,inner,btn,kitSay(d),peek); }
+/* K-3 (HoS 2026-11-29): screens read themselves aloud (BANDS read: K1 and B23, autoSay); after a slip the reason is read too. Grades 4-8 tap the speaker */
+let saidKey='';
+function slipSay(p,key,t){ const b=p.ob.bite.band; if(b!=='K1'&&b!=='B23') return; const k=p.id+':'+p.ob.stage+':'+key; if(k===saidKey) return; saidKey=k;
+  setTimeout(()=>{ try{ if(document.visibilityState!=='hidden') say(t); }catch(e){} },350); }
 function vWiggle(p){ const M=['Stand up! Reach up high. Touch your toes. Sit down.','Clap 5 times: 1, 2, 3, 4, 5!','Wiggle your fingers. Shake your hands. Ready!','Hop 3 times in place. Now sit and get ready.'];
   let h=0; String(p.id).split('').forEach(ch=>{ h=(h*31+ch.charCodeAt(0))%997; }); const t=M[h%M.length];
   const inner='<div class="ob-tag">🧍 WIGGLE BREAK</div><div class="ob-bigpic" aria-hidden="true">🤸</div>'+model({type:'move',t})+'<p class="ob-why">Your body is ready. Now your turn!</p>';
@@ -462,8 +500,12 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
   let body='', btn='', sayT='';
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-    body='<div class="ob-cardcols"><div class="ob-cardtxt">'+(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+(d.q?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<h2 class="ob-q obk-say">'+sayWords(OBK.say(d))+'</h2>'+
-      '<div class="obk-how"><b>HOW TO DO IT</b><p>'+K(OBK.how(d))+'</p></div>'+fb+'</div><div class="ob-cardact"><div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div>';
+    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d)),OBK.say(d),'');
+    const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(d.find?'<p class="ob-find">'+K(d.find)+'</p>':'');
+    const lhow=howBox(lf,K);
+    body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+
+      '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div></div>';
+    if(s.msg&&!s.over) slipSay(p,'L'+ob.li+':'+s.msg,s.msg);
     if(s.over) btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+goTxt+'</button>';
     else if(OBK.isCheck(d)) btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
     sayT=(c.t?c.t+' ':'')+OBK.say(d); }
@@ -592,6 +634,42 @@ body.ob-dys .ob-today, body.ob-dys .ob-q, body.ob-dys .play.ob-play .qtext{ font
 .ob-card{ background:#fff; border:2px solid #FF7A3D; border-radius:22px; padding:18px; display:flex; flex-direction:column; gap:14px; box-shadow:0 8px 22px rgba(255,122,61,.15); animation:obIn .35s ease; }
 .ob-lt{ font-size:calc(var(--fs) * 1.2); line-height:1.5; margin:0; font-weight:700; color:#1F2A44; }
 .ob-card .obk-how{ margin:0; }
+/* ---------- screen layout v4 (HoS 2026-11-29, DESIGN.md "Screen layout"): the same places on every screen.
+   READ panel (white): picture, story, question. DO panel (white): the orange NOW strip joined to the work. Bottom bar: Show me + the main button.
+   Orange means only "your move". Text: reading 1.2x, strip 1.2x bold, labels never under 17px. Phone: READ on top, DO under it. ---------- */
+body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important; }
+.ob-zones{ display:flex; flex-direction:column; gap:14px; }
+.ob-read,.ob-do{ background:rgba(255,255,255,.95); border:1.5px solid #fff; border-radius:24px; box-shadow:0 8px 24px rgba(20,32,58,.08); min-width:0; }
+.ob-read{ padding:20px 22px; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+.ob-read > .ob-bigpic{ margin:0; text-align:left; } .ob-read > .obk-streak{ align-self:flex-start; }
+.ob-story{ font-size:calc(var(--fs) * 1.2); line-height:1.55; font-weight:600; } .ob-story b{ font-weight:900; }
+.ob-find{ margin:0; padding-top:14px; border-top:2px solid #E6E9F0; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.3; }
+.ob-find::before{ content:'?'; display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#14203A; color:#fff; font-size:20px; margin-right:10px; vertical-align:2px; }
+.ob-do{ display:flex; flex-direction:column; overflow:hidden; }
+.ob-now{ display:flex; align-items:center; gap:12px; background:#E85A10; color:#fff; padding:12px 16px; }
+.ob-now .ob-noww{ flex:1; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.25; } .ob-now .ob-noww mark{ background:rgba(255,255,255,.25); color:#fff; border-radius:6px; padding:0 4px; }
+.ob-now .ob-nowsp{ flex:none; } .ob-nowtag{ flex:none; font-size:15px; font-weight:900; background:rgba(255,255,255,.22); padding:5px 11px; border-radius:999px; white-space:nowrap; }
+.ob-now.slip{ background:#FFF3D9; color:#14203A; border-bottom:2px solid #F0CD7A; } .ob-now.slip .ob-nowtag{ background:#F7E2B0; }
+.ob-now.ok{ background:#178553; } .ob-now .ob-noww.ob-soft,.ob-now .ob-noww.ob-good{ color:inherit; margin:0; }
+.ob-read .ob-story.obk-q{ font-size:calc(var(--fs) * 1.2); font-weight:600; text-align:left; letter-spacing:0; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
+.ob-work{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:18px; min-height:160px; }
+.ob-work > .obk{ margin:0; } .ob-work > .obk-q{ margin:0; }
+.ob-work{ position:relative; }
+.ob .ob-work .obk-pulse{ outline:4px solid #E85A10 !important; outline-offset:3px; box-shadow:0 0 0 10px rgba(232,90,16,.18) !important; border-radius:14px; }
+.ob-hand{ position:absolute; z-index:3; font-size:44px; line-height:1; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(0,0,0,.28)); animation:obTap 1.1s ease-in-out infinite; }
+@keyframes obTap{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(0,-10px); } }
+@media (prefers-reduced-motion: reduce){ .ob-hand{ animation:none; } }
+.ob-howfade{ margin:0; } .ob-howfade ol{ margin:4px 0 0; padding-left:1.3em; } .ob-howfade li{ margin:0 0 4px; }
+.ob-card .ob-cardtxt.ob-read{ border:0; box-shadow:none; padding:0; background:none; }   /* a learn card is already the white READ card */
+.ob-card .ob-cardact.ob-do{ border:2px solid #E6E9F0; box-shadow:none; }
+.ob-foot{ background:rgba(255,255,255,.92) !important; border-top:1px solid #E6E9F0; }
+.ob-foot .ob-help{ flex:none; margin-right:auto; }
+.ob-zones:has(> .ob-read .ob-story) .cka-bm-storyrow{ display:none !important; }
+.ob-foot .ob-go[disabled]{ opacity:.4; }
+@media (min-width:900px){ .ob-lgrid:has(.ob-zones){ display:block !important; } .ob-lgrid:has(.ob-zones) > .ob-notes{ display:none !important; } }
+.ob-nf .ob-hook{ background:rgba(255,255,255,.95); border-radius:24px; padding:22px; box-shadow:0 8px 24px rgba(20,32,58,.08); }
+@media (min-width:900px){ .ob-zones{ display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:20px; align-items:stretch; } .ob-zones.ob-solo{ grid-template-columns:minmax(0,1fr); } .ob-card .ob-zones.ob-cardcols{ align-items:stretch; } }
+
 .ob-whotag{ align-self:flex-start; font-weight:900; font-size:15px; letter-spacing:.08em; text-transform:uppercase; color:#4C1D95; }
 .ob-whos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
 .ob-who{ display:flex; flex-direction:column; align-items:center; gap:6px; min-height:110px; padding:14px; border-radius:20px; border:3px solid #E4DED2; background:#FBFAF7; color:#1F2A44; cursor:pointer; font-family:inherit; font-size:var(--fs); }
