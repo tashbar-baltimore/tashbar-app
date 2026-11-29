@@ -150,7 +150,7 @@ const l=RI(4,12), w=RI(2,l-1), P=2*(l+w); return N(`A rectangle has a perimeter 
 how:['Count from the start time to the end time.','Jump to the next hour first, then add the rest. 3:40 to 4:15 is 20 + 15 = 35 minutes.','60 minutes make 1 hour.'],
 gen(){ const h=RI(1,10), m=RI(0,11)*5+RI(0,4), e=RI(6,110), E=h*60+m+e, h2=Math.floor(E/60), m2=E%60, k=RI(0,2);
 const t1=tm(h,m), t2=tm(h2,m2), ev=PICK(['Mincha','the learning seder','the bus ride to yeshiva','baking challah','the Chumash shiur','the walk to shul']);
-const hint=m===0?`Count the minutes from ${t1}. 60 minutes is one hour.`:`From ${t1} to ${tm(h+1,0)} is ${60-m} minutes. Then count on to ${t2}.`;
+const hint=m===0?`Count the minutes from ${t1}. 60 minutes is one hour.`:h2===h?`Count on from ${t1} to ${t2}, by 5s, then by 1s.`:`From ${t1} to ${tm(h+1,0)} is ${60-m} minutes. Then count on to ${t2}.`;   /* no jump to the next hour when it ends in the same hour */
 if(k<2) return N(`${ev[0].toUpperCase()+ev.slice(1)} started at ${t1} and ended at ${t2}. How many minutes did it take?`, e, hint, {pic:`\u{1F552} ${t1}   ➡️   ${t2}`});
 return MX(`${ev[0].toUpperCase()+ev.slice(1)} starts at ${t1} and takes ${e} minutes. What time does it end?`, op(t2,[tm(h2,(m2+10)%60),tm(h2+1,m2),tm(h2,(m2+50)%60),tm(h2-1>0?h2-1:h2+2,m2)]), m===0?`Add ${e} minutes to ${t1}. Every 60 minutes is one more hour.`:`From ${t1}, ${60-m} minutes gets you to ${tm(h+1,0)}. Then add the rest of the ${e} minutes.`, {pic:`\u{1F552} ${t1}   ➕ ${e} min`}); }},
 'MATH.MEAS.L04.05':{name:'Liters and Grams',
