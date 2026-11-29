@@ -47,6 +47,10 @@ function obkStep(wrong) {
     case 'cloze': { if (OBK.ready(d, s)) return check(); return tap('word', S(d.a)); }
     case 'storymap': { if (OBK.ready(d, s)) return check(); const i = s.at.indexOf(-1), want = S(d.cards[i]);
       if (s.sel < 0) return tap('card', s.pool.findIndex((x, jj) => x === want && !s.used[jj])); return tap('box', i); }
+    case 'graph': { const sc = d.kind === 'line' ? 1 : (d.scale || 1), dt = (d.kind === 'line' && d.raw && !d.data) ? d.cats.map(c => d.raw.filter(x => String(x) === String(c)).length) : d.data;
+      const sh = {}; (d.show || []).forEach(k => { sh[k] = 1; }); const first = d.cats.findIndex((c, k) => !sh[k]);
+      const want = d.cats.map((c, k) => w && k === first ? (dt[k] / sc ? dt[k] / sc - 1 : 1) : dt[k] / sc);   /* a wrong try: the first column one step off */
+      const i = d.cats.findIndex((c, k) => !sh[k] && s.at[k] !== want[k]); if (i < 0) return check(); return tap('cell', i + '-' + (want[i] > 0 ? want[i] : 1)); }
     case 'organizer': { if (OBK.ready(d, s)) return check(); const sh = {}; (d.show || []).forEach(i => { sh[i] = 1; });
       const i = s.at.findIndex((j, k) => j < 0 && !sh[k]), F = OBK.types.organizer.fits;
       if (s.sel < 0 || !F(d, s, s.sel, i)) return tap('card', s.pool.findIndex((x, jj) => !s.used[jj] && F(d, s, jj, i))); return tap('slot', i); }
@@ -63,6 +67,20 @@ function obkStep(wrong) {
       if (s.sel !== j) return tap('lab', j); if (w) { const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); if (o >= 0) return tap('spot', o); } return tap('spot', i); }
     case 'map': { const st = d.steps[s.k]; if (!st) return 'map has no step left'; if (w) { const o = [...document.querySelectorAll('.cka-pin[data-obk=place]')].map(x => x.dataset.k).find(k => k !== st.tap); if (o) return tap('place', o); }
       return tap('place', st.tap); }
+    /* barmodel (src/CoreKitActs.html, KIT-WISHLIST line 6): pick the shape, place the numbers, pick the sign, type the answer, Check */
+    case 'barmodel': { const T = OBK.types.barmodel, P = { join: ['part', 'part2', 'whole'], compare: ['big', 'small', 'diff'], times: ['small', 'times', 'big'] }[d.shape];
+      if (s.step === 'shape') return tap('shape', w ? (d.choose || ['join', 'compare', 'times']).find(x => x !== d.shape) : d.shape);
+      if (s.step === 'place') { const p = P.find(q => s.at[q] == null), want = q => q === d.ask ? '?' : String(d.vals[q]);
+        const ok = (x, q) => d.shape === 'join' && (q === 'part' || q === 'part2') ? (x === want('part') || x === want('part2')) : x === want(q);
+        if (s.sel < 0) { const j = s.pool.findIndex((x, jj) => !s.usedJ[jj] && (w ? !ok(x, p) : ok(x, p))); return tap('tile', j >= 0 ? j : s.pool.findIndex((x, jj) => !s.usedJ[jj] && ok(x, p))); }
+        if (!ok(s.pool[s.sel], p)) return tap('tile', s.sel);   /* a wrong pick stays picked after a miss: let it go first */
+        return tap('slot', p); }
+      const op = { join: d.ask === 'whole' ? '+' : '−', compare: d.ask === 'big' ? '+' : '−', times: d.ask === 'big' ? '×' : '÷' }[d.shape];
+      if (!s.op) return tap('op', w ? ['+', '−', '×', '÷'].find(o => o !== op) : op);
+      const v = Object.assign({}, d.vals); { const a = d.ask; if (d.shape === 'join') v[a] = a === 'whole' ? v.part + v.part2 : v.whole - (a === 'part' ? v.part2 : v.part); else if (d.shape === 'compare') v[a] = a === 'big' ? v.small + v.diff : a === 'small' ? v.big - v.diff : v.big - v.small; else v[a] = a === 'big' ? v.small * v.times : a === 'small' ? v.big / v.times : v.big / v.small; }
+      const ans = String(w ? v[d.ask] + 1 : v[d.ask]);
+      if (s.typed !== ans) { if (s.typed && !ans.startsWith(s.typed)) return tap('key', 'del'); return tap('key', ans[s.typed.length]); }
+      return check(); }
     /* the two Reader kinds (src/CoreKitActs.html): the book opens over the lesson; read every page to the end, or tap the proof sentence */
     case 'read': case 'proof': { const R = window.TLCORE && TLCORE.reader, cr = document.getElementById('crd'), cq = sel => cr && cr.querySelector(sel);
       if (R && R.isOpen() && cr) { const st = R.state();
@@ -87,6 +105,7 @@ async function oneBiteSetup(worker) {
     if (!worker) ids.forEach(id => { const b = ONE_BITE[id], m = s => o.bad.push(id + ': ' + s);
       if (!has(id)) m('is not a real lesson id');
       (function walk(x, k) { if (!x || typeof x !== 'object') return; if (k === 'm' && x.type === 'organizer') { const e = window.TLCORE && TLCORE.orgErr ? TLCORE.orgErr(x) : 'the organizer picture kit did not load'; if (e) m('organizer picture: ' + e); return; }
+        if (k === 'm' && x.type === 'graph') { const e = window.TLCORE && TLCORE.graphErr ? TLCORE.graphErr(x) : 'the graph picture kit did not load'; if (e) m('graph picture: ' + e); return; }
         Object.keys(x).forEach(kk => walk(x[kk], kk)); })(b, '');   /* a chart drawn as a picture (m:{type:'organizer'}) with bad data is refused and named, never shipped blank */
       if (!/^(K1|B23|E45|M68)$/.test(b.band || '')) m('band must be K1, B23, E45 or M68');
       if (b.hook || b.learn || b.play) { o.nfBites = (o.nfBites || 0) + 1;   /* NEW LESSONS (HoS 2026-11-27): hook + learn + play; the quality gate (obquality.js) checks the teaching rules */
