@@ -703,14 +703,15 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
   function R3(D, w) { return { t: 'Read it *3 times*: listen, read along, then alone.', act: D[0] }; }
 
   NL('READ.FLU.L06.11', function (b, D, Y) {
-    b.hook = { kind: 'challenge', pic: '✉️', t: 'One sentence in the letter has twenty-eight words.', q: 'How do good readers read a long sentence?',
+    b.hook = { kind: 'challenge', pic: '✉️', t: 'One sentence in the letter has more than forty words.', q: 'How do good readers read a long sentence?',
       o: ['All in one breath', 'In phrases, at the commas', 'One word at a time'], pay: 'In *phrases*! Each *comma* is a little *pause*.' };
     b.learn = [R3(D),
       { t: 'A long sentence is a chain of *phrases*.', act: D[1] },
       { t: '*Commas* mark the *little pauses*.', act: { type: 'evidence', q: 'Where is the first little pause?', p: ['Your letter came on Tuesday,', 'with a stamp of a tall ship on it,', 'and I read it out loud three times.'], a: 0, look: 'the first comma',
         say: 'Tap the phrase that ends at the *first comma*.', how: 'Find the first *comma*. Pause there a little.' } },
-      { who: { q: 'How do you read this *list*: "once to your father, once to your sisters, and once more to myself"?', o: [['Avi', 'Rush it in one breath'], ['Moshe', 'The same small pause after each part']], a: 1,
+      { who: { q: 'How do you read this *list*: "that Baltimore is cold, that the snow comes up to your knees"?', o: [['Avi', 'Rush it in one breath'], ['Moshe', 'The same small pause after each part']], a: 1,
         why: 'Each part of a *list* gets the *same* small pause.' } }];
+    D[1].say = 'Build the sentence in phrases. Watch for the broken phrase.';
     Y[0].mis = true; Y[0].bins = ['Good phrase', 'Mistake: broken phrase']; Y[0].say = 'Mistake Detective: good phrase, or broken phrase?';
     Y[0].why = { q: 'Why is "of a tall" broken?', o: ['It stops in the middle of an idea', 'It is too short to read', 'It has no comma'], a: 'It stops in the middle of an idea' };
     Y[1].why = { q: 'How did you spot the list?', o: ['The same kind of part repeats, with commas', 'It is the longest line', 'It is the first line'], a: 'The same kind of part repeats, with commas' };
@@ -723,13 +724,14 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
     b.hook = { kind: 'riddle', pic: '🎭', t: 'I sit in front of every line. I am never read out loud.', q: 'What am I?',
       o: ['The name tag', 'The narrator', 'The title'], pay: 'The *name tag*! It tells *who* talks. It stays *silent*.' };
     Y[0].say = 'Match each part to its *voice*.'; Y[0].how = 'The *narrator* is calm. Each person sounds like *himself*.';
+    D[1].say = 'Read it out loud, or not?'; delete D[1].mis;
     b.learn = [R3(D),
       { t: '*Name tags* stay silent. Read only the *words*.', act: D[1] },
       { t: 'Each part gets its own *voice*.', act: Y[0] },
       { who: { q: 'NARRATOR: The lock gives a rusty little crunch. Who *reads* this line?', o: [['Shloimy', 'Yehuda, in an excited voice'], ['Ari', 'The narrator, in a calm voice']], a: 1,
         why: 'Lines after *NARRATOR* get the calm *storyteller* voice.' } }];
     b.play = [
-      { type: 'sort', mis: true, bins: ['Good play reading', 'Mistake'], cards: [['Skips the name tags', 0], ['Calm voice for the narrator', 0], ['Reads "YEHUDA:" out loud', 1], ['Every part in the same voice', 1]],
+      { type: 'sort', mis: true, bins: ['Good play reading', 'Mistake'], cards: [['Skips the name tags', 0], ['Calm voice for the narrator', 0], ['Reads the narrator in Yehuda\'s excited voice', 1], ['Every part in the same voice', 1]],
         say: 'Mistake Detective: good play reading, or mistake?', how: 'Tags stay *silent*. Each part gets its *own voice*.',
         why: { q: 'Why is "every part in the same voice" a mistake?', o: ['The listener loses who is talking', 'It is too loud', 'Plays have no narrator'], a: 'The listener loses who is talking' } },
       Y[1], Y[3], Y[2],
@@ -739,13 +741,13 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
     b.done = '*Name tags* stay silent. The narrator is *calm*. Each part gets its *own voice*.'; });
 
   NL('READ.FLU.L06.13', function (b, D, Y) {
-    b.hook = { kind: 'guess', pic: '🗺️', t: 'A speaker says: "I have three tips for you."', q: 'How many number words will you hear?',
-      o: ['One', 'Three', 'None'], pay: '*Three*: First, Second, Third. *Number words* start new points.' };
+    b.hook = { kind: 'guess', pic: '🗺️', t: 'Avrumi\'s talk has five tips.', q: 'How can listeners tell when a new tip starts?',
+      o: ['A number word, like First', 'A louder voice', 'A new page'], pay: 'A *number word*: First, Second, Third. Pause before each new *point*.' };
     b.learn = [R3(D),
       { t: '*Number words* start a new *point*. Pause before them.', act: Y[0] },
       { t: '*Stress* the word that matters most.', act: D[1] },
-      { who: { q: '"The map was not made in Baltimore." Which word gets the *stress*?', o: [['Eli', 'made'], ['Dovi', 'not']], a: 1,
-        why: '*Not* flips the meaning. Lean on it.' } }];
+      { who: { q: '"This old map shows just one street." Which word gets the *stress*?', o: [['Eli', 'map'], ['Dovi', 'just']], a: 1,
+        why: '*Just* makes it surprising. Lean on it.' } }];
     Y[1].why = { q: 'Why is "every word just as loud" a mistake?', o: ['The key words get lost', 'It is too quiet', 'Talks have no key words'], a: 'The key words get lost' };
     b.play = [Y[1], Y[2], Y[4], Y[3],
       { type: 'evidence', q: 'New talk! Where does the second point start?', p: ['Good afternoon, everyone.', 'I will tell you two things about owls.', 'First, owls hunt at night.', 'Second, they can turn their heads very far.'], a: 3, look: 'the number word Second',
@@ -754,17 +756,18 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
     b.done = '*Number words* start new points. Pause before each, and *stress* the key word.'; });
 
   NL('READ.FLU.L06.14', function (b, D, Y) {
-    b.hook = { kind: 'notice', pic: '🏠', t: 'In the attic poem, line one ends with "stacked and old,"',
-      q: 'What do you notice at the end of line one?', o: ['A comma: the thought goes on', 'A period: stop hard', 'A question mark'],
+    b.hook = { kind: 'notice', pic: '🏠', t: 'In the attic poem, line three ends with "stacked and old,"',
+      q: 'What do you notice at the end of line three?', o: ['A comma: the thought goes on', 'A period: stop hard', 'A question mark'],
       pay: 'A *comma*! The thought *keeps going*. Don\'t stop hard at every line end.' };
     b.learn = [R3(D),
       { t: 'No *period* at the line end? *Keep going*.', act: D[1] },
       { t: 'An *end mark* means the *thought* is over.', act: { type: 'sort', bins: ['Keep going', 'Stop: the thought is over'],
-        cards: [['...stacked and old,', 0], ['...no one told.', 1], ['Zeidy says the attic keeps', 0], ['...every Chanukah\'s small flame.', 1]],
+        cards: [['...here a hatbox, round and blue,', 0], ['...no one told.', 1], ['Zeidy says the attic keeps', 0], ['...every Chanukah\'s small flame.', 1]],
         say: 'At this line end: *keep going*, or *stop*?', how: 'Look at the last mark. A *period* ends the thought.' } },
       { who: { q: '"I climbed the stairs / to Zeidy\'s door." How many *sentences*?', o: [['Yitzy', 'Two: there are two lines'], ['Gedalia', 'One: there is one period']], a: 1,
         why: 'Count *end marks*, not *lines*.' } }];
     Y[2].mis = true; Y[2].bins = ['Smooth poem reading', 'Mistake: sing-song']; Y[2].say = 'Mistake Detective: smooth reading, or sing-song?';
+    Y[2].cards = Y[2].cards.map(function (c) { return c[0] === 'Bangs the beat like a drum' ? ['Stops hard at every line end', 1] : c; });
     Y[2].why = { q: 'Why is banging every rhyme word a mistake?', o: ['It hides what the words mean', 'Rhymes should be quiet', 'Poems have no beat'], a: 'It hides what the words mean' };
     b.play = [Y[2],
       { type: 'evidence', q: 'New poem! Which line ends the thought?', p: ['The wind came whistling down the lane,', 'it rattled every windowpane,', 'and then it stopped.'], a: 2, look: 'the period',
@@ -782,8 +785,9 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
       { who: { q: '"And I want you to remember: one more." How do you read the *end*?', o: [['Avi', 'Fast, to finish quickly'], ['Shimmy', 'Slow and strong: it is the message']], a: 1,
         why: 'The *message* is the big idea. Read it *slow and strong*.' } }];
     Y[1].why = { q: 'Why is reading the message fast a mistake?', o: ['A rushed message is a lost message', 'It is too short', 'Jokes need speed'], a: 'A rushed message is a lost message' };
+    Y[1].cards = Y[1].cards.map(function (c) { return c[0] === 'Never looks up at the listeners' ? ['Rushes "Always, one more."', 1] : c; });
     b.play = [Y[1], D[1], Y[2], Y[0]];
-    b.done = 'Every night, (pause) *one more*. Slow down, and let the *message* sink in.'; });
+    b.done = 'Every night... *one more*. Slow down, and let the *message* sink in.'; });
 
   NL('READ.FLU.L06.16', function (b, D, Y) {
     b.hook = { kind: 'story', pic: '🔬', t: 'Dovid built a machine. It worked perfectly. Then it flooded the kitchen.',
@@ -797,7 +801,7 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
     Y[0].why = { q: 'Why is laughing before the joke ends a mistake?', o: ['It gives the joke away', 'It is too quiet', 'Letters are never funny'], a: 'It gives the joke away' };
     Y[4].why = { q: 'Why pause before "but"?', o: ['It gets the listener ready for a turn', 'It is a long word', 'It ends the letter'], a: 'It gets the listener ready for a turn' };
     b.play = [D[1], Y[0], Y[4], Y[2],
-      { type: 'evidence', q: 'New letter! Which line is the surprise?', p: ['I baked a cake for Mommy.', 'I followed every step.', 'It rose up tall and golden.', 'Then the dog ate it.'], a: 3, look: 'the line that turns things around',
+      { type: 'evidence', q: 'New letter! Which line is the surprise?', p: ['I painted Zeidy\'s fence.', 'I used two coats.', 'It dried shiny and white.', 'Then the rain splashed mud on it.'], a: 3, look: 'the line that turns things around',
         say: 'New letter! Tap the *surprise* line.', how: 'Which line *turns* things around? Pause before it.' }];
     b.done = 'Pause before the *surprise*. Short lines, short stops. Say the joke *plainly*.'; });
 
@@ -820,6 +824,7 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
   NL('READ.FLU.L06.18', function (b, D, Y) {
     b.hook = { kind: 'predict', pic: '🗼', t: 'Tzvi Hirsch is quick. Binyamin is careful. Binyamin\'s line is "Wait."',
       q: 'How will Binyamin say it?', o: ['Fast and bouncy', 'Calm, with a pause', 'As a shout'], pay: '*Calm*, with a pause! The *voice* shows who the boy *is*.' };
+    D[1].say = 'Right voice, or wrong voice?'; delete D[1].mis;
     b.learn = [R3(D),
       { t: 'Ask: who is talking, and what is he *like*?', act: Y[1] },
       { t: 'The *voice* must match the *boy*.', act: D[1] },
@@ -843,6 +848,7 @@ c45f_lion: { title: "A Letter with a Lion Stamp", text: "Your letter came on Tue
         say: 'Put the fix-it steps in *order*.', how: 'First *notice*, then go back, then *fix* and reread.' } },
       { who: { q: 'A boy reads "He walks home" for "He walked home." Does it *matter*?', o: [['Avi', 'No, it is close enough'], ['Ari', 'Yes, it changes when it happened']], a: 1,
         why: 'One small *slip* can change the *meaning*. Fix it.' } }];
+    D[1].why = { q: 'How do you know?', o: ['Only shrugged makes sense here', 'It is the longest word', 'It starts with sh'], a: 'Only shrugged makes sense here' };
     b.play = [D[1], Y[1], Y[4], Y[2], Y[3]];
     b.done = 'Moishe should *go back*. Ask: does it *make sense*? Fix it, then *reread*.'; });
 
