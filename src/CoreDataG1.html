@@ -54,13 +54,13 @@
       { type: 'dictation', hear: 'The bus was late, so Eli sang.', w: ['The bus', 'was late,', 'so', 'Eli sang.'], extra: ['because', 'was late'],
         say: 'Listen. Build the sentence you hear.', how: 'Each part is a whole thought: who and what he did. A *comma* comes before *so*.' },
       { type: 'write', q: 'Finish it. What happened next?', p: ['The next day, Eli ran to the stop.', 'The bus drove away!'], start: 'Eli missed the bus, so',
-        keys: [{ w: ['Abba', 'Ima', 'mother', 'father', 'drove', 'drive', 'car', 'ride', 'walked', 'walk', 'ran home', 'waited', 'wait', 'next bus', 'home', 'school', 'called', 'taxi', 'yeshiva', 'stayed', 'umbrella', 'wet', 'late', 'Zeidy', 'took', 'soaked', 'davening', 'cried', 'sad', 'upset'], neg: false, tip: 'Tell what Eli did next, or who helped him.' }],
-        traps: [{ w: ['because'], tip: 'Because tells why. After so, tell what happened next.' }], min: 3, max: 12, caps: true,
+        keys: [{ w: ['Abba', 'Ima', 'mother', 'father', 'drove', 'drive', 'car', 'ride', 'walked', 'walk', 'ran home', 'waited', 'wait', 'next bus', 'home', 'school', 'called', 'taxi', 'yeshiva', 'stayed', 'umbrella', 'wet', 'late', 'Zeidy', 'took', 'soaked', 'davening', 'cried', 'sad', 'upset', 'went', 'back', 'house', 'inside', 'bad', 'after', 'felt'], neg: false, tip: 'Tell what Eli did next, or who helped him.' }],
+        min: 2, max: 12, caps: true,
         bank: ['he', 'walked', 'Abba', 'drove', 'him', 'waited', 'for', 'the', 'next', 'bus'], model: 'Eli missed the bus, so Abba drove him to school.',
         say: 'Write what happened next, after *so*.', how: 'After *so*, tell the *result*: who did what next.' }],
     done: 'Eli\'s sentence went three ways! *Because* = why, *but* = a change, *so* = the result.' });
   NL('LANG.SENT.L03.03', { style: 'build', today: 'Grow a small sentence: add when and where',
-    hook: { kind: 'notice', pic: '🌱', t: 'Dovid wrote a sentence. It is very small.', m: { type: 'tiles', w: ['Dovid', 'makes the challah.'] },
+    hook: { kind: 'notice', pic: '🌱', t: 'Dovid wrote: “Dovid makes the challah.” That is all!',
       q: 'What does a reader want to know?', pay: 'A reader asks *when*? and *where*?' },
     learn: [
       { t: 'A *kernel* is a tiny seed 🌱. A tiny sentence is a kernel too.', m: { type: 'organizer', shape: 'compare', cols: ['Who', 'Did what'], rows: [''], cards: ['Dovid', 'makes the challah.'] } },
@@ -78,7 +78,7 @@
       { type: 'storymap', q: 'Ari built a birdhouse in the yard on Sunday.', slots: ['Who', 'Did what', 'Where', 'When'], cards: ['Ari', 'built a birdhouse', 'in the yard', 'on Sunday'], extra: ['in the morning', 'in the garden'],
         say: 'Take it apart. Put each part in its box.', how: 'Read the sentence. Only its own parts go in the boxes.' },
       { type: 'write', q: 'Grow “Tzvi kicks his ball.” Add when and where.', pic: '⚽', p: ['🍂 Leaves are falling.', '🌳 Tzvi is at the park.'],
-        keys: [{ w: ['Tzvi'], tip: 'Keep the kernel: who?' }, { w: ['kicks', 'kicked', 'kick'], tip: 'Keep the kernel: what does Tzvi do?' }, { w: ['park', 'yard', 'field', 'garden', 'street', 'grass', 'outside', 'school', 'leaves', 'trees'], tip: 'Add where: a place you can go.' }, { w: ['fall', 'autumn', 'morning', 'afternoon', 'evening', 'night', 'today', 'yesterday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos', 'after school', 'after lunch', 'recess', 'summer', 'winter', 'spring', 'noon'], tip: 'Add when: a time, like a day or a season.' }],
+        keys: [{ w: ['Tzvi'], tip: 'Keep the kernel: who?' }, { w: ['kicks', 'kicked', 'kick'], tip: 'Keep the kernel: what does Tzvi do?' }, { w: ['park', 'yard', 'field', 'garden', 'street', 'grass', 'outside', 'school', 'playground'], tip: 'Add where: a place you can go.' }, { w: ['fall', 'autumn', 'morning', 'afternoon', 'evening', 'night', 'today', 'yesterday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Shabbos', 'after school', 'after lunch', 'recess', 'summer', 'winter', 'spring', 'noon', 'windy', 'day'], tip: 'Add when: a time, like a day or a season.' }],
         min: 5, max: 14, caps: true, model: 'Tzvi kicks his ball at the park in the fall.',
         say: 'Write the grown sentence.', how: 'Start with the *kernel*. Then add *where* and *when*.' }],
     done: 'Dovid\'s small sentence grew! Keep the *kernel*, then add *when* and *where*.' });
@@ -88,10 +88,10 @@
     learn: [
       { t: 'The *when part* tells the time.', act: { type: 'findall', q: 'Refael wrote: We danced after supper.', grid: ['We', 'danced', 'after', 'supper.'], find: ['after', 'supper.'], findSay: 'when word',
           say: 'Tap the words that tell *when*.', how: 'Ask: *when* did we dance? Tap those words.' } },
-      { t: 'Move it to the *front*. Put a *comma* after it. The new first word gets a capital. Names stay big too.', m: { type: 'tiles', w: ['After supper,', 'we', 'danced.'], hi: [0] } },
-      { t: 'Same *meaning*, new start. Build it.', act: { type: 'dictation', q: 'Refael wrote: We swept before the siyum.', hear: 'Before the siyum, we swept.', w: ['Before', 'the', 'siyum,', 'we', 'swept.'], extra: ['siyum'],
+      { t: 'Move it to the *front*. Put a *comma* after it.', m: { type: 'tiles', w: ['After supper,', 'we', 'danced.'], hi: [0] } },
+      { t: 'The new first word gets a *capital*. Names keep theirs.', act: { type: 'dictation', q: 'Refael wrote: We swept before the siyum.', hear: 'Before the siyum, we swept.', w: ['Before', 'the', 'siyum,', 'we', 'swept.'], extra: ['siyum'],
           say: 'Listen. Build it with the *comma*.', how: 'The when part first, then a *comma*. Then the rest.' } },
-      { t: 'Sing the *when part* rule.', m: { type: 'chant', lines: ['Find the when part, bring it to the front,', 'put a comma, then go on!'] } }],
+      { t: 'Act out the *switch* with your fists.', m: { type: 'move', t: 'Left fist: “we ate.” Right fist: “after Maariv.” Swing the right fist to the front. Clap once for the comma!' } }],
     play: [
       { type: 'organizer', shape: 'compare', cols: ['When part at the end', 'When part in front'], rows: ['🎵 Singing', '📖 Reading'], cards: ['We sang at night.', 'At night, we sang.', 'Nachum read after lunch.', 'After lunch, Nachum read.'], extra: ['At night we, sang.'],
         say: 'Fill the chart. Same meaning goes in one row.', how: 'Find the when part. Is it at the *end* or in *front*?' },

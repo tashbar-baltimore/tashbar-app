@@ -73,3 +73,22 @@ Copied to `docs/visual-plans/LANG.SENT.L03.md` with the first batch. Sentence le
 
 ## Fresh plan reviewer's verdict
 Round 1 (fresh agent, 2026-11-29): **not ready**. Scores .02 / .03 / .04: goal 4/4/5, method 4/4/4, progression 4/4/4, thinking 3/3/3, mistakes 3/4/4, age and words 3/3/4, taught then asked 5/4/4, correct 1/3/1, warm 5/5/4, variety and making 4/4/4, visuals 3/4/3, fun 3/3/3. Required points: .02 write refused fair results and its bank printed the model; web and chain boxes said Main idea / Detail / Cause / Effect; .03 "kneads" before the picture and the kernel shown two ways; .04 the write would not load ("will"), and its tense fought the setting. All fixed (list above). Its suggested points were taken too (extra "late", decoys in the storymap and the chart, the dictation shows the sentence before). Not taken: "every lesson ends with write and has a move as learn 4" stays on purpose (the you-do; A8 prefers a move), and the three write screens and three moves each look and work differently. Checked by the lesson reviewer next (A9: no second plan review, since the fixes were in the built data).
+
+## Lesson reviews (A9: 3 rounds, each a new fresh agent)
+| Point | R1 .02/.03/.04 | R2 .02/.03/.04 | R3 .02/.03/.04 |
+|---|---|---|---|
+| 1 Goal | 4/4/5 | 4/4/5 | 4/4/4 |
+| 2 Method | 4/4/4 | 4/4/4 | 4/4/3 |
+| 3 Progression | 4/3/4 | 4/4/4 | 4/4/4 |
+| 4 Thinking | 3/2/3 | 4/3/3 | 4/3/3 |
+| 5 Mistakes used well | 2/3/3 | 3/3/4 | 3/4/4 |
+| 6 Age, words, supports | 3/3/4 | 4/3/4 | 4/4/4 |
+| 7 Taught then asked | 4/3/4 | 4/4/3 | 4/4/4 |
+| 8 Correct and clear | 2/3/3 | 2/3/1 | 3/3/4 |
+| 9 Warm | 5/5/4 | 5/5/4 | 5/4/4 |
+| 10 Variety, real making | 4/4/4 | 4/4/4 | 4/4/2 |
+| 11 Visuals | 3/3/3 | 3/4/3 | 3/5/2 |
+| Fun | 3/3/3 | 3/3/3 | 4/4/3 |
+Each round's required points were fixed (write screens: every key and trap re-run through the real kit, 60+ boy answers; organizer box names in kid words; decoys; names and settings after the bored-boy test). After round 3: write keys widened again (.02 "he walked.", "he went back inside"; .03 "at the playground", "on a windy day"; "when the leaves fall" no longer counts as a place), the .02 "because" trap removed (the kit splits clauses at because, so it never fired), .04's chant replaced by a move he acts out (A8: the chant only repeated the card), .04 learn 2 split (capital rule on learn 3), .03 hook has no tile model (it looked like .04's).
+Not changed, on purpose: .04 dictation and tiles are two different kinds (dictation is a real making kind in A4; tiles once); the shared label layout puts the photo under the label list on a Chromebook (he scrolls to the pins; a kit layout question, not this lesson's); the write kit matches words without case, so a capital "We" after the comma is shown only by the side-by-side with the model.
+Still at 3 after round 3 (so the pull request carries the label hold, A9): thinking (.03, .04), mistakes used well (.02), correct and clear (.02, .03: soft points in open writing), method (.04), visuals (.02); .04 variety and visuals scored 2 in round 3 before the chant and hook fixes.
