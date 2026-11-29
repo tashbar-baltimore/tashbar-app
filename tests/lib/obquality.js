@@ -108,7 +108,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (R2_CAPPED.some(k => all.filter(a => ty(a) === k).length > 1)) v.push('capped');
         const shown = seenText([h, L, Y]);
         if (!/^COMP\./.test(id) && (shown.match(GIMMICK) || []).length > 2) v.push('gimmick');
-        if ((b.band === 'K1' || b.band === 'B23') && KIDWORDS.test(shown)) v.push('words');
+        if ((b.band === 'K1' || b.band === 'B23') && KIDWORDS.test(shown.replace(/"[a-z]+:[a-z0-9#._-]+"/gi, '""'))   /* picture names ("shape:tri") are not words he reads */) v.push('words');
         if (all.some(a => { const w = S(a && a.say).replace(/\*/g, '').trim(); return !NOW_VERB.test(w) || /\?\s*$/.test(w); })) v.push('nowline');
         const set2 = id.replace(/\.\d+$/, ''); (r2Sets[set2] = r2Sets[set2] || []).push(id); }
       const set = id.replace(/\.\d+$/, ''); (nfSets[set] = nfSets[set] || []).push(id);
