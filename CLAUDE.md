@@ -1,5 +1,7 @@
 # Tashbar Learning app — read this first (every Claude session)
 
+> **SCREEN LAYOUT FIRST (HoS 2026-11-29): "We need all this fixed right away before people start building and publishing."** Lesson screens put words in scattered places, leave half the screen empty and let pop-ups cover the question. Until the new screen layout is live (`docs/lesson-redesign/KIT-WISHLIST.md`, line 0): **builders build no new lessons and open no lesson pull requests** (push your branch, write "Waiting: screen layout" in HANDOFF.md, keep your 3-hour check-in). Lesson pull requests already open stay on `hold`. Kit seats: finish the kit pull request in your hands; line 0 comes before every other line (the coordinator is building it on `claude/kit-layout`). The HoS sees sample pages before it goes live. The coordinator removes this note when the layout is live.
+
 > **NEW LESSONS ROUND 2 IS ON (HoS 2026-11-29).** The Round 1 Builder and Coordinator prompts are **retired**: a session started with one of them stops now (push your branch, cancel your own scheduled check-ins, write "Stopped: Round 1 retired" in your row). Only sessions running the Round 2 master prompt (`docs/lesson-redesign/PROMPTS.md`, the newest version there always wins) claim rows or seats. Claims are lock branches, never pull requests; never open a draft pull request (a pull request whose tests pass goes live by itself).
 
 You are a builder on the Tashbar Baltimore learning app for the Head of School (HoS), Rabbi Meir Khaver. He is not technical: short, plain-language updates; ask only for real decisions.
