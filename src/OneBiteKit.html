@@ -44,6 +44,7 @@ function pic(x){ x=x==null||x===''?'⭐':S(x);
     return '<svg class="obk-pie" viewBox="-50 -50 100 100" role="img" aria-label="a pizza cut into '+d+' equal slices'+(a?', '+a+' colored':'')+'">'+g+'</svg>'; }
   m=/^shape:([A-Za-z]+)([#!]?)$/.exec(x);
   if(m&&SHAPES[m[1]]) return shapeSvg(m[1],m[2]);
+  if(x==='draw:trike') return TRIKE;
   m=/^grid:([1-6])x([1-6])$/.exec(x);
   if(m) return gridSvg(+m[1],+m[2]);
   if(/^art:/.test(x)&&window.KMG&&KMG.ART){ const f=KMG.ART[x.slice(4)]; if(typeof f==='function') try{ return '<span class="obk-art">'+f()+'</span>'; }catch(e){} return '⭐'; }
@@ -70,6 +71,11 @@ function shapeSvg(name,mark){ const P=SHAPES[name], n=P.length, f=v=>(+v).toFixe
   if(mark==='#') for(let i=0;i<n;i++){ const s=side(i), cx=s.mx*1.32, cy=s.my*1.32; g+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="8.5" fill="#fff" stroke="#1F2A44" stroke-width="2"/><text x="'+f(cx)+'" y="'+f(cy+4.5)+'" font-size="13" font-weight="800" text-anchor="middle" fill="#1F2A44">'+(i+1)+'</text>'; }
   P.forEach(p=>{ g+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="4.5" fill="#1F2A44"/>'; });
   return '<svg class="obk-shape" width="1.7em" height="1.7em" viewBox="-62 -62 124 124" role="img" aria-label="a shape">'+g+'</svg>'; }
+/* draw:trike = a tricycle with its 3 wheels plain to count (a THINK picture for the "tri" code). */
+const TRIKE='<svg class="obk-shape" width="1.7em" height="1.7em" viewBox="0 0 120 100" role="img" aria-label="a tricycle">'+
+  '<path d="M21 79 L62 40 L92 72 M62 40 L74 22 M66 22 L84 22 M21 79 L50 79" fill="none" stroke="#E8433A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<rect x="50" y="34" width="22" height="7" rx="3" fill="#1F2A44"/>'+
+  [[92,72,20],[21,79,12],[50,79,12]].map(w=>'<circle cx="'+w[0]+'" cy="'+w[1]+'" r="'+w[2]+'" fill="#fff" stroke="#1F2A44" stroke-width="5"/><circle cx="'+w[0]+'" cy="'+w[1]+'" r="3" fill="#1F2A44"/>').join('')+'</svg>';
 function gridSvg(r,c){ const s=20, cols=['#FF8A3D','#3B8FE8','#4CB944','#9B5DE5','#FFC940','#E8433A']; let g='';
   for(let i=0;i<r;i++) for(let j=0;j<c;j++) g+='<rect x="'+(2+j*s)+'" y="'+(2+i*s)+'" width="'+s+'" height="'+s+'" fill="'+cols[i]+'" stroke="#1F2A44" stroke-width="1.5"/>';
   g+='<rect x="2" y="2" width="'+(c*s)+'" height="'+(r*s)+'" fill="none" stroke="#1F2A44" stroke-width="3.5"/>';

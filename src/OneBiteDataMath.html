@@ -590,21 +590,21 @@ K('MATH.GEO.L03.01',[
   {type:'hop', start:0, add:20, unit:5, from:0, to:25, q:'4 rows and 5 columns of squares', say:'Challenge! 4 rows, 5 squares in each. Hop by 5s.', how:'Each row has 5 squares. Hop once per row: 5, 10, 15, 20.'}]);
 /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-MATH.GEO.md: drawn shapes (shape:) and grids (grid:) from OBK.pic. */
 N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by their sides; count rows and columns',
-  hook:{ kind:'secret', t:'A *tri*cycle. A *tri*pod. *Tri* is a *secret code*!', q:'How many does *tri* mean?', o:['2','3','4'],
+  hook:{ kind:'secret', pic:'draw:trike', t:'Look at the *tri*cycle. *Tri* is a *secret code*!', q:'What number does *tri* mean?', o:['2','3','4'],
     pay:'*Tri* means 3. A *tri*angle has 3 sides!' },
   learn:[
     { t:'A *side* is straight. A *corner* is where sides meet.', m:{type:'kpic', p:['shape:tri','shape:pent']},
       act:{type:'storymap', slots:['Triangle: sides','Triangle: corners','Pentagon: sides','Pentagon: corners'], cards:['3','3','5','5'], extra:['4'], say:'Count the *sides*. Then count the *corners*.', how:'Each corner has a dot. Go around once. Count sides, then dots.'} },
     { t:'Sides and corners: always the *same number*! The *name* tells it.', m:{type:'chant', lines:['Tri is 3: a triangle!','Quad is 4: a quadrilateral!','Penta 5: a pentagon! Hexa 6: a hexagon!','Gon means corners. Count, then name!']} },
     { t:'A *square* needs 4 *equal sides* and 4 *square corners*.', m:{type:'kpic', p:['shape:sq!']},
-      act:{type:'sort', bins:['Square','Not a square'], cards:[['shape:sqs!',0],['shape:rect!',1],['shape:sqt!',0],['shape:rhomb!',1]], say:'Check *both* rules. Is it a square?', how:'Same tick marks? *Equal sides*. Little boxes? *Square corners*. It needs both.'} },
+      act:{type:'sort', bins:['Square','Not a square'], cards:[['shape:sqs!',0],['shape:rect!',1],['shape:sqt!',0],['shape:rhomb!',1]], say:'Check *both* rules. Is it a square?', how:'All 4 sides have the *same* tick mark? *Equal sides*. Little boxes? *Square corners*. It needs both.'} },
     { t:'*Rows* go across. *Columns* go up and down.', m:{type:'kpic', p:['grid:3x4']},
       act:{type:'tiles', q:'3 rows, 4 columns', w:['4','+ 4','+ 4','= 12'], extra:['+ 3','= 7'], say:'Build the sum *row by row*.', how:'Each *row* has 4 squares. Add 4 once for each row.'} } ],
   play:[
     {type:'findall', grid:['shape:sq','shape:pent','shape:rect','shape:tri','shape:rhomb','shape:hex','shape:trap','shape:house','shape:kite','shape:quad'], find:['shape:sq','shape:rect','shape:rhomb','shape:trap','shape:kite','shape:quad'], findSay:'quadrilateral', say:'Find every *quadrilateral*. Check each one.', how:'*Quad* means 4. Squares and long rectangles count. Exactly 4 sides? Tap it.'},
     {type:'parts', pic:'shape:house', q:'What is this shape called?', parts:['penta','gon'], extra:['hexa','quad'], roles:['part','part'], mean:'a shape with 5 sides', say:'Snap the number *code* onto gon.', how:'Go around the house once. Which code means that number? Then add gon.'},
     {type:'order', pic:'shape:hexL', q:'Name this shape like a math expert.', steps:['Put a finger on one corner.','Go around and count each side.','Back at the start: 6 sides in all.','Hexa means 6: a hexagon!'], extra:['Back at the start: 5 sides in all.','Penta means 5: a pentagon!'], say:'Put the expert\'s steps in *order*.', how:'Start at a corner. Go all the way around. Count every side, even inside the bend.'},
-    {type:'hop', pic:'grid:2x3', q:'Mendy\'s Shabbos tray: 2 rows, 3 columns of rolls.', start:0, add:6, unit:3, from:0, to:12, land:true, say:'Skip count the *rows*. How many rolls on the tray?', how:'3 columns means 3 rolls in each row. Skip count by 3s.'},
+    {type:'hop', pic:'grid:2x3', q:'Mendy\'s Shabbos tray: 2 rows, 3 columns of rolls.', start:0, add:6, unit:3, from:0, to:12, land:true, say:'Count by 3s, once for each *row*. How many rolls?', how:'3 columns means 3 rolls in each row. Skip count by 3s.'},
     {type:'storymap', pic:'grid:3x5', q:'Avraham\'s pictures on the sukkah wall. Look closely!', slots:['In each row','Rows','Pictures in all'], cards:['5','3','15'], extra:['8','10'], say:'Read the picture. Fill in each box.', how:'Count across for one row. Count the rows. Then add one row at a time.'} ],
   done:'You name shapes by *sides* and count *rows* of squares.' });
 
