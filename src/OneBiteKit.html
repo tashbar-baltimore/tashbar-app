@@ -332,7 +332,7 @@ const OBK=window.OBK={
     if(d.why&&(!d.why.q||!isArr(d.why.o)||d.why.o.map(S).indexOf(S(d.why.a))<0)) return d.type+': why needs q, o and a (a is one of o)';
     return ''; },
   init(d,c){ const s=ty(d).init(d,c||{}); return Object.assign(s,{misses:0,msg:'',over:false,ok:false,solved:false}); },
-  isCheck(d){ return !!ty(d).check; },
+  isCheck(d){ const c=ty(d).check; return !!(typeof c==='function'?c(d):c); },   /* a kind may have Check for some of its tasks only (scene3d) */
   say(d){ return d.say||ty(d).say(d); },
   how(d){ return d.how||ty(d).how(d); },
   label(d){ return d.label||ty(d).label(d); },
