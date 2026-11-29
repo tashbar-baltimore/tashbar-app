@@ -117,7 +117,7 @@
 
   var HOWTO = {
   'WRIT.ESSAY.L03.05':{s:'Read your draft.\nAdd: a detail that helps the reader see it.\nPut it right after the sentence it tells about.\nCut: a sentence that does not fit the topic.'},
-  'WRIT.ESSAY.L03.06':{s:'C: a capital at the start, on names and special days.\nU: say it out loud. Does it sound right?\nP: an end mark on every sentence.\nS: does each word look right? Sound it out.'},
+  'WRIT.ESSAY.L03.06':{s:'C: capitals on the first word, names and days.\nU: say it out loud. Does it sound right?\nP: an end mark on every sentence.\nS: does each word look right? Sound it out.'},
   'WRIT.ESSAY.L03.07':{s:'Read it out loud, slowly.\nPoint to each word as you say it.\nMissing word? Add it.\nThe same word twice? Cut one.'}
   };
 
@@ -235,7 +235,7 @@
     style: 'story', today: 'Edit your writing with CUPS',
     hook: { kind: 'notice', pic: '🕎', m: { type: 'scene', e: '🕎📄', t: 'can you come to our partee on sunday night' }, t: 'Chaim made the sign for the shul party. Abba prints it tonight.', q: 'What do you notice?', pay: 'It has *mistakes*! *CUPS* is four checks that find them.' },
     learn: [
-      { t: '*C*: Capitals for the first word, names and days. *P*: *Punctuation*, the end mark.', act: { type: 'dictation', q: 'Chaim asks Saba a question.', hear: 'Can Avi come on Chanukah?', w: ['Can', 'Avi', 'come', 'on', 'Chanukah?'], extra: ['avi', 'Chanukah.'], say: 'Build the question you hear. Watch the *capitals* and the end mark.', how: 'A name and a special day get capitals. A question ends with ?' } },
+      { t: '*C*: Capitals for the first word, names and days. *P*: *Punctuation*, the end mark.', act: { type: 'dictation', q: 'Chaim asks Saba a question.', hear: 'Can Avi come on Chanukah?', w: ['Can', 'Avi', 'come', 'on', 'Chanukah?'], extra: ['avi', 'Chanukah.'], say: 'Build the question you hear. Watch the *capitals* and the end mark.', how: 'The first word, a name and a day get capitals. A question ends with ?' } },
       { t: '*U*: *Usage*. Say it out loud. Does it *sound right*?', act: { type: 'cloze', t: 'Eli and Shimon ___ ready for the party.', o: ['are', 'is', 'am'], a: 'are', say: 'Say each one out loud. Pick the one that sounds right.', how: 'Try the whole sentence with each word. Listen.' } },
       { t: '*S*: Spelling. Does each word *look right*?', act: { type: 'tiles', w: ['l', 'i', 'g', 'h', 't'], extra: ['e'], hear: 'light', say: 'Spell *light*, like the candles. Build it letter by letter.', how: 'Say it slowly. Some letters are quiet.' } },
       { t: 'Check *one* letter at a time: C, U, P, S.', m: { type: 'move', t: 'Read the sign four times. Each time, hold up one more finger: C, U, P, S!' } }],
@@ -248,7 +248,7 @@
   /* ROUND 2 (HoS 2026-11-29; plan: docs/lesson-redesign/plans/G2-WRIT.ESSAY.md). */
   NL('WRIT.ESSAY.L03.07', function () { return {
     style: 'discover', today: 'Read your writing like a reader',
-    hook: { kind: 'puzzle', pic: '💌', m: { type: 'scene', e: '💌', t: 'Dear Bubby, Thank you for the the yummy kugel.' }, t: 'Read Naftali’s card fast, in your head.', q: 'Is it ready for Bubby?', o: ['Ready!', 'Not yet'], pay: 'Did you see *the the*? Let’s find a way to catch it.' },
+    hook: { kind: 'puzzle', pic: '💌', m: { type: 'scene', e: '💌', t: 'Dear Bubby, Thank you for the the yummy kugel.' }, t: 'Read Naftali’s card fast, in your head.', q: 'Is it ready for Bubby?', o: ['Ready!', 'Not yet'], pay: 'It had *the the*! Reading *out loud* catches it.' },
     learn: [
       { t: 'Now read it *out loud*, a finger under *each* word.', m: { type: 'move', t: 'Finger under the first word. Say it. Slide to the next. Say it!' } },
       { t: 'A *gap*? A word is *missing*. Twice? An *extra* word.', act: { type: 'sort', bins: ['Missing word', 'Extra word', 'Just right'], cards: [['I liked the the cake.', 1], ['We sang at the table.', 2], ['Bubby gave me hug.', 0], ['Zeidy read read to me.', 1], ['I slept in the big room.', 2], ['Bubby sat the couch.', 0]], say: 'Read each one out loud. Put it in its box.', how: 'Point to each word. A gap? A word twice? Or just right?' } }],

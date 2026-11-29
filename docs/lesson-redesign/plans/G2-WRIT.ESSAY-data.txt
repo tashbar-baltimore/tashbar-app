@@ -6,7 +6,7 @@ module.exports = {
   learn: [
     { t: '*P*: Pick my idea. Pick what you know a *lot* about.', act: { type: 'sort', q: 'Avi’s facts. Which idea does each one tell about?', bins: ['Abba’s grocery', 'Rockets'],
         cards: [['Abba opens at seven.', 0], ['Challah comes on Friday.', 0], ['Abba stacks the cans.', 0], ['Kids buy nosh after school.', 0], ['Space ships go up fast.', 1], ['Blast off is very loud.', 1]],
-        say: 'Sort Avi’s facts. Which pile is *bigger*?', how: 'Read each fact. Is it about the store or about rockets? The bigger pile is his pick.' } },
+        say: 'Sort Avi’s facts into two piles.', how: 'Read each fact. Is it about the store or about rockets? The bigger pile is his pick.' } },
     { t: '*O*: *Organize* my notes. A *note* is just a few words.', act: { type: 'findall', q: 'Avi’s notes about the grocery.',
         grid: ['fresh pita', 'olives in big jars', 'The store is on the corner and it is very busy.', 'Abba says hello', 'my new shoes', 'We go there after school almost every day.'],
         find: ['fresh pita', 'olives in big jars', 'Abba says hello'], findSay: 'good note',
@@ -15,9 +15,9 @@ module.exports = {
   play: [
     { type: 'storymap', q: 'Naftali’s page is about the Shabbos Street Club.', slots: ['Who', 'Where', 'What they do'],
       cards: ['the club boys', 'the Rosens’ garage', 'fix old clocks'], extra: ['on Sunday mornings'],
-      say: '*Organize* Naftali’s notes. Put each note in its box.', how: 'Ask each note: is it who, where, or what they do?' },
+      say: 'Put each of Naftali’s *notes* in its box.', how: 'Ask each note: is it who, where, or what they do?' },
     { type: 'dictation', q: 'Avi’s note says: warm pita. Listen to it grow.', hear: 'Abba sells warm pita every morning.', w: ['Abba', 'sells', 'warm', 'pita', 'every', 'morning.'], extra: ['abba', 'pita.'],
-      say: 'W: write and say more. Build the sentence you hear.', how: 'A note grew into a whole sentence. A capital first, a period last.' },
+      say: 'Build the sentence you hear. The note *says more* now.', how: 'A note grew into a whole sentence. A capital first, a period last.' },
     { type: 'write', q: 'Avi’s note: olives in big jars. Write a sentence that says more.', p: ['Note: olives in big jars'],
       keys: [{ w: ['olive', 'olives'], tip: 'Tell about the olives.' }, { w: ['jar', 'jars'], tip: 'Where are the olives? Tell about the jars.' },
         { w: ['green', 'black', 'purple', 'dark', 'brown', 'shiny', 'wet', 'salty', 'sour', 'oil', 'glass', 'shelf', 'shelves', 'door', 'top', 'row', 'rows', 'next', 'by', 'near', 'front', 'back', 'corner', 'counter', 'window', 'floor', 'Abba', 'store', 'grocery', 'kids', 'people', 'everyone', 'sells', 'keeps', 'buy', 'buys', 'love', 'loves', 'like', 'likes', 'float', 'hold', 'holds', 'full', 'line', 'stand', 'sit', 'tall', 'heavy', 'many', 'lots'], tip: 'Say more: whose are they, what color, or where are the jars?' }],
@@ -32,9 +32,9 @@ module.exports = {
   learn: [
     { t: 'A good *detail* helps the reader *see* it.', act: { type: 'organizer', shape: 'compare', cols: ['Tells a little', 'Helps you see it'], rows: ['🌳 Trees', '🚌 The bus'],
         cards: ['The trees were nice.', 'The trees were full of red apples.', 'We took a bus.', 'Our yellow bus bumped down a dirt road.'], extra: ['Bubby baked a cake.'],
-        say: 'Build the chart. Which ones help you *see* it?', how: 'Close your eyes. Can you picture it? Then it helps you see.' } },
+        say: 'Build the chart: tells a little, or helps you *see* it.', how: 'Close your eyes. Can you picture it? Then it helps you see.' } },
     { t: 'Put a new *detail* right after its sentence.', act: { type: 'cloze', t: 'We picked apples. ___ Then we ate lunch.', o: ['I reached a red one up high.', 'The sandwiches were tuna.', 'My shoes are new.'], a: 'I reached a red one up high.',
-        say: 'Which *detail* fits in the gap?', how: 'Read the sentence before the gap. Which one tells more about it?' } },
+        say: 'Pick the *detail* that fits the gap.', how: 'Read the sentence before the gap. Which one tells more about it?' } },
     { t: '*Add* it in. *Cut* it out.', m: { type: 'move', t: 'Add: open your arms and pull it in. Cut: two fingers, snip snip!' } } ],
   play: [
     { type: 'write', q: 'Dovid’s draft says: “I filled my bag.” Add a detail about the apples in it.', p: ['I filled my bag.'],
@@ -54,7 +54,7 @@ module.exports = {
     q: 'What do you notice?', pay: 'It has *mistakes*! *CUPS* is four checks that find them.' },
   learn: [
     { t: '*C*: Capitals for the first word, names and days. *P*: *Punctuation*, the end mark.', act: { type: 'dictation', q: 'Chaim asks Saba a question.', hear: 'Can Avi come on Chanukah?', w: ['Can', 'Avi', 'come', 'on', 'Chanukah?'], extra: ['avi', 'Chanukah.'],
-        say: 'Build the question you hear. Watch the *capitals* and the end mark.', how: 'A name and a special day get capitals. A question ends with ?' } },
+        say: 'Build the question you hear. Watch the *capitals* and the end mark.', how: 'The first word, a name and a day get capitals. A question ends with ?' } },
     { t: '*U*: *Usage*. Say it out loud. Does it *sound right*?', act: { type: 'cloze', t: 'Eli and Shimon ___ ready for the party.', o: ['are', 'is', 'am'], a: 'are',
         say: 'Say each one out loud. Pick the one that sounds right.', how: 'Try the whole sentence with each word. Listen.' } },
     { t: '*S*: Spelling. Does each word *look right*?', act: { type: 'tiles', w: ['l', 'i', 'g', 'h', 't'], extra: ['e'], hear: 'light',
@@ -77,12 +77,12 @@ module.exports = {
 
 'WRIT.ESSAY.L03.07': { style: 'discover', today: 'Read your writing like a reader',
   hook: { kind: 'puzzle', pic: '💌', m: { type: 'scene', e: '💌', t: 'Dear Bubby, Thank you for the the yummy kugel.' }, t: 'Read Naftali’s card fast, in your head.',
-    q: 'Is it ready for Bubby?', o: ['Ready!', 'Not yet'], pay: 'Did you see *the the*? Let’s find a way to catch it.' },
+    q: 'Is it ready for Bubby?', o: ['Ready!', 'Not yet'], pay: 'It had *the the*! Reading *out loud* catches it.' },
   learn: [
     { t: 'Now read it *out loud*, a finger under *each* word.', m: { type: 'move', t: 'Finger under the first word. Say it. Slide to the next. Say it!' } },
     { t: 'A *gap*? A word is *missing*. Twice? An *extra* word.', act: { type: 'sort', bins: ['Missing word', 'Extra word', 'Just right'],
         cards: [['I liked the the cake.', 1], ['We sang at the table.', 2], ['Bubby gave me hug.', 0], ['Zeidy read read to me.', 1], ['I slept in the big room.', 2], ['Bubby sat the couch.', 0]],
-        say: 'Read each one out loud. Where does it go?', how: 'Point to each word. A gap? A word twice? Or just right?' } } ],
+        say: 'Read each one out loud. Put it in its box.', how: 'Point to each word. A gap? A word twice? Or just right?' } } ],
   play: [
     { type: 'findall', q: 'Naftali’s card for Bubby.', grid: ['Dear Bubby,', 'Thank you for the the yummy kugel.', 'I liked sleeping your house.', 'We sang zemiros the table.', 'See you soon!', 'Love, Naftali'],
       find: ['I liked sleeping your house.', 'We sang zemiros the table.'], findSay: 'line with a missing word',
