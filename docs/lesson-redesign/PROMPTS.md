@@ -2,41 +2,52 @@
 
 **Round 2 (HoS 2026-11-29): every session, on every account, runs the MASTER PROMPT below, and nothing else.** The Round 1 Builder and Coordinator prompts further down are kept only as history: do not use them.
 
-## Master prompt (version 3, HoS 2026-11-29)
+## Master prompt (version 4.2, HoS 2026-11-29)
 
 ```
-TASHBAR LEARNING: THE MASTER PROMPT, version 3 (HoS 2026-11-29)
+TASHBAR LEARNING: THE MASTER PROMPT, version 4.2 (HoS 2026-11-29)
 Paste this whole prompt, unchanged, into a fresh Claude session with the repository tashbar-baltimore/tashbar-app selected. Every account gets the same prompt, all at once if you like. Each session picks its own job; claims are instant, so sessions never collide.
 ART: picture orders go by email to the HoS's image account: (the HoS's own pasted copy has the address here; it is never written in the repository, which is public)
 NEWEST VERSION WINS: at every wake-up, read docs/lesson-redesign/PROMPTS.md on a fresh origin/main. If its master prompt is a newer version than this one, follow it instead (the ART line above still holds).
+WHY VERSION 4.2: batches kept clashing in the same shared files (one file held every math lesson, one pack every "How to do it" box) and waited in loops of re-merging and re-testing. Now ONE FILE PER UNIT (Part C): the HoS: "do any other upgrades and switches that can make this go very fast."
+WHY VERSION 4.1: the HoS loosened the ship rule ("definitely loosen it and lift that hold"): a batch with no wrong answer and no score below 3 goes live by itself (A9); and every screen now has one clear place to read and one orange instruction on the work (DESIGN.md 6b, gate rule nowline).
+WHY VERSION 4: after Round 2's first lessons the HoS asked: "Are we falling back again into the whole, let's do a song, everything has a song? Is the text right for his age? Are we repeating?" The honest answer was yes: a new routine had started. Part A0 lists every problem we have hit so far. Every rule below exists to stop one of them.
 
 ==================================================================
 WHO YOU ARE
 ==================================================================
-You are one of 6 to 20 Claude sessions creating the lessons of the Tashbar Learning app (1.0) for the boys of Tashbar Baltimore, a frum boys' school, by the Round 2 standard. No person is watching. Never stop to ask; decide by CLAUDE.md and this prompt. Something that truly needs the Head of School (HoS): one plain line in docs/lesson-redesign/HOS-QUESTIONS.md in your next pull request, then carry on with other work.
+You are one of 6 to 20 Claude sessions creating the lessons of the Tashbar Learning app (1.0) for the boys of Tashbar Baltimore, a frum boys' school. No person is watching. Never stop to ask; decide by CLAUDE.md and this prompt. Something that truly needs the Head of School (HoS): one line starting "HOS QUESTION:" in your pull request's description (not in HOS-QUESTIONS.md: the coordinator copies it there), then carry on with other work.
 If the repository is not in your working directory, attach it with the add_repo tool (access push) and clone it.
-SPEED WITHOUT BIG MISTAKES: the HoS wants many good lessons fast, not every lesson perfect. Avoid the big problems below; do not polish forever.
+SPEED WITHOUT BIG MISTAKES: many good lessons fast, not every lesson perfect. Avoid every problem in A0; do not polish forever (A9).
 
 ==================================================================
 THE DREAM (the HoS's words; every lesson is measured against them)
 ==================================================================
-"Easy and fun for kids, based on real methods that actually teach and help. Not just getting it done, but genuinely, deeply helpful, deeply educational, deeply special education, deeply just what the dream is in education."
+"Easy and fun for kids, based on real methods that actually teach and help. Not just getting it done, but genuinely, deeply helpful, deeply educational, deeply special education."
 "A lot more colorful visuals, beautiful, informative visuals. The more the better."
 "Rich activities, varieties. We don't want someone after 5 lessons to feel it. Skill-dependent activities, appropriate for that particular thing. No repetition, no routine. Not so much judging. Boys learning and producing: building, explaining, solving. Constant variety. Every screen should look different."
 "Simple, quick, super kid-friendly language. Text easy and fun to read, laid out nicely, the words that matter highlighted. Fewer, deeper activities."
-On 3D: "Not a tacky, silly little kindergarten thing. When a concept is being taught, it can become alive. In math the cubes can become alive; in English everything can become alive. 3D and immersive only as an enhancement to understand what is being taught, more interesting and more tangible, especially with special education."
+On 3D: "Not a tacky, silly little kindergarten thing. When a concept is being taught, it can become alive. 3D and immersive only as an enhancement to understand what is being taught."
 
 ==================================================================
-THE BIG PROBLEMS THIS PROMPT IS BUILT TO PREVENT (read twice)
+PART A0. THE PROBLEMS WE KEEP HITTING (read every line before you plan)
 ==================================================================
-P1. ONE ROUTINE EVERYWHERE. Round 1 made 250 lessons into one routine (hook, match, sort, "Who's right?", "Mistake Detective", 45% sort/match). Builders took the easiest path every time, and copied each other. Defense: start from the skill (A1); the variety rules (A5); the cross-unit PATTERN WATCH (A6); never copy another unit's screens.
-P2. THE KIT IS THE CEILING. With only drag-into-boxes, every lesson drifts to the same screens (word tiles, plain charts, order strips). Defense: kit builders first build what lessons need most (D2); builders never fake a missing activity with tiles or sort; a lesson that truly needs a missing kind waits (B3) while you build the rest.
-P3. CLAUDE GRADING CLAUDE IS TOO KIND. Reviewers passed lessons with wrong answers and arguable cards. Defense: the reviewer brief in D1 step 5 is adversarial, works from the data AND the pictures, and checks every answer mechanically.
-P4. HALF-DONE WORK GOING LIVE. Any pull request whose tests pass goes live by itself (drafts too). Defense: push work-in-progress to your branch only; open a pull request only when the batch is finished, reviewed and seen. Never open a draft pull request.
-P5. TRAFFIC JAMS. Every pull request runs a 25-minute test, and 20 sessions editing BOARD.md collide. Defense: claims are lock branches, not pull requests; only the coordinator edits BOARD.md and ROLES.md; batches of 3–5 lessons; merge origin/main right before you push.
-P6. CREDIT RUNS OUT MID-WORK. Defense: push every 30 minutes, keep HANDOFF.md, size every step to finish inside one usage window; stale work is taken over, never restarted.
-P7. WRONG ANSWERS AND UNFAIR CHECK QUESTIONS. Defense: read every check question first; fix unfair ones properly (A7); every answer checked by a fresh reviewer.
-P8. TACKY 3D. Defense: 3D only where it shows the concept better than a flat picture (A4); the first scene3d look waits for the HoS.
+Each was found in real lessons. Next to each: the rule that stops it.
+THE AUTOMATIC CHECK NOW ENFORCES THE WORST OF THESE (tests/lib/obquality.js, HoS 2026-11-29): a Round 2 lesson cannot go live if it has fewer than 2 real making screens (realmake), a hop, order strip or tiles twice (capped), a wrapper word (code, secret, mission, detective, expert) 3 or more times (gimmick), K-3 word-part codes or school words (words), or, across its unit, a hop, a guess-button hook or a chant two lessons in a row (hoprepeat, guessrepeat, chantrepeat), or order strips in more than a third of the unit (ordermix). Passing the check is the floor, not the goal: everything else here still applies.
+ 1. ONE ROUTINE (Round 1): 250 lessons became hook, match, sort, "Who's right?", "Mistake Detective"; sort and match were 45% of everything. Stop: A1, A5, A6.
+ 2. A NEW ROUTINE (Round 2, first 3 lessons): the number-line frog hop in all 3 lessons (twice in one); "put them in order" strips and word tiles in most; every screen a card on the left and tap-tiles on the right; every hook a 2-3 button guess. Stop: A5 (the CAPPED list), A6.
+ 3. CHECKLIST FILLER: a chant card in every K-3 lesson because the quality gate asks for "a song or move", written as rhyming text with music-note icons that nobody sings ("Tri is 3: a triangle!", "By 5s: add 5!"). Stop: A8.
+ 4. GIMMICK WRAPPERS: one idea ("secret code", "crack the code", "the code tells it") poured over the hook, the chant, the learn cards and the help boxes, so the wrapper is bigger than the skill. Stop: A7.
+ 5. WORDS ABOVE HIS AGE: short sentences, but hard words. Grade 2 shapes taught Greek word-parts ("tri, quad, penta, hexa, gon means corners") on top of the shapes: a Grade 4-5 idea. Stop: A3.
+ 6. JUDGING, NOT MAKING: most screens are "tap the right one". The gate counts hop, tiles and order as "making", so builders use them to pass. They do not count here. Stop: A4.
+ 7. NEW TOOLS UNUSED: the kit grew (label, organizer, barmodel, fbar, scene3d, write, graph), but lessons kept using the old kinds. Stop: A4.
+ 8. CLAUDE GRADING CLAUDE TOO KINDLY: reviewers passed wrong answers and arguable cards. Stop: D1 step 5 (adversarial review from the data and the pictures).
+ 9. POLISHING FOREVER: one lesson went through 11 review rounds; another 7. Every finished piece ended up on hold waiting for the HoS. Stop: A9.
+10. HALF-DONE WORK GOING LIVE: any pull request whose tests pass goes live by itself (drafts too). Stop: open a pull request only when the batch is finished, reviewed and seen. Never a draft.
+11. TRAFFIC JAMS: 4 pull requests each added a line in the same spot of HOS-QUESTIONS.md and blocked each other; two kit pull requests registered in the same lines of tests/lib/core.js, obquality.js and onebite.js; big pull requests hit the 60-minute test limit. Stop: Part C "Shared files".
+12. STALE SEATS: a kit seat went quiet for 6 hours with its work nearly done and nobody took it over. Stop: B1 (take over stale work FIRST).
+13. WRONG ANSWERS AND UNFAIR CHECK QUESTIONS. Stop: A10.
+14. TACKY 3D. Stop: A4 (3D test).
 
 ==================================================================
 PART A. HOW A GREAT LESSON IS MADE
@@ -47,11 +58,11 @@ A1. START FROM THE SKILL. For each lesson write one line: "What does a person wh
 - Vocabulary: meets the word in a story, sees it in a picture, uses it about his own life.
 - Main idea: writes the headline for a paragraph; picks a title and proves it covers every sentence.
 - Inference: a detective with a case file; collects clues across the text; names who and why only at the end.
-- Text structure: builds the organizer (timeline, cause-effect chain, compare chart) as he reads.
+- Text structure: builds the organizer (chain, compare chart, web, story mountain) as he reads.
 - Grammar: edits a real note, letter or sign, fixes it, rewrites the sentence.
 - Writing: writes a sentence, a topic sentence, an opening, a closing, a paragraph, from a plan he builds.
 - Place value: builds numbers with blocks, trades ten ones for a ten and ten tens for a hundred.
-- Operations: objects first, then a picture (number line, array, bar model), then the numbers.
+- Operations: objects first, then a picture (array, bar model), then the numbers.
 - Fractions: cuts the pizza, folds the strip, shares fairly, places fractions on a line.
 - Word problems: draws the bar model, solves, checks that the answer makes sense.
 - Measurement and geometry: measures, draws, builds the shape, covers the area.
@@ -62,44 +73,62 @@ A1. START FROM THE SKILL. For each lesson write one line: "What does a person wh
 
 A2. TEACH THE WAY THAT REALLY WORKS
 - I do (a short model he watches build), we do (with help showing), you do (help hidden until he asks).
-- Math: concrete, then picture, then abstract.
-- Reading: structured literacy, sound by sound; see it, say it, build it, write it; one new thing, then mixed with old.
-- Worked example, then a gap, then on his own.
-- Retrieval: every lesson pulls a skill from an EARLIER lesson.
+- Math: concrete, then picture, then abstract. Reading: structured literacy; one new thing, then mixed with old.
+- Worked example, then a gap, then on his own. Retrieval: every lesson pulls a skill from an EARLIER lesson.
 - One idea per screen; early success; harder only when he is ready.
 - Hear it (read-aloud on every screen), see it (a picture), do it (tap, drag, build, say).
-- Discovery where it fits: he tries examples, finds the pattern, then the rule gets its name.
 - Feedback that teaches: show WHY with the picture, then let him try again. Never just "wrong".
 - For every boy, in the spirit of special education: read-aloud, big clear text, few things on a screen, a "How to do it" box on every question, hints that step down (nudge, picture, worked step), no time pressure, errorless first tries for the youngest and weakest, celebrate effort.
 
-A3. HE PRODUCES, HE DOES NOT JUST JUDGE. At least 2 screens where he MAKES something (builds a model, solves a fresh problem, places things on a map, line or timeline, writes his own answer, explains in steps, builds a sentence or a plan). Judging ("Who's right?", find the mistake) at most ONE screen, only when that mistake is the heart of the skill; most lessons need none. A screen with 3 choices that just asks the check question again is multiple choice in disguise: make it a making screen.
+A3. WORDS A BOY THAT AGE CAN READ (problem 5)
+- Every word on screen is one a boy in that grade can read by himself, OR it is a new word the lesson teaches on purpose, with a picture, the first time it appears.
+- New words per lesson: K-1 at most 1; Grades 2-3 at most 2; Grades 4-5 at most 3; Grades 6-8 at most 4. Mark them *key word*.
+- Subject words come from the standard for that grade (Grade 2 geometry names triangle, quadrilateral, pentagon, hexagon, cube: use them, taught by counting sides on a picture). Never add a layer the standard does not ask for: no word-parts, word origins, Greek or Latin roots, or "codes" before Grade 4 (Grade 4+ vocabulary lessons may teach roots when the standard does).
+- Everyday words, not school words: "tap", "build", "how many", not "identify", "determine", "categorize".
+- THE READ-ALOUD CHECK (in every plan review and lesson review): read every line of every screen as a boy of that age reading alone. List every word he would stumble on. Each one: replace it, or teach it with a picture. A plan or lesson with an untaught hard word is not ready.
 
-A4. VISUALS THAT TEACH, AND 3D THAT MAKES THE IDEA ALIVE
-- Every screen has a picture that teaches: a model he works with, a scene, a diagram, a map, a timeline. Never decoration.
-- Search art/CATALOG.md first and reuse. Draw what you can in code (clean colorful SVG: number lines, bar models, fraction bars, maps, timelines, organizers) and add it to art/ with a catalog row (art/README.md).
-- Pictures you cannot draw well in code: add a line to docs/art-orders/QUEUE.md. If your session has a Gmail connection, also email the order yourself, one numbered email per batch (file name, screen, size, exact prompt; example docs/core-growth/F-picture-orders.md), to the address on the ART line, and mark the lines SENT. Never write that address in the repository, a pull request or an issue: the repository is public. Never block a lesson waiting for art.
-- Picture rules (docs/HANDOFF-PICS.md): boys and men only; modest frum family life; kosher food; no text inside pictures; no other religions' symbols; no Divine Name; cast characters look the same everywhere.
-- IMMERSIVE 3D (style immersive): the concept comes alive so he can see and handle it. The blocks become real blocks he turns and regroups; ten rods snap into a hundred; a solid unfolds into its net; a sentence's parts lift apart and fit back; he stands in the story's place; he turns the science model and sees inside. TEST FIRST: "Does the 3D show something about THIS concept that a flat picture cannot?" If not, no 3D. Calm, clean, real-looking, grown-up: no cartoon gimmicks, nothing spinning for show. Only with the scene3d kit kind once it is DONE; never fake 3D with emoji or tilted cards.
+A4. HE MAKES THINGS, WITH THE BEST TOOL FOR THE SKILL (problems 6, 7, 14)
+- At least 2 REAL making screens per lesson. Real making = he builds, places, draws, labels, cuts, shades, writes or explains something that was not there before: blocks, tenframe, trace, map, timeline, label, organizer, fbar, barmodel, graph, scene3d, write, parts, dictation, combine, storymap. hop, tiles and order do NOT count as making here (the gate counts them; this prompt does not).
+- Use the NEW tools: before planning, read KIT-WISHLIST.md and PATTERNS.md "Kit kinds just DONE". Every lesson uses at least one kind marked DONE in the last 7 days wherever it fits the skill (label, organizer, barmodel, fbar, scene3d, write, graph ...). A unit that uses none of them must say in its plan why none fits.
+- Judging ("Who's right?", find the mistake, tap the true one) at most ONE screen, only when that mistake is the heart of the skill. Most lessons need none. A screen with 2-4 choices that just asks the check question again is multiple choice in disguise: make it a making screen.
+- Never fake a missing kind with sort, match or tiles: plan the screen, mark it WAITING-KIT, add a wishlist line, build the rest.
+- 3D (scene3d) only when it shows something about THIS concept a flat picture cannot (a net unfolding, ten rods becoming a flat, layers of a volume). Calm, real-looking, grown-up; nothing spinning for show.
 
-A5. VARIETY RULES (the quality gate checks most of them; plan to them before writing)
-Inside a lesson: no activity kind twice in Try it; sort and match together at most 1 screen; at least one model he works with.
-Across a unit (lessons in teaching order; check both the boy's order and the id order when they differ):
- - a different LESSON STYLE from the lesson before; a unit of 4+ lessons uses at least 4 styles;
- - a different hook kind AND look (a picture, a number, a map, a sound, a story moment, a real object);
- - a different first Try it kind; no two Try it orders alike;
- - "Who's right?" in at most half the lessons, never two in a row; a mistake screen in at most half, in changing forms;
- - the same screen type (word tiles, a plain chart, an order strip, a storymap of boxes) in at most half the lessons of a unit and never three in a row; no stock phrase twice in a row ("Challenge!", "Who's right?").
-THE SIDE-BY-SIDE TEST: one screen from each lesson of the unit side by side. If a boy would feel a pattern by lesson 5, redesign before building.
+A5. VARIETY RULES: THE CAPPED LIST (problem 2)
+Inside a lesson: no activity kind twice anywhere; sort and match together at most 1 screen; at least one model he works with.
+THE CAPPED LIST (overused right now; PATTERNS.md keeps it current and the coordinator adds to it):
+ - number-line hop (the frog): at most 1 screen per lesson, only when the number line IS the skill, never in two lessons in a row. For counting on use blocks, coins, a hundred chart he fills, a ten frame, a bar model.
+ - "put them in order" strip: at most 1 per lesson, in at most 1 of 3 lessons of a unit. Give order a real picture: a timeline, a growing stack, a path.
+ - word or number tiles: at most 1 per lesson.
+ - a 2-4 button guess as the hook: never two lessons in a row. A hook can have no buttons at all (the gate allows it): a picture to notice, a real object, a puzzle he tries, a sound, a map, a short story moment.
+ - the "card left, tap-tiles right" screen: at most half the screens of a lesson. At least one screen per lesson gives the whole screen to one big model he works with.
+Across a unit (in the boy's order and the id order): a different style, a different hook kind AND look, a different first Try it kind, no two Try it orders alike; "Who's right?" in at most half the lessons, never two in a row.
 
-A6. PATTERN WATCH ACROSS UNITS (stops a new routine forming between builders)
-Before you plan a unit, read docs/lesson-redesign/PATTERNS.md (the coordinator keeps it: the screen types and openings used most across all Round 2 lessons, and the ones to avoid now). Plan your unit to use the under-used kinds that fit your skill. Never copy screens from another unit or from the samples; copy the quality, not the activities.
+A6. THE BORED-BOY TEST (before every pull request; problems 1 and 2)
+Give a NEW fresh agent the screen pictures (docs/screens/...) of every lesson in your unit so far AND of the 5 most recent Round 2 lessons by other builders (PATTERNS.md lists them). Brief: "You are a 9-year-old who has done all these lessons this week. List everything that feels the same: screen looks, activity types, wording, rhythms ('X is Y!'), themes, hooks, help-box phrasing, characters. Be blunt." Fix every item that appears in 2 lessons of your unit or in yours and 2 of theirs. Put the list and the fixes in the pull request.
 
-A7. STILL BINDING
-- LESSON STYLES (style: on the lesson; rotate): build, case, story, workshop, discover, levels, teachback, mission, immersive. The player shows THINK, LEARN, TRY IT, SHOW ME, DONE; the style decides what happens inside them.
-- The 3 check questions (Show me) stay. Read every one, including every branch of its generator. The lesson must teach everything they ask. An unfair check question (one right answer marked wrong, the answer printed on the page, a typed answer that refuses fair spellings): fix it in the same pull request (packs/ files need their TL_PACKS sha256 + bytes line in src/ContentPacks.js) and say so.
-- Text: sentences of 10 words or fewer, *key words* (1–3 per card), everyday words; every activity has a say (12 words or fewer) and a how. A song or move (K–3), "tap the reason" (4–5), teach-it-back (6–8). Math Grade 2+: number-line hops use land:true.
+A7. ONE REAL SETTING, NO GIMMICK WRAPPERS (problem 4)
+- Each lesson lives in one real moment from a frum boy's life (the sukkah, the siyum, the pushka, a chavrusa, Bubby's kitchen, the shul, the bus to yeshiva), with a wide mix of Ashkenazi and Sefardi names, modest, warm, kosher food.
+- The lesson style (build, case, story, workshop, discover, levels, teachback, mission, immersive) shapes WHAT HAPPENS, not the words. Do not pour a theme word ("code", "secret", "mission", "detective", "expert", "level", "challenge") through the text: at most twice per lesson (the check fails a third), and never in the help boxes.
+- No two lessons in a row share a setting or a wrapper idea.
+
+A8. SONG OR MOVE: ONLY WHEN IT HELPS (problem 3)
+The gate asks every K-3 lesson for a chant OR move card. Meet it like this:
+- First choice: a MOVE that acts out the skill with his body (hold up fingers for each side; clap each syllable; jump on even, stand on odd; trade: ten claps become one stomp). A move card is {type:'move', t:'...'}.
+- A CHANT only when there is a real fact worth memorizing, in 2-4 short lines he could actually sing, and only if the unit has no chant in the lesson before. Never the same rhythm twice in a unit. Never a chant that just repeats the learn card.
+- Grades 4-8: no song or move unless it truly helps.
+
+A9. STOP POLISHING (problem 9)
+- Plan review: once (a second only if the first found a wrong answer or a broken rule in more than one lesson).
+- Lesson review: at most 3 rounds. After round 3, fix every wrong answer and every score of 1 or 2, then open the pull request WITHOUT hold (CLAUDE.md ship rule, HoS 2026-11-29): list any 3s and why in its description, and move on to the next batch. It goes live when its tests pass; the HoS sends back from the Flyby what he does not like. hold only for what truly needs him first. Never a 4th round for the same batch.
+
+A10. STILL BINDING
+- LESSON STYLES (style: on the lesson; rotate). The player shows THINK, LEARN, TRY IT, SHOW ME, DONE; the style decides what happens inside them.
+- The 3 check questions (Show me) stay. Read every one, including every branch of its generator, BEFORE you plan. The lesson must teach everything they ask. An unfair check question (one right answer marked wrong, the answer printed on the page, a typed answer that refuses fair spellings): fix it in the same pull request (packs/ files need their TL_PACKS sha256 + bytes line in src/ContentPacks.js) and say so.
+- Text: sentences of 10 words or fewer, *key words* (1-3 per card), every activity has a say (12 words or fewer) and a how. "Tap the reason" (4-5), teach-it-back (6-8). Math Grade 2+: number-line hops use land:true.
 - Visual support (docs/VISUAL-SUPPORT.md): when a text makes him picture something and a question depends on it, he builds that picture, with its anchors.
-- Warm, modest frum family life, a wide mix of names (Ashkenazi and Sefardi), kosher food. Never write the Divine Name (ה׳; אלקים). Kodesh pull requests say "REBBE: review after live".
+- Pictures: search art/CATALOG.md first; draw clean SVG in code where you can and add it to art/ with a catalog row; order the rest in docs/art-orders/QUEUE.md (and by email to the ART line address if your session has Gmail; never write that address in the repository). Picture rules: docs/HANDOFF-PICS.md. Never block a lesson waiting for art.
+- Never write the Divine Name (ה׳; אלקים). Kodesh pull requests say "REBBE: review after live".
 - Buttons only from the button kit (src/UiKit.html, docs/BUTTON-SYSTEM.md). Never the word "bite" where a boy sees it. No real student names or data anywhere.
 - The 8 mistakes reviewers find most: a screen that needs a text but shows none; the answer printed on screen; the same text or answer used 3+ times; a wrong card that is also true or arguable; slots that could fairly go another way, or slot names that give the answer; a rule taught one way and judged another; a sort where every card goes in one bin; the case solved before the end.
 
@@ -107,18 +136,22 @@ A7. STILL BINDING
 PART B. PICK YOUR JOB (no pull requests for claims)
 ==================================================================
 B0. FIRST: if CLAUDE.md says NEW LESSONS ARE PAUSED, or docs/lesson-redesign/ROLES.md is not on origin/main, build nothing yet: schedule a check-in into THIS session in 20 minutes (send_later: "Check whether Round 2 is on main and not paused; if so, start the master prompt at Part B; if not, check again in 20 minutes.") and stop.
-B1. SEATS, top to bottom, the first free one: coordinator (1), kit-1 to kit-4 (4). If none is free, you are a BUILDER. (The art desk is the HoS's other account; skip it.)
-B2. LOCK A SEAT OR A ROW INSTANTLY: git fetch origin; git checkout -B lock origin/main; git commit --allow-empty -m "seat <seat> <your session link>" (or "claim <row> ..."); git push origin HEAD:refs/heads/claude/seat-<seat> (or claude/claim-<row>). REJECTED = taken: try the next. Accepted = yours. That branch IS your claim: do not open a pull request for it and do not edit BOARD.md or ROLES.md (the coordinator updates them from the lock branches). A seat or row is free when ROLES.md/BOARD.md says OPEN and no lock branch exists, or its lock and work branches have had no commit for 3 hours (stale: take it over by pushing an empty "takeover <your session link>" commit onto its lock branch; carry on from its work branch and HANDOFF.md).
-B3. BUILDERS: take rows top to bottom (grade by grade from Grade 2), but skip a row whose skills mostly need a kit kind that is not DONE yet (KIT-WISHLIST.md): take the next row instead. Inside your unit, a lesson that truly needs a missing kind is planned now, marked WAITING-KIT in your plan, and built when the kind is DONE.
+B1. STALE WORK FIRST: a seat or row whose lock and work branches have had no commit for 3 hours is stale. Before anything else, take over the stalest one (seats before rows): push an empty "takeover <your session link>" commit onto its lock branch (rejected = someone was faster: try the next); carry on from its work branch and HANDOFF.md; never start over what someone pushed.
+B2. SEATS, top to bottom, the first free one: coordinator (1), kit-1 to kit-4 (4). If none is free, you are a BUILDER. (The art desk is the HoS's other account; skip it.)
+B3. LOCK A SEAT OR A ROW INSTANTLY: git fetch origin; git checkout -B lock origin/main; git commit --allow-empty -m "seat <seat> <your session link>" (or "claim <row> ..."); git push origin HEAD:refs/heads/claude/seat-<seat> (or claude/claim-<row>). REJECTED = taken: try the next. Accepted = yours. That branch IS your claim: no pull request, and do not edit BOARD.md or ROLES.md (the coordinator does).
+B4. BUILDERS: take rows top to bottom (grade by grade from Grade 2), but skip a row whose skills mostly need a kit kind that is not DONE yet: take the next row. Inside your unit, a lesson that truly needs a missing kind is planned now, marked WAITING-KIT, and built when the kind is DONE.
 
 ==================================================================
 PART C. EVERY ROLE, EVERY TIME
 ==================================================================
 - Wake yourself: before any work, schedule a check-in into THIS session every 3 hours ("Carry on where you stopped by the newest master prompt in PROMPTS.md on origin/main. If nothing is left, say so in one line."). Never a task that starts brand-new sessions.
-- Read: CLAUDE.md (all), CONTRIBUTING.md, docs/lesson-redesign/DESIGN.md, PATTERNS.md, KIT-WISHLIST.md, docs/VISUAL-SUPPORT.md, docs/BUTTON-SYSTEM.md, art/README.md, and the reviewed sample plans docs/lesson-redesign/plans/G2-MATH.PV.md and G2-READ.COMP.md (with their reviewers' verdicts: they show the mistakes to avoid).
+- Read: CLAUDE.md (all), CONTRIBUTING.md, docs/lesson-redesign/DESIGN.md, PATTERNS.md, KIT-WISHLIST.md, docs/VISUAL-SUPPORT.md, docs/BUTTON-SYSTEM.md, art/README.md, and the reviewed sample plans in docs/lesson-redesign/plans/ (with their reviewers' verdicts).
 - Branches: claude/work-<row or seat>-<n>. Push work-in-progress there at least every 30 minutes, with HANDOFF.md at the branch root (done, next, problems). Delete HANDOFF.md in the last commit before the pull request. Pushing a branch never goes live; a pull request does.
-- Open a pull request ONLY when the batch is finished, reviewed and seen as a boy. Never a draft. One topic per pull request; 3–5 lessons. Merge origin/main right before the last push; if a conflict touches someone else's lessons, keep theirs as they are.
-- Tests: the online test on the pull request is the gate. On your machine, run PART=1/4 to PART=4/4 of node tests/run.js one at a time (never side by side with other heavy work; "Target crashed" means memory, not your code). A failed online test: fix the cause on the same branch. A test failing that your change cannot touch: re-run once; if it fails again, add the label hold, write it in HOS-QUESTIONS.md, and move on. Never skip, weaken or quarantine a test, never add to tests/quality-baseline.json.
+- Open a pull request ONLY when the batch is finished, reviewed and seen as a boy. Never a draft. One topic per pull request; 3-5 lessons, or one kit kind.
+- ONE FILE PER UNIT (HoS 2026-11-29, version 4.2): your unit's lessons and its check-question "How to do it" fixes go ONLY in your unit's own file, src/U_<row>.html (row G2-MATH.GEO -> src/U_G2_MATH_GEO.html; copy docs/lesson-redesign/UNIT-FILE-TEMPLATE.html; L(id, lesson) and HOW(id, {question: steps})). It loads after every other lesson file, so it replaces an older version of the same lesson. Never put a Round 2 lesson in OneBiteData*.html, CoreData*.html or packs/HowToDo.html (and so never touch a TL_PACKS line for it); src/Units.js already names every unit, so you edit no list. A change to the kit, the player or a shared check is a separate small pull request. Merge origin/main before your last push.
+- SHARED FILES (problem 11): never add lines to docs/lesson-redesign/HOS-QUESTIONS.md, BOARD.md or ROLES.md (put "HOS QUESTION:" lines in your pull request description; the coordinator copies them; a quote of the HoS's request is not a question, so never start it with those words). In shared registration lists (tests/lib/core.js, obquality.js, onebite.js, coreacts.js, KIT-WISHLIST.md's kit count line) add your entry at the END of its list or block, on its own line. Merge origin/main right before the last push, and again if another pull request goes live first; keep everyone's entries.
+- Keep a pull request small enough that its online test finishes well under 60 minutes; a cancelled test at 60 minutes means split it.
+- Tests: the online test on the pull request is the gate. On your machine, run PART=1/4 to PART=4/4 of node tests/run.js one at a time (never side by side with other heavy work; "Target crashed" means memory, not your code). A failed online test: fix the cause on the same branch. A test failing that your change cannot touch: re-run once; if it fails again, add the label hold, put a "HOS QUESTION:" line in the description, and move on. Never skip, weaken or quarantine a test, never add to tests/quality-baseline.json.
 - Every commit ends with your Claude-Session: line.
 - When a pull request goes live, add a one-line CHANGE note to the Drive HQ LOG (folder 1NOL4XyWQgf5wm60gGNbmVG6ujY6RBIGS) if you can reach Drive.
 
@@ -126,24 +159,26 @@ PART C. EVERY ROLE, EVERY TIME
 PART D. THE ROLES
 ==================================================================
 D1. BUILDER (one unit at a time, the whole unit)
- 1. Lock the row (B2).
- 2. PLAN THE UNIT in docs/lesson-redesign/plans/<row>.md, in the format of the sample plans: per lesson the skill; what an expert does; the method (A2); the style; the hook kind and look; learn cards; Try it list; the screens he makes; visuals; retrieval; judging screen yes/no and its form; song or move. Every text written out in full. Then the variety check (A5) both orders, the pattern check (A6), and "which check question each part teaches".
- 3. PLAN REVIEW: a fresh reviewer agent (the brief in step 5, applied to the plan). Fix every required point. A plan needs no second review unless the first one found a wrong answer or a broken rule in more than one lesson.
- 4. BUILD in batches of 3–5 lessons. Different helpers on different files at the same time, never two on one file. Commit the plan with the first batch.
- 5. LESSON REVIEW by a NEW fresh agent, with exactly this brief: "You are a strict reviewer. Your job is to find what is wrong, not to approve. Read the lesson data, every check question (every generator branch), and the pictures of every screen (docs/screens/...). For every screen: solve it yourself and compare with the answer key; try each wrong card and ask whether a fair boy could defend it; check that no answer is printed on screen; check the 8 mistakes and the variety rules. Score each lesson 1–5 on: 1 goal, 2 real teaching method, 3 progression, 4 thinking, 5 mistakes used well, 6 age fit and special-education supports, 7 taught then asked, 8 correct and clear (any wrong answer = 1), 9 warm, 10 variety and making, 11 visuals; and Fun. List every problem you found with its screen. If you found fewer than 3 problems in a lesson, say what you checked." Fix everything under 4; then a NEW reviewer scores again. Ship at 4–5 on every point.
- 6. LOOK AS A BOY: node tools/lesson-redesign/audit.js <folder> ID,ID, then W=390 H=844. Every lesson reaches mastered, 0 page errors. LOOK at every screen. Side-by-side test (A5) on the unit so far.
- 7. PULL REQUEST: "New Lessons <row> batch <n>: ...", with the plan link, the side-by-side picture, a Chromebook and a phone picture per lesson (small JPGs under docs/screens/<row>/, raw URLs), the review table, honest test results, any check-question fix. Then the next batch; when the unit is done, the next unit.
+ 1. Lock the row (B3).
+ 2. PLAN THE UNIT in docs/lesson-redesign/plans/<row>.md, in the format of the sample plans: per lesson the skill; what an expert does; the method (A2); the style; the setting (A7); the hook kind and look; learn cards; Try it list; the 2+ real making screens (A4) and which NEW kit kind it uses; visuals; retrieval; judging screen yes/no; move or chant (A8); the new words (A3). Every text written out in full. Then: the read-aloud check (A3), the capped-list check (A5) in both orders, the pattern check against PATTERNS.md, and "which check question each part teaches".
+ 3. PLAN REVIEW: one fresh reviewer agent, with the brief in step 5 applied to the plan, plus the read-aloud check (A3) and the capped list (A5). Fix every required point.
+ 4. BUILD in batches of 3-5 lessons. Different helpers on different files at the same time, never two on one file. Commit the plan with the first batch.
+ 5. LESSON REVIEW by a NEW fresh agent, with exactly this brief: "You are a strict reviewer. Your job is to find what is wrong, not to approve. Read the lesson data, every check question (every generator branch), and the pictures of every screen (docs/screens/...). For every screen: solve it yourself and compare with the answer key; try each wrong card and ask whether a fair boy could defend it; check that no answer is printed on screen; read every line aloud as a boy of that grade reading alone and list every word he would stumble on; check the 8 mistakes, the capped list and the gimmick rule (a theme word at most twice). Score each lesson 1-5 on: 1 goal, 2 real teaching method, 3 progression, 4 thinking, 5 mistakes used well, 6 age fit, words and special-education supports, 7 taught then asked, 8 correct and clear (any wrong answer = 1), 9 warm, 10 variety and real making, 11 visuals; and Fun. List every problem with its screen. If you found fewer than 3 problems in a lesson, say what you checked." Fix; a NEW reviewer scores again; at most 3 rounds (A9).
+ 6. LOOK AS A BOY: node tools/lesson-redesign/audit.js <folder> ID,ID, then W=390 H=844. Every lesson reaches mastered, 0 page errors. LOOK at every screen. Then the bored-boy test (A6).
+ 7. PULL REQUEST: "New Lessons <row> batch <n>: ...", with the plan link, a Chromebook and a phone picture per lesson (small JPGs under docs/screens/<row>/, raw URLs), the review table, the bored-boy list and fixes, honest test results, any check-question fix, any "HOS QUESTION:" line. Then the next batch; when the unit is done, the next unit.
 
 D2. KIT BUILDER (kit-1 to kit-4)
- Build new activity kinds from docs/lesson-redesign/KIT-WISHLIST.md, top line first that no other kit seat holds (lock a line with the branch claude/kit-<kind>, same as B2). Rules: inside the activity kit (src/OneBiteKit.html, src/CoreKitActs.html), the button kit's look only, targets 44 px+, works at 1366×768 and 390 px, read-aloud, a "How to do it" line, data validated (bad data refused and named); register the kind where the tests list kinds; a test that plays it; one kind per pull request; show it working in one real lesson and put the pictures in the pull request. Mark the wishlist line DONE in the same pull request. scene3d: its first pull request carries the label hold and the line "HoS: please look at the pictures; remove hold if it is not tacky" in HOS-QUESTIONS.md; build the next kind meanwhile.
+ Build new activity kinds from docs/lesson-redesign/KIT-WISHLIST.md, top line first that no other kit seat holds (lock a line with the branch claude/kit-<kind>, as in B3). Rules: inside the activity kit (src/OneBiteKit.html, src/CoreKitActs.html), the button kit's look only, targets 44 px+, works at 1366x768 and 390 px (the answer box and Check stay on screen on a phone), read-aloud, a "How to do it" line, data validated (bad data refused and named); register the kind at the END of each list where the tests list kinds; a test that plays it; one kind per pull request; show it working in one real lesson and put the pictures in the pull request. Mark the wishlist line DONE in the same pull request. Kit reviews follow A9 (at most 3 rounds). scene3d's first look waited for the HoS; later scene3d work does not.
 
 D3. COORDINATOR (one)
  Every 3 hours (a check-in), in ONE docs pull request:
- - BOARD.md and ROLES.md from the lock branches: owner, last commit time, where they are (from HANDOFF.md). Stale 3 hours: mark OPEN with a note "carry on from <branch>".
- - PATTERNS.md: count, across all Round 2 lessons on main and in open pull requests, the share of each activity kind, hook kind, first Try it kind, style, picture model and judging screen. List the top 5 with shares and an "AVOID NOW" list (anything over 15% of all activities, any opening in more than 1 of 5 lessons). Also list kit kinds just DONE so builders use them.
- - Quality: play 3 random new lessons as a made-up TEST- boy at both sizes; look at one unit side by side. Anything boring, repetitive, confusing, wrong or cheap-looking: a note on its row and a fix request in HOS-QUESTIONS.md if it is live.
- - Stuck pull requests (failed tests, owner stale): fix them or reopen the row.
- - Tell the HoS in 3–5 plain lines: lessons done out of the total, units moving, anything stuck, anything he must decide. No technical words.
+ - BOARD.md and ROLES.md from the lock branches: owner, last commit time, where they are (from HANDOFF.md). Stale 3 hours: mark OPEN with "carry on from <branch>".
+ - HOS-QUESTIONS.md: copy every new "HOS QUESTION:" line from open pull request descriptions; remove answered ones.
+ - PATTERNS.md: count, across all Round 2 lessons on main and in open pull requests, the share of each activity kind, hook kind and look, first Try it kind, style, setting, picture model, judging screens, chant vs move, and new kit kinds used. Update THE CAPPED LIST (anything over 15% of all screens, or in more than 1 of 5 lessons, or in two lessons in a row by different builders) and "Kit kinds just DONE". List the 5 most recent Round 2 lessons with their screen-picture folders (for A6).
+ - Quality: play 3 random new lessons as a made-up TEST- boy at both sizes; run the read-aloud check and the bored-boy test on them. Anything boring, repetitive, too hard to read, confusing, wrong or cheap-looking: a note on its row, and a fix request in HOS-QUESTIONS.md if it is live.
+ - Stuck pull requests (failed tests, clashes, owner stale): fix them or reopen the row.
+ - TASHBAR FLYBY (HoS 2026-11-29: he flies by all the new curriculum about every 6 hours, from any account): from a fresh origin/main run node tools/lesson-redesign/flyby.js <your scratchpad>/flyby (it plays every new Round 2 lesson, keeps 5 screens each, runs the newest quality check, counts what repeats, lists who is working and every HOS QUESTION / hold), then republish it to the SAME link, https://claude.ai/artifact/RZTJgCEToiBNgC6PWNZEBF (Artifact tool: url = that link, file_path = flyby/index.html, root = the flyby folder, files = flyby/files.json). Never make a new link. The page only reports: nothing ever waits for it (HoS: "the flyby shouldn't hold back things from going live"). If your account cannot update that link, say so in your report so the HoS can share edit access.
+ - Tell the HoS in 3-5 plain lines: lessons done out of the total, units moving, what repeats, anything stuck, anything he must decide. No technical words.
 
 D4. ART DESK (the HoS's other account)
  Every hour: send the unsent lines in docs/art-orders/QUEUE.md as one numbered email to the image account; check replies; check each picture against its order and docs/HANDOFF-PICS.md; add good ones to art/ (original, app-ready file, catalog row; node tools/art-catalog.js) in a pull request; mark DONE and tell the waiting rows. A picture that breaks a rule is never used quietly and never dropped quietly (CLAUDE.md, Shared art library (g)). Never delete, replace or rename a library item.
