@@ -166,6 +166,8 @@ module.exports = async function (pg, shots) {
             if (document.documentElement.scrollWidth > innerWidth + 1) { err = d.type + ': scrolls sideways at ' + innerWidth + ' px'; break; }
             const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
             if (small.length) { err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ')'; break; }
+            if (d.type === 'edit') { const hid = [...app.querySelectorAll('.cke-w[data-obk=w]')].filter(el => el.textContent.length > 3).find(el => { const r = el.getBoundingClientRect(); return [r.left + 3, r.right - 3].some(x => { const h = document.elementFromPoint(x, r.top + r.height / 2); return h && h.closest('.cke-w') && h.closest('.cke-w') !== el; }); });
+              if (hid) { err = 'edit: the edge of "' + hid.textContent + '" is covered by the word next to it (a tap there hits the wrong word)'; break; } }
           if (d.type === 'organizer') out.shapes = Object.assign(out.shapes || {}, { [d.shape]: 1 });
             const shotKey = d.type === 'organizer' ? 'organizer-' + d.shape : d.type;
             if (window.__ckaShotsOn && !(window.__ckaShot || {})[shotKey]) { (window.__ckaShot = window.__ckaShot || {})[shotKey] = 1; out.shots.push(shotKey); window.__ckaWait = shotKey; for (let w = 0; w < 100 && window.__ckaWait; w++) await sleep(30); } }
