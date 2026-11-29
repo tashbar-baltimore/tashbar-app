@@ -18,35 +18,35 @@
 | Row | Grade | Unit (lessons) | Lessons | Round 1 | Status | Owner (session link) | Last update (UTC) | Where I am / pull requests |
 |---|---|---|---|---|---|---|---|---|
 | G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 20:53 | 1 of 1 live (#731) |
-| G2-MATH.MEAS | 2 | MATH.MEAS.L03 | 4 | 0 | BUILDING | https://claude.ai/code/session_01JPKZXFYxQqpJqF2JLuQi26 | 2026-11-29 19:50 | 2 of 4 live (#762). branch claude/work-G2-MATH.MEAS-1 |
+| G2-MATH.MEAS | 2 | MATH.MEAS.L03 | 4 | 0 | BUILDING | https://claude.ai/code/session_01JPKZXFYxQqpJqF2JLuQi26 | 2026-11-29 22:01 | 2 of 4 live (#762). branch claude/work-G2-MATH.MEAS-2 |
 | G2-MATH.NUM | 2 | MATH.NUM.L03 | 2 | 0 | DONE | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 17:04 | 2 of 2 live (#733) |
 | G2-MATH.OPS | 2 | MATH.OPS.L03 | 6 | 6 of 6 (UPGRADE) | DONE | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 20:52 | 6 of 6 live (#739, #749) |
 | G2-MATH.PV | 2 | MATH.PV.L03 | 4 | 4 of 4 (UPGRADE) | SAMPLE (built by the HoS session; copy its quality) | | | |
 | G2-MATH.STAT | 2 | MATH.STAT.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-29 18:47 | 1 of 1 live (#763) |
 | G2-READ.COMP | 2 | READ.COMP.L03 | 6 | 0 | SAMPLE (built by the HoS session; copy its quality) | | | |
-| G2-READ.FLU | 2 | READ.FLU.L03 | 20 | 0 | OPEN | | | |
+| G2-READ.FLU | 2 | READ.FLU.L03 | 20 | 0 | BUILDING | https://claude.ai/code/session_01Cri5bREwAh5Z6eYrnDS3s2 | 2026-11-29 22:02 |  |
 | G2-READ.LIT | 2 | READ.LIT.L03 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-29 21:26 | open: #755 (hold). branch claude/work-G2-READ.LIT-1 |
-| G2-READ.LV | 2 | READ.LV.L03 | 6 | 0 | IN REVIEW | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-29 21:21 | open: #768. branch claude/work-G2-READ.LV-1 |
-| G2-READ.PHON | 2 | READ.PHON.L03 | 18 | 0 | BUILDING | https://claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5 | 2026-11-29 21:06 | branch claude/work-G2-READ.PHON-2 |
+| G2-READ.LV | 2 | READ.LV.L03 | 6 | 0 | DONE | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-29 21:21 | 6 of 6 live (#768) |
+| G2-READ.PHON | 2 | READ.PHON.L03 | 18 | 0 | IN REVIEW | https://claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5 | 2026-11-29 22:01 | open: #784. branch claude/work-G2-READ.PHON-4 |
 | G2-READ.VOC | 2 | READ.VOC.L03 | 6 | 0 | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-29 20:55 | 6 of 6 live (#771, #776) |
-| G2-LANG.GRAM | 2 | LANG.GRAM.L03 | 4 | 4 of 4 (UPGRADE) | BUILDING | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-29 21:24 | Done: plan (reviewed twice by the first builder); all 4 lessons built in the Round 2 shape (src/CoreDataG3.html .03 .04, src/CoreDataG4.html .05 .06) with nowline fixes; pass the gate from main; play  |
+| G2-LANG.GRAM | 2 | LANG.GRAM.L03 | 4 | 4 of 4 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-29 21:34 | open: #782. branch claude/work-G2-LANG.GRAM-1 |
 | G2-LANG.MECH | 2 | LANG.MECH.L03 | 2 | 0 | DONE | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-29 19:49 | 2 of 2 live (#767) |
 | G2-LANG.SENT | 2 | LANG.SENT.L03 | 3 | 3 of 3 (UPGRADE) | DONE | https://claude.ai/code/session_018i8rBsRi2zu2VVpvGQpMkt | 2026-11-29 19:54 | 3 of 3 live (#759) |
-| G2-LANG.USE | 2 | LANG.USE.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01Cri5bREwAh5Z6eYrnDS3s2 | 2026-11-29 18:52 | 1 of 1 live (#758) |
-| G2-WRIT.ESSAY | 2 | WRIT.ESSAY.L03 | 4 | 4 of 4 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-29 21:21 | open: #772. branch claude/work-G2-WRIT.ESSAY-1 |
-| G2-WRIT.HAND | 2 | WRIT.HAND.L03 | 1 | 0 | BUILDING | https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw | 2026-11-29 21:26 | Done: plan, WRIT.HAND.L03.01 in the Round 2 shape, 3 lesson review rounds (all fixes made), merged main (new screen layout), plays to mastered at both sizes, 0 page errors, fresh pictures. Next: bored |
-| G2-WRIT.PARA | 2 | WRIT.PARA.L03 | 5 | 5 of 5 (UPGRADE) | BUILDING | https://claude.ai/code/session_01884AzFQnhhmeUhUd1DSB9h | 2026-11-29 20:18 | Owner: https://claude.ai/code/session_01884AzFQnhhmeUhUd1DSB9h (claimed 2026-11-29 17:07 UTC, lock branch claude/claim-G2-WRIT.PARA) Waiting: screen layout** (CLAUDE.md, HoS 2026-11-29: no new lessons |
-| G2-WRIT.RES | 2 | WRIT.RES.L03 | 2 | 2 of 2 (UPGRADE) | BUILDING | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-29 21:19 | Owner: https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR (lock: claude/claim-G2-WRIT.RES) Done: unit plan docs/lesson-redesign/plans/G2-WRIT.RES.md (master prompt v4, screen layout 6b lines). Ne |
-| G2-WRIT.SENT | 2 | WRIT.SENT.L03 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-29 20:54 | open: #775. branch claude/work-G2-WRIT.SENT-1 |
-| G3-MATH.ALG | 3 | MATH.ALG.L04 | 1 | 0 | BUILDING | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-29 21:27 | Owner: https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc (lock: claude/claim-G3-MATH.ALG) Done: plan `docs/lesson-redesign/plans/G3-MATH.ALG.md` (all texts; every activity passes the kit). Plan  |
-| G3-MATH.FRAC | 3 | MATH.FRAC.L04 | 5 | 0 | BUILDING | https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M | 2026-11-29 21:27 | Done: row claimed; unit plan written (plan review running); check-question fixes in packs/MathMore.html and packs/HowToDo.html (TL_PACKS updated, both now github-only). Next: find the 5 lessons and th |
+| G2-LANG.USE | 2 | LANG.USE.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01Cri5bREwAh5Z6eYrnDS3s2 | 2026-11-29 22:00 | 1 of 1 live (#758). open: #794 |
+| G2-WRIT.ESSAY | 2 | WRIT.ESSAY.L03 | 4 | 4 of 4 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-29 21:49 | open: #772. branch claude/work-G2-WRIT.ESSAY-1 |
+| G2-WRIT.HAND | 2 | WRIT.HAND.L03 | 1 | 0 | BUILDING | https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw | 2026-11-29 21:45 | Done: plan, WRIT.HAND.L03.01 in the Round 2 shape, 3 lesson review rounds (all fixes made), merged main (new screen layout), plays to mastered at both sizes, 0 page errors, fresh pictures. Next: bored |
+| G2-WRIT.PARA | 2 | WRIT.PARA.L03 | 5 | 5 of 5 (UPGRADE) | BUILDING | https://claude.ai/code/session_01884AzFQnhhmeUhUd1DSB9h | 2026-11-29 22:00 | Owner: https://claude.ai/code/session_01884AzFQnhhmeUhUd1DSB9h (claimed 2026-11-29 17:07 UTC, lock branch claude/claim-G2-WRIT.PARA) Waiting: screen layout** (CLAUDE.md, HoS 2026-11-29: no new lessons |
+| G2-WRIT.RES | 2 | WRIT.RES.L03 | 2 | 2 of 2 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-29 21:33 | open: #783. branch claude/work-G2-WRIT.RES-1 |
+| G2-WRIT.SENT | 2 | WRIT.SENT.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-29 20:54 | 1 of 1 live (#775) |
+| G3-MATH.ALG | 3 | MATH.ALG.L04 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-29 21:56 | open: #786. branch claude/work-G3-MATH.ALG-1 |
+| G3-MATH.FRAC | 3 | MATH.FRAC.L04 | 5 | 0 | IN REVIEW | https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M | 2026-11-29 21:59 | open: #792. branch claude/work-G3-MATH.FRAC-checks |
 | G3-MATH.GEO | 3 | MATH.GEO.L04 | 1 | 0 | BUILDING | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-29 21:26 |  |
-| G3-MATH.MEAS | 3 | MATH.MEAS.L04 | 5 | 0 | BUILDING | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-29 21:26 |  |
-| G3-MATH.OPS | 3 | MATH.OPS.L04 | 9 | 0 | OPEN | | | |
-| G3-MATH.PV | 3 | MATH.PV.L04 | 1 | 0 | OPEN | | | |
-| G3-MATH.STAT | 3 | MATH.STAT.L04 | 1 | 0 | OPEN | | | |
-| G3-READ.COMP | 3 | READ.COMP.L04 | 1 | 0 | OPEN | | | |
-| G3-READ.FLU | 3 | READ.FLU.L04 | 2 | 0 | OPEN | | | |
+| G3-MATH.MEAS | 3 | MATH.MEAS.L04 | 5 | 0 | BUILDING | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-29 21:58 | Done: row claimed; MATH.MEAS.L04.01-.05 built in the Round 2 shape (src/OneBiteDataMath.html), off the quality baseline; two unfair check generators fixed (packs/MathMore.html + TL_PACKS line). Next:  |
+| G3-MATH.OPS | 3 | MATH.OPS.L04 | 9 | 0 | BUILDING | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 21:29 | Session: https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF Done: row claimed 2026-11-29 21:35 UTC. Next: plan all 9 lessons (MATH.OPS.L04.01-.09) in docs/lesson-redesign/plans/G3-MATH.OPS.md by  |
+| G3-MATH.PV | 3 | MATH.PV.L04 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-29 21:49 | open: #788. branch claude/work-G3-MATH.PV-1 |
+| G3-MATH.STAT | 3 | MATH.STAT.L04 | 1 | 0 | BUILDING | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-29 22:02 | branch claude/work-G3-MATH.STAT-1 |
+| G3-READ.COMP | 3 | READ.COMP.L04 | 1 | 0 | BUILDING | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-29 21:36 |  |
+| G3-READ.FLU | 3 | READ.FLU.L04 | 2 | 0 | BUILDING | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-29 21:55 | branch claude/work-G3-READ.FLU-1 |
 | G3-READ.LIT | 3 | READ.LIT.L04 | 1 | 0 | OPEN | | | |
 | G3-READ.VOC | 3 | READ.VOC.L04 | 4 | 0 | OPEN | | | |
 | G3-LANG.GRAM | 3 | LANG.GRAM.L04 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
