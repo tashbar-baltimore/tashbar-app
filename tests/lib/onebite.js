@@ -47,6 +47,11 @@ function obkStep(wrong) {
     case 'cloze': { if (OBK.ready(d, s)) return check(); return tap('word', S(d.a)); }
     case 'storymap': { if (OBK.ready(d, s)) return check(); const i = s.at.indexOf(-1), want = S(d.cards[i]);
       if (s.sel < 0) return tap('card', s.pool.findIndex((x, jj) => x === want && !s.used[jj])); return tap('box', i); }
+    case 'area': { const cells = []; if (Array.isArray(d.shape)) d.shape.forEach((r, y) => String(r).split('').forEach((ch, x) => { if (ch === 'x') cells.push(y * 100 + x); })); else for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) cells.push(y * 100 + x);
+      if (s.phase === 'tile') { const k = cells.find(c => !s.on[c]); return tap('sq', k); }
+      const n = cells.length, W0 = Array.isArray(d.shape) ? String(d.shape[0]).length : d.w, H0 = Array.isArray(d.shape) ? d.shape.length : d.h;
+      const ans = Array.isArray(d.o) ? String(d.a) : d.ask === 'multiply' ? H0 + ' × ' + W0 + ' = ' + n : String(n);
+      const j = w ? s.order.findIndex((o, k) => o !== ans && !s.off[k]) : s.order.indexOf(ans); return tap('pick', j); }
     case 'graph': { const sc = d.kind === 'line' ? 1 : (d.scale || 1), dt = (d.kind === 'line' && d.raw && !d.data) ? d.cats.map(c => d.raw.filter(x => String(x) === String(c)).length) : d.data;
       const sh = {}; (d.show || []).forEach(k => { sh[k] = 1; }); const first = d.cats.findIndex((c, k) => !sh[k]);
       const want = d.cats.map((c, k) => w && k === first ? (dt[k] / sc ? dt[k] / sc - 1 : 1) : dt[k] / sc);   /* a wrong try: the first column one step off */
@@ -132,6 +137,7 @@ async function oneBiteSetup(worker) {
     if (!worker) ids.forEach(id => { const b = ONE_BITE[id], m = s => o.bad.push(id + ': ' + s);
       if (!has(id)) m('is not a real lesson id');
       (function walk(x, k) { if (!x || typeof x !== 'object') return; if (k === 'm' && x.type === 'organizer') { const e = window.TLCORE && TLCORE.orgErr ? TLCORE.orgErr(x) : 'the organizer picture kit did not load'; if (e) m('organizer picture: ' + e); return; }
+        if (k === 'm' && x.type === 'area') { const e = window.TLCORE && TLCORE.areaErr ? TLCORE.areaErr(x) : 'the area picture kit did not load'; if (e) m('area picture: ' + e); return; }
         if (k === 'm' && x.type === 'graph') { const e = window.TLCORE && TLCORE.graphErr ? TLCORE.graphErr(x) : 'the graph picture kit did not load'; if (e) m('graph picture: ' + e); return; }
         Object.keys(x).forEach(kk => walk(x[kk], kk)); })(b, '');   /* a chart drawn as a picture (m:{type:'organizer'}) with bad data is refused and named, never shipped blank */
       if (!/^(K1|B23|E45|M68)$/.test(b.band || '')) m('band must be K1, B23, E45 or M68');
