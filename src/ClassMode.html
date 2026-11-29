@@ -222,7 +222,7 @@ function ycRing(s){ if(!s.until) return ''; const left=Math.max(0,Math.round((s.
 function ycBar(s){ const K=window.TLK, pill=(k,t)=>K?K.pill(k,t):`<span>${E(t)}</span>`, y=s.yc;
  const opened=(s.doors||[]).some(k=>DOORS[k]&&DOORS[k].go&&doorOpen(k));
  return `<div class="ycw-bar">${y.next?pill('lock','Next: '+y.next.name+' at '+y.next.show):opened?'':pill('lock','Only your work is open now')}${s.until?pill('prog','Until '+tm(s.until).replace(/\s?[AP]M$/i,'')):''}</div>`; }
-let ycCelebrated='';
+let ycCelebrated='', ycDoneSeen={id:'',n:0};
 function ycConfetti(){ if(YCW.reduce) return; const c=document.createElement('div'); c.className='ycconf'; const col=['#FF6B8A','#FFD24D','#5BC0FF','#9B7BFF','#4ADE80','#FFB938'];
  c.innerHTML=(YCW_ART['ycb-confetti']?`<img class="ycburst" src="/pics/ycb-confetti.webp" alt="">`:'')+Array.from({length:90},(_,i)=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${col[i%6]};--dx:${((Math.random()-.5)*30).toFixed(1)}vw;animation-delay:${(Math.random()*0.6).toFixed(2)}s"></i>`).join(''); document.body.appendChild(c); setTimeout(()=>c.remove(),3800); try{ SND.win&&SND.win(); }catch(e){} }
 /* SHELL OVERHAUL STEP 3: the afternoon on the new shell's look (kit scene, stone plaque, picture buttons, readable cards) */
@@ -300,6 +300,7 @@ function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)
  const sub=x=>x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
  const todo=B.core.filter(x=>!isDone(x)), finished=B.core.filter(isDone);
  if(complete&&ycCelebrated!==s.id){ ycCelebrated=s.id; setTimeout(ycConfetti,500); }
+ if(ycDoneSeen.id===s.id&&done>ycDoneSeen.n&&!complete){ try{ SND.chime&&SND.chime(); }catch(e){} } ycDoneSeen={id:s.id,n:done};   /* a warm chime when a crystal lights (docs/WORLD.md) */
  const why=y.why==='empty'?'No class work right now, so it is time for your bucket list.':y.why==='now'?'Your teacher sent you to your bucket list.':complete?'Your core is done. Your add-ons are open!':'Do your core tasks in any order. Each one you finish lights a crystal.';
  const crystals=`<div class="ycq-crystals" aria-label="${done} of ${B.core.length} crystals lit">${B.core.map((x,i)=>ycCrystal(i<done,i)).join('')}</div>`;
  const board=`<div class="ycq-board${complete?' ycq-glow':''}${window.SHK&&SHK.has('ycw-k-board')?' ycq-pic':''}">
