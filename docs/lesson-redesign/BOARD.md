@@ -1,60 +1,175 @@
-# New Lessons board (HoS 2026-11-27)
+# New Lessons board, Round 2 (HoS 2026-11-29)
 
-Every lesson moves to the new shape in `DESIGN.md` (THINK, LEARN, TRY IT, SHOW ME, DONE). This board lists the work, one row per job.
-The prompts for builder accounts are in `PROMPTS.md`.
+**What the HoS asked for:** rich, colorful, informative visuals; real teaching methods ("deeply educational, deeply special education"); "no repetition, no routine, not so much judging; boys learning and producing: building, explaining, solving; constant variety; every screen should look different." The rules are in `DESIGN.md`, "Round 2"; the prompt every session runs is in `PROMPTS.md`, "Master prompt". Round 1's board is kept in `BOARD-ROUND1.md`.
 
-**What the HoS asked for:** "Redo the way lessons are taught. Much better informative graphics, interactive lessons and fun different ways to learn. Simple, quick, super kid-friendly language. Text easy and fun to read, laid out nicely, the words that matter highlighted. Hooks never repetitive, never the same three things. Fewer, deeper activities. Done in 1.0. Go live."
+**One row = one unit:** one subject area at one grade (for example `MATH.PV.L03` = Grade 2 place value). The quality gate checks variety across exactly these lessons, so one builder owns the whole unit. "Round 1" = how many of its lessons were built in Round 1; they are redone by the Round 2 rules (UPGRADE).
 
-## How to claim (builders)
-1. Read this file on a fresh `origin/main`, and list the open pull requests titled `New Lessons claim: …`.
-2. Take the first `OPEN` row, top to bottom, that has no open claim pull request.
-3. Open a pull request titled `New Lessons claim: <ID>` that changes **only your row**: status `TAKEN`, your session link, the time (UTC) and "where I am". It is docs only and goes live by itself.
-4. Redo the row's lessons in batches of about 6–10 (one pull request per batch). Update your row each time you ship and when you stop. Mark it `DONE` only when every lesson in the row is live on main in the new shape.
+**Order:** Grade 2 first, then Grades 3 to 8, then the young levels (K, Grade 1: bridges for older boys; K–1 boys play the K–1 games), and Kodesh last.
 
-**Stale:** a `TAKEN` row with no commit, no open pull request and no update for **6 hours** is `OPEN` again. The next builder carries on from where it stopped.
+## How to claim a row (instant, safe when 20 sessions start at once)
+1. `git fetch origin`. Take the first row, top to bottom, whose status is OPEN.
+2. **Lock it:** `git commit --allow-empty -m "claim <row> <your session link>"` on top of `origin/main`, then `git push origin HEAD:refs/heads/claude/claim-<row>`. If the push is **rejected**, another session holds the row: take the next OPEN row and try again. A push that works means the row is yours.
+3. Then open a pull request titled `New Lessons claim: <row>` that changes only your row here (TAKEN, your session link, UTC time, "planning"). Batch titles: `New Lessons <row> batch <n>: ...` (the row guard check fails a batch from anyone who does not hold the row).
+4. **Stale (3 hours with no commit on the row's branches, no pull request, no row update):** the row may be taken over. Fetch `claude/claim-<row>`, add an empty commit "takeover <row> <your session link>", push it (a plain push; if it is rejected, someone else took it first). Carry on from the row's branches and its `HANDOFF.md`.
 
-## Progress
-_Lessons in the new shape: the test prints `newShapeLessons` (tests/lib/obquality.js). About 734 lessons have activities._
-
-| Row | Job | Lessons (levels) | Files | Status | Owner (session link) | Last update (UTC) | Where I am / pull requests |
-|---|---|---|---|---|---|---|---|
-| P0 | Engine + 3 sample lessons | MATH.OPS.L03.01, READ.COMP.L05.05, SS.GEO.L07.01 | src/OneBite.html, src/UiKit.html, tests | DONE | https://claude.ai/code/session_015qpxB9anh6EkNUEJ97DHM5 | 2026-11-27 15:25 | Live: #635 |
-| C1 | Coordinator fixes after the first play-through | MATH.OPS.L03.01 (hops) | src/OneBiteKit.html, src/MoneyShow.html, tests/lib/onebite.js | DONE | https://claude.ai/code/session_015qpxB9anh6EkNUEJ97DHM5 | 2026-11-28 07:20 | Live: #652 (hop `land:true`, banner on the top strip in lessons) |
-| M1 | Math Grades 2–3 | MATH.* L03–L04 (about 40) | src/OneBiteDataMath*.html | TAKEN | https://claude.ai/code/session_015qpxB7XmZvjATFQQqEVW6e | 2026-11-28 23:15 | Batch 1 (9) live: #674. Batch 2 on branch claude/newlessons-M1-2: batch 1 hops now `land:true`; MATH.MEAS.L03.01–.04, NUM.L03.01–.02, GEO.L03.01, STAT.L03.01 written, tests and fresh review running, pull request next. Then the 23 L04 lessons. |
-| M2 | Math Grades 4–8 | MATH.* L05–L09 (about 22) | src/OneBiteDataMath*.html, src/OneBiteDataUpper.html | TAKEN | https://claude.ai/code/session_01AAtYyp9c99qttfgRvMsPHe | 2026-11-29 01:59 | Batch 1 (14 Grade 4–5 lessons, L05) in #640. |
-| R1 | C45 Grade 4 reading, part 1 | READ.* L05 in C45 (first 30) | src/CoreDataC45*.html | OPEN | | 2026-11-29 00:30 | Rows 2–19 LIVE: #706, #707 (a builder with no claim, branches claude/newlessons-R1-b1/-b2; check for a -b3 branch before you start). Row 1 READ.COMP.L05.05 review fixes (oven line, umbrella sort, tile order): the L05.05 pull request. Left: rows 20–30 of the C45 teaching order (READ.COMP.L05.17–.21, READ.LIT.L05.07, READ.COMP.L05.22–.23, READ.FLU.L05.05, READ.COMP.L05.24–.25), 11 lessons. |
-| R2 | C45 Grade 4 reading, part 2 | READ.* L05 in C45 (other 30) | src/CoreDataC45*.html | OPEN | | 2026-11-28 12:10 | Stale (since 2026-11-27 17:20): set OPEN 2026-11-28 12:10. Claimed, no batch pushed yet. |
-| R3 | C45 Grade 5 reading, part 1 | READ.* L06 in C45 (first 31) | src/CoreDataC45*.html | OPEN | | 2026-11-28 12:10 | Stale (since 2026-11-27 19:02): set OPEN 2026-11-28 12:10. Batch 1 (11 lessons) is LIVE (#661). Drafts on branches claude/newlessons-R3-2 and claude/newlessons-R3-3 (pushed, no pull request): start from them. |
-| R4 | C45 Grade 5 reading, part 2 | READ.* L06 in C45 (other 31) | src/CoreDataC45*.html | TAKEN | https://claude.ai/code/session_018xnj4LEbe8SMGMdwvraVrv | 2026-11-29 02:30 | Its 31 = Grade 5 lessons #32–62 of the C45 teaching order: READ.LIT.L06.31 … READ.FLU.L06.30. Batch 1 (READ.LIT.L06.31–.36) LIVE (#712). Batch 2 (READ.LIT.L06.37–.41, Lighthouse 8–12) in its pull request. Next: READ.FLU.L06.11–.30 (src/CoreDataC45H2.html, H4, H6). |
-| R5 | C68 Grades 6–8 reading | 37 lessons (L07–L09) | src/CoreDataC68*.html | TAKEN | https://claude.ai/code/session_018i8rBvuZvXZHSMsg36CbxZ | 2026-11-29 00:30 | 14 of 37 LIVE (#667, #671: Units 7.5–7.8). Batch 3 (Unit 8.8: READ.LIT.L09.11–13, READ.FLU.L09.03) in its pull request, reviewed 4–5. Next: CoreDataC68H2 (10 lessons; file near 150 KB, split first), then CoreDataC68H7 (9). |
-| R6 | F Grade 2 fluency + C23 | 39 + 3 lessons (L03) | src/CoreDataF*.html, src/CoreDataFH*.html, src/CoreDataC23*.html | TAKEN | https://claude.ai/code/session_015qpxB9aMQFaeLZMi5QymPB | 2026-11-28 07:20 | Batch 1 (READ.PHON.L03.04–.18, 15 lessons) in branch claude/newlessons-R6-1: reviewed, tests running, pull request next. Then FLU, LV, COMP, WRIT.HAND |
-| R7 | Other reading, language, writing (not in a job) | READ.*, LANG.*, WRIT.* in OneBiteData*.html, L03+ (about 40) | src/OneBiteDataRead*.html, src/OneBiteDataWrit.html, src/OneBiteDataUpper.html | OPEN | | 2026-11-28 12:10 | Stale (since 2026-11-27 19:00): set OPEN 2026-11-28 12:10. Claimed, no batch pushed yet. |
-| G1 | Grammar Grades 2–4 | G lessons L03–L05 (49) | src/CoreDataG*.html | OPEN | | | |
-| G2 | Grammar Grades 5–8 | G lessons L06–L09 (53) | src/CoreDataG*.html | TAKEN | https://claude.ai/code/session_015qpxB9VcPo74ZQ8fKvNuAY | 2026-11-28 07:10 | All 53 drafted on branch claude/newlessons-G2-1; 40 passed independent review (all 4–5), the rest in re-review. Batch pull requests next. |
-| W1 | Writing Grades 2–3 (W13) | 37 lessons (L03–L04) | src/CoreDataW13*.html | TAKEN | https://claude.ai/code/session_015qpxB79jFSpAbmbdZf2W1w | 2026-11-28 18:20 | All 37 written and reviewed 4–5. Batch 1 (11 Grade 2 lessons) = #694. Batches 2–4 (26 Grade 3 lessons, branches claude/newlessons-W1-2/3/4) being played as a boy, then their pull requests |
-| W2 | Writing Grades 4–5 (W48) | 50 lessons (L05–L06) | src/CoreDataW48*.html | TAKEN | https://claude.ai/code/session_015qpxBA4q9oXCibnuQ4yWC2 | 2026-11-28 18:45 | 14 of 50: batch 1 live (#682, 8 lessons); batch 2 (W486, 6 story lessons) in its pull request; next W487 (6) |
-| W3 | Writing Grades 6–8 (W48) | 57 lessons (L07–L09) | src/CoreDataW48*.html | TAKEN | https://claude.ai/code/session_015qpxB94YmCQzBn7jqxa8Qk | 2026-11-28 18:20 | Batch 1 (20: W483, W484, W485, W488, W489) in #686; batch 2 (17: W4810, W4813, W4814, W4815) reviewed, its pull request next; batch 3 (9 research: W4818, W4819, W4822) drafted. Left after that: W4823, W4824, W4825 (11) |
-| S1 | Social Studies | SS.* (about 30) | src/CoreDataS*.html, src/OneBiteData*.html | TAKEN | https://claude.ai/code/session_01F5TiU4od5Zx9ehc91uE2m8 | 2026-11-29 01:00 | Batch 1 (SS.HIST.L07.01–04, SS.JHIST.L07.01) LIVE (#665). Batch 2 (6 Grade 4 lessons, SS.*.L05, with US regions, latitude and colonies maps) = #713. Next: Grade 5 (SS.*.L06, 7), then L08 (6), L09 (6). |
-| S2 | Science | SCI.* (20) | src/CoreDataS2.html, src/CoreDataS3.html and the other src/CoreDataS*.html | OPEN | | 2026-11-28 18:10 | Stale (last activity 2026-11-27 21:46): set OPEN 2026-11-28 18:10. Batch 1 (8 of 20: SCI.SKY.L05.01–04, SCI.LAND.L06.01–04) LIVE (#673). Next: the other 12. |
-| K1 | Kodesh (Chumash, Kriah, Halacha, Tefillah, Navi, Mishnah) | LK.* (65) | src/OneBiteDataKodesh.html (and src/KriyahMore.html) | WAIT (take only when every other row is TAKEN or DONE; HoS 2026-11-27) | | | Kodesh: REBBE review after live |
-| L1 | Young levels (seen as bridges and by older boys filling gaps; K–1 boys play the K–1 games) | MATH.*, READ.* L01–L02 (about 70) | src/OneBiteData*.html | OPEN (last) | | | |
-
-## Coordinator notes 
-- **2026-11-28 18:10 (for the HoS):** About 73 lessons are live in the new shape now (today: 15 Grade 5 grammar, 7 more Grade 7 reading, 5 Grade 6 history, 8 Grade 4–5 writing). Played LANG.GRAM.L06.04, SS.HIST.L07.02 and READ.COMP.L08.12 as a boy at both sizes: all three clear, warm and finished with no errors; the history lesson builds the map of Bavel and Persia as he reads. Builders work in bursts because this account's 5-hour limit runs out in about an hour. R5, S1 and S2 (other accounts) went quiet and are open again. Nothing for you to decide.
-  - Small: two Grade 6 history check questions offer "America" as a wrong answer ("Persia, Rome, or America?"); a nearer wrong answer (Greece, Egypt) would make the boy think. For row S1.
-- **2026-11-28 12:30 play-through (TEST- boy, 1366×768 and 390 px): MATH.PV.L03.02, SCI.LAND.L06.02, WRIT.PARA.L05.07.** All three play to mastered, 0 page errors, clear and warm; the science water-in-100-cups hook and the writing "wanders off" lessons are strong.
-  - **M1 (fix in the next batch):** M1 batch 1 was built before `land:true` went live, so its hops are one tap per hop. MATH.PV.L03.02 takes **64 taps**: "Hop 10 tens from 0" is 10 taps, "Hop by 100s" 6 taps. Switch every hop that is not itself the counting skill to `land:true` (DESIGN.md, "No tap-tap counting"), in MATH.PV.L03.02 and the other batch 1 lessons (e.g. "hop back 8 from 35").
-  - **All rows:** the green "+$20 YOU EARNED IT" banner can still land over the first screen of the next lesson when a boy taps Next level quickly (it starts on the Done screen). Small; noted for gap B7.
-- **2026-11-28 12:10 (for the HoS):** 9 math, 8 science, 11 Grade 5 reading and 8 Grade 4–5 writing lessons are live in the new shape, plus the 3 samples. Grammar, Grade 2 reading, Grade 7 reading, Grade 6 history and more writing are finished and waiting for their final check. This account keeps hitting its 5-hour limit, so builders work in bursts. Six jobs from other accounts went quiet overnight and are open again for any builder. Nothing for you to decide.
-
-- **Math (M1, M2):** for Grade 2 and up, use hop `land:true` (the boy taps where the frog lands), not tap-tap hopping. See DESIGN.md, "No tap-tap counting". In MATH.OPS.L03.01, "build 73" still takes about 10 taps.
-- **R1 (or whichever row holds it):** READ.COMP.L05.05 is done (P0). Its Try it 2 tile "the oven is hot by 5" reads oddly ("by 5 o'clock"?). Fix it with a fresh review.
-- **All rows:** on a phone, a "try again" line can push the activity below the Check bar (gap B7).
-
-## Rules for every row (binding)
-- Follow `DESIGN.md` and CLAUDE.md. The quality gate (`node tests/run.js`) must pass; it checks the new rules, including hook variety inside a set.
-- **Every hook in a set is a different kind** where you can; never the same kind twice in a row, never one kind for more than a third of a set.
-- Keep every check question (Show me) as it is unless a fresh reviewer finds it wrong. Every check question must be answerable from what the lesson now teaches.
-- A fresh reviewer (one that did not write the lessons) scores each lesson 1–5 on the 9 points against the lesson data and its full range of check questions. Ship only when every score is 4 or 5. Put the table in the pull request.
-- Play every lesson as a made-up TEST- boy at 1366×768 and phone size (`node tools/lesson-redesign/audit.js OUTDIR ID,ID`), LOOK at every screen, and put pictures in the pull request.
-- Pictures and art: search `art/CATALOG.md` first; new art goes in `art/` (CLAUDE.md "Shared art library").
+## Rows
+| Row | Grade | Unit (lessons) | Lessons | Round 1 | Status | Owner (session link) | Last update (UTC) | Where I am / pull requests |
+|---|---|---|---|---|---|---|---|---|
+| G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | OPEN | | | |
+| G2-MATH.MEAS | 2 | MATH.MEAS.L03 | 4 | 0 | OPEN | | | |
+| G2-MATH.NUM | 2 | MATH.NUM.L03 | 2 | 0 | OPEN | | | |
+| G2-MATH.OPS | 2 | MATH.OPS.L03 | 6 | 6 of 6 (UPGRADE) | OPEN | | | |
+| G2-MATH.PV | 2 | MATH.PV.L03 | 4 | 4 of 4 (UPGRADE) | SAMPLE (built by the HoS session; copy its quality) | | | |
+| G2-MATH.STAT | 2 | MATH.STAT.L03 | 1 | 0 | OPEN | | | |
+| G2-READ.COMP | 2 | READ.COMP.L03 | 6 | 0 | SAMPLE (built by the HoS session; copy its quality) | | | |
+| G2-READ.FLU | 2 | READ.FLU.L03 | 20 | 0 | OPEN | | | |
+| G2-READ.LIT | 2 | READ.LIT.L03 | 1 | 0 | OPEN | | | |
+| G2-READ.LV | 2 | READ.LV.L03 | 6 | 0 | OPEN | | | |
+| G2-READ.PHON | 2 | READ.PHON.L03 | 18 | 0 | OPEN | | | |
+| G2-READ.VOC | 2 | READ.VOC.L03 | 6 | 0 | OPEN | | | |
+| G2-LANG.GRAM | 2 | LANG.GRAM.L03 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G2-LANG.MECH | 2 | LANG.MECH.L03 | 2 | 0 | OPEN | | | |
+| G2-LANG.SENT | 2 | LANG.SENT.L03 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
+| G2-LANG.USE | 2 | LANG.USE.L03 | 1 | 0 | OPEN | | | |
+| G2-WRIT.ESSAY | 2 | WRIT.ESSAY.L03 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G2-WRIT.HAND | 2 | WRIT.HAND.L03 | 1 | 0 | OPEN | | | |
+| G2-WRIT.PARA | 2 | WRIT.PARA.L03 | 5 | 5 of 5 (UPGRADE) | OPEN | | | |
+| G2-WRIT.RES | 2 | WRIT.RES.L03 | 2 | 2 of 2 (UPGRADE) | OPEN | | | |
+| G2-WRIT.SENT | 2 | WRIT.SENT.L03 | 1 | 0 | OPEN | | | |
+| G3-MATH.ALG | 3 | MATH.ALG.L04 | 1 | 0 | OPEN | | | |
+| G3-MATH.FRAC | 3 | MATH.FRAC.L04 | 5 | 0 | OPEN | | | |
+| G3-MATH.GEO | 3 | MATH.GEO.L04 | 1 | 0 | OPEN | | | |
+| G3-MATH.MEAS | 3 | MATH.MEAS.L04 | 5 | 0 | OPEN | | | |
+| G3-MATH.OPS | 3 | MATH.OPS.L04 | 9 | 0 | OPEN | | | |
+| G3-MATH.PV | 3 | MATH.PV.L04 | 1 | 0 | OPEN | | | |
+| G3-MATH.STAT | 3 | MATH.STAT.L04 | 1 | 0 | OPEN | | | |
+| G3-READ.COMP | 3 | READ.COMP.L04 | 1 | 0 | OPEN | | | |
+| G3-READ.FLU | 3 | READ.FLU.L04 | 2 | 0 | OPEN | | | |
+| G3-READ.LIT | 3 | READ.LIT.L04 | 1 | 0 | OPEN | | | |
+| G3-READ.VOC | 3 | READ.VOC.L04 | 4 | 0 | OPEN | | | |
+| G3-LANG.GRAM | 3 | LANG.GRAM.L04 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G3-LANG.MECH | 3 | LANG.MECH.L04 | 3 | 0 | OPEN | | | |
+| G3-LANG.SENT | 3 | LANG.SENT.L04 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G3-LANG.USE | 3 | LANG.USE.L04 | 1 | 0 | OPEN | | | |
+| G3-WRIT.ESSAY | 3 | WRIT.ESSAY.L04 | 6 | 6 of 6 (UPGRADE) | OPEN | | | |
+| G3-WRIT.PARA | 3 | WRIT.PARA.L04 | 16 | 16 of 16 (UPGRADE) | OPEN | | | |
+| G3-WRIT.RES | 3 | WRIT.RES.L04 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G4-MATH.ALG | 4 | MATH.ALG.L05 | 1 | 1 of 1 (UPGRADE) | OPEN | | | |
+| G4-MATH.FRAC | 4 | MATH.FRAC.L05 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
+| G4-MATH.GEO | 4 | MATH.GEO.L05 | 1 | 1 of 1 (UPGRADE) | OPEN | | | |
+| G4-MATH.MEAS | 4 | MATH.MEAS.L05 | 2 | 2 of 2 (UPGRADE) | OPEN | | | |
+| G4-MATH.NUM | 4 | MATH.NUM.L05 | 1 | 1 of 1 (UPGRADE) | OPEN | | | |
+| G4-MATH.OPS | 4 | MATH.OPS.L05 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
+| G4-MATH.PV | 4 | MATH.PV.L05 | 2 | 2 of 2 (UPGRADE) | OPEN | | | |
+| G4-MATH.STAT | 4 | MATH.STAT.L05 | 1 | 1 of 1 (UPGRADE) | OPEN | | | |
+| G4-READ.COMP | 4 | READ.COMP.L05 | 21 | 12 of 21 (UPGRADE) | OPEN | | | |
+| G4-READ.FLU | 4 | READ.FLU.L05 | 23 | 3 of 23 (UPGRADE) | OPEN | | | |
+| G4-READ.LIT | 4 | READ.LIT.L05 | 16 | 4 of 16 (UPGRADE) | OPEN | | | |
+| G4-READ.VOC | 4 | READ.VOC.L05 | 7 | 0 | OPEN | | | |
+| G4-LANG.GRAM | 4 | LANG.GRAM.L05 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
+| G4-LANG.MECH | 4 | LANG.MECH.L05 | 2 | 0 | OPEN | | | |
+| G4-LANG.SENT | 4 | LANG.SENT.L05 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
+| G4-LANG.USE | 4 | LANG.USE.L05 | 3 | 2 of 3 (UPGRADE) | OPEN | | | |
+| G4-WRIT.ESSAY | 4 | WRIT.ESSAY.L05 | 7 | 1 of 7 (UPGRADE) | OPEN | | | |
+| G4-WRIT.PARA | 4 | WRIT.PARA.L05 | 16 | 9 of 16 (UPGRADE) | OPEN | | | |
+| G4-WRIT.RES | 4 | WRIT.RES.L05 | 3 | 0 | OPEN | | | |
+| G4-SS.GEO | 4 | SS.GEO.L05 | 2 | 2 of 2 (UPGRADE) | OPEN | | | |
+| G4-SS.HIST | 4 | SS.HIST.L05 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
+| G4-SS.JHIST | 4 | SS.JHIST.L05 | 1 | 1 of 1 (UPGRADE) | OPEN | | | |
+| G4-SCI.SKY | 4 | SCI.SKY.L05 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G5-READ.COMP | 5 | READ.COMP.L06 | 13 | 4 of 13 (UPGRADE) | OPEN | | | |
+| G5-READ.FLU | 5 | READ.FLU.L06 | 24 | 2 of 24 (UPGRADE) | OPEN | | | |
+| G5-READ.LIT | 5 | READ.LIT.L06 | 25 | 16 of 25 (UPGRADE) | OPEN | | | |
+| G5-READ.VOC | 5 | READ.VOC.L06 | 5 | 5 of 5 (UPGRADE) | OPEN | | | |
+| G5-LANG.GRAM | 5 | LANG.GRAM.L06 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G5-LANG.MECH | 5 | LANG.MECH.L06 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
+| G5-LANG.SENT | 5 | LANG.SENT.L06 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
+| G5-WRIT.ESSAY | 5 | WRIT.ESSAY.L06 | 9 | 3 of 9 (UPGRADE) | OPEN | | | |
+| G5-WRIT.PARA | 5 | WRIT.PARA.L06 | 12 | 1 of 12 (UPGRADE) | OPEN | | | |
+| G5-WRIT.RES | 5 | WRIT.RES.L06 | 3 | 0 | OPEN | | | |
+| G5-SS.CIV | 5 | SS.CIV.L06 | 2 | 0 | OPEN | | | |
+| G5-SS.HIST | 5 | SS.HIST.L06 | 3 | 0 | OPEN | | | |
+| G5-SS.JHIST | 5 | SS.JHIST.L06 | 2 | 0 | OPEN | | | |
+| G5-SCI.LAND | 5 | SCI.LAND.L06 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G6-READ.COMP | 6 | READ.COMP.L07 | 5 | 0 | OPEN | | | |
+| G6-READ.FLU | 6 | READ.FLU.L07 | 1 | 0 | OPEN | | | |
+| G6-READ.LIT | 6 | READ.LIT.L07 | 4 | 0 | OPEN | | | |
+| G6-READ.VOC | 6 | READ.VOC.L07 | 8 | 7 of 8 (UPGRADE) | OPEN | | | |
+| G6-LANG.GRAM | 6 | LANG.GRAM.L07 | 3 | 0 | OPEN | | | |
+| G6-LANG.MECH | 6 | LANG.MECH.L07 | 2 | 0 | OPEN | | | |
+| G6-LANG.SENT | 6 | LANG.SENT.L07 | 2 | 0 | OPEN | | | |
+| G6-LANG.USE | 6 | LANG.USE.L07 | 2 | 0 | OPEN | | | |
+| G6-WRIT.ESSAY | 6 | WRIT.ESSAY.L07 | 7 | 5 of 7 (UPGRADE) | OPEN | | | |
+| G6-WRIT.PARA | 6 | WRIT.PARA.L07 | 10 | 8 of 10 (UPGRADE) | OPEN | | | |
+| G6-WRIT.RES | 6 | WRIT.RES.L07 | 4 | 0 | OPEN | | | |
+| G6-SS.GEO | 6 | SS.GEO.L07 | 1 | 1 of 1 (UPGRADE) | OPEN | | | |
+| G6-SS.HIST | 6 | SS.HIST.L07 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
+| G6-SS.JHIST | 6 | SS.JHIST.L07 | 1 | 1 of 1 (UPGRADE) | OPEN | | | |
+| G6-SCI.LAND | 6 | SCI.LAND.L07 | 4 | 0 | OPEN | | | |
+| G7-READ.COMP | 7 | READ.COMP.L08 | 11 | 10 of 11 (UPGRADE) | OPEN | | | |
+| G7-READ.LIT | 7 | READ.LIT.L08 | 5 | 4 of 5 (UPGRADE) | OPEN | | | |
+| G7-READ.VOC | 7 | READ.VOC.L08 | 8 | 6 of 8 (UPGRADE) | OPEN | | | |
+| G7-LANG.GRAM | 7 | LANG.GRAM.L08 | 3 | 0 | OPEN | | | |
+| G7-LANG.MECH | 7 | LANG.MECH.L08 | 2 | 0 | OPEN | | | |
+| G7-LANG.SENT | 7 | LANG.SENT.L08 | 2 | 0 | OPEN | | | |
+| G7-LANG.USE | 7 | LANG.USE.L08 | 1 | 0 | OPEN | | | |
+| G7-WRIT.ESSAY | 7 | WRIT.ESSAY.L08 | 5 | 2 of 5 (UPGRADE) | OPEN | | | |
+| G7-WRIT.PARA | 7 | WRIT.PARA.L08 | 11 | 10 of 11 (UPGRADE) | OPEN | | | |
+| G7-WRIT.RES | 7 | WRIT.RES.L08 | 4 | 0 | OPEN | | | |
+| G7-SS.HIST | 7 | SS.HIST.L08 | 3 | 0 | OPEN | | | |
+| G7-SS.JHIST | 7 | SS.JHIST.L08 | 3 | 0 | OPEN | | | |
+| G7-SCI.PLANT | 7 | SCI.PLANT.L08 | 4 | 0 | OPEN | | | |
+| G8-MATH.ALG | 8 | MATH.ALG.L09 | 1 | 0 | OPEN | | | |
+| G8-MATH.FUNC | 8 | MATH.FUNC.L09 | 1 | 0 | OPEN | | | |
+| G8-MATH.GEO | 8 | MATH.GEO.L09 | 4 | 0 | OPEN | | | |
+| G8-MATH.NUM | 8 | MATH.NUM.L09 | 4 | 0 | OPEN | | | |
+| G8-MATH.STAT | 8 | MATH.STAT.L09 | 2 | 0 | OPEN | | | |
+| G8-READ.COMP | 8 | READ.COMP.L09 | 9 | 0 | OPEN | | | |
+| G8-READ.FLU | 8 | READ.FLU.L09 | 3 | 1 of 3 (UPGRADE) | OPEN | | | |
+| G8-READ.LIT | 8 | READ.LIT.L09 | 7 | 3 of 7 (UPGRADE) | OPEN | | | |
+| G8-READ.VOC | 8 | READ.VOC.L09 | 6 | 5 of 6 (UPGRADE) | OPEN | | | |
+| G8-LANG.GRAM | 8 | LANG.GRAM.L09 | 6 | 0 | OPEN | | | |
+| G8-LANG.MECH | 8 | LANG.MECH.L09 | 3 | 0 | OPEN | | | |
+| G8-LANG.SENT | 8 | LANG.SENT.L09 | 2 | 0 | OPEN | | | |
+| G8-LANG.USE | 8 | LANG.USE.L09 | 1 | 0 | OPEN | | | |
+| G8-WRIT.ESSAY | 8 | WRIT.ESSAY.L09 | 6 | 4 of 6 (UPGRADE) | OPEN | | | |
+| G8-WRIT.PARA | 8 | WRIT.PARA.L09 | 9 | 8 of 9 (UPGRADE) | OPEN | | | |
+| G8-WRIT.RES | 8 | WRIT.RES.L09 | 3 | 0 | OPEN | | | |
+| G8-SS.CIV | 8 | SS.CIV.L09 | 2 | 0 | OPEN | | | |
+| G8-SS.ECON | 8 | SS.ECON.L09 | 1 | 0 | OPEN | | | |
+| G8-SS.HIST | 8 | SS.HIST.L09 | 2 | 0 | OPEN | | | |
+| G8-SS.JHIST | 8 | SS.JHIST.L09 | 1 | 0 | OPEN | | | |
+| G8-SCI.MATT | 8 | SCI.MATT.L09 | 4 | 0 | OPEN | | | |
+| GK-MATH.GEO | K | MATH.GEO.L01 | 3 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-MATH.MEAS | K | MATH.MEAS.L01 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-MATH.NUM | K | MATH.NUM.L01 | 6 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-MATH.OPS | K | MATH.OPS.L01 | 4 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-MATH.PV | K | MATH.PV.L01 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-MATH.STAT | K | MATH.STAT.L01 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-READ.COMP | K | READ.COMP.L01 | 2 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-READ.FLU | K | READ.FLU.L01 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-READ.PA | K | READ.PA.L01 | 6 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-READ.PHON | K | READ.PHON.L01 | 9 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-MATH.GEO | 1 | MATH.GEO.L02 | 2 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-MATH.MEAS | 1 | MATH.MEAS.L02 | 3 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-MATH.NUM | 1 | MATH.NUM.L02 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-MATH.OPS | 1 | MATH.OPS.L02 | 11 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-MATH.PV | 1 | MATH.PV.L02 | 3 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-MATH.STAT | 1 | MATH.STAT.L02 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-READ.COMP | 1 | READ.COMP.L02 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-READ.FLU | 1 | READ.FLU.L02 | 2 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-READ.LIT | 1 | READ.LIT.L02 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-READ.LV | 1 | READ.LV.L02 | 2 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-READ.PA | 1 | READ.PA.L02 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-READ.PHON | 1 | READ.PHON.L02 | 4 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| G1-READ.VOC | 1 | READ.VOC.L02 | 1 | 0 | OPEN (last: young levels, after Grades 2-8) | | | |
+| GK-LK.HAL | K | LK.HAL.L01 | 4 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| GK-LK.KRI | K | LK.KRI.L01 | 18 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| GK-LK.MID | K | LK.MID.L01 | 2 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| GK-LK.NAV | K | LK.NAV.L01 | 2 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| GK-LK.TEF | K | LK.TEF.L01 | 4 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| G1-LK.CHU | 1 | LK.CHU.L02 | 6 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| G1-LK.KRI | 1 | LK.KRI.L02 | 8 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| G2-LK.CHU | 2 | LK.CHU.L03 | 8 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| G2-LK.KRI | 2 | LK.KRI.L03 | 9 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
+| G3-LK.CHU | 3 | LK.CHU.L04 | 4 | 0 | WAIT (Kodesh last: take only when every general-studies row is TAKEN or DONE) | | | |
