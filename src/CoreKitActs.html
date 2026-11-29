@@ -652,10 +652,10 @@
       var left = s.pool.filter(function (t, j) { return !s.used[j]; }).length, pool = '';
       if (left && !s.ok && !s.over) pool = '<div class="cko-poolw"><p class="obk-note" aria-live="polite">' + (s.sel >= 0 ? 'Now tap its box.' : T.organizer.ready(d, s) ? 'Every box is full. Tap Check.' : 'Tap a card:') + '</p><div class="cka-cards cko-pool">' + s.pool.map(function (t, j) {
         return '<button type="button" class="cka-card' + (s.used[j] ? ' gone' : '') + (s.sel === j ? ' sel' : '') + (hot['c' + j] ? ' obk-pulse' : '') + '" data-obk="card" data-k="' + j + '" data-obk-drag="card" aria-pressed="' + (s.sel === j) + '"' + (s.used[j] ? ' disabled aria-hidden="true"' : '') + '>' + E(t) + '</button>'; }).join('') + '</div></div>';
-      return pool + '<div class="cko' + (s.ok ? ' lit' : '') + '">' + h + '</div>'; },
+      return pool + '<div class="cko' + (s.ok ? ' lit' : '') + '">' + (s.lastMiss && !s.ok ? '<p class="cko-miss" role="status">' + E(s.lastMiss) + '</p>' : '') + h + '</div>'; },   /* phone: the miss line sits right above the chart, never under the Check bar */
     mount: function (root) { orgSoon(); try { var ft = document.querySelector('.ob-foot'), pw = (root || document).querySelector('.cko-poolw'); if (pw) pw.style.bottom = (ft && getComputedStyle(ft).position === 'fixed' ? ft.offsetHeight : 0) + 'px'; } catch (e) {} },   /* phone: the cards sit under the chart and stick just above the Check bar, so the boxes show first and the cards never hide */
     tap: function (d, s, act, k, drop) { s.wrong = {}; var sh = orgShown(d);
-      var put = function (j, i) { if (!(i >= 0 && i < orgN(d)) || sh[i] || s.used[j]) return; var old = s.at[i]; if (old >= 0) delete s.used[old]; s.at[i] = j; s.used[j] = 1; s.sel = -1; s.last = i; s.hintLeft = 0; };
+      var put = function (j, i) { if (!(i >= 0 && i < orgN(d)) || sh[i] || s.used[j]) return; var old = s.at[i]; if (old >= 0) delete s.used[old]; s.at[i] = j; s.used[j] = 1; s.sel = -1; s.last = i; s.hintLeft = 0; s.lastMiss = ''; };
       if (act === 'card') { var j = +k; if (s.used[j]) return; if (drop) { if (drop.a === 'slot') put(j, +drop.k); return; } s.sel = s.sel === j ? -1 : j; if (s.sel === j) speakIt(s.pool[j]); return; }
       if (act === 'slot') { var i = +k; if (sh[i]) return; if (s.sel < 0) { var old = s.at[i]; if (old >= 0) { delete s.used[old]; s.at[i] = -1; s.last = -1; } else { s.msg = 'First tap a card. Then tap its box.'; speakIt(orgNames(d)[i]); } return; } put(s.sel, i); } },
     ready: function (d, s) { var sh = orgShown(d); return s.at.every(function (j, i) { return sh[i] || j >= 0; }); },
@@ -666,7 +666,8 @@
       if (!bad) return { ok: true };
       var told = ''; if (d.tell) s.at.forEach(function (j, i) { if (!told && s.wrong[i] && d.tell[s.pool[j]]) told = S(d.tell[s.pool[j]]); });   /* the teaching line of the first wrong card, if the builder gave one */
       s.at.forEach(function (j, i) { if (s.wrong[i]) { delete s.used[j]; s.at[i] = -1; } }); s.last = -1; s.hintLeft = 1;
-      if (told) return { ok: false, msg: 'Look again: ' + told };
+      if (told) { s.lastMiss = 'Look again: ' + told; return { ok: false, msg: s.lastMiss }; }
+      s.lastMiss = d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Which side is it, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain;
       return { ok: false, msg: d.shape === 'compare' && (d.extra || []).length ? 'Look again: those cards went back. Which side is it, or both? Some cards fit no box: leave them.' : ORG_MISS[d.shape] || ORG_MISS.chain }; },
     solve: function (d, s) { var sh = orgShown(d); s.used = {}; s.at = d.cards.map(function (t, i) { if (sh[i]) return -1; var j = s.pool.findIndex(function (x, jj) { return x === S(t) && !s.used[jj]; }); s.used[j] = 1; return j; }); s.wrong = {}; s.sel = -1; }
   };
@@ -706,8 +707,8 @@
     '.cko-page{display:flex;justify-content:center}.cko-paper{width:100%;max-width:620px;display:grid;grid-template-columns:200px 1fr;align-items:start;gap:10px;padding:16px;border-radius:6px 18px 18px 6px;background:#FFFDF6;border:2px solid #E7DDC2;box-shadow:inset 10px 0 0 #F1E8CF,0 8px 18px rgba(31,42,68,.12)}' +
     '.cko-paper .head{grid-column:1/-1}.cko-pic{grid-row:span 2;display:grid;place-items:center;min-height:140px;font-size:64px;line-height:1;background:#fff;border:2px solid #EFE6CC;border-radius:10px}.cko-pic img,.cko-pic svg{max-width:100%;max-height:170px}' +
     '.cko-paper .head span{font-size:22px;font-weight:900}.cko-paper .cap span{font-style:italic}.cko-paper .fact{border-color:#CDBB8E;background:#FAF5E8}' +
-    '.cko.still .cko-slot{cursor:default;border:0;background:#F1F3F7}' +
-    '@media (max-width:640px){.cko{order:1}.cko-poolw{order:2;position:sticky;top:auto;bottom:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:8px -4px 0;max-height:34vh;overflow:auto;border-top:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
+    '.cko.still .cko-slot{cursor:default;border:0;background:#F1F3F7}.cko-miss{display:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFF8E6;border:2px solid #EAD9AE;font-weight:700;font-size:16px;line-height:1.35;color:#1F2A44}' +
+    '@media (max-width:640px){.cko{order:1}.cko-miss{display:block}.cko-poolw{order:2;position:sticky;top:auto;bottom:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:8px -4px 0;max-height:34vh;overflow:auto;border-top:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
     '.cko-cmp{grid-template-columns:repeat(var(--cols),1fr)}.cko-corner{display:none}.cko-rh{grid-column:1/-1}.cko-rh.none{display:none}.cko-ch{font-size:15px;padding:8px 4px}' +
     '.cko-mtn{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:6px}.cko-mbg{display:none}.cko-mstep{flex-direction:row;align-items:center;margin:0 0 0 calc(var(--lv) * 22px)}.cko-mstep .cko-slot{flex:1}' +
     '.cko-paper{grid-template-columns:1fr}.cko-pic{grid-row:auto;min-height:100px;font-size:56px}.cko-web{grid-template-columns:1fr;gap:22px}.cko-wrow{flex-direction:row;flex-wrap:wrap;justify-content:center}.cko-wrow .cko-slot{flex:1 1 140px;max-width:230px}.cko-slot span{font-size:16px}}';
