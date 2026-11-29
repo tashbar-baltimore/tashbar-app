@@ -290,7 +290,7 @@
           spots: [{ at: 'date', tell: 'The date tells when you wrote it.' }, { at: 'greeting', tell: 'The greeting says hello. A comma comes after the name.' },
             { at: 'body', tell: 'The body is the middle. It says why you write.' }, { at: 'closing', tell: 'The closing says goodbye.' }, { at: 'name', tell: 'The name comes last. Now Zeidy knows who wrote it!' }],
           say: 'Label the *five parts* of Naftali’s letter.', how: 'Read each line. *Dear* says hello. Goodbye comes just before the *name*. Tap a label, then its number.' } },
-      { t: 'The *body* is the middle. It tells *why* you write.', act: X(Y[1], { say: 'Which line tells *why* they write?', how: 'Hello and goodbye are not the body. Find the *reason*.' }) },
+      { t: 'The *body* is the middle. It tells *why* you write.', act: X(Y[1], { q: 'Naftali’s club writes to Mr. Benhamou.', say: 'Which line tells *why* they write?', how: 'Hello and goodbye are not the body. Find the *reason*.' }) },
       { t: 'A *greeting* and a *closing*: capital first, *comma* last.', act: { type: 'dictation', hear: 'Dear Uncle Moshe,', w: ['Dear', 'Uncle', 'Moshe,'], extra: ['dear', 'Moshe.'],
         say: 'Hear it, then build the *greeting*.', how: 'Check the *first letter*. Check the mark after the name.' } },
       { who: { q: 'Yossi and Dovid end their letters to Rabbi Feld. Whose *closing* is right?', o: [['Yossi', 'your student.'], ['Dovid', 'Your student,']], a: 1,
@@ -300,7 +300,7 @@
         look: 'the line written wrong', say: 'Tap the line with a *mistake*.', how: 'Check the greeting and the closing: a *capital* and a *comma*.' },
       X(Y[4], { cards: [['Dear Chaim,', 0], ['We will fill it every week.', 1], ['Your friend,', 2], ['Dear Mr. Toledano,', 0]], say: '*Greeting*, *body*, or *closing*?', how: 'Hello is the greeting. Goodbye is the closing. The *middle* is the body.' }),
       X(Y[2], { w: ['Thank you for the seeds.', 'Your grandson,', 'Avi'], extra: ['Dear Abba,'], say: 'Build the *end* of Avi’s letter to Zeidy.', how: 'Body first, then the *closing*, then the *name*.' }),
-      X(Y[3], { t: 'Dear Uncle Moshe, Thank you for the book. ___ Dovid', say: 'Pick the *closing* for Dovid’s letter.', how: 'The closing says goodbye, just *before your name*.' })],
+      X(Y[3], { t: 'Dear Uncle Moshe, Thank you for the book. ___ Dovid', o: ['Love,', 'Love.', 'love,'], a: 'Love,', say: 'Pick the *closing* written right.', how: 'A closing needs a *capital* and a *comma*.' })],
     done: 'Date, *greeting*, body, *closing*, name: all five!' }; });
 
   NL('WRIT.RES.L03.01', function (D, Y) { return {
