@@ -52,6 +52,9 @@
    and, across its set:
      hoprepeat    a number-line hop in two lessons in a row;  ordermix  order strips in more than a third of a set of 3+
      guessrepeat  a hook with guess buttons two lessons in a row;  chantrepeat  a chant card two lessons in a row (a move card is fine)
+   SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
+   "Screen layout"). Round 2 lessons are ALSO checked by:
+     nowline      every activity's say (the orange NOW strip on the work) starts with an action word (NOW_VERB) and is not a question
    It cannot judge everything (is it really a game? is it warm? does it build from easy to hard?): that still needs a person or an independent
    reviewer looking at the pictures (CLAUDE.md, "Quality guardrails"). */
 const fs = require('fs'), path = require('path');
@@ -68,7 +71,10 @@ module.exports = async function (pg) {
     const R2_CAPPED = ['hop', 'order', 'tiles'], GIMMICK = /\b(codes?|secrets?|missions?|detectives?|experts?)\b/gi;
     const KIDWORDS = /\b(tri|quad|quadri|penta|hexa|hepta|octa|gon|gons|identify|determine|categori[sz]e|classify|analy[sz]e|evaluate|interpret|demonstrate)\b/i;
     const seenText = o => JSON.stringify(o, (k, v) => /^(type|kind|style|band|id|src|img|pic|art|a|ans|key|land)$/.test(k) ? undefined : v);
-    const R2_STYLES = ['build', 'case', 'story', 'workshop', 'discover', 'levels', 'teachback', 'mission', 'immersive'];
+    /* screen layout (HoS 2026-11-29, DESIGN.md "Screen layout"): an activity's say is the orange NOW strip on the work: one thing to do, starting with
+   an action word, never a question ("Tap one step or two steps.", not "Does the story need one step or two?") */
+const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color|colour|label|fill|find|pick|choose|match|sort|count|read|say|hop|trade|add|take|show|circle|place|line|look|listen|hear|split|share|fold|mark|use|work|solve|check|order|tell|name|give|plan|fix|edit|record|measure|cover|turn|open|follow|compare|group|start|set|clap|stand|jump|hold|point|press|spin|break|join|slide|swap|zoom|lift|cross|underline|highlight|copy|finish|try|think|decide|guess|sound|blend|spell|say)\b/i;
+const R2_STYLES = ['build', 'case', 'story', 'workshop', 'discover', 'levels', 'teachback', 'mission', 'immersive'];
     const R2_MAKE = ['blocks', 'count', 'hop', 'tenframe', 'tiles', 'trace', 'combine', 'dictation', 'map', 'order', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'write'];
     const R2_VISUAL = ['blocks', 'count', 'hop', 'tenframe', 'trace', 'map', 'timeline', 'storymap', 'parts', 'label', 'organizer', 'graph', 'fbar', 'barmodel'];
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(window.OB && OB.isNF && OB.isNF(b))) return;
@@ -103,6 +109,7 @@ module.exports = async function (pg) {
         const shown = seenText([h, L, Y]);
         if (!/^COMP\./.test(id) && (shown.match(GIMMICK) || []).length > 2) v.push('gimmick');
         if ((b.band === 'K1' || b.band === 'B23') && KIDWORDS.test(shown)) v.push('words');
+        if (all.some(a => { const w = S(a && a.say).replace(/\*/g, '').trim(); return !NOW_VERB.test(w) || /\?\s*$/.test(w); })) v.push('nowline');
         const set2 = id.replace(/\.\d+$/, ''); (r2Sets[set2] = r2Sets[set2] || []).push(id); }
       const set = id.replace(/\.\d+$/, ''); (nfSets[set] = nfSets[set] || []).push(id);
       if (v.length) res[id] = [...new Set(v)]; });

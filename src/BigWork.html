@@ -75,7 +75,9 @@ body.ob-on:not(.ob-b-K1) .wrap{ max-width:none !important; }
 .ob:not(.ob-K1) .obk .obk-tf-f{ --cell:64px; }
 .ob:not(.ob-K1) .obk .obk-obj{ --o:var(--tap); }
 /* screen layout (HoS 2026-11-29): READ and DO side by side, the same height, filling the screen between the top bar and the bottom bar */
-.ob:not(.ob-K1) .ob-main:has(> .ob-zones){ display:flex; flex-direction:column; gap:12px; flex:1 0 auto; margin:0; min-height:calc((100vh - 70px) / var(--bw-z)); }
+.ob:not(.ob-K1) .ob-main:has(> .ob-zones){ zoom:calc(var(--bw-z) - .2); display:flex; flex-direction:column; gap:12px; flex:1 0 auto; margin:0; padding-top:14px; padding-bottom:calc(140px / (var(--bw-z) - .2)); min-height:calc((100vh - 70px) / (var(--bw-z) - .2)); }   /* two panels need room: a little less zoom than one column */
+.ob:not(.ob-K1) .ob-main:has(> .ob-tag + .ob-lgrid .ob-zones){ zoom:calc(var(--bw-z) - .2); padding-bottom:calc(140px / (var(--bw-z) - .2)); }
+.ob:not(.ob-K1) .ob-read > .ob-story{ font-size:calc(var(--fs) * 1.35); }
 .ob:not(.ob-K1) .ob-main > .ob-zones{ flex:1 1 auto; column-gap:32px; }
 .ob:not(.ob-K1) .ob-read > .obk-q{ text-align:left; } .ob:not(.ob-K1) .ob-read > .obk-say{ font-size:calc(var(--fs) * 1.4); line-height:1.35; }
 .ob:not(.ob-K1) .ob-do:has(> .obk-why) > .obk{ zoom:.75; }
