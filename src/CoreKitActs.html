@@ -532,7 +532,7 @@
   /* ---------- organizer: a reading organizer that LOOKS like its idea (KIT-WISHLIST line 3, HoS 2026-11-29) ----------
      He builds it as he reads: tap a card, then its box (or drag it there), then Check. The picture is the idea itself:
        chain     cause, then effect, then effect: linked boxes with arrows (join word on the arrow, default "so")
-       compare   a chart with 2 columns (or 3: A, Both, B) and 1-4 rows; card i goes in row floor(i / cols), column i % cols.
+       compare   a chart with 2 columns (or 3: A, Both, B) and 1-4 rows (3 columns: at most 3), at most 9 boxes; card i goes in row floor(i / cols), column i % cols.
                  Under 4 boxes (one row) it needs 1-2 extra cards that fit no box, so the last card is never forced.
        web       the main idea in the middle, details around it, joined by lines. center:'...' gives the middle; else card 0 is the main idea.
                  Details may go on any detail box (no slot gives the answer away).
@@ -585,7 +585,7 @@
       if ((d.extra || []).some(function (x) { return d.cards.map(S).indexOf(S(x)) >= 0; })) return 'an extra card is the same as a real card';
       if (sh === 'chain' && (n < 2 || n > 5)) return 'a chain has 2 to 5 boxes';
       if (sh === 'compare') { if (!isArr(d.cols) || d.cols.length < 2 || d.cols.length > 3) return 'cols must be 2 or 3 column names (3 = A, Both, B)';
-        if (!isArr(d.rows) || d.rows.length < 1 || d.rows.length > 4) return 'rows must be 1 to 4 row names';
+        if (!isArr(d.rows) || d.rows.length < 1 || d.rows.length > 4) return 'rows must be 1 to 4 row names (3 columns: at most 3 rows)';
         if (n !== d.rows.length * d.cols.length) return 'cards must have one card per box, row by row (' + d.rows.length * d.cols.length + ' cards)';
         if (n > 9) return 'a compare chart has at most 9 boxes';
         if (new Set(d.cols.map(function (x) { return S(x).trim(); })).size < d.cols.length) return 'two columns have the same name';
@@ -694,7 +694,7 @@
     '.cko-mtn .lv2{border-color:#D98A55;background:#FBF1EA}.cko-mtn .lv1{border-color:#8796B4}.cko-mtn .lv0{border-color:#A9B6CF}' +
     /* page: a little book page */
     '.cko-page{display:flex;justify-content:center}.cko-paper{width:100%;max-width:620px;display:grid;grid-template-columns:200px 1fr;align-items:start;gap:10px;padding:16px;border-radius:6px 18px 18px 6px;background:#FFFDF6;border:2px solid #E7DDC2;box-shadow:inset 10px 0 0 #F1E8CF,0 8px 18px rgba(31,42,68,.12)}' +
-    '.cko-paper .head{grid-column:1/-1}.cko-pic{grid-row:span 2;display:grid;place-items:center;min-height:140px;font-size:64px;line-height:1;background:#fff;border:2px solid #EFE6CC;border-radius:10px}.cko-pic img,.cko-pic svg{max-width:100%;max-height:170px}.cko-paper.n1 .cko-pic{grid-row:auto}' +
+    '.cko-paper .head{grid-column:1/-1}.cko-pic{grid-row:span 2;display:grid;place-items:center;min-height:140px;font-size:64px;line-height:1;background:#fff;border:2px solid #EFE6CC;border-radius:10px}.cko-pic img,.cko-pic svg{max-width:100%;max-height:170px}' +
     '.cko-paper .head span{font-size:22px;font-weight:900}.cko-paper .cap span{font-style:italic}.cko-paper .fact{border-color:#CDBB8E;background:#FAF5E8}' +
     '.cko.still .cko-slot{cursor:default;border:0;background:#F1F3F7}' +
     '@media (max-width:640px){.cko-poolw{position:sticky;top:0;z-index:4;background:#F6F2EA;padding:6px 4px;margin:0 -4px 8px;max-height:34vh;overflow:auto;border-bottom:2px solid #E7DDC2}.cko-poolw .cko-pool{margin-bottom:0}.cko-pool{gap:6px}.cko-pool .cka-card{flex:1 1 40%;padding:8px 10px;font-size:16px}.cko-chain{flex-direction:column}.cko-arr{width:auto;flex-direction:row;gap:6px}.cko-arr svg{transform:rotate(90deg);width:30px}' +
