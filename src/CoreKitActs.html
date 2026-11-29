@@ -72,6 +72,9 @@
    voice     {type:'voice', text:'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus:'scoops'}
              read it out loud (KIT-WISHLIST line 14): he hears the reader, picks the good one of two readers, reads it, taps his hard words and hears them, reads it again.
              " / " marks the scoops. The microphone is OFF until the HoS decides (TLCORE.voiceMic). Details at T.voice below.
+   partition {type:'partition', rows:4, cols:5, ask:'count', unit:'panes'}   (KIT-WISHLIST 17)
+             he splits an empty rectangle into equal rows and columns by tapping dots on its edges (a dot every half square), then counts
+             the squares (count) or picks rows x columns (multiply). Unequal parts are a miss and their lines turn red. Details at T.partition below.
    coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
              fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
    No double slash in this file (HtmlService rule). */
@@ -2191,6 +2194,91 @@ T.coins={ check:true,
     return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your '+big+', then take a coin out.':'Look: that is not enough yet. Count on from your '+big+' and add more.'}; },   /* no totals: counting is his job */
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
   CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } @media (max-width:640px){ .obk-bank{ flex-wrap:nowrap; gap:6px; } .obk-bank .obk-cb{ flex:1 1 0; min-width:0; padding:4px 2px; border-radius:14px; } .obk-bank .obk-cb svg{ max-width:100%; height:auto; } .obk-bank .obk-cb span{ font-size:13px; line-height:1.1; text-align:center; } .obk-purse{ min-height:72px; } } .obk-coin{ display:block; }';
+
+  /* ---------- partition: he splits a rectangle into equal rows and columns by tapping where the lines go, then counts the squares (KIT-WISHLIST line 17, kit-4, 2026-11-29) ----------
+     {type:'partition', rows:4, cols:5, ask:'count', unit:'panes'}
+     rows, cols  how many equal rows and columns (1 to 6 each, not both 1); the rectangle is drawn empty, 48 px a square.
+     Along the top and the left side runs a strip with a faint dot every half square. He taps the strip: a line goes from that dot
+     across the rectangle (tap a line again to take it away). Equal parts means every other dot, so he must think about equal spacing,
+     not just count lines. When he has the right number of lines it checks itself: right, the squares fill in; parts that are not the same
+     size are a miss ("Look: the parts are not the same size"), the wrong lines turn red and he moves them. Too many lines is a note, never a miss.
+     ask   count (default): then he picks how many squares; multiply: he picks rows x columns; none: drawing the lines is the whole task.
+     unit  what one square is ('panes', 'tiles'), shown in the question; o and a: your own answer choices (2-4, the right one included).
+     After two misses the right dots glow. */
+  var PT_U = 48;
+  function ptNeed(d) { return { c: d.cols - 1, r: d.rows - 1 }; }
+  function ptOk(d, s) { var want = function (n) { var o = []; for (var i = 1; i < n; i++) o.push(i * 2); return o.join(','); };
+    return Object.keys(s.c).map(Number).sort(function (a, b) { return a - b; }).join(',') === want(d.cols) && Object.keys(s.r).map(Number).sort(function (a, b) { return a - b; }).join(',') === want(d.rows); }
+  function ptAD(d) { return { w: d.cols, h: d.rows, ask: d.ask, o: d.o, a: d.a }; }   /* the counting step speaks area's language: the same choices and answers */
+  T.partition = {
+    err: function (d) {
+      if (!(d.rows >= 1 && d.rows <= 6 && d.rows % 1 === 0) || !(d.cols >= 1 && d.cols <= 6 && d.cols % 1 === 0)) return 'rows and cols must be whole numbers from 1 to 6 (so it fits a phone)';
+      if (d.rows === 1 && d.cols === 1) return 'rows and cols cannot both be 1: there is nothing to split';
+      if (['count', 'multiply', 'none'].indexOf(d.ask || 'count') < 0) return 'ask must be count, multiply or none';
+      if (d.ask === 'multiply' && (d.rows < 2 || d.cols < 2)) return 'ask multiply needs at least 2 rows and 2 columns';
+      if ((d.ask || 'count') === 'none' && (d.o != null || d.a != null)) return 'ask none has no question: leave out o and a';
+      if (d.a != null && d.o == null) return 'a (the right answer) needs o (the choices)';
+      if (d.o != null) { if (!isArr(d.o) || d.o.length < 2 || d.o.length > 4) return 'o must be 2 to 4 answer choices'; if (d.o.map(S).indexOf(S(d.a)) < 0) return 'a (the right answer) must be one of o'; if (new Set(d.o.map(S)).size < d.o.length) return 'two answer choices are the same'; }
+      else if ((d.ask || 'count') !== 'none' && arOpts(ptAD(d)).length < 2) return 'could not make answer choices: give o and a';
+      if (d.unit != null && (!S(d.unit).trim() || S(d.unit).length > 16)) return 'unit must be a short word, 16 letters or fewer (like panes)';
+      return ''; },
+    opts: function (d) { return (d.ask || 'count') === 'none' ? null : arOpts(ptAD(d)); },
+    init: function (d) { return { c: {}, r: {}, bad: {}, phase: 'cut', order: shufNot(arOpts(ptAD(d))), off: {} }; },
+    say: function (d) { return d.rows > 1 && d.cols > 1 ? 'Cut it into ' + d.rows + ' equal rows and ' + d.cols + ' equal columns.' : d.cols > 1 ? 'Cut it into ' + d.cols + ' equal columns.' : 'Cut it into ' + d.rows + ' equal rows.'; },
+    how: function (d) { return 'Tap the dots on the edge to draw lines. Skip one dot between lines, so all the parts are the same size.'; },
+    label: function (d) { return 'Rows and columns: ' + d.rows + ' by ' + d.cols; },
+    view: function (d, s, c) { c = c || {}; var W0 = d.cols * PT_U, H0 = d.rows * PT_U, h = '', i, done = s.phase !== 'cut', hint = c.hint && !done;
+      var dots = function (n, side) { var o = ''; for (i = 1; i < 2 * n; i++) { var on = side === 'c' ? s.c[i] : s.r[i], glow = hint && i % 2 === 0 && !on;
+          o += '<i class="cka-ptd' + (on ? ' on' : '') + (glow ? ' obk-pulse' : '') + '" style="' + (side === 'c' ? 'left:' : 'top:') + (i * PT_U / 2) + 'px"></i>'; } return o; };
+      var line = function (pos, side) { return '<i class="cka-ptl ' + side + (s.bad[side + pos] ? ' bad' : '') + '" style="' + (side === 'c' ? 'left:' : 'top:') + (pos * PT_U / 2) + 'px"></i>'; };
+      h += '<div class="cka-pt' + (done ? ' lit' : '') + '" style="--pw:' + W0 + 'px;--ph:' + H0 + 'px">';
+      h += '<span class="cka-ptk" aria-hidden="true"></span>';
+      h += '<div class="cka-pts c' + (d.cols > 1 && !done ? '' : ' off') + '" data-pt="c" aria-hidden="true">' + (d.cols > 1 ? dots(d.cols, 'c') : '') + '</div>';
+      h += '<div class="cka-pts r' + (d.rows > 1 && !done ? '' : ' off') + '" data-pt="r" aria-hidden="true">' + (d.rows > 1 ? dots(d.rows, 'r') : '') + '</div>';
+      h += '<div class="cka-ptb" role="img" aria-label="a rectangle with ' + (Object.keys(s.r).length + 1) + ' rows and ' + (Object.keys(s.c).length + 1) + ' columns drawn">';
+      if (done) for (i = 0; i < d.rows * d.cols; i++) h += '<span class="cka-ptq" style="left:' + (i % d.cols) * PT_U + 'px;top:' + Math.floor(i / d.cols) * PT_U + 'px"></span>';
+      Object.keys(s.c).forEach(function (p) { h += line(+p, 'c'); }); Object.keys(s.r).forEach(function (p) { h += line(+p, 'r'); });
+      h += '</div></div>';
+      if (!done) { h += '<p class="obk-note" aria-live="polite">Columns: ' + (Object.keys(s.c).length + 1) + ' of ' + d.cols + ' · Rows: ' + (Object.keys(s.r).length + 1) + ' of ' + d.rows + '</p>';
+        h += '<div class="cka-pthid" hidden>'; for (i = 1; i < 2 * d.cols; i++) h += '<button type="button" data-obk="cut" data-k="c' + i + '" tabindex="-1"></button>'; for (i = 1; i < 2 * d.rows; i++) h += '<button type="button" data-obk="cut" data-k="r' + i + '" tabindex="-1"></button>'; h += '</div>';
+        h += '<div class="obk-row cka-ptkey"><button type="button" class="obk-btn" data-obk="clear">Start over</button></div>'; }
+      else if (s.phase === 'ask') { var A = ptAD(d);
+        h += '<h3 class="cka-arq">' + (d.ask === 'multiply' ? 'Which one finds how many squares?' : 'How many ' + E(d.unit || 'squares') + ' in all?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
+          return '<button class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && o === arAns(A) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + E(o) + '</button>'; }).join('') + '</div>'; }
+      return h; },
+    mount: function (root, d, s) {   /* a tap on a strip goes to the nearest dot (a hidden button per dot, so a keyboard or a test can do the same) */
+      Array.prototype.forEach.call(root.querySelectorAll('.cka-pts[data-pt]:not(.off)'), function (st) {
+        st.addEventListener('click', function (e) { var r = st.getBoundingClientRect(), side = st.getAttribute('data-pt'), n = side === 'c' ? d.cols : d.rows,
+          v = side === 'c' ? (e.clientX - r.left) / Math.max(1, r.width) * n * 2 : (e.clientY - r.top) / Math.max(1, r.height) * n * 2, p = Math.round(v);
+          if (p < 1 || p > 2 * n - 1) return; var b = root.querySelector('[data-obk="cut"][data-k="' + side + p + '"]'); if (b) b.click(); }); }); },
+    tap: function (d, s, a, k) {
+      if (a === 'clear' && s.phase === 'cut') { s.c = {}; s.r = {}; s.bad = {}; return; }
+      if (a === 'cut' && s.phase === 'cut') { var side = S(k).charAt(0), p = +S(k).slice(1), n = side === 'c' ? d.cols : d.rows, set = side === 'c' ? s.c : s.r;
+        if ((side !== 'c' && side !== 'r') || !(p >= 1 && p <= 2 * n - 1)) return;
+        if (set[p]) { delete set[p]; delete s.bad[side + p]; return; }
+        set[p] = 1; s.bad = {};
+        var N = ptNeed(d), nc = Object.keys(s.c).length, nr = Object.keys(s.r).length;
+        if (nc > N.c || nr > N.r) { s.msg = nc > N.c ? d.cols + ' columns need ' + N.c + ' line' + (N.c === 1 ? '' : 's') + '. Tap a line to take it away.' : d.rows + ' rows need ' + N.r + ' line' + (N.r === 1 ? '' : 's') + '. Tap a line to take it away.'; return; }
+        if (nc < N.c || nr < N.r) return;
+        if (ptOk(d, s)) { if ((d.ask || 'count') === 'none') { s.phase = 'done'; return 'ok'; } s.phase = 'ask'; speakIt('Equal parts! Now count the squares.'); return; }
+        Object.keys(s.c).forEach(function (q) { if (+q % 2) s.bad['c' + q] = 1; }); Object.keys(s.r).forEach(function (q) { if (+q % 2) s.bad['r' + q] = 1; });
+        s.msg = 'Look: the parts are not the same size. Move the red lines.'; return 'bump'; }
+      if (a === 'pick' && s.phase === 'ask') { var j = +k, pick = s.order[j], A = ptAD(d); if (s.off[j]) return;
+        if (pick === arAns(A)) { s.phase = 'done'; return 'ok'; }
+        s.off[j] = 1; s.msg = d.ask === 'multiply' ? 'Look again: ' + d.rows + ' rows, ' + d.cols + ' squares in each row. Multiply them.' : /\+/.test(pick) || +pick === d.rows + d.cols ? 'Look again: count the squares, not the rows and columns.' : 'Look again: count one row, then add it for every row.';
+        return 'bump'; } },
+    solve: function (d, s) { var i; s.c = {}; s.r = {}; for (i = 1; i < d.cols; i++) s.c[i * 2] = 1; for (i = 1; i < d.rows; i++) s.r[i * 2] = 1; s.bad = {}; s.phase = 'done'; }
+  };
+  CSS += '.cka-pt{display:grid;grid-template-columns:44px var(--pw);grid-template-rows:44px var(--ph);margin:0 auto;justify-content:center}' +
+    '.cka-pts{position:relative;cursor:pointer;touch-action:manipulation}.cka-pts.c{grid-column:2;grid-row:1;border-bottom:3px dotted #9DB7E8}.cka-pts.r{grid-column:1;grid-row:2;border-right:3px dotted #9DB7E8}.cka-pts.off{cursor:default;border-color:transparent}' +
+    '.cka-pts.c:hover,.cka-pts.r:hover{background:#F2F6FF}' +
+    '.cka-ptd{position:absolute;width:12px;height:12px;border-radius:50%;background:#3B6FD8;transform:translate(-50%,-50%);pointer-events:none}' +
+    '.cka-pts.c .cka-ptd{top:30px}.cka-pts.r .cka-ptd{left:30px}.cka-ptd.on{background:#1F2A44;width:14px;height:14px}.cka-ptd.obk-pulse{outline:4px dashed #0E7C86;outline-offset:3px}' +
+    '.cka-ptb{grid-column:2;grid-row:2;position:relative;width:var(--pw);height:var(--ph);box-sizing:border-box;background:#FFFDF6;outline:3px solid #1F2A44}' +
+    '.cka-ptl{position:absolute;background:#3B6FD8;pointer-events:none}.cka-ptl.c{top:0;bottom:0;width:3px;transform:translateX(-50%)}.cka-ptl.r{left:0;right:0;height:3px;transform:translateY(-50%)}.cka-ptl.bad{background:#D9534F;box-shadow:0 0 0 3px rgba(217,83,79,.25)}' +
+    '.cka-ptq{position:absolute;width:48px;height:48px;box-sizing:border-box;background:#E7F6EC;border:1px solid #BFE3CC}' +
+    '.cka-pt.lit .cka-ptb{box-shadow:0 0 0 5px rgba(63,163,107,.3)}.cka-pt.lit .cka-ptl{background:#3FA36B}.cka-pthid{display:none}';
+  W.TLCORE = W.TLCORE || {};
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
