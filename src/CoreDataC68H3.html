@@ -365,7 +365,7 @@
       { t: 'Now *prove* it. Match each reading to a moment.', act: Y[1] },
       { who: { q: 'Chaim reads it as "*Kindness opens doors*." His proof: "I just feel it."', o: [['Pinny', 'Good: it is his own reading'], ['Leibel', 'Not yet: he needs proof from the text']], a: 1,
         why: 'Your reading is yours. The *proof* comes from the *text*.' } },
-      { t: '*Teach it back*: order the four steps. Tell your chavrusa.', act: Y[3] }];
+      { t: '*Teach it back*: say what it means to *you*. Then order the steps.', act: Y[3] }];
     Y[3].say = 'Put the steps in order. Then teach them.'; Y[3].how = 'First the *meaning*, then the *proof*, then the *check*.';
     b.play = [
       { type: 'sort', mis: true, bins: ['The story supports it', 'The story does not'], cards: [['Benny was never afraid on the trip.', 1], ['Help comes when you help others.', 0], ['Strangers are never helpful.', 1], ['Doing hard things grows you up.', 0]],
@@ -387,7 +387,7 @@
       { t: 'Read Akiva\'s speech. Find his *big lines*.', act: D[0] },
       { t: 'Plan it like a speaker. How should each line *sound*?', act: { type: 'storymap', slots: ['Keep the pace', 'A beat between each part', 'Long pause, then slowly'],
         cards: ['To our parents: thank you.', 'Check it. Be fair. Tell the truth.', 'Good. Now do it better.'],
-        say: 'Build the speaker\'s plan for three lines.', how: 'Thanks: *keep the pace*. A list: a *beat* each. The last line: *pause*, then slowly. Mark it: / short pause, // long pause.' } },
+        say: 'Build the speaker\'s plan for three lines.', how: 'Which line is a *list*? Which is the line to *remember*? Mark it: / short pause, // long pause.' } },
       { t: 'Pause *after* a big sentence, before a new *idea*. Mark it //.', act: { type: 'evidence',
         q: 'Akiva: "It is a good promise for a whole life. So to my friends..." Where is the long pause?', p: ['after "a whole life."', 'after "So to my"', 'after "friends"'], a: 0,
         look: 'the end of a big idea', say: 'Where does one idea end?', how: 'Finish the big *sentence*. Then pause.' } },
@@ -397,7 +397,7 @@
     Y[3].say = 'Put the steps in order. Then teach them.'; Y[3].how = 'Understand, *mark*, practice, then *look up* and deliver.';
     Y[4] = { type: 'cloze', t: 'Put a long pause after an important sentence, before a new ___.', o: ['idea', 'word', 'breath'], a: 'idea',
       say: 'Challenge! Tap the word that fits.', how: 'The pause lets the big *sentence* sink in.' };
-    Y[1].cards = [['A newspaper is a promise.', 0], ['It is a good promise for a whole life.', 0], ['Our second issue came out two weeks late.', 1], ['Our first issue had four spelling mistakes on the front page.', 1]];
+    Y[1].cards = [['A newspaper is a promise.', 0], ['It is a good promise for a whole life.', 0], ['Three years ago, five boys sat in a small room.', 1], ['Rabbi Rosen, Mr. Gross, our rebbeim, our parents.', 1]];
     Y[2] = { type: 'evidence', q: 'Akiva\'s ending. Which marked copy is ready to read aloud?',
       p: ['Check it. / Be fair. / Tell the truth. // Good. Now do it better.', 'Check / it. Be / fair. Tell / the truth. Good. Now do it better.', 'Check it be fair tell the truth. / Good. / Now. / Do it better.'],
       a: 0, look: 'a beat between list parts, a long pause before the last line', say: 'Pick the copy a speaker can use.', how: 'A *beat* after each part of the list. A *long pause* before the big line.' };
