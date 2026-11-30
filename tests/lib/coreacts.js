@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } , area: { type: 'area', w: 9, h: 2 }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] }, sequence: { type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds' }, { pic: 'no-such-picture', cap: 'A sprout' }, { pic: 'pea-plant-flowers', cap: 'Flowers' }] } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } , area: { type: 'area', w: 9, h: 2 }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] }, sequence: { type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds' }, { pic: 'no-such-picture', cap: 'A sprout' }, { pic: 'pea-plant-flowers', cap: 'Flowers' }] }, voice: { type: 'voice', text: 'Too short.' }, clock: { type: 'clock', h: 13, m: 0 } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
@@ -115,6 +115,30 @@ module.exports = async function (pg, shots) {
       if (!(window.OB && OB.model && /ckg-c/.test(OB.model(m)))) out.bad.push('graph: the ' + kd + ' picture did not draw on a learn card'); });
     if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
     if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
+    /* the clock (KIT-WISHLIST line 10): bad data refused and named; geared hands; each miss teaches; the elapsed counter */
+    [{ type: 'clock', h: 0, m: 0 }, { type: 'clock', h: 3, m: 60 }, { type: 'clock', h: 3, m: 7 }, { type: 'clock', h: 3, m: 35, step: 15 }, { type: 'clock', h: 3, m: 0, step: 7 },
+     { type: 'clock', h: 3, m: 0, add: 0 }, { type: 'clock', h: 3, m: 0, add: 720 }, { type: 'clock', h: 3, m: 0, add: 25, step: 15 }, { type: 'clock', h: 2.5, m: 0 }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('clock: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    { const C = OBK.types.clock, d = { type: 'clock', h: 7, m: 35 }, s = OBK.init(d); OBK.tap(d, s, 'mf'); OBK.tap(d, s, 'mf'); OBK.tap(d, s, 'mf'); const hd = C.hands(d, s);
+      if (hd.min !== 90 || Math.abs(hd.hour - 7.5) > 1e-9) out.bad.push('clock: moving the long hand 15 minutes did not move the short hand 7.5 degrees (geared) ' + JSON.stringify(hd));
+      OBK.tap(d, s, 'hf'); if (C.hands(d, s).min !== 90 || Math.abs(C.hands(d, s).hour - 37.5) > 1e-9) out.bad.push('clock: the hour arrow moved the long hand, or the short hand the wrong way');
+      if (/7:35/.test(OBK.view(d, Object.assign(OBK.init(d), { t: 455, moved: true }), {}))) out.bad.push('clock: the answer is printed on the screen while he must find it');
+      if (!/ckc-read/.test(OBK.view(d, s, { guided: true }))) out.bad.push('clock: no digital time in "Do it with me"');
+      const msg = (dd, t) => (OBK.types.clock.judge(dd, Object.assign(OBK.init(dd), { t, moved: true })) || {}).msg || '';
+      if (!/Swap them/.test(msg({ type: 'clock', h: 3, m: 0 }, 15))) out.bad.push('clock: swapped hands (12:15 for 3:00) did not say "Swap them" (' + msg({ type: 'clock', h: 3, m: 0 }, 15) + ')');
+      [[{ type: 'clock', h: 7, m: 40 }, 455], [{ type: 'clock', h: 8, m: 45 }, 520], [{ type: 'clock', h: 12, m: 30 }, 180], [{ type: 'clock', h: 6, m: 0 }, 90]].forEach(([dd, t]) => { if (/Swap them/.test(msg(dd, t))) out.bad.push('clock: "Swap them" said when the hands are not swapped (' + dd.h + ':' + dd.m + ' with his clock at ' + t + ' minutes)'); });
+      if (/count by 5s/.test(msg({ type: 'clock', h: 7, m: 30 }, 420))) out.bad.push('clock: a half-hour clock must not say "count by 5s"');
+      { const cm = TLCORE.clockModel({ type: 'clock', h: 7, m: 45 }); if (!/ckc-still/.test(cm) || !/between 7 and 8/.test(cm)) out.bad.push('clock: the still clock picture (m:{type:clock}) did not draw 7:45 with the short hand between 7 and 8');
+        if (TLCORE.clockModel({ type: 'clock', h: 13, m: 0 })) out.bad.push('clock: the still clock picture drew bad data');
+        if (!/ckc-sm/.test(OBK.pic('clock:7:45'))) out.bad.push('clock: pic "clock:7:45" (a still clock on a card) did not draw a clock');
+        if (!/^Show /.test(OBK.say({ type: 'clock', h: 2, m: 15, add: 45 }))) out.bad.push('clock: the elapsed say line must start with an action word'); }
+      { const ce = { type: 'clock', h: 9, m: 5, add: 45 }; if (!/Count the minutes/.test(OBK.types.clock.how(ce)) || /next hour/.test(OBK.types.clock.how(ce))) out.bad.push('clock: the elapsed "How to do it" must not send him to the next hour first'); }
+      if (!/just before 3\. It is still the 2 o.clock hour/.test(msg({ type: 'clock', h: 2, m: 50 }, 230))) out.bad.push('clock: 3:50 for 2:50 did not get the next-hour message (' + msg({ type: 'clock', h: 2, m: 50 }, 230) + ')');
+      if (!/hour is right/.test(msg({ type: 'clock', h: 2, m: 50 }, 160))) out.bad.push('clock: right hour, wrong minutes did not say the hour is right');
+      if (!/long hand is right/.test(msg({ type: 'clock', h: 2, m: 50 }, 350))) out.bad.push('clock: right minutes, wrong hour did not say the long hand is right');
+      const e = { type: 'clock', h: 2, m: 15, add: 45 }, es = OBK.init(e); OBK.tap(e, es, 'mf'); OBK.tap(e, es, 'mf');
+      if (!/\+30 minutes/.test(OBK.view(e, es, {})) || !/ckc-arc/.test(OBK.view(e, es, {}))) out.bad.push('clock: elapsed shows no +30 minutes counter or no shaded arc');
+      const ej = OBK.judge(e, es); if (ej.ok || !/30 minutes.*15 minutes more/.test(ej.msg)) out.bad.push('clock: an elapsed miss did not say how far he went and how far to go (' + ej.msg + ')');
+      OBK.tap(e, es, 'drag', '45'); if (!OBK.judge(e, es).ok) out.bad.push('clock: a drag to 45 minutes later was not accepted'); }
     /* write: fair answers pass and bad ones are refused (two strict reviews, 2026-11-29); every miss says what to do */
     { const W = OBK.types.write, kite = { type: 'write', what: 'GIST', q: 'Write the GIST.', min: 6, max: 18, model: "Shimon's kite got stuck in a tree, and his brother helped get it down.",
         keys: [{ neg: false, w: ['kite', 'kit'], tip: 'Look again: name it.' }, { neg: false, w: ['stuck', 'caught', 'tangled', 'trapped', 'in a tree', 'in the tree', 'from the tree', 'out of the tree', 'into a tree'], tip: 'Look again: add the problem.' },
@@ -176,6 +200,65 @@ module.exports = async function (pg, shots) {
       const h = OBK.init(ok); if (!/obk-pulse/.test(T.view(ok, h, { hint: true }))) out.bad.push('sequence: after 2 misses the next picture must glow');
       const sh = Object.assign({}, ok, { show: [0] }), ss = OBK.init(sh); if (ss.ord.indexOf(0) >= 0 || !ss.at[0]) out.bad.push('sequence: a shown step starts in its frame');
       if (!(window.OB && OB.model && /cka-sq still/.test(OB.model(Object.assign({ type: 'sequence' }, ok))))) out.bad.push('sequence: the picture did not draw on a learn card'); }
+    /* voice: hear the reader, pick the good reader, read it out loud, tap the hard words and hear them, read it again (KIT-WISHLIST line 14); the microphone stays off */
+    { const V = { type: 'voice', text: 'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus: 'scoops', goal: 9, tell: 'Smooth scoops sound like talking!' };
+      const bad = [[{ type: 'voice' }, /text must be/], [{ type: 'voice', text: 'Go now' }, /3 to 40/], [{ type: 'voice', text: '/ Avi ran home.' }, /never first or last/], [{ type: 'voice', text: 'Avi ran home. /' }, /never first or last/],
+        [{ type: 'voice', text: 'Avi / / ran home.' }, /two scoop marks/], [{ type: 'voice', text: 'Avi/ran home today.' }, /space on each side/], [{ type: 'voice', text: 'Avi ran home.', focus: 'loud' }, /focus must be/],
+        [{ type: 'voice', text: 'Avi ran home.', goal: 200 }, /whole seconds/], [{ type: 'voice', text: 'Avi ran home.', goal: 2.5 }, /whole seconds/], [{ type: 'voice', text: 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen', goal: 3 }, /half a second/], [{ type: 'voice', text: 'Avi ran home.', focus: 'scoops' }, /needs scoop marks/], [{ type: 'voice', text: 'Avi ran home', focus: 'marks' }, /needs a period/], [{ type: 'voice', text: 'Avi took a bite of cake.' }, /bite/], [{ type: 'voice', text: 'Avi has 3 cats.' }, /numbers as words/], [{ type: 'voice', text: 'Avi ate a crêpe today.' }, /plain English/],
+        [{ type: 'voice', text: 'Avi ran home.', tell: ' ' }, /tell must/], [{ type: 'voice', text: 'Avi ran home.', tell: 'one two three four five six seven eight nine ten eleven twelve thirteen' }, /tell must/], [{ type: 'voice', text: 'Avi ran home.', he: true }, /Hebrew/],
+        [{ type: 'voice', text: 'Avi said שלום to Moshe.' }, /Hebrew letters/], [{ type: 'voice', text: 'Avi ran — home fast.' }, /needs letters/], [{ type: 'voice', text: new Array(42).join('word ') }, /3 to 40/]];
+      const VOICE_LEFT = () => { try { return speechSynthesis.speaking; } catch (e) { return false; } };
+      bad.forEach(x => { const e = OBK.err(x[0], 'B23'); if (!e || !x[1].test(e)) out.bad.push('voice: bad data was not refused with its reason (' + JSON.stringify(x[0]).slice(0, 90) + ' got "' + e + '")'); });
+      if (OBK.err(V, 'B23')) out.bad.push('voice: good data was refused (' + OBK.err(V, 'B23') + ')');
+      const T = OBK.types.voice, md = navigator.mediaDevices; let asked = 0; const gum = md && md.getUserMedia;
+      const stage = document.createElement('div'); stage.className = 'cka-vtext'; stage.hidden = true; document.body.appendChild(stage);   /* the voice screen is "on" while these taps run (the reader stops when it is gone) */
+      if (md) md.getUserMedia = function () { asked++; return Promise.reject(new Error('no')); };
+      const s = OBK.init(V), sayAt = () => OBK.say(Object.assign({ say: 'Listen to the reader read the scoops.' }, V), s);
+      if (TLCORE.voiceMic !== false || !s.nomic) out.bad.push('voice: the microphone must be OFF until the HoS decides (TLCORE.voiceMic false, nothing recorded)');
+      if (sayAt() !== 'Listen to the reader read the scoops.') out.bad.push('voice: on the first step the orange line must be the lesson\'s own say');
+      T.tap(V, s, 'go'); if (s.step !== 0) out.bad.push('voice: he must hear the reader to the end before going on');
+      T.tap(V, s, 'model'); if (s.heard || s.play !== 'good') out.bad.push('voice: tapping the reader must not count until the reader has finished');
+      for (let w = 0; w < 120 && !s.heard; w++) await sleep(50);
+      if (!s.heard) out.bad.push('voice: the reader never finished (no speech and no fallback in 6 s)');
+      T.tap(V, s, 'go'); if (s.step !== 1) out.bad.push('voice: after the reader, the two readers did not open');
+      if (!/good scoops/.test(sayAt())) out.bad.push('voice: on the two-readers step the orange line must say to pick the one with good scoops');
+      if (T.tap(V, s, 'pick', '0') !== undefined || s.step !== 1) out.bad.push('voice: he must hear both readers before he picks');
+      s.h = { 0: 1, 1: 1 };
+      const g = T.tap(V, s, 'pick', String(1 - s.good)); if (g !== 'miss' || !/middle of a scoop/.test(s.msg || '') || !s.off[1 - s.good]) out.bad.push('voice: picking the broken reader must be a miss that says why');
+      T.tap(V, s, 'pick', String(s.good)); if (s.step !== 2) out.bad.push('voice: picking the good reader did not open his turn');
+      T.tap(V, s, 'go'); if (!s.rec) out.bad.push('voice: Start did not start his reading');
+      if (asked) out.bad.push('voice: the browser was asked for the microphone while it is off');
+      if (!/Tap Done/.test(sayAt())) out.bad.push('voice: while he reads the orange line must say to tap Done at the end');
+      if (T.tap(V, s, 'stop') !== undefined || s.rec || s.step !== 2 || !/Too fast/.test(s.msg || '')) out.bad.push('voice: Done right away (faster than anyone reads) must say to read every word, never a miss, and start that read over');
+      T.tap(V, s, 'go'); s.t0 = Date.now() - 12000; T.tap(V, s, 'stop'); if (s.step !== 3 || !(s.sec[0] >= 11.9)) out.bad.push('voice: the first read did not save its time and move to the hard words');
+      if (!/hard for you/.test(sayAt())) out.bad.push('voice: on the hard-words step the orange line must say to tap the hard words');
+      T.tap(V, s, 'word', '3'); T.tap(V, s, 'next'); if (s.step !== 3 || !/each hard word/i.test(s.msg || '')) out.bad.push('voice: he must hear each hard word he tapped before the next step');
+      if (!/data-obk="next" disabled/.test(T.view(V, s, {}))) out.bad.push('voice: Next must stay off until he heard each hard word');
+      T.tap(V, s, 'vsay', '3'); T.tap(V, s, 'next'); if (s.step !== 4) out.bad.push('voice: after hearing the hard words, the second read did not open');
+      T.tap(V, s, 'go'); s.t0 = Date.now() - 8000; const r = T.tap(V, s, 'stop');
+      if (r !== 'ok' || s.msg !== V.tell) out.bad.push('voice: the second read must finish it and say the tell line');
+      s.over = true; const v = T.view(V, s, {}); if (!/1st read<\/b>12 s/.test(v) || !/You beat the goal/.test(v) || /tomorrow|faster/i.test(v)) out.bad.push('voice: the end must show both times and the goal (no speed race, nothing promised for tomorrow)');
+      const s0 = OBK.init(V), v0 = T.view(V, s0, {});
+      if ((v0.match(/class="cka-vsc"/g) || []).length !== 4) out.bad.push('voice: the scoops must show as 4 groups');
+      if (/[\/]/.test(v0.replace(/<\/[a-z]+>/g, ''))) out.bad.push('voice: a scoop mark (/) is printed on screen');
+      /* the HoS may turn the microphone on later: then each read is recorded in memory only, "Hear mine" plays it, and the microphone stops */
+      if (md && window.MediaRecorder) { const MR0 = window.MediaRecorder; let started = 0, stopped = 0; const track = () => ({ getTracks: () => [{ stop() { stopped++; } }] });
+        window.MediaRecorder = function () { const me = this; me.state = 'inactive'; me.mimeType = 'audio/webm'; me.start = () => { started++; me.state = 'recording'; }; me.stop = () => { me.state = 'inactive'; me.ondataavailable({ data: new Blob(['x'], { type: 'audio/webm' }) }); me.onstop(); }; };
+        md.getUserMedia = () => Promise.resolve(track());
+        TLCORE.voiceMic = true; const m = OBK.init(V); m.heard = true; T.tap(V, m, 'go'); m.h = { 0: 1, 1: 1 }; T.tap(V, m, 'pick', String(m.good)); T.tap(V, m, 'go'); await sleep(30);
+        m.t0 = Date.now() - 8000; T.tap(V, m, 'stop'); await sleep(30);
+        if (m.nomic || !started || !/data-obk="mine"/.test(T.view(V, m, {}))) out.bad.push('voice: with the microphone on, his reading must be recorded and "Hear mine" offered');
+        if (!stopped) out.bad.push('voice: with the microphone on, Done must stop the microphone');
+        stopped = 0; let resolve; md.getUserMedia = () => new Promise(x => { resolve = x; });
+        const m2 = OBK.init(V); m2.heard = true; T.tap(V, m2, 'go'); m2.h = { 0: 1, 1: 1 }; T.tap(V, m2, 'pick', String(m2.good)); T.tap(V, m2, 'go'); T.tap(V, m2, 'stop'); resolve(track()); await sleep(30);
+        if (!stopped) out.bad.push('voice: Done before the browser answered must still stop the microphone when it answers');
+        TLCORE.voiceMic = false; window.MediaRecorder = MR0; OBK.init(V); }
+      if (md) md.getUserMedia = gum;
+      { const sp = TLCORE.voiceSpoken, g1 = sp(V, 'good').str, b1 = sp(V, 'bad').str, r1 = sp({ text: 'Avi ran home fast.' }, 'bad').str;
+        if (!/Moshe, baked muffins, in the kitchen, on Friday/.test(g1)) out.bad.push('voice: the good reader must pause at the end of each scoop (got "' + g1 + '")');
+        if (!/baked, muffins/.test(b1) || /Moshe,/.test(b1)) out.bad.push('voice: the broken reader must pause in the middle of the scoops (got "' + b1 + '")');
+        if (r1 !== 'Avi. ran. home. fast.') out.bad.push('voice: with no scoops the broken reader must read like a robot (got "' + r1 + '")'); }
+      stage.remove(); await sleep(450); if (VOICE_LEFT()) out.bad.push('voice: when the voice screen is gone, the reader must stop'); }
     /* one fixture per kind: [activity, wrong tap (a, k) or null, right taps [[a,k],...]] */
     const F = {
       evidence: [{ type: 'evidence', q: 'Which sentence shows Dovid was surprised?', p: ['Dovid walked to shul.', 'Dovid gasped.', 'He sat down.'], a: 1, look: 'how Dovid felt' }, ['sent', 0], [['sent', 1]]],
@@ -208,11 +291,14 @@ module.exports = async function (pg, shots) {
       sequence: [{ type: 'sequence', steps: [{ pic: 'apple-blossom-branch', cap: 'Blossoms open' }, { pic: 'tiny-green-apples-on-branch', cap: 'Tiny apples grow', why: 'Look: tiny apples come after the blossoms.' }, { pic: 'apple-tree-with-apples', cap: 'The apples turn red' }, { pic: 'apple-barrels-orchard', cap: 'We pick the apples' }], words: ['In spring', 'Next', 'Later', 'Finally'] }, null, 'sq'],
       seqCycle: [{ type: 'sequence', steps: [{ pic: 'frog-eggs-in-pond', cap: 'Eggs in the pond' }, { pic: 'tadpoles', cap: 'Tadpoles swim' }, { pic: 'bullfrog', cap: 'A grown frog' }], cycle: true, end: 'The frog lays new eggs!' }, null, 'sq'],
       seqShow: [{ type: 'sequence', steps: [{ pic: 'hen-in-nest-box-with-eggs', cap: 'A hen waits by her eggs' }, { pic: 'chick-hatching-egg', cap: 'A chick hatches' }, { pic: 'yellow-chicks-eggshells', cap: 'Chicks dry off' }], show: [0] }, null, 'sq'],
-      write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'] };
+      voice: [{ type: 'voice', text: 'Mendy and Yossi / swept the porch / after lunch.', focus: 'scoops', q: 'Read it in scoops: who, did what, when.' }, null, 'vo'],
+      write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'],
+      clock: [{ type: 'clock', h: 7, m: 35 }, null, 'ck'], clockAdd: [{ type: 'clock', h: 2, m: 15, add: 45 }, null, 'ck'] };
     Object.keys(F).forEach(k => { const e = OBK.err(F[k][0], 'B23'); if (e) out.bad.push('test fixture ' + k + ' is refused by its own kind (' + e + '): it would never be played'); });
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
     /* one tap toward solving the current screen of one of the new kinds */
     function step(d, s, wrongOnce) {
+      if (s.over && d.type === 'voice' && !s.__end) { s.__end = 1; click(Q('[data-obk=model]')); return s.play === 'good' ? 'reader on the last screen' : 'no sound: the reader button on the finished screen did nothing'; }
       if (s.over) return click(Q('.ob-foot [data-ob=knext]')) ? 'next' : 'no next';
       if (s.phase === 'why') { const j = d.why.o.indexOf(d.why.a); return click(Q('[data-obk=why][data-k="' + j + '"]')) ? 'why' : 'no why'; }
       const f = F[d.type]; if (!f) return 'unknown';
@@ -223,6 +309,13 @@ module.exports = async function (pg, shots) {
         if (s.sel !== j) return click(Q('.cka-sqc[data-obk=pic][data-k="' + j + '"]')) ? 'picture' : 'no picture';
         if (wrongOnce && !s.__w) { s.__w = 1; const o = d.steps.findIndex((x, ii) => ii !== j && !s.at[ii]); return click(Q('.cka-sqf[data-obk=box][data-k="' + o + '"]')) ? 'wrong' : 'no box'; }
         return click(Q('.cka-sqf[data-obk=box][data-k="' + j + '"]')) ? 'box' : 'no box'; }
+      if (f[2] === 'vo') { if (s.step === 0) { if (!s.heard) { s.heard = true; return click(Q('[data-obk=model]')) ? 'listen' : 'no reader button'; } return click(Q('[data-obk=go]')) ? 'go on' : 'no go-on button'; }
+        if (s.step === 1) { if (!(s.h[0] && s.h[1])) { s.h = { 0: 1, 1: 1 }; return click(Q('[data-obk=ab][data-k="0"]')) ? 'hear' : 'no reader 1'; }
+          if (wrongOnce && !s.__w) { s.__w = 1; return click(Q('[data-obk=pick][data-k="' + (1 - s.good) + '"]')) ? 'wrong' : 'no pick'; } return click(Q('[data-obk=pick][data-k="' + s.good + '"]')) ? 'pick' : 'no pick'; }
+        if (s.step === 2 || s.step === 4) { if (!s.rec) return click(Q('[data-obk=go]')) ? 'start' : 'no start'; s.t0 = Date.now() - 9000; return click(Q('[data-obk=stop]')) ? 'done' : 'no Done'; }
+        if (s.step === 3) { if (!Object.keys(s.hard).length) return click(Q('[data-obk=word][data-k="1"]')) ? 'hard word' : 'no word to tap';
+          if (!s.prac[1]) return click(Q('[data-obk=vsay][data-k="1"]')) ? 'hear word' : 'no hard-word button'; return click(Q('[data-obk=next]')) ? 'next' : 'no next'; }
+        return 'no step'; }
       if (f[2] === 'tl') { const j = d.events.findIndex((x, jj) => s.at[jj] == null); if (s.sel !== j) return click(Q('.cka-tle[data-obk=ev][data-k="' + j + '"]')) ? 'event' : 'no event';
         if (wrongOnce && !s.__w) { s.__w = 1; return click(Q('.cka-tlc[data-obk=card][data-k="' + ((d.events[j][1] + 1) % 2) + '"]')) ? 'wrong' : 'no card'; }
         return click(Q('.cka-tlc[data-obk=card][data-k="' + d.events[j][1] + '"]')) ? 'card' : 'no card'; }
@@ -241,6 +334,13 @@ module.exports = async function (pg, shots) {
         if (d.x && s.rel !== wantRel) return click(Q('[data-obk=rel][data-k="' + wantRel + '"]')) ? 'rel' : 'no rel';
         if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; }
         return chk(); }
+      if (f[2] === 'ck') { const C = OBK.types.clock, st = C.step(d), el = d.add != null, wr = wrongOnce && !s.__w;   /* the wrong try: one step off (same hour), then Check */
+        if (el) { const want = d.add - (wr ? st : 0); if (s.e !== want) return click(Q('[data-obk=' + (s.e < want ? 'mf' : 'mb') + ']')) ? 'hand' : 'no hand';
+          if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+        const g = C.goal(d), want = wr ? (g % 60 >= st ? g - st : g + st) : g, t = s.t;
+        if (t !== want) { const dm = ((want % 60) - (t % 60) + 60) % 60; if (dm) return click(Q('[data-obk=' + (dm <= 30 ? 'mf' : 'mb') + ']')) ? 'hand' : 'no hand';
+          const dh = ((want - t) + 720) % 720; return click(Q('[data-obk=' + (dh <= 360 ? 'hf' : 'hb') + ']')) ? 'hand' : 'no hand'; }
+        if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
       if (f[2] === 'org') { const n = d.cards.length, sh = {}; (d.show || []).forEach(i => { sh[i] = 1; }); const open = [...Array(n).keys()].filter(i => !sh[i]);
         if (OBK.ready(d, s)) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
         const i = open.find(x => s.at[x] < 0), want = String(wrongOnce && !s.__w ? ((d.extra || []).length && i === open[0] ? d.extra[0] : d.cards[open[(open.indexOf(i) + 1) % open.length]]) : d.cards[i]);   /* the wrong try puts a decoy in the first box when there is one */
@@ -291,7 +391,9 @@ module.exports = async function (pg, shots) {
                     { do: ['fbar', 'cloze'], your: ['order', 'fbar', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
                     { do: ['fbarCut', 'cloze'], your: ['fbarEq', 'order', 'fbarShade', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } },
                     { do: ['write', 'cloze'], your: ['order', 'write', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
-                    { do: ['sequence', 'cloze'], your: ['seqCycle', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1, your1: 1 } } ];
+                    { do: ['sequence', 'cloze'], your: ['seqCycle', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1, your1: 1 } },
+                    { do: ['voice', 'cloze'], your: ['order', 'voice', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
+                    { do: ['clock', 'cloze'], your: ['clockAdd', 'order', 'clock', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
@@ -328,9 +430,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way, cover-the-area, fix-the-mistakes (edit) and real pictures put in order play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way), cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off) and the clock (set the hands, elapsed time) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
