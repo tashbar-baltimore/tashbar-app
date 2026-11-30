@@ -51,8 +51,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         min: 4, max: 20, caps: true, model: 'He should look for the fact in a second source.',
         say: 'Write Avrumi’s next step.', how: ['How many sources did he check?', 'What should he find before he uses the fact?'],
         why: { q: 'Why not use the fact right away?', o: ['One source can be wrong', 'The report is too short', 'Kessler wrote a long book'], a: 'One source can be wrong' } },
-      { type: 'timeline', story: 'Tzvi Hirsch opens Kessler, the third source: “Most homes got a fridge in the 1940s.”',
-        start: 'Ice from frozen lakes', end: 'Today: fridges everywhere', cards: ['1930s', '1940s'],
+      { type: 'timeline', story: 'Kessler, the third source: “Most homes got a fridge in the 1940s.”',
+        start: 'Ice from frozen lakes', end: 'Today', cards: ['1930s', '1940s'],
         events: [['Mendez says', 0, 'Remember the opening: what did Mendez say?'], ['Dahan says', 1, 'Remember the opening: what did Dahan say?'],
           ['Kessler says', 1, 'Read Kessler’s line again.'], ['Tzvi Hirsch’s report says', 1, 'Use the answer two sources agree on.']],
         say: 'Place each source’s answer. Then place the report.', how: ['Mendez and Dahan: think back to the opening.', 'Then look: where do two sources meet?'],
@@ -92,7 +92,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps: [{ w: ['packed in sawdust lasted', 'ice packed in sawdust'], tip: 'Those are Kessler’s exact words. Cover them. Say it your way.' }],
         min: 6, max: 22, model: 'Sawdust kept the ice frozen until summer. Source: Cold Without a Plug, Kessler',
         say: 'Write Shimmy’s card again: new words, plus the source.', how: ['Cover the sentence. What is the one fact?', 'Write it your way. Add the source at the bottom.'] }],
-    done: 'The snow melts. Yehuda’s stack is ready: one fact, his words, the *source* on each.' });
+    done: 'The snow melts. Every *card* is ready.' });
 
   /* ---------- .03 The Source List (mission: Friday, before the Gazette prints) ---------- */
   L('WRIT.RES.L06.03', { style: 'mission', band: 'E45', pic: '📋', today: 'Write a source list for your report',
