@@ -385,12 +385,13 @@ if(typeof vSignin==='function'){ var prevSiShell=vSignin; vSignin=function(){ if
   cloud('c5','<b>'+E(LIFT[(day+3)%LIFT.length])+'</b>')+
   '<div class="sgd-gate"><div class="sgd-glow" aria-hidden="true"></div>'+
    '<div class="sgd-leaf sgd-l"><img src="/pics/ycw-k-gate-door-l.webp" alt="" draggable="false"><div class="sgd-plate sgd-pl">'+
-    '<p class="sgd-name"><span lang="he">תשב״ר</span><b>Tashbar</b><small>Baltimore</small></p>'+
-    '<h1>Enter your code</h1><div class="sgd-tbs" aria-label="'+n+' of 4 numbers">'+tumb+'</div>'+
+    '<p class="sgd-name sgd-brass"><span lang="he">תשב״ר</span><b>Tashbar</b><small>Baltimore</small></p>'+
+    '<div class="sgd-lockbox sgd-brass'+(A.err?' sgd-shake':'')+'"><h1>Enter your code</h1><div class="sgd-tbs" aria-label="'+n+' of 4 numbers">'+tumb+'</div></div>'+
     '<p class="sgd-err" role="alert">'+E(A.err||(A.bootErr?'Can’t reach the school. Check the Wi-Fi.':''))+'</p></div></div>'+
-   '<div class="sgd-leaf sgd-r"><img src="/pics/ycw-k-gate-door-r.webp" alt="" draggable="false"><div class="sgd-plate sgd-pr">'+keys+'</div></div>'+
+   '<div class="sgd-leaf sgd-r"><img src="/pics/ycw-k-gate-door-r.webp" alt="" draggable="false"><div class="sgd-plate sgd-pr"><div class="sgd-keyplate sgd-brass">'+keys+'</div></div></div>'+
    '<div class="sgd-bolt b1" aria-hidden="true"></div><div class="sgd-bolt b2" aria-hidden="true"></div>'+
    '<div class="sgd-wheel" aria-hidden="true"><i></i><i></i><i></i><b></b></div>'+
+   '<div class="sgd-rays" aria-hidden="true"></div><div class="sgd-dust" aria-hidden="true">'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(k){ return '<i style="--k:'+k+'"></i>'; }).join('')+'</div>'+
    (A.busy?'<div class="sgd-opening sg5open" role="status"><b>The gate is opening…</b></div>':'')+
   '</div>'+
   '<p class="sgd-tip">You can type your code on the keyboard, too.</p>'+
@@ -471,7 +472,48 @@ try{ if(siOn()&&!document.querySelector('.sgd')) render(); }catch(e){}   /* the 
 +'.sgd-cloud{max-width:46vw;padding:10px 14px;animation:none}.sgd-cloud.c1{left:2vw;top:10px}.sgd-cloud.c2,.sgd-cloud.c3,.sgd-cloud.c5{display:none}.sgd-cloud.c4{right:2vw;top:10px}.sgd-cloud b{font-size:14px}.sgd-cloud small{font-size:10px}'
 +'.sgd-pl{left:9%;right:5%}.sgd-pr{left:5%;right:9%}.sgd-plate{padding:8px 4px}.sgd-name b{font-size:26px}.sgd-plate h1{font-size:17px}.sgd-keys{gap:5px}.sgd-keys .tlk.sgd-key{font-size:22px}.sgd-keys .tlk.sgd-del,.sgd-keys .tlk.sgd-go{font-size:10px;letter-spacing:-.2px}'
 +'.sgd-wheel{top:12%;width:20%}.sgd-tip{position:static;transform:none;display:block;width:max-content;max-width:92vw;white-space:normal;text-align:center;margin:10px auto 0}.sgd-mu{bottom:10px;right:10px}}'
-+'@media (prefers-reduced-motion: reduce){.sgd-cloud,.sgd-tb i,.sgd-bad .sgd-tb,.sgd-bad .sgd-wheel{animation:none!important}.sgd-open .sgd-wheel,.sgd-open .sgd-bolt,.sgd-open .sgd-tb{animation:none!important}.sgd-open .sgd-l,.sgd-open .sgd-r{animation:sgdfade .6s ease-in both!important}}';
+/* FORGED INTO THE DOORS (2026-11-30, staff: "the code should be embedded ... something to do with the doors ... natural ... very over the top").
+   The plates are no longer panels laid on the door: the wood shows, and the lock is brass hardware fixed to it, like the door's own bands
+   and rings. EXCEPTION TO THE BUTTON SYSTEM (docs/BUTTON-SYSTEM.md): only here, the sign-in keys (kit buttons, same markup) wear brass;
+   approved by the HoS, Rabbi Khaver (relayed by staff, 2026-11-30: "it's approved"). */
++'.sgd-plate{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:clamp(8px,1.6vh,14px)!important}.sgd-plate::before,.sgd-plate::after{display:none}'
++'.sgd-pl{left:13%;right:7%;top:24%;bottom:8%}.sgd-pr{left:6%;right:12%;top:21%;bottom:6%}'
++'.sgd-brass{position:relative;box-sizing:border-box;border-radius:14px;background:linear-gradient(150deg,#FBE29A 0%,#E2AE38 22%,#B57A16 48%,#F0C860 66%,#9A6512 100%);border:2px solid #6B4A0E;'
+ +'box-shadow:inset 0 2px 0 rgba(255,250,220,.85),inset 0 -3px 0 rgba(80,50,0,.45),inset 0 0 0 4px rgba(255,230,160,.25),0 6px 0 #5A3A08,0 12px 22px rgba(30,15,0,.55)}'
++'.sgd-brass::before{content:"";position:absolute;inset:6px;border-radius:10px;border:1.5px dashed rgba(90,58,8,.45);pointer-events:none}'
++'.sgd-brass::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;background:radial-gradient(circle at 10px 10px,#FFF3C4 0 3px,#7A4E12 4px 5px,transparent 6px),radial-gradient(circle at calc(100% - 10px) 10px,#FFF3C4 0 3px,#7A4E12 4px 5px,transparent 6px),radial-gradient(circle at 10px calc(100% - 10px),#FFF3C4 0 3px,#7A4E12 4px 5px,transparent 6px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#FFF3C4 0 3px,#7A4E12 4px 5px,transparent 6px)}'
++'.sgd-name.sgd-brass{padding:10px 22px 9px}.sgd-name span{color:#5A3A08!important;text-shadow:0 1px 0 rgba(255,245,200,.8)}.sgd-name b{color:#3B2405!important;text-shadow:0 1px 0 rgba(255,245,200,.9),0 -1px 0 rgba(60,35,0,.5)!important}.sgd-name small{color:#5A3A08!important}'
++'.sgd-lockbox{padding:clamp(10px,1.8vh,16px) 14px clamp(12px,2vh,18px);display:grid;justify-items:center;gap:8px}'
++'.sgd-lockbox h1{margin:0!important;font-size:clamp(15px,2.4vh,20px)!important;color:#3B2405!important;text-shadow:0 1px 0 rgba(255,245,200,.85),0 -1px 0 rgba(60,35,0,.4)}'
++'.sgd-tbs{grid-template-columns:repeat(4,auto)!important;gap:6px!important;margin:0!important;padding:6px;border-radius:10px;background:linear-gradient(180deg,#3A2307,#120800);box-shadow:inset 0 3px 8px rgba(0,0,0,.9),0 1px 0 rgba(255,240,190,.6)}'
++'.sgd-tb{width:clamp(34px,5.4vh,46px)!important;height:clamp(50px,8vh,66px)!important;border-radius:6px!important;border:0!important;background:linear-gradient(180deg,#0E0702 0%,#4A2E0E 18%,#D9B86A 50%,#4A2E0E 82%,#0E0702 100%)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)!important}'
++'.sgd-tb i{color:#2A1503!important;text-shadow:0 1px 0 rgba(255,240,190,.7)!important;font-size:clamp(20px,3.4vh,28px)!important}'
++'.sgd-tb:not(.on) i::before{content:"·";color:rgba(42,21,3,.5)}'
++'.sgd-open .sgd-tb,.sgd-tb.on.roll{animation-name:sgdlock2!important}'
++'@keyframes sgdlock2{0%{filter:brightness(1)}40%{filter:brightness(1.8) drop-shadow(0 0 8px #FFE08A)}100%{filter:brightness(1.15) drop-shadow(0 0 5px #7BE07B)}}'
++'.sgd-bad .sgd-tb{animation:sgdshake .45s!important;filter:drop-shadow(0 0 6px #E53935)}'
++'.sgd-err{color:#FFF3D0!important;text-shadow:0 1px 3px #000,0 0 8px #000;background:rgba(120,20,10,.75);border-radius:999px;padding:0 10px}.sgd-err:empty{background:none}'
++'.sgd-keyplate{width:100%;padding:16px 14px}'
++'.sgd-keys .tlk.sgd-key{border-radius:50%!important;aspect-ratio:1;min-height:0!important;max-height:clamp(44px,8vh,66px);margin:0 auto;width:min(100%,clamp(44px,8vh,66px))!important;'
+ +'background:radial-gradient(circle at 35% 28%,#FFF6CC 0%,#F2C14E 30%,#C98A1A 62%,#7A4E12 100%)!important;color:#3B2405!important;border:2px solid #5A3A08!important;'
+ +'box-shadow:0 4px 0 #4A2E05,0 7px 10px rgba(20,10,0,.55),inset 0 2px 2px rgba(255,250,220,.9),inset 0 -3px 4px rgba(80,45,0,.6)!important;text-shadow:0 1px 0 rgba(255,245,200,.9),0 -1px 0 rgba(60,35,0,.45);transition:transform .07s,box-shadow .07s,filter .2s}'
++'.sgd-keys .tlk.sgd-key:hover{filter:brightness(1.1)}'
++'.sgd-keys .tlk.sgd-key:active{transform:translateY(3px) scale(.96);box-shadow:0 1px 0 #4A2E05,0 2px 4px rgba(20,10,0,.5),inset 0 3px 6px rgba(80,45,0,.7),0 0 16px 4px rgba(255,214,90,.75)!important}'
++'.sgd-keys .tlk.sgd-key:focus-visible{outline:4px solid #FDE047!important;outline-offset:2px}'
++'.sgd-keys .tlk.sgd-del,.sgd-keys .tlk.sgd-go{border-radius:18px!important;aspect-ratio:auto;width:100%!important;max-height:none;min-height:clamp(40px,7vh,58px)!important;font-size:clamp(12px,1.8vh,15px)!important}'
++'.sgd-keys .tlk.sgd-go{background:radial-gradient(circle at 35% 28%,#FFFBE0,#FFD866 35%,#E0A21E 75%,#9A6512)!important}.sgd-keys .tlk.sgd-go[disabled]{filter:grayscale(.5) brightness(.85);opacity:.75}'
+/* over the top: light rays and falling sparkles as the doors open; a shimmer runs over the brass as the tumblers lock */
++'.sgd-rays{position:absolute;left:-40%;right:-40%;top:calc(50% - 90%);height:180%;transform-origin:50% 50%;border-radius:50%;opacity:0;pointer-events:none;z-index:0;background:repeating-conic-gradient(from 0deg,rgba(255,236,170,.55) 0 6deg,rgba(255,236,170,0) 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0 25%,transparent 62%);mask:radial-gradient(circle,#000 0 25%,transparent 62%)}'
++'.sgd-open .sgd-rays{animation:sgdrays 3s ease-out both,sgdspinr 12s linear infinite;animation-delay:calc(2s - var(--el)),calc(2s - var(--el))}'
++'@keyframes sgdrays{from{opacity:0}to{opacity:1}}@keyframes sgdspinr{from{rotate:0deg}to{rotate:360deg}}'
++'.sgd-dust{position:absolute;left:30%;right:30%;top:0;height:100%;pointer-events:none;z-index:5}'
++'.sgd-dust i{position:absolute;top:-2%;left:calc(var(--k) * 8.5%);width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#FFFBE0,#FFD866 50%,rgba(255,200,60,0) 70%);opacity:0}'
++'.sgd-open .sgd-dust i{animation:sgddust 1.8s ease-in both;animation-delay:calc(1.8s + var(--k) * .07s - var(--el))}'
++'@keyframes sgddust{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(70vh) translateX(calc((var(--k) - 6) * 6px))}}'
++'.sgd-lockbox::before{transition:none}.sgd-open .sgd-lockbox,.sgd-open .sgd-keyplate{animation:sgdshine .9s ease-out both;animation-delay:calc(.75s - var(--el))}'
++'@keyframes sgdshine{0%{filter:brightness(1)}40%{filter:brightness(1.45) drop-shadow(0 0 14px rgba(255,220,120,.9))}100%{filter:brightness(1)}}'
++'@media (max-width:900px){.sgd-pl{left:8%;right:4%}.sgd-pr{left:4%;right:8%}.sgd-keyplate{padding:10px 6px}.sgd-name.sgd-brass{padding:8px 10px}.sgd-lockbox{padding:10px 6px}.sgd-tb{width:30px!important;height:46px!important}.sgd-tbs{gap:4px!important;padding:4px}.sgd-keys .tlk.sgd-key{width:min(100%,46px)!important;max-height:46px;font-size:20px!important}.sgd-keys .tlk.sgd-del,.sgd-keys .tlk.sgd-go{font-size:10px!important;min-height:40px!important;width:100%!important}}'
++'@media (prefers-reduced-motion: reduce){.sgd-rays,.sgd-dust{display:none}.sgd-cloud,.sgd-tb i,.sgd-bad .sgd-tb,.sgd-bad .sgd-wheel{animation:none!important}.sgd-open .sgd-wheel,.sgd-open .sgd-bolt,.sgd-open .sgd-tb{animation:none!important}.sgd-open .sgd-l,.sgd-open .sgd-r{animation:sgdfade .6s ease-in both!important}}';
 document.head.appendChild(s); })();
 (function(){ var s=document.createElement('style'); s.id='ycg-css'; s.textContent=''
 +'html body.ycg-si{background:#CFE8FF!important}'
