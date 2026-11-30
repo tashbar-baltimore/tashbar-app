@@ -21,9 +21,10 @@
   function shuffle(a, R) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* ---------------- progress (saved on his record) ---------------- */
-  function fresh() { return { v: 1, it: {}, lv: {}, cur: '', fm: 0, rn: '', pl: 0, n: 0, lt: 0, bs: {}, tr: '' }; }
+  function fresh() { return { v: 1, it: {}, lv: {}, cur: '', fm: 0, rn: '', pl: 0, n: 0, lt: 0, bs: {}, tr: '', sw: '', wc: '' }; }
   function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0;
       /* the fun layer (part 2): light he has collected, his best streak on each level, the trail he runs with */
+      P.sw = typeof p.sw === 'string' ? p.sw.replace(/[^W0-9]/g, '').slice(0, 24) : ''; P.wc = typeof p.wc === 'string' ? p.wc.replace(/[^W0-9]/g, '').slice(0, 24) : '';   /* worlds he has been told the story of, worlds he has finished */
       P.lt = Math.max(0, Math.min(99999, +p.lt || 0)); P.tr = typeof p.tr === 'string' ? p.tr.slice(0, 12) : ''; if (p.bs && typeof p.bs === 'object') { P.bs = {}; Object.keys(p.bs).forEach(function (k) { if (D.level(k)) P.bs[k] = Math.max(0, Math.min(999, p.bs[k] | 0)); }); } }
     Object.keys(P.it).forEach(function (k) { if (!D.items[k] || !Array.isArray(P.it[k])) delete P.it[k]; }); return P; }
   function st(P, id) { var a = P.it[id]; return a ? { s: a[0] | 0, due: a[1] | 0, rd: a[2] | 0, miss: a[3] | 0, met: a[4] | 0 } : { s: 0, due: 0, rd: -1, miss: 0, met: 0 }; }
@@ -154,7 +155,10 @@
     var a = main.filter(function (g) { return g.isNew; }), rest = shuffle(main.filter(function (g) { return !g.isNew && !(g.step === 2 && fresh.indexOf(g.item) >= 0); }), R), seconds = main.filter(function (g) { return !g.isNew && g.step === 2 && fresh.indexOf(g.item) >= 0; });
     var m2 = []; a.forEach(function (g, k) { m2.push(g); if (rest.length) m2.push(rest.shift()); }); m2 = m2.concat(rest); seconds.forEach(function (g, k) { m2.splice(Math.min(m2.length, 3 + k * 3 + a.length), 0, g); });
     q = q.concat(m2);
-    if (!focus) { var gold = strong.length ? strong : known.filter(function (i) { return strength(P, i) >= 1; });
+    /* the end of a run: the Gold Rush (his strongest sounds at speed); on a world's last level, THE GREAT GATE instead: 7 seals, every
+       sound of the world mixed, at speed (a miss only means that seal comes again; it always ends with the gate open). Never in Calm run. */
+    if (!focus && lv.boss) { var bs = shuffle(known.filter(function (i) { return items.indexOf(i) >= 0; }), R); if (bs.length) for (var b = 0; b < 7; b++) q.push({ item: bs[b % bs.length], step: Math.min(6, Math.max(3, ladder(strength(P, bs[b % bs.length])))), phase: 'boss' }); }
+    else if (!focus) { var gold = strong.length ? strong : known.filter(function (i) { return strength(P, i) >= 1; });
       if (gold.length) for (var k = 0; k < 5; k++) q.push({ item: gold[k % gold.length], step: 6, phase: 'gold' }); }
     var last = q[q.length - 1]; if (!last || strength(P, last.item) < 2 && strong.length) q.push({ item: strong[0], step: 2, phase: 'end' });
     if (!q.length && fresh.length === 0 && items.length) q.push({ item: items[0], step: 1, phase: 'run' });

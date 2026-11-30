@@ -44,7 +44,10 @@
     jump: 'Jump for the stars!',
     rocks: 'Jump over the rocks for extra light!',
     record: 'New record!',
-    trail: 'New trail of light!'
+    trail: 'New trail of light!',
+    boss: 'The Great Gate!',
+    worldDone: 'World complete! The great gate is open.',
+    letsGo: 'Let’s go!'
   };
   var WORDS = K.WORDS || {};
 
@@ -469,6 +472,7 @@
     if (a === 'next') return MEET && MEET.next();
     if (a === 'replay') { var g0 = RUN && RUN.gates[0]; if (g0 && !g0.crossed && g0.G.prompt && g0.G.prompt.clip) { g0.glowT = 2.2; hear(g0.G.prompt.clip, { drop: 1 }); } return; }
     if (a === 'go') return goNow();
+    if (a === 'story') { VQ.clear(); var sg = S.storyGo; S.storyGo = null; if (sg) sg(); return; }
     if (a === 'again') { VQ.clear(); return startLevel(S.p.cur || LE.current(S.p)); }
     if (a === 'close') return post({ t: 'close' });
     if (a === 'keep') { RUN && (RUN.paused = false); UI.querySelector('#brk') && UI.querySelector('#brk').remove(); return; }
@@ -478,7 +482,7 @@
 
   /* ---------------- the map: every level, its stars; locked until 2 stars (or placed) ---------------- */
   function map() { stopRun(); G.root.visible = false;
-    var h = D.worlds.map(function (w) { return '<h2>' + E(w.name) + '</h2><div class="shk">' + w.levels.map(function (lv) { var open = LE.open(S.p, lv.id), ok = playable(lv.id), st = LE.stars(S.p, lv.id);
+    var h = D.worlds.map(function (w) { return '<h2>' + E(w.name) + ((S.p.wc || '').indexOf(w.id) >= 0 ? ' ' + K.pill('rank', '🏆 Complete') : '') + '</h2><div class="shk">' + w.levels.map(function (lv) { var open = LE.open(S.p, lv.id), ok = playable(lv.id), st = LE.stars(S.p, lv.id);
       return '<button type="button" class="tlk tlk-tile" data-md="lv" data-id="' + lv.id + '"' + (open && ok ? '' : ' aria-disabled="true"') + '><b>' + E(lv.title) + '</b><span class="md-row">' +
         (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', 'Locked') : K.pill('rank', stars(st))) + '</span></button>'; }).join('') + '</div>'; }).join('');
     h += (D.coming || []).map(function (c) { return '<h2>' + E(c.name) + '</h2><div class="shk"><div class="tlk tlk-tile" aria-disabled="true"><b>' + E(c.goal) + '</b><span class="md-row">' + K.pill('lock', 'Coming next') + '</span></div></div>'; }).join('');
@@ -553,7 +557,15 @@
   function startPlace() { var pl = new LE.Place(S.p, S.mastered, {}); runScene({ place: pl, lid: 'W1.1' }); }
 
   /* ---------------- a run ---------------- */
-  function startLevel(lid) { if (!playable(lid)) return title(); S.p.cur = lid; var now = Date.now();
+  /* THE STORY: the first time he enters a world, Zeidy Shlomo tells him what this part of the journey is (2 short lines) */
+  function storyScreen(w, go) { var zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave');
+    screen('<div class="md-scr" style="background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv(w.id === 'W2' ? 'dash-w2-sky' : 'dash-title', 'radial-gradient(ellipse at 50% 60%,rgba(255,230,180,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:40%" aria-hidden="true"></div>' + motes(10) +
+      '<div class="md-card' + tabletStyle() + '">' + (zu ? '<img src="' + zu + '" alt="Zeidy Shlomo waves" style="width:min(170px,30vw);margin:-8px auto 0">' : '') + K.pill('subj', w.name) +
+      w.story.map(function (l) { return '<p class="md-line">' + E(l) + '</p>'; }).join('') + '<div class="md-row">' + K.main(T.letsGo, 'data-md="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
+    S.storyGo = go; w.story.forEach(function (l) { say(l, { drop: 1 }); }); }
+  function startLevel(lid) { if (!playable(lid)) return title(); var wl = D.worlds.filter(function (x) { return x.id === worldOf(lid); })[0];
+    if (wl && wl.story && (S.p.sw || '').indexOf(wl.id) < 0) { return storyScreen(wl, function () { S.p.sw = (S.p.sw || '') + wl.id; save(); startLevel(lid); }); }
+    S.p.cur = lid; var now = Date.now();
     var run = new LE.Run(S.p, lid, now, { focus: S.focus }); runScene({ run: run, lid: lid }); }
   function runScene(o) {
     var lid = o.lid, wid = worldOf(lid), w = D.worlds.filter(function (x) { return x.id === wid; })[0];
@@ -565,7 +577,7 @@
     var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker(); };
     if (o.run && o.run.plan.meet.length) { RUN.learned = o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
   function hud() { var h = document.getElementById('hud'); if (!h || !RUN) return; var lv = D.level(RUN.lid);
-    h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : lv.title) + (RUN.phase ? K.pill('now', RUN.phase) : '') + '</div><div class="md-hudr">' +
+    h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : lv.title) + (RUN.phase ? K.pill('now', RUN.phase) : '') + (RUN.phase === T.boss ? K.pill('prog', 'Seals ' + (RUN.seals || 0) + ' of 7') : '') + '</div><div class="md-hudr">' +
       (RUN.place ? '' : K.pill('prog', Math.min(RUN.n + 1, Math.max(RUN.total, RUN.n + 1)) + ' of ' + Math.max(RUN.total, RUN.n + 1))) + K.pill('rank', '✨ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
   function comboCol() { var k = Math.min(RUN.combo, 10) / 10; return 'hsl(' + Math.round(48 - k * 26) + ',95%,' + Math.round(80 - k * 18) + '%)'; }
   function tip(t) { var el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
@@ -580,13 +592,14 @@
   function txt(s, he, size, col, carved) { var st = { fontFamily: he ? HEB : LAT, fontWeight: he ? '700' : '800', fontSize: size, fill: col || '#3B1F0A', padding: Math.round(size * 0.35), align: 'center' };
     if (carved) { st.dropShadow = true; st.dropShadowColor = '#FFF6DC'; st.dropShadowAngle = Math.PI / 2; st.dropShadowDistance = Math.max(2, Math.round(size * 0.03)); st.dropShadowBlur = 0; st.dropShadowAlpha = 0.9; }
     var t = new PX.Text(s, st); t.anchor.set(0.5); t.resolution = 1.5; return t; }
-  function spawn(G1) { sceneArt(); var g = { G: G1, z: 30, row: 0, rows: [], frame: new PX.Container(), done: false, crossed: false, glow: !!G1.glow, glowT: 2.6 }, gold = G1.phase === 'gold';
+  function spawn(G1) { sceneArt(); var g = { G: G1, z: 30, row: 0, rows: [], frame: new PX.Container(), done: false, crossed: false, glow: !!G1.glow, glowT: 2.6 }, gold = G1.phase === 'gold' || G1.phase === 'boss';
     var gp = pics(gold ? 'dash-gate-gold' : 'dash-gate');
     if (gp) { /* the painted gateway, stretched by its middle so the pillars keep their shape (nine-slice) */ var gk = gold ? 'gold' : 'stone', gt = (G.gateT = G.gateT || {})[gk]; if (!gt) { var im = gp[0], gc = LOOKS.cv(im.naturalWidth, im.naturalHeight), gx2 = gc.getContext('2d'); gx2.drawImage(im, 0, 0);
       /* the sand slab painted under the gateway fades into the path, so the gate stands IN the sand */ gx2.globalCompositeOperation = 'destination-out'; var gg2 = gx2.createLinearGradient(0, gc.height * 0.8, 0, gc.height); gg2.addColorStop(0, 'rgba(0,0,0,0)'); gg2.addColorStop(1, 'rgba(0,0,0,1)'); gx2.fillStyle = gg2; gx2.fillRect(0, 0, gc.width, gc.height);
       gt = G.gateT[gk] = PX.Texture.from(gc); } g.ns = new PX.NineSlicePlane(gt, 270, 370, 270, 60); g.frame.addChild(g.ns); }
     else { var pl = new PX.Sprite(G.tx.pillar), pr = new PX.Sprite(G.tx.pillar), li = new PX.Sprite(gold ? G.tx.lintelGold : G.tx.lintel); g.pl = pl; g.pr = pr; g.li = li; g.frame.addChild(pl, pr, li); }
     /* the panel on the beam glows while its sound plays */
+    if (G1.phase === 'boss') { g.bossR = new PX.Sprite(G.FXA ? G.FXA.burst : TX.burst); g.bossR.anchor.set(0.5); g.bossR.blendMode = PX.BLEND_MODES.ADD; g.frame.addChildAt(g.bossR, 0); }   /* THE GREAT GATE: a sun burst turning behind it */
     g.pg = new PX.Sprite(TX.glow); g.pg.anchor.set(0.5); g.pg.blendMode = PX.BLEND_MODES.ADD; g.frame.addChild(g.pg);
     var P = G1.prompt || {}; g.pt = P.he ? txt(P.he, true, 96, null, 1) : txt(G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look' ? (needClipText(G1) || '🔊') : '', false, 70, null, 1); g.frame.addChild(g.pt);
     /* it rises out of the sand: everything below the ground line is hidden while it comes up */
@@ -596,7 +609,7 @@
     rows.forEach(function (r, k) { var row = { z: 30 + k * 11, tabs: [] },   /* each beat's pieces come into view after the last beat is built: room to read them */ n = r.choices.length, lanes = n === 2 ? [-1, 1] : [-1, 0, 1];
       r.choices.forEach(function (c, i) { var t = new PX.Container(), pk = gold ? 'gold' : g.glow && c.right ? 'glow' : 'stone', bg, gl = new PX.Sprite(G.tx.glow);
         if (G.PLQ) { var pt = G.PLQ[pk]; bg = new PX.NineSlicePlane(pt, 120, 110, 120, 110); bg.scale.set(0.42); bg.width = 268 / 0.42; bg.height = 212 / 0.42; bg.position.set(-134, -106); } else { bg = new PX.Sprite(TX[pk === 'stone' ? 'plaque' : pk === 'gold' ? 'plaqueGold' : 'plaqueGlow']); bg.anchor.set(0.5); bg.scale.set(0.8); } gl.anchor.set(0.5); gl.blendMode = PX.BLEND_MODES.ADD; gl.visible = false;
-        var label = c.he ? txt(c.he, true, 110, gold ? '#5B2C00' : '#45220A', 1) : txt(c.label || '', false, c.label && c.label.length > 7 ? 44 : 56, gold ? '#5B2C00' : '#45220A', 1); label.y = c.he ? 6 : 0; t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
+        var label = c.he ? txt(c.he, true, 110, gold ? '#5B2C00' : '#45220A', 1) : txt(c.label || '', false, c.label && c.label.length > 7 ? 44 : 56, gold ? '#5B2C00' : '#45220A', 1); label.y = c.he ? 6 : 0; var lw = label.width; if (lw > 224) label.scale.set(224 / lw);   /* a long sound (av-raw-hawm) shrinks to fit its plaque */ t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
       g.rows.push(row); });
     g.rowsData = rows; return g; }
   function needClipText(G1) { var it = D.items[G1.item]; if (G1.prompt && G1.prompt.clip && BUF[G1.prompt.clip] && !AU.muted) return ''; return S.test || S.stand ? (G1.prompt && G1.prompt.text || '') : ''; }
@@ -609,7 +622,7 @@
   var SPEED = 1;
   function tick() { if (!RUN || !ticking) return; var dt = Math.min(0.05, app.ticker.deltaMS / 1000) * SPEED; if (RUN && RUN.slowmo > 0) { RUN.slowmo -= dt; dt *= 0.32; } RUN.t += dt; var R = RUN, reduce = S.reduce;
     /* speed: run, walk in Focus Mode, a little faster in the Gold Rush, slower for 2 s after a miss, stopped while waiting */
-    var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold ? 8.2 : 6 * (1 + 0.03 * Math.min(8, R.combo || 0));   /* fluency: the more he reads right in a row, the faster the gates come (up to a quarter faster); a miss resets it */ if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
+    var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold || R.phase === T.boss ? 8.2 : 6 * (1 + 0.03 * Math.min(8, R.combo || 0));   /* fluency: the more he reads right in a row, the faster the gates come (up to a quarter faster); a miss resets it */ if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
     var g0 = R.gates[0]; if (R.focus && g0 && !g0.crossed && g0.rows[g0.row].z <= 8.5 && !R.go) { vT = 0; if (!R.waiting) { R.waiting = true; waitUi(true); } }
     R.v += (vT - R.v) * Math.min(1, dt * 4); var dz = R.v * dt; R.z += dz; R.dz = dz;
     /* lane changes: about 120 ms with easing; buffered input */
@@ -687,7 +700,7 @@
     var rw = G.runner.width, rh = G.runner.height; rocksTick(dt, dz); trailTick(dt, rx, ry, rw, rh);
     G.shadow.position.set(rx, sy(V.zR) + 2); G.shadow.scale.set(rw * 1.05 * (1 - R.jy * 0.35) / 128, rw * 0.7 * (1 - R.jy * 0.35) / 128 * 1.4); G.shadow.alpha = 0.85 * (1 - R.jy * 0.6);
     /* his light: a glow that grows with the combo, a ring of light from 5 in a row, sparkles streaming off him, speed lines in the Gold Rush */
-    var cb = R.combo || 0, gold = R.phase === T.gold;
+    var cb = R.combo || 0, gold = R.phase === T.gold || R.phase === T.boss;
     G.aura.visible = cb >= 2 || gold; if (G.aura.visible) { G.aura.position.set(rx, ry - rh * 0.45); G.aura.scale.set(rh * (1.25 + Math.min(cb, 10) * 0.07) / 256); G.aura.alpha = Math.min(0.75, 0.2 + cb * 0.07 + (gold ? 0.2 : 0)) * (reduce ? 1 : 0.85 + 0.15 * Math.sin(t * 7)); }
     G.ring.visible = cb >= 5 || (S.p.tr === 'crown' && !reduce); if (G.ring.visible) { var rk = rw * 1.7 / 256 * (G.ring.k || 1) * (reduce ? 1 : 1 + 0.06 * Math.sin(t * 5)); G.ring.position.set(rx, ry - rh * 0.3); G.ring.scale.set(rk, rk * 0.3); G.ring.alpha = 0.8; }
     if (!reduce) { G.emit = (G.emit || 0) + dt * (cb >= 3 ? Math.min(cb, 12) * 4 : 0) + dt * (gold ? 10 : 0);
@@ -727,14 +740,15 @@
     g.frame.y = (1 - e) * (gb - gTop) * 1.05;
     if (g.frame.mask) { if (e >= 1 && rise >= 1) { g.frame.mask = null; g.mask.visible = false; } else { g.mask.clear(); g.mask.beginFill(0xFFFFFF); g.mask.drawRect(-20, -4000, V.w + 40, gb + 4002); g.mask.endFill(); } }
     if (!g.crossed && rise > 0.6 && dt && rise < 1) { if (Math.random() < dt * 30 && !S.reduce) G.P.add({ tex: TX[(G.L2 && G.L2.dust) || 'dust'], x: gx + (Math.random() - 0.5) * (g.ns ? GW : 2 * half), y: gb, vy: -30, s0: 0.5, s1: 2, a: 0.5, life: 0.8 }); }
+    if (g.bossR) { g.bossR.position.set(gx, (g.ns ? top : gb - gh) + (gb - (g.ns ? top : gb - gh)) * 0.4); g.bossR.scale.set((g.ns ? GW : 2 * half) * 1.5 / 512); if (!S.reduce) g.bossR.rotation += (dt || 0) * 0.6; g.bossR.alpha = 0.7; }
     g.glowT -= dt || 0; var pk = g.pt.scale.x * 96 * 2.4 / 256; g.pg.position.set(g.pt.x, g.pt.y); g.pg.scale.set(pk * 1.6, pk);
     g.pg.alpha = g.glowT > 0 ? 0.35 + 0.3 * (S.reduce ? 1 : Math.sin(RUN.t * 7) * 0.5 + 0.5) : 0.12; }
   /* ---- the flow of gates ---- */
   function nextGate() { var R = RUN, src = R.o.place || R.o.run, x = R.pend || src.next(Date.now()); R.pend = null;
     if (!x) { return finishRun(); }
     if (x.reteach) { var id = x.reteach; R.paused = true; tip(''); say(T.reteach); meetItems([id], function () { screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); R.paused = false; R.gateT = 0.6; startTicker(); }, 'Again'); return; }
-    var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : R.place ? '' : 'Run';
-    if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold) { howtoGone(); celebrate(T.gold); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
+    var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : G1.phase === 'boss' ? T.boss : R.place ? '' : 'Run';
+    if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); celebrate(ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
     howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.kind === 'build') builtShow('');
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
@@ -747,7 +761,7 @@
     if (g.G.kind === 'build' && ok) hear(D.items[g.G.item].clip);
     if (res && res.ev && !R.place) ev(g.G, res.ev);
     else if (R.place && !helped) ev(g.G, { id: g.G.item, ok: ok, first: ok });
-    R.n++; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
+    R.n++; if (ok && g.G.phase === 'boss') R.seals = (R.seals || 0) + 1; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
     else { R.combo = 0; if (g.G.kind !== 'build') { AU.crumble(); if (pick) crumble(pick); } R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
     if (!R.place && ok && R.learned.indexOf(g.G.item) < 0 && g.G.isNew) R.learned.push(g.G.item);
     if (g.G.kind === 'look' && !ok) { var pk = pick && pick.c.id; if (pk && LE.looksOf(g.G.item).indexOf(pk) >= 0 && !(R.pairs || []).some(function (q) { return q[0] === g.G.item && q[1] === pk; })) R.pairs = (R.pairs || []).concat([[g.G.item, pk]]); }
@@ -783,6 +797,8 @@
     var fin = R.o.run.finish(now);
     /* the fun layer: his light adds up, his best streak on this level, and a new trail when his light reaches it */
     var lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + (R.pts || 0)); S.p.bs = S.p.bs || {}; var best = R.best || 0, rec = best >= 3 && best > (S.p.bs[R.lid] | 0); if (rec) S.p.bs[R.lid] = best;
+    var lvB = D.level(R.lid), wdone = !!(lvB && lvB.boss && (R.focus ? fin.stars >= 2 : (R.seals || 0) >= 1));   /* Calm run has no Great Gate: 2 stars on the last level finish the world */ if (wdone && (S.p.wc || '').indexOf(lvB.world) < 0) S.p.wc = (S.p.wc || '') + lvB.world;
+    var nextW = wdone ? D.worlds[D.worlds.map(function (w) { return w.id; }).indexOf(lvB.world) + 1] || (D.coming || [])[0] : null;
     var newT = D.trails.filter(function (t) { return t.at > lt0 && t.at <= S.p.lt; }).pop(), nextT = D.trails.filter(function (t) { return t.at > S.p.lt; })[0]; if (newT) S.p.tr = newT.id; save(); var lid2 = R.lid, missed = R.missed.slice(0, 4), learned = R.learned.slice(0, 6), pairs = (R.pairs || []).slice(0, 2); stopRun();
     var seenHe = {}; learned = learned.filter(function (i) { var h = D.items[i].he; if (seenHe[h]) return false; seenHe[h] = 1; return true; }); var sentence = 'Today you learned: ';
     var chips = learned.map(function (i) { var it = D.items[i]; return K.quiet(it.he, 'data-md="hearit" data-clip="' + (clipOf(it) || '') + '" aria-label="Hear ' + E(it.name) + '"', 'he'); }).join('') +
@@ -795,10 +811,11 @@
     for (var sk = 0; sk < st; sk++) setTimeout(function (k) { return function () { if (S.screen === 'end') AU.hit(k * 3); }; }(sk), 380 + sk * 450);
     screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + '<div class="md-row">' + K.pill('rank', stars(fin.stars)) + K.pill('subj', D.level(lid2).title) + K.pill('rank', '✨ +' + R.pts + ' light') + '</div>' +
       '<div class="md-row">' + (best >= 2 ? K.pill('subj', 'Best streak ' + best) : '') + (rec ? K.pill('now', T.record) : '') + (nextT ? K.pill('prog', (nextT.at - S.p.lt) + ' light to ' + nextT.name) : '') + '</div>' +
+      (wdone ? '<p class="md-line md-unlock">🏆 ' + E(T.worldDone) + '</p>' + (nextW ? '<p class="md-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
       (newT ? '<p class="md-line md-unlock">✨ ' + E(T.trail) + ' ' + E(newT.name) + '</p>' : '') +
       (learned.length ? '<p class="md-line">' + E(sentence) + '</p><div class="md-learned">' + chips + '</div>' : reviewed) + tb +
       '<div class="md-row">' + K.main('Play again', 'data-md="again"') + K.quiet('Pick a level', 'data-md="map"') + K.quiet(WORDS.close || 'Close', 'data-md="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
-    say(T.end, { drop: 1 }); if (missed.length) teachWire(missed); if (newT || rec) setTimeout(function () { if (S.screen === 'end') AU.goldRush(); }, 1900);
+    say(T.end, { drop: 1 }); if (missed.length) teachWire(missed); if (newT || rec || wdone) setTimeout(function () { if (S.screen === 'end') AU.goldRush(); }, 1900);
     post({ t: 'done', lv: lid2, stars: fin.stars, w: worldOf(lid2) }); }
   /* TEACH IT BACK: drag (or tap, then tap) each item he missed to its match */
   function teachHtml(ids) { var R2 = LE.shuffle(ids, Math.random); return '<div class="md-tb"><div class="md-col">' + ids.map(function (i) { return '<div class="md-chip he" data-tb="' + i + '" tabindex="0" role="button" aria-label="' + E(D.items[i].name) + '">' + E(D.items[i].he) + '</div>'; }).join('') + '</div><div class="md-col">' +

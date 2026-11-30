@@ -45,6 +45,7 @@ async function tour(H, OUT, pre) { const { pg, f } = H, P = pre || '', shot = as
   await pg.waitForTimeout(1500); await shot('title');
   await f.evaluate(() => { MD_GAME.S.p.pl = 1; });
   await f.evaluate(() => document.querySelector('[data-md="start"]').click()); await pg.waitForTimeout(900);
+  if (await scr() === 'story') { await shot('story'); await f.evaluate(() => document.querySelector('[data-md="story"]').click()); await pg.waitForTimeout(900); }
   if (await scr() === 'meet') { await shot('meet'); await f.evaluate(() => MD_GAME.meetNext()); await f.evaluate(() => MD_GAME.meetNext()); await pg.waitForTimeout(300);
     /* trace half of it by hand so the gold trail and sparkles show */
     const c = await f.evaluate(() => { const r = document.getElementById('trace').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }), fb = await pg.$('iframe'), ob = await fb.boundingBox();
@@ -66,7 +67,7 @@ async function tour(H, OUT, pre) { const { pg, f } = H, P = pre || '', shot = as
     await pg.waitForTimeout(30); }
   await pg.waitForTimeout(3500); await shot('end');
   /* the Gold Rush comes at the end of a run once he knows some of the sounds: play again (as the same boy) to see it */
-  if (!gr) { await f.evaluate(() => { const b = document.querySelector('[data-md="again"]'); if (b) b.click(); }); await pg.waitForTimeout(800);
+  if (!gr) { await f.evaluate(() => { const b = document.querySelector('[data-md="again"]'); if (b) b.click(); }); await pg.waitForTimeout(800); if (await scr() === 'story') { await f.evaluate(() => document.querySelector('[data-md="story"]').click()); await pg.waitForTimeout(800); }
     for (let i = 0; i < 30 && await scr() === 'meet'; i++) { await f.evaluate(() => { MD_GAME.traceFill(); MD_GAME.meetNext(); }); await pg.waitForTimeout(80); }
     for (let k = 0; k < 6000 && !gg; k++) { const st = await f.evaluate(() => { const R = MD_GAME.run(); if (!R) return { done: 1 }; const w = MD_GAME.laneOfRight(); if (w != null && R.target !== w) MD_GAME.steer(Math.sign(w - R.target));
         const g = R.gates[0]; return { gold: R.phase === MD_GAME.T.gold, z: g && !g.crossed ? g.rows[0].z : 99 }; });

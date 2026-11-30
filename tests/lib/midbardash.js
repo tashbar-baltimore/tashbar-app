@@ -92,7 +92,10 @@ module.exports = function () {
     if (P.lt !== 75 || P.bs['W1.1'] !== 9 || P.bs.NOPE || P.tr !== 'stars') bad('light, best streaks or trail are not kept on his record');
     const tr = D.trails || []; if (!tr.length || tr[0].at !== 0 || tr.some((t, i) => i && t.at <= tr[i - 1].at)) bad('trails must open at rising light, the first at 0');
     if (!(D.coming || []).length) bad('the map must show the rest of the journey (Worlds 4-6)');
-    else oks.push('Midbar Dash fun layer: light and best streaks saved, ' + tr.length + ' trails to open, ' + D.coming.length + ' more worlds shown on the map'); }
+    D.worlds.forEach(w => { if (!w.story || !w.story.length) bad(w.id + ' has no story lines'); (w.story || []).forEach(l => { if (words(l) > 12) bad(w.id + ' story line is ' + words(l) + ' words'); }); if (!w.levels.some(l => l.boss)) bad(w.id + ' has no Great Gate (boss) level'); });
+    { const Pb = LE.fresh(); const lb = D.worlds[0].levels.find(l => l.boss); lb.items.forEach(i => { Pb.it[i] = [3, 0, 1, 0, 1]; }); const pb = LE.plan(Pb, lb.id, T0, { R: LE.rng(4) }), pf = LE.plan(Pb, lb.id, T0, { R: LE.rng(4), focus: true });
+      if (pb.queue.filter(q => q.phase === 'boss').length !== 7 || pf.queue.some(q => q.phase === 'boss' || q.phase === 'gold')) bad('the Great Gate must be 7 seals, and never in Calm run'); }
+    if ((D.coming || []).length) oks.push('Midbar Dash fun layer: light and best streaks saved, ' + tr.length + ' trails to open, ' + D.coming.length + ' more worlds shown on the map'); }
   /* the recordings tool (tools/midbar-dash-clips.js): it reads every part of the list, every clip the worlds need is in the list, and it cuts a take
      with long names (a dip inside a word) and quiet gaps into exactly the right pieces (made-up sound, no ffmpeg needed) */
   try { const MC = fresh(path.join(ROOT, 'tools', 'midbar-dash-clips.js')), P = MC.parts(), all = [].concat(...Object.values(P)), names = new Set(all.map(x => x.file));

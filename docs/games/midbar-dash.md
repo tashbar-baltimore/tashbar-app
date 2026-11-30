@@ -69,6 +69,8 @@ Never at the cost of reading time, never a punishment:
 - **Rocks:** after about half the gates a rock lies in a lane with a light orb floating over it: jump to catch the orb. Bumping it is a little stumble, nothing more. Never in Calm run, Reduce motion or the Gold Rush.
 - **Personal best:** his best streak on each level is kept (`bs`); beating it shows "New record!".
 - **Fluency:** the run speeds up (up to a quarter) while he reads right in a row; a miss resets it.
+- **The story:** the first time he enters a world, Zeidy Shlomo (waving) tells him in two short lines what this part of the journey is (`story` in data.js; `sw` on his record).
+- **The Great Gate:** each world's last level ends not with the Gold Rush but with the Great Gate: 7 golden seals, every sound of the world mixed, at speed, with a sun burst behind the gate. A miss only means that seal comes again. Opening it shows "🏆 World complete!" and the next world; the map marks the world complete (`wc`). Calm run has no Great Gate: 2 stars on the last level finish the world.
 - **The journey:** the map shows all six worlds on the way to the camp; Worlds 4–6 say what they will teach and "Coming next".
 
 ## The rebbe's view (HoS 2026-11-30)
