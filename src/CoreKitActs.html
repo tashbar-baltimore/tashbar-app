@@ -106,6 +106,9 @@
              he slides the thing to 0 on a drawn ruler (◀ / ▶), types its length, Check. slide:false = count the spaces. Details at T.ruler below.
    protractor {type:'protractor', mode:'measure'|'draw', angle:60, base:'right'|'left', start:90}   (KIT-WISHLIST 22)
              a two-scale protractor on the angle: he types the size (measure) or turns the ray (draw), reading from the 0 on the flat ray. Details at T.protractor below.
+   share     {type:'share', n:157, groups:6, money:true, group:'grandson', ask:'both'}   (KIT-WISHLIST 25)
+             he shares place-value pieces (or $100/$10/$1 bills) into 2-9 equal boxes: One to each, round by round; a place that cannot go around
+             is traded for ten of the next place; the ones left are the remainder; then he types each share and what is left. Details at T.share below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -3600,6 +3603,141 @@ T.coins={ check:true,
     '.ckpr-ans{font-weight:800;font-size:20px;color:#1F2A44;text-align:center}.ckpr-ans .ans{display:inline-block;min-width:52px;padding:2px 10px;margin:0 2px;border-radius:10px;background:#FFF8E6;border:3px solid #E0AE4F;text-align:center}.ckpr-ans .ans.empty{color:#B8A27A}' +
     '.ckpr.lit .ckpr-ans .ans{border-color:#3FA36B;background:#E7F6EC}.ckpr-svg text{paint-order:stroke;stroke:#FFF8E6;stroke-width:3px;stroke-linejoin:round}.ckpr .ckpr-glow{fill:#0E7C86;font-size:13px}' +
     '@media (max-width:640px){.ckpr-svg text.ckpr-glow{font-size:18px}.ckpr-svg{max-width:280px}.ckpr-ans{order:-1}.ckpr-svg text{font-size:16px}.ckpr-svg text.ckpr-t10{display:none}.ckpr .ckpr-move{width:100%;gap:6px}.ckpr .ckpr-move .ckpr-b{flex:1 1 0;width:auto;min-width:0;font-size:16px;padding:0 4px}.ckpr-ans{font-size:18px}.ckpr-keys{gap:4px;max-width:310px}.ckpr-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
+
+  /* ---------- share: shares place-value pieces into equal groups, trading down what cannot go around (KIT-WISHLIST line 25, kit-4, 2026-11-30) ----------
+     {type:'share', n:157, groups:6, money:true, group:'grandson', ask:'both'}
+     n       the number to share, a whole number 10 to 999; groups 2 to 9; n at least groups (each group gets 1 or more).
+     money   true: $100, $10 and $1 bills; otherwise base-ten blocks (a flat is 100, a rod 10, a cube 1).
+     group   what ONE group is, one short word ('grandson', 'class'); default 'group'. The boxes read "Grandson 1", "Grandson 2" ...
+     ask     both (default): when the shares are fair he types what each one gets AND what is left; each: only what each gets;
+             none: sharing fairly is the whole task.
+     The pieces start on the table, the biggest place on top. He taps a pile, then a box (or drags the pile onto a box): one piece goes
+     there. "One to each" gives every box one piece of that place: one round. A place with fewer pieces than boxes cannot go around:
+     "Trade" changes all of them for ten each of the next place (a hundred is ten tens). Trading a place that can still go around is
+     refused with a note (share first); "One to each" with too few pieces is a note (trade them, or for ones: they are left over), never a miss.
+     Check: shares that are not equal, pieces of a bigger place still on the table, or ones that could still go around are each a miss
+     that says where to look (never the answer). Fair shares: the ones left on the table are the remainder; he types the answer on a
+     keypad, then Check. Start over puts every piece back. On a learn card (or after two misses) the next right button glows. */
+  var SH_P = ['h', 't', 'o'], SH_NEXT = { h: 't', t: 'o' }, SH_ASK = ['both', 'each', 'none'];
+  function shQ(d) { return Math.floor(d.n / d.groups); }
+  function shR(d) { return d.n % d.groups; }
+  function shW(d, p, n) { var one = n === 1;   /* "3 tens", "1 $10 bill" */
+    if (d.money) return n + ' ' + (p === 'h' ? '$100' : p === 't' ? '$10' : '$1') + (one ? ' bill' : ' bills');
+    return n + ' ' + (p === 'h' ? (one ? 'hundred' : 'hundreds') : p === 't' ? (one ? 'ten' : 'tens') : (one ? 'one' : 'ones')); }
+  function shPl(d, p) { return d.money ? (p === 'h' ? '$100 bills' : p === 't' ? '$10 bills' : '$1 bills') : p === 'h' ? 'hundreds' : p === 't' ? 'tens' : 'ones'; }
+  function shG(d) { return S(d.group || 'group'); }
+  function shGs(d) { var g = shG(d); return /(s|sh|ch|x)$/.test(g) ? g + 'es' : /[^aeiou]y$/.test(g) ? g.slice(0, -1) + 'ies' : g + 's'; }
+  function shName(d, i) { var g = shG(d); return g.charAt(0).toUpperCase() + g.slice(1) + ' ' + (i + 1); }
+  function shAmt(d, v) { return (d.money ? '$' : '') + v; }
+  function shVal(o) { return o.h * 100 + o.t * 10 + o.o; }
+  function shTops(d) { return d.n >= 100 ? SH_P : SH_P.slice(1); }   /* the places this number uses, biggest first */
+  function shStart(d) { return { h: Math.floor(d.n / 100), t: Math.floor(d.n / 10) % 10, o: d.n % 10 }; }
+  function shEven(s) { var a = s.g[0]; return s.g.every(function (x) { return x.h === a.h && x.t === a.t && x.o === a.o; }); }
+  function shGiven(s) { return s.g.some(function (x) { return x.h + x.t + x.o > 0; }); }
+  function shNext(d, s) {   /* the next right move: deal a place that goes around, trade one that cannot, or Check */
+    if (!shEven(s)) return { a: 'clear' };
+    for (var i = 0; i < 3; i++) { var p = SH_P[i]; if (!s.tb[p]) continue; if (s.tb[p] >= d.groups) return { a: 'deal', k: p }; if (p !== 'o') return { a: 'trade', k: p }; }
+    return { a: 'check' }; }
+  function shArt(d, p, cls) { return '<i class="cksh-a ' + p + (d.money ? ' m' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + (d.money ? (p === 'h' ? '100' : p === 't' ? '10' : '1') : '') + '</i>'; }
+  T.share = { check: true,
+    err: function (d) {
+      if (!(num(d.n) && d.n % 1 === 0 && d.n >= 10 && d.n <= 999)) return 'n must be a whole number from 10 to 999';
+      if (!(num(d.groups) && d.groups % 1 === 0 && d.groups >= 2 && d.groups <= 9)) return 'groups must be a whole number from 2 to 9';
+      if (d.n < d.groups) return 'n must be at least groups, so each group gets something';
+      if (d.money != null && typeof d.money !== 'boolean') return 'money is true or false';
+      if (d.group != null && !/^[a-z]{2,14}$/.test(S(d.group))) return "group is one short word for ONE group, small letters (like 'grandson' or 'class')";
+      if (d.ask != null && SH_ASK.indexOf(d.ask) < 0) return 'ask must be both, each or none';
+      return ''; },
+    init: function (d) { var g = []; for (var i = 0; i < d.groups; i++) g.push({ h: 0, t: 0, o: 0 }); return { tb: shStart(d), g: g, sel: '', phase: 'deal', ty: { e: '', l: '' }, cur: 'e', tell: '' }; },
+    say: function (d) { return 'Share ' + shAmt(d, d.n) + ' fairly among ' + d.groups + ' ' + shGs(d) + '.'; },
+    sayNow: function (d, s) { return s.phase === 'ask' ? 'Type what each ' + shG(d) + ' gets' + ((d.ask || 'both') === 'both' ? ', and what is left' : '') + '. Then Check.' : ''; },
+    how: function (d) { return 'Start with the biggest pieces: One to each, round after round. If too few are left to go around, Trade them for ten of the next place. What is left at the end is the remainder.'; },
+    label: function (d) { return 'Share: ' + d.n + ' ÷ ' + d.groups; },
+    view: function (d, s, c) { c = c || {}; var done = !!(s.ok || s.over || s.phase === 'done'), deal = s.phase === 'deal' && !done, nx = (c.hint && deal) ? shNext(d, s) : null, h = '<div class="cksh' + (done ? ' lit' : '') + '">';
+      if (!deal) { var lo = s.tb.o, la = ''; for (var li = 0; li < Math.min(lo, 8); li++) la += shArt(d, 'o', li ? 'x' : '');
+        h += '<p class="cksh-left" aria-label="left on the table: ' + E(shW(d, 'o', lo)) + '">Left on the table: <span class="cksh-art">' + (la || '<i class="cksh-none">nothing</i>') + '</span><b>' + E(shW(d, 'o', lo)) + '</b></p>'; }
+      else { h += '<div class="cksh-tb" role="group" aria-label="the table: what is not shared yet"><div class="cksh-hd"><p class="cksh-h">' + (done || s.phase === 'ask' ? 'Left on the table' : 'On the table') + '</p>' +
+        (deal ? '<button type="button" class="obk-btn cksh-clr' + (nx && nx.a === 'clear' ? ' obk-pulse' : '') + '" data-obk="clear">Start over</button>' : '') + '</div>';
+      var tops = shTops(d);
+      tops.forEach(function (p, pi) { var n = s.tb[p], art = '', k, bigger = tops.slice(0, pi).some(function (q) { return s.tb[q] > 0; });
+        if (deal ? (!n && !bigger && p !== 'o') : p !== 'o') return;   /* a place shows while it has pieces or can still get some; after the sharing, only what is left */
+        var cap = d.money ? 5 : 8; for (k = 0; k < Math.min(n, cap); k++) art += shArt(d, p, k ? 'x' : '');
+        var glow = function (a) { return nx && nx.a === a && nx.k === p ? ' obk-pulse' : ''; };
+        h += '<div class="cksh-row' + (p === 'o' && !deal ? ' left' : '') + '">';
+        h += '<button type="button" class="obk-btn cksh-pile' + (s.sel === p ? ' sel' : '') + '" data-obk="pile" data-k="' + p + '"' + (deal && n ? ' data-obk-drag="pile"' : ' disabled') + ' aria-label="' + E(shW(d, p, n)) + (deal && n ? '. Tap, then tap a box, or drag it to a box.' : '') + '">' +
+          '<span class="cksh-art">' + (art || '<i class="cksh-none">none</i>') + (n > cap ? '<b class="cksh-more">+' + (n - cap) + '</b>' : '') + '</span><span class="cksh-n"><b>' + n + '</b> ' + E(n === 1 ? shW(d, p, 1).replace(/^1 /, '') : shPl(d, p)) + '</span></button>';
+        if (deal) { h += '<button type="button" class="obk-btn cksh-deal' + glow('deal') + '" data-obk="deal" data-k="' + p + '"' + (n ? '' : ' disabled') + ' aria-label="give one ' + E(shW(d, p, 1).replace(/^1 /, '')) + ' to each ' + E(shG(d)) + '">One to each</button>';
+          if (p !== 'o') h += '<button type="button" class="obk-btn cksh-tr' + glow('trade') + '" data-obk="trade" data-k="' + p + '"' + (n ? '' : ' disabled') + ' aria-label="trade the ' + E(shPl(d, p)) + ' for ' + E(shPl(d, SH_NEXT[p])) + '">Trade</button>'; }
+        h += '</div>'; });
+      h += '</div>'; }
+      h += '<p class="cksh-gh">The ' + d.groups + ' ' + E(shGs(d)) + '</p><div class="cksh-gs' + (d.groups > 6 ? ' tight' : '') + '" style="--c:' + d.groups + '" role="group" aria-label="the ' + E(shGs(d)) + '">' + s.g.map(function (x, i) { var parts = '', words = [];
+          shTops(d).forEach(function (p) { if (x[p]) { parts += '<span class="cksh-c">' + shArt(d, p, 'sm') + '×' + x[p] + '</span>'; words.push(shW(d, p, x[p])); } });
+          var show = done || c.guided;
+          return '<button type="button" class="cksh-g' + (s.sel && deal ? ' on' : '') + '" data-obk="grp" data-k="' + i + '"' + (deal ? ' data-obk-drop="grp"' : ' disabled') + ' aria-label="' + E(shName(d, i)) + ': ' + E(words.join(', ') || 'nothing yet') + '">' +
+            '<span class="cksh-gn" aria-hidden="true">' + (i + 1) + '</span><span class="cksh-gp">' + (parts || '<i class="cksh-none">empty</i>') + '</span>' + (show && parts ? '<span class="cksh-gv">= ' + E(shAmt(d, shVal(x))) + '</span>' : '') + '</button>'; }).join('') + '</div>';
+      if (s.tell) h += '<p class="cksh-tell" aria-live="polite">' + E(s.tell) + '</p>';
+      if (s.phase === 'ask' || (done && (d.ask || 'both') !== 'none')) { var both = (d.ask || 'both') === 'both', fld = function (k) { var v = s.ty[k]; return '<button type="button" class="cksh-f' + (s.cur === k && !done ? ' cur' : '') + (v === '' ? ' empty' : '') + '" data-obk="fld" data-k="' + k + '"' + (done ? ' disabled' : '') + ' aria-label="' + (k === 'e' ? 'each one gets' : 'left over') + ': ' + (v === '' ? 'empty' : E(v)) + '">' + (v === '' ? '?' : E(v)) + '</button>'; };
+        h += '<div class="cksh-ask" aria-live="polite"><p class="cksh-ans">Each ' + E(shG(d)) + ' gets ' + (d.money ? '$' : '') + fld('e') + '</p>' + (both ? '<p class="cksh-ans">Left over: ' + (d.money ? '$' : '') + fld('l') + '</p>' : '') + '</div>';
+        if (!done) h += '<div class="cka-bm-keys cksh-keys">' + '1234567890'.split('').map(function (k) { return '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="' + k + '">' + k + '</button>'; }).join('') +
+          '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="del" aria-label="Rub out"' + (s.ty[s.cur] ? '' : ' disabled') + '>⌫</button></div>'; }
+      return h + '</div>'; },
+    tap: function (d, s, a, k, drop) { if (s.ok || s.over || s.phase === 'done') return;
+      if (s.phase === 'ask') {
+        if (a === 'fld' && (k === 'e' || (k === 'l' && (d.ask || 'both') === 'both'))) { s.cur = k; return; }
+        if (a === 'key') { var v = s.ty[s.cur]; if (k === 'del') s.ty[s.cur] = v.slice(0, -1); else if (/^\d$/.test(k) && v.length < 3) s.ty[s.cur] = (v === '0' ? '' : v) + k;
+          if (/^\d$/.test(k) && s.cur === 'e' && (d.ask || 'both') === 'both' && s.ty.e.length >= String(shQ(d)).length && s.ty.l === '') s.cur = 'l'; }   /* the box moves on by itself once the first answer is as long as it can be */
+        return; }
+      s.tell = '';
+      var give = function (p, i) { if (!s.tb[p] || !(i >= 0 && i < d.groups)) return; s.tb[p]--; s.g[i][p]++; if (!s.tb[p] && s.sel === p) s.sel = ''; };
+      if (a === 'pile' && SH_P.indexOf(k) >= 0) { if (drop && drop.a === 'grp') return give(k, +drop.k); s.sel = s.sel === k || !s.tb[k] ? '' : k; return; }
+      if (a === 'grp') { if (!s.sel) { s.msg = 'First tap a pile on the table. Then tap a box.'; return; } return give(s.sel, +k); }
+      if (a === 'deal' && SH_P.indexOf(k) >= 0) { var n = s.tb[k]; if (!n) return;
+        if (n < d.groups) { s.msg = 'Only ' + shW(d, k, n) + ' for ' + d.groups + ' ' + shGs(d) + ': not enough for one each. ' + (k === 'o' ? (n === 1 ? 'It is' : 'They are') + ' left over.' : n === 1 ? 'Trade it.' : 'Trade them.'); return; }
+        s.g.forEach(function (x) { x[k]++; }); s.tb[k] -= d.groups; if (!s.tb[k] && s.sel === k) s.sel = ''; s.tell = 'Each ' + shG(d) + ' got 1 more. ' + shW(d, k, s.tb[k]) + ' still on the table.'; return; }
+      if (a === 'trade' && SH_NEXT[k]) { var m = s.tb[k], to = SH_NEXT[k]; if (!m) return;
+        if (m >= d.groups) { s.msg = shW(d, k, m) + ' can still go to ' + d.groups + ' ' + shGs(d) + '. Give one to each first.'; return; }
+        s.tb[k] = 0; s.tb[to] += 10 * m; if (s.sel === k) s.sel = ''; s.tell = shW(d, k, m) + ' became ' + shW(d, to, 10 * m) + '.'; return; }
+      if (a === 'clear') { var z = T.share.init(d); s.tb = z.tb; s.g = z.g; s.sel = ''; s.tell = ''; } },
+    ready: function (d, s) { if (s.phase === 'ask') return s.ty.e !== '' && ((d.ask || 'both') !== 'both' || s.ty.l !== ''); return s.phase === 'deal' && shGiven(s); },
+    judge: function (d, s) {
+      if (s.phase === 'ask') { var q = shQ(d), r = shR(d), e = +s.ty.e, l = +s.ty.l, both = (d.ask || 'both') === 'both';
+        if (e === q && (!both || l === r)) { s.phase = 'done'; return { ok: true }; }
+        if (e !== q) { s.ty.e = ''; s.cur = 'e'; return { ok: false, msg: 'Look at one ' + shG(d) + '. Count its ' + shTops(d).map(function (p) { return shPl(d, p); }).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' }; }
+        s.ty.l = ''; s.cur = 'l'; return { ok: false, msg: 'Look at the table. What is left there?' }; }
+      if (!shEven(s)) { var p0 = SH_P.filter(function (p) { return s.g.some(function (x) { return x[p] !== s.g[0][p]; }); })[0];
+        return { ok: false, msg: 'Look: some ' + shGs(d) + ' have more ' + shPl(d, p0) + '. Make the shares equal.' }; }
+      for (var i = 0; i < 2; i++) { var p = SH_P[i]; if (s.tb[p]) return { ok: false, msg: 'Look: ' + shW(d, p, s.tb[p]) + (s.tb[p] === 1 ? ' is' : ' are') + ' still on the table. ' + (s.tb[p] >= d.groups ? 'They can still go around.' : 'Trade, then share.') }; }
+      if (s.tb.o >= d.groups) return { ok: false, msg: 'Look: ' + shW(d, 'o', s.tb.o) + ' on the table. That is enough for one more each.' };
+      if ((d.ask || 'both') === 'none') { s.phase = 'done'; return { ok: true }; }
+      s.phase = 'ask'; s.sel = ''; s.tell = 'Fair shares!' + (s.tb.o ? ' ' + shW(d, 'o', s.tb.o) + (s.tb.o === 1 ? ' is' : ' are') + ' left: ' + (s.tb.o === 1 ? 'it cannot' : 'they cannot') + ' go around.' : ' Nothing is left.');
+      speakIt(T.share.sayNow(d, s)); return { ok: false, soft: true, msg: '' }; },
+    solve: function (d, s) { var q = shQ(d), z = T.share.init(d); s.g = z.g.map(function () { return { h: Math.floor(q / 100), t: Math.floor(q / 10) % 10, o: q % 10 }; });
+      s.tb = { h: 0, t: 0, o: shR(d) }; s.sel = ''; s.phase = 'done'; s.ty = { e: String(q), l: String(shR(d)) }; s.tell = ''; },
+    mount: function (root) { var go = function () { var k = root && root.querySelector && root.querySelector('.cksh'); if (!k || !k.isConnected || !W.scrollBy || W.innerWidth > 640) return;
+        var ask = k.querySelector('.cksh-keys'); if (!ask) return; var r = ask.getBoundingClientRect(), f = document.querySelector('.ob-foot'), bot = W.innerHeight - (f && f.offsetHeight < W.innerHeight / 2 ? f.offsetHeight : 0);
+        var need = r.bottom - bot + 12; if (need > 4) W.scrollBy(0, Math.ceil(need)); };   /* the keypad comes after the boxes: bring it above the Check bar */
+      go(); setTimeout(go, 150); }
+  };
+  CSS += '.cksh{width:100%;max-width:640px;margin:0 auto;display:grid;gap:10px;container-type:inline-size}' +
+    '.cksh-tb{display:grid;gap:6px;padding:6px 10px 8px;border-radius:16px;background:#F6F1E4;border:2px solid #E4DED2}.cksh-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}.cksh-h{margin:0;font-weight:900;font-size:15px;color:#6B5A33;text-transform:uppercase;letter-spacing:.04em}.obk .cksh-clr{padding:4px 14px;font-size:16px}' +
+    '.cksh-row{display:flex;gap:8px;align-items:stretch}.obk .cksh-row .obk-btn{min-height:48px}.obk .cksh-pile{flex:1 1 auto;min-width:0;justify-content:space-between;padding:2px 12px;gap:10px}.obk .cksh-pile.sel{border-color:#3B6FD8;background:#EAF1FF;box-shadow:0 4px 0 #C9D7F5}' +
+    '.obk .cksh-deal,.obk .cksh-tr{flex:0 0 auto;padding:2px 12px;font-size:16px}.obk .cksh-deal{border-color:#3B6FD8;color:#2A55B0;box-shadow:0 4px 0 #C9D7F5}' +
+    '.cksh-art{display:flex;flex-wrap:nowrap;gap:3px;align-items:flex-end;min-width:0;overflow:hidden}.cksh-n{white-space:nowrap;font-size:17px}.cksh-n b{font-size:22px}.cksh-more{font-size:15px;color:#5B6478;margin-left:2px}.cksh-none{font-style:normal;font-size:14px;color:#9AA3B5;font-weight:700}' +
+    '.cksh-a{display:inline-block;flex:none;box-sizing:border-box;font-style:normal}' +
+    '.cksh-a.h{width:26px;height:26px;border:2px solid #2A55B0;border-radius:3px;background:#3B6FD8;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:4.6px 4.6px}' +
+    '.cksh-a.t{width:8px;height:26px;border:2px solid #2A55B0;border-radius:2px;background:repeating-linear-gradient(#3B6FD8 0 3.4px,#fff 3.4px 4.6px)}' +
+    '.cksh-a.o{width:9px;height:9px;border:2px solid #2A55B0;border-radius:2px;background:#3B6FD8}' +
+    '.cksh-a.m{width:auto;min-width:30px;height:18px;padding:0 3px;border:2px solid #4E8A3E;border-radius:3px;background:#CFE8C6;background-image:none;font:900 11px/14px system-ui,sans-serif;color:#2F5E23;text-align:center}' +
+    '.cksh-a.m.o{min-width:22px}.cksh-a.sm{transform:scale(.8);transform-origin:bottom center;margin:0 -2px}' +
+    '.cksh-gs{--c:6;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:8px}' +
+    '.cksh-g{all:unset;box-sizing:border-box;min-width:0;min-height:68px;display:flex;flex-direction:column;gap:2px;padding:5px 6px;border-radius:14px;background:#fff;border:3px dashed #C9D6EE;cursor:pointer}.cksh-g.on{border-color:#3B6FD8;border-style:solid}.cksh-g:focus-visible{outline:3px solid #E0AE4F}.cksh-g.obk-hot{border-color:#3B6FD8;background:#EAF1FF}.cksh-g[disabled]{cursor:default}' +
+    '.cksh-gh{margin:0 0 -4px;font-weight:900;font-size:15px;color:#3B4A66}.cksh-gn{align-self:flex-start;min-width:24px;height:24px;border-radius:12px;background:#EAF1FF;color:#2A55B0;font-weight:900;font-size:15px;line-height:24px;text-align:center}.cksh-gp{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:flex-end}.cksh-c{display:inline-flex;align-items:flex-end;gap:3px;font-weight:900;font-size:17px;color:#1F2A44}.cksh-gv{font-weight:900;font-size:17px;color:#1E7A46;white-space:nowrap}.cksh-gs.tight .cksh-gv,.cksh-gs.tight .cksh-c{font-size:14px}.cksh-gs.tight .cksh-g{padding:4px 4px}' +
+    '.cksh-tell{margin:0;text-align:center;font-weight:800;font-size:17px;color:#4B5B78}.cksh.lit .cksh-g{border-style:solid;border-color:#3FA36B;background:#F2FBF5}.cksh-row.left .cksh-pile{border-color:#E0AE4F;background:#FFF8E6}' +
+    '.cksh-left{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;min-height:40px;padding:4px 12px;border-radius:14px;background:#FFF8E6;border:2px solid #E0AE4F;font-weight:800;font-size:17px;color:#6B5A33}.cksh-left b{color:#1F2A44}' +
+    '.cksh-ask{display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap}.cksh-ans{margin:0;font-weight:800;font-size:20px;color:#1F2A44;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}' +
+    '.cksh-f{all:unset;box-sizing:border-box;min-width:64px;min-height:44px;padding:2px 10px;border-radius:10px;background:#FFF8E6;border:3px solid #E4DED2;text-align:center;font-weight:900;font-size:22px;line-height:36px;cursor:pointer}.cksh-f.cur{border-color:#E0AE4F;box-shadow:0 0 0 3px rgba(224,174,79,.3)}.cksh-f.empty{color:#B8A27A}.cksh.lit .cksh-f{border-color:#3FA36B;background:#E7F6EC}' +
+    '@media (max-width:640px){.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cksh-g{min-height:64px;padding:4px 6px}.cksh-gn{font-size:13px}.obk .cksh-pile{padding:4px 8px;gap:6px;justify-content:flex-start}.cksh-n{font-size:15px}.cksh-n b{font-size:19px}.obk .cksh-deal,.obk .cksh-tr{padding:4px 8px;font-size:15px}.cksh-a.x,.cksh-more{display:none}.cksh-art{flex:none;overflow:visible}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}' +
+    '@container (max-width:330px){.cksh-row{flex-wrap:wrap;gap:6px}.obk .cksh-pile{flex:1 1 100%;justify-content:flex-start}.obk .cksh-deal,.obk .cksh-tr{flex:1 1 0;min-width:0}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr))}.cksh-hd .cksh-h{font-size:13px}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
