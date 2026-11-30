@@ -374,7 +374,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- L05.17 Predict and Check (story; the shul's silver cups) ---------- */
   var CUPS1 = ['Every Friday, the shul\'s silver cups shone like new.', 'Nobody knew who polished them.', 'Avi saw a gray cloth in Reb Moshe\'s coat pocket.', 'Reb Moshe always came to shul very early.'];
-  var CUPS2 = ['One Friday, Avi came early too.', 'There was Reb Moshe, rubbing a cup with the gray cloth.', 'He smiled. "It is my thank-you to the shul."'];
+  var CUPS2 = ['Avi guessed Reb Moshe. Dov guessed the rabbi.', 'One Friday, Avi came early too.', 'There was Reb Moshe, rubbing a cup with the gray cloth.', 'He smiled. "It is my thank-you to the shul."'];
   L('READ.COMP.L05.17', { style:'story', band:'E45', pic:'🍷', today:'Predict with clues, then check what really happens',
     why:'Good readers guess what comes next, then check.',
     hook:{ kind:'mystery', pic:'🍷', m:{type:'scene', e:'🍷✨', t:'The silver cups shine every Friday.'},
@@ -382,20 +382,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay:'A *prediction* uses *clues*. Then you read on and check.' },
     learn:[
       { t:'A smart *prediction* stands on *clues*.',
-        act:{type:'storymap', story:CUPS1.join(' '), q:'Avi\'s clue card', slots:['Clue 1','Clue 2','My prediction'],
-          cards:['A gray cloth in Reb Moshe\'s pocket','Reb Moshe always comes early','Reb Moshe polishes the cups'], extra:['The cups are made of gold'],
+        act:{type:'storymap', story:CUPS1.join(' '), q:'Avi\'s clue card', slots:['What Avi saw','When Reb Moshe comes','My prediction'],
+          cards:['A gray cloth in his pocket','Very early','Reb Moshe polishes them'], extra:['The cups are gold'],
           say:'Put two clues and the prediction they hold up.', how:['Find the clues in the story.','The prediction comes from the clues.']} },
       { t:'Read on. Then your prediction is *confirmed* or *revised*.',
-        m:{type:'scene', e:'🔮➡️📖➡️✅', t:'Predict, read on, check: confirmed (it happened) or revised (new clues changed it).'} } ],
+        m:{type:'scene', e:'🔮➡️📖➡️✅', t:'Read on, then check: confirmed or revised.'} } ],
     play:[
-      {type:'evidence', p:CUPS1, a:2, q:'Avi predicts: "Reb Moshe polishes the cups." Which clue holds it up?', look:'a clue about Reb Moshe and polishing',
-        say:'Tap the clue that holds up Avi\'s prediction.', how:['A clue is in the story.','Which sentence connects Reb Moshe to polishing?']},
+      {type:'evidence', p:CUPS1, a:2, q:'Avi predicts: "Reb Moshe polishes the cups." Which clue is about cleaning?', look:'a clue about cleaning',
+        say:'Tap the clue about cleaning that holds up Avi\'s prediction.', how:['A clue is in the story.','Which sentence shows something used for polishing?']},
       {type:'sort', story:CUPS1.join(' '), q:'Four predictions about the cups', bins:['Smart prediction','Wild guess'],
         cards:[['Reb Moshe polishes them early.',0],['Someone who comes early polishes them.',0],['A robot polishes them at night.',1],['The cups clean themselves.',1]],
         say:'Sort each prediction: smart or a wild guess.', how:['Look for a clue that holds it up.','No clue? A wild guess.'],
         why:{q:'Why is "A robot polishes them" a wild guess?', o:['No clue in the story holds it up','Robots are big','It is too short'], a:'No clue in the story holds it up'}},
       {type:'organizer', shape:'compare', story:CUPS2.join(' '), cols:['The prediction','After reading on'], rows:['Avi','Dov'],
-        cards:['Avi: Reb Moshe polishes them.','Confirmed: it really happened.','Dov: The rabbi polishes them.','Revised: new clues changed it.'],
+        cards:['Reb Moshe polishes them.','Confirmed: it really happened.','The rabbi polishes them.','Revised: new clues changed it.'],
         say:'Read the end. Mark each prediction confirmed or revised.', how:['Read what really happened.','Same as the prediction? Confirmed.','Different? Revised.'],
         why:{q:'Why is Dov\'s prediction revised?', o:['The end shows Reb Moshe, not the rabbi','Dov was not there','It is too long'], a:'The end shows Reb Moshe, not the rabbi'}} ],
     done:'Predict with *clues*, read on, then check: *confirmed* or *revised*.' });
@@ -411,20 +411,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t:'*Thin* questions: right there. *Thick* questions: think and search.',
         m:{type:'organizer', shape:'compare', cols:['Kind','Where the answer is'], rows:['Thin','Thick','Off-track'], cards:['A thin question','in one sentence','A thick question','in two or more places','An off-track question','not in the text at all']} },
       { t:'Build a *thick* question about snails.',
-        act:{type:'dictation', hear:'How does slime help a snail move?', w:['How','does','slime','help','a','snail','move?'], extra:['what','is'],
+        act:{type:'dictation', hear:'How does the foot help a snail slide?', w:['How','does','the','foot','help','a','snail','slide?'], extra:['what','is'],
           say:'Build the thick question you hear.', how:['Listen to the question.','Start with How. End with a question mark.']} } ],
     play:[
       {type:'sort', story:SNAIL.join(' '), q:'Questions about the snail page', bins:['Thin','Thick','Off-track'],
-        cards:[['How does a snail move?',0],['How does slime help a snail?',1],['Why can a snail sleep for months?',1],['What color is my snail?',2]],
-        say:'Sort each question: thin, thick or off-track.', how:['Find the answer in the page.','One sentence? Thin. Two places? Thick.','Not there? Off-track.'],
-        why:{q:'Why is "How does slime help a snail?" thick?', o:['Its answer is in two sentences','It is long','It has no answer'], a:'Its answer is in two sentences'}},
+        cards:[['How does a snail move?',0],['What does a snail do when it is dry?',0],['How does the foot help a snail slide?',1],['What color is my snail?',2]],
+        say:'Sort each question: thin, thick or off-track.', how:['Hunt for the answer in the page.','Count the sentences you need: one, two, or none.'],
+        why:{q:'Why is "How does the foot help a snail slide?" thick?', o:['Its answer is in two sentences','It is long','It has no answer'], a:'Its answer is in two sentences'}},
       {type:'write', story:SNAIL.join(' '), q:'Write your own question the snail page can answer.',
         keys:[{w:['how','why','what','when','where','does','do','can'], tip:'Start with a question word: how, why, what.'},{w:['snail','snails','slime','foot','slide','sleep','slowly','dry'], tip:'Ask about something on the page.'}],
-        traps:[{w:['name','pizza','pet','pets','color','colour','my snail','favorite','like to eat','how old'], tip:'Can the page answer that? Ask about something the page tells.'}],
+        traps:[{w:['name','pizza','pet','pets','color','colour','my snail','favorite','eat','eats','food','teeth','live','swim','babies','how old','how big'], tip:'Can the page answer that? Ask about something the page tells.'}],
         sentence:false, min:3, max:15, model:'Why does a snail sleep when it is dry?',
         say:'Write a question the page can answer.', how:['Pick something from the page.','Ask how or why about it.']},
       {type:'storymap', story:SNAIL.join(' '), q:'Yaakov\'s question card', slots:['My thick question','Its answer'],
-        cards:['How does slime help a snail?','It lets the snail slide without getting hurt.'], extra:['What is the snail\'s name?','Snails are green.'],
+        cards:['How does the foot help a snail slide?','The foot makes slime, and slime lets it slide.'], extra:['What is the snail\'s name?','Snails are green.'],
         say:'Put the thick question and its answer from the page.', how:['A thick question needs the page to answer.','Find its answer in two sentences.'],
         why:{q:'Why is "What is the snail\'s name?" not on the card?', o:['The page cannot answer it','It is too short','It is thick'], a:'The page cannot answer it'}} ],
     done:'Ask *thin* and *thick* questions the *text* can answer.' });
@@ -443,72 +443,73 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act:{type:'parts', parts:['un','safe'], extra:['re','ful'], mean:'not safe', roles:['prefix','root'],
           say:'Build unsafe from its parts.', how:['Un- means not.','Put it before the root word.']} },
       { who:{ q:'"Each night, he climbed the stairs." Who is he? Which *fix-up*?',
-          o:[['Eli','Look at the word parts'],['Ari','Reread the part before']], a:1,
+          o:[['Gavriel','Look at the word parts'],['Nachum','Reread the part before']], a:1,
           why:'Reread the part before. It names Reb Shalom.' } } ],
     play:[
       {type:'match', story:LIGHT.join(' '), pairs:[['"lens": new word, clues come next','Read on'],['"he": who is he?','Reread the part before'],['"unsafe": a long word','Look at the word parts']],
         say:'Match each tricky spot to its fix-up.', how:['New word? Read on.','Who is he? Reread.','Long word? Word parts.'],
         why:{q:'Why does reading on help with "lens"?', o:['The next sentence tells what a lens is','Lens is a long word','He is Reb Shalom'], a:'The next sentence tells what a lens is'}},
-      {type:'storymap', story:LIGHT.join(' '), q:'Moshe\'s fix-up card for "lens"', slots:['Tricky word','My fix-up','What it means'],
-        cards:['lens','Read on','curved glass that makes light shine far'], extra:['Look at the word parts'],
-        say:'Fill the fix-up card for the word lens.', how:['Which fix-up fits a new word with clues after it?','Find what it means in the next sentence.']},
+      {type:'storymap', story:LIGHT.join(' '), q:'Moshe\'s fix-up card for "unsafe"', slots:['Tricky word','My fix-up','What it means'],
+        cards:['unsafe','Look at the word parts','not safe'], extra:['Read on'],
+        say:'Fill the fix-up card for the word unsafe.', how:['Is it a long word made of parts?','Un- means not.']},
       {type:'evidence', p:LIGHT, a:3, q:'Moshe reads on to clarify "lens." Which sentence helps?', look:'what a lens is',
         say:'Tap the sentence that tells what a lens is.', how:['Read on past the tricky word.','Find the sentence that explains it.'],
         why:{q:'Which fix-up did you just use?', o:['Read on','Look at the word parts','Reread the part before'], a:'Read on'}} ],
     done:'Stuck? *Reread*, *read on*, or look at the *word parts*.' });
 
   /* ---------- L05.20 The Best Summary (levels; the lost siddur) ---------- */
-  var SIDDUR = ['On Friday, Yosef could not find his siddur.', 'He looked under his bed and in his backpack.', 'He even checked the car, but it was not there.', 'At shul, Reb Leib opened the lost-and-found box.', 'There was Yosef\'s siddur, with his name inside.'];
+  var SIDDUR = ['On Sunday, Yosef could not find his siddur.', 'He looked under his bed and in his backpack.', 'He even checked the car, but it was not there.', 'At shul, Reb Leib opened the lost-and-found box.', 'There was Yosef\'s siddur, with his name inside.'];
   L('READ.COMP.L05.20', { style:'levels', band:'E45', pic:'📖', today:'Write a summary: not too long, not too short',
     why:'A good summary tells the main events, in order, and stops.',
     hook:{ kind:'compare', pic:'📖', m:{type:'scene', e:'📖🔍📦', t:'Yosef\'s lost siddur'},
       t:'Two boys tell the story. One talks for ten minutes. One says "a siddur."', q:'Which one helps you more?', o:['Ten minutes','"A siddur"','Neither'],
       pay:'*Neither!* A good summary is *just right*: the main events, in order.' },
     learn:[
-      { t:'Find the *main events*: beginning, problem, end.',
-        m:{type:'organizer', shape:'mountain', cards:['Yosef lost his siddur.','He looked everywhere.','Reb Leib had it in the lost-and-found.']} },
+      { t:'Find the *main events*: problem, what he tried, end.',
+        m:{type:'organizer', shape:'chain', slots:['Problem','What he tried','How it ended'], cards:['Yosef lost his siddur.','He looked everywhere.','Reb Leib had it.']} },
       { t:'*Too short*, *too long*, or *just right*?',
         act:{type:'sort', story:SIDDUR.join(' '), q:'Three summaries of the siddur story', bins:['Too short','Too long','Just right'],
           cards:[['Yosef had a siddur.',0],['Yosef looked under his bed, in his backpack, in the car, and the siddur had his name.',1],['Yosef lost his siddur, and Reb Leib found it in the lost-and-found.',2]],
           say:'Sort each summary.', how:['Main events, in order? Just right.','Missing the end? Too short.','Every little detail? Too long.']} } ],
     play:[
-      {type:'storymap', story:SIDDUR.join(' '), q:'Level 1: the main events', slots:['Beginning','Problem','End'],
+      {type:'storymap', story:SIDDUR.join(' '), q:'The main events', slots:['Problem','What he tried','How it ended'],
         cards:['Yosef could not find his siddur.','He looked everywhere.','Reb Leib had it.'], extra:['His name was inside.'],
-        say:'Put the three main events in place.', how:['The beginning starts the story.','The problem is what goes wrong.','The end fixes it.']},
-      {type:'combine', story:SIDDUR.join(' '), q:'Level 2: two main events, one summary', a:'Yosef lost his siddur.', b:'Reb Leib found it in the lost-and-found.', o:['but','because','so'], j:'but',
+        say:'Put the three main events in place.', how:['The problem is what went wrong.','Then what he tried.','Then how it ended.']},
+      {type:'combine', story:SIDDUR.join(' '), q:'Two main events, one summary', a:'Yosef lost his siddur.', b:'Reb Leib found it in the lost-and-found.', o:['but','because','so'], j:'but',
         say:'Join the two main events into one summary.', how:['First the problem.','Then the turn: what fixed it.'],
         why:{q:'Why leave out "He looked under his bed"?', o:['It is a small detail','It is not true','It is the end'], a:'It is a small detail'}},
-      {type:'write', story:'Dovid\'s kite got stuck in a tree. He tried to shake it down. Then Abba brought a long pole. They pulled the kite free, and it flew again.', q:'Level 3: summarize the kite story in one sentence.',
-        keys:[{w:['kite'], tip:'Tell what the story is about.'},{w:['stuck','tree'], tip:'Tell the problem.'},{w:['free','pole','pulled','got it','down','flew','fixed'], tip:'Tell how it ended.'}],
-        sentence:false, min:6, max:20, model:'Dovid\'s kite got stuck in a tree, and Abba helped pull it free.',
+      {type:'write', story:'Mordechai\'s kite got stuck in a tree. He tried to shake it down. Then Abba brought a long pole. They pulled the kite free, and it flew again.', q:'A new story: summarize the kite story in one sentence.',
+        keys:[{w:['kite'], tip:'Tell what the story is about.'},{w:['stuck','tree'], tip:'Tell the problem.'},{w:['free','pole','pulled','got it','down','flew','fixed','helped','out','took','got it'], tip:'Tell how it ended.'}],
+        sentence:false, min:6, max:20, model:'Mordechai\'s kite got stuck in a tree, and Abba helped pull it free.',
         say:'Write a just-right summary of the kite story.', how:['Tell the problem.','Tell how it ended.','Skip small details.'],
         why:{q:'Why is "He tried to shake it down" left out?', o:['It is a small detail','It is the ending','It is false'], a:'It is a small detail'}} ],
     done:'A *just right* summary: the *main events*, in order, and no more.' });
 
   /* ---------- L05.21 Reading Coach (teachback; the tower of cups) ---------- */
   var TOWER = ['Binyamin stacked paper cups into a tall tower.', 'At ten cups high, it was wobbly.', 'It swayed and fell.', 'He looked at the bottom. It was only three cups wide.', 'He started again with a base six cups wide.', 'This time, the tower stood fifteen cups high.'];
-  L('READ.COMP.L05.21', { style:'teachback', band:'E45', pic:'🥤', today:'Coach yourself: predict, question, clarify, summarize',
+  L('READ.COMP.L05.21', { style:'teachback', band:'E45', pic:'🥤', today:'Use four reading moves: predict, question, clarify, summarize',
     why:'Strong readers use four moves while they read.',
     hook:{ kind:'fact', pic:'🥤', m:{type:'scene', e:'🥤🥤🥤', t:'A tower of paper cups'},
-      t:'Strong readers use four moves as they read.', q:'Can you coach yourself like a coach coaches a team?',
+      t:'Strong readers use four moves as they read.', q:'What could the four moves be?',
       pay:'Yes! *Predict*, *question*, *clarify*, *summarize*.' },
     learn:[
-      { t:'Teach the *coach moves*. Summarize comes at the end.',
-        act:{type:'storymap', story:'Binyamin\'s cup tower wobbled and fell. He built a wider base. Then it stood.', q:'Three coach moves while he reads', slots:['Predict','Question','Clarify'],
-          cards:['It will fall.','Why did it fall?','Wobbly means shaky.'], extra:['Cups are white.'],
-          say:'Put each sentence under its coach move.', how:['Predict guesses. Question asks. Clarify explains a word.']} },
+      { t:'Teach the reading *moves*. Summarize comes at the end.',
+        act:{type:'storymap', story:'Binyamin\'s cup tower wobbled and fell. He built a wider base. Then it stood.', q:'Three moves while he reads', slots:['Predict','Question','Clarify'],
+          cards:['It will fall.','Why did it fall?','Swayed means moved side to side.'], extra:['Cups are white.'],
+          say:'Put each sentence under its reading move.', how:['Predict guesses. Question asks. Clarify explains a word.']} },
       { t:'Say each *move*, in order, as you read.',
-        m:{type:'scene', e:'🔮❓🔎📝', t:'Predict · Question · Clarify · Summarize'} } ],
+        m:{type:'scene', e:'🤔❓🔎📝', t:'Predict · Question · Clarify · Summarize'} } ],
     play:[
       {type:'cloze', story:TOWER.join(' '), t:'Clarify: wobbly means ___.', o:['shaky','tall','paper'], a:'shaky',
         say:'Fill in what wobbly means.', how:['Read on: it swayed and fell.','What would make a tower sway?'],
         why:{q:'Which clue helped you clarify wobbly?', o:['It swayed and fell','It was paper','It was ten cups'], a:'It swayed and fell'}},
-      {type:'evidence', p:TOWER, a:3, q:'Predict: how will Binyamin fix the tower? Which clue helps you predict?', look:'a clue about how to fix it',
+      {type:'evidence', p:TOWER.slice(0, 4), a:3, q:'Predict: how will Binyamin fix the tower? Which clue helps you predict?', look:'a clue about how to fix it',
         say:'Tap the clue that helps you predict the fix.', how:['What did Binyamin notice after it fell?']},
-      {type:'combine', story:TOWER.join(' '), q:'Summarize the tower story', a:'Binyamin\'s narrow tower fell.', b:'He built a wider base, and it stood tall.', o:['so','but','because'], j:'so',
-        say:'Join the two main events into a summary.', how:['First what went wrong.','Then how he fixed it.'],
+      {type:'storymap', story:TOWER.join(' '), q:'Summarize the tower story', slots:['What went wrong','How he fixed it'],
+        cards:['A narrow tower fell.','A wider base made it stand.'], extra:['The cups were white.','He counted to ten.'],
+        say:'Put the two main events of the summary in place.', how:['First what went wrong.','Then how he fixed it. Skip small details.'],
         why:{q:'Why is this a good summary?', o:['It tells the main events in order','It lists every cup','It is one word'], a:'It tells the main events in order'}} ],
-    done:'Coach yourself: *predict*, *question*, *clarify*, *summarize*.' });
+    done:'Four reading moves: *predict*, *question*, *clarify*, *summarize*.' });
 
   /* ---------- "How to do it" boxes for this unit's check questions (show the way, never the answer) ---------- */
   HOW('READ.COMP.L05.05', {
