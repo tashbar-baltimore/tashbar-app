@@ -29,3 +29,12 @@ No book/question/fact mismatches.
 | .34 The Longest Night | where a thin answer sits; why a thick one needs clues from several places | **thin questions pinned on the real chapter 5 picture (core-c45-b2-ch5) where their answers are; the thick one has no spot**; a web of clues around one thick question | MEDIUM |
 
 No book/question/fact mismatches: all 15 check questions (src/CoreDataC45H34.html, src/CoreDataC45H32.html) were read against their passages; each has one fair answer, none is printed in a lesson.
+
+## Batch 3 after review round 1 (the current big moments)
+| Lesson | Visual he builds | Priority |
+|---|---|---|
+| .30 Twenty Blue Marks | a cause chain he builds forward (Cause, Leads to, Leads to, Last effect) and Avrumi's notebook he fixes | HIGH |
+| .31 The Anvil Cloud | a timeline of the chapter, rebuilt in order from Tzvi Hirsch's out-of-order telling (Start: thunder, End: no blue marks) | HIGH |
+| .32 Count the Seconds | the chapter 3 picture with the reason pinned on each safety step; a graph of seconds turned into miles | HIGH |
+| .33 What We Have | Tzvi Hirsch's guess log, fixed after Chapter 5 | MEDIUM |
+| .34 The Longest Night | the chapter in three parts (Start, Middle, End) with each thin question placed where its answer sits | MEDIUM |
