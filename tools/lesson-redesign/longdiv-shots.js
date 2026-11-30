@@ -38,10 +38,11 @@ fs.mkdirSync(OUT, { recursive: true });
   /* 1137... 1187 ÷ 8 = 148 R3: rounds 11 → 1, 8, 3 / 38 → 4, 32, 6 / 67 → 8, 64, 3 */
   info.push(['to longdiv', await toLd()], ['', await st()]); await shot('1-start', '-');
   info.push(['round 1', await part(1) + ' ' + await part(8) + ' ' + await part(3)], ['', await st()]); await shot('2-round-1', '-');
-  info.push(['down', await down()], ['round 2 wrong top 5', await part(5) + ' ' + await part(40)], ['', await st()]); await shot('3-round-2-typing', '-');
-  info.push(['minus', await part(0)], ['down', await down()], ['round 3', await part(8) + ' ' + await part(64) + ' ' + await part(3)], ['check', await check()], ['', await st()]); await shot('4-check-names-round-2', '-');
-  info.push(['round 2 right', await part(4) + ' ' + await part(32) + ' ' + await part(6)], ['down', await down()], ['round 3', await part(8) + ' ' + await part(64) + ' ' + await part(3)], ['', await st()]); await shot('5-all-filled', '-');
-  info.push(['check', await check()], ['', await st()]); await shot('6-right', '-');
+  info.push(['down', await down()], ['round 2 wrong top 5', await part(5) + ' ' + await key(40)], ['', await st()]); await shot('3-round-2-typing', '-');
+  info.push(['OK on 40', await key('next')], ['', await st()]); await shot('4-too-big-note', '-');
+  info.push(['round 2 right', await part(4) + ' ' + await part(32) + ' ' + await part(6)], ['down', await down()], ['round 3', await part(8) + ' ' + await part(64) + ' ' + await part(4)], ['check', await check()], ['', await st()]); await shot('5-check-names-round-3', '-');
+  info.push(['round 3 fixed', await part(3)], ['', await st()]); await shot('6-all-filled', '-');
+  info.push(['check', await check()], ['', await st()]); await shot('7-right', '-');
   fs.writeFileSync(path.join(OUT, tag + '-info.json'), JSON.stringify({ info, errs }, null, 1));
   console.log(JSON.stringify(info)); console.log('page errors', errs.length, errs.slice(0, 3)); await br.close();
 })();

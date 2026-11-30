@@ -300,20 +300,24 @@ module.exports = async function (pg, shots) {
       const Ld = OBK.types.longdiv, g = { type: 'longdiv', n: 612, d: 3 }; if (OBK.err(g, 'E45')) out.bad.push('longdiv: good data was refused');
       const Fg = Ld.fields(g); if (Fg.map(f => f.want).join(',') !== '2,6,0,down,0,0,1,down,4,12,0') out.bad.push('longdiv: 612 ÷ 3 must go 2,6,0 / 0,0,1 / 4,12,0 (a 0 on top when 1 cannot be shared), got ' + Fg.map(f => f.want).join(','));
       const type = (st, str) => { String(str).split('').forEach(k => Ld.tap(g, st, 'key', k)); Ld.tap(g, st, 'key', 'next'); };
-      const gs = OBK.init(g); type(gs, 3); type(gs, 9); type(gs, -0 + 0); Ld.tap(g, gs, 'down');
-      ['0', '0', '1'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '12', '0'].forEach(x => type(gs, x));
+      const gs = OBK.init(g); Ld.tap(g, gs, 'key', '1'); Ld.tap(g, gs, 'key', '2'); if (gs.typing !== '1') out.bad.push('longdiv: a top digit must be one digit (typed 12, got ' + gs.typing + ')');
+      Ld.tap(g, gs, 'key', 'del'); type(gs, 3); type(gs, 9); if (gs.at !== 0 || !/Too big: 9 is more than 6/.test(gs.note || '')) out.bad.push('longdiv: a product bigger than the number must be named at once and go back to the top digit (' + gs.note + ')');
+      type(gs, 1); type(gs, 3); type(gs, 3); if (gs.at !== 0 || !/3 or more/.test(gs.note || '')) out.bad.push('longdiv: a difference of d or more must say another d fits (' + gs.note + ')');
+      type(gs, 2); Ld.tap(g, gs, 'key', '1'); Ld.tap(g, gs, 'key', '2'); Ld.tap(g, gs, 'key', '3'); if (gs.typing !== '1') out.bad.push('longdiv: a product may not be longer than the number above it');
+      Ld.tap(g, gs, 'key', 'del'); type(gs, 6); type(gs, 0); Ld.tap(g, gs, 'down');
+      ['1', '1', '0'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '12', '0'].forEach(x => type(gs, x));
       if (!Ld.ready(g, gs)) out.bad.push('longdiv: all parts filled must be ready to check');
-      let j = Ld.judge(g, gs); if (j.ok || !/round 1/.test(j.msg) || !/smaller top digit/.test(j.msg) || gs.at !== 0) out.bad.push('longdiv: a too-big top digit in round 1 must be named and cleared from there (' + (j.msg || '') + ')');
-      ['2', '6', '0'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['1', '3', '0'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '12', '0'].forEach(x => type(gs, x));
-      j = Ld.judge(g, gs); if (j.ok || !/round 2/.test(j.msg) || !/does not fit/.test(j.msg)) out.bad.push('longdiv: a missing 0 on top must say the divisor does not fit (' + (j.msg || '') + ')');
-      ['0', '0', '1'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '11'].forEach(x => type(gs, x));
-      j = Ld.judge(g, gs); if (Ld.ready(g, gs)) out.bad.push('longdiv: a missing difference must not be ready');
-      type(gs, '0'); j = Ld.judge(g, gs); if (j.ok || !/round 3/.test(j.msg) || !/multiply/.test(j.msg)) out.bad.push('longdiv: a wrong product must say multiply (' + (j.msg || '') + ')');
+      let j = Ld.judge(g, gs); if (j.ok || !/round 2/.test(j.msg) || !/does not fit/.test(j.msg) || gs.at !== 4) out.bad.push('longdiv: a missing 0 on top must say the divisor does not fit and clear from there (' + (j.msg || '') + ')');
+      ['0', '0', '1'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '11', '1'].forEach(x => type(gs, x));
+      j = Ld.judge(g, gs); if (j.ok || !/round 3/.test(j.msg) || !/multiply/.test(j.msg) || /\b12\b/.test(j.msg)) out.bad.push('longdiv: a wrong product must say multiply, without the answer (' + (j.msg || '') + ')');
       ['12', '0'].forEach(x => type(gs, x)); if (!Ld.judge(g, gs).ok) out.bad.push('longdiv: the right long division must be accepted');
       if (!/612 ÷ 3 = 204/.test(Ld.view(g, Object.assign({}, gs, { ok: true }), {}))) out.bad.push('longdiv: the solved frame must show 612 ÷ 3 = 204');
+      const sv = OBK.init({ type: 'longdiv', n: 1187, d: 8 }); type(sv, 1); Ld.tap({ type: 'longdiv', n: 1187, d: 8 }, sv, 'key', '8'); const vh = Ld.view({ type: 'longdiv', n: 1187, d: 8 }, sv, {}), row = (vh.match(/ckld-row ckld-p[^]*?<\/div>/) || [''])[0], cells = row.split('ckld-c').slice(1);
+      if (!/ckld-g">−/.test(row) || cells.slice(0, 2).some(c => /−/.test(c))) out.bad.push('longdiv: the minus sign must stand left of the whole number (11 − 8), not inside it');
+      const z = { type: 'longdiv', n: 7008, d: 7 }; if (Ld.fields(z).filter(f => f.k === 'q').map(f => f.want).join('') !== '1001') out.bad.push('longdiv: 7008 ÷ 7 must give top digits 1 0 0 1');
       const b = { type: 'longdiv', n: 157, d: 6 }, bs = OBK.init(b); if (Ld.fields(b)[0].want !== '2') out.bad.push('longdiv: 157 ÷ 6 starts with 15 (2 on top)');
       Ld.solve(b, bs); if (!Ld.judge(b, bs).ok || !/= 26 R1/.test(Ld.view(b, Object.assign(bs, { ok: true }), {}))) out.bad.push('longdiv: the shown answer must be right and read 26 R1');
-      const ds = OBK.init(g); type(ds, '2'); Ld.tap(g, ds, 'key', '5'); Ld.tap(g, ds, 'key', 'del'); Ld.tap(g, ds, 'key', 'del'); if (ds.at !== 0 || ds.typing !== '') out.bad.push('longdiv: rub out must step back to the top digit and clear it');
+      const ds = OBK.init(g); type(ds, '2'); Ld.tap(g, ds, 'key', '5'); Ld.tap(g, ds, 'key', 'del'); Ld.tap(g, ds, 'key', 'del'); Ld.tap(g, ds, 'key', 'del'); if (ds.at !== 0 || ds.typing !== '') out.bad.push('longdiv: rub out must step back to the top digit and clear it');
       if (/\b204\b/.test(Ld.how(g) + Ld.say(g))) out.bad.push('longdiv: the How or spoken line gives the answer'); }
     /* protractor: measure or draw an angle, reading from the right 0 (KIT-WISHLIST line 22) */
     { [{ type: 'protractor' }, { type: 'protractor', mode: 'look', angle: 60 }, { type: 'protractor', mode: 'measure', angle: 0 }, { type: 'protractor', mode: 'measure', angle: 180 }, { type: 'protractor', mode: 'measure', angle: 62 },
@@ -510,7 +514,7 @@ module.exports = async function (pg, shots) {
       fbarCut: [{ type: 'fbar', cut: 4, a: 1, shape: 'pie' }, null, 'fb'], fbarEq: [{ type: 'fbar', eq: [1, 2], d: 4 }, null, 'fb'], fbarShade: [{ type: 'fbar', d: 6, a: 4 }, null, 'fb'],
       protractor: [{ type: 'protractor', mode: 'measure', angle: 60, base: 'right' }, null, 'pr'],
       protDraw: [{ type: 'protractor', mode: 'draw', angle: 130, base: 'left' }, null, 'pr'],
-      longdiv: [{ type: 'longdiv', n: 1187, d: 8 }, null, 'ld'], ldZero: [{ type: 'longdiv', n: 832, d: 4 }, null, 'ld'],
+      longdiv: [{ type: 'longdiv', n: 1187, d: 8 }, null, 'ld'], ldZero: [{ type: 'longdiv', n: 70081, d: 7 }, null, 'ld'],
       polygon: [{ type: 'polygon', want: 'pentagon' }, null, 'pg'],
       polySquare: [{ type: 'polygon', want: 'square', cols: 5, rows: 4 }, null, 'pg'],
       sequence: [{ type: 'sequence', steps: [{ pic: 'apple-blossom-branch', cap: 'Blossoms open' }, { pic: 'tiny-green-apples-on-branch', cap: 'Tiny apples grow', why: 'Look: tiny apples come after the blossoms.' }, { pic: 'apple-tree-with-apples', cap: 'The apples turn red' }, { pic: 'apple-barrels-orchard', cap: 'We pick the apples' }], words: ['In spring', 'Next', 'Later', 'Finally'] }, null, 'sq'],
@@ -541,7 +545,10 @@ module.exports = async function (pg, shots) {
         const w2 = String(want); if (s.typed !== w2) { if (s.typed && w2.indexOf(s.typed) !== 0) return click(Q('[data-obk=key][data-k="del"]')) ? 'del' : 'no rub out'; return click(Q('[data-obk=key][data-k="' + w2[s.typed.length] + '"]')) ? 'key' : 'no key'; }
         if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
 
-      if (f[2] === 'ld') { const FL = OBK.types.longdiv.fields(d); if (s.at >= FL.length) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+      if (f[2] === 'ld') { const FL = OBK.types.longdiv.fields(d);
+        OBK.types.longdiv.mount(app);   /* the player runs this after every screen (and again 150 ms later); a key may then still not sit under the footer */
+        const hid = [...app.querySelectorAll('.ckld-keys button:not([disabled])')].find(b => b.getBoundingClientRect().bottom > (document.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top + 1); if (hid) return 'no room: the ' + (hid.textContent.trim() || hid.getAttribute('aria-label')) + ' key is under the footer at ' + innerWidth + ' px';
+        if (s.at >= FL.length) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
         const fl = FL[s.at]; if (fl.k === 'b') return click(Q('[data-obk=down]')) ? 'down' : 'no bring down';
         const want = wrongOnce && !s.__w && s.at === 0 ? String(+fl.want < 9 ? +fl.want + 1 : +fl.want - 1) : fl.want, ty = s.typing || '';
         if (ty !== want) { if (ty && want.indexOf(ty) !== 0) return click(Q('[data-obk=key][data-k="del"]')) ? 'del' : 'no rub out'; return click(Q('[data-obk=key][data-k="' + want[ty.length] + '"]')) ? 'key' : 'no key'; }

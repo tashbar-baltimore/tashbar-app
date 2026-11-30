@@ -21,14 +21,14 @@
      "seen": true
     },
     "keys": {
-     "top": 589,
-     "bottom": 733,
+     "top": 613,
+     "bottom": 757,
      "seen": true
     },
     "down": {
-     "top": 741,
-     "bottom": 789,
-     "seen": false
+     "top": 713,
+     "bottom": 757,
+     "seen": true
     },
     "check": {
      "top": 778,
@@ -52,17 +52,17 @@
     "ok": false,
     "msg": "",
     "frame": {
-     "top": 374,
-     "bottom": 510,
+     "top": 430,
+     "bottom": 566,
      "seen": true
     },
     "keys": {
-     "top": 550,
-     "bottom": 694,
+     "top": 606,
+     "bottom": 750,
      "seen": true
     },
     "down": {
-     "top": 702,
+     "top": 706,
      "bottom": 750,
      "seen": true
     },
@@ -81,28 +81,28 @@
   ],
   [
    "round 2 wrong top 5",
-   "ok ok ok ok"
+   "ok ok ok"
   ],
   [
    "",
    {
     "stage": "your",
-    "at": 6,
-    "typing": "",
+    "at": 5,
+    "typing": "40",
     "ok": false,
     "msg": "",
     "frame": {
-     "top": 314,
-     "bottom": 510,
+     "top": 376,
+     "bottom": 542,
      "seen": true
     },
     "keys": {
-     "top": 550,
-     "bottom": 694,
+     "top": 606,
+     "bottom": 750,
      "seen": true
     },
     "down": {
-     "top": 702,
+     "top": 706,
      "bottom": 750,
      "seen": true
     },
@@ -116,19 +116,7 @@
    }
   ],
   [
-   "minus",
-   "ok ok"
-  ],
-  [
-   "down",
-   "ok"
-  ],
-  [
-   "round 3",
-   "ok ok ok ok ok ok"
-  ],
-  [
-   "check",
+   "OK on 40",
    "ok"
   ],
   [
@@ -138,20 +126,20 @@
     "at": 4,
     "typing": "",
     "ok": false,
-    "msg": "Look: in round 2, 5 × 8 is more than 38. Try a smaller top digit.",
+    "msg": "",
     "frame": {
-     "top": 322,
-     "bottom": 458,
+     "top": 376,
+     "bottom": 512,
      "seen": true
     },
     "keys": {
-     "top": 498,
-     "bottom": 642,
+     "top": 576,
+     "bottom": 720,
      "seen": true
     },
     "down": {
-     "top": 650,
-     "bottom": 698,
+     "top": 676,
+     "bottom": 720,
      "seen": true
     },
     "check": {
@@ -176,6 +164,46 @@
    "ok ok ok ok ok ok"
   ],
   [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 10,
+    "typing": "",
+    "ok": false,
+    "msg": "Look: in round 3, subtract the product from 67.",
+    "frame": {
+     "top": 310,
+     "bottom": 566,
+     "seen": true
+    },
+    "keys": {
+     "top": 606,
+     "bottom": 750,
+     "seen": true
+    },
+    "down": {
+     "top": 706,
+     "bottom": 750,
+     "seen": true
+    },
+    "check": {
+     "top": 778,
+     "bottom": 830,
+     "seen": false
+    },
+    "footTop": 763,
+    "scrollX": false
+   }
+  ],
+  [
+   "round 3 fixed",
+   "ok ok"
+  ],
+  [
    "",
    {
     "stage": "your",
@@ -184,18 +212,18 @@
     "ok": false,
     "msg": "",
     "frame": {
-     "top": 254,
-     "bottom": 510,
+     "top": 272,
+     "bottom": 528,
      "seen": true
     },
     "keys": {
-     "top": 550,
-     "bottom": 694,
+     "top": 568,
+     "bottom": 712,
      "seen": true
     },
     "down": {
-     "top": 702,
-     "bottom": 750,
+     "top": 668,
+     "bottom": 712,
      "seen": true
     },
     "check": {
@@ -220,18 +248,18 @@
     "ok": false,
     "msg": "",
     "frame": {
-     "top": 254,
-     "bottom": 510,
+     "top": 272,
+     "bottom": 528,
      "seen": true
     },
     "keys": {
-     "top": 550,
-     "bottom": 694,
+     "top": 568,
+     "bottom": 712,
      "seen": true
     },
     "down": {
-     "top": 702,
-     "bottom": 750,
+     "top": 668,
+     "bottom": 712,
      "seen": true
     },
     "check": null,
