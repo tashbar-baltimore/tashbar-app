@@ -1,5 +1,5 @@
-# HANDOFF G4-SS.HIST (session_01JPKZXFucNDicLmYtXdkpw5)
-Taken over 2026-11-30 07:45 by https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 (master prompt 4.3); plan review running.
-- Done: the unit plan, docs/lesson-redesign/plans/G4-SS.HIST.md (3 upgrades: .01 story / Saba's key, .02 mission / the drive to Boston, .03 teachback / why Tatty is home Thursday). Every check question read: no wrong key, nothing printed, nothing typed; 6 "How to do it" boxes get new steps in the unit file via a KEEP setter (packs load after the unit file). KIT-WISHLIST lines 21 (map base `atlantic`, WAITING-KIT for .01 learn 2; label stand-in written out) and 22 (scene3d globe, wish only).
-- Next: plan review by a fresh agent (D1 step 3), then build all three in src/U_G4_SS_HIST.html (one batch), draw 3 SVGs into art/ (key in a glass box, the flag, the corn-and-fish cutaway), update S.U06 visual plan rows V4, V5, V7, lesson review, look as a boy, bored-boy test, pull request. Delete this file in the last commit before the pull request.
-- Problems: the `atlantic` base map is not in the kit (separate small kit pull request, or the label stand-in ships first). Tell the G4-SS.JHIST builder: .02 is mission/puzzle and .03 is teachback/predict (JHIST.L05.01 sits between them in the boy's order).
+# HANDOFF G4-SS.HIST
+Taken over 2026-11-30 14:58 by https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj (master prompt 4.3).
+- Done: unit plan (earlier owners) + "Master prompt 4.3 adaptations" section; main merged in (KIT-WISHLIST: this row's lines are 27 and 28); two drawn pictures in art/ with catalog rows: g4-ss-hist-saba-key (.01 hook), g4-ss-hist-corn-fish (.03 learn 2).
+- Next: fresh plan review (D1 step 3; first try stopped at a usage limit), then build all three in src/U_G4_SS_HIST.html with KEEP help boxes (copy from src/U_G4_SS_GEO.html), gate, look as a boy, lesson review, bored-boy test, pull request.
+- Problems: map base `atlantic` still WAITING-KIT (label stand-in on core-map-explorer-sea-routes ships).
