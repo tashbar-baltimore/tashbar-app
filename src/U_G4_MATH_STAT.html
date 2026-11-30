@@ -1,0 +1,54 @@
+<script>
+/* U_G4_MATH_STAT.html: Grade 4 line plots with eighths, MATH.STAT.L05 (Round 2). Built by claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Plan: docs/lesson-redesign/plans/G4-MATH.STAT.md. After Chanukah: Saba melts the candle stubs into new candles. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  var BOX2 = { kind:'line', title:'Stubs in the second box (inch)', cats:['4/8','5/8','6/8','7/8'], data:[1,4,2,2] };
+
+  L('MATH.STAT.L05.01',{ style:'story', band:'E45', pic:'🕯️', today:'Build a line plot in eighths, then use it',
+    why:'Measuring things? A line plot shows every length at once.',
+    hook:{ kind:'puzzle', pic:'🕎', m:{type:'scene', e:'🕯️🕯️🕯️🕯️', t:'Four stubs, each 2/8 inch tall'},
+      t:'After Chanukah, Saba melts four short *stubs* into one candle.',
+      q:'How tall is the new candle?',
+      pay:'Four 2/8s make *8/8*. That is one whole *inch*.' },
+    learn:[
+      { t:'Each stub\'s length is a *measurement*. On a *line plot*, each gets one X.',
+        m:{type:'graph', kind:'line', title:'Stubs in Saba\'s first box (inch)', cats:['1/8','2/8','3/8'], data:[2,4,2]},
+        act:{type:'findall', q:'Netanel\'s list of the stubs', grid:['2/8','1/8','3/8','2/8','2/8','3/8','1/8','2/8'],
+          find:'1/8', findSay:'stub that is 1/8 inch',
+          say:'Tap every stub on the list that is 1/8 inch.', how:['Read each length on the list.','Tap only the *1/8* ones.','Then look: how many Xs stand above 1/8? The tallest stack came most often.']} },
+      { who:{ q:'The longest stub is 3/8 inch. The shortest is 1/8 inch. Each has 2 Xs. What is the *difference* in length?',
+          o:[['Yehuda','2 Xs − 2 Xs = 0. Same length!'],['Ovadia','3/8 − 1/8 = 2/8 inch']], a:1,
+          why:'Subtract the *lengths*, not the Xs. The difference is 2/8.' } },
+      { t:'Saba melts two *3/8* stubs. Shade them into one candle.',
+        act:{type:'fbar', d:8, a:6, whole:'New candle (1 inch)', win:'Two 3/8s make 6/8 of an inch.',
+          say:'Shade both stubs into the new candle.', how:['One stub fills 3 parts.','Shade 3 parts, two times.']} },
+      { t:'Past one inch? *8/8* is one whole inch.',
+        m:{type:'scene', e:'🕯️🕯️🕯️', t:'5/8 + 5/8 + 5/8 = 15/8 inch'},
+        act:{type:'cloze', t:'15/8 inch = 1 ___/8 inch.', o:['7','5','15'], a:'7',
+          say:'Fill in the eighths left after one whole inch.', how:['Take 8 eighths away for the whole inch.','Count the eighths that are left.']} } ],
+    play:[
+      {type:'graph', kind:BOX2.kind, title:BOX2.title, cats:BOX2.cats, raw:['5/8','4/8','7/8','5/8','6/8','5/8','7/8','6/8','5/8'], source:'list',
+        story:'Netanel measures the stubs in Saba\'s second box.', say:'Put one X above each stub\'s length.',
+        how:['Tap a length on the list to cross it off.','Count each length. Tap where its stack ends.'],
+        tell:{'4/8':'One stub is 4/8 inch.', '5/8':'Four stubs are 5/8 inch.', '6/8':'Two stubs are 6/8 inch.', '7/8':'Two stubs are 7/8 inch.'},
+        why:{q:'Why is the 5/8 stack the tallest?', o:['5/8 came the most times','5/8 is the longest stub','5/8 is the biggest number'], a:'5/8 came the most times'}},
+      {type:'write', q:'What is the difference between the longest stub and the shortest?', m:{type:'graph', kind:BOX2.kind, title:BOX2.title, cats:BOX2.cats, data:BOX2.data},
+        keys:[{w:['3/8'], tip:'Find the longest and the shortest length. Subtract them.'}],
+        traps:[{w:['3 more xs','3 more stubs','3 xs','three xs','more stubs','13/8'], tip:'Look again: which lengths are the longest and the shortest?'}],
+        min:3, max:15, model:'The longest stub is 3/8 inch longer than the shortest.',
+        say:'Write the difference in a sentence for Saba.', how:['Find the longest length and the shortest length.','Use the numbers under the Xs.','Write the fraction with numbers, like 1/8.']},
+      {type:'tiles', m:{type:'graph', kind:BOX2.kind, title:BOX2.title, cats:BOX2.cats, data:BOX2.data},
+        story:'Netanel joins the two 7/8 stubs into one candle.', find:'What is the *total* height?',
+        w:['7/8 + 7/8','= 14/8','so 1 6/8 inches'], extra:['= 14/16','7/8 + 8/8','so 2 inches'],
+        say:'Join the two stubs\' lengths, step by step.',
+        how:['Count the Xs above 7/8.','Add 7/8 once for each X.','Eighths stay eighths. 8/8 is one inch.'],
+        why:{q:'Why is it 14/8, not 14/16?', o:['The pieces are still eighths','Add the bottoms too','There are 16 stubs'], a:'The pieces are still eighths'}} ],
+    done:'Count the Xs for how many. Use the *lengths* to add and subtract.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

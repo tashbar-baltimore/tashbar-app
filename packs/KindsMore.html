@@ -8085,7 +8085,7 @@ try{ (function(){
       if(cells.length>=3){ cells.sort((a,b)=>a.label<b.label?-1:1); const q='Tap every line where the answer after the arrow is right.';
        s[p][i]={t:'spotall',q,cells}; box.q[q]=box.q[q]||'Read each line: the question, then the answer after the arrow.\nAsk yourself: is that answer true?\nTap only the lines that are right. There can be more than one.'; made.spotall++; turn++; return true; } }
     if(k==='type'&&okT(it)&&!all().some(x=>x.t==='type'&&x.q.indexOf(stripOpts(it))===0)){ let q2=stripOpts(it); if(q2===clean(it.q)) q2=q2+' (Type it.)'; const qq=q2, r=right(it), num=/^[\d.$%-]+$/.test(r); const old=String(box.q[it.q]||'').split('\n').filter(l=>!/\b(tap|click|choose|pick)\b/i.test(l)).join('\n');
-      s[p][i]=Object.assign({t:'type',q:q2,a:r,alt:[r.toLowerCase()].filter(x=>x!==r),kb:num?'num':'text',h:it.h||'',why:it.why||''},it.pic?{pic:it.pic}:{},it.p?{p:it.p}:{},it.re?{re:it.re}:{});
+      s[p][i]=Object.assign({t:'type',q:q2,a:r,alt:[r.toLowerCase()].filter(x=>x!==r).concat(it.alt||[]),kb:num?'num':'text',h:it.h||'',why:it.why||''},it.pic?{pic:it.pic}:{},it.p?{p:it.p}:{},it.re?{re:it.re}:{});
       box.q[q2]=box.q[q2]||(old?old+'\nNow type your answer in the box.':'Think about what the question asks.\nSay your answer in your head first.\nThen type it in the box. Check your spelling.'); made.type++; turn++; return true; } }
    return false; };
   outer: while(!good()&&guard++<20){ let did=false;
