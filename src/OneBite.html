@@ -297,7 +297,8 @@ const _r=render;
 render=function(){
   const p=P();
   if(p&&p.ob.stage!=='q'){ css(); const el=document.getElementById('app'); bodyCls(true,p);
-    const st=p.ob.stage; el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
+    const st=p.ob.stage; if(st==='hook') document.querySelectorAll('.tlms-ban').forEach(b=>b.remove());   /* master prompt 4.3: no reward banner left over on the opening screen */
+    el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
     if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); if(kctx(p).hint) setTimeout(()=>pointHand(el),60); }
     if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html); return; }
   if(A.view==='result'&&A.res&&OB.res&&OB.res.id===A.res.id&&A.res.kind!=='boss'&&OB.res.live){ css(); bodyCls(true,{ob:OB.res}); A.res.shown=true; A.overlay=null;
