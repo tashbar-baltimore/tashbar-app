@@ -1337,8 +1337,8 @@ gen(){ if(Math.random()<.5){ const a=RI(118,689), b=RI(105,980-a); return N(`${a
 const a=RI(305,990), b=RI(108,a-50); return N(`${a} − ${b} = ?`, a-b, 'Start with the ones. Trade from the next place when the top digit is smaller.'); }},
 'MATH.MEAS.L03.04': {name:'Count money and make change',
 how:['A quarter is 25¢, a dime is 10¢, a nickel is 5¢, a penny is 1¢.','Count the biggest coins first, then add the smaller ones.','Change = what you paid − the price. $1 = 100¢.'],
-gen(){ if(Math.random()<.5){ const q=RI(0,3),d=RI(0,4),n=RI(0,3),p=RI(0,4); if(q+d+n+p===0) return this.gen(); return N(`How many cents? ${q} quarters, ${d} dimes, ${n} nickels, ${p} pennies`, q*25+d*10+n*5+p, 'Quarters 25¢ each, dimes 10¢, nickels 5¢, pennies 1¢.', {unit:'¢'}); }
-const item=PICK(['pencil','eraser','ruler','pack of nails','sticker']); const pr=RI(1,19)*5; return N(`A ${item} costs ${pr}¢. You pay with $1. How much change, in cents?`, 100-pr, '$1 is 100¢. Subtract the price from 100.', {unit:'¢'}); }},
+gen(){ if(Math.random()<.5){ const q=RI(0,3),d=RI(0,4),n=RI(0,3),p=RI(0,4), t=q*25+d*10+n*5+p; if(q+d+n+p===0||t>100) return this.gen(); const w=(k,c)=>k+' '+(k===1?c:c==='penny'?'pennies':c+'s'), L=[[q,'quarter'],[d,'dime'],[n,'nickel'],[p,'penny']].filter(x=>x[0]>0).map(x=>w(x[0],x[1])); return N(`How many cents? ${L.join(', ')}`, t, 'Quarters 25¢ each, dimes 10¢, nickels 5¢, pennies 1¢.', {unit:'¢'}); }
+const item=PICK(['pencil','eraser','ruler','notebook','sticker']); const pr=RI(1,19)*5; return N(`A ${item} costs ${pr}¢. You pay with $1. How much change, in cents?`, 100-pr, '$1 is 100¢. Count up from the price to 100, or subtract.', {unit:'¢'}); }},
 'MATH.OPS.L05.01': {name:'Multiply multi-digit numbers',
 how:['Break the bigger number into parts: 34 × 6 = 30 × 6 + 4 × 6 = 180 + 24 = 204.','For 2-digit × 2-digit, multiply by the ones, then by the tens, then add.','Estimate first to check: 48 × 21 is about 50 × 20 = 1,000.'],
 gen(){ if(Math.random()<.5){ const a=RI(112,899), b=RI(3,9); return N(`${a} × ${b} = ?`, a*b, 'Multiply the hundreds, tens and ones by the small number, then add the parts.'); }
@@ -1736,7 +1736,7 @@ gen(){ const [x]=two(), a=RI(30,90), b=RI(12,a-5); if(Math.random()<.5) return N
 'MATH.MEAS.L03.03':{name:'Time to 5 minutes',
 how:['The long hand counts by 5s: on the 1 it is 5 minutes, on the 4 it is 20.','The short hand shows the hour it just passed.','a.m. is morning, p.m. is afternoon and evening.'],
 gen(){ const k=RI(0,2); if(k===0){ const n=RI(1,11); return N(`The long hand points to ${n}. How many minutes after the hour is it?`, n*5, `Count by 5s up to ${n}.`); }
-if(k===1){ const h=RI(1,12), n=RI(1,11), mm=String(n*5).padStart(2,'0'); return MX(`The short hand is just past ${h}. The long hand points to ${n}. What time is it?`, three(`${h}:${mm}`,[`${n}:${String(h*5%60).padStart(2,'0')}`,`${h%12+1}:${mm}`,`${h}:${String(n).padStart(2,'0')}`]), 'Hour from the short hand. Minutes: long hand number times 5.'); }
+if(k===1){ const h=RI(1,12), n=RI(1,11), mm=String(n*5).padStart(2,'0'); return MX(`The short hand is ${n<=5?'just past '+h:'between '+h+' and '+(h%12+1)}. The long hand points to ${n}. What time is it?`, three(`${h}:${mm}`,[`${n}:${String(h*5%60).padStart(2,'0')}`,`${h%12+1}:${mm}`,`${h}:${String(n).padStart(2,'0')}`]), 'Hour from the short hand. Minutes: long hand number times 5.'); }
 const E=[['Shacharis at 8:00 in the morning','a.m.'],['Supper at 6:00 in the evening','p.m.'],['Mincha at 1:30 in the afternoon','p.m.'],['Waking up at 7:00 in the morning','a.m.']], [q,r]=PICK(E); return MX(`${q} is…`,[r, r==='a.m.'?'p.m.':'a.m.'],'Morning is a.m. After 12 noon is p.m.'); }},
 'MATH.STAT.L03.01':{name:'Bar graphs',
 how:['Each square in the bar stands for one.','Read each bar by counting its squares.','Compare bars by subtracting.'],
@@ -2054,7 +2054,7 @@ let passage='';
 if(it.p){ const P=PASS[it.p]; const T=P?P.title:'Read', X=P?P.text:it.p; passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 const how= it.phase==='teach'&&it.how?`<div class="how"><b>How to do it</b><p>${esc(it.how)}</p></div>`:'';
 let body='';
-if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic'+(it.picw?' tlpic-long':'')+'" aria-hidden="true">'+esc(it.pic)+'</div>';
+if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+'" aria-hidden="true">'+esc(it.pic)+'</div>';
 if(it.t==='mc') body+=`<div class="opts">${it.shown.map((o,k)=>{ let cls=''; if(locked&&o===it.correct) cls=p.fb.ok?'right':'reveal'; if(locked&&!p.fb.ok&&o===p.sel) cls='miss';
 return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${locked||cooling?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>`;
 if(it.t==='num') body+=`<form class="numrow" data-act="numform"><label for="numin" class="vh">Your answer</label><input id="numin" class="numin ${locked&&p.fb.ok?'ok':''}" inputmode="decimal" autocomplete="off" placeholder="${it.unit==='$'?'$':it.unit==='¢'?'¢':'Your answer'}" ${locked||cooling?'disabled':''} value="${locked?esc(p.sel||''):''}"><button class="btn go" ${locked?'disabled':''}>Check</button></form>${locked||cooling?'':tlPhotoTools()}`;
