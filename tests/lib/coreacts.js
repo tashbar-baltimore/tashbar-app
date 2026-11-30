@@ -254,6 +254,14 @@ module.exports = async function (pg, shots) {
       { /* a starter's own words (two "the") must not count against his answer (found in READ.LIT.L05.01, 2026-11-30) */
         const st = { type: 'write', q: 'Finish it.', start: 'Chananya wanted the waterfall, but Abba missed the exit. So', keys: [['map']], min: 4, max: 20, model: 'Chananya wanted the waterfall, but Abba missed the exit. So he read the map. They got to the waterfall.' };
         if (OBK.err(st, 'E45')) out.bad.push('write: the starter\'s "the" words counted against his own answer (' + OBK.err(st, 'E45') + ')'); }
+      { /* quote check (KIT-WISHLIST line 27): marks around only the spoken words, the end mark inside, a speaker tag outside */
+        const qd = { type: 'write', what: 'sentence', q: 'Write what Tzvi whispers.', keys: [['duck']], min: 4, max: 15, quote: true, model: '“Look at the duck!” Tzvi whispered.' };
+        if (OBK.err(qd, 'B23')) out.bad.push('write quote: good data was refused (' + OBK.err(qd, 'B23') + ')');
+        if (!OBK.err(Object.assign({}, qd, { model: 'Tzvi whispered look at the duck.' }), 'B23')) out.bad.push('write quote: a model with no quotation marks was not refused');
+        ['“Look at the duck!” Tzvi whispered.', 'Tzvi whispered, "Look at the duck!"', '"Look at the duck," Tzvi whispered to Abba.', '“Is that a duck?” asked Tzvi.'].forEach(x => { if (!judge(qd, x).ok) out.bad.push('write quote: a right line of dialogue was refused: ' + x + ' (' + judge(qd, x).msg + ')'); });
+        [['Tzvi said look at the duck.', /Put quotation marks/], ['“Look at the duck, said Tzvi.”', /only the spoken words/], ['"Look at the duck", Tzvi whispered.', /comma goes inside/], ['"Look at the duck" Tzvi whispered.', /end the spoken words/],
+         ['"Look at the duck! Tzvi whispered.', /in pairs/], ['"Look at the duck!" he wanted to see it.', /Add who said it/]].forEach(([x, re]) => { const r = judge(qd, x); if (r.ok || !re.test(r.msg || '')) out.bad.push('write quote: "' + x + '" must get the tip ' + re + ', got "' + r.msg + '"'); });
+        const plain = Object.assign({}, qd, { quote: false, model: 'Tzvi whispered that he saw a duck.' }); if (!judge(plain, 'Tzvi whispered that he saw a duck.').ok) out.bad.push('write quote: without quote:true no marks are needed'); }
       { /* missing-word trap (KIT-WISHLIST line 20): {adj:true} matches only words that touch, so "went to shul" is fine and "went shul" gets a soft note */
         const mw = { type: 'write', what: 'sentence', q: 'Where did you go?', keys: [['shul']], min: 3, max: 12, model: 'I went to shul with Abba.', traps: [{ adj: true, w: ['went shul'] }] };
         if (OBK.err(mw, 'B23')) out.bad.push('write missing-word: good data was refused (' + OBK.err(mw, 'B23') + ')');

@@ -48,6 +48,8 @@
              (a retell: start, middle, end, lesson); a lesson word in the middle does not count; out of order gives orderTip (or "tell the parts in order")
              as a try, and the last key not at the end gives its own tip. After a right answer the model shows as "Another good way". The model must pass its own
              check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
+             quote:true (KIT-WISHLIST 27): his own line of dialogue: a pair of quotation marks around only the spoken words, the comma, ! or ?
+             inside the closing mark, a speaker tag (said, asked ...) outside. A miss is a tip that names it, never a pass. Details at wrQuote below.
              mode:'math' (KIT-WISHLIST 24): math steps and answers ("3 x 60 is 180 plus 20 is 200 minutes", "30 - 18 = 12, 12 / 2 = 6", "6ft"): no notes about
              one-letter words (x), repeated numbers or a full sentence; 6ft counts as 6 and 1,000 as 1000; min defaults to 1 word; would, will or almost
              never cancel a number; with = signs, the number after the last = must be a key ("200 + 20 = 220" is not 200). Keys are whole numbers
@@ -1394,8 +1396,23 @@
       K.forEach(function (k) { k.w.forEach(function (f) { var v = wrWords(f); if (v.length === 1 && /^\d+$/.test(v[0])) nk.push({ n: v[0], tip: k.tip }); }); });
       if (nk.length && lastEq && !nk.some(function (x) { return x.n === lastEq; })) return { msg: 'Look at the number after your last = sign: ' + lastEq + '. ' + (nk[0].tip || 'Is that the answer?'), near: true }; }
     var om = wrOrderMiss(full, d); if (om >= 0) return { msg: om === d.order[d.order.length - 1] ? (K[om].tip || 'Look again: what comes last?') : (S(d.orderTip) || 'Look again: tell the parts in order, from first to last.'), near: true };   /* the last key not after the rest: its own tip */
+    if (d.quote) { var qt = wrQuote(full); if (qt) return { msg: qt, near: true }; }
     if (d.own) { var me = ws.join(' '); if (wrPass(d).some(function (x) { var b = wrWords(x).join(' '); return b.split(' ').length >= 3 && (' ' + me + ' ').indexOf(' ' + b + ' ') >= 0; })) return { msg: 'Those are the text\'s words. Try to say it in your own words.' }; }
     if (d.caps) { var t = S(full).trim(); if (!d.start && !/^["“]?[A-Z0-9א-ת]/.test(t)) return { soft: true, msg: 'Look at the first letter. Start with a capital letter.' }; if (wrSent(d) && !/[.!?]["”]?$/.test(t)) return { soft: true, msg: 'Look at the end. Finish with a period, ? or !' }; }
+    return ''; }
+  /* quote:true (KIT-WISHLIST line 27, kit-1, 2026-11-30): his own line of dialogue. A pair of quotation marks (" or “ ”) around ONLY the
+     spoken words, the comma, ! , ? or . INSIDE the closing mark, and a speaker tag (said, asked, whispered ...) OUTSIDE the marks.
+     "Tzvi said look at the duck." and “Look at the duck, said Tzvi.” get a tip, not a pass. Returns '' or the tip. */
+  var WR_TAG = 'said says asked asks whispered whispers shouted shouts called calls cried cries answered answers replied replies yelled yells told tells explained explains added adds laughed laughs exclaimed exclaims begged begs called sang sings screamed screams agreed agrees wondered wonders announced announces giggled giggles sighed sighs'.split(' ');
+  function wrQuote(full) { var t = S(full).replace(/[“”„‟″«»]/g, '"'), parts = t.split('"'), n = parts.length - 1;
+    var tagIn = function (x) { return wrWords(x).some(function (w) { return WR_TAG.indexOf(w) >= 0; }); };
+    if (!n) return 'Put quotation marks around the exact words he says.';
+    if (n % 2) return 'Look: quotation marks come in pairs. One is missing.';
+    var outside = parts.filter(function (x, i) { return i % 2 === 0; }).join(' '), inside = parts.filter(function (x, i) { return i % 2 === 1; });
+    if (inside.some(function (x) { return !wrWords(x).length; })) return 'Look: put the spoken words between the two marks.';
+    if (!tagIn(outside)) return inside.some(tagIn) ? 'Look: only the spoken words go inside the marks. Put who said it outside.' : 'Add who said it, outside the marks: said, asked, whispered...';
+    for (var i = 1; i < parts.length; i += 2) { var q = parts[i].replace(/\s+$/, ''), after = (parts[i + 1] || '').replace(/^\s+/, '');
+      if (!/[,.!?]$/.test(q)) return /^[,.!?]/.test(after) ? 'Look: the ' + ({ ',': 'comma', '.': 'period', '!': 'exclamation mark', '?': 'question mark' }[after.charAt(0)]) + ' goes inside the quotation marks.' : 'Look: end the spoken words with a comma, ! or ? before the closing mark.'; }
     return ''; }
   function wrQ(d, s) { return (s.selfOk ? 'Read both. Does yours tell every part?' + (/^(gist|summary)$/i.test(S(d.what)) ? ' No small steps?' : '') + ' Is it true to the story?' : 'Which part is missing from yours? Add it, then tap Check.'); }
   T.write = { check: true, selfCheck: true,
