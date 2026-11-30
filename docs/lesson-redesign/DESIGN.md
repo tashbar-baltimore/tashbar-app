@@ -144,7 +144,7 @@ For a new-shape lesson (has `hook`, `learn`, `play`), the build fails unless:
 - **hook**: a kind from the list, a short line (`t`, 12 words or fewer per sentence), a question with 2–4 guesses, and a `pay` line.
 - **learn**: 2–5 cards; at least half hands-on (`act` or `who`); every card has a key word (`*word*`); every sentence 10 words or fewer; exactly one `who` card.
 - **play**: 3–5 activities, 3+ kinds, no kind twice in a row, one mistake activity (`mis:true` or a mistake bin) in the first 3, no digit-typing tiles, every activity has a `say` of 12 words or fewer and a `how`.
-- **band**: song or move (K1, B23) · 2+ "tap the reason" (E45) · teach-it-back (M68).
+- **band**: song or move (K1, B23; Round 1 shape only: Round 2 lessons need none, master prompt 4.3 A8) · 2+ "tap the reason" (E45) · teach-it-back (M68).
 - **hook variety** (see above). **No word "bite".**
 - Old-shape lessons are checked by the old rules; `tests/quality-baseline.json` can still only shrink.
 
