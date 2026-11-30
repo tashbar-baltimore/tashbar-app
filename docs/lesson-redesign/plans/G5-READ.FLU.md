@@ -198,3 +198,27 @@ What was fixed (all in `src/U_G5_READ_FLU.html`):
 - **Not done: the voice activity on the whole screen (no reading panel).** Not done because it breaks the quality gate. Its `panel` rule fails any Try it with no `m` whose `story`/`q` has fewer than 8 words, so a voice activity with `q: ''` fails. Giving it an `m` would put a picture back in the panel. Every voice activity keeps its 8+-word panel line.
 
 Checks: the gate run on READ.FLU.L06 shows every activity ok and FAILS [] (no page errors). Played to mastered at 1366x768 and 390x844 with real pictures: all 6 reached mastered, 0 page errors. New pictures are in `docs/screens/G5-READ.FLU/r44/`.
+
+# Batch 3: READ.FLU.L06.16-.19
+**Check:** a Grade 5 boy builds the joke mountain of a funny letter and waits a beat before the surprise; fixes a two-voice script and coaches a partner; reads the clues that show a character's voice and keeps it; catches his own slips and fixes them. The reviewers' "same skeleton" list from round 3 was the brief: no lesson opens the same way, the read card is never in the same place with the same words, there are no emoji scene cards, voice is in 2 of 4 lessons, dictation in 2 of 4.
+
+| | **.16** Dear Science Museum | **.17** Fast and Slow | **.18** The New Partners | **.19** End of the Year |
+|---|---|---|---|---|
+| **Skill** | timing in a funny letter | partner reading, a poem for two voices | each voice shows who the boy is | self-correcting slips |
+| **What a fluent reader does** | finds the proud climb and the drop, waits a beat, says the joke plainly, short stops land hard | reads only his lines, comes in right away, joins on BOTH, lets the words set the voice | reads the clues (! and ? bursts, periods and pauses), keeps each voice the same, hears a voice change when the boy changes | asks "does it make sense?", goes back, fixes, rereads; a wrong-time word matters too |
+| **Style** | `levels` | `teachback` (coaching his cousin) | `story` (the science fair play) | `mission` (practice a letter for the class) |
+| **Hook** | `mystery`, no buttons, photo `core-c45-p-gadget` | `wouldyou`, 3 buttons, photo `core-c45-b1-ch3-leaves` | `notice`, no buttons, photo `core-c45-p-chess` | `whatswrong` (the only one in the unit), 3 buttons, photo `core-c45-b1-ch1-empty` |
+| **Learn** | drawn joke mountain (sukkah, worked example) · read 3 times · Who's right (laugh first or say it plainly) | read 3 times, the third only Yehuda's lines · timeline of the poem's story | read 3 times · tap the rushing lines, with the clue chart | Who's right (coal or coat) · read 3 times · timeline of the letter's story |
+| **Big moment** | `voice`: the proud lines, a beat, the flood | `edit`: fix three name tags in Refael's script | `voice`: Binyamin's calm lines | `edit`: fix Ovadia's three slips |
+| **Try it** | organizer (mountain, why) · voice (why) · dictation "Not a little. A lot." (why) | edit (why) · story map: the voice each line needs, with the "now calmer" twist (why) · sort, mistake (why) | dictation "Okay. Okay! Maybe we test." (why) · organizer compare: each boy at the start and at the fair (why) · voice (why) | edit (why) · write the "lord/loud" sentence fixed (why) · story map: look-alike slip, wrong-time slip, or not a slip (why) |
+| **Slot screens** | 1 | 2 | 2 | 1 |
+| **Real making (not write)** | organizer, dictation | timeline, story map | organizer, dictation | timeline, story map |
+| **Pictures ordered** | G5-READ.FLU-6 (opening), -7 (big moment) | -8, -9 | -10, -11 | -12, -13 |
+
+**Show me patch (.18):** its checks read passage `c45f_chess` ("The Chess Club": Mendy and Zeidy Yusupov), but the Grade 4 file `CoreDataC45H1.html` loads first with its own `c45f_chess` ("Binyamin's Hardest Game"), and the first one wins. The boy saw a passage with no Mendy in it, so all three checks were unfair. The unit file adds the Grade 5 passage as `c45f_chessclub` and points the three .18 checks at it; the shared files are unchanged. Checked in the browser: the Show me screens now show "The Chess Club (a play)" and the right answers are marked right. The other checks (.16, .17, .19) are fair as written; all 12 got real `HOW()` boxes (2-3 steps, a "Like this:" on other words, no answer option named).
+
+**Self-check, read aloud as a Grade 5 boy:** hard words are passage words he has just read (engineer, patient, temper, foolish, shrugged) or everyday (punchy, thoughtful, stage direction). Sentences 10 words or fewer, blocks 30 words or fewer (the gate's wordy and short pass). No Divine Name, no wrapper words.
+
+**Self-check, capped list:** no hop, order strip or tiles; organizer (as an activity) in .03, .16, .18: 3 of 13; "write" last in none; one "What's wrong?" opening (.19); guess-button hooks never two in a row (.15 yes, .16 no, .17 yes, .18 no, .19 yes); Who's right in .02, .04, .12, .16, .19 (never two in a row); mistake sorts in .01, .15, .17; voice in .16 and .18 only; dictation in .16 and .18 only; no emoji scene cards. Every first Try it kind differs from the lesson before, and no Try it order repeats in the unit.
+
+**Checks:** gate run on READ.FLU.L06: every activity ok, FAILS []. Played to mastered at 1366x768 and 390x844: all 4 mastered, 0 page errors. Sheets: `docs/screens/G5-READ.FLU/READ.FLU.L06.16-19-sheet-*.jpg`.
