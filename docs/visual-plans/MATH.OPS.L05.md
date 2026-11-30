@@ -9,4 +9,4 @@ Rules: `docs/VISUAL-SUPPORT.md`. Unit plan: `docs/lesson-redesign/plans/G4-MATH.
 | V3 | .05: boys in cars, drinks in packs, sandwiches in coolers (leftovers) | Rows of 4 boys show 6 full cars and 2 boys left; the frog hops by 8s and stops before 41 (5 full coolers, 1 left); a chain of the two steps of a plan | **HIGH** |
 
 Accuracy: every number checked by hand (157 ÷ 6 = 26 R1; 913 ÷ 7 = 130 R3; 744 ÷ 6 = 124; 832 ÷ 4 = 208; 1187 ÷ 8 = 148 R3; 26 ÷ 4 = 6 R2; 43 ÷ 8 = 5 R3; 6 × 12 − 58 = 14; 5 × 12 − 19 = 41; 41 ÷ 4 = 10 R1; 41 ÷ 8 = 5 R1).
-Waiting for the kit (not blocking): a "share" kind (place-value pieces shared into equal groups, with trading) and a long-division frame he writes in (KIT-WISHLIST 24, 25).
+Waiting for the kit (not blocking): a "share" kind (place-value pieces shared into equal groups, with trading) and a long-division frame he writes in (KIT-WISHLIST 25, 26).
