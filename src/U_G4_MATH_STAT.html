@@ -7,7 +7,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
   function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
 
-  var BOX2 = { kind:'line', title:'Stubs in the second box (inch)', cats:['2/8','3/8','4/8','5/8','6/8'], data:[1,2,4,2,1] };
+  var BOX2 = { kind:'line', title:'Stubs in the second box (inch)', cats:['4/8','5/8','6/8','7/8'], data:[1,4,2,2] };
 
   L('MATH.STAT.L05.01',{ style:'story', band:'E45', pic:'🕯️', today:'Build a line plot in eighths, then use it',
     why:'Measuring things? A line plot shows every length at once.',
@@ -16,40 +16,39 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       q:'How tall is the new candle?',
       pay:'Four 2/8s make *8/8*. That is one whole *inch*.' },
     learn:[
-      { t:'On a *line plot*, every stub gets one X. The *tallest stack* came most often.',
+      { t:'Each stub\'s length is a *measurement*. On a *line plot*, each gets one X.',
         m:{type:'graph', kind:'line', title:'Stubs in Saba\'s first box (inch)', cats:['1/8','2/8','3/8'], data:[2,4,2]},
         act:{type:'findall', q:'Netanel\'s list of the stubs', grid:['2/8','1/8','3/8','2/8','2/8','3/8','1/8','2/8'],
           find:'1/8', findSay:'stub that is 1/8 inch',
-          say:'Tap every stub on the list that is 1/8 inch.', how:['Read each length on the list.','Tap only the *1/8* ones.','Then look: how many Xs stand above 1/8?']} },
-      { who:{ q:'The *largest* stub is 3/8 inch. The smallest is 1/8 inch. What is the *difference*?',
-          o:[['Yehuda','3/8 − 1/8 = 2 inches'],['Ovadia','3/8 − 1/8 = 2/8 inch']], a:1,
-          why:'Eighths stay eighths. The *difference* is 2/8 inch.' } },
+          say:'Tap every stub on the list that is 1/8 inch.', how:['Read each length on the list.','Tap only the *1/8* ones.','Then look: how many Xs stand above 1/8? The tallest stack came most often.']} },
+      { who:{ q:'The longest stub is 3/8 inch. The shortest is 1/8 inch. Each has 2 Xs. What is the *difference* in length?',
+          o:[['Yehuda','2 Xs − 2 Xs = 0. Same length!'],['Ovadia','3/8 − 1/8 = 2/8 inch']], a:1,
+          why:'Subtract the *lengths*, not the Xs. The difference is 2/8.' } },
       { t:'Saba melts two *3/8* stubs. Shade them into one candle.',
         act:{type:'fbar', d:8, a:6, whole:'New candle (1 inch)', win:'Two 3/8s make 6/8 of an inch.',
           say:'Shade 3 eighths for each of the two stubs.', how:['One stub fills 3 parts.','Shade 3 parts, two times.']} },
       { t:'Past one inch? *8/8* is one whole inch.',
         m:{type:'scene', e:'🕯️🕯️🕯️', t:'5/8 + 5/8 + 5/8 = 15/8 inch'},
-        act:{type:'cloze', t:'15/8 inch = 1 inch and ___/8 more.', o:['7','5','15'], a:'7',
+        act:{type:'cloze', t:'15/8 inch = 1 ___/8 inch.', o:['7','5','15'], a:'7',
           say:'Fill in the eighths left after one whole inch.', how:['Take 8 eighths away for the whole inch.','Count the eighths that are left.']} } ],
     play:[
-      {type:'graph', kind:BOX2.kind, title:BOX2.title, cats:BOX2.cats, raw:['4/8','3/8','6/8','4/8','2/8','5/8','4/8','3/8','4/8','5/8'], source:'list',
+      {type:'graph', kind:BOX2.kind, title:BOX2.title, cats:BOX2.cats, raw:['5/8','4/8','7/8','5/8','6/8','5/8','7/8','6/8','5/8'], source:'list',
         story:'Netanel measures the stubs in Saba\'s second box.', say:'Put one X above each stub\'s length.',
         how:['Tap a length on the list to cross it off.','Count each length. Tap where its stack ends.'],
-        tell:{'2/8':'One stub is 2/8 inch.', '3/8':'Two stubs are 3/8 inch.', '4/8':'Four stubs are 4/8 inch.', '5/8':'Two stubs are 5/8 inch.', '6/8':'One stub is 6/8 inch.'},
-        why:{q:'Why is the 4/8 stack the tallest?', o:['4/8 came the most times','4/8 is the longest stub','4/8 is the biggest fraction'], a:'4/8 came the most times'}},
+        tell:{'4/8':'One stub is 4/8 inch.', '5/8':'Four stubs are 5/8 inch.', '6/8':'Two stubs are 6/8 inch.', '7/8':'Two stubs are 7/8 inch.'},
+        why:{q:'Why is the 5/8 stack the tallest?', o:['5/8 came the most times','5/8 is the longest stub','5/8 is the biggest number'], a:'5/8 came the most times'}},
       {type:'write', q:'What is the difference between the longest stub and the shortest?', m:{type:'graph', kind:BOX2.kind, title:BOX2.title, cats:BOX2.cats, data:BOX2.data},
-        keys:[{w:['4/8','four eighths','4 eighths','4 8ths','four 8ths','2/4','1/2','half','one half'], tip:'Find the longest and the shortest length. Subtract them.'},
-              {w:['longer','more','taller','bigger','difference','apart'], tip:'Tell how much longer it is.'}],
-        traps:[{w:['4/8 is the longest','4/8 is longest','4/8 stub is the longest','3 more','three more'], tip:'Look at the lengths under the Xs. The longest stub is 6/8.'}],
-        min:3, max:15, model:'The longest stub is 4/8 inch longer.',
+        keys:[{w:['3/8','three eighths'], tip:'Find the longest and the shortest length. Subtract them.'}],
+        traps:[{w:['3 more','three more','more stubs','more xs','stack'], tip:'Look at the lengths under the Xs, not the Xs.'}],
+        min:3, max:15, model:'The longest stub is 3/8 inch longer than the shortest.',
         say:'Write the difference in a sentence for Saba.', how:['Find the longest length and the shortest length.','Subtract the lengths, not the Xs.']},
       {type:'tiles', m:{type:'graph', kind:BOX2.kind, title:BOX2.title, cats:BOX2.cats, data:BOX2.data},
-        story:'Netanel joins the two 5/8 stubs into one candle.', find:'What is the *total* height?',
-        w:['5/8 + 5/8','= 10/8','= 1 2/8 inches'], extra:['= 10/16','= 2 inches'],
+        story:'Netanel joins the two 7/8 stubs into one candle.', find:'What is the *total* height?',
+        w:['7/8 + 7/8','= 14/8'], extra:['= 14/16','= 2 inches','7/8 × 8'],
         say:'Join the two stubs\' lengths, step by step.',
-        how:['Count the Xs above 5/8.','Add 5/8 once for each X.','Eighths stay eighths. 8/8 is one inch.'],
-        why:{q:'Why is it 10/8, not 10/16?', o:['The pieces are still eighths','Add the bottoms too','There are 16 stubs'], a:'The pieces are still eighths'}} ],
-    done:'Every *measurement* gets one X. Add and subtract the *lengths*, not the Xs.' });
+        how:['Count the Xs above 7/8.','Add 7/8 once for each X.','Eighths stay eighths.'],
+        why:{q:'Why is it 14/8, not 14/16?', o:['The pieces are still eighths','Add the bottoms too','There are 16 stubs'], a:'The pieces are still eighths'}} ],
+    done:'Count the Xs for how many. Use the *lengths* to add and subtract.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>

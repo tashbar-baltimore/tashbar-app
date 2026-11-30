@@ -5,7 +5,7 @@
 
 ## Read this first
 - One lesson: `MATH.STAT.L05.01` in its own unit file `src/U_G4_MATH_STAT.html` (`L()`), which replaces the Round 1 version in `src/OneBiteDataMath2.html`. Not on the quality baseline.
-- **Check questions** come from the generator in `packs/MathMore.html` ('MATH.STAT.L05.01', 4 branches). Every branch writes a line plot of 4 lengths in eighths, next to each other (st/8 to st+3/8), 1-5 Xs each, about bean sprouts, rainfall, ribbon scraps or crayon pieces: (0) how many measured v/8 (type a number); (1) largest minus smallest (type a fraction; always 3/8); (2) the total of all the v/8 measurements together (type n × v/8, often past 1, e.g. 15/8); (3) which length happened most often (tap; ties are re-drawn). All fair: one answer, a typed fraction is read as its value (15/8 and 1 7/8 both count), nothing printed. The lesson teaches each without its numbers or its setting.
+- **Check questions** come from the generator in `packs/MathMore.html` ('MATH.STAT.L05.01', 4 branches). Every branch writes a line plot of 4 lengths in eighths, next to each other (st/8 to st+3/8), 1-5 Xs each, about bean sprouts, rainfall, ribbon scraps or crayon pieces: (0) how many measured v/8 (type a number); (1) largest minus smallest (type a fraction; it was always 3/8, see the check fix below); (2) the total of all the v/8 measurements together (type n × v/8, often past 1, e.g. 15/8); (3) which length happened most often (tap; ties are re-drawn). All fair: one answer, a typed fraction is read as its value (15/8 and 1 7/8 both count), nothing printed. The lesson teaches each without its numbers or its setting.
 - **Kit:** graph (line), fbar, write, findall, tiles: all DONE. No kind twice. New kit kinds used: graph, fbar, write (PATTERNS "reach for": write, graph, fbar).
 
 ## The plan
@@ -41,3 +41,21 @@ No hop, no order strip, tiles once, no sort or match, no storymap or barmodel. H
 
 ## Visual support
 The line plot itself is the picture: he builds it from a list (Try 1) and reads it on every later screen; the fbar shows the stubs joined into one inch.
+
+## As built (after reviews)
+The table above is the first plan. What changed in the build, and why:
+- Learn 1: the findall asks for the 1/8 stubs (not the tallest stack), and the card teaches the check's words *measurement* and *line plot*.
+- Who's right: Yehuda subtracts the Xs ("2 Xs − 2 Xs = 0. Same length!"), Ovadia the lengths (2/8). Why: "Subtract the *lengths*, not the Xs."
+- Learn 3 (fbar): two 3/8 stubs = 6/8 (a new case, not the hook's answer again). Learn 4: a cloze, 15/8 = 1 7/8 inch (past one whole, the mixed number the check accepts).
+- Second box: 4/8: 1, 5/8: 4, 6/8: 2, 7/8: 2. The spread (3/8) is not a mark on the line, so a sentence about the 4/8 stack cannot pass the write by accident. Try order: graph, write (the difference), tiles (the two 7/8 stubs: 7/8 + 7/8 = 14/8; two slots, so they cannot go another way).
+- Done: "Count the Xs for how many. Use the *lengths* to add and subtract."
+
+## Check fix (its own pull request, #826)
+The generator wrote the plot as one long sentence ("2/8: XXXXX, ...") that pushed the answer box below the fold, its "How to do it" nearly gave the answer, and "largest minus smallest" was always 3/8. Now: the plot is rows of ✖️ in the picture, the questions are short, the help shows the way, and 3-5 lengths make the spread 2/8, 3/8 or 4/8.
+
+## Lesson review round 1 (fresh agent) and the bored-boy test
+Scores 3-5, every key right. Fixed: the write accepted "4/8 is the longest ... 2/8 longer" (the mode mistake); the fbar repeated the hook's 8/8; "Saba melts ... into one candle" 3 times; "4/8 is in the middle" was a true wrong reason; the check's words were never taught.
+Bored-boy (against G2/G3 math lessons): the same Who's-right trick as G3-MATH.STAT, lettered find tiles, "Build ..." strips, "Each X is one ..." rhythm, writing always last, the Show me wall of text. Fixed: no letters on the find tiles, "Join" not "Build", new card lines, the write moved to Try 2, the check fix. Kept: the line plot he builds (the skill itself), the player's frame, reward pop-ups (not lesson data).
+
+## Lesson review round 2 (a new fresh agent)
+Correct and clear 2 (no wrong key; the write and the tiles), the rest 3-5. Fixed: the write's answer 4/8 was also a mark on the line (new data, spread 3/8); one key only, with traps for "3 more", "more stubs", "stack"; tiles cut to two slots (1 2/8 = 10/8 could go either way); the Who's right back on Xs vs lengths (the heart of the spread question); the check never shows an empty row. Kit limit noted: the write kind refuses "eighths" as "not a real word" (5 consonants in a row), so "3 eighths" must be typed as 3/8.
