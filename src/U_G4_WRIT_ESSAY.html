@@ -28,8 +28,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['P comes first: the idea.', 'O is notes. W is the writing.'] } },
       { t: 'The *W-W-W* notes answer six questions. Who? When and where? What does he want?',
         act: { type: 'storymap', q: 'Shmuel\'s notes',
-          slots: ['Who, when, where', 'What he wants', 'What happens', 'How it ends', 'How he feels'],
-          cards: ['Shmuel, on the bus, Monday', 'his siddur back', 'it slides under a seat', 'the driver finds it', 'worried, then glad'], extra: ['he likes pizza'],
+          slots: ['Who, when, where', 'What he wants', 'What happens', 'How it ends'],
+          cards: ['Shmuel, on the bus, Monday', 'his siddur back', 'it slides under a seat', 'the driver finds it'], extra: ['he likes pizza'],
           say: 'Put each of Shmuel\'s notes in its box.',
           how: ['Read the box name. Find the note that answers it.', 'One note is not part of the story.'] } },
       { who: { q: 'Note: "worried, then glad." Which W question does it answer?', o: [['Ari', 'What happens?'], ['Eli', 'How does he feel?']], a: 1,
@@ -37,9 +37,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     ],
     play: [
       { type: 'order', q: 'Gavriel plans a story about a snow day. Put his notes in W-W-W order.',
-        steps: ['Gavriel and his brother, home, a snowy Sunday', 'They want to build a snowman', 'The snow is too soft', 'They make a snow fort instead', 'disappointed, then proud'], extra: [],
+        steps: ['Gavriel and his brother, home, a snowy Sunday', 'They want to build a snowman', 'The snow is too soft', 'They make a snow fort instead'], extra: [],
         say: 'Put Gavriel\'s notes in W-W-W order.',
-        how: ['Who, when and where come first.', 'How he feels comes last.'],
+        how: ['Who, when and where come first.', 'How it ends comes last.'],
         why: { q: 'Why does "Who, when, where" come first?', o: ['The reader must meet him first', 'It is the longest note', 'It sounds best'], a: 'The reader must meet him first' } },
       { type: 'write', q: 'Shmuel\'s first line is "Shmuel lost his siddur." Say more: add where or when, and how he felt.', what: 'sentence', start: 'Shmuel lost his siddur',
         keys: [{ w: ['bus', 'seat', 'Monday', 'morning', 'school', 'way', 'ride', 'yeshiva', 'today', 'yesterday'], tip: 'Add where or when: on the bus, on Monday ...' }, { w: ['worried', 'scared', 'sad', 'upset', 'nervous', 'afraid', 'felt', 'feel', 'frightened', 'unhappy'], tip: 'Add how he felt.' }],
@@ -67,7 +67,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'Both are fine! An *opinion* needs *reasons*. TREE helps.' },
     learn: [
       { t: '*TREE*: Topic sentence, Reasons, Explain, Ending. The reasons hold up the topic.',
-        act: { type: 'organizer', shape: 'web', center: 'Our class needs a bike rack.',
+        act: { type: 'organizer', shape: 'web', center: 'Our class needs a bike rack.', hub: 'Topic sentence', slots: ['Reason', 'Reason', 'Reason'],
           cards: ['Many boys ride bikes to school.', 'Bikes lie on the grass now.', 'A rack keeps bikes safe.'], extra: ['Red bikes are the best.'],
           say: 'Put each reason around Yehuda\'s topic sentence.',
           how: ['A reason tells why we need it.', 'One card is not a reason.'] } },
@@ -111,12 +111,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: [['The fire truck', 0], ['It holds 500 gallons of water', 1], ['The fire pole', 0], ['They slide down in 5 seconds', 1]],
           say: 'Sort Natan\'s notes: important idea or detail.',
           how: ['A big part of the station: important idea.', 'A number or fact about it: detail.'] } },
-      { t: '*TIDE*: Topic, Important ideas, Details, Ending.',
-        m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Topic', 'Important idea', 'Detail', 'Ending'], cards: ['A fire station is ready in seconds.', 'The fire pole', 'They slide down in 5 seconds.', 'Now you know how they get ready.'] } }
+      { t: '*TIDE*: Topic sentence, Important ideas, Details, Ending.',
+        m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Topic sentence', 'Important idea', 'Detail', 'Ending'], cards: ['A fire station is ready in seconds.', 'The fire pole', 'They slide down in 5 seconds.', 'Now you know how they get ready.'] } }
     ],
     play: [
       { type: 'storymap', q: 'Natan plans the part about the fire truck.',
-        slots: ['Topic', 'Important idea', 'Detail', 'Ending'], cards: ['A fire station has the tools to fight fires.', 'The fire truck', 'It carries a long ladder.', 'That is how the station fights fires.'], extra: ['I like the color red.'],
+        slots: ['Topic sentence', 'Important idea', 'Detail', 'Ending'], cards: ['A fire station has the tools to fight fires.', 'The fire truck', 'It carries a long ladder.', 'That is how the station fights fires.'], extra: ['I like the color red.'],
         say: 'Put Natan\'s notes in his TIDE plan.',
         how: ['The topic tells what the piece is about.', 'A detail tells more about the important idea.'],
         why: { q: 'Why is "It carries a long ladder." a detail?', o: ['It tells more about the truck', 'It names the whole piece', 'It ends the piece'], a: 'It tells more about the truck' } },
