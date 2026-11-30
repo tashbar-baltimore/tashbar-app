@@ -71,7 +71,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     hook: { kind: 'notice',
       m: { type: 'photo', id: 'r1-bakery-matzah-boys', file: 'r1-bakery-matzah-boys.webp', w: 1100, h: 619, alt: 'Boys rolling round matzos at a floured table in a matzah bakery' },
       t: 'At the matzah bakery, Chaim rolled 2 matzos. Nissim rolled 6.',
-      q: 'How many of Chaim\'s 2 fit in Nissim\'s 6?',
+      q: 'How many 2s make Nissim\'s 6?',
       pay: 'Each pair is Chaim\'s 2. *3* pairs: 6 is *3 times as many* as 2.' },
     learn: [
       { t: '*Times as many* means copies of the small amount. Gedalya has 4 copies of Refael\'s 2.',
@@ -89,22 +89,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Find Ezra\'s amount first.', 'More means take away Dovid\'s amount.'] } }
     ],
     play: [
-      { type: 'graph', kind: 'bar', title: 'Trays baked', q: 'The bakery\'s week. Monday: 20 trays. Tuesday: 4 times as many as Monday. Wednesday: 30 more than Monday.',
-        cats: ['Monday', 'Tuesday', 'Wednesday'], data: [20, 80, 50], scale: 10, max: 80, source: 'none', show: [0], label: 'trays',
-        say: 'Work out each day. Then build its bar.',
-        how: ['Times as many: copies of Monday\'s 20.', 'More than: add to Monday\'s 20.', 'Like this: 2 times as many as 30 is 60; 10 more than 30 is 40.'],
-        why: { q: 'Why is Tuesday\'s bar so much taller than Wednesday\'s?', o: ['4 copies of 20 is more than 20 plus 30', 'Tuesday comes before Wednesday', 'Tuesday has a longer name'], a: '4 copies of 20 is more than 20 plus 30' } },
+      { type: 'graph', kind: 'bar', title: 'Trays baked', q: 'The bakery\'s week. Monday: 20 trays. Tuesday: 4 times Monday. Wednesday: 30 more than Monday. Tuesday was 2 times Thursday.',
+        cats: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], data: [20, 80, 50, 40], scale: 10, max: 80, source: 'none', show: [0], label: 'trays',
+        say: 'Work out each day from the clues. Then build its bar.',
+        how: ['Times: copies, so multiply. More than: add.', 'Thursday: Tuesday is 2 copies of it, so divide.', 'Like this: 60 is 3 times 20, so 20 is 60 divided by 3.'],
+        why: { q: 'How did you find Thursday?', o: ['Tuesday\'s 80 is 2 copies of it: 80 divided by 2', 'Tuesday\'s 80 minus 2', 'Monday\'s 20 times 2'], a: 'Tuesday\'s 80 is 2 copies of it: 80 divided by 2' } },
       { type: 'write', q: 'At the bakery, Eli packed 30 matzos. Zev packed 5.', find: 'Eli packed how many times as many as Zev?', what: 'answer',
         keys: [{ w: ['6', 'six', '6x'], tip: 'Divide 30 by 5.' }, { w: ['times', '6x'], tip: 'Use the words times as many.' }],
-        traps: [{ w: ['Zev packed 6', 'Zev has 6', 'Zev 6 times', 'Zev packed six', 'Zev has six'], tip: 'Eli packed more. Start with Eli.' }],
+        traps: [{ w: ['Zev packed 6', 'Zev has 6', 'Zev 6 times', 'Zev packed six', 'Zev has six'], tip: 'Eli packed more. Start with Eli.' }, { w: ['fewer', 'less'], tip: 'Eli packed MORE than Zev. Say times as many.' }],
         min: 5, max: 16, model: 'Eli packed 6 times as many matzos as Zev.',
         say: 'Write how many times as many matzos Eli packed.',
         how: ['Divide the big amount by the small one.', 'Start with Eli: he packed more.'] },
-      { type: 'edit', mis: true, q: 'Gedalya wrote a note about the bakery. One number in it is wrong.', t: 'Yehuda rolled 6 matzos. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
-        fix: [{ at: '9', to: '18', o: ['3', '12'], why: 'Times as many: 3 copies of 6 make 18.' }],
+      { type: 'edit', mis: true, q: 'True facts: Yehuda rolled 6. Tzvi rolled 3 times as many. Fix Gedalya\'s note.', t: 'Yehuda rolled 6 matzos. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
+        fix: [{ at: '9', to: '18', o: ['3', '12'], why: 'Times as many means 6 + 6 + 6.' }],
         say: 'Fix the wrong number in the bakery note.',
-        how: ['Read each number in the note.', 'How many copies of 6?'],
-        why: { q: 'Why is 18 right?', o: ['3 copies of 6 make 18', '18 is bigger than 9', '6 + 3 = 18'], a: '3 copies of 6 make 18' } }
+        how: ['Check the last number against the true facts.', 'Like this: 2 times as many as 5 is 5 + 5 = 10, not 7.'],
+        why: { q: 'Where did Gedalya\'s 9 come from?', o: ['He added 6 + 3 instead of making 3 copies', 'He counted Yehuda\'s matzos wrong', 'He divided 18 by 2'], a: 'He added 6 + 3 instead of making 3 copies' } }
     ],
     done: 'Nissim\'s 6 is 3 copies of Chaim\'s 2. That is *times as many*.'
   });
