@@ -137,7 +137,7 @@ module.exports = async function (pg, shots) {
       if (!(window.OB && OB.model && /ckg-c/.test(OB.model(m)))) out.bad.push('graph: the ' + kd + ' picture did not draw on a learn card'); });
     if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
     if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
-    /* the number line (KIT-WISHLIST line 20): bad data refused and named; no answer printed; marks found exactly; each miss teaches */
+    /* the number line (KIT-WISHLIST line 21): bad data refused and named; no answer printed; marks found exactly; each miss teaches */
     [{ type: 'numberline', from: 0, to: 1, step: '1/4' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/3'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1'] },
      { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['5/4'] }, { type: 'numberline', from: 0, to: 2, step: '1/4', pts: ['1'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/2'], show: ['1/2'] },
      { type: 'numberline', from: 0, to: 1, step: '0.01', pts: ['0.5'] }, { type: 'numberline', from: 1, to: 0, step: '1/4', pts: ['1/2'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', d: 4, pts: ['1/2'] },

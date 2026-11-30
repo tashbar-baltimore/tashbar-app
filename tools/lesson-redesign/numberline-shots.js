@@ -1,4 +1,4 @@
-/* Pictures of the number line activity (src/CoreKitActs.html, KIT-WISHLIST line 20) as a made-up TEST- boy, in the real lesson player.
+/* Pictures of the number line activity (src/CoreKitActs.html, KIT-WISHLIST line 21) as a made-up TEST- boy, in the real lesson player.
    node tools/lesson-redesign/numberline-shots.js OUTDIR   [W=1366 H=768]
    1. MATH.FRAC.L05.04 Try it 4: Avi's 80/100 and Yehuda's 0.8 on a line of tenths (a real tap on the line, a real drag, a wrong try, then compare: =).
    2. A fraction line he cuts into fourths first, then places 3/4 (shown as "Do it with me").
