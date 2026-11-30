@@ -115,7 +115,7 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 .shp-chips{display:flex;flex-wrap:wrap;gap:8px}
 .shp-chips .tlk[aria-pressed="true"]{outline:3px solid #E9C46A;outline-offset:1px}
 .shp-stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.shp-stamp{display:grid;justify-items:center;gap:4px;text-align:center;padding:10px 6px;border-radius:14px;border:3px dashed #CBD5E1;font-size:12px;font-weight:700;color:#94A3B8;min-height:88px;background:rgba(255,255,255,.6)}
+.shp-stamp{display:grid;justify-items:center;gap:4px;text-align:center;padding:10px 6px;border-radius:14px;border:3px dashed #CBD5E1;font-size:16px;font-weight:700;color:#94A3B8;min-height:88px;background:rgba(255,255,255,.6)}
 .shp-stamp .e{font-size:28px;filter:grayscale(1);opacity:.4}
 .shp-stamp.on{border:3px solid var(--sc,#4338CA);color:#1E1B4B;background:#FFFDF5;transform:rotate(-3deg)}.shp-stamp.on .e{filter:none;opacity:1}
 .shp-land{border-left:6px solid var(--lc,#4338CA)}
@@ -351,7 +351,7 @@ function taryagHTML(){ const T=TRY(); if(!T) return card('<p class="shp-none">Ta
  return hero+worldsH+sec('World '+w+': '+esc(W[1]),pill('subj','Sefer '+W[0]))+room+cards; }
 function tqPop(id){ const T=TRY(); if(!T) return; const c=T.cards[id]||{}, b=BANK_ALL[id]||{}, peg=b.peg||{}, ok=done(id);
  const body=c.kind==='open'?`<p>${esc(b.op||'')}</p>${c.card?`<p class="shp-none">${esc(c.card)}</p>`:''}${TQP.map(p=>`<p><b>${esc(p[0]+' '+p[1])}:</b> ${esc(p[2])}</p>`).join('')}`
-  :`${c.card?`<p class="shp-none">${esc(c.card)}</p>`:''}${c.pasuk?`<div class="shp-pas" lang="he">${esc(c.pasuk)}<div class="shp-none" style="direction:ltr;text-align:left;font-size:14px">${esc(c.src||'')}</div></div>`:''}${c.key?`<p>Key word: <b class="shp-he" lang="he">${esc(c.key)}</b> = "${esc(c.keyen||'')}"</p>`:''}${c.hook?`<p><b>The story:</b> ${esc(c.hook)}${c.hooksrc?` <small>(${esc(c.hooksrc)})</small>`:''}</p>`:''}${peg.show?`<p><b>Peg:</b> ${esc(peg.show)}. ${esc(peg.say||'')}</p>`:''}${c.live?`<p><b>Live it:</b> ${esc(c.live)}</p>`:''}${c.table?`<p><b>Shabbos table:</b> ${esc(c.table)}</p>`:''}`;
+  :`${c.card?`<p class="shp-none">${esc(c.card)}</p>`:''}${c.pasuk?`<div class="shp-pas" lang="he">${esc(c.pasuk)}<div class="shp-none" style="direction:ltr;text-align:left;font-size:16px">${esc(c.src||'')}</div></div>`:''}${c.key?`<p>Key word: <b class="shp-he" lang="he">${esc(c.key)}</b> = "${esc(c.keyen||'')}"</p>`:''}${c.hook?`<p><b>The story:</b> ${esc(c.hook)}${c.hooksrc?` <small>(${esc(c.hooksrc)})</small>`:''}</p>`:''}${peg.show?`<p><b>Peg:</b> ${esc(peg.show)}. ${esc(peg.say||'')}</p>`:''}${c.live?`<p><b>Live it:</b> ${esc(c.live)}</p>`:''}${c.table?`<p><b>Shabbos table:</b> ${esc(c.table)}</p>`:''}`;
  K.pop({id:'passport-tq',world:'k',title:short(nm(id)[0]),icon:'✋',body:`<div class="shp-pv">${body}${ok?pill('prog','✓ Mastered'):''}<div class="shp-row">${Q().main(ok?'Review':'Learn it','data-shp="play" data-id="'+esc(id)+'"')}</div></div>`}); }
 function scrollHTML(){ const L=torahAll(), sk=(st()&&st().skills)||{}, first=String((st()&&st().name)||'').split(' ')[0];
  const day=t=>{ try{ return t?new Date(Number(t)).toLocaleDateString([],{month:'short',day:'numeric'}):''; }catch(e){ return ''; } };
