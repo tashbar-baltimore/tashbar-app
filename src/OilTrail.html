@@ -913,7 +913,7 @@ function inSeason() {
 function boughtTrail() { try { return typeof window.tlStoreTrailOn === 'function' && window.tlStoreTrailOn(); } catch (e) { return false; } }
 function boughtTap() { try { return typeof window.tlTapStyle === 'function' && !!window.tlTapStyle(); } catch (e) { return false; } }
 function signedIn() { try { return typeof A !== 'undefined' && A && A.st && A.view !== 'signin'; } catch (e) { return false; } }
-window.tlOilOn = function () { return window.TL_OIL_OFF !== true && signedIn() && inSeason() && !boughtTrail(); };
+window.tlOilOn = function () { return window.TL_OIL_OFF !== true && !(typeof window.tlFxOff === 'function' && window.tlFxOff()) && signedIn() && inSeason() && !boughtTrail(); };
 /* HomePlus asks this before its free tap splash: the olive is the free tap during the oil season (a bought tap blast still wins) */
 window.tlOilTapOn = function () { return window.tlOilOn() && !boughtTap(); };
 
