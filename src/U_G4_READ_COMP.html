@@ -474,7 +474,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play:[
       {type:'storymap', story:SIDDUR.join(' '), q:'Main events or small details?', slots:['Problem','How it ended'],
         cards:['Yosef could not find his siddur.','Reb Leib had it in the lost-and-found.'], extra:['His name was inside.','He looked under his bed.'],
-        say:'Put the three main events in place.', how:['The problem is what went wrong.','The end is how it was fixed.','Where he looked is a small detail.']},
+        say:'Put the two main events in place. Leave out details.', how:['The problem is what went wrong.','The end is how it was fixed.','Where he looked is a small detail.']},
       {type:'combine', story:SIDDUR.join(' '), q:'Two main events, one summary', a:'Yosef lost his siddur.', b:'Reb Leib found it in the lost-and-found.', o:['but','because','so'], j:'but',
         say:'Join the two main events into one summary.', how:['First the problem.','Then the turn: what fixed it.'],
         why:{q:'Why leave out "He looked under his bed"?', o:['It is a small detail','It is not true','It is the end'], a:'It is a small detail'}},
