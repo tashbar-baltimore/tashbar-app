@@ -15,92 +15,93 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var PIC = { 'SCI.LAND.L06.01': ['🌊', '🌊', '🧂'], 'SCI.LAND.L06.02': ['🌊', '🧊', '💧'], 'SCI.LAND.L06.03': ['🌧️', '💧', '🕳️'], 'SCI.LAND.L06.04': ['🌳', '📜', '🍎'] };
   function HOW2(id, q) { var o = {}, i = 0; for (var k in q) { o[k] = q[k]; o[k + ' || ' + PIC[id][i++]] = q[k]; } HOW(id, o); }
 
-  /* .01 The ocean: discover, Nosson's flight to Eretz Yisroel. Big moment: real photos from the shore down to the dark deep. */
+  /* .01 The ocean: case, Nosson's flight over the sea (clues: how much, how deep, how salty). Big moments: real photos from the shore
+     to the dark deep, then Everest dropped into the trench as a bar model. */
   L('SCI.LAND.L06.01', {
-    band: 'E45', style: 'discover', today: 'How big, how deep and how salty the ocean is',
+    band: 'E45', style: 'case', today: 'How big, how deep and how salty the ocean is',
     hook: { kind: 'notice', pic: '🌊', m: { type: 'photo', id: 'open-sea-waves', file: 'open-sea-waves.webp', w: 1100, h: 726, alt: 'The open sea with waves, stretching far away' },
       t: 'Nosson flies to Eretz Yisroel. For hours, he sees only blue.',
       q: 'Is the whole world water?',
-      pay: 'Almost! About *7 of every 10* parts are ocean. And it is deep and salty.' },
+      pay: 'Not all, but most: about *7 of every 10* parts are ocean.' },
     learn: [
-      { t: 'Read Nosson’s book about the *world ocean*.',
-        act: { type: 'read', text: 'S.LAND5.01', say: 'Open the book. Read about the world ocean.', how: ['Read every page.', 'Tap a blue word to see what it means.'] } },
       { t: '*7 of every 10* parts of the earth are *ocean*.',
         act: { type: 'fbar', cut: 10, a: 7, whole: 'The earth', say: 'Cut the earth into 10 parts. Shade the 7 ocean parts.',
           how: ['Tap until the bar has 10 equal parts.', 'Then shade one part for each ocean part.'] } },
+      { t: 'Nosson’s book tells how *deep* the ocean goes.',
+        act: { type: 'read', text: 'S.LAND5.01', say: 'Read the ocean book. Look for its deepest place.', how: ['Read every page.', 'Tap a blue word to see what it means.'] } },
       { t: 'Sea water is *salty*: two big spoonfuls in a liter.', m: { type: 'photo', id: 'salt-crystals', cap: 'Salt crystals, very close up' } }
     ],
     play: [
       { type: 'sequence', q: 'Abba tells Nosson what lies under the plane. The sea gets deeper and darker.',
         steps: [
           { pic: 'sandy-beach-and-sea', cap: 'The beach: wade right in', why: 'Near the shore, the water is shallow.' },
-          { pic: 'coral-reef-with-fish', cap: 'A coral reef in sunny water', why: 'Reefs grow where sunlight reaches the bottom.' },
-          { pic: 'humpback-whale-breaching', cap: 'Where whales dive to hunt', why: 'Whales dive deeper, where it is almost dark.' },
-          { pic: 'anglerfish-drawing', cap: 'The deepest dark: no sunlight', why: 'The deepest water is pitch dark and icy cold.' }],
+          { pic: 'coral-reef-with-fish', cap: 'A bright coral reef', why: 'Reefs grow where light reaches the sea floor.' },
+          { pic: 'humpback-whale-breaching', cap: 'Open sea: whales dive down here', why: 'Far from shore, whales dive deep to hunt.' },
+          { pic: 'anglerfish-drawing', cap: 'The deepest, coldest place', why: 'At the very bottom, fish make their own light.' }],
         words: ['Shallow', 'Deeper', 'Deeper still', 'Deepest'],
         say: 'Put the pictures in order, from the shore down.',
-        how: ['Start at the beach, where you can wade.', 'Ask: does sunlight still reach here?'],
-        why: { q: 'Why is the deep ocean dark?', o: ['Sunlight cannot reach that far down', 'The water there is black', 'Big fish block the light'], a: 'Sunlight cannot reach that far down' } },
-      { type: 'numberline', from: 0, to: 12, step: 1, pts: ['9', '11'], names: ['Everest', 'The trench'], then: 'compare',
-        q: 'Mount Everest is about 9 km tall. The deepest trench is about 11 km deep.',
-        say: 'Put Everest and the trench on the line. Then compare.',
-        how: ['Each space is 1 km. Count from 0.', 'On a number line, the one further right is more.'],
-        why: { q: 'Drop Everest into the trench. What happens?', o: ['Its top is still under water', 'Its top sticks out of the sea', 'It fills the trench to the top'], a: 'Its top is still under water' } },
+        how: ['Start at the beach, where you can wade.', 'Ask: which place is farthest down?'],
+        why: { q: 'Why is the deep ocean dark?', o: ['Sunlight cannot reach that far down', 'The water down there is dirty', 'The sea floor is painted black'], a: 'Sunlight cannot reach that far down' } },
+      { type: 'barmodel', story: 'Mount Everest is about 9 km tall. The deepest trench is about 11 km deep. Nosson drops Everest into the trench. How far under the water is its top?',
+        shape: 'compare', vals: { big: 11, small: 9 }, ask: 'diff', unit: 'km', names: { big: 'Trench', small: 'Everest' },
+        say: 'Build the bar model. Find how far under the top is.',
+        how: ['One bar is the trench. One bar is Everest.', 'The gap at the end is the water over its top.'],
+        why: { q: 'What does this tell Nosson about the ocean?', o: ['It is deeper than the tallest mountain is tall', 'It is as deep as a lake', 'Mountains are taller than any sea is deep'], a: 'It is deeper than the tallest mountain is tall' } },
       { type: 'organizer', shape: 'chain', join: 'so', q: 'Sailors far out at sea get thirsty. Why can they not drink the sea?',
         cards: ['Rivers carry bits of salt out of rocks.', 'The salt stays in the sea.', 'Sea water is far too salty to drink.'],
         extra: ['Cold sea water is safe to drink.'],
         tell: { 'Cold sea water is safe to drink.': 'Cold or warm, the salt is still in it.' },
-        say: 'Build the chain from the rocks to the salty sea.',
+        say: 'Put each cause in its box, from start to end.',
         how: ['Start where the salt comes from.', 'Then tell where the salt stays.'],
-        why: { q: 'What would sea water do to a thirsty sailor?', o: ['Make him even more thirsty', 'Fill him up for a day', 'Keep him warm'], a: 'Make him even more thirsty' } }
+        why: { q: 'What would sea water do to a thirsty sailor?', o: ['Make him even more thirsty', 'Be safe once it is cold', 'Be safe once it is boiled'], a: 'Make him even more thirsty' } }
     ],
     done: 'The ocean is *wide*, about *11 km* deep at most, and too *salty* to drink.'
   });
 
-  /* .02 Fresh water: build, Mr. Halpern's 100 cups. Big moment: the bar model of the earth's water, then the cups of ice. */
+  /* .02 Fresh water: workshop, Mr. Halpern's 100 cups; he fixes a class poster. Big moment: the poster edit, every fix from memory. */
   L('SCI.LAND.L06.02', {
-    band: 'E45', style: 'build', today: 'Why so little of the earth’s water is fresh',
+    band: 'E45', style: 'workshop', today: 'Why so little of the earth’s water is fresh',
     hook: { kind: 'guess', pic: '🥛', m: { type: 'photo', id: 'glass-of-water', file: 'glass-of-water.webp', w: 960, h: 1335, alt: 'A tall clear glass half full of water on a wooden table' },
       t: 'Mr. Halpern fills 100 cups: all the earth’s water.',
       q: 'How many cups can people easily use?', o: ['About 50 cups', 'About 10 cups', 'About 1 cup'],
       pay: 'Just about *1 cup*! 97 cups are salty. 2 are frozen.' },
     learn: [
       { t: 'Read about Mr. Halpern’s *100 cups*.',
-        act: { type: 'read', text: 'S.LAND5.02', say: 'Open the book. Read where our water comes from.', how: ['Read every page.', 'Tap a blue word to see what it means.'] } },
+        act: { type: 'read', text: 'S.LAND5.02', say: 'Read Mr. Halpern’s lesson. Count where his cups go.', how: ['Read every page.', 'Tap a blue word to see what it means.'] } },
       { t: 'Rain is *fresh*, though it starts in the salty sea.',
         act: { type: 'storymap', q: 'The sun warms the salty sea. Where does the salt go?', slots: ['First', 'Then', 'So'],
           cards: ['The sun warms the sea.', 'Water rises as vapor. The salt stays.', 'Clouds rain fresh water.'],
           extra: ['The clouds wash out the salt.'],
           tell: { 'The clouds wash out the salt.': 'The salt never rose into the clouds. It stayed in the sea.' },
-          say: 'Build the chain from the salty sea to fresh rain.', how: ['Start with the sun.', 'Salt cannot *evaporate*: it stays behind.'] } },
-      { who: { q: 'Where is most of the earth’s *fresh water*?', o: [['Avrumi', 'In rivers and lakes'], ['Shimon', 'Frozen in ice']], a: 1,
-        why: 'Rivers look big. The *ice* holds far more.' } }
+          say: 'Show how sea water turns into fresh rain.', how: ['Start with the sun.', 'Salt cannot *evaporate*: it stays behind.'] } },
+      { who: { q: 'Where is most of the earth’s *fresh water*?', o: [['Moshe', 'In rivers and lakes'], ['Shimon', 'Frozen in ice']], a: 1,
+        why: 'Rivers look big. The *ice sheets* hold far more.' } }
     ],
     play: [
-      { type: 'barmodel', story: 'Mr. Halpern has 100 cups of water. He pours 97 cups into the OCEAN bucket. How many cups are fresh water?',
-        shape: 'join', vals: { whole: 100, part: 97 }, ask: 'part2', unit: 'cups',
-        say: 'Build the bar model. Find the fresh cups.',
-        how: ['The whole bar is all the cups.', 'The ocean is one part. Fresh water is the other part.'],
-        why: { q: 'Why can nobody drink the ocean cups?', o: ['They are too salty', 'They are frozen', 'They are too far away'], a: 'They are too salty' } },
-      { type: 'fbar', d: 3, a: 2, whole: 'The fresh cups', q: 'Mr. Halpern holds up the fresh cups. He lifts the ones that are frozen.',
-        m: { type: 'photo', id: 'icebergs-in-sea', cap: 'Ice near the mountains: frozen fresh water' },
-        say: 'Shade the fresh cups that are frozen ice.',
-        how: ['The bar is the fresh cups.', 'Which cups did Mr. Halpern lift? Shade those.'],
-        why: { q: 'Why can people not use most fresh water?', o: ['It is frozen and far away', 'It is too salty', 'It is too hot'], a: 'It is frozen and far away' } },
-      { type: 'edit', q: 'Avrumi made a poster. It has three wrong facts.',
+      { type: 'edit', q: 'Moshe’s poster for the class has three wrong facts.',
         t: 'About 50 of 100 parts of water are salty. Most fresh water is in rivers. Rain is salty, like the sea.',
         fix: [
           { at: '50', to: '97', o: ['10', '70'], why: '97 of 100 cups went into the OCEAN bucket.', hint: 'Think of the OCEAN bucket.' },
-          { at: 'rivers', to: 'ice', o: ['clouds', 'lakes'], why: 'Most fresh water is frozen ice.', hint: 'Which cups did Mr. Halpern lift?' },
-          { at: 'salty', n: 1, to: 'fresh', o: ['sweet', 'dirty'], why: 'The salt stays behind in the sea.', hint: 'Can salt rise into the clouds?' }],
+          { at: 'rivers', to: 'ice', o: ['clouds', 'lakes'], why: 'The big ice sheets hold most fresh water.', hint: 'Which cups did Mr. Halpern lift?' },
+          { at: 'salty', n: 1, to: 'fresh', o: ['muddy', 'bitter'], why: 'The salt stays behind in the sea.', hint: 'Can salt rise into the clouds?' }],
         say: 'Tap each wrong word. Pick the right fact.',
         how: ['Read one sentence at a time.', 'Check it against the 100 cups.'],
-        why: { q: 'Which has the least water?', o: ['Lakes, rivers and underground', 'Ice and glaciers', 'Salty oceans'], a: 'Lakes, rivers and underground' } }
+        why: { q: 'Which holds the least of the earth’s water?', o: ['Lakes, rivers and underground', 'Ice and glaciers', 'Salty oceans'], a: 'Lakes, rivers and underground' } },
+      { type: 'fbar', d: 3, a: 2, whole: 'The fresh cups', q: 'Mr. Halpern holds up the 3 fresh cups. He lifts 2 of the 3: they are frozen.',
+        m: { type: 'photo', id: 'icebergs-in-sea', cap: 'Ice near the mountains: frozen fresh water' },
+        say: 'Shade the fresh cups that are frozen.',
+        how: ['The bar is the fresh cups.', 'Shade the ones Mr. Halpern lifted.'],
+        why: { q: 'Where is that frozen water?', o: ['Near the poles and on tall mountains', 'Under every big city', 'Inside the clouds'], a: 'Near the poles and on tall mountains' } },
+      { type: 'sort', q: 'Mr. Halpern holds up five kinds of water. Which ones are fresh?', bins: ['Salty', 'Fresh'],
+        cards: [['the Atlantic Ocean', 0], ['rain on the window', 1], ['a glacier', 1], ['water from a deep well', 1], ['a wave at the beach', 0]],
+        say: 'Sort each water: salty or fresh.',
+        how: ['Ask: did it come from the sea, or did the salt stay behind?', 'Rain, snow and ice left the salt in the sea.'],
+        why: { q: 'Why is a glacier fresh, though it sits near the sea?', o: ['It is made of snow, and snow is fresh', 'The cold freezes the salt away', 'Glaciers filter the salt'], a: 'It is made of snow, and snow is fresh' } }
     ],
-    done: '*97* of 100 cups are salty. Most fresh water is *ice*. We use the last cup.'
+    done: '*97* of 100 cups are salty, 2 are *glaciers* and ice. We use the last cup.'
   });
 
-  /* .03 Groundwater: story, Yaakov at Saba's old well on the moshav. Big moment: the well on the balance (well = above + below). */
+  /* .03 Groundwater: story, Yaakov at Saba's old well on the moshav. Big moment: the dry summer on the balance (how much deeper to dig). */
   L('SCI.LAND.L06.03', {
     band: 'E45', style: 'story', today: 'Find the water hidden under the ground',
     hook: { kind: 'mystery', pic: '🪣', m: { type: 'photo', id: 'round-stone-well', file: 'round-stone-well.webp', w: 1100, h: 732, alt: 'An old round well built of stones, in the grass' },
@@ -108,12 +109,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       q: 'Where does its water come from?',
       pay: 'From *under the ground*. Rain soaks down and waits there.' },
     learn: [
-      { t: 'Read about the *water* under our feet.',
-        act: { type: 'read', text: 'S.LAND5.03', say: 'Open the book. Read about the water under our feet.', how: ['Read every page.', 'Tap a blue word to see what it means.'] } },
       { t: '*Groundwater* fills the spaces in sand, like a sponge.', m: { type: 'photo', id: 'sand-grains-close-up', cap: 'Sand up close: tiny spaces between the grains' } },
-      { t: 'The top of the soaked ground is the *water table*.',
-        act: { type: 'cloze', t: 'A well must go below the ___ to give water.', o: ['water table', 'grass', 'clouds'], a: 'water table',
-          say: 'Pick the words that fit the gap.', how: ['Only *soaked* ground fills a well.', 'Where does the soaked ground start?'] } }
+      { t: 'Saba’s book tells where the soaked ground *starts*.',
+        act: { type: 'read', text: 'S.LAND5.03', say: 'Read where Saba’s water hides. Find the water table.', how: ['Read the first two pages.', 'Tap a blue word to see what it means.'] } },
+      { t: 'The top of the soaked ground is the *water table*. It moves.',
+        act: { type: 'cloze', t: 'After a rainy winter, Saba’s water table ___.', o: ['rises', 'sinks', 'turns salty'], a: 'rises',
+          say: 'Pick the word that fits the gap.', how: ['More rain soaks down into the ground.', 'Does the soaked part get thicker or thinner?'] } }
     ],
     play: [
       { type: 'timeline', q: 'Yaakov follows one rain shower down to Saba’s well.',
@@ -121,31 +122,34 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         events: [['🌧️ Rain falls on the field', 0, 'It all starts in the sky.'], ['🟫 It soaks into the soil', 1, 'Rain on soft dirt sinks in.'],
           ['🪨 It fills spaces in sand and rock', 2, 'Under the soil, it fills tiny spaces.'], ['🪣 The well draws it up', 3, 'The bucket comes at the very end.']],
         say: 'Put each step on its card, from the sky down.', how: ['Start in the sky.', 'Follow the water down into the ground.'],
-        why: { q: 'Why does rain soak into sand fast?', o: ['Sand has spaces between its grains', 'Sand is warm', 'Sand is soft to touch'], a: 'Sand has spaces between its grains' } },
-      { type: 'balance', left: [18], right: [11, '?'], pool: [2, 3, 4, 5, 9],
-        q: 'Saba’s well is 18 m deep. The water table is 11 m down. How much of the well is below it?',
-        say: 'Put blocks in the cup to make both sides weigh the same.',
-        how: ['The whole well is 18 m.', 'The top 11 m are dry. The rest is below the water table.'],
-        why: { q: 'Which part of the well fills with water?', o: ['The part below the water table', 'The part above it', 'The whole well'], a: 'The part below the water table' } },
+        why: { q: 'Why does rain soak into sand fast?', o: ['Sand has spaces between its grains', 'Sand is made of water', 'Sand is always wet underneath'], a: 'Sand has spaces between its grains' } },
+      { type: 'balance', left: [13, '?'], right: [11, 3, 2], pool: [1, 2, 4, 5, 6], eq: false,
+        q: 'Saba’s water table was 11 m down. This dry summer it sank 3 m more. His well is 13 m deep. It must reach 2 m below the water.',
+        say: 'Put blocks in the cup to show how much deeper to dig.',
+        how: ['The right side is how deep the well must reach.', 'The left side is the well now, plus the digging.'],
+        why: { q: 'Why must Saba dig deeper this summer?', o: ['The water table sank lower', 'The well filled up with sand', 'The rain made the water salty'], a: 'The water table sank lower' } },
       { type: 'organizer', shape: 'compare', q: 'Last summer had no rain at all. Saba has a shallow well and a deep well.',
         cols: ['Shallow well', 'Deep well'], rows: ['How deep', 'In a dry spell'],
         cards: ['just below the water table', 'far below the water table', 'runs dry', 'still gives water'],
-        extra: ['turns salty'], tell: { 'turns salty': 'Groundwater stays fresh. In a dry spell, the water table sinks.' },
+        extra: ['turns salty'], tell: { 'turns salty': 'Groundwater stays fresh. Think about where the water goes.' },
         say: 'Put each card in its box on the chart.',
-        how: ['In a dry spell, the water table sinks.', 'Which well still reaches below it?'],
-        why: { q: 'What happens to the water table in a dry spell?', o: ['It sinks lower', 'It rises higher', 'It stays the same'], a: 'It sinks lower' } },
-      { type: 'write', q: 'Saba’s neighbor dug a hole for water. It stops above the water table.',
+        how: ['Think: where does the water go with no rain?', 'Which well can still reach the soaked ground?'],
+        why: { q: 'Why does the deep well still give water?', o: ['It still reaches below the water table', 'Deep wells make their own water', 'Deep wells catch more rain'], a: 'It still reaches below the water table' } },
+      { type: 'write', q: 'Saba’s neighbor dug a hole 6 meters deep. Saba’s water table is 11 meters down.',
         sentence: true, caps: true, min: 5, max: 20,
         keys: [{ w: ['water table'], neg: false, tip: 'Name the top of the soaked ground.' },
-          { w: ['above', 'dry', 'empty', 'stops', 'stop', 'soaked'], neg: false, tip: 'Tell where the hole stops, or what it gets.' }],
+          { w: ['above', 'reach', 'reaches', 'below', 'deep', 'deep enough', 'shallow', 'dry', 'empty', 'stops', 'short', 'deeper', 'lower', 'only', 'less'], neg: false, tip: 'Tell where the hole stops, or how deep it must go.' }],
+        traps: [{ w: ['not above', 'not over'], tip: 'Look again: 6 meters is less than 11. Where does the hole stop?' },
+          { w: ['water table is dry', 'water table was dry', 'table is empty'], tip: 'The water table is the top of soaked ground. It is never dry.' },
+          { w: ['is below the water table', 'goes below the water table', 'reached the water table', 'reaches the water table', 'hole is deeper', 'hole is lower'], tip: 'Look again: does a 6 meter hole reach 11 meters down?' }],
         model: 'The hole stops above the water table, so it stays dry.',
         say: 'Write why the hole gives no water.',
-        how: ['A well must reach below the water table.', 'Tell where this hole stops.'] }
+        how: ['Compare the hole with the water table.', 'Tell where this hole stops.'] }
     ],
     done: 'Rain soaks down. A well must reach below the *water table*.'
   });
 
-  /* .04 Bal tashchis: mission, the Mizrahi family's water week. Big moment: the bar graph of buckets saved. */
+  /* .04 Bal tashchis: mission, the Mizrahi family's water week. Big moment: the bar graph he works out from four days of saving. */
   L('SCI.LAND.L06.04', {
     band: 'E45', style: 'mission', today: 'Guard the world, and never waste',
     hook: { kind: 'predict', pic: '🌳', m: { type: 'photo', id: 'apple-tree-with-apples', file: 'apple-tree-with-apples.webp', w: 800, h: 600, alt: 'An apple tree with red apples growing among the leaves' },
@@ -153,57 +157,55 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       q: 'May the soldiers cut down the fruit trees?', o: ['Yes, they need the wood', 'No, the Torah says not to'],
       pay: '*No* (Devarim 20:19). From this, Chazal learn *bal tashchis*.' },
     learn: [
-      { t: 'Find the *pasuk* in Refael’s book.',
+      { t: 'Refael’s water book ends with that *pasuk*. Find it.',
         act: { type: 'proof', text: 'S.LAND5.03', q: 'Where does the Torah say not to cut fruit trees?', proof: 'the Torah says not to cut down its fruit trees', look: 'the fruit trees',
-          say: 'Open the book. Find the sentence that proves it.', how: ['Find the page about guarding the *world*.', 'Look for the fruit trees.'] } },
+          say: 'Find the pasuk on the last pages of the book.', how: ['Go to the page about guarding the *world*.', 'Look for the fruit trees.'] } },
       { who: { q: 'Is eating an apple *bal tashchis*?', o: [['Dovi', 'Yes, the apple is gone'], ['Eli', 'No, it was used, not wasted']], a: 1,
         why: '*Using* is fine. *Wasting* for no reason is not.' } },
       { t: 'A *dripping tap* wastes many buckets a week.', m: { type: 'photo', id: 'dripping-tap', cap: 'One small drip, every few seconds' } }
     ],
     play: [
-      { type: 'graph', kind: 'bar', title: 'Buckets saved in one week', cats: ['Tap off', 'Fixed drip', 'Short showers', 'Full loads'], data: [6, 8, 4, 2], scale: 2, max: 8, label: 'buckets', source: 'table',
-        q: 'The Mizrahi family made four changes. Refael counted the buckets saved in one week.',
-        say: 'Build the bar graph from Refael’s table.',
-        how: ['Find each change in the table.', 'Tap each bar up to its number.'],
-        tell: { 'Fixed drip': 'count the drip’s buckets in the table.' },
-        why: { q: 'Which change saved the most water?', o: ['Fixing the drip', 'Shorter showers', 'Only full dishwasher loads'], a: 'Fixing the drip' } },
-      { type: 'timeline', q: 'Refael’s little brother’s toy car loses a wheel. He wants to toss it.',
-        start: 'The toy car breaks', end: 'Nothing good is wasted', cards: ['First', 'Then', 'Next', 'Last'],
-        events: [['🔍 Look at what broke', 0, 'You cannot fix it before you know what broke.'], ['🔧 Try to fix it', 1, 'Fixing comes before giving away.'],
-          ['🎁 Give useful parts to someone', 2, 'Cannot fix it? Someone can still use the parts.'], ['🗑️ Throw out only what is useless', 3, 'The garbage always comes last.']],
-        say: 'Put each step on its card, from first to last.',
-        how: ['Ask at each step: can it still be used?', 'The garbage is always the very end.'],
-        why: { q: 'A shirt is too small for Refael. What keeps bal tashchis?', o: ['Give it to a younger boy', 'Throw it in the garbage', 'Tear it into rags'], a: 'Give it to a younger boy' } },
-      { type: 'storymap', q: 'Refael’s little brother asks where bal tashchis comes from.', slots: ['The pasuk', 'Chazal learn', 'So we'],
-        cards: ['Do not cut down fruit trees (Devarim 20:19).', 'Do not waste anything for no reason.', 'Fix things, share them, and save water.'],
-        extra: ['Never use anything at all.'],
-        tell: { 'Never use anything at all.': 'Using is fine. Only wasting for no reason is wrong.' },
-        say: 'Build the chain from the pasuk to what we do.',
-        how: ['Start with the Torah’s own words.', 'Then what Chazal learn from them.'],
-        why: { q: 'What does bal tashchis cover?', o: ['Food, clothes, toys and water', 'Only fruit trees', 'Only food'], a: 'Food, clothes, toys and water' } }
+      { type: 'graph', kind: 'bar', title: 'Buckets saved in 4 days', cats: ['Fixed drip', 'Tap off', 'Short showers'], data: [8, 4, 6], scale: 2, max: 8, label: 'buckets', source: 'none',
+        q: 'Refael checks 4 days. The fixed drip saved 2 buckets each day. Tap off saved 1 bucket each day. Three brothers each saved 2 by short showers.',
+        say: 'Work out each total. Then build the bar graph.',
+        how: ['A day number times 4 days gives the total.', 'For the showers, add one amount for each brother.'],
+        tell: { 'Fixed drip': '2 buckets a day, for 4 days.', 'Tap off': '1 bucket a day, for 4 days.', 'Short showers': '2 buckets for each of 3 brothers.' },
+        why: { q: 'Which change saved the most water?', o: ['Fixing the drip', 'Shorter showers', 'Tap off while brushing'], a: 'Fixing the drip' } },
+      { type: 'storymap', q: 'Refael’s brother’s toy car loses a wheel. He wants to toss it.', slots: ['First', 'If it can be fixed', 'If it cannot', 'Only at the end'],
+        cards: ['Look at what broke.', 'Fix it and play again.', 'Give the good parts away.', 'Throw out only what is useless.'],
+        extra: ['Throw it out right away.'],
+        tell: { 'Throw it out right away.': 'That wastes what could still be used.' },
+        say: 'Put each step where it belongs.',
+        how: ['Ask at each step: can it still be used?', 'Saving it comes before losing it.'],
+        why: { q: 'A shirt is too small for Refael. What keeps bal tashchis?', o: ['Give it to a younger boy', 'Throw it in the garbage', 'Leave it in a drawer forever'], a: 'Give it to a younger boy' } },
+      { type: 'sort', q: 'The Mizrahi family has a busy Sunday. Is each one using, or wasting?', bins: ['Using it: fine', 'Wasting it'],
+        cards: [['eating a ripe pear', 0], ['wearing a warm coat', 0], ['tossing good challah in the trash', 1], ['leaving the hose on all night', 1]],
+        say: 'Sort each card: using it, or wasting it.',
+        how: ['Ask: is it used for something good?', 'Or is it lost for no reason?'],
+        why: { q: 'Why is eating the pear not bal tashchis?', o: ['It was used for something good', 'Pears do not cost much', 'It was only one pear'], a: 'It was used for something good' } }
     ],
     done: '*Bal tashchis* (Devarim 20:19): use things well, and never waste.'
   });
 
   HOW2('SCI.LAND.L06.01', {
-    'About how many kilometers deep is the deepest place in the ocean?': 'Picture the number line you built. 0 is the top of the sea.\nEverest sat at 9. The trench sat further right, past 10.\nType the trench’s number of kilometers.',
+    'About how many kilometers deep is the deepest place in the ocean?': 'Remember the bar model: one bar was Everest, one was the trench.\nThe trench’s bar was the longer one.\nType the trench’s number of kilometers.',
     'Order from shallowest to deepest.': 'Shallow means you could wade in. Deep means far down and dark.\nStart at the shore, then follow the water down.\nLike this: a puddle, a pool, a lake bottom. Each one is deeper.',
-    'Why can people not drink ocean water?': 'Think of the chain: rivers carry salt into the sea, and it stays.\nAsk: what is in sea water that fresh water does not have?\nLike this: Nosson’s Abba says sailors carry fresh water with them.'
+    'Why can people not drink ocean water?': 'Think of the chain: rivers carry something out of rocks, and it stays in the sea.\nAsk: what is in sea water that fresh water does not have?\nLike this: sailors carry their own water for the trip.'
   });
   HOW2('SCI.LAND.L06.02', {
     'About how many out of 100 parts of the earth’s water are salty?': 'Picture Mr. Halpern’s 100 cups. Only 3 cups were fresh.\nThe rest went into the OCEAN bucket.\nLike this: 10 cups with 4 fresh: 10 − 4 = 6 salty.',
     'Where is most fresh water?': 'Of the 3 fresh cups, Mr. Halpern lifted 2.\nThose cups stood for water that is hard to reach.\nAsk: is it frozen, or flowing?',
-    'Order from MOST water to LEAST.': 'Use the cups: 97 cups, then 2 cups, then 1 cup.\nPut the biggest amount first.\nLike this: a bucket, a cup, a spoon go from most to least.'
+    'Order from MOST water to LEAST.': 'Think of where Mr. Halpern poured each cup.\nCount the cups for each kind of water.\nLike this: a bucket, a cup and a spoon go from most to least.'
   });
   HOW2('SCI.LAND.L06.03', {
-    'Order the path of rain to a well.': 'Start in the sky, where rain begins.\nFollow it down: into the soil, then into the spaces in sand and rock.\nThe well comes last: it pulls the water up.',
+    'Order the path of rain to a well.': 'Ask where each step happens: in the sky, in the ground, or at the well.\nWater must get down before anything can pull it up.\nLike this: water on a sponge: it falls, sinks in, then you squeeze it out.',
     'What is the top of the soaked ground called?': 'Picture Saba’s well: damp ground on top, soaked ground below.\nThe top line of the soaked part has a name, flat like a table top.\nLike this: water in a glass has a top line too.',
     'A well is 20 m deep. The water table is 15 m down. How many meters are below it?': 'The whole well is 20 m. The dry part above the water table is 15 m.\nTake the dry part away from the whole well.\nLike this: well 18 m, water table 11 m down: 18 − 11 = 7 m below.'
   });
   HOW2('SCI.LAND.L06.04', {
     'What does bal tashchis forbid?': 'Think of the fruit trees, and of the dripping tap.\nUsing things is fine. Ask: what is wrong to do for no reason?\nLike this: eating good food is fine; tossing it in the trash is not.',
-    'Which pasuk is the source for not cutting down fruit trees?': 'Remember the chain you built: the pasuk came first.\nIt is in the sefer where the Torah speaks to an army at war.\nLike this: find the book name, then the two numbers.',
-    'A toy breaks. Put the best steps in order.': 'Think of the toy car with the lost wheel.\nAt each step ask: can it still be used?\nLook and fix come first. The garbage always comes last.'
+    'Which pasuk is the source for not cutting down fruit trees?': 'Remember the pasuk in Refael’s book.\nIt is in the sefer where the Torah speaks to an army at war.\nLike this: find the book name, then the two numbers.',
+    'A toy breaks. Put the best steps in order.': 'Think of the toy car with the lost wheel.\nAt each step ask: can it still be used?\nLike this: a torn coat: try to save it before you let it go.'
   });
 
 })(window.ONE_BITE, window.TL_DO);
