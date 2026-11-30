@@ -69,6 +69,9 @@ function go(i, quiet) {
 /* straight in (M. Heinemann 2026-11-26/27): no card in between. קודש opens the Chumash Lab, Timeline its Timeline, General Studies its page. */
 function enter() {
   if (S.entered) return; S.entered = true; const p = PLACES[S.focus]; chime(p.note); chime(p.note + 7, true);
+  /* a place with no lessons yet (Yedios Klalios, M. Heinemann 2026-11-30) opens its own card: its name and "Lessons coming soon", and Back */
+  if (!p.lab) { setName($('roomName'), p); $('roomSoon').hidden = false; $('openLab').hidden = true; $('openLab').style.display = 'none'; $('room').style.setProperty('--c', p.color);
+    body.classList.add('inside', 'in'); $('room').setAttribute('aria-hidden', 'false'); world && world.enter(); $('back').focus({ preventScroll: true }); return; }
   loadLab().then(() => { window.CLAB.openLab(p.lab === 'tl' ? 'tl' : undefined); }).catch(err => console.warn('Kodesh lab: ' + err.message)).finally(() => { S.entered = false; });
 }
 function back() {

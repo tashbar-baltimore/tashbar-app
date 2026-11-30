@@ -12,6 +12,8 @@ function loadLab() {
   return labLoading;
 }
 function go(where) {
+  /* Yedios Klalios has no lessons yet (M. Heinemann 2026-11-30): the card says so and stays put */
+  if (where === 'yedios') { const s = $('yediosSoon'); s.textContent = '✦ Lessons coming soon ✦'; return Promise.resolve(); }
   return loadLab().then(() => window.CLAB.openLab(where === 'timeline' ? 'tl' : undefined)).catch(e => console.warn('Keser lab: ' + e.message));
 }
 document.querySelectorAll('.choice').forEach(b => { b.onclick = () => { b.disabled = true; go(b.dataset.go).finally(() => { b.disabled = false; }); }; });

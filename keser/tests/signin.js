@@ -3,7 +3,7 @@
    Played as a made-up girl at Chromebook (1366x768) and phone size, and with "reduce motion":
    - the welcome's Enter leads to her code; the code screen shows the Keser logo and 12 keys that fit and are big enough to tap;
    - a wrong code shakes and clears; the practice code goes straight to home;
-   - home has two choices, קודש (Hebrew) and Timeline, in the Keser colors, each with its picture (no General Studies, M. Heinemann 2026-11-27);
+   - home has three choices, חומש and ידיעות כלליות (Hebrew) and Timeline, in the Keser colors, each with its picture (M. Heinemann 2026-11-30);
    - קודש goes straight into the Chumash Lab, Timeline straight into the Timeline; the sign-in has a little more sparkle;
    - no money or points, no sideways scroll, no errors; no pink anywhere in the app's own styles. */
 const path = require('path'), os = require('os'), fs = require('fs'), cp = require('child_process'), http = require('http');
@@ -49,9 +49,10 @@ module.exports = async (browser) => {
       /* home: three choices */
       await pg.waitForFunction(() => window.KHOME, null, { timeout: 15000 });
       const hm = await pg.evaluate(() => [...document.querySelectorAll('.choice')].map(c => ({ go: c.dataset.go, name: c.querySelector('b').textContent, he: c.querySelector('b').getAttribute('lang'), bg: getComputedStyle(c).backgroundColor })));
-      if (hm.map(c => c.go).join() !== 'kodesh,timeline') fails.push('Keser home (' + tag + '): expected only קודש and Timeline, got ' + hm.map(c => c.go));
-      if (!hm[0] || hm[0].name !== 'קודש' || hm[0].he !== 'he') fails.push('Keser home (' + tag + '): קודש is not written in Hebrew');
-      const want = ['rgb(110, 20, 40)', 'rgb(21, 94, 60)'];   /* burgundy, green */
+      if (hm.map(c => c.go).join() !== 'kodesh,yedios,timeline') fails.push('Keser home (' + tag + '): expected חומש, ידיעות כלליות and Timeline, got ' + hm.map(c => c.go));
+      if (!hm[0] || hm[0].name !== 'חומש' || hm[0].he !== 'he') fails.push('Keser home (' + tag + '): חומש is not written in Hebrew');
+      if (!hm[1] || hm[1].name !== 'ידיעות כלליות' || hm[1].he !== 'he') fails.push('Keser home (' + tag + '): ידיעות כלליות is not written in Hebrew');
+      const want = ['rgb(110, 20, 40)', 'rgb(31, 63, 158)', 'rgb(21, 94, 60)'];   /* burgundy, royal blue, green */
       hm.forEach((c, i) => { if (c.bg !== want[i]) fails.push('Keser home (' + tag + '): ' + c.go + ' is not in its Keser color (' + c.bg + ')'); });
       await pg.waitForTimeout(500);
       const pics = await pg.evaluate(() => Promise.all([...document.querySelectorAll('.choice .pic')].map(p => new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = getComputedStyle(p).backgroundImage.slice(5, -2); }))));

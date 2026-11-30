@@ -15,7 +15,7 @@ const TAU = Math.PI * 2, R = 5.0;
    Each place shows its own picture (places.js: art); the stage painting is tinted royal purple. */
 const ART = { crown: '/pics/keser-logo-mark.webp' };
 /* where each place's jewel sits on the Keser crown (0..1 across and down the picture): the diamond in the middle, and the two at the sides */
-const GEMS = { kodesh: [0.5, 0.67, 1.5], general: [0.045, 0.33, 1], timeline: [0.955, 0.35, 1] };
+const GEMS = { kodesh: [0.5, 0.67, 1.5], general: [0.045, 0.33, 1], yedios: [0.045, 0.33, 1], timeline: [0.955, 0.35, 1] };
 
 export function start(o) {
   const { canvas, places, progress, calm } = o;
@@ -109,9 +109,9 @@ export function start(o) {
     const halo = glowSprite(SOFT, pl.hex, 5.2, 0.35); halo.position.y = 1.7; g.add(halo);
     const pool = glowSprite(SOFT, pl.hex, 1, 0.5); pool.scale.set(3.6, 0.9, 1); pool.position.y = -0.05; g.add(pool);   /* a pool of its color on the floor beneath it */
     const dome = card(pl); dome.center.set(0.5, 0); dome.position.y = 0.75; g.add(dome);
-    if (pl.id === 'general') dome.material.color.set(0xb4c6ff);
+    if (pl.id === 'general' || pl.id === 'yedios') dome.material.color.set(0xb4c6ff);
     /* a Keser girl in the school uniform stands on the stage beside her place */
-    const girl = pl.girl ? (pl.portrait ? framed(pl.girl, phoneish ? 2.4 : 3.0) : painting(pl.girl, 3.25, pl.girlAspect)) : null; if (girl) { girl.center.set(0.5, 0); girl.position.set((i === 0 ? -1 : 1) * (pl.portrait && phoneish ? 1.7 : pl.portrait ? 2.1 : 1.85), pl.portrait ? 0.15 : -0.2, 0.6); g.add(girl); }   /* on the side away from the other place, so nothing covers anything */   /* the rose glass dome tinted toward the Keser Malchus royal blue */
+    const girl = pl.girl ? (pl.portrait ? framed(pl.girl, phoneish ? 2.4 : 3.0) : painting(pl.girl, 3.25, pl.girlAspect)) : null; if (girl) { girl.center.set(0.5, 0); girl.position.set((i === 0 ? -1 : 1) * (pl.portrait && phoneish ? 1.7 : pl.portrait ? 2.25 : 1.85), pl.portrait ? (phoneish ? 0.15 : 0.75) : -0.2, 0.6);   /* raised so a long name (ידיעות כלליות) shows in full */ g.add(girl); }   /* on the side away from the other place, so nothing covers anything */   /* the rose glass dome tinted toward the Keser Malchus royal blue */
     const motes = [...Array(0)].map((_, k) => { const s = glowSprite(STAR, [0xffffff, 0xfff1b8, pl.hex][k % 3], 0.2); s.userData.k = k; g.add(s); return s; });
     const hit = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 4, 10), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 2; hit.userData.idx = i; g.add(hit);
     return { g, th, halo, pool, dome, girl, motes, hit, sc: 1 };
