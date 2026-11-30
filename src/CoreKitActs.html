@@ -1848,7 +1848,7 @@
       if (m === 'compare') h += (won || '<p class="obk-note">Which bar has more shaded?</p>') + '<div class="obk-opts cka-fbrel">' + [['gt', 'First is more'], ['lt', 'Second is more'], ['eq', 'The same']].map(function (o) { return '<button type="button" class="obk-opt' + (s.rel === o[0] ? ' cka-on' : '') + '" data-obk="rel" data-k="' + o[0] + '" aria-pressed="' + (s.rel === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
       if (won && m !== 'compare') h += won;
       if (s.msg && !s.over) h += '<p class="cka-fbmsg" aria-hidden="true">' + E(s.msg) + '</p>';   /* on a phone the upright bars are tall: the miss line shows again right under them */
-      return '<div class="cka-fbs' + (m === 'compare' || m === 'equal' ? ' two' : '') + ((m === 'compare' || m === 'equal') && !pie && Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) >= 7 ? ' cmp' : '') + '" style="--fbh:' + Math.max(400, 48 * Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) + 8) + 'px">' + h + '</div>'; },
+      return '<div class="cka-fbs' + (m === 'compare' || m === 'equal' ? ' two' : '') + ((m === 'compare' || m === 'equal') && !pie && Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) >= 6 ? ' cmp' : '') + '" style="--fbh:' + Math.max(400, 48 * Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) + 8) + 'px">' + h + '</div>'; },
     tap: function (d, s, a, k) { var m = fbMode(d); s.bad = -1;
       if (a === 'part') { var bk = 0, j = +k; if (String(k).indexOf(':') > 0) { bk = +String(k).split(':')[0]; j = +String(k).split(':')[1]; }
         if (!(j >= 0 && j < s.n[bk])) return; if (m === 'cut' && s.n[bk] === 1) { s.msg = 'First cut the whole into equal parts.'; return; }
@@ -1880,7 +1880,7 @@
     '@media (max-width:480px){.cka-fb{height:72px}.cka-fbh{font-size:16px}.cka-fbh em{font-size:14px}' +
     '.cka-fb.many{flex-direction:column;width:132px;height:auto}.cka-fb.many .cka-fbc{flex:none;height:46px;border-right:0;border-bottom:3px solid #1F2A44}.cka-fb.many .cka-fbc:last-child{border-bottom:0}' +
     '.cka-fbs.cmp .cka-fb{flex-direction:column;width:110px;height:var(--fbh,400px)}.cka-fbs.cmp .cka-fbc{flex:1 1 0;height:auto;border-right:0;border-bottom:3px solid #1F2A44}.cka-fbs.cmp .cka-fbc:last-child{border-bottom:0}.cka-fbs.cmp .cka-fb.many .cka-fbc{flex:1 1 0;height:auto}' +
-    '.cka-fbs.cmp>.cka-fbmsg{display:block;grid-column:1/-1}.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel,.cka-fbs.cmp>.cka-gq{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare stand side by side, the SAME height (the same whole) */
+    '.cka-fbs.cmp>.cka-fbmsg{display:block;grid-column:1/-1}.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel,.cka-fbs.cmp>.cka-gq{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare (6 parts or more) stand side by side, the SAME height (the same whole) */
 
   /* ---------- balance: he makes both sides of a balance weigh the same (KIT-WISHLIST line 12, kit-2, HoS 2026-11-29) ----------
      {type:'balance', left:[8], right:[3,'?'], pool:[2,4,5,6]}
