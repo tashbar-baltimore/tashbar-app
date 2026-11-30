@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'polygon'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'polygon', 'numberline', 'ruler'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } , area: { type: 'area', w: 9, h: 2 }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] }, sequence: { type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds' }, { pic: 'no-such-picture', cap: 'A sprout' }, { pic: 'pea-plant-flowers', cap: 'Flowers' }] }, voice: { type: 'voice', text: 'Too short.' }, clock: { type: 'clock', h: 13, m: 0 }, polygon: { type: 'polygon', want: 'circle' } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } , area: { type: 'area', w: 9, h: 2 }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] }, sequence: { type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds' }, { pic: 'no-such-picture', cap: 'A sprout' }, { pic: 'pea-plant-flowers', cap: 'Flowers' }] }, voice: { type: 'voice', text: 'Too short.' }, clock: { type: 'clock', h: 13, m: 0 }, polygon: { type: 'polygon', want: 'circle' }, ruler: { type: 'ruler', unit: 'in', to: 8, from: 6, len: 5, name: 'crayon' } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
@@ -97,7 +97,8 @@ module.exports = async function (pg, shots) {
     [{ type: 'area' }, { type: 'area', w: 1, h: 1 }, { type: 'area', w: 6, h: 6 }, { type: 'area', shape: ['xx', 'x'] }, { type: 'area', shape: ['xo', 'xx'] }, { type: 'area', shape: ['xx', 'x.'], w: 2, h: 2 },
      { type: 'area', w: 3, h: 2, ask: 'guess' }, { type: 'area', shape: ['xx', 'x.'], ask: 'multiply' }, { type: 'area', w: 3, h: 2, o: ['6', '5'], a: '7' }, { type: 'area', w: 3, h: 2, o: ['6', '6'], a: '6' },
      { type: 'area', shape: ['xx', 'x.'], sides: true }, { type: 'area', shape: ['x.', '.x'] }, { type: 'area', shape: ['xxx', '...'] }, { type: 'area', w: 7, h: 2 },
-     { type: 'area', w: 3, h: 2, unit_side: 'a very long side unit' }, { type: 'area', w: 3, h: 2, ask: 'none', o: ['6', '5'], a: '6' }, { type: 'area', w: 3, h: 2, a: '6' }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
+     { type: 'area', w: 3, h: 2, unit_side: 'a very long side unit' }, { type: 'area', w: 3, h: 2, ask: 'none', o: ['6', '5'], a: '6' }, { type: 'area', w: 3, h: 2, a: '6' },
+     { type: 'area', w: 3, h: 2, askq: 'Which fact shows the rows of chairs that Shalom set up for the kiddush?' }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
     { const a = { type: 'area', w: 4, h: 3, unit: 'square feet' }, u = OBK.init(a); if (u.order.indexOf('12') < 0 || u.order.indexOf('7') < 0) out.bad.push('area: the choices must hold the area (12) and the add-the-sides mistake (7)');
       OBK.tap(a, u, 'sq', 999); if (Object.keys(u.on).length) out.bad.push('area: a square outside the shape could be covered');
       OBK.tap(a, u, 'sq', 0); OBK.tap(a, u, 'sq', 0); if (u.on[0]) out.bad.push('area: tapping a mat again did not lift it');
@@ -137,6 +138,54 @@ module.exports = async function (pg, shots) {
       if (!(window.OB && OB.model && /ckg-c/.test(OB.model(m)))) out.bad.push('graph: the ' + kd + ' picture did not draw on a learn card'); });
     if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
     if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
+    /* the number line (KIT-WISHLIST line 21): bad data refused and named; no answer printed; marks found exactly; each miss teaches */
+    [{ type: 'numberline', from: 0, to: 1, step: '1/4' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/3'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1'] },
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['5/4'] }, { type: 'numberline', from: 0, to: 2, step: '1/4', pts: ['1'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/2'], show: ['1/2'] },
+     { type: 'numberline', from: 0, to: 1, step: '0.01', pts: ['0.5'] }, { type: 'numberline', from: 1, to: 0, step: '1/4', pts: ['1/2'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', d: 4, pts: ['1/2'] },
+     { type: 'numberline', from: 0, to: 1, step: 'half', pts: ['1/2'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '2/8'] }, { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.3'], cut: true },
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], then: 'compare' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '3/4'], then: 'round' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], then: 'order' },
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], names: ['A', 'B'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '2/4', '3/4', '1/2'] }, { type: 'numberline', from: 0, to: 1, step: '0.3', pts: ['0.3'] },
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['abc'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], show: ['1/3'] },
+     { type: 'numberline', from: 0, to: 1, step: '1/16', pts: ['3/16'], cut: true }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/2'], cut: true }, { type: 'numberline', from: 0, to: 2, d: 4, pts: ['1 1/2'], cut: true },
+     { type: 'numberline', from: 0, to: 1, step: '0.05', pts: ['0.35'], show: ['0.05', '0.1'] }, { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.3', '0.30'] },
+     { type: 'numberline', from: 243, to: 253, step: 1, pts: [248], then: 'round' }, { type: 'numberline', from: 0, to: 2, step: '0.2', pts: ['1.2'], then: 'round' }, { type: 'numberline', from: 0, to: 2000000, step: 200000, pts: [400000] },
+     { type: 'numberline', from: 0, to: 1, step: '2/4', pts: ['1/2'] }, { type: 'numberline', from: 0, to: 3, step: '3/4', pts: ['3/2'] }, { type: 'numberline', from: -1, to: 1, step: '0.5', pts: ['0.5'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('numberline: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    { const N = OBK.types.numberline, d = { type: 'numberline', from: 0, to: 2, d: 4, pts: ['1 3/4', '3/4'], cut: true };
+      if (OBK.err(d, 'B23')) out.bad.push('numberline: a fair mixed-number line was refused (' + OBK.err(d, 'B23') + ')');
+      if (N.goal(d).join() !== '7,3') out.bad.push('numberline: 1 3/4 and 3/4 on fourths from 0 to 2 must be marks 7 and 3 (got ' + N.goal(d).join() + ')');
+      const dec = { type: 'numberline', from: '0', to: '1', step: '0.05', pts: ['0.75', '0.4'], then: 'compare' }; if (N.goal(dec).join() !== '15,8' || N.cmp(dec) !== 'gt') out.bad.push('numberline: 0.75 and 0.4 by 0.05 must be marks 15 and 8, and 0.75 > 0.4');
+      const big = { type: 'numberline', from: 240, to: 250, step: 1, pts: [245], then: 'round' }; if (N.goal(big)[0] !== 5 || N.rnd(big) !== 1) out.bad.push('numberline: 245 is exactly halfway and must round up to 250');
+      if (N.rnd({ type: 'numberline', from: 240, to: 250, step: 1, pts: [243], then: 'round' }) !== 0) out.bad.push('numberline: 243 must round down to 240');
+      const s = OBK.init(d), v0 = OBK.view(d, s, {}); if (s.phase !== 'cut' || !/data-obk="cut"/.test(v0)) out.bad.push('numberline: cut:true did not start with the cut buttons');
+      if (!/ckn-chip/.test(v0)) out.bad.push('numberline: the points to cut for are not shown while he cuts');
+      { const pv = OBK.view(dec, OBK.init(dec), {}), svg = (pv.match(/<svg[\s\S]*<\/svg>/) || [''])[0], txt = (svg.match(/>[^<]+<\/text>/g) || []).map(x => x.slice(1, -7));
+        if (!/ckn-chip/.test(pv) || txt.indexOf('0') < 0 || txt.indexOf('1') < 0 || txt.some(x => x === '0.75' || x === '0.4')) out.bad.push('numberline: before he places them, the line must print its ends and never the points (' + txt.join(' ') + ')'); }
+      { const td = { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['8/10'] }, tds = OBK.init(td); tds.at = [7]; if (/Change 8\/10/.test(OBK.judge(td, tds).msg || '')) out.bad.push('numberline: 8/10 on a line of tenths is already tenths: it must not say "change it"'); }
+      { const wl = OBK.view({ type: 'numberline', from: 0, to: 2, step: '0.1', pts: ['1.3'] }, OBK.init({ type: 'numberline', from: 0, to: 2, step: '0.1', pts: ['1.3'] }), {}); if (!/>1<\/text>/.test(wl)) out.bad.push('numberline: a decimal line from 0 to 2 must print the whole number 1 as an anchor'); }
+      if (/Each part is 1\/4/.test(OBK.how({ type: 'numberline', from: 0, to: 1, d: 4, pts: ['3/4'], cut: true }))) out.bad.push('numberline: the How to do it gives away the cut');
+      { const fd = { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['80/100'] }, fds = OBK.init(fd); fds.at = [7]; if (!/Change 80\/100 to tenths first/.test(OBK.judge(fd, fds).msg || '')) out.bad.push('numberline: a fraction on a decimal line must say to change it to tenths first'); }
+      { const ft = { type: 'numberline', from: '0.05', to: '1.05', step: '0.1', pts: ['0.35'] }, fs = OBK.init(ft); fs.at = [2]; const jf = OBK.judge(ft, fs); if (!/0\.15, 0\.25, 0\.35/.test(jf.msg || '')) out.bad.push('numberline: counting from 0.05 by 0.1 must say 0.15, 0.25, 0.35 (' + jf.msg + ')'); }
+      { const eq = { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.3', '0.30'], then: 'compare' }; if (OBK.err(eq, 'B23') || N.cmp(eq) !== 'eq') out.bad.push('numberline: 0.3 and 0.30 must be a fair compare whose answer is ='); }
+      if (!/Count the parts from 0\. 1 3\/4 is 1 whole and 3 more parts\./.test(OBK.how(d)) || /top number tells how many parts to count from 0/.test(OBK.how(d))) out.bad.push('numberline: the How to do it for a mixed number must say count the parts (' + OBK.how(d) + ')');
+      OBK.tap(d, s, 'cut', 1); const j1 = OBK.judge(d, s); if (j1.ok || !j1.soft || !/cut more parts/.test(j1.msg)) out.bad.push('numberline: too few parts did not say "cut more parts" softly (a cut slip must not use up his placing tries) (' + j1.msg + ')');
+      OBK.tap(d, s, 'cut', 1); OBK.tap(d, s, 'cut', 1); const j2 = OBK.judge(d, s); if (!j2.soft || s.phase !== 'place') out.bad.push('numberline: the right cut did not move on to placing');
+      if (OBK.ready(d, s)) out.bad.push('numberline: Check is on before every point is placed');
+      OBK.tap(d, s, 'at', '7'); if (s.at[0] !== 7 || s.sel !== 1) out.bad.push('numberline: a tap on the line did not place the point and pick the next one');
+      OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); const j3 = OBK.judge(d, s);
+      if (j3.ok || !/3\/4 is too far right/.test(j3.msg) || !s.bad[1] || s.bad[0]) out.bad.push('numberline: 3/4 on mark 4 did not say "too far right" for that point only (' + j3.msg + ')');
+      OBK.tap(d, s, 'mv', -1); if (!OBK.judge(d, s).ok) out.bad.push('numberline: both points on their marks were not accepted');
+      OBK.tap(d, s, 'at', '0'); OBK.tap(d, s, 'at', '8'); if (s.at[1] !== 3) out.bad.push('numberline: a point could be put on an end of the line');
+      const ds = OBK.init(dec); ds.at = [15, 8]; const jd = OBK.judge(dec, ds); if (!jd.soft || ds.phase !== 'then') out.bad.push('numberline: compare did not follow the right placing');
+      if (OBK.tap(dec, ds, 'cmp', 'lt') !== 'bump' || !/further right is more/.test(ds.msg)) out.bad.push('numberline: the wrong sign did not teach "further right is more"');
+      if (OBK.tap(dec, ds, 'cmp', 'gt') !== 'ok' || !/ckn-sent done[\s\S]*&gt;/.test(OBK.view(dec, ds, {}))) out.bad.push('numberline: the right sign was not accepted, or the finished sentence (0.75 > 0.4) did not show');
+      { const fs2 = OBK.init(dec); fs2.over = true; fs2.ok = true; fs2.at = [15, 8]; const fv = OBK.view({ type: 'numberline', from: 0, to: 1, step: '0.05', pts: ['0.75', '0.4'] }, fs2, {}); if (/data-obk="(mv|pt|at)"|ckn-svg live/.test(fv)) out.bad.push('numberline: the finished screen still shows buttons that do nothing'); }
+      { const rs = OBK.init(dec); OBK.solve(dec, rs); if (!/ckn-sent done/.test(OBK.view(dec, rs, {}))) out.bad.push('numberline: after the rescue the compare answer is not shown'); }
+      const dw = OBK.init(dec); dw.at = [14, 8]; const jw = OBK.judge(dec, dw); if (!/Count from 0: 0\.05, 0\.1, 0\.15/.test(jw.msg || '')) out.bad.push('numberline: a decimal miss did not show how to count the spaces (' + jw.msg + ')');
+      const bs = OBK.init(big); bs.at = [5]; OBK.judge(big, bs); if (OBK.tap(big, bs, 'rnd', 0) !== 'bump' || !/[Hh]alfway rounds up/.test(bs.msg)) out.bad.push('numberline: rounding 245 down did not teach "halfway rounds up"');
+      if (!/^(Cut|Put) /.test(OBK.say(d)) || OBK.say(dec).split(/\s+/).length > 12) out.bad.push('numberline: the say line must start with an action word and have 12 words or fewer');
+      const pic = TLCORE.nlModel({ type: 'numberline', from: 0, to: 1, d: 4, pts: ['3/4'] }); if (!/ckn-svg/.test(pic) || !/3<\/text>/.test(pic)) out.bad.push('numberline: the picture (m:{type:numberline}) did not draw 3/4 on the line');
+      if (TLCORE.nlModel({ type: 'numberline', from: 0, to: 1, d: 4, pts: ['1/3'] })) out.bad.push('numberline: the picture drew a point that is not on a mark');
+      if (!(window.OB && OB.model && /ckn-svg/.test(OB.model({ type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.7'] })))) out.bad.push('numberline: the picture did not draw on a learn card'); }
     /* the clock (KIT-WISHLIST line 10): bad data refused and named; geared hands; each miss teaches; the elapsed counter */
     [{ type: 'clock', h: 0, m: 0 }, { type: 'clock', h: 3, m: 60 }, { type: 'clock', h: 3, m: 7 }, { type: 'clock', h: 3, m: 35, step: 15 }, { type: 'clock', h: 3, m: 0, step: 7 },
      { type: 'clock', h: 3, m: 0, add: 0 }, { type: 'clock', h: 3, m: 0, add: 720 }, { type: 'clock', h: 3, m: 0, add: 25, step: 15 }, { type: 'clock', h: 2.5, m: 0 }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('clock: bad data was not refused (' + JSON.stringify(d) + ')'); });
@@ -186,7 +235,32 @@ module.exports = async function (pg, shots) {
       if (!judge(kite, "Shimon's kite got stuck in a tree, and his brothr helped get it down.").ok) out.bad.push('write: the slip "brothr" must still count as brother');
       { const f4 = OBK.init(kite); f4.text = 'Shimon got his kite back from his brother.'; for (let i = 0; i < 4; i++) W.judge(kite, f4); f4.over = true;
         const v = W.view(kite, f4, {}); if (/Another good way/.test(v) || /cka-out lit[^>]*>[^<]*<b class="cka-wrt">Your/.test(v)) out.bad.push('write: after a 4th miss his words must not look right (no green box, no "Another good way")'); }
+      { /* order:[...] (KIT-WISHLIST line 20): a retell's start, middle, end and lesson must come in that order; a lesson word in the middle does not count */
+        const rt = { type: 'write', what: 'retell', q: 'Write the retell.', min: 10, max: 40, order: [0, 1, 2, 3], model: 'First Shalom got a puzzle. Then nothing fit, and he wanted to give up. At the end Tuvia helped, and they finished it. Keep trying.',
+          keys: [{ w: ['puzzle'], tip: 'Look again: what did Shalom get?' }, { neg: false, w: ['nothing fit', 'stuck', 'give up', 'hard'], tip: 'Look again: what went wrong in the middle?' },
+            { w: ['tuvia', 'finished', 'together'], tip: 'Look again: how did it end?' }, { neg: false, w: ['keep trying', 'try again', 'never give up', 'ask for help'], tip: 'Look again: end with the lesson.' }] };
+        if (OBK.err(rt, 'B23')) out.bad.push('write order: good data was refused (' + OBK.err(rt, 'B23') + ')');
+        ['First Shalom got a puzzle. Then nothing fit and he was stuck. At the end Tuvia helped and they finished it. Keep trying.', 'Shalom got a big puzzle. It was hard and he wanted to give up. Tuvia helped, and they finished it together. Never give up.',
+          'Shalom was stuck on a big puzzle. His cousin Tuvia helped him. They finished it. Always ask for help.', 'Shalom had a hard puzzle. Tuvia helped him, and they finished it. Never give up.']
+          .forEach(t => { const r = judge(rt, t); if (!r.ok) out.bad.push('write order: a fair retell in order was refused: "' + t + '" (' + r.msg + ')'); });
+        { const r = judge(rt, 'Keep trying. At the end Tuvia helped and they finished it. Then nothing fit. First Shalom got a puzzle.'); if (r.ok || !/order/.test(r.msg || '')) out.bad.push('write order: a retell told backwards must be sent back to tell it in order (got "' + r.msg + '")'); }
+        { const r = judge(rt, 'Shalom got a puzzle and nothing fit, so he would try again. Tuvia helped and they finished it.'); if (r.ok || !/lesson/.test(r.msg || '')) out.bad.push('write order: "try again" in the middle must not count as the lesson at the end (got "' + r.msg + '")'); }
+        [{ order: [0] }, { order: [0, 0] }, { order: [0, 9] }, { order: 'x' }].forEach(o => { if (!OBK.err(Object.assign({}, rt, o), 'B23')) out.bad.push('write order: bad order data was not refused: ' + JSON.stringify(o)); });
+        { const r = judge(Object.assign({}, rt, { need: 3, model: 'First Shalom got a puzzle. Then nothing fit. At the end Tuvia helped, and they finished it.' }), 'First Shalom got a puzzle. At the end Tuvia helped and they finished it. Keep trying.'); if (!r.ok) out.bad.push('write order: a key that need lets him leave out must not be asked for "in order" (' + r.msg + ')'); }
+        { const li = { type: 'write', what: 'sentence', q: 'Write it.', keys: [['puzzle']], min: 4, max: 10, model: 'Tuvia helped Shalom finish the puzzle.' };
+          if (judge(li, 'Tuvia helping finish puzzle').ok) out.bad.push('write: a bare word list with an -ing word was offered the finish');
+          const ls = { type: 'write', what: 'lesson', q: 'What is the lesson?', keys: [['keep', 'never', 'always']], min: 3, max: 10, model: 'Always keep trying hard.' };
+          if (OBK.err(ls, 'B23') || !judge(ls, 'Keep trying, never quitting.').ok) out.bad.push('write: a fair lesson like "Always keep trying hard." must be a sentence'); } }
+      { /* missing-word trap (KIT-WISHLIST line 20): {adj:true} matches only words that touch, so "went to shul" is fine and "went shul" gets a soft note */
+        const mw = { type: 'write', what: 'sentence', q: 'Where did you go?', keys: [['shul']], min: 3, max: 12, model: 'I went to shul with Abba.', traps: [{ adj: true, w: ['went shul'] }] };
+        if (OBK.err(mw, 'B23')) out.bad.push('write missing-word: good data was refused (' + OBK.err(mw, 'B23') + ')');
+        if (!judge(mw, 'I went to shul with Abba.').ok || !judge(mw, 'We all went into shul together.').ok) out.bad.push('write missing-word: a sentence with the small word was refused');
+        { const s = OBK.init(mw); s.text = 'I went shul with Abba.'; const r = W.judge(mw, s) || {}; if (s.selfOk || !r.soft || !/small word/.test(r.msg || '') || s.misses) out.bad.push('write missing-word: "went shul" must get a soft "is a small word missing?" note, not a try (got ' + JSON.stringify(r) + ')'); }
+        if (!OBK.err(Object.assign({}, mw, { traps: [{ adj: true, w: ['shul'] }] }), 'B23')) out.bad.push('write missing-word: a one-word missing-word trap was not refused');
+        { const s = OBK.init(mw); s.text = 'I went shul with Abba.'; const r = W.judge(mw, s) || {}; if (!/went shul/.test(r.msg || '')) out.bad.push('write missing-word: the note must name the spot ("went shul"), got "' + r.msg + '"'); }
+        ['We went. Shul was full, and we sat with Abba.', 'I went: shul, then home with Abba.', 'I went — shul was near — with Abba.'].forEach(t => { const s = OBK.init(mw); s.text = t; const r = W.judge(mw, s) || {}; if (/small word/.test(r.msg || '')) out.bad.push('write missing-word: words split by . : or a dash are not a missing word: "' + t + '"'); }); }
       ['kite stuck tree brother got it down the a', 'kite stuck they got it down a a'].forEach(t => { if (judge(kite, t).ok) out.bad.push('write: a word list padded with small words was offered the finish: "' + t + '"'); });
+      ["Shimon's kite got stuck in a tree, and his brother helped him get it. It flew again."].forEach(t => { const r = judge(kite, t); if (!r.ok) out.bad.push('write: a word repeated across a full stop ("it. It") is not an extra word, but this fair answer was refused: "' + t + '" (' + r.msg + ')'); });
       { const c = OBK.init(kite); c.text = 'Shimon got his kite back from his brother.'; W.judge(kite, c); W.judge(kite, c); c.text = kite.model; const r1 = W.judge(kite, c), r2 = W.judge(kite, c);
         if (r2.ok === false || !c.selfOk || c.misses !== 3) out.bad.push('write: a word-for-word copy, twice, must never fail him: he may finish, and it counts one try');
         const nc = OBK.init(kite); nc.text = 'Shimon got his kite back from his brother.'; W.judge(kite, nc); W.judge(kite, nc); nc.text = "Shimon's kite got stuck in a tree, and Yehuda helped get it down."; const n1 = W.judge(kite, nc);
@@ -199,6 +273,7 @@ module.exports = async function (pg, shots) {
       const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
       if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
+
     /* polygon: draw a shape on a dot grid (KIT-WISHLIST line 16); real sides counted, crossing and straight lines named */
     { [{ type: 'polygon' }, { type: 'polygon', want: 2 }, { type: 'polygon', want: 9 }, { type: 'polygon', want: 'pentagon', cols: 3 }, { type: 'polygon', want: 'pentagon', cols: 8 },
        { type: 'polygon', want: 'pentagon', rows: 7 }, { type: 'polygon', want: 8, cols: 7, rows: 4 }, { type: 'polygon', want: 4.5 }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('polygon: bad data was not refused (' + JSON.stringify(d) + ')'); });
@@ -218,6 +293,22 @@ module.exports = async function (pg, shots) {
       { const q = OBK.init(pen); [[2, 0], [4, 1], [4, 3]].forEach(p => P.tap(pen, q, 'dot', p.join(','))); if (/\b3\b|corners: /i.test(P.view(pen, q, {}).replace(/<[^>]*>/g, ' ').replace(/dot \d+ across, \d+ down[^"]*/g, '')) || /\b5\b/.test(P.how(pen))) out.bad.push('polygon: the screen must not count the corners for him before Check, and the How line must not give the number'); }
       [3, 4, 5, 6, 7, 8, 'triangle', 'quadrilateral', 'pentagon', 'hexagon', 'square', 'rectangle'].forEach(w => { const d = { type: 'polygon', want: w, cols: 7, rows: 6 }, x = OBK.init(d); P.solve(d, x); if (!P.judge(d, x).ok) out.bad.push('polygon: the shown answer for ' + w + ' is not right'); });
       [3, 4, 5, 6, 'square', 'rectangle'].forEach(w => { const d = { type: 'polygon', want: w, cols: 4, rows: 4 }, x = OBK.init(d); P.solve(d, x); if (!P.judge(d, x).ok) out.bad.push('polygon: on the smallest grid, the shown answer for ' + w + ' is not right'); }); }
+    /* ruler: slide to 0, type the length (KIT-WISHLIST line 15); bad data refused, each mistake named */
+    { [{ type: 'ruler' }, { type: 'ruler', unit: 'mm', to: 8, from: 1, len: 3, name: 'x' }, { type: 'ruler', unit: 'in', to: 13, from: 1, len: 3, name: 'x' }, { type: 'ruler', unit: 'cm', to: 31, from: 1, len: 3, name: 'x' },
+       { type: 'ruler', unit: 'in', to: 8, from: 1.5, len: 3, name: 'x' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 0, name: 'x' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3 },
+       { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3, name: 'a very long name of a thing' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3, name: 'x', slide: 'no' }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'x', slide: false }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'x' }]
+       .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('ruler: bad data was not refused (' + JSON.stringify(d) + ')'); });
+      const R = OBK.types.ruler, d = { type: 'ruler', unit: 'in', to: 8, from: 2, len: 5, name: 'crayon' }; if (OBK.err(d, 'B23')) out.bad.push('ruler: good data was refused (' + OBK.err(d, 'B23') + ')');
+      const s = OBK.init(d); if (s.pos !== 2) out.bad.push('ruler: the thing must start where the data puts it');
+      R.tap(d, s, 'key', '7'); let j = R.judge(d, s); if (j.ok || !/7 is where it ends. It starts at the 2/.test(j.msg)) out.bad.push('ruler: reading the end of a thing not at 0 must be named (got "' + (j.msg || '') + '")');
+      if (s.typed) out.bad.push('ruler: a miss must clear the typed number');
+      R.tap(d, s, 'key', '6'); j = R.judge(d, s); if (j.ok || !/spaces between the numbers, not the lines/.test(j.msg)) out.bad.push('ruler: one too many (counting lines) must be named');
+      R.tap(d, s, 'mv', '-1'); R.tap(d, s, 'mv', '-1'); R.tap(d, s, 'mv', '-1'); if (s.pos !== 0) out.bad.push('ruler: ◀ must slide it to 0 and stop there');
+      R.tap(d, s, 'mv', '1'); R.tap(d, s, 'mv', '1'); R.tap(d, s, 'mv', '1'); R.tap(d, s, 'mv', '1'); if (s.pos !== 3) out.bad.push('ruler: ▶ must stop where the thing reaches the end of the ruler');
+      R.tap(d, s, 'key', '5'); if (!R.judge(d, s).ok) out.bad.push('ruler: the right length must be accepted wherever the thing lies');
+      const c = Object.assign({}, d, { slide: false }), cs = OBK.init(c); R.tap(c, cs, 'mv', '-1'); if (cs.pos !== 2 || /data-obk="mv"/.test(R.view(c, cs, {}))) out.bad.push('ruler: slide:false must not slide');
+      const h = OBK.init(d); if (!/obk-pulse/.test(R.view(d, h, { hint: true }))) out.bad.push('ruler: after 2 misses the slide button must glow');
+      if (/\b5\b/.test(R.how(d)) || /\b5\b/.test(R.say(d))) out.bad.push('ruler: the How line or the spoken line gives the answer'); }
     /* sequence: real pictures of a process in order (KIT-WISHLIST line 13); bad data refused, a wrong frame teaches, a right one locks */
     { const P3 = [{ pic: 'frog-eggs-in-pond', cap: 'Eggs in the pond' }, { pic: 'tadpoles', cap: 'Tadpoles swim' }, { pic: 'bullfrog', cap: 'A grown frog' }];
       [{ type: 'sequence' }, { type: 'sequence', steps: P3.slice(0, 2) }, { type: 'sequence', steps: P3.concat(P3, P3).slice(0, 7) }, { type: 'sequence', steps: [P3[0], P3[0], P3[2]] },
@@ -335,8 +426,12 @@ module.exports = async function (pg, shots) {
       seqCycle: [{ type: 'sequence', steps: [{ pic: 'frog-eggs-in-pond', cap: 'Eggs in the pond' }, { pic: 'tadpoles', cap: 'Tadpoles swim' }, { pic: 'bullfrog', cap: 'A grown frog' }], cycle: true, end: 'The frog lays new eggs!' }, null, 'sq'],
       seqShow: [{ type: 'sequence', steps: [{ pic: 'hen-in-nest-box-with-eggs', cap: 'A hen waits by her eggs' }, { pic: 'chick-hatching-egg', cap: 'A chick hatches' }, { pic: 'yellow-chicks-eggshells', cap: 'Chicks dry off' }], show: [0] }, null, 'sq'],
       voice: [{ type: 'voice', text: 'Mendy and Yossi / swept the porch / after lunch.', focus: 'scoops', q: 'Read it in scoops: who, did what, when.' }, null, 'vo'],
+      ruler: [{ type: 'ruler', unit: 'in', to: 8, from: 2, len: 5, name: 'crayon' }, null, 'ru'],
+      rulerCm: [{ type: 'ruler', unit: 'cm', to: 20, from: 4, len: 13, name: 'pencil', slide: false }, null, 'ru'],
       write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'],
-      clock: [{ type: 'clock', h: 7, m: 35 }, null, 'ck'], clockAdd: [{ type: 'clock', h: 2, m: 15, add: 45 }, null, 'ck'] };
+      clock: [{ type: 'clock', h: 7, m: 35 }, null, 'ck'], clockAdd: [{ type: 'clock', h: 2, m: 15, add: 45 }, null, 'ck'],
+      numberline: [{ type: 'numberline', from: 0, to: 1, d: 4, pts: ['3/4'], cut: true }, null, 'nl'], nlDec: [{ type: 'numberline', from: 0, to: 1, step: '0.05', show: ['0.5'], pts: ['0.75', '0.4'], names: ['Avi', 'Yehuda'], then: 'compare' }, null, 'nl'],
+      nlMixed: [{ type: 'numberline', from: 0, to: 3, step: '1/2', pts: ['1 1/2', '5/2', '1/2'] }, null, 'nl'], nlRound: [{ type: 'numberline', from: 240, to: 250, step: 1, pts: [247], then: 'round' }, null, 'nl'] };
     Object.keys(F).forEach(k => { const e = OBK.err(F[k][0], 'B23'); if (e) out.bad.push('test fixture ' + k + ' is refused by its own kind (' + e + '): it would never be played'); });
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
     /* one tap toward solving the current screen of one of the new kinds */
@@ -348,10 +443,15 @@ module.exports = async function (pg, shots) {
       if (wrongOnce && f[1] && !s.__w) { s.__w = 1; return click(Q('[data-obk="' + f[1][0] + '"][data-k="' + f[1][1] + '"]')) ? 'wrong' : 'no wrong target'; }
       const chk = () => click(Q('.ob-foot [data-obk=check]')) ? 'check' : 'no check';
       if (Array.isArray(f[2])) { const t = f[2].find(x => !Q('[data-obk="' + x[0] + '"][data-k="' + x[1] + '"][disabled]')) || f[2][0]; return click(Q('[data-obk="' + t[0] + '"][data-k="' + t[1] + '"]')) ? 'tap' : 'no target ' + t.join(); }
+
       if (f[2] === 'pg') { if (s.closed) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
         const W = { pentagon: [[2, 0], [4, 1], [4, 3], [0, 3], [0, 1]], square: [[1, 0], [3, 0], [3, 2], [1, 2]] }, bad = [[0, 0], [3, 0], [3, 3], [0, 3], [0, 1]];
         const path = wrongOnce && !s.__w ? (d.want === 'square' ? [[0, 0], [3, 0], [3, 2], [0, 2]] : bad) : W[d.want]; if (s.v.length && (s.v.length > path.length || s.v.some((p, i) => !path[i] || p[0] !== path[i][0] || p[1] !== path[i][1]))) return click(Q('[data-obk=clear]')) ? 'clear' : 'no clear';
         const nx = s.v.length < path.length ? path[s.v.length] : path[0]; return click(Q('.ckp-dot[data-obk=dot][data-k="' + nx.join(',') + '"]')) ? 'dot' : 'no dot ' + nx; }
+      if (f[2] === 'ru') { if (d.slide !== false && s.pos > 0 && !(wrongOnce && !s.__w)) return click(Q('[data-obk=mv][data-k="-1"]')) ? 'slide' : 'no slide button';
+        const want = wrongOnce && !s.__w ? String(s.pos > 0 ? s.pos + d.len : d.len + 1) : String(d.len);
+        if (s.typed !== want) { if (s.typed && !want.startsWith(s.typed)) return click(Q('[data-obk=key][data-k="del"]')) ? 'del' : 'no rub out'; return click(Q('[data-obk=key][data-k="' + want[s.typed.length] + '"]')) ? 'key' : 'no key'; }
+        if (want !== String(d.len)) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
       if (f[2] === 'sq') { const j = d.steps.findIndex((x, jj) => !s.at[jj]); if (j < 0) return 'no picture left';
         if (s.sel !== j) return click(Q('.cka-sqc[data-obk=pic][data-k="' + j + '"]')) ? 'picture' : 'no picture';
         if (wrongOnce && !s.__w) { s.__w = 1; const o = d.steps.findIndex((x, ii) => ii !== j && !s.at[ii]); return click(Q('.cka-sqf[data-obk=box][data-k="' + o + '"]')) ? 'wrong' : 'no box'; }
@@ -381,6 +481,18 @@ module.exports = async function (pg, shots) {
         if (d.x && s.rel !== wantRel) return click(Q('[data-obk=rel][data-k="' + wantRel + '"]')) ? 'rel' : 'no rel';
         if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; }
         return chk(); }
+      if (f[2] === 'nl') { const N = OBK.types.numberline, g = N.goal(d), n = N.n(d), wr = wrongOnce && !s.__w;   /* the wrong try: the first point one mark off, then Check */
+        if (s.phase === 'cut') { const want = N.parts(d); if (wr && s.parts === 1) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } if (s.parts !== want) return click(Q('[data-obk=cut][data-k="' + (s.parts < want ? 1 : -1) + '"]')) ? 'cut' : 'no cut'; return chk(); }
+        if (s.phase === 'place') { const want = g.map((x, ii) => wr && ii === 0 ? (x + 1 < n ? x + 1 : x - 1) : x), i = s.at.findIndex((x, ii) => x !== want[ii]);
+          if (i < 0) { if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+          if (s.sel !== i) return click(Q('[data-obk=pt][data-k="' + i + '"]')) ? 'point' : 'no point chip';
+          if (s.at[i] == null && !wr) { const sv = Q('svg.ckn-svg.live'); if (!sv) return 'no line to tap'; const rc = sv.getBoundingClientRect(), vb = sv.getAttribute('viewBox').split(' ').map(Number), x = rc.left + (30 + want[i] * 360 / n) / vb[2] * rc.width, y = rc.top + rc.height * 0.6;
+            ['pointerdown', 'pointerup'].forEach(t => sv.dispatchEvent(new PointerEvent(t, { clientX: x, clientY: y, bubbles: true, pointerId: 7 })));   /* a real tap on the line: mount() finds the mark */
+            return s.at[i] === want[i] ? 'line' : 'no line: a tap on mark ' + want[i] + ' did not place the point (it is on ' + s.at[i] + ')'; }
+          return click(Q('[data-obk=mv][data-k="' + (s.at[i] == null || s.at[i] < want[i] ? 1 : -1) + '"]')) ? 'arrow' : 'no arrow'; }
+        if (s.phase === 'then') { if (d.then === 'compare') { const c = N.cmp(d), x = wr ? (c === 'lt' ? 'gt' : 'lt') : c; if (wr) s.__w = 1; return click(Q('[data-obk=cmp][data-k="' + x + '"]')) ? (wr ? 'wrong' : 'sign') : 'no sign'; }
+          const r = N.rnd(d), x = wr ? 1 - r : r; if (wr) s.__w = 1; return click(Q('[data-obk=rnd][data-k="' + x + '"]')) ? (wr ? 'wrong' : 'end') : 'no end'; }
+        return 'no numberline step (' + s.phase + ')'; }
       if (f[2] === 'ck') { const C = OBK.types.clock, st = C.step(d), el = d.add != null, wr = wrongOnce && !s.__w;   /* the wrong try: one step off (same hour), then Check */
         if (el) { const want = d.add - (wr ? st : 0); if (s.e !== want) return click(Q('[data-obk=' + (s.e < want ? 'mf' : 'mb') + ']')) ? 'hand' : 'no hand';
           if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
@@ -441,7 +553,9 @@ module.exports = async function (pg, shots) {
                     { do: ['sequence', 'cloze'], your: ['seqCycle', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1, your1: 1 } },
                     { do: ['voice', 'cloze'], your: ['order', 'voice', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
                     { do: ['clock', 'cloze'], your: ['clockAdd', 'order', 'clock', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } },
-                    { do: ['polygon', 'cloze'], your: ['polySquare', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1 } } ];
+                    { do: ['polygon', 'cloze'], your: ['polySquare', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1 } },
+                    { do: ['numberline', 'cloze'], your: ['nlDec', 'order', 'nlMixed', 'evidence', 'nlRound'], wrongAt: { do0: 1, your0: 1, your2: 1 } },
+                    { do: ['ruler', 'cloze'], your: ['rulerCm', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
@@ -478,9 +592,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'polygon'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'polygon', 'numberline', 'ruler'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way), cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off), the clock (set the hands, elapsed time) and draw-a-shape play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way), cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off), the clock (set the hands, elapsed time), draw-a-shape, the number line (cut, place, compare, round) and the slide-to-0 ruler play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };

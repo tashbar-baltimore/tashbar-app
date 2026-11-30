@@ -29,8 +29,9 @@
       your:[
         {type:'sort', mis:true, q:'Mistake Detective: true, or a mix-up?', bins:['True','Mix-up'], cards:[['The crust is the thickest layer',1],['The outer core is liquid metal',0],['It gets cooler as you go deeper',1],['The inner core is solid',0]],
           say:'Mistake Detective! True, or a mix-up?', how:'Ask: which layer is thin? Which way does the heat go?'},
-        {type:'order', steps:['🟫 the crust','🟧 the mantle','🟠 the outer core','🔴 the inner core'],
-          say:'Order the layers, from the surface to the center.', how:'Think of the egg: the shell, the white, then the yolk’s outside and its middle.'},
+        {type:'scene3d', model:'earth', task:'layers', q:'The Earth has 4 layers, from the crust to the core.', parts:{ crust:'The *crust* is the thinnest layer. We live on it.', mantle:'The *mantle* is the thickest: hot rock, about 2,900 km.',
+            outer:'The *outer core* is very hot liquid iron and nickel.', inner:'The *inner core* is solid metal, the hottest of all.' },
+          say:'Cut the Earth open. Tap the layers, outside to inside.', how:'Tap the crust first. Then tap Cut it open. Go one layer deeper each time.'},
         {type:'cloze', t:'Crust 20 km + mantle 2,900 km: the core starts about ___ km down.', o:['2,920','2,900','3,100'], a:'2,920',
           say:'Add the two layers. Tap the answer into the gap.', how:'Add the crust and the mantle together.'},
         {type:'proof', text:'S.LAND6.01', q:'How do scientists know about layers no one can see?', proof:'By timing the waves at stations all over the world', look:'how the layers were mapped',
