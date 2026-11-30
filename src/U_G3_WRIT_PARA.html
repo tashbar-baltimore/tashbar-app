@@ -506,7 +506,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: '*Pollen*! The clue told you what it is: a *definition*.' },
     learn: [
       { t: 'A *fact* just says it is there. A *definition* tells what it is. A *detail* tells more.',
-        act: { type: 'organizer', shape: 'compare', q: 'Uri sorts the cards for his bee farm page.', cols: ['Definition', 'Detail'], rows: ['Pollen', 'Hive'],
+        act: { type: 'organizer', shape: 'compare', cols: ['Definition', 'Detail'], rows: ['Pollen', 'Hive'],
           cards: ['Pollen is flower dust.', 'Bees carry it home.', 'A hive is a bee house.', 'One hive holds many bees.'], extra: ['Uri has a hive.'],
           say: 'Put each card in its box.',
           how: ['Does it tell what the word means? Definition.', 'Does it tell more about it? Detail.', 'A card that only says it is there is just a fact, like “A sled has runners.” Leave it out.'] } },
@@ -592,7 +592,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'write', m: { type: 'paper', rows: ['Daniel’s timer page', 'needs an ending.'], alt: 'Daniel’s page' }, q: 'Write Daniel’s ending.', p: ['A Shabbos timer turns lights on and off.', 'You set its pins on Friday.'], plan: ['Sum it up', 'Why it matters'], sentence: true, caps: true, own: true, min: 6, max: 22,
         keys: [{ w: ['timer', 'timers', 'lights', 'light', 'lamp', 'pins', 'pin', 'switch'], neg: false, tip: 'Sum up: say what the timer does.' },
           { w: ['shabbos', 'rest', 'relax', 'calm', 'easy', 'safe', 'enjoy', 'never', 'worry', 'dark', 'bright', 'help', 'helps', 'family', 'sleep', 'read', 'learn', 'peaceful', 'quiet', 'happy', 'peace', 'wait'], neg: false, tip: 'Tell why it matters to the reader.' }],
-        traps: [{ w: ['a shabbos timer turns lights on and off', 'a shabbos timer turns the lights on and off'], tip: 'That copies the first line. Say it in new words.' },
+        traps: [{ w: ['a shabbos timer turns lights on', 'a shabbos timer turns the lights on'], tip: 'That copies the first line. Say it in new words.' },
           { w: ['also timers', 'also some', 'also it', 'another fact', 'some timers', 'white', 'plug', 'plugs', 'dial', 'battery', 'cost', 'costs'], tip: 'That adds a new fact. Sum up instead.' }],
         model: 'So set the pins before Shabbos, and the lights will wait for you.',
         say: 'Write an ending: sum it up, then why it matters.',
