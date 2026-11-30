@@ -92,7 +92,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards:[['"It can fly up, down and even backward."',0],['"It can fly up, down and backwards."',1],['"That is why it makes a humming sound."',0],['"That is how it makes a humming sound."',1],['"It must eat many times every day."',0],['"It must eat many times a day."',1]],
         say:'Sort each quote: copied exactly, or changed.', how:['Line the quote up with the page.','One changed word means it is not exact.'],
         why:{q:'Why is "It must eat many times a day" not exact?', o:['The page says every day','It is too short','It has no capital'], a:'The page says every day'}},
-      {type:'organizer', shape:'compare', story:HUM.join(' '), cols:['Exact quote','In my own words'], rows:['Wings','Food'],
+      {type:'storymap', story:HUM.join(' '), q:'Pinchas\'s card for the nature wall', slots:['Wings: exact quote','Wings: own words','Food: exact quote','Food: own words'],
         cards:['"Its wings can beat fifty times a second, or more."','Its wings flap fifty times a second, or even faster.','"It drinks nectar with a long tongue."','It sips flower juice with its long tongue.'], extra:['It drinks water with a short tongue.','"It drinks nectar with a short tongue."'],
         say:'Fill Pinchas\'s card: a quote and own words for each.', how:['A quote has quote marks and the exact words.','Own words say the same thing a new way.'],
         why:{q:'How do you know a quote is exact?', o:['Every word matches the text','It has big words','It is short'], a:'Every word matches the text'}},
@@ -221,19 +221,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         keys:[{w:['zeidy','zaidy','zeide','grandfather','grandpa'], tip:'Tell who it is about.'},{w:['visit','visits','visited','welcome','welcomed','came','stay','stayed','loved','happy','special'], tip:'Tell what the details add up to.'}],
         min:5, max:15, model:'The family made Zeidy feel welcome when he came to visit.',
         say:'Write the big idea nobody says.', how:['What do all the details tell about?','Say it in one sentence.']},
-      {type:'sort', story:'The boys packed lunches. Rabbi Meyer counted heads on the bus. Everyone saw giant whale bones. They sang the whole way home.',
-        q:'Main idea of the whole page, or only one detail?', bins:['Main idea (all of it)','Only one detail'],
-        cards:[['The class had a great day on its trip.',0],['The boys enjoyed their museum trip.',0],['Everyone saw giant whale bones.',1],['The boys packed lunches.',1]],
-        say:'Sort each sentence: the whole page, or one detail.', how:['Does it cover every sentence?','If it tells one part, it is a detail.'],
+      {type:'storymap', story:'The boys packed lunches. Rabbi Meyer counted heads on the bus. Everyone saw giant whale bones. They sang the whole way home.',
+        q:'The class trip page has no main idea sentence.', slots:['Main idea (all of it)','A detail about the museum','A detail about the bus'],
+        cards:['The class had a great day on its trip.','Everyone saw giant whale bones.','Rabbi Meyer counted heads on the bus.'], extra:['The boys like whales.'],
+        say:'Fill in the hidden main idea and two details.', how:['The main idea covers every sentence.','A detail tells one part.'],
         why:{q:'Why is "Everyone saw giant whale bones" only a detail?', o:['It tells one part of the trip','It is about whales','It is a short sentence'], a:'It tells one part of the trip'}} ],
     done:'No main idea sentence? *Add up the details* and say it yourself.' });
 
   /* ---------- L05.12 Which Detail Doesn't Belong? (mission; the shul newsletter) ---------- */
   var LIB = ['The shul opened a new library for boys.', 'It has more than 500 seforim.', 'Soft chairs sit by the big window.',
     'Boys can borrow two books each week.', 'The parking lot was paved last year.', 'The gabbai\'s son loves baseball.', 'It is open every night after Maariv.'];
-  L('READ.COMP.L05.12', { style:'mission', band:'E45', pic:'📚', today:'Keep the details that hold up the main idea; cut the rest',
+  L('READ.COMP.L05.12', { style:'mission', band:'E45', pic:'📚', today:'Keep details that support the main idea; cut the rest',
     why:'Good writers keep only the details that support the main idea.',
-    hook:{ kind:'oddone', pic:'📰', m:{type:'scene', e:'📰📚', t:'The shul newsletter: "Our New Library"'},
+    hook:{ kind:'oddone', pic:'📰', m:{type:'photo', id:'core-t-cover-e45', file:'core-t-cover-e45.webp', w:1100, h:825, alt:'A boy on a rolling ladder in a library of books', cap:'The shul\'s new library'},
       t:'Rabbi Azoulay asks Nachman to edit the library article.', q:'Which sentence does not belong?', o:['It has 500 seforim.','The parking lot was paved.','It is open after Maariv.'],
       pay:'*The parking lot!* It does not tell about the library.' },
     learn:[
@@ -251,41 +251,41 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards:[['She grows tomatoes and cucumbers.',0],['She picks peppers for supper.',0],['Her neighbor has a red car.',1],['Bubby was born in Morocco.',1]],
         say:'Sort each detail: belongs or does not belong.', how:['Read the main idea.','Does the detail help show it?'],
         why:{q:'Why does "Bubby was born in Morocco" not belong?', o:['It does not show the garden feeding the family','It is about Bubby','It is a long word'], a:'It does not show the garden feeding the family'}},
-      {type:'organizer', shape:'page', img:'📚', story:LIB.join(' '),
-        cards:['Our New Shul Library','More than 500 seforim fill the shelves.','It is open every night after Maariv.'], extra:['The gabbai\'s son loves baseball.'],
-        say:'Make the newsletter page. Leave out what does not belong.', how:['The heading names the whole page.','The caption tells about the picture of books.','The fact must support the heading.'],
-        why:{q:'Why is the gabbai\'s son left off the page?', o:['It does not support the main idea','It is too long','It is not true'], a:'It does not support the main idea'}} ],
+      {type:'combine', story:LIB.join(' '), q:'Nachman joins two details that belong into one sentence.', a:'The library has more than 500 seforim.', b:'Boys can borrow two books each week.', o:['and','but','because'], j:'and',
+        say:'Join the two details that support the main idea.', how:['Both details tell about the library.','Pick the word that adds one to the other.'],
+        why:{q:'Why do these two details stay in the article?', o:['They both support the main idea','They are the longest','They are about the gabbai'], a:'They both support the main idea'}} ],
     done:'Keep details that *support* the main idea. Cut the rest.' });
 
   /* ---------- L05.13 GIST: Sum It Up in 15 Words (workshop; a matzah bakery, then a birdhouse) ---------- */
   var MATZAH = ['At a matzah bakery, everyone works fast.', 'First, flour and cold water are mixed.', 'The dough is rolled into thin circles.',
     'Holes are poked so it bakes flat.', 'The matzos bake in a very hot oven.', 'From water to oven takes under 18 minutes.'];
   var BIRD = ['Shmuel and Zeidy built a birdhouse.', 'First, they cut six wooden boards.', 'Next, they nailed the boards together.', 'Then they painted the roof green.', 'Last, they hung it on the maple tree.'];
-  L('READ.COMP.L05.13', { style:'workshop', band:'E45', pic:'🫓', today:'Sum up a whole text in about 15 words: its GIST',
+  L('READ.COMP.L05.13', { style:'workshop', band:'E45', pic:'🫓', today:'Sum up a whole text in about 15 words',
     why:'Telling a friend what you read? Give the GIST: short, and about all of it.',
-    hook:{ kind:'challenge', pic:'🫓', m:{type:'scene', e:'🌾💧🫓🔥', t:'Mix flour and water. Roll. Poke holes. Bake fast. Under 18 minutes!'},
+    hook:{ kind:'challenge', pic:'🫓', m:{type:'photo', id:'bowl-of-flour', file:'bowl-of-flour.webp', w:1100, h:733, alt:'A metal bowl full of flour', cap:'Flour and cold water: matzah begins'},
       t:'A whole page about a matzah bakery. Tell it in 15 words?', q:'Which parts would you keep?',
       pay:'Keep the *big steps*. Drop the small details.' },
     learn:[
       { t:'First, find the *big steps* of the page.',
-        m:{type:'organizer', shape:'chain', slots:['First','Then','Last'], cards:['Flour and cold water are mixed.','The dough is rolled and poked.','Water to oven: under 18 minutes.']} },
+        act:{type:'storymap', story:MATZAH.join(' '), q:'The matzah page', slots:['First','Then','Last'], cards:['Flour and cold water are mixed.','The dough is rolled and poked.','It goes in the oven, under 18 minutes from the water.'], extra:['Everyone works fast.'],
+          say:'Put the three big steps in their places.', how:['Read the page.','Keep the steps; skip what is not a step.']} },
       { t:'A *GIST* is a short summary of all of it.',
         act:{type:'sort', story:'Dov\'s bike had a flat tire. Abba took the wheel off. They found the hole in a bucket of water. They glued on a round patch. Then they pumped the tire up.',
           q:'Which is a good summary of the bike page?', bins:['Good summary','Only one detail','Lots of details'],
           cards:[['Abba and Dov fixed the flat tire with a patch and a pump.',0],['The patch was round.',1],['A wheel, a bucket, water, a hole, glue, a patch, a pump.',2]],
           say:'Sort each summary.', how:['Is it about the whole page?','One small part? Only one detail.','A long list? Lots of details.']} } ],
     play:[
-      {type:'tiles', story:MATZAH.join(' '), q:'Build a GIST of the matzah page.', w:['From water to oven,','matzah dough','is mixed, rolled and poked','in under 18 minutes.'], extra:['with apple juice','in two hours.'],
-        say:'Join the GIST pieces in order.', how:['Start with the time the page is about.','Add what happens to the dough.','Leave out pieces the page does not say.'],
-        why:{q:'Why leave out "in two hours"?', o:['The page says under 18 minutes','It is too long','It is a small detail'], a:'The page says under 18 minutes'}},
-      {type:'organizer', shape:'chain', story:BIRD.join(' '), slots:['First','Next','Then'],
-        cards:['They cut six wooden boards.','They nailed the boards together.','They painted the roof green.'], extra:['Maple trees grow tall.'],
-        say:'Put the big steps of the birdhouse page in a chain.', how:['Find what happens first.','Then what comes next.','Leave out what is not a step.'],
-        why:{q:'Why leave out "Maple trees grow tall"?', o:['It is not a step on the page','It is false','It is the GIST'], a:'It is not a step on the page'}},
-      {type:'write', what:'GIST', q:'Write the GIST of the birdhouse page in about 15 words.', p:BIRD,
+      {type:'timeline', story:BIRD.join(' '), start:'The wood is ready', end:'Birds can move in', cards:['First','Next','Then','Last'],
+        events:[['Cut six wooden boards',0,'Read: what did they do first?'],['Nail the boards together',1,'Read: what came next?'],['Paint the roof green',2,'Read: what came after the nails?'],['Hang it on the maple tree',3,'Read: what did they do last?']],
+        say:'Put the big steps of the birdhouse on the timeline.', how:['Find each step on the page.','First, next, then, last.'],
+        why:{q:'Why are the boards cut first?', o:['They need boards before they nail','It is the shortest step','Zeidy likes it'], a:'They need boards before they nail'}},
+      {type:'write', what:'GIST', q:'Write the birdhouse page GIST, about 15 words.', p:BIRD,
         keys:[{w:['birdhouse','bird house','house for birds','birdhouses'], tip:'Tell what the page is about.'},{w:['built','build','builds','made','make','makes','nailed','cut','painted','hung','hang','put'], tip:'Tell the big steps: what they did.'}],
         min:6, max:16, model:'Shmuel and Zeidy built a birdhouse, painted it and hung it on a tree.',
-        say:'Write the GIST: the whole page, short.', how:['Who and what is it about?','Keep the big steps.','Stop at about 15 words.']} ],
+        say:'Write the GIST: the whole page, short.', how:['Who and what is it about?','Keep the big steps.','Stop at about 15 words.']},
+      {type:'tiles', story:MATZAH.join(' '), q:'Build a GIST of the matzah page.', w:['From water to oven,','matzah dough','is mixed, rolled and poked','in under 18 minutes.'], extra:['with apple juice','in two hours.'],
+        say:'Join the GIST pieces in order.', how:['Start with the time the page is about.','Add what happens to the dough.','Leave out pieces the page does not say.'],
+        why:{q:'Why leave out "in two hours"?', o:['The page says under 18 minutes','It is too long','It is a small detail'], a:'The page says under 18 minutes'}} ],
     done:'A *GIST* tells all of it, short. Keep the *big steps*.' });
 
   /* ---------- "How to do it" boxes for this unit's check questions (show the way, never the answer) ---------- */
