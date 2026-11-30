@@ -33,7 +33,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     hook: { kind: 'predict', pic: '🕍', m: { type: 'scene', e: '🏠 · · · 🕍', t: 'Home is 0. Shul is 1.' }, t: 'Binyamin walks from home to shul. He stops at the middle.', q: 'What part of the way did he walk?', o: ['1/2 of the way', '1/4 of the way', 'all the way'],
       pay: '*1/2* of the way! The path is a *number line*.' },
     learn: [
-      { t: 'The path is a *number line*. Home is 0. Shul is 1.', m: { type: 'scene', e: '🏠 0\u00a0├───┼───┼───┼───┤\u00a01 🕍', t: '4 equal jumps from home to shul.' } },
+      { t: 'The path is a *number line*. Home is 0. Shul is 1.', m: { type: 'scene', e: '0\u00a0├───┼───┼───┼───┤\u00a01', t: '4 equal jumps from home to shul.' } },
       { who: { q: 'Where is the dot? 0\u00a0├───┼───●───┤\u00a01', o: [['Shmuli', '2/3'], ['Ari', '2/4']], a: 0, why: 'Ari counted the 4 *marks*. Count the 3 *jumps*.' } },
       { t: 'Each equal *jump* is one part: 1/4.', act: { type: 'fbar', d: 4, a: 3, q: 'Zeidy walked 3 of the 4 equal jumps.', say: 'Shade the 3 jumps Zeidy walked.', how: ['Start at 0, on the left.', 'Shade one part for each jump.'] } },
       { t: 'Walk the *jumps* with your feet!', m: { type: 'move', t: 'Take 4 equal steps across the room. Say each one: one fourth, two fourths, three fourths, one whole!' } }],
@@ -46,7 +46,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write each stop as a fraction of the way.', how: ['How many jumps make the whole path?', 'That number is the bottom every time.'] }],
     done: 'Binyamin stopped at *1/2* of the way. Count the equal *jumps* from 0 to 1.' });
   L('MATH.FRAC.L04.03', { style: 'story', today: 'Equal fractions cover the same amount',
-    hook: { kind: 'puzzle', pic: '🍫', m: { type: 'scene', e: '🍫 🍫', t: 'Two trays, the same size.' }, t: 'Nachman took 1/2 of a brownie tray. Dovid took 2/4.', q: 'Dovid says Nachman got more. Is he right?',
+    hook: { kind: 'puzzle', pic: '🍫', m: { type: 'scene', e: '🍫 🍫', t: 'Two trays, the same size.' }, t: 'Nachman took 1/2 of a brownie tray. Dovid took 2/4.', q: 'Did Nachman get more?',
       pay: 'No! 2/4 covers just as much as 1/2.' },
     learn: [
       { t: 'Nachman\'s 1/2 and Dovid\'s 2/4 cover the *same amount*.', m: { type: 'kpic', p: ['bar:1,1*1', 'bar:1,1,1,1*2'] }, act: { type: 'cloze', t: '1/2 = ___/4', o: ['2', '1', '4'], a: '2', say: 'Fill the gap: how many fourths match 1/2.', how: ['Look at the two bars.', 'Count the shaded fourths.'] } },
@@ -85,7 +85,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'The open side faces the *bigger* one.', act: { type: 'cloze', t: 'Shimon\'s 3/8 ___ Yehuda\'s 3/4', o: ['<', '>', '='], a: '<', say: 'Put the sign that fits in the gap.', how: ['Same top: look at the bottoms.', 'Which cut makes bigger pieces?'] } },
       { t: 'Show *small* and *big* pieces with your hands!', m: { type: 'move', t: 'Hands close together: cut in 8, small pieces. Hands wide apart: cut in 2, big pieces!' } }],
     play: [
-      { type: 'order', q: 'First: Savta\'s four pans, all cut in 6.', pic: 'bar:1,1,1,1,1,1*4', steps: ['1/6', '2/6', '4/6', '5/6'], say: 'Order Savta\'s pans from least to most kugel.', how: ['Each pan has 6 pieces of one size.', 'Fewer pieces means less kugel.'] },
+      { type: 'order', q: 'First: Savta\'s four pans, all cut in 6.', steps: ['1/6', '2/6', '4/6', '5/6'], say: 'Order Savta\'s pans from least to most kugel.', how: ['Each pan has 6 pieces of one size.', 'Fewer pieces means less kugel.'] },
       { type: 'write', q: 'Next: Savta\'s helpers mix up 1/4 and 1/8.', traps: [{ w: ['eighths are bigger', '8 is bigger', '1/8 is bigger', '1/8 is more'], tip: 'Cut in 8: are those pieces bigger or smaller?' }], keys: [{ w: ['bigger', 'larger', 'big'], tip: 'Tell which pieces are bigger.' }, { w: ['pieces', 'piece', 'parts', 'cut', 'fourths', 'eighths'], tip: 'Talk about the pieces.' }],
         min: 6, max: 18, model: 'Fourths are bigger pieces, so 1/4 is more.', say: 'Write them a tip: why 1/4 is more.', how: ['Picture both pans the same size.', 'Cut in 4 or cut in 8: which pieces are bigger?'] },
       { type: 'sort', q: 'Last: who ate more kugel? Same-size pans.', bins: ['Shimon ate more', 'Yehuda ate more', 'The same'], cards: [['Shimon 1/4, Yehuda 1/8', 0], ['Shimon 2/6, Yehuda 4/6', 1], ['Shimon 2/3, Yehuda 2/6', 0], ['Shimon 1/8, Yehuda 1/2', 1], ['Shimon 3/4, Yehuda 3/4', 2]],
