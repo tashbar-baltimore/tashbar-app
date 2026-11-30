@@ -12,8 +12,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
     add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
   var P = window.TL_PICS = window.TL_PICS || {};   /* this unit's drawn pictures (art/pics, catalog rows), so the label screens can use them */
-  P['g4-ss-hist-flag'] = P['g4-ss-hist-flag'] || { file: 'g4-ss-hist-flag.webp', w: 1100, h: 620, alt: 'The American flag on a pole, with 13 stripes and 50 stars' };
+  P['g4-ss-hist-flag-wide'] = P['g4-ss-hist-flag-wide'] || { file: 'g4-ss-hist-flag-wide.webp', w: 1100, h: 480, alt: 'The American flag on a pole, with 13 stripes and 50 stars' };
   P['g4-ss-hist-corn-fish'] = P['g4-ss-hist-corn-fish'] || { file: 'g4-ss-hist-corn-fish.webp', w: 1100, h: 620, alt: 'A cutaway drawing: a fish buried in a small hill of soil under a corn plant, with ripe ears of corn beside it' };
+  P['g4-ss-hist-corn-fish-wide'] = P['g4-ss-hist-corn-fish-wide'] || { file: 'g4-ss-hist-corn-fish-wide.webp', w: 1100, h: 480, alt: 'A cutaway drawing: a fish buried in a small hill of soil under a corn plant, with ripe ears of corn beside it' };
+  P['g4-ss-hist-sea-routes-wide'] = P['g4-ss-hist-sea-routes-wide'] || { file: 'g4-ss-hist-sea-routes-wide.webp', w: 1100, h: 480, alt: 'A world map of the Atlantic Ocean with sailing ships following dotted routes from Europe' };
   P['g4-ss-hist-saba-key'] = P['g4-ss-hist-saba-key'] || { file: 'g4-ss-hist-saba-key.webp', w: 1100, h: 620, alt: 'An old iron house key lying on a red cushion inside a glass box' };
 
   /* ---------- .01 Saba's Key (story: Motzei Shabbos at Saba Toledano's house) ---------- */
@@ -26,13 +28,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Europe wanted *spices* from Asia. The land road was long and dangerous.',
         m: { type: 'photo', id: 'core-map-silk-road', file: 'core-map-silk-road.webp', w: 1100, h: 620, alt: 'Camel caravans on a long dotted road across a map from Europe to Asia', cap: 'The long road to Asia' } },
       { t: 'The earth is round. *Explorers* sailed west to find a new *route*.',
-        act: { type: 'label', photo: 'core-map-explorer-sea-routes', q: 'Saba tells Columbus’s trip on his old map.',
-          spots: [{ x: 64, y: 22, lx: 80, ly: 8, name: 'Spain', tell: 'Columbus set out from here in 1492.' },
-            { x: 40, y: 62, lx: 44, ly: 84, name: 'the Atlantic Ocean', tell: 'He sailed west across this ocean.' },
-            { x: 23, y: 38, lx: 30, ly: 50, name: 'the islands he reached', tell: 'He reached them after ten weeks.' },
-            { x: 14, y: 22, lx: 22, ly: 6, name: 'the Americas', tell: 'Millions of people already lived here.' },
-            { x: 4, y: 52, lx: 8, ly: 70, name: 'west', tell: 'Columbus sailed this way.' },
-            { x: 96, y: 52, lx: 90, ly: 70, name: 'east', tell: 'Asia is this way, the long way round.' }],
+        act: { type: 'label', photo: 'g4-ss-hist-sea-routes-wide', q: 'Saba tells Columbus’s trip on his old map.',
+          spots: [{ x: 64, y: 20, lx: 80, ly: 6, name: 'Spain', tell: 'Columbus set out from here in 1492.' },
+            { x: 40, y: 71, lx: 46, ly: 92, name: 'the Atlantic Ocean', tell: 'He sailed west across this ocean.' },
+            { x: 23, y: 41, lx: 32, ly: 54, name: 'the islands he reached', tell: 'He reached them after ten weeks.' },
+            { x: 14, y: 20, lx: 24, ly: 6, name: 'the Americas', tell: 'Millions of people already lived here.' },
+            { x: 4, y: 59, lx: 8, ly: 78, name: 'west', tell: 'Columbus sailed this way.' },
+            { x: 96, y: 59, lx: 90, ly: 78, name: 'east', tell: 'Asia is this way, the long way round.' }],
           extra: ['Asia'], say: 'Label Saba’s map as he tells it.', how: ['Read each line. Find the place it names.', 'West is to the left. East is to the right.'] } },
       { t: 'In *1492*, two big things happened. Explorers began to *map the world*.',
         act: { type: 'timeline', start: 'spices come by a long land road', end: 'explorers map the whole world', cards: ['1492', '1519', '1522'],
@@ -78,9 +80,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           ['The 13 colonies say: we are free!', 2, 'Read again: the year they said it.'], ['George Washington leads the army', 2, 'He led the fight to be free.'], ['The colonies become the first 13 states', 2, 'They became states when they were free.']],
         say: 'Put Tatty’s events on the timeline.', how: ['Read Tatty’s story. Find the year of each event.', 'Three events can share one year.'],
         why: { q: 'Why could George Washington not start Maryland?', o: ['He lived much later, around 1776', 'He lived in Spain', 'He sailed on the Mayflower'], a: 'He lived much later, around 1776' } },
-      { type: 'label', photo: 'g4-ss-hist-flag', q: 'Back in the car, Shmuel draws the flag. Tatty asks what each part means.',
-        spots: [{ x: 28, y: 34, lx: 12, ly: 8, name: 'the 50 states today', tell: 'One star for each state now.' },
-          { x: 65, y: 71, lx: 86, ly: 94, name: 'the first 13 colonies', tell: 'One stripe for each first colony.' }],
+      { type: 'label', photo: 'g4-ss-hist-flag-wide', q: 'Back in the car, Shmuel draws the flag. Tatty asks what each part means.',
+        spots: [{ x: 28, y: 31, lx: 12, ly: 6, name: 'the 50 states today', tell: 'One star for each state now.' },
+          { x: 65, y: 79, lx: 88, ly: 95, name: 'the first 13 colonies', tell: 'One stripe for each first colony.' }],
         extra: ['the 50 colonies', 'the 13 states today'], say: 'Label the flag: what the stars and stripes stand for.', how: ['Like this: 13 colonies came first, long ago.', 'Stars count the states now. Stripes count what came first.'] },
       { type: 'findall', q: 'On the highway, Shmuel reads license plates. Each one names a state.', grid: ['Virginia', 'Texas', 'Maryland', 'Ohio', 'New York', 'California', 'Massachusetts', 'Arizona'],
         find: ['Virginia', 'Maryland', 'New York', 'Massachusetts'], findSay: 'state that was a colony',
@@ -118,10 +120,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps: [{ w: ['Columbus'], tip: 'Columbus is not in this story.' }], min: 6, max: 25,
         model: 'In 1863, President Lincoln made Thanksgiving a day for the whole country.',
         say: 'Write Moishy an answer: who made the day, and when.', how: ['Start with the year and the President.', 'Then tell what the day is for.'] },
-      { type: 'label', photo: 'g4-ss-hist-corn-fish', q: 'Moishy asks how Squanto’s corn kept the Pilgrims alive. Show him on the drawing.',
-        spots: [{ x: 50, y: 64, lx: 74, ly: 90, name: 'the fish feeds the soil', tell: 'Squanto buried a fish with the seeds.' },
-          { x: 50, y: 22, lx: 70, ly: 8, name: 'the corn grows strong', tell: 'The fed soil helped the corn grow.' },
-          { x: 82, y: 42, lx: 90, ly: 62, name: 'food for the winter', tell: 'That fall, they had food for the winter.' }],
+      { type: 'label', photo: 'g4-ss-hist-corn-fish-wide', q: 'Moishy asks how Squanto’s corn kept the Pilgrims alive. Show him on the drawing.',
+        spots: [{ x: 50, y: 79, lx: 74, ly: 93, name: 'the fish feeds the soil', tell: 'Squanto buried a fish with the seeds.' },
+          { x: 53, y: 35, lx: 72, ly: 10, name: 'the corn grows strong', tell: 'The fed soil helped the corn grow.' },
+          { x: 82, y: 50, lx: 90, ly: 68, name: 'food for the winter', tell: 'That fall, they had food for the winter.' }],
         extra: ['gold for England'], say: 'Label how Squanto’s way of planting worked.', how: ['Like this: rain feeds a plant from above.', 'Follow it from the bottom: soil, plant, then food.'],
         why: { q: 'Why did the corn matter so much?', o: ['Without food, they could not live through winter', 'Corn was worth gold in England', 'They needed corn to fix the ship'], a: 'Without food, they could not live through winter' } }],
     done: 'Now you can tell Moishy why. We thank ה׳ every day, in our brachos.' });
