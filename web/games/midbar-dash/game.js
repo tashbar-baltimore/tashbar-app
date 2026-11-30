@@ -28,6 +28,7 @@
     look: 'Listen. Find it. Watch out for its look-alikes!',
     name: 'Read it. Run to its name or sound.',
     build: 'Build what you hear, piece by piece.',
+    rule: 'Read the word. Run to the rule it follows.',
     warm: 'Warm-up!',
     run: 'Here we go!',
     gold: 'Gold Rush!',
@@ -609,7 +610,8 @@
     rows.forEach(function (r, k) { var row = { z: 30 + k * 11, tabs: [] },   /* each beat's pieces come into view after the last beat is built: room to read them */ n = r.choices.length, lanes = n === 2 ? [-1, 1] : [-1, 0, 1];
       r.choices.forEach(function (c, i) { var t = new PX.Container(), pk = gold ? 'gold' : g.glow && c.right ? 'glow' : 'stone', bg, gl = new PX.Sprite(G.tx.glow);
         if (G.PLQ) { var pt = G.PLQ[pk]; bg = new PX.NineSlicePlane(pt, 120, 110, 120, 110); bg.scale.set(0.42); bg.width = 268 / 0.42; bg.height = 212 / 0.42; bg.position.set(-134, -106); } else { bg = new PX.Sprite(TX[pk === 'stone' ? 'plaque' : pk === 'gold' ? 'plaqueGold' : 'plaqueGlow']); bg.anchor.set(0.5); bg.scale.set(0.8); } gl.anchor.set(0.5); gl.blendMode = PX.BLEND_MODES.ADD; gl.visible = false;
-        var label = c.he ? txt(c.he, true, 110, gold ? '#5B2C00' : '#45220A', 1) : txt(c.label || '', false, c.label && c.label.length > 7 ? 44 : 56, gold ? '#5B2C00' : '#45220A', 1); label.y = c.he ? 6 : 0; var lw = label.width; if (lw > 224) label.scale.set(224 / lw);   /* a long sound (av-raw-hawm) shrinks to fit its plaque */ t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
+        var label = c.he ? txt(c.he, true, 110, gold ? '#5B2C00' : '#45220A', 1) : txt(c.label || '', false, c.label && c.label.length > 14 ? 38 : c.label && c.label.length > 7 ? 44 : 56, gold ? '#5B2C00' : '#45220A', 1);
+        if (!c.he && c.label && c.label.length > 14) { label.style.wordWrap = true; label.style.wordWrapWidth = 236; label.style.lineHeight = 42; }   /* a rule (World 4) wraps onto two lines */ label.y = c.he ? 6 : 0; var lw = label.width, lh2 = label.height; if (lw > 224 || lh2 > 176) label.scale.set(Math.min(224 / lw, 176 / lh2));   /* a long sound (av-raw-hawm) shrinks to fit its plaque */ t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
       g.rows.push(row); });
     g.rowsData = rows; return g; }
   function needClipText(G1) { var it = D.items[G1.item]; if (G1.prompt && G1.prompt.clip && BUF[G1.prompt.clip] && !AU.muted) return ''; return S.test || S.stand ? (G1.prompt && G1.prompt.text || '') : ''; }

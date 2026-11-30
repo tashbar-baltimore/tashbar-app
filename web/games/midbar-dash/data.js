@@ -125,6 +125,20 @@
       return add({ id: id, kind: 'word', he: w[0], name: w[1], sound: w[1], snd: 'W:' + w[1], step: g[0], hook: w[3] || wordHook(g[1], w[0], w[1]), tiles: w[2] || null,
         clip: 'md-word-' + id.slice(2), say: w[1], checked: 'src/KriyahMore.html K2 ' + g[0] + (w[2] ? '; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles' : '') }).id; }); });
 
+  /* ---- WORLD 4, Tricky Dunes (part 2): the app's live "tricky spots" lessons (src/OneBiteDataKodesh.html, LK.KRI.L03.02.a-L03.06.a). Generated from the
+     lessons' own SORT activities (each word and the rule-bin the lesson puts it in, in the lesson's own words) and their MATCH pairs (word + its sound).
+     Nothing is worked out by a rule here: a "rule" gate asks exactly the lesson's question about exactly the lesson's word. Hooks are each lesson's own
+     summary line. (Kometz Katan, LK.KRI.L03.01.a, has no activities in the app yet, so it waits.) */
+  var W4SRC = [{"step": "LK.KRI.L03.02.a", "line": 228, "title": "Read the sneaky Patach under the last letter", "a": "At the very end: ah first, then the letter.", "sorts": [{"bins": ["Ah sneaks in first", "Read the normal way"], "cards": [["נֹחַ", 0], ["רוּחַ", 0], ["הַגָּבִיעַ", 0], ["וַיִּסַּע", 1], ["שָׁבַע", 1], ["בָרַח", 1]]}, {"bins": ["Under the very last letter", "Under an earlier letter"], "cards": [["אִשָּׁבֵֽעַ", 0], ["וְנָסוֹעַ", 0], ["שֹׁמֵעַ", 0], ["וַיִּסַּע", 1], ["מַיִם", 1], ["שָׁבַע", 1]]}, {"bins": ["Has a sneaky ah", "No sneaky ah"], "cards": [["אִשָּׁבֵֽעַ", 0], ["וַיֹּאמֶר", 1], ["אַבְרָהָם", 1], ["אָנֹכִי", 1]]}], "pairs": [["No-ach", "נֹחַ"], ["Roo-ach", "רוּחַ"], ["vaw-rach", "בָרַח"]]}, {"step": "LK.KRI.L03.03.a", "line": 255, "title": "Breathe out a last Hei with a dot inside", "a": "Dot inside: breathe out h. Empty: quiet.", "sorts": [{"bins": ["Breathe out h", "Quiet Hei"], "cards": [["לָהּ", 0], ["שְׁמָהּ", 0], ["כַּדָּהּ", 0], ["שָׂפָה", 1], ["דִּינָֽה", 1], ["אִשָּׁה", 1]]}, {"bins": ["Breathe out h", "Quiet Hei"], "cards": [["בָֽהּ", 0], ["לִקְרָאתָהּ", 0], ["וּלְרׇחְבָּהּ", 0], ["עֲקָרָה", 1], ["קְטוּרָֽה", 1], ["חָרָֽנָה", 1]]}, {"bins": ["Last Hei speaks", "No speaking Hei"], "cards": [["לָהּ", 0], ["וַתְּהִי", 1], ["שָׂרַי", 1], ["עֲקָרָה", 1], ["אֵין", 1], ["וָלָֽד", 1]]}], "pairs": [["kad-dawh", "כַּדָּהּ"], ["ish-shaw", "אִשָּׁה"], ["im-mawh", "אִמָּהּ"]]}, {"step": "LK.KRI.L03.04.a", "line": 282, "title": "Middle Sheva: read it or keep it quiet", "a": "Shut, then open. A strong dot opens it too.", "sorts": [{"bins": ["Sheva is read", "Sheva is quiet"], "cards": [["מִבְּאֵר", 0], ["הַדְּבָרִים", 0], ["הַשְּׁלִישִׁי", 0], ["לִשְׁאֹב", 1], ["יִשְׂרָאֵל", 1], ["אַבְרָהָם", 1]]}, {"bins": ["Read the Sheva", "Keep it quiet"], "cards": [["הַגְּמַלִּים", 0], ["הַשְּׁפָחוֹת", 0], ["כַּדְּבָרִים", 0], ["וַתִּשְׁאַב", 1], ["אַבְרָם", 1], ["וַיִּשְׁתַּחוּ", 1]]}], "pairs": []}, {"step": "LK.KRI.L03.05.a", "line": 309, "title": "Dot on top: check the letter before, Vav and Shin", "a": "Check the letter before!", "sorts": [{"bins": ["Vav says vo", "Vav says only oh"], "cards": [["מִצְוֺתַי", 0], ["עֲוֺן", 0], ["חֻקּוֹתַי", 1], ["וְתוֹרֹתָֽי", 1], ["הַגּוֹיִם", 1], ["יוֹם", 1]]}, {"bins": ["Says only oh", "Says vo"], "cards": [["שָׁלוֹם", 0], ["אוֹר", 0], ["לוֹ", 0], ["הַגּוֹיִם", 0], ["מִצְוֺתַי", 1], ["עֲוֺן", 1]]}, {"bins": ["Hat for the letter before", "Hat for the Shin or Sin"], "cards": [["שְׁלֹשָׁה", 0], ["יֹשֵׁב", 0], ["שֹׁמֵעַ", 1], ["כִּבְשֹׂת", 1]]}], "pairs": [["mitz-vo-sai", "מִצְוֺתַי"], ["a-von", "עֲוֺן"], ["chuk-ko-sai", "חֻקּוֹתַי"]]}, {"step": "LK.KRI.L03.06.a", "line": 653, "title": "Read a new word piece by piece, check the end", "a": "Pieces first, check the end, then fast.", "sorts": [{"bins": ["Ah first, then the letter", "Breathe out an h", "Keep the last letter quiet"], "cards": [["רוּחַ", 0], ["שֹׁמֵעַ", 0], ["כַּדָּהּ", 1], ["אִמָּהּ", 1], ["שָׁנָה", 2], ["אִשָּׁה", 2]]}, {"bins": ["A trick at the end", "No trick at the end"], "cards": [["לְאׇרְכָּהּ", 0], ["וּלְרׇחְבָּהּ", 0], ["קוּם", 1], ["בָּאָרֶץ", 1], ["אֶתְּנֶֽנָּה", 1]]}], "pairs": [["lig-ma-le-chaw", "לִגְמַלֶּיךָ"], ["mi-kad-daych", "מִכַּדֵּֽךְ"], ["va-yav-raych", "וַיַּבְרֵךְ"]]}];
+  var W4 = {};
+  W4SRC.forEach(function (L) { var key = L.step.slice(8, 13).replace('.', ''), ids = [];
+    L.sorts.forEach(function (so, k) { so.cards.forEach(function (c, n) { ids.push(add({ id: 'r.' + key + '.' + k + n, kind: 'rule', he: c[0], name: so.bins[c[1]], bins: so.bins, bin: c[1], snd: 'R:' + key + k + n,
+      step: L.step, hook: L.a, say: so.bins[c[1]], clip: '', checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', sort ' + (k + 1) + ')' }).id); }); });
+    L.pairs.forEach(function (pr) { var id = 'w.' + pr[0].toLowerCase().replace(/[^a-z]/g, ''); if (ITEMS[id]) return;
+      ids.push(add({ id: id, kind: 'word', he: pr[1], name: pr[0], sound: pr[0], snd: 'W:' + pr[0].toLowerCase(), step: L.step, hook: pr[0] + ': ' + L.a, tiles: null,
+        clip: 'md-word-' + id.slice(2), say: pr[0], checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', match)' }).id); });
+    W4[key] = ids; });
+
   /* ---- SOUND-TWINS (critical, PART 1.4 A): pairs that sound the same in Litvish havara. Two items with the same sound key are
      twins automatically; these lists are the HoS's named pairs (checked by the test to really be twins) plus pairs the rebbe marks. */
   var TWINS_NAMED = [['veis', 'vav'], ['ches', 'chaf'], ['tes', 'tav'], ['kaf', 'kuf'], ['samech', 'sin'], ['samech', 'sav'], ['sin', 'sav'], ['alef', 'ayin'],
@@ -210,6 +224,17 @@
         { id: 'W3.6', step: 'LK.KRI.L02.06.a', title: 'First real words', items: WORDS.real },
         { id: 'W3.R2', review: true, boss: true, title: 'Review: Blending Bridge', from: ['W3.4', 'W3.5', 'W3.6'] }
       ] }
+    ,
+    { id: 'W4', name: 'Tricky Dunes', look: 'oasis', art: 'dunes', story: ['Tricky spots hide in the dunes, like sneaky ah sounds.', 'Spot each trick and read it the right way!'], goal: 'Spot the tricky spots and read them right.', kinds: ['rule', 'hear', 'name'],
+      levels: [
+        { id: 'W4.1', step: 'LK.KRI.L03.02.a', title: 'The sneaky Patach', items: W4['0302'] },
+        { id: 'W4.2', step: 'LK.KRI.L03.03.a', title: 'A Hei with a dot', items: W4['0303'] },
+        { id: 'W4.R1', review: true, title: 'Review: sneaky ah and Hei', from: ['W4.1', 'W4.2'] },
+        { id: 'W4.3', step: 'LK.KRI.L03.04.a', title: 'Sheva in the middle', items: W4['0304'] },
+        { id: 'W4.4', step: 'LK.KRI.L03.05.a', title: 'Tricky dots', items: W4['0305'] },
+        { id: 'W4.5', step: 'LK.KRI.L03.06.a', title: 'Check the end', items: W4['0306'] },
+        { id: 'W4.R2', review: true, boss: true, title: 'Review: Tricky Dunes', from: ['W4.3', 'W4.4', 'W4.5'] }
+      ] }
   ];
   /* a review level has the items of the levels it reviews */
   W.forEach(function (w) { w.levels.forEach(function (lv) { lv.world = w.id; if (lv.review) { lv.items = []; lv.from.forEach(function (f) { w.levels.filter(function (x) { return x.id === f; })[0].items.forEach(function (i) { if (lv.items.indexOf(i) < 0) lv.items.push(i); }); }); lv.step = 'review'; } }); });
@@ -217,11 +242,12 @@
   var STEPS = ['LK.KRI.L01.01.a', 'LK.KRI.L01.01.b', 'LK.KRI.L01.02.a', 'LK.KRI.L01.02.b', 'LK.KRI.L01.02.c', 'LK.KRI.L01.02.d', 'LK.KRI.L01.03.a', 'LK.KRI.L01.04.a',
     'LK.KRI.L01.05.a', 'LK.KRI.L01.05.b', 'LK.KRI.L01.05.c', 'LK.KRI.L01.06.a', 'LK.KRI.L01.06.b', 'LK.KRI.L01.07.a', 'LK.KRI.L01.07.b', 'LK.KRI.L02.01.a',
     'LK.KRI.L01.08.a', 'LK.KRI.L01.07.c', 'LK.KRI.L01.08.b', 'LK.KRI.L02.04.a',
-    'LK.KRI.L02.02.a', 'LK.KRI.L02.02.b', 'LK.KRI.L02.03.a', 'LK.KRI.L02.03.b', 'LK.KRI.L02.05.a', 'LK.KRI.L02.06.a'];
+    'LK.KRI.L02.02.a', 'LK.KRI.L02.02.b', 'LK.KRI.L02.03.a', 'LK.KRI.L02.03.b', 'LK.KRI.L02.05.a', 'LK.KRI.L02.06.a',
+    'LK.KRI.L03.02.a', 'LK.KRI.L03.03.a', 'LK.KRI.L03.04.a', 'LK.KRI.L03.05.a', 'LK.KRI.L03.06.a'];
 
   /* ---- the rebbe's recordings: which worlds have every clip they need. Until a world is true, real boys see "Coming soon"
      there and TEST- boys play it silent (PART 5). Set a world to true only in the pull request that adds all its clips to art/sounds. */
-  var CLIPS_READY = { W1: false, W2: false, W3: false };
+  var CLIPS_READY = { W1: false, W2: false, W3: false, W4: false };
   /* the game's pictures in art/pics (order 1, 2026-11-30). Anything not listed, or not loaded yet, is drawn in code (PART 3.6). */
   var ART = { 'dash-title': 2, 'dash-end': 2, 'dash-map': 2, 'dash-card': 1, 'dash-gate': 1, 'dash-gate-gold': 1,
     'dash-w1-sky': 2, 'dash-w1-far': 2, 'dash-w1-mid': 2, 'dash-w1-near': 2, 'dash-w2-sky': 2, 'dash-w2-far': 2, 'dash-w2-mid': 2, 'dash-w2-near': 2,
@@ -257,8 +283,7 @@
   var TRAILS = [{ id: 'gold', name: 'Gold sparks', at: 0 }, { id: 'stars', name: 'Starlight', at: 40 }, { id: 'sky', name: 'Sky blue', at: 120 },
     { id: 'comet', name: 'Comet', at: 250 }, { id: 'crown', name: 'Crown of light', at: 450 }];
   /* the rest of the journey to the camp (shown on the map; built one world at a time, only from rebbe-checked content) */
-  var COMING = [{ id: 'W4', name: 'Tricky Dunes', goal: 'Tricky spots: the Sheva in the middle, the sneaky Patach, Kometz Katan.' },
-    { id: 'W5', name: 'Siddur Springs', goal: 'Read real tefillah phrases smoothly.' }, { id: 'W6', name: 'Chumash Camp', goal: 'Read Chumash words and know what they mean.' }];
+  var COMING = [{ id: 'W5', name: 'Siddur Springs', goal: 'Read real tefillah phrases smoothly.' }, { id: 'W6', name: 'Chumash Camp', goal: 'Read Chumash words and know what they mean.' }];
   var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, twinsCaution: TWINS_CAUTION, looks: LOOKS, spot: SPOT,
     clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS, props: PROPS, sheets: SHEETS, boxes: BOXES, trails: TRAILS, coming: COMING };
   /* are a and b sound-twins? (same Litvish sound, or a pair named above) */

@@ -66,7 +66,7 @@
   /* ---------------- gates ---------------- */
   /* the ladder (PART 2.3): 1 the right one glows, 2 clearly different, 3 close (never twins), 4 the other direction, 5 builder, 6 at speed */
   function ladder(s) { return Math.min(6, s + 1); }
-  function kindsFor(item, step, wid) { var w = world(wid) || D.worlds[0], it = D.items[item], k = w.kinds;
+  function kindsFor(item, step, wid) { var w = world(wid) || D.worlds[0], it = D.items[item], k = w.kinds; if (it.kind === 'rule') return ['rule'];
     /* every gate is real reading (HoS 2026-11-30: "not match the aleph to the aleph"): he hears it and finds it, or sees it and says
        what it is, or builds it. "look" is never a shape-to-same-shape match: he HEARS it and must find it among its look-alikes. */
     if (step <= 2) return ['hear', 'name'];
@@ -102,11 +102,15 @@
   function gate(P, lid, id, step, o) { o = o || {}; var R = o.R || Math.random, it = D.items[id], wid = D.level(lid).world, n = o.focus ? 2 : 3;
     var ks = o.kind ? [o.kind] : kindsFor(id, step, wid), kind = ks[0];
     if (o.avoid && ks.length > 1 && ks[0] === o.avoid) kind = ks[1];
+    if (it.kind === 'rule') kind = 'rule';   /* World 4: he reads the lesson's word and runs to the lesson's rule for it */
     if (kind === 'build' && it.kind !== 'syl' && !(it.kind === 'word' && it.tiles)) kind = 'name';
     var g = { item: id, kind: kind, step: step, glow: step <= 1 || !!o.hint, magnet: step <= 1 || !!o.hint, phase: o.phase || 'run', world: wid };
     if (kind === 'build' && it.kind === 'syl' && pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).length < 2) kind = 'name';
     if (kind === 'build' && it.kind === 'word' && wordParts(lid, it, n, R).some(function (r) { return r.length < 2; })) kind = 'name';   /* too few nekudos taught yet to build with */
     g.kind = kind;
+    if (kind === 'rule') { var bins = it.bins.map(function (b, i) { return { id: 'b:' + i, label: b, he: '', right: i === it.bin }; });
+      if (o.focus && bins.length > 2) bins = [bins[it.bin]].concat(shuffle(bins.filter(function (b) { return !b.right; }), R).slice(0, 1));
+      g.choices = shuffle(bins, R); g.prompt = { he: it.he, clip: '', text: '' }; return g; }
     if (kind === 'build' && it.kind === 'word') {   /* World 3: build the word beat by beat, from the pieces its lesson gives (never split by a rule) */
       g.parts = wordParts(lid, it, n, R).map(function (row, k) { return { choices: shuffle(row, R).map(function (pc) { return { id: 'p:' + pc, he: pc, right: pc === it.tiles[k] }; }) }; });
       g.prompt = { he: '', clip: it.clip, text: it.sound }; g.choices = g.parts[0].choices; return g; }
@@ -170,6 +174,8 @@
   Run.prototype.next = function (now) { if (this.reteach.length) return { reteach: this.reteach.shift() };
     var g, G, avoid = this.lastKinds.length >= 2 && this.lastKinds[0] === this.lastKinds[1] ? this.lastKinds[0] : '';
     /* a gate needs at least 2 choices: an item with nothing yet to stand beside (Kometz, the very first nekuda) is practiced inside its syllables */
+    if (avoid && this.q.length > 1) { var self = this, swap = -1; for (var qi = 1; qi < Math.min(this.q.length, 5) && swap < 0; qi++) { var it0 = D.items[this.q[0].item], itq = D.items[this.q[qi].item];
+        if (it0 && itq && (it0.kind === 'rule') !== (itq.kind === 'rule') && this.q[qi].phase === this.q[0].phase) swap = qi; } if (swap > 0) { var tmp = this.q[0]; this.q[0] = this.q[swap]; this.q[swap] = tmp; } }   /* World 4: mix rule gates with sound gates */
     do { g = this.q.shift(); if (!g) return null; G = gate(this.P, this.lid, g.item, g.step, { R: this.R, focus: this.plan.focus, phase: g.phase, hint: g.hint, avoid: avoid, kind: g.kind }); }
     while ((G.parts ? G.parts : [G]).some(function (p) { return p.choices.length < 2; }));
     G.isNew = !!g.isNew; G.easy = !!g.easy; G.hint = !!g.hint; this.lastKinds.unshift(G.kind); this.lastKinds.length = 2; this.cur = G; return { gate: G }; };
@@ -216,7 +222,9 @@
     P.pl = 1; P.cur = current(P); return { level: P.cur }; };
 
   /* ---------------- saving (under 4,000 characters; trim the strongest and oldest first, never the struggling) ---------------- */
-  function pack(P, max) { max = max || MAX_SAVE; var out = JSON.parse(JSON.stringify(P)), s = JSON.stringify(out);
+  function pack(P, max) { max = max || MAX_SAVE; var out = JSON.parse(JSON.stringify(P));
+    Object.keys(out.lv || {}).forEach(function (k) { if (!D.level(k) || !out.lv[k]) delete out.lv[k]; });   /* only real levels with something to keep */
+    var s = JSON.stringify(out);
     if (s.length <= max) return out;
     var ids = Object.keys(out.it).filter(function (i) { var a = out.it[i]; return a[0] >= 3 && !(a[3] > 0 && a[0] < 4); })
       .sort(function (a, b) { var A = out.it[a], B = out.it[b]; return (B[0] - A[0]) || (A[2] - B[2]); });

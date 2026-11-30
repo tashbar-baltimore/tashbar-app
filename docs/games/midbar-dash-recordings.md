@@ -234,7 +234,7 @@ Rabbi Khaver records every Hebrew sound in the game: no computer voice ever says
 
 ## Part 5 · World 3 (Blending Bridge): the words (56)
 
-Say each whole word clearly, the way the Blending lessons say it.
+Say each whole word clearly, the way its lesson says it.
 
 | # | File | Say this word | How it should sound | Used in |
 |---|---|---|---|---|
@@ -295,7 +295,26 @@ Say each whole word clearly, the way the Blending lessons say it.
 | 259 | `md-word-bawrooch.mp3` | ⁨בָּרוּךְ⁩ | baw-rooch | World 3 |
 | 260 | `md-word-chanookaw.mp3` | ⁨חֲנֻכָּה⁩ | cha-noo-kaw | World 3 |
 
-Total: 260 clips.
+## Part 6 · World 4 (Tricky Dunes): the words (12)
+
+Say each whole word clearly, the way its lesson says it.
+
+| # | File | Say this word | How it should sound | Used in |
+|---|---|---|---|---|
+| 261 | `md-word-noach.mp3` | ⁨נֹחַ⁩ | No-ach | World 4 |
+| 262 | `md-word-rooach.mp3` | ⁨רוּחַ⁩ | Roo-ach | World 4 |
+| 263 | `md-word-vawrach.mp3` | ⁨בָרַח⁩ | vaw-rach | World 4 |
+| 264 | `md-word-kaddawh.mp3` | ⁨כַּדָּהּ⁩ | kad-dawh | World 4 |
+| 265 | `md-word-ishshaw.mp3` | ⁨אִשָּׁה⁩ | ish-shaw | World 4 |
+| 266 | `md-word-immawh.mp3` | ⁨אִמָּהּ⁩ | im-mawh | World 4 |
+| 267 | `md-word-mitzvosai.mp3` | ⁨מִצְוֺתַי⁩ | mitz-vo-sai | World 4 |
+| 268 | `md-word-avon.mp3` | ⁨עֲוֺן⁩ | a-von | World 4 |
+| 269 | `md-word-chukkosai.mp3` | ⁨חֻקּוֹתַי⁩ | chuk-ko-sai | World 4 |
+| 270 | `md-word-ligmalechaw.mp3` | ⁨לִגְמַלֶּיךָ⁩ | lig-ma-le-chaw | World 4 |
+| 271 | `md-word-mikaddaych.mp3` | ⁨מִכַּדֵּֽךְ⁩ | mi-kad-daych | World 4 |
+| 272 | `md-word-vayavraych.mp3` | ⁨וַיַּבְרֵךְ⁩ | va-yav-raych | World 4 |
+
+Total: 272 clips.
 
 ## Later parts (sent the same way when their world is built)
 

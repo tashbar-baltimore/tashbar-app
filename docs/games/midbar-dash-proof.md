@@ -351,6 +351,119 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨בָּרוּךְ⁩ | baw-rooch | baw-rooch | baw-rooch: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨חֶסֶד⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨אֱמֶת⁩ ⁨חֲנֻכָּה⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אַבְרָהָם⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨מִצְוָה⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
 | ⁨חֲנֻכָּה⁩ | cha-noo-kaw | cha-noo-kaw | cha-noo-kaw: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨חֶסֶד⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨אֱמֶת⁩ ⁨בָּרוּךְ⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אַבְרָהָם⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨מִצְוָה⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
 
+
+## Tricky Dunes (W4)
+
+### W4.1 · The sneaky Patach (`LK.KRI.L03.02.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨נֹחַ⁩ | (rule) | lesson's answer: **Ah sneaks in first** | At the very end: ah first, then the letter. |  | Read the normal way | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 1) |
+| ⁨רוּחַ⁩ | (rule) | lesson's answer: **Ah sneaks in first** | At the very end: ah first, then the letter. |  | Read the normal way | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 1) |
+| ⁨הַגָּבִיעַ⁩ | (rule) | lesson's answer: **Ah sneaks in first** | At the very end: ah first, then the letter. |  | Read the normal way | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 1) |
+| ⁨וַיִּסַּע⁩ | (rule) | lesson's answer: **Read the normal way** | At the very end: ah first, then the letter. |  | Ah sneaks in first | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 1) |
+| ⁨שָׁבַע⁩ | (rule) | lesson's answer: **Read the normal way** | At the very end: ah first, then the letter. |  | Ah sneaks in first | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 1) |
+| ⁨בָרַח⁩ | (rule) | lesson's answer: **Read the normal way** | At the very end: ah first, then the letter. |  | Ah sneaks in first | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 1) |
+| ⁨אִשָּׁבֵֽעַ⁩ | (rule) | lesson's answer: **Under the very last letter** | At the very end: ah first, then the letter. |  | Under an earlier letter | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 2) |
+| ⁨וְנָסוֹעַ⁩ | (rule) | lesson's answer: **Under the very last letter** | At the very end: ah first, then the letter. |  | Under an earlier letter | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 2) |
+| ⁨שֹׁמֵעַ⁩ | (rule) | lesson's answer: **Under the very last letter** | At the very end: ah first, then the letter. |  | Under an earlier letter | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 2) |
+| ⁨וַיִּסַּע⁩ | (rule) | lesson's answer: **Under an earlier letter** | At the very end: ah first, then the letter. |  | Under the very last letter | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 2) |
+| ⁨מַיִם⁩ | (rule) | lesson's answer: **Under an earlier letter** | At the very end: ah first, then the letter. |  | Under the very last letter | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 2) |
+| ⁨שָׁבַע⁩ | (rule) | lesson's answer: **Under an earlier letter** | At the very end: ah first, then the letter. |  | Under the very last letter | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 2) |
+| ⁨אִשָּׁבֵֽעַ⁩ | (rule) | lesson's answer: **Has a sneaky ah** | At the very end: ah first, then the letter. |  | No sneaky ah | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 3) |
+| ⁨וַיֹּאמֶר⁩ | (rule) | lesson's answer: **No sneaky ah** | At the very end: ah first, then the letter. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 3) |
+| ⁨אַבְרָהָם⁩ | (rule) | lesson's answer: **No sneaky ah** | At the very end: ah first, then the letter. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 3) |
+| ⁨אָנֹכִי⁩ | (rule) | lesson's answer: **No sneaky ah** | At the very end: ah first, then the letter. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 3) |
+| ⁨נֹחַ⁩ | No-ach | No-ach | No-ach: At the very end: ah first, then the letter. |  | ⁨בָּא⁩ ⁨לֶחֶם⁩ ⁨יָפֶה⁩ ⁨גַּל⁩ ⁨קָרָא⁩ ⁨מִצְוָה⁩ ⁨רוּחַ⁩ ⁨סֵפֶר⁩ ⁨שָׂדֶה⁩ ⁨שׁוּק⁩ ⁨תּוֹרָה⁩ ⁨עֵץ⁩ ⁨לֵב⁩ ⁨אַבָּא⁩ ⁨נֵר⁩ ⁨חֶסֶד⁩ ⁨דָּבָר⁩ ⁨סַל⁩ ⁨חָלָה⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨אַבְרָהָם⁩ ⁨כִּסֵּא⁩ ⁨חָלָב⁩ ⁨מֹשֶׁה⁩ ⁨גַּן⁩ ⁨שׁוֹפָר⁩ ⁨מִן⁩ ⁨סֻכָה⁩ ⁨אִמָּא⁩ ⁨זֶה⁩ ⁨סֻכָּה⁩ ⁨שֵׁם⁩ ⁨אָמֵן⁩ ⁨דּוֹד⁩ ⁨מִטָּה⁩ ⁨חַלָּה⁩ ⁨הוּא⁩ ⁨גָּמָל⁩ ⁨יָד⁩ ⁨בָרַח⁩ ⁨יוֹם⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
+| ⁨רוּחַ⁩ | Roo-ach | Roo-ach | Roo-ach: At the very end: ah first, then the letter. |  | ⁨בָּא⁩ ⁨לֶחֶם⁩ ⁨יָפֶה⁩ ⁨גַּל⁩ ⁨קָרָא⁩ ⁨מִצְוָה⁩ ⁨נֹחַ⁩ ⁨סֵפֶר⁩ ⁨שָׂדֶה⁩ ⁨שׁוּק⁩ ⁨תּוֹרָה⁩ ⁨עֵץ⁩ ⁨לֵב⁩ ⁨אַבָּא⁩ ⁨נֵר⁩ ⁨חֶסֶד⁩ ⁨דָּבָר⁩ ⁨סַל⁩ ⁨חָלָה⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨אַבְרָהָם⁩ ⁨כִּסֵּא⁩ ⁨חָלָב⁩ ⁨מֹשֶׁה⁩ ⁨גַּן⁩ ⁨שׁוֹפָר⁩ ⁨מִן⁩ ⁨סֻכָה⁩ ⁨אִמָּא⁩ ⁨זֶה⁩ ⁨סֻכָּה⁩ ⁨שֵׁם⁩ ⁨אָמֵן⁩ ⁨דּוֹד⁩ ⁨מִטָּה⁩ ⁨חַלָּה⁩ ⁨הוּא⁩ ⁨גָּמָל⁩ ⁨יָד⁩ ⁨בָרַח⁩ ⁨יוֹם⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
+| ⁨בָרַח⁩ | vaw-rach | vaw-rach | vaw-rach: At the very end: ah first, then the letter. |  | ⁨בָּא⁩ ⁨לֶחֶם⁩ ⁨יָפֶה⁩ ⁨גַּל⁩ ⁨קָרָא⁩ ⁨מִצְוָה⁩ ⁨נֹחַ⁩ ⁨סֵפֶר⁩ ⁨שָׂדֶה⁩ ⁨שׁוּק⁩ ⁨תּוֹרָה⁩ ⁨עֵץ⁩ ⁨לֵב⁩ ⁨אַבָּא⁩ ⁨נֵר⁩ ⁨חֶסֶד⁩ ⁨דָּבָר⁩ ⁨סַל⁩ ⁨חָלָה⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨אַבְרָהָם⁩ ⁨כִּסֵּא⁩ ⁨חָלָב⁩ ⁨מֹשֶׁה⁩ ⁨גַּן⁩ ⁨שׁוֹפָר⁩ ⁨מִן⁩ ⁨סֻכָה⁩ ⁨אִמָּא⁩ ⁨זֶה⁩ ⁨סֻכָּה⁩ ⁨שֵׁם⁩ ⁨אָמֵן⁩ ⁨דּוֹד⁩ ⁨מִטָּה⁩ ⁨חַלָּה⁩ ⁨הוּא⁩ ⁨גָּמָל⁩ ⁨יָד⁩ ⁨רוּחַ⁩ ⁨יוֹם⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
+
+### W4.2 · A Hei with a dot (`LK.KRI.L03.03.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨לָהּ⁩ | (rule) | lesson's answer: **Breathe out h** | Dot inside: breathe out h. Empty: quiet. |  | Quiet Hei | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 1) |
+| ⁨שְׁמָהּ⁩ | (rule) | lesson's answer: **Breathe out h** | Dot inside: breathe out h. Empty: quiet. |  | Quiet Hei | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 1) |
+| ⁨כַּדָּהּ⁩ | (rule) | lesson's answer: **Breathe out h** | Dot inside: breathe out h. Empty: quiet. |  | Quiet Hei | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 1) |
+| ⁨שָׂפָה⁩ | (rule) | lesson's answer: **Quiet Hei** | Dot inside: breathe out h. Empty: quiet. |  | Breathe out h | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 1) |
+| ⁨דִּינָֽה⁩ | (rule) | lesson's answer: **Quiet Hei** | Dot inside: breathe out h. Empty: quiet. |  | Breathe out h | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 1) |
+| ⁨אִשָּׁה⁩ | (rule) | lesson's answer: **Quiet Hei** | Dot inside: breathe out h. Empty: quiet. |  | Breathe out h | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 1) |
+| ⁨בָֽהּ⁩ | (rule) | lesson's answer: **Breathe out h** | Dot inside: breathe out h. Empty: quiet. |  | Quiet Hei | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 2) |
+| ⁨לִקְרָאתָהּ⁩ | (rule) | lesson's answer: **Breathe out h** | Dot inside: breathe out h. Empty: quiet. |  | Quiet Hei | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 2) |
+| ⁨וּלְרׇחְבָּהּ⁩ | (rule) | lesson's answer: **Breathe out h** | Dot inside: breathe out h. Empty: quiet. |  | Quiet Hei | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 2) |
+| ⁨עֲקָרָה⁩ | (rule) | lesson's answer: **Quiet Hei** | Dot inside: breathe out h. Empty: quiet. |  | Breathe out h | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 2) |
+| ⁨קְטוּרָֽה⁩ | (rule) | lesson's answer: **Quiet Hei** | Dot inside: breathe out h. Empty: quiet. |  | Breathe out h | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 2) |
+| ⁨חָרָֽנָה⁩ | (rule) | lesson's answer: **Quiet Hei** | Dot inside: breathe out h. Empty: quiet. |  | Breathe out h | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 2) |
+| ⁨לָהּ⁩ | (rule) | lesson's answer: **Last Hei speaks** | Dot inside: breathe out h. Empty: quiet. |  | No speaking Hei | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
+| ⁨וַתְּהִי⁩ | (rule) | lesson's answer: **No speaking Hei** | Dot inside: breathe out h. Empty: quiet. |  | Last Hei speaks | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
+| ⁨שָׂרַי⁩ | (rule) | lesson's answer: **No speaking Hei** | Dot inside: breathe out h. Empty: quiet. |  | Last Hei speaks | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
+| ⁨עֲקָרָה⁩ | (rule) | lesson's answer: **No speaking Hei** | Dot inside: breathe out h. Empty: quiet. |  | Last Hei speaks | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
+| ⁨אֵין⁩ | (rule) | lesson's answer: **No speaking Hei** | Dot inside: breathe out h. Empty: quiet. |  | Last Hei speaks | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
+| ⁨וָלָֽד⁩ | (rule) | lesson's answer: **No speaking Hei** | Dot inside: breathe out h. Empty: quiet. |  | Last Hei speaks | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
+| ⁨כַּדָּהּ⁩ | kad-dawh | kad-dawh | kad-dawh: Dot inside: breathe out h. Empty: quiet. |  | ⁨לֶחֶם⁩ ⁨יוֹם⁩ ⁨שָׁלוֹם⁩ ⁨אִמָּא⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨מִצְוָה⁩ ⁨מִטָּה⁩ ⁨שׁוֹפָר⁩ ⁨מָה⁩ ⁨זֶה⁩ ⁨שַׁבָּת⁩ ⁨אַבָּא⁩ ⁨בָרַח⁩ ⁨זָהָב⁩ ⁨נֹחַ⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨אוֹר⁩ ⁨יָפֶה⁩ ⁨בָּא⁩ ⁨נֵר⁩ ⁨גַּם⁩ ⁨טוֹב⁩ ⁨אֱמֶת⁩ ⁨קָרָא⁩ ⁨הוּא⁩ ⁨דָּג⁩ ⁨עֵץ⁩ ⁨יֶלֶד⁩ ⁨חָלָה⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨שֵׁם⁩ ⁨חָלָב⁩ ⁨שָׂדֶה⁩ ⁨כִּסֵּא⁩ ⁨בָּרוּךְ⁩ ⁨סַל⁩ ⁨אָמֵן⁩ ⁨רוּחַ⁩ ⁨תּוֹרָה⁩ ⁨סֻכָּה⁩ ⁨גַּל⁩ ⁨מֹשֶׁה⁩ ⁨כֶּלֶב⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
+| ⁨אִשָּׁה⁩ | ish-shaw | ish-shaw | ish-shaw: Dot inside: breathe out h. Empty: quiet. |  | ⁨לֶחֶם⁩ ⁨יוֹם⁩ ⁨שָׁלוֹם⁩ ⁨אִמָּא⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨מִצְוָה⁩ ⁨מִטָּה⁩ ⁨שׁוֹפָר⁩ ⁨מָה⁩ ⁨זֶה⁩ ⁨שַׁבָּת⁩ ⁨אַבָּא⁩ ⁨בָרַח⁩ ⁨זָהָב⁩ ⁨נֹחַ⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨אוֹר⁩ ⁨יָפֶה⁩ ⁨בָּא⁩ ⁨נֵר⁩ ⁨גַּם⁩ ⁨טוֹב⁩ ⁨אֱמֶת⁩ ⁨קָרָא⁩ ⁨הוּא⁩ ⁨דָּג⁩ ⁨עֵץ⁩ ⁨יֶלֶד⁩ ⁨חָלָה⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨שֵׁם⁩ ⁨חָלָב⁩ ⁨שָׂדֶה⁩ ⁨כִּסֵּא⁩ ⁨בָּרוּךְ⁩ ⁨סַל⁩ ⁨אָמֵן⁩ ⁨רוּחַ⁩ ⁨תּוֹרָה⁩ ⁨סֻכָּה⁩ ⁨גַּל⁩ ⁨מֹשֶׁה⁩ ⁨כֶּלֶב⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
+| ⁨אִמָּהּ⁩ | im-mawh | im-mawh | im-mawh: Dot inside: breathe out h. Empty: quiet. |  | ⁨לֶחֶם⁩ ⁨יוֹם⁩ ⁨שָׁלוֹם⁩ ⁨אִמָּא⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨מִצְוָה⁩ ⁨מִטָּה⁩ ⁨שׁוֹפָר⁩ ⁨מָה⁩ ⁨זֶה⁩ ⁨שַׁבָּת⁩ ⁨אַבָּא⁩ ⁨בָרַח⁩ ⁨זָהָב⁩ ⁨נֹחַ⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨אוֹר⁩ ⁨יָפֶה⁩ ⁨בָּא⁩ ⁨נֵר⁩ ⁨גַּם⁩ ⁨טוֹב⁩ ⁨אֱמֶת⁩ ⁨קָרָא⁩ ⁨הוּא⁩ ⁨דָּג⁩ ⁨עֵץ⁩ ⁨יֶלֶד⁩ ⁨חָלָה⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨שֵׁם⁩ ⁨חָלָב⁩ ⁨שָׂדֶה⁩ ⁨כִּסֵּא⁩ ⁨בָּרוּךְ⁩ ⁨סַל⁩ ⁨אָמֵן⁩ ⁨רוּחַ⁩ ⁨תּוֹרָה⁩ ⁨סֻכָּה⁩ ⁨גַּל⁩ ⁨מֹשֶׁה⁩ ⁨כֶּלֶב⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
+
+### W4.3 · Sheva in the middle (`LK.KRI.L03.04.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨מִבְּאֵר⁩ | (rule) | lesson's answer: **Sheva is read** | Shut, then open. A strong dot opens it too. |  | Sheva is quiet | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 1) |
+| ⁨הַדְּבָרִים⁩ | (rule) | lesson's answer: **Sheva is read** | Shut, then open. A strong dot opens it too. |  | Sheva is quiet | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 1) |
+| ⁨הַשְּׁלִישִׁי⁩ | (rule) | lesson's answer: **Sheva is read** | Shut, then open. A strong dot opens it too. |  | Sheva is quiet | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 1) |
+| ⁨לִשְׁאֹב⁩ | (rule) | lesson's answer: **Sheva is quiet** | Shut, then open. A strong dot opens it too. |  | Sheva is read | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 1) |
+| ⁨יִשְׂרָאֵל⁩ | (rule) | lesson's answer: **Sheva is quiet** | Shut, then open. A strong dot opens it too. |  | Sheva is read | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 1) |
+| ⁨אַבְרָהָם⁩ | (rule) | lesson's answer: **Sheva is quiet** | Shut, then open. A strong dot opens it too. |  | Sheva is read | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 1) |
+| ⁨הַגְּמַלִּים⁩ | (rule) | lesson's answer: **Read the Sheva** | Shut, then open. A strong dot opens it too. |  | Keep it quiet | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 2) |
+| ⁨הַשְּׁפָחוֹת⁩ | (rule) | lesson's answer: **Read the Sheva** | Shut, then open. A strong dot opens it too. |  | Keep it quiet | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 2) |
+| ⁨כַּדְּבָרִים⁩ | (rule) | lesson's answer: **Read the Sheva** | Shut, then open. A strong dot opens it too. |  | Keep it quiet | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 2) |
+| ⁨וַתִּשְׁאַב⁩ | (rule) | lesson's answer: **Keep it quiet** | Shut, then open. A strong dot opens it too. |  | Read the Sheva | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 2) |
+| ⁨אַבְרָם⁩ | (rule) | lesson's answer: **Keep it quiet** | Shut, then open. A strong dot opens it too. |  | Read the Sheva | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 2) |
+| ⁨וַיִּשְׁתַּחוּ⁩ | (rule) | lesson's answer: **Keep it quiet** | Shut, then open. A strong dot opens it too. |  | Read the Sheva | src/OneBiteDataKodesh.html line 282 (LK.KRI.L03.04.a, sort 2) |
+
+### W4.4 · Tricky dots (`LK.KRI.L03.05.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨מִצְוֺתַי⁩ | (rule) | lesson's answer: **Vav says vo** | Check the letter before! |  | Vav says only oh | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 1) |
+| ⁨עֲוֺן⁩ | (rule) | lesson's answer: **Vav says vo** | Check the letter before! |  | Vav says only oh | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 1) |
+| ⁨חֻקּוֹתַי⁩ | (rule) | lesson's answer: **Vav says only oh** | Check the letter before! |  | Vav says vo | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 1) |
+| ⁨וְתוֹרֹתָֽי⁩ | (rule) | lesson's answer: **Vav says only oh** | Check the letter before! |  | Vav says vo | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 1) |
+| ⁨הַגּוֹיִם⁩ | (rule) | lesson's answer: **Vav says only oh** | Check the letter before! |  | Vav says vo | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 1) |
+| ⁨יוֹם⁩ | (rule) | lesson's answer: **Vav says only oh** | Check the letter before! |  | Vav says vo | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 1) |
+| ⁨שָׁלוֹם⁩ | (rule) | lesson's answer: **Says only oh** | Check the letter before! |  | Says vo | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 2) |
+| ⁨אוֹר⁩ | (rule) | lesson's answer: **Says only oh** | Check the letter before! |  | Says vo | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 2) |
+| ⁨לוֹ⁩ | (rule) | lesson's answer: **Says only oh** | Check the letter before! |  | Says vo | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 2) |
+| ⁨הַגּוֹיִם⁩ | (rule) | lesson's answer: **Says only oh** | Check the letter before! |  | Says vo | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 2) |
+| ⁨מִצְוֺתַי⁩ | (rule) | lesson's answer: **Says vo** | Check the letter before! |  | Says only oh | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 2) |
+| ⁨עֲוֺן⁩ | (rule) | lesson's answer: **Says vo** | Check the letter before! |  | Says only oh | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 2) |
+| ⁨שְׁלֹשָׁה⁩ | (rule) | lesson's answer: **Hat for the letter before** | Check the letter before! |  | Hat for the Shin or Sin | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 3) |
+| ⁨יֹשֵׁב⁩ | (rule) | lesson's answer: **Hat for the letter before** | Check the letter before! |  | Hat for the Shin or Sin | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 3) |
+| ⁨שֹׁמֵעַ⁩ | (rule) | lesson's answer: **Hat for the Shin or Sin** | Check the letter before! |  | Hat for the letter before | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 3) |
+| ⁨כִּבְשֹׂת⁩ | (rule) | lesson's answer: **Hat for the Shin or Sin** | Check the letter before! |  | Hat for the letter before | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 3) |
+| ⁨מִצְוֺתַי⁩ | mitz-vo-sai | mitz-vo-sai | mitz-vo-sai: Check the letter before! |  | ⁨תּוֹרָה⁩ ⁨סֻכָה⁩ ⁨סֻכָּה⁩ ⁨חָלָה⁩ ⁨שָׁלוֹם⁩ ⁨נֹחַ⁩ ⁨יֶלֶד⁩ ⁨שָׂדֶה⁩ ⁨חֶסֶד⁩ ⁨בָרַח⁩ ⁨בָּרוּךְ⁩ ⁨מָה⁩ ⁨אִשָּׁה⁩ ⁨שֶׁמֶשׁ⁩ ⁨כַּדָּהּ⁩ ⁨מִן⁩ ⁨שׁוֹפָר⁩ ⁨יוֹם⁩ ⁨דָּבָר⁩ ⁨רוּחַ⁩ ⁨עֲוֺן⁩ ⁨יָד⁩ ⁨יָפֶה⁩ ⁨נֵר⁩ ⁨אֱמֶת⁩ ⁨דָּג⁩ ⁨לֹא⁩ ⁨גַּל⁩ ⁨סַל⁩ ⁨זֶה⁩ ⁨קוֹל⁩ ⁨כֶּלֶב⁩ ⁨אַבָּא⁩ ⁨לֶחֶם⁩ ⁨אוֹר⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨מֹשֶׁה⁩ ⁨אָמֵן⁩ ⁨אִמָּהּ⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨בָּא⁩ ⁨מִטָּה⁩ ⁨דּוֹד⁩ ⁨זָהָב⁩ ⁨גַּם⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
+| ⁨עֲוֺן⁩ | a-von | a-von | a-von: Check the letter before! |  | ⁨תּוֹרָה⁩ ⁨סֻכָה⁩ ⁨סֻכָּה⁩ ⁨חָלָה⁩ ⁨שָׁלוֹם⁩ ⁨נֹחַ⁩ ⁨יֶלֶד⁩ ⁨שָׂדֶה⁩ ⁨חֶסֶד⁩ ⁨בָרַח⁩ ⁨בָּרוּךְ⁩ ⁨מָה⁩ ⁨אִשָּׁה⁩ ⁨שֶׁמֶשׁ⁩ ⁨כַּדָּהּ⁩ ⁨מִן⁩ ⁨שׁוֹפָר⁩ ⁨יוֹם⁩ ⁨דָּבָר⁩ ⁨רוּחַ⁩ ⁨מִצְוֺתַי⁩ ⁨יָד⁩ ⁨יָפֶה⁩ ⁨נֵר⁩ ⁨אֱמֶת⁩ ⁨דָּג⁩ ⁨לֹא⁩ ⁨גַּל⁩ ⁨סַל⁩ ⁨זֶה⁩ ⁨קוֹל⁩ ⁨כֶּלֶב⁩ ⁨אַבָּא⁩ ⁨לֶחֶם⁩ ⁨אוֹר⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨מֹשֶׁה⁩ ⁨אָמֵן⁩ ⁨אִמָּהּ⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨בָּא⁩ ⁨מִטָּה⁩ ⁨דּוֹד⁩ ⁨זָהָב⁩ ⁨גַּם⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
+| ⁨חֻקּוֹתַי⁩ | chuk-ko-sai | chuk-ko-sai | chuk-ko-sai: Check the letter before! |  | ⁨תּוֹרָה⁩ ⁨סֻכָה⁩ ⁨סֻכָּה⁩ ⁨חָלָה⁩ ⁨שָׁלוֹם⁩ ⁨נֹחַ⁩ ⁨יֶלֶד⁩ ⁨שָׂדֶה⁩ ⁨חֶסֶד⁩ ⁨בָרַח⁩ ⁨בָּרוּךְ⁩ ⁨מָה⁩ ⁨אִשָּׁה⁩ ⁨שֶׁמֶשׁ⁩ ⁨כַּדָּהּ⁩ ⁨מִן⁩ ⁨שׁוֹפָר⁩ ⁨יוֹם⁩ ⁨דָּבָר⁩ ⁨רוּחַ⁩ ⁨מִצְוֺתַי⁩ ⁨יָד⁩ ⁨יָפֶה⁩ ⁨נֵר⁩ ⁨אֱמֶת⁩ ⁨דָּג⁩ ⁨לֹא⁩ ⁨גַּל⁩ ⁨סַל⁩ ⁨זֶה⁩ ⁨קוֹל⁩ ⁨כֶּלֶב⁩ ⁨אַבָּא⁩ ⁨לֶחֶם⁩ ⁨אוֹר⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨מֹשֶׁה⁩ ⁨אָמֵן⁩ ⁨אִמָּהּ⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨בָּא⁩ ⁨מִטָּה⁩ ⁨דּוֹד⁩ ⁨זָהָב⁩ ⁨גַּם⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
+
+### W4.5 · Check the end (`LK.KRI.L03.06.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨רוּחַ⁩ | (rule) | lesson's answer: **Ah first, then the letter** | Pieces first, check the end, then fast. |  | Breathe out an h · Keep the last letter quiet | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 1) |
+| ⁨שֹׁמֵעַ⁩ | (rule) | lesson's answer: **Ah first, then the letter** | Pieces first, check the end, then fast. |  | Breathe out an h · Keep the last letter quiet | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 1) |
+| ⁨כַּדָּהּ⁩ | (rule) | lesson's answer: **Breathe out an h** | Pieces first, check the end, then fast. |  | Ah first, then the letter · Keep the last letter quiet | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 1) |
+| ⁨אִמָּהּ⁩ | (rule) | lesson's answer: **Breathe out an h** | Pieces first, check the end, then fast. |  | Ah first, then the letter · Keep the last letter quiet | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 1) |
+| ⁨שָׁנָה⁩ | (rule) | lesson's answer: **Keep the last letter quiet** | Pieces first, check the end, then fast. |  | Ah first, then the letter · Breathe out an h | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 1) |
+| ⁨אִשָּׁה⁩ | (rule) | lesson's answer: **Keep the last letter quiet** | Pieces first, check the end, then fast. |  | Ah first, then the letter · Breathe out an h | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 1) |
+| ⁨לְאׇרְכָּהּ⁩ | (rule) | lesson's answer: **A trick at the end** | Pieces first, check the end, then fast. |  | No trick at the end | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 2) |
+| ⁨וּלְרׇחְבָּהּ⁩ | (rule) | lesson's answer: **A trick at the end** | Pieces first, check the end, then fast. |  | No trick at the end | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 2) |
+| ⁨קוּם⁩ | (rule) | lesson's answer: **No trick at the end** | Pieces first, check the end, then fast. |  | A trick at the end | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 2) |
+| ⁨בָּאָרֶץ⁩ | (rule) | lesson's answer: **No trick at the end** | Pieces first, check the end, then fast. |  | A trick at the end | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 2) |
+| ⁨אֶתְּנֶֽנָּה⁩ | (rule) | lesson's answer: **No trick at the end** | Pieces first, check the end, then fast. |  | A trick at the end | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 2) |
+| ⁨לִגְמַלֶּיךָ⁩ | lig-ma-le-chaw | lig-ma-le-chaw | lig-ma-le-chaw: Pieces first, check the end, then fast. |  | ⁨יָד⁩ ⁨מִטָּה⁩ ⁨זָהָב⁩ ⁨אוֹר⁩ ⁨מִכַּדֵּֽךְ⁩ ⁨דָּבָר⁩ ⁨חֲנֻכָּה⁩ ⁨אִשָּׁה⁩ ⁨כַּדָּהּ⁩ ⁨תּוֹרָה⁩ ⁨אַבְרָהָם⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨סֻכָּה⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨שׁוּק⁩ ⁨נֹחַ⁩ ⁨לֹא⁩ ⁨מָה⁩ ⁨עֲוֺן⁩ ⁨בָּא⁩ ⁨מִצְוֺתַי⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨רוּחַ⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨בָרַח⁩ ⁨לֶחֶם⁩ ⁨חָלָה⁩ ⁨אִמָּהּ⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨יוֹם⁩ ⁨שַׁבָּת⁩ ⁨אֱמֶת⁩ ⁨חֶסֶד⁩ ⁨אִמָּא⁩ ⁨הוּא⁩ ⁨חָלָב⁩ ⁨לֵב⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
+| ⁨מִכַּדֵּֽךְ⁩ | mi-kad-daych | mi-kad-daych | mi-kad-daych: Pieces first, check the end, then fast. |  | ⁨יָד⁩ ⁨מִטָּה⁩ ⁨זָהָב⁩ ⁨אוֹר⁩ ⁨לִגְמַלֶּיךָ⁩ ⁨דָּבָר⁩ ⁨חֲנֻכָּה⁩ ⁨אִשָּׁה⁩ ⁨כַּדָּהּ⁩ ⁨תּוֹרָה⁩ ⁨אַבְרָהָם⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨סֻכָּה⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨שׁוּק⁩ ⁨נֹחַ⁩ ⁨לֹא⁩ ⁨מָה⁩ ⁨עֲוֺן⁩ ⁨בָּא⁩ ⁨מִצְוֺתַי⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨רוּחַ⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨בָרַח⁩ ⁨לֶחֶם⁩ ⁨חָלָה⁩ ⁨אִמָּהּ⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨יוֹם⁩ ⁨שַׁבָּת⁩ ⁨אֱמֶת⁩ ⁨חֶסֶד⁩ ⁨אִמָּא⁩ ⁨הוּא⁩ ⁨חָלָב⁩ ⁨לֵב⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
+| ⁨וַיַּבְרֵךְ⁩ | va-yav-raych | va-yav-raych | va-yav-raych: Pieces first, check the end, then fast. |  | ⁨יָד⁩ ⁨מִטָּה⁩ ⁨זָהָב⁩ ⁨אוֹר⁩ ⁨לִגְמַלֶּיךָ⁩ ⁨דָּבָר⁩ ⁨חֲנֻכָּה⁩ ⁨אִשָּׁה⁩ ⁨כַּדָּהּ⁩ ⁨תּוֹרָה⁩ ⁨אַבְרָהָם⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨סֻכָּה⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨שׁוּק⁩ ⁨נֹחַ⁩ ⁨לֹא⁩ ⁨מָה⁩ ⁨עֲוֺן⁩ ⁨בָּא⁩ ⁨מִצְוֺתַי⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨רוּחַ⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨בָרַח⁩ ⁨לֶחֶם⁩ ⁨חָלָה⁩ ⁨אִמָּהּ⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨יוֹם⁩ ⁨שַׁבָּת⁩ ⁨אֱמֶת⁩ ⁨חֶסֶד⁩ ⁨אִמָּא⁩ ⁨הוּא⁩ ⁨חָלָב⁩ ⁨לֵב⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
+
 ## Not in Worlds 1 and 2
 
 No beat splits and no word meanings yet: those come with World 3 (Blending Bridge) and later, only from the rebbe-checked data in `src/K1LettersUI.html` and `src/Chumash.js`.
