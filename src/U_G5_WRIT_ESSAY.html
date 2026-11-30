@@ -1,0 +1,131 @@
+<script>
+/* U_G5_WRIT_ESSAY.html: Grade 5 essays, WRIT.ESSAY.L06 (Round 2). Batch 1: .01 three-part piece, .02 hooks, .03 point, proof, explain.
+   Built by claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY. Plan: docs/lesson-redesign/plans/G5-WRIT.ESSAY.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Check-question steps are keyed by their fixed text; packs (HowToDo) load after this file, so KEEP makes each entry a property whose
+   setter keeps these steps (as in U_G3_READ_FLU.html). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+
+  L('WRIT.ESSAY.L06.01', {
+    style: 'build',
+    band: 'E45',
+    pic: '🐝',
+    today: 'Build a piece in three parts',
+    why: 'Three parts help a reader follow you from start to end.',
+    hook: { kind: 'notice', pic: '🐝', m: { type: 'photo', id: 'bees-on-flower-pollen', file: 'bees-on-flower-pollen.webp', w: 960, h: 640, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'The shul’s new beehive is busy' },
+      t: 'Yaakov writes about the new beehive on the shul roof.',
+      q: 'How will a reader know where it starts and ends?',
+      pay: 'Three parts: *introduction*, *body*, *conclusion*.' },
+    learn: [
+      { t: 'Three parts: *introduction*, *body*, *conclusion*.',
+        act: { type: 'storymap', slots: ['Introduction', 'Body', 'Conclusion'], cards: ['Guess what lives on our shul roof? Bees!', 'The bees visit every flower in the park.', 'Next Rosh Hashanah, our honey comes from home.'], extra: ['Bees have six legs.'],
+          say: 'Put each part of Yaakov’s piece in its box.', how: ['The introduction grabs the reader.', 'The body gives the facts.', 'The conclusion wraps it up.'] } },
+      { t: 'The *body* holds the facts and details.',
+        m: { type: 'organizer', shape: 'web', center: 'A three-part piece', cards: ['introduction: a hook and the main idea', 'body: facts and details', 'conclusion: sum up in new words'] } }],
+    play: [
+      { type: 'sort', q: 'Akiva’s piece about the town library. His six sentences got mixed up. Sort them by part.', bins: ['Introduction', 'Body', 'Conclusion'],
+        cards: [['Have you ever found a whole world on one shelf?', 0], ['Our library has the best books in town.', 0], ['It has three thousand books.', 1], ['On Sunday it is open until nine.', 1], ['So pick a shelf, and find your world.', 2], ['The library is a place worth a visit.', 2]],
+        say: 'Sort each sentence by its part of the piece.',
+        how: ['Does it grab the reader and give the main idea?', 'Does it give a fact?', 'Does it wrap up?'],
+        why: { q: 'Why does It has three thousand books go in the body?', o: ['It is a fact that backs up the main idea', 'It grabs the reader', 'It wraps up the piece'], a: 'It is a fact that backs up the main idea' } },
+      { type: 'write', q: 'Yaakov’s main idea: the beehive helps the shul. Write a conclusion that sums it up in new words.',
+        keys: [{ w: ['bee', 'bees', 'beehive', 'hive', 'honey'], tip: 'Tell about the beehive or the honey.' }, { w: ['shul', 'us', 'we', 'our', 'everyone', 'community', 'help', 'helps', 'gift', 'blessing'], tip: 'Tell how it helps the shul.' }],
+        min: 6, max: 20, caps: true, model: 'Our busy bees give the whole shul sweet honey.',
+        say: 'Write one sentence that sums up Yaakov’s piece.',
+        how: ['Say the main idea again in new words.', 'Do not add a new fact.'] },
+      { type: 'evidence', q: 'Yaakov’s last paragraph. One sentence does not belong in a conclusion.', p: ['Our beehive gives the shul more than honey.', 'It teaches us how hard bees work.', 'Some bees live in hollow trees.', 'Next Rosh Hashanah, our honey comes from home.'], a: 2,
+        look: 'the sentence that starts a new topic',
+        say: 'Tap the sentence that does not belong at the end.',
+        how: ['A conclusion sums up.', 'Which sentence brings in something new?'],
+        why: { q: 'Why does that sentence not belong?', o: ['A conclusion should not start a new point', 'It is too short', 'It asks a question'], a: 'A conclusion should not start a new point' } }],
+    done: 'An *introduction* opens, the *body* proves, the *conclusion* sums up.' });
+
+  L('WRIT.ESSAY.L06.02', {
+    style: 'workshop',
+    band: 'E45',
+    pic: '🌀',
+    today: 'Open a piece with a hook',
+    why: 'The first line decides if a reader keeps reading.',
+    hook: { kind: 'challenge', pic: '🌀', m: { type: 'photo', id: 'core-c45-p-hunters', file: 'core-c45-p-hunters.webp', w: 1100, h: 620, alt: 'A hurricane hunter airplane flies into a storm', cap: 'A plane that flies into storms' },
+      t: 'Avrumi writes about planes that fly into hurricanes.',
+      q: 'What first line would make you keep reading?',
+      pay: 'A *hook*! It grabs the reader from the start.' },
+    learn: [
+      { t: 'Three kinds of *hook*: a question, a scene, a fact.',
+        m: { type: 'organizer', shape: 'web', center: 'Hooks', cards: ['question: Would you fly into a storm?', 'scene: The plane shook as rain hit the glass.', 'fact: Some pilots fly into hurricanes on purpose.'] },
+        act: { type: 'sort', bins: ['Question hook', 'Scene hook', 'Fact hook'],
+          cards: [['Have you ever seen a shul at sunrise?', 0], ['What makes a challah rise?', 0], ['The oven door creaked, and warm air rushed out.', 1], ['Snow crunched under Dovi’s boots.', 1], ['A hummingbird’s heart beats 1,200 times a minute.', 2], ['The oldest sefer Torah is over 800 years old.', 2]],
+          say: 'Sort each opening by its kind of hook.', how: ['A question hook asks.', 'A scene hook puts you in a moment.', 'A fact hook gives a surprising fact.'] } },
+      { t: '"In this piece I will tell you" is *announcing*. Skip it.',
+        act: { type: 'tiles', q: 'Build a fact hook for Avrumi’s piece.', w: ['Some pilots', 'fly into', 'hurricanes', 'on purpose.'], extra: ['In this piece', 'I will tell you'],
+          say: 'Build the fact hook. Leave out the announcing words.', how: ['Start with who: some pilots.', 'Then the surprising fact.'] } }],
+    play: [
+      { type: 'write', q: 'Write a scene hook about the first snow. Put the reader in the moment.',
+        keys: [{ w: ['snow', 'snowflakes', 'flakes', 'white', 'cold', 'icy', 'frost', 'crunch', 'crunched', 'boots', 'sled', 'shovel', 'wind', 'freezing', 'snowball', 'window'], neg: false, tip: 'Put the snow in your scene.' },
+          { w: ['saw', 'see', 'heard', 'hear', 'felt', 'feel', 'crunch', 'crunched', 'fell', 'falling', 'covered', 'sparkled', 'whistled', 'blew', 'stepped', 'pressed', 'woke', 'looked', 'smelled', 'stung', 'drifted', 'swirled'], neg: false, tip: 'Show what you saw, heard, or felt.' }],
+        min: 6, max: 20, caps: true, model: 'Snow crunched under my boots as I stepped outside.',
+        say: 'Write one scene hook about the first snow.',
+        how: ['Picture the moment.', 'Tell what you see, hear, or feel.'] },
+      { type: 'evidence', q: 'Four boys start a piece about the bakery. One opening is announcing.', p: ['Avi: The smell of fresh challah fills the street.', 'Nachum: Who bakes 500 challos before sunrise?', 'Eitan: This essay is about our bakery.', 'Yonah: The bakery uses ten sacks of flour a day.'], a: 2,
+        look: 'the opening that only announces',
+        say: 'Tap the opening that is announcing.',
+        how: ['Which one just says what the piece is about?', 'Does it grab you, or only announce?'],
+        why: { q: 'Why is that opening weak?', o: ['It tells the topic but does not grab the reader', 'It asks a question', 'It gives a surprising fact'], a: 'It tells the topic but does not grab the reader' } },
+      { type: 'dictation', q: 'Avrumi tries a question hook. Listen to it.', hear: 'Would you fly a plane into a storm?', w: ['Would', 'you', 'fly', 'a', 'plane', 'into', 'a', 'storm?'], extra: ['storm.'],
+        say: 'Listen. Build Avrumi’s question hook.',
+        how: ['A question hook ends with a question mark.'],
+        why: { q: 'Why is this a question hook?', o: ['It asks the reader something', 'It describes a moment', 'It gives a number'], a: 'It asks the reader something' } }],
+    done: 'Start with a *hook*: a question, a scene, or a fact. Skip announcing.' });
+
+  L('WRIT.ESSAY.L06.03', {
+    style: 'discover',
+    band: 'E45',
+    pic: '♟️',
+    today: 'Build a body paragraph: point, proof, explain',
+    why: 'A point needs proof, and the proof needs explaining.',
+    hook: { kind: 'story', pic: '♟️', m: { type: 'photo', id: 'core-c45-p-chess', file: 'core-c45-p-chess.webp', w: 1100, h: 620, alt: 'A boy and his grandfather play chess in the kitchen', cap: 'Chess with Saba' },
+      t: 'Binyamin writes: Chess with Saba teaches me patience.',
+      q: 'Will a reader believe him? What else does he need?',
+      pay: '*Proof*! Then he must *explain* what it shows.' },
+    learn: [
+      { t: 'A body paragraph: *point*, then *proof*, then explain.',
+        m: { type: 'photo', id: 'core-c45-p-chess', file: 'core-c45-p-chess.webp', w: 1100, h: 620, alt: 'A boy and his grandfather play chess in the kitchen', cap: 'Point: chess teaches patience. Proof: Saba waits. Explain: slow moves win.' },
+        act: { type: 'sort', bins: ['Point', 'Proof', 'Explain'],
+          cards: [['Chess with Saba teaches me patience.', 0], ['Saba is the best teacher I know.', 0], ['Saba once waited ten minutes for his move.', 1], ['Last week, I won after one hour.', 1], ['This shows that slow, careful moves win.', 2], ['That is how I learned to wait.', 2]],
+          say: 'Sort each sentence: point, proof, or explain.', how: ['A point is the idea.', 'Proof is what happened.', 'Explain tells what the proof shows.'] } },
+      { t: '*Explain* tells what the proof shows. It does not repeat.',
+        act: { type: 'evidence', q: 'Proof: Saba waited ten minutes for his move. Which line explains it?', p: ['Saba waited a long time.', 'This shows that a good player never rushes.', 'Saba likes chess.'], a: 1,
+          look: 'the line that tells what the proof shows',
+          say: 'Tap the line that explains the proof.', how: ['Which line just says the proof again?', 'Which line tells what it means?'] } }],
+    play: [
+      { type: 'order', q: 'Binyamin’s next paragraph got mixed up. Build it: point, proof, explain.', steps: ['Saba’s kitchen is the best place to learn.', 'Every Sunday he teaches me a new opening there.', 'This shows that a warm kitchen makes learning easy.'], extra: ['Kitchens have stoves.'],
+        say: 'Put the paragraph in order: point, proof, explain.',
+        how: ['Start with the idea.', 'Then what happened.', 'Then what it shows.'],
+        why: { q: 'Why does Kitchens have stoves not belong?', o: ['It is not the point, the proof, or the explain', 'It is the point', 'It is the proof'], a: 'It is not the point, the proof, or the explain' } },
+      { type: 'write', q: 'Point: Saba is patient. Proof: Saba let Binyamin take back a bad move. Write the explain line.',
+        keys: [{ w: ['shows', 'show', 'means', 'proves', 'teaches', 'tells'], tip: 'Start with This shows that ...' }, { w: ['patient', 'patience', 'wait', 'waits', 'kind', 'learn', 'learning', 'calm', 'gentle', 'rush', 'care', 'cares'], tip: 'Say what the proof shows about Saba.' }],
+        min: 5, max: 18, caps: true, model: 'This shows that Saba cares more about my learning than winning.',
+        say: 'Write one line that explains the proof.',
+        how: ['Begin with This shows that.', 'Tell what the proof says about Saba.'] },
+      { type: 'organizer', shape: 'compare', q: 'Point: Chess teaches us to plan. Proof: Binyamin plans three moves ahead. Two boys wrote the explain line.', cols: ['Just repeats', 'Really explains'], rows: ['Explain line'],
+        cards: ['Binyamin plans three moves ahead.', 'This shows that a plan helps you win.'], extra: ['Chess has 32 pieces.'],
+        say: 'Put each explain line in its box on the chart.', how: ['Does the line add what the proof shows?', 'One card is not an explain line at all.'],
+        why: { q: 'Why does the first line not explain?', o: ['It only says the proof again', 'It is too long', 'It asks a question'], a: 'It only says the proof again' } }],
+    done: 'Make a *point*, give *proof*, then explain what it shows.' });
+
+  KEEP('WRIT.ESSAY.L06.01', { unit: 'U_G5_WRIT_ESSAY', s: 'Introduction: a hook and the main idea.\nBody: the facts.\nConclusion: sum up in new words.', q: {
+    'Which is the best hook for a piece about honeybees?': 'Which one grabs you?\nWhich one only announces or states a fact plainly?',
+    'Match each question to its answer.': 'Think of the three parts.\nWhere do facts go? What does a conclusion do? What opens the piece?',
+    'In a three-part piece, where do most of the facts and details go?': 'Think of Yaakov’s piece.\nWhich part held the facts about the bees?' } });
+  KEEP('WRIT.ESSAY.L06.02', { unit: 'U_G5_WRIT_ESSAY', s: 'A question hook asks. A scene hook shows a moment. A fact hook surprises.\nAnnouncing only names the topic.', q: {
+    'Piece: the Crew’s trip to the science museum. Opening: “The bus doors hissed open, and there stood a dinosaur.” What kind of hook is it?': 'Does it ask, show a moment, or give a fact?',
+    'Piece: our class garden. Opening: “In this essay I will tell you about our class garden.” What is it?': 'Does it grab the reader?\nOr does it only say what the piece is about?',
+    'Piece: amazing honeybees. Build a fact hook. Tap the tiles in order.': 'Start with what the fact is about.\nThen the surprising number.' } });
+  KEEP('WRIT.ESSAY.L06.03', { unit: 'U_G5_WRIT_ESSAY', s: 'Point: the idea. Proof: what happened. Explain: what the proof shows.', q: {
+    'Put the body paragraph in order: point, proof, explain. Tap the sentences in order.': 'Find the idea first.\nThen what happened.\nThen what it shows. One sentence does not belong.' } });
+})(window.ONE_BITE, window.TL_DO);
+</script>

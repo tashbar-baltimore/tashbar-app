@@ -1,0 +1,18 @@
+# G5-WRIT.ESSAY: Grade 5 essays (WRIT.ESSAY.L06.01-.09), Round 2 unit plan (master prompt 4.3)
+
+**What the HoS asked for:** "Boys learning and producing: building, explaining, solving ... no repetition, no routine."
+**One line:** a Grade 5 writer BUILDS a piece in three parts, OPENS it with a hook, PROVES each point and explains it, and (batches 2-3) ends it strongly, plans a story mountain, answers with TREE, compares two things, uses two texts, and revises.
+
+- **Where:** `src/U_G5_WRIT_ESSAY.html` only, in three batches (.01-.03, .04-.06, .07-.09). Check steps: KEEP.
+- **Check questions:** all 27 read; the first choice is right; each lesson from .02 has one order item.
+- **Unit rules to keep across 9 lessons (4.3):** organizer activity in at most 4 lessons; write last in at most 2; at least 4 styles; no hook kind in more than a third.
+
+## Batch 1
+| | .01 Three-part piece | .02 Hooks | .03 Point, proof, explain |
+|---|---|---|---|
+| Style / setting | build: Yaakov's piece on the shul's beehive | workshop: Avrumi's piece on hurricane-hunter planes | discover: Binyamin's paragraph about chess with Saba |
+| Hook (no buttons) | notice (bees photo) | challenge (plane photo) | story (chess photo) |
+| Learn | storymap: the three parts · web picture | web of hook kinds + sort hooks · tiles: a fact hook without announcing | sort point / proof / explain (chess photo) · evidence: the line that explains |
+| Try it | sort a new piece by part (why) · write a conclusion in new words · evidence: the line that starts a new point (why) | write a scene hook · evidence: the announcing opening (why) · dictation of a question hook (why) | order a paragraph (why) · write the explain line · compare chart: repeats vs explains (why) |
+| Real making | storymap, write | write, dictation | write, organizer |
+| New words | introduction, body, conclusion | hook, announcing | point, proof |
