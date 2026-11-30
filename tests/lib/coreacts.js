@@ -285,6 +285,22 @@ module.exports = async function (pg, shots) {
       { const q = OBK.init(pen); [[2, 0], [4, 1], [4, 3]].forEach(p => P.tap(pen, q, 'dot', p.join(','))); if (/\b3\b|corners: /i.test(P.view(pen, q, {}).replace(/<[^>]*>/g, ' ').replace(/dot \d+ across, \d+ down[^"]*/g, '')) || /\b5\b/.test(P.how(pen))) out.bad.push('polygon: the screen must not count the corners for him before Check, and the How line must not give the number'); }
       [3, 4, 5, 6, 7, 8, 'triangle', 'quadrilateral', 'pentagon', 'hexagon', 'square', 'rectangle'].forEach(w => { const d = { type: 'polygon', want: w, cols: 7, rows: 6 }, x = OBK.init(d); P.solve(d, x); if (!P.judge(d, x).ok) out.bad.push('polygon: the shown answer for ' + w + ' is not right'); });
       [3, 4, 5, 6, 'square', 'rectangle'].forEach(w => { const d = { type: 'polygon', want: w, cols: 4, rows: 4 }, x = OBK.init(d); P.solve(d, x); if (!P.judge(d, x).ok) out.bad.push('polygon: on the smallest grid, the shown answer for ' + w + ' is not right'); }); }
+    /* ruler: slide to 0, type the length (KIT-WISHLIST line 15); bad data refused, each mistake named */
+    { [{ type: 'ruler' }, { type: 'ruler', unit: 'mm', to: 8, from: 1, len: 3, name: 'x' }, { type: 'ruler', unit: 'in', to: 13, from: 1, len: 3, name: 'x' }, { type: 'ruler', unit: 'cm', to: 31, from: 1, len: 3, name: 'x' },
+       { type: 'ruler', unit: 'in', to: 8, from: 1.5, len: 3, name: 'x' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 0, name: 'x' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3 },
+       { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3, name: 'a very long name of a thing' }, { type: 'ruler', unit: 'in', to: 8, from: 1, len: 3, name: 'x', slide: 'no' }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'x', slide: false }, { type: 'ruler', unit: 'in', to: 8, from: 0, len: 3, name: 'x' }]
+       .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('ruler: bad data was not refused (' + JSON.stringify(d) + ')'); });
+      const R = OBK.types.ruler, d = { type: 'ruler', unit: 'in', to: 8, from: 2, len: 5, name: 'crayon' }; if (OBK.err(d, 'B23')) out.bad.push('ruler: good data was refused (' + OBK.err(d, 'B23') + ')');
+      const s = OBK.init(d); if (s.pos !== 2) out.bad.push('ruler: the thing must start where the data puts it');
+      R.tap(d, s, 'key', '7'); let j = R.judge(d, s); if (j.ok || !/7 is where it ends. It starts at the 2/.test(j.msg)) out.bad.push('ruler: reading the end of a thing not at 0 must be named (got "' + (j.msg || '') + '")');
+      if (s.typed) out.bad.push('ruler: a miss must clear the typed number');
+      R.tap(d, s, 'key', '6'); j = R.judge(d, s); if (j.ok || !/spaces between the numbers, not the lines/.test(j.msg)) out.bad.push('ruler: one too many (counting lines) must be named');
+      R.tap(d, s, 'mv', '-1'); R.tap(d, s, 'mv', '-1'); R.tap(d, s, 'mv', '-1'); if (s.pos !== 0) out.bad.push('ruler: ◀ must slide it to 0 and stop there');
+      R.tap(d, s, 'mv', '1'); R.tap(d, s, 'mv', '1'); R.tap(d, s, 'mv', '1'); R.tap(d, s, 'mv', '1'); if (s.pos !== 3) out.bad.push('ruler: ▶ must stop where the thing reaches the end of the ruler');
+      R.tap(d, s, 'key', '5'); if (!R.judge(d, s).ok) out.bad.push('ruler: the right length must be accepted wherever the thing lies');
+      const c = Object.assign({}, d, { slide: false }), cs = OBK.init(c); R.tap(c, cs, 'mv', '-1'); if (cs.pos !== 2 || /data-obk="mv"/.test(R.view(c, cs, {}))) out.bad.push('ruler: slide:false must not slide');
+      const h = OBK.init(d); if (!/obk-pulse/.test(R.view(d, h, { hint: true }))) out.bad.push('ruler: after 2 misses the slide button must glow');
+      if (/\b5\b/.test(R.how(d)) || /\b5\b/.test(R.say(d))) out.bad.push('ruler: the How line or the spoken line gives the answer'); }
     /* sequence: real pictures of a process in order (KIT-WISHLIST line 13); bad data refused, a wrong frame teaches, a right one locks */
     { const P3 = [{ pic: 'frog-eggs-in-pond', cap: 'Eggs in the pond' }, { pic: 'tadpoles', cap: 'Tadpoles swim' }, { pic: 'bullfrog', cap: 'A grown frog' }];
       [{ type: 'sequence' }, { type: 'sequence', steps: P3.slice(0, 2) }, { type: 'sequence', steps: P3.concat(P3, P3).slice(0, 7) }, { type: 'sequence', steps: [P3[0], P3[0], P3[2]] },
@@ -424,6 +440,10 @@ module.exports = async function (pg, shots) {
         const W = { pentagon: [[2, 0], [4, 1], [4, 3], [0, 3], [0, 1]], square: [[1, 0], [3, 0], [3, 2], [1, 2]] }, bad = [[0, 0], [3, 0], [3, 3], [0, 3], [0, 1]];
         const path = wrongOnce && !s.__w ? (d.want === 'square' ? [[0, 0], [3, 0], [3, 2], [0, 2]] : bad) : W[d.want]; if (s.v.length && (s.v.length > path.length || s.v.some((p, i) => !path[i] || p[0] !== path[i][0] || p[1] !== path[i][1]))) return click(Q('[data-obk=clear]')) ? 'clear' : 'no clear';
         const nx = s.v.length < path.length ? path[s.v.length] : path[0]; return click(Q('.ckp-dot[data-obk=dot][data-k="' + nx.join(',') + '"]')) ? 'dot' : 'no dot ' + nx; }
+      if (f[2] === 'ru') { if (d.slide !== false && s.pos > 0 && !(wrongOnce && !s.__w)) return click(Q('[data-obk=mv][data-k="-1"]')) ? 'slide' : 'no slide button';
+        const want = wrongOnce && !s.__w ? String(s.pos > 0 ? s.pos + d.len : d.len + 1) : String(d.len);
+        if (s.typed !== want) { if (s.typed && !want.startsWith(s.typed)) return click(Q('[data-obk=key][data-k="del"]')) ? 'del' : 'no rub out'; return click(Q('[data-obk=key][data-k="' + want[s.typed.length] + '"]')) ? 'key' : 'no key'; }
+        if (want !== String(d.len)) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
       if (f[2] === 'sq') { const j = d.steps.findIndex((x, jj) => !s.at[jj]); if (j < 0) return 'no picture left';
         if (s.sel !== j) return click(Q('.cka-sqc[data-obk=pic][data-k="' + j + '"]')) ? 'picture' : 'no picture';
         if (wrongOnce && !s.__w) { s.__w = 1; const o = d.steps.findIndex((x, ii) => ii !== j && !s.at[ii]); return click(Q('.cka-sqf[data-obk=box][data-k="' + o + '"]')) ? 'wrong' : 'no box'; }
