@@ -1,0 +1,155 @@
+<script>
+/* U_G4_LANG_USE.html: Grade 4 word use, LANG.USE.L05 (Round 2). Built by https://claude.ai/code/session_01Ub8m77u8ywVxpNp9axsw2z. Plan: docs/lesson-redesign/plans/G4-LANG.USE.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit a shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .01 Sound-alike words (L.4.1g): to / too / two, there / their / they're, your / you're. Setting: a note from Bubby, a postcard from camp. */
+  L('LANG.USE.L05.01', { style: 'workshop', band: 'E45', pic: '✉️', today: 'Pick the right sound-alike word: test it',
+    why: 'Sound-alike words trick every writer. A quick test picks the right one.',
+    hook: { kind: 'whatswrong', pic: '✉️', t: 'Shimon sends a postcard home from camp.',
+      m: { type: 'tiles', w: ['Dear Ima, I hope your well.', 'Camp is great!', 'Love, Shimon'] },
+      q: 'Which word did Shimon get wrong?', o: ['your', 'great', 'Love'],
+      pay: '*your*! He means *you are* well: *you\'re* well.' },
+    learn: [
+      { t: '*To*, *too* and *two* sound the same. Each one means something else.',
+        act: { type: 'organizer', shape: 'compare', cols: ['to', 'too', 'two'], rows: ['What it means', 'Example'],
+          cards: ['points to a place', 'also, or more than enough', 'the number 2', 'We walk to shul.', 'Can I come too?', 'I have two brothers.'],
+          show: [2], tell: { 'Can I come too?': 'Here it means also: can I come also?', 'We walk to shul.': 'It points to a place: to shul.' },
+          say: 'Fill the chart: what each word means, and an example.', how: ['Two is a number. Too means also.', 'To points somewhere.'] } },
+      { t: '*They\'re* is two words squeezed: *they are*. Say it the long way to test it.',
+        m: { type: 'tiles', w: ['they\'re = they are', 'there = a place', 'their = belongs to them'], hi: [0] } },
+      { who: { q: '___ coming to the siyum tonight. Which word?', o: [['Ari', 'Their'], ['Natan', 'They\'re']], a: 1,
+        why: 'Test it: *they are* coming. It fits, so *they\'re*.' } } ],
+    play: [
+      { type: 'edit', t: 'Dear Avi, there is cake on the table. Your welcome to some. Save a slice for the twins two. Put it on there plate. Love, Bubby',
+        fix: [{ at: 'Your', to: 'You\'re', o: ['Yore'], why: 'You are welcome: you\'re.' }, { at: 'two', to: 'too', o: ['to'], why: 'It means also: too.' }, { at: 'there', n: 1, to: 'their', o: ['they\'re'], why: 'The plate belongs to them: their.' }],
+        say: 'Tap the 3 wrong words in Bubby\'s note. Fix each one.', how: ['Read each sound-alike word. Say the test: you are, they are, also.', 'A word that passes is right. Leave it.'],
+        why: { q: 'Why is the first "there" right?', o: ['It tells a place: on the table', 'It means they are', 'It belongs to them'], a: 'It tells a place: on the table' } },
+      { type: 'dictation', hear: 'They\'re bringing their sefarim to the siyum.', w: ['They\'re', 'bringing', 'their', 'sefarim', 'to', 'the', 'siyum.'], extra: ['There', 'there', 'too'],
+        say: 'Listen. Build the sentence with the right sound-alike words.', how: ['Listen for each word. Is it they are, a place, or belongs to them?', 'Start with a capital letter.'],
+        why: { q: 'Why "their" before sefarim?', o: ['The sefarim belong to them', 'It tells a place', 'It means they are'], a: 'The sefarim belong to them' } },
+      { type: 'write', q: 'Shimon writes to his brother about the camp trip.', find: 'Write one sentence that uses too to mean also.',
+        keys: [{ w: ['too'], tip: 'Use too, with two o\'s, to mean also.' }],
+        traps: [{ w: ['two'], tip: 'Two is the number 2. Also is too.' }],
+        sentence: true, min: 4, max: 15, model: 'I want to go on the boat trip too.',
+        say: 'Write a sentence to Shimon\'s brother using too.', how: ['Think of something you want also.', 'End with: too.'] } ],
+    done: 'Test it: say *they are*, *you are*, or *also*. Then pick the word.' });
+
+  /* .02 The precise word (L.4.3a): exact verbs and nouns, right for the moment. Setting: erev Shabbos in a busy house. */
+  L('LANG.USE.L05.02', { style: 'levels', band: 'E45', pic: '🎯', today: 'Choose the exact word for the moment',
+    why: 'An exact word lets your reader see and hear what happened.',
+    hook: { kind: 'notice', pic: '🎯', t: 'Two sentences tell the same erev Shabbos moment.',
+      m: { type: 'tiles', w: ['Yaakov went down the hall.', 'Yaakov tiptoed down the hall.'] },
+      q: 'Which one lets you see Yaakov?',
+      pay: '*Tiptoed*! You can see him walk quietly. That word is *precise*.' },
+    learn: [
+      { t: 'A *precise* word says exactly how. Said is plain.',
+        act: { type: 'organizer', shape: 'web', center: 'said', hub: 'Plain word', slots: ['Precise', 'Precise', 'Precise', 'Precise'],
+          cards: ['whispered', 'shouted', 'asked', 'begged'], extra: ['table', 'quickly'],
+          tell: { 'table': 'A table is a thing, not a way to speak.', 'quickly': 'Quickly tells how, but it is not a speaking word.' },
+          say: 'Build the web: put the precise speaking words around said.', how: ['Each word around said must be a way to speak.', 'Read it with: he ___.'] } },
+      { t: 'Precise also means *right for the moment*. A baby sleeps? *Whisper*, never shout.',
+        m: { type: 'scene', e: '🤫', t: '"The baby is sleeping," Ima whispered.' } } ],
+    play: [
+      { type: 'match', story: 'Level 1: name exactly which one.',
+        pairs: [['a fruit for Sukkos', 'an etrog'], ['a book for learning Torah', 'a Chumash'], ['a bird at the feeder', 'a robin']],
+        say: 'Match each plain thing to its precise name.', how: ['Read the clue in each plain card.', 'The precise word names exactly which one.'],
+        why: { q: 'Why is "an etrog" more precise than "a fruit"?', o: ['It names exactly which fruit', 'It is a longer word', 'It starts with a vowel'], a: 'It names exactly which fruit' } },
+      { type: 'edit', mode: 'weak', t: '"Watch out, the soup is hot!" Tzvi said. His little brother went to the table slowly.',
+        fix: [{ at: 'said', to: 'shouted', ok: ['warned', 'yelled'], o: ['whispered', 'mumbled'], why: 'A warning is loud.' }, { at: 'went', to: 'crept', ok: ['tiptoed', 'inched'], o: ['raced', 'dashed'], why: 'He moves slowly and carefully.' }],
+        story: 'Level 2: make each word fit the moment.',
+        say: 'Tap the 2 weak words. Swap in precise ones.', how: ['A weak word is plain, like said or went.', 'Pick the word that fits the moment.'],
+        why: { q: 'Why not "whispered" for Tzvi?', o: ['A warning must be loud', 'Whispered is too long', 'Tzvi is the big brother'], a: 'A warning must be loud' } },
+      { type: 'write', q: 'Level 3: the bus to yeshiva is pulling away! Eli is still at the door.', find: 'How did Eli get to the bus?',
+        keys: [{ w: ['raced', 'ran', 'rushed', 'dashed', 'hurried', 'sprinted', 'zoomed', 'darted', 'bolted', 'flew', 'jumped'], tip: 'The bus is leaving! Use a word that shows going very fast.' }],
+        traps: [{ w: ['went', 'walked', 'strolled', 'wandered', 'tiptoed', 'crept'], tip: 'That is too slow. The bus is pulling away!' }],
+        sentence: true, min: 4, max: 15, model: 'Eli raced down the steps to the bus.',
+        say: 'Write how Eli got to the bus, with a precise word.', how: ['Picture Eli. How fast does he move?', 'Pick one exact word for that.'] } ],
+    done: 'Pick the word that shows *exactly* how, and fits the *moment*.' });
+
+  /* .03 Punctuation for effect (L.4.3b): ! strong feeling, ... a pause, ? wonder; save ! for big moments. Setting: reading a story at the Shabbos table. */
+  L('LANG.USE.L05.03', { style: 'story', band: 'E45', pic: '❗', today: 'Make your reader feel it with ! ... and ?',
+    why: 'Marks tell the reader how to hear your sentence.',
+    hook: { kind: 'compare', pic: '❗', t: 'At the Shabbos table, Dovid reads his story out loud.',
+      q: 'Which line sounds excited?', o: ['We found the key.', 'We found the key!'],
+      pay: 'The one with *!* The mark tells you *how* to read it.' },
+    learn: [
+      { t: '*!* shows strong feeling. *...* shows a pause. *?* makes the reader wonder.',
+        m: { type: 'organizer', shape: 'compare', cols: ['!', '...', '?'], rows: ['What it shows', 'In Dovid\'s story'],
+          cards: ['strong feeling', 'a pause', 'wonder', 'Look out!', 'The box held... nothing.', 'Who hid the key?'] } },
+      { who: { q: 'Avi wrote: *I ate my cereal!!!* Good use?', o: [['Chaim', 'Yes, it is exciting'], ['Yosef', 'No, it is too much']], a: 1,
+        why: 'Cereal is not big news. Save *!* for big moments.' } } ],
+    play: [
+      { type: 'dictation', hear: 'Dovid lifted the lid... and gasped.', w: ['Dovid', 'lifted', 'the', 'lid...', 'and', 'gasped.'], extra: ['lid?', 'gasped?'],
+        say: 'Listen to Dovid\'s story. Build the line the way it sounds.', how: ['Listen for where the reader stops to wait.', 'A stop to wait is three dots.'],
+        why: { q: 'Why the ... after lid?', o: ['It makes a pause before the surprise', 'It shows a list', 'It asks a question'], a: 'It makes a pause before the surprise' } },
+      { type: 'edit', t: 'Our team won the big match. Dovid jumped up and cheered. Then we all ate lunch!!!',
+        fix: [{ at: 'match.', to: 'match!', o: ['match?'], why: 'Winning is big news: !' }, { at: 'lunch!!!', to: 'lunch.', o: ['lunch?'], why: 'Lunch is not big news: a period.' }],
+        say: 'Fix 2 end marks so each one fits the moment.', how: ['Read each sentence. Is it big news, or plain?', 'Big news gets !. Plain news gets a period.'],
+        why: { q: 'Why take away the !!! after lunch?', o: ['Lunch is not big news', 'Lunch needs a question mark', 'Three marks make a list'], a: 'Lunch is not big news' } },
+      { type: 'write', q: 'Dovid wants his last line to make everyone wonder.', find: 'What could his last line be?',
+        keys: [{ w: ['who', 'what', 'where', 'why', 'how', 'when', 'will', 'would', 'could', 'did', 'is', 'was', 'can'], tip: 'A wondering line asks something. Start with who, what or where.' }],
+        sentence: true, caps: true, min: 3, max: 12, model: 'Who left the key in the box?',
+        say: 'Write a last line that asks. End it with a question mark.', how: ['Think of something the reader still does not know.', 'Ask it. Put ? at the end.'] } ],
+    done: '*!* for strong feeling, *...* for a pause, *?* to wonder. Save them for big moments.' });
+
+  /* .04 Formal or friendly (L.4.3c): choose the style for the reader. Setting: Yehuda writes to the menahel and to his cousin. */
+  L('LANG.USE.L05.04', { style: 'build', band: 'E45', pic: '📨', today: 'Choose formal or friendly style for your reader',
+    why: 'The right style shows respect and helps your reader listen.',
+    hook: { kind: 'wouldyou', pic: '📨', t: 'Yehuda writes two letters: one to the menahel, one to cousin Eli.',
+      q: 'Would you write them the same way?',
+      pay: 'No! The menahel gets *formal* words. Cousin Eli gets *friendly* ones.' },
+    learn: [
+      { t: '*Formal* is for a grown-up or an important job. *Friendly* is for family and friends.',
+        act: { type: 'organizer', shape: 'compare', cols: ['Formal: to the menahel', 'Friendly: to Eli'], rows: ['Hello', 'Goodbye'],
+          cards: ['Dear Rabbi Gold,', 'Hi Eli!', 'Thank you for your time,', 'See you soon!'], extra: ['Hey Rabbi Gold,'],
+          tell: { 'Hey Rabbi Gold,': 'Hey is friendly. For the menahel, start with Dear.' },
+          say: 'Fill the chart: a hello and a goodbye for each letter.', how: ['Ask: who will read it?', 'A grown-up you respect gets full, polite words.'] } },
+      { t: 'A formal letter has its *parts* in place. Look at Yehuda\'s letter.',
+        act: { type: 'label', pic: 'letter', words: { greeting: 'Dear Rabbi,', body: 'May we start a chess club at recess?', closing: 'Sincerely,', name: 'Yehuda' },
+          spots: [{ at: 'greeting', tell: 'The greeting says hello: Dear Rabbi.' }, { at: 'closing', tell: 'A formal goodbye: Sincerely.' }, { at: 'body' }],
+          say: 'Label the greeting, the body and the closing.', how: ['The greeting is at the top. It says Dear.', 'The closing comes right after the body.'] } } ],
+    play: [
+      { type: 'edit', t: 'Hey Rabbi Gold, can we start a chess club? It would be awesome. Bye, Yehuda',
+        fix: [{ at: 'Hey', to: 'Dear', o: ['Yo'], why: 'A formal letter starts with Dear.' }, { at: 'awesome', to: 'helpful', o: ['cool'], why: 'Awesome is friendly talk.' }, { at: 'Bye,', to: 'Sincerely,', o: ['Later,'], why: 'A formal letter ends with Sincerely.' }],
+        say: 'Tap 3 friendly words in Yehuda\'s letter. Make them formal.', how: ['Read it as the menahel would.', 'Which words sound like talk with a friend?'],
+        why: { q: 'Why is "Hey" wrong for the menahel?', o: ['It is friendly talk, not polite', 'It is too short', 'It is a question'], a: 'It is friendly talk, not polite' } },
+      { type: 'sort', story: 'Yehuda has lines for both letters mixed up.', bins: ['Formal: to the menahel', 'Friendly: to Eli'],
+        cards: [['Thank you for reading my letter.', 0], ['Guess what? I got a new game!', 1], ['I would like to ask you something.', 0], ['Write back soon, okay?', 1], ['Respectfully,', 0], ['Your cousin,', 1]],
+        say: 'Sort each line into the letter where it belongs.', how: ['Full, polite words go to the menahel.', 'Chatty, fun words go to Eli.'],
+        why: { q: 'Why does "Guess what?" go to Eli?', o: ['It sounds like chatting with a friend', 'It is a question', 'It is short'], a: 'It sounds like chatting with a friend' } },
+      { type: 'write', q: 'Yehuda writes to Rabbi Gold to thank him for the new chess club.', find: 'How should his letter start?',
+        keys: [{ w: ['dear'], tip: 'A formal letter starts with Dear.' }, { w: ['rabbi', 'gold', 'menahel'], tip: 'Then the name of the reader: Rabbi Gold.' }],
+        traps: [{ w: ['hey', 'hi', 'yo', 'hiya'], tip: 'That is friendly. Start a formal letter with Dear.' }],
+        sentence: false, what: 'greeting', min: 2, max: 6, model: 'Dear Rabbi Gold,',
+        say: 'Write the greeting of Yehuda\'s formal letter.', how: ['Formal words are full and polite.', 'Use the word that starts every formal letter.'] } ],
+    done: 'Ask: who will read it? Respect: *formal*. Family and friends: *friendly*.' });
+
+  HOW('LANG.USE.L05.01', {
+    'I want to come ___! To, too, or two?': 'Test each word.\nTwo is a number. To points somewhere.\nToo means also. Say the sentence with also: does it fit?',
+    'Is this ___ pencil? Your, or you\'re?': 'Say it the long way: you are.\nDoes "you are" fit the sentence?\nIf not, use the word that means it belongs to you.',
+    'The twins forgot ___ lunches. There, their, or they\'re?': 'Ask: is it a place, they are, or belongs to them?\nSay each one in the sentence.\nPick the one that makes sense.',
+    'Which word in Shimon\'s letter is wrong? Your, or soon?': 'Read the letter out loud.\nTest your: say you are in its place. Does it fit?\nIf you are fits, the word should be you\'re.',
+    'Which word in Asher\'s letter is wrong? Your, or soon?': 'Read the letter out loud.\nTest your: say you are in its place. Does it fit?\nIf you are fits, the word should be you\'re.' });
+  HOW('LANG.USE.L05.02', {
+    'Yehuda did not want to wake Zeidy. He ___ down the hall. Which word fits best?': 'Picture the moment: is it loud or quiet?\nPick the word that fits that moment exactly.',
+    '"Help! The tray is falling!" Shlomo ___. Which word fits best?': 'Read the words he says. Is it calm, or an emergency?\nPick the speaking word that fits.',
+    'Zeidy\'s train leaves in one minute! Moshe ___ to the platform.': 'How much time is left?\nPick the moving word that fits that hurry.' });
+  HOW('LANG.USE.L05.03', {
+    '"Mazel tov, it\'s a boy!" What does the ! show?': 'Read it out loud the way the mark tells you.\nHow does your voice sound at the end: excited, waiting, or asking?',
+    '"Shimon opened the envelope... and gasped." What do the ... show?': 'Read it out loud.\nWhat do the three dots make your voice do before gasped?',
+    '"I tied my shoes!!!" What is wrong?': 'Is tying shoes big news?\nSave ! for big moments.\nCount the marks. Does small news need that many?' });
+  HOW('LANG.USE.L05.04', {
+    'Yehuda writes to the menahel to ask for a chess club. Which style should he use?': 'Ask: who will read it?\nA grown-up you respect, or an important job: full, polite words.\nFamily and friends: chatty, easy words.',
+    'Dovid writes a postcard from camp to his brother. Which style fits?': 'Ask: who will read it?\nA grown-up you respect, or an important job: full, polite words.\nFamily and friends: chatty, easy words.',
+    'Which word fits the end of a formal letter?': 'A formal letter is polite from start to end.\nPick the goodbye you would write to the menahel.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
