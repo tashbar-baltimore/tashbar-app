@@ -289,6 +289,10 @@
  }
 
  /* a run of questions in the frame. mode 'mastery': each item right twice; 'quiz': score with a pass mark; 'set': a short game */
+ /* HER WORK IS SAVED (M. Heinemann 2026-11-30, her own sign-in): every answer and every finished practice or quiz goes to her records
+    (girl.js, window.KGIRL), so the staff page shows what she is up to, what she finished and what she found hard. Nothing is sent without her sign-in. */
+ const KG=()=>window.KGIRL&&window.KGIRL.on?window.KGIRL:null;
+ const kgLesson=o=>[o.title,o.sub,o.mode].filter(Boolean).join(' ');
  function runQs(o){ /* o: {title, sub, back, items|qs, make, mode, pass, onPass, onEnd, endLabel} */
   BACK=o.back; QUIT=o.back; clearTimers();
   frame(o.title,o.sub||'','run','<div class="clab-card"><div class="clab-row" style="justify-content:space-between"><span class="cnt"></span></div><div class="clab-bar"><i style="width:0"></i></div><div class="qbox" style="display:grid;gap:14px"></div></div>');
@@ -296,16 +300,16 @@
   const end=html=>{ box.innerHTML=html; bodyEl().querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ snd('tap'); const a=b.dataset.a; if(a==='again') runQs(o); else if(a==='go'&&o.go) o.go(); else (o.back)(); }); };
   if(o.mode==='mastery'){ const need=new Map(o.items.map(x=>[x.id,2])); let queue=shuffle(o.items), right=0, total=o.items.length*2;
    const next=()=>{ const dn=[...need.values()].filter(v=>v===0).length; cnt.innerHTML=pill('prog',dn+' of '+o.items.length+' learned'); bar.style.width=(right/total*100)+'%';
-    if(!queue.length){ snd('win'); o.onEnd&&o.onEnd(); end(`<p class="clab-q">You know them all! ★</p><div class="clab-row clab-center">${o.go?T().main(o.endLabel||'Take the quiz','data-a="go"'):''}${T().quiet('Back to the unit','data-a="bk"')}</div>`); return; }
+    if(!queue.length){ snd('win'); KG()&&KG().done(kgLesson(o)); o.onEnd&&o.onEnd(); end(`<p class="clab-q">You know them all! ★</p><div class="clab-row clab-center">${o.go?T().main(o.endLabel||'Take the quiz','data-a="go"'):''}${T().quiet('Back to the unit','data-a="bk"')}</div>`); return; }
     const x=queue.shift(); const Q=o.make(x);
-    ask(box,Q,ok=>{ if(ok){ const n=need.get(x.id)-1; need.set(x.id,n); right++; if(n>0) queue.splice(Math.min(queue.length,3+rnd(3)),0,x); } else { right-=Math.min(right,2-need.get(x.id)); need.set(x.id,2); queue.splice(Math.min(queue.length,2),0,x); } next(); }); };
+    ask(box,Q,ok=>{ KG()&&KG().step(kgLesson(o),Q.q,ok); if(ok){ const n=need.get(x.id)-1; need.set(x.id,n); right++; if(n>0) queue.splice(Math.min(queue.length,3+rnd(3)),0,x); } else { right-=Math.min(right,2-need.get(x.id)); need.set(x.id,2); queue.splice(Math.min(queue.length,2),0,x); } next(); }); };
    next(); return; }
   const qs=o.qs; let i=0, c=0;
   const next=()=>{ bar.style.width=(i/qs.length*100)+'%'; cnt.innerHTML=o.mode==='quiz'?pill('now','Pass: '+o.pass+' of '+qs.length)+' '+pill('prog',c+' right'):pill('prog',c+' of '+qs.length+' right');
-   if(i>=qs.length){ const ok=o.mode!=='quiz'||c>=o.pass; if(ok){ snd('win'); o.onPass&&o.onPass(c); } o.onEnd&&o.onEnd(c);
+   if(i>=qs.length){ const ok=o.mode!=='quiz'||c>=o.pass; if(ok){ snd('win'); KG()&&KG().done(kgLesson(o)); o.onPass&&o.onPass(c); } o.onEnd&&o.onEnd(c);
     end(`<div class="clab-stage en">${c} / ${qs.length}</div><p class="clab-q">${o.mode==='quiz'?(ok?'You passed! ★ The next one is open.':'Almost! Practice a little more and try again.'):c===qs.length?'Perfect!':'Good work!'}</p>
      <div class="clab-row clab-center">${o.mode==='quiz'&&!ok?T().main(T().WORDS.tryAgain,'data-a="again"'):o.mode!=='quiz'?T().main('Play again','data-a="again"'):''}${ok&&o.mode==='quiz'?T().main('Continue','data-a="bk"'):T().quiet('Back to the unit','data-a="bk"')}</div>`); return; }
-   const Q=qs[i]; ask(box,Q,ok=>{ if(ok) c++; i++; next(); },{fast:o.fast,head:Q.tag?`<p style="text-align:center">${pill('subj',Q.tag)}</p>`:''}); };
+   const Q=qs[i]; ask(box,Q,ok=>{ KG()&&KG().step(kgLesson(o),Q.q,ok); if(ok) c++; i++; next(); },{fast:o.fast,head:Q.tag?`<p style="text-align:center">${pill('subj',Q.tag)}</p>`:''}); };
   next(); }
 
  /* ================= SHORASHIM + MILIM ================= */
@@ -845,7 +849,7 @@
   const B=bodyEl(); const fb=(m,g)=>{ B.querySelector('.fbx').innerHTML=`<div class="clab-fb ${g?'good':'bad'}">${E(m)}</div>`; };
   B.querySelector('[data-a=hint]').onclick=e=>{ const hb=B.querySelector('.hb'); hb.hidden=!hb.hidden; e.currentTarget.textContent=hb.hidden?u('dates'):u('hide'); e.currentTarget.setAttribute('aria-expanded',String(!hb.hidden)); S.usedHint=true; };
   S.usedHint=false;
-  const solve=()=>{ solved=true; if(tries===0&&!S.usedHint) S.first++; else S.missed.push(q); snd('right');
+  const solve=()=>{ solved=true; KG()&&KG().step('Timeline Level '+S.k,qtext(q.q),tries===0&&!S.usedHint); if(tries===0&&!S.usedHint) S.first++; else S.missed.push(q); snd('right');
    const add=cardsIn(q).filter(k=>!S.got.has(k)); const keep=q.t==='order'?add:add.filter(k=>k===q.show||(q.ev&&PIC[k]===DPIC[q.ev])||(q.opts&&q.opts[q.ans]===k)); keep.forEach(k=>S.got.add(k));
    const pr=pick(UI_.praise); fb(L2(pr.en,pr.he),true);
    if(q.f) B.querySelector('.factbox').innerHTML=`<div class="fact"><b>${E(u('dyk'))}</b><div ${HEB()&&FHE[q.f]?'dir="rtl"':'style="direction:ltr;text-align:left"'}>${E(factOf(q.f))}</div></div>`;
@@ -863,7 +867,7 @@
    B.querySelector('[data-a=chk]').onclick=()=>{ if(solved) return; if(!typed){ fb(u('needNum'),false); return; } const v=parseInt(typed,10);
     if(v===q.ans){ B.querySelectorAll('[data-n],[data-a=del],[data-a=chk]').forEach(b=>b.disabled=true); B.querySelector('.numshow').style.borderColor='#1f8a5b'; solve(); }
     else { tries++; snd('wrong'); typed=''; show(); fb(tries>=2&&['years','use','chal'].indexOf(q.part)>=0?u('subtract'):u('notYet'),false); } }; } }
- function tlFinish(){ const n=S.qs.length, f=S.first, k=S.k; if(f/n>=.8){ P.tl.done[k]=1; save(); } snd('win');
+ function tlFinish(){ const n=S.qs.length, f=S.first, k=S.k; if(f/n>=.8){ P.tl.done[k]=1; save(); KG()&&KG().done('Timeline Level '+k); } snd('win');
   const got=S.pool.filter(x=>S.got.has(x));
   const desc=q=>{ const ans=q.t==='pick'?label(q.opts[q.ans]):q.t==='order'?q.items.map(label).join(' → '):E(q.ans); return `<div class="clab-pas" style="font-size:15px"><b>${E(qtext(q.q))}</b>${q.ctx?`<div>${q.ctx.map(nm).join(' · ')}</div>`:q.ev?`<div>${nm(q.ev)}</div>`:''}<div style="color:#1f8a5b;font-weight:800">${ans}</div></div>`; };
   BACK=tlHome; QUIT=tlHome;

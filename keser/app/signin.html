@@ -66,6 +66,31 @@ main{ position:relative; z-index:1; min-height:100%; display:grid; grid-template
 .dots i:nth-child(1){ --g:#7A44AA } .dots i:nth-child(2){ --g:#B0263F } .dots i:nth-child(3){ --g:#1F9A62 } .dots i:nth-child(4){ --g:#2F5FD0 }
 .key{ box-shadow:inset 0 0 0 1px rgba(246,227,176,.45), inset 0 -3px 0 rgba(212,170,80,.35), 0 0 0 1px rgba(0,0,0,.25); }
 @media (prefers-reduced-motion: reduce){ .gem::after{ animation:none } }
+/* HER OWN SIGN-IN (M. Heinemann 2026-11-30): her name and her code; "New here?" makes her sign-in (name, grade, 4 numbers she chooses, twice) */
+[hidden]{ display:none !important; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.pad{ gap:12px; }
+.pad .logo,.logo-box{ width:150px; }
+.names{ display:grid; gap:8px; width:100%; }
+.ask{ margin:2px 0 0; font-size:15px; color:var(--gold1); letter-spacing:.04em; }
+.grades{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+.grades button{ appearance:none; cursor:pointer; width:40px; height:40px; border-radius:12px; border:0; font:700 16px/1 system-ui,sans-serif; color:#fff; background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(246,227,176,.4); }
+.grades button[aria-pressed="true"]{ background:var(--gold2); color:#2A1650; box-shadow:0 0 12px rgba(246,227,176,.6); }
+.grades button:focus-visible{ outline:2px solid var(--gold1); outline-offset:3px; }
+.keys{ grid-template-columns:repeat(3,68px) !important; gap:10px !important; }
+.key{ height:52px !important; }
+.links{ display:flex; flex-direction:column; align-items:center; gap:0; }
+.dots i:nth-child(5){ --g:#B0263F } .dots i:nth-child(6){ --g:#7A44AA }
+/* the banners hang a little shorter here, so the logo sits below them; while she makes her sign-in or types a teacher's code, the logo steps aside for room */
+.k-banner{ height:clamp(70px,13vh,120px) !important; } .k-banner.far{ height:clamp(50px,9vh,90px) !important; }
+main{ padding-top:clamp(60px,12vh,110px) !important; }
+.pad{ width:min(360px,100%) !important; }
+.grades{ flex-wrap:nowrap; gap:5px; } .grades button{ width:34px; height:38px; font-size:15px; }
+.pad.small .logo-box,.pad.small .jewels{ display:none; }
+.links{ flex-direction:row !important; flex-wrap:wrap; justify-content:center; column-gap:14px; }
+.key{ height:48px !important; }
+.pad{ gap:10px !important; }
+@media (max-height:700px){ .jewels{ display:none } .pad .logo,.logo-box{ width:120px } }
 </style>
 </head>
 <body data-sparkle="more" data-academy>
@@ -74,13 +99,21 @@ main{ position:relative; z-index:1; min-height:100%; display:grid; grid-template
   <div class="pad" id="pad">
     <div class="logo-box"><img class="logo" src="/pics/keser-logo.webp" alt="Keser Academy for Girls"></div>
     <div class="jewels" aria-hidden="true"><i class="gem" style="--g:#2F5FD0;--d:.3s"></i><i class="gem" style="--g:#1F9A62;--d:1.3s"></i><i class="gem big" style="--g:#7A44AA;--d:2.3s"></i><i class="gem" style="--g:#B0263F;--d:3.3s"></i><i class="gem" style="--g:#2F5FD0;--d:4.1s"></i></div>
-    <h1>Enter your code</h1>
-    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1 id="title">Sign in</h1>
+    <div class="names" id="names">
+      <label class="sr" for="first">First name</label><input class="k-field" id="first" placeholder="First name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="30">
+      <label class="sr" for="last">Last name</label><input class="k-field" id="last" placeholder="Last name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="30">
+    </div>
+    <div class="grades" id="grades" role="group" aria-label="My grade" hidden></div>
+    <p class="ask" id="ask">My code</p>
+    <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="keys" id="keys"></div>
-    <p class="msg" id="msg" aria-live="polite">Practice code: 1234</p>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <div class="links"><button type="button" class="k-link" id="toNew">New here? Sign up</button><button type="button" class="k-link" id="toIn" hidden>I already have a sign-in</button><button type="button" class="k-link" id="toTeacher">Code from my teacher</button></div>
   </div>
 </main>
 <script src="academy.js"></script>
+<script src="girl.js"></script>
 <script src="sparkle.js"></script>
 <script type="module" src="signin.js"></script>
 </body>
