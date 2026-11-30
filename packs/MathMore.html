@@ -20,9 +20,9 @@ const L4={
 how:['To round to the nearest 10, look at the ones digit.','0 to 4 rounds down; 5 to 9 rounds up. 47 rounds to 50, 43 rounds to 40.','To round to the nearest 100, look at the tens digit: 238 rounds to 200, 262 rounds to 300.'],
 gen(){ const k=RI(0,3);
 if(k===0||k===3){ let n=k===0?RI(11,99):RI(101,989); if(n%10===0) n+=RI(1,9); const lo=Math.floor(n/10)*10, o=n%10;
- return N(`Round ${n} to the nearest 10.`, r10(n), `The ones digit is ${o}. 5 or more goes up to ${lo+10}; 4 or less goes down to ${lo}.`, {pic:`${lo}  ◀──  ${n}  ──▶  ${lo+10}`}); }
+ return N(`Round ${n} to the nearest 10.`, r10(n), `The ones digit is ${o}. 5 or more goes up to ${lo+10}; 4 or less goes down to ${lo}.`, {pic:`${lo} ◀─ ${n} ─▶ ${lo+10}`,picw:1}); }
 if(k===1){ let n=RI(101,949); if(n%100===0) n+=RI(1,99); const lo=Math.floor(n/100)*100, t=Math.floor(n/10)%10;
- return N(`Round ${n} to the nearest 100.`, r100(n), `Look at the tens digit, ${t}. 5 or more goes up to ${lo+100}; 4 or less goes down to ${lo}.`, {pic:`${lo}  ◀──  ${n}  ──▶  ${lo+100}`}); }
+ return N(`Round ${n} to the nearest 100.`, r100(n), `Look at the tens digit, ${t}. 5 or more goes up to ${lo+100}; 4 or less goes down to ${lo}.`, {pic:`${lo} ◀─ ${n} ─▶ ${lo+100}`,picw:1}); }
 let n=RI(21,98); if(n%10===0) n+=3; const x=nm();
 return N(`${x}'s shul has ${n} seforim on the shelf. About how many is that, to the nearest 10?`, r10(n), `Is ${n} closer to ${Math.floor(n/10)*10} or to ${Math.floor(n/10)*10+10}? Look at the ones digit.`, {pic:'\u{1F4DA}'}); }},
 'MATH.OPS.L04.03':{name:'Good Guess',
@@ -92,40 +92,40 @@ const p=RI(3,9), d=RI(2,5), T=p*d+RI(5,40); return N(`${x}'s sefer has ${T} page
 'MATH.FRAC.L04.02':{name:'Fair Pieces',
 how:['A fraction names equal parts of one whole.','The bottom number tells how many equal parts. The top number tells how many parts we mean.','3/4: the whole is cut into 4 equal parts and we take 3.'],
 gen(){ const b=PICK([2,3,4,6,8]), a=RI(1,b-1), k=RI(0,2);
-if(k===0) return MX('What fraction of the bar is blue?', op(`${a}/${b}`,[`${b}/${a}`,`${a}/${b-a}`,`${b-a}/${b}`,`1/${b}`]), `Count all the equal parts: that is the bottom. Count the blue parts: that is the top.`, {pic:bar(b,a)});
-if(k===1) return N('How many equal parts is this whole bar cut into?', b, 'Count every box, blue and white. That number is the bottom of the fraction.', {pic:bar(b,a)});
-const x=nm(); return MX(`${x} cut a challah into ${b} equal pieces and ate ${a}. What fraction of the challah did he eat?`, op(`${a}/${b}`,[`${b}/${a}`,`${b-a}/${b}`,`${a}/${b+1}`]), `The challah has ${b} equal pieces: that is the bottom. He ate ${a}: that is the top.`, {pic:bar(b,a,'\u{1F956}','⬜')}); }},
+if(k===0) return MX('What fraction of the bar is blue?', op(`${a}/${b}`,[`${b}/${a}`,`${a}/${b-a}`,`${b-a}/${b}`,`1/${b}`]), `Count all the equal parts: that is the bottom. Count the blue parts: that is the top.`, {picw:1,pic:bar(b,a)});
+if(k===1) return N('How many equal parts is this whole bar cut into?', b, 'Count every box, blue and white. That number is the bottom of the fraction.', {picw:1,pic:bar(b,a)});
+const x=nm(); return MX(`${x} cut a challah into ${b} equal pieces and ate ${a}. What fraction of the challah did he eat?`, op(`${a}/${b}`,[`${b}/${a}`,`${b-a}/${b}`,`${a}/${b+1}`]), `Count all the equal pieces: that is the bottom. Count the pieces he ate: that is the top.`, {picw:1,pic:bar(b,a)}); }},
 'MATH.FRAC.L04.01':{name:'Fraction Trail',
 how:['Cut the line from 0 to 1 into equal jumps.','If there are 4 equal jumps, each jump is 1/4.','The dot 3 jumps from 0 is at 3/4.'],
 gen(){ const b=PICK([2,3,4,6,8]), a=RI(1,b-1), k=RI(0,2);
-let line='0 ├'; for(let i=1;i<b;i++) line+='──'+(i===a&&k!==1?'\u{1F534}':'┼'); line+='──┤ 1';
-if(k===0) return MX('Where is the red dot?', op(`${a}/${b}`,[`${a}/${b-1}`,`${a}/${b+1}`,`${b}/${a}`,`1/${b}`]), `Count the equal jumps from 0 to 1: that is the bottom. Count the jumps from 0 to the dot: that is the top.`, {pic:line});
-if(k===1) return N('The line from 0 to 1 is cut into equal jumps. How many jumps?', b, 'Count the spaces between the marks, not the marks themselves.', {pic:line});
-return MX('Each jump on this line is what fraction?', op(`1/${b}`,[`1/${b-1}`,`1/${b+1}`,`${b}/1`]), `There are ${b} equal jumps from 0 to 1. One jump is 1 out of ${b}.`, {pic:line}); }},
+const sg=b>=6?'─':'──'; let line='0 ├'; for(let i=1;i<b;i++) line+=sg+(i===a&&k===0?'\u{1F534}':'┼'); line+=sg+'┤ 1';
+if(k===0) return MX('Where is the red dot?', op(`${a}/${b}`,[`${a}/${b-1}`,`${a}/${b+1}`,`${b}/${a}`,`1/${b}`]), `Count the equal jumps from 0 to 1: that is the bottom. Count the jumps from 0 to the dot: that is the top.`, {picw:1,pic:line});
+if(k===1) return N('The line from 0 to 1 is cut into equal jumps. How many jumps?', b, 'Count the spaces between the marks, not the marks themselves.', {picw:1,pic:line});
+return MX('Each jump on this line is what fraction?', op(`1/${b}`,[`1/${b-1}`,`1/${b+1}`,`${b}/1`]), `Count the equal jumps from 0 to 1: that is the bottom. One jump is one of those parts.`, {picw:1,pic:line}); }},
 'MATH.FRAC.L04.03':{name:'Same Size Shares',
 how:['Equal fractions cover the same amount of the whole.','1/2 of a bar is the same as 2/4 of the same bar.','Cut every piece into 2: twice as many parts and twice as many shaded.'],
 gen(){ const [a,b]=PICK([[1,2],[1,3],[2,3],[1,4],[3,4]]), m=b===2?PICK([2,3,4]):2, k=RI(0,2);
 const two=`${a}/${b}:  `+[...Array(b)].map((_,i)=>i<a?rep('\u{1F7E6}',m):rep('⬜',m)).join('│')+`\n?/${b*m}:  `+bar(b*m,a*m);
-if(k===0) return N(`${a}/${b} = ?/${b*m}`, a*m, `Each of the ${b} parts is cut into ${m} smaller parts. How many small parts are blue now?`, {pic:two});
-if(k===1) return MX(`Which fraction is equal to ${a}/${b}?`, op(`${a*m}/${b*m}`,[`${a+m}/${b+m}`,`${a*m}/${b}`,`${a*m+1}/${b*m}`]), `Multiply the top and the bottom by the same number. Adding the same number does not work.`, {pic:bar(b,a)});
+if(k===0) return N(`${a}/${b} = ?/${b*m}`, a*m, `Each of the ${b} parts is cut into ${m} smaller parts. How many small parts are blue now?`, {picw:1,pic:two});
+if(k===1) return MX(`Which fraction is equal to ${a}/${b}?`, op(`${a*m}/${b*m}`,[`${a+m}/${b+m}`,`${a*m}/${b}`,`${a*m+1}/${b*m}`]), `Multiply the top and the bottom by the same number. Adding the same number does not work.`, {picw:1,pic:bar(b,a)});
 const eq=RI(0,1)===1, c=eq?a*m:a*m+1;
-return MX(`Are ${a}/${b} and ${c}/${b*m} equal?`, op(eq?'Yes':'No',['Yes','No']), `Cut each of the ${b} parts into ${m}. Then ${a}/${b} becomes ${a*m}/${b*m}. Compare that with ${c}/${b*m}.`, {pic:bar(b,a)+'\n'+bar(b*m,c)}); }},
+return MX(`Are ${a}/${b} and ${c}/${b*m} equal?`, op(eq?'Yes':'No',['Yes','No']), `Picture two same-size bars. Cut each of the ${b} parts into ${m} smaller parts. Do both cover the same amount?`, {picw:1,pic:`${a}/${b}      ${c}/${b*m}`}); }},
 'MATH.FRAC.L04.04':{name:'Whole Numbers in Disguise',
 how:['When the top and bottom are the same, it is 1 whole: 4/4 = 1.','A whole number over 1 is just that number: 3/1 = 3.','8/4 means 8 fourths. 4 fourths make 1 whole, so 8/4 = 2.'],
 gen(){ const k=RI(0,3);
-if(k===0){ const b=RI(2,8); return N(`${b}/${b} = ?`, 1, `All ${b} parts are blue. The whole bar is full.`, {pic:bar(b,b)}); }
-if(k===1){ const n=RI(2,9); return N(`${n}/1 = ?`, n, `Each whole is cut into just 1 part. ${n} parts like that make ${n} wholes.`, {pic:rows('\u{1F7E6}',1,n)}); }
-if(k===2){ const b=PICK([2,3,4]), w=RI(2,3); return N(`${w*b}/${b} = how many wholes?`, w, `Every ${b} parts make 1 whole bar. How many full bars do ${w*b} parts make?`, {pic:Array(w).fill(bar(b,b)).join('\n')}); }
+if(k===0){ const b=RI(2,8); return N(`${b}/${b} = ?`, 1, `All ${b} parts are blue. The whole bar is full.`, {picw:1,pic:bar(b,b)}); }
+if(k===1){ const n=RI(2,9); return N(`${n}/1 = ?`, n, `Each whole is cut into just 1 part. So every part is a whole by itself.`, {picw:1,pic:rows('\u{1F7E6}',1,n)}); }
+if(k===2){ const b=PICK([2,3,4]), w=RI(2,3); return N(`${w*b}/${b} = how many wholes?`, w, `Every ${b} parts make 1 whole bar. How many full bars do ${w*b} parts make?`, {picw:1,pic:Array(w).fill(bar(b,b)).join('\n')}); }
 const b=RI(2,8); return MX('Which fraction is equal to 1 whole?', op(`${b}/${b}`,[`1/${b}`,`${b}/1`,`${b+1}/${b}`]), 'One whole means the top and the bottom are the same.'); }},
 'MATH.FRAC.L04.05':{name:'Fraction Face-Off',
 how:['Same bottom: the bigger top is more. 3/5 > 2/5.','Same top: the bigger bottom means smaller pieces. 1/3 > 1/4.','Use > for greater than, < for less than, and = for the same.'],
 gen(){ const k=RI(0,2);
 if(k===0){ const b=PICK([3,4,5,6,8]); let a=RI(1,b-1), c=RI(1,b-1); const s=a>c?'>':a<c?'<':'=';
- return MX(`Which sign goes in the box?   ${a}/${b}  ☐  ${c}/${b}`, op(s,['>','<','=']), `The bottoms are the same, so the pieces are the same size. Compare the tops: ${a} and ${c}.`, {pic:bar(b,a)+'\n'+bar(b,c)}); }
+ return MX(`Which sign goes in the box?   ${a}/${b}  ☐  ${c}/${b}`, op(s,['>','<','=']), `The bottoms are the same, so the pieces are the same size. Compare the tops: ${a} and ${c}.`, {picw:1,pic:bar(b,a)+'\n'+bar(b,c)}); }
 if(k===1){ const t=RI(1,3); const bs=[3,4,6,8].filter(x=>x>t); let b=PICK(bs), d=PICK(bs); while(d===b) d=PICK(bs); const s=b<d?'>':b>d?'<':'=';
- return MX(`Which sign goes in the box?   ${t}/${b}  ☐  ${t}/${d}`, op(s,['>','<','=']), `The tops are the same. More pieces means smaller pieces. Which is bigger, a piece cut into ${b} or into ${d}?`, {pic:bar(b,t)+'\n'+bar(d,t)}); }
+ return MX(`Which sign goes in the box?   ${t}/${b}  ☐  ${t}/${d}`, op(s,['>','<','=']), `The tops are the same. More pieces means smaller pieces. Which is bigger, a piece cut into ${b} or into ${d}?`, {picw:1,pic:`${t}/${b}   ☐   ${t}/${d}`}); }
 const [x,y]=pr(), b=RI(2,4), d=b+RI(1,4);
-return MX(`${x} ate 1/${b} of a potato kugel. ${y} ate 1/${d} of the same size kugel. Who ate more?`, op(x,[y,'They ate the same']), `Cutting into ${b} makes bigger pieces than cutting into ${d}.`); }},
+return MX(`${x} ate 1/${b} of a potato kugel. ${y} ate 1/${d} of the same size kugel. Who ate more?`, op(x,[y,'They ate the same']), `Picture both kugels the same size. Fewer pieces means bigger pieces.`, {picw:1,pic:`${x}: 1/${b}      ${y}: 1/${d}`}); }},
 'MATH.MEAS.L04.01':{name:'Area by Squares',
 how:['Area is how many unit squares cover a shape, with no gaps and no overlaps.','Count the squares inside: that is the area in square units.','A shape 3 squares long and 2 rows tall covers 6 square units.'],
 gen(){ const k=RI(0,2);
@@ -301,8 +301,8 @@ gen(){ const k=RI(0,4); const t=RI(1,9), h=RI(1,99);
 how:['A yard stick is 3 feet long, and a foot is 12 inches. Converting means changing to a smaller (or bigger) unit without changing how much there really is.','5 feet = ? inches. Each foot is 12 inches, so 5 × 12 = 60 inches. Big unit to small unit: multiply. 3 hours 20 minutes = 3 × 60 + 20 = 200 minutes.','Make a table: 1 foot → 12 inches, 2 feet → 24, 3 feet → 36… Each row adds 12.'],
 re:['A different way: think of a ruler. Lay 4 rulers (4 feet) end to end and count the inches: 12 + 12 + 12 + 12 = 48.','A simpler step: 2 kilograms = ? grams. 1 kilogram is 1,000 grams, so 2 kilograms = 2,000 grams.','The skill underneath (Multiply Mountain): 7 × 60 = 420. Converting is just multiplying by the size of the unit.'],
 gen(){ const U=[['feet','inches',12],['yards','feet',3],['hours','minutes',60],['minutes','seconds',60],['kilograms','grams',1000],['kilometers','meters',1000],['liters','milliliters',1000],['pounds','ounces',16],['meters','centimeters',100],['yards','inches',36]];
- const [B,S,f]=PICK(U); const k=RI(0,2); const n=RI(2,f>=1000?9:12);
- if(k===0) return ND5(`${n} ${B} = ? ${S}`, n*f, `Each one of the ${B} is ${fx5(f)} ${S}. Multiply.`, `Each one is ${fx5(f)} ${S}.\nMultiply ${n} × ${fx5(f)}.\nNow type it.`, {unit:S});
+ const [B,S,f]=PICK(U); const k=RI(0,2); const n=RI(2,f>=1000?9:12); const B1={feet:'foot',yards:'yard',hours:'hour',minutes:'minute',kilograms:'kilogram',kilometers:'kilometer',liters:'liter',pounds:'pound',meters:'meter'}[B]||B;
+ if(k===0) return ND5(`${n} ${B} = ? ${S}`, n*f, `Each ${B1} is ${fx5(f)} ${S}. Multiply.`, `Each ${B1} is ${fx5(f)} ${S}.\nMultiply ${n} × ${fx5(f)}.\nNow type it.`, {unit:S});
  if(k===1){ const r=RI(2,f>=1000?999:f-1); return ND5(`${n} ${B} ${r} ${S} = ? ${S}`, n*f+r, `Change the ${B} to ${S} first, then add the extra ${r}.`, `Change ${n} ${B} to ${S}: ${n} × ${fx5(f)}.\nAdd the extra ${r} ${S}.\nNow type it.`, {unit:S}); }
  const [a]=two5(); const h=RI(1,3), m=PICK([10,15,20,25,30,40,45,50]); return ND5(`${a}'s shiur lasted ${h} ${h===1?'hour':'hours'} and ${m} minutes. How many minutes is that?`, h*60+m, `Each hour is 60 minutes. Change the hours to minutes, then add ${m}.`, `Change ${h} ${h===1?'hour':'hours'} to minutes: ${h} × 60.\nAdd the extra ${m} minutes.\nNow type it.`, {unit:'minutes'}); }},
 
@@ -314,7 +314,7 @@ re:['A different way: draw it on graph paper. Count the squares inside for area;
 gen(){ const k=RI(0,4); const l=RI(4,25), w=RI(2,l-1); const u=PICK(['feet','meters','inches','yards']);
  if(k===0) return ND5(`A rectangle is ${l} ${u} long and ${w} ${u} wide. What is its area?`, l*w, 'Area = length × width.', `Area means the squares inside.\nMultiply length × width: ${l} × ${w}.\nNow type it.`, {unit:'square '+u});
  if(k===1) return ND5(`A rectangle is ${l} ${u} long and ${w} ${u} wide. What is its perimeter?`, 2*l+2*w, 'Perimeter = add all four sides.', `Perimeter means the distance around.\nAdd all four sides: ${l} + ${w} + ${l} + ${w}.\nNow type it.`, {unit:u});
- if(k===2) return ND5(`A rectangle has an area of ${l*w} square ${u}. Its length is ${l} ${u}. What is its width?`, w, 'Area = length × width, so width = area ÷ length.', `Area = length × width.\nSo divide the area by the length: ${l*w} ÷ ${l}.\nNow type it.`, {unit:u});
+ if(k===2){ const l=RI(4,9), w=RI(2,l-1); return ND5(`A rectangle has an area of ${l*w} square ${u}. Its length is ${l} ${u}. What is its width?`, w, 'Area = length × width, so width = area ÷ length.', `Area = length × width.\nSo divide the area by the length: ${l*w} ÷ ${l}.\nNow type it.`, {unit:u}); }   /* Grade 4 divides by one digit (4.NBT.6): the length is 4-9 here */
  if(k===3) return ND5(`A rectangular garden has a perimeter of ${2*l+2*w} ${u}. Its length is ${l} ${u}. What is its width?`, w, 'Two lengths and two widths make the perimeter.', `Take away the two lengths: ${2*l+2*w} − ${2*l}.\nWhat is left is two widths.\nDivide by 2. Now type it.`, {unit:u});
  const s=RI(3,15); return ND5(`A square room is ${s} ${u} on each side. What is its area?`, s*s, 'A square is a rectangle with all sides equal: side × side.', `All four sides are ${s}.\nArea = side × side: ${s} × ${s}.\nNow type it.`, {unit:'square '+u}); }},
 
@@ -324,7 +324,7 @@ re:['A different way: think of a clock. From 12 to 3 is a quarter turn: 90°. Fr
 gen(){ const k=RI(0,4);
  if(k===0){ const a=RI(10,80); return ND5(`Two angles together make a right angle (90°). One of them is ${a}°. How many degrees is the other angle?`, 90-a, 'The two parts add up to 90°. Subtract.', `The two angles add up to 90°.\nSubtract the one you know: 90 − ${a}.\nNow type the degrees.`, {unit:'degrees'}); }
  if(k===1){ const a=RI(20,160); return ND5(`Two angles sit side by side on a straight line (180°). One is ${a}°. How many degrees is the other?`, 180-a, 'Angles on a straight line add up to 180°.', `A straight line is 180°.\nSubtract the angle you know: 180 − ${a}.\nNow type the degrees.`, {unit:'degrees'}); }
- if(k===2){ const [nm,f]=PICK([['one quarter',4],['one half',2],['one third',3],['one sixth',6],['one twelfth',12],['three quarters',4/3]]); return ND5(`A wheel turns ${nm} of a full turn. How many degrees did it turn?`, 360/f, 'A full turn is 360°. Find that part of 360.', `A full turn is 360°.\nFind ${nm} of 360 (divide${nm.startsWith('three')?' by 4, then times 3':''}).\nNow type the degrees.`, {unit:'degrees'}); }
+ if(k===2){ const [nm,f]=PICK([['one quarter',4],['one half',2],['one third',3],['one sixth',6],['three quarters',4/3]]); return ND5(`A wheel turns ${nm} of a full turn. How many degrees did it turn?`, 360/f, 'A full turn is 360°. Find that part of 360.', `A full turn is 360°.\nFind ${nm} of 360 (divide${nm.startsWith('three')?' by 4, then times 3':''}).\nNow type the degrees.`, {unit:'degrees'}); }
  if(k===3){ const a=PICK([RI(10,85),90,RI(95,175),180]); const kind=a<90?'acute':a===90?'right':a<180?'obtuse':'straight'; const o=[kind,...['acute','right','obtuse','straight'].filter(x=>x!==kind)]; return MD5(`What kind of angle is ${a}°?`, o, 'Less than 90° is acute, 90° is right, between 90° and 180° is obtuse, 180° is straight.', `Compare ${a}° with 90° and 180°.\nLess than 90: acute. Exactly 90: right.\nBetween 90 and 180: obtuse. 180: straight. Now tap it.`); }
  const s=RI(0,12)*10, e=s+RI(2,14)*5; if(e>180) return this.gen(); return ND5(`On a protractor, one side of an angle lines up with ${s}° and the other side lines up with ${e}°. How big is the angle?`, e-s, 'Find the distance between the two marks: subtract.', `The angle is the space between the two marks.\nSubtract: ${e} − ${s}.\nNow type the degrees.`, {unit:'degrees'}); }},
 
@@ -340,13 +340,13 @@ gen(){ const k=RI(0,3);
 'MATH.STAT.L05.01':{name:'Line Plots with Fractions',
 how:['Scientists measure things and mark each result on a number line with an X. That is a line plot, and it shows at a glance which results happen most and how spread out they are.','Line plot of bean sprout heights (inches): 1/8: XX, 2/8: XXXX, 3/8: X. Most sprouts are 2/8 inch (4 X\'s). The tallest minus the shortest is 3/8 − 1/8 = 2/8 inch. All the 2/8-inch sprouts together: 4 × 2/8 = 8/8 = 1 inch.','Each X is one thing that was measured. Count the X\'s above a number to know how many had that measurement.'],
 re:['A different way: turn the plot into a list. 1/4, 1/4, 2/4, 2/4, 2/4, 2/4, 3/4. Now answer from the list.','A simpler step: how many X\'s are above 3/4? Just count them.','The skill underneath (Same-Bottom Sums): 3/4 − 1/4 = 2/4. Same bottom: subtract the tops.'],
-gen(){ const d=8; const vals=[]; const st=RI(1,4); for(let i=0;i<4;i++) vals.push(st+i); const cnt=vals.map(()=>RI(1,5)); const subj=PICK([['bean sprout heights','inches'],['rainfall each day','inches'],['lengths of ribbon scraps','inches'],['lengths of crayon pieces','inches']]);
- const plot=`Line plot of ${subj[0]} (${subj[1]}): `+vals.map((v,i)=>`${v}/${d}: ${'X'.repeat(cnt[i])}`).join(', ')+'.';
- const k=RI(0,3); const i=RI(0,3);
- if(k===0) return ND5(`${plot} How many measurements were ${vals[i]}/${d} ${subj[1]}?`, cnt[i], 'Each X is one measurement. Count the X\'s above that number.', `Find ${vals[i]}/${d} on the plot.\nCount the X's next to it.\nNow type the count.`);
- if(k===1){ const lo=vals.find((v,j)=>cnt[j]>0), hi=vals[3]; return ND5(`${plot} What is the difference between the largest and the smallest measurement? ${FT5}`, (hi-lo)/d, 'Biggest minus smallest. Same bottom: subtract the tops.', `Find the largest: ${hi}/${d}. Find the smallest: ${lo}/${d}.\nSubtract the tops: ${hi} − ${lo}; keep ${d} on the bottom.\nNow type it.`); }
- if(k===2) return ND5(`${plot} What is the total of all the ${vals[i]}/${d}-${subj[1].replace(/es$/,'')} measurements together? ${FT5}`, cnt[i]*vals[i]/d, 'Count the X\'s, then add that many copies of the fraction.', `Count the X's at ${vals[i]}/${d}: there are ${cnt[i]}.\nAdd ${vals[i]}/${d} that many times (multiply the top by ${cnt[i]}).\nNow type it.`);
- const mx=Math.max(...cnt); if(cnt.filter(c=>c===mx).length>1) return this.gen(); const j=cnt.indexOf(mx); return MD5(`${plot} Which measurement happened MOST often?`, [vals[j]+'/'+d,...vals.filter((v,x)=>x!==j).map(v=>v+'/'+d)], 'Look for the tallest stack of X\'s.', `Count the X's at each number.\nFind the number with the most X's.\nNow tap it.`); }},
+gen(){ const d=8; const n=RI(3,4); const st=RI(1,8-n); const vals=[]; for(let x=0;x<n;x++) vals.push(st+x); const cnt=vals.map(()=>RI(1,5)); const subj=PICK(['Bean sprouts','Ribbon scraps','Crayon pieces','Pencil stubs']);
+ const pic=`${subj} (inch), one ✖️ each:\n`+vals.map((v,i)=>`${v}/${d}:  ${rep('✖️',cnt[i])}`).join('\n');
+ const k=RI(0,3); const i=RI(0,n-1);
+ if(k===0) return ND5(`How many measurements were ${vals[i]}/${d} inch?`, cnt[i], 'Each ✖️ is one measurement. Count the ✖️ in that row.', `Find the row for that length.\nCount the ✖️ in that row only.\nType how many.`, {pic});
+ if(k===1){ const lo=vals[0], hi=vals[n-1]; return ND5(`Longest measurement minus the shortest: how much? Type a fraction.`, (hi-lo)/d, 'Use the lengths on the left, not the ✖️. Same bottom: subtract the tops.', `Find the longest length and the shortest length.\nSubtract the lengths, not the ✖️.\nSame bottom: subtract the tops, keep the ${d}.`, {pic}); }
+ if(k===2) return ND5(`All the ${vals[i]}/${d}-inch measurements together: how much? Type a fraction.`, cnt[i]*vals[i]/d, 'Add the length once for each ✖️ in its row.', `Count the ✖️ in that row.\nAdd the length once for each ✖️.\nEighths stay eighths: add the tops, keep the ${d}.`, {pic});
+ const mx=Math.max(...cnt); if(cnt.filter(c=>c===mx).length>1) return this.gen(); const j=cnt.indexOf(mx); return Object.assign(MD5(`Which length came most often?`, [vals[j]+'/'+d,...vals.filter((v,x)=>x!==j).map(v=>v+'/'+d)], 'Look for the length with the most ✖️.', `Count the ✖️ for each length.\nThe most ✖️ means it came most often.\nTap that length.`), {pic}); }},
 
 'MATH.ALG.L05.01':{name:'Pattern from a Rule',
 how:['A rule is like a recipe for numbers: "start at 3, add 4." Follow it and you get 3, 7, 11, 15… Even better, patterns hide secrets the rule never told you.','Rule: start at 3, add 4. The numbers are 3, 7, 11, 15, 19, 23. The 6th number is 23. The hidden secret: they are all odd, because odd + even (4) stays odd every time.','Make a table: position 1 → 3, position 2 → 7, position 3 → 11… Keep adding 4 until you reach the position you need.'],

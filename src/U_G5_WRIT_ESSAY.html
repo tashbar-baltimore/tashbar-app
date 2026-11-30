@@ -1,0 +1,253 @@
+<script>
+/* U_G5_WRIT_ESSAY.html: Grade 5 essays, WRIT.ESSAY.L06 (Round 2). Batch 1: .01 three-part piece, .02 hooks, .03 point, proof, explain.
+   Built by claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY. Plan: docs/lesson-redesign/plans/G5-WRIT.ESSAY.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Check-question steps are keyed by their fixed text; packs (HowToDo) load after this file, so KEEP makes each entry a property whose
+   setter keeps these steps (as in U_G3_READ_FLU.html). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+
+  L('WRIT.ESSAY.L06.01', {
+    style: 'build',
+    band: 'E45',
+    pic: '🐝',
+    today: 'Build a piece in three parts',
+    why: 'Three parts help a reader follow you from start to end.',
+    hook: { kind: 'notice', pic: '🐝', m: { type: 'photo', id: 'bees-on-flower-pollen', file: 'bees-on-flower-pollen.webp', w: 960, h: 640, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'Busy bees at work' },
+      t: 'The shul roof hums. A new beehive sits up there.',
+      q: 'How would you write about it, start to end?',
+      pay: 'Three parts: *introduction*, *body*, *conclusion*.' },
+    learn: [
+      { t: 'The *body* holds the facts and details.',
+        m: { type: 'organizer', shape: 'web', center: 'A three-part piece', cards: ['introduction: a hook (a first line that grabs you) and the main idea', 'body: facts and details', 'conclusion: sum up in new words'] } },
+      { t: 'Three parts: *introduction*, *body*, *conclusion*.',
+        act: { type: 'storymap', slots: ['Introduction', 'Body', 'Conclusion'], cards: ['What tiny worker made the honey on your challah on Rosh Hashanah?', 'The bees visit every flower in the park.', 'Our little hive is a big gift to the shul.'], extra: ['My brother got a new bike.'],
+          say: 'Put each part of Yaakov’s piece in its box.', how: ['The introduction grabs the reader.', 'The body gives the facts.', 'The conclusion wraps it up.'] } }],
+    play: [
+      { type: 'sort', q: 'Shimshon’s piece about the town library. Six sentences, three parts. Sort them.', bins: ['Introduction', 'Body', 'Conclusion'],
+        cards: [['Have you ever found a whole world on one shelf?', 0], ['Every shelf in our library holds a new world.', 0], ['It has three thousand books.', 1], ['On Sunday it is open until nine.', 1], ['So next time you need a book, visit our library.', 2], ['That is why our library is worth a visit.', 2]],
+        say: 'Sort each sentence by its part of the piece.',
+        how: ['Does it grab the reader and give the main idea?', 'Does it give a fact?', 'Does it wrap up?'],
+        why: { q: 'Why does “It has three thousand books” go in the body?', o: ['It is a fact that backs up the main idea', 'It grabs the reader', 'It wraps up the piece'], a: 'It is a fact that backs up the main idea' } },
+      { type: 'write', q: 'Yaakov’s piece is missing its conclusion. Write one that sums it up in new words.', p: ['Our shul has a new neighbor: a hive of bees!', 'They visit every flower in the park.', 'All summer, they fill the hive with sweet honey.'],
+        keys: [{ w: ['bee', 'bees', 'beehive', 'hive', 'honey'], tip: 'Tell about the beehive or the honey.' }, { w: ['shul', 'us', 'we', 'our', 'everyone', 'community', 'help', 'helps', 'gift', 'blessing'], tip: 'Tell how it helps the shul.' }],
+        traps: [{ w: ['hollow', 'trees', 'tree', 'some bees', 'now has', 'has its', 'wax', 'candles', 'also make', 'sting', 'sleep', 'winter', 'bugs'], tip: 'That is a new fact. A conclusion sums up what you already said.' }],
+        min: 6, max: 20, caps: true, model: 'Our busy bees give the whole shul sweet honey.',
+        say: 'Write one sentence that sums up Yaakov’s piece.',
+        how: ['Say the main idea again in new words.', 'Do not add a new fact.'] },
+      { type: 'evidence', q: 'Yaakov’s last paragraph. One sentence does not belong in a conclusion.', p: ['Our beehive gives the shul more than honey.', 'It teaches us how hard bees work.', 'Some bees live in hollow trees.', 'Our little hive is a big gift to the shul.'], a: 2,
+        look: 'the sentence that starts a new topic',
+        say: 'Tap the sentence that does not belong at the end.',
+        how: ['A conclusion sums up.', 'Which sentence brings in something new?'],
+        why: { q: 'Why does that sentence not belong?', o: ['A conclusion should not start a new point', 'It is too short', 'It asks a question'], a: 'A conclusion should not start a new point' } }],
+    done: 'An *introduction* opens, the *body* proves, the *conclusion* sums up.' });
+
+  L('WRIT.ESSAY.L06.02', {
+    style: 'workshop',
+    band: 'E45',
+    pic: '🌀',
+    today: 'Open a piece with a hook',
+    why: 'The first line decides if a reader keeps reading.',
+    hook: { kind: 'challenge', pic: '🌀', m: { type: 'photo', id: 'core-c45-p-hunters', file: 'core-c45-p-hunters.webp', w: 1100, h: 620, alt: 'A hurricane hunter airplane flies into a storm', cap: 'A plane that flies into storms' },
+      t: 'A plane flies straight into a hurricane. On purpose!',
+      q: 'What first line would make you keep reading?',
+      pay: 'A *hook*! It grabs the reader from the start.' },
+    learn: [
+      { t: 'Three kinds of *hook*: a question, a scene, a fact.',
+        m: { type: 'organizer', shape: 'web', center: 'Hooks', cards: ['question: Would you sleep in a sukkah in the rain?', 'scene: Rain drummed on the sukkah roof.', 'fact: A hurricane can be 400 miles wide.'] },
+        act: { type: 'sort', bins: ['Question hook', 'Scene hook', 'Fact hook'],
+          cards: [['Have you ever seen a shul at sunrise?', 0], ['How far can a pigeon fly in one day?', 0], ['The oven door creaked, and warm air rushed out.', 1], ['The ice cracked under Dovi’s sled.', 1], ['A hummingbird’s heart beats 1,200 times a minute.', 2], ['The oldest sefer Torah is over 800 years old.', 2]],
+          say: 'Sort each opening by its kind of hook.', how: ['A question hook asks.', 'A scene hook puts you in a moment.', 'A fact hook gives a surprising fact.'] } },
+      { t: '"In this piece I will tell you" is *announcing*. Skip it.',
+        act: { type: 'tiles', q: 'Build a fact hook for Avrumi’s piece.', w: ['Some pilots', 'fly into', 'hurricanes', 'on purpose.'], extra: ['In this piece', 'I will tell you'],
+          say: 'Build the fact hook. Leave out the announcing words.', how: ['Start with who: some pilots.', 'Then the surprising fact.'] } }],
+    play: [
+      { type: 'write', q: 'Write a scene hook about the first snow. Put the reader in the moment.',
+        traps: [{ w: ['did you', 'have you', 'do you', 'would you', 'frozen water'], tip: 'That is a question or a plain fact. A scene hook shows a moment.' }, { w: ['in this piece', 'this essay', 'i will tell'], tip: 'That is announcing. Put the reader in the moment instead.' }, { w: ['fell on monday', 'is cold', 'is white', 'i like'], tip: 'That tells plain facts. Show one moment with your senses.' }],
+        keys: [{ w: ['snow', 'snowflakes', 'flakes', 'white', 'cold', 'icy', 'frost', 'crunch', 'crunched', 'boots', 'sled', 'shovel', 'wind', 'freezing', 'snowball', 'window'], neg: false, tip: 'Put the snow in your scene.' },
+          { w: ['saw', 'see', 'heard', 'hear', 'felt', 'feel', 'crunch', 'crunched', 'fell', 'falling', 'covered', 'sparkled', 'whistled', 'blew', 'stepped', 'pressed', 'woke', 'looked', 'smelled', 'stung', 'drifted', 'swirled', 'drift', 'drifts', 'land', 'landed', 'bit', 'bite', 'sank', 'sink', 'ran', 'run', 'fall', 'falls', 'float', 'floated', 'danced', 'dance', 'stuck', 'melted', 'melt', 'glittered', 'shone', 'tingled', 'numb', 'soft', 'deep', 'past', 'cold', 'opened', 'stared', 'quiet', 'came', 'night', 'outside', 'everything'], neg: false, tip: 'Show what you saw, heard, or felt.' }],
+        min: 6, max: 20, caps: true, model: 'Snow crunched under my boots as I stepped outside.',
+        say: 'Write one scene hook about the first snow.',
+        how: ['Picture the moment.', 'Tell what you see, hear, or feel.'] },
+      { type: 'evidence', q: 'Four boys start a piece about the town zoo. One opening is announcing.', p: ['Tuvia: The lion roared, and the whole crowd jumped.', 'Nachum: Who eats 15 pounds of meat a day?', 'Eitan: This essay is about our town zoo.', 'Yonah: The zoo has more than 400 animals.'], a: 2,
+        look: 'the opening that only announces',
+        say: 'Tap the opening that is announcing.',
+        how: ['Which one just says what the piece is about?', 'Does it grab you, or only announce?'],
+        why: { q: 'Why is that opening weak?', o: ['It tells the topic but does not grab the reader', 'It asks a question', 'It gives a surprising fact'], a: 'It tells the topic but does not grab the reader' } },
+      { type: 'storymap', q: 'Avrumi wrote four first lines for his storm-plane piece. Name each kind.', slots: ['Announcing', 'Question hook', 'Scene hook', 'Fact hook'],
+        cards: ['This piece is about storm planes.', 'Would you fly a plane into a storm?', 'The plane shook as rain hit the glass.', 'A storm plane can fly for ten hours.'],
+        say: 'Put each first line in the box for its kind.',
+        how: ['Does it ask, show a moment, give a fact, or only announce?'],
+        why: { q: 'Which kind would you keep out of a piece?', o: ['Announcing, since it does not grab the reader', 'A question hook', 'A scene hook'], a: 'Announcing, since it does not grab the reader' } }],
+    done: 'Start with a *hook*: a question, a scene, or a fact. Skip announcing.' });
+
+  L('WRIT.ESSAY.L06.03', {
+    style: 'discover',
+    band: 'E45',
+    pic: '♟️',
+    today: 'Build a body paragraph: point, proof, explain',
+    why: 'A point needs proof, and the proof needs explaining.',
+    hook: { kind: 'story', pic: '♟️', m: { type: 'photo', id: 'core-c45-p-chess', file: 'core-c45-p-chess.webp', w: 1100, h: 620, alt: 'A boy and his grandfather play chess in the kitchen', cap: 'Chess with Saba' },
+      t: 'Binyamin writes: Chess with Saba teaches me patience.',
+      q: 'Will a reader believe him? What else does he need?',
+      pay: '*Proof*! Then he must *explain* what it shows.' },
+    learn: [
+      { t: 'A body paragraph: *point*, then *proof*, then explain.',
+        m: { type: 'organizer', shape: 'web', center: 'A body paragraph', cards: ['point: the idea', 'proof: what happened', 'explain: what the proof shows'] },
+        act: { type: 'sort', bins: ['Point', 'Proof', 'Explain'],
+          cards: [['Chess with Saba teaches me patience.', 0], ['Chess teaches me to think before I act.', 0], ['Saba once waited ten minutes for my move.', 1], ['Last week, I won after one hour.', 1], ['That means waiting pays off.', 2], ['That is how I learned to wait.', 2]],
+          say: 'Sort each sentence: point, proof, or explain.', how: ['A point is the idea.', 'Proof is what happened.', 'Explain tells what the proof shows.'] } },
+      { t: '*Explain* tells what the proof shows. It does not repeat.',
+        act: { type: 'evidence', q: 'Proof: Saba waited ten minutes for his move. Which line explains it?', p: ['Saba waited a long time.', 'That means a good player never rushes.', 'Saba likes chess.'], a: 1,
+          look: 'the line that tells what the proof shows',
+          say: 'Tap the line that explains the proof.', how: ['Which line just says the proof again?', 'Which line tells what it means?'] } }],
+    play: [
+      { type: 'order', q: 'Binyamin’s next paragraph got mixed up. Build it: point, proof, explain.', steps: ['Saba’s kitchen is the best place to learn.', 'Every Sunday he teaches me a new chess trick there.', 'So Sundays with Saba are when I learn the most.'], extra: ['Saba also likes to bake.'],
+        say: 'Put the paragraph in order: point, proof, explain.',
+        how: ['Start with the idea.', 'Then what happened.', 'Then what it shows.'],
+        why: { q: 'Why does “Saba also likes to bake” not belong?', o: ['It does not back up the point', 'It is the point', 'It explains the proof'], a: 'It does not back up the point' } },
+      { type: 'write', q: 'Point: Saba is patient. Proof: Saba let Binyamin take back a bad move. Write the explain line.',
+        keys: [{ w: ['patient', 'patience', 'wait', 'waits', 'kind', 'learn', 'learning', 'calm', 'gentle', 'rush', 'care', 'cares', 'time', 'fix', 'mistakes', 'second', 'chance', 'chances', 'grow', 'try', 'again', 'angry', 'forgives', 'forgiving', 'teach', 'teaches', 'loves'], neg: false, tip: 'Say what the proof shows about Saba.' }],
+        traps: [{ w: ['take back a bad move', 'took back'], soft: true, tip: 'That says the proof again. Tell what it shows.' }],
+        min: 5, max: 18, caps: true, sentence: false, model: 'This shows that Saba cares more about Binyamin’s learning than winning.',
+        say: 'Write one line that explains the proof.',
+        how: ['Tell what the proof says about Saba.', 'You can begin with This shows that, or That means.'] },
+      { type: 'organizer', shape: 'compare', q: 'Planning proof: Binyamin plans three moves ahead. Patience proof: Saba sat still for ten minutes. Sort the explain tries.', cols: ['Just repeats', 'Really explains'], rows: ['Planning', 'Patience'],
+        cards: ['Binyamin plans three moves ahead each time.', 'That is why a plan helps you win.', 'Saba sat without moving for ten minutes.', 'So patience can win a game.'], extra: ['Binyamin plays chess every week.'],
+        say: 'Put each explain line in its box on the chart.', how: ['Read each proof first.', 'Does the line say the proof again, or tell what it shows?', 'One card is about neither proof.'],
+        why: { q: 'Why does “always thinks three moves ahead” not explain?', o: ['It only says the proof in other words', 'It is too long', 'It asks a question'], a: 'It only says the proof in other words' } }],
+    done: 'Make a *point*, give *proof*, then explain what it shows.' });
+
+  KEEP('WRIT.ESSAY.L06.01', { unit: 'U_G5_WRIT_ESSAY', s: 'Introduction: a hook and the main idea.\nBody: the facts.\nConclusion: sum up in new words.', q: {
+    'Which is the best hook for a piece about honeybees?': 'Which one grabs you?\nWhich one only announces or states a fact plainly?',
+    'Match each question to its answer.': 'Think of the three parts.\nWhere do facts go? What does a conclusion do? What opens the piece?',
+    'In a three-part piece, where do most of the facts and details go?': 'Think of Yaakov’s piece.\nWhich part held the facts about the bees?' } });
+  KEEP('WRIT.ESSAY.L06.02', { unit: 'U_G5_WRIT_ESSAY', s: 'A question hook asks. A scene hook shows a moment. A fact hook surprises.\nAnnouncing only names the topic.', q: {
+    'Piece: the Crew’s trip to the science museum. Opening: “The bus doors hissed open, and there stood a dinosaur.” What kind of hook is it?': 'Does it ask, show a moment, or give a fact?',
+    'Piece: our class garden. Opening: “In this essay I will tell you about our class garden.” What is it?': 'Does it grab the reader?\nOr does it only say what the piece is about?',
+    'Piece: amazing honeybees. Build a fact hook. Tap the tiles in order.': 'Start with what the fact is about.\nThen the surprising number.' } });
+  KEEP('WRIT.ESSAY.L06.03', { unit: 'U_G5_WRIT_ESSAY', s: 'Point: the idea. Proof: what happened. Explain: what the proof shows.', q: {
+    'Point: The Golds’ bakery is busy before Yom Tov. Sentence: “The line went out the door every morning that week.” Is this sentence the point, the proof, or the explain?': 'Is it the idea, or something that happened?\nWhat happened is proof.',
+    'Point: Avrumi’s maps help his friends. Proof: Dovid used Avrumi’s map to find the science museum. Explain: “Dovid found the museum with the map.” Does this explain really explain, or does it just repeat?': 'Read the proof, then the explain.\nDoes the explain say something new, or the same thing?',
+    'Put the body paragraph in order: point, proof, explain. Tap the sentences in order.': 'Find the idea first.\nThen what happened.\nThen what it shows. One sentence does not belong.' } });
+
+  L('WRIT.ESSAY.L06.04', {
+    style: 'levels',
+    band: 'E45',
+    pic: '🕎',
+    today: 'End a piece with a strong finish',
+    why: 'The last lines are what a reader remembers.',
+    hook: { kind: 'whatswrong', pic: '🕎', m: { type: 'photo', id: 'chanukah-menorah-all-lit', file: 'chanukah-menorah-all-lit.webp', w: 887, h: 870, alt: 'A Chanukah menorah with all its candles lit', cap: 'Chanukah at the old-age home' },
+      t: 'Pinchas wrote about lighting the menorah at the old-age home.',
+      q: 'His last line is about the weather. What went wrong?',
+      pay: 'He needs a strong finish: *restate*, *sum up*, then a final thought.' },
+    learn: [
+      { t: 'A strong finish: *restate*, *sum up*, then a final thought.',
+        act: { type: 'order', q: 'Pinchas’s new ending got mixed up. Build it.', steps: ['Our Chanukah visit was the best part of the week.', 'We sang, we lit, and the zeides smiled.', 'Bring your Chanukah light to someone lonely.'], extra: ['We also went to the park after.'],
+          say: 'Put Pinchas’s ending in order.', how: ['Restate: say the main idea again.', 'Sum up: name the main things that happened.', 'Final thought: speak to the reader.'] } },
+      { t: 'Two *mistakes*: a new point, or just stopping.',
+        m: { type: 'organizer', shape: 'web', center: 'Ending mistakes', cards: ['a new point: We also went to the park after.', 'just stops: Okay, I am done now.'] },
+        act: { type: 'findall', q: 'Five lines Pinchas tried for his ending. Tap the ones that belong.', grid: ['Our Chanukah visit lit up more than candles.', 'Menorahs come in many shapes.', 'We sang, we lit, and we heard their stories.', 'Well, that is it.', 'Think of who sits alone this Chanukah.'],
+          find: ['Our Chanukah visit lit up more than candles.', 'We sang, we lit, and we heard their stories.', 'Think of who sits alone this Chanukah.'], findSay: 'line that belongs in the ending',
+          say: 'Tap every line that belongs in a strong ending.', how: ['Does it restate, sum up, or speak to the reader?', 'A new fact, or just stopping, does not belong.'] } }],
+    play: [
+      { type: 'storymap', q: 'Gedalya’s piece: why our class needs a reading corner. Here are his three ending lines.', slots: ['Restate', 'Sum up', 'Final thought'],
+        cards: ['Our class really needs a reading corner.', 'It would give us quiet, books, and a place to think.', 'Picture yourself there with a good book.'], extra: ['Our school has a big library too.'],
+        say: 'Put each ending line in its box.',
+        how: ['Restate says the main idea again.', 'Sum up names the main points.', 'A final thought speaks to the reader.'],
+        why: { q: 'Why is “Our school has a big library too” not an ending line?', o: ['It brings in a new point', 'It is the final thought', 'It restates the main idea'], a: 'It brings in a new point' } },
+      { type: 'evidence', q: 'Three endings for Shaul’s piece on Purim chesed. Which ending makes a mistake?', p: ['That is all I have to say.', 'Giving felt even better than getting.', 'Next Purim, bring one extra basket to a neighbor.'], a: 0,
+        look: 'the ending that does not wrap up',
+        say: 'Tap the ending that makes a mistake.',
+        how: ['Which one wraps up the chesed piece?', 'Which one just ends without wrapping up?'],
+        why: { q: 'What is the mistake?', o: ['It just stops without wrapping up', 'It brings in a new point', 'It restates too much'], a: 'It just stops without wrapping up' } },
+      { type: 'write', q: 'Pinchas’s piece: We lit the menorah at the old-age home. We sang, and the zeides smiled. Now he needs a final thought. Speak to the reader.',
+        keys: [{ w: ['you', 'your', 'bring', 'try', 'remember', 'someone', 'share', 'give', 'do', 'forget', 'go', 'let'], neg: false, tip: 'Speak to the reader: tell him something to do or think about.' }],
+        traps: [{ w: ['the end', 'we lit', 'sang songs', 'liked it', 'has eight'], tip: 'That stops, sums up, or adds a fact. A final thought speaks to the reader.' }],
+        min: 4, max: 16, caps: true, model: 'This Chanukah, bring your light to someone who is alone.',
+        say: 'Write a final thought for Pinchas’s piece.',
+        how: ['Talk to the reader.', 'Tell him one thing to do or think about.'] }],
+    done: '*Restate*, *sum up*, then speak to the reader. No new points, and no sudden stops.' });
+
+  L('WRIT.ESSAY.L06.05', {
+    style: 'story',
+    band: 'E45',
+    pic: '⛈️',
+    today: 'Plan a story on a story mountain',
+    why: 'A story climbs to its biggest moment, then comes down.',
+    hook: { kind: 'mystery', pic: '⛈️', m: { type: 'photo', id: 'core-c45-b2-ch3', file: 'core-c45-b2-ch3.webp', w: 1100, h: 825, alt: 'Two boys crouch on their packs in the rain, with lightning far off', cap: 'Caught in the storm on the trail' },
+      t: 'Two boys are stuck on the trail in a storm.',
+      q: 'Will they get back? Why do you need to know?',
+      pay: 'A story *climbs* to its turning point. You want the top.' },
+    learn: [
+      { t: 'A *story mountain*: problem, rising events, turning point, end.',
+        act: { type: 'organizer', shape: 'mountain', story: 'A storm hits the trail. The path turns to mud. Elisha spots the old cabin. They wait out the storm, dry.', slots: ['Problem', 'Rising event', 'Turning point', 'End'], cards: ['A storm hits the trail.', 'The path turns to mud.', 'Elisha spots the old cabin.', 'They wait out the storm, dry.'],
+          say: 'Put each part of the trail story on the mountain.', how: ['The problem starts it.', 'A rising event makes it worse.', 'The turning point is the big change.'] } },
+      { t: 'A story with no problem is *flat*. Problem, then fix, skips the climb.',
+        act: { type: 'tiles', q: 'This plan skips the climb: The kite gets stuck in a tree. Abba gets it down. Build a rising event for the middle.', w: ['A gust', 'pushes it', 'higher in the branches.'], extra: ['Abba gets it down.', 'The kite is red.'],
+          say: 'Build a rising event that makes it worse.', how: ['A rising event makes the problem worse.', 'It comes before the fix.'] } }],
+    play: [
+      { type: 'timeline', q: 'Moshe’s story for the class book. It is about the shul’s Torah cover.', start: 'The story starts', end: 'The story ends', cards: ['Problem', 'Rising event', 'Turning point', 'End'], open: 4,
+        events: [['The Torah cover tears two weeks before Rosh Hashanah.', 0, 'What goes wrong first?'], ['A neighbor tries to sew it. The thread snaps.', 1, 'Help that fails makes it harder.'], ['Uncle Shimshon, a tailor, comes early for Yom Tov.', 2, 'What changes everything?'], ['The cover is fixed before Yom Tov.', 3, 'How does it end?']],
+        say: 'Put each event at its place on the story path.',
+        how: ['Find the problem first.', 'What makes it harder? What turns it around?'],
+        why: { q: 'A neighbor tries to help. Why is that a rising event, not the turning point?', o: ['It makes the problem harder', 'It solves the problem', 'It ends the story'], a: 'It makes the problem harder' } },
+      { type: 'write', q: 'Yoel’s plan skips the climb: His bike tire goes flat. He gets to cheder on time. Write a rising event for the middle.',
+        keys: [{ w: ['late', 'rain', 'raining', 'pump', 'lost', 'missed', 'bus', 'hill', 'dark', 'far', 'broken', 'worse', 'stuck', 'clock', 'minutes', 'closed', 'ripped', 'nobody', 'empty', 'mud', 'puddle', 'slipped', 'fell', 'snaps', 'chain', 'dog', 'blocks', 'walk', 'long', 'alone', 'help', 'falls'], neg: false, tip: 'Make the problem harder before it gets fixed.' }],
+        traps: [{ w: ['fixes', 'fixed', 'on time', 'gets there', 'got there', 'the end'], soft: true, tip: 'That fixes it. A rising event makes things harder first.' }],
+        min: 5, max: 16, caps: true, model: 'He starts to walk, and then it begins to rain.',
+        say: 'Write one rising event that makes it harder.',
+        how: ['Think: what could make Yoel even later?', 'Do not fix the problem yet.'] },
+      { type: 'evidence', q: 'Three plans for a story about a lost siddur. Which plan has a mistake?', p: ['Lost siddur. Not in shul! Not on the bus! Then Tatty remembers the coat. Found! End.', 'Lost siddur. The gabbai has not seen it. The lost box is empty! Then Eli remembers lunch. Found in the lunchroom. End.', 'Lost siddur. Found in the coat. End.'], a: 2,
+        look: 'the plan that jumps from problem to fix',
+        say: 'Tap the plan that has a mistake.',
+        how: ['Count the steps between the problem and the fix.'],
+        why: { q: 'What is wrong with that plan?', o: ['It skips the climb', 'It has a turning point', 'It is too long'], a: 'It skips the climb' } }],
+    done: 'Problem, rising events, *turning point*, end. Flat stories have no problem.' });
+
+  L('WRIT.ESSAY.L06.06', {
+    style: 'case',
+    band: 'E45',
+    pic: '🎒',
+    today: 'Answer a question with TREE',
+    why: 'TREE makes an answer clear and proves it from the text.',
+    hook: { kind: 'puzzle', pic: '🎒', m: { type: 'photo', id: 'blue-school-backpack', file: 'blue-school-backpack.webp', w: 794, h: 770, alt: 'A blue school backpack full of pencils and supplies', cap: 'Too heavy?' },
+      t: 'The class paper asks: Should backpacks be lighter?',
+      q: 'How do you answer so a reader believes you?',
+      pay: 'Use *TREE*: Topic, Reason, Explain, Ending.' },
+    learn: [
+      { t: '*TREE*: Topic, Reason, Explain, Ending.',
+        m: { type: 'organizer', shape: 'compare', cols: ['TREE part', 'What it does'], rows: ['First', 'Second', 'Third', 'Last'], cards: ['Topic', 'gives your answer', 'Reason', 'tells why', 'Explain', 'proof from the text, and what it shows', 'Ending', 'gives your answer again'] },
+        act: { type: 'tiles', q: 'Question: Should backpacks be lighter? Shmuel thinks yes. Build his Topic line.', w: ['Backpacks', 'should be', 'lighter.'], extra: ['I like', 'heavier.'],
+          say: 'Build Shmuel’s Topic line.', how: ['The Topic line gives his answer.', 'Use words from the question.'] } },
+      { t: 'In TREE, *Explain* gives the proof and what it shows.',
+        act: { type: 'evidence', q: 'The article: Dr. Weiss weighed backpacks. Many weighed 15 pounds. She said heavy bags can hurt your back.', p: ['Backpacks come in many colors.', 'Dr. Weiss weighed backpacks.', 'She said heavy bags can hurt your back.'], a: 2,
+          look: 'the line that proves heavy bags are a problem',
+          say: 'Tap the line from the article that proves the reason.', how: ['The reason: heavy bags are a problem.', 'Which line in the article proves it?'] } }],
+    play: [
+      { type: 'write', q: 'The article: Dr. Weiss weighed backpacks. Many weighed 15 pounds. She said heavy bags can hurt your back. Write the Explain line.',
+        keys: [{ w: ['15', 'fifteen', 'pounds'], neg: false, tip: 'Use the proof from the article: 15 pounds.' }, { w: ['too', 'heavy', 'hurt', 'hurts', 'much', 'means', 'shows', 'pain', 'bad', 'harm'], neg: false, tip: 'Then tell what the proof shows.' }],
+        traps: [{ w: ['i feel', 'colors', 'blue'], soft: true, tip: 'Explain uses proof from the article, not your own feelings.' }],
+        min: 5, max: 18, caps: true, model: 'The article says many bags weighed 15 pounds, and that can hurt your back.',
+        say: 'Write the Explain line with proof from the article.',
+        how: ['Look back at the article.', 'Use a fact from it, then tell what it shows.'] },
+      { type: 'storymap', q: 'Shmuel’s TREE answer got mixed up. Name each line.', slots: ['Topic', 'Reason', 'Explain', 'Ending'],
+        cards: ['Backpacks should be lighter.', 'One reason is that heavy bags hurt.', 'Many bags weighed 15 pounds. That is too much for a boy.', 'For these reasons, our bags should be lighter.'], extra: ['Some backpacks have wheels.'],
+        say: 'Put each line in its TREE box.',
+        how: ['Topic answers. Reason says why.', 'Explain gives proof from the text and what it shows.', 'Ending answers again.'],
+        why: { q: 'Why does “Some backpacks have wheels” not belong?', o: ['It does not answer or prove anything', 'It is the Ending', 'It is the Explain'], a: 'It does not answer or prove anything' } },
+      { type: 'findall', q: 'Should the lobby get a coat rack? The text: Coats pile up on benches. There are no hooks. Boys must search for coats.', grid: ['There is nowhere to hang coats.', 'A rack would look nice.', 'Finding your coat takes too long.', 'Coats get wet in the rain.'],
+        find: ['There is nowhere to hang coats.', 'Finding your coat takes too long.'], findSay: 'reason that comes from the text',
+        say: 'Tap every reason that comes from the text.',
+        how: ['A reason can use new words.', 'It must still match what the text says.'],
+        why: { q: 'What is wrong with “Coats get wet in the rain”?', o: ['The text never says it', 'It answers the question', 'It is the Topic'], a: 'The text never says it' } }],
+    done: '*TREE*: Topic, Reason, Explain with proof, Ending.' });
+
+  KEEP('WRIT.ESSAY.L06.04', { unit: 'U_G5_WRIT_ESSAY', s: 'A strong finish: restate, sum up, final thought.\nNo new points. Do not just stop.', q: {} });
+  KEEP('WRIT.ESSAY.L06.05', { unit: 'U_G5_WRIT_ESSAY', s: 'Problem, rising events, turning point, end.\nThe turning point is the big change.', q: {} });
+  KEEP('WRIT.ESSAY.L06.06', { unit: 'U_G5_WRIT_ESSAY', s: 'Topic: your answer. Reason: why. Explain: proof from the text. Ending: answer again.', q: {} });
+})(window.ONE_BITE, window.TL_DO);
+</script>
