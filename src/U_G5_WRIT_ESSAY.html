@@ -1,5 +1,6 @@
 <script>
 /* U_G5_WRIT_ESSAY.html: Grade 5 essays, WRIT.ESSAY.L06 (Round 2). Batch 1: .01 three-part piece, .02 hooks, .03 point, proof, explain.
+   Batch 2: .04 strong finish, .05 story mountain, .06 TREE. Batch 3: .07 same and different, .08 two texts, .09 revise the whole piece.
    Built by claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY. Plan: docs/lesson-redesign/plans/G5-WRIT.ESSAY.md.
    ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
    Check-question steps are keyed by their fixed text; packs (HowToDo) load after this file, so KEEP makes each entry a property whose
@@ -249,5 +250,126 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   KEEP('WRIT.ESSAY.L06.04', { unit: 'U_G5_WRIT_ESSAY', s: 'A strong finish: restate, sum up, final thought.\nNo new points. Do not just stop.', q: {} });
   KEEP('WRIT.ESSAY.L06.05', { unit: 'U_G5_WRIT_ESSAY', s: 'Problem, rising events, turning point, end.\nThe turning point is the big change.', q: {} });
   KEEP('WRIT.ESSAY.L06.06', { unit: 'U_G5_WRIT_ESSAY', s: 'Topic: your answer. Reason: why. Explain: proof from the text. Ending: answer again.', q: {} });
+  L('WRIT.ESSAY.L06.07', {
+    style: 'workshop',
+    band: 'E45',
+    pic: '🚂',
+    today: 'Plan a piece that compares two things',
+    why: 'A clear plan keeps two things from getting mixed up.',
+    hook: { kind: 'compare', pic: '🚂', m: { type: 'photo', id: 'core-c45-p-tomthumb', file: 'core-c45-p-tomthumb.webp', w: 1100, h: 620, alt: 'A horse pulling a rail car races a small steam train', cap: 'A horse races a steam train, 1830' },
+      t: 'In 1830, a horse raced a steam train in Maryland.',
+      q: 'Which one won the race?',
+      o: ['the horse', 'the train'],
+      pay: 'The horse! The train broke down. Writing about *two things* needs a plan.' },
+    learn: [
+      { t: 'Two plans: *block*, or *point by point*.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Horse', 'Train'], rows: ['Speed', 'Fuel'], cards: ['steady all day', 'fast, when it works', 'eats oats', 'burns coal'] },
+        act: { type: 'sort', q: 'Ezra’s plans for “The Horse and the Train.”', bins: ['Block', 'Point by point'],
+          cards: [['All about the horse, then all about the train.', 0], ['Speed of both, then fuel of both.', 1], ['Horse: speed, fuel. Train: speed, fuel.', 0], ['Each paragraph is one point, for both.', 1]],
+          say: 'Sort each plan: block, or point by point.', how: ['One thing per part is block.', 'One point per part, both sides, is point by point.'] } },
+      { t: 'In a block plan, keep the *same order*. If not, the order does not match.',
+        act: { type: 'tiles', q: 'Block 1, the horse: speed, then fuel. Build Block 2, the train.', w: ['Train:', 'speed,', 'then fuel.'], extra: ['fuel,'],
+          say: 'Build Block 2 in the same order as Block 1.', how: ['Read Block 1 first.', 'Block 2 tells the same points, in the same order.'] } }],
+    play: [
+      { type: 'storymap', q: 'Ezra plans his piece point by point. His points: speed and fuel.', slots: ['Opening', 'Point 1: speed', 'Point 2: fuel', 'Closing'],
+        cards: ['A horse and a train once had a race.', 'Speed: the train was fast, but the horse kept going.', 'Fuel: the horse ate oats, and the train burned coal.', 'Two ways to travel, and one great race.'], extra: ['Fuel: the train burned coal.'],
+        say: 'Put each line in its place in Ezra’s plan.',
+        how: ['The opening names both.', 'Each point tells both sides.', 'One line tells one side only.'],
+        why: { q: 'Why does “Fuel: the train burned coal” not fit?', o: ['It tells one side only', 'It is the opening', 'It tells both sides'], a: 'It tells one side only' } },
+      { type: 'combine', q: 'Ezra joins two fuel facts into one line that compares.', a: 'The horse ate oats.', b: 'The train burned coal.', o: ['while', 'so', 'because'], j: 'while',
+        say: 'Join the two facts with the word that compares.',
+        how: ['Both facts are about fuel.', 'Pick the word that shows how they differ.'],
+        why: { q: 'Why does “so” not work here?', o: ['Oats do not make coal burn', 'It is too short', 'It tells one side only'], a: 'Oats do not make coal burn' } },
+      { type: 'evidence', q: 'Moshe compares his old bike and his new bike. Three block plans. Which one has a mistake?', p: ['Old bike: color, then size. New bike: color, then size.', 'Old bike: size, then color. New bike: size, then color.', 'Old bike: color, then size. New bike: size, then color.'], a: 2,
+        look: 'the plan whose blocks are in a different order',
+        say: 'Tap the block plan that has a mistake.',
+        how: ['Read Block 1, then Block 2.', 'Are the points in the same order?'],
+        why: { q: 'What is wrong with that plan?', o: ['order does not match', 'one side only', 'it has no opening'], a: 'order does not match' } }],
+    done: 'List the points. Tell *both sides*. Then pick *block* or *point by point*.' });
+
+  L('WRIT.ESSAY.L06.08', {
+    style: 'discover',
+    band: 'E45',
+    pic: '🦉',
+    today: 'Use details from two texts in one paragraph',
+    why: 'Two texts side by side teach more than one alone.',
+    hook: { kind: 'fact', pic: '🦉', m: { type: 'photo', id: 'barn-owl', file: 'barn-owl.webp', w: 960, h: 686, alt: 'A barn owl with a round white face', cap: 'A barn owl' },
+      t: 'A barn owl can catch a mouse it cannot see.',
+      q: 'How does it find the mouse?',
+      pay: 'By *sound*! Two articles together tell you even more.' },
+    learn: [
+      { t: 'Two texts, one topic. Keep each detail with its *text*.',
+        act: { type: 'organizer', shape: 'compare', q: 'Yitzy’s article: A barn owl hunts at night. It finds mice by sound. Natan’s article: A raven hunts in the day. It finds food by sight.',
+          cols: ['Yitzy’s article', 'Natan’s article'], rows: ['When', 'How'], cards: ['at night', 'in the day', 'by sound', 'by sight'],
+          say: 'Put each detail under the article it came from.', how: ['Look back at each article.', 'Each detail fits one box.'] } },
+      { t: 'Each detail gets its *text name*. A mix-up is “wrong text named.”',
+        act: { type: 'cloze', q: 'Natan wrote about the raven. Yitzy wrote about the owl.', t: 'In ___ article, the raven finds food by sight.', o: ['Natan’s', 'Yitzy’s'], a: 'Natan’s',
+          say: 'Tap the right text name into the gap.', how: ['Look back: who wrote about the raven?', 'Name the text the detail came from.'] } }],
+    play: [
+      { type: 'edit', q: 'The owl: Yitzy’s article. The raven: Natan’s article. Shloime mixed them up.', t: 'In Natan’s article, the barn owl hunts at night. Yitzy writes that the raven hunts by day.',
+        fix: [{ at: 'Natan’s', to: 'Yitzy’s', o: ['Shloime’s'], why: 'The owl is in Yitzy’s article.' }, { at: 'Yitzy', to: 'Natan', o: ['Shloime'], why: 'The raven is in Natan’s article.' }],
+        say: 'Fix each text name that is wrong.',
+        how: ['Look back at both articles.', 'Who wrote about each bird?'],
+        why: { q: 'What was wrong in Shloime’s lines?', o: ['wrong text named', 'one text only', 'text not named'], a: 'wrong text named' } },
+      { type: 'storymap', q: 'Yaakov builds a paragraph from both articles. Point: the birds hunt in different ways.', slots: ['Point', 'Text 1', 'Text 2', 'Both show'],
+        cards: ['The two birds hunt in different ways.', 'In Yitzy’s article, the barn owl finds mice by sound.', 'In contrast, Natan writes that the raven finds food by sight.', 'Both texts show that birds hunt in more than one way.'], extra: ['The barn owl finds mice by sound.'],
+        say: 'Put each sentence in its place in the paragraph.',
+        how: ['The point comes first.', 'Each detail names its text.', 'One card names no text.'],
+        why: { q: 'What is wrong with “The barn owl finds mice by sound”?', o: ['text not named', 'wrong text named', 'one text only'], a: 'text not named' } },
+      { type: 'findall', q: 'Point: the two birds hunt at different times. Four boys wrote two lines each.', grid: ['In Yitzy’s article, the owl hunts at night. Natan writes that the raven hunts by day.', 'Yitzy writes that the owl hunts at night. He says it finds mice by sound.', 'The owl hunts at night. The raven hunts by day.', 'In Natan’s article, the raven hunts in the day. Yitzy writes that the owl hunts at night.'],
+        find: ['In Yitzy’s article, the owl hunts at night. Natan writes that the raven hunts by day.', 'In Natan’s article, the raven hunts in the day. Yitzy writes that the owl hunts at night.'], findSay: 'pair that uses both texts, each named',
+        say: 'Tap every pair that uses both texts, each named.',
+        how: ['Is there a detail from each article?', 'Does each detail name its text?'],
+        why: { q: 'What is wrong with the lines that start “Yitzy writes that the owl hunts at night”?', o: ['one text only', 'text not named', 'wrong text named'], a: 'one text only' } }],
+    done: 'One point, a detail from *each text*, and each text *named*.' });
+
+  L('WRIT.ESSAY.L06.09', {
+    style: 'build',
+    band: 'E45',
+    pic: '🪔',
+    today: 'Revise the whole piece: order, missing parts, fit',
+    why: 'A report makes sense only when all its parts work.',
+    hook: { kind: 'predict', pic: '🪔', m: { type: 'photo', id: 'clay-oil-lamp-brown', file: 'clay-oil-lamp-brown.webp', w: 881, h: 615, alt: 'A small brown clay oil lamp with a hole on top and a spout for the wick', cap: 'A clay oil lamp from long ago' },
+      t: 'Gavriel wrote a report on clay oil lamps.',
+      q: 'His spelling is perfect. Can it still be a mess?',
+      o: ['Yes', 'No'],
+      pay: 'Yes! Its parts can be out of order, missing, or off topic.' },
+    learn: [
+      { t: 'Revise the *whole piece*: check the order, missing parts, fit.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Problem', 'Fix'], rows: ['Order', 'Missing', 'Fit'], cards: ['a part is out of place', 'move it', 'a part is not there', 'add it', 'a part is off the question', 'cut it'] } },
+      { t: 'Fix the *big parts* first. Spelling comes later.',
+        act: { type: 'sort', q: 'Gavriel’s list of fixes.', bins: ['Whole piece', 'Small word'],
+          cards: [['Move the oil paragraph before the wick.', 0], ['Add an ending.', 0], ['Cut the paragraph about his pet fish.', 0], ['Fix the spelling of “wick.”', 1]],
+          say: 'Sort each fix: whole piece, or small word.', how: ['Does it change a part of the report?', 'Or just one word?'] } }],
+    play: [
+      { type: 'storymap', q: 'Gavriel’s report: how did people light clay lamps? Paragraphs: light the wick, pour the oil, his fish. Then it stops.', slots: ['Order', 'Missing', 'Fit'],
+        cards: ['Lighting the wick comes before pouring the oil.', 'The report just stops, with no ending.', 'A paragraph about his pet fish.'], extra: ['“Wik” is spelled wrong.'],
+        say: 'Put each problem in its box.',
+        how: ['Order: a part is in the wrong place.', 'Missing: a part is not there.', 'Fit: a part is off the question.'],
+        why: { q: 'Why does “Wik is spelled wrong” have no box?', o: ['It is a small word fix', 'It is about the order', 'It is a missing part'], a: 'It is a small word fix' } },
+      { type: 'order', q: 'Now put Gavriel’s report in the best order. One paragraph does not fit.', steps: ['Opener: how did people light clay lamps?', 'First, they poured olive oil into the lamp.', 'Next, they set a wick in the spout.', 'Last, they lit the wick.'], extra: ['My pet fish likes the light.'],
+        say: 'Put the paragraphs in order. Leave one out.',
+        how: ['The opener asks the question.', 'Then First, Next, Last.'],
+        why: { q: 'Why leave out “My pet fish likes the light”?', o: ['It does not answer the question', 'It is in the wrong order', 'It is the ending'], a: 'It does not answer the question' } },
+      { type: 'write', q: 'Gavriel’s report stops after “Last, they lit the wick.” Write an ending that wraps it up.',
+        keys: [{ w: ['lit', 'light', 'lights', 'glow', 'glowed', 'see', 'bright', 'shine', 'shone', 'brightened'], neg: false, tip: 'Wrap up: tell what the lamps did.' }, { w: ['home', 'homes', 'house', 'houses', 'people', 'families', 'family', 'room', 'rooms', 'night', 'dark', 'ago', 'years', 'today'], neg: false, tip: 'Tell who or what the lamps helped.' }],
+        traps: [{ w: ['fish', 'pet'], tip: 'That does not answer the question about lamps.' }, { w: ['next', 'pour', 'poured', 'pours', 'set a wick', 'put out', 'blew out', 'blow out'], tip: 'That is another step. An ending wraps up the whole report.' }],
+        min: 5, max: 16, caps: true, model: 'Long ago, a small clay lamp lit up a dark home.',
+        say: 'Write an ending for Gavriel’s report.',
+        how: ['Wrap up the whole report.', 'Tell what the lamps did for people.'] }],
+    done: 'Revise the *whole piece*: the order, the missing parts, the fit. Then fix words.' });
+
+  KEEP('WRIT.ESSAY.L06.07', { unit: 'U_G5_WRIT_ESSAY', s: 'Point by point: each part is one point, with both things.\nBlock: all of one, then all of the other, in the same order.', q: {
+    'Tzvi Hirsch compares his Bubby’s challah with the bakery challah. Paragraph 1: the taste of both. Paragraph 2: the shape of both. Paragraph 3: the price of both. Which plan is it?': 'Is each paragraph about one challah?\nOr about one point, for both?',
+    'Tzvi Hirsch writes a short note with a block plan. Block 1, Bubby’s challah: taste, then shape. Block 2, the bakery challah: shape, then taste. What is wrong?': 'Read the points in Block 1.\nThen read Block 2. Same order?',
+    'Put Tzvi Hirsch’s point-by-point plan in order. Tap the lines in order.': 'The opening names both challahs.\nThen First, Next, Last.\nOne line does not belong.' } });
+  KEEP('WRIT.ESSAY.L06.08', { unit: 'U_G5_WRIT_ESSAY', s: 'One point. A detail from each text.\nName each text. Then say what both show.', q: {
+    'Two texts. Tzvi Hirsch’s article: “Bubby braids her challah with six strands. She bakes it every Friday.” Binyamin’s article: “The bakery braids its challah with three strands.” Point: the two challahs are braided in different ways. A boy writes: “In Tzvi Hirsch’s article, Bubby braids her challah with six strands. He writes that she bakes it every Friday.” What is wrong?': 'Where does each detail come from?\nIs Binyamin’s article there at all?',
+    'Same two texts. A boy writes: “In Binyamin’s article, Bubby braids her challah with six strands.” What is wrong?': 'Look back.\nWho wrote about Bubby’s challah?',
+    'Build a paragraph from the two challah texts. Tap the sentences in order.': 'The point first.\nThen one text, then “In contrast” and the other.\n“Both texts show” comes last.' } });
+  KEEP('WRIT.ESSAY.L06.09', { unit: 'U_G5_WRIT_ESSAY', s: 'Read the whole piece.\nCheck the order, the missing parts and the fit.\nThen fix words.', q: {
+    'Dovid’s report: how did families wash clothes before washing machines? His paragraphs: hanging the clothes to dry, then scrubbing them on a washboard, then heating the water. But the water was heated first, then the clothes were scrubbed, then hung to dry. What should he fix?': 'Read the paragraphs.\nAre they in the order things happened?',
+    'Dovid’s report has an opener and three body paragraphs. Then it just stops. What is missing?': 'He has an opener and a body.\nWhat part comes last?',
+    'Put Dovid’s revised report in order. Tap the paragraphs in order.': 'The opener asks the question.\nThen follow First, Next and Last.\nOne paragraph does not fit.' } });
 })(window.ONE_BITE, window.TL_DO);
 </script>
