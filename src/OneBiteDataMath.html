@@ -602,6 +602,7 @@ N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by counting their sid
       act:{type:'cloze', t:'This window has 3 rows and ___ columns.', o:['3','4','12'], a:'4', say:'Count the columns: up and down.', how:'A column is one line of squares going up and down.'} } ],
   play:[
     {type:'label', pic:'decor', q:'Avraham hangs his shapes on a string.', spots:[{at:'pentagon'},{at:'quadrilateral'},{at:'triangle'},{at:'hexagon'}], say:'Count each shape\'s sides. Put on its name.', how:'Count the sides first. Then find the name for that many.'},
+    {type:'polygon', want:'pentagon', rows:4, q:'Avraham wants one more shape: a pentagon.', say:'Draw a *pentagon* on the dots.', how:'Count a pentagon\'s sides first. Put one dot at each corner. Tap your first dot to end the shape.'},
     {type:'tenframe', n:10, q:'The small sukkah window: 2 rows, 5 panes in each.', say:'Fill every pane of the window.', how:'Fill the top row: 5 panes. Then the bottom row: 5 more.'},
     {type:'tiles', pic:'grid:4x5', q:'The big sukkah window. Count its rows first.', w:['5','+ 5','+ 5','+ 5','= 20'], extra:['= 9','= 25'], say:'Add *one row* at a time. Count all the squares.', how:'Count the squares in one row. Add that once for every row.'} ],
   done:'You name shapes by their *sides* and count *rows* of squares.' });
