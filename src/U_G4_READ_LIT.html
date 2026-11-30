@@ -17,7 +17,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Then little Yaakov pulled a bag from his coat.', '"I kept them safe," he said.', 'They lit the menorah just after dark.'];
   L('READ.LIT.L05.03', { style: 'story', band: 'E45', pic: '🕎',
     today: 'Map who, where, when, the problem and the fix',
-    hook: { kind: 'puzzle', pic: '🕎', t: 'A story starts: "On the third night of Chanukah, at Bubby\'s ..."',
+    hook: { kind: 'puzzle', pic: '🕎', t: 'A story starts: "Chanukah, the third night, at Bubby\'s..."',
       q: 'Which part of a story is that?', o: ['The setting', 'The problem', 'The solution'],
       pay: 'The *setting*: where and when. Now map the rest!' },
     learn: [
@@ -93,8 +93,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'We need a *clue*! Without one, any reason is a guess.' },
     learn: [
       { t: 'An *action* is what he does. A *motive* is why.',
-        act: { type: 'match', story: VISIT.join(' '), pairs: [['Asher carried a pot of soup.', 'Action'], ['"I want him to eat a hot supper."', 'Motive'], ['Sunday, next door to Mr. Gutman', 'Setting']],
-          say: 'Match each line to what it tells.', how: ['An action is something he does.', 'A motive tells why. A setting tells where and when.'] } },
+        act: { type: 'combine', a: 'Asher carried a pot of soup.', b: 'He wanted Mr. Gutman to eat a hot supper.', o: ['because', 'but', 'so'], j: 'because',
+          say: 'Join the action to its motive with the right word.', how: ['The first line is what Asher does.', 'The second line tells why he does it.', 'Which word means "the reason is"?'] } },
       { t: 'A proven *motive* points to a *clue* in the story.',
         m: { type: 'scene', e: '🧤', t: 'Story: Dov\'s fingers were freezing. Action: he put on gloves. Clue: freezing fingers. Motive: to warm his hands.' } },
       { who: { q: 'Gedalya spills grape juice on his shirt. Yisroel hands him a napkin. Why?', o: [['Shlomo', 'Yisroel has extra napkins.'], ['Yonah', 'Gedalya\'s shirt is wet.']], a: 1,
@@ -105,17 +105,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         extra: ['Mr. Gutman likes soup.'],
         say: 'Build the reason card for the cup of water.', how: ['Action: what Asher does.', 'Clue: a fact about Mr. Gutman. Motive: what Asher wants.'],
         why: { q: 'Why is "Mr. Gutman likes soup" left over?', o: ['The story never says it', 'It is the setting', 'It is what Asher does'], a: 'The story never says it' } },
-      { type: 'findall', story: VISIT.join(' '), q: 'Why Asher brings soup',
-        grid: ['Mr. Gutman broke his leg.', 'Asher wants a prize.', 'Mr. Gutman cannot stand at the stove.', 'Asher carries the pot.', 'Asher wants him to eat a hot supper.', 'Asher is bored at home.'],
-        find: ['Mr. Gutman broke his leg.', 'Mr. Gutman cannot stand at the stove.', 'Asher wants him to eat a hot supper.'], findSay: 'reason the story proves',
-        say: 'Tap every reason the story proves. Skip the guesses.', how: ['Look for the same idea in the story.', 'A guess has no words in the story.'],
-        why: { q: 'Why is "Asher carries the pot" not a reason?', o: ['It is a guess with no clue', 'It is the setting', 'It is an action, not a reason'], a: 'It is an action, not a reason' } },
       { type: 'write', story: VISIT.join(' '), q: 'Why Asher brings the soup', start: 'Asher brings soup because', sentence: false,
         keys: [{ w: ['leg', 'broke', 'broken', 'stand', 'stove', 'cook', 'cannot', 'hurt', 'old', 'supper', 'him eat', 'Gutman eat', 'Gutman hungry', 'him food', 'Gutman food', 'make food'], tip: 'Use a clue from the story: what happened to Mr. Gutman?', neg: false }],
         traps: [{ w: ['prize', 'reward', 'bored', 'money', 'likes soup', 'loves soup', 'fun', 'Ima told', 'told him', 'soup is hot', 'eat soup', 'too much', 'he is hungry', 'is a kind', 'is kind', 'is nice', 'mitzvah', 'Sunday'], tip: 'The story never says that. Find a clue about Mr. Gutman.' }],
         min: 3, max: 16, model: 'Asher brings soup because Mr. Gutman cannot stand at the stove.',
         say: 'Write why Asher brings soup. Use a clue.', how: ['Find what happened to Mr. Gutman.', 'Finish the sentence with that clue.'],
-        why: { q: 'Why is your reason proven?', o: ['It is the nicest reason', 'The story says it', 'It is what Asher does'], a: 'The story says it' } } ],
+        why: { q: 'Why is your reason proven?', o: ['It is the nicest reason', 'The story says it', 'It is what Asher does'], a: 'The story says it' } },
+      { type: 'findall', story: VISIT.join(' '), q: 'Why Asher brings soup',
+        grid: ['Mr. Gutman broke his leg.', 'Asher wants a prize.', 'Mr. Gutman cannot stand at the stove.', 'Asher carries the pot.', 'Asher wants him to eat a hot supper.', 'Asher is bored at home.'],
+        find: ['Mr. Gutman broke his leg.', 'Mr. Gutman cannot stand at the stove.', 'Asher wants him to eat a hot supper.'], findSay: 'reason the story proves',
+        say: 'Tap every reason the story proves. Skip the guesses.', how: ['Look for the same idea in the story.', 'A guess has no words in the story.'],
+        why: { q: 'Why is "Asher carries the pot" not a reason?', o: ['It is a guess with no clue', 'It is the setting', 'It is an action, not a reason'], a: 'It is an action, not a reason' } } ],
     done: 'A *motive* is why. Prove it with a *clue*.' });
 
   /* .06 What Did He Learn?: bar mitzvah practice; he lays out how Netanel changes, builds the steps to what he learns, then writes the theme for anyone. */
@@ -145,12 +145,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           ['He leins every word.', 2, 'Reread: this is his bar mitzvah Shabbos.'], ['He asks to start his haftarah.', 2, 'Reread: he asks this after he leins.']],
         say: 'Put each line on its part of Netanel\'s story.', how: ['Find each line in the story.', 'Ask: before the help, with the help, or after?'],
         why: { q: 'Why do the last two lines show a change?', o: ['They tell where the shul is', 'They happen before he gets help', 'He wanted to quit, and now he wants more'], a: 'He wanted to quit, and now he wants more' } },
-      { type: 'organizer', shape: 'chain', join: 'so', story: LEINING.join(' '), slots: ['Step 1', 'Step 2', 'Step 3'],
-        cards: ['Netanel thinks he will never get it.', 'Rabbi Abittan says, "Just two lines tonight."', 'He learns a hard part bit by bit.'],
-        extra: ['He stops coming to practice.'],
-        tell: { 'He stops coming to practice.': 'Reread: he kept coming, week by week.' },
-        say: 'Build the steps from Netanel\'s problem to his lesson.', how: ['Start with what goes wrong.', 'Then what makes it start to change.'],
-        why: { q: 'Why is "He stops coming to practice" left over?', o: ['It is what he learns', 'The story says he kept coming', 'It is the problem'], a: 'The story says he kept coming' } },
       { type: 'write', story: LEINING.join(' '), q: 'The theme of Netanel\'s story', what: 'theme', sentence: false,
         keys: [{ w: ['step', 'steps', 'little', 'bit', 'bits', 'small', 'part', 'parts', 'piece', 'pieces', 'split', 'break', 'big job', 'practice', 'practicing', 'practise', 'better', 'slow', 'slowly', 'steady', 'keep trying', 'keep going', 'keep at it', 'give up', 'quit', 'quitting', 'patience', 'patient', 'pays off', 'at a time', 'improve', 'try again', 'easier', 'hard work', 'never stop', 'with help', 'for help', 'ask help', 'listen to your teacher', 'listen to your rebbi'], tip: 'Tell the lesson he learned, so it fits anyone.', neg: false }],
         traps: [{ w: ['Netanel', 'Abittan'], tip: 'A theme has no names. Make it fit anyone.' }, { w: ['bar mitzvah', 'leining', 'lein', 'leins', 'leined'], tip: 'That sounds like the topic or an event. Write a lesson for anyone.' },
@@ -158,7 +152,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { w: ['give up', 'giving up', 'quit', 'better to quit', 'stop trying', 'are easy', 'is easy', 'not try', 'jobs are hard', 'is boring', 'are boring'], tip: 'Look again: did Netanel learn that? Write the lesson he really learned.' }],
         min: 3, max: 16, model: 'Break a big job into small parts.',
         say: 'Write the theme as a lesson for anyone.', how: ['Think: what did Netanel learn?', 'Say it with no names, so it fits anyone.'],
-        why: { q: 'Why is yours a theme, not an event?', o: ['It is a lesson for anyone', 'It tells what Netanel did', 'It names the topic, bar mitzvah'], a: 'It is a lesson for anyone' } } ],
+        why: { q: 'Why is yours a theme, not an event?', o: ['It is a lesson for anyone', 'It tells what Netanel did', 'It names the topic, bar mitzvah'], a: 'It is a lesson for anyone' } },
+      { type: 'storymap', story: LEINING.join(' '), slots: ['The problem', 'What helped', 'How he changed'],
+        cards: ['He thinks he will never get it.', 'Just two lines a night.', 'He wants to learn even more.'],
+        extra: ['He stops coming to practice.'],
+        say: 'Build Netanel\'s story map: problem, help, change.', how: ['Start with what goes wrong.', 'Then what helps him.', 'Then how he is at the end.'],
+        why: { q: 'Why is "He stops coming to practice" left over?', o: ['It is what he learns', 'The story says he kept coming', 'It is the problem'], a: 'The story says he kept coming' } } ],
     done: 'A *theme* is the lesson for everyone.' });
 
   /* "How to do it" for the fixed check questions (src/CoreDataC455.html): the way, never the answer. */
