@@ -126,6 +126,11 @@ function obkStep(wrong) {
         if (d.task === 'explore') { const pt = Object.keys(d.parts).find(x => !s.seen[x]); return click(q('[data-part="' + pt + '"]')) ? 'part' : 'no part ' + pt; }
         if (w && q('.s3-sf[data-k=side]')) return tap('face', 'side');
         const fk = [...app.querySelectorAll('.s3-sf[data-part=face], .s3-sf[data-part=base]')].map(e => e.dataset.k).find(x => !s.lit[x]); return tap('face', fk); }
+      if (OBK.types.scene3d.inside && OBK.types.scene3d.inside(d)) {   /* see inside (KIT-WISHLIST line 4b): the outside first, Cut it open, then the layers inward (a wrong try: one too deep) */
+        const O = OBK.types.scene3d.inside(d).order, nx = d.task === 'explore' ? O.find(x => d.parts[x] && !s.seen[x]) : O[s.found.length];
+        if (nx !== O[0] && !s.cut) return tap('open');
+        if (w && d.task === 'layers' && O[s.found.length + 1]) { if (!s.cut) return tap('open'); return tap('face', O[s.found.length + 1]); }
+        return tap('face', nx); }
       return 'unknown scene3d model ' + d.model; }
     /* write (src/CoreKitActs.html): he types into the box (an input event, as a keyboard sends); a wrong first try leaves a key idea out */
     case 'write': { const box = app.querySelector('.cka-wrin'); if (!box) return 'no writing box';
