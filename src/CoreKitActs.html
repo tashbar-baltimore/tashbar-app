@@ -49,7 +49,9 @@
              as a try, and the last key not at the end gives its own tip. After a right answer the model shows as "Another good way". The model must pass its own
              check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
              mode:'math' (KIT-WISHLIST 24): math steps and answers ("3 x 60 is 180 plus 20 is 200 minutes", "30 - 18 = 12, 12 / 2 = 6", "6ft"): no notes about
-             one-letter words (x), repeated numbers or a full sentence; 6ft counts as 6 and 1,000 as 1000; min defaults to 1 word. Number keys must be exact.
+             one-letter words (x), repeated numbers or a full sentence; 6ft counts as 6 and 1,000 as 1000; min defaults to 1 word; would, will or almost
+             never cancel a number; with = signs, the number after the last = must be a key ("200 + 20 = 220" is not 200). Keys are whole numbers
+             (a decimal or fraction key is refused: not checked yet). A right number inside wrong steps without = still passes: the self-compare shows one good way.
    organizer {type:'organizer', shape:'chain', cards:['The heater broke.','The shul got cold.','The men wore coats.'], show:[0], extra:['It was Purim.']}
              a reading organizer that LOOKS like its idea (KIT-WISHLIST 3): shape chain (cause, effect, effect with arrows; join:'so'),
              compare (cols:['Frogs','Toads'] or 3 with 'Both' in the middle, rows:['Skin','Home']; cards row by row), web (center:'big idea',
@@ -1330,7 +1332,7 @@
       if (!neg) return i; } return -1; }
   var WR_NOT = ['not', 'never', 'no', 'cannot', 'nobody', 'nothing', 'refused', 'failed', 'without', 'too', 'tried', 'almost', 'want', 'wanted', 'wants', 'hope', 'hoped', 'hopes', 'wish', 'wished', 'would', 'will', 'going', 'planned', 'if', 'unable', 'couldnt'];   /* also: wishes and plans did not happen yet */
   function wrClauses(t) { return wrWords(S(t).replace(/[,;.!?]+|\b(but|so|and|then|until|because|when|while)\b/gi, ' qqclause ')).map(function (w) { return w === 'qqclause' ? '|' : w; }); }
-  function wrKeys(d) { return (d.keys || []).map(function (k) { return isArr(k) ? { w: k.map(S) } : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip, neg: !(k && k.neg === false) }; }); }
+  function wrKeys(d) { var m = d.mode === 'math'; return (d.keys || []).map(function (k) { return isArr(k) ? (m ? { w: k.map(S), neg: false } : { w: k.map(S) }) : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip, neg: m ? !!(k && k.neg === true) : !(k && k.neg === false) }; }); }   /* math mode: 'it would be 200' still names 200 (a number is never cancelled by would, will, almost) */
   function wrTraps(d) { var t = (d.traps || []).map(function (k) { return { w: (isArr(k && k.w) ? k.w : []).map(S), tip: S(k && k.tip) || (k && k.adj ? 'Read yours out loud, one word at a time. Is a small word missing?' : ''), soft: !!(k && (k.soft || k.adj)), adj: !!(k && k.adj), own: !!(k && S(k.tip).trim()) }; });
     if (/^(gist|summary)$/i.test(S(d.what))) t.push({ w: ['i think', 'i like', 'i feel', 'boring', 'my favorite', 'in my opinion'], tip: 'A ' + S(d.what) + ' tells what happened, not what you think. Look again.', opinion: true });
     return t; }
@@ -1388,6 +1390,9 @@
     var hit = K.filter(function (k) { return wrKeyHit(cw, k); }).length;
     if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !wrKeyHit(cw, k); })[0];
       return { msg: (miss && miss.tip) || 'Look at it again. Something big is missing. Try to add it.', near: hit >= wrNeed(d) - 1 }; }
+    if (d.mode === 'math' && /=/.test(full)) { var nk = [], lastEq = wrWords(S(full).split('=').pop()).filter(function (w) { return /^\d+$/.test(w); })[0];   /* math mode: with = signs, the number after the LAST = is his answer ("200 + 20 = 220" is not 200) */
+      K.forEach(function (k) { k.w.forEach(function (f) { var v = wrWords(f); if (v.length === 1 && /^\d+$/.test(v[0])) nk.push({ n: v[0], tip: k.tip }); }); });
+      if (nk.length && lastEq && !nk.some(function (x) { return x.n === lastEq; })) return { msg: 'Look at the number after your last = sign: ' + lastEq + '. ' + (nk[0].tip || 'Is that the answer?'), near: true }; }
     var om = wrOrderMiss(full, d); if (om >= 0) return { msg: om === d.order[d.order.length - 1] ? (K[om].tip || 'Look again: what comes last?') : (S(d.orderTip) || 'Look again: tell the parts in order, from first to last.'), near: true };   /* the last key not after the rest: its own tip */
     if (d.own) { var me = ws.join(' '); if (wrPass(d).some(function (x) { var b = wrWords(x).join(' '); return b.split(' ').length >= 3 && (' ' + me + ' ').indexOf(' ' + b + ' ') >= 0; })) return { msg: 'Those are the text\'s words. Try to say it in your own words.' }; }
     if (d.caps) { var t = S(full).trim(); if (!d.start && !/^["“]?[A-Z0-9א-ת]/.test(t)) return { soft: true, msg: 'Look at the first letter. Start with a capital letter.' }; if (wrSent(d) && !/[.!?]["”]?$/.test(t)) return { soft: true, msg: 'Look at the end. Finish with a period, ? or !' }; }
@@ -1398,6 +1403,7 @@
       if (!d || typeof d !== 'object') return 'the activity data is missing';
       if (!d.q) return 'put the question in q (what to write)';
       if (d.mode != null && d.mode !== 'math') return "mode must be 'math' (math steps and answers) or left out";
+      if (d.mode === 'math' && (d.keys || []).some(function (k) { return (isArr(k) ? k : (k && k.w) || []).some(function (f) { return /\d[.\/]\d/.test(S(f)); }); })) return 'math mode keys are whole numbers: decimals (2.5) and fractions (1/2) are not checked yet';
       if (!S(d.model).trim()) return 'model (a good answer, shown after) is missing';
       if (!isArr(d.keys) || d.keys.length < 1 || d.keys.length > 5) return 'keys must be a list of 1 to 5 key ideas (each a list of words that count)';
       if (wrKeys(d).some(function (k) { return !k.w.length || k.w.some(function (f) { return !wrWords(f).length; }); })) return 'each key is a list of words or short phrases, or {w:[...], tip:"what to add"}';

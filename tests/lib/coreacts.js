@@ -287,7 +287,13 @@ module.exports = async function (pg, shots) {
         if (judge(ft, '60ft').ok || judge(ft, '16 feet').ok) out.bad.push('write math: 60ft or 16 feet must not count as 6');
         const th = { type: 'write', mode: 'math', q: 'How many?', keys: [{ w: ['1000'], tip: 'Add them.' }], model: '600 + 400 = 1000' };
         if (!judge(th, '600 + 400 = 1,000').ok) out.bad.push('write math: 1,000 must count as 1000');
-        if (judge(Object.assign({}, mm, { mode: undefined, min: 1 }), '3 x 60 = 180, 180 + 20 = 200').ok) out.bad.push('write math: without math mode the one-letter x still gets its note (the mode is what changes it)'); } }
+        if (judge(Object.assign({}, mm, { mode: undefined, min: 1 }), '3 x 60 = 180, 180 + 20 = 200').ok) out.bad.push('write math: without math mode the one-letter x still gets its note (the mode is what changes it)'); 
+        ['it would be 200 minutes', 'it will be 200', 'almost 3 hours, so 200 minutes'].forEach(t => { if (!judge(mm, t).ok) out.bad.push('write math: would, will or almost must not cancel the number: "' + t + '"'); });
+        { const r = judge(mm, '200 + 20 = 220'); if (r.ok || !/last = sign/.test(r.msg || '')) out.bad.push('write math: 200 + 20 = 220 (the right number in a wrong step) was offered the finish or not told to look after the last ='); }
+        if (judge(mm, '3 x 60 = 180, 180 + 20 = 220').ok) out.bad.push('write math: a wrong final answer was offered the finish');
+        if (!judge(mm, '3x60=180+20=200').ok) out.bad.push('write math: 3x60=180+20=200 (no spaces) must pass');
+        if (!judge(ft, '30 - 18 = 12, 12 / 2 = 6').ok || judge(ft, '6 x 2 = 12 so 12 feet').ok) out.bad.push('write math: the number after the last = decides (6 passes, 12 does not)');
+        [{ w: ['2.5'], tip: 'x' }, { w: ['1/2'], tip: 'x' }].forEach(k => { if (!/whole numbers/.test(OBK.err(Object.assign({}, mm, { keys: [k] }), 'E45') || '')) out.bad.push('write math: a decimal or fraction key must be refused by name'); }); } }
     /* protractor: measure or draw an angle, reading from the right 0 (KIT-WISHLIST line 22) */
     { [{ type: 'protractor' }, { type: 'protractor', mode: 'look', angle: 60 }, { type: 'protractor', mode: 'measure', angle: 0 }, { type: 'protractor', mode: 'measure', angle: 180 }, { type: 'protractor', mode: 'measure', angle: 62 },
        { type: 'protractor', mode: 'measure', angle: 60, base: 'up' }, { type: 'protractor', mode: 'measure', angle: 60, start: 90 }, { type: 'protractor', mode: 'draw', angle: 90 }, { type: 'protractor', mode: 'draw', angle: 60, start: 3 }]
