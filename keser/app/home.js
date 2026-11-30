@@ -1,7 +1,9 @@
 /* HOME: three choices, each goes straight in (M. Heinemann 2026-11-26).
    קודש opens the Chumash Lab; Timeline opens the Timeline (M. Heinemann 2026-11-27: only these two). 
    The lab (kodesh/) is loaded only when she picks קודש or Timeline. window.KHOME is for the tests. */
+import { gematriaCard } from './places.js';
 const $ = id => document.getElementById(id), body = document.body;
+{ const p = $('gemPic'); if (p) p.style.backgroundImage = 'url(' + gematriaCard() + ')'; }
 let labLoading = null;
 function loadLab() {
   if (window.CLAB && window.CLAB.openLab) return Promise.resolve();
@@ -13,6 +15,7 @@ function loadLab() {
 }
 function go(where) {
   /* Yedios Klalios has no lessons yet (M. Heinemann 2026-11-30): the card says so and stays put */
+  if (where === 'gematria') { location.href = 'gematria/'; return Promise.resolve(); }   /* her Gematria Lab (M. Heinemann 2026-11-30) */
   if (where === 'yedios') { const s = $('yediosSoon'); s.textContent = '✦ Lessons coming soon ✦'; return Promise.resolve(); }
   return loadLab().then(() => window.CLAB.openLab(where === 'timeline' ? 'tl' : undefined)).catch(e => console.warn('Keser lab: ' + e.message));
 }

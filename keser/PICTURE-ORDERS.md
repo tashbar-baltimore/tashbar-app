@@ -84,3 +84,7 @@ M. Heinemann: "something about the Yamim Tovim ... a few different designs put t
 M. Heinemann asked for "a different picture for the Chumash and a different picture for the timeline lab" and made both from the builder's prompts.
 - `keser-place-chumash`: an open Chumash glowing on a carved wooden shtender with gold trim and Keser-colored gems. The pages are blurred, so nothing can be read. In use on the חומש card in her world and on home.
 - `keser-place-timeline-path`: a gold path with five framed scenes in order (sun, moon and stars; the teivah and a rainbow; a tent under the stars; a mountain in clouds; Yerushalayim). No people, no writing. The first two versions had a round dome in the Yerushalayim scene (it could be read as the dome on Har HaBayis); the owner chose to remake it, and the third version has no domes, only walls and square towers. In use on the Timeline card in her world and on home.
+
+## Order 7 (2026-11-30) · the Gematria card · status: SENT to M. Heinemann (she makes it), waiting
+For the גימטריא card in her world and on home (`keser-place-gematria`, 1200 × 1200). Until it comes, the card is drawn in code (gold letters with their values).
+Prompt: an ornate antique wooden counting board with gold trim on royal purple velvet, rows of shining plain gold tiles and jewel beads (purple, burgundy, emerald, royal blue), a small open scroll and a gold quill; warm golden light, gold sparkles, deep royal purple background; no people; no words, letters or numbers (the owner may allow letters as an exception).
