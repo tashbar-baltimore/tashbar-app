@@ -494,12 +494,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Wrap up: say it in *new words*, or ask the reader to act.' });
 
   /* ---------- batch 4: .14 .15 .16 .17 (master prompt 4.4: a big moment in every lesson, at most 2 slot screens; write is the last Try it only in .17) ---------- */
-  P['wpara3-honeycomb-dipper'] = P['wpara3-honeycomb-dipper'] || { file: 'wpara3-honeycomb-dipper.webp', w: 660, h: 530, alt: 'A wooden honey dipper on a piece of honeycomb' };
+  P['wpara3-honeycomb-dipper'] = P['wpara3-honeycomb-dipper'] || { file: 'wpara3-honeycomb-dipper.webp', w: 660, h: 330, alt: 'A wooden honey dipper on a piece of honeycomb' };
 
   L('WRIT.PARA.L04.14', { style: 'mission', band: 'B23', pic: '🍯',
     today: 'Use facts, definitions and details', why: 'A definition helps your reader understand a new word.',
     hook: { kind: 'riddle', pic: '🍯',
-      m: { type: 'photo', id: 'bees-on-flower-pollen', file: 'bees-on-flower-pollen.webp', w: 960, h: 640, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the bee farm before Rosh Hashana' },
+      m: { type: 'photo', id: 'wpara3-honeycomb-dipper', file: 'wpara3-honeycomb-dipper.webp', w: 660, h: 330, alt: 'A wooden honey dipper on pieces of honeycomb', cap: 'On the honey table' },
       t: 'I am a wooden stick. I dip into honey jars.',
       q: 'What am I?',
       pay: 'A *honey dipper*! A *definition* told you what it is.' },
@@ -514,13 +514,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Read the first sentence. Does it teach you anything?', 'Swap the repeat for what the thing is.'] } }],
     play: [
       { type: 'label', photo: 'wpara3-honeycomb-dipper', q: 'Rabbi Pollack’s class sets up the honey table. Label it for the fact cards.',
-        spots: [{ x: 25, y: 15, lx: 12, ly: 40, name: 'honey dipper' },
-          { x: 50, y: 45, lx: 55, ly: 8, name: 'honeycomb' },
-          { x: 75, y: 82, lx: 70, ly: 60, name: 'empty wax cells' },
-          { x: 16, y: 78, lx: 30, ly: 94, name: 'spring flowers' }],
+        spots: [{ x: 25, y: 25, lx: 12, ly: 75, name: 'honey dipper' },
+          { x: 45, y: 65, lx: 60, ly: 92, name: 'honeycomb' },
+          { x: 92, y: 40, lx: 75, ly: 10, name: 'a drop of honey' }],
         extra: ['beehive'],
         say: 'Put each label on its pin.',
-        how: ['Look at each pin closely.', 'The stick, the comb, the tiny holes, the flowers.', 'One label is not in this picture.'] },
+        how: ['Look at each pin closely.', 'The stick, the wax comb, the shiny drop.', 'One label is not in this picture.'] },
       { type: 'write', m: { type: 'photo', id: 'wpara3-honeycomb-dipper', cap: 'Honeycomb on the honey table' },
         q: 'Hillel’s card needs a definition. What is honeycomb?', sentence: true, caps: true, min: 5, max: 16,
         keys: [{ w: ['wax', 'rooms', 'room', 'cells', 'cell', 'holes', 'hole', 'shapes', 'six sides', 'boxes', 'little', 'tiny', 'made of', 'built', 'place', 'where', 'home', 'house'], neg: false, tip: 'Tell what honeycomb is made of, or what it looks like.' },
@@ -529,7 +528,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         model: 'Honeycomb is wax rooms where bees keep honey.',
         say: 'Write what honeycomb is, without the word honeycomb.',
         how: ['Look at the picture: what is it made of?', 'Start: Honeycomb is ...', 'Like this: “A hive is a box where bees live.”'] },
-      { type: 'dictation', m: { type: 'photo', id: 'bees-on-flower-pollen', cap: 'Uri’s card: the beekeeper' },
+      { type: 'dictation', m: { type: 'photo', id: 'bees-on-flower-pollen', cap: 'Bees need someone to care for them' },
         q: 'Hear the definition on Uri’s card. Build it.', hear: 'A beekeeper is a person who takes care of bees.', w: ['A beekeeper', 'is a person', 'who takes care', 'of bees.'], extra: ['is a beekeeper.'],
         say: 'Hear it. Build the definition.',
         how: ['Start with the hard word.', 'Then is a, and what it is.', 'Leave out the tile that just repeats.'] }],
@@ -537,7 +536,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('WRIT.PARA.L04.15', { style: 'discover', band: 'B23', pic: '🪙',
     today: 'Link facts with linking words', why: 'Linking words make facts flow together.',
-    hook: { kind: 'compare', pic: '🪙',
+    hook: { kind: 'wouldyou', pic: '🪙',
       m: { type: 'photo', id: 'core-math-alg0501-today', file: 'core-math-alg0501-today.webp', w: 1100, h: 620, alt: 'A boy drops a coin into a jar', cap: 'Coins for tzedakah' },
       t: 'One: It has a slot. It has a lid. Two: It has a slot and a lid.',
       q: 'Which reads better?', o: ['One', 'Two'],
@@ -551,7 +550,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Sort each line: adds more, or a surprise.',
           how: ['Read the linking word first.', 'Also and another add. But turns.'] } }],
     play: [
-      { type: 'edit', m: { type: 'photo', id: 'core-math-alg0501-today', cap: 'Zalman’s pushka page has two wrong links' }, t: 'It has a slot. But it has a lid. It looks empty. Also, it is full!',
+      { type: 'edit', m: { type: 'paper', rows: ['Zalman’s pushka page: two wrong links'], alt: 'Zalman’s pushka page' }, t: 'It has a slot. But it has a lid. It looks empty. Also, it is full!',
         fix: [{ at: 'But', to: 'Also,', o: ['Another'], why: 'A lid is one more part. Also adds it.' },
           { at: 'Also,', to: 'But', o: ['Another'], why: 'Empty, yet full! That is a surprise.' }],
         say: 'Tap the two wrong links. Pick the right ones.',
@@ -584,9 +583,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { who: { q: 'Which ending *sums up* the timer page?', o: [['Yoni', 'Also, some timers are white.'], ['Daniel', 'Set the pins, and relax on Shabbos.']], a: 1,
         why: 'Yoni adds a *new fact*. Daniel sums up.' } }],
     play: [
-      { type: 'timeline', m: { type: 'paper', rows: ['Daniel writes his ending.', 'What does he do first?'], alt: 'Daniel’s plan' },
-        q: 'Daniel’s steps for a strong ending.', start: 'His page is written', end: 'The page has an ending', cards: ['First', 'Next', 'Then', 'Last'],
-        events: [['Reread the topic.', 0], ['Sum it up in new words.', 1], ['Tell why it matters.', 2], ['Check: no new facts.', 3]],
+      { type: 'timeline',
+        q: 'Daniel plans his ending. Put his steps in order.', start: 'His page is written', end: 'The page has an ending', cards: ['First', 'Next', 'Last'],
+        events: [['Reread the topic.', 0], ['Sum it up.', 1], ['Tell why it matters.', 2]],
         say: 'Put each step on its time word.',
         how: ['What must he know before he sums up?', 'Why it matters comes at the very end.'] },
       { type: 'write', m: { type: 'paper', rows: ['Daniel’s timer page', 'needs an ending.'], alt: 'Daniel’s page' }, q: 'Write Daniel’s ending.', p: ['A Shabbos timer turns lights on and off.', 'You set its pins on Friday.'], plan: ['Sum it up', 'Why it matters'], sentence: true, caps: true, own: true, min: 6, max: 22,
@@ -620,7 +619,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Sort each line: for a grown-up, or for a friend.',
           how: ['Picture who will read it.', 'Would you say it to your rebbe?'] } }],
     play: [
-      { type: 'edit', mis: true, m: { type: 'photo', id: 'w48-formal-voice', file: 'w48-formal-voice.webp', w: 800, h: 600, alt: 'A boy writes a careful letter to a grown-up', cap: 'Yisrael’s first draft sounds like a note to a friend' }, t: 'Hey doc, Thank you for fixing my arm. Later, Yisrael',
+      { type: 'edit', mis: true, m: { type: 'paper', rows: ['Yisrael’s first draft to Dr. Adler'], alt: 'Yisrael’s first draft' }, t: 'Hey doc, Thank you for fixing my arm. Later, Yisrael',
         fix: [{ at: 'Hey', to: 'Dear', o: ['Yo'], why: 'Dear is a respectful greeting.' },
           { at: 'doc,', to: 'Dr. Adler,', o: ['buddy,'], why: 'Use his name and title.' },
           { at: 'Later,', to: 'Respectfully,', o: ['Bye,'], why: 'A grown-up gets a respectful closing.' }],
