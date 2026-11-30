@@ -33,11 +33,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Build Zaidy\'s $157 with blocks.',
           how: ['One flat for the $100.', 'A rod for each $10, a cube for each $1.', 'Try Break a hundred: one flat becomes ten rods.'] } },
       { t: 'Share the *biggest* bills first. Trade what you cannot share.',
-        act: { type: 'organizer', shape: 'chain', join: 'then', q: '$157 for 6 grandsons',
-          slots: ['Hundreds each', 'Tens after the trade', 'Tens each', 'Ones after the trade', 'Ones each, and left over'],
-          cards: ['0', '15', '2', '37', '6 each, 1 left'], show: [0], extra: ['1', '3'],
-          say: 'Fill in Zaidy\'s sharing, bill by bill.',
-          how: ['One $100 cannot go to 6 boys.', 'How many 6s fit in 15?', 'Trade the $10s left for $1s. Add the seven $1s.'] } },
+        act: { type: 'share', n: 157, groups: 6, money: true, group: 'grandson',   /* he shares the real bills (KIT-WISHLIST 25; an organizer chain stood in before) */
+          say: 'Share Zaidy\'s $157 among 6 grandsons.',
+          how: ['One $100 cannot go to 6 grandsons: trade it for $10s.', 'Share the $10s: One to each, round after round.', 'Trade the $10s left for $1s. Then share the $1s.'] } },
       { t: 'Same sharing, written short: *long division*. *R* means *remainder*: what is left. 157 ÷ 6 = 26 R1.',
         m: { type: 'table', head: ['157 ÷ 6', 'Round 1: tens', 'Round 2: ones'], rows: [['Divide', '15 ÷ 6 = 2', '37 ÷ 6 = 6'], ['Multiply, subtract', '12 used, 3 left', '36 used, 1 left'], ['Bring down', 'trade, add the 7: 37', 'nothing to bring: R1']], hi: [[2, 2]] } },
       { who: { q: '913 ÷ 7 = ?', o: [['Shimon', '13 R3'], ['Akiva', '130 R3']], a: 1,
@@ -69,21 +67,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     today: 'Times as many: copies of the small amount',
     why: 'At the matzah bakery, times as many tells you who rolled how many.',
     hook: { kind: 'notice',
-      m: { type: 'emoji', group: 2, n: 6, e: '🫓' },
-      t: 'At the matzah bakery, Chaim rolled 2 matzos. Nissim rolled these 6.',
-      q: 'Look at Nissim\'s pairs. What do you notice?',
+      m: { type: 'photo', id: 'r1-bakery-matzah-boys', file: 'r1-bakery-matzah-boys.webp', w: 1100, h: 619, alt: 'Boys rolling round matzos at a floured table in a matzah bakery' },
+      t: 'At the matzah bakery, Chaim rolled 2 matzos. Nissim rolled 6.',
+      q: 'How many 2s make Nissim\'s 6?',
       pay: 'Each pair is Chaim\'s 2. *3* pairs: 6 is *3 times as many* as 2.' },
     learn: [
-      { t: '*Times as many* means copies of the small amount.',
-        act: { type: 'graph', kind: 'bar', title: 'Matzos rolled', q: 'Refael rolled 2 matzos. Gedalya rolled 4 times as many. Yosef rolled 2 times as many.', cats: ['Refael', 'Gedalya', 'Yosef'], data: [2, 8, 4], scale: 2, max: 8, source: 'none', show: [0], label: 'matzos',
-          say: 'Build the bars for Gedalya and Yosef.',
-          how: ['One step is Refael\'s 2 matzos.', 'Gedalya has 4 copies of Refael\'s bar.', 'Yosef has 2 copies.'] } },
+      { t: '*Times as many* means copies of the small amount. Gedalya has 4 copies of Refael\'s 2.',
+        m: { type: 'graph', kind: 'bar', title: 'Matzos rolled', cats: ['Refael', 'Gedalya', 'Yosef'], data: [2, 8, 4], scale: 2, max: 8, label: 'matzos' } },
       { t: 'An *equation* says it with numbers. Gedalya\'s 8 is 4 times Refael\'s 2. Here we write the *big* amount first.',
         m: { type: 'tiles', w: ['8', '=', '4', '×', '2'], hi: [0] } },
       { t: 'Given the *big* amount? *Divide* it into equal copies.',
         act: { type: 'barmodel', story: 'Mendy rolled 24 matzos. That is 3 times as many as Ari. How many did Ari roll?',
-          shape: 'times', vals: { big: 24, times: 3 }, ask: 'small', unit: 'matzos', names: { big: 'Mendy', small: 'Ari' },
-          say: 'Show Mendy\'s 24 as 3 equal parts.',
+          shape: 'times', vals: { big: 24, times: 3 }, ask: 'small', unit: 'matzos', names: { big: 'Mendy', small: 'Ari' }, choose: ['join', 'times'],
+          say: 'Build the bars for Mendy and Ari. Then solve.',
           how: ['Mendy\'s 24 is all 3 copies.', 'Ari\'s amount is one copy.', 'Share 24 into 3 equal parts.'] } },
       { t: 'How many *more*? Find both amounts. Then *subtract*.',
         act: { type: 'cloze', q: 'Dovid rolled 5 matzos. Ezra rolled 4 times as many.', t: 'Ezra rolled ___ more than Dovid.', o: ['15', '20', '25'], a: '15',
@@ -91,22 +87,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Find Ezra\'s amount first.', 'More means take away Dovid\'s amount.'] } }
     ],
     play: [
-      { type: 'match', q: 'These equations start with the big amount.',
-        pairs: [['12 is 3 times as many as 4', '12 = 3 × 4'], ['7 is 3 more than 4', '7 = 4 + 3'], ['12 is 8 more than 4', '12 = 4 + 8']],
-        say: 'Match each sentence to its equation.',
-        how: ['Times as many: look for ×.', 'More than: look for +.'],
-        why: { q: 'Why is 12 = 4 + 8 not times as many?', o: ['It adds 8 more: no copies', 'It has no 3 in it', '12 is too small'], a: 'It adds 8 more: no copies' } },
+      { type: 'graph', kind: 'bar', title: 'Trays baked', q: 'The bakery\'s week. Monday: 10 trays. Tuesday: 5 times as many as Monday. Wednesday: 60 more than Monday. Wednesday was 7 times as many as Thursday.',
+        cats: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], data: [10, 50, 70, 10], scale: 10, max: 80, source: 'none', show: [0], label: 'trays',
+        say: 'Work out each day from the clues. Then build its bar.',
+        how: ['Times: copies, so multiply. More than: add.', 'Thursday: Wednesday is 7 copies of it, so divide.', 'Like this: 60 is 3 times 20, so 20 is 60 divided by 3.'],
+        why: { q: 'How did you find Thursday?', o: ['Wednesday\'s 70 is 7 copies of it: 70 divided by 7', 'Wednesday\'s 70 minus 7', 'Monday\'s 10 times 7'], a: 'Wednesday\'s 70 is 7 copies of it: 70 divided by 7' } },
       { type: 'write', q: 'At the bakery, Eli packed 30 matzos. Zev packed 5.', find: 'Eli packed how many times as many as Zev?', what: 'answer',
-        keys: [{ w: ['6', 'six'], tip: 'Divide 30 by 5.' }, { w: ['times'], tip: 'Use the words times as many.' }],
-        traps: [{ w: ['Zev packed 6'], tip: 'Eli packed more. Start with Eli.' }],
-        min: 5, max: 16, model: 'Eli packed 6 times as many matzos as Zev.',
+        keys: [{ w: ['6', 'six', '6x'], tip: 'Divide 30 by 5.' }, { w: ['times', '6x'], tip: 'Use the words times as many.' }],
+        traps: [{ w: ['Zev packed 6', 'Zev has 6', 'Zev 6 times', 'Zev packed six', 'Zev has six'], tip: 'Eli packed more. Start with Eli.' }, { w: ['fewer', 'less'], tip: 'Eli packed MORE than Zev. Say times as many.' }],
+        min: 3, max: 16, model: 'Eli packed 6 times as many matzos as Zev.',
         say: 'Write how many times as many matzos Eli packed.',
         how: ['Divide the big amount by the small one.', 'Start with Eli: he packed more.'] },
-      { type: 'edit', mis: true, t: 'Yehuda rolled 6 matzos: we counted. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
-        fix: [{ at: '9', to: '18', o: ['3', '12'], why: 'Times as many: 3 copies of 6 make 18.' }],
+      { type: 'edit', mis: true, q: 'True facts: Yehuda rolled 6. Tzvi rolled 3 times as many. Fix Gedalya\'s note.', t: 'Yehuda rolled 6 matzos. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
+        fix: [{ at: '9', to: '18', o: ['3', '12'], why: 'Times as many means 6 + 6 + 6.' }],
         say: 'Fix the wrong number in the bakery note.',
-        how: ['Read each number in the note.', 'How many copies of 6?'],
-        why: { q: 'Why is 18 right?', o: ['3 copies of 6 make 18', '18 is bigger than 9', '6 + 3 = 18'], a: '3 copies of 6 make 18' } }
+        how: ['Check the last number against the true facts.', 'Like this: 2 times as many as 5 is 5 + 5 = 10, not 7.'],
+        why: { q: 'Where did Gedalya\'s 9 come from?', o: ['He added 6 + 3 instead of making 3 copies', 'He counted Yehuda\'s matzos wrong', 'He divided 18 by 2'], a: 'He added 6 + 3 instead of making 3 copies' } }
     ],
     done: 'Nissim\'s 6 is 3 copies of Chaim\'s 2. That is *times as many*.'
   });
@@ -177,7 +173,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   (D['MATH.OPS.L05.02'] = D['MATH.OPS.L05.02'] || {}).f = LD_STEPS;
   if (D['MATH.OPS.L05.05']) delete D['MATH.OPS.L05.05'].f;
   SKILL('MATH.OPS.L05.02', 'Share the biggest place first. 1 thousand is 10 hundreds. Then tens, then ones.\nWhat is left trades down to the next place. Bring down the next digit.\nNot enough to share? Write 0 on top. The remainder is smaller than the number you divide by.\nType it like 23 R4. Nothing left? Type just the number.');
-  SKILL('MATH.OPS.L05.04', 'Times as many: multiply the small amount.\nKnow the big amount? Divide to find the small one, or how many times.\nHow many MORE? Find both amounts, then subtract.');
+  SKILL('MATH.OPS.L05.04', 'Times as many: copies of the small amount, so multiply. Like this: 4 times as many as 30 is 120, because 120 = 4 x 30.\nKnow the big amount? Divide it into the copies. Like this: 150 is how many times 50? 150 / 50 = 3.\nHow many MORE? Find both amounts, then subtract. Like this: Avi has 20, and Ben has 4 times as many, 80. 80 - 20 = 60 more.');
   SKILL('MATH.OPS.L05.05', 'Divide first. Then ask what the leftover means.\nEveryone needs a place? Add one more. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away.');
 
 })(window.ONE_BITE, window.TL_DO);

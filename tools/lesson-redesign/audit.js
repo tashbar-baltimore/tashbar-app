@@ -14,6 +14,8 @@ fs.mkdirSync(OUT, { recursive: true });
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   let TX = null; const realText = id => { if (!TX) { TX = {}; try { require('../core/texts.js').load().out.forEach(t => { TX[t.id] = t; }); } catch (e) {} } return TX[id]; };
   await pg.route('**/*', r => { const u = r.request().url(); if (u === 'http://app.test/') return r.fulfill({ contentType: 'text/html', body: K.page });
+    const pm = /\/pics\/([A-Za-z0-9._-]+\.(webp|png|jpe?g|svg))$/.exec(u), pf = pm && path.join(__dirname, '..', '..', 'art', 'pics', pm[1]);   /* real library pictures, so the screens show what a boy sees (master prompt 4.4) */
+    if (pf && fs.existsSync(pf)) return r.fulfill({ contentType: 'image/' + (pm[2] === 'jpg' ? 'jpeg' : pm[2] === 'svg' ? 'svg+xml' : pm[2]), body: fs.readFileSync(pf) });
     const m = /\/texts\/([A-Za-z0-9.]+)\.json$/.exec(u), t = m && realText(m[1]); return t ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(t) }) : r.abort(); });
   await pg.goto('http://app.test/');
   await pg.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 }); await pg.waitForTimeout(12000);
@@ -58,5 +60,20 @@ fs.mkdirSync(OUT, { recursive: true });
     a.pictures = n; rows.push(a); console.log(JSON.stringify(a));
   }
   fs.writeFileSync(path.join(OUT, 'audit.json'), JSON.stringify(rows, null, 1));
+  /* One sheet per lesson (master prompt 4.6, HoS 2026-11-30: "look at fewer pictures"): every screen of the lesson,
+     in order, on ONE picture about 1560 px wide, <id>-sheet-<W>x<H>.jpg. Reviewers and builders look at the sheet;
+     a single screen is opened only when the sheet shows a problem. SHEET=0 skips it. */
+  if (process.env.SHEET !== '0') {
+    const cols = W > H ? 3 : 6, cw = Math.floor(1560 / cols), ch = Math.round(cw * H / W);
+    const sp = await (await br.newContext({ viewport: { width: cols * cw + (cols + 1) * 6, height: 400 }, deviceScaleFactor: 1 })).newPage();
+    for (const id of IDS) {
+      const files = fs.readdirSync(OUT).filter(f => f.startsWith(id + '-') && f.endsWith('.png')).sort();
+      if (!files.length) continue;
+      const cells = files.map(f => '<figure><img src="data:image/png;base64,' + fs.readFileSync(path.join(OUT, f)).toString('base64') + '"><figcaption>' + f.slice(id.length + 1, -4) + '</figcaption></figure>').join('');
+      await sp.setContent('<style>body{margin:0;padding:6px;background:#333;font:13px sans-serif;color:#fff;display:grid;grid-template-columns:repeat(' + cols + ',' + cw + 'px);gap:6px}figure{margin:0}img{width:' + cw + 'px;height:' + ch + 'px;display:block;background:#fff}figcaption{padding:2px 0}h1{grid-column:1/-1;margin:0;font-size:15px}</style><h1>' + id + ' at ' + W + 'x' + H + ' (' + files.length + ' screens)</h1>' + cells);
+      await sp.screenshot({ path: path.join(OUT, id + '-sheet-' + W + 'x' + H + '.jpg'), fullPage: true, type: 'jpeg', quality: 70 });
+    }
+    console.log('sheets: one picture per lesson,', OUT + '/<id>-sheet-' + W + 'x' + H + '.jpg');
+  }
   console.log('page errors', errs.length, errs.slice(0, 3)); await br.close();
 })();
