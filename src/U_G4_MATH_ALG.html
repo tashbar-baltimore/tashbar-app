@@ -1,0 +1,58 @@
+<script>
+/* U_G4_MATH_ALG.html: Grade 4 patterns from a rule, MATH.ALG.L05 (Round 2). Built by https://claude.ai/code/session_011PPoh5qqXBhSE5qAXu1jaw
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Plan: docs/lesson-redesign/plans/G4-MATH.ALG.md. Setting: Ezra and his cousin Yanky decorate the sukkah on Chol Hamoed.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath2.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+
+  L('MATH.ALG.L05.01', { style: 'discover', band: 'E45', pic: '🔗', today: 'Follow a rule, find a rule, spot what else is true',
+    why: 'Sukkah decorations follow rules. A rule tells you what comes next.',
+    hook: { kind: 'predict', pic: '🔗', t: 'Ezra makes a paper chain for the sukkah. It starts with *3* links. Each night he adds *4*.',
+      q: 'Will his chain ever have exactly 50 links?', o: ['Yes', 'No', 'Can\'t tell yet'],
+      pay: '*No!* It goes 47, then 51. Every number is *odd*, and 50 is even.' },
+    learn: [
+      { t: 'A *rule* tells how to get the next number.',
+        act: { type: 'organizer', shape: 'chain', slots: ['1st night', '2nd night', '3rd night', '4th night', '5th night'], join: '+ 4',
+          cards: ['3 links', '7 links', '11 links', '15 links', '19 links'], show: [0, 1], extra: ['18 links', '20 links'],
+          tell: { '18 links': 'Each night is exactly 4 more than the night before.', '20 links': 'Each night is exactly 4 more than the night before.' },
+          say: 'Put the links for each night in the chain.', how: ['The 1st night is the start.', 'Add 4 to the night before.'] } },
+      { who: { q: 'Start at *6*, add 2. What is the *6th* number?', o: [['Pinchas', '18'], ['Nissim', '16']], a: 1,
+        why: '6 is the *1st* number. The 6th is *5 jumps* later.' } },
+      { t: 'Some rules *multiply*. Those patterns grow fast!',
+        act: { type: 'graph', kind: 'bar', title: 'Layers of paper', cats: ['1st', '2nd', '3rd', '4th'], data: [1, 2, 4, 8], scale: 1, label: 'layers', source: 'none', show: [0],
+          q: 'Yanky folds paper for a sukkah star. Rule: start at 1 layer, multiply by 2 each fold.',
+          tell: { '2nd': 'One fold: 1 layer times 2.', '3rd': 'Multiply the bar before by 2.', '4th': 'Multiply the bar before by 2, not add 2.' },
+          say: 'Build each bar: multiply the bar before by *2*.', how: ['The 1st bar is the start: 1 layer.', 'Times 2, not plus 2.'] } },
+      { t: 'Pair up the links. *Odd* leaves one alone. Add 4: the lonely link stays *odd*. Add 5: it finds a partner!',
+        m: { type: 'emoji', e: '🔗', n: 11, group: 2 } } ],
+    play: [
+      { type: 'balance', left: [14], right: [6, '?'], pool: [3, 5, 6, 10],
+        story: 'Saba hangs strings of lights. They have 6, 14, 22 and 30 bulbs.', find: 'What does Saba add each time?',
+        say: 'Put the jump in the cup, so 6 balances 14.', how: ['The next number is the one before, plus the jump.', 'Make both sides weigh the same.'],
+        why: { q: 'How do you know the rule is add 8?', o: ['22 − 14 is 8 too', '6 is an even number', '30 is the biggest number'], a: '22 − 14 is 8 too' } },
+      { type: 'organizer', shape: 'compare', cols: ['Start 3, add 4', 'Start 4, add 6', 'Start 2, add 5'], rows: ['First four', 'Odd or even?'],
+        cards: ['3, 7, 11, 15', '4, 10, 16, 22', '2, 7, 12, 17', 'All odd', 'All even', 'They switch'],
+        q: 'Three cousins each make a chain with a different rule.',
+        tell: { 'They switch': 'Adding an odd number flips odd and even.', 'All odd': 'Odd plus an even number stays odd.', 'All even': 'Even plus an even number stays even.' },
+        say: 'Fill the chart: the first four numbers, then odd or even.', how: ['Follow each rule four times.', 'Mark each number odd or even.'],
+        why: { q: 'Why does "start 2, add 5" switch?', o: ['5 is odd, so each jump flips it', '2 is a small number', 'The numbers get bigger'], a: '5 is odd, so each jump flips it' } },
+      { type: 'hop', start: 60, add: -32, unit: 8, from: 20, to: 60, land: true,
+        story: 'Ima bakes 60 cookies for the sukkah. Guests eat 8 each night.', find: 'Rule: start at 60, subtract 8. What is the 5th number?',
+        say: 'Tap where the 5th number lands.', how: ['60 is the 1st number.', 'Count the jumps you need, then hop back.'],
+        why: { q: 'Why only 4 jumps for the 5th number?', o: ['60 is already the 1st number', '8 is an even number', '60 is a big number'], a: '60 is already the 1st number' } },
+      { type: 'write', q: 'Saba\'s rule for rows of chairs: start at 5, add 10. That makes 5, 15, 25, 35, 45.', find: 'What is true about every number, that the rule never said?',
+        keys: [{ w: ['odd', 'odds', 'end in 5', 'ends in 5', 'end with 5', 'ends with 5', 'end in a 5', 'ends in a 5', 'end with a 5', 'ends with a 5', '5 at the end', 'last digit is 5', 'last digit 5', 'ones digit is 5', 'five at the end'], tip: 'Look at the last digit of every number.' }],
+        traps: [{ w: ['all even', 'are even', 'add 10', 'adds 10', 'plus 10'], tip: 'The rule says add 10. Find something it never said.' }],
+        min: 3, max: 20, model: 'They are all odd, because they all end in 5.',
+        say: 'Write one thing every number has. The rule never said it.', how: ['Look at the last digit of each number.', 'Odd or even? Write what you see.'] },
+      { type: 'blocks', n: 54, story: 'Ezra hangs 2 stars on the 1st night. Each night, he makes it 3 times as many.', find: 'How many stars on the 4th night?',
+        say: 'Build the 4th night\'s stars with tens and ones.', how: ['The 1st night is the start: 2 stars.', 'Multiply by 3 for each new night.'] } ],
+    done: 'Follow the *rule*. The start is the *1st* number. Then look for what else is true!' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
