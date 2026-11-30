@@ -272,5 +272,158 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Build what Zev did at the tree.', how: ['Say each word as you build it.', 'Check the first letters of each word.'] }],
     done: 'You read *soft c* (sss) and a quiet *k*, *w* and *b*, note to note!' });
 
+  /* ---------- batch 3: .11 .12 .13 .14 .15 ---------- */
+
+  L('READ.FLU.L03.11', {
+    style: 'build', band: 'B23',
+    today: 'Read a story full of drop-e words',
+    hook: { kind: 'story', pic: '🍪', m: { type: 'photo', id: 'oatmeal-cookies-on-tray', file: 'oatmeal-cookies-on-tray.webp', w: 960, h: 488, alt: 'A row of oatmeal cookies on a white tray' },
+      t: 'A new family moved in next door.', q: 'Avi is making cookies. Where did the e in make go?',
+      pay: 'It dropped off! A *quiet e* drops before -ing.' },
+    learn: [
+      { t: 'The *base word* is make. Its *quiet e* drops before -ing.', m: { type: 'tiles', w: ['mak', 'e', '+ ing', '→', 'making'], hi: [1] } },
+      { t: 'Some words just add -ing. Some drop a *quiet e*.', act: { type: 'sort', bins: ['dropped the e', 'nothing changed'], cards: [['closing', 0], ['mixing', 1], ['hiking', 0], ['jumping', 1], ['smiling', 0], ['reading', 1]],
+        say: 'Sort each word by what happened to its base word.', how: ['Cover -ing. Read what is left.', 'Not a real word? Add a quiet e.'] } },
+      { t: 'Check Avi\'s job list for *-ing* words.', act: { type: 'edit', q: 'Avi made a list of cookie jobs.', t: 'Jobs: Mix the flour. Start placeing cookies on the tray. Stop joking around. Wave to the new family.',
+        fix: [{ at: 'placeing', to: 'placing', o: ['placcing'], why: 'Place ends in a quiet e. It drops before -ing.', hint: 'Look at each word with -ing.' }],
+        say: 'Tap the -ing word Avi spelled wrong, then fix it.', how: ['Find the base word in each -ing word.', 'Did it end in a quiet e? Then the e drops.'] } }],
+    play: [
+      { type: 'parts', parts: ['slic', 'ing'], roles: ['part', 'part'], extra: ['slice', 'ed'], mean: 'cutting into thin pieces',
+        story: 'Avi and Abba make a long cookie roll. Now they slice it into circles.', q: 'What are they doing now?', find: 'Build the word: they are ___ it.',
+        say: 'Build the word for what they are doing now.', how: ['Does slice end in a quiet e?', 'What happens to that e before -ing?'] },
+      { type: 'dictation', story: 'The cookies are ready. Eli helps Avi carry them next door.', q: 'Listen to what Eli does.',
+        hear: 'Eli is taking the box.', w: ['Eli', 'is', 'taking', 'the', 'box.'], extra: ['takeing'],
+        say: 'Build what Eli is doing.', how: ['Hear it again with the speaker.', 'Take ends in a quiet e. Does it stay before -ing?'] },
+      { type: 'voice', story: 'That night, Avi tells Ima about his day.', q: 'Read Avi\'s story in smooth scoops.',
+        text: 'Avi and Abba / were slicing cookies. / Then the boys were taking them / next door.', focus: 'scoops',
+        say: 'Read the cookie story at talking speed.',
+        how: ['Read each scoop together.', 'On the second read, make the -ing words smooth.'], tell: 'Every -ing word came out right!' }],
+    done: 'Find the *base word*. Its quiet e *drops* before -ing.' });
+
+  HOW('READ.FLU.L03.11', {
+    'Read: "Mendy was waving to Zeidy." What is the base word of waving?': 'Cover -ing. Read what is left.\nNot a real word? Add a quiet e.\nLike closing and close.',
+    'Read: "Dovid was hoping for snow." What is the base word of hoping?': 'Cover -ing. Read what is left.\nNot a real word? Add a quiet e.\nLike closing and close.'
+  });
+
+  L('READ.FLU.L03.12', {
+    style: 'story', band: 'B23',
+    today: 'Read a story where y changes to i',
+    hook: { kind: 'compare', pic: '🐐', m: { type: 'photo', id: 'brown-goat-grass', file: 'brown-goat-grass.webp', w: 854, h: 960, alt: 'A brown and white goat standing on the grass' },
+      t: 'Nissim feeds one baby goat. Shlomo feeds five.', q: 'Shlomo feeds more. Which spelling fits his goats?', o: ['babys', 'babies'],
+      pay: '*babies*: the y changed to *i*, then -es came.' },
+    learn: [
+      { t: 'Look at the letter before y. Not a, e, i, o or u? Change *y to i*, then add -es.', m: { type: 'tiles', w: ['b', 'a', 'b', 'y', '→', 'bab', 'i', 'es'], hi: [2, 6] } },
+      { t: 'A vowel before y? The y *stays*. Before -ing, it *stays* too.', m: { type: 'organizer', shape: 'compare', cols: ['add -ed', 'add -ing'], rows: ['try', 'play'], cards: ['tried', 'trying', 'played', 'playing'] } },
+      { t: 'Build a goat sentence. Carry has *r* before y.', act: { type: 'dictation', hear: 'The boys carried the hay.', w: ['The', 'boys', 'carried', 'the', 'hay.'], extra: ['carryed'],
+        say: 'Spell the hay sentence with the tiles.', how: ['Find the first word first.', 'Look at the letter before the y in carry.'] } },
+      { t: 'Now find a *base word*. Take off the ending first.', act: { type: 'listen', hear: 'cried', q: 'The little goat cried for its mother.', o: ['cry', 'crie', 'cri'], a: 'cry',
+        say: 'Tap the base word of cried.', how: ['Take off the -ed.', 'An i at the end may have been a y.'] } }],
+    play: [
+      { type: 'write', story: 'At the farm, the boys feed the goats and a pony. They carry hay. They hurry to the barn.', q: 'What did the boys do?', find: 'Use a word where y changed to i.',
+        keys: [['carried', 'hurried', 'tried', 'babies', 'puppies', 'families', 'worried']], min: 4, max: 12, model: 'The boys hurried to feed the goats.',
+        say: 'Write one sentence about the boys and the goats.', how: ['Did they carry or hurry? Tell it in the past.', 'Spell the y-to-i word with care.'] },
+      { type: 'organizer', shape: 'compare', story: 'Avi likes to copy the goat sounds. The goats enjoy it.', q: 'Which spelling fits each box?',
+        cols: ['add -ed', 'add -ing'], rows: ['copy', 'enjoy'], cards: ['copied', 'copying', 'enjoyed', 'enjoying'], extra: ['copyed', 'enjoied'],
+        say: 'Put each spelling in its box.', how: ['Look at the letter before each y.', 'Before -ing, the y always stays.'] },
+      { type: 'voice', story: 'Later, Avi tells Abba about the goats.', q: 'Read the farm story with the marks.',
+        text: 'Eli hurried to the goats. "Are they hungry?" asked Avi. "Yes!" said Abba.', focus: 'marks',
+        say: 'Read the goat story, then read it smoother.',
+        how: ['Let your voice go up at the question mark.', 'Read hurried smoothly.'], tell: 'Your voice followed the marks!' }],
+    done: 'Not a vowel before y? Then *the y changes to i*.' });
+
+  HOW('READ.FLU.L03.12', {
+    'Read: "Two ponies ate hay." What is the base word of ponies?': 'Take off -es.\nAn i at the end may have been a y.\nLike pennies and penny.',
+    'Read: "The ladies baked a cake for the shul." What is the base word of ladies?': 'Take off -es.\nAn i at the end may have been a y.\nLike pennies and penny.'
+  });
+
+  L('READ.FLU.L03.13', {
+    style: 'workshop', band: 'B23',
+    today: 'Read words with re, un, pre and dis',
+    hook: { kind: 'challenge', pic: '🧳', m: { type: 'photo', id: 'old-leather-suitcase-open', file: 'old-leather-suitcase-open.webp', w: 1100, h: 708, alt: 'An old brown leather suitcase, open and empty' },
+      t: 'Chaim packs for Shabbos at Bubby\'s.', q: 'Read packed and unpacked. What is new?',
+      pay: 'A small *front part*! It changes the meaning.' },
+    learn: [
+      { t: 'A *prefix* is a small front part. Each one has a meaning.', m: { type: 'tiles', w: ['re = again', 'un = not', 'pre = before', 'dis = not'], hi: [0, 1, 2, 3] } },
+      { t: 'Use *re*: do it again.', act: { type: 'cloze', t: 'Avi liked the story, so he will ___ it.', o: ['reread', 'unread'], a: 'reread',
+        say: 'Pick the word that makes sense.', how: ['Read the sentence with each word.', 'Will Avi read it one more time?'] } },
+      { t: 'Use *un*: it means not. One word here is *wrong*.', act: { type: 'edit', q: 'Dovid read a line about Shlomo.', t: 'Shlomo shares his toys. He is very unkind.',
+        fix: [{ at: 'unkind', to: 'kind', o: ['rekind'], why: 'Sharing is kind. Unkind means not kind.', hint: 'Which word does not fit Shlomo?' }],
+        say: 'Tap the word that does not make sense, then fix it.', how: ['Read each sentence. Does it fit Shlomo?', 'Un means not. Is Shlomo not kind?'] } },
+      { t: '*dis* can mean not, like un.', act: { type: 'listen', hear: 'dislikes', q: 'Ezra dislikes loud noise.', o: ['does not like', 'likes again', 'likes before'], a: 'does not like',
+        say: 'Tap what dislikes means.', how: ['Cover dis. Read the word that is left.', 'Then add what dis means.'] } }],
+    play: [
+      { type: 'dictation', story: 'Eli could not find his hat. He looked all over.', q: 'Listen to how Eli felt.',
+        hear: 'Eli was unhappy at first.', w: ['Eli', 'was', 'unhappy', 'at', 'first.'], extra: ['happy'],
+        say: 'Build the line about how Eli felt.', how: ['Look for the word with the end mark.', 'Listen for a small part at the front of a word.'] },
+      { type: 'write', story: 'Chaim packs too fast. His shirt is a mess. His bag will not close.',
+        q: 'What must Chaim do now?', find: 'Use a word with re.',
+        keys: [['repack', 'refold', 'redo', 'retie', 'repacks', 'refolds', 'repacked', 'refolded']], min: 4, max: 14, caps: true,
+        model: 'Chaim must refold his shirt and repack his bag.',
+        say: 'Write one sentence to fix Chaim\'s bag.', how: ['What must he do one more time?', 'Start with a capital. End with a period.'] },
+      { type: 'parts', parts: ['pre', 'heat'], roles: ['prefix', 'part'], extra: ['re', 'un'], mean: 'heat before',
+        story: 'Bubby will bake a kugel. First she heats the oven.', q: 'What does Bubby do first?', find: 'Build one word for it.',
+        say: 'Build the word with the right front part.', how: ['When does Bubby heat the oven?', 'Which front part fits that time?'] }],
+    done: 'Re means *again*. Un and dis mean *not*. Pre means *before*.' });
+
+  HOW('READ.FLU.L03.13', {
+    'Read: "Mendy had to rewrite his note." What does re- mean in rewrite?': 'Cover re. Read the word that is left.\nThen ask: what does re add to it?',
+    'Read: "The lock was unsafe, so Zeidy fixed it." What does un- mean in unsafe?': 'Cover un. Read the word that is left.\nThen ask: what does un add to it?',
+    'Read: "Chaim had to prepay for the trip to the zoo." What does pre- mean in prepay?': 'Cover pre. Read the word that is left.\nThen ask: what does pre add to it?',
+    'Read: "Avi will reheat the soup for supper." What does re- mean in reheat?': 'Cover re. Read the word that is left.\nThen ask: what does re add to it?',
+    'Read: "Chaim was unable to reach the shelf." What does un- mean in unable?': 'Cover un. Read the word that is left.\nThen ask: what does un add to it?',
+    'Read: "Dovid disagreed with Avi about the game." What does dis- mean in disagreed?': 'Cover dis. Read the word that is left.\nThen ask: what does dis add to it?'
+  });
+
+  L('READ.FLU.L03.14', {
+    style: 'discover', band: 'B23',
+    today: 'Read a story full of soft g',
+    hook: { kind: 'notice', pic: '🐹',
+      t: 'Our class hamster is named Ginger.', q: 'Say Ginger slowly. What does the first g say?',
+      pay: 'It says *j*, like jam! Let\'s find out why.' },
+    learn: [
+      { t: 'See *e, i or y* after g? Then g often says j. That is a *soft g*.', m: { type: 'tiles', w: ['G', 'i', 'n', 'g', 'e', 'r'], hi: [1, 4] } },
+      { t: '*Often*, not always: get says guh. Listen to this one.', act: { type: 'listen', hear: 'giant', q: 'Refael saw a giant snail by the school.', o: ['j, like jam', 'g, like go'], a: 'j, like jam',
+        say: 'Tap the sound the g in giant makes.', how: ['Look at the letter right after the g.', 'Is it e, i or y?'] } },
+      { t: 'Now build a *soft g* sentence.', act: { type: 'dictation', hear: 'Ginger hid by the edge.', w: ['Ginger', 'hid', 'by', 'the', 'edge.'], extra: ['edje.'],
+        say: 'Put the Ginger sentence together.', how: ['Read your line to check it.', 'Which letter spells the j sound here?'] } }],
+    play: [
+      { type: 'organizer', shape: 'compare', story: 'In her cage, Ginger got a seed. Out of the cage, she hid by the edge of a bag.', q: 'Which g is soft? Which is hard?',
+        cols: ['soft g: j', 'hard g: guh'], rows: ['In the cage', 'Out of the cage'], cards: ['Ginger', 'got', 'edge', 'bag'], extra: ['seed', 'hid'],
+        say: 'Put each g word in its place and column.', how: ['Find the word in the story first.', 'Look at the letter right after the g.'] },
+      { type: 'write', what: 'sign', story: 'Ginger got out again! The class wants a sign for her cage.', q: 'What should the sign say?', find: 'Use a soft g word.',
+        keys: [['gentle', 'huge', 'giant', 'orange', 'edge', 'danger', 'change', 'large', 'page', 'germs', 'gem']], min: 3, max: 10, model: 'Please be gentle with our hamster.',
+        say: 'Write a sign for the cage with a soft g word.', how: ['Think of a word where g says j.', 'Tell the kids how to treat her.'] },
+      { type: 'voice', story: 'Yosef reads a story about Ginger to the class.', q: 'Read the Ginger story with soft g sounds.',
+        text: 'Ginger is a gentle hamster. / She hides / in a huge pile / of pages.', focus: 'words',
+        say: 'Read the Ginger story with a soft j sound.',
+        how: ['Listen to the reader first.', 'Slow down a tiny bit at each g word.'], tell: 'Every soft g sounded like j!' }],
+    done: 'A soft g says *j*. Look for e, i or y after it.' });
+
+  L('READ.FLU.L03.15', {
+    style: 'workshop', band: 'B23',
+    today: 'Read ph words and write about a picture',
+    hook: { kind: 'riddle', pic: '🌊', m: { type: 'photo', id: 'open-sea-waves', file: 'open-sea-waves.webp', w: 1100, h: 726, alt: 'The open sea with waves, stretching far away' },
+      t: 'I live in the sea. I am no fish.', q: 'I jump and play. What am I?',
+      pay: 'A *dolphin*! Its *p and h* say fff.' },
+    learn: [
+      { t: 'Build a sentence with a *ph* word.', act: { type: 'dictation', hear: 'Ezra has a new phone.', w: ['Ezra', 'has', 'a', 'new', 'phone.'], extra: ['fone.'],
+        say: 'Build Ezra\'s sentence word by word.', how: ['Count the words you hear.', 'Which spelling uses the p and h team?'] } },
+      { t: 'Two small words joined? Then *p and h* stay apart.', act: { type: 'evidence', q: 'Shlomo went for a walk with Abba.', p: ['He took his phone.', 'He walked uphill to a pond.', 'He saw a frog jump.'], a: 1, look: 'p and h that do not say fff',
+        say: 'Tap the sentence where p and h do not say fff.', how: ['Look for two small words joined together.', 'Does p end one word and h start the next?'] } },
+      { t: 'Ezra took this picture. In *dolphin*, p and h say *fff*.', m: { type: 'photo', id: 'dolphin-jumping', file: 'dolphin-jumping.webp', w: 1100, h: 565, alt: 'A gray dolphin jumping out of the water' } }],
+    play: [
+      { type: 'write', story: 'Ezra took the dolphin picture you just saw. He took it at the big tank.',
+        q: 'What is the dolphin doing?',
+        keys: [{ w: ['dolphin', 'dolphins'], tip: 'Name the animal. Spell it with p and h.' }, { w: ['jump', 'jumps', 'jumped', 'jumping', 'leap', 'leaps', 'leaped', 'leaping', 'splash', 'splashes', 'swim', 'swims', 'plays', 'high', 'up', 'out'], tip: 'Tell what the dolphin is doing.' }],
+        min: 3, max: 10, caps: true, model: 'A dolphin jumps up out of the water.',
+        say: 'Write a line to go under Ezra\'s picture.', how: ['Name the animal, then tell what it is doing.', 'Start with a capital. End with a period.'] },
+      { type: 'parts', parts: ['pho', 'to'], roles: ['part', 'part'], extra: ['fo', 'toe'], mean: 'a picture from a camera or phone',
+        story: 'Ezra shows Abba his picture of the dolphin.', q: 'What did Ezra take?', find: 'Build the word for it.',
+        say: 'Build the word for Ezra\'s picture, part by part.', how: ['Say it slowly: two parts.', 'Which first part spells fff with p and h?'] },
+      { type: 'findall', story: 'Ezra made a word chart. He hung it in the hall.', q: 'Which words have a ph that says fff?',
+        grid: ['Phil', 'fill', 'Ralph', 'half', 'phone', 'hip'], find: ['Phil', 'Ralph', 'phone'], findSay: 'word where ph says fff',
+        say: 'Tap every word where p and h say fff.', how: ['Look for p and h side by side.', 'Do they make one sound together?'] }],
+    done: 'P and h together often say *fff*. In two joined words, they stay apart.' });
+
 })(window.ONE_BITE, window.TL_DO);
 </script>
