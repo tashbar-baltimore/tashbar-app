@@ -83,3 +83,21 @@ Every answer key right. Must-fixes done: .20 timeline cards First / Second / Now
 Should and bored-boy fixes: every why list in .16-.20 has believable wrong choices, every leftover card a real near-miss (.17 "That's not fair!" he shouted; .19 Abba fixed the schach; .19 dictation "as slowly as it came," / "it stayed."); storymap and timeline cards shuffled, timeline questions no longer give the order away; every Try it panel holds the passage (8+ words); .16 is dictation (rule two in scoops, train or truck) → voice → combine (calm news, then "but"), the web is gone; .17 dictation is a new pair with 4 tiles (face hot / hands cold, and the swapped pair), the organizer how names "happy and proud", "quiet and tense" and "calm and curious", and the voice reads the calm, curious part after checkmate; .17, .19, .20 learn 2 now has a tap (tap where to stop; tap the lines that run on; a dictation of the first step); .18 case file comes first with the "packed" why, the timeline has six, seven, eight and now with the "Oh. Oh, no." why, its Who's right is about a pause with new readers (Eli, Moshe); .19 "Shimmy and I held the walls tight."; .20 hook is a notice (not a Yes/No coin flip, not .19's puzzle); voice pictures differ from the openings (storm cloud, chess pieces, bakery shelves, flag in the wind, steaming kettle); help-box openings, pay-offs and done lines varied; .16 check 1 help now says a safety rule is a warning.
 Kit note: the Try it reading panel does not show line breaks, so the .18 case-file panel separates speakers with " · " (as .12 does).
 Checks after the fixes: quality gate 0 failures; every check answer taught; played as a TEST boy at 1366x768 and 390x844: all mastered, 0 page errors.
+
+### Batch 3 review round 2
+| Point | .16 | .17 | .18 | .19 | .20 |
+|---|---|---|---|---|---|
+| Goal | 4 | 4 | 4 | 4 | 4 |
+| Method | 3 | 3 | 2 → fixed | 4 | 4 |
+| Progression | 4 | 3 | 3 | 4 | 4 |
+| Thinking | 3 | 3 | 3 | 4 | 3 |
+| Mistakes | 3 | 2 → fixed | 3 | 5 | 4 |
+| Age | 4 | 4 | 4 | 4 | 4 |
+| Taught | 4 | 4 | 3 | 4 | 5 |
+| Correct | 4 | 1 → fixed | 1 → fixed | 1 → fixed | 4 |
+| Warm | 5 | 5 | 5 | 5 | 5 |
+| Variety | 4 | 4 | 3 | 4 | 4 |
+| Visuals | 4 | 4 | 4 | 3 | 3 |
+| Fun | 3 | 3 | 4 | 4 | 4 |
+The 1s: organizer and storymap judge by position (card 0 goes in box 0), so the round 1 shuffle of `cards` made .17's organizer and the .18 and .19 storymaps impossible. Cards are back in box order; the kit already shuffles what the boy sees (`shufNot` in `init` of both kinds in src/CoreKitActs.html), and a timeline shuffles its events too. Each of the three was played by hand with Playwright (the right card tapped into each box, then Check, not the solver): all three judged right.
+Fixed: .17 cards in order with "again" back, plus a `tell` for the "Check" card (still the climb); .17 Try it 1 is now an edit (Shloimy rushed past two stops: "stared He", "hot His"), and the dictation has 4 scoops (Binyamin's face / grew hot. / His hands / felt cold.); .18 timeline replaced by a fluency task, a dictation of Abba's line in scoops ("At six o'clock, / I packed / Mrs. Stern's order / myself."), holding the "Oh. Oh, no." why; .18 voice is one continuous run (Abba's line and Tzvi Hirsch's answer) and its help names a new place to look ("the coat pocket?") for check Q3; .19 learn example line is no longer in the tap grid ("leaves everywhere, a branch, a pail, (no stop) and yet our sukkah did not fail!"); .19 voice picture is boys holding a sukkah wall; .20 voice is one continuous run ("Now, here is the secret ingredient ... Cover it again."); .20 voice picture stays the steaming kettle until G4-READ.FLU-5 (a cloud in a jar under an ice plate) arrives from the queue; .16 Who's right quotes the real line ("never, ever try to cross moving water").
