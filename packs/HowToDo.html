@@ -226,10 +226,9 @@ return {
    if ((m = q.match(/(\d+)\/(\d+)\s*[☐□]\s*(\d+)\/(\d+)/))){
      var a = +m[1], b = +m[2], c = +m[3], d = +m[4];
      if (b === d) return J(['The bottoms are the same: ' + b + '. So compare the tops: ' + a + ' and ' + c + '.', 'The bigger top is the bigger fraction. If the tops match, they are equal.', 'The open mouth of the sign faces the bigger one. Now tap the sign.']);
-     var L = b * d / gcd(b, d), x = L / b, y = L / d;
-     return J(['Give both the same bottom: ' + L + '.',
-       a + '/' + b + ' = ' + (a * x) + '/' + L + '  (top and bottom × ' + x + ').  ' + c + '/' + d + ' = ' + (c * y) + '/' + L + '  (top and bottom × ' + y + ').',
-       'Compare the tops: ' + (a * x) + ' and ' + (c * y) + '. If they match, the fractions are equal.',
+     return J(['Give both fractions the same bottom. No easy match? Multiply the two bottoms.',
+       'Times each top by the same number you used on its bottom.',
+       'Compare the new tops. If they match, the fractions are equal.',
        'The open mouth of the sign faces the bigger one. Now tap the sign.']); }
    if ((m = q.match(/equal to (\d+)\/(\d+)/))){ var t = m[1], bt = m[2];
      return J(['An equal fraction has the top and bottom of ' + t + '/' + bt + ' both multiplied by the SAME number.',
@@ -5243,7 +5242,7 @@ Object.assign(TL_DO,{
    "A ship's captain says, 'We are at 0° latitude.' Where is the ship? On the equator, at the North Pole, or in England?": "0° latitude is a special line.\nWhich line is it?\nTap the match.",
    "Which lines go north to south? Longitude, or latitude?": "Find the ║ lines in the picture.\nRead their name.\nTap it.",
    "What is 0° longitude called? The Prime Meridian, or the equator?": "Read the ║ line in the picture.\nFind what 0° is called.\nTap it.",
-   "A place is at 10° north. Is it close to the equator, or close to the North Pole? Close to the equator, or close to the North Pole?": "The equator is 0°. The pole is 90°.\nIs 10 closer to 0 or to 90?\nTap your answer.",
+   "A place is at 10° north. Is it close to the equator, or close to the North Pole?": "The equator is 0°. The pole is 90°.\nIs 10 closer to 0 or to 90?\nTap your answer.",
    "Two numbers together can find one exact seat. Can two lines find one exact place? Yes, or no?": "A row and a seat number find one seat.\nTap your answer.",
    "Is the equator 0° latitude? Yes, or no?": "Read the explanation.\nTap your answer.",
    "Where is the equator? Around the middle of the earth, or at the top?": "Picture a globe.\nTap your answer."
