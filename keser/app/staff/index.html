@@ -62,6 +62,8 @@ input:focus{ border-color:var(--royal2); outline:none; box-shadow:0 0 0 3px rgba
 .code .num{ font:600 46px/1 var(--serif); letter-spacing:.18em; color:var(--royal); margin:18px 0 8px; padding:18px 0; border:2px dashed var(--gold2); border-radius:16px; background:#FFFBF0; }
 .code .warn{ color:#6B5A7E; margin:0 0 18px; }
 /* lists */
+.upto{ margin:0; padding:14px 16px; border-radius:14px; background:color-mix(in srgb, var(--royal) 8%, #fff); border:1px solid color-mix(in srgb, var(--royal) 25%, #fff); font-size:18px; font-weight:600; }
+.upto small{ display:block; margin-top:4px; font-size:14px; font-weight:400; opacity:.75; }
 .list{ list-style:none; margin:0; padding:0; }
 .list li{ margin:0 0 8px; }
 .row{ display:flex; align-items:center; gap:14px; width:100%; min-height:60px; padding:10px 14px; border:0; border-radius:14px; background:var(--soft); color:var(--ink); text-align:left; cursor:pointer; font:600 18px var(--sans); box-shadow:0 0 0 1px var(--line) inset; }
@@ -138,6 +140,8 @@ input:focus{ border-color:var(--royal2); outline:none; box-shadow:0 0 0 3px rgba
     <div class="who"><span class="gem" id="cGem"></span><h1 id="h-card" style="margin:0"></h1></div>
     <p class="sub" id="cSub"></p>
     <div class="two"><button class="big quiet" id="cEdit">Change</button><button class="big quiet" id="cCode">New code</button></div>
+    <!-- M. Heinemann 2026-11-30: the first thing a teacher sees on a girl's page is what she is up to -->
+    <h2>Up to</h2><p class="upto" id="cNow"></p>
     <h2>Finished</h2><ul class="list did" id="cDone"></ul>
     <h2>Not done yet</h2><ul class="list did" id="cTodo"></ul>
     <h2>Found hard</h2><ul class="list did" id="cHard"></ul>

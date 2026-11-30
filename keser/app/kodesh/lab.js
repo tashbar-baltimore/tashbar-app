@@ -907,9 +907,16 @@
  /* ================= open / close, and the door on the home ================= */
  X.openLab=function(where){ if(!D()){ return; } css(); load(); groups();
   if(!root){ root=document.createElement('div'); root.id='clab'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','Chumash and Timeline Lab'); root.addEventListener('click',onTop); }
+  /* THE KESER ACADEMY HALL inside the lab too (M. Heinemann 2026-11-30: "both timeline lab and chumash lab should have the academy look"):
+     the same hall and hanging house banners as her world (academy.css), behind every lab screen */
+  if(!document.getElementById('clab-hall')){ const h=document.createElement('div'); h.id='clab-hall'; h.className='k-hall'; h.setAttribute('aria-hidden','true');
+    h.innerHTML='<div class="arches"></div><div class="lamps"></div><div class="floor"></div>';
+    const C=['#4B2A85','#6E1428','#155E3C','#1E3F8F'], row=C.concat(C.slice().reverse()); let b='';
+    row.forEach((c,i)=>{ b+='<i class="k-banner'+(i>1&&i<row.length-2?' far':'')+'" style="--c:'+c+';--d:'+(-i*0.9).toFixed(1)+'s"></i>'; });
+    const bb=document.createElement('div'); bb.className='k-banners'; bb.innerHTML=b; h.appendChild(bb); document.body.appendChild(h); }   /* each lab screen redraws the lab, so the hall stands just behind it */
   document.body.appendChild(root); X.open=true; document.body.classList.add('clab-open'); door();
   if(where==='tl') tlHome(); else if(where==='ps') psLab(); else if(where==='tr') trLab(); else if(where==='pw') pwLab(); else if(where==='sh'||where==='ml') listLab(where); else hub(); };
- X.close=function(){ clearTimers(); if(root&&root.parentNode) root.parentNode.removeChild(root); X.open=false; document.body.classList.remove('clab-open'); door(); };
+ X.close=function(){ clearTimers(); if(root&&root.parentNode) root.parentNode.removeChild(root); { const h=document.getElementById('clab-hall'); if(h) h.remove(); } X.open=false; document.body.classList.remove('clab-open'); door(); };
  X.hub=()=>hub(); X.tlHome=()=>tlHome(); X.prog=()=>P; X.save=()=>save(); X.LEVELS=LEVELS; X.CARDS=CARDS; X.PICS=PICS; X.trQ=trQ; X.breakQ=breakQ; X.listQ=listQ; X.psQ=psQ; X.groups=()=>{ groups(); return {SHG,MLG}; };
  function door(){ try{ const on=!X.open&&!!D()&&typeof A!=='undefined'&&A&&A.view==='hub'&&document.body.classList.contains('gm-on')&&typeof GM!=='undefined'&&GM&&GM.tab==='home'&&eligible();
    let d=document.getElementById('clab-door');

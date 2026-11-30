@@ -71,6 +71,7 @@ module.exports = async (browser) => {
       if (Object.values(codes).some(c => listText.includes(c))) say('My girls shows a girl\'s code');
       await pg.click('#girlList .row >> text=Tova'); await pg.waitForFunction(() => document.getElementById('h-card').textContent === 'Tova');
       const cardText = await tidy('her card'); await snap('8-card');
+      if (!/Up to\s*(In the middle of|Just finished) (KDS|TL)[\s\S]*Finished/.test(cardText)) say('her card does not show what she is up to first (M. Heinemann 2026-11-30)');
       if (!/Finished[\s\S]*KDS · SHORESH · 1[\s\S]*Not done yet[\s\S]*TL · ORDER · 1[\s\S]*Found hard[\s\S]*Find the shoresh of הָלַךְ[\s\S]*missed twice, then got it/.test(cardText)) say('her card does not show finished, not done yet and found hard in plain words');
       if (cardText.includes(codes.Tova)) say('her card shows her code');
       /* change her profile */
