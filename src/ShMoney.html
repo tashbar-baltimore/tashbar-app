@@ -39,12 +39,16 @@ const item=id=>M.info?(M.info.items||[]).find(x=>x.id===id):null;
 .shm .shk-top>.tlk{flex:none}.shm .shk-top .shk-plaque{min-width:0;flex:0 1 auto;padding-left:16px;padding-right:16px}.shm .shk-top .shk-plaque h1{overflow:hidden;text-overflow:ellipsis}
 .shm .shk-top .tlk-pill{font-size:18px;padding:8px 16px;box-shadow:0 4px 14px rgba(30,27,75,.12)}
 .shm h2.shm-h{margin:6px 4px 0;font-size:clamp(18px,2.2vw,24px);font-weight:900;color:#1E1B4B;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.shm-hero.shm-glass.shk-card{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.12));-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(255,255,255,.65),0 14px 34px rgba(30,27,75,.18);max-width:760px}
+.shm-hero.shm-glass .shm-note{background:rgba(255,251,240,.95);border-radius:10px;padding:3px 9px}
+.shm-goalrow{background:rgba(255,251,240,.95);border-radius:14px;padding:6px 10px;font-weight:700}
+.shm-dollar{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#86EFAC,#16A34A 72%);color:#fff;font:900 50px/1 system-ui,sans-serif;text-shadow:0 2px 2px rgba(0,60,20,.45);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 8px 18px rgba(22,101,52,.3)}
 .shm-hero{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;overflow:hidden}
 .shm-coin{position:relative;width:104px;height:104px;display:grid;place-items:center;font-size:64px}
 .shm-coin img{width:100%;height:100%;object-fit:contain;animation:shm-spin 7s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(180,120,10,.35))}
 .shm-coin span{animation:shm-spin 7s ease-in-out infinite}
 @keyframes shm-spin{0%,100%{transform:rotateY(0) translateY(0)}50%{transform:rotateY(180deg) translateY(-6px)}}
-.shm-hero .tlk-box{font-size:inherit}.shm-hero .shm-big .tlk-box b{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.shm-hero .tlk-box{font-size:inherit}.shm-hero .shm-big .tlk-box b{font-size:clamp(28px,3.6vw,40px);line-height:1.05}
 .shm-hero .shm-line{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
 .shm-hero .shm-side{display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right}
 .shm-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,236,170,.45) 45%,transparent 60%);background-size:300% 100%;animation:shm-shine 9s ease-in-out infinite}
@@ -281,7 +285,7 @@ function tdot(x,y,t){ if(t.jelly) return; if(t.donut){ donut(x,y); return; } if(
   const sz=t.rb?14:12; e.className='sttr'; e.style.width=e.style.height=sz+'px'; e.style.left=(x-sz/2)+'px'; e.style.top=(y-sz/2)+'px';
   if(t.rb){ thue=(thue+9)%360; e.style.background=`hsl(${thue},95%,58%)`; } else { e.style.background='radial-gradient(circle,#FFF7ED,#FDBA74 45%,#F97316 70%,rgba(249,115,22,0))'; }
   document.body.appendChild(e); e.animate([{transform:'scale(1)',opacity:.95},{transform:'scale(.15)',opacity:0}],{duration:t.rb?650:450,easing:'ease-in'}).onfinish=()=>{ e.remove(); TLIVE--; }; }
-function trailMove(x,y){ try{ if(rmo()||!A.st) return; const t=wornTrail(); if(!t){ TL=null; return; }
+function trailMove(x,y){ try{ if(rmo()||!A.st||(typeof window.tlFxOff==='function'&&window.tlFxOff())) return; const t=wornTrail(); if(!t){ TL=null; return; }
   if(!TL||Math.hypot(x-TL.x,y-TL.y)>200){ TL={x:x,y:y}; return; }
   const dx=x-TL.x, dy=y-TL.y, len=Math.hypot(dx,dy); if(len<t.gap) return; const ux=dx/len, uy=dy/len; let dd=len;
   while(dd>=t.gap){ TL.x+=ux*t.gap; TL.y+=uy*t.gap; dd-=t.gap; tdot(TL.x,TL.y,t); } }catch(e){} }
@@ -345,30 +349,28 @@ function openBank(view){ M.bview=view||'main'; mountBank(); load().then(()=>{ if
 function remount(id,draw){ if(isOpen(id)){ M.quiet=id; try{ K.close(id); }finally{ M.quiet=''; } } draw(); }
 function mountBank(){ const v=M.bview;
  remount('bank',()=>K.page({ id:'bank', world:'k', scene:'ycw-k-vault', cls:'shm shm-bank', title:TITLE[v]||'My money', icon:BANK.icon, back:v!=='main', onBack:()=>openBank('main'),
-  right:v==='main'?'':P('money',$(bal())), body:bankBody(), onClose:()=>{ if(M.quiet==='bank') return; M.bview='main'; } })); }
+  right:v==='main'?'':K.cash(), body:bankBody(), onClose:()=>{ if(M.quiet==='bank') return; M.bview='main'; } })); }
 function tile(attrs,icon,name,sub,pill){ return `<button type="button" class="tlk tlk-tile shk-tile" ${attrs}>${icon}<b>${E(name)}</b>${sub?`<small>${sub}</small>`:''}${pill||''}</button>`; }
 function bankBody(){ const v=M.bview; if(v==='story') return storyHTML(); if(v==='statement') return statementHTML(); if(v==='club') return clubHTML(); if(v==='learn') return learnHTML(); return bankMain(); }
 function bankMain(){ const s=sums(), b=bal(), ch=A.st&&A.st.chest, gi=goalItem(), I=M.info, S=ST();
- const coin=K.has('ycw-ui-coin')?K.img('ycw-ui-coin',''):'<span aria-hidden="true">🪙</span>';
+ const coin='<span class="shm-dollar" aria-hidden="true">$</span>';   /* Esti 2026-11-29: a dollar sign, not a coin */
  const chest=ch&&ch.need?`<div class="shm-line">${K.has('ycw-k-chest')?K.img('ycw-k-chest','shk-ic'):'🎁'} Treasure chest ${P('prog',Math.min(ch.days||0,ch.need)+' of '+ch.need+' days this week')}${ch.paid?P('prog','Opened'):''}</div>`:'';
- const hero=`<section class="shk-card shm-hero"><span class="shm-shine" aria-hidden="true"></span><div class="shm-coin">${coin}</div>
+ const hero=`<section class="shk-card shm-hero shm-glass"><span class="shm-shine" aria-hidden="true"></span><div class="shm-coin">${coin}</div>
   <div><div class="shm-big">${BX('money',X().WORDS.money,$(b))}</div><div class="shm-line">${s.today>0?P('money','+'+$(s.today)+' today'):''}${s.week>0?P('money','+'+$(s.week)+' this week'):'<span class="shm-note">Earned by mastering skills.</span>'}</div>${chest}</div>
   <div class="shm-side">${isPayday()?P('now','Payday today')+'<span class="shm-note">Your week’s money is ready to use.</span>':P('money','Payday is Thursday and Friday')}</div></section>`;
  const price=gi?gi.cents/100:0;
  const save=gi?tile(`data-shdoor="store" data-shm="store" data-t="${gi.cat==='real'?'real':'fun'}"`,ic('',gi.emoji||'🎯'),'Save',`My goal: <b>${E(gi.name)}</b>`,`<span class="shm-bar"><i style="width:${pct(b,price)}%"></i></span>`+P(b>=price?'now':'money',b>=price?'You can buy it!':$(Math.min(b,price))+' of '+$(price)))
   :tile('data-shdoor="store" data-shm="store" data-t="fun"',ic('','🎯'),'Save',S.goal?'You have a goal. See how close you are.':'Pick something you want, and watch your money grow toward it.',P('now',S.goal?'See my goal':'Pick a goal'));
  const ow=(S.owned||[]).length, wait=I?(I.orders||[]).filter(o=>o.status==='waiting').length:0;
- return `${hero}<h2 class="shm-h">What can I do with my money?</h2><div class="shk-tiles">
-  ${tile('data-shdoor="store" data-shm="store" data-t="fun"',ic('ycb-ic-store','🛍️'),'Spend','Fun upgrades for the app, or a real prize your rebbe hands you.','')}
-  ${save}
-  ${tile('data-shdoor="store" data-shm="store" data-t="give"',ic('','💝'),'Give','Tzedakah for Tashbar, or a gift to a friend.','')}
-  ${tile('data-shdoor="store" data-shm="store" data-t="canteen"',ic('ycb-ic-canteen','🥪'),'Canteen','Turn Tashbar cash into canteen money for food.','')}</div>
-  <h2 class="shm-h">In the Treasury</h2><div class="shk-tiles">
-  ${tile('data-shm="view" data-v="story"',ic('','📜'),'My money story','Every amount in and out, with the balance after it.','')}
-  ${tile('data-shm="view" data-v="statement"',ic('ycw-ic-bank','🏦'),'Tashbar Bank','My statement and my latest deposit slip.','')}
-  ${tile('data-shm="view" data-v="club"',ic('','🏅'),'$1,000 Club',clubLine(),'')}
-  ${tile('data-shm="view" data-v="learn"',ic('','📚'),'Money lessons','Earning, saving, spending and giving.',learnPill())}
-  ${tile('data-shdoor="store" data-shm="store" data-t="mine"',ic('','🎒'),'Things I bought',ow||wait?[ow?ow+' upgrade'+(ow===1?'':'s'):'',wait?wait+' prize'+(wait===1?'':'s')+' on the way':''].filter(Boolean).join(', '):'Upgrades, prizes and orders.','')}</div>`; }
+ /* THE GLASS LEDGE (Esti 2026-11-29): his money big on glass at the top, the Treasury open behind it, everything to do on the ledge */
+ const T=(attrs,icon,emoji,label,badge)=>({attrs,icon,emoji,label,badge});
+ const tags=[gi?T(`data-shdoor="store" data-shm="store" data-t="${gi.cat==='real'?'real':'fun'}"`,'','🎯','Save',b>=price?P('now','Ready!'):''):T('data-shdoor="store" data-shm="store" data-t="fun"','','🎯','Save',''),
+  T('data-shdoor="store" data-shm="store" data-t="give"','','💝','Give',''), T('data-shdoor="store" data-shm="store" data-t="canteen"','ycb-ic-canteen','🥪','Canteen',''),
+  T('data-shm="view" data-v="story"','','📜','My money story',''), T('data-shm="view" data-v="statement"','ycw-ic-bank','🏦','Tashbar Bank',''),
+  T('data-shm="view" data-v="club"','','🏅','$1,000 Club',''), T('data-shm="view" data-v="learn"','','📚','Money lessons',learnPill()),
+  T('data-shdoor="store" data-shm="store" data-t="mine"','','🎒','Things I bought',wait?P('now',String(wait)):'')];
+ const goal=gi?`<div class="shm-line shm-goalrow">${E(gi.emoji||'🎯')} ${E(gi.name)} <span class="shm-bar"><i style="width:${pct(b,price)}%"></i></span>${P(b>=price?'now':'money',b>=price?'You can buy it!':$(Math.min(b,price))+' of '+$(price))}</div>`:'';
+ return `${hero.replace('</section>',goal+'</section>')}${K.ledge({note:'What can I do with my money?',main:{icon:'ycb-ic-store',emoji:'🛍️',attrs:'data-shdoor="store" data-shm="store" data-t="fun"',sub:'Spend',name:'The Grand Market',pill:P('prog','Fun upgrades and real prizes')},tags})}`; }
 function storyHTML(){ const L=ledger(), all=M.story==='all', s=sums(); let run=bal();
  const rows=L.map(x=>{ const r={x,after:run}; run-=Number(x.amt)||0; return r; }).filter(r=>all||r.x.at>=s.wk0).slice(0,all?60:30);
  const list=rows.map(r=>`<div class="r"><small>${E(dayWord(r.x.at))}</small><span>${E(why(r.x.why))}</span>${P('money',(r.x.amt<0?'−':'+')+usd(r.x.amt))}<em>${$(r.after)}</em></div>`).join('')
@@ -409,7 +411,7 @@ const TABS=[['fun','Fun'],['real','Real prizes'],['canteen','Canteen Cards'],['g
 const SHELVES=[['holiday','🕎 Holiday shop',''],['tap','💥 Tap blasts','Change what happens every time you tap or swipe.'],['trail','🌈 Trails','Something fun follows your mouse or finger.'],['color','🎨 App colors','Color the whole app: home, lessons, everything.'],['bonus','🎁 Bonuses','Extra fun buttons and celebrations.'],['','🏠 Home upgrades','Make your home page your own.']];
 function openStore(tab,from){ if(tab) M.tab=tab; if(!M.tab) M.tab='fun'; M.from=from||''; M.ask=null; M.err='';
  remount('store',()=>K.page({ id:'store', world:'c', scene:'ycw-c-market', cls:'shm shm-store', title:'Store', icon:STORE.icon, back:M.from==='bank', onBack:()=>{ K.close('store'); },
-  right:P('money',$(bal())), body:storeBody(), onClose:how=>{ if(M.quiet==='store') return; M.ask=null; M.payday=false; if(how==='home'&&M.from==='bank'&&isOpen('bank')) K.close('bank'); else if(isOpen('bank')){ K.body('bank',bankBody()); pillSync(); } } }));
+  right:K.cash(), body:storeBody(), onClose:how=>{ if(M.quiet==='store') return; M.ask=null; M.payday=false; if(how==='home'&&M.from==='bank'&&isOpen('bank')) K.close('bank'); else if(isOpen('bank')){ K.body('bank',bankBody()); pillSync(); } } }));
  load(true).then(drawStore); }
 function pillSync(){ document.querySelectorAll('#shk-bank .shk-top .tlk-money,#shk-store .shk-top .tlk-money').forEach(p=>{ p.textContent=$(bal()); }); }
 function drawStore(){ if(!isOpen('store')) return; const el=document.getElementById('shk-store'), sc=el?el.scrollTop:0;

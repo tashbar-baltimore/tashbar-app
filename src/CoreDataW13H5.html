@@ -286,17 +286,21 @@
       pay: 'No *greeting* and no *name*! A letter needs all *five parts*.' },
     learn: [
       { t: 'A letter has *five parts*, top to bottom.', m: { type: 'chant', lines: ['Date on top!', 'Dear: hello!', 'Body in the middle,', 'Closing: goodbye!', 'Then my name!'] },
-        act: X(D[0], { say: 'Put the *five parts* of a letter in order.', how: 'Top to bottom: *date*, greeting, body, closing, *name*.' }) },
-      { t: '*Hello* is the greeting. *Goodbye* is the closing.', act: X(Y[0], { say: 'Match each line to its *part* of the letter.', how: '*Hello* is the greeting. *Goodbye* is the closing.' }) },
-      { t: 'Greeting and closing get a *capital* and a *comma*.', act: X(D[1], { say: 'Written right, or a *mistake*?', how: 'A greeting and a closing need a *capital* and a *comma*.' }) },
+        act: { type: 'label', pic: 'letter', words: { date: 'November 26', greeting: 'Dear Zeidy,', body: 'Thank you for showing us your clock. I loved the gears!', closing: 'With love,', name: 'Naftali' },
+          spots: [{ at: 'date', tell: 'The date tells when you wrote it.' }, { at: 'greeting', tell: 'The greeting says hello. A comma comes after the name.' },
+            { at: 'body', tell: 'The body is the middle. It says why you write.' }, { at: 'closing', tell: 'The closing says goodbye.' }, { at: 'name', tell: 'The name comes last. Now Zeidy knows who wrote it!' }],
+          say: 'Label the *five parts* of Naftali’s letter.', how: 'Read each line. *Dear* says hello. Goodbye comes just before the *name*. Tap a label, then its number.' } },
+      { t: 'The *body* is the middle. It tells *why* you write.', act: X(Y[1], { q: 'Naftali’s club writes to Mr. Benhamou.', say: 'Which line tells *why* they write?', how: 'Hello and goodbye are not the body. Find the *reason*.' }) },
+      { t: 'A *greeting* and a *closing*: capital first, *comma* last.', act: { type: 'dictation', hear: 'Dear Uncle Moshe,', w: ['Dear', 'Uncle', 'Moshe,'], extra: ['dear', 'Moshe.'],
+        say: 'Hear it, then build the *greeting*.', how: 'Check the *first letter*. Check the mark after the name.' } },
       { who: { q: 'Yossi and Dovid end their letters to Rabbi Feld. Whose *closing* is right?', o: [['Yossi', 'your student.'], ['Dovid', 'Your student,']], a: 1,
         why: 'Yossi forgot the *capital* and the *comma*.' } }],
     play: [
-      { type: 'evidence', q: 'Avi’s letter to Rabbi Feld.', p: ['November 26', 'Dear Rabbi Feld,', 'Thank you for the trip.', 'your student.', 'Avi'], a: 3, mis: true,
+      { type: 'evidence', q: 'Avi’s letter to Rabbi Gold.', p: ['November 26', 'dear Rabbi Gold,', 'Thank you for the trip.', 'Your student,', 'Avi'], a: 1, mis: true,
         look: 'the line written wrong', say: 'Tap the line with a *mistake*.', how: 'Check the greeting and the closing: a *capital* and a *comma*.' },
-      X(Y[4], { say: '*Greeting*, *body*, or *closing*?', how: 'Hello is the greeting. Goodbye is the closing. The *middle* is the body.' }),
-      X(Y[2], { say: 'Build the *end* of Avi’s letter.', how: 'Body first, then the *closing*, then the *name*.' }),
-      X(Y[3], { say: 'Challenge! Pick the *closing*.', how: 'The closing says goodbye, just *before your name*.' })],
+      X(Y[4], { cards: [['Dear Chaim,', 0], ['We will fill it every week.', 1], ['Your friend,', 2], ['Dear Mr. Toledano,', 0]], say: '*Greeting*, *body*, or *closing*?', how: 'Hello is the greeting. Goodbye is the closing. The *middle* is the body.' }),
+      X(Y[2], { w: ['Thank you for the seeds.', 'Your grandson,', 'Avi'], extra: ['Dear Abba,'], say: 'Build the *end* of Avi’s letter to Zeidy.', how: 'Body first, then the *closing*, then the *name*.' }),
+      X(Y[3], { t: 'Dear Uncle Moshe, Thank you for the book. ___ Dovid', o: ['Your friend,', 'your friend,', 'Your friend.'], a: 'Your friend,', say: 'Pick the *closing* written right.', how: 'A closing needs a *capital* and a *comma*.' })],
     done: 'Date, *greeting*, body, *closing*, name: all five!' }; });
 
   NL('WRIT.RES.L03.01', function (D, Y) { return {

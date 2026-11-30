@@ -25,7 +25,7 @@ module.exports.page = async function (pg, map) {
       const h = home(); o.shown = !!h;
       if (h) {
         const btns = [...h.querySelectorAll('button')]; o.allKit = btns.every(b => b.classList.contains('tlk'));
-        o.money = h.querySelectorAll('.sh-top .tlk-money').length; o.out = h.querySelectorAll('[data-gm="pfout"]').length; o.tour = h.querySelectorAll('[data-gm="pftour"]').length;
+        o.money = h.querySelectorAll('.sh-top .sh-me .tlk-money').length; o.out = h.querySelectorAll('[data-gm="pfout"]').length; o.tour = h.querySelectorAll('[data-gm="pftour"]').length;
         const tiles = [...h.querySelectorAll('.shk-tile')]; o.first = tiles[0] && tiles[0].getAttribute('data-shgo'); o.nowPill = !!(tiles[0] && /Do this now|Done for today/.test(tiles[0].textContent));
         o.nows = h.querySelectorAll('.sh-now').length; o.city = h.querySelectorAll('[data-shgo="city"]').length; o.tiles = tiles.length;
         const need = { bank: 'store', trophies: 'profile', profile: 'profile' }; o.doors = Object.keys(need).every(k => { const t = h.querySelector(`[data-shgo="${k}"]`); return t && t.getAttribute('data-shdoor') === need[k]; });
@@ -43,6 +43,11 @@ module.exports.page = async function (pg, map) {
       if (o.bankNew) { SHK.closeAll(); document.querySelectorAll('.shk-fly').forEach(f => f.remove()); }
       document.querySelectorAll('.shk-fly').forEach(f => f.click()); await sleep(400);
       await goHome(); o.backHome = !!home();
+      /* a lesson he leaves (or finishes) lands back on the Great Terrace, never the old map home (docs/SHELL-AND-LESSONS.md, the way out) */
+      const lid = Object.keys(BANK_ALL).find(id => /^MATH\./.test(id) && BANK_ALL[id].name);
+      if (lid) { GM.tab = 'map'; GM.sig = ''; try { startMission('MATH', lid, 'skill'); } catch (e) {} await sleep(300); o.inLesson = A.view === 'play'; { const pf = document.getElementById('pf-cf'); if (pf) pf.remove(); }
+        { const q = document.createElement('button'); q.setAttribute('data-act', 'quit-yes'); q.style.display = 'none'; document.body.appendChild(q); q.click(); q.remove(); } await sleep(200); SH_SYNC();
+        o.landTab = GM.tab; o.landHome = !!home(); o.landFly = !!document.querySelector('.shk-fly'); document.querySelectorAll('.shk-fly').forEach(f => f.remove()); }
     } finally {
       SHK.closeAll(); TL_MAP.grade = keep.grade; A.st.id = keep.id; window.SH_LIVE = keep.live; GM.tab = keep.tab || 'home'; document.querySelectorAll('.shk-fly').forEach(f => f.remove());
       window.SH_LIVE = 'off'; try { render(); } catch (e) {} SH_SYNC(); o.leftOver = !!home(); window.SH_LIVE = keep.live; window.TL_MAP = map0; try { render(); } catch (e) {}
@@ -61,6 +66,7 @@ module.exports.page = async function (pg, map) {
     chk(o.hiddenForReal && o.hiddenK1 && o.hiddenLock, 'with the switch on test only TEST- boys see it; never grade 1; never during a class lock');
     chk(o.cityOpen && o.cityHouse === 1 && o.cityKit && (o.cityTiles || []).includes('store') && (o.cityTiles || []).includes('canteen') && o.cityClosed, 'the Golden City page: a tile per city place (Store, Canteen, ...), one house that brings him home');
     chk((o.bankTab === 'money' || o.bankNew) && o.bankHidesHome && o.backHome, "My money opens (today's money page, or the rebuilt Treasury), and the home comes back when he goes home");
+    chk(!o.inLesson || (o.landTab === 'home' && o.landHome && o.landFly), 'leaving a lesson lands on the Great Terrace with a short flight, not the old map');
     chk(!o.leftOver, 'the page is restored afterwards');
   }
   if (!fails.length) oks.push('new shell home: the Great Terrace for every boy grade 2 and up: one "Do this now" first, kingdom tiles with their class-lock doors, the Golden City page, kit buttons only; hidden for K-1 and during a class lock (and for non-TEST boys when the switch is on test); stand-ins open today\'s screens');

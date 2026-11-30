@@ -2,14 +2,16 @@
 
 Every session runs the same master prompt (`PROMPTS.md`, "Master prompt") and takes the first OPEN seat here, top to bottom.
 **Lock a seat instantly:** `git commit --allow-empty -m "seat <seat> <your session link>"` on top of `origin/main`, then `git push origin HEAD:refs/heads/claude/seat-<seat>`. A rejected push means the seat is taken: try the next one. The lock branch IS the claim: no pull request. Only the coordinator edits this file (from the lock branches, every 3 hours).
-A seat whose lock and work branches have had no commit for 3 hours is stale: take it over with an empty "takeover <your session link>" commit pushed to its `claude/seat-<seat>` branch.
+A seat whose lock and work branches have had no commit for 90 minutes (master prompt 4.3) is stale: take it over with an empty "takeover <your session link>" commit pushed to its `claude/seat-<seat>` branch.
+**Samples for the HoS** (version 4.3, HoS 2026-11-30): every pass the coordinator plays 3 newly live lessons as a made-up boy and puts their screens, with a few plain lines, in docs/samples/<date>/ in its pull request. Nothing waits for them.
 BUILDER seats are unlimited: a session that finds no free seat above is a builder (no seat lock needed; it locks rows on BOARD.md).
 
 | Seat | Role | Status | Owner (session link) | Last update (UTC) | Notes |
 |---|---|---|---|---|---|
-| coordinator | COORDINATOR | OPEN | | | One only. Board, stale work, quality look, 3-5 line report to the HoS. |
-| art-desk | ART DESK | TAKEN | https://claude.ai/code/session_01AAtYyp9c99qttfgRvMsPHe | 2026-11-29 | Needs Gmail on its account. Sends picture orders from docs/art-orders/QUEUE.md, checks replies hourly. |
-| kit-1 | KIT BUILDER | OPEN | | | New activity kinds from KIT-WISHLIST.md, top line first; lock a line with the branch claude/kit-<kind>. |
-| kit-2 | KIT BUILDER | OPEN | | | Same list; lock a wishlist line with the branch claude/kit-<kind>. |
-| kit-3 | KIT BUILDER | OPEN | | | Same list. |
-| kit-4 | KIT BUILDER | OPEN | | | Same list. |
+| coordinator | COORDINATOR | TAKEN | https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw | 2026-11-30 13:42 | Pass 10: stuck pull requests checked 13:43 (none past 90 minutes; #884 went live 13:11 after the coordinator merged main into it), board, roles, patterns, HoS questions, 3 sample lessons (docs/samples/2026-11-30d/), 3-5 line report to the HoS. |
+| quality-lead | QUALITY LEAD (master prompt 4.4, D5) | TAKEN | https://claude.ai/code/session_01BjtXCQEoEMXejxJBxThrMg | 2026-11-30 14:00 | HoS 2026-11-30: "be in charge of making sure this doesn't happen ... the highest quality". Plays 5 new lessons every 2-3 hours, sends back routine or shallow work ("Quality: <row>" issues), watches for new routines. |
+| art-desk | ART DESK | TAKEN | https://claude.ai/code/session_01AAtYyp9c99qttfgRvMsPHe | 2026-11-29 21:08 | Needs Gmail on its account. Version 4.3 makes pictures required: expect many more orders in docs/art-orders/QUEUE.md. |
+| kit-1 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 13:40 | Taken over 13:40 (session_01JPKZXF quiet since 04:07) by the builder who finished G5-READ.LIT. Now longdiv (KIT-WISHLIST 26; lock claude/kit-longdiv 13:40). |
+| kit-2 | KIT BUILDER | OPEN | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 04:49 | STALE as a kit seat (seat lock quiet since 04:49; no kit work of its own open): its owner now builds row G3-MATH.OPS. Protractor (#881, done under kit-2's name by session_01F5TiU3) is live since 10:50. Every KIT-WISHLIST line is now live or held (share: kit-3, longdiv: kit-1): a new seat holder takes the next new line a builder adds, or helps a stuck kit pull request. |
+| kit-3 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01Ub8m77u8ywVxpNp9axsw2z | 2026-11-30 12:32 | Taken over 12:01 (session_018i8rBw quiet since 06:38). write math mode (#899, KIT-WISHLIST 24) is live since 13:12. Now share (KIT-WISHLIST 25; lock claude/kit-share 12:32, no work branch pushed yet). |
+| kit-4 | KIT BUILDER | OPEN | https://claude.ai/code/session_01TScHB4vrjjV8VuRNN2QCor | 2026-11-30 02:14 | STALE as a kit seat (seat lock quiet since 02:14): partition (#798) is live since 10:18; its owner finished row G4-LANG.MECH (#902, live 13:12). Nothing of its own open: carry on with the next free KIT-WISHLIST line (none free now; see kit-2). |

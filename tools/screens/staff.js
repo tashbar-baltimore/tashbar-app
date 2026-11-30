@@ -1,0 +1,76 @@
+/* Staff screens on the REAL server code over a MADE-UP school (made-up teacher, made-up boys named "Made-up ...").
+   Run: node tools/screens/staff.js OUT TAG [head|teacher] [steps]
+   Steps (comma list, default all): home, today, yc, assign, pick, bkt, acc, settings.
+   Saves OUT/TAG-<step>-cb.png (1366x768) and -ph.png (390x844). Nothing here is part of the app.
+   Same made-up school as tests/lib/classesbucket.js: the server runs in node (server/runtime.js); the page's google.script.run calls it. */
+const path = require('path'), fs = require('fs'), vm = require('vm');
+const ROOT = path.join(__dirname, '..', '..');
+const { createRuntime } = require(path.join(ROOT, 'server', 'runtime.js'));
+const B = require(path.join(ROOT, 'tests', 'lib', 'build.js'));
+const { chromium } = require('playwright');
+const [OUT = '/tmp/staffshots', TAG = 'now', WHO = 'teacher', STEPS = 'home,today,yc,assign,pick,bkt,acc,settings'] = process.argv.slice(2);
+fs.mkdirSync(OUT, { recursive: true });
+
+function school() {
+  const BOOK = 'SELFTEST_STAFFSHOTS', store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
+  const rt = createRuntime({ store }); if (rt.loadErrors.length) throw new Error('server: ' + rt.loadErrors.join('; '));
+  const call = (fn, ...a) => rt.call(fn, a);
+  const TABLES = JSON.parse(vm.runInContext('JSON.stringify(TABLES)', rt.ctx)), bk = store.books[BOOK] = { tabs: {}, order: [] };
+  TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
+  call('msBootstrap');
+  const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
+  const names = ['Avi', 'Baruch', 'Chaim', 'Dovid', 'Eli', 'Fishel', 'Gedalya', 'Hillel', 'Yitzy', 'Moshe', 'Nachum', 'Shmuel'];
+  const boys = names.map((n, i) => ['MADEUP' + String(i + 1).padStart(2, '0'), 'Made-up ' + n, String(8100 + i), 'grade ' + (3 + (i % 4))]);
+  const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'ss' + i; row[6] = H('ss' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
+  const day = 864e5, m = d => ({ m: true, at: Date.now() - d * day, first: true, stars: 3 }), SK = [['MATH.OPS.L05.03', 'MATH.OPS.L05.04', 'READ.VOC.L05.06'], ['MATH.OPS.L05.03'], ['READ.VOC.L05.06', 'MATH.OPS.L05.04']];
+  boys.forEach((b, i) => { const sk = {}; (SK[i] || []).forEach((id, j) => sk[id] = m(j + 1)); bk.tabs.MS_State.rows.push([b[0], JSON.stringify({ id: b[0], skills: sk }), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
+  const tok = (t, id, name, role) => vm.runInContext("CacheService.getScriptCache().put('ms_tok_" + t + "', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'" + id + "',name:'" + name + "',role:'" + role + "'}}), 600000)", rt.ctx);
+  tok('st-head', 'STH', 'Made-up Head', 'head'); tok('st-t1', 'STT1', 'Made-up Teacher', 'teacher');
+  /* levels: Math 3/4/5 and Reading 3/4 so the level groups and "lessons at their level" have something to show */
+  boys.forEach((b, i) => { try { call('sgLevel', 'st-head', b[0], 'MATH', 3 + (i % 3)); call('sgLevel', 'st-head', b[0], 'READ', 3 + (i % 2)); } catch (e) {} });
+  const A = call('crSaveClass', 'st-t1', { name: 'Made-up Math 4', subject: 'Math', sids: boys.slice(0, 6).map(b => b[0]) })[0];
+  call('crSaveClass', 'st-t1', { name: 'Made-up Reading', subject: 'Reading', sids: boys.slice(6, 8).map(b => b[0]) });
+  try { call('ycSetPeriod', 'st-t1', A.id, 'T1'); } catch (e) {}
+  return { rt, call };
+}
+
+(async () => {
+  const S = school(); const token = WHO === 'head' ? 'st-head' : 'st-t1';
+  const page = B.staff().page; if (!page) throw new Error('staff page did not build');
+  const browser = await chromium.launch();
+  for (const [w, h, sfx] of [[1366, 768, 'cb'], [390, 844, 'ph']]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    await ctx.addInitScript(t => { try { sessionStorage.setItem('tl-session', JSON.stringify({ role: 'staff', sid: null, at: Date.now(), token: t })); } catch (e) {} }, token);
+    await ctx.addInitScript(() => {
+      const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
+        return (...a) => { window.__srv(k, JSON.stringify(a)).then(r => { const x = JSON.parse(r); if (x.e) { nof && nof(new Error(x.e)); } else okf && okf(x.v); }); }; } });
+      window.google = { script: { run: chain(null, null), host: { close() {}, setHeight() {} } } };
+    });
+    const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(String(e)));
+    await pg.exposeFunction('__srv', (fn, a) => { try { const v = S.rt.call(fn, JSON.parse(a)); return JSON.stringify({ v: v === undefined ? null : v }); } catch (e) { return JSON.stringify({ e: String(e && e.message || e) }); } });
+    await pg.route('**/*', r => { const u = r.request().url(); if (u === 'http://app.test/') return r.fulfill({ contentType: 'text/html', body: page }); if (/\/vendor\//.test(u)) return r.fulfill({ body: '' }); return r.abort(); });
+    await pg.goto('http://app.test/'); await pg.waitForTimeout(5000);
+    /* STAFFKIT=file.js: a look to try, run in the page after it opens (pictures only; nothing in the app changes) */
+    if (process.env.STAFFKIT) { await pg.evaluate(fs.readFileSync(process.env.STAFFKIT, 'utf8')); await pg.waitForTimeout(600); }
+    const dump = async () => { if (process.env.DUMP) console.log(await pg.evaluate(() => [...document.querySelectorAll('button,a,[role=button],select,input')].filter(e => e.offsetParent).map(e => e.tagName + '.' + String(e.className).slice(0, 40) + ' [' + [...e.attributes].filter(a => /^data-/.test(a.name)).map(a => a.name + '=' + a.value).join(' ') + '] ' + (e.textContent || e.value || e.placeholder || '').trim().slice(0, 30)).join('\n'))); };
+    const shot = async n => { await pg.waitForTimeout(700); if (process.env.STAFFKIT) { await pg.evaluate(fs.readFileSync(process.env.STAFFKIT, 'utf8')); await pg.waitForTimeout(300); } await dump(); await pg.screenshot({ path: path.join(OUT, TAG + '-' + n + '-' + sfx + '.png'), fullPage: false }); console.log('saved', n, sfx); };
+    const click = async sel => { const ok = await pg.evaluate(s => { const b = document.querySelector(s); if (!b) return false; b.click(); return true; }, sel); if (!ok) console.log('  (not found: ' + sel + ')'); await pg.waitForTimeout(900); return ok; };
+    const steps = STEPS.split(',');
+    if (steps.includes('home')) await shot('home');
+    for (const a of ['students','today','curriculum','reports','school']) if (steps.includes(a)) { await click('#sh-top [data-sh=area][data-v=' + a + ']'); await pg.waitForTimeout(1500); await shot(a); await pg.evaluate(() => window.scrollTo(0, 900)); await shot(a + '-2'); await pg.evaluate(() => window.scrollTo(0, 0)); }
+    if (steps.includes('famall')) { await click('#sh-top [data-sh=area][data-v=school]'); await pg.waitForTimeout(800); await click('[data-sh=do][data-k=famall]'); await shot('famall'); await pg.evaluate(() => { const d = document.getElementById('sh-dlg'); if (d) d.remove(); }); }
+    if (steps.some(s => ['yc', 'assign', 'pick', 'bkt', 'acc', 'settings'].includes(s))) await click('#sh-top [data-sh=area][data-v=today]');
+    if (steps.some(s => ['yc', 'assign', 'pick', 'bkt', 'acc', 'settings'].includes(s))) {
+      await click('[data-sh=do][data-k=yc]') || await click('[data-yc=open]'); await pg.waitForTimeout(1500);
+      if (steps.includes('yc')) { await shot('yc'); await pg.evaluate(() => { const d = document.querySelector('aside.drawer'); if (d) d.scrollTop = 99999; }); await shot('yc-end'); await pg.evaluate(() => { const d = document.querySelector('aside.drawer'); if (d) d.scrollTop = 0; }); }
+      if (steps.includes('assign')) { await click('[data-yc=assign]'); await pg.waitForTimeout(1200); await shot('assign'); await click('[data-yc=cancel]'); }
+      if (steps.includes('bkt')) { await click('[data-yc=bkt]'); await pg.waitForTimeout(1500); await click('[data-yc=bgrp]'); await shot('bkt'); await click('[data-yc=cancel]'); }
+      if (steps.includes('acc')) { await click('[data-yc=acc]'); await pg.waitForTimeout(1200); await shot('acc'); await click('[data-yc=newrule]'); await shot('rule'); await click('[data-yc=backacc]'); await click('[data-yc=cancel]'); }
+      if (steps.includes('settings') && WHO === 'head') { await click('[data-yc=settings]'); await shot('settings'); await click('[data-yc=cancel]'); }
+      if (steps.includes('pick')) { await click('[data-yc=pickboys]'); await pg.waitForTimeout(2500); await shot('pick'); }
+    }
+    errs.forEach(e => console.log('PAGE ERROR', e));
+    await ctx.close();
+  }
+  await browser.close();
+})().catch(e => { console.error(e); process.exit(1); });

@@ -55,7 +55,7 @@ Inside a lesson:
 - `judge`: judging screens ("Who's right?" plus mistake activities with `mis:true`) are at most 1.
 - `kinds2`: no Try it kind twice.
 - `sortmatch`: sort and match together are at most 1 screen.
-- `make`: at least 2 making screens (blocks, count, hop, tenframe, tiles, trace, combine, dictation, map, order, parts, storymap, timeline, or new kit kinds).
+- `make`: at least 2 making screens (blocks, count, hop, tenframe, tiles, trace, combine, dictation, map, order, organizer, parts, storymap, timeline, label, graph, fbar, write, area, sequence, clock, coins, polygon, numberline, ruler, partition, protractor, longdiv, or new kit kinds).
 - `visual`: at least one learn card with a picture model or a model he works with.
 
 Across the unit (its Round 2 lessons in lesson order):
@@ -67,10 +67,23 @@ Across the unit (its Round 2 lessons in lesson order):
 
 **The side-by-side test** (a person, not the gate): put one screen from each lesson of the unit side by side. If a boy would feel a pattern by lesson 5, redesign.
 
+### 6b. Screen layout: what a boy sees on every screen (HoS 2026-11-29, binding)
+HoS: "Every time I look at a page, I'm not going to wonder, what do they want from me here? What am I supposed to be doing?" The player draws every screen the same way (`src/OneBite.html`, "the screen"); the lesson data must feed it well. Samples: `docs/screens/layout-samples/v4-*` and the real screens in the pull request.
+- **READ panel** (left on a Chromebook, on top on a phone): the picture, the **story** and the **question**. Put the story in `story:` (or in `q:` when it is 4+ words; a short `q:` such as `368 + 254` stays with the work) and what he must find in `find:` ("How many rolls are left?"). Nothing else goes here. If an activity has nothing to read, the work gets the whole screen.
+- **The orange NOW strip** sits on the work and is the ONE instruction on the screen. It is the activity's `say:`. Rules (the gate checks `nowline`): one thing to do, **starts with an action word** (Tap, Put, Write, Build, Drag, Shade, Label ...), 12 words or fewer, **never a question**, uses the story's own words ("Put 163 on *sold*.", not "Pick each step."). It is read aloud by itself for K–3.
+- **Help fades (I do, we do, you do):** `how:` is a list of short steps (an array, or sentences). Learn cards and the first Try it show every line; the second Try it shows only the first line; from the third, none. "Show me" opens one more line per tap, and a slip opens one. So: **line 1 must help on its own**; **no line may give the answer** (show the way, not the number).
+- **The hand and the orange glow** point at the right piece or place. They show the answer, so they appear only on learn cards (he watches the move) and, in Try it, only as the rescue after two slips. "Show me" opens the next `how:` line, never the answer. Check questions have none.
+- **After a slip** the strip turns yellow with the kit's reason. Write slips (`msg`, the kit's feedback) as: what he did, why it is not right, using the story's words. One or two short sentences.
+- **One highlight color:** orange = "your move" (the strip, the piece, the place). In text, mark key words with `*key word*` (bold), at most 1–3 per screen.
+- **Text size:** never write a label or tag a boy must read in tiny print; the player sets the sizes. Keep sentences 10 words or fewer.
+- **Do not** repeat the instruction in a second place (a question in `q:` that says the same as `say:`, a step list in the story). One instruction, one place.
+
+- **nowline** (screen layout, 6b): every activity's `say:` starts with an action word and is not a question.
+
 ### 7. Process
 1. Plan the unit in `plans/<row>.md`, and have a fresh reviewer check the plan.
-2. Build 3–5 lessons per pull request.
-3. A fresh reviewer scores 11 points (PROMPTS.md), all 4 or 5.
+2. Build 3–5 lessons per pull request, in your unit's own file `src/U_<row>.html` (template `UNIT-FILE-TEMPLATE.html`; never a shared data file or pack).
+3. A fresh reviewer scores 11 points (PROMPTS.md): no wrong answer, nothing below 3 (CLAUDE.md ship rule, HoS 2026-11-29). 3s are listed in the PR, not held.
 4. Look as a boy at both sizes, plus the side-by-side test.
 5. Ship.
 
@@ -131,7 +144,7 @@ For a new-shape lesson (has `hook`, `learn`, `play`), the build fails unless:
 - **hook**: a kind from the list, a short line (`t`, 12 words or fewer per sentence), a question with 2–4 guesses, and a `pay` line.
 - **learn**: 2–5 cards; at least half hands-on (`act` or `who`); every card has a key word (`*word*`); every sentence 10 words or fewer; exactly one `who` card.
 - **play**: 3–5 activities, 3+ kinds, no kind twice in a row, one mistake activity (`mis:true` or a mistake bin) in the first 3, no digit-typing tiles, every activity has a `say` of 12 words or fewer and a `how`.
-- **band**: song or move (K1, B23) · 2+ "tap the reason" (E45) · teach-it-back (M68).
+- **band**: song or move (K1, B23; Round 1 shape only: Round 2 lessons need none, master prompt 4.3 A8) · 2+ "tap the reason" (E45) · teach-it-back (M68).
 - **hook variety** (see above). **No word "bite".**
 - Old-shape lessons are checked by the old rules; `tests/quality-baseline.json` can still only shrink.
 

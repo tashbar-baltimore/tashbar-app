@@ -15,6 +15,9 @@ cfg = {'headers': [
   {'glob': '/parts/*.js', 'headers': {'Cache-Control': 'public, max-age=31536000, immutable'}},
   {'glob': '/parts/manifest.json', 'headers': {'Cache-Control': 'no-cache'}},
   {'glob': '/index.html', 'headers': {'Cache-Control': 'no-cache'}},
+  # Esti 2026-11-30 ("some of the Chromebooks are not upgrading"): boys open "/", not "/index.html", and "/" was served with
+  # Firebase's default max-age=3600, so a Chromebook kept the old page for up to an hour after every publish.
+  {'glob': '/', 'headers': {'Cache-Control': 'no-cache'}},
   {'glob': '/boot.js', 'headers': {'Cache-Control': 'no-cache'}},
   {'glob': '/tools.json', 'headers': {'Cache-Control': 'no-cache'}},
   {'glob': '/sw.js', 'headers': {'Cache-Control': 'no-cache'}},

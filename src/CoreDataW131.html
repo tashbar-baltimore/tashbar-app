@@ -28,9 +28,9 @@
     {t:'write', q:'Your turn. Use POW. Pick an idea you know a lot about. Write 3 notes. Then write one sentence that says more.', min:0, checks:['P: I picked something I know a lot about.','O: I wrote 3 short notes.','W: I wrote a sentence that says more.'], h:'Pick first. Notes are a few words. Then turn one note into a sentence.'}
   ],
   check:[
-    {q:'Yossi helps in Zeidy’s bakery every week, but he picked “the moon”. He knows only a little about it. Which POW step went wrong?', o:['Pick my idea','Organize my notes','Write and say more'], h:'Which step is about choosing what to write about?'},
-    {q:'Dovid’s note: “On Shabbos we eat lunch at the big table with all my cousins.” What is it?', o:['too long for a note','a good note','not about his idea'], h:'A note is just a few words. Is it a few words, or a whole long sentence?'},
-    {q:'Dovid’s note: big sukkah. Dovid writes: “We have a sukkah.” What did he do?', o:['He did not say more','He said more','He wrote a note'], h:'Says more: the reader can see what, where or how. Can you see it?'}
+    {q:'Yossi helps in Zeidy’s bakery every week, but he picked “the moon”. He knows only a little about it. Which POW step went wrong?', o:['Pick my idea','Organize my notes','Write and say more'], h:'P: pick my idea. O: organize my notes. W: write. What was Yossi doing when it went wrong?'},
+    {q:'Dovid’s idea is Shabbos lunch. His note: “On Shabbos we eat lunch at the big table with all my cousins.” What is it?', o:['too long for a note','a good note','not about his idea'], h:'Think of a good note. How many words does it have?'},
+    {q:'Dovid’s note: big sukkah. Dovid writes: “We have a sukkah.” What did he do?', o:['He did not say more','He said more','He wrote a note'], h:'Can you picture more than the note told you?'}
   ],
   re:[
     {how:'A new way: POW is like going on a trip. Pick where to go. Pack your bag. Then go!', q:'In POW, packing your bag is like…', o:['Organize my notes','Pick my idea','Write and say more']},
@@ -90,9 +90,9 @@
     {t:'write', q:'Your turn. Here is a topic: “Erev Shabbos is busy at my house.” Write 3 details that belong. Then check: does every one fit?', min:0, checks:['Every detail tells how Erev Shabbos is busy.','I did not add a detail that wanders off.','I read it again after I wrote it.'], h:'For each detail, ask: does it show Erev Shabbos is busy?'}
   ],
   check:[
-    {q:'Topic: The shul is ready for Simchas Torah. Detail: “The shul has a brown door.” Keep it or cut it?', o:['Cut it: it does not fit the topic','Keep it: it fits the topic','Keep it: it is about the shul'], h:'It is about the shul. But does it show the shul is ready?'},
-    {q:'Topic: Dovid helps Naftali’s Zeidy in the workshop. Detail: “Dovid’s shoes are new.” Keep it or cut it?', o:['Cut it: it does not fit the topic','Keep it: it fits the topic','Keep it: it is about Dovid'], h:'It is about Dovid. But does it tell how he helps Zeidy?'},
-    {q:'Topic: Chaim gets ready for shul. Detail: “Chaim puts his siddur in his bag.” Keep it or cut it?', o:['Keep it: it fits the topic','Cut it: it does not fit the topic','Cut it: it is about a bag'], h:'Does it show Chaim getting ready for shul?'}
+    {q:'Topic: The shul is ready for Simchas Torah. Detail: “The shul has a brown door.” Keep it or cut it?', o:['Cut it: it does not fit the topic','Keep it: it is about the shul','Cut it: the sentence is too short'], h:'It is about the shul. But does it show the shul is ready?'},
+    {q:'Topic: Dovid helps Naftali’s Zeidy in the workshop. Detail: “Dovid’s shoes are new.” Keep it or cut it?', o:['Cut it: it does not fit the topic','Keep it: it is about Dovid','Cut it: it names Dovid'], h:'It is about Dovid. But does it tell how he helps Zeidy?'},
+    {q:'Topic: Chaim gets ready for shul. Detail: “Chaim puts his siddur in his bag.” Keep it or cut it?', o:['Keep it: it fits the topic','Cut it: it does not fit the topic','Keep it: it is a long sentence'], h:'Does it show Chaim getting ready for shul?'}
   ],
   re:[
     {how:'A new way: the topic sentence is a target. Each detail is an arrow. Cut the arrow that misses.', q:'Target: the club’s Sunday trip to the park. Which arrow misses?', o:['Naftali’s math test','They fed the ducks','They walked by the river']},
@@ -164,7 +164,7 @@
   };
 
   var HOWTO = {
-  'WRIT.ESSAY.L03.01':{s:'Say POW: Pick, Organize, Write.\nP: pick something you know a lot about.\nO: notes are just a few words.\nW: turn a note into a sentence and say more.'},
+  'WRIT.ESSAY.L03.01':{s:'Say the three POW steps: Pick, Organize, Write.\nRead the question again, slowly.\nThink: what does a good writer do here?'},
   'WRIT.PARA.L03.04':{s:'Read all the details.\nAsk: what are they all about?\nOne detail is too small.\nA topic sentence tells. It is not a question.'},
   'WRIT.PARA.L03.05':{s:'Read the topic sentence.\nTest each detail: does it fit?\nSame boy, wrong idea? Cut it.\nRead it again after you cut.'},
   'WRIT.PARA.L03.06':{s:'Closing words: That is why, In the end, Now you know.\nSay the big idea in NEW words.\nNo copying the topic sentence.\nNo new details at the end.'}
@@ -294,28 +294,21 @@
      NL(id, f): f gets the old do and your lists (good activities are kept) and returns hook, learn, play and done. X(a, o) copies a with changes. */
   function X(a, o) { if (!a) throw new Error('W13 new lesson: missing activity'); return Object.assign({}, a, o || {}); }
   function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; var n = f(b.do, b.your);
-    b.hook = n.hook; b.learn = n.learn; b.play = n.play; b.done = n.done; if (n.one && b.board) b.board.one = n.one; delete b.do; delete b.your; delete b.ready; }
+    b.hook = n.hook; b.learn = n.learn; b.play = n.play; b.done = n.done; if (n.style) b.style = n.style; if (n.today) b.today = n.today; if (n.one && b.board) b.board.one = n.one; delete b.do; delete b.your; delete b.ready; }
 
-  NL('WRIT.ESSAY.L03.01', function (D, Y) { return {
-    hook: { kind: 'story', pic: '😕', t: 'Dovid must write about Shabbos lunch. He writes one line. Then he is *stuck*.',
-      q: 'Why did Dovid get stuck?', o: ['He had no plan', 'His pencil broke', 'Lunch was too short'],
-      pay: 'He had *no plan*! *POW* gives every writer a plan.' },
+  /* ROUND 2 (HoS 2026-11-29; plan: docs/lesson-redesign/plans/G2-WRIT.ESSAY.md). */
+  NL('WRIT.ESSAY.L03.01', function () { return {
+    style: 'build', today: 'Plan your writing with POW',
+    hook: { kind: 'story', pic: '📝', t: 'Rabbi Feld’s class is making a book, “Our Street.” Avi must write one page. He looks at the blank paper.', q: 'What should Avi do first?', pay: 'Make a *plan*! Writers plan with *POW*: Pick, Organize, Write.' },
     learn: [
-      { t: '*P*: Pick my idea. Pick what you *know a lot* about.', act: X(Y[1], { q: 'Avi knows maps. He knows Saba’s stories about Morocco.', say: 'Pick my idea: what does Avi *know a lot* about?', how: 'A good idea is something you *know well*. Avi knows maps.' }) },
-      { t: '*O*: Organize my notes. A *note* is a few words.', act: X(D[1], { cards: [['old blue sofa', 0], ['old wall clock', 0], ['The clubhouse is in the garage and it has a sofa.', 1], ['I like pizza.', 1]], say: 'Good *note*, or a mistake?', how: 'A note is a *few words* about the idea. Long or off topic is a mistake.' }) },
-      { t: '*W*: Write and *say more*. Clap the three steps!', m: { type: 'chant', lines: ['P! Pick my idea!', 'O! Organize my notes!', 'W! Write and say more!', 'That is POW power!'] },
-        act: X(Y[4], { q: 'Which one says more?', say: 'Tap the sentence that *says more*.', how: '*Says more*: you can see what, where or how.' }) },
-      { who: { q: 'The note says *snow boots*. Who wrote a sentence that *says more*?', o: [['Shmuli', 'I have boots.'], ['Eli', 'My warm snow boots keep my feet dry.']], a: 1,
-        why: 'Shmuli? He did not say more. Eli lets you *see* the boots.' } }],
+      { t: '*P*: Pick my idea. The *bigger* pile is your pick.', act: { type: 'sort', q: 'Avi’s facts about two ideas.', bins: ['Abba’s grocery', 'Rockets'], cards: [['Abba opens at seven.', 0], ['Challah comes on Friday.', 0], ['Abba stacks the cans.', 0], ['Kids buy nosh after school.', 0], ['Space ships go up fast.', 1], ['Blast off is very loud.', 1]], say: 'Sort Avi’s facts into two piles.', how: 'Read each fact. Is it about the store or about rockets?' } },
+      { t: '*O*: *Organize* my notes. A *note* is a few words, not a sentence.', act: { type: 'findall', q: 'Avi’s notes about the grocery.', grid: ['warm pita', 'olives in big jars', 'The store is on the corner and it is busy.', 'friendly Abba', 'my new shoes', 'We go there after school almost every day.'], find: ['warm pita', 'olives in big jars', 'friendly Abba'], findSay: 'good note', say: 'Tap every good *note*.', how: 'A note has a few words about the store. A long sentence is not a note yet.' } },
+      { t: 'Count what you *know* on your fingers.', m: { type: 'move', t: 'Think of your idea. Hold up one finger for each thing you can tell. Five fingers? Pick it!' } }],
     play: [
-      { type: 'sort', q: 'Notes for a piece about Zeidy’s workshop.', bins: ['Good note', 'Mistake'], mis: true,
-        cards: [['tiny screwdrivers', 0], ['gears in jars', 0], ['Zeidy has a workshop and it is full of tools and gears.', 1], ['my sister’s new shoes', 1]],
-        say: 'Good note, or a *mistake*?', how: 'A note is a few words about the idea. Too long, or off the idea? Mistake.' },
-      X(Y[2], { say: '*Organize* the notes. Put each note in its box.', how: 'Who is it about? Where is it? What do they do?' }),
-      X(Y[3], { say: 'Note: Zeidy’s gears. Build a sentence that *says more*.', how: 'Who has them? What are they? *Where* are they?' }),
-      { type: 'order', steps: ['Pick: the corner grocery', 'Notes: fresh pita, olives, kind Mr. Benhamou', 'Write: Mr. Benhamou sells warm, fresh pita.'],
-        say: 'Challenge! Put Avi’s *POW* plan in order.', how: '*Pick* the idea first. Then the *notes*. Then *write* and say more.' }],
-    done: 'Plan with *POW*: pick, organize, write and say more!' }; });
+      { type: 'storymap', q: 'Naftali’s page is about the Shabbos Street Club.', slots: ['Who', 'Where', 'What they do'], cards: ['the club boys', 'the Rosens’ garage', 'fix old clocks'], extra: ['on Sunday mornings'], say: 'Put each of Naftali’s *notes* in its box. One has no box.', how: 'Organize means: put each note where it belongs. Is it who, where, or what they do?' },
+      { type: 'dictation', q: 'Avi’s note says: warm pita. Listen to it grow.', hear: 'Abba sells warm pita every morning.', w: ['Abba', 'sells', 'warm', 'pita', 'every', 'morning.'], extra: ['abba', 'pita.'], say: 'Build the sentence you hear. The note *says more* now.', how: 'A note grew into a whole sentence. A capital first, a period last.' },
+      { type: 'write', q: 'Avi’s note for his page.', p: ['olives in big jars'], keys: [{ w: ['olive', 'olives'], tip: 'Tell about the olives.' }, { w: ['jar', 'jars'], tip: 'Where are the olives? Tell about the jars.' }, { w: ['green', 'black', 'purple', 'dark', 'brown', 'shiny', 'wet', 'salty', 'sour', 'oil', 'glass', 'shelf', 'shelves', 'door', 'top', 'row', 'rows', 'next', 'by', 'near', 'front', 'back', 'corner', 'counter', 'window', 'floor', 'Abba', 'store', 'grocery', 'kids', 'people', 'everyone', 'sells', 'keeps', 'buy', 'buys', 'love', 'loves', 'like', 'likes', 'float', 'hold', 'holds', 'full', 'line', 'stand', 'sit', 'tall', 'heavy', 'many', 'lots', 'Mr', 'Benhamou', 'huge', 'round', 'soft', 'fat', 'small', 'tiny', 'little', 'very', 'fresh', 'cold', 'lid', 'lids', 'Shabbos', 'swim', 'swimming', 'yummy', 'tasty', 'taste', 'tastes', 'delicious', 'good'], tip: 'Say more: whose are they, what color, or where are the jars?' }], min: 5, max: 14, caps: true, model: 'Abba keeps green olives in big glass jars.', say: 'Turn the note into a sentence that *says more*.', how: ['Who has them? What color are they? Where do the jars sit?', 'Only the note again? Then he did not say more.'] }],
+    done: 'Now you can plan with *POW*: pick, organize, write and say more.' }; });
 
   NL('WRIT.PARA.L03.04', function (D, Y) { return {
     hook: { kind: 'riddle', pic: '🏷️', t: 'I come first. I tell what *all* the other sentences are about.',

@@ -530,7 +530,8 @@
       q: 'What is the puzzle?', o: ['The order is backwards', 'A word is spelled wrong', 'Nothing is wrong'],
       pay: '*Backwards*! *Time words* keep a story *in order*.' },
     learn: [
-      { t: '*Time words* tell *when*: first, next, after that.', act: X(Y[3], { say: 'Tap every *time word*.', how: 'Which words tell *when*?' }) },
+      { t: '*Time words* tell *when*: first, next, after that.', m: { type: 'sequence', steps: [{ pic: 'hen-in-nest-box-with-eggs', cap: 'A hen waits by her eggs.' }, { pic: 'chick-hatching-egg', cap: 'A chick hatches.' }, { pic: 'yellow-chicks-eggshells', cap: 'The chicks dry off.' }], words: ['First', 'Next', 'After that'] },
+        act: X(Y[3], { say: 'Tap every *time word*.', how: 'Which words tell *when*?' }) },
       { t: 'Some go at the *start*. Some go at the *end*.', act: X(Y[1], { say: 'Match each *time word* to its part of the story.', how: 'When would you use it: *beginning*, middle, or *end*?' }) },
       { t: 'Some time words *jump ahead*: two hours later!', m: { type: 'chant', lines: ['First!', 'Then!', 'Later!', 'At last!'] },
         act: X(Y[0], { say: 'Pick the time words that *jump ahead*.', how: 'Which words mean some *time has passed*?' }) },
@@ -538,7 +539,11 @@
         why: '*Finally* goes at the *end*, not the start.' } }],
     play: [
       X(D[1], { cards: [['First, we woke up early.', 0], ['Finally, we woke up. Then we ate.', 1], ['After the storm, the sky cleared.', 0], ['Then we ate. Then we played. Then we slept.', 1]], say: 'Does the time word *fit*, or is it a *mistake*?', how: '*First* is for the start, *finally* for the end. Then, then, then is a mistake.' }),
-      X(D[0], { say: 'Put Saba’s trip in *order*.', how: 'Follow the *time words*: First, Next, That night, Finally.' }),
+      { type: 'sequence', steps: [{ pic: 'apple-blossom-branch', cap: 'In spring, blossoms open.', why: 'Look: blossoms come first. Apples grow from them.' },
+          { pic: 'tiny-green-apples-on-branch', cap: 'Next, tiny green apples grow.', why: 'Look: tiny apples come after the blossoms, before red apples.' },
+          { pic: 'apple-tree-with-apples', cap: 'Later, the apples turn red.', why: 'Look: apples turn red after they grow, before we pick them.' },
+          { pic: 'apple-barrels-orchard', cap: 'Finally, Saba picks the apples.', why: 'Look: Saba picks them when they are red. That is last.' }],
+        say: 'Put Saba’s *apple tree* in *order*.', how: 'Look at each picture. Read its *time word*. Tap it, then its box.' },
       X(Y[4], { extra: ['At the end'], say: 'Build a sentence that starts with a *time word*.', how: 'The *time words* go first, then a comma.' }),
       { type: 'cloze', t: 'The club looked all day. ___, they found the key under the mat.', o: ['At last', 'First', 'Before that'], a: 'At last',
         say: 'Challenge! Pick the time words for the *end*.', how: 'Which words tell the search is *over*?' }],

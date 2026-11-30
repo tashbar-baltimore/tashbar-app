@@ -60,7 +60,7 @@ Each workstream edits **only its own files**. Nothing else.
 
 ## Pull requests
 - Branch `esti/shell-<your place or workstream>`, one pull request per workstream (or one per place if that is faster), titled `New shell <A–E>: <places>`. Merge `main` into your branch before opening (other builders push often).
-- `PAGES=1 node tests/run.js` must pass (about 50 minutes; give it a 2-hour timeout; run it alone).
+- GitHub's `test` check must pass (Esti 2026-11-29: GitHub's tests are the gate; no hour-long local run first). Take and look at your pictures before opening.
 - A 1.0 pull request goes live by itself when the test check passes. **Your place reaches boys only when the new home shows its tile**, so going live early is safe; until then it is reachable only by `SHK.go(id)`.
 - In the pull request: your ticked checklist rows, the pictures (both sizes, grade 3 and grade 5), what the boy sees, the test timings, and anything you found broken today. End with the attribution line from your session.
 - After it is live: tell Esti in one plain line what went live.

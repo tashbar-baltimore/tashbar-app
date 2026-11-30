@@ -256,3 +256,14 @@ Asked for (Esti, with the Head of School, 2026-11-27): "Delete all the old layer
 | 21 | `ycw-ic-skills.png` | Skill tree | 1024 x 1024, TRANSPARENT | A glossy 3D icon: a small round tree with golden glowing leaves in a stone pot. |
 | 22 | `ycw-ic-lessons.png` | All my lessons | 1024 x 1024, TRANSPARENT | A glossy 3D icon: a neat stack of three books with blank colourful covers and a gold ribbon bookmark. |
 | 23 | `ycw-ic-arena.png` | Chavrusa Arena | 1024 x 1024, TRANSPARENT | A glossy 3D icon: a small round golden arena with two glowing podiums facing each other. |
+
+## Order YCB-5 (2026-11-29) · Independent Study: the quest board and the spring crystals · status: ARRIVED 2026-11-29, in use
+Asked for (Esti, 2026-11-29): the crystal bucket made the papers hard to see and the words fall off it; instead, "the quest board, with the spring's crystals lighting up as he goes". Boys see "My bucket list" on a wooden quest board at the Bucket Spring; teachers keep "Buckets". Style and rules: the same as YCB-4 (no words, no people, no crosses: board planks one way only; TRANSPARENT PNGs).
+
+| # | File | Screen | Size | Prompt |
+|---|---|---|---|---|
+| 1 | `ycw-k-board.png` | The quest board (his task cards sit on it) | 2000 x 1400, TRANSPARENT | A big wooden quest board seen straight on: a frame of warm carved timber with gold corner caps and a small gold carved crest at the top centre, and a flat light cork-and-wood middle. STRETCH RULE: decoration only in the frame and corners; the middle a plain even surface. No pins, no papers. Edge to edge. |
+| 2 | `ycw-k-pin.png` | Holds each card on the board | 400 x 400, TRANSPARENT | One round polished-gold pushpin seen from the front and slightly above, with a soft shadow. |
+| 3 | `ycw-k-crystal.png` | A crystal by the spring, not lit yet | 800 x 1200, TRANSPARENT | One tall cluster of clear, pale aqua crystals growing from a small mossy rock, calm and not glowing, seen from the front. |
+| 4 | `ycw-k-crystal-lit.png` | The same crystal when he finishes a task | 800 x 1200, TRANSPARENT | EXACTLY the same crystal cluster, angle and size as #3, now glowing bright from inside with warm gold and aqua light and a few sparkles. |
+| 5 | `ycw-k-board-glow.png` | When his core is done, light pours from the board | 2000 x 1400, TRANSPARENT | Soft warm golden light rays and sparkles bursting outward from the centre, mostly see-through, the same size as #1. |
