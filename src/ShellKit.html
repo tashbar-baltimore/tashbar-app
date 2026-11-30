@@ -200,7 +200,23 @@ body.shk-on #tl-tourhint,body.shk-on #bbx-door,body.shk-on #clab-door,body.shk-o
 .shk-pop .shk-scrim{background:rgba(30,27,75,.10)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .shk-dollar{background:radial-gradient(circle at 35% 30%,rgba(134,239,172,.55),rgba(22,163,74,.45) 72%)!important}
 .shm-dollar{background:radial-gradient(circle at 35% 30%,rgba(134,239,172,.45),rgba(22,163,74,.35) 72%)!important}
-.shk-face{background:rgba(255,255,255,.22)!important}`; document.head.appendChild(s); }
+.shk-face{background:rgba(255,255,255,.22)!important}
+/* LIGHT FOR CHROMEBOOKS (Esti 2026-11-30: "some of them are freezing up ... too many layers on top of each other"). Measured on the home at
+   Chromebook speed (CPU slowed 4x): busy 3.7 of every 10 seconds and 14 frames a second, mostly redrawing looping decorations through blur.
+   With no blur and no endless loops: 0.7 seconds and twice the frames. So while the new look is up: no blur anywhere in the world or on the
+   old layers under it, the world's pictures hold still (clouds, rays, sparkles, drifting and breathing layers, the work tile's glow), and the
+   hidden old layers (old home doors, old money show, Olam Haba sky) stop animating. Flights, taps, the shatter and celebrations still move. */
+body.shk-on :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw,#gm-cel,#ycworld,#hlx,.hpbar,#sg6mu,#tlms,#ohsky,#gm),body.shk-on :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw,#gm-cel,#ycworld,#hlx,.hpbar,#sg6mu,#tlms,#ohsky,#gm) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.shk-on :is(.shk-drift,.shk-drift2,.shk-cl,.shk-rays,.shk-sp,.shk-float,.ycl,.ycb-spark),body.shk-on .ycw-l>.ycw-pic,body.shk-on :is(#sh-home,.shk-page,.ycn) .tlk.tlk-tile,body.shk-on :is(#hlx,#tlms,#ohsky),body.shk-on :is(#hlx,#tlms,#ohsky) *{animation:none!important}
+/* READ IT CLEARLY (Esti 2026-11-30: "the text on the glass needs to be clear ... maybe make it bigger print"). The glass stays clear; the
+   words sit on a soft light reading band and are bigger. */
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{font-size:15px!important;max-width:110px!important;background:rgba(255,251,240,.92)!important;padding:3px 9px!important;text-shadow:none!important}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx small{font-size:14px!important}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx b{font-size:22px!important}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-ltx small,.shk-ltx b,.shk-card h2,.shk-card h3,.shk-card p,.shk-card small,.shk-card b,.tlk-tile b,.tlk-tile small,.tlk-tile span:not(.tlk-ic):not(:has(img)),.shk-lnote,.ycq-head,.shm-note,.shm-goalrow){background:rgba(255,251,240,.86)!important;border-radius:8px!important;padding:1px 7px!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;text-shadow:none!important;color:#1E1B4B!important;-webkit-text-fill-color:#1E1B4B!important}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shk-ltx,.shk-card,.tlk-tile) :is(b,small,span,p) :is(b,small,span,em,strong){background:none!important;padding:0!important}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx small{color:#1D4ED8!important;-webkit-text-fill-color:#1D4ED8!important}
+:is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-main{font-size:20px!important;background:linear-gradient(180deg,#FFE27A,#F5B82E)!important;color:#3E2C00!important;-webkit-text-fill-color:#3E2C00!important;text-shadow:none!important}`; document.head.appendChild(s); }
 css();
 /* Who he is: grade from his own map (the same rule ClassMode uses); the shell is for grade 2 and up, never under a K-1 game. */
 function grade(){ try{ const m=window.TL_MAP; if(m&&typeof A!=='undefined'&&A.st&&String(m.sid||'')===String(A.st.id)) return m.grade; }catch(e){} return null; }
