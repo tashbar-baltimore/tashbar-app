@@ -85,7 +85,8 @@ if (require.main === module) (async () => {
   const shot = async n => { await pg.waitForTimeout(250); await pg.screenshot({ path: path.join(OUT, n + '.jpg'), quality: 82 }); };
   await pg.waitForTimeout(1500); await shot('title');
   if (opt('tour')) { const pre = opt('pre'); await tour(H, OUT, typeof pre === 'string' ? pre : ''); }
-  if (opt('fps')) { await f.evaluate(lv => { MD_GAME.S.p.pl = 1; if (lv) MD_GAME.S.p.cur = lv; document.querySelector('[data-md="start"]').click(); }, opt('level') || '');
+  if (opt('fps')) { await f.evaluate(lv => { MD_GAME.S.p.pl = 1; if (lv) MD_GAME.start(lv); else document.querySelector('[data-md="start"]').click(); }, opt('level') || '');
+    await pg.waitForTimeout(600); if (await f.evaluate(() => MD_GAME.S.screen === 'story')) { await shot('story'); await f.evaluate(() => document.querySelector('[data-md="story"]').click()); await pg.waitForTimeout(800); }
     for (let i = 0; i < 40 && await f.evaluate(() => MD_GAME.S.screen === 'meet'); i++) { await f.evaluate(() => { MD_GAME.traceFill(); MD_GAME.meetNext(); }); await pg.waitForTimeout(80); }
     await pg.waitForTimeout(1500); const fps = await f.evaluate(() => new Promise(res => { let n = 0, t0 = performance.now(); const k = () => { n++; if (performance.now() - t0 < 6000) requestAnimationFrame(k); else res({ fps: Math.round(n / ((performance.now() - t0) / 1000)), r: MD_GAME.S.renderer, mem: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null }); }; requestAnimationFrame(k); }));
     console.log('running: ' + JSON.stringify(fps)); await shot('fps-run'); }
