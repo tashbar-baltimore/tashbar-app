@@ -44,10 +44,28 @@ module.exports = async function staffLook(browser) {
         if (!o.keyBtn) fails.push(tag + ': no "Color key" button in the top bar');
         if (area === 'students' && o.grade === false) fails.push(tag + ': the grade should keep its white box with a thin gray border');
       }
+      /* the pop-up panels: Your Classes & Bucket, Bucket, Who gets what, New opening time (Edit class uses the same rule) */
+      const panel = async (open, name) => { await pg.evaluate(sel => { const b = document.querySelector(sel); if (b) b.click(); }, open); await pg.waitForTimeout(1500);
+        const o = await pg.evaluate(() => { const d = document.querySelector('#app aside.drawer'); if (!d) return null; const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+          const bs = [...d.querySelectorAll('button')].filter(vis);
+          return { look: d.classList.contains('skx-dr'), odd: bs.filter(b => !b.closest('.sxpick') && b.dataset.yc !== 'pick' && b.dataset.sx !== 'pick' && !['skx-btn', 'skx-pill', 'skx-circ'].some(c => b.classList.contains(c))).map(b => b.textContent.trim().slice(0, 30)),
+            under: bs.filter(b => /underline/.test(getComputedStyle(b).textDecorationLine)).map(b => b.textContent.trim().slice(0, 30)),
+            navy: bs.filter(b => b.classList.contains('skx-pill') && b.classList.contains('on') && getComputedStyle(b).backgroundColor !== 'rgb(31, 42, 68)').map(b => b.textContent.trim().slice(0, 30)) }; });
+        const tag = 'staff look (' + nm + ', ' + name + ' panel)';
+        if (!o) { fails.push(tag + ': the panel did not open'); return; }
+        if (!o.look) fails.push(tag + ': the panel is not on the staff look');
+        if (o.odd.length) fails.push(tag + ': buttons that are not an action button, a pill or a circle: ' + o.odd.join(' | '));
+        if (o.under.length) fails.push(tag + ': underlined words that do something: ' + o.under.join(' | '));
+        if (o.navy.length) fails.push(tag + ': a picked choice should be dark navy: ' + o.navy.join(' | ')); };
+      await pg.evaluate(() => { const b = document.querySelector('#sh-top [data-sh=area][data-v=today]'); if (b) b.click(); }); await pg.waitForTimeout(1200);
+      await panel('[data-sh=do][data-k=yc]', 'Your Classes & Bucket');
+      await panel('#app aside.drawer [data-yc=bkt]', 'Bucket'); await panel('#app aside.drawer [data-yc=bgrp]', 'Bucket, a group picked'); await panel('#app aside.drawer [data-yc=cancel]', 'Your Classes & Bucket again');
+      await panel('#app aside.drawer [data-yc=acc]', 'Who gets what'); await panel('#app aside.drawer [data-yc=newrule]', 'New opening time');
+      await pg.evaluate(() => { const b = document.querySelector('#app aside.drawer [data-act=close]'); if (b) b.click(); }); await pg.waitForTimeout(600);
       const key = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const b = document.getElementById('skx-keyb'); if (!b) return {}; b.click(); await s(400);
         const k = document.getElementById('skx-key'), rows = k ? k.querySelectorAll('.skx-tag').length : 0; document.body.click(); await s(300); return { open: !!k, rows, closed: !document.getElementById('skx-key') }; });
       if (!key.open || key.rows < 7 || !key.closed) fails.push('staff look (' + nm + '): the Color key should open with the seven colors and close with a tap outside (got ' + JSON.stringify(key) + ')');
-      if (!fails.length) oks.push('staff look (' + nm + '): Home, Today, Students, Reports and School: no underlined actions, one button look, pill choices, only the seven key colors, plain-word tabs, a Color key that opens and closes, the grade in its white box');
+      if (!fails.length) oks.push('staff look (' + nm + '): Home, Today, Students, Reports, School and the pop-up panels: no underlined actions, one button look, pill choices, only the seven key colors, plain-word tabs, a Color key that opens and closes, the grade in its white box');
     } catch (e) { fails.push('staff look (' + nm + '): could not run: ' + String(e && e.message || e).slice(0, 200)); }
     try { ctx && await ctx.close(); } catch (e) {}
   }
