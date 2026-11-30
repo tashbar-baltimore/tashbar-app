@@ -74,16 +74,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       q: 'How many of Chaim\'s 2 fit in Nissim\'s 6?',
       pay: 'Each pair is Chaim\'s 2. *3* pairs: 6 is *3 times as many* as 2.' },
     learn: [
-      { t: '*Times as many* means copies of the small amount.',
-        act: { type: 'graph', kind: 'bar', title: 'Matzos rolled', q: 'Refael rolled 2 matzos. Gedalya rolled 4 times as many. Yosef rolled 2 times as many.', cats: ['Refael', 'Gedalya', 'Yosef'], data: [2, 8, 4], scale: 2, max: 8, source: 'none', show: [0], label: 'matzos',
-          say: 'Build the bars for Gedalya and Yosef.',
-          how: ['One step is Refael\'s 2 matzos.', 'Gedalya has 4 copies of Refael\'s bar.', 'Yosef has 2 copies.'] } },
+      { t: '*Times as many* means copies of the small amount. Gedalya has 4 copies of Refael\'s 2.',
+        m: { type: 'graph', kind: 'bar', title: 'Matzos rolled', cats: ['Refael', 'Gedalya', 'Yosef'], data: [2, 8, 4], scale: 2, max: 8, label: 'matzos' } },
       { t: 'An *equation* says it with numbers. Gedalya\'s 8 is 4 times Refael\'s 2. Here we write the *big* amount first.',
         m: { type: 'tiles', w: ['8', '=', '4', '×', '2'], hi: [0] } },
       { t: 'Given the *big* amount? *Divide* it into equal copies.',
         act: { type: 'barmodel', story: 'Mendy rolled 24 matzos. That is 3 times as many as Ari. How many did Ari roll?',
-          shape: 'times', vals: { big: 24, times: 3 }, ask: 'small', unit: 'matzos', names: { big: 'Mendy', small: 'Ari' },
-          say: 'Show Mendy\'s 24 as 3 equal parts.',
+          shape: 'times', vals: { big: 24, times: 3 }, ask: 'small', unit: 'matzos', names: { big: 'Mendy', small: 'Ari' }, choose: ['join', 'times'],
+          say: 'Build the bars for Mendy and Ari. Then solve.',
           how: ['Mendy\'s 24 is all 3 copies.', 'Ari\'s amount is one copy.', 'Share 24 into 3 equal parts.'] } },
       { t: 'How many *more*? Find both amounts. Then *subtract*.',
         act: { type: 'cloze', q: 'Dovid rolled 5 matzos. Ezra rolled 4 times as many.', t: 'Ezra rolled ___ more than Dovid.', o: ['15', '20', '25'], a: '15',
@@ -91,23 +89,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Find Ezra\'s amount first.', 'More means take away Dovid\'s amount.'] } }
     ],
     play: [
-      { type: 'barmodel', story: 'Erev Pesach, step 1. On Monday, Shimon\'s team baked 9 trays of matzos. On Tuesday they baked 4 times as many. How many trays on Tuesday?',
-        shape: 'times', vals: { small: 9, times: 4 }, ask: 'big', unit: 'trays', names: { big: 'Tuesday', small: 'Monday' },
-        say: 'Build the bars for Monday and Tuesday. Then solve.',
-        how: ['Monday is one bar of 9.', 'Tuesday is 4 copies of Monday\'s bar.', 'Like this: 3 times as many as 5 is 5 + 5 + 5 = 15.'],
-        why: { q: 'Why do we multiply 9 by 4?', o: ['Tuesday is 4 copies of 9', 'We add 4 more trays', '9 is bigger than 4'], a: 'Tuesday is 4 copies of 9' } },
-      { type: 'balance', q: 'Step 2. Tuesday baked 36 trays (20 + 16). Monday baked 9. How many MORE on Tuesday?',
-        left: [20, 16], right: [9, '?'], pool: [20, 7, 4, 13],
-        say: 'Add trays to Monday until both sides weigh the same.',
-        how: ['Tuesday is 36. Monday is 9.', 'More means: what do we add to 9 to get 36? You may use 2 blocks.', 'Like this: 20 is 15 more than 5, since 5 + 15 = 20.'],
-        why: { q: 'Why is the answer 27, not 4?', o: ['More means the difference: 36 minus 9', '4 is too small to weigh', 'We always pick the biggest block'], a: 'More means the difference: 36 minus 9' } },
+      { type: 'graph', kind: 'bar', title: 'Trays baked', q: 'The bakery\'s week. Monday: 20 trays. Tuesday: 4 times as many as Monday. Wednesday: 30 more than Monday.',
+        cats: ['Monday', 'Tuesday', 'Wednesday'], data: [20, 80, 50], scale: 10, max: 80, source: 'none', show: [0], label: 'trays',
+        say: 'Work out each day. Then build its bar.',
+        how: ['Times as many: copies of Monday\'s 20.', 'More than: add to Monday\'s 20.', 'Like this: 2 times as many as 30 is 60; 10 more than 30 is 40.'],
+        why: { q: 'Why is Tuesday\'s bar so much taller than Wednesday\'s?', o: ['4 copies of 20 is more than 20 plus 30', 'Tuesday comes before Wednesday', 'Tuesday has a longer name'], a: '4 copies of 20 is more than 20 plus 30' } },
       { type: 'write', q: 'At the bakery, Eli packed 30 matzos. Zev packed 5.', find: 'Eli packed how many times as many as Zev?', what: 'answer',
-        keys: [{ w: ['6', 'six'], tip: 'Divide 30 by 5.' }, { w: ['times'], tip: 'Use the words times as many.' }],
-        traps: [{ w: ['Zev packed 6'], tip: 'Eli packed more. Start with Eli.' }],
+        keys: [{ w: ['6', 'six', '6x'], tip: 'Divide 30 by 5.' }, { w: ['times', '6x'], tip: 'Use the words times as many.' }],
+        traps: [{ w: ['Zev packed 6', 'Zev has 6', 'Zev 6 times', 'Zev packed six', 'Zev has six'], tip: 'Eli packed more. Start with Eli.' }],
         min: 5, max: 16, model: 'Eli packed 6 times as many matzos as Zev.',
         say: 'Write how many times as many matzos Eli packed.',
         how: ['Divide the big amount by the small one.', 'Start with Eli: he packed more.'] },
-      { type: 'edit', mis: true, q: 'Gedalya wrote a note about the bakery. One number in it is wrong.', t: 'Yehuda rolled 6 matzos: we counted. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
+      { type: 'edit', mis: true, q: 'Gedalya wrote a note about the bakery. One number in it is wrong.', t: 'Yehuda rolled 6 matzos. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
         fix: [{ at: '9', to: '18', o: ['3', '12'], why: 'Times as many: 3 copies of 6 make 18.' }],
         say: 'Fix the wrong number in the bakery note.',
         how: ['Read each number in the note.', 'How many copies of 6?'],
@@ -182,7 +175,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   (D['MATH.OPS.L05.02'] = D['MATH.OPS.L05.02'] || {}).f = LD_STEPS;
   if (D['MATH.OPS.L05.05']) delete D['MATH.OPS.L05.05'].f;
   SKILL('MATH.OPS.L05.02', 'Share the biggest place first. 1 thousand is 10 hundreds. Then tens, then ones.\nWhat is left trades down to the next place. Bring down the next digit.\nNot enough to share? Write 0 on top. The remainder is smaller than the number you divide by.\nType it like 23 R4. Nothing left? Type just the number.');
-  SKILL('MATH.OPS.L05.04', 'Times as many: copies of the small amount, so multiply. Like this: 4 times as many as 3 is 3 x 4 = 12.\nKnow the big amount? Divide. Like this: 24 is how many times 3? 24 / 3 = 8.\nHow many MORE? Find both amounts, then subtract. Like this: 5, and 4 times as many is 20. 20 - 5 = 15 more.');
+  SKILL('MATH.OPS.L05.04', 'Times as many: copies of the small amount, so multiply. Like this: 4 times as many as 30 is 120, because 120 = 4 x 30.\nKnow the big amount? Divide it into the copies. Like this: 150 is how many times 50? 150 / 50 = 3.\nHow many MORE? Find both amounts, then subtract. Like this: 20, and 4 times as many is 80. 80 - 20 = 60 more.');
   SKILL('MATH.OPS.L05.05', 'Divide first. Then ask what the leftover means.\nEveryone needs a place? Add one more. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away.');
 
 })(window.ONE_BITE, window.TL_DO);
