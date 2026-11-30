@@ -21,8 +21,8 @@
 | **Names** | Refael, little Yaakov; Mr. Katz; Shmuel, Nissim, Tuvia | Yehoshua, Zalman, little Hillel; Gavriel, Shaul | Asher, Mr. Gutman; Dani; Gedalya, Yisroel, Shlomo, Yonah; Dov | Netanel, Rabbi Abittan; Yoel; Shimi, Bentzy |
 | **Hook** | `puzzle`, 3 buttons (which part is the story's first line?) | `notice`, no buttons (Gavriel saves a seat) | `mystery`, 3 buttons (Dani's extra apple) | `predict`, no buttons (Netanel shuts the chumash); open pay-off |
 | **Learn** | picture: story-map web · cloze: the setting's "when" (parking lot) · Who's right: problem or event (kite) | findall: trait words, not feelings · scene + combine: trait because proof | match: action, motive, setting · scene: Dov's clue (worked) · Who's right: clue or guess (bike chain) | sort: theme, event, topic · scene + evidence: how Yoel changes · cloze: Yoel's lesson as a theme |
-| **Try it** | evidence: where the problem starts · storymap (close distractor: an event card) · organizer mountain: the events | organizer compare: does / says · edit: fix a trait word to fit its proof · write: Yehoshua's trait + proof | write: why Asher brings soup (a clue) · storymap: the reason card (what he does, clue, what he wants) · findall: proven reasons | timeline: First, Next, Last · organizer chain (Step 1-3): problem → change → what he learns · write: the theme |
-| **Real making** | storymap, organizer (mountain) | organizer (compare), combine, write | write, storymap | timeline, organizer (chain), write |
+| **Try it** | evidence: where the problem starts · storymap (close distractor: an event card) · organizer mountain: the events | organizer compare: does / says · edit: fix a trait word to fit its proof · write: Yehoshua's trait + proof | storymap: the reason card for the cup of water (Action, Clue, Motive) · findall: proven reasons · write: why Asher brings soup (a clue) | timeline: Before help, With help, Bar mitzvah and after · organizer chain (Step 1-3): problem → Rabbi Abittan's two lines → what he learns · write: the theme |
+| **Real making** | storymap, organizer (mountain) | organizer (compare), combine, write | storymap, write | timeline, organizer (chain), write |
 | **Judging** | 1 (Who's right) | none | 1 (Who's right) | none |
 | **New words (Gr 4: at most 3)** | *setting*, *problem*, *solution* | *trait*, *generous*, *impatient* | *motive*, *clue* | *theme*, *topic*, *changes* |
 
@@ -33,8 +33,8 @@ The full text of every screen is in the unit file.
 |---|---|---|---|---|
 | style | story | case | workshop | teachback |
 | hook / buttons | puzzle / 3 | notice / none | mystery / 3 | predict / none |
-| first Try it | evidence | organizer | write | timeline |
-| Try it order | evidence storymap organizer | organizer edit write | write storymap findall | timeline organizer write |
+| first Try it | evidence | organizer | storymap | timeline |
+| Try it order | evidence storymap organizer | organizer edit write | storymap findall write | timeline organizer write |
 | tap-the-reason right answer | 2nd, 3rd, 1st | 3rd, 1st, 2nd | 2nd, 1st, 3rd | 3rd, 2nd, 1st |
 
 - Organizers: 4 (was 7): .03 web picture + mountain, .04 compare, .06 chain. Writes: 3 (.04, .05, .06; review round 2 asked for .05's short reason write in place of a second because-join). Who's right in .03 and .05 only, never two in a row. No tiles, hop, order strip or mistake activity. No song or move (Grade 4).
@@ -67,6 +67,36 @@ The full text of every screen is in the unit file.
 - **.05:** Asher's motive line is now "I want him to eat a hot supper", away from the check question's "not alone". The reason card's boxes are "What Asher does", "Clue: what is wrong for Mr. Gutman" and "Motive: what Asher wants", so clue and motive cannot swap. The extra card is "Mr. Gutman likes soup", which the story never says. The worked example (Dov's gloves) comes before the Who's right. The findall keys only reasons the story states ("old" is out). The because-join is replaced by a short write ("Asher brings soup because ...", sentence:false; guesses and "his Ima told him" get tips). Try it is now write → storymap → findall.
 - **.06:** learn 3's cloze no longer prints "sharing". The timeline cards are First / Next / Last and the chain boxes are Step 1-3, so no box name gives an answer. The chain's extra card is "He stops coming to practice" (believable, false). The write accepts "try again", "easier", "hard work", "never stop", "with help", and opposite lessons are traps ("should quit", "giving up is", "are easy", "not try", "quit if"). The HOW for check question 3 now says "Compare his words at the start and here."
 - **Layout:** .05 and .06 stories are shorter, so .05's How box shows and the .06 timeline's last box is in view on a Chromebook.
+
+## Lesson review round 3 (last)
+- **.03:** the Solution card names the real fix ("Yaakov kept the candles safe, so they light on time").
+- **.04:**
+  - The write's proof must be something Yehoshua did. It accepts waited, wait, kept, give up, minute, again, slowly, picture, took his time and helped Hillel.
+  - Bare upset, hurry, rush and time count only after a not-word ("did not rush", "not upset").
+  - Traps catch "is upset", "time to learn", "supper", "Zalman wanted" and Zalman's actions.
+  - "good" and "smart" are no longer trait keys ("smart" gets a tip); "a good teacher" passes, because "teacher" counts as a trait word.
+  - The edit's wrong word is now "cheerful".
+  - The two long HOW lines are shortened to 10 words.
+- **.05:**
+  - The story gives each screen its own fact: the match uses the hot-supper motive; the reason card uses the cup of water, the broken leg and "Now you won't need to walk to the sink"; the findall and the write use the stove.
+  - The reason card's slots are Action / Clue / Motive, and a how line explains each.
+  - The findall says "Mr. Gutman cannot stand at the stove".
+  - The write's hungry, eat and food count only with him or Mr. Gutman. Guesses about Asher are traps ("he is hungry", "soup is hot", "eat soup", "too much", "is kind", "is nice", "mitzvah", "Sunday").
+  - The Who's right is now a grape-juice spill.
+  - The Try it order is storymap → findall → write.
+- **.06:**
+  - The story names "his bar mitzvah Shabbos". The timeline boxes are Before help / With help / Bar mitzvah and after (2 events each, each with its own hint), and the end anchor is "After his bar mitzvah Shabbos".
+  - In the chain, step 2 is the real cause: Rabbi Abittan's "Just two lines tonight."
+  - In the write, opposite lessons are traps unless a not-word comes first ("give up", "quit", "giving up", "better to quit", "stop trying"). Non-themes are traps too ("jobs are hard", "is boring", "are easy").
+  - It now accepts "Listen to your teacher" and "Ask for help when you need it".
+
+Write harness results, round 3 (the reviewer's harness, its answers plus 10-13 of mine per write; the live kit gives the same counts):
+
+| Write | Answers | Pass | Refused | Still wrong |
+|---|---|---|---|---|
+| .04 trait + proof | 32 | 17 | 15 | none |
+| .05 reason with a clue | 30 | 13 | 17 | none ("Mr. Gutman is old and alone" passes: the story says "Old Mr. Gutman") |
+| .06 theme | 34 | 18 | 16 | none |
 
 ## Tests run
 - Quality gate and kit data check: no failures for READ.LIT.L05.03-.06; every activity well formed.
