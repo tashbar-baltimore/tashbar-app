@@ -373,7 +373,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'combine',
         q: 'Mordechai wants a bookshelf. Join his two lines.', a: 'We won a prize.', b: 'Let’s buy a bookshelf!', o: ['so', 'but', 'or'], j: 'so',
         r: 'We won a prize, so let’s buy a bookshelf!',
-        say: 'Join the topic and the opinion.',
+        say: 'Join the fact and the opinion.',
         how: ['The prize comes first.', 'Which word tells what to do about it?'] }],
     done: 'Open with the topic and your *opinion*. Never just announce it.' });
 
@@ -399,7 +399,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         q: 'Bezalel needs three reasons for the gabbai.', center: 'Our shul should start Avos u’Banim.', slots: ['Reason', 'Reason', 'Reason'],
         cards: ['Families meet each other.', 'Boys will come every week.', 'Abbas and sons learn.'],
         extra: ['It just should be.', 'The door is brown.'],
-        say: 'Put each reason that supports it around the opinion.',
+        say: 'Put each reason around the opinion.',
         how: ['Ask each card: does it tell why?', 'Saying the opinion again is not a reason.'] },
       { type: 'write', m: { type: 'paper', rows: ['Bezalel has three reasons.', 'The gabbai wants one more.'], alt: 'Bezalel’s notes' }, q: 'Give Bezalel one more reason.', p: ['Our shul should start Avos u’Banim.'], sentence: true, caps: true, min: 4, max: 16,
         keys: [{ w: ['learn', 'learning', 'learned', 'torah', 'abba', 'abbas', 'father', 'fathers', 'son', 'sons', 'boys', 'together', 'cocoa', 'fun', 'friends', 'families', 'family', 'winter', 'night', 'nights', 'mitzvah', 'to shul', 'in shul', 'seforim', 'chumash', 'gemara', 'mishna', 'prizes', 'prize', 'nosh', 'treats', 'warm', 'happy', 'closer', 'friends', 'dad', 'dads', 'kids', 'spend time', 'cocoa', 'full', 'kiddush hashem', 'proud'], neg: false, tip: 'Tell why it is good for the boys or their fathers.' }],
@@ -438,12 +438,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'write', m: { type: 'photo', id: 'seedlings-in-small-pots', cap: 'Plants on every desk?' },
         q: 'Why should our class keep plants? Use since.', start: 'Our class should keep plants since', caps: true, min: 3, max: 12,
-        keys: [{ w: ['fresh', 'air', 'clean', 'green', 'grow', 'growing', 'learn', 'pretty', 'happy', 'calm', 'water', 'oxygen', 'smell', 'smells', 'look', 'nice', 'beautiful', 'care', 'alive', 'quiet', 'bright', 'cheerful', 'healthy', 'fun', 'bigger', 'bring life', 'life into', 'full of life', 'enjoy', 'watch', 'love', 'smile', 'sprout', 'see', 'world'], neg: false, tip: 'Tell why: what do plants give our class?' }],
+        keys: [{ w: ['fresh', 'air', 'clean', 'green', 'grow', 'growing', 'learn', 'pretty', 'happy', 'calm', 'water', 'oxygen', 'smell', 'smells', 'look', 'nice', 'beautiful', 'care', 'alive', 'quiet', 'bright', 'cheerful', 'healthy', 'fun', 'bigger', 'bring life', 'life into', 'full of life', 'enjoy', 'watch', 'love', 'smile', 'sprout', 'see', 'world', 'breathe', 'help us', 'good for'], neg: false, tip: 'Tell why: what do plants give our class?' }],
         traps: [{ w: ['therefore'], tip: 'Since already joins it. Just tell why.' }, { w: ['mess', 'messy', 'dirt everywhere'], tip: 'That is a reason against plants. Tell why they are good.' }, { adj: true, w: ['a mess', 'be messy', 'make messes', 'dirt everywhere'], tip: 'That is a reason against plants. Tell why they are good.' }],
         model: 'Our class should keep plants since they make the air fresh.',
         say: 'Finish the line with a reason.',
         how: ['Since tells why.', 'What good do plants do?'] },
-      { type: 'edit', story: 'Three of the links in Aharon’s note are wrong.', t: 'It was dry. Because, we watered it. We love mint therefore it smells nice. Herbs grow. Since, mint is up.',
+      { type: 'edit', story: 'Aharon wrote a note. It has three wrong links.', t: 'It was dry. Because, we watered. We love mint therefore it smells good. We grow herbs. Since, we grow mint.',
         fix: [{ at: 'Because,', to: 'Therefore,', o: ['For example,'], why: 'It was dry, so we watered it.' },
           { at: 'therefore', to: 'since', o: ['for example'], why: 'Since tells why we love it.' },
           { at: 'Since,', to: 'For example,', o: ['Therefore,'], why: 'Mint is one herb. For example names one.' }],
@@ -481,9 +481,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         r: 'Coats will stay off the floor, so ask for a rack!',
         say: 'Join the two lines into one strong ending.',
         how: ['The second part asks the reader to act.', 'Also adds something new. An ending wraps up.', 'Like this: “Fish need clean water, so help us clean the tank!”'] },
-      { type: 'write', m: { type: 'paper', rows: ['Dov’s piece is about swimming.', 'It has no ending yet.'], alt: 'Dov’s piece' }, q: 'Write the ending for Dov’s piece.', p: ['Boys should know how to swim.', 'Swimming keeps you safe.', 'It makes you strong.'], plan: ['Say it again, new words', 'Or ask him to act'], sentence: true, caps: true, own: true, min: 6, max: 20,
-        keys: [{ w: ['swim', 'swimming', 'swimmer', 'pool', 'lake', 'water', 'lessons', 'lesson'], neg: false, tip: 'Keep to the topic: learning to swim.' },
-          { w: ['sign up', 'learn', 'join', 'start', 'that is why', 'every boy', 'come', 'try', 'ask', 'take', 'let us', 'lets', 'let’s', 'go', 'should', 'must', 'need', 'needs', 'important', 'today', 'this summer'], neg: false, tip: 'Wrap it up: say it in new words, or ask him to act.' }],
+      { type: 'write', m: { type: 'paper', rows: ['Dov’s piece is about swimming.', 'It has no ending yet.'], alt: 'Dov’s piece' }, q: 'Write the ending for Dov’s piece.', p: ['Boys should know how to swim.', 'Swimming keeps you safe.', 'It makes you strong.'], plan: ['Say it again, new words', 'Or ask the reader to act'], sentence: true, caps: true, own: true, min: 6, max: 20,
+        keys: [{ w: ['swim', 'swimming', 'swimmer', 'pool', 'lake', 'water', 'lessons', 'lesson', 'sign you up'], neg: false, tip: 'Keep to the topic: learning to swim.' },
+          { w: ['sign up', 'learn', 'join', 'start', 'that is why', 'every boy', 'come', 'try', 'ask', 'take', 'let us', 'lets', 'let’s', 'go', 'should', 'must', 'need', 'needs', 'important', 'today', 'this summer'], neg: false, tip: 'Wrap it up: say it in new words, or ask the reader to act.' }],
         traps: [{ w: ['also', 'another reason', 'one more thing'], tip: 'That adds something new. Wrap it up instead.' },
           { w: ['should not', 'shouldn’t', 'shouldnt', 'not learn', 'should never', 'never learn'], tip: 'Keep Dov’s side. Wrap up his opinion.' },
           { w: ['keeps you safe', 'makes you strong'], soft: true, tip: 'That is a reason from the middle. Wrap it up.' },
@@ -491,7 +491,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         model: 'So sign up for swimming lessons this summer!',
         say: 'Write a concluding statement for Dov.',
         how: ['Say the opinion again in new words.', 'Or tell the reader what to do.'] }],
-    done: 'Wrap up: say it in *new words*, or ask him to act.' });
+    done: 'Wrap up: say it in *new words*, or ask the reader to act.' });
 
   /* "How to do it" boxes for the check questions: they show the way, never the answer. */
   HOW('WRIT.PARA.L04.02', {
@@ -536,8 +536,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Opinion: “Our street should have a bike lane.” Which reason is a mistake?': 'A reason must tell WHY.\nDoes one just say the opinion again?\nLike this: “We need a dog because we need a dog” tells nothing new.',
     'Opinion: “Our club should meet in Naftali’s garage.” Which reason does NOT support it?': 'Ask each line: does it tell why the garage is good?\nA line about something else does not help.\nLike this: for “We need a dog”, “My cousin has a bike” does not help.' });
   HOW('WRIT.PARA.L04.12', {
-    '“We should water the garden, ___ the plants look thirsty.” Which word gives the reason?': 'Read what comes after the gap.\nIs it a why, one example, or what happens next?\nLike this: “Wear a coat, since it is cold.” Since gives the why.',
-    '“Zeidy’s workshop has all kinds of clocks. ___, one old clock has no hands at all.” Which words fit?': 'Does the second sentence name one of the clocks?\nWhich linking words name one thing?\nLike this: “I love fruit. For example, I love pears.”',
+    '“We should water the garden, ___ the plants look thirsty.” Which word gives the reason?': 'Read what comes after the gap.\nIs it a why, one example, or what happens next?\nLike this: “Wear a coat, because it is cold.” Which choice works like because?',
+    '“Zeidy’s workshop has all kinds of clocks. ___, one old clock has no hands at all.” Which words fit?': 'Does the second sentence name one of the clocks?\nWhich linking words name one thing?\nLike this: “I love fruit. I love pears most.” The second line names one fruit.',
     '“It is raining hard. ___, the club will meet inside.” Which word fits?': 'What happens because of the rain?\nWhich linking word means “so”?\nLike this: “The bus is late. So we will wait.”' });
   HOW('WRIT.PARA.L04.13', {
     'Ari’s opinion: “Our shul should have a water fountain.” Which concluding statement is strong?': 'An ending wraps up, so cross out one that adds something new.\nCross out one that just stops.\nLike this: “So let’s build the swing this week!” wraps up and asks to act.',
