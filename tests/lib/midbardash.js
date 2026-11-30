@@ -63,6 +63,10 @@ module.exports = function () {
   if (triple) bad(triple + ' times the same gate kind came 3 times in a row'); if (three) bad(three + ' times a boy missed the same item 3 times in a row'); if (hintMiss) bad(hintMiss + ' times 2 misses were not followed by a hint (glow)'); if (reteachMiss) bad(reteachMiss + ' re-teaches came without 2 misses first');
   if (!reteaches) bad('no re-teach ever happened after 2 misses'); if (focusBad) bad('Focus Mode: a gate without exactly 2 choices or a Gold Rush (' + focusBad + ')');
   if (!notMet && !notErrorless && !tooNew && !triple && !three && !hintMiss && !focusBad) oks.push('Midbar Dash: every new item met before its first gate (errorless), at most 3 new a run, no kind 3 times in a row, 2 misses bring a hint then a re-teach, never 3 misses in a row, Focus Mode 2 choices and no Gold Rush');
+  { /* every Builder gate: fair, and its right pieces make exactly the syllable (מוֹ from מ + וֹ) */ let bb = 0, nb = 0;
+    D.worlds.forEach(w => w.levels.forEach(lv => lv.items.filter(i => D.items[i].kind === 'syl').forEach(i => { for (let s = 1; s < 6; s++) { const G = LE.gate(LE.fresh(), lv.id, i, 5, { R: LE.rng(s), kind: 'build' }); if (G.kind !== 'build') continue; nb++;
+      const made = G.parts.map(p => p.choices.filter(c => c.right)[0].he.replace('\u25CC', '')).join(''); if (!LE.fair(G) || made.normalize('NFC') !== D.items[i].he.normalize('NFC')) bb++; } })));
+    if (bb || !nb) bad(bb + ' Builder gates were unfair or built the wrong shape (' + nb + ' built)'); else oks.push('Midbar Dash: ' + nb + ' Builder gates: fair, and the pieces always make the exact syllable'); }
   { /* spacing and stars */ const P = LE.fresh(), t = T0; LE.meet(P, 'alef', t); LE.right(P, 'alef', t); const a = LE.st(P, 'alef');
     LE.right(P, 'alef', t + 60000); const b = LE.st(P, 'alef'); LE.right(P, 'alef', t + 120000); const c = LE.st(P, 'alef'); LE.right(P, 'alef', t + DAY); const d = LE.st(P, 'alef'); LE.wrong(P, 'alef', t + DAY); const e = LE.st(P, 'alef');
     if (!(a.s === 1 && a.due === LE.minOf(t + 10 * 60000))) bad('spacing: first right answer should come back in 10 minutes'); if (!(b.s === 2 && b.due === LE.minOf(t + 60000 + DAY))) bad('spacing: second right answer should come back in 1 day');
@@ -140,6 +144,8 @@ module.exports.page = async function (pg, map) {
         if (!/Here comes your game/.test(ov.textContent)) bad('no "Here comes your game!" cover while it loads');
         if (!ov.querySelector('.tlk-x')) bad('the kit X must be visible');
         if (!(await until(() => !document.getElementById('mdash-cover'), 8000))) bad('the game was not ready within 8 seconds'); o.readyMs = Math.round(performance.now() - t0);
+        { const r = f.getBoundingClientRect(), cs = getComputedStyle(ov); o.vis = { w: Math.round(r.width), h: Math.round(r.height), disp: cs.display, vis: cs.visibility };
+          if (cs.display === 'none' || r.width < 200 || r.height < 200) bad('the game window is hidden or tiny on the boy page (' + JSON.stringify(o.vis) + ')'); }
         o.open1 = true;
         return o;
       } catch (e) { bad('crashed: ' + (e && e.stack || e)); return o; }
@@ -152,7 +158,7 @@ module.exports.page = async function (pg, map) {
       const f = fr(); const ti = await f.evaluate(() => ({ btn: [...document.querySelectorAll('button')].filter(b => !b.classList.contains('tlk')).length, main: document.querySelectorAll('.tlk-main').length, start: !!document.querySelector('[data-md="start"]'), scr: window.MD_GAME && MD_GAME.S.screen }));
       if (ti.scr !== 'title') o.bad.push('the game should open on its title screen (got ' + ti.scr + ')'); if (ti.btn) o.bad.push('title: ' + ti.btn + ' buttons not from the kit'); if (ti.main !== 1) o.bad.push('title: exactly one main button expected, got ' + ti.main);
       /* play: Start -> placement -> answer a few gates by steering to the right lane */
-      await f.evaluate(() => MD_GAME.fast(4)); await f.click('[data-md="start"]'); await f.click('[data-md="place"]');
+      await f.evaluate(() => MD_GAME.fast(4)); const tap = async s => { await f.waitForSelector(s, { state: 'attached', timeout: 8000 }); await f.evaluate(q => document.querySelector(q).click(), s); }; await tap('[data-md="start"]'); await tap('[data-md="place"]');
       for (let i = 0; i < 400; i++) { const s = await f.evaluate(() => { const R = MD_GAME.run(); if (!R) return { done: true, scr: MD_GAME.S.screen }; const w = MD_GAME.laneOfRight(); if (w != null && R.target !== w) MD_GAME.steer(Math.sign(w - R.target)); return { n: R.n, scr: MD_GAME.S.screen }; }); if (s.done || s.n >= 3) break; await pg.waitForTimeout(40); }
       const au = await f.evaluate(() => ({ ac: window.__ac, au: window.__au, cover: (() => { const R = MD_GAME.run(); if (!R || !R.gates[0]) return null; const tabs = R.gates[0].rows[0].tabs.map(t => t.getBounds()); const els = ['hud', 'tip', 'howto', 'tools'].map(id => document.getElementById(id)).filter(Boolean).map(e => e.getBoundingClientRect());
         let hit = 0; tabs.forEach(a => els.forEach(b => { if (a.width && b.width && a.x < b.right && a.x + a.width > b.left && a.y < b.bottom && a.y + a.height > b.top) hit++; })); return hit; })() }));

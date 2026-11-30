@@ -1,7 +1,7 @@
 /* Midbar Dash: ALL the game's reading content, in one place (MIDBAR-DASH prompt, PART 8).
    Every fact here comes from a checked source already in the app:
      letters, names, dagesh and Shin/Sin: src/VoicePro.html (LIT) and src/OneBiteDataKodesh.html (LK.KRI.L01.01-L01.05)
-     nekudos and their sounds (Litvish havara): src/VoicePro.html (VOW) and src/KriyahMore.html (LK.KRI.L01.06-L02.04)
+     nekudos and their sounds (Litvish havara): src/VoicePro.html (VOW; Cholam "oh" as in KriyahMore.html, HoS 2026-11-30) and src/KriyahMore.html (LK.KRI.L01.06-L02.04)
      memory hooks and look-alike lines: the wording of those lessons, shortened to 12 words or fewer
    Nothing is computed from a guess. Each item carries its LK.KRI step and the file it was checked against (checked).
    The rebbe's proof sheet (docs/games/midbar-dash-proof.md) is made from this file by tools/midbar-dash-proof.js.
@@ -11,7 +11,7 @@
   /* ---- the Litvish sound of each consonant (VoicePro.html LIT) and of each nekuda (VoicePro.html VOW) ---- */
   var L = [
     /* id,       glyph, name,          sound, step,              hook (12 words or fewer) */
-    ['alef',    'א',  'Aleph',        '',   'LK.KRI.L01.01.a', 'Aleph is quiet. The nekudah does the talking.'],
+    ['alef',    'א',  'Aleph',        '',   'LK.KRI.L01.01.a', 'Aleph is quiet. It makes no sound by itself.'],
     ['beis',    'בּ', 'Beis',         'b',  'LK.KRI.L01.01.a', 'Beis has a dot inside and a corner: b.'],
     ['gimmel',  'ג',  'Gimmel',       'g',  'LK.KRI.L01.01.a', 'Gimmel kicks a foot: g.'],
     ['daled',   'ד',  'Daled',        'd',  'LK.KRI.L01.01.a', 'Daled has a roof and one leg: d.'],
@@ -33,7 +33,7 @@
     ['reish',   'ר',  'Reish',        'r',  'LK.KRI.L01.02.c', 'Reish is round on top: r.'],
     ['shin',    'שׁ', 'Shin',         'sh', 'LK.KRI.L01.02.d', 'Three heads, dot on the right: sh.'],
     ['tav',     'תּ', 'Tav',          't',  'LK.KRI.L01.02.d', 'Tav has a foot. Dot inside: t.'],
-    ['fchaf',   'ך',  'Final Chaf',   'ch', 'LK.KRI.L01.03.a', 'Final Chaf stretches Chaf’s back down below the line.'],
+    ['fchaf',   'ך',  'Final Chaf',   'ch', 'LK.KRI.L01.03.a', 'Final Chaf stretches its back down below the line: ch.'],
     ['fmem',    'ם',  'Final Mem',    'm',  'LK.KRI.L01.03.a', 'Final Mem is a closed square box.'],
     ['fnun',    'ן',  'Final Nun',    'n',  'LK.KRI.L01.03.a', 'Final Nun drops below the line. Vav stays up.'],
     ['ffei',    'ף',  'Final Fei',    'f',  'LK.KRI.L01.03.a', 'Final Fei keeps its tongue and drops down.'],
@@ -51,7 +51,7 @@
     ['tzeirei', 'ֵ', 'Tzeirei',       'ay', 'ay', 'LK.KRI.L01.07.a', 'Two dots side by side, like eyes. Tzeirei says ay.'],
     ['segol',   'ֶ', 'Segol',         'eh', 'eh', 'LK.KRI.L01.07.b', 'Three dots like a little triangle. Segol says eh.'],
     ['sheva',   'ְ', 'Sheva',         '’', 'uh', 'LK.KRI.L02.01.a', 'Two dots, one on top of the other: Sheva.'],
-    ['cholam',  'ֹ', 'Cholam',        'oy', 'oy', 'LK.KRI.L01.08.a', 'One dot on top, at the left corner. Cholam says oy.'],
+    ['cholam',  'ֹ', 'Cholam',        'oh', 'oh', 'LK.KRI.L01.08.a', 'One dot on top, at the left corner. Cholam says oh.'],
     ['chirik',  'ִ', 'Chirik',        'ee', 'ee', 'LK.KRI.L01.07.c', 'One dot under the letter. Chirik says ee.'],
     ['kubutz',  'ֻ', 'Kubutz',        'oo', 'oo', 'LK.KRI.L01.08.b', 'Three slanted dots under the letter. Kubutz says oo.'],
     ['shuruk',  'וּ', 'Shuruk',  'oo', 'oo', 'LK.KRI.L01.08.b', 'A Vav with a dot in its middle also says oo.'],
@@ -103,6 +103,9 @@
   var TWINS_NAMED = [['veis', 'vav'], ['ches', 'chaf'], ['tes', 'tav'], ['kaf', 'kuf'], ['samech', 'sin'], ['samech', 'sav'], ['sin', 'sav'], ['alef', 'ayin'],
     ['n.patach', 'n.chpatach'], ['n.segol', 'n.chsegol'], ['n.kometz', 'n.chkometz']];
   var TWINS_REBBE = [];   /* add [idA, idB] here when the rebbe marks a pair */
+  /* kept apart to be safe until the rebbe decides (fresh review 2026-11-30): a Sheva at the start sounds close to Segol. On the same letter
+     these never sit together. Cholam says "oh" (HoS 2026-11-30), as in the app's lessons (KriyahMore.html). */
+  var TWINS_CAUTION = [['n.sheva', 'n.segol'], ['n.sheva', 'n.chsegol']];
 
   /* ---- LOOK-ALIKES (PART 1.4 C): the gate shows one; the lanes show it and its look-alikes. After a miss the difference glows. */
   var LOOKS = [
@@ -129,7 +132,7 @@
   /* where the difference is on each look-alike letter (0..1 of the letter's box, from the top right): the part that glows */
   var SPOT = { beis: [0.12, 0.86], kaf: [0.12, 0.8], veis: [0.12, 0.86], chaf: [0.12, 0.8], daled: [0.1, 0.18], reish: [0.12, 0.2], fchaf: [0.14, 0.92],
     hei: [0.84, 0.32], ches: [0.84, 0.2], tav: [0.82, 0.9], vav: [0.5, 0.86], zayin: [0.5, 0.14], fnun: [0.5, 0.95], samech: [0.5, 0.9], fmem: [0.12, 0.88],
-    ayin: [0.6, 0.9], tzadi: [0.5, 0.9], gimmel: [0.8, 0.88], nun: [0.5, 0.88], tes: [0.4, 0.12], mem: [0.6, 0.9], pei: [0.6, 0.45], fei: [0.6, 0.45], shin: [0.15, 0.1], sin: [0.85, 0.1] };
+    ayin: [0.6, 0.9], tzadi: [0.5, 0.9], gimmel: [0.8, 0.88], nun: [0.5, 0.88], tes: [0.4, 0.12], mem: [0.8, 0.9], pei: [0.6, 0.45], fei: [0.6, 0.45], shin: [0.15, 0.1], sin: [0.85, 0.1] };
 
   /* ---- THE WORLDS AND LEVELS (PART 1.3), in the app's own Kriah order (TL_LK_ORDER; KriyahMore.html teaching order for nekudos) ---- */
   function ids(list) { return list; }
@@ -180,12 +183,12 @@
   /* the game's pictures that are in art/pics (the rest are drawn in code until they arrive; PART 3.6). Add a name when its file is added. */
   var ART = [];
 
-  var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, looks: LOOKS, spot: SPOT,
+  var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, twinsCaution: TWINS_CAUTION, looks: LOOKS, spot: SPOT,
     clipsReady: CLIPS_READY, art: ART, cs: CS };
   /* are a and b sound-twins? (same Litvish sound, or a pair named above) */
   D.twins = function (a, b) {
     if (a === b) return true; var A = ITEMS[a], B = ITEMS[b]; if (!A || !B) return false; if (A.snd === B.snd) return true;
-    var all = TWINS_NAMED.concat(TWINS_REBBE);
+    var all = TWINS_NAMED.concat(TWINS_REBBE, TWINS_CAUTION);
     for (var i = 0; i < all.length; i++) if ((all[i][0] === a && all[i][1] === b) || (all[i][0] === b && all[i][1] === a)) return true;
     if (A.kind === 'syl' && B.kind === 'syl') { var la = A.letter, lb = B.letter; if (A.nek === B.nek && D.twins(la, lb)) return true; if (A.letter === B.letter && D.twins('n.' + A.nek, 'n.' + B.nek)) return true; if (D.twins(la, lb) && D.twins('n.' + A.nek, 'n.' + B.nek)) return true; }
     return false;

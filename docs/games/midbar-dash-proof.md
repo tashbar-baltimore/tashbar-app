@@ -10,6 +10,8 @@ How a gate picks its choices: a listening gate never shows two items with the sa
 
 Named by the HoS: ⁨ב⁩ / ⁨ו⁩ · ⁨ח⁩ / ⁨כ⁩ · ⁨ט⁩ / ⁨תּ⁩ · ⁨כּ⁩ / ⁨ק⁩ · ⁨ס⁩ / ⁨שׂ⁩ · ⁨ס⁩ / ⁨ת⁩ · ⁨שׂ⁩ / ⁨ת⁩ · ⁨א⁩ / ⁨ע⁩ · ⁨אַ⁩ / ⁨אֲ⁩ · ⁨אֶ⁩ / ⁨אֱ⁩ · ⁨אָ⁩ / ⁨אֳ⁩.
 
+Kept apart to be safe until the rebbe decides: Sheva / Segol · Sheva / Chataf Segol (a Sheva at the start sounds close to Segol).
+
 Also: every pair of items in the tables below with the same sound. Marked by the rebbe: none yet.
 
 ## Look-alikes and the line he hears after a miss
@@ -42,7 +44,7 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨א⁩ | Aleph | quiet | Aleph is quiet. The nekudah does the talking. |  | ⁨ג⁩ ⁨ד⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
+| ⁨א⁩ | Aleph | quiet | Aleph is quiet. It makes no sound by itself. |  | ⁨ג⁩ ⁨ד⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
 | ⁨בּ⁩ | Beis | b | Beis has a dot inside and a corner: b. | ⁨כּ⁩ ⁨ב⁩ | ⁨ג⁩ ⁨ד⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
 | ⁨ג⁩ | Gimmel | g | Gimmel kicks a foot: g. | ⁨נ⁩ | ⁨בּ⁩ ⁨ד⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
 | ⁨ד⁩ | Daled | d | Daled has a roof and one leg: d. | ⁨ר⁩ ⁨ך⁩ | ⁨בּ⁩ ⁨ג⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
@@ -94,7 +96,7 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨ך⁩ | Final Chaf | ch | Final Chaf stretches Chaf’s back down below the line. | ⁨ד⁩ ⁨ר⁩ | ⁨ד⁩ ⁨ר⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
+| ⁨ך⁩ | Final Chaf | ch | Final Chaf stretches its back down below the line: ch. | ⁨ד⁩ ⁨ר⁩ | ⁨ד⁩ ⁨ר⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
 | ⁨ם⁩ | Final Mem | m | Final Mem is a closed square box. | ⁨ס⁩ | ⁨ן⁩ ⁨ס⁩ ⁨תּ⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨ט⁩ ⁨ך⁩ ⁨פּ⁩ ⁨ק⁩ ⁨שׁ⁩ ⁨ד⁩ ⁨ל⁩ ⁨נ⁩ ⁨ג⁩ ⁨ו⁩ ⁨ר⁩ ⁨י⁩ ⁨ץ⁩ ⁨ע⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
 | ⁨ן⁩ | Final Nun | n | Final Nun drops below the line. Vav stays up. | ⁨ו⁩ ⁨ז⁩ | ⁨ו⁩ ⁨ז⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
 | ⁨ף⁩ | Final Fei | f | Final Fei keeps its tongue and drops down. |  | ⁨ח⁩ ⁨ם⁩ ⁨תּ⁩ ⁨צ⁩ ⁨ז⁩ ⁨ס⁩ ⁨ן⁩ ⁨ט⁩ ⁨י⁩ ⁨נ⁩ ⁨ך⁩ ⁨פּ⁩ ⁨ק⁩ ⁨שׁ⁩ ⁨ר⁩ ⁨ד⁩ ⁨ו⁩ ⁨בּ⁩ ⁨מ⁩ ⁨ל⁩ ⁨כּ⁩ ⁨ץ⁩ ⁨ג⁩ ⁨ה⁩ ⁨ע⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
@@ -199,10 +201,10 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨אְ⁩ | Sheva | quick sound | Two dots, one on top of the other: Sheva. | ⁨אֵ⁩ | ⁨אַ⁩ ⁨אֵ⁩ ⁨אֶ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.01.a |
-| ⁨בְּ⁩ | Beis Sheva | b’ | Beis with a Sheva at the start: a quick b. |  | ⁨שְׁ⁩ ⁨בַּ⁩ ⁨בֶּ⁩ ⁨נְ⁩ ⁨לְ⁩ ⁨בֵּ⁩ ⁨דְ⁩ ⁨מְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
-| ⁨מְ⁩ | Mem Sheva | m’ | Mem with a Sheva at the start: a quick m. |  | ⁨מַ⁩ ⁨שְׁ⁩ ⁨מֶ⁩ ⁨לְ⁩ ⁨בְּ⁩ ⁨נְ⁩ ⁨דְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
-| ⁨לְ⁩ | Lamed Sheva | l’ | Lamed with a Sheva at the start: a quick l. |  | ⁨שְׁ⁩ ⁨לַ⁩ ⁨לֶ⁩ ⁨נְ⁩ ⁨מְ⁩ ⁨לֵ⁩ ⁨דְ⁩ ⁨בְּ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨אְ⁩ | Sheva | quick sound | Two dots, one on top of the other: Sheva. | ⁨אֵ⁩ | ⁨אַ⁩ ⁨אֵ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.01.a |
+| ⁨בְּ⁩ | Beis Sheva | b’ | Beis with a Sheva at the start: a quick b. |  | ⁨שְׁ⁩ ⁨בַּ⁩ ⁨לְ⁩ ⁨נְ⁩ ⁨בֵּ⁩ ⁨דְ⁩ ⁨מְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨מְ⁩ | Mem Sheva | m’ | Mem with a Sheva at the start: a quick m. |  | ⁨מַ⁩ ⁨שְׁ⁩ ⁨לְ⁩ ⁨בְּ⁩ ⁨נְ⁩ ⁨דְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨לְ⁩ | Lamed Sheva | l’ | Lamed with a Sheva at the start: a quick l. |  | ⁨שְׁ⁩ ⁨לַ⁩ ⁨מְ⁩ ⁨נְ⁩ ⁨לֵ⁩ ⁨דְ⁩ ⁨בְּ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
 | ⁨שְׁ⁩ | Shin Sheva | sh’ | Shin with a Sheva at the start: a quick sh. |  | ⁨שַׁ⁩ ⁨לְ⁩ ⁨שֵׁ⁩ ⁨מְ⁩ ⁨בְּ⁩ ⁨נְ⁩ ⁨דְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
 | ⁨נְ⁩ | Nun Sheva | n’ | Nun with a Sheva at the start: a quick n. |  | ⁨לְ⁩ ⁨גַ⁩ ⁨גֶ⁩ ⁨שְׁ⁩ ⁨מְ⁩ ⁨נֵ⁩ ⁨דְ⁩ ⁨בְּ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
 | ⁨דְ⁩ | Daled Sheva | d’ | Daled with a Sheva at the start: a quick d. |  | ⁨לְ⁩ ⁨רַ⁩ ⁨רֵ⁩ ⁨שְׁ⁩ ⁨מְ⁩ ⁨דֵ⁩ ⁨נְ⁩ ⁨בְּ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
@@ -211,13 +213,13 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨אֹ⁩ | Cholam | oy | One dot on top, at the left corner. Cholam says oy. | ⁨אִ⁩ | ⁨אֶ⁩ ⁨אֵ⁩ ⁨אַ⁩ ⁨אְ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.a |
-| ⁨אֹ⁩ | Aleph Cholam | oy | Aleph is quiet. Cholam says oy. |  | ⁨דֹ⁩ ⁨אַ⁩ ⁨אֶ⁩ ⁨נֹ⁩ ⁨לֹ⁩ ⁨אֵ⁩ ⁨מוֹ⁩ ⁨בֹּ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨בֹּ⁩ | Beis Cholam | boy | Beis says b. Cholam says oy. Together: boy. |  | ⁨בַּ⁩ ⁨בֵּ⁩ ⁨דֹ⁩ ⁨לֹ⁩ ⁨נֹ⁩ ⁨בְּ⁩ ⁨מוֹ⁩ ⁨בֶּ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨לֹ⁩ | Lamed Cholam | loy | Lamed says l. Cholam says oy. Together: loy. |  | ⁨לַ⁩ ⁨לֵ⁩ ⁨דֹ⁩ ⁨בֹּ⁩ ⁨נֹ⁩ ⁨לְ⁩ ⁨מוֹ⁩ ⁨לֶ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨דֹ⁩ | Daled Cholam | doy | Daled says d. Cholam says oy. Together: doy. |  | ⁨רַ⁩ ⁨דֵ⁩ ⁨לֹ⁩ ⁨בֹּ⁩ ⁨נֹ⁩ ⁨דְ⁩ ⁨מוֹ⁩ ⁨רֵ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨נֹ⁩ | Nun Cholam | noy | Nun says n. Cholam says oy. Together: noy. |  | ⁨גַ⁩ ⁨נֵ⁩ ⁨לֹ⁩ ⁨בֹּ⁩ ⁨דֹ⁩ ⁨נְ⁩ ⁨מוֹ⁩ ⁨גֶ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨מוֹ⁩ | Mem Cholam | moy | Mem says m. Cholam says oy. Together: moy. |  | ⁨לֹ⁩ ⁨מַ⁩ ⁨מְ⁩ ⁨דֹ⁩ ⁨בֹּ⁩ ⁨מֶ⁩ ⁨נֹ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨אֹ⁩ | Cholam | oh | One dot on top, at the left corner. Cholam says oh. | ⁨אִ⁩ | ⁨אֶ⁩ ⁨אֵ⁩ ⁨אַ⁩ ⁨אְ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.a |
+| ⁨אֹ⁩ | Aleph Cholam | oh | Aleph is quiet. Cholam says oh. |  | ⁨דֹ⁩ ⁨אַ⁩ ⁨אֶ⁩ ⁨נֹ⁩ ⁨לֹ⁩ ⁨אֵ⁩ ⁨מוֹ⁩ ⁨בֹּ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨בֹּ⁩ | Beis Cholam | boh | Beis says b. Cholam says oh. Together: boh. |  | ⁨בַּ⁩ ⁨בֵּ⁩ ⁨דֹ⁩ ⁨לֹ⁩ ⁨נֹ⁩ ⁨בְּ⁩ ⁨מוֹ⁩ ⁨בֶּ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨לֹ⁩ | Lamed Cholam | loh | Lamed says l. Cholam says oh. Together: loh. |  | ⁨לַ⁩ ⁨לֵ⁩ ⁨דֹ⁩ ⁨בֹּ⁩ ⁨נֹ⁩ ⁨לְ⁩ ⁨מוֹ⁩ ⁨לֶ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨דֹ⁩ | Daled Cholam | doh | Daled says d. Cholam says oh. Together: doh. |  | ⁨רַ⁩ ⁨דֵ⁩ ⁨לֹ⁩ ⁨בֹּ⁩ ⁨נֹ⁩ ⁨דְ⁩ ⁨מוֹ⁩ ⁨רֵ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨נֹ⁩ | Nun Cholam | noh | Nun says n. Cholam says oh. Together: noh. |  | ⁨גַ⁩ ⁨נֵ⁩ ⁨לֹ⁩ ⁨בֹּ⁩ ⁨דֹ⁩ ⁨נְ⁩ ⁨מוֹ⁩ ⁨גֶ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨מוֹ⁩ | Mem Cholam | moh | Mem says m. Cholam says oh. Together: moh. |  | ⁨לֹ⁩ ⁨מַ⁩ ⁨מְ⁩ ⁨דֹ⁩ ⁨בֹּ⁩ ⁨מֶ⁩ ⁨נֹ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
 
 ### W2.7 · Chirik (`LK.KRI.L01.07.c`)
 
@@ -235,7 +237,7 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨אֻ⁩ | Kubutz | oo | Three slanted dots under the letter. Kubutz says oo. | ⁨אֶ⁩ | ⁨אֶ⁩ ⁨אַ⁩ ⁨אֵ⁩ ⁨אֹ⁩ ⁨אִ⁩ ⁨אְ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.b |
+| ⁨אֻ⁩ | Kubutz | oo | Three slanted dots under the letter. Kubutz says oo. | ⁨אֶ⁩ | ⁨אֶ⁩ ⁨אַ⁩ ⁨אֵ⁩ ⁨אֹ⁩ ⁨אִ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.b |
 | ⁨וּ⁩ | Shuruk | oo | A Vav with a dot in its middle also says oo. |  | ⁨אַ⁩ ⁨אֹ⁩ ⁨אֵ⁩ ⁨אְ⁩ ⁨אֶ⁩ ⁨אִ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.b |
 | ⁨אֻ⁩ | Aleph Kubutz | oo | Aleph is quiet. Kubutz says oo. |  | ⁨בֻּ⁩ ⁨אַ⁩ ⁨אֶ⁩ ⁨לֻ⁩ ⁨אִ⁩ ⁨אֵ⁩ ⁨דֻ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
 | ⁨בֻּ⁩ | Beis Kubutz | boo | Beis says b. Kubutz says oo. Together: boo. |  | ⁨בַּ⁩ ⁨בֵּ⁩ ⁨אֻ⁩ ⁨בִּ⁩ ⁨לֻ⁩ ⁨בְּ⁩ ⁨דֻ⁩ ⁨בֶּ⁩ ⁨בֹּ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
@@ -249,7 +251,7 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
 | ⁨אֲ⁩ | Chataf Patach | ah | Patach with a Sheva beside it: a quick ah. |  | ⁨אֵ⁩ ⁨אִ⁩ ⁨אֻ⁩ ⁨וּ⁩ ⁨אֹ⁩ ⁨אֱ⁩ ⁨אֶ⁩ ⁨אֳ⁩ ⁨אְ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
-| ⁨אֱ⁩ | Chataf Segol | eh | Segol with a Sheva beside it: a quick eh. |  | ⁨אֵ⁩ ⁨אִ⁩ ⁨אֻ⁩ ⁨וּ⁩ ⁨אֹ⁩ ⁨אֲ⁩ ⁨אֳ⁩ ⁨אְ⁩ ⁨אַ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
+| ⁨אֱ⁩ | Chataf Segol | eh | Segol with a Sheva beside it: a quick eh. |  | ⁨אֵ⁩ ⁨אִ⁩ ⁨אֻ⁩ ⁨וּ⁩ ⁨אֹ⁩ ⁨אֲ⁩ ⁨אֳ⁩ ⁨אַ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
 | ⁨אֳ⁩ | Chataf Kometz | aw | Kometz with a Sheva beside it: a quick aw. |  | ⁨אֵ⁩ ⁨אִ⁩ ⁨אֻ⁩ ⁨וּ⁩ ⁨אֹ⁩ ⁨אֲ⁩ ⁨אֶ⁩ ⁨אֱ⁩ ⁨אְ⁩ ⁨אַ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
 | ⁨אֲ⁩ | Aleph Chataf Patach | ah | Aleph is quiet. Chataf Patach says ah. |  | ⁨אֵ⁩ ⁨אֻ⁩ ⁨הֲ⁩ ⁨חֲ⁩ ⁨אֱ⁩ ⁨אֶ⁩ ⁨אֳ⁩ ⁨אֹ⁩ ⁨אִ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
 | ⁨הֲ⁩ | Hei Chataf Patach | hah | Hei says h. Chataf Patach says ah. Together: hah. |  | ⁨אֲ⁩ ⁨חֲ⁩ ⁨חֳ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
@@ -264,5 +266,5 @@ No beat splits and no word meanings yet: those come with World 3 (Blending Bridg
 
 ## Open questions for the rebbe
 
-- **Cholam:** the game follows the app's havara table (`src/VoicePro.html` `VOW`: Cholam says "oy"). Some older lessons in `src/KriyahMore.html` write Cholam as "oh". The recordings will be in your own voice; please tell us which spelling to show.
+- **Cholam:** the HoS decided "oh" (2026-11-30), the same as the lessons in `src/KriyahMore.html`.
 - **Ayin and Tzadi:** the line "Tzadi sits on a flat floor. Ayin’s floor slants down." is new wording. Please confirm or give a better one.

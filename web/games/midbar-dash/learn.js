@@ -99,10 +99,15 @@
     if (o.avoid && ks.length > 1 && ks[0] === o.avoid) kind = ks[1];
     if (kind === 'build' && it.kind !== 'syl') kind = 'name';
     var g = { item: id, kind: kind, step: step, glow: step <= 1 || !!o.hint, magnet: step <= 1 || !!o.hint, phase: o.phase || 'run', world: wid };
+    if (kind === 'build' && pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).length < 2) kind = 'name';   /* too few nekudos taught yet to build with */
+    g.kind = kind;
     if (kind === 'build') {
       var lp = pickChoices(P, lid, it.letter, 2, n, 'hear', R), np = pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).filter(function (x) { return x !== 'n.shuruk' || it.nek === 'shuruk'; });
       g.parts = [{ choices: shuffle(lp, R).map(function (x) { return { id: x, he: D.items[x].he, right: x === it.letter }; }) },
-        { choices: shuffle(np, R).map(function (x) { var N = D.items[x]; return { id: x, he: N.id === 'n.shuruk' ? 'וּ' : '◌' + N.mark, right: x === 'n.' + it.nek }; }) }];
+        { choices: shuffle(np, R).map(function (x) { var N = D.items[x], rt = x === 'n.' + it.nek, lh = D.items[it.letter].he;
+          /* the piece is exactly what follows the letter in the syllable (so מוֹ is built from מ + וֹ, never מֹ) */
+          var piece = rt && it.he.indexOf(lh) === 0 && it.he.length > lh.length ? it.he.slice(lh.length) : (N.id === 'n.shuruk' ? 'וּ' : N.mark);
+          if (/^[\u0591-\u05C7]/.test(piece)) piece = '◌' + piece; return { id: x, he: piece, right: rt }; }) }];
       g.prompt = { he: '', clip: it.clip, text: it.sound }; g.choices = g.parts[0].choices; return g; }
     var ch = pickChoices(P, lid, id, step, n, kind, R);
     g.choices = shuffle(ch, R).map(function (x) { var X = D.items[x];

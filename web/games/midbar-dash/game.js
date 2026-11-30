@@ -465,7 +465,7 @@
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
     row.done = true; var rt = row.tabs.filter(function (t) { return t.c.right; })[0];
-    if (g.G.kind === 'build') { g.okAll = (g.okAll !== false) && ok; builtShow((document.getElementById('built') ? document.getElementById('built').textContent : '') + (rt.c.he === '◌' + D.items['n.' + D.items[g.G.item].nek].mark ? D.items['n.' + D.items[g.G.item].nek].mark : rt.c.he).replace('◌', ''));
+    if (g.G.kind === 'build') { g.okAll = (g.okAll !== false) && ok; builtShow((document.getElementById('built') ? document.getElementById('built').textContent : '') + rt.c.he.replace('◌', ''));
       if (ok) { AU.chime(); burst(pick.x, pick.y, 10); } else { AU.thud(); R.stumbleT = 0.45; }
       if (g.row < g.rows.length - 1) { g.row++; return; } ok = g.okAll; }
     g.crossed = true; R.waiting = false; waitUi(false); tip('');
