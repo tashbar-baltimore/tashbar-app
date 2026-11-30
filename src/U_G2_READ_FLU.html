@@ -425,5 +425,167 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Tap every word where p and h say fff.', how: ['Look for p and h side by side.', 'Do they make one sound together?'] }],
     done: 'P and h together often say *fff*. In two joined words, they stay apart.' });
 
+  /* ---------- batch 4: .16 .17 .18 .19 .20 ---------- */
+
+  L('READ.FLU.L03.16', {
+    style: 'levels', band: 'B23',
+    today: 'Know when to double before -ing',
+    hook: { kind: 'mystery', pic: '🏃', m: { type: 'photo', id: 'running-track-curve-lanes', file: 'running-track-curve-lanes.webp', w: 1100, h: 736, alt: 'The curved lanes of an empty running track' },
+      t: 'Field day! Chaim is running fast.', q: 'Why does running have two n\'s?',
+      pay: 'Run: one vowel, then *one* last letter. So the n *doubles*!' },
+    learn: [
+      { t: 'One vowel, then one last letter: *double* it.', m: { type: 'tiles', w: ['swim', 'm', 'ing'], hi: [1] } },
+      { t: 'Double, add -ing, or drop the *e*?', act: { type: 'sort', bins: ['Double it', 'Just add -ing', 'Drop the e'], cards: [['hop', 0], ['help', 1], ['bake', 2], ['clap', 0], ['jump', 1], ['ride', 2]],
+        say: 'Sort each word by what it needs before -ing.', how: ['Look at the last letters of each word.', 'Two letters after the vowel, like l-p? Nothing doubles.'] } },
+      { t: 'Cover -ing and one letter: the *base word*.', act: { type: 'cloze', q: 'Ezra was jogging around the track.', t: 'The base word of jogging is ___.', o: ['jog', 'jogg', 'joge'], a: 'jog',
+        say: 'Pick the base word of jogging.', how: ['Cover the -ing with your finger.', 'Two g\'s left? Take one away.'] } }],
+    play: [
+      { type: 'dictation', story: 'Dovid jumps on one foot to the end.', q: 'What was Dovid doing?',
+        hear: 'Dovid was hopping fast.', w: ['Dovid', 'was', 'hopping', 'fast.'], extra: ['hoping', 'hopeing'],
+        say: 'Build what Dovid was doing.', how: ['Start with the name and a capital D.', 'Hop has a short o and one p. What does it need?'] },
+      { type: 'parts', story: 'Next is the rope game. Nissim jumps again and again.', q: 'Nissim is ___ rope.',
+        parts: ['skip', 'p', 'ing'], roles: ['part', 'part', 'part'], extra: ['e', 's'], mean: 'jumping over the rope again and again',
+        say: 'Build the word for what Nissim does.', how: ['The base word has a short i and one p.', 'Give the last letter a partner. Then add the ending.'] },
+      { type: 'findall', mis: true, story: 'Moshe wrote the field day games. He forgot some doubles.', q: 'Which words are spelled wrong?',
+        grid: ['geting', 'skipping', 'tuging', 'jumping', 'swiming', 'resting'], find: ['geting', 'tuging', 'swiming'], findSay: 'word that forgot to double',
+        say: 'Find every word on the list that forgot to double.', how: ['Look at the letters just before -ing.', 'One vowel, then one letter? It needed a partner.'] }],
+    done: 'One vowel, one last letter? We *doubled the letter*. Then add *-ing*.' });
+
+  HOW('READ.FLU.L03.16', {
+    'Read: "Yanky was digging in the sand." What happened to the base word dig?': 'Say dig, then digging.\nLook at the letters just before -ing.',
+    'Read: "The frog was sitting on a rock." What happened to the base word sit?': 'Say sit, then sitting.\nLook at the letters just before -ing.',
+    'Read: "Mendy was clapping for the band." What is the base word of clapping?': 'Cover the -ing with your finger.\nTwo of the same letter left? Take one away.'
+  });
+
+  L('READ.FLU.L03.17', {
+    style: 'teachback', band: 'B23',
+    today: 'Read the endings -ful, -less, -ly and -ness',
+    hook: { kind: 'fact', pic: '🍂', m: { type: 'photo', id: 'broom-sweeping-leaves', file: 'broom-sweeping-leaves.webp', w: 1024, h: 683, alt: 'A broom sweeping a pile of dry leaves on the ground' },
+      t: 'Did you know? An ending can add meaning.', q: 'Add -ful to help. What does it mean?',
+      pay: '*Helpful* means *full of* help. One ending changed it!' },
+    learn: [
+      { t: 'An *ending* sticks on a word\'s back.', m: { type: 'tiles', w: ['help', 'ful'], hi: [1] } },
+      { t: 'Sing what each *ending* means!', m: { type: 'chant', lines: ['-ful is full, -less is none,', '-ly tells how a job is done,', '-ness names it: kind, kindness!'] } },
+      { t: 'Cover the *ending*. Add its meaning back.', act: { type: 'listen', hear: 'The floor is spotless now.', q: '"The floor is spotless now," said Yehuda.', o: ['no spots at all', 'full of spots', 'spots again'], a: 'no spots at all',
+        say: 'Tap what spotless means.', how: ['Cover -less. Read the base word: spot.', 'Cloudless works the same way: no clouds at all.'] } },
+      { t: '-ness makes a naming word: kind, *kindness*.', act: { type: 'dictation', q: 'Night came. The sky got dark.', hear: 'The darkness came fast.', w: ['The', 'darkness', 'came', 'fast.'], extra: ['darknes', 'darkniss'],
+        say: 'Put the night sentence together.', how: ['Dark stays the same, like sad in sadness.', 'Check the end of the ending.'] } }],
+    play: [
+      { type: 'parts', story: 'Meir sweeps leaves for Mister Gold. He sings as he works.', q: 'How does Meir work?',
+        parts: ['cheer', 'ful', 'ly'], roles: ['part', 'part', 'part'], extra: ['less', 'ness'], mean: 'in a way full of cheer',
+        say: 'Build the word that tells how Meir works.', how: ['Find the base word first.', 'Carefully means with care. Which endings fit cheer?'] },
+      { type: 'write', story: 'Your cousin Gedalya reads hopeless. He does not know it.', q: 'What does hopeless mean?', find: 'Write it to teach him.',
+        keys: [{ w: ['without', 'no', 'none', 'zero', 'not any', 'not have', 'do not have', 'don\'t have', 'have any', 'nothing'], tip: 'Tell what -less adds to hope.', neg: false }],
+        min: 2, max: 15, model: 'Hopeless means without hope.',
+        say: 'Write what hopeless means for your brother.', how: ['Cover -less. Read the base word.', 'Then tell what -less adds to it.'] },
+      { type: 'voice', story: 'On Sunday, the chesed club helps Mister Gold.', text: 'The boys worked quickly. / The yard was spotless. / Mister Gold was thankful. / Such kindness!', focus: 'words',
+        q: 'Read the helper story with every ending.', say: 'Read the helper story aloud, two times.',
+        how: ['Hear it first. Then you read.', 'Say every ending: -ful, -less, -ly, -ness.'], tell: 'You read every ending!' }],
+    done: '*-ful* is full. *-less* is none. -ly tells how. *-ness* names it.' });
+
+  HOW('READ.FLU.L03.17', {
+    'Read: "The night was cloudless, and the stars were bright." What does cloudless mean?': 'Cover the ending -less. Read the base word.\nThen add what -less means.',
+    'Read: "Dovid was fearless on the slide." What does fearless mean?': 'Cover the ending -less. Read the base word.\nThen add what -less means.',
+    'Read: "Avi carried the tray carefully." How did Avi carry it?': 'Cover -ly, then -ful. Read the base word.\nThink: -ful means full of it.',
+    'Read: "Mendy felt sadness when the trip was over." What is the base word of sadness?': 'Cover the ending -ness.\nWhat word is left?'
+  });
+
+  L('READ.FLU.L03.18', {
+    style: 'case', band: 'B23',
+    today: 'Read a play: only your line, right on your cue',
+    hook: { kind: 'predict', pic: '🎭', m: { type: 'photo', id: 'core-w13-bookresponse-today', file: 'core-w13-bookresponse-today.webp', w: 1100, h: 619, alt: 'A boy gives a thumbs up as he tells his friends about a book he liked' },
+      t: 'The boys put on a play. AVI: (upset) Where is my book?', q: 'What will Avi say out loud?',
+      o: ['Where is my book?', 'Upset. Where is my book?'],
+      pay: 'He says only his *line*. Not his name, not the ( ) word.' },
+    learn: [
+      { t: 'First the *name*. Then the ( ) word. Then the line.', m: { type: 'tiles', w: ['NISSIM:', '(happily)', 'Here it is!'], hi: [2] } },
+      { t: 'You read Mendy. Chaim\'s line is your *cue*.', m: { type: 'scene', e: '🎭 👉 🙋', t: 'CHAIM: Is it here? / MENDY: Not yet!' } },
+      { who: { q: 'You read Yosef. SHIMON: Who will help? / MENDY: I will! / YOSEF: Me too! Which line is Yosef\'s *cue*?', o: [['Moshe', 'Shimon\'s line'], ['Ezra', 'Mendy\'s line']], a: 1,
+        why: 'Your *cue* is the line just before yours.' } },
+      { t: 'The ( ) word tells *how* it sounds.', act: { type: 'cloze', q: 'REFAEL: (out of air) I ran up all the steps!', t: 'Refael should sound ___.', o: ['puffing and tired', 'slow and sad', 'happy and giggly'], a: 'puffing and tired',
+        say: 'Pick how Refael should sound.', how: ['Find the word in ( ).', 'Act it out. How does your voice sound?'] } }],
+    play: [
+      { type: 'organizer', shape: 'chain', story: 'AVI: (upset) My book is gone! / MEIR: Did you look on the shelf? / AVI: (sadly) Yes. It is not there.', q: 'You read Meir. Find your cue and line.',
+        slots: ['Your cue', 'Your line'], join: 'then', cards: ['AVI: My book is gone!', 'MEIR: Did you look on the shelf?'], extra: ['AVI: Yes. It is not there.', 'NISSIM: Here it is!'],
+        say: 'Put your cue, then your line, in the chain.', how: ['Find MEIR in the play.', 'Your cue is the line just before yours.'] },
+      { type: 'findall', story: 'RAV LEVI: (softly) Let us all look. / DOVID: (happily) Maybe it is here!', q: 'Which parts does a reader skip?',
+        grid: ['RAV LEVI:', '(softly)', 'Let us all look.', 'DOVID:', '(happily)', 'Maybe it is here!'], find: ['RAV LEVI:', '(softly)', 'DOVID:', '(happily)'], findSay: 'part a reader skips',
+        say: 'Tap every part a reader does not say out loud.', how: ['A name has two dots after it.', 'A ( ) word tells how to sound. Skip it.'] },
+      { type: 'voice', story: 'You are Avi. You lost your book. Then Nissim finds it!', text: 'My book is gone! / Yes. It is not there. / Thank you, Nissim!', focus: 'feel',
+        q: 'Read only Avi\'s lines, with feeling.', say: 'Say each of your lines the way Avi feels.',
+        how: ['Upset first, then sad.', 'Last, sound glad and thankful.'], tell: 'You read only your part, with feeling!' },
+      { type: 'storymap', story: 'NAFTALI: The rain stopped! / MENDY: (happily) Can we go out? / YOSEF: Yes, let us go!', q: 'Which line does each boy wait for?',
+        slots: ['Mendy waits for', 'Yosef waits for'], cards: ['Naftali\'s line', 'Mendy\'s line'], extra: ['Yosef\'s line'],
+        say: 'Put each cue line in the box of the boy who waits.', how: ['Find each boy\'s name.', 'Look at the line just before his.'] }],
+    done: 'Know your *cue*. Say just your line, with its feeling.' });
+
+  L('READ.FLU.L03.19', {
+    style: 'workshop', band: 'B23',
+    today: 'Make each play line sound the way it should',
+    hook: { kind: 'story', pic: '❄️', m: { type: 'photo', id: 'two-snowmen-in-yard', file: 'two-snowmen-in-yard.webp', w: 1100, h: 1100, alt: 'Two snowmen with stick arms in deep snow' },
+      t: 'A snow day! The boys write a play.', q: 'How does a very cold boy talk?',
+      pay: 'His voice *shakes*: "B-b-brrr!" A play tells you *how* to sound.' },
+    learn: [
+      { t: 'Act out the ( ) word. Your *voice* follows.', m: { type: 'tiles', w: ['YOSEF:', '(shaking)', 'My hands are like ice!'], hi: [1] } },
+      { t: 'A loud line needs a strong *end mark*.', act: { type: 'dictation', q: 'Ezra yelled it across the yard.', hear: 'Come and see our fort!', w: ['Come', 'and', 'see', 'our', 'fort!'], extra: ['fort.'],
+        say: 'Build the line Ezra yelled.', how: ['Start with a capital C.', 'Ezra yelled. Pick the end mark that fits.'] } },
+      { t: 'Read one line in three *voices*!', m: { type: 'move', t: 'Say "Look at the snow." Shake it: shaky and cold. Now shout it. Now whisper it.' } },
+      { t: 'Find the *strongest* line. Check both clues.', act: { type: 'evidence', q: 'Avi reads three lines.', p: ['AVI: (softly) Good night.', 'AVI: (yelling) Look out! Look out!', 'AVI: Good night.'], a: 1, look: 'the strongest line',
+        say: 'Tap the line that needs the biggest voice.', how: ['Read each ( ) word.', 'Then look at each end mark.'] } }],
+    play: [
+      { type: 'voice', story: 'AVI: (shaking) Brrr, so cold! / MEIR: (proudly) Our fort is done! / CHAIM: (softly) Shh, here comes Abba.', text: 'Brrr, so cold! / Our fort is done! / Shh, here comes Abba.', focus: 'marks',
+        q: 'Let the ( ) word set each voice.', say: 'Read the three lines in three voices.',
+        how: ['Find the ( ) word for each line.', 'Avi\'s line shakes. Then sound proud, then whisper.'], tell: 'Cold, then proud, then soft: you did it!' },
+      { type: 'write', what: 'word', story: 'The fort tips over. Snow lands on Shlomo. He is fine! Chaim says his ( ) word is wrong.', q: 'SHLOMO: (whispering) Whoa! The fort fell over!',
+        find: 'Write a better ( ) word for this line.',
+        keys: [{ w: ['yelling', 'shouting', 'calling', 'crying', 'loudly', 'surprised', 'laughing', 'giggling', 'shocked', 'upset', 'screaming', 'loud', 'shout', 'yell', 'worried', 'afraid', 'frightened', 'scared', 'panicked', 'nervous', 'excited', 'happily'], tip: 'Look at the ! marks. How does he sound?' }],
+        traps: [{ w: ['sleepy', 'yawning', 'quietly', 'softly', 'calm', 'whispering'], tip: 'Look at the ! marks. Would he be quiet?' }],
+        min: 1, max: 3, model: 'yelling',
+        say: 'Write a better ( ) word for Shlomo\'s line.', how: ['Read his line. Look at the ! marks.', 'Does a whisper fit those marks? How would he sound?'] },
+      { type: 'organizer', shape: 'compare', story: 'Dovid cheers about the fort. Meir is cold and quiet.', q: 'Build a loud line and a soft line.',
+        cols: ['Dovid: loud line', 'Meir: soft line'], rows: ['( ) word', 'End mark'], cards: ['(cheering)', '(quietly)', '!', '.'],
+        say: 'Put each part under the loud line or the soft line.', how: ['Who is happy? Who is cold and quiet?', 'A loud line ends with a strong mark.'] }],
+    done: 'Read the ( ) word. Check the *end mark*. Then sound *strong* or soft.' });
+
+  HOW('READ.FLU.L03.19', {
+    'Which line should sound the strongest?': 'Read the ( ) word in each line.\nThen look at the end marks. Which asks for the biggest voice?',
+    'Which of Avi\'s lines should sound the strongest?': 'Read the ( ) word in each line.\nThen look at the end marks. Which asks for the biggest voice?'
+  });
+
+  L('READ.FLU.L03.20', {
+    style: 'levels', band: 'B23',
+    today: 'Spot every Grade 2 pattern and read it smooth',
+    hook: { kind: 'challenge', pic: '🪧', m: { type: 'photo', id: 'w48-g5u1-opener', file: 'w48-g5u1-opener.webp', w: 1100, h: 620, alt: 'Five boys at a library table plan a big three-part poster with a bee at the top' },
+      t: 'The club fair is today. Each poster has a tricky word.', q: 'Which word has a quiet letter?', o: ['knot', 'gum', 'city'],
+      pay: '*Knot*! You see the k, but it is *quiet*.' },
+    learn: [
+      { t: 'In knot, your eyes see a *k*. Your ears do not.', m: { type: 'photo', id: 'red-cord-simple-knot', file: 'red-cord-simple-knot.webp', w: 1100, h: 495, alt: 'A red cord with one knot tied in it, on a white background' } },
+      { t: 'Say it. Which letter makes no *sound*?', act: { type: 'listen', hear: 'wrist', q: 'Avi wears a watch on his wrist.', o: ['w', 'r', 't'], a: 'w',
+        say: 'Tap the letter you can\'t hear in wrist.', how: ['Say wrist slowly.', 'Which letter do you see but not hear?'] } },
+      { t: 'Often, g goes *soft* before e, i, y.', act: { type: 'findall', grid: ['page', 'gate', 'gym', 'got', 'giant', 'gum'], find: ['page', 'gym', 'giant'], findSay: 'g that says j',
+        say: 'Find every g that says j.', how: ['Look at the letter right after the g.', 'Is it e, i or y?'] } }],
+    play: [
+      { type: 'parts', story: 'The boys made a plan. Now the posters are up.', q: 'Last week we ___ it.',
+        parts: ['plan', 'n', 'ed'], roles: ['part', 'part', 'part'], extra: ['e', 'd'], mean: 'made a plan for',
+        say: 'Build the word that fits the blank.', how: ['The base word has one vowel, then one n.', 'One vowel, one last letter: what does it need?'] },
+      { type: 'edit', story: 'Shlomo made the art club poster. He made three slips.', t: 'We are cuting paper and makeing masks. We tryed new paints.',
+        fix: [{ at: 'cuting', to: 'cutting', o: ['cuteing', 'cutin'], why: 'Cut has a short u. Double the t.', hint: 'Is the u short or long?' },
+          { at: 'makeing', to: 'making', o: ['makking', 'makin'], why: 'Make dropped the e before -ing.', hint: 'Make ends with a quiet e.' },
+          { at: 'tryed', to: 'tried', o: ['tryd', 'tride'], why: 'Try ends in r, then y. The y turns to i.', hint: 'Look at the letter before the y.' }],
+        say: 'Fix the three spelling slips on the poster.', how: ['Read each -ing and -ed word slowly.', 'Ask: double, drop the e, or y to i?'] },
+      { type: 'dictation', story: 'Ezra helps at the chess table. He writes something for it.', q: 'What did Ezra make?',
+        hear: 'Ezra wrote a nice sign.', w: ['Ezra', 'wrote', 'a', 'nice', 'sign.'], extra: ['wrot', 'sine.', 'nise'],
+        say: 'Build what Ezra did at the fair.', how: ['Start with a capital E.', 'Wrote has a quiet w. Sign has a quiet g.'] },
+      { type: 'voice', story: 'Eli made a sign for his club.', text: 'Eli tied a knot. / He hung the sign up. / Then he waved and hopped!', focus: 'pace',
+        q: 'Read the story at talking speed.', say: 'Read Eli\'s story aloud at talking speed.',
+        how: ['Not too fast, not too slow.', 'Glide over each tricky word.'], tell: 'Smooth and steady, like talking!' }],
+    done: 'You know every *pattern*. Read them all *smooth*!' });
+
+  HOW('READ.FLU.L03.20', {
+    'Read: "Dovid wrapped the cookies in a napkin." Which letter in wrapped is quiet?': 'Look at the first two letters.\nWhich one do you see but not hear?',
+    'Read: "Rabbi Feld smiled at the boys." What happened to the base word smile?': 'Write smile, then smiled.\nWhat changed at the end?',
+    'Read: "The boys clapped for Dovid." What happened to the base word clap?': 'Write clap, then clapped.\nWhat changed at the end?'
+  });
+
 })(window.ONE_BITE, window.TL_DO);
 </script>
