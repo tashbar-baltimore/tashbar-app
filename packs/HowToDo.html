@@ -784,6 +784,8 @@ Object.assign(TL_DO, (function(){
   f: SA(function(it){ var q = Q(it), m;
    if ((m = q.match(/short hand is just past (\d+)\. The long hand points to (\d+)/i)))
     return 'The short hand is just past ' + m[1] + ', so the hour is ' + m[1] + '.\nThe long hand is on ' + m[2] + '. Count by 5s, one count for each number from 1 to ' + m[2] + '.\nPut the hour, then the minutes. Tap that time.';
+   if ((m = q.match(/short hand is between (\d+) and (\d+)\. The long hand points to (\d+)/i)))
+    return 'The short hand is between ' + m[1] + ' and ' + m[2] + '. It has not reached ' + m[2] + ' yet, so the hour is ' + m[1] + '.\nThe long hand is on ' + m[3] + '. Count by 5s, one count for each number from 1 to ' + m[3] + '.\nPut the hour, then the minutes. Tap that time.';
    if ((m = q.match(/long hand points to (\d+)/i)))
     return 'Each number on the clock is 5 minutes.\nCount by 5s, one count for each number from 1 to ' + m[1] + '.\nType the number you stop on.';
    if (/a\.m\.|p\.m\.|…/.test(q) || /morning|afternoon|night|evening/i.test(q))
