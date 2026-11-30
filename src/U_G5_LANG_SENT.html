@@ -104,7 +104,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Sort each part: cut it, or keep it.', how: ['Does it tell something new?', 'Repeats and empty words get cut.'] } }],
     play: [
       { type: 'write', q: 'Moshe’s second sign. The bike owner, who owns the bike, can call Moshe.',
-        keys: [{ w: ['owner', 'bike', 'your'], tip: 'Keep who should call: the owner.' }, { w: ['call'], tip: 'Keep what to do: call.' }, { w: ['Moshe'], tip: 'Keep who to call: Moshe.' }],
+        keys: [{ w: ['owner', 'bike', 'your'], neg: false, tip: 'Keep who should call: the owner.' }, { w: ['call'], tip: 'Keep what to do: call.' }, { w: ['Moshe'], tip: 'Keep who to call: Moshe.' }],
         traps: [{ w: ['who owns'], soft: true, tip: 'Cut the part that says the same thing again.' }],
         min: 3, max: 8, caps: true, model: 'The bike owner can call Moshe.',
         say: 'Write the sign in 8 words or fewer.',
