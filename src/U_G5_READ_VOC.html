@@ -1,0 +1,206 @@
+<script>
+/* U_G5_READ_VOC.html: Grade 5 vocabulary, READ.VOC.L06.03-.07 (Round 2). Built by claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Plan: docs/lesson-redesign/plans/G5-READ.VOC.md. Every text is new (not the check sentences). No Divine Name. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* ---------- L06.03 Cause and Contrast Clues (case; the forecast for the class trip) ---------- */
+  L('READ.VOC.L06.03', { style: 'case', band: 'E45', pic: '🌦️', today: 'Signal words help you work out a hard word',
+    why: 'A hard word? The words around it hold clues.',
+    hook: { kind: 'puzzle', pic: '🚐',
+      m: { type: 'photo', id: 'core-math-ops0505-today', file: 'core-math-ops0505-today.webp', w: 1100, h: 620, alt: 'A rebbe with a clipboard watches boys climb into vans', cap: 'Rabbi Ohana reads the forecast before the trip' },
+      t: 'Rabbi Ohana reads the trip forecast. "The trail will be sodden, so bring boots."',
+      q: 'What could sodden mean?', o: ['very wet', 'very sunny', 'very short'],
+      pay: '*Very wet!* The word *so* tied sodden to the boots.' },
+    learn: [
+      { t: 'A *cause clue* tells why. Because and so link the parts.',
+        m: { type: 'organizer', shape: 'chain', join: 'so', slots: ['Cause', 'Effect', 'Sodden means'], cards: ['The trail will be sodden.', 'Bring boots.', 'very wet'] } },
+      { t: 'A *contrast clue* shows the opposite. Watch for but, however, unlike.',
+        act: { type: 'cloze', story: 'Forecast: "The morning will be frigid, but the afternoon will be warm."', t: 'Frigid means very ___.', o: ['cold', 'warm', 'wet'], a: 'cold',
+          say: 'Put the meaning of frigid into the gap.', how: ['Find the word but.', 'Frigid is the opposite of the other side.'] } },
+      { t: 'Writers plant clues with a *signal word*. Build one.',
+        act: { type: 'combine', q: 'Shaul\'s note: rickety means shaky and weak.', a: 'The old bridge was rickety.', b: 'Nobody walked on it.', o: ['so', 'but', 'or'], j: 'so',
+          r: 'The old bridge was rickety, so nobody walked on it.',
+          say: 'Pick the signal word that joins Shaul\'s two notes.', how: ['Ask: does the first part cause the second?', 'Pick the word that shows why.'] } } ],
+    play: [
+      { type: 'sort', q: 'Rabbi Ohana\'s trip notes. Each hard word sits beside a signal word.', bins: ['Cause clue', 'Contrast clue'],
+        cards: [['The path is slick because of the rain.', 0], ['Shaul was famished, so he ate two sandwiches.', 0], ['The pond was placid, but the creek was wild.', 1],
+          ['Unlike the gentle hill, the cliff is sheer.', 1], ['The lake was murky. However, the spring was clear.', 1], ['The ranger was weary, so he sat on a log.', 0]],
+        say: 'Sort each note: a cause clue or a contrast clue.', how: ['Find the signal word first.', 'Does it tell why? Or does it turn to the opposite?'],
+        why: { q: 'Why is "unlike the gentle hill" a contrast clue?', o: ['It shows sheer is the opposite of gentle', 'It tells why the cliff is there', 'It says sheer and gentle mean the same'], a: 'It shows sheer is the opposite of gentle' } },
+      { type: 'storymap', q: 'Rabbi Ohana\'s forecast for the creek', story: '"The creek may be turbulent. Unlike the calm pond, it will splash and swirl."',
+        slots: ['Hard word', 'Signal word', 'Clue', 'Meaning'], cards: ['turbulent', 'unlike', 'the calm pond', 'wild and rough'], extra: ['quiet and still', 'because'],
+        say: 'Fill the word map from the forecast.', how: ['Find the hard word first.', 'Then find the signal word next to it.', 'Unlike points to the opposite.'],
+        why: { q: 'Why does turbulent mean wild and rough?', o: ['Creeks are always wild', 'It splashes, the opposite of the calm pond', 'The pond is calm, so the creek is too'], a: 'It splashes, the opposite of the calm pond' } },
+      { type: 'edit', q: 'Refael wrote a meaning note. One word is wrong.', t: 'Refael\'s note: The hilltop is arid, unlike the rainy valley. Arid means wet.',
+        fix: [{ at: 'wet', to: 'dry', o: ['cold', 'cloudy'], why: 'Unlike flips it. The opposite of rainy is dry.', hint: 'Unlike means the opposite. What is the opposite of rainy?' }],
+        say: 'Fix the wrong meaning in Refael\'s note.', how: ['Find the signal word.', 'Unlike points to the opposite side.'] } ],
+    done: 'Find the *signal word*. Because and so explain. But and unlike flip.' });
+
+  HOW('READ.VOC.L06.03', {
+    'Moshe was jubilant because his team won the game. Which kind of clue helps you with jubilant?': 'Find the signal word next to jubilant.\nDoes it tell why? Or does it turn to the opposite?\nTap the kind of clue.',
+    'Eli is frugal, unlike his cousin, who spends every penny. Frugal means ___ spending every penny.': 'Find the signal word in the sentence.\nWhat does that word say about the two boys?\nTap the words that say how frugal and spending connect.',
+    'The soup was scalding, so Zeidy let it cool before he served it. What does scalding mean?': 'Find the signal word so.\nWhy would Zeidy let the soup cool first?\nTap the meaning that fits that reason.' });
+
+  /* ---------- L06.04 Two Words, Same Spelling (discover; kite day on Chol Hamoed) ---------- */
+  L('READ.VOC.L06.04', { style: 'discover', band: 'E45', pic: '🪁', today: 'Same spelling, two words: the sentence tells which',
+    why: 'Some words look alike. The sentence shows which one it is.',
+    hook: { kind: 'notice', pic: '🪁',
+      m: { type: 'photo', id: 'diamond-kite-in-sky', file: 'diamond-kite-in-sky.webp', w: 832, h: 612, alt: 'A striped kite with a long tail high in the sky', cap: 'Yitzy\'s kite on Chol Hamoed' },
+      t: 'Chol Hamoed kite day! Yitzy sees a tear in his kite. A tear rolls down his cheek.',
+      q: 'Say both tears out loud. What do you notice?',
+      pay: 'Same spelling, two sounds, two meanings. They are *homographs*.' },
+    learn: [
+      { t: '*Homographs* look the same. Read the whole *sentence* to know which.',
+        act: { type: 'match', pairs: [['Yitzy found a tear in the kite.', 'a rip'], ['A tear rolled down his cheek.', 'a drop from an eye'], ['A dove sat on the fence.', 'a gray bird'], ['The ducks dove under the water.', 'went down head first']],
+          say: 'Match each sentence to what the word means there.', how: ['Read the whole sentence.', 'Picture what is happening.'] } },
+      { t: 'Many homographs also *sound* different. The meaning tells the sound.',
+        act: { type: 'cloze', story: 'Pinny reads his note: "Zeidy will lead us to the lake."', t: 'Here, lead rhymes with ___.', o: ['bead', 'bed'], a: 'bead',
+          say: 'Put the rhyming word into the gap.', how: ['Ask: what is Zeidy doing?', 'The metal lead has its own sound.'] } },
+      { t: 'Some homographs name a *thing*. Some name an action.',
+        m: { type: 'photo', id: 'cello-and-bow', file: 'cello-and-bow.webp', w: 1100, h: 733, alt: 'Part of a cello with its bow', cap: 'This bow is a thing. It rhymes with go.' } } ],
+    play: [
+      { type: 'findall', q: 'Tzvi\'s kite day notes. Each one has the word lead.',
+        grid: ['Lead is a heavy metal.', 'Zeidy will lead the way.', 'A lead weight held the line.', 'Tzvi will lead the game.', 'Old pipes were made of lead.', 'Lead us to the kites!'],
+        find: ['Lead is a heavy metal.', 'A lead weight held the line.', 'Old pipes were made of lead.'], findSay: 'lead that rhymes with bed',
+        say: 'Tap every lead that rhymes with bed.', how: ['Is lead a thing here?', 'Or is someone showing the way?'],
+        why: { q: 'Why does lead rhyme with bed in "a lead weight"?', o: ['It is the first word', 'It means to show the way', 'It names the metal'], a: 'It names the metal' } },
+      { type: 'organizer', shape: 'compare', q: 'Ovadia\'s kite day', story: 'Ovadia won the kite contest. He took a bow. His prize had a bow on top.',
+        cols: ['bow (rhymes with cow)', 'bow (rhymes with go)'], rows: ['It means', 'From the story'],
+        cards: ['to bend forward', 'a ribbon knot', 'He took a bow.', 'His prize had a bow on top.'], extra: ['the end of a race'],
+        say: 'Fill the chart for both bows.', how: ['Read each bow in the story.', 'Is it something you do, or a thing?'],
+        why: { q: 'How do you know "took a bow" rhymes with cow?', o: ['He bends forward to thank everyone', 'A prize has a ribbon', 'Bow is a short word'], a: 'He bends forward to thank everyone' } },
+      { type: 'storymap', q: 'Pinny\'s kite string', story: 'Pinny wound the string around a stick. Then a twig left a small wound on his hand.',
+        slots: ['The second wound', 'Clue words', 'Say it like', 'It means'], cards: ['a small wound', 'a twig, his hand', 'rhymes with tuned', 'a cut'], extra: ['rhymes with round', 'wrapped around'],
+        say: 'Fill the word map for the second wound.', how: ['Read the sentence with the second wound.', 'What did the twig do to his hand?'],
+        why: { q: 'Why does this wound rhyme with tuned?', o: ['Pinny wrapped the string', 'A twig made a cut on his hand', 'It comes second'], a: 'A twig made a cut on his hand' } } ],
+    done: '*Homographs* look the same. The *sentence* tells the meaning and the sound.' });
+
+  HOW('READ.VOC.L06.04', {
+    'Bubby asked Chaim to wind the yarn into a ball. How do you say wind here?': 'Picture what Chaim does with the yarn.\nIs it air that blows, or turning around and around?\nSay it that way. Tap the rhyme.',
+    'Sit close to the front so you can hear the rebbe. What does close mean here?': 'Read the rest of the sentence.\nWhy sit there? To hear better.\nTap the meaning that fits.',
+    'Two words have the same spelling but different meanings. What are they called?': 'Think of tear and tear, or bow and bow.\nWhat do we call words like that?\nTap that name.' });
+
+  /* ---------- L06.05 Thesaurus Smart (workshop; the sign for the shul library sale) ---------- */
+  L('READ.VOC.L06.05', { style: 'workshop', band: 'E45', pic: '📚', today: 'Find a better word, then check meaning and feeling',
+    why: 'A thesaurus gives choices. You pick the one that fits.',
+    hook: { kind: 'wouldyou', pic: '📚',
+      m: { type: 'photo', id: 'core-math-pv0401-today', file: 'core-math-pv0401-today.webp', w: 1100, h: 620, alt: 'A boy on a step stool looks along a long shelf of seforim while a smaller boy looks up', cap: 'The shul library sale' },
+      t: 'Yoni makes a sign for the shul library sale. Sign A: "Cheap books!" Sign B: "Bargain books!"',
+      q: 'Which sign would bring more buyers?', o: ['Sign A', 'Sign B'],
+      pay: 'Both mean a low price. *Bargain* feels good. *Cheap* can sound badly made.' },
+    learn: [
+      { t: 'A *thesaurus* lists *synonyms*: words that mean almost the same.',
+        m: { type: 'organizer', shape: 'web', center: 'big', cards: ['large', 'huge', 'giant', 'enormous'] } },
+      { t: 'Step one: check the *meaning*. Does it fit the sentence?',
+        act: { type: 'cloze', story: 'Thesaurus: walk → tiptoe, march, stomp.', t: 'Shh! People are reading. Akiva ___ past the tables.', o: ['tiptoed', 'marched', 'stomped'], a: 'tiptoed',
+          say: 'Put the walking word that fits the quiet room.', how: ['Read the whole sentence.', 'Picture the room. What kind of walking fits?'] } },
+      { t: 'Step two: check the *feeling*. Some synonyms sound kind. Some do not.',
+        act: { type: 'findall', q: 'Thesaurus: careful with money', grid: ['thrifty', 'stingy', 'careful', 'cheap', 'sensible', 'penny-pinching'],
+          find: ['thrifty', 'careful', 'sensible'], findSay: 'word with a kind feeling',
+          say: 'Tap every word that would sound kind about a friend.', how: ['Say each word about a friend.', 'Would he smile, or frown?'] } } ],
+    play: [
+      { type: 'label', photo: 'core-math-pv0401-today', q: 'Yoni\'s poster for the sale. Every label must fit and sound kind.',
+        spots: [{ name: 'cozy table', x: 6, y: 61, lx: 14, ly: 30, tell: 'Cozy sounds warm. Cramped sounds too tight.' },
+          { name: 'sturdy stool', x: 33, y: 82, lx: 52, ly: 92, tell: 'Sturdy sounds strong and safe.' },
+          { name: 'well-loved seforim', x: 80, y: 44, lx: 80, ly: 8, tell: 'Well-loved sounds treasured, not ruined.' }],
+        extra: ['cramped table', 'clunky stool', 'beat-up seforim'],
+        say: 'Label the poster with kind words that fit.', how: ['Find the thing each label names.', 'Of two words, pick the one that feels good.'],
+        why: { q: 'Why is "sturdy" better than "clunky" for the poster?', o: ['Sturdy is a longer word', 'Both mean strong, but sturdy feels good', 'Clunky means soft'], a: 'Both mean strong, but sturdy feels good' } },
+      { type: 'organizer', shape: 'compare', q: 'Yoni\'s thesaurus finds', story: 'Each pair means almost the same. One feels kind. One does not.',
+        cols: ['Kind feeling', 'Unkind feeling'], rows: ['thin', 'smell', 'smart'],
+        cards: ['slim', 'skinny', 'scent', 'stink', 'clever', 'sly'], extra: ['loud'],
+        say: 'Put each synonym in the kind or unkind column.', how: ['Say each word about a friend.', 'Would he smile, or frown?'],
+        why: { q: 'Why do scent and stink go in different columns?', o: ['Scent is not a smell word', 'They mean very different things', 'Both are smells, but stink sounds bad'], a: 'Both are smells, but stink sounds bad' } },
+      { type: 'edit', mode: 'weak', q: 'Yoni\'s first sign. Two plain words need help.', t: 'Our sale has good books. Come see the big shelf!',
+        fix: [{ at: 'good', to: 'wonderful', ok: ['excellent', 'terrific'], o: ['decent', 'tasty'], hint: 'Think: which word makes buyers excited about books?' },
+          { at: 'big', to: 'enormous', ok: ['huge', 'giant'], o: ['fat', 'bulky'], hint: 'Think: which word fits a shelf and sounds exciting?' }],
+        say: 'Swap each plain word for a stronger word that fits.', how: ['Tap a plain word on the sign.', 'Pick a word that fits and feels good.'] } ],
+    done: 'A *thesaurus* gives choices. Check the *meaning*, then the *feeling*.' });
+
+  HOW('READ.VOC.L06.05', {
+    'Thesaurus: said → whispered, shouted, asked. Moshe called to his friend across the big field. Which word fits?': 'Picture the big field.\nHow loud must he be so his friend hears?\nTap the word that fits.',
+    'You found a new word in the thesaurus. What should you do next?': 'A synonym means almost the same, not always the same.\nWhat could go wrong if you just use it?\nTap the safe next step.',
+    'Thesaurus: old → antique, worn-out. Zeidy treasures his beautiful old candlesticks. Which word fits?': 'Look for feeling words: treasures, beautiful.\nWhich old word sounds special, not ruined?\nTap it.' });
+
+  /* ---------- L06.06 What the Saying Means (story; color war night at camp) ---------- */
+  L('READ.VOC.L06.06', { style: 'story', band: 'E45', pic: '🔥', today: 'A saying can mean more than its words',
+    why: 'Sayings pack a big idea into a few words.',
+    hook: { kind: 'story', pic: '🔥',
+      m: { type: 'photo', id: 'bonfire-by-lake', file: 'bonfire-by-lake.webp', w: 1100, h: 744, alt: 'A big bonfire burning at night beside a lake', cap: 'Color war night at camp' },
+      t: 'Color war night at camp. Blue and Green are tied. Counselor Ezra shouts, "It\'s neck and neck!"',
+      q: 'Do the teams have long necks?',
+      pay: 'No! *Neck and neck* means very close. It is an *idiom*.' },
+    learn: [
+      { t: 'An *idiom* means something different from its words.',
+        act: { type: 'match', pairs: [['a piece of cake', 'very easy'], ['hit the hay', 'go to sleep'], ['on the same page', 'agree on the plan'], ['under the weather', 'a bit sick']],
+          say: 'Match each idiom to what it really means.', how: ['Picture the words. Do they make sense?', 'Ask what the speaker really means.'] } },
+      { t: 'A *proverb* is an old saying. It gives *advice*.',
+        m: { type: 'organizer', shape: 'compare', cols: ['The words say', 'It really means'], rows: ['in hot water', 'spill the beans'], cards: ['standing in a hot bath', 'in big trouble', 'beans fell on the floor', 'told what was hidden'] } },
+      { who: { q: 'Shmuly got up first and took the best canoe. Rav Pinchas said, "The early bird catches the worm." What does he mean?',
+          o: [['Gedalia', 'Birds that wake up early find food.'], ['Binyamin', 'Start early, and you get the good things.']], a: 1,
+          why: 'Gedalia read the words. Binyamin found the *advice*.' } } ],
+    play: [
+      { type: 'timeline', q: 'Color war day', story: 'Morning: the first race was very easy. Afternoon: the two teams were tied. Night: everyone had no energy left.',
+        start: 'Color war starts', end: 'Lights out', cards: ['Morning', 'Afternoon', 'Night'],
+        events: [['"That race was a breeze!"', 0, 'Which part was very easy?'], ['"It\'s neck and neck!"', 1, 'When were the teams tied?'], ['"I\'m running on empty."', 2, 'When was everyone worn out?']],
+        say: 'Put each saying at the time in the story it fits.', how: ['Find what each saying really means.', 'Match that meaning to a time in the story.'],
+        why: { q: 'Why does "running on empty" fit the night?', o: ['Everyone had no energy left', 'Someone ran a race at night', 'The water jug was empty'], a: 'Everyone had no energy left' } },
+      { type: 'dictation', q: 'Cleanup time! Forty boys picked up the whole field in five minutes. Rav Pinchas smiled.',
+        hear: 'Many hands make light work.', w: ['Many', 'hands', 'make', 'light', 'work.'], extra: ['heavy', 'fast'],
+        say: 'Build the proverb Rav Pinchas says.', how: ['Listen, then say it back softly.', 'Tap the words in order.'],
+        why: { q: 'What advice does the proverb give?', o: ['Hands are light to carry', 'Bring a flashlight to work', 'When many help, the job is easy'], a: 'When many help, the job is easy' } },
+      { type: 'evidence', q: 'The counselor said, "Don\'t judge a book by its cover." Which sentence shows why?',
+        p: ['Nachum was the smallest boy in the bunk.', 'Nobody picked him first for the swim race.', 'He was quiet and new to camp.', 'Then he swam faster than everyone.', 'The whole bunk cheered.'], a: 3,
+        look: 'that Nachum was better than he looked',
+        say: 'Tap the sentence that shows the saying is true.', how: ['What does the saying really mean?', 'Find where Nachum surprises everyone.'] } ],
+    done: '*Idioms* mean more than their words. *Proverbs* give advice.' });
+
+  HOW('READ.VOC.L06.06', {
+    'Chaim never said much, but he set up every chair in the shul. Rabbi Feldman smiled: "Actions speak louder than words." What does the rebbe mean?': 'What did Chaim do? What did he say?\nWhich one showed more about him?\nTap the meaning that says that.',
+    'The new boy looked lonely, so Yehuda told a funny story to break the ice. What did Yehuda do?': 'Is there real ice here?\nWhat does a funny story do for a lonely boy?\nTap what Yehuda really did.',
+    'When Zeidy told stories, Dovid was all ears. What kind of saying is "all ears"?': 'Does Dovid really turn into ears?\nThe words mean something else, and they give no advice.\nTap the kind of saying.' });
+
+  /* ---------- L06.07 However, Moreover (build; a review of the train museum) ---------- */
+  L('READ.VOC.L06.07', { style: 'build', band: 'E45', pic: '🚂', today: 'Pick the word that shows how two ideas connect',
+    why: 'Signal words tell the reader what comes next.',
+    hook: { kind: 'predict', pic: '🚂',
+      m: { type: 'photo', id: 'b-and-o-steam-locomotive', file: 'b-and-o-steam-locomotive.webp', w: 844, h: 1166, alt: 'An old steam train engine with a tall smokestack in a museum', cap: 'The train museum in Baltimore' },
+      t: 'Elchanan writes about the train museum. "The engine is very old. However, ..."',
+      q: 'What comes next?', o: ['it still shines like new', 'it is also very big'],
+      pay: '*However* turns to a surprise. *Moreover* adds one more.' },
+    learn: [
+      { t: '*However* signals a *contrast*: a turn to something different.',
+        act: { type: 'cloze', story: 'Elchanan\'s notes: The train ride was short. It was the best part of the day.', t: 'The ride was short. ___, it was the best part.', o: ['However', 'Moreover'], a: 'However',
+          say: 'Put the right signal word in the gap.', how: ['Short, then best part: same side, or a turn?', 'Pick the word for that job.'] } },
+      { t: '*Moreover* adds one more idea on the same side.',
+        act: { type: 'parts', parts: ['more', 'over'], extra: ['how', 'less'], roles: ['part', 'part'], mean: 'and there is more',
+          say: 'Build the word that means "and there is more."', how: ['Which small word means extra?', 'Put it first.'] } },
+      { t: 'Each job has more *signal words*. Learn them in pairs.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Contrast: a turn', 'Addition: one more'], rows: ['Long', 'Short'], cards: ['on the other hand', 'in addition', 'however', 'also'] } } ],
+    play: [
+      { type: 'combine', q: 'Elchanan\'s museum notes', a: 'The old engine is huge.', b: 'It once pulled fifty cars at a time.', o: ['However', 'Moreover', 'But'], j: 'Moreover',
+        r: 'The old engine is huge. Moreover, it once pulled fifty cars at a time.',
+        say: 'Join Elchanan\'s two notes with the right signal word.', how: ['Does the second note turn, or add more?', 'Pick the word for that job.'],
+        why: { q: 'Why does Moreover fit here?', o: ['Both notes show how mighty the engine is', 'The second note is a surprise', 'Moreover is the longest word'], a: 'Both notes show how mighty the engine is' } },
+      { type: 'edit', q: 'Elchanan\'s first draft. Two signal words point the wrong way.', t: 'We loved the museum. However, the gift shop was fun. The tunnel was dark. Moreover, nobody was scared.',
+        fix: [{ at: 'However,', to: 'Moreover,', o: ['But,', 'Still,'], why: 'The gift shop adds one more good thing.', hint: 'Fun and loved are on the same side.' },
+          { at: 'Moreover,', to: 'However,', o: ['Also,', 'In addition,'], why: 'Not scared turns away from dark.', hint: 'A dark tunnel, yet nobody scared: is that a turn?' }],
+        say: 'Fix the two signal words that point the wrong way.', how: ['Read each pair of sentences.', 'Does the second one turn, or add more?'] },
+      { type: 'sort', q: 'More of Elchanan\'s review for the class paper', bins: ['Contrast: a turn', 'Addition: one more'],
+        cards: [['The seats were hard. On the other hand, the ride was smooth.', 0], ['The guide was kind. In addition, he gave us maps.', 1],
+          ['It was cold outside. However, the hall was warm.', 0], ['We saw a mail car. Moreover, we saw a dining car.', 1]],
+        say: 'Sort each pair by what its signal word does.', how: ['Read both sentences.', 'Does the second turn away, or add on?'],
+        why: { q: 'Why is "On the other hand" a contrast here?', o: ['It adds one more hard seat', 'Hard seats and a smooth ride are different', 'It tells when the ride was'], a: 'Hard seats and a smooth ride are different' } } ],
+    done: '*However* turns to something different. *Moreover* adds one more.' });
+
+  HOW('READ.VOC.L06.07', {
+    'Bubby\'s apartment is tiny. ___, she hosts twenty guests every Shabbos. Which word fits?': 'Read both sentences.\nTiny, and twenty guests: one more of the same, or a surprise?\nTap the word for that job.',
+    'Dovid finished his chores. ___, he set the table for Shabbos. Which word fits?': 'Read both sentences.\nDoes the second add one more job, or turn away?\nTap the word for that job.',
+    'The library was closed. On the other hand, the park was open. What does "On the other hand" signal?': 'Is the park like the library, or different?\nWhat do we call a turn to something different?\nTap that name.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
