@@ -225,7 +225,7 @@
   root.querySelector('[data-note]').classList.toggle('cm-bop',playing);
  }
  var settleAt=0;
- function setOpen(open){ if(state.open===open) return; state.open=open; hideTip(); if(!open) settleAt=Date.now()+600; layout(); }
+ function setOpen(open){ if(state.open===open) return; state.open=open; roomDirty=5; hideTip(); if(!open) settleAt=Date.now()+600; layout(); }
  function update(){ renderIcons(); layout(!state.open&&Date.now()>settleAt); }
 
  trigger.addEventListener('click',function(e){ e.stopPropagation(); sync(true); setOpen(true); });
@@ -256,7 +256,7 @@
  /* the app's own state, read every 400 ms (sound from SND, music from TashbarMusic); only redraws when something changed */
  function sync(force){ var m=mus(), so=sndOn();
   if(force||m.loaded!==state.songLoaded||m.playing!==state.playing||so!==state.soundOn){ state.songLoaded=m.loaded; state.playing=m.playing; state.soundOn=so; update(); } }
- setInterval(function(){ var on=signedIn(); root.style.display=on?'':'none'; if(!on){ if(state.open){ state.open=false; layout(true); } return; } sync(false); makeRoom(); },400);
+ setInterval(function(){ var on=signedIn(); root.style.display=on?'':'none'; if(!on){ if(state.open){ state.open=false; layout(true); } return; } sync(false); if(roomDirty>0){ roomDirty--; makeRoom(); } },400);
 
  /* make room: a button the closed dots would sit on (a pop-up's Close or ✕ in the top corner) is moved left until it is clear,
     so every screen's own buttons stay tappable, including screens added later. Looks only under the dots (elementsFromPoint). */
@@ -281,6 +281,12 @@
    var tx=(parseFloat(c.dataset.cmTx)||0)+need; c.dataset.cmTx=tx; c.style.setProperty('translate',(-tx)+'px 0','important'); });
  }
  try{ new MutationObserver(function(){ requestAnimationFrame(makeRoom); setTimeout(makeRoom,250); }).observe(document.body,{childList:true}); }catch(e){}
+ /* CHROMEBOOK SPEED (2026-11-30): the 400 ms check looks under the dots only for about 2 s after something on the page really changed
+    (a button, a class, a style, the window size), not forever on a page that holds still. No watcher at all: it stays on every 400 ms. */
+ var roomDirty=5;
+ function roomReal(ms){ for(var i=0;i<ms.length;i++){ var m=ms[i]; if(root.contains(m.target)) continue; if(m.type!=='attributes'||m.oldValue!==m.target.getAttribute(m.attributeName)) return true; } return false; }
+ try{ new MutationObserver(function(ms){ if(roomReal(ms)) roomDirty=5; }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class','style','hidden','open']}); }catch(e){ roomDirty=Infinity; }
+ window.addEventListener('resize',function(){ roomDirty=5; }); window.addEventListener('scroll',function(){ roomDirty=5; },{capture:true,passive:true});
 
  window.TL_MENU={open:function(){ setOpen(true); },close:function(){ setOpen(false); },actions:actions,state:state};
  renderIcons(); layout(true);

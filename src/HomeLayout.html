@@ -496,6 +496,6 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&QT.open) qtSet(fal
 const _r=render;
 render=function(){ try{ const c=document.getElementById('tlcash'); if(c&&c.closest('#app')){ c.classList.remove('docked'); document.body.appendChild(c); } }catch(e){}
   const out=_r.apply(this,arguments); arrange(); return out; };
-setInterval(arrange,500);   /* the money badge is made a moment after the home is drawn, and leaves it on other pages */
+setInterval(()=>{ if(!document.body.classList.contains('shk-on')) arrange(); },500);   /* Chromebook speed (2026-11-30): rests while the new look (body.shk-on) covers this old home; a redraw still arranges it. The money badge is made a moment after the home is drawn, and leaves it on other pages */
 })();
 </script>
