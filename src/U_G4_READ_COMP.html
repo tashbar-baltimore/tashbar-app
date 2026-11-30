@@ -521,10 +521,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay:'Look for clues: *I*, *my*, and what the writer saw and felt.' },
     learn:[
       { t:'*Firsthand*: the writer was there. *Secondhand*: the writer was not.', m:{type:'scene', e:'🙋📰', t:'I was there · I heard about it'},
-        act:{type:'dictation', hear:'I held one pole of the chuppah.', w:['I','held','one','pole','of','the','chuppah.'], extra:['he','held'],
-          say:'Build Yonah\'s firsthand sentence.', how:['Listen for who did it.','I means the writer was there.']} },
+        act:{type:'dictation', hear:'I held one pole of the chuppah.', w:['I','held','one','pole','of','the','chuppah.'], extra:['he','saw'],
+          say:'Build Yonah\'s firsthand sentence.', how:['Listen for who did it.','I is a clue. Then ask: was he there?']} },
       { who:{ q:'Binyamin writes, "I love Zeidy\'s story about his wedding long ago." Is it *firsthand*?',
-          o:[['Shaya','Yes. It says I.'],['Akiba','No. Binyamin was not at the wedding.']], a:1,
+          o:[['Shaya','Yes. It says I.'],['Elazar','No. Binyamin was not at the wedding.']], a:1,
           why:'*I* is a clue, but ask: was the writer *there*?' } } ],
     play:[
       {type:'organizer', shape:'compare', story:'Yonah: I held one pole. My arms shook. / Newsletter: Reb Gershon was away. Others told him. Over two hundred people came.', cols:['Yonah (firsthand)','Newsletter (secondhand)'], rows:['Clue words','What it tells'],
@@ -532,9 +532,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say:'Fill the case file for the two pages.', how:['Read the top: Yonah or the newsletter.','Then the row: clue words, or what it tells.']},
       {type:'sort', story:'Five boys wrote about five events. Ask of each: was the writer there?', q:'Five short accounts', bins:['Firsthand','Secondhand'],
         cards:[['"I cut the ribbon at the new school."',0],['"My hands were cold on the ski lift."',0],['"Long ago, Zeidy came by ship."',1],['"The newspaper said the bridge opened in 1890."',1],['"I read that the Kosel stones are huge."',1]],
-        say:'Sort each account: firsthand or secondhand.', how:['Was the writer there when it happened?','"I read that" means he was not there.'],
+        say:'Sort each account: firsthand or secondhand.', how:['Was the writer there when it happened?','Did he see it, or read or hear about it?'],
         why:{q:'Why is "I read that the Kosel stones are huge" secondhand?', o:['He read it; he did not see it','It has I','It is about stones'], a:'He read it; he did not see it'}},
-      {type:'evidence', p:TORAH1, a:1, q:'Which sentence tells how Yonah\'s body felt?', look:'a feeling in his body',
+      {type:'evidence', p:TORAH1, a:1, story:'Yonah\'s page about the night the new Torah came.', q:'Which sentence tells how Yonah\'s body felt?', look:'a feeling in his body',
         say:'Tap the sentence that tells what Yonah felt.', how:['Look for a feeling, not a thing he did.'],
         why:{q:'Why can only Yonah tell that?', o:['Only he felt his own arms','It is the first sentence','It has a comma'], a:'Only he felt his own arms'}} ],
     done:'*Firsthand*: the writer was there. *Secondhand*: he heard or read about it.' });
@@ -548,25 +548,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       t:'Shaul wrote about the fair. So did the town newspaper.', q:'Which one tells how Shaul felt?', o:['Shaul\'s','The newspaper'],
       pay:'*Shaul\'s!* Only someone there can tell his own feelings.' },
     learn:[
-      { t:'A *firsthand* account tells close-up feelings. A *secondhand* one gives counted facts.',
+      { t:'A *firsthand* account can tell close-up feelings. A *secondhand* one often gives facts others found.',
         act:{type:'organizer', shape:'compare', story:'Shaul: My heart pounded. / Newspaper: The volcano was 40 centimeters tall.', cols:['Shaul (firsthand)','Newspaper (secondhand)'], rows:['Feelings','Numbers'],
           cards:['his heart pounding','no feelings','no numbers','40 centimeters tall'],
           say:'Put what each account tells in its box.', how:['Read Shaul\'s, then the newspaper\'s.','Which one tells feelings? Which tells numbers?']} },
       { t:'Some facts are in *both* accounts.', m:{type:'scene', e:'🏆🏆', t:'Shaul: first place! Newspaper: first place.'} } ],
     play:[
-      {type:'sort', story:FAIR1.join(' ')+' / '+FAIR2.join(' '), q:'Which account tells it?', bins:['Only Shaul','Only the newspaper','Both'],
+      {type:'sort', story:'Shaul: My heart pounded. Foam burst out. First place! / Newspaper: Shaul won. The volcano was 40 centimeters. About 120 people came.', q:'Which account tells it?', bins:['Only Shaul','Only the newspaper','Both'],
         cards:[['His heart pounded.',0],['Foam burst out.',0],['The volcano was 40 centimeters.',1],['About 120 people came.',1],['Shaul won.',2]],
         say:'Sort each fact by the account that tells it.', how:['Look in Shaul\'s account.','Then in the newspaper.','In both? Both.'],
         why:{q:'Why is "His heart pounded" only in Shaul\'s?', o:['Only Shaul knows his own feelings','It is a number','The newspaper is long'], a:'Only Shaul knows his own feelings'}},
       {type:'evidence', p:FAIR2, a:2, q:'Which newspaper fact could Shaul not easily know?', look:'a fact about the whole crowd',
         say:'Tap the fact a writer counted for the whole fair.', how:['Shaul was busy with his volcano.','Which fact needs someone to count?']},
-      {type:'combine', story:FAIR1.join(' ')+' / '+FAIR2.join(' '), q:'Put the two accounts together', a:'The newspaper tells how tall the volcano was.', b:'Shaul tells how his heart pounded.', o:['and','because','or'], j:'and',
+      {type:'combine', story:'Shaul: My heart pounded. Foam burst out. First place! / Newspaper: Shaul won. The volcano was 40 centimeters. About 120 people came.', q:'Put the two accounts together', a:'The newspaper tells how tall the volcano was.', b:'Shaul tells how his heart pounded.', o:['and','because','or'], j:'and',
         say:'Join the two accounts into one sentence.', how:['Each account adds something.','Pick the word that adds one to the other.'],
         why:{q:'Why read both accounts?', o:['Each tells something the other does not','They say the same thing','One is wrong'], a:'Each tells something the other does not'}} ],
     done:'Read both: *firsthand* tells close-up feelings, *secondhand* adds counted facts.' });
 
   /* ---------- L05.24 What the Diagram Adds (build; the class plant) ---------- */
-  var PLANT = ['Our class grew a plant by the window.', 'It needs sunlight and water.', 'Water goes up from the soil.', 'The leaves use sunlight to make food.'];
+  var PLANT = ['Our class grew a plant by the window.', 'It needs sunlight and water.', 'The roots take in water from the soil.', 'The leaves use sunlight to make food.'];
   L('READ.COMP.L05.24', { style:'build', band:'E45', pic:'🌱', today:'See what a diagram adds to the words',
     why:'A diagram shows parts and places the words may not name.',
     hook:{ kind:'notice', pic:'🌱', m:{type:'scene', e:'🌱📄', t:'A page about the class plant, with a diagram'},
@@ -576,7 +576,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t:'A *diagram* has *labels* that name the parts.',
         act:{type:'label', pic:'plant', spots:[{at:'flower'},{at:'leaf'},{at:'stem'},{at:'roots'}], extra:['trunk'],
           say:'Label the parts of the class plant.', how:['Look where each line points.','Roots are under the soil.']} },
-      { who:{ q:'Where can you learn the name *stem*?',
+      { who:{ q:'The words say: "It needs sunlight and water." Where can you learn the name *stem*?',
           o:[['Yitzi','In the words'],['Nachman','Only in the diagram']], a:1,
           why:'The words never say stem. The *diagram* labels it.' } } ],
     play:[
@@ -597,23 +597,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   L('READ.COMP.L05.25', { style:'immersive', band:'E45', pic:'🗺️', today:'Read a map: its key, its compass rose and its labels',
     why:'A map shows where things are. Its parts tell you how to read it.',
     hook:{ kind:'puzzle', pic:'🗺️', m:{type:'photo', id:'read-comp-sukkah-yard-map', file:'read-comp-sukkah-yard-map.webp', w:1100, h:700, alt:'A map of a backyard from above', cap:'Meir\'s map of the sukkah yard'},
-      t:'Meir drew his yard from above. There are no words!', q:'How can you read it?',
-      pay:'Use the *key*, the *compass rose* and *labels*.' },
+      t:'Meir drew his yard from above. He wrote no words yet.', q:'How can you read it?',
+      pay:'Use the *key* and the *compass rose*. Then add *labels*.' },
     learn:[
-      { t:'A *key* tells what each mark means. A *compass rose* shows *north*.',
-        act:{type:'label', photo:'read-comp-sukkah-yard-map', spots:[{name:'the key', x:85.5, y:19.3, lx:62, ly:10},{name:'the compass rose', x:84.5, y:80, lx:62, ly:92},{name:'north', x:84.5, y:71, lx:97, ly:66}], extra:['the gate'],
-          say:'Label the parts of Meir\'s map.', how:['The key is a box of little marks.','The red tip points north.']} },
+      { t:'A *key* tells marks. A *compass rose* shows north. *Labels* name places.',
+        act:{type:'label', photo:'read-comp-sukkah-yard-map', spots:[{name:'the key', x:85.5, y:19.3, lx:62, ly:10},{name:'the compass rose', x:84.5, y:80, lx:62, ly:92},{name:'the sukkah', x:21.4, y:27.9, lx:40, ly:50}], extra:['the gate'],
+          say:'Label the parts of Meir\'s map.', how:['The key is a box of little marks.','The compass rose has a red tip.']} },
       { t:'On this map, north is *up* and west is left.',
         m:{type:'scene', e:'⬆️🧭', t:'North is up. South is down. East is right. West is left.'} } ],
     play:[
-      {type:'cloze', story:'On Meir\'s map, north is up and west is left. Find the house and the sukkah.', t:'From the house, the sukkah is to the ___.', o:['north-west','south','east'], a:'north-west',
+      {type:'cloze', m:{type:'photo', id:'read-comp-sukkah-yard-map', file:'read-comp-sukkah-yard-map.webp', w:1100, h:700, alt:'Meir\'s map: the sukkah top left, the house at the bottom'}, story:'North is up and west is left. The house is the long box at the bottom.', t:'From the house, the sukkah is to the ___.', o:['north-west','south','east'], a:'north-west',
         say:'Fill in the direction from the house to the sukkah.', how:['Start at the house.','Is the sukkah up or down? Left or right?'],
         why:{q:'Why north-west?', o:['The sukkah is up and to the left','The sukkah is big','North is cold'], a:'The sukkah is up and to the left'}},
       {type:'label', photo:'read-comp-sukkah-yard-map', story:'Meir\'s key is blank. On his map, trees are green circles. Tables are brown boxes. The sukkah has schach lines.',
         spots:[{name:'tree', x:78.2, y:12.9, lx:62, ly:8},{name:'table', x:78.2, y:19.4, lx:62, ly:22},{name:'sukkah', x:78.2, y:26.9, lx:62, ly:36}], extra:['gate'],
         say:'Finish Meir\'s key: label each mark.', how:['Find each mark in the key box.','Match it to the words on the left.'],
         why:{q:'What does a finished key tell you?', o:['What each mark on the map means','Which way is north','Whose yard it is'], a:'What each mark on the map means'}},
-      {type:'match', story:'Meir\'s map has a key, a compass rose and labels. Each answers a different question.', pairs:[['What does a green circle mean?','The key'],['Which way is the gate?','The compass rose'],['Whose sukkah is this?','A label']],
+      {type:'match', m:{type:'photo', id:'read-comp-sukkah-yard-map', file:'read-comp-sukkah-yard-map.webp', w:1100, h:700, alt:'Meir\'s map'}, story:'Now Meir\'s map has a key, a compass rose and your labels.', pairs:[['What does a green circle mean?','The key'],['Which way is north?','The compass rose'],['Which box is the sukkah?','A label']],
         say:'Match each question to the map part that answers it.', how:['A mark, a direction, or a name?']} ],
     done:'The *key* tells marks, the *compass rose* tells directions, *labels* tell names.' });
 
