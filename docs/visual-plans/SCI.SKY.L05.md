@@ -10,7 +10,7 @@ Rules: `docs/VISUAL-SUPPORT.md`. Unit plan: `docs/lesson-redesign/plans/G4-SCI.S
 
 | # | Text | Visual the boy builds or sees | Priority |
 |---|---|---|---|
-| V1 | .04: two bulges and the tides through a day (checks: how many high tides; the order of a beach's tides) | He sorts which sides of the Earth pile up water (moon on the right; photo of the Earth and moon); he puts low, high and low tide on a timeline of one day (Start: morning high tide; End: the next morning) | **HIGH** |
+| V1 | .04: two bulges and the tides through a day (checks: how many high tides; the order of a beach's tides) | He builds the picture himself: water, Earth, water, moon (one bulge faces the moon, one on the far side); he puts low, high and low tide on a timeline of one day (Start: morning high tide; End: the next morning) | **HIGH** |
 | V2 | .03: the moon's phases (the lit half) | He puts real photos of the moon in order: thin curve, half, full (Rosh Chodesh week, a week later, mid-month) | **HIGH** |
 | V3 | .01: near things look big (check: order closest to farthest) | He builds the line moon, sun, other stars; the sun photo; the sun-and-moon chart he fills | MEDIUM |
 | V4 | .02: the planets in order (check: the first four in order; the largest) | The photo of the sun and planets in a row; he builds the four inner planets; Jupiter's photo; the inner and outer chart | MEDIUM |
