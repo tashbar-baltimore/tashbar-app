@@ -3666,12 +3666,15 @@ T.coins={ check:true,
       if (a !== 'key') return;
       if (k === 'del') { if (s.typing) { s.typing = s.typing.slice(0, -1); return; } if (s.at > 0) { s.at--; var pv = s.v[s.at]; s.v.length = s.at; s.typing = pv === 'down' ? '' : String(pv || '').slice(0, -1); } return; }
       if (!f || f.k === 'b') return;
-      if (k === 'next') { if (!s.typing) return; var cur = hisCur(f.i), v = +s.typing, D = d.d;
+      if (k === 'next') { if (!s.typing) return; var cur = hisCur(f.i), v = +s.typing, D = d.d, mine = function (kk) { for (var j = 0; j < F.length; j++) if (F[j].i === f.i && F[j].k === kk) return +s.v[j]; return NaN; }, hq = mine('q'), hp = mine('p');
+        /* blame the top digit only when his own multiplying and subtracting are right; a slip there keeps him on the part he slipped in */
+        if (f.k === 'p' && v !== hq * D && v > cur) { s.typing = ''; s.note = 'Check your product: multiply ' + hq + ' × ' + D + '.'; return; }
         if (f.k === 'p' && v > cur) return back('Too big: ' + v + ' is more than ' + cur + '. Fix the top digit.');
-        if (f.k === 'r' && v >= D && v <= cur) return back('Look: ' + v + ' left is ' + D + ' or more. Another ' + D + ' fits: fix the top digit.');
+        if (f.k === 'r' && hp <= cur && v !== cur - hp) { s.typing = ''; s.note = 'Check your subtraction: ' + cur + ' − ' + hp + '.'; return; }
+        if (f.k === 'r' && hp === hq * D && v >= D) return back('Look: ' + v + ' left is ' + D + ' or more. Another ' + D + ' fits: fix the top digit.');
         s.v[s.at] = s.typing; s.typing = ''; s.at++; return; }
       var max = f.k === 'q' ? 1 : String(hisCur(f.i)).length;
-      if (/^\d$/.test(k)) { if (s.typing === '0') s.typing = ''; if (s.typing.length < max) s.typing += k; } },
+      if (/^\d$/.test(k)) { if (s.typing === '0' || (f.k === 'q' && s.typing.length >= 1)) s.typing = ''; if (s.typing.length < max) s.typing += k; } },
     ready: function (d, s) { return s.at >= ldFields(d).length; },
     judge: function (d, s) { var P = ldPlan(d), F = ldFields(d), D = d.d;
       for (var j = 0; j < F.length; j++) { var f = F[j]; if (f.k === 'b' || String(+s.v[j]) === f.want) continue;

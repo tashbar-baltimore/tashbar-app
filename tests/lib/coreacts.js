@@ -300,12 +300,12 @@ module.exports = async function (pg, shots) {
       const Ld = OBK.types.longdiv, g = { type: 'longdiv', n: 612, d: 3 }; if (OBK.err(g, 'E45')) out.bad.push('longdiv: good data was refused');
       const Fg = Ld.fields(g); if (Fg.map(f => f.want).join(',') !== '2,6,0,down,0,0,1,down,4,12,0') out.bad.push('longdiv: 612 ÷ 3 must go 2,6,0 / 0,0,1 / 4,12,0 (a 0 on top when 1 cannot be shared), got ' + Fg.map(f => f.want).join(','));
       const type = (st, str) => { String(str).split('').forEach(k => Ld.tap(g, st, 'key', k)); Ld.tap(g, st, 'key', 'next'); };
-      const gs = OBK.init(g); Ld.tap(g, gs, 'key', '1'); Ld.tap(g, gs, 'key', '2'); if (gs.typing !== '1') out.bad.push('longdiv: a top digit must be one digit (typed 12, got ' + gs.typing + ')');
+      const gs = OBK.init(g); Ld.tap(g, gs, 'key', '1'); Ld.tap(g, gs, 'key', '2'); if (gs.typing !== '2') out.bad.push('longdiv: a top digit is one digit; a second press replaces it (typed 1 then 2, got ' + gs.typing + ')');
       Ld.tap(g, gs, 'key', 'del'); type(gs, 3); type(gs, 9); if (gs.at !== 0 || !/Too big: 9 is more than 6/.test(gs.note || '')) out.bad.push('longdiv: a product bigger than the number must be named at once and go back to the top digit (' + gs.note + ')');
       type(gs, 1); type(gs, 3); type(gs, 3); if (gs.at !== 0 || !/3 or more/.test(gs.note || '')) out.bad.push('longdiv: a difference of d or more must say another d fits (' + gs.note + ')');
       type(gs, 2); Ld.tap(g, gs, 'key', '1'); Ld.tap(g, gs, 'key', '2'); Ld.tap(g, gs, 'key', '3'); if (gs.typing !== '1') out.bad.push('longdiv: a product may not be longer than the number above it');
       Ld.tap(g, gs, 'key', 'del'); type(gs, 6); type(gs, 0); Ld.tap(g, gs, 'down');
-      ['1', '1', '0'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '12', '0'].forEach(x => type(gs, x));
+      ['1', '0', '1'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '12', '0'].forEach(x => type(gs, x));
       if (!Ld.ready(g, gs)) out.bad.push('longdiv: all parts filled must be ready to check');
       let j = Ld.judge(g, gs); if (j.ok || !/round 2/.test(j.msg) || !/does not fit/.test(j.msg) || gs.at !== 4) out.bad.push('longdiv: a missing 0 on top must say the divisor does not fit and clear from there (' + (j.msg || '') + ')');
       ['0', '0', '1'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '11', '1'].forEach(x => type(gs, x));
@@ -314,6 +314,11 @@ module.exports = async function (pg, shots) {
       if (!/612 ÷ 3 = 204/.test(Ld.view(g, Object.assign({}, gs, { ok: true }), {}))) out.bad.push('longdiv: the solved frame must show 612 ÷ 3 = 204');
       const sv = OBK.init({ type: 'longdiv', n: 1187, d: 8 }); type(sv, 1); Ld.tap({ type: 'longdiv', n: 1187, d: 8 }, sv, 'key', '8'); const vh = Ld.view({ type: 'longdiv', n: 1187, d: 8 }, sv, {}), row = (vh.match(/ckld-row ckld-p[^]*?<\/div>/) || [''])[0], cells = row.split('ckld-c').slice(1);
       if (!/ckld-g">−/.test(row) || cells.slice(0, 2).some(c => /−/.test(c))) out.bad.push('longdiv: the minus sign must stand left of the whole number (11 − 8), not inside it');
+      const h8 = { type: 'longdiv', n: 1187, d: 8 }, T8 = (st, str) => { String(str).split('').forEach(k => Ld.tap(h8, st, 'key', k)); Ld.tap(h8, st, 'key', 'next'); };
+      let hs = OBK.init(h8); T8(hs, 1); T8(hs, 12); if (hs.at !== 1 || hs.v[0] !== '1' || !/Check your product/.test(hs.note || '')) out.bad.push('longdiv: a product slip must keep the right top digit and stay on the product (' + hs.note + ')');
+      hs = OBK.init(h8); T8(hs, 1); T8(hs, 8); T8(hs, 9); if (hs.at !== 2 || hs.v[0] !== '1' || !/Check your subtraction/.test(hs.note || '')) out.bad.push('longdiv: a subtraction slip must keep the top digit and stay on the difference (' + hs.note + ')');
+      hs = OBK.init(h8); T8(hs, 1); T8(hs, 3); T8(hs, 8); if (hs.at !== 3 || /fits/.test(hs.note || '')) out.bad.push('longdiv: a wrong product with a matching difference must not blame the top digit (' + hs.note + ')');
+      hs = OBK.init(h8); Ld.tap(h8, hs, 'key', '2'); Ld.tap(h8, hs, 'key', '1'); if (hs.typing !== '1') out.bad.push('longdiv: a second press on the top digit must replace it');
       const z = { type: 'longdiv', n: 7008, d: 7 }; if (Ld.fields(z).filter(f => f.k === 'q').map(f => f.want).join('') !== '1001') out.bad.push('longdiv: 7008 ÷ 7 must give top digits 1 0 0 1');
       const b = { type: 'longdiv', n: 157, d: 6 }, bs = OBK.init(b); if (Ld.fields(b)[0].want !== '2') out.bad.push('longdiv: 157 ÷ 6 starts with 15 (2 on top)');
       Ld.solve(b, bs); if (!Ld.judge(b, bs).ok || !/= 26 R1/.test(Ld.view(b, Object.assign(bs, { ok: true }), {}))) out.bad.push('longdiv: the shown answer must be right and read 26 R1');

@@ -165,7 +165,7 @@
   ],
   [
    "check",
-   "ok"
+   "no check"
   ],
   [
    "",
@@ -174,20 +174,20 @@
     "at": 10,
     "typing": "",
     "ok": false,
-    "msg": "Look: in round 3, subtract the product from 67.",
+    "msg": "",
     "frame": {
-     "top": 222,
-     "bottom": 485,
+     "top": 204,
+     "bottom": 468,
      "seen": true
     },
     "keys": {
-     "top": 532,
-     "bottom": 636,
+     "top": 515,
+     "bottom": 618,
      "seen": true
     },
     "down": {
-     "top": 587,
-     "bottom": 636,
+     "top": 570,
+     "bottom": 618,
      "seen": true
     },
     "check": {

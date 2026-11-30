@@ -165,7 +165,7 @@
   ],
   [
    "check",
-   "ok"
+   "no check"
   ],
   [
    "",
@@ -174,7 +174,7 @@
     "at": 10,
     "typing": "",
     "ok": false,
-    "msg": "Look: in round 3, subtract the product from 67.",
+    "msg": "",
     "frame": {
      "top": 310,
      "bottom": 566,
@@ -212,18 +212,18 @@
     "ok": false,
     "msg": "",
     "frame": {
-     "top": 272,
-     "bottom": 528,
+     "top": 310,
+     "bottom": 566,
      "seen": true
     },
     "keys": {
-     "top": 568,
-     "bottom": 712,
+     "top": 606,
+     "bottom": 750,
      "seen": true
     },
     "down": {
-     "top": 668,
-     "bottom": 712,
+     "top": 706,
+     "bottom": 750,
      "seen": true
     },
     "check": {
@@ -248,18 +248,18 @@
     "ok": false,
     "msg": "",
     "frame": {
-     "top": 272,
-     "bottom": 528,
+     "top": 310,
+     "bottom": 566,
      "seen": true
     },
     "keys": {
-     "top": 568,
-     "bottom": 712,
+     "top": 606,
+     "bottom": 750,
      "seen": true
     },
     "down": {
-     "top": 668,
-     "bottom": 712,
+     "top": 706,
+     "bottom": 750,
      "seen": true
     },
     "check": null,
