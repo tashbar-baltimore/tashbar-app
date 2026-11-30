@@ -171,5 +171,166 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Conclusion: "The Pony Express made a lot of money." Supported or not?': 'Find each fact. Does any lead there?',
     'Mail moved fast: "jumped onto a fresh horse, and galloped on." Good or mistake?': 'A good answer has an idea and the author\'s words that back it. Check both parts.' });
 
+  /* ================= BATCH 2: .10-.13 (plan: docs/lesson-redesign/plans/G5-READ.COMP.md, "Batch 2") ================= */
+  var TP = window.TL_PICS = window.TL_PICS || {};
+  if (!TP['core-c45-p-tower']) TP['core-c45-p-tower'] = { file: 'core-c45-p-tower.webp', w: 1100, h: 620, alt: 'A tall stone tower on a hill above brick rowhouses, cut away to show its water tank and pipe' };
+
+  /* ---------- READ.COMP.L06.10 Sum Up an Article: the honey farm sign (teachback) ---------- */
+  var BEES = 'Part 1: Bees sip nectar from flowers. They make it into honey. Part 2: They store honey in wax cells. They eat it in winter.';
+  L('READ.COMP.L06.10', { style: 'teachback', band: 'E45', pic: '🐝', today: 'Sum up an article: big ideas and key details',
+    why: 'A summary tells a whole article in two short sentences.',
+    hook: { kind: 'fact', pic: '🐝', t: 'Akiva reads: a bee visits 100 flowers a trip!',
+      m: { type: 'photo', id: 'bees-on-flower-pollen', file: 'bees-on-flower-pollen.webp', w: 960, h: 640, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the honey farm before Rosh Hashanah' },
+      q: 'Would Akiva put that in a short summary?', pay: 'Fun, but no! A *summary* keeps big ideas and *key details*.' },
+    learn: [
+      { t: 'A *summary* keeps the big idea and *key details*. *Leave out* extras.',
+        m: { type: 'organizer', shape: 'web', center: 'Apples go from tree to table each fall.', hub: 'Big idea', slots: ['Key detail', 'Key detail', 'Key detail'],
+          cards: ['They ripen on the tree.', 'Farmers pick them by hand.', 'Trucks bring them to stores.'] } },
+      { t: 'Every part has one big idea. Find the sentence that holds *all* the rest.', act: { type: 'evidence', q: 'What is this paragraph mostly about?', look: 'what the whole paragraph is about',
+          p: ['Rain falls on the hills.', 'Rainwater travels from the hills to the sea.', 'One storm can drop a billion drops!', 'Streams carry it to rivers.'], a: 1,
+          say: 'Tap the sentence that covers the whole paragraph.', how: ['Each sentence tells one part. Which one holds them all?', 'A wow number is fun, but it is only one part.'] } }],
+    play: [
+      { type: 'organizer', shape: 'web', story: 'Bees sip nectar and turn it into honey. They store it in wax cells for winter. Wow: a hive can hold 50,000 bees!',
+        center: 'Bees make honey to eat in winter.', hub: 'Big idea', slots: ['Key detail', 'Key detail', 'Key detail'],
+        cards: ['They sip nectar from flowers.', 'They turn nectar into honey.', 'They store it in wax cells.'],
+        extra: ['A hive can hold 50,000 bees.', 'A bee visits 100 flowers a trip.'],
+        tell: { 'A hive can hold 50,000 bees.': 'A wow number. It does not explain how bees get winter food.', 'A bee visits 100 flowers a trip.': 'Fun, but it does not explain the big idea.' },
+        say: 'Put each key detail around the big idea.', how: ['Ask of each card: does it explain the big idea?', 'A fact can be true and fun and still stay out.'],
+        why: { q: 'Why keep "They store it in wax cells"?', o: ['It tells how bees save honey for winter', 'Every true sentence goes in a summary', 'It is the shortest card'], a: 'It tells how bees save honey for winter' } },
+      { type: 'write', what: 'summary', story: BEES, q: 'Akiva\'s little brother missed the sign.',
+        keys: [{ w: ['nectar', 'make', 'makes', 'made', 'making', 'turn', 'turns'], neg: false, tip: 'Start with Part 1. What do bees do with nectar?' }, { w: ['winter'], neg: false, tip: 'Your summary stops early. Add Part 2: when do they eat it?' }],
+        traps: [{ w: ['100', 'hundred', 'a trip', '50,000'], tip: 'That number is a wow fact. A summary can leave it out.', soft: true },
+          { w: ['coolest', 'cool', 'amazing', 'awesome', 'best', 'yummy', 'delicious', 'love', 'like honey'], tip: 'That is your opinion. Tell only what the sign says.' },
+          { w: ['not eat', 'never eat', 'not need', 'starve'], tip: 'Look at Part 2 again. What do bees do in winter?' },
+          { w: ['not make', 'never make', 'not turn', 'not collect'], tip: 'Look at Part 1 again. What do bees do with nectar?' }],
+        min: 8, max: 30, model: 'Bees make honey from nectar. They store it in wax cells and eat it in winter.',
+        say: 'Write the whole sign in two short sentences.', how: ['Tell Part 1 in a few words.', 'Then tell Part 2.', 'Check: no wow facts, no opinions.'] },
+      { type: 'combine', story: 'From the sign: Bees make honey from nectar. They eat it in winter.', q: 'Join the two key details into one summary sentence.',
+        a: 'Bees make honey from nectar.', b: 'They eat it in winter.', o: ['and', 'but', 'or'], j: 'and',
+        say: 'Join the two key details with the right word.', how: ['Do both parts belong in the summary?', 'Try each word aloud.'],
+        why: { q: 'Why does a summary join these two?', o: ['Together they tell the whole sign', 'They are wow facts', 'They are the shortest lines'], a: 'Together they tell the whole sign' } }],
+    done: 'A *summary* is short: the big ideas, the *key details*, no extras.' });
+
+  HOW('READ.COMP.L06.10', {
+    'Which detail should you LEAVE OUT of a summary of "Cities Under the Sea"?': 'Ask of each detail: would the summary miss it? A fun fact can be true and still stay out.',
+    'Which is a KEY detail to keep in the summary?': 'Find the big idea first. A key detail explains it. Test each one.',
+    'Which is the best summary of "Cities Under the Sea"?': 'Check three things: the whole article, no opinion, no wow facts.' });
+
+  /* ---------- READ.COMP.L06.11 Link Map: the hurricane hunters (discover) ---------- */
+  L('READ.COMP.L06.11', { style: 'discover', band: 'E45', pic: '🌀', today: 'Name how two ideas link, then map it',
+    why: 'Ideas in an article link up. The link helps you follow it.',
+    hook: { kind: 'predict', pic: '🌀', t: 'Yoni reads: a plane flies right into a hurricane!',
+      m: { type: 'photo', id: 'core-c45-p-hunters', file: 'core-c45-p-hunters.webp', w: 1100, h: 620, alt: 'A four-propeller airplane flies into a swirling hurricane over the sea', cap: 'Late summer: the hurricane hunters' },
+      q: 'What do you think it does in there?', o: ['Measure the storm', 'Push the storm back', 'Make the rain stop'],
+      pay: 'It *measures* the wind. Then people know what is coming. Ideas *link*!' },
+    learn: [
+      { t: 'Ideas link three ways: *cause and effect*, *sequence*, *comparison*.',
+        m: { type: 'tiles', w: ['➡️ Cause and effect: so, because', '🔢 Sequence: first, then, finally', '⚖️ Comparison: but, while, both'] } },
+      { t: 'No signal word? Ask if one *made* the other happen.', act: { type: 'findall',
+          grid: ['The wind blew hard. Trees fell down.', 'The plane flew in. Later, it flew home.', 'The sea was warm. The storm grew.', 'Rain fell, but the sun came out.'],
+          find: ['The wind blew hard. Trees fell down.', 'The sea was warm. The storm grew.'], findSay: 'pair where one made the other happen',
+          say: 'Tap every pair where one made the other happen.', how: ['Read the pair. Did the first make the second happen?', 'Coming next is not the same as causing.'] } }],
+    play: [
+      { type: 'timeline', story: 'First, the plane flies into the storm. Next, it drops tubes on parachutes. The tubes measure the wind. Finally, it flies home.',
+        start: 'Takeoff', end: 'Home again', cards: ['First', 'Next', 'Finally'],
+        events: [['The plane flies into the storm.', 0, 'Which signal word starts the trip?'], ['It drops tubes on parachutes.', 1, 'What comes after the plane is inside?'], ['The tubes measure the wind.', 1, 'This happens right after the drop.'], ['The plane flies home.', 2, 'Which signal word ends the trip?']],
+        say: 'Put each step of the trip on its time.', how: ['Find the signal words first, next and finally.', 'Each step goes with the signal word before it.'],
+        why: { q: 'Why is this link a sequence?', o: ['The steps tell what came next, in time', 'Flying in makes the plane fly home', 'It puts two planes side by side'], a: 'The steps tell what came next, in time' } },
+      { type: 'edit', story: 'A thunderstorm lasts an hour or two. A hurricane can last for days. Both bring wind and rain.',
+        t: 'A thunderstorm lasts an hour, so a hurricane lasts days. First, storms bring wind and rain.',
+        fix: [{ at: 'so', to: 'while', o: ['because', 'then'], why: 'The two storms are side by side. One does not cause the other.' },
+          { at: 'First,', to: 'Both', o: ['Then', 'Next'], why: 'This tells what the two storms share, not when.' }],
+        say: 'Fix the two signal words in Yoni\'s caption.', how: ['Read the article. How are the two storms shown?', 'Read each fix out loud. Does it fit?'],
+        why: { q: 'Why does "so" not fit the caption?', o: ['A thunderstorm does not make a hurricane last', 'So only goes with time order', 'The sentence needs a comma'], a: 'A thunderstorm does not make a hurricane last' } },
+      { type: 'organizer', shape: 'chain', join: 'so', title: 'Before the hurricane: why chairs come inside', story: 'In Tishrei, the ocean is still warm. The hurricane grows stronger. Its winds can throw chairs. Yoni\'s family brings the sukkah chairs inside.',
+        cards: ['The ocean is very warm.', 'The hurricane grows stronger.', 'Its winds can throw chairs.', 'Yoni\'s family brings the chairs inside.'],
+        extra: ['The plane flies home.', 'A thunderstorm lasts an hour.'],
+        tell: { 'The plane flies home.': 'That only comes later. It does not make anything happen here.', 'A thunderstorm lasts an hour.': 'That compares storms. It is not a cause in this chain.' },
+        say: 'Build the chain so each box makes the next happen.', how: ['Find the card that starts it all.', 'Then ask: so what happens next?'],
+        why: { q: 'Why is "The plane flies home" not in the chain?', o: ['It causes nothing here, and nothing here causes it', 'It happens last, so it goes last', 'Planes never fly in storms'], a: 'It causes nothing here, and nothing here causes it' } }],
+    done: 'Ask how two ideas *link*. Then map them in the shape that fits.' });
+
+  HOW('READ.COMP.L06.11', {
+    'Everest is about 29,000 feet tall; the trench is almost 36,000. The link?': 'Read both parts. Ask: did one make the other happen, come after it, or stand beside it?',
+    'They sank for almost five hours, stayed about twenty minutes, then rose. The link?': 'Find the signal words. What kind of link do they show?',
+    'Sunlight cannot reach the bottom. It is completely dark there. The link?': 'No signal word here. Try each link question on the two sentences.' });
+
+  /* ---------- READ.COMP.L06.12 Explain It with the Text: the old water tower (story) ---------- */
+  var SIGN = 'The sign: Pumps fill the tank at night. Few people use water then. Water flows downhill. From up high, it rushes to every sink.';
+  L('READ.COMP.L06.12', { style: 'story', band: 'E45', pic: '💧', today: 'Explain why with the text\'s own details',
+    why: 'A guess can sound right. The text\'s details prove it.',
+    hook: { kind: 'story', pic: '💧', t: 'Tzvi guesses the tank keeps the water cold.',
+      m: { type: 'photo', id: 'core-c45-p-tower', file: 'core-c45-p-tower.webp', w: 1100, h: 620, alt: 'A tall stone tower on a hill above brick rowhouses, cut away to show its water tank and pipe', cap: 'Bein hazmanim: the old water tower' },
+      q: 'Why keep a town\'s water way up high?', pay: 'Is that on the sign? Let\'s read the *sign*.' },
+    learn: [
+      { t: 'An *outside guess* is your own idea. Explain *from the text*.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Outside guess', 'From the text'], rows: ['Why is the cholent hot at lunch?'],
+          cards: ['Abba likes it hot.', 'It cooked on the blech all night.'] } },
+      { t: 'Can you point to it in the text? If not, it is a *guess*.', act: { type: 'findall', story: SIGN,
+          grid: ['Water flows downhill.', 'The tank keeps water cold.', 'Few people use water at night.', 'Birds cannot drink it up there.'],
+          find: ['The tank keeps water cold.', 'Birds cannot drink it up there.'], findSay: 'outside guess',
+          say: 'Tap every outside guess, not on the sign.', how: ['Point to each card on the sign.', 'No match on the sign? It is a guess.'] } }],
+    play: [
+      { type: 'write', what: 'answer', story: SIGN, q: 'Dod Shmuel asks how water gets to every sink.',
+        start: 'Water reaches every sink because',
+        keys: [{ w: ['high', 'tank', 'top', 'tower', 'up', 'hill'], neg: false, tip: 'Tell where the water starts, from the sign.' }, { w: ['downhill', 'down', 'rushes', 'rush', 'flows', 'flow'], neg: false, tip: 'Tell which way water moves, in the sign\'s words.' }],
+        traps: [{ w: ['cold', 'birds', 'clean'], tip: 'Is that on the sign? Use only the sign\'s details.' }, { w: ['not flow', 'not rush', 'not go', 'never flow', 'uphill', 'flows up', 'not high', 'not up'], tip: 'Look at the sign again. Which way does water flow?' }],
+        min: 4, max: 20, model: 'Water reaches every sink because the tank is up high, and water flows downhill.',
+        say: 'Finish the answer with two details from the sign.', how: ['Find the sign\'s sentences about water moving.', 'Tell where it starts and which way it flows.'],
+        why: { q: 'Why not write "because the pipes are big"?', o: ['The sign never says that', 'Big pipes are too heavy', 'It is too short to explain'], a: 'The sign never says that' } },
+      { type: 'label', photo: 'core-c45-p-tower', story: SIGN,
+        spots: [{ x: 73, y: 30, lx: 45, ly: 14, name: 'Water stored up high', tell: 'Pumps fill the tank at night.' },
+          { x: 73, y: 68, lx: 47, ly: 52, name: 'Water rushes down', tell: 'Water flows downhill.' },
+          { x: 16, y: 84, lx: 18, ly: 58, name: 'Water reaches every sink', tell: 'From up high, it rushes to every sink.' }],
+        extra: ['Keeps the water cold', 'A lookout for birds'],
+        say: 'Label the tower with the sign\'s words, not guesses.', how: ['Follow the water from the top down.', 'Is each label on the sign? Guesses stay off.'],
+        why: { q: 'Why does "Keeps the water cold" stay off?', o: ['The sign never says it', 'Water is never cold', 'It is too long for a label'], a: 'The sign never says it' } },
+      { type: 'storymap', story: SIGN, q: 'Why do pumps fill the tank at night?',
+        slots: ['Answer in my words', 'Proof: the sign\'s words', 'Guess to leave out'],
+        cards: ['They fill it when few people need water.', '"Few people use water then."', 'Night air keeps the water cool.'],
+        extra: ['"Water flows downhill."'],
+        say: 'Build the answer: your words, the sign\'s words, the guess.', how: ['Which card can you point to on the sign?', 'Your own words still tell the same reason.'],
+        why: { q: 'Why does "Water flows downhill" not prove this answer?', o: ['It explains the height, not the night', 'It is an outside guess', 'It has no quotation marks'], a: 'It explains the height, not the night' } }],
+    done: 'Use the text\'s *details*, not a *guess*. Then you can prove it.' });
+
+  HOW('READ.COMP.L06.12', {
+    'Which idea is an outside guess, NOT from the text?': 'Try to point to each idea in the text. Which one can you not find?',
+    'Why does a river not taste salty? Which answer uses the text?': 'Find the sentence about rivers. Which answer says what it says?',
+    'Why is the Dead Sea so salty? Which answer uses the text?': 'Find the part about the Dead Sea. Use its reason, not a guess.' });
+
+  /* ---------- READ.COMP.L06.13 Built Two Ways: three shofar texts for Elul (workshop) ---------- */
+  L('READ.COMP.L06.13', { style: 'workshop', band: 'E45', pic: '🐏', today: 'See how each text is built from its signal words',
+    why: 'Texts on one topic can be built different ways.',
+    hook: { kind: 'oddone', pic: '🐏', t: 'It is Elul. Nachum writes three shofar texts for shul.',
+      q: 'Which opening is built a different way?', o: ['First, soak the horn. Next, shape it.', 'One horn is short, while one is long.', 'Then drill a hole. Finally, polish it.'],
+      pay: 'Two go in *time order*. The odd one *compares*.' },
+    learn: [
+      { t: 'Same topic, different build. *Signal words* show the plan.',
+        m: { type: 'table', head: ['Built in', 'Signal words'], rows: [['Time order', 'first, next, finally'], ['Compare and contrast', 'both, while, unlike'], ['Cause and effect', 'so, because, as a result'], ['Problem and solution', 'the problem, to fix it']] } },
+      { t: 'Text B sets two horns side by side. Pick its *signal word*.', act: { type: 'cloze', story: 'Text B: A ram\'s horn is short. A Yemenite shofar is long.',
+          t: 'A ram\'s horn is short, ___ a Yemenite one is long.', o: ['while', 'so', 'finally'], a: 'while',
+          say: 'Pick the signal word that sets two things side by side.', how: ['Read the sentence with each word.', 'Which word fits a text that compares?'] } }],
+    play: [
+      { type: 'timeline', story: 'Text A: First, the maker soaks a ram\'s horn. Next, he heats it until it bends. Then he drills the mouthpiece. Finally, he polishes it.',
+        start: 'A raw horn', end: 'Ready to blow', cards: ['First', 'Next', 'Then', 'Finally'],
+        events: [['He soaks the horn.', 0, 'Which signal word starts Text A?'], ['He heats it until it bends.', 1, 'What comes after the soaking?'], ['He drills the mouthpiece.', 2, 'Find then in Text A.'], ['He polishes it.', 3, 'Which signal word ends Text A?']],
+        say: 'Put each step of Text A on its signal word.', how: ['Find first, next, then and finally in Text A.', 'Each step sits with the signal word before it.'],
+        why: { q: 'Why is Text A built in time order?', o: ['Its steps come one after another', 'Soaking makes the horn shine', 'It sets two horns side by side'], a: 'Its steps come one after another' } },
+      { type: 'storymap', story: 'Text B: A ram\'s horn is short and curved. A Yemenite shofar is long and twisty. Both are blown on Rosh Hashanah.',
+        slots: ['Text B: only the ram\'s horn', 'Text B: both', 'Text B: only the Yemenite'], cards: ['short and curved', 'blown on Rosh Hashanah', 'long and twisty'],
+        extra: ['soaked, then heated', 'drilled, then polished'],
+        say: 'Build Text B\'s chart: what differs, and what is the same.', how: ['Read Text B one sentence at a time.', 'Which sentence is about both shofars?'],
+        why: { q: 'Why is Text B built as compare and contrast?', o: ['It sets two shofars side by side', 'One shofar makes the other sound', 'It tells how a shofar is made, step by step'], a: 'It sets two shofars side by side' } },
+      { type: 'combine', story: 'Text C: He presses his lips to the shofar and blows hard. His lips buzz, and the horn sounds.', q: 'Join Text C\'s cause and effect.',
+        a: 'He presses his lips and blows.', b: 'His lips buzz and the horn sounds.', o: ['so', 'while', 'unlike'], j: 'so',
+        say: 'Join the cause and its effect.', how: ['Did the first part make the second happen?', 'Try each word aloud.'],
+        why: { q: 'Why is Text C built as cause and effect?', o: ['It tells what makes the shofar sound', 'It puts two horns side by side', 'It lists steps in time order'], a: 'It tells what makes the shofar sound' } }],
+    done: 'Find the *signal words*. They show how the text is built.' });
+
+  HOW('READ.COMP.L06.13', {
+    'How is Text A built?': 'Find the signal words in Text A. Which build do they belong to?',
+    'How is Text B built?': 'Read Text B. What do its signal words tell you about its plan?',
+    'Which words show how Text B is built?': 'Name Text B\'s build first. Which set of words goes with that build?' });
+
 })(window.ONE_BITE, window.TL_DO);
 </script>
