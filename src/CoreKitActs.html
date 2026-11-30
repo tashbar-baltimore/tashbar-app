@@ -48,6 +48,10 @@
              (a retell: start, middle, end, lesson); a lesson word in the middle does not count; out of order gives orderTip (or "tell the parts in order")
              as a try, and the last key not at the end gives its own tip. After a right answer the model shows as "Another good way". The model must pass its own
              check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
+             mode:'math' (KIT-WISHLIST 24): math steps and answers ("3 x 60 is 180 plus 20 is 200 minutes", "30 - 18 = 12, 12 / 2 = 6", "6ft"): no notes about
+             one-letter words (x), repeated numbers or a full sentence; 6ft counts as 6 and 1,000 as 1000; min defaults to 1 word; would, will or almost
+             never cancel a number; with = signs, the number after the last = must be a key ("200 + 20 = 220" is not 200). Keys are whole numbers
+             (a decimal or fraction key is refused: not checked yet). A right number inside wrong steps without = still passes: the self-compare shows one good way.
    organizer {type:'organizer', shape:'chain', cards:['The heater broke.','The shul got cold.','The men wore coats.'], show:[0], extra:['It was Purim.']}
              a reading organizer that LOOKS like its idea (KIT-WISHLIST 3): shape chain (cause, effect, effect with arrows; join:'so'),
              compare (cols:['Frogs','Toads'] or 3 with 'Both' in the middle, rows:['Skin','Home']; cards row by row), web (center:'big idea',
@@ -102,6 +106,9 @@
              he slides the thing to 0 on a drawn ruler (◀ / ▶), types its length, Check. slide:false = count the spaces. Details at T.ruler below.
    protractor {type:'protractor', mode:'measure'|'draw', angle:60, base:'right'|'left', start:90}   (KIT-WISHLIST 22)
              a two-scale protractor on the angle: he types the size (measure) or turns the ray (draw), reading from the 0 on the flat ray. Details at T.protractor below.
+   longdiv {type:'longdiv', n:745, d:3}   (KIT-WISHLIST 26)
+             a long-division frame he fills round by round: the top digit, the product under it, the difference, then Bring down.
+             A place that cannot be shared gets a 0 on top. Check names the round that went wrong. Details at T.longdiv below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -1328,7 +1335,7 @@
       if (!neg) return i; } return -1; }
   var WR_NOT = ['not', 'never', 'no', 'cannot', 'nobody', 'nothing', 'refused', 'failed', 'without', 'too', 'tried', 'almost', 'want', 'wanted', 'wants', 'hope', 'hoped', 'hopes', 'wish', 'wished', 'would', 'will', 'going', 'planned', 'if', 'unable', 'couldnt'];   /* also: wishes and plans did not happen yet */
   function wrClauses(t) { return wrWords(S(t).replace(/[,;.!?]+|\b(but|so|and|then|until|because|when|while)\b/gi, ' qqclause ')).map(function (w) { return w === 'qqclause' ? '|' : w; }); }
-  function wrKeys(d) { return (d.keys || []).map(function (k) { return isArr(k) ? { w: k.map(S) } : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip, neg: !(k && k.neg === false) }; }); }
+  function wrKeys(d) { var m = d.mode === 'math'; return (d.keys || []).map(function (k) { return isArr(k) ? (m ? { w: k.map(S), neg: false } : { w: k.map(S) }) : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip, neg: m ? !!(k && k.neg === true) : !(k && k.neg === false) }; }); }   /* math mode: 'it would be 200' still names 200 (a number is never cancelled by would, will, almost) */
   function wrTraps(d) { var t = (d.traps || []).map(function (k) { return { w: (isArr(k && k.w) ? k.w : []).map(S), tip: S(k && k.tip) || (k && k.adj ? 'Read yours out loud, one word at a time. Is a small word missing?' : ''), soft: !!(k && (k.soft || k.adj)), adj: !!(k && k.adj), own: !!(k && S(k.tip).trim()) }; });
     if (/^(gist|summary)$/i.test(S(d.what))) t.push({ w: ['i think', 'i like', 'i feel', 'boring', 'my favorite', 'in my opinion'], tip: 'A ' + S(d.what) + ' tells what happened, not what you think. Look again.', opinion: true });
     return t; }
@@ -1354,23 +1361,24 @@
       var ok = hits.filter(function (si) { return si >= at; }); if (!ok.length) return d.order[j]; at = ok[0]; }
     return -1; }
   function wrNeed(d) { var n = wrKeys(d).length; return num(d.need) ? Math.min(d.need, n) : n; }
-  function wrMin(d) { return num(d.min) ? d.min : 3; }
+  function wrMin(d) { return num(d.min) ? d.min : d.mode === 'math' ? 1 : 3; }
   function wrMax(d) { return num(d.max) ? d.max : 20; }
   function wrPass(d) { return isArr(d.p) ? d.p.map(S) : d.p ? [S(d.p)] : []; }
   function wrFull(d, t) { if (!d.start) return S(t).trim(); var st = S(d.start).trim(), m = S(t).trim(); if (m.toLowerCase().indexOf(st.toLowerCase()) === 0) m = m.slice(st.length).trim(); return (st + ' ' + m).trim(); }   /* he retyped the starter: it is not doubled */
   var WR_JUNK = 'blah bla lol haha hahaha hehe idk lmao umm um uh yay yayy ok okay omg wow'.split(' ');
   var WR_GLUE = 'a an the his her its their my our your in on at to of with from by he she they we into for up out off'.split(' ');
   var WR_VERB = 'keep keeps kept stop stops start starts ask try help give say made took ran ate saw went came fell gave found flew sat put won lost told said left brought bought caught built wrote broke kept slept grew rode sang drank drove fed hid hit hung knew led let lit met paid read rose sent shook shot shut sold spent stood stuck swam taught thought threw tore wore woke can will could would should must'.split(' ');
-  function wrSent(d) { return d.sentence != null ? !!d.sentence : !/^(headline|caption|title|label|list|word|words|topic)$/i.test(S(d.what)); }
+  function wrMath(t) { return S(t).replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)([A-Za-z]+)/g, '$1 $2'); }   /* math mode (KIT-WISHLIST 24): 1,000 is 1000 and 6ft is 6 ft, so the number counts */
+  function wrSent(d) { if (d.mode === 'math') return false; return d.sentence != null ? !!d.sentence : !/^(headline|caption|title|label|list|word|words|topic)$/i.test(S(d.what)); }
   /* the whole check, used by judge() and by err() on the model: returns '' (good) or {msg, soft}; soft = only the length, not a miss */
-  function wrCheck(d, full) { var n = wrCount(full) - (d.start ? wrCount(d.start) : 0), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);   /* with a starter, min and max count his own words */
+  function wrCheck(d, full) { if (d.mode === 'math') full = wrMath(full); var n = wrCount(full) - (d.start ? wrCount(d.start) : 0), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);   /* with a starter, min and max count his own words */
     if (/[\u0590-\u05FF]/.test(full) && !/[A-Za-z]/.test(full)) return { soft: true, msg: 'Write it in English, please. Then tap Check.' };
     if (n < mn) return { soft: true, msg: 'Write a little more: at least ' + mn + ' words. Try again.' };
     if (n > mx) return { soft: true, msg: 'Too long: ' + n + ' words. Try to say it in ' + mx + ' words or fewer.' };
-    if (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (ws.length >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > ws.length)) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };
-    var cnt = {}; if (ws.some(function (w) { if (WR_SMALL.indexOf(w) >= 0) return false; cnt[w] = (cnt[w] || 0) + 1; return cnt[w] >= (WR_KEYW(d).indexOf(w) >= 0 ? 4 : 3); })) return { soft: true, msg: 'A word comes again and again. Look again: say each idea once.' };
+    if (d.mode !== 'math' && (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (ws.length >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > ws.length))) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };   /* math steps repeat numbers and use x and = */
+    var cnt = {}; if (d.mode !== 'math' && ws.some(function (w) { if (WR_SMALL.indexOf(w) >= 0) return false; cnt[w] = (cnt[w] || 0) + 1; return cnt[w] >= (WR_KEYW(d).indexOf(w) >= 0 ? 4 : 3); })) return { soft: true, msg: 'A word comes again and again. Look again: say each idea once.' };
     if (ws.some(function (w) { return WR_JUNK.indexOf(w) >= 0; })) return { soft: true, msg: 'Some words are not part of your ' + S(d.what || 'answer') + '. Take them out.' };
-    if (ws.some(function (w) { return w.length >= 3 && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
+    if (ws.some(function (w) { return w.length >= (d.mode === 'math' ? 5 : 3) && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
     if (wrSent(d) && n >= 5 && !ws.some(function (w) { return WR_GLUE.indexOf(w) >= 0 || /^(is|are|was|were|am|so|than|as)$/.test(w) || (w.length > 4 && /ed$/.test(w)); })) return { soft: true, msg: 'Make it a full sentence. Look again: add small words like the, his, in.' };
     if (wrSent(d) && n >= 4 && (/^(a|an|the|and|they|he|his|of|with|to)$/.test(ws[ws.length - 1]) || S(full).split(/[.!?]+/).some(function (x) { var v = wrWords(x); return v.some(function (w, i) { return i && w === v[i - 1] && w.length < 4; }); }))) return { soft: true, msg: 'Look at the end of yours. Take out extra words.' };   /* "kite stuck got it down the a" is a word list padded with small words */
     var small = ws.filter(function (w) { return WR_SMALL.indexOf(w) >= 0; }).length, verb = ws.some(function (w) { return (w.length > 4 && /ed$/.test(w)) || WR_VERB.indexOf(w) >= 0; }), commas = (S(full).match(/,/g) || []).length;
@@ -1385,6 +1393,9 @@
     var hit = K.filter(function (k) { return wrKeyHit(cw, k); }).length;
     if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !wrKeyHit(cw, k); })[0];
       return { msg: (miss && miss.tip) || 'Look at it again. Something big is missing. Try to add it.', near: hit >= wrNeed(d) - 1 }; }
+    if (d.mode === 'math' && /=/.test(full)) { var nk = [], lastEq = wrWords(S(full).split('=').pop()).filter(function (w) { return /^\d+$/.test(w); })[0];   /* math mode: with = signs, the number after the LAST = is his answer ("200 + 20 = 220" is not 200) */
+      K.forEach(function (k) { k.w.forEach(function (f) { var v = wrWords(f); if (v.length === 1 && /^\d+$/.test(v[0])) nk.push({ n: v[0], tip: k.tip }); }); });
+      if (nk.length && lastEq && !nk.some(function (x) { return x.n === lastEq; })) return { msg: 'Look at the number after your last = sign: ' + lastEq + '. ' + (nk[0].tip || 'Is that the answer?'), near: true }; }
     var om = wrOrderMiss(full, d); if (om >= 0) return { msg: om === d.order[d.order.length - 1] ? (K[om].tip || 'Look again: what comes last?') : (S(d.orderTip) || 'Look again: tell the parts in order, from first to last.'), near: true };   /* the last key not after the rest: its own tip */
     if (d.own) { var me = ws.join(' '); if (wrPass(d).some(function (x) { var b = wrWords(x).join(' '); return b.split(' ').length >= 3 && (' ' + me + ' ').indexOf(' ' + b + ' ') >= 0; })) return { msg: 'Those are the text\'s words. Try to say it in your own words.' }; }
     if (d.caps) { var t = S(full).trim(); if (!d.start && !/^["“]?[A-Z0-9א-ת]/.test(t)) return { soft: true, msg: 'Look at the first letter. Start with a capital letter.' }; if (wrSent(d) && !/[.!?]["”]?$/.test(t)) return { soft: true, msg: 'Look at the end. Finish with a period, ? or !' }; }
@@ -1394,6 +1405,8 @@
     err: function (d) {
       if (!d || typeof d !== 'object') return 'the activity data is missing';
       if (!d.q) return 'put the question in q (what to write)';
+      if (d.mode != null && d.mode !== 'math') return "mode must be 'math' (math steps and answers) or left out";
+      if (d.mode === 'math' && (d.keys || []).some(function (k) { return (isArr(k) ? k : (k && k.w) || []).some(function (f) { return /\d[.\/]\d/.test(S(f)); }); })) return 'math mode keys are whole numbers: decimals (2.5) and fractions (1/2) are not checked yet';
       if (!S(d.model).trim()) return 'model (a good answer, shown after) is missing';
       if (!isArr(d.keys) || d.keys.length < 1 || d.keys.length > 5) return 'keys must be a list of 1 to 5 key ideas (each a list of words that count)';
       if (wrKeys(d).some(function (k) { return !k.w.length || k.w.some(function (f) { return !wrWords(f).length; }); })) return 'each key is a list of words or short phrases, or {w:[...], tip:"what to add"}';
@@ -3590,6 +3603,101 @@ T.coins={ check:true,
     '.ckpr-ans{font-weight:800;font-size:20px;color:#1F2A44;text-align:center}.ckpr-ans .ans{display:inline-block;min-width:52px;padding:2px 10px;margin:0 2px;border-radius:10px;background:#FFF8E6;border:3px solid #E0AE4F;text-align:center}.ckpr-ans .ans.empty{color:#B8A27A}' +
     '.ckpr.lit .ckpr-ans .ans{border-color:#3FA36B;background:#E7F6EC}.ckpr-svg text{paint-order:stroke;stroke:#FFF8E6;stroke-width:3px;stroke-linejoin:round}.ckpr .ckpr-glow{fill:#0E7C86;font-size:13px}' +
     '@media (max-width:640px){.ckpr-svg text.ckpr-glow{font-size:18px}.ckpr-svg{max-width:280px}.ckpr-ans{order:-1}.ckpr-svg text{font-size:16px}.ckpr-svg text.ckpr-t10{display:none}.ckpr .ckpr-move{width:100%;gap:6px}.ckpr .ckpr-move .ckpr-b{flex:1 1 0;width:auto;min-width:0;font-size:16px;padding:0 4px}.ckpr-ans{font-size:18px}.ckpr-keys{gap:4px;max-width:310px}.ckpr-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
+  /* ---------- longdiv: long division written round by round (KIT-WISHLIST line 26, kit-1, 2026-11-30) ----------
+     {type:'longdiv', n:745, d:3}   n 10 to 99999, d 2 to 99, n at least d.
+     The frame: d ) n with the bar on top. Round 1 starts at the first digits of n that d fits into. Each round he types
+     the TOP digit (how many d's fit), the PRODUCT (top digit times d) under the number, the DIFFERENCE (what is left),
+     each ended with the ➜ key; then he taps Bring down and the next digit of n comes down beside the difference.
+     A round whose number is smaller than d gets 0 on top (product 0). The last difference is the remainder.
+     Check (after the last difference) names the FIRST wrong round and part, never the answer, and clears from there:
+     top digit too big / too small / d does not fit at all; product: multiply the top digit by d; difference: subtract.
+     ⌫ rubs out a digit; on an empty part it steps back one part. On a learn card, after two misses the round to fix glows. */
+  function ldPlan(d) { var ds = String(d.n).split('').map(Number), D = d.d, k = 0, cur = 0, R = [];
+    while (k < ds.length) { cur = cur * 10 + ds[k]; k++; if (cur >= D) break; }
+    for (;;) { var q = Math.floor(cur / D), pr = q * D; R.push({ col: k - 1, cur: cur, q: q, p: pr, r: cur - pr }); if (k >= ds.length) break; cur = (cur - pr) * 10 + ds[k]; k++; }
+    return { ds: ds, R: R }; }
+  function ldFields(d) { var P = ldPlan(d), F = []; P.R.forEach(function (r, i) { F.push({ i: i, k: 'q', want: String(r.q) }, { i: i, k: 'p', want: String(r.p) }, { i: i, k: 'r', want: String(r.r) }); if (i < P.R.length - 1) F.push({ i: i, k: 'b', want: 'down' }); }); return F; }
+  T.longdiv = { check: true, fields: ldFields, plan: ldPlan,
+    err: function (d) {
+      if (!(d.n === +d.n && d.n % 1 === 0 && d.n >= 10 && d.n <= 99999)) return 'n must be a whole number from 10 to 99999';
+      if (!(d.d === +d.d && d.d % 1 === 0 && d.d >= 2 && d.d <= 99)) return 'd must be a whole number from 2 to 99';
+      if (d.n < d.d) return 'n must be at least d';
+      return ''; },
+    init: function () { return { v: [], at: 0 }; },
+    say: function (d) { return 'Work out ' + d.n + ' ÷ ' + d.d + ', round by round.'; },
+    how: function (d) { return 'Top: how many ' + d.d + 's fit? Multiply and write it under. Subtract. Then bring down the next digit.'; },
+    label: function (d) { return 'Long division: ' + d.n + ' ÷ ' + d.d; },
+    view: function (d, s, c) { c = c || {}; var P = ldPlan(d), F = ldFields(d), L = P.ds.length, done = !!(s.ok || s.over), off = done ? ' disabled' : '';
+      var val = function (i, k) { for (var j = 0; j < F.length; j++) if (F[j].i === i && F[j].k === k) return { j: j, v: s.v[j] != null ? s.v[j] : (j === s.at ? (s.typing || '') : null) }; return { j: -1, v: null }; };
+      var act = F[s.at] || null, glow = c.hint && !done && s.bad != null ? s.bad : -1;
+      var row = function (cells, cls) { return '<div class="ckld-row' + (cls ? ' ' + cls : '') + '"><span class="ckld-g">' + (cells.g || '') + '</span>' + cells.map(function (x) { return '<span class="ckld-c' + (x.c ? ' ' + x.c : '') + '">' + (x.t == null ? '' : E(x.t)) + '</span>'; }).join('') + '</div>'; };
+      var blank = function () { var a = []; for (var q = 0; q < L; q++) a.push({}); return a; };
+      var put = function (cells, str, endCol, cls, isAct) { str = str == null ? '' : String(str); if (isAct && !str) { cells[endCol] = { t: '?', c: 'act' }; return endCol; }
+        var st = endCol - str.length + 1; for (var q = 0; q < str.length; q++) if (st + q >= 0) cells[st + q] = { t: str[q], c: (cls || '') + (isAct ? ' act' : '') }; return Math.max(0, st); };
+      var h = '<div class="ckld' + (s.ok ? ' lit' : '') + '"><div class="ckld-frame" role="img" aria-label="' + E('long division: ' + d.n + ' divided by ' + d.d) + '">';
+      var top = blank(); P.R.forEach(function (r, i) { var x = val(i, 'q'); if (x.v != null) put(top, x.v, r.col, 'q', act && act.i === i && act.k === 'q'); });
+      h += row(top, 'ckld-top');
+      var nxt = act && act.k === 'b' && !done ? P.R[act.i].col + 1 : -1; var nd = P.ds.map(function (g, q) { return { t: String(g), c: 'n' + (q === 0 ? ' first' : '') + (q === nxt ? ' nx' : '') }; }); nd.g = E(String(d.d)) + '<b>)</b>';
+      h += row(nd, 'ckld-n');
+      P.R.forEach(function (r, i) { var xp = val(i, 'p'), xr = val(i, 'r'), xb = val(i, 'b'); if (xp.v == null) return;
+        var bad = glow === i ? ' bad' : '';
+        var pc = blank(), st = put(pc, xp.v, r.col, 'p', act && act.i === i && act.k === 'p'); var mc = Math.min(st, r.col - String(r.cur).length + 1) - 1; if (mc >= 0) pc[mc] = { t: '−', c: 'm' }; else pc.g = '−';
+        for (var q = Math.max(0, Math.min(st, r.col - String(r.cur).length + 1)); q <= r.col; q++) pc[q].c = (pc[q].c || '') + ' u';
+        h += row(pc, 'ckld-p' + bad);
+        if (xr.v == null) return;
+        var rc = blank(); put(rc, xr.v, r.col, 'r', act && act.i === i && act.k === 'r');
+        if (xb.v === 'down' && r.col + 1 < L) rc[r.col + 1] = { t: String(P.ds[r.col + 1]), c: 'bd' };
+        h += row(rc, 'ckld-r' + bad); });
+      h += '</div>';
+      if (s.ok) { var Q = Number(P.R.map(function (r) { return r.q; }).join('')), rem = P.R[P.R.length - 1].r; h += '<div class="ckld-ans" aria-live="polite">' + d.n + ' ÷ ' + d.d + ' = ' + Q + (rem ? ' R' + rem : '') + '</div>'; }
+      else { var rn = act ? 'Round ' + (act.i + 1) + ': ' : '', lab = !act ? 'Done. Tap Check.' : act.k === 'b' ? rn + 'bring down the next digit.' : rn + { q: 'how many ' + d.d + 's fit? Type the top digit, then OK.', p: 'multiply. Write it under, then OK.', r: 'subtract, then OK.' }[act.k];
+        h += '<div class="ckld-ans' + (s.note ? ' note' : '') + '" aria-live="polite">' + E(s.note || lab) + '</div>'; }
+      var isB = act && act.k === 'b';
+      h += '<div class="cka-bm-keys ckld-keys">' + '1234567890'.split('').map(function (k) { return '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="' + k + '"' + (done || !act || isB ? ' disabled' : '') + '>' + k + '</button>'; }).join('') +
+        '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="del" aria-label="Rub out"' + (done || (s.at === 0 && !s.typing) ? ' disabled' : '') + '>⌫</button>' +
+        '<button type="button" class="obk-btn cka-bm-k ckld-next" data-obk="key" data-k="next" aria-label="OK, done with this part"' + (done || !act || isB || !s.typing ? ' disabled' : '') + '>OK ➜</button>' +
+        '<button type="button" class="obk-btn ckld-down' + (isB && !done ? ' obk-pulse' : '') + '" data-obk="down"' + (isB && !done ? '' : ' disabled') + '>Bring down ↓</button></div>';
+      return h + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.over) return; var F = ldFields(d), P = ldPlan(d), f = F[s.at]; s.typing = s.typing || ''; s.note = '';
+      if (f && s.bad != null && f.i > s.bad) s.bad = null;
+      var hisCur = function (i) { if (i === 0) return P.R[0].cur; for (var j = 0; j < F.length; j++) if (F[j].i === i - 1 && F[j].k === 'r') return (+s.v[j] || 0) * 10 + P.ds[P.R[i].col]; return P.R[i].cur; };
+      var back = function (msg) { for (var j = 0; j < F.length; j++) if (F[j].i === f.i && F[j].k === 'q') { s.v.length = j; s.at = j; s.typing = ''; s.note = msg; return; } };
+      if (a === 'down') { if (f && f.k === 'b') { s.v[s.at] = 'down'; s.at++; } return; }
+      if (a !== 'key') return;
+      if (k === 'del') { if (s.typing) { s.typing = s.typing.slice(0, -1); return; } if (s.at > 0) { s.at--; var pv = s.v[s.at]; s.v.length = s.at; s.typing = pv === 'down' ? '' : String(pv || '').slice(0, -1); } return; }
+      if (!f || f.k === 'b') return;
+      if (k === 'next') { if (!s.typing) return; var cur = hisCur(f.i), v = +s.typing, D = d.d, mine = function (kk) { for (var j = 0; j < F.length; j++) if (F[j].i === f.i && F[j].k === kk) return +s.v[j]; return NaN; }, hq = mine('q'), hp = mine('p');
+        /* blame the top digit only when his own multiplying and subtracting are right; a slip there keeps him on the part he slipped in */
+        if (f.k === 'p' && v !== hq * D && v > cur) { s.typing = ''; s.note = 'Check your product: multiply ' + hq + ' × ' + D + '.'; return; }
+        if (f.k === 'p' && v > cur) return back('Too big: ' + v + ' is more than ' + cur + '. Fix the top digit.');
+        if (f.k === 'r' && hp <= cur && v !== cur - hp) { s.typing = ''; s.note = 'Check your subtraction: ' + cur + ' − ' + hp + '.'; return; }
+        if (f.k === 'r' && hp === hq * D && v >= D) return back('Look: ' + v + ' left is ' + D + ' or more. Another ' + D + ' fits: fix the top digit.');
+        s.v[s.at] = s.typing; s.typing = ''; s.at++; return; }
+      var max = f.k === 'q' ? 1 : String(hisCur(f.i)).length;
+      if (/^\d$/.test(k)) { if (s.typing === '0' || (f.k === 'q' && s.typing.length >= 1)) s.typing = ''; if (s.typing.length < max) s.typing += k; } },
+    ready: function (d, s) { return s.at >= ldFields(d).length; },
+    judge: function (d, s) { var P = ldPlan(d), F = ldFields(d), D = d.d;
+      for (var j = 0; j < F.length; j++) { var f = F[j]; if (f.k === 'b' || String(+s.v[j]) === f.want) continue;
+        var r = P.R[f.i], n = f.i + 1, v = +s.v[j], msg;
+        if (f.k === 'q') msg = r.cur === 0 ? 'Look: in round ' + n + ' there is nothing to share. What goes on top?' : r.cur < D ? 'Look: in round ' + n + ', ' + D + ' does not fit in ' + r.cur + ' at all. What goes on top?' : v * D > r.cur ? 'Look: in round ' + n + ', ' + v + ' × ' + D + ' is more than ' + r.cur + '. Try a smaller top digit.' : 'Look: in round ' + n + ', more ' + D + 's fit in ' + r.cur + '. Try a bigger top digit.';
+        else if (f.k === 'p') msg = 'Look: in round ' + n + ', multiply the top digit by ' + D + '.';
+        else msg = 'Look: in round ' + n + ', subtract the product from ' + r.cur + '.';
+        s.v.length = j; s.at = j; s.typing = ''; s.bad = f.i; return { ok: false, msg: msg }; }
+      return { ok: true }; },
+    solve: function (d, s) { var F = ldFields(d); s.v = F.map(function (f) { return f.want; }); s.at = F.length; s.typing = ''; },
+    mount: function (root) { var go = function () { var k = root && root.querySelector && root.querySelector('.ckld'); if (!k || !k.isConnected || !W.scrollBy) return;
+        var r = k.getBoundingClientRect(), f = document.querySelector('.ob-foot'), ft = f ? f.getBoundingClientRect().top : W.innerHeight, bot = ft > W.innerHeight / 2 ? ft : W.innerHeight;
+        var need = Math.min(r.bottom - bot + 12, r.top - 70); if (need > 4) W.scrollBy({ top: Math.ceil(need), behavior: 'instant' }); };
+      go(); setTimeout(go, 150); }
+  };
+  CSS += '.ckld{width:100%;max-width:560px;margin:0 auto;display:grid;gap:8px;justify-items:center}.ckld-frame{display:inline-block;padding:6px 10px;background:#FFFDF6;border:2px solid #E8D9B0;border-radius:14px}' +
+    '.ckld-row{display:flex;align-items:stretch;height:34px}.ckld-g{width:58px;display:flex;align-items:center;justify-content:flex-end;padding-right:2px;font:800 22px ui-monospace,Menlo,Consolas,monospace;color:#1F2A44}.ckld-g b{font-weight:400;font-size:30px;margin-left:2px;color:#5B4A12}' +
+    '.ckld-c{width:32px;display:flex;align-items:center;justify-content:center;font:800 22px ui-monospace,Menlo,Consolas,monospace;color:#1F2A44}.ckld-n .ckld-c{border-top:3px solid #5B4A12}.ckld-top .ckld-c.q{color:#0E7C86}' +
+    '.ckld-c.p{color:#B4441C}.ckld-c.u{border-bottom:2px solid #5B4A12}.ckld-c.m{color:#B4441C}.ckld-c.bd{color:#6B4FA0;text-decoration:underline}.ckld-c.act{background:#FFF1C9;outline:3px solid #E0AE4F;border-radius:6px}' +
+    '.ckld-row.bad{background:rgba(255,122,61,.14);border-radius:8px}.ckld-ans{font-weight:800;font-size:18px;color:#1F2A44;text-align:center;min-height:24px}.ckld.lit .ckld-ans{color:#2E7D4F}' +
+    '.obk .ckld-down{min-height:44px;height:44px;padding:0 14px;font-size:17px}.obk .ckld-next{min-width:76px;width:auto;padding:0 10px;font-size:18px}.ckld-n .ckld-c.nx{color:#6B4FA0;background:#EFE7FB;border-radius:6px}.ckld-ans.note{color:#B4441C}' +
+    '@media (max-height:800px){.ckld-row{height:28px}.ckld-c,.ckld-g{font-size:20px}}' +
+    '@media (max-width:640px){.ckld-row{height:30px}.ckld-c{width:28px;font-size:20px}.ckld-g{width:50px;font-size:20px}.ckld-ans{font-size:16px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
