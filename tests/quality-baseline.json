@@ -1,6 +1,6 @@
 {
  "note": "One Bite lessons that do not yet meet the HoS quality standard (tests/lib/obquality.js). This list may only shrink. Fix a lesson, then take it off.",
- "frozen": 64,
+ "frozen": 58,
  "lessons": {
   "MATH.MEAS.L01.01": [
    "mistake"
@@ -63,28 +63,6 @@
    "mistake"
   ],
   "MATH.GEO.L02.01": [
-   "mistake"
-  ],
-  "MATH.OPS.L04.01": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.02": [
-   "mistake"
-  ],
-  "MATH.OPS.L04.04": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.05": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.06": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.07": [
    "mistake"
   ],
   "MATH.OPS.L04.08": [
