@@ -1,5 +1,7 @@
 # G2-READ.LIT: Grade 2 retell a story (READ.LIT.L03.01 "Retell It"), Round 2 unit plan
 
+> **Changed 2026-11-30 after a second bored-boy test (see the last section): the listener is now Rebbe in class (not Zaidy at the Shabbos table), the hook is a `mystery` about Moishy's bean plant (not a bike story), the move counts on fingers, and the names are Nissim, Gavriel, Binyamin and Tuvia. Where the table below says otherwise, the last section wins.**
+
 **What the HoS asked for, in his words:** "Easy and fun for kids, based on real methods that actually teach ... no repetition, no routine, not so much judging. Boys learning and producing: building, explaining, solving. Every screen should look different."
 **The one-line check for this unit:** a Grade 2 boy at Zaidy's Shabbos table BUILDS the story mountain of a story, ACTS it out, PUTS a story's parts on the retell line, BUILDS its lesson, and WRITES the whole retell for Zaidy in his own words.
 
@@ -85,3 +87,16 @@ Goal 5, method 4, progression 4, thinking 4, mistakes 4, age 3, taught then aske
 ## Lesson review round 3 (a new fresh agent; the last round, A9)
 Goal 5, method 4, progression 4, thinking 3, mistakes 3, age 4, taught then asked 4, **correct 2**, warm 5, variety 4, visuals 4, fun 3. Fixed after round 3 (every wrong answer and every 1 or 2): (1) the timeline had no hints, so a miss showed the kit's line "which kingdom was it?": every event now has its own hint; (2) and (3) the lesson key let "Never do puzzles", "Puzzles are good" and "It is good to share" through and refused "When it is hard, get help" and "Friends help each other": the key is now lesson phrases (keep trying, never give up, try again, work together, get help, help each other, do not, should, ask ...), re-tested on 15 more retells; (5) 4 key words on the hook pay and two 11-word sentences: fixed. Suggested, done: *detail* explained on the card before he builds; Learn 1 no longer has Zaidy telling a story he did not see, and its end box holds only the end.
 **Left, because the kit cannot do it yet (KIT-WISHLIST line 20 added):** the write checker does not check order (a backwards retell passes the keys; the boy's compare with one good way is the only order check), a retell whose middle says "he tried again" counts as having the lesson "try again", and a bare word list with an -ing word slips past the "list of words" check. Scores of 3 (thinking, mistakes, fun) remain after 3 rounds: under master prompt 4.1+ (A9) the pull request goes in without hold and lists them.
+
+## Second bored-boy test (2026-11-30, session_01BjtXCTnczHguxY6C2dGRdj, carrying on the stale row)
+A fresh agent, as a 9-year-old, looked at this lesson's screens next to the 5 newest Round 2 lessons by other builders (G2-WRIT.HAND, G2-WRIT.PARA, G2-READ.PHON, G2-WRIT.RES, G2-READ.VOC). Same in this lesson and 2+ of theirs, and what was done (no new review round: A9):
+| Same as theirs | Fix |
+|---|---|
+| A body move "bend down low / reach up high" (WRIT.HAND, READ.VOC, READ.PHON) | Now a finger count: "Hold up 1 finger: First! 2 fingers: Then! 3 fingers: At the end! Thumbs up: the lesson!" It still acts out the retell order. |
+| Zaidy as the frame, the Shabbos table (WRIT.PARA, READ.VOC, READ.PHON) | The listener is now Rebbe, on a Friday in class. No Zaidy, no Shabbos table. |
+| The "Story time" hook label and layout (WRIT.PARA, READ.VOC) | Hook kind `mystery` (no buttons): "Friday in Rebbe's class: tell what happened!" |
+| A bike story (READ.PHON 17) | Hook and learn 1 are now Moishy's bean plant: he forgot to water it, it bent over, he waters it every day, it flowers. (A lunch-sharing story was tried first and dropped: the check bank's other story, The Last Cookie, is about sharing a snack.) |
+| Names Ovadia, Yoni, Eliyahu, Akiva (WRIT.RES, READ.PHON, WRIT.PARA) | Nissim, Gavriel, Binyamin, Tuvia. |
+| "Crash!" twice; Try 1's help box the same as learn 2's | One "Crash!" (the tower); Try 1's help: "Find the start first. Next, find the trouble. The fix goes last." |
+| Learn cards that open with a definition "A ... is ..." (all) | Learn 2: "Find the big parts. Skip each detail, a small part." Learn 4: "What should we do, like Nissim? That is the lesson." |
+Kept, with reason: the retell line (timeline) is the skill itself (order of events, check question 1), used once; the write is the skill's real product (a whole retell, check question 3) and a NEW kit kind; the tiles and the sort are each used once (the capped list allows one), and the sort's traps (a true fact, a rule the story does not teach) are exactly check question 2's; the "Tap a card" slots and the page frame come from the kit and button system.
