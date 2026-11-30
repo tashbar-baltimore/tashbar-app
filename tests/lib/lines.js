@@ -32,7 +32,7 @@ module.exports = async function (pg) {
         [P.slice(0, 3).concat([{ k: 'sp' }], P.slice(3)), /Too big a gap before "lets"/, 0, 7],
         [P.map(o => o.k === 'nl' ? { k: 'sp' } : o), /"braid" got split/, 0, 16],
         [P.slice(0, 4).concat([{ k: 'nl' }, { k: 'w', i: 2 }, { k: 'nl' }, { k: 'w', i: 3 }], P.slice(8)), /moved down too soon. "me" still fit/, 0, 12],
-        [P.slice(0, 7).concat([{ k: 'in' }], P.slice(7)), /Line 2 got an indent/, 1, 0], [P.slice(0, 3).concat([{ k: 'in' }], P.slice(3)), /indent between words/, 0, 8], [P.slice(0, 7).concat([{ k: 'sp' }], P.slice(7)), /A new line starts at the edge/, 1, 0],
+        [P.slice(0, 7).concat([{ k: 'in' }], P.slice(7)), /Line 2 got an indent/, 1, 0], [P.slice(0, 3).concat([{ k: 'in' }], P.slice(3)), /indent between words/, 0, 7], [P.slice(0, 7).concat([{ k: 'sp' }], P.slice(7)), /A new line starts at the edge/, 1, 0],
         [P.slice(0, 6).concat([{ k: 'sp' }], P.slice(6)), /space at the line's end/, 0, 15], [P.slice(0, 6).concat([{ k: 'sp' }, { k: 'sp' }], P.slice(6)), /space at the line's end/, 0, 15], [[P[0], { k: 'sp' }].concat(P.slice(1)), /The indent is enough/, 0, 2],
         [[P[0], P[0]].concat(P.slice(1)), /second indent/, 0, 2]];
       cases.forEach(([ops, re, row, x]) => { const { j: v, s } = j(ops); if (v.ok || !re.test(v.msg || '')) out.bad.push('a mistake was not named (want ' + re + '): ' + (v.ok ? 'marked right' : v.msg));
@@ -47,6 +47,7 @@ module.exports = async function (pg) {
         if (!/>braid<\/text>/.test(lay9)) out.bad.push('a word with no room at all must start the next line whole'); }
       { const s5 = OBK.init(d); s5.ops = P.slice(1).map(o => Object.assign({}, o)); OBK.judge(d, s5); OBK.tap(d, s5, 'lbk'); if (s5.ops.length !== 0 || s5.mark) out.bad.push('Back to the ring did not go back to just before the missing indent');
         const s6 = OBK.init(d); s6.ops = P.map(o => o.k === 'nl' ? { k: 'sp' } : o); OBK.judge(d, s6); OBK.tap(d, s6, 'lbk'); if (s6.ops.length !== 6) out.bad.push('Back to the ring after a split word must keep the indent and "Bubby lets me" and take away the space (kept ' + s6.ops.length + ' steps)'); }
+      { const s10 = OBK.init(d); OBK.tap(d, s10, 'lw', '0'); OBK.tap(d, s10, 'lin'); if (s10.ops.length !== 1) out.bad.push('Indent was taken after the first word (it goes only before the first word)'); }
       const s2 = OBK.init(d); OBK.tap(d, s2, 'lw', '1'); if (s2.ops.length) out.bad.push('a word out of order was taken (he copies in order)');
       OBK.tap(d, s2, 'lw', '0'); OBK.tap(d, s2, 'lun'); if (s2.ops.length) out.bad.push('Undo did not take back the last word');
       const s3 = OBK.init(d); s3.ops = P.slice(1).map(o => Object.assign({}, o)); OBK.judge(d, s3); if (OBK.ready(d, s3)) out.bad.push('after a wrong Check, Check must wait until he changes something');
@@ -83,6 +84,7 @@ module.exports = async function (pg) {
                 const lo = Math.max(tools.getBoundingClientRect().bottom, words.getBoundingClientRect().bottom), hi = paper.getBoundingClientRect().top;
                 if (lo - hi > ft - 8) { err = 'the paper and its buttons do not fit on the screen together at ' + innerWidth + ' px (' + Math.round(lo - hi) + ' px tall, room ' + Math.round(ft) + ')'; break; }
                 const off = [...app.querySelectorAll('.cka-ln-b:disabled')].find(b => getComputedStyle(b).opacity > .6); if (off) { err = 'a switched-off button looks switched on: ' + off.textContent; break; } }
+              if (s0.ops.length && !s0.ok && !s0.solved) { const ib = app.querySelector('[data-obk=lin]'); if (ib && !ib.disabled) { err = 'Indent is still on after he started writing'; break; } }
               if (s0.ok || s0.solved) { const tl = app.querySelector('.cka-ln-tell'); if (!tl || !/finger space/.test(tl.textContent) || hiddenUnder([tl]).length) { err = 'done, but the line under the paper does not say what made it neat (or is hidden)'; break; } } }
             /* in "do": one wrong Check (no indent: it must ring the spot and say it); in the first lesson a second one (it must show the neat way) */
             const wantWrong = st === 'do' && !s0.over && !s0.ok && wrongs < (i === 0 ? 2 : 1) && d.indent !== false;

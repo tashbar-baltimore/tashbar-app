@@ -81,7 +81,7 @@
    coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
              fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
    lines     {type:'lines', t:'Bubby lets me braid the challah.', cols:19, rows:3, indent:true}   (KIT-WISHLIST line 18)
-             he copies the sentence onto three-line writing paper, word by word: he taps Indent, Finger space and New line himself; a word that will
+             he copies the sentence onto three-line writing paper, word by word: he taps Indent (only at the start), Finger space and New line himself; a word that will
              not fit is drawn cut at the edge (br- / aid; with no room at all it starts the next line). The data must leave 3 spaces at each line end, so a
              missed New line always shows a split word. Check finds the first problem (indent, finger space, split word, a new line too soon).
    No double slash in this file (HtmlService rule). */
@@ -1857,8 +1857,8 @@
      Check the problem is ringed, and "Back to the ring" takes him back to just before it. */
   var LN_IND = 2, LN_FS = 46, LN_U = Math.round(LN_FS * .6);   /* a fixed-width font: every letter is .6 of the font size, so one unit is one letter */
   function lnW(d) { return S(d.t).trim().split(/\s+/); }
-  function lnC(d) { return d.cols || 20; }
-  function lnR(d) { return d.rows || 3; }
+  function lnC(d) { return d.cols == null ? 20 : d.cols; }
+  function lnR(d) { return d.rows == null ? 3 : d.rows; }
   function lnInd(d) { return d.indent !== false; }
   /* the neat way: indent, one finger space between words, a new line only when the next word will not fit */
   function lnPlan(d) { var W = lnW(d), C = lnC(d), o = [], x = 0; if (lnInd(d)) { o.push({ k: 'in' }); x = LN_IND; }
@@ -1881,9 +1881,9 @@
   /* the first problem: {msg, r, x, back} (r = line, x = unit, back = how many steps to keep for "Back to the ring") */
   function lnFault(d, ops) { var W = lnW(d), C = lnC(d), ri = 0, x = 0, gap = 0, start = true, last = -1, ind = false, q = function (w) { return '"' + w + '"'; };
     for (var n = 0; n < ops.length; n++) { var o = ops[n], nx = ops[n + 1];
-      if (o.k === 'in') { if (!lnInd(d)) return { msg: 'You tapped Indent. This one starts at the edge.', r: ri, x: x, back: n };
-        if (ri) return { msg: 'Line ' + (ri + 1) + ' got an indent. Only line 1 gets one.', r: ri, x: x, back: n };
-        if (!start) return { msg: 'You put an indent between words. It goes first.', r: ri, x: x, back: n };
+      if (o.k === 'in') { if (!lnInd(d)) return { msg: 'You tapped Indent. This one starts at the edge.', r: ri, x: x - gap, back: n - gap };   /* the screen only lets Indent go first; these keep odd data honest */
+        if (ri) return { msg: 'Line ' + (ri + 1) + ' got an indent. Only line 1 gets one.', r: ri, x: x - gap, back: n - gap };
+        if (!start) return { msg: 'You put an indent between words. It goes first.', r: ri, x: x - gap, back: n - gap };
         if (ind) return { msg: 'You put in a second indent. One is enough.', r: ri, x: x, back: n };
         ind = true; x += LN_IND; continue; }
       if (o.k === 'sp') {
@@ -1945,7 +1945,7 @@
       var btn = function (a, txt, off, extra) { return '<button type="button" class="obk-tile cka-ln-b' + (extra || '') + '" data-obk="' + a + '"' + (off ? ' disabled' : '') + '>' + txt + '</button>'; };
       var h = '<div class="cka-ln"><div class="cka-ln-p">' + T.lines.paper(d, s, s.ops) + '</div>';
       if (s.ok || s.solved) h += '<p class="cka-ln-tell ok" aria-live="polite">' + (s.solved && !s.ok ? 'This is the neat way. ' : '') + (lnInd(d) ? 'Indent, ' : '') + 'one finger space, whole words.</p>';
-      h += '<div class="cka-ln-tools">' + (s.mark && !done ? btn('lbk', 'Back to the ring', false, ' ring') : '') + (lnInd(d) ? btn('lin', 'Indent', done || full) : '') + btn('lsp', 'Finger space', done || full) + btn('lnl', 'New line', done || full || R.length >= lnR(d)) + btn('lun', 'Undo', done || !s.ops.length, ' back') + '</div>';
+      h += '<div class="cka-ln-tools">' + (s.mark && !done ? btn('lbk', 'Back to the ring', false, ' ring') : '') + (lnInd(d) ? btn('lin', 'Indent', done || full || s.ops.length > 0) : '') + btn('lsp', 'Finger space', done || full) + btn('lnl', 'New line', done || full || R.length >= lnR(d)) + btn('lun', 'Undo', done || !s.ops.length, ' back') + '</div>';
       h += '<div class="cka-ln-words" aria-label="the next words to copy">' + Wd.map(function (w, i) { if (i < used || i > used + 2) return ''; return '<button type="button" class="obk-tile cka-ln-w' + (i > used ? ' soon' : '') + '" data-obk="lw" data-k="' + i + '"' + (i !== used || done ? ' disabled' : '') + (i === used ? ' aria-label="next word: ' + E(w) + '"' : '') + '>' + E(w) + '</button>'; }).join('') + '</div>';   /* the next word, and the two after it; copied words are on the paper */
       return h + '</div>'; },
     tap: function (d, s, a, k) { if (s.ok || s.solved) return; var Wd = lnW(d), used = lnUsed(s);
@@ -1954,7 +1954,7 @@
       else if (used >= Wd.length) return;
       else if (a === 'lw') { if (+k !== used) return; s.ops.push({ k: 'w', i: used }); }
       else if (a === 'lsp') s.ops.push({ k: 'sp' });
-      else if (a === 'lin') s.ops.push({ k: 'in' });
+      else if (a === 'lin') { if (s.ops.length || !lnInd(d)) return; s.ops.push({ k: 'in' }); }   /* an indent goes only before the first word */
       else if (a === 'lnl') { if (lnLay(d, s.ops).length >= lnR(d)) return; s.ops.push({ k: 'nl' }); }
       else return;
       s.mark = null; s.back = null; s.bad = false; },
