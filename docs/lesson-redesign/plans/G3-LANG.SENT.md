@@ -114,3 +114,10 @@ Scores (points 1-11, Fun): .01 4 4 4 3 3 4 4 2 4 3 3 3 · .02 4 3 4 3 3 4 4 2 4 
 - .04 (8 = 2): the write accepted "We skated. The pond was frozen." and the run-on: a trap on *was frozen* ("Tuck frozen in front of pond"); the help line no longer writes the answer. Tested.
 - .03: the edit's silly choice *wee* is now *Us*.
 - Visual Support Plan added: docs/visual-plans/LANG.SENT.L04.md. No 4th round (A9).
+
+## Master prompt 4.3 (2026-11-30): changes to pass the new rules
+- A real opening picture in every hook, all reused from the art library: .01 *bonfire-by-lake* (Lag BaOmer night), .02 *puddles-on-dirt-road* (a rainy Sunday), .03 *kettle-with-steam* (the run-on is now "The kettle whistled Zeidy poured tea."; the sort card and the split tiles swap to the bell sentence and the kettle sentence to match), .04 *core-w13-letter-today* (a letter for Zeidy).
+- Every sentence 8 words or fewer and every block 20 words or fewer (hook, learn, Try it questions).
+- No move two lessons in a row: moves only in .01 and .03. .02 gets a picture model instead (the leaning part shown in orange tiles: *When the rain stops,* we play ball.).
+- No write as a counted "making" problem (this is a LANG unit); organizer in 2 of 4; write as the last Try it in 0 of 4; no "What's wrong?" hook.
+- Played again as a made-up boy at 1366x768 and 390x844: all four reach the end; pictures refreshed in docs/screens/G3-LANG.SENT/.
