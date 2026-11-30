@@ -1,0 +1,52 @@
+<script>
+/* U_G2_READ_LIT.html: Grade 2 retell a story, READ.LIT.L03 (Round 2). Built by session_01L63dibSnxZk2GaHkQW2cSE, carried on by session_01BjtXCTnczHguxY6C2dGRdj.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* plan: docs/lesson-redesign/plans/G2-READ.LIT.md. Friday in Rebbe's class: he tells stories back, in order. */
+  L('READ.LIT.L03.01', { band:'B23', pic:'⛰️', style:'teachback', today:'Retell a story: beginning, middle, end and lesson', why:'When you can retell a story in order, you really understand it, and you can share it with your class.',
+  bridge:'READ.LIT.L02.01',
+  board:{ one:'Retell = beginning, middle, end, and the lesson, in order.', activity:'Finger retell: boys hold up 1, 2, 3 fingers and a thumb as they retell a story the teacher reads.', mistakes:['Telling only one part, like the end','Telling small details instead of the big parts','Mixing up the order'] },
+  hook:{ kind:'mystery', pic:'🏫', t:'Friday in Rebbe\'s class: tell what happened!', m:{type:'scene', e:'🌱', t:'Moishy planted a bean seed in a cup. He forgot to water it. The little plant bent over! Rebbe showed him how to water it. Moishy watered it every day. Now it has a flower! Moishy tells the class: "My plant has a flower. The end!"'},
+    q:'What did Moishy leave out?',
+    pay:'Moishy left out the *beginning* and the *middle*. A *retell* tells it all, to the end.' },
+  learn:[
+    { t:'Here is Moishy\'s story, *all* the way. It climbs like a *mountain*.',
+      m:{type:'organizer', shape:'mountain', title:'Moishy\'s Plant', slots:['First: the beginning','Then: the middle','At the end: how it ends'], cards:['Moishy planted a bean seed.','He forgot to water it. It bent over!','He watered it every day. It has a flower!']} },
+    { t:'Find the *big parts*. Skip each *detail*, a small part.',
+      act:{type:'organizer', shape:'mountain', title:'Nissim\'s Tower', q:'Nissim built a tall tower of blocks. It had a red flag on top. Then his baby brother crawled over. Crash! The tower fell down. Nissim wanted to cry. Then he had an idea. The two boys built it again, together.',
+        slots:['First: the beginning','Then: the middle','At the end: how it ends'], cards:['Nissim built a tall tower.','His baby brother knocked it down.','They built it again, together.'], show:[0], extra:['It had a red flag on top.'],
+        tell:{'It had a red flag on top.':'The red flag is a small detail. A retell skips it.'},
+        say:'Build the story *mountain* for Nissim\'s tower.', how:'How does it start? What goes wrong in the *middle*? How does it end?'} },
+    { t:'Retell on your *fingers*, beginning to end!', m:{type:'move', t:'Hold up 1 finger: First! 2 fingers: Then! 3 fingers: At the end! Thumbs up: the lesson!'} },
+    { t:'What should we *do*, like Nissim? That is the *lesson*.',
+      act:{type:'sort', pic:'🧱', q:'Nissim\'s tower fell. He built it again with his brother.', bins:['This story\'s lesson','Not this story\'s lesson'], cards:[['Do not give up. Try again.',0],['Work together.',0],['Towers can fall down.',1],['Never build tall towers.',1]],
+        say:'Sort what Nissim\'s story teaches us.', how:'A *lesson* is a good thing to do. Just telling what happened is not a lesson.'} } ],
+  play:[
+    {type:'timeline', q:'On Monday, Gavriel walked to the bus stop. Oh no! The bus was already gone. Gavriel walked back home, sad. His neighbor, Mr. Dahan, got his car keys. Mr. Dahan drove Gavriel to school. Gavriel came just in time for davening.',
+      start:'Monday morning', end:'Davening starts', cards:['Beginning','Middle','End'],
+      events:[['Gavriel walked to the bus stop.',0,'How does it start? Gavriel is on his way.'],['The bus was already gone!',1,'What goes wrong? The middle has the problem.'],['Gavriel walked back home, sad.',1,'What goes wrong? The middle has the problem.'],['Mr. Dahan drove him, just in time.',2,'How does it end? Is the problem fixed?']],
+      say:'Put each part of Gavriel\'s story on the retell line.', how:'Find the *start* first. Next, find the trouble. The fix goes *last*.'},
+    {type:'tiles', pic:'🪴', q:'Binyamin kicked his ball in the yard. It flew over the fence. It broke Mr. Levy\'s flowerpot. Binyamin knocked on Mr. Levy\'s door. "I am sorry," he said. He helped plant the flower in a new pot. Mr. Levy shook his hand.',
+      w:['Say','sorry','and','help','fix','it.'], extra:['Never','play ball.'],
+      say:'Build the *lesson* of Binyamin\'s story.', how:'A lesson tells a good thing to *do*. What did Binyamin do that was good?'},
+    {type:'write', what:'retell', pic:'🧩', q:'Rebbe asks: what happened with Shalom\'s puzzle?',
+      p:['Shalom got a puzzle with 100 pieces.','The box had a picture of a ship.','He tried and tried, but nothing fit!','Shalom wanted to give up.','His cousin Tuvia sat down next to him.','"Start with the edges," said Tuvia.','Piece by piece, they finished it together.'],
+      plan:['First: the beginning','Then: the middle','At the end: how it ends','The lesson'],
+      keys:[{w:['puzzle','pieces','piece'], tip:'Look again: what did Shalom get?'},{neg:false, w:['fit','nothing','hard','give up','gave up','quit','stuck','could not','upset','tried'], tip:'Look again: what went wrong in the middle?'},{w:['tuvia','cousin','edges','edge','together','finished','helped','help'], tip:'Look again: how did it end? Who helped?'},{neg:false, w:['should','always','must','ask','keep trying','keep going','do not','dont','never give up','try again','work together','get help','help each other','friend','can do'], tip:'Look again: end with the lesson. What should we do?'}],
+      traps:[{w:['ship'], soft:true, tip:'The ship picture is a small detail. A retell skips it.'}],
+      bank:['puzzle','Tuvia','edges','finished','First','Then','At the end','Keep trying'], min:10, max:40, order:[0,1,2,3], model:'First Shalom got a big puzzle. Then nothing fit, and he wanted to give up. At the end Tuvia helped, and they finished it. Keep trying, and ask for help.',
+      say:'Write Shalom\'s story for Rebbe, with the lesson at the end.', how:'Use *First*, *Then*, *At the end*. Then say the *lesson*.'} ],
+  done:'Moishy told only the end. You tell it *all*, with the *lesson*! A good *retell* of The Lost Coin: First Ezriel found a coin. Then he asked who lost it. At the end he gave it back and felt good. Give back what is lost.',
+    watch: undefined, oops: undefined, ways: undefined });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
