@@ -30,7 +30,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'sort', q: 'Rabbi Ohana\'s trip notes. Each hard word sits beside a signal word.',
         m: { type: 'photo', id: 'forest-hiking-path-leaves', file: 'forest-hiking-path-leaves.webp', w: 880, h: 586, alt: 'A hiking path covered in fallen leaves, winding through a forest', cap: 'The trail for the class trip' }, bins: ['Cause clue', 'Contrast clue'],
         cards: [['The path is slick because of the rain.', 0], ['Shaul was parched, so he drank two cups.', 0], ['The cabin was snug, but the tent was drafty.', 1],
-          ['Unlike the gentle hill, the cliff is sheer.', 1], ['The lake was murky. However, the spring was clear.', 1], ['The ranger was weary, so he sat on a log.', 0]],
+          ['Unlike the gentle hill, the cliff is sheer.', 1], ['The lake was murky, but the spring was clear.', 1], ['The ranger was weary, so he sat on a log.', 0]],
         say: 'Sort each note: a cause clue or a contrast clue.', how: ['Find the signal word first.', 'Does it tell why? Or does it flip to the opposite?'],
         why: { q: 'Why is "unlike the gentle hill" a contrast clue?', o: ['It shows sheer is the opposite of gentle', 'It tells why the cliff is there', 'It says sheer and gentle mean the same'], a: 'It shows sheer is the opposite of gentle' } },
       { type: 'organizer', shape: 'chain', join: 'so', q: 'The creek forecast', story: 'Rabbi Ohana calls off the canoe trip. Why? The creek is turbulent, and canoes could tip over.',
@@ -40,7 +40,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'combine', q: 'Shaul\'s warning', story: 'Shaul writes a warning for the class. He knows rickety means shaky and weak.',
         a: 'The old bridge was rickety.', b: 'Nobody walked on it.', o: ['so', 'but', 'or'], j: 'so', r: 'The old bridge was rickety, so nobody walked on it.',
         say: 'Join Shaul\'s two notes with a signal word.', how: ['Does the first part cause the second?', 'Pick the word that shows what happened because of it.'],
-        why: { q: 'Why does so plant a good clue?', o: ['It shows what rickety caused', 'It shows the bridge was safe', 'It flips to the opposite'], a: 'It shows what rickety caused' } } ],
+        why: { q: 'Why does so make a good clue?', o: ['It shows what rickety caused', 'It shows the bridge was safe', 'It flips to the opposite'], a: 'It shows what rickety caused' } } ],
     done: 'Find the *signal word*. Because and so explain. But and unlike flip.' });
 
   HOW('READ.VOC.L06.03', {
@@ -139,7 +139,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'An *idiom* paints one picture. Its *real meaning* is another.',
         m: { type: 'organizer', shape: 'compare', cols: ['The words say', 'It really means'], rows: ['break the ice', 'in hot water'], cards: ['crack frozen water', 'get new friends talking', 'standing in a hot bath', 'in big trouble'] } },
-      { t: 'Read past the words to the real meaning. A *proverb* also gives advice.',
+      { t: 'Read past the words to the real meaning. A *proverb* is a saying that gives advice.',
         act: { type: 'edit', t: 'Gedalia\'s note: The swim test was a piece of cake. It was very hard.',
           fix: [{ at: 'hard.', to: 'easy.', o: ['sweet.', 'wet.'], why: 'A piece of cake means very easy.', hint: 'Picture eating cake. Is that hard work?' }],
           say: 'Fix the wrong meaning in Gedalia\'s note.', how: ['Picture eating a piece of cake.', 'Is that hard or easy?'] } },
@@ -160,8 +160,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         events: [['"That race was a breeze!"', 0, 'Which part was very easy?'], ['"It\'s anyone\'s game!"', 1, 'When could either team win?'], ['"It\'s raining cats and dogs!"', 1, 'When did rain pour down?'], ['"I\'m running on empty."', 2, 'When was everyone worn out?']],
         say: 'Put each saying at the time in the story it fits.', how: ['Work out what each saying really means.', 'Find that moment in the story.'],
         why: { q: 'Why does "running on empty" fit the night?', o: ['Everyone was worn out', 'Someone ran a race at night', 'The juice jug was empty'], a: 'Everyone was worn out' } },
-      { type: 'evidence', q: 'The counselor said, "Don\'t judge a book by its cover." Which sentence shows why?',
-        p: ['Nachum was the smallest boy in the bunk.', 'He was new and very quiet.', 'Nobody picked him for the relay team.', 'At the lake, he swam faster than everyone.', 'Now every team wants him.'], a: 3,
+      { type: 'evidence', q: 'The counselor said, "Don\'t judge a book by its cover." Which sentence shows the saying is true?',
+        p: ['Nachum was the smallest boy.', 'He was new and quiet.', 'Nobody picked him for the relay team.', 'At the lake, he swam faster than everyone.'], a: 3,
         look: 'that Nachum was better than he looked',
         say: 'Tap the sentence that shows the saying is true.', how: ['What does the saying really mean?', 'Find where Nachum surprises everyone.'] } ],
     done: '*Idioms* paint a picture with a hidden meaning. *Proverbs* give advice.' });
