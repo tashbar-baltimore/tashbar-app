@@ -282,3 +282,15 @@ Taken over 2026-11-30 by https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g
 | .32 | 4 | 4 | 4 | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 4 |
 | .33 | 4 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 3 | 4 | 3 |
 | .34 | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 3 | 3 | 3 | 3 |
+
+# Batch 4: READ.LIT.L05.35-.39 (Ridge Trail, chapters 6-10), master prompt 4.6
+Built by https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g in `src/U_G4_READ_LIT.html`, section "Batch 4". Every story line is copied from its chapter (texts/C45/C45.B2.06-.10). Check questions unchanged (src/CoreDataC45H32/H33.html); each now has a "How to do it" box with an example on other words that does not name its answer.
+| | .35 Signals | .36 The Hum in the Sky | .37 My Side of the Story | .38 Meanwhile, at Camp | .39 Two Sides of One Story |
+|---|---|---|---|---|---|
+| Skill | clarify: read on, reread, word parts | summarize: big events, not details | first person: what the teller can and cannot know | firsthand vs secondhand | compare two accounts: both, only one, why |
+| Style / hook | case / puzzle, no buttons | build / challenge | teachback / mystery | immersive / notice | story / compare, 2 buttons |
+| Learn | the three fix-ups (scene) · parts un + happy | sort big event / small detail · too short, too long, just right | first person (scene) · Who's right: does he know it was Reb Akiva? | firsthand / secondhand (scene) · dictation: what Nosson did not see | both / only one (scene, other words) · dictation: "He wasn't there. So it got mixed up." |
+| Try it | write: the white blank (read on) → **edit: fix three wrong meanings on Tzvi Hirsch's word list** → organizer: read on vs reread | **timeline: the big events** → combine: two events, one sentence → write: a just-right summary | **edit: his draft into first person** → organizer: can know / cannot know → combine: heard, but only guesses | **timeline: who saw or heard what, storm to dawn** → sort firsthand / secondhand → edit: fix the newspaper's two wrong facts | organizer: only newspaper / both / only Tzvi Hirsch → evidence: every line Avrumi adds → **combine: why each one wrote** |
+| Slots / real making | 2 (parts, organizer) / parts, organizer | 1 / timeline, combine | 1 / organizer, combine | 1 / dictation, timeline | 2 (organizer, evidence) / dictation, organizer, combine |
+Unit checks: no "What's wrong?" (the unit's one is .33); Who's right in .37 only (not next to .34); organizer 9 of 18 (half); write as last Try it in .36 only (4 of 18); no two first Try its alike in a row; no Try it order repeated.
+Write tests (real checker): .35 fog, "It is fog.", "a cloud on the ground", mist pass; snow, "a white wall" refused. .36 three fair summaries pass; "the rock got warm", "they waited" (too short) and a summary with the red light detail refused.
