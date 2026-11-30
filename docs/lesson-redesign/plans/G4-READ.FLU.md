@@ -101,3 +101,29 @@ Checks after the fixes: quality gate 0 failures; every check answer taught; play
 | Fun | 3 | 3 | 4 | 4 | 4 |
 The 1s: organizer and storymap judge by position (card 0 goes in box 0), so the round 1 shuffle of `cards` made .17's organizer and the .18 and .19 storymaps impossible. Cards are back in box order; the kit already shuffles what the boy sees (`shufNot` in `init` of both kinds in src/CoreKitActs.html), and a timeline shuffles its events too. Each of the three was played by hand with Playwright (the right card tapped into each box, then Check, not the solver): all three judged right.
 Fixed: .17 cards in order with "again" back, plus a `tell` for the "Check" card (still the climb); .17 Try it 1 is now an edit (Shloimy rushed past two stops: "stared He", "hot His"), and the dictation has 4 scoops (Binyamin's face / grew hot. / His hands / felt cold.); .18 timeline replaced by a fluency task, a dictation of Abba's line in scoops ("At six o'clock, / I packed / Mrs. Stern's order / myself."), holding the "Oh. Oh, no." why; .18 voice is one continuous run (Abba's line and Tzvi Hirsch's answer) and its help names a new place to look ("the coat pocket?") for check Q3; .19 learn example line is no longer in the tap grid ("leaves everywhere, a branch, a pail, (no stop) and yet our sukkah did not fail!"); .19 voice picture is boys holding a sukkah wall; .20 voice is one continuous run ("Now, here is the secret ingredient ... Cover it again."); .20 voice picture stays the steaming kettle until G4-READ.FLU-5 (a cloud in a jar under an ice plate) arrives from the queue; .16 Who's right quotes the real line ("never, ever try to cross moving water").
+
+## Batch 3 (.16-.20), as built
+| Id | Piece | Hook | Learn | Try it (first → last) | Real making |
+|---|---|---|---|---|---|
+| .16 | Flash Flood Warning (news): slow warnings, the key word stressed | fact (flood photo) | read · Who's right: "NEVER, EVER try to cross" | dictation (rule two in scoops) → voice (the rules) → combine (calm news, then "but") | dictation, combine |
+| .17 | Binyamin's Hardest Game (story): the voice follows the feelings | story (chess photo) | read · findall (where to stop) | edit (Shloimy rushed past two stops) → organizer (story mountain) → dictation ("He counted to five / in his head, / the way his rebbe / had taught him.") → voice (after checkmate) | organizer, dictation |
+| .18 | Who Ate the Rugelach? (play): stress the clue word | mystery (bakery photo) | read · Who's right: "Oh." Stop. "Oh, no." | storymap (case file) → dictation (Abba's six o'clock line) → voice (Abba, then Tzvi Hirsch) | storymap, dictation |
+| .19 | The Sukkah in the Wind (poem): sense, not sing-song; fix slips | puzzle (sukkah photo) | read · findall (lines that run on) | edit (sheet → street, snack → schach) → storymap → dictation → voice ("WHOOSH!" ... sukkah door) | storymap, dictation |
+| .20 | A Cloud in a Jar (demonstration): every step clear | notice (cloud photo) | read · dictation (the first step) | timeline (First, Second, Now) → edit (commas after the signal words) → voice (the secret ingredient ... "Do you see it?") | dictation, timeline |
+
+### Batch 3 review round 3 (the last)
+| Point | .16 | .17 | .18 | .19 | .20 |
+|---|---|---|---|---|---|
+| Goal | 5 | 4 | 4 | 4 | 4 |
+| Method | 4 | 4 | 4 | 4 | 4 |
+| Progression | 4 | 3 | 4 | 4 | 4 |
+| Thinking | 4 | 3 | 3 | 4 | 3 |
+| Mistakes | 3 | 4 | 3 | 4 | 4 |
+| Age | 4 | 4 | 4 | 4 | 4 |
+| Taught | 4 | 4 | 3 | 4 | 3 |
+| Correct | 3 | 4 | 4 | 4 | 4 |
+| Warm | 4 | 5 | 5 | 5 | 4 |
+| Variety | 4 | 4 | 3 | 4 | 4 |
+| Visuals | 4 | 4 | 4 | 3 | 4 |
+| Fun | 4 | 4 | 4 | 4 | 4 |
+Fit to ship: no wrong answer, nothing below 3. Fixed after round 3: the .18 voice help no longer names check Q3's answer (its example is "under the BED?"); .17 dictation is a new phrasing line, not the edit's sentences; .18 voice question names the speaker change (the voice kind has no speaker marks); .19 voice shows the sukkah photo, the hook asks "Which words make the wind's sound?", the edit's decoy is "snap." and its why choice "Snack is a shorter word"; .20 voice now ends "Look! / Do you see it?" (a question to practise, the next words in the passage). Checked again: gate 0, all taught, all five mastered at both sizes with 0 page errors, and the three card-in-box screens played by hand were judged right.
