@@ -39,3 +39,10 @@ Review: taught-then-asked 2, correct 2, method/progression/thinking/visuals/fun 
 - Write: "seventy" counts; "a straight line is not 180" is a trap; the screen shows the 110° angle picture instead of a ruler emoji (visual support).
 - The Who's right's key word is the *angle*, not "30°".
 - Bored-boy: kept the bar model (the balance kind holds only 1-20, too small for degrees) and the write (it is the reason the check needs); named the straight line before it is used. Learn cards: 5, three hands-on. Try it: 4 (barmodel, sort, storymap, write).
+
+## Lesson review round 2 (a new fresh agent)
+Every answer key right; no score below 3 (goal 4, method 4, progression 3, thinking 3, mistakes 3, words 3, taught-then-asked 3, correct 4, warm 4, variety 3, visuals 3, fun 3). Fixed anyway (the reviewer's required points):
+- The turns storymap was a match in disguise, with a hard word (lathe): removed. Turns are taught on learn 1 instead: he cuts a full turn into 3 (360 ÷ 3 = 120°), and the How adds 3/4 = 3 × 90 = 270°; the hook gives the quarter, learn 4 the half. Try it: barmodel, sort, write.
+- Write: "half turn", "half a turn", "one hundred eighty" count; the question reads "The shelf is a straight line. The brace meets it at 110°."
+- Check branch "one twelfth of a full turn" (360 ÷ 12, above Grade 4): dropped from the generator in its own pull request (#830).
+Points at 3, and why (no hold): a calm lesson; the kit has no "measure or draw an angle" activity (KIT-WISHLIST: protractor), so reading and building angles is done with the hop on the protractor's scale, the bar and the written answer.
