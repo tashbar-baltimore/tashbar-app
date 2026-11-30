@@ -17,6 +17,44 @@
      why      Explorers (E45): "tap the reason" on 2 or more activities
      teach    Masters (M68): a teach-it-back / chavrusa step in Watch Me
      bite     the word "bite" where a boy sees it (HoS: boys never see that word)
+   NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md: "fewer, deeper activities instead of the fixed 2 + 5", the six steps change,
+   text that pops, hooks that are never the same three things). A lesson with hook + learn + play is checked by these rules instead of count:
+     hook       a kind from OB.HOOKS, a question, 2-4 guesses (or none), a pay-off line, every sentence 12 words or fewer
+     learn      2-5 cards; at least half hands-on (act or who); exactly one "Who's right?" card; every card has a *key word*;
+                every sentence 10 words or fewer; every act is a well-formed kit activity with a say and a how
+     count      "Try it" has 3 to 5 activities
+     hookrepeat the same hook kind as the lesson before it in its set (same subject and level, in lesson order)
+     hookmix    one hook kind is more than a third of a set's hooks (sets of 4 or more)
+   and kinds, repeat, mistake (in Try it 1-3), typing, say, song (a chant or move card), why, teach (a learn card) and bite as above.
+   ROUND 2 (HoS 2026-11-29: "no repetition, no routine, not so much judging; boys learning and producing; constant variety; every screen should
+   look different"; docs/lesson-redesign/DESIGN.md, "Round 2"). A new-shape lesson that names its lesson style (style: one of R2_STYLES) is a
+   Round 2 lesson. It is checked by the rules above EXCEPT that "Who's right?" becomes optional (at most one) and the mistake activity is no
+   longer required, and ALSO by:
+     style      a lesson style from R2_STYLES
+     judge      judging screens (a "Who's right?" card plus mistake activities, mis:true) at most 1
+     kinds2     no activity kind twice in Try it
+     sortmatch  sort and match together at most 1 screen (learn and Try it)
+     make       at least 2 screens where he makes something (R2_MAKE kinds, learn or Try it)
+     visual     at least one learn card with a picture model (m) or a model he works with (R2_VISUAL kinds)
+   and, across its set (Round 2 lessons of the same subject and level, in lesson order):
+     stylerepeat  the same style as the lesson before;  stylemix  a set of 4+ uses fewer than 4 styles
+     firstrepeat  Try it starts with the same kind as the lesson before;  orderrepeat  the same Try it order as an earlier lesson
+     whorepeat    "Who's right?" two lessons in a row, or in more than half the set;  mismix  mistake activities in more than half the set
+     phrase       "Mistake Detective" in more than one lesson of the set, or a Try it line starting "Challenge" two lessons in a row
+   ROUND 2, STRICTER (HoS 2026-11-29, master prompt version 4: "are we falling back again ... everything has a song ... the same hopping ...
+   is the text right for his age?"). Round 2 lessons are ALSO checked by:
+     realmake     at least 2 screens of REAL making (R2_REAL: he builds, places, draws, labels, cuts, shades or writes); hop, tiles, order and
+                  count still pass "make" but do not count here
+     capped       a capped kind more than once in a lesson (learn and Try it): hop (the number-line frog), order (the order strip), tiles
+     gimmick      a wrapper word (code, secret, mission, detective, expert) more than twice in what a boy reads (not in COMP lessons)
+     words        K-3 (bands K1, B23): Greek or Latin word-parts taught as words (tri, quad, penta, hexa, octa, gon, ...) or school words
+                  (identify, determine, categorize, classify, analyze, evaluate, interpret, demonstrate)
+   and, across its set:
+     hoprepeat    a number-line hop in two lessons in a row;  ordermix  order strips in more than a third of a set of 3+
+     guessrepeat  a hook with guess buttons two lessons in a row;  chantrepeat  a chant card two lessons in a row (a move card is fine)
+   SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
+   "Screen layout"). Round 2 lessons are ALSO checked by:
+     nowline      every activity's say (the orange NOW strip on the work) starts with an action word (NOW_VERB) and is not a question
    It cannot judge everything (is it really a game? is it warm? does it build from easy to hard?): that still needs a person or an independent
    reviewer looking at the pictures (CLAUDE.md, "Quality guardrails"). */
 const fs = require('fs'), path = require('path');
@@ -27,8 +65,80 @@ module.exports = async function (pg) {
   const found = await pg.evaluate(() => {
     const S = x => String(x == null ? '' : x), words = s => S(s).trim().split(/\s+/).filter(Boolean).length;
     const MIS = /mistake|wrong|flipped|forgot|dropped|oops|mixed up|look-?alike|sneaky|tricky|trap|not right|is it right|which (one )?is right|right or|fix it|find the error|silly|❌|✗|✘/i;
-    const res = {};
-    Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(b.do || b.your)) return;
+    const res = {}, sent = t => S(t).replace(/\*/g, '').split(/(?<=[.!?]["”']?)\s+/).filter(x => x.trim()), maxW = t => Math.max(0, ...sent(t).map(words));
+    const KINDS = (window.OB && OB.HOOKS) || {}, nfSets = {}, r2Sets = {};
+    const R2_REAL = ['blocks', 'tenframe', 'trace', 'combine', 'dictation', 'map', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'write', 'balance', 'lines', 'numberline'];
+    const R2_CAPPED = ['hop', 'order', 'tiles'], GIMMICK = /\b(codes?|secrets?|missions?|detectives?|experts?)\b/gi;
+    const KIDWORDS = /\b(tri|quad|quadri|penta|hexa|hepta|octa|gon|gons|identify|determine|categori[sz]e|classify|analy[sz]e|evaluate|interpret|demonstrate)\b/i;
+    const seenText = o => JSON.stringify(o, (k, v) => /^(type|kind|style|band|id|src|img|pic|art|a|ans|key|land)$/.test(k) ? undefined : v);
+    /* screen layout (HoS 2026-11-29, DESIGN.md "Screen layout"): an activity's say is the orange NOW strip on the work: one thing to do, starting with
+   an action word, never a question ("Tap one step or two steps.", not "Does the story need one step or two?") */
+const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color|colour|label|fill|find|pick|choose|match|sort|count|read|say|hop|trade|add|take|show|circle|place|line|look|listen|hear|split|share|fold|mark|use|work|solve|check|order|tell|name|give|plan|fix|edit|record|measure|cover|turn|open|follow|compare|group|start|set|clap|stand|jump|hold|point|press|spin|break|join|slide|swap|zoom|lift|cross|underline|highlight|copy|finish|try|think|decide|guess|sound|blend|spell|say)\b/i;
+    const R2_STYLES = ['build', 'case', 'story', 'workshop', 'discover', 'levels', 'teachback', 'mission', 'immersive'];
+    const R2_MAKE = ['blocks', 'count', 'hop', 'tenframe', 'tiles', 'trace', 'combine', 'dictation', 'map', 'order', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'write', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'numberline'];
+    const R2_FIND3D = ['box', 'cube', 'pyramid', 'cylinder', 'cone', 'sphere'];   /* scene3d models whose tasks find and count (KIT-WISHLIST 4, 4b) */
+    const R2_VISUAL = ['blocks', 'count', 'hop', 'tenframe', 'trace', 'map', 'timeline', 'storymap', 'parts', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'numberline'];
+    Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(window.OB && OB.isNF && OB.isNF(b))) return;
+      const v = [], h = b.hook, L = b.learn, Y = b.play, r2 = b.style != null;
+      if (!KINDS[h.kind] || !h.q || !h.pay || (h.o && (!Array.isArray(h.o) || h.o.length < 2 || h.o.length > 4)) || maxW(h.t) > 12 || maxW(h.q) > 12) v.push('hook');
+      const hands = L.filter(c => c && (c.act || c.who)).length, whos = L.filter(c => c && c.who).length;
+      if (L.length < 2 || L.length > 5 || hands * 2 < L.length || (r2 ? whos > 1 : whos !== 1) ||
+        L.some(c => !c || !/\*[^*]+\*/.test(JSON.stringify(c.who ? [c.who.q, c.who.why, c.who.o] : [c.t, c.act && c.act.say, c.act && c.act.how])) || maxW(c.t) > 10 ||
+          (c.who && (!Array.isArray(c.who.o) || c.who.o.length < 2 || !c.who.o[+c.who.a] || !c.who.why || maxW(c.who.why) > 10)) ||
+          (c.act && (!c.act.say || !c.act.how || words(c.act.say) > 12 || (window.OBK && OBK.err(c.act, b.band)))) || (!c.act && !c.who && !c.m))) v.push('learn');
+      if (Y.length < 3 || Y.length > 5) v.push('count');
+      if (new Set(Y.map(a => a && a.type)).size < 3) v.push('kinds');
+      let ord = Y; try { ord = OB.kitOrder(id); } catch (e) {}
+      if (ord.length < Y.length) v.push('count');
+      for (let k = 1; k < ord.length; k++) if (ord[k] && ord[k - 1] && ord[k].type === ord[k - 1].type) { v.push('repeat'); break; }
+      if (!r2 && !Y.slice(0, 3).some(a => a && (a.mis === true || MIS.test(JSON.stringify([a.bins, a.say, a.how, a.q, a.pairs, a.findSay, a.hear, a.cap]))))) v.push('mistake');
+      if (Y.some(a => a && a.type === 'tiles' && Array.isArray(a.w) && a.w.length >= 2 && a.w.every(t => /^\d$/.test(S(t))))) v.push('typing');
+      if (Y.some(a => !a || !a.say || words(S(a.say).replace(/\*/g, '')) > 12 || !a.how)) v.push('say');
+      if ((b.band === 'K1' || b.band === 'B23') && !/"type":"(chant|move)"/.test(JSON.stringify(L))) v.push('song');
+      if (b.band === 'E45' && Y.filter(a => a && a.why).length < 2) v.push('why');
+      if (b.band === 'M68' && !L.some(c => /chavrusa|teach it back|teach-it-back|tell (it to )?a (friend|partner)/i.test(JSON.stringify(c)))) v.push('teach');
+      if (/\bbites?\b/i.test(JSON.stringify([b.today, b.done, h, L, Y.map(a => a && [a.say, a.how, a.q, a.bins, a.cards, a.pairs, a.o, a.grid, a.w, a.steps])]))) v.push('bite');
+      if (r2) { const acts = L.filter(c => c && c.act).map(c => c.act), all = acts.concat(Y.filter(Boolean)), ty = a => a && a.type;
+        if (R2_STYLES.indexOf(b.style) < 0) v.push('style');
+        if (whos + Y.filter(a => a && a.mis === true).length > 1) v.push('judge');
+        if (new Set(Y.map(ty)).size < Y.length) v.push('kinds2');
+        if (all.filter(a => ty(a) === 'sort' || ty(a) === 'match').length > 1) v.push('sortmatch');
+        if (all.filter(a => R2_MAKE.indexOf(ty(a)) >= 0 && !(ty(a) === 'scene3d' && R2_FIND3D.indexOf(a.model) >= 0)).length < 2) v.push('make');   /* the 3D box and solids tasks are finding, not making */
+        if (!L.some(c => c && (c.m || (c.act && R2_VISUAL.indexOf(c.act.type) >= 0)))) v.push('visual');
+        if (all.filter(a => R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('realmake');
+        if (R2_CAPPED.some(k => all.filter(a => (ty(a) === 'sequence' ? 'order' : ty(a)) === k).length > 1)) v.push('capped');   /* pictures in order (sequence) count with the order strip: at most 1 of the two (A5) */
+        const shown = seenText([h, L, Y]);
+        if (!/^COMP\./.test(id) && (shown.match(GIMMICK) || []).length > 2) v.push('gimmick');
+        if ((b.band === 'K1' || b.band === 'B23') && KIDWORDS.test(shown.replace(/"[a-z]+:[a-z0-9#._-]+"/gi, '""'))   /* picture names ("shape:tri") are not words he reads */) v.push('words');
+        if (all.some(a => { const w = S(a && a.say).replace(/\*/g, '').trim(); return !NOW_VERB.test(w) || /\?\s*$/.test(w); })) v.push('nowline');
+        const set2 = id.replace(/\.\d+$/, ''); (r2Sets[set2] = r2Sets[set2] || []).push(id); }
+      const set = id.replace(/\.\d+$/, ''); (nfSets[set] = nfSets[set] || []).push(id);
+      if (v.length) res[id] = [...new Set(v)]; });
+    Object.keys(nfSets).forEach(set => { const ids = nfSets[set].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })), kinds = ids.map(id => ONE_BITE[id].hook.kind), cnt = {};
+      kinds.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; });
+      ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
+        if (i && kinds[i] === kinds[i - 1]) add('hookrepeat');
+        if (ids.length >= 4 && cnt[kinds[i]] * 3 > ids.length && kinds.slice(0, i).filter(k => k === kinds[i]).length * 3 >= ids.length) add('hookmix'); }); });
+    Object.keys(r2Sets).forEach(set => { const ids = r2Sets[set].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })), n = ids.length;
+      const B = ids.map(id => ONE_BITE[id]), st = B.map(b => b.style), first = B.map(b => (b.play[0] || {}).type), seq = B.map(b => b.play.map(a => a && a.type).join(' '));
+      const who = B.map(b => b.learn.some(c => c && c.who)), mis = B.map(b => b.play.some(a => a && a.mis === true)), txt = B.map(b => JSON.stringify(b.play) + JSON.stringify(b.learn));
+      const hop = B.map(b => b.learn.concat(b.play).some(x => x && ((x.act && x.act.type === 'hop') || x.type === 'hop')));
+      const ordr = B.map(b => b.learn.concat(b.play).some(x => x && ((x.act && x.act.type === 'order') || x.type === 'order')));
+      const guess = B.map(b => !!(b.hook && Array.isArray(b.hook.o) && b.hook.o.length)), chant = B.map(b => /"type":"chant"/.test(JSON.stringify(b.learn)));
+      const chal = B.map(b => b.play.some(a => a && /^\s*challenge/i.test(String(a.say || '')))), md = txt.map(t => /mistake detective/i.test(t));
+      ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
+        if (i && st[i] === st[i - 1]) add('stylerepeat');
+        if (n >= 4 && new Set(st).size < 4) add('stylemix');
+        if (i && first[i] === first[i - 1]) add('firstrepeat');
+        if (seq.slice(0, i).indexOf(seq[i]) >= 0) add('orderrepeat');
+        if (who[i] && ((i && who[i - 1]) || (n >= 2 && who.filter(Boolean).length * 2 > n))) add('whorepeat');
+        if (mis[i] && n >= 2 && mis.filter(Boolean).length * 2 > n) add('mismix');
+        if ((md[i] && md.filter(Boolean).length > 1) || (chal[i] && i && chal[i - 1])) add('phrase');
+        if (i && hop[i] && hop[i - 1]) add('hoprepeat');
+        if (ordr[i] && n >= 3 && ordr.filter(Boolean).length * 3 > n) add('ordermix');
+        if (i && guess[i] && guess[i - 1]) add('guessrepeat');
+        if (i && chant[i] && chant[i - 1]) add('chantrepeat'); }); });
+    Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(b.do || b.your) || (window.OB && OB.isNF && OB.isNF(b))) return;
       const D = b.do || [], Y = b.your || [], all = D.concat(Y), v = [];
       if (D.length !== 2 || Y.length !== 5) v.push('count');
       if (new Set(all.map(a => a && a.type)).size < 3) v.push('kinds');
@@ -45,7 +155,9 @@ module.exports = async function (pg) {
       const seen = JSON.stringify([b.today, b.why, b.done, b.watch, b.oops, all.map(a => a && [a.say, a.how, a.q, a.bins, a.cards, a.pairs, a.o, a.grid, a.w])]);
       if (/\bbites?\b/i.test(seen)) v.push('bite');
       if (v.length) res[id] = v; });
-    return { res, total: Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && (ONE_BITE[id].do || ONE_BITE[id].your)).length };
+    const nf = Object.keys(ONE_BITE || {}).filter(id => window.OB && OB.isNF && OB.isNF(ONE_BITE[id])).length;
+    const r2 = Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && ONE_BITE[id].style != null && window.OB && OB.isNF && OB.isNF(ONE_BITE[id])).length;
+    return { res, nf, r2, total: Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && (ONE_BITE[id].do || ONE_BITE[id].your || (window.OB && OB.isNF && OB.isNF(ONE_BITE[id])))).length };
   });
   let base = { frozen: 0, lessons: {} };
   try { base = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) {}
@@ -64,7 +176,7 @@ module.exports = async function (pg) {
   }
   bad.forEach(x => out.fails.push('QUALITY GATE: ' + x));
   const fixed = Object.keys(listed).filter(id => !now[id]).length;
-  out.counts.qualityLessonsChecked = found.total; out.counts.qualityLessonsToFix = Object.keys(now).length;
-  if (!bad.length) out.oks.push('Quality gate: ' + found.total + ' lessons with activities checked; ' + (found.total - Object.keys(now).length) + ' meet every rule, ' + Object.keys(now).length + ' on the to-fix list (none new, none worse' + (fixed ? ', ' + fixed + ' fixed since the list was made' : '') + ')');
+  out.counts.qualityLessonsChecked = found.total; out.counts.newShapeLessons = found.nf; out.counts.round2Lessons = found.r2; out.counts.qualityLessonsToFix = Object.keys(now).length;
+  if (!bad.length) out.oks.push('Quality gate: ' + found.total + ' lessons with activities checked; ' + (found.total - Object.keys(now).length) + ' meet every rule (' + found.nf + ' in the new shape, ' + found.r2 + ' of them Round 2), ' + Object.keys(now).length + ' on the to-fix list (none new, none worse' + (fixed ? ', ' + fixed + ' fixed since the list was made' : '') + ')');
   return out;
 };
