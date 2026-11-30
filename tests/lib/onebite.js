@@ -151,6 +151,13 @@ function obkStep(wrong) {
     case 'coins': { const V = { p: 1, n: 5, d: 10, q: 25, D: 100 }, sum = s.bag.reduce((a, k) => a + V[k], 0), K = (d.coins || (d.total >= 100 ? ['D', 'q', 'd', 'n', 'p'] : ['q', 'd', 'n', 'p'])).slice().sort((a, b) => V[b] - V[a]);
       if (w && s.bag.length && sum !== d.total) return check();
       if (sum > d.total) return tap('rm', s.bag.length - 1); if (sum === d.total) return check(); const k = K.find(x => V[x] <= d.total - sum); if (!k) return 'no coin fits the amount left'; return tap('add', k); }
+    /* numberline (src/CoreKitActs.html, KIT-WISHLIST line 21): cut with − and +, move each point with the arrows, Check; then the sign or the nearer end. A wrong try is one mark off */
+    case 'numberline': { const N = OBK.types.numberline, g = N.goal(d), n = N.n(d);
+      if (s.phase === 'cut') { const want = N.parts(d); if (s.parts !== want) return tap('cut', s.parts < want ? 1 : -1); return check(); }
+      if (s.phase === 'place') { const want = g.map((x, ii) => w && ii === 0 ? (x + 1 < n ? x + 1 : x - 1) : x), i = s.at.findIndex((x, ii) => x !== want[ii]); if (i < 0) return check();
+        if (s.sel !== i) return tap('pt', i); return tap('mv', s.at[i] == null || s.at[i] < want[i] ? 1 : -1); }
+      if (s.phase === 'then') { if (d.then === 'compare') { const c = N.cmp(d); return tap('cmp', w ? (c === 'lt' ? 'gt' : 'lt') : c); } const r = N.rnd(d); return tap('rnd', w ? 1 - r : r); }
+      return 'numberline: no step to take (phase ' + s.phase + ')'; }
     /* the two Reader kinds (src/CoreKitActs.html): the book opens over the lesson; read every page to the end, or tap the proof sentence */
     case 'read': case 'proof': { const R = window.TLCORE && TLCORE.reader, cr = document.getElementById('crd'), cq = sel => cr && cr.querySelector(sel);
       if (R && R.isOpen() && cr) { const st = R.state();
@@ -175,6 +182,7 @@ async function oneBiteSetup(worker) {
     if (!worker) ids.forEach(id => { const b = ONE_BITE[id], m = s => o.bad.push(id + ': ' + s);
       if (!has(id)) m('is not a real lesson id');
       (function walk(x, k) { if (!x || typeof x !== 'object') return; if (k === 'm' && x.type === 'organizer') { const e = window.TLCORE && TLCORE.orgErr ? TLCORE.orgErr(x) : 'the organizer picture kit did not load'; if (e) m('organizer picture: ' + e); return; }
+        if (k === 'm' && x.type === 'numberline') { const e = window.TLCORE && TLCORE.nlErr ? TLCORE.nlErr(x) : 'the number line picture kit did not load'; if (e) m('number line picture: ' + e); return; }
         if (k === 'm' && x.type === 'area') { const e = window.TLCORE && TLCORE.areaErr ? TLCORE.areaErr(x) : 'the area picture kit did not load'; if (e) m('area picture: ' + e); return; }
         if (k === 'm' && x.type === 'graph') { const e = window.TLCORE && TLCORE.graphErr ? TLCORE.graphErr(x) : 'the graph picture kit did not load'; if (e) m('graph picture: ' + e); return; }
         if (k === 'm' && x.type === 'sequence') { const e = window.TLCORE && TLCORE.sequenceErr ? TLCORE.sequenceErr(x) : 'the sequence picture kit did not load'; if (e) m('sequence picture: ' + e); return; }
