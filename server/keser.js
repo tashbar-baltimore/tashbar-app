@@ -29,8 +29,13 @@
 
    CALLS: route(body, ip, getDb, adminKey) with body = { api: 1, keser: '<call>', args: [...] }.
      girl:   signIn(code) · me(token) · saveSteps(token, steps) · signOut(token)
+             signUp({first, last, grade, code}) · nameSignIn(first, last, code): M. Heinemann 2026-11-30, "Can the girls create their own sign-in codes?
+             ... first name and their last name and what sign-in code ... so they could each choose their own." She makes her own sign-in with a
+             4-number code she chooses and starts at once; she signs in with her name AND her code (the code alone opens nothing, so four numbers
+             are not enough for a stranger). A new girl shows on the staff page under "New girls" until a teacher OKs her (or removes her).
      staff:  staffSignIn(code) · girls(token) · addGirl(token, profile) · editGirl(token, id, profile)
              newCode(token, id) · girlCard(token, id) · addStaff(token, name) (lead only) · signOut(token)
+             okGirl(token, id) · removeGirl(token, id): a new girl who signed up herself is OKed (she stays) or removed (her sign-in stops)
      staff:  staffMe(token) · setupLead(setup word, name): the first lead, once, with a setup word Rabbi Khaver puts in the database
      first:  firstLead(name) with body.key = the server's admin key; works only while there are no staff at all. */
 const crypto = require('crypto');
@@ -40,6 +45,7 @@ const GIRL_CODE_LEN = 6, STAFF_CODE_LEN = 8;
 const GIRL_HOURS = 14, STAFF_HOURS = 12;
 const TRY_WINDOW_MS = 10 * 60 * 1000, GIRL_TRIES = 60, STAFF_TRIES = 15, DAY_TRIES = 300;
 const DAY_STEPS = 5000, SETUP_TRIES = 10;
+const OWN_CODE_LEN = 4, SIGNUP_TRIES = 10;   /* a code she chooses herself; sign-ups per device address per ten minutes */
 const GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8'];
 const CROWNS = ['gold', 'rose', 'pearl', 'sapphire', 'emerald', 'amethyst', 'ruby'];
 const START = 'start';
@@ -71,12 +77,16 @@ const codeKey = (pep, kind, code) => crypto.createHmac('sha256', pep).update(kin
 function profile(p, base) {
   p = p && typeof p === 'object' ? p : {}; const o = Object.assign({}, base || {});
   if (p.first !== undefined || !base) { const f = clean(p.first, 30); if (!/^[\p{L}][\p{L}\p{M}' .-]*$/u.test(f)) no('Type her first name.'); o.first = f; }
+  if (p.last !== undefined) { const l = clean(p.last, 30); if (l && !/^[\p{L}][\p{L}\p{M}' .-]*$/u.test(l)) no('Type her last name.'); o.last = l; }
   if (p.grade !== undefined || !base) { const g = clean(p.grade, 2).toUpperCase(); if (GRADES.indexOf(g) < 0) no('Pick her grade.'); o.grade = g; }
   if (p.cls !== undefined || !base) { o.cls = clean(p.cls, 30); }
   if (p.crown !== undefined || !base) { const c = clean(p.crown, 12).toLowerCase() || 'gold'; if (CROWNS.indexOf(c) < 0) no('Pick a crown colour.'); o.crown = c; }
   return o;
 }
-const girlOut = (id, g) => ({ id, first: g.first, grade: g.grade, cls: g.cls || '', crown: g.crown || 'gold', place: g.place || START });
+const girlOut = (id, g) => ({ id, first: g.first, last: g.last || '', grade: g.grade, cls: g.cls || '', crown: g.crown || 'gold', place: g.place || START, isNew: g.pending === true });
+/* her name as it is looked up: case, spaces and accents do not matter ("Tova Made-up", "tova made-up") */
+const nameNorm = s => clean(s, 30).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ');
+const loginKey = (pep, first, last, code) => codeKey(pep, 'girlname', nameNorm(first) + '|' + nameNorm(last) + '|' + code);
 
 /* ---------- sign-in, sessions, wrong tries ---------- */
 /* Wrong tries are counted per device address (an IPv6 address by its /64 block), in the SAME transaction that looks the
@@ -134,6 +144,28 @@ async function giveCode(db, kind, id) {
   no('Could not make a new code. Try again.');
 }
 
+/* ---------- her own sign-in (M. Heinemann 2026-11-30) ---------- */
+async function startSession(db, kind, id, key) {
+  const token = newToken();
+  await db.collection('sessions').doc(sha(token)).set({ kind, id, key, made: now(), until: now() + (kind === 'girl' ? GIRL_HOURS : STAFF_HOURS) * 3600e3 });
+  return token;
+}
+async function nameSignInWith(db, ip, first, last, code) {
+  const pep = await pepper(db), tref = db.collection('throttle').doc(codeKey(pep, 'ip-girl', addrOf(ip)));
+  code = String(code == null ? '' : code).replace(/\s+/g, '');
+  const ok = new RegExp('^[0-9]{' + OWN_CODE_LEN + '}$').test(code) && nameNorm(first) && nameNorm(last);
+  const lref = db.collection('girllogins').doc(ok ? loginKey(pep, first, last, code) : 'x');
+  const v = await db.runTransaction(async tx => { const t = await tx.get(tref), l = await tx.get(lref); const td = t.exists ? t.data() : null;
+    if (over(td, GIRL_TRIES)) return { many: true };
+    if (!l.exists) { tx.set(tref, counted(td)); return { bad: true }; }
+    return { id: l.data().id, key: lref.id }; });
+  if (v.many) no('Too many tries. Wait ten minutes and try again.');
+  if (v.bad) no('That name and code did not open. Try again.');
+  const who = await db.collection('girls').doc(v.id).get();
+  if (!who.exists || who.data().off || who.data().codeKey !== v.key) no('That name and code did not open. Try again.');
+  return { token: await startSession(db, 'girl', v.id, v.key), who: who.data(), id: v.id };
+}
+
 /* ---------- what she did ---------- */
 function stepIn(x) {
   if (!x || typeof x !== 'object') no('A step was not readable.');
@@ -159,6 +191,24 @@ function summary(rows) {
 /* ---------- the calls ---------- */
 const GIRL = {
   async signIn(db, ip, code) { const r = await signInWith(db, ip, code, 'girl'); return { token: r.token, me: girlOut(r.id, r.who) }; },
+  async signUp(db, ip, p) {
+    p = p && typeof p === 'object' ? p : {};
+    const g = profile({ first: p.first, last: p.last, grade: p.grade, cls: '', crown: 'gold' });
+    if (!g.last) no('Type your last name.');
+    const code = String(p.code == null ? '' : p.code).replace(/\s+/g, '');
+    if (!new RegExp('^[0-9]{' + OWN_CODE_LEN + '}$').test(code)) no('Choose a code of ' + OWN_CODE_LEN + ' numbers.');
+    const pep = await pepper(db), tref = db.collection('throttle').doc(codeKey(pep, 'ip-signup', addrOf(ip))), id = newId('g');
+    const lref = db.collection('girllogins').doc(loginKey(pep, g.first, g.last, code)), gref = db.collection('girls').doc(id);
+    const v = await db.runTransaction(async tx => { const t = await tx.get(tref), l = await tx.get(lref); const td = t.exists ? t.data() : null;
+      if (over(td, SIGNUP_TRIES)) return { many: true };
+      tx.set(tref, counted(td));   /* every sign-up counts, so no one can make many girls or try many codes from one device */
+      if (l.exists) return { taken: true };
+      tx.set(lref, { id, made: now() }); tx.set(gref, Object.assign(g, { place: START, made: now(), by: 'herself', pending: true, codeKey: lref.id })); return { ok: true }; });
+    if (v.many) no('Too many tries. Wait ten minutes and try again.');
+    if (v.taken) no('Choose a different code.');
+    return { token: await startSession(db, 'girl', id, lref.id), me: girlOut(id, g) };
+  },
+  async nameSignIn(db, ip, first, last, code) { const r = await nameSignInWith(db, ip, first, last, code); return { token: r.token, me: girlOut(r.id, r.who) }; },
   async me(db, ip, token) { const s = await session(db, token, 'girl'); return girlOut(s.id, s.who); },
   async saveSteps(db, ip, token, steps) {
     const s = await session(db, token, 'girl');
@@ -182,9 +232,15 @@ const STAFF = {
     await db.collection('girls').doc(id).set(Object.assign(g, { place: START, made: now(), by: s.id }));
     const code = await giveCode(db, 'girl', id); return { girl: girlOut(id, g), code }; },
   async editGirl(db, ip, token, id, p) { await session(db, token, 'staff'); const ref = await girlRef(db, id); const old = (await ref.get()).data();
-    const g = profile(p, old); await ref.set({ first: g.first, grade: g.grade, cls: g.cls, crown: g.crown }, { merge: true }); return girlOut(ref.id, g); },   /* only her profile: never her code or place */
+    const g = profile(p, old); await ref.set({ first: g.first, last: g.last || '', grade: g.grade, cls: g.cls, crown: g.crown }, { merge: true }); return girlOut(ref.id, g); },   /* her name is shown to staff; her sign-in still uses the name she signed up with */   /* only her profile: never her code or place */
   async newCode(db, ip, token, id) { await session(db, token, 'staff'); const ref = await girlRef(db, id);
     const code = await giveCode(db, 'girl', ref.id); await endSessions(db, 'girl', ref.id).catch(() => {}); return { code }; },   /* old sessions already stop (key check); this only tidies */
+  async okGirl(db, ip, token, id) { await session(db, token, 'staff'); const ref = await girlRef(db, id);
+    await ref.set({ pending: false }, { merge: true }); return girlOut(ref.id, (await ref.get()).data()); },
+  async removeGirl(db, ip, token, id) { await session(db, token, 'staff'); const ref = await girlRef(db, id); const g = (await ref.get()).data();
+    await ref.set({ off: true, pending: false }, { merge: true });   /* her sign-in stops at once (off), her records stay for the school */
+    if (g.codeKey) { await db.collection('girllogins').doc(g.codeKey).delete().catch(() => {}); await db.collection('girlcodes').doc(g.codeKey).delete().catch(() => {}); }
+    await endSessions(db, 'girl', ref.id).catch(() => {}); return { removed: true }; },
   async girlCard(db, ip, token, id) { await session(db, token, 'staff'); const ref = await girlRef(db, id); const g = (await ref.get()).data();
     const rows = []; (await db.collection('steps').where('girl', '==', ref.id).get()).forEach(d => rows.push(d.data()));
     return Object.assign({ girl: girlOut(ref.id, g) }, summary(rows)); },
@@ -253,4 +309,4 @@ async function route(body, ip, getDb, adminKey) {
   }
 }
 
-module.exports = { route, DB_NAME, GIRL_CODE_LEN, STAFF_CODE_LEN, CROWNS, GRADES, START, summary };
+module.exports = { route, DB_NAME, GIRL_CODE_LEN, STAFF_CODE_LEN, OWN_CODE_LEN, CROWNS, GRADES, START, summary };
