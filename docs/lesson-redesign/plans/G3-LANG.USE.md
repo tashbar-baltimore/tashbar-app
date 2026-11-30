@@ -43,22 +43,22 @@
 - t: "Refoel writes to Zeidy, far away: \"I went down the hall.\""
 - q: "How did Refoel go down the hall?"
 - o: ⏰ fast · 🤫 softly · 🚩 proudly · 🤷 Zeidy can't tell!
-- pay: "Zeidy can't tell! *Went* paints no picture. A *strong word* does."
+- pay: "Zeidy can't tell! *Went* does not show how. A *strong word* does."
 
 **Learn**
 1. I do. t: "*Went* is a *plain word*. A *strong word* shows how." m table (head: What was going on / Strong word): 🚌 The bus is about to leave → raced · 👶 Baby Ezra is asleep → tiptoed · 🚩 The Lag Ba'omer parade → marched (strong words lit).
 2. Move. t: "Act out each *strong word*. Each one feels different." m move: "Tiptoe in place. Now march. Now race in place!"
 3. We do, `findall`. t: "Strong words *paint a picture*. Find them." q: Refoel writes: "The wind howled. I hurried home in the freezing rain." grid (one word per tile): The, wind, howled, I, hurried, home, in, the, freezing, rain; find: howled, hurried, freezing; findSay "strong word". say: "Tap every *strong word* in Refoel's line." how: "Read each word." / "Does it tell how: how it sounded, moved or felt?" / "Then it is a strong word."
-4. We do + retrieval, `match`. t: "Toss, throw, *hurl*: hurl is the hardest throw. One *strong word* beats *very*." pairs: very big → huge · very cold → freezing · very good to eat → delicious. say: "Match each one to a strong word that means the same." how: "Read the plain words." / "Which one word means the same, only stronger?"
+4. We do + retrieval, `match`. t: "*Hurl* means throw very hard. One *strong word* can take the place of *very*." pairs: very big → huge · very cold → freezing · very good to eat → delicious. say: "Match each one to a strong word that means the same." how: "Read the plain words." / "Which one word means the same, only stronger?"
 
 **Try it**
-1. `organizer`, shape compare, pic 📒. q: "Refoel makes a word chart for his letter." cols: 🤫 Quiet moment, 📣 Loud moment. rows: 🚶 How he moves, 🗣️ How he talks, 🚪 The door, 🎵 A song. cards (row by row): tiptoed, stomped, whispered, shouted, clicked, slammed, hummed, boomed. show: tiptoed only (one worked card). extra: went, said. tell: went → "Went is plain. Is it quiet or loud? We can't tell."; said → "Said is plain. Is it quiet or loud? We can't tell." say: "Put each strong word in its box: quiet or loud." how: "Read the row name first." / "Is the word soft or noisy?" / "A plain word fits no box."
-2. `edit`, mode weak. q: "Refoel reads his letter to Zeidy again." t: "Baby Ezra slept. I said hello to Abba. Bubby made good soup. Abba cut a big challah."
-   - said → **whispered** (wrong: shouted, boomed). hint: "The baby is sleeping. How should you talk?" why: "Now Zeidy hears how quiet the house is."
+1. `organizer`, shape compare, no q and no pic (the chart gets the screen). cols: 🤫 Quiet moment, 📣 Loud moment. rows: 🚶 How he moves, 🗣️ How he talks, 🚪 The door. cards (row by row): tiptoed, stomped, whispered, shouted, clicked, slammed. show: tiptoed only (one worked card). extra: went, said. tell: went → "Went is plain. Is it quiet or loud? We can't tell."; said → "Said is plain. Is it quiet or loud? We can't tell." say: "Put each strong word in its box: quiet or loud." how: "Read the row name first." / "Is the word soft or noisy?" / "A plain word fits no box."
+2. `edit`, mode weak. q: "Refoel reads his letter to Zeidy again." t: "Abba waved from far down the block. I said hello to him. Mommy made good soup. Abba cut a big challah."
+   - said → **shouted** or called (wrong: whispered, mumbled). hint: "Abba is far away. How must you talk?" why: "Now Zeidy hears your voice carry down the block."
    - good → **delicious** or tasty (still weak: okay, fine). hint: "Pick a word that tells how it tasted." why: "Now Zeidy can almost taste the soup."
-   - big → **huge** or giant (wrong: little, nice). hint: "Pick a word that means very big." why: "Now Zeidy sees the size of the challah."
+   - big → **giant** or enormous (wrong: little, nice). hint: "Pick a word that means very big." why: "Now Zeidy sees the size of the challah."
    say: "Find the plain words for sound, taste and size." how: "Find a word that tells very little." / "Ask: what is this moment like?" / "Pick the word that fits it."
-3. `write`, pic 📝. q: "Refoel was late! Make \"I went to shul.\" show it." p: "Mincha starts in two minutes!" "I went to shul." keys (neg:false): a hurry word (raced, ran, rushed, hurried, dashed, zoomed, sprinted, flew, darted, bolted, scurried, hustled, scrambled, sped, zipped, charged, scampered, galloped, whizzed, hurtled; tip "Refoel is late. Pick a word that shows hurry."); shul (tip "Keep the rest: to shul."). traps: went, walked, moved ("Went and walked are plain. Use one strong word for fast."); tiptoed, strolled, crept, marched, wandered, slowly ("That word is slow. Mincha starts soon!"). caps, 3 to 12 words. model: "I raced to shul." say: "Write \"I went to shul.\" again with a hurry word." how: "Find the plain word." / "Ask: how does a late boy move?" / "Write the line with a stronger word."
+3. `write`, pic 📝. q: "Refoel is late for mincha!" p: "Mincha starts in two minutes!" "I went to shul." keys: a hurry word (raced, ran, rushed, hurried, dashed, zoomed, sprinted, flew, darted, bolted, scurried, hustled, scrambled, sped, zipped, charged, scampered, galloped, whizzed, scooted; not cancelled by not/never; tip "Refoel is late. Pick a word that shows hurry."); shul (neg:false, tip "Keep the rest: to shul."). traps: went, walked, moved ("Went and walked are plain. Use one strong word for fast."); tiptoed, strolled, crept, marched, wandered, slowly ("That word is slow. Mincha starts soon!"); hurled ("Hurl is for a throw. How does a late boy move?"). caps, 3 to 12 words. model: "I raced to shul." say: "Write \"I went to shul.\" again with a hurry word." how: "Find the plain word." / "Ask: how does a late boy move?" / "Write the line with a stronger word."
    Checked with the kit's own write check (`OBK.types.write.judge`, round 1): every hurry key word passes in "I ___ to shul." (all 20, including sped, zipped, charged, scampered, galloped, whizzed, hurtled), and so do both lines rewritten and "Refoel raced to shul."; stopped: "I jogged to shul." (a jog is no hurry when late), "I went quickly to shul." and "I walked fast to shul." (plain), "went", "walked", "tiptoed", "ran slowly" (slow), "I raced home." (keep the rest); a missing capital is a soft note.
 
 **done:** "You swap a *plain word* for a *strong word* that fits."
@@ -87,8 +87,8 @@ No untaught hard word left.
 | Check | Taught by |
 |---|---|
 | 1. could not wait → **raced** | Hook (went tells nothing), learn 1 (the bus is about to leave → raced), learn 2 (race in place), learn 3 (hurried), Try 3 (he writes a hurry word for a late boy) |
-| 2. Abba is sleeping → **whispered** | Learn 1 (Baby Ezra is asleep → tiptoed: quiet moment, quiet word), Try 1 (the 🗣️ row: whispered is quiet, shouted is loud), Try 2 (said → whispered, the baby is asleep; shouted and boomed do not fit) |
-| 3. very big → **huge** | Learn 4 (very big → huge; one strong word beats very), Try 2 (big → huge or giant) |
+| 2. Abba is sleeping → **whispered** | Learn 1 (Baby Ezra is asleep → tiptoed: quiet moment, quiet word), Try 1 (the 🗣️ row: whispered is quiet, shouted is loud), Try 2 (the opposite moment: Abba is far away, so said → shouted; whispered is wrong there). Check 2 is the transfer back to a quiet moment |
+| 3. very big → **huge** | Learn 4 (very big → huge; one strong word can take the place of very), Try 2 (big → giant or enormous: the same idea with a new word) |
 | Retries: marched, delicious, tiptoed | Learn 1 and 2 (marched, tiptoed), learn 4 and Try 2 (delicious), Try 1 (tiptoed) |
 
 ## Lesson review (round 1, the coordinator's fresh reviewer) and fixes
@@ -117,6 +117,19 @@ A fresh agent played every screen at both sizes and compared it with G2-LANG.USE
 - A 4-button hook (several Round 2 hooks have buttons): kept, because this is the only Round 2 lesson in its set; a later LANG.USE lesson should open with no buttons.
 - Food (soup, challah) appears in many lessons: here it is one line of the letter, not the setting.
 - Player-side, not lesson data: coin and "FIRST TRY!" pop-ups over the words, the same frame on every lesson, "LEVEL CLEAR!", the Show me picture chips.
+
+## Lesson review (round 2) and fixes
+Required, done:
+1. The chart's song row let "boomed" fairly fit "How he talks / Loud" → the song row is gone: rows 🚶 How he moves, 🗣️ How he talks, 🚪 The door; cards tiptoed, stomped, whispered, shouted, clicked, slammed (tiptoed is the example; extra went, said and their tell lines stay). The chart now fits above the Check bar at 1366x768.
+Cheap fixes, done:
+2. Write: the hurry key no longer has neg:false, so "I never raced to shul." is refused; hurtled → scooted in the key list; a trap for hurled ("Hurl is for a throw. How does a late boy move?"). Re-tested with the kit's judge: every hurry word passes, "I did not walk, I ran to shul." and "I ran to shul so I would not be late." pass, "I never raced", "I hurled", "I jogged", "went quickly", "walked fast", "tiptoed" are refused. ("I hurtled to shul." still passes, through the kit's spelling slack; it is a fair hurry word.)
+3. Less repetition: the edit's size word is now giant (or enormous), so huge is only in learn 4 and check 3. The edit's talking moment is loud: "Abba waved from far down the block. I said hello to him." → shouted or called (wrong: whispered, mumbled; hint "Abba is far away. How must you talk?"). So check 2 (whispered for a sleeping Abba) is a real transfer, taught on the chart's quiet row. The instruction "Find the plain words for sound, taste and size." stays true.
+4. The chart has no q and no pic, so the work gets the screen (only the help box sits in the read panel on a Chromebook).
+5. Learn 4: "*Hurl* means throw very hard. One *strong word* can take the place of *very*."
+6. Write q is the story only: "Refoel is late for mincha!"; the instruction is only in say.
+7. Hook pay no longer uses "paints a picture" before learn 3: "Zeidy can't tell! *Went* does not show how. A *strong word* does."
+8. Setting: Bubby → Mommy in the letter (Zeidy and Bubby are far away). The letter is one Erev Shabbos moment at home.
+Checks after round 2: kit and gate clean (0 other fails), untaught 0, played as a boy at 1366x768 and 390x844: mastered, 0 page errors, 44 taps (33 thinking). Pictures: scratchpad use/shots3.
 
 ## Checks run (this session, after round 1)
 - Kit validation of every activity (`OBK.err`): no errors. Quality gate (`tests/lib/obquality.js`): no fail for this lesson, 0 other fails.
