@@ -49,7 +49,10 @@ function school() {
     await pg.exposeFunction('__srv', (fn, a) => { try { const v = S.rt.call(fn, JSON.parse(a)); return JSON.stringify({ v: v === undefined ? null : v }); } catch (e) { return JSON.stringify({ e: String(e && e.message || e) }); } });
     await pg.route('**/*', r => { const u = r.request().url(); if (u === 'http://app.test/') return r.fulfill({ contentType: 'text/html', body: page }); if (/\/vendor\//.test(u)) return r.fulfill({ body: '' }); return r.abort(); });
     await pg.goto('http://app.test/'); await pg.waitForTimeout(5000);
-    const shot = async n => { await pg.waitForTimeout(700); await pg.screenshot({ path: path.join(OUT, TAG + '-' + n + '-' + sfx + '.png'), fullPage: false }); console.log('saved', n, sfx); };
+    /* STAFFKIT=file.js: a look to try, run in the page after it opens (pictures only; nothing in the app changes) */
+    if (process.env.STAFFKIT) { await pg.evaluate(fs.readFileSync(process.env.STAFFKIT, 'utf8')); await pg.waitForTimeout(600); }
+    const dump = async () => { if (process.env.DUMP) console.log(await pg.evaluate(() => [...document.querySelectorAll('button,a,[role=button],select,input')].filter(e => e.offsetParent).map(e => e.tagName + '.' + String(e.className).slice(0, 40) + ' [' + [...e.attributes].filter(a => /^data-/.test(a.name)).map(a => a.name + '=' + a.value).join(' ') + '] ' + (e.textContent || e.value || e.placeholder || '').trim().slice(0, 30)).join('\n'))); };
+    const shot = async n => { await pg.waitForTimeout(700); if (process.env.STAFFKIT) { await pg.evaluate(fs.readFileSync(process.env.STAFFKIT, 'utf8')); await pg.waitForTimeout(300); } await dump(); await pg.screenshot({ path: path.join(OUT, TAG + '-' + n + '-' + sfx + '.png'), fullPage: false }); console.log('saved', n, sfx); };
     const click = async sel => { const ok = await pg.evaluate(s => { const b = document.querySelector(s); if (!b) return false; b.click(); return true; }, sel); if (!ok) console.log('  (not found: ' + sel + ')'); await pg.waitForTimeout(900); return ok; };
     const steps = STEPS.split(',');
     if (steps.includes('home')) await shot('home');

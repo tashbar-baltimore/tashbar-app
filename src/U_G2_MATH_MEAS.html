@@ -7,6 +7,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 (function (B, D) {
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
 
+  L('MATH.MEAS.L03.03', { style: 'levels', band: 'B23', pic: '🕒', today: 'Tell time: the short hand, then count by 5s',
+    hook: { kind: 'riddle', pic: '🤔', m: { type: 'clock', h: 4, m: 15 }, t: 'The long hand points to the *3*.', q: 'How many minutes past the hour is it?', o: ['3 minutes', '15 minutes', '30 minutes'],
+      pay: '*15 minutes*! The long hand counts by *5s*: 5, 10, 15.' },
+    learn: [
+      { t: 'Level 1: *half past*.',
+        act: { type: 'clock', h: 10, m: 30, q: 'Break in Naftali\'s cheder ends at 10:30.', say: 'Set the clock to *10:30*.',
+          how: ['Half past: the long hand points down to the 6.', 'The short hand is halfway between 10 and 11.'] } },
+      { t: 'Level 2: each number is *5 minutes*.', m: { type: 'clock', h: 9, m: 20 },
+        act: { type: 'hop', start: 0, add: 20, unit: 5, from: 0, to: 50, land: true, q: 'The long hand is on the 4.', say: 'Tap where 4 jumps of 5 land.',
+          how: ['Each number on the clock is one jump of 5.', 'Count the jumps by 5s.'] } },
+      { t: '*a.m.* is morning. *p.m.* is after 12 noon.', m: { type: 'scene', e: '☀️🌙', t: 'Shacharis at 8:00 a.m. Maariv at 8:00 p.m.' } } ],
+    play: [
+      { type: 'clock', h: 7, m: 35, q: 'Shacharis in Ezra\'s shul starts at 7:35.', say: 'Set the clock to *7:35*.',
+        how: ['Short hand first: just past the 7.', 'Then the long hand: count by 5s.'] },
+      { type: 'timeline', start: 'Wake up', end: 'Bedtime', cards: ['a.m. (before 12 noon)', 'p.m. (after 12 noon)'], open: 2,
+        events: [['Leave for cheder 7:50', 0, '7:50 in the morning is before 12 noon: a.m.'], ['Chumash 9:15', 0, '9:15 in the morning is before 12 noon: a.m.'], ['Bus home 3:25', 1, '3:25 in the afternoon is after 12 noon: p.m.'], ['Supper 6:10', 1, 'Supper at 6:10 is after 12 noon: p.m.']],
+        q: 'Chaim\'s day, from waking up to bedtime.', say: 'Put each part of Chaim\'s day on its card.', how: ['Before 12 noon is a.m.', 'After 12 noon is p.m.'] },
+      { type: 'organizer', shape: 'compare', q: 'Yisroel\'s clock. The short hand is between 2 and 3. The long hand is on the 9.', m: { type: 'clock', h: 2, m: 45 },
+        cols: ['Short hand', 'Long hand'], rows: ['It tells', 'Number in the time'], cards: ['the hour', 'the minutes', '2', '45'], extra: ['9', '3'],
+        say: 'Fill in the chart for Yisroel\'s clock.', how: ['The short hand tells the hour. Not at 3 yet: still the 2 hour.', 'The long hand: count by 5s to its number.'] } ],
+    done: 'Short hand: the *hour*. Long hand: count by *5s*.' });
+
   L('MATH.MEAS.L03.04', { style: 'mission', band: 'B23', pic: '🛒', today: 'Count coins biggest first; count up to make change',
     hook: { kind: 'story', pic: '🛒', t: 'Erev Purim! Shmuel buys grape juice at the store.', q: 'It costs *45¢*. He pays with *$1*. How much money comes back?',
       pay: '*55¢* comes back. That is his *change*!' },

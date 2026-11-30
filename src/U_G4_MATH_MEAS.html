@@ -1,0 +1,93 @@
+<script>
+/* U_G4_MATH_MEAS.html: Grade 4 measurement, MATH.MEAS.L05 (Round 2): change units; area and perimeter formulas.
+   Built by https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM. Plan: docs/lesson-redesign/plans/G4-MATH.MEAS.md
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath2.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions (none needed: every
+     generated check question brings its own steps, packs/MathMore.html).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+
+  L('MATH.MEAS.L05.01', { style: 'discover', band: 'E45', pic: '🪢', today: 'Change big units to small: multiply, then add',
+    why: 'Helping in a store? The customer asks in yards, but your tape shows feet.',
+    hook: { kind: 'puzzle', pic: '🪢', t: 'Mr. Gutman asks Zaidy Abittan for *2 yards* of rope.',
+      m: { type: 'photo', id: 'core-math-meas0501-today', file: 'core-math-meas0501-today.webp', w: 1100, h: 620, alt: 'Boys and a father measure a long wooden board in a store' },
+      q: 'The tape shows only feet. How many feet do you cut?',
+      pay: 'You cut *6 feet*, because one yard is 3 feet.' },
+    learn: [
+      { t: 'One *yard* is 3 feet. Each orange hop is 1 foot: 12 inches.',
+        m: { type: 'line', from: 0, to: 36, hops: [0, 12, 24, 36], label: '1 yard is 3 feet, or 36 inches' } },
+      { t: 'Two yards is 3 feet *and* 3 more.',
+        act: { type: 'findall', grid: ['6 feet', '24 inches', '72 inches', '2 feet', '36 inches', '5 feet'], find: ['6 feet', '72 inches'],
+          findSay: 'length that is the same as 2 yards',
+          say: 'Tap every length that is the same as 2 yards.',
+          how: ['One yard is 3 feet, or 36 inches.', 'Two yards is 3 + 3 feet, or 36 + 36 inches.'] } },
+      { t: 'Big unit to small unit? *Multiply* by how many fit.',
+        m: { type: 'table', head: ['One big unit', 'Small units in it'], rows: [['1 foot', '12 inches'], ['1 yard', '36 inches'],
+          ['1 meter', '100 centimeters'], ['1 kilometer', '1,000 meters']] } },
+      { t: 'Time, weight and water work the same way. One liter is 1,000 *milliliters*.',
+        m: { type: 'table', head: ['One big unit', 'Small units in it'], rows: [['1 hour', '60 minutes'], ['1 minute', '60 seconds'],
+          ['1 pound', '16 ounces'], ['1 kilogram', '1,000 grams'], ['1 liter', '1,000 milliliters']] },
+        act: { type: 'cloze', t: 'Zaidy has 2 liters of paint. That is ___ milliliters.', o: ['2,000', '200', '1,002'], a: '2,000',
+          say: 'Tap how many milliliters are in 2 liters.', how: ['One liter is 1,000 milliliters.', 'Two liters is 2 × 1,000.'] } } ],
+    play: [
+      { type: 'balance', story: 'Two 1-pound weights sit on the scale. Each pound is 16 *ounces*.',
+        find: 'Which bags of nails balance 2 pounds?', left: [16, 16], right: ['?'], pool: [20, 12, 14, 9, 7],
+        say: 'Put bags of nails in the cup to balance 2 pounds.',
+        how: ['Each weight is 1 pound: 16 ounces.', 'How many ounces are on the left in all?', 'Find two bags that make that many.'],
+        why: { q: 'Why is it 32 ounces, not 2?', o: ['Ounces are small, so it takes more of them', 'A pound is 16 ounces, so 2 pounds is 18', 'Pounds and ounces are the same size'], a: 'Ounces are small, so it takes more of them' } },
+      { type: 'write', story: 'Zaidy\'s Sunday sale lasts 3 hours and 20 minutes.', q: 'How many minutes is that?',
+        keys: [{ w: ['200', 'two hundred'], tip: 'Change 3 hours to minutes first. Then add 20.' }],
+        traps: [{ w: ['320'], tip: 'An hour is 60 minutes, not 100.' }],
+        sentence: true, min: 3, max: 25, model: 'It is 200 minutes: 3 × 60, plus 20.',
+        say: 'Write the minutes in a sentence, with one reason.',
+        how: ['Change the hours first: 3 × 60.', 'Add the extra minutes.'] },
+      { type: 'barmodel', story: 'A big roll holds 2 kilometers 8 meters of wire. 2 kilometers is 2,000 meters. How many meters of wire in all?',
+        shape: 'join', vals: { part: 2000, part2: 8 }, ask: 'whole', unit: 'meters',
+        say: 'Build the bar model to find all the meters.',
+        how: ['One part is the 2 kilometers, in meters.', 'The other part is the extra 8 meters.', 'The whole is both parts.'],
+        why: { q: 'Why is the answer 2,008, not 28?', o: ['2 kilometers is 2,000 meters: keep the zeros', 'Put the 2 next to the 8', 'A kilometer is 10 meters'], a: '2 kilometers is 2,000 meters: keep the zeros' } } ],
+    done: 'Change big units to small? *Multiply* by how many fit. Add any extras.' });
+
+  L('MATH.MEAS.L05.02', { style: 'workshop', band: 'E45', pic: '🌿', today: 'Use area and perimeter formulas for any rectangle',
+    why: 'Planning a sukkah? Mats cover the top; a chain goes around.',
+    hook: { kind: 'guess', pic: '🌿', t: 'The yeshiva sukkah is 25 by 12 feet.',
+      m: { type: 'photo', id: 'core-c45-p-sukkah', file: 'core-c45-p-sukkah.webp', w: 1100, h: 620, alt: 'A father and son build a sukkah' },
+      q: 'About how many square feet of schach mats?', o: ['about 40', 'about 300', 'about 3,000'],
+      pay: 'It needs *300* square feet: 25 × 12. Counting each square would take all day!' },
+    learn: [
+      { t: '*Area* covers the inside: *length × width*.',
+        act: { type: 'area', w: 6, h: 4, unit: 'square feet', sides: true, unit_side: 'ft', ask: 'multiply',
+          say: 'Cover the small sukkah\'s roof, then tap its equation.',
+          how: ['Tap every square inside.', 'Count the rows and the squares in one row.', 'Multiply them.'] } },
+      { t: '*Perimeter* goes around. 6 + 4 + 6 + 4 = 20 feet.', m: { type: 'rect', w: 6, h: 4, unit: 'ft', edge: true } },
+      { who: { q: 'A sukkah wall is 8 by 3 feet. How long is the trim around its edge?', o: [['Yaakov', '22 feet'], ['Netanel', '24 feet']], a: 0,
+        why: '8 × 3 is the *area*. Around is 8 + 3 + 8 + 3.' } },
+      { t: 'A side is missing? *Work backward* from the perimeter.',
+        act: { type: 'cloze', t: 'Around is 20 feet. Take away 6 + 6. Each width is ___ feet.', o: ['4', '8', '14'], a: '4',
+          say: 'Tap the width of each short side.', how: ['20 take away the two lengths leaves 8.', 'That 8 is both widths together.', 'Split it in two.'] } } ],
+    play: [
+      { type: 'organizer', shape: 'compare', story: 'Ezra\'s family sukkah is 9 by 7 feet. Dovid\'s is a square, 6 feet on each side.',
+        cols: ['Ezra\'s sukkah', 'Dovid\'s sukkah'], rows: ['Area in square feet', 'Perimeter in feet'],
+        cards: ['63', '36', '32', '24'], extra: ['16', '12'],
+        tell: { '16': '9 + 7 is only two sides. Add all four.', '12': '6 + 6 adds two sides. Area multiplies: 6 × 6.' },
+        say: 'Fill the chart: the area and perimeter of each sukkah.',
+        how: ['Area: length × width.', 'Perimeter: 2 lengths plus 2 widths.', 'A square has 4 equal sides.'],
+        why: { q: 'Why is area in square feet?', o: ['It counts the squares that cover it', 'It measures the edge, one foot at a time', 'It is the length times 2'], a: 'It counts the squares that cover it' } },
+      { type: 'barmodel', story: 'The schach mats cover 42 square feet. The sukkah is 7 feet long. How many feet wide is it?', shape: 'times',
+        vals: { big: 42, small: 7 }, ask: 'times',
+        say: 'Build the bar model to find how wide the sukkah is.',
+        how: ['Start from the mats: they cover the whole top.', 'One side is the length you know.', 'What times 7 makes 42?'],
+        why: { q: 'Why divide 42 by 7?', o: ['Length × width is 42, so 42 ÷ 7 is the width', 'Area minus length is the width', 'The width is half the area'], a: 'Length × width is 42, so 42 ÷ 7 is the width' } },
+      { type: 'write', story: 'The paper chain around the sukkah is 10 yards long. The sukkah is 9 feet long.', q: 'How many feet wide is it?',
+        keys: [{ w: ['6', 'six', '6ft'], tip: 'Change 10 yards to feet. Take away both long sides. Split the rest in two.' }],
+        sentence: true, min: 3, max: 25, model: 'It is 6 feet wide: 30 − 18, split in two.',
+        say: 'Write the width in a sentence, and how you know.',
+        how: ['Change the yards to feet: 10 × 3.', 'Take away the two long sides.', 'Split what is left in two.'] } ],
+    done: 'Mats cover the *inside*: length × width. A chain goes *around*: add every side.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
