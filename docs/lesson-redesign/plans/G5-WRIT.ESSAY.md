@@ -16,3 +16,9 @@
 | Try it | sort a new piece by part (why) · write a conclusion in new words · evidence: the line that starts a new point (why) | write a scene hook · evidence: the announcing opening (why) · dictation of a question hook (why) | order a paragraph (why) · write the explain line · compare chart: repeats vs explains (why) |
 | Real making | storymap, write | write, dictation | write, organizer |
 | New words | introduction, body, conclusion | hook, announcing | point, proof |
+
+## Batch 1 as built after 3 review rounds (the file wins over the table above)
+- Round 1 had 2s (the conclusion judge took a new fact; the scene-hook judge took questions; arguable sort cards; "hook" untaught in .01; a dictation with no thinking). Round 2 had 2s (fair scene hooks and explain lines refused; .03 sort cards arguable; the hook photo reused as a teaching picture). Round 3 had 2s (the explain chart without its proofs; fair explain lines refused; plain facts taken as scene hooks). All fixed; every write judge tested with the reviewers' own sentences.
+- Bored-boy test: every opening was "[boy] writes ..."; silly-fact extras (bees have six legs, kitchens have stoves); names and challah again. Fixed: new openings, plain off-topic extras, new names, the zoo instead of the bakery, a first-lines map instead of a dictation.
+- Kept: the honeybee question hook appears once in .01 (the test counts check answers never taught); sort, evidence and write appear in all three (planned away in batches 2-3).
+- Next: batch 2 (.04 strong finish, .05 story mountain, .06 TREE) and batch 3 (.07 same and different, .08 two texts, .09 revise).

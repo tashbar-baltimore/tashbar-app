@@ -32,9 +32,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Sort each sentence by its part of the piece.',
         how: ['Does it grab the reader and give the main idea?', 'Does it give a fact?', 'Does it wrap up?'],
         why: { q: 'Why does “It has three thousand books” go in the body?', o: ['It is a fact that backs up the main idea', 'It grabs the reader', 'It wraps up the piece'], a: 'It is a fact that backs up the main idea' } },
-      { type: 'write', q: 'Yaakov’s piece is missing its conclusion. Write one that sums it up in new words.', p: ['What tiny worker made the honey on your challah? Our shul’s bees!', 'They visit every flower in the park.', 'All summer, they fill the hive with sweet honey.'],
+      { type: 'write', q: 'Yaakov’s piece is missing its conclusion. Write one that sums it up in new words.', p: ['Our shul has a new neighbor: a hive of bees!', 'They visit every flower in the park.', 'All summer, they fill the hive with sweet honey.'],
         keys: [{ w: ['bee', 'bees', 'beehive', 'hive', 'honey'], tip: 'Tell about the beehive or the honey.' }, { w: ['shul', 'us', 'we', 'our', 'everyone', 'community', 'help', 'helps', 'gift', 'blessing'], tip: 'Tell how it helps the shul.' }],
-        traps: [{ w: ['hollow', 'trees', 'tree', 'some bees', 'now has', 'has its', 'wax', 'candles', 'also make', 'sting'], tip: 'That is a new fact. A conclusion sums up what you already said.' }],
+        traps: [{ w: ['hollow', 'trees', 'tree', 'some bees', 'now has', 'has its', 'wax', 'candles', 'also make', 'sting', 'sleep', 'winter', 'bugs'], tip: 'That is a new fact. A conclusion sums up what you already said.' }],
         min: 6, max: 20, caps: true, model: 'Our busy bees give the whole shul sweet honey.',
         say: 'Write one sentence that sums up Yaakov’s piece.',
         how: ['Say the main idea again in new words.', 'Do not add a new fact.'] },
@@ -66,9 +66,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Build the fact hook. Leave out the announcing words.', how: ['Start with who: some pilots.', 'Then the surprising fact.'] } }],
     play: [
       { type: 'write', q: 'Write a scene hook about the first snow. Put the reader in the moment.',
-        traps: [{ w: ['did you', 'have you', 'do you', 'would you', 'frozen water'], tip: 'That is a question or a plain fact. A scene hook shows a moment.' }, { w: ['in this piece', 'this essay', 'i will tell'], tip: 'That is announcing. Put the reader in the moment instead.' }],
+        traps: [{ w: ['did you', 'have you', 'do you', 'would you', 'frozen water'], tip: 'That is a question or a plain fact. A scene hook shows a moment.' }, { w: ['in this piece', 'this essay', 'i will tell'], tip: 'That is announcing. Put the reader in the moment instead.' }, { w: ['fell on monday', 'is cold', 'is white', 'i like'], tip: 'That tells plain facts. Show one moment with your senses.' }],
         keys: [{ w: ['snow', 'snowflakes', 'flakes', 'white', 'cold', 'icy', 'frost', 'crunch', 'crunched', 'boots', 'sled', 'shovel', 'wind', 'freezing', 'snowball', 'window'], neg: false, tip: 'Put the snow in your scene.' },
-          { w: ['saw', 'see', 'heard', 'hear', 'felt', 'feel', 'crunch', 'crunched', 'fell', 'falling', 'covered', 'sparkled', 'whistled', 'blew', 'stepped', 'pressed', 'woke', 'looked', 'smelled', 'stung', 'drifted', 'swirled', 'drift', 'drifts', 'land', 'landed', 'bit', 'bite', 'sank', 'sink', 'ran', 'run', 'fall', 'falls', 'float', 'floated', 'danced', 'dance', 'stuck', 'melted', 'melt', 'glittered', 'shone', 'tingled', 'numb', 'soft', 'deep', 'past', 'cold'], neg: false, tip: 'Show what you saw, heard, or felt.' }],
+          { w: ['saw', 'see', 'heard', 'hear', 'felt', 'feel', 'crunch', 'crunched', 'fell', 'falling', 'covered', 'sparkled', 'whistled', 'blew', 'stepped', 'pressed', 'woke', 'looked', 'smelled', 'stung', 'drifted', 'swirled', 'drift', 'drifts', 'land', 'landed', 'bit', 'bite', 'sank', 'sink', 'ran', 'run', 'fall', 'falls', 'float', 'floated', 'danced', 'dance', 'stuck', 'melted', 'melt', 'glittered', 'shone', 'tingled', 'numb', 'soft', 'deep', 'past', 'cold', 'opened', 'stared', 'quiet', 'came', 'night', 'outside', 'everything'], neg: false, tip: 'Show what you saw, heard, or felt.' }],
         min: 6, max: 20, caps: true, model: 'Snow crunched under my boots as I stepped outside.',
         say: 'Write one scene hook about the first snow.',
         how: ['Picture the moment.', 'Tell what you see, hear, or feel.'] },
@@ -110,13 +110,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Start with the idea.', 'Then what happened.', 'Then what it shows.'],
         why: { q: 'Why does “Saba also likes to bake” not belong?', o: ['It does not back up the point', 'It is the point', 'It explains the proof'], a: 'It does not back up the point' } },
       { type: 'write', q: 'Point: Saba is patient. Proof: Saba let Binyamin take back a bad move. Write the explain line.',
-        keys: [{ w: ['shows', 'show', 'means', 'proves', 'teaches', 'tells', 'why', 'learned', 'wants', 'because', 'us'], neg: false, tip: 'Tell what the proof shows, like This shows that ...' }, { w: ['patient', 'patience', 'wait', 'waits', 'kind', 'learn', 'learning', 'calm', 'gentle', 'rush', 'care', 'cares', 'time', 'fix', 'mistakes', 'second', 'chance', 'grow', 'try', 'again', 'lets'], neg: false, tip: 'Say what the proof shows about Saba.' }],
+        keys: [{ w: ['patient', 'patience', 'wait', 'waits', 'kind', 'learn', 'learning', 'calm', 'gentle', 'rush', 'care', 'cares', 'time', 'fix', 'mistakes', 'second', 'chance', 'chances', 'grow', 'try', 'again', 'angry', 'forgives', 'forgiving', 'teach', 'teaches', 'loves'], neg: false, tip: 'Say what the proof shows about Saba.' }],
+        traps: [{ w: ['take back a bad move', 'took back'], soft: true, tip: 'That says the proof again. Tell what it shows.' }],
         min: 5, max: 18, caps: true, sentence: false, model: 'This shows that Saba cares more about Binyamin’s learning than winning.',
         say: 'Write one line that explains the proof.',
         how: ['Tell what the proof says about Saba.', 'You can begin with This shows that, or That means.'] },
-      { type: 'organizer', shape: 'compare', q: 'Two paragraphs. Each has a proof and two explain tries. One try repeats, one explains.', cols: ['Just repeats', 'Really explains'], rows: ['Planning', 'Patience'],
-        cards: ['Binyamin always thinks three moves ahead.', 'That is why a plan helps you win.', 'Saba sat still for ten minutes.', 'So patience can win a game.'], extra: ['Binyamin plays chess every week.'],
-        say: 'Put each explain line in its box on the chart.', how: ['Does the line add what the proof shows?', 'Or does it only say the proof in other words?', 'One card is a new fact.'],
+      { type: 'organizer', shape: 'compare', q: 'Planning proof: Binyamin plans three moves ahead. Patience proof: Saba sat still for ten minutes. Sort the explain tries.', cols: ['Just repeats', 'Really explains'], rows: ['Planning', 'Patience'],
+        cards: ['Binyamin plans three moves ahead each time.', 'That is why a plan helps you win.', 'Saba sat without moving for ten minutes.', 'So patience can win a game.'], extra: ['Binyamin plays chess every week.'],
+        say: 'Put each explain line in its box on the chart.', how: ['Read each proof first.', 'Does the line say the proof again, or tell what it shows?', 'One card is about neither proof.'],
         why: { q: 'Why does “always thinks three moves ahead” not explain?', o: ['It only says the proof in other words', 'It is too long', 'It asks a question'], a: 'It only says the proof in other words' } }],
     done: 'Make a *point*, give *proof*, then explain what it shows.' });
 
@@ -129,6 +130,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Piece: our class garden. Opening: “In this essay I will tell you about our class garden.” What is it?': 'Does it grab the reader?\nOr does it only say what the piece is about?',
     'Piece: amazing honeybees. Build a fact hook. Tap the tiles in order.': 'Start with what the fact is about.\nThen the surprising number.' } });
   KEEP('WRIT.ESSAY.L06.03', { unit: 'U_G5_WRIT_ESSAY', s: 'Point: the idea. Proof: what happened. Explain: what the proof shows.', q: {
+    'Point: The Golds’ bakery is busy before Yom Tov. Sentence: “The line went out the door every morning that week.” Is this sentence the point, the proof, or the explain?': 'Is it the idea, or something that happened?\nWhat happened is proof.',
+    'Point: Avrumi’s maps help his friends. Proof: Dovid used Avrumi’s map to find the science museum. Explain: “Dovid found the museum with the map.” Does this explain really explain, or does it just repeat?': 'Read the proof, then the explain.\nDoes the explain say something new, or the same thing?',
     'Put the body paragraph in order: point, proof, explain. Tap the sentences in order.': 'Find the idea first.\nThen what happened.\nThen what it shows. One sentence does not belong.' } });
 })(window.ONE_BITE, window.TL_DO);
 </script>
