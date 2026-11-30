@@ -204,5 +204,14 @@ Order of events and places: HIGH. He BUILDS: the Atlantic map (.01; compass rose
 - The Mayflower carried about 100 people (102) in 1620; they came ashore at Plymouth in December; about half died the first winter; Squanto (of the Patuxet people) had learned English in Europe and in spring 1621 showed them how to plant corn with a fish in each hill; the harvest feast was in fall 1621; President Lincoln proclaimed a national Thanksgiving in October 1863.
 - No mismatch between the book, the questions and the facts.
 
+## Master prompt 4.3 adaptations (session_01BjtXCTnczHguxY6C2dGRdj, taking over 2026-11-30 14:58)
+The plan above was written before the 4.3 gate rules. Where it differs, this section wins:
+- **orgmix** (the organizer in more than half of a set): .01 Try 3 and .03 learn 3 are both organizers (2 of 3). .01 Try 3 becomes a **sort** (bins "Columbus" and "Magellan's ships"; cards "1492", "three ships", "across one ocean", "1519", "five ships", "all the way around the world"; same why). .03 keeps its page (the shape of a teach-back).
+- **writemake** (outside WRIT./LANG., write is not real making): .01 has the label stand-in, the timeline and combine; .02 the map, timeline and label; .03 the storymap and the page. Each still has 2+ without write.
+- **realpic** (a real opening picture): .01 the drawn key (SVG, `art/`); .02 `flag-on-pole`; .03 the library's `mayflower-ii` photo instead of the emoji scene (caption "December 1620", no answer).
+- **short / wordy (E45):** sentences of 10 words or fewer, 30 words or fewer per block (hook t + q, learn t, Try q + t). Checked by the gate at build.
+- **.01 learn 2:** the `atlantic` base is still WAITING-KIT, so the DONE label stand-in on `core-map-explorer-sea-routes` ships.
+- **.02 Try 2:** the label spots go on the `flag-on-pole` photo if it shows stripes and stars clearly (checked at build); otherwise a flag drawn in code.
+
 ## Fresh plan reviewer's verdict
 (waiting for the plan review, master prompt D1 step 3)
