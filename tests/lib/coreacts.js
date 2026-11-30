@@ -51,6 +51,28 @@ module.exports = async function (pg, shots) {
       T('w', 5); const r = T('fx', s.ch[1].indexOf('went')); if (r !== 'ok' || !/went/.test(V()) || !/You fixed every mistake/.test(V())) e.push('fixing the last mistake did not finish');
       { const s2 = OBK.init(d); OBK.tap(d, s2, 'w', '6', null, {}); if (!/^“home” is right/.test(s2.msg)) e.push('a right word with its period must be named without it (got "' + s2.msg + '")'); }
       e.forEach(x => out.bad.push('edit: ' + x)); }
+    { /* edit mode:'weak' (KIT-WISHLIST 19): weak words, not mistakes; any strong word that fits (to or ok) is right; nothing calls the old word wrong */
+      const e = [], W = (x) => Object.assign({ type: 'edit', mode: 'weak', t: 'Bubby gave us a nice blanket.' }, x);
+      [W({ mode: 'strong', fix: [{ at: 'nice', to: 'cozy', o: ['okay'] }] }), { type: 'edit', t: 'Bubby gave us a nice blanket.', fix: [{ at: 'nice', to: 'cozy', ok: ['warm'], o: ['okay'] }] },
+       W({ fix: [{ at: 'nice', to: 'cozy', ok: 'warm', o: ['okay'] }] }), W({ fix: [{ at: 'nice', to: 'cozy', ok: ['warm', 'soft', 'snug'], o: ['okay'] }] }), W({ fix: [{ at: 'nice', to: 'cozy', ok: ['okay'], o: ['okay'] }] }),
+       W({ fix: [{ at: 'nice', to: 'cozy', ok: ['cozy'], o: ['okay'] }] }), W({ fix: [{ at: 'nice', to: 'cozy', ok: ['warm'], o: ['okay'], hint: 'Is it warm?' }] }),
+       W({ fix: [{ at: 'nice', to: 'cozy', ok: ['warm'], o: ['okay'], why: 'Cozy shows how it feels.' }] })].forEach(d => { if (!OBK.err(d, 'E45')) e.push('bad data was not refused (' + JSON.stringify(d) + ')'); });
+      const d = W({ t: 'Bubby gave us a nice blanket. The soup was good.', fix: [{ at: 'nice', to: 'cozy', ok: ['warm'], o: ['delicious', 'okay'], why: 'Now you can feel the blanket.', hint: 'How does a blanket feel?' }, { at: 'good', to: 'steaming', o: ['fine', 'freezing'] }] });
+      if (OBK.err(d, 'E45')) e.push('refused good data: ' + OBK.err(d, 'E45'));
+      const s = OBK.init(d), V = () => OBK.view(d, s, {}), T = (a, k) => OBK.tap(d, s, a, String(k), null, {});
+      if (!/^Find the two weak words\. Make each one stronger\.$/.test(OBK.say(d))) e.push('the say line must ask for weak words to make stronger (got "' + OBK.say(d) + '")');
+      if (!/tells very little/.test(OBK.types.edit.how(d)) || /wrong/.test(OBK.types.edit.how(d))) e.push('the how line must talk about weak words, never wrong ones');
+      if (!/Made 0 of 2 words stronger/.test(V()) || /mistake/i.test(V())) e.push('the screen must count words made stronger and never say mistake');
+      if (T('w', 0) !== 'bump' || !/^“Bubby” is fine\. Look for a word that tells very little\.$/.test(s.msg)) e.push('a word not on the list must be "fine", not "right ... sounds wrong" (got "' + s.msg + '")');
+      T('w', 4); if (!/Pick a stronger word for “nice”/.test(V())) e.push('the tray must ask for a stronger word');
+      if (s.ch[0].length !== 4 || s.ch[0].indexOf('warm') < 0) e.push('the tray must hold to, ok and o (got ' + s.ch[0].join(', ') + ')');
+      if (T('fx', s.ch[0].indexOf('delicious')) !== 'bump' || !/^“delicious” does not show this moment\. How does a blanket feel\?/.test(s.msg)) e.push('a word that does not fit must be a miss that says it does not show this moment, with its hint (got "' + s.msg + '")');
+      if (T('fx', s.ch[0].indexOf('warm')) !== undefined || !s.done[0]) e.push('an ok word that fits (warm) was not accepted');
+      if (!/cke-w fixed weak" aria-label="made stronger: warm"><i aria-hidden="true">nice<\/i>warm/.test(V()) || /<s[ >]/.test(V())) e.push('the swap must show "warm" with the old word in grey, never crossed out (and not the to word cozy)');
+      if (!/✓ warm/.test(V())) e.push('the top panel must show the word he picked');
+      T('w', 9); const r = T('fx', s.ch[1].indexOf('steaming')); if (r !== 'ok' || !/Every word paints a picture now/.test(V())) e.push('the last swap did not finish with "Every word paints a picture now"');
+      const ds = W({ fix: [{ at: 'nice', to: 'cozy', o: ['okay'] }] }); if (OBK.say(ds) !== 'Find the weak word. Make it stronger.') e.push('one weak word: the say line is wrong (' + OBK.say(ds) + ')');
+      e.forEach(x => out.bad.push('edit weak: ' + x)); }
     /* drag: a card dropped on a box goes in; dropped on a filled-in example box it does not */
     { const d = { type: 'organizer', shape: 'chain', cards: ['A1', 'B2', 'C3'], show: [0] }, s = OBK.init(d), j = s.pool.indexOf('B2');
       OBK.tap(d, s, 'card', j, { a: 'slot', k: 0 }); if (s.at[0] !== -1) out.bad.push('organizer: a card dropped on an example box went in');
