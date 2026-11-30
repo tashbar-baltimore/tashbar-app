@@ -1,0 +1,140 @@
+<script>
+/* U_G2_READ_FLU.html: Grade 2 fluency, READ.FLU.L03.01-.20 (Round 2). Built by https://claude.ai/code/session_015qUdtmxjbPLWBmQaB4ZWjm
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Plan: docs/lesson-redesign/plans/G2-READ.FLU.md. The boy's order is .01 .04 .02 .03 .05 .06 .07 .08 .14 .09 .15 .10 .11 .16 .12 .17 .13 .18 .19 .20.
+   Voice texts (type voice) are plain English only: the computer voice says Hebrew and Yiddish words wrong. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* ---------- batch 1: .01 .02 .03 .04 .05 ---------- */
+
+  L('READ.FLU.L03.01', {
+    style: 'story', band: 'B23',
+    today: 'Let the marks tell your voice what to do',
+    hook: { kind: 'predict', pic: '🪴', m: { type: 'scene', e: '🪴 🌱', t: 'Eli and Avi plant three bean seeds in a pot.' },
+      t: 'One day, a green *shoot* pops up!', q: 'How will Avi sound when he sees it?', o: ['excited', 'sleepy', 'sad'],
+      pay: '*Excited*! His words end with a *!* mark.' },
+    learn: [
+      { t: 'The end *mark* tells your voice what to do.', m: { type: 'tiles', w: ['.  telling', '?  asking', '!  excited'], hi: [1] } },
+      { t: 'A *?* makes an *asking* voice. It goes up.', act: { type: 'listen', hear: 'Is it growing yet?', q: '"Is it growing yet?" asked Avi.', o: ['asking', 'telling', 'excited'], a: 'asking', say: 'Listen, then tap how Avi sounds.', how: ['Look at the mark at the end of his words.', 'A ? means he is asking something.'] } },
+      { t: 'Lift your hand when your voice goes *up*.', m: { type: 'move', t: 'Say: Is it growing yet? Lift your hand as you ask. Say: Not yet. Put it down.' } },
+      { t: 'Put each line with its *voice*.', act: { type: 'sort', bins: ['telling .', 'asking ?', 'excited !'], cards: [['"Not yet," said Eli.', 0], ['"Can I water it?" asked Avi.', 1], ['"Look, a shoot!" said Avi.', 2]], say: 'Sort each line by the mark at its end.', how: ['Find the last mark inside the talking words.', 'Period: telling. Question mark: asking. Exclamation mark: excited.'] } }],
+    play: [
+      { type: 'voice', text: 'Each day, they gave the seeds a drink. "Is it growing yet?" asked Avi. "Not yet," said Eli.', focus: 'marks',
+        q: 'Read the bean story the way the marks say.', say: 'Read the bean story out loud. Then read it again.',
+        how: ['Listen to the reader first.', 'Make your voice go up at the ?. Stop at each period.'], tell: 'Your voice followed the marks!' },
+      { type: 'storymap', story: 'Eli and Avi put three bean seeds in a pot. Each day, they gave the seeds a drink. "Is it growing yet?" asked Avi. "Not yet," said Eli. One day, a green shoot came up! "Look!" said Avi. "We did it!"',
+        slots: ['Who', 'What they planted', 'What came up', 'How Avi felt'], cards: ['Eli and Avi', 'three bean seeds', 'a green shoot', 'excited'], extra: ['a red flower'],
+        say: 'Put each card in its box to tell the story.', how: ['Read the story one more time.', 'Who is in it? What did they put in the pot?'] },
+      { type: 'write', what: 'label', q: '"Can I hold the pot?" asked Avi.', find: 'How does Avi sound: telling, asking or excited?',
+        keys: [['asking', 'asks']], min: 1, max: 3, model: 'asking',
+        say: 'Write one word for how Avi sounds.', how: ['Look at the mark at the end of his words.', 'A ? means asking. A ! means excited.'] },
+      { type: 'dictation', hear: '"Can we plant more?" asked Eli.', w: ['"Can', 'we', 'plant', 'more?"', 'asked', 'Eli.'], extra: ['more!"'],
+        say: 'Listen, then build what Eli asked.', how: ['Start with the talking marks and a capital C.', 'Eli is asking. Which mark goes after more?'] }],
+    done: 'Marks tell your voice what to do: *stop*, *ask*, or be *excited*!' });
+
+  HOW('READ.FLU.L03.01', {
+    'How should this line sound? (Type it.)': 'Look at the mark at the end of what he said.\nPeriod: telling. Question mark: asking. Exclamation mark: excited.\nType that one word.'
+  });
+
+  L('READ.FLU.L03.02', {
+    style: 'build', band: 'B23',
+    today: 'Read in scoops: words that go together',
+    hook: { kind: 'notice', pic: '🍂', m: { type: 'tiles', w: ['Avi and Eli', 'hung the chains', 'in the sukkah.'], hi: [0, 1, 2] },
+      t: 'Look at this sentence. The words sit in *groups*.', q: 'What do you notice about each group?',
+      pay: 'Each group *goes together*. We call it a *scoop*.' },
+    learn: [
+      { t: 'A *scoop* is a group of words that go together.', m: { type: 'scene', e: '🍂 🔗', t: 'Avi and Eli / hung the chains / in the sukkah.' } },
+      { t: 'A good scoop sounds *whole*. A broken one stops too soon.', act: { type: 'findall', grid: ['in the sukkah', 'hung the', 'after lunch', 'on a', 'the paper chains', 'up the'], find: ['in the sukkah', 'after lunch', 'the paper chains'], findSay: 'good scoop',
+        say: 'Tap every scoop that sounds whole.', how: ['Read each one out loud.', 'Does it stop in the middle of an idea?'] } },
+      { t: '*Scoop* each group with your arm.', m: { type: 'move', t: 'Read: Avi and Eli / hung the chains / in the sukkah. Sweep your arm under each scoop.' } },
+      { t: 'Some scoops tell *when*. Some tell where.', act: { type: 'listen', hear: 'after supper', q: '"after supper"', o: ['when', 'where', 'who'], a: 'when', say: 'Listen, then tap what this scoop tells.', how: ['Is it a person, a place, or a time?', 'Supper is a time of day.'] } }],
+    play: [
+      { type: 'storymap', story: 'Avi and Eli / hung the paper chains / in the sukkah / before Yom Tov.',
+        slots: ['Who', 'Did what', 'Where', 'When'], cards: ['Avi and Eli', 'hung the paper chains', 'in the sukkah', 'before Yom Tov'],
+        say: 'Put each scoop in the box it answers.', how: ['Read one scoop at a time.', 'Ask: is it a person, a job, a place, or a time?'] },
+      { type: 'voice', text: 'Avi and Eli / ate lunch / in the yard / after school.', focus: 'scoops',
+        q: 'Read the lunch line in smooth scoops.', say: 'Read it out loud in scoops. Then read it again.',
+        how: ['Listen to the good reader first.', 'Read each scoop together. Pause a tiny bit between scoops.'], tell: 'Smooth scoops sound like talking!' },
+      { type: 'dictation', hear: 'The boys sat in the sukkah after supper.', w: ['The boys', 'sat', 'in the sukkah', 'after supper.'], extra: ['in the yard'],
+        say: 'Listen, then build the sentence from scoops.', how: ['Who sat? Start with that scoop.', 'Then where, then when.'] }],
+    done: 'Read in *scoops*: words that go together, then a tiny pause.' });
+
+  L('READ.FLU.L03.03', {
+    style: 'case', band: 'B23',
+    today: 'Find who is talking and read it with feeling',
+    hook: { kind: 'mystery', pic: '🚗', m: { type: 'kpic', p: ['🚗', '👦', '👦', '🧔'] },
+      t: 'Four people ride to Bubby. Someone asks, "Are we there yet?"', q: 'How can you tell who asked?',
+      o: ['the words after it', 'the first word', 'the color of the car'],
+      pay: 'The words after it, "asked Eli", tell *who* is talking!' },
+    learn: [
+      { t: '*Quotation marks* hug the words someone says.', m: { type: 'scene', e: '💬', t: 'Avi said, "I see the bridge!"' } },
+      { t: 'The *tag* tells who is talking: said Avi, asked Eli.', act: { type: 'evidence', q: 'In the car, each person says one line.', p: ['"I see the bridge!" said Avi.', '"Me too," said Eli.', '"Count the boats," said Abba.'], a: 2, look: 'the line Abba says',
+        say: 'Tap the line that Abba says.', how: ['Find the tag after each line.', 'Look for the name in the tag.'] } },
+      { t: 'The tag can tell *how* he said it.', m: { type: 'move', t: 'Whispered: say "Shh" very softly. Shouted: say "We are here!" in a big voice.' } },
+      { t: '*Whispered* means soft. Shouted means loud.', act: { type: 'listen', hear: 'The baby is sleeping.', q: '"The baby is sleeping," whispered Eli.', o: ['soft', 'loud', 'asking'], a: 'soft',
+        say: 'Listen, then tap how Eli should sound.', how: ['Read the tag word after his words.', 'It tells how he said it.'] } }],
+    play: [
+      { type: 'organizer', shape: 'compare', q: '"Are we there yet?" asked Eli. "Ten more minutes," said Abba.', cols: ['Who is talking', 'The words he says'], rows: ['Line 1', 'Line 2'],
+        cards: ['Eli', 'Are we there yet?', 'Abba', 'Ten more minutes.'],
+        say: 'Fill the chart: who talks, and his words.', how: ['The tag tells who.', 'The words inside the quotation marks go in the second column.'] },
+      { type: 'voice', text: '"Are we there yet?" asked Eli. "Ten more minutes," said Abba. "Hooray!" shouted Avi.', focus: 'feel',
+        q: 'Read the car ride the way each person feels.', say: 'Read each line the way that person feels.',
+        how: ['Listen to the reader first.', 'Eli asks. Abba is calm. Avi is excited.'], tell: 'You gave each person his own voice!' },
+      { type: 'storymap', story: '"Shh, the baby is sleeping," whispered Avi.', slots: ['Who is talking', 'His words', 'How he said it'], cards: ['Avi', 'Shh, the baby is sleeping', 'softly'], extra: ['loudly'],
+        say: 'Put each card in its box for this line.', how: ['The tag is after the words: whispered Avi.', 'Whispered tells how he said it.'] }],
+    done: 'Quotation marks hug the *talking words*. The *tag* tells who, and how.' });
+
+  L('READ.FLU.L03.04', {
+    style: 'discover', band: 'B23',
+    today: 'Read at just-right speed: not too fast, not too slow',
+    hook: { kind: 'fact', pic: '🐢', m: { type: 'kpic', p: ['🐢', '🐇'] },
+      t: 'Did you know? Good readers read about as fast as they *talk*.', q: 'Does your reading sound like talking?',
+      pay: 'Not too slow, not too fast: *just right*, like talking.' },
+    learn: [
+      { t: 'Too slow sounds like a *robot*.', act: { type: 'listen', hear: 'My. Brother. Is. Six.', q: 'Eli reads: My. Brother. Is. Six.', o: ['too slow', 'too fast', 'just right'], a: 'too slow',
+        say: 'Listen, then tap how Eli sounds.', how: ['Read it the way Eli does.', 'Does it sound like talking?'] } },
+      { t: 'Too fast *skips* parts of words. Slow down and reread.', act: { type: 'edit', q: 'The book says: I can\'t go out. It is raining.', t: 'Avi read: I can go out. It is raining.',
+        fix: [{ at: 'can', to: 'can\'t', o: ['cap', 'cane'], why: 'The book says can\'t. Reading too fast skipped the end.', hint: 'Look at the book line again.' }],
+        say: 'Tap the word Avi read wrong, then fix it.', how: ['Read the book line, then Avi\'s line.', 'Find the word that is not the same.'] } },
+      { t: 'Find your *just-right* speed.', m: { type: 'move', t: 'Walk in place like a snail. Now run like a rocket. Now walk the way you talk!' } },
+      { t: 'A *new word*? Slow down for it, then speed back up.', m: { type: 'tiles', w: ['fan', 'tas', 'tic'], hi: [1] } }],
+    play: [
+      { type: 'parts', parts: ['fan', 'tas', 'tic'], roles: ['part', 'part', 'part'], extra: ['fun', 'tes'], mean: 'very, very good', q: 'Eli meets a new word in his bedtime book.',
+        say: 'Build the new word one part at a time.', how: ['Say each part slowly: fan, tas, tic.', 'Then say the whole word at talking speed.'] },
+      { type: 'voice', text: 'At bedtime, / I read to my little brother. / He likes the story / about the brave lion.', focus: 'pace',
+        q: 'Read the bedtime line at talking speed.', say: 'Read it like you talk. Then read it again.',
+        how: ['Not too slow, not too fast.', 'Read it a second time. It gets smoother.'], tell: 'The second read was smoother!' },
+      { type: 'graph', kind: 'bar', cats: ['Read 1', 'Read 2', 'Read 3'], data: [8, 6, 5], scale: 1, source: 'table', label: 'seconds',
+        q: 'Eli read the same line three times. Here are his times.', say: 'Build a bar for each read.',
+        how: ['Find each read in the table.', 'Make its bar reach that many seconds.'] }],
+    done: 'Each read got *faster* and *smoother*. Read like you *talk*!' });
+
+  L('READ.FLU.L03.05', {
+    style: 'workshop', band: 'B23',
+    today: 'Read a poem with its beat and rhymes',
+    hook: { kind: 'riddle', pic: '🕯️', m: { type: 'emoji', e: '🕯️', n: 8 },
+      t: 'I am small. I shine at night. I sit in the window, burning bright.', q: 'What am I? Listen to the last words.',
+      pay: 'A Chanukah *candle*! Night and bright *rhyme*.' },
+    learn: [
+      { t: '*Rhyme* words end with the same sound.', act: { type: 'match', pairs: [['night', 'bright'], ['snow', 'go'], ['cake', 'bake']],
+        say: 'Match each word to the word it rhymes with.', how: ['Say both words out loud.', 'Do they end with the same sound?'] } },
+      { t: 'No mark at the end of a line? Take a *tiny breath*. Keep going.', m: { type: 'scene', e: '🕯️', t: 'The candles shine so bright / and fill the room with light.' } },
+      { t: 'Clap the *beat*. Clap the strong parts big.', m: { type: 'move', t: 'Clap and say: CAN-dles SHINE so BRIGHT. Big claps on the strong parts!' } },
+      { t: 'A long word has one *strong part*.', act: { type: 'listen', hear: 'candles', q: 'can | dles', o: ['can', 'dles', 'both the same'], a: 'can',
+        say: 'Listen, then tap the strong part of candles.', how: ['Say it and clap it.', 'Which clap is louder?'] } }],
+    play: [
+      { type: 'write', q: 'The class makes a Chanukah poem. Line 1: The candles shine so bright,', find: 'Write line 2. End with a word that rhymes with bright.',
+        keys: [{ w: ['light', 'night', 'sight', 'white', 'kite', 'tight', 'right'], tip: 'End with a word that rhymes with bright.' }], min: 3, max: 10, model: 'and fill the room with light.',
+        say: 'Write the next line of the poem.', how: ['Think of words that end like bright.', 'Light, night, white ... pick one for the end.'] },
+      { type: 'voice', text: 'The candles shine so bright / and fill the room with light. / We sing a happy song / and stay up late and long.', focus: 'marks',
+        q: 'Read the poem with its beat.', say: 'Read the poem out loud. Then read it again.',
+        how: ['No mark at the end of a line? Keep going.', 'Stop at the period at the very end.'], tell: 'You read it with the beat!' },
+      { type: 'organizer', shape: 'web', center: 'rhymes with song', cards: ['long', 'strong', 'along'], extra: ['sing', 'light'], q: 'Make a rhyme web for the next poem.',
+        say: 'Put each rhyme around the middle word.', how: ['Say song, then say the word.', 'Same ending sound? It goes on the web.'] }],
+    done: 'Poems have a *beat* and *rhymes*. No mark? Keep going!' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
