@@ -736,4 +736,102 @@ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.
 var drawerOpen=false; setInterval(function(){ var d=!!q('#app > aside.drawer'); if(drawerOpen&&!d){ refreshMap(); if(S.area==='students') loadRoster(true); if(S.area==='today') loadToday(); if(S.area==='school'||S.area==='home') draw(); } drawerOpen=d; },700);
 window.SH={ area:area, run:run, boysOn:boysOn, boysOnAll:boysOnAll, map:function(id){ boyOpen(id); }, boy:function(id){ boyOpen(id); }, frame:function(u,t){ frame(u,t); } };
 })();
+
+/* STAFF LOOK (Moshe 2026-11-30, cleared with the Head of School; plan docs/STAFF-LOOK-PLAN.md): a clean, professional look for adults.
+   One action button shape (rounded rectangle), pills for choices you pick, circles for icon-only buttons, square tags for status,
+   plain-word tabs, and a Color key next to Sign out. No gold button, no main/quiet, no "Are you sure?". The staff pages draw
+   themselves often, so this runs again after each redraw; it only adds classes, words and a small panel, never changes an action. */
+(function(){
+if(window.__SKXON) return; window.__SKXON=1;
+function pass(){ try{
+/* STAFF LOOK, test only (pictures): one action button shape, pill choices, circle icons, square status tags, text tabs, a color key. */
+const C={red:['#FDECEC','#B42318'],yellow:['#FEF3C7','#92400E'],green:['#E7F6EE','#146C43'],blue:['#E8F0FE','#1D4ED8'],gray:['#F1F3F6','#4B5563'],pink:['#FCE7F3','#9D174D'],violet:['#EFEAFE','#5B21B6']};
+if(!document.getElementById('skx-css')){ const s=document.createElement('style'); s.id='skx-css'; s.textContent=`
+:root{--sk-ink:#111827;--sk-ink2:#4B5563;--sk-line:#D5DAE1;--sk-line2:#E6E9EE;--sk-navy:#1F2A44;--sk-bg:#F6F7F9}
+body.sh-page,body{background:var(--sk-bg)!important}
+/* top bar: plain words, the page you are on underlined */
+#sh-top{background:#fff!important;border-bottom:1px solid var(--sk-line2)!important;box-shadow:none!important}
+#sh-top *{color:var(--sk-ink)}
+#sh-top [data-sh=area]{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--sk-ink2)!important;font:600 14px/1 system-ui,'Segoe UI',sans-serif!important;padding:18px 12px 16px!important;border-bottom:2px solid transparent!important;height:auto!important}
+#sh-top [data-sh=area].on{color:var(--sk-ink)!important;font-weight:700!important;border-bottom-color:var(--sk-navy)!important}
+#sh-top [data-sh=area]:hover{color:var(--sk-ink)!important}
+@media (max-width:760px){html body .skx-nav{background:#fff!important;border-top:1px solid var(--sk-line2)!important;box-shadow:0 -2px 10px rgba(17,24,39,.06)!important}
+ html body #sh-top .skx-nav [data-sh=area]{padding:14px 6px!important;border-bottom:0!important;border-top:2px solid transparent!important;color:var(--sk-ink2)!important}
+ html body #sh-top .skx-nav [data-sh=area].on{border-top-color:var(--sk-navy)!important;color:var(--sk-ink)!important}}
+/* ONE action button */
+.skx-btn,html body .skx-btn,html body #sh-page .st-acts .shb.alt.skx-btn,html body #sh-page .skx-btn{background:#fff!important;color:var(--sk-ink)!important;border:1px solid var(--sk-line)!important;border-radius:8px!important;box-shadow:none!important;min-height:36px!important;height:auto!important;padding:7px 14px!important;font:600 14px/1.2 system-ui,'Segoe UI',sans-serif!important;text-decoration:none!important;display:inline-flex!important;align-items:center;gap:8px;cursor:pointer;animation:none!important;width:auto}
+.skx-btn:hover,html body .skx-btn:hover{background:#F3F4F6!important}
+/* pills: a choice you pick */
+.skx-pill{background:#fff!important;color:var(--sk-ink)!important;border:1px solid var(--sk-line)!important;border-radius:999px!important;box-shadow:none!important;min-height:32px!important;padding:5px 14px!important;font:600 13px/1.2 system-ui,'Segoe UI',sans-serif!important}
+.skx-pill.on,.skx-pill[aria-pressed=true]{background:var(--sk-navy)!important;border-color:var(--sk-navy)!important;color:#fff!important}
+/* circle icon buttons */
+.skx-circ{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;border:1px solid var(--sk-line)!important;background:#fff!important;color:var(--sk-ink)!important;display:inline-grid!important;place-items:center;box-shadow:none!important}
+/* square status tags: information only */
+.skx-red::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#D92D20;margin-right:6px;vertical-align:1px}
+.skx-tag{display:inline-block;padding:2px 8px;border-radius:4px;font:600 12px/1.5 system-ui,'Segoe UI',sans-serif;letter-spacing:.01em;border:0;box-shadow:none;vertical-align:middle;white-space:nowrap}
+${Object.keys(C).map(k=>`.skx-${k}{background:${C[k][0]}!important;color:${C[k][1]}!important}`).join('')}
+/* cards */
+.td-card,#sh-needs,.td-num,#sh-find,.sh-tlist{background:#fff!important;border:1px solid var(--sk-line2)!important;border-radius:10px!important;box-shadow:none!important}
+.td-num{border-left-width:4px!important}
+.skx-n-blue{border-left-color:${C.blue[1]}!important}.skx-n-green{border-left-color:${C.green[1]}!important}.skx-n-gray{border-left-color:#9CA3AF!important}
+#sh-needs .nd{border:0!important;box-shadow:none!important;background:none!important}
+.td-row{border-bottom:1px solid var(--sk-line2)!important}
+.td-row .nmb{text-decoration:none!important;color:var(--sk-ink)!important;font-weight:700!important;background:none!important;border:0!important;padding:0!important}
+.td-row .td-dot{visibility:hidden!important}
+.sh-tlist>button{border-bottom:1px solid var(--sk-line2)!important;background:#fff!important;border-radius:0!important;box-shadow:none!important}
+.sh-tlist>button:hover{background:#F3F4F6!important}
+.sh-tlist>button i{display:none!important}
+h1,h2,h3{color:var(--sk-ink)!important}
+html,body,.wrap,main{background:var(--sk-bg)!important}
+#sh-find,html body.sh-on #sh-find #slBar{border:1px solid var(--sk-line2)!important;box-shadow:none!important;outline:0!important}body.sh-on #sh-find #slBar{border-radius:10px!important;background:#fff!important}#sh-find *{color:var(--sk-ink)!important}
+#sh-needs .nd>i{display:none!important}
+#sh-needs .nm{text-decoration:none!important}
+/* the home's three start buttons: the same action button, a little larger */
+html body #sh-page .skx-btn.skx-big,.skx-big{min-height:52px!important;font-size:15px!important;justify-content:flex-start!important;padding:10px 16px!important}
+.skx-big *{background:none!important;color:inherit!important;box-shadow:none!important}
+/* color key */
+#skx-key{position:fixed;top:56px;right:16px;z-index:99999;width:340px;background:#fff;border:1px solid var(--sk-line);border-radius:10px;box-shadow:0 12px 30px rgba(17,24,39,.14);padding:14px 16px;font:14px/1.4 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
+#skx-key h4{margin:0 0 10px;font-size:15px}#skx-key div{display:flex;align-items:center;gap:10px;margin:6px 0}#skx-key .skx-tag{min-width:112px;text-align:center}#skx-key .skx-ex .skx-tag{min-width:0}#skx-key .skx-ex .skx-tag{min-width:0}
+`; document.head.appendChild(s); }
+const NOEMOJI=true;   /* Moshe 2026-11-30: the Head of School may want the emojis back. Set this to false and the staff pages keep every emoji (top bar, buttons, headings). */
+const strip=t=>!NOEMOJI?String(t).trim():String(t).replace(/^[\s←-⯿☀-➿️‍\u{1F000}-\u{1FAFF}▶]+/u,'').replace(/[\s→›]+$/u,'').trim();
+const words=b=>{ if(b.dataset.skx) return; b.dataset.skx=1; [...b.childNodes].forEach(n=>{ if(n.nodeType===3) n.textContent=strip(n.textContent)?' '+strip(n.textContent):''; else if(n.tagName==='I'&&/^[^A-Za-z]*$/.test(n.textContent)) n.remove(); }); };
+/* top bar: tab words only, Color key next to Sign out */
+{ const a=document.querySelector('#sh-top [data-sh=area]'); if(a&&a.parentElement) a.parentElement.classList.add('skx-nav'); }
+document.querySelectorAll('#sh-top [data-sh=area]').forEach(b=>{ if(!b.dataset.skx){ b.dataset.skx=1; b.textContent=strip(b.textContent); } });
+const out=document.querySelector('#sh-top [data-sh=out]'); if(out){ out.classList.add('skx-btn'); if(!document.getElementById('skx-keyb')){ const k=document.createElement('button'); k.id='skx-keyb'; k.type='button'; k.className='skx-btn'; k.textContent='Color key'; k.style.marginRight='8px'; out.parentNode.insertBefore(k,out); } }
+/* action buttons */
+document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle]').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib]').forEach(b=>{ if(!b.closest('.st-acts')) b.classList.add('skx-big'); });
+document.querySelectorAll('#td-class .td-row button:not(.nmb)').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
+/* names in "Needs me today" become small buttons */
+document.querySelectorAll('#sh-needs .nm').forEach(b=>{ b.classList.add('skx-btn'); b.style.cssText='min-height:28px!important;padding:3px 10px!important;margin:4px 6px 0 0'; });
+document.querySelectorAll('#sh-needs small').forEach(s=>{ [...s.childNodes].forEach(n=>{ if(n.nodeType===3&&/^,\s*$/.test(n.textContent)) n.textContent=''; }); });
+document.querySelectorAll('#sh-needs .nd').forEach(n=>{ const b=n.querySelector('span>b'); if(b&&!b.dataset.skx&&/not worked today/.test(b.textContent)){ b.dataset.skx=1; b.insertAdjacentHTML('beforebegin','<span class="skx-tag skx-gray" style="margin-right:8px">Not started</span>'); } });
+/* pills */
+document.querySelectorAll('.chip').forEach(b=>b.classList.add('skx-pill'));
+document.querySelectorAll('select.grp').forEach(s=>{ s.style.cssText='border:1px solid #D5DAE1;border-radius:8px;min-height:36px;padding:6px 10px;font:600 14px system-ui;background:#fff;color:#111827'; });
+/* status tags in the class list */
+const ST={'needs you':['red','Needs help'],'working now':['blue','Working now'],'worked today':['green','Done today'],'not started':['gray','Not started']};
+document.querySelectorAll('#td-class .td-row small').forEach(s=>{ if(s.dataset.skx) return; s.dataset.skx=1; const t=s.textContent, k=Object.keys(ST).find(x=>t.indexOf(x)===0); if(!k) return; const rest=t.slice(k.length); s.innerHTML='<span class="skx-tag skx-'+ST[k][0]+'">'+ST[k][1]+'</span>'+(rest?'<span style="color:#6B7280;margin-left:6px">'+rest.replace(/^ · /,'')+'</span>':''); s.style.display='block'; s.style.marginTop='4px'; });
+document.querySelectorAll('.td-row .td-stat').forEach(s=>{ if(/No answers yet/.test(s.textContent)) s.style.color='#9CA3AF'; });
+/* the number boxes: a color bar in the key's colors */
+const NB=['blue','green','gray','green','blue']; document.querySelectorAll('.td-nums .td-num').forEach((n,i)=>n.classList.add('skx-n-'+NB[i]));
+/* the tool list rows: words only, the whole row is the button */
+document.querySelectorAll('.sh-tlist>button').forEach(b=>{ const em=b.querySelector('em'); if(em) em.style.cssText='color:#9CA3AF;font-style:normal;font-size:18px'; });
+/* headings without emojis */
+document.querySelectorAll('h1,h2,h3').forEach(h=>{ if(h.dataset.skx) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); });
+/* color key panel (shown in the picture when SKX_KEY is set) */
+if(window.__SKX_KEY&&!document.getElementById('skx-key')){ const p=document.createElement('div'); p.id='skx-key';
+ p.innerHTML='<button type="button" class="skx-circ" data-skx="keyx" aria-label="Close the color key" style="position:absolute;top:10px;right:10px">✕</button><h4>Color key</h4>'+[['red','Needs help','stuck, or needs you now'],['yellow','Waiting on you','work to check, a note to answer'],['green','Done','finished, mastered, on track'],['blue','In progress','working now, counts'],['gray','Not started','not started, or off'],['pink','Math','the subject'],['violet','Level','Level 4']].map(r=>'<div><span class="skx-tag skx-'+r[0]+'">'+r[1]+'</span><span style="color:#4B5563">'+r[2]+'</span></div>').join('')+'<div class="skx-ex" style="display:block;border-top:1px solid #E6E9EE;margin-top:10px;padding-top:10px"><small style="display:block;color:#6B7280;margin-bottom:6px">Example row</small><b style="font-size:13px;margin-right:6px">Made-up Avi</b><span class="skx-tag skx-red">Needs help</span> <span class="skx-tag skx-pink">Math</span> <span class="skx-tag skx-violet">Level 4</span></div>'; document.body.appendChild(p); }
+}catch(e){} }
+var busy=false; function soon(){ if(busy) return; busy=true; requestAnimationFrame(function(){ busy=false; pass(); }); }
+try{ new MutationObserver(soon).observe(document.body,{childList:true,subtree:true}); }catch(e){ setInterval(pass,800); }
+document.addEventListener('click',function(e){ var t=e.target;
+ if(t.closest&&t.closest('#skx-keyb')){ e.preventDefault(); window.__SKX_KEY=!document.getElementById('skx-key'); var k=document.getElementById('skx-key'); if(k) k.remove(); soon(); return; }
+ if(t.closest&&t.closest('[data-skx="keyx"]')){ window.__SKX_KEY=false; var k2=document.getElementById('skx-key'); if(k2) k2.remove(); return; }
+ if(window.__SKX_KEY&&!(t.closest&&t.closest('#skx-key'))){ window.__SKX_KEY=false; var k3=document.getElementById('skx-key'); if(k3) k3.remove(); } },true);
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.getElementById('skx-key')){ window.__SKX_KEY=false; document.getElementById('skx-key').remove(); } });
+soon();
+})();
 </script>
