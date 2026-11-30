@@ -22,3 +22,12 @@
 - Bored-boy test: every opening was "[boy] writes ..."; silly-fact extras (bees have six legs, kitchens have stoves); names and challah again. Fixed: new openings, plain off-topic extras, new names, the zoo instead of the bakery, a first-lines map instead of a dictation.
 - Kept: the honeybee question hook appears once in .01 (the test counts check answers never taught); sort, evidence and write appear in all three (planned away in batches 2-3).
 - Next: batch 2 (.04 strong finish, .05 story mountain, .06 TREE) and batch 3 (.07 same and different, .08 two texts, .09 revise).
+
+## Batch 2
+| | .04 Strong finish | .05 Story mountain | .06 TREE |
+|---|---|---|---|
+| Style / setting | levels: Pinchas's piece on lighting the menorah at the old-age home | story: two boys caught in a storm on the trail; Moshe's Simchas Torah story | case: the class paper asks "Should backpacks be lighter?" |
+| Hook (no buttons) | riddle | mystery | puzzle |
+| Learn | order: build the ending (photo) · findall: the lines that belong in an ending | mountain picture · tiles: a rising event for a flat plan | tiles: the Topic line (photo) · evidence: the fact from the article |
+| Try it | storymap: restate / sum up / final thought (why) · evidence: the ending that makes a mistake (why) · write a final thought (last) | organizer mountain (why) · write a rising event · evidence: the plan that skips the climb (why) | storymap TREE (why) · write the Explain line · findall: reasons from the text (why) |
+| Real making | storymap, write | organizer, write | storymap, write |
