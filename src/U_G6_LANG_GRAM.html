@@ -32,10 +32,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: '*Teach it back*: tell a friend the cover-up test.',
         m: { type: 'tiles', w: ['Hide the other name', 'Read the pronoun alone', 'Does it sound right?'], hi: [0] },
         act: { type: 'write', q: 'Your friend wrote "Dov and me ate." Teach him the cover-up test.', what: 'sentence', sentence: false,
-          keys: [{ w: ['hide', 'cover', 'take', 'remove', 'drop', 'alone', 'sound', 'sounds', 'read', 'say', 'without', 'out', 'leave', 'only'], neg: false, tip: 'Tell the test in your own words.' }],
+          keys: [{ w: ['hide', 'cover', 'take', 'remove', 'drop', 'without', 'leave', 'cross'], neg: false, tip: 'Say what to do with the other name first.' }, { w: ['alone', 'sound', 'sounds', 'right', 'wrong', 'listen', 'hear', 'check'], neg: false, tip: 'Then say what to check: does it sound right alone?' }],
           caps: false, min: 4, max: 30, model: 'Hide Dov and read it alone: me ate sounds wrong, so use I.',
           say: 'Write the test for a friend in your own words.',
-          how: ['Say what to do first, then what to check.', 'Like this: "Read it aloud and listen."'] } }
+          how: ['First: what do you do with the other name?', 'Then: what do you listen for? Like this: "Hide Avi: me went sounds wrong."'] } }
     ],
     play: [
       { type: 'sort', q: 'Gavriel\'s notes for his next letter. Can a reader tell who each pronoun means?', bins: ['Clear', 'Unclear: who?'],
@@ -49,10 +49,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write the line again so we know whose hat it is.',
         how: ['Swap his for a name: Shimon\'s or Ari\'s.', 'Like this: "Avi lent Dov his pen" becomes "Avi lent Dov Avi\'s pen", or "his own pen".'] },
       { type: 'edit', q: 'Gavriel\'s letter to Zeidy has three pronoun mistakes. Fix them.',
-        t: 'Dear Zeidy, Moshe and me loved the trip. You took Moshe and I to the lake. Moshe watched Abba while he caught a fish. Abba was proud!',
+        t: 'Dear Zeidy, Moshe and me loved the trip. You took Moshe and I to the lake. Moshe watched Abba while he caught a fish. Abba held it up!',
         fix: [{ at: 'me', to: 'I', o: ['myself', 'us'], why: 'Hide Moshe: I loved the trip.' },
           { at: 'I', to: 'me', o: ['myself', 'he'], why: 'Hide Moshe: you took me.' },
-          { at: 'he', to: 'Abba', o: ['him', 'they'], why: 'He could mean Moshe or Abba. Abba caught it.' }],
+          { at: 'he', to: 'Abba', o: ['him', 'they'], why: 'He could mean Moshe or Abba. Abba held up the fish.' }],
         say: 'Find each pronoun mistake in the letter. Pick the fix.',
         how: ['Use the cover-up test on each I and me.', 'For he: count who it could mean. Two? Use a name.'] }
     ],
@@ -128,10 +128,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Every and each mean one at a time.', 'Like this: "Each rebbi read his list."'] } },
       { t: '*Teach it back*: pick one person, then stay in it.',
         act: { type: 'write', q: 'Your friend wrote "If a boy is hungry, you eat." Teach him how to fix it.', what: 'sentence', sentence: false,
-          keys: [{ w: ['same', 'stay', 'one', 'switch', 'switches', 'shift', 'shifts', 'he', 'change', 'match', 'keep', 'third'], neg: false, tip: 'Tell the test in your own words.' }],
+          keys: [{ w: ['same', 'stay', 'one', 'switch', 'switches', 'shift', 'shifts', 'change', 'match', 'keep', 'fix'], neg: false, tip: 'Say what must stay the same.' }, { w: ['he', 'him', 'his', 'third', 'boy'], neg: false, tip: 'Say which word fits a boy.' }],
+          traps: [{ w: ['to you', 'use you', 'with you'], tip: 'The sentence starts with a boy. You is a switch.' }],
           caps: false, min: 4, max: 30, model: 'It starts with a boy, so stay in third person: he eats.',
           say: 'Write the test for a friend in your own words.',
-          how: ['Say what to do first, then what to check.', 'Like this: "Read it aloud and listen."'] } }
+          how: ['First: who does the sentence start with?', 'Then: which word stays with him? Like this: "A boy who is tired should rest: he rests."'] } }
     ],
     play: [
       { type: 'edit', q: 'Fix the guide for new boys: four shifts.',
@@ -149,9 +150,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write a rule for every boy, staying in one person.',
         how: ['Every boy is one boy: he, his.', 'Like this: "Every boy hangs up his coat."'] },
       { type: 'evidence', q: 'Yaakov added four rules to the guide. Only one shifts person. Find it.',
-        p: ['Every boy brings his own siddur.', 'Each boy hangs his coat on a hook.', 'If a boy needs a pencil, we lend him one.', 'A boy who finishes early may read.'], a: 2,
+        p: ['Every boy brings his own siddur.', 'Each boy hangs his coat on a hook.', 'If a boy needs a pencil, you raise your hand.', 'A boy who finishes early may read.'], a: 2,
         say: 'Tap the rule that shifts person.',
-        how: ['Who does each rule start with? Who does it end with?', 'Like this: "If a boy is cold, I give him a coat" switches to I.'] }
+        how: ['Who does each rule start with? Who does it end with?', 'Like this: "If a boy is cold, you wear a coat" switches to you.'] }
     ],
     done: 'Pick one person at the start of a guide, and stay there.'
   });
