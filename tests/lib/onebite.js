@@ -171,6 +171,17 @@ function obkStep(wrong) {
     case 'coins': { const V = { p: 1, n: 5, d: 10, q: 25, D: 100 }, sum = s.bag.reduce((a, k) => a + V[k], 0), K = (d.coins || (d.total >= 100 ? ['D', 'q', 'd', 'n', 'p'] : ['q', 'd', 'n', 'p'])).slice().sort((a, b) => V[b] - V[a]);
       if (w && s.bag.length && sum !== d.total) return check();
       if (sum > d.total) return tap('rm', s.bag.length - 1); if (sum === d.total) return check(); const k = K.find(x => V[x] <= d.total - sum); if (!k) return 'no coin fits the amount left'; return tap('add', k); }
+    /* share (src/CoreKitActs.html, KIT-WISHLIST line 25): One to each for a place that goes around, Trade one that cannot, Check; then type each share
+       and what is left. The wrong try: one piece to the first box only, then Check (the shares are not equal); then Start over */
+    case 'share': { const both = (d.ask || 'both') === 'both';
+      if (s.phase === 'ask') { const q = String(Math.floor(d.n / d.groups)), r = String(d.n % d.groups), typeIn = (f, want) => { if (s.cur !== f) return tap('fld', f); const v = s.ty[f]; if (v && want.indexOf(v) !== 0) return tap('key', 'del'); return tap('key', want.charAt(v.length)); };
+        if (s.ty.e !== q) return typeIn('e', q); if (both && s.ty.l !== r) return typeIn('l', r); return check(); }
+      const given = s.g.some(x => x.h + x.t + x.o > 0), top = ['h', 't', 'o'].find(p => s.tb[p] > 0);
+      if (w && top) { if (!given) { if (s.sel !== top) return tap('pile', top); return tap('grp', 0); } return check(); }
+      const val = x => x.h * 100 + x.t * 10 + x.o; if (!s.g.every(x => val(x) === val(s.g[0]))) return tap('clear');
+      s.dt = 0;   /* the kind takes a second tap on the same button within 300 ms as a double tap; a boy pauses between rounds, this bot does not */
+      for (const p of ['h', 't', 'o']) { if (!s.tb[p]) continue; if (s.tb[p] >= d.groups) return tap('deal', p); if (p !== 'o') return tap('trade', p); }
+      return check(); }
     /* numberline (src/CoreKitActs.html, KIT-WISHLIST line 21): cut with − and +, move each point with the arrows, Check; then the sign or the nearer end. A wrong try is one mark off */
     case 'numberline': { const N = OBK.types.numberline, g = N.goal(d), n = N.n(d);
       if (s.phase === 'cut') { const want = N.parts(d); if (s.parts !== want) return tap('cut', s.parts < want ? 1 : -1); return check(); }
