@@ -1,0 +1,65 @@
+<script>
+/* U_G4_MATH_NUM.html: Grade 4 factors, multiples and primes, MATH.NUM.L05 (Round 2). Built by https://claude.ai/code/session_01RanvknxBnrnvbpAwiQmi3J. Plan: docs/lesson-redesign/plans/G4-MATH.NUM.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath2.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions (none needed: the generator in
+     packs/MathMore.html writes its own for every branch).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+
+  L('MATH.NUM.L05.01', {
+    band: 'E45', style: 'build', pic: '🪑',
+    today: 'Find factors and multiples, then spot the primes',
+    why: 'Setting up for a kiddush? Factors tell you every way to make equal rows.',
+    hook: { kind: 'puzzle', pic: '🪑', m: { type: 'emoji', e: '🪑', n: 13 },
+      t: 'Yehuda\'s bar mitzvah kiddush! Shalom sets up *13 chairs*. He wants 2 or more rows, all equal. Each row needs 2 or more chairs.',
+      q: 'Can Shalom do it with 13 chairs?',
+      pay: 'No! Only *one long row* works. So 13 is *prime*.' },
+    learn: [
+      { t: 'The rows and the chairs in a row are *factors*.',
+        act: { type: 'area', w: 4, h: 3, unit: 'chairs', ask: 'multiply', askq: 'Which fact shows the rows of chairs?',
+          say: 'Set 12 chairs in 3 rows.',
+          how: ['Tap each empty spot to put a chair.', 'Count the rows. Count the chairs in one row.', 'Multiply the rows by the chairs in one row.'] } },
+      { t: 'Ari sets *30 rugelach* on trays. Each pair of *factors* makes 30.',
+        act: { type: 'organizer', shape: 'web', center: '30 rugelach', hub: 'All the rugelach', slots: ['Factor pair', 'Factor pair', 'Factor pair', 'Factor pair'], cards: ['1 × 30', '2 × 15', '3 × 10', '5 × 6'], extra: ['4 × 8', '7 × 4'],
+          tell: { '4 × 8': '4 × 8 is 32. 30 ÷ 4 leaves 2 over.', '7 × 4': '7 × 4 is 28, not 30.' },
+          say: 'Put every way to set 30 rugelach in the boxes.',
+          how: ['Start with 1 tray, then 2, 3, 4 and on.', 'Divide 30 by the trays. None left over? It is a pair.', 'When the pairs flip around, stop.'] } },
+      { t: '*Prime*: exactly 2 factors. *Composite*: more than 2. 1 has one factor. It is neither.',
+        m: { type: 'organizer', shape: 'compare', cols: ['13 chairs', '12 chairs'], rows: ['Ways to make rows', 'Factors', 'So it is'],
+          cards: ['1 × 13', '1 × 12, 2 × 6, 3 × 4', '1, 13', '1, 2, 3, 4, 6, 12', 'prime', 'composite'] } },
+      { who: { q: 'Is *21* a prime number?', o: [['Mendy', 'Yes: 21 is odd'], ['Nissim', 'No: 3 rows of 7']], a: 1,
+        why: '*3 × 7* is 21. Odd does not mean *prime*.' } },
+      { t: 'Cups come in packs of 6. Count by 6s: *multiples*!', m: { type: 'emoji', e: '🥤', n: 18, group: 6, rows: true },
+        act: { type: 'findall', grid: ['6', '9', '12', '14', '18', '20', '24', '27', '30', '32', '36', '40'], find: ['6', '12', '18', '24', '30', '36'], findSay: 'multiple of 6',
+          say: 'Tap every *multiple* of 6: whole packs of cups.',
+          how: ['Skip count by 6 out loud.', 'Each number you say is a multiple.', 'A number you never say is not a multiple.'] } } ],
+    play: [
+      { type: 'tiles', q: 'Zaidy brings 16 cupcakes. He wants equal rows on the tray.', m: { type: 'emoji', e: '🧁', n: 16, group: 8, rows: true }, w: ['1', '2', '4', '8', '16'], extra: ['3', '6'],
+        say: 'Build every factor of 16, smallest first.',
+        how: ['Pair them up: 1 row of 16 first.', 'Try 2, 3, 4 and on. None left over?', 'Stop when a pair repeats.'],
+        why: { q: 'Why is 4 in the list only once?', o: ['4 × 4 uses the same 4 twice', '4 is not a factor of 16', 'Big numbers come once'], a: '4 × 4 uses the same 4 twice' } },
+      { type: 'sort', q: 'Count the factors of each number.', bins: ['Prime', 'Composite', 'Neither'], cards: [['2', 0], ['14', 1], ['1', 2], ['17', 0], ['25', 1], ['31', 0]],
+        say: 'Sort each number: prime, composite or neither.',
+        how: ['List its factors. Exactly 2 is prime. More is composite.', '1 has only one factor: neither.', 'Try 2, 3, 5 and 7 to find more factors.'],
+        why: { q: 'Why is 2 a prime number?', o: ['Its only factors are 1 and 2', 'All small numbers are prime', 'It is less than 10'], a: 'Its only factors are 1 and 2' } },
+      { type: 'write', q: 'Yehuda got 51 new seforim. He says equal shelves will not work. So 51 is prime.',
+        keys: [{ w: ['3', '17'], neg: false, tip: 'Try 3 shelves. How many seforim on each?' }, { w: ['rows', 'row', 'shelves', 'shelf', 'composite', 'factor', 'factors', 'times', 'divided', 'none', 'equal', 'wrong', 'not right', 'not prime'], neg: false, tip: 'Tell Yehuda about the shelves you found.' }],
+        traps: [{ w: ['he is right', 'yehuda is right', 'you are right', 'agree'], tip: 'Look again: 3 shelves of 17 is 51. Can 51 be prime?' },
+          { w: ['is prime', 'leaves 1'], soft: true, tip: 'Look again: 3 shelves of 17 is 51. Tell Yehuda if 51 is prime.' }],
+        min: 5, max: 20, model: '51 seforim fit on 3 shelves of 17, so 51 is composite.',
+        say: 'Write what you tell Yehuda about 51 seforim.',
+        how: ['Divide 51 by 2. Then divide it by 3.', 'Does one leave nothing over?', 'Tell Yehuda the shelves you found.'] },
+      { type: 'barmodel', story: 'Eli has 91 cups of grape juice. 2, 3 or 5 trays leave cups over. He tries 7 equal trays.',
+        shape: 'times', vals: { big: 91, times: 7 }, ask: 'small', unit: 'cups',
+        say: 'Build the bar model for 91 cups on 7 equal trays.',
+        how: ['All 91 cups are the whole bar.', 'There are 7 equal trays.', 'How many cups fill one tray?'],
+        why: { q: 'Why is 91 not prime?', o: ['7 × 13 is 91, so it has more factors', '91 is bigger than 50', 'It ends in a 1'], a: '7 × 13 is 91, so it has more factors' } } ],
+    done: 'Fun fact: *2* is the only even prime number.'
+  });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
