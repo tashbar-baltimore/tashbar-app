@@ -62,19 +62,19 @@ how:['Know your facts up to 10 × 10.','Use a fact you know: 7 × 8 is 7 × 4 do
 gen(){ const a=RI(2,10), b=RI(2,10), k=RI(0,2);
 if(k===0) return N(`${a} ${X} ${b} = ?`, a*b, `Use a fact you know: ${a} ${X} ${b-1} = ${a*(b-1)}. Add one more ${a}.`);
 if(k===1) return MX(`Which is ${a} ${X} ${b}?`, nw(a*b,[a*b+a,a*b-a,a+b,(a+1)*b]), `Count by ${a}s, ${b} times. Or use ${a} ${X} ${b-1} = ${a*(b-1)} and add ${a}.`);
-const x=nm(); return N(`${x} lines up his chumashim in ${a} rows with ${b} in each row. How many chumashim?`, a*b, `${a} rows of ${b}: that is ${a} ${X} ${b}.`, a<=5?{pic:rows('\u{1F4D7}',a,b)}:{}); }},
+const x=nm(); return N(`${x} lines up his chumashim in ${a} rows with ${b} in each row. How many chumashim?`, a*b, `${a} rows of ${b}: that is ${a} ${X} ${b}.`, a*b<=60?{pic:rows('\u{1F4D7}',a,b)}:{}); }},
 'MATH.OPS.L04.07':{name:'Fair Shares',
 how:['Sharing: 12 cookies shared by 3 boys. Deal them out: each boy gets 4.','Grouping: 12 cookies, 3 in each bag. How many bags? 4 bags.','Both are 12 ÷ 3 = 4.'],
 gen(){ const d=RI(2,6), q=RI(2,8), t=d*q, k=RI(0,2);
-if(k===0) return N(`${t} cookies are shared equally by ${d} boys. How many cookies does each boy get?`, q, `Deal the cookies out one at a time to each of the ${d} boys until they are all gone. Or think: ${d} ${X} ? = ${t}.`, t<=20?{pic:rep('\u{1F36A}',t)}:{});
-if(k===1) return N(`${nm()} puts ${t} seforim on shelves, ${q} on each shelf. How many shelves does he fill?`, d, `Make groups of ${q} until all ${t} are used. Or think: ? ${X} ${q} = ${t}.`);
+if(k===0) return N(`${t} cookies are shared equally by ${d} boys. How many cookies does each boy get?`, q, `Deal the cookies out one at a time to each of the ${d} boys until they are all gone. Or think: ${d} ${X} ? = ${t}.`, {pic:rep('\u{1F36A}',t)});
+if(k===1) return N(`${nm()} puts ${t} seforim on shelves, ${q} on each shelf. How many shelves does he fill?`, d, `Make groups of ${q} until all ${t} are used. Or think: ? ${X} ${q} = ${t}.`, {pic:rep('\u{1F4D8}',t)});
 return N(`${t} ${D} ${d} = ?`, q, `Share ${t} into ${d} equal groups. Think: ${d} ${X} what = ${t}?`); }},
 'MATH.OPS.L04.02':{name:'Missing Factor',
 how:['Division asks a times question backwards.','24 ÷ 6 = ? means 6 × ? = 24.','6 × 4 = 24, so 24 ÷ 6 = 4.'],
 gen(){ const a=RI(2,10), b=RI(1,10), k=RI(0,2);
 if(k===0) return N(`${a} ${X} ? = ${a*b}`, b, `Count by ${a}s up to ${a*b}. How many jumps?`);
 if(k===1) return N(`${a*b} ${D} ${a} = ?`, b, `Think: ${a} ${X} what = ${a*b}?`);
-return MX(`Which times fact helps you solve ${a*b} ${D} ${a}?`, op(`${a} ${X} ${b} = ${a*b}`,[`${a} + ${a*b-a} = ${a*b}`,`${a} ${X} ${b+1} = ${a*(b+1)}`]), `Division undoes times. Find ${a} ${X} ? = ${a*b}.`); }},
+return MX(`Which times fact helps you solve ${a*b} ${D} ${a}?`, op(`${a} ${X} ${b} = ${a*b}`,[`${a} + ${b} = ${a+b}`,`${a*b} ${S} ${a} = ${a*b-a}`,`${a} ${X} ${a} = ${a*a}`]), `Division undoes times. Find the fact that has ${a} and ${a*b} in it.`); }},
 'MATH.OPS.L04.08':{name:'Tens Times',
 how:['3 × 40 means 3 groups of 4 tens.','3 × 4 tens = 12 tens = 120.','Do the small fact, then put a 0 on the end.'],
 gen(){ const a=RI(2,9), t=RI(1,9)*10, k=RI(0,2);
