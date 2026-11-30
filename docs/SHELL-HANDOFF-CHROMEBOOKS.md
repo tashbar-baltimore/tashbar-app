@@ -18,7 +18,7 @@
      | Frames a second | 14 | 36 |
      | Running animations | 29 | 9 |
   2. **Words that read:** bigger words on a soft light reading band, and a solid gold main button.
-  3. **Updates:** `web/deploy.py` serves `/` with `no-cache`. It was `max-age=3600`, so Chromebooks kept the old page for up to an hour.
+  3. **Updates:** `/` (what boys open) was served with `max-age=3600`, so Chromebooks kept the old page for up to an hour. The publish script that is really used is `web/deploy_add.py`, which keeps the live header config; it now adds `no-cache` for `/` and `/staff/` (the #807 change to `web/deploy.py` alone did nothing). Check with `curl -sI https://tashbar-learning-live.web.app/ | grep -i cache-control`.
   4. **Quick lane:** a pull request that changes only `web/`, `tools/`, `docs/` or `art/` runs `LANE=quick` (about 5 minutes) instead of the whole kit.
 - If #807 has not merged when you start, check it first: `mcp__github__pull_request_read get_check_runs`, pull request 807.
 
