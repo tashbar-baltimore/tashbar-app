@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1650">
+<title>Keser · House Points</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="academy.css">
+<style>
+/* THE CLASSROOM BOARD (M. Heinemann 2026-11-30): a big House Points screen for the classroom smartboard.
+   Only the three houses and their points, a crown on the house in the lead. No names, no girl's gems, no sign-in.
+   It asks the server again every minute, so the class watches it grow. Open it at /board.html and tap the full-screen button. */
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; overflow:hidden; color:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--keser); }
+main{ position:relative; z-index:1; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(10px,2.4vh,26px); padding:clamp(60px,13vh,140px) 16px 20px; text-align:center; }
+.logo{ width:clamp(120px,14vw,220px); filter:drop-shadow(0 8px 20px rgba(0,0,0,.5)); }
+h1{ margin:0; font-size:clamp(36px,6vw,84px); line-height:1; }
+.sub{ margin:0; color:rgba(255,255,255,.8); font-size:clamp(15px,1.8vw,24px); }
+.houses{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,2.4vw,40px); width:min(1100px,100%); align-items:end; margin-top:clamp(30px,6vh,70px); }
+.house{ position:relative; border-radius:clamp(16px,2vw,28px); padding:clamp(8px,1.2vw,18px); background:var(--c); box-shadow:inset 0 0 0 2px rgba(246,227,176,.6), 0 20px 50px rgba(0,0,0,.45); transition:transform .6s ease; }
+.house img{ width:100%; height:clamp(110px,34vh,460px); object-fit:cover; object-position:center 30%; border-radius:clamp(10px,1.2vw,18px); display:block; box-shadow:0 8px 20px rgba(0,0,0,.4); }
+.house b{ display:block; margin-top:clamp(6px,1.2vh,14px); font:800 clamp(40px,7vw,110px)/1 var(--serif); color:var(--gold1); text-shadow:0 0 18px rgba(246,227,176,.5); }
+.house span{ display:block; margin-top:4px; font-size:clamp(14px,1.8vw,26px); font-weight:800; letter-spacing:.04em; }
+.house.lead{ transform:translateY(-14px); box-shadow:0 0 0 4px var(--gold1), 0 0 40px rgba(246,227,176,.6), 0 20px 50px rgba(0,0,0,.45); }
+.house.lead::before{ content:""; position:absolute; left:50%; top:clamp(-56px,-5vw,-30px); width:clamp(50px,6vw,96px); aspect-ratio:4/3; transform:translateX(-50%); background:url(/pics/keser-logo-mark.webp) center/contain no-repeat; filter:drop-shadow(0 0 14px rgba(246,227,176,.95)); animation:bob 2.6s ease-in-out infinite; }
+.house.up b{ animation:pop .9s ease; }
+@keyframes bob{ 50%{ transform:translateX(-50%) translateY(-6px) } }
+@keyframes pop{ 30%{ transform:scale(1.25) } }
+.msg{ min-height:1.2em; margin:0; color:rgba(255,255,255,.7); font-size:clamp(13px,1.4vw,18px); }
+.full{ position:fixed; z-index:5; right:16px; bottom:16px; }
+@media (max-height:900px){ .logo{ display:none } }
+@media (prefers-reduced-motion: reduce){ .house.lead::before,.house.up b{ animation:none } .house{ transition:none } }
+</style>
+</head>
+<body data-academy>
+<main>
+  <img class="logo" src="/pics/keser-logo.webp" alt="Keser Academy for Girls">
+  <h1 class="k-foil">House Points</h1>
+  <p class="sub">Every 1,000 gems wins a point for your house!</p>
+  <div class="houses" id="houses"></div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</main>
+<button class="k-icon full" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<script src="academy.js"></script>
+<script src="sparkle.js"></script>
+<script>
+(function () {
+  var API = window.KESER_API || 'https://api-q26c275eaa-uk.a.run.app';
+  var H = [['torah', 'Keser Torah', '#6E1428', 'keser-keter-torah'], ['malchus', 'Keser Malchus', '#1E3F8F', 'keser-keter-malchut'], ['kehuna', 'Keser Kehuna', '#155E3C', 'keser-keter-kehuna']];
+  var box = document.getElementById('houses'), last = null;
+  box.innerHTML = H.map(function (h) { return '<div class="house" data-h="' + h[0] + '" style="--c:' + h[2] + '"><img src="/pics/' + h[3] + '.webp" alt=""><b>–</b><span>' + h[1] + '</span></div>'; }).join('');
+  function show(pts) { var top = Math.max(pts.torah || 0, pts.malchus || 0, pts.kehuna || 0);
+    H.forEach(function (h) { var el = box.querySelector('[data-h="' + h[0] + '"]'), n = pts[h[0]] || 0;
+      el.querySelector('b').textContent = n.toLocaleString('en-US'); el.classList.toggle('lead', top > 0 && n === top);
+      if (last && n > (last[h[0]] || 0)) { el.classList.remove('up'); void el.offsetWidth; el.classList.add('up'); } });
+    last = pts; }
+  function load() {
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ api: 1, keser: 'houses', args: [] }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || !j.ok) throw new Error(); show(j.result.houses); document.getElementById('msg').textContent = ''; })
+      .catch(function () { document.getElementById('msg').textContent = last ? '' : 'The points will show in a moment.'; });
+  }
+  load(); setInterval(load, 60000);
+  document.getElementById('full').onclick = function () { var d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(function () {}); else if (document.exitFullscreen) document.exitFullscreen().catch(function () {}); };
+  window.KBOARD = { load: load, show: show };
+})();
+</script>
+</body>
+</html>

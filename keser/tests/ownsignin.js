@@ -59,8 +59,9 @@ module.exports = async (browser) => {
       if (steps.length !== 2 || !steps.some(x => x.done) || steps[0].lesson !== 'Shorashim.Group-1-practice') say('her lab work did not reach her records (' + JSON.stringify(steps) + ')');
       if (!/^1[01]$/.test((await pg.textContent('#gemN')).trim())) say('her gem counter does not show the gems she just earned (' + (await pg.textContent('#gemN')) + ')');
       await snap('3-her-world');
-      /* the house points board */
-      await pg.click('#gems'); await pg.waitForFunction(() => document.querySelectorAll('#bHouses .house').length === 3, null, { timeout: 8000 }).catch(() => say('the house points board does not show the three houses'));
+      /* the house points board, from its own House Points button */
+      if (!(await pg.isVisible('#housebtn'))) say('her world has no House Points button');
+      await pg.click('#housebtn'); await pg.waitForFunction(() => document.querySelectorAll('#bHouses .house').length === 3, null, { timeout: 8000 }).catch(() => say('the house points board does not show the three houses'));
       { const b = await pg.evaluate(() => ({ mine: (document.querySelector('#bHouses .house.mine span') || {}).textContent, me: document.getElementById('bMe').textContent, wide: document.documentElement.scrollWidth > innerWidth + 1 }));
         if (b.mine !== 'Keser Malchus' || !/You have 1[01] gems/.test(b.me) || !/more to win a point for Keser Malchus/.test(b.me)) say('the board does not show her house, her gems and how close she is (' + JSON.stringify(b) + ')');
         if (b.wide) say('the house points board is wider than the screen'); }
