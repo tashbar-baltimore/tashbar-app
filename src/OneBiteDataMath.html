@@ -1335,10 +1335,10 @@ B['MATH.MEAS.L04.02']={ band:'B23', pic:'📐', today:'Area by multiplying: leng
     {type:'count', n:15, pic:'🟩', q:'5 long, 3 rows', o:['8','15','20'], say:'5 squares in a row, 3 rows. Count to check.', how:'5 × 3 = 15. Counting gives 15 too.'},
     {type:'hop', start:0, add:28, unit:7, from:0, to:35, q:'7 long, 4 rows', say:'7 long, 4 rows. Hop by 7s, 4 times.', how:'7, 14, 21, 28. Area = 7 × 4 = 28.'}],
   your:[
-    {type:'partition', rows:3, cols:5, ask:'multiply', q:'A beis medrash table: 5 squares long, 3 squares wide.', say:'Cut it into 3 equal rows and 5 equal columns.', how:'Tap a dot on the edge for each line. Make every part the same size. Then multiply rows × columns.'},
-    {type:'tiles', w:['5 ft','×','2 ft','=','10 square feet'], extra:['+','7 square feet'], q:'Table: 5 ft long, 2 ft wide', say:'Build the area of the beis medrash table.', how:'Length × width: 5 × 2 = 10 square feet.'},
-    {type:'sort', bins:['× (area)','+ (a mistake)'], cards:[['9 × 5',0],['9 + 5',1],['6 × 2',0],['6 + 2',1]], mis:true, say:'Mistake Detective! Which ones find the area?', how:'Area = length × width. Adding the sides is the mistake.'},
+    {type:'match', pairs:[['9 long, 5 wide','45'],['6 long, 5 wide','30'],['3 long, 2 wide','6'],['6 long, 2 wide','12']], say:'Length × width. Match each area.', how:'9 × 5 = 45 square units.'},
+    {type:'tiles', w:['1','0'], extra:['7','2'], q:'Table: 5 ft long, 2 ft wide', say:'A beis medrash table. What is its area?', how:'5 × 2 = 10 square feet.'},
     {type:'hop', start:0, add:30, unit:6, from:0, to:36, q:'6 long, 5 rows', say:'6 long, 5 rows. Hop by 6s, 5 times.', how:'6, 12, 18, 24, 30.'},
+    {type:'sort', bins:['× (area)','+ (not area)'], cards:[['9 × 5',0],['9 + 5',1],['6 × 2',0],['6 + 2',1]], say:'Which way finds the area? Sort them.', how:'Area = length × width. Adding gives the wrong answer.'},
     {type:'count', n:20, pic:'🟨', q:'5 long, 4 rows', o:['9','20','25'], say:'5 long and 4 rows. What is the area?', how:'5 × 4 = 20 square units.'}] };
 
 B['MATH.MEAS.L04.03']={ band:'B23', pic:'🧵', today:'Perimeter: the distance all the way around', why:'A fence for the garden? Perimeter tells how much you need.',
