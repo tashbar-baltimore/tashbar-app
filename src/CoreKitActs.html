@@ -29,7 +29,8 @@
              a timeline he builds as he reads: each event onto its card; cards in order with Start, End and "then" arrows; no dates (HoS).
    scene3d   {type:'scene3d', model:'box', l:4, w:3, h:2, task:'faces'|'unfold', glow:'front'}
              {type:'scene3d', model:'volume', l:4, w:3, v:24, task:'make'}   {type:'scene3d', model:'blocks', n:243, start:{h:0,t:0,o:14}, brk:true}
-             the concept comes alive in 3D (KIT-WISHLIST line 4): he turns a real-looking model and works with it. Details at T.scene3d below.
+             {type:'scene3d', model:'cube'|'pyramid'|'cylinder'|'cone'|'sphere', task:'faces'|'vertices'|'unfold'|'explore', parts:{apex:'The *point* is at the top.'}}   (part 2, line 4b)
+             the concept comes alive in 3D (KIT-WISHLIST line 4): he turns and zooms a real-looking model and works with it. Details at T.scene3d below.
    write     {type:'write', q:'Write a headline for this paragraph.', p:['Seeds need water.','Then they sprout.'], keys:[['seed','seeds'],{w:['grow','sprout'], tip:'Tell what the seeds do.'}], min:3, max:10, model:'Seeds sprout when they get water.'}
              he WRITES a short answer (a sentence, a headline, a caption) in a big box. Check looks for each key idea (any one word of each key; need: how
              many keys must be there, default all), the length (min, max words; default 3 to 20), and if asked a capital and end mark (caps:true) or
@@ -601,7 +602,7 @@
   function s3Dims(d, f) { return f === 'top' || f === 'bottom' ? [d.l, d.w] : f === 'front' || f === 'back' ? [d.l, d.h] : [d.w, d.h]; }
   function s3Size(d) { var vw = Math.min(W.innerWidth || 800, 1400), vh = W.innerHeight || 800, w = Math.round(Math.max(260, Math.min(vw - 56, 560)));
     var room = vw < 600 ? (d && d.model === 'blocks' ? 560 : d && d.model === 'volume' ? 520 : 470) : (d && d.model === 'blocks' ? 520 : d && d.model === 'volume' ? 450 : 400);   /* what the screen needs above and under the stage */
-    return { w: w, h: Math.round(Math.max(d && d.model === 'box' ? 262 : 200, Math.min(w * 0.82, vw < 600 ? 300 : 340, vh - room))) }; }   /* the box keeps its faces 44 px even on a short phone (nothing sits under it) */
+    return { w: w, h: Math.round(Math.max(d && (d.model === 'box' || s3IsSol(d)) ? 262 : 200, Math.min(w * 0.82, vw < 600 ? 300 : 340, vh - room))) }; }   /* the box keeps its faces 44 px even on a short phone (nothing sits under it) */
   function s3U(d) { var z = s3Size(d), m = Math.min(z.w, z.h);
     if (d.model === 'box') { if (d.task === 'unfold') return Math.floor(Math.min((z.w - 120) / (d.l + 2 * d.h), z.h * 0.92 / (2 * d.w + 2 * d.h)));
       return Math.floor(m * 0.72 / Math.sqrt(d.l * d.l + d.w * d.w + d.h * d.h)); }
@@ -622,10 +623,19 @@
   var ARL = { l: 'Turn it left', r: 'Turn it right', u: 'Tip the top toward you', d: 'Tip the bottom toward you' };
   function s3Tool(k) { var ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ARW[k] + '"/></svg>';
     var at = 'data-obk="turn" data-k="' + k + '"'; return W.TLK && W.TLK.tool ? W.TLK.tool(ic, ARL[k], at) : '<button type="button" class="obk-btn s3-tool" aria-label="' + ARL[k] + '" ' + at + '>' + ic + '</button>'; }
+  /* zoom (part 2): the + and − tools, a pinch or the mouse wheel; clamped (a model he taps never gets smaller than it starts, so its parts stay 44 px) */
+  var S3_ZI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/>';
+  function s3ZLo(d) { return d.model === 'box' || s3IsSol(d) ? 1 : 0.7; }
+  function s3ZClamp(d, z) { return Math.round(Math.max(s3ZLo(d), Math.min(1.8, z)) * 100) / 100; }
+  function s3Zm(s) { var z = s.zoom || 1; return 'scale3d(' + z + ',' + z + ',' + z + ')'; }
+  function s3ZTool(d, s, k) { var ic = S3_ZI + (k === 'in' ? '<path d="M10.5 7.5v6"/>' : '') + '</svg>', z = s.zoom || 1, off = k === 'in' ? z >= 1.8 : z <= s3ZLo(d);
+    var at = 'data-obk="zoom" data-k="' + k + '"' + (off ? ' disabled' : ''), lab = k === 'in' ? 'Zoom in' : 'Zoom out';
+    return W.TLK && W.TLK.tool ? W.TLK.tool(ic, lab, at) : '<button type="button" class="obk-btn s3-tool" aria-label="' + lab + '" ' + at + '>' + ic + '</button>'; }
   function s3Stage(d, s, inner, label, c, acts, guide) { var z = s3Size(d), fk = s.fitK || 1;
-    return '<div class="s3" style="--u:' + s3U(d) + 'px"><div class="s3-stage" data-s3-stage data-h="' + z.h + '" style="width:' + z.w + 'px;height:' + Math.round(z.h * fk) + 'px" role="group" aria-label="' + E(label) + '. Turn it with the arrows, or drag it.">' +
-      '<div class="s3-fit" style="transform:scale(' + fk + ')"><div class="s3-cam"' + s3Tf(s, 'cam', s3Cam(s)) + '>' + inner + '</div></div>' +
-      ['l', 'u', 'd', 'r'].map(function (k) { return '<span class="s3-turn s3-t' + k + '">' + s3Tool(k) + '</span>'; }).join('') + (acts || '') + '</div>' +
+    return '<div class="s3" style="--u:' + s3U(d) + 'px"><div class="s3-stage" data-s3-stage data-h="' + z.h + '" style="width:' + z.w + 'px;height:' + Math.round(z.h * fk) + 'px" role="group" aria-label="' + E(label) + '. Turn it with the arrows, or drag it. Zoom with plus and minus.">' +
+      '<div class="s3-fit" style="transform:scale(' + fk + ')"><div class="s3-zoom"' + s3Tf(s, 'zoom', s3Zm(s)) + '><div class="s3-cam"' + s3Tf(s, 'cam', s3Cam(s)) + '>' + inner + '</div></div></div>' +
+      ['l', 'u', 'd', 'r'].map(function (k) { return '<span class="s3-turn s3-t' + k + '">' + s3Tool(k) + '</span>'; }).join('') +
+      ['in', 'out'].map(function (k) { return '<span class="s3-turn s3-z' + k + '">' + s3ZTool(d, s, k) + '</span>'; }).join('') + (acts || '') + '</div>' +
       '<p class="obk-note s3-note" aria-live="polite">' + (s.note ? OBKkeys(s.note) : guide ? OBKkeys(guide) : '&nbsp;') + '</p></div>'; }
   function OBKkeys(t) { return E(t).replace(/\*([^*]+)\*/g, '<b class="tlk-key">$1</b>'); }
 
@@ -728,9 +738,164 @@
       else if (k === 't' && s.t >= 10 && s.h < 9) { s.t -= 10; s.h++; s.newKey = 'h' + (s.h - 1); s.note = 'Snap! *10 tens* make *1 hundred*.'; } return; }
     if (a === 'break' && d.brk) { if (k === 't' && s.t > 0 && s.o <= 9) { s.t--; s.o += 10; s.newKey = 'o' + (s.o - 1); s.note = 'A ten breaks into *10 ones*.'; }
       else if (k === 'h' && s.h > 0 && s.t <= 9) { s.h--; s.t += 10; s.newKey = 't' + (s.t - 1); s.note = 'A hundred breaks into *10 tens*.'; } } };
+  /* ---------- scene3d, part 2 (KIT-WISHLIST line 4b, 2026-11-29): the Grade 1-2 solids, tap a part to learn ----------
+     A 3D solid shows what a flat picture cannot: the faces and corners at the BACK (he turns it to find them), flat against curved, and how it opens flat.
+     model 'cube' | 'pyramid' (square base) | 'cylinder' | 'cone' | 'sphere'. Every task is by tap; turn (arrows, drag) and zoom (+ −, pinch, wheel) work throughout.
+       task 'faces'    (cube, pyramid, cylinder, cone): tap each flat face once; it counts. A curved side is not a face: a tap on it is a miss that says so.
+       task 'vertices' (cube, pyramid): find each corner (vertex) and tap it; it counts. A tap on the middle of a face is a miss.
+       task 'unfold'   (pyramid, cylinder): tap Open it and watch it lie flat as its net. Pyramid: tap each face of the net (1 square, 4 triangles).
+                       Cylinder: tap the part that was the curved side (the rectangle; a circle is a miss).
+       task 'explore'  (every solid) with parts:{part: 'learn line', ...}: he taps a part; it lights up, its line shows under the model and is read aloud.
+                       Done when every listed part was tapped. Parts: cube face, vertex; pyramid base, face, vertex, apex; cylinder base, side;
+                       cone base, side, apex; sphere surface. As a learn card: learn:[{t:'...', act:{type:'scene3d', model:'cone', task:'explore', parts:{...}, say, how}}].
+     The facts (S3_FACT; checked by tests/lib/scene3d2.js against the drawn model): cube 6 faces, 12 edges, 8 vertices; square pyramid 5, 8, 5;
+     cylinder 2 flat faces, 0 vertices; cone 1 flat face and 1 point (its apex); sphere 0 flat faces. */
+  var S3_FACT = { cube: { faces: 6, edges: 12, verts: 8 }, pyramid: { faces: 5, edges: 8, verts: 5 }, cylinder: { faces: 2, verts: 0, curved: 1 }, cone: { faces: 1, verts: 0, apex: 1, curved: 1 }, sphere: { faces: 0, verts: 0, curved: 1 } };
+  var S3_TASKS = { cube: ['faces', 'vertices', 'explore'], pyramid: ['faces', 'vertices', 'unfold', 'explore'], cylinder: ['faces', 'unfold', 'explore'], cone: ['faces', 'explore'], sphere: ['explore'] };
+  var S3_PARTS = { cube: ['face', 'vertex'], pyramid: ['base', 'face', 'vertex', 'apex'], cylinder: ['base', 'side'], cone: ['base', 'side', 'apex'], sphere: ['surface'] };
+  var S3_PNAME = { face: 'flat face', vertex: 'corner', base: 'base', apex: 'point', side: 'curved side', surface: 'curved surface' };
+  function s3IsSol(d) { return !!(d && Object.prototype.hasOwnProperty.call(S3_FACT, d.model)); }
+  function s3Words(t) { return S(t).replace(/\*/g, '').trim().split(/\s+/).filter(Boolean).length; }
+  var S3_LIGHT = [-0.42, -0.78, 0.46];   /* the light comes from above, left and front (y is down) */
+  function s3Shade(n) { var l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1, dt = (n[0] * S3_LIGHT[0] + n[1] * S3_LIGHT[1] + n[2] * S3_LIGHT[2]) / l;
+    return Math.round((0.24 - 0.24 * Math.max(0, dt)) * 100) / 100; }
+  /* does a face with outward normal n face him after the camera turn (rotateX(rx) rotateY(ry))? */
+  function s3Faces(n, rx, ry) { var l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1, a = rx * Math.PI / 180, b = ry * Math.PI / 180;
+    var z1 = (-n[0] * Math.sin(b) + n[2] * Math.cos(b)) / l, y1 = n[1] / l; return y1 * Math.sin(a) + z1 * Math.cos(a) > 0.04; }
+  /* the solid's parts: els (tap targets: part, flat, name, normal) and verts (corners: point, part, the faces that meet there) */
+  function s3Geo(d) { var z = s3Size(d), un = d.task === 'unfold', a = un ? Math.min(z.w - 112, z.h * 1.02) / (d.model === 'pyramid' ? 3.6 : 2.95) : Math.min(z.w, z.h) * 0.44;
+    var g = { a: a, els: {}, verts: [], N: 24 }, m = d.model;
+    if (m === 'cube') { var c = a * 0.48, CN = { f: [0, 0, 1], k: [0, 0, -1], r: [1, 0, 0], l: [-1, 0, 0], t: [0, -1, 0], b: [0, 1, 0] };
+      g.c = c; Object.keys(CN).forEach(function (k) { g.els[k] = { part: 'face', flat: true, n: CN[k], nm: 'flat face' }; });
+      [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sy) { [-1, 1].forEach(function (sz) {
+        g.verts.push({ p: [sx * c, sy * c, sz * c], part: 'vertex', adj: [[sx, 0, 0], [0, sy, 0], [0, 0, sz]] }); }); }); }); }
+    else if (m === 'pyramid') { var b = a * 1.05, h = a * 0.95, hb = b / 2, PN = { f: [0, -hb, h], r: [h, -hb, 0], k: [0, -hb, -h], l: [-h, -hb, 0] };
+      g.b = b; g.h = h; g.sl = Math.sqrt(h * h + hb * hb); g.phi = Math.atan(hb / h) * 180 / Math.PI;
+      g.els.base = { part: 'base', flat: true, n: [0, 1, 0], nm: 'square base, a flat face' };
+      Object.keys(PN).forEach(function (k) { g.els[k] = { part: 'face', flat: true, n: PN[k], nm: 'triangle, a flat face' }; });
+      [[-1, -1, 'l', 'k'], [1, -1, 'r', 'k'], [1, 1, 'r', 'f'], [-1, 1, 'l', 'f']].forEach(function (q) { g.verts.push({ p: [q[0] * hb, h / 2, q[1] * hb], part: 'vertex', adj: [[0, 1, 0], PN[q[2]], PN[q[3]]] }); });
+      g.verts.push({ p: [0, -h / 2, 0], part: 'apex', adj: [PN.f, PN.r, PN.k, PN.l] }); }
+    else if (m === 'cylinder') { g.r = a * 0.45; g.h = a; g.els.top = { part: 'base', flat: true, n: [0, -1, 0], nm: 'top, a flat circle' }; g.els.bot = { part: 'base', flat: true, n: [0, 1, 0], nm: 'bottom, a flat circle' };
+      g.els.side = { part: 'side', flat: false, n: [0, 0, 1], nm: 'the curved side' }; }
+    else if (m === 'cone') { g.r = a * 0.5; g.h = a * 1.05; g.els.base = { part: 'base', flat: true, n: [0, 1, 0], nm: 'base, a flat circle' }; g.els.side = { part: 'side', flat: false, n: [0, 0, 1], nm: 'the curved side' };
+      var adj = []; for (var i = 0; i < 8; i++) { var t = i * Math.PI / 4; adj.push([Math.sin(t) * g.h, -g.r, Math.cos(t) * g.h]); }
+      g.verts.push({ p: [0, -g.h / 2, 0], part: 'apex', adj: adj }); }
+    else { g.r = a * 0.6; g.els.ball = { part: 'surface', flat: false, n: [0, 0, 1], nm: 'the curved surface' }; }
+    return g; }
+  /* the edges of a solid with straight edges, counted from its corners and faces (two corners that share two faces make an edge): cube 12, pyramid 8 */
+  function s3Edges(d) { var g = s3Geo(d), n = 0; if (d.model !== 'cube' && d.model !== 'pyramid') return 0;
+    for (var i = 0; i < g.verts.length; i++) for (var j = i + 1; j < g.verts.length; j++) { var A = g.verts[i].adj, B = g.verts[j].adj, sh = 0;
+      A.forEach(function (x) { B.forEach(function (y) { if (x.join() === y.join()) sh++; }); }); if (sh >= 2) n++; }
+    return n; }
+  function s3Cls(s, k) { return (s.lit[k] ? ' lit' : '') + (s.sel === k ? ' glow' : '') + (s.bad === k ? ' s3-bad' : '') + (s.hintK === k ? ' obk-pulse' : ''); }
+  function s3SF(s, k, tk, sty, to, inner, cls, lab, tab, more) { var from = tk && s.tf[tk] != null ? s.tf[tk] : to;
+    return '<div class="s3-face s3-sf ' + cls + '" data-obk="face" data-k="' + k + '" role="button" tabindex="' + (tab === false ? '-1' : '0') + '" aria-label="' + E(lab) + '"' + (more || '') + (tk ? ' data-s3k="' + tk + '" data-s3to="' + to + '"' : '') +
+      ' style="' + sty + ';transform:' + from + '">' + inner + '</div>'; }
+  function s3Sk(s, k, sh, tri) {
+    var svg = tri ? '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,1 99,99 1,99" vector-effect="non-scaling-stroke"/></svg>' : '';
+    return '<span class="s3-sk a" style="--d:' + sh + '">' + svg + '</span><span class="s3-sk b" style="--d:' + sh + '">' + svg + '</span>'; }
+  /* the middle of a face (where its count number sits), folded or in the open net */
+  function s3Mid(d, g, k, net) { var m = d.model, e = g.els[k];
+    if (m === 'cube') return [e.n[0] * g.c, e.n[1] * g.c, e.n[2] * g.c];
+    if (k === 'base') return [0, m === 'cone' ? g.h / 2 : g.h / 2, 0];
+    if (m === 'pyramid') { var A = { f: 0, r: 90, k: 180, l: 270 }[k] * Math.PI / 180, hb = g.b / 2, y = net ? g.h / 2 : g.h / 6, z0 = net ? hb + g.sl / 3 : 2 * hb / 3;
+      return [z0 * Math.sin(A), y, z0 * Math.cos(A)]; }
+    if (m === 'cylinder' && (k === 'top' || k === 'bot')) { var sg = k === 'top' ? -1 : 1, ap = g.r * Math.cos(Math.PI / g.N); return net ? [0, sg * (g.h / 2 + g.r), ap] : [0, sg * g.h / 2, 0]; }
+    return [0, 0, 0]; }
+  function s3VPart(d, v) { return d.model === 'pyramid' && v.part === 'apex' && !(d.parts && d.parts.apex) ? 'vertex' : v.part; }
+  /* the next thing to light for a hint (after two slips, or on a learn card): a part that faces him first */
+  function s3Hint(d, s, g, c) { s.hintK = ''; s.hintV = -1; if (!c.hint || s.over) return;
+    var idx = g.verts.map(function (v, i) { return i; }), seesV = function (i) { return g.verts[i].adj.some(function (n) { return s3Faces(n, s.rx, s.ry); }); };
+    if (d.task === 'vertices') { var vs = idx.filter(function (i) { return !s.vl[i]; }), vv = vs.filter(seesV); s.hintV = vv.length ? vv[0] : vs.length ? vs[0] : -1; return; }
+    if (d.task === 'unfold' && s.step === 'open') return;
+    var ks = Object.keys(g.els).filter(function (k) { var e = g.els[k];
+      if (d.task === 'explore') return d.parts[e.part] && !s.seen[e.part]; if (d.task === 'unfold' && d.model === 'cylinder') return k === 'side'; return e.flat && !s.lit[k]; });
+    if (d.task === 'explore' && !ks.length) { var pv = idx.filter(function (i) { var p = s3VPart(d, g.verts[i]); return d.parts[p] && !s.seen[p]; }), pvv = pv.filter(seesV); s.hintV = pvv.length ? pvv[0] : pv.length ? pv[0] : -1; return; }
+    var vis = ks.filter(function (k) { return s.step === 'net' || s3Faces(g.els[k].n, s.rx, s.ry); }); s.hintK = vis.length ? vis[0] : ''; if (!vis.length && ks.length) s.note = 'Use the arrows to turn it. Look underneath too.'; }   /* never glow a face he cannot see: tell him to turn it */
+  S3.solid = function (d, s, c) { var g = s3Geo(d), m = d.model, h = '', net = s.step === 'net', sh = function (k) { return net ? 0.05 : s3Shade(g.els[k].n); };   /* an open net lies flat: one even light */
+    s3Hint(d, s, g, c);
+    var hasV = d.task === 'vertices' || (d.task === 'explore' && g.verts.some(function (v) { return d.parts[s3VPart(d, v)]; }));
+    var low = m === 'cube' ? g.c : m === 'sphere' ? g.r : g.h / 2, T2 = g.a * 3.2;
+    if (!net) h += '<div class="s3-table" style="' + s3Pos(T2, T2, -T2 / 2, -T2 / 2) + ';transform:translateY(' + px(low + 2) + ') rotateX(90deg)"></div>';
+    if (m === 'cube') { var c2 = 2 * g.c, TF = { f: 'translateZ(' + px(g.c) + ')', k: 'rotateY(180deg) translateZ(' + px(g.c) + ')', r: 'rotateY(90deg) translateZ(' + px(g.c) + ')', l: 'rotateY(-90deg) translateZ(' + px(g.c) + ')', t: 'rotateX(90deg) translateZ(' + px(g.c) + ')', b: 'rotateX(-90deg) translateZ(' + px(g.c) + ')' };
+      Object.keys(TF).forEach(function (k) { h += s3SF(s, k, '', s3Pos(c2, c2, -g.c, -g.c), TF[k], s3Sk(s, k, sh(k)), 'sq' + s3Cls(s, k), g.els[k].nm); }); }
+    else if (m === 'pyramid') { var hb = g.b / 2, DL = { k: '', l: '0.5', r: '0.9', f: '1.2' };   /* it opens one face after another */
+      h += s3SF(s, 'base', '', s3Pos(g.b, g.b, -hb, -hb), 'translateY(' + px(g.h / 2) + ') rotateX(-90deg)', s3Sk(s, 'base', sh('base')), 'sq' + s3Cls(s, 'base'), g.els.base.nm);
+      [['f', 0], ['r', 90], ['k', 180], ['l', 270]].forEach(function (q) { var k = q[0], to = 'rotateY(' + q[1] + 'deg) translateZ(' + px(hb) + ') rotateX(' + (net ? '-90deg' : Math.round(g.phi * 10) / 10 + 'deg') + ')';
+        h += s3SF(s, k, 'p' + k, s3Pos(g.b, g.sl, -hb, g.h / 2 - g.sl, '50% 100%'), to, s3Sk(s, k, sh(k), true), 'tri' + s3Cls(s, k), g.els[k].nm, true, s.opening && DL[k] ? ' data-s3d="' + DL[k] + '"' : ''); }); }
+    else if (m === 'cylinder' || m === 'cone') { var N = g.N, w = 2 * g.r * Math.tan(Math.PI / N), ap = g.r * Math.cos(Math.PI / N), d2 = 2 * g.r, cone = m === 'cone';
+      var circ = function (k, y, flatY) { var to = net ? 'translate3d(0px,' + px(flatY) + ',' + px(ap) + ') rotateX(0deg)' : 'translate3d(0px,' + px(y) + ',0px) rotateX(' + (y < 0 ? 90 : -90) + 'deg)';   /* the outside of each circle faces out */
+        return s3SF(s, k, 'c' + k, s3Pos(d2, d2, -g.r, -g.r), to, s3Sk(s, k, sh(k)), 'rd' + s3Cls(s, k), g.els[k].nm, true, net ? ' data-s3d="0.5"' : ''); };
+      if (cone) h += circ('base', g.h / 2, 0); else h += circ('top', -g.h / 2, -g.h / 2 - g.r) + circ('bot', g.h / 2, g.h / 2 + g.r);
+      var sl = Math.sqrt(g.h * g.h + ap * ap), phi = Math.round(Math.atan(ap / g.h) * 1800 / Math.PI) / 10, sc = s3Cls(s, 'side');
+      var shAt = function (t) { return net ? 0.05 : s3Shade([Math.sin(t * Math.PI / 180), cone ? -g.r / g.h : 0, Math.cos(t * Math.PI / 180)]); };
+      for (var i = 0; i < N; i++) { var th = Math.round((-180 + (i + 0.5) * 360 / N) * 10) / 10, dt = 180 / N;
+        var shd = '0;background:linear-gradient(90deg,rgba(28,44,72,' + shAt(th - dt) + '),rgba(28,44,72,' + shAt(th + dt) + ')),var(--f)';   /* smooth light across each strip: the side reads as one curved surface */
+        var to = cone ? 'rotateY(' + th + 'deg) translateZ(' + px(ap) + ') rotateX(' + phi + 'deg)' : net ? 'translate3d(' + px((i + 0.5 - N / 2) * w) + ',0px,0px) rotateY(0deg) translateZ(' + px(ap) + ')' : 'translate3d(0px,0px,0px) rotateY(' + th + 'deg) translateZ(' + px(ap) + ')';
+        h += s3SF(s, 'side', cone ? '' : 's' + i, cone ? s3Pos(w + 0.4, sl, -(w + 0.4) / 2, g.h / 2 - sl, '50% 100%') : s3Pos(w + 0.8, g.h, -(w + 0.8) / 2, -g.h / 2), to,
+          '<span class="s3-sk a" style="--d:' + shd + '"></span><span class="s3-sk b" style="--d:' + shd + '"></span>', 'st' + (cone ? ' tri' : '') + sc, g.els.side.nm, i === N / 2); } }
+    else { var bill = 'rotateY(' + (-s.ry) + 'deg) rotateX(' + (-s.rx) + 'deg)', d3 = 2 * g.r;   /* a ball looks round from every side: the disc always faces him; its two rings turn */
+      h += '<div class="s3-ring" style="' + s3Pos(d3, d3, -g.r, -g.r) + ';transform:rotateX(90deg)"></div><div class="s3-ring" style="' + s3Pos(d3, d3, -g.r, -g.r) + ';transform:rotateY(90deg)"></div>';
+      h += '<div class="s3-bill"' + s3Tf(s, 'bill', bill) + '>' + s3SF(s, 'ball', '', s3Pos(d3, d3, -g.r, -g.r), 'translateZ(0px)', '<span class="s3-sk a"></span>', 'ball' + s3Cls(s, 'ball'), g.els.ball.nm) + '</div>'; }
+    var ov = '';   /* the count numbers are flat tags over the model: always upright and easy to read, hidden while their face is at the back */
+    Object.keys(g.els).forEach(function (k) { var n = s.lit[k]; if (typeof n !== 'number') return; var p = s3Mid(d, g, k, net);
+      h += '<i class="s3-va" data-f="' + k + '" style="transform:translate3d(' + px(p[0]) + ',' + px(p[1]) + ',' + px(p[2]) + ')"></i>'; ov += '<b class="s3-n s3-ov" data-f="' + k + '" aria-hidden="true">' + n + '</b>'; });
+    if (hasV) g.verts.forEach(function (v, i) { var pt = s3VPart(d, v); if (d.task === 'explore' && !d.parts[pt]) return;
+      h += '<i class="s3-va" data-v="' + i + '" style="transform:translate3d(' + px(v.p[0]) + ',' + px(v.p[1]) + ',' + px(v.p[2]) + ')"></i>';
+      var lit = d.task === 'explore' ? s.seen[pt] : s.vl[i];
+      ov += '<span class="s3-vx' + (d.task === 'explore' ? ' show' : '') + (lit ? ' lit' : '') + (s.selV === i ? ' glow' : '') + (s.hintV === i ? ' obk-pulse' : '') + '" role="button" tabindex="0" data-obk="vert" data-part="' + pt + '" data-k="' + i +
+        '" aria-label="' + (pt === 'apex' ? 'the point' : 'a corner') + '"><i>' + (d.task === 'vertices' && s.vl[i] ? s.vl[i] : '') + '</i></span>'; });
+    Object.keys(g.els).forEach(function (k) { h = h.split('data-obk="face" data-k="' + k + '"').join('data-obk="face" data-k="' + k + '" data-part="' + g.els[k].part + '"'); });
+    var flat = net ? (m === 'pyramid' ? 'translate3d(0px,' + px(-g.h / 2) + ',0px)' : 'translate3d(0px,0px,' + px(-g.r) + ')') : 'translate3d(0px,0px,0px)';
+    var inner = '<div class="s3-model"' + s3Tf(s, 'model', flat) + '>' + h + '</div>';
+    var open = d.task === 'unfold' && !net ? '<div class="s3-acts"><button type="button" class="obk-btn' + (c.hint ? ' obk-pulse' : '') + '" data-obk="open">Open it</button></div>' : '';
+    return s3Stage(d, s, inner, 'A ' + m + (net ? ', opened flat into its net' : ''), c, ov + open); };
+  function s3Count(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  S3.solidTap = function (d, s, a, k) { var g = s3Geo(d), m = d.model, F = S3_FACT[m];
+    if (a === 'open') { if (d.task !== 'unfold' || s.step !== 'open') return; s.step = 'net'; s.opening = 1; s.rx = m === 'pyramid' ? -74 : 0; s.ry = 0;
+      s.note = m === 'pyramid' ? 'Flat! This is the pyramid\'s *net*. Tap each face.' : 'Flat! This is the cylinder\'s *net*. Tap what was the curved side.'; return; }
+    if (a === 'vert') { var v = g.verts[+k]; if (!v) return; var pt = s3VPart(d, v);
+      if (d.task === 'explore') return s3Learn(d, s, pt, '', +k);
+      if (d.task !== 'vertices') return;
+      if (s.vl[+k]) { s.note = 'You counted that corner. Find one with no number.'; return; }
+      s.n++; s.vl[+k] = s.n;
+      if (s.n >= F.verts) { s.note = '*' + F.verts + ' corners*! A corner is also called a *vertex*.'; return 'ok'; }
+      s.note = s3Count(s.n, 'corner', 'corners') + ' so far.'; return; }
+    if (a !== 'face' || !g.els[k]) return; var e = g.els[k];
+    if (d.task === 'explore') return s3Learn(d, s, e.part, k, -1);
+    if (d.task === 'unfold' && s.step === 'open') { s.note = 'First tap *Open it*. Watch it lie flat.'; return; }
+    if (d.task === 'unfold' && m === 'cylinder') {
+      if (k === 'side') { s.lit.side = true; s.note = 'Yes! The curved side unrolls into a *rectangle*.'; return 'ok'; }
+      s.bad = k; s.msg = s.keep = 'Look: that circle was a flat face. Find the curved side.'; return 'bump'; }
+    if (d.task === 'vertices') { s.bad = k; s.msg = s.keep = 'Look: that is a flat face. A corner is a point where edges meet.'; return 'bump'; }
+    if (!e.flat) { s.bad = k; s.msg = s.keep = 'That side is curved, not a face. Use the arrows to turn it. A ' + m + ' has ' + s3Count(F.faces, 'flat face', 'flat faces') + '.'; return 'bump'; }
+    if (s.lit[k]) { s.note = 'You counted that face.' + (d.task === 'unfold' ? ' Tap one with no number.' : ' Find one with no number.'); return; }
+    s.n++; s.lit[k] = s.n;
+    if (s.n >= F.faces) { s.note = m === 'pyramid' ? 'A pyramid has *5 faces*: 1 square and 4 triangles.' : 'A ' + m + ' has *' + s3Count(F.faces, 'flat face', 'flat faces') + '*.' + (F.curved ? ' The side is curved.' : ''); return 'ok'; }
+    s.note = s3Count(s.n, 'flat face', 'flat faces') + ' so far.'; };
+  /* explore: the part lights up, its learn line shows under the model (the model's one place for words) and is read aloud */
+  function s3Learn(d, s, pt, k, vi) { var line = d.parts[pt]; s.sel = k; s.selV = vi;
+    if (!line) { s.note = 'That is the *' + S3_PNAME[pt] + '*.'; return; }
+    s.seen[pt] = 1; s.note = line; speakIt(S(line).replace(/\*/g, '')); if (k) s.lit[k] = true;   /* lit with no number (numbers are counts); a part he has learned stays lit; the one he just tapped glows */
+    if (Object.keys(d.parts).every(function (p) { return s.seen[p]; })) return 'ok'; }
+  function s3ErrSol(d) { var m = d.model, F = S3_FACT[m];
+    if (S3_TASKS[m].indexOf(d.task) < 0) return m === 'sphere' ? 'a sphere has no flat faces or corners: its task must be explore'
+      : m + ' task must be ' + S3_TASKS[m].join(', ') + (m === 'cylinder' || m === 'cone' ? ' (a ' + m + ' has no corners)' : '');
+    if (d.task !== 'explore') return d.parts != null ? 'parts are only for task explore' : '';
+    if (!d.parts || typeof d.parts !== 'object' || isArr(d.parts)) return 'explore needs parts: {part: "a short learn line"}';
+    var ks = Object.keys(d.parts); if (!ks.length) return 'explore needs at least 1 part';
+    for (var i = 0; i < ks.length; i++) { var p = ks[i], t = d.parts[p];
+      if (S3_PARTS[m].indexOf(p) < 0) return 'a ' + m + ' has no part "' + p + '" (parts: ' + S3_PARTS[m].join(', ') + ')';
+      if (typeof t !== 'string' || !t.trim()) return 'parts.' + p + ' must be a short learn line';
+      if (s3Words(t) > 12) return 'parts.' + p + ' is read aloud: 12 words or fewer';
+      if (S(t).replace(/\*/g, '').split(/(?<=[.!?])\s+/).some(function (x) { return s3Words(x) > 10; })) return 'parts.' + p + ': every sentence 10 words or fewer';
+      if (/\bbites?\b/i.test(t)) return 'parts.' + p + ' must not use the word bite'; }
+    return ''; }
   T.scene3d = {
     check: function (d) { return d.model === 'blocks' || (d.model === 'volume' && d.task === 'make'); },
     err: function (d) {
+      if (s3IsSol(d)) return s3ErrSol(d);
+      if (d.parts != null) return 'parts are only for the solids (cube, pyramid, cylinder, cone, sphere)';
       if (d.model === 'box') { if (!s3Int(d.l, 1, 6) || !s3Int(d.w, 1, 6) || !s3Int(d.h, 1, 6)) return 'box needs l, w and h: whole numbers from 1 to 6';
         if (d.task !== 'faces' && d.task !== 'unfold') return 'box task must be faces or unfold';
         if (d.l === d.w || d.w === d.h || d.l === d.h) return 'l, w and h must all be different, so each face has exactly one twin';
@@ -752,26 +917,35 @@
         if ((st.h || 0) * 100 + (st.t || 0) * 10 + (st.o || 0) > 999) return 'start is more than 999';
         if (d.start && (st.h || 0) * 100 + (st.t || 0) * 10 + (st.o || 0) === d.n && (st.t || 0) < 10 && (st.o || 0) < 10) return 'start is already the answer';
         return ''; }
-      return 'model must be box, volume or blocks'; },
-    init: function (d) { var s = { tf: {}, note: '', bad: '' };
-      if (d.model === 'box') { s.rx = -34; s.ry = -34; s.lit = {}; s.sel = ''; s.step = d.task === 'unfold' ? 'open' : 'faces'; s.glow = d.glow || 'front';
+      return 'model must be box, volume, blocks, cube, pyramid, cylinder, cone or sphere'; },
+    init: function (d) { var s = { tf: {}, note: '', bad: '', zoom: 1 };
+      if (s3IsSol(d)) { s.rx = -26; s.ry = -32; s.lit = {}; s.vl = {}; s.seen = {}; s.n = 0; s.sel = ''; s.selV = -1; s.step = d.task === 'unfold' ? 'open' : 'go'; }
+      else if (d.model === 'box') { s.rx = -34; s.ry = -34; s.lit = {}; s.sel = ''; s.step = d.task === 'unfold' ? 'open' : 'faces'; s.glow = d.glow || 'front';
         s.fold = { front: 1, back: 1, left: 1, right: 1, top: 1 }; }
       else if (d.model === 'volume') { s.rx = -24; s.ry = -32; s.rows = 0; s.layers = 0; }
       else { s.rx = -42; s.ry = -8; var st = d.start || {}; s.h = st.h || 0; s.t = st.t || 0; s.o = st.o || 0; }
       return s; },
-    say: function (d) { if (d.model === 'box') return d.task === 'faces' ? 'Tap a face. Then turn the box and find its twin.' : 'Open the box flat. Then find the twin.';
+    say: function (d) { if (s3IsSol(d)) { var nm = d.model;
+        return d.task === 'faces' ? 'Turn the ' + nm + '. Tap each flat face once.' : d.task === 'vertices' ? 'Turn the ' + nm + '. Tap each corner once.'
+          : d.task === 'unfold' ? (nm === 'pyramid' ? 'Open the pyramid flat. Then tap each face.' : 'Open the cylinder flat. Tap what was the curved side.') : 'Tap each part of the ' + nm + ' to learn it.'; }
+      if (d.model === 'box') return d.task === 'faces' ? 'Tap a face. Then turn the box and find its twin.' : 'Open the box flat. Then find the twin.';
       if (d.model === 'volume') return 'Build a box of ' + d.v + ' cubes.';
       return 'Build ' + d.n + ' with hundreds, tens and ones.'; },
-    how: function (d) { if (d.model === 'box') return d.task === 'faces' ? 'A twin is the same size, on the other side. Use the arrows to turn the box.'
+    how: function (d) { if (s3IsSol(d)) return d.task === 'faces' ? 'A face is a flat side. Turn it to see the hidden faces.' + (S3_FACT[d.model] && S3_FACT[d.model].curved ? ' A curved side is not a face.' : '')
+        : d.task === 'vertices' ? 'A corner is a point where edges meet. Turn it to find the hidden corners.'
+        : d.task === 'unfold' ? (d.model === 'pyramid' ? 'Tap Open it and watch. Then tap each flat face once.' : 'Tap Open it. Watch the curved side unroll flat.')
+        : 'Tap a part and read about it. Turn and zoom to see more.';
+      if (d.model === 'box') return d.task === 'faces' ? 'A twin is the same size, on the other side. Use the arrows to turn the box.'
         : 'Tap Open the box and watch it lie flat. Then tap the face the same size as the glowing one.';
       if (d.model === 'volume') return 'Cover the floor with rows. Every layer has the same number of cubes. Stack layers, then tap Check.';
       return 'Tap + or − under each place. Ten ones snap into a ten: tap Trade. Then tap Check.'; },
-    label: function (d) { return d.model === 'box' ? 'In 3D: a ' + d.l + ' × ' + d.w + ' × ' + d.h + ' box (' + d.task + ')' : d.model === 'volume' ? 'In 3D: volume, ' + d.v + ' cubes' : 'In 3D: build ' + d.n; },
-    view: function (d, s, c) { return S3[d.model](d, s, c || {}); },
+    label: function (d) { return s3IsSol(d) ? 'In 3D: a ' + d.model + ' (' + d.task + ')' : d.model === 'box' ? 'In 3D: a ' + d.l + ' × ' + d.w + ' × ' + d.h + ' box (' + d.task + ')' : d.model === 'volume' ? 'In 3D: volume, ' + d.v + ' cubes' : 'In 3D: build ' + d.n; },
+    view: function (d, s, c) { return (s3IsSol(d) ? S3.solid : S3[d.model])(d, s, c || {}); },
     tap: function (d, s, a, k, drop, c) { if (a !== 'turn' && s.dragEnd && Date.now() - s.dragEnd < 400) { if (s.keep) s.note = s.keep; return; }   /* the click that ends a drag is not a tap */
-      s.bad = ''; s.newKey = ''; s.opening = 0; if (a === 'turn') { if (s.keep) s.note = s.keep; } else { s.note = ''; s.keep = ''; }
+      s.bad = ''; s.newKey = ''; s.opening = 0; if (a === 'turn' || a === 'zoom') { if (s.keep) s.note = s.keep; } else { s.note = ''; s.keep = ''; }
+      if (a === 'zoom') { s.zoom = s3ZClamp(d, (s.zoom || 1) + (k === 'in' ? 0.2 : -0.2)); return; }
       if (a === 'turn') { if (k === 'l') s.ry -= 45; else if (k === 'r') s.ry += 45; else if (k === 'u') s.rx = Math.max(-80, s.rx - 30); else if (k === 'd') s.rx = Math.min(70, s.rx + 30); return; }
-      return S3[d.model + 'Tap'](d, s, a, k, c || {}); },
+      return (s3IsSol(d) ? S3.solidTap : S3[d.model + 'Tap'])(d, s, a, k, c || {}); },
     ready: function (d, s) { if (d.model === 'volume') return s.layers > 0 && s.rows === 0; if (d.model === 'blocks') return s.h + s.t + s.o > 0; return false; },
     judge: function (d, s) { var r = T.scene3d.judge0(d, s); s.keep = r.ok ? '' : r.msg; return r; },   /* the advice stays while he turns the model (kitTap clears msg) */
     judge0: function (d, s) {
@@ -786,7 +960,9 @@
       if (s[P[0]] > 9) return { ok: false, msg: 'Look at your ' + nm + ': ' + s[P[0]] + ' is too many. Take some away.' };
       return { ok: false, msg: 'Look at your ' + nm + '. What digit is in the ' + nm + ' place of ' + d.n + '?' }; },
     solve: function (d, s) { s.bad = ''; s.newKey = '';
-      if (d.model === 'box') { S3_FACES.forEach(function (f) { s.lit[f] = 1; }); s.sel = ''; s.note = 'Each face has a *twin*: the same size, on the other side.';
+      if (s3IsSol(d)) { var g = s3Geo(d); var fn = 0; Object.keys(g.els).forEach(function (k) { if (d.task === 'explore') s.lit[k] = true; else if (d.task === 'faces' || d.task === 'unfold') { if (g.els[k].flat) s.lit[k] = ++fn; } }); if (d.task === 'vertices') g.verts.forEach(function (v, i) { s.vl[i] = i + 1; });
+        if (d.task === 'explore') Object.keys(d.parts).forEach(function (p) { s.seen[p] = 1; }); if (d.task === 'unfold') { s.step = 'net'; s.rx = d.model === 'pyramid' ? -74 : 0; s.ry = 0; if (d.model === 'cylinder') s.lit = { side: true }; } }
+      else if (d.model === 'box') { S3_FACES.forEach(function (f) { s.lit[f] = 1; }); s.sel = ''; s.note = 'Each face has a *twin*: the same size, on the other side.';
         if (d.task === 'unfold') { s.fold = { front: 0, back: 0, left: 0, right: 0, top: 0 }; s.step = 'twin'; s.rx = -74; s.ry = 0; } }
       else if (d.model === 'volume') { s.rows = 0; s.layers = d.v / (d.l * d.w); s.note = '*' + s.layers + ' layers* of ' + d.l * d.w + ' = *' + d.v + ' cubes*.'; }
       else { s.h = Math.floor(d.n / 100); s.t = Math.floor(d.n / 10) % 10; s.o = d.n % 10; var pl = function (n, a, b) { return n + ' ' + (n === 1 ? a : b); }; s.note = pl(s.h, 'hundred', 'hundreds') + ', ' + pl(s.t, 'ten', 'tens') + ' and ' + pl(s.o, 'one', 'ones') + ' make *' + d.n + '*.'; } },
@@ -796,31 +972,63 @@
         var go = function () { moves.forEach(function (el) { el.style.transform = el.getAttribute('data-s3to'); }); };
         if (s3Reduce()) go(); else (W.requestAnimationFrame || setTimeout)(function () { (W.requestAnimationFrame || setTimeout)(go); }); }
       moves.forEach(function (el) { s.tf[el.getAttribute('data-s3k')] = el.getAttribute('data-s3to'); });
-      [].slice.call(root.querySelectorAll('.s3-face[role=button]')).forEach(function (el) { el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.focusK = el.getAttribute('data-k'); el.click(); } }); });
-      if (s.focusK) { var fe = root.querySelector('.s3-face[data-k="' + s.focusK + '"]'); s.focusK = ''; if (fe) try { fe.focus({ preventScroll: true }); } catch (x) {} }   /* a keyboard boy keeps his place after the redraw */
+      [].slice.call(root.querySelectorAll('.s3-face[role=button], .s3-vx')).forEach(function (el) { el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); s.focusK = (el.classList.contains('s3-vx') ? '.s3-vx' : '.s3-face') + '[data-k="' + el.getAttribute('data-k') + '"]'; el.click(); } }); });
+      if (s.focusK) { var fe = root.querySelector(s.focusK.charAt(0) === '.' ? s.focusK : '.s3-face[data-k="' + s.focusK + '"]'); s.focusK = ''; if (fe) try { fe.focus({ preventScroll: true }); } catch (x) {} }   /* a keyboard boy keeps his place after the redraw */
       /* fit: if a control would sit under the player's Check bar, the stage (and the model in it) gets smaller, down to 160 px tall */
       var fit = function () { try { if (!st.isConnected) return; var foot = document.querySelector('.ob-foot'), ctl = [].slice.call(root.querySelectorAll('.obk button[data-obk]:not([data-obk=turn])')), h0 = +st.getAttribute('data-h'), mn = d.model === 'blocks' ? 190 : 170;
         if (foot && ctl.length && h0) { var ft = foot.getBoundingClientRect().top, lo = Math.max.apply(null, ctl.map(function (b) { return b.getBoundingClientRect().bottom; })), cur = st.offsetHeight, sc = st.getBoundingClientRect().height / (cur || 1) || 1;   /* the player may scale the whole screen up: work in layout px */
           if (lo > ft - 6 && cur > mn) { var nh = Math.max(mn, cur - (lo - ft + 10) / sc); if (nh >= cur) return; s.fitK = nh / h0; st.style.height = Math.round(nh) + 'px'; st.querySelector('.s3-fit').style.transform = 'scale(' + s.fitK + ')'; } } } catch (x) {} };
-      if (d.model !== 'box') { fit(); setTimeout(fit, 60); setTimeout(fit, 300); setTimeout(fit, 900); }   /* the box has nothing under it, and its faces must stay 44 px */
-      var g = null, dragged = false;
-      st.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('button')) return; g = { x: e.clientX, y: e.clientY, rx: s.rx, ry: s.ry, id: e.pointerId }; dragged = false; });
-      st.addEventListener('pointermove', function (e) { if (!g || e.pointerId !== g.id) return; var dx = e.clientX - g.x, dy = e.clientY - g.y;
-        if (!dragged && dx * dx + dy * dy < 64) return; if (!dragged) { dragged = true; try { st.setPointerCapture(g.id); } catch (x) {} cam.classList.add('s3-free'); }
-        s.ry = Math.round(g.ry + dx * 0.45); s.rx = Math.round(Math.max(-80, Math.min(70, g.rx - dy * 0.45))); cam.style.transform = s3Cam(s); s.tf.cam = s3Cam(s); });
-      var end = function () { if (!g) return; g = null; cam.classList.remove('s3-free'); if (dragged) s.dragEnd = Date.now(); dragged = false; };   /* the click after a drag is not a tap (tap() checks dragEnd) */
+      /* a solid on a Chromebook (the player may show the work bigger for young boys): the stage and its note stay above the bottom bar; the solid scales down with it (its faces stay far above 44 px) */
+      var fitSol = function () { try { if (!st.isConnected) return; var foot = document.querySelector('.ob-foot'), note = root.querySelector('.s3-note'), h0 = +st.getAttribute('data-h'); if (!foot || !note || !h0) return;
+        if ((W.innerWidth || 800) < 600) { var pb = note.getBoundingClientRect().bottom - (foot.getBoundingClientRect().top - 8); if (pb > 0 && note.textContent.trim()) W.scrollBy(0, pb); return; }   /* a phone scrolls: bring the learn line up above the bottom bar */
+        var ft = foot.getBoundingClientRect().top, lo = note.getBoundingClientRect().bottom, cur = st.offsetHeight, sc = st.getBoundingClientRect().height / (cur || 1) || 1;
+        if (lo > ft - 6 && cur > 200) { var nh = Math.max(200, cur - (lo - ft + 10) / sc); if (nh >= cur) return; s.fitK = nh / h0; st.style.height = Math.round(nh) + 'px'; st.querySelector('.s3-fit').style.transform = 'scale(' + s.fitK + ')'; } } catch (x) {} };
+      if (s3IsSol(d)) { fitSol(); setTimeout(fitSol, 60); setTimeout(fitSol, 300); }
+      if (d.model !== 'box' && !s3IsSol(d)) { fit(); setTimeout(fit, 60); setTimeout(fit, 300); setTimeout(fit, 900); }   /* the box and the solids have nothing under them, and their faces must stay 44 px */
+      var g = null, dragged = false, pts = {}, pinch = null, zm = st.querySelector('.s3-zoom'), bills = [].slice.call(st.querySelectorAll('.s3-bill'));
+      var setCam = function () { cam.style.transform = s3Cam(s); s.tf.cam = s3Cam(s); bills.forEach(function (b) { b.style.transform = s.tf.bill = 'rotateY(' + (-s.ry) + 'deg) rotateX(' + (-s.rx) + 'deg)'; }); };
+      var setZoom = function (z) { z = s3ZClamp(d, z); if (z === s.zoom) return; s.zoom = z; zm.style.transform = s.tf.zoom = s3Zm(s);
+        [].slice.call(st.querySelectorAll('[data-obk=zoom]')).forEach(function (b) { b.disabled = b.getAttribute('data-k') === 'in' ? z >= 1.8 : z <= s3ZLo(d); }); };   /* the tools follow a pinch or the wheel */
+      var dist = function () { var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]]; return Math.max(1, Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y))); };
+      st.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('button')) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (Object.keys(pts).length === 2) { pinch = { d0: dist(), z0: s.zoom || 1 }; if (g) { g = null; dragged = true; } st.classList.add('s3-free'); return; }   /* two fingers: pinch to zoom */
+        g = { x: e.clientX, y: e.clientY, rx: s.rx, ry: s.ry, id: e.pointerId }; dragged = false; });
+      st.addEventListener('pointermove', function (e) { if (pts[e.pointerId]) pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (pinch && Object.keys(pts).length === 2) { setZoom(pinch.z0 * dist() / pinch.d0); return; }
+        if (!g || e.pointerId !== g.id) return; var dx = e.clientX - g.x, dy = e.clientY - g.y;
+        if (!dragged && dx * dx + dy * dy < 64) return; if (!dragged) { dragged = true; try { st.setPointerCapture(g.id); } catch (x) {} st.classList.add('s3-free'); }
+        s.ry = Math.round(g.ry + dx * 0.45); s.rx = Math.round(Math.max(-80, Math.min(70, g.rx - dy * 0.45))); setCam(); });
+      var end = function (e) { delete pts[e.pointerId]; if (pinch) { if (Object.keys(pts).length < 2) { pinch = null; s.dragEnd = Date.now(); st.classList.remove('s3-free'); } return; }
+        if (!g) return; g = null; st.classList.remove('s3-free'); if (dragged) s.dragEnd = Date.now(); dragged = false; };   /* the click after a drag or pinch is not a tap (tap() checks dragEnd) */
       st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+      st.addEventListener('wheel', function (e) { if (!e.deltaY) return; e.preventDefault(); setZoom((s.zoom || 1) * (e.deltaY < 0 ? 1.1 : 1 / 1.1)); }, { passive: false });
+      /* corners (part 2): the round tap targets sit over the model, follow its turn, zoom and drag, and hide while their corner is at the back */
+      var vx = [].slice.call(st.querySelectorAll('.s3-vx')), tags = [].slice.call(st.querySelectorAll('.s3-ov'));
+      if ((vx.length || tags.length) && s3IsSol(d)) { var geo = s3Geo(d), raf = W.requestAnimationFrame || function (f) { return setTimeout(f, 30); };
+        var tick = function () { if (!st.isConnected) return; var sr = st.getBoundingClientRect(), k = sr.width / (st.offsetWidth || 1) || 1;
+          tags.forEach(function (el) { var f = el.getAttribute('data-f'), an = st.querySelector('.s3-va[data-f="' + f + '"]'); if (!an) return; var r = an.getBoundingClientRect();
+            el.style.left = Math.round((r.left + r.width / 2 - sr.left) / k - st.clientLeft) + 'px'; el.style.top = Math.round((r.top + r.height / 2 - sr.top) / k - st.clientTop) + 'px';
+            el.classList.toggle('s3-back', !(s.step === 'net' || s3Faces(geo.els[f].n, s.rx, s.ry))); });
+          vx.forEach(function (el) { var i = +el.getAttribute('data-k'), an = st.querySelector('.s3-va[data-v="' + i + '"]'); if (!an) return; var r = an.getBoundingClientRect();
+            el.style.left = Math.round((r.left + r.width / 2 - sr.left) / k - st.clientLeft - 23) + 'px'; el.style.top = Math.round((r.top + r.height / 2 - sr.top) / k - st.clientTop - 23) + 'px';
+            var see = s.step === 'net' || geo.verts[i].adj.some(function (n) { return s3Faces(n, s.rx, s.ry); }); el.classList.toggle('s3-back', !see); });
+          raf(tick); };
+        tick(); }
       /* Chrome's single-point hit test can miss faces of a 3D net (the back and the lid of the open box); when a tap on the model lands on no face,
          take the face that elementsFromPoint says is under his finger */
       st.addEventListener('click', function (e) { if (!e.isTrusted && !e.s3Probe) return; if (e.target.closest && e.target.closest('[data-obk]')) return;
         var f = T.scene3d.faceAt(e.clientX, e.clientY, st); if (f) f.click(); }); },
+    /* the solid's facts, as drawn (tests/lib/scene3d2.js checks them against S3_FACT and the real numbers) */
+    facts: function (d) { if (!s3IsSol(d)) return null; var g = s3Geo(d), ks = Object.keys(g.els);
+      return { table: S3_FACT[d.model], flat: ks.filter(function (k) { return g.els[k].flat; }).length, curved: ks.filter(function (k) { return !g.els[k].flat; }).length,
+        corners: d.model === 'cone' ? 0 : g.verts.length, apex: g.verts.filter(function (v) { return v.part === 'apex'; }).length, edges: s3Edges(d) }; },
     faceAt: function (x, y, st) { var all = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
       for (var i = 0; i < all.length; i++) { if (st && !st.contains(all[i])) continue; var f = all[i].closest && all[i].closest('.s3-face'); if (f && st.contains(f)) return f; } return null; }
   };
   CSS += '.s3{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}' +
     '.s3-stage{position:relative;max-width:100%;overflow:hidden;border-radius:18px;border:2px solid #D9E1EE;background:radial-gradient(ellipse at 50% 30%,#FFFFFF 0,#EEF3FA 58%,#DCE5F2 100%);perspective:1100px;perspective-origin:50% 42%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}' +
     '.s3-stage:active{cursor:grabbing}' +
-    '.s3-fit{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%}.s3-cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}.s3-cam.s3-free{transition:none}' +
+    '.s3-fit{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%}.s3-cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}.s3-free .s3-cam,.s3-free .s3-zoom,.s3-free .s3-bill{transition:none}' +
     '.s3-cam div{transform-style:preserve-3d}.s3-model{position:absolute;left:0;top:0;transition:transform .7s cubic-bezier(.3,.7,.3,1) 1.6s}' +
     '.s3-face{position:absolute;box-sizing:border-box;cursor:pointer;transition:transform .7s cubic-bezier(.3,.7,.3,1);outline:none}.s3-face[data-s3d="0.5"]{transition-delay:.5s}.s3-face[data-s3d="0.9"]{transition-delay:.9s}.s3-face[data-s3d="1.2"]{transition-delay:1.2s}.s3-face[data-s3d="1.5"]{transition-delay:1.5s}' +
     '.s3-side{position:absolute;inset:0;display:grid;place-items:center;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid #A98250;' +
@@ -847,7 +1055,27 @@
     '.s3-pl b{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#4B5B78}.s3-pl .n{font-weight:900;font-size:24px;line-height:1.1}' +
     '.s3-pl-h{border-color:#8DB4F2}.s3-pl-t{border-color:#F2C65C}.s3-pl-o{border-color:#7CC59A}.s3-pl .pm{display:flex;gap:6px}' +
     '@media (max-width:480px){.s3-pl b{font-size:11px}.s3-places{gap:4px}.s3-pl{padding:4px 2px}.s3-pl .pm{gap:4px}.obk .s3-pm{padding:0;min-width:46px;width:46px}}' +
-    '@media (prefers-reduced-motion:reduce){.s3-cam,.s3-face,.s3-model{transition:none}.s3-in.new{animation:none}.s3-face.s3-bad>.s3-side{animation:none;box-shadow:inset 0 0 0 6px #E0533D}}';
+    '.s3-zoom{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%;transition:transform .3s ease-out}.s3-zin{top:8px;left:8px}.s3-zout{top:8px;left:64px}' +
+    /* the solids (part 2): a calm, matte blue-grey with real edges; counted faces turn gold and show their number; light from above left */
+    '.s3-sf{--f:#D3DFEE;--e:#5D7697}.s3-sf.lit{--f:#FFE6A8;--e:#B97F10}.s3-sf.glow{--f:#FFE6A8;--e:#E0AE4F}' +
+    '.s3-sk{position:absolute;inset:0;display:grid;place-items:center;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--f);border:2px solid var(--e);box-shadow:inset 0 0 0 999px rgba(28,44,72,var(--d,0))}' +
+    '.s3-sk.b{transform:rotateY(180deg)}.s3-sf.rd .s3-sk{border-radius:50%}.s3-sf.glow .s3-sk{border-width:4px}' +
+    '.s3-sf.tri{clip-path:polygon(50% 0,100% 100%,0 100%)}.s3-sf.tri .s3-sk{background:none;border:0;box-shadow:none}.s3-sk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}' +
+    '.s3-sk polygon{fill:var(--f);stroke:var(--e);stroke-width:2.5;stroke-linejoin:round}.s3-sf.glow .s3-sk polygon{stroke-width:5}.s3-sf.tri .s3-sk:after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:rgba(28,44,72,var(--d,0));pointer-events:none}' +
+    '.s3-sf.st .s3-sk{border:0}.s3-sf.st.tri .s3-sk{background:var(--f)}.s3-sf.st.tri .s3-sk:after{display:none}.s3-sf.st .s3-sk{box-shadow:none}' +
+    '.s3-sf.st.glow .s3-sk,.s3-sf.st.lit .s3-sk{border:0}.s3-sf.tri .s3-sk.a{z-index:1}.s3-n{position:relative;z-index:1}.s3-sf.tri .s3-n{top:18%}.s3-ov{position:absolute;z-index:1;left:-99px;top:-99px;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 1px 3px rgba(31,42,68,.25)}.s3-ov.s3-back{visibility:hidden}' +
+    '.s3-n{font:900 clamp(15px,3vw,22px)/1 system-ui,sans-serif;color:#1F2A44;background:rgba(255,255,255,.92);min-width:30px;padding:4px 7px;border-radius:999px;text-align:center;box-sizing:border-box}' +
+    '.s3-sf.s3-bad .s3-sk{animation:s3Bad .6s}.s3-sf.s3-bad .s3-sk polygon{stroke:#E0533D;stroke-width:6}' +
+    '.s3-bill{position:absolute;left:0;top:0;transition:transform .6s cubic-bezier(.3,.7,.3,1)}.s3-sf.ball .s3-sk{border:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFFFFF 0,#DCE6F3 22%,#A9BCD6 62%,#6F87AA 100%)}' +
+    '.s3-sf.ball.glow .s3-sk,.s3-sf.ball.lit .s3-sk{background:radial-gradient(circle at 34% 30%,#FFFFFF 0,#FFF0C6 22%,#F2CF7A 62%,#B98A2A 100%)}' +
+    '.s3-ring{position:absolute;box-sizing:border-box;border-radius:50%;border:2px solid rgba(60,86,122,.45);pointer-events:none}' +
+    '.s3-va{position:absolute;left:-1px;top:-1px;width:2px;height:2px;pointer-events:none}' +
+    '.s3-vx{position:absolute;z-index:1;left:-99px;top:-99px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}' +
+    '.s3-vx i{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;font:900 13px/1 system-ui,sans-serif;font-style:normal;color:#1F2A44;transition:transform .15s}' +
+    '.s3-vx:hover i,.s3-vx:focus-visible i{background:rgba(255,255,255,.7);box-shadow:0 0 0 2px #5D7697}.s3-vx.show i{background:#fff;box-shadow:0 0 0 3px #5D7697}' +
+    '.s3-vx.lit i{width:28px;height:28px;background:#FFE6A8;box-shadow:0 0 0 3px #B97F10}.s3-vx.show.lit i{width:18px;height:18px}.s3-vx.glow i{width:22px;height:22px;background:#FFE6A8;box-shadow:0 0 0 4px #E0AE4F}' +
+    '.s3-vx.obk-pulse i{background:rgba(255,255,255,.85);box-shadow:0 0 0 3px #FF7A3D}.s3-vx.s3-back{visibility:hidden}' +
+    '@media (prefers-reduced-motion:reduce){.s3-cam,.s3-face,.s3-model,.s3-zoom,.s3-bill{transition:none}.s3-in.new{animation:none}.s3-face.s3-bad>.s3-side{animation:none;box-shadow:inset 0 0 0 6px #E0533D}}';
   /* ---------- write: he writes a short answer (a sentence, a headline, a caption) ---------- */
   /* KIT-WISHLIST line 1 (HoS 2026-11-29, short writing first). He types into a big box (or taps words from the word bank), Check looks for
      the key ideas (any one form of each key counts; small spelling slips and endings like -s, -ed, -ing are fine), the length, and, if asked,
