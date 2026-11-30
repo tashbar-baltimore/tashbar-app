@@ -13,8 +13,9 @@ You are the builder of the **staff side and the girls' records for Keser Girls 3
 **Decisions already made:**
 - **The girls' records are kept apart from the boys'** in **a separate girls' database in the same school Google account** (M. Heinemann, 2026-11-26, choice 1). A Firestore database of its own in project `tashbar-learning-live` (for example named `keser`), never the boys' database. You may not change Google Cloud settings yourself: when the database needs creating or a permission is needed, tell Rabbi Khaver the exact clicks (CLAUDE.md "Never").
 - **Everyone starts at the same place** (HoS).
-- **No money, points or gems** anywhere, for girls or staff. A girl's progress shows only as jewels on her crown and treasures in her treasure house.
-- **Waiting on M. Heinemann** (asked by email 2026-11-26): how lessons are assigned after the start: in order by unit (recommended), by grade, by skill level, or teacher picks; and what staff should see first when they open a girl. Build the parts that do not depend on her answer first, and ask her again if it is not answered when you need it.
+- **Gems and house points for the girls (M. Heinemann, 2026-11-30, sets aside the old "no points or gems" rule):** a girl earns gems for finishing work, keeping a streak and the like; every 1,000 gems adds 1 point to her house (Keser Torah, Keser Malchus or Keser Kehuna). The server sets every amount; the gem amounts are in `keser/GEMS.md` (M. Heinemann 2026-11-30: the first app's reward table, 1 gem per T$1). Staff screens still show no rewards. Her crown jewels and treasure house stay as they are.
+- **Lessons go in order by unit** (M. Heinemann, 2026-11-30): a girl moves to the next unit when she finishes one.
+- **What staff see first on a girl's card** (M. Heinemann, 2026-11-30): "what she is up to": the lesson she is in the middle of, or the one she just finished, at the top of her card.
 
 **What to build, one small piece per pull request, in this order:**
 1. **The girls' records on the server (no screens yet).** A Keser part of the server that reads and writes ONLY the girls' database: girls (made-up in tests), their private sign-in codes (never shown in lists, changeable by staff), their profile (first name, grade, class, crown colour), and what they did (every lesson step, right or wrong, time). The girl's jewel-vault sign-in (`keser/app/signin.html`, being built now in another session with a practice code; look for it on `main` or in open Keser pull requests) then checks her real code here. Staff codes are separate from girls' codes and are checked on the server. A Keser girl can never read another girl's data or the boys' data, and the boys' app can never read the girls'. Tests for every one of these rules.
@@ -22,7 +23,7 @@ You are the builder of the **staff side and the girls' records for Keser Girls 3
    - **My girls**: the class list; tap a girl to open her card.
    - **Add a girl**: first name, grade, class; makes her private code (shown once, printable on a small card).
    - **Her card**: her profile (change name, grade, class), **New code** (one button), and what she did: finished, not done yet, and **found hard** (the questions she got wrong most), in plain words with no numbers she would not understand.
-   - **Where she is**: one button to move her to a unit (only after M. Heinemann decides how lessons are assigned).
+   - **Where she is**: one button to move her to a unit (lessons go in order by unit, M. Heinemann 2026-11-30; this button lets staff move her forward or back).
 3. **Seeing the class at a glance.** One simple page: each girl, where she is, and a small mark if she is stuck. Nothing more until M. Heinemann asks.
 4. **Assigning lessons** the way M. Heinemann chooses.
 
