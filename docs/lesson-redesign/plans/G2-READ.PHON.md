@@ -309,7 +309,7 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Learn 2:** "Rub out the *e* with your finger!" · MOVE: "Write bake in the air. Rub out the e with your finger. Then add ing!"
 - **Learn 3:** "A word with no *quiet e* keeps all its letters." · sort: Drop the e | Just add the ending: shape→1, braid→2, wave→1, mix→2, smile→1, twist→2. Prompt: "Words from Tatty's challah card". Say: "Sort the words: *quiet e*, or not." How: "Look at the last letter.,Is it a quiet e?"
 - **Try 1:** parts: ris + ing (extra rise, ed) = getting bigger. Prompt: "The challah grows big in the pan.". Say: "Make rise + ing." How: "Rise ends in a quiet e.,Which letter goes away before ing?"
-- **Try 2:** findall: waveing, baked, smileing, sliced, hopeed, tasting → tap waveing, smileing, hopeed **(mistake screen)**. Prompt: "Yehuda wrote the Friday list. Three words are spelled wrong.". Say: "Find the three *mistakes* on the list." How: "Find the main word inside each one.,Did a quiet e stay before the ending?"
+- **Try 2:** findall: waveing, baked, smileing, sliced, hopeed, shining → tap waveing, smileing, hopeed **(mistake screen)**. Prompt: "Yehuda wrote the Friday list. Three words are spelled wrong.". Say: "Find the three *mistakes* on the list." How: "Find the main word inside each one.,Did a quiet e stay before the ending?"
 - **Try 3:** dictation: hears "Tatty and I shaped the challah." (extra shapped, shapeed). Prompt: "The challah is ready for its braid.". Say: "Build what you and Tatty did." How: "Listen to the whole sentence.,Shape ends in a quiet e."
 - **Done:** "A *quiet e* drops before -ing and -ed."
 
@@ -329,7 +329,7 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Learn 2:** "Watch the *y* become an *i*!" · MOVE: "Write a big y in the air. Rub out its tail. Put a dot on top: now it is an i!"
 - **Learn 3:** "Before -ed, the *y* turns into *i* too." · findall: cried, fried, dried, tryed, spyed, dryed → tap cried, fried, dried. Say: "Find the three words spelled *right*." How: "Look at the letter before the y.,A consonant before y? It turns to i before ed."
 - **Try 1:** parts: berr + ies (extra berry, s) = more than one berry. Prompt: "Level 1: fill the basket.". Say: "Build the word for many berries." How: "Berry ends in r, then y.,Change the y, then add the ending."
-- **Try 2:** organizer compare: cols Change y to i | Keep the y; rows dry | fry; cards dried · drying · fried · frying. Prompt: "Level 2: Ima's kitchen chart.". Say: "Fill Ima's kitchen chart, one word in each *box*." How: "Look at the ending: ed or ing?,With ing, the y stays."
+- **Try 2:** organizer compare: cols Change y to i | Keep the y; rows dry | carry; cards dried · drying · carried · carrying. Prompt: "Level 2: Ima's kitchen chart.". Say: "Fill Ima's kitchen chart, one word in each *box*." How: "Look at the ending: ed or ing?,With ing, the y stays."
 - **Try 3:** sort: Change y to i | Keep the y: fly + es→1, fly + ing→2, hurry + ed→1, hurry + ing→2, play + ed→2, puppy + es→1. Prompt: "Last level: Ima's word list.". Say: "Sort each word: change the *y*, or keep it." How: "Look at the letter before the y.,A vowel before y keeps the y."
 - **Done:** "*Y* after a consonant turns to *i* before -es and -ed. *-ing* keeps it."
 
