@@ -22,12 +22,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Dovi ate 3 of the 4 pieces. The *top* number counts them.', act: { type: 'tiles', pic: 'bar:1,1,1,1*3', w: ['3', '/', '4'], extra: ['1'], say: 'Build the fraction Dovi ate: top, then bottom.', how: ['Count the dark pieces: that goes on top.', 'Count all the pieces: that goes on the bottom.'] } },
       { t: 'Make a pizza with your *hands*!', m: { type: 'move', t: 'Draw a big circle in the air. Chop it into 4 equal slices!' } }],
     play: [
-      { type: 'organizer', shape: 'compare', q: 'Eli ate 2 of 6 equal challah pieces. Avi ate 3 of 8.', cols: ['All the pieces', 'Pieces he ate'], rows: ['Eli', 'Avi'], cards: ['6', '2', '8', '3'],
-        say: 'Put each number in its box for Eli and Avi.', how: ['All the pieces make the bottom number.', 'The pieces he ate make the top number.'] },
       { type: 'sort', q: 'Rabbi Peretz cut paper strips for an art project.', bins: ['Equal parts', 'Not equal'], cards: [['bar:1,1,1', 0], ['bar:2,2,1', 1], ['bar:1,1,1,1', 0], ['bar:3,2,3', 1], ['pie:6', 0], ['bar:2,1,1', 1]],
         say: 'Sort each strip: equal parts, or not.', how: ['Look at the pieces in one strip.', 'Are they all the same size?'] },
       { type: 'write', q: 'Mendel asks what 3/8 of the pizza means. Tell him.', keys: [{ w: ['8', 'eight'], tip: 'Tell how many equal slices in all.' }, { w: ['3', 'three'], tip: 'Tell how many slices we mean.' }, { w: ['equal', 'same'], tip: 'Say the slices are equal.' }],
-        min: 6, max: 16, model: 'The pizza has 8 equal slices, and we mean 3.', say: 'Write what 3/8 of the pizza means.', how: ['Tell what the bottom number counts.', 'Then tell what the top number counts.'] }],
+        min: 6, max: 16, model: 'The pizza has 8 equal slices, and we mean 3.', say: 'Write what 3/8 of the pizza means.', how: ['Tell what the bottom number counts.', 'Then tell what the top number counts.'] },
+      { type: 'organizer', shape: 'compare', q: 'Eli ate 2 of 6 equal challah pieces. Avi ate 3 of 8.', cols: ['All the pieces', 'Pieces he ate'], rows: ['Eli', 'Avi'], cards: ['6', '2', '8', '3'],
+        say: 'Put each number in its box for Eli and Avi.', how: ['All the pieces make the bottom number.', 'The pieces he ate make the top number.'] }],
     done: 'Fair pieces! The *bottom* counts the equal parts. The *top* counts the ones we mean.' });
   L('MATH.FRAC.L04.01', { style: 'discover', today: 'Find fractions on a number line',
     hook: { kind: 'predict', pic: '🕍', m: { type: 'scene', e: '🏠 · · · 🕍', t: 'Home is 0. Shul is 1.' }, t: 'Avi walks from home to shul. He stops at the middle.', q: 'What part of the way did he walk?', o: ['1/2 of the way', '1/4 of the way', 'all the way'],
@@ -87,10 +87,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Show *small* and *big* pieces with your hands!', m: { type: 'move', t: 'Hands close together: small pieces, cut in 8. Hands wide apart: big pieces, cut in 2!' } }],
     play: [
       { type: 'order', q: 'First: Bubby\'s four pans, all cut in 6.', steps: ['1/6', '2/6', '4/6', '5/6'], say: 'Order Bubby\'s pans from least to most kugel.', how: ['Same bottom: same-size pieces.', 'Fewer pieces is less.'] },
-      { type: 'sort', q: 'Next: who ate more kugel? Same-size pans.', bins: ['Shimon ate more', 'Yehuda ate more'], cards: [['Shimon 1/4, Yehuda 1/8', 0], ['Shimon 2/6, Yehuda 4/6', 1], ['Shimon 2/3, Yehuda 2/5', 0], ['Shimon 1/8, Yehuda 1/2', 1]],
-        say: 'Sort each pair by who ate more.', how: ['Same bottom? Count the pieces.', 'Same top? Look for bigger pieces.'] },
-      { type: 'write', q: 'Last: Yehuda thinks 1/8 is more than 1/4.', keys: [{ w: ['bigger', 'larger', 'big'], tip: 'Tell which pieces are bigger.' }, { w: ['pieces', 'piece', 'parts', 'cut', 'fourths', 'eighths'], tip: 'Talk about the pieces.' }],
-        min: 6, max: 18, model: 'Fourths are bigger pieces, so 1/4 is more.', say: 'Write why 1/4 is more than 1/8.', how: ['Picture both pans the same size.', 'Cut in 4 or cut in 8: which pieces are bigger?'] }],
+      { type: 'write', q: 'Next: Yehuda thinks 1/8 is more than 1/4.', keys: [{ w: ['bigger', 'larger', 'big'], tip: 'Tell which pieces are bigger.' }, { w: ['pieces', 'piece', 'parts', 'cut', 'fourths', 'eighths'], tip: 'Talk about the pieces.' }],
+        min: 6, max: 18, model: 'Fourths are bigger pieces, so 1/4 is more.', say: 'Write why 1/4 is more than 1/8.', how: ['Picture both pans the same size.', 'Cut in 4 or cut in 8: which pieces are bigger?'] },
+      { type: 'sort', q: 'Last: who ate more kugel? Same-size pans.', bins: ['Shimon ate more', 'Yehuda ate more'], cards: [['Shimon 1/4, Yehuda 1/8', 0], ['Shimon 2/6, Yehuda 4/6', 1], ['Shimon 2/3, Yehuda 2/5', 0], ['Shimon 1/8, Yehuda 1/2', 1]],
+        say: 'Sort each pair by who ate more.', how: ['Same bottom? Count the pieces.', 'Same top? Look for bigger pieces.'] }],
     done: 'Shimon ate more! Same bottom: count the pieces. Same top: bigger pieces win.' });
   ['MATH.FRAC.L04.01', 'MATH.FRAC.L04.02', 'MATH.FRAC.L04.03', 'MATH.FRAC.L04.04', 'MATH.FRAC.L04.05'].forEach(function (id) { var b = B[id]; if (b && b.hook) { delete b.watch; delete b.oops; } });
 
