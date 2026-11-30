@@ -59,3 +59,11 @@ Bored-boy (against G2/G3 math lessons): the same Who's-right trick as G3-MATH.ST
 
 ## Lesson review round 2 (a new fresh agent)
 Correct and clear 2 (no wrong key; the write and the tiles), the rest 3-5. Fixed: the write's answer 4/8 was also a mark on the line (new data, spread 3/8); one key only, with traps for "3 more", "more stubs", "stack"; tiles cut to two slots (1 2/8 = 10/8 could go either way); the Who's right back on Xs vs lengths (the heart of the spread question); the check never shows an empty row. Kit limit noted: the write kind refuses "eighths" as "not a real word" (5 consonants in a row), so "3 eighths" must be typed as 3/8.
+
+## Lesson review round 3 (a new fresh agent; the last round, A9)
+Goal 5, method 4, progression 4, thinking 3, mistakes 4, age fit 4, taught then asked 3, correct and clear 2, warm 5, variety 4, visuals 3, fun 4. Every answer key right. Point 8 was 2 because fair answers were refused; all three causes fixed after round 3:
+- The write's trap "3 more" caught "3/8 more" (a trap may skip one word): the traps are now "3 more xs", "3 more stubs", "3 xs", "more stubs", "13/8". "1 3/8" is not a trap (the checker reads "one" as 1, so it caught "the longest one is 3/8 longer"). Re-tested 14 answers with the real checker: every fair one passes, every listed wrong one is caught.
+- "three eighths" can never pass (the kit calls 5 consonants in a row "not a real word"): the key is gone and the How says "Write the fraction with numbers, like 1/8." Kit limit for the kit seats.
+- The check's number reader did not know "inch" ("2/8 inch" was wrong): fixed in #826, with the lesson's words in the check questions.
+Also fixed: the fbar strip no longer spells out the steps ("Shade both stubs into the new candle."); the tiles ask past one whole again ("so 1 6/8 inches", one order only); "not the Xs" is said fewer times.
+Points that stay at 3, and why (no hold, master prompt 4.2): thinking (learn 1's find shows the plot beside it, a learn card on purpose); taught then asked (the check draws the plot as rows of ✖️, the lesson as stacks: the same idea, the player draws check pictures as text); visuals (the same reason; on a Chromebook the "most often" check scrolls a little).
