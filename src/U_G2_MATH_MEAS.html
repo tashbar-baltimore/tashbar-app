@@ -11,7 +11,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     hook: { kind: 'riddle', pic: '🤔', m: { type: 'clock', h: 4, m: 15 }, t: 'The long hand points to the *3*.', q: 'How many minutes past the hour is it?', o: ['3 minutes', '15 minutes', '30 minutes'],
       pay: '*15 minutes*! The long hand counts by *5s*: 5, 10, 15.' },
     learn: [
-      { t: 'Be the *long hand*!', m: { type: 'move', t: 'Point your arm at the 1, 2, 3. Say 5, 10, 15!' } },
       { t: 'Level 1: *half past*.',
         act: { type: 'clock', h: 10, m: 30, q: 'Break in Naftali\'s cheder ends at 10:30.', say: 'Set the clock to *10:30*.',
           how: ['Half past: the long hand points down to the 6.', 'The short hand is halfway between 10 and 11.'] } },
@@ -25,7 +24,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'timeline', start: 'Wake up', end: 'Bedtime', cards: ['a.m. (before 12 noon)', 'p.m. (after 12 noon)'], open: 2,
         events: [['Leave for cheder 7:50', 0, '7:50 in the morning is before 12 noon: a.m.'], ['Chumash 9:15', 0, '9:15 in the morning is before 12 noon: a.m.'], ['Bus home 3:25', 1, '3:25 in the afternoon is after 12 noon: p.m.'], ['Supper 6:10', 1, 'Supper at 6:10 is after 12 noon: p.m.']],
         q: 'Chaim\'s day, from waking up to bedtime.', say: 'Put each part of Chaim\'s day on its card.', how: ['Before 12 noon is a.m.', 'After 12 noon is p.m.'] },
-      { type: 'organizer', shape: 'compare', q: 'Yisroel\'s clock: the short hand is between 2 and 3. The long hand is on the 9.', m: { type: 'clock', h: 2, m: 45 },
+      { type: 'organizer', shape: 'compare', q: 'Yisroel\'s clock. The short hand is between 2 and 3. The long hand is on the 9.', m: { type: 'clock', h: 2, m: 45 },
         cols: ['Short hand', 'Long hand'], rows: ['It tells', 'Number in the time'], cards: ['the hour', 'the minutes', '2', '45'], extra: ['9', '3'],
         say: 'Fill in the chart for Yisroel\'s clock.', how: ['The short hand tells the hour. Not at 3 yet: still the 2 hour.', 'The long hand: count by 5s to its number.'] } ],
     done: 'Short hand: the *hour*. Long hand: count by *5s*.' });
