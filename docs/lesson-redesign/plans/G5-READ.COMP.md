@@ -8,7 +8,7 @@
 - Round 2 versions live ONLY in `src/U_G5_READ_COMP.html` (`L()`, `HOW()`). No shared data file, pack or TL_PACKS line is touched.
 - **Check questions** (Show me) are the static `check:[...]` lists in those files: 3 per lesson, no generator, each on a COLD passage the lesson never uses. All 39 were read with their passages. **All fair** (one right answer each, nothing printed). .06-.09 had no "How to do it" lines of their own (only .08): `HOW()` now gives each a line that shows the way, not the answer.
 - **Boy's order** = id order (CoreDataC45.js `after:` chain): .06, .07, .08, .09, .10, .11, .12, .13, .14, .15, .16, .17, .18.
-- **Batches:** 1 = .06-.09 (built); 2 = .10-.12; 3 = .13-.15; 4 = .16-.18.
+- **Batches:** 1 = .06-.09 (built, live); 2 = .10-.13 (built: section "Batch 2" at the end); 3 = .14-.16; 4 = .17-.18.
 - **Kit (A4):** organizer (web, chain, compare), write, edit, dictation, combine, storymap, label (letter), graph, timeline: all DONE. Nothing WAITING-KIT.
 
 ## Unit-wide variety (A5, A7)
@@ -123,3 +123,69 @@ The gate's 4.3 rules failed all four lessons (realpic, writemake, orgmix). Chang
 - **Try it orders now:** .06 edit, storymap, write, dictation · .07 write, storymap, findall, organizer web · .08 findall, write, dictation, storymap · .09 sort, write, timeline, organizer compare. The 3rd and 4th screens have nothing to read and get the whole screen; every other Try it screen has its passage on the left.
 - **wordy / short:** reading passages cut to 30 words or fewer (.08 drive text, .09 facts, .07 case); every sentence 10 words or fewer. wrongmix and writelast: none.
 - Gate: no FAIL for READ.COMP.L06. Audits: all four mastered, 0 page errors at both sizes (the pictures checked with the library files served). Write tests (wt4.js): same results as round 3.
+
+## Batch 2 (.10-.13): the plan (master prompt 4.3)
+**Order** (CoreDataC45.js `after:` chain): .10 follows READ.LIT.L06.09, .11 and .12 follow it, .13 follows READ.FLU.L06.03. So the unit order is .06 ... .09, .10, .11, .12, .13.
+**Check questions read first** (with their cold passages): .10 reef (Q1 leave out the astronaut wow fact, Q2 key detail = the algae share food, Q3 the summary that covers the whole article with no opinion); .11 trench (Q1 comparison of two heights, Q2 sequence "sank ... stayed ... then rose", Q3 cause and effect with NO signal word); .12 salt sea (Q1 the outside guess "seaweed", Q2 and Q3 "which answer uses the text"); .13 crater texts (Q1 Text A is cause and effect, Q2 Text B is compare and contrast, Q3 its words both / while / unlike). All 12 are fair: one right answer each, nothing printed. None had a "How to do it" line: `HOW()` gives each one that shows the way, not the answer.
+**Lessons learned from batch 1, applied here:** every write key tested with 10+ fair and unfair sentences; help boxes show a way, never the answer; the case is never solved in the hook; nothing under the Check bar at 1366x768; no 3-button pick counted as making (no combine: its 2-4 joining words are a pick); no q line that repeats the say line; every "why" wrong answer a near miss; no quotation marks inside cloze options; no batch-1 name, setting, hook kind or hook look.
+
+**Kinds and budgets (the gate counts the whole unit, 8 lessons):** organizer in 2 of 4 here (.10 web, .11 chain) + 2 in batch 1 = 4 of 8 (half: allowed). Write in 2 of 4 (.10, .12), never last: writelast 0 of 8 (leaves batches 3-4 their quarter). No "What's wrong?" hook. Non-write real making per lesson: .10 storymap + organizer; .11 timeline + organizer; .12 label + storymap; .13 timeline + storymap. Judging screens: 0 (no mis:true, no "Who's right?").
+
+| | style | setting | names | hook kind (buttons?), picture | first Try | Try order | real making (not write) | new words |
+|---|---|---|---|---|---|---|---|---|
+| .10 | teachback | a honey farm before Rosh Hashanah | Akiva, Ari | fact (none), `bees-on-flower-pollen` | storymap | storymap, organizer web, write, findall | storymap, organizer | *summary*, *key detail*, *leave out* |
+| .11 | discover | late summer at home: a hurricane article | Yoni | predict (3), `core-c45-p-hunters` | timeline | timeline, edit, organizer chain | timeline, organizer | *cause and effect*, *sequence*, *comparison* |
+| .12 | story | bein hazmanim bike ride to the old water tower | Tzvi, Dod Shmuel | story (none), `core-c45-p-tower` | evidence | evidence, write, label, storymap | label (the tower picture), storymap | *outside guess*, *from the text* |
+| .13 | workshop | Elul: three short shofar texts for the shul sheet | Nachum | oddone (3), ordered: G5-READ.COMP-4 | timeline | timeline, storymap, findall | timeline, storymap | *signal words*, *time order*, *compare and contrast* |
+Hook kinds in the unit: puzzle, mystery, challenge, notice, fact, predict, story, oddone (8 different). Guess buttons alternate (.09 yes, .10 no, .11 yes, .12 no, .13 yes). Styles: no two in a row alike. First Try kinds differ from the lesson before (.11 and .13 both open with a timeline, two lessons apart, on different texts).
+
+### READ.COMP.L06.10 Sum Up an Article: "The honey farm sign" (teachback)
+- **Skill (what a person who sums up does):** finds each part's big idea, keeps the key details that explain it, leaves out wow facts and opinions, says the whole article in two sentences. Retrieval: Grade 4 READ.COMP.L05.20 (the best summary).
+- **Hook** `fact`, no buttons, photo bees on a flower: "A honeybee visits up to 100 flowers on one trip!" q "Would Akiva put that in a short summary?" pay "Fun, but no! A *summary* keeps big ideas and *key details*."
+- **Learn 1** (I do, picture): a filled web (big idea "Apples go from tree to table each fall." with three key details). "A *summary* keeps the big idea and *key details*. *Leave out* extras."
+- **Learn 2** (we do, evidence): tap the sentence the whole apple paragraph is about (not the "hundreds of apples" wow fact).
+- **Try 1 storymap** (sign Part 1 / Part 2): Part 1 is about "Bees make honey from nectar."; Part 2 "Bees save honey for winter."; extras "A bee visits 100 flowers a trip." and "Honey cells are made of wax." Why: a wow fact is not the whole part.
+- **Try 2 organizer web** (big idea "Bees make honey to eat in winter."): key details sip nectar / turn it into honey / store it in wax cells; extras "A hive can hold 50,000 bees." and the 100 flowers (tell lines say why they stay out).
+- **Try 3 write** (`what: 'summary'`): two sentences for his little brother. Keys: Part 1 (nectar, make, turn ...) and Part 2 (winter); soft trap the wow numbers; trap opinions. Model: "Bees make honey from nectar all summer. They store it in wax cells and eat it in winter."
+- **Try 4 findall** (whole screen): Ari's summary; tap what to cut: the wow fact and the opinion "Bees are the coolest bugs ever." Write is not last.
+- **Checks:** Q1 leave out: Try 1 extras, Try 2 extras, Try 4. Q2 key detail: Try 2 (a key detail explains the big idea). Q3 best summary: Try 3 (both parts, no opinion), Try 4.
+
+### READ.COMP.L06.11 Link Map: "The hurricane hunters" (discover)
+- **Skill:** names how two ideas link (one made the other happen; one came next; two things side by side), using signal words or, with none, the link question, and maps it in the shape that fits. Retrieval: .07 joining clues; Grade 4 READ.COMP.L05.14 signal words.
+- **Hook** `predict`, 3 buttons, photo the hurricane hunter plane: "Yoni reads: a plane flies right into a hurricane!" q "What do you think it does in there?" (Measure the storm / Push the storm back / Make the rain stop). pay names the link, not a check answer.
+- **Learn 1** (picture): three chips: cause and effect (so, because), sequence (first, then, finally), comparison (but, while, both).
+- **Learn 2** (we do, findall): pairs with NO signal word: tap every pair where one made the other happen (the wind / the trees; the warm sea / the storm), not "The plane flew in. Later, it flew home." or the contrast pair. This teaches Q3.
+- **Try 1 timeline** (sequence): first / next / finally of the plane's trip; why: the steps tell what came next, not what caused it.
+- **Try 2 edit** (comparison): Yoni's caption "A thunderstorm lasts an hour, so a hurricane lasts days. First storms bring wind and rain." Fix so -> while, First -> Both.
+- **Try 3 organizer chain** (whole screen, cause and effect): warm ocean -> the storm grows stronger -> its winds can throw chairs -> families bring chairs inside; extras "The plane flies home." and "A thunderstorm lasts an hour."
+- **Checks:** Q1 comparison: Try 2, learn 1. Q2 sequence: Try 1. Q3 cause and effect with no signal word: learn 2, Try 3. Visual plan V3 (HIGH): he builds the timeline and the chain; the comparison is a caption he fixes (the compare chart is in .13 and batch 3).
+
+### READ.COMP.L06.12 Explain It with the Text: "The old water tower" (story)
+- **Skill:** answers a why-question with the text's own detail and leaves out outside guesses that only sound right. Retrieval: .06 quoting exact words, .08 proof.
+- **Text (the sign at the tower, 22 words):** Pumps fill the tank at night. Few people use water then. Water flows downhill. From up high, it rushes to every sink. (Accurate: a raised tank feeds the pipes by gravity; pumps fill it when use is low.)
+- **Hook** `story`, no buttons, photo the stone water tower cut away to show its pipe: "Tzvi and Dod Shmuel bike to the old water tower." q "Why keep a town's water way up high?" pay: Tzvi has a guess; now the sign.
+- **Learn 1** (picture): a two-box chart "Why is the cholent hot at lunch?": outside guess "Abba likes it hot." / from the text "It cooks on the blech all night."
+- **Learn 2** (we do, findall): tap every outside guess (keeps water cold; birds cannot drink it) among sign facts.
+- **Try 1 evidence:** why is the tank so high? The sign's reason is "Water flows downhill."; "The tower is made of stone." is true but explains nothing.
+- **Try 2 write:** "Water reaches every sink because ..." with two details: where it starts (high, tank) and which way it flows (downhill, down, rushes). Traps: cold, birds, clean.
+- **Try 3 label** (whole screen, the tower picture): water stored up high / water rushes down / water reaches every sink; extra labels are guesses (keeps water cold, a lookout for birds).
+- **Try 4 storymap:** "Why do pumps fill the tank at night?": my words / the sign's words (in quotation marks) / the guess to leave out; extra "Water flows downhill." (true, from the sign, but it answers a different why).
+- **Checks:** Q1 outside guess: learn 2, Try 3 extras, Try 4. Q2-Q3 the answer that uses the text: Try 1, Try 2, Try 4.
+
+### READ.COMP.L06.13 Built Two Ways: "Three shofar texts for Elul" (workshop)
+- **Skill:** sees that texts on one topic can be built differently, names the build from its signal words, and builds each text's shape. Retrieval: .11 links.
+- **Hook** `oddone`, 3 buttons (picture ordered, G5-READ.COMP-4): three openings; which is built a different way? The compare one ("Both are horns, while one is long."). pay names time order and compare; cause and effect is not mentioned.
+- **Learn 1** (picture, table): four builds and their signal words (time order; compare and contrast; cause and effect; problem and solution).
+- **Learn 2** (we do, cloze): Text C, why a shofar sounds: "He blows, ___ his lips buzz." (so / while / finally): a cause and effect build.
+- **Try 1 timeline** (Text A, how a shofar is made): soak / heat until it bends / drill the mouthpiece / polish, each onto First / Next / Then / Finally.
+- **Try 2 storymap** (Text B compare): only the ram's horn (short and curved) / both (blown on Rosh Hashanah) / only the Yemenite shofar (long and twisty); extras from Texts A and C.
+- **Try 3 findall** (whole screen): tap every signal word that compares: both, while, unlike (not so, first, finally).
+- **Checks:** Q1 cause and effect: learn 1-2, why in Try 1. Q2 compare and contrast: Try 2. Q3 both / while / unlike: Try 3, learn 2.
+- **Accuracy:** a shofar is a horn soaked, heated to soften and shape, drilled and polished; the long twisty Yemenite shofar is from a kudu; both are blown on Rosh Hashanah. Lips buzz, the air in the horn shakes, the shofar sounds. REBBE: review after live (shofar).
+
+### Batch 2 as built (2026-11-30, taken over by session_01884AzDCJ5B9GPii6xxVoSR; master prompt 4.4)
+- .10 Try it: organizer web (key details vs wow facts), write the summary, combine two key details (big moment). Learn 2 now uses a rain paragraph (not the apple big idea from learn 1).
+- .11 Try it: timeline, edit the caption's signal words (big moment), chain with its own story text.
+- .12 Try it: write, label the tower (big moment), storymap (answer, proof, guess) with the sign on screen. The evidence Try was dropped (at most 2 slot screens).
+- .13 Learn: cloze on Text B's compare word. Try it: timeline (Text A), storymap (Text B only), combine (Text C cause and effect).
+- Who's right?: none in batch 2. Write as the last Try: none in batch 2.
