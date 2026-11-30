@@ -18,13 +18,13 @@
 | Row | Grade | Unit (lessons) | Lessons | Round 1 | Status | Owner (session link) | Last update (UTC) | Where I am / pull requests |
 |---|---|---|---|---|---|---|---|---|
 | G2-MATH.GEO | 2 | MATH.GEO.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 20:53 | 1 of 1 live (#731) |
-| G2-MATH.MEAS | 2 | MATH.MEAS.L03 | 4 | 0 | IN REVIEW | https://claude.ai/code/session_01JPKZXFYxQqpJqF2JLuQi26 | 2026-11-30 06:41 | 3 of 4 live (#800, #762). open: #816 |
+| G2-MATH.MEAS | 2 | MATH.MEAS.L03 | 4 | 0 | DONE | https://claude.ai/code/session_01JPKZXFYxQqpJqF2JLuQi26 | 2026-11-30 06:41 | 4 of 4 live (#816, #800, #762) |
 | G2-MATH.NUM | 2 | MATH.NUM.L03 | 2 | 0 | DONE | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 17:04 | 2 of 2 live (#733) |
-| G2-MATH.OPS | 2 | MATH.OPS.L03 | 6 | 6 of 6 (UPGRADE) | DONE | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 20:52 | 6 of 6 live (#739, #749) |
+| G2-MATH.OPS | 2 | MATH.OPS.L03 | 6 | 6 of 6 (UPGRADE) | DONE | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-29 20:52 | 6 of 6 live (#774, #739, #749) |
 | G2-MATH.PV | 2 | MATH.PV.L03 | 4 | 4 of 4 (UPGRADE) | SAMPLE (built by the HoS session; copy its quality) | | | |
 | G2-MATH.STAT | 2 | MATH.STAT.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-29 18:47 | 1 of 1 live (#763) |
 | G2-READ.COMP | 2 | READ.COMP.L03 | 6 | 0 | SAMPLE (built by the HoS session; copy its quality) | | | |
-| G2-READ.FLU | 2 | READ.FLU.L03 | 20 | 0 | IN REVIEW | https://claude.ai/code/session_015qUdtmxjbPLWBmQaB4ZWjm | 2026-11-30 06:56 | 0 of 20 live. open: #862, #865 |
+| G2-READ.FLU | 2 | READ.FLU.L03 | 20 | 0 | IN REVIEW | https://claude.ai/code/session_015qUdtmxjbPLWBmQaB4ZWjm | 2026-11-30 12:47 | 15 of 20 live (#890, #862). open: #889, #891 (#889 = batch 2: test failed, owner pushed 12:47, but its lessons .06-.10 already went live inside #890, so it can be closed; #891 = batch 4, .16-.20: test passed, waiting to go live) |
 | G2-READ.LIT | 2 | READ.LIT.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 04:49 | 1 of 1 live (#837) |
 | G2-READ.LV | 2 | READ.LV.L03 | 6 | 0 | DONE | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-29 21:21 | 6 of 6 live (#768) |
 | G2-READ.PHON | 2 | READ.PHON.L03 | 18 | 0 | DONE | https://claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5 | 2026-11-30 00:39 | 18 of 18 live (#810, #784) |
@@ -32,62 +32,62 @@
 | G2-LANG.GRAM | 2 | LANG.GRAM.L03 | 4 | 4 of 4 (UPGRADE) | DONE | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-29 21:34 | 4 of 4 live (#782) |
 | G2-LANG.MECH | 2 | LANG.MECH.L03 | 2 | 0 | DONE | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-29 19:49 | 2 of 2 live (#767) |
 | G2-LANG.SENT | 2 | LANG.SENT.L03 | 3 | 3 of 3 (UPGRADE) | DONE | https://claude.ai/code/session_018i8rBsRi2zu2VVpvGQpMkt | 2026-11-29 19:54 | 3 of 3 live (#759) |
-| G2-LANG.USE | 2 | LANG.USE.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01Cri5bREwAh5Z6eYrnDS3s2 | 2026-11-29 22:00 | 1 of 1 live (#758) |
+| G2-LANG.USE | 2 | LANG.USE.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01Cri5bREwAh5Z6eYrnDS3s2 | 2026-11-29 22:00 | 1 of 1 live (#794, #758) |
 | G2-WRIT.ESSAY | 2 | WRIT.ESSAY.L03 | 4 | 4 of 4 (UPGRADE) | DONE | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-30 02:13 | 4 of 4 live (#772) |
 | G2-WRIT.HAND | 2 | WRIT.HAND.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw | 2026-11-29 22:30 | 1 of 1 live (#799) |
 | G2-WRIT.PARA | 2 | WRIT.PARA.L03 | 5 | 5 of 5 (UPGRADE) | DONE | https://claude.ai/code/session_01884AzFQnhhmeUhUd1DSB9h | 2026-11-29 23:22 | 5 of 5 live (#805, #803) |
 | G2-WRIT.RES | 2 | WRIT.RES.L03 | 2 | 2 of 2 (UPGRADE) | DONE | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 00:30 | 2 of 2 live (#783) |
 | G2-WRIT.SENT | 2 | WRIT.SENT.L03 | 1 | 0 | DONE | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-29 20:54 | 1 of 1 live (#775) |
-| G3-MATH.ALG | 3 | MATH.ALG.L04 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 07:06 | 0 of 1 live. open: #786 |
-| G3-MATH.FRAC | 3 | MATH.FRAC.L04 | 5 | 0 | DONE | https://claude.ai/code/session_0131oV4UdJEpr2KJcDM99eAd | 2026-11-30 06:41 | 5 of 5 live (#836) |
+| G3-MATH.ALG | 3 | MATH.ALG.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 08:29 | 1 of 1 live (#786) |
+| G3-MATH.FRAC | 3 | MATH.FRAC.L04 | 5 | 0 | DONE | https://claude.ai/code/session_0131oV4UdJEpr2KJcDM99eAd | 2026-11-30 11:42 | 5 of 5 live (#836) |
 | G3-MATH.GEO | 3 | MATH.GEO.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-30 03:34 | 1 of 1 live (#851) |
 | G3-MATH.MEAS | 3 | MATH.MEAS.L04 | 5 | 0 | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-29 23:30 | 5 of 5 live (#801) |
-| G3-MATH.OPS | 3 | MATH.OPS.L04 | 9 | 0 | BUILDING | https://claude.ai/code/session_01AAtYypCGtSCoeYHUpSUAdF | 2026-11-30 06:28 | 0 of 9 live. branch claude/work-G3-MATH.OPS-1 |
+| G3-MATH.OPS | 3 | MATH.OPS.L04 | 9 | 0 | IN REVIEW | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 13:39 | 3 of 9 live (#897). open: #906, #907 (#906 check-question fixes and #907 batch 2: tests running; batch 3 built on claude/work-G3-MATH.OPS-3, opens after #907) |
 | G3-MATH.PV | 3 | MATH.PV.L04 | 1 | 0 | DONE | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-11-30 01:26 | 1 of 1 live (#788) |
 | G3-MATH.STAT | 3 | MATH.STAT.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-29 22:02 | 1 of 1 live (#796) |
 | G3-READ.COMP | 3 | READ.COMP.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 01:11 | 1 of 1 live (#814) |
-| G3-READ.FLU | 3 | READ.FLU.L04 | 2 | 0 | IN REVIEW | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-11-30 06:33 | 0 of 2 live. open: #828 |
+| G3-READ.FLU | 3 | READ.FLU.L04 | 2 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-11-30 06:33 | 2 of 2 live (#828) |
 | G3-READ.LIT | 3 | READ.LIT.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw | 2026-11-30 02:15 | 1 of 1 live (#845) |
 | G3-READ.VOC | 3 | READ.VOC.L04 | 4 | 0 | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 00:58 | 4 of 4 live (#812) |
 | G3-LANG.GRAM | 3 | LANG.GRAM.L04 | 4 | 4 of 4 (UPGRADE) | DONE | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-30 04:31 | 4 of 4 live (#815) |
 | G3-LANG.MECH | 3 | LANG.MECH.L04 | 3 | 0 | DONE | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 03:57 | 3 of 3 live (#853) |
-| G3-LANG.SENT | 3 | LANG.SENT.L04 | 4 | 4 of 4 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-30 06:26 | 0 of 4 live. open: #861 |
+| G3-LANG.SENT | 3 | LANG.SENT.L04 | 4 | 4 of 4 (UPGRADE) | DONE | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-30 06:26 | 4 of 4 live (#861) |
 | G3-LANG.USE | 3 | LANG.USE.L04 | 1 | 0 | DONE | https://claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5 | 2026-11-30 02:04 | 1 of 1 live (#818) |
 | G3-WRIT.ESSAY | 3 | WRIT.ESSAY.L04 | 6 | 6 of 6 (UPGRADE) | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 04:22 | 6 of 6 live (#820) |
-| G3-WRIT.PARA | 3 | WRIT.PARA.L04 | 16 | 16 of 16 (UPGRADE) | BUILDING | https://claude.ai/code/session_018i8rBsRi2zu2VVpvGQpMkt | 2026-11-30 06:48 | 0 of 16 live. branch claude/work-G3-WRIT.PARA-1 |
-| G3-WRIT.RES | 3 | WRIT.RES.L04 | 4 | 4 of 4 (UPGRADE) | BUILDING | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 07:08 | 0 of 4 live. branch claude/work-G3-WRIT.RES-1 |
+| G3-WRIT.PARA | 3 | WRIT.PARA.L04 | 16 | 16 of 16 (UPGRADE) | BUILDING | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-30 13:43 | 0 of 16 live. branch claude/work-G3-WRIT.PARA-1 (taken over 12:54 from session_018i8rBs, stale since 06:48; main merged 13:43) |
+| G3-WRIT.RES | 3 | WRIT.RES.L04 | 4 | 4 of 4 (UPGRADE) | DONE | https://claude.ai/code/session_01BjtXCTnczHguxY6C2dGRdj | 2026-11-30 09:07 | 4 of 4 live (#875) |
 | G4-MATH.ALG | 4 | MATH.ALG.L05 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_011PPoh5qqXBhSE5qAXu1jaw | 2026-11-30 04:06 | 1 of 1 live (#852) |
 | G4-MATH.FRAC | 4 | MATH.FRAC.L05 | 3 | 3 of 3 (UPGRADE) | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 04:39 | 3 of 3 live (#856) |
 | G4-MATH.GEO | 4 | MATH.GEO.L05 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-30 04:24 | 1 of 1 live (#832) |
-| G4-MATH.MEAS | 4 | MATH.MEAS.L05 | 2 | 2 of 2 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-11-30 06:35 | 0 of 2 live. open: #834, #823 |
+| G4-MATH.MEAS | 4 | MATH.MEAS.L05 | 2 | 2 of 2 (UPGRADE) | DONE | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-11-30 12:26 | 2 of 2 live (#834) |
 | G4-MATH.NUM | 4 | MATH.NUM.L05 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_01RanvknxBnrnvbpAwiQmi3J | 2026-11-30 05:18 | 1 of 1 live (#833) |
-| G4-MATH.OPS | 4 | MATH.OPS.L05 | 3 | 3 of 3 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-11-30 06:41 | 0 of 3 live. open: #842 |
+| G4-MATH.OPS | 4 | MATH.OPS.L05 | 3 | 3 of 3 (UPGRADE) | DONE | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-11-30 09:21 | 3 of 3 live (#842) |
 | G4-MATH.PV | 4 | MATH.PV.L05 | 2 | 2 of 2 (UPGRADE) | DONE | https://claude.ai/code/session_01Ub8m77u8ywVxpNp9axsw2z | 2026-11-30 02:27 | 2 of 2 live (#843) |
 | G4-MATH.STAT | 4 | MATH.STAT.L05 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g | 2026-11-30 06:23 | 1 of 1 live (#831) |
-| G4-READ.COMP | 4 | READ.COMP.L05 | 21 | 12 of 21 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g | 2026-11-30 07:12 | 5 of 21 live (#844). open: #864, #868 |
-| G4-READ.FLU | 4 | READ.FLU.L05 | 23 | 3 of 23 (UPGRADE) | BUILDING | https://claude.ai/code/session_01RanvknxBnrnvbpAwiQmi3J | 2026-11-30 06:36 | 0 of 23 live. branch claude/work-G4-READ.FLU-1 |
-| G4-READ.LIT | 4 | READ.LIT.L05 | 16 | 4 of 16 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01RanvknxBnrnvbpAwiQmi3J | 2026-11-30 06:55 | 0 of 16 live. open: #848 |
-| G4-READ.VOC | 4 | READ.VOC.L05 | 7 | 0 | BUILDING | https://claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5 | 2026-11-30 07:16 | 0 of 7 live. branch claude/work-G4-READ.VOC-1 |
+| G4-READ.COMP | 4 | READ.COMP.L05 | 21 | 12 of 21 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g | 2026-11-30 12:20 | 12 of 21 live (#868, #864, #844). open: #892, #900 (batches 4 and 5: tests passed, waiting to go live; all 21 lessons built) |
+| G4-READ.FLU | 4 | READ.FLU.L05 | 23 | 3 of 23 (UPGRADE) | BUILDING | https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g | 2026-11-30 12:41 | 0 of 23 live. branch claude/work-G4-READ.FLU-2 (taken over 12:24 after the 06:36 hand-back; batch 1, .02-.05, built; review and pull request next) |
+| G4-READ.LIT | 4 | READ.LIT.L05 | 16 | 4 of 16 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01RanvknxBnrnvbpAwiQmi3J | 2026-11-30 12:37 | 4 of 16 live (#848). open: #898 (batch 2: test passed, waiting to go live). Batch 3 started on claude/work-G4-READ.LIT-3 (12:37) |
+| G4-READ.VOC | 4 | READ.VOC.L05 | 7 | 0 | OPEN | https://claude.ai/code/session_01TScHB5hGhNCB6qWemH2cT5 | 2026-11-30 07:16 | STALE (quiet since 07:16): carry on from claude/work-G4-READ.VOC-1; 0 of 7 live |
 | G4-LANG.GRAM | 4 | LANG.GRAM.L05 | 3 | 3 of 3 (UPGRADE) | DONE | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-30 02:49 | 3 of 3 live (#847) |
-| G4-LANG.MECH | 4 | LANG.MECH.L05 | 2 | 0 | BUILDING | https://claude.ai/code/session_01TScHB4vrjjV8VuRNN2QCor | 2026-11-30 07:13 | 0 of 2 live. branch claude/work-G4-LANG.MECH-1 |
-| G4-LANG.SENT | 4 | LANG.SENT.L05 | 3 | 3 of 3 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-11-30 07:00 | 0 of 3 live. open: #866 |
-| G4-LANG.USE | 4 | LANG.USE.L05 | 3 | 2 of 3 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01Ub8m77u8ywVxpNp9axsw2z | 2026-11-30 07:07 | 0 of 3 live. open: #867 |
-| G4-WRIT.ESSAY | 4 | WRIT.ESSAY.L05 | 7 | 1 of 7 (UPGRADE) | OPEN | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-30 02:30 | STALE (quiet since 02:30): carry on from claude/work-G4-WRIT.ESSAY-1; 0 of 7 live |
-| G4-WRIT.PARA | 4 | WRIT.PARA.L05 | 16 | 9 of 16 (UPGRADE) | OPEN | https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw | 2026-11-30 03:26 | STALE (quiet since 03:26): carry on from claude/work-G4-WRIT.PARA-1; 0 of 16 live |
-| G4-WRIT.RES | 4 | WRIT.RES.L05 | 3 | 0 | IN REVIEW | https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M | 2026-11-30 07:24 | 0 of 3 live. open: #849 |
+| G4-LANG.MECH | 4 | LANG.MECH.L05 | 2 | 0 | DONE | https://claude.ai/code/session_01TScHB4vrjjV8VuRNN2QCor | 2026-11-30 12:25 | 2 of 2 live (#902) |
+| G4-LANG.SENT | 4 | LANG.SENT.L05 | 3 | 3 of 3 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-11-30 12:37 | 0 of 3 live. open: #866 (test passed; label clash again since main moved; owner last pushed 12:37, 73 minutes; one HoS question) |
+| G4-LANG.USE | 4 | LANG.USE.L05 | 4 | 2 of 3 (UPGRADE) | DONE | https://claude.ai/code/session_01Ub8m77u8ywVxpNp9axsw2z | 2026-11-30 07:07 | 4 of 4 live (#867) |
+| G4-WRIT.ESSAY | 4 | WRIT.ESSAY.L05 | 7 | 1 of 7 (UPGRADE) | BUILDING | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-11-30 12:53 | 3 of 7 live (#894). branch claude/work-G4-WRIT.ESSAY-2 (batch 2, .04-.07; first build 12:53) |
+| G4-WRIT.PARA | 4 | WRIT.PARA.L05 | 16 | 9 of 16 (UPGRADE) | OPEN | https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M | 2026-11-30 10:28 | STALE (quiet since 10:28): carry on from claude/work-G4-WRIT.PARA-3 (HANDOFF.md: batches 2 and 3, .10-.17, built and reviewed; merge main and open the batch 2 pull request); 4 of 16 live (#879) |
+| G4-WRIT.RES | 4 | WRIT.RES.L05 | 3 | 0 | DONE | https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M | 2026-11-30 07:38 | 3 of 3 live (#870) |
 | G4-SS.GEO | 4 | SS.GEO.L05 | 2 | 2 of 2 (UPGRADE) | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-11-30 04:00 | 2 of 2 live (#854) |
-| G4-SS.HIST | 4 | SS.HIST.L05 | 3 | 3 of 3 (UPGRADE) | OPEN | https://claude.ai/code/session_01JPKZXFucNDicLmYtXdkpw5 | 2026-11-30 04:01 | STALE (quiet since 04:01): carry on from claude/work-G4-SS.HIST-1; 0 of 3 live |
+| G4-SS.HIST | 4 | SS.HIST.L05 | 3 | 3 of 3 (UPGRADE) | OPEN | https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 | 2026-11-30 07:52 | STALE (quiet since 07:52): carry on from claude/work-G4-SS.HIST-1; 0 of 3 live |
 | G4-SS.JHIST | 4 | SS.JHIST.L05 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 04:51 | 1 of 1 live (#858) |
-| G4-SCI.SKY | 4 | SCI.SKY.L05 | 4 | 4 of 4 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 05:17 | 0 of 4 live. open: #859 |
-| G5-READ.COMP | 5 | READ.COMP.L06 | 13 | 4 of 13 (UPGRADE) | BUILDING | https://claude.ai/code/session_011PPoh5qqXBhSE5qAXu1jaw | 2026-11-30 05:58 | 0 of 13 live. branch claude/work-G5-READ.COMP-1 |
-| G5-READ.FLU | 5 | READ.FLU.L06 | 24 | 2 of 24 (UPGRADE) | BUILDING | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 06:08 | 0 of 24 live. branch claude/work-G5-READ.FLU-1 |
-| G5-READ.LIT | 5 | READ.LIT.L06 | 25 | 16 of 25 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 06:51 | 0 of 25 live. open: #863 |
-| G5-READ.VOC | 5 | READ.VOC.L06 | 5 | 5 of 5 (UPGRADE) | BUILDING | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-30 07:21 | 0 of 5 live. branch claude/work-G5-READ.VOC-1 |
-| G5-LANG.GRAM | 5 | LANG.GRAM.L06 | 4 | 4 of 4 (UPGRADE) | OPEN | | | |
-| G5-LANG.MECH | 5 | LANG.MECH.L06 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
-| G5-LANG.SENT | 5 | LANG.SENT.L06 | 3 | 3 of 3 (UPGRADE) | OPEN | | | |
-| G5-WRIT.ESSAY | 5 | WRIT.ESSAY.L06 | 9 | 3 of 9 (UPGRADE) | OPEN | | | |
-| G5-WRIT.PARA | 5 | WRIT.PARA.L06 | 12 | 1 of 12 (UPGRADE) | OPEN | | | |
+| G4-SCI.SKY | 4 | SCI.SKY.L05 | 4 | 4 of 4 (UPGRADE) | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 10:06 | 4 of 4 live (#859) |
+| G5-READ.COMP | 5 | READ.COMP.L06 | 13 | 4 of 13 (UPGRADE) | OPEN | https://claude.ai/code/session_011PPoh5qqXBhSE5qAXu1jaw | 2026-11-30 11:04 | STALE (quiet since 11:04): carry on from claude/work-G5-READ.COMP-2 (HANDOFF.md: batch 2, .10-.13, built; next: pictures at both sizes, review, pull request); 4 of 13 live (#882) |
+| G5-READ.FLU | 5 | READ.FLU.L06 | 24 | 2 of 24 (UPGRADE) | OPEN | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 12:15 | STALE (the owner quiet since 10:35; last commit the coordinator's merge at 12:15): carry on from claude/work-G5-READ.FLU-2 (batch 2 planned and reviewed, no HANDOFF.md); 4 of 24 live (#884) |
+| G5-READ.LIT | 5 | READ.LIT.L06 | 26 | 16 of 25 (UPGRADE) | DONE | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 12:51 | 26 of 26 live (#903, #896, #888, #885, #877, #873, #863) (the unit has 26 lessons, .01-.14 and .30-.41; the board listed 25) |
+| G5-READ.VOC | 5 | READ.VOC.L06 | 5 | 5 of 5 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE | 2026-11-30 12:36 | 0 of 5 live. open: #895 (.03-.07: test passed, waiting to go live) |
+| G5-LANG.GRAM | 5 | LANG.GRAM.L06 | 4 | 4 of 4 (UPGRADE) | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-11-30 08:54 | 4 of 4 live (#874) |
+| G5-LANG.MECH | 5 | LANG.MECH.L06 | 3 | 3 of 3 (UPGRADE) | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-11-30 09:01 | 3 of 3 live (#876) |
+| G5-LANG.SENT | 5 | LANG.SENT.L06 | 3 | 3 of 3 (UPGRADE) | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-11-30 11:36 | 3 of 3 live (#883) |
+| G5-WRIT.ESSAY | 5 | WRIT.ESSAY.L06 | 9 | 3 of 9 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-11-30 13:42 | 6 of 9 live (#904). open: #908 (batch 3: test running). Batches 1 and 2 went live together in #904 (#893 closed) |
+| G5-WRIT.PARA | 5 | WRIT.PARA.L06 | 12 | 1 of 12 (UPGRADE) | BUILDING | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-11-30 13:00 | 0 of 12 live. branch claude/work-G5-WRIT.PARA-1 (new claim 12:26: unit plan and first build; plan review running) |
 | G5-WRIT.RES | 5 | WRIT.RES.L06 | 3 | 0 | OPEN | | | |
 | G5-SS.CIV | 5 | SS.CIV.L06 | 2 | 0 | OPEN | | | |
 | G5-SS.HIST | 5 | SS.HIST.L06 | 3 | 0 | OPEN | | | |
