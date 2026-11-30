@@ -40,11 +40,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Tap the words that make it a complete sentence.',
         how: ['Who was there? What did they do?'],
         why: { q: 'Why not "After the rain stopped"?', o: ['The line would still not be finished', 'It is too long', 'Rain is not allowed'], a: 'The line would still not be finished' } },
-      { type: 'write', q: 'Pinchas wrote: "If the bus is late on Monday." Finish his thought.', what: 'sentence', start: 'If the bus is late on Monday,',
-        keys: [{ w: ['we', 'i', 'you', 'he', 'they', 'the', 'class', 'rebbi', 'boys', 'everyone', 'school', 'call', 'wait', 'walk', 'start', 'come', 'stay', 'go', 'tell', 'miss', 'use', 'learn', 'daven', 'take', 'ride', 'drive', 'begin', 'meet', 'will', 'can', 'should', 'must'], neg: false, tip: 'Tell what happens then: who does what?' }],
-        caps: true, min: 2, max: 20, model: 'If the bus is late on Monday, we will walk to school.',
-        say: 'Finish Pinchas\'s line so the thought is complete.',
-        how: ['An if line needs a then part.', 'Like this: If it snows, we stay inside.'] },
       { type: 'edit', q: 'Mendy\'s report has two fragments. Join each to the line before.',
         t: 'A firefighter showed us the truck. Next to the big ladder. Avraham climbed up high. Because he was brave.',
         fix: [{ at: 'truck.', to: 'truck', o: ['truck!'], why: 'Take out the period. The fragment joins this sentence.' },
@@ -53,7 +48,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { at: 'Because', to: 'because', o: ['Becuase'], why: 'Now it is the middle of one sentence: no capital.' }],
         say: 'Find each fragment. Join it to the sentence before it.',
         how: ['Read each line alone. Who did what?', 'Like this: I ran home. Because it rained. Becomes: I ran home because it rained.'],
-        why: { q: 'Why join "Because he was brave." to the line before?', o: ['Alone it is not a finished thought', 'It is too long', 'It has no capital'], a: 'Alone it is not a finished thought' } }
+        why: { q: 'Why join "Because he was brave." to the line before?', o: ['Alone it is not a finished thought', 'It is too long', 'It has no capital'], a: 'Alone it is not a finished thought' } },
+      { type: 'write', q: 'Pinchas wrote: "If the bus is late on Monday." Finish his thought.', what: 'sentence', start: 'If the bus is late on Monday,',
+        keys: [{ w: ['we', 'i', 'you', 'he', 'they', 'the', 'class', 'rebbi', 'boys', 'everyone', 'school', 'call', 'wait', 'walk', 'start', 'come', 'stay', 'go', 'tell', 'miss', 'use', 'learn', 'daven', 'take', 'ride', 'drive', 'begin', 'meet', 'will', 'can', 'should', 'must'], neg: false, tip: 'Tell what happens then: who does what?' }],
+        caps: true, min: 2, max: 20, model: 'If the bus is late on Monday, we will walk to school.',
+        say: 'Finish Pinchas\'s line so the thought is complete.',
+        how: ['An if line needs a then part.', 'Like this: If it snows, we stay inside.'] }
     ],
     done: 'Next time you write a note, read each line *alone*.'
   });
@@ -82,21 +82,24 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: { type: 'tiles', w: ['The table', 'that holds the Torah', 'is new.'], hi: [1] } }
     ],
     play: [
-      { type: 'edit', mis: true, q: 'Two joining words in this shul note are wrong.', t: 'The man which reads the Torah has a deep voice. Shloime polished the table who held the scroll.',
-        fix: [{ at: 'which', to: 'who', o: ['what'], why: 'The man is a person: who.' }, { at: 'who', to: 'that', o: ['what'], why: 'A table is a thing: that.' }],
-        say: 'Fix the two wrong joining words in the shul note.',
-        how: ['Find each joining word.', 'Can it talk and think? Then who.'],
-        why: { q: 'Why does the man get who?', o: ['The man is a person', 'Who comes after every word', 'Which is only for food'], a: 'The man is a person' } },
-      { type: 'tiles', q: 'The cup held the wine. The cup spilled.', w: ['The cup', 'that held the wine', 'spilled.'], extra: ['who held the wine'],
+      { type: 'tiles', q: 'Shloime\'s note says: "The cup held the wine. The cup spilled." Make one sentence.', w: ['The cup', 'that held the wine', 'spilled.'], extra: ['who held the wine'],
         say: 'Build one sentence from the two about the cup.',
-        how: ['Start with the cup.', 'Add the part about the wine. Then what happened.'],
+        how: ['Start with the cup. Then the part that tells which cup.', 'Like this: "The pen broke. The pen was new." becomes "The pen that was new broke."'],
         why: { q: 'What does "that held the wine" tell?', o: ['Which cup spilled', 'When it spilled', 'Who spilled it'], a: 'Which cup spilled' } },
-      { type: 'write', q: 'Yesterday we heard the chazan. Tell more about him in the same sentence.', what: 'sentence', start: 'Yesterday we heard the chazan',
-        keys: [{ w: ['who'], tip: 'Join with who: the chazan is a person.' }],
-        traps: [{ w: ['which', 'what'], tip: 'The chazan is a person. Use who.' }],
+      { type: 'write', q: 'At the hachnasas sefer Torah, we heard the chazan sing. Tell more about him in one sentence.', what: 'sentence', start: 'Yesterday we heard the chazan',
+        keys: [{ w: ['who', 'whose'], tip: 'Join with who: the chazan is a person.' }],
+        traps: [{ w: ['chazan what', 'chazan which', 'chazan that'], tip: 'The chazan is a person. Use who.' }],
         caps: true, min: 2, max: 14, model: 'Yesterday we heard the chazan who led Hallel.',
         say: 'Finish the sentence with a who part about the chazan.',
-        how: ['Add who, then what he did.', 'Read your whole sentence out loud.'] }
+        how: ['Add who, then what he did.', 'Like this: "We saw the baker who made the challah."'] },
+      { type: 'edit', mis: true, q: 'Fix the three mistakes in the shul notice.',
+        t: 'A new sefer Torah arrives Sunday. The sofer which wrote it is coming. Kehillas Yaakov which is our shul hosts it.',
+        fix: [{ at: 'which', n: 0, to: 'who', o: ['what', 'whom'], why: 'A sofer is a person: who.' },
+          { at: 'Yaakov', to: 'Yaakov,', o: ['Yaakov.', 'Yaakov!'], why: 'An extra which fact about a name sits between commas.' },
+          { at: 'shul', to: 'shul,', o: ['shul.', 'shul!'], why: 'The extra fact ends with a comma too.' }],
+        say: 'Find each mistake in the notice. Pick the fix.',
+        how: ['Who for people. An extra which fact about a name sits between commas.', 'Like this: "Baltimore, which is big, has many shuls."'],
+        why: { q: 'Why does "which is our shul" sit between commas?', o: ['It is an extra fact: the name already tells which shul', 'Every sentence needs two commas', 'Kehillas Yaakov is a person'], a: 'It is an extra fact: the name already tells which shul' } }
     ],
     done: 'Find a *who* sentence in the next story you read.'
   });
@@ -123,17 +126,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Start with who: Eliyahu.', 'The how phrase starts with with.'] } }
     ],
     play: [
-      { type: 'storymap', q: 'After lunch, Yossi walked to Bubby\'s with quick steps.',
-        slots: ['Where?', 'When?', 'How?'], cards: ['to Bubby\'s', 'After lunch', 'with quick steps'], extra: ['Yossi'],
-        say: 'Drag each phrase onto the question it answers.',
-        how: ['Find the place, the time and the way.', 'One card is not a phrase.'],
-        why: { q: 'Why is "Yossi" left over?', o: ['It is one word: who did it', 'It tells when', 'It is a place'], a: 'It is one word: who did it' } },
       { type: 'write', q: 'Eliyahu rested. Where? When? Make the reader see it.', what: 'sentence', start: 'Eliyahu rested',
         keys: [{ w: ['couch', 'sofa', 'bed', 'bench', 'chair', 'room', 'tree', 'shade', 'porch', 'shul', 'house', 'home', 'garden', 'yard', 'table', 'floor', 'grass', 'park', 'window', 'door', 'steps', 'sukkah', 'kitchen', 'hammock', 'street', 'corner', 'library', 'gate', 'wall', 'swing', 'pillow', 'blanket', 'lawn', 'Bubby'], tip: 'Add where: on the couch, under a tree ...' },
           { w: ['after', 'before', 'during', 'until', 'afternoon', 'morning', 'evening', 'night', 'Shabbos', 'lunch', 'noon', 'dinner', 'dinnertime', 'supper', 'sunset', 'dusk', 'o\'clock', 'hour', 'minutes', 'day', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'Kiddush', 'Mincha', 'meal', 'walk'], tip: 'Add when: after lunch, before Mincha ...' }],
         caps: true, min: 4, max: 20, model: 'Eliyahu rested on the couch after lunch.',
         say: 'Finish the sentence with a where phrase and a when phrase.',
         how: ['Where did he rest?', 'When did he rest?'] },
+      { type: 'storymap', q: 'After lunch, Yossi walked to Bubby\'s with quick steps.',
+        slots: ['Where?', 'When?', 'How?'], cards: ['to Bubby\'s', 'After lunch', 'with quick steps'], extra: ['Yossi'],
+        say: 'Drag each phrase onto the question it answers.',
+        how: ['Find the place, the time and the way.', 'One card is not a phrase.'],
+        why: { q: 'Why is "Yossi" left over?', o: ['It is one word: who did it', 'It tells when', 'It is a place'], a: 'It is one word: who did it' } },
       { type: 'edit', mode: 'weak', q: 'Eliyahu\'s Shabbos story is vague. Swap each vague word for a phrase that shows it.',
         t: 'Eliyahu walked there with Abba. They got there then. Bubby waited somewhere.',
         fix: [{ at: 'there', n: 0, to: 'to Bubby\'s house', o: ['he was', 'very'], hint: 'Think: where did he walk?' },
@@ -148,13 +151,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* "How to do it" for the Show me questions (they had none). Each shows the way, on this lesson's steps, never the answer. */
   HOW('LANG.SENT.L05.01', {
-    '"Under the old bridge near the river." What is it?': 'Read it by itself. Ask: who? did what?\nIf one is missing, it is a fragment.\nLike this: "On the shelf by the door." Who? Did what? Neither: a fragment.',
-    '"Ate the whole challah." What is missing?': 'Find the action word: ate.\nAsk: who ate? Is that word there?\nLike this: "Ran to shul." Who ran? Missing: the subject.',
+    '"Under the old bridge near the river." What is it?': 'Read it by itself. Ask: who? did what?\nIf both are there, the thought is finished. If not, it needs more.\nLike this: \"On the shelf by the door.\" Who? Did what? Neither is there.',
+    '"Ate the whole challah." What is missing?': 'Find the action word: ate.\nAsk: who ate? Is that word there?\nLike this: "Ran to shul." Who ran? We cannot tell.',
     '"If it rains on Sunday." Why is it a fragment?': 'Read it alone. Does the thought end?\nIf, when and because lines need a then part.\nLike this: "When the bell rings." What happens then? Not finished.' });
   HOW('LANG.SENT.L05.02', {
-    '"Zeidy has a friend ___ teaches Gemara." Which word fits?': 'Is a friend a person or a thing?\nWho is for people. Which and that are for things.\nLike this: "the rebbi who learns with us": a person, so who.',
-    'Why do we use which, not who, in "the oven, which was hot"?': 'Is the oven a person or a thing?\nWho is only for people. Which is for things.\nLike this: "the car, which was red": a thing, so which.',
-    '"Tzvi Hirsch dropped the tray ___ held the challos." Which word fits?': 'Is a tray a person or a thing? A thing, so not who or whom.\nWhich comes with commas around its part. That comes with no commas.\nLike this: "the box ___ held the books" has no commas around it.' });
+    '"Zeidy has a friend ___ teaches Gemara." Which word fits?': 'Look at the word just before the gap.\nAsk: can it talk and think? Read the sentence with each choice.\nLike this: \"the dog ___ barked\": a dog is not a person, so not who.',
+    'Why do we use which, not who, in "the oven, which was hot"?': 'Look at the word the extra part tells about: the oven.\nAsk what kind of word that is, and which joining words fit that kind.\nLike this: \"the bus, which came late\": a bus takes which.',
+    '"Tzvi Hirsch dropped the tray ___ held the challos." Which word fits?': 'Read the sentence three times, once with each choice.\nAsk two things: what kind of word is tray, and are there commas around the part?\nLike this: \"the box ___ held the books\": a box is a thing, and there are no commas.' });
   HOW('LANG.SENT.L05.03', {
     '"The cat slept under the porch." What does "under the porch" tell?': 'Where = a place. When = a time. How = the way.\nAsk the question: where did it sleep?\nLike this: "in the box" answers where: a place.',
     '"beside the window" — what is it?': 'Look at the first word: beside.\nIt starts with beside and ends with a thing: no who, no action.\nLike this: "under the table" is a phrase, not a sentence.',
