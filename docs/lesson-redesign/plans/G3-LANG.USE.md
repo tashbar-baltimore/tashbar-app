@@ -106,7 +106,13 @@ Not fixable in this unit file: check question 3's choices (huge / big / little) 
 Seen after the fixes: at 1366x768 the chart's fourth row sits under the Check bar until he scrolls (the page scrolls; the kit draws the chart). On a phone the chart already needed a scroll.
 
 ## Bored-boy test (A6)
-Done by the builder from the screen pictures, not by a fresh agent (this session had no way to start one), against the Grade 2 LANG.USE lesson and the lessons PATTERNS.md lists:
+A fresh agent played every screen at both sizes and compared it with G2-LANG.USE and G2-LANG.SENT. What it found, and what was done:
+- "Remember hurl?" needed the earlier lesson → the card now explains hurl itself.
+- Two-word tiles ("The wind", "in the") looked like filler → one word per tile.
+- The chart solved itself (one quiet and one loud card per row, rows named) → a fourth row and only one example, so he judges 7 cards.
+- The write screen repeated the Learn 1 example (late for mincha → raced) → Learn 1 now uses the bus; the write is in Refoel's own voice ("I went to shul.").
+- Check question 3 (huge / little / big) is too easy → a shared check (src/CoreDataG6.html), left for a separate small pull request.
+- The same as other lessons (kept, with reasons below):
 - Same as LANG.USE.L03.01: organizer then write in Try it, a letter or report for an adult, a move card. Kept: they are the real making tools for word choice, and the setting, the hook (puzzle, not story) and the middle screen (edit, not sort) differ.
 - A 4-button hook (several Round 2 hooks have buttons): kept, because this is the only Round 2 lesson in its set; a later LANG.USE lesson should open with no buttons.
 - Food (soup, challah) appears in many lessons: here it is one line of the letter, not the setting.
