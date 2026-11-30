@@ -10,9 +10,9 @@ Rules: `docs/VISUAL-SUPPORT.md`. Unit plan: `docs/lesson-redesign/plans/G3-WRIT.
 
 | # | Text | Visual the boy builds | Priority |
 |---|---|---|---|
-| V1 | .05: Move a sentence that is out of order (check: Havdalah before seudah shlishis is the wrong order) | A First → Next → Last chain he builds from Aharon's trip sentences (a "fits no time" card left out) | **HIGH** |
+| V1 | .05: Move a sentence that is out of order (check: Havdalah before seudah shlishis is the wrong order) | He finds the sentence in the wrong place in Aharon's draft (its time word); Pinny's whole draft and a photo of his volcano stay on screen while he names each fix | **HIGH** |
 | V2 | .03: how bees make honey, in order (sip nectar, store it in wax cells, fan it dry) | The TIDE chain he builds: topic sentence → detail → detail → ending, details in the order bees do them | **HIGH** |
-| V3 | .04: a page with headings, a picture and its caption (check: which caption fits the picture) | The facts chart he sorts under three headings; the book page he builds (heading on top, picture, caption beside it, fact box) | MEDIUM |
+| V3 | .04: headings and a caption (check: which caption fits the picture) | The facts he sorts under three headings; a real photo of a tortoise he writes the caption for | MEDIUM |
 | V4 | .01: W-W-W notes for a story (check: which question a note answers, which has no note) | The story map he fills: Who/When/Where, wants, happens, ends | MEDIUM |
 | V5 | .02: an opinion and its reasons (check: which line is a reason, which TREE part) | The web he builds: the opinion (topic sentence) in the middle, reasons around it, an off-topic card left out | MEDIUM |
 | V6 | .06: capitals, order, end marks, spelling | Words he taps and fixes on the sign itself | LOW (the sentence is the picture) |
@@ -21,6 +21,6 @@ No places, directions or maps in this unit's questions.
 
 ## 3. Accuracy
 - Bees (V2): honeybees collect nectar from flowers, store it in wax cells, and fan it with their wings so water dries off and it thickens into honey. Checked.
-- Box turtles (V3): a hard shell; can pull head and legs into the shell; eat worms, insects and berries; live on land; dig into soil or leaves for the winter. Checked.
+- Tortoises (V3): a hard shell made of bone; four short legs; can pull the head into the shell; eat grass, leaves, clover, lettuce, carrots and strawberries; live on land. Checked.
 - Spiders (.03 Try 3): spiders make silk inside the body and spin webs that catch insects. Checked.
 - Accuracy problems: none.
