@@ -253,7 +253,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: [['Then he got the hardest word.', 0], ['His mind went blank.', 0], ['He shut his eyes and spelled it slowly.', 1], ['He won the bee.', 2]],
           say: 'Sort each part of the story.', how: ['Trouble that grows is the climb.', 'The moment it changes is the top.'] } },
       { t: 'The *turning point* is often a choice.', act: { type: 'cloze', story: 'Shalom hid in the hall before the test. His hands shook. He walked in and sat down.',
-          t: 'The turning point is the moment he ___', o: ['walks in and sits down.', 'hides from the test.', 'gets his grade back.'], a: 'walks in and sits down.',
+          t: 'The turning point is the moment he ___', o: ['walks in and sits down.', 'hides from the test.', 'runs home sick.'], a: 'walks in and sits down.',
           say: 'Pick the turning point.', how: ['Find the moment things change.', 'Before it, the trouble grows.'] } }],
     play: [
       { type: 'storymap', q: 'Build the plot mountain for "The Swim Test".', story: 'Shimmy feared the deep end. His goggles fogged. He shook at the edge. He took a breath and jumped. He swam the whole lap.', slots: ['Rising action', 'The turning point', 'The ending'],
@@ -276,7 +276,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'Each chapter has a *job* in the whole book.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Chapter 1', 'Chapter 2', 'Chapter 3', 'Chapter 4'],
           cards: ['Sets up the problem', 'Adds a clue', 'Makes the problem harder', 'Solves the problem'] } },
-      { t: 'The first chapter *sets up the problem*. The last one *solves the problem*.', act: { type: 'sort', q: 'The Lost Bike.', story: 'Chapter 1: Mordechai\'s bike is gone. Chapter 4: A neighbor borrowed it.', bins: ['Sets up the problem', 'Solves the problem'],
+      { t: 'The first chapter *sets up the problem*. The last one *solves the problem*.', act: { type: 'sort', q: 'The Lost Bike.', story: 'Mordechai\'s bike is missing. Four chapter lines are mixed up.', bins: ['Sets up the problem', 'Solves the problem'],
           cards: [['Mordechai\'s bike is gone from the porch.', 0], ['A neighbor had borrowed it, and brings it back.', 1], ['He goes out, and the bike is not there.', 0], ['He rides it home, happy.', 1]],
           say: 'Sort each chapter line by its job.', how: ['A problem starting sets it up.', 'A problem ending solves it.'] } },
       { t: 'A middle chapter can *add a clue*. Or it *makes the problem harder*.', act: { type: 'cloze', story: 'Chapter 3: The bike tracks lead into the rain. The rain washes them away.',
@@ -288,11 +288,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         events: [['The gabbai had sent it to be cleaned.', 3, 'Which chapter ends it?'], ['The new paroches is missing from the shul.', 0, 'Which chapter starts the problem?'], ['Shabbos is tomorrow, and still no paroches.', 2, 'Which chapter makes it harder?'], ['Yaakov finds a gold thread by the door.', 1, 'Which chapter gives a hint?']],
         say: 'Put each chapter where its job fits.', how: ['Find the problem first.', 'Then find the hint, the harder part, and the fix.'],
         why: { q: 'Why does the gold thread chapter add a clue?', o: ['It gives a hint toward the answer', 'It ends the story', 'It starts the problem'], a: 'It gives a hint toward the answer' } },
-      { type: 'storymap', q: 'Match three chapters of "Ezra\'s Dog" to their jobs.', story: 'Ch. 1: Ezra\'s dog runs off in a storm. Ch. 2: Night falls on the dark woods. Ch. 3: A neighbor saw a dog by the creek. Ch. 4: The dog barks at the door at dawn.', slots: ['Sets up the problem', 'Makes the problem harder', 'Solves the problem'],
-        cards: ['Ch. 1: The dog runs off.', 'Ch. 2: Night falls on the woods.', 'Ch. 4: The dog barks at the door.'], extra: ['Ch. 3: A neighbor saw a dog.'],
+      { type: 'storymap', q: 'Match three chapters of "Ezra\'s Dog" to their jobs.', story: 'Ch. 1: Ezra\'s dog runs off in a storm. Ch. 2: Rain washes away his paw prints. Ch. 3: A neighbor saw a dog by the creek. Ch. 4: The dog barks at the door at dawn.', slots: ['Sets up the problem', 'Makes the problem harder', 'Solves the problem'],
+        cards: ['Ch. 1: The dog runs off.', 'Ch. 2: Rain washes away the prints.', 'Ch. 4: The dog barks at the door.'], extra: ['Ch. 3: A neighbor saw a dog.'],
         say: 'Put each chapter in its job.', how: ['One chapter has a job not on the map.', 'A hint adds a clue.'],
         why: { q: 'Why does Chapter 3 fit no box here?', o: ['Its job is to add a clue', 'It solves the problem', 'It sets up the problem'], a: 'Its job is to add a clue' } },
-      { type: 'evidence', q: 'Shloimy\'s project is due Monday. Which chapter makes the problem harder?', story: 'Shloimy\'s science project is due Monday. He works on it all week.',
+      { type: 'evidence', q: 'Shloimy\'s project is due Monday. Which next chapter makes it harder?', story: 'Shloimy\'s science project is due Monday. He works on it all week.',
         p: ['His sister spills juice on it Sunday night.', 'He finishes it early on Friday.', 'His teacher hangs it in the hall.'], a: 0, look: 'a chapter where things get worse',
         say: 'Tap the chapter that makes it harder.', how: ['Harder means further from the goal.', 'Which one sets him back?'] }],
     done: 'Every chapter has a *job*: set up, add a clue, make it harder, solve.' });
@@ -321,11 +321,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         events: [['A gray day turns bright when we play together.', 2, 'Which stanza gives a lesson?'], ['Rain on the window, no ball today.', 0, 'Which stanza has the problem?'], ['Then Abba brings out an old board game.', 1, 'Which stanza makes it better?']],
         say: 'Put each stanza where its job fits.', how: ['Find the problem first.', 'A lesson for anyone comes last.'],
         why: { q: 'Why is "Then Abba brings out an old board game" not the big idea?', o: ['It turns it around but gives no lesson', 'It brings the problem', 'It sets the scene'], a: 'It turns it around but gives no lesson' } },
-      { type: 'write', q: 'Tell how Scene 3 connects to Scene 2.', what: 'answer', sentence: true,
-        p: ['Scene 2: Chaim forgets his lines on stage.', 'Scene 3: His friend whispers the words. Chaim finishes.'],
-        keys: [{ w: ['forgets', 'forgot', 'problem', 'lines'], tip: 'What goes wrong in Scene 2?' }, { w: ['whispers', 'whispered', 'helps', 'helped', 'fixes', 'friend'], tip: 'What does Scene 3 do about it?' }],
-        min: 8, max: 30, model: 'Scene 2 brings the problem: Chaim forgets his lines. Scene 3 fixes it when his friend whispers the words.',
-        say: 'Write how the two scenes connect.', how: ['Say what goes wrong first.', 'Then say what the next scene does about it.'] }],
+      { type: 'combine', q: 'Join the Scene 2 problem and the Scene 3 fix.', story: 'Scene 2: Chaim forgets his lines on stage. Scene 3: His friend whispers the words.', a: 'Chaim forgets his lines on stage.', b: 'His friend whispers the words.', o: ['but', 'because', 'or'], j: 'but',
+        say: 'Join the problem and the fix.', how: ['Does Scene 3 go the same way, or turn it around?', 'Try each word aloud.'] }],
     done: 'Each scene or stanza has a *job*. Together they build the big idea.' });
 
   L('READ.LIT.L06.12', { style: 'discover', band: 'E45', pic: '🏟️', today: 'See how a narrator\'s view colors the story',
@@ -350,7 +347,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'combine', q: 'Join where he is to what he saw.', story: 'Moshe tells: "I sat behind a tall pole. I missed the big catch."', a: 'I sat behind a tall pole.', b: 'I missed the big catch.', o: ['so', 'but', 'although'], j: 'so',
         say: 'Join the two sentences.', how: ['Did his seat cause what he missed?', 'Try each word. Which one makes sense?'],
         why: { q: 'What colors this narrator\'s story of the game?', o: ['Where he is', 'How he feels', 'What he knows'], a: 'Where he is' } },
-      { type: 'evidence', q: 'Which sentence is a plain fact?', story: 'Avi tells about the snow day.',
+      { type: 'evidence', q: 'Which sentence is a plain fact?', story: 'Avi tells: "It was the coldest day ever. School was closed on Monday. I thought it would never open."',
         p: ['It was the coldest day ever.', 'I thought school would never open again.', 'School was closed on Monday.'], a: 2, look: 'a line everyone would say the same way',
         say: 'Tap the plain fact.', how: ['Would every person say it this way?', 'Feelings and guesses are colored.'] }],
     done: 'Ask: is it a plain fact, or colored by *where he is*, *what he knows*, or *how he feels*?' });
