@@ -1,0 +1,177 @@
+<script>
+/* U_G4_READ_LIT.html: Grade 4 reading literature, READ.LIT.L05.03-.06 (Round 2, batch 1). Built by claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE. Plan: docs/lesson-redesign/plans/G4-READ.LIT.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .03 Story Map: one story (setting up kiddush in the shul basement) runs through every screen. */
+  var KIDDUSH = ['It was Shabbos morning in the shul basement.', 'Refael and Gershon were setting up kiddush.', 'But the cake trays were gone!',
+    'The long tables looked bare.', 'The boys searched the kitchen.', 'They looked in the big fridge.', 'Then Gershon asked Reb Shimshon, the gabbai.',
+    '"Try the freezer by the coat room," he said.', 'There were the trays!', 'The boys set them out just as davening ended.'];
+  L('READ.LIT.L05.03', { style: 'story', band: 'E45', pic: '🍰',
+    today: 'Map who, where and when, the problem, the events and the fix',
+    hook: { kind: 'whatswrong', pic: '🍰', t: 'Gershon tells his Abba: "We found the trays. The end!"',
+      q: 'What did Gershon leave out of his story?', o: ['What went wrong', 'Where and when', 'Both of these'],
+      pay: '*Both*! A story map tells who, where, when, the *problem* and the fix.' },
+    learn: [
+      { t: 'A *story map* holds every part of a story.',
+        m: { type: 'organizer', shape: 'web', center: 'The story', hub: 'Story map', slots: ['Who', 'Where and when', 'Problem', 'Events', 'Solution'],
+          cards: ['Who is in it?', 'Where and when is it?', 'What goes wrong?', 'What happens next?', 'How is it fixed?'] } },
+      { t: 'The *setting* tells where and when.',
+        act: { type: 'cloze', story: KIDDUSH.slice(0, 2).join(' '), t: 'The setting is the shul basement, on ___.', o: ['Shabbos morning', 'the cake trays', 'Reb Shimshon'], a: 'Shabbos morning',
+          say: 'Fill in when the story happens.', how: ['The basement tells where. That is half.', 'Find the words that tell when.'] } },
+      { who: { q: 'The trays are gone. What is the *problem* in this story?', o: [['Nissim', 'The boys search the kitchen.'], ['Tzion', 'The cake trays are missing.']], a: 1,
+        why: 'Searching is an *event*. The missing trays went wrong.' } } ],
+    play: [
+      { type: 'evidence', q: 'Kiddush in the Basement', p: KIDDUSH.slice(0, 7), a: 2, look: 'what goes wrong',
+        say: 'Tap the sentence where the problem starts.', how: ['The problem is what goes wrong.', 'Find the first bad surprise.'],
+        why: { q: 'Why is that sentence the problem?', o: ['It tells what goes wrong', 'It tells where the boys are', 'It tells how the story ends'], a: 'It tells what goes wrong' } },
+      { type: 'storymap', story: KIDDUSH.join(' '), slots: ['Characters', 'Setting', 'Problem', 'Solution'],
+        cards: ['Refael, Gershon and Reb Shimshon', 'The shul basement, Shabbos morning', 'The cake trays are gone.', 'They find the trays in the coat room freezer.'],
+        extra: ['The boys hide the trays.'],
+        say: 'Build the story map. Put each card in its box.', how: ['Read the name of each box first.', 'Ask: who, where and when, what went wrong, how was it fixed?'],
+        why: { q: 'Why is the freezer card the solution?', o: ['It fixes the problem', 'It tells who is there', 'It is where the story starts'], a: 'It fixes the problem' } },
+      { type: 'organizer', shape: 'mountain', story: KIDDUSH.join(' '), show: [0],
+        cards: ['Refael and Gershon set up kiddush.', 'They search the kitchen and fridge. No trays!', 'Reb Shimshon says, "Try the coat room freezer."', 'They set out the trays as davening ends.'],
+        extra: ['Gershon falls asleep in shul.'],
+        say: 'Build the events on the story mountain.', how: ['The story starts low, before the trouble.', 'Each event climbs closer to the fix.'],
+        why: { q: 'Why is Reb Shimshon\'s idea the big moment?', o: ['It turns the problem toward the fix', 'It is where the story starts', 'It tells when the story happens'], a: 'It turns the problem toward the fix' } } ],
+    done: 'Who, where and when, the *problem*, the events, the *solution*: you map it all.' });
+
+  /* .04 Trait Detective: one scene in the beis medrash; every Try it screen adds a clue; he names the trait only at the end. */
+  var SEDER = ['Sunday night, the beis medrash was full.', 'Yehoshua learned with his chavrusa, Zalman.', 'Little Hillel came over with a hard Mishnah.',
+    'Yehoshua explained it once.', 'Hillel still looked lost.', 'Yehoshua drew a picture on a napkin.', 'He explained it again, slowly.',
+    'Zalman tapped his foot.', '"We are losing time!" he whispered.', 'Yehoshua said, "He will get it. Give him a minute."', 'Then Hillel\'s face lit up.'];
+  L('READ.LIT.L05.04', { style: 'case', band: 'E45', pic: '📖',
+    today: 'Find a character\'s trait from what he does and says, with proof',
+    hook: { kind: 'notice', pic: '🪑', t: 'Every morning, Gavriel saves a seat for the new boy.',
+      q: 'What kind of boy does that?', pay: 'A *kind* boy! You knew it from what he *does*.' },
+    learn: [
+      { t: 'A *trait* lasts. A *feeling* comes and goes.',
+        act: { type: 'findall', grid: ['honest', 'hungry', 'brave', 'excited', 'generous', 'sleepy'], find: ['honest', 'brave', 'generous'], findSay: 'trait word',
+          say: 'Tap every trait word. Leave the feelings.', how: ['A trait is what he is like most days.', 'Ask: does it come and go?'] } },
+      { t: 'Find his trait from what he *does* and says.',
+        m: { type: 'organizer', shape: 'chain', join: 'so', slots: ['He does it', 'He does it again', 'His trait'], cards: ['Shaul shares his pretzels.', 'Every week, Shaul shares again.', 'Shaul is generous.'] },
+        act: { type: 'combine', a: 'Shaul is generous.', b: 'He shares his pretzels every week.', o: ['because', 'but', 'until'], j: 'because',
+          say: 'Join the trait to its proof.', how: ['Read the trait. Then read the proof.', 'Read it with each word. Which one makes sense?'] } } ],
+    play: [
+      { type: 'organizer', shape: 'compare', story: SEDER.join(' '), cols: ['Yehoshua', 'Zalman'], rows: ['What he does', 'What he says'],
+        cards: ['Draws a picture, explains again', 'Taps his foot', '"Give him a minute."', '"We are losing time!"'],
+        say: 'Fill in the clue chart for both boys.', how: ['Find each boy in the story.', 'Check: did he do it, or say it?'],
+        why: { q: 'Why are these good clues?', o: ['They show what each boy does and says', 'They tell where the boys sit', 'They tell how long the Mishnah is'], a: 'They show what each boy does and says' } },
+      { type: 'edit', story: SEDER.join(' '), q: 'Hillel\'s note about Zalman', t: 'Zalman is generous. Proof: he taps his foot to hurry.',
+        fix: [{ at: 'generous', to: 'impatient', o: ['honest', 'sleepy'], why: 'Tapping to hurry shows he is impatient.', hint: 'Look at the proof. What does foot tapping show?' }],
+        say: 'Fix the trait word so it fits the proof.', how: ['Read the proof. What does Zalman do?', 'Ask: what kind of boy does that?'],
+        why: { q: 'Why does impatient fit Zalman?', o: ['He wants Hillel to hurry', 'He is hungry for supper', 'He drew a picture'], a: 'He wants Hillel to hurry' } },
+      { type: 'write', story: SEDER.join(' '), q: 'Yehoshua\'s trait, with proof', start: 'Yehoshua is',
+        keys: [{ w: ['patient', 'kind', 'caring', 'helpful', 'calm', 'nice', 'good', 'friendly', 'gentle', 'generous'], tip: 'Name a trait: what is Yehoshua like?', neg: false },
+          { w: ['picture', 'again', 'explain', 'explains', 'explained', 'slowly', 'minute', 'help', 'helps', 'helped', 'drew', 'draw', 'draws', 'napkin', 'teach', 'taught', 'waited', 'wait', 'rush', 'listened', 'listen', 'calmly'], tip: 'Add your proof: what does he do or say?', neg: false }],
+        traps: [{ w: ['impatient', 'rushed', 'hurry'], tip: 'Look again: who tapped his foot? Was it Yehoshua?' },
+          { w: ['hungry', 'sleepy', 'excited', 'bored', 'tired', 'angry', 'mad', 'scared', 'sad'], tip: 'That is a feeling. A trait is what he is like most days.' }],
+        min: 4, max: 20, model: 'Yehoshua is patient because he explained it again, slowly.',
+        say: 'Write his trait and your proof from the story.', how: ['Name what Yehoshua is like.', 'Add because, then what he did or said.'],
+        why: { q: 'Why is your proof strong?', o: ['It is something he did or said', 'It is how he feels right now', 'It is where he learns'], a: 'It is something he did or said' } } ],
+    done: 'A *trait* is what he is like. Prove it with what he *does* and says.' });
+
+  /* .05 Why Did He Do It?: a chesed visit; he drafts a reason, checks which reasons the story proves, then joins action and reason. */
+  var VISIT = ['It was Erev Shabbos on Rosewood Street.', 'Ovadia carried a pot of soup next door.', 'Old Mr. Gutman had broken his leg last week.',
+    'He could not stand at the stove.', 'His children all lived far away.', 'Ovadia knocked and waited.', 'He set the table and filled a cup of water.',
+    'Mr. Gutman could not walk to the sink.', 'Ovadia said, "I will come back on Sunday."', '"Nobody should be alone all week," he told his Ima.'];
+  L('READ.LIT.L05.05', { style: 'workshop', band: 'E45', pic: '🍲',
+    today: 'Find why a character acts, and prove it with a clue',
+    hook: { kind: 'mystery', pic: '🚪', t: 'Every Friday, Baruch walks past his own house. He goes three houses down.',
+      q: 'Why does he do it?', o: ['To help someone there', 'He likes the walk', 'We need a clue first'],
+      pay: 'We need a *clue*! Without one, any reason is only a guess.' },
+    learn: [
+      { t: 'An *action* is what he does. A *motive* is why.',
+        act: { type: 'match', story: VISIT.join(' '), pairs: [['Ovadia knocked and waited.', 'Action'], ['"Nobody should be alone all week."', 'Motive'], ['Erev Shabbos, on Rosewood Street', 'Setting']],
+          say: 'Match each line to what it tells.', how: ['An action is something he does.', 'A motive tells why. A setting tells where and when.'] } },
+      { who: { q: 'Mr. Gutman broke his leg. Why does Ovadia bring *soup*?', o: [['Tzion', 'He wants to get out of the house.'], ['Yonah', 'Mr. Gutman cannot stand at the stove.']], a: 1,
+        why: 'Yonah uses a *clue* from the story. Tzion only guesses.' } },
+      { t: 'A proven *motive* points to words in the story.',
+        m: { type: 'organizer', shape: 'web', center: 'Baruch walks three houses down.', hub: 'Action', slots: ['Clue', 'Clue'], cards: ['His Bubby lives there.', 'She cannot carry her mail.'] } } ],
+    play: [
+      { type: 'write', story: VISIT.join(' '), q: 'Why Ovadia brings the soup', start: 'Ovadia brings soup because',
+        keys: [{ w: ['leg', 'broke', 'broken', 'stand', 'stove', 'cook', 'cannot', 'hurt', 'walk', 'old', 'alone', 'far', 'children', 'family', 'kids', 'help'], tip: 'Use a clue from the story: what happened to Mr. Gutman?', neg: false }],
+        traps: [{ w: ['bored', 'prize', 'reward', 'money', 'likes soup', 'loves soup', 'hungry'], tip: 'The story never says that. Find a clue in the story.' }],
+        min: 3, max: 16, model: 'Ovadia brings soup because Mr. Gutman cannot stand at the stove.',
+        say: 'Write why Ovadia brings soup. Use a clue.', how: ['Find what happened to Mr. Gutman.', 'Finish the sentence with that clue.'],
+        why: { q: 'Why is your reason proven?', o: ['The story says it', 'It sounds kind', 'It is the longest reason'], a: 'The story says it' } },
+      { type: 'findall', story: VISIT.join(' '), q: 'Why Ovadia helps',
+        grid: ['Mr. Gutman broke his leg.', 'Ovadia wants a prize.', 'His children live far away.', 'Ovadia knocks and waits.', 'Mr. Gutman cannot walk to the sink.', 'Ovadia is bored at home.'],
+        find: ['Mr. Gutman broke his leg.', 'His children live far away.', 'Mr. Gutman cannot walk to the sink.'], findSay: 'reason the story proves',
+        say: 'Tap every reason the story proves. Skip the guesses.', how: ['Look for the same idea in the story.', 'A guess has no words in the story.'],
+        why: { q: 'Why is "Ovadia knocks and waits" not a reason?', o: ['It is an action, not a reason', 'It is a guess with no clue', 'It is the setting'], a: 'It is an action, not a reason' } },
+      { type: 'combine', story: VISIT.join(' '), a: 'Ovadia sets the table.', b: 'Mr. Gutman cannot walk to the sink.', o: ['because', 'so', 'until'], j: 'because',
+        say: 'Join the action to its reason.', how: ['Read the action. Then read the clue.', 'Try each word. Which one makes sense?'],
+        why: { q: 'Why does because fit here?', o: ['It joins the action to its reason', 'It tells when Ovadia came', 'It shows a surprise'], a: 'It joins the action to its reason' } } ],
+    done: 'A *motive* is why. Prove it with a *clue* from the story.' });
+
+  /* .06 What Did He Learn?: bar mitzvah practice; he lays out how Netanel changes, builds the steps to the theme, then says the theme for everyone. */
+  var LEINING = ['Netanel\'s bar mitzvah was six weeks away.', 'Each night he practiced leining with Rabbi Abittan.', 'He kept mixing up the tunes.',
+    'One night he shut the chumash.', '"I will never get it," he said.', 'Rabbi Abittan smiled. "Let\'s do just two lines tonight."',
+    'They did two lines.', 'The next night, they did two more.', 'Week by week, the lines added up.', 'On Shabbos, Netanel leined every word.',
+    'After kiddush he asked, "Can we start my haftarah tomorrow?"'];
+  L('READ.LIT.L05.06', { style: 'teachback', band: 'E45', pic: '📜',
+    today: 'Find the theme: the lesson for everyone',
+    hook: { kind: 'predict', pic: '📜', t: 'Netanel shuts the chumash. "I will never get it!"',
+      q: 'What do you think he will learn by the end?', pay: 'He learned that *small steps* add up. That lesson fits you too!' },
+    learn: [
+      { t: 'A *theme* is a lesson for everyone, in a sentence.',
+        act: { type: 'sort', bins: ['Theme: a lesson', 'Event: what happens', 'Topic: a word or two'],
+          cards: [['Tell the truth, even when it is hard.', 0], ['Shimi tells Abba about the window.', 1], ['Honesty', 2], ['Make every guest feel at home.', 0], ['Bentzy sets a place for a guest.', 1], ['Guests', 2]],
+          say: 'Sort each card: theme, event or topic.', how: ['A topic is one or two words.', 'An event tells what one person did.', 'A theme is a lesson for anyone.'] } },
+      { t: 'Watch how the character *changes*, start to end.',
+        act: { type: 'evidence', q: 'Yoel and the Ball', p: ['At recess, Yoel kept the new ball to himself.', 'Nobody wanted to play with him.', 'He stood alone by the fence.', 'The next day, Yoel tossed the ball to the new boy.'], a: 3, look: 'how Yoel changes',
+          say: 'Tap the line that shows how Yoel changes.', how: ['Read how Yoel acts at the start.', 'Find where he acts in a new way.'] } },
+      { t: 'Then turn his lesson into a *theme* for everyone.',
+        m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Problem', 'How he changes', 'What he learns', 'Theme for everyone'],
+          cards: ['Yoel keeps the ball. He plays alone.', 'He shares the ball.', 'Sharing brings him friends.', 'When we share, we make friends.'] } } ],
+    play: [
+      { type: 'timeline', story: LEINING.join(' '), start: 'Six weeks before', end: 'His bar mitzvah Shabbos', cards: ['At the start', 'In the middle', 'At the end'],
+        events: [['He keeps mixing up the tunes.', 0, 'Reread: this is before the two lines a night.'], ['He says, "I will never get it."', 0, 'Reread: this is before the two lines a night.'],
+          ['Rabbi Abittan says, "Just two lines tonight."', 1, 'Reread: this starts the two lines a night.'], ['Week by week, the lines add up.', 1, 'Reread: this happens week by week, in the middle.'],
+          ['He leins every word on Shabbos.', 2, 'Reread: this is his bar mitzvah Shabbos.'], ['He asks to start his haftarah.', 2, 'Reread: this comes after kiddush, at the end.']],
+        say: 'Put each line where it happens in Netanel\'s story.', how: ['Find each line in the story.', 'Ask: is it early, in the middle, or at the end?'],
+        why: { q: 'Why does the last line show a change?', o: ['He wanted to quit, and now he wants more', 'It tells where the shul is', 'It is the first thing he says'], a: 'He wanted to quit, and now he wants more' } },
+      { type: 'organizer', shape: 'chain', join: 'then', story: LEINING.join(' '), slots: ['Problem', 'How he changes', 'What he learns', 'Theme for everyone'],
+        cards: ['Netanel thinks he will never learn it.', 'He stops quitting. He does two lines a night.', 'He can do a hard job a bit at a time.', 'Small steps every day add up to big things.'],
+        extra: ['Netanel leins on Shabbos.'],
+        tell: { 'Netanel leins on Shabbos.': 'That is only an event. It tells what happens.', 'He can do a hard job a bit at a time.': 'This one is about Netanel. A theme fits anyone.' },
+        say: 'Build the steps from Netanel\'s problem to the theme.', how: ['Start with what goes wrong.', 'The theme has no names. It fits anyone.'],
+        why: { q: 'Why is the last box a theme?', o: ['It is a lesson that fits anyone', 'It names Netanel and his rebbi', 'It tells one thing that happened'], a: 'It is a lesson that fits anyone' } },
+      { type: 'write', story: LEINING.join(' '), q: 'The theme of Netanel\'s story', what: 'theme', sentence: true,
+        keys: [{ w: ['step', 'steps', 'little', 'bit', 'day', 'each', 'practice', 'practicing', 'keep', 'keeps', 'trying', 'try', 'give up', 'quit', 'hard', 'slowly', 'time', 'work', 'going'], tip: 'Tell the lesson he learned, so it fits anyone.', neg: false }],
+        traps: [{ w: ['Netanel', 'Abittan'], tip: 'A theme has no names. Make it fit anyone.' }, { w: ['bar mitzvah', 'leining', 'leins', 'leined'], tip: 'That sounds like the topic or an event. Write a lesson for anyone.' }],
+        min: 3, max: 16, model: 'Small steps every day can add up to big things.',
+        say: 'Write the theme as a lesson for anyone.', how: ['Think: what did Netanel learn?', 'Say it with no names, so it fits anyone.'],
+        why: { q: 'Why is yours a theme, not an event?', o: ['It is a lesson for anyone', 'It tells what Netanel did', 'It is one or two words'], a: 'It is a lesson for anyone' } } ],
+    done: 'A *theme* is the lesson for everyone. Look at how he *changes*.' });
+
+  /* "How to do it" for the fixed check questions (src/CoreDataC455.html): the way, never the answer. */
+  HOW('READ.LIT.L05.03', {
+    'What is the PROBLEM in The Flat Tire?': 'The problem is what goes wrong.\nFind the first bad surprise in the story.\nTap the card that tells it.',
+    'What is the SETTING of The Flat Tire?': 'The setting is where and when.\nRead the first lines: where are they, and when?\nTap the card that has both.',
+    'What is the SOLUTION in The Flat Tire?': 'The solution fixes the problem.\nFind how the trouble gets fixed.\nTap the card that tells it.' });
+  HOW('READ.LIT.L05.04', {
+    'Which trait fits Akiva best, with its proof?': 'A trait is what he is like.\nThe proof must be something he really did in the story.\nTap the card where the trait and the proof both fit.',
+    'Which sentence proves Akiva is determined?': 'Determined means he does not give up.\nFind a hard moment. What does he do next?\nTap that sentence.',
+    'Akiva\'s arms ached. Which word is a FEELING, not a trait?': 'A feeling comes and goes.\nA trait is what he is like most days.\nTap the word that is only for right now.' });
+  HOW('READ.LIT.L05.05', {
+    '"I did not want Elchanan to feel that way." What does this line tell us?': 'An action is what he does. A motive is why.\nA setting is where and when.\nAsk: does this line tell what, why, or where?',
+    '"Moishe walks the long way so Elchanan is not alone." Is it proven?': 'Look for words in the story that say the same.\nIf the story says it, it is proven.\nIf no words say it, it is a guess.',
+    '"Moishe walks the long way because the park is muddy." Is it proven?': 'Look for words in the story that say the same.\nIf the story says it, it is proven.\nIf no words say it, it is a guess.' });
+  HOW('READ.LIT.L05.06', {
+    'What is the theme of "The Sukkah Lantern"?': 'Find how Ezra acts at the start and at the end.\nWhat did he learn?\nTap the lesson that fits that change.',
+    '"Ezra tapes paper walls for a lantern." Is it a theme?': 'A theme is a lesson for anyone.\nAn event tells what one person did.\nA topic is one or two words.',
+    'Ezra asks, "can you hold the corners while I tape them?" What does this line show?': 'Read what Ezra said at the start.\nCompare it with this line.\nAsk: is he acting in a new way?' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
