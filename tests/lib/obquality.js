@@ -65,7 +65,15 @@
      writelast    "write" as the last Try it in more than a quarter of the set (one lesson of any set may)
      songrepeat   a song or move card two lessons in a row (Round 2 lessons no longer NEED one: song applies to Round 1 lessons only;
                   a move card goes only where the move acts out the skill, master prompt A8)
-   These 8 rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
+   VERSION 4.4 (HoS 2026-11-30: "very educational, very cutting edge, very rich, very deep, very stimulating. No repetition, no click,
+   click, click"). Round 2 lessons are ALSO checked by:
+     bigmoment    at least one Try it is a BIG kind (R2_BIG): a real model, picture or tool he works with (blocks, map, timeline, label,
+                  graph, fbar, barmodel, scene3d, area, coins, clock, balance, numberline, ruler, polygon, partition, lines, voice, edit, ...)
+     slotcap      at most 2 "put a card in a slot" screens (R2_SLOT: organizer, storymap, sort, match, tiles, order, cloze, evidence,
+                  findall, parts) in the whole lesson (learn and Try it)
+     panel        every Try it reading panel holds real content: a story or question of 8+ words, or a picture model (m)
+     realpic      (tightened) the real picture must be on the OPENING: the hook's m with a file, or TL_PIC_MAP 'ID|*', or an order in QUEUE.md
+   These rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
    a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
    Lessons keep going live while a test runs, so the gate ALSO loads what is live on main right now (liveV43) and excuses a lesson from a 4.3
    rule it already breaks there: a pull request is blamed only for what it adds or changes. The list is the fallback when main cannot be read.
@@ -152,7 +160,12 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (blocks.some(x => words(x) > capW)) v.push('wordy');   /* version 4.3: exceedingly simple (HoS 2026-11-30) */
         if (blocks.some(x => maxW(x) > capS)) v.push('short');
         const pm = (typeof TL_PIC_MAP !== 'undefined' && TL_PIC_MAP) || window.TL_PIC_MAP || {}, hasFile = o => /"file":"[^"]+\.(webp|png|jpe?g|svg)"/.test(JSON.stringify(o));
-        if (!hasFile(h) && !Object.keys(pm).some(k => k.indexOf(id + '|') === 0)) v.push('realpic');   /* version 4.3: a real opening picture, or one ordered (QUEUE.md, checked below) */
+        if (!hasFile(h) && !pm[id + '|*']) v.push('realpic');   /* version 4.4: on the opening itself (a picture on another screen does not count) */
+        const R2_BIG = ['blocks', 'tenframe', 'map', 'timeline', 'label', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'partition', 'ruler', 'numberline', 'protractor', 'voice', 'edit', 'trace', 'combine'];
+        const R2_SLOT = ['organizer', 'storymap', 'sort', 'match', 'tiles', 'order', 'cloze', 'evidence', 'findall', 'parts'];
+        if (!Y.some(a => a && R2_BIG.indexOf(a.type) >= 0)) v.push('bigmoment');
+        if (all.filter(a => R2_SLOT.indexOf(ty(a)) >= 0).length > 2) v.push('slotcap');
+        if (Y.some(a => { if (!a || a.m) return false; const sv = a.story || (a.q && words(a.q) >= 4 ? a.q : ''); return words(S(sv).replace(/\*/g, '')) < 8; })) v.push('panel');   /* version 4.3: a real opening picture, or one ordered (QUEUE.md, checked below) */
         if (!/^(WRIT|LANG)\./.test(id) && all.filter(a => ty(a) !== 'write' && R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('writemake');   /* version 4.3: write is real making only where writing is the skill */
         if (R2_CAPPED.some(k => all.filter(a => (ty(a) === 'sequence' ? 'order' : ty(a)) === k).length > 1)) v.push('capped');   /* pictures in order (sequence) count with the order strip: at most 1 of the two (A5) */
         const shown = seenText([h, L, Y]);
@@ -221,11 +234,11 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
   const now = found.res, bad = [];
   /* version 4.3 rules (HoS 2026-11-30): live lessons that broke them on the day they began are excused from those rules only */
-  const V43 = ['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short'], F43 = path.join(__dirname, '..', 'quality-v43-before.json');
+  const V43 = ['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel'], F43 = path.join(__dirname, '..', 'quality-v43-before.json');
   let b43 = null; try { b43 = JSON.parse(fs.readFileSync(F43, 'utf8')); } catch (e) {}
   if (!b43 && process.env.QUALITY_V43_WRITE) {
     const first = {}; Object.keys(now).forEach(id => { const c = now[id].filter(x => V43.indexOf(x) >= 0); if (c.length) first[id] = c; });
-    b43 = { note: 'Round 2 lessons already live on 2026-11-30 that broke the version 4.3 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.', frozen: Object.keys(first).length, lessons: first };
+    b43 = { note: 'Round 2 lessons already live on 2026-11-30 that broke the version 4.3 and 4.4 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.', frozen: Object.keys(first).length, lessons: first };
     fs.writeFileSync(F43, JSON.stringify(b43, null, 1) + '\n'); out.oks.push('version 4.3 list written (' + b43.frozen + ' lessons)'); }
   const ex43 = (b43 && b43.lessons) || {};
   let queue = ''; try { queue = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'art-orders', 'QUEUE.md'), 'utf8'); } catch (e) {}
