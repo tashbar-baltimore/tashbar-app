@@ -181,3 +181,12 @@ Suggested, done: .02 check 2 text "Shmuel says: We are late. The tag comes after
 Check-question fixes made in `src/CoreDataG5.html` (same pull request): .02 check 2 text; .03 check 1 (all small letters), check 2 and re 2 (choices in small letters); the four old `h` lines. HOW boxes for all 12 in the unit file.
 
 Built and checked: quality gate passes (both lessons meet every rule). Played as a made-up boy at 1366x768 and 390x844: both reach mastered, 0 page errors. Pictures: docs/screens/G4-LANG.MECH/.
+
+## Lesson review round 1 (fresh reviewer) and fixes
+Every answer key right. REQUIRED, fixed:
+- .02 visuals: the lesson now lives at the Shabbos table in the lighthouse with Reb Shimon Gold (Tzvi Hirsch's great-uncle) and the Glen Avenue Crew, the cast of the library pictures (cast rule f). Opening: `core-c45-b5-ch4` (they talk and laugh at the table). Learn 1: `core-c45-b5-ch8` (Reb Shimon talking, caption shows the tagged line). Try 1: `core-c45-b5-ch3`; Try 2: `core-c45-b5-ch10` (they draw a chart); Try 3: `core-c45-b5-ch11` (reading the page back). Every Try it panel has a 3-4 sentence scene and a picture. QUEUE line 3 is no longer needed by a screen.
+- .02 opening at 1366x768: the picture sits in a wide frame and the question is fully above the footer (picture in docs/screens).
+- .03 write: probed with 17 fair Grade 4 answers through the real kit (small / lowercase / no capital / short / little / tiny / middle / list / not important / not big ...): all 17 reach "check yours with one good way".
+- .03 tall covers: shown in wide frames; caption and How box stay on screen.
+Suggested, done: .02 edit fix 3 is now a speaker-tag mistake ("I think so." Dovid said. → so,"); .02 learn 1 is the picture with a correct tagged caption, learn 2 the lit tiles with the comma; the opening run-on is its own short line and the pay-off shows the fixed line; "riddle" is not used; the chart has 3 flips (Reb Shimon, Dovid, Nosson) among 2 decoys; .02 check 2 now names the tag ("Shmuel's words: We are late. His tag: Shmuel said. ..."); .03 opening says "One book title says"; on a phone all 3 guess buttons show; .03 Try 1 is now `tiles` (Refael's note, decoys Shul, rabbi, lake: real capital decoys), so .03 is tiles / write / dictation and .02 dictation / organizer / edit (only dictation is shared); "shelf" twice, "label" not used; .03 learn 3 says "Inside a name, lake gets a capital."
+Quality gate passes; both lessons mastered, 0 page errors, at 1366x768 and 390x844.
