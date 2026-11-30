@@ -19,7 +19,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'First cut the whole into *equal parts*.', act: { type: 'fbar', cut: 4, say: 'Cut the pizza strip into 4 equal pieces.', how: ['Tap fewer or more until there are 4.', 'Every piece must be the same size.'] } },
       { t: 'The *bottom* number counts all the equal parts. This strip has 4.', m: { type: 'kpic', p: ['bar:1,1,1,1'] } },
-      { t: 'Dovi ate 3 of the 4 pieces. The *top* number counts them.', act: { type: 'tiles', pic: 'bar:1,1,1,1*3', w: ['3', '/', '4'], extra: ['1'], say: 'Build the fraction Dovi ate: top, then bottom.', how: ['Count the dark pieces: that goes on top.', 'Count all the pieces: that goes on the bottom.'] } },
+      { t: 'Dovi ate 3 of the 4 pieces. The *top* number counts them.', m: { type: 'kpic', p: ['bar:1,1,1,1*3'] }, act: { type: 'tiles', w: ['3', '/', '4'], extra: ['1'], say: 'Build the fraction Dovi ate: top, then bottom.', how: ['Count the dark pieces: that goes on top.', 'Count all the pieces: that goes on the bottom.'] } },
       { t: 'Make a pizza with your *hands*!', m: { type: 'move', t: 'Draw a big circle in the air. Chop it into 4 equal slices!' } }],
     play: [
       { type: 'sort', q: 'Rabbi Peretz cut paper strips for an art project.', bins: ['Equal parts', 'Not equal'], cards: [['bar:1,1,1', 0], ['bar:2,2,1', 1], ['bar:1,1,1,1', 0], ['bar:3,2,3', 1], ['pie:6', 0], ['bar:2,1,1', 1]],
@@ -46,7 +46,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put the fraction for one jump in the gap.', how: ['How many equal jumps make the whole line?', 'One jump is one of them.'] }],
     done: 'Avi stopped at *1/2* of the way. Count the equal *jumps* from 0 to 1.' });
   L('MATH.FRAC.L04.03', { style: 'story', today: 'Equal fractions cover the same amount',
-    hook: { kind: 'story', pic: '🍫', m: { type: 'kpic', p: ['pie:2*1', 'pie:4*2'] }, t: 'Moshe took 1/2 of a brownie tray. Dovid took 2/4.', q: 'Does Dovid have more?',
+    hook: { kind: 'compare', pic: '🍫', m: { type: 'scene', e: '🍫 🍫', t: 'Two trays, the same size.' }, t: 'Moshe took 1/2 of a brownie tray. Dovid took 2/4.', q: 'Does Dovid have more?',
       pay: 'The same! Two names for one share.' },
     learn: [
       { t: 'Moshe\'s half. Cover the *same amount* in fourths.', act: { type: 'fbar', eq: [1, 2], d: 4, say: 'Shade Dovid\'s tray to match Moshe\'s half.', how: ['Look at the blue bar.', 'Shade until yours covers the same.'] } },

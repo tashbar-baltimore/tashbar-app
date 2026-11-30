@@ -75,7 +75,7 @@ Names: Rabbi Peretz, Dovi, Eli, Mendel; Avi, Zeidy, Shmuli, Ari, Tzvi; Moshe, Do
 
 ### L04.03 `story`: Same Size Shares, the Chanukah brownies
 - **today:** Equal fractions cover the same amount
-- **hook** `story`, pic 🍫, m tiles w ['bar:1,1*1', 'bar:1,1,1,1*2'] · t "Moshe took 1/2 of a brownie tray. Dovid took 2/4." · q "Dovid says: I have 2 pieces, so more! Is he right?" · pay "Same amount! Two names for the same share."
+- **hook** `compare`, pic 🍫, m tiles w ['bar:1,1*1', 'bar:1,1,1,1*2'] · t "Moshe took 1/2 of a brownie tray. Dovid took 2/4." · q "Dovid says: I have 2 pieces, so more! Is he right?" · pay "Same amount! Two names for the same share."
 - **learn**
   1. t "Moshe's half. Cover the *same amount* in fourths." act fbar {eq: [1, 2], d: 4} · say "Shade Dovid's tray to match Moshe's half." · how ["Look at the blue bar.", "Shade until yours covers the same."]
   2. t "Cut every piece again: 4/8. Still the *same amount*!" m fbar {n: 4, d: 8}
