@@ -297,6 +297,215 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'What did this reader do?', o: ['Left out a word of the page', 'Read the line just like the page', 'Put in words the page does not have'], a: 'Put in words the page does not have' } } ],
     done: 'A reader can follow the page. He can also *add* or *leave out*.' });
 
+  /* ===== Batch 3 (READ.LIT.L05.30-.34): the five "Ridge Trail" chapter lessons (Book B2, Lost on the Ridge Trail, chapters 1-5).
+     Plan: docs/lesson-redesign/plans/G4-READ.LIT.md, "Batch 3". Each story moment is from the chapter (src/CoreDataC45H34.html,
+     src/CoreDataC45H32.html), 30 words or fewer; the check questions ("Show me") stay on their own cold passages. ===== */
+  /* the chapter 3 and 5 pictures, so the label screens in .32 and .34 can pin their parts (TL_PICS, src/RealPics.html; the files are in the art library) */
+  window.TL_PICS = window.TL_PICS || {};
+  [[3, 'Two boys crouch low as lightning flashes'],
+    [5, 'Two boys under a ledge at night']].forEach(function (x) { var id = 'core-c45-b2-ch' + x[0];
+    if (!window.TL_PICS[id]) window.TL_PICS[id] = { file: id + '.webp', w: 1100, h: 825, alt: x[1],
+      source: 'C45 helper picture order 1 (docs/core-growth/C45H3-picture-orders.md)', licence: 'made for Tashbar Baltimore with an AI image tool, owned by the school', author: 'Tashbar Baltimore' }; });
+  function CH(n, alt) { return { type: 'photo', id: 'core-c45-b2-ch' + n, file: 'core-c45-b2-ch' + n + '.webp', w: 1100, h: 825, alt: alt }; }
+
+  /* .30 Twenty Blue Marks (cause and effect): he builds a cause-and-effect line he hears and joins an effect to its reason; then the chain
+     from the flat-topped cloud to the turn back (Tzvi Hirsch running ahead is left over: it only came first); THE BIG MOMENT: he fixes the
+     two wrong joining words in Avrumi's trail notebook (a "so" that is only "then", a "later" that must be "since"); then he sorts real
+     causes from things that only came first. Slot screens: 2 (organizer, sort). */
+  var CH1 = ['Tzvi Hirsch ran ahead.', 'By lunch, a cloud had a flat top.', 'Avrumi knew that meant a storm.', 'He told Reb Akiva.', 'So Reb Akiva turned the bunk back.'];
+  L('READ.LIT.L05.30', { style: 'story', band: 'E45', pic: '⛈️',
+    today: 'Follow the chain from a cause to its effect',
+    hook: { kind: 'fact', pic: '⛈️', m: CH(1, 'Boys on a trail look up at a storm cloud'),
+      t: 'A flat-topped cloud can warn of a storm.', q: 'What will Reb Akiva do now?', o: ['Keep hiking up the trail', 'Turn the bunk back', 'Stop for a long lunch'],
+      pay: 'He turned the bunk back! The storm cloud was the *cause*.' },
+    learn: [
+      { t: 'A *cause* makes something happen. The *effect* is what happens.',
+        m: { type: 'organizer', shape: 'chain', join: 'so', cards: ['The sun shines all morning.', 'The snowman melts into a puddle.'] },
+        act: { type: 'dictation', hear: 'The sun shone, so the snowman melted.', w: ['The', 'sun', 'shone,', 'so', 'the', 'snowman', 'melted.'], extra: ['then'],
+          say: 'Listen. Build the cause and its effect.', how: ['Listen for the small word in the middle.', 'Build it word by word.'] } },
+      { t: 'Words like *so*, *because* and *since* give a reason.',
+        act: { type: 'combine', a: 'The bunk hurried back to camp.', b: 'A storm was coming.', o: ['since', 'then', 'later'], j: 'since',
+          say: 'Join the two lines with the word that gives a reason.', how: ['The second line tells why they hurried.', 'Read it with each word. Which one gives a reason?'] } } ],
+    play: [
+      { type: 'organizer', shape: 'chain', join: 'so', story: CH1.join(' '), q: 'From the cloud to the turn back',
+        cards: ['A cloud has a flat top.', 'Avrumi knows a storm is near.', 'He tells Reb Akiva.', 'Reb Akiva turns the bunk back.'], show: [0],
+        extra: ['Tzvi Hirsch runs ahead.'], tell: { 'Tzvi Hirsch runs ahead.': 'He ran ahead first. But that did not make the storm.' },
+        say: 'Build the chain from the cloud to the turn back.',
+        how: ['Each box makes the next box happen.', 'Read it with so between the boxes.', 'Like this: rain fell, so the path got wet, so we slipped.'],
+        why: { q: 'Why is "Tzvi Hirsch runs ahead" left out?', o: ['It came first, but it did not cause the storm', 'It is the last effect in the chain', 'It happened after the storm'],
+          a: 'It came first, but it did not cause the storm' } },
+      { type: 'edit', story: 'At breakfast, Tzvi Hirsch ran far ahead. By lunch, one cloud had a flat top. A storm was coming. So Reb Akiva turned the bunk back.',
+        q: 'Avrumi\'s notebook', t: 'Tzvi Hirsch ran ahead, so a storm came. By lunch, a cloud had a flat top. Reb Akiva turned back, later a storm was coming.',
+        fix: [{ at: 'so', to: 'then', o: ['because', 'since'], why: 'Running ahead came first. It did not make the storm.', hint: 'Did running ahead really make the storm come?' },
+          { at: 'later', to: 'since', o: ['then', 'after'], why: 'Since gives the reason he turned back.', hint: 'Which word tells why he turned back?' }],
+        say: 'Fix the two wrong joining words in Avrumi\'s notes.',
+        how: ['Read each joining word with the parts on both sides.', 'Did the first part really make the second happen?', 'Like this: "I ate lunch, so it rained" is wrong. Lunch only came first.'],
+        why: { q: 'Why does the first "so" become "then"?', o: ['Running ahead only came first', 'Running ahead made the storm', 'Then gives the reason'], a: 'Running ahead only came first' } },
+      { type: 'sort', story: 'At breakfast, Tzvi Hirsch counted blue marks. By lunch, a cloud had a flat top. So Reb Akiva turned back. Rain came, and the trail got muddy.',
+        q: 'Real cause, or only first?', bins: ['Real cause', 'It only came first'],
+        cards: [['The cloud made Reb Akiva turn back.', 0], ['The rain made the trail muddy.', 0], ['Counting blue marks made the cloud grow.', 1], ['Breakfast made the rain come.', 1]],
+        say: 'Sort each idea: a real cause, or it only came first.',
+        how: ['Read each idea with because. Does it make sense?', 'Could the first thing really make the second happen?', 'Like this: "My alarm rang, so I woke up" is a real cause.'],
+        why: { q: 'Why can\'t counting blue marks make a cloud grow?', o: ['Counting cannot change the sky', 'He counted after lunch', 'The cloud came before breakfast'], a: 'Counting cannot change the sky' } } ],
+    done: 'A *cause* makes something happen. Follow the chain to each *effect*.' });
+
+  /* .31 The Anvil Cloud (order of events, one choice starts a chain, what if): three levels. THE BIG MOMENT: the timeline of the storm,
+     each event before or after the rain; then he fixes a retell's time words; then what would still happen if Tzvi Hirsch stayed on the
+     trail. Slot screens: 2 (cloze, sort). */
+  var CH2 = ['A gust took Tzvi Hirsch\'s red cap.', 'He ran down the slope after it.', 'Avrumi went after him.', 'Then rain poured.', 'The map fell apart.', 'At last, they found no trail.'];
+  L('READ.LIT.L05.31', { style: 'levels', band: 'E45', pic: '🧢',
+    today: 'Keep events in order, and see what one choice starts',
+    hook: { kind: 'wouldyou', pic: '🧢', m: CH(2, 'A boy skids down a slope after his red cap'),
+      t: 'A gust grabs your cap. It rolls down a steep slope.', q: 'What would you do?',
+      pay: 'Tzvi Hirsch ran after it. That one choice started a *chain*.' },
+    learn: [
+      { t: '*Time words* show the order: first, then, at last.',
+        act: { type: 'dictation', hear: 'First the wind blew. Then the cap flew.', w: ['First', 'the', 'wind', 'blew.', 'Then', 'the', 'cap', 'flew.'], extra: ['Last'],
+          say: 'Listen. Build the two lines in order.', how: ['Listen for the time word in each line.', 'Build the first line, then the next.'] } },
+      { t: 'One event *leads to* the next, like a chain.', m: { type: 'scene', e: '⛓️', t: 'Pull the first link, and the whole chain moves.' } },
+      { t: '*What if* the first event never happened?',
+        act: { type: 'cloze', story: 'Ari left the gate open. The puppy ran out.', t: 'If Ari shut the gate, the puppy ___ run out.', o: ['would not', 'would still', 'would first'], a: 'would not',
+          say: 'Fill in what would happen with the gate shut.', how: ['The open gate let the puppy out.', 'Picture the gate shut tight.'] } } ],
+    play: [
+      { type: 'timeline', story: CH2.join(' '), start: 'Chapter 2 begins', end: 'The end of Chapter 2', cards: ['Before the rain', 'After the rain'],
+        events: [['A gust takes the red cap.', 0, 'Find the gust. Had the rain started yet?'], ['Tzvi Hirsch runs down the slope.', 0, 'Find where he runs. Had the rain started yet?'],
+          ['Avrumi goes after him.', 0, 'Find Avrumi. Had the rain started yet?'], ['The map falls apart.', 1, 'Find the map. What came just before it?'], ['They find no trail.', 1, 'Find the line with "At last".']],
+        say: 'Put each event before or after the rain.',
+        how: ['Find the rain in the story first.', 'Check each event: is its line before the rain, or after?', 'Like this: "We ate, then it rained." Eating goes before the rain.'],
+        why: { q: 'How do you know "They find no trail" comes late?', o: ['The story says "At last"', 'It is the first line', 'Avrumi says it first'], a: 'The story says "At last"' } },
+      { type: 'edit', story: CH2.join(' '), q: 'Yehuda tells it back', t: 'Last, a gust took the cap. Then he ran after it. First, they found no trail.',
+        fix: [{ at: 'Last', to: 'First', o: ['Then', 'Finally'], why: 'The gust started it all.', hint: 'Did the gust come at the end?' },
+          { at: 'First', to: 'Finally', o: ['Then', 'Next'], why: 'Losing the trail came at the end.', hint: 'Was losing the trail the start?' }],
+        say: 'Fix the two wrong time words.',
+        how: ['Find each event in the story.', 'Does it happen at the start or the end?', 'Like this: "Last, I woke up" is wrong. Waking up comes first.'],
+        why: { q: 'Why must the gust come first?', o: ['It started everything else', 'It came after the rain', 'Yehuda said it last'], a: 'It started everything else' } },
+      { type: 'sort', story: CH2.join(' '), q: 'What if Tzvi Hirsch stayed on the trail?', bins: ['Would still happen', 'Would not happen'],
+        cards: [['A gust takes the cap.', 0], ['Rain pours down.', 0], ['Avrumi goes down the slope.', 1], ['They lose the trail.', 1]],
+        say: 'Sort each event: still happens, or not.',
+        how: ['Picture Tzvi Hirsch staying on the trail.', 'Which events came from his choice?', 'Like this: if I miss the bus, I am late. The rain still falls.'],
+        why: { q: 'Why would Avrumi stay on the trail too?', o: ['He went down only to follow his friend', 'The map told him to go down', 'The rain pushed him down'], a: 'He went down only to follow his friend' } } ],
+    done: 'Time words show the order. One choice can start a whole *chain*.' });
+
+  /* .32 Count the Seconds (a process: each step and why it helps; problem and solution): he finds the reason line in a fire drill and
+     judges where to wait in lightning; THE BIG MOMENT: he labels Abba's steps on the real chapter picture, each label telling why it
+     helps; then he matches each problem to its fix and builds a flash-to-thunder graph that tells a storm is coming closer.
+     Slot screens: 2 (evidence, match). */
+  L('READ.LIT.L05.32', { style: 'teachback', band: 'E45', pic: '⚡',
+    today: 'Explain each safety step and why it helps',
+    hook: { kind: 'compare', pic: '⚡', m: CH(3, 'Two boys crouch low as lightning flashes'),
+      t: 'Flash! 3 seconds to thunder. Next flash: 12 seconds.', q: 'Which flash was closer to you?', o: ['The 3-second flash', 'The 12-second flash'],
+      pay: 'The 3-second flash! Fewer seconds means *closer*.' },
+    learn: [
+      { t: 'A *process* is steps in order. Each step has a *reason*.', m: { type: 'scene', e: '🚒', t: 'A fire drill: every step keeps you safe.' },
+        act: { type: 'evidence', q: 'Rebbi\'s fire drill', p: ['Step 1: Stop your work.', 'Step 2: Walk to the door.', 'Walking keeps you from tripping.', 'Step 3: Line up outside.'], a: 2, look: 'why a step helps',
+          say: 'Tap the sentence that gives a reason.', how: ['A reason tells why a step helps.', 'It answers the question why.'] } },
+      { who: { q: 'Lightning! The boys are wet. Where should they wait?', o: [['Yitzchak', 'Under the tallest tree, to stay dry.'], ['Ezra', 'Low down, among small trees.']], a: 1,
+        why: 'Lightning hits tall things. Staying dry is not the *problem*.' } } ],
+    play: [
+      { type: 'label', photo: 'core-c45-b2-ch3',
+        story: 'Avrumi remembered Abba\'s steps. Get off high ground. Stay away from the tallest tree. Find small trees. Crouch low on your pack. Count from flash to thunder.',
+        spots: [{ x: 66, y: 42, lx: 72, ly: 60, name: 'Crouch low on your pack', tell: 'Low and small is safer than tall and high.' },
+          { x: 41, y: 36, lx: 24, ly: 8, name: 'Count flash to thunder', tell: 'Five seconds is about one mile away.' },
+          { x: 94, y: 25, lx: 80, ly: 8, name: 'Stay among small trees', tell: 'Lightning looks for the tallest thing around.' }],
+        extra: ['Stand by the tallest tree'],
+        say: 'Put each step where the boys do it.',
+        how: ['Find what each boy is doing.', 'Put the step on that part of the picture.', 'Like this: "Hold the rail" goes on the hand on the rail.'],
+        why: { q: 'Why does "Stand by the tallest tree" fit nowhere?', o: ['It is not safe in lightning', 'There are no trees here', 'The boys are standing up'], a: 'It is not safe in lightning' } },
+      { type: 'match', story: 'The boys were on high ground in lightning. They went down to a hollow. They counted seconds. They were lost, so they stayed put.',
+        q: 'Each problem and its fix', pairs: [['On high ground in lightning', 'Go down into a low hollow'], ['Is the storm coming or going?', 'Count from flash to thunder'], ['Lost in the woods', 'Stay where people will look']],
+        say: 'Match each problem to the boys\' solution.',
+        how: ['A solution fixes a problem.', 'Find each problem in the story, then what the boys did.', 'Like this: problem "I am cold"; solution "Put on a coat."'],
+        why: { q: 'Why stay put when you are lost?', o: ['People will look for you there', 'Walking is not allowed', 'Camp is right next door'], a: 'People will look for you there' } },
+      { type: 'graph', kind: 'bar', title: 'Seconds from flash to thunder', q: 'Back at camp, Yehuda counted from flash to thunder. First 15 seconds, then 10, then 5.',
+        cats: ['1st flash', '2nd flash', '3rd flash'], data: [15, 10, 5], scale: 5, source: 'table', label: 'seconds',
+        say: 'Build a bar for each of Yehuda\'s counts.',
+        how: ['Find each count in the table.', 'Make its bar reach that many seconds.', 'Like this: a count of 20 reaches the 20 line.'],
+        why: { q: 'Why should Yehuda go inside now?', o: ['Fewer seconds: the storm is coming closer', 'More seconds: the storm is going away', 'His count is getting bigger'],
+          a: 'Fewer seconds: the storm is coming closer' } } ],
+    done: 'A *process* is steps in order. Tell each step and its *reason*.' });
+
+  /* .33 What We Have (predict, read on, check, change): he sees a new clue change a prediction; builds a prediction from the chapter's
+     clue; writes his own prediction with its clue; THE BIG MOMENT: the timeline from Chapter 4 to Chapter 5, every clue and prediction
+     before he reads on and every check after. Slot screens: 2 (cloze, storymap). */
+  var CH4 = ['The boys laid out what they had: water, trail mix, a flashlight.', 'They hung the orange poncho high.', 'As the sun sank, the flashlight flickered and went out.'];
+  L('READ.LIT.L05.33', { style: 'workshop', band: 'E45', pic: '🔦',
+    today: 'Predict from a clue, then read on and check',
+    hook: { kind: 'whatswrong', pic: '🍕', m: CH(4, 'Two boys lay out what they have'),
+      t: 'Tzvi Hirsch says, "I am hungry, so pizza will come!"', q: 'What is wrong with his prediction?',
+      pay: 'It is only a *wish*. A real prediction needs a *clue*.' },
+    learn: [
+      { t: 'A *prediction* is a *clue* plus what you know.', m: { type: 'scene', e: '🔑', t: 'Clue: Abba picks up his car keys. You know: keys start the car. Prediction: he will drive somewhere.' } },
+      { t: 'Read on and *check*. A new clue? Change it.',
+        act: { type: 'cloze', story: 'Shimmy saw Abba\'s keys. "Abba is home!" he said. Then he read a note: "Walked to shul."', t: 'Shimmy should ___ his prediction.', o: ['change', 'keep', 'hide'], a: 'change',
+          say: 'Fill in what Shimmy should do now.', how: ['The note is a new clue.', 'Does the new clue fit "Abba is home"?'] } } ],
+    play: [
+      { type: 'storymap', story: CH4.join(' '), q: 'Build a prediction', slots: ['Clue', 'What I know', 'My prediction'],
+        cards: ['The flashlight flickers and goes out.', 'The woods are very dark at night.', 'The night will be long and hard.'], extra: ['They will be home for supper.'],
+        say: 'Build it: the clue, what you know, the prediction.',
+        how: ['The clue is in the story.', 'What you know comes from your own life.', 'Like this: clue "Ima buys candles"; I know Shabbos needs them; so Shabbos is coming.'],
+        why: { q: 'Why is "home for supper" left over?', o: ['No clue points to it', 'It already happened', 'It is the clue'], a: 'No clue points to it' } },
+      { type: 'write', story: CH4.join(' '), q: 'What will happen to the boys tonight? Use a clue.', start: 'I predict',
+        keys: [{ w: ['dark', 'darker', 'darkness', 'black', 'cold', 'scary', 'scared', 'afraid', 'hard', 'long', 'stay', 'stays', 'wait', 'sleep', 'ledge', 'cannot see', 'can\'t see', 'not see', 'no light', 'stuck', 'lost', 'see the poncho', 'spot the poncho', 'find them', 'see them', 'spot them', 'searchers', 'search'], tip: 'Tell what will happen to them tonight.', neg: false },
+          { w: ['flashlight', 'light', 'sun', 'sank', 'sinks', 'sunset', 'poncho', 'orange', 'batteries', 'battery', 'went out', 'flickered'], tip: 'Add the clue from the story, like what happened to the light.', neg: false }],
+        traps: [{ w: ['pizza', 'will eat pizza', 'supper at home', 'be home', 'will be home', 'go home', 'will go home', 'get home', 'will get home', 'walk home', 'will walk home', 'walk back', 'will walk back', 'their beds', 'own beds', 'will sleep in their beds', 'will sleep in bed', 'will be in bed', 'sleep at home', 'will sleep at home', 'camp tonight', 'bunk tonight', 'will be at camp', 'hotel', 'helicopter'], tip: 'That sounds like a wish. Which clue points to it?' },
+          { w: ['flashlight works', 'flashlight will work', 'light works', 'light will work', 'light comes back', 'light will come back', 'sun comes back', 'sun will come back', 'sunny night', 'bright night'], tip: 'Look again: what happened to the light?' }],
+        min: 5, max: 22, model: 'I predict a dark, hard night, because the flashlight went out.',
+        say: 'Write your prediction and the clue that points to it.',
+        how: ['Find a clue: what happened to the light?', 'Tell what will happen, and add because.', 'Like this: I predict rain, because the sky is dark gray.'],
+        why: { q: 'Why is yours a prediction, not a wish?', o: ['It rests on a clue from the story', 'It is what I want to happen', 'It already happened'], a: 'It rests on a clue from the story' } },
+      { type: 'timeline', story: 'Chapter 4: The flashlight flickered and went out. Chapter 5: The boys waited under the rock ledge. The forest was darker than ever.',
+        start: 'Chapter 4', end: 'Chapter 5', cards: ['Before I read on', 'After I read on'],
+        events: [['The flashlight flickers out.', 0, 'Find it in Chapter 4.'], ['"Tonight will be very dark."', 0, 'This is a guess. When do you make a guess?'],
+          ['"They will stay by the ledge."', 0, 'This is a guess. When do you make a guess?'], ['The forest is darker than ever.', 1, 'Find it in Chapter 5.'], ['They wait under the ledge.', 1, 'Find it in Chapter 5.']],
+        say: 'Put each line before or after.',
+        how: ['Find each line in the chapters.', 'A clue and a guess come first. The check comes after.', 'Like this: "It will snow" is a guess. "Snow fell" is the check.'],
+        why: { q: 'Why does "The forest is darker than ever" go after?', o: ['It checks the prediction in Chapter 5', 'It is the clue in Chapter 4', 'It is a wish about tonight'], a: 'It checks the prediction in Chapter 5' } } ],
+    done: 'A *prediction* is a clue plus what you know. Read on, then *check* it.' });
+
+  /* .34 The Longest Night (thin and thick questions): he finds a thin answer in one line, builds a thick question he hears, judges a long
+     question; THE BIG MOMENT: he pins thin questions on the real chapter picture where their answers are, and finds that the thick one has
+     no one spot; then he asks his own thick question and builds the web of clues one thick question needs. Slot screens: 2 (evidence, organizer). */
+  var CH5 = ['Tzvi Hirsch said, "I am scared. It is my fault."', 'Avrumi told how Abba fixes mistakes, one letter at a time.', 'They said Shema.', 'A light blinked three times.'];
+  L('READ.LIT.L05.34', { style: 'discover', band: 'E45', pic: '🌌',
+    today: 'Ask thin and thick questions as you read',
+    hook: { kind: 'oddone', pic: '❓', m: CH(5, 'Two boys under a ledge at night'),
+      t: 'Three questions about the long night.', q: 'Which one is the odd one out?',
+      o: ['What did they say together?', 'How many times did a light blink?', 'Why did Tzvi Hirsch feel better?'],
+      pay: 'The *why* question! No one line answers it. You must think.' },
+    learn: [
+      { t: 'A *thin question*: its answer is right there.', m: { type: 'scene', e: '👉', t: 'Put one finger on the answer. Then it is thin.' },
+        act: { type: 'evidence', q: 'What did Chaim pack?', p: ['Chaim got ready for the trip.', 'He packed a sleeping bag and a flashlight.', 'His brother Yossi forgot his pillow.'], a: 1, look: 'what Chaim packed',
+          say: 'Tap the one sentence that answers the question.', how: ['Read the question word by word.', 'Find the line that says the same thing.'] } },
+      { t: 'A *thick question* asks why or how. You must think.',
+        act: { type: 'dictation', hear: 'Why did Tzvi Hirsch feel better?', w: ['Why', 'did', 'Tzvi Hirsch', 'feel', 'better?'], extra: ['What', 'color'],
+          say: 'Listen. Build the thick question you hear.', how: ['Listen for the first word.', 'Build it word by word.'] } },
+      { who: { q: '"What color was his long, heavy, wet raincoat?" Is it *thick*?', o: [['Amram', 'Yes, it is a long question.'], ['Elazar', 'No, one fact answers it.']], a: 1,
+        why: 'Long is not *thick*. One fact makes it thin.' } } ],
+    play: [
+      { type: 'label', photo: 'core-c45-b2-ch5',
+        story: 'The boys sat under the rock ledge all night. Avrumi showed Tzvi Hirsch the Big Dipper. Tzvi Hirsch said, "It is my fault."',
+        spots: [{ x: 70, y: 22, lx: 56, ly: 8, name: 'What did Avrumi show him?', tell: 'Thin: the Big Dipper. You can point right at it.' },
+          { x: 12, y: 10, lx: 30, ly: 6, name: 'Where did they sit all night?', tell: 'Thin: under the rock ledge, right there.' },
+          { x: 14, y: 33, lx: 4, ly: 22, name: 'Who said, "It is my fault"?', tell: 'Thin: Tzvi Hirsch. One fact answers it.' }],
+        extra: ['Why did Tzvi Hirsch feel better?'],
+        say: 'Put each question on the spot that answers it.',
+        how: ['Read the question. Find its answer in the story.', 'Then find that answer in the picture.', 'Like this: "What was in the sky?" goes on the stars.'],
+        why: { q: 'Why does "Why did Tzvi Hirsch feel better?" fit nowhere?', o: ['It is thick: no one spot answers it', 'It is not about the night', 'Tzvi Hirsch never felt better'], a: 'It is thick: no one spot answers it' } },
+      { type: 'write', story: CH5.join(' '), q: 'Ask your own thick question about the night.', what: 'thick question', sentence: false,
+        keys: [{ w: ['why', 'how did', 'how does', 'how do', 'how could', 'how can', 'how was', 'how come', 'how might', 'what made', 'what makes', 'what if'], tip: 'Start with why or how, so he must think.' },
+          { w: ['Tzvi', 'Hirsch', 'Avrumi', 'Abba', 'Shema', 'light', 'blink', 'blinked', 'fault', 'mistake', 'mistakes', 'letter', 'scared', 'afraid', 'night', 'dark', 'better', 'blame', 'blamed', 'boys', 'they', 'he', 'his'], tip: 'Ask about the boys or their night.' }],
+        traps: [{ w: ['how many', 'how much', 'how old', 'what color', 'what colour', 'how long', 'what time'], tip: 'One fact answers that. Ask why or how, so he must think.' }],
+        min: 4, max: 16, model: 'Why did Tzvi Hirsch say it was his fault?',
+        say: 'Write a thick question about the night.',
+        how: ['Start with why or how.', 'Ask something no one line answers.', 'Like this: "Why did Abba smile?" You must think to answer it.'],
+        why: { q: 'Why is yours a thick question?', o: ['You must think to answer it', 'One word answers it', 'Its answer is in one line'], a: 'You must think to answer it' } },
+      { type: 'organizer', shape: 'web', story: CH5.join(' '), center: 'Why did Avrumi tell about his Abba?',
+        cards: ['Tzvi Hirsch was scared.', 'He blamed himself.', 'Abba fixes mistakes slowly.'], extra: ['A light blinked.', 'They said Shema.'],
+        say: 'Build the web with clues that answer it.',
+        how: ['Read the question in the middle.', 'Keep only clues that help answer it.', 'Like this: "Why was Dov late?" Clues: the bus broke, so he walked.'],
+        why: { q: 'Why does a thick answer need clues from many lines?', o: ['No one line says the answer', 'Every line has a clue', 'Thick answers are always long'], a: 'No one line says the answer' } } ],
+    done: 'A *thin question* has its answer right there. A *thick question* makes you think.' });
+
   /* "How to do it" for the fixed check questions (src/CoreDataC455.html): the way, never the answer. */
   HOW('READ.LIT.L05.03', {
     'What is the PROBLEM in The Flat Tire?': 'The problem is what goes wrong.\nFind the first bad surprise in the story.\nTap the card that tells it.',
@@ -325,6 +534,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     '"I wanted to disappear." Can Tzvi Hirsch, the "I", know this? How?': 'Whose feeling is this?\nCould Tzvi Hirsch feel it himself?\nThen pick how he knows it.',
     '"It glided all the way past the water fountain". Can Tzvi Hirsch know this?': 'Picture Tzvi Hirsch watching the plane.\nCould his eyes follow it that far?\nPick the answer that tells how he knows.',
     'Could Tzvi Hirsch tell us Binyamin\'s secret thoughts as he folded?': 'Whose head are these thoughts in?\nIs that the teller, or another boy?\nThink: what can the teller see and hear?' });
+
+  /* Batch 3: the Ridge Trail check questions (src/CoreDataC45H34.html, src/CoreDataC45H32.html), each on its own cold passage.
+     Each box walks his question in 2-3 steps, with a worked example on other words (master prompt 4.4, A10). */
+  HOW('READ.LIT.L05.30', {
+    'In the notebook, the fog thinning is the ___ of the sun warming the air.': 'Find the two parts: the sun warming, and the fog thinning.\nWhich one made the other happen? That one is the cause.\nLike this: "The oven got hot, so the cookies baked." The baking is what happened: the effect.',
+    'A boy says: "The canoe trip starting made the wind blow stronger." Sort his idea.': 'Read his idea with because: "The wind grew because the trip started."\nCould a canoe trip really change the wind?\nLike this: "I opened my umbrella, so it rained" is a mistake. The umbrella only came first.',
+    'Which word in the 1:30 entry signals the reason the canoes came back?': 'Read only the 1:30 entry.\nSome words only tell when. One word gives a reason.\nLike this: "We stayed in because it was cold." Because gives the reason.' });
+  HOW('READ.LIT.L05.31', {
+    'The crack made the boys find a new barrel. In this chain, the crack is the...': 'Which came first: the crack, or the new barrel?\nThe one that made the other happen is the cause. What it made happen is the effect.\nLike this: a nail went into the tire, so Abba fixed it. The nail is the cause.',
+    'In the raft story, when did Bunk Gimmel paddle in the swim race: first, last or in between?': 'Find the swim race in the article.\nLook at the time word in front of it: first, next, then or finally.\nLike this: "First, we washed the dishes" means washing came first.',
+    'If no barrel had been cracked, would "the boys found a new barrel" still happen?': 'Find why the boys needed a new barrel.\nPicture the raft with no crack at all.\nLike this: no rain, so no need to open an umbrella.' });
+  HOW('READ.LIT.L05.32', {
+    'By the card, what is the problem that Step 1 solves?': 'Find Step 1 on the card.\nRead the sentence right after it. It tells the danger.\nLike this: "Step 1: Wear a helmet. A fall can hurt your head." The problem is a hurt head.',
+    'By the card, why is the boat shed not a safe place in a storm?': 'Find the boat shed in Step 2.\nRead what the card says about it.\nLike this: "The tent is not safe, because it has no floor." The reason is: no floor.',
+    'By the card, why does the lifeguard wait 30 minutes after the last thunder?': 'Find Step 4.\nRead the sentence after "30 minutes". It gives the reason.\nLike this: "Wait before you swim, because you may feel sick." The reason is: you may feel sick.' });
+  HOW('READ.LIT.L05.33', {
+    'At 9:00, Dovid sees dark clouds piling up and predicts the race will be called off. The dark clouds are...': 'Did Dovid really see the clouds, or only hope for them?\nLike this: Ima sees the oven is hot and says, "The cake is almost ready." The hot oven points to what comes next.\nPick the word for a thing you see that points ahead.',
+    'Read on to 12:00. The sky turned blue. What would you tell Dovid?': 'Read the 12:00 entry. It is a new clue.\nDoes it still fit "the race will be called off"?\nLike this: you guess rain. Then the sky gets darker. Your guess still fits, so you keep it.',
+    'At 2:00, the race starts on time. For Dovid\'s prediction, this is the part where you...': 'First you make a prediction. Then you read on.\nAt 2:00, Dovid finds out what really happens.\nLike this: I guessed Zaidy would come. The doorbell rang: Zaidy! Now I know if I was right.' });
+  HOW('READ.LIT.L05.34', {
+    '"What does the owl eat?" This question is a...': 'Look for what the owl eats in the article.\nCan you put one finger on the answer, in one line?\nLike this: "Where does the owl sleep?" The oak tree, right there in one line. That is thin.',
+    '"Why might the owl stay near the dining hall?" This question is a...': 'Look for one line that answers it.\nIf no one line does, you join two parts.\nLike this: "Why is the grass wet?" It rained, and rain makes grass wet. Joining clues makes it thick.',
+    '"What has Rabbi Weiss asked campers to do?" This question is a...': 'Find Rabbi Weiss in the article.\nIs his ask written in one place?\nLike this: "What does the kitchen throw out?" Food scraps, right there. That is thin.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
