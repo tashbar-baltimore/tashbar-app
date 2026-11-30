@@ -15,9 +15,15 @@ Several Claude sessions split the work (see `K-CLARITY-CHECKLIST.md` on each bra
 | K ABC Unit 2 "s a t p" | tashbar-baltimore/tashbar-app#603 | https://tashbar-learning-v2--pr-603-fwwtdj5g.web.app/k-abc/ |
 | K ABC Unit 3 "i n m d" | tashbar-baltimore/tashbar-app#610 | https://tashbar-learning-v2--pr-610-zoqaqio6.web.app/k-abc/ |
 | K ABC Review week A | tashbar-baltimore/tashbar-app#612 | https://tashbar-learning-v2--pr-612-alzgciqb.web.app/k-abc/ |
-| K ABC "the calm way" sample (letter p) | tashbar-baltimore/tashbar-app#620 | https://tashbar-learning-v2--pr-620-0gvpsvdm.web.app/k-abc/ |
+| K ABC "the calm way" sample (letter p) | tashbar-baltimore/tashbar-app#809 (replaces #620, now closed) | https://tashbar-learning-v2--pr-809-uvthzjhs.web.app/k-abc/ |
 
 A look link refreshes itself after each change once the tests pass (about an hour). Each link above is the newest one.
+
+**Monday 2026-11-30, the last pieces (one more Claude session):**
+- **Kriyah (#622):** the last review is done: **every one of the 80 games now scores 4 or more** (Dot Builder needed two more rounds, below). The newest version is being tested now; its link above refreshes when the test passes.
+- **Numbers (#618):** the test now finished past its 60-minute limit (the whole kit has grown, and every 2.0 test ran in both halves). The Numbers games are now shared between the two halves, like the lessons: every game is still played once. Nothing about the games changed. Main was merged in too (a 1.0 kit check had failed on the older main). Green again, with a fresh look link.
+- **ABC (#595, #603, #610, #612):** each had a merge conflict with main (only the art library's item count). Main was merged in and the count rebuilt; all four pass their tests again and have fresh look links.
+- **Shapes (#301) and the calm-way sample (#809):** green, no conflict with main.
 
 ## What changed (short)
 
@@ -47,16 +53,17 @@ Fresh reviewers who built none of the games score each one 1–5: "Would a 5-yea
 
 **Numbers (Units 1–8): done, every game 4 or 5.** Round 1: most 4, some 3, one 2. Round 2: Units 1–5 and 8 all 4 or 5. Round 3 (three more fresh reviewers, every round pictured): the last seven 3s and Unit 8's Review time (a 2: its ten-frame rounds sat off the screen) were fixed and re-scored until each was 4. What changed most: wrong-move help now SHOWS how (Shmuel gets Dovid's apples and one drops in; Avi's hops are counted "one hop, two hops"), a pointing hand that stayed on screen is gone, the ten-frame and hands fill the screen, and the voice never says a number a stone does not show. Full tables in the Numbers checklist and #618's description.
 
-(This section is updated as each round finishes.)
+**Kriyah (Units 1–10, 80 games): done, every game 4 or more.** Round 3 (new pictures of all 80 games, fresh reviewers): 46 scored 4. Rounds 4–7 (a new reviewer each time, only the games still under 4) fixed and re-scored the rest until two were left. Round 8 (Monday): Partner Match 4; Dot Builder and its review 3, because for "Make it Suf" the orange ring lit *inside* Tuf (the wrong place) and a boy who let go without moving the dot heard only "Move the dot!". Fixed: the ring marks only the right place, and a stuck move gets help that shows how. Round 9 (another fresh reviewer): **both 4**. None reached 5. Full log: `v2/curriculum/k-kriyah/CLARITY-PASS.md` and #622's description.
 
 ## Could not fix, or needs your decision
 
 - **No pet dogs (new school rule, 2026-11-28, from the 1.0 change #683: "no pet dogs or puppies" in K–2).** A kindergarten teacher's choice: ABC Units 2–3 and Review week A no longer show a dog (the d words are duck, door, donut; rhyme choices use a sun). Still there, for you to decide: Kriyah's Sound Match uses a dog for Daled (its review session was working on that branch, so it was left), and the "calm way" ABC sample (#620) has "dog" as a reading word.
 
-- ABC is also being rebuilt "the calm way" (#620, a sample). The 3D ABC units stay until you decide which way to go.
+- ABC is also being rebuilt "the calm way" (#809, a sample; it replaces #620). The 3D ABC units stay until you decide which way to go.
 - ABC Unit 3, the i hunt: one picture is an iguana, which many children call a "lizard". The other choice (a fish) is clearly wrong, so it can still be solved. Tell us if you want a different i picture.
 - Shapes, small things left as they are (all games still 4): the party rug has soft pink blotches; on a phone some small pieces are 35-45 px and the Line them up scarves about 40 px tall; the Heavy and light pan strings pass the edge of a big balloon.
 - Kriyah and ABC notes "seen, not changed" are listed in each checklist.
+- **Test time (for the builders, not the games):** the whole test kit now takes 53–58 minutes of its 60 on every pull request. ABC Unit 3's first run was stopped 2 seconds short of the end and passed when run again. The kit needs a third part, or a faster machine, soon (that is a change outside 2.0, for the HoS's builders).
 - The very first ABC sample (tashbar-baltimore/tashbar-app#252, "Meet the snake sound", with grass blades and butterflies) is still open. Everything in it is also in #595 and #620, which already had the clarity pass, so it was not changed again. You can close it, or tell your Claude to.
 
 ## Choices made for you (a kindergarten teacher's choices; tell us if you want different)
