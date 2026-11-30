@@ -41,7 +41,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           story: 'Saba: "That same summer, the last Jews left Spain. Our family went to Morocco. In 1519, Magellan sailed with five ships. Only one came home, in 1522. It sailed all the way around the world!"',
           events: [['Spain forces every Jew to leave', 0, 'Saba said: the same summer Columbus sailed.'], ['Columbus sails west from Spain', 0, 'Columbus set out in 1492.'],
             ['Magellan sets out with five ships', 1, 'Read again: Magellan left in 1519.'], ['One ship comes home, all the way around', 2, 'Read again: the trip ended in 1522.']],
-          say: 'Put each event on its year.', how: ['Read Saba’s words. Find the year of each event.', 'Two events can share one year.'] } }],
+          say: 'Place Saba’s events on their years.', how: ['Read Saba’s words. Find each year.', 'One year can hold two events.'] } }],
     play: [
       { type: 'combine', story: 'Saba: "Columbus knew the earth is round. He went west to reach the east."', a: 'Columbus sailed west from Spain.', b: 'He hoped to reach Asia.', o: ['because', 'but', 'so'], j: 'because', r: 'Columbus sailed west from Spain because he hoped to reach Asia.',
         say: 'Join the two sentences with the word that fits.', how: ['Read both. Which one tells the reason?', 'Read your new sentence. Does it make sense?'],
@@ -78,28 +78,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         story: 'Tatty: "Jamestown, in Virginia, was the first English town that lasted. That was 1607. Maryland came in 1634. In 1776, the colonies said: we are free! George Washington led their army. The 13 colonies became the first 13 states."',
         events: [['The English build Jamestown, in Virginia', 0, 'Read again: Jamestown came first.'], ['Lord Baltimore’s family starts Maryland', 1, 'Read again: when did Maryland begin?'],
           ['The 13 colonies say: we are free!', 2, 'Read again: the year they said it.'], ['George Washington leads the army', 2, 'He led the fight to be free.'], ['The colonies become the first 13 states', 2, 'They became states when they were free.']],
-        say: 'Put Tatty’s events on the timeline.', how: ['Read Tatty’s story. Find the year of each event.', 'Three events can share one year.'],
+        say: 'Match Tatty’s events to their years.', how: ['Read Tatty’s story. Find each year.', '1776 holds more than one event.'],
         why: { q: 'Why could George Washington not start Maryland?', o: ['He lived much later, around 1776', 'He lived in Spain', 'He sailed on the Mayflower'], a: 'He lived much later, around 1776' } },
       { type: 'label', photo: 'g4-ss-hist-flag-wide', q: 'Back in the car, Shmuel draws the flag. Tatty asks what each part means.',
         spots: [{ x: 28, y: 31, lx: 12, ly: 6, name: 'the 50 states today', tell: 'One star for each state now.' },
           { x: 65, y: 79, lx: 88, ly: 95, name: 'the first 13 colonies', tell: 'One stripe for each first colony.' }],
-        extra: ['the 50 colonies', 'the 13 states today'], say: 'Label the flag: what the stars and stripes stand for.', how: ['Like this: 13 colonies came first, long ago.', 'Stars count the states now. Stripes count what came first.'] },
+        extra: ['the 50 colonies', 'the 13 states today'], say: 'Label the flag: what the stars and stripes stand for.', how: ['Stars count the states now.', 'Stripes count the colonies that came first.'] },
       { type: 'findall', q: 'On the highway, Shmuel reads license plates. Each one names a state.', grid: ['Virginia', 'Texas', 'Maryland', 'Ohio', 'New York', 'California', 'Massachusetts', 'Arizona'],
         find: ['Virginia', 'Maryland', 'New York', 'Massachusetts'], findSay: 'state that was a colony',
         say: 'Tap every state that was one of the 13 colonies.', how: ['Picture the colonies map, along the east coast.', 'A state far from the Atlantic was not one.'],
         why: { q: 'Why are all four on the east side?', o: ['The colonies lined the Atlantic coast', 'England is west of America', 'The east has no lakes'], a: 'The colonies lined the Atlantic coast' } }],
-    done: 'The 13 colonies lined the *Atlantic*. They became the first *13 states*.' });
+    done: 'Our city still carries *Lord Baltimore’s* name.' });
 
   /* ---------- .03 Why Tatty Is Home on Thursday (teachback: Avraham explains to little Moishy) ---------- */
   L('SS.HIST.L05.03', { style: 'teachback', band: 'E45', pic: '🌽', today: 'The Pilgrims, Squanto, and Thanksgiving for the whole country',
     why: 'You can explain a real piece of history, in order.',
-    hook: { kind: 'predict', pic: '⛵', m: { type: 'photo', id: 'mayflower-ii', file: 'mayflower-ii.webp', w: 960, h: 640, alt: 'A copy of an old wooden sailing ship tied up at a harbor on a grey day', cap: 'A copy of the Mayflower' },
-      t: 'About 100 people land in December. No houses. No food stored.', q: 'What do you think the first winter was like?',
-      pay: 'Terrible. About *half* of them died. In spring, help came.' },
+    hook: { kind: 'mystery', pic: '🗓️', m: { type: 'photo', id: 'mayflower-ii', file: 'mayflower-ii.webp', w: 960, h: 640, alt: 'A copy of an old wooden sailing ship tied up at a harbor on a grey day', cap: 'A copy of the Mayflower' },
+      t: 'It is a Thursday in November. Tatty is home from work. It is not Yom Tov.', q: 'Why is Tatty home today?',
+      pay: '*Thanksgiving*! Its story starts on a small ship, in *1620*.' },
     learn: [
       { t: 'In 1620, the *Pilgrims* sailed from England. They wanted to pray their way.',
         act: { type: 'storymap', q: 'Avraham tells Moishy the story.', slots: ['Who', 'Ship', 'Where', 'Problem', 'Help'],
-          cards: ['the Pilgrims', 'the Mayflower', 'Plymouth, in New England', 'a terrible first winter', 'Squanto taught them to grow corn'], extra: ['Columbus', 'Asser Levy'],
+          cards: ['the Pilgrims', 'the Mayflower', 'Plymouth, in New England', 'a terrible first winter', 'Squanto taught them to grow corn'], extra: ['the Santa María', 'Asser Levy'],
           story: 'Avraham: "In 1620, the Pilgrims sailed on the Mayflower. They landed at Plymouth, in New England. The first winter was terrible. In spring, Squanto came. He taught them to grow corn."',
           say: 'Fill in the story map for Moishy.', how: ['Read the story. Find who, the ship and the place.', 'The problem went wrong. The help fixed it.'] } },
       { t: 'Squanto buried a *fish* with the corn seeds. In fall 1621, the *harvest* was good.',
@@ -110,34 +110,34 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: ['A thank-you day for the whole country', 'Lincoln made it for every state, in 1863'], extra: ['Lincoln made it in 1621', 'The Pilgrims sailed in 1620'],
           say: 'Make Moishy’s book page. Fill each box.', how: ['The heading names the whole page.', 'The caption tells about the picture.'] } }],
     play: [
-      { type: 'edit', mis: true, story: 'Moishy made a poster for his class. Two facts on it are wrong.', t: 'The Pilgrims came on the Mayflower in 1620. Columbus taught them to grow corn. In 1621, Lincoln made a holiday for everyone.',
+      { type: 'edit', mis: true, story: 'Moishy made a poster for his class. Check each fact against your story map.', t: 'The Pilgrims came on the Mayflower in 1620. Columbus taught them to grow corn. In 1621, Lincoln made a holiday for everyone.',
         fix: [{ at: 'Columbus', to: 'Squanto', o: ['Magellan', 'Lincoln'], why: 'Squanto helped them, in the spring.', hint: 'Who came to help in spring?' },
           { at: '1621,', to: '1863,', o: ['1620,', '1492,'], why: '1621 was the first harvest feast, in Plymouth.', hint: 'When did Lincoln make it for everyone?' }],
         say: 'Fix the two mistakes on Moishy’s poster.', how: ['Read each sentence. Does it match your story map?', 'Tap a wrong word. Then pick the fix.'],
         why: { q: 'Why is 1621 wrong for Lincoln’s day?', o: ['1621 was the first harvest feast, in Plymouth', 'There was no corn in 1621', 'Lincoln was at the 1621 feast'], a: '1621 was the first harvest feast, in Plymouth' } },
-      { type: 'write', q: 'Moishy asks: "Why is Tatty home today?" It is a Thursday.',
-        keys: [{ w: ['1863'], tip: 'Tell the year the day began for everyone.' }, { w: ['Lincoln', 'President'], tip: 'Tell who made the day.' }, { w: ['thanks', 'thank', 'Thanksgiving'], tip: 'Tell what the day is for.' }, { w: ['country', 'everyone', 'national', 'whole', 'all'], tip: 'Tell who keeps the day.' }],
-        traps: [{ w: ['Columbus'], tip: 'Columbus is not in this story.' }], min: 6, max: 25,
-        model: 'In 1863, President Lincoln made Thanksgiving a day for the whole country.',
-        say: 'Write Moishy an answer: who made the day, and when.', how: ['Start with the year and the President.', 'Then tell what the day is for.'] },
       { type: 'label', photo: 'g4-ss-hist-corn-fish-wide', q: 'Moishy asks how Squanto’s corn kept the Pilgrims alive. Show him on the drawing.',
         spots: [{ x: 50, y: 85, lx: 74, ly: 95, name: 'the fish feeds the soil', tell: 'Squanto buried a fish with the seeds.' },
           { x: 53, y: 40, lx: 72, ly: 10, name: 'the corn grows strong', tell: 'The fed soil helped the corn grow.' },
           { x: 82, y: 50, lx: 92, ly: 72, name: 'food for the winter', tell: 'That fall, they had food for the winter.' }],
-        extra: ['gold for England'], say: 'Label how Squanto’s way of planting worked.', how: ['Like this: rain feeds a plant from above.', 'Follow it from the bottom: soil, plant, then food.'],
-        why: { q: 'Why did the corn matter so much?', o: ['Without food, they could not live through winter', 'Corn was worth gold in England', 'They needed corn to fix the ship'], a: 'Without food, they could not live through winter' } }],
+        extra: ['gold for England'], say: 'Label how Squanto’s way of planting worked.', how: ['Start at the bottom: what is under the soil?', 'Then follow it up to the food.'],
+        why: { q: 'Why did the corn matter so much?', o: ['Without food, they could not live through winter', 'Corn was worth gold in England', 'They needed corn to fix the ship'], a: 'Without food, they could not live through winter' } },
+      { type: 'write', q: 'Moishy asks: "Why is Tatty home today?" It is a Thursday.',
+        keys: [{ w: ['1863'], tip: 'Tell the year the day began for everyone.' }, { w: ['Lincoln', 'President'], tip: 'Tell who made the day.' }, { w: ['thanks', 'thank', 'Thanksgiving'], tip: 'Tell what the day is for.' }, { w: ['country', 'everyone', 'national', 'whole', 'all'], tip: 'Tell who keeps the day.' }],
+        traps: [{ w: ['Columbus'], tip: 'Columbus is not in this story.' }], min: 6, max: 25,
+        model: 'In 1863, President Lincoln made Thanksgiving a day for the whole country.',
+        say: 'Write Moishy an answer: who made the day, and when.', how: ['Start with the year and the President.', 'Then tell what the day is for.'] }],
     done: 'Now you can tell Moishy why. We thank ה׳ every day, in our brachos.' });
 
   /* ---------- "How to do it" for the check questions (plan: method only, never the answer) ---------- */
-  KEEP('SS.HIST.L05.01', { unit: 'U_G4_SS_HIST', s: 'Picture the timeline and the map you built.\nLike this: Magellan is on the 1519 card.\nFind the year, person or place. Tap it.', q: {
-    'Who sailed west from Spain in 1492? Christopher Columbus, Ferdinand Magellan, or Francis Scott Key?': 'Picture your timeline. Find the 1492 card.\nLike this: the 1519 card has Magellan on it.\nWho is on the 1492 card? Tap his name.',
+  KEEP('SS.HIST.L05.01', { unit: 'U_G4_SS_HIST', s: 'Go back to Saba’s timeline and map.\nFind the year, the explorer or the place.\nTap your answer.', q: {
+    'Who sailed west from Spain in 1492? Christopher Columbus, Ferdinand Magellan, or Francis Scott Key?': 'Go back to Saba’s timeline.\nThe 1519 card has Magellan on it.\nWho is on the 1492 card? Tap his name.',
     'Spain forced the Jews to leave in what year? 1492, 1654, or 1814?': 'Find the sad event for the Jews on your timeline.\nLike this: Magellan set out on the 1519 card.\nRead the year on that card. Tap it.',
     'What were explorers trying to do? Find new routes and map the world, build railroads, or write songs?': 'Think of why they sailed at all.\nLike this: spices came by a long, slow land road.\nWhat were explorers looking for? Tap it.' } });
-  KEEP('SS.HIST.L05.02', { unit: 'U_G4_SS_HIST', s: 'Picture the colonies map and the timeline you built.\nLike this: Jamestown sits on the 1607 card.\nFind the place, year or family. Tap it.', q: {
+  KEEP('SS.HIST.L05.02', { unit: 'U_G4_SS_HIST', s: 'Think of the drive north and Tatty’s timeline.\nJamestown sits on the 1607 card, for example.\nFind the place, year or family. Tap it.', q: {
     'Maryland was started by whose family? Lord Baltimore\'s, or George Washington\'s?': 'Put both men on your timeline.\nLike this: Washington led the army in 1776.\nWho started Maryland in 1634? Tap that family.',
     'What did the 13 colonies later become? The first 13 states, 13 oceans, or 13 countries in Europe?': 'Look at the end of your timeline.\nLike this: in 1634, Maryland began.\nWhat did the colonies become in 1776? Tap it.',
     'The 13 colonies were along which ocean? The Atlantic, the Pacific, or the Indian?': 'Picture the colonies map you built.\nLike this: the Great Lakes were to the west.\nWhich ocean was on the east side? Tap it.' } });
-  KEEP('SS.HIST.L05.03', { unit: 'U_G4_SS_HIST', s: 'Picture the story map and the page you made.\nLike this: the Ship box held the Mayflower.\nFind who, when or why. Tap it.', q: {
+  KEEP('SS.HIST.L05.03', { unit: 'U_G4_SS_HIST', s: 'Tell the story to Moishy in your head.\nWho came, on what ship, and who helped?\nTap your answer.', q: {
     'Who taught the Pilgrims to grow corn? Squanto, or Asser Levy?': 'Think of the Help box on your story map.\nLike this: the Ship box held the Mayflower.\nWho was in the Help box? Tap his name.',
     'In what year did Lincoln make Thanksgiving a national holiday? 1863, or 1621?': 'One year is the first harvest feast, in Plymouth.\nLike this: the Pilgrims landed in 1620.\nLincoln\'s day came much later. Tap that year.',
     'Who sailed on the Mayflower? The Pilgrims, Columbus, or the 23 Jews from Recife?': 'Think of the Who box on your story map.\nLike this: Columbus sailed in 1492, not 1620.\nWho sailed in 1620? Tap them.' } });
