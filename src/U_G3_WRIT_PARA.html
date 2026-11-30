@@ -493,6 +493,153 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Say the opinion again in new words.', 'Or tell the reader what to do.'] }],
     done: 'Wrap up: say it in *new words*, or ask the reader to act.' });
 
+  /* ---------- batch 4: .14 .15 .16 .17 (master prompt 4.4: a big moment in every lesson, at most 2 slot screens; write is the last Try it only in .17) ---------- */
+  P['wpara3-honeycomb-dipper'] = P['wpara3-honeycomb-dipper'] || { file: 'wpara3-honeycomb-dipper.webp', w: 660, h: 530, alt: 'A wooden honey dipper on a piece of honeycomb' };
+
+  L('WRIT.PARA.L04.14', { style: 'mission', band: 'B23', pic: '🍯',
+    today: 'Use facts, definitions and details', why: 'A definition helps your reader understand a new word.',
+    hook: { kind: 'riddle', pic: '🍯',
+      m: { type: 'photo', id: 'bees-on-flower-pollen', file: 'bees-on-flower-pollen.webp', w: 960, h: 640, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the bee farm before Rosh Hashana' },
+      t: 'I am a wooden stick. I dip into honey jars.',
+      q: 'What am I?',
+      pay: 'A *honey dipper*! A *definition* told you what it is.' },
+    learn: [
+      { t: 'A *definition* tells what a word means. A *detail* tells more.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Definition', 'Detail'], rows: ['Pollen', 'Hive'],
+          cards: ['Pollen is yellow flower dust.', 'Bees carry it on their legs.', 'A hive is a bee house.', 'One hive holds many bees.'] } },
+      { t: 'Never *define* a word with the same word.',
+        act: { type: 'edit', q: 'Uri’s honey table card.', t: 'A smoker is a smoker. It puffs smoke at the bees. Then the bees stay calm.',
+          fix: [{ at: 'smoker.', to: 'can.', o: ['smoker!'], why: 'Now it tells what a smoker is: a can.' }],
+          say: 'Tap the word that repeats. Pick a word that explains it.',
+          how: ['Read the first sentence. Does it teach you anything?', 'Swap the repeat for what the thing is.'] } }],
+    play: [
+      { type: 'label', photo: 'wpara3-honeycomb-dipper', q: 'Rabbi Pollack’s class sets up the honey table. Label it for the fact cards.',
+        spots: [{ x: 25, y: 15, lx: 12, ly: 40, name: 'honey dipper' },
+          { x: 50, y: 45, lx: 55, ly: 8, name: 'honeycomb' },
+          { x: 75, y: 82, lx: 70, ly: 60, name: 'empty wax cells' },
+          { x: 16, y: 78, lx: 30, ly: 94, name: 'spring flowers' }],
+        extra: ['beehive'],
+        say: 'Put each label on its pin.',
+        how: ['Look at each pin closely.', 'The stick, the comb, the tiny holes, the flowers.', 'One label is not in this picture.'] },
+      { type: 'write', m: { type: 'photo', id: 'wpara3-honeycomb-dipper', cap: 'Honeycomb on the honey table' },
+        q: 'Hillel’s card needs a definition. What is honeycomb?', sentence: true, caps: true, min: 5, max: 16,
+        keys: [{ w: ['wax', 'rooms', 'room', 'cells', 'cell', 'holes', 'hole', 'shapes', 'six sides', 'boxes', 'little', 'tiny', 'made of', 'built'], neg: false, tip: 'Tell what honeycomb is made of, or what it looks like.' },
+          { w: ['bees', 'bee', 'honey', 'keep', 'keeps', 'store', 'stores', 'hold', 'holds', 'make', 'makes', 'build', 'builds'], neg: false, tip: 'Tell what bees do with it.' }],
+        traps: [{ w: ['honeycomb is honeycomb', 'is a honeycomb', 'it is honeycomb'], tip: 'That repeats the word. Tell what it is.' }],
+        model: 'Honeycomb is wax rooms where bees keep honey.',
+        say: 'Write what honeycomb is, without the word honeycomb.',
+        how: ['Look at the picture: what is it made of?', 'Start: Honeycomb is ...', 'Like this: “A hive is a box where bees live.”'] },
+      { type: 'dictation', m: { type: 'photo', id: 'bees-on-flower-pollen', cap: 'Uri’s card: the beekeeper' },
+        q: 'Hear the definition on Uri’s card. Build it.', hear: 'A beekeeper is a person who takes care of bees.', w: ['A beekeeper', 'is a person', 'who takes care', 'of bees.'], extra: ['is a beekeeper.'],
+        say: 'Hear it. Build the definition.',
+        how: ['Start with the hard word.', 'Then is a, and what it is.', 'Leave out the tile that just repeats.'] }],
+    done: 'A *definition* tells what it is. A *detail* tells more.' });
+
+  L('WRIT.PARA.L04.15', { style: 'discover', band: 'B23', pic: '🪙',
+    today: 'Link facts with linking words', why: 'Linking words make facts flow together.',
+    hook: { kind: 'compare', pic: '🪙',
+      m: { type: 'photo', id: 'core-math-alg0501-today', file: 'core-math-alg0501-today.webp', w: 1100, h: 620, alt: 'A boy drops a coin into a jar', cap: 'Coins for tzedakah' },
+      t: 'One: It has a slot. It has a lid. Two: It has a slot and a lid.',
+      q: 'Which reads better?', o: ['One', 'Two'],
+      pay: 'Two! *Linking words* join facts smoothly.' },
+    learn: [
+      { t: '*Linking words* join facts together.',
+        m: { type: 'tiles', w: ['also', 'and', 'another', 'but'], hi: [3] } },
+      { t: '*Also* adds more. *But* shows a surprise.',
+        act: { type: 'sort', q: 'Zalman writes about the pushka.', bins: ['Adds more', 'A surprise'],
+          cards: [['Also, it has a lock.', 0], ['But it is never full.', 1], ['Another part is the lid.', 0], ['But it weighs a lot.', 1]],
+          say: 'Sort each line: adds more, or a surprise.',
+          how: ['Read the linking word first.', 'Also and another add. But turns.'] } }],
+    play: [
+      { type: 'edit', m: { type: 'photo', id: 'core-math-alg0501-today', cap: 'Zalman’s pushka page has two wrong links' }, t: 'It has a slot. But it has a lid. It looks empty. Also, it is full!',
+        fix: [{ at: 'But', to: 'Also,', o: ['Another'], why: 'A lid is one more part. Also adds it.' },
+          { at: 'Also,', to: 'But', o: ['Another'], why: 'Empty, yet full! That is a surprise.' }],
+        say: 'Tap the two wrong links. Pick the right ones.',
+        how: ['Read each fact with the one before it.', 'One more of the same? Or a surprise?', 'Like this: “It is old. But it still works.”'] },
+      { type: 'write', m: { type: 'photo', id: 'core-math-alg0501-today', cap: 'Shabbos candlesticks are next in the booklet' },
+        q: 'Write two facts about Shabbos candlesticks. Link them.', lines: 2, caps: true, min: 6, max: 20,
+        bank: ['Also,', 'Another', 'too'],
+        keys: [{ w: ['candle', 'candles', 'candlestick', 'candlesticks', 'silver', 'holder', 'holders', 'light', 'lights', 'flame', 'shabbos', 'table', 'tall', 'shiny', 'wax', 'friday', 'polish'], neg: false, tip: 'Tell facts about the candlesticks.' },
+          { w: ['also', 'another', 'more', 'too', 'plus'], neg: false, tip: 'Link the second fact with Also or Another.' }],
+        model: 'Our candlesticks are silver. Also, they hold tall candles.',
+        say: 'Write two facts. Join them with a linking word.',
+        how: ['Write one fact.', 'Start the next one with Also.', 'Like this: “A sukkah has walls. Also, it has schach.”'] },
+      { type: 'dictation', m: { type: 'paper', rows: ['The pushka has a slot.', 'It has a lid.'], alt: 'Zalman’s page so far' },
+        q: 'Hear Zalman’s next fact. Build it with its linking word.', hear: 'Another part is the lock.', w: ['Another part', 'is the lock.'], extra: ['But part', 'is a lock?'],
+        say: 'Hear it. Build the new fact.',
+        how: ['Listen for the first word.', 'A new part starts with Another.'] }],
+    done: '*Also* adds more. *Another* starts a new part. *But* shows a surprise.' });
+
+  L('WRIT.PARA.L04.16', { style: 'teachback', band: 'B23', pic: '🏠',
+    today: 'End a fact piece with a concluding section', why: 'A good ending helps your reader remember why it matters.',
+    hook: { kind: 'predict', pic: '⏲️',
+      m: { type: 'photo', id: 'blue-front-door-yellow-house', file: 'blue-front-door-yellow-house.webp', w: 1100, h: 733, alt: 'A blue front door in a yellow house', cap: 'The Feldmans’ new house' },
+      t: 'Daniel’s timer page ends with a new fact.',
+      q: 'What will the reader think?',
+      pay: 'Something is missing! A *concluding section* *sums up*.' },
+    learn: [
+      { t: '*Sum up* the big idea. Then tell why it matters.',
+        m: { type: 'organizer', shape: 'chain', title: 'Topic: the Shabbos timer', slots: ['Sum up', 'Why it matters'],
+          cards: ['The timer turns lights on and off.', 'You can rest on Shabbos.'] } },
+      { who: { q: 'Which ending *sums up* the timer page?', o: [['Yoni', 'Also, some timers are white.'], ['Daniel', 'Set the pins, and relax on Shabbos.']], a: 1,
+        why: 'Yoni adds a *new fact*. Daniel sums up.' } }],
+    play: [
+      { type: 'timeline', m: { type: 'paper', rows: ['Daniel writes his ending.', 'What does he do first?'], alt: 'Daniel’s plan' },
+        q: 'Daniel’s steps for a strong ending.', start: 'His page is written', end: 'The page has an ending', cards: ['First', 'Next', 'Last'],
+        events: [['Reread the topic.', 0], ['Sum it up in new words.', 1], ['Tell why it matters.', 2]],
+        say: 'Put each step on its time word.',
+        how: ['What must he know before he sums up?', 'Why it matters comes at the very end.'] },
+      { type: 'write', m: { type: 'paper', rows: ['Daniel’s timer page', 'needs an ending.'], alt: 'Daniel’s page' }, q: 'Write Daniel’s ending.', p: ['A Shabbos timer turns lights on and off.', 'You set its pins on Friday.'], plan: ['Sum it up', 'Why it matters'], sentence: true, caps: true, own: true, min: 6, max: 22,
+        keys: [{ w: ['timer', 'timers', 'lights', 'light', 'lamp', 'pins', 'pin', 'switch'], neg: false, tip: 'Sum up: say what the timer does.' },
+          { w: ['shabbos', 'rest', 'relax', 'calm', 'easy', 'safe', 'enjoy', 'never', 'worry', 'dark', 'bright', 'help', 'helps', 'set', 'remember', 'friday', 'family', 'sleep', 'read', 'learn'], neg: false, tip: 'Tell why it matters to the reader.' }],
+        traps: [{ w: ['also', 'another fact', 'some timers', 'white', 'plug', 'plugs'], tip: 'That adds a new fact. Sum up instead.' }],
+        model: 'So set the pins before Shabbos, and the lights will wait for you.',
+        say: 'Write an ending: sum it up, then why it matters.',
+        how: ['Say what the timer does, in new words.', 'Tell why a family needs it.', 'Like this: “So feed your fish, and they will stay healthy.”'] },
+      { type: 'organizer', shape: 'compare', m: { type: 'photo', id: 'blue-front-door-yellow-house', cap: 'Two pages for the Feldmans' },
+        q: 'Daniel checks two endings for the welcome packet.', cols: ['Sums it up', 'Why it matters'], rows: ['Timer', 'Smoke alarm'],
+        cards: ['The timer works the lights.', 'Shabbos stays calm.', 'The alarm hears smoke.', 'It keeps your family safe.'], extra: ['Also, some timers are white.'],
+        say: 'Put each line in its box. Leave out the new fact.',
+        how: ['Which line says what it does?', 'Which line says why it is good?', 'A new fact does not wrap up.'] }],
+    done: 'A *concluding section* *sums up* and tells why it matters.' });
+
+  L('WRIT.PARA.L04.17', { style: 'mission', band: 'B23', pic: '✉️',
+    today: 'Write a letter that fits your reader', why: 'The right words show respect for your reader.',
+    hook: { kind: 'notice', pic: '✉️',
+      m: { type: 'photo', id: 'w48-formal-voice', file: 'w48-formal-voice.webp', w: 800, h: 600, alt: 'A boy writes a careful letter to a grown-up', cap: 'A careful letter for a grown-up' },
+      t: 'Yisrael’s letter to Dr. Adler starts: “Yo, doc!”',
+      q: 'What do you notice?',
+      pay: 'Dr. Adler is a grown-up. Fit your words to your *reader*.' },
+    learn: [
+      { t: 'Fit the letter to your *reader*.',
+        m: { type: 'organizer', shape: 'compare', cols: ['To Dr. Adler', 'To cousin Pinny'], rows: ['Greeting', 'Closing'],
+          cards: ['Dear Dr. Adler,', 'Hi Pinny!', 'Respectfully,', 'See you soon!'] } },
+      { t: 'A grown-up gets *respectful* words.',
+        act: { type: 'sort', q: 'Yisrael writes two letters this week.', bins: ['Fits a grown-up', 'Fits a friend'],
+          cards: [['Dear Rabbi Gold,', 0], ['Hey Moshe!', 1], ['With thanks,', 0], ['Later, pal!', 1]],
+          say: 'Sort each line: for a grown-up, or for a friend.',
+          how: ['Picture who will read it.', 'Would you say it to your rebbe?'] } }],
+    play: [
+      { type: 'edit', mis: true, m: { type: 'photo', id: 'w48-formal-voice', file: 'w48-formal-voice.webp', w: 800, h: 600, alt: 'A boy writes a careful letter to a grown-up', cap: 'Yisrael’s first draft sounds like a note to a friend' }, t: 'Hey doc, Thank you for fixing my arm. Later, Yisrael',
+        fix: [{ at: 'Hey', to: 'Dear', o: ['Yo'], why: 'Dear is a respectful greeting.' },
+          { at: 'doc,', to: 'Dr. Adler,', o: ['buddy,'], why: 'Use his name and title.' },
+          { at: 'Later,', to: 'Respectfully,', o: ['Bye,'], why: 'A grown-up gets a respectful closing.' }],
+        say: 'Tap the three words that do not fit. Pick better ones.',
+        how: ['Read it as Dr. Adler would.', 'Fix the greeting, his name and the closing.', 'Like this: “Hi Rabbi” becomes “Dear Rabbi Katz,”.'] },
+      { type: 'storymap', m: { type: 'photo', id: 'w48-formal-voice', cap: 'Yisrael lays out his letter' },
+        q: 'Put the parts of Yisrael’s letter in order.', slots: ['Greeting', 'Body', 'Closing', 'Name'],
+        cards: ['Dear Dr. Adler,', 'Thank you for fixing my arm.', 'Respectfully,', 'Yisrael'], extra: ['See ya, pal!'],
+        say: 'Put each part of the letter in its box.',
+        how: ['The greeting comes first.', 'The closing goes right before his name.', 'One card does not fit a grown-up.'] },
+      { type: 'write', q: 'Write the body of Yisrael’s letter to Dr. Adler.', p: ['Dear Dr. Adler,', 'Respectfully, Yisrael'], plan: ['Thank him', 'Tell what you can do now'], sentence: true, caps: true, min: 6, max: 24,
+        keys: [{ w: ['thank', 'thanks', 'grateful', 'thankful', 'appreciate'], neg: false, tip: 'Thank Dr. Adler.' },
+          { w: ['arm', 'cast', 'fixed', 'fix', 'helped', 'help', 'care', 'better', 'healed', 'bone', 'throw', 'write', 'play', 'catch', 'again'], neg: false, tip: 'Tell what he did, or what you can do now.' }],
+        traps: [{ w: ['dude', 'buddy', 'yo', 'hey', 'pal', 'bro', 'later', 'see ya'], tip: 'That fits a friend. Use respectful words.' }],
+        model: 'Thank you for fixing my arm. I can throw a ball again!',
+        say: 'Write the body: thank him in respectful words.',
+        how: ['Say thank you first.', 'Then tell what you can do now.', 'Like this: “Thank you for the books. I read one every night.”'] }],
+    done: 'Fit your words to your *reader*. A grown-up gets *respectful* words.' });
+
   /* "How to do it" boxes for the check questions: they show the way, never the answer. */
   HOW('WRIT.PARA.L04.02', {
     'The paragraph is about the corner grocery. First sentence: “This paragraph is about a grocery.” What is it?': 'Read the first sentence out loud.\nAsk: does it make me want to read on?\nOr does it only say the topic?',
@@ -543,5 +690,21 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Ari’s opinion: “Our shul should have a water fountain.” Which concluding statement is strong?': 'An ending wraps up, so cross out one that adds something new.\nCross out one that just stops.\nLike this: “So let’s build the swing this week!” wraps up and asks to act.',
     'Eli’s piece says the shul should have a bike rack. It ends: “Also, a rack keeps bikes off the grass.” What is wrong?': 'What job does an ending do?\nRead the first word. What does that word usually start?\nLike this: “Also, dogs bark” would start a new idea, not end one.',
     'Opinion: “Every boy should have a library card.” Which ending says it again in NEW words?': 'Find the one that copies the opinion word for word.\nFind the one that adds a new idea.\nLike this: “We need a swing” → “That is why our yard should have a swing.”' });
+  HOW('WRIT.PARA.L04.14', {
+    'Naftali wrote: “A watch has a crown.” / “The crown is the little knob on the side.” / “You turn it to set the time.” Which sentence is the definition?': 'Find the hard word in the sentences.\nWhich sentence tells what that word IS?\nLike this: “A sled has runners. Runners are the long blades under it.”',
+    'Avi wrote: “A thermometer is a tool that measures how hot or cold something is.” / “A thermometer is a thermometer.” / “The thermometer hangs by the door.” Which sentence is a mistake definition?': 'A definition must teach what the word means.\nDoes one sentence only say the word again?\nLike this: “A hive is a hive” teaches nothing.',
+    'Chaim wrote: “A compass has a needle.” / “The needle is a thin pointer.” / “It always points north.” Which sentence is the detail that says more about what the needle does?': 'Find the definition first: what the needle IS.\nThen find the line about what it DOES.\nLike this: “A bell is a cup of metal. It rings when you shake it.”' });
+  HOW('WRIT.PARA.L04.15', {
+    'Dovid’s paragraph: “A bike has two wheels. ___ it has a chain.” Which word goes in the gap?': 'Is the second fact one more part, or a surprise?\nPick the word that adds more.\nLike this: “A sukkah has walls. Plus, it has schach.”',
+    'Avi’s paragraph: “The scale is old. ___ it still weighs fruit perfectly.” Which word goes in the gap?': 'Old, and still works well: is that a surprise?\nPick the word that turns.\nLike this: “The bike is small. Still, it goes fast.”',
+    'Chaim’s paragraph about a sled: “The seat is where you sit.” / “___ part is the runners, which slide on the snow.” Which word starts the second sentence?': 'Does the second sentence start a new part?\nWhich word means one more part?\nLike this: “The lid is one part. One more part is the lock.”' });
+  HOW('WRIT.PARA.L04.16', {
+    'Avi’s piece about a scale begins: “A scale weighs fruit.” Which is his strong ending?': 'Cross out the copy of the first line.\nCross out the new fact.\nLike this: “So use a ruler, and your lines will be straight.”',
+    'Dovid’s piece about how a kite flies began: “Wind lifts a kite into the sky.” It ended: “Kites have long tails.” What is wrong with the ending?': 'Is the last line about something new?\nDoes it sum up how the kite flies?\nLike this: “Fish have fins” would be new at the end of a fish tank page.',
+    'Chaim’s piece about a doorbell: “A doorbell tells you a guest is here.” / “The button sends power to a little hammer.” / “So when you hear ding-dong, go and greet your guest.” Which line is the ending?': 'Which line opens the topic?\nWhich line gives a fact in the middle?\nWhich line sums up and tells you what to do?' });
+  HOW('WRIT.PARA.L04.17', {
+    'Avi writes to thank Mr. Levi, the school cook, for the Chanukah donuts. Which greeting fits?': 'Mr. Levi is a grown-up.\nPick the greeting with a respectful word and his name.\nLike this: “Dear Rabbi Katz,” for a rebbe.',
+    'Dovid’s letter: “Dear Rebbe, / Thank you for the Chanukah party. / ___ / Dovid” What goes in the gap?': 'What part comes right before the name?\nIs it a greeting, a date, or a closing?\nLike this: “With thanks,” then the name.',
+    'Dovid ends a letter to the menahel with “Later, dude!” What is wrong?': 'Who will read this letter?\nWould you talk to him like that?\nLike this: “See ya, pal!” is fine for a friend, not a principal.' });
 })(window.ONE_BITE, window.TL_DO);
 </script>
