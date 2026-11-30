@@ -288,6 +288,90 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why:{q:'Why leave out "in two hours"?', o:['The page says under 18 minutes','It is too long','It is a small detail'], a:'The page says under 18 minutes'}} ],
     done:'A *GIST* tells all of it, short. Keep the *big steps*.' });
 
+  /* ---------- L05.14 Signal Words (discover; the shul's frozen pipe) ---------- */
+  var PIPE = ['On Sunday night, the air got very cold.', 'Because of the cold, the shul pipe froze.', 'As a result, the pipe cracked.',
+    'The next morning, water dripped onto the floor.', 'Then Reb Avraham called a plumber.', 'Later, the plumber fixed the crack.', 'Unlike the old pipe, the new one is thick.'];
+  L('READ.COMP.L05.14', { style:'discover', band:'E45', pic:'🧊', today:'Use signal words to see how a text is built',
+    why:'Small words like because and later show how the ideas link.',
+    hook:{ kind:'notice', pic:'🚦', m:{type:'photo', id:'frozen-outdoor-tap-icicles', file:'frozen-outdoor-tap-icicles.webp', w:1100, h:825, alt:'An outdoor water tap and pipe covered in ice', cap:'The shul\'s pipe on a cold morning'},
+      t:'On a freezing night, the shul pipe cracked.', q:'Which small words will tell us why?',
+      pay:'Words like *because* are *signal words*. They show how ideas link.' },
+    learn:[
+      { t:'*Signal words* show how the ideas link.',
+        m:{type:'organizer', shape:'compare', cols:['Signal words','They show'], rows:['Time','Cause','Compare'], cards:['first, then, later','time order','because, as a result','cause and effect','but, both, unlike','how two things are alike or differ']} },
+      { t:'Find the *signal words* in two sentences.',
+        act:{type:'findall', story:PIPE.slice(1, 3).join(' '), q:'Two sentences from the page', grid:['Because of','the cold','the shul pipe','froze','As a result','the pipe','cracked'], find:['Because of','As a result'], findSay:'cause-and-effect signal',
+          say:'Tap every signal word for cause and effect.', how:['Look for words that link a cause to what it made happen.']} },
+      { who:{ q:'"Because of the cold, the water froze." What is the *cause*?',
+          o:[['Eli','the water'],['Avi','the cold']], a:1,
+          why:'The *cause* comes right after "because of".' } } ],
+    play:[
+      {type:'organizer', shape:'chain', story:PIPE.join(' '),
+        cards:['The air got very cold.','The water in the pipe froze.','The pipe cracked.'], extra:['Shul starts at seven.'],
+        say:'Build the cause-and-effect chain from the page.', how:['Start with the first cause.','Follow because of and as a result.'],
+        why:{q:'Which words show the pipe cracked because it froze?', o:['As a result','The next morning','On Sunday night'], a:'As a result'}},
+      {type:'match', story:PIPE.join(' '), pairs:[['Later, the plumber fixed the crack.','time order'],['As a result, the pipe cracked.','cause and effect'],['Unlike the old pipe, the new one is thick.','compare']],
+        say:'Match each sentence to what its signal word shows.', how:['Find the signal word in each sentence.','When? Why? Alike or different?'],
+        why:{q:'Why does "Later" show time order?', o:['It tells when something happened','It tells why','It compares two things'], a:'It tells when something happened'}},
+      {type:'storymap', story:PIPE.join(' '), q:'After the pipe cracked', slots:['First','Then','Last'],
+        cards:['Water dripped onto the floor.','Reb Avraham called a plumber.','The plumber fixed the crack.'], extra:['The air got warm.'],
+        say:'Use the time signals to put the events in order.', how:['Find each time word: next morning, then, later.']} ],
+    done:'*Signal words* link ideas: *because* shows why, *later* shows when.' });
+
+  /* ---------- L05.15 How and Why (teachback; maple syrup) ---------- */
+  var MAPLE = ['In late winter, farmers drill small holes in maple trees.', 'Sweet sap drips out into buckets.', 'Next, the sap is boiled for hours.',
+    'The heat turns the water into steam.', 'So the sap gets thick and sweet.', 'About 40 gallons of sap make one gallon of syrup.'];
+  L('READ.COMP.L05.15', { style:'teachback', band:'E45', pic:'🍁', today:'Tell the steps of a process, and why each happens',
+    why:'Explaining how something works? Give each step and its reason.',
+    hook:{ kind:'predict', pic:'🍁', m:{type:'photo', id:'maple-sap-buckets-in-snow', file:'maple-sap-buckets-in-snow.webp', w:1100, h:825, alt:'Metal buckets hanging on maple trees in a snowy forest', cap:'Sap buckets on maple trees'},
+      t:'Maple sap is thin, almost like water.', q:'How does it become thick syrup?',
+      pay:'It is *boiled* for hours. The water leaves as *steam*.' },
+    learn:[
+      { t:'A *process* is steps in order. Each step has a *reason*.',
+        m:{type:'scene', e:'1️⃣2️⃣3️⃣', t:'Drill holes. Sap drips out. Boil the sap.'} },
+      { t:'Join a step to its *reason*.',
+        act:{type:'combine', story:MAPLE.join(' '), q:'A step and its reason', a:'The sap is boiled for hours.', b:'The water turns into steam.', o:['so','but','or'], j:'so',
+          say:'Join the step and its reason.', how:['The first part is the step.','The second part tells what it does.']} } ],
+    play:[
+      {type:'order', story:MAPLE.join(' '), steps:['Drill small holes in the maple trees.','Sap drips out into buckets.','Boil the sap for hours.','The sap gets thick and sweet.'],
+        say:'Put the steps of making syrup in order.', how:['Find the first thing farmers do.','Follow the signal words: next, so.'],
+        why:{q:'Why must the holes come before the boiling?', o:['No sap comes out without holes','Boiling is faster','Farmers like it'], a:'No sap comes out without holes'}},
+      {type:'storymap', story:MAPLE.join(' '), q:'Teach a friend one step and its reason', slots:['The step','Its reason'],
+        cards:['The sap is boiled for hours.','The heat turns the water into steam.'], extra:['Maple leaves are red in fall.','The buckets are made of metal.'],
+        say:'Put the step and the reason that explains it.', how:['The step is what farmers do.','The reason tells what it does or why.']},
+      {type:'sort', story:'Elchanan told his class how syrup is made. Did he give only a step, or a step and its reason?', q:'Elchanan\'s sentences', bins:['Only a step','A step and its reason'],
+        cards:[['The sap is boiled.',0],['Farmers drill holes in the trees.',0],['The sap is boiled so the water leaves as steam.',1],['Farmers drill holes so the sap can drip out.',1]],
+        say:'Sort each sentence: only a step, or a step and its reason.', how:['Look for so or because.','A reason tells why.'],
+        why:{q:'Why is "The sap is boiled" only a step?', o:['It does not say why','It is short','It is the first step'], a:'It does not say why'}} ],
+    done:'Teach a *process*: each *step* in order, and *why* it happens.' });
+
+  /* ---------- L05.16 Pick the Organizer (build; a sukkah, a tent and a leaky roof) ---------- */
+  L('READ.COMP.L05.16', { style:'build', band:'E45', pic:'🗂️', today:'Pick the organizer that fits how a text is built',
+    why:'The right organizer has the same shape as the text.',
+    hook:{ kind:'wouldyou', pic:'🛖', m:{type:'photo', id:'core-c45-p-sukkah', file:'core-c45-p-sukkah.webp', w:1100, h:620, alt:'A father and son build a sukkah at night', cap:'Building the sukkah'},
+      t:'You want notes for "How to Build a Sukkah."', q:'Would you draw a line of steps, or two circles?', o:['A line of steps','Two circles'],
+      pay:'*A line of steps!* Building happens in order.' },
+    learn:[
+      { t:'Match the *organizer* to how the text is built.',
+        m:{type:'organizer', shape:'compare', cols:['The text tells','Use this organizer'], rows:['Steps','Two things','A problem'], cards:['what happens in order','a timeline (sequence)','how two things are alike and different','a compare chart or Venn diagram','a problem and how it was fixed','problem and solution boxes']} },
+      { who:{ q:'"Sukkah or Tent?" tells how they are alike and different. Which *organizer*?',
+          o:[['Eitan','A timeline'],['Ari','A compare chart']], a:1,
+          why:'*Alike and different* means compare, not steps.' } } ],
+    play:[
+      {type:'sort', story:'Parsley: First we plant it. Then we water it. Doves: Pigeons and doves look alike, but doves are smaller. Roof: Our roof leaked, so Abba fixed it. Challah: Mix, then braid, then bake.', q:'Which organizer fits each page?', bins:['Timeline','Compare chart','Problem and solution'],
+        cards:[['Parsley',0],['Doves',1],['Roof',2],['Challah',0]],
+        say:'Sort each page to the organizer that fits it.', how:['Find the signal words.','Steps? Two things? A problem?'],
+        why:{q:'Why does the challah page get a timeline?', o:['It tells steps in order','It compares two breads','It has a problem'], a:'It tells steps in order'}},
+      {type:'organizer', shape:'compare', story:'A sukkah has a roof of branches. You can see the stars through it. We eat our meals in it on Sukkos. A tent has a cloth roof that keeps out rain. Campers sleep in it.',
+        cols:['Sukkah','Tent'], rows:['Roof','Used for'], cards:['Branches you can see stars through','Cloth that keeps out rain','Eating meals on Sukkos','Sleeping when camping'], extra:['Both have walls'],
+        say:'Fill the compare chart for "Sukkah or Tent?"', how:['Read the top: sukkah or tent?','Then the row: roof, or what it is used for.']},
+      {type:'storymap', story:'Rain dripped through the sukkah roof onto the table. Abba covered the table until the rain stopped. Then the family ate in the sukkah.',
+        q:'"The Leaky Sukkah Roof"', slots:['Problem','Solution','How it ended'],
+        cards:['Rain dripped onto the table.','Abba covered the table until the rain stopped.','The family ate in the sukkah.'], extra:['The sukkah had four walls.'],
+        say:'Fill the problem and solution boxes.', how:['The problem is what went wrong.','The solution is how it was fixed.'],
+        why:{q:'Why do problem and solution boxes fit this page?', o:['Something went wrong and was fixed','It compares two roofs','It lists steps'], a:'Something went wrong and was fixed'}} ],
+    done:'Look at how the text is built. Then pick the *organizer* with the same shape.' });
+
   /* ---------- "How to do it" boxes for this unit's check questions (show the way, never the answer) ---------- */
   HOW('READ.COMP.L05.05', {
     '"What do the bees eat in winter?" Where does the answer live?': 'Look for one sentence that answers it all.\nIf one sentence holds it, it is right there.\nIf you need two places, it is think and search.',
@@ -325,6 +409,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     '"A mailed letter makes a long trip, with many people and machines helping it arrive." Good GIST?': 'Is it about the whole text?\nIs it short, with no long list?',
     '"A machine sprays tiny lines on the envelope." GIST of the whole text?': 'Does it tell all of it, or one small part?',
     '"A carrier, a machine, lines, a truck, bins, a plane, a truck, a carrier." GIST?': 'Is it a short sentence about all of it?\nOr a long list of things?' });
+
+  HOW('READ.COMP.L05.14', {
+    '"As a result, the air right above the ground cools down too." It signals...': 'Find the signal words.\nDo they tell when, why, or how two things differ?',
+    '"Because of the sun, the houses come back, one by one." What is the cause?': 'Find "because of".\nThe cause makes the rest happen.',
+    '"Later, the sun rises and warms the air." What does "Later" signal?': 'Ask: does this word tell when, why, or a difference?' });
+  HOW('READ.COMP.L05.15', {
+    'In "How a Hurricane Grows," which step comes first?': 'Find the start of the process in the text.\nLook for first or the earliest thing.',
+    'Why does a hurricane grow weaker over land?': 'Find the part about land.\nLook for the reason: what is missing over land?',
+    'Moishe says, "Over land, the hurricane grows weaker." What did he give?': 'Did he say what happens?\nDid he say why? Look for because or so.' });
+  HOW('READ.COMP.L05.16', {
+    'Which organizer fits best: "How a Forecast Is Made"?': 'How is the text built: steps, two things, or a problem?\nPick the organizer with that shape.',
+    'Which organizer fits best: "Rain or Snow?"': 'Is it steps, two things side by side, or a problem?\nPick the matching shape.',
+    'Which organizer fits best: "The Lightning Rod"?': 'Does the text tell something that went wrong and how it was fixed?\nOr steps? Or two things?' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
