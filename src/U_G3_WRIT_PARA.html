@@ -1,0 +1,371 @@
+<script>
+/* U_G3_WRIT_PARA.html: Grade 3 paragraph writing, WRIT.PARA.L04 (Round 2). Built by claude.ai/code/session_018i8rBsRi2zu2VVpvGQpMkt
+   Plan: docs/lesson-redesign/plans/G3-WRIT.PARA.md. Visual plan: docs/visual-plans/G3-WRIT.PARA.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  var P = window.TL_PICS = window.TL_PICS || {};   /* wide crops (art/pics, catalog rows) so the label screens fit a Chromebook */
+  P['wpara3-kugel-oven-wide'] = P['wpara3-kugel-oven-wide'] || { file: 'wpara3-kugel-oven-wide.webp', w: 1100, h: 520, alt: 'A glass baking dish of potato kugel baking in the oven' };
+  P['wpara3-snowy-cars-wide'] = P['wpara3-snowy-cars-wide'] || { file: 'wpara3-snowy-cars-wide.webp', w: 1100, h: 440, alt: 'A snowy street at night with parked cars buried in snow' };
+
+  /* ---------- batch 1: .02 .03 .04 .05 (master prompt 4.3: no move cards; write is the last Try it only in .05) ---------- */
+
+  L('WRIT.PARA.L04.02', { style: 'discover', band: 'B23', pic: '🎣',
+    today: 'Start a paragraph with a hook', why: 'A hook makes your reader want to keep reading.',
+    hook: { kind: 'fact', pic: '🐦',
+      m: { type: 'photo', id: 'wpara3-hook-woodpecker', file: 'wpara3-woodpecker-wide.webp', w: 896, h: 600, alt: 'A black and white woodpecker holding on to a tree branch', cap: 'A woodpecker by the shul window' },
+      t: 'Tap, tap, tap! It pecks 20 times a second!',
+      q: 'What made you want to read on?',
+      pay: 'That first line *grabbed* you. It is called a *hook*!' },
+    learn: [
+      { t: '*Hooks* ask, surprise, or make a sound.',
+        m: { type: 'organizer', shape: 'web', hub: 'Hook', center: 'It grabs the reader.', slots: ['A question', 'A surprising fact', 'A sound word'],
+          cards: ['Did you ever hear a bird knock?', 'A woodpecker’s tongue wraps around its head!', 'Knock, knock, knock!'] } },
+      { t: 'Good hooks *grab* you and fit the *topic*.',
+        act: { type: 'sort', pic: '🐦', q: 'Pinchas’s topic: the woodpecker on the shul sign.', bins: ['Good hook', 'Only tells the topic', 'Off the topic'],
+          cards: [['Rat-a-tat! Who is knocking on our shul?', 0], ['Can a bird make a hole in wood?', 0], ['This paragraph is about a bird.', 1], ['Do you like pizza?', 2]],
+          say: 'Sort each first line for Pinchas’s page.',
+          how: ['Does it grab you and fit the woodpecker?', 'Does it only tell what the page is about?', 'Is it about something else?'] } },
+      { t: 'The *topic sentence* comes right after the hook.',
+        act: { type: 'dictation', hear: 'Rat-a-tat! A woodpecker pecks our shul sign.', w: ['Rat-a-tat!', 'A woodpecker', 'pecks our shul sign.'],
+          say: 'Hear it. Build it in order.',
+          how: ['Listen for the sound word first.', 'Then build the sentence that tells the topic.'] } }],
+    play: [
+      { type: 'tiles', m: { type: 'photo', id: 'wpara3-fishtank', file: 'aquarium-with-plants.webp', w: 960, h: 720, alt: 'A fish tank with green water plants and small fish', cap: 'The new fish tank in the shul hallway' },
+        q: 'Yeshaya writes about the shul’s new fish tank.', w: ['Did you ever', 'see a fish', 'sleep with', 'its eyes open?'], extra: ['Do you like', 'soccer?'],
+        say: 'Build a question hook for Yeshaya’s page.',
+        how: ['A question hook asks the reader something.', 'Keep it about the fish tank.'] },
+      { type: 'write', m: { type: 'photo', id: 'wpara3-fishtank', file: 'aquarium-with-plants.webp', w: 960, h: 720, alt: 'A fish tank with green water plants and small fish', cap: 'Yeshaya’s topic: the fish tank' }, q: 'Write the opening for Yeshaya’s fish tank page.', plan: ['A hook: a sound, a question or a fact', 'A topic sentence about the fish tank'], lines: 2, min: 5, max: 24, caps: true,
+        keys: [{ w: ['splash', 'splish', 'blub', 'glub', 'bloop', 'blurp', 'plop', 'plip', 'swish', 'swoosh', 'whoosh', 'bubble', 'bubbles', 'gurgle', 'drip', 'tap', 'knock', 'ding', 'zip', 'zoom', 'look', 'guess what', 'did you', 'do you', 'have you', 'can a', 'can fish', 'could a', 'would you', 'what', 'who', 'why', 'how', 'where', 'never', 'no eyelids', 'eyes open', 'can sleep', 'did you know', 'years', 'surprise'], neg: false, tip: 'Start with a hook: a sound, a question or a surprising fact.' },
+          { w: ['fish', 'fishes', 'tank', 'goldfish', 'aquarium', 'gills', 'fins'], neg: false, tip: 'Tell the topic: the shul’s new fish tank.' }],
+        traps: [{ w: ['this paragraph is about', 'this paragraph', 'this is about', 'i will tell you', 'i am going to tell', 'let me tell you'], tip: 'That does not grab anyone. Start with a sound, a question or a fact.' },
+          { w: ['pizza', 'trains', 'soccer', 'summer camp', 'pool', 'beach', 'lake'], tip: 'Stay on the topic: the fish tank.' }],
+        model: 'Blub, blub! The shul has a new fish tank.',
+        say: 'Write a hook, then a topic sentence.',
+        how: ['Try a sound, like Splash! Or ask a question.', 'Then tell the topic in a whole sentence.'] },
+      { type: 'organizer', shape: 'page', img: '❄️', m: { type: 'photo', id: 'core-c45-p-snow', file: 'core-c45-p-snow.webp', w: 1100, h: 620, alt: 'A snowy street of row houses; a father shovels his steps', cap: 'The walk to shul after the snow' }, q: 'Ovadia writes about the snowy walk to shul.', slots: ['Hook', 'Topic sentence'],
+        cards: ['Crunch, crunch!', 'Snow covers the path to shul.'], extra: ['This is about snow.', 'Abba holds my hand.'],
+        say: 'Build Ovadia’s page: hook first, then the topic sentence.',
+        how: ['The line that grabs you goes on top.', 'Next comes the line that tells the topic.', 'A detail comes later. Leave it off.'] }],
+    done: 'A *hook* grabs the reader. The *topic sentence* comes next.' });
+
+  L('WRIT.PARA.L04.03', { style: 'case', band: 'B23', pic: '🔍',
+    today: 'Choose details that prove it', why: 'Strong details make your reader believe you.',
+    hook: { kind: 'wouldyou', pic: '📖',
+      m: { type: 'photo', id: 'wpara3-hook-kugel', file: 'core-math-frac0405-today.webp', w: 1100, h: 620, alt: 'Two boys at a Shabbos table taste kugel from two pans', cap: 'Shabbos lunch at Bubby’s' },
+      t: 'Page 1: The kugel is good. Page 2: Eleven people took seconds.',
+      q: 'Which page makes you want a taste?', o: ['Page 1', 'Page 2'],
+      pay: 'Page 2 *proves* it. Its detail is *exact*.' },
+    learn: [
+      { t: '*Vague* words prove nothing. A *strong detail* shows it.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Vague', 'Strong detail'], rows: ['How it tastes', 'Who likes it'],
+          cards: ['It is good.', 'It is crispy and salty.', 'People like it.', 'Eleven people asked for seconds.'] } },
+      { t: 'Swap each *vague* word for an *exact* one.',
+        act: { type: 'edit', mode: 'weak', pic: '🍲', q: 'Yonah’s cookbook page needs exact words.', t: 'Zeidy makes the cholent for Shabbos. He peels some potatoes. He chops many onions.',
+          fix: [{ at: 'some', to: 'twelve', ok: ['ten', 'fifteen'], o: ['few', 'several'], why: 'A number proves it. Now you can count them.', hint: 'How many potatoes? Pick a number.' },
+            { at: 'many', to: 'four', ok: ['three', 'six'], o: ['lots', 'some'], why: 'Now the reader can count the onions.', hint: 'How many onions? Pick a number.' }],
+          say: 'Find the two vague words. Make each one exact.',
+          how: ['Vague words could be said about anything.', 'Swap each one for a number you can count.'] } },
+      { who: { q: 'Topic: Bubby’s kugel is our family favorite. Which detail *proves* it?', o: [['Netanel', 'The kugel dish is round and blue.'], ['Sasson', 'The dish was empty by one o’clock.']], a: 1,
+        why: 'The blue dish is *exact*. It proves *nothing* here.' } }],
+    play: [
+      { type: 'label', photo: 'wpara3-kugel-oven-wide', q: 'Bubby’s kugel bakes in the oven.',
+        spots: [{ x: 50, y: 40, lx: 82, ly: 60, name: 'golden brown top' },
+          { x: 55, y: 17, lx: 80, ly: 6, name: 'crispy dark rim' },
+          { x: 45, y: 84, lx: 20, ly: 94, name: 'layers through the glass' },
+          { x: 6, y: 14, lx: 12, ly: 50, name: 'glass handle' }],
+        extra: ['nice', 'good food'],
+        say: 'Label the kugel with exact words you can see.',
+        how: ['Look closely at each pin.', 'Pick the words that show it best.', 'Two labels are vague. Leave them out.'] },
+      { type: 'write', m: { type: 'photo', id: 'wpara3-hook-kugel', file: 'core-math-frac0405-today.webp', w: 1100, h: 620, alt: 'Two boys at a Shabbos table taste kugel from two pans', cap: 'Who eats it? How many?' }, q: 'Write one more proof for Tuvia’s page.', p: ['Topic: Bubby’s kugel is our family favorite.'], sentence: true, caps: true, min: 4, max: 14,
+        keys: [{ w: ['ate', 'eat', 'eats', 'eating', 'asked', 'ask', 'asks', 'begged', 'begs', 'seconds', 'thirds', 'took', 'takes', 'grabbed', 'grabs', 'gone', 'empty', 'finished', 'finishes', 'left', 'scraped', 'scrapes', 'licked', 'saved', 'saves', 'fought', 'fight', 'crumb', 'crumbs', 'recipe', 'helping', 'helpings', 'gobbled', 'raced', 'ran', 'lined up', 'had', 'has', 'piece', 'pieces', 'plate', 'plates', 'request', 'requests', 'requested', 'want more', 'wants more', 'wanted more', 'for more', 'more kugel'], neg: false, tip: 'Show it. What did people do? Did they eat it, or ask for more?' },
+          { w: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', 'all', 'every', 'each', 'whole', 'half', 'nobody', 'everyone', 'everybody', 'abba', 'ima', 'zeidy', 'zaidy', 'bubby', 'saba', 'brother', 'brothers', 'cousin', 'cousins', 'uncle', 'guest', 'guests', 'family', 'kids', 'boys', 'friends', 'i', 'we', 'he', 'they', 'my', 'our', 'tuvia'], neg: false, tip: 'Tell who, or how many. Exact words prove it.' }],
+        traps: [{ w: ['round', 'blue', 'square', 'glass', 'took an hour', 'takes an hour', 'took 1 hour', 'takes 1 hour', 'to bake', 'to make', 'to cook'], tip: 'That is exact. Does it prove it is the favorite?' }],
+        model: 'My little brother finished three pieces.',
+        say: 'Write one strong detail that proves Tuvia’s topic.',
+        how: ['Picture the Shabbos table. Who ate it? How many?', 'Use exact words, not good or nice.'] },
+      { type: 'organizer', shape: 'web', m: { type: 'photo', id: 'wpara3-hook-kugel', file: 'core-math-frac0405-today.webp', w: 1100, h: 620, alt: 'Two boys at a Shabbos table taste kugel from two pans', cap: 'Shabbos lunch at Bubby’s' }, q: 'Tuvia’s page needs three proofs.', center: 'Bubby’s kugel is our family favorite.', slots: ['Proof', 'Proof', 'Proof'],
+        cards: ['My cousins ask for it.', 'Abba scrapes the pan.', 'Not one piece is left.'],
+        extra: ['It is really good.', 'The dish is glass.'],
+        tell: { 'It is really good.': 'Really good is vague. It proves nothing.', 'The dish is glass.': 'That is exact, but it does not prove favorite.' },
+        say: 'Put each detail that proves it around Tuvia’s topic.',
+        how: ['Ask each card: does it prove it is the favorite?', 'Vague words prove nothing.', 'Some exact details prove something else.'] }],
+    done: '*Strong details* prove it: who, what, how many, how.' });
+
+  L('WRIT.PARA.L04.04', { style: 'workshop', band: 'B23', pic: '🎁',
+    today: 'End with a strong close', why: 'A strong close makes your reader remember what you wrote.',
+    hook: { kind: 'puzzle', pic: '📝',
+      t: 'Bentzion’s class visits an old age home. His page lost its last line!',
+      q: 'What could the last line say?',
+      pay: 'A *strong close*: big idea again, plus a *final thought*.' },
+    learn: [
+      { t: 'Say the *big idea* in new words. Add a *final thought*.',
+        m: { type: 'organizer', shape: 'chain', join: 'and', title: 'We set up the shul kiddush.', slots: ['Big idea, new words', 'Final thought'],
+          cards: ['Now every guest has a seat,', 'we feel so proud.'] } },
+      { t: 'Join the two parts. The *final thought* comes last.',
+        act: { type: 'combine', pic: '🎶', q: 'Yaakov sang at the old age home.', a: 'They know our songs now.', b: 'They clap along.', o: ['and', 'but', 'or'], j: 'and',
+          r: 'They know our songs now, and they clap along.',
+          say: 'Join the big idea and the final thought.',
+          how: ['Both parts are good news.', 'Is the second part more good news, or the opposite?'] } },
+      { t: '*Weak closes* copy, wander off, or just stop.',
+        act: { type: 'match', q: 'Bentzion’s topic: we visited the old age home.',
+          pairs: [['Our class visited the old age home.', 'It copies the topic.'], ['My bike has a bell.', 'It goes off the topic.'], ['That is all.', 'It just stops.']],
+          say: 'Match each weak close to what is wrong.',
+          how: ['Read the topic first.', 'Same words? Something else? Or no thought at all?'] } }],
+    play: [
+      { type: 'dictation', m: { type: 'paper', rows: ['We visited the old age home.', 'We sang for the old men.'], alt: 'Last year’s class page, with its close' }, q: 'Rabbi Elbaz reads last year’s close.', hear: 'Now they have young friends, and we feel proud.', w: ['Now', 'they have', 'young friends,', 'and we', 'feel proud.'], extra: ['friends.', 'proud!'],
+        say: 'Hear Rabbi Elbaz’s close. Build it, comma and all.',
+        how: ['Listen for the closing words first.', 'Pause where you hear a comma.'] },
+      { type: 'write', m: { type: 'paper', rows: ['We visited the old age home.', 'We sang for Mr. Weinstock.', '. . .'], alt: 'Bentzion’s page, its last line torn off' }, q: 'Write a close for Bentzion’s page.', p: ['We visited the old age home.', 'We sang for Mr. Weinstock.', 'He clapped along.'], sentence: true, caps: true, own: true, min: 6, max: 20,
+        keys: [{ w: ['old age home', 'old men', 'old man', 'old people', 'mr weinstock', 'weinstock', 'visit', 'visited', 'visits', 'visiting', 'sang', 'sing', 'singing', 'songs', 'song', 'rosh chodesh', 'flowers', 'came', 'went'], neg: false, tip: 'Say the big idea again: the visit to Mr. Weinstock.' },
+          { w: ['happy', 'happier', 'proud', 'glad', 'smile', 'smiled', 'smiles', 'smiling', 'love', 'loved', 'loves', 'fun', 'friend', 'friends', 'lonely', 'alone', 'again', 'back', 'next', 'special', 'thanked', 'thank', 'thanks', 'miss', 'remember', 'forget', 'mitzvah', 'good', 'great', 'feel', 'felt', 'joy', 'kind', 'warm', 'best', 'cheered', 'cheer', 'laugh', 'laughed', 'excited', 'learned', 'grateful', 'wonderful', 'tears', 'goodbye', 'brighter', 'day'], neg: false, tip: 'Add a final thought: why it matters or how it felt.' }],
+        traps: [{ w: ['also'], soft: true, tip: 'Also brings a new detail. Wrap up the big idea.' }, { w: ['it was good', 'it was fun', 'it was nice'], soft: true, tip: 'That just tells it again. Say why it matters, or how it felt.' }],
+        model: 'Our visit made Mr. Weinstock smile, and we will come back soon.',
+        say: 'Write a close: the big idea, then a final thought.',
+        how: ['Say the visit again in new words.', 'Then add why it matters or how it felt.'] },
+      { type: 'tiles', pic: '🚲', q: 'Yosef wrote how Abba fixed his bike chain. Build his close.', w: ['Now', 'my bike', 'rides again,', 'and I', 'thank Abba.'], extra: ['The chain', 'is black.'],
+        say: 'Build a strong close: big idea, then final thought.',
+        how: ['Start with the big idea in new words.', 'End with why it matters or a feeling.'] }],
+    done: 'Big idea in *new words*, then a *final thought*.' });
+
+  L('WRIT.PARA.L04.05', { style: 'build', band: 'B23', pic: '🎬',
+    today: 'Start a story with who, where and the problem', why: 'A strong start pulls the reader right into your story.',
+    hook: { kind: 'notice', pic: '🕯️',
+      m: { type: 'photo', id: 'wpara3-hook-havdalah', file: 'core-c45-b4-ch5-box.webp', w: 1100, h: 825, alt: 'A boy and his grandfather at the table on Motzei Shabbos, a silver cup by the plate', cap: 'Motzei Shabbos at Zeidy’s' },
+      t: 'Motzei Shabbos at Zeidy’s. Yehuda looks around. The Havdalah candle is gone!',
+      q: 'What do you notice?',
+      pay: 'You met who, where and *what went wrong*. That is a *scene*!' },
+    learn: [
+      { t: 'An *opening* shows who, where, and the problem.',
+        m: { type: 'photo', id: 'wpara3-havdalah-wide', file: 'wpara3-havdalah-wide.webp', w: 1100, h: 520, alt: 'A boy and his grandfather at the table on Motzei Shabbos', cap: 'Who: Yehuda. Where: Zeidy’s table. Problem: no candle!' } },
+      { t: 'Take apart Elazar’s *opening*. Find each part.',
+        act: { type: 'storymap', pic: '🧢', q: 'Elazar stood by the shul coat rack. His new hat was gone.', slots: ['Who', 'Where', 'Problem'],
+          cards: ['Elazar', 'by the shul coat rack', 'His new hat was gone.'], extra: ['on Shabbos morning'],
+          say: 'Put each part of Elazar’s opening in its box.',
+          how: ['Who is it about?', 'Where is he? What went wrong?', 'One card is not in his opening.'] } },
+      { t: 'The *problem* is what goes wrong. Show it fast!',
+        act: { type: 'cloze', pic: '🚗', q: 'Yehuda’s next story needs its problem.', t: 'Zeidy had to drive us home. ___', o: ['Snow had covered the car!', 'It was a nice night.', 'This story is about a car.'], a: 'Snow had covered the car!',
+          say: 'Pick the line that shows the problem.',
+          how: ['A problem is something that goes wrong.', 'A story never says what it is about.'] } }],
+    play: [
+      { type: 'evidence', q: 'Where is Boruch now?', p: ['Boruch hugged his backpack.', 'The driver called, “Next stop, Park Heights!”', 'His shoes did not match!'], a: 1,
+        look: 'the clue that shows the place',
+        say: 'Tap the clue that shows where Boruch is.',
+        how: ['Look for words about a place.', 'Which line could only happen in one place?'] },
+      { type: 'label', photo: 'wpara3-snowy-cars-wide', q: 'After Havdalah, Yehuda looks out.',
+        spots: [{ x: 32, y: 68, lx: 16, ly: 90, name: 'a car under snow' },
+          { x: 85, y: 84, lx: 66, ly: 70, name: 'deep snow on the road' },
+          { x: 55, y: 20, lx: 75, ly: 8, name: 'snowy branches' },
+          { x: 7, y: 11, lx: 12, ly: 40, name: 'a tall fence' }],
+        extra: ['a sunny beach'],
+        say: 'Label the street so a reader can see the scene.',
+        how: ['Find what you see at each pin.', 'One label does not fit this snowy night.'] },
+      { type: 'write', m: { type: 'photo', id: 'snow-covered-cars-street', cap: 'The street after Havdalah' }, q: 'Write the opening of Yehuda’s story.', plan: ['Who', 'Where', 'The problem'], lines: 3, min: 8, max: 28, caps: true,
+        keys: [{ w: ['street', 'snow', 'snowy', 'outside', 'road', 'block', 'night', 'driveway', 'sidewalk', 'window', 'car', 'cars', 'yard', 'porch', 'steps', 'door', 'house', 'ice', 'icy', 'dining room', 'table', 'kitchen', 'zeidy’s', 'home', 'shul'], neg: false, tip: 'Show where: the snowy street, or Zeidy’s house.' },
+          { w: ['buried', 'stuck', 'covered', 'trapped', 'could not', 'cannot', 'can not', 'would not', 'will not', 'lost', 'missing', 'slip', 'slipped', 'slipping', 'fell', 'frozen', 'gone', 'broke', 'broken', 'blocked', 'flat', 'late', 'oh no', 'uh oh', 'dig out', 'had to dig', 'no way', 'too deep', 'nowhere'], neg: false, tip: 'Show the problem: what goes wrong?' }],
+        traps: [{ w: ['this story is about', 'this is a story', 'i will tell you', 'something happened', 'let me tell you'], tip: 'Do not announce it. Show who, where and the problem.' }],
+        model: 'Yehuda and Zeidy stepped onto the snowy street. Their car was buried in snow!',
+        say: 'Write an opening: who, where, and the problem.',
+        how: ['Start with your character.', 'Show where he is with a clue.', 'Then show what goes wrong.'] }],
+    done: 'Open with *who*, *where*, and the *problem*.' });
+
+  /* ---------- batch 2: .06 .07 .08 .09 (master prompt 4.3 table; write is the last Try it only in .09) ---------- */
+
+  L('WRIT.PARA.L04.06', { style: 'story', band: 'B23', pic: '💬',
+    today: 'Let your characters talk', why: 'Talking makes a story come alive.',
+    hook: { kind: 'wouldyou', pic: '🚣',
+      m: { type: 'photo', id: 'wpara3-lake', file: 'mallard-duck-on-pond.webp', w: 1088, h: 682, alt: 'A duck with a green head swims on a calm lake', cap: 'Chol Hamoed at the lake' },
+      t: 'Line 1: Abba said to hold on. Line 2: “Hold on tight!” Abba called.',
+      q: 'Which line lets you hear Abba?', o: ['Line 1', 'Line 2'],
+      pay: 'Line 2! *Quotation marks* hold his exact words.' },
+    learn: [
+      { t: '*Quotation marks* go around the words he says.',
+        m: { type: 'tiles', w: ['“Row to the ducks!”', 'Tzvi called.'], hi: [0] } },
+      { t: 'Find who talks and his *exact words*.',
+        act: { type: 'storymap', pic: '🚣', q: 'Meir asked, “Can I row now?”', slots: ['Who talks', 'His exact words'],
+          cards: ['Meir', 'Can I row now?'], extra: ['Can I swim?'],
+          say: 'Put who talks and what he says in their boxes.',
+          how: ['The marks hug the words he says.', 'Who is talking? Look outside the marks.'] } },
+      { who: { q: 'Which line is written right?', o: [['Gedalya', '“Hold the oars, said Abba.”'], ['Mendel', '“Hold the oars,” said Abba.']], a: 1,
+        why: 'Only the *spoken words* go inside the marks.' } }],
+    play: [
+      { type: 'edit', m: { type: 'photo', id: 'wpara3-lake', file: 'mallard-duck-on-pond.webp', w: 1088, h: 682, alt: 'A duck with a green head swims on a calm lake', cap: 'Out on the lake' },
+        q: 'Meir’s story is missing its marks.', t: 'Abba said, Sit down in the boat. Meir asked, Can I row?',
+        fix: [{ at: 'Sit', to: '“Sit', o: ['Sit,'], why: 'The marks open before the first spoken word.' },
+          { at: 'boat.', to: 'boat.”', o: ['boat”.'], why: 'The end mark goes inside the marks.' },
+          { at: 'Can', to: '“Can', o: ['Can,'], why: 'Open the marks where Meir starts to talk.' },
+          { at: 'row?', to: 'row?”', o: ['row”?'], why: 'The question mark stays inside.' }],
+        say: 'Tap each spot that needs a mark. Pick the fix.',
+        how: ['Find the words each person says.', 'Marks go before the first word and after the end mark.'] },
+      { type: 'write', m: { type: 'paper', rows: ['A duck swims near the boat.', 'Tzvi wants Abba to see it.'], alt: 'Tzvi’s boat ride' },
+        q: 'What does Tzvi whisper to Abba? Write it.', what: 'sentence', sentence: true, quote: true,
+        keys: [{ w: ['duck'], tip: 'What does Tzvi want Abba to see? Say it in his words.' }],
+        min: 4, max: 14, model: '“Look at the duck!” Tzvi whispered.',
+        say: 'Write Tzvi’s words with quotation marks.',
+        how: ['Put marks around only his words.', 'Then tell who said it, outside the marks.'] },
+      { type: 'sort', m: { type: 'photo', id: 'calm-pond-green-trees', cap: 'More lines from the boat ride' }, q: 'Which lines need quotation marks?', bins: ['Needs marks', 'No marks'],
+        cards: [['Tzvi said, I see a duck.', 0], ['Tzvi said he saw a duck.', 1], ['Abba called, Time to go!', 0], ['Abba called us to come in.', 1]],
+        say: 'Sort each line: marks or no marks.',
+        how: ['Are those the exact words he said?', 'Told about? Then no marks.'] }],
+    done: '*Quotation marks* hug the exact words. Then tell who said them.' });
+
+  L('WRIT.PARA.L04.07', { style: 'discover', band: 'B23', pic: '🎒',
+    today: 'Show a feeling, do not just tell it', why: 'When you show a feeling, the reader feels it too.',
+    hook: { kind: 'mystery', pic: '🎒',
+      m: { type: 'photo', id: 'wpara3-hallway', file: 'long-white-hallway-wood-floor.webp', w: 1100, h: 733, alt: 'A long, empty school hallway with a wooden floor', cap: 'Gershon’s first day at a new school' },
+      t: 'Gershon’s hands shook. He held his backpack tight.',
+      q: 'How does Gershon feel?',
+      pay: '*Nervous*! You saw it. Nobody told you.' },
+    learn: [
+      { t: '*Show* a feeling. Do not just name it.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Tells', 'Shows'], rows: ['Nervous', 'Proud'],
+          cards: ['Gershon was nervous.', 'Gershon’s knees shook.', 'Gershon was proud.', 'He stood tall at the bimah.'] } },
+      { t: 'Strong action words *show* he is excited.',
+        act: { type: 'edit', mode: 'weak', q: 'Rabbi Kessler says Gershon may lead davening!', t: 'Gershon walked to the front. He looked at the boys.',
+          fix: [{ at: 'walked', to: 'hurried', ok: ['raced', 'skipped'], o: ['went', 'moved'], why: 'A fast word shows he can’t wait.', hint: 'How does an excited boy move?' },
+            { at: 'looked', to: 'beamed', ok: ['grinned'], o: ['stared', 'glanced'], why: 'A happy face shows how he feels.', hint: 'What does his face do?' }],
+          say: 'Swap each plain word for one that shows excited.',
+          how: ['Find the two plain action words.', 'Picture an excited boy doing it.'] } },
+      { t: 'Body clues show feelings, like *impatient*.',
+        act: { type: 'match', q: 'What feeling does each clue show?',
+          pairs: [['He tapped the table and groaned.', 'impatient'], ['He stood tall and smiled.', 'proud'], ['He yawned and rubbed his eyes.', 'sleepy']],
+          say: 'Match each body clue to its feeling.',
+          how: ['Act out the clue yourself.', 'How does it make you feel?'] } }],
+    play: [
+      { type: 'write', m: { type: 'paper', rows: ['I get to lead davening!', 'I was excited.'], alt: 'Gershon’s page: I was excited.' },
+        q: 'Gershon wrote “I was excited.” Show it instead.', sentence: true, caps: true, min: 4, max: 16,
+        keys: [{ w: ['bounced', 'bounce', 'jumped', 'jump', 'hopped', 'skipped', 'grinned', 'grin', 'beamed', 'smiled', 'clapped', 'clap', 'raced', 'ran', 'run', 'rushed', 'dashed', 'laughed', 'laugh', 'sparkled', 'lit up', 'wide', 'shouted', 'cheered', 'wiggled', 'danced', 'sit still', 'would not stop', 'could not stop', 'tapping', 'pounded', 'pumped', 'woke up early', 'first one', 'ear to ear', 'hurried', 'hurry', 'zoomed', 'hugged', 'hug', 'waved', 'sang', 'whistled', 'fast', 'quickly'], neg: false, tip: 'Show it: what did your body do?' }],
+        traps: [{ w: ['excited', 'happy', 'glad', 'nervous', 'proud'], tip: 'That word still tells it. Show what your body did.' },
+          { w: ['yawned', 'yawn', 'sleepy', 'tired', 'slowly', 'did not', 'cried', 'sad', 'frown', 'frowned', 'ran away'], tip: 'Does that look excited? Picture an excited boy.' }],
+        model: 'I bounced on my toes all the way to class.',
+        say: 'Write a line that shows he was excited.',
+        how: ['Picture an excited boy.', 'What do his feet, hands or face do?', 'Write that.'] },
+      { type: 'tiles', m: { type: 'paper', rows: ['Gershon got his test back.', 'Every word was right!'], alt: 'Gershon’s story so far' },
+        q: 'Show that Gershon is proud.', w: ['Gershon', 'held up', 'his test', 'and grinned.'], extra: ['was proud.'],
+        say: 'Build a line that shows he is proud.',
+        how: ['Start with who.', 'What does his body do?'] },
+      { type: 'organizer', shape: 'web', m: { type: 'paper', rows: ['Nachman reads last today.', 'He waits and waits.'], alt: 'Nachman’s story so far' },
+        q: 'Nachman waits for his turn to read.', center: 'Nachman is impatient.', slots: ['Clue', 'Clue', 'Clue'],
+        cards: ['He drummed his fingers.', 'He sighed, “When is my turn?”', 'He checked the clock again and again.'],
+        extra: ['He was very impatient.', 'He smiled and sat still.'],
+        say: 'Put each clue that shows impatient around Nachman.',
+        how: ['Picture each card. Can you see it?', 'Does it show waiting is hard?'] }],
+    done: '*Show* the feeling with the body. Let the reader name it.' });
+
+  L('WRIT.PARA.L04.08', { style: 'levels', band: 'B23', pic: '🍎',
+    today: 'Tell a story in order with time words', why: 'Time words help the reader follow your story.',
+    hook: { kind: 'predict', pic: '🌸',
+      m: { type: 'photo', id: 'wpara3-blossom-wide', file: 'wpara3-blossom-wide.webp', w: 853, h: 530, alt: 'Apple blossoms on a branch in spring', cap: 'Saba Amram’s apple tree in spring' },
+      t: 'In spring, Saba’s tree is full of blossoms.',
+      q: 'What comes next on the tree?', o: ['tiny green apples', 'red apples to pick', 'bare branches'],
+      pay: '*Tiny green apples*! Time words keep things in order.' },
+    learn: [
+      { t: '*Time words* tell when things happen.',
+        m: { type: 'sequence', steps: [{ pic: 'apple-blossom-branch', cap: 'Blossoms open' }, { pic: 'tiny-green-apples-on-branch', cap: 'Tiny apples grow' }, { pic: 'apple-tree-with-apples', cap: 'Apples turn red' }, { pic: 'apple-barrels-orchard', cap: 'Asher picks them' }], words: ['First', 'Next', 'Later', 'Finally'] } },
+      { t: 'Then, then, then is dull. *Jump ahead* instead!',
+        act: { type: 'edit', q: 'Asher’s first try at Saba’s story.', t: 'Then Saba planted a tiny tree. Then it grew tall. Then apples grew.',
+          fix: [{ at: 'Then', n: 0, to: 'First,', o: ['Finally,'], why: 'First starts the story.' },
+            { at: 'Then', n: 1, to: 'Years later,', o: ['First,'], why: 'Years later jumps ahead in time.' },
+            { at: 'Then', n: 2, to: 'Finally,', o: ['First,'], why: 'Finally tells the end.' }],
+          say: 'Tap each Then. Swap in a better time word.',
+          how: ['Read it out loud. Hear the Then, Then, Then?', 'Start, middle, end: pick a word for each.'] } }],
+    play: [
+      { type: 'timeline', m: { type: 'photo', id: 'apple-tree-with-apples', cap: 'Saba’s tree today' }, q: 'Asher tells how Saba’s tree grew.', start: 'Saba plants a tiny tree', end: 'Asher picks apples', cards: ['First', 'Years later', 'Finally'],
+        events: [['Saba waters it.', 0], ['It grows tall.', 1], ['Apples hang down.', 2]],
+        say: 'Put each event on its time word.',
+        how: ['Read the start and the end.', 'What happens first? What comes much later?'] },
+      { type: 'write', m: { type: 'photo', id: 'bean-sprout-pushing-up-from-soil', cap: 'Asher’s seed comes up' }, q: 'Asher plants a seed of his own. Tell it in order.', plan: ['First ...', 'Later ...', 'Finally ...'], lines: 3, caps: true, min: 8, max: 30,
+        bank: ['First,', 'Next,', 'Later,', 'A week later,', 'Finally,', 'At last,'],
+        sentence: true,
+        keys: [{ w: ['first', 'one day', 'at the start', 'to start', 'in spring', 'on sunday'], neg: false, tip: 'Start with a time word, like First.' },
+          { w: ['later', 'next', 'after', 'after a', 'week', 'weeks', 'days', 'two days', 'the next day', 'on monday', 'soon', 'then'], neg: false, tip: 'Add a middle with a time word, like Later.' },
+          { w: ['finally', 'at last', 'in the end'], neg: false, tip: 'End with Finally or At last.' },
+          { w: ['seed', 'seeds', 'plant', 'planted', 'sprout', 'sprouted', 'leaf', 'leaves', 'grew', 'grow', 'water', 'watered', 'dirt', 'soil', 'pot', 'flower', 'stem', 'bean', 'dug', 'hole'], neg: false, tip: 'Tell what happens to Asher’s seed.' }],
+        order: [0, 1, 2],
+        model: 'First, Asher planted a seed. Later, a sprout came up. Finally, it had two leaves.',
+        say: 'Write three steps, each with a time word.',
+        how: ['Plan it: plant, grow, the end.', 'Start each step with a time word.'] },
+      { type: 'order', m: { type: 'paper', rows: ['Tuvia built a birdhouse.', 'His story got mixed up!'], alt: 'Tuvia’s birdhouse story' }, q: 'Put Tuvia’s birdhouse story in order.',
+        steps: ['First, Tuvia cut the boards.', 'Next, he nailed them together.', 'Two days later, he painted it.', 'At last, a bird moved in!'],
+        say: 'Put the lines in order. Use the time words.',
+        how: ['Find the start word.', 'Which word tells the end?'] }],
+    done: '*Time words* keep the order. Some *jump ahead*.' });
+
+  L('WRIT.PARA.L04.09', { style: 'teachback', band: 'B23', pic: '🏁',
+    today: 'End a story so the problem is solved', why: 'A good ending leaves your reader happy he read it.',
+    hook: { kind: 'story', pic: '🕓',
+      m: { type: 'photo', id: 'core-f-cast-b23', file: 'core-f-cast-b23.webp', w: 1100, h: 618, alt: 'Four boys in a garage clubhouse with a map, their grandfather in the doorway', cap: 'The Shabbos Street Club' },
+      t: 'Every Tuesday, Chaim came first. Today four o’clock came. No Chaim!',
+      q: 'How should this story end?',
+      pay: 'Read it and see. A good ending *solves* the problem.' },
+    learn: [
+      { t: 'Read how the club’s story *ends*.',
+        act: { type: 'read', text: 'C23.ST.02', say: 'Read the story to the very end.', how: ['Read each page.', 'Look for how the problem is fixed.'] } },
+      { t: 'An ending *solves* it and shows a feeling.',
+        m: { type: 'organizer', shape: 'chain', slots: ['Problem', 'Solved', 'Feeling'], cards: ['The wind blew the nest down.', 'Mr. Klein put it back.', 'The eggs were safe. Chaim was glad.'] } },
+      { who: { q: 'Nosson’s scooter has a flat. Which ending wraps it up?', o: [['Eliyahu', 'Then a big storm started.'], ['Shaul', 'Abba pumped the tire. Nosson grinned.']], a: 1,
+        why: 'A storm is a *new problem*. Shaul *solves* it.' } },
+      { t: 'Some endings show what he *learned*.',
+        act: { type: 'cloze', q: 'Shlomo forgot his lunch twice.', t: 'From that day on, Shlomo ___.', o: ['packed it the night before', 'lost his hat too', 'was very hungry'], a: 'packed it the night before',
+          say: 'Pick the ending that shows what he learned.',
+          how: ['What will Shlomo do better now?', 'A new problem is not a lesson.'] } }],
+    play: [
+      { type: 'proof', m: { type: 'photo', id: 'core-f-cast-b23', file: 'core-f-cast-b23.webp', w: 1100, h: 618, alt: 'Four boys in a garage clubhouse with a map, their grandfather in the doorway', cap: 'The club in the garage' }, text: 'C23.ST.02', q: 'Chaim said sorry. Was being late worth it? Tap his words.', proof: 'Being late was worth it', look: 'what Chaim says about being late',
+        say: 'Open the story. Tap the line that shows it.',
+        how: ['Go to the last page.', 'Find what Chaim says about being late.'] },
+      { type: 'organizer', shape: 'mountain', m: { type: 'paper', rows: ['Elisha has a goldfish.', 'His name is Bubbles.'], alt: 'Elisha’s story' }, q: 'Elisha’s goldfish story is mixed up.', cards: ['Elisha fed Bubbles.', 'Bubbles flipped near the edge.', 'Bubbles jumped out of the bowl!', 'Elisha scooped him back. Phew!'], extra: ['Then Elisha’s bike got a flat.'],
+        say: 'Build the story mountain, from start to end.',
+        how: ['The big moment goes on top.', 'The ending solves it.', 'One card starts a new problem.'] },
+      { type: 'write', q: 'Write Yamin’s ending.', p: ['Yamin carried five chairs at once.', 'Crash! They fell down.'], plan: ['Solve it', 'What he learned'], sentence: true, caps: true, min: 6, max: 24,
+        keys: [{ w: ['picked up', 'picked them up', 'stacked', 'at a time', 'one by one', 'two', 'asked', 'help', 'helped', 'fixed', 'put them back', 'set up', 'lifted', 'only', 'back up', 'trip', 'trips', 'safely', 'safe', 'fewer'], neg: false, tip: 'Solve it: what did Yamin do next?' },
+          { w: ['learned', 'next time', 'only', 'after that', 'from that day', 'now', 'smiled', 'grinned', 'proud', 'careful', 'carefully', 'slowly', 'glad', 'happy', 'laughed', 'always', 'never again', 'felt'], neg: false, tip: 'End with what he learned, or how he felt.' }],
+        traps: [{ w: ['dream', 'woke up', 'storm', 'a dog', 'fire', 'broke his arm'], tip: 'That starts a new problem. Solve this one.' }, { w: ['five chairs', 'carried five'], tip: 'Five at once made them fall. How can he fix it?' }],
+        model: 'Next time, Yamin carried two chairs at a time, and none fell.',
+        say: 'Write an ending: solve it, then what he learned.',
+        how: ['How can Yamin fix it?', 'What will he do next time?'] }],
+    done: 'Chaim saved the nest! A good ending *solves* the problem.' });
+
+  /* "How to do it" boxes for the check questions: they show the way, never the answer. */
+  HOW('WRIT.PARA.L04.02', {
+    'The paragraph is about the corner grocery. First sentence: “This paragraph is about a grocery.” What is it?': 'Read the first sentence out loud.\nAsk: does it make me want to read on?\nOr does it only say the topic?',
+    'The paragraph is about a rainy day. First sentence: “Drip, drop, drip!” What kind of hook is it?': 'Read it out loud.\nDoes it ask? Does it tell a surprising fact? Is it a noise?',
+    'The paragraph is about Dovid’s new coat. First sentence: “Do you like apples?” What is wrong?': 'Say the topic in two words.\nThen read the hook. Is it about the same thing?' });
+  HOW('WRIT.PARA.L04.03', {
+    'Topic: The club’s bird feeder is a big success. Detail: “It is great.” What is it?': 'Pretend a friend says: Prove it!\nCan you see or count anything in the detail?',
+    'Topic: Mr. Benhamou is kind. Detail: “He gives every boy a free pickle on Friday.” What is it?': 'Pretend a friend says: Prove it!\nPicture the detail. Can you see him do it?',
+    'Topic: The club’s garden is full of food. Detail: “The garden is behind the shul.” What is wrong?': 'Read the topic. What must the detail show?\nAsk: does this detail show that?' });
+  HOW('WRIT.PARA.L04.04', {
+    'Topic: Chaim learned to bake challah. Close: “Chaim learned to bake challah.” What is it?': 'Put the close next to the topic.\nAre the words new, or the same?',
+    'Topic: The club painted the clubhouse. Close: “Now our clubhouse looks brand new, and we love to meet there.” What does it leave the reader?': 'Find the big idea part of the close.\nRead what comes after it. What does it add?',
+    'Topic: Zeidy taught the club to fix clocks. Build a strong close.': 'Find the tile that can start a close.\nBig idea first, in new words.\nWhat comes last?' });
+  HOW('WRIT.PARA.L04.05', {
+    'Opening: “Yitzy carried the Shabbos cake into the dining room. The plate began to slip from his hands.” What is the problem?': 'Find who and where first.\nThen find what goes wrong.',
+    'Which opening sets the scene best?': 'Look for a name, a place and trouble.\nDoes it show them, or just announce a story?',
+    'Opening: “The snow came up to Eli’s knees. The shul was at the top of the hill, and the path was gone.” Where is Eli?': 'Find the words about the place.\nPicture it: inside or outside? Near what?' });
+
+  HOW('WRIT.PARA.L04.06', {
+    'Which sentence is written the right way?': 'Find the words the person says.\nAre the marks only around those words?\nIs the comma inside the marks?',
+    'Saba said, “Hold the rope tight,” and he grabbed the rail. Which words did Saba say out loud?': 'Find the quotation marks.\nRead only the words between them.',
+    'Which sentence needs quotation marks?': 'Look for a line with exact spoken words.\nTold about? Then no marks.' });
+  HOW('WRIT.PARA.L04.07', {
+    'Which line SHOWS that Eli is nervous before he leads bentching?': 'Picture each line.\nWhich one lets you SEE his body?',
+    '“Moshe kept looking at the door and tapping his foot.” What feeling does it show?': 'Act it out: look at a door, tap your foot.\nHow do you feel while you wait?',
+    'Ari wrote: “I was happy.” Which change SHOWS it?': 'Picture it.\nCan you see his body?' });
+  HOW('WRIT.PARA.L04.08', {
+    'Put Yosef’s Sukkos story in order.': 'Find the time words first.\nWhat must come before the walls go up?\nWhich line tells the end?',
+    'Tzvi planted a bean seed on Sunday. A week later, it sprouted. Which tells it in order?': 'What has to happen first, the seed or the sprout?\nCheck the time words too.',
+    'A story ends: “___, the lost kitten was safe in its box.” Which time words show it is the end?': 'Which words tell the start?\nWhich tell the end?' });
+  HOW('WRIT.PARA.L04.09', {
+    'Story: Yossi’s ball rolled under the bench in the shul yard. Which ending wraps it up?': 'Say the problem first.\nWhich ending fixes it?\nDoes one start a new problem?',
+    'Moshe left his Chumash at home twice this week. Which ending tells what he learned?': 'What was Moshe’s problem?\nWhich ending shows he will do it better?',
+    'Eli’s story about his lost glove ends: “Then Eli’s little brother spilled juice all over the floor.” What is wrong with this ending?': 'Was the glove found?\nWhat does the juice line do to the story?' });
+})(window.ONE_BITE, window.TL_DO);
+</script>
