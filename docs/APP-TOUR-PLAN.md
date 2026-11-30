@@ -1,36 +1,32 @@
-# App tour (PLAN, not built; waiting for Moshe's OK)
+# App tour (built 30 Nov 2026; Moshe OK'd it to go live)
 
 Moshe's ask (30 Nov 2026, his words, one line): "a separate tour card that explains what all the tabs on the home are and what they do and what my profile is, how to use the canteen ... a basic run through of the entire app main screens, how to use the buttons, what each section does ... really really clean, easy to understand, plain language for kids."
 
 Written for the home Moshe sees when he signs in: six cards (My work, My map, Canteen, Store, Arcade, My profile), Sign out and the 💡 on top, the Workbook button top right, the Chumash & Timeline Lab button at the bottom. (The repository also holds a newer "picture home", Great Terrace and Golden City, that is switched on in the code but is not what boys see today. If it goes live first, the cards below get its names.)
 
-## What the boy sees
-- On My profile, under the "How the buttons work" card: a second card, **"How the app works"**, with 3 small pictures of the home. Tap it to start.
-- Like the button tour, it plays on the real screens. Each card dims everything except one thing, and a white bubble under it says what that thing is. One gold **Next** button. The round ✕ top right stops the tour at any time.
-- Short words: one or two sentences per card, 10 words or fewer each. "You" talk. 🔊 reads each card aloud.
-- Where a card is about a place (Store, Canteen, My profile), the tour opens it, lights one thing inside, and comes back.
+## Decided with Moshe (30 Nov 2026) and built
+- **The lightbulb asks first.** Tapping 💡 on the home opens "What do you want to learn?" with two big choices: 👆 **The buttons** (the button tour) and 🏠 **The app** (this tour). The lightbulb's hint for the first 10 sign-ins stays, now saying "Tap it to learn how the buttons and the app work."
+- **My profile** has a second card under "How the buttons work": **How the app works · Show me around**.
+- **Tap the real card to go on.** Each card lights one place on the real home; the bubble says what it is for and "Your turn: Tap My map." The boy taps the real card (the tour catches the tap, so the place does not open in the middle). Welcome has a gold Start, the last card a gold Done. The round ✕ stops it any time.
+- **Nothing the button tour already covers** (gold and white buttons, ✕, house, Back, purple tools, label colors, 💡).
+- **My profile doubles some things on purpose** (Moshe: these boys are not tech savvy; one place with their levels, money and day, without looking for it). The tour says so; do not "fix" it.
+- No home changes until the Head of School clears them.
 
-## The cards (grade 2 and up)
-1. **Welcome.** "This is your home. Everything starts here."
-2. **0 of 3 done today.** "Do 3 rounds of work each day."
-3. **My work** (yellow, "Do this now"). "Today's work. Start here every day."
-4. **My map.** "Every subject and your level in each one."
-5. **Canteen.** "Buy real food with canteen money." (Opens the Canteen: "Pick food. Tap Buy. Pick it up at lunch.")
-6. **Store.** "Your money: spend, save, give, or get canteen money." (Opens it and lights Spend, Save, Give, Canteen.)
-7. **Arcade.** "Games open when today's work is done."
-8. **My profile.** "Your picture, settings, levels and Sign out." (Opens it and lights the picture, Sound and Sign out.)
-9. **Workbook** (top right). "Worksheets to finish on the screen."
-10. **Chumash & Timeline Lab** (bottom). "Build timelines and learn the Chumash."
-11. **Sign out and 💡.** "Sign out when you finish. 💡 shows the buttons again."
-12. **In a lesson.** "The ✕ leaves. Check shows if you are right." (A picture of a lesson, not a real one.)
-13. **Done.** "That's the app! Find this again in My profile."
+## The cards (exact words)
+1. **Welcome!** "This is your home. Let's see what everything does."
+2. **My work.** "Your work for today. Start here every day."
+3. **My map.** "All your subjects. See your level in each one."
+4. **Canteen.** "Buy real food with canteen money."
+5. **Store.** "Your money. Spend it, save it, or give tzedakah."
+6. **Arcade.** "Games. They open when today's work is done."
+7. **My profile.** "Everything about you in one place: levels, money, your day."
+8. **Workbook.** "Worksheets you finish on the screen."
+9. **Chumash & Timeline Lab.** "Build timelines and learn Chumash."
+10. **Now you know your way around!** "You can see this again in My profile."
 
-Grades 2 and 3: the same cards but shorter, read aloud by itself; cards 9, 10 and 12 are left out.
-K–1 is not in this tour: their home is only the games path.
+Grades 2–3: cards 1–7 and 10, read aloud by itself. Grade 4 and up: all 10, with a Read it to me tool. K–1: never (games only). A card whose place is not on his home is left out.
 
-## How it will be built (after the OK)
-- The same engine as the button tour (`TLTOUR` at the end of `src/GameMap.html`): a list of cards, each with a place to light and its words. No new money, nothing saved but "seen the app tour".
-- Pictures for the boy at 1366×768 and 390 px, grade 2 and grade 5, before it goes live.
+Code: the end of `src/GameMap.html` (`TLAPP`, after the button tour `TLTOUR`). Pictures: `node tools/screens/apptour.js OUT TAG GRADE`.
 
 ## Check of the six home cards (asked 30 Nov)
 
@@ -45,4 +41,4 @@ K–1 is not in this tour: their home is only the games path.
 
 Also on the home but not a card: the **Workbook** button (top right) and the **Chumash & Timeline Lab** button (bottom). They are easy to miss and look different from the cards.
 
-**Suggestion (one clean set of six):** My work · My map · Canteen (and buying canteen money moves in here) · **My money** (the Store card renamed to what it opens; the Store is inside it) · Arcade · My profile (picture, settings, Sign out, badges, button tour; no levels, no bank, no bought list). This removes every double and keeps six cards.
+**Suggestion, not done (waiting for the Head of School):** My work · My map · Canteen (and buying canteen money moves in here) · **My money** (the Store card renamed to what it opens; the Store is inside it) · Arcade · My profile (picture, settings, Sign out, badges, button tour; no levels, no bank, no bought list). This removes every double and keeps six cards.
