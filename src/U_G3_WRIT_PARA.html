@@ -356,7 +356,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'write', m: { type: 'photo', id: 'wpara3-classroom-wide', file: 'wpara3-classroom-wide.webp', w: 1100, h: 560, alt: 'An empty classroom with rows of desks facing the board', cap: 'A fish tank, a hoop, or a bookshelf?' },
         q: 'What should the class buy? Write your opening.', plan: ['The topic: the prize', 'What you think'], sentence: true, caps: true, min: 5, max: 18,
-        keys: [{ w: ['think', 'believe', 'should', 'need', 'needs', 'best', 'better', 'must', 'i feel', 'hope', 'vote', 'pick', 'choose', 'would be great', 'great idea', 'want', 'let’s', 'let\'s', 'would', 'love', 'like', 'favorite', 'choice', 'smart', 'smartest', 'fun', 'good idea'], neg: false, tip: 'Say what you think, like: I think, should, the best.' },
+        keys: [{ w: ['think', 'believe', 'should', 'need', 'needs', 'best', 'better', 'must', 'i feel', 'hope', 'vote', 'pick', 'choose', 'would be great', 'great idea', 'want', 'let’s', 'let\'s', 'would', 'love', 'like', 'favorite', 'choice', 'smart', 'smartest', 'fun', 'good idea', 'ought'], neg: false, tip: 'Say what you think, like: I think, should, the best.' },
           { w: ['prize', 'buy', 'tank', 'fish', 'hoop', 'basketball', 'bookshelf', 'books', 'shelf', 'money', 'spend', 'get'], neg: false, tip: 'Name the topic: what the class should buy.' }],
         traps: [{ w: ['i will tell you', 'i am going to write', 'i am going to tell', 'this is about', 'this paragraph', 'i will write'], tip: 'Do not announce it. Say what you think.' }],
         model: 'I believe our class should spend the prize on a bookshelf.',
@@ -382,7 +382,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'A *reason*! Reasons *support* what you think.' },
     learn: [
       { t: 'Each *reason* tells why. It *supports* the opinion.',
-        m: { type: 'tiles', w: ['Every boy should ride a bike,', 'because', 'riding keeps you strong.'], hi: [2] } },
+        m: { type: 'tiles', w: ['Boys should bike,', 'because', 'it makes you strong.'], hi: [2] } },
       { t: 'Avos u’Banim: Abbas and sons learn together. Find a *reason*.',
         act: { type: 'evidence', q: 'Bezalel tells the gabbai:', p: ['Let’s start Avos u’Banim.', 'Fathers and sons would learn together.', 'The shul has a red carpet.'], a: 1,
           look: 'the reason that supports it',
@@ -398,11 +398,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put each reason that supports it around the opinion.',
         how: ['Ask each card: does it tell why?', 'Saying the opinion again is not a reason.'] },
       { type: 'write', m: { type: 'paper', rows: ['Bezalel has three reasons.', 'The gabbai wants one more.'], alt: 'Bezalel’s notes' }, q: 'Give Bezalel one more reason.', p: ['Our shul should start Avos u’Banim.'], sentence: true, caps: true, min: 4, max: 16,
-        keys: [{ w: ['learn', 'learning', 'learned', 'torah', 'abba', 'abbas', 'father', 'fathers', 'son', 'sons', 'boys', 'together', 'cocoa', 'fun', 'friends', 'families', 'family', 'winter', 'night', 'nights', 'mitzvah', 'to shul', 'in shul', 'seforim', 'chumash', 'gemara', 'mishna', 'prizes', 'prize', 'nosh', 'treats', 'warm', 'happy', 'closer', 'friends', 'dad', 'dads', 'kids', 'spend time', 'cocoa'], neg: false, tip: 'Tell why it is good for the boys or their fathers.' }],
+        keys: [{ w: ['learn', 'learning', 'learned', 'torah', 'abba', 'abbas', 'father', 'fathers', 'son', 'sons', 'boys', 'together', 'cocoa', 'fun', 'friends', 'families', 'family', 'winter', 'night', 'nights', 'mitzvah', 'to shul', 'in shul', 'seforim', 'chumash', 'gemara', 'mishna', 'prizes', 'prize', 'nosh', 'treats', 'warm', 'happy', 'closer', 'friends', 'dad', 'dads', 'kids', 'spend time', 'cocoa', 'full', 'kiddush hashem', 'proud'], neg: false, tip: 'Tell why it is good for the boys or their fathers.' }],
         traps: [{ w: ['we should because we should', 'because i said', 'avos u banim is avos u banim', 'it is avos u banim'], tip: 'That says the opinion again. Tell why.' },
           { w: ['carpet', 'door', 'color', 'blue', 'red'], tip: 'Does that tell why Avos u’Banim is good?' },
-          { w: ['bored', 'boring', 'nobody', 'no one', 'not come', 'go home', 'too late', 'tired', 'cost'], tip: 'That reason is against it. Give a reason for it.' },
-          { adj: true, w: ['be bored', 'be boring', 'go home', 'too late', 'be tired', 'not come', 'no one'], tip: 'That reason is against it. Give a reason for it.' }],
+          { w: ['bored', 'boring', 'nobody', 'no one', 'not come', 'go home', 'too late', 'tired', 'cost', 'get tired', 'too tired', 'fall asleep', 'rather play', 'too cold'], tip: 'That reason is against it. Give a reason for it.' },
+          { adj: true, w: ['be bored', 'be boring', 'go home', 'too late', 'be tired', 'not come', 'no one', 'get tired', 'too tired', 'fall asleep', 'rather play', 'too cold'], tip: 'That reason is against it. Give a reason for it.' }],
         model: 'Boys would learn Torah with their fathers on long winter nights.',
         say: 'Write one reason that tells why.',
         how: ['Ask: why is it good?', 'Think of the boys and their fathers.'] },
@@ -435,7 +435,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'write', m: { type: 'photo', id: 'seedlings-in-small-pots', cap: 'Plants on every desk?' },
         q: 'Why should our class keep plants? Use since.', start: 'Our class should keep plants since', caps: true, min: 3, max: 12,
-        keys: [{ w: ['fresh', 'air', 'clean', 'green', 'grow', 'growing', 'learn', 'pretty', 'happy', 'calm', 'water', 'oxygen', 'smell', 'smells', 'look', 'nice', 'beautiful', 'care', 'alive', 'quiet', 'bright', 'cheerful', 'healthy', 'fun', 'bigger', 'bring life', 'life into', 'full of life', 'enjoy', 'watch', 'love', 'smile'], neg: false, tip: 'Tell why: what do plants give our class?' }],
+        keys: [{ w: ['fresh', 'air', 'clean', 'green', 'grow', 'growing', 'learn', 'pretty', 'happy', 'calm', 'water', 'oxygen', 'smell', 'smells', 'look', 'nice', 'beautiful', 'care', 'alive', 'quiet', 'bright', 'cheerful', 'healthy', 'fun', 'bigger', 'bring life', 'life into', 'full of life', 'enjoy', 'watch', 'love', 'smile', 'sprout', 'see', 'world'], neg: false, tip: 'Tell why: what do plants give our class?' }],
+        traps: [{ w: ['therefore'], tip: 'Since already joins it. Just tell why.' }, { w: ['mess', 'messy', 'dirt everywhere'], tip: 'That is a reason against plants. Tell why they are good.' }],
         model: 'Our class should keep plants since they make the air fresh.',
         say: 'Finish the line with a reason.',
         how: ['Since tells why.', 'What good do plants do?'] },
@@ -464,7 +465,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'cloze', q: 'Ari wants a bigger bookcase.', t: 'Our books fall off the shelf. ___', o: ['So please ask the menahel today!', 'Also, books are heavy.', 'Our shelf is brown.'], a: 'So please ask the menahel today!',
           say: 'Pick the line that wraps up Ari’s piece.',
           how: ['Does it bring in something new?', 'Does it ask the reader to act?'] } },
-      { who: { q: 'Flyer: “Our block should light menorahs together.” Which ending uses *new words*?', o: [['Mendy', 'Our block should light menorahs together.'], ['Shimshon', 'That is why every window should glow at six.']], a: 1,
+      { who: { q: 'Flyer: “Our block should light menorahs together.” Which ending uses *new words*?', o: [['Mendy', 'Our block should light menorahs together.'], ['Shimshon', 'So let every window glow at six!']], a: 1,
         why: 'Mendy copies. Shimshon uses *new words*.' } }],
     play: [
       { type: 'order', m: { type: 'photo', id: 'wpara3-menorah-wide', file: 'wpara3-menorah-wide.webp', w: 745, h: 460, alt: 'A Chanukah menorah with its candles burning', cap: 'Every window on the block' },
@@ -475,12 +476,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         q: 'Shimshon’s second flyer needs an ending. Hear it.', hear: 'Let’s make the whole block glow together!', w: ['Let’s make', 'the whole block', 'glow together!'], extra: ['Also,'],
         say: 'Hear the ending. Build it.',
         how: ['Listen for the words that wrap it up.', 'Which tile adds something new? Leave it.'] },
-      { type: 'write', m: { type: 'paper', rows: ['Dov’s piece is about swimming.', 'It has no ending yet.'], alt: 'Dov’s piece' }, q: 'Write the ending for Dov’s piece.', p: ['Every boy should learn to swim.', 'Swimming keeps you safe.', 'It makes you strong.'], plan: ['Say it again, new words', 'Or ask him to act'], sentence: true, caps: true, own: true, min: 6, max: 20,
+      { type: 'write', m: { type: 'paper', rows: ['Dov’s piece is about swimming.', 'It has no ending yet.'], alt: 'Dov’s piece' }, q: 'Write the ending for Dov’s piece.', p: ['Boys should know how to swim.', 'Swimming keeps you safe.', 'It makes you strong.'], plan: ['Say it again, new words', 'Or ask him to act'], sentence: true, caps: true, own: true, min: 6, max: 20,
         keys: [{ w: ['swim', 'swimming', 'swimmer', 'pool', 'lake', 'water', 'lessons', 'lesson'], neg: false, tip: 'Keep to the topic: learning to swim.' },
           { w: ['sign up', 'learn', 'join', 'start', 'that is why', 'every boy', 'come', 'try', 'ask', 'take', 'let us', 'lets', 'let’s', 'go', 'should', 'must', 'need', 'needs', 'important', 'today', 'this summer'], neg: false, tip: 'Wrap it up: say it in new words, or ask him to act.' }],
         traps: [{ w: ['also', 'another reason', 'one more thing'], tip: 'That adds something new. Wrap it up instead.' },
-          { w: ['should not', 'shouldn’t', 'shouldnt', 'not learn', 'never'], tip: 'Keep Dov’s side. Wrap up his opinion.' },
-          { w: ['keeps you safe', 'makes you strong'], soft: true, tip: 'That is a reason from the middle. Wrap it up.' }],
+          { w: ['should not', 'shouldn’t', 'shouldnt', 'not learn', 'should never', 'never learn'], tip: 'Keep Dov’s side. Wrap up his opinion.' },
+          { w: ['keeps you safe', 'makes you strong'], soft: true, tip: 'That is a reason from the middle. Wrap it up.' },
+          { w: ['should know how to swim'], soft: true, tip: 'That copies the opinion. Say it in new words.' }],
         model: 'So sign up for swimming lessons this summer!',
         say: 'Write a concluding statement for Dov.',
         how: ['Say the opinion again in new words.', 'Or tell the reader what to do.'] }],
@@ -523,7 +525,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('WRIT.PARA.L04.10', {
     'Which sentence is an opinion?': 'Can you check it? Then it is a fact.\nCould someone disagree? Then it is an opinion.',
     'Yitzy’s piece is about the school library. Which first sentence introduces the topic AND his opinion?': 'Does it just announce?\nIs it only a fact?\nLook for the topic and what he thinks.',
-    '“Our shul should plant flowers by the door.” How do you know it is an opinion?': 'Could you check it with a tool?\nOr could a friend say no?' });
+    '“Our shul should plant flowers by the door.” How do you know it is an opinion?': 'Could you check it with a tool?\nOr is it what someone thinks?' });
   HOW('WRIT.PARA.L04.11', {
     'Opinion: “Our shul should have a lost-and-found box.” Which reason supports it?': 'Ask each one: does it tell why?\nDoes it fit this opinion?',
     'Opinion: “Our street should have a bike lane.” Which reason is a mistake?': 'Does it give a real why?\nOr does it say the same thing again?',
@@ -534,7 +536,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     '“It is raining hard. ___, the club will meet inside.” Which word fits?': 'What happens because of the rain?\nWhich word means so?' });
   HOW('WRIT.PARA.L04.13', {
     'Ari’s opinion: “Our shul should have a water fountain.” Which concluding statement is strong?': 'Which ending wraps it up?\nDoes one bring in something new?\nDoes one just stop?',
-    'Eli’s piece says the shul should have a bike rack. It ends: “Also, a rack keeps bikes off the grass.” What is wrong?': 'Look at the first word: Also.\nDoes the ending wrap up, or add more?',
+    'Eli’s piece says the shul should have a bike rack. It ends: “Also, a rack keeps bikes off the grass.” What is wrong?': 'What job does an ending do?\nRead the first word. What does that word usually start?',
     'Opinion: “Every boy should have a library card.” Which ending says it again in NEW words?': 'Which one copies the opinion?\nWhich one adds a new idea?\nWhich is left?' });
 })(window.ONE_BITE, window.TL_DO);
 </script>
