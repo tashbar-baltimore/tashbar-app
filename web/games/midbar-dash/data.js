@@ -154,6 +154,19 @@
       hook: L.a, clip: '', say: o.say, checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', tiles in order)' }).id); });
     W5[key] = ids; });
 
+  /* ---- WORLD 6, Chumash Camp (part 2): the app's live Chumash lessons (src/OneBiteDataKodesh.html, LK.CHU.L02.02-L03.07: picture words,
+     the hook that means "and", front letters the/in/to/from, the root, whose-is-it endings, words that come again and again). Generated from
+     their MATCH pairs (read the word, run to what it means) and SORT activities (run to where it belongs), as the lessons have them. A word
+     that two lessons share is used once; two choices with the same meaning never sit together. */
+  var W6SRC = [{"step": "LK.CHU.L02.02", "line": 1041, "title": "Chumash step 2: know the first picture words", "a": "Sun word: day. Up word: sky. Down word: land.", "sorts": [{"bins": ["Up high", "Down low"], "cards": [["שָׁמָיִם", 0], ["אוֹר", 0], ["אֶרֶץ", 1]]}, {"bins": ["Day one", "Day two", "Day three"], "cards": [["אוֹר", 0], ["יוֹם", 0], ["שָׁמָיִם", 1], ["אֶרֶץ", 2], ["עֵץ", 2]]}], "pairs": [["sky", "שָׁמָיִם"], ["day", "יוֹם"], ["night", "לָיְלָה"], ["land", "אֶרֶץ"], ["a tree", "עֵץ"], ["water", "מַיִם"]]}, {"step": "LK.CHU.L02.03", "line": 1042, "title": "Chumash step 3: the hook letter in front means and", "a": "A hook in front means and: and a tree.", "sorts": [{"bins": ["Hook in front", "No hook in front"], "cards": [["וְעֵץ", 0], ["וְחֹשֶׁךְ", 0], ["עֵץ", 1], ["אוֹר", 1]]}, {"bins": ["Means and", "Not and"], "cards": [["וָבֹהוּ", 0], ["וּבֵין", 0], ["תֹהוּ", 1], ["אוֹר", 1], ["יְעוֹפֵף", 1]]}], "pairs": [["and the land", "וְהָאָרֶץ"], ["the land", "הָאָרֶץ"], ["the sky", "הַשָּׁמַיִם"]]}, {"step": "LK.CHU.L02.04", "line": 1043, "title": "Chumash step 4: front letters add the, in, to, from", "a": "The front letter tells the little word: the, in, to, or from.", "sorts": [{"bins": ["Starts with the", "Starts with in"], "cards": [["הַיּוֹם", 0], ["הָאָרֶץ", 0], ["הַלָּיְלָה", 0], ["בַּיּוֹם", 1], ["בַּיַּמִּים", 1]]}, {"bins": ["Starts with to", "Starts with from"], "cards": [["לָאוֹר", 0], ["לַיַּבָּשָׁה", 0], ["לָרָקִיעַ", 0], ["מֵעַל", 1], ["מִתַּחַת", 1]]}], "pairs": [["the", "ה"], ["in", "ב"], ["to", "ל"], ["in the day", "בַּיּוֹם"], ["the day", "הַיּוֹם"], ["from above", "מֵעַל"]]}, {"step": "LK.CHU.L03.01", "line": 1046, "title": "Chumash step 7: find the root, know the word", "a": "Cover the front letters; the three root letters tell the meaning.", "sorts": [{"bins": ["Say root", "Call root"], "cards": [["וַיֹּאמֶר", 0], ["לֵאמֹר", 0], ["וַיִּקְרָא", 1], ["קָרָא", 1]]}], "pairs": []}, {"step": "LK.CHU.L03.02", "line": 1047, "title": "Chumash step 8: the tail tells whose it is", "a": "The tail tells whose: hook his or its, box them or their.", "sorts": [{"bins": ["Hook: his, its", "Box: them, their"], "cards": [["לְמִינוֹ", 0], ["אֹתוֹ", 0], ["מְלַאכְתּוֹ", 0], ["אֹתָם", 1], ["לָהֶם", 1]]}, {"bins": ["Them tail", "Just many"], "cards": [["אֹתָם", 0], ["לָהֶם", 0], ["לְמִֽינֵהֶם", 0], ["הַמָּיִם", 1], ["שָׁמָיִם", 1]]}], "pairs": [["them", "אֹתָם"], ["him", "אֹתוֹ"], ["to them", "לָהֶם"], ["his or its", "ו"], ["them or their", "ם"], ["her or its, with a dot", "הּ"]]}, {"step": "LK.CHU.L03.07", "line": 1052, "title": "Chumash step 13: the words that come again and again", "a": "See it, say it, picture it: then you know it every time.", "sorts": [{"bins": ["Water", "Heaven"], "cards": [["מַיִם", 0], ["הַמַּיִם", 0], ["שָׁמָיִם", 1], ["הַשָּׁמַיִם", 1]]}, {"bins": ["Up in the sky", "Down on land"], "cards": [["אוֹר", 0], ["שָׁמָיִם", 0], ["רָקִיעַ", 0], ["עֵץ", 1], ["פְּרִי", 1], ["זֶרַע", 1]]}], "pairs": [["water", "מַיִם"], ["a tree", "עֵץ"], ["fruit", "פְּרִי"], ["day", "יוֹם"], ["night", "לָיְלָה"], ["one", "אֶחָד"]]}];
+  var W6 = {}, SEENHE = {};
+  W6SRC.forEach(function (L) { var key = L.step.replace('LK.CHU.L', 'c').replace('.', ''), ids = [];
+    L.sorts.forEach(function (so, k) { so.cards.forEach(function (c, n) { ids.push(add({ id: 'r.' + key + '.' + k + n, kind: 'rule', he: c[0], name: so.bins[c[1]], bins: so.bins, bin: c[1], snd: 'R:' + key + k + n,
+      step: L.step, hook: L.a, say: so.bins[c[1]], clip: '', checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', sort ' + (k + 1) + ')' }).id); }); });
+    L.pairs.forEach(function (pr, n) { if (SEENHE[pr[1]]) return; SEENHE[pr[1]] = 1; ids.push(add({ id: 'p.' + key + '.' + n, kind: 'phrase', he: pr[1], name: pr[0], mean: pr[0], snd: 'P:' + pr[0].toLowerCase(), step: L.step,
+      hook: 'It means: ' + pr[0] + '.', clip: '', say: pr[0], checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', match)' }).id); });
+    W6[key] = ids; });
+
   /* ---- SOUND-TWINS (critical, PART 1.4 A): pairs that sound the same in Litvish havara. Two items with the same sound key are
      twins automatically; these lists are the HoS's named pairs (checked by the test to really be twins) plus pairs the rebbe marks. */
   var TWINS_NAMED = [['veis', 'vav'], ['ches', 'chaf'], ['tes', 'tav'], ['kaf', 'kuf'], ['samech', 'sin'], ['samech', 'sav'], ['sin', 'sav'], ['alef', 'ayin'],
@@ -260,6 +273,18 @@
         { id: 'W5.4', step: 'LK.KRI.L03.10.a', title: 'Word trains', items: W5['0310'] },
         { id: 'W5.R2', review: true, boss: true, title: 'Review: Siddur Springs', from: ['W5.3', 'W5.4'] }
       ] }
+    ,
+    { id: 'W6', name: 'Chumash Camp', look: 'oasis', art: 'camp', bossName: 'The Gold Shoresh Gate!', story: ['The camp is close! Zeidy is waiting with the Chumash.', 'Read each word and know what it means.'], goal: 'Read Chumash words and know what they mean.', kinds: ['mean', 'rule'],
+      levels: [
+        { id: 'W6.1', step: 'LK.CHU.L02.02', title: 'First Chumash words', items: W6.c0202 },
+        { id: 'W6.2', step: 'LK.CHU.L02.03', title: 'The hook means and', items: W6.c0203 },
+        { id: 'W6.3', step: 'LK.CHU.L02.04', title: 'The, in, to, from', items: W6.c0204 },
+        { id: 'W6.R1', review: true, title: 'Review: words and front letters', from: ['W6.1', 'W6.2', 'W6.3'] },
+        { id: 'W6.4', step: 'LK.CHU.L03.01', title: 'The root', items: W6.c0301 },
+        { id: 'W6.5', step: 'LK.CHU.L03.02', title: 'Whose is it?', items: W6.c0302 },
+        { id: 'W6.6', step: 'LK.CHU.L03.07', title: 'Again and again', items: W6.c0307 },
+        { id: 'W6.R2', review: true, boss: true, title: 'Review: Chumash Camp', from: ['W6.4', 'W6.5', 'W6.6'] }
+      ] }
   ];
   /* a review level has the items of the levels it reviews */
   W.forEach(function (w) { w.levels.forEach(function (lv) { lv.world = w.id; if (lv.review) { lv.items = []; lv.from.forEach(function (f) { w.levels.filter(function (x) { return x.id === f; })[0].items.forEach(function (i) { if (lv.items.indexOf(i) < 0) lv.items.push(i); }); }); lv.step = 'review'; } }); });
@@ -269,11 +294,12 @@
     'LK.KRI.L01.08.a', 'LK.KRI.L01.07.c', 'LK.KRI.L01.08.b', 'LK.KRI.L02.04.a',
     'LK.KRI.L02.02.a', 'LK.KRI.L02.02.b', 'LK.KRI.L02.03.a', 'LK.KRI.L02.03.b', 'LK.KRI.L02.05.a', 'LK.KRI.L02.06.a',
     'LK.KRI.L03.02.a', 'LK.KRI.L03.03.a', 'LK.KRI.L03.04.a', 'LK.KRI.L03.05.a', 'LK.KRI.L03.06.a',
-    'LK.KRI.L03.07.a', 'LK.KRI.L03.08.a', 'LK.KRI.L03.09.a', 'LK.KRI.L03.10.a'];
+    'LK.KRI.L03.07.a', 'LK.KRI.L03.08.a', 'LK.KRI.L03.09.a', 'LK.KRI.L03.10.a',
+    'LK.CHU.L02.02', 'LK.CHU.L02.03', 'LK.CHU.L02.04', 'LK.CHU.L03.01', 'LK.CHU.L03.02', 'LK.CHU.L03.07'];
 
   /* ---- the rebbe's recordings: which worlds have every clip they need. Until a world is true, real boys see "Coming soon"
      there and TEST- boys play it silent (PART 5). Set a world to true only in the pull request that adds all its clips to art/sounds. */
-  var CLIPS_READY = { W1: false, W2: false, W3: false, W4: false, W5: false };
+  var CLIPS_READY = { W1: false, W2: false, W3: false, W4: false, W5: false, W6: false };
   /* the game's pictures in art/pics (order 1, 2026-11-30). Anything not listed, or not loaded yet, is drawn in code (PART 3.6). */
   var ART = { 'dash-title': 2, 'dash-end': 2, 'dash-map': 2, 'dash-card': 1, 'dash-gate': 1, 'dash-gate-gold': 1,
     'dash-w1-sky': 2, 'dash-w1-far': 2, 'dash-w1-mid': 2, 'dash-w1-near': 2, 'dash-w2-sky': 2, 'dash-w2-far': 2, 'dash-w2-mid': 2, 'dash-w2-near': 2,
@@ -309,7 +335,7 @@
   var TRAILS = [{ id: 'gold', name: 'Gold sparks', at: 0 }, { id: 'stars', name: 'Starlight', at: 40 }, { id: 'sky', name: 'Sky blue', at: 120 },
     { id: 'comet', name: 'Comet', at: 250 }, { id: 'crown', name: 'Crown of light', at: 450 }];
   /* the rest of the journey to the camp (shown on the map; built one world at a time, only from rebbe-checked content) */
-  var COMING = [{ id: 'W5', name: 'Siddur Springs', goal: 'Read real tefillah phrases smoothly.' }, { id: 'W6', name: 'Chumash Camp', goal: 'Read Chumash words and know what they mean.' }];
+  var COMING = [];   /* all six worlds are built; a later world goes here first */
   var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, twinsCaution: TWINS_CAUTION, looks: LOOKS, spot: SPOT,
     clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS, props: PROPS, sheets: SHEETS, boxes: BOXES, trails: TRAILS, coming: COMING };
   /* are a and b sound-twins? (same Litvish sound, or a pair named above) */

@@ -60,8 +60,9 @@ module.exports = function () {
   for (let s = 1; s <= 24; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, s % 5 === 0 ? ['LK.KRI.L01.05.c'] : s % 7 === 0 ? ['LK.KRI.L01.08.a'] : null);
   for (let s = 25; s <= 32; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L02.04.a']);   /* World 3: boys who know all the nekudos, placed at Blending Bridge */
   for (let s = 33; s <= 40; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L02.06.a']);   /* World 4: boys who can blend words, placed at Tricky Dunes */
+  for (let s = 49; s <= 54; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L03.10.a']);   /* World 6: boys who read tefillah phrases, placed at Chumash Camp */
   for (let s = 41; s <= 48; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L03.06.a']);   /* World 5: boys who read tricky spots, placed at Siddur Springs */
-  if (unfair) bad(unfair + ' of ' + gates + ' gates were unfair (sound-twins together, a repeat, or not exactly one right answer)'); else oks.push('Midbar Dash: ' + gates + ' gates by 48 made-up boys (strong, struggling, Focus Mode, placed in Worlds 2 to 5): no two sound-twins ever share a gate, one right answer each');
+  if (unfair) bad(unfair + ' of ' + gates + ' gates were unfair (sound-twins together, a repeat, or not exactly one right answer)'); else oks.push('Midbar Dash: ' + gates + ' gates by 54 made-up boys (strong, struggling, Focus Mode, placed in Worlds 2 to 6): no two sound-twins ever share a gate, one right answer each');
   if (notMet) bad(notMet + ' gates tested an item he had not met'); if (notErrorless) bad(notErrorless + ' new items had a first gate that was not errorless'); if (tooNew) bad(tooNew + ' runs brought more than 3 new items');
   if (triple) bad(triple + ' times the same gate kind came 3 times in a row'); if (three) bad(three + ' times a boy missed the same item 3 times in a row'); if (hintMiss) bad(hintMiss + ' times 2 misses were not followed by a hint (glow)'); if (reteachMiss) bad(reteachMiss + ' re-teaches came without 2 misses first');
   if (!reteaches) bad('no re-teach ever happened after 2 misses'); if (focusBad) bad('Focus Mode: a gate without exactly 2 choices or a Gold Rush (' + focusBad + ')');
@@ -93,11 +94,11 @@ module.exports = function () {
   { const P = LE.load({ v: 1, lt: 75, bs: { 'W1.1': 9, 'NOPE': 4 }, tr: 'stars' });
     if (P.lt !== 75 || P.bs['W1.1'] !== 9 || P.bs.NOPE || P.tr !== 'stars') bad('light, best streaks or trail are not kept on his record');
     const tr = D.trails || []; if (!tr.length || tr[0].at !== 0 || tr.some((t, i) => i && t.at <= tr[i - 1].at)) bad('trails must open at rising light, the first at 0');
-    if (!(D.coming || []).length) bad('the map must show the rest of the journey (Worlds 4-6)');
+    if (D.worlds.length + (D.coming || []).length < 6) bad('the map must show the whole journey (6 worlds)');
     D.worlds.forEach(w => { if (!w.story || !w.story.length) bad(w.id + ' has no story lines'); (w.story || []).forEach(l => { if (words(l) > 12) bad(w.id + ' story line is ' + words(l) + ' words'); }); if (!w.levels.some(l => l.boss)) bad(w.id + ' has no Great Gate (boss) level'); });
     { const Pb = LE.fresh(); const lb = D.worlds[0].levels.find(l => l.boss); lb.items.forEach(i => { Pb.it[i] = [3, 0, 1, 0, 1]; }); const pb = LE.plan(Pb, lb.id, T0, { R: LE.rng(4) }), pf = LE.plan(Pb, lb.id, T0, { R: LE.rng(4), focus: true });
       if (pb.queue.filter(q => q.phase === 'boss').length !== 7 || pf.queue.some(q => q.phase === 'boss' || q.phase === 'gold')) bad('the Great Gate must be 7 seals, and never in Calm run'); }
-    if ((D.coming || []).length) oks.push('Midbar Dash fun layer: light and best streaks saved, ' + tr.length + ' trails to open, ' + D.coming.length + ' more worlds shown on the map'); }
+    oks.push('Midbar Dash fun layer: light and best streaks saved, ' + tr.length + ' trails to open, ' + D.worlds.length + ' worlds built, ' + (D.coming || []).length + ' coming'); }
   /* the recordings tool (tools/midbar-dash-clips.js): it reads every part of the list, every clip the worlds need is in the list, and it cuts a take
      with long names (a dip inside a word) and quiet gaps into exactly the right pieces (made-up sound, no ffmpeg needed) */
   try { const MC = fresh(path.join(ROOT, 'tools', 'midbar-dash-clips.js')), P = MC.parts(), all = [].concat(...Object.values(P)), names = new Set(all.map(x => x.file));

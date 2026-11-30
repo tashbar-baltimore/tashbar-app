@@ -30,6 +30,17 @@ The boy picks his runner from **the Midbar Zoomers** (Yehuda, Ari, Mendel, Tzvi;
 - **World 2, Nekudos Canyon** (`LK.KRI.L01.06`–`L02.04`): 9 levels + 3 review levels, in the app's own teaching order (Kometz, Patach, Tzeirei, Segol, Sheva, Cholam, Chirik, Kubutz and Shuruk, the Chatafim).
 - Worlds 3–6 follow, one pull request each, on the same engine.
 
+## The six worlds (all built in part 2; every word from the app's own live lessons, generated, never retyped)
+| World | Levels | From | Gates |
+|---|---|---|---|
+| 1 · Aleph-Beis Oasis | 11 + 3 reviews | LK.KRI.L01.01–L01.05 | hear, look-alikes, read and name |
+| 2 · Nekudos Canyon | 9 + 3 reviews | LK.KRI.L01.06–L02.04 | + build a syllable |
+| 3 · Blending Bridge | 6 + 2 reviews | LK.KRI.L02.02–L02.06 (56 words) | + build a word beat by beat (only the lessons' own pieces) |
+| 4 · Tricky Dunes | 5 + 2 reviews | LK.KRI.L03.02–L03.06 | rule gates (the lessons' own sorts), word sounds |
+| 5 · Siddur Springs | 4 + 2 reviews | LK.KRI.L03.07–L03.10 (safe forms ה׳, אֱלֹקֵֽינוּ) | rule gates, meaning gates, siddur order |
+| 6 · Chumash Camp | 6 + 2 reviews | LK.CHU.L02.02–L03.07 | meaning gates, rule gates; the Gold Shoresh Gate |
+Each world's last review is its Great Gate. Choices for words and phrases come from his own level first, then his own world. Worlds 5 and 6 need no recordings.
+
 ## Gate kinds now (part 2: every gate is real reading; no gate matches a shape to the same shape)
 - **Hear → pick:** he hears the rebbe say it; three lanes show three written choices. Sound-twins never sit together (`data.js`, checked by the test over thousands of gates).
 - **Look-alikes:** he HEARS it (the gate shows no symbol) and must find it beside its look-alikes (בּ/כּ, ד/ר, סֻכָּה/סֻכָה). After a miss the difference glows and is named in 12 words or fewer.

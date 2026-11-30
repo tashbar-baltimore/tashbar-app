@@ -56,42 +56,42 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨ו⁩ | Vav | v | Vav is a plain stick: v. | ⁨ז⁩ ⁨ן⁩ | ⁨בּ⁩ ⁨ז⁩ ⁨ח⁩ ⁨ט⁩ ⁨ד⁩ ⁨ג⁩ ⁨י⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
-| ⁨ז⁩ | Zayin | z | Zayin wears a crown: z. | ⁨ו⁩ ⁨ן⁩ | ⁨בּ⁩ ⁨ו⁩ ⁨ח⁩ ⁨ט⁩ ⁨ד⁩ ⁨ג⁩ ⁨י⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
-| ⁨ח⁩ | Ches | ch | Ches: both legs touch the roof. It says ch. | ⁨ה⁩ ⁨תּ⁩ | ⁨בּ⁩ ⁨ה⁩ ⁨ז⁩ ⁨ו⁩ ⁨ד⁩ ⁨י⁩ ⁨ג⁩ ⁨ט⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
-| ⁨ט⁩ | Tes | t | Tes is a basket, open on top: t. | ⁨מ⁩ | ⁨ז⁩ ⁨בּ⁩ ⁨ד⁩ ⁨ח⁩ ⁨ו⁩ ⁨ג⁩ ⁨י⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
-| ⁨י⁩ | Yud | y | Yud is tiny and floats up high: y. |  | ⁨ז⁩ ⁨בּ⁩ ⁨ד⁩ ⁨ח⁩ ⁨ו⁩ ⁨ג⁩ ⁨ט⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
+| ⁨ו⁩ | Vav | v | Vav is a plain stick: v. | ⁨ז⁩ ⁨ן⁩ | ⁨ח⁩ ⁨ז⁩ ⁨ג⁩ ⁨בּ⁩ ⁨י⁩ ⁨ה⁩ ⁨ט⁩ ⁨א⁩ ⁨ד⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
+| ⁨ז⁩ | Zayin | z | Zayin wears a crown: z. | ⁨ו⁩ ⁨ן⁩ | ⁨ח⁩ ⁨ו⁩ ⁨ג⁩ ⁨בּ⁩ ⁨י⁩ ⁨ה⁩ ⁨ט⁩ ⁨א⁩ ⁨ד⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
+| ⁨ח⁩ | Ches | ch | Ches: both legs touch the roof. It says ch. | ⁨ה⁩ ⁨תּ⁩ | ⁨ז⁩ ⁨ה⁩ ⁨ג⁩ ⁨בּ⁩ ⁨י⁩ ⁨ט⁩ ⁨א⁩ ⁨ד⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
+| ⁨ט⁩ | Tes | t | Tes is a basket, open on top: t. | ⁨מ⁩ | ⁨ג⁩ ⁨ז⁩ ⁨י⁩ ⁨ד⁩ ⁨בּ⁩ ⁨ח⁩ ⁨ה⁩ ⁨א⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
+| ⁨י⁩ | Yud | y | Yud is tiny and floats up high: y. |  | ⁨ג⁩ ⁨ז⁩ ⁨ט⁩ ⁨ד⁩ ⁨בּ⁩ ⁨ח⁩ ⁨ה⁩ ⁨א⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
 
 ### W1.3 · Kaf to Mem (`LK.KRI.L01.02.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨כּ⁩ | Kaf | k | Kaf is a round cup with a dot: k. | ⁨בּ⁩ ⁨כ⁩ | ⁨ח⁩ ⁨בּ⁩ ⁨ט⁩ ⁨י⁩ ⁨ה⁩ ⁨ג⁩ ⁨מ⁩ ⁨ל⁩ ⁨ז⁩ ⁨ד⁩ ⁨ו⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
-| ⁨ל⁩ | Lamed | l | Lamed is the tallest letter: l. |  | ⁨ד⁩ ⁨ח⁩ ⁨ט⁩ ⁨ג⁩ ⁨ו⁩ ⁨י⁩ ⁨כּ⁩ ⁨ה⁩ ⁨בּ⁩ ⁨מ⁩ ⁨ז⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
-| ⁨מ⁩ | Mem | m | Mem has a little gap at the bottom: m. | ⁨ט⁩ | ⁨ח⁩ ⁨ט⁩ ⁨ג⁩ ⁨י⁩ ⁨ה⁩ ⁨ל⁩ ⁨כּ⁩ ⁨ז⁩ ⁨ד⁩ ⁨בּ⁩ ⁨ו⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
+| ⁨כּ⁩ | Kaf | k | Kaf is a round cup with a dot: k. | ⁨בּ⁩ ⁨כ⁩ | ⁨ו⁩ ⁨בּ⁩ ⁨ז⁩ ⁨ח⁩ ⁨ג⁩ ⁨א⁩ ⁨י⁩ ⁨ט⁩ ⁨ה⁩ ⁨מ⁩ ⁨ד⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
+| ⁨ל⁩ | Lamed | l | Lamed is the tallest letter: l. |  | ⁨בּ⁩ ⁨ו⁩ ⁨ז⁩ ⁨א⁩ ⁨ד⁩ ⁨ח⁩ ⁨ט⁩ ⁨ג⁩ ⁨מ⁩ ⁨י⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
+| ⁨מ⁩ | Mem | m | Mem has a little gap at the bottom: m. | ⁨ט⁩ | ⁨ו⁩ ⁨ט⁩ ⁨ז⁩ ⁨ח⁩ ⁨ג⁩ ⁨א⁩ ⁨י⁩ ⁨בּ⁩ ⁨ה⁩ ⁨ל⁩ ⁨ד⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
 
 ### W1.4 · Nun to Pei (`LK.KRI.L01.02.b`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨נ⁩ | Nun | n | Nun sits flat: n. | ⁨ג⁩ | ⁨ג⁩ ⁨ל⁩ ⁨מ⁩ ⁨ח⁩ ⁨ו⁩ ⁨ה⁩ ⁨פּ⁩ ⁨ז⁩ ⁨ס⁩ ⁨ע⁩ ⁨ט⁩ ⁨בּ⁩ ⁨ד⁩ ⁨כּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
-| ⁨ס⁩ | Samech | s | Samech is round and closed: s. | ⁨ם⁩ | ⁨ל⁩ ⁨ו⁩ ⁨ד⁩ ⁨מ⁩ ⁨ע⁩ ⁨ח⁩ ⁨ג⁩ ⁨פּ⁩ ⁨ה⁩ ⁨י⁩ ⁨ז⁩ ⁨נ⁩ ⁨ט⁩ ⁨בּ⁩ ⁨כּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
-| ⁨ע⁩ | Ayin | quiet | Ayin is quiet, like Aleph. | ⁨צ⁩ | ⁨ל⁩ ⁨ו⁩ ⁨ד⁩ ⁨מ⁩ ⁨ס⁩ ⁨ח⁩ ⁨ג⁩ ⁨פּ⁩ ⁨ה⁩ ⁨י⁩ ⁨ז⁩ ⁨נ⁩ ⁨ט⁩ ⁨בּ⁩ ⁨כּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
-| ⁨פּ⁩ | Pei | p | Pei has a dot in its mouth: p. | ⁨פ⁩ | ⁨ל⁩ ⁨ו⁩ ⁨ד⁩ ⁨מ⁩ ⁨ס⁩ ⁨ח⁩ ⁨ג⁩ ⁨ע⁩ ⁨ה⁩ ⁨י⁩ ⁨ז⁩ ⁨נ⁩ ⁨ט⁩ ⁨בּ⁩ ⁨כּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
+| ⁨נ⁩ | Nun | n | Nun sits flat: n. | ⁨ג⁩ | ⁨ג⁩ ⁨ט⁩ ⁨י⁩ ⁨ה⁩ ⁨בּ⁩ ⁨מ⁩ ⁨ד⁩ ⁨כּ⁩ ⁨ל⁩ ⁨ו⁩ ⁨ע⁩ ⁨א⁩ ⁨ח⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
+| ⁨ס⁩ | Samech | s | Samech is round and closed: s. | ⁨ם⁩ | ⁨ט⁩ ⁨ג⁩ ⁨א⁩ ⁨י⁩ ⁨ל⁩ ⁨ה⁩ ⁨פּ⁩ ⁨מ⁩ ⁨בּ⁩ ⁨ז⁩ ⁨ד⁩ ⁨כּ⁩ ⁨ו⁩ ⁨ע⁩ ⁨ח⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
+| ⁨ע⁩ | Ayin | quiet | Ayin is quiet, like Aleph. | ⁨צ⁩ | ⁨ט⁩ ⁨ג⁩ ⁨ד⁩ ⁨י⁩ ⁨ל⁩ ⁨ה⁩ ⁨פּ⁩ ⁨מ⁩ ⁨בּ⁩ ⁨ז⁩ ⁨כּ⁩ ⁨ו⁩ ⁨ס⁩ ⁨ח⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
+| ⁨פּ⁩ | Pei | p | Pei has a dot in its mouth: p. | ⁨פ⁩ | ⁨ט⁩ ⁨ג⁩ ⁨א⁩ ⁨י⁩ ⁨ל⁩ ⁨ה⁩ ⁨ע⁩ ⁨מ⁩ ⁨בּ⁩ ⁨ז⁩ ⁨ד⁩ ⁨כּ⁩ ⁨ו⁩ ⁨ס⁩ ⁨ח⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
 
 ### W1.5 · Tzadi to Reish (`LK.KRI.L01.02.c`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨צ⁩ | Tzadi | tz | Tzadi has a little arm and a flat floor: tz. | ⁨ע⁩ | ⁨ח⁩ ⁨ע⁩ ⁨בּ⁩ ⁨ט⁩ ⁨ד⁩ ⁨כּ⁩ ⁨ל⁩ ⁨ס⁩ ⁨פּ⁩ ⁨מ⁩ ⁨ז⁩ ⁨ק⁩ ⁨י⁩ ⁨ר⁩ ⁨ו⁩ ⁨נ⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
-| ⁨ק⁩ | Kuf | k | Kuf’s leg dips below the line: k. |  | ⁨ל⁩ ⁨ח⁩ ⁨בּ⁩ ⁨ו⁩ ⁨פּ⁩ ⁨ט⁩ ⁨ר⁩ ⁨ד⁩ ⁨י⁩ ⁨ז⁩ ⁨נ⁩ ⁨ס⁩ ⁨מ⁩ ⁨ה⁩ ⁨צ⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
-| ⁨ר⁩ | Reish | r | Reish is round on top: r. | ⁨ד⁩ ⁨ך⁩ | ⁨ח⁩ ⁨ד⁩ ⁨בּ⁩ ⁨ט⁩ ⁨ק⁩ ⁨כּ⁩ ⁨ל⁩ ⁨ס⁩ ⁨פּ⁩ ⁨מ⁩ ⁨ז⁩ ⁨צ⁩ ⁨י⁩ ⁨ו⁩ ⁨נ⁩ ⁨ה⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
+| ⁨צ⁩ | Tzadi | tz | Tzadi has a little arm and a flat floor: tz. | ⁨ע⁩ | ⁨ו⁩ ⁨ע⁩ ⁨ר⁩ ⁨ז⁩ ⁨בּ⁩ ⁨ט⁩ ⁨י⁩ ⁨מ⁩ ⁨ס⁩ ⁨כּ⁩ ⁨ה⁩ ⁨ח⁩ ⁨ד⁩ ⁨פּ⁩ ⁨ל⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
+| ⁨ק⁩ | Kuf | k | Kuf’s leg dips below the line: k. |  | ⁨י⁩ ⁨ו⁩ ⁨ר⁩ ⁨ד⁩ ⁨ס⁩ ⁨ז⁩ ⁨פּ⁩ ⁨בּ⁩ ⁨ח⁩ ⁨ט⁩ ⁨ה⁩ ⁨מ⁩ ⁨ל⁩ ⁨ג⁩ ⁨ע⁩ ⁨א⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
+| ⁨ר⁩ | Reish | r | Reish is round on top: r. | ⁨ד⁩ ⁨ך⁩ | ⁨ו⁩ ⁨ד⁩ ⁨ק⁩ ⁨ז⁩ ⁨בּ⁩ ⁨ט⁩ ⁨י⁩ ⁨מ⁩ ⁨ס⁩ ⁨כּ⁩ ⁨ה⁩ ⁨ע⁩ ⁨ח⁩ ⁨פּ⁩ ⁨ל⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
 
 ### W1.6 · Shin and Tav (`LK.KRI.L01.02.d`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨שׁ⁩ | Shin | sh | Three heads, dot on the right: sh. | ⁨שׂ⁩ | ⁨ו⁩ ⁨ס⁩ ⁨צ⁩ ⁨ג⁩ ⁨פּ⁩ ⁨י⁩ ⁨תּ⁩ ⁨ד⁩ ⁨ז⁩ ⁨נ⁩ ⁨ה⁩ ⁨ק⁩ ⁨בּ⁩ ⁨ט⁩ ⁨מ⁩ ⁨ר⁩ ⁨ח⁩ ⁨כּ⁩ ⁨ע⁩ ⁨ל⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.d |
+| ⁨שׁ⁩ | Shin | sh | Three heads, dot on the right: sh. | ⁨שׂ⁩ | ⁨ה⁩ ⁨נ⁩ ⁨פּ⁩ ⁨בּ⁩ ⁨ע⁩ ⁨ח⁩ ⁨ר⁩ ⁨ט⁩ ⁨ג⁩ ⁨ו⁩ ⁨מ⁩ ⁨ד⁩ ⁨צ⁩ ⁨א⁩ ⁨ל⁩ ⁨ק⁩ ⁨ז⁩ ⁨י⁩ ⁨ס⁩ ⁨כּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.d |
 | ⁨תּ⁩ | Tav | t | Tav has a foot. Dot inside: t. | ⁨ה⁩ ⁨ח⁩ ⁨ת⁩ | ⁨ה⁩ ⁨ח⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.d |
 
 ### W1.7 · The final letters (`LK.KRI.L01.03.a`)
@@ -99,45 +99,45 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
 | ⁨ך⁩ | Final Chaf | ch | Final Chaf stretches its back down below the line: ch. | ⁨ד⁩ ⁨ר⁩ | ⁨ד⁩ ⁨ר⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
-| ⁨ם⁩ | Final Mem | m | Final Mem is a closed square box. | ⁨ס⁩ | ⁨ן⁩ ⁨ס⁩ ⁨תּ⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨ט⁩ ⁨ך⁩ ⁨פּ⁩ ⁨ק⁩ ⁨שׁ⁩ ⁨ד⁩ ⁨ל⁩ ⁨נ⁩ ⁨ג⁩ ⁨ו⁩ ⁨ר⁩ ⁨י⁩ ⁨ץ⁩ ⁨ע⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
+| ⁨ם⁩ | Final Mem | m | Final Mem is a closed square box. | ⁨ס⁩ | ⁨ר⁩ ⁨ס⁩ ⁨צ⁩ ⁨ג⁩ ⁨שׁ⁩ ⁨ד⁩ ⁨ה⁩ ⁨ק⁩ ⁨פּ⁩ ⁨ע⁩ ⁨ץ⁩ ⁨ח⁩ ⁨י⁩ ⁨תּ⁩ ⁨ף⁩ ⁨בּ⁩ ⁨ו⁩ ⁨ל⁩ ⁨ן⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
 | ⁨ן⁩ | Final Nun | n | Final Nun drops below the line. Vav stays up. | ⁨ו⁩ ⁨ז⁩ | ⁨ו⁩ ⁨ז⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
-| ⁨ף⁩ | Final Fei | f | Final Fei keeps its tongue and drops down. |  | ⁨ח⁩ ⁨ם⁩ ⁨תּ⁩ ⁨צ⁩ ⁨ז⁩ ⁨ס⁩ ⁨ן⁩ ⁨ט⁩ ⁨י⁩ ⁨נ⁩ ⁨ך⁩ ⁨פּ⁩ ⁨ק⁩ ⁨שׁ⁩ ⁨ר⁩ ⁨ד⁩ ⁨ו⁩ ⁨בּ⁩ ⁨מ⁩ ⁨ל⁩ ⁨כּ⁩ ⁨ץ⁩ ⁨ג⁩ ⁨ה⁩ ⁨ע⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
-| ⁨ץ⁩ | Final Tzadi | tz | Final Tzadi keeps its arm and drops down. |  | ⁨ח⁩ ⁨ם⁩ ⁨תּ⁩ ⁨ז⁩ ⁨ס⁩ ⁨ן⁩ ⁨ט⁩ ⁨י⁩ ⁨נ⁩ ⁨ך⁩ ⁨פּ⁩ ⁨ק⁩ ⁨שׁ⁩ ⁨ר⁩ ⁨ד⁩ ⁨ו⁩ ⁨בּ⁩ ⁨מ⁩ ⁨ל⁩ ⁨כּ⁩ ⁨ף⁩ ⁨ג⁩ ⁨ה⁩ ⁨ע⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
+| ⁨ף⁩ | Final Fei | f | Final Fei keeps its tongue and drops down. |  | ⁨ד⁩ ⁨ר⁩ ⁨צ⁩ ⁨נ⁩ ⁨ג⁩ ⁨כּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ו⁩ ⁨י⁩ ⁨ק⁩ ⁨מ⁩ ⁨ס⁩ ⁨פּ⁩ ⁨ע⁩ ⁨ץ⁩ ⁨בּ⁩ ⁨ם⁩ ⁨ט⁩ ⁨ח⁩ ⁨ז⁩ ⁨תּ⁩ ⁨ן⁩ ⁨א⁩ ⁨ל⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
+| ⁨ץ⁩ | Final Tzadi | tz | Final Tzadi keeps its arm and drops down. |  | ⁨ד⁩ ⁨ר⁩ ⁨נ⁩ ⁨ג⁩ ⁨כּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ו⁩ ⁨י⁩ ⁨ק⁩ ⁨מ⁩ ⁨ס⁩ ⁨פּ⁩ ⁨ע⁩ ⁨ף⁩ ⁨בּ⁩ ⁨ם⁩ ⁨ט⁩ ⁨ח⁩ ⁨ז⁩ ⁨תּ⁩ ⁨ן⁩ ⁨א⁩ ⁨ל⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
 
 ### W1.8 · Look-alikes (`LK.KRI.L01.04.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨בּ⁩ | Beis | b | Beis has a dot inside and a corner: b. | ⁨כּ⁩ ⁨ב⁩ | ⁨ן⁩ ⁨כּ⁩ ⁨ך⁩ ⁨ח⁩ ⁨ף⁩ ⁨ט⁩ ⁨י⁩ ⁨ם⁩ ⁨צ⁩ ⁨ר⁩ ⁨תּ⁩ ⁨ה⁩ ⁨מ⁩ ⁨ס⁩ ⁨ד⁩ ⁨ז⁩ ⁨שׁ⁩ ⁨ץ⁩ ⁨פּ⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
-| ⁨כּ⁩ | Kaf | k | Kaf is a round cup with a dot: k. | ⁨בּ⁩ ⁨כ⁩ | ⁨ן⁩ ⁨בּ⁩ ⁨ך⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨ט⁩ ⁨ם⁩ ⁨צ⁩ ⁨ר⁩ ⁨תּ⁩ ⁨ד⁩ ⁨מ⁩ ⁨ס⁩ ⁨ג⁩ ⁨ו⁩ ⁨שׁ⁩ ⁨י⁩ ⁨ץ⁩ ⁨פּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
+| ⁨בּ⁩ | Beis | b | Beis has a dot inside and a corner: b. | ⁨כּ⁩ ⁨ב⁩ | ⁨ן⁩ ⁨כּ⁩ ⁨תּ⁩ ⁨ט⁩ ⁨ף⁩ ⁨מ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ו⁩ ⁨ע⁩ ⁨ר⁩ ⁨ה⁩ ⁨ח⁩ ⁨נ⁩ ⁨ץ⁩ ⁨א⁩ ⁨ד⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
+| ⁨כּ⁩ | Kaf | k | Kaf is a round cup with a dot: k. | ⁨בּ⁩ ⁨כ⁩ | ⁨ן⁩ ⁨בּ⁩ ⁨תּ⁩ ⁨ח⁩ ⁨ף⁩ ⁨ט⁩ ⁨מ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ע⁩ ⁨ר⁩ ⁨ד⁩ ⁨ז⁩ ⁨נ⁩ ⁨ץ⁩ ⁨א⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
 | ⁨ד⁩ | Daled | d | Daled has a roof and one leg: d. | ⁨ר⁩ ⁨ך⁩ | ⁨ר⁩ ⁨ך⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
 | ⁨ר⁩ | Reish | r | Reish is round on top: r. | ⁨ד⁩ ⁨ך⁩ | ⁨ד⁩ ⁨ך⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
 | ⁨ה⁩ | Hei | h | Hei has a roof and two legs: h. | ⁨ח⁩ ⁨תּ⁩ | ⁨ח⁩ ⁨תּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
 | ⁨ח⁩ | Ches | ch | Ches: both legs touch the roof. It says ch. | ⁨ה⁩ ⁨תּ⁩ | ⁨ה⁩ ⁨תּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
 | ⁨ו⁩ | Vav | v | Vav is a plain stick: v. | ⁨ז⁩ ⁨ן⁩ | ⁨ז⁩ ⁨ן⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
 | ⁨ז⁩ | Zayin | z | Zayin wears a crown: z. | ⁨ו⁩ ⁨ן⁩ | ⁨ו⁩ ⁨ן⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
-| ⁨ס⁩ | Samech | s | Samech is round and closed: s. | ⁨ם⁩ | ⁨ן⁩ ⁨ם⁩ ⁨ך⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨ט⁩ ⁨נ⁩ ⁨צ⁩ ⁨ר⁩ ⁨תּ⁩ ⁨ד⁩ ⁨ץ⁩ ⁨ל⁩ ⁨ג⁩ ⁨ו⁩ ⁨שׁ⁩ ⁨י⁩ ⁨פּ⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
-| ⁨ם⁩ | Final Mem | m | Final Mem is a closed square box. | ⁨ס⁩ | ⁨ן⁩ ⁨ס⁩ ⁨תּ⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨ט⁩ ⁨ך⁩ ⁨פּ⁩ ⁨ק⁩ ⁨שׁ⁩ ⁨ד⁩ ⁨ל⁩ ⁨נ⁩ ⁨ג⁩ ⁨ו⁩ ⁨ר⁩ ⁨י⁩ ⁨ץ⁩ ⁨ע⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
-| ⁨ג⁩ | Gimmel | g | Gimmel kicks a foot: g. | ⁨נ⁩ | ⁨ט⁩ ⁨נ⁩ ⁨ך⁩ ⁨ח⁩ ⁨ף⁩ ⁨י⁩ ⁨ם⁩ ⁨צ⁩ ⁨ר⁩ ⁨תּ⁩ ⁨ה⁩ ⁨מ⁩ ⁨ס⁩ ⁨ד⁩ ⁨ז⁩ ⁨שׁ⁩ ⁨כּ⁩ ⁨ץ⁩ ⁨פּ⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
-| ⁨נ⁩ | Nun | n | Nun sits flat: n. | ⁨ג⁩ | ⁨ח⁩ ⁨ג⁩ ⁨ך⁩ ⁨ז⁩ ⁨ף⁩ ⁨ט⁩ ⁨ם⁩ ⁨צ⁩ ⁨ר⁩ ⁨תּ⁩ ⁨ד⁩ ⁨ל⁩ ⁨ס⁩ ⁨ע⁩ ⁨ו⁩ ⁨שׁ⁩ ⁨י⁩ ⁨ץ⁩ ⁨פּ⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
-| ⁨ט⁩ | Tes | t | Tes is a basket, open on top: t. | ⁨מ⁩ | ⁨ן⁩ ⁨מ⁩ ⁨ך⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨י⁩ ⁨ס⁩ ⁨צ⁩ ⁨ר⁩ ⁨ד⁩ ⁨נ⁩ ⁨ל⁩ ⁨ג⁩ ⁨ו⁩ ⁨שׁ⁩ ⁨כּ⁩ ⁨ץ⁩ ⁨פּ⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
-| ⁨מ⁩ | Mem | m | Mem has a little gap at the bottom: m. | ⁨ט⁩ | ⁨ן⁩ ⁨ט⁩ ⁨ך⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨י⁩ ⁨ס⁩ ⁨צ⁩ ⁨ר⁩ ⁨ד⁩ ⁨בּ⁩ ⁨נ⁩ ⁨ל⁩ ⁨ג⁩ ⁨ו⁩ ⁨ה⁩ ⁨שׁ⁩ ⁨ע⁩ ⁨ץ⁩ ⁨פּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
-| ⁨ע⁩ | Ayin | quiet | Ayin is quiet, like Aleph. | ⁨צ⁩ | ⁨ן⁩ ⁨צ⁩ ⁨ך⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨ט⁩ ⁨ם⁩ ⁨ר⁩ ⁨שׁ⁩ ⁨תּ⁩ ⁨ד⁩ ⁨ל⁩ ⁨נ⁩ ⁨ג⁩ ⁨ו⁩ ⁨י⁩ ⁨פּ⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
-| ⁨צ⁩ | Tzadi | tz | Tzadi has a little arm and a flat floor: tz. | ⁨ע⁩ | ⁨ן⁩ ⁨ע⁩ ⁨ך⁩ ⁨ז⁩ ⁨ף⁩ ⁨ח⁩ ⁨ט⁩ ⁨ם⁩ ⁨פּ⁩ ⁨ר⁩ ⁨תּ⁩ ⁨ד⁩ ⁨ל⁩ ⁨נ⁩ ⁨ג⁩ ⁨ו⁩ ⁨שׁ⁩ ⁨י⁩ ⁨ה⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
+| ⁨ס⁩ | Samech | s | Samech is round and closed: s. | ⁨ם⁩ | ⁨ן⁩ ⁨ם⁩ ⁨תּ⁩ ⁨ח⁩ ⁨ף⁩ ⁨ט⁩ ⁨כּ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ע⁩ ⁨ר⁩ ⁨ד⁩ ⁨ז⁩ ⁨ק⁩ ⁨ץ⁩ ⁨א⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
+| ⁨ם⁩ | Final Mem | m | Final Mem is a closed square box. | ⁨ס⁩ | ⁨ן⁩ ⁨ס⁩ ⁨תּ⁩ ⁨ח⁩ ⁨ף⁩ ⁨ט⁩ ⁨כּ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨נ⁩ ⁨צ⁩ ⁨ד⁩ ⁨ז⁩ ⁨ק⁩ ⁨ץ⁩ ⁨א⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.03.a |
+| ⁨ג⁩ | Gimmel | g | Gimmel kicks a foot: g. | ⁨נ⁩ | ⁨כּ⁩ ⁨נ⁩ ⁨תּ⁩ ⁨ט⁩ ⁨ף⁩ ⁨מ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ו⁩ ⁨ע⁩ ⁨ר⁩ ⁨ה⁩ ⁨ח⁩ ⁨ק⁩ ⁨ץ⁩ ⁨א⁩ ⁨ד⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.a |
+| ⁨נ⁩ | Nun | n | Nun sits flat: n. | ⁨ג⁩ | ⁨ט⁩ ⁨ג⁩ ⁨תּ⁩ ⁨ח⁩ ⁨ף⁩ ⁨כּ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ע⁩ ⁨ר⁩ ⁨ד⁩ ⁨ז⁩ ⁨ק⁩ ⁨מ⁩ ⁨ץ⁩ ⁨א⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
+| ⁨ט⁩ | Tes | t | Tes is a basket, open on top: t. | ⁨מ⁩ | ⁨ן⁩ ⁨מ⁩ ⁨כּ⁩ ⁨ח⁩ ⁨ף⁩ ⁨נ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ג⁩ ⁨ע⁩ ⁨ר⁩ ⁨ד⁩ ⁨ז⁩ ⁨ו⁩ ⁨ק⁩ ⁨צ⁩ ⁨ץ⁩ ⁨א⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.01.b |
+| ⁨מ⁩ | Mem | m | Mem has a little gap at the bottom: m. | ⁨ט⁩ | ⁨ן⁩ ⁨ט⁩ ⁨ח⁩ ⁨ף⁩ ⁨כּ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ע⁩ ⁨ר⁩ ⁨ד⁩ ⁨ז⁩ ⁨ק⁩ ⁨נ⁩ ⁨ץ⁩ ⁨א⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.a |
+| ⁨ע⁩ | Ayin | quiet | Ayin is quiet, like Aleph. | ⁨צ⁩ | ⁨ן⁩ ⁨צ⁩ ⁨תּ⁩ ⁨ח⁩ ⁨ף⁩ ⁨ט⁩ ⁨כּ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ס⁩ ⁨ר⁩ ⁨ד⁩ ⁨ז⁩ ⁨ק⁩ ⁨מ⁩ ⁨ו⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.b |
+| ⁨צ⁩ | Tzadi | tz | Tzadi has a little arm and a flat floor: tz. | ⁨ע⁩ | ⁨ן⁩ ⁨ע⁩ ⁨תּ⁩ ⁨ח⁩ ⁨ף⁩ ⁨ט⁩ ⁨כּ⁩ ⁨ך⁩ ⁨י⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨ה⁩ ⁨ס⁩ ⁨ר⁩ ⁨ד⁩ ⁨ז⁩ ⁨ק⁩ ⁨מ⁩ ⁨ו⁩ ⁨ג⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.02.c |
 
 ### W1.9 · Dot letters: Beis and Kaf (`LK.KRI.L01.05.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨ב⁩ | Veis | v | No dot inside? Veis says v. | ⁨כ⁩ ⁨בּ⁩ | ⁨בּ⁩ ⁨כ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.05.a |
-| ⁨כ⁩ | Chaf | ch | No dot in the round cup? Chaf says ch. | ⁨ב⁩ ⁨כּ⁩ | ⁨כּ⁩ ⁨ב⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.05.a |
+| ⁨ב⁩ | Veis | v | No dot inside? Veis says v. | ⁨כ⁩ ⁨בּ⁩ | ⁨כ⁩ ⁨בּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.05.a |
+| ⁨כ⁩ | Chaf | ch | No dot in the round cup? Chaf says ch. | ⁨ב⁩ ⁨כּ⁩ | ⁨ב⁩ ⁨כּ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.05.a |
 
 ### W1.10 · Dot letters: Pei and Tav (`LK.KRI.L01.05.b`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨פ⁩ | Fei | f | No dot inside the mouth? Fei says f. | ⁨פּ⁩ | ⁨ן⁩ ⁨פּ⁩ ⁨שׁ⁩ ⁨כּ⁩ ⁨ץ⁩ ⁨כ⁩ ⁨תּ⁩ ⁨נ⁩ ⁨ג⁩ ⁨צ⁩ ⁨ך⁩ ⁨בּ⁩ ⁨ב⁩ ⁨ס⁩ ⁨ו⁩ ⁨ק⁩ ⁨ד⁩ ⁨ר⁩ ⁨מ⁩ ⁨ה⁩ ⁨ת⁩ ⁨ט⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.05.b |
-| ⁨ת⁩ | Sav | s | Tav with no dot is Sav: s. | ⁨תּ⁩ | ⁨ן⁩ ⁨תּ⁩ ⁨שׁ⁩ ⁨כּ⁩ ⁨ץ⁩ ⁨כ⁩ ⁨ע⁩ ⁨נ⁩ ⁨ג⁩ ⁨צ⁩ ⁨ך⁩ ⁨בּ⁩ ⁨ב⁩ ⁨ק⁩ ⁨ו⁩ ⁨ד⁩ ⁨ר⁩ ⁨מ⁩ ⁨ה⁩ ⁨ף⁩ ⁨פּ⁩ ⁨פ⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.05.b |
+| ⁨פ⁩ | Fei | f | No dot inside the mouth? Fei says f. | ⁨פּ⁩ | ⁨ם⁩ ⁨פּ⁩ ⁨ר⁩ ⁨י⁩ ⁨נ⁩ ⁨ב⁩ ⁨שׁ⁩ ⁨מ⁩ ⁨בּ⁩ ⁨תּ⁩ ⁨א⁩ ⁨ץ⁩ ⁨ה⁩ ⁨צ⁩ ⁨ג⁩ ⁨ק⁩ ⁨ל⁩ ⁨ד⁩ ⁨ן⁩ ⁨ע⁩ ⁨כ⁩ ⁨ח⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.05.b |
+| ⁨ת⁩ | Sav | s | Tav with no dot is Sav: s. | ⁨תּ⁩ | ⁨ם⁩ ⁨תּ⁩ ⁨ר⁩ ⁨י⁩ ⁨ף⁩ ⁨ב⁩ ⁨שׁ⁩ ⁨מ⁩ ⁨בּ⁩ ⁨פּ⁩ ⁨ק⁩ ⁨א⁩ ⁨ץ⁩ ⁨נ⁩ ⁨ה⁩ ⁨צ⁩ ⁨ג⁩ ⁨ל⁩ ⁨ד⁩ ⁨ן⁩ ⁨ע⁩ ⁨כ⁩ ⁨ח⁩ | src/VoicePro.html LIT; src/OneBiteDataKodesh.html LK.KRI.L01.05.b |
 
 ### W1.11 · Shin and Sin (`LK.KRI.L01.05.c`)
 
@@ -166,37 +166,37 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
 | ⁨אַ⁩ | Patach | ah | Patach is a flat line, with no leg. It says ah. | ⁨אָ⁩ | ⁨אָ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.06.b |
-| ⁨אַ⁩ | Aleph Patach | ah | Aleph is quiet. Patach says ah. |  | ⁨מַ⁩ ⁨גַ⁩ ⁨לַ⁩ ⁨רַ⁩ ⁨בַּ⁩ ⁨שַׁ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
-| ⁨בַּ⁩ | Beis Patach | bah | Beis says b. Patach says ah. Together: bah. |  | ⁨מַ⁩ ⁨גַ⁩ ⁨לַ⁩ ⁨רַ⁩ ⁨אַ⁩ ⁨שַׁ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
-| ⁨מַ⁩ | Mem Patach | mah | Mem says m. Patach says ah. Together: mah. |  | ⁨בַּ⁩ ⁨גַ⁩ ⁨לַ⁩ ⁨רַ⁩ ⁨אַ⁩ ⁨שַׁ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
-| ⁨לַ⁩ | Lamed Patach | lah | Lamed says l. Patach says ah. Together: lah. |  | ⁨בַּ⁩ ⁨גַ⁩ ⁨מַ⁩ ⁨רַ⁩ ⁨אַ⁩ ⁨שַׁ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
-| ⁨גַ⁩ | Gimmel Patach | gah | Gimmel says g. Patach says ah. Together: gah. |  | ⁨בַּ⁩ ⁨לַ⁩ ⁨מַ⁩ ⁨רַ⁩ ⁨אַ⁩ ⁨שַׁ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
-| ⁨רַ⁩ | Reish Patach | rah | Reish says r. Patach says ah. Together: rah. |  | ⁨בַּ⁩ ⁨לַ⁩ ⁨מַ⁩ ⁨גַ⁩ ⁨אַ⁩ ⁨שַׁ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
-| ⁨שַׁ⁩ | Shin Patach | shah | Shin says sh. Patach says ah. Together: shah. |  | ⁨בַּ⁩ ⁨לַ⁩ ⁨מַ⁩ ⁨גַ⁩ ⁨אַ⁩ ⁨רַ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
+| ⁨אַ⁩ | Aleph Patach | ah | Aleph is quiet. Patach says ah. |  | ⁨לַ⁩ ⁨רַ⁩ ⁨גַ⁩ ⁨שַׁ⁩ ⁨מַ⁩ ⁨אָ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
+| ⁨בַּ⁩ | Beis Patach | bah | Beis says b. Patach says ah. Together: bah. |  | ⁨לַ⁩ ⁨רַ⁩ ⁨גַ⁩ ⁨שַׁ⁩ ⁨מַ⁩ ⁨בָּ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
+| ⁨מַ⁩ | Mem Patach | mah | Mem says m. Patach says ah. Together: mah. |  | ⁨לַ⁩ ⁨רַ⁩ ⁨גַ⁩ ⁨שַׁ⁩ ⁨בַּ⁩ ⁨מָ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
+| ⁨לַ⁩ | Lamed Patach | lah | Lamed says l. Patach says ah. Together: lah. |  | ⁨מַ⁩ ⁨רַ⁩ ⁨גַ⁩ ⁨שַׁ⁩ ⁨בַּ⁩ ⁨לָ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
+| ⁨גַ⁩ | Gimmel Patach | gah | Gimmel says g. Patach says ah. Together: gah. |  | ⁨מַ⁩ ⁨רַ⁩ ⁨לַ⁩ ⁨שַׁ⁩ ⁨בַּ⁩ ⁨נָ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
+| ⁨רַ⁩ | Reish Patach | rah | Reish says r. Patach says ah. Together: rah. |  | ⁨מַ⁩ ⁨גַ⁩ ⁨לַ⁩ ⁨שַׁ⁩ ⁨בַּ⁩ ⁨דָ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
+| ⁨שַׁ⁩ | Shin Patach | shah | Shin says sh. Patach says ah. Together: shah. |  | ⁨מַ⁩ ⁨גַ⁩ ⁨לַ⁩ ⁨רַ⁩ ⁨בַּ⁩ ⁨שָׁ⁩ | src/KriyahMore.html LK.KRI.L01.06.b (same letter and nekuda, or the same rule) |
 
 ### W2.3 · Tzeirei (`LK.KRI.L01.07.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
 | ⁨אֵ⁩ | Tzeirei | ay | Two dots side by side, like eyes. Tzeirei says ay. | ⁨אֶ⁩ ⁨אְ⁩ | ⁨אָ⁩ ⁨אַ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.07.a |
-| ⁨אֵ⁩ | Aleph Tzeirei | ay | Aleph is quiet. Tzeirei says ay. |  | ⁨אַ⁩ ⁨נֵ⁩ ⁨בֵּ⁩ ⁨לֵ⁩ ⁨דֵ⁩ ⁨רֵ⁩ ⁨שֵׁ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
-| ⁨בֵּ⁩ | Beis Tzeirei | bay | Beis says b. Tzeirei says ay. Together: bay. |  | ⁨בַּ⁩ ⁨נֵ⁩ ⁨אֵ⁩ ⁨לֵ⁩ ⁨דֵ⁩ ⁨רֵ⁩ ⁨שֵׁ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
-| ⁨דֵ⁩ | Daled Tzeirei | day | Daled says d. Tzeirei says ay. Together: day. |  | ⁨רַ⁩ ⁨נֵ⁩ ⁨אֵ⁩ ⁨לֵ⁩ ⁨בֵּ⁩ ⁨רֵ⁩ ⁨שֵׁ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
-| ⁨לֵ⁩ | Lamed Tzeirei | lay | Lamed says l. Tzeirei says ay. Together: lay. |  | ⁨לַ⁩ ⁨נֵ⁩ ⁨אֵ⁩ ⁨דֵ⁩ ⁨בֵּ⁩ ⁨רֵ⁩ ⁨שֵׁ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
-| ⁨נֵ⁩ | Nun Tzeirei | nay | Nun says n. Tzeirei says ay. Together: nay. |  | ⁨גַ⁩ ⁨לֵ⁩ ⁨אֵ⁩ ⁨דֵ⁩ ⁨בֵּ⁩ ⁨רֵ⁩ ⁨שֵׁ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
-| ⁨רֵ⁩ | Reish Tzeirei | ray | Reish says r. Tzeirei says ay. Together: ray. |  | ⁨רַ⁩ ⁨לֵ⁩ ⁨אֵ⁩ ⁨דֵ⁩ ⁨בֵּ⁩ ⁨נֵ⁩ ⁨שֵׁ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
-| ⁨שֵׁ⁩ | Shin Tzeirei | shay | Shin says sh. Tzeirei says ay. Together: shay. |  | ⁨שַׁ⁩ ⁨לֵ⁩ ⁨אֵ⁩ ⁨דֵ⁩ ⁨בֵּ⁩ ⁨נֵ⁩ ⁨רֵ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
+| ⁨אֵ⁩ | Aleph Tzeirei | ay | Aleph is quiet. Tzeirei says ay. |  | ⁨דֵ⁩ ⁨שֵׁ⁩ ⁨לֵ⁩ ⁨רֵ⁩ ⁨נֵ⁩ ⁨אָ⁩ ⁨אַ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
+| ⁨בֵּ⁩ | Beis Tzeirei | bay | Beis says b. Tzeirei says ay. Together: bay. |  | ⁨דֵ⁩ ⁨שֵׁ⁩ ⁨לֵ⁩ ⁨רֵ⁩ ⁨נֵ⁩ ⁨בָּ⁩ ⁨בַּ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
+| ⁨דֵ⁩ | Daled Tzeirei | day | Daled says d. Tzeirei says ay. Together: day. |  | ⁨בֵּ⁩ ⁨שֵׁ⁩ ⁨לֵ⁩ ⁨רֵ⁩ ⁨נֵ⁩ ⁨דָ⁩ ⁨רַ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
+| ⁨לֵ⁩ | Lamed Tzeirei | lay | Lamed says l. Tzeirei says ay. Together: lay. |  | ⁨בֵּ⁩ ⁨שֵׁ⁩ ⁨דֵ⁩ ⁨רֵ⁩ ⁨נֵ⁩ ⁨לָ⁩ ⁨לַ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
+| ⁨נֵ⁩ | Nun Tzeirei | nay | Nun says n. Tzeirei says ay. Together: nay. |  | ⁨בֵּ⁩ ⁨שֵׁ⁩ ⁨דֵ⁩ ⁨רֵ⁩ ⁨לֵ⁩ ⁨נָ⁩ ⁨גַ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
+| ⁨רֵ⁩ | Reish Tzeirei | ray | Reish says r. Tzeirei says ay. Together: ray. |  | ⁨בֵּ⁩ ⁨שֵׁ⁩ ⁨דֵ⁩ ⁨נֵ⁩ ⁨לֵ⁩ ⁨דָ⁩ ⁨רַ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
+| ⁨שֵׁ⁩ | Shin Tzeirei | shay | Shin says sh. Tzeirei says ay. Together: shay. |  | ⁨בֵּ⁩ ⁨רֵ⁩ ⁨דֵ⁩ ⁨נֵ⁩ ⁨לֵ⁩ ⁨שָׁ⁩ ⁨שַׁ⁩ | src/KriyahMore.html LK.KRI.L01.07.a (same letter and nekuda, or the same rule) |
 
 ### W2.4 · Segol (`LK.KRI.L01.07.b`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
 | ⁨אֶ⁩ | Segol | eh | Three dots like a little triangle. Segol says eh. | ⁨אֵ⁩ ⁨אֻ⁩ | ⁨אַ⁩ ⁨אֵ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.07.b |
-| ⁨אֶ⁩ | Aleph Segol | eh | Aleph is quiet. Segol says eh. |  | ⁨אַ⁩ ⁨לֶ⁩ ⁨אֵ⁩ ⁨מֶ⁩ ⁨בֶּ⁩ ⁨גֶ⁩ ⁨חֶ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
-| ⁨בֶּ⁩ | Beis Segol | beh | Beis says b. Segol says eh. Together: beh. |  | ⁨בַּ⁩ ⁨לֶ⁩ ⁨בֵּ⁩ ⁨מֶ⁩ ⁨אֶ⁩ ⁨גֶ⁩ ⁨חֶ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
-| ⁨מֶ⁩ | Mem Segol | meh | Mem says m. Segol says eh. Together: meh. |  | ⁨אֶ⁩ ⁨לֶ⁩ ⁨בֶּ⁩ ⁨גֶ⁩ ⁨מַ⁩ ⁨חֶ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
-| ⁨לֶ⁩ | Lamed Segol | leh | Lamed says l. Segol says eh. Together: leh. |  | ⁨לַ⁩ ⁨מֶ⁩ ⁨לֵ⁩ ⁨בֶּ⁩ ⁨אֶ⁩ ⁨גֶ⁩ ⁨חֶ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
-| ⁨גֶ⁩ | Gimmel Segol | geh | Gimmel says g. Segol says eh. Together: geh. |  | ⁨גַ⁩ ⁨מֶ⁩ ⁨נֵ⁩ ⁨בֶּ⁩ ⁨אֶ⁩ ⁨לֶ⁩ ⁨חֶ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
+| ⁨אֶ⁩ | Aleph Segol | eh | Aleph is quiet. Segol says eh. |  | ⁨מֶ⁩ ⁨אָ⁩ ⁨לֶ⁩ ⁨חֶ⁩ ⁨גֶ⁩ ⁨אַ⁩ ⁨אֵ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
+| ⁨בֶּ⁩ | Beis Segol | beh | Beis says b. Segol says eh. Together: beh. |  | ⁨מֶ⁩ ⁨בָּ⁩ ⁨לֶ⁩ ⁨חֶ⁩ ⁨גֶ⁩ ⁨בַּ⁩ ⁨בֵּ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
+| ⁨מֶ⁩ | Mem Segol | meh | Mem says m. Segol says eh. Together: meh. |  | ⁨לֶ⁩ ⁨חֶ⁩ ⁨גֶ⁩ ⁨מָ⁩ ⁨בֶּ⁩ ⁨מַ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
+| ⁨לֶ⁩ | Lamed Segol | leh | Lamed says l. Segol says eh. Together: leh. |  | ⁨בֶּ⁩ ⁨לָ⁩ ⁨מֶ⁩ ⁨חֶ⁩ ⁨גֶ⁩ ⁨לַ⁩ ⁨לֵ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
+| ⁨גֶ⁩ | Gimmel Segol | geh | Gimmel says g. Segol says eh. Together: geh. |  | ⁨בֶּ⁩ ⁨נָ⁩ ⁨מֶ⁩ ⁨חֶ⁩ ⁨לֶ⁩ ⁨גַ⁩ ⁨נֵ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
 | ⁨חֶ⁩ | Ches Segol | cheh | Ches says ch. Segol says eh. Together: cheh. |  | ⁨לֶ⁩ ⁨מֶ⁩ ⁨בֶּ⁩ ⁨גֶ⁩ | src/KriyahMore.html LK.KRI.L01.07.b (same letter and nekuda, or the same rule) |
 
 ### W2.5 · Sheva (`LK.KRI.L02.01.a`)
@@ -204,63 +204,63 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
 | ⁨אְ⁩ | Sheva | quick sound | Two dots, one on top of the other: Sheva. | ⁨אֵ⁩ | ⁨אַ⁩ ⁨אֵ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.01.a |
-| ⁨בְּ⁩ | Beis Sheva | b’ | Beis with a Sheva at the start: a quick b. |  | ⁨שְׁ⁩ ⁨בַּ⁩ ⁨לְ⁩ ⁨נְ⁩ ⁨בֵּ⁩ ⁨דְ⁩ ⁨מְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
-| ⁨מְ⁩ | Mem Sheva | m’ | Mem with a Sheva at the start: a quick m. |  | ⁨מַ⁩ ⁨שְׁ⁩ ⁨לְ⁩ ⁨בְּ⁩ ⁨נְ⁩ ⁨דְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
-| ⁨לְ⁩ | Lamed Sheva | l’ | Lamed with a Sheva at the start: a quick l. |  | ⁨שְׁ⁩ ⁨לַ⁩ ⁨מְ⁩ ⁨נְ⁩ ⁨לֵ⁩ ⁨דְ⁩ ⁨בְּ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
-| ⁨שְׁ⁩ | Shin Sheva | sh’ | Shin with a Sheva at the start: a quick sh. |  | ⁨שַׁ⁩ ⁨לְ⁩ ⁨שֵׁ⁩ ⁨מְ⁩ ⁨בְּ⁩ ⁨נְ⁩ ⁨דְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
-| ⁨נְ⁩ | Nun Sheva | n’ | Nun with a Sheva at the start: a quick n. |  | ⁨לְ⁩ ⁨גַ⁩ ⁨גֶ⁩ ⁨שְׁ⁩ ⁨מְ⁩ ⁨נֵ⁩ ⁨דְ⁩ ⁨בְּ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
-| ⁨דְ⁩ | Daled Sheva | d’ | Daled with a Sheva at the start: a quick d. |  | ⁨לְ⁩ ⁨רַ⁩ ⁨רֵ⁩ ⁨שְׁ⁩ ⁨מְ⁩ ⁨דֵ⁩ ⁨נְ⁩ ⁨בְּ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨בְּ⁩ | Beis Sheva | b’ | Beis with a Sheva at the start: a quick b. |  | ⁨בַּ⁩ ⁨לְ⁩ ⁨נְ⁩ ⁨בֵּ⁩ ⁨בָּ⁩ ⁨שְׁ⁩ ⁨דְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨מְ⁩ | Mem Sheva | m’ | Mem with a Sheva at the start: a quick m. |  | ⁨לְ⁩ ⁨מָ⁩ ⁨שְׁ⁩ ⁨דְ⁩ ⁨נְ⁩ ⁨מַ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨לְ⁩ | Lamed Sheva | l’ | Lamed with a Sheva at the start: a quick l. |  | ⁨לַ⁩ ⁨מְ⁩ ⁨נְ⁩ ⁨לֵ⁩ ⁨לָ⁩ ⁨שְׁ⁩ ⁨דְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨שְׁ⁩ | Shin Sheva | sh’ | Shin with a Sheva at the start: a quick sh. |  | ⁨מְ⁩ ⁨שָׁ⁩ ⁨לְ⁩ ⁨דְ⁩ ⁨נְ⁩ ⁨שַׁ⁩ ⁨שֵׁ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨נְ⁩ | Nun Sheva | n’ | Nun with a Sheva at the start: a quick n. |  | ⁨גַ⁩ ⁨מְ⁩ ⁨שְׁ⁩ ⁨נֵ⁩ ⁨נָ⁩ ⁨לְ⁩ ⁨גֶ⁩ ⁨דְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
+| ⁨דְ⁩ | Daled Sheva | d’ | Daled with a Sheva at the start: a quick d. |  | ⁨רַ⁩ ⁨מְ⁩ ⁨שְׁ⁩ ⁨דֵ⁩ ⁨דָ⁩ ⁨לְ⁩ ⁨רֵ⁩ ⁨נְ⁩ | src/KriyahMore.html LK.KRI.L02.01.a (same letter and nekuda, or the same rule) |
 
 ### W2.6 · Cholam (`LK.KRI.L01.08.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
 | ⁨אֹ⁩ | Cholam | oh | One dot on top, at the left corner. Cholam says oh. | ⁨אִ⁩ | ⁨אֶ⁩ ⁨אֵ⁩ ⁨אַ⁩ ⁨אְ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.a |
-| ⁨אֹ⁩ | Aleph Cholam | oh | Aleph is quiet. Cholam says oh. |  | ⁨דֹ⁩ ⁨אַ⁩ ⁨אֶ⁩ ⁨נֹ⁩ ⁨לֹ⁩ ⁨אֵ⁩ ⁨מוֹ⁩ ⁨בֹּ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨בֹּ⁩ | Beis Cholam | boh | Beis says b. Cholam says oh. Together: boh. |  | ⁨בַּ⁩ ⁨בֵּ⁩ ⁨דֹ⁩ ⁨לֹ⁩ ⁨נֹ⁩ ⁨בְּ⁩ ⁨מוֹ⁩ ⁨בֶּ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨לֹ⁩ | Lamed Cholam | loh | Lamed says l. Cholam says oh. Together: loh. |  | ⁨לַ⁩ ⁨לֵ⁩ ⁨דֹ⁩ ⁨בֹּ⁩ ⁨נֹ⁩ ⁨לְ⁩ ⁨מוֹ⁩ ⁨לֶ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨דֹ⁩ | Daled Cholam | doh | Daled says d. Cholam says oh. Together: doh. |  | ⁨רַ⁩ ⁨דֵ⁩ ⁨לֹ⁩ ⁨בֹּ⁩ ⁨נֹ⁩ ⁨דְ⁩ ⁨מוֹ⁩ ⁨רֵ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨נֹ⁩ | Nun Cholam | noh | Nun says n. Cholam says oh. Together: noh. |  | ⁨גַ⁩ ⁨נֵ⁩ ⁨לֹ⁩ ⁨בֹּ⁩ ⁨דֹ⁩ ⁨נְ⁩ ⁨מוֹ⁩ ⁨גֶ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
-| ⁨מוֹ⁩ | Mem Cholam | moh | Mem says m. Cholam says oh. Together: moh. |  | ⁨לֹ⁩ ⁨מַ⁩ ⁨מְ⁩ ⁨דֹ⁩ ⁨בֹּ⁩ ⁨מֶ⁩ ⁨נֹ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨אֹ⁩ | Aleph Cholam | oh | Aleph is quiet. Cholam says oh. |  | ⁨אַ⁩ ⁨לֹ⁩ ⁨נֹ⁩ ⁨אֵ⁩ ⁨אָ⁩ ⁨דֹ⁩ ⁨אֶ⁩ ⁨מוֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨בֹּ⁩ | Beis Cholam | boh | Beis says b. Cholam says oh. Together: boh. |  | ⁨לֹ⁩ ⁨דֹ⁩ ⁨בֵּ⁩ ⁨בַּ⁩ ⁨בֶּ⁩ ⁨מוֹ⁩ ⁨בְּ⁩ ⁨נֹ⁩ ⁨בָּ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨לֹ⁩ | Lamed Cholam | loh | Lamed says l. Cholam says oh. Together: loh. |  | ⁨בֹּ⁩ ⁨דֹ⁩ ⁨לֵ⁩ ⁨לַ⁩ ⁨לֶ⁩ ⁨מוֹ⁩ ⁨לְ⁩ ⁨נֹ⁩ ⁨לָ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨דֹ⁩ | Daled Cholam | doh | Daled says d. Cholam says oh. Together: doh. |  | ⁨בֹּ⁩ ⁨לֹ⁩ ⁨דֵ⁩ ⁨רַ⁩ ⁨רֵ⁩ ⁨מוֹ⁩ ⁨דְ⁩ ⁨נֹ⁩ ⁨דָ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨נֹ⁩ | Nun Cholam | noh | Nun says n. Cholam says oh. Together: noh. |  | ⁨בֹּ⁩ ⁨לֹ⁩ ⁨נֵ⁩ ⁨גַ⁩ ⁨גֶ⁩ ⁨מוֹ⁩ ⁨נְ⁩ ⁨דֹ⁩ ⁨נָ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
+| ⁨מוֹ⁩ | Mem Cholam | moh | Mem says m. Cholam says oh. Together: moh. |  | ⁨מַ⁩ ⁨בֹּ⁩ ⁨דֹ⁩ ⁨מֶ⁩ ⁨מָ⁩ ⁨לֹ⁩ ⁨מְ⁩ ⁨נֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.a (same letter and nekuda, or the same rule) |
 
 ### W2.7 · Chirik (`LK.KRI.L01.07.c`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
 | ⁨אִ⁩ | Chirik | ee | One dot under the letter. Chirik says ee. | ⁨אֹ⁩ | ⁨אֹ⁩ ⁨אֶ⁩ ⁨אְ⁩ ⁨אַ⁩ ⁨אֵ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.07.c |
-| ⁨אִ⁩ | Aleph Chirik | ee | Aleph is quiet. Chirik says ee. |  | ⁨אַ⁩ ⁨אֵ⁩ ⁨לִ⁩ ⁨מִ⁩ ⁨דִ⁩ ⁨אֹ⁩ ⁨רִ⁩ ⁨אֶ⁩ ⁨בִּ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
-| ⁨בִּ⁩ | Beis Chirik | bee | Beis says b. Chirik says ee. Together: bee. |  | ⁨בֵּ⁩ ⁨אִ⁩ ⁨מִ⁩ ⁨לִ⁩ ⁨דִ⁩ ⁨בֶּ⁩ ⁨רִ⁩ ⁨בְּ⁩ ⁨בֹּ⁩ ⁨בַּ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
-| ⁨מִ⁩ | Mem Chirik | mee | Mem says m. Chirik says ee. Together: mee. |  | ⁨מַ⁩ ⁨מֶ⁩ ⁨לִ⁩ ⁨בִּ⁩ ⁨דִ⁩ ⁨מוֹ⁩ ⁨רִ⁩ ⁨מְ⁩ ⁨אִ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
-| ⁨לִ⁩ | Lamed Chirik | lee | Lamed says l. Chirik says ee. Together: lee. |  | ⁨לֵ⁩ ⁨אִ⁩ ⁨בִּ⁩ ⁨מִ⁩ ⁨דִ⁩ ⁨לֶ⁩ ⁨רִ⁩ ⁨לְ⁩ ⁨לֹ⁩ ⁨לַ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
-| ⁨דִ⁩ | Daled Chirik | dee | Daled says d. Chirik says ee. Together: dee. |  | ⁨דֵ⁩ ⁨אִ⁩ ⁨בִּ⁩ ⁨מִ⁩ ⁨לִ⁩ ⁨רֵ⁩ ⁨רִ⁩ ⁨דְ⁩ ⁨דֹ⁩ ⁨רַ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
-| ⁨רִ⁩ | Reish Chirik | ree | Reish says r. Chirik says ee. Together: ree. |  | ⁨דֵ⁩ ⁨אִ⁩ ⁨בִּ⁩ ⁨מִ⁩ ⁨לִ⁩ ⁨רֵ⁩ ⁨דִ⁩ ⁨דְ⁩ ⁨דֹ⁩ ⁨רַ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
+| ⁨אִ⁩ | Aleph Chirik | ee | Aleph is quiet. Chirik says ee. |  | ⁨מִ⁩ ⁨לִ⁩ ⁨אֵ⁩ ⁨אַ⁩ ⁨אֶ⁩ ⁨רִ⁩ ⁨אֹ⁩ ⁨דִ⁩ ⁨אָ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
+| ⁨בִּ⁩ | Beis Chirik | bee | Beis says b. Chirik says ee. Together: bee. |  | ⁨לִ⁩ ⁨בַּ⁩ ⁨בֵּ⁩ ⁨בֶּ⁩ ⁨בְּ⁩ ⁨דִ⁩ ⁨בֹּ⁩ ⁨רִ⁩ ⁨בָּ⁩ ⁨מִ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
+| ⁨מִ⁩ | Mem Chirik | mee | Mem says m. Chirik says ee. Together: mee. |  | ⁨בִּ⁩ ⁨לִ⁩ ⁨מֶ⁩ ⁨מַ⁩ ⁨מְ⁩ ⁨רִ⁩ ⁨מוֹ⁩ ⁨דִ⁩ ⁨מָ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
+| ⁨לִ⁩ | Lamed Chirik | lee | Lamed says l. Chirik says ee. Together: lee. |  | ⁨מִ⁩ ⁨לַ⁩ ⁨לֵ⁩ ⁨לֶ⁩ ⁨לְ⁩ ⁨דִ⁩ ⁨לֹ⁩ ⁨רִ⁩ ⁨לָ⁩ ⁨בִּ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
+| ⁨דִ⁩ | Daled Chirik | dee | Daled says d. Chirik says ee. Together: dee. |  | ⁨מִ⁩ ⁨רַ⁩ ⁨דֵ⁩ ⁨רֵ⁩ ⁨דְ⁩ ⁨לִ⁩ ⁨דֹ⁩ ⁨רִ⁩ ⁨דָ⁩ ⁨בִּ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
+| ⁨רִ⁩ | Reish Chirik | ree | Reish says r. Chirik says ee. Together: ree. |  | ⁨מִ⁩ ⁨רַ⁩ ⁨דֵ⁩ ⁨רֵ⁩ ⁨דְ⁩ ⁨לִ⁩ ⁨דֹ⁩ ⁨דִ⁩ ⁨דָ⁩ ⁨בִּ⁩ | src/KriyahMore.html LK.KRI.L01.07.c (same letter and nekuda, or the same rule) |
 
 ### W2.8 · Kubutz and Shuruk (`LK.KRI.L01.08.b`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨אֻ⁩ | Kubutz | oo | Three slanted dots under the letter. Kubutz says oo. | ⁨אֶ⁩ | ⁨אֶ⁩ ⁨אַ⁩ ⁨אֵ⁩ ⁨אֹ⁩ ⁨אִ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.b |
-| ⁨וּ⁩ | Shuruk | oo | A Vav with a dot in its middle also says oo. |  | ⁨אַ⁩ ⁨אֹ⁩ ⁨אֵ⁩ ⁨אְ⁩ ⁨אֶ⁩ ⁨אִ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.b |
-| ⁨אֻ⁩ | Aleph Kubutz | oo | Aleph is quiet. Kubutz says oo. |  | ⁨בֻּ⁩ ⁨אַ⁩ ⁨אֶ⁩ ⁨לֻ⁩ ⁨אִ⁩ ⁨אֵ⁩ ⁨דֻ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
-| ⁨בֻּ⁩ | Beis Kubutz | boo | Beis says b. Kubutz says oo. Together: boo. |  | ⁨בַּ⁩ ⁨בֵּ⁩ ⁨אֻ⁩ ⁨בִּ⁩ ⁨לֻ⁩ ⁨בְּ⁩ ⁨דֻ⁩ ⁨בֶּ⁩ ⁨בֹּ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
-| ⁨לֻ⁩ | Lamed Kubutz | loo | Lamed says l. Kubutz says oo. Together: loo. |  | ⁨לַ⁩ ⁨לֵ⁩ ⁨אֻ⁩ ⁨לִ⁩ ⁨בֻּ⁩ ⁨לְ⁩ ⁨דֻ⁩ ⁨לֶ⁩ ⁨לֹ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
-| ⁨דֻ⁩ | Daled Kubutz | doo | Daled says d. Kubutz says oo. Together: doo. |  | ⁨דֵ⁩ ⁨דִ⁩ ⁨רִ⁩ ⁨אֻ⁩ ⁨בֻּ⁩ ⁨רֵ⁩ ⁨לֻ⁩ ⁨דְ⁩ ⁨דֹ⁩ ⁨רַ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
-| ⁨מוּ⁩ | Mem Shuruk | moo | Mem says m. Shuruk says oo. Together: moo. |  | ⁨מֶ⁩ ⁨מוֹ⁩ ⁨מְ⁩ ⁨מִ⁩ ⁨מַ⁩ ⁨שׁוּ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
-| ⁨שׁוּ⁩ | Shin Shuruk | shoo | Shin says sh. Shuruk says oo. Together: shoo. |  | ⁨שְׁ⁩ ⁨שֵׁ⁩ ⁨שַׁ⁩ ⁨מוּ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
+| ⁨אֻ⁩ | Kubutz | oo | Three slanted dots under the letter. Kubutz says oo. | ⁨אֶ⁩ | ⁨אֶ⁩ ⁨אָ⁩ ⁨אַ⁩ ⁨אֵ⁩ ⁨אֹ⁩ ⁨אִ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.b |
+| ⁨וּ⁩ | Shuruk | oo | A Vav with a dot in its middle also says oo. |  | ⁨אָ⁩ ⁨אְ⁩ ⁨אַ⁩ ⁨אֶ⁩ ⁨אֵ⁩ ⁨אֹ⁩ ⁨אִ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L01.08.b |
+| ⁨אֻ⁩ | Aleph Kubutz | oo | Aleph is quiet. Kubutz says oo. |  | ⁨אֶ⁩ ⁨לֻ⁩ ⁨אָ⁩ ⁨אֹ⁩ ⁨אֵ⁩ ⁨דֻ⁩ ⁨אִ⁩ ⁨אַ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
+| ⁨בֻּ⁩ | Beis Kubutz | boo | Beis says b. Kubutz says oo. Together: boo. |  | ⁨לֻ⁩ ⁨דֻ⁩ ⁨בְּ⁩ ⁨בַּ⁩ ⁨בֹּ⁩ ⁨בֶּ⁩ ⁨בִּ⁩ ⁨בָּ⁩ ⁨בֵּ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
+| ⁨לֻ⁩ | Lamed Kubutz | loo | Lamed says l. Kubutz says oo. Together: loo. |  | ⁨בֻּ⁩ ⁨דֻ⁩ ⁨לְ⁩ ⁨לַ⁩ ⁨לֹ⁩ ⁨לֶ⁩ ⁨לִ⁩ ⁨לָ⁩ ⁨לֵ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
+| ⁨דֻ⁩ | Daled Kubutz | doo | Daled says d. Kubutz says oo. Together: doo. |  | ⁨לֻ⁩ ⁨רֵ⁩ ⁨דְ⁩ ⁨דֹ⁩ ⁨דִ⁩ ⁨דָ⁩ ⁨רִ⁩ ⁨רַ⁩ ⁨דֵ⁩ ⁨בֻּ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
+| ⁨מוּ⁩ | Mem Shuruk | moo | Mem says m. Shuruk says oo. Together: moo. |  | ⁨מַ⁩ ⁨מְ⁩ ⁨מֶ⁩ ⁨מוֹ⁩ ⁨מָ⁩ ⁨מִ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
+| ⁨שׁוּ⁩ | Shin Shuruk | shoo | Shin says sh. Shuruk says oo. Together: shoo. |  | ⁨שֵׁ⁩ ⁨שַׁ⁩ ⁨שָׁ⁩ ⁨שְׁ⁩ | src/KriyahMore.html LK.KRI.L01.08.b (same letter and nekuda, or the same rule) |
 
 ### W2.9 · The Chatafim (`LK.KRI.L02.04.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨אֲ⁩ | Chataf Patach | ah | Patach with a Sheva beside it: a quick ah. |  | ⁨אֵ⁩ ⁨אִ⁩ ⁨אֻ⁩ ⁨וּ⁩ ⁨אֹ⁩ ⁨אֱ⁩ ⁨אֶ⁩ ⁨אֳ⁩ ⁨אְ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
-| ⁨אֱ⁩ | Chataf Segol | eh | Segol with a Sheva beside it: a quick eh. |  | ⁨אֵ⁩ ⁨אִ⁩ ⁨אֻ⁩ ⁨וּ⁩ ⁨אֹ⁩ ⁨אֲ⁩ ⁨אֳ⁩ ⁨אַ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
-| ⁨אֳ⁩ | Chataf Kometz | aw | Kometz with a Sheva beside it: a quick aw. |  | ⁨אֵ⁩ ⁨אִ⁩ ⁨אֻ⁩ ⁨וּ⁩ ⁨אֹ⁩ ⁨אֲ⁩ ⁨אֶ⁩ ⁨אֱ⁩ ⁨אְ⁩ ⁨אַ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
-| ⁨אֲ⁩ | Aleph Chataf Patach | ah | Aleph is quiet. Chataf Patach says ah. |  | ⁨אֵ⁩ ⁨אֻ⁩ ⁨הֲ⁩ ⁨חֲ⁩ ⁨אֱ⁩ ⁨אֶ⁩ ⁨אֳ⁩ ⁨אֹ⁩ ⁨אִ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
-| ⁨הֲ⁩ | Hei Chataf Patach | hah | Hei says h. Chataf Patach says ah. Together: hah. |  | ⁨אֲ⁩ ⁨חֲ⁩ ⁨חֳ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
-| ⁨חֲ⁩ | Ches Chataf Patach | chah | Ches says ch. Chataf Patach says ah. Together: chah. |  | ⁨אֲ⁩ ⁨הֲ⁩ ⁨חֳ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
-| ⁨אֱ⁩ | Aleph Chataf Segol | eh | Aleph is quiet. Chataf Segol says eh. |  | ⁨אֻ⁩ ⁨אַ⁩ ⁨אִ⁩ ⁨אֲ⁩ ⁨אֵ⁩ ⁨אֳ⁩ ⁨אֹ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
-| ⁨אֳ⁩ | Aleph Chataf Kometz | aw | Aleph is quiet. Chataf Kometz says aw. |  | ⁨אַ⁩ ⁨אֵ⁩ ⁨אֲ⁩ ⁨אֻ⁩ ⁨אֹ⁩ ⁨אֱ⁩ ⁨חֳ⁩ ⁨אֶ⁩ ⁨אִ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
-| ⁨חֳ⁩ | Ches Chataf Kometz | chaw | Ches says ch. Chataf Kometz says aw. Together: chaw. |  | ⁨הֲ⁩ ⁨חֲ⁩ ⁨אֳ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
+| ⁨אֲ⁩ | Chataf Patach | ah | Patach with a Sheva beside it: a quick ah. |  | ⁨אָ⁩ ⁨אְ⁩ ⁨אֹ⁩ ⁨אִ⁩ ⁨אֻ⁩ ⁨אֶ⁩ ⁨וּ⁩ ⁨אֵ⁩ ⁨אֳ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
+| ⁨אֱ⁩ | Chataf Segol | eh | Segol with a Sheva beside it: a quick eh. |  | ⁨אִ⁩ ⁨אָ⁩ ⁨אֹ⁩ ⁨אֻ⁩ ⁨אַ⁩ ⁨וּ⁩ ⁨אֵ⁩ ⁨אֳ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
+| ⁨אֳ⁩ | Chataf Kometz | aw | Kometz with a Sheva beside it: a quick aw. |  | ⁨אִ⁩ ⁨אְ⁩ ⁨אֻ⁩ ⁨אֹ⁩ ⁨אַ⁩ ⁨אֶ⁩ ⁨וּ⁩ ⁨אֵ⁩ ⁨אֱ⁩ | src/VoicePro.html VOW; src/KriyahMore.html LK.KRI.L02.04.a |
+| ⁨אֲ⁩ | Aleph Chataf Patach | ah | Aleph is quiet. Chataf Patach says ah. |  | ⁨אֱ⁩ ⁨אֵ⁩ ⁨אִ⁩ ⁨אֶ⁩ ⁨אֹ⁩ ⁨אֳ⁩ ⁨אֻ⁩ ⁨אָ⁩ ⁨חֲ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
+| ⁨הֲ⁩ | Hei Chataf Patach | hah | Hei says h. Chataf Patach says ah. Together: hah. |  | ⁨חֲ⁩ ⁨חֳ⁩ ⁨חֶ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
+| ⁨חֲ⁩ | Ches Chataf Patach | chah | Ches says ch. Chataf Patach says ah. Together: chah. |  | ⁨הֲ⁩ ⁨חֳ⁩ ⁨חֶ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
+| ⁨אֱ⁩ | Aleph Chataf Segol | eh | Aleph is quiet. Chataf Segol says eh. |  | ⁨אֹ⁩ ⁨אֳ⁩ ⁨אַ⁩ ⁨אִ⁩ ⁨אֵ⁩ ⁨אָ⁩ ⁨אֻ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
+| ⁨אֳ⁩ | Aleph Chataf Kometz | aw | Aleph is quiet. Chataf Kometz says aw. |  | ⁨אֱ⁩ ⁨חֳ⁩ ⁨אֹ⁩ ⁨אֶ⁩ ⁨אִ⁩ ⁨אַ⁩ ⁨אֻ⁩ ⁨אֵ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
+| ⁨חֳ⁩ | Ches Chataf Kometz | chaw | Ches says ch. Chataf Kometz says aw. Together: chaw. |  | ⁨חֲ⁩ ⁨אֳ⁩ ⁨חֶ⁩ | src/KriyahMore.html LK.KRI.L02.04.a (same letter and nekuda, or the same rule) |
 
 
 ## Blending Bridge (W3)
@@ -286,70 +286,70 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨זָהָב⁩ | zaw-hawv | zaw-hawv | zaw-hawv: two beats. Read each beat, then slide them together. |  | ⁨יֶלֶד⁩ ⁨גַּן⁩ ⁨סֵפֶר⁩ ⁨דָּג⁩ ⁨גָּמָל⁩ ⁨דָּבָר⁩ ⁨נֵר⁩ ⁨חָלָב⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨שֶׁמֶשׁ⁩ ⁨כֶּלֶב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨לֶחֶם⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨יֶלֶד⁩ | yeh-led | yeh-led | yeh-led: two beats. Read each beat, then slide them together. |  | ⁨זָהָב⁩ ⁨גַּן⁩ ⁨סֵפֶר⁩ ⁨דָּג⁩ ⁨גָּמָל⁩ ⁨דָּבָר⁩ ⁨נֵר⁩ ⁨חָלָב⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨שֶׁמֶשׁ⁩ ⁨כֶּלֶב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨לֶחֶם⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨סֵפֶר⁩ | say-fer | say-fer | say-fer: two beats. Read each beat, then slide them together. |  | ⁨זָהָב⁩ ⁨גַּן⁩ ⁨יֶלֶד⁩ ⁨דָּג⁩ ⁨גָּמָל⁩ ⁨דָּבָר⁩ ⁨נֵר⁩ ⁨חָלָב⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨שֶׁמֶשׁ⁩ ⁨כֶּלֶב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨לֶחֶם⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
-| ⁨לֶחֶם⁩ | leh-chem | leh-chem | leh-chem: two beats. Read each beat, then slide them together. |  | ⁨זָהָב⁩ ⁨גַּן⁩ ⁨יֶלֶד⁩ ⁨דָּג⁩ ⁨גָּמָל⁩ ⁨דָּבָר⁩ ⁨נֵר⁩ ⁨חָלָב⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨שֶׁמֶשׁ⁩ ⁨כֶּלֶב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨סֵפֶר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
-| ⁨גָּמָל⁩ | gaw-mawl | gaw-mawl | gaw-mawl: two beats. Read each beat, then slide them together. |  | ⁨זָהָב⁩ ⁨גַּן⁩ ⁨יֶלֶד⁩ ⁨דָּג⁩ ⁨לֶחֶם⁩ ⁨דָּבָר⁩ ⁨נֵר⁩ ⁨חָלָב⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨שֶׁמֶשׁ⁩ ⁨כֶּלֶב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨סֵפֶר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
-| ⁨חָלָב⁩ | chaw-lawv | chaw-lawv | chaw-lawv: two beats. Read each beat, then slide them together. |  | ⁨זָהָב⁩ ⁨גַּן⁩ ⁨יֶלֶד⁩ ⁨דָּג⁩ ⁨לֶחֶם⁩ ⁨דָּבָר⁩ ⁨נֵר⁩ ⁨גָּמָל⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨שֶׁמֶשׁ⁩ ⁨כֶּלֶב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨סֵפֶר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
-| ⁨כֶּלֶב⁩ | keh-lev | keh-lev | keh-lev: two beats. Read each beat, then slide them together. |  | ⁨זָהָב⁩ ⁨גַּן⁩ ⁨יֶלֶד⁩ ⁨דָּג⁩ ⁨לֶחֶם⁩ ⁨דָּבָר⁩ ⁨נֵר⁩ ⁨גָּמָל⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨שֶׁמֶשׁ⁩ ⁨חָלָב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨סֵפֶר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨שֶׁמֶשׁ⁩ | sheh-mesh | sheh-mesh | sheh-mesh: two beats. Read each beat, then slide them together. |  | ⁨זָהָב⁩ ⁨גַּן⁩ ⁨יֶלֶד⁩ ⁨דָּג⁩ ⁨לֶחֶם⁩ ⁨דָּבָר⁩ ⁨נֵר⁩ ⁨גָּמָל⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨כֶּלֶב⁩ ⁨חָלָב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨סֵפֶר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
-| ⁨דָּבָר⁩ | daw-vawr | daw-vawr | daw-vawr: two beats. Read each beat, then slide them together. |  | ⁨זָהָב⁩ ⁨גַּן⁩ ⁨יֶלֶד⁩ ⁨דָּג⁩ ⁨לֶחֶם⁩ ⁨שֶׁמֶשׁ⁩ ⁨נֵר⁩ ⁨גָּמָל⁩ ⁨מִן⁩ ⁨עֵץ⁩ ⁨כֶּלֶב⁩ ⁨חָלָב⁩ ⁨לֵב⁩ ⁨גַּל⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨יָד⁩ ⁨גַּם⁩ ⁨סֵפֶר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
+| ⁨זָהָב⁩ | zaw-hawv | zaw-hawv | zaw-hawv: two beats. Read each beat, then slide them together. |  | ⁨כֶּלֶב⁩ ⁨סֵפֶר⁩ ⁨לֶחֶם⁩ ⁨חָלָב⁩ ⁨גָּמָל⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨יֶלֶד⁩ | yeh-led | yeh-led | yeh-led: two beats. Read each beat, then slide them together. |  | ⁨כֶּלֶב⁩ ⁨סֵפֶר⁩ ⁨לֶחֶם⁩ ⁨חָלָב⁩ ⁨גָּמָל⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨סֵפֶר⁩ | say-fer | say-fer | say-fer: two beats. Read each beat, then slide them together. |  | ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨לֶחֶם⁩ ⁨חָלָב⁩ ⁨גָּמָל⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
+| ⁨לֶחֶם⁩ | leh-chem | leh-chem | leh-chem: two beats. Read each beat, then slide them together. |  | ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨גָּמָל⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
+| ⁨גָּמָל⁩ | gaw-mawl | gaw-mawl | gaw-mawl: two beats. Read each beat, then slide them together. |  | ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
+| ⁨חָלָב⁩ | chaw-lawv | chaw-lawv | chaw-lawv: two beats. Read each beat, then slide them together. |  | ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨סֵפֶר⁩ ⁨גָּמָל⁩ ⁨לֶחֶם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
+| ⁨כֶּלֶב⁩ | keh-lev | keh-lev | keh-lev: two beats. Read each beat, then slide them together. |  | ⁨חָלָב⁩ ⁨יֶלֶד⁩ ⁨סֵפֶר⁩ ⁨גָּמָל⁩ ⁨לֶחֶם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨שֶׁמֶשׁ⁩ | sheh-mesh | sheh-mesh | sheh-mesh: two beats. Read each beat, then slide them together. |  | ⁨חָלָב⁩ ⁨יֶלֶד⁩ ⁨סֵפֶר⁩ ⁨גָּמָל⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨דָּבָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
+| ⁨דָּבָר⁩ | daw-vawr | daw-vawr | daw-vawr: two beats. Read each beat, then slide them together. |  | ⁨חָלָב⁩ ⁨יֶלֶד⁩ ⁨סֵפֶר⁩ ⁨גָּמָל⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨שֶׁמֶשׁ⁩ | src/KriyahMore.html K2 LK.KRI.L02.02.b |
 
 ### W3.3 · The Vav has three jobs (`LK.KRI.L02.03.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨יוֹם⁩ | yohm | yohm | yohm: a Vav with a dot on top says oh. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יֶלֶד⁩ ⁨דּוֹד⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨קוֹל⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨סוּס⁩ ⁨שׁוּק⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨אוֹר⁩ ⁨הוּא⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨שׁוֹפָר⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨סוּס⁩ | soos | soos | soos: a Vav with a dot in its middle says oo. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יֶלֶד⁩ ⁨דּוֹד⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨קוֹל⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨יוֹם⁩ ⁨שׁוּק⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨אוֹר⁩ ⁨הוּא⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨שׁוֹפָר⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨טוֹב⁩ | tohv | tohv | tohv: a Vav with a dot on top says oh. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨סוּס⁩ ⁨יֶלֶד⁩ ⁨דּוֹד⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨קוֹל⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨יוֹם⁩ ⁨שׁוּק⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨אוֹר⁩ ⁨הוּא⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨שׁוֹפָר⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
-| ⁨הוּא⁩ | hoo | hoo | hoo: a Vav with a dot in its middle says oo. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨סוּס⁩ ⁨יֶלֶד⁩ ⁨דּוֹד⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨קוֹל⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨יוֹם⁩ ⁨שׁוּק⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨אוֹר⁩ ⁨טוֹב⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨שׁוֹפָר⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
-| ⁨אוֹר⁩ | ohr | ohr | ohr: a Vav with a dot on top says oh. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨סוּס⁩ ⁨יֶלֶד⁩ ⁨דּוֹד⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨קוֹל⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨יוֹם⁩ ⁨שׁוּק⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨הוּא⁩ ⁨טוֹב⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨שׁוֹפָר⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
-| ⁨קוֹל⁩ | kohl | kohl | kohl: a Vav with a dot on top says oh. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨סוּס⁩ ⁨יֶלֶד⁩ ⁨דּוֹד⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨אוֹר⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨יוֹם⁩ ⁨שׁוּק⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨הוּא⁩ ⁨טוֹב⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨שׁוֹפָר⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
-| ⁨שׁוּק⁩ | shook | shook | shook: a Vav with a dot in its middle says oo. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨סוּס⁩ ⁨יֶלֶד⁩ ⁨דּוֹד⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨אוֹר⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨יוֹם⁩ ⁨קוֹל⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨הוּא⁩ ⁨טוֹב⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨שׁוֹפָר⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
-| ⁨דּוֹד⁩ | dohd | dohd | dohd: a Vav with a dot on top says oh. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨סוּס⁩ ⁨יֶלֶד⁩ ⁨שׁוּק⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨אוֹר⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨יוֹם⁩ ⁨קוֹל⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨הוּא⁩ ⁨טוֹב⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨שׁוֹפָר⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
-| ⁨שׁוֹפָר⁩ | sho-fawr | sho-fawr | sho-fawr: a Vav with a dot on top says oh. |  | ⁨נֵר⁩ ⁨חָלָב⁩ ⁨לֶחֶם⁩ ⁨כֶּלֶב⁩ ⁨גַּן⁩ ⁨זָהָב⁩ ⁨סַל⁩ ⁨סוּס⁩ ⁨יֶלֶד⁩ ⁨שׁוּק⁩ ⁨מִן⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨אוֹר⁩ ⁨עֵץ⁩ ⁨דָּבָר⁩ ⁨גָּמָל⁩ ⁨יוֹם⁩ ⁨קוֹל⁩ ⁨יָד⁩ ⁨שֶׁמֶשׁ⁩ ⁨הוּא⁩ ⁨טוֹב⁩ ⁨שֵׁם⁩ ⁨גַּל⁩ ⁨דָּג⁩ ⁨דּוֹד⁩ ⁨גַּם⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
+| ⁨יוֹם⁩ | yohm | yohm | yohm: a Vav with a dot on top says oh. |  | ⁨טוֹב⁩ ⁨שׁוּק⁩ ⁨קוֹל⁩ ⁨הוּא⁩ ⁨אוֹר⁩ ⁨דּוֹד⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨סוּס⁩ | soos | soos | soos: a Vav with a dot in its middle says oo. |  | ⁨טוֹב⁩ ⁨שׁוּק⁩ ⁨קוֹל⁩ ⁨הוּא⁩ ⁨אוֹר⁩ ⁨דּוֹד⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨טוֹב⁩ | tohv | tohv | tohv: a Vav with a dot on top says oh. |  | ⁨סוּס⁩ ⁨שׁוּק⁩ ⁨קוֹל⁩ ⁨הוּא⁩ ⁨אוֹר⁩ ⁨דּוֹד⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
+| ⁨הוּא⁩ | hoo | hoo | hoo: a Vav with a dot in its middle says oo. |  | ⁨סוּס⁩ ⁨שׁוּק⁩ ⁨קוֹל⁩ ⁨טוֹב⁩ ⁨אוֹר⁩ ⁨דּוֹד⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
+| ⁨אוֹר⁩ | ohr | ohr | ohr: a Vav with a dot on top says oh. |  | ⁨סוּס⁩ ⁨שׁוּק⁩ ⁨קוֹל⁩ ⁨טוֹב⁩ ⁨הוּא⁩ ⁨דּוֹד⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
+| ⁨קוֹל⁩ | kohl | kohl | kohl: a Vav with a dot on top says oh. |  | ⁨סוּס⁩ ⁨שׁוּק⁩ ⁨אוֹר⁩ ⁨טוֹב⁩ ⁨הוּא⁩ ⁨דּוֹד⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
+| ⁨שׁוּק⁩ | shook | shook | shook: a Vav with a dot in its middle says oo. |  | ⁨סוּס⁩ ⁨קוֹל⁩ ⁨אוֹר⁩ ⁨טוֹב⁩ ⁨הוּא⁩ ⁨דּוֹד⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
+| ⁨דּוֹד⁩ | dohd | dohd | dohd: a Vav with a dot on top says oh. |  | ⁨סוּס⁩ ⁨קוֹל⁩ ⁨אוֹר⁩ ⁨טוֹב⁩ ⁨הוּא⁩ ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
+| ⁨שׁוֹפָר⁩ | sho-fawr | sho-fawr | sho-fawr: a Vav with a dot on top says oh. |  | ⁨סוּס⁩ ⁨קוֹל⁩ ⁨אוֹר⁩ ⁨טוֹב⁩ ⁨הוּא⁩ ⁨שׁוּק⁩ ⁨דּוֹד⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.a |
 
 ### W3.4 · Quiet letters (`LK.KRI.L02.03.b`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨מָה⁩ | maw | maw | maw: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨יָפֶה⁩ ⁨שָׂדֶה⁩ ⁨זֶה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨קָרָא⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨תּוֹרָה⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨לֹא⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨לֹא⁩ | loh | loh | loh: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨יָפֶה⁩ ⁨שָׂדֶה⁩ ⁨זֶה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨קָרָא⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨תּוֹרָה⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨מָה⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨תּוֹרָה⁩ | toh-raw | toh-raw | toh-raw: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨יָפֶה⁩ ⁨שָׂדֶה⁩ ⁨זֶה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨קָרָא⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨לֹא⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨מָה⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
-| ⁨זֶה⁩ | zeh | zeh | zeh: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨יָפֶה⁩ ⁨שָׂדֶה⁩ ⁨תּוֹרָה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨קָרָא⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨לֹא⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨מָה⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
-| ⁨יָפֶה⁩ | yaw-feh | yaw-feh | yaw-feh: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨זֶה⁩ ⁨שָׂדֶה⁩ ⁨תּוֹרָה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨קָרָא⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨לֹא⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨מָה⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
-| ⁨בָּא⁩ | baw | baw | baw: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨זֶה⁩ ⁨שָׂדֶה⁩ ⁨תּוֹרָה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨קָרָא⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨לֹא⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨מָה⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
-| ⁨מֹשֶׁה⁩ | moh-sheh | moh-sheh | moh-sheh: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨זֶה⁩ ⁨שָׂדֶה⁩ ⁨תּוֹרָה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨קָרָא⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨לֹא⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨מָה⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨שָׂדֶה⁩ | saw-deh | saw-deh | saw-deh: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨זֶה⁩ ⁨מֹשֶׁה⁩ ⁨תּוֹרָה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨קָרָא⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨לֹא⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨מָה⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨קָרָא⁩ | kaw-raw | kaw-raw | kaw-raw: the last letter has no nekudah. It is quiet. |  | ⁨שׁוּק⁩ ⁨שׁוֹפָר⁩ ⁨זֶה⁩ ⁨מֹשֶׁה⁩ ⁨תּוֹרָה⁩ ⁨יֶלֶד⁩ ⁨שֵׁם⁩ ⁨סַל⁩ ⁨שָׂדֶה⁩ ⁨דָּבָר⁩ ⁨קוֹל⁩ ⁨גַּם⁩ ⁨שֶׁמֶשׁ⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨הוּא⁩ ⁨זָהָב⁩ ⁨טוֹב⁩ ⁨לֹא⁩ ⁨סֵפֶר⁩ ⁨חָלָב⁩ ⁨דָּג⁩ ⁨יוֹם⁩ ⁨גַּן⁩ ⁨נֵר⁩ ⁨מִן⁩ ⁨גָּמָל⁩ ⁨כֶּלֶב⁩ ⁨מָה⁩ ⁨עֵץ⁩ ⁨לֶחֶם⁩ ⁨לֵב⁩ ⁨יָד⁩ ⁨סוּס⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
+| ⁨מָה⁩ | maw | maw | maw: the last letter has no nekudah. It is quiet. |  | ⁨תּוֹרָה⁩ ⁨מֹשֶׁה⁩ ⁨זֶה⁩ ⁨בָּא⁩ ⁨יָפֶה⁩ ⁨שָׂדֶה⁩ ⁨קָרָא⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨לֹא⁩ | loh | loh | loh: the last letter has no nekudah. It is quiet. |  | ⁨תּוֹרָה⁩ ⁨מֹשֶׁה⁩ ⁨זֶה⁩ ⁨בָּא⁩ ⁨יָפֶה⁩ ⁨שָׂדֶה⁩ ⁨קָרָא⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨תּוֹרָה⁩ | toh-raw | toh-raw | toh-raw: the last letter has no nekudah. It is quiet. |  | ⁨לֹא⁩ ⁨מֹשֶׁה⁩ ⁨זֶה⁩ ⁨בָּא⁩ ⁨יָפֶה⁩ ⁨שָׂדֶה⁩ ⁨קָרָא⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
+| ⁨זֶה⁩ | zeh | zeh | zeh: the last letter has no nekudah. It is quiet. |  | ⁨לֹא⁩ ⁨מֹשֶׁה⁩ ⁨תּוֹרָה⁩ ⁨בָּא⁩ ⁨יָפֶה⁩ ⁨שָׂדֶה⁩ ⁨קָרָא⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
+| ⁨יָפֶה⁩ | yaw-feh | yaw-feh | yaw-feh: the last letter has no nekudah. It is quiet. |  | ⁨לֹא⁩ ⁨מֹשֶׁה⁩ ⁨תּוֹרָה⁩ ⁨בָּא⁩ ⁨זֶה⁩ ⁨שָׂדֶה⁩ ⁨קָרָא⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
+| ⁨בָּא⁩ | baw | baw | baw: the last letter has no nekudah. It is quiet. |  | ⁨לֹא⁩ ⁨מֹשֶׁה⁩ ⁨תּוֹרָה⁩ ⁨יָפֶה⁩ ⁨זֶה⁩ ⁨שָׂדֶה⁩ ⁨קָרָא⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
+| ⁨מֹשֶׁה⁩ | moh-sheh | moh-sheh | moh-sheh: the last letter has no nekudah. It is quiet. |  | ⁨לֹא⁩ ⁨בָּא⁩ ⁨תּוֹרָה⁩ ⁨יָפֶה⁩ ⁨זֶה⁩ ⁨שָׂדֶה⁩ ⁨קָרָא⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨שָׂדֶה⁩ | saw-deh | saw-deh | saw-deh: the last letter has no nekudah. It is quiet. |  | ⁨לֹא⁩ ⁨בָּא⁩ ⁨תּוֹרָה⁩ ⁨יָפֶה⁩ ⁨זֶה⁩ ⁨מֹשֶׁה⁩ ⁨קָרָא⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨קָרָא⁩ | kaw-raw | kaw-raw | kaw-raw: the last letter has no nekudah. It is quiet. |  | ⁨לֹא⁩ ⁨בָּא⁩ ⁨תּוֹרָה⁩ ⁨יָפֶה⁩ ⁨זֶה⁩ ⁨מֹשֶׁה⁩ ⁨שָׂדֶה⁩ | src/KriyahMore.html K2 LK.KRI.L02.03.b |
 
 ### W3.5 · The dot in the middle (`LK.KRI.L02.05.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨שַׁבָּת⁩ | shab-bos | shab-bos | shab-bos: the dot in the middle closes one beat, opens the next. |  | ⁨מָה⁩ ⁨גַּם⁩ ⁨כֶּלֶב⁩ ⁨סוּס⁩ ⁨מִטָּה⁩ ⁨גַּל⁩ ⁨סֻכָה⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨יֶלֶד⁩ ⁨טוֹב⁩ ⁨כִּסֵּא⁩ ⁨חָלָה⁩ ⁨עֵץ⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨סֻכָּה⁩ ⁨חַלָּה⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּג⁩ ⁨דָּבָר⁩ ⁨זֶה⁩ ⁨גָּמָל⁩ ⁨שׁוּק⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨גַּן⁩ ⁨שֵׁם⁩ ⁨מֹשֶׁה⁩ ⁨נֵר⁩ ⁨יָפֶה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
-| ⁨אִמָּא⁩ | im-maw | im-maw | im-maw: the dot in the middle closes one beat, opens the next. |  | ⁨מָה⁩ ⁨גַּם⁩ ⁨כֶּלֶב⁩ ⁨סוּס⁩ ⁨מִטָּה⁩ ⁨גַּל⁩ ⁨סֻכָה⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨יֶלֶד⁩ ⁨טוֹב⁩ ⁨כִּסֵּא⁩ ⁨חָלָה⁩ ⁨עֵץ⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨סֻכָּה⁩ ⁨חַלָּה⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּג⁩ ⁨דָּבָר⁩ ⁨זֶה⁩ ⁨גָּמָל⁩ ⁨שׁוּק⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨גַּן⁩ ⁨שֵׁם⁩ ⁨מֹשֶׁה⁩ ⁨נֵר⁩ ⁨יָפֶה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨סֻכָּה⁩ | sook-kaw | sook-kaw | sook-kaw: the dot in the middle closes one beat, opens the next. | ⁨סֻכָה⁩ | ⁨סֻכָה⁩ ⁨מָה⁩ ⁨כֶּלֶב⁩ ⁨גַּל⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨כִּסֵּא⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨שֶׁמֶשׁ⁩ ⁨אִמָּא⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּבָר⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨עֵץ⁩ ⁨מֹשֶׁה⁩ ⁨גַּם⁩ ⁨יָפֶה⁩ ⁨חָלָה⁩ ⁨חַלָּה⁩ ⁨סוּס⁩ ⁨גַּן⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨חַלָּה⁩ | chal-law | chal-law | chal-law: the dot in the middle closes one beat, opens the next. | ⁨חָלָה⁩ | ⁨חָלָה⁩ ⁨מָה⁩ ⁨כֶּלֶב⁩ ⁨גַּל⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨כִּסֵּא⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨שֶׁמֶשׁ⁩ ⁨אִמָּא⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּבָר⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨סֻכָה⁩ ⁨מֹשֶׁה⁩ ⁨גַּם⁩ ⁨יָפֶה⁩ ⁨סֻכָּה⁩ ⁨סוּס⁩ ⁨גַּן⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
-| ⁨מִטָּה⁩ | mit-taw | mit-taw | mit-taw: the dot in the middle closes one beat, opens the next. |  | ⁨מָה⁩ ⁨גַּם⁩ ⁨כֶּלֶב⁩ ⁨סוּס⁩ ⁨חַלָּה⁩ ⁨גַּל⁩ ⁨סֻכָה⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨יֶלֶד⁩ ⁨טוֹב⁩ ⁨כִּסֵּא⁩ ⁨חָלָה⁩ ⁨עֵץ⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨אִמָּא⁩ ⁨סֻכָּה⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּג⁩ ⁨דָּבָר⁩ ⁨זֶה⁩ ⁨גָּמָל⁩ ⁨שׁוּק⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨גַּן⁩ ⁨שֵׁם⁩ ⁨מֹשֶׁה⁩ ⁨נֵר⁩ ⁨יָפֶה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
-| ⁨אַבָּא⁩ | ab-baw | ab-baw | ab-baw: the dot in the middle closes one beat, opens the next. |  | ⁨מָה⁩ ⁨גַּם⁩ ⁨כֶּלֶב⁩ ⁨סוּס⁩ ⁨חַלָּה⁩ ⁨גַּל⁩ ⁨סֻכָה⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨יֶלֶד⁩ ⁨טוֹב⁩ ⁨כִּסֵּא⁩ ⁨חָלָה⁩ ⁨עֵץ⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨אִמָּא⁩ ⁨סֻכָּה⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּג⁩ ⁨דָּבָר⁩ ⁨זֶה⁩ ⁨גָּמָל⁩ ⁨שׁוּק⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨גַּן⁩ ⁨שֵׁם⁩ ⁨מֹשֶׁה⁩ ⁨נֵר⁩ ⁨יָפֶה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
-| ⁨כִּסֵּא⁩ | kis-say | kis-say | kis-say: the dot in the middle closes one beat, opens the next. |  | ⁨מָה⁩ ⁨גַּם⁩ ⁨כֶּלֶב⁩ ⁨סוּס⁩ ⁨חַלָּה⁩ ⁨גַּל⁩ ⁨סֻכָה⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨יֶלֶד⁩ ⁨טוֹב⁩ ⁨אַבָּא⁩ ⁨חָלָה⁩ ⁨עֵץ⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨אִמָּא⁩ ⁨סֻכָּה⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּג⁩ ⁨דָּבָר⁩ ⁨זֶה⁩ ⁨גָּמָל⁩ ⁨שׁוּק⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨גַּן⁩ ⁨שֵׁם⁩ ⁨מֹשֶׁה⁩ ⁨נֵר⁩ ⁨יָפֶה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
-| ⁨סֻכָה⁩ | soo-chaw | soo-chaw | soo-chaw: no dot in the Kaf, so it says ch. | ⁨סֻכָּה⁩ | ⁨סֻכָּה⁩ ⁨מָה⁩ ⁨כֶּלֶב⁩ ⁨גַּל⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨אַבָּא⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨שֶׁמֶשׁ⁩ ⁨אִמָּא⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּבָר⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨כִּסֵּא⁩ ⁨מֹשֶׁה⁩ ⁨גַּם⁩ ⁨יָפֶה⁩ ⁨חָלָה⁩ ⁨סוּס⁩ ⁨גַּן⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
-| ⁨חָלָה⁩ | chaw-law | chaw-law | chaw-law: no dot in the Lamed. Two open beats. | ⁨חַלָּה⁩ | ⁨חַלָּה⁩ ⁨מָה⁩ ⁨כֶּלֶב⁩ ⁨גַּל⁩ ⁨חָלָב⁩ ⁨קָרָא⁩ ⁨אַבָּא⁩ ⁨בָּא⁩ ⁨לֹא⁩ ⁨שֶׁמֶשׁ⁩ ⁨אִמָּא⁩ ⁨שָׂדֶה⁩ ⁨שׁוֹפָר⁩ ⁨דָּבָר⁩ ⁨מִן⁩ ⁨קוֹל⁩ ⁨סֵפֶר⁩ ⁨תּוֹרָה⁩ ⁨כִּסֵּא⁩ ⁨מֹשֶׁה⁩ ⁨גַּם⁩ ⁨יָפֶה⁩ ⁨סֻכָה⁩ ⁨סֻכָּה⁩ ⁨סוּס⁩ ⁨גַּן⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
+| ⁨שַׁבָּת⁩ | shab-bos | shab-bos | shab-bos: the dot in the middle closes one beat, opens the next. |  | ⁨סֻכָּה⁩ ⁨כִּסֵּא⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨מִטָּה⁩ ⁨סֻכָה⁩ ⁨חָלָה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
+| ⁨אִמָּא⁩ | im-maw | im-maw | im-maw: the dot in the middle closes one beat, opens the next. |  | ⁨סֻכָּה⁩ ⁨כִּסֵּא⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨מִטָּה⁩ ⁨סֻכָה⁩ ⁨חָלָה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨סֻכָּה⁩ | sook-kaw | sook-kaw | sook-kaw: the dot in the middle closes one beat, opens the next. | ⁨סֻכָה⁩ | ⁨סֻכָה⁩ ⁨אִמָּא⁩ ⁨חַלָּה⁩ ⁨כִּסֵּא⁩ ⁨אַבָּא⁩ ⁨מִטָּה⁩ ⁨חָלָה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨חַלָּה⁩ | chal-law | chal-law | chal-law: the dot in the middle closes one beat, opens the next. | ⁨חָלָה⁩ | ⁨חָלָה⁩ ⁨אִמָּא⁩ ⁨סֻכָּה⁩ ⁨כִּסֵּא⁩ ⁨סֻכָה⁩ ⁨אַבָּא⁩ ⁨מִטָּה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
+| ⁨מִטָּה⁩ | mit-taw | mit-taw | mit-taw: the dot in the middle closes one beat, opens the next. |  | ⁨אִמָּא⁩ ⁨כִּסֵּא⁩ ⁨אַבָּא⁩ ⁨סֻכָּה⁩ ⁨חַלָּה⁩ ⁨סֻכָה⁩ ⁨חָלָה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
+| ⁨אַבָּא⁩ | ab-baw | ab-baw | ab-baw: the dot in the middle closes one beat, opens the next. |  | ⁨אִמָּא⁩ ⁨כִּסֵּא⁩ ⁨מִטָּה⁩ ⁨סֻכָּה⁩ ⁨חַלָּה⁩ ⁨סֻכָה⁩ ⁨חָלָה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
+| ⁨כִּסֵּא⁩ | kis-say | kis-say | kis-say: the dot in the middle closes one beat, opens the next. |  | ⁨אִמָּא⁩ ⁨אַבָּא⁩ ⁨מִטָּה⁩ ⁨סֻכָּה⁩ ⁨חַלָּה⁩ ⁨סֻכָה⁩ ⁨חָלָה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
+| ⁨סֻכָה⁩ | soo-chaw | soo-chaw | soo-chaw: no dot in the Kaf, so it says ch. | ⁨סֻכָּה⁩ | ⁨סֻכָּה⁩ ⁨אִמָּא⁩ ⁨מִטָּה⁩ ⁨אַבָּא⁩ ⁨כִּסֵּא⁩ ⁨חַלָּה⁩ ⁨חָלָה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
+| ⁨חָלָה⁩ | chaw-law | chaw-law | chaw-law: no dot in the Lamed. Two open beats. | ⁨חַלָּה⁩ | ⁨חַלָּה⁩ ⁨אִמָּא⁩ ⁨סֻכָּה⁩ ⁨אַבָּא⁩ ⁨כִּסֵּא⁩ ⁨מִטָּה⁩ ⁨סֻכָה⁩ | src/KriyahMore.html K2 LK.KRI.L02.05.a |
 
 ### W3.6 · First real words (`LK.KRI.L02.06.a`)
 
 | Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
 |---|---|---|---|---|---|---|
-| ⁨שָׁלוֹם⁩ | shaw-lohm | shaw-lohm | shaw-lohm: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨בָּרוּךְ⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אֱמֶת⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨אַבְרָהָם⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
-| ⁨אָמֵן⁩ | aw-mayn | aw-mayn | aw-mayn: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨בָּרוּךְ⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אֱמֶת⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨אַבְרָהָם⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
-| ⁨מִצְוָה⁩ | mitz-vaw | mitz-vaw | mitz-vaw: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨בָּרוּךְ⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אֱמֶת⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨אַבְרָהָם⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
-| ⁨אַבְרָהָם⁩ | av-raw-hawm | av-raw-hawm | av-raw-hawm: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨בָּרוּךְ⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אֱמֶת⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨מִצְוָה⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
-| ⁨אֱמֶת⁩ | eh-mes | eh-mes | eh-mes: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨בָּרוּךְ⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אַבְרָהָם⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨מִצְוָה⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
-| ⁨חֶסֶד⁩ | cheh-sed | cheh-sed | cheh-sed: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨בָּרוּךְ⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨אֱמֶת⁩ ⁨חֲנֻכָּה⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אַבְרָהָם⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨מִצְוָה⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
-| ⁨בָּרוּךְ⁩ | baw-rooch | baw-rooch | baw-rooch: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨חֶסֶד⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨אֱמֶת⁩ ⁨חֲנֻכָּה⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אַבְרָהָם⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨מִצְוָה⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
-| ⁨חֲנֻכָּה⁩ | cha-noo-kaw | cha-noo-kaw | cha-noo-kaw: read it beat by beat, then say the whole word. |  | ⁨מִן⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨חֶסֶד⁩ ⁨שׁוּק⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨גַּל⁩ ⁨דָּבָר⁩ ⁨אֱמֶת⁩ ⁨בָּרוּךְ⁩ ⁨יֶלֶד⁩ ⁨זָהָב⁩ ⁨מָה⁩ ⁨חָלָה⁩ ⁨סֻכָּה⁩ ⁨שֶׁמֶשׁ⁩ ⁨אַבָּא⁩ ⁨סֻכָה⁩ ⁨בָּא⁩ ⁨אַבְרָהָם⁩ ⁨סַל⁩ ⁨טוֹב⁩ ⁨יָד⁩ ⁨אוֹר⁩ ⁨מִצְוָה⁩ ⁨לֶחֶם⁩ ⁨מֹשֶׁה⁩ ⁨יוֹם⁩ ⁨תּוֹרָה⁩ ⁨חַלָּה⁩ ⁨נֵר⁩ ⁨עֵץ⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨לֵב⁩ ⁨שׁוֹפָר⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
+| ⁨שָׁלוֹם⁩ | shaw-lohm | shaw-lohm | shaw-lohm: read it beat by beat, then say the whole word. |  | ⁨אַבְרָהָם⁩ ⁨חֶסֶד⁩ ⁨אֱמֶת⁩ ⁨בָּרוּךְ⁩ ⁨מִצְוָה⁩ ⁨חֲנֻכָּה⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
+| ⁨אָמֵן⁩ | aw-mayn | aw-mayn | aw-mayn: read it beat by beat, then say the whole word. |  | ⁨אַבְרָהָם⁩ ⁨חֶסֶד⁩ ⁨אֱמֶת⁩ ⁨בָּרוּךְ⁩ ⁨מִצְוָה⁩ ⁨חֲנֻכָּה⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
+| ⁨מִצְוָה⁩ | mitz-vaw | mitz-vaw | mitz-vaw: read it beat by beat, then say the whole word. |  | ⁨אַבְרָהָם⁩ ⁨חֶסֶד⁩ ⁨אֱמֶת⁩ ⁨בָּרוּךְ⁩ ⁨אָמֵן⁩ ⁨חֲנֻכָּה⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
+| ⁨אַבְרָהָם⁩ | av-raw-hawm | av-raw-hawm | av-raw-hawm: read it beat by beat, then say the whole word. |  | ⁨מִצְוָה⁩ ⁨חֶסֶד⁩ ⁨אֱמֶת⁩ ⁨בָּרוּךְ⁩ ⁨אָמֵן⁩ ⁨חֲנֻכָּה⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles |
+| ⁨אֱמֶת⁩ | eh-mes | eh-mes | eh-mes: read it beat by beat, then say the whole word. |  | ⁨מִצְוָה⁩ ⁨חֶסֶד⁩ ⁨אַבְרָהָם⁩ ⁨בָּרוּךְ⁩ ⁨אָמֵן⁩ ⁨חֲנֻכָּה⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
+| ⁨חֶסֶד⁩ | cheh-sed | cheh-sed | cheh-sed: read it beat by beat, then say the whole word. |  | ⁨מִצְוָה⁩ ⁨אֱמֶת⁩ ⁨אַבְרָהָם⁩ ⁨בָּרוּךְ⁩ ⁨אָמֵן⁩ ⁨חֲנֻכָּה⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
+| ⁨בָּרוּךְ⁩ | baw-rooch | baw-rooch | baw-rooch: read it beat by beat, then say the whole word. |  | ⁨מִצְוָה⁩ ⁨אֱמֶת⁩ ⁨אַבְרָהָם⁩ ⁨חֶסֶד⁩ ⁨אָמֵן⁩ ⁨חֲנֻכָּה⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
+| ⁨חֲנֻכָּה⁩ | cha-noo-kaw | cha-noo-kaw | cha-noo-kaw: read it beat by beat, then say the whole word. |  | ⁨מִצְוָה⁩ ⁨אֱמֶת⁩ ⁨אַבְרָהָם⁩ ⁨חֶסֶד⁩ ⁨אָמֵן⁩ ⁨בָּרוּךְ⁩ | src/KriyahMore.html K2 LK.KRI.L02.06.a |
 
 
 ## Tricky Dunes (W4)
@@ -374,9 +374,9 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨וַיֹּאמֶר⁩ | (rule) | lesson's answer: **No sneaky ah** | At the very end: ah first, then the letter. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 3) |
 | ⁨אַבְרָהָם⁩ | (rule) | lesson's answer: **No sneaky ah** | At the very end: ah first, then the letter. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 3) |
 | ⁨אָנֹכִי⁩ | (rule) | lesson's answer: **No sneaky ah** | At the very end: ah first, then the letter. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, sort 3) |
-| ⁨נֹחַ⁩ | No-ach | No-ach | No-ach: At the very end: ah first, then the letter. |  | ⁨בָּא⁩ ⁨לֶחֶם⁩ ⁨יָפֶה⁩ ⁨גַּל⁩ ⁨קָרָא⁩ ⁨מִצְוָה⁩ ⁨רוּחַ⁩ ⁨סֵפֶר⁩ ⁨שָׂדֶה⁩ ⁨שׁוּק⁩ ⁨תּוֹרָה⁩ ⁨עֵץ⁩ ⁨לֵב⁩ ⁨אַבָּא⁩ ⁨נֵר⁩ ⁨חֶסֶד⁩ ⁨דָּבָר⁩ ⁨סַל⁩ ⁨חָלָה⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨אַבְרָהָם⁩ ⁨כִּסֵּא⁩ ⁨חָלָב⁩ ⁨מֹשֶׁה⁩ ⁨גַּן⁩ ⁨שׁוֹפָר⁩ ⁨מִן⁩ ⁨סֻכָה⁩ ⁨אִמָּא⁩ ⁨זֶה⁩ ⁨סֻכָּה⁩ ⁨שֵׁם⁩ ⁨אָמֵן⁩ ⁨דּוֹד⁩ ⁨מִטָּה⁩ ⁨חַלָּה⁩ ⁨הוּא⁩ ⁨גָּמָל⁩ ⁨יָד⁩ ⁨בָרַח⁩ ⁨יוֹם⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
-| ⁨רוּחַ⁩ | Roo-ach | Roo-ach | Roo-ach: At the very end: ah first, then the letter. |  | ⁨בָּא⁩ ⁨לֶחֶם⁩ ⁨יָפֶה⁩ ⁨גַּל⁩ ⁨קָרָא⁩ ⁨מִצְוָה⁩ ⁨נֹחַ⁩ ⁨סֵפֶר⁩ ⁨שָׂדֶה⁩ ⁨שׁוּק⁩ ⁨תּוֹרָה⁩ ⁨עֵץ⁩ ⁨לֵב⁩ ⁨אַבָּא⁩ ⁨נֵר⁩ ⁨חֶסֶד⁩ ⁨דָּבָר⁩ ⁨סַל⁩ ⁨חָלָה⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨אַבְרָהָם⁩ ⁨כִּסֵּא⁩ ⁨חָלָב⁩ ⁨מֹשֶׁה⁩ ⁨גַּן⁩ ⁨שׁוֹפָר⁩ ⁨מִן⁩ ⁨סֻכָה⁩ ⁨אִמָּא⁩ ⁨זֶה⁩ ⁨סֻכָּה⁩ ⁨שֵׁם⁩ ⁨אָמֵן⁩ ⁨דּוֹד⁩ ⁨מִטָּה⁩ ⁨חַלָּה⁩ ⁨הוּא⁩ ⁨גָּמָל⁩ ⁨יָד⁩ ⁨בָרַח⁩ ⁨יוֹם⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
-| ⁨בָרַח⁩ | vaw-rach | vaw-rach | vaw-rach: At the very end: ah first, then the letter. |  | ⁨בָּא⁩ ⁨לֶחֶם⁩ ⁨יָפֶה⁩ ⁨גַּל⁩ ⁨קָרָא⁩ ⁨מִצְוָה⁩ ⁨נֹחַ⁩ ⁨סֵפֶר⁩ ⁨שָׂדֶה⁩ ⁨שׁוּק⁩ ⁨תּוֹרָה⁩ ⁨עֵץ⁩ ⁨לֵב⁩ ⁨אַבָּא⁩ ⁨נֵר⁩ ⁨חֶסֶד⁩ ⁨דָּבָר⁩ ⁨סַל⁩ ⁨חָלָה⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨אַבְרָהָם⁩ ⁨כִּסֵּא⁩ ⁨חָלָב⁩ ⁨מֹשֶׁה⁩ ⁨גַּן⁩ ⁨שׁוֹפָר⁩ ⁨מִן⁩ ⁨סֻכָה⁩ ⁨אִמָּא⁩ ⁨זֶה⁩ ⁨סֻכָּה⁩ ⁨שֵׁם⁩ ⁨אָמֵן⁩ ⁨דּוֹד⁩ ⁨מִטָּה⁩ ⁨חַלָּה⁩ ⁨הוּא⁩ ⁨גָּמָל⁩ ⁨יָד⁩ ⁨רוּחַ⁩ ⁨יוֹם⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
+| ⁨נֹחַ⁩ | No-ach | No-ach | No-ach: At the very end: ah first, then the letter. |  | ⁨רוּחַ⁩ ⁨בָרַח⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
+| ⁨רוּחַ⁩ | Roo-ach | Roo-ach | Roo-ach: At the very end: ah first, then the letter. |  | ⁨נֹחַ⁩ ⁨בָרַח⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
+| ⁨בָרַח⁩ | vaw-rach | vaw-rach | vaw-rach: At the very end: ah first, then the letter. |  | ⁨נֹחַ⁩ ⁨רוּחַ⁩ | src/OneBiteDataKodesh.html line 228 (LK.KRI.L03.02.a, match) |
 
 ### W4.2 · A Hei with a dot (`LK.KRI.L03.03.a`)
 
@@ -400,9 +400,9 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨עֲקָרָה⁩ | (rule) | lesson's answer: **No speaking Hei** | Dot inside: breathe out h. Empty: quiet. |  | Last Hei speaks | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
 | ⁨אֵין⁩ | (rule) | lesson's answer: **No speaking Hei** | Dot inside: breathe out h. Empty: quiet. |  | Last Hei speaks | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
 | ⁨וָלָֽד⁩ | (rule) | lesson's answer: **No speaking Hei** | Dot inside: breathe out h. Empty: quiet. |  | Last Hei speaks | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, sort 3) |
-| ⁨כַּדָּהּ⁩ | kad-dawh | kad-dawh | kad-dawh: Dot inside: breathe out h. Empty: quiet. |  | ⁨לֶחֶם⁩ ⁨יוֹם⁩ ⁨שָׁלוֹם⁩ ⁨אִמָּא⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨מִצְוָה⁩ ⁨מִטָּה⁩ ⁨שׁוֹפָר⁩ ⁨מָה⁩ ⁨זֶה⁩ ⁨שַׁבָּת⁩ ⁨אַבָּא⁩ ⁨בָרַח⁩ ⁨זָהָב⁩ ⁨נֹחַ⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨אוֹר⁩ ⁨יָפֶה⁩ ⁨בָּא⁩ ⁨נֵר⁩ ⁨גַּם⁩ ⁨טוֹב⁩ ⁨אֱמֶת⁩ ⁨קָרָא⁩ ⁨הוּא⁩ ⁨דָּג⁩ ⁨עֵץ⁩ ⁨יֶלֶד⁩ ⁨חָלָה⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨שֵׁם⁩ ⁨חָלָב⁩ ⁨שָׂדֶה⁩ ⁨כִּסֵּא⁩ ⁨בָּרוּךְ⁩ ⁨סַל⁩ ⁨אָמֵן⁩ ⁨רוּחַ⁩ ⁨תּוֹרָה⁩ ⁨סֻכָּה⁩ ⁨גַּל⁩ ⁨מֹשֶׁה⁩ ⁨כֶּלֶב⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
-| ⁨אִשָּׁה⁩ | ish-shaw | ish-shaw | ish-shaw: Dot inside: breathe out h. Empty: quiet. |  | ⁨לֶחֶם⁩ ⁨יוֹם⁩ ⁨שָׁלוֹם⁩ ⁨אִמָּא⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨מִצְוָה⁩ ⁨מִטָּה⁩ ⁨שׁוֹפָר⁩ ⁨מָה⁩ ⁨זֶה⁩ ⁨שַׁבָּת⁩ ⁨אַבָּא⁩ ⁨בָרַח⁩ ⁨זָהָב⁩ ⁨נֹחַ⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨אוֹר⁩ ⁨יָפֶה⁩ ⁨בָּא⁩ ⁨נֵר⁩ ⁨גַּם⁩ ⁨טוֹב⁩ ⁨אֱמֶת⁩ ⁨קָרָא⁩ ⁨הוּא⁩ ⁨דָּג⁩ ⁨עֵץ⁩ ⁨יֶלֶד⁩ ⁨חָלָה⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨שֵׁם⁩ ⁨חָלָב⁩ ⁨שָׂדֶה⁩ ⁨כִּסֵּא⁩ ⁨בָּרוּךְ⁩ ⁨סַל⁩ ⁨אָמֵן⁩ ⁨רוּחַ⁩ ⁨תּוֹרָה⁩ ⁨סֻכָּה⁩ ⁨גַּל⁩ ⁨מֹשֶׁה⁩ ⁨כֶּלֶב⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
-| ⁨אִמָּהּ⁩ | im-mawh | im-mawh | im-mawh: Dot inside: breathe out h. Empty: quiet. |  | ⁨לֶחֶם⁩ ⁨יוֹם⁩ ⁨שָׁלוֹם⁩ ⁨אִמָּא⁩ ⁨סֵפֶר⁩ ⁨לֵב⁩ ⁨מִצְוָה⁩ ⁨מִטָּה⁩ ⁨שׁוֹפָר⁩ ⁨מָה⁩ ⁨זֶה⁩ ⁨שַׁבָּת⁩ ⁨אַבָּא⁩ ⁨בָרַח⁩ ⁨זָהָב⁩ ⁨נֹחַ⁩ ⁨חֶסֶד⁩ ⁨חֲנֻכָּה⁩ ⁨אוֹר⁩ ⁨יָפֶה⁩ ⁨בָּא⁩ ⁨נֵר⁩ ⁨גַּם⁩ ⁨טוֹב⁩ ⁨אֱמֶת⁩ ⁨קָרָא⁩ ⁨הוּא⁩ ⁨דָּג⁩ ⁨עֵץ⁩ ⁨יֶלֶד⁩ ⁨חָלָה⁩ ⁨שֶׁמֶשׁ⁩ ⁨דָּבָר⁩ ⁨לֹא⁩ ⁨דּוֹד⁩ ⁨שֵׁם⁩ ⁨חָלָב⁩ ⁨שָׂדֶה⁩ ⁨כִּסֵּא⁩ ⁨בָּרוּךְ⁩ ⁨סַל⁩ ⁨אָמֵן⁩ ⁨רוּחַ⁩ ⁨תּוֹרָה⁩ ⁨סֻכָּה⁩ ⁨גַּל⁩ ⁨מֹשֶׁה⁩ ⁨כֶּלֶב⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
+| ⁨כַּדָּהּ⁩ | kad-dawh | kad-dawh | kad-dawh: Dot inside: breathe out h. Empty: quiet. |  | ⁨אִשָּׁה⁩ ⁨אִמָּהּ⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
+| ⁨אִשָּׁה⁩ | ish-shaw | ish-shaw | ish-shaw: Dot inside: breathe out h. Empty: quiet. |  | ⁨כַּדָּהּ⁩ ⁨אִמָּהּ⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
+| ⁨אִמָּהּ⁩ | im-mawh | im-mawh | im-mawh: Dot inside: breathe out h. Empty: quiet. |  | ⁨כַּדָּהּ⁩ ⁨אִשָּׁה⁩ | src/OneBiteDataKodesh.html line 255 (LK.KRI.L03.03.a, match) |
 
 ### W4.3 · Sheva in the middle (`LK.KRI.L03.04.a`)
 
@@ -441,9 +441,9 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨יֹשֵׁב⁩ | (rule) | lesson's answer: **Hat for the letter before** | Check the letter before! |  | Hat for the Shin or Sin | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 3) |
 | ⁨שֹׁמֵעַ⁩ | (rule) | lesson's answer: **Hat for the Shin or Sin** | Check the letter before! |  | Hat for the letter before | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 3) |
 | ⁨כִּבְשֹׂת⁩ | (rule) | lesson's answer: **Hat for the Shin or Sin** | Check the letter before! |  | Hat for the letter before | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, sort 3) |
-| ⁨מִצְוֺתַי⁩ | mitz-vo-sai | mitz-vo-sai | mitz-vo-sai: Check the letter before! |  | ⁨תּוֹרָה⁩ ⁨סֻכָה⁩ ⁨סֻכָּה⁩ ⁨חָלָה⁩ ⁨שָׁלוֹם⁩ ⁨נֹחַ⁩ ⁨יֶלֶד⁩ ⁨שָׂדֶה⁩ ⁨חֶסֶד⁩ ⁨בָרַח⁩ ⁨בָּרוּךְ⁩ ⁨מָה⁩ ⁨אִשָּׁה⁩ ⁨שֶׁמֶשׁ⁩ ⁨כַּדָּהּ⁩ ⁨מִן⁩ ⁨שׁוֹפָר⁩ ⁨יוֹם⁩ ⁨דָּבָר⁩ ⁨רוּחַ⁩ ⁨עֲוֺן⁩ ⁨יָד⁩ ⁨יָפֶה⁩ ⁨נֵר⁩ ⁨אֱמֶת⁩ ⁨דָּג⁩ ⁨לֹא⁩ ⁨גַּל⁩ ⁨סַל⁩ ⁨זֶה⁩ ⁨קוֹל⁩ ⁨כֶּלֶב⁩ ⁨אַבָּא⁩ ⁨לֶחֶם⁩ ⁨אוֹר⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨מֹשֶׁה⁩ ⁨אָמֵן⁩ ⁨אִמָּהּ⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨בָּא⁩ ⁨מִטָּה⁩ ⁨דּוֹד⁩ ⁨זָהָב⁩ ⁨גַּם⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
-| ⁨עֲוֺן⁩ | a-von | a-von | a-von: Check the letter before! |  | ⁨תּוֹרָה⁩ ⁨סֻכָה⁩ ⁨סֻכָּה⁩ ⁨חָלָה⁩ ⁨שָׁלוֹם⁩ ⁨נֹחַ⁩ ⁨יֶלֶד⁩ ⁨שָׂדֶה⁩ ⁨חֶסֶד⁩ ⁨בָרַח⁩ ⁨בָּרוּךְ⁩ ⁨מָה⁩ ⁨אִשָּׁה⁩ ⁨שֶׁמֶשׁ⁩ ⁨כַּדָּהּ⁩ ⁨מִן⁩ ⁨שׁוֹפָר⁩ ⁨יוֹם⁩ ⁨דָּבָר⁩ ⁨רוּחַ⁩ ⁨מִצְוֺתַי⁩ ⁨יָד⁩ ⁨יָפֶה⁩ ⁨נֵר⁩ ⁨אֱמֶת⁩ ⁨דָּג⁩ ⁨לֹא⁩ ⁨גַּל⁩ ⁨סַל⁩ ⁨זֶה⁩ ⁨קוֹל⁩ ⁨כֶּלֶב⁩ ⁨אַבָּא⁩ ⁨לֶחֶם⁩ ⁨אוֹר⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨מֹשֶׁה⁩ ⁨אָמֵן⁩ ⁨אִמָּהּ⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨בָּא⁩ ⁨מִטָּה⁩ ⁨דּוֹד⁩ ⁨זָהָב⁩ ⁨גַּם⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
-| ⁨חֻקּוֹתַי⁩ | chuk-ko-sai | chuk-ko-sai | chuk-ko-sai: Check the letter before! |  | ⁨תּוֹרָה⁩ ⁨סֻכָה⁩ ⁨סֻכָּה⁩ ⁨חָלָה⁩ ⁨שָׁלוֹם⁩ ⁨נֹחַ⁩ ⁨יֶלֶד⁩ ⁨שָׂדֶה⁩ ⁨חֶסֶד⁩ ⁨בָרַח⁩ ⁨בָּרוּךְ⁩ ⁨מָה⁩ ⁨אִשָּׁה⁩ ⁨שֶׁמֶשׁ⁩ ⁨כַּדָּהּ⁩ ⁨מִן⁩ ⁨שׁוֹפָר⁩ ⁨יוֹם⁩ ⁨דָּבָר⁩ ⁨רוּחַ⁩ ⁨מִצְוֺתַי⁩ ⁨יָד⁩ ⁨יָפֶה⁩ ⁨נֵר⁩ ⁨אֱמֶת⁩ ⁨דָּג⁩ ⁨לֹא⁩ ⁨גַּל⁩ ⁨סַל⁩ ⁨זֶה⁩ ⁨קוֹל⁩ ⁨כֶּלֶב⁩ ⁨אַבָּא⁩ ⁨לֶחֶם⁩ ⁨אוֹר⁩ ⁨כִּסֵּא⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨מֹשֶׁה⁩ ⁨אָמֵן⁩ ⁨אִמָּהּ⁩ ⁨שַׁבָּת⁩ ⁨קָרָא⁩ ⁨בָּא⁩ ⁨מִטָּה⁩ ⁨דּוֹד⁩ ⁨זָהָב⁩ ⁨גַּם⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
+| ⁨מִצְוֺתַי⁩ | mitz-vo-sai | mitz-vo-sai | mitz-vo-sai: Check the letter before! |  | ⁨חֻקּוֹתַי⁩ ⁨עֲוֺן⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
+| ⁨עֲוֺן⁩ | a-von | a-von | a-von: Check the letter before! |  | ⁨חֻקּוֹתַי⁩ ⁨מִצְוֺתַי⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
+| ⁨חֻקּוֹתַי⁩ | chuk-ko-sai | chuk-ko-sai | chuk-ko-sai: Check the letter before! |  | ⁨עֲוֺן⁩ ⁨מִצְוֺתַי⁩ | src/OneBiteDataKodesh.html line 309 (LK.KRI.L03.05.a, match) |
 
 ### W4.5 · Check the end (`LK.KRI.L03.06.a`)
 
@@ -460,9 +460,9 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨קוּם⁩ | (rule) | lesson's answer: **No trick at the end** | Pieces first, check the end, then fast. |  | A trick at the end | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 2) |
 | ⁨בָּאָרֶץ⁩ | (rule) | lesson's answer: **No trick at the end** | Pieces first, check the end, then fast. |  | A trick at the end | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 2) |
 | ⁨אֶתְּנֶֽנָּה⁩ | (rule) | lesson's answer: **No trick at the end** | Pieces first, check the end, then fast. |  | A trick at the end | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, sort 2) |
-| ⁨לִגְמַלֶּיךָ⁩ | lig-ma-le-chaw | lig-ma-le-chaw | lig-ma-le-chaw: Pieces first, check the end, then fast. |  | ⁨יָד⁩ ⁨מִטָּה⁩ ⁨זָהָב⁩ ⁨אוֹר⁩ ⁨מִכַּדֵּֽךְ⁩ ⁨דָּבָר⁩ ⁨חֲנֻכָּה⁩ ⁨אִשָּׁה⁩ ⁨כַּדָּהּ⁩ ⁨תּוֹרָה⁩ ⁨אַבְרָהָם⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨סֻכָּה⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨שׁוּק⁩ ⁨נֹחַ⁩ ⁨לֹא⁩ ⁨מָה⁩ ⁨עֲוֺן⁩ ⁨בָּא⁩ ⁨מִצְוֺתַי⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨רוּחַ⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨בָרַח⁩ ⁨לֶחֶם⁩ ⁨חָלָה⁩ ⁨אִמָּהּ⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨יוֹם⁩ ⁨שַׁבָּת⁩ ⁨אֱמֶת⁩ ⁨חֶסֶד⁩ ⁨אִמָּא⁩ ⁨הוּא⁩ ⁨חָלָב⁩ ⁨לֵב⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
-| ⁨מִכַּדֵּֽךְ⁩ | mi-kad-daych | mi-kad-daych | mi-kad-daych: Pieces first, check the end, then fast. |  | ⁨יָד⁩ ⁨מִטָּה⁩ ⁨זָהָב⁩ ⁨אוֹר⁩ ⁨לִגְמַלֶּיךָ⁩ ⁨דָּבָר⁩ ⁨חֲנֻכָּה⁩ ⁨אִשָּׁה⁩ ⁨כַּדָּהּ⁩ ⁨תּוֹרָה⁩ ⁨אַבְרָהָם⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨סֻכָּה⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨שׁוּק⁩ ⁨נֹחַ⁩ ⁨לֹא⁩ ⁨מָה⁩ ⁨עֲוֺן⁩ ⁨בָּא⁩ ⁨מִצְוֺתַי⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨רוּחַ⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨בָרַח⁩ ⁨לֶחֶם⁩ ⁨חָלָה⁩ ⁨אִמָּהּ⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨יוֹם⁩ ⁨שַׁבָּת⁩ ⁨אֱמֶת⁩ ⁨חֶסֶד⁩ ⁨אִמָּא⁩ ⁨הוּא⁩ ⁨חָלָב⁩ ⁨לֵב⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
-| ⁨וַיַּבְרֵךְ⁩ | va-yav-raych | va-yav-raych | va-yav-raych: Pieces first, check the end, then fast. |  | ⁨יָד⁩ ⁨מִטָּה⁩ ⁨זָהָב⁩ ⁨אוֹר⁩ ⁨לִגְמַלֶּיךָ⁩ ⁨דָּבָר⁩ ⁨חֲנֻכָּה⁩ ⁨אִשָּׁה⁩ ⁨כַּדָּהּ⁩ ⁨תּוֹרָה⁩ ⁨אַבְרָהָם⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨סֻכָּה⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨שׁוּק⁩ ⁨נֹחַ⁩ ⁨לֹא⁩ ⁨מָה⁩ ⁨עֲוֺן⁩ ⁨בָּא⁩ ⁨מִצְוֺתַי⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨רוּחַ⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨בָרַח⁩ ⁨לֶחֶם⁩ ⁨חָלָה⁩ ⁨אִמָּהּ⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨יוֹם⁩ ⁨שַׁבָּת⁩ ⁨אֱמֶת⁩ ⁨חֶסֶד⁩ ⁨אִמָּא⁩ ⁨הוּא⁩ ⁨חָלָב⁩ ⁨לֵב⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
+| ⁨לִגְמַלֶּיךָ⁩ | lig-ma-le-chaw | lig-ma-le-chaw | lig-ma-le-chaw: Pieces first, check the end, then fast. |  | ⁨וַיַּבְרֵךְ⁩ ⁨מִכַּדֵּֽךְ⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
+| ⁨מִכַּדֵּֽךְ⁩ | mi-kad-daych | mi-kad-daych | mi-kad-daych: Pieces first, check the end, then fast. |  | ⁨וַיַּבְרֵךְ⁩ ⁨לִגְמַלֶּיךָ⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
+| ⁨וַיַּבְרֵךְ⁩ | va-yav-raych | va-yav-raych | va-yav-raych: Pieces first, check the end, then fast. |  | ⁨מִכַּדֵּֽךְ⁩ ⁨לִגְמַלֶּיךָ⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
 
 
 ## Siddur Springs (W5)
@@ -549,6 +549,113 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨וְהָאֵר עֵינֵֽינוּ בְּתוֹרָתֶֽךָ⁩ | (phrase) | means: **light up our eyes** | It means: light up our eyes. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
 | ⁨וְדַבֵּק לִבֵּֽנוּ בְּמִצְוֹתֶֽיךָ⁩ | (phrase) | means: **attach our hearts** | It means: attach our hearts. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
 | ⁨שִׂים שָׁלוֹם⁩ → ⁨טוֹבָה וּבְרָכָה⁩ → ⁨חֵן וָחֶֽסֶד וְרַחֲמִים⁩ | (in order) | Build the start of the Sim Shalom line from its trains. | A train ends where its idea ends. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, tiles in order) |
+
+
+## Chumash Camp (W6)
+
+### W6.1 · First Chumash words (`LK.CHU.L02.02`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨שָׁמָיִם⁩ | (rule) | lesson's answer: **Up high** | Sun word: day. Up word: sky. Down word: land. |  | Down low | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, sort 1) |
+| ⁨אוֹר⁩ | (rule) | lesson's answer: **Up high** | Sun word: day. Up word: sky. Down word: land. |  | Down low | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, sort 1) |
+| ⁨אֶרֶץ⁩ | (rule) | lesson's answer: **Down low** | Sun word: day. Up word: sky. Down word: land. |  | Up high | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, sort 1) |
+| ⁨אוֹר⁩ | (rule) | lesson's answer: **Day one** | Sun word: day. Up word: sky. Down word: land. |  | Day two · Day three | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, sort 2) |
+| ⁨יוֹם⁩ | (rule) | lesson's answer: **Day one** | Sun word: day. Up word: sky. Down word: land. |  | Day two · Day three | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, sort 2) |
+| ⁨שָׁמָיִם⁩ | (rule) | lesson's answer: **Day two** | Sun word: day. Up word: sky. Down word: land. |  | Day one · Day three | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, sort 2) |
+| ⁨אֶרֶץ⁩ | (rule) | lesson's answer: **Day three** | Sun word: day. Up word: sky. Down word: land. |  | Day one · Day two | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, sort 2) |
+| ⁨עֵץ⁩ | (rule) | lesson's answer: **Day three** | Sun word: day. Up word: sky. Down word: land. |  | Day one · Day two | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, sort 2) |
+| ⁨שָׁמָיִם⁩ | (phrase) | means: **sky** | It means: sky. |  |  | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, match) |
+| ⁨יוֹם⁩ | (phrase) | means: **day** | It means: day. |  |  | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, match) |
+| ⁨לָיְלָה⁩ | (phrase) | means: **night** | It means: night. |  |  | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, match) |
+| ⁨אֶרֶץ⁩ | (phrase) | means: **land** | It means: land. |  |  | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, match) |
+| ⁨עֵץ⁩ | (phrase) | means: **a tree** | It means: a tree. |  |  | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, match) |
+| ⁨מַיִם⁩ | (phrase) | means: **water** | It means: water. |  |  | src/OneBiteDataKodesh.html line 1041 (LK.CHU.L02.02, match) |
+
+### W6.2 · The hook means and (`LK.CHU.L02.03`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨וְעֵץ⁩ | (rule) | lesson's answer: **Hook in front** | A hook in front means and: and a tree. |  | No hook in front | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 1) |
+| ⁨וְחֹשֶׁךְ⁩ | (rule) | lesson's answer: **Hook in front** | A hook in front means and: and a tree. |  | No hook in front | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 1) |
+| ⁨עֵץ⁩ | (rule) | lesson's answer: **No hook in front** | A hook in front means and: and a tree. |  | Hook in front | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 1) |
+| ⁨אוֹר⁩ | (rule) | lesson's answer: **No hook in front** | A hook in front means and: and a tree. |  | Hook in front | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 1) |
+| ⁨וָבֹהוּ⁩ | (rule) | lesson's answer: **Means and** | A hook in front means and: and a tree. |  | Not and | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 2) |
+| ⁨וּבֵין⁩ | (rule) | lesson's answer: **Means and** | A hook in front means and: and a tree. |  | Not and | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 2) |
+| ⁨תֹהוּ⁩ | (rule) | lesson's answer: **Not and** | A hook in front means and: and a tree. |  | Means and | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 2) |
+| ⁨אוֹר⁩ | (rule) | lesson's answer: **Not and** | A hook in front means and: and a tree. |  | Means and | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 2) |
+| ⁨יְעוֹפֵף⁩ | (rule) | lesson's answer: **Not and** | A hook in front means and: and a tree. |  | Means and | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, sort 2) |
+| ⁨וְהָאָרֶץ⁩ | (phrase) | means: **and the land** | It means: and the land. |  |  | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, match) |
+| ⁨הָאָרֶץ⁩ | (phrase) | means: **the land** | It means: the land. |  |  | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, match) |
+| ⁨הַשָּׁמַיִם⁩ | (phrase) | means: **the sky** | It means: the sky. |  |  | src/OneBiteDataKodesh.html line 1042 (LK.CHU.L02.03, match) |
+
+### W6.3 · The, in, to, from (`LK.CHU.L02.04`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨הַיּוֹם⁩ | (rule) | lesson's answer: **Starts with the** | The front letter tells the little word: the, in, to, or from. |  | Starts with in | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 1) |
+| ⁨הָאָרֶץ⁩ | (rule) | lesson's answer: **Starts with the** | The front letter tells the little word: the, in, to, or from. |  | Starts with in | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 1) |
+| ⁨הַלָּיְלָה⁩ | (rule) | lesson's answer: **Starts with the** | The front letter tells the little word: the, in, to, or from. |  | Starts with in | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 1) |
+| ⁨בַּיּוֹם⁩ | (rule) | lesson's answer: **Starts with in** | The front letter tells the little word: the, in, to, or from. |  | Starts with the | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 1) |
+| ⁨בַּיַּמִּים⁩ | (rule) | lesson's answer: **Starts with in** | The front letter tells the little word: the, in, to, or from. |  | Starts with the | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 1) |
+| ⁨לָאוֹר⁩ | (rule) | lesson's answer: **Starts with to** | The front letter tells the little word: the, in, to, or from. |  | Starts with from | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 2) |
+| ⁨לַיַּבָּשָׁה⁩ | (rule) | lesson's answer: **Starts with to** | The front letter tells the little word: the, in, to, or from. |  | Starts with from | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 2) |
+| ⁨לָרָקִיעַ⁩ | (rule) | lesson's answer: **Starts with to** | The front letter tells the little word: the, in, to, or from. |  | Starts with from | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 2) |
+| ⁨מֵעַל⁩ | (rule) | lesson's answer: **Starts with from** | The front letter tells the little word: the, in, to, or from. |  | Starts with to | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 2) |
+| ⁨מִתַּחַת⁩ | (rule) | lesson's answer: **Starts with from** | The front letter tells the little word: the, in, to, or from. |  | Starts with to | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, sort 2) |
+| ⁨ה⁩ | (phrase) | means: **the** | It means: the. |  |  | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, match) |
+| ⁨ב⁩ | (phrase) | means: **in** | It means: in. |  |  | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, match) |
+| ⁨ל⁩ | (phrase) | means: **to** | It means: to. |  |  | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, match) |
+| ⁨בַּיּוֹם⁩ | (phrase) | means: **in the day** | It means: in the day. |  |  | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, match) |
+| ⁨הַיּוֹם⁩ | (phrase) | means: **the day** | It means: the day. |  |  | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, match) |
+| ⁨מֵעַל⁩ | (phrase) | means: **from above** | It means: from above. |  |  | src/OneBiteDataKodesh.html line 1043 (LK.CHU.L02.04, match) |
+
+### W6.4 · The root (`LK.CHU.L03.01`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨וַיֹּאמֶר⁩ | (rule) | lesson's answer: **Say root** | Cover the front letters; the three root letters tell the meaning. |  | Call root | src/OneBiteDataKodesh.html line 1046 (LK.CHU.L03.01, sort 1) |
+| ⁨לֵאמֹר⁩ | (rule) | lesson's answer: **Say root** | Cover the front letters; the three root letters tell the meaning. |  | Call root | src/OneBiteDataKodesh.html line 1046 (LK.CHU.L03.01, sort 1) |
+| ⁨וַיִּקְרָא⁩ | (rule) | lesson's answer: **Call root** | Cover the front letters; the three root letters tell the meaning. |  | Say root | src/OneBiteDataKodesh.html line 1046 (LK.CHU.L03.01, sort 1) |
+| ⁨קָרָא⁩ | (rule) | lesson's answer: **Call root** | Cover the front letters; the three root letters tell the meaning. |  | Say root | src/OneBiteDataKodesh.html line 1046 (LK.CHU.L03.01, sort 1) |
+
+### W6.5 · Whose is it? (`LK.CHU.L03.02`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨לְמִינוֹ⁩ | (rule) | lesson's answer: **Hook: his, its** | The tail tells whose: hook his or its, box them or their. |  | Box: them, their | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 1) |
+| ⁨אֹתוֹ⁩ | (rule) | lesson's answer: **Hook: his, its** | The tail tells whose: hook his or its, box them or their. |  | Box: them, their | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 1) |
+| ⁨מְלַאכְתּוֹ⁩ | (rule) | lesson's answer: **Hook: his, its** | The tail tells whose: hook his or its, box them or their. |  | Box: them, their | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 1) |
+| ⁨אֹתָם⁩ | (rule) | lesson's answer: **Box: them, their** | The tail tells whose: hook his or its, box them or their. |  | Hook: his, its | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 1) |
+| ⁨לָהֶם⁩ | (rule) | lesson's answer: **Box: them, their** | The tail tells whose: hook his or its, box them or their. |  | Hook: his, its | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 1) |
+| ⁨אֹתָם⁩ | (rule) | lesson's answer: **Them tail** | The tail tells whose: hook his or its, box them or their. |  | Just many | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 2) |
+| ⁨לָהֶם⁩ | (rule) | lesson's answer: **Them tail** | The tail tells whose: hook his or its, box them or their. |  | Just many | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 2) |
+| ⁨לְמִֽינֵהֶם⁩ | (rule) | lesson's answer: **Them tail** | The tail tells whose: hook his or its, box them or their. |  | Just many | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 2) |
+| ⁨הַמָּיִם⁩ | (rule) | lesson's answer: **Just many** | The tail tells whose: hook his or its, box them or their. |  | Them tail | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 2) |
+| ⁨שָׁמָיִם⁩ | (rule) | lesson's answer: **Just many** | The tail tells whose: hook his or its, box them or their. |  | Them tail | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, sort 2) |
+| ⁨אֹתָם⁩ | (phrase) | means: **them** | It means: them. |  |  | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, match) |
+| ⁨אֹתוֹ⁩ | (phrase) | means: **him** | It means: him. |  |  | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, match) |
+| ⁨לָהֶם⁩ | (phrase) | means: **to them** | It means: to them. |  |  | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, match) |
+| ⁨ו⁩ | (phrase) | means: **his or its** | It means: his or its. |  |  | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, match) |
+| ⁨ם⁩ | (phrase) | means: **them or their** | It means: them or their. |  |  | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, match) |
+| ⁨הּ⁩ | (phrase) | means: **her or its, with a dot** | It means: her or its, with a dot. |  |  | src/OneBiteDataKodesh.html line 1047 (LK.CHU.L03.02, match) |
+
+### W6.6 · Again and again (`LK.CHU.L03.07`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨מַיִם⁩ | (rule) | lesson's answer: **Water** | See it, say it, picture it: then you know it every time. |  | Heaven | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 1) |
+| ⁨הַמַּיִם⁩ | (rule) | lesson's answer: **Water** | See it, say it, picture it: then you know it every time. |  | Heaven | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 1) |
+| ⁨שָׁמָיִם⁩ | (rule) | lesson's answer: **Heaven** | See it, say it, picture it: then you know it every time. |  | Water | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 1) |
+| ⁨הַשָּׁמַיִם⁩ | (rule) | lesson's answer: **Heaven** | See it, say it, picture it: then you know it every time. |  | Water | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 1) |
+| ⁨אוֹר⁩ | (rule) | lesson's answer: **Up in the sky** | See it, say it, picture it: then you know it every time. |  | Down on land | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 2) |
+| ⁨שָׁמָיִם⁩ | (rule) | lesson's answer: **Up in the sky** | See it, say it, picture it: then you know it every time. |  | Down on land | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 2) |
+| ⁨רָקִיעַ⁩ | (rule) | lesson's answer: **Up in the sky** | See it, say it, picture it: then you know it every time. |  | Down on land | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 2) |
+| ⁨עֵץ⁩ | (rule) | lesson's answer: **Down on land** | See it, say it, picture it: then you know it every time. |  | Up in the sky | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 2) |
+| ⁨פְּרִי⁩ | (rule) | lesson's answer: **Down on land** | See it, say it, picture it: then you know it every time. |  | Up in the sky | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 2) |
+| ⁨זֶרַע⁩ | (rule) | lesson's answer: **Down on land** | See it, say it, picture it: then you know it every time. |  | Up in the sky | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, sort 2) |
+| ⁨פְּרִי⁩ | (phrase) | means: **fruit** | It means: fruit. |  |  | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, match) |
+| ⁨אֶחָד⁩ | (phrase) | means: **one** | It means: one. |  |  | src/OneBiteDataKodesh.html line 1052 (LK.CHU.L03.07, match) |
 
 ## Not in Worlds 1 and 2
 

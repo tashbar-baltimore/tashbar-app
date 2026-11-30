@@ -87,13 +87,18 @@
   /* the pool of choices: the same kind of item, already reachable at this level; met ones first */
   function pool(P, lid, id) { var A = D.items[id], lv = D.level(lid), w = world(lv.world), all = [];
     D.order.forEach(function (x) { var X = D.items[x]; if (x === id || X.kind !== A.kind || !reachable(lid, x)) return; if (A.kind === 'nek' && (X.id === 'n.shuruk') !== (A.id === 'n.shuruk') && A.id !== 'n.shuruk') { /* Shuruk is a Vav, shown alone */ } all.push(x); });
-    return all.sort(function (x, y) { return (met(P, y) ? 1 : 0) - (met(P, x) ? 1 : 0); }); }
+    /* words and phrases (Worlds 3-6): the other choices come from his own level first, then his own world, so they are as close as can be */
+    if (A.kind === 'phrase' || A.kind === 'word') { var sameLv = all.filter(function (x) { return lv.items.indexOf(x) >= 0; }), sameW = all.filter(function (x) { return w.levels.some(function (l) { return l.items.indexOf(x) >= 0; }); });
+      all = sameLv.length >= 2 ? sameLv.concat(sameW.filter(function (x) { return sameLv.indexOf(x) < 0; })) : sameW.length >= 2 ? sameW : all; }
+    return all.sort(function (x, y) { var lx = lv.items.indexOf(x) >= 0 ? 1 : 0, ly = lv.items.indexOf(y) >= 0 ? 1 : 0; return (ly - lx) * 2 + ((met(P, y) ? 1 : 0) - (met(P, x) ? 1 : 0)); }); }
   function pickChoices(P, lid, id, step, n, kind, R) {
     var base = pool(P, lid, id), out = [id], want;
     if (kind === 'look' && step >= 3) want = looksOf(id).filter(function (x) { return reachable(lid, x); }).concat(base.filter(function (x) { return close(id, x); }));
     else if (step <= 2) want = base.filter(function (x) { return clear(id, x); });
     else want = base.filter(function (x) { return close(id, x); });
-    var metFirst = function (l) { return shuffle(l.filter(function (x) { return met(P, x); }), R).concat(shuffle(l.filter(function (x) { return !met(P, x); }), R)); };
+    var lvI = D.level(lid).items, A0 = D.items[id], near = A0.kind === 'word' || A0.kind === 'phrase';
+    var metFirst = function (l) { var grp = function (L2) { return shuffle(L2.filter(function (x) { return met(P, x); }), R).concat(shuffle(L2.filter(function (x) { return !met(P, x); }), R)); };
+      return near ? grp(l.filter(function (x) { return lvI.indexOf(x) >= 0; })).concat(grp(l.filter(function (x) { return lvI.indexOf(x) < 0; }))) : grp(l); };   /* words: his own level's words first */
     var tryAdd = function (l) { l.forEach(function (c) { if (out.length < n && out.indexOf(c) < 0 && okWith(out, c)) out.push(c); }); };
     tryAdd(metFirst(want));
     if (out.length < n) tryAdd(metFirst(base));

@@ -28,7 +28,7 @@
     look: 'Listen. Find it. Watch out for its look-alikes!',
     name: 'Read it. Run to its name or sound.',
     build: 'Build what you hear, piece by piece.',
-    rule: 'Read the word. Run to the rule it follows.',
+    rule: 'Read it. Run to the group it belongs in.',
     mean: 'Read it. Run to what it means.',
     order: 'Run through the pieces in siddur order.',
     meetW: 'Meet something new. Read it, then say it with me.',
@@ -755,7 +755,7 @@
     if (!x) { return finishRun(); }
     if (x.reteach) { var id = x.reteach; R.paused = true; tip(''); say(T.reteach); meetItems([id], function () { screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); R.paused = false; R.gateT = 0.6; startTicker(); }, 'Again'); return; }
     var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : G1.phase === 'boss' ? T.boss : R.place ? '' : 'Run';
-    if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); celebrate(ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
+    if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); var wB = D.worlds.filter(function (w) { return w.id === R.wid; })[0]; celebrate(ph === T.boss && wB && wB.bossName ? wB.bossName : ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
     howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.kind === 'build') builtShow('');
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
