@@ -82,6 +82,12 @@
              The digital time shows only in "Do it with me" and after he finishes. Misses teach (which hand, swapped hands, the next-hour mistake).
    coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
              fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
+   lines     {type:'lines', t:'Bubby lets me braid the challah.', cols:19, rows:3, indent:true}   (KIT-WISHLIST line 18)
+             he copies the sentence onto three-line writing paper, word by word: he taps Indent (only at the start), Finger space and New line himself; a word that will
+             not fit is drawn cut at the edge (br- / aid; with no room at all it starts the next line). The data must leave 3 spaces at each line end, so a
+             missed New line always shows a split word. Check finds the first problem (indent, finger space, split word, a new line too soon).
+   polygon   {type:'polygon', want:'pentagon'|'square'|..., cols:6, rows:5}   (KIT-WISHLIST 16)
+             he draws the shape by tapping dots for its corners, closes it on his first dot, Check counts the real sides and corners. Details at T.polygon below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -2076,6 +2082,126 @@
   W.TLCORE.clockModel = function (m) { try { var d = { type: 'clock', h: m && m.h, m: m && m.m }; if (T.clock.err(d)) { try { console.warn('clock picture: ' + T.clock.err(d)); } catch (e) {} return ''; } css(); var t = ckGoal(d);   /* a still clock to look at (m:{type:'clock', h, m}) */
     return '<svg class="ckc-face ckc-still' + (m.sm ? ' ckc-sm' : '') + '" viewBox="-116 -116 232 232" role="img" aria-label="A clock: the short hand ' + (t % 60 ? 'is between ' + ckH(t) + ' and ' + (ckH(t) % 12 + 1) : 'points at the ' + ckH(t)) + ', the long hand points at the ' + (t % 60 ? (t % 60) / 5 : 12) + '">' + T.clock.face(d, { t: t }) + '</svg>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- lines: he copies a sentence onto three-line writing paper (KIT-WISHLIST line 18, kit-2, HoS 2026-11-29) ----------
+     Each word takes as many units as it has letters; the indent is 2 units, a finger space 1. He taps the next word, Finger space, New line and
+     Indent; the paper shows it as he goes, and a word too long for the room left is drawn cut at the edge, as a boy would split it. After a wrong
+     Check the problem is ringed, and "Back to the ring" takes him back to just before it. */
+  var LN_IND = 2, LN_FS = 46, LN_U = Math.round(LN_FS * .6);   /* a fixed-width font: every letter is .6 of the font size, so one unit is one letter */
+  function lnW(d) { return S(d.t).trim().split(/\s+/); }
+  function lnC(d) { return d.cols == null ? 20 : d.cols; }
+  function lnR(d) { return d.rows == null ? 3 : d.rows; }
+  function lnInd(d) { return d.indent !== false; }
+  /* the neat way: indent, one finger space between words, a new line only when the next word will not fit */
+  function lnPlan(d) { var W = lnW(d), C = lnC(d), o = [], x = 0; if (lnInd(d)) { o.push({ k: 'in' }); x = LN_IND; }
+    W.forEach(function (w, i) { if (i) { if (x + 1 + w.length <= C) { o.push({ k: 'sp' }); x += 1; } else { o.push({ k: 'nl' }); x = 0; } } o.push({ k: 'w', i: i }); x += w.length; });
+    return o; }
+  /* where everything he placed lands: rows of {w, x, cut}, finger-space spots, the pen's place. A word with no room is cut at the edge
+     (at least one letter and the hyphen); with no room at all it starts the next line. Nothing is ever drawn past the edge. */
+  function lnLay(d, ops) { var W = lnW(d), C = lnC(d), R = [], r;
+    var row = function () { r = { it: [], sp: [], x: 0, ind: false }; R.push(r); }; row();
+    ops.forEach(function (o) {
+      if (o.k === 'in') { r.ind = true; r.x += LN_IND; }
+      else if (o.k === 'sp') { if (r.x < C) r.sp.push(r.x); r.x += 1; }
+      else if (o.k === 'nl') row();
+      else { var w = W[o.i], fit = C - r.x - 1;
+        if (r.x + w.length <= C) { r.it.push({ w: w, x: r.x }); r.x += w.length; }
+        else if (fit >= 1) { r.it.push({ w: w.slice(0, fit) + '-', x: r.x, cut: 1 }); row(); r.it.push({ w: w.slice(fit), x: 0, cut: 2 }); r.x = w.length - fit; }
+        else { row(); r.it.push({ w: w, x: 0 }); r.x = w.length; } } });
+    return R; }
+  function lnUsed(s) { return s.ops.filter(function (o) { return o.k === 'w'; }).length; }
+  /* the first problem: {msg, r, x, back} (r = line, x = unit, back = how many steps to keep for "Back to the ring") */
+  function lnFault(d, ops) { var W = lnW(d), C = lnC(d), ri = 0, x = 0, gap = 0, start = true, last = -1, ind = false, q = function (w) { return '"' + w + '"'; };
+    for (var n = 0; n < ops.length; n++) { var o = ops[n], nx = ops[n + 1];
+      if (o.k === 'in') { if (!lnInd(d)) return { msg: 'You tapped Indent. This one starts at the edge.', r: ri, x: x - gap, back: n - gap };   /* the screen only lets Indent go first; these keep odd data honest */
+        if (ri) return { msg: 'Line ' + (ri + 1) + ' got an indent. Only line 1 gets one.', r: ri, x: x - gap, back: n - gap };
+        if (!start) return { msg: 'You put an indent between words. It goes first.', r: ri, x: x - gap, back: n - gap };
+        if (ind) return { msg: 'You put in a second indent. One is enough.', r: ri, x: x, back: n };
+        ind = true; x += LN_IND; continue; }
+      if (o.k === 'sp') {
+        if (start) return { msg: ri ? 'You put a space first. A new line starts at the edge.' : !lnInd(d) ? 'You put a space first. This one starts at the edge.' : ind ? 'You put a space after the indent. The indent is enough.' : 'You used a space. A paragraph starts with Indent.', r: ri, x: x, back: n };
+        if (!nx || nx.k === 'nl') return { msg: 'You left a space at the line\'s end. Take it away.', r: ri, x: x - gap, back: n - gap };
+        gap++; x += 1; continue; }
+      if (o.k === 'nl') { var nw = W[last + 1]; if (nw != null && x + 1 + nw.length <= C) return { msg: 'You moved down too soon. ' + q(nw) + ' still fit on that line.', r: ri, x: x, back: n };
+        ri++; x = 0; gap = 0; start = true; ind = false; continue; }
+      var w = W[o.i];
+      if (!ri && start && lnInd(d) && !ind) return { msg: 'You started at the edge. A paragraph starts in a bit.', r: 0, x: 0, back: n };
+      if (!start && gap === 0) return { msg: 'You squeezed ' + q(W[last]) + ' and ' + q(w) + ' together. Leave a finger space.', r: ri, x: x, back: n };
+      if (!start && gap > 1) return { msg: 'Too big a gap before ' + q(w) + '. Use one finger space.', r: ri, x: x - gap, back: n - gap };
+      if (x + w.length > C) return { msg: C - x - 1 >= 1 ? q(w) + ' got split. Tap New line, then write it whole.' : q(w) + ' had no room. Tap New line before it.', r: ri, x: x, back: n - gap };
+      x += w.length; gap = 0; start = false; last = o.i; }
+    return null; }
+  T.lines = { check: true,
+    err: function (d) { if (typeof d.t !== 'string') return 't is the sentence he copies (a string)';
+      var W = lnW(d), C = lnC(d), R = lnR(d);
+      if (W.length < 3 || W.length > 12) return 't has 3 to 12 words';
+      if (/[\u0590-\u05FF]/.test(d.t)) return 'lines copies English (left to right); Hebrew needs its own kind';
+      if (W.some(function (w) { return !/[A-Za-z0-9]/.test(w); })) return 'every word has a letter (a mark like - or , goes with its word)';
+      if (d.q != null && S(d.q).trim() !== S(d.t).trim()) return 'q, when given, is the same sentence as t (he copies what he reads)';
+      if (!(num(C) && C >= 14 && C <= 30 && C % 1 === 0)) return 'cols is a whole number 14-30 (letters a line holds)';
+      if (R !== 2 && R !== 3) return 'rows is 2 or 3';
+      if (d.indent != null && typeof d.indent !== 'boolean') return 'indent is true or false';
+      if (W.some(function (w) { return w.length > C - LN_IND - 1; })) return 'every word must fit on a line with room to spare (a word of at most ' + (C - LN_IND - 1) + ' letters)';
+      var P = lnPlan(d), rows = 1 + P.filter(function (o) { return o.k === 'nl'; }).length;
+      if (rows < 2) return 'the sentence must need a second line (he has to move a word down whole): use more words or fewer cols';
+      if (rows > R) return 'the sentence needs ' + rows + ' lines when written neatly; rows is ' + R;
+      if (!P.some(function (o, i) { return o.k === 'nl' && W[P[i + 1].i].length >= 3; })) return 'the word that moves down must have 3 or more letters (so a split word could happen)';
+      /* no close calls: each line of the neat way that is followed by a moved word ends 3 or more units from the edge (so a missed New line always shows a split word),
+         the last line ends a unit from it, and each word that moves down misses by 2 or more */
+      var x = 0, bad = ''; P.forEach(function (o, i) { if (o.k === 'in') x += LN_IND; else if (o.k === 'sp') x += 1; else if (o.k === 'w') x += W[o.i].length;
+        if (o.k === 'nl' && x > C - 3) bad = 'a line of the neat way ends too near the edge (leave 3 spaces, so a missed New line shows a split word): change cols';
+        if (i === P.length - 1 && x > C - 1) bad = 'the last line fills the line to the edge: change cols by one';
+        if (o.k === 'nl') { if (x + 1 + W[P[i + 1].i].length < C + 2) bad = '"' + W[P[i + 1].i] + '" only just misses the line: change cols by one'; x = 0; } });
+      return bad; },
+    init: function () { return { ops: [] }; },
+    plan: lnPlan,
+    say: function () { return 'Copy the sentence onto the lines.'; },
+    how: function (d) { return (lnInd(d) ? 'Start with an indent. ' : '') + 'Leave one finger space between words. If a word will not fit, tap New line first.'; },
+    label: function (d) { return 'Lines: ' + d.t; },
+    /* the paper (three writing lines a row: blue top, dashed middle, red line letters sit on), the edge, finger-space dots, the indent arrow,
+       the pen, the ring. Each word is in a fixed-width font that fills its boxes exactly, so every finger space looks the same. */
+    paper: function (d, s, ops) { var C = lnC(d), R = lnLay(d, ops), n = Math.max(lnR(d), R.length), U = LN_U, F = LN_FS, RH = Math.round(F * 1.9), P0 = 20, X0 = P0 + 18, wid = X0 + C * U + 26, top = Math.round(F * 1.05),
+        base = function (i) { return P0 + top + i * RH; }, X = function (u) { return X0 + u * U; }, hgt = base(n - 1) + Math.round(F * .55) + P0;
+      var g = '<rect x="6" y="6" width="' + (wid - 2) + '" height="' + (hgt - 2) + '" rx="10" fill="#1F2A44" opacity=".08"/><rect x="2" y="2" width="' + (wid - 4) + '" height="' + (hgt - 4) + '" rx="10" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
+      for (var i = 0; i < n; i++) { var b = base(i); g += '<path d="M12 ' + (b - Math.round(F * .74)) + 'H' + (wid - 12) + '" stroke="#7FA7E8" stroke-width="3"/><path d="M12 ' + (b - Math.round(F * .37)) + 'H' + (wid - 12) + '" stroke="#9DB7E8" stroke-width="3" stroke-dasharray="12 9"/><path d="M12 ' + b + 'H' + (wid - 12) + '" stroke="#D9534F" stroke-width="4"/>'; }
+      g += '<path d="M' + X(C) + ' 10V' + (hgt - 10) + '" stroke="#D9534F" stroke-width="3" stroke-dasharray="7 7" opacity=".5"/>';
+      R.forEach(function (r, i) { var b = base(i);
+        if (r.ind) g += '<path d="M' + (X(0) + 3) + ' ' + (b - 12) + 'h' + (LN_IND * U - 14) + '" stroke="#0E7C86" stroke-width="4" stroke-linecap="round" marker-end="url(#ln-ar)"/>';
+        r.sp.forEach(function (sx) { g += '<circle class="cka-ln-dot" cx="' + X(sx + .5) + '" cy="' + (b - 9) + '" r="6" fill="#0E7C86" opacity=".6"/>'; });
+        r.it.forEach(function (t) { g += '<text x="' + X(t.x) + '" y="' + b + '" textLength="' + (t.w.length * U) + '" lengthAdjust="spacingAndGlyphs" font-size="' + F + '" font-weight="700" fill="#1F2A44" font-family="ui-monospace,\'Cascadia Mono\',\'DejaVu Sans Mono\',Menlo,Consolas,\'Liberation Mono\',monospace">' + E(t.w) + '</text>'; }); });
+      if (!s.ok && !s.solved && lnUsed(s) < lnW(d).length) { var L = R[R.length - 1]; g += '<path class="cka-ln-pen" d="M' + (X(Math.min(L.x, C)) + 3) + ' ' + (base(R.length - 1) - F * .82) + 'v' + (F * .9) + '" stroke="#E8590C" stroke-width="4" stroke-linecap="round"/>'; }
+      if (s.mark) g += '<circle cx="' + X(Math.min(s.mark.x, C - 1) + .5) + '" cy="' + (base(s.mark.r) - F * .32) + '" r="' + (F * .6) + '" fill="none" stroke="#C62828" stroke-width="4" stroke-dasharray="9 6"/>';
+      return '<svg class="cka-ln-svg" viewBox="0 0 ' + wid + ' ' + hgt + '" role="img" aria-label="' + E('Writing paper: ' + R.map(function (r) { return (r.ind ? '(indent) ' : '') + r.it.map(function (t) { return t.w; }).join(' '); }).join(' / ')) + '">' +
+        '<defs><marker id="ln-ar" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0E7C86"/></marker></defs>' + g + '</svg>'; },
+    view: function (d, s) { var Wd = lnW(d), used = lnUsed(s), done = s.ok || s.solved || s.over, full = used >= Wd.length, R = lnLay(d, s.ops);
+      var btn = function (a, txt, off, extra) { return '<button type="button" class="obk-tile cka-ln-b' + (extra || '') + '" data-obk="' + a + '"' + (off ? ' disabled' : '') + '>' + txt + '</button>'; };
+      var h = '<div class="cka-ln"><div class="cka-ln-p">' + T.lines.paper(d, s, s.ops) + '</div>';
+      if (s.ok || s.solved) h += '<p class="cka-ln-tell ok" aria-live="polite">' + (s.solved && !s.ok ? 'This is the neat way. ' : '') + (lnInd(d) ? 'Indent, ' : '') + 'one finger space, whole words.</p>';
+      h += '<div class="cka-ln-tools">' + (s.mark && !done ? btn('lbk', 'Back to the ring', false, ' ring') : '') + (lnInd(d) ? btn('lin', 'Indent', done || full || s.ops.length > 0) : '') + btn('lsp', 'Finger space', done || full) + btn('lnl', 'New line', done || full || R.length >= lnR(d)) + btn('lun', 'Undo', done || !s.ops.length, ' back') + '</div>';
+      h += '<div class="cka-ln-words" aria-label="the next words to copy">' + Wd.map(function (w, i) { if (i < used || i > used + 2) return ''; return '<button type="button" class="obk-tile cka-ln-w' + (i > used ? ' soon' : '') + '" data-obk="lw" data-k="' + i + '"' + (i !== used || done ? ' disabled' : '') + (i === used ? ' aria-label="next word: ' + E(w) + '"' : '') + '>' + E(w) + '</button>'; }).join('') + '</div>';   /* the next word, and the two after it; copied words are on the paper */
+      return h + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.solved) return; var Wd = lnW(d), used = lnUsed(s);
+      if (a === 'lbk') { if (s.back == null) return; s.ops = s.ops.slice(0, s.back); }
+      else if (a === 'lun') { if (!s.ops.length) return; s.ops.pop(); }
+      else if (used >= Wd.length) return;
+      else if (a === 'lw') { if (+k !== used) return; s.ops.push({ k: 'w', i: used }); }
+      else if (a === 'lsp') s.ops.push({ k: 'sp' });
+      else if (a === 'lin') { if (s.ops.length || !lnInd(d)) return; s.ops.push({ k: 'in' }); }   /* an indent goes only before the first word */
+      else if (a === 'lnl') { if (lnLay(d, s.ops).length >= lnR(d)) return; s.ops.push({ k: 'nl' }); }
+      else return;
+      s.mark = null; s.back = null; s.bad = false; },
+    ready: function (d, s) { return lnUsed(s) === lnW(d).length && !s.bad; },   /* after a wrong Check, Check waits until he changes something */
+    judge: function (d, s) { var f = lnFault(d, s.ops); if (!f) { s.mark = null; s.back = null; return { ok: true }; } s.mark = { r: f.r, x: f.x }; s.back = f.back; s.bad = true; return { ok: false, msg: f.msg }; },
+    solve: function (d, s) { s.ops = lnPlan(d); s.mark = null; s.back = null; s.bad = false; }
+  };
+  CSS += '.cka-ln{width:100%;max-width:680px;margin:0 auto;display:grid;gap:8px;justify-items:center}' +
+    '.cka-ln-p{width:100%}.cka-ln-svg{display:block;width:100%;height:auto;max-height:22vh;margin:0 auto}' +
+    '.cka-ln-words,.cka-ln-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}' +
+    '.cka-ln .cka-ln-w{font-size:20px;padding:0 12px}.cka-ln .cka-ln-w.soon{opacity:.45}.cka-ln-words{min-height:48px}' +
+    '.cka-ln .cka-ln-b{font-size:16px;padding:0 10px;height:46px;min-height:46px}.cka-ln .cka-ln-b:disabled{opacity:.4}.cka-ln .cka-ln-b.ring{border-color:#C62828;color:#C62828}' +
+    '.cka-ln-tell{margin:0;font-weight:800;font-size:18px;color:#1F2A44;text-align:center}.cka-ln-tell.ok{color:#1E7A46}' +
+    '@media (max-width:899px){.cka-ln .cka-ln-b{font-size:15px;padding:0 8px}}' +
+    '@media (min-width:900px){.cka-ln{grid-template-columns:minmax(0,1fr) auto;align-items:center;max-width:none}.cka-ln-p{grid-column:1;grid-row:1}.cka-ln-tools{grid-column:2;grid-row:1;flex-direction:column;flex-wrap:nowrap}.cka-ln-tell,.cka-ln-words{grid-column:1 / span 2}.cka-ln-svg{max-height:30vh}.cka-ln .cka-ln-b{height:48px;min-height:48px;font-size:16px}}' +
+    '@media (prefers-reduced-motion:no-preference){.cka-ln-pen{animation:cka-ln-blink 1s steps(1) infinite}}@keyframes cka-ln-blink{50%{opacity:0}}';
   /* ---------- edit: he finds the mistakes in a real sentence and fixes each one (KIT-WISHLIST line 8, kit-2, HoS 2026-11-29) ---------- */
   /* {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.', hint:'Say: Yesterday I...'}]}
      t: the text (3 to 40 words). fix: 1 to 5 mistakes. at: the wrong word as written in t (n: which one, 0 = first, when it is in t more than once);
@@ -2697,6 +2823,91 @@ T.coins={ check:true,
     return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your '+big+', then take a coin out.':'Look: that is not enough yet. Count on from your '+big+' and add more.'}; },   /* no totals: counting is his job */
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
   CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } @media (max-width:640px){ .obk-bank{ flex-wrap:nowrap; gap:6px; } .obk-bank .obk-cb{ flex:1 1 0; min-width:0; padding:4px 2px; border-radius:14px; } .obk-bank .obk-cb svg{ max-width:100%; height:auto; } .obk-bank .obk-cb span{ font-size:13px; line-height:1.1; text-align:center; } .obk-purse{ min-height:72px; } } .obk-coin{ display:block; }';
+
+  /* ---------- polygon: draw a shape by tapping dots on a dot grid (KIT-WISHLIST line 16, kit-3, 2026-11-29) ----------
+     {type:'polygon', want:'pentagon', cols:6, rows:5}   want: 'triangle', 'quadrilateral', 'pentagon', 'hexagon', 'square', 'rectangle',
+     or a number of sides 3-8. He taps dots in order to place the corners; a side draws from each corner to the next; tapping his first dot
+     closes the shape; "Take back" removes the last corner. Check counts the real sides and corners: dots on one straight line make ONE side,
+     sides that cross are refused, a square needs 4 equal sides and 4 square corners, a rectangle 4 square corners. Every miss says what
+     to look at (how many sides he made, the straight line, the crossing side, the corner) and keeps his drawing so he can fix it.
+     cols 4-7, rows 4-6 (dots 44 px+ on a phone). */
+  var PGW = { triangle: 3, quadrilateral: 4, pentagon: 5, hexagon: 6, square: 4, rectangle: 4 };
+  var PGN = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon' };
+  function pgSides(d) { return typeof d.want === 'number' ? d.want : PGW[d.want]; }
+  function pgName(d) { return typeof d.want === 'number' ? 'a shape with ' + d.want + ' sides' : 'a ' + d.want; }
+  function pgCr(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+  function pgCross(p1, p2, p3, p4) {   /* do segments p1p2 and p3p4 meet (touching counts)? */
+    var d1 = pgCr(p3, p4, p1), d2 = pgCr(p3, p4, p2), d3 = pgCr(p1, p2, p3), d4 = pgCr(p1, p2, p4);
+    var on = function (a, b, c) { return Math.min(a[0], b[0]) <= c[0] && c[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= c[1] && c[1] <= Math.max(a[1], b[1]); };
+    if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
+    return (d1 === 0 && on(p3, p4, p1)) || (d2 === 0 && on(p3, p4, p2)) || (d3 === 0 && on(p1, p2, p3)) || (d4 === 0 && on(p1, p2, p4)); }
+  function pgShape(v) {   /* the real corners of a closed path: drop corners on a straight line */
+    var n = v.length, c = [], i; for (i = 0; i < n; i++) { if (pgCr(v[(i + n - 1) % n], v[i], v[(i + 1) % n]) !== 0) c.push(v[i]); }
+    var crossed = false; for (i = 0; i < n; i++) for (var j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; if (pgCross(v[i], v[(i + 1) % n], v[j], v[(j + 1) % n])) crossed = true; }
+    return { corners: c, crossed: crossed, straight: n - c.length }; }
+  T.polygon = { check: true,
+    err: function (d) {
+      var k = pgSides(d); if (!(k >= 3 && k <= 8 && k % 1 === 0)) return "want must be triangle, quadrilateral, pentagon, hexagon, square, rectangle, or a number of sides 3-8";
+      var c = d.cols == null ? 6 : d.cols, r = d.rows == null ? 5 : d.rows;
+      if (!(c === +c && c % 1 === 0 && c >= 4 && c <= 7)) return 'cols must be 4 to 7 dots across';
+      if (!(r === +r && r % 1 === 0 && r >= 4 && r <= 6)) return 'rows must be 4 to 6 dots down';
+      if (k > 6 && (c < 5 || r < 5)) return 'a shape with ' + k + ' sides needs at least 5 dots across and 5 down';
+      return ''; },
+    init: function (d) { return { v: [], closed: false }; },
+    say: function (d) { return 'Draw ' + pgName(d) + ' on the dots.'; },
+    how: function (d) { return 'Count its sides first. Put one dot at each corner. Go around the shape. Tap your first dot to end it.' + (d.want === 'square' ? ' Make all 4 sides the same length.' : ''); },   /* never the number: knowing it is the skill (DESIGN 6b) */
+    label: function (d) { return 'Draw ' + pgName(d); },
+    view: function (d, s, c) { c = c || {}; var cols = d.cols || 6, rows = d.rows || 5, v = s.v, done = !!(s.ok || s.over), i;
+      var key = function (p) { return p[0] + ',' + p[1]; }, used = {}; v.forEach(function (p, i2) { used[key(p)] = i2 + 1; });
+      var pts = v.map(function (p) { return (p[0] + 0.5) + ',' + (p[1] + 0.5); }).join(' ');
+      var svg = '<svg class="ckp-lines" viewBox="0 0 ' + cols + ' ' + rows + '" preserveAspectRatio="none" aria-hidden="true">' +
+        (v.length > 1 ? (s.closed ? '<polygon points="' + pts + '" fill="rgba(76,141,240,.22)" stroke="#2A54A8" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' : '<polyline points="' + pts + '" fill="none" stroke="#2A54A8" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>') : '') + '</svg>';
+      var g = '<div class="ckp-grid' + (s.closed ? ' closed' : '') + (s.ok ? ' lit' : '') + '" style="--c:' + cols + ';--r:' + rows + '">' + svg;
+      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) { var u = used[x + ',' + y], first = u === 1 && v.length >= 3 && !s.closed;
+        g += '<button type="button" class="ckp-dot' + (u ? ' on' : '') + (first ? ' first' : '') + '" data-obk="dot" data-k="' + x + ',' + y + '"' + (done ? ' disabled' : '') +
+          ' aria-label="dot ' + (x + 1) + ' across, ' + (y + 1) + ' down' + (u ? ', corner ' + u : '') + (first ? ', tap to close the shape' : '') + '"><i></i></button>'; }
+      g += '</div>';
+      var note = done && s.closed ? 'It has ' + pgShape(v).corners.length + ' sides and ' + pgShape(v).corners.length + ' corners.' : s.closed ? 'Your shape is done. Tap Check.' : v.length === 0 ? 'Tap a dot to start.' : v.length >= 3 ? 'Tap the next dot, or your first dot to end the shape.' : 'Tap the next dot.';   /* no count before Check: counting is his job */
+      var h = '<div class="ckp">';   /* the buttons sit above the dots, so on a phone they never hide under the Check bar */
+      if (!done) h += '<div class="ckp-row"><button type="button" class="obk-btn ckp-b" data-obk="back"' + (v.length ? '' : ' disabled') + '>↶ Take back</button><button type="button" class="obk-btn ckp-b" data-obk="clear"' + (v.length ? '' : ' disabled') + '>Start again</button></div>';
+      return h + '<p class="obk-note ckp-note" aria-live="polite">' + E(note) + '</p>' + g + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.over) return;
+      if (a === 'back') { if (s.closed) s.closed = false; else s.v.pop(); return; }
+      if (a === 'clear') { s.v = []; s.closed = false; return; }
+      if (a !== 'dot' || s.closed) return;
+      var p = String(k).split(',').map(Number), cols = d.cols || 6, rows = d.rows || 5;
+      if (p.length !== 2 || !(p[0] >= 0 && p[0] < cols && p[1] >= 0 && p[1] < rows)) return;
+      var at = s.v.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; });
+      if (at === 0 && s.v.length >= 3) { s.closed = true; return; }
+      if (at === 0) { s.msg = 'Make at least 3 corners first. Then tap your first dot to end the shape.'; return; }
+      if (at > 0) { s.msg = 'That dot is already a corner. Tap a new dot, or your first dot to close it.'; return; }
+      if (s.v.length >= 12) { s.msg = 'That is a lot of dots. Take some back.'; return; }
+      s.v.push(p); },
+    ready: function (d, s) { return s.closed; },
+    judge: function (d, s) { var g = pgShape(s.v), n = g.corners.length, k = pgSides(d), sq = function (a, b) { return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]); };
+      var open = function (m) { s.closed = false; return { ok: false, msg: m }; };
+      if (g.crossed) return open('Look: two of your sides cross. Tap the dots in order, around the shape.');
+      if (n < 3) return open('Look: that is a straight line, not a shape. Take back a dot and make a corner.');
+      if (n !== k) return open('Look: your shape has ' + n + ' sides' + (g.straight ? ' (dots on one straight line make one side)' : '') + '. ' + (typeof d.want === 'number' ? 'You need ' + k + '.' : 'A ' + d.want + ' has ' + k + '.') + ' Count the sides.');
+      if (d.want === 'square' || d.want === 'rectangle') { var c = g.corners, right = true, eq = true;
+        for (var i = 0; i < 4; i++) { var a = c[(i + 3) % 4], b = c[i], e = c[(i + 1) % 4]; if ((a[0] - b[0]) * (e[0] - b[0]) + (a[1] - b[1]) * (e[1] - b[1]) !== 0) right = false; if (sq(c[i], c[(i + 1) % 4]) !== sq(c[0], c[1])) eq = false; }
+        if (!right) return open('Look: every corner of a ' + d.want + ' is a square corner, like the corner of a page.');
+        if (d.want === 'square' && !eq) return open('Look: a square has 4 sides of the same length. Count the dots along each side.'); }
+      return { ok: true }; },
+    solve: function (d, s) { var k = pgSides(d);   /* every shown answer fits the smallest grid allowed for it (4 x 4; 5 x 5 for 7 and 8 sides) */
+      var M = { 3: [[0, 3], [1, 0], [3, 3]], 4: d.want === 'square' ? [[0, 0], [3, 0], [3, 3], [0, 3]] : d.want === 'rectangle' ? [[0, 1], [3, 1], [3, 3], [0, 3]] : [[0, 0], [2, 0], [3, 3], [0, 3]],
+        5: [[1, 0], [3, 1], [3, 3], [0, 3], [0, 1]], 6: [[1, 0], [2, 0], [3, 1], [2, 3], [1, 3], [0, 1]], 7: [[1, 0], [3, 0], [4, 2], [3, 4], [1, 4], [0, 3], [0, 1]], 8: [[1, 0], [3, 0], [4, 1], [4, 3], [3, 4], [1, 4], [0, 3], [0, 1]] }[k];
+      s.v = M.map(function (p) { return p.slice(); }); s.closed = true; }
+  };
+  CSS += '.ckp{width:100%;max-width:560px;margin:0 auto;display:grid;gap:8px;justify-items:center}' +
+    '.ckp-grid{position:relative;display:grid;grid-template-columns:repeat(var(--c),50px);grid-template-rows:repeat(var(--r),50px);background:#FFFDF6;border:2px solid #EAD9AE;border-radius:16px;padding:4px}' +
+    '.ckp-lines{position:absolute;left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none;z-index:1}' +
+    '.ckp-dot{all:unset;box-sizing:border-box;width:50px;height:50px;display:grid;place-items:center;cursor:pointer;position:relative;z-index:2;border-radius:50%}' +
+    '.ckp-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#8A94A6}.ckp-dot:hover i{background:#3B6FD8;transform:scale(1.3)}' +
+    '.ckp-dot.on i{width:18px;height:18px;background:#2A54A8;box-shadow:0 0 0 3px #fff}.ckp-dot.first i{background:#E07B39;box-shadow:0 0 0 4px #FFE2C7}' +
+    '.ckp-dot:focus-visible{outline:3px solid #E0AE4F;outline-offset:-4px}.ckp-grid.lit{border-color:#3FA36B;box-shadow:0 0 0 3px rgba(63,163,107,.3)}' +
+    '.ckp-row{display:flex;gap:10px;flex-wrap:nowrap;justify-content:center}.ckp-b{min-height:46px;font-size:17px;white-space:nowrap}.ckp-note{margin:0;text-align:center}' +
+    '@media (max-width:640px){.ckp-grid{grid-template-columns:repeat(var(--c),46px);grid-template-rows:repeat(var(--r),46px)}.ckp-dot{width:46px;height:46px}.ckp{gap:4px}.ckp-row{width:100%;max-width:330px}.ckp-b{flex:1 1 0;min-width:0;font-size:15px;padding:0 8px}.ckp-note{font-size:15px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
