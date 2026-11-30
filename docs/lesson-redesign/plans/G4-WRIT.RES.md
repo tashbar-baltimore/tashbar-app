@@ -26,9 +26,9 @@ All 9 read: one right answer each, nothing printed. No fix needed.
 | **Style** | `workshop` | `teachback` | `case` |
 | **Setting** | Sukkos: geese over the Katz family's sukkah | Sunday at the Enoch Pratt library with Zeidy | The class research fair at school |
 | **Hook** | `notice`, no buttons · geese in a V | `whatswrong`, 3 buttons · Avrumi's copied page | `mystery`, no buttons · "In a book. Which book?" |
-| **Try it** | write · findall · organizer | order · write · organizer | write · organizer · tiles |
-| **Real making** | write, organizer | write, organizer | write, organizer |
-| **Tap the reason** | write, findall | order, write | write, tiles |
+| **Try it** | write · findall · storymap | evidence · write · organizer | tiles · organizer · write |
+| **Real making** | write, storymap | write, organizer | organizer, write |
+| **Tap the reason** | write, findall | evidence, write | tiles, organizer |
 | **Judging** | none | none | Who's right (a line that tells nothing) |
 | **New words** | *research question* | *note*, *key words* | *source line* (title and author are known words) |
 | **Retrieval** | POW "Pick my idea" (WRIT.ESSAY), in learn 1 | .01: notes answer the research question | .02: each note gets its source |
@@ -36,7 +36,9 @@ All 9 read: one right answer each, nothing printed. No fix needed.
 Full texts: `src/U_G4_WRIT_RES.html` (the data is the final text).
 
 ## Variety
-Styles workshop, teachback, case. Hooks notice (no buttons), whatswrong (buttons), mystery (no buttons). First Try it: write, order, write (.01 and .03 are not neighbours). Try orders all different. Who's right in 1 of 3. Order strip in 1 of 3 (ordermix: at most a third). Tiles once per lesson. Sort in 2 of 3 (learn only). No hop, no chant, no move. Settings all different. Theme words: "case" once, "clue" none.
+Styles workshop, teachback, case. Hooks notice (no buttons), whatswrong (buttons), mystery (no buttons). First Try it: write, evidence, tiles. Try orders all different. Who's right in 1 of 3. No order strip. Tiles once per lesson. Sort in 2 of 3 (learn only). No hop, no chant, no move. Settings all different. Theme words: "case" once, "clue" none.
 
 ## Plan and lesson review
-(below)
+The plan was short (3 lessons), so the lessons were built from it and reviewed with it (A9: at most 3 lesson review rounds).
+- **Round 1 (fresh strict reviewer):** correct and clear 1 in .01 (the write check refused good questions like "Why do geese fly south?", because a sentence needs small joining words), 3 and 2 in .02/.03. Fixed: `sentence:false` on the question and the source line; wrong cards that share a topic; .02's "key words" order note was the whole sentence (a copy), so the step uses a longer line; no answer in the hook caption; .02 and .03 no longer reuse the check questions' exact texts (new books and notes); .03 write and tiles no longer print the line; a trap for author-first lines. .03 check item 3 printed the line to build: its own pull request #849 (master prompt 4.2: a shared check is a separate small pull request).
+- **Round 2 (a new fresh reviewer):** correct and clear 1 in .03 ("By Leo Marks, Night Sky Wonders" passed: the kit's traps stop at a comma, so an author-first line cannot be caught) and 2 in .02 (a 6-word copy passed). Fixed: .03 builds source lines with tiles and in a chart with author-first lines as wrong cards, and its writing screen now explains WHY a report needs source lines; .02 notes are 2 to 5 key words and the copied phrase is a trap; the .02 order strip (the check question again) became "tap the sentence that answers Avrumi's question" (notes serve the research question); .01 has one judging screen (findall) and a topic-to-sharp-question map he builds (storymap; the chain organizer printed Cause and Effect); the Who's right is the real mistake (author first); clearer "why" questions; no untaught words (nectar, cranes the birds).
