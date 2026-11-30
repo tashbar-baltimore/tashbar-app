@@ -114,3 +114,12 @@ Write check (reviewer's script plus mine): .09 passes "Yes, \"Families still liv
 - .07 hook buttons: Nono / Big brother Eliyahu / Rafi (no "Little").
 - .09 write question now shows on the left ("Do the rowhouses still last today?").
 - Who's right: tests/lib/obquality.js makes it optional for Round 2 lessons (whos > 1 fails, 0 is fine), so none was added.
+
+## Version 4.3 (after merging main)
+The gate's 4.3 rules failed all four lessons (realpic, writemake, orgmix). Changes (every answer unchanged or re-checked):
+- **realpic:** .09 hook shows the library picture `core-c45-p-snow` (a snowy Baltimore street of rowhouses). Because a man shovels snow in it, the setting is now "a winter walk", not a Shabbos walk. .06, .07 and .08 hook pictures are ordered in `docs/art-orders/QUEUE.md` (G5-READ.COMP-1 matzah bakery, -2 menorah on the windowsill with a stool, -3 boys packing food boxes). Second teaching pictures: not added yet (the drawn tables, clue chips and organizers carry the teaching; real pictures wait for the orders).
+- **writemake** (write is not making in a reading unit): .06 adds a storymap (Chaim's words + the quote that answers; the trap repeats the question); .07 adds a storymap ladder (clue, what I know, inference for the crooked wicks); .08 adds a dictation of the mother's note for the newsletter (the newsletter page is gone); .09 adds a timeline (long ago / today).
+- **orgmix:** the organizer is now in .07 (web) and .09 (compare chart) only.
+- **Try it orders now:** .06 edit, storymap, write, dictation · .07 write, storymap, findall, organizer web · .08 findall, write, dictation, storymap · .09 sort, write, timeline, organizer compare. The 3rd and 4th screens have nothing to read and get the whole screen; every other Try it screen has its passage on the left.
+- **wordy / short:** reading passages cut to 30 words or fewer (.08 drive text, .09 facts, .07 case); every sentence 10 words or fewer. wrongmix and writelast: none.
+- Gate: no FAIL for READ.COMP.L06. Audits: all four mastered, 0 page errors at both sizes (the pictures checked with the library files served). Write tests (wt4.js): same results as round 3.
