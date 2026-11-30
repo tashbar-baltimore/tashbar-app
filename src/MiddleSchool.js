@@ -191,6 +191,7 @@ function msSave(token, sid, state, evidenceRows, bankRows) { tlGuard_(token, sid
     var pay = msCheckPay_(sess, sid, (bankRows || []).slice(0, 10), evIn, (state && state.badges) || []);
     var balance = msBalanceDollars_(sid);
     state = state || {}; state.balance = balance; state.ledger = msLedger_(sid);
+    try { if (typeof mdFocusOf_ === 'function') state.dashFocus = mdFocusOf_(sid); } catch (e) {}   /* Midbar Dash Calm run: set by the rebbe (MidbarDash.js), never by the boy's own save */
     var json = JSON.stringify(state); if (json.length > 45000) throw new Error('Too much data.');
     var sh = msTab_('state'), idx = msStateIdx_(sh, sid);   /* v214 speed: read the id column, not every boy's state */
     var ver = idx >= 0 ? Number(sh.getRange(idx + 2, 4).getValue() || 0) + 1 : 1;
@@ -200,7 +201,7 @@ function msSave(token, sid, state, evidenceRows, bankRows) { tlGuard_(token, sid
     if (ev.length) { var es = msTab_('evidence'); es.getRange(es.getLastRow() + 1, 1, ev.length, ev[0].length).setValues(ev); }
     if (pay.paid) moneyStreak_(sid);
     balance = msBalanceDollars_(sid);
-    var out = { ok: true, version: ver, balance: balance, ledger: msLedger_(sid), rejected: pay.rejected.length, daily: pay.daily ? 10 : 0, chest: typeof moneyChestStatus_ === 'function' ? moneyChestStatus_(sid) : null };
+    var out = { ok: true, version: ver, balance: balance, ledger: msLedger_(sid), rejected: pay.rejected.length, daily: pay.daily ? 10 : 0, chest: typeof moneyChestStatus_ === 'function' ? moneyChestStatus_(sid) : null }; if (typeof state.dashFocus === 'boolean') out.dashFocus = state.dashFocus;
     try { if (typeof pf72HdAfterSave_ === 'function') pf72HdAfterSave_(sid, evIn); } catch (e) {}   /* PF v7.2 rule HD (PathfinderPlaceHD.js): TEST boys only, returns at once for real boys, adds nothing to out */
     try { if (typeof pfdAfterSave_ === 'function') { var pd = pfdAfterSave_(sid, evIn, state); if (pd) out.pfd = pd; } } catch (e) {}   /* PF stage D: quick climb + today's path; TEST boys only (no money: pay above is untouched) */
     return out;

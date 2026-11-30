@@ -103,6 +103,31 @@ module.exports = function () {
   try { const fb = JSON.parse(fs.readFileSync(path.join(ROOT, 'firebase.json'), 'utf8')), hs = (fb.hosting && fb.hosting.headers) || [];
     if (!hs.some(h => /games\/\*\*\/\*\.woff2/.test(h.source) && (h.headers || []).some(x => /access-control-allow-origin/i.test(x.key) && x.value === '*'))) bad('firebase.json must send Access-Control-Allow-Origin: * for /games/**/*.woff2 (the sealed frame cannot read the Hebrew font without it)'); }
   catch (e) { bad('firebase.json could not be read: ' + e.message); }
+  /* the rebbe's view (src/MidbarDash.js on the real server code, a made-up school): staff only; his row shows his world and progress; the Calm run
+     switch is saved on the server, shows in his state at once, and his own save can never turn it off again; no money on the staff screen */
+  try { const { createRuntime } = require(path.join(ROOT, 'server', 'runtime.js')), BOOK = 'SELFTEST_MDSTAFF', store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
+    const rt = createRuntime({ store }); if (rt.loadErrors.length) throw new Error(rt.loadErrors.join('; '));
+    const call = (fn, ...a) => rt.call(fn, a), TABLES = JSON.parse(vm.runInContext('JSON.stringify(TABLES)', rt.ctx)), bk = store.books[BOOK] = { tabs: {}, order: [] };
+    TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); }); call('msBootstrap');
+    const H = (sa, c) => vm.runInContext('msHash_(' + JSON.stringify(sa) + ',' + JSON.stringify(c) + ')', rt.ctx), roster = bk.tabs.MS_Roster.rows;
+    [['MDBOY01', 'Made-up Avi'], ['MDBOY02', 'Made-up Baruch']].forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'md' + i; row[6] = H('md' + i, '91' + i + '7'); row[7] = true; row[8] = 'grade 3'; roster.push(row); });
+    bk.tabs.MS_State.rows.push(['MDBOY01', JSON.stringify({ id: 'MDBOY01', dash: { v: 1, it: { alef: [4, 0, 1, 0, 1], daled: [1, 0, 1, 2, 1] }, lv: {}, cur: 'W1.1', sum: { w: 'Aleph-Beis Oasis', lv: 'Aleph to Hei', stars: 1 } } }), new Date(), 1]);
+    vm.runInContext("CacheService.getScriptCache().put('ms_tok_md-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'MDST',name:'Made-up Rebbe',role:'head'}}), 600000);CacheService.getScriptCache().put('ms_tok_md-kid', JSON.stringify({role:'kid',sid:'MDBOY01'}), 600000)", rt.ctx);
+    let kidRefused = false; try { call('dashClass', 'md-kid'); } catch (e) { kidRefused = true; } if (!kidRefused) bad('the rebbe\'s view must be staff only');
+    const c = call('dashClass', 'md-staff'), a = c && c.boys.find(b => b.id === 'MDBOY01');
+    if (!a || !a.started || !a.sum || a.sum.lv !== 'Aleph to Hei' || !a.it.daled || a.focus) bad('the rebbe\'s view does not show a boy\'s level and progress');
+    call('dashSetFocus', 'md-staff', 'MDBOY01', true); const st1 = JSON.parse(bk.tabs.MS_State.rows.find(r => r[0] === 'MDBOY01')[1]);
+    if (st1.dashFocus !== true) bad('Calm run turned on by the rebbe is not in the boy\'s state');
+    const sv = call('msSave', 'md-kid', 'MDBOY01', { id: 'MDBOY01', dash: st1.dash, dashFocus: false }, [], []), st2 = JSON.parse(bk.tabs.MS_State.rows.find(r => r[0] === 'MDBOY01')[1]);
+    if (st2.dashFocus !== true || !sv || sv.dashFocus !== true) bad('the boy\'s own save turned off the rebbe\'s Calm run');
+    if (!call('dashClass', 'md-staff').boys.find(b => b.id === 'MDBOY01').focus) bad('the rebbe\'s view does not show Calm run as on');
+    call('dashSetFocus', 'md-staff', 'MDBOY01', false); call('msSave', 'md-kid', 'MDBOY01', { id: 'MDBOY01', dash: st1.dash, dashFocus: true }, [], []);
+    if (JSON.parse(bk.tabs.MS_State.rows.find(r => r[0] === 'MDBOY01')[1]).dashFocus !== false) bad('turning Calm run off did not reach the boy');
+    const ui = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashStaff.html'), 'utf8') + fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.js'), 'utf8');
+    if (/T\$|\$\d|balance|ledger/i.test(ui)) bad('the rebbe\'s view must show no money');
+    if (!/MidbarDashStaff/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffGrid.js'), 'utf8')) || !/#mds-btn/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffHome.html'), 'utf8'))) bad('the rebbe\'s view is not on the staff page (StaffGrid.js, StaffHome.html Reports)');
+    oks.push('Midbar Dash, the rebbe\'s view: staff only, his world, level and sounds, the Calm run switch saved on the server and never undone by his own save, no money');
+  } catch (e) { bad('the rebbe\'s view check crashed: ' + e.message); }
   Object.keys(D.clipsReady).filter(w => D.clipsReady[w]).forEach(w => { const miss = D.clipsFor(w).filter(c => !fs.existsSync(path.join(ROOT, 'art', 'sounds', c + '.mp3'))); if (miss.length) bad(w + ' is marked ready but ' + miss.length + ' recordings are missing (e.g. ' + miss[0] + ')'); });
   Object.keys(D.art).forEach(n => { const k = D.art[n]; (k > 1 ? Array.from({ length: k }, (_, i) => n + '-' + (i + 1)) : [n]).forEach(f => { if (!fs.existsSync(path.join(ROOT, 'art', 'pics', f + '.webp'))) bad('data.js lists a picture that is not in art/pics: ' + f); }); });
   if ((g.match(/new C\(\)/g) || []).length !== 1 || /new Audio\(|createElement\(['"]audio/.test(g + br)) bad('one AudioContext only, and never an <audio> element per sound');
