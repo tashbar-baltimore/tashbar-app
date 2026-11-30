@@ -1,0 +1,50 @@
+# CLASH CHECK (HoS 2026-11-30, master prompt version 4.3: "Why is things getting stuck?")
+# Every hour, for every open pull request:
+#  - it no longer merges with main  -> label "clash" (its builder, or the coordinator after 90 quiet minutes, merges main and fixes it);
+#  - it merges again                -> the "clash" label comes off;
+#  - its last `test` run passed over an hour ago, it merges cleanly, it is not on hold and changes nothing in v2/ or keser/, yet it is
+#    still open (auto-publish could not merge it at the time, like #797) -> that test run is started again (at most twice), so a fresh
+#    pass lets auto-publish merge it the normal way. This workflow never merges, publishes or edits code itself.
+name: clash-check
+on:
+  schedule: [{ cron: '17 * * * *' }]
+  workflow_dispatch:
+concurrency: { group: clash-check, cancel-in-progress: false }
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  actions: write
+jobs:
+  check:
+    if: vars.AUTO_PUBLISH != 'off'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Label clashes, restart missed passes
+        run: |
+          gh api "repos/$REPO/labels/clash" >/dev/null 2>&1 || gh api -X POST "repos/$REPO/labels" -f name=clash -f color=d93f0b \
+            -f description="No longer merges with main: merge main into it and fix (master prompt 4.3)" >/dev/null || true
+          now=$(date +%s)
+          for n in $(gh api --paginate "repos/$REPO/pulls?state=open&per_page=100" --jq '.[] | select(.draft|not) | .number'); do
+            m=null; for t in 1 2 3 4 5; do m=$(gh api "repos/$REPO/pulls/$n" --jq '.mergeable'); [ "$m" != null ] && break; sleep 4; done
+            pr=$(gh api "repos/$REPO/pulls/$n"); labels=$(echo "$pr" | jq -r '[.labels[].name]|join(",")')
+            branch=$(echo "$pr" | jq -r .head.ref); sha=$(echo "$pr" | jq -r .head.sha); own=$(echo "$pr" | jq -r '.head.repo.full_name')
+            if [ "$m" = false ]; then
+              case ",$labels," in *,clash,*) ;; *) gh api -X POST "repos/$REPO/issues/$n/labels" -f "labels[]=clash" >/dev/null && echo "#$n: clash";; esac
+              continue; fi
+            [ "$m" = true ] || continue
+            case ",$labels," in *,clash,*) gh api -X DELETE "repos/$REPO/issues/$n/labels/clash" >/dev/null && echo "#$n: clash cleared";; esac
+            case ",$labels," in *,hold,*) continue;; esac
+            [ "$own" = "$REPO" ] || continue
+            gh api --paginate "repos/$REPO/pulls/$n/files" --jq '.[].filename' | grep -qE '^(v2|keser)/' && continue
+            run=$(gh api "repos/$REPO/actions/workflows/test.yml/runs?event=pull_request&branch=$branch&head_sha=$sha&per_page=1" \
+              --jq '.workflow_runs[0] | select(.) | [.id, .conclusion, .run_attempt, .updated_at] | @tsv')
+            [ -n "$run" ] || continue
+            IFS=$'\t' read -r id concl attempt upd <<< "$run"
+            age=$(( now - $(date -d "$upd" +%s) ))
+            if [ "$concl" = success ] && [ "$age" -gt 3600 ] && [ "$attempt" -lt 3 ]; then
+              gh api -X POST "repos/$REPO/actions/runs/$id/rerun" >/dev/null && echo "#$n: passed ${age}s ago but still open: test started again"; fi
+          done

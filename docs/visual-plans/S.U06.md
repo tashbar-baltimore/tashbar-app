@@ -19,7 +19,7 @@ Rules: `docs/VISUAL-SUPPORT.md`. Made 2026-11-28 with the New Lessons redo (row 
 | V6 | S.AMER4.02: the Pilgrims cross the ocean and land at Plymouth | Practice: where they landed | Learn card: on the `colonies` map he taps Plymouth, then its group, New England | compass rose; Baltimore "You are here" | MEDIUM (built) |
 | V7 | S.AMER4.02: the Pilgrims' year: trip, winter, spring, fall, 1863 | Check: 1863 or 1621 | Learn card: he puts the story in order | the trip first, Lincoln last | **HIGH** (built as an order card) |
 | V8 | S.AMER4.03: New Amsterdam (New York) and Newport | Check: Touro in Newport | Learn card: on the `colonies` map he taps New Amsterdam, then Newport | compass rose; Baltimore "You are here" (Lloyd Street) | MEDIUM (built) |
-| V9 | S.AMER4.03: 1492, 1654, 1763, 1845 | Check: 1654; Touro is older than Lloyd Street | Try it: he pins each event on its year | Start ("Jews live in Spain"), End ("Today: Jews all over America") | **HIGH** (built) |
+| V9 | S.AMER4.03: 1492, 1654, 1763, 1845 | Check: 1654; Touro is older than Lloyd Street | Learn card (Round 2, `src/U_G4_SS_JHIST.html`): he puts each event on its year | Start ("Jews live in Spain"), End ("Today: Jews all over America") | **HIGH** (built) |
 | V10 | S.AMER4.03: Recife, in Brazil, to New Amsterdam | Practice: where the 23 Jews came from | A map of the whole Atlantic (South America to North America) would show the trip. The kit has no such map yet | — | MEDIUM (not yet: needs an Atlantic base map) |
 
 ## 3. Accuracy problems
