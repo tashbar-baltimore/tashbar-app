@@ -4,6 +4,8 @@ The owner's decisions, newest at the top. M. Heinemann leads and owns Keser Girl
 
 | Date | Who | Decision |
 |---|---|---|
+| 2026-11-30 | M. Heinemann (owner) | **The first thing a teacher sees on a girl's page: "what she is up to."** Her card opens with "Up to": the lesson she is in the middle of, or the one she just finished (lessons go in order by unit), above Finished, Not done yet and Found hard. |
+| 2026-11-30 | M. Heinemann (owner) | "both timeline lab and chumash lab should have the academy look": the Chumash & Timeline Lab now stands in the same academy hall, with the house banners hanging under its top bar. |
 | 2026-11-30 | M. Heinemann (owner) | **Gem amounts:** "every 1000 gems should get a house point. They should get gems like I did in the app originally ... finishing a section or getting a streak or doing it well ... whatever you had before was good." The gems follow the first app's reward table, 1 gem for every T$1 (a steady day is about 100 gems); every 1,000 gems adds 1 house point. The full table is `keser/GEMS.md`. |
 | 2026-11-30 | M. Heinemann (owner) | "put sound in for when I put in my code ... for each different number to be like a different chime": each number rings its own soft bell note (a gentle climbing scale from 1 to 0), Delete and Clear ring softly downward, the right code plays a happy run of notes, a wrong code a gentle low "try again". The sound button in her world turns it off. |
 | 2026-11-30 | M. Heinemann (owner) | "make the sign in with a little bit more jewels, but keep it with the same ... vibe feel": faceted gems in the four Keser colors set in gold on the corners and top of the sisters' frame, a band of gems under the logo, and each code dot turns into a jewel as she types. |
