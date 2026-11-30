@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'polygon', 'numberline', 'ruler', 'partition', 'protractor'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'polygon', 'numberline', 'ruler', 'partition', 'protractor', 'longdiv'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } , area: { type: 'area', w: 9, h: 2 }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] }, sequence: { type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds' }, { pic: 'no-such-picture', cap: 'A sprout' }, { pic: 'pea-plant-flowers', cap: 'Flowers' }] }, voice: { type: 'voice', text: 'Too short.' }, clock: { type: 'clock', h: 13, m: 0 }, polygon: { type: 'polygon', want: 'circle' }, ruler: { type: 'ruler', unit: 'in', to: 8, from: 6, len: 5, name: 'crayon' }, protractor: { type: 'protractor', mode: 'measure', angle: 63 } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } , area: { type: 'area', w: 9, h: 2 }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] }, sequence: { type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds' }, { pic: 'no-such-picture', cap: 'A sprout' }, { pic: 'pea-plant-flowers', cap: 'Flowers' }] }, voice: { type: 'voice', text: 'Too short.' }, clock: { type: 'clock', h: 13, m: 0 }, polygon: { type: 'polygon', want: 'circle' }, ruler: { type: 'ruler', unit: 'in', to: 8, from: 6, len: 5, name: 'crayon' }, protractor: { type: 'protractor', mode: 'measure', angle: 63 }, longdiv: { type: 'longdiv', n: 5, d: 7 } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
@@ -305,6 +305,36 @@ module.exports = async function (pg, shots) {
         if (!judge(mm, '3x60=180+20=200').ok) out.bad.push('write math: 3x60=180+20=200 (no spaces) must pass');
         if (!judge(ft, '30 - 18 = 12, 12 / 2 = 6').ok || judge(ft, '6 x 2 = 12 so 12 feet').ok) out.bad.push('write math: the number after the last = decides (6 passes, 12 does not)');
         [{ w: ['2.5'], tip: 'x' }, { w: ['1/2'], tip: 'x' }].forEach(k => { if (!/whole numbers/.test(OBK.err(Object.assign({}, mm, { keys: [k] }), 'E45') || '')) out.bad.push('write math: a decimal or fraction key must be refused by name'); }); } }
+    /* longdiv: long division round by round (KIT-WISHLIST line 26) */
+    { [{ type: 'longdiv' }, { type: 'longdiv', n: 5, d: 7 }, { type: 'longdiv', n: 100, d: 1 }, { type: 'longdiv', n: 100, d: 100 }, { type: 'longdiv', n: 123456, d: 3 }, { type: 'longdiv', n: 74.5, d: 3 }]
+       .forEach(d => { if (!OBK.err(d, 'E45')) out.bad.push('longdiv: bad data was not refused (' + JSON.stringify(d) + ')'); });
+      const Ld = OBK.types.longdiv, g = { type: 'longdiv', n: 612, d: 3 }; if (OBK.err(g, 'E45')) out.bad.push('longdiv: good data was refused');
+      const Fg = Ld.fields(g); if (Fg.map(f => f.want).join(',') !== '2,6,0,down,0,0,1,down,4,12,0') out.bad.push('longdiv: 612 ÷ 3 must go 2,6,0 / 0,0,1 / 4,12,0 (a 0 on top when 1 cannot be shared), got ' + Fg.map(f => f.want).join(','));
+      const type = (st, str) => { String(str).split('').forEach(k => Ld.tap(g, st, 'key', k)); Ld.tap(g, st, 'key', 'next'); };
+      const gs = OBK.init(g); Ld.tap(g, gs, 'key', '1'); Ld.tap(g, gs, 'key', '2'); if (gs.typing !== '2') out.bad.push('longdiv: a top digit is one digit; a second press replaces it (typed 1 then 2, got ' + gs.typing + ')');
+      Ld.tap(g, gs, 'key', 'del'); type(gs, 3); type(gs, 9); if (gs.at !== 0 || !/Too big: 9 is more than 6/.test(gs.note || '')) out.bad.push('longdiv: a product bigger than the number must be named at once and go back to the top digit (' + gs.note + ')');
+      type(gs, 1); type(gs, 3); type(gs, 3); if (gs.at !== 0 || !/3 or more/.test(gs.note || '')) out.bad.push('longdiv: a difference of d or more must say another d fits (' + gs.note + ')');
+      type(gs, 2); Ld.tap(g, gs, 'key', '1'); Ld.tap(g, gs, 'key', '2'); Ld.tap(g, gs, 'key', '3'); if (gs.typing !== '1') out.bad.push('longdiv: a product may not be longer than the number above it');
+      Ld.tap(g, gs, 'key', 'del'); type(gs, 6); type(gs, 0); Ld.tap(g, gs, 'down');
+      ['1', '0', '1'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '12', '0'].forEach(x => type(gs, x));
+      if (!Ld.ready(g, gs)) out.bad.push('longdiv: all parts filled must be ready to check');
+      let j = Ld.judge(g, gs); if (j.ok || !/round 2/.test(j.msg) || !/does not fit/.test(j.msg) || gs.at !== 4) out.bad.push('longdiv: a missing 0 on top must say the divisor does not fit and clear from there (' + (j.msg || '') + ')');
+      ['0', '0', '1'].forEach(x => type(gs, x)); Ld.tap(g, gs, 'down'); ['4', '11', '1'].forEach(x => type(gs, x));
+      j = Ld.judge(g, gs); if (j.ok || !/round 3/.test(j.msg) || !/multiply/.test(j.msg) || /\b12\b/.test(j.msg)) out.bad.push('longdiv: a wrong product must say multiply, without the answer (' + (j.msg || '') + ')');
+      ['12', '0'].forEach(x => type(gs, x)); if (!Ld.judge(g, gs).ok) out.bad.push('longdiv: the right long division must be accepted');
+      if (!/612 ÷ 3 = 204/.test(Ld.view(g, Object.assign({}, gs, { ok: true }), {}))) out.bad.push('longdiv: the solved frame must show 612 ÷ 3 = 204');
+      const sv = OBK.init({ type: 'longdiv', n: 1187, d: 8 }); type(sv, 1); Ld.tap({ type: 'longdiv', n: 1187, d: 8 }, sv, 'key', '8'); const vh = Ld.view({ type: 'longdiv', n: 1187, d: 8 }, sv, {}), row = (vh.match(/ckld-row ckld-p[^]*?<\/div>/) || [''])[0], cells = row.split('ckld-c').slice(1);
+      if (!/ckld-g">−/.test(row) || cells.slice(0, 2).some(c => /−/.test(c))) out.bad.push('longdiv: the minus sign must stand left of the whole number (11 − 8), not inside it');
+      const h8 = { type: 'longdiv', n: 1187, d: 8 }, T8 = (st, str) => { String(str).split('').forEach(k => Ld.tap(h8, st, 'key', k)); Ld.tap(h8, st, 'key', 'next'); };
+      let hs = OBK.init(h8); T8(hs, 1); T8(hs, 12); if (hs.at !== 1 || hs.v[0] !== '1' || !/Check your product/.test(hs.note || '')) out.bad.push('longdiv: a product slip must keep the right top digit and stay on the product (' + hs.note + ')');
+      hs = OBK.init(h8); T8(hs, 1); T8(hs, 8); T8(hs, 9); if (hs.at !== 2 || hs.v[0] !== '1' || !/Check your subtraction/.test(hs.note || '')) out.bad.push('longdiv: a subtraction slip must keep the top digit and stay on the difference (' + hs.note + ')');
+      hs = OBK.init(h8); T8(hs, 1); T8(hs, 3); T8(hs, 8); if (hs.at !== 3 || /fits/.test(hs.note || '')) out.bad.push('longdiv: a wrong product with a matching difference must not blame the top digit (' + hs.note + ')');
+      hs = OBK.init(h8); Ld.tap(h8, hs, 'key', '2'); Ld.tap(h8, hs, 'key', '1'); if (hs.typing !== '1') out.bad.push('longdiv: a second press on the top digit must replace it');
+      const z = { type: 'longdiv', n: 7008, d: 7 }; if (Ld.fields(z).filter(f => f.k === 'q').map(f => f.want).join('') !== '1001') out.bad.push('longdiv: 7008 ÷ 7 must give top digits 1 0 0 1');
+      const b = { type: 'longdiv', n: 157, d: 6 }, bs = OBK.init(b); if (Ld.fields(b)[0].want !== '2') out.bad.push('longdiv: 157 ÷ 6 starts with 15 (2 on top)');
+      Ld.solve(b, bs); if (!Ld.judge(b, bs).ok || !/= 26 R1/.test(Ld.view(b, Object.assign(bs, { ok: true }), {}))) out.bad.push('longdiv: the shown answer must be right and read 26 R1');
+      const ds = OBK.init(g); type(ds, '2'); Ld.tap(g, ds, 'key', '5'); Ld.tap(g, ds, 'key', 'del'); Ld.tap(g, ds, 'key', 'del'); Ld.tap(g, ds, 'key', 'del'); if (ds.at !== 0 || ds.typing !== '') out.bad.push('longdiv: rub out must step back to the top digit and clear it');
+      if (/\b204\b/.test(Ld.how(g) + Ld.say(g))) out.bad.push('longdiv: the How or spoken line gives the answer'); }
     /* protractor: measure or draw an angle, reading from the right 0 (KIT-WISHLIST line 22) */
     { [{ type: 'protractor' }, { type: 'protractor', mode: 'look', angle: 60 }, { type: 'protractor', mode: 'measure', angle: 0 }, { type: 'protractor', mode: 'measure', angle: 180 }, { type: 'protractor', mode: 'measure', angle: 62 },
        { type: 'protractor', mode: 'measure', angle: 60, base: 'up' }, { type: 'protractor', mode: 'measure', angle: 60, start: 90 }, { type: 'protractor', mode: 'draw', angle: 90 }, { type: 'protractor', mode: 'draw', angle: 60, start: 3 }]
@@ -500,6 +530,7 @@ module.exports = async function (pg, shots) {
       fbarCut: [{ type: 'fbar', cut: 4, a: 1, shape: 'pie' }, null, 'fb'], fbarEq: [{ type: 'fbar', eq: [1, 2], d: 4 }, null, 'fb'], fbarShade: [{ type: 'fbar', d: 6, a: 4 }, null, 'fb'],
       protractor: [{ type: 'protractor', mode: 'measure', angle: 60, base: 'right' }, null, 'pr'],
       protDraw: [{ type: 'protractor', mode: 'draw', angle: 130, base: 'left' }, null, 'pr'],
+      longdiv: [{ type: 'longdiv', n: 1187, d: 8 }, null, 'ld'], ldZero: [{ type: 'longdiv', n: 70081, d: 7 }, null, 'ld'],
       polygon: [{ type: 'polygon', want: 'pentagon' }, null, 'pg'],
       polySquare: [{ type: 'polygon', want: 'square', cols: 5, rows: 4 }, null, 'pg'],
       sequence: [{ type: 'sequence', steps: [{ pic: 'apple-blossom-branch', cap: 'Blossoms open' }, { pic: 'tiny-green-apples-on-branch', cap: 'Tiny apples grow', why: 'Look: tiny apples come after the blossoms.' }, { pic: 'apple-tree-with-apples', cap: 'The apples turn red' }, { pic: 'apple-barrels-orchard', cap: 'We pick the apples' }], words: ['In spring', 'Next', 'Later', 'Finally'] }, null, 'sq'],
@@ -530,6 +561,14 @@ module.exports = async function (pg, shots) {
         const w2 = String(want); if (s.typed !== w2) { if (s.typed && w2.indexOf(s.typed) !== 0) return click(Q('[data-obk=key][data-k="del"]')) ? 'del' : 'no rub out'; return click(Q('[data-obk=key][data-k="' + w2[s.typed.length] + '"]')) ? 'key' : 'no key'; }
         if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
 
+      if (f[2] === 'ld') { const FL = OBK.types.longdiv.fields(d);
+        OBK.types.longdiv.mount(app);   /* the player runs this after every screen (and again 150 ms later); a key may then still not sit under the footer */
+        const hid = [...app.querySelectorAll('.ckld-keys button:not([disabled])')].find(b => b.getBoundingClientRect().bottom > (document.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top + 1); if (hid) return 'no room: the ' + (hid.textContent.trim() || hid.getAttribute('aria-label')) + ' key is under the footer at ' + innerWidth + ' px';
+        if (s.at >= FL.length) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+        const fl = FL[s.at]; if (fl.k === 'b') return click(Q('[data-obk=down]')) ? 'down' : 'no bring down';
+        const want = wrongOnce && !s.__w && s.at === 0 ? String(+fl.want < 9 ? +fl.want + 1 : +fl.want - 1) : fl.want, ty = s.typing || '';
+        if (ty !== want) { if (ty && want.indexOf(ty) !== 0) return click(Q('[data-obk=key][data-k="del"]')) ? 'del' : 'no rub out'; return click(Q('[data-obk=key][data-k="' + want[ty.length] + '"]')) ? 'key' : 'no key'; }
+        return click(Q('[data-obk=key][data-k="next"]')) ? 'next part' : 'no next key'; }
       if (f[2] === 'pg') { if (s.closed) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
         const W = { pentagon: [[2, 0], [4, 1], [4, 3], [0, 3], [0, 1]], square: [[1, 0], [3, 0], [3, 2], [1, 2]] }, bad = [[0, 0], [3, 0], [3, 3], [0, 3], [0, 1]];
         const path = wrongOnce && !s.__w ? (d.want === 'square' ? [[0, 0], [3, 0], [3, 2], [0, 2]] : bad) : W[d.want]; if (s.v.length && (s.v.length > path.length || s.v.some((p, i) => !path[i] || p[0] !== path[i][0] || p[1] !== path[i][1]))) return click(Q('[data-obk=clear]')) ? 'clear' : 'no clear';
@@ -654,7 +693,8 @@ module.exports = async function (pg, shots) {
                     { do: ['numberline', 'cloze'], your: ['nlDec', 'order', 'nlMixed', 'evidence', 'nlRound'], wrongAt: { do0: 1, your0: 1, your2: 1 } },
                     { do: ['ruler', 'cloze'], your: ['rulerCm', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1 } },
                     { do: ['partition', 'cloze'], your: ['partNone', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, do1: 1 } },
-                    { do: ['protractor', 'cloze'], your: ['protDraw', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1 } } ];
+                    { do: ['protractor', 'cloze'], your: ['protDraw', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1 } },
+                    { do: ['longdiv', 'cloze'], your: ['ldZero', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
@@ -692,9 +732,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'polygon', 'numberline', 'ruler', 'partition', 'protractor'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'polygon', 'numberline', 'ruler', 'partition', 'protractor', 'longdiv'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way), cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off), the clock (set the hands, elapsed time), draw-a-shape, the number line (cut, place, compare, round), the slide-to-0 ruler and the protractor (measure, draw) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way), cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off), the clock (set the hands, elapsed time), draw-a-shape, the number line (cut, place, compare, round), the slide-to-0 ruler the protractor (measure, draw) and long division (round by round) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
