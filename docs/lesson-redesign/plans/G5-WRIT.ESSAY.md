@@ -65,3 +65,9 @@
   - On .08's storymap the How box does not show.
   - On .07's order screen, one strip sits under the Check bar at 1366x768.
   - The organizer's note text is small on the phone.
+- Round 3 fixes:
+  - .07's judge catches swapped fuels with any verb, and takes "Both needed fuel, but ...".
+  - .08's mistake sort uses two-text pairs, so each card has one mistake only. Its write takes daylight, morning and look.
+  - .09's draft paragraphs are numbered, and he taps the one step that comes too soon and the paragraph that does not fit.
+  - .09's ending judge takes "That is how clay lamps work." and Chanukah endings. It refuses a small detail ("burned all night").
+  - Every write judge was tested with the round 3 reviewer's sentences.
