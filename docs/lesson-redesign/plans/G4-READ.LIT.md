@@ -10,58 +10,58 @@
 - **File (4.2):** `src/U_G4_READ_LIT.html` (`L(id, lesson)` and `HOW(id, {...})`); the old versions in `src/CoreDataC455.html` stay untouched and are replaced at load.
 - **Check questions:** the fixed `check` lists in `src/CoreDataC455.html` (stories The Flat Tire, The First Snow, The Long Way Home, The Sukkah Lantern). All 12 are fair (one right answer each, nothing printed). The lessons never use those stories, names or answers (no Eli, Zeidy, Akiva, Moishe, Elchanan, Ezra, Pinchas, Feldman; no "thoughtful", "determined", "tired" taught as the answer; no "Two can do what one cannot"). The 12 check questions get "How to do it" boxes in the unit file (the way, never the answer).
 - **Standards:** RL.4.3 (describe a character, setting or event, drawing on details: what he does, says, thinks), RL.4.2 (theme from details).
-- **Kit kinds used (new ones first):** organizer (web picture, mountain, compare, chain), write (3 lessons), timeline, edit, storymap, combine, evidence, findall, cloze, match, sort. No tiles, no hop, no order strip.
+- **Kit kinds used (new ones first):** organizer (web picture, mountain, compare, chain), write (2 lessons), timeline, edit, storymap, combine, evidence, findall, cloze, match, sort. No tiles, no hop, no order strip.
 
-## The plan
+## The plan (after lesson review round 1)
 | | **.03** Story Map | **.04** Trait Detective | **.05** Why Did He Do It? | **.06** What Did He Learn? |
 |---|---|---|---|---|
 | **Skill (what a reader with it does)** | Sorts what he reads into who, where and when, what goes wrong, what happens next, how it is fixed | Watches what a character does and says, again and again, and names what he is like, with proof | Asks "why?", then points to the words that prove it; drops reasons the story never gives | Sees how the character changes, names what he learned, then says it so it fits anyone |
-| **Method** | I do (map picture), we do (setting cloze, Who's right), you do (find, map, mountain) | Case: clues first (chart, note), the trait only at the end | Workshop: draft a reason, check which reasons are proven, then join action and reason | Teach-back: worked chain (Yoel), then he lays out Netanel's change, builds the chain, says the theme |
-| **Style / setting** | `story` · setting up kiddush in the shul basement | `case` · a Sunday night chavrusa in the beis medrash | `workshop` · a chesed visit: soup for an old neighbor, Erev Shabbos | `teachback` · bar mitzvah leining practice |
-| **Names** | Refael, Gershon, Reb Shimshon; Nissim, Tzion | Yehoshua, Zalman, little Hillel; Gavriel, Shaul | Ovadia, Mr. Gutman; Baruch; Tzion, Yonah | Netanel, Rabbi Abittan; Yoel; Shimi, Bentzy |
-| **Hook** | `whatswrong`, 3 buttons (Gershon's story: "We found the trays. The end!") | `notice`, no buttons (Gavriel saves a seat) | `mystery`, 3 buttons (Baruch walks three houses down) | `predict`, no buttons (Netanel shuts the chumash) |
-| **Learn** | picture: story-map web · cloze: the setting's "when" · Who's right: problem or event | findall: trait words, not feelings · picture: does it, does it again, trait + combine: trait because proof | match: action, motive, setting · Who's right: clue or guess · picture: Baruch's clue web | sort: theme, event, topic · evidence: how Yoel changes · picture: Yoel's chain to a theme |
-| **Try it** | evidence: where the problem starts · storymap: characters, setting, problem, solution · organizer mountain: the events | organizer compare: what each boy does and says · edit: fix a trait word to fit its proof · write: Yehoshua's trait + proof | write: why Ovadia brings soup (a clue) · findall: reasons the story proves (guesses and an action left out) · combine: action because reason | timeline: start, middle, end of Netanel's change · organizer chain: problem → change → what he learns → theme · write: the theme for anyone |
-| **Real making** | storymap, organizer (mountain) | organizer (compare), write, combine | write, combine | timeline, organizer (chain), write |
-| **Tap the reason** | evidence, storymap, mountain | chart, edit, write | write, findall, combine | timeline, chain, write |
+| **Method** | I do (map picture), we do (setting cloze, Who's right on a kite story), you do (find, map, mountain) | Case: clues first (chart, note), the trait only at the end | Workshop: build a reason card, keep only proven reasons, then join action and reason | Teach-back: a worked change (Yoel), then he lays out Netanel's change, builds the steps, writes the theme |
+| **Style / setting** | `story` · a Chanukah drive to Bubby's (the candles are missing) | `case` · a Sunday night chavrusa in the beis medrash; ends open (Zalman does not change) | `workshop` · a Sunday chesed visit: soup for an old neighbor | `teachback` · bar mitzvah leining practice |
+| **Names** | Refael, little Yaakov; Mr. Katz; Shmuel, Nissim, Tuvia | Yehoshua, Zalman, little Hillel; Gavriel, Shaul | Asher, Mr. Gutman; Dani; Gedalya, Yisroel, Shlomo, Yonah; Dov | Netanel, Rabbi Abittan; Yoel; Shimi, Bentzy |
+| **Hook** | `whatswrong`, 3 buttons (the story told fix-first) | `notice`, no buttons (Gavriel saves a seat) | `mystery`, 3 buttons (Dani's extra apple) | `predict`, no buttons (Netanel shuts the chumash); open pay-off |
+| **Learn** | picture: story-map web · cloze: the setting's "when" (parking lot) · Who's right: problem or event (kite) | findall: trait words, not feelings · scene + combine: trait because proof | match: action, motive, setting · Who's right: clue or guess (bike chain) · scene: Dov's clue | sort: theme, event, topic · scene + evidence: how Yoel changes · cloze: Yoel's lesson as a theme |
+| **Try it** | evidence: where the problem starts · storymap (close distractor: an event card) · organizer mountain: the events | organizer compare: does / says · edit: fix a trait word to fit its proof · write: Yehoshua's trait + proof | storymap: the reason card (action, clue, proven motive) · findall: proven reasons · combine: action because reason | timeline: before the help, two lines a night, bar mitzvah and after · organizer chain (3 boxes): problem → change → what he learns · write: the theme |
+| **Real making** | storymap, organizer (mountain) | organizer (compare), combine, write | storymap, combine | timeline, organizer (chain), write |
 | **Judging** | 1 (Who's right) | none | 1 (Who's right) | none |
-| **New words (Gr 4: at most 3)** | *setting*, *problem*, *solution* | *trait*, *generous*, *impatient* | *motive*, *clue* (action is everyday) | *theme*, *topic*, *changes* (event from .03) |
+| **New words (Gr 4: at most 3)** | *setting*, *problem*, *solution* | *trait*, *generous*, *impatient* | *motive*, *clue* | *theme*, *topic*, *changes* |
 
-## Every text, in short (the full text is in the unit file)
-- **.03:** story "It was Shabbos morning in the shul basement. Refael and Gershon were setting up kiddush. But the cake trays were gone! ... 'Try the freezer by the coat room' ... The boys set them out just as davening ended." Storymap extra "The boys hide the trays." Mountain extra "Gershon falls asleep in shul."
-- **.04:** story "Sunday night, the beis medrash was full. Yehoshua learned with his chavrusa, Zalman. Little Hillel came over with a hard Mishnah ... Yehoshua drew a picture on a napkin. He explained it again, slowly. Zalman tapped his foot ... 'Give him a minute.'" Edit: "Zalman is generous. Proof: he taps his foot to hurry." (generous → impatient). Write starter "Yehoshua is ..."; any fair trait (patient, kind, caring, helpful, calm ...) with a proof from the story.
-- **.05:** story "It was Erev Shabbos on Rosewood Street. Ovadia carried a pot of soup next door. Old Mr. Gutman had broken his leg ... could not stand at the stove ... children all lived far away ... 'Nobody should be alone all week.'" Write starter "Ovadia brings soup because ..."; findall: 3 proven reasons, 2 guesses (a prize, bored), 1 action (knocks and waits).
-- **.06:** story "Netanel's bar mitzvah was six weeks away ... 'I will never get it' ... 'Let's do just two lines tonight' ... Week by week, the lines added up ... 'Can we start my haftarah tomorrow?'" Chain: "Netanel thinks he will never learn it" → "He stops quitting. He does two lines a night." → "He can do a hard job a bit at a time." → "Small steps every day add up to big things." (extra: "Netanel leins on Shabbos.", only an event).
+The full text of every screen is in the unit file.
 
 ## Variety check
 | | .03 | .04 | .05 | .06 |
 |---|---|---|---|---|
 | style | story | case | workshop | teachback |
 | hook / buttons | whatswrong / 3 | notice / none | mystery / 3 | predict / none |
-| first Try it | evidence | organizer | write | timeline |
-| Try it order | evidence storymap organizer | organizer edit write | write findall combine | timeline organizer write |
-| learn picture | web | chain | web | chain |
-| Who's right | yes | no | yes | no |
+| first Try it | evidence | organizer | storymap | timeline |
+| Try it order | evidence storymap organizer | organizer edit write | storymap findall combine | timeline organizer write |
+| tap-the-reason right answer | 2nd, 3rd, 1st | 3rd, 1st, 2nd | 2nd, 1st, 3rd | 3rd, 2nd, 1st |
 
-- Styles, hook kinds and first Try it kinds all different; a button hook never two lessons in a row; no two Try it orders alike; "Who's right?" in 2 of 4, never two in a row; no mistake activity (mis:true) anywhere; no tiles, hop or order strip; sort or match at most one per lesson (.05 match, .06 sort).
-- Pattern watch (PATTERNS.md): storymap only in .03, where reading a story IS the skill; organizer shapes differ (mountain, compare, chain) so no two screens look alike; write in 3 lessons, each a different job (trait + proof, reason with a clue, theme).
-- No song or move (Grade 4, A8). Wrapper words: none (the lesson name "Trait Detective" is not repeated in the text).
+- Organizers: 4 (was 7): .03 web picture + mountain, .04 compare, .06 chain. Writes: 2 (.04, .06). Who's right in .03 and .05 only, never two in a row. No tiles, hop, order strip or mistake activity. No song or move (Grade 4).
 
 ## Which check question each part teaches
-- **.03** problem, setting (where AND when), solution of The Flat Tire: learn 2 (setting = where and when), learn 3 (problem vs event), Try 1 (where the problem starts), Try 2 (setting, problem, solution on the map), Try 3 (events climb to the fix).
+- **.03** problem, setting (where AND when), solution of The Flat Tire: learn 2 (setting = where and when), learn 3 (problem vs event), Try 1 (where the problem starts), Try 2 (setting, problem, solution on the map; an event is left over), Try 3 (events climb to the fix).
 - **.04** trait with its proof; the sentence that proves a trait; a feeling, not a trait: learn 1 (traits vs feelings), learn 2 (trait because proof), Try 1 (what he does and says), Try 2 (a trait must fit its proof), Try 3 (trait + proof, feelings caught by a tip).
-- **.05** action / motive / setting for a line; proven by a clue, a guess with no clue, an action not a reason: learn 1 (match the three), learn 2 (clue vs guess), Try 1 (a reason with a clue), Try 2 (proven reasons; guesses and an action left out, and its tap-the-reason), Try 3 (because joins action and reason).
-- **.06** the theme; only an event vs theme vs topic; the line that shows how he changes: learn 1 (theme, event, topic), learn 2 (the line where Yoel changes), learn 3 (worked chain), Try 1 (start, middle, end of the change), Try 2 (problem to theme), Try 3 (the theme in his words, no names).
+- **.05** action / motive / setting for a line; proven by a clue, a guess with no clue, an action not a reason: learn 1 (match the three), learn 2 (clue vs guess), Try 1 (reason card; the guess is left over), Try 2 (proven reasons; guesses and an action left out), Try 3 (because joins action and reason).
+- **.06** the theme; only an event vs theme vs topic; the line that shows how he changes: learn 1 (theme, event, topic), learn 2 (the line where Yoel changes), learn 3 (Yoel's lesson as a theme), Try 1 (before, during, after the change), Try 2 (problem to what he learns; an event left over), Try 3 (the theme in his words, no names).
 
 ## Read-aloud notes (a Grade 4 boy reading alone)
 - Hard words, each taught or everyday in a frum home: setting, problem, solution (.03, taught with the map picture); trait, generous, impatient (.04: trait on its card, generous in the pretzel example, impatient in the edit's proof); motive (.05, on its card); theme, topic (.06, on the sort card).
-- Everyday frum words, no picture needed: kiddush, gabbai, davening, beis medrash, chavrusa, Mishnah, Erev Shabbos, leining, chumash, haftarah, bar mitzvah.
-- Every learn sentence is 10 words or fewer; every story sentence 12 words or fewer; stories are 66-80 words.
+- Everyday frum words, no picture needed: Chanukah, menorah, beis medrash, chavrusa, Mishnah, Erev Shabbos, leining, chumash, haftarah, bar mitzvah.
+- Every learn sentence is 10 words or fewer; every story sentence 12 words or fewer; stories are 55-60 words.
 
 ## Visual support
 `docs/visual-plans/READ.LIT.L05.md`.
 
+## Lesson review round 1 and bored-boy (what changed)
+- **All:** tap-the-reason answers now sit 1st, 2nd or 3rd (mixed), with believable but false wrong options. Organizers cut from 7 to 4 (learn pictures in .04, .05 and .06 replaced by scene cards, a cloze, and a storymap reason card). Writes cut from 3 to 2 (.05's write became the storymap reason card). Stories shortened to 55-60 words. .04 now ends open (Zalman does not change). .03 moved from a Shabbos kiddush to a Chanukah drive, and .05 is on a Sunday, so only .06 is set on Shabbos. Tzion became Tuvia (.03) and Shlomo (.05), and Ovadia became Asher.
+- **.03:** new story (the missing Chanukah candles). Learn 3's Who's right uses a kite story, so the problem is not printed and no answer repeats 3 times. The setting cloze uses its own mini story, so its answer is not the storymap card. The storymap has a close distractor (an event card). On the mountain, the big moment ("Yaakov pulls a bag from his coat") is clearly the turning point. The hook is new (the story told fix-first), "Both" is gone, and the pay-off, today and done lines are 10 words or fewer per sentence.
+- **.04:** the write's proof key is tied to the story (picture, again, slowly, minute, time, hurry, rush, give up, upset, lost, explained ...); bare help and wait are dropped. Generous and Zalman's actions are traps, and smart counts as a trait. The compare cards are each clearly doing or saying. The edit's proof no longer says "to hurry".
+- **.05:** the Who's right uses a new example (a broken bike chain). The combine joins "come back on Tuesday" to "nobody should be alone all week". The clue web is replaced by a scene card. No starred "soup". The hook is new (Dani's extra apple), away from the check story.
+- **.06:** the hook pay-off is open, and the theme wording appears only in the write's model, after he writes. The write is sentence:false. Its keys are about the lesson (small parts, split, break, big job, practice, better, slow, steady, keep trying, give up, quit ...); the general words time, hard, each, day and work are gone. "Two lines" is a trap. The timeline cards are relabeled (before the help, two lines a night, bar mitzvah and after), and each event has its own hint. "He stops quitting" became "He keeps going". Try 2 is a 3-box chain ending at what he learns, and Learn 3 is a cloze, so the same chain no longer appears twice.
+- **Still open (kit layout, not lesson data):** on a Chromebook the kit leaves empty space above the cards of the compare chart and the storymap, so their last row or cards sit partly under the Check bar until he scrolls.
+
 ## Tests run
 - Quality gate and kit data check: no failures for READ.LIT.L05.03-.06; every activity well formed.
-- Write tests: 14 answers for .04, 13 for .05, 15 for .06 (fair ones pass, wrong ones get a fair tip).
+- Write tests (my lists plus the reviewer's): 30 answers for .04 and 32 for .06; every fair answer passes and every listed wrong answer gets a fair tip.
 - Played as a made-up boy at 1366×768 and 390×844: all four reach mastered, 0 page errors.
