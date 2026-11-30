@@ -138,5 +138,190 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Your next report: find the big ideas first, then the details.'
   });
 
+  /* .04 Group it (W.4.2a): sort facts into named groups, one group for each paragraph. A letter's trip, Akiva's report. */
+  L('WRIT.ESSAY.L05.04', {
+    band: 'E45', style: 'case', pic: '🗂️',
+    today: 'Sort facts into groups, one group for each paragraph',
+    why: 'Groups let a reader learn one part at a time.',
+    hook: { kind: 'oddone', pic: '✉️',
+      t: 'Akiva\'s notes about a letter\'s trip got mixed up.',
+      q: 'Which note is not like the others?',
+      o: ['Machines read each address.', 'Workers sort letters by street.', 'The carrier rings the bell.'],
+      pay: 'The bell is at the door! Facts about one part make a *group*.' },
+    learn: [
+      { t: 'A *group* holds facts about one part. One group makes one paragraph.',
+        m: { type: 'tiles', w: ['one part', 'one group', 'one paragraph'], hi: [1] },
+        act: { type: 'sort', q: 'Akiva\'s facts about a letter\'s trip', bins: ['At the Post Office', 'On the Truck', 'At the Door'],
+          cards: [['Machines read each address.', 0], ['Workers sort letters by street.', 0], ['The truck drives the same route.', 1], ['It stops on every block.', 1], ['The carrier fills each mailbox.', 2], ['He rings the bell for a big box.', 2]],
+          say: 'Sort each fact into its group.',
+          how: ['Ask: where does this happen?', 'Same place, same group.'] } },
+      { who: { q: 'Akiva needs a name for the truck group. Who named it well?',
+        o: [['Hillel', 'Mail'], ['Eli', 'On the Truck']], a: 1,
+        why: 'Eli\'s name fits one part. *Mail* is too big: it names the whole report.' } }
+    ],
+    play: [
+      { type: 'organizer', shape: 'chain', join: 'then', q: 'Akiva\'s three paragraphs follow the letter.',
+        cards: ['At the Post Office', 'On the Truck', 'At the Door'], extra: ['Mail'],
+        tell: { 'Mail': 'Mail is too big. It names the whole report.' },
+        say: 'Put the group names in the order the letter travels.',
+        how: ['Where is the letter first?', 'Where does it end up?'],
+        why: { q: 'Why does At the Door come last?', o: ['The letter gets there last', 'It is the shortest name', 'It sounds best'], a: 'The letter gets there last' } },
+      { type: 'write', q: 'Akiva found one more group. Write a short name for it.', what: 'group name', sentence: false,
+        p: ['Moishy writes to his Zeidy.', 'He folds the letter into an envelope.', 'He adds the address and a stamp.'],
+        keys: [{ w: ['writing', 'write', 'writes', 'ready', 'address', 'addressing', 'stamp', 'stamps', 'envelope', 'envelopes', 'folding', 'fold', 'before', 'start', 'starting', 'first', 'home', 'sending', 'send', 'mailing', 'preparing', 'prepare', 'getting', 'packing', 'desk', 'zeidy', 'moishy', 'beginning', 'step'], neg: false, tip: 'Name this part only: what happens before the post office?' }],
+        caps: false, min: 1, max: 5, model: 'Getting It Ready',
+        say: 'Name Moishy\'s group in a few words.',
+        how: ['What are all three facts about?', 'Not too big: not the whole trip.'] },
+      { type: 'cloze', q: 'Akiva\'s On the Truck paragraph needs one more fact.',
+        t: 'The carrier loads the truck. ___ It stops on every block.',
+        o: ['The truck drives the same route.', 'Machines read each address.', 'He rings the bell for a box.'], a: 'The truck drives the same route.',
+        say: 'Pick the fact that keeps the paragraph one group.',
+        how: ['Every fact here is about the truck.', 'Which one is about the truck?'],
+        why: { q: 'Why not the address fact?', o: ['It belongs to another group', 'It is too short', 'It has no number'], a: 'It belongs to another group' } }
+    ],
+    done: 'Next report: sort the facts, name each group, then write.'
+  });
+
+  /* .05 Headings help (W.4.2a): a heading over each paragraph, a picture with a caption. Akiva's report goes on the school newsletter page. */
+  L('WRIT.ESSAY.L05.05', {
+    band: 'E45', style: 'mission', pic: '📰',
+    today: 'Add headings, and a picture with a caption',
+    why: 'Headings and captions help a reader find things fast.',
+    hook: { kind: 'challenge', pic: '📰',
+      t: 'Akiva\'s report is on the school newsletter page. It has no headings.',
+      q: 'Can you find the truck part in three seconds?',
+      pay: 'Hard! A *heading* on top names each part. Readers find it fast.' },
+    learn: [
+      { t: 'A *heading* names what one paragraph is about. Keep it short.',
+        act: { type: 'match', q: 'Akiva\'s three paragraphs',
+          pairs: [['Machines read addresses. Workers sort by street.', 'Sorting Letters'], ['The carrier loads up. Then he drives his route.', 'On the Road'], ['He fills each mailbox. He rings for big boxes.', 'At Each Home']],
+          say: 'Match each paragraph to its heading.',
+          how: ['Read the paragraph. What is it all about?', 'The heading says that in a few words.'] } },
+      { t: 'A *caption* goes under a picture. It tells what the picture shows.',
+        m: { type: 'organizer', shape: 'page', img: '🚚', cards: ['On the Road', 'The mail truck waits at the curb.'] },
+        act: { type: 'cloze', q: 'The picture: a carrier puts letters in a red mailbox.',
+          t: 'Caption: ___',
+          o: ['The carrier fills a mailbox.', 'The truck drives the route.', 'Mail is fun.'], a: 'The carrier fills a mailbox.',
+          say: 'Pick the caption that tells what the picture shows.',
+          how: ['Look at what is in the picture.', 'A true fact is not enough: it must match.'] } }
+    ],
+    play: [
+      { type: 'write', q: 'Akiva wrote one more paragraph. Write its heading.', what: 'heading', sentence: false,
+        p: ['A clerk weighs each big box.', 'He prints a label with the price.', 'Then the box goes in a cart.'],
+        keys: [{ w: ['box', 'boxes', 'package', 'packages', 'parcel', 'parcels', 'weigh', 'weighing', 'weight', 'weighed', 'scale', 'clerk', 'clerks', 'counter', 'label', 'labels', 'labeling', 'shipping', 'ship', 'big', 'heavy', 'price', 'prices', 'paying', 'cost'], neg: false, tip: 'Name what the paragraph is about: the big boxes.' }],
+        traps: [{ w: ['wow', 'look', 'fun', 'cool'], tip: 'A heading names the part. It is not a cheer.' }],
+        caps: false, min: 1, max: 5, model: 'Weighing the Boxes',
+        say: 'Write a short heading for this paragraph.',
+        how: ['What is every line about?', 'Say it in five words or fewer.'] },
+      { type: 'organizer', shape: 'page', img: '📬', q: 'Build the At Each Home part of the page.',
+        cards: ['At Each Home', 'A carrier puts letters in a mailbox.', 'Mail comes six days a week.'], extra: ['Wow!', 'On the Road'],
+        tell: { 'Wow!': 'Wow tells nothing about the picture.', 'On the Road': 'That heading names a different part.' },
+        say: 'Put the heading, caption and fact in their boxes.',
+        how: ['The heading names the whole part.', 'The caption tells what is in the picture.'],
+        why: { q: 'Why does the heading go on top?', o: ['A reader sees what the part is about first', 'It is the longest card', 'It tells about the picture'], a: 'A reader sees what the part is about first' } },
+      { type: 'evidence', q: 'Yaakov\'s page about the shul Chanukah party. One heading does not match.',
+        p: ['Lighting: The rav lights the big menorah.', 'Food: Men fry latkes in a big pan.', 'Music: The boys spin dreidels for nuts.', 'Prizes: Every boy gets a new sefer.'], a: 2,
+        say: 'Tap the part whose heading does not match.',
+        how: ['Read each heading, then its line.', 'Does the line tell about the heading?'],
+        why: { q: 'Why does it not match?', o: ['The line is about dreidels, not music', 'The heading is too short', 'It has a number'], a: 'The line is about dreidels, not music' } }
+    ],
+    done: 'Every part gets a heading. Every picture gets a caption.'
+  });
+
+  /* .06 Revise with ARMS (W.4.5): Add, Remove, Move, Substitute, for meaning. Reuven's report: how a guide dog is trained. */
+  L('WRIT.ESSAY.L05.06', {
+    band: 'E45', style: 'story', pic: '🦮',
+    today: 'Revise for meaning with ARMS',
+    why: 'Revising makes your writing say what you mean.',
+    hook: { kind: 'whatswrong', pic: '🦮',
+      t: 'Reuven says, "I revised my guide dog report! I fixed two spellings."',
+      q: 'What is wrong?',
+      o: ['Spelling is editing, not revising', 'Nothing, he is done'],
+      pay: '*Revising* makes the meaning better. Writers use *ARMS*.' },
+    learn: [
+      { t: '*ARMS*: Add, Remove, Move, Substitute. Each fixes the meaning.',
+        act: { type: 'match', q: 'Problems in Reuven\'s draft',
+          pairs: [['No one knows how long training takes.', 'Add'], ['"My cousin has a cat."', 'Remove'], ['The ending is at the top.', 'Move'], ['"The puppy learns stuff."', 'Substitute']],
+          say: 'Match each problem to the ARMS move that fixes it.',
+          how: ['Missing? Add. Off the topic? Remove.', 'Wrong place? Move. Weak word? Substitute.'] } },
+      { who: { q: 'Reuven wrote: "The puppy learns stuff." Who revised it?',
+        o: [['Shimon', 'The puppy learns to stop at every curb.'], ['Yaakov', 'The puppy learns stuff!']], a: 0,
+        why: 'Shimon *substituted* clear words for "stuff". Yaakov only changed the mark.' } },
+      { t: '*Revise* first, for meaning. *Edit* spelling and marks later.',
+        m: { type: 'tiles', w: ['1. Revise: ARMS', '2. Edit: spelling, marks'], hi: [0] } }
+    ],
+    play: [
+      { type: 'edit', mode: 'weak', q: 'Reuven\'s report has unclear words. Substitute clear ones.',
+        t: 'At dog school, the puppy learns things. It stops at the thing by the street.',
+        fix: [{ at: 'things.', to: 'commands.', ok: ['signals.'], o: ['stuff.', 'toys.'], hint: 'Think: what does a puppy learn at school?' },
+          { at: 'thing', to: 'curb', ok: ['corner'], o: ['stuff', 'spot'], hint: 'Think: where does the dog stop by the street?' }],
+        say: 'Tap each unclear word. Swap in a clear one.',
+        how: ['Find a word that tells little.', 'Pick the word that shows exactly.'],
+        why: { q: 'Why is "curb" better than "thing"?', o: ['It tells exactly where it stops', 'It is longer', 'It rhymes'], a: 'It tells exactly where it stops' } },
+      { type: 'write', q: 'The reader asks: how does the dog help? Add a detail from Reuven\'s notes.', what: 'sentence', start: 'The dog helps its person',
+        p: ['Reuven\'s notes: stops at curbs; walks around poles; finds the door.'],
+        keys: [{ w: ['stop', 'stops', 'stopping', 'curb', 'curbs', 'pole', 'poles', 'around', 'door', 'doors', 'find', 'finds', 'finding', 'street', 'streets', 'cross', 'crosses', 'crossing', 'step', 'steps', 'walk', 'walks', 'walking', 'lead', 'leads', 'leading', 'guide', 'guides', 'guiding', 'safe', 'safely', 'cars', 'traffic', 'corner', 'corners', 'bump', 'bumping'], neg: false, tip: 'Add how: use one of the notes.' }],
+        caps: true, min: 3, max: 24, model: 'The dog helps its person by stopping at every curb.',
+        say: 'Add a detail that tells how.',
+        how: ['Pick one note.', 'Add it after "The dog helps its person".'] },
+      { type: 'evidence', q: 'Reuven\'s harness paragraph. One line wanders off the topic.',
+        p: ['A guide dog wears a harness.', 'Its person holds the handle.', 'My cousin\'s cat wears a bell.', 'The handle shows where the dog goes.'], a: 2,
+        say: 'Tap the line Reuven should remove.',
+        how: ['The topic is the harness.', 'Which line is about something else?'] },
+      { type: 'storymap', q: 'Reuven\'s middle part is out of order. Move each sentence.',
+        slots: ['Beginning', 'Then', 'Later', 'End'], cards: ['A family raises the puppy.', 'It goes to dog school.', 'It meets its new person.', 'They walk as a team.'], extra: [],
+        say: 'Move Reuven\'s sentences into an order that makes sense.',
+        how: ['What must happen before school?', 'A team comes at the end.'],
+        why: { q: 'How do you know the family comes first?', o: ['A puppy must grow up before school', 'It is the shortest line', 'ABC order'], a: 'A puppy must grow up before school' } }
+    ],
+    done: 'Before you hand it in: Add, Remove, Move, Substitute.'
+  });
+
+  /* .07 Edit with COPS (W.4.5, L.4.2): Capitals, Order of words, Punctuation, Spelling, in three rising levels. Reuven edits his report. */
+  L('WRIT.ESSAY.L05.07', {
+    band: 'E45', style: 'levels', pic: '✏️',
+    today: 'Edit with COPS after you revise',
+    why: 'Clean writing lets the reader enjoy your facts.',
+    hook: { kind: 'story', pic: '📚',
+      t: 'Reuven revised his report. Tomorrow it goes in the class library.',
+      q: 'What should he check before it goes?',
+      pay: 'Edit with *COPS*: Capitals, Order of words, Punctuation, Spelling.' },
+    learn: [
+      { t: '*COPS* checks four things. Each line has one mistake.',
+        m: { type: 'tiles', w: ['C: Capitals', 'O: Order of words', 'P: Punctuation', 'S: Spelling'], hi: [0] },
+        act: { type: 'match', q: 'One mistake in each line',
+          pairs: [['the dog wears a harness.', 'Capitals'], ['The dog a harness wears.', 'Order of words'], ['Does the dog ever play', 'Punctuation'], ['The dog wears a harnis.', 'Spelling']],
+          say: 'Match each line to the COPS letter that fixes it.',
+          how: ['Check the first letter. Read it aloud.', 'Look at the end. Look at each word.'] } },
+      { t: 'Read it *aloud*. Your ears catch words out of order.',
+        act: { type: 'tiles', q: 'Reuven wrote: "The dog the street crosses."',
+          w: ['The dog', 'crosses', 'the street.'], extra: ['street the'],
+          say: 'Build Reuven\'s line in the right order.',
+          how: ['Who does it? Start with that.', 'Then what he does.'] } }
+    ],
+    play: [
+      { type: 'dictation', q: 'Level 1: end marks. Reuven asks his reader a question.', hear: 'Can a guide dog ever play?',
+        w: ['Can', 'a', 'guide', 'dog', 'ever', 'play?'], extra: ['play.', 'gide'],
+        say: 'Build the line you hear. Pick the right end mark.',
+        how: ['Is it telling, or asking?', 'Which spelling looks right?'],
+        why: { q: 'Why a question mark?', o: ['The line asks something', 'The line is short', 'It names a dog'], a: 'The line asks something' } },
+      { type: 'edit', q: 'Level 2: Reuven\'s next lines. Find both mistakes.',
+        t: 'a guide dog works hard all day. It rests at nite Then its person pets it.',
+        fix: [{ at: 'a', to: 'A', o: ['An'], why: 'A sentence starts with a capital.' },
+          { at: 'nite', to: 'night.', o: ['nite.', 'night,'], why: 'Night is spelled n-i-g-h-t. Then a period ends it.' }],
+        say: 'Tap each mistake. Pick the fix.',
+        how: ['Read it slowly, one COPS letter at a time.', 'A missing period? Tap the word before it.'],
+        why: { q: 'Why does "a" need a capital?', o: ['It starts the sentence', 'It is a name', 'It is short'], a: 'It starts the sentence' } },
+      { type: 'write', q: 'Level 3: Reuven\'s last line has three mistakes. Write it again, fixed.', what: 'sentence',
+        p: ['Reuven wrote: my dog book is dun'],
+        keys: [{ w: ['book'], neg: false, tip: 'Write Reuven\'s line about his dog book.' }, { w: ['done', 'finished'], neg: false, tip: 'S: dun is not spelled right.' }],
+        traps: [{ w: ['dun'], tip: 'S: dun is not spelled right. Sound it out, then check.' }],
+        caps: true, min: 4, max: 10, model: 'My dog book is done.',
+        say: 'Write Reuven\'s line again with every mistake fixed.',
+        how: ['C: a capital at the start.', 'S and P: fix the spelling, then end with a mark.'] }
+    ],
+    done: 'Your next piece: revise with ARMS, then edit with COPS.'
+  });
+
 })(window.ONE_BITE, window.TL_DO);
 </script>
