@@ -1,0 +1,39 @@
+# G5-WRIT.ESSAY: Grade 5 essays (WRIT.ESSAY.L06.01-.09), Round 2 unit plan (master prompt 4.3)
+
+**What the HoS asked for:** "Boys learning and producing: building, explaining, solving ... no repetition, no routine."
+**One line:** a Grade 5 writer BUILDS a piece in three parts, OPENS it with a hook, PROVES each point and explains it, and (batches 2-3) ends it strongly, plans a story mountain, answers with TREE, compares two things, uses two texts, and revises.
+
+- **Where:** `src/U_G5_WRIT_ESSAY.html` only, in three batches (.01-.03, .04-.06, .07-.09). Check steps: KEEP.
+- **Check questions:** all 27 read; the first choice is right; each lesson from .02 has one order item.
+- **Unit rules to keep across 9 lessons (4.3):** organizer activity in at most 4 lessons; write last in at most 2; at least 4 styles; no hook kind in more than a third.
+
+## Batch 1
+| | .01 Three-part piece | .02 Hooks | .03 Point, proof, explain |
+|---|---|---|---|
+| Style / setting | build: Yaakov's piece on the shul's beehive | workshop: Avrumi's piece on hurricane-hunter planes | discover: Binyamin's paragraph about chess with Saba |
+| Hook (no buttons) | notice (bees photo) | challenge (plane photo) | story (chess photo) |
+| Learn | storymap: the three parts · web picture | web of hook kinds + sort hooks · tiles: a fact hook without announcing | sort point / proof / explain (chess photo) · evidence: the line that explains |
+| Try it | sort a new piece by part (why) · write a conclusion in new words · evidence: the line that starts a new point (why) | write a scene hook · evidence: the announcing opening (why) · dictation of a question hook (why) | order a paragraph (why) · write the explain line · compare chart: repeats vs explains (why) |
+| Real making | storymap, write | write, dictation | write, organizer |
+| New words | introduction, body, conclusion | hook, announcing | point, proof |
+
+## Batch 1 as built after 3 review rounds (the file wins over the table above)
+- Round 1 had 2s (the conclusion judge took a new fact; the scene-hook judge took questions; arguable sort cards; "hook" untaught in .01; a dictation with no thinking). Round 2 had 2s (fair scene hooks and explain lines refused; .03 sort cards arguable; the hook photo reused as a teaching picture). Round 3 had 2s (the explain chart without its proofs; fair explain lines refused; plain facts taken as scene hooks). All fixed; every write judge tested with the reviewers' own sentences.
+- Bored-boy test: every opening was "[boy] writes ..."; silly-fact extras (bees have six legs, kitchens have stoves); names and challah again. Fixed: new openings, plain off-topic extras, new names, the zoo instead of the bakery, a first-lines map instead of a dictation.
+- Kept: the honeybee question hook appears once in .01 (the test counts check answers never taught); sort, evidence and write appear in all three (planned away in batches 2-3).
+- Next: batch 2 (.04 strong finish, .05 story mountain, .06 TREE) and batch 3 (.07 same and different, .08 two texts, .09 revise).
+
+## Batch 2
+| | .04 Strong finish | .05 Story mountain | .06 TREE |
+|---|---|---|---|
+| Style / setting | levels: Pinchas's piece on lighting the menorah at the old-age home | story: two boys caught in a storm on the trail; Moshe's Simchas Torah story | case: the class paper asks "Should backpacks be lighter?" |
+| Hook (no buttons) | riddle | mystery | puzzle |
+| Learn | order: build the ending (photo) · findall: the lines that belong in an ending | mountain picture · tiles: a rising event for a flat plan | tiles: the Topic line (photo) · evidence: the fact from the article |
+| Try it | storymap: restate / sum up / final thought (why) · evidence: the ending that makes a mistake (why) · write a final thought (last) | organizer mountain (why) · write a rising event · evidence: the plan that skips the climb (why) | storymap TREE (why) · write the Explain line · findall: reasons from the text (why) |
+| Real making | storymap, write | organizer, write | storymap, write |
+
+## Batch 2 as built after 3 review rounds (the file wins over the table above)
+- Try it order as built: .04 storymap, evidence, write; .05 timeline (a story path), write, evidence; .06 write, storymap, findall. Write is never the last Try it; the organizer is in .05's Learn only.
+- Round 1 had 2s (flat plan and skips-the-climb taught differently from how the checks mean them; sewing on Yom Tov; judges that let the taught mistakes through). Round 2 had 2s (fair final thoughts and Explain lines refused; printed answers; Shmuel's side unnamed). Round 3 had 2s (the Explain judge took lines with no proof; the coat-rack wrong card was judged by a different standard; the lost-siddur "right" plans had no turning point). All fixed; every write judge tested with the reviewers' own sentences.
+- After round 3: .05 thinking (2) raised: the story path now has help that fails ("A neighbor tries to sew it. The thread snaps."), so he must judge rising event against turning point; the rising-event judge no longer takes "home" or "heavy".
+- Bored-boy test: repeated settings and names, answers always in the same place. Fixed: new settings (old-age home, bike trail, lobby coats), new names, answers in varied places.
