@@ -49,3 +49,10 @@
 - Unit caps: the organizer as an activity in .03, .05, .08 (3 of 9); write last in .04 and .09 (2 of 9); order strips in .03, .04, .09 (3 of 9); one "What's wrong?" opening (.04). Challah appears only in the check questions, which are fixed.
 - Built: gate 0, untaught 0, all 3 mastered at 1366x768 and 390x844 with 0 page errors. The .09 ending judge needs a light word and who it helped, and it catches steps and off-topic lines.
 - Fixed while looking: .09's learn picture first used the cause-and-effect chain (its labels said CAUSE / EFFECT) and is now a problem/fix chart; .08's edit screen now names which article has which bird; "why" taps are only on Try it screens (on learn cards they stalled the player).
+- Round 1 (strict review and bored boy) fixes:
+  - Try it as built: .07 organizer chart (speed, fuel, track; which point is alike), a write comparing the fuel of both (both sides needed), and evidence on a mismatched block plan (answer first). .08 edit, a write naming Natan's article, and a storymap that teaches "In contrast". .09 findall (paragraphs to move or cut), a timeline of the revised report, and a write for the ending, with the report shown.
+  - Storymap is now in .08 only.
+  - .07's order mistake is a "Who's right?" card, because learn cards are guided.
+  - .08 sorts the three two-text mistakes.
+  - .09 opens with a riddle and a Chanukah link, and its fix sort is 2 and 2.
+  - Every write judge was tested with the reviewers' sentences. The kit shuffles "why" options.
