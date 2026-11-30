@@ -26,3 +26,11 @@
 - Across the unit: four styles, four hook kinds, no guess buttons, first Try kinds combine / dictation / timeline / evidence, "write" last only in .01 (1 of 4), the organizer only in .04, no song or move, no "Who's right?", one "What's wrong?" opening.
 - Capped list: tiles once each in .02 and .03; no hop, no order strip.
 - Which part teaches which check question: .01 because/when/although = the sort by job, both combines, the hook; unless = the edit. .02 = the time line (all three), the dictation (had before a past time), the sort (has = still true now). .03 = the time-word sort, the timeline by verb, the findall (every Friday). .04 Q1 = hook, edit, evidence; Q2 = the edit and the write; Q3 = the compare chart and the dictation.
+
+## As built after 3 review rounds (the file wins over the table above)
+- .01 moved from a campfire (another builder's joining-word lesson already used one) to the class trip to the train museum (picture: the 1830 race of the train and the horse, no text in it). Learn: a web picture of the joining words and their jobs, then a sort of full sentences. Try it: combine (although), write (although or since), edit Rebbi's rules (unless vs when).
+- .02 is all Sukkos (one moment): the time line uses only helper words (no time words to copy), By Sukkos next week, By next Sunday; Try it: write "Before Sukkos came, they had ..." (base forms and will are traps), evidence (the one job done by a coming time), sort had / has / will have.
+- .03: Past / Now / Later taught, then judged; the chart of time word and verb; Try it timeline by verb, write "Every Friday, I ..." (past, -s and going forms are traps), findall.
+- .04: "present (now)" taught; the compare chart has one row and fits; the dictation is a real shift (the storm last week, the calm bay today).
+- Check question fixed in this pull request: "By Friday, I ___ all my Mishnayos" became "By next Friday" (packs/ReadMore.html and its HowToDo key, TL_PACKS lines updated): "had learned" was fair English without "next".
+- Rounds: round 1 (lessons and plan) had 2s in .01 visuals, .02 thinking/mistakes/making, .03 mistakes; round 2 had a 1 in .02 (By Rosh Hashanah when the story is before Sukkos, By Sunday, By Friday) and 2s; round 3 had no score below 3 and no wrong answer; its must-fix items (the four write judges, "present" untaught, the story's time) are fixed.
