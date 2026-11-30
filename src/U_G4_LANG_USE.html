@@ -28,9 +28,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { who: { q: '___ coming to the siyum tonight. Which word?', o: [['Yisroel', 'Their'], ['Matisyahu', 'They\'re']], a: 1,
         why: 'Say *they are* coming. It fits, so *they\'re*.' } } ],
     play: [
-      { type: 'edit', story: 'Bubby leaves a note on the fridge for Gavriel. She wrote fast, so 3 sound-alike words slipped.', t: 'Dear Gavriel, there is cake on the table. Your welcome to some. Save a slice for the twins two. Put it on there plate. Love, Bubby',
+      { type: 'edit', story: 'Bubby leaves a note on the fridge for Gavriel. She wrote fast and mixed up 3 sound-alike words.', t: 'Dear Gavriel, there is cake on the table. Your welcome to some. Save a slice for the twins two. Put it on there plate. Love, Bubby',
         fix: [{ at: 'Your', to: 'You\'re', o: ['Yours'], why: 'You are welcome: you\'re.' }, { at: 'two', to: 'too', o: ['to'], why: 'It means also: too.' }, { at: 'there', n: 1, to: 'their', o: ['they\'re'], why: 'The plate belongs to them: their.' }],
-        say: 'Tap the 3 wrong words in Bubby\'s note. Fix each one.', how: ['Say each sound-alike word the long way: you are? they are? also?', 'A place or belongs fits too. A word that fits is right.'],
+        say: 'Tap the 3 wrong words in Bubby\'s note. Fix each one.', how: ['Say each sound-alike word the long way: you are? they are? also?', 'A word whose meaning fits is right. Leave it.'],
         why: { q: 'Why is the first "there" right?', o: ['It tells a place: on the table', 'It means they are', 'It belongs to them'], a: 'It tells a place: on the table' } },
       { type: 'write', q: 'Pinchas writes to his brother. His brother is going on the boat trip. Pinchas wants to go also.', find: 'What does Pinchas write?',
         keys: [{ w: ['too'], tip: 'Use too, with two o\'s, to mean also.' }],
@@ -60,14 +60,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'order', story: 'Level 1. The family walks to shul on Shabbos morning. Each one moves at a different speed.',
         steps: ['crept', 'walked', 'hurried', 'raced'],
-        say: 'Put the moving words in order, from slowest to fastest.', how: ['Act each one out in your head.', 'Crept is very slow and quiet.'],
-        why: { q: 'Why does raced go last?', o: ['It is the fastest way to move', 'It is the longest word', 'It starts with r'], a: 'It is the fastest way to move' } },
+        say: 'Put the moving words in order, from slowest to fastest.', how: ['Act each one out in your head.', 'Ask: how fast does each one move?'],
+        why: { q: 'Why does raced go last?', o: ['It is the fastest way to move', 'It is the loudest way to move', 'It is the most careful way to move'], a: 'It is the fastest way to move' } },
       { type: 'edit', mode: 'weak', story: 'Level 2. The challah is in the oven, and something smells wrong.', t: '"The pan is smoking!" Avraham said. Zeidy went to the oven in one second.',
         fix: [{ at: 'said', to: 'shouted', ok: ['yelled', 'cried'], o: ['whispered', 'sang'], why: 'Smoke is an emergency: loud!' }, { at: 'went', to: 'rushed', ok: ['raced', 'dashed'], o: ['crept', 'walked'], why: 'In one second: very fast.' }],
         say: 'Tap the 2 weak words. Swap in precise ones.', how: ['Find the words that could fit any moment.', 'Swap each for one that fits this moment.'],
-        why: { q: 'Why not "whispered" for Avraham?', o: ['Smoke is an emergency, so he is loud', 'Whispered is too long', 'Avraham is the oldest'], a: 'Smoke is an emergency, so he is loud' } },
+        why: { q: 'Why not "whispered" for Avraham?', o: ['Smoke is an emergency, so he is loud', 'A whisper is more polite', 'Whispered is a stronger word'], a: 'Smoke is an emergency, so he is loud' } },
       { type: 'write', q: 'The shul is silent. Everyone is davening. Nachum is late and must get to his seat.', find: 'How did Nachum get to his seat?',
-        keys: [{ w: ['tiptoed', 'crept', 'slipped', 'sneaked', 'snuck', 'inched', 'slid', 'edged', 'quietly', 'softly'], tip: 'Everyone is davening. Use a word that shows moving very quietly.' }],
+        keys: [{ w: ['tiptoed', 'crept', 'slipped', 'sneaked', 'snuck', 'inched', 'slid', 'edged'], tip: 'Everyone is davening. Use a word that shows moving very quietly.' }],
         traps: [{ w: ['raced', 'ran', 'rushed', 'stomped', 'marched', 'dashed', 'hurried'], tip: 'That is loud or fast. The shul is silent!' }],
         sentence: true, min: 4, max: 15, model: 'Nachum tiptoed to his seat in the back.',
         say: 'Write how Nachum got to his seat, with a precise word.', how: ['Picture the silent shul. How does Nachum move?', 'Pick one exact word for that.'] } ],
@@ -76,24 +76,24 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .03 Punctuation for effect (L.4.3b): ! strong feeling, ... a pause, ? wonder; save ! for big moments. Setting: reading a story at the Shabbos table. */
   L('LANG.USE.L05.03', { style: 'story', band: 'E45', pic: '❗', today: 'Make your reader feel it with ! ... and ?',
     why: 'Marks tell the reader how to hear your sentence.',
-    hook: { kind: 'compare', pic: '❗', t: 'At the Shabbos table, Reuven reads his story out loud.',
-      m: { type: 'photo', id: 'core-math-frac0405-today', file: 'core-math-frac0405-today.webp', w: 1100, h: 620, alt: 'Two boys at a Shabbos table' },
+    hook: { kind: 'compare', pic: '❗', t: 'Reuven reads his story out loud. His friend listens.',
+      m: { type: 'photo', id: 'core-w13-readaloud-today', file: 'core-w13-readaloud-today.webp', w: 1100, h: 619, alt: 'A small boy reads his page out loud, pointing, while his friend listens' },
       q: 'Which line sounds excited?', o: ['We found the key.', 'We found the key!'],
       pay: 'The one with *!* The mark tells you *how* to read it.' },
     learn: [
-      { t: '*!* shows strong feeling. *...* shows a pause. *?* makes the reader wonder.',
+      { t: '*!* shows strong feeling. *...* shows a pause. *?* asks something.',
         m: { type: 'organizer', shape: 'compare', cols: ['!', '...', '?'], rows: ['What it shows', 'In Reuven\'s story'],
-          cards: ['strong feeling', 'a pause', 'wonder', 'Look out!', 'The box held... nothing.', 'Who hid the key?'] } },
+          cards: ['strong feeling', 'a pause', 'asks something', 'Look out!', 'The box held... nothing.', 'Who hid the key?'] } },
       { who: { q: 'Yitzy wrote: *I... want... some... milk.* Good use?', o: [['Chaim', 'Yes, it makes you wait'], ['Yosef', 'No, too many pauses']], a: 1,
         why: 'Milk is no surprise. Save *...* for real pauses.' } } ],
     play: [
       { type: 'dictation', story: 'Reuven reads the next line of his story. His sister\'s key is gone, and nobody knows why.', hear: 'Who hid the old key in the attic?', w: ['Who', 'hid', 'the', 'old', 'key', 'in', 'the', 'attic?'], extra: ['attic.', 'attic!'],
         say: 'Listen. Build Reuven\'s line with the right end mark.', how: ['Listen to how his voice ends the line.', 'Pick the end mark that fits.'],
         why: { q: 'Why a ? at the end?', o: ['The line asks something', 'It is big news', 'It shows a pause'], a: 'The line asks something' } },
-      { type: 'combine', story: 'The scary part of Reuven\'s story. He climbs the attic stairs. The door creaks open...', a: 'The door creaked open.', b: 'Nothing was there.', o: ['...', 'and', 'because'], j: '...', r: 'The door creaked open... nothing was there.',
+      { type: 'combine', story: 'The scary part of Reuven\'s story. He climbs the attic stairs. He reaches for the old door.', a: 'The door creaked open.', b: 'nothing was there.', o: ['...', 'and', 'because'], j: '...', r: 'The door creaked open... nothing was there.',
         say: 'Join the two lines the way a storyteller would.', how: ['Read it out loud each way.', 'Which one makes the listener hold his breath?'] },
       { type: 'sort', story: 'Reuven\'s friend Tuvia wrote about his week. He forgot every end mark.', bins: ['Big news: !', 'Plain news: a period'],
-        cards: [['Our team won the big match', 0], ['Look out, the pot is falling', 0], ['The roof is leaking', 0], ['We walked home', 1], ['I put on my socks', 1], ['We ate lunch at noon', 1]],
+        cards: [['Our team won the big match', 0], ['Look out, the pot is falling', 0], ['Help, the roof is falling in', 0], ['We walked home', 1], ['I put on my socks', 1], ['We ate lunch at noon', 1]],
         say: 'Sort each line by the end mark it needs.', how: ['Read each line out loud.', 'Would you say it calmly, or with a jump?'],
         why: { q: 'Why does "I put on my socks" get a period?', o: ['It is plain news', 'It asks something', 'It shows a pause'], a: 'It is plain news' } } ],
     done: 'A mark tells how to read: *!* jumps, *...* waits, *?* asks. Plain news gets a period.' });
@@ -111,7 +111,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: ['Dear Rabbi,', 'Hi!', 'Thank you for your time,', 'See you soon!'], extra: ['Hey Rabbi,'],
           tell: { 'Hey Rabbi,': 'Hey is friendly. For the menahel, start with Dear.' },
           say: 'Fill the chart: a hello and a goodbye for each letter.', how: ['Ask: who will read it?', 'A grown-up you respect gets full, polite words.'] } },
-      { t: 'A formal letter has its *parts* in place. Look at Ephraim\'s letter.',
+      { t: 'Letters start with a *greeting* and end with a *closing*. Look at Ephraim\'s.',
         act: { type: 'label', pic: 'letter', words: { greeting: 'Dear Rabbi,', body: 'May we start a chess club at recess?', closing: 'Sincerely,', name: 'Ephraim' },
           spots: [{ at: 'greeting', tell: 'The greeting says hello: Dear Rabbi.' }, { at: 'closing', tell: 'A formal goodbye: Sincerely.' }],
           say: 'Label the greeting and the closing.', how: ['Read the words at each pin.', 'Each part has a job: hello, the message, goodbye.'] } } ],
@@ -125,10 +125,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps: [{ w: ['hey', 'hi', 'yo', 'thanks', 'awesome', 'cool'], tip: 'That is friendly talk. Use full, polite words for the menahel.' }],
         sentence: true, min: 5, max: 18, model: 'Dear Rabbi Toledano, thank you for starting the chess club.',
         say: 'Write the greeting and a polite thank-you to Rabbi Toledano.', how: ['Formal words are full and polite.', 'Start like every formal letter. Then thank him.'] },
-      { type: 'sort', story: 'Ephraim has lines for both letters mixed up.', bins: ['Formal: to the menahel', 'Friendly: to Shaul'],
+      { type: 'sort', story: 'Ephraim writes both letters at the kitchen table. One is to Rabbi Toledano. One is to cousin Shaul. His lines got mixed up on the page.', bins: ['Formal: to the menahel', 'Friendly: to Shaul'],
         cards: [['May I come to your office to talk?', 0], ['Guess what? I got a new game!', 1], ['Dear Rabbi Toledano,', 0], ['Write back soon, okay?', 1], ['Thank you for your time and help.', 0], ['Your cousin,', 1]],
         say: 'Sort each line into the letter where it belongs.', how: ['Full, polite words go to the menahel.', 'Chatty, fun words go to Shaul.'],
-        why: { q: 'Why does "Guess what?" go to Shaul?', o: ['It sounds like chatting with a friend', 'It is a question', 'It is short'], a: 'It sounds like chatting with a friend' } } ],
+        why: { q: 'Why does "Guess what?" go to Shaul?', o: ['It sounds like chatting with a friend', 'It is the shortest line', 'It has a name in it'], a: 'It sounds like chatting with a friend' } } ],
     done: 'Ask: who will read it? Respect: *formal*. Family and friends: *friendly*.' });
 
   HOW('LANG.USE.L05.01', {
@@ -144,10 +144,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('LANG.USE.L05.03', {
     '"Mazel tov, it\'s a boy!" What does the ! show?': 'Read it out loud the way the mark tells you.\nHow does your voice sound at the end: excited, waiting, or asking?',
     '"Shimon opened the envelope... and gasped." What do the ... show?': 'Read it out loud.\nWhat do the three dots make your voice do before gasped?',
-    '"I tied my shoes!!!" What is wrong?': 'Read it out loud.\nWhat kind of news is it?\nWhich end mark fits that kind of news?' });
+    '"I tied my shoes!!!" What is wrong?': 'Read it out loud.\nIs it big news, or plain news?\nCount the marks. Does that news need them?' });
   HOW('LANG.USE.L05.04', {
     'Yehuda writes to the menahel to ask for a chess club. Which style should he use?': 'Ask: who will read it?\nA grown-up you respect, or an important job: full, polite words.\nFamily and friends: chatty, easy words.',
-    'Dovid writes a postcard from camp to his brother. Which style fits?': 'Picture the reader of the postcard.\nIs he family, or a grown-up at an important job?\nFamily gets chatty, easy words.',
+    'Dovid writes a postcard from camp to his brother. Which style fits?': 'Picture the reader of the postcard.\nIs he family, or a grown-up at an important job?\nPick the style for that reader.',
     'Which word fits the end of a formal letter?': 'A formal letter is polite from start to end.\nPick the goodbye you would write to the menahel.' });
 
 })(window.ONE_BITE, window.TL_DO);
