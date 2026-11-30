@@ -111,11 +111,14 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='scene'){ return '<div class="ob-scene"><span class="ob-scene-e">'+E(m.e||'🏠')+'</span><p>'+E(m.t||'')+'</p></div>'; }
   if(m.type==='chant'){ return '<div class="ob-chant">'+(m.lines||[]).map(l=>'<p>🎵 '+E(l)+'</p>').join('')+'</div>'; }
   if(m.type==='move'){ return '<div class="ob-move"><span>🧍</span><p>'+E(m.t||'Stand up!')+'</p></div>'; }
+  if(m.type==='photo'&&typeof rpHTML==='function'&&window.TL_PICS){ if(!TL_PICS[m.id]&&m.file) TL_PICS[m.id]={file:m.file,w:+m.w||4,h:+m.h||3,alt:m.alt||''}; return rpHTML({id:m.id,cap:m.cap}); }   /* a picture from the shared art library (src/RealPics.html figure); a unit file may give file, w, h, alt itself */
   if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
+  if(m.type==='paper'&&window.TLCORE&&TLCORE.paperModel) return TLCORE.paperModel(m);   /* a short note on writing paper (src/CoreKitActs.html) */
   if(m.type==='graph'&&window.TLCORE&&TLCORE.graphModel) return TLCORE.graphModel(m);   /* a finished graph to read (src/CoreKitActs.html) */
   if(m.type==='area'&&window.TLCORE&&TLCORE.areaModel) return TLCORE.areaModel(m);   /* a shape covered with unit squares (src/CoreKitActs.html) */
   if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
   if(m.type==='sequence'&&window.TLCORE&&TLCORE.sequenceModel) return TLCORE.sequenceModel(m);   /* real pictures of a process, in order (src/CoreKitActs.html) */
+  if(m.type==='clock'&&window.TLCORE&&TLCORE.clockModel) return TLCORE.clockModel(m);   /* a still clock to look at (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
@@ -474,7 +477,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
-  const rd=readPanel(d,stars+(nf&&d.m?model(d.m):''),howBox(f,nf?K:E));   /* a new-shape Try it may carry a picture m (his graph, a chart): it is read, so it sits in READ */
+  const rd=readPanel(d,stars,howBox(f,nf?K:E));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
@@ -501,7 +504,7 @@ const HOOK_OK=['Good thinking! Let\'s find out.','Nice guess! Let\'s see.','Hmm,
 function vHook(p){ const ob=p.ob, h=ob.bite.hook, sel=ob.hsel, hk=HOOKS[h.kind]||['🤔','Think'];
   const opts=(h.o||[]).map((o,k)=>'<button type="button" class="ob-opt ob-hopt'+(sel===k?' picked':'')+'" data-ob="hpick" data-k="'+k+'"'+(sel!=null?' disabled':'')+'>'+K(o)+'</button>').join('');
   let n=0; String(p.id).split('').forEach(ch=>{ n=(n*31+ch.charCodeAt(0))%997; });
-  const inner='<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook"><div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div><div class="ob-hooktxt">'+
+  const inner='<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook">'+(h.m&&h.m.type==='photo'?'':'<div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div>')+'<div class="ob-hooktxt">'+
     (h.t?'<p class="ob-hookt">'+K(h.t)+'</p>':'')+model(h.m)+'<h1 class="ob-hookq">'+K(h.q)+'</h1>'+(opts?'<div class="ob-opts ob-hopts">'+opts+'</div>':'')+
     (sel!=null?'<p class="ob-good" role="status">'+E(HOOK_OK[n%HOOK_OK.length])+'</p>':'')+'</div></div>';
   const ready=sel!=null||!(h.o&&h.o.length);

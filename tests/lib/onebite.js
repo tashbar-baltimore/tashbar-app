@@ -27,6 +27,16 @@ function obkStep(wrong) {
     case 'hop': { const b = d.start + d.add; if (d.land) { if (s.pos !== b) return tap('land', w ? b + (d.unit || 1) * (d.add > 0 ? 1 : -1) : b); return check(); } if (s.pos < b) return tap('fwd'); if (s.pos > b) return tap('back'); return check(); }
     case 'count': { if (s.tap.length < d.n) { for (let i = 0; i < d.n; i++) if (s.tap.indexOf(i) < 0) return tap('obj', i); }
       const j = w ? s.o.findIndex((o, k) => o !== S(d.n) && !s.off[k]) : s.o.indexOf(S(d.n)); return tap('pick', j); }
+    case 'balance': { const sum = a => a.reduce((t, x) => t + (x === '?' ? 0 : +x), 0), qL = d.left.indexOf('?') >= 0, need = sum(qL ? d.right : d.left) - sum(qL ? d.left : d.right), cup = s.cup.reduce((t, j) => t + d.pool[j], 0);
+      if (w) { if (!s.cup.length) { const j = d.pool.findIndex(x => x !== need); if (j >= 0) return tap('blk', j); } else if (cup !== need) return check(); }   /* a wrong try: one block that does not balance, then Check */
+      if (s.cup.length && cup === need) return check();
+      let best = null; for (let m = 1; m < 1 << d.pool.length; m++) { let t = 0; const js = []; d.pool.forEach((x, i) => { if (m & 1 << i) { t += x; js.push(i); } }); if (t === need && (!best || js.length < best.length)) best = js; }
+      if (!best) return 'balance: no way to balance'; const out = s.cup.find(j => best.indexOf(j) < 0); if (out != null) return tap('out', out);
+      return tap('blk', best.find(j => s.cup.indexOf(j) < 0)); }
+    case 'lines': { const P0 = OBK.types.lines.plan(d), cut = !w ? -1 : P0[0].k === 'in' ? 0 : P0.findIndex(o => o.k === 'sp'), P = P0.filter((o, j) => j !== cut), same = (a, b) => a.k === b.k && a.i === b.i;   /* a wrong try: no indent (or, with no indent, two words squeezed), then Check */
+      let n = 0; while (n < s.ops.length && n < P.length && same(s.ops[n], P[n])) n++;
+      if (n < s.ops.length) return tap('lun'); if (n === P.length) return check();
+      return P[n].k === 'w' ? tap('lw', P[n].i) : tap({ in: 'lin', sp: 'lsp', nl: 'lnl' }[P[n].k]); }
     case 'blocks': { const T = Math.floor(d.n / 10), O = d.n % 10; if (s.t < T) return tap('ten'); if (s.t > T) return tap('rmt', 0); if (s.o < O) return tap('one'); if (s.o > O) return tap('rmo', 0); return check(); }
     case 'tiles': { for (let i = 0; i < d.w.length; i++) { const j = s.slots[i]; if (j >= 0 && s.pool[j] !== S(d.w[i])) return tap('slot', i);
         if (j < 0) { const k = s.pool.findIndex((t, kk) => t === S(d.w[i]) && !s.used[kk]); return tap('tile', k); } } return check(); }
@@ -80,6 +90,12 @@ function obkStep(wrong) {
       for (let b = 0; b < B.length; b++) { const c = Object.keys(s.sh[b]).length; if (B[b][0] && c < B[b][0]) return tap('part', d.shape === 'pie' ? c : b + ':' + c); }
       if (d.x) { const want = w ? (rel() === 'gt' ? 'lt' : 'gt') : rel(); if (s.rel !== want) return tap('rel', want); }
       return check(); }
+    /* clock (src/CoreKitActs.html, KIT-WISHLIST line 10): the arrows move the long hand (by the step) and the short hand (by an hour); a wrong try is one step off */
+    case 'clock': { const C = OBK.types.clock, st = C.step(d);
+      if (d.add != null) { const want = d.add - (w ? st : 0); if (s.e !== want) return tap(s.e < want ? 'mf' : 'mb'); return check(); }
+      const g = C.goal(d), want = w ? (g % 60 >= st ? g - st : g + st) : g, t = s.t;
+      if (t !== want) { const dm = ((want % 60) - (t % 60) + 60) % 60; if (dm) return tap(dm <= 30 ? 'mf' : 'mb'); return tap(((want - t) + 720) % 720 <= 360 ? 'hf' : 'hb'); }
+      return check(); }
     case 'label': { const i = d.spots.findIndex((x, ii) => s.at[ii] == null); if (i < 0) return 'label has no spot left'; const j = s.pool.findIndex((x, jj) => x.i === i && !s.used[jj]);
       if (s.sel !== j) return tap('lab', j); if (w) { const o = d.spots.findIndex((x, ii) => ii !== i && s.at[ii] == null); if (o >= 0) return tap('spot', o); } return tap('spot', i); }
     case 'map': { const st = d.steps[s.k]; if (!st) return 'map has no step left'; if (w) { const o = [...document.querySelectorAll('.cka-pin[data-obk=place]')].map(x => x.dataset.k).find(k => k !== st.tap); if (o) return tap('place', o); }
@@ -100,6 +116,13 @@ function obkStep(wrong) {
         if (s.o >= 10 && s.t < 19) return tap('trade', 'o'); if (s.t >= 10 && s.h < 9) return tap('trade', 't');
         for (const k of ['h', 't', 'o']) { if (s[k] < want[k]) return tap('add', k); if (s[k] > want[k]) return tap('rm', k); }
         return check(); }
+      if (OBK.types.scene3d.facts && OBK.types.scene3d.facts(d)) {   /* the solids (KIT-WISHLIST line 4b): open the net, count faces and corners, tap each part */
+        if (d.task === 'unfold' && s.step === 'open') return tap('open');
+        if (d.task === 'unfold' && d.model === 'cylinder') return tap('face', w ? 'top' : 'side');
+        if (d.task === 'vertices') { if (w) return tap('face', d.model === 'cube' ? 'f' : 'base'); const vi = [...app.querySelectorAll('.s3-vx')].map(e => +e.dataset.k).find(i => !s.vl[i]); return tap('vert', vi); }
+        if (d.task === 'explore') { const pt = Object.keys(d.parts).find(x => !s.seen[x]); return click(q('[data-part="' + pt + '"]')) ? 'part' : 'no part ' + pt; }
+        if (w && q('.s3-sf[data-k=side]')) return tap('face', 'side');
+        const fk = [...app.querySelectorAll('.s3-sf[data-part=face], .s3-sf[data-part=base]')].map(e => e.dataset.k).find(x => !s.lit[x]); return tap('face', fk); }
       return 'unknown scene3d model ' + d.model; }
     /* write (src/CoreKitActs.html): he types into the box (an input event, as a keyboard sends); a wrong first try leaves a key idea out */
     case 'write': { const box = app.querySelector('.cka-wrin'); if (!box) return 'no writing box';
