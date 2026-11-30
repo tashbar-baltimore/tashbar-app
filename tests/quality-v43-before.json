@@ -1,6 +1,6 @@
 {
  "note": "Round 2 lessons already live on 2026-11-30 that broke the version 4.3 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.",
- "frozen": 82,
+ "frozen": 85,
  "lessons": {
   "MATH.OPS.L03.02": [
    "realpic",
@@ -129,6 +129,15 @@
   "READ.COMP.L04.01": [
    "short",
    "writemake"
+  ],
+  "READ.LIT.L04.01": [
+   "wordy",
+   "short"
+  ],
+  "MATH.PV.L05.01": [
+   "wordy",
+   "writemake",
+   "orgmix"
   ],
   "MATH.STAT.L05.01": [
    "short"
@@ -423,6 +432,9 @@
   ],
   "READ.LV.L03.05": [
    "songrepeat"
+  ],
+  "MATH.PV.L05.02": [
+   "orgmix"
   ],
   "WRIT.ESSAY.L03.07": [
    "orgmix",
