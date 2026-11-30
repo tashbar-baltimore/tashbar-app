@@ -55,11 +55,14 @@
    VERSION 4.3 (HoS 2026-11-30: "why are we repeating things if that was clearly in the prompt? ... fix the check"). Round 2 lessons are ALSO checked by:
      writemake    outside writing and language units (WRIT., LANG.), "write" does not count as real making: 2 other real making screens are needed
    and, across its set:
+     realpic      the opening (hook) shows a real picture from the art library (an m with a file, or a TL_PIC_MAP entry for the lesson), or
+                  the lesson is named in docs/art-orders/QUEUE.md (the picture is ordered); an emoji alone is not a picture
+     wrongmix     a "What's wrong?" hook in more than one lesson of the set
      orgmix       the reading organizer (organizer kind) in more than half of a set of 2+
      writelast    "write" as the last Try it in more than a quarter of the set (one lesson of any set may)
      songrepeat   a song or move card two lessons in a row (Round 2 lessons no longer NEED one: song applies to Round 1 lessons only;
                   a move card goes only where the move acts out the skill, master prompt A8)
-   These 4 rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
+   These 6 rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
    a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
    SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
    "Screen layout"). Round 2 lessons are ALSO checked by:
@@ -115,6 +118,8 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (all.filter(a => R2_MAKE.indexOf(ty(a)) >= 0 && !(ty(a) === 'scene3d' && R2_FIND3D.indexOf(a.model) >= 0)).length < 2) v.push('make');   /* the 3D box and solids tasks are finding, not making */
         if (!L.some(c => c && (c.m || (c.act && R2_VISUAL.indexOf(c.act.type) >= 0)))) v.push('visual');
         if (all.filter(a => R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('realmake');
+        const pm = (typeof TL_PIC_MAP !== 'undefined' && TL_PIC_MAP) || window.TL_PIC_MAP || {}, hasFile = o => /"file":"[^"]+\.(webp|png|jpe?g|svg)"/.test(JSON.stringify(o));
+        if (!hasFile(h) && !Object.keys(pm).some(k => k.indexOf(id + '|') === 0)) v.push('realpic');   /* version 4.3: a real opening picture, or one ordered (QUEUE.md, checked below) */
         if (!/^(WRIT|LANG)\./.test(id) && all.filter(a => ty(a) !== 'write' && R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('writemake');   /* version 4.3: write is real making only where writing is the skill */
         if (R2_CAPPED.some(k => all.filter(a => (ty(a) === 'sequence' ? 'order' : ty(a)) === k).length > 1)) v.push('capped');   /* pictures in order (sequence) count with the order strip: at most 1 of the two (A5) */
         const shown = seenText([h, L, Y]);
@@ -154,7 +159,8 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (i && chant[i] && chant[i - 1]) add('chantrepeat');
         if (org[i] && n >= 2 && nOrg * 2 > n) add('orgmix');
         if (wl[i] && nWl > Math.max(1, Math.floor(n / 4))) add('writelast');
-        if (i && song[i] && song[i - 1]) add('songrepeat'); }); });
+        if (i && song[i] && song[i - 1]) add('songrepeat');
+        if (B[i].hook.kind === 'whatswrong' && B.slice(0, i).some(b => b.hook.kind === 'whatswrong')) add('wrongmix'); }); });
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(b.do || b.your) || (window.OB && OB.isNF && OB.isNF(b))) return;
       const D = b.do || [], Y = b.your || [], all = D.concat(Y), v = [];
       if (D.length !== 2 || Y.length !== 5) v.push('count');
@@ -181,13 +187,15 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
   const now = found.res, bad = [];
   /* version 4.3 rules (HoS 2026-11-30): live lessons that broke them on the day they began are excused from those rules only */
-  const V43 = ['writemake', 'orgmix', 'writelast', 'songrepeat'], F43 = path.join(__dirname, '..', 'quality-v43-before.json');
+  const V43 = ['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix'], F43 = path.join(__dirname, '..', 'quality-v43-before.json');
   let b43 = null; try { b43 = JSON.parse(fs.readFileSync(F43, 'utf8')); } catch (e) {}
   if (!b43 && process.env.QUALITY_V43_WRITE) {
     const first = {}; Object.keys(now).forEach(id => { const c = now[id].filter(x => V43.indexOf(x) >= 0); if (c.length) first[id] = c; });
     b43 = { note: 'Round 2 lessons already live on 2026-11-30 that broke the version 4.3 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.', frozen: Object.keys(first).length, lessons: first };
     fs.writeFileSync(F43, JSON.stringify(b43, null, 1) + '\n'); out.oks.push('version 4.3 list written (' + b43.frozen + ' lessons)'); }
   const ex43 = (b43 && b43.lessons) || {};
+  let queue = ''; try { queue = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'art-orders', 'QUEUE.md'), 'utf8'); } catch (e) {}
+  Object.keys(now).forEach(id => { if (queue.indexOf(id) >= 0) now[id] = now[id].filter(c => c !== 'realpic'); if (!now[id].length) delete now[id]; });
   if (b43 && Object.keys(ex43).length > (Number(b43.frozen) || 0)) bad.push('tests/quality-v43-before.json lists more lessons than its frozen ' + b43.frozen + ': lessons may only come OFF that list');
   Object.keys(now).forEach(id => { now[id] = now[id].filter(c => !(V43.indexOf(c) >= 0 && ex43[id] && ex43[id].indexOf(c) >= 0)); if (!now[id].length) delete now[id]; });
   Object.keys(now).forEach(id => { const was = listed[id];
