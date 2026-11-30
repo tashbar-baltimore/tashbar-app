@@ -129,27 +129,27 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       {type:'parts', q:'The card says "Bubby tested the oven." Elchonon read "tasted." Build the real word.', parts:['test','ed'], extra:['taste','d'], mean:'checked if it works', roles:['root','suffix'],
         say:'Build the word the card really says.', how:['Look at the letters: t-e-s-t.','Find the root, then the ending.','Tasted makes no sense for an oven.'],
         why:{q:'Why is "tasted" wrong here?', o:['You cannot taste an oven','Tasted is a long word','It has no ending'], a:'You cannot taste an oven'}},
-      {type:'voice', m:{type:'photo', id:'muffins-in-tin', file:'muffins-in-tin.webp', w:1100, h:814, alt:'Twelve baked muffins in a muffin tin'}, q:'Read Bubby\'s next steps out loud, and fix any slip.', text:'Stir the batter / until it is smooth. / Fill each cup / halfway. / Bake for twenty minutes.', focus:'words',
+      {type:'voice', m:{type:'photo', id:'muffins-in-tin', file:'muffins-in-tin.webp', w:1100, h:814, alt:'Twelve baked muffins in a muffin tin'}, q:'Read Bubby\'s next steps out loud. Does each one make sense?', text:'Stir the batter / until it is smooth. / Fill each cup / halfway. / Bake for twenty minutes.', focus:'words',
           say:'Listen first. Then read it out loud yourself.', how:['Does each line make sense?','If not, look at the letters again.','Then reread the line.']} ],
     done:'Does it *make sense*? If not, look at the letters, fix it and *reread*.' });
 
   /* ---------- How to do it: the check questions of .02-.05 (fixed lists in src/CoreDataC45*.html) ---------- */
   HOW('READ.FLU.L05.02', {
-    '"uncomfortable" broken as un-com-fort-a-ble. Right, or a mistake?': 'Say the word slowly.\nCount each vowel sound: one beat each.\nDo the beats match the split?',
-    '"Information": what part do you know at the end?': 'Look at the last letters of the word.\nWhich ending is a chunk you know?\nIt sounds like shun.',
-    'How many beats in "instrument"?': 'Say the word slowly.\nClap once for each vowel sound.\nCount the claps.' });
+    '"uncomfortable" broken as un-com-fort-a-ble. Right, or a mistake?': 'Say the word slowly, one beat at a time.\nEach beat has one vowel sound.\nLike this: wash-a-ble has 3 vowel sounds, so 3 beats.',
+    '"Information": what part do you know at the end?': 'Look at the last letters of the word.\nFind an ending chunk you know.\nLike this: in sta-tion, the end chunk -tion says shun.',
+    'How many beats in "instrument"?': 'Say the word slowly.\nClap once for each vowel sound.\nLike this: tel-e-scope gets 3 claps.' });
   HOW('READ.FLU.L05.03', {
-    '"past the bus stop" Good phrase or broken phrase?': 'Say the words by themselves.\nDo they make one little picture?\nWhole picture: a good phrase.',
-    '"their shoes were" Good phrase or broken phrase?': 'Say the words by themselves.\nDoes it stop in the middle of an idea?\nCut in the middle: a broken phrase.',
-    '"At the front door, Abba was waiting." Where do you pause?': 'Look for a mark inside the sentence.\nA comma says pause a little.\nPause there.' });
+    '"past the bus stop" Good phrase or broken phrase?': 'Say the words by themselves.\nDo they make one little picture?\nLike this: "in the gym" is whole; "the gym was" is cut.',
+    '"their shoes were" Good phrase or broken phrase?': 'Say the words by themselves.\nDoes it stop in the middle of an idea?\nLike this: "his hat was" leaves you asking: was what?',
+    '"At the front door, Abba was waiting." Where do you pause?': 'Look for a mark inside the sentence.\nA comma says pause a little.\nLike this: "After lunch, we play." Pause after lunch.' });
   HOW('READ.FLU.L05.04', {
-    '"Zeidy," he asked, "do you think there is school tomorrow?" How does your voice end?': 'Look at the last mark.\nIs it a yes-or-no question?\nA yes-or-no question goes up.',
-    '"No school!" shouted Binyamin. What does the ! tell your voice?': 'Find the ! mark.\nThink how "No school!" sounds.\n! means strong feeling.',
-    '"First," he said, "finish the game." What do the quotation marks tell you?': 'Quotation marks hold someone\'s words.\nWho is talking here?\nRead them in his voice.' });
+    '"Zeidy," he asked, "do you think there is school tomorrow?" How does your voice end?': 'Look at the last mark.\nCan you answer it with yes or no?\nLike this: "Is it raining?" goes up at the end.',
+    '"No school!" shouted Binyamin. What does the ! tell your voice?': 'Find the ! mark.\n! means say it with strong feeling.\nLike this: "We won!" sounds big and happy.',
+    '"First," he said, "finish the game." What do the quotation marks tell you?': 'Quotation marks hold someone\'s words.\nFind who is talking.\nLike this: "Sit down," said Abba. Read it in Abba\'s voice.' });
   HOW('READ.FLU.L05.05', {
-    'Text: "made of thin metal." Eli reads: "made of thin meat." What now?': 'Read what Eli said.\nDoes a wing of meat make sense?\nNo sense: fix it and reread.',
-    'Text: "made hundreds of glides". Eli reads: "did hundreds of glides". What now?': 'Read what Eli said.\nDoes it still make sense?\nSame meaning: keep reading.',
-    'Text: "They tested more than two hundred wing shapes". Eli reads "tasted". What now?': 'Read what Eli said.\nCan you taste a wing shape?\nNo sense: fix it and reread.' });
+    'Text: "made of thin metal." Eli reads: "made of thin meat." What now?': 'Read what Eli said in the sentence.\nDoes it make sense?\nLike this: "a bowl of soap" for soup makes no sense: fix it.',
+    'Text: "made hundreds of glides". Eli reads: "did hundreds of glides". What now?': 'Read what Eli said in the sentence.\nDoes the meaning stay the same?\nLike this: "a large bowl" for "a big bowl" is fine: keep reading.',
+    'Text: "They tested more than two hundred wing shapes". Eli reads "tasted". What now?': 'Read what Eli said in the sentence.\nDoes it make sense?\nLike this: "bike the muffins" makes no sense: fix it to bake.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
