@@ -42,7 +42,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why does "The wind knocks a wall down" go in What happens?', o: ['It is the trouble in the middle', 'It is who is there', 'It is how it ends'], a: 'It is the trouble in the middle' } },
       { type: 'write', q: 'Now your own story. Think of a time you lost something. Write your first line.', what: 'sentence',
         p: ['Tell what you lost or where. Then tell how you felt.', 'Shmuel wrote: "I lost my siddur on the bus."'],
-        keys: [{ w: ['lost', 'lose', 'losing', 'missing', 'left', 'dropped', 'forgot', 'find', 'looked', 'search', 'searched', 'gone', 'misplaced', 'disappeared', 'vanished', 'fell', 'blew', 'blown', 'flew', 'rolled', 'slid', 'broke', 'away'], neg: false, tip: 'Tell what you lost, or where.' }, { w: ['worried', 'scared', 'sad', 'upset', 'nervous', 'afraid', 'felt', 'feel', 'feeling', 'frightened', 'unhappy', 'happy', 'glad', 'proud', 'relieved', 'cried', 'cry', 'tears', 'heart', 'panic', 'panicked', 'shocked', 'surprised', 'calm', 'excited', 'thankful', 'grateful', 'terrible', 'awful', 'lonely', 'shaking', 'gasped', 'miserable', 'hurt', 'stomach', 'worry', 'anxious', 'devastated', 'heartbroken', 'upset', 'mad', 'angry', 'embarrassed', 'confused', 'frantic', 'thrilled', 'joyful', 'disappointed'], neg: false, tip: 'Say more: how did you feel?' }],
+        keys: [{ w: ['lost', 'lose', 'losing', 'missing', 'left', 'dropped', 'forgot', 'find', 'looked', 'search', 'searched', 'gone', 'misplaced', 'disappeared', 'vanished', 'fell', 'blew', 'blown', 'flew', 'rolled', 'slid', 'broke', 'away', 'stolen', 'took', 'taken'], neg: false, tip: 'Tell what you lost, or where.' }, { w: ['worried', 'scared', 'sad', 'upset', 'nervous', 'afraid', 'felt', 'feel', 'feeling', 'frightened', 'unhappy', 'happy', 'glad', 'proud', 'relieved', 'cried', 'cry', 'tears', 'heart', 'panic', 'panicked', 'shocked', 'surprised', 'calm', 'excited', 'thankful', 'grateful', 'terrible', 'awful', 'lonely', 'shaking', 'gasped', 'miserable', 'hurt', 'stomach', 'worry', 'anxious', 'devastated', 'heartbroken', 'upset', 'mad', 'angry', 'embarrassed', 'confused', 'frantic', 'thrilled', 'joyful', 'disappointed'], neg: false, tip: 'Say more: how did you feel?' }],
         caps: true, min: 6, max: 24, model: 'I lost my tefillin bag at shul, and I felt scared.',
         say: 'Write the first line of your own lost-something story.',
         how: ['Who, where: I lost my ... at ...', 'Add a feeling: and I felt ...'] },
@@ -149,7 +149,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     hook: { kind: 'oddone', pic: '✉️',
       t: 'Akiva\'s notes about a letter\'s trip got mixed up.',
       q: 'Which note is not like the others?',
-      o: ['Machines read each address.', 'Workers sort letters by street.', 'The carrier rings the bell.'],
+      o: ['Workers sort letters by street.', 'Clerks stack the letter bins.', 'The carrier rings the bell.'],
       pay: 'The bell is at the door! Facts about one part make a *group*.' },
     learn: [
       { t: 'A *group* holds facts about one part. One group makes one paragraph.',
@@ -167,8 +167,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why does "rings the bell" go At the Door?', o: ['It happens at Zeidy\'s house', 'It is the shortest fact', 'It is about machines'], a: 'It happens at Zeidy\'s house' } },
       { type: 'write', q: 'Akiva found one more group. Read the facts. Write a short name for the group.', what: 'group name', sentence: false,
         p: ['Moishy writes to his Zeidy.', 'He folds the letter into an envelope.', 'He adds the address and a stamp.'],
-        keys: [{ w: ['writing', 'write', 'writes', 'ready', 'address', 'addressing', 'stamp', 'stamps', 'stamping', 'envelope', 'envelopes', 'folding', 'fold', 'before', 'home', 'preparing', 'prepare', 'packing', 'desk'], neg: false, tip: 'Name this part only: what happens before the post office?' }],
-        traps: [{ w: ['trip', 'mailing', 'mail', 'journey'], tip: 'Too big: that names the whole trip. Name only this part.' }],
+        keys: [{ w: ['writing', 'write', 'writes', 'ready', 'address', 'addressing', 'stamp', 'stamps', 'stamping', 'envelope', 'envelopes', 'folding', 'fold', 'before', 'home', 'preparing', 'prepare', 'packing', 'desk', 'making', 'start', 'starting', 'getting'], neg: false, tip: 'Name this part only: what happens before the post office? Mail alone is too big.' }],
+        traps: [{ w: ['trip', 'journey'], tip: 'Too big: that names the whole trip. Name only this part.' }],
         caps: false, min: 1, max: 5, model: 'Getting It Ready',
         say: 'Name Moishy\'s group in a few words.',
         how: ['What are all three facts about?', 'Not too big: not the whole trip. Like this: "Baking the Challah", not "Challah".'] },
@@ -202,8 +202,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'write', q: 'Yaakov wrote one more paragraph. Read it, then write its heading.', what: 'heading', sentence: false,
         p: ['Boys wrap gifts for children in the hospital.', 'They tie each box with a ribbon.', 'Then they write a card.'],
-        keys: [{ w: ['wrap', 'wrapping', 'wrapped', 'gift', 'gifts', 'present', 'presents', 'hospital', 'ribbon', 'ribbons', 'boxes', 'chessed', 'giving', 'give', 'kindness', 'card', 'cards', 'children', 'kids', 'sick'], neg: false, tip: 'Name what the paragraph is about: the gifts.' }],
-        traps: [{ w: ['wow', 'look', 'fun', 'cool'], tip: 'A heading names the part. It is not a cheer.' }, { w: ['party', 'chanukah'], tip: 'Too big: that is the whole page. Name this part.' }],
+        keys: [{ w: ['wrap', 'wrapping', 'wrapped', 'gift', 'gifts', 'present', 'presents', 'hospital', 'ribbon', 'ribbons', 'boxes', 'chessed', 'giving', 'give', 'kindness', 'card', 'cards', 'children', 'kids', 'sick', 'helping', 'help', 'others', 'caring'], neg: false, tip: 'Name what the paragraph is about: the gifts.' }],
+        traps: [{ w: ['wow', 'look', 'fun', 'cool'], tip: 'A heading names the part. It is not a cheer.' }, { w: ['party'], tip: 'Too big: that is the whole page. Name this part.' }],
         caps: false, min: 1, max: 5, model: 'Wrapping Gifts',
         say: 'Write a short heading for this paragraph.',
         how: ['What is every line about?', 'Say it in five words or fewer. Like this: "Feeding the Ducks".'] },
@@ -259,14 +259,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why is "curb" better than "thing"?', o: ['It tells exactly where it stops', 'It is longer', 'It rhymes'], a: 'It tells exactly where it stops' } },
       { type: 'write', q: 'The reader asks: how does the dog help? Add a detail from Reuven\'s notes.', what: 'sentence', start: 'The dog helps its person',
         p: ['Reuven\'s notes: stops at curbs; walks around poles; finds the door.'],
-        keys: [{ w: ['stop', 'stops', 'stopping', 'curb', 'curbs', 'pole', 'poles', 'around', 'door', 'doors', 'find', 'finds', 'finding', 'street', 'streets', 'cross', 'crosses', 'crossing', 'step', 'steps', 'walk', 'walks', 'walking', 'lead', 'leads', 'leading', 'guide', 'guides', 'guiding', 'safe', 'safely', 'cars', 'traffic', 'corner', 'corners', 'bump', 'bumping'], neg: false, tip: 'Add how: use one of the notes.' }],
+        keys: [{ w: ['stop', 'stops', 'stopping', 'curb', 'curbs', 'pole', 'poles', 'around', 'door', 'doors', 'find', 'finds', 'finding', 'street', 'streets', 'cross', 'crosses', 'crossing', 'step', 'steps', 'cars', 'traffic', 'corner', 'corners', 'bump', 'bumping', 'trees', 'holes', 'stairs'], neg: false, tip: 'Add how: use one of the notes.' }],
         caps: true, min: 3, max: 24, model: 'The dog helps its person by stopping at every curb.',
         say: 'Add a detail that tells how.',
         how: ['Pick one note.', 'Add it after "The dog helps its person".'] },
       { type: 'order', q: 'Reuven\'s middle part is out of order. Move the sentences so it makes sense.',
-        steps: ['A family raises the puppy.', 'Then it goes to dog school.', 'Later it meets its new person.', 'At last they walk as a team.'], extra: [],
+        steps: ['A family raises the puppy at home.', 'The grown puppy goes to dog school.', 'The trained dog meets its new person.', 'The two walk together as a team.'], extra: [],
         say: 'Put Reuven\'s sentences in an order that makes sense.',
-        how: ['What must happen before school?', 'A team comes at the end.'],
+        how: ['What must happen before school?', 'Like this: a seed is planted before it grows.'],
         why: { q: 'How do you know the family comes first?', o: ['A puppy must grow up before school', 'It is the shortest line', 'ABC order'], a: 'A puppy must grow up before school' } }
     ],
     done: 'Before you hand it in: Add, Remove, Move, Substitute.'
@@ -313,6 +313,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'write', q: 'Last check: write one more line for Yitzy\'s report. Then check it with COPS.', what: 'sentence',
         p: ['Yitzy\'s notes: radios beep; members rush out; they help day and night.'],
         keys: [{ w: ['hatzalah', 'radio', 'radios', 'ambulance', 'call', 'calls', 'help', 'helps', 'helping', 'rush', 'rushes', 'member', 'members', 'volunteer', 'volunteers', 'night', 'day', 'people', 'patient', 'hospital', 'siren', 'car', 'drive', 'drives', 'quickly', 'fast', 'save', 'saves', 'beep', 'beeps'], neg: false, tip: 'Tell something about Hatzalah from the notes.' }],
+        traps: [{ w: ['grate', 'nite', 'beebs', 'ambulanse'], tip: 'S: check the spelling of each word.' }],
         caps: true, min: 4, max: 16, model: 'The members help people day and night.',
         say: 'Write one line for Yitzy. Check C, O, P and S.',
         how: ['Pick one note and write it as a sentence.', 'Capital at the start, a mark at the end.'] }
@@ -322,7 +323,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* How to do it boxes for every check question (version 4.4: walk HIS question, with a worked example). */
   HOW("WRIT.ESSAY.L05.01", {
-    "Avrumi has finished his notes. Now he writes: “Avrumi carried the rolled-up map into shul.” Then he adds two more details. Which POW step is he doing?": "Say the three steps: pick an idea, organize notes, write and say more.\nAsk: are his notes still being made, or is he making sentences now?\nLike this: Shmuel turned \"bus, Monday\" into a whole sentence with details. Which step was that?",
+    "Avrumi has finished his notes. Now he writes: “Avrumi carried the rolled-up map into shul.” Then he adds two more details. Which POW step is he doing?": "POW has three steps: the idea, the notes, and the sentences.\nAsk: is he choosing, jotting notes, or making whole sentences with details?\nLike this: Shmuel turned his note \"bus, Monday\" into a full sentence. That is the last step.",
     "Binyamin’s plan note says: “scared at first, then proud.” Which W-W-W question does it answer?": "Read the note. Is it a person, a place, an event, or something inside him?\nMatch it to the W-W-W question that asks about that.\nLike this: \"worried, then glad\" was in one of Shmuel's boxes. Which box?",
     "Dovid plans a story. Put his notes in W-W-W order. Tap the tiles in order.": "The W-W-W questions go in story order: who and where, what he wants, what happens, how it ends.\nTap the note that meets the reader first. Tap the ending note last.\nLike this: in Binyamin's sukkah story, \"Binyamin and Abba, in the yard\" came first." });
   HOW("WRIT.ESSAY.L05.02", {
@@ -348,7 +349,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW("WRIT.ESSAY.L05.07", {
     "Dovid’s report says: “A lighthouse helps ships at night” with no mark at the end. Which COPS letter fixes it?": "Read it to the end. What is missing after \"night\"?\nAsk: is that a capital, word order, a mark, or a spelling?\nLike this: \"At nite it beeps\" needed a period after beeps.",
     "Binyamin wrote: “the moon goes around the earth.” Which COPS letter fixes it?": "Look at the very first letter of the sentence.\nAsk: is the mistake a capital, word order, a mark, or a spelling?\nLike this: \"does he ever sleep\" needed a big D.",
-    "Tzvi Hirsch wrote: “Trains on run tracks steel.” Read it aloud and fix the Order of words. Tap the tiles in order.": "Read it aloud. Who or what? Trains. What do they do? run.\nThen where: on steel tracks.\nLike this: \"The ambulance the corner turns\" became \"The ambulance turns the corner.\"" });
+    "Tzvi Hirsch wrote: “Trains on run tracks steel.” Read it aloud and fix the Order of words. Tap the tiles in order.": "Read it aloud. It sounds wrong, so the words are mixed up.\nBuild it in this order: who or what, then what it does, then where.\nLike this: \"The ambulance the corner turns\" became \"The ambulance turns the corner.\"" });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
