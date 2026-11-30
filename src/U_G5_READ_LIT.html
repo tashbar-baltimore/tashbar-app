@@ -362,7 +362,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: ['the heavy, wet snow on his shovel', 'snowmen he could build', 'the plow is late, from the radio', 'only that the street is white'] } },
       { t: 'Sort each line: whose *telling* is it?', act: { type: 'sort', q: 'The snowy morning.', story: 'Two tellings of one snowy morning. One is Abba\'s. One is Yaakov\'s, at the window.', bins: ['Abba tells it', 'Yaakov tells it'],
           cards: [['My back aches.', 0], ['The street sparkles.', 1], ['The radio says the plow broke.', 0], ['I want to sled!', 1]],
-          say: 'Sort each line by its narrator.', how: ['Who would feel this or know this?', 'Find his words in the story.'] } },
+          say: 'Sort each line by its narrator.', how: ['Who would feel this or know this?', 'Abba is outside. Yaakov is at the window.'] } },
       { t: 'One narrator may *know* more than the other.', act: { type: 'cloze', story: 'Abba heard on the radio: the plow broke down. Yaakov only sees the snow.',
           t: 'Who can explain why the plow is late? ___', o: ['Abba', 'Yaakov', 'Both of them'], a: 'Abba',
           say: 'Pick the narrator who knows why.', how: ['Who heard the news?', 'Can you explain what you never heard?'] } }],
@@ -395,7 +395,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           t: 'The calendar ___', o: ['adds a fact the words leave out.', 'changes what happens.', 'sets the mood.'], a: 'adds a fact the words leave out.',
           say: 'Pick what the calendar adds.', how: ['Do the words name the day?', 'Who tells us the day, then?'] } },
       { t: 'Music can *set the mood*. It shows how a part feels.', act: { type: 'sort', q: 'Fact or mood?', story: 'Four parts from four stories.', bins: ['Adds a fact', 'Sets the mood'],
-          cards: [['Picture: a clock shows 3:00.', 0], ['Sound: happy, bouncy music.', 1], ['Picture: a sign says CLOSED.', 0], ['Sound: slow, quiet music.', 1]],
+          cards: [['Sound: a doorbell rings twice.', 0], ['Sound: happy, bouncy music.', 1], ['Picture: a sign says CLOSED.', 0], ['Picture: dark, gloomy clouds.', 1]],
           say: 'Sort each part: a fact, or a mood.', how: ['Does it tell you something new?', 'Or does it tell how it feels?'] } }],
     play: [
       { type: 'combine', q: 'Join what the words leave out to the picture.', story: 'Words: "Time for bed." Picture: the clock shows midnight.', a: 'The words never say the time.', b: 'The clock in the picture shows midnight.', o: ['but', 'or', 'because'], j: 'but',
@@ -417,7 +417,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       q: 'Why would a house need legs?', pay: 'Read and find out. There are *two big ideas*.' },
     learn: [
       { t: 'Read Chapter 1. Find *why* the lighthouse stands on legs.', act: { type: 'read', text: 'C45.B5.01', say: 'Read Chapter 1 of Shabbos at the Lighthouse.', how: ['Read every page.', 'Look hard at the part about the legs.'] } },
-      { t: 'A *big idea* is a main point. A *key detail* proves it.', act: { type: 'sort', q: 'From Chapter 1.', story: 'The legs keep the house from sinking. The bay bottom is soft mud. The roof is red, like a hat.', bins: ['Big idea', 'Key detail', 'Small detail'],
+      { t: 'A *big idea* is a main point. A *key detail* proves it.', act: { type: 'sort', q: 'From Chapter 1.', story: 'Think back to Chapter 1. What did Reb Shimon explain?', bins: ['Big idea', 'Key detail', 'Small detail'],
           cards: [['Screw legs keep the house from sinking.', 0], ['The bay bottom is soft mud, many feet deep.', 1], ['The roof is red, like a hat.', 2], ['Seagulls followed the boat.', 2]],
           say: 'Sort each line: big idea, key detail, or small detail.', how: ['A main point is a big idea.', 'A detail that proves nothing is small.'] } },
       { t: 'A *key detail* holds up its big idea.', m: { type: 'organizer', shape: 'chain', join: 'because', slots: ['Big idea', 'Key detail'],
@@ -432,7 +432,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put each big idea and its detail in place.', how: ['Find the two main points first.', 'Then find the fact that proves each one.'],
         why: { q: 'Why does "The roof is red" not fit?', o: ['It proves neither big idea', 'It is a big idea', 'It is not in the chapter'], a: 'It proves neither big idea' } },
       { type: 'combine', q: 'Join the problem and the clever idea.', story: 'The bay bottom is soft mud. The builders used screw legs.', a: 'The bay bottom is soft mud.', b: 'The builders used screw legs.', o: ['so', 'but', 'or'], j: 'so',
-        say: 'Join the two sentences.', how: ['Did the mud cause the screw legs?', 'Try each word aloud.'] }],
+        say: 'Join the two sentences.', how: ['Which part is the reason?', 'Try each word aloud.'] }],
     done: 'Find the *big ideas*. Then find the *key details* that prove them.' });
 
   L('READ.LIT.L06.31', { style: 'build', band: 'E45', pic: '🌊', today: 'Read Chapter 2 and follow causes and effects',
