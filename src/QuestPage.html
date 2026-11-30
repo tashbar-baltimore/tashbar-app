@@ -1503,7 +1503,7 @@ pool.forEach(x=>{ const it=prepItem(x,'check'); it.skill=id; out.push(it); }); }
 return shuffle(out);
 }
 function parseNum(s){
-s=String(s).trim().replace(/[$¢,]/g,'').replace(/\b(in|inches|dollars|cents|mph)\b/gi,'').replace(/[−–]/g,'-').trim();
+s=String(s).trim().replace(/[$¢,]/g,'').replace(/\b(in|inch|inches|dollars|cents|mph)\b/gi,'').replace(/[−–]/g,'-').trim().replace(/\s*\/\s*/g,'/');
 if(!s) return NaN;
 let m=s.match(/^(-?)(\d+)\s+(\d+)\/(\d+)$/); if(m){ const v=+m[2]+ (+m[3])/(+m[4]); return m[1]?-v:v; }
 m=s.match(/^(-?\d+)\/(-?\d+)$/); if(m){ return (+m[1])/(+m[2]); }
