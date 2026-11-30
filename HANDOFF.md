@@ -1,0 +1,7 @@
+# HANDOFF: G5-READ.LIT (READ.LIT.L06.*, master prompt 4.3)
+Owner: claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR (lock claude/claim-G5-READ.LIT), claimed 2026-11-30 06:10 UTC.
+Inventory (from src/*.js lists; data in src/CoreDataC45*.html and CoreDataC45H3*.html):
+- Skill lessons L06.01-.14: compare characters (.01), theme vs topic (.02), challenge shows theme (.03), theme in a poem (.04), summary with theme (.05), summary without opinion (.06), setting shapes events (.07), characters change each other (.08), turning point (.09), one chapter in the whole book (.10), stanzas and scenes (.11), narrator's view (.12), same scene another narrator (.13), pictures and sound (.14).
+- Chapter-book lessons L06.30-.41 "The Lighthouse" ch. 1-12 (big ideas + details, cause links, why with text details, chapter's job, scenes, suspense, log vs story, narrator's view, another narrator, four accounts, why accounts differ, put it together).
+Plan of work: batches of 3-5 in the boy's order; the book lessons open the Reader (proof/read) on the real chapter texts. Rules 4.3: sentences <= 10 words and blocks <= 30 words (Grade 5, E45 band: 2+ "tap the reason"), real pictures not emoji (order from the art desk via docs/art-orders/QUEUE.md), organizer in at most half the unit, write last in at most a quarter.
+Next: dump every check question (tools: buildMission per id), write docs/lesson-redesign/plans/G5-READ.LIT.md (batch 1 = the first 4 in ladder order), plan review, build in src/U_G5_READ_LIT.html.
