@@ -47,79 +47,79 @@
 
 ### MATH.OPS.L05.02 (`build`, band E45)
 - today: "Long division: share one place at a time" · why: "Zaidy gives Chanukah gelt to 6 grandsons. Long division shares it fairly."
-- hook (`puzzle`, pic 💵): t "Zaidy has *$157* of Chanukah gelt. That is one $100, five $10s and seven $1s. His 6 grandsons share it fairly." q "What should Zaidy do first?" o Give the $100 to the oldest | Trade the $100 for ten $10s | Cut the $100 into 6 pieces. pay "*Trade* it! Now there are *15* tens to share."
+- hook (`wouldyou`, pic 💵): t "Zaidy has *$157* of Chanukah gelt. That is one $100, five $10s and seven $1s. His 6 grandsons share it fairly." q "What would you do with the $100?" o Give it to the oldest boy | Trade it for ten $10s. pay "Ten $10s plus five more: now *15 tens* to share."
 - learn 1: t "Share the *biggest* bills first. Trade what you cannot share."
-  - act `organizer` · shape: chain · join: then · q: $157 for 6 grandsons · slots: $100s each | $10s after trade | $10s each | $1s after trade | $1s each, left · cards: 0 | 15 | 2 | 37 | 6 R1 · show: 0 · extra: 1 | 3
-  - say: "Put the right number in each box of the sharing."
-  - how: One $100 cannot go to 6 boys. Trade it for ten $10s. | How many 6s fit in 15? | Trade the $10s left for $1s. Add the seven $1s.
-- learn 2: t "*Long division* writes the same sharing. *R* means *remainder*: what is left. 157 ÷ 6 = 26 R1." · picture {"type":"table","head":["157 ÷ 6","Round 1: tens","Round 2: ones"],"rows":[["Divide","15 ÷ 6 = 2","37 ÷ 6 = 6"],["Multiply, subtract","12 used, 3 left","36 used, 1 left"],["Bring down","trade, add the 7: 37","nothing to bring: R1"]],"hi":[[2,2]]}
+  - act `organizer` · shape: chain · join: then · q: $157 for 6 grandsons · slots: Hundreds each | Tens after the trade | Tens each | Ones after the trade | Ones each, and left over · cards: 0 | 15 | 2 | 37 | 6 R1 · show: 0 · extra: 1 | 3
+  - say: "Fill in Zaidy's sharing, bill by bill."
+  - how: One $100 cannot go to 6 boys. | How many 6s fit in 15? | Trade the $10s left for $1s. Add the seven $1s.
+- learn 2: t "Same sharing, written short: *long division*. *R* means *remainder*: what is left. 157 ÷ 6 = 26 R1." · picture {"type":"table","head":["157 ÷ 6","Round 1: tens","Round 2: ones"],"rows":[["Divide","15 ÷ 6 = 2","37 ÷ 6 = 6"],["Multiply, subtract","12 used, 3 left","36 used, 1 left"],["Bring down","trade, add the 7: 37","nothing to bring: R1"]],"hi":[[2,2]]}
 - learn 3: Who's right: q "913 ÷ 7 = ?" Shimon: 13 R3 · Akiva: 130 R3 (right: Akiva). why "Shimon forgot the ones place. 7 cannot go into 3: write *0*."
 - Try 1: `cloze` · q: 832 Chanukah candles for 4 classes. 8 hundreds ÷ 4 = 2 hundreds each. · t: 3 tens shared by 4 classes: each class gets ___ tens. · o: 0 | 1 | 3 · a: 0
-  - say: "Pick how many tens each class gets."
+  - say: "Tap the tens each class gets."
   - how: Can 3 tens go to 4 classes? | Look back at Shimon and Akiva.
   - tap the reason: q "Why write the 0?" o It holds the tens place: 208, not 28 | A 0 means a mistake | It makes the answer smaller (right: It holds the tens place: 208, not 28)
 - Try 2: `storymap` · q: 1187 ÷ 8 · slots: Hundreds: each gets | Hundreds left | Tens: each gets | Ones after the trade | The whole answer · cards: 1 | 3 | 4 | 67 | 148 R3 · extra: 2 | 148 R11
   - say: "Fill in each round of 1187 ÷ 8, then the whole answer."
   - how: 1 thousand is 10 hundreds: start with 11 hundreds ÷ 8. | Trade the hundreds left for tens. Bring down the 8. | The remainder must be smaller than 8.
   - tap the reason: q "How do you know 148 R3 is right?" o 8 × 148 + 3 = 1187 | 1187 − 148 = 3 | 148 + 3 + 8 = 1187 (right: 8 × 148 + 3 = 1187)
-- Try 3: `write` · q: The yeshiva party has 350 latkes for 8 tables. · find: How many does each table get? How many are left? · what: answer · keys: [object Object] | [object Object] · traps: [object Object] · min: 6 · max: 20 · model: Each table gets 43 latkes, and 6 are left.
-  - say: "Write how many latkes each table gets and how many are left."
+- Try 3: `write` · q: The yeshiva party has 350 dreidels for 8 classes. · find: How many does each class get? How many are left? · what: answer · keys: [object Object] | [object Object] · traps: [object Object] · min: 4 · max: 20 · model: Each class gets 43 dreidels, and 6 are left.
+  - say: "Tell how many dreidels each class gets, and the extras."
   - how: Share 35 tens by 8 first. | Trade the tens left for ones. Then share the ones.
-- done: "You can do *long division*: share each place, trade, and write the *remainder*."
+- done: "Zaidy's $157? $26 each, and $1 left. That is *long division*."
 - Show me fallback "How to do it": "Share the biggest place first. 1 thousand is 10 hundreds. Then tens, then ones.\nWhat is left trades down to the next place. Bring down the next digit.\nNot enough to share? Write 0 on top. The remainder is smaller than the number you divide by.\nType it like 23 R4. Nothing left? Type just the number."
 
 ### MATH.OPS.L05.04 (`discover`, band E45)
-- today: "Times as many: multiply, not add" · why: "At the matzah bakery, times as many tells you who rolled how many."
+- today: "Times as many: copies of the small amount" · why: "At the matzah bakery, times as many tells you who rolled how many."
 - hook (`notice`, pic undefined, picture {"type":"emoji","group":2,"n":6,"e":"🫓"}): t "At the matzah bakery, Chaim rolled 2 matzos. Nissim rolled these 6." q "Look at Nissim's pairs. What do you notice?" (no buttons). pay "Each pair is Chaim's 2. *3* pairs: 6 is *3 times as many* as 2."
 - learn 1: t "*Times as many* means copies of the small amount."
-  - act `graph` · kind: bar · title: Matzos rolled · q: Avi rolled 2 matzos. Eli rolled 4 times as many. Yosef rolled 2 times as many. · cats: Avi | Eli | Yosef · data: 2 | 8 | 4 · scale: 2 · max: 8 · source: none · show: 0 · label: matzos
-  - say: "Build the bars for Eli and Yosef."
-  - how: One step is Avi's 2 matzos. | Eli has 4 copies of Avi's bar. | Yosef has 2 copies.
+  - act `graph` · kind: bar · title: Matzos rolled · q: Refael rolled 2 matzos. Gedalya rolled 4 times as many. Yosef rolled 2 times as many. · cats: Refael | Gedalya | Yosef · data: 2 | 8 | 4 · scale: 2 · max: 8 · source: none · show: 0 · label: matzos
+  - say: "Build the bars for Gedalya and Yosef."
+  - how: One step is Refael's 2 matzos. | Gedalya has 4 copies of Refael's bar. | Yosef has 2 copies.
 - learn 2: t "An *equation* says it with numbers. Here we write the *big* amount first." · picture {"type":"tiles","w":["8","=","4","×","2"],"hi":[0]}
-- learn 3: t "Know the *big* amount? *Divide* to find the small one."
-  - act `barmodel` · story: Shlomo rolled 24 matzos. That is 4 times as many as Dovid. How many did Dovid roll? · shape: times · vals: {"big":24,"times":4} · ask: small · unit: matzos · names: {"big":"Shlomo","small":"Dovid"}
-  - say: "Build the bar model to find Dovid's matzos."
-  - how: Shlomo's 24 is all 4 copies. | Dovid's amount is one copy. | Share 24 into 4 equal parts.
-- learn 4: t "How many *more*? Find both amounts. Then *subtract*." · picture {"type":"emoji","rows":true,"group":5,"n":20,"e":"🫓"}
+- learn 3: t "Given the *big* amount? *Divide* it into equal copies."
+  - act `barmodel` · story: Mendy rolled 24 matzos. That is 3 times as many as Ari. How many did Ari roll? · shape: times · vals: {"big":24,"times":3} · ask: small · unit: matzos · names: {"big":"Mendy","small":"Ari"}
+  - say: "Show Mendy's 24 as 3 equal parts."
+  - how: Mendy's 24 is all 3 copies. | Ari's amount is one copy. | Share 24 into 3 equal parts.
+- learn 4: t "How many *more*? Find both amounts. Then *subtract*."
   - act `cloze` · q: Dovid rolled 5 matzos. Ezra rolled 4 times as many. · t: Ezra rolled ___ more than Dovid. · o: 15 | 20 | 25 · a: 15
   - say: "Pick how many more Ezra rolled."
   - how: Find Ezra's amount first. | More means take away Dovid's amount.
-- Try 1: `match` · q: These equations start with the big amount. · pairs: [24 is 4 times as many as 6 / 24 = 4 × 6] | [10 is 4 more than 6 / 10 = 6 + 4] | [28 is 4 times as many as 7 / 28 = 4 × 7]
+- Try 1: `match` · q: These equations start with the big amount. · pairs: [12 is 3 times as many as 4 / 12 = 3 × 4] | [7 is 3 more than 4 / 7 = 4 + 3] | [12 is 8 more than 4 / 12 = 4 + 8]
   - say: "Match each sentence to its equation."
   - how: Times as many: look for ×. | More than: look for +.
-  - tap the reason: q "Why is 10 = 6 + 4 not times as many?" o It adds 4 more: no copies | It has no 24 in it | Its numbers are too small (right: It adds 4 more: no copies)
+  - tap the reason: q "Why is 12 = 4 + 8 not times as many?" o It adds 8 more: no copies | It has no 3 in it | 12 is too small (right: It adds 8 more: no copies)
 - Try 2: `write` · q: At the bakery, Eli packed 30 matzos. Zev packed 5. · find: Eli packed how many times as many as Zev? · what: answer · keys: [object Object] | [object Object] · traps: [object Object] · min: 5 · max: 16 · model: Eli packed 6 times as many matzos as Zev.
   - say: "Write how many times as many matzos Eli packed."
   - how: Divide the big amount by the small one. | Start with Eli: he packed more.
-- Try 3: `edit` (mis) · mis: true · t: Avi rolled 6 matzos. Moshe really rolled 3 times as many as Avi's 6. Moshe rolled 9 matzos. · fix: [object Object]
+- Try 3: `edit` (mis) · mis: true · t: Yehuda rolled 6 matzos: we counted. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos. · fix: [object Object]
   - say: "Fix the wrong number in the bakery note."
-  - how: Read each number in the note. | Times as many: multiply, do not add.
+  - how: Read each number in the note. | How many copies of 6?
   - tap the reason: q "Why is 18 right?" o 3 copies of 6 make 18 | 18 is bigger than 9 | 6 + 3 = 18 (right: 3 copies of 6 make 18)
-- done: "*Times as many* means copies: multiply. Know the big amount? *Divide*."
+- done: "Nissim's 6 is 3 copies of Chaim's 2. That is *times as many*."
 - Show me fallback "How to do it": "Times as many: multiply the small amount.\nKnow the big amount? Divide to find the small one, or how many times.\nHow many MORE? Find both amounts, then subtract."
 
 ### MATH.OPS.L05.05 (`mission`, band E45)
-- today: "Decide what the leftover means, and solve two-step stories" · why: "Planning for Lag BaOmer: cars, cookies, seforim and pencils."
-- hook (`whatswrong`, pic 🚗): t "Lag BaOmer trip: 26 boys, 4 boys in each car. The plan says 26 ÷ 4 = 6, so 6 cars." q "What is wrong with the plan?" o Nothing, 6 cars is right | 2 boys have no ride | Each car needs 6 boys. pay "*2 boys* would stay home! We need *7* cars."
-- learn 1: t "Divide: 26 ÷ 4 = 6 R2. *Everyone* needs a ride? Add *one more* car." · picture {"type":"emoji","rows":true,"group":4,"n":26,"e":"👦"}
-  - act `write` · q: 30 boys, 4 in each car. How many cars are needed? · what: answer · keys: [object Object] | [object Object] · traps: [object Object] · min: 5 · max: 20 · model: We need 8 cars, so every boy gets a ride.
-  - say: "Write how many cars 30 boys need, 4 in each car."
-  - how: Divide 30 by 4. | Do the boys left over need a ride too?
-- learn 2: t "One division, *three* answers. Read what the *question* asks."
-  - act `match` · q: 43 ÷ 8 = 5 R3. A van or a pack holds 8. · pairs: [43 boys: how many vans are needed? / 6] | [43 drinks: how many packs filled completely? / 5] | [43 drinks: how many left over? / 3]
-  - say: "Match each question to its answer."
-  - how: Everyone needs a seat? One more for the leftover. | Only full ones count? Drop the leftover. | It asks what is left? The leftover is the answer.
-- learn 3: t "Some plans take *two steps*. Find the total. Then take away." · picture {"type":"organizer","shape":"chain","join":"then","slots":["Step 1: drinks in all","Step 2: drinks left"],"cards":["6 packs × 12 = 72","72 − 58 given out = 14"]}
-- Try 1: `hop` · q: 68 cookies, 7 in each box. · start: 0 · add: 63 · unit: 7 · from: 0 · to: 70 · land: true
-  - say: "Hop 7 cookies per box. Tap where the last full box ends."
-  - how: Each hop fills one box of 7. | Stop before you pass 68.
-  - tap the reason: q "68 cookies, 7 in a box. How many are left over?" o 5: from 63 up to 68 | 9: the full boxes | 1: one more box (right: 5: from 63 up to 68)
-- Try 2: `cloze` · q: Rebbi packs 128 seforim for the bungalow shul. Each shelf holds 10. · t: ___ shelves are filled completely. · o: 12 | 13 | 8 · a: 12
-  - say: "Pick how many shelves are filled completely."
+- today: "Decide what the leftover means, and solve two-step stories" · why: "Planning for Lag BaOmer: cars, water bottles, seforim and pencils."
+- hook (`whatswrong`, pic 🚗): t "Lag BaOmer trip: 27 boys, 5 boys in each car. The plan says 27 ÷ 5 = 5 R2, so 5 cars." q "What is wrong with the plan?" o Nothing, 5 cars is right | 2 boys have no ride | Each car needs 2 boys. pay "*2 boys* would stay home! We need *6* cars."
+- learn 1: t "27 ÷ 5 = 5 R2. *Everyone* needs a ride? Add *one more* car."
+  - act `write` · q: 33 ÷ 5 · what: answer · keys: [object Object] | [object Object] · traps: [object Object] · min: 4 · max: 20 · model: We need 7 cars, so every boy gets a ride.
+  - say: "Write how many cars 33 boys need, 5 per car."
+  - how: Divide 33 by 5. | Do the boys left over need a ride too?
+- learn 2: t "Read what the question asks about the *leftover*."
+  - act `sort` · bins: Add one more | Drop it | Use the leftover · cards: [43 boys, vans of 8: vans needed / 0] | [43 drinks, packs of 8: packs filled completely / 1] | [43 drinks, packs of 8: drinks left over / 2] | [50 boys, tables of 6: tables needed / 0] | [50 seforim, shelves of 6: seforim left over / 2]
+  - say: "Sort each question by what the leftover means."
+  - how: Everyone needs a place? One more. | Only full ones count? Drop it. | It asks what is left? Use it.
+- learn 3: t "*Two steps*: how many in all, then how many gone." · picture {"type":"table","head":["Rebbi's drinks",""],"rows":[["In all: 6 packs × 12","72"],["Given out","58"],["Left: 72 − 58","14"]],"hi":[[2,1]]}
+- Try 1: `cloze` · q: 68 water bottles, 7 in each box. 9 boxes are full. · t: ___ bottles are left over. · o: 5 | 9 | 10 · a: 5
+  - say: "Tap how many bottles are left over."
+  - how: How many bottles are in the 9 full boxes? | Count up from there to 68.
+  - tap the reason: q "Why 5?" o 68 − 63 = 5 are not in a box | 5 boxes are full | One more box makes 10 (right: 68 − 63 = 5 are not in a box)
+- Try 2: `storymap` · q: Rebbi has 128 seforim. Each shelf holds 10. · slots: Shelves filled completely | Seforim left over · cards: 12 | 8 · extra: 13 | 2
+  - say: "Fill in the shelves and the seforim left over."
   - how: Divide 128 by 10. | A shelf with only some seforim is not full.
-  - tap the reason: q "Why not 13?" o The last 8 seforim cannot fill a shelf | Always drop what is left | 13 is an odd number (right: The last 8 seforim cannot fill a shelf)
-- Try 3: `organizer` · shape: chain · join: then · q: Avi buys 5 packs of 12 pencils for the trip. He gives 19 to Baruch. · slots: Step 1: pencils in all | Step 2: pencils left · cards: 60 | 41 · extra: 31 | 79
-  - say: "Put the right number in each step of the plan."
+  - tap the reason: q "Why not 13 shelves?" o The last 8 seforim do not fill a shelf | Always drop what is left | 13 is an odd number (right: The last 8 seforim do not fill a shelf)
+- Try 3: `organizer` · shape: chain · join: then · q: Pinchas buys 5 packs of 12 pencils for the trip. He gives 19 to Baruch. · slots: Step 1: pencils in all | Step 2: pencils left · cards: 60 | 41 · extra: 31 | 79
+  - say: "Fill in both steps of Pinchas's plan."
   - how: Step 1: 5 packs of 12. | Step 2: take away the 19 he gave.
 - done: "Divide, then decide: *one more*, *drop it*, or *use* the leftover."
 - Show me fallback "How to do it": "Divide first. Then ask what the leftover means.\nEveryone needs a place? Add one more. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away."
