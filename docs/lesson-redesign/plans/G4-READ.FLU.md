@@ -160,3 +160,21 @@ All 15 check answers right. Must-fixes done: .22 dictation no longer names its a
 Should-fixes done: .21 voice help calls "Hold tight!" someone's own words; .21 check Q2 help example uses dots ("Ding... ding... ding"), no answer choice; .21 hook's right button is second; the 11-word sentences are split; .25 hook caption fits the photo ("A flashlight for writing in the dark"); the .25 storymap help says "Scared fits a scary moment. Missing home is softer." (storymap has no tell); the .24 dictation is gone (see below).
 Bored-boy fixes: the reader card is worded differently in each lesson and each is followed by a different hands-on step (.21 dictation, .22 compare chart of two voices, .23 Who's right, .24 label the campfire photo with its voices, .25 combine "freezing, but I did not complain"); dictation now only in .21 and .22; no "someone copies it" edit: .21 is Gedalya's recorded reading with the counts run together, .22 is the Golds' note after a rushed call, .25 is Tuvia reading aloud with his voice going the wrong way; why options are shuffled by the player (whyOrder in src/OneBite.html), and the right one is no longer first in the data; .23 has no Avrumi option and the voice line says "a hike leader"; the .22 phone chain (memory) is now a compare chart of the two voices (fluency); .24 ends on a story mountain of the night's voice (still → bright → soft → sleepy) instead of a second chart; the .22 read-aloud picture is ordered (G4-READ.FLU-11), the others fit their lines (rain on a window, mountains, the lake, envelopes). New names added in this batch: Gedalya, Ariel, Yisroel, Shaul, Yoel, Tuvia; Avrumi, Rabbi Feldman and Reb Akiva come from the fixed passages only.
 Checks after the fixes: gate 0 for this unit; untaught 0; all five mastered at 1366x768 and 390x844, 0 page errors; the four card-in-box screens (.22 compare chart, .23 storymap, .24 mountain, .25 storymap) hand-played right.
+
+### Batch 4 review round 2 (same reviewer)
+| Point | .21 | .22 | .23 | .24 | .25 |
+|---|---|---|---|---|---|
+| Goal | 4 | 4 | 4 | 4 | 4 |
+| Method | 4 | 4 | 3 | 3 | 4 |
+| Progression | 4 | 4 | 3 | 3 | 4 |
+| Thinking | 3 | 3 | 3 | 3 | 3 |
+| Mistakes | 4 | 4 | 4 | 3 | 4 |
+| Age | 4 | 4 | 4 | 4 | 4 |
+| Taught | 4 | 4 | 3 | 4 | 3 |
+| Correct | 4 | 4 | 3 | 2 → fixed | 3 |
+| Warm | 5 | 5 | 5 | 5 | 5 |
+| Variety | 4 | 4 | 4 | 4 | 4 |
+| Visuals | 3 | 3 | 3 | 2 → fixed | 3 |
+| Fun | 4 | 4 | 3 | 4 | 4 |
+All 15 answers right. Fixed: the .24 mountain has 5 boxes so the kit's peak (box 3) is "Top: bright" (Start: still / Climbing: we build / Top: bright / Down: soft / End: sleepy), played by hand and judged right, picture and judge agree; the .24 label has 3 spots (flames, lake, trees and sky) with "loud all the way" as the extra; the .24 find-and-fix says 'rushed past the period after "gray."'; the .23 timeline (memory, rule four not on screen) is gone: Try it is findall → combine (rule three and its reason, a breath before "because") → voice → storymap, and the voice help says "A lost boy must act right away."; the read-aloud screens of .21, .22, .23 and .25 have no photo now (a short story line instead), so the lines sit on screen at 1366 (order G4-READ.FLU-11 withdrawn); the .25 storymap panel quotes the letter's own lines and the .24 mountain panel quotes the poem's voice words; cards no longer repeat their box ("Eager, can't wait", "Bright and cheerful"; "Bright and friendly, the talk is done" moved to the .23 storymap's why).
+Checks: gate 0 for this unit; untaught 0; all five mastered at both sizes, 0 page errors; the four card-in-box screens hand-played right; every sheet looked at, .23 included.
