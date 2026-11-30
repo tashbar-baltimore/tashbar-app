@@ -409,7 +409,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay:'A good question is one the *text* can answer.' },
     learn:[
       { t:'*Thin* questions: right there. *Thick* questions: think and search.',
-        m:{type:'organizer', shape:'compare', cols:['Kind','Where the answer is'], rows:['Thin','Thick','Off-track'], cards:['A thin question','in one sentence','A thick question','in two or more places','An off-track question','not in the text at all']} },
+        act:{type:'organizer', shape:'compare', cols:['Kind','Where the answer is'], rows:['Thin','Thick','Off-track'], cards:['A thin question','in one sentence','A thick question','in two or more places','An off-track question','not in the text at all'], show:[0,2,4],
+          say:'Put where each kind of answer is found.', how:['Thin: one sentence.','Thick: more places.','Off-track: not there.']} },
       { t:'Build a *thick* question about snails.',
         act:{type:'dictation', hear:'How does the foot help a snail slide?', w:['How','does','the','foot','help','a','snail','slide?'], extra:['what','is'],
           say:'Build the thick question you hear.', how:['Listen to the question.','Start with How. End with a question mark.']} } ],
@@ -423,10 +424,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps:[{w:['name','pizza','pet','pets','color','colour','my snail','favorite','eat','eats','food','teeth','live','swim','babies','how old','how big'], tip:'Can the page answer that? Ask about something the page tells.'}],
         sentence:false, min:3, max:15, model:'Why does a snail sleep when it is dry?',
         say:'Write a question the page can answer.', how:['Pick something from the page.','Ask how or why about it.']},
-      {type:'storymap', story:SNAIL.join(' '), q:'Yaakov\'s question card', slots:['My thick question','Its answer'],
-        cards:['How does the foot help a snail slide?','The foot makes slime, and slime lets it slide.'], extra:['What is the snail\'s name?','Snails are green.'],
-        say:'Put the thick question and its answer from the page.', how:['A thick question needs the page to answer.','Find its answer in two sentences.'],
-        why:{q:'Why is "What is the snail\'s name?" not on the card?', o:['The page cannot answer it','It is too short','It is thick'], a:'The page cannot answer it'}} ],
+      {type:'evidence', p:SNAIL, a:[1,2], q:'Yaakov asks: "How does the foot help a snail slide?"', look:'the pieces of the answer',
+        say:'Tap both sentences that answer Yaakov\'s question.', how:['A thick answer lives in more than one place.','Find the foot. Then find what the slime does.'],
+        why:{q:'Why is Yaakov\'s question thick?', o:['Its answer is in two sentences','It is long','The page cannot answer it'], a:'Its answer is in two sentences'}} ],
     done:'Ask *thin* and *thick* questions the *text* can answer.' });
 
   /* ---------- L05.19 Clarify It (mission; the lighthouse keeper) ---------- */
