@@ -238,6 +238,7 @@ function vWatch(p){ const ob=p.ob, w=ob.bite.watch||{}, steps=w.steps||[], k=ob.
     (last&&w.a?'<p class="ob-ans">✓ '+E(w.a)+'</p>':'')+'<p class="ob-meta">Step '+Math.min(k+1,steps.length||1)+' of '+(steps.length||1)+'</p>';
   const btn=last?'<button type="button" class="'+GOC()+'" data-ob="wnext">'+(ob.bite.oops&&!ob.oopsDone?'One more thing':'Now we do it together')+'</button>':'<button type="button" class="'+GOC()+'" data-ob="wstep">Next step</button>';
   const cur=shown[shown.length-1]; return shell(1,inner,btn,(k===0&&w.q?w.q+'. ':'')+(cur?cur.t:'')); }
+function stampWords(b){ const s=noStar(String(b.title||b.today||'Well done')).replace(/[:;,.!?].*$/,'').trim(); if(s.length<=22) return s; const w=s.split(/\s+/); let o=''; for(const x of w){ if((o+' '+x).trim().length>20) break; o=(o+' '+x).trim(); } return o||s.slice(0,20); }   /* a few whole words, never cut mid-word */
 function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='mastered'||r.outcome==='replayok'||r.outcome==='bosswin';
   let earned=0; try{ earned=(r.payout||[]).reduce((a,x)=>a+(+x[1]||0),0); }catch(e){}
   let nx=null; try{ nx=suggestion(A.st); }catch(e){}
@@ -256,7 +257,8 @@ function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='m
   const stars=ok&&r.stars?'<div class="ob-stars" aria-label="'+r.stars+' stars">'+'⭐'.repeat(r.stars)+'</div>':'';
   if(ok&&b.nf&&b.done) line=K(b.done);
   const pay=ok&&b.nf&&b.hook&&b.hook.pay?'<div class="ob-pay"><span aria-hidden="true">'+(HOOKS[b.hook.kind]||['🤔'])[0]+'</span><div><b>Remember?</b>'+(ob.guess!=null?' You guessed <i>'+E(noStar(ob.guess))+'</i>.':'')+'<p>'+K(b.hook.pay)+'</p></div></div>':'';
-  const inner=party+'<div class="ob-burst'+(party?' big':'')+'" aria-hidden="true">'+icon+'</div><h1 class="ob-done">'+title+'</h1>'+stars+pay+'<p class="ob-why">'+line+'</p>'+
+  const stamp=ok&&b.style!=null?'<div class="ob-stamp" aria-label="Stamp: '+E(noStar(b.today||b.title||'Done'))+'"><span aria-hidden="true">'+(HOOKS[(b.hook||{}).kind]||['⭐'])[0]+'</span><b>'+E(stampWords(b))+'</b><i>DONE</i></div>':'';   /* the lesson book: a stamp on the last page */
+  const inner=party+(stamp||'<div class="ob-burst'+(party?' big':'')+'" aria-hidden="true">'+icon+'</div>')+'<h1 class="ob-done">'+title+'</h1>'+stars+pay+'<p class="ob-why">'+line+'</p>'+
     (qw?'<p class="ob-qw">'+TLK.pill('now','✍️ Next: a quick write for your teacher')+'</p>':'')+(ok&&earned>0?'<p class="ob-earn"><span class="tlk-pill tlk-money">+ $'+earned.toFixed(2)+' earned</span></p>':'')+(ok?'<p class="ob-meta">It will come back for a quick review in a few days.</p>':'');
   const dd=b.nf?4:5;
   return '<div class="ob ob-'+(b.band||'B23')+(b.nf?' ob-nf':'')+'" data-dot="'+dd+'">'+head(dd,b.title||'',strip(title+'. '+(pay?noStar(b.hook.pay)+' ':'')+line))+'<main class="ob-main ob-center">'+inner+'</main><footer class="ob-foot">'+
@@ -294,6 +296,17 @@ let dysOn=LS.get('ob-dys')==='1';
 function bodyCls(on,p){ const bd=document.body; bd.classList.toggle('ob-on',!!on); bd.classList.toggle('ob-dys',!!on&&dysOn);
   ['K1','B23','E45','M68'].forEach(k=>bd.classList.toggle('ob-b-'+k,!!on&&p&&p.ob&&p.ob.bite.band===k));
   bd.classList.toggle('ob-r2',!!on&&!!(p&&p.ob&&p.ob.bite&&p.ob.bite.style!=null)); }   /* the bright look (HoS 2026-11-30, "build this into the lesson player"): Round 2 lessons only */
+/* ---------- THE LESSON BOOK (HoS 2026-11-30: "maybe the pages can turn like a book" ... "exactly. lets get this off the ground asap"). Round 2 lessons only ---------- */
+const BOOK_CH={1:['Chapter 1','Learn'],2:['Chapter 2','Try it'],3:['Chapter 3','Show me']};
+let bookKey='', bookDot=-1, bookId='';
+function bookHost(){ return document.querySelector('body > .wrap')||document.getElementById('app')||document.body; }   /* body.ob-on hides other body children */
+function bookCalm(){ try{ if(navigator.webdriver&&!window.TL_BOOK_FORCE) return true; return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }   /* still for test robots (steady pictures) unless a test sets TL_BOOK_FORCE, and for a boy whose device asks for less motion */
+function bookTurn(p,key,dot,host){ if(!p||!p.ob||p.ob.bite.style==null) return; if(p.id!==bookId){ bookId=p.id; bookKey=key; bookDot=dot; return; }   /* the first page of a lesson opens without a turn */
+  if(key===bookKey) return; bookKey=key; if(bookCalm()) { bookDot=dot; return; }
+  const lf=document.createElement('div'); lf.className='ob-leaf'; lf.setAttribute('aria-hidden','true'); bookHost().appendChild(lf); setTimeout(()=>lf.remove(),900);
+  if(host) host.classList.add('ob-turnin');
+  if(dot!==bookDot&&BOOK_CH[dot]){ const c=document.createElement('div'); c.className='ob-chapter'; c.setAttribute('aria-hidden','true'); c.innerHTML='<small>'+BOOK_CH[dot][0]+'</small><b>'+BOOK_CH[dot][1]+'</b>'; bookHost().appendChild(c); setTimeout(()=>c.remove(),1900); }
+  bookDot=dot; }
 const _r=render;
 render=function(){
   const p=P();
@@ -301,9 +314,11 @@ render=function(){
     const st=p.ob.stage; if(st==='hook') document.querySelectorAll('.tlms-ban').forEach(b=>b.remove());   /* master prompt 4.3: no reward banner left over on the opening screen */
     el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
     if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); if(kctx(p).hint) setTimeout(()=>pointHand(el),60); }
-    if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html); return; }
+    if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html);
+    try{ const ob=p.ob; bookTurn(p,st+':'+(ob.li||0)+':'+(ob.kit?ob.kit.list+ob.kit.i:''),curDot(p),el.querySelector('.ob-main')); }catch(e){}
+    return; }
   if(A.view==='result'&&A.res&&OB.res&&OB.res.id===A.res.id&&A.res.kind!=='boss'&&OB.res.live){ css(); bodyCls(true,{ob:OB.res}); A.res.shown=true; A.overlay=null;
-    document.getElementById('app').innerHTML=vDone(); return; }
+    document.getElementById('app').innerHTML=vDone(); try{ if(OB.res.bite&&OB.res.bite.style!=null&&bookId===A.res.id&&bookKey!=='done'){ bookKey='done'; if(!bookCalm()){ const lf=document.createElement('div'); lf.className='ob-leaf'; lf.setAttribute('aria-hidden','true'); bookHost().appendChild(lf); setTimeout(()=>lf.remove(),900); } } }catch(e){} return; }
   const out=_r.apply(this,arguments);
   try{ if(p){ css(); bodyCls(true,p); dress(p); } else bodyCls(false); }catch(e){ console.warn('OneBite render',e); }
   return out; };
@@ -317,6 +332,7 @@ function dress(p){ const app=document.getElementById('app'), play=app&&app.query
   const nf=p.ob.bite.nf, tag=(nf?{2:'🎮 TRY IT',3:'⭐ SHOW ME'}:{0:'READY CHECK',2:'🤝 DO IT WITH ME',3:'✋ YOUR TURN',4:'⭐ SHOW ME'})[d]||'', showMe=nf?d===3:d===4;
   play.insertAdjacentHTML('afterbegin',head(d,p.ob.bite.title,strip(it.q))+'<div class="ob-tag ob-qtag">'+tag+(showMe?' · one try each':'')+'</div>');
   play.classList.add('ob-play','ob-'+p.ob.bite.band);
+  try{ bookTurn(p,'q:'+p.i,d,play.querySelector('.stage')); }catch(e){}
   if(it.phase==='practice'){ const okN=p.results.filter((r,k)=>r&&r.ok&&r.first&&p.items[k]&&p.items[k].phase==='practice').length;
     if(okN>=2){ const card=play.querySelector('.qcard'); if(card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
       if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 Need the steps?</button>'); } } }
@@ -740,6 +756,18 @@ body.ob-r2 .ob-story{ font-size:calc(var(--fs) * 1.35); font-weight:700; line-he
 @media (min-width:900px){ .ob-zones.ob-big{ display:flex; flex-direction:column; gap:14px; }
   .ob-zones.ob-big > .ob-read{ flex-direction:row; align-items:center; justify-content:flex-start; gap:22px; padding:14px 22px; }
   .ob-zones.ob-big > .ob-read > .ob-story{ flex:1 1 auto; } .ob-zones.ob-big > .ob-read > .obk-how{ flex:0 1 420px; margin:0; } .ob-zones.ob-big > .ob-read > .ob-bigpic{ flex:none; } }
+/* the lesson book: a page turns, a chapter card sweeps in, a stamp on the last page */
+.ob-leaf{ position:fixed; inset:0; z-index:40; pointer-events:none; transform-origin:0 50%; background:linear-gradient(90deg,#E9DFC7 0%,#FFFDF7 9%,#FFFDF7 88%,#F1E8D3 100%); box-shadow:0 0 60px rgba(60,40,10,.35); animation:obLeaf .85s cubic-bezier(.45,.05,.3,1) forwards; backface-visibility:hidden; }
+@keyframes obLeaf{ 0%{ transform:perspective(2400px) rotateY(0deg); opacity:1; } 70%{ opacity:1; } 100%{ transform:perspective(2400px) rotateY(-120deg); opacity:0; } }
+.ob-turnin{ animation:obPageIn .7s ease-out both; } @keyframes obPageIn{ 0%{ opacity:.25; } 45%{ opacity:.25; } 100%{ opacity:1; } }
+.ob-chapter{ position:fixed; left:50%; top:42%; z-index:41; pointer-events:none; transform:translate(-50%,-50%); background:#FFFDF7; border:3px solid #E9DFC7; border-radius:28px; padding:22px 46px; text-align:center; box-shadow:0 18px 50px rgba(60,40,10,.3); animation:obChapter 1.8s ease both; }
+.ob-chapter small{ display:block; font-size:18px; font-weight:900; letter-spacing:.24em; text-transform:uppercase; color:#B45309; }
+.ob-chapter b{ display:block; font-family:'Baloo 2','Nunito',sans-serif; font-size:64px; font-weight:800; line-height:1; color:#1F2A44; }
+@keyframes obChapter{ 0%{ opacity:0; transform:translate(-50%,-40%) scale(.92); } 18%{ opacity:1; transform:translate(-50%,-50%) scale(1); } 75%{ opacity:1; } 100%{ opacity:0; transform:translate(-50%,-56%) scale(.98); } }
+.ob-stamp{ width:150px; height:150px; margin:4px auto 0; border-radius:50%; border:8px double #C2410C; color:#C2410C; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; padding:18px; box-sizing:border-box; background:rgba(255,247,234,.9); transform:rotate(-8deg); animation:obStamp .55s cubic-bezier(.2,1.6,.4,1) .25s both; }
+.ob-stamp span{ font-size:34px; line-height:1; } .ob-stamp b{ font-family:'Baloo 2','Nunito',sans-serif; font-size:16px; line-height:1.1; font-weight:800; } .ob-stamp i{ font-style:normal; font-weight:900; letter-spacing:.3em; font-size:13px; }
+@keyframes obStamp{ 0%{ opacity:0; transform:rotate(-8deg) scale(2.2); } 70%{ opacity:1; transform:rotate(-8deg) scale(.94); } 100%{ opacity:1; transform:rotate(-8deg) scale(1); } }
+@media (prefers-reduced-motion: reduce){ .ob-leaf,.ob-chapter{ display:none; } .ob-turnin,.ob-stamp{ animation:none; } }
 `; document.head.appendChild(s);
   try{ if(!document.getElementById('ob-font')){ const l=document.createElement('link'); l.id='ob-font'; l.rel='stylesheet'; l.href='https:'+'/'+'/fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap'; document.head.appendChild(l); } }catch(e){} }
 })();
