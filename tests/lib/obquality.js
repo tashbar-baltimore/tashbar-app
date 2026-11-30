@@ -52,6 +52,15 @@
    and, across its set:
      hoprepeat    a number-line hop in two lessons in a row;  ordermix  order strips in more than a third of a set of 3+
      guessrepeat  a hook with guess buttons two lessons in a row;  chantrepeat  a chant card two lessons in a row (a move card is fine)
+   VERSION 4.3 (HoS 2026-11-30: "why are we repeating things if that was clearly in the prompt? ... fix the check"). Round 2 lessons are ALSO checked by:
+     writemake    outside writing and language units (WRIT., LANG.), "write" does not count as real making: 2 other real making screens are needed
+   and, across its set:
+     orgmix       the reading organizer (organizer kind) in more than half of a set of 2+
+     writelast    "write" as the last Try it in more than a quarter of the set (one lesson of any set may)
+     songrepeat   a song or move card two lessons in a row (Round 2 lessons no longer NEED one: song applies to Round 1 lessons only;
+                  a move card goes only where the move acts out the skill, master prompt A8)
+   These 4 rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
+   a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
    SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
    "Screen layout"). Round 2 lessons are ALSO checked by:
      nowline      every activity's say (the orange NOW strip on the work) starts with an action word (NOW_VERB) and is not a question
@@ -94,7 +103,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
       if (!r2 && !Y.slice(0, 3).some(a => a && (a.mis === true || MIS.test(JSON.stringify([a.bins, a.say, a.how, a.q, a.pairs, a.findSay, a.hear, a.cap]))))) v.push('mistake');
       if (Y.some(a => a && a.type === 'tiles' && Array.isArray(a.w) && a.w.length >= 2 && a.w.every(t => /^\d$/.test(S(t))))) v.push('typing');
       if (Y.some(a => !a || !a.say || words(S(a.say).replace(/\*/g, '')) > 12 || !a.how)) v.push('say');
-      if ((b.band === 'K1' || b.band === 'B23') && !/"type":"(chant|move)"/.test(JSON.stringify(L))) v.push('song');
+      if (!r2 && (b.band === 'K1' || b.band === 'B23') && !/"type":"(chant|move)"/.test(JSON.stringify(L))) v.push('song');   /* Round 2: no longer required (version 4.3) */
       if (b.band === 'E45' && Y.filter(a => a && a.why).length < 2) v.push('why');
       if (b.band === 'M68' && !L.some(c => /chavrusa|teach it back|teach-it-back|tell (it to )?a (friend|partner)/i.test(JSON.stringify(c)))) v.push('teach');
       if (/\bbites?\b/i.test(JSON.stringify([b.today, b.done, h, L, Y.map(a => a && [a.say, a.how, a.q, a.bins, a.cards, a.pairs, a.o, a.grid, a.w, a.steps])]))) v.push('bite');
@@ -106,6 +115,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (all.filter(a => R2_MAKE.indexOf(ty(a)) >= 0 && !(ty(a) === 'scene3d' && R2_FIND3D.indexOf(a.model) >= 0)).length < 2) v.push('make');   /* the 3D box and solids tasks are finding, not making */
         if (!L.some(c => c && (c.m || (c.act && R2_VISUAL.indexOf(c.act.type) >= 0)))) v.push('visual');
         if (all.filter(a => R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('realmake');
+        if (!/^(WRIT|LANG)\./.test(id) && all.filter(a => ty(a) !== 'write' && R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('writemake');   /* version 4.3: write is real making only where writing is the skill */
         if (R2_CAPPED.some(k => all.filter(a => (ty(a) === 'sequence' ? 'order' : ty(a)) === k).length > 1)) v.push('capped');   /* pictures in order (sequence) count with the order strip: at most 1 of the two (A5) */
         const shown = seenText([h, L, Y]);
         if (!/^COMP\./.test(id) && (shown.match(GIMMICK) || []).length > 2) v.push('gimmick');
@@ -126,6 +136,10 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
       const ordr = B.map(b => b.learn.concat(b.play).some(x => x && ((x.act && x.act.type === 'order') || x.type === 'order')));
       const guess = B.map(b => !!(b.hook && Array.isArray(b.hook.o) && b.hook.o.length)), chant = B.map(b => /"type":"chant"/.test(JSON.stringify(b.learn)));
       const chal = B.map(b => b.play.some(a => a && /^\s*challenge/i.test(String(a.say || '')))), md = txt.map(t => /mistake detective/i.test(t));
+      const org = B.map(b => b.learn.concat(b.play).some(x => x && ((x.act && x.act.type === 'organizer') || x.type === 'organizer')));
+      const wl = ids.map((id, i) => { let o = B[i].play; try { o = OB.kitOrder(id); } catch (e) {} const z = o[o.length - 1]; return !!(z && z.type === 'write'); });
+      const song = B.map(b => /"type":"(chant|move)"/.test(JSON.stringify(b.learn)));
+      const nOrg = org.filter(Boolean).length, nWl = wl.filter(Boolean).length;
       ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
         if (i && st[i] === st[i - 1]) add('stylerepeat');
         if (n >= 4 && new Set(st).size < 4) add('stylemix');
@@ -137,7 +151,10 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (i && hop[i] && hop[i - 1]) add('hoprepeat');
         if (ordr[i] && n >= 3 && ordr.filter(Boolean).length * 3 > n) add('ordermix');
         if (i && guess[i] && guess[i - 1]) add('guessrepeat');
-        if (i && chant[i] && chant[i - 1]) add('chantrepeat'); }); });
+        if (i && chant[i] && chant[i - 1]) add('chantrepeat');
+        if (org[i] && n >= 2 && nOrg * 2 > n) add('orgmix');
+        if (wl[i] && nWl > Math.max(1, Math.floor(n / 4))) add('writelast');
+        if (i && song[i] && song[i - 1]) add('songrepeat'); }); });
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(b.do || b.your) || (window.OB && OB.isNF && OB.isNF(b))) return;
       const D = b.do || [], Y = b.your || [], all = D.concat(Y), v = [];
       if (D.length !== 2 || Y.length !== 5) v.push('count');
@@ -163,6 +180,16 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   try { base = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) {}
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
   const now = found.res, bad = [];
+  /* version 4.3 rules (HoS 2026-11-30): live lessons that broke them on the day they began are excused from those rules only */
+  const V43 = ['writemake', 'orgmix', 'writelast', 'songrepeat'], F43 = path.join(__dirname, '..', 'quality-v43-before.json');
+  let b43 = null; try { b43 = JSON.parse(fs.readFileSync(F43, 'utf8')); } catch (e) {}
+  if (!b43 && process.env.QUALITY_V43_WRITE) {
+    const first = {}; Object.keys(now).forEach(id => { const c = now[id].filter(x => V43.indexOf(x) >= 0); if (c.length) first[id] = c; });
+    b43 = { note: 'Round 2 lessons already live on 2026-11-30 that broke the version 4.3 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.', frozen: Object.keys(first).length, lessons: first };
+    fs.writeFileSync(F43, JSON.stringify(b43, null, 1) + '\n'); out.oks.push('version 4.3 list written (' + b43.frozen + ' lessons)'); }
+  const ex43 = (b43 && b43.lessons) || {};
+  if (b43 && Object.keys(ex43).length > (Number(b43.frozen) || 0)) bad.push('tests/quality-v43-before.json lists more lessons than its frozen ' + b43.frozen + ': lessons may only come OFF that list');
+  Object.keys(now).forEach(id => { now[id] = now[id].filter(c => !(V43.indexOf(c) >= 0 && ex43[id] && ex43[id].indexOf(c) >= 0)); if (!now[id].length) delete now[id]; });
   Object.keys(now).forEach(id => { const was = listed[id];
     if (!was) bad.push(id + ' breaks the quality rules: ' + now[id].join(', ') + ' (a new or fixed lesson must pass every rule; see tests/lib/obquality.js)');
     else { const worse = now[id].filter(c => was.indexOf(c) < 0); if (worse.length) bad.push(id + ' got worse: now also breaks ' + worse.join(', ')); } });

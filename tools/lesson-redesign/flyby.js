@@ -1,3 +1,5 @@
+/* RETIRED (HoS 2026-11-30, master prompt 4.3: "cancel the whole flyby page ... from time to time giving me samples, not to bog things down").
+   Do not run it in a coordinator pass; the coordinator sends 3 sample lessons instead (PROMPTS.md D3, "SAMPLES FOR THE HoS"). */
 /* TASHBAR FLYBY (HoS 2026-11-29): one page the HoS opens about every 6 hours, from any account, to fly by all the new curriculum.
    The coordinator runs this every pass, then republishes the page to the SAME artifact link (ROLES.md, "Flyby").
      node tools/lesson-redesign/flyby.js OUTDIR
