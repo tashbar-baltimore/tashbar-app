@@ -1,3 +1,4 @@
-# HANDOFF: G4-READ.LIT batch 3 (Ridge Trail chapters READ.LIT.L05.30-.34), session https://claude.ai/code/session_01RanvknxBnrnvbpAwiQmi3J
-Batch 1 live (#848); batch 2 in #898. This branch starts from batch 2 + main.
-Next: plan .30-.34 in plans/G4-READ.LIT.md ("Batch 3"), build in src/U_G4_READ_LIT.html, reviews (max 3), pictures, pull request; then batch 4 (.35-.39).
+# HANDOFF: G4-READ.LIT (READ.LIT.L05, 16 lessons)
+Taken over 2026-11-30 21:40 by https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g (quiet since 16:41).
+Done: batch 1 live (#848); batch 2 (#898) merged with main, waiting on GitHub's test; batch 3 (.30-.34) rebuilt after review round 1 (by the previous owner), merged with main and batch 2, gate clean, played at both sizes; check review running.
+Next: batch 3 pull request after the check review; then batch 4 (.35-.39) and the rest.
