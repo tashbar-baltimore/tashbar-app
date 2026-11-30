@@ -39,7 +39,43 @@ async function open(o) {
 /* steer toward the right lane until the next gate is crossed (a strong reader) or toward a wrong one (miss=true) */
 async function playGates(f, n, miss) { for (let i = 0; i < 1200; i++) { const s = await f.evaluate(m => { const R = MD_GAME.run(); if (!R) return { done: 1 }; const w = MD_GAME.laneOfRight(); if (w != null) { const want = m ? (w === 1 ? 0 : w + 1) : w; if (R.target !== want) MD_GAME.steer(Math.sign(want - R.target)); } return { n: R.n, scr: MD_GAME.S.screen }; }, miss);
   if (s.done || s.n >= n) return s; await new Promise(r => setTimeout(r, 30)); } }
-module.exports = { open, serve, playGates };
+/* a tour of every screen (used for docs/screens/midbar-dash/ and the pull request) */
+async function tour(H, OUT, pre) { const { pg, f } = H, P = pre || '', shot = async n => { await pg.waitForTimeout(200); await pg.screenshot({ path: path.join(OUT, P + n + '.jpg'), quality: 80 }); console.log('  ' + P + n); };
+  const scr = () => f.evaluate(() => MD_GAME.S.screen);
+  await pg.waitForTimeout(1500); await shot('title');
+  await f.evaluate(() => { MD_GAME.S.p.pl = 1; });
+  await f.evaluate(() => document.querySelector('[data-md="start"]').click()); await pg.waitForTimeout(900);
+  if (await scr() === 'meet') { await shot('meet'); await f.evaluate(() => MD_GAME.meetNext()); await f.evaluate(() => MD_GAME.meetNext()); await pg.waitForTimeout(300);
+    /* trace half of it by hand so the gold trail and sparkles show */
+    const c = await f.evaluate(() => { const r = document.getElementById('trace').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }), fb = await pg.$('iframe'), ob = await fb.boundingBox();
+    await pg.mouse.move(ob.x + c[0] + c[2] * 0.3, ob.y + c[1] + c[3] * 0.25); await pg.mouse.down(); for (let k = 0; k <= 16; k++) await pg.mouse.move(ob.x + c[0] + c[2] * (0.3 + k * 0.025), ob.y + c[1] + c[3] * (0.25 + k * 0.03));
+    await shot('meet-trace'); await pg.mouse.up();
+    for (let i = 0; i < 30 && await scr() === 'meet'; i++) { await f.evaluate(() => { MD_GAME.traceFill(); MD_GAME.meetNext(); }); await pg.waitForTimeout(80); } }
+  const waitGate = async (zmax) => { for (let i = 0; i < 400; i++) { const z = await f.evaluate(() => { const R = MD_GAME.run(); const g = R && R.gates[0]; return g && !g.crossed ? g.rows[0].z : 99; }); if (z < zmax) return; await pg.waitForTimeout(25); } };
+  await waitGate(31); await pg.waitForTimeout(120); await shot('gate-rising'); await waitGate(12); await shot('gate');
+  await playGates(f, 1); await pg.waitForTimeout(60); await shot('gate-open');
+  for (let k = 0; k < 8; k++) { await waitGate(12); const gl = await f.evaluate(() => { const R = MD_GAME.run(); return !R || !R.gates[0] || R.gates[0].glow || R.gates[0].G.magnet; }); const n0 = await f.evaluate(() => MD_GAME.run() ? MD_GAME.run().n : 0);
+    if (!gl) { await playGates(f, n0 + 1, true); await pg.waitForTimeout(120); await shot('miss-crumble'); await pg.waitForTimeout(900); await shot('miss-howto'); break; } await playGates(f, n0 + 1); }
+  /* play on as a strong reader until the run's own Gold Rush, then to the end */
+  let gr = 0, gg = 0;
+  for (let k = 0; k < 4000; k++) { const st = await f.evaluate(() => { const R = MD_GAME.run(); if (!R) return { done: 1 }; const w = MD_GAME.laneOfRight(); if (w != null && R.target !== w) MD_GAME.steer(Math.sign(w - R.target));
+      const g = R.gates[0]; return { gold: R.phase === MD_GAME.T.gold, cele: !!(MD_GAME.app() && R.phase === MD_GAME.T.gold && !g), z: g && !g.crossed ? g.rows[0].z : 99, end: R.ended }; });
+    if (st.done || st.end) break;
+    if (st.gold && !gr) { gr = 1; await pg.waitForTimeout(380); await shot('gold-rush'); }
+    if (st.gold && gr && !gg && st.z < 11) { gg = 1; await shot('gold-run'); }
+    await pg.waitForTimeout(30); }
+  await pg.waitForTimeout(3500); await shot('end');
+  /* the Gold Rush comes at the end of a run once he knows some of the sounds: play again (as the same boy) to see it */
+  if (!gr) { await f.evaluate(() => { const b = document.querySelector('[data-md="again"]'); if (b) b.click(); }); await pg.waitForTimeout(800);
+    for (let i = 0; i < 30 && await scr() === 'meet'; i++) { await f.evaluate(() => { MD_GAME.traceFill(); MD_GAME.meetNext(); }); await pg.waitForTimeout(80); }
+    for (let k = 0; k < 6000 && !gg; k++) { const st = await f.evaluate(() => { const R = MD_GAME.run(); if (!R) return { done: 1 }; const w = MD_GAME.laneOfRight(); if (w != null && R.target !== w) MD_GAME.steer(Math.sign(w - R.target));
+        const g = R.gates[0]; return { gold: R.phase === MD_GAME.T.gold, z: g && !g.crossed ? g.rows[0].z : 99 }; });
+      if (st.done) break; if (st.gold && !gr) { gr = 1; await f.evaluate(() => MD_GAME.fast(1)); await pg.waitForTimeout(380); await shot('gold-rush'); }
+      if (st.gold && !gg && st.z < 11) { gg = 1; await shot('gold-run'); } await pg.waitForTimeout(25); }
+    await f.evaluate(() => MD_GAME.fast(5)); await playGates(f, 999); await pg.waitForTimeout(3500); await shot('end-2'); }
+  await f.evaluate(() => { const b = document.querySelector('[data-md="map"]'); if (b) b.click(); }); await pg.waitForTimeout(1500); await shot('map');
+}
+module.exports = { open, serve, playGates, tour };
 if (require.main === module) (async () => {
   const A = process.argv.slice(2), OUT = A[0] || '.', opt = k => { const i = A.indexOf('--' + k); return i < 0 ? null : (A[i + 1] && !A[i + 1].startsWith('--') ? A[i + 1] : true); };
   fs.mkdirSync(OUT, { recursive: true });
@@ -47,6 +83,7 @@ if (require.main === module) (async () => {
   console.log('ready in ' + H.readyMs + ' ms');
   const shot = async n => { await pg.waitForTimeout(250); await pg.screenshot({ path: path.join(OUT, n + '.jpg'), quality: 82 }); };
   await pg.waitForTimeout(1500); await shot('title');
+  if (opt('tour')) { const pre = opt('pre'); await tour(H, OUT, typeof pre === 'string' ? pre : ''); }
   if (opt('fps')) { await f.evaluate(lv => { MD_GAME.S.p.pl = 1; if (lv) MD_GAME.S.p.cur = lv; document.querySelector('[data-md="start"]').click(); }, opt('level') || '');
     for (let i = 0; i < 40 && await f.evaluate(() => MD_GAME.S.screen === 'meet'); i++) { await f.evaluate(() => { MD_GAME.traceFill(); MD_GAME.meetNext(); }); await pg.waitForTimeout(80); }
     await pg.waitForTimeout(1500); const fps = await f.evaluate(() => new Promise(res => { let n = 0, t0 = performance.now(); const k = () => { n++; if (performance.now() - t0 < 6000) requestAnimationFrame(k); else res({ fps: Math.round(n / ((performance.now() - t0) / 1000)), r: MD_GAME.S.renderer, mem: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null }); }; requestAnimationFrame(k); }));

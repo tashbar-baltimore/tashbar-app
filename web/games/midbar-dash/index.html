@@ -63,9 +63,58 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F6D9A8;font-family:sy
 .md-chip.md-sel{outline:4px solid #F59E0B}
 .md-chip.md-ok{background:#FEF3C7;border:2px solid #F59E0B;cursor:default}
 .md-cover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#FCE7C2,#F6C98A)}
+/* ---- part 2: the premium look around the kit (the kit's own buttons are never restyled) ---- */
+.md-bg>div{animation:mdKB 26s ease-in-out infinite alternate}
+@keyframes mdKB{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-51.2%,-50.6%) scale(1.07)}}
+.md-title{position:relative;display:inline-block;font-size:clamp(46px,9.5vw,104px);color:transparent;text-shadow:none;background:linear-gradient(180deg,#FFFDF0 0%,#FFEFA8 30%,#FFC93A 54%,#F59A0B 78%,#C76800 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px rgba(110,45,0,.5);filter:drop-shadow(0 3px 0 #9A4A00) drop-shadow(0 6px 0 #6A3000) drop-shadow(0 14px 22px rgba(70,30,0,.55));transform:rotate(-2deg);letter-spacing:1px;padding:0 .08em}
+.md-title::after{content:attr(data-t);position:absolute;inset:0;padding:0 .08em;color:transparent;-webkit-text-stroke:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%);background-size:260% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;animation:mdShine 3.6s ease-in-out infinite}
+@keyframes mdShine{0%{background-position:130% 0}55%,100%{background-position:-130% 0}}
+.md-rays{position:absolute;left:62%;top:33%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;background:repeating-conic-gradient(from 0deg,rgba(255,236,180,.2) 0deg 5deg,rgba(255,236,180,0) 5deg 16deg);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 18%,transparent 42%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 18%,transparent 42%);mix-blend-mode:screen;animation:mdSpin 90s linear infinite;pointer-events:none}
+@keyframes mdSpin{to{transform:rotate(360deg)}}
+.md-motes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.md-motes i{position:absolute;bottom:-10px;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:radial-gradient(#FFF8D8,#FFC94A 45%,rgba(255,180,40,0) 70%);opacity:0;animation:mdMote var(--d,9s) linear var(--w,0s) infinite}
+@keyframes mdMote{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}100%{transform:translate(var(--x,20px),-92vh);opacity:0}}
+#md-title .md-card{box-shadow:0 0 0 3px rgba(255,205,90,.55),0 0 30px rgba(255,190,60,.35),0 18px 50px rgba(60,25,0,.35)}
+#md-title .md-runners img{max-width:66px}
+.md-pick img{animation:mdBreath 1.7s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes mdBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.06) translateY(-2px)}}
+/* the meet screen: a stone tablet, the letter carved in light */
+.md-tab{background:transparent;box-shadow:none;border:34px solid transparent;border-image-slice:70 fill;border-image-width:34px;border-image-repeat:stretch;filter:drop-shadow(0 18px 30px rgba(40,15,0,.45)) drop-shadow(0 0 22px rgba(255,190,60,.35));padding:6px 10px}
+.md-tab .md-line{color:#3A1A05}
+.md-glowl{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#6A3008 0%,#3E1A03 55%,#241000 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:2px rgba(255,214,120,.9);filter:drop-shadow(0 0 10px rgba(255,214,90,.95)) drop-shadow(0 0 26px rgba(255,170,30,.7)) drop-shadow(0 3px 0 rgba(255,240,200,.7));text-shadow:none;animation:mdGlow 2.4s ease-in-out infinite}
+@keyframes mdGlow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,214,90,.95)) drop-shadow(0 0 26px rgba(255,170,30,.7)) drop-shadow(0 3px 0 rgba(90,40,0,.6))}50%{filter:drop-shadow(0 0 16px rgba(255,230,140,1)) drop-shadow(0 0 40px rgba(255,180,40,.85)) drop-shadow(0 3px 0 rgba(90,40,0,.6))}}
+.md-trace{background:radial-gradient(circle at 50% 40%,#6B3D18,#341807 75%);box-shadow:inset 0 3px 14px rgba(0,0,0,.55),0 0 0 3px rgba(255,200,90,.45)}
+/* the map: the trail draws itself; markers glow; his runner stands on his level */
+.md-trail{position:relative;width:100%;max-width:920px;height:clamp(150px,26vh,230px);border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,205,90,.55),0 14px 34px rgba(60,25,0,.3);background:linear-gradient(#F9E2B4,#EFC27E);flex:none}
+.md-trail svg{position:absolute;inset:0;width:100%;height:100%}
+.md-trail .md-tp{fill:none;stroke:#FFF3D0;stroke-width:9;stroke-linecap:round;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:mdDraw 2.2s ease-out .2s forwards;filter:drop-shadow(0 0 6px rgba(255,190,60,.9))}
+.md-trail .md-tp2{fill:none;stroke:rgba(120,60,10,.35);stroke-width:16;stroke-linecap:round}
+@keyframes mdDraw{to{stroke-dashoffset:0}}
+.md-mk{position:absolute;width:clamp(34px,5.2vw,58px);transform:translate(-50%,-62%);opacity:0;animation:mdPop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+.md-mk img{width:100%;display:block}
+.md-mk b{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:#5A2E05;text-shadow:0 1px 0 #FFF4DA}
+.md-mk.on img{filter:drop-shadow(0 0 10px rgba(255,200,60,1));animation:mdPulse 1.6s ease-in-out infinite}
+@keyframes mdPop{from{opacity:0;transform:translate(-50%,-62%) scale(.3)}to{opacity:1;transform:translate(-50%,-62%) scale(1)}}
+@keyframes mdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.md-me{position:absolute;width:clamp(40px,5vw,62px);transform:translate(-50%,-100%);animation:mdHop 1.2s ease-in-out infinite;filter:drop-shadow(0 6px 4px rgba(60,25,0,.35))}
+@keyframes mdHop{0%,100%{margin-top:-6px}50%{margin-top:-14px}}
+/* the end: Zeidy Shlomo waves; the stars fly in one by one */
+.md-endrow{display:flex;align-items:flex-end;justify-content:center;gap:14px;width:100%}
+.md-endbg>div{left:0;width:max(140%,250vh);transform:translate(0,-50%)!important;animation:none!important}
+.md-zeidy{position:absolute;z-index:0;right:max(1vw,8px);bottom:0;height:min(62vh,520px);aspect-ratio:1;pointer-events:none;background-repeat:no-repeat;background-size:400% 100%;flex:none;animation:mdWave 1.6s steps(1) infinite;filter:drop-shadow(0 10px 10px rgba(50,20,0,.35))}
+@keyframes mdWave{0%{background-position:33.333% 0}25%{background-position:66.666% 0}50%{background-position:33.333% 0}75%{background-position:100% 0}}
+.md-stars{display:flex;gap:clamp(6px,1.4vw,16px);justify-content:center}
+.md-stars i{font-style:normal;font-size:clamp(46px,7vw,74px);line-height:1;filter:drop-shadow(0 0 14px rgba(255,200,40,.9)) drop-shadow(0 4px 0 rgba(130,60,0,.6));opacity:0;transform:scale(3) rotate(-40deg);animation:mdStar .55s cubic-bezier(.2,1.4,.4,1) forwards}
+.md-stars i.off{filter:grayscale(1) opacity(.35);animation-name:mdStarOff}
+@keyframes mdStar{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes mdStarOff{to{opacity:1;transform:scale(.9) rotate(0)}}
 @media (max-width:900px){ #tip{top:auto;bottom:70px} #built{top:auto;bottom:112px} }
-@media (max-width:560px){ .md-runners{grid-template-columns:repeat(2,minmax(0,1fr))} #howto{width:calc(100vw - 24px);bottom:76px} #tip{top:auto;bottom:70px;font-size:14px} #built{top:auto;bottom:112px} #hud .tlk-pill{font-size:13px} }
-@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+@media (max-width:900px){ .md-zeidy{height:min(30vh,240px);right:0} }
+.md-scr>.md-card{position:relative;z-index:1}
+.md-zeidy~.md-card{background:rgba(255,251,240,.98)}
+@media (max-width:560px){ #md-title{padding-bottom:76px}  .md-runners{grid-template-columns:repeat(2,minmax(0,1fr))} #howto{width:calc(100vw - 24px);bottom:76px} #tip{top:auto;bottom:70px;font-size:14px} #built{top:auto;bottom:112px} #hud .tlk-pill{font-size:13px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .md-mk,.md-stars i{opacity:1!important;transform:translate(-50%,-62%)!important} .md-stars i{transform:none!important} .md-trail .md-tp{stroke-dashoffset:0!important} }
+body.md-calm *{animation:none!important;transition:none!important} body.md-calm .md-mk{opacity:1;transform:translate(-50%,-62%)} body.md-calm .md-stars i{opacity:1;transform:none} body.md-calm .md-trail .md-tp{stroke-dashoffset:0}
 </style>
 </head>
 <body>

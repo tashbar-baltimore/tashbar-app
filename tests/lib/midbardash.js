@@ -32,7 +32,7 @@ module.exports = function () {
     if (!lv.review) { const k = D.steps.indexOf(lv.step); if (lastStep[w.id] != null && k < lastStep[w.id]) bad(lv.id + ' is out of the LK.KRI order'); lastStep[w.id] = k; } }));
   D.twinsNamed.forEach(p => { const a = D.items[p[0]], b = D.items[p[1]]; if (!a || !b) return bad('twin pair names an unknown item ' + p); const same = a.kind === 'nek' ? a.vg === b.vg : a.snd === b.snd; if (!same || !D.twins(p[0], p[1])) bad(p.join('/') + ' should be sound-twins'); });
   const DIVINE = [/י[֑-ׇ]*ה[֑-ׇ]*ו[֑-ׇ]*ה/, /א[֑-ׇ]*ל[֑-ׇ]*ה[֑-ׇ]*י[֑-ׇ]*ם/, /ש[֑-ׇ]*ד[֑-ׇ]*י(?![א-ת])/];
-  const gameText = ['data.js', 'learn.js', 'game.js', 'index.html'].map(f => fs.readFileSync(path.join(GAME, f), 'utf8')).join('\n') + fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
+  const gameText = ['data.js', 'learn.js', 'look.js', 'game.js', 'index.html'].map(f => fs.readFileSync(path.join(GAME, f), 'utf8')).join('\n') + fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
   if (DIVINE.some(re => re.test(gameText))) bad('the Divine Name appears in the game'); items.forEach(it => { if (DIVINE.some(re => re.test(it.he || ''))) bad(it.id + ' contains the Divine Name'); });
   /* ---- the English lines (T in game.js) ---- */
   const g = fs.readFileSync(path.join(GAME, 'game.js'), 'utf8'), tm = /var T = (\{[\s\S]*?\n  \});/.exec(g);
@@ -95,6 +95,14 @@ module.exports = function () {
     const r = MC.split(db, 20); if (!r.ok || r.p.length !== 20) bad('the recordings tool cut a 20-item take into ' + (r.p ? r.p.length : r.near) + ' pieces');
     else oks.push('Midbar Dash: the recordings tool reads all 204 clips in 4 parts and cuts a take at its quiet gaps');
   } catch (e) { bad('the recordings tool did not load: ' + e.message); }
+  /* part 2: every picture the game names is in the library (each slice), the props and boxes point inside their pictures,
+     and the Hebrew font may be read by the sealed frame (its origin is "null": the site must send Access-Control-Allow-Origin for it) */
+  Object.keys(D.art).forEach(b => { const k = D.art[b], names = k === 1 ? [b] : Array.from({ length: k }, (x, i) => b + '-' + (i + 1)); names.forEach(n => { if (!fs.existsSync(path.join(ROOT, 'art', 'pics', n + '.webp'))) bad('picture ' + n + '.webp is named in data.js but not in art/pics'); }); });
+  Object.keys(D.props || {}).forEach(w => D.props[w].forEach(p => { if (!D.art[p.pic]) bad('prop picture ' + p.pic + ' is not in ART'); if (!(p.h > 0 && p.h < 4)) bad('prop height out of range in ' + w); }));
+  Object.keys(D.sheets || {}).forEach(id => { if (!D.art['dash-run-' + id] || !D.art['dash-moves-' + id]) bad('runner ' + id + ' has no run or moves sheet in ART'); });
+  try { const fb = JSON.parse(fs.readFileSync(path.join(ROOT, 'firebase.json'), 'utf8')), hs = (fb.hosting && fb.hosting.headers) || [];
+    if (!hs.some(h => /games\/\*\*\/\*\.woff2/.test(h.source) && (h.headers || []).some(x => /access-control-allow-origin/i.test(x.key) && x.value === '*'))) bad('firebase.json must send Access-Control-Allow-Origin: * for /games/**/*.woff2 (the sealed frame cannot read the Hebrew font without it)'); }
+  catch (e) { bad('firebase.json could not be read: ' + e.message); }
   Object.keys(D.clipsReady).filter(w => D.clipsReady[w]).forEach(w => { const miss = D.clipsFor(w).filter(c => !fs.existsSync(path.join(ROOT, 'art', 'sounds', c + '.mp3'))); if (miss.length) bad(w + ' is marked ready but ' + miss.length + ' recordings are missing (e.g. ' + miss[0] + ')'); });
   Object.keys(D.art).forEach(n => { const k = D.art[n]; (k > 1 ? Array.from({ length: k }, (_, i) => n + '-' + (i + 1)) : [n]).forEach(f => { if (!fs.existsSync(path.join(ROOT, 'art', 'pics', f + '.webp'))) bad('data.js lists a picture that is not in art/pics: ' + f); }); });
   if ((g.match(/new C\(\)/g) || []).length !== 1 || /new Audio\(|createElement\(['"]audio/.test(g + br)) bad('one AudioContext only, and never an <audio> element per sound');

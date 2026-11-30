@@ -45,8 +45,26 @@ At most 3 new items a run; the first gate of a new item is errorless (the right 
 ## How to look at it
 Sign in as a TEST- boy in grade 2 or higher, finish today's work (or use a TEST- boy whose work is done), open the **Game Pavilion** and tap **Midbar Dash**. On its own (a preview with no saving): `/games/midbar-dash/` on the site.
 
+## Part 2: the high-end look (HoS 2026-11-30: "over the top, high end, much more glossy, much more exciting")
+Where: `web/games/midbar-dash/look.js` (textures made in code, the particle pool, the path in perspective, props), the scene in `game.js`, the screen dressing in `index.html` (CSS around the kit; the kit itself is never restyled). Pictures: order 2 in `midbar-dash-picture-orders.md`.
+- **The runner:** a real 10-frame stride per boy (order 2), lean left/right into lane changes, take-off, air and landing, a stumble, a cheer turning to face us; a soft shadow, dust at every step.
+- **The path:** the painted path (`dash-path`) laid in true perspective, its pebble lines one lane apart, streaming toward him; palms, tents, rocks and boulders pass on both sides at their depth; the sand around takes the path's colour.
+- **Depth and light:** sky, sun rays and lens glow, drifting clouds, mountains with heat shimmer (graphics chip only), the oasis water sparkling, sand drifting in the canyon, a haze at the horizon, a colour grade per world; the Gold Rush turns the world gold.
+- **Gates:** each gate rises out of the sand with dust and a soft rumble; its panel glows while its sound plays; the plaques are carved stone (gold in the Gold Rush, glowing for an errorless gate) and pop up as it rises. A right choice bursts open in gold light; a wrong one crumbles gently to sand (no red, no "wrong", no buzzer).
+- **Effects:** one pool of particles with a hard cap, light added (not painted over): gold bursts, sparkles streaming off him from 3 in a row, a ring of light from 5, speed lines and a gold screen edge in a long combo and the Gold Rush, spinning light orbs, the Gold Rush title in glossy gold (before the gate, never over it).
+- **Screens:** a glossy gold title with a light sweep, sun rays and floating motes, his runner breathing on his tile; the meet screen is a stone tablet with the letter carved and lit, and tracing leaves a gold trail with sparkles; the level map's trail draws itself with stone markers (gold, glowing, grey) and his runner on his level; the end screen has the stars flying in one by one (a chime each) and Zeidy Shlomo waving.
+- **Sound:** each world its own tune (pad, bass, soft drum, melody, all made in code), the Gold Rush lifts the key and the beat; a layered chime for a right answer, soft sand for a miss, a low rumble as a gate rises. Still one voice at a time.
+- **Calm:** Reduce motion stops every screen animation, the shimmer, sparkles, shake and sway; Focus Mode is unchanged (walk, wait, 2 choices, no Gold Rush).
+- **Speed:** with a graphics chip (school Chromebooks) everything is on; where WebGL is drawn by the processor the game uses the canvas fall-back ("lite": no full-screen grade, vignette or rays, fewer particles, lower resolution). Measured in a test browser with no graphics chip (canvas): 60 fps at normal speed; with the processor slowed 4×: 32 fps before part 2, 27 fps after (13 before the lite mode). A real Chromebook check is still to do.
+- **Hebrew font fix:** the sealed frame's origin is "null", so the site must send `Access-Control-Allow-Origin: *` for the game's font (`firebase.json`); without it the letters fell back to a plainer font.
+- **Look at it with no app:** `node tools/screens/midbar-dash.js <out dir> --tour` (add `--w 390 --h 844` for a phone, `--focus --reduce` for a calm boy, `--fps --slow 4` for speed).
+
+## Recordings
+`node tools/midbar-dash-clips.js --part 1 take1.m4a --part 2 ...` cuts the rabbi's takes at the quiet gaps, checks each part's count (204 in all), trims, evens out and writes `art/sounds/md-*.mp3` with catalog rows (`--preview <dir>` writes a listening page first; nothing is written to art/ unless every count is right). Listen to every clip, then turn a world on (`CLIPS_READY` and `TL_DASH_CLIPS`).
+
 ## Not in this pull request (each its own pull request)
 - The rebbe's staff view (world, level, strong / learning / keeps missing, Focus Mode), with no T$.
 - Assigning it as part of a day's work.
 - Worlds 3–6.
-- The real pictures and the rebbe's recordings, swapped in as they arrive.
+- The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).
+- A real Chromebook speed check.

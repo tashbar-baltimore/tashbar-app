@@ -62,3 +62,35 @@ Checked by eye against the order and the picture rules (boys and men only, modes
 | 19 | dash-map | LIVE, the level map background | |
 | 20 | dash-end | LIVE, end screen | |
 | 21 | dash-card | LIVE, the "How to do it" card | Cropped to the card. |
+
+## Order 2 (sent 2026-11-30, part 2: "over the top, high end, much more glossy") · status: LIVE (16 of 16)
+Sent by email to the HoS's image account (address not written here) from the 00@ school account; replies came to that inbox. Every prompt ended with the line above; transparent pictures were asked with "fully transparent background, clean soft edges, nothing behind it"; the effects sheet on plain black (it is added onto the game as light).
+
+| # | File | Use, size | Prompt (short; the full text is in the email) |
+|---|---|---|---|
+| 1–4 | `dash-run-yehuda/ari/mendel/tzvi` | Run cycle, 2560×1024, 5×2 cells of 512, transparent | The boy from behind, 10 frames of one smooth stride, same size and ground line in every cell |
+| 5–8 | `dash-moves-yehuda/ari/mendel/tzvi` | Moves, 3072×512, 6 cells, transparent | Lean left, lean right, take-off, in the air, landing (from behind), cheering to us |
+| 9 | `dash-plaques` | Answer plaques, 2048×512, transparent | Blank carved plaques: sandstone, polished gold, glowing gold |
+| 10 | `dash-props-oasis` | Beside the path, World 1, 2560×512 | Tall date palm, short date palm, woven tent, sandstone rock, desert grass, green shrub |
+| 11 | `dash-props-canyon` | Beside the path, World 2, 2560×512 | Red rock pillar, red boulder, pile of stones, dry bush, flowering shrub, leaning slab |
+| 12 | `dash-sky-fx` | Moving clouds, 2048×512 | Four soft sunlit clouds |
+| 13 | `dash-fx` | Effects (REDO of order 1 #18), 2048×512, plain black | Gold burst, sparkles, blue-and-gold ring, gold orb |
+| 14 | `dash-zeidy` | End screen, 2048×512 | Zeidy Shlomo: hands together, waving high, waving to the side, clapping |
+| 15 | `dash-tablet` | Meet screen, 1024×768 | Blank sandstone tablet with a carved rim |
+| 16 | `dash-markers` | Level map, 2048×512 | Stone level markers: plain, glowing, gold, grey |
+
+### What arrived (2026-11-30, 17:27–17:35 UTC: all 16)
+Checked zoomed in, on a coloured background, against the order and the picture rules: boys and men only, modest frum dress (kippah, tzitzis; Zeidy in hat, coat and beard), no writing, letters or numbers, no crosses or other religions' symbols (the tent rug has a plain geometric border), no animals, nothing that gives an answer away. The cut-outs have clean edges this time (no red or yellow fringe). The HoS said not to hold the game for picture checks, so they went straight in.
+
+| # | File | Status | Notes |
+|---|---|---|---|
+| 1–4 | dash-run-* | LIVE, the runner's stride | The boys wear white shirts and dark trousers here (order 1's sheets had coloured shirts), so the game uses ONLY the order 2 sheets once they are loaded (run, lean, jump, land and cheer all match). The artist drew Yehuda's and Tzvi's second half-stride as mirrored frames. App-ready: each row of five frames is one slice, cropped to the boy, scaled to 62.5% (`SHEETS` in data.js). |
+| 5–8 | dash-moves-* | LIVE: lean, take-off, air, landing, stumble (landing pose with a wobble), cheer; the cheer is also the runner's picture on the title tiles and the map | |
+| 9 | dash-plaques | LIVE, the answer plaques (stretched by their middle so the rim keeps its shape) | |
+| 10–11 | dash-props-* | LIVE, beside the path at their depth (`PROPS` in data.js) | |
+| 12 | dash-sky-fx | LIVE, clouds drifting across the sky | |
+| 13 | dash-fx | LIVE: the gold burst when a gate opens and in the Gold Rush, the ring at 5 in a row, the light orbs | |
+| 14 | dash-zeidy | LIVE, waving on the end screen (the end picture is shifted so its painted Zeidy is off screen: one Zeidy at a time) | |
+| 15 | dash-tablet | LIVE, the meet screen's stone tablet | |
+| 16 | dash-markers | LIVE, the trail map | |
+| (order 1) | dash-path | now LIVE: the path in true perspective | |
