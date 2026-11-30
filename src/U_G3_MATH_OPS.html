@@ -61,7 +61,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       t: 'Yosef added *296 + 412*. He got 1,008.', q: 'What is wrong with his answer?', pay: '296 is about 300. 412 is about 400. About *700*, not 1,008!' },
     learn: [
       { t: '*Estimate*: round each number, then add.',
-        act: { type: 'blocks', n: 90, story: 'Estimate 47 + 38', find: 'the two round numbers', say: 'Build the estimate with tens.', how: ['Round each number to the nearest ten.', 'Build the two round numbers with tens.'] } },
+        act: { type: 'blocks', n: 90, story: 'Estimate 47 + 38', find: 'the estimate: both round numbers together', say: 'Build the estimate with tens.', how: ['Round each number to the nearest ten.', 'Build the two round numbers with tens.'] } },
       { t: 'Round to the *nearer* hundred.',
         act: { type: 'numberline', from: 400, to: 500, step: 10, pts: [480], then: 'round', say: 'Put 480 on the line. Then tap the nearer hundred.', how: ['Count by 10s from 400.', 'Which end is fewer jumps away?'] } },
       { t: 'Far from the estimate? It is not *reasonable*.',
@@ -69,7 +69,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'tiles', q: 'Slip A says 312 + 489 = 801. Check it.', w: ['312: about 300', '489: about 500', '300 + 500 = 800', '801 is close.'], extra: ['489: about 400'],
         say: 'Put the clues for slip A in order.', how: ['Which hundred is 312 nearest? And 489?', 'Add the two hundreds. Is 801 close?'] },
-      { type: 'organizer', shape: 'compare', title: 'Rabbi Toledano’s case file', rows: ['Slip B: 538 − 207', 'Slip C: 675 + 219'], cols: ['Round them', 'Estimate'], cards: ['500 − 200', '300', '700 + 200', '900'], extra: ['500 − 300'],
+      { type: 'organizer', shape: 'compare', title: 'Rabbi Toledano’s case file', q: 'Rabbi Toledano needs two estimates.', rows: ['Slip B: 538 − 207', 'Slip C: 675 + 219'], cols: ['Round them', 'Estimate'], cards: ['500 − 200', '300', '700 + 200', '900'], extra: ['500 − 300'],
         say: 'Fill in the estimates for slips B and C.', how: ['Round each number to the nearest hundred.', 'Then add or take away the round numbers.'] },
       { type: 'sort', mis: true, q: 'Five more slips. Which must be counted again?', bins: ['Reasonable', 'Not reasonable'],
         cards: [['214 + 386 = 600', 0], ['612 − 288 = 524', 1], ['249 + 351 = 600', 0], ['703 − 196 = 307', 1], ['158 + 437 = 595', 0]],
@@ -175,14 +175,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'tiles', q: '70 × 4', w: ['7 × 4 = 28', 'so 28 tens', 'So 70 × 4 = 280.'], extra: ['So 70 × 4 = 2,800.'],
           say: 'Put 70 × 4 in order: small fact, then tens.', how: ['70 is 7 tens. 7 × 4 is the small fact.', 'Each ten is a 0 on the end.'] } }],
     play: [
-      { type: 'edit', mis: true, t: 'Rabbi Sasson ordered 6 boxes of 50 pencils. That is 3000 pencils.',
-        fix: [{ at: '3000', to: '300', o: ['30', '350'], why: '6 × 5 = 30. So 30 tens.', hint: '6 × 5 already ends in 0.' }],
+      { type: 'edit', mis: true, t: 'Rabbi Sasson ordered 6 boxes of 50 pencils. That is 3,000 pencils.',
+        fix: [{ at: '3,000', to: '300', o: ['30', '350'], why: '6 × 5 = 30. So 30 tens.', hint: '6 × 5 already ends in 0.' }],
         say: 'Find the mistake on the slip. Fix it.', how: ['Do the small fact first.', 'Then count the tens.'] },
       { type: 'coins', total: 200, coins: ['D', 'q', 'd'], fewest: true, q: 'Gavriel buys 4 erasers. Each costs 50¢.',
-        say: 'Give the shopkeeper 4 × 50¢. Use few coins.', how: ['4 × 5 dimes is 20 dimes.', '10 dimes make 1 dollar.'] },
+        say: 'Give the shopkeeper 4 × 50¢. Use the fewest you can.', how: ['4 × 5 dimes is 20 dimes.', '10 dimes make 1 dollar.'] },
       { type: 'graph', kind: 'bar', title: 'Seforim on each shelf', cats: ['Shelf 1', 'Shelf 2', 'Shelf 3'], data: [60, 40, 50], scale: 10, max: 60, source: 'none',
         q: 'Shelf 1: 2 stacks of 30. Shelf 2: 2 stacks of 20. Shelf 3: 5 stacks of 10.',
-        say: 'Make a bar for each shelf.', how: ['Like 2 × 30: 2 × 3 = 6 tens.', 'Each line up is 10 seforim.'] }],
+        say: 'Make a bar for each shelf.', how: ['Like 4 × 20: 4 × 2 = 8 tens.', 'Each line up is 10 seforim.'] }],
     done: '70 × 4 is just 7 × 4, in *tens*.' });
 
   /* ---------- .09 Four-way stories (workshop, planning the class siyum) ---------- */
@@ -195,14 +195,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Line up step 1: the chairs in the rows.', how: ['Rows of the same size: times.', 'Rows times chairs in a row.'] } },
       { t: '*Step 2*: use it to answer the question.',
         act: { type: 'tenframe', start: 12, n: 17, q: 'Then Shlomo adds 5 more chairs.', say: 'Start with the 12 chairs. Add 5 more.', how: ['The 12 from step 1 are there.', 'Put in 5 more dots.'] } },
-      { who: { q: 'Hillel has 14 chairs. He brings 4 more. He sets them in *3 equal rows*.', o: [['Meir', '6 in a row'], ['Asher', '9 in a row']], a: 0, why: 'Add first: 18. Then 18 ÷ *3 rows* = 6.' } }],
+      { who: { q: 'Hillel has 15 seforim. He brings 3 more. He puts them on *3 shelves*, the same on each.', o: [['Meir', '6 on each'], ['Asher', '5 on each']], a: 0, why: 'Add first: 18. Then 18 ÷ *3 shelves* = 6.' } }],
     play: [
       { type: 'storymap', q: 'Baruch’s masechta has 40 pages. Each day for 5 days, he learns 6. How many pages are left?', slots: ['Step 1', 'Step 2', 'Pages left'], cards: ['6 × 5 = 30', '40 − 30', '10'], extra: ['6 + 5 = 11', '40 + 30'],
         say: 'Plan both steps. Then put the answer.', how: ['Step 1: all the pages he learns.', 'Step 2: take them from the whole masechta.'] },
       { type: 'barmodel', q: 'Siyum plan, step 1.', story: 'For the siyum, Yaakov has 23 stickers. Zevi gives him 9 more. How many stickers does Yaakov have now?', shape: 'join', choose: ['join', 'compare', 'times'], vals: { part: 23, part2: 9 }, ask: 'whole', unit: 'stickers',
         say: 'Show step 1 with bars.', how: ['23 and 9 are the two parts.', 'The whole bar is all of Yaakov’s stickers.'] },
       { type: 'write', q: 'Now Yaakov shares all his stickers. He and 3 friends make 4 boys. How many does each boy get?',
-        keys: [{ w: ['32'], tip: 'Use step 1: how many stickers in all?' }, { w: ['8'], tip: 'Share them among the 4 boys.' }], min: 3, max: 20, sentence: false,
+        keys: [{ w: ['32'], tip: 'Use step 1: how many stickers in all?' }, { w: ['4 = 8', 'by 4 is 8', 'boy gets 8', 'gets 8', '8 each'], tip: 'Share them among the 4 boys: Yaakov and 3 friends.' }], min: 3, max: 20, sentence: false,
         model: 'Step 1 gave 32. Then 32 ÷ 4 = 8, so each boy gets 8.', say: 'Write step 2 and the answer.', how: ['Use your step 1 answer.', 'Count the boys: 3 friends and Yaakov.'] }],
     done: 'Hidden number first. Then *step 2* answers it.' });
 
