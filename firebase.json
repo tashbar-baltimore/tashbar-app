@@ -16,6 +16,15 @@
         ]
       },
       {
+        "source": "/games/**/*.woff2",
+        "headers": [
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          }
+        ]
+      },
+      {
         "source": "/games/*/index.html",
         "headers": [
           {

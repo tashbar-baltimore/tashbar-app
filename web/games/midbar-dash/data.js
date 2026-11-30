@@ -183,12 +183,34 @@
   /* the game's pictures in art/pics (order 1, 2026-11-30). Anything not listed, or not loaded yet, is drawn in code (PART 3.6). */
   var ART = { 'dash-title': 2, 'dash-end': 2, 'dash-map': 2, 'dash-card': 1, 'dash-gate': 1, 'dash-gate-gold': 1,
     'dash-w1-sky': 2, 'dash-w1-far': 2, 'dash-w1-mid': 2, 'dash-w1-near': 2, 'dash-w2-sky': 2, 'dash-w2-far': 2, 'dash-w2-mid': 2, 'dash-w2-near': 2,
-    'dash-yehuda-sheet': 2, 'dash-ari-sheet': 2, 'dash-mendel-sheet': 2, 'dash-tzvi-sheet': 2 };   /* name: slices (art/pics/<name>-1.webp ...; 1 = one file) */
+    'dash-yehuda-sheet': 2, 'dash-ari-sheet': 2, 'dash-mendel-sheet': 2, 'dash-tzvi-sheet': 2, 'dash-path': 1,
+    /* order 2 (2026-11-30): run cycles and moves of each runner, plaques, props, light, clouds, Zeidy Shlomo, the map markers, the stone tablet */
+    'dash-run-yehuda': 2, 'dash-run-ari': 2, 'dash-run-mendel': 2, 'dash-run-tzvi': 2, 'dash-moves-yehuda': 2, 'dash-moves-ari': 2, 'dash-moves-mendel': 2, 'dash-moves-tzvi': 2,
+    'dash-plaques': 2, 'dash-markers': 2, 'dash-fx': 2, 'dash-sky-fx': 2, 'dash-zeidy': 2, 'dash-props-oasis': 2, 'dash-props-canyon': 2, 'dash-tablet': 1 };
+  /* each runner's sheets (order 2): run = 10 frames of one stride in a row (both slices joined), moves = 6 frames (lean left, lean right, take-off,
+     in the air, landing, cheering to us); [frame width, frame height, the boy's usual height in it] in app-ready pixels; every frame stands on its bottom edge */
+  var SHEETS = { yehuda: { run: [141, 301, 296], moves: [180, 301, 262] }, ari: { run: [148, 301, 293], moves: [203, 301, 277] },
+    mendel: { run: [181, 301, 285], moves: [180, 301, 277] }, tzvi: { run: [148, 301, 289], moves: [196, 301, 281] } };
+  /* where each piece is on the order-2 sheets (x, y, width, height of the slices joined) */
+  var BOXES = { 'dash-sky-fx': [[18, 88, 476, 337], [525, 136, 486, 240], [1054, 134, 453, 244], [1552, 145, 481, 222]],
+    'dash-plaques': [[14, 74, 654, 365], [696, 75, 657, 362], [1380, 76, 654, 361]], 'dash-markers': [[14, 70, 484, 372], [526, 70, 484, 372], [1037, 70, 486, 371], [1550, 69, 485, 374]] };
+  /* things beside the path (part 2), cut from the world pictures until their own pictures arrive (order 2 #10-11): which layer, the box in the
+     full picture (x, y, width, height of the two slices joined), how tall it stands (world units; the lanes are 1.25 apart), far = only well off the path */
+  var PROPS = {
+    oasis: [{ pic: 'dash-props-oasis', box: [49, 15, 267, 408], h: 2.6, far: 1, sway: 1 }, { pic: 'dash-props-oasis', box: [440, 175, 220, 248], h: 1.6, far: 1, sway: 1 },
+      { pic: 'dash-props-oasis', box: [755, 235, 323, 188], h: 1.25, far: 1, wt: 0.6 }, { pic: 'dash-props-oasis', box: [1168, 251, 230, 172], h: 0.75 },
+      { pic: 'dash-props-oasis', box: [1571, 285, 164, 138], h: 0.32, wt: 1.4 }, { pic: 'dash-props-oasis', box: [1909, 255, 215, 168], h: 0.45, wt: 1.2 },
+      { pic: 'dash-w1-near', box: [164, 206, 492, 142], h: 0.9, wt: 0.8 }],
+    canyon: [{ pic: 'dash-props-canyon', box: [91, 15, 185, 408], h: 2.8, far: 1 }, { pic: 'dash-props-canyon', box: [444, 235, 212, 188], h: 0.85 },
+      { pic: 'dash-props-canyon', box: [813, 306, 207, 117], h: 0.38, wt: 1.3 }, { pic: 'dash-props-canyon', box: [1174, 239, 216, 184], h: 0.55 },
+      { pic: 'dash-props-canyon', box: [1529, 228, 242, 195], h: 0.5 }, { pic: 'dash-props-canyon', box: [1875, 232, 283, 191], h: 0.85 },
+      { pic: 'dash-w2-near', box: [307, 240, 348, 102], h: 0.9, wt: 0.8 }]
+  };   /* name: slices (art/pics/<name>-1.webp ...; 1 = one file) */
 
   /* where each pose is on a runner sheet (x, y, width, height in the full 2048 x 512 sheet; measured from the picture): run, jump, stumble, cheer */
   var FRAMES = {'yehuda': [[407, 78, 194, 373], [709, 65, 264, 289], [1051, 102, 286, 337], [1433, 68, 206, 382]], 'ari': [[402, 89, 188, 352], [746, 67, 180, 274], [1080, 110, 247, 328], [1470, 86, 196, 354]], 'mendel': [[316, 86, 236, 376], [623, 75, 295, 304], [993, 107, 299, 351], [1392, 79, 232, 385]], 'tzvi': [[360, 88, 192, 367], [711, 65, 203, 292], [1026, 107, 282, 335], [1446, 89, 206, 360]]};
   var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, twinsCaution: TWINS_CAUTION, looks: LOOKS, spot: SPOT,
-    clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS };
+    clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS, props: PROPS, sheets: SHEETS, boxes: BOXES };
   /* are a and b sound-twins? (same Litvish sound, or a pair named above) */
   D.twins = function (a, b) {
     if (a === b) return true; var A = ITEMS[a], B = ITEMS[b]; if (!A || !B) return false; if (A.snd === B.snd) return true;
