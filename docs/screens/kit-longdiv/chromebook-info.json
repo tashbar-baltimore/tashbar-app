@@ -1,0 +1,272 @@
+{
+ "info": [
+  [
+   "open",
+   true
+  ],
+  [
+   "to longdiv",
+   "your 1"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 0,
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 297,
+     "bottom": 375,
+     "seen": true
+    },
+    "keys": {
+     "top": 423,
+     "bottom": 526,
+     "seen": true
+    },
+    "down": {
+     "top": 478,
+     "bottom": 526,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "round 1",
+   "ok ok ok ok ok ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 3,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 266,
+     "bottom": 406,
+     "seen": true
+    },
+    "keys": {
+     "top": 453,
+     "bottom": 557,
+     "seen": true
+    },
+    "down": {
+     "top": 508,
+     "bottom": 557,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "down",
+   "ok"
+  ],
+  [
+   "round 2 wrong top 5",
+   "ok ok ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 5,
+    "typing": "40",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 250,
+     "bottom": 422,
+     "seen": true
+    },
+    "keys": {
+     "top": 469,
+     "bottom": 572,
+     "seen": true
+    },
+    "down": {
+     "top": 524,
+     "bottom": 572,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "OK on 40",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 4,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 266,
+     "bottom": 406,
+     "seen": true
+    },
+    "keys": {
+     "top": 453,
+     "bottom": 557,
+     "seen": true
+    },
+    "down": {
+     "top": 508,
+     "bottom": 557,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "round 2 right",
+   "ok ok ok ok ok ok"
+  ],
+  [
+   "down",
+   "ok"
+  ],
+  [
+   "round 3",
+   "ok ok ok ok ok ok"
+  ],
+  [
+   "check",
+   "no check"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 10,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 204,
+     "bottom": 468,
+     "seen": true
+    },
+    "keys": {
+     "top": 515,
+     "bottom": 618,
+     "seen": true
+    },
+    "down": {
+     "top": 570,
+     "bottom": 618,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "round 3 fixed",
+   "ok ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 11,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 204,
+     "bottom": 468,
+     "seen": true
+    },
+    "keys": {
+     "top": 515,
+     "bottom": 618,
+     "seen": true
+    },
+    "down": {
+     "top": 570,
+     "bottom": 618,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 11,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 200,
+     "bottom": 464,
+     "seen": true
+    },
+    "keys": {
+     "top": 511,
+     "bottom": 615,
+     "seen": true
+    },
+    "down": {
+     "top": 566,
+     "bottom": 615,
+     "seen": true
+    },
+    "check": null,
+    "footTop": 663,
+    "scrollX": false
+   }
+  ]
+ ],
+ "errs": []
+}
