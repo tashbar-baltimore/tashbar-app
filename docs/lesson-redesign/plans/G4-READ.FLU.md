@@ -46,3 +46,26 @@ Scores 2-4, every answer right. Fixed: two help boxes named the answer (.02 -tio
 | .04 | 5 | 4 | 4 | 3 | 3 | 4 | 5 | 3 | 4 | 4 | 3 | 3 | 3 |
 | .05 | 5 | 4 | 4 | 3 | 4 | 4 | 5 | 3 | 5 | 4 | 3 | 3 | 3 |
 Every answer right. Fixed after round 2: help boxes whose example ended in the right choice's words (all rewritten as a question on other words); wrong "reason" choices that were also true (.02 "It has a dash", .03 "Rings is a verb", .04 "It is a short word", .05 "It came last"); .04 write keys (happy, cry, stress, stronger ...; "raise" removed); .04 dictation now 5 tiles and "said", not "whispered"; .05 "two legs" (chicken legs!) is now "two pegs", and the last edit has two slips. Points that stay at 3, and why: thinking and correct-and-clear (the fixed check questions are label choices: "Good phrase", "Go up ..."; the lesson teaches what they ask); visuals (teaching pictures are drawn scenes and the kit's own models; the opening is a real photo); simple (on a phone the work sits under the reading panel and scrolls, as in every unit).
+
+## Batch 2 (.11-.15), as built
+"Read It 3 Times": each lesson opens its whole piece in the Reader (read 1), teaches one voice skill on a part of it, then he builds and reads it aloud (`voice`).
+| Id | Piece | Hook | Try it (first → last) | Real making |
+|---|---|---|---|---|
+| .11 | Inside the Silver Box (story): end marks steer the voice | predict (silver box photo) | storymap (what happens) → edit (two wrong end marks) → organizer (how each line sounds and why, 3 lines) → voice | storymap, organizer |
+| .12 | The Empty Box (play): a voice for each boy | notice (empty box photo); Who's right: skip the names | dictation (Yehuda's line) → storymap (cast card) → voice (with the cast card) | dictation, storymap |
+| .13 | A Letter to Montreal (letter): scoops and feelings | mystery (the class photo, the passage's own picture) | learn dictation (the long sentence in 3 scoops) · findall (lines that rise) → storymap (problem, what he did, hope) → voice | dictation, storymap |
+| .14 | Ship of the Desert (talk): a word, a scoop, a whole talk | notice (camel photo); Who's right: stop at the period | parts (eyelashes) → dictation (a sentence in scoops) → voice | parts, dictation |
+| .15 | Desert Night (poem): meaning, not sing-song | compare (hawk photo) | learn dictation (lines 1-2 in meaning scoops) · edit (two line-end marks) → voice (the first part) → timeline (day, sunset, night) | dictation, timeline |
+Rounds 1 and 2 of batch 2 were reviewed and fixed by the earlier owner (commits 6a4d4f131, 8c3e436f7); their scores were not written down.
+
+### Review round 3 (the last) and the bored-boy test
+| Lesson | Goal | Method | Progr. | Think | Mistakes | Age | Taught→asked | Correct | Warm | Variety | Visuals | Simple | Fun |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| .11 | 4 | 4 | 4 | 3 | 4 | 4 | 3 | 3 | 4 | 4 | 3 | 3 | 3 |
+| .12 | 4 | 4 | 4 | 3 | 3 | 4 | 4 | 3 | 4 | 4 | 3 | 3 | 3 |
+| .13 | 4 | 3 | 4 | 3 | 3 | 4 | 4 | 3 | 4 | 3 | 3 | 3 | 3 |
+| .14 | 4 | 4 | 4 | 3 | 3 | 4 | 4 | 3 | 4 | 4 | 3 | 3 | 3 |
+| .15 | 4 | 2 → fixed | 4 | 3 | 3 | 4 | 3 | 2 → fixed | 4 | 3 | 3 | 3 | 3 |
+Every answer key right. Fixed after round 3: .15 timeline "why" asks about "slowly, slowly, sinks the sun" (the night part is not quiet); .15 combine (it wrote a new "but" sentence: wrong tool) is now an edit of the first part's line-end marks (glows. → glows, and alone, → alone.); .15 learn 2 shows sing-song in capitals beside the meaning reading (check Q3 uses capitals), with a dictation of lines 1-2 in meaning scoops; .15 voice reads the first part, so the "pause at a line end with no period" tip fits; .13 learn dictation is the letter's own sentence in 3 whole scoops (no broken "I walked back / up the stairs"); .11 organizer has the "Please clear your desks." row (down and stop: he is telling) and the voice text is word for word ("whispered Dovid Lerner", "said the rebbe"); .12 cast card comes before the voice screen; long sentences split (.11, .13 storymaps, .15 timeline, .12 Who's right); .13 opens on the passage's own picture.
+Bored-boy fixes: the "copied two lines ... tap each wrong mark" edit now only in .11 (.13 has a findall of lines that rise; .15's edit is about line-end marks, in its own words); help-box lines in .11, .13 and .14 rewritten with their own examples; joke "why" choices replaced by tempting near-misses; silly extras replaced (the schoolyard, scared and whispering, real near-miss scoops); pay-off lines no longer all "*X and Y!*"; .14/.15 hook captions differ (Sheba at the zoo; a hawk on the lookout).
+What stays at 3, and why: thinking and correct-and-clear (the fixed check questions in src/CoreDataC45H1.html are label choices; the lessons teach what they ask); visuals (real photos and the kit's own models, no drawn models for voice); simple (on a phone the work sits under the reading panel and scrolls); .12 two checks in a row start with "Calm and slow" (shared check file, not this unit's).
