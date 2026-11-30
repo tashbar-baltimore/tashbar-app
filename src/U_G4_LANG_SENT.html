@@ -35,21 +35,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Read the joined line with each word.', 'Which one makes sense?'] } }
     ],
     play: [
-      { type: 'evidence', q: 'Mendy wrote up our class trip for the newsletter. One line is not finished.',
-        p: ['Our class visited the fire station.', 'A firefighter showed us the truck.', 'Next to the big red ladder.', 'Avraham asked how fast it goes.'], a: 2,
-        say: 'Tap the line that is not a full sentence.',
-        how: ['Read each line by itself.', 'Ask: who did what? Is the thought finished?'],
-        why: { q: 'Why is it a fragment?', o: ['It has no subject and no action', 'It is about a truck', 'It has too many words'], a: 'It has no subject and no action' } },
       { type: 'cloze', q: 'Fix this newsletter line: "Behind the school on Sunday morning."',
         t: '___ behind the school on Sunday morning.', o: ['Our class planted a garden', 'After the rain stopped', 'Under the tall trees'], a: 'Our class planted a garden',
         say: 'Tap the words that make it a complete sentence.',
         how: ['Who was there? What did they do?'],
         why: { q: 'Why not "After the rain stopped"?', o: ['The line would still not be finished', 'It is too long', 'Rain is not allowed'], a: 'The line would still not be finished' } },
-      { type: 'sort', bins: ['Complete sentence', 'Fragment'],
-        cards: [['Pinchas baked a cake for the sale.', 0], ['If the bus is late on Monday.', 1], ['Swept the porch before Shabbos.', 1], ['The sale starts at nine.', 0], ['The boys in the front row.', 1]],
-        say: 'Sort each line: complete sentence or fragment.',
-        how: ['Look for who, and what happens.', 'Does it start with if, when or because and stop?'],
-        why: { q: 'Why is "If the bus is late on Monday." a fragment?', o: ['The thought is not finished', 'It names no place', 'It is a question'], a: 'The thought is not finished' } }
+      { type: 'write', q: 'Pinchas wrote: "If the bus is late on Monday." Finish his thought.', what: 'sentence', start: 'If the bus is late on Monday,',
+        keys: [{ w: ['we', 'i', 'you', 'he', 'they', 'the', 'class', 'rebbi', 'boys', 'everyone', 'school', 'call', 'wait', 'walk', 'start', 'come', 'stay', 'go', 'tell', 'miss', 'use', 'learn', 'daven', 'take', 'ride', 'drive', 'begin', 'meet', 'will', 'can', 'should', 'must'], neg: false, tip: 'Tell what happens then: who does what?' }],
+        caps: true, min: 2, max: 20, model: 'If the bus is late on Monday, we will walk to school.',
+        say: 'Finish Pinchas\'s line so the thought is complete.',
+        how: ['An if line needs a then part.', 'Like this: If it snows, we stay inside.'] },
+      { type: 'edit', q: 'Mendy\'s report has two fragments. Join each to the line before.',
+        t: 'A firefighter showed us the truck. Next to the big ladder. Avraham climbed up high. Because he was brave.',
+        fix: [{ at: 'truck.', to: 'truck', o: ['truck!'], why: 'Take out the period. The fragment joins this sentence.' },
+          { at: 'Next', to: 'next', o: ['NEXT'], why: 'Now it is the middle of one sentence: no capital.' },
+          { at: 'high.', to: 'high', o: ['high?'], why: 'Take out the period. Because he was brave joins this sentence.' },
+          { at: 'Because', to: 'because', o: ['Becuase'], why: 'Now it is the middle of one sentence: no capital.' }],
+        say: 'Find each fragment. Join it to the sentence before it.',
+        how: ['Read each line alone. Who did what?', 'Like this: I ran home. Because it rained. Becomes: I ran home because it rained.'],
+        why: { q: 'Why join "Because he was brave." to the line before?', o: ['Alone it is not a finished thought', 'It is too long', 'It has no capital'], a: 'Alone it is not a finished thought' } }
     ],
     done: 'Next time you write a note, read each line *alone*.'
   });
@@ -130,28 +134,31 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         caps: true, min: 4, max: 20, model: 'Eliyahu rested on the couch after lunch.',
         say: 'Finish the sentence with a where phrase and a when phrase.',
         how: ['Where did he rest?', 'When did he rest?'] },
-      { type: 'sort', bins: ['Prepositional phrase', 'Not one'],
-        cards: [['past the bakery', 0], ['after he ate', 1], ['after the meal', 0], ['he was hungry', 1], ['on the curb', 0]],
-        say: 'Sort the bits from the walk to Bubby\'s.',
-        how: ['Look at the first word and the last word.', 'Does it end with a thing or a time?'],
-        why: { q: 'Why is "after he ate" not one?', o: ['It has a subject and a verb', 'It is too short', 'It tells where'], a: 'It has a subject and a verb' } }
+      { type: 'edit', mode: 'weak', q: 'Eliyahu\'s Shabbos story is vague. Swap each vague word for a phrase that shows it.',
+        t: 'Eliyahu walked there with Abba. They got there then. Bubby waited somewhere.',
+        fix: [{ at: 'there', n: 0, to: 'to Bubby\'s house', o: ['he was', 'very'], hint: 'Think: where did he walk?' },
+          { at: 'then.', to: 'after lunch.', o: ['they were.', 'happy.'], hint: 'Think: when did they get there?' },
+          { at: 'somewhere.', to: 'on the porch.', o: ['she sat.', 'so.'], hint: 'Think: where did Bubby wait?' }],
+        say: 'Tap each vague word. Swap in a phrase.',
+        how: ['A phrase starts with to, after, on, in ...', 'Like this: He sat there. Becomes: He sat on the bench.'],
+        why: { q: 'Why is "on the porch" better than "somewhere"?', o: ['It shows the reader the place', 'It is shorter', 'It has no verb'], a: 'It shows the reader the place' } }
     ],
     done: 'Add one *where* phrase to a sentence in your homework.'
   });
 
   /* "How to do it" for the Show me questions (they had none). Each shows the way, on this lesson's steps, never the answer. */
   HOW('LANG.SENT.L05.01', {
-    '"Under the old bridge near the river." What is it?': 'Read it by itself.\nAsk: who? did what?\nIs the thought finished?',
-    '"Ate the whole challah." What is missing?': 'Find the action word.\nNow ask: who did it?\nIs that part there?',
-    '"If it rains on Sunday." Why is it a fragment?': 'Read it alone.\nCan it stand by itself?\nWhat is missing?' });
+    '"Under the old bridge near the river." What is it?': 'Read it by itself. Ask: who? did what?\nIf one is missing, it is a fragment.\nLike this: "On the shelf by the door." Who? Did what? Neither: a fragment.',
+    '"Ate the whole challah." What is missing?': 'Find the action word: ate.\nAsk: who ate? Is that word there?\nLike this: "Ran to shul." Who ran? Missing: the subject.',
+    '"If it rains on Sunday." Why is it a fragment?': 'Read it alone. Does the thought end?\nIf, when and because lines need a then part.\nLike this: "When the bell rings." What happens then? Not finished.' });
   HOW('LANG.SENT.L05.02', {
-    '"Zeidy has a friend ___ teaches Gemara." Which word fits?': 'Is a friend a person or a thing?\nWhich word is for that?',
-    'Why do we use which, not who, in "the oven, which was hot"?': 'Say it with who, then with which.\nWhich one sounds right? Think why.',
-    '"Tzvi Hirsch dropped the tray ___ held the challos." Which word fits?': 'Is a tray a person or a thing?\nNo commas here. Read each choice in the gap.' });
+    '"Zeidy has a friend ___ teaches Gemara." Which word fits?': 'Is a friend a person or a thing?\nWho is for people. Which and that are for things.\nLike this: "the rebbi who learns with us": a person, so who.',
+    'Why do we use which, not who, in "the oven, which was hot"?': 'Is the oven a person or a thing?\nWho is only for people. Which is for things.\nLike this: "the car, which was red": a thing, so which.',
+    '"Tzvi Hirsch dropped the tray ___ held the challos." Which word fits?': 'Is a tray a person or a thing? A thing: which or that.\nNo commas around it: use that.\nLike this: "the box that held the books".' });
   HOW('LANG.SENT.L05.03', {
-    '"The cat slept under the porch." What does "under the porch" tell?': 'Does it name a place, a time, or a way?\nWhere = a place. When = a time. How = the way.',
-    '"beside the window" — what is it?': 'Look at the first word: beside.\nA few words that start with beside, in, after ...\nIs it a whole sentence?',
-    '"Shimon fixed the clock with a tiny screwdriver." What does "with a tiny screwdriver" tell?': 'Is it a place, a time, or the way he did it?\nWhere = a place. When = a time. How = the way.' });
+    '"The cat slept under the porch." What does "under the porch" tell?': 'Where = a place. When = a time. How = the way.\nAsk the question: where did it sleep?\nLike this: "in the box" answers where: a place.',
+    '"beside the window" — what is it?': 'Look at the first word: beside.\nIt starts with beside and ends with a thing: no who, no action.\nLike this: "under the table" is a phrase, not a sentence.',
+    '"Shimon fixed the clock with a tiny screwdriver." What does "with a tiny screwdriver" tell?': 'Ask: did he fix it where, when, or how?\nWith a tool tells the way he did it.\nLike this: "with a big brush" tells how he painted.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
