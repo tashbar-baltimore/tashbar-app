@@ -14,10 +14,10 @@
 ## Unit-wide variety (A5, A7)
 | | style | setting | hook kind (buttons?) | first Try | Try order | judging | real making |
 |---|---|---|---|---|---|---|---|
-| .06 | workshop | matzah bakery class trip, Chaim's report (before Pesach) | whatswrong (none) | edit | edit, write, dictation | 0 | write, dictation (whole-screen model) |
+| .06 | workshop | matzah bakery class trip, Chaim's report (before Pesach) | puzzle (none) | edit | edit, write, dictation | 0 | write, dictation (whole-screen model) |
 | .07 | case | Chanukah at the Toledanos' | mystery (3) | write | write, findall, organizer | 0 | write, organizer web (whole screen) |
-| .08 | levels | Rabbi Azulay's food drive before Sukkos | wouldyou (none) | organizer web | organizer, write, storymap | 0 | organizer web, write, storymap ladder (whole screen) |
-| .09 | build | Shabbos walk with Saba Mizrahi, old Baltimore | notice (3) | sort | sort, write, storymap | 0 | organizer (learn), write, storymap build (whole screen) |
+| .08 | levels | Rabbi Azulay's food drive before Sukkos | challenge (none) | organizer page | organizer page, write, storymap | 0 | newsletter page, write, storymap ladder (whole screen) |
+| .09 | build | Shabbos walk with Zaidy, old Baltimore | notice (3) | sort | sort, write, organizer compare | 0 | write, compare chart conclusion/proof (whole screen) |
 | .10 | teachback | beehives at a farm before Rosh Hashanah | puzzle (none) | write (headline) | write, findall, organizer page | 0 | write, organizer |
 | .11 | discover | Chesapeake lighthouse visit (Lag BaOmer trip) | notice (3) | organizer chain | organizer, edit, label | 0 | organizer, label |
 | .12 | story | baking challah with Bubby (why dough rises) | riddle (none) | evidence | evidence, write, findall | 1 (Who's right) | write, combine |
@@ -97,3 +97,20 @@ None. (Matzah is finished within 18 minutes; holes keep it flat; Baltimore rowho
 ## Review round 2 and what changed
 Nothing below 3. Fixed: .09 write key 1 takes "yes" (not "homes" alone), trap for "no, / do not last / fall apart"; .07 write key 1 without bare "small" (takes someone small / small child), trap for Saba, Yehuda, Abba, grown-up, adult, tall; .08 check Q2 HOW "Success is about how it ended. Which quote tells the result?"; .08 Try 1 is now an organizer web (Claim: the drive helped families; Proof boxes; extras cans and signs), so .08 has 3 real making screens; the hook kind is wouldyou ("You pick"). Scene cards are now table pictures, one part per line (.06 hook and learn 1, .07 learn 1, .08 hook and learn 1, .09 learn 1, which now uses a Bubby example, so it no longer gives away the sort). .07 Try 2 story has all the facts, no "Clues:" label; Try 3 has the new red herring "Saba's glasses on the table"; check Q3 HOW "Abba says what it is not. Which clue tells what kind of animal it is?". .06 Try 2 how adds "Did you put marks at both ends?". .08 Try 3 "in the first box"; learn 2 principal line "This is the best thing our school did." Hook lines now 10 words or fewer.
 Write check (reviewer's script plus mine): .09 passes "Yes, \"Families still live in them.\"", "Rowhouses work well, families still live in them.", "Rowhouses are homes that are over 100 years old." and the earlier fair set; stops "No, they are old, families still live in them.", "Rowhouses do not last even though families still live in them.", "Rowhouses fall apart after a hundred years.", "Families still live in their homes.", "Families still live in them.", "Neighbors still live in them on summer nights.", "Rowhouses last a long time." (no proof), "the best houses". .07 passes "A young child did it, because of the stool and the small fingerprints.", "Little Ezra ...", "A small child ...", "Someone small ...", "A short person ...", "A kid ..."; stops Saba, Yehuda, Abba and "It was not a child, the stool was for Saba.".
+
+## Round 3 and the bored-boy test (final), and what changed
+**Round 3 (required):** .07 Try 1 write. Key 1 no longer takes bare "little" (only child, kid, young, someone small, small child/boy, little boy/brother, short, Rafi). Traps: Nono, Eliyahu, Abba, Ima, Mommy, mother, Bubby, Zeidy, Savta, father, grandfather, thief, sister, grown-up, adult, tall. Tested (scratchpad/wt3.js): passes "A young child did it, because of the stool and the small fingerprints.", "Eliyahu's little brother ...", "A kid who is not tall ...", "A child, not a grown-up ...", "Someone small ...", "Rafi did it ..."; stops Ima, Bubby, Mommy, Zeidy, "The mother", "My little sister", "A thief", Nono, Moishe. .09 write unchanged results (Yes/No set passes and stops as in round 2).
+**Bored-boy items and fixes:**
+- .06 and .08 hooks looked alike: .08 is now a `challenge` hook with one picture line (cans or forty families); .06 is now a `puzzle` ("Can you spot two changes?"), not "What's wrong?" (G3 used it).
+- Learn 2 "tap 1 of 4" in three lessons: .08 learn 2 is now a cloze (The principal ___); .09 learn 2 is a findall.
+- Learn 1 tables in all four: .07 learn 1 is now a clue-chip picture (wet boots, dripping coat, rain, so it rained). The other tables put the question or claim in the card line and use one-word labels (better on a phone).
+- Organizer web in three lessons: now only .07 (Try 3). .08 Try 1 is a newsletter page (headline + best proof); .09 Try 3 is a compare chart (conclusion next to its proof); .09 learn 2 is a findall.
+- Storymap in .08 and .09: now only .08 (the ladder).
+- Throwaway "why" answers: every wrong reason is now a near-miss, different in each lesson.
+- Help-box openers varied ("Does this card point to Rafi?", "Which facts are about jobs?", "The headline is the claim." ...).
+- Done lines: .08 "The best proof leaves no room for maybe."; .09 "Your conclusion is your idea. The facts must point to it."
+- Names: Saba, Ezra, Yehuda, Shimon replaced by Nono, Rafi, Eliyahu (.07), Pinchas (.08), Zaidy (.09).
+- "Exact words" varied: "word for word", "the author's words", "the text's words".
+- .07 hook buttons: Nono / Big brother Eliyahu / Rafi (no "Little").
+- .09 write question now shows on the left ("Do the rowhouses still last today?").
+- Who's right: tests/lib/obquality.js makes it optional for Round 2 lessons (whos > 1 fails, 0 is fine), so none was added.
