@@ -560,7 +560,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ===== Batch 4 (READ.LIT.L05.35-.39): Ridge Trail chapters 6-10 (texts/C45/C45.B2.06-.10). Plan: docs/lesson-redesign/plans/G4-READ.LIT.md, "Batch 4".
      Built by https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g. Every story line is from its chapter. ===== */
-  var CH6 = ['Fog came in the morning.', 'Everything past about ten steps was a soft, white blank.', 'Avrumi remembered: fog is a cloud that touches the ground.', 'It would lift.'];
+  var CH6 = ['It was morning. Very early morning.', 'He could not see the orange poncho.', 'Everything past about ten steps was a soft, white blank.', 'Avrumi looked at the white air, thinking hard.', 'His notebook said: fog is a cloud that touches the ground.'];
   var CH7 = ['A small gray drone flew over the stone arrow.', 'It hovered above the orange poncho. Then it dipped.', 'Tzvi Hirsch took one step after it. Then he stayed.', 'The boys davened and waited. The rock got warm.', 'Then a brown dog in an orange vest burst out of the bushes.'];
   var CH8 = ['"This is my side of the story."', '"Found. Both boys. Both okay," the ranger said.', '"I think one of them was Reb Akiva."', '"It sounded like his voice, only higher."', '"But nobody saw us leave the trail."'];
   var CH9 = ['Nosson said, "I saw Tzvi Hirsch\'s red cap fly off."', '"I did not see the boys go after it."', 'That night, Carl heard a faint whistle far up the slope.', 'At dawn, a drone spotted the white arrow.'];
@@ -577,20 +577,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Build the word that means "not happy".', how: ['Find the word you know: happy.', 'Which part means not?', 'Like this: un + kind = unkind, not kind.'] } } ],
     play: [
       { type: 'write', story: CH6.join(' '), q: 'What is the "white blank" Avrumi sees? Use the clue after it.',
-        keys: [{ w: ['fog', 'foggy', 'cloud', 'mist', 'misty'], tip: 'Read on: the next lines tell what came in the morning.' }],
+        keys: [{ w: ['fog', 'foggy', 'cloud', 'mist', 'misty'], tip: 'Read on: the lines after "white blank" tell what it is.' }],
         traps: [{ w: ['snow', 'paper', 'wall', 'blanket', 'sheet', 'poncho'], tip: 'Read the lines after "blank". What came in the morning?' }],
         sentence: false, min: 1, max: 15, model: 'The white blank is fog, a cloud on the ground.',
         say: 'Write what the white blank is.', how: ['Find "white blank" in the story.', 'Read on to the next line.', 'Like this: "a huge roar: a train went by." The clue came after.'],
         why: { q: 'Which fix-up did you use?', o: ['Read on', 'Word parts', 'Reread from the start'], a: 'Read on' } },
-      { type: 'edit', story: 'Tzvi Hirsch\'s list of new words from Chapter 6 has three wrong meanings.',
-        t: 'A watch is a clock. Fog is a fire. A slab is a big, flat stone. Signaling is sleeping.',
-        fix: [{ at: 'clock.', to: 'turn.', o: ['song.'], why: 'One sleeps, one listens. A watch is a turn on guard.', hint: 'Read on after "first watch". What does one boy do?' },
-          { at: 'fire.', to: 'cloud.', o: ['road.'], why: 'Fog is a cloud that touches the ground.', hint: 'Find what Avrumi remembered about fog.' },
-          { at: 'sleeping.', to: 'messaging.', o: ['singing.'], why: 'They blew whistles to send a message.', hint: 'What did the boys do with their whistles?' }],
+      { type: 'edit', story: 'Chapter 6 says: "One sleeps, one listens." Tzvi Hirsch took the first watch. "But we keep signaling," he said. "Every few minutes."',
+        t: 'Taking a watch means sleeping. Signaling means hiding. A slab is a big, flat stone.',
+        fix: [{ at: 'sleeping.', to: 'guarding.', o: ['eating.'], why: 'One sleeps, one listens. The one on watch stays up.', hint: 'Read the line before "first watch".' },
+          { at: 'hiding.', to: 'calling.', o: ['running.'], why: 'They blew whistles every few minutes so searchers know.', hint: 'Why blow a whistle every few minutes?' }],
         say: 'Tap each wrong meaning. Pick the right one.', how: ['Read each meaning on the list.', 'Find the word in the chapter lines above.', 'One meaning is already right. Leave it.'],
-        why: { q: 'How did you fix "watch"?', o: ['I read on to "one sleeps, one listens"', 'I split it into word parts', 'I guessed it means a clock'], a: 'I read on to "one sleeps, one listens"' } },
-      { type: 'organizer', shape: 'compare', story: 'Read on: the clue comes after the word (fog: a cloud that touches the ground). Reread: you forgot something from before (what the arrow was made of).', cols: ['Read on', 'Reread'], rows: ['When to use it', 'In Chapter 6'],
-        cards: ['the clue comes after the word', 'the answer was in a part you read', 'what fog is', 'what the boys made the arrow from'], extra: ['skip the hard part'],
+        why: { q: 'How did you fix "watch"?', o: ['I used the line "One sleeps, one listens"', 'I split it into word parts', 'I guessed it means a clock'], a: 'I used the line "One sleeps, one listens"' } },
+      { type: 'organizer', shape: 'compare', story: 'Two fix-ups. One looks ahead in the chapter. One goes back to a part you already read.', cols: ['Read on', 'Reread'], rows: ['When to use it', 'In Chapter 6'],
+        cards: ['the clue comes after the word', 'the answer was in a part you read', 'a white blank: the next lines say fog', 'you forgot what the arrow was made of'], extra: ['skip the hard part'],
         say: 'Fill in when to use each fix-up.', how: ['Is the answer ahead of you or behind you?', 'Ahead: read on. Behind: reread.', 'Like this: forgot a name from page one? Go back.'],
         why: { q: 'Why is "skip the hard part" not a fix-up?', o: ['It leaves you still stuck', 'It is too slow', 'It is only for poems'], a: 'It leaves you still stuck' } } ],
     done: 'Stuck? *Read on*, *reread*, or split it into *word parts*.' });
@@ -599,7 +598,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     why: 'A good summary tells the big events, short and in order.',
     hook: { kind: 'challenge', pic: '🚁', m: CH(7, 'A small gray drone hovers over two waving boys'),
       t: 'Your friend asks, "What happened in Chapter 7?"', q: 'Can you tell it in one breath?',
-      pay: 'Tell the *big events* in order. Leave out the warm rock.' },
+      pay: 'Tell the *big events* in order. Skip the tiny details.' },
     learn: [
       { t: 'A *big event* moves the story. A *small detail* does not.',
         act: { type: 'sort', story: CH7.join(' '), q: 'Big event or small detail?', bins: ['Big event', 'Small detail'],
@@ -610,11 +609,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'timeline', story: 'Put only the big events of Chapter 7 in order.', start: 'The buzzing', end: 'Found!', cards: ['First', 'Then', 'At last'], open: 3,
         events: [['A drone hovers and dips over the poncho.', 0, 'What came out of the fog first?'], ['Tzvi Hirsch almost follows it, but stays.', 1, 'What did he choose after the drone left?'], ['A rescue dog bursts out of the bushes.', 2, 'What ended their wait?']],
         say: 'Put the big events in order.', how: ['Find each event in the chapter.', 'Which came first, next, and last?', 'Like this: woke up, ate, left for school.'],
-        why: { q: 'Why is "the rock got warm" not on the timeline?', o: ['It is a small detail, not a big event', 'It happened at night', 'It is not in the chapter'], a: 'It is a small detail, not a big event' } },
+        why: { q: 'Why is the drone\'s tiny red light not on the timeline?', o: ['It is a small detail, not a big event', 'It happened at night', 'It is not in the chapter'], a: 'It is a small detail, not a big event' } },
       { type: 'combine', story: 'Two big events from Chapter 7. A summary joins them into one sentence.', q: 'Join the two big events.',
-        a: 'A drone saw the boys and their arrow.', b: 'A rescue dog found them soon after.', o: ['and', 'but', 'because'], j: 'and',
-        say: 'Join the two events with the right word.', how: ['Read both events.', 'Does the second add on, or turn against the first?', 'Like this: "We packed, and we left."'],
-        why: { q: 'Why not "because"?', o: ['The drone did not make the dog run there in the story', 'Because is too long', 'Dogs cannot fly'], a: 'The drone did not make the dog run there in the story' } },
+        a: 'A drone flew over the boys and their arrow.', b: 'A rescue dog found them soon after.', o: ['and', 'but', 'or'], j: 'and',
+        say: 'Join the two events with the right word.', how: ['Read both events.', 'Does the second add on, turn against, or give a choice?', 'Like this: "We packed, and we left."'],
+        why: { q: 'Why does "and" fit?', o: ['It adds the next big event', 'It shows a problem', 'It gives a choice'], a: 'It adds the next big event' } },
       { type: 'write', story: CH7.join(' '), q: 'Write a just-right summary of Chapter 7.', start: 'In Chapter 7,',
         keys: [{ w: ['drone', 'helicopter'], tip: 'What flew over the boys?' }, { w: ['dog', 'found', 'rescued', 'rescue', 'saved', 'man', 'ranger'], tip: 'How did the chapter end?' }],
         traps: [{ w: ['rock got warm', 'red light', 'lizard', 'ink'], tip: 'That is a small detail. Keep only the big events.' }],
@@ -634,17 +633,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           why: 'An *I* teller only *guesses* what he did not see.' } } ],
     play: [
       { type: 'edit', story: 'Tzvi Hirsch\'s first draft sounds like someone else is telling it. His notebook should be in first person.', q: 'Make his draft first person.',
-        t: 'He walked down the mountain. His legs were shaky.',
+        t: 'He walked down the mountain. His hand was still shaky.',
         fix: [{ at: 'He', to: 'I', o: ['They'], why: 'Tzvi Hirsch tells his own story: I walked.', hint: 'Who is writing the notebook?' },
-          { at: 'His', to: 'My', o: ['Their'], why: 'They were his own legs: my legs.', hint: 'Whose legs were shaky?' }],
+          { at: 'His', to: 'My', o: ['Their'], why: 'It was his own hand: my hand.', hint: 'Whose hand was shaky?' }],
         say: 'Tap the words that sound like someone else. Fix them.', how: ['Read the draft.', 'Tzvi Hirsch is the one writing.', 'Like this: "She ate lunch" in my diary becomes "I ate lunch."'],
         why: { q: 'Why does a notebook use I?', o: ['The writer tells his own story', 'I is shorter than he', 'Notebooks are always about camp'], a: 'The writer tells his own story' } },
       { type: 'organizer', shape: 'compare', story: CH8.join(' '), cols: ['He can know', 'He cannot know'], rows: ['On the mountain', 'Back with the camp'],
-        cards: ['what the ranger said to him', 'what the ranger was thinking', 'Reb Akiva hugging him at the end', 'how the rangers knew where to look'], extra: ['what every camper dreamed'],
+        cards: ['what the ranger said to him', 'what the ranger was thinking', 'Reb Akiva hugging him at the end', 'what Rabbi Weiss told the camp that night'], extra: ['what every camper dreamed'],
         say: 'Sort what Tzvi Hirsch can and cannot know.', how: ['Was he there? Did he see or hear it himself?', 'Yes: he can know. No: he cannot.', 'Like this: you know your own lunch, not your friend\'s.'],
-        why: { q: 'Why can\'t he know how the rangers knew?', o: ['He was not at camp to see it', 'He was asleep', 'The ranger would not tell'], a: 'He was not at camp to see it' } },
+        why: { q: 'Why can\'t he know what Rabbi Weiss told the camp?', o: ['He was not at camp to hear it', 'He was asleep', 'The ranger would not tell'], a: 'He was not at camp to hear it' } },
       { type: 'combine', story: 'Tzvi Hirsch heard the radio. He could not see who was talking.', q: 'Join what he knows and what he only guesses.',
-        a: 'Tzvi Hirsch heard a voice on the radio.', b: 'He could only guess it was Reb Akiva.', o: ['but', 'so', 'because'], j: 'but',
+        a: 'Tzvi Hirsch heard a voice on the radio.', b: 'He could only guess it was Reb Akiva.', o: ['but', 'or', 'until'], j: 'but',
         say: 'Join the two sentences with the right word.', how: ['The first part is what he heard.', 'The second part is a guess.', 'Like this: "I heard a car, but I did not see it."'],
         why: { q: 'Why does "but" fit?', o: ['Hearing a voice is not seeing who it is', 'The radio was broken', 'Reb Akiva was there'], a: 'Hearing a voice is not seeing who it is' } } ],
     done: 'An *I* teller knows what he saw, heard and felt. The rest he can only *guess*.' });
@@ -655,54 +654,56 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       t: 'Nosson says, "I saw Tzvi Hirsch\'s red cap fly off."', q: 'What did Nosson see? What didn\'t he?',
       pay: 'He saw the *cap*, not the boys. A *firsthand* account tells what you saw.' },
     learn: [
-      { t: '*Firsthand*: the teller was there. *Secondhand*: he heard about it.', m: { type: 'scene', e: '👀 👂', t: 'Nosson: "I saw the cap."  ·  Shmuly\'s article: "Campers say..."' } },
+      { t: '*Firsthand*: the teller was there. *Secondhand*: he heard about it.', m: { type: 'scene', e: '👀 👂', t: 'Nosson: "I saw the cap."  ·  Shmuly heard the story at breakfast.' } },
       { t: 'A firsthand teller also says what he did *not* see.',
         act: { type: 'dictation', hear: 'I did not see the boys go after it.', w: ['I did not see', 'the boys', 'go after it.'], extra: ['I saw', 'the cap'],
           say: 'Listen. Build what Nosson says next.', how: ['Listen to the whole line.', 'Build it in scoops.', 'Pick exactly what Nosson said.'] } } ],
     play: [
-      { type: 'timeline', story: 'Three people were there and saw or heard something. Put their moments in order.', start: 'Monday storm', end: 'Tuesday dawn', cards: ['In the storm', 'That night', 'At dawn'], open: 3,
-        events: [['Nosson sees the red cap fly off.', 0, 'When did the cap blow away?'], ['Carl hears a faint whistle up the slope.', 1, 'When was it too dark to climb?'], ['A drone spots the white arrow.', 2, 'When did the drone fly?']],
-        say: 'Put what each person saw or heard in order.', how: ['Find each event in the chapter.', 'Storm, night, or dawn?', 'Like this: "at sunrise" goes with dawn.'],
-        why: { q: 'Why is Carl\'s whistle firsthand?', o: ['He heard it himself', 'He read it in the paper', 'Nosson told him'], a: 'He heard it himself' } },
-      { type: 'sort', story: 'Two tellers in Chapter 9: Nosson and Carl were there. Shmuly wrote the camp newspaper, and he slept through it all.', q: 'Firsthand or secondhand?', bins: ['Firsthand', 'Secondhand'],
-        cards: [['Nosson: "I saw the red cap fly off."', 0], ['Carl: "Somebody\'s blowing a whistle."', 0], ['Shmuly: "They wandered for miles."', 1], ['Shmuly: "Campers say they were brave."', 1]],
-        say: 'Sort each line: firsthand or secondhand.', how: ['Was the teller there?', 'Look for clue words like "campers say".', 'Like this: "My cousin told me" is secondhand.'],
-        why: { q: 'Why is "Campers say" a secondhand clue?', o: ['Shmuly passes on what others told him', 'Campers always tell the truth', 'It has the word say'], a: 'Shmuly passes on what others told him' } },
-      { type: 'edit', story: 'Shmuly\'s article got two facts wrong. Fix them with what Nosson and the boys saw firsthand.', q: 'Fix Shmuly\'s two wrong words.',
-        t: 'The boys walked all night. Nosson saw the boys fall.',
-        fix: [{ at: 'walked', to: 'stayed', o: ['ran'], why: 'The boys stayed in one spot all night.', hint: 'Did the boys move, or stay put?' },
-          { at: 'boys', n: 1, to: 'cap', o: ['dog'], why: 'Nosson saw only the cap, not the boys.', hint: 'What did Nosson really see?' }],
-        say: 'Tap each wrong word. Pick the right one.', how: ['Read what Nosson really said.', 'Read what the boys did all night.', 'A secondhand writer can get facts wrong.'] } ],
+      { type: 'write', story: 'Nosson said, "I saw Tzvi Hirsch\'s red cap fly off. The wind took it. It went over the edge, on the left side of the trail. I did not see the boys go after it."', q: 'Write one thing Nosson saw himself.',
+        keys: [{ w: ['cap', 'hat', 'wind', 'edge', 'west', 'left'], tip: 'What did Nosson say "I saw"?' }],
+        traps: [{ w: ['boys go', 'boys went', 'boys fall', 'wandered', 'the boys ran'], tip: 'Nosson says he did NOT see that. What did he see?' }],
+        sentence: false, min: 3, max: 15, model: 'Nosson saw the red cap fly over the edge.',
+        say: 'Write what Nosson saw with his own eyes.', how: ['Find the words "I saw".', 'What did Nosson see? What did he not see?', 'Like this: "I saw the ball, not who kicked it."'] },
+      { type: 'edit', story: 'Three tellers in Chapter 9. Nosson and Carl were on the mountain. Shmuly slept through the night and heard the story at breakfast.', q: 'Two of these labels are wrong.',
+        t: 'Nosson: firsthand. Carl: secondhand. Shmuly: firsthand.',
+        fix: [{ at: 'secondhand.', to: 'firsthand.', o: ['made up.'], why: 'Carl heard the whistle himself.', hint: 'Did Carl hear it himself?' },
+          { at: 'firsthand.', n: 1, to: 'secondhand.', o: ['made up.'], why: 'Shmuly was asleep. He heard it from others.', hint: 'Where was Shmuly that night?' }],
+        say: 'Fix the two wrong labels.', how: ['Was each teller there?', 'There: firsthand. Heard it from others: secondhand.', 'One label is already right. Leave it.'],
+        why: { q: 'Why is Shmuly\'s account secondhand?', o: ['He heard it from others at breakfast', 'It is in a newspaper', 'He wrote it on Wednesday'], a: 'He heard it from others at breakfast' } },
+      { type: 'combine', story: 'Nosson told Reb Akiva what he saw: the cap went over the edge, on the west side. That evening, the rangers searched the steep west slope.', q: 'Join what Nosson saw and what the rangers did.',
+        a: 'Nosson saw the cap fly over the west edge.', b: 'The rangers searched the west slope.', o: ['so', 'but', 'or'], j: 'so',
+        say: 'Join the two sentences with the right word.', how: ['The first part is what Nosson saw.', 'The second part is what the rangers did next.', 'Like this: "I saw smoke, so I called for help."'],
+        why: { q: 'Why did Nosson\'s account help?', o: ['He saw it himself, so it was true', 'It was in the newspaper', 'He guessed where they went'], a: 'He saw it himself, so it was true' } } ],
     done: '*Firsthand*: he was there. *Secondhand*: he heard it, and it can get *mixed up*.' });
 
   L('READ.LIT.L05.39', { style: 'story', band: 'E45', pic: '🔥', today: 'Compare two accounts of one event',
     why: 'Two accounts side by side make the truth clearer.',
-    hook: { kind: 'compare', pic: '🔥', m: CH(10, 'Campers sit around a campfire at night'),
-      t: 'The newspaper says the boys wandered for miles. Tzvi Hirsch says they stayed in one spot.', q: 'Who would know better?', o: ['The newspaper', 'Tzvi Hirsch'],
+    hook: { kind: 'predict', pic: '🔥', m: CH(10, 'Campers sit around a campfire at night'),
+      t: 'The newspaper says the boys wandered for miles. Tzvi Hirsch says they stayed in one spot.', q: 'Who would know better?', o: ['the newspaper', 'Tzvi Hirsch'],
       pay: '*Tzvi Hirsch.* He was there.' },
     learn: [
       { t: 'Compare accounts: what both say, and what only *one* tells.', m: { type: 'scene', e: '🗣️ 🗣️', t: 'Both friends: "It rained."   Only Ari: "I got soaked."' } },
       { t: 'Was the teller *there*? Tzvi Hirsch explains the mix-up.',
-        act: { type: 'dictation', hear: 'He wasn\'t there. So it got mixed up.', w: ['He wasn\'t there.', 'So it got mixed up.'], extra: ['He was there.'],
-          say: 'Listen. Build what Tzvi Hirsch says about the newspaper.', how: ['Listen to both sentences.', 'Who was not there?', 'Pick exactly what he said.'] } } ],
+        act: { type: 'dictation', hear: 'But I was there. And I want to tell it right.', w: ['But I was there.', 'And I want to tell it right.'], extra: ['But he was there.'],
+          say: 'Listen. Build what Tzvi Hirsch says at the campfire.', how: ['Listen to both sentences.', 'Who was there?', 'Pick exactly what he said.'] } } ],
     play: [
-      { type: 'organizer', shape: 'compare', story: 'Newspaper: "They wandered for miles all night. Searchers found them at dawn." / Tzvi Hirsch: "We didn\'t wander for miles. Running after my cap was my mistake. We stayed in one spot until they found us."', cols: ['Only the newspaper', 'Both', 'Only Tzvi Hirsch'], rows: ['What it tells'],
+      { type: 'organizer', shape: 'compare', story: 'Newspaper: "They wandered for miles through the woods all night. On Tuesday morning, a drone found them." / Tzvi Hirsch: "We didn\'t wander for miles. We stayed in one spot. That\'s why they found us." He says running after his cap was his mistake.', cols: ['Only the newspaper', 'Both', 'Only Tzvi Hirsch'], rows: ['What it tells'],
         cards: ['they wandered for miles', 'the boys were found', 'running after the cap was his mistake'], extra: ['the rugelach came Friday'],
         say: 'Put each fact under the account that tells it.', how: ['Look in the newspaper line, then in Tzvi Hirsch\'s words.', 'In both? Put it in the middle.', 'Like this: two friends both say it rained; only one says he got wet.'],
         why: { q: 'Why does only Tzvi Hirsch tell about his mistake?', o: ['Only he knows what he did and felt', 'The newspaper was too short', 'It happened on Friday'], a: 'Only he knows what he did and felt' } },
       { type: 'evidence', p: ['"But he left something out," Avrumi said.', '"He was scared, and he said so."', '"He stopped himself twice."', '"And the poncho was his idea. Not mine."'], a: [1, 2, 3],
         story: 'Avrumi tells a second account at the campfire. He adds things Tzvi Hirsch left out about himself.', q: 'Tap every line that adds something Tzvi Hirsch left out.', look: 'what Tzvi Hirsch left out',
-        say: 'Tap every line that adds something new.', how: ['Read each line Avrumi says.', 'Does it tell something about Tzvi Hirsch?', 'The first line only says more is coming.'],
+        say: 'Tap every line that adds something new.', how: ['Read each line Avrumi says.', 'Does it tell something new about Tzvi Hirsch?', 'Like this: a second teller adds what the first left out.'],
         why: { q: 'Why might Tzvi Hirsch have left those out?', o: ['People often skip the good things they did', 'He was asleep at the time', 'Avrumi made them up'], a: 'People often skip the good things they did' } },
-      { type: 'combine', story: 'The newspaper and Tzvi Hirsch tell one night two ways. Why?', q: 'Join the two reasons each one wrote.',
-        a: 'Shmuly wrote to make an exciting story.', b: 'Tzvi Hirsch told what really happened to him.', o: ['but', 'so', 'because'], j: 'but',
-        say: 'Join the two reasons with the right word.', how: ['Read why each one wrote.', 'Are the reasons the same or different?', 'Like this: "Ari ran to win, but Dov ran for fun."'],
-        why: { q: 'Why do the two accounts sound so different?', o: ['Each one wrote for a different reason', 'They wrote on different days', 'One used more words'], a: 'Each one wrote for a different reason' } } ],
+      { type: 'combine', story: 'Tzvi Hirsch says: "It\'s not Shmuly\'s fault. He wasn\'t there. He heard it from other people at breakfast."', q: 'Join the two tellers to show why they differ.',
+        a: 'Tzvi Hirsch was on the mountain all night.', b: 'Shmuly only heard about it at breakfast.', o: ['but', 'so', 'because'], j: 'but',
+        say: 'Join the two sentences with the right word.', how: ['Read where each teller was.', 'Are they the same, or different?', 'Like this: "Ari saw the game, but Dov only heard the score."'],
+        why: { q: 'Why do the two accounts sound so different?', o: ['One teller was there; one only heard about it', 'They wrote on different days', 'One used more words'], a: 'One teller was there; one only heard about it' } } ],
     done: 'Compare: what *both* tell, what only *one* tells, and *why* each wrote.' });
 
   /* Batch 4: the Ridge Trail check questions (src/CoreDataC45H32.html, src/CoreDataC45H33.html), each on its own cold passage. */
   HOW('READ.LIT.L05.35', {
-    'You do not know the word "cairns". Where does the card give its meaning?': 'Find the word cairns.\nRead the sentence before it, then the one after.\nLike this: "We saw a heron. A heron is a tall bird." Where is the meaning?',
+    'You do not know the word "cairns". Where does the card give its meaning?': 'Find the word cairns.\nRead the sentence before it, then the one after.\nWhich one tells what a cairn is?',
     'Split "unmarked" into word parts: un + mark + ed. What does un- mean?': 'Think of other words that start with un-.\nWhat does un- do to happy, kind, safe?\nLike this: unlock, untie. What happens to lock and tie?',
     'At the last line, you forget what a cairn is made of. Which fix-up finds it again?': 'Is the part you forgot ahead of you or behind you?\nYou are at the last line.\nLike this: you forgot a name from page one. Where do you look?' });
   HOW('READ.LIT.L05.36', {
@@ -716,11 +717,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('READ.LIT.L05.38', {
     'Mendy\'s letter is a...': 'Was Mendy at the rope pull himself?\nLook for I and what he felt.\nLike this: "My hands hurt" is told by someone who was there.',
     'Shmuly\'s article is a...': 'Where was Shmuly that day?\nRead the line under his name.\nLike this: a reporter at home hears the news from others.',
-    'Shmuly was not there. Which words show he is passing on what others told him?': 'Look for words that say who told him.\nA secondhand teller passes on what others said.\nLike this: "My cousin says the lake froze."' });
+    'Shmuly was not there. Which words show he is passing on what others told him?': 'A secondhand teller passes on what others said.\nLook for the words that show it came from other people.\nLike this: "I heard from a friend that the lake froze."' });
   HOW('READ.LIT.L05.39', {
     'That the box came on Friday is something...': 'Find the day in the note.\nThen find the day in the letter.\nLike this: two friends both say "Tuesday." Do they match?',
     'How many rugelach Dovid ate is something...': 'Look for a number in each account.\nIs it in one, both, or none?\nLike this: only one friend tells how many cookies he ate.',
-    'Read both accounts. The biggest reason they sound so different is...': 'Read the first line of each account.\nWho is each one writing to, and why?\nLike this: a thank-you note sounds different from a letter to Abba.' });
+    'Read both accounts. The biggest reason they sound so different is...': 'Read the first line of each account.\nWho is each one for?\nLike this: a thank-you note sounds different from a letter to Abba.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
