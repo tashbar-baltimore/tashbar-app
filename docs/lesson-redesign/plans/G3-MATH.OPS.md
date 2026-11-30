@@ -259,3 +259,10 @@ Every lesson pulls an earlier skill: Gr 2 arrays and skip counting (.04), .04's 
 
 ## Fresh plan reviewer
 Round 1 (2026-11-30): 18 required fixes and the should list; all applied in this version (see the coordinator's list). Round 2 only if needed (A9).
+
+## Batch 1 as built (2026-11-30, session_01BjtXCTnczHguxY6C2dGRdj, taking over the row; master prompt 4.3)
+The unit file `src/U_G3_MATH_OPS.html` wins where the tables above differ. Changes from the plan, and why:
+- **4.3 rules:** sentences 8 words or fewer; no move card except .06's 9s finger trick (the move IS the skill; songrepeat); opening pictures: .05 `challah-on-shabbos-tray`, .06 `ner-israel-beis-medrash`, .04 ordered (QUEUE.md G3-MATH.OPS-1); in math "write" is not making, so .06 has no write screen: Try 3 is a bar model (8 rows of 6 shtenders).
+- **Review round 1 (fresh strict agent):** every key right; three 2s for wrong help steps. Fixed: the check questions' help steps follow each lesson's own methods, easy facts (0, 1, 10, 2) first (`ORDERS` per lesson; "0 × 10" no longer says "put a 0 on the end of 0"); nothing cut off (.04's ten frame and .06's hop chips); the 8s chain shows bare numbers (it printed the answers); the .06 write screen refused fair methods (removed). Bored-boy test: learn cards no longer all open "Times N:", tiles no longer end "So ___ has", the match is not "a rabbi writes facts" twice, 80¢ (70¢ was a Grade 2 lesson's).
+- **Review round 2 (a new fresh agent):** every key right; scores 3-5. Fixed: .04 learn 1 is base-ten blocks, 2 × 10 = 2 tens (the ten frame overlapped on a phone); .06 learn 1 is a fill-in, 9 × 4 = 40 − ___ (the hop's chips sat under the Check bar); a help line that gave away 30; the area screens ask about cups and benches, not "area"; every Try it reading panel holds the story.
+- **Scores of 3 left** (ship rule: listed, no hold): method, thinking, mistakes, variety, visuals, simple and fun in places; the storymap in .05 works as a fill-in table; .05 and .06 share the kinds area, chain and bar model.
