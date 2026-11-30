@@ -226,10 +226,9 @@ return {
    if ((m = q.match(/(\d+)\/(\d+)\s*[☐□]\s*(\d+)\/(\d+)/))){
      var a = +m[1], b = +m[2], c = +m[3], d = +m[4];
      if (b === d) return J(['The bottoms are the same: ' + b + '. So compare the tops: ' + a + ' and ' + c + '.', 'The bigger top is the bigger fraction. If the tops match, they are equal.', 'The open mouth of the sign faces the bigger one. Now tap the sign.']);
-     var L = b * d / gcd(b, d), x = L / b, y = L / d;
-     return J(['Give both the same bottom: ' + L + '.',
-       a + '/' + b + ' = ' + (a * x) + '/' + L + '  (top and bottom × ' + x + ').  ' + c + '/' + d + ' = ' + (c * y) + '/' + L + '  (top and bottom × ' + y + ').',
-       'Compare the tops: ' + (a * x) + ' and ' + (c * y) + '. If they match, the fractions are equal.',
+     return J(['Give both fractions the same bottom. No easy match? Multiply the two bottoms.',
+       'Times each top by the same number you used on its bottom.',
+       'Compare the new tops. If they match, the fractions are equal.',
        'The open mouth of the sign faces the bigger one. Now tap the sign.']); }
    if ((m = q.match(/equal to (\d+)\/(\d+)/))){ var t = m[1], bt = m[2];
      return J(['An equal fraction has the top and bottom of ' + t + '/' + bt + ' both multiplied by the SAME number.',
