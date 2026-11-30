@@ -30,6 +30,7 @@
    scene3d   {type:'scene3d', model:'box', l:4, w:3, h:2, task:'faces'|'unfold', glow:'front'}
              {type:'scene3d', model:'volume', l:4, w:3, v:24, task:'make'}   {type:'scene3d', model:'blocks', n:243, start:{h:0,t:0,o:14}, brk:true}
              {type:'scene3d', model:'cube'|'pyramid'|'cylinder'|'cone'|'sphere', task:'faces'|'vertices'|'unfold'|'explore', parts:{apex:'The *point* is at the top.'}}   (part 2, line 4b)
+             {type:'scene3d', model:'earth'|'seed', task:'explore'|'layers', parts:{crust:'The *crust* is the thin outside.'}}   (see inside, line 4b: cut it open, tap the layers outside to inside)
              the concept comes alive in 3D (KIT-WISHLIST line 4): he turns and zooms a real-looking model and works with it. Details at T.scene3d below.
    write     {type:'write', q:'Write a headline for this paragraph.', p:['Seeds need water.','Then they sprout.'], keys:[['seed','seeds'],{w:['grow','sprout'], tip:'Tell what the seeds do.'}], min:3, max:10, model:'Seeds sprout when they get water.'}
              he WRITES a short answer (a sentence, a headline, a caption) in a big box. Check looks for each key idea (any one word of each key; need: how
@@ -43,7 +44,9 @@
              key is found he still compares his own with one good way and taps "Mine says it all" (offered only for the exact words that found every part and
              hit no trap; the box locks until he taps "Let me fix mine") or "Let me fix mine"; a 4th try that still misses shows his words and one good way. traps:[{w:[...], tip}] name wrong
              ideas (soft:true for a small detail: a note, not a try; a GIST or summary also catches "I think", "boring"). With a starter, min and max count his own words. A phrase key may skip one word ("from a tall tree"). With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
-             (-s, -ed, -ing) still count; numbers must be exact. After a right answer the model shows as "Another good way". The model must pass its own
+             (-s, -ed, -ing) still count; numbers must be exact. order:[0, 1, 2] (key numbers) asks for those keys in that order, sentence by sentence
+             (a retell: start, middle, end, lesson); a lesson word in the middle does not count; out of order gives orderTip (or "tell the parts in order")
+             as a try, and the last key not at the end gives its own tip. After a right answer the model shows as "Another good way". The model must pass its own
              check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
    organizer {type:'organizer', shape:'chain', cards:['The heater broke.','The shul got cold.','The men wore coats.'], show:[0], extra:['It was Purim.']}
              a reading organizer that LOOKS like its idea (KIT-WISHLIST 3): shape chain (cause, effect, effect with arrows; join:'so'),
@@ -82,6 +85,16 @@
              The digital time shows only in "Do it with me" and after he finishes. Misses teach (which hand, swapped hands, the next-hour mistake).
    coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
              fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
+   lines     {type:'lines', t:'Bubby lets me braid the challah.', cols:19, rows:3, indent:true}   (KIT-WISHLIST line 18)
+             he copies the sentence onto three-line writing paper, word by word: he taps Indent (only at the start), Finger space and New line himself; a word that will
+             not fit is drawn cut at the edge (br- / aid; with no room at all it starts the next line). The data must leave 3 spaces at each line end, so a
+             missed New line always shows a split word. Check finds the first problem (indent, finger space, split word, a new line too soon).
+   polygon   {type:'polygon', want:'pentagon'|'square'|..., cols:6, rows:5}   (KIT-WISHLIST 16)
+             he draws the shape by tapping dots for its corners, closes it on his first dot, Check counts the real sides and corners. Details at T.polygon below.
+   numberline {type:'numberline', from:0, to:1, step:'1/4', pts:['3/4'], cut:true, then:'compare'|'round', names, show}   (KIT-WISHLIST line 21)
+             he PUTS fractions, decimals or whole numbers on a number line: picks a point, taps or drags it onto its mark (or ◀ ▶), Check.
+             cut:true: he first cuts each whole into equal parts. then: compare two points (<, >, =) or round one to the nearer end.
+             m:{type:'numberline', ...} draws the line with its points, as a picture. Details at T.numberline below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -598,6 +611,7 @@
   function s3Dims(d, f) { return f === 'top' || f === 'bottom' ? [d.l, d.w] : f === 'front' || f === 'back' ? [d.l, d.h] : [d.w, d.h]; }
   function s3Size(d) { var vw = Math.min(W.innerWidth || 800, 1400), vh = W.innerHeight || 800, w = Math.round(Math.max(260, Math.min(vw - 56, 560)));
     var room = vw < 600 ? (d && d.model === 'blocks' ? 560 : d && d.model === 'volume' ? 520 : 470) : (d && d.model === 'blocks' ? 520 : d && d.model === 'volume' ? 450 : 400);   /* what the screen needs above and under the stage */
+    if (s3IsIn(d)) return { w: w, h: Math.round(Math.max(262, Math.min(w * 0.92, vw < 600 ? 310 : 350, vh - room))) };   /* see inside: a little taller, so its thinnest inner layer stays 44 px */
     return { w: w, h: Math.round(Math.max(d && (d.model === 'box' || s3IsSol(d)) ? 262 : 200, Math.min(w * 0.82, vw < 600 ? 300 : 340, vh - room))) }; }   /* the box keeps its faces 44 px even on a short phone (nothing sits under it) */
   function s3U(d) { var z = s3Size(d), m = Math.min(z.w, z.h);
     if (d.model === 'box') { if (d.task === 'unfold') return Math.floor(Math.min((z.w - 120) / (d.l + 2 * d.h), z.h * 0.92 / (2 * d.w + 2 * d.h)));
@@ -621,7 +635,7 @@
     var at = 'data-obk="turn" data-k="' + k + '"'; return W.TLK && W.TLK.tool ? W.TLK.tool(ic, ARL[k], at) : '<button type="button" class="obk-btn s3-tool" aria-label="' + ARL[k] + '" ' + at + '>' + ic + '</button>'; }
   /* zoom (part 2): the + and − tools, a pinch or the mouse wheel; clamped (a model he taps never gets smaller than it starts, so its parts stay 44 px) */
   var S3_ZI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/>';
-  function s3ZLo(d) { return d.model === 'box' || s3IsSol(d) ? 1 : 0.7; }
+  function s3ZLo(d) { return d.model === 'box' || s3IsSol(d) || s3IsIn(d) ? 1 : 0.7; }
   function s3ZClamp(d, z) { return Math.round(Math.max(s3ZLo(d), Math.min(1.8, z)) * 100) / 100; }
   function s3Zm(s) { var z = s.zoom || 1; return 'scale3d(' + z + ',' + z + ',' + z + ')'; }
   function s3ZTool(d, s, k) { var ic = S3_ZI + (k === 'in' ? '<path d="M10.5 7.5v6"/>' : '') + '</svg>', z = s.zoom || 1, off = k === 'in' ? z >= 1.8 : z <= s3ZLo(d);
@@ -629,7 +643,7 @@
     return W.TLK && W.TLK.tool ? W.TLK.tool(ic, lab, at) : '<button type="button" class="obk-btn s3-tool" aria-label="' + lab + '" ' + at + '>' + ic + '</button>'; }
   function s3Stage(d, s, inner, label, c, acts, guide) { var z = s3Size(d), fk = s.fitK || 1;
     return '<div class="s3" style="--u:' + s3U(d) + 'px"><div class="s3-stage" data-s3-stage data-h="' + z.h + '" style="width:' + z.w + 'px;height:' + Math.round(z.h * fk) + 'px" role="group" aria-label="' + E(label) + '. Turn it with the arrows, or drag it. Zoom with plus and minus.">' +
-      '<div class="s3-fit" style="transform:scale(' + fk + ')"><div class="s3-zoom"' + s3Tf(s, 'zoom', s3Zm(s)) + '><div class="s3-cam"' + s3Tf(s, 'cam', s3Cam(s)) + '>' + inner + '</div></div></div>' +
+      '<div class="s3-fit" style="transform:scale(' + fk + ')"><div class="s3-zoom"' + s3Tf(s, 'zoom', s3Zm(s)) + '><div class="s3-cam"' + s3Tf(s, 'cam', s3Cam(s)) + '>' + (s3IsIn(d) ? '' : inner) + '</div>' + (s3IsIn(d) ? inner : '') + '</div></div>' +   /* see inside: one flat drawing, turned by redrawing it */
       ['l', 'u', 'd', 'r'].map(function (k) { return '<span class="s3-turn s3-t' + k + '">' + s3Tool(k) + '</span>'; }).join('') +
       ['in', 'out'].map(function (k) { return '<span class="s3-turn s3-z' + k + '">' + s3ZTool(d, s, k) + '</span>'; }).join('') + (acts || '') + '</div>' +
       '<p class="obk-note s3-note" aria-live="polite">' + (s.note ? OBKkeys(s.note) : guide ? OBKkeys(guide) : '&nbsp;') + '</p></div>'; }
@@ -887,11 +901,189 @@
       if (S(t).replace(/\*/g, '').split(/(?<=[.!?])\s+/).some(function (x) { return s3Words(x) > 10; })) return 'parts.' + p + ': every sentence 10 words or fewer';
       if (/\bbites?\b/i.test(t)) return 'parts.' + p + ' must not use the word bite'; }
     return ''; }
+  /* ---------- scene3d, see inside (KIT-WISHLIST line 4b, 2026-11-30): a real thing cut open, its layers from the outside in ----------
+     What the 3D shows that a flat picture cannot: the layers are shells INSIDE a solid thing, all the way round. He turns the whole thing
+     (arrows, drag) and zooms it, taps "Cut it open", a wedge (the Earth) or the front half (the seed) comes away, and he taps the layers.
+     model 'earth': crust, mantle, outer core, inner core, at their real thickness (S3_IN.earth.r, from the km in S3_IN.earth.km); only the crust
+                    is drawn thicker than real (35 km of 6,371 would be thinner than a line), and still the thinnest by far.
+     model 'seed':  a bean seed cut in half between its two seed leaves: seed coat, food store (the seed leaves), baby plant (tiny root and leaves).
+       task 'explore' with parts:{crust:'...', mantle:'...', outer:'...', inner:'...'} (seed: coat, food, plant): he taps a layer; it lights up,
+                      its line shows under the model (the one place to read) and is read aloud. Done when every listed part was tapped.
+       task 'layers'  (parts optional: each line shows as its layer is found): tap the layers in order from the outside in. A deeper layer tapped
+                      too soon is a miss that teaches ("Look: the mantle is under the crust. Start at the outside.").
+     The outside layer is the whole outer surface (we live on the crust), so it is easy to tap although it is thin. The picture is computed from
+     the turn every frame (one flat drawing, no CSS 3D faces), so the cut faces, the outside and the wedge always cover each other correctly. */
+  var S3_IN = {
+    earth: { nm: 'Earth', E: [1, 1, 1], cut: [0, 90], go: [Math.SQRT1_2, 0, Math.SQRT1_2], order: ['crust', 'mantle', 'outer', 'inner'], rx: -18, ry: -35, unit: 'layer',
+      pname: { crust: 'crust', mantle: 'mantle', outer: 'outer core', inner: 'inner core' },
+      km: { crust: [0, 35], mantle: [35, 2890], outer: [2890, 5150], inner: [5150, 6371] },   /* depth from the surface, km (the crust is 5 to 70 km) */
+      r: { crust: [0.97, 1], mantle: [0.546, 0.97], outer: [0.192, 0.546], inner: [0, 0.192] },   /* as drawn: part of the radius, from the km above (the crust drawn at 3%) */
+      fill: { crust: '#8E6E52', mantle: '#D8793F', outer: '#EFA941', inner: '#F7DC86' } },
+    seed: { nm: 'seed', E: [1, 0.66, 0.42], cut: [-90, 90], go: [0, 0, 1], order: ['coat', 'food', 'plant'], rx: -28, ry: -26, unit: 'part',
+      pname: { coat: 'seed coat', food: 'food store', plant: 'baby plant' },
+      r: { coat: [0.92, 1], food: [0, 0.92] },
+      fill: { coat: '#B4925A', food: '#F2E7C4', plant: '#B3C46F' } } };
+  /* the baby plant on the open half (x right, y down, in radii; M, C and L as in an SVG path): its tiny root points to the edge at the seed's scar
+     (where it will push out), its two first leaves lie folded on the food store. [path, fill, edge, vein] */
+  var S3_PLANT = [['M', 0.03, -0.575, 'C', 0.08, -0.625, 0.18, -0.587, 0.236, -0.481, 'L', 0.286, -0.394, 'L', 0.211, -0.363, 'C', 0.149, -0.463, 0.086, -0.519, 0.03, -0.575, 'Z'],
+    ['M', 0.261, -0.406, 'C', 0.343, -0.488, 0.493, -0.444, 0.561, -0.325, 'C', 0.468, -0.287, 0.33, -0.312, 0.261, -0.406, 'Z'],
+    ['M', 0.243, -0.394, 'C', 0.299, -0.294, 0.405, -0.194, 0.511, -0.125, 'C', 0.524, -0.244, 0.386, -0.356, 0.243, -0.394, 'Z']];
+  var S3_PLANT_LOOK = [['#EEEBC6', '#A39A5E'], ['#A8C36A', '#6E8E3A'], ['#A0BD62', '#6E8E3A']], S3_VEIN = [[0.28, -0.4, 0.543, -0.331], [0.261, -0.388, 0.499, -0.15]];
+    /* the land, in longitude and latitude (rough, calm outlines: enough to see the Earth turn) */
+  var S3_LAND = [
+    [[-165, 65], [-140, 70], [-110, 72], [-85, 70], [-75, 62], [-60, 55], [-55, 48], [-70, 43], [-76, 35], [-81, 27], [-82, 30], [-90, 29], [-97, 26], [-97, 20], [-90, 16], [-83, 10], [-78, 8], [-85, 14], [-95, 16], [-105, 20], [-112, 30], [-118, 34], [-124, 40], [-124, 48], [-132, 55], [-150, 60], [-165, 60]],
+    [[-78, 8], [-72, 12], [-62, 10], [-50, 0], [-35, -6], [-38, -13], [-40, -22], [-48, -28], [-58, -38], [-65, -42], [-68, -52], [-74, -50], [-73, -40], [-71, -30], [-70, -18], [-76, -12], [-81, -5], [-80, 0]],
+    [[-17, 15], [-16, 22], [-10, 30], [-5, 36], [10, 37], [20, 32], [32, 31], [34, 28], [43, 12], [51, 12], [42, 0], [40, -10], [40, -16], [35, -24], [32, -29], [20, -35], [17, -29], [12, -17], [13, -6], [9, 4], [5, 6], [-8, 4], [-14, 10]],
+    [[-10, 36], [-9, 43], [-2, 44], [-5, 48], [5, 53], [10, 58], [5, 62], [15, 69], [30, 70], [45, 68], [60, 70], [80, 73], [100, 77], [120, 73], [140, 72], [160, 70], [178, 67], [175, 62], [160, 58], [155, 50], [140, 45], [130, 42], [122, 40], [122, 31], [118, 24], [109, 20], [106, 10], [100, 13], [98, 8], [100, 4], [103, 2], [97, 17], [92, 22], [88, 22], [80, 15], [77, 8], [72, 20], [67, 25], [57, 25], [56, 27], [50, 30], [48, 29], [55, 22], [52, 16], [44, 13], [39, 22], [34, 28], [32, 31], [36, 36], [27, 37], [26, 40], [23, 38], [20, 40], [15, 40], [12, 44], [10, 44], [3, 43], [-1, 37], [-6, 36]],
+    [[114, -22], [122, -18], [130, -12], [137, -12], [141, -11], [145, -15], [150, -23], [153, -28], [150, -37], [144, -38], [138, -35], [132, -32], [124, -34], [115, -34], [113, -26]],
+    [[-50, 60], [-42, 60], [-22, 70], [-20, 80], [-40, 83], [-60, 80], [-72, 77], [-55, 68]]];
+  var S3_LON = 52;   /* longitude 0 sits 52 degrees round from the wedge: before the cut he sees the Atlantic, after it the Americas stay */
+  function s3IsIn(d) { return !!(d && Object.prototype.hasOwnProperty.call(S3_IN, d.model)); }
+  function s3InR(d) { var z = s3Size(d); return d.model === 'seed' ? Math.min(z.w * (z.w < 400 ? 0.4 : 0.36), z.h * 0.6, 200) : Math.min(Math.min(z.w, z.h) * 0.44, 165); }
+  function s3Rot(rx, ry) { var a = rx * Math.PI / 180, b = ry * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);   /* as CSS rotateX(rx) rotateY(ry) */
+    return function (p) { var x1 = p[0] * cb + p[2] * sb, z1 = -p[0] * sb + p[2] * cb; return [x1, p[1] * ca - z1 * sa, p[1] * sa + z1 * ca]; }; }
+  function s3F(v) { return Math.round(v * 10) / 10; }
+  function s3D(pts, open) { return pts.length ? 'M' + pts.map(function (p) { return s3F(p[0]) + ' ' + s3F(p[1]); }).join('L') + (open ? '' : 'Z') : ''; }
+  /* the projection for one turn: the outline, the part of the cut-away piece that faces him, and the cut faces */
+  function s3InGeo(d, rx, ry) { var M = S3_IN[d.model], R = s3InR(d), E = M.E, V = s3Rot(rx, ry), rad = Math.PI / 180;
+    var su = function (f, t) { f *= rad; t *= rad; return [R * E[0] * Math.cos(t) * Math.sin(f), -R * E[1] * Math.sin(t), R * E[2] * Math.cos(t) * Math.cos(f)]; };
+    var sn = function (f, t) { f *= rad; t *= rad; return [Math.cos(t) * Math.sin(f) / E[0], -Math.sin(t) / E[1], Math.cos(t) * Math.cos(f) / E[2]]; };
+    var a = V([R * E[0], 0, 0]), b = V([0, R * E[1], 0]), c = V([0, 0, R * E[2]]);   /* the outline is an ellipse: C = L L^T of the turned axes */
+    var C0 = a[0] * a[0] + b[0] * b[0] + c[0] * c[0], C1 = a[0] * a[1] + b[0] * b[1] + c[0] * c[1], C2 = a[1] * a[1] + b[1] * b[1] + c[1] * c[1];
+    var det = C0 * C2 - C1 * C1, sd = Math.sqrt(det), tt = Math.sqrt(C0 + C2 + 2 * sd), Q = [(C0 + sd) / tt, C1 / tt, (C2 + sd) / tt];
+    var push = function (x, y) { var q = (x * x * C2 - 2 * x * y * C1 + y * y * C0) / det, k = q > 1e-9 ? 1 / Math.sqrt(q) : 1; return [x * k, y * k]; };   /* a point at the back goes out to the outline */
+    var out = []; for (var i = 0; i < 96; i++) { var t = i * Math.PI / 48; out.push([Q[0] * Math.cos(t) + Q[1] * Math.sin(t), Q[1] * Math.cos(t) + Q[2] * Math.sin(t)]); }
+    var pt = function (f, t) { var P = V(su(f, t)); return V(sn(f, t))[2] > 0 ? [P[0], P[1]] : push(P[0], P[1]); };
+    var patch = [], th; for (th = -90; th <= 90; th += 5) patch.push(pt(M.cut[0], th)); for (th = 90; th >= -90; th -= 5) patch.push(pt(M.cut[1], th));
+    var faces = M.cut.map(function (f, j) { var w = [Math.sin(f * rad), 0, Math.cos(f * rad)], n = V(j ? [-w[2], 0, w[0]] : [w[2], 0, -w[0]]);   /* each cut face's outward side */
+      var hm = R / Math.sqrt(Math.pow(w[0] / E[0], 2) + Math.pow(w[2] / E[2], 2));
+      return { w: w, n: n, show: n[2] > 0.01, hm: hm, vm: R * E[1], at: function (h, v) { var P = V([h * w[0], v, h * w[2]]); return [P[0], P[1]]; } }; });
+    return { M: M, R: R, V: V, su: su, sn: sn, push: push, out: out, patch: patch, faces: faces, rx: rx, ry: ry }; }
+  /* one layer on one cut face: a half ring (or the half of the middle) */
+  function s3Ring(F, r0, r1, full) { var p = [], t, e = full ? 360 : 180; for (t = 0; t <= e; t += 6) p.push(F.at(r1 * F.hm * Math.sin(t * Math.PI / 180), -r1 * F.vm * Math.cos(t * Math.PI / 180)));   /* full: the seed's two halves lie in one plane: one whole face */
+    if (r0 > 0) for (t = e; t >= 0; t -= 6) p.push(F.at(r0 * F.hm * Math.sin(t * Math.PI / 180), -r0 * F.vm * Math.cos(t * Math.PI / 180))); else if (!full) p.push(F.at(0, 0)); return p; }
+  function s3Shape(F, R, a) { var o = '', i = 0; while (i < a.length) { var c = a[i++]; o += c; if (c === 'Z') continue; var n = c === 'C' ? 3 : 1;
+      for (var j = 0; j < n; j++) { var q = F.at(a[i] * R, a[i + 1] * R); o += s3F(q[0]) + ' ' + s3F(q[1]) + (j < n - 1 ? ' ' : ''); i += 2; } } return o; }   /* a path drawn on a cut face (a flat face turns by an affine map, so curves stay curves) */
+  function s3Smooth(p) { var n = p.length, h = 'M' + s3F(p[0][0]) + ' ' + s3F(p[0][1]);   /* a closed, smooth outline through the points */
+    for (var i = 0; i < n; i++) { var a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n], e = p[(i + 2) % n];
+      h += 'C' + s3F(b[0] + (c[0] - a[0]) / 6) + ' ' + s3F(b[1] + (c[1] - a[1]) / 6) + ' ' + s3F(c[0] - (e[0] - b[0]) / 6) + ' ' + s3F(c[1] - (e[1] - b[1]) / 6) + ' ' + s3F(c[0]) + ' ' + s3F(c[1]); }
+    return h + 'Z'; }
+  /* a line or shape on the globe, cut where it goes round the back (the part at the back follows the edge) */
+  function s3Globe(g, ll, closed) { var P = [], i, k;
+    for (i = 0; i < ll.length - (closed ? 0 : 1); i++) { var A = ll[i], B = ll[(i + 1) % ll.length], n = Math.max(1, Math.ceil(Math.max(Math.abs(B[0] - A[0]), Math.abs(B[1] - A[1])) / 4));
+      for (k = 0; k < n; k++) P.push(g.V(g.su(A[0] + (B[0] - A[0]) * k / n + S3_LON, A[1] + (B[1] - A[1]) * k / n))); }
+    if (!closed) P.push(g.V(g.su(ll[ll.length - 1][0] + S3_LON, ll[ll.length - 1][1])));
+    var cross = function (A, B) { var t = A[2] / (A[2] - B[2]); return g.push(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t); };
+    if (!closed) { var runs = [], cur = [];
+      P.forEach(function (p, j) { if (p[2] > 0) { if (!cur.length && j) cur.push(cross(P[j - 1], p)); cur.push([p[0], p[1]]); } else if (cur.length) { cur.push(cross(P[j - 1], p)); runs.push(cur); cur = []; } });
+      if (cur.length) runs.push(cur); return runs.map(function (r) { return s3D(r, true); }).join(''); }
+    var s0 = -1; for (i = 0; i < P.length; i++) if (P[i][2] > 0) { s0 = i; break; } if (s0 < 0) return '';
+    var o = [], ex = null; for (k = 0; k <= P.length; k++) { var p = P[(s0 + k) % P.length], q = P[(s0 + k - 1 + P.length) % P.length];
+      if (p[2] > 0) { if (ex) { var en = cross(q, p), a0 = Math.atan2(ex[1], ex[0]), a1 = Math.atan2(en[1], en[0]), da = a1 - a0;
+          while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+          for (var s = 1; s < 12; s++) { var an = a0 + da * s / 12; o.push([g.R * Math.cos(an), g.R * Math.sin(an)]); } o.push(en); ex = null; }
+        if (k < P.length) o.push([p[0], p[1]]); }
+      else if (!ex && k) ex = cross(q, p); }
+    return s3D(o); }
+  function s3InCls(d, s, k, c) { var nx = s3InNext(d, s);
+    return (d.task === 'explore' ? s.seen[k] : s.found.indexOf(k) >= 0) ? (s.sel === k ? ' glow' : ' lit') : (s.bad === k ? ' s3-bad' : '') + (c.hint && nx === k && (s.cut || k === S3_IN[d.model].order[0]) ? ' hint' : ''); }
+  function s3InNext(d, s) { var O = S3_IN[d.model].order; return d.task === 'explore' ? O.filter(function (p) { return d.parts[p] && !s.seen[p]; })[0] : O[s.found.length]; }
+  function s3InTag(d, g, k, cutOpen) { var M = g.M, F = g.faces, r;   /* where a layer's name tag (and the test's finger) goes */
+    if (k === M.order[0]) { var top = g.V(g.su(0, 90)); if (!cutOpen || d.model === 'earth') { var best = null;   /* the outside: a point that faces him, not cut away, well inside the outline */
+        for (var f = -180; f < 180; f += 10) { if (cutOpen && f > M.cut[0] - 15 && f < M.cut[1] + 15) continue; var p = g.V(g.su(f, cutOpen ? 40 : 15)); if (p[2] > 0 && (!best || Math.abs(p[0]) < Math.abs(best[0]))) best = p; }
+        if (best && cutOpen) { var l = Math.abs(best[0]) / g.R; if (l < 0.62) best = [best[0] * 0.62 / Math.max(l, 0.01), best[1]]; }
+        return best ? [best[0], best[1]] : g.push(top[0], top[1]); }
+      var tp = g.push(top[0], top[1]), l = Math.sqrt(tp[0] * tp[0] + tp[1] * tp[1]) || 1; return [tp[0] * (1 + 12 / l), tp[1] * (1 + 12 / l)]; }   /* the open seed: just outside its edge */
+    if (d.model === 'seed') { if (k === 'food') return F[0].at(0.45 * F[0].hm, 0.15 * F[0].vm);
+      return F[1].at(0.24 * g.R, -0.42 * g.R); }   /* on the root and leaves, where they join */
+    r = M.r[k]; var P = g.V([0, r[0] ? -g.R * (r[0] + r[1]) / 2 : 0, 0]); return [P[0], P[1]]; }   /* on the seam where the two cut faces meet; the inner core at the very middle */
+  /* the whole picture for one turn (rx, ry); t = how far the cut-away piece has come away (0 to 1) */
+  function s3InDraw(d, s, c, rx, ry) { var g = s3InGeo(d, rx, ry), M = g.M, O = M.order, u = 's3i' + (s.uid || (s.uid = Math.floor(Math.random() * 1e6))), cut = !!s.cut, t = cut ? s.cutT || 0 : 0, h = '';
+    var outer = O[0], earth = d.model === 'earth', P = s3D(g.patch), OUT = s3D(g.out), nm = function (k) { return M.pname[k]; };
+    var lab = function (k) { return ' data-obk="face" data-k="' + k + '" data-part="' + k + '" role="button" tabindex="0" aria-label="' + E('the ' + nm(k)) + '"'; };
+    h += '<defs><radialGradient id="' + u + 'o" cx=".36" cy=".3" r=".78">' + (earth ? '<stop offset="0" stop-color="#9CC1E6"/><stop offset=".55" stop-color="#4F80B8"/><stop offset="1" stop-color="#2D5486"/>'
+      : '<stop offset="0" stop-color="#E9D6A6"/><stop offset=".6" stop-color="#C4A46B"/><stop offset="1" stop-color="#94743F"/>') + '</radialGradient>' +
+      '<radialGradient id="' + u + 's" cx=".34" cy=".28" r=".85"><stop offset=".45" stop-color="#0C1A30" stop-opacity="0"/><stop offset="1" stop-color="#0C1A30" stop-opacity=".38"/></radialGradient>' +
+      '<clipPath id="' + u + 'p"><path d="' + P + '"/></clipPath>' + (cut ? '<mask id="' + u + 'm" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000"><path d="' + OUT + '" fill="#fff"/><path d="' + P + '" fill="#000"/></mask>' : '') + '</defs>';
+    var skin = function () { var x = '<path d="' + OUT + '" fill="url(#' + u + 'o)"/>';   /* the outside: ocean and land (Earth) or the seed coat */
+      if (earth) { x += '<g fill="#86A66B" stroke="#6E8C57" stroke-width="1" stroke-linejoin="round">' + S3_LAND.map(function (L) { var p = s3Globe(g, L, true); return p ? '<path d="' + p + '"/>' : ''; }).join('') + '</g>';
+        var gr = ''; [-60, -30, 0, 30, 60].forEach(function (la) { var L = []; for (var lo = -180; lo <= 180; lo += 10) L.push([lo - S3_LON, la]); gr += s3Globe(g, L, false); });
+        for (var lo = -180; lo < 180; lo += 30) { var L2 = []; for (var la = -80; la <= 80; la += 10) L2.push([lo - S3_LON, la]); gr += s3Globe(g, L2, false); }
+        x += '<path d="' + gr + '" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/>'; }
+      else if (g.V([0, -1, 0])[2] > 0.05) { var hp = []; for (var ht = 0; ht < 360; ht += 15) { var q = g.V([0.16 * g.R * Math.cos(ht * Math.PI / 180), -M.E[1] * g.R, 0.055 * g.R * Math.sin(ht * Math.PI / 180)]); hp.push([q[0], q[1]]); }
+        x += '<path d="' + s3D(hp) + '" fill="#EFE5C4" stroke="#7E6436" stroke-width="1.5"/>'; }   /* the seed's scar (where it hung in the pod), on its edge */
+      return x + '<path d="' + OUT + '" fill="url(#' + u + 's)"/>'; };
+    var thin = !earth && cut ? '<path d="' + OUT + '" fill="none" stroke="transparent" stroke-width="72" pointer-events="stroke"' + lab(outer).replace(' tabindex="0"', ' tabindex="-1"') + '/>' : '';   /* the open seed's thin coat: its edge is a wide target */
+    h += thin + '<g' + (cut ? ' mask="url(#' + u + 'm)"' : '') + '><path class="s3i-dome" d="' + OUT + '" fill="transparent"' + lab(outer) + '/><g pointer-events="none">' + skin() + '</g>' +
+      '<path class="s3i-rim' + s3InCls(d, s, outer, c) + '" d="' + OUT + '" fill="none" pointer-events="none"/></g>';
+    if (cut) { h += '<g clip-path="url(#' + u + 'p)">';   /* the cut faces, only where the cut-away piece was: there nothing hides them */
+      var whole = !earth; g.faces.forEach(function (F, j) { if (!F.show || (whole && j === 0)) return;
+        var sh = Math.round((0.2 - 0.2 * Math.max(0, -0.35 * F.n[0] - 0.55 * F.n[1] + 0.76 * F.n[2])) * 100) / 100;   /* light from the top left, toward him */
+        O.forEach(function (k) { var r = M.r[k]; if (!r) return; h += '<path class="s3i-p' + s3InCls(d, s, k, c) + '" d="' + s3D(s3Ring(F, r[0], r[1], whole)) + '" fill="' + M.fill[k] + '"' + lab(k) + '/>'; });
+        h += '<path d="' + s3D(s3Ring(F, 0, 1, whole)) + '" fill="#1C2C48" fill-opacity="' + sh + '" pointer-events="none"/>';
+        if (!earth) { var pc = s3InCls(d, s, 'plant', c); h += '<g' + lab('plant') + '>' + S3_PLANT.map(function (a, i) { return '<path class="s3i-p s3i-pl' + pc + '" d="' + s3Shape(F, g.R, a) + '" fill="' + S3_PLANT_LOOK[i][0] + '" style="stroke:' + (pc ? '' : S3_PLANT_LOOK[i][1]) + '"/>'; }).join('') +
+          S3_VEIN.map(function (v) { var a = F.at(v[0] * g.R, v[1] * g.R), b = F.at(v[2] * g.R, v[3] * g.R); return '<path d="M' + s3F(a[0]) + ' ' + s3F(a[1]) + 'L' + s3F(b[0]) + ' ' + s3F(b[1]) + '" stroke="#6E8E3A" stroke-width="1.2" fill="none" pointer-events="none"/>'; }).join('') +
+          (function () { var q = F.at(0.24 * g.R, -0.42 * g.R); return '<circle cx="' + s3F(q[0]) + '" cy="' + s3F(q[1]) + '" r="24" fill="transparent"/>'; })() + '</g>'; }   /* small on a phone: a 48 px target where root and leaves join */
+        if (earth && j === 1) { var ic = F.at(0, 0); h += '<circle cx="' + s3F(ic[0]) + '" cy="' + s3F(ic[1]) + '" r="24" fill="transparent"' + lab('inner').replace(' tabindex="0"', ' tabindex="-1"') + '/>'; } });   /* the middle is small: a 48 px target */
+      h += '</g>';
+      if (t < 1) { var go = g.V(M.go), l = Math.sqrt(go[0] * go[0] + go[1] * go[1]), dx = l > 0.3 ? go[0] / l : 0.8, dy = l > 0.3 ? go[1] / l : -0.6;   /* the piece comes away toward him and fades */
+        h += '<g pointer-events="none" opacity="' + s3F(1 - t) + '" transform="translate(' + s3F(dx * 0.55 * g.R * t) + ' ' + s3F(dy * 0.55 * g.R * t) + ')"><g clip-path="url(#' + u + 'p)">' + skin() + '</g></g>'; } }
+    var tags = ''; O.forEach(function (k, i) { var on = d.task === 'explore' ? s.seen[k] : s.found.indexOf(k) >= 0; if (!on || (!cut && k !== outer) || (cut && t < 1 && k !== outer)) return;
+      if (d.task !== 'layers') return;   /* layers: a number on each layer found, in the order he found them (the line under the model names it) */
+      var p = s3InTag(d, g, k, cut && t >= 1);
+      tags += '<g class="s3i-tag" transform="translate(' + s3F(p[0]) + ' ' + s3F(p[1]) + ')"><circle r="13"/><text text-anchor="middle" y="5">' + (i + 1) + '</text></g>'; });
+    return h + '<g pointer-events="none">' + tags + '</g>'; }
+  S3.inside = function (d, s, c) { var z = s3Size(d), M = S3_IN[d.model], sh = s.inShown || { rx: s.rx, ry: s.ry }; s.inC = c;
+    var svg = '<svg class="s3i" data-s3i width="' + z.w + '" height="' + z.h + '" viewBox="' + (-z.w / 2) + ' ' + (-z.h / 2) + ' ' + z.w + ' ' + z.h + '" style="margin-left:' + (-z.w / 2) + 'px;margin-top:' + (-z.h / 2) + 'px" role="group" aria-label="' + E(d.model === 'earth' ? 'The Earth' : 'A bean seed') + '">' + s3InDraw(d, s, c, sh.rx, sh.ry) + '</svg>';
+    var nx = s3InNext(d, s), pulse = !s.cut && nx && nx !== M.order[0] && (c.hint || (d.task === 'explore' ? s.seen[M.order[0]] || !d.parts[M.order[0]] : s.found.length));
+    var open = s.cut ? '' : '<div class="s3-acts"><button type="button" class="obk-btn' + (pulse ? ' obk-pulse' : '') + '" data-obk="open">Cut it open</button></div>';
+    return s3Stage(d, s, svg, d.model === 'earth' ? 'The Earth' + (s.cut ? ', with a wedge cut away' : '') : 'A bean seed' + (s.cut ? ', cut in half' : ''), c, open); };
+  function s3InSum(M) { var n = M.order.map(function (k) { return M.pname[k]; }); n[0] = n[0].charAt(0).toUpperCase() + n[0].slice(1); return n.join(', ') + ': outside to inside!'; }
+  S3.insideTap = function (d, s, a, k) { var M = S3_IN[d.model], O = M.order, nm = function (x) { return M.pname[x]; };
+    if (a === 'open') { if (s.cut) return; s.cut = 1; s.cutT = 0; s.cutGo = 1; s.rx = M.rx; s.ry = M.ry; s.sel = '';
+      s.note = 'Now you can see inside the ' + M.nm + '.'; return; }
+    if (a !== 'face' || O.indexOf(k) < 0 || (k !== O[0] && !s.cut)) return;
+    if (d.task === 'explore') { s.sel = k; var line = d.parts[k]; if (!line) { s.note = 'That is the *' + nm(k) + '*.'; return; }
+      s.seen[k] = 1; s.note = line; speakIt(S(line).replace(/\*/g, ''));
+      if (Object.keys(d.parts).every(function (p) { return s.seen[p]; })) return 'ok'; return; }
+    var n = s.found.length, want = O[n];
+    if (s.found.indexOf(k) >= 0) { s.note = 'You found the *' + nm(k) + '*. ' + (s.cut ? 'Now go one ' + M.unit + ' in.' : 'Now tap *Cut it open*.'); return; }
+    if (k !== want) { s.bad = k; s.msg = s.keep = n === 0 ? 'Look: the ' + nm(k) + ' is under the ' + nm(O[0]) + '. Start at the outside.' : 'Look: the ' + nm(want) + ' comes before the ' + nm(k) + '. Go one ' + M.unit + ' in.'; return 'bump'; }
+    s.found.push(k); s.sel = k; var ln = d.parts && d.parts[k];
+    if (ln) speakIt(S(ln).replace(/\*/g, ''));
+    if (s.found.length === O.length) { s.note = (ln ? ln + ' ' : '') + s3InSum(M); return 'ok'; }
+    s.note = (ln ? ln + ' ' : (n + 1) + '. The *' + nm(k) + '*. ') + (s.cut ? 'Now go one ' + M.unit + ' in.' : 'Now tap *Cut it open*.'); };
+  /* see inside, after each draw: a turn eases from the last view to the new one; after Cut it open the piece comes away (reduce-motion: at once) */
+  S3.insideMount = function (st, d, s) { var sv = st.querySelector('[data-s3i]'); if (!sv) return; var c = s.inC || {}, raf = W.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+    var paint = function (rx, ry) { s.inShown = { rx: rx, ry: ry }; sv.innerHTML = s3InDraw(d, s, c, rx, ry); };
+    s.inDraw = function () { paint(s.rx, s.ry); };
+    sv.addEventListener('keydown', function (e) { var el = e.target && e.target.closest ? e.target.closest('[data-obk]') : null; if (!el || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+    var from = s.inShown || { rx: s.rx, ry: s.ry }, need = from.rx !== s.rx || from.ry !== s.ry, quick = s3Reduce(), dur = quick ? 0 : 520, cd = quick ? 0 : 950;
+    if (!need && !s.cutGo) return; if (need) paint(from.rx, from.ry);
+    var t0 = null, c0 = s.cutT || 0, fr = function (now) { if (!sv.isConnected) return; if (t0 == null) t0 = now; var e = now - t0;
+      if (need) { if (e < dur) { var k = e / dur, k2 = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; paint(from.rx + (s.rx - from.rx) * k2, from.ry + (s.ry - from.ry) * k2); return raf(fr); }
+        need = false; t0 = now; e = 0; paint(s.rx, s.ry); }
+      if (s.cutGo) { s.cutT = cd ? Math.min(1, c0 + e / cd) : 1; if (s.cutT >= 1) s.cutGo = 0; paint(s.rx, s.ry); if (s.cutGo) return raf(fr); } };
+    if (quick) fr(0); else raf(fr); };
+  function s3ErrIn(d) { var m = d.model, M = S3_IN[m];
+    if (d.task !== 'explore' && d.task !== 'layers') return 'the ' + m + ' task must be explore or layers';
+    if (m === 'seed' && d.task === 'layers') return 'the seed is explore only: its baby plant lies beside the food store, not inside it';
+    if (d.task === 'explore' && (!d.parts || typeof d.parts !== 'object' || isArr(d.parts))) return 'explore needs parts: {part: "a short learn line"}';
+    if (d.parts != null && (typeof d.parts !== 'object' || isArr(d.parts))) return 'parts is {part: "a short learn line"}';
+    var ks = Object.keys(d.parts || {}); if (d.task === 'explore' && !ks.length) return 'explore needs at least 1 part';
+    for (var i = 0; i < ks.length; i++) { var p = ks[i], t = d.parts[p];
+      if (M.order.indexOf(p) < 0) return 'the ' + m + ' has no part "' + p + '" (parts: ' + M.order.join(', ') + ')';
+      if (typeof t !== 'string' || !t.trim()) return 'parts.' + p + ' must be a short learn line';
+      if (s3Words(t) > 12) return 'parts.' + p + ' is read aloud: 12 words or fewer';
+      if (S(t).replace(/\*/g, '').split(/(?<=[.!?])\s+/).some(function (x) { return s3Words(x) > 10; })) return 'parts.' + p + ': every sentence 10 words or fewer';
+      if (/\bbites?\b/i.test(t)) return 'parts.' + p + ' must not use the word bite'; }
+    return ''; }
   T.scene3d = {
     check: function (d) { return d.model === 'blocks' || (d.model === 'volume' && d.task === 'make'); },
     err: function (d) {
+      if (s3IsIn(d)) return s3ErrIn(d);
       if (s3IsSol(d)) return s3ErrSol(d);
-      if (d.parts != null) return 'parts are only for the solids (cube, pyramid, cylinder, cone, sphere)';
+      if (d.parts != null) return 'parts are only for the solids (cube, pyramid, cylinder, cone, sphere) and the see-inside models (earth, seed)';
       if (d.model === 'box') { if (!s3Int(d.l, 1, 6) || !s3Int(d.w, 1, 6) || !s3Int(d.h, 1, 6)) return 'box needs l, w and h: whole numbers from 1 to 6';
         if (d.task !== 'faces' && d.task !== 'unfold') return 'box task must be faces or unfold';
         if (d.l === d.w || d.w === d.h || d.l === d.h) return 'l, w and h must all be different, so each face has exactly one twin';
@@ -913,21 +1105,25 @@
         if ((st.h || 0) * 100 + (st.t || 0) * 10 + (st.o || 0) > 999) return 'start is more than 999';
         if (d.start && (st.h || 0) * 100 + (st.t || 0) * 10 + (st.o || 0) === d.n && (st.t || 0) < 10 && (st.o || 0) < 10) return 'start is already the answer';
         return ''; }
-      return 'model must be box, volume, blocks, cube, pyramid, cylinder, cone or sphere'; },
+      return 'model must be box, volume, blocks, cube, pyramid, cylinder, cone, sphere, earth or seed'; },
     init: function (d) { var s = { tf: {}, note: '', bad: '', zoom: 1 };
-      if (s3IsSol(d)) { s.rx = -26; s.ry = -32; s.lit = {}; s.vl = {}; s.seen = {}; s.n = 0; s.sel = ''; s.selV = -1; s.step = d.task === 'unfold' ? 'open' : 'go'; }
+      if (s3IsIn(d)) { s.rx = S3_IN[d.model].rx; s.ry = S3_IN[d.model].ry; s.cut = 0; s.cutT = 0; s.seen = {}; s.found = []; s.sel = ''; }
+      else if (s3IsSol(d)) { s.rx = -26; s.ry = -32; s.lit = {}; s.vl = {}; s.seen = {}; s.n = 0; s.sel = ''; s.selV = -1; s.step = d.task === 'unfold' ? 'open' : 'go'; }
       else if (d.model === 'box') { s.rx = -34; s.ry = -34; s.lit = {}; s.sel = ''; s.step = d.task === 'unfold' ? 'open' : 'faces'; s.glow = d.glow || 'front';
         s.fold = { front: 1, back: 1, left: 1, right: 1, top: 1 }; }
       else if (d.model === 'volume') { s.rx = -24; s.ry = -32; s.rows = 0; s.layers = 0; }
       else { s.rx = -42; s.ry = -8; var st = d.start || {}; s.h = st.h || 0; s.t = st.t || 0; s.o = st.o || 0; }
       return s; },
-    say: function (d) { if (s3IsSol(d)) { var nm = d.model;
+    say: function (d) { if (s3IsIn(d)) { var IM = S3_IN[d.model]; return d.task === 'explore' ? 'Tap each ' + IM.unit + ' of the ' + IM.nm + ' to learn it.' : 'Tap the ' + IM.unit + 's of the ' + IM.nm + ', outside to inside.'; }
+      if (s3IsSol(d)) { var nm = d.model;
         return d.task === 'faces' ? 'Turn the ' + nm + '. Tap each flat face once.' : d.task === 'vertices' ? 'Turn the ' + nm + '. Tap each corner once.'
           : d.task === 'unfold' ? (nm === 'pyramid' ? 'Open the pyramid flat. Then tap each face.' : 'Open the cylinder flat. Tap what was the curved side.') : 'Tap each part of the ' + nm + ' to learn it.'; }
       if (d.model === 'box') return d.task === 'faces' ? 'Tap a face. Then turn the box and find its twin.' : 'Open the box flat. Then find the twin.';
       if (d.model === 'volume') return 'Build a box of ' + d.v + ' cubes.';
       return 'Build ' + d.n + ' with hundreds, tens and ones.'; },
-    how: function (d) { if (s3IsSol(d)) return d.task === 'faces' ? 'A face is a flat side. Turn it to see the hidden faces.' + (S3_FACT[d.model] && S3_FACT[d.model].curved ? ' A curved side is not a face.' : '')
+    how: function (d) { if (s3IsIn(d)) return d.task === 'explore' ? 'Turn it with the arrows. Tap Cut it open to see inside. Tap a ' + S3_IN[d.model].unit + ' and read about it.'
+        : 'Start at the outside. Tap Cut it open. Then go one ' + S3_IN[d.model].unit + ' in each time.';
+      if (s3IsSol(d)) return d.task === 'faces' ? 'A face is a flat side. Turn it to see the hidden faces.' + (S3_FACT[d.model] && S3_FACT[d.model].curved ? ' A curved side is not a face.' : '')
         : d.task === 'vertices' ? 'A corner is a point where edges meet. Turn it to find the hidden corners.'
         : d.task === 'unfold' ? (d.model === 'pyramid' ? 'Tap Open it and watch. Then tap each flat face once.' : 'Tap Open it. Watch the curved side unroll flat.')
         : 'Tap a part and read about it. Turn and zoom to see more.';
@@ -935,13 +1131,13 @@
         : 'Tap Open the box and watch it lie flat. Then tap the face the same size as the glowing one.';
       if (d.model === 'volume') return 'Cover the floor with rows. Every layer has the same number of cubes. Stack layers, then tap Check.';
       return 'Tap + or − under each place. Ten ones snap into a ten: tap Trade. Then tap Check.'; },
-    label: function (d) { return s3IsSol(d) ? 'In 3D: a ' + d.model + ' (' + d.task + ')' : d.model === 'box' ? 'In 3D: a ' + d.l + ' × ' + d.w + ' × ' + d.h + ' box (' + d.task + ')' : d.model === 'volume' ? 'In 3D: volume, ' + d.v + ' cubes' : 'In 3D: build ' + d.n; },
-    view: function (d, s, c) { return (s3IsSol(d) ? S3.solid : S3[d.model])(d, s, c || {}); },
+    label: function (d) { return s3IsIn(d) ? 'In 3D: inside the ' + S3_IN[d.model].nm + ' (' + d.task + ')' : s3IsSol(d) ? 'In 3D: a ' + d.model + ' (' + d.task + ')' : d.model === 'box' ? 'In 3D: a ' + d.l + ' × ' + d.w + ' × ' + d.h + ' box (' + d.task + ')' : d.model === 'volume' ? 'In 3D: volume, ' + d.v + ' cubes' : 'In 3D: build ' + d.n; },
+    view: function (d, s, c) { return (s3IsIn(d) ? S3.inside : s3IsSol(d) ? S3.solid : S3[d.model])(d, s, c || {}); },
     tap: function (d, s, a, k, drop, c) { if (a !== 'turn' && s.dragEnd && Date.now() - s.dragEnd < 400) { if (s.keep) s.note = s.keep; return; }   /* the click that ends a drag is not a tap */
       s.bad = ''; s.newKey = ''; s.opening = 0; if (a === 'turn' || a === 'zoom') { if (s.keep) s.note = s.keep; } else { s.note = ''; s.keep = ''; }
       if (a === 'zoom') { s.zoom = s3ZClamp(d, (s.zoom || 1) + (k === 'in' ? 0.2 : -0.2)); return; }
       if (a === 'turn') { if (k === 'l') s.ry -= 45; else if (k === 'r') s.ry += 45; else if (k === 'u') s.rx = Math.max(-80, s.rx - 30); else if (k === 'd') s.rx = Math.min(70, s.rx + 30); return; }
-      return (s3IsSol(d) ? S3.solidTap : S3[d.model + 'Tap'])(d, s, a, k, c || {}); },
+      return (s3IsIn(d) ? S3.insideTap : s3IsSol(d) ? S3.solidTap : S3[d.model + 'Tap'])(d, s, a, k, c || {}); },
     ready: function (d, s) { if (d.model === 'volume') return s.layers > 0 && s.rows === 0; if (d.model === 'blocks') return s.h + s.t + s.o > 0; return false; },
     judge: function (d, s) { var r = T.scene3d.judge0(d, s); s.keep = r.ok ? '' : r.msg; return r; },   /* the advice stays while he turns the model (kitTap clears msg) */
     judge0: function (d, s) {
@@ -956,7 +1152,8 @@
       if (s[P[0]] > 9) return { ok: false, msg: 'Look at your ' + nm + ': ' + s[P[0]] + ' is too many. Take some away.' };
       return { ok: false, msg: 'Look at your ' + nm + '. What digit is in the ' + nm + ' place of ' + d.n + '?' }; },
     solve: function (d, s) { s.bad = ''; s.newKey = '';
-      if (s3IsSol(d)) { var g = s3Geo(d); var fn = 0; Object.keys(g.els).forEach(function (k) { if (d.task === 'explore') s.lit[k] = true; else if (d.task === 'faces' || d.task === 'unfold') { if (g.els[k].flat) s.lit[k] = ++fn; } }); if (d.task === 'vertices') g.verts.forEach(function (v, i) { s.vl[i] = i + 1; });
+      if (s3IsIn(d)) { var IM = S3_IN[d.model]; s.cut = 1; s.cutT = 1; s.cutGo = 0; s.sel = ''; if (d.task === 'explore') Object.keys(d.parts).forEach(function (p) { s.seen[p] = 1; }); else s.found = IM.order.slice(); s.note = s3InSum(IM); }
+      else if (s3IsSol(d)) { var g = s3Geo(d); var fn = 0; Object.keys(g.els).forEach(function (k) { if (d.task === 'explore') s.lit[k] = true; else if (d.task === 'faces' || d.task === 'unfold') { if (g.els[k].flat) s.lit[k] = ++fn; } }); if (d.task === 'vertices') g.verts.forEach(function (v, i) { s.vl[i] = i + 1; });
         if (d.task === 'explore') Object.keys(d.parts).forEach(function (p) { s.seen[p] = 1; }); if (d.task === 'unfold') { s.step = 'net'; s.rx = d.model === 'pyramid' ? -74 : 0; s.ry = 0; if (d.model === 'cylinder') s.lit = { side: true }; } }
       else if (d.model === 'box') { S3_FACES.forEach(function (f) { s.lit[f] = 1; }); s.sel = ''; s.note = 'Each face has a *twin*: the same size, on the other side.';
         if (d.task === 'unfold') { s.fold = { front: 0, back: 0, left: 0, right: 0, top: 0 }; s.step = 'twin'; s.rx = -74; s.ry = 0; } }
@@ -979,10 +1176,10 @@
         if ((W.innerWidth || 800) < 600) { var pb = note.getBoundingClientRect().bottom - (foot.getBoundingClientRect().top - 8); if (pb > 0 && note.textContent.trim()) W.scrollBy(0, pb); return; }   /* a phone scrolls: bring the learn line up above the bottom bar */
         var ft = foot.getBoundingClientRect().top, lo = note.getBoundingClientRect().bottom, cur = st.offsetHeight, sc = st.getBoundingClientRect().height / (cur || 1) || 1;
         if (lo > ft - 6 && cur > 200) { var nh = Math.max(200, cur - (lo - ft + 10) / sc); if (nh >= cur) return; s.fitK = nh / h0; st.style.height = Math.round(nh) + 'px'; st.querySelector('.s3-fit').style.transform = 'scale(' + s.fitK + ')'; } } catch (x) {} };
-      if (s3IsSol(d)) { fitSol(); setTimeout(fitSol, 60); setTimeout(fitSol, 300); }
-      if (d.model !== 'box' && !s3IsSol(d)) { fit(); setTimeout(fit, 60); setTimeout(fit, 300); setTimeout(fit, 900); }   /* the box and the solids have nothing under them, and their faces must stay 44 px */
+      if (s3IsSol(d) || s3IsIn(d)) { fitSol(); setTimeout(fitSol, 60); setTimeout(fitSol, 300); }
+      if (d.model !== 'box' && !s3IsSol(d) && !s3IsIn(d)) { fit(); setTimeout(fit, 60); setTimeout(fit, 300); setTimeout(fit, 900); }   /* the box and the solids have nothing under them, and their faces must stay 44 px */
       var g = null, dragged = false, pts = {}, pinch = null, zm = st.querySelector('.s3-zoom'), bills = [].slice.call(st.querySelectorAll('.s3-bill'));
-      var setCam = function () { cam.style.transform = s3Cam(s); s.tf.cam = s3Cam(s); bills.forEach(function (b) { b.style.transform = s.tf.bill = 'rotateY(' + (-s.ry) + 'deg) rotateX(' + (-s.rx) + 'deg)'; }); };
+      var setCam = function () { cam.style.transform = s3Cam(s); s.tf.cam = s3Cam(s); bills.forEach(function (b) { b.style.transform = s.tf.bill = 'rotateY(' + (-s.ry) + 'deg) rotateX(' + (-s.rx) + 'deg)'; }); if (s.inDraw) s.inDraw(); };   /* see inside: a drag redraws the picture at once */
       var setZoom = function (z) { z = s3ZClamp(d, z); if (z === s.zoom) return; s.zoom = z; zm.style.transform = s.tf.zoom = s3Zm(s);
         [].slice.call(st.querySelectorAll('[data-obk=zoom]')).forEach(function (b) { b.disabled = b.getAttribute('data-k') === 'in' ? z >= 1.8 : z <= s3ZLo(d); }); };   /* the tools follow a pinch or the wheel */
       var dist = function () { var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]]; return Math.max(1, Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y))); };
@@ -1010,6 +1207,7 @@
             var see = s.step === 'net' || geo.verts[i].adj.some(function (n) { return s3Faces(n, s.rx, s.ry); }); el.classList.toggle('s3-back', !see); });
           raf(tick); };
         tick(); }
+      if (s3IsIn(d)) S3.insideMount(st, d, s);
       /* Chrome's single-point hit test can miss faces of a 3D net (the back and the lid of the open box); when a tap on the model lands on no face,
          take the face that elementsFromPoint says is under his finger */
       st.addEventListener('click', function (e) { if (!e.isTrusted && !e.s3Probe) return; if (e.target.closest && e.target.closest('[data-obk]')) return;
@@ -1018,6 +1216,11 @@
     facts: function (d) { if (!s3IsSol(d)) return null; var g = s3Geo(d), ks = Object.keys(g.els);
       return { table: S3_FACT[d.model], flat: ks.filter(function (k) { return g.els[k].flat; }).length, curved: ks.filter(function (k) { return !g.els[k].flat; }).length,
         corners: d.model === 'cone' ? 0 : g.verts.length, apex: g.verts.filter(function (v) { return v.part === 'apex'; }).length, edges: s3Edges(d) }; },
+    /* see inside: the layers from the outside in, as drawn and as real (tests/lib/scene3d3.js checks the order and the thickness) */
+    inside: function (d) { if (!s3IsIn(d)) return null; var M = S3_IN[d.model]; return { order: M.order.slice(), names: M.pname, r: M.r, km: M.km || null }; },
+    /* where a layer is surely under his finger now (client px): for the tests and the pictures */
+    spot: function (root, d, s, k) { var sv = root.querySelector('[data-s3i]'); if (!sv || !s3IsIn(d)) return null; var sh = s.inShown || { rx: s.rx, ry: s.ry }, g = s3InGeo(d, sh.rx, sh.ry), p = s3InTag(d, g, k, !!s.cut && (s.cutT || 0) >= 1);
+      var b = sv.getBoundingClientRect(), z = b.width / (+sv.getAttribute('width') || 1); return { x: b.left + b.width / 2 + p[0] * z, y: b.top + b.height / 2 + p[1] * z, z: z }; },
     faceAt: function (x, y, st) { var all = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
       for (var i = 0; i < all.length; i++) { if (st && !st.contains(all[i])) continue; var f = all[i].closest && all[i].closest('.s3-face'); if (f && st.contains(f)) return f; } return null; }
   };
@@ -1071,6 +1274,15 @@
     '.s3-vx:hover i,.s3-vx:focus-visible i{background:rgba(255,255,255,.7);box-shadow:0 0 0 2px #5D7697}.s3-vx.show i{background:#fff;box-shadow:0 0 0 3px #5D7697}' +
     '.s3-vx.lit i{width:28px;height:28px;background:#FFE6A8;box-shadow:0 0 0 3px #B97F10}.s3-vx.show.lit i{width:18px;height:18px}.s3-vx.glow i{width:22px;height:22px;background:#FFE6A8;box-shadow:0 0 0 4px #E0AE4F}' +
     '.s3-vx.obk-pulse i{background:rgba(255,255,255,.85);box-shadow:0 0 0 3px #FF7A3D}.s3-vx.s3-back{visibility:hidden}' +
+    /* see inside (earth, seed): the cut layers have a fine edge; a layer he found or learned has a gold edge, the one he just tapped a wide one */
+    '.s3i{position:absolute;left:50%;top:50%;overflow:visible}.s3i [data-obk]{cursor:pointer;outline:none}' +
+    '.s3i-p{stroke:rgba(50,34,20,.45);stroke-width:1;stroke-linejoin:round}.s3i-p.lit{stroke:#B97F10;stroke-width:2.5}.s3i-p.glow{stroke:#E0AE4F;stroke-width:5}' +
+    '.s3i-rim{stroke:rgba(28,44,72,.4);stroke-width:1.5}.s3i-rim.lit{stroke:#B97F10;stroke-width:3}.s3i-rim.glow{stroke:#E0AE4F;stroke-width:6}' +
+    '.s3i .hint{stroke:#FF7A3D;stroke-width:4;stroke-dasharray:10 8;animation:s3iHint 1.4s linear infinite}@keyframes s3iHint{to{stroke-dashoffset:-36}}' +
+    '.s3i .s3-bad{animation:s3iBad .7s}@keyframes s3iBad{20%,60%{stroke:#E0533D;stroke-width:6}}' +
+    '.s3i [data-obk]:focus-visible{stroke:#3B6FD8;stroke-width:4}.s3i-dome:focus-visible{stroke:#3B6FD8;stroke-width:4}' +
+    '.s3i-tag circle{fill:rgba(255,255,255,.95);stroke:#B97F10;stroke-width:2}.s3i-tag text{font:900 14px/1 system-ui,sans-serif;fill:#1F2A44}' +
+    '@media (prefers-reduced-motion:reduce){.s3i .hint{animation:none}.s3i .s3-bad{animation:none;stroke:#E0533D;stroke-width:6}}' +
     '@media (prefers-reduced-motion:reduce){.s3-cam,.s3-face,.s3-model,.s3-zoom,.s3-bill{transition:none}.s3-in.new{animation:none}.s3-face.s3-bad>.s3-side{animation:none;box-shadow:inset 0 0 0 6px #E0533D}}';
   /* ---------- write: he writes a short answer (a sentence, a headline, a caption) ---------- */
   /* KIT-WISHLIST line 1 (HoS 2026-11-29, short writing first). He types into a big box (or taps words from the word bank), Check looks for
@@ -1099,13 +1311,14 @@
   /* ws = his words, with '|' where a clause ends (, ; . ! ? but so); a phrase key may skip one extra word between its words ("from a tall tree");
      a key up to 6 words after not, never, no, nobody, refused, failed, tried, too ... in the same clause (clauses end at , ; . but so and then
      until because when) does not count; a key with neg:false is never cancelled ("couldn't reach his kite" still names the kite) ("nobody could get it down") */
-  function wrHas(ws, form, noNeg, exact) { var f = wrWords(form); if (!f.length) return false;
+  function wrHas(ws, form, noNeg, exact) { return wrAt(ws, form, noNeg, exact, 0) >= 0; }
+  function wrAt(ws, form, noNeg, exact, from) { var f = wrWords(form); if (!f.length) return -1;
     var eq = function (w, x) { return w != null && w !== '|' && (w === x || (exact ? w.indexOf(x) === 0 && WR_END.indexOf(w.slice(x.length)) >= 0 : wrSame(w, x))); };   /* exact: a trap matches only itself plus -s, -ed, -ing */
-    for (var i = 0; i < ws.length; i++) { if (!eq(ws[i], f[0])) continue; var at = i, ok = true;
+    for (var i = from || 0; i < ws.length; i++) { if (!eq(ws[i], f[0])) continue; var at = i, ok = true;
       for (var j = 1; j < f.length && ok; j++) { if (eq(ws[at + 1], f[j])) at++; else if (ws[at + 1] != null && ws[at + 1] !== '|' && WR_NOT.indexOf(ws[at + 1]) < 0 && eq(ws[at + 2], f[j])) at += 2; else ok = false; }
-      if (!ok) continue; var neg = false; if (noNeg) return true;
+      if (!ok) continue; var neg = false; if (noNeg) return i;
       for (var b = i - 1; b >= 0 && b >= i - 6 && ws[b] !== '|'; b--) { if (WR_NOT.indexOf(ws[b]) >= 0 && !(ws[b] === 'not' && /^(as|only)$/.test(ws[b + 1] || '')) && !(ws[b] === 'no' && ws[b + 1] === 'longer')) neg = true; }
-      if (!neg) return true; } return false; }
+      if (!neg) return i; } return -1; }
   var WR_NOT = ['not', 'never', 'no', 'cannot', 'nobody', 'nothing', 'refused', 'failed', 'without', 'too', 'tried', 'almost', 'want', 'wanted', 'wants', 'hope', 'hoped', 'hopes', 'wish', 'wished', 'would', 'will', 'going', 'planned', 'if', 'unable', 'couldnt'];   /* also: wishes and plans did not happen yet */
   function wrClauses(t) { return wrWords(S(t).replace(/[,;.!?]+|\b(but|so|and|then|until|because|when|while)\b/gi, ' qqclause ')).map(function (w) { return w === 'qqclause' ? '|' : w; }); }
   function wrKeys(d) { return (d.keys || []).map(function (k) { return isArr(k) ? { w: k.map(S) } : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip, neg: !(k && k.neg === false) }; }); }
@@ -1114,6 +1327,25 @@
     return t; }
   function WR_KEYW(d) { var o = []; wrKeys(d).forEach(function (k) { k.w.forEach(function (f) { o = o.concat(wrWords(f)); }); }); return o; }
   function wrKeyHit(cw, k) { return k.w.some(function (f) { return wrHas(cw, f, k.neg === false); }); }
+  /* order:[k, k, ...] (key numbers from 0): those keys must come in that order, sentence by sentence (two parts in one sentence are fine).
+     Each is looked for in the sentence of the one before or later, so "he tried again" in the middle is not the lesson "try again" when the
+     lesson must come after the end; a hit inside a later key's phrase ("give up" in "never give up") does not count for the earlier key; a key
+     he may leave out (need) and did leave out is skipped. Returns the first key that cannot be placed, or -1. */
+  function wrSentHits(full, k, later) { var out = [];
+    S(full).split(/[.!?]+/).forEach(function (x, si) { var cw = wrClauses(x), hit = false;
+      k.w.forEach(function (f) { var from = 0, a, n = wrWords(f).length;
+        while (!hit && (a = wrAt(cw, f, k.neg === false, false, from)) >= 0) { from = a + 1;
+          var inside = later.some(function (L) { return L.w.some(function (g) { var m = wrWords(g).length, b = 0, c; if (m <= n) return false;
+            while ((c = wrAt(cw, g, L.neg === false, false, b)) >= 0) { if (c <= a && a < c + m + 1) return true; b = c + 1; } return false; }); });
+          if (!inside) hit = true; } });
+      if (hit) out.push(si); });
+    return out; }
+  function wrOrderMiss(full, d) { if (!isArr(d.order)) return -1; var K = wrKeys(d), at = 0;
+    for (var j = 0; j < d.order.length; j++) { var k = K[d.order[j]]; if (!k) continue;
+      var hits = wrSentHits(full, k, d.order.slice(j + 1).map(function (x) { return K[x]; }).filter(Boolean));
+      if (!hits.length && !wrKeyHit(wrClauses(full), k)) continue;   /* left out, and need allows it */
+      var ok = hits.filter(function (si) { return si >= at; }); if (!ok.length) return d.order[j]; at = ok[0]; }
+    return -1; }
   function wrNeed(d) { var n = wrKeys(d).length; return num(d.need) ? Math.min(d.need, n) : n; }
   function wrMin(d) { return num(d.min) ? d.min : 3; }
   function wrMax(d) { return num(d.max) ? d.max : 20; }
@@ -1121,7 +1353,7 @@
   function wrFull(d, t) { if (!d.start) return S(t).trim(); var st = S(d.start).trim(), m = S(t).trim(); if (m.toLowerCase().indexOf(st.toLowerCase()) === 0) m = m.slice(st.length).trim(); return (st + ' ' + m).trim(); }   /* he retyped the starter: it is not doubled */
   var WR_JUNK = 'blah bla lol haha hahaha hehe idk lmao umm um uh yay yayy ok okay omg wow'.split(' ');
   var WR_GLUE = 'a an the his her its their my our your in on at to of with from by he she they we into for up out off'.split(' ');
-  var WR_VERB = 'made took ran ate saw went came fell gave found flew sat put won lost told said left brought bought caught built wrote broke kept slept grew rode sang drank drove fed hid hit hung knew led let lit met paid read rose sent shook shot shut sold spent stood stuck swam taught thought threw tore wore woke can will could would should must'.split(' ');
+  var WR_VERB = 'keep keeps kept stop stops start starts ask try help give say made took ran ate saw went came fell gave found flew sat put won lost told said left brought bought caught built wrote broke kept slept grew rode sang drank drove fed hid hit hung knew led let lit met paid read rose sent shook shot shut sold spent stood stuck swam taught thought threw tore wore woke can will could would should must'.split(' ');
   function wrSent(d) { return d.sentence != null ? !!d.sentence : !/^(headline|caption|title|label|list|word|words|topic)$/i.test(S(d.what)); }
   /* the whole check, used by judge() and by err() on the model: returns '' (good) or {msg, soft}; soft = only the length, not a miss */
   function wrCheck(d, full) { var n = wrCount(full) - (d.start ? wrCount(d.start) : 0), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);   /* with a starter, min and max count his own words */
@@ -1133,9 +1365,9 @@
     if (ws.some(function (w) { return WR_JUNK.indexOf(w) >= 0; })) return { soft: true, msg: 'Some words are not part of your ' + S(d.what || 'answer') + '. Take them out.' };
     if (ws.some(function (w) { return w.length >= 3 && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
     if (wrSent(d) && n >= 5 && !ws.some(function (w) { return WR_GLUE.indexOf(w) >= 0 || /^(is|are|was|were|am|so|than|as)$/.test(w) || (w.length > 4 && /ed$/.test(w)); })) return { soft: true, msg: 'Make it a full sentence. Look again: add small words like the, his, in.' };
-    if (wrSent(d) && n >= 4 && (/^(a|an|the|and|they|he|his|of|with|to)$/.test(ws[ws.length - 1]) || ws.some(function (w, i) { return i && w === ws[i - 1] && w.length < 4; }))) return { soft: true, msg: 'Look at the end of yours. Take out extra words.' };   /* "kite stuck got it down the a" is a word list padded with small words */
+    if (wrSent(d) && n >= 4 && (/^(a|an|the|and|they|he|his|of|with|to)$/.test(ws[ws.length - 1]) || S(full).split(/[.!?]+/).some(function (x) { var v = wrWords(x); return v.some(function (w, i) { return i && w === v[i - 1] && w.length < 4; }); }))) return { soft: true, msg: 'Look at the end of yours. Take out extra words.' };   /* "kite stuck got it down the a" is a word list padded with small words */
     var small = ws.filter(function (w) { return WR_SMALL.indexOf(w) >= 0; }).length, verb = ws.some(function (w) { return (w.length > 4 && /ed$/.test(w)) || WR_VERB.indexOf(w) >= 0; }), commas = (S(full).match(/,/g) || []).length;
-    var verbish = ws.slice(1).some(function (w) { return /(s|ed|ing)$/.test(w); });
+    var verbish = ws.slice(1).some(function (w) { return /(s|ed)$/.test(w); });   /* an -ing word alone does not make a list a sentence ("puzzle hard Tuvia helping") */
     if (wrSent(d) && ((commas >= 2 && small < 2 && !verb) || (n >= 4 && !small && !verb && !verbish))) return { msg: 'That is a list of words. Look again: make one sentence that tells who did what.' };
     var cw = wrClauses(full);
     if (/^(gist|summary)$/i.test(S(d.what)) && (cw.filter(function (w, i) { return w === '|' && i < cw.length - 1 && cw[i + 1] !== '|'; }).length >= 4 || commas >= 4)) return { soft: true, msg: 'That is every step. A ' + S(d.what) + ' keeps the big idea. Look again: what went wrong, and how did it end?' };
@@ -1144,6 +1376,7 @@
     var hit = K.filter(function (k) { return wrKeyHit(cw, k); }).length;
     if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !wrKeyHit(cw, k); })[0];
       return { msg: (miss && miss.tip) || 'Look at it again. Something big is missing. Try to add it.', near: hit >= wrNeed(d) - 1 }; }
+    var om = wrOrderMiss(full, d); if (om >= 0) return { msg: om === d.order[d.order.length - 1] ? (K[om].tip || 'Look again: what comes last?') : (S(d.orderTip) || 'Look again: tell the parts in order, from first to last.'), near: true };   /* the last key not after the rest: its own tip */
     if (d.own) { var me = ws.join(' '); if (wrPass(d).some(function (x) { var b = wrWords(x).join(' '); return b.split(' ').length >= 3 && (' ' + me + ' ').indexOf(' ' + b + ' ') >= 0; })) return { msg: 'Those are the text\'s words. Try to say it in your own words.' }; }
     if (d.caps) { var t = S(full).trim(); if (!d.start && !/^["“]?[A-Z0-9א-ת]/.test(t)) return { soft: true, msg: 'Look at the first letter. Start with a capital letter.' }; if (wrSent(d) && !/[.!?]["”]?$/.test(t)) return { soft: true, msg: 'Look at the end. Finish with a period, ? or !' }; }
     return ''; }
@@ -1164,6 +1397,8 @@
       if (d.lines != null && [1, 2, 3, 4].indexOf(d.lines) < 0) return 'lines must be 1 to 4';
       if (d.plan != null && !(isArr(d.plan) && d.plan.length >= 2 && d.plan.length <= 4 && d.plan.every(function (x) { return S(x).trim(); }))) return 'plan must be 2 to 4 short parts (like Who, What went wrong, How it ended)';
       if (d.traps != null && !(isArr(d.traps) && d.traps.length <= 5 && d.traps.every(function (k) { return k && isArr(k.w) && k.w.length && S(k.tip).trim(); }))) return 'traps must be up to 5 wrong ideas, each {w:[words or phrases], tip:"what to look at again"}';
+      if (d.order != null && !(isArr(d.order) && d.order.length >= 2 && d.order.every(function (k, i) { return num(k) && k >= 0 && k < d.keys.length && d.order.indexOf(k) === i; }))) return 'order must list 2 or more different key numbers (from 0), in the order they must come';
+      if (d.orderTip != null && !S(d.orderTip).trim()) return 'orderTip must say what to fix, like "Look again: what happened first?"';
       if (d.start && S(d.model).trim().indexOf(S(d.start).trim()) !== 0) return 'model must begin with the sentence starter (start)';
       var m = wrCheck(d, S(d.model)); if (m) return 'the model does not pass its own check: ' + m.msg;
       return ''; },
@@ -1638,7 +1873,7 @@
       if (m === 'compare') h += (won || '<p class="obk-note">Which bar has more shaded?</p>') + '<div class="obk-opts cka-fbrel">' + [['gt', 'First is more'], ['lt', 'Second is more'], ['eq', 'The same']].map(function (o) { return '<button type="button" class="obk-opt' + (s.rel === o[0] ? ' cka-on' : '') + '" data-obk="rel" data-k="' + o[0] + '" aria-pressed="' + (s.rel === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
       if (won && m !== 'compare') h += won;
       if (s.msg && !s.over) h += '<p class="cka-fbmsg" aria-hidden="true">' + E(s.msg) + '</p>';   /* on a phone the upright bars are tall: the miss line shows again right under them */
-      return '<div class="cka-fbs' + (m === 'compare' || m === 'equal' ? ' two' : '') + ((m === 'compare' || m === 'equal') && !pie && Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) >= 7 ? ' cmp' : '') + '" style="--fbh:' + Math.max(400, 48 * Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) + 8) + 'px">' + h + '</div>'; },
+      return '<div class="cka-fbs' + (m === 'compare' || m === 'equal' ? ' two' : '') + ((m === 'compare' || m === 'equal') && !pie && Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) >= 6 ? ' cmp' : '') + '" style="--fbh:' + Math.max(400, 48 * Math.max(s.n[0], s.n[1] || 0, m === 'equal' ? d.eq[1] : 0) + 8) + 'px">' + h + '</div>'; },
     tap: function (d, s, a, k) { var m = fbMode(d); s.bad = -1;
       if (a === 'part') { var bk = 0, j = +k; if (String(k).indexOf(':') > 0) { bk = +String(k).split(':')[0]; j = +String(k).split(':')[1]; }
         if (!(j >= 0 && j < s.n[bk])) return; if (m === 'cut' && s.n[bk] === 1) { s.msg = 'First cut the whole into equal parts.'; return; }
@@ -1670,7 +1905,7 @@
     '@media (max-width:480px){.cka-fb{height:72px}.cka-fbh{font-size:16px}.cka-fbh em{font-size:14px}' +
     '.cka-fb.many{flex-direction:column;width:132px;height:auto}.cka-fb.many .cka-fbc{flex:none;height:46px;border-right:0;border-bottom:3px solid #1F2A44}.cka-fb.many .cka-fbc:last-child{border-bottom:0}' +
     '.cka-fbs.cmp .cka-fb{flex-direction:column;width:110px;height:var(--fbh,400px)}.cka-fbs.cmp .cka-fbc{flex:1 1 0;height:auto;border-right:0;border-bottom:3px solid #1F2A44}.cka-fbs.cmp .cka-fbc:last-child{border-bottom:0}.cka-fbs.cmp .cka-fb.many .cka-fbc{flex:1 1 0;height:auto}' +
-    '.cka-fbs.cmp>.cka-fbmsg{display:block;grid-column:1/-1}.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel,.cka-fbs.cmp>.cka-gq{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare stand side by side, the SAME height (the same whole) */
+    '.cka-fbs.cmp>.cka-fbmsg{display:block;grid-column:1/-1}.cka-fbs.cmp{grid-template-columns:1fr 1fr;gap:10px;align-items:end}.cka-fbs.cmp>.obk-note,.cka-fbs.cmp>.cka-fbrel,.cka-fbs.cmp>.cka-gq{grid-column:1/-1}.cka-fbs.cmp .cka-fbh{flex-direction:column;gap:4px;text-align:center}}';   /* on a phone, 7 or 8 parts stand up so every part stays 46 px; two bars to compare (6 parts or more) stand side by side, the SAME height (the same whole) */
 
   /* ---------- balance: he makes both sides of a balance weigh the same (KIT-WISHLIST line 12, kit-2, HoS 2026-11-29) ----------
      {type:'balance', left:[8], right:[3,'?'], pool:[2,4,5,6]}
@@ -2076,6 +2311,126 @@
   W.TLCORE.clockModel = function (m) { try { var d = { type: 'clock', h: m && m.h, m: m && m.m }; if (T.clock.err(d)) { try { console.warn('clock picture: ' + T.clock.err(d)); } catch (e) {} return ''; } css(); var t = ckGoal(d);   /* a still clock to look at (m:{type:'clock', h, m}) */
     return '<svg class="ckc-face ckc-still' + (m.sm ? ' ckc-sm' : '') + '" viewBox="-116 -116 232 232" role="img" aria-label="A clock: the short hand ' + (t % 60 ? 'is between ' + ckH(t) + ' and ' + (ckH(t) % 12 + 1) : 'points at the ' + ckH(t)) + ', the long hand points at the ' + (t % 60 ? (t % 60) / 5 : 12) + '">' + T.clock.face(d, { t: t }) + '</svg>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
+  /* ---------- lines: he copies a sentence onto three-line writing paper (KIT-WISHLIST line 18, kit-2, HoS 2026-11-29) ----------
+     Each word takes as many units as it has letters; the indent is 2 units, a finger space 1. He taps the next word, Finger space, New line and
+     Indent; the paper shows it as he goes, and a word too long for the room left is drawn cut at the edge, as a boy would split it. After a wrong
+     Check the problem is ringed, and "Back to the ring" takes him back to just before it. */
+  var LN_IND = 2, LN_FS = 46, LN_U = Math.round(LN_FS * .6);   /* a fixed-width font: every letter is .6 of the font size, so one unit is one letter */
+  function lnW(d) { return S(d.t).trim().split(/\s+/); }
+  function lnC(d) { return d.cols == null ? 20 : d.cols; }
+  function lnR(d) { return d.rows == null ? 3 : d.rows; }
+  function lnInd(d) { return d.indent !== false; }
+  /* the neat way: indent, one finger space between words, a new line only when the next word will not fit */
+  function lnPlan(d) { var W = lnW(d), C = lnC(d), o = [], x = 0; if (lnInd(d)) { o.push({ k: 'in' }); x = LN_IND; }
+    W.forEach(function (w, i) { if (i) { if (x + 1 + w.length <= C) { o.push({ k: 'sp' }); x += 1; } else { o.push({ k: 'nl' }); x = 0; } } o.push({ k: 'w', i: i }); x += w.length; });
+    return o; }
+  /* where everything he placed lands: rows of {w, x, cut}, finger-space spots, the pen's place. A word with no room is cut at the edge
+     (at least one letter and the hyphen); with no room at all it starts the next line. Nothing is ever drawn past the edge. */
+  function lnLay(d, ops) { var W = lnW(d), C = lnC(d), R = [], r;
+    var row = function () { r = { it: [], sp: [], x: 0, ind: false }; R.push(r); }; row();
+    ops.forEach(function (o) {
+      if (o.k === 'in') { r.ind = true; r.x += LN_IND; }
+      else if (o.k === 'sp') { if (r.x < C) r.sp.push(r.x); r.x += 1; }
+      else if (o.k === 'nl') row();
+      else { var w = W[o.i], fit = C - r.x - 1;
+        if (r.x + w.length <= C) { r.it.push({ w: w, x: r.x }); r.x += w.length; }
+        else if (fit >= 1) { r.it.push({ w: w.slice(0, fit) + '-', x: r.x, cut: 1 }); row(); r.it.push({ w: w.slice(fit), x: 0, cut: 2 }); r.x = w.length - fit; }
+        else { row(); r.it.push({ w: w, x: 0 }); r.x = w.length; } } });
+    return R; }
+  function lnUsed(s) { return s.ops.filter(function (o) { return o.k === 'w'; }).length; }
+  /* the first problem: {msg, r, x, back} (r = line, x = unit, back = how many steps to keep for "Back to the ring") */
+  function lnFault(d, ops) { var W = lnW(d), C = lnC(d), ri = 0, x = 0, gap = 0, start = true, last = -1, ind = false, q = function (w) { return '"' + w + '"'; };
+    for (var n = 0; n < ops.length; n++) { var o = ops[n], nx = ops[n + 1];
+      if (o.k === 'in') { if (!lnInd(d)) return { msg: 'You tapped Indent. This one starts at the edge.', r: ri, x: x - gap, back: n - gap };   /* the screen only lets Indent go first; these keep odd data honest */
+        if (ri) return { msg: 'Line ' + (ri + 1) + ' got an indent. Only line 1 gets one.', r: ri, x: x - gap, back: n - gap };
+        if (!start) return { msg: 'You put an indent between words. It goes first.', r: ri, x: x - gap, back: n - gap };
+        if (ind) return { msg: 'You put in a second indent. One is enough.', r: ri, x: x, back: n };
+        ind = true; x += LN_IND; continue; }
+      if (o.k === 'sp') {
+        if (start) return { msg: ri ? 'You put a space first. A new line starts at the edge.' : !lnInd(d) ? 'You put a space first. This one starts at the edge.' : ind ? 'You put a space after the indent. The indent is enough.' : 'You used a space. A paragraph starts with Indent.', r: ri, x: x, back: n };
+        if (!nx || nx.k === 'nl') return { msg: 'You left a space at the line\'s end. Take it away.', r: ri, x: x - gap, back: n - gap };
+        gap++; x += 1; continue; }
+      if (o.k === 'nl') { var nw = W[last + 1]; if (nw != null && x + 1 + nw.length <= C) return { msg: 'You moved down too soon. ' + q(nw) + ' still fit on that line.', r: ri, x: x, back: n };
+        ri++; x = 0; gap = 0; start = true; ind = false; continue; }
+      var w = W[o.i];
+      if (!ri && start && lnInd(d) && !ind) return { msg: 'You started at the edge. A paragraph starts in a bit.', r: 0, x: 0, back: n };
+      if (!start && gap === 0) return { msg: 'You squeezed ' + q(W[last]) + ' and ' + q(w) + ' together. Leave a finger space.', r: ri, x: x, back: n };
+      if (!start && gap > 1) return { msg: 'Too big a gap before ' + q(w) + '. Use one finger space.', r: ri, x: x - gap, back: n - gap };
+      if (x + w.length > C) return { msg: C - x - 1 >= 1 ? q(w) + ' got split. Tap New line, then write it whole.' : q(w) + ' had no room. Tap New line before it.', r: ri, x: x, back: n - gap };
+      x += w.length; gap = 0; start = false; last = o.i; }
+    return null; }
+  T.lines = { check: true,
+    err: function (d) { if (typeof d.t !== 'string') return 't is the sentence he copies (a string)';
+      var W = lnW(d), C = lnC(d), R = lnR(d);
+      if (W.length < 3 || W.length > 12) return 't has 3 to 12 words';
+      if (/[\u0590-\u05FF]/.test(d.t)) return 'lines copies English (left to right); Hebrew needs its own kind';
+      if (W.some(function (w) { return !/[A-Za-z0-9]/.test(w); })) return 'every word has a letter (a mark like - or , goes with its word)';
+      if (d.q != null && S(d.q).trim() !== S(d.t).trim()) return 'q, when given, is the same sentence as t (he copies what he reads)';
+      if (!(num(C) && C >= 14 && C <= 30 && C % 1 === 0)) return 'cols is a whole number 14-30 (letters a line holds)';
+      if (R !== 2 && R !== 3) return 'rows is 2 or 3';
+      if (d.indent != null && typeof d.indent !== 'boolean') return 'indent is true or false';
+      if (W.some(function (w) { return w.length > C - LN_IND - 1; })) return 'every word must fit on a line with room to spare (a word of at most ' + (C - LN_IND - 1) + ' letters)';
+      var P = lnPlan(d), rows = 1 + P.filter(function (o) { return o.k === 'nl'; }).length;
+      if (rows < 2) return 'the sentence must need a second line (he has to move a word down whole): use more words or fewer cols';
+      if (rows > R) return 'the sentence needs ' + rows + ' lines when written neatly; rows is ' + R;
+      if (!P.some(function (o, i) { return o.k === 'nl' && W[P[i + 1].i].length >= 3; })) return 'the word that moves down must have 3 or more letters (so a split word could happen)';
+      /* no close calls: each line of the neat way that is followed by a moved word ends 3 or more units from the edge (so a missed New line always shows a split word),
+         the last line ends a unit from it, and each word that moves down misses by 2 or more */
+      var x = 0, bad = ''; P.forEach(function (o, i) { if (o.k === 'in') x += LN_IND; else if (o.k === 'sp') x += 1; else if (o.k === 'w') x += W[o.i].length;
+        if (o.k === 'nl' && x > C - 3) bad = 'a line of the neat way ends too near the edge (leave 3 spaces, so a missed New line shows a split word): change cols';
+        if (i === P.length - 1 && x > C - 1) bad = 'the last line fills the line to the edge: change cols by one';
+        if (o.k === 'nl') { if (x + 1 + W[P[i + 1].i].length < C + 2) bad = '"' + W[P[i + 1].i] + '" only just misses the line: change cols by one'; x = 0; } });
+      return bad; },
+    init: function () { return { ops: [] }; },
+    plan: lnPlan,
+    say: function () { return 'Copy the sentence onto the lines.'; },
+    how: function (d) { return (lnInd(d) ? 'Start with an indent. ' : '') + 'Leave one finger space between words. If a word will not fit, tap New line first.'; },
+    label: function (d) { return 'Lines: ' + d.t; },
+    /* the paper (three writing lines a row: blue top, dashed middle, red line letters sit on), the edge, finger-space dots, the indent arrow,
+       the pen, the ring. Each word is in a fixed-width font that fills its boxes exactly, so every finger space looks the same. */
+    paper: function (d, s, ops) { var C = lnC(d), R = lnLay(d, ops), n = Math.max(lnR(d), R.length), U = LN_U, F = LN_FS, RH = Math.round(F * 1.9), P0 = 20, X0 = P0 + 18, wid = X0 + C * U + 26, top = Math.round(F * 1.05),
+        base = function (i) { return P0 + top + i * RH; }, X = function (u) { return X0 + u * U; }, hgt = base(n - 1) + Math.round(F * .55) + P0;
+      var g = '<rect x="6" y="6" width="' + (wid - 2) + '" height="' + (hgt - 2) + '" rx="10" fill="#1F2A44" opacity=".08"/><rect x="2" y="2" width="' + (wid - 4) + '" height="' + (hgt - 4) + '" rx="10" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
+      for (var i = 0; i < n; i++) { var b = base(i); g += '<path d="M12 ' + (b - Math.round(F * .74)) + 'H' + (wid - 12) + '" stroke="#7FA7E8" stroke-width="3"/><path d="M12 ' + (b - Math.round(F * .37)) + 'H' + (wid - 12) + '" stroke="#9DB7E8" stroke-width="3" stroke-dasharray="12 9"/><path d="M12 ' + b + 'H' + (wid - 12) + '" stroke="#D9534F" stroke-width="4"/>'; }
+      g += '<path d="M' + X(C) + ' 10V' + (hgt - 10) + '" stroke="#D9534F" stroke-width="3" stroke-dasharray="7 7" opacity=".5"/>';
+      R.forEach(function (r, i) { var b = base(i);
+        if (r.ind) g += '<path d="M' + (X(0) + 3) + ' ' + (b - 12) + 'h' + (LN_IND * U - 14) + '" stroke="#0E7C86" stroke-width="4" stroke-linecap="round" marker-end="url(#ln-ar)"/>';
+        r.sp.forEach(function (sx) { g += '<circle class="cka-ln-dot" cx="' + X(sx + .5) + '" cy="' + (b - 9) + '" r="6" fill="#0E7C86" opacity=".6"/>'; });
+        r.it.forEach(function (t) { g += '<text x="' + X(t.x) + '" y="' + b + '" textLength="' + (t.w.length * U) + '" lengthAdjust="spacingAndGlyphs" font-size="' + F + '" font-weight="700" fill="#1F2A44" font-family="ui-monospace,\'Cascadia Mono\',\'DejaVu Sans Mono\',Menlo,Consolas,\'Liberation Mono\',monospace">' + E(t.w) + '</text>'; }); });
+      if (!s.ok && !s.solved && lnUsed(s) < lnW(d).length) { var L = R[R.length - 1]; g += '<path class="cka-ln-pen" d="M' + (X(Math.min(L.x, C)) + 3) + ' ' + (base(R.length - 1) - F * .82) + 'v' + (F * .9) + '" stroke="#E8590C" stroke-width="4" stroke-linecap="round"/>'; }
+      if (s.mark) g += '<circle cx="' + X(Math.min(s.mark.x, C - 1) + .5) + '" cy="' + (base(s.mark.r) - F * .32) + '" r="' + (F * .6) + '" fill="none" stroke="#C62828" stroke-width="4" stroke-dasharray="9 6"/>';
+      return '<svg class="cka-ln-svg" viewBox="0 0 ' + wid + ' ' + hgt + '" role="img" aria-label="' + E('Writing paper: ' + R.map(function (r) { return (r.ind ? '(indent) ' : '') + r.it.map(function (t) { return t.w; }).join(' '); }).join(' / ')) + '">' +
+        '<defs><marker id="ln-ar" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0E7C86"/></marker></defs>' + g + '</svg>'; },
+    view: function (d, s) { var Wd = lnW(d), used = lnUsed(s), done = s.ok || s.solved || s.over, full = used >= Wd.length, R = lnLay(d, s.ops);
+      var btn = function (a, txt, off, extra) { return '<button type="button" class="obk-tile cka-ln-b' + (extra || '') + '" data-obk="' + a + '"' + (off ? ' disabled' : '') + '>' + txt + '</button>'; };
+      var h = '<div class="cka-ln"><div class="cka-ln-p">' + T.lines.paper(d, s, s.ops) + '</div>';
+      if (s.ok || s.solved) h += '<p class="cka-ln-tell ok" aria-live="polite">' + (s.solved && !s.ok ? 'This is the neat way. ' : '') + (lnInd(d) ? 'Indent, ' : '') + 'one finger space, whole words.</p>';
+      h += '<div class="cka-ln-tools">' + (s.mark && !done ? btn('lbk', 'Back to the ring', false, ' ring') : '') + (lnInd(d) ? btn('lin', 'Indent', done || full || s.ops.length > 0) : '') + btn('lsp', 'Finger space', done || full) + btn('lnl', 'New line', done || full || R.length >= lnR(d)) + btn('lun', 'Undo', done || !s.ops.length, ' back') + '</div>';
+      h += '<div class="cka-ln-words" aria-label="the next words to copy">' + Wd.map(function (w, i) { if (i < used || i > used + 2) return ''; return '<button type="button" class="obk-tile cka-ln-w' + (i > used ? ' soon' : '') + '" data-obk="lw" data-k="' + i + '"' + (i !== used || done ? ' disabled' : '') + (i === used ? ' aria-label="next word: ' + E(w) + '"' : '') + '>' + E(w) + '</button>'; }).join('') + '</div>';   /* the next word, and the two after it; copied words are on the paper */
+      return h + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.solved) return; var Wd = lnW(d), used = lnUsed(s);
+      if (a === 'lbk') { if (s.back == null) return; s.ops = s.ops.slice(0, s.back); }
+      else if (a === 'lun') { if (!s.ops.length) return; s.ops.pop(); }
+      else if (used >= Wd.length) return;
+      else if (a === 'lw') { if (+k !== used) return; s.ops.push({ k: 'w', i: used }); }
+      else if (a === 'lsp') s.ops.push({ k: 'sp' });
+      else if (a === 'lin') { if (s.ops.length || !lnInd(d)) return; s.ops.push({ k: 'in' }); }   /* an indent goes only before the first word */
+      else if (a === 'lnl') { if (lnLay(d, s.ops).length >= lnR(d)) return; s.ops.push({ k: 'nl' }); }
+      else return;
+      s.mark = null; s.back = null; s.bad = false; },
+    ready: function (d, s) { return lnUsed(s) === lnW(d).length && !s.bad; },   /* after a wrong Check, Check waits until he changes something */
+    judge: function (d, s) { var f = lnFault(d, s.ops); if (!f) { s.mark = null; s.back = null; return { ok: true }; } s.mark = { r: f.r, x: f.x }; s.back = f.back; s.bad = true; return { ok: false, msg: f.msg }; },
+    solve: function (d, s) { s.ops = lnPlan(d); s.mark = null; s.back = null; s.bad = false; }
+  };
+  CSS += '.cka-ln{width:100%;max-width:680px;margin:0 auto;display:grid;gap:8px;justify-items:center}' +
+    '.cka-ln-p{width:100%}.cka-ln-svg{display:block;width:100%;height:auto;max-height:22vh;margin:0 auto}' +
+    '.cka-ln-words,.cka-ln-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}' +
+    '.cka-ln .cka-ln-w{font-size:20px;padding:0 12px}.cka-ln .cka-ln-w.soon{opacity:.45}.cka-ln-words{min-height:48px}' +
+    '.cka-ln .cka-ln-b{font-size:16px;padding:0 10px;height:46px;min-height:46px}.cka-ln .cka-ln-b:disabled{opacity:.4}.cka-ln .cka-ln-b.ring{border-color:#C62828;color:#C62828}' +
+    '.cka-ln-tell{margin:0;font-weight:800;font-size:18px;color:#1F2A44;text-align:center}.cka-ln-tell.ok{color:#1E7A46}' +
+    '@media (max-width:899px){.cka-ln .cka-ln-b{font-size:15px;padding:0 8px}}' +
+    '@media (min-width:900px){.cka-ln{grid-template-columns:minmax(0,1fr) auto;align-items:center;max-width:none}.cka-ln-p{grid-column:1;grid-row:1}.cka-ln-tools{grid-column:2;grid-row:1;flex-direction:column;flex-wrap:nowrap}.cka-ln-tell,.cka-ln-words{grid-column:1 / span 2}.cka-ln-svg{max-height:30vh}.cka-ln .cka-ln-b{height:48px;min-height:48px;font-size:16px}}' +
+    '@media (prefers-reduced-motion:no-preference){.cka-ln-pen{animation:cka-ln-blink 1s steps(1) infinite}}@keyframes cka-ln-blink{50%{opacity:0}}';
   /* ---------- edit: he finds the mistakes in a real sentence and fixes each one (KIT-WISHLIST line 8, kit-2, HoS 2026-11-29) ---------- */
   /* {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.', hint:'Say: Yesterday I...'}]}
      t: the text (3 to 40 words). fix: 1 to 5 mistakes. at: the wrong word as written in t (n: which one, 0 = first, when it is in t more than once);
@@ -2175,6 +2530,9 @@
      ask      count (default): after he covers it, he picks the area. multiply (rectangles only): he picks the matching equation
               (rows x squares in a row). none: covering it is the whole task.
      unit     what one square is ('square feet'); sides:true labels the two sides of a rectangle (w and h, with unit_side, e.g. 'ft')
+     askq     the question after he covers it (optional, 60 letters or fewer), when the squares are not floor area, e.g. chairs in rows:
+              'Which fact shows the rows?' (default: 'Which one finds the area?' or 'What is the area?'). A unit without the word square
+              (chairs, seats) also changes the tip under the grid: 'Tap a square to put one chair there.'
      o        the answer choices (2-4, the right one included); made from the common mistakes when left out (adding the sides, the edge).
      He taps every square inside the outline (tap again to lift a mat). Only inside squares can be tapped, so no gaps and no overlaps.
      m:{type:'area', ...} on a learn card draws the covered shape (sides labelled when sides:true): information only. */
@@ -2203,6 +2561,7 @@
       if (['count', 'multiply', 'none'].indexOf(d.ask || 'count') < 0) return 'ask must be count, multiply or none';
       if (d.ask === 'multiply' && !rect) return 'ask multiply is for rectangles (w and h)';
       if (d.unit_side != null && (!S(d.unit_side).trim() || S(d.unit_side).length > 8)) return 'unit_side must be a short word (like ft), 8 letters or fewer';
+      if (d.askq != null && (!S(d.askq).trim() || S(d.askq).length > 60)) return 'askq must be a short question, 60 letters or fewer';
       if ((d.ask || 'count') === 'none' && (d.o != null || d.a != null)) return 'ask none has no question: leave out o and a';
       if (d.a != null && d.o == null) return 'a (the right answer) needs o (the choices)';
       if (d.o != null) { if (!isArr(d.o) || d.o.length < 2 || d.o.length > 4) return 'o must be 2 to 4 answer choices'; if (d.o.map(S).indexOf(S(d.a)) < 0) return 'a (the right answer) must be one of o'; if (new Set(d.o.map(S)).size < d.o.length) return 'two answer choices are the same'; }
@@ -2233,8 +2592,8 @@
       var key = d.unit ? '<p class="cka-ark"><span class="cka-ac on mini" aria-hidden="true"></span> = 1 ' + E(arOne(d.unit)) + '</p>' : '';
       if (still) return '<div class="cka-arwrap still" role="img" aria-label="' + E(T.area.label(d) + (d.unit ? ', ' + cells.length + ' ' + d.unit : '')) + '">' + g + key + '</div>';
       var low = '';
-      if (s.phase === 'tile') low = '<p class="obk-note" aria-live="polite">' + (done ? 'Keep covering. Each full row shows its count.' : 'Tap a square to lay a mat.') + '</p>';
-      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
+      if (s.phase === 'tile') low = '<p class="obk-note" aria-live="polite">' + (done ? 'Keep covering. Each full row shows its count.' : (d.unit && !/square/i.test(S(d.unit)) ? 'Tap a square to put one ' + E(arOne(d.unit)) + ' there.' : 'Tap a square to lay a mat.')) + '</p>';
+      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.askq ? E(d.askq) : d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
           return '<button class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && o === arAns(d) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + E(o) + '</button>'; }).join('') + '</div>';
       return '<div class="cka-arwrap' + (s.ok ? ' lit' : '') + '">' + g + key + low + '</div>'; },
     tap: function (d, s, act, k) { var cells = arCells(d);
@@ -2698,6 +3057,292 @@ T.coins={ check:true,
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
   CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } @media (max-width:640px){ .obk-bank{ flex-wrap:nowrap; gap:6px; } .obk-bank .obk-cb{ flex:1 1 0; min-width:0; padding:4px 2px; border-radius:14px; } .obk-bank .obk-cb svg{ max-width:100%; height:auto; } .obk-bank .obk-cb span{ font-size:13px; line-height:1.1; text-align:center; } .obk-purse{ min-height:72px; } } .obk-coin{ display:block; }';
 
+  /* ---------- polygon: draw a shape by tapping dots on a dot grid (KIT-WISHLIST line 16, kit-3, 2026-11-29) ----------
+     {type:'polygon', want:'pentagon', cols:6, rows:5}   want: 'triangle', 'quadrilateral', 'pentagon', 'hexagon', 'square', 'rectangle',
+     or a number of sides 3-8. He taps dots in order to place the corners; a side draws from each corner to the next; tapping his first dot
+     closes the shape; "Take back" removes the last corner. Check counts the real sides and corners: dots on one straight line make ONE side,
+     sides that cross are refused, a square needs 4 equal sides and 4 square corners, a rectangle 4 square corners. Every miss says what
+     to look at (how many sides he made, the straight line, the crossing side, the corner) and keeps his drawing so he can fix it.
+     cols 4-7, rows 4-6 (dots 44 px+ on a phone). */
+  var PGW = { triangle: 3, quadrilateral: 4, pentagon: 5, hexagon: 6, square: 4, rectangle: 4 };
+  var PGN = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon' };
+  function pgSides(d) { return typeof d.want === 'number' ? d.want : PGW[d.want]; }
+  function pgName(d) { return typeof d.want === 'number' ? 'a shape with ' + d.want + ' sides' : 'a ' + d.want; }
+  function pgCr(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+  function pgCross(p1, p2, p3, p4) {   /* do segments p1p2 and p3p4 meet (touching counts)? */
+    var d1 = pgCr(p3, p4, p1), d2 = pgCr(p3, p4, p2), d3 = pgCr(p1, p2, p3), d4 = pgCr(p1, p2, p4);
+    var on = function (a, b, c) { return Math.min(a[0], b[0]) <= c[0] && c[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= c[1] && c[1] <= Math.max(a[1], b[1]); };
+    if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
+    return (d1 === 0 && on(p3, p4, p1)) || (d2 === 0 && on(p3, p4, p2)) || (d3 === 0 && on(p1, p2, p3)) || (d4 === 0 && on(p1, p2, p4)); }
+  function pgShape(v) {   /* the real corners of a closed path: drop corners on a straight line */
+    var n = v.length, c = [], i; for (i = 0; i < n; i++) { if (pgCr(v[(i + n - 1) % n], v[i], v[(i + 1) % n]) !== 0) c.push(v[i]); }
+    var crossed = false; for (i = 0; i < n; i++) for (var j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; if (pgCross(v[i], v[(i + 1) % n], v[j], v[(j + 1) % n])) crossed = true; }
+    return { corners: c, crossed: crossed, straight: n - c.length }; }
+  T.polygon = { check: true,
+    err: function (d) {
+      var k = pgSides(d); if (!(k >= 3 && k <= 8 && k % 1 === 0)) return "want must be triangle, quadrilateral, pentagon, hexagon, square, rectangle, or a number of sides 3-8";
+      var c = d.cols == null ? 6 : d.cols, r = d.rows == null ? 5 : d.rows;
+      if (!(c === +c && c % 1 === 0 && c >= 4 && c <= 7)) return 'cols must be 4 to 7 dots across';
+      if (!(r === +r && r % 1 === 0 && r >= 4 && r <= 6)) return 'rows must be 4 to 6 dots down';
+      if (k > 6 && (c < 5 || r < 5)) return 'a shape with ' + k + ' sides needs at least 5 dots across and 5 down';
+      return ''; },
+    init: function (d) { return { v: [], closed: false }; },
+    say: function (d) { return 'Draw ' + pgName(d) + ' on the dots.'; },
+    how: function (d) { return 'Count its sides first. Put one dot at each corner. Go around the shape. Tap your first dot to end it.' + (d.want === 'square' ? ' Make all 4 sides the same length.' : ''); },   /* never the number: knowing it is the skill (DESIGN 6b) */
+    label: function (d) { return 'Draw ' + pgName(d); },
+    view: function (d, s, c) { c = c || {}; var cols = d.cols || 6, rows = d.rows || 5, v = s.v, done = !!(s.ok || s.over), i;
+      var key = function (p) { return p[0] + ',' + p[1]; }, used = {}; v.forEach(function (p, i2) { used[key(p)] = i2 + 1; });
+      var pts = v.map(function (p) { return (p[0] + 0.5) + ',' + (p[1] + 0.5); }).join(' ');
+      var svg = '<svg class="ckp-lines" viewBox="0 0 ' + cols + ' ' + rows + '" preserveAspectRatio="none" aria-hidden="true">' +
+        (v.length > 1 ? (s.closed ? '<polygon points="' + pts + '" fill="rgba(76,141,240,.22)" stroke="#2A54A8" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' : '<polyline points="' + pts + '" fill="none" stroke="#2A54A8" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>') : '') + '</svg>';
+      var g = '<div class="ckp-grid' + (s.closed ? ' closed' : '') + (s.ok ? ' lit' : '') + '" style="--c:' + cols + ';--r:' + rows + '">' + svg;
+      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) { var u = used[x + ',' + y], first = u === 1 && v.length >= 3 && !s.closed;
+        g += '<button type="button" class="ckp-dot' + (u ? ' on' : '') + (first ? ' first' : '') + '" data-obk="dot" data-k="' + x + ',' + y + '"' + (done ? ' disabled' : '') +
+          ' aria-label="dot ' + (x + 1) + ' across, ' + (y + 1) + ' down' + (u ? ', corner ' + u : '') + (first ? ', tap to close the shape' : '') + '"><i></i></button>'; }
+      g += '</div>';
+      var note = done && s.closed ? 'It has ' + pgShape(v).corners.length + ' sides and ' + pgShape(v).corners.length + ' corners.' : s.closed ? 'Your shape is done. Tap Check.' : v.length === 0 ? 'Tap a dot to start.' : v.length >= 3 ? 'Tap the next dot, or your first dot to end the shape.' : 'Tap the next dot.';   /* no count before Check: counting is his job */
+      var h = '<div class="ckp">';   /* the buttons sit above the dots, so on a phone they never hide under the Check bar */
+      if (!done) h += '<div class="ckp-row"><button type="button" class="obk-btn ckp-b" data-obk="back"' + (v.length ? '' : ' disabled') + '>↶ Take back</button><button type="button" class="obk-btn ckp-b" data-obk="clear"' + (v.length ? '' : ' disabled') + '>Start again</button></div>';
+      return h + '<p class="obk-note ckp-note" aria-live="polite">' + E(note) + '</p>' + g + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.over) return;
+      if (a === 'back') { if (s.closed) s.closed = false; else s.v.pop(); return; }
+      if (a === 'clear') { s.v = []; s.closed = false; return; }
+      if (a !== 'dot' || s.closed) return;
+      var p = String(k).split(',').map(Number), cols = d.cols || 6, rows = d.rows || 5;
+      if (p.length !== 2 || !(p[0] >= 0 && p[0] < cols && p[1] >= 0 && p[1] < rows)) return;
+      var at = s.v.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; });
+      if (at === 0 && s.v.length >= 3) { s.closed = true; return; }
+      if (at === 0) { s.msg = 'Make at least 3 corners first. Then tap your first dot to end the shape.'; return; }
+      if (at > 0) { s.msg = 'That dot is already a corner. Tap a new dot, or your first dot to close it.'; return; }
+      if (s.v.length >= 12) { s.msg = 'That is a lot of dots. Take some back.'; return; }
+      s.v.push(p); },
+    ready: function (d, s) { return s.closed; },
+    judge: function (d, s) { var g = pgShape(s.v), n = g.corners.length, k = pgSides(d), sq = function (a, b) { return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]); };
+      var open = function (m) { s.closed = false; return { ok: false, msg: m }; };
+      if (g.crossed) return open('Look: two of your sides cross. Tap the dots in order, around the shape.');
+      if (n < 3) return open('Look: that is a straight line, not a shape. Take back a dot and make a corner.');
+      if (n !== k) return open('Look: your shape has ' + n + ' sides' + (g.straight ? ' (dots on one straight line make one side)' : '') + '. ' + (typeof d.want === 'number' ? 'You need ' + k + '.' : 'A ' + d.want + ' has ' + k + '.') + ' Count the sides.');
+      if (d.want === 'square' || d.want === 'rectangle') { var c = g.corners, right = true, eq = true;
+        for (var i = 0; i < 4; i++) { var a = c[(i + 3) % 4], b = c[i], e = c[(i + 1) % 4]; if ((a[0] - b[0]) * (e[0] - b[0]) + (a[1] - b[1]) * (e[1] - b[1]) !== 0) right = false; if (sq(c[i], c[(i + 1) % 4]) !== sq(c[0], c[1])) eq = false; }
+        if (!right) return open('Look: every corner of a ' + d.want + ' is a square corner, like the corner of a page.');
+        if (d.want === 'square' && !eq) return open('Look: a square has 4 sides of the same length. Count the dots along each side.'); }
+      return { ok: true }; },
+    solve: function (d, s) { var k = pgSides(d);   /* every shown answer fits the smallest grid allowed for it (4 x 4; 5 x 5 for 7 and 8 sides) */
+      var M = { 3: [[0, 3], [1, 0], [3, 3]], 4: d.want === 'square' ? [[0, 0], [3, 0], [3, 3], [0, 3]] : d.want === 'rectangle' ? [[0, 1], [3, 1], [3, 3], [0, 3]] : [[0, 0], [2, 0], [3, 3], [0, 3]],
+        5: [[1, 0], [3, 1], [3, 3], [0, 3], [0, 1]], 6: [[1, 0], [2, 0], [3, 1], [2, 3], [1, 3], [0, 1]], 7: [[1, 0], [3, 0], [4, 2], [3, 4], [1, 4], [0, 3], [0, 1]], 8: [[1, 0], [3, 0], [4, 1], [4, 3], [3, 4], [1, 4], [0, 3], [0, 1]] }[k];
+      s.v = M.map(function (p) { return p.slice(); }); s.closed = true; }
+  };
+  CSS += '.ckp{width:100%;max-width:560px;margin:0 auto;display:grid;gap:8px;justify-items:center}' +
+    '.ckp-grid{position:relative;display:grid;grid-template-columns:repeat(var(--c),50px);grid-template-rows:repeat(var(--r),50px);background:#FFFDF6;border:2px solid #EAD9AE;border-radius:16px;padding:4px}' +
+    '.ckp-lines{position:absolute;left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none;z-index:1}' +
+    '.ckp-dot{all:unset;box-sizing:border-box;width:50px;height:50px;display:grid;place-items:center;cursor:pointer;position:relative;z-index:2;border-radius:50%}' +
+    '.ckp-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#8A94A6}.ckp-dot:hover i{background:#3B6FD8;transform:scale(1.3)}' +
+    '.ckp-dot.on i{width:18px;height:18px;background:#2A54A8;box-shadow:0 0 0 3px #fff}.ckp-dot.first i{background:#E07B39;box-shadow:0 0 0 4px #FFE2C7}' +
+    '.ckp-dot:focus-visible{outline:3px solid #E0AE4F;outline-offset:-4px}.ckp-grid.lit{border-color:#3FA36B;box-shadow:0 0 0 3px rgba(63,163,107,.3)}' +
+    '.ckp-row{display:flex;gap:10px;flex-wrap:nowrap;justify-content:center}.ckp-b{min-height:46px;font-size:17px;white-space:nowrap}.ckp-note{margin:0;text-align:center}' +
+    '@media (max-width:640px){.ckp-grid{grid-template-columns:repeat(var(--c),46px);grid-template-rows:repeat(var(--r),46px)}.ckp-dot{width:46px;height:46px}.ckp{gap:4px}.ckp-row{width:100%;max-width:330px}.ckp-b{flex:1 1 0;min-width:0;font-size:15px;padding:0 8px}.ckp-note{font-size:15px}}';
+
+  /* ---------- numberline: he PUTS fractions, decimals and whole numbers on a number line himself (KIT-WISHLIST line 21, kit-3, 2026-11-30) ----------
+     {type:'numberline', from:0, to:1, step:'1/4', pts:['3/4']}
+     from, to  the two ends (numbers or strings: 0, 1, 2, '0.3', 240); always printed under their marks
+     step      what one space is worth: '1/4', '0.1', '0.05', 10 (or d:4, the same as step '1/4'); 2 to 20 spaces from end to end
+     pts       1 to 3 values he puts on the line ('3/4', '1 1/2', '7/4', '0.35', 246), each on a mark, inside the line, and never printed
+     names     a name for each point (['Shimi', 'Nachman']), 12 letters or fewer; the chip shows the name and the value
+     show      extra labels printed under their marks, as anchors (['1/2'] or ['0.5']). A fraction line (step 1/d) also prints every whole number.
+     cut:true  a fraction line with whole-number ends: he first cuts each whole into d equal parts (− and +, then Check), then places
+     then      'compare' (2 points): after placing them he taps <, > or = ;  'round' (1 point): he taps the end it is nearer to (halfway goes up)
+     He picks a point (its chip), then taps the line or drags along it (it snaps to the nearest mark), or moves it with ◀ ▶ (44 px buttons).
+     "Do it with me" shows how many spaces the point is from the start. A miss says which way he is off and how to count the spaces.
+     m:{type:'numberline', from, to, step, pts, show} on a learn card draws the line with the points on it (a picture; its points may be printed). */
+  function nlG(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function nlR(n, d) { if (d < 0) { n = -n; d = -d; } var g = nlG(n, d); return { n: n / g, d: d / g }; }
+  function nlP(v) { if (typeof v === 'number') { if (!isFinite(v)) return null; v = String(v); } v = S(v).trim(); var m;
+    if ((m = /^(-?)(\d+)$/.exec(v))) return nlR((m[1] ? -1 : 1) * +m[2], 1);
+    if ((m = /^(-?)(\d*)\.(\d{1,3})$/.exec(v))) { var p = Math.pow(10, m[3].length); return nlR((m[1] ? -1 : 1) * (+(m[2] || 0) * p + +m[3]), p); }
+    if ((m = /^(\d+)\/(\d+)$/.exec(v)) && +m[2] > 0) return nlR(+m[1], +m[2]);
+    if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(v)) && +m[3] > 0 && +m[2] > 0 && +m[2] < +m[3]) return nlR(+m[1] * +m[3] + +m[2], +m[3]);
+    return null; }
+  function nlSub(a, b) { return nlR(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function nlDiv(a, b) { return nlR(a.n * b.d, a.d * b.n); }
+  function nlStep(d) { if (d.d != null) return d.d === Math.floor(d.d) && d.d >= 2 && d.d <= 12 ? nlR(1, d.d) : null; var st = nlP(d.step); return st && st.n > 0 ? st : null; }
+  function nlStepT(d) { return d.d != null ? '1/' + d.d : S(d.step); }
+  function nlK(d, v) { var a = nlP(d.from), st = nlStep(d), x = nlP(v); if (!a || !st || !x) return null; var q = nlDiv(nlSub(x, a), st); return q.d === 1 ? q.n : null; }   /* which mark v is on (0 = from), or null when it is not on a mark */
+  function nlN(d) { return nlK(d, d.to); }
+  function nlFrac(d) { var st = nlStep(d); return !!st && st.n === 1 && st.d > 1 && !/\./.test(nlStepT(d)); }   /* a fraction line: each space is 1/d */
+  function nlVal(d, k) { var a = nlP(d.from), st = nlStep(d); return nlR(a.n * st.d + k * st.n * a.d, a.d * st.d); }
+  function nlLabels(d) { var L = {}, n = nlN(d), st0 = nlStep(d); if (nlFrac(d) || (st0 && st0.d > 1)) for (var k = 0; k <= n; k++) { var v = nlVal(d, k); if (v.d === 1) L[k] = String(v.n); }   /* every whole number is an anchor (0, 1, 2) on fraction and decimal lines */
+    L[0] = S(d.from); L[n] = S(d.to); (isArr(d.show) ? d.show : []).forEach(function (x) { var k = nlK(d, x); if (k != null) L[k] = S(x); }); return L; }
+  function nlName(d, i) { return isArr(d.names) ? S(d.names[i]) + '’s ' + S(d.pts[i]) : S(d.pts[i]); }
+  function nlList(d) { var p = d.pts.map(S); return p.length === 1 ? p[0] : p.length === 2 ? p[0] + ' and ' + p[1] : p[0] + ', ' + p[1] + ' and ' + p[2]; }
+  function nlDp(d) { var f = function (t) { var m = /\.(\d+)$/.exec(S(t)); return m ? m[1].length : 0; }; return Math.max(f(nlStepT(d)), f(d.from)); }   /* enough places for the step and the start (0.05 + 0.1 = 0.15) */
+  function nlFmt(d, k) { var v = nlVal(d, k), dp = nlDp(d); return dp ? String(parseFloat((v.n / v.d).toFixed(dp))) : v.d === 1 ? String(v.n) : v.n + '/' + v.d; }   /* 0.1, not 0.10 (read aloud as it is written) */
+  function nlErr(d, model) { var a = nlP(d.from), b = nlP(d.to), st = nlStep(d);
+    if (!a || !b) return 'give from and to (numbers like 0, 1, 0.3 or 240)';
+    if (d.d != null && d.step != null) return 'give step or d, not both';
+    if (!st) return 'give step (what one space is worth, like 1/4, 0.1 or 10) or d (2 to 12 equal parts in one whole)';
+    if (nlSub(b, a).n <= 0) return 'to must be more than from';
+    if (a.n < 0) return 'from must be 0 or more (this kit is for Grades 2-5)';
+    if (d.d == null && S(d.step).indexOf('/') >= 0 && (st.n !== 1 || S(d.step).trim() !== '1/' + st.d)) return 'a fraction step must be one part, like 1/4 (not ' + S(d.step) + ')';
+    if (d.d == null && S(d.step).indexOf('/') < 0 && (S(d.from).indexOf('/') >= 0 || S(d.to).indexOf('/') >= 0)) return 'write from and to the same way as the step (decimals or whole numbers)';
+    var n = nlN(d); if (n == null) return 'from ' + S(d.from) + ' to ' + S(d.to) + ' is not a whole number of steps of ' + nlStepT(d);
+    if (n < 2 || n > 20) return 'the line must have 2 to 20 spaces from end to end (it has ' + n + ')';
+    if (d.show != null) { if (!isArr(d.show) || d.show.length > 6) return 'show must be a list of up to 6 values';
+      for (var j = 0; j < d.show.length; j++) { var ks = nlK(d, d.show[j]); if (ks == null || ks < 0 || ks > n) return 'show: ' + S(d.show[j]) + ' is not on a mark of the line'; } }
+    var L = nlLabels(d); for (var q in L) if (L[q].length > 7) return 'the label ' + L[q] + ' is too long (7 characters at most)';
+    var lk = Object.keys(L).map(Number).sort(function (x, y) { return x - y; });
+    if (nlLabW(L[0]) / 2 > NL_PAD - 2 || nlLabW(L[n]) / 2 > NL_PAD + 10) return 'the end label ' + (nlLabW(L[0]) / 2 > NL_PAD - 2 ? L[0] : L[n]) + ' is too wide: it would be cut off at the edge';
+    for (var z = 1; z < lk.length; z++) { var gap = (lk[z] - lk[z - 1]) * (NL_W - 2 * NL_PAD) / n; if (gap < (nlLabW(L[lk[z]]) + nlLabW(L[lk[z - 1]])) / 2 + 8) return 'the labels ' + L[lk[z - 1]] + ' and ' + L[lk[z]] + ' are too close: they would print on top of each other'; }
+    var pts = d.pts == null && model ? [] : d.pts;
+    if (!isArr(pts) || (!model && pts.length < 1) || pts.length > 3) return 'pts must be 1 to 3 values to put on the line';
+    var seen = {};
+    for (var i = 0; i < pts.length; i++) { var p = pts[i], k = nlK(d, p);
+      if (nlP(p) == null) return 'pts: "' + S(p) + '" is not a whole number, a fraction (3/4, 1 1/2) or a decimal (0.35)';
+      if (S(p).length > 7) return 'pts: ' + S(p) + ' is too long for its flag (7 characters at most)';
+      if (k == null) return 'pts: ' + S(p) + ' is not on a mark (each space is ' + nlStepT(d) + ')';
+      if (k < (model ? 0 : 1) || k > (model ? n : n - 1)) return 'pts: ' + S(p) + (model ? ' is off the line' : ' must be inside the line, not at an end or past it');
+      if (!model && L[k] != null) return 'pts: ' + S(p) + ' is printed under its mark, so the answer would be on the screen';
+      if (seen[k] && !(d.then === 'compare' && !model)) return 'pts: two points are on the same mark (only a compare may have two equal values)'; seen[k] = 1; }
+    if (d.names != null) { if (!isArr(d.names) || d.names.length !== pts.length) return 'names must give one name for each point';
+      if (d.names.some(function (x) { return !S(x).trim() || S(x).length > 12; })) return 'each name must be 1 to 12 letters'; }
+    if (model) return '';
+    if (d.cut) { if (!nlFrac(d) || st.d > 12) return 'cut is for a fraction line (step 1/2 to 1/12)'; if (a.d !== 1 || b.d !== 1) return 'cut needs whole-number ends (like 0 and 1)';
+      if (!pts.every(function (p2) { var m2 = /\/(\d+)$/.exec(S(p2)); return m2 && +m2[1] === st.d; })) return 'cut: every point must be a fraction with the bottom number ' + st.d + ', so the cut he must make is fair (1/2 on fourths could fairly be cut in 2)'; }
+    if (d.then != null && ['compare', 'round'].indexOf(d.then) < 0) return 'then must be compare or round';
+    if (d.then === 'compare' && pts.length !== 2) return 'then compare needs exactly 2 points';
+    if (d.then === 'round' && pts.length !== 1) return 'then round needs exactly 1 point';
+    if (d.then === 'round') { var span = nlSub(b, a), sv2 = span.n / span.d, lg = Math.log(sv2) / Math.LN10, q2 = nlDiv(a, span); if (Math.abs(lg - Math.round(lg)) > 1e-9 || q2.d !== 1) return 'round: the ends must be the two round numbers next to each other (like 240 and 250, 200 and 300, 2.3 and 2.4)'; }
+    return ''; }
+  function nlGoal(d) { return d.pts.map(function (p) { return nlK(d, p); }); }
+  function nlCmp(d) { var g = nlGoal(d); return g[0] < g[1] ? 'lt' : g[0] > g[1] ? 'gt' : 'eq'; }
+  function nlRnd(d) { return 2 * nlGoal(d)[0] >= nlN(d) ? 1 : 0; }   /* the nearer end; exactly halfway goes up */
+  var NL_W = 420, NL_PAD = 30, NL_COL = ['#2F6FD8', '#0E8A8A', '#8A4FD0'];   /* blue, teal, purple: never red (a miss) or green (right) */
+  function nlLabW(t) { var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(S(t)); return m ? (Math.max(m[2].length, m[3].length) * 15 + 6 + (m[1] ? m[1].length * 15.6 + 3 : 0)) : S(t).length * 15.6; }   /* label width at 26 px */
+  function nlX(d, k, n) { return NL_PAD + k * (NL_W - 2 * NL_PAD) / (n || nlN(d)); }
+  function nlLab(x, y, t, fs, col) { t = S(t); var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t), cw = fs * 0.6;
+    if (!m) return '<text x="' + x.toFixed(1) + '" y="' + (y + fs).toFixed(1) + '" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + E(t) + '</text>';
+    var fw = Math.max(m[2].length, m[3].length) * cw + 6, ww = m[1] ? m[1].length * cw + 3 : 0, x0 = x - (ww + fw) / 2, fx = x0 + ww + fw / 2, g = '';
+    if (m[1]) g += '<text x="' + x0.toFixed(1) + '" y="' + (y + fs * 1.45).toFixed(1) + '" font-size="' + fs + '" font-weight="800" fill="' + col + '">' + m[1] + '</text>';
+    return g + '<text x="' + fx.toFixed(1) + '" y="' + (y + fs * 0.82).toFixed(1) + '" font-size="' + (fs * 0.92).toFixed(1) + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + m[2] + '</text>' +
+      '<line x1="' + (fx - fw / 2 + 1).toFixed(1) + '" y1="' + (y + fs * 1.05).toFixed(1) + '" x2="' + (fx + fw / 2 - 1).toFixed(1) + '" y2="' + (y + fs * 1.05).toFixed(1) + '" stroke="' + col + '" stroke-width="2"/>' +
+      '<text x="' + fx.toFixed(1) + '" y="' + (y + fs * 1.95).toFixed(1) + '" font-size="' + (fs * 0.92).toFixed(1) + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + m[3] + '</text>'; }
+  function nlFrH(t) { t = S(t); var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t); return m ? (m[1] ? m[1] + ' ' : '') + '<span class="ckn-fr" aria-label="' + E(t) + '"><i>' + m[2] + '</i><i>' + m[3] + '</i></span>' : E(t); }
+  var NL_FH = 50;   /* the tallest flag (a stacked fraction) */
+  function nlTall(d) { var p = d.pts || [], rows = Math.max(1, p.length), low = 4 + (rows - 1) * (NL_FH + 10); return { rows: rows, low: low, line: low + NL_FH + 22 }; }
+  function nlSvg(d, s, c) { c = c || {}; var n = nlN(d), L = nlLabels(d), lay = nlTall(d), y = lay.line, g = '', frac = nlFrac(d), cutting = s.phase === 'cut';
+    var st = nlStep(d), sv = st.n / st.d, u = Math.pow(10, Math.ceil(Math.log(sv) / Math.LN10 - 1e-9)), mid = !frac && Math.abs(u - sv) > 1e-9 && u < (nlP(d.to).n / nlP(d.to).d - nlP(d.from).n / nlP(d.from).d) - 1e-9;
+    g += '<line x1="' + (NL_PAD - 14) + '" y1="' + y + '" x2="' + (NL_W - NL_PAD + 14) + '" y2="' + y + '" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>';
+    if (cutting) { var a0 = nlP(d.from).n, b0 = nlP(d.to).n, wh = b0 - a0, p = Math.max(1, s.parts || 1);
+      for (var t = 0; t <= wh * p; t++) { var x = NL_PAD + t * (NL_W - 2 * NL_PAD) / (wh * p), big = t % p === 0;
+        g += '<line x1="' + x.toFixed(1) + '" y1="' + (y - (big ? 14 : 10)) + '" x2="' + x.toFixed(1) + '" y2="' + (y + (big ? 14 : 10)) + '" stroke="#1F2A44" stroke-width="' + (big ? 3 : 2) + '"/>';
+        if (big) g += nlLab(x, y + 20, String(a0 + t / p), 26, '#1F2A44'); }
+      return g; }
+    for (var k = 0; k <= n; k++) { var xk = nlX(d, k, n), v = nlVal(d, k), tall = L[k] != null && (k === 0 || k === n || (frac && v.d === 1)), md = mid && Math.abs((v.n / v.d) / u - Math.round((v.n / v.d) / u)) < 1e-9;
+      var h = tall || (frac && v.d === 1) ? 14 : md ? 11 : 8;
+      g += '<line x1="' + xk.toFixed(1) + '" y1="' + (y - h) + '" x2="' + xk.toFixed(1) + '" y2="' + (y + h) + '" stroke="#1F2A44" stroke-width="' + (h >= 14 ? 3 : 2) + '"/>';
+      if (L[k] != null) g += nlLab(xk, y + 20, L[k], 26, '#1F2A44'); }
+    var goal = nlGoal(d), sel = s.sel;
+    if (c.hint && s.phase === 'place' && sel >= 0 && sel < goal.length && s.at[sel] !== goal[sel]) g += '<circle class="ckn-glow" cx="' + nlX(d, goal[sel], n).toFixed(1) + '" cy="' + y + '" r="13" fill="none" stroke="#FF7A3D" stroke-width="4"/>';
+    var placed = []; (s.at || []).forEach(function (k2, i) { if (k2 != null) placed.push(i); });
+    placed.sort(function (i, j) { return s.at[i] - s.at[j]; });
+    var ends = [], stems = '', boxes = ''; placed.forEach(function (i) { var x = nlX(d, s.at[i], n), txt = S(d.pts[i]), fr = txt.indexOf('/') >= 0, fw = Math.max(44, (fr ? Math.max.apply(null, txt.split(/[ \/]/).map(function (q) { return q.length; })) + (txt.indexOf(' ') >= 0 ? 2 : 0) : txt.length) * 14 + 22), fh = fr ? NL_FH : 40;
+      var fx = Math.max(2, Math.min(NL_W - fw - 2, x - fw / 2)), row = 0; while (row < lay.rows - 1 && ends[row] != null && fx < ends[row] + 6) row++;   /* a flag that would cover another rides one row higher */
+      ends[row] = Math.max(ends[row] == null ? -999 : ends[row], fx + fw);
+      var top = lay.low - row * (NL_FH + 10) + NL_FH - fh, bad = s.bad && s.bad[i], col = s.ok || s.phase === 'then' || s.phase === 'done' ? '#2E8B57' : bad ? '#C2453D' : NL_COL[i % 3], on = i === sel && s.phase === 'place';
+      stems += '<line x1="' + x.toFixed(1) + '" y1="' + (top + fh) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 3) + '" stroke="' + col + '" stroke-width="3"/>';   /* every stem first: a higher flag's stem passes BEHIND a lower flag */
+      boxes += '<g class="ckn-pin' + (s.bad && s.bad[i] ? ' bad' : '') + '">' +
+        '<rect x="' + fx.toFixed(1) + '" y="' + top + '" width="' + fw + '" height="' + fh + '" rx="10" fill="' + (bad ? '#FDECEA' : '#fff') + '" stroke="' + col + '" stroke-width="' + (on ? 5 : 3) + '"' + (bad ? ' stroke-dasharray="7 4"' : '') + '/>' + nlLab(fx + fw / 2, top + (fr ? 3 : 5), txt, fr ? 23 : 25, col) +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="8" fill="' + col + '" stroke="#fff" stroke-width="2"/></g>'; });
+    return g + stems + boxes; }
+  function nlBox(d) { var lay = nlTall(d); return '0 0 ' + NL_W + ' ' + (lay.line + 80); }
+  T.numberline = { check: true,
+    goal: nlGoal, cmp: nlCmp, rnd: nlRnd, n: nlN, parts: function (d) { return nlStep(d).d; },   /* for the tests (tests/lib/coreacts.js, tests/lib/onebite.js) */
+    err: function (d) { return nlErr(d, false); },
+    init: function (d) { return { at: d.pts.map(function () { return null; }), sel: 0, phase: d.cut ? 'cut' : 'place', parts: 1, bad: {}, off: {} }; },
+    say: function (d) { return (d.cut ? 'Cut the wholes. Then place ' + nlList(d) + '.' : 'Put ' + nlList(d) + ' on the number line.') + (d.then === 'compare' ? ' Then compare.' : d.then === 'round' ? ' Then round it.' : ''); },
+    sayNow: function (d, s) { return s.phase === 'cut' ? 'Look at the bottom numbers. Cut each whole.' : s.phase === 'place' ? (d.cut ? 'Put ' + nlList(d) + ' on the number line.' : '') : s.phase === 'then' ? (d.then === 'compare' ? 'Tap the sign that makes it true.' : 'Tap the end it is nearer to.') : ''; },   /* place: the lesson's own say line (with its key words) */
+    how: function (d) { var fr = nlFrac(d), w = fr ? (d.cut ? 'The bottom number tells how many equal parts make one whole. Cut each whole into that many. ' : 'Each part is ' + nlStepT(d) + '. ') + 'Count the parts from ' + S(d.from) + '.' + (nlP(d.from).n !== 0 ? '' : function () { var mx = d.pts.map(S).filter(function (p) { return / /.test(p); })[0], m = mx && /^(\d+) (\d+)\/(\d+)$/.exec(mx); return m ? ' ' + mx + ' is ' + m[1] + (m[1] === '1' ? ' whole' : ' wholes') + ' and ' + m[2] + (m[2] === '1' ? ' more part.' : ' more parts.') : ''; }())
+        : 'Each space is ' + nlStepT(d) + '. Count by ' + nlStepT(d) + ' from ' + S(d.from) + ' until you reach the number.';
+      return w + (d.then === 'compare' ? ' On a number line, the one further right is more.' : d.then === 'round' ? ' Then see which end it is nearer to.' : ''); },
+    label: function (d) { return 'Number line: ' + d.pts.map(S).join(', '); },
+    view: function (d, s, c) { c = c || {}; var n = nlN(d), fin = s.over || s.phase === 'done', h = '<div class="ckn' + (s.ok ? ' lit' : '') + '">';
+      if (fin && s.phase === 'place') s = Object.assign({}, s, { phase: 'done' });   /* finished: no chips, arrows or live line (taps are over) */
+      if ((s.phase === 'place' || s.phase === 'cut') && !c.still) h += '<div class="ckn-chips' + (s.phase === 'cut' ? ' wait' : '') + '" role="group" aria-label="points to put on the line">' + d.pts.map(function (p, i) {
+          var inner = '<em class="ckn-dot" aria-hidden="true"></em>' + (isArr(d.names) ? '<b>' + E(d.names[i]) + '</b> ' : '') + nlFrH(p);
+          if (s.phase === 'cut') return '<span class="ckn-chip" style="--c:' + NL_COL[i % 3] + '">' + inner + '</span>';   /* while he cuts: shown, not a button */
+          return '<button type="button" class="ckn-chip' + (i === s.sel ? ' sel' : '') + (s.at[i] != null ? ' on' : '') + (s.bad[i] ? ' bad' : '') + '" data-obk="pt" data-k="' + i + '" style="--c:' + NL_COL[i % 3] + '" aria-pressed="' + (i === s.sel) + '">' + inner + '</button>'; }).join('') + '</div>';
+      h += '<svg class="ckn-svg' + (s.phase === 'place' && !c.still ? ' live' : '') + '" viewBox="' + nlBox(d) + '" role="img" aria-label="a number line from ' + E(S(d.from)) + ' to ' + E(S(d.to)) + (s.phase === 'cut' ? ', each whole cut into ' + (s.parts || 1) + ' equal parts' : '') + '">' + nlSvg(d, s, c) + '</svg>';
+      if (c.still) return h + '</div>';
+      if (s.phase === 'place') { var i = s.sel, k = s.at[i];
+        h += '<span class="ckn-drag" data-obk="at" data-k="" hidden></span><div class="obk-row ckn-mv"><button type="button" class="obk-btn" data-obk="mv" data-k="-1" aria-label="move ' + E(S(d.pts[i])) + ' left"' + (k != null && k <= 1 ? ' disabled' : '') + '>◀</button>' +
+          '<p class="ckn-read" aria-live="polite">' + (k == null ? 'Tap the line, or use the arrows.' : c.guided ? (k === 1 ? '1 space' : k + ' spaces') + ' from ' + E(S(d.from)) : 'Move it, or tap Check.') + '</p>' +
+          '<button type="button" class="obk-btn obk-pri" data-obk="mv" data-k="1" aria-label="move ' + E(S(d.pts[i])) + ' right"' + (k != null && k >= n - 1 ? ' disabled' : '') + '>▶</button></div>'; }
+      else if (s.phase === 'cut') h += '<div class="obk-row ckn-cut"><p class="ckn-read">Equal parts in each whole:</p><button type="button" class="obk-btn" data-obk="cut" data-k="-1" aria-label="fewer parts"' + (s.parts <= 1 ? ' disabled' : '') + '>−</button>' +
+          '<b class="ckn-n" aria-live="polite">' + s.parts + '</b><button type="button" class="obk-btn obk-pri" data-obk="cut" data-k="1" aria-label="more parts"' + (s.parts >= 12 ? ' disabled' : '') + '>+</button></div>';
+      else if (s.res != null && d.then === 'compare') h += '<div class="ckn-sent done"><span>' + nlFrH(d.pts[0]) + '</span><span class="ckn-q on">' + { lt: '&lt;', gt: '&gt;', eq: '=' }[nlCmp(d)] + '</span><span>' + nlFrH(d.pts[1]) + '</span></div>';
+      else if (s.res != null && d.then === 'round') h += '<h3 class="ckn-q2">' + nlFrH(d.pts[0]) + ' rounds to ' + nlFrH(nlRnd(d) ? d.to : d.from) + '.</h3>';
+      else if (s.phase === 'then' && d.then === 'compare') { var SG = { lt: ['&lt;', 'is less than'], gt: ['&gt;', 'is more than'], eq: ['=', 'is equal to'] };
+        h += '<div class="ckn-sent"><span>' + nlFrH(d.pts[0]) + '</span><span class="ckn-q">?</span><span>' + nlFrH(d.pts[1]) + '</span></div><div class="obk-opts">' + ['lt', 'gt', 'eq'].map(function (x) {
+          return '<button type="button" class="obk-opt' + (s.off[x] ? ' off' : '') + (c.hint && x === nlCmp(d) && !s.off[x] ? ' obk-pulse' : '') + '" data-obk="cmp" data-k="' + x + '" aria-label="' + E(S(d.pts[0]) + ' ' + SG[x][1] + ' ' + S(d.pts[1])) + '"' + (s.off[x] ? ' disabled' : '') + '>' + SG[x][0] + '</button>'; }).join('') + '</div>'; }
+      else if (s.phase === 'then' && d.then === 'round') h += '<h3 class="ckn-q2">Which end is ' + nlFrH(d.pts[0]) + ' nearer to?</h3><div class="obk-opts">' + [0, 1].map(function (j) {
+          return '<button type="button" class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && j === nlRnd(d) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="rnd" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + nlFrH(j ? d.to : d.from) + '</button>'; }).join('') + '</div>';
+      return h + '</div>'; },
+    mount: function (root, d, s, c) { var sv = root && root.querySelector ? root.querySelector('svg.ckn-svg.live') : null; if (!sv || sv.__ckn || s.phase !== 'place') return; sv.__ckn = 1;
+      var n = nlN(d), down = false, k = null;
+      var at = function (e) { var r = sv.getBoundingClientRect(); if (!r.width) return null; var x = (e.clientX - r.left) / r.width * NL_W, kk = Math.round((x - NL_PAD) / (NL_W - 2 * NL_PAD) * n); return Math.max(1, Math.min(n - 1, kk)); };
+      var paint = function () { var tmp = { at: s.at.slice(), sel: s.sel, phase: 'place', bad: {} }; tmp.at[s.sel] = k; sv.innerHTML = nlSvg(d, tmp, c); };
+      sv.addEventListener('pointerdown', function (e) { if (s.over || s.solved || s.phase !== 'place') return; e.preventDefault(); down = true; try { sv.setPointerCapture(e.pointerId); } catch (x) {} k = at(e); if (k != null) paint(); });
+      sv.addEventListener('pointermove', function (e) { if (!down) return; e.preventDefault(); var kk = at(e); if (kk != null && kk !== k) { k = kk; paint(); } });
+      var up = function () { if (!down) return; down = false; var sp = root.querySelector('.ckn-drag'); if (sp && k != null) { sp.setAttribute('data-k', String(k)); sp.click(); } };
+      sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up); },
+    tap: function (d, s, a, k) { var n = nlN(d);
+      if (a === 'cut' && s.phase === 'cut') { s.parts = Math.max(1, Math.min(12, (s.parts || 1) + (+k > 0 ? 1 : -1))); return; }
+      if (s.phase === 'place') { var i = s.sel;
+        if (a === 'pt') { var j = +k; if (j >= 0 && j < d.pts.length) s.sel = j; return; }
+        if (a === 'mv') { var cur = s.at[i]; s.at[i] = Math.max(1, Math.min(n - 1, cur == null ? (+k > 0 ? 1 : n - 1) : cur + (+k > 0 ? 1 : -1))); delete s.bad[i]; return; }
+        if (a === 'at') { var v = +k; if (!(v >= 1 && v <= n - 1) || v !== Math.floor(v)) return; var other = s.at.findIndex(function (x, jj) { return jj !== i && x === v; }); if (other >= 0 && s.at[i] != null && d.then !== 'compare') { s.sel = other; return; }   /* a tap on another point picks it up */
+          var was = s.at[i]; s.at[i] = v; delete s.bad[i];
+          if (was == null) { var nx = s.at.findIndex(function (x) { return x == null; }); if (nx >= 0) s.sel = nx; } return; }
+        return; }
+      if (s.phase === 'then' && a === 'cmp' && d.then === 'compare') { if (s.off[k]) return; if (k === nlCmp(d)) { s.res = k; return 'ok'; } s.off[k] = 1;
+        s.msg = nlCmp(d) === 'eq' ? 'Look at the line: they are on the same mark. Try again.' : 'Look at the line: the one further right is more. Try again.'; return 'bump'; }
+      if (s.phase === 'then' && a === 'rnd' && d.then === 'round') { var r = +k; if (s.off[r]) return; if (r === nlRnd(d)) { s.res = r; return 'ok'; } s.off[r] = 1;
+        s.msg = 2 * nlGoal(d)[0] === n ? 'Look: it is exactly halfway. Halfway rounds up.' : 'Look at the line: count the spaces to each end. Which is fewer?'; return 'bump'; } },
+    ready: function (d, s) { return s.phase === 'cut' || (s.phase === 'place' && s.at.every(function (x) { return x != null; })); },
+    judge: function (d, s) { var st = nlStep(d);
+      if (s.phase === 'cut') { if (s.parts === st.d) { s.phase = 'place'; speakIt('Good. Now put ' + nlList(d) + ' on the line.'); return { ok: false, soft: true, msg: 'Good cut! Now put ' + nlList(d) + ' on the line.' }; }
+        var same = d.pts.every(function (p) { var m = /\/(\d+)$/.exec(S(p)); return m && +m[1] === st.d; });
+        return { ok: false, soft: true, msg: 'Look again: ' + (s.parts < st.d ? 'cut more parts. ' : 'that is too many parts. ') + (same ? 'The bottom number of ' + S(d.pts[0]) + ' tells the parts in one whole.' : 'Make the parts small enough for every point.') }; }   /* soft: the cut is a step; his two tries are for placing */
+      var goal = nlGoal(d), wrong = []; s.bad = {}; goal.forEach(function (g, i) { if (s.at[i] !== g) { wrong.push(i); s.bad[i] = 1; } });
+      if (!wrong.length) { if (d.then) { s.phase = 'then'; s.sel = -1; speakIt(d.then === 'compare' ? 'Right! Now tap the sign that makes it true.' : 'Right! Now tap the end it is nearer to.'); return { ok: false, soft: true, msg: d.then === 'compare' ? 'Right! Now tap the sign that makes it true.' : 'Right! Now tap the end it is nearer to.' }; } return { ok: true }; }
+      var i = wrong[0], far = s.at[i] > goal[i], tip, p = S(d.pts[i]), m = /^(\d+)\/(\d+)$/.exec(p);
+      if (nlFrac(d) && m && +m[2] === st.d && nlP(d.from).n === 0) tip = 'The bottom number, ' + m[2] + ', means each whole has ' + m[2] + ' equal parts. Count ' + m[1] + (m[1] === '1' ? ' part' : ' parts') + ' from 0.';
+      else if (nlFrac(d) && m && st.d % +m[2] === 0 && nlP(d.from).n === 0) tip = p + ' is the same as ' + (+m[1] * st.d / +m[2]) + '/' + st.d + '. Count ' + (+m[1] * st.d / +m[2]) + ' parts from 0.';
+      else if (nlFrac(d)) tip = 'Each space is ' + nlStepT(d) + '. Count the spaces from ' + S(d.from) + '.';
+      else if (nlDp(d) && p.indexOf('/') >= 0) { var unit = { 1: 'tenths', 2: 'hundredths', 3: 'thousandths' }[nlDp(d)], fm = /^(\d+)\/(\d+)$/.exec(p);
+        tip = fm && +fm[2] === Math.pow(10, nlDp(d)) ? p + ' is ' + fm[1] + ' ' + unit + '. Each space is ' + nlStepT(d) + '.' : 'Change ' + p + ' to ' + unit + ' first. Each space is ' + nlStepT(d) + '.'; }   /* 8/10 is already tenths; 80/100 on a line of tenths must change first */
+      else { var c3 = [1, 2, 3].map(function (q) { return nlFmt(d, q); }).join(', '); tip = 'Each space is ' + nlStepT(d) + '. Count from ' + S(d.from) + ': ' + c3 + ' and on.'; }
+      s.sel = i; return { ok: false, msg: 'Look again: ' + nlName(d, i) + ' is too far ' + (far ? 'right' : 'left') + '. ' + tip }; },
+    solve: function (d, s) { if (d.cut) s.parts = nlStep(d).d; s.at = nlGoal(d); s.bad = {}; s.phase = 'done'; s.sel = -1; if (d.then) s.res = d.then === 'compare' ? nlCmp(d) : nlRnd(d); }   /* the compare or round still shows its answer */
+  };
+  CSS += '.ckn{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}' +
+    '.ckn-svg{display:block;width:100%;max-width:440px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.ckn-svg.live{cursor:pointer}' +
+    '.ckn-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}' +
+    '.ckn-chip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;padding:6px 14px;border-radius:16px;background:#fff;border:3px solid #E4DED2;box-shadow:0 4px 0 #E4DED2;font-weight:900;font-size:20px;color:#1F2A44;cursor:pointer}' +
+    '.ckn-dot{display:block;width:14px;height:14px;border-radius:50%;background:var(--c);flex:0 0 14px}.ckn-chip b{font-weight:700;font-size:16px;color:#4B5B78}' +
+    '.ckn-chip.sel{border-color:var(--c);box-shadow:0 0 0 4px rgba(47,111,216,.18),0 4px 0 var(--c)}.ckn-chip.on:not(.sel){opacity:.75}.ckn-chip.bad{border-color:#C2453D}.ckn-chip:focus-visible{outline:3px solid #E0AE4F;outline-offset:2px}' +
+    '.ckn-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.86em}.ckn-fr i{font-style:normal;padding:0 3px}.ckn-fr i:first-child{border-bottom:2px solid currentColor}' +
+    '.ckn-mv,.ckn-cut{gap:12px}.ckn-read{margin:0;font-weight:800;font-size:17px;color:#4B5B78;text-align:center}.ckn-mv .obk-btn{min-width:72px}.ckn-n{font-size:30px;font-weight:900;min-width:40px;text-align:center;color:#2A55B0}' +
+    '.ckn-sent{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:900;color:#1F2A44}.ckn-q{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;border:3px dashed #B9B1A2;color:#9AA6BA}' +
+    '.ckn-chips.wait .ckn-chip{cursor:default;box-shadow:none}.ckn-q.on{border-style:solid;border-color:#2E8B57;color:#2E8B57}.ckn-q2{margin:4px 0 0;font-size:20px;font-weight:900;color:#1F2A44;text-align:center}' +
+    '.ckn.lit .ckn-svg{filter:drop-shadow(0 0 6px rgba(63,163,107,.45))}.ckn-pin.bad{animation:ckaShake .3s}' +
+    '.ckn-glow{animation:cknGlow 1.2s ease-in-out infinite}@keyframes cknGlow{50%{opacity:.25}}' +
+    '@media (max-width:480px){.ckn-chip{font-size:18px;padding:6px 10px}.ckn-read{font-size:16px}.ckn-mv .ckn-read,.ckn-cut .ckn-read{order:-1;flex-basis:100%}.ckn-sent{font-size:26px}}' +
+    '@media (prefers-reduced-motion:reduce){.ckn-glow,.ckn-pin.bad{animation:none}}';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.nlErr = function (m) { return nlErr(m, true); };
+  W.TLCORE.nlModel = function (m) { try { var bad = nlErr(m, true); if (bad) { try { console.warn('numberline picture: ' + bad); } catch (e) {} return ''; } css(); var pts = m.pts || [];
+    var d = Object.assign({}, m, { pts: pts }), s = { at: pts.map(function (p) { return nlK(d, p); }), sel: -1, phase: 'pic', bad: {} };
+    return '<div class="ckn still"><svg class="ckn-svg" viewBox="' + nlBox(d) + '" role="img" aria-label="a number line from ' + E(S(m.from)) + ' to ' + E(S(m.to)) + (pts.length ? ' with ' + E(pts.map(S).join(', ')) + ' on it' : '') + '">' + nlSvg(d, s, {}) + '</svg></div>'; } catch (e) { return ''; } };
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
      Gap A6 (2026-11-26): the parts loader (Speed.js) HOLDS every timer a piece starts until all pieces have run, then replays a boy's
