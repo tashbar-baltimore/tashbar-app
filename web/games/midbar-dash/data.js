@@ -1,0 +1,200 @@
+/* Midbar Dash: ALL the game's reading content, in one place (MIDBAR-DASH prompt, PART 8).
+   Every fact here comes from a checked source already in the app:
+     letters, names, dagesh and Shin/Sin: src/VoicePro.html (LIT) and src/OneBiteDataKodesh.html (LK.KRI.L01.01-L01.05)
+     nekudos and their sounds (Litvish havara): src/VoicePro.html (VOW) and src/KriyahMore.html (LK.KRI.L01.06-L02.04)
+     memory hooks and look-alike lines: the wording of those lessons, shortened to 12 words or fewer
+   Nothing is computed from a guess. Each item carries its LK.KRI step and the file it was checked against (checked).
+   The rebbe's proof sheet (docs/games/midbar-dash-proof.md) is made from this file by tools/midbar-dash-proof.js.
+   Hebrew sounds are ONLY the rebbe's recordings (clip names below; art/sounds/<clip>.mp3). No computer voice ever says them. */
+(function (root) {
+  'use strict';
+  /* ---- the Litvish sound of each consonant (VoicePro.html LIT) and of each nekuda (VoicePro.html VOW) ---- */
+  var L = [
+    /* id,       glyph, name,          sound, step,              hook (12 words or fewer) */
+    ['alef',    'א',  'Aleph',        '',   'LK.KRI.L01.01.a', 'Aleph is quiet. The nekudah does the talking.'],
+    ['beis',    'בּ', 'Beis',         'b',  'LK.KRI.L01.01.a', 'Beis has a dot inside and a corner: b.'],
+    ['gimmel',  'ג',  'Gimmel',       'g',  'LK.KRI.L01.01.a', 'Gimmel kicks a foot: g.'],
+    ['daled',   'ד',  'Daled',        'd',  'LK.KRI.L01.01.a', 'Daled has a roof and one leg: d.'],
+    ['hei',     'ה',  'Hei',          'h',  'LK.KRI.L01.01.a', 'Hei has a roof and two legs: h.'],
+    ['vav',     'ו',  'Vav',          'v',  'LK.KRI.L01.01.b', 'Vav is a plain stick: v.'],
+    ['zayin',   'ז',  'Zayin',        'z',  'LK.KRI.L01.01.b', 'Zayin wears a crown: z.'],
+    ['ches',    'ח',  'Ches',         'ch', 'LK.KRI.L01.01.b', 'Ches: both legs touch the roof. It says ch.'],
+    ['tes',     'ט',  'Tes',          't',  'LK.KRI.L01.01.b', 'Tes is a basket, open on top: t.'],
+    ['yud',     'י',  'Yud',          'y',  'LK.KRI.L01.01.b', 'Yud is tiny and floats up high: y.'],
+    ['kaf',     'כּ', 'Kaf',          'k',  'LK.KRI.L01.02.a', 'Kaf is a round cup with a dot: k.'],
+    ['lamed',   'ל',  'Lamed',        'l',  'LK.KRI.L01.02.a', 'Lamed is the tallest letter: l.'],
+    ['mem',     'מ',  'Mem',          'm',  'LK.KRI.L01.02.a', 'Mem has a little gap at the bottom: m.'],
+    ['nun',     'נ',  'Nun',          'n',  'LK.KRI.L01.02.b', 'Nun sits flat: n.'],
+    ['samech',  'ס',  'Samech',       's',  'LK.KRI.L01.02.b', 'Samech is round and closed: s.'],
+    ['ayin',    'ע',  'Ayin',         '',   'LK.KRI.L01.02.b', 'Ayin is quiet, like Aleph.'],
+    ['pei',     'פּ', 'Pei',          'p',  'LK.KRI.L01.02.b', 'Pei has a dot in its mouth: p.'],
+    ['tzadi',   'צ',  'Tzadi',        'tz', 'LK.KRI.L01.02.c', 'Tzadi has a little arm and a flat floor: tz.'],
+    ['kuf',     'ק',  'Kuf',          'k',  'LK.KRI.L01.02.c', 'Kuf’s leg dips below the line: k.'],
+    ['reish',   'ר',  'Reish',        'r',  'LK.KRI.L01.02.c', 'Reish is round on top: r.'],
+    ['shin',    'שׁ', 'Shin',         'sh', 'LK.KRI.L01.02.d', 'Three heads, dot on the right: sh.'],
+    ['tav',     'תּ', 'Tav',          't',  'LK.KRI.L01.02.d', 'Tav has a foot. Dot inside: t.'],
+    ['fchaf',   'ך',  'Final Chaf',   'ch', 'LK.KRI.L01.03.a', 'Final Chaf stretches Chaf’s back down below the line.'],
+    ['fmem',    'ם',  'Final Mem',    'm',  'LK.KRI.L01.03.a', 'Final Mem is a closed square box.'],
+    ['fnun',    'ן',  'Final Nun',    'n',  'LK.KRI.L01.03.a', 'Final Nun drops below the line. Vav stays up.'],
+    ['ffei',    'ף',  'Final Fei',    'f',  'LK.KRI.L01.03.a', 'Final Fei keeps its tongue and drops down.'],
+    ['ftzadi',  'ץ',  'Final Tzadi',  'tz', 'LK.KRI.L01.03.a', 'Final Tzadi keeps its arm and drops down.'],
+    ['veis',    'ב',  'Veis',         'v',  'LK.KRI.L01.05.a', 'No dot inside? Veis says v.'],
+    ['chaf',    'כ',  'Chaf',         'ch', 'LK.KRI.L01.05.a', 'No dot in the round cup? Chaf says ch.'],
+    ['fei',     'פ',  'Fei',          'f',  'LK.KRI.L01.05.b', 'No dot inside the mouth? Fei says f.'],
+    ['sav',     'ת',  'Sav',          's',  'LK.KRI.L01.05.b', 'Tav with no dot is Sav: s.'],
+    ['sin',     'שׂ', 'Sin',          's',  'LK.KRI.L01.05.c', 'Three heads, dot on the left: s.']
+  ];
+  /* nekudos: id, mark (on a dotted circle when shown alone), name, Litvish sound (VOW), sound group, step, hook */
+  var N = [
+    ['kometz',  'ָ', 'Kometz',        'aw', 'aw', 'LK.KRI.L01.06.a', 'Kometz is a little T under the letter. It says aw.'],
+    ['patach',  'ַ', 'Patach',        'ah', 'ah', 'LK.KRI.L01.06.b', 'Patach is a flat line, with no leg. It says ah.'],
+    ['tzeirei', 'ֵ', 'Tzeirei',       'ay', 'ay', 'LK.KRI.L01.07.a', 'Two dots side by side, like eyes. Tzeirei says ay.'],
+    ['segol',   'ֶ', 'Segol',         'eh', 'eh', 'LK.KRI.L01.07.b', 'Three dots like a little triangle. Segol says eh.'],
+    ['sheva',   'ְ', 'Sheva',         '’', 'uh', 'LK.KRI.L02.01.a', 'Two dots, one on top of the other: Sheva.'],
+    ['cholam',  'ֹ', 'Cholam',        'oy', 'oy', 'LK.KRI.L01.08.a', 'One dot on top, at the left corner. Cholam says oy.'],
+    ['chirik',  'ִ', 'Chirik',        'ee', 'ee', 'LK.KRI.L01.07.c', 'One dot under the letter. Chirik says ee.'],
+    ['kubutz',  'ֻ', 'Kubutz',        'oo', 'oo', 'LK.KRI.L01.08.b', 'Three slanted dots under the letter. Kubutz says oo.'],
+    ['shuruk',  'וּ', 'Shuruk',  'oo', 'oo', 'LK.KRI.L01.08.b', 'A Vav with a dot in its middle also says oo.'],
+    ['chpatach','ֲ', 'Chataf Patach', 'ah', 'ah', 'LK.KRI.L02.04.a', 'Patach with a Sheva beside it: a quick ah.'],
+    ['chsegol', 'ֱ', 'Chataf Segol',  'eh', 'eh', 'LK.KRI.L02.04.a', 'Segol with a Sheva beside it: a quick eh.'],
+    ['chkometz','ֳ', 'Chataf Kometz', 'aw', 'aw', 'LK.KRI.L02.04.a', 'Kometz with a Sheva beside it: a quick aw.']
+  ];
+  /* consonant sound -> clip-safe name (19 sounds; letters that sound the same share a sound) */
+  var CS = { b: 'b', v: 'v', g: 'g', d: 'd', h: 'h', z: 'z', ch: 'ch', t: 't', y: 'y', k: 'k', l: 'l', m: 'm', n: 'n', s: 's', p: 'p', f: 'f', tz: 'tz', r: 'r', sh: 'sh' };
+  var ITEMS = {}, ORDER = [];
+  function add(it) { ITEMS[it.id] = it; ORDER.push(it.id); return it; }
+  L.forEach(function (r) {
+    add({ id: r[0], kind: 'letter', he: r[1], name: r[2], snd: 'L:' + (r[3] || '-'), cs: r[3], step: r[4], hook: r[5],
+      clip: 'md-name-' + r[0], say: r[2], checked: 'src/VoicePro.html LIT; src/OneBiteDataKodesh.html ' + r[4] });
+  });
+  N.forEach(function (r) {
+    add({ id: 'n.' + r[0], kind: 'nek', mark: r[1], he: r[0] === 'shuruk' ? 'וּ' : 'א' + r[1], name: r[2], vow: r[3], snd: 'N:' + r[4], vg: r[4], step: r[5], hook: r[6],
+      clip: 'md-nek-' + r[0], vclip: r[4] === 'uh' ? '' : 'md-vow-' + r[4], say: r[2], checked: 'src/VoicePro.html VOW; src/KriyahMore.html ' + r[5] });
+  });
+  /* a syllable: one letter + one nekuda. Its sound is the letter's consonant + the nekuda's vowel group, so letters and nekudos
+     that sound alike (Litvish) get the SAME sound key: those can never sit together in a listening gate. */
+  function syl(letterId, nekId, glyph) {
+    var l = ITEMS[letterId], n = ITEMS['n.' + nekId]; if (!l || !n) throw new Error('Midbar Dash data: unknown ' + letterId + '/' + nekId);
+    var c = l.cs, vg = n.vg, sound = (c || '') + (vg === 'uh' ? '’' : vg);
+    var clip = c ? 'md-syl-' + CS[c] + '-' + vg : (vg === 'uh' ? '' : 'md-vow-' + vg);
+    var hook = vg === 'uh' ? l.name + ' with a Sheva at the start: a quick ' + c + '.'
+      : (c ? l.name + ' says ' + c + '. ' + n.name + ' says ' + n.vow + '. Together: ' + sound + '.'
+        : l.name + ' is quiet. ' + n.name + ' says ' + n.vow + '.');
+    return add({ id: letterId + '.' + nekId, kind: 'syl', he: glyph, letter: letterId, nek: nekId, name: l.name + ' ' + n.name, sound: sound,
+      snd: 'S:' + (c || '-') + ':' + vg, step: n.step, hook: hook, clip: clip, checked: 'src/KriyahMore.html ' + n.step + ' (same letter and nekuda, or the same rule)' });
+  }
+  /* World 2 syllables, by nekuda (letters he met in World 1; the shapes of KriyahMore.html's own questions) */
+  var SY = {
+    kometz:  [['alef', 'אָ'], ['beis', 'בָּ'], ['mem', 'מָ'], ['lamed', 'לָ'], ['daled', 'דָ'], ['shin', 'שָׁ'], ['nun', 'נָ']],
+    patach:  [['alef', 'אַ'], ['beis', 'בַּ'], ['mem', 'מַ'], ['lamed', 'לַ'], ['gimmel', 'גַ'], ['reish', 'רַ'], ['shin', 'שַׁ']],
+    tzeirei: [['alef', 'אֵ'], ['beis', 'בֵּ'], ['daled', 'דֵ'], ['lamed', 'לֵ'], ['nun', 'נֵ'], ['reish', 'רֵ'], ['shin', 'שֵׁ']],
+    segol:   [['alef', 'אֶ'], ['beis', 'בֶּ'], ['mem', 'מֶ'], ['lamed', 'לֶ'], ['gimmel', 'גֶ'], ['ches', 'חֶ']],
+    sheva:   [['beis', 'בְּ'], ['mem', 'מְ'], ['lamed', 'לְ'], ['shin', 'שְׁ'], ['nun', 'נְ'], ['daled', 'דְ']],
+    cholam:  [['alef', 'אֹ'], ['beis', 'בֹּ'], ['lamed', 'לֹ'], ['daled', 'דֹ'], ['nun', 'נֹ'], ['mem', 'מוֹ']],
+    chirik:  [['alef', 'אִ'], ['beis', 'בִּ'], ['mem', 'מִ'], ['lamed', 'לִ'], ['daled', 'דִ'], ['reish', 'רִ']],
+    kubutz:  [['alef', 'אֻ'], ['beis', 'בֻּ'], ['lamed', 'לֻ'], ['daled', 'דֻ'], ['mem', 'מוּ', 'shuruk'], ['shin', 'שׁוּ', 'shuruk']],
+    chataf:  [['alef', 'אֲ', 'chpatach'], ['hei', 'הֲ', 'chpatach'], ['ches', 'חֲ', 'chpatach'], ['alef', 'אֱ', 'chsegol'], ['alef', 'אֳ', 'chkometz'], ['ches', 'חֳ', 'chkometz']]
+  };
+  var SYL = {};
+  Object.keys(SY).forEach(function (k) { SYL[k] = SY[k].map(function (s) { return syl(s[0], s[2] || k, s[1]).id; }); });
+
+  /* ---- SOUND-TWINS (critical, PART 1.4 A): pairs that sound the same in Litvish havara. Two items with the same sound key are
+     twins automatically; these lists are the HoS's named pairs (checked by the test to really be twins) plus pairs the rebbe marks. */
+  var TWINS_NAMED = [['veis', 'vav'], ['ches', 'chaf'], ['tes', 'tav'], ['kaf', 'kuf'], ['samech', 'sin'], ['samech', 'sav'], ['sin', 'sav'], ['alef', 'ayin'],
+    ['n.patach', 'n.chpatach'], ['n.segol', 'n.chsegol'], ['n.kometz', 'n.chkometz']];
+  var TWINS_REBBE = [];   /* add [idA, idB] here when the rebbe marks a pair */
+
+  /* ---- LOOK-ALIKES (PART 1.4 C): the gate shows one; the lanes show it and its look-alikes. After a miss the difference glows. */
+  var LOOKS = [
+    { ids: ['beis', 'kaf'], tell: 'Beis has a corner at the bottom. Kaf is round.' },
+    { ids: ['veis', 'chaf'], tell: 'Veis has a corner at the bottom. Chaf is round.' },
+    { ids: ['daled', 'reish', 'fchaf'], tell: 'Daled pokes out sharp. Reish is round. Final Chaf drops down.' },
+    { ids: ['hei', 'ches', 'tav'], tell: 'Hei has a gap. Ches is closed. Tav has a foot.' },
+    { ids: ['vav', 'zayin', 'fnun'], tell: 'Vav is a plain stick. Zayin wears a crown. Final Nun drops.' },
+    { ids: ['samech', 'fmem'], tell: 'Samech is round. Final Mem has square corners.' },
+    { ids: ['ayin', 'tzadi'], tell: 'Tzadi sits on a flat floor. Ayin’s floor slants down.' },
+    { ids: ['gimmel', 'nun'], tell: 'Gimmel kicks a foot. Nun sits flat.' },
+    { ids: ['tes', 'mem'], tell: 'Tes opens on top. Mem has a gap at the bottom.' },
+    { ids: ['beis', 'veis'], tell: 'Beis has a dot: b. No dot? Veis: v.' },
+    { ids: ['kaf', 'chaf'], tell: 'Kaf has a dot: k. No dot? Chaf: ch.' },
+    { ids: ['pei', 'fei'], tell: 'Pei has a dot: p. No dot? Fei: f.' },
+    { ids: ['tav', 'sav'], tell: 'Tav has a dot: t. No dot? Sav: s.' },
+    { ids: ['shin', 'sin'], tell: 'Dot on the right: Shin. Dot on the left: Sin.' },
+    { ids: ['n.kometz', 'n.patach'], tell: 'Kometz has a little leg. Patach is flat.' },
+    { ids: ['n.tzeirei', 'n.segol'], tell: 'Count the dots: two is Tzeirei, three is Segol.' },
+    { ids: ['n.tzeirei', 'n.sheva'], tell: 'Side by side: Tzeirei. One on top of the other: Sheva.' },
+    { ids: ['n.segol', 'n.kubutz'], tell: 'Segol is a triangle. Kubutz is a slanted line.' },
+    { ids: ['n.chirik', 'n.cholam'], tell: 'Chirik’s dot is under. Cholam’s dot is on top.' }
+  ];
+  /* where the difference is on each look-alike letter (0..1 of the letter's box, from the top right): the part that glows */
+  var SPOT = { beis: [0.12, 0.86], kaf: [0.12, 0.8], veis: [0.12, 0.86], chaf: [0.12, 0.8], daled: [0.1, 0.18], reish: [0.12, 0.2], fchaf: [0.14, 0.92],
+    hei: [0.84, 0.32], ches: [0.84, 0.2], tav: [0.82, 0.9], vav: [0.5, 0.86], zayin: [0.5, 0.14], fnun: [0.5, 0.95], samech: [0.5, 0.9], fmem: [0.12, 0.88],
+    ayin: [0.6, 0.9], tzadi: [0.5, 0.9], gimmel: [0.8, 0.88], nun: [0.5, 0.88], tes: [0.4, 0.12], mem: [0.6, 0.9], pei: [0.6, 0.45], fei: [0.6, 0.45], shin: [0.15, 0.1], sin: [0.85, 0.1] };
+
+  /* ---- THE WORLDS AND LEVELS (PART 1.3), in the app's own Kriah order (TL_LK_ORDER; KriyahMore.html teaching order for nekudos) ---- */
+  function ids(list) { return list; }
+  var W = [
+    { id: 'W1', name: 'Aleph-Beis Oasis', look: 'oasis', goal: 'Name every letter. Never mix up the look-alikes.', kinds: ['hear', 'look', 'name'],
+      levels: [
+        { id: 'W1.1', step: 'LK.KRI.L01.01.a', title: 'Aleph to Hei', items: ids(['alef', 'beis', 'gimmel', 'daled', 'hei']) },
+        { id: 'W1.2', step: 'LK.KRI.L01.01.b', title: 'Vav to Yud', items: ['vav', 'zayin', 'ches', 'tes', 'yud'] },
+        { id: 'W1.3', step: 'LK.KRI.L01.02.a', title: 'Kaf to Mem', items: ['kaf', 'lamed', 'mem'] },
+        { id: 'W1.R1', review: true, title: 'Review: Aleph to Mem', from: ['W1.1', 'W1.2', 'W1.3'] },
+        { id: 'W1.4', step: 'LK.KRI.L01.02.b', title: 'Nun to Pei', items: ['nun', 'samech', 'ayin', 'pei'] },
+        { id: 'W1.5', step: 'LK.KRI.L01.02.c', title: 'Tzadi to Reish', items: ['tzadi', 'kuf', 'reish'] },
+        { id: 'W1.6', step: 'LK.KRI.L01.02.d', title: 'Shin and Tav', items: ['shin', 'tav'] },
+        { id: 'W1.R2', review: true, title: 'Review: the whole Aleph-Beis', from: ['W1.4', 'W1.5', 'W1.6'] },
+        { id: 'W1.7', step: 'LK.KRI.L01.03.a', title: 'The final letters', items: ['fchaf', 'fmem', 'fnun', 'ffei', 'ftzadi'] },
+        { id: 'W1.8', step: 'LK.KRI.L01.04.a', title: 'Look-alikes', looks: true, items: ['beis', 'kaf', 'daled', 'reish', 'hei', 'ches', 'vav', 'zayin', 'samech', 'fmem', 'gimmel', 'nun', 'tes', 'mem', 'ayin', 'tzadi'] },
+        { id: 'W1.9', step: 'LK.KRI.L01.05.a', title: 'Dot letters: Beis and Kaf', items: ['veis', 'chaf'] },
+        { id: 'W1.10', step: 'LK.KRI.L01.05.b', title: 'Dot letters: Pei and Tav', items: ['fei', 'sav'] },
+        { id: 'W1.11', step: 'LK.KRI.L01.05.c', title: 'Shin and Sin', items: ['sin'] },
+        { id: 'W1.R3', review: true, title: 'Review: Aleph-Beis Oasis', from: ['W1.7', 'W1.8', 'W1.9', 'W1.10', 'W1.11'] }
+      ] },
+    { id: 'W2', name: 'Nekudos Canyon', look: 'canyon', goal: 'Sound any letter with any nekuda.', kinds: ['hear', 'look', 'name', 'build'],
+      levels: [
+        { id: 'W2.1', step: 'LK.KRI.L01.06.a', title: 'Kometz', items: ['n.kometz'].concat(SYL.kometz) },
+        { id: 'W2.2', step: 'LK.KRI.L01.06.b', title: 'Patach', items: ['n.patach'].concat(SYL.patach) },
+        { id: 'W2.3', step: 'LK.KRI.L01.07.a', title: 'Tzeirei', items: ['n.tzeirei'].concat(SYL.tzeirei) },
+        { id: 'W2.R1', review: true, title: 'Review: Kometz, Patach, Tzeirei', from: ['W2.1', 'W2.2', 'W2.3'] },
+        { id: 'W2.4', step: 'LK.KRI.L01.07.b', title: 'Segol', items: ['n.segol'].concat(SYL.segol) },
+        { id: 'W2.5', step: 'LK.KRI.L02.01.a', title: 'Sheva', items: ['n.sheva'].concat(SYL.sheva) },
+        { id: 'W2.6', step: 'LK.KRI.L01.08.a', title: 'Cholam', items: ['n.cholam'].concat(SYL.cholam) },
+        { id: 'W2.R2', review: true, title: 'Review: Segol, Sheva, Cholam', from: ['W2.4', 'W2.5', 'W2.6'] },
+        { id: 'W2.7', step: 'LK.KRI.L01.07.c', title: 'Chirik', items: ['n.chirik'].concat(SYL.chirik) },
+        { id: 'W2.8', step: 'LK.KRI.L01.08.b', title: 'Kubutz and Shuruk', items: ['n.kubutz', 'n.shuruk'].concat(SYL.kubutz) },
+        { id: 'W2.9', step: 'LK.KRI.L02.04.a', title: 'The Chatafim', items: ['n.chpatach', 'n.chsegol', 'n.chkometz'].concat(SYL.chataf) },
+        { id: 'W2.R3', review: true, title: 'Review: Nekudos Canyon', from: ['W2.7', 'W2.8', 'W2.9'] }
+      ] }
+  ];
+  /* a review level has the items of the levels it reviews */
+  W.forEach(function (w) { w.levels.forEach(function (lv) { lv.world = w.id; if (lv.review) { lv.items = []; lv.from.forEach(function (f) { w.levels.filter(function (x) { return x.id === f; })[0].items.forEach(function (i) { if (lv.items.indexOf(i) < 0) lv.items.push(i); }); }); lv.step = 'review'; } }); });
+  /* the order the steps are taught (the app's LK.KRI order: TL_LK_ORDER after KriyahMore.html v203) */
+  var STEPS = ['LK.KRI.L01.01.a', 'LK.KRI.L01.01.b', 'LK.KRI.L01.02.a', 'LK.KRI.L01.02.b', 'LK.KRI.L01.02.c', 'LK.KRI.L01.02.d', 'LK.KRI.L01.03.a', 'LK.KRI.L01.04.a',
+    'LK.KRI.L01.05.a', 'LK.KRI.L01.05.b', 'LK.KRI.L01.05.c', 'LK.KRI.L01.06.a', 'LK.KRI.L01.06.b', 'LK.KRI.L01.07.a', 'LK.KRI.L01.07.b', 'LK.KRI.L02.01.a',
+    'LK.KRI.L01.08.a', 'LK.KRI.L01.07.c', 'LK.KRI.L01.08.b', 'LK.KRI.L02.04.a'];
+
+  /* ---- the rebbe's recordings: which worlds have every clip they need. Until a world is true, real boys see "Coming soon"
+     there and TEST- boys play it silent (PART 5). Set a world to true only in the pull request that adds all its clips to art/sounds. */
+  var CLIPS_READY = { W1: false, W2: false };
+  /* the game's pictures that are in art/pics (the rest are drawn in code until they arrive; PART 3.6). Add a name when its file is added. */
+  var ART = [];
+
+  var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, looks: LOOKS, spot: SPOT,
+    clipsReady: CLIPS_READY, art: ART, cs: CS };
+  /* are a and b sound-twins? (same Litvish sound, or a pair named above) */
+  D.twins = function (a, b) {
+    if (a === b) return true; var A = ITEMS[a], B = ITEMS[b]; if (!A || !B) return false; if (A.snd === B.snd) return true;
+    var all = TWINS_NAMED.concat(TWINS_REBBE);
+    for (var i = 0; i < all.length; i++) if ((all[i][0] === a && all[i][1] === b) || (all[i][0] === b && all[i][1] === a)) return true;
+    if (A.kind === 'syl' && B.kind === 'syl') { var la = A.letter, lb = B.letter; if (A.nek === B.nek && D.twins(la, lb)) return true; if (A.letter === B.letter && D.twins('n.' + A.nek, 'n.' + B.nek)) return true; if (D.twins(la, lb) && D.twins('n.' + A.nek, 'n.' + B.nek)) return true; }
+    return false;
+  };
+  D.level = function (id) { for (var i = 0; i < W.length; i++) for (var j = 0; j < W[i].levels.length; j++) if (W[i].levels[j].id === id) return W[i].levels[j]; return null; };
+  /* every clip a world needs (for the recording list and the readiness check) */
+  D.clipsFor = function (wid) { var out = []; var w = W.filter(function (x) { return x.id === wid; })[0]; if (!w) return out;
+    w.levels.forEach(function (lv) { lv.items.forEach(function (i) { var it = ITEMS[i]; [it.clip, it.vclip].forEach(function (c) { if (c && out.indexOf(c) < 0) out.push(c); }); if (it.kind === 'syl') { var l = ITEMS[it.letter]; if (out.indexOf(l.clip) < 0) out.push(l.clip); } }); });
+    return out; };
+  root.MD_DATA = D;
+  if (typeof module !== 'undefined' && module.exports) module.exports = D;
+})(typeof window !== 'undefined' ? window : this);

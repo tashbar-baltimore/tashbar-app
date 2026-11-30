@@ -1,0 +1,106 @@
+<script>
+/* MidbarDash.html — the app's door to MIDBAR DASH, the Kriah running game (HoS 2026-11-30; plan and rules: docs/games/midbar-dash.md).
+   The game itself is NOT in this page: it lives in its own folder on the site (/games/midbar-dash/, made from web/games/ by web/build.js)
+   and loads only when a boy taps it. This file:
+   - opens it full screen in a SEALED FRAME (sandbox: scripts only; no other site, no pop-ups, no forms, no dialogs), with the kit's round X
+     always visible above it, and a "Here comes your game!" cover until the game says it is ready ("Try again" after 10 seconds);
+   - removes the frame completely on X, Escape, leaving the Game Pavilion, sign-out and class time (so nothing keeps running);
+   - keeps ONE voice at a time: the game's English lines are said here by the app's teacher voice (VoicePro), one after the other; the
+     rebbe's recorded Hebrew clips are fetched here from /sounds/ and handed to the game (no computer voice ever says a Hebrew sound);
+   - saves his progress in his state (st.dash, under 4,000 characters) and every answer as an evidence row with skill KRI.DASH.<world>.<item>
+     (never LK.KRI.*). The server pays right answers like any answer (MiddleSchool.js msCheckPay_); nothing here sets an amount.
+   Grade 2 and up only (the Pavilion's own rule); K-1 never sees it. No slash-slash comments in this file. */
+(function(){
+if(typeof window==='undefined'||window.tlMidbarDash) return;
+var SRC='/games/midbar-dash/index.html', OV='mdashov';
+/* which worlds have every recorded clip (the same as CLIPS_READY in web/games/midbar-dash/data.js; tests/lib/midbardash.js checks they match).
+   Until a world is ready, real boys see "Coming soon" for it; TEST- boys play it silent. */
+window.TL_DASH_CLIPS={W1:false,W2:false};
+var S={open:false,ready:false,frame:null,coverT:null,watch:null,saveT:null,evT:null,music:false,spoken:{},last:null};
+function st(){ return (typeof A!=='undefined'&&A&&A.st)||null; }
+function isTest(s){ return /^TEST-/.test(String(s&&s.id||'')); }
+function grade(){ try{ if(window.SHK&&typeof SHK.grade==='function') return SHK.grade(); }catch(e){} return ''; }
+function ok(){ var s=st(); if(!s) return false; var g=Number(grade()); return !isNaN(g)&&g>=2&&!document.body.classList.contains('k1-home'); }
+function E(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function K(){ return window.TLK; }
+/* the tile in the Game Pavilion: his world, level and stars (from the summary the game saves with his progress) */
+function summary(){ var s=st(), d=s&&s.dash; var m=d&&d.sum&&typeof d.sum==='object'?d.sum:null;
+  return m?{w:String(m.w||'').slice(0,40),lv:String(m.lv||'').slice(0,40),stars:Math.max(0,Math.min(3,+m.stars||0)),soon:!!m.soon}:{w:'Aleph-Beis Oasis',lv:'Aleph to Hei',stars:0,soon:!(window.TL_DASH_CLIPS.W1||isTest(s))}; }
+function pills(){ var k=K(), m=summary(); if(!k) return ''; return k.pill('subj',m.w+' · '+m.lv)+(m.soon&&!isTest(st())?k.pill('lock','Coming soon'):k.pill('rank',m.stars?'⭐'.repeat(m.stars):'☆')); }
+
+/* ---------------- the window ---------------- */
+function css(){ if(document.getElementById('mdash-css')) return; var s=document.createElement('style'); s.id='mdash-css'; s.textContent=
+ '#'+OV+'{position:fixed;inset:0;z-index:10000;background:#2A1A0C;display:flex;flex-direction:column}'+
+ '#'+OV+' .mdash-bar{flex:none;height:60px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;background:linear-gradient(#3B2414,#2A1A0C)}'+
+ '#'+OV+' .mdash-bar b{flex:1;color:#FDE7C0;font-size:18px;letter-spacing:.3px;padding-left:6px}'+
+ '#'+OV+' .mdash-box{position:relative;flex:1;min-height:0}'+
+ '#'+OV+' iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#F6D9A8}'+
+ '#'+OV+' .mdash-cover{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;background:linear-gradient(#FCE7C2,#F6C98A);color:#3B1F0A;text-align:center;padding:16px}'+
+ '#'+OV+' .mdash-cover h2{margin:0;font-size:clamp(26px,4vw,40px)}'+
+ '#'+OV+' .mdash-cover p{margin:0;font-size:18px;font-weight:700}'+
+ '#'+OV+' .mdash-sand{width:64px;height:64px;border-radius:50%;border:8px solid rgba(180,83,9,.25);border-top-color:#B45309;animation:mdash-spin 1s linear infinite}'+
+ '@keyframes mdash-spin{to{transform:rotate(360deg)}}'+
+ '@media (prefers-reduced-motion:reduce){#'+OV+' .mdash-sand{animation:none}}';
+ document.head.appendChild(s); }
+function open(){ if(!ok()) return; close(true); css(); var k=K(); S.open=true; S.ready=false; S.spoken={};
+  var ov=document.createElement('div'); ov.id=OV; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Midbar Dash');
+  ov.innerHTML='<div class="mdash-bar"><b>Midbar Dash</b>'+(k?k.x('data-mdash="x"','',(k.WORDS&&k.WORDS.close)||'Close'):'<button type="button" data-mdash="x" aria-label="Close">✕</button>')+'</div>'+
+   '<div class="mdash-box"><iframe title="Midbar Dash" sandbox="allow-scripts" allow="autoplay" referrerpolicy="no-referrer"></iframe>'+cover(false)+'</div>';
+  document.body.appendChild(ov); var f=ov.querySelector('iframe'); S.frame=f;
+  f.src=SRC+'?v='+encodeURIComponent(String(window.TL_PAGE_BUILT||'1'));
+  S.coverT=setTimeout(function(){ if(S.open&&!S.ready) showCover(true); },10000);
+  try{ var M=window.TashbarMusic; if(M&&M.state&&M.state.audio&&!M.state.paused){ M.pause(); S.music=true; } }catch(e){}
+  S.watch=setInterval(watch,700);
+  try{ f.focus(); }catch(e){} }
+function cover(retry){ var k=K(); return '<div class="mdash-cover" id="mdash-cover"><div class="mdash-sand" aria-hidden="true"></div><h2>Here comes your game!</h2>'+
+  (retry?'<p>It is taking a long time.</p>'+(k?k.main((k.WORDS&&k.WORDS.tryAgain)||'Try again','data-mdash="retry"'):'<button type="button" data-mdash="retry">Try again</button>'):'')+'</div>'; }
+function showCover(retry){ var ov=document.getElementById(OV); if(!ov) return; var c=document.getElementById('mdash-cover'); if(c) c.remove(); if(retry===null) return; ov.querySelector('.mdash-box').insertAdjacentHTML('beforeend',cover(retry)); }
+function retry(){ if(!S.frame) return; S.ready=false; showCover(false); var f=S.frame; f.src='about:blank'; setTimeout(function(){ if(S.frame===f) f.src=SRC+'?v='+encodeURIComponent(String(window.TL_PAGE_BUILT||'1'))+'&r='+Date.now(); },50);
+  clearTimeout(S.coverT); S.coverT=setTimeout(function(){ if(S.open&&!S.ready) showCover(true); },10000); }
+/* close: the frame is removed completely (its timers, animation and sound end with it); his progress is saved */
+function close(quiet){ var ov=document.getElementById(OV); clearTimeout(S.coverT); clearInterval(S.watch); S.watch=null; S.coverT=null;
+  var had=!!ov; if(ov){ try{ var f=ov.querySelector('iframe'); if(f){ f.src='about:blank'; } }catch(e){} ov.remove(); }
+  S.frame=null; S.open=false; S.ready=false; Object.keys(S.spoken).forEach(function(k){ clearTimeout(S.spoken[k]); }); S.spoken={};
+  try{ if(had&&window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  if(S.music){ S.music=false; try{ window.TashbarMusic.resume(); }catch(e){} }
+  if(had){ flush(); try{ window.dispatchEvent(new Event('tl-dash-closed')); }catch(e){} if(!quiet) try{ var t=document.querySelector('[data-dash="open"]'); if(t) t.focus(); }catch(e){} } }
+/* class time, sign-out or a teacher closing the games door: shut it at once */
+function watch(){ if(!S.open) return; var s=st(); var shut=!s||document.body.classList.contains('yc-lock')||(window.TMC&&TMC.closed&&TMC.closed.indexOf('games')>=0); if(shut) close(true); }
+function flush(){ clearTimeout(S.saveT); clearTimeout(S.evT); S.saveT=S.evT=null; try{ if(S.dirty&&typeof saveStudent==='function'&&st()) saveStudent(st()); }catch(e){} S.dirty=false; }
+function later(which,ms){ S.dirty=true; clearTimeout(S[which]); S[which]=setTimeout(function(){ S[which]=null; flush(); },ms); }
+function send(m){ try{ if(S.frame&&S.frame.contentWindow) S.frame.contentWindow.postMessage(Object.assign({dash:1},m),'*',m.buf?[m.buf]:undefined); }catch(e){} }
+
+/* ---------------- messages from the game (only from OUR frame) ---------------- */
+window.addEventListener('message',function(e){ try{
+  if(!S.frame||e.source!==S.frame.contentWindow) return; var d=e.data; if(!d||d.dash!==1||typeof d.t!=='string') return; var s=st(); if(!s){ close(true); return; }
+  if(d.t==='hello'){ var sk=s.skills||{}; send({t:'init',p:s.dash||null,test:isTest(s),sound:!(typeof SND!=='undefined'&&SND&&SND.on===false),reduce:!!(window.SHK&&SHK.reduce)||matchMedia('(prefers-reduced-motion: reduce)').matches,
+    focus:!!s.dashFocus,grade:String(grade()),mastered:Object.keys(sk).filter(function(k){ return /^LK\.KRI\./.test(k)&&sk[k]&&sk[k].m; })}); return; }
+  if(d.t==='ready'){ S.ready=true; clearTimeout(S.coverT); showCover(null); try{ S.frame.focus(); }catch(x){} return; }
+  if(d.t==='fail'){ showCover(true); return; }
+  if(d.t==='close'){ close(); return; }
+  if(d.t==='save'){ var p=d.p; if(!p||typeof p!=='object'||Array.isArray(p)) return; var j=''; try{ j=JSON.stringify(p); }catch(x){ return; } if(j.length>4000) return; s.dash=JSON.parse(j); later('saveT',4000); return; }
+  if(d.t==='ev'){ var skill=String(d.skill||''); if(!/^KRI\.DASH\.W[1-6]\.[a-z0-9.]{1,28}$/.test(skill)) return; if(typeof SRV==='undefined'||!SRV||!Array.isArray(SRV.pendingEv)) return;
+    var item=String(d.item||'').replace(/<[^>]*>/g,'').slice(0,80), good=d.ok===true;
+    SRV.pendingEv.push({at:Date.now(),student:s.id,skill:skill,phase:'dash',item:item,first:good&&d.first===true,tries:good?(d.first?1:2):1,hints:0,ms:0,ok:good});
+    if(SRV.pendingEv.length>50) SRV.pendingEv.splice(0,SRV.pendingEv.length-50); later('evT',2500); return; }
+  if(d.t==='say'){ say(d.id,d.text); return; }
+  if(d.t==='clips'){ (Array.isArray(d.names)?d.names:[]).slice(0,260).forEach(clip); return; }
+}catch(err){ console.error('Midbar Dash',err); } });
+/* English only (never a Hebrew sound: those are the rebbe's recordings), through the app's voice; the game waits for "spoke" */
+function say(id,text){ id=+id||0; text=String(text||'').slice(0,160); var done=function(){ if(!S.spoken[id]) return; clearTimeout(S.spoken[id]); delete S.spoken[id]; send({t:'spoke',id:id}); };
+  S.spoken[id]=setTimeout(done,Math.min(9000,1500+text.length*85));
+  if(/[֐-׿]/.test(text)||(typeof SND!=='undefined'&&SND&&SND.on===false)||!window.speechSynthesis||!window.SpeechSynthesisUtterance){ setTimeout(done,30); return; }
+  try{ var u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=1; u.onend=done; u.onerror=done; speechSynthesis.speak(u); }catch(e){ done(); } }
+var CLIP={};
+function clip(name){ name=String(name||''); if(!/^md-[a-z0-9-]{1,40}$/.test(name)){ return; }
+  var get=CLIP[name]||(CLIP[name]=fetch('/sounds/'+name+'.mp3').then(function(r){ if(!r.ok) throw new Error('no clip'); return r.arrayBuffer(); }));
+  get.then(function(b){ send({t:'clip',name:name,buf:b.slice(0)}); },function(){ delete CLIP[name]; send({t:'clip',name:name,buf:null}); }); }
+
+/* ---------------- taps and keys ---------------- */
+document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('[data-mdash]'); if(!b) return; var a=b.getAttribute('data-mdash');
+  if(a==='x'){ e.preventDefault(); close(); } else if(a==='retry'){ e.preventDefault(); retry(); } });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.getElementById(OV)){ e.preventDefault(); e.stopImmediatePropagation(); close(); } },true);
+
+window.tlMidbarDash={open:open,close:close,ok:ok,pills:pills,summary:summary,isOpen:function(){ return !!document.getElementById(OV); }};
+})();
+</script>

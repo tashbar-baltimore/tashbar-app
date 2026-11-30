@@ -1,0 +1,191 @@
+/* MIDBAR DASH (HoS 2026-11-30; docs/games/midbar-dash.md): the Kriah running game in its own folder (web/games/midbar-dash/), opened by
+   src/MidbarDash.html from the Game Pavilion (src/ShCity.html). Made-up boys only; no real names or codes.
+   module.exports()      the content and the learning engine, in Node (no browser):
+     - every item has its LK.KRI step and a checked source; a level uses only items whose step it has reached; levels follow the app's order
+     - no listening gate ever pairs two sound-twins (thousands of simulated gates, every world, every kind, Focus Mode); the HoS's pairs really are twins
+     - no item contains the Divine Name; every hook, look-alike line and English line is 12 words or fewer
+     - a new item is met before its first gate and that gate is errorless; at most 3 new items a run; spacing moves an item forward after a right
+       answer and back after a miss; 2 misses bring a hint (the right lane glows) and then a re-teach; never 3 misses in a row on one item;
+       the next level stays locked until 2 stars; Focus Mode has 2 choices, no Gold Rush, and no time pressure; saved progress under 4,000 characters
+     - evidence uses KRI.DASH.* ids and nothing writes LK.KRI.*; the frame is sealed (sandbox="allow-scripts" only); one AudioContext, no <audio> per sound;
+       nothing is loaded from an outside link; the add-on is registered in Photos.js and Speed.js; the recorded-clip switch matches in both files
+   module.exports.page() the real boy page (with the game files served the way web/build.js publishes them):
+     - the tile: never for K-1; "Opens when your work is done" until his work is done; shown for grade 2+ with his level
+     - the window: sealed frame, ready within 8 s, kit buttons only; X, Escape, leaving the Pavilion and class time each remove it completely
+     - the bridge: evidence rows KRI.DASH.* (a forged LK.KRI.* id and a message from anywhere but the frame are ignored), progress saved (over 4,000 refused),
+       English lines answered, nothing left running after Close */
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const ROOT = path.join(__dirname, '..', '..'), GAME = path.join(ROOT, 'web', 'games', 'midbar-dash');
+function words(s) { return String(s).trim().split(/\s+/).filter(Boolean).length; }
+function fresh(file) { delete require.cache[require.resolve(file)]; return require(file); }
+
+module.exports = function () {
+  const fails = [], oks = [], bad = m => fails.push('Midbar Dash: ' + m);
+  let D, LE; try { D = fresh(path.join(GAME, 'data.js')); global.MD_DATA = D; LE = fresh(path.join(GAME, 'learn.js')); } catch (e) { return { fails: ['Midbar Dash: data.js or learn.js did not load: ' + e.message], oks }; }
+  const items = D.order.map(id => D.items[id]);
+  /* ---- the content ---- */
+  items.forEach(it => { if (D.steps.indexOf(it.step) < 0) bad(it.id + ' has no LK.KRI step'); if (!it.checked) bad(it.id + ' has no checked source'); if (words(it.hook) > 12) bad(it.id + ' hook is ' + words(it.hook) + ' words'); });
+  D.looks.forEach(g => { if (words(g.tell) > 12) bad('look-alike line is ' + words(g.tell) + ' words: ' + g.tell); g.ids.forEach(i => { if (!D.items[i]) bad('look-alike names unknown item ' + i); }); });
+  let lastStep = {};
+  D.worlds.forEach(w => w.levels.forEach(lv => { lv.items.forEach(i => { if (!D.items[i]) bad(lv.id + ' names unknown item ' + i); else if (!LE.reachable(lv.id, i)) bad(lv.id + ' uses ' + i + ' before its step is taught'); });
+    if (!lv.review) { const k = D.steps.indexOf(lv.step); if (lastStep[w.id] != null && k < lastStep[w.id]) bad(lv.id + ' is out of the LK.KRI order'); lastStep[w.id] = k; } }));
+  D.twinsNamed.forEach(p => { const a = D.items[p[0]], b = D.items[p[1]]; if (!a || !b) return bad('twin pair names an unknown item ' + p); const same = a.kind === 'nek' ? a.vg === b.vg : a.snd === b.snd; if (!same || !D.twins(p[0], p[1])) bad(p.join('/') + ' should be sound-twins'); });
+  const DIVINE = [/י[֑-ׇ]*ה[֑-ׇ]*ו[֑-ׇ]*ה/, /א[֑-ׇ]*ל[֑-ׇ]*ה[֑-ׇ]*י[֑-ׇ]*ם/, /ש[֑-ׇ]*ד[֑-ׇ]*י(?![א-ת])/];
+  const gameText = ['data.js', 'learn.js', 'game.js', 'index.html'].map(f => fs.readFileSync(path.join(GAME, f), 'utf8')).join('\n') + fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
+  if (DIVINE.some(re => re.test(gameText))) bad('the Divine Name appears in the game'); items.forEach(it => { if (DIVINE.some(re => re.test(it.he || ''))) bad(it.id + ' contains the Divine Name'); });
+  /* ---- the English lines (T in game.js) ---- */
+  const g = fs.readFileSync(path.join(GAME, 'game.js'), 'utf8'), tm = /var T = (\{[\s\S]*?\n  \});/.exec(g);
+  if (!tm) bad('the English lines (var T) are missing'); else { const T = vm.runInNewContext('(' + tm[1] + ')'); Object.keys(T).forEach(k => { if (words(T[k]) > 12) bad('line ' + k + ' is ' + words(T[k]) + ' words'); }); oks.push('Midbar Dash: ' + Object.keys(T).length + ' English lines, ' + items.length + ' hooks and ' + D.looks.length + ' look-alike lines, each 12 words or fewer'); }
+  /* ---- the learning engine, played by made-up boys ---- */
+  const T0 = Date.UTC(2026, 11, 1, 14), DAY = LE.DAY; let reteaches = 0, gates = 0, unfair = 0, notMet = 0, notErrorless = 0, tooNew = 0, triple = 0, three = 0, hintMiss = 0, reteachMiss = 0, focusBad = 0;
+  function boy(seed, missRate, days, focus, mastered) { const R = LE.rng(seed), P = LE.fresh(); let now = T0;
+    if (mastered) { const pl = new LE.Place(P, mastered, { R }); let x; while ((x = pl.next())) { gates++; if (!LE.fair(x.gate)) unfair++; pl.answer(x.gate, R() > missRate); } pl.finish(); }
+    for (let d = 0; d < days; d++) { for (let r = 0; r < 2; r++) { const lid = LE.current(P), run = new LE.Run(P, lid, now, { R, focus });
+      if (run.plan.meet.length > 3) tooNew++; const metNow = {}; run.plan.meet.forEach(i => { LE.meet(P, i, now); metNow[i] = 1; });
+      if (focus && run.plan.queue.some(q => q.phase === 'gold')) focusBad++;
+      let x, kinds = [], miss = {}, after2 = {}, firstGate = {}, n = 0;
+      while ((x = run.next(now)) && n < 200) { n++;
+        if (x.reteach) { reteaches++; if (after2[x.reteach] !== 'hinted') reteachMiss++; after2[x.reteach] = 'reteach'; continue; }
+        const G = x.gate; gates++; if (!LE.fair(G)) unfair++; if (!LE.met(P, G.item)) notMet++;
+        if (focus && !G.parts && G.choices.length !== 2) focusBad++;
+        if (metNow[G.item] && !firstGate[G.item]) { firstGate[G.item] = 1; if (!G.glow) notErrorless++; }
+        kinds.push(G.kind); if (kinds.length >= 3 && kinds.slice(-3).every(k => k === G.kind)) triple++;
+        let ok = R() > missRate, helped = false; if (G.magnet && !ok) { helped = true; ok = true; }
+        if (after2[G.item] === 2) { if (!G.glow) hintMiss++; after2[G.item] = 'hinted'; }
+        run.answer(G, ok, now, helped && !ok ? false : helped);
+        if (!ok) { miss[G.item] = (miss[G.item] || 0) + 1; if (miss[G.item] >= 3) three++; if (miss[G.item] === 2) after2[G.item] = 2; } else miss[G.item] = 0; }
+      run.finish(now); now += 20 * 60000; } now += DAY; }
+    return P; }
+  for (let s = 1; s <= 24; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, s % 5 === 0 ? ['LK.KRI.L01.05.c'] : s % 7 === 0 ? ['LK.KRI.L01.08.a'] : null);
+  if (unfair) bad(unfair + ' of ' + gates + ' gates were unfair (sound-twins together, a repeat, or not exactly one right answer)'); else oks.push('Midbar Dash: ' + gates + ' gates by 24 made-up boys (strong, struggling, Focus Mode, placed in World 2): no two sound-twins ever share a gate, one right answer each');
+  if (notMet) bad(notMet + ' gates tested an item he had not met'); if (notErrorless) bad(notErrorless + ' new items had a first gate that was not errorless'); if (tooNew) bad(tooNew + ' runs brought more than 3 new items');
+  if (triple) bad(triple + ' times the same gate kind came 3 times in a row'); if (three) bad(three + ' times a boy missed the same item 3 times in a row'); if (hintMiss) bad(hintMiss + ' times 2 misses were not followed by a hint (glow)'); if (reteachMiss) bad(reteachMiss + ' re-teaches came without 2 misses first');
+  if (!reteaches) bad('no re-teach ever happened after 2 misses'); if (focusBad) bad('Focus Mode: a gate without exactly 2 choices or a Gold Rush (' + focusBad + ')');
+  if (!notMet && !notErrorless && !tooNew && !triple && !three && !hintMiss && !focusBad) oks.push('Midbar Dash: every new item met before its first gate (errorless), at most 3 new a run, no kind 3 times in a row, 2 misses bring a hint then a re-teach, never 3 misses in a row, Focus Mode 2 choices and no Gold Rush');
+  { /* spacing and stars */ const P = LE.fresh(), t = T0; LE.meet(P, 'alef', t); LE.right(P, 'alef', t); const a = LE.st(P, 'alef');
+    LE.right(P, 'alef', t + 60000); const b = LE.st(P, 'alef'); LE.right(P, 'alef', t + 120000); const c = LE.st(P, 'alef'); LE.right(P, 'alef', t + DAY); const d = LE.st(P, 'alef'); LE.wrong(P, 'alef', t + DAY); const e = LE.st(P, 'alef');
+    if (!(a.s === 1 && a.due === LE.minOf(t + 10 * 60000))) bad('spacing: first right answer should come back in 10 minutes'); if (!(b.s === 2 && b.due === LE.minOf(t + 60000 + DAY))) bad('spacing: second right answer should come back in 1 day');
+    if (c.s !== 2) bad('spacing: strength 3 needs a right answer on a second day'); if (d.s !== 3 || d.due !== LE.minOf(t + 4 * DAY)) bad('spacing: a right answer the next day should reach strength 3 and come back in 3 days'); if (!(e.s === 1 && e.due <= LE.minOf(t + DAY))) bad('spacing: a miss should drop the item back and bring it back now');
+    else oks.push('Midbar Dash: spacing 10 minutes, 1 day, 3 days; strength 3 only on a second day; a miss drops it back');
+    const Q = LE.fresh(); if (LE.open(Q, 'W1.2')) bad('W1.2 is open before W1.1 has 2 stars'); D.level('W1.1').items.forEach(i => { LE.meet(Q, i, t); LE.right(Q, i, t); LE.right(Q, i, t); LE.right(Q, i, t + DAY); });
+    if (LE.stars(Q, 'W1.1') < 2 || !LE.open(Q, 'W1.2')) bad('W1.2 should open when W1.1 has 2 stars'); else oks.push('Midbar Dash: the next level stays locked until 2 stars (knowing, not speed)'); }
+  { /* saving: under 4,000 characters, the struggling items kept */ const P = LE.fresh(); D.order.forEach((i, k) => { P.it[i] = [k % 3 === 0 ? 1 : 5, 99999 + k, 300 + k, k % 3 === 0 ? 4 : 0, 1]; }); for (let k = 0; k < 400; k++) P.it['x' + k] = [5, 1, 1, 0, 1];
+    D.order.forEach(i => { P.lv['L' + i] = 3; }); const s = LE.pack(P), j = JSON.stringify(s); const kept = D.order.filter((i, k) => k % 3 === 0).every(i => s.it[i]);
+    if (j.length > 4000 || !kept) bad('saved progress must stay under 4,000 characters and keep every struggling item (got ' + j.length + ', kept ' + kept + ')'); else oks.push('Midbar Dash: saved progress trimmed to ' + j.length + ' characters, strongest and oldest first, struggling items kept'); }
+  /* ---- the bridge, the frame and the files ---- */
+  const br = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
+  if (/\/\//.test(br.replace(/<\/?script>/g, ''))) bad('src/MidbarDash.html must have no double slash (add-on rule)');
+  const sb = /sandbox="([^"]*)"/.exec(br); if (!sb || sb[1] !== 'allow-scripts') bad('the game frame must be sealed: sandbox="allow-scripts" only (got ' + (sb && sb[1]) + ')');
+  if (/skill\s*:\s*['"]LK\.KRI|LK\.KRI\.[A-Z0-9.]+['"]\s*,\s*phase/.test(br + g)) bad('the game must never write LK.KRI.* evidence');
+  if (!/KRI\\\.DASH\\\.W\[1-6\]/.test(br) || !/'KRI\.DASH\.'/.test(g)) bad('evidence must use KRI.DASH.<world>.<item> ids');
+  const cb = /TL_DASH_CLIPS=(\{[^}]*\})/.exec(br), clipsB = cb ? vm.runInNewContext('(' + cb[1] + ')') : null;
+  if (!clipsB || JSON.stringify(clipsB) !== JSON.stringify(D.clipsReady)) bad('TL_DASH_CLIPS in src/MidbarDash.html must match CLIPS_READY in data.js');
+  Object.keys(D.clipsReady).filter(w => D.clipsReady[w]).forEach(w => { const miss = D.clipsFor(w).filter(c => !fs.existsSync(path.join(ROOT, 'art', 'sounds', c + '.mp3'))); if (miss.length) bad(w + ' is marked ready but ' + miss.length + ' recordings are missing (e.g. ' + miss[0] + ')'); });
+  D.art.forEach(n => { if (!fs.existsSync(path.join(ROOT, 'art', 'pics', n))) bad('data.js lists a picture that is not in art/pics: ' + n); });
+  if ((g.match(/new C\(\)/g) || []).length !== 1 || /new Audio\(|createElement\(['"]audio/.test(g + br)) bad('one AudioContext only, and never an <audio> element per sound');
+  const own = ['index.html', 'game.js', 'data.js', 'learn.js'].map(f => fs.readFileSync(path.join(GAME, f), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, '');
+  if (/https?:/.test(own)) bad('the game must load nothing from an outside link');
+  if (/font\s*:[^;"'}]*inherit/.test(own)) bad('no CSS font shorthand with inherit');
+  ['vendor/pixi-LICENSE.txt', 'vendor/frank-ruhl-libre-OFL.txt'].forEach(f => { if (!fs.existsSync(path.join(GAME, f))) bad('the licence ' + f + ' is missing'); });
+  const ph = fs.readFileSync(path.join(ROOT, 'src', 'Photos.js'), 'utf8'), sp = fs.readFileSync(path.join(ROOT, 'src', 'Speed.js'), 'utf8'), cm = fs.readFileSync(path.join(ROOT, 'src', 'ClassMode.html'), 'utf8');
+  if (!/tlFileText_\('MidbarDash'\)/.test(ph) || !/'MidbarDash'/.test(sp)) bad('src/MidbarDash.html must be registered in Photos.js and Speed.js');
+  if (!/games:\{[^\n]*\[data-dash\][^\n]*#mdashov/.test(cm)) bad('class time must close the game: the games door in ClassMode.html needs [data-dash] and #mdashov');
+  if (/T\$|\$\d/.test(own.replace(/\$\{/g, ''))) bad('the game shows no money');
+  try { const pf = require(path.join(ROOT, 'tools', 'midbar-dash-proof.js')), a = path.join(ROOT, 'docs', 'games', 'midbar-dash-proof.md'), b = path.join(ROOT, 'docs', 'games', 'midbar-dash-recordings.md');
+    if (!fs.existsSync(a) || fs.readFileSync(a, 'utf8') !== pf.proof() || !fs.existsSync(b) || fs.readFileSync(b, 'utf8') !== pf.recordings()) bad('the rebbe\'s proof sheet or recording script is out of date: run node tools/midbar-dash-proof.js');
+    else oks.push('Midbar Dash: the rebbe\'s proof sheet and the recording script match the game\'s content'); } catch (e) { bad('the proof sheet tool failed: ' + e.message); }
+  try { const F = require(path.join(ROOT, 'web', 'games', 'build-games.js')).files(); if (!F['midbar-dash/index.html'] || !F['midbar-dash/kit.js'] || /__V__/.test(F['midbar-dash/index.html'].toString())) bad('the site build of the game is incomplete');
+    else oks.push('Midbar Dash: sealed frame (scripts only), KRI.DASH.* evidence only, one AudioContext, no outside links, licences kept, registered in Photos.js and Speed.js, class time closes it; site build ' + Object.keys(F).length + ' files'); }
+  catch (e) { bad('the site build of the game failed: ' + e.message); }
+  return { fails, oks };
+};
+
+/* the real boy page */
+module.exports.page = async function (pg, map) {
+  const fails = [], oks = [], F = require(path.join(ROOT, 'web', 'games', 'build-games.js')).files();
+  const TYPES = { html: 'text/html', js: 'text/javascript', woff2: 'font/woff2', json: 'application/json', txt: 'text/plain' };
+  const route = r => { const m = /\/games\/([^?#]*)/.exec(r.request().url()), f = m && F[m[1]]; return f ? r.fulfill({ body: f, contentType: TYPES[m[1].split('.').pop()] || 'application/octet-stream' }) : r.abort(); };
+  await pg.route('**/games/**', route);
+  /* count audio inside the game's frame (one AudioContext, no <audio> per sound) */
+  await pg.addInitScript(() => { if (!/\/games\//.test(location.pathname)) return; window.__ac = 0; window.__au = 0; const C = window.AudioContext; if (C) window.AudioContext = function () { window.__ac++; return new C(); };
+    const ce = document.createElement.bind(document); document.createElement = function (t) { if (String(t).toLowerCase() === 'audio') window.__au++; return ce.apply(document, arguments); }; const A0 = window.Audio; if (A0) window.Audio = function () { window.__au++; return new A0(); }; });
+  try {
+    const o = await pg.evaluate(async (KM) => {
+      const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [] }, bad = m => o.bad.push(m), K = window.SHK;
+      if (!window.tlMidbarDash || !K) { o.missing = true; return o; }
+      const keep = { st: A.st, view: A.view, map: window.TL_MAP, ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, wd: K.workDone, save: window.saveStudent };
+      let saves = 0; window.saveStudent = function () { saves++; };
+      const READ = Object.keys(BANK_ALL).filter(id => /^READ\./.test(id) && BANK_ALL[id].name);
+      const boy = (id, grade, done) => { const M = JSON.parse(JSON.stringify(KM)); M.sid = id; M.grade = grade; window.TL_MAP = M; A.st = loadStudent({ id, name: 'Made-up Boy' }); A.st.skills = A.st.skills || {};
+        if (done) READ.slice(0, 3).forEach(r => { A.st.skills[r] = { m: 1, at: Date.now() }; }); A.st.skills['LK.KRI.L01.01.a'] = { m: 1, at: Date.now() }; A.view = 'hub'; };
+      const until = async (f, ms) => { for (let t = 0; t < (ms || 3000); t += 50) { if (f()) return true; await sleep(50); } return false; };
+      const pav = async () => { K.closeAll(); K.go('games'); await sleep(120); return document.getElementById('shk-games'); };
+      const tile = () => document.querySelector('#shk-games [data-dash="open"]');
+      const frame = () => document.querySelector('#mdashov iframe');
+      delete K.workDone;
+      try {
+        /* K-1: no game, no tile */
+        boy('TEST-MD-K1', 1, true); if (window.tlMidbarDash.ok()) bad('K-1: the game must not open for grade 1'); window.tlMidbarDash.open(); if (document.getElementById('mdashov')) bad('K-1: the game window opened');
+        const p1 = await pav(); if (p1 && tile()) bad('K-1: the Midbar Dash tile shows'); K.closeAll();
+        /* grade 3, work not done: locked */
+        boy('TEST-MD-G3A', 3, false); const p2 = await pav(); if (!p2) bad('grade 3: the Pavilion did not open'); else { if (tile()) bad('work not done: the tile shows'); if (!/Opens when your work is done/.test(p2.textContent)) bad('work not done: "Opens when your work is done" is missing'); }
+        K.closeAll();
+        /* grade 3, work done: the tile, then the window */
+        boy('TEST-MD-G3B', 3, true); A.st.dash = null; SRV.pendingEv = []; await pav(); const t = tile(); if (!t) { bad('work done: no Midbar Dash tile in the Pavilion'); return o; }
+        if (!t.classList.contains('tlk') || !t.querySelector('.tlk-pill')) bad('the tile must be a kit tile with his level as a pill');
+        const t0 = performance.now(); t.click(); await sleep(30);
+        const ov = document.getElementById('mdashov'), f = frame(); if (!ov || !f) { bad('tapping the tile did not open the game window'); return o; }
+        if (f.getAttribute('sandbox') !== 'allow-scripts') bad('the frame must be sealed (sandbox allow-scripts only), got ' + f.getAttribute('sandbox'));
+        if (!/Here comes your game/.test(ov.textContent)) bad('no "Here comes your game!" cover while it loads');
+        if (!ov.querySelector('.tlk-x')) bad('the kit X must be visible');
+        if (!(await until(() => !document.getElementById('mdash-cover'), 8000))) bad('the game was not ready within 8 seconds'); o.readyMs = Math.round(performance.now() - t0);
+        o.open1 = true;
+        return o;
+      } catch (e) { bad('crashed: ' + (e && e.stack || e)); return o; }
+      finally { o.keep = true; window.__mdKeep = keep; window.__mdSaves = () => saves; }
+    }, map);
+    if (o.missing) { fails.push('Midbar Dash: the bridge (window.tlMidbarDash) or the shell is missing on the boy page'); return { fails, oks }; }
+    /* inside the frame: the title screen, kit buttons only */
+    const fr = () => pg.frames().find(f => /\/games\/midbar-dash\//.test(f.url()));
+    if (o.open1 && fr()) {
+      const f = fr(); const ti = await f.evaluate(() => ({ btn: [...document.querySelectorAll('button')].filter(b => !b.classList.contains('tlk')).length, main: document.querySelectorAll('.tlk-main').length, start: !!document.querySelector('[data-md="start"]'), scr: window.MD_GAME && MD_GAME.S.screen }));
+      if (ti.scr !== 'title') o.bad.push('the game should open on its title screen (got ' + ti.scr + ')'); if (ti.btn) o.bad.push('title: ' + ti.btn + ' buttons not from the kit'); if (ti.main !== 1) o.bad.push('title: exactly one main button expected, got ' + ti.main);
+      /* play: Start -> placement -> answer a few gates by steering to the right lane */
+      await f.evaluate(() => MD_GAME.fast(4)); await f.click('[data-md="start"]'); await f.click('[data-md="place"]');
+      for (let i = 0; i < 400; i++) { const s = await f.evaluate(() => { const R = MD_GAME.run(); if (!R) return { done: true, scr: MD_GAME.S.screen }; const w = MD_GAME.laneOfRight(); if (w != null && R.target !== w) MD_GAME.steer(Math.sign(w - R.target)); return { n: R.n, scr: MD_GAME.S.screen }; }); if (s.done || s.n >= 3) break; await pg.waitForTimeout(40); }
+      const au = await f.evaluate(() => ({ ac: window.__ac, au: window.__au, cover: (() => { const R = MD_GAME.run(); if (!R || !R.gates[0]) return null; const tabs = R.gates[0].rows[0].tabs.map(t => t.getBounds()); const els = ['hud', 'tip', 'howto', 'tools'].map(id => document.getElementById(id)).filter(Boolean).map(e => e.getBoundingClientRect());
+        let hit = 0; tabs.forEach(a => els.forEach(b => { if (a.width && b.width && a.x < b.right && a.x + a.width > b.left && a.y < b.bottom && a.y + a.height > b.top) hit++; })); return hit; })() }));
+      if (au.ac > 1 || au.au) o.bad.push('audio: ' + au.ac + ' AudioContexts and ' + au.au + ' <audio> elements (one context, no elements expected)'); if (au.cover) o.bad.push('something covers a gate choice (' + au.cover + ')');
+    }
+    const o2 = await pg.evaluate(async () => {
+      const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [] }, bad = m => o.bad.push(m), K = window.SHK, keep = window.__mdKeep;
+      const until = async (f, ms) => { for (let t = 0; t < (ms || 3000); t += 50) { if (f()) return true; await sleep(50); } return false; };
+      const frame = () => document.querySelector('#mdashov iframe');
+      try {
+        const ev = (SRV.pendingEv || []).filter(r => /^KRI\.DASH\./.test(r.skill)), lk = (SRV.pendingEv || []).filter(r => /^LK\.KRI\./.test(r.skill));
+        if (!ev.length) bad('answers in the game made no KRI.DASH evidence rows'); if (lk.length) bad('the game wrote LK.KRI evidence'); o.ev = ev.length;
+        if (ev.some(r => r.phase !== 'dash' || typeof r.ok !== 'boolean' || r.student !== A.st.id)) bad('evidence rows must be phase dash, ok true/false, his id');
+        /* a forged id from the frame, and a message from the page itself, are ignored */
+        const n0 = SRV.pendingEv.length; window.postMessage({ dash: 1, t: 'ev', skill: 'KRI.DASH.W1.alef', item: 'x', ok: true, first: true }, '*'); await sleep(60);
+        if (SRV.pendingEv.length !== n0) bad('a message that did not come from the game frame was accepted');
+        const W = frame().contentWindow; o.hasDash = !!A.st.dash; if (!A.st.dash) bad('his progress was not saved in his state (st.dash)');
+        o.saveLen = JSON.stringify(A.st.dash || {}).length; if (o.saveLen > 4000) bad('saved progress is over 4,000 characters');
+        /* X closes it completely; nothing keeps running */
+        document.querySelector('#mdashov [data-mdash="x"]').click(); await sleep(60); if (document.getElementById('mdashov') || document.querySelector('iframe[sandbox="allow-scripts"][src*="midbar"]')) bad('X did not remove the game window');
+        /* Escape, leaving the Pavilion, class time */
+        const reopen = async () => { K.closeAll(); K.go('games'); await sleep(100); const t = document.querySelector('#shk-games [data-dash="open"]'); if (t) t.click(); await sleep(60); return !!document.getElementById('mdashov'); };
+        if (await reopen()) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(60); if (document.getElementById('mdashov')) bad('Escape did not remove the game window'); if (!document.getElementById('shk-games')) bad('Escape in the game must close only the game, not the Pavilion'); } else bad('could not reopen the game');
+        if (await reopen()) { K.close('games', 'home'); await sleep(60); if (document.getElementById('mdashov')) bad('leaving the Pavilion did not remove the game window'); }
+        if (await reopen()) { document.body.classList.add('yc-lock'); const gone = await until(() => !document.getElementById('mdashov'), 2000); document.body.classList.remove('yc-lock'); if (!gone) bad('class time did not remove the game window'); }
+        if (!(window.TL_DOORS && TL_DOORS.games && /#mdashov/.test(TL_DOORS.games.ov) && /\[data-dash\]/.test(TL_DOORS.games.sel))) bad('the class-time games door does not cover Midbar Dash');
+      } catch (e) { bad('crashed: ' + (e && e.stack || e)); }
+      finally { try { window.tlMidbarDash.close(true); } catch (e) {} K.closeAll(); window.saveStudent = keep.save; A.st = keep.st; A.view = keep.view; window.TL_MAP = keep.map; if (keep.ev) SRV.pendingEv = keep.ev; if (keep.wd) K.workDone = keep.wd; delete window.__mdKeep; }
+      return o;
+    });
+    o.bad.concat(o2.bad).forEach(m => fails.push('Midbar Dash: ' + m));
+    if (!fails.length) oks.push('Midbar Dash on the boy page: no tile for K-1, locked until his work is done, kit tile for grade 3; sealed frame ready in ' + o.readyMs + ' ms (under 8 s), kit buttons only, ' + o2.ev + ' KRI.DASH evidence rows and no LK.KRI, forged messages ignored, progress saved (' + o2.saveLen + ' characters); X, Escape, leaving the Pavilion and class time each remove it');
+  } catch (e) { fails.push('Midbar Dash page test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  finally { try { await pg.unroute('**/games/**', route); } catch (e) {} }
+  return { fails, oks };
+};

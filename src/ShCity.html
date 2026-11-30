@@ -9,7 +9,8 @@
    - PAVILION (place 'games', door 'games'): Mistake Detective (cases from TL_MD.build, best score on this Chromebook only; pays and saves nothing),
      the Daily Mix (TLREVIEW), Kodesh Quest (the sealed game frame of src/KinderKriyah.html; right answers become evidence there and the server pays),
      Torah Games (2026-11-30: the free games of TorahGames.org by Rabbi Shmuel Kaufmann, played in a sealed frame over the Pavilion; pays and saves nothing;
-     the frame may not leave for another site or open a new window; TL_TORAHGAMES_OFF = true hides it).
+     the frame may not leave for another site or open a new window; TL_TORAHGAMES_OFF = true hides it),
+     Midbar Dash (2026-11-30: the Kriah running game; src/MidbarDash.html opens it in a sealed frame over the Pavilion; leaving the Pavilion closes it).
    - WORKSHOP (place 'workshop', no door of its own): Block Builders (door 'blockbuilders', Math level 2-4 or TEST- boys) and the Chumash & Timeline Lab
      (door 'chumashlab', grade 3 and up or TEST- boys). Both workbooks keep their own engines (BBX, CLAB).
    - The Arena and the Pavilion open only when his work is done ("Opens when your work is done"), as the Arcade does today. The Daily Mix stays open.
@@ -311,7 +312,10 @@ function aAct(a,b){ R.err='';
 
 /* ================= THE GAME PAVILION: Mistake Detective, the Daily Mix, Kodesh Quest ================= */
 const G={v:'menu'};
-const GDEF={scene:'ycw-c-pavilion',title:'Game Pavilion',onBack:()=>gAct('menu'),onClose:()=>{ G.v='menu'; tgClose(); try{ speechSynthesis.cancel(); }catch(e){} }};
+const GDEF={scene:'ycw-c-pavilion',title:'Game Pavilion',onBack:()=>gAct('menu'),onClose:()=>{ G.v='menu'; tgClose(); try{ if(window.tlMidbarDash) tlMidbarDash.close(true); }catch(e){} try{ speechSynthesis.cancel(); }catch(e){} }};
+function dashOk(){ return !!(window.tlMidbarDash&&tlMidbarDash.ok()); }
+function dashTile(){ return dashOk()?tile('\u{1F3DC}\uFE0F','Midbar Dash','Run, read and build: your Kriah game','data-cy="dash" data-dash="open"',tlMidbarDash.pills()):''; }
+window.addEventListener('tl-dash-closed',()=>{ try{ if(G.v==='menu'&&document.getElementById('shk-games')) gDraw(); }catch(e){} });
 function mixDue(){ try{ return (window.TLREVIEW&&A.st)?(TLREVIEW.due(A.st)||[]):[]; }catch(e){ return []; } }
 function mdOk(){ return !window.TL_MD_OFF&&!!window.TL_MD; }
 function kqOk(){ return typeof window.tlKinderKriyah==='function'; }
@@ -321,7 +325,7 @@ function mixTile(){ const d=mixDue(); if(!d.length) return ''; return tile('🔀
 function menuH(){ if(!workDone()){ const mx=mixTile(); return lockedH(mx?`<div class="shk-tiles cy-menu">${mx}</div>`:''); }
  const best=mdBest();
  return card(`<div class="cy-hero"><div class="cy-medal" aria-hidden="true">🎪</div><div class="cy-grow"><h2>Play and learn</h2><p>Every right answer still counts.</p></div></div>`,'cy-glow')
-  +`<div class="shk-tiles cy-menu">${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}</div>`
+  +`<div class="shk-tiles cy-menu">${dashTile()}${mdOk()?tile(icon('ycw-ic-detective','🕵️'),'Mistake Detective','Spot it. Fix it. Prove it. 6 cases from your lessons.','data-cy="md"',best?P('rank','Your best: ⭐ '+best):''):''}${kqOk()?tile(icon('ycw-ic-kodesh','📜'),'Kodesh Quest','Games at every Kodesh level: letters, brachos, pesukim, the parsha and more','data-cy="kq"',P('subj','Kodesh')):''}${tgOk()?tile('🎮','Torah Games','Chumash, Gemara, nekudos and more from TorahGames.org','data-cy="tg"',P('subj','Kodesh')):''}${mixTile()}</div>`
   +(kqOk()?`<div class="cy-row">${Q('Kodesh Quest: only the Kodesh lands','data-cy="kqk"')}</div>`:''); }
 /* TORAH GAMES (2026-11-30): the free games of TorahGames.org (Rabbi Shmuel Kaufmann, Montreal), linked, not copied. Each one plays in a
    sealed frame (sandbox: scripts and its own saved progress only; it can never take the Chromebook to another site or open a window, so the
@@ -391,6 +395,7 @@ function gAct(a,b){
  if(a==='mix'){ K.closeAll(); try{ TLREVIEW.startMix(); }catch(e){ console.error('Daily Mix',e); } return; }
  if(a==='kq'||a==='kqk'){ K.closeAll(); try{ window.tlKinderKriyah(a==='kqk'?{kodesh:true}:undefined); }catch(e){ console.error('Kodesh Quest',e); } return; }
  if(a==='tg'){ G.v='tg'; return gDraw(); }
+ if(a==='dash'){ try{ window.tlMidbarDash.open(); }catch(e){ console.error('Midbar Dash',e); } return; }
  if(a==='tgplay') return tgOpen(b.dataset.n);
  if(a==='lesson') return K.openLesson(b.dataset.id);
 }
@@ -409,7 +414,7 @@ function wAct(a){ if(a==='bb'){ K.closeAll(); try{ BBX.openBook(); }catch(e){ co
 K.place({id:'arena',name:'Chavrusa Arena',world:'c',icon:icon('ycw-ic-arena','ycb-ic-duels'),scene:'ycw-c-arena',door:'arena',order:60,
  sub:()=>workDone()?'Duel a chavrusa in any subject':'Opens when your work is done', pill:()=>workDone()?(R.stats?P('rank',title(R.stats.pts).t[1]+' · '+R.stats.pts+' points'):''):P('lock','Locked'), show:()=>K.on(), open:aOpen});
 K.place({id:'games',name:'Game Pavilion',world:'c',icon:icon('ycw-ic-games','ycw-ic-detective'),scene:'ycw-c-pavilion',door:'games',order:61,
- sub:()=>workDone()?'Mistake Detective, Kodesh Quest and Torah Games':'Opens when your work is done', pill:()=>workDone()?'':P('lock','Locked'), show:()=>K.on()&&(mdOk()||kqOk()), open:gOpen});
+ sub:()=>workDone()?'Midbar Dash, Mistake Detective, Kodesh Quest and more':'Opens when your work is done', pill:()=>workDone()?'':P('lock','Locked'), show:()=>K.on()&&(mdOk()||kqOk()), open:gOpen});
 K.place({id:'workshop',name:'The Workshop',world:'c',icon:icon('ycw-ic-blocks','🛠️'),scene:'ycw-c-workshop',order:62,
  sub:()=>[bbOk()?'Block Builders':'',clOk()?'Chumash Lab':''].filter(Boolean).join(' and '), show:()=>K.on()&&(bbOk()||clOk()), open:wOpen});
 

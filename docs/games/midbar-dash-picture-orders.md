@@ -1,0 +1,52 @@
+# Midbar Dash · picture orders
+
+How this works (`docs/games/` is the game's own folder of notes; rules: `art/README.md`, `docs/HANDOFF-PICS.md`): the builder writes each order here, sends it by email to the HoS's image account (the address is **not** written in the repository), checks the inbox every hour, checks every picture that arrives zoomed in against its order and the picture rules, and adds it to `art/` (original + app-ready WebP, at most 1,100 px wide and 200 KB, wide scenes sliced) with a catalog row in the same pull request. ★ = ask for 2–3 versions and pick the best. Until a picture arrives the game draws a clean stand-in in code, never a broken image.
+
+## One style, every picture
+Rich, glowing, painterly 2D game art at the level of a top mobile game: golden-hour light, soft rim light, depth and haze, warm saturated color, clean readable shapes, expressive friendly faces.
+
+## The cast: the Midbar Zoomers (made only for this game; the HoS may rename them)
+- **Yehuda** (9): the leader; tall, dark straight hair, navy kippah, always pointing the way.
+- **Ari** (8): the fastest; sandy-blond hair, freckles, big grin, sneakers with bright laces.
+- **Mendel** (8): the thinker; round glasses, black curly hair, peyos.
+- **Tzvi** (7): the smallest and bravest; reddish-brown hair, gap-toothed smile, tzitzis a little too big for him.
+- **Zeidy Shlomo**: white beard, black hat, kind eyes; waves from the camp and cheers at the end of a run.
+Order #0 is the reference for every later picture of them.
+
+## The line at the end of every prompt
+> Boys and men only. Modest frum clothing: kippah and tzitzis for boys. No words, letters, numbers, symbols or writing anywhere, including signs, clocks, books and banners. No crosses or cross shapes (watch window bars and fences), no domes, arches or symbols of other religions. No animals that are not kosher. No pet dogs. No watermark.
+
+(The gate is a sandstone *gateway*, two pillars and a flat lintel, not a curved arch, so it never reads as a religious arch.)
+
+## Order 1 (sent 2026-11-30) · status: WAITING
+| # | File | Use, size | Prompt (the line above is added to every one) |
+|---|---|---|---|
+| 0★ | `dash-cast-zoomers` | Cast reference, 1920×1080 (landscape 16:9), **first** | Rich, glowing, painterly 2D game art at the level of a top mobile game. Character reference sheet: four Jewish boys standing side by side, full body, front view, on a plain light cream background, each clearly different: Yehuda (9), the tallest, dark straight hair, navy kippah, pointing ahead with a confident smile; Ari (8), sandy-blond hair, freckles, a big grin, running sneakers with bright orange laces; Mendel (8), round glasses, black curly hair, peyos, a thoughtful smile; Tzvi (7), the smallest, reddish-brown hair, a gap-toothed smile, tzitzis a little too big for him. All wear kippahs, tzitzis, long modest pants and short-sleeve button shirts in different soft colors. Behind them, a kind grandfather, Zeidy Shlomo: white beard, black hat, dark coat, kind eyes, waving. Soft rim light, clean readable shapes. |
+| 1★ | `dash-title` | Title screen, 1920×1080 | Same style and the same four boys from the cast sheet. A golden sunrise over a wide desert valley; on the far side, the camp of Klal Yisrael: rows of simple woven tents glowing warm in the first light. A winding sandy path leads from the front of the picture toward the camp. The four boys stand at the start of the path in running poses, ready to race, excited faces. Lots of open sky in the top third (the game writes its title there). Depth, haze, warm light. |
+| 2★ | `dash-yehuda-sheet` | Runner sheet, 2048×512, transparent or plain white | Same style. Yehuda from the cast sheet (tallest, dark straight hair, navy kippah, tzitzis). Seen from behind and a little from above (three-quarter back view), running away from us into the picture; four evenly spaced full-body poses in one row, the same size, not overlapping: 1 running mid-stride, 2 jumping with knees up, 3 stumbling forward with arms out (a small trip, not hurt), 4 cheering with both arms up (may turn to face us, smiling). *(Changed from side view by a follow-up email the same day: the game runs behind the boy.)* Plain background, no ground, no shadow. |
+| 3★ | `dash-ari-sheet` | Runner sheet, 2048×512 | The same as #2, for Ari (sandy-blond hair, freckles, big grin, bright orange laces). |
+| 4★ | `dash-mendel-sheet` | Runner sheet, 2048×512 | The same as #2, for Mendel (round glasses, black curly hair, peyos). |
+| 5★ | `dash-tzvi-sheet` | Runner sheet, 2048×512 | The same as #2, for Tzvi (smallest, reddish-brown hair, gap-toothed smile, tzitzis a little too big). |
+| 6 | `dash-w1-sky` | World 1 back layer, 2048×1024, left and right edges match so it can repeat | Same style. Only sky: a sunrise sky over a desert oasis, warm peach, gold and soft blue, a few soft clouds. No ground, no people. |
+| 7 | `dash-w1-far` | World 1 layer, 2048×512, transparent above the mountains, edges match | Same style. Distant soft purple-pink desert mountains in morning haze along the bottom half, sky area left empty and transparent (or plain white). |
+| 8 | `dash-w1-mid` | World 1 layer, 2048×512, transparent above, edges match | Same style. A middle row of date palms around a small blue oasis pool and a few simple woven tents, lit by sunrise, along the bottom; nothing above them (transparent or plain white). No people, no animals. |
+| 9 | `dash-w1-near` | World 1 layer, 2048×384, transparent above, edges match | Same style. Close foreground: warm sandstone rocks, small desert plants and grasses along the bottom edge only. |
+| 10 | `dash-w2-sky` | World 2 back layer, 2048×1024, edges match | Same style. Morning sky seen from inside a red canyon: warm gold light from above, soft blue at the top. No ground. |
+| 11 | `dash-w2-far` | World 2 layer, 2048×512, transparent above, edges match | Same style. Far canyon walls of glowing red and orange rock in soft haze along the bottom half. |
+| 12 | `dash-w2-mid` | World 2 layer, 2048×512, transparent above, edges match | Same style. Nearer canyon cliffs with layered red stone, sunlit edges, a feeling of big echoing space. |
+| 13 | `dash-w2-near` | World 2 layer, 2048×384, transparent above, edges match | Same style. Close foreground: red boulders and small desert shrubs along the bottom edge only. |
+| 14 | `dash-path` | Ground tile, 1024×1024, top and bottom edges match so it repeats | Same style. Seen from above at a low angle: a wide sandy desert path divided into three clear lanes by two lines of small flat pebbles. Warm morning light, gentle footprints in the sand. |
+| 15★ | `dash-gate` | Gate, 1024×1024, transparent or plain white | Same style. A carved sandstone gateway seen from the front: two thick square pillars and a flat stone beam across the top, with one smooth, completely blank, flat light panel in the middle of the beam (the game writes on it). Warm light, soft shadows. Nothing written or carved on it. |
+| 16★ | `dash-gate-gold` | Gate, 1024×1024 | Exactly the same gateway as #15, glowing gold with a soft golden light around it, the same blank panel. |
+| 17 | `dash-stones` | Stepping stones, 2048×512, transparent or plain white | Same style. Four flat round stepping stones in a row, seen from slightly above, each with a smooth blank top. |
+| 18 | `dash-fx` | Effects sheet, 2048×512, transparent or plain black | Same style. Four separate effects in a row: a burst of gold light, a cluster of small sparkles, a soft blue-and-gold glowing ring (a shield), and a small puff of desert dust. |
+| 19 | `dash-map` | World map, 1920×1080 | Same style. A top-down painted map of a winding desert trail that goes from a sunrise oasis on the left, through a red canyon, over rope bridges, across dunes, past a spring with flowers, to the camp of tents at golden hour on the right. Along the trail, round blank stone markers (no numbers). |
+| 20★ | `dash-end` | End screen, 1920×1080 | Same style and the same four boys and Zeidy Shlomo from the cast sheet. The camp of tents at sunset, warm orange and pink sky with the first stars; the four boys celebrating, jumping and cheering; Zeidy Shlomo smiling and clapping in front of a tent. Open sky in the top third. |
+| 21 | `dash-card` | "How to do it" card background, 1024×768 | Same style. A warm parchment card with soft rounded edges and a gentle golden glow, completely blank. Plain background around it. |
+
+Sent 2026-11-30 from the developer@ account; follow-up the same day changed #2–5 to a back view.
+
+## What arrived
+| # | Arrived as | Status | Why |
+|---|---|---|---|
+| — | — | waiting | — |

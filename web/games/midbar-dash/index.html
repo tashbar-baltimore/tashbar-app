@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midbar Dash</title>
+<!-- Midbar Dash (docs/games/midbar-dash.md). Runs inside the app's sealed frame (sandbox: scripts only). Loads nothing from outside:
+     PixiJS (MIT) and Frank Ruhl Libre (OFL) are in vendor/ with their licences. __V__ is replaced by each file's version at build time. -->
+<style>
+@font-face{font-family:'MDHeb';src:url(vendor/frank-ruhl-libre-hebrew-700.woff2?v=__V__) format('woff2');font-weight:700;font-display:block;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+html,body{margin:0;height:100%;overflow:hidden;background:#F6D9A8;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#1E1B4B;-webkit-user-select:none;user-select:none;touch-action:none}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#ui{position:fixed;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+.he{font-family:'MDHeb','Noto Serif Hebrew','Frank Ruhl Libre',serif;font-weight:700;direction:rtl;unicode-bidi:isolate}
+.md-scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;overflow:auto}
+.md-card{background:rgba(255,251,240,.94);border-radius:24px;box-shadow:0 14px 40px rgba(60,30,0,.22);padding:20px 22px;box-sizing:border-box;max-width:760px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.md-title{margin:0;font-weight:900;font-size:clamp(40px,8vw,84px);line-height:1;letter-spacing:.5px;color:#fff;text-shadow:0 3px 0 #B45309,0 8px 24px rgba(120,53,15,.45)}
+.md-line{margin:0;font-size:clamp(18px,2.6vw,24px);font-weight:700;line-height:1.3}
+.md-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.md-runners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+.md-runners .tlk-tile{flex-direction:column;padding:8px;min-height:0;gap:4px}
+.md-runners img{width:100%;max-width:120px;aspect-ratio:3/4;object-fit:contain;display:block;margin:0 auto}
+.md-runners b{font-size:17px}
+.md-pick{outline:4px solid #F59E0B;outline-offset:2px}
+.md-big{font-size:clamp(110px,22vw,200px);line-height:1.25;margin:0;color:#3B1F0A;text-shadow:0 4px 0 rgba(255,255,255,.8)}
+.md-say{font-size:clamp(22px,3vw,30px);font-weight:900;color:#92400E}
+.md-trace{width:min(300px,70vw);aspect-ratio:1;border-radius:20px;background:#FFF7E6;box-shadow:inset 0 2px 10px rgba(120,53,15,.15);touch-action:none;cursor:crosshair}
+.md-steps{display:flex;gap:8px;justify-content:center}
+.md-steps span{width:12px;height:12px;border-radius:50%;background:#E7D3AE}
+.md-steps span.on{background:#F59E0B}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;box-sizing:border-box;pointer-events:none}
+#hud .tlk-pill{font-size:15px}
+#hud .md-hudl,#hud .md-hudr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#hud .md-hudr{justify-content:flex-end}
+#tip{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:rgba(255,251,240,.92);border-radius:999px;padding:6px 16px;font-weight:800;font-size:clamp(15px,2vw,19px);box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#built{position:fixed;left:50%;top:48px;transform:translateX(-50%);font-size:clamp(34px,5vw,52px);line-height:1.3;color:#3B1F0A;background:rgba(255,251,240,.9);border-radius:18px;padding:0 18px;min-width:60px;text-align:center;pointer-events:none}
+#tools{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+#go{position:fixed;left:50%;bottom:18px;transform:translateX(-50%)}
+#howto{position:fixed;left:12px;bottom:12px;width:min(340px,46vw);background:linear-gradient(#FFF8E7,#F7E6C2);border-radius:20px;box-shadow:0 10px 30px rgba(60,30,0,.28);padding:12px 14px;box-sizing:border-box;display:flex;gap:12px;align-items:center;pointer-events:none;transition:opacity .25s}
+#howto canvas{width:96px;height:96px;flex:none}
+#howto p{margin:0;font-weight:800;font-size:17px;line-height:1.25}
+#howto small{display:block;font-weight:700;color:#92400E;font-size:14px;margin-bottom:2px}
+#banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(34px,6vw,64px);color:#fff;text-shadow:0 3px 0 #B45309,0 10px 30px rgba(120,53,15,.5);pointer-events:none;white-space:nowrap}
+.md-map{width:100%;max-width:900px;display:flex;flex-direction:column;gap:14px}
+.md-map h2{margin:6px 0 0;font-size:22px}
+.md-map .shk{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.md-map .tlk-tile{flex-direction:column;align-items:flex-start;text-align:left;gap:6px;min-height:84px;padding:12px}
+.md-map .tlk-tile b{font-size:16px}
+.md-learned{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.md-learned .tlk.tlk-quiet{font-size:36px;min-width:72px;min-height:64px;font-family:'MDHeb','Noto Serif Hebrew',serif}
+.md-tb{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:520px}
+.md-tb .md-col{display:flex;flex-direction:column;gap:8px}
+.md-chip{border-radius:14px;background:#fff;border:2px dashed #E7C48A;min-height:56px;display:flex;align-items:center;justify-content:center;font-size:30px;padding:4px 10px;box-sizing:border-box;touch-action:none;cursor:grab}
+.md-chip.md-t{font-size:18px;font-weight:800;cursor:default;border-style:solid;border-color:#E9DDC4}
+.md-chip.md-sel{outline:4px solid #F59E0B}
+.md-chip.md-ok{background:#FEF3C7;border:2px solid #F59E0B;cursor:default}
+.md-cover{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#FCE7C2,#F6C98A)}
+@media (max-width:900px){ #tip{top:auto;bottom:70px} #built{top:auto;bottom:112px} }
+@media (max-width:560px){ .md-runners{grid-template-columns:repeat(2,minmax(0,1fr))} #howto{width:calc(100vw - 24px);bottom:76px} #tip{top:auto;bottom:70px;font-size:14px} #built{top:auto;bottom:112px} #hud .tlk-pill{font-size:13px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div id="ui"><div class="md-cover" id="boot"><p class="md-line">Getting the path ready…</p></div></div>
+<script src="kit.js?v=__V__"></script>
+<script src="vendor/pixi-legacy-7.4.2.min.js?v=__V__"></script>
+<script src="data.js?v=__V__"></script>
+<script src="learn.js?v=__V__"></script>
+<script src="game.js?v=__V__"></script>
+</body>
+</html>

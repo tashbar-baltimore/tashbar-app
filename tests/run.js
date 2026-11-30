@@ -49,6 +49,8 @@ function staticChecks() {
   try { const a = require('./lib/art.js')(); a.fails.forEach(fail); a.oks.forEach(ok); } catch (e) { fail('art library check crashed: ' + String(e).slice(0, 200)); }
   /* CSS FONT SHORTHAND (gap A4, issue #402): no "font:<size> inherit", which the browser drops */
   try { const cf = require('./lib/cssfont.js')(); cf.fails.forEach(fail); cf.oks.forEach(ok); } catch (e) { fail('CSS font check crashed: ' + String(e).slice(0, 200)); }
+  /* MIDBAR DASH (HoS 2026-11-30): the Kriah game's content, learning engine, sealed frame and files (tests/lib/midbardash.js) */
+  try { const md = require('./lib/midbardash.js')(); md.fails.forEach(fail); md.oks.forEach(ok); } catch (e) { fail('Midbar Dash check crashed: ' + String(e).slice(0, 200)); }
   /* LESSON DATA FILES (B1b): a listed lesson must be in the data file it names (two PRs once shared a file name and 6 lessons vanished) */
   try { const cd = require('./lib/corefiles.js')(); cd.fails.forEach(fail); cd.oks.forEach(ok); } catch (e) { fail('lesson data files check crashed: ' + String(e).slice(0, 200)); }
   try { const uf = require('./lib/unitfiles.js')(); uf.fails.forEach(fail); uf.oks.forEach(ok); } catch (e) { fail('unit files check crashed: ' + String(e).slice(0, 200)); }
@@ -286,6 +288,7 @@ async function kidTests(browser) {
       try { const sr = await require('./lib/' + f).page(pg, km.map); sr.fails.forEach(fail); sr.oks.forEach(ok); } catch (e) { fail('new shell test ' + f + ' crashed: ' + String(e && e.stack || e).slice(0, 300)); }
     }
     try { const yp = await require('./lib/classesbucket.js').page(pg); yp.fails.forEach(fail); yp.oks.forEach(ok); } catch (e) { fail('your classes & bucket page test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+    try { const md = await require('./lib/midbardash.js').page(pg, km.map); md.fails.forEach(fail); md.oks.forEach(ok); } catch (e) { fail('Midbar Dash page test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   }
   catch (e) { fail('map home test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   /* CORE GROWTH (tests/lib/core.js, job T): every core lesson reached the page, no clash with an existing lesson */
