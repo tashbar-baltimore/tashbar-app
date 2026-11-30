@@ -106,3 +106,11 @@ Four styles, four hook kinds, four first Try it kinds (organizer, combine, edit,
 - .03: the move said "two ideas need two claps", but joining with a joiner is also right: now "two claps, or one joiner".
 - .04 (thinking = 2; retry untaught): a new learn card teaches tucking a describer before the thing (the steep hill); the write is now "The pond was frozen. We skated on the pond." with no starter (he must find what repeats and tuck *frozen* in: tested); the match pairs are three different kinds of combining from the same two sentences about Moshe's box (so spotting a shared verb no longer works); the findall no longer has an untaught doer-join, and each smooth sentence's choppy pair is on screen.
 - Optional taken: .01's cloze offers *or* instead of the defensible *when*; .01's organizer help no longer teaches the "look for and" shortcut.
+
+## Lesson review round 3 (final, A9) and what was fixed after it
+Scores (points 1-11, Fun): .01 4 4 4 3 3 4 4 2 4 3 3 3 · .02 4 3 4 3 3 4 4 2 4 3 3 3 · .03 4 4 3 3 4 4 4 4 4 3 3 3 · .04 4 3 3 3 3 4 3 2 4 3 3 3.
+- .01 (8 = 2): the write still refused fair answers (had, toasted, listened, started, became): many more verbs, including base forms the kit's ending rule extends (toast → toasted). Tested: 6 fair answers pass, a non-sentence fails.
+- .02 (8 = 2): check question 1 ("___ it rains tomorrow ... Nobody knows yet. Which word fits?") let *After* be defended: now "Which word means maybe, nobody knows yet?" (src/CoreDataG1.html).
+- .04 (8 = 2): the write accepted "We skated. The pond was frozen." and the run-on: a trap on *was frozen* ("Tuck frozen in front of pond"); the help line no longer writes the answer. Tested.
+- .03: the edit's silly choice *wee* is now *Us*.
+- Visual Support Plan added: docs/visual-plans/LANG.SENT.L04.md. No 4th round (A9).
