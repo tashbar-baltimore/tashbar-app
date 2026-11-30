@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#2A1650">
 <title>Keser Girls 3.0 · Sign in</title>
 <link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="academy.css">
 <link rel="prefetch" href="home.html">
 <style>
 /* HER SIGN-IN (M. Heinemann 2026-11-26: "too many openings ... clean and neat and fresh"): the Keser logo, her code, then straight to home. */
 *{ box-sizing:border-box; }
 html,body{ margin:0; height:100%; color:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--keser); -webkit-tap-highlight-color:transparent; }
 main{ position:relative; z-index:1; min-height:100%; display:grid; grid-template-columns:auto auto; align-items:center; justify-content:center; gap:clamp(24px,6vw,90px); padding:24px 16px; }
-.girls{ height:min(78vh,600px); }
+.girls{ width:min(52vw,640px,calc(70vh * 1.5)); aspect-ratio:1100/733; }   /* the four sisters in the Keser uniform, framed (M. Heinemann 2026-11-30) */
 .pad{ display:grid; justify-items:center; gap:16px; width:min(320px,100%); }
 .pad .logo{ width:190px; position:relative; }
 /* a little more sparkle on the way in (M. Heinemann 2026-11-27): a soft gold glow behind the logo with a slow sweep of light, glowing gold code dots, a gold aura behind the girls */
@@ -44,9 +45,9 @@ main{ position:relative; z-index:1; min-height:100%; display:grid; grid-template
 @media (prefers-reduced-motion: reduce){ .pad.shake,.logo-box::before,.logo-box::after{ animation:none } }
 </style>
 </head>
-<body data-sparkle="more">
+<body data-sparkle="more" data-academy>
 <main>
-  <div class="girls-box"><img class="girls" src="/pics/keser-girls-uniform-four.webp" alt="Four Keser girls in the school uniform"></div>
+  <div class="girls-box"><div class="k-portrait girls"><img src="/pics/keser-cast-group-uniform.webp" alt="Four Keser sisters in the school uniform in the school hallway"></div></div>
   <div class="pad" id="pad">
     <div class="logo-box"><img class="logo" src="/pics/keser-logo.webp" alt="Keser Academy for Girls"></div>
     <h1>Enter your code</h1>
@@ -55,6 +56,7 @@ main{ position:relative; z-index:1; min-height:100%; display:grid; grid-template
     <p class="msg" id="msg" aria-live="polite">Practice code: 1234</p>
   </div>
 </main>
+<script src="academy.js"></script>
 <script src="sparkle.js"></script>
 <script type="module" src="signin.js"></script>
 </body>

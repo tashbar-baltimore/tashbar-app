@@ -32,6 +32,16 @@ export function start(o) {
   let ready = false; const manager = new THREE.LoadingManager(() => { ready = true; });
   const loader = new THREE.TextureLoader(manager);
   const tex = src => { const t = loader.load(src); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  /* a framed portrait, the way an old school hangs its pictures (M. Heinemann 2026-11-30: "preppy ... the banners hanging and ... the big hallways"):
+     her uniform picture in a gold frame with a dark inner edge, drawn once on a canvas */
+  const framed = (src, h) => { const W = 600, H = 900, B = 34, c = document.createElement('canvas'); c.width = W + 2 * B; c.height = H + 2 * B;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, c.width, c.height);
+    [[0, '#A87C2E'], [0.3, '#F6E3B0'], [0.55, '#D4AA50'], [0.75, '#F6E3B0'], [1, '#A87C2E']].forEach(([o, col]) => g.addColorStop(o, col));
+    x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#1C0D38'; x.fillRect(B - 6, B - 6, W + 12, H + 12);
+    manager.itemStart(src); const im = new Image(); im.onload = () => { x.drawImage(im, B, B, W, H); x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 4; x.strokeRect(B, B, W, H); t.needsUpdate = true; manager.itemEnd(src); };
+    im.onerror = () => manager.itemEnd(src); im.src = src;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(h * c.width / c.height, h, 1); return s; };
   const painting = (src, h, aspect) => { const m = new THREE.SpriteMaterial({ map: tex(src), transparent: true, depthWrite: false });
     const s = new THREE.Sprite(m); s.scale.set(h * aspect, h, 1); s.userData.h = h; s.userData.aspect = aspect; return s; };
   const radial = (stops, size = 128) => { const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'), g = x.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
@@ -55,6 +65,8 @@ export function start(o) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();   /* royal purple, deepening at the edges */
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: skyTex, depthWrite: false, fog: false }));
   sky.renderOrder = -10; scene.add(sky);
+  sky.visible = false;   /* the Keser Academy hall (academy.css) now stands behind her world instead of the painted sky (M. Heinemann 2026-11-30) */
+  const HALL = document.body.dataset.academy != null;
 
   /* the stage: the rose-quartz jewel box, always facing her; a soft glow beneath it */
   const stageGlow = glowSprite(SOFT, 0xd4aa50, 1, 0.35); scene.add(stageGlow);
@@ -99,7 +111,7 @@ export function start(o) {
     const dome = card(pl); dome.center.set(0.5, 0); dome.position.y = 0.75; g.add(dome);
     if (pl.id === 'general') dome.material.color.set(0xb4c6ff);
     /* a Keser girl in the school uniform stands on the stage beside her place */
-    const girl = pl.girl ? painting(pl.girl, 3.25, pl.girlAspect) : null; if (girl) { girl.center.set(0.5, 0); girl.position.set(i === 0 ? -1.85 : 1.85, -0.2, 0.6); g.add(girl); }   /* on the side away from the other place, so nothing covers anything */   /* the rose glass dome tinted toward the Keser Malchus royal blue */
+    const girl = pl.girl ? (pl.portrait ? framed(pl.girl, phoneish ? 2.4 : 3.0) : painting(pl.girl, 3.25, pl.girlAspect)) : null; if (girl) { girl.center.set(0.5, 0); girl.position.set((i === 0 ? -1 : 1) * (pl.portrait && phoneish ? 1.7 : pl.portrait ? 2.1 : 1.85), pl.portrait ? 0.15 : -0.2, 0.6); g.add(girl); }   /* on the side away from the other place, so nothing covers anything */   /* the rose glass dome tinted toward the Keser Malchus royal blue */
     const motes = [...Array(0)].map((_, k) => { const s = glowSprite(STAR, [0xffffff, 0xfff1b8, pl.hex][k % 3], 0.2); s.userData.k = k; g.add(s); return s; });
     const hit = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 4, 10), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 2; hit.userData.idx = i; g.add(hit);
     return { g, th, halo, pool, dome, girl, motes, hit, sc: 1 };
@@ -204,7 +216,7 @@ export function start(o) {
       eu.set(d.rs.x * t * sp + d.ph, d.rs.y * t * sp, d.rs.z * t * 0.5 * sp); q.setFromEuler(eu);
       mm.compose(tmp.set(d.x + Math.sin(t * 0.8 + d.ph) * 0.5 * sp, d.y, d.z + Math.cos(t * 0.6 + d.ph) * 0.3 * sp), q, one); petals.setMatrixAt(i, mm); }
     petals.instanceMatrix.needsUpdate = true;
-    if (lite) renderer.render(scene, camera); else composer.render(dt);
+    if (lite || HALL) renderer.render(scene, camera); else composer.render(dt);   /* the glow pass paints over the see-through canvas, so with the academy hall behind it the scene draws straight */
     if (++shown > 1) o.onFrame && o.onFrame();
   }
   applyLite(); fit(); frame();

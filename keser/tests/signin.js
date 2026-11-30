@@ -32,10 +32,10 @@ module.exports = async (browser) => {
       await pg.goto(url); await pg.click('#enter');
       if (!(await pg.waitForURL(/signin\.html/, { timeout: 8000 }).then(() => true, () => false))) fails.push('Keser (' + tag + '): Enter does not lead to her code');
       await pg.waitForFunction(() => window.KSIGN, null, { timeout: 15000 });
-      const v = await pg.evaluate(() => ({ keys: document.querySelectorAll('.key').length, logo: [...document.querySelectorAll('.pad img, .girls')].every(i => i.complete && i.naturalWidth > 0) }));
+      const v = await pg.evaluate(() => ({ keys: document.querySelectorAll('.key').length, logo: [...document.querySelectorAll('.pad img, .girls img')].every(i => i.complete && i.naturalWidth > 0) }));
       { const tw = await pg.evaluate(() => document.querySelectorAll('.k-twinkles i').length); if (tw < 20) fails.push('Keser sign-in (' + tag + '): it should be a little more sparkly (got ' + tw + ' twinkles)'); }
       if (v.keys !== 12) fails.push('Keser sign-in (' + tag + '): expected 12 keys, got ' + v.keys);
-      if (!v.logo) fails.push('Keser sign-in (' + tag + '): the Keser logo did not load');
+      if (!v.logo) fails.push('Keser sign-in (' + tag + '): the Keser logo or the framed sisters did not load');
       { const f = await fits(pg); f.bad.forEach(b => fails.push('Keser sign-in (' + tag + '): ' + b)); if (f.wide) fails.push('Keser sign-in (' + tag + '): the page is wider than the screen'); }
       if (tag !== 'reduce motion') await pg.screenshot({ path: path.join(shots, 'keser-signin-' + tag + '.png') });
       for (const d of '9876') await pg.click('.key[data-k="' + d + '"]');
