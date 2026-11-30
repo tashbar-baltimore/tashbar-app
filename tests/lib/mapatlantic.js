@@ -12,9 +12,9 @@ module.exports = async function (pg) {
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
     const T = OBK.types.map; if (!T) { out.bad.push('map is not in the Activity Kit'); return out; }
     const st = (tap, line, say, hint) => ({ tap, line, say, hint });
-    const COL = { type: 'map', map: 'atlantic', extra: ['africa', 'europe'], steps: [st('spain', 'Columbus set out from Spain in 1492.', 'Tap Spain.', 'Spain is at the west tip of Europe.'),
-      st('atlantic', 'He sailed west across a wide ocean.', 'Tap the ocean he crossed.', 'West is left on the compass.'), st('islands', 'After ten weeks he reached small islands.', 'Tap the islands he reached.', 'Keep going west.'),
-      st('americas', 'Millions of people already lived on these lands.', 'Tap the Americas.', 'Find the two big lands past the islands.')] };
+    const COL = { type: 'map', map: 'atlantic', extra: ['africa'], steps: [st('spain', 'Columbus set out from Spain in 1492.', 'Tap Spain.', 'Spain is at the west tip of Europe.'),
+      st('atlantic', 'He sailed west, hoping to reach Asia.', 'Tap the ocean he crossed.', 'West is left on the compass.'), st('islands', 'After ten weeks he reached small islands.', 'Tap the islands he reached.', 'Keep going west.'),
+      st('americas', 'These islands are part of the Americas. Millions of people already lived there.', 'Tap the Americas.', 'The Americas are the two big lands around the islands.')] };
     const JH = { type: 'map', map: 'atlantic', extra: ['spain', 'islands'], steps: [st('recife', 'The Jews of Recife had to leave in 1654.', 'Tap Recife.', 'Recife is in South America, south of the equator.'),
       st('newamsterdam', 'Twenty-three of them reached New Amsterdam.', 'Tap New Amsterdam.', 'Go north, up the coast of North America.')] };
     /* bad data: a place that is not on this base is refused and named */
@@ -31,6 +31,13 @@ module.exports = async function (pg) {
         if (!N('newamsterdam', 'islands') || !N('islands', 'recife') || !N('spain', 'africa')) out.bad.push('directions: New Amsterdam north of the islands, the islands north of Recife, Spain north of Africa');
         if (!B || !(B[0] < at.atlantic[0])) out.bad.push('"You are here" (Baltimore) must be west of the ocean'); }
       if (!/You are here/.test(v) || !/Baltimore/.test(v) || !/compass: north is up/.test(v)) out.bad.push('the atlantic base must show the compass rose and "You are here" at Baltimore'); }
+    /* every base: no pin is cut off by the map's edge, in a box as narrow as a phone learn card and as wide as a Chromebook */
+    for (const w of [230, 640]) { const host = document.createElement('div'); host.className = 'obk'; host.style.cssText = 'position:absolute;left:0;top:0;width:' + w + 'px'; document.body.appendChild(host);
+      T.bases().forEach(b => { const pl = T.places(b); if (!pl.length) return; const d = { type: 'map', map: b, steps: pl.map(k => st(k, 'x y', 'Tap it.')) }; host.innerHTML = T.view(d, T.init(), {});
+        const bx = host.querySelector('.cka-gm'); if (!bx) return; const bb = bx.getBoundingClientRect();
+        const cut = [...host.querySelectorAll('.cka-pin')].find(e => { const r = e.getBoundingClientRect(); return r.left < bb.left - 1 || r.right > bb.right + 1 || r.top < bb.top - 1 || r.bottom > bb.bottom + 1; });
+        if (cut) out.bad.push('base ' + b + ': the pin for ' + cut.dataset.k + ' is cut off by the map edge in a ' + w + ' px box'); });
+      host.remove(); }
     /* in the real player, at this screen size */
     const app = document.getElementById('app'), FIX = 'MATH.OPS.L02.09', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
     const base = { band: 'E45', pic: '🗺️', today: 'Kit test lesson', why: 'Testing the Atlantic map.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
@@ -59,6 +66,13 @@ module.exports = async function (pg) {
               const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight); const under = pins.filter(e => e.getBoundingClientRect().bottom > ft() + 1); if (phone) scrollTo(0, 0);
               if (under.length) { err = 'a pin is under the Check bar at ' + innerWidth + ' px even after scrolling (' + under[0].dataset.k + ')'; break; }
               if (stg === 'do' && s0.misses && !out.did.miss) { if (!/west tip|south of the equator|Go north/.test(s0.msg || '')) { err = 'a wrong place must give its hint (got "' + s0.msg + '")'; break; } out.did.miss = 1; } }
+            if (d.steps[s0.k] && d.steps[s0.k].tap === 'atlantic' && !out.did.water) {   /* he taps the open water itself (30 N, 50 W), not the pin */
+              const sv = app.querySelector('.cka-gm svg'); sv.scrollIntoView({ block: 'center' }); await sleep(30); const sb = sv.getBoundingClientRect(), f = T.pt('atlantic', [30, -50]);
+              const el = document.elementFromPoint(sb.left + f[0] * sb.width, sb.top + f[1] * sb.height); if (!el || el.getAttribute('data-gm') !== 'atlantic') { err = 'the open Atlantic water (30 N, 50 W) cannot be tapped at ' + innerWidth + ' px (' + (el ? el.outerHTML.slice(0, 60) : 'nothing') + ')'; break; }
+              el.dispatchEvent(new MouseEvent('click', { bubbles: true })); await sleep(40);
+              if (!s0.got.atlantic) { err = 'tapping the open Atlantic water did not find the Atlantic'; break; }
+              if (!app.querySelector('.cka-gm svg polygon[fill="#5FA8E3"]')) { err = 'the Atlantic must light up when it is found'; break; }
+              out.did.water = 1; scrollTo(0, 0); continue; }
             const a = step(stg === 'do'); if (/^no |unknown|map has/.test(a || '')) { err = stg + ' ' + (k.i + 1) + ': ' + a; break; } await sleep(3); continue; }
           const a = step(false); if (/^no |unknown/.test(a || '')) { err = stg + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; } await sleep(3); continue; }
         if (stg !== 'q') { const o = app.querySelector('[data-ob=rpick]:not([disabled])'); if (o) { const q = p.ob.bite.ready[p.ob.ri]; app.querySelector('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]').click(); await sleep(3); continue; }
@@ -68,12 +82,25 @@ module.exports = async function (pg) {
       if (!err && !(A.st.skills[FIX] && A.st.skills[FIX].m)) err = 'the lesson did not reach "mastered" (stage ' + (A.play && A.play.ob && A.play.ob.stage) + ')';
       if (err) out.bad.push('lesson ' + (i + 1) + ': ' + err);
     }
+    if (innerWidth < 600) {   /* the real lesson: SS.HIST.L05.01 learn 2 on a phone, where the map is narrowest */
+      A.overlay = null; A.play = null; A.res = null; SRV.token = 't'; SRV.states = {}; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.st.grade = 4; A.view = 'hub'; render();
+      await sleep(15); startMission('SS', 'SS.HIST.L05.01', 'skill'); await sleep(30); let n = 0, done = false;
+      while (A.play && n++ < 80 && !done) { const box = app.querySelector('.cka-gm');
+        if (box) { const bb = box.getBoundingClientRect(), pins = [...app.querySelectorAll('.cka-pin')]; out.did.lesson = 1; done = true;
+          for (let a = 0; a < pins.length; a++) for (let b = a + 1; b < pins.length; b++) { const A1 = pins[a].getBoundingClientRect(), B1 = pins[b].getBoundingClientRect(), dd = Math.hypot(A1.left - B1.left, A1.top - B1.top);
+            if (dd < 46) out.bad.push('SS.HIST.L05.01 learn 2 at ' + innerWidth + ' px: the ' + pins[a].dataset.k + ' and ' + pins[b].dataset.k + ' pins overlap (' + Math.round(dd) + ' px apart, a pin is 46)'); }
+          if (pins.some(e => { const r = e.getBoundingClientRect(); return r.left < bb.left - 1 || r.right > bb.right + 1 || r.top < bb.top - 1 || r.bottom > bb.bottom + 1; })) out.bad.push('SS.HIST.L05.01 learn 2 at ' + innerWidth + ' px: a pin is cut off');
+          break; }
+        const o = app.querySelector('[data-ob=rpick]:not([disabled])'); if (o) { const q = A.play.ob.bite.ready[A.play.ob.ri]; app.querySelector('[data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]').click(); await sleep(10); continue; }
+        if (A.play.ob.kit && !A.play.ob.kit.s.over) { step(false); await sleep(10); continue; }
+        const go = app.querySelector('.ob-foot .ob-go'); if (!go) break; go.click(); await sleep(15); }
+      if (!out.did.lesson) out.bad.push('SS.HIST.L05.01 learn 2 (the map) was never reached at ' + innerWidth + ' px'); }
     if (keep) ONE_BITE[FIX] = keep; else delete ONE_BITE[FIX]; window.OB_LIVE = prev; A.overlay = null; A.play = null; A.view = 'hub'; render();
     return out;
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   await pg.evaluate(() => { if (window.__maSpeak && window.speechSynthesis) { speechSynthesis.speak = window.__maSpeak; delete window.__maSpeak; } }).catch(() => {});
   r.bad.forEach(b => fails.push('map atlantic: ' + b));
-  const missing = ['spain', 'atlantic', 'islands', 'americas', 'recife', 'newamsterdam'].filter(k => !r.seen[k]).concat(r.did.miss ? [] : ['a wrong place']);
+  const missing = ['spain', 'atlantic', 'islands', 'americas', 'recife', 'newamsterdam'].filter(k => !r.seen[k]).concat(r.did.miss ? [] : ['a wrong place']).concat(r.did.water ? [] : ['a tap on the open water']);
   if (missing.length) fails.push('map atlantic: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('map atlantic: Columbus west from Spain and Recife to New Amsterdam play by tap to "mastered"; true directions, compass and "You are here" at Baltimore; no pin cut off or on top of another, none under Check; places not on the base refused and named');
   return { fails, oks };

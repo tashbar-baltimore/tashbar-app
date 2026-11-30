@@ -453,7 +453,9 @@
     var af = [[37.3, 9.8], [36.9, 11], [35.5, 11], [33.8, 10.3], [32.6, 13], [32.5, 15.3], [30.5, 19], [31, 20.5], [31, 25], [-30, 25], [-30, 17], [-22, 14.5], [-17, 11.8], [-12, 13.6], [-8.8, 13.2], [-6, 12.3], [-1, 9],
       [1, 9.5], [3.9, 9.6], [4.4, 7], [6.4, 3.4], [6.1, 1.2], [5.6, -0.2], [4.8, -2], [5, -5], [4.4, -7.5], [6.3, -10.8], [7.5, -12.5], [8.5, -13.2], [9.5, -13.7], [11, -15.5], [12.5, -16.8], [14.7, -17.5], [16, -16.5],
       [19, -16.3], [20.8, -17.1], [23.7, -15.9], [26, -14.5], [27.7, -13.2], [28.8, -11], [30.4, -9.6], [32.3, -9.3], [33.6, -7.6], [35.8, -5.9], [35.2, -2.9], [35.5, -1], [36.5, 1], [36.8, 3], [37, 6.5], [37.1, 8.5]];
-    G.atlocean = { k: 'water', n: 'the Atlantic Ocean', pat: 'wave', p: [[62, -100], [62, 30], [-30, 30], [-30, -100]] };
+    G.worldsea = { k: 'water', n: 'the sea', p: [[62, -100], [62, 30], [-30, 30], [-30, -100]] };   /* the Pacific and the Mediterranean: water, but not the Atlantic */
+    G.atlocean = { k: 'water', n: 'the Atlantic Ocean', fill: '#5FA8E3', pat: 'wave', p: [[62, -95], [62, 12], [54, 12], [44, -1], [36.5, -5.5], [30, -5], [0, 8], [-20, 15], [-30, 15], [-30, -60], [-10, -60], [8, -77], [9.5, -80],
+      [15, -86], [18, -92], [26, -100], [62, -100]] };   /* its edges run over land (drawn on top), so only the Atlantic's own water is this shape: east of Central America, west of Gibraltar */
     G.americas = { k: 'land', n: 'the Americas', fill: '#CBE3AE', pat: 'dots', ps: [na, sa] };
     G.europe.fill = '#B9D4F2'; G.europe.pat = 'cross'; G.europe.ps = [eu, gb, ie];
     G.africa.fill = '#EDBE8C'; G.africa.pat = 'stripes'; G.africa.p = af;
@@ -490,9 +492,10 @@
     colonies: { lat: [30.3, 47.6], lon: [-86.5, -64.8], draw: ['atlantic2', 'gulf', 'superior', 'michigan', 'huron', 'erie', 'ontario', 'newengland', 'middle', 'southern'], home: [39.29, -76.61, 38.9, -72.2], homeName: 'Baltimore',
       at: { atlantic2: [34.4, -71.5], newengland: [44.6, -69.3, 45.7, -69.3], middle: [41.6, -77.3, 41.6, -77.6], southern: [35.6, -79.6, 35.0, -80.4], erie: [42.2, -81.2],
         jamestown: [37.21, -76.78, 36.2, -72.4], plymouth: [41.96, -70.67, 41.0, -67.8], newamsterdam: [40.71, -74.0, 40.15, -69.6], newport: [41.49, -71.31, 42.7, -67.2] } },
-    atlantic: { lat: [-10.0, 56.0], lon: [-98.0, 24.0], vh: 36, small: 1.15, draw: ['atlocean', 'americas', 'africa', 'europe', 'spain', 'islands'], home: [39.29, -76.61, 47.0, -44.0], homeName: 'Baltimore', compass: [72, 500, 0.55],
-      at: { spain: [37.2, -6.0, 35.0, -18.0], europe: [51.5, 10.0, 49.5, 2.0], africa: [13.0, 2.0, 19.0, 2.0], atlantic: [17.0, -42.0, 12.0, -40.0], islands: [21.6, -79.0, 26.0, -65.0],
-        americas: [40.0, -86.0, 50.5, -78.0], recife: [-8.05, -34.9, -4.0, -25.0], newamsterdam: [40.71, -74.0, 31.0, -60.0] } }
+    atlantic: { lat: [-18.0, 56.0], lon: [-98.0, 24.0], vh: 36, small: 1.4, draw: ['worldsea', 'atlocean', 'americas', 'africa', 'europe', 'spain', 'islands'], alias: { atlocean: 'atlantic' }, pin: { newamsterdam: [33.0, -54.0] },
+      home: [39.29, -76.61, 53.5, -60.0], homeName: 'Baltimore', compass: [760, 537, 0.85],
+      at: { spain: [37.2, -6.0, 35.0, -18.0], europe: [51.5, 10.0, 49.5, 2.0], africa: [13.0, 2.0, 19.0, 2.0], atlantic: [17.0, -42.0, 12.0, -40.0], islands: [21.6, -79.0, 26.0, -64.0],
+        americas: [-2.0, -60.0, -8.0, -58.0], recife: [-8.05, -34.9, -3.0, -29.0], newamsterdam: [40.71, -74.0, 31.0, -60.0] } }
   };
   var INSET = {   /* small pictures that appear under a map once a place is found (Rule 1: sizes and heights he cannot picture) */
     jordanfall: function () { var t = function (x, y, s, sz, a, c) { return '<text x="' + x + '" y="' + y + '" font-size="' + sz + '" font-weight="800" text-anchor="' + (a || 'start') + '" fill="' + (c || '#1F2A44') + '" stroke="#FFF8E6" stroke-width="8" paint-order="stroke">' + s + '</text>'; };
@@ -541,7 +544,7 @@
         '<pattern id="gm-salt" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#8796A8"/><circle cx="14" cy="13" r="2" fill="#8796A8"/></pattern></defs>' +
         '<rect width="' + P.W + '" height="' + P.H + '" fill="#F2EAD6"/>';
       var tapAttr = function (id) { return opts.indexOf(id) >= 0 ? ' data-gm="' + id + '" style="cursor:pointer"' : ''; };   /* the land or water itself can be tapped too (mount); the pins are the real 46 px buttons */
-      m.draw.forEach(function (id) { var f = G[id], lit = on(id);
+      m.draw.forEach(function (id) { var f = G[id], pid = (m.alias && m.alias[id]) || id, lit = on(pid);   /* alias: the drawn water is the place the step names (atlocean is 'atlantic') */
         if ((f.k === 'farm' || f.k === 'road') && !lit) return;
         if (f.k === 'box') { g += '<polygon points="' + pts(f.p) + '" fill="none" stroke="#33415C" stroke-width="3" stroke-dasharray="12 9" pointer-events="none"/>'; return; }
         if (f.k === 'grid') { f.l.forEach(function (L) { var a = pts(L); if (opts.indexOf(id) >= 0) g += '<polyline points="' + a + '" fill="none" stroke="transparent" stroke-width="40"' + tapAttr(id) + '/>';
@@ -551,7 +554,7 @@
         if (f.k === 'wall') { f.l.forEach(function (L) { var a = pts(L); if (opts.indexOf(id) >= 0) g += '<polyline points="' + a + '" fill="none" stroke="transparent" stroke-width="70"' + tapAttr(id) + '/>';
           g += '<polyline points="' + a + '" fill="none" stroke="' + (lit ? '#5B4A30' : '#9C8B6E') + '" stroke-width="' + (lit ? 26 : 16) + '" stroke-linecap="square" pointer-events="none"/>'; }); return; }
         if (f.p || f.ps) { var fill = f.k === 'water' ? (lit && f.fill ? f.fill : '#8EC5EE') : f.k === 'home' ? f.fill : lit ? f.fill : f.k === 'mount' ? '#EFE5CC' : '#F2EAD6';
-          (f.ps || [f.p]).forEach(function (pp) { g += '<polygon points="' + pts(pp) + '" fill="' + fill + '" stroke="' + (f.k === 'water' ? '#4F8FC6' : '#A8977A') + '" stroke-width="' + (f.k === 'water' ? 2 : 3) + '" stroke-linejoin="round"' + tapAttr(id) + '/>';
+          (f.ps || [f.p]).forEach(function (pp) { g += '<polygon points="' + pts(pp) + '" fill="' + fill + '" stroke="' + (f.k === 'water' ? (id === 'worldsea' || id === 'atlocean' ? 'none' : '#4F8FC6') : '#A8977A') + '" stroke-width="' + (f.k === 'water' ? 2 : 3) + '" stroke-linejoin="round"' + tapAttr(pid) + '/>';
           if (lit && f.pat) g += '<polygon points="' + pts(pp) + '" fill="url(#gm-' + f.pat + ')" pointer-events="none"/>'; }); }
         if (f.l) f.l.forEach(function (L) { var a = pts(L);
           if (opts.indexOf(id) >= 0) g += '<polyline points="' + a + '" fill="none" stroke="transparent" stroke-width="60"' + tapAttr(id) + '/>';
@@ -568,7 +571,8 @@
       if (m.title) g += '<text x="' + (P.W - 24) + '" y="56" text-anchor="end" font-size="40" font-weight="800" fill="#1F2A44" stroke="#fff" stroke-width="10" paint-order="stroke">' + E(m.title) + '</text>';
       Object.keys(m.at).forEach(function (id) { if (!on(id) && G[id].k !== 'grid') return; var a = m.at[id]; g += lab(P.f(a.length > 2 ? [a[2], a[3]] : a), gmName(id)); });
       g += compass(isArr(m.compass) ? m.compass : m.compass === 'bl' ? [132, P.H - 142] : null);
-      var pins = opts.map(function (id) { var q = P.f(m.at[id]);
+      opts.forEach(function (id) { if (m.pin && m.pin[id]) { var a0 = P.f(m.pin[id]), b0 = P.f(m.at[id]); g += '<line x1="' + a0[0] + '" y1="' + a0[1] + '" x2="' + b0[0] + '" y2="' + b0[1] + '" stroke="#3B6FD8" stroke-width="5" stroke-dasharray="12 8"/><circle cx="' + b0[0] + '" cy="' + b0[1] + '" r="9" fill="#3B6FD8"/>'; } });   /* a pin that would cover "You are here" sits a little away, with a line to its place */
+      var pins = opts.map(function (id) { var q = P.f((m.pin && m.pin[id]) || m.at[id]);
         return '<button type="button" class="cka-pin' + (s.bad === id ? ' obk-shake' : '') + (c.hint && cur && id === cur.tap ? ' obk-pulse' : '') + '" data-obk="place" data-k="' + id + '" style="left:clamp(23px,' + (q[0] / P.W * 100).toFixed(2) + '%,calc(100% - 23px));top:clamp(23px,' + (q[1] / P.H * 100).toFixed(2) + '%,calc(100% - 23px))" aria-label="a place on the map">?</button>'; }).join('');   /* a pin near the edge stays whole inside the map */
       var top = done || s.over ? '<div class="cka-gq done"><div class="cka-gt">✓ You built the map!</div></div>' :
         '<div class="cka-gq"><div class="cka-gl">📖 “' + E(cur.line) + '”</div><div class="cka-gt"><span class="cka-gn">' + (s.k + 1) + ' of ' + st.length + '</span> ' + E(cur.say) + '</div></div>';
@@ -582,7 +586,9 @@
       s.bad = k; s.msg = cur.hint || ('Reread: “' + cur.line + '” Then look at the compass.'); return 'bump'; },
     mount: function (root) { var sv = root && root.querySelector && root.querySelector('.cka-gm svg'); if (!sv || sv.__gm) return; sv.__gm = 1;
       sv.addEventListener('click', function (e) { var t = e.target && e.target.closest ? e.target.closest('[data-gm]') : null; if (!t || !W.OB || !W.OB.kitTap) return; e.preventDefault(); e.stopPropagation(); W.OB.kitTap('place', t.getAttribute('data-gm'), null); }); },
-    solve: function (d, s) { mapSteps(d).forEach(function (x) { s.got[x.tap] = 1; }); s.k = mapSteps(d).length; }
+    solve: function (d, s) { mapSteps(d).forEach(function (x) { s.got[x.tap] = 1; }); s.k = mapSteps(d).length; },
+    bases: function () { return Object.keys(MAPS); }, places: function (b) { return MAPS[b] ? Object.keys(MAPS[b].at) : []; },   /* for tests */
+    pt: function (b, q) { var m = MAPS[b], P = proj(m), p = P.f(q); return [p[0] / P.W, p[1] / P.H]; }   /* where a latitude and longitude sit on a base, as fractions of its width and height */
   };
   function star(x, y, R, r) { var p = []; for (var i = 0; i < 10; i++) { var t = (i * 36 - 90) * Math.PI / 180, q = i % 2 ? r : R; p.push((x + q * Math.cos(t)).toFixed(1) + ' ' + (y + q * Math.sin(t)).toFixed(1)); } return 'M' + p.join('L') + 'Z'; }
   function compass(at) { var x = at ? at[0] : 132, y = at ? at[1] : 142, k = at && at[2] ? at[2] : 1, g = '<g aria-label="compass: north is up"' + (k !== 1 ? ' transform="translate(' + x + ' ' + y + ') scale(' + k + ') translate(' + (-x) + ' ' + (-y) + ')"' : '') + '>' + '<circle cx="' + x + '" cy="' + y + '" r="116" fill="#fff" fill-opacity=".94" stroke="#1F2A44" stroke-width="4"/>';

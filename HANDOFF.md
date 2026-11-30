@@ -13,9 +13,9 @@
 - Wishlist line 28 is marked DONE, and the plan note is written.
 - Pictures are in docs/screens/kit-map-atlantic/.
 
-**Next:** review rounds, then the pull request. Delete this file in the last commit before it.
+**Next:** review round 1 fixes done (the ocean taps and lights up; no overlapping pins on phone learn cards; bigger text; the Baltimore label clear of the New Amsterdam pin; the map reaches 18°S; history wording; all-bases pin test; the unused photo line removed). Round 2, then the pull request. Delete this file in the last commit before it.
 
 **Problems:** none known.
 - The quality gate has 0 failures.
 - SS.HIST.L05.01 is mastered at both sizes with 0 page errors.
-- The photo g4-ss-hist-sea-routes-wide is still registered in the unit file but is no longer shown.
+- The photo g4-ss-hist-sea-routes-wide stays in the art library; its unit-file line is removed.
