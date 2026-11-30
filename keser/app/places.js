@@ -11,9 +11,9 @@
 /* M. Heinemann 2026-11-30: the cast in the Keser uniform (picture order 4) as framed portraits beside each place: Ayelet by קודש, Malka by Timeline. */
 /* M. Heinemann 2026-11-27: "Take out the general studies completely. I only want the timeline lab and the Chumash lab." */
 export const PLACES = [
-  { id: 'kodesh',   name: 'חומש', lang: 'he', label: 'Chumash', color: '#6E1428', hex: 0x8e1f35, note: 0, house: 'Keser Torah', girl: '/pics/keser-cast-ayelet-uniform.webp', portrait: true, art: '/pics/keser-place-torah.webp', lab: 'hub', labName: 'Chumash Lab' },
+  { id: 'kodesh',   name: 'חומש', lang: 'he', label: 'Chumash', color: '#6E1428', hex: 0x8e1f35, note: 0, house: 'Keser Torah', girl: '/pics/keser-cast-ayelet-uniform.webp', portrait: true, art: '/pics/keser-place-chumash.webp', lab: 'hub', labName: 'Chumash Lab' },
   { id: 'yedios',   name: 'ידיעות כלליות', lang: 'he', label: 'Yedios Klalios', color: '#1E3F8F', hex: 0x2f5fd0, note: 4, house: 'Keser Malchus', girl: '/pics/keser-cast-rivky-uniform.webp', portrait: true, art: '/pics/keser-place-yomtov.webp', lab: null, labName: 'Coming soon' },
-  { id: 'timeline', name: 'Timeline', color: '#155E3C', hex: 0x1f8f5c, note: 7, house: 'Keser Kehuna', girl: '/pics/keser-cast-malka-uniform.webp', portrait: true, art: '/pics/keser-place-timeline.webp', lab: 'tl', labName: 'Which came first?' },
+  { id: 'timeline', name: 'Timeline', color: '#155E3C', hex: 0x1f8f5c, note: 7, house: 'Keser Kehuna', girl: '/pics/keser-cast-malka-uniform.webp', portrait: true, art: '/pics/keser-place-timeline-path.webp', lab: 'tl', labName: 'Which came first?' },
 ];
 export const DEMO = { kodesh: 0.85, yedios: 0, timeline: 0 };
 export function readProgress(search, store) {
