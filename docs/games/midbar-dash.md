@@ -62,9 +62,13 @@ Where: `web/games/midbar-dash/look.js` (textures made in code, the particle pool
 ## Recordings
 `node tools/midbar-dash-clips.js --part 1 take1.m4a --part 2 ...` cuts the rabbi's takes at the quiet gaps, checks each part's count (204 in all), trims, evens out and writes `art/sounds/md-*.mp3` with catalog rows (`--preview <dir>` writes a listening page first; nothing is written to art/ unless every count is right). Listen to every clip, then turn a world on (`CLIPS_READY` and `TL_DASH_CLIPS`).
 
+## The rebbe's view (HoS 2026-11-30)
+Staff portal → Reports → **🏃 Midbar Dash** (`src/MidbarDashStaff.html`, server `src/MidbarDash.js`): one row per boy the staff member may see: his world, level and stars; the sounds he has **strong** (right on two different days), is **still learning**, and **keeps missing** (2 misses or more), shown as the Hebrew itself (from the game's own `data.js`); and a **Calm run** switch. The switch is kept on the server (`MD_FOCUS`) and `msSave` writes it into his state every time (`state.dashFocus`), so his own saves never undo it; when it is on he cannot turn Calm run off himself. No money on this screen. Tested on the real server code (`tests/lib/midbardash.js`).
+
+## As part of his day (HoS 2026-11-30)
+In the bucket list editor (Your classes → a boy's bucket) a rebbe taps **+ 🏃 Midbar Dash** (core or add-on). The boy sees a "Kriah game" card on his list; it opens the game, also in class time (only while it is on his list; Close always works). It is done once he finishes a run that day (`st.dash.ld`). Never for K–1 (left out of their list). Tested in `tests/lib/classesbucket.js`.
+
 ## Not in this pull request (each its own pull request)
-- The rebbe's staff view (world, level, strong / learning / keeps missing, Focus Mode), with no T$.
-- Assigning it as part of a day's work.
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).
 - A real Chromebook speed check.
