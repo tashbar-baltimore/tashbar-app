@@ -251,6 +251,9 @@ module.exports = async function (pg, shots) {
           if (judge(li, 'Tuvia helping finish puzzle').ok) out.bad.push('write: a bare word list with an -ing word was offered the finish');
           const ls = { type: 'write', what: 'lesson', q: 'What is the lesson?', keys: [['keep', 'never', 'always']], min: 3, max: 10, model: 'Always keep trying hard.' };
           if (OBK.err(ls, 'B23') || !judge(ls, 'Keep trying, never quitting.').ok) out.bad.push('write: a fair lesson like "Always keep trying hard." must be a sentence'); } }
+      { /* a starter's own words (two "the") must not count against his answer (found in READ.LIT.L05.01, 2026-11-30) */
+        const st = { type: 'write', q: 'Finish it.', start: 'Chananya wanted the waterfall, but Abba missed the exit. So', keys: [['map']], min: 4, max: 20, model: 'Chananya wanted the waterfall, but Abba missed the exit. So he read the map. They got to the waterfall.' };
+        if (OBK.err(st, 'E45')) out.bad.push('write: the starter\'s "the" words counted against his own answer (' + OBK.err(st, 'E45') + ')'); }
       { /* missing-word trap (KIT-WISHLIST line 20): {adj:true} matches only words that touch, so "went to shul" is fine and "went shul" gets a soft note */
         const mw = { type: 'write', what: 'sentence', q: 'Where did you go?', keys: [['shul']], min: 3, max: 12, model: 'I went to shul with Abba.', traps: [{ adj: true, w: ['went shul'] }] };
         if (OBK.err(mw, 'B23')) out.bad.push('write missing-word: good data was refused (' + OBK.err(mw, 'B23') + ')');
