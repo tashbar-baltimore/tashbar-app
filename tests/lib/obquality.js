@@ -84,7 +84,8 @@ async function liveV43(scan) {
   const cp = require('child_process'), os = require('os'), R = path.join(__dirname, '..', '..'), wt = path.join(os.tmpdir(), 'tl-live-main-' + process.pid);
   let br = null;
   try {
-    cp.execSync('git fetch -q --depth=1 origin main', { cwd: R, stdio: 'ignore', timeout: 120000 });
+    const shallow = String(cp.execSync('git rev-parse --is-shallow-repository', { cwd: R })).trim() === 'true';   /* never make a full clone shallow */
+    cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin main', { cwd: R, stdio: 'ignore', timeout: 120000 });
     cp.execSync('git worktree add -q --detach ' + JSON.stringify(wt) + ' FETCH_HEAD', { cwd: R, stdio: 'ignore' });
     try { fs.symlinkSync(path.join(R, 'node_modules'), path.join(wt, 'node_modules')); } catch (e) {}
     const { chromium } = require('playwright'), B = require(path.join(wt, 'tests/lib/build.js')), FAKE = require(path.join(wt, 'tools/audit/fake.js'));
