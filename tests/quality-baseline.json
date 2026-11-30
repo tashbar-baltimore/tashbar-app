@@ -1,6 +1,6 @@
 {
  "note": "One Bite lessons that do not yet meet the HoS quality standard (tests/lib/obquality.js). This list may only shrink. Fix a lesson, then take it off.",
- "frozen": 73,
+ "frozen": 72,
  "lessons": {
   "MATH.MEAS.L01.01": [
    "mistake"
