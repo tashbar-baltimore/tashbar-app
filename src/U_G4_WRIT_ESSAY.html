@@ -1,0 +1,138 @@
+<script>
+/* U_G4_WRIT_ESSAY.html: Grade 4 writing process, WRIT.ESSAY.L05 (Round 2): POW + W-W-W (.01), POW + TREE (.02), TIDE (.03), groups (.04), headings (.05), ARMS (.06), COPS (.07).
+   Built by https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv. Plan: docs/lesson-redesign/plans/G4-WRIT.ESSAY.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit a shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .01 POW + W-W-W (W.4.3a, W.4.5): plan a story before writing it. Shmuel's siddur, lost on the school bus. */
+  L('WRIT.ESSAY.L05.01', {
+    band: 'E45', style: 'workshop', pic: '📝',
+    today: 'Plan a story with POW and the W-W-W questions',
+    why: 'A story you plan first is a story people want to hear.',
+    hook: { kind: 'predict', pic: '🚌',
+      t: 'Shmuel lost his siddur on the bus. He wants to write about it.',
+      q: 'What should he do before he writes?',
+      pay: '*Plan* first! Writers use *POW*.' },
+    learn: [
+      { t: '*POW*: Pick an idea. Organize notes. Write and say more.',
+        act: { type: 'match', q: 'Shmuel plans his story.',
+          pairs: [['P: Pick my idea', 'The lost siddur on the bus'], ['O: Organize my notes', 'A note for each W question'], ['W: Write and say more', 'Write it, and add details']],
+          say: 'Match each POW step to what Shmuel does.',
+          how: ['P comes first: the idea.', 'O is notes. W is the writing.'] } },
+      { t: 'The *W-W-W* notes answer six questions. Who? When and where? What does he want?',
+        act: { type: 'storymap', q: 'Shmuel\'s notes',
+          slots: ['Who, when, where', 'What he wants', 'What happens', 'How it ends', 'How he feels'],
+          cards: ['Shmuel, on the bus, Monday', 'his siddur back', 'it slides under a seat', 'the driver finds it', 'worried, then glad'], extra: ['he likes pizza'],
+          say: 'Put each of Shmuel\'s notes in its box.',
+          how: ['Read the box name. Find the note that answers it.', 'One note is not part of the story.'] } },
+      { who: { q: 'Note: "worried, then glad." Which W question does it answer?', o: [['Ari', 'What happens?'], ['Eli', 'How does he feel?']], a: 1,
+        why: 'Worried and glad are *feelings*.' } }
+    ],
+    play: [
+      { type: 'order', q: 'Gavriel plans a story about a snow day. Put his notes in W-W-W order.',
+        steps: ['Gavriel and his brother, home, a snowy Sunday', 'They want to build a snowman', 'The snow is too soft', 'They make a snow fort instead', 'disappointed, then proud'], extra: [],
+        say: 'Put Gavriel\'s notes in W-W-W order.',
+        how: ['Who, when and where come first.', 'How he feels comes last.'],
+        why: { q: 'Why does "Who, when, where" come first?', o: ['The reader must meet him first', 'It is the longest note', 'It sounds best'], a: 'The reader must meet him first' } },
+      { type: 'write', q: 'Shmuel\'s first line is "Shmuel lost his siddur." Say more: add where or when, and how he felt.', what: 'sentence', start: 'Shmuel lost his siddur',
+        keys: [{ w: ['bus', 'seat', 'Monday', 'morning', 'school', 'way', 'ride', 'yeshiva', 'today', 'yesterday'], tip: 'Add where or when: on the bus, on Monday ...' }, { w: ['worried', 'scared', 'sad', 'upset', 'nervous', 'afraid', 'felt', 'feel', 'frightened', 'unhappy'], tip: 'Add how he felt.' }],
+        caps: true, min: 4, max: 20, model: 'Shmuel lost his siddur on the bus, and he felt worried.',
+        say: 'Finish Shmuel\'s first line with a detail and a feeling.',
+        how: ['Where or when did it happen?', 'How did he feel?'] },
+      { type: 'evidence', q: 'Avi wrote his story about a lost kitten. Which line answers "How does it end?"',
+        p: ['Avi heard a tiny meow in the yard.', 'He wanted to find the kitten.', 'It was stuck behind the shed.', 'Abba helped him carry it to a neighbor.'], a: 3,
+        say: 'Tap the line that tells how the story ends.',
+        how: ['Look near the end of the story.', 'Which line wraps up the problem?'],
+        why: { q: 'Why is it the ending?', o: ['The problem is solved', 'It is the last word', 'It names Abba'], a: 'The problem is solved' } }
+    ],
+    done: 'Next time you write a story, make W-W-W notes first.'
+  });
+
+  /* .02 POW + TREE (W.4.1a-d): plan an opinion piece. Our class needs a bike rack. */
+  L('WRIT.ESSAY.L05.02', {
+    band: 'E45', style: 'build', pic: '🚲',
+    today: 'Plan an opinion with POW and TREE',
+    why: 'Want something changed? Reasons and facts help people say yes.',
+    hook: { kind: 'wouldyou', pic: '⏰',
+      t: 'Rebbi asks: longer recess, or longer lunch?',
+      q: 'Which would you pick?',
+      o: ['Longer recess', 'Longer lunch'],
+      pay: 'Both are fine! An *opinion* needs *reasons*. TREE helps.' },
+    learn: [
+      { t: '*TREE*: Topic sentence, Reasons, Explain, Ending. The reasons hold up the topic.',
+        act: { type: 'organizer', shape: 'web', center: 'Our class needs a bike rack.',
+          cards: ['Many boys ride bikes to school.', 'Bikes lie on the grass now.', 'A rack keeps bikes safe.'], extra: ['Red bikes are the best.'],
+          say: 'Put each reason around Yehuda\'s topic sentence.',
+          how: ['A reason tells why we need it.', 'One card is not a reason.'] } },
+      { t: '*Explain* each reason. Join it to a fact.',
+        act: { type: 'combine', a: 'Bikes get stepped on.', b: 'They lie on the grass.', o: ['because', 'but', 'or'], j: 'because', r: 'Bikes get stepped on because they lie on the grass.',
+          say: 'Join the reason to its fact.',
+          how: ['Read the joined line with each word.', 'Which word tells why?'] } }
+    ],
+    play: [
+      { type: 'sort', q: 'Yehuda\'s notes for his piece about a bike rack.', bins: ['Topic sentence', 'Reason', 'Explain'],
+        cards: [['I think our class needs a bike rack.', 0], ['Bikes get broken.', 1], ['Two bikes were stepped on this week.', 2], ['Boys could ride more.', 1], ['Ten boys ride to school now.', 2]],
+        say: 'Sort Yehuda\'s notes into TREE parts.',
+        how: ['The topic sentence says what he thinks.', 'A reason says why. Explain gives a fact.'],
+        why: { q: 'Why is "Two bikes were stepped on this week." an Explain note?', o: ['It is a fact that backs a reason', 'It says what he thinks', 'It ends the piece'], a: 'It is a fact that backs a reason' } },
+      { type: 'write', q: 'Yehuda needs an ending. It says his opinion again, in new words.', what: 'sentence',
+        keys: [{ w: ['rack', 'racks'], tip: 'Name the bike rack.' }, { w: ['why', 'so', 'should', 'need', 'needs', 'must', 'please'], tip: 'Say again what the class needs.' }],
+        caps: true, min: 5, max: 20, model: 'That is why our class needs a bike rack.',
+        say: 'Write an ending for Yehuda\'s piece.',
+        how: ['An ending says the opinion again.', 'Start with That is why ...'] },
+      { type: 'cloze', q: 'Moshe\'s piece: the shul needs a coat rack. Which line ends it best?',
+        t: '___', o: ['So the shul should get a coat rack.', 'Coats can be blue.', 'I wrote this on Sunday.'], a: 'So the shul should get a coat rack.',
+        say: 'Tap the best ending for Moshe\'s piece.',
+        how: ['The ending says the opinion again.'],
+        why: { q: 'Why is it the best ending?', o: ['It says his opinion again', 'It is the shortest', 'It names a color'], a: 'It says his opinion again' } }
+    ],
+    done: 'Next time you want something, plan it with TREE.'
+  });
+
+  /* .03 TIDE (W.4.2a-e): plan an information piece. How the fire station works. */
+  L('WRIT.ESSAY.L05.03', {
+    band: 'E45', style: 'discover', pic: '🚒',
+    today: 'Plan an information piece with POW and TIDE',
+    why: 'A report with a plan teaches the reader step by step.',
+    hook: { kind: 'notice', pic: '🚒',
+      t: 'Natan visited the fire station. His notes are all over the page.',
+      q: 'What do you notice?',
+      pay: 'No *plan*! *TIDE* puts the facts in order.' },
+    learn: [
+      { t: 'An *important idea* is a big part. A *detail* tells more about it.',
+        act: { type: 'sort', q: 'Natan\'s notes', bins: ['Important idea', 'Detail'],
+          cards: [['The fire truck', 0], ['It holds 500 gallons of water', 1], ['The fire pole', 0], ['They slide down in 5 seconds', 1]],
+          say: 'Sort Natan\'s notes: important idea or detail.',
+          how: ['A big part of the station: important idea.', 'A number or fact about it: detail.'] } },
+      { t: '*TIDE*: Topic, Important ideas, Details, Ending.',
+        m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Topic', 'Important idea', 'Detail', 'Ending'], cards: ['A fire station is ready in seconds.', 'The fire pole', 'They slide down in 5 seconds.', 'Now you know how they get ready.'] } }
+    ],
+    play: [
+      { type: 'storymap', q: 'Natan plans the part about the fire truck.',
+        slots: ['Topic', 'Important idea', 'Detail', 'Ending'], cards: ['A fire station has the tools to fight fires.', 'The fire truck', 'It carries a long ladder.', 'That is how the station fights fires.'], extra: ['I like the color red.'],
+        say: 'Put Natan\'s notes in his TIDE plan.',
+        how: ['The topic tells what the piece is about.', 'A detail tells more about the important idea.'],
+        why: { q: 'Why is "It carries a long ladder." a detail?', o: ['It tells more about the truck', 'It names the whole piece', 'It ends the piece'], a: 'It tells more about the truck' } },
+      { type: 'write', q: 'Important idea: the hoses. Write one detail about it.', what: 'sentence',
+        keys: [{ w: ['hose', 'hoses'], tip: 'Tell about the hoses.' }, { w: ['long', 'water', 'spray', 'sprays', 'feet', 'roll', 'rolled', 'fire', 'pump', 'heavy', 'thick', 'carry', 'reach'], tip: 'Add a fact: how long, what they do ...' }],
+        caps: true, min: 5, max: 20, model: 'The hoses are long and spray water far.',
+        say: 'Write one detail about the hoses.',
+        how: ['A detail tells more about the important idea.', 'Use a fact, like a number.'] },
+      { type: 'dictation', q: 'Listen to Natan\'s ending.', hear: 'Now you know how a fire station works.', w: ['Now', 'you', 'know', 'how', 'a', 'fire', 'station', 'works.'], extra: ['why'],
+        say: 'Listen. Build Natan\'s ending sentence.',
+        how: ['An ending sums up the topic.'],
+        why: { q: 'Why is it a good ending?', o: ['It sums up the topic', 'It adds a new fact', 'It asks a question'], a: 'It sums up the topic' } }
+    ],
+    done: 'Next time you write a report, plan it with TIDE.'
+  });
+
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
