@@ -65,6 +65,8 @@ function tok(){ var t=null; try{ t=(new Function('try{ return S&&S.token; }catch
 function gName(g){ return g==='K'?'Kindergarten':g==='HS'?'High school':'Grade '+g; }
 function built(n){ return n.depth!=='planned'; }
 function full(n){ return n.depth==='taught'||n.depth==='guided'; }
+/* Esti 2026-11-29: how much is built is for the Head of School; teachers see the skills and where their boys are */
+function head(){ try{ return !!(new Function('try{ return S&&S.d&&S.d.head; }catch(e){ return false; }'))(); }catch(e){ return false; } }
 function stOf(n){ return n.depth==='planned'?['plan','Coming']:n.depth==='quiz'?['thin','Check only']:['ok','Built']; }
 function load(k){ if(W.cache[k]||W.busy) return; W.busy=true; W.err=''; draw();
   try{ google.script.run.withSuccessHandler(function(r){ W.busy=false; W.cache[k]=r||{flow:{nodes:[]}}; draw(); }).withFailureHandler(function(e){ W.busy=false; W.err=String(e&&e.message||e||'Could not load'); draw(); }).sfFlow(tok(),k); }
@@ -88,16 +90,16 @@ function draw(){ var r=root(); if(!r) return; var h='<div class="wt-seg" role="t
   if(!W.grade||!G[W.grade]) W.grade=grades[0];
   var nf=all.filter(full).length, nq=all.filter(function(n){ return n.depth==='quiz'; }).length, np=all.filter(function(n){ return !built(n); }).length;
   var sub=SUBJ.filter(function(s){ return s[0]===W.subj; })[0];
-  h+='<div class="wt-sum"><h2>'+E(sub[2])+': '+nf+' of '+all.length+' skills built</h2><p>'+(nq?nq+' more have a check only (no teaching lesson yet). ':'')+(np?np+' still coming. ':'')+(!nq&&!np?'Every skill has its lessons. ':'')+'Tap a grade to see its skills.</p><div class="wt-grades">'+grades.map(function(g){ var L=G[g], b=L.filter(full).length, pct=Math.round(100*b/L.length); return '<button type="button" class="wt-g'+(g===W.grade?' on':'')+(b<L.length?' gap':'')+'" data-wt="grade" data-g="'+E(g)+'" aria-pressed="'+(g===W.grade)+'"><b>'+E(gName(g))+'</b><small>'+b+' of '+L.length+' built</small><i><span style="width:'+pct+'%"></span></i></button>'; }).join('')+'</div>'
-   +'<p class="wt-help"><b>Built</b> = has lessons the boys can play. <b>Check only</b> = a mastery check but no teaching lesson yet. <b>Coming</b> = planned, not built. <b>Working</b> = boys who tried it and have not mastered it yet.</p></div>';
+  var HD=head(); h+='<div class="wt-sum'+(HD?'':' nohd')+'"><h2>'+E(sub[2])+(HD?': '+nf+' of '+all.length+' skills built':'')+'</h2><p>'+(HD?(nq?nq+' more have a check only (no teaching lesson yet). ':'')+(np?np+' still coming. ':'')+(!nq&&!np?'Every skill has its lessons. ':''):'')+'Tap a grade to see its skills.</p><div class="wt-grades">'+grades.map(function(g){ var L=G[g], b=L.filter(full).length, pct=Math.round(100*b/L.length); return '<button type="button" class="wt-g'+(g===W.grade?' on':'')+(b<L.length?' gap':'')+'" data-wt="grade" data-g="'+E(g)+'" aria-pressed="'+(g===W.grade)+'"><b>'+E(gName(g))+'</b>'+(HD?'<small>'+b+' of '+L.length+' built</small>':'')+'<i><span style="width:'+pct+'%"></span></i></button>'; }).join('')+'</div>'
+   +(HD?'':'<style>#wt .nohd .wt-g i{display:none}#wt .nohd .wt-g.gap:not(.on){border-color:#E3E8F0}</style>')+(HD?'<p class="wt-help"><b>Built</b> = has lessons the boys can play. <b>Check only</b> = a mastery check but no teaching lesson yet. <b>Coming</b> = planned, not built. <b>Working</b> = boys who tried it and have not mastered it yet.</p>':'')+'</div>';
   var L=G[W.grade], lv={}; L.forEach(function(n){ if(n.L) lv[n.L]=1; }); var lvs=Object.keys(lv).sort(function(a,b){ return a-b; });
   var wk=0, ms=0; L.forEach(function(n){ var x=liveOf(R,n.id); wk+=x[0]; ms+=x[1]; });
-  h+='<div class="wt-lvl"><h2>'+E(gName(W.grade))+' '+E(sub[2])+(lvs.length?' · Level '+lvs.join(', '):'')+'</h2><span>'+L.length+' skills · '+L.filter(full).length+' built · '+wk+' working · '+ms+' mastered</span></div>';
+  h+='<div class="wt-lvl"><h2>'+E(gName(W.grade))+' '+E(sub[2])+(lvs.length?' · Level '+lvs.join(', '):'')+'</h2><span>'+L.length+' skills · '+(HD?L.filter(full).length+' built · ':'')+wk+' working · '+ms+' mastered</span></div>';
   var lanes=(F.lanes||[]).filter(function(l){ return L.some(function(n){ return n.lane===l.id; }); }), i=0;
   var rest=L.filter(function(n){ return !lanes.some(function(l){ return l.id===n.lane; }); }); if(rest.length) lanes.push({id:'',name:'Other',about:''});
   lanes.forEach(function(l){ var ns=L.filter(function(n){ return l.id?n.lane===l.id:!lanes.some(function(x){ return x.id&&x.id===n.lane; }); }); if(!ns.length) return;
     h+='<div class="wt-lane">'+E(l.name)+(l.about?'<small>'+E(l.about)+'</small>':'')+'</div><div class="wt-list">'+ns.map(function(n){ i++; var s=stOf(n), x=liveOf(R,n.id), op=W.open===n.id, game=n.name&&n.name!==n.obj?n.name:'';
-      return '<div><button type="button" class="wt-sk" data-wt="sk" data-id="'+E(n.id)+'" aria-expanded="'+op+'"><span class="n">'+i+'</span><span class="t"><b>'+E(n.obj||n.name)+'</b>'+(game?'<small>Game: '+E(game)+'</small>':'')+'</span><span class="st '+s[0]+'">'+s[1]+'</span><span class="bo"><b>'+x[0]+'</b> working · <b>'+x[1]+'</b> mastered</span><em>›</em></button>'+(op?detHTML(n):'')+'</div>'; }).join('')+'</div>'; });
+      return '<div><button type="button" class="wt-sk" data-wt="sk" data-id="'+E(n.id)+'" aria-expanded="'+op+'"><span class="n">'+i+'</span><span class="t"><b>'+E(n.obj||n.name)+'</b>'+(game?'<small>Game: '+E(game)+'</small>':'')+'</span>'+(HD||s[0]==='plan'?'<span class="st '+s[0]+'">'+s[1]+'</span>':'')+'<span class="bo"><b>'+x[0]+'</b> working · <b>'+x[1]+'</b> mastered</span><em>›</em></button>'+(op?detHTML(n):'')+'</div>'; }).join('')+'</div>'; });
   r.innerHTML=h; }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#wt [data-wt]'); if(!b) return; e.preventDefault(); var a=b.dataset.wt;
   if(a==='subj'){ W.subj=b.dataset.k; W.grade=null; W.open=null; draw(); return; }
