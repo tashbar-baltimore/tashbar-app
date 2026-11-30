@@ -1,0 +1,61 @@
+<script>
+/* U_G4_MATH_NUM.html: Grade 4 factors, multiples and primes, MATH.NUM.L05 (Round 2). Built by https://claude.ai/code/session_01RanvknxBnrnvbpAwiQmi3J. Plan: docs/lesson-redesign/plans/G4-MATH.NUM.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath2.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions (none needed: the generator in
+     packs/MathMore.html writes its own for every branch).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+
+  L('MATH.NUM.L05.01', {
+    band: 'E45', style: 'build', pic: '🪑',
+    today: 'Find factors and multiples, then spot the primes',
+    why: 'Setting up chairs for a kiddush? Factors tell you every way to make equal rows.',
+    hook: { kind: 'puzzle', pic: '🪑', m: { type: 'emoji', e: '🪑', n: 13 },
+      t: 'Yehuda\'s bar mitzvah kiddush! Shalom sets up *13 chairs*.',
+      q: 'Can 13 chairs make equal rows of 2 or more?',
+      pay: 'No way! 13 chairs make only *one row*. So 13 is *prime*.' },
+    learn: [
+      { t: 'Equal rows show *factors*. 3 rows of 4 make 12.',
+        act: { type: 'area', w: 4, h: 3, unit: 'chairs', ask: 'multiply',
+          say: 'Set 12 chairs in 3 rows. Tap the matching fact.',
+          how: ['Tap each empty spot to put a chair.', 'Count the rows. Count the chairs in one row.', 'Rows times chairs in a row makes 12.'] } },
+      { t: 'Every *factor pair* makes 24. Each pair gives 2 factors.',
+        act: { type: 'organizer', shape: 'web', center: '24 chairs', hub: 'All the chairs', slots: ['Factor pair', 'Factor pair', 'Factor pair', 'Factor pair'], cards: ['1 × 24', '2 × 12', '3 × 8', '4 × 6'], extra: ['5 × 5', '7 × 3'],
+          tell: { '5 × 5': '5 × 5 is 25. 24 ÷ 5 leaves 4 over.', '7 × 3': '7 × 3 is 21, not 24.' },
+          say: 'Put every way to set 24 chairs on the web.',
+          how: ['Try 1 row, then 2 rows, then 3 rows.', 'Multiply each card. Does it make 24?', 'Stop when the pairs turn around.'] } },
+      { who: { q: 'Is *21* a prime number?', o: [['Mendy', 'Yes: 21 is odd'], ['Nissim', 'No: 3 rows of 7']], a: 1,
+        why: '*3 × 7* is 21. Odd does not mean *prime*.' } },
+      { t: '*Multiples* of 6: skip count by 6.', m: { type: 'emoji', e: '🪑', n: 18, group: 6, rows: true },
+        act: { type: 'findall', grid: ['6', '9', '12', '14', '18', '20', '24', '27', '30', '32', '36', '40'], find: ['6', '12', '18', '24', '30', '36'], findSay: 'multiple of 6',
+          say: 'Tap every *multiple* of 6: chairs for full tables.',
+          how: ['Each table seats 6.', 'Count by 6s: 6, 12, 18 and on.', 'A number you never say is not a multiple.'] } } ],
+    play: [
+      { type: 'tiles', q: 'Rabbi Toledano wants 28 chairs in equal rows.', w: ['1', '2', '4', '7', '14', '28'], extra: ['3', '6'],
+        say: 'Build every factor of 28, smallest first.',
+        how: ['Find the pairs: 1 × 28 first.', 'Try 2, 3, 4 and on. None left over?', 'Stop when the pairs turn around.'],
+        why: { q: 'How many factors does 28 have?', o: ['6', '4', '28'], a: '6' } },
+      { type: 'sort', q: 'Shalom has more chairs for the tables.', bins: ['Prime', 'Composite', 'Neither'], cards: [['2', 0], ['9', 1], ['1', 2], ['17', 0], ['27', 1], ['31', 0]],
+        say: 'Sort each number: prime, composite or neither.',
+        how: ['Exactly 2 factors: prime.', 'More than 2 factors: composite.', '1 has only one factor.'],
+        why: { q: 'Why is 2 a prime number?', o: ['Its only factors are 1 and 2', 'It is an even number', 'It is the smallest number'], a: 'Its only factors are 1 and 2' } },
+      { type: 'write', q: 'Shalom says 51 chairs make only one row. He says 51 is prime.',
+        keys: [{ w: ['3', '17'], neg: false, tip: 'Try rows of 3. How many chairs in each row?' }, { w: ['rows', 'row', 'composite', 'factor', 'factors', 'times', 'divided', 'left', 'prime'], neg: false, tip: 'Tell Shalom about the rows you found.' }],
+        traps: [{ w: ['he is right', 'shalom is right'], tip: 'Look again: 3 rows of 17 is 51. Can 51 be prime?' }],
+        min: 5, max: 20, model: '51 chairs fit in 3 rows of 17, so 51 is composite.',
+        say: 'Write what you tell Shalom about 51 chairs.',
+        how: ['Try rows of 2, then rows of 3.', 'Does one leave no chairs over?', 'Tell Shalom the rows you found.'] },
+      { type: 'barmodel', story: 'Shalom has 91 chairs. 2, 3 or 5 rows leave chairs over. He tries 7 equal rows.',
+        shape: 'times', vals: { big: 91, times: 7 }, ask: 'small', unit: 'chairs',
+        say: 'Build the bar model for 91 chairs in 7 equal rows.',
+        how: ['All 91 chairs are the whole bar.', 'There are 7 equal rows.', 'How many chairs fill one row?'],
+        why: { q: 'Why is 91 not prime?', o: ['7 × 13 is 91, so it has more factors', 'It is an odd number', 'It ends in a 1'], a: '7 × 13 is 91, so it has more factors' } } ],
+    done: 'Shalom set *24 chairs* four ways. *13* had one row: prime!'
+  });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
