@@ -19,10 +19,10 @@
 | **Method** | I do (map picture), we do (setting cloze, Who's right on a kite story), you do (find, map, mountain) | Case: clues first (chart, note), the trait only at the end | Workshop: build a reason card, keep only proven reasons, then join action and reason | Teach-back: a worked change (Yoel), then he lays out Netanel's change, builds the steps, writes the theme |
 | **Style / setting** | `story` · a Chanukah drive to Bubby's (the candles are missing) | `case` · a Sunday night chavrusa in the beis medrash; ends open (Zalman does not change) | `workshop` · a Sunday chesed visit: soup for an old neighbor | `teachback` · bar mitzvah leining practice |
 | **Names** | Refael, little Yaakov; Mr. Katz; Shmuel, Nissim, Tuvia | Yehoshua, Zalman, little Hillel; Gavriel, Shaul | Asher, Mr. Gutman; Dani; Gedalya, Yisroel, Shlomo, Yonah; Dov | Netanel, Rabbi Abittan; Yoel; Shimi, Bentzy |
-| **Hook** | `whatswrong`, 3 buttons (the story told fix-first) | `notice`, no buttons (Gavriel saves a seat) | `mystery`, 3 buttons (Dani's extra apple) | `predict`, no buttons (Netanel shuts the chumash); open pay-off |
-| **Learn** | picture: story-map web · cloze: the setting's "when" (parking lot) · Who's right: problem or event (kite) | findall: trait words, not feelings · scene + combine: trait because proof | match: action, motive, setting · Who's right: clue or guess (bike chain) · scene: Dov's clue | sort: theme, event, topic · scene + evidence: how Yoel changes · cloze: Yoel's lesson as a theme |
-| **Try it** | evidence: where the problem starts · storymap (close distractor: an event card) · organizer mountain: the events | organizer compare: does / says · edit: fix a trait word to fit its proof · write: Yehoshua's trait + proof | storymap: the reason card (action, clue, proven motive) · findall: proven reasons · combine: action because reason | timeline: before the help, two lines a night, bar mitzvah and after · organizer chain (3 boxes): problem → change → what he learns · write: the theme |
-| **Real making** | storymap, organizer (mountain) | organizer (compare), combine, write | storymap, combine | timeline, organizer (chain), write |
+| **Hook** | `puzzle`, 3 buttons (which part is the story's first line?) | `notice`, no buttons (Gavriel saves a seat) | `mystery`, 3 buttons (Dani's extra apple) | `predict`, no buttons (Netanel shuts the chumash); open pay-off |
+| **Learn** | picture: story-map web · cloze: the setting's "when" (parking lot) · Who's right: problem or event (kite) | findall: trait words, not feelings · scene + combine: trait because proof | match: action, motive, setting · scene: Dov's clue (worked) · Who's right: clue or guess (bike chain) | sort: theme, event, topic · scene + evidence: how Yoel changes · cloze: Yoel's lesson as a theme |
+| **Try it** | evidence: where the problem starts · storymap (close distractor: an event card) · organizer mountain: the events | organizer compare: does / says · edit: fix a trait word to fit its proof · write: Yehoshua's trait + proof | write: why Asher brings soup (a clue) · storymap: the reason card (what he does, clue, what he wants) · findall: proven reasons | timeline: First, Next, Last · organizer chain (Step 1-3): problem → change → what he learns · write: the theme |
+| **Real making** | storymap, organizer (mountain) | organizer (compare), combine, write | write, storymap | timeline, organizer (chain), write |
 | **Judging** | 1 (Who's right) | none | 1 (Who's right) | none |
 | **New words (Gr 4: at most 3)** | *setting*, *problem*, *solution* | *trait*, *generous*, *impatient* | *motive*, *clue* | *theme*, *topic*, *changes* |
 
@@ -32,12 +32,12 @@ The full text of every screen is in the unit file.
 | | .03 | .04 | .05 | .06 |
 |---|---|---|---|---|
 | style | story | case | workshop | teachback |
-| hook / buttons | whatswrong / 3 | notice / none | mystery / 3 | predict / none |
-| first Try it | evidence | organizer | storymap | timeline |
-| Try it order | evidence storymap organizer | organizer edit write | storymap findall combine | timeline organizer write |
+| hook / buttons | puzzle / 3 | notice / none | mystery / 3 | predict / none |
+| first Try it | evidence | organizer | write | timeline |
+| Try it order | evidence storymap organizer | organizer edit write | write storymap findall | timeline organizer write |
 | tap-the-reason right answer | 2nd, 3rd, 1st | 3rd, 1st, 2nd | 2nd, 1st, 3rd | 3rd, 2nd, 1st |
 
-- Organizers: 4 (was 7): .03 web picture + mountain, .04 compare, .06 chain. Writes: 2 (.04, .06). Who's right in .03 and .05 only, never two in a row. No tiles, hop, order strip or mistake activity. No song or move (Grade 4).
+- Organizers: 4 (was 7): .03 web picture + mountain, .04 compare, .06 chain. Writes: 3 (.04, .05, .06; review round 2 asked for .05's short reason write in place of a second because-join). Who's right in .03 and .05 only, never two in a row. No tiles, hop, order strip or mistake activity. No song or move (Grade 4).
 
 ## Which check question each part teaches
 - **.03** problem, setting (where AND when), solution of The Flat Tire: learn 2 (setting = where and when), learn 3 (problem vs event), Try 1 (where the problem starts), Try 2 (setting, problem, solution on the map; an event is left over), Try 3 (events climb to the fix).
@@ -61,7 +61,14 @@ The full text of every screen is in the unit file.
 - **.06:** the hook pay-off is open, and the theme wording appears only in the write's model, after he writes. The write is sentence:false. Its keys are about the lesson (small parts, split, break, big job, practice, better, slow, steady, keep trying, give up, quit ...); the general words time, hard, each, day and work are gone. "Two lines" is a trap. The timeline cards are relabeled (before the help, two lines a night, bar mitzvah and after), and each event has its own hint. "He stops quitting" became "He keeps going". Try 2 is a 3-box chain ending at what he learns, and Learn 3 is a cloze, so the same chain no longer appears twice.
 - **Still open (kit layout, not lesson data):** on a Chromebook the kit leaves empty space above the cards of the compare chart and the storymap, so their last row or cards sit partly under the Check bar until he scrolls.
 
+## Lesson review round 2 (what changed)
+- **.03:** new hook ("Which part of a story is that?" about its first line: setting, problem or solution; one fair answer). The story map's Solution card is now the fix itself ("They light the menorah on time after all"), the same as the mountain's End; the bag stays the big moment.
+- **.04:** the write's proof key now takes waited for / helped Hillel (or him); "lost" is gone, so "kind because Hillel was lost" gets "Add proof about Yehoshua". The edit is a reading-log line, and its wrong word is "thoughtful" (no longer "patient"). "determined" joins the trait words in learn 1.
+- **.05:** Asher's motive line is now "I want him to eat a hot supper", away from the check question's "not alone". The reason card's boxes are "What Asher does", "Clue: what is wrong for Mr. Gutman" and "Motive: what Asher wants", so clue and motive cannot swap. The extra card is "Mr. Gutman likes soup", which the story never says. The worked example (Dov's gloves) comes before the Who's right. The findall keys only reasons the story states ("old" is out). The because-join is replaced by a short write ("Asher brings soup because ...", sentence:false; guesses and "his Ima told him" get tips). Try it is now write → storymap → findall.
+- **.06:** learn 3's cloze no longer prints "sharing". The timeline cards are First / Next / Last and the chain boxes are Step 1-3, so no box name gives an answer. The chain's extra card is "He stops coming to practice" (believable, false). The write accepts "try again", "easier", "hard work", "never stop", "with help", and opposite lessons are traps ("should quit", "giving up is", "are easy", "not try", "quit if"). The HOW for check question 3 now says "Compare his words at the start and here."
+- **Layout:** .05 and .06 stories are shorter, so .05's How box shows and the .06 timeline's last box is in view on a Chromebook.
+
 ## Tests run
 - Quality gate and kit data check: no failures for READ.LIT.L05.03-.06; every activity well formed.
-- Write tests (my lists plus the reviewer's): 30 answers for .04 and 32 for .06; every fair answer passes and every listed wrong answer gets a fair tip.
+- Write tests (round 2, with every answer the reviewer listed): 27 for .04, 16 for .05, 33 for .06; every fair answer passes and every wrong one gets a fair tip.
 - Played as a made-up boy at 1366×768 and 390×844: all four reach mastered, 0 page errors.
