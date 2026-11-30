@@ -16,30 +16,40 @@ module.exports = async function (pg) {
     [[D({ t: 5 }), /t is the sentence/], [D({ t: 'Run fast.' }), /3 to 12 words/], [D({ t: 'Bubby lets me braid the challah.', cols: 40 }), /cols is a whole number 14-30/],
      [D({ t: 'Bubby lets me braid the challah.', rows: 4 }), /rows is 2 or 3/], [D({ t: 'Bubby lets me braid the challah.', indent: 'yes' }), /indent is true or false/],
      [D({ t: 'We read Mishnayosshebeaachmekomos today.', cols: 16 }), /every word must fit/], [D({ t: 'I can run.', cols: 20 }), /must need a second line/],
-     [D({ t: 'Dovi packed his lunch for the long bus ride.', cols: 16, rows: 3 }), /needs 4 lines/], [D({ t: 'Abcdefgh klmnopq at', cols: 18 }), /3 or more letters/]]
+     [D({ t: 'Dovi packed his lunch for the long bus ride.', cols: 16, rows: 3 }), /needs 4 lines/], [D({ t: 'Abcdefgh klmnopq at', cols: 18 }), /3 or more letters/], [D({ t: 'We sing - at the Shabbos table.', cols: 16 }), /every word has a letter/],
+     [D({ t: 'אבא נתן לי ספר טוב היום', cols: 16 }), /Hebrew/], [D({ t: 'Bubby lets me braid the challah.', cols: 19, q: 'Bubby lets me bake the challah.' }), /same sentence as t/],
+     [D({ t: 'Bubby lets me braid the challah.', cols: 20 }), /only just misses|to the edge/]]
       .forEach(([d, re]) => { const e = OBK.err(d, 'B23'); if (!re.test(e)) out.bad.push('bad data not refused for its reason (want ' + re + '): ' + (e || 'accepted') + ' ' + JSON.stringify(d)); });
-    const G = [D({ t: 'Bubby lets me braid the challah.', cols: 20, say: 'Copy the sentence onto the lines.' }), D({ t: 'Dovi packed his lunch for the long bus ride.', cols: 18, rows: 3 }),
-      D({ t: 'We sing at the Shabbos table.', cols: 16, rows: 2, indent: false })];
+    const G = [D({ t: 'Bubby lets me braid the challah.', cols: 19, say: 'Copy the sentence onto the lines.' }), D({ t: 'Dovi packed his lunch for the long bus ride.', cols: 19, rows: 3 }),
+      D({ t: 'We sing at the Shabbos table.', cols: 16, rows: 2, indent: false }), D({ t: 'The fish swim to the top when Yosef comes in.', cols: 20, rows: 3 })];   /* the last is the real lesson's (WRIT.HAND.L03.01) */
     G.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
     /* the rules: each mistake is found, named and placed */
     { const d = G[0], P = L.plan(d), j = (ops) => { const s = OBK.init(d); s.ops = ops.map(o => Object.assign({}, o)); return { j: OBK.judge(d, s), s }; };
       const k = P.map(o => o.k + (o.i == null ? '' : o.i)).join(' ');
       if (k !== 'in w0 sp w1 sp w2 nl w3 sp w4 sp w5') out.bad.push('the neat way is wrong: ' + k);
       if (!j(P).j.ok) out.bad.push('the neat way was marked wrong');
-      const cases = [[P.slice(1), /Tap Indent first/, 0, 0], [P.filter((o, n) => n !== 2), /Leave a finger space between "Bubby" and "lets"/, 0, 7],
-        [P.slice(0, 3).concat([{ k: 'sp' }], P.slice(3)), /One finger space is enough between "Bubby" and "lets"/, 0, 7],
-        [P.map(o => o.k === 'nl' ? { k: 'sp' } : o), /"braid" will not fit on this line/, 0, 16],
-        [P.slice(0, 4).concat([{ k: 'nl' }, { k: 'w', i: 2 }, { k: 'nl' }, { k: 'w', i: 3 }], P.slice(8)), /"me" fits on this line/, 0, 12],
-        [P.slice(0, 7).concat([{ k: 'in' }], P.slice(7)), /Only the first line gets the indent/, 1, 0], [P.slice(0, 7).concat([{ k: 'sp' }], P.slice(7)), /A new line starts at the edge/, 1, 0]];
+      const cases = [[P.slice(1), /You started at the edge/, 0, 0], [P.filter((o, n) => n !== 2), /squeezed "Bubby" and "lets" together/, 0, 7],
+        [P.slice(0, 3).concat([{ k: 'sp' }], P.slice(3)), /Too big a gap before "lets"/, 0, 7],
+        [P.map(o => o.k === 'nl' ? { k: 'sp' } : o), /"braid" got split/, 0, 16],
+        [P.slice(0, 4).concat([{ k: 'nl' }, { k: 'w', i: 2 }, { k: 'nl' }, { k: 'w', i: 3 }], P.slice(8)), /moved down too soon. "me" still fit/, 0, 12],
+        [P.slice(0, 7).concat([{ k: 'in' }], P.slice(7)), /indent on line 2/, 1, 0], [P.slice(0, 7).concat([{ k: 'sp' }], P.slice(7)), /A new line starts at the edge/, 1, 0],
+        [P.slice(0, 6).concat([{ k: 'sp' }], P.slice(6)), /space at the end of the line/, 0, 15], [[P[0], { k: 'sp' }].concat(P.slice(1)), /The indent is enough/, 0, 2],
+        [[P[0], P[0]].concat(P.slice(1)), /second indent/, 0, 2]];
       cases.forEach(([ops, re, row, x]) => { const { j: v, s } = j(ops); if (v.ok || !re.test(v.msg || '')) out.bad.push('a mistake was not named (want ' + re + '): ' + (v.ok ? 'marked right' : v.msg));
         else if (!s.mark || s.mark.r !== row || s.mark.x !== x) out.bad.push('the ring is in the wrong place for ' + re + ' (got ' + JSON.stringify(s.mark) + ', want row ' + row + ' at ' + x + ')'); });
       const cut = j(P.map(o => o.k === 'nl' ? { k: 'sp' } : o)).s, svg = L.paper(d, cut, cut.ops);
-      if (!/>braid?-<\/text>|>br-<\/text>|>bra-<\/text>/.test(svg)) out.bad.push('a word that did not fit is not drawn cut at the edge (chal- / lah)');
+      if (!/>br-<\/text>/.test(svg) || !/>aid<\/text>/.test(svg)) out.bad.push('a word that did not fit is not drawn cut at the edge (chal- / lah)');
+      G.forEach(g => { const W = g.t.split(' '), C = g.cols, ops = []; if (g.indent !== false) ops.push({ k: 'in' }); W.forEach((w, n) => { if (n) ops.push({ k: 'sp' }); ops.push({ k: 'w', i: n }); });   /* he never taps New line: every word must still be drawn inside the paper */
+        const lay = OBK.types.lines.paper(g, OBK.init(g), ops), vb = +(/viewBox="0 0 (\d+)/.exec(lay) || [])[1], xs = [...lay.matchAll(/<text x="([\d.]+)"[^>]*textLength="([\d.]+)"/g)].map(m => +m[1] + +m[2]);
+        if (!xs.length || xs.length < W.length || xs.some(x => x > vb)) out.bad.push('a word runs off the paper when he never taps New line: "' + g.t + '"'); });
+      { const s5 = OBK.init(d); s5.ops = P.slice(1).map(o => Object.assign({}, o)); OBK.judge(d, s5); OBK.tap(d, s5, 'lbk'); if (s5.ops.length !== 0 || s5.mark) out.bad.push('Back to the ring did not go back to just before the missing indent');
+        const s6 = OBK.init(d); s6.ops = P.map(o => o.k === 'nl' ? { k: 'sp' } : o); OBK.judge(d, s6); OBK.tap(d, s6, 'lbk'); if (s6.ops.length !== 6) out.bad.push('Back to the ring after a split word must keep the indent and "Bubby lets me" and take away the space (kept ' + s6.ops.length + ' steps)'); }
       const s2 = OBK.init(d); OBK.tap(d, s2, 'lw', '1'); if (s2.ops.length) out.bad.push('a word out of order was taken (he copies in order)');
       OBK.tap(d, s2, 'lw', '0'); OBK.tap(d, s2, 'lun'); if (s2.ops.length) out.bad.push('Undo did not take back the last word');
       const s3 = OBK.init(d); s3.ops = P.slice(1).map(o => Object.assign({}, o)); OBK.judge(d, s3); if (OBK.ready(d, s3)) out.bad.push('after a wrong Check, Check must wait until he changes something');
       OBK.tap(d, s3, 'lun'); OBK.tap(d, s3, 'lw', '5'); if (!OBK.ready(d, s3) || s3.mark) out.bad.push('a change after a wrong Check must clear the ring and turn Check back on');
-      const s4 = OBK.init(G[2]); s4.ops = [{ k: 'in' }].concat(L.plan(G[2])); if (!/needs no indent/.test(OBK.judge(G[2], s4).msg || '')) out.bad.push('an indent where none is wanted was not named'); }
+      const s4 = OBK.init(G[2]); s4.ops = [{ k: 'in' }].concat(L.plan(G[2])); if (!/starts at the edge/.test(OBK.judge(G[2], s4).msg || '')) out.bad.push('an indent where none is wanted was not named');
+      const s7 = OBK.init(G[2]); s7.ops = [{ k: 'sp' }].concat(L.plan(G[2])); if (!/space first. This one starts at the edge/.test(OBK.judge(G[2], s7).msg || '')) out.bad.push('a space first where no indent is wanted was not named'); }
     /* in the real player, at this screen size */
     const hiddenUnder = (els) => { const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight);
       const ft = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
@@ -66,6 +76,10 @@ module.exports = async function (pg) {
               const under = hiddenUnder(ctl); if (under.length) { err = 'a control is under the Check bar at ' + innerWidth + ' px (' + under[0].outerHTML.slice(0, 70) + ')'; break; }
               const paper = app.querySelector('.cka-ln-svg'); if (!paper || paper.getBoundingClientRect().width < Math.min(300, innerWidth - 110)) { err = 'the writing paper is missing or too small at ' + innerWidth + ' px'; break; }
               if (hiddenUnder([paper]).length && innerWidth > 600) { err = 'the writing paper runs under the Check bar at ' + innerWidth + ' px'; break; }
+              { const tools = app.querySelector('.cka-ln-tools'), words = app.querySelector('.cka-ln-words'), ft = (app.querySelector('.ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;   /* the paper and every button fit on screen together, with no scrolling between them */
+                const lo = Math.max(tools.getBoundingClientRect().bottom, words.getBoundingClientRect().bottom), hi = paper.getBoundingClientRect().top;
+                if (lo - hi > ft - 8) { err = 'the paper and its buttons do not fit on the screen together at ' + innerWidth + ' px (' + Math.round(lo - hi) + ' px tall, room ' + Math.round(ft) + ')'; break; }
+                const off = [...app.querySelectorAll('.cka-ln-b:disabled')].find(b => getComputedStyle(b).opacity > .6); if (off) { err = 'a switched-off button looks switched on: ' + off.textContent; break; } }
               if (s0.ok || s0.solved) { const tl = app.querySelector('.cka-ln-tell'); if (!tl || !/finger space/.test(tl.textContent) || hiddenUnder([tl]).length) { err = 'done, but the line under the paper does not say what made it neat (or is hidden)'; break; } } }
             /* in "do": one wrong Check (no indent: it must ring the spot and say it); in the first lesson a second one (it must show the neat way) */
             const wantWrong = st === 'do' && !s0.over && !s0.ok && wrongs < (i === 0 ? 2 : 1) && d.indent !== false;
@@ -75,11 +89,12 @@ module.exports = async function (pg) {
               const cb = app.querySelector('.ob-foot [data-obk=check]:not([disabled])'); if (!cb) { err = 'no Check after copying every word'; break; } cb.click(); await sleep(15); wrongs++;
               if (s0.misses <= before) { err = 'a wrong Check was not counted'; break; }
               if (s0.solved) { out.did.solved = 1; if (s0.ops.map(o => o.k).join() !== L.plan(d).map(o => o.k).join()) { err = 'after two wrong Checks the paper does not show the neat way'; break; } }
-              else { if (!/Tap Indent first/.test(s0.msg || '')) { err = 'the slip reason does not name the missing indent (got "' + s0.msg + '")'; break; }
-                const strip = [...app.querySelectorAll('.ob-now, .obk-msg')].find(x => (x.textContent || '').indexOf('Indent first') >= 0);
+              else { if (!/You started at the edge/.test(s0.msg || '')) { err = 'the slip reason does not name the missing indent (got "' + s0.msg + '")'; break; }
+                const strip = [...app.querySelectorAll('.ob-now, .obk-msg')].find(x => (x.textContent || '').indexOf('started at the edge') >= 0);
                 if (!strip || hiddenUnder([strip]).length) { err = 'the slip reason is not shown where he can see it at ' + innerWidth + ' px'; break; }
                 if (!app.querySelector('.cka-ln-svg circle[stroke="#C62828"]')) { err = 'the problem is not ringed on the paper'; break; }
                 const cbx = app.querySelector('.ob-foot [data-obk=check]'); if (cbx && !cbx.disabled) { err = 'after a wrong Check, Check is still on: a double tap would use up his second try'; break; }
+                const bk = app.querySelector('[data-obk=lbk]'); if (!bk || bk.disabled || hiddenUnder([bk]).length) { err = 'after a wrong Check there is no Back to the ring button he can reach'; break; }
                 out.did.slip = 1; }
               continue; }
             if (st === 'do' && s0.ops.some(o => o.k === 'nl')) out.did.newline = 1;

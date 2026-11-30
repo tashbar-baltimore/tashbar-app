@@ -1851,9 +1851,10 @@
     return '<svg class="ckc-face ckc-still' + (m.sm ? ' ckc-sm' : '') + '" viewBox="-116 -116 232 232" role="img" aria-label="A clock: the short hand ' + (t % 60 ? 'is between ' + ckH(t) + ' and ' + (ckH(t) % 12 + 1) : 'points at the ' + ckH(t)) + ', the long hand points at the ' + (t % 60 ? (t % 60) / 5 : 12) + '">' + T.clock.face(d, { t: t }) + '</svg>'; } catch (e) { return ''; } };
   W.TLCORE.graphModel = function (m) { try { var bad = W.TLCORE.graphErr(m); if (bad) { try { console.warn('graph picture: ' + bad); } catch (e) {} return ''; } css(); return T.graph.view(m, { at: [] }, { still: true }); } catch (e) { return ''; } };
   /* ---------- lines: he copies a sentence onto three-line writing paper (KIT-WISHLIST line 18, kit-2, HoS 2026-11-29) ----------
-     Each word is as wide as its letters (one letter = one space unit); the indent is 2 units, a finger space 1. He taps the next word, Finger space,
-     New line and Indent; the paper shows it as he goes, and a word too long for the room left is drawn cut at the edge, as a boy would split it. */
-  var LN_IND = 2, LN_FS = 46, LN_U = Math.round(LN_FS * .6);
+     Each word takes as many units as it has letters; the indent is 2 units, a finger space 1. He taps the next word, Finger space, New line and
+     Indent; the paper shows it as he goes, and a word too long for the room left is drawn cut at the edge, as a boy would split it. After a wrong
+     Check the problem is ringed, and "Back to the ring" takes him back to just before it. */
+  var LN_IND = 2, LN_FS = 46, LN_U = Math.round(LN_FS * .6);   /* a fixed-width font: every letter is .6 of the font size, so one unit is one letter */
   function lnW(d) { return S(d.t).trim().split(/\s+/); }
   function lnC(d) { return d.cols || 20; }
   function lnR(d) { return d.rows || 3; }
@@ -1862,38 +1863,47 @@
   function lnPlan(d) { var W = lnW(d), C = lnC(d), o = [], x = 0; if (lnInd(d)) { o.push({ k: 'in' }); x = LN_IND; }
     W.forEach(function (w, i) { if (i) { if (x + 1 + w.length <= C) { o.push({ k: 'sp' }); x += 1; } else { o.push({ k: 'nl' }); x = 0; } } o.push({ k: 'w', i: i }); x += w.length; });
     return o; }
-  /* where everything he placed lands: rows of {w, x, i, cut}, finger-space spots, the pen's place */
+  /* where everything he placed lands: rows of {w, x, cut}, finger-space spots, the pen's place. A word with no room is cut at the edge
+     (at least one letter and the hyphen); with no room at all it starts the next line. Nothing is ever drawn past the edge. */
   function lnLay(d, ops) { var W = lnW(d), C = lnC(d), R = [], r;
     var row = function () { r = { it: [], sp: [], x: 0, ind: false }; R.push(r); }; row();
     ops.forEach(function (o) {
       if (o.k === 'in') { r.ind = true; r.x += LN_IND; }
-      else if (o.k === 'sp') { r.sp.push(r.x); r.x += 1; }
+      else if (o.k === 'sp') { if (r.x < C) r.sp.push(r.x); r.x += 1; }
       else if (o.k === 'nl') row();
       else { var w = W[o.i], fit = C - r.x - 1;
-        if (r.x + w.length <= C) { r.it.push({ w: w, x: r.x, i: o.i }); r.x += w.length; }
-        else if (fit >= 2 && w.length - fit >= 1) { r.it.push({ w: w.slice(0, fit) + '-', x: r.x, i: o.i, cut: 1 }); row(); r.it.push({ w: w.slice(fit), x: 0, i: o.i, cut: 2 }); r.x = w.length - fit; }
-        else { r.it.push({ w: w, x: r.x, i: o.i, over: 1 }); r.x += w.length; } } });
+        if (r.x + w.length <= C) { r.it.push({ w: w, x: r.x }); r.x += w.length; }
+        else if (fit >= 1) { r.it.push({ w: w.slice(0, fit) + '-', x: r.x, cut: 1 }); row(); r.it.push({ w: w.slice(fit), x: 0, cut: 2 }); r.x = w.length - fit; }
+        else { row(); r.it.push({ w: w, x: 0 }); r.x = w.length; } } });
     return R; }
   function lnUsed(s) { return s.ops.filter(function (o) { return o.k === 'w'; }).length; }
-  /* the first problem in what he wrote, with where it is: {msg, r, x} (r = row, x = unit) */
-  function lnFault(d, ops) { var W = lnW(d), C = lnC(d), ri = 0, x = 0, gap = 0, start = true, last = -1;
-    for (var n = 0; n < ops.length; n++) { var o = ops[n];
-      if (o.k === 'in') { if (!lnInd(d)) return { msg: 'This one needs no indent. Start at the edge.', r: ri, x: x };
-        if (ri || n) return { msg: 'Only the first line gets the indent.', r: ri, x: x }; x += LN_IND; continue; }
-      if (o.k === 'sp') { if (start) return { msg: (ri ? 'A new line starts at the edge.' : 'An indent is 2 spaces. Tap Indent.') + ' Take away that space.', r: ri, x: x }; gap++; x += 1; continue; }
-      if (o.k === 'nl') { var nx = W[last + 1]; if (nx != null && x + 1 + nx.length <= C) return { msg: '"' + nx + '" fits on this line. Move down only when a word will not fit.', r: ri, x: x };
-        ri++; x = 0; gap = 0; start = true; continue; }
+  /* the first problem: {msg, r, x, back} (r = line, x = unit, back = how many steps to keep for "Back to the ring") */
+  function lnFault(d, ops) { var W = lnW(d), C = lnC(d), ri = 0, x = 0, gap = 0, start = true, last = -1, ind = false, q = function (w) { return '"' + w + '"'; };
+    for (var n = 0; n < ops.length; n++) { var o = ops[n], nx = ops[n + 1];
+      if (o.k === 'in') { if (!lnInd(d)) return { msg: 'You tapped Indent. This one starts at the edge.', r: ri, x: x, back: n };
+        if (ri) return { msg: 'You put an indent on line ' + (ri + 1) + '. Only the first line gets one.', r: ri, x: x, back: n };
+        if (ind || !start) return { msg: 'You put in a second indent. One is enough.', r: ri, x: x, back: n };
+        ind = true; x += LN_IND; continue; }
+      if (o.k === 'sp') {
+        if (start) return { msg: ri ? 'You put a space first. A new line starts at the edge.' : !lnInd(d) ? 'You put a space first. This one starts at the edge.' : ind ? 'You put a space after the indent. The indent is enough.' : 'You used a space. A paragraph starts with Indent.', r: ri, x: x, back: n };
+        if (!nx || nx.k === 'nl') return { msg: 'You left a space at the end of the line. Take it away.', r: ri, x: x, back: n };
+        gap++; x += 1; continue; }
+      if (o.k === 'nl') { var nw = W[last + 1]; if (nw != null && x + 1 + nw.length <= C) return { msg: 'You moved down too soon. ' + q(nw) + ' still fit on that line.', r: ri, x: x, back: n };
+        ri++; x = 0; gap = 0; start = true; ind = false; continue; }
       var w = W[o.i];
-      if (!ri && start && lnInd(d) && !n) return { msg: 'A paragraph starts in a bit. Tap Indent first.', r: 0, x: 0 };
-      if (!start && gap === 0) return { msg: 'Leave a finger space between "' + W[last] + '" and "' + w + '".', r: ri, x: x };
-      if (!start && gap > 1) return { msg: 'One finger space is enough between "' + W[last] + '" and "' + w + '".', r: ri, x: x - gap };
-      if (x + w.length > C) return { msg: '"' + w + '" will not fit on this line. Tap New line, then write the whole word.', r: ri, x: x };
+      if (!ri && start && lnInd(d) && !ind) return { msg: 'You started at the edge. A paragraph starts in a bit.', r: 0, x: 0, back: n };
+      if (!start && gap === 0) return { msg: 'You squeezed ' + q(W[last]) + ' and ' + q(w) + ' together. Leave a finger space.', r: ri, x: x, back: n };
+      if (!start && gap > 1) return { msg: 'Too big a gap before ' + q(w) + '. Use one finger space.', r: ri, x: x - gap, back: n - gap };
+      if (x + w.length > C) return { msg: (C - x - 1 >= 1 ? q(w) + ' got split. ' : q(w) + ' had no room. ') + 'Tap New line, then write it whole.', r: ri, x: x, back: n - gap };
       x += w.length; gap = 0; start = false; last = o.i; }
     return null; }
   T.lines = { check: true,
     err: function (d) { if (typeof d.t !== 'string') return 't is the sentence he copies (a string)';
       var W = lnW(d), C = lnC(d), R = lnR(d);
       if (W.length < 3 || W.length > 12) return 't has 3 to 12 words';
+      if (/[\u0590-\u05FF]/.test(d.t)) return 'lines copies English (left to right); Hebrew needs its own kind';
+      if (W.some(function (w) { return !/[A-Za-z0-9]/.test(w); })) return 'every word has a letter (a mark like - or , goes with its word)';
+      if (d.q != null && S(d.q).trim() !== S(d.t).trim()) return 'q, when given, is the same sentence as t (he copies what he reads)';
       if (!(num(C) && C >= 14 && C <= 30 && C % 1 === 0)) return 'cols is a whole number 14-30 (letters a line holds)';
       if (R !== 2 && R !== 3) return 'rows is 2 or 3';
       if (d.indent != null && typeof d.indent !== 'boolean') return 'indent is true or false';
@@ -1901,15 +1911,19 @@
       var P = lnPlan(d), rows = 1 + P.filter(function (o) { return o.k === 'nl'; }).length;
       if (rows < 2) return 'the sentence must need a second line (he has to move a word down whole): use more words or fewer cols';
       if (rows > R) return 'the sentence needs ' + rows + ' lines when written neatly; rows is ' + R;
-      var cut = P.some(function (o, i) { return o.k === 'nl' && W[P[i + 1].i].length >= 3; });
-      if (!cut) return 'the word that moves down must have 3 or more letters (so a split word could happen)';
-      return ''; },
+      if (!P.some(function (o, i) { return o.k === 'nl' && W[P[i + 1].i].length >= 3; })) return 'the word that moves down must have 3 or more letters (so a split word could happen)';
+      /* no close calls: each line of the neat way ends with a unit spare, and each word that moves down misses by 2 or more (letter widths he cannot see never decide it) */
+      var x = 0, bad = ''; P.forEach(function (o, i) { if (o.k === 'in') x += LN_IND; else if (o.k === 'sp') x += 1; else if (o.k === 'w') x += W[o.i].length;
+        if ((o.k === 'nl' || i === P.length - 1) && x > C - 1) bad = 'a line of the neat way fills the line to the edge: change cols by one';
+        if (o.k === 'nl') { if (x + 1 + W[P[i + 1].i].length < C + 2) bad = '"' + W[P[i + 1].i] + '" only just misses the line: change cols by one'; x = 0; } });
+      return bad; },
     init: function () { return { ops: [] }; },
     plan: lnPlan,
     say: function () { return 'Copy the sentence onto the lines.'; },
     how: function (d) { return (lnInd(d) ? 'Start with an indent. ' : '') + 'Leave one finger space between words. If a word will not fit, tap New line first.'; },
     label: function (d) { return 'Lines: ' + d.t; },
-    /* the paper: drawn with the shared writing-paper picture (TLCORE.paperSvg), plus the edge of the line, finger-space dots, the pen, the problem ring */
+    /* the paper (three writing lines a row: blue top, dashed middle, red line letters sit on), the edge, finger-space dots, the indent arrow,
+       the pen, the ring. Each word is in a fixed-width font that fills its boxes exactly, so every finger space looks the same. */
     paper: function (d, s, ops) { var C = lnC(d), R = lnLay(d, ops), n = Math.max(lnR(d), R.length), U = LN_U, F = LN_FS, RH = Math.round(F * 1.9), P0 = 20, X0 = P0 + 18, wid = X0 + C * U + 26, top = Math.round(F * 1.05),
         base = function (i) { return P0 + top + i * RH; }, X = function (u) { return X0 + u * U; }, hgt = base(n - 1) + Math.round(F * .55) + P0;
       var g = '<rect x="6" y="6" width="' + (wid - 2) + '" height="' + (hgt - 2) + '" rx="10" fill="#1F2A44" opacity=".08"/><rect x="2" y="2" width="' + (wid - 4) + '" height="' + (hgt - 4) + '" rx="10" fill="#FFFDF7" stroke="#C9BFA6" stroke-width="3"/>';
@@ -1917,39 +1931,41 @@
       g += '<path d="M' + X(C) + ' 10V' + (hgt - 10) + '" stroke="#D9534F" stroke-width="3" stroke-dasharray="7 7" opacity=".5"/>';
       R.forEach(function (r, i) { var b = base(i);
         if (r.ind) g += '<path d="M' + (X(0) + 3) + ' ' + (b - 12) + 'h' + (LN_IND * U - 14) + '" stroke="#0E7C86" stroke-width="4" stroke-linecap="round" marker-end="url(#ln-ar)"/>';
-        r.sp.forEach(function (sx) { g += '<circle cx="' + X(sx + .5) + '" cy="' + (b - 9) + '" r="4.5" fill="#0E7C86" opacity=".6"/>'; });
-        r.it.forEach(function (t) { if (t.cut || t.over) g += '<rect x="' + (X(t.x) - 4) + '" y="' + (b - F * .8) + '" width="' + (t.w.length * U + 8) + '" height="' + (F * 1.05) + '" rx="7" fill="#D9534F" opacity=".14"/>';
-          g += '<text x="' + X(t.x + t.w.length / 2) + '" y="' + b + '" text-anchor="middle" font-size="' + Math.round(F * .92) + '" font-weight="700" fill="#1F2A44" font-family="Nunito,\'Arial Rounded MT Bold\',Arial,sans-serif">' + E(t.w) + '</text>'; }); });
-      if (!s.ok && !s.solved && lnUsed(s) < lnW(d).length) { var L = R[R.length - 1]; g += '<path class="cka-ln-pen" d="M' + (X(L.x) + 3) + ' ' + (base(R.length - 1) - F * .82) + 'v' + (F * .9) + '" stroke="#E8590C" stroke-width="4" stroke-linecap="round"/>'; }
-      if (s.mark) g += '<circle cx="' + X(s.mark.x + .5) + '" cy="' + (base(s.mark.r) - F * .32) + '" r="' + (F * .6) + '" fill="none" stroke="#C62828" stroke-width="4" stroke-dasharray="9 6"/>';
+        r.sp.forEach(function (sx) { g += '<circle class="cka-ln-dot" cx="' + X(sx + .5) + '" cy="' + (b - 9) + '" r="6" fill="#0E7C86" opacity=".6"/>'; });
+        r.it.forEach(function (t) { g += '<text x="' + X(t.x) + '" y="' + b + '" textLength="' + (t.w.length * U) + '" lengthAdjust="spacingAndGlyphs" font-size="' + F + '" font-weight="700" fill="#1F2A44" font-family="ui-monospace,\'Cascadia Mono\',\'DejaVu Sans Mono\',Menlo,Consolas,\'Liberation Mono\',monospace">' + E(t.w) + '</text>'; }); });
+      if (!s.ok && !s.solved && lnUsed(s) < lnW(d).length) { var L = R[R.length - 1]; g += '<path class="cka-ln-pen" d="M' + (X(Math.min(L.x, C)) + 3) + ' ' + (base(R.length - 1) - F * .82) + 'v' + (F * .9) + '" stroke="#E8590C" stroke-width="4" stroke-linecap="round"/>'; }
+      if (s.mark) g += '<circle cx="' + X(Math.min(s.mark.x, C - 1) + .5) + '" cy="' + (base(s.mark.r) - F * .32) + '" r="' + (F * .6) + '" fill="none" stroke="#C62828" stroke-width="4" stroke-dasharray="9 6"/>';
       return '<svg class="cka-ln-svg" viewBox="0 0 ' + wid + ' ' + hgt + '" role="img" aria-label="' + E('Writing paper: ' + R.map(function (r) { return (r.ind ? '(indent) ' : '') + r.it.map(function (t) { return t.w; }).join(' '); }).join(' / ')) + '">' +
         '<defs><marker id="ln-ar" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0E7C86"/></marker></defs>' + g + '</svg>'; },
     view: function (d, s) { var Wd = lnW(d), used = lnUsed(s), done = s.ok || s.solved || s.over, full = used >= Wd.length, R = lnLay(d, s.ops);
       var btn = function (a, txt, off, extra) { return '<button type="button" class="obk-tile cka-ln-b' + (extra || '') + '" data-obk="' + a + '"' + (off ? ' disabled' : '') + '>' + txt + '</button>'; };
       var h = '<div class="cka-ln"><div class="cka-ln-p">' + T.lines.paper(d, s, s.ops) + '</div>';
       if (s.ok || s.solved) h += '<p class="cka-ln-tell ok" aria-live="polite">' + (s.solved && !s.ok ? 'This is the neat way. ' : '') + (lnInd(d) ? 'Indent, ' : '') + 'one finger space, whole words.</p>';
-      h += '<div class="cka-ln-words" aria-label="the next words to copy">' + Wd.map(function (w, i) { if (i < used || i > used + 2) return ''; return '<button type="button" class="obk-tile cka-ln-w' + (i > used ? ' soon' : '') + '" data-obk="lw" data-k="' + i + '"' + (i !== used || done ? ' disabled' : '') + (i === used ? ' aria-label="next word: ' + E(w) + '"' : '') + '>' + E(w) + '</button>'; }).join('') + '</div>';   /* the next word, and the two after it (so he can see what is coming); copied words are on the paper */
-      h += '<div class="cka-ln-tools">' + (lnInd(d) ? btn('lin', 'Indent', done || full) : '') + btn('lsp', 'Finger space', done || full) + btn('lnl', 'New line', done || full || R.length >= lnR(d)) + btn('lun', 'Undo', done || !s.ops.length, ' back') + '</div></div>';
-      return h; },
+      h += '<div class="cka-ln-tools">' + (s.mark && !done ? btn('lbk', 'Back to the ring', false, ' ring') : '') + (lnInd(d) ? btn('lin', 'Indent', done || full) : '') + btn('lsp', 'Finger space', done || full) + btn('lnl', 'New line', done || full || R.length >= lnR(d)) + btn('lun', 'Undo', done || !s.ops.length, ' back') + '</div>';
+      h += '<div class="cka-ln-words" aria-label="the next words to copy">' + Wd.map(function (w, i) { if (i < used || i > used + 2) return ''; return '<button type="button" class="obk-tile cka-ln-w' + (i > used ? ' soon' : '') + '" data-obk="lw" data-k="' + i + '"' + (i !== used || done ? ' disabled' : '') + (i === used ? ' aria-label="next word: ' + E(w) + '"' : '') + '>' + E(w) + '</button>'; }).join('') + '</div>';   /* the next word, and the two after it; copied words are on the paper */
+      return h + '</div>'; },
     tap: function (d, s, a, k) { if (s.ok || s.solved) return; var Wd = lnW(d), used = lnUsed(s);
-      if (a === 'lun') { if (s.ops.length) s.ops.pop(); }
+      if (a === 'lbk') { if (s.back == null) return; s.ops = s.ops.slice(0, s.back); }
+      else if (a === 'lun') { if (!s.ops.length) return; s.ops.pop(); }
       else if (used >= Wd.length) return;
       else if (a === 'lw') { if (+k !== used) return; s.ops.push({ k: 'w', i: used }); }
       else if (a === 'lsp') s.ops.push({ k: 'sp' });
       else if (a === 'lin') s.ops.push({ k: 'in' });
       else if (a === 'lnl') { if (lnLay(d, s.ops).length >= lnR(d)) return; s.ops.push({ k: 'nl' }); }
       else return;
-      s.mark = null; s.bad = false; },
+      s.mark = null; s.back = null; s.bad = false; },
     ready: function (d, s) { return lnUsed(s) === lnW(d).length && !s.bad; },   /* after a wrong Check, Check waits until he changes something */
-    judge: function (d, s) { var f = lnFault(d, s.ops); if (!f) { s.mark = null; return { ok: true }; } s.mark = { r: f.r, x: f.x }; s.bad = true; return { ok: false, msg: f.msg }; },
-    solve: function (d, s) { s.ops = lnPlan(d); s.mark = null; s.bad = false; }
+    judge: function (d, s) { var f = lnFault(d, s.ops); if (!f) { s.mark = null; s.back = null; return { ok: true }; } s.mark = { r: f.r, x: f.x }; s.back = f.back; s.bad = true; return { ok: false, msg: f.msg }; },
+    solve: function (d, s) { s.ops = lnPlan(d); s.mark = null; s.back = null; s.bad = false; }
   };
-  CSS += '.cka-ln{width:100%;max-width:680px;margin:0 auto;display:grid;gap:10px;justify-items:center}' +
-    '.cka-ln-p{width:100%}.cka-ln-svg{display:block;width:100%;height:auto;max-height:23vh;margin:0 auto}' +
-    '.cka-ln-words,.cka-ln-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}' +
-    '.cka-ln .cka-ln-w{font-size:20px;padding:0 12px}.cka-ln .cka-ln-w.soon{opacity:.45}.cka-ln-words{min-height:52px}.cka-ln .cka-ln-b{font-size:16px;padding:0 12px}' +
+  CSS += '.cka-ln{width:100%;max-width:680px;margin:0 auto;display:grid;gap:8px;justify-items:center}' +
+    '.cka-ln-p{width:100%}.cka-ln-svg{display:block;width:100%;height:auto;max-height:22vh;margin:0 auto}' +
+    '.cka-ln-words,.cka-ln-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}' +
+    '.cka-ln .cka-ln-w{font-size:20px;padding:0 12px}.cka-ln .cka-ln-w.soon{opacity:.45}.cka-ln-words{min-height:48px}' +
+    '.cka-ln .cka-ln-b{font-size:16px;padding:0 10px;height:46px;min-height:46px}.cka-ln .cka-ln-b:disabled{opacity:.4}.cka-ln .cka-ln-b.ring{border-color:#C62828;color:#C62828}' +
     '.cka-ln-tell{margin:0;font-weight:800;font-size:18px;color:#1F2A44;text-align:center}.cka-ln-tell.ok{color:#1E7A46}' +
-    '@media (min-width:900px){.cka-ln{grid-template-columns:minmax(0,1fr) auto;align-items:center;max-width:none}.cka-ln-p{grid-column:1;grid-row:1}.cka-ln-tools{grid-column:2;grid-row:1;flex-direction:column;flex-wrap:nowrap}.cka-ln-tell,.cka-ln-words{grid-column:1 / span 2}.cka-ln-svg{max-height:30vh}.cka-ln .cka-ln-b{height:48px;min-height:48px}}' +
+    '@media (max-width:899px){.cka-ln .cka-ln-b{font-size:15px;padding:0 8px}}' +
+    '@media (min-width:900px){.cka-ln{grid-template-columns:minmax(0,1fr) auto;align-items:center;max-width:none}.cka-ln-p{grid-column:1;grid-row:1}.cka-ln-tools{grid-column:2;grid-row:1;flex-direction:column;flex-wrap:nowrap}.cka-ln-tell,.cka-ln-words{grid-column:1 / span 2}.cka-ln-svg{max-height:30vh}.cka-ln .cka-ln-b{height:48px;min-height:48px;font-size:16px}}' +
     '@media (prefers-reduced-motion:no-preference){.cka-ln-pen{animation:cka-ln-blink 1s steps(1) infinite}}@keyframes cka-ln-blink{50%{opacity:0}}';
   /* ---------- edit: he finds the mistakes in a real sentence and fixes each one (KIT-WISHLIST line 8, kit-2, HoS 2026-11-29) ---------- */
   /* {type:'edit', t:'Yesterday Avi bringed his siddur.', fix:[{at:'bringed', to:'brought', o:['brang'], why:'Bring changes: brought.', hint:'Say: Yesterday I...'}]}
