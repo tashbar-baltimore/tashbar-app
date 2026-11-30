@@ -55,7 +55,7 @@ Inside a lesson:
 - `judge`: judging screens ("Who's right?" plus mistake activities with `mis:true`) are at most 1.
 - `kinds2`: no Try it kind twice.
 - `sortmatch`: sort and match together are at most 1 screen.
-- `make`: at least 2 making screens (blocks, count, hop, tenframe, tiles, trace, combine, dictation, map, order, organizer, parts, storymap, timeline, label, graph, fbar, write, area, sequence, clock, coins, polygon, numberline, ruler, partition, or new kit kinds).
+- `make`: at least 2 making screens (blocks, count, hop, tenframe, tiles, trace, combine, dictation, map, order, organizer, parts, storymap, timeline, label, graph, fbar, write, area, sequence, clock, coins, polygon, numberline, ruler, partition, protractor, or new kit kinds).
 - `visual`: at least one learn card with a picture model or a model he works with.
 
 Across the unit (its Round 2 lessons in lesson order):
