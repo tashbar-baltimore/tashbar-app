@@ -129,7 +129,7 @@
         why: { q: 'Why small before old?', o: ['Size comes before age', 'It is shorter', 'It is an opinion'], a: 'Size comes before age' } }],
     done: 'A big old red truck! Opinion, size, age, color, then *material* last.' });
   NL('LANG.USE.L05.02', {
-    hook: { kind: 'guess', pic: '🎯', t: 'The ice cream truck is leaving!', q: 'Which word shows how Chaim ran to it?', o: ['went', 'dashed', 'walked'],
+    hook: { kind: 'guess', pic: '🎯', t: 'The ice cream truck is leaving!', q: 'Which word shows how Chaim got to it?', o: ['went', 'dashed', 'walked'],
       pay: '*Dashed*! One *precise* word shows exactly *how*.' },
     learn: [
       { t: '*Said* is plain. *Whispered* shows *how*.', act: { type: 'match', pairs: [['said loudly', 'shouted'], ['said softly', 'whispered'], ['went quietly', 'tiptoed'], ['said as a question', 'asked']],
@@ -146,7 +146,12 @@
         why: { q: 'Why raced?', o: ['It shows he was in a hurry', 'It starts with r', 'It is longer than went'], a: 'It shows he was in a hurry' } },
       { type: 'cloze', t: 'The tired baby ___ and closed his eyes.', o: ['yawned', 'cheered', 'raced'], a: 'yawned', say: 'Pick the word that fits the *moment*.', how: 'He is *tired*. What do tired babies do?',
         why: { q: 'Why yawned?', o: ['Tired babies yawn', 'It is loud', 'It is the longest'], a: 'Tired babies yawn' } },
-      { type: 'match', pairs: [['ate fast', 'gobbled'], ['looked a long time', 'stared'], ['walked slowly', 'strolled']], say: 'Match each plain phrase to one *precise* verb.', how: 'One word that shows *exactly* how.' }],
+      { type: 'edit', mode: 'weak', t: 'Late for the bus, Chaim went down the block. Starving at lunch, he ate his sandwich. “Watch out!” he said to Yossi.',
+        hear: 'Late for the bus, Chaim went down the block. Starving at lunch, he ate his sandwich. Watch out! he said to Yossi.',
+        fix: [{ at: 'went', to: 'raced', ok: ['dashed', 'hurried'], o: ['strolled', 'moved'], why: 'Late? Now the verb shows his hurry.', hint: 'The bus will not wait. How does he move?' },
+          { at: 'ate', to: 'gobbled', ok: ['devoured'], o: ['nibbled', 'had'], why: 'Starving? Now the verb shows how he ate.', hint: 'He is starving. How does he eat?' },
+          { at: 'said', to: 'shouted', ok: ['yelled'], o: ['whispered', 'told'], why: 'A warning is loud. Now we hear it.', hint: 'A warning must be loud.' }],
+        say: 'Find three *plain* verbs. Swap in *precise* ones.', how: 'Find a verb that tells very little. Pick one that fits the moment.' }],
     done: 'Chaim *dashed*! Pick the *precise* word that is right for the moment.' });
   NL('LANG.USE.L05.03', {
     hook: { kind: 'predict', pic: '❗', t: 'Shimon opened the old box... and found...', q: 'What do the dots make you do?', o: ['wait for a surprise', 'stop reading', 'count the dots'],
