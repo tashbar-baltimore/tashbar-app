@@ -14,6 +14,7 @@ Where I am (owner since 2026-11-30 takeover: https://claude.ai/code/session_01L6
 - [x] Batch 1 live (#909). Batch 2: 3 review rounds, fixes in, PR #919 (from claude/work-G3-WRIT.PARA-2)
 - [x] Batch 3 (.10-.13) built on claude/work-G3-WRIT.PARA-3: gate 0, kit err 0, word limits 0 (every line), untaught 0, write keys tested (50 answers), all 4 mastered at 1366x768 and 390x844 with 0 page errors, screens looked at. New art: wpara3-classroom-wide, wpara3-menorah-wide (crops + catalog rows).
 - [x] Batch 3 reworked to master prompt 4.4, 3 review rounds, PR #944 (batches 1-2 live: #909, #919)
-- [ ] Batch 4 (.14-.17) on claude/work-G3-WRIT.PARA-4, built to 4.4 (big moment, slotcap, panel)
+- [x] Batch 4 (.14-.17) built on claude/work-G3-WRIT.PARA-4 to 4.4: gate 0 (big moment, slotcap, panel), kit err 0, words 0, untaught 0, write keys tested (45 answers), all 4 mastered at 1366x768 and 390x844 with 0 page errors, screens looked at, check HOW boxes shown on screen. New art: wpara3-honeycomb-dipper (crop + catalog row).
+- [ ] Batch 4 review rounds, then PR (the last batch of the unit)
 
 Kit partition PR #798: now looked after by another session (kit-3 / main merges); seat kit-4 taken over by another session.

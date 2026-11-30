@@ -31,10 +31,10 @@ Takeover by https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE. Batch 1 (.0
 | .11 | case | riddle (-) | `old-shul-interior-wooden-benches` until ORDER -5 arrives | reason picture (tiles), evidence, Who's right | organizer web, write, sort | - | O |
 | .12 | build | oddone (3) | `seedlings-in-small-pots` until ORDER -6 arrives | organizer chain (so), sort (since vs for example), chant | write (start: "... since"), edit, tiles | - | O |
 | .13 | workshop | whatswrong (-) (the unit’s only one) | `wpara3-menorah-wide` (crop of `chanukah-menorah-candles-lit`) | two-ways picture (tiles), cloze, Who's right (new words) | order, dictation, write | W | - |
-| .14 | mission | riddle (-) | `honey-jars-and-honeycomb` | label (bees photo), Who's right | dictation, write, organizer compare | - | O |
-| .15 | discover | compare (2) | ORDER -7 (pushka) | combine, sort | write, tiles, edit | - | - |
-| .16 | teachback | predict (-) | ORDER -8 (Shabbos timer) | evidence, cloze | organizer compare, write, order | - | O |
-| .17 | mission | **notice** (-) | `w48-formal-voice` (a careful letter for a grown-up) | sort, dictation | edit mis:true, storymap, write | W | - |
+| .14 | mission | riddle (-) | `wpara3-honeycomb-dipper` (crop of `honey-jars-and-honeycomb`, no jar labels) | definition/detail picture, edit (a definition that repeats the word) | **label** on the honey table (big moment), write (define honeycomb), dictation | - | - |
+| .15 | discover | wouldyou (2) | `core-math-alg0501-today` until ORDER -7 arrives | linking-word picture, sort (adds more / a surprise) | **edit** of Zalman's pushka page (big moment), write (two linked facts), dictation | - | - |
+| .16 | teachback | predict (-) | `blue-front-door-yellow-house` until ORDER -8 arrives | ending chain picture, Who's right | write (Daniel's ending), **edit** weak of Daniel's vague ending (big moment), organizer compare | - | O |
+| .17 | mission | **notice** (-) | `w48-formal-voice` | reader chart picture, sort (grown-up / friend) | **edit** mis:true of Yisrael's draft, 3 fixes (big moment), storymap, write | W | - |
 
 Checked on this table: write last 4/16 (1 per batch); organizer acts 8/16 (2 per batch); first Try it never the same kind twice in a row (tiles, label, dictation, evidence, edit, tiles, timeline, proof, evidence, organizer, edit, order, dictation, write, organizer, edit); 16 different Try it orders; guess buttons never two in a row (.03, .06, .08, .12, .15); hook kinds never two in a row, none more than 3 times (notice .05 .17; puzzle .04 .10; riddle .11 .14; predict .08 .16; compare .06 .15; wouldyou .03); Who's right in 5, never adjacent; mis:true in 2; order strips 2 (.13, .16) plus the .08 picture sequence; tiles at most once a lesson; sort + match at most once a lesson; 2+ real making screens in every lesson (write counts here: a WRIT. unit).
 
