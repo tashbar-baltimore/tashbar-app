@@ -97,7 +97,8 @@ module.exports = async function (pg, shots) {
     [{ type: 'area' }, { type: 'area', w: 1, h: 1 }, { type: 'area', w: 6, h: 6 }, { type: 'area', shape: ['xx', 'x'] }, { type: 'area', shape: ['xo', 'xx'] }, { type: 'area', shape: ['xx', 'x.'], w: 2, h: 2 },
      { type: 'area', w: 3, h: 2, ask: 'guess' }, { type: 'area', shape: ['xx', 'x.'], ask: 'multiply' }, { type: 'area', w: 3, h: 2, o: ['6', '5'], a: '7' }, { type: 'area', w: 3, h: 2, o: ['6', '6'], a: '6' },
      { type: 'area', shape: ['xx', 'x.'], sides: true }, { type: 'area', shape: ['x.', '.x'] }, { type: 'area', shape: ['xxx', '...'] }, { type: 'area', w: 7, h: 2 },
-     { type: 'area', w: 3, h: 2, unit_side: 'a very long side unit' }, { type: 'area', w: 3, h: 2, ask: 'none', o: ['6', '5'], a: '6' }, { type: 'area', w: 3, h: 2, a: '6' }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
+     { type: 'area', w: 3, h: 2, unit_side: 'a very long side unit' }, { type: 'area', w: 3, h: 2, ask: 'none', o: ['6', '5'], a: '6' }, { type: 'area', w: 3, h: 2, a: '6' },
+     { type: 'area', w: 3, h: 2, askq: 'Which fact shows the rows of chairs that Shalom set up for the kiddush?' }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
     { const a = { type: 'area', w: 4, h: 3, unit: 'square feet' }, u = OBK.init(a); if (u.order.indexOf('12') < 0 || u.order.indexOf('7') < 0) out.bad.push('area: the choices must hold the area (12) and the add-the-sides mistake (7)');
       OBK.tap(a, u, 'sq', 999); if (Object.keys(u.on).length) out.bad.push('area: a square outside the shape could be covered');
       OBK.tap(a, u, 'sq', 0); OBK.tap(a, u, 'sq', 0); if (u.on[0]) out.bad.push('area: tapping a mat again did not lift it');
@@ -187,6 +188,7 @@ module.exports = async function (pg, shots) {
       { const f4 = OBK.init(kite); f4.text = 'Shimon got his kite back from his brother.'; for (let i = 0; i < 4; i++) W.judge(kite, f4); f4.over = true;
         const v = W.view(kite, f4, {}); if (/Another good way/.test(v) || /cka-out lit[^>]*>[^<]*<b class="cka-wrt">Your/.test(v)) out.bad.push('write: after a 4th miss his words must not look right (no green box, no "Another good way")'); }
       ['kite stuck tree brother got it down the a', 'kite stuck they got it down a a'].forEach(t => { if (judge(kite, t).ok) out.bad.push('write: a word list padded with small words was offered the finish: "' + t + '"'); });
+      ["Shimon's kite got stuck in a tree, and his brother helped him get it. It flew again."].forEach(t => { const r = judge(kite, t); if (!r.ok) out.bad.push('write: a word repeated across a full stop ("it. It") is not an extra word, but this fair answer was refused: "' + t + '" (' + r.msg + ')'); });
       { const c = OBK.init(kite); c.text = 'Shimon got his kite back from his brother.'; W.judge(kite, c); W.judge(kite, c); c.text = kite.model; const r1 = W.judge(kite, c), r2 = W.judge(kite, c);
         if (r2.ok === false || !c.selfOk || c.misses !== 3) out.bad.push('write: a word-for-word copy, twice, must never fail him: he may finish, and it counts one try');
         const nc = OBK.init(kite); nc.text = 'Shimon got his kite back from his brother.'; W.judge(kite, nc); W.judge(kite, nc); nc.text = "Shimon's kite got stuck in a tree, and Yehuda helped get it down."; const n1 = W.judge(kite, nc);
