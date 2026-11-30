@@ -63,3 +63,23 @@ Scores as passed on by the coordinator: every answer key right; .15 scored 2 on 
 Every answer key right. Fixed after round 3: .15 timeline "why" asks about "slowly, slowly, sinks the sun" (the night part is not quiet); .15 combine (it wrote a new "but" sentence: wrong tool) is now an edit of the first part's line-end marks (glows. → glows, and alone, → alone.); .15 learn 2 shows sing-song in capitals beside the meaning reading (check Q3 uses capitals), with a dictation of lines 1-2 in meaning scoops; .15 voice reads the first part, so the "pause at a line end with no period" tip fits; .13 learn dictation is the letter's own sentence in 3 whole scoops (no broken "I walked back / up the stairs"); .11 organizer has the "Please clear your desks." row (down and stop: he is telling) and the voice text is word for word ("whispered Dovid Lerner", "said the rebbe"); .12 cast card comes before the voice screen; long sentences split (.11, .13 storymaps, .15 timeline, .12 Who's right); .13 opens on the passage's own picture.
 Bored-boy fixes: the "copied two lines ... tap each wrong mark" edit now only in .11 (.13 has a findall of lines that rise; .15's edit is about line-end marks, in its own words); help-box lines in .11, .13 and .14 rewritten with their own examples; joke "why" choices replaced by tempting near-misses; silly extras replaced (the schoolyard, scared and whispering, real near-miss scoops); pay-off lines no longer all "*X and Y!*"; .14/.15 hook captions differ (Sheba at the zoo; a hawk on the lookout).
 What stays at 3, and why: thinking and correct-and-clear (the fixed check questions in src/CoreDataC45H1.html are label choices; the lessons teach what they ask); visuals (real photos and the kit's own models, no drawn models for voice); simple (on a phone the work sits under the reading panel and scrolls); .12 two checks in a row start with "Calm and slow" (shared check file, not this unit's).
+
+## Batch 3 (.16-.20): review round 1 and the bored-boy test
+| Point | .16 | .17 | .18 | .19 | .20 |
+|---|---|---|---|---|---|
+| Goal | 4 | 4 | 4 | 4 | 4 |
+| Method | 3 | 4 | 4 | 4 | 3 |
+| Progression | 4 | 4 | 4 | 4 | 3 |
+| Thinking | 3 | 3 | 4 | 4 | 3 |
+| Mistakes | 3 | 3 | 4 | 5 | 2 → fixed |
+| Age | 4 | 4 | 4 | 4 | 3 |
+| Taught | 4 | 4 | 4 | 5 | 4 |
+| Correct | 3 | 4 | 4 | 2 → fixed | 2 → fixed |
+| Warm | 5 | 5 | 5 | 5 | 5 |
+| Variety | 3 | 4 | 4 | 5 | 3 |
+| Visuals | 4 | 4 | 3 | 4 | 4 |
+| Fun | 3 | 4 | 4 | 4 | 4 |
+Every answer key right. Must-fixes done: .20 timeline cards First / Second / Now (example "First, wash. Now, dry."); .20 check help for the question points to its first word ("Is"); .20 combine gone (its long sentence now sits, split, in the timeline panel); .19 voice quotes the poem exactly ("WHOOSH!" ... "It banged against the sukkah door."); .16 learn match replaced by a Who's right on stress (Avrumi: "NEVER cross moving water"); .20 now has a mistake activity (edit: Yitzy left out the commas after First and Second) and its Try it is timeline → edit → voice.
+Should and bored-boy fixes: every why list in .16-.20 has believable wrong choices, every leftover card a real near-miss (.17 "That's not fair!" he shouted; .19 Abba fixed the schach; .19 dictation "as slowly as it came," / "it stayed."); storymap and timeline cards shuffled, timeline questions no longer give the order away; every Try it panel holds the passage (8+ words); .16 is dictation (rule two in scoops, train or truck) → voice → combine (calm news, then "but"), the web is gone; .17 dictation is a new pair with 4 tiles (face hot / hands cold, and the swapped pair), the organizer how names "happy and proud", "quiet and tense" and "calm and curious", and the voice reads the calm, curious part after checkmate; .17, .19, .20 learn 2 now has a tap (tap where to stop; tap the lines that run on; a dictation of the first step); .18 case file comes first with the "packed" why, the timeline has six, seven, eight and now with the "Oh. Oh, no." why, its Who's right is about a pause with new readers (Eli, Moshe); .19 "Shimmy and I held the walls tight."; .20 hook is a notice (not a Yes/No coin flip, not .19's puzzle); voice pictures differ from the openings (storm cloud, chess pieces, bakery shelves, flag in the wind, steaming kettle); help-box openings, pay-offs and done lines varied; .16 check 1 help now says a safety rule is a warning.
+Kit note: the Try it reading panel does not show line breaks, so the .18 case-file panel separates speakers with " · " (as .12 does).
+Checks after the fixes: quality gate 0 failures; every check answer taught; played as a TEST boy at 1366x768 and 390x844: all mastered, 0 page errors.
