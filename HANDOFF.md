@@ -11,6 +11,7 @@ Where I am (owner since 2026-11-30 takeover: https://claude.ai/code/session_01L6
 - [x] Batch 1 lesson review rounds 2-3 (fresh reviewers; final: every answer right, no score below 3), fixes applied, screens in docs/screens/G3-WRIT.PARA/, PR opened for batch 1
 - [x] Batch 1 is PR #909 (from claude/work-G3-WRIT.PARA-1)
 - [x] Batch 2 (.06-.09) built on claude/work-G3-WRIT.PARA-2: gate 0, kit err 0, word limits 0, untaught 0, write keys tested (47 answers), all 4 mastered at 1366x768 and 390x844 with 0 page errors, screens looked at. New art: wpara3-blossom-wide (crop + catalog row).
-- [ ] Batch 2 review rounds, then PR; batches 3-4 (.10-.13, .14-.17) by the 4.3 table
+- [x] Batch 1 live (#909). Batch 2: 3 review rounds, fixes in, PR #919 (from claude/work-G3-WRIT.PARA-2)
+- [ ] Batch 3 (.10-.13) on claude/work-G3-WRIT.PARA-3 (started 14:50), then batch 4 (.14-.17)
 
 Kit partition PR #798: now looked after by another session (kit-3 / main merges); seat kit-4 taken over by another session.
