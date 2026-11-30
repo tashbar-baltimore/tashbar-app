@@ -968,3 +968,16 @@ Method only; no line names an answer; each line helps alone. The keys are the ex
 1. Plan review (one fresh reviewer, D1 step 3) on this file; fix every required point here first.
 2. Build in batches: **batch 1 .03-.06, batch 2 .07-.10, batch 3 .11-.14** (each 4 lessons; the set rules hold inside each batch and across them, because the order is fixed above).
 3. Lesson review, look as a boy at 1366x768 and 390x844 (check the two photo labels and the long table rows on a phone), bored-boy test, then the pull request with the `QUEUE.md` lines.
+
+## Master prompt 4.4 rework (taken over 2026-11-30 by https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR)
+The 12 lessons were built under 4.3. 4.4 adds a big moment (a Try it of a model or tool kind), at most 2 card-in-a-slot screens per lesson, and a reading panel on every Try it. Nine lessons failed; each got the smallest change that keeps its check questions taught:
+- .05 Try 3 evidence (tap the dragging ride) → combine: join the ride to the big moment with "Soon,".
+- .06 Try 3 order → timeline: Zeidy's errand onto its time jumps (story out of order).
+- .07 Try 2 label: a story line (reading panel).
+- .08 Try 2 write: a story line; Try 3 evidence → edit: Yehuda's ending fixed to use his notes.
+- .09 learn 3 cloze → combine (best first, so ...); Try 2 evidence → edit (Shaul's note: the reader "remembers" the last reason).
+- .10 learn 3 findall → edit ("Somebody" → "The Gazette"); Try 3 tiles → combine ("This shows that").
+- .12 Try 1 cloze → edit (Meir's push for classmates: "come to").
+- .13 learn 2 cloze → a picture of the alike and different words; Try 3 dictation → combine ("Similarly,": two challahs at each table).
+- .14 Try 2 tiles → edit (woven quote: "every", period inside).
+Fresh review of the changed screens: three must-fixes (an arguable second fix in .09, a fair wrong option in .12, a misreading sentence in .13), all fixed.
