@@ -4,7 +4,7 @@
    ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
    - L(id, lesson): this unit's new-shape lessons; they replace the older versions in src/CoreDataW13H2.html (this file loads after it).
    - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions (the check lists in CoreDataW13H2.html).
-   One boy, Elisha Ohayon, researches "Why do leaves change color?" through the unit: Saba's sukkah (.01), the school library (.02),
+   One boy, Elisha Ohayon, researches "Why do leaves change color?" through the unit: a red leaf in the fall (.01), the school library (.02),
    the dining room table on Motzei Shabbos (.03), parents' night at school (.04). The article: texts/W13/W13.LEAF.01.txt.
    Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
 window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
@@ -12,10 +12,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
   function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
 
-  /* ---------- .01 Good Question: discover, Saba's sukkah ---------- */
+  /* ---------- .01 Good Question: discover, a red leaf in the fall ---------- */
   L('WRIT.RES.L04.01', { band: 'B23', style: 'discover', today: 'Ask a question you can research',
-    hook: { kind: 'compare', pic: '🍁',
-      t: 'A red leaf falls in Saba’s sukkah. Elisha asks two questions.',
+    hook: { kind: 'compare', pic: '🍁', m: { type: 'photo', id: 'core-w13-question-today', file: 'core-w13-question-today.webp', w: 1100, h: 619, alt: 'Boys in the fall leaves look at a red leaf' },
+      t: 'In the fall, a red leaf lands on Elisha. He asks two questions.',
       q: 'Which question needs a longer answer?', o: ['Is the leaf red?', 'Why do leaves turn red?'],
       pay: '*Why*! One word answers “Is it red?” *Why* sends you to a book.' },
     learn: [
@@ -56,7 +56,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- .02 Notes, Not Copies: workshop, the school library ---------- */
   L('WRIT.RES.L04.02', { band: 'B23', style: 'workshop', today: 'Take notes in your own words',
-    hook: { kind: 'riddle', pic: '🗒️',
+    hook: { kind: 'riddle', pic: '🗒️', m: { type: 'photo', id: 'core-w13-notes-today', file: 'core-w13-notes-today.webp', w: 1100, h: 619, alt: 'A boy writes short notes while his friend points to a book about leaves' },
       t: 'Elisha’s library card: fall, days shorter, green fades.',
       q: 'Just five words. What did the book say?',
       pay: 'In the fall, the days get shorter. The green fades. Five *key words* kept the *facts*!' },
@@ -87,7 +87,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- .03 Sort My Notes: build, the dining room table on Motzei Shabbos ---------- */
   L('WRIT.RES.L04.03', { band: 'B23', style: 'build', today: 'Sort your notes into groups',
-    hook: { kind: 'oddone', pic: '🗂️',
+    hook: { kind: 'oddone', pic: '🗂️', m: { type: 'photo', id: 'core-w13-sortnotes-today', file: 'core-w13-sortnotes-today.webp', w: 1100, h: 619, alt: 'A boy sorts note cards into piles under a green, a yellow and a red leaf' },
       t: 'Motzei Shabbos, Elisha spreads his leaf notes out.',
       q: 'Which note is the odd one out?', o: ['green fades in fall', 'yellow was hiding', 'Yonatan jumped in leaves'],
       pay: '*Yonatan jumped in leaves*! Fun, but it does not *answer* the question.' },
@@ -121,7 +121,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- .04 Where I Found It: mission, parents' night at school ---------- */
   L('WRIT.RES.L04.04', { band: 'B23', style: 'mission', today: 'Say where you found your facts',
-    hook: { kind: 'mystery', pic: '🏫',
+    hook: { kind: 'mystery', pic: '🏫', m: { type: 'photo', id: 'core-w13-source-today', file: 'core-w13-source-today.webp', w: 1100, h: 619, alt: 'A boy shows his rebbe the book where he found his facts' },
       t: 'Parents’ night: Mr. Weinberg reads Elisha’s report. He asks: Where can I read more?',
       q: 'How can the report tell him?',
       pay: 'With a *source line* at the end! It names the *title* and the *author*.' },
