@@ -1,0 +1,127 @@
+<script>
+/* U_G5_READ_LIT.html: Grade 5 literature, READ.LIT.L06.* (Round 2). Built by claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   L(id, lesson) replaces the older versions in the Core Growth files (this file loads after them). Plan: docs/lesson-redesign/plans/G5-READ.LIT.md.
+   Batch 1: .01 compare, .02 theme or topic, .03 meeting the challenge, .04 theme in a poem. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+
+  L('READ.LIT.L06.01', { style: 'workshop', band: 'E45', pic: '🥾', today: 'Compare two characters or two settings',
+    why: 'Comparing shows what makes each one special.',
+    hook: { kind: 'notice', t: 'Shaya and Gedalia hike one mountain together.',
+      m: { type: 'photo', id: 'core-c45-b2-cover', file: 'core-c45-b2-cover.webp', w: 825, h: 1100, alt: 'Two boys on a mountain rock at dawn' },
+      q: 'Are the two boys the same?', pay: 'Alike in some ways, *different* in others. A chart shows both.' },
+    learn: [
+      { t: 'Different goes on the sides. *Alike* goes in the middle.', m: { type: 'organizer', shape: 'compare', cols: ['Shaya', 'Alike', 'Gedalia'], rows: ['Packing', 'On the trail'],
+          cards: ['packs the night before', 'carry ponchos', 'packs at the last minute', 'walks in front with the map', 'love the view', 'walks behind telling jokes'] } },
+      { t: '*Alike* means true for both boys. Read about each one.', act: { type: 'evidence', q: 'How are Shaya and Gedalia alike?',
+          p: ['Shaya packs the night before.', 'Gedalia packs at the last minute.', 'Shaya brought a poncho. Gedalia did too.', 'Shaya reads the map on the trail.'], a: 2, look: 'something true of both boys',
+          say: 'Tap the sentence that shows how they are alike.', how: ['Read what each boy does.', 'Find a thing they both do.'] } },
+      { t: 'A *setting* is where and when a story happens. Compare settings too.', act: { type: 'cloze', story: 'The camp bunk has six beds and a seforim shelf. Our room at home has two beds and a seforim shelf.',
+          t: 'The two rooms are alike: they have ___.', o: ['a shelf for seforim', 'six beds', 'two beds'], a: 'a shelf for seforim',
+          say: 'Pick what the two rooms share.', how: ['Read what each room has.', 'Alike means both rooms have it.'] } }],
+    play: [
+      { type: 'organizer', shape: 'compare', cols: ['Our sukkah', 'Alike', 'The Levys\' sukkah'], rows: ['The walls', 'Inside'],
+        story: 'Our sukkah has wooden walls. The Levys\' has canvas walls. Both have schach on top. We hang paper chains. The Levys hang lights. Both eat every meal inside.',
+        cards: ['wooden walls', 'schach on top', 'canvas walls', 'paper chains', 'every meal inside', 'lights'],
+        say: 'Fill in the chart for the two sukkahs.', how: ['Read about each sukkah.', 'What both sukkahs share goes in the middle.'],
+        why: { q: 'Why does "schach on top" go in the middle?', o: ['Both sukkahs have it', 'Only our sukkah has it', 'Only the Levys hang it'], a: 'Both sukkahs have it' } },
+      { type: 'dictation', q: 'Say how the two boys differ.', story: 'Shaya plans every step of the hike. Gedalia likes to be surprised.',
+        hear: 'Shaya plans ahead, but Gedalia likes surprises.', w: ['Shaya plans ahead,', 'but Gedalia', 'likes surprises.'], extra: ['and Gedalia', 'plans ahead.'],
+        say: 'Listen. Build the sentence that compares them.', how: ['One boy plans. The other likes surprises.', 'A word like but shows a difference.'] },
+      { type: 'findall', q: 'What are both boys like?', story: 'Shaya plans each step. Gedalia tells jokes. In the storm, Shaya held the tent. Gedalia held the rope. Neither boy ran.', grid: ['brave', 'funny', 'helpful', 'sleepy'], find: ['brave', 'helpful'], findSay: 'word that fits both boys',
+        say: 'Tap every word that fits both boys.', how: ['Look at what each boy did in the storm.', 'A word for only one boy is a difference.'],
+        why: { q: 'Why is "funny" not for both boys?', o: ['Only Gedalia tells jokes', 'Shaya tells jokes too', 'Neither boy tells jokes'], a: 'Only Gedalia tells jokes' } }],
+    done: 'Sides for *different*, the middle for *alike*.' });
+
+  L('READ.LIT.L06.02', { style: 'discover', band: 'E45', pic: '🚲', today: 'Tell a story\'s theme from its topic',
+    why: 'The theme is the lesson the story teaches.',
+    hook: { kind: 'riddle', t: 'A bike story can teach a lesson about sharing.',
+      m: { type: 'photo', id: 'bicycle-at-rack', file: 'bicycle-at-rack.webp', w: 1100, h: 618, alt: 'A bicycle parked at a bike rack' },
+      q: 'How can one story be about two things?', pay: 'The *topic* is a bike. The *theme* is a lesson: sharing makes joy bigger.' },
+    learn: [
+      { t: 'A *topic* names what the story is about. A *theme* is a lesson.', m: { type: 'organizer', shape: 'compare', cols: ['Topic', 'Theme'], rows: ['What it is', 'Example'],
+          cards: ['a few words: what it is about', 'a whole sentence: a lesson for life', 'a rainy day', 'Small helpers can do big things.'] } },
+      { t: 'The lesson grows across the story. Find where it *shows* most.', act: { type: 'evidence', q: 'Which sentence shows the story\'s lesson best?',
+          story: 'Shmuel got a red bike. He rode alone for a week and felt bored. Then Ari joined him. They laughed all the way home.',
+          p: ['Shmuel got a red bike.', 'He rode alone for a week and felt bored.', 'They laughed all the way home.'], a: 2, look: 'joy after sharing',
+          say: 'Tap the sentence that shows the lesson.', how: ['Find where Shmuel\'s feelings change.', 'What made him happy at the end?'] } },
+      { t: 'A theme is a whole *sentence*, not a few words.', act: { type: 'cloze', story: 'Snow fell all night. Mendy\'s neighbor shoveled his walk. Mendy baked him a cake to say thank you.',
+          t: 'The theme of Mendy\'s story: ___', o: ['Thanking someone shows you noticed their kindness.', 'Mendy baked a cake.', 'a snowy walk'], a: 'Thanking someone shows you noticed their kindness.',
+          say: 'Pick the theme of Mendy\'s story.', how: ['A theme is a lesson for everyone.', 'An event or a topic is not a lesson.'] } }],
+    play: [
+      { type: 'storymap', q: 'Yechiel and the leining.', story: 'Yechiel was scared to lein. He practiced every night with his rebbe. On Shabbos he leined well. His little sister clapped.', slots: ['Topic', 'Theme', 'A detail that shows it'],
+        cards: ['learning to lein', 'Practice turns fear into skill.', 'He practiced every night.'], extra: ['Leining is easy for everyone.', 'His sister has a red dress.'],
+        say: 'Fill in the topic, the theme and its proof.', how: ['The theme is a lesson the whole story shows.', 'A detail must prove that lesson.'],
+        why: { q: 'Why is "Leining is easy for everyone" a mistake?', o: ['The story shows the opposite', 'Yechiel practiced with his rebbe', 'It names the topic'], a: 'The story shows the opposite' } },
+      { type: 'organizer', shape: 'compare', cols: ['Topic', 'Theme'], rows: ['The puzzle', 'The paint'],
+        story: 'Puzzle: Avi\'s puzzle had 500 pieces. He worked a little each day and finished it. Paint: Eli spilled his paint. He laughed and started again.',
+        cards: ['a big puzzle', 'Keep trying and you will get there.', 'spilled paint', 'Laughing helps you start again.'], extra: ['Puzzles have many pieces.', 'Never paint indoors.'],
+        tell: { 'Puzzles have many pieces.': 'True, but it is not the lesson.', 'Never paint indoors.': 'The story does not teach that.' },
+        say: 'Fill in the topic and theme of each story.', how: ['A topic is a few words.', 'A theme is a lesson the whole story shows.'],
+        why: { q: 'Why is "Puzzles have many pieces" not a theme?', o: ['It is a fact, not a lesson', 'Avi finished his puzzle', 'It is about the paint'], a: 'It is a fact, not a lesson' } },
+      { type: 'write', q: 'What is the theme of this story?', what: 'theme', sentence: true,
+        p: ['Dovid carried groceries for old Mr. Klein.', 'A week later, Dovid\'s kite got stuck in a tree.', 'Mr. Klein brought a ladder and got it down.'],
+        keys: [{ w: ['kind', 'kindness', 'help', 'helps', 'helped', 'helping', 'good', 'nice', 'give', 'giving', 'around'], tip: 'What did Dovid do first?' }, { w: ['back', 'return', 'returns', 'comes', 'repaid', 'paid', 'you', 'others', 'they'], tip: 'Who gets something good in return?' }],
+        min: 4, max: 14, model: 'Kindness you give comes back to you.',
+        say: 'Write the theme in one sentence.', how: ['What did Dovid do, and what came back?', 'Write the lesson for everyone.'] }],
+    done: '*Topic*: what it is about. *Theme*: a lesson for the whole story.' });
+
+  L('READ.LIT.L06.03', { style: 'story', band: 'E45', pic: '⚾', today: 'See how meeting a challenge shows the theme',
+    why: 'What a character does in trouble shows the lesson.',
+    hook: { kind: 'story', t: 'Pinchas\'s team lost the big game. The other team cheered.',
+      m: { type: 'photo', id: 'baseball-glove-on-grass', file: 'baseball-glove-on-grass.webp', w: 1100, h: 724, alt: 'A baseball glove holding a ball on the grass' },
+      q: 'What will Pinchas do now?', pay: 'He *cheered* the winners too. His choice shows the theme.' },
+    learn: [
+      { t: 'A *challenge* is the trouble. Then he chooses what to do.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['The challenge', 'How he meets it', 'What it shows'],
+          cards: ['His team loses the game.', 'He cheers the winners.', 'Be a good sport, win or lose.'] } },
+      { t: 'Tell the challenge from how he *meets* it.', act: { type: 'cloze', story: 'Ari broke Ima\'s vase. Nobody saw. He went to Ima right away and told her.',
+          t: 'How Ari meets the challenge: ___', o: ['He told Ima right away.', 'He broke the vase.', 'Nobody saw.'], a: 'He told Ima right away.',
+          say: 'Pick how Ari meets his challenge.', how: ['The challenge is the trouble.', 'Meeting it is what he chooses to do.'] } },
+      { t: 'His *choice* points to the theme.', act: { type: 'evidence', q: 'Which theme does Ari\'s choice show?', story: 'Ari broke Ima\'s vase. Nobody saw. He told her right away.',
+          p: ['If nobody sees, it does not matter.', 'Owning up to a mistake is the right choice.', 'Vases break easily.'], a: 1, look: 'the lesson in his choice',
+          say: 'Tap the theme Ari\'s choice shows.', how: ['Look at what Ari chose.', 'The theme is the lesson in that choice.'] } }],
+    play: [
+      { type: 'timeline', start: 'The race starts', end: 'After the race', cards: ['First', 'Then', 'At the end'],
+        story: 'Everyone clapped for Zev. Earlier, he fell in the race and hurt his knee. Still, he got up and walked to the end.',
+        events: [['Zev fell and hurt his knee.', 0, 'What happened first?'], ['He got up and walked to the end.', 1, 'What did Zev do next?'], ['Everyone clapped for him.', 2, 'What came last?']],
+        say: 'Put Zev\'s story in time order.', how: ['The story does not start at the start.', 'Find the fall first. Then what came after?'] },
+      { type: 'storymap', q: 'Gavriel and the bake sale.', story: 'Gavriel\'s cookies burned the night before the bake sale. He was tired. Still, he baked a new batch before bed.', slots: ['The challenge', 'How he meets it', 'The theme'],
+        cards: ['His cookies burned.', 'He baked a new batch.', 'Do not give up when things go wrong.'], extra: ['He was tired.', 'Cookies burn easily.'],
+        say: 'Fill in Gavriel\'s challenge, his choice and the theme.', how: ['What went wrong for Gavriel?', 'What lesson does his new batch teach?'],
+        why: { q: 'Why is "He was tired" not how he meets it?', o: ['It is how he felt, not what he chose', 'It is the theme', 'It never happened'], a: 'It is how he felt, not what he chose' } },
+      { type: 'findall', q: 'Which themes does Moshe\'s choice show?', story: 'Moshe waited for the swing. A little boy cried for a turn. Moshe let him go first and waited more.', grid: ['Patience can be kind.', 'Push to get your turn.', 'Let others go first sometimes.', 'Swings are only for big kids.'], find: ['Patience can be kind.', 'Let others go first sometimes.'], findSay: 'theme Moshe\'s choice shows',
+        say: 'Tap every theme Moshe\'s choice shows.', how: ['What did Moshe give up, and for whom?', 'A theme is the lesson in that choice.'],
+        why: { q: 'Why is "Push to get your turn" not the theme?', o: ['Moshe chose the opposite', 'The boy cried', 'Moshe waited at the swing'], a: 'Moshe chose the opposite' } }],
+    done: 'The *challenge*, his *choice*, and the lesson it shows.' });
+
+  L('READ.LIT.L06.04', { style: 'teachback', band: 'E45', pic: '🕎', today: 'Find a poem\'s theme in what the speaker reflects on',
+    why: 'In a poem, the theme hides in the reflecting lines.',
+    hook: { kind: 'puzzle', t: 'A poem by the Chanukah lights: "One small flame. I wonder: can I be a light too?"',
+      m: { type: 'photo', id: 'chanukah-menorah-candles-lit', file: 'chanukah-menorah-candles-lit.webp', w: 745, h: 871, alt: 'A Chanukah menorah with candles burning in a dark room' },
+      q: 'Which line shows the speaker thinking?', pay: 'The *wondering* line. It points to the theme: each of us can bring light.' },
+    learn: [
+      { t: 'The *speaker* is the poem\'s voice. Some lines show what he sees. Others show what he *reflects* on.', m: { type: 'tiles', w: ['One small flame', 'in a dark room.', 'I wonder:', 'can I be a light too?'], hi: [2, 3] } },
+      { t: 'A reflecting line is a thought, wish, or *comparison*.', act: { type: 'sort', q: 'The poem "One Small Flame"', story: 'One small flame in a dark room. The wax drips down the side. I wonder: can I be a light too? A kind word is a candle.', bins: ['The speaker sees', 'The speaker reflects'],
+          cards: [['One small flame in a dark room.', 0], ['The wax drips down the side.', 0], ['I wonder: can I be a light too?', 1], ['A kind word is a candle.', 1]],
+          say: 'Sort each line: sees or reflects.', how: ['A seeing line tells what is there.', 'A thought, a wish or a comparison is reflecting.'] } },
+      { t: 'The theme comes from the *reflecting* lines.', act: { type: 'cloze', story: 'I wonder: can I be a light too? A kind word is a candle.',
+          t: 'The theme: ___', o: ['Each person can bring light by doing good.', 'One small flame burns in a dark room.', 'Wax drips down the side.'], a: 'Each person can bring light by doing good.',
+          say: 'Pick the theme from the reflecting lines.', how: ['Read the reflecting lines.', 'A seeing line is not the theme.'] } }],
+    play: [
+      { type: 'evidence', q: 'The poem "The Old Stone Wall"', story: 'The speaker walks past an old wall in a storm.',
+        p: ['The old stone wall stands in the rain.', 'A hundred storms have hit its stones.', 'It is a grandfather, standing guard.', 'I want to be that strong when things are hard.'], a: [2, 3], look: 'lines where the speaker reflects',
+        say: 'Tap every line where the speaker reflects.', how: ['Does the line show a sight, or a wish?', 'A wall compared to a person is reflecting.'],
+        why: { q: 'Why is "It is a grandfather, standing guard" a reflecting line?', o: ['It compares the wall to a person', 'It tells what he sees', 'It is the title'], a: 'It compares the wall to a person' } },
+      { type: 'dictation', q: 'Build the speaker\'s wish from "The Old Stone Wall".', story: 'The wall has stood through a hundred storms.',
+        hear: 'I want to be that strong when things are hard.', w: ['I want to be', 'that strong', 'when things are hard.'], extra: ['that tall', 'when it rains.'],
+        say: 'Listen. Build the speaker\'s wish.', how: ['Listen for what the speaker wants.', 'Build it in the order you hear.'] },
+      { type: 'storymap', q: 'The poem "Snow on the Branch"', story: 'Snow sits on the thin branch. The branch bends low but does not break. I think of old Reb Mendel, bent but smiling. Hard years can make us gentle.', slots: ['A line he sees', 'A line he reflects on', 'The theme'],
+        cards: ['The branch bends low but does not break.', 'I think of old Reb Mendel, bent but smiling.', 'Hard times need not make us hard.'], extra: ['Snow is stronger than any branch.'],
+        say: 'Put each card in its box.', how: ['Is it a sight, a thought, or the lesson?', 'A true idea the poem does not teach fits no box.'],
+        why: { q: 'Why does "Snow is stronger than any branch" fit no box?', o: ['The poem does not teach it', 'It is a seeing line', 'Reb Mendel is smiling'], a: 'The poem does not teach it' } }],
+    done: '*Seeing* lines paint it. *Reflecting* lines hold the theme.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
