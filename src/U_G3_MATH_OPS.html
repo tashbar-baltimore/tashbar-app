@@ -9,7 +9,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 (function (B, D) {
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
 
-<<<<<<< HEAD
   /* ---------- .01 Every times fact to 10 x 10 (levels, Rebbe's classroom) ---------- */
   L('MATH.OPS.L04.01', { style: 'levels', band: 'B23', pic: '🏆', today: 'Every times fact to 10 × 10',
     hook: { kind: 'fact', pic: '🏆', m: { type: 'photo', id: 'core-math-ops0401-today', file: 'core-math-ops0401-today.webp', w: 1100, h: 620, alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf', cap: 'Rebbe’s shelf' },
@@ -56,8 +55,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Line up the steps for 36 ÷ 9.', how: ['Start with the divide question.', 'Then the times fact. Then the answer.'] }],
     done: 'You *divide* by asking: times what makes it?' });
 
-=======
->>>>>>> origin/main
   /* ---------- .04 Easy times: 0, 1, 2, 5, 10 (discover, the class pushka) ---------- */
   L('MATH.OPS.L04.04', { style: 'discover', band: 'B23', pic: '🪙', today: 'Easy times: 0, 1, 2, 5 and 10',
     hook: { kind: 'riddle', pic: '❓', t: 'I am a number. Any number *times* me stays the same.',
@@ -124,7 +121,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Build the bars for 8 rows of 6.', how: ['One short bar is one row of 6.', 'Times 8: double 6 three times.'] }],
     done: '*7s, 8s, 9s*: each has a quick way.' });
 
-<<<<<<< HEAD
   /* ---------- .07 Fair shares (mission, the Lag Ba'omer trip snacks) ---------- */
   L('MATH.OPS.L04.07', { style: 'mission', band: 'B23', pic: '🍪', today: 'Divide: share equally, or make equal groups',
     hook: { kind: 'wouldyou', pic: '🍪', m: { type: 'photo', id: 'core-math-ops0407-today', file: 'core-math-ops0407-today.webp', w: 1100, h: 620, alt: 'A boy shares a plate of cookies so each friend gets the same pile', cap: 'The trip cookies' },
@@ -147,8 +143,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Sort each story: sharing or grouping.', how: ['Know how many boys or shelves? Sharing.', 'Know how many in each? Grouping.'] }],
     done: 'Share it out, or pack it in *groups*: both divide!' });
 
-=======
->>>>>>> origin/main
   /* ---------- "How to do it" for the check questions (plan: Unfair check questions, items 7 and 8): the lesson's own quick way, nothing worked out ---------- */
   var WAY = { 9: 'Find 10 × N. Take away one N.', 8: 'Double N three times.', 7: 'Find 5 × N and 2 × N. Add them.', 6: 'Find 3 × N. Then double it.',
     4: 'Double N. Then double again.', 3: 'Double N. Then add one more N.', 5: 'Times 5 is half of times 10.\nFind N tens. Then take half.',
@@ -162,7 +156,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     if ((m = q.match(/(\d+) packs? of \w+\. Each pack has (\d+)/i)) || (m = q.match(/(\d+) [\w ]+?\. Each [\w ]+? gets (\d+)/i)) || (m = q.match(/(\d+) rows[\w ]*\. Each row has (\d+)/i)))
       return m[1] + (+m[1] === 1 ? ' group' : ' groups') + ' of ' + m[2] + ' is ' + m[1] + ' × ' + m[2] + '.\n' + way(+m[1], +m[2], order) + '\nType it.';
     return ''; }; }
-<<<<<<< HEAD
   /* .01: easy rules, then break apart (5 and the rest); never works it out. .02: ab ÷ a asks a × ? = ab. .07 keeps packs/HowToDo.html (fair as it is). */
   function steps01(a, b) { var big = Math.max(a, b), sm = Math.min(a, b), e = [0, 1, 10, 2, 5];
     for (var i = 0; i < e.length; i++) if (a === e[i] || b === e[i]) return way(a, b, e);
@@ -192,13 +185,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'MATH.OPS.L04.06': 'Times 9: times 10, take away one group.\nTimes 8: double three times.\nTimes 7: times 5 plus times 2.' };
   /* packs/HowToDo.html assigns TL_DO entries later with Object.assign; this unit's steps must win (the same way as src/U_G3_MATH_ALG.html). */
   Object.keys(S).forEach(function (id) { var H = { s: S[id], f: FN[id] || opsStepsFor(ORDERS[id]), unit: 'U_G3_MATH_OPS' };
-=======
-  var S = { 'MATH.OPS.L04.04': 'Times 0 is 0. Times 1 stays the same. Times 10 puts a 0 on the end.\nTimes 5 is half of times 10.\nFor a missing number, count by the number you know. Count your counts.',
-    'MATH.OPS.L04.05': 'Times 3: double, then one more group.\nTimes 4: double, then double again.\nTimes 6: find times 3, then double it.',
-    'MATH.OPS.L04.06': 'Times 9: times 10, take away one group.\nTimes 8: double three times.\nTimes 7: times 5 plus times 2.' };
-  /* packs/HowToDo.html assigns TL_DO entries later with Object.assign; this unit's steps must win (the same way as src/U_G3_MATH_ALG.html). */
-  Object.keys(S).forEach(function (id) { var H = { s: S[id], f: opsStepsFor(ORDERS[id]), unit: 'U_G3_MATH_OPS' };
->>>>>>> origin/main
     try { Object.defineProperty(D, id, { get: function () { return H; }, set: function () {}, enumerable: true, configurable: true }); } catch (e) { D[id] = H; } });
 })(window.ONE_BITE, window.TL_DO);
 </script>
