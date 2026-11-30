@@ -106,11 +106,10 @@ function coinSteps(kinds){
 function coinsFrom(q, names){
   var out = [], VAL = {quarters: [25, 'count by 25s', 'quarter'], dimes: [10, 'count by tens', 'dime'], nickels: [5, 'count by fives', 'nickel'], pennies: [1, 'count by ones', 'penny']};
   for (var i = 0; i < names.length; i++){
-    var m = q.match(new RegExp('(\\d+) ' + names[i]));
-    if (!m) return null;
-    out.push([names[i], VAL[names[i]][0], +m[1], VAL[names[i]][1], VAL[names[i]][2]]);
+    var m = q.match(new RegExp('(\\d+) (' + names[i] + '|' + VAL[names[i]][2] + ')\\b'));   /* "2 dimes" or "1 dime"; a coin not named counts 0 (G2-MATH.MEAS) */
+    out.push([names[i], VAL[names[i]][0], m ? +m[1] : 0, VAL[names[i]][1], VAL[names[i]][2]]);
   }
-  return out;
+  return out.some(function(k){ return k[2] > 0; }) ? out : null;
 }
 /* division by chunks: n / d */
 function chunk(n, d){
@@ -191,7 +190,7 @@ return {
  f: function(it){ try{ var q = Q(it), m;
    if ((m = q.match(/costs (\d+)¢\. You pay with \$1/))){ var p = +m[1];
      return J(['$1 is 100 cents. Change is what is left: 100 ' + MI + ' ' + p + ' = ?',
-       'Count up from ' + p + ' cents to 100 cents. ' + (p % 10 ? 'First jump to the next ten (' + (p - p % 10 + 10) + '), then jump by tens.' : 'Jump by tens: ' + (p + 10) + (p + 10 < 100 ? ', ' + (p + 20) : '') + '...'),
+       'Count up from ' + p + ' cents to 100 cents. ' + (p % 10 ? 'First jump to the next ten (' + (p - p % 10 + 10) + ')' + (p - p % 10 + 10 < 100 ? ', then jump by tens.' : '.') : 'Jump by tens to 100, and count your jumps.'),
        'Add up all your jumps and type the cents.']); }
    var k = coinsFrom(q, ['quarters', 'dimes', 'nickels', 'pennies']);
    if (k) return coinSteps(k);
@@ -1016,7 +1015,7 @@ Object.assign(TL_DO, (function(){
  'MATH.MEAS.L04.01': { s: 'Area is how many squares cover the shape.\nCount the squares in one row, then count by that number for each row.\nIf the shape has two parts, find each part and add.',
   f: SA(function(it){ var h = String((it && it.h) || ''), m;
    if ((m = h.match(/Top part: (\d+) rows? of (\d+)\. Bottom part: (\d+) rows? of (\d+)/i))){ var a = +m[1] * +m[2], b = +m[3] * +m[4];
-    return 'Split the shape into two rectangles.\nTop part: ' + m[1] + ' rows of ' + m[2] + ' = ' + a + '. Bottom part: ' + m[3] + ' row' + (+m[3] > 1 ? 's' : '') + ' of ' + m[4] + ' = ' + b + '.\nAdd them: ' + a + ' + ' + b + ' = ? Type it.'; }
+    return 'Split the shape into two rectangles: a top part and a bottom part.\nCount the squares in each part, row by row.\nAdd the two parts. Type it.'; }
    if ((m = h.match(/(\d+) rows with (\d+) in each row/i)))
     return 'There are ' + m[1] + ' rows with ' + m[2] + ' mats in each row.\nCount by ' + m[2] + 's, once for each row: ' + countList(+m[2], Math.max(1, +m[1] - 1)) + ', ?\nType the total.';
    if ((m = h.match(/count one row \((\d+)\)/i)))
@@ -1034,28 +1033,20 @@ Object.assign(TL_DO, (function(){
  'MATH.MEAS.L04.03': { s: 'Perimeter is the distance all the way around: add every side.\nA rectangle has two long sides and two short sides.\nType the total.',
   f: SA(function(it){ var q = Q(it), m;
    if ((m = q.match(/(\d+) meters long and (\d+) meters wide/i))){ var l = +m[1], w = +m[2];
-    return 'All the way around means add all 4 sides: ' + l + ' + ' + w + ' + ' + l + ' + ' + w + '.\nOne long and one short side: ' + l + ' + ' + w + ' = ' + (l + w) + '.\nThere are two of those: ' + (l + w) + ' + ' + (l + w) + ' = ? Type it.'; }
+    return 'All the way around means add all 4 sides.\nThe garden has two long sides of ' + l + ' and two short sides of ' + w + '.\nAdd all four. Type it.'; }
    if ((m = q.match(/4 sides: (\d+) cm, (\d+) cm, (\d+) cm, (\d+) cm/i))){ var s = [ +m[1], +m[2], +m[3], +m[4] ];
-    return 'Perimeter = all the sides added.\n' + s[0] + ' + ' + s[1] + ' = ' + (s[0] + s[1]) + '. ' + (s[0] + s[1]) + ' + ' + s[2] + ' = ' + (s[0] + s[1] + s[2]) + '.\nNow ' + (s[0] + s[1] + s[2]) + ' + ' + s[3] + ' = ? Type it.'; }
+    return 'Perimeter = all the sides added.\nAdd the sides one at a time. Keep a running total.\nType the total.'; }
    if ((m = q.match(/perimeter of (\d+) \w+\. Its length is (\d+)/i))){ var P = +m[1], L = +m[2];
-    return 'Perimeter = length + width + length + width.\nTake away the two lengths: ' + P + ' − ' + L + ' − ' + L + ' = ' + (P - 2 * L) + '. That is two widths.\nHalf of ' + (P - 2 * L) + ' is one width. Type it.'; }
+    return 'Perimeter = length + width + length + width.\nTake the two lengths away from ' + P + '. What is left is two widths.\nSplit that in half for one width. Type it.'; }
    if ((m = q.match(/square [\w ]*?sides of (\d+)/i)))
     return 'A square has 4 sides, all the same.\nAdd ' + m[1] + ' four times: ' + plusList(+m[1], 4) + ', or 4 × ' + m[1] + '.\nType the total.';
    return ''; }) },
 
- 'MATH.MEAS.L04.04': { s: 'Count from the start time up to the next full hour.\nAdd 60 minutes for each full hour after that.\nAdd the minutes after the last hour, then add all the parts.',
+ 'MATH.MEAS.L04.04': { s: 'Start at the start time.\nJump to the next full hour, then count on. Every 60 minutes is one hour.\nAdd the jumps.',
   f: SA(function(it){ var q = Q(it), m = q.match(/started at (\d+):(\d\d) and ended at (\d+):(\d\d)/i); if (!m) return '';
-   var h1 = +m[1], m1 = +m[2], h2 = +m[3], m2 = +m[4];
-   if (h1 === h2 && m2 >= m1) return 'Same hour, so just look at the minutes.\n' + m2 + ' − ' + m1 + ' = ?\nType the minutes.';
-   var nx = function(h){ return h % 12 + 1; }, z = function(n){ return (n < 10 ? '0' : '') + n; };
-   var st = [], parts = [], h = h1;
-   if (m1 > 0){ h = nx(h1); st.push('From ' + h1 + ':' + z(m1) + ' to ' + h + ':00 is ' + (60 - m1) + ' minutes.'); parts.push(60 - m1); }
-   var guard = 0, full = 0, hs = h;
-   while (h !== h2 && guard++ < 12){ h = nx(h); full++; }
-   if (full){ st.push('From ' + hs + ':00 to ' + h2 + ':00 is ' + (60 * full) + ' minutes.'); parts.push(60 * full); }
-   if (m2 > 0){ st.push('From ' + h2 + ':00 to ' + h2 + ':' + z(m2) + ' is ' + m2 + ' minutes.'); parts.push(m2); }
-   st.push('Add them: ' + parts.join(' + ') + ' = ? Type it.');
-   return st.join('\n'); }) },
+   var h1 = +m[1], m1 = +m[2], h2 = +m[3], m2 = +m[4], z = function(n){ return (n < 10 ? '0' : '') + n; };
+   if (h1 === h2 && m2 >= m1) return 'Same hour, so just look at the minutes.\nCount on from ' + m1 + ' to ' + m2 + '.\nType the minutes.';
+   return 'Jump from ' + h1 + ':' + z(m1) + ' to the next full hour. How many minutes?\nEvery full hour after that is 60 minutes. Then count on to ' + h2 + ':' + z(m2) + '.\nAdd the jumps. Type it.'; }) },
 
  'MATH.MEAS.L04.05': { s: 'Pouring in more: add. Using some up: take away.\nSame weight in each bag: multiply by the number of bags.\nType your number.',
   f: SA(function(it){ var q = Q(it), m;
@@ -1064,8 +1055,7 @@ Object.assign(TL_DO, (function(){
    if ((m = q.match(/weighs (\d+) kilograms\..*?uses (\d+) kilograms/i)))
     return 'He uses some, so take away.\n' + m[1] + ' − ' + m[2] + ' = ?\nType the kilograms left.';
    if ((m = q.match(/weighs (\d+) grams\. How many grams do (\d+) bags/i))){ var g = +m[1], k = +m[2];
-    if (g % 100) return 'Each bag is ' + g + ' grams. Multiply: ' + g + ' × ' + k + ' = ?\nType it.';
-    return 'Each bag is ' + g + ' grams, so ' + k + ' bags is ' + g + ' × ' + k + '.\n' + g + ' is ' + (g / 100) + ' hundreds. ' + (g / 100) + ' × ' + k + ' = ' + (g / 100 * k) + ' hundreds.\nPut two 0s at the end of ' + (g / 100 * k) + ' and type it.'; }
+    return 'Every bag weighs the same.\nAdd ' + g + ' grams once for each bag, or think ' + k + ' groups of ' + (g / 10) + ' tens.\nType the grams.'; }
    return ''; }) },
 
  'MATH.STAT.L04.01': { s: 'Read the key first: it tells how much one picture is worth.\nCount the pictures, then count by the key number.\nFor a line plot, count the X marks above the numbers the question asks about.',
