@@ -107,10 +107,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: '*to Bubby\'s* is the place. *on Shabbos afternoon* is the time.' },
     learn: [
       { t: 'A *phrase* is a few words, not a whole sentence. These tell *where*, *when* or *how*.',
-        act: { type: 'organizer', shape: 'compare', q: 'Eliyahu walked to Bubby\'s.', cols: ['Where', 'When', 'How'], rows: ['Walk to shul'],
-          cards: ['under the big trees', 'before Mincha', 'with slow, careful steps'], extra: ['Eliyahu'],
-          say: 'Put each phrase under what it tells.',
-          how: ['Where: a place.', 'When: a time.', 'How: the way he did it.'] } },
+        act: { type: 'cloze', q: 'Eliyahu walked to Bubby\'s.', t: 'He walked ___.', o: ['before Mincha', 'very happy', 'he was'], a: 'before Mincha',
+          say: 'Tap the phrase that tells when he walked.',
+          how: ['When: a time.', 'Which bit names a time?'] } },
       { t: '*Prepositional phrases* start with words like beside, in, after.',
         m: { type: 'tiles', w: ['beside', 'the', 'gate'], hi: [0] } }
     ],
@@ -120,16 +119,16 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Drag each phrase onto the question it answers.',
         how: ['Find the place, the time and the way.', 'One card is not a phrase.'],
         why: { q: 'Why is "Yossi" left over?', o: ['It is one word: who did it', 'It tells when', 'It is a place'], a: 'It is one word: who did it' } },
-      { type: 'sort', bins: ['Prepositional phrase', 'Not one'],
-        cards: [['past the bakery', 0], ['very slowly', 1], ['after the meal', 0], ['he was hungry', 1], ['on the curb', 0]],
-        say: 'Sort the bits from the walk home.',
-        how: ['Look at the first word of each bit.', 'Does it start like in, past, after, on?'],
-        why: { q: 'Why is "he was hungry" not one?', o: ['It has a subject and a verb', 'It names a thing', 'It tells who'], a: 'It has a subject and a verb' } },
       { type: 'write', q: 'Make it better: "Eliyahu rested."', what: 'sentence',
         keys: [{ w: ['in', 'on', 'under', 'beside', 'near', 'at', 'behind', 'by', 'inside', 'outside', 'next'], tip: 'Add where: on the couch, under a tree ...' }, { w: ['after', 'before', 'during', 'until', 'afternoon', 'morning', 'evening', 'night', 'Shabbos', 'lunch', 'noon', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], tip: 'Add when: after lunch, before Mincha ...' }],
         caps: true, min: 5, max: 20, model: 'Eliyahu rested on the couch after lunch.',
         say: 'Write the sentence again with a where phrase and a when phrase.',
-        how: ['Where did he rest?', 'When did he rest?'] }
+        how: ['Where did he rest?', 'When did he rest?'] },
+      { type: 'sort', bins: ['Prepositional phrase', 'Not one'],
+        cards: [['past the bakery', 0], ['very slowly', 1], ['after the meal', 0], ['he was hungry', 1], ['on the curb', 0]],
+        say: 'Sort the bits from the walk home.',
+        how: ['Look at the first word of each bit.', 'Does it start like in, past, after, on?'],
+        why: { q: 'Why is "he was hungry" not one?', o: ['It has a subject and a verb', 'It names a thing', 'It tells who'], a: 'It has a subject and a verb' } }
     ],
     done: 'Add one *where* phrase to a sentence in your homework.'
   });

@@ -31,6 +31,11 @@
 **Read-aloud check (A3):** taught words: subject, predicate, fragment (with a line split into its two boxes), phrase, prepositional phrase (with "under the big trees" shown, under lit). Everyday: newsletter, sefer Torah, sofer, chazan, Kiddush, Maariv are known words at a frum school. Every sentence 10 words or fewer.
 **Kit note:** the combine kind joins with and/but/because; for who/which it would build "a neighbor who he fixes" (it keeps "he"), so .02 uses cloze, dictation, tiles, edit and write instead.
 
+## Master prompt 4.3 (merged 2026-11-30)
+- Opening pictures ordered (docs/art-orders/QUEUE.md #4-6: the note on the board, the sefer Torah in shul, the walk to Bubby's); nothing in art/ fit. The openings keep their emoji until the pictures come (realpic is met by the order).
+- The reading organizer is in .01 only (orgmix): .03 learn 1 is a cloze (the when phrase).
+- Only .02 ends with write (writelast): .03 now ends with the phrase sort.
+
 ## Every text, written out (generated from the lesson data)
 
 ### LANG.SENT.L05.01 (`workshop`, band E45)
@@ -88,20 +93,20 @@
 - today: "Grow a sentence with a phrase" · why: "A few more words, and the reader can see the walk."
 - hook (`puzzle`, pic 🚶): t "Line 1: "Eliyahu walked." Line 2: "Eliyahu walked to Bubby's on Shabbos afternoon."" q "What did line 2 add?" (no buttons). pay "*to Bubby's* is the place. *on Shabbos afternoon* is the time."
 - learn 1: t "A *phrase* is a few words, not a whole sentence. These tell *where*, *when* or *how*."
-  - act `organizer` · shape: compare · q: Eliyahu walked to Bubby's. · cols: Where | When | How · rows: Walk to shul · cards: under the big trees | before Mincha | with slow, careful steps · extra: Eliyahu
-  - say: "Put each phrase under what it tells."
-  - how: Where: a place. | When: a time. | How: the way he did it.
+  - act `cloze` · q: Eliyahu walked to Bubby's. · t: He walked ___. · o: before Mincha | very happy | he was · a: before Mincha
+  - say: "Tap the phrase that tells when he walked."
+  - how: When: a time. | Which bit names a time?
 - learn 2: t "*Prepositional phrases* start with words like beside, in, after." · picture {"type":"tiles","w":["beside","the","gate"],"hi":[0]}
 - Try 1: `storymap` · q: After lunch, Yossi carried soup to Bubby's with care. · slots: Where? | When? | How? · cards: to Bubby's | After lunch | with care · extra: Yossi
   - say: "Drag each phrase onto the question it answers."
   - how: Find the place, the time and the way. | One card is not a phrase.
   - tap the reason: q "Why is "Yossi" left over?" o It is one word: who did it | It tells when | It is a place (right: It is one word: who did it)
-- Try 2: `sort` · bins: Prepositional phrase | Not one · cards: [past the bakery / 0] | [very slowly / 1] | [after the meal / 0] | [he was hungry / 1] | [on the curb / 0]
+- Try 2: `write` · q: Make it better: "Eliyahu rested." · what: sentence · keys: [object Object] | [object Object] · caps: true · min: 5 · max: 20 · model: Eliyahu rested on the couch after lunch.
+  - say: "Write the sentence again with a where phrase and a when phrase."
+  - how: Where did he rest? | When did he rest?
+- Try 3: `sort` · bins: Prepositional phrase | Not one · cards: [past the bakery / 0] | [very slowly / 1] | [after the meal / 0] | [he was hungry / 1] | [on the curb / 0]
   - say: "Sort the bits from the walk home."
   - how: Look at the first word of each bit. | Does it start like in, past, after, on?
   - tap the reason: q "Why is "he was hungry" not one?" o It has a subject and a verb | It names a thing | It tells who (right: It has a subject and a verb)
-- Try 3: `write` · q: Make it better: "Eliyahu rested." · what: sentence · keys: [object Object] | [object Object] · caps: true · min: 5 · max: 20 · model: Eliyahu rested on the couch after lunch.
-  - say: "Write the sentence again with a where phrase and a when phrase."
-  - how: Where did he rest? | When did he rest?
 - done: "Add one *where* phrase to a sentence in your homework."
 
