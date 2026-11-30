@@ -275,7 +275,19 @@ module.exports = async function (pg, shots) {
       { const h = OBK.init(kite); h.text = 'קייט נתקע בעץ'; const r = W.judge(kite, h); if (!/English/.test(r.msg || '')) out.bad.push('write: a Hebrew answer must be asked for in English'); }
       const g2 = { type: 'write', q: 'Write about cats.', keys: [['cat']], min: 3, max: 8, caps: true, model: 'Cats chase mice.' };
       ['Cats chase mice.', 'Cats purr softly.'].forEach(t => { if (!judge(g2, t).ok) out.bad.push('write: a short real sentence was refused: "' + t + '"'); });
-      if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); }
+      if (!judge(g2, 'cats chase mice.').soft) out.bad.push('write: a missing capital must be a soft note, not a miss'); 
+      { /* write math mode (KIT-WISHLIST 24): math steps the way boys write them pass; the number must still be right */
+        const mm = { type: 'write', mode: 'math', q: 'How many minutes is 3 hours and 20 minutes?', keys: [{ w: ['200'], tip: 'An hour is 60 minutes. Count 3 hours, then add 20.' }], max: 20, model: '3 x 60 is 180, plus 20 is 200 minutes.' };
+        if (OBK.err(mm, 'E45')) out.bad.push('write math: good data was refused (' + OBK.err(mm, 'E45') + ')');
+        if (!OBK.err(Object.assign({}, mm, { mode: 'maths' }), 'E45')) out.bad.push('write math: a bad mode was not refused');
+        ['3 x 60 is 180 plus 20 is 200 minutes', '3 x 60 = 180, 180 + 20 = 200', '200', '200 minutes', '200min', '60 60 60 is 180 and 20 more is 200'].forEach(t => { const r = judge(mm, t); if (!r.ok) out.bad.push('write math: fair math steps were refused: "' + t + '" (' + r.msg + ')'); });
+        ['180', '320 minutes', '3 x 60 = 180'].forEach(t => { if (judge(mm, t).ok) out.bad.push('write math: a wrong answer was offered the finish: "' + t + '"'); });
+        const ft = { type: 'write', mode: 'math', q: 'How wide is it?', keys: [{ w: ['6'], tip: 'Share the 12 feet between the two short sides.' }], model: '12 / 2 = 6 feet' };
+        if (OBK.err(ft, 'E45') || !judge(ft, '6ft').ok || !judge(ft, '12 - 6 = 6 ft').ok) out.bad.push('write math: "6ft" must count as 6');
+        if (judge(ft, '60ft').ok || judge(ft, '16 feet').ok) out.bad.push('write math: 60ft or 16 feet must not count as 6');
+        const th = { type: 'write', mode: 'math', q: 'How many?', keys: [{ w: ['1000'], tip: 'Add them.' }], model: '600 + 400 = 1000' };
+        if (!judge(th, '600 + 400 = 1,000').ok) out.bad.push('write math: 1,000 must count as 1000');
+        if (judge(Object.assign({}, mm, { mode: undefined, min: 1 }), '3 x 60 = 180, 180 + 20 = 200').ok) out.bad.push('write math: without math mode the one-letter x still gets its note (the mode is what changes it)'); } }
     /* protractor: measure or draw an angle, reading from the right 0 (KIT-WISHLIST line 22) */
     { [{ type: 'protractor' }, { type: 'protractor', mode: 'look', angle: 60 }, { type: 'protractor', mode: 'measure', angle: 0 }, { type: 'protractor', mode: 'measure', angle: 180 }, { type: 'protractor', mode: 'measure', angle: 62 },
        { type: 'protractor', mode: 'measure', angle: 60, base: 'up' }, { type: 'protractor', mode: 'measure', angle: 60, start: 90 }, { type: 'protractor', mode: 'draw', angle: 90 }, { type: 'protractor', mode: 'draw', angle: 60, start: 3 }]

@@ -48,6 +48,8 @@
              (a retell: start, middle, end, lesson); a lesson word in the middle does not count; out of order gives orderTip (or "tell the parts in order")
              as a try, and the last key not at the end gives its own tip. After a right answer the model shows as "Another good way". The model must pass its own
              check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
+             mode:'math' (KIT-WISHLIST 24): math steps and answers ("3 x 60 is 180 plus 20 is 200 minutes", "30 - 18 = 12, 12 / 2 = 6", "6ft"): no notes about
+             one-letter words (x), repeated numbers or a full sentence; 6ft counts as 6 and 1,000 as 1000; min defaults to 1 word. Number keys must be exact.
    organizer {type:'organizer', shape:'chain', cards:['The heater broke.','The shul got cold.','The men wore coats.'], show:[0], extra:['It was Purim.']}
              a reading organizer that LOOKS like its idea (KIT-WISHLIST 3): shape chain (cause, effect, effect with arrows; join:'so'),
              compare (cols:['Frogs','Toads'] or 3 with 'Both' in the middle, rows:['Skin','Home']; cards row by row), web (center:'big idea',
@@ -1354,23 +1356,24 @@
       var ok = hits.filter(function (si) { return si >= at; }); if (!ok.length) return d.order[j]; at = ok[0]; }
     return -1; }
   function wrNeed(d) { var n = wrKeys(d).length; return num(d.need) ? Math.min(d.need, n) : n; }
-  function wrMin(d) { return num(d.min) ? d.min : 3; }
+  function wrMin(d) { return num(d.min) ? d.min : d.mode === 'math' ? 1 : 3; }
   function wrMax(d) { return num(d.max) ? d.max : 20; }
   function wrPass(d) { return isArr(d.p) ? d.p.map(S) : d.p ? [S(d.p)] : []; }
   function wrFull(d, t) { if (!d.start) return S(t).trim(); var st = S(d.start).trim(), m = S(t).trim(); if (m.toLowerCase().indexOf(st.toLowerCase()) === 0) m = m.slice(st.length).trim(); return (st + ' ' + m).trim(); }   /* he retyped the starter: it is not doubled */
   var WR_JUNK = 'blah bla lol haha hahaha hehe idk lmao umm um uh yay yayy ok okay omg wow'.split(' ');
   var WR_GLUE = 'a an the his her its their my our your in on at to of with from by he she they we into for up out off'.split(' ');
   var WR_VERB = 'keep keeps kept stop stops start starts ask try help give say made took ran ate saw went came fell gave found flew sat put won lost told said left brought bought caught built wrote broke kept slept grew rode sang drank drove fed hid hit hung knew led let lit met paid read rose sent shook shot shut sold spent stood stuck swam taught thought threw tore wore woke can will could would should must'.split(' ');
-  function wrSent(d) { return d.sentence != null ? !!d.sentence : !/^(headline|caption|title|label|list|word|words|topic)$/i.test(S(d.what)); }
+  function wrMath(t) { return S(t).replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)([A-Za-z]+)/g, '$1 $2'); }   /* math mode (KIT-WISHLIST 24): 1,000 is 1000 and 6ft is 6 ft, so the number counts */
+  function wrSent(d) { if (d.mode === 'math') return false; return d.sentence != null ? !!d.sentence : !/^(headline|caption|title|label|list|word|words|topic)$/i.test(S(d.what)); }
   /* the whole check, used by judge() and by err() on the model: returns '' (good) or {msg, soft}; soft = only the length, not a miss */
-  function wrCheck(d, full) { var n = wrCount(full) - (d.start ? wrCount(d.start) : 0), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);   /* with a starter, min and max count his own words */
+  function wrCheck(d, full) { if (d.mode === 'math') full = wrMath(full); var n = wrCount(full) - (d.start ? wrCount(d.start) : 0), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);   /* with a starter, min and max count his own words */
     if (/[\u0590-\u05FF]/.test(full) && !/[A-Za-z]/.test(full)) return { soft: true, msg: 'Write it in English, please. Then tap Check.' };
     if (n < mn) return { soft: true, msg: 'Write a little more: at least ' + mn + ' words. Try again.' };
     if (n > mx) return { soft: true, msg: 'Too long: ' + n + ' words. Try to say it in ' + mx + ' words or fewer.' };
-    if (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (ws.length >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > ws.length)) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };
-    var cnt = {}; if (ws.some(function (w) { if (WR_SMALL.indexOf(w) >= 0) return false; cnt[w] = (cnt[w] || 0) + 1; return cnt[w] >= (WR_KEYW(d).indexOf(w) >= 0 ? 4 : 3); })) return { soft: true, msg: 'A word comes again and again. Look again: say each idea once.' };
+    if (d.mode !== 'math' && (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (ws.length >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > ws.length))) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };   /* math steps repeat numbers and use x and = */
+    var cnt = {}; if (d.mode !== 'math' && ws.some(function (w) { if (WR_SMALL.indexOf(w) >= 0) return false; cnt[w] = (cnt[w] || 0) + 1; return cnt[w] >= (WR_KEYW(d).indexOf(w) >= 0 ? 4 : 3); })) return { soft: true, msg: 'A word comes again and again. Look again: say each idea once.' };
     if (ws.some(function (w) { return WR_JUNK.indexOf(w) >= 0; })) return { soft: true, msg: 'Some words are not part of your ' + S(d.what || 'answer') + '. Take them out.' };
-    if (ws.some(function (w) { return w.length >= 3 && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
+    if (ws.some(function (w) { return w.length >= (d.mode === 'math' ? 5 : 3) && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
     if (wrSent(d) && n >= 5 && !ws.some(function (w) { return WR_GLUE.indexOf(w) >= 0 || /^(is|are|was|were|am|so|than|as)$/.test(w) || (w.length > 4 && /ed$/.test(w)); })) return { soft: true, msg: 'Make it a full sentence. Look again: add small words like the, his, in.' };
     if (wrSent(d) && n >= 4 && (/^(a|an|the|and|they|he|his|of|with|to)$/.test(ws[ws.length - 1]) || S(full).split(/[.!?]+/).some(function (x) { var v = wrWords(x); return v.some(function (w, i) { return i && w === v[i - 1] && w.length < 4; }); }))) return { soft: true, msg: 'Look at the end of yours. Take out extra words.' };   /* "kite stuck got it down the a" is a word list padded with small words */
     var small = ws.filter(function (w) { return WR_SMALL.indexOf(w) >= 0; }).length, verb = ws.some(function (w) { return (w.length > 4 && /ed$/.test(w)) || WR_VERB.indexOf(w) >= 0; }), commas = (S(full).match(/,/g) || []).length;
@@ -1394,6 +1397,7 @@
     err: function (d) {
       if (!d || typeof d !== 'object') return 'the activity data is missing';
       if (!d.q) return 'put the question in q (what to write)';
+      if (d.mode != null && d.mode !== 'math') return "mode must be 'math' (math steps and answers) or left out";
       if (!S(d.model).trim()) return 'model (a good answer, shown after) is missing';
       if (!isArr(d.keys) || d.keys.length < 1 || d.keys.length > 5) return 'keys must be a list of 1 to 5 key ideas (each a list of words that count)';
       if (wrKeys(d).some(function (k) { return !k.w.length || k.w.some(function (f) { return !wrWords(f).length; }); })) return 'each key is a list of words or short phrases, or {w:[...], tip:"what to add"}';
