@@ -111,7 +111,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why does “Saba also likes to bake” not belong?', o: ['It does not back up the point', 'It is the point', 'It explains the proof'], a: 'It does not back up the point' } },
       { type: 'write', q: 'Point: Saba is patient. Proof: Saba let Binyamin take back a bad move. Write the explain line.',
         keys: [{ w: ['shows', 'show', 'means', 'proves', 'teaches', 'tells', 'why', 'learned'], tip: 'Tell what the proof shows, like This shows that ...' }, { w: ['patient', 'patience', 'wait', 'waits', 'kind', 'learn', 'learning', 'calm', 'gentle', 'rush', 'care', 'cares'], tip: 'Say what the proof shows about Saba.' }],
-        min: 5, max: 18, caps: true, model: 'This shows that Saba cares more about Binyamin’s learning than winning.',
+        min: 5, max: 18, caps: true, sentence: false, model: 'This shows that Saba cares more about Binyamin’s learning than winning.',
         say: 'Write one line that explains the proof.',
         how: ['Tell what the proof says about Saba.', 'You can begin with This shows that, or That means.'] },
       { type: 'organizer', shape: 'compare', q: 'Point: Chess teaches us to plan. Proof: Binyamin plans three moves ahead. Two boys wrote the explain line.', cols: ['Just repeats', 'Really explains'], rows: ['Explain line'],
