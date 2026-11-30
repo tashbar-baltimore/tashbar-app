@@ -347,17 +347,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           t: 'His account is ___', o: ['secondhand.', 'firsthand.', 'a diary.'], a: 'secondhand.',
           say: 'Pick the kind of account.', how: ['Was he out in the snow?', 'Hearing the news is not being there.'] } }],
     play: [
-      { type: 'edit', story: SNOW2, t: 'Account A is secondhand. It tells about the whole city.',
+      { type: 'edit', story: SNOW2, t: 'Account A is secondhand. It is mostly about buses.',
         fix: [{ at: 'secondhand.', to: 'firsthand.', o: ['a newsletter.'], why: 'Dovi was there. He shoveled the steps himself.' },
-          { at: 'city.', to: 'family.', o: ['buses.'], why: 'Dovi tells about his own steps and his own hands.' }],
-        say: 'Fix the two mistakes in Yanky\'s note.', how: ['Read Account A. Who wrote it? Was he there?', 'What does Dovi mostly tell about?'],
-        why: { q: 'Why does Account B focus on the whole city?', o: ['The office tells news for every family', 'The writer shoveled the steps', 'It is a diary'], a: 'The office tells news for every family' } },
+          { at: 'buses.', to: 'shoveling.', o: ['parents.'], why: 'Dovi tells about his own steps and his own hands.' }],
+        say: 'Fix the two mistakes in this note.', how: ['Read Account A. Who wrote it? Was he there?', 'What does Dovi mostly tell about?'],
+        why: { q: 'Why does Account B tell about everyone?', o: ['The office writes news for every family', 'The writer shoveled the steps', 'It is a diary'], a: 'The office writes news for every family' } },
       { type: 'combine', story: SNOW2, q: 'Join the proof and what it shows about Account A.',
-        a: 'Dovi was out shoveling in the snow.', b: 'His account is firsthand.', o: ['so', 'but', 'or'], j: 'so',
-        say: 'Join the proof and the kind of account.', how: ['Does the first part prove the second?', 'Try each word aloud.'],
+        a: 'His account is firsthand.', b: 'Dovi was out shoveling in the snow.', o: ['because', 'so', 'but'], j: 'because',
+        say: 'Join the proof and the kind of account.', how: ['Which part is the proof?', 'Read each join aloud. Does it make sense?'],
         why: { q: 'Why is "My hands froze" good proof?', o: ['Only someone outside could feel it', 'It tells the date', 'It is in both accounts'], a: 'Only someone outside could feel it' } },
       { type: 'storymap', story: SNOW2, q: 'Where does each fact appear?', slots: ['Only in Account A', 'In both accounts', 'Only in Account B'],
-        cards: ['His hands froze on the shovel.', 'Snow closed the yeshiva.', 'Forty buses stayed in the garage.'], extra: ['Dovi built a snowman in July.'],
+        cards: ['His hands froze on the shovel.', 'Snow closed the yeshiva.', 'Forty buses stayed in the garage.'], extra: ['The buses got stuck on the hill.'],
         say: 'Put each fact where it appears.', how: ['Look for each fact in both accounts.', 'One card is in neither account.'] }],
     done: '*Firsthand*: he was there. *Secondhand*: he heard. Compare what each tells.' });
 
@@ -369,29 +369,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- READ.COMP.L06.15 Why Accounts Differ: a letter home vs a faraway newspaper (teachback) ---------- */
   L('READ.COMP.L06.15', { style: 'teachback', band: 'E45', pic: '✉️', today: 'Explain why two accounts of one event differ',
     why: 'Where he stood and why he wrote change the account.',
-    hook: { kind: 'wouldyou', pic: '📰', t: 'Yossel writes home after a fire. A far newspaper writes too.',
+    hook: { kind: 'wouldyou', pic: '📰', t: 'Yossel writes to Bubby after a fire. A faraway paper writes too.',
       m: { type: 'photo', id: 'core-c45-b4-ch3-microfilm', file: 'core-c45-b4-ch3-microfilm.webp', w: 1100, h: 825, alt: 'Boys read an old newspaper on a microfilm screen', cap: 'An old newspaper from 1904' },
-      q: 'Which would sound calmer?', o: ['Yossel\'s letter to his mother', 'The faraway newspaper'],
-      pay: 'The letter. Yossel wants his mother *not to worry*.' },
+      q: 'Which would sound calmer?', o: ['Yossel\'s letter to Bubby', 'The faraway newspaper'],
+      pay: 'The letter. Yossel wants Bubby *not to worry*.' },
     learn: [
-      { t: 'How *close* was the writer? It changes what he can tell.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Saw it up close', 'Saw it from far away', 'Only heard about it'],
+      { t: 'How *close* was the writer? It changes what he can tell.', m: { type: 'organizer', shape: 'chain', join: 'farther', slots: ['Saw it up close', 'Saw it from far away', 'Only heard about it'],
           cards: ['Mendel, at the sukkah fire', 'A neighbor across the street', 'A cousin in another city'] } },
       { t: 'Ask *why* he wrote. That is his *purpose*.', act: { type: 'cloze', story: 'Mendel writes to his Bubby: "Don\'t worry. We are all fine."',
           t: 'He wrote to ___', o: ['comfort Bubby.', 'tell the news.', 'share a scary story.'], a: 'comfort Bubby.',
           say: 'Pick why Mendel wrote.', how: ['Who is the letter to?', 'What does he want her to feel?'] } }],
     play: [
-      { type: 'label', pic: 'letter', story: 'Yossel saw the fire from his shop door. Then he wrote to his mother.',
-        words: { date: 'Sunday', greeting: 'Dear Mama,', body: 'The fire was near our shop. We are safe. Do not worry.', closing: 'Love,', name: 'Yossel' },
+      { type: 'label', pic: 'letter', story: 'Yossel saw a sukkah catch fire next door. Then he wrote to Bubby.',
+        words: { date: 'Sukkos', greeting: 'Dear Bubby,', body: 'The fire next door is out. Our sukkah is fine. Do not worry.', closing: 'Love,', name: 'Yossel' },
         spots: [{ at: 'greeting', name: 'Who he writes to' }, { at: 'body', name: 'Calm words to comfort' }, { at: 'name', name: 'The one who saw it' }], extra: ['A news headline'],
         say: 'Label the parts that show why Yossel wrote.', how: ['Read the letter top to bottom.', 'Which part shows his purpose?'],
-        why: { q: 'Why does Yossel sound so calm?', o: ['He wants Mama not to worry', 'He did not see the fire', 'The fire was small'], a: 'He wants Mama not to worry' } },
-      { type: 'storymap', story: 'Three people tell about one fire on Main Street. The baker stood at his door. A boy watched from a far roof. A reporter phoned from another city.',
+        why: { q: 'Why does Yossel sound so calm?', o: ['He wants Bubby not to worry', 'He did not see the fire', 'The fire was small'], a: 'He wants Bubby not to worry' } },
+      { type: 'storymap', story: 'Three people tell about one fire on Main Street. The baker stood at his door. A boy watched from a far roof. A reporter in another city got the news by phone.',
         q: 'How close was each writer?', slots: ['Saw it up close', 'Saw it from far away', 'Only heard about it'],
         cards: ['The baker at his door', 'The boy on a far roof', 'The reporter in another city'], extra: ['A man who sang in shul'],
-        say: 'Put each writer on the ladder.', how: ['Find where each one was.', 'Phoning in is only hearing.'],
-        why: { q: 'How does the reporter know about the fire?', o: ['He only heard about it', 'He saw it up close', 'He saw it from far away'], a: 'He only heard about it' } },
-      { type: 'write', story: 'The reporter phoned from another city. He wrote news for many readers.', q: 'Why does the reporter\'s account sound different?', what: 'answer', sentence: true,
-        keys: [{ w: ['far', 'away', 'heard', 'phoned', 'another city', 'not there'], tip: 'Where was he? Tell it.' }, { w: ['news', 'readers', 'report', 'tell everyone', 'newspaper'], tip: 'Why did he write? Tell his purpose.' }],
+        say: 'Put each writer on the ladder.', how: ['Find where each one was.', 'Could he see it from where he was?'],
+        why: { q: 'Who can tell the most details?', o: ['The baker at his door', 'The boy on the far roof', 'The reporter in another city'], a: 'The baker at his door' } },
+      { type: 'write', story: 'A reporter in another city got the news by phone. His newspaper went to thousands of homes.', q: 'Why does his report sound different from Yossel\'s letter?', what: 'answer', sentence: true,
+        keys: [{ w: ['far', 'away', 'heard', 'phoned', 'another city', 'not there'], tip: 'Where was he? Tell it.' }, { w: ['news', 'readers', 'report', 'tell everyone', 'newspaper', 'thousands', 'homes'], tip: 'Why did he write? Tell his purpose.' }],
         min: 6, max: 25, model: 'He only heard about it from far away, and he wrote news for many readers.',
         say: 'Write two reasons his account is different.', how: ['Tell where he was.', 'Tell why he wrote.'] }],
     done: 'Ask *how close* he was, and *why* he wrote.' });
@@ -402,36 +402,36 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Why did Hershel write his letter?': 'Who is the letter to? What does he want them to feel?' });
 
   /* ---------- READ.COMP.L06.16 Skim and Scan: a library book for the science fair (levels) ---------- */
-  var MOTOR = 'The Electric Motor. HOW A MOTOR SPINS: A magnet pushes a wire. THE FIRST MOTORS: In 1821, a wire spun. In 1834, a motor ran a boat. MOTORS TODAY: In 1888, motors ran trolleys.';
+  var MOTOR = 'The Electric Motor. HOW A MOTOR SPINS: A magnet pushes a wire. THE FIRST MOTORS: In 1821, a wire spun. In 1838, a motor ran a boat. MOTORS AT WORK: In 1888, motors ran trolleys.';
   L('READ.COMP.L06.16', { style: 'levels', band: 'E45', pic: '🔋', today: 'Skim the headings and scan for one fact',
     why: 'You do not read every word to find one fact.',
-    hook: { kind: 'challenge', pic: '🔋', t: 'Moshe needs one fact for the science fair. The book has 40 pages.',
-      m: { type: 'photo', id: 'bulb-wired-to-battery', file: 'bulb-wired-to-battery.webp', w: 1100, h: 822, alt: 'Drawing of a light bulb joined by two wires to a battery', cap: 'Moshe\'s science fair project' },
+    hook: { kind: 'challenge', pic: '🔋', t: 'In the shul library, Moshe finds a motor book.',
+      m: { type: 'photo', id: 'bulb-wired-to-battery', file: 'bulb-wired-to-battery.webp', w: 1100, h: 822, alt: 'Drawing of a light bulb joined by two wires to a battery', cap: 'Moshe builds a circuit for the science fair' },
       q: 'Can you find it in one minute?', pay: 'Yes! *Skim* the headings. *Scan* for the key word.' },
     learn: [
       { t: '*Skim*: read the headings fast. *Scan*: hunt for one word.', m: { type: 'tiles', w: ['Skim: the headings', 'Scan: one word or number'], hi: [1] } },
       { t: 'To find *when*, scan for a year.', act: { type: 'findall', story: MOTOR,
-          grid: ['1821', 'magnet', 'HOW A MOTOR SPINS', '1834', 'trolleys', '1888'], find: ['1821', '1834', '1888'], findSay: 'year',
+          grid: ['1821', 'magnet', 'HOW A MOTOR SPINS', '1838', 'trolleys', '1888'], find: ['1821', '1838', '1888'], findSay: 'year',
           say: 'Tap every year on the page.', how: ['A year is a number like 1900.', 'Skip the words. Hunt numbers.'] } }],
     play: [
       { type: 'timeline', story: MOTOR, start: 'Earliest', end: 'Latest', cards: ['First year', 'Next year', 'Last year'],
         events: [['A motor runs a boat.', 1, 'Scan for the year next to boat.'], ['Motors run trolleys.', 2, 'Scan for trolleys.'], ['A wire spins near a magnet.', 0, 'Scan for the smallest year.']],
         say: 'Find each year. Put the events in order.', how: ['Find the key word, then the year beside it.', 'Smaller years came first.'],
         why: { q: 'Why scan instead of reading every word?', o: ['You need only one fact, a year', 'Scanning reads every word', 'Headings have no facts'], a: 'You need only one fact, a year' } },
-      { type: 'storymap', story: MOTOR, q: 'Skim the headings. Which one answers each question?', slots: ['HOW A MOTOR SPINS', 'THE FIRST MOTORS', 'MOTORS TODAY'],
-        cards: ['Why does the wire turn?', 'Who built the first motor?', 'What do motors run now?'], extra: ['What is inside a battery?'],
+      { type: 'storymap', story: MOTOR, q: 'Skim the headings. Which one answers each question?', slots: ['HOW A MOTOR SPINS', 'THE FIRST MOTORS', 'MOTORS AT WORK'],
+        cards: ['Why does the wire turn?', 'When did a wire first spin?', 'What jobs did motors do?'], extra: ['What is inside a battery?'],
         say: 'Put each question under its heading.', how: ['Read only the headings first.', 'One question is not in this book.'],
         why: { q: 'Why does "What is inside a battery?" fit no heading?', o: ['No heading is about batteries', 'It belongs under THE FIRST MOTORS', 'Headings never answer questions'], a: 'No heading is about batteries' } },
-      { type: 'write', story: 'Moshe\'s question: "When did motors first run trolleys?"', q: 'What will you scan for, and what is the answer?', what: 'answer', sentence: false,
-        keys: [{ w: ['year', 'date', 'number', 'trolley', 'trolleys'], tip: 'What kind of word do you scan for?' }, { w: ['1888'], tip: 'Scan MOTORS TODAY for the year.' }],
+      { type: 'write', story: MOTOR + ' Moshe asks: "When did motors first run trolleys?"', q: 'What will you scan for, and what is the answer?', what: 'answer', sentence: false,
+        keys: [{ w: ['year', 'date', 'number', 'trolley', 'trolleys'], tip: 'What kind of word do you scan for?' }, { w: ['1888'], tip: 'Scan MOTORS AT WORK for the year.' }],
         min: 3, max: 15, model: 'Scan for a year near trolleys: 1888.',
         say: 'Write the key word, then the answer.', how: ['When asks for a year.', 'Find trolleys, then read the year beside it.'] }],
     done: '*Skim* the headings. *Scan* for the one fact you need.' });
 
   HOW('READ.COMP.L06.16', {
     'To find WHEN the first battery was built, scan for...': 'When asks for a time. What kind of word shows a time?',
-    '"What did Volta stack to build his battery?" Under which heading is the answer?': 'Skim the headings. Which one is about building the first battery?',
-    '"What does a charger do?" Under which heading is the answer?': 'Skim the headings. Which one is about batteries running out?' });
+    '"What did Volta stack to build his battery?" Under which heading is the answer?': 'Volta lived long ago. Skim for the heading about long ago.',
+    '"What does a charger do?" Under which heading is the answer?': 'What problem does a charger fix? Find that heading.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
