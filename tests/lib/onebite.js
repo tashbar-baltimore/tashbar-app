@@ -115,6 +115,13 @@ function obkStep(wrong) {
         if (s.o >= 10 && s.t < 19) return tap('trade', 'o'); if (s.t >= 10 && s.h < 9) return tap('trade', 't');
         for (const k of ['h', 't', 'o']) { if (s[k] < want[k]) return tap('add', k); if (s[k] > want[k]) return tap('rm', k); }
         return check(); }
+      if (OBK.types.scene3d.facts && OBK.types.scene3d.facts(d)) {   /* the solids (KIT-WISHLIST line 4b): open the net, count faces and corners, tap each part */
+        if (d.task === 'unfold' && s.step === 'open') return tap('open');
+        if (d.task === 'unfold' && d.model === 'cylinder') return tap('face', w ? 'top' : 'side');
+        if (d.task === 'vertices') { if (w) return tap('face', d.model === 'cube' ? 'f' : 'base'); const vi = [...app.querySelectorAll('.s3-vx')].map(e => +e.dataset.k).find(i => !s.vl[i]); return tap('vert', vi); }
+        if (d.task === 'explore') { const pt = Object.keys(d.parts).find(x => !s.seen[x]); return click(q('[data-part="' + pt + '"]')) ? 'part' : 'no part ' + pt; }
+        if (w && q('.s3-sf[data-k=side]')) return tap('face', 'side');
+        const fk = [...app.querySelectorAll('.s3-sf[data-part=face], .s3-sf[data-part=base]')].map(e => e.dataset.k).find(x => !s.lit[x]); return tap('face', fk); }
       return 'unknown scene3d model ' + d.model; }
     /* write (src/CoreKitActs.html): he types into the box (an input event, as a keyboard sends); a wrong first try leaves a key idea out */
     case 'write': { const box = app.querySelector('.cka-wrin'); if (!box) return 'no writing box';
