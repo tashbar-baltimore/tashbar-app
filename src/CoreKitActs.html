@@ -43,8 +43,9 @@
              key is found he still compares his own with one good way and taps "Mine says it all" (offered only for the exact words that found every part and
              hit no trap; the box locks until he taps "Let me fix mine") or "Let me fix mine"; a 4th try that still misses shows his words and one good way. traps:[{w:[...], tip}] name wrong
              ideas (soft:true for a small detail: a note, not a try; a GIST or summary also catches "I think", "boring"). With a starter, min and max count his own words. A phrase key may skip one word ("from a tall tree"). With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
-             (-s, -ed, -ing) still count; numbers must be exact. order:[0, 1, 2] (key numbers) asks for those keys in that order (a retell: start, middle,
-             end, lesson); each is looked for after the one before, so a lesson word in the middle does not count; out of order gives that key's tip (or orderTip) as a try. After a right answer the model shows as "Another good way". The model must pass its own
+             (-s, -ed, -ing) still count; numbers must be exact. order:[0, 1, 2] (key numbers) asks for those keys in that order, sentence by sentence
+             (a retell: start, middle, end, lesson); a lesson word in the middle does not count; out of order gives orderTip (or "tell the parts in order")
+             as a try, and the last key not at the end gives its own tip. After a right answer the model shows as "Another good way". The model must pass its own
              check, or err() refuses the activity. Grade 2 and up (not for K-1 games).
    organizer {type:'organizer', shape:'chain', cards:['The heater broke.','The shul got cold.','The men wore coats.'], show:[0], extra:['It was Purim.']}
              a reading organizer that LOOKS like its idea (KIT-WISHLIST 3): shape chain (cause, effect, effect with arrows; join:'so'),
@@ -1122,12 +1123,25 @@
     return t; }
   function WR_KEYW(d) { var o = []; wrKeys(d).forEach(function (k) { k.w.forEach(function (f) { o = o.concat(wrWords(f)); }); }); return o; }
   function wrKeyHit(cw, k) { return k.w.some(function (f) { return wrHas(cw, f, k.neg === false); }); }
-  /* order:[k, k, ...] (key numbers from 0): those keys must come in that order. Each is found at its first hit AFTER the one before, so
-     "he tried again" in the middle is not the lesson "try again" when the lesson must come after the end. Returns the first key out of place, or -1. */
-  function wrOrderMiss(cw, d) { if (!isArr(d.order)) return -1; var K = wrKeys(d), pos = -1;
-    for (var j = 0; j < d.order.length; j++) { var k = K[d.order[j]], best = -1; if (!k) continue;
-      k.w.forEach(function (f) { var a = wrAt(cw, f, k.neg === false, false, pos + 1); if (a >= 0 && (best < 0 || a < best)) best = a; });
-      if (best < 0) return d.order[j]; pos = best; } return -1; }
+  /* order:[k, k, ...] (key numbers from 0): those keys must come in that order, sentence by sentence (two parts in one sentence are fine).
+     Each is looked for in the sentence of the one before or later, so "he tried again" in the middle is not the lesson "try again" when the
+     lesson must come after the end; a hit inside a later key's phrase ("give up" in "never give up") does not count for the earlier key; a key
+     he may leave out (need) and did leave out is skipped. Returns the first key that cannot be placed, or -1. */
+  function wrSentHits(full, k, later) { var out = [];
+    S(full).split(/[.!?]+/).forEach(function (x, si) { var cw = wrClauses(x), hit = false;
+      k.w.forEach(function (f) { var from = 0, a, n = wrWords(f).length;
+        while (!hit && (a = wrAt(cw, f, k.neg === false, false, from)) >= 0) { from = a + 1;
+          var inside = later.some(function (L) { return L.w.some(function (g) { var m = wrWords(g).length, b = 0, c; if (m <= n) return false;
+            while ((c = wrAt(cw, g, L.neg === false, false, b)) >= 0) { if (c <= a && a < c + m + 1) return true; b = c + 1; } return false; }); });
+          if (!inside) hit = true; } });
+      if (hit) out.push(si); });
+    return out; }
+  function wrOrderMiss(full, d) { if (!isArr(d.order)) return -1; var K = wrKeys(d), at = 0;
+    for (var j = 0; j < d.order.length; j++) { var k = K[d.order[j]]; if (!k) continue;
+      var hits = wrSentHits(full, k, d.order.slice(j + 1).map(function (x) { return K[x]; }).filter(Boolean));
+      if (!hits.length && !wrKeyHit(wrClauses(full), k)) continue;   /* left out, and need allows it */
+      var ok = hits.filter(function (si) { return si >= at; }); if (!ok.length) return d.order[j]; at = ok[0]; }
+    return -1; }
   function wrNeed(d) { var n = wrKeys(d).length; return num(d.need) ? Math.min(d.need, n) : n; }
   function wrMin(d) { return num(d.min) ? d.min : 3; }
   function wrMax(d) { return num(d.max) ? d.max : 20; }
@@ -1135,7 +1149,7 @@
   function wrFull(d, t) { if (!d.start) return S(t).trim(); var st = S(d.start).trim(), m = S(t).trim(); if (m.toLowerCase().indexOf(st.toLowerCase()) === 0) m = m.slice(st.length).trim(); return (st + ' ' + m).trim(); }   /* he retyped the starter: it is not doubled */
   var WR_JUNK = 'blah bla lol haha hahaha hehe idk lmao umm um uh yay yayy ok okay omg wow'.split(' ');
   var WR_GLUE = 'a an the his her its their my our your in on at to of with from by he she they we into for up out off'.split(' ');
-  var WR_VERB = 'made took ran ate saw went came fell gave found flew sat put won lost told said left brought bought caught built wrote broke kept slept grew rode sang drank drove fed hid hit hung knew led let lit met paid read rose sent shook shot shut sold spent stood stuck swam taught thought threw tore wore woke can will could would should must'.split(' ');
+  var WR_VERB = 'keep keeps kept stop stops start starts ask try help give say made took ran ate saw went came fell gave found flew sat put won lost told said left brought bought caught built wrote broke kept slept grew rode sang drank drove fed hid hit hung knew led let lit met paid read rose sent shook shot shut sold spent stood stuck swam taught thought threw tore wore woke can will could would should must'.split(' ');
   function wrSent(d) { return d.sentence != null ? !!d.sentence : !/^(headline|caption|title|label|list|word|words|topic)$/i.test(S(d.what)); }
   /* the whole check, used by judge() and by err() on the model: returns '' (good) or {msg, soft}; soft = only the length, not a miss */
   function wrCheck(d, full) { var n = wrCount(full) - (d.start ? wrCount(d.start) : 0), ws = wrWords(full), K = wrKeys(d), mn = wrMin(d), mx = wrMax(d);   /* with a starter, min and max count his own words */
@@ -1158,8 +1172,7 @@
     var hit = K.filter(function (k) { return wrKeyHit(cw, k); }).length;
     if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !wrKeyHit(cw, k); })[0];
       return { msg: (miss && miss.tip) || 'Look at it again. Something big is missing. Try to add it.', near: hit >= wrNeed(d) - 1 }; }
-    var om = wrOrderMiss(cw, d); if (om >= 0) { var ot = S(K[om].tip || 'What comes next?').replace(/^look again:?\s*/i, ''); ot = ot.charAt(0).toUpperCase() + ot.slice(1);
-      return { msg: om === d.order[d.order.length - 1] ? (K[om].tip || 'Look again: what comes last?') : (S(d.orderTip) || 'Look again: tell it in order. ' + ot), near: true }; }   /* the last key missing after the rest: its own tip */
+    var om = wrOrderMiss(full, d); if (om >= 0) return { msg: om === d.order[d.order.length - 1] ? (K[om].tip || 'Look again: what comes last?') : (S(d.orderTip) || 'Look again: tell the parts in order, from first to last.'), near: true };   /* the last key not after the rest: its own tip */
     if (d.own) { var me = ws.join(' '); if (wrPass(d).some(function (x) { var b = wrWords(x).join(' '); return b.split(' ').length >= 3 && (' ' + me + ' ').indexOf(' ' + b + ' ') >= 0; })) return { msg: 'Those are the text\'s words. Try to say it in your own words.' }; }
     if (d.caps) { var t = S(full).trim(); if (!d.start && !/^["“]?[A-Z0-9א-ת]/.test(t)) return { soft: true, msg: 'Look at the first letter. Start with a capital letter.' }; if (wrSent(d) && !/[.!?]["”]?$/.test(t)) return { soft: true, msg: 'Look at the end. Finish with a period, ? or !' }; }
     return ''; }
