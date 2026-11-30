@@ -161,6 +161,139 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why is yours a theme, not an event?', o: ['It is a lesson for anyone', 'It tells what Netanel did', 'It names the topic, bar mitzvah'], a: 'It is a lesson for anyone' } } ],
     done: 'A *theme* is the lesson for everyone.' });
 
+  /* ===== Batch 2 (READ.LIT.L05.01, .02, .07, .08). Plan: docs/lesson-redesign/plans/G4-READ.LIT.md, "Batch 2". ===== */
+
+  /* .01 Summarize the Story: a family car trip; he sorts big parts from small ones, joins Wanted and But, then finishes the summary. */
+  var TRIP = ['On Sunday, the Mizrahi family drove to the state park.', 'Chananya wanted to see the big waterfall.', 'But Abba missed the exit.',
+    'Soon the GPS lost its signal!', 'So Chananya opened the old paper map.', 'He found the right road and called out each turn.',
+    'Then they parked by the waterfall, just before sunset.'];
+  L('READ.LIT.L05.01', { style: 'build', band: 'E45', pic: '🚗',
+    today: 'Sum up a story in a few words, in order',
+    hook: { kind: 'guess', pic: '🚗', t: 'Abba asks, "How was the trip?" Avishai talks for ten minutes.',
+      q: 'How many sentences does a good summary need?', o: ['One or two', 'About ten', 'About fifty'],
+      pay: 'Just a few! A *summary* keeps only the big parts.' },
+    learn: [
+      { t: 'A *summary* tells the big parts, in order.',
+        m: { type: 'scene', e: '✋', t: 'One finger for each: Somebody, Wanted, But, So, Then.' },
+        act: { type: 'storymap', story: 'Ari wanted the front seat. But his brother got there first. So they took turns. Ari sat in front on the way home.',
+          slots: ['Somebody', 'Wanted', 'But', 'So', 'Then'], cards: ['Ari', 'the front seat', 'his brother got there first', 'they took turns', 'Ari sat in front on the way home'],
+          say: 'Build the five-finger map for Ari\'s story.', how: ['Somebody is who. Wanted is his goal.', 'But is what got in the way. So and Then tell the end.'] } },
+      { who: { q: 'Story: Kobi lost his hat at the beach. He dug in the sand. A lifeguard found it. Which is the better *summary*?', o: [['Ruvi', 'Kobi dug in the sand.'], ['Simcha', 'Kobi lost his hat, searched, and a lifeguard found it.']], a: 1,
+        why: 'A *summary* needs the problem and the end. Ruvi gives one step.' } } ],
+    play: [
+      { type: 'findall', story: TRIP.join(' '), q: 'The Waterfall Trip',
+        grid: ['The GPS lost its signal.', 'The trip was on a Sunday.', 'Chananya used the paper map.', 'The map was old.', 'They got to the waterfall.', 'He called out each turn.'],
+        find: ['The trip was on a Sunday.', 'The map was old.', 'He called out each turn.'], findSay: 'small detail',
+        say: 'Tap every small detail a summary can skip.', how: ['Ask: would the story still make sense without it?', 'Big parts are the trouble and how it ends.'],
+        why: { q: 'Why can a summary skip "The map was old"?', o: ['It is the problem', 'It does not change what happens', 'It is how the story ends'], a: 'It does not change what happens' } },
+      { type: 'combine', story: TRIP.join(' '), a: 'Chananya wanted to see the waterfall.', b: 'Abba missed the exit.', o: ['but', 'so', 'because'], j: 'but',
+        say: 'Join what he wanted to what got in the way.', how: ['Read both parts.', 'Try each word. Which one shows a problem?'],
+        why: { q: 'Why does but fit here?', o: ['It shows what got in the way', 'It gives the reason he wanted it', 'It tells how it ended'], a: 'It shows what got in the way' } },
+      { type: 'write', story: TRIP.join(' '), q: 'Finish the summary: So and Then', start: 'Chananya wanted to see the waterfall, but Abba missed the exit. So',
+        keys: [{ w: ['map', 'maps'], tip: 'Tell what Chananya did to fix it.', neg: false },
+          { w: ['reached', 'arrived', 'got there', 'got to', 'made it', 'parked', 'sunset', 'saw the waterfall', 'found the waterfall', 'found it', 'there in time'], tip: 'Tell how it ended.', neg: false }],
+        traps: [{ w: ['swam', 'swim', 'lake', 'ice cream', 'went home', 'gave up', 'never found', 'got lost forever'], tip: 'Look again: is that what happened in the story?' },
+          { w: ['sunday', 'gps', 'old map', 'each turn', 'torn'], tip: 'That is a small detail. Keep only the big parts.', soft: true }],
+        min: 5, max: 20, model: 'Chananya wanted to see the waterfall, but Abba missed the exit. So Chananya read the map, and they got there before sunset.',
+        say: 'Finish the summary. Tell the So and the Then.', how: ['So: what did Chananya do?', 'Then: how did it end?'],
+        why: { q: 'Why is yours a good summary?', o: ['It tells every small detail', 'It names the day of the trip', 'It keeps the big parts in order'], a: 'It keeps the big parts in order' } } ],
+    done: '*Somebody*, Wanted, But, So, Then: the story in a few words.' });
+
+  /* .02 Who's Telling?: a ball game in the park; he finds the clue words, turns the story into first person, then tells his own catch. */
+  var GAME = ['Sunday afternoon, the boys played ball in the park.', 'Yonatan stood in left field.', 'A high fly ball came his way.', 'He ran back, back, back.',
+    'He stretched out his glove.', 'The ball dropped right into it!', 'His team cheered.', 'Yonatan grinned and tossed the ball to the pitcher.'];
+  L('READ.LIT.L05.02', { style: 'discover', band: 'E45', pic: '⚾',
+    today: 'Tell who is telling: first person or third person',
+    hook: { kind: 'compare', pic: '⚾', t: 'One says: "I caught the ball!" Another says: "Yonatan caught the ball!"',
+      q: 'Who is telling each one?', pay: 'The first is told by the *catcher*. The second, by someone *watching*.' },
+    learn: [
+      { t: '*First person*: the teller says I, me, my, we.',
+        act: { type: 'findall', grid: ['I', 'he', 'my', 'they', 'we', 'his', 'me', 'him'], find: ['I', 'my', 'we', 'me'], findSay: 'first-person word',
+          say: 'Tap every first-person word.', how: ['First person is the teller talking about himself.', 'Would a boy say it about himself?'] } },
+      { t: '*Third person*: he, his, they, or a name.',
+        m: { type: 'scene', e: '🏟️', t: 'Playing on the field: first person. Watching from the stands: third person.' } } ],
+    play: [
+      { type: 'edit', story: GAME.join(' '), q: 'Yonatan tells it himself', t: 'He stretched out his glove. The ball dropped right into it!',
+        fix: [{ at: 'He', to: 'I', o: ['They', 'You'], why: 'Yonatan tells it, so he says I.', hint: 'Yonatan is talking about himself.' },
+          { at: 'his', to: 'my', o: ['their', 'your'], why: 'His own glove is my glove.', hint: 'Whose glove is it? Yonatan is talking.' }],
+        say: 'Fix two words so Yonatan tells it himself.', how: ['Find the words that point at Yonatan from outside.', 'Change each one to a first-person word.'],
+        why: { q: 'Why did "He" change?', o: ['Yonatan is now the teller', 'The ball changed', 'The pitcher is talking'], a: 'Yonatan is now the teller' } },
+      { type: 'organizer', shape: 'compare', story: GAME.join(' '), cols: ['First person', 'Third person'], rows: ['Who tells it', 'Clue words'],
+        cards: ['A boy inside the story', 'I, me, my, we', 'Someone outside the story', 'he, his, they, a name'],
+        say: 'Fill in the chart for the two kinds of tellers.', how: ['Read each card.', 'Ask: inside the story, or outside it?'],
+        why: { q: 'Why is the park story third person?', o: ['It has a ball game', 'It uses he, his and Yonatan', 'It is very short'], a: 'It uses he, his and Yonatan' } },
+      { type: 'write', story: GAME.join(' '), q: 'Yonatan tells his catch', start: 'I',
+        keys: [{ w: ['caught', 'catch', 'grabbed', 'ran', 'stretched', 'jumped', 'dove', 'got', 'reached', 'held', 'tossed', 'threw'], tip: 'Tell what you did when the ball came.', neg: false },
+          { w: ['my', 'me', 'we', 'our', 'mine'], tip: 'Add one more first-person word, like my or me.', neg: false }],
+        traps: [{ w: ['he ran', 'he caught', 'he grabbed', 'he stretched', 'he jumped', 'he dove', 'his glove', 'his hand', 'yonatan ran', 'yonatan caught', 'yonatan grabbed', 'yonatan stretched', 'yonatan jumped'], tip: 'Yonatan is telling it. Say I and my, not he or his.' }],
+        min: 4, max: 16, model: 'I ran back and caught the ball in my glove.',
+        say: 'Write the catch as Yonatan, with I and my.', how: ['You are Yonatan. What did you do?', 'Use my or me once more.'],
+        why: { q: 'Why is yours first person?', o: ['It is about baseball', 'It uses I and my', 'It has a name in it'], a: 'It uses I and my' } } ],
+    done: '*I* and my: first person. He and a name: third person.' });
+
+  /* .07 What the Narrator Knows: a science fair told by "I" (Elisha); three rising levels. */
+  var FAIR = ['I set my volcano on the table at the science fair.', 'My hands were shaking.', 'Boaz stood by his solar oven.', 'He did not look at me.',
+    'Rabbi Fried tasted a cookie from the oven.', 'I heard him say, "Wonderful!"', 'Then I poured in the vinegar.', 'Foam rushed over the top, and everyone clapped.', 'I felt proud.'];
+  L('READ.LIT.L05.07', { style: 'levels', band: 'E45', pic: '🌋',
+    today: 'Tell what an "I" teller can and cannot know',
+    hook: { kind: 'riddle', pic: '👀', t: 'I am telling you a story. I can see your face.',
+      q: 'What can I NOT know about you?', o: ['What you are thinking', 'What your face looks like', 'What you just said'],
+      pay: 'Your *thoughts*! An "I" teller cannot see inside you.' },
+    learn: [
+      { t: 'An "I" teller knows his own *thoughts* and *feelings*.',
+        m: { type: 'scene', e: '🧠', t: 'Inside me: my thoughts. Around me: what I see and hear. Inside you: I cannot see.' },
+        act: { type: 'cloze', story: 'I peeked at the judges. My heart pounded.', t: '"My heart pounded" is the teller\'s own ___.', o: ['feeling', 'guess', 'secret'], a: 'feeling',
+          say: 'Fill in what kind of line it is.', how: ['Is it inside the teller himself?', 'His heart, his feeling.'] } },
+      { t: 'He also knows what he *saw* or *heard*.',
+        act: { type: 'combine', a: 'I heard the crowd clap.', b: 'I felt proud.', o: ['so', 'but', 'until'], j: 'so',
+          say: 'Join what he heard to what he felt.', how: ['Read both lines.', 'Try each word. Which one makes sense?'] } },
+      { who: { q: 'Elisha writes: "Boaz secretly wished he had won." Can Elisha know that?', o: [['Kalman', 'Yes, Elisha stood right next to him.'], ['Mendy', 'No, it is a wish inside Boaz.']], a: 1,
+        why: 'An "I" teller cannot see *inside* another boy.' } } ],
+    play: [
+      { type: 'sort', bins: ['Inside the teller', 'He saw or heard it', 'Inside someone else'],
+        cards: [['I was scared the foam would not come.', 0], ['My mouth went dry.', 0], ['Rabbi Fried picked up a cookie.', 1], ['Boaz turned his back.', 1], ['Boaz was sure he would win.', 2], ['The judge liked my volcano best, deep down.', 2]],
+        say: 'Sort each line Elisha might write.', how: ['Ask: is it inside Elisha?', 'Did he see or hear it? Or is it inside someone else?'],
+        why: { q: 'Why can\'t Elisha write "Boaz was sure he would win"?', o: ['It is inside Boaz', 'It is too long', 'It happened before the fair'], a: 'It is inside Boaz' } },
+      { type: 'organizer', shape: 'web', story: FAIR.join(' '), center: 'What Elisha can know', hub: 'The "I" teller', slots: ['Can know', 'Can know', 'Can know'],
+        cards: ['My hands were shaking.', 'Rabbi Fried tasted a cookie.', 'Everyone clapped.'],
+        extra: ['Boaz felt jealous inside.', 'Rabbi Fried was thinking about lunch.'],
+        tell: { 'Boaz felt jealous inside.': 'That is inside Boaz. Elisha cannot see it.', 'Rabbi Fried was thinking about lunch.': 'That is inside Rabbi Fried. Elisha cannot see it.' },
+        say: 'Build Elisha\'s web. Leave out what he cannot know.', how: ['Find each card in the story.', 'Ask: can Elisha feel it, see it or hear it?'],
+        why: { q: 'Why does "Everyone clapped" belong?', o: ['It is inside Boaz', 'It is a secret', 'Elisha heard it'], a: 'Elisha heard it' } },
+      { type: 'edit', story: FAIR.join(' '), q: 'Elisha\'s next line', t: 'Boaz thought my volcano was silly.',
+        fix: [{ at: 'thought', to: 'said', o: ['knew', 'felt'], why: 'Elisha can hear what Boaz says.', hint: 'Which word is something Elisha could hear?' }],
+        say: 'Fix one word so Elisha can know it.', how: ['Can Elisha see inside Boaz?', 'Pick a word for something he could hear.'],
+        why: { q: 'Why does "said" work?', o: ['Elisha can hear it', 'It is Elisha\'s own feeling', 'It is shorter'], a: 'Elisha can hear it' } } ],
+    done: 'Inside me, *seen* or *heard*: I know it. Inside you: I don\'t.' });
+
+  /* .08 Read It, Hear It: a class trip to a farm; he hears a reader and compares each part with the page. */
+  var FARM = ['Our class visited Mr. Levin\'s farm.', 'A little lamb ran up to the fence.', 'Shaya reached out his hand.', 'The lamb sniffed it and said, "Baa!"',
+    'Shaya laughed.', 'Then the lamb trotted off to find its mother.', 'Mr. Levin whispered, "She is only two days old."'];
+  L('READ.LIT.L05.08', { style: 'mission', band: 'E45', pic: '🐑',
+    today: 'Compare a story on the page with the story you hear',
+    hook: { kind: 'fact', pic: '🎧', t: 'Story readers sometimes add sounds, music and voices.',
+      q: 'Is a recording always the same as the page?', pay: 'Not always! It can *follow*, *add* or *leave out*.' },
+    learn: [
+      { t: 'Hear a part. Find it on the *page*. Compare.',
+        m: { type: 'scene', e: '📄', t: 'Page: "The dog barked loudly." Recording: a loud bark. It follows the page.' } },
+      { t: 'A recording can *follow*, add or leave out.',
+        act: { type: 'match', pairs: [['The voice whispers where the page says "whispered."', 'Follows the page'], ['A bell rings, but the page never says so.', 'Adds something'], ['A line on the page is never heard.', 'Leaves something out']],
+          say: 'Match each note to what the recording does.', how: ['Is it on the page?', 'Did you hear all of the page?'] } } ],
+    play: [
+      { type: 'listen', story: FARM.join(' '), q: 'Page: "A little lamb ran up to the fence. Shaya reached out his hand."', hear: 'A little lamb ran up to the fence.',
+        o: ['Shaya reached out his hand.', 'A little lamb ran up to the fence.', 'The lamb said, Baa!'], a: 'Shaya reached out his hand.',
+        say: 'Listen. Tap the page line the reader left out.', how: ['Read the page lines first.', 'Listen. Which line did you not hear?'],
+        why: { q: 'Why is that "leaves something out"?', o: ['The reader added a sound', 'It is on the page, but not heard', 'The reader whispered it'], a: 'It is on the page, but not heard' } },
+      { type: 'storymap', story: FARM.join(' '), slots: ['Follows the page', 'Adds something', 'Leaves something out'],
+        cards: ['Mr. Levin\'s words come in a soft whisper.', 'A cow moos at the very start.', 'You never hear "Shaya laughed."'],
+        extra: ['The reader is Shaya\'s uncle.'],
+        say: 'Put each recording note in its box.', how: ['Find the part on the page first.', 'Ask: did the page ask for it, not have it, or lose it?'],
+        why: { q: 'Why does the whisper follow the page?', o: ['The page says "whispered"', 'Whispers are always added', 'The page never says it'], a: 'The page says "whispered"' } },
+      { type: 'dictation', q: 'Page: "Then the lamb trotted off to find its mother."', hear: 'Then the lamb trotted off.', w: ['Then', 'the', 'lamb', 'trotted', 'off.'], extra: ['to', 'find'],
+        say: 'Listen. Build only the words the reader says.', how: ['Listen to the whole line first.', 'Build only what you hear, not the page.'],
+        why: { q: 'What did this reader leave out?', o: ['Then the lamb', 'trotted off', 'to find its mother'], a: 'to find its mother' } } ],
+    done: 'Hear it, find it on the page: *follows*, *adds* or *leaves out*.' });
+
   /* "How to do it" for the fixed check questions (src/CoreDataC455.html): the way, never the answer. */
   HOW('READ.LIT.L05.03', {
     'What is the PROBLEM in The Flat Tire?': 'The problem is what goes wrong.\nFind the first bad surprise in the story.\nTap the card that tells it.',
@@ -178,6 +311,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'What is the theme of "The Sukkah Lantern"?': 'Find how Ezra acts at the start and at the end.\nWhat did he learn?\nTap the lesson that fits that change.',
     '"Ezra tapes paper walls for a lantern." Is it a theme?': 'A theme is a lesson for anyone.\nAn event tells what one person did.\nA topic is one or two words.',
     'Ezra asks, "can you hold the corners while I tape them?" What does this line show?': 'Read what Ezra said at the start.\nCompare his words at the start and here.' });
+
+  HOW('READ.LIT.L05.07', {
+    '"I wanted to disappear." Can Tzvi Hirsch, the "I", know this? How?': 'Ask: is it inside his own head?\nOr did he see or hear it?\nOr is it inside someone else?',
+    '"It glided all the way past the water fountain". Can Tzvi Hirsch know this?': 'Ask: is it inside his own head?\nOr did he see or hear it?\nOr is it inside someone else?',
+    'Could Tzvi Hirsch tell us Binyamin\'s secret thoughts as he folded?': 'Ask: is it inside his own head?\nOr did he see or hear it?\nOr is it inside someone else?' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
