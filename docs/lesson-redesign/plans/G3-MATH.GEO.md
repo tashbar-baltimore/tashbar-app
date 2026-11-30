@@ -18,14 +18,14 @@
 | **Method** | Discovery and building. Hook: three different tiles share one name. I do / we do in LEARN (draw one, find equal ticks, test corners with the L, build the needs chart), you do in TRY IT (help partly hidden). Concrete drawn shapes with math marks, then words. Retrieval: Gr 2 sides and corners. |
 | **Style** | `workshop` (Tatty and Shmuel tile the new porch). |
 | **Setting (A7)** | Tatty tiles the new porch; Shmuel helps; Avi, his friend, has a wrong idea. |
-| **Hook** | `notice`; three drawn tiles: a square, a long rectangle, a slanted rhombus. t "Tatty picks three tiles for the new porch." q "What is the same about all three?" pay "Each one has *4 straight sides*. Each one is a *quadrilateral*!" |
-| **Learn 1** | "A *quadrilateral* is any shape with 4 straight sides." `polygon` want quadrilateral, 5 x 4 dots. say "Draw a tile with 4 straight sides." how: one dot at each *corner*; tap your first dot to end it; a triangle has only 3 sides. |
-| **Learn 2** | "A *rhombus* has 4 *equal sides*. Same ticks mean same length." `findall` of 6 drawn, marked tiles (square, rhombus, rectangle, kite, turned square, trapezoid); find the 3 with 4 equal sides: the square, the rhombus and the turned square. Discovery: squares count too. The kite, rectangle and trapezoid have SOME equal ticks (the honest traps). |
-| **Learn 3** | "A *rectangle* has 4 *square corners*, like a page." Move: make an L with thumb and finger; hold it to each corner of a page. |
-| **Learn 4** | "A *square* has both: equal sides and square corners." `organizer` compare: cols Rhombus / Rectangle, rows Sides / Corners; cards "4 equal sides", "its sides might not all be equal", "its corners might not be square", "4 square corners". This is the exact reasoning of the check questions "Is every rhombus a square?" and "Is every rectangle a square?". |
-| **Try 1** `sort` | "Tatty's leftover tiles." Bins Rhombus / Rectangle / Not either; cards: rhombus, long rectangle, wide rectangle, kite, trapezoid, uneven 4-sided tile (all drawn with marks). The "not either" bin is 3.G.1's "quadrilaterals that are none of these". |
+| **Hook** | `notice`; three drawn tiles: a square, a long rectangle, a slanted rhombus. t "Tatty picks three tiles for the new porch." q "What is the same about all three?" Guess buttons: 4 straight sides / 4 equal sides / 4 square corners (each wrong one is true of two tiles only, so he must check all three). pay "Each one has *4 straight sides*. Each one is a *quadrilateral*!" |
+| **Learn 1** | "A *quadrilateral* is any shape with 4 straight sides." `polygon` want quadrilateral, 5 x 4 dots. say "Draw a tile with 4 straight sides." |
+| **Learn 2** | "A *rectangle* has 4 corners just like a page." Picture: two drawn rectangles with the corner boxes. `cloze` "Look at the little boxes in these corners. A box means a ___ corner." (square / pointy / round). how: make an L with your thumb and finger; hold it to a corner with a box. This teaches the box mark before any screen uses it. |
+| **Learn 3** | "A *rhombus* has 4 *equal sides*. Same ticks mean same length." `findall` of 6 drawn, marked tiles (square, rhombus, rectangle, kite, turned square, trapezoid); find the 3 with 4 equal sides: the square, the rhombus and the turned square. Discovery: squares count too. The kite, rectangle and trapezoid have SOME equal ticks (the honest traps). |
+| **Learn 4** | "A *square* has both: equal sides and square corners." Move: trace a square in the air, say "same" on each side and "L" at each corner. `organizer` compare, cols Rhombus / Square / Rectangle, rows Sides / Corners; cards "all 4 sides equal", "equal sides, like a rhombus", "sides do not have to be equal", "corners do not have to be square", "square corners, like a rectangle", "all 4 corners square". He builds "a square is both" in the middle column. |
+| **Try 1** `sort` | "Tatty's leftover tiles." Bins Rhombus / Rectangle / Neither; cards: rhombus, long rectangle, wide rectangle, kite, trapezoid, uneven 4-sided tile (all drawn with marks). The "not either" bin is 3.G.1's "quadrilaterals that are none of these". |
 | **Try 2** `polygon` | "Tatty needs one more tile for the middle." Draw a square on 5 x 5 dots. The kit refuses a shape without 4 square corners or with unequal sides, and says which. |
-| **Try 3** `barmodel` times | Picture: the marked rhombus. "Shmuel's rhombus tile has 4 sides. Each side is 6 cm. Tatty glues gold trim all the way around it. How many cm of trim?" He picks Equal groups, places 6 and 4, picks ×, types 24. |
+| **Try 3** `barmodel` times | Picture: the marked rhombus. "Shmuel's tile is a rhombus. One side is 6 cm long. Tatty glues gold trim on all 4 sides. How many cm of trim?" (one side only, as in the check question: he must use "4 equal sides") He picks Equal groups, places 6 and 4, picks ×, types 24. |
 | **Try 4** `write` (the mistake, used well) | Picture: the marked square. Avi says: "A square is not a rectangle. It is not long." Starter "A square is a rectangle because ..."; the key is the square-corners idea. |
 | **Done** | "Count the *sides*, check the *corners*. A square is both!" |
 | **Real making (R2_REAL)** | organizer, barmodel, write (3). Also drawn: 2 polygon screens. |
@@ -43,6 +43,16 @@
 - "Is every square a rectangle / rectangle a square / square a rhombus / rhombus a square?": learn 2 (squares have 4 equal sides), learn 4 (the chart's exact words), Try 4.
 - "A rhombus has one side N cm long. How long are all 4 sides together?": Try 3.
 - **Help for the check questions:** the old help gave the multiplication to do ("8 × 4"). The unit file's step maker shows the way without the numbers, for every branch.
+- **Check pictures:** the pack drew emoji (🔷 for "rhombus" is really a turned square; ▬ reads as a minus sign), and with no picture the app adds word pictures (a long thin ▭ beside 🟥, which hints "rectangles are long"). The check page shows text only, so the unit file blanks the picture and the words carry the question.
 
 ## Reviews
-(filled in below)
+Fresh reviewers, the strict brief, the pictures of every screen.
+
+| Round | Goal | Method | Progression | Thinking | Mistakes | Age/words | Taught then asked | Correct | Warm | Variety/making | Visuals | Fun |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 4 | 3 | 3 | 3 | 3 | 3 | **2** | **2** | 4 | 3 | 3 | 3 |
+| 2 | 4 | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 4 | 3 | 4 | 3 |
+
+**Round 1 must-fix, done:** the check questions' 🔷 "rhombus" (a turned square) and ▬; the "needs" chart had cards that are not needs; the corner box was used before it was taught; the bar model gave every side (now one side, like the check).
+**Round 2 must-fix, done (not scored again):** learn 2 printed its own answer ("square corners" beside "a ___ corner"): the card now says "4 corners just like a page"; the word pictures on "Is every rectangle a square?" hinted "No": blanked; the chart now has a Square column, so he builds "both"; the bar model's help says why it is equal groups (the kit takes one model); the write keys take "corners that are square" and "square ones"; the hook's wrong choices are now true of two tiles, so he must look at all three; "slanted" became "pointy"; the hand move now traces a square.
+**Kept, with the reason:** two dot-drawing screens (learn 1 any quadrilateral, Try 2 a square the kit checks); the gate allows it (kinds differ inside Try it), and drawing the square is the strongest proof of "both". The triangle and two-choice check branches are the pack's generator (a shared file); listed for the coordinator.
