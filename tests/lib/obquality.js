@@ -76,7 +76,8 @@ module.exports = async function (pg) {
 const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color|colour|label|fill|find|pick|choose|match|sort|count|read|say|hop|trade|add|take|show|circle|place|line|look|listen|hear|split|share|fold|mark|use|work|solve|check|order|tell|name|give|plan|fix|edit|record|measure|cover|turn|open|follow|compare|group|start|set|clap|stand|jump|hold|point|press|spin|break|join|slide|swap|zoom|lift|cross|underline|highlight|copy|finish|try|think|decide|guess|sound|blend|spell|say)\b/i;
     const R2_STYLES = ['build', 'case', 'story', 'workshop', 'discover', 'levels', 'teachback', 'mission', 'immersive'];
     const R2_MAKE = ['blocks', 'count', 'hop', 'tenframe', 'tiles', 'trace', 'combine', 'dictation', 'map', 'order', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'write', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'numberline'];
-    const R2_FIND3D = ['box', 'cube', 'pyramid', 'cylinder', 'cone', 'sphere'];   /* scene3d models whose tasks find and count (KIT-WISHLIST 4, 4b) */
+    const R2_FIND3D = ['box', 'cube', 'pyramid', 'cylinder', 'cone', 'sphere',
+      'earth', 'seed'];   /* scene3d models whose tasks find and count (KIT-WISHLIST 4, 4b) */
     const R2_VISUAL = ['blocks', 'count', 'hop', 'tenframe', 'trace', 'map', 'timeline', 'storymap', 'parts', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'numberline'];
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(window.OB && OB.isNF && OB.isNF(b))) return;
       const v = [], h = b.hook, L = b.learn, Y = b.play, r2 = b.style != null;
