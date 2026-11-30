@@ -86,6 +86,12 @@
              he copies the sentence onto three-line writing paper, word by word: he taps Indent (only at the start), Finger space and New line himself; a word that will
              not fit is drawn cut at the edge (br- / aid; with no room at all it starts the next line). The data must leave 3 spaces at each line end, so a
              missed New line always shows a split word. Check finds the first problem (indent, finger space, split word, a new line too soon).
+   polygon   {type:'polygon', want:'pentagon'|'square'|..., cols:6, rows:5}   (KIT-WISHLIST 16)
+             he draws the shape by tapping dots for its corners, closes it on his first dot, Check counts the real sides and corners. Details at T.polygon below.
+   numberline {type:'numberline', from:0, to:1, step:'1/4', pts:['3/4'], cut:true, then:'compare'|'round', names, show}   (KIT-WISHLIST line 21)
+             he PUTS fractions, decimals or whole numbers on a number line: picks a point, taps or drags it onto its mark (or ◀ ▶), Check.
+             cut:true: he first cuts each whole into equal parts. then: compare two points (<, >, =) or round one to the nearer end.
+             m:{type:'numberline', ...} draws the line with its points, as a picture. Details at T.numberline below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -1137,7 +1143,7 @@
     if (ws.some(function (w) { return WR_JUNK.indexOf(w) >= 0; })) return { soft: true, msg: 'Some words are not part of your ' + S(d.what || 'answer') + '. Take them out.' };
     if (ws.some(function (w) { return w.length >= 3 && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
     if (wrSent(d) && n >= 5 && !ws.some(function (w) { return WR_GLUE.indexOf(w) >= 0 || /^(is|are|was|were|am|so|than|as)$/.test(w) || (w.length > 4 && /ed$/.test(w)); })) return { soft: true, msg: 'Make it a full sentence. Look again: add small words like the, his, in.' };
-    if (wrSent(d) && n >= 4 && (/^(a|an|the|and|they|he|his|of|with|to)$/.test(ws[ws.length - 1]) || ws.some(function (w, i) { return i && w === ws[i - 1] && w.length < 4; }))) return { soft: true, msg: 'Look at the end of yours. Take out extra words.' };   /* "kite stuck got it down the a" is a word list padded with small words */
+    if (wrSent(d) && n >= 4 && (/^(a|an|the|and|they|he|his|of|with|to)$/.test(ws[ws.length - 1]) || S(full).split(/[.!?]+/).some(function (x) { var v = wrWords(x); return v.some(function (w, i) { return i && w === v[i - 1] && w.length < 4; }); }))) return { soft: true, msg: 'Look at the end of yours. Take out extra words.' };   /* "kite stuck got it down the a" is a word list padded with small words */
     var small = ws.filter(function (w) { return WR_SMALL.indexOf(w) >= 0; }).length, verb = ws.some(function (w) { return (w.length > 4 && /ed$/.test(w)) || WR_VERB.indexOf(w) >= 0; }), commas = (S(full).match(/,/g) || []).length;
     var verbish = ws.slice(1).some(function (w) { return /(s|ed|ing)$/.test(w); });
     if (wrSent(d) && ((commas >= 2 && small < 2 && !verb) || (n >= 4 && !small && !verb && !verbish))) return { msg: 'That is a list of words. Look again: make one sentence that tells who did what.' };
@@ -2299,6 +2305,9 @@
      ask      count (default): after he covers it, he picks the area. multiply (rectangles only): he picks the matching equation
               (rows x squares in a row). none: covering it is the whole task.
      unit     what one square is ('square feet'); sides:true labels the two sides of a rectangle (w and h, with unit_side, e.g. 'ft')
+     askq     the question after he covers it (optional, 60 letters or fewer), when the squares are not floor area, e.g. chairs in rows:
+              'Which fact shows the rows?' (default: 'Which one finds the area?' or 'What is the area?'). A unit without the word square
+              (chairs, seats) also changes the tip under the grid: 'Tap a square to put one chair there.'
      o        the answer choices (2-4, the right one included); made from the common mistakes when left out (adding the sides, the edge).
      He taps every square inside the outline (tap again to lift a mat). Only inside squares can be tapped, so no gaps and no overlaps.
      m:{type:'area', ...} on a learn card draws the covered shape (sides labelled when sides:true): information only. */
@@ -2327,6 +2336,7 @@
       if (['count', 'multiply', 'none'].indexOf(d.ask || 'count') < 0) return 'ask must be count, multiply or none';
       if (d.ask === 'multiply' && !rect) return 'ask multiply is for rectangles (w and h)';
       if (d.unit_side != null && (!S(d.unit_side).trim() || S(d.unit_side).length > 8)) return 'unit_side must be a short word (like ft), 8 letters or fewer';
+      if (d.askq != null && (!S(d.askq).trim() || S(d.askq).length > 60)) return 'askq must be a short question, 60 letters or fewer';
       if ((d.ask || 'count') === 'none' && (d.o != null || d.a != null)) return 'ask none has no question: leave out o and a';
       if (d.a != null && d.o == null) return 'a (the right answer) needs o (the choices)';
       if (d.o != null) { if (!isArr(d.o) || d.o.length < 2 || d.o.length > 4) return 'o must be 2 to 4 answer choices'; if (d.o.map(S).indexOf(S(d.a)) < 0) return 'a (the right answer) must be one of o'; if (new Set(d.o.map(S)).size < d.o.length) return 'two answer choices are the same'; }
@@ -2357,8 +2367,8 @@
       var key = d.unit ? '<p class="cka-ark"><span class="cka-ac on mini" aria-hidden="true"></span> = 1 ' + E(arOne(d.unit)) + '</p>' : '';
       if (still) return '<div class="cka-arwrap still" role="img" aria-label="' + E(T.area.label(d) + (d.unit ? ', ' + cells.length + ' ' + d.unit : '')) + '">' + g + key + '</div>';
       var low = '';
-      if (s.phase === 'tile') low = '<p class="obk-note" aria-live="polite">' + (done ? 'Keep covering. Each full row shows its count.' : 'Tap a square to lay a mat.') + '</p>';
-      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
+      if (s.phase === 'tile') low = '<p class="obk-note" aria-live="polite">' + (done ? 'Keep covering. Each full row shows its count.' : (d.unit && !/square/i.test(S(d.unit)) ? 'Tap a square to put one ' + E(arOne(d.unit)) + ' there.' : 'Tap a square to lay a mat.')) + '</p>';
+      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.askq ? E(d.askq) : d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
           return '<button class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && o === arAns(d) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + E(o) + '</button>'; }).join('') + '</div>';
       return '<div class="cka-arwrap' + (s.ok ? ' lit' : '') + '">' + g + key + low + '</div>'; },
     tap: function (d, s, act, k) { var cells = arCells(d);
@@ -2822,6 +2832,292 @@ T.coins={ check:true,
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
   CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } @media (max-width:640px){ .obk-bank{ flex-wrap:nowrap; gap:6px; } .obk-bank .obk-cb{ flex:1 1 0; min-width:0; padding:4px 2px; border-radius:14px; } .obk-bank .obk-cb svg{ max-width:100%; height:auto; } .obk-bank .obk-cb span{ font-size:13px; line-height:1.1; text-align:center; } .obk-purse{ min-height:72px; } } .obk-coin{ display:block; }';
 
+  /* ---------- polygon: draw a shape by tapping dots on a dot grid (KIT-WISHLIST line 16, kit-3, 2026-11-29) ----------
+     {type:'polygon', want:'pentagon', cols:6, rows:5}   want: 'triangle', 'quadrilateral', 'pentagon', 'hexagon', 'square', 'rectangle',
+     or a number of sides 3-8. He taps dots in order to place the corners; a side draws from each corner to the next; tapping his first dot
+     closes the shape; "Take back" removes the last corner. Check counts the real sides and corners: dots on one straight line make ONE side,
+     sides that cross are refused, a square needs 4 equal sides and 4 square corners, a rectangle 4 square corners. Every miss says what
+     to look at (how many sides he made, the straight line, the crossing side, the corner) and keeps his drawing so he can fix it.
+     cols 4-7, rows 4-6 (dots 44 px+ on a phone). */
+  var PGW = { triangle: 3, quadrilateral: 4, pentagon: 5, hexagon: 6, square: 4, rectangle: 4 };
+  var PGN = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon' };
+  function pgSides(d) { return typeof d.want === 'number' ? d.want : PGW[d.want]; }
+  function pgName(d) { return typeof d.want === 'number' ? 'a shape with ' + d.want + ' sides' : 'a ' + d.want; }
+  function pgCr(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+  function pgCross(p1, p2, p3, p4) {   /* do segments p1p2 and p3p4 meet (touching counts)? */
+    var d1 = pgCr(p3, p4, p1), d2 = pgCr(p3, p4, p2), d3 = pgCr(p1, p2, p3), d4 = pgCr(p1, p2, p4);
+    var on = function (a, b, c) { return Math.min(a[0], b[0]) <= c[0] && c[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= c[1] && c[1] <= Math.max(a[1], b[1]); };
+    if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
+    return (d1 === 0 && on(p3, p4, p1)) || (d2 === 0 && on(p3, p4, p2)) || (d3 === 0 && on(p1, p2, p3)) || (d4 === 0 && on(p1, p2, p4)); }
+  function pgShape(v) {   /* the real corners of a closed path: drop corners on a straight line */
+    var n = v.length, c = [], i; for (i = 0; i < n; i++) { if (pgCr(v[(i + n - 1) % n], v[i], v[(i + 1) % n]) !== 0) c.push(v[i]); }
+    var crossed = false; for (i = 0; i < n; i++) for (var j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; if (pgCross(v[i], v[(i + 1) % n], v[j], v[(j + 1) % n])) crossed = true; }
+    return { corners: c, crossed: crossed, straight: n - c.length }; }
+  T.polygon = { check: true,
+    err: function (d) {
+      var k = pgSides(d); if (!(k >= 3 && k <= 8 && k % 1 === 0)) return "want must be triangle, quadrilateral, pentagon, hexagon, square, rectangle, or a number of sides 3-8";
+      var c = d.cols == null ? 6 : d.cols, r = d.rows == null ? 5 : d.rows;
+      if (!(c === +c && c % 1 === 0 && c >= 4 && c <= 7)) return 'cols must be 4 to 7 dots across';
+      if (!(r === +r && r % 1 === 0 && r >= 4 && r <= 6)) return 'rows must be 4 to 6 dots down';
+      if (k > 6 && (c < 5 || r < 5)) return 'a shape with ' + k + ' sides needs at least 5 dots across and 5 down';
+      return ''; },
+    init: function (d) { return { v: [], closed: false }; },
+    say: function (d) { return 'Draw ' + pgName(d) + ' on the dots.'; },
+    how: function (d) { return 'Count its sides first. Put one dot at each corner. Go around the shape. Tap your first dot to end it.' + (d.want === 'square' ? ' Make all 4 sides the same length.' : ''); },   /* never the number: knowing it is the skill (DESIGN 6b) */
+    label: function (d) { return 'Draw ' + pgName(d); },
+    view: function (d, s, c) { c = c || {}; var cols = d.cols || 6, rows = d.rows || 5, v = s.v, done = !!(s.ok || s.over), i;
+      var key = function (p) { return p[0] + ',' + p[1]; }, used = {}; v.forEach(function (p, i2) { used[key(p)] = i2 + 1; });
+      var pts = v.map(function (p) { return (p[0] + 0.5) + ',' + (p[1] + 0.5); }).join(' ');
+      var svg = '<svg class="ckp-lines" viewBox="0 0 ' + cols + ' ' + rows + '" preserveAspectRatio="none" aria-hidden="true">' +
+        (v.length > 1 ? (s.closed ? '<polygon points="' + pts + '" fill="rgba(76,141,240,.22)" stroke="#2A54A8" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' : '<polyline points="' + pts + '" fill="none" stroke="#2A54A8" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>') : '') + '</svg>';
+      var g = '<div class="ckp-grid' + (s.closed ? ' closed' : '') + (s.ok ? ' lit' : '') + '" style="--c:' + cols + ';--r:' + rows + '">' + svg;
+      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) { var u = used[x + ',' + y], first = u === 1 && v.length >= 3 && !s.closed;
+        g += '<button type="button" class="ckp-dot' + (u ? ' on' : '') + (first ? ' first' : '') + '" data-obk="dot" data-k="' + x + ',' + y + '"' + (done ? ' disabled' : '') +
+          ' aria-label="dot ' + (x + 1) + ' across, ' + (y + 1) + ' down' + (u ? ', corner ' + u : '') + (first ? ', tap to close the shape' : '') + '"><i></i></button>'; }
+      g += '</div>';
+      var note = done && s.closed ? 'It has ' + pgShape(v).corners.length + ' sides and ' + pgShape(v).corners.length + ' corners.' : s.closed ? 'Your shape is done. Tap Check.' : v.length === 0 ? 'Tap a dot to start.' : v.length >= 3 ? 'Tap the next dot, or your first dot to end the shape.' : 'Tap the next dot.';   /* no count before Check: counting is his job */
+      var h = '<div class="ckp">';   /* the buttons sit above the dots, so on a phone they never hide under the Check bar */
+      if (!done) h += '<div class="ckp-row"><button type="button" class="obk-btn ckp-b" data-obk="back"' + (v.length ? '' : ' disabled') + '>↶ Take back</button><button type="button" class="obk-btn ckp-b" data-obk="clear"' + (v.length ? '' : ' disabled') + '>Start again</button></div>';
+      return h + '<p class="obk-note ckp-note" aria-live="polite">' + E(note) + '</p>' + g + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.over) return;
+      if (a === 'back') { if (s.closed) s.closed = false; else s.v.pop(); return; }
+      if (a === 'clear') { s.v = []; s.closed = false; return; }
+      if (a !== 'dot' || s.closed) return;
+      var p = String(k).split(',').map(Number), cols = d.cols || 6, rows = d.rows || 5;
+      if (p.length !== 2 || !(p[0] >= 0 && p[0] < cols && p[1] >= 0 && p[1] < rows)) return;
+      var at = s.v.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; });
+      if (at === 0 && s.v.length >= 3) { s.closed = true; return; }
+      if (at === 0) { s.msg = 'Make at least 3 corners first. Then tap your first dot to end the shape.'; return; }
+      if (at > 0) { s.msg = 'That dot is already a corner. Tap a new dot, or your first dot to close it.'; return; }
+      if (s.v.length >= 12) { s.msg = 'That is a lot of dots. Take some back.'; return; }
+      s.v.push(p); },
+    ready: function (d, s) { return s.closed; },
+    judge: function (d, s) { var g = pgShape(s.v), n = g.corners.length, k = pgSides(d), sq = function (a, b) { return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]); };
+      var open = function (m) { s.closed = false; return { ok: false, msg: m }; };
+      if (g.crossed) return open('Look: two of your sides cross. Tap the dots in order, around the shape.');
+      if (n < 3) return open('Look: that is a straight line, not a shape. Take back a dot and make a corner.');
+      if (n !== k) return open('Look: your shape has ' + n + ' sides' + (g.straight ? ' (dots on one straight line make one side)' : '') + '. ' + (typeof d.want === 'number' ? 'You need ' + k + '.' : 'A ' + d.want + ' has ' + k + '.') + ' Count the sides.');
+      if (d.want === 'square' || d.want === 'rectangle') { var c = g.corners, right = true, eq = true;
+        for (var i = 0; i < 4; i++) { var a = c[(i + 3) % 4], b = c[i], e = c[(i + 1) % 4]; if ((a[0] - b[0]) * (e[0] - b[0]) + (a[1] - b[1]) * (e[1] - b[1]) !== 0) right = false; if (sq(c[i], c[(i + 1) % 4]) !== sq(c[0], c[1])) eq = false; }
+        if (!right) return open('Look: every corner of a ' + d.want + ' is a square corner, like the corner of a page.');
+        if (d.want === 'square' && !eq) return open('Look: a square has 4 sides of the same length. Count the dots along each side.'); }
+      return { ok: true }; },
+    solve: function (d, s) { var k = pgSides(d);   /* every shown answer fits the smallest grid allowed for it (4 x 4; 5 x 5 for 7 and 8 sides) */
+      var M = { 3: [[0, 3], [1, 0], [3, 3]], 4: d.want === 'square' ? [[0, 0], [3, 0], [3, 3], [0, 3]] : d.want === 'rectangle' ? [[0, 1], [3, 1], [3, 3], [0, 3]] : [[0, 0], [2, 0], [3, 3], [0, 3]],
+        5: [[1, 0], [3, 1], [3, 3], [0, 3], [0, 1]], 6: [[1, 0], [2, 0], [3, 1], [2, 3], [1, 3], [0, 1]], 7: [[1, 0], [3, 0], [4, 2], [3, 4], [1, 4], [0, 3], [0, 1]], 8: [[1, 0], [3, 0], [4, 1], [4, 3], [3, 4], [1, 4], [0, 3], [0, 1]] }[k];
+      s.v = M.map(function (p) { return p.slice(); }); s.closed = true; }
+  };
+  CSS += '.ckp{width:100%;max-width:560px;margin:0 auto;display:grid;gap:8px;justify-items:center}' +
+    '.ckp-grid{position:relative;display:grid;grid-template-columns:repeat(var(--c),50px);grid-template-rows:repeat(var(--r),50px);background:#FFFDF6;border:2px solid #EAD9AE;border-radius:16px;padding:4px}' +
+    '.ckp-lines{position:absolute;left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none;z-index:1}' +
+    '.ckp-dot{all:unset;box-sizing:border-box;width:50px;height:50px;display:grid;place-items:center;cursor:pointer;position:relative;z-index:2;border-radius:50%}' +
+    '.ckp-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#8A94A6}.ckp-dot:hover i{background:#3B6FD8;transform:scale(1.3)}' +
+    '.ckp-dot.on i{width:18px;height:18px;background:#2A54A8;box-shadow:0 0 0 3px #fff}.ckp-dot.first i{background:#E07B39;box-shadow:0 0 0 4px #FFE2C7}' +
+    '.ckp-dot:focus-visible{outline:3px solid #E0AE4F;outline-offset:-4px}.ckp-grid.lit{border-color:#3FA36B;box-shadow:0 0 0 3px rgba(63,163,107,.3)}' +
+    '.ckp-row{display:flex;gap:10px;flex-wrap:nowrap;justify-content:center}.ckp-b{min-height:46px;font-size:17px;white-space:nowrap}.ckp-note{margin:0;text-align:center}' +
+    '@media (max-width:640px){.ckp-grid{grid-template-columns:repeat(var(--c),46px);grid-template-rows:repeat(var(--r),46px)}.ckp-dot{width:46px;height:46px}.ckp{gap:4px}.ckp-row{width:100%;max-width:330px}.ckp-b{flex:1 1 0;min-width:0;font-size:15px;padding:0 8px}.ckp-note{font-size:15px}}';
+
+  /* ---------- numberline: he PUTS fractions, decimals and whole numbers on a number line himself (KIT-WISHLIST line 21, kit-3, 2026-11-30) ----------
+     {type:'numberline', from:0, to:1, step:'1/4', pts:['3/4']}
+     from, to  the two ends (numbers or strings: 0, 1, 2, '0.3', 240); always printed under their marks
+     step      what one space is worth: '1/4', '0.1', '0.05', 10 (or d:4, the same as step '1/4'); 2 to 20 spaces from end to end
+     pts       1 to 3 values he puts on the line ('3/4', '1 1/2', '7/4', '0.35', 246), each on a mark, inside the line, and never printed
+     names     a name for each point (['Shimi', 'Nachman']), 12 letters or fewer; the chip shows the name and the value
+     show      extra labels printed under their marks, as anchors (['1/2'] or ['0.5']). A fraction line (step 1/d) also prints every whole number.
+     cut:true  a fraction line with whole-number ends: he first cuts each whole into d equal parts (− and +, then Check), then places
+     then      'compare' (2 points): after placing them he taps <, > or = ;  'round' (1 point): he taps the end it is nearer to (halfway goes up)
+     He picks a point (its chip), then taps the line or drags along it (it snaps to the nearest mark), or moves it with ◀ ▶ (44 px buttons).
+     "Do it with me" shows how many spaces the point is from the start. A miss says which way he is off and how to count the spaces.
+     m:{type:'numberline', from, to, step, pts, show} on a learn card draws the line with the points on it (a picture; its points may be printed). */
+  function nlG(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function nlR(n, d) { if (d < 0) { n = -n; d = -d; } var g = nlG(n, d); return { n: n / g, d: d / g }; }
+  function nlP(v) { if (typeof v === 'number') { if (!isFinite(v)) return null; v = String(v); } v = S(v).trim(); var m;
+    if ((m = /^(-?)(\d+)$/.exec(v))) return nlR((m[1] ? -1 : 1) * +m[2], 1);
+    if ((m = /^(-?)(\d*)\.(\d{1,3})$/.exec(v))) { var p = Math.pow(10, m[3].length); return nlR((m[1] ? -1 : 1) * (+(m[2] || 0) * p + +m[3]), p); }
+    if ((m = /^(\d+)\/(\d+)$/.exec(v)) && +m[2] > 0) return nlR(+m[1], +m[2]);
+    if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(v)) && +m[3] > 0 && +m[2] > 0 && +m[2] < +m[3]) return nlR(+m[1] * +m[3] + +m[2], +m[3]);
+    return null; }
+  function nlSub(a, b) { return nlR(a.n * b.d - b.n * a.d, a.d * b.d); }
+  function nlDiv(a, b) { return nlR(a.n * b.d, a.d * b.n); }
+  function nlStep(d) { if (d.d != null) return d.d === Math.floor(d.d) && d.d >= 2 && d.d <= 12 ? nlR(1, d.d) : null; var st = nlP(d.step); return st && st.n > 0 ? st : null; }
+  function nlStepT(d) { return d.d != null ? '1/' + d.d : S(d.step); }
+  function nlK(d, v) { var a = nlP(d.from), st = nlStep(d), x = nlP(v); if (!a || !st || !x) return null; var q = nlDiv(nlSub(x, a), st); return q.d === 1 ? q.n : null; }   /* which mark v is on (0 = from), or null when it is not on a mark */
+  function nlN(d) { return nlK(d, d.to); }
+  function nlFrac(d) { var st = nlStep(d); return !!st && st.n === 1 && st.d > 1 && !/\./.test(nlStepT(d)); }   /* a fraction line: each space is 1/d */
+  function nlVal(d, k) { var a = nlP(d.from), st = nlStep(d); return nlR(a.n * st.d + k * st.n * a.d, a.d * st.d); }
+  function nlLabels(d) { var L = {}, n = nlN(d), st0 = nlStep(d); if (nlFrac(d) || (st0 && st0.d > 1)) for (var k = 0; k <= n; k++) { var v = nlVal(d, k); if (v.d === 1) L[k] = String(v.n); }   /* every whole number is an anchor (0, 1, 2) on fraction and decimal lines */
+    L[0] = S(d.from); L[n] = S(d.to); (isArr(d.show) ? d.show : []).forEach(function (x) { var k = nlK(d, x); if (k != null) L[k] = S(x); }); return L; }
+  function nlName(d, i) { return isArr(d.names) ? S(d.names[i]) + '’s ' + S(d.pts[i]) : S(d.pts[i]); }
+  function nlList(d) { var p = d.pts.map(S); return p.length === 1 ? p[0] : p.length === 2 ? p[0] + ' and ' + p[1] : p[0] + ', ' + p[1] + ' and ' + p[2]; }
+  function nlDp(d) { var f = function (t) { var m = /\.(\d+)$/.exec(S(t)); return m ? m[1].length : 0; }; return Math.max(f(nlStepT(d)), f(d.from)); }   /* enough places for the step and the start (0.05 + 0.1 = 0.15) */
+  function nlFmt(d, k) { var v = nlVal(d, k), dp = nlDp(d); return dp ? String(parseFloat((v.n / v.d).toFixed(dp))) : v.d === 1 ? String(v.n) : v.n + '/' + v.d; }   /* 0.1, not 0.10 (read aloud as it is written) */
+  function nlErr(d, model) { var a = nlP(d.from), b = nlP(d.to), st = nlStep(d);
+    if (!a || !b) return 'give from and to (numbers like 0, 1, 0.3 or 240)';
+    if (d.d != null && d.step != null) return 'give step or d, not both';
+    if (!st) return 'give step (what one space is worth, like 1/4, 0.1 or 10) or d (2 to 12 equal parts in one whole)';
+    if (nlSub(b, a).n <= 0) return 'to must be more than from';
+    if (a.n < 0) return 'from must be 0 or more (this kit is for Grades 2-5)';
+    if (d.d == null && S(d.step).indexOf('/') >= 0 && (st.n !== 1 || S(d.step).trim() !== '1/' + st.d)) return 'a fraction step must be one part, like 1/4 (not ' + S(d.step) + ')';
+    if (d.d == null && S(d.step).indexOf('/') < 0 && (S(d.from).indexOf('/') >= 0 || S(d.to).indexOf('/') >= 0)) return 'write from and to the same way as the step (decimals or whole numbers)';
+    var n = nlN(d); if (n == null) return 'from ' + S(d.from) + ' to ' + S(d.to) + ' is not a whole number of steps of ' + nlStepT(d);
+    if (n < 2 || n > 20) return 'the line must have 2 to 20 spaces from end to end (it has ' + n + ')';
+    if (d.show != null) { if (!isArr(d.show) || d.show.length > 6) return 'show must be a list of up to 6 values';
+      for (var j = 0; j < d.show.length; j++) { var ks = nlK(d, d.show[j]); if (ks == null || ks < 0 || ks > n) return 'show: ' + S(d.show[j]) + ' is not on a mark of the line'; } }
+    var L = nlLabels(d); for (var q in L) if (L[q].length > 7) return 'the label ' + L[q] + ' is too long (7 characters at most)';
+    var lk = Object.keys(L).map(Number).sort(function (x, y) { return x - y; });
+    if (nlLabW(L[0]) / 2 > NL_PAD - 2 || nlLabW(L[n]) / 2 > NL_PAD + 10) return 'the end label ' + (nlLabW(L[0]) / 2 > NL_PAD - 2 ? L[0] : L[n]) + ' is too wide: it would be cut off at the edge';
+    for (var z = 1; z < lk.length; z++) { var gap = (lk[z] - lk[z - 1]) * (NL_W - 2 * NL_PAD) / n; if (gap < (nlLabW(L[lk[z]]) + nlLabW(L[lk[z - 1]])) / 2 + 8) return 'the labels ' + L[lk[z - 1]] + ' and ' + L[lk[z]] + ' are too close: they would print on top of each other'; }
+    var pts = d.pts == null && model ? [] : d.pts;
+    if (!isArr(pts) || (!model && pts.length < 1) || pts.length > 3) return 'pts must be 1 to 3 values to put on the line';
+    var seen = {};
+    for (var i = 0; i < pts.length; i++) { var p = pts[i], k = nlK(d, p);
+      if (nlP(p) == null) return 'pts: "' + S(p) + '" is not a whole number, a fraction (3/4, 1 1/2) or a decimal (0.35)';
+      if (S(p).length > 7) return 'pts: ' + S(p) + ' is too long for its flag (7 characters at most)';
+      if (k == null) return 'pts: ' + S(p) + ' is not on a mark (each space is ' + nlStepT(d) + ')';
+      if (k < (model ? 0 : 1) || k > (model ? n : n - 1)) return 'pts: ' + S(p) + (model ? ' is off the line' : ' must be inside the line, not at an end or past it');
+      if (!model && L[k] != null) return 'pts: ' + S(p) + ' is printed under its mark, so the answer would be on the screen';
+      if (seen[k] && !(d.then === 'compare' && !model)) return 'pts: two points are on the same mark (only a compare may have two equal values)'; seen[k] = 1; }
+    if (d.names != null) { if (!isArr(d.names) || d.names.length !== pts.length) return 'names must give one name for each point';
+      if (d.names.some(function (x) { return !S(x).trim() || S(x).length > 12; })) return 'each name must be 1 to 12 letters'; }
+    if (model) return '';
+    if (d.cut) { if (!nlFrac(d) || st.d > 12) return 'cut is for a fraction line (step 1/2 to 1/12)'; if (a.d !== 1 || b.d !== 1) return 'cut needs whole-number ends (like 0 and 1)';
+      if (!pts.every(function (p2) { var m2 = /\/(\d+)$/.exec(S(p2)); return m2 && +m2[1] === st.d; })) return 'cut: every point must be a fraction with the bottom number ' + st.d + ', so the cut he must make is fair (1/2 on fourths could fairly be cut in 2)'; }
+    if (d.then != null && ['compare', 'round'].indexOf(d.then) < 0) return 'then must be compare or round';
+    if (d.then === 'compare' && pts.length !== 2) return 'then compare needs exactly 2 points';
+    if (d.then === 'round' && pts.length !== 1) return 'then round needs exactly 1 point';
+    if (d.then === 'round') { var span = nlSub(b, a), sv2 = span.n / span.d, lg = Math.log(sv2) / Math.LN10, q2 = nlDiv(a, span); if (Math.abs(lg - Math.round(lg)) > 1e-9 || q2.d !== 1) return 'round: the ends must be the two round numbers next to each other (like 240 and 250, 200 and 300, 2.3 and 2.4)'; }
+    return ''; }
+  function nlGoal(d) { return d.pts.map(function (p) { return nlK(d, p); }); }
+  function nlCmp(d) { var g = nlGoal(d); return g[0] < g[1] ? 'lt' : g[0] > g[1] ? 'gt' : 'eq'; }
+  function nlRnd(d) { return 2 * nlGoal(d)[0] >= nlN(d) ? 1 : 0; }   /* the nearer end; exactly halfway goes up */
+  var NL_W = 420, NL_PAD = 30, NL_COL = ['#2F6FD8', '#0E8A8A', '#8A4FD0'];   /* blue, teal, purple: never red (a miss) or green (right) */
+  function nlLabW(t) { var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(S(t)); return m ? (Math.max(m[2].length, m[3].length) * 15 + 6 + (m[1] ? m[1].length * 15.6 + 3 : 0)) : S(t).length * 15.6; }   /* label width at 26 px */
+  function nlX(d, k, n) { return NL_PAD + k * (NL_W - 2 * NL_PAD) / (n || nlN(d)); }
+  function nlLab(x, y, t, fs, col) { t = S(t); var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t), cw = fs * 0.6;
+    if (!m) return '<text x="' + x.toFixed(1) + '" y="' + (y + fs).toFixed(1) + '" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + E(t) + '</text>';
+    var fw = Math.max(m[2].length, m[3].length) * cw + 6, ww = m[1] ? m[1].length * cw + 3 : 0, x0 = x - (ww + fw) / 2, fx = x0 + ww + fw / 2, g = '';
+    if (m[1]) g += '<text x="' + x0.toFixed(1) + '" y="' + (y + fs * 1.45).toFixed(1) + '" font-size="' + fs + '" font-weight="800" fill="' + col + '">' + m[1] + '</text>';
+    return g + '<text x="' + fx.toFixed(1) + '" y="' + (y + fs * 0.82).toFixed(1) + '" font-size="' + (fs * 0.92).toFixed(1) + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + m[2] + '</text>' +
+      '<line x1="' + (fx - fw / 2 + 1).toFixed(1) + '" y1="' + (y + fs * 1.05).toFixed(1) + '" x2="' + (fx + fw / 2 - 1).toFixed(1) + '" y2="' + (y + fs * 1.05).toFixed(1) + '" stroke="' + col + '" stroke-width="2"/>' +
+      '<text x="' + fx.toFixed(1) + '" y="' + (y + fs * 1.95).toFixed(1) + '" font-size="' + (fs * 0.92).toFixed(1) + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + m[3] + '</text>'; }
+  function nlFrH(t) { t = S(t); var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t); return m ? (m[1] ? m[1] + ' ' : '') + '<span class="ckn-fr" aria-label="' + E(t) + '"><i>' + m[2] + '</i><i>' + m[3] + '</i></span>' : E(t); }
+  var NL_FH = 50;   /* the tallest flag (a stacked fraction) */
+  function nlTall(d) { var p = d.pts || [], rows = Math.max(1, p.length), low = 4 + (rows - 1) * (NL_FH + 10); return { rows: rows, low: low, line: low + NL_FH + 22 }; }
+  function nlSvg(d, s, c) { c = c || {}; var n = nlN(d), L = nlLabels(d), lay = nlTall(d), y = lay.line, g = '', frac = nlFrac(d), cutting = s.phase === 'cut';
+    var st = nlStep(d), sv = st.n / st.d, u = Math.pow(10, Math.ceil(Math.log(sv) / Math.LN10 - 1e-9)), mid = !frac && Math.abs(u - sv) > 1e-9 && u < (nlP(d.to).n / nlP(d.to).d - nlP(d.from).n / nlP(d.from).d) - 1e-9;
+    g += '<line x1="' + (NL_PAD - 14) + '" y1="' + y + '" x2="' + (NL_W - NL_PAD + 14) + '" y2="' + y + '" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>';
+    if (cutting) { var a0 = nlP(d.from).n, b0 = nlP(d.to).n, wh = b0 - a0, p = Math.max(1, s.parts || 1);
+      for (var t = 0; t <= wh * p; t++) { var x = NL_PAD + t * (NL_W - 2 * NL_PAD) / (wh * p), big = t % p === 0;
+        g += '<line x1="' + x.toFixed(1) + '" y1="' + (y - (big ? 14 : 10)) + '" x2="' + x.toFixed(1) + '" y2="' + (y + (big ? 14 : 10)) + '" stroke="#1F2A44" stroke-width="' + (big ? 3 : 2) + '"/>';
+        if (big) g += nlLab(x, y + 20, String(a0 + t / p), 26, '#1F2A44'); }
+      return g; }
+    for (var k = 0; k <= n; k++) { var xk = nlX(d, k, n), v = nlVal(d, k), tall = L[k] != null && (k === 0 || k === n || (frac && v.d === 1)), md = mid && Math.abs((v.n / v.d) / u - Math.round((v.n / v.d) / u)) < 1e-9;
+      var h = tall || (frac && v.d === 1) ? 14 : md ? 11 : 8;
+      g += '<line x1="' + xk.toFixed(1) + '" y1="' + (y - h) + '" x2="' + xk.toFixed(1) + '" y2="' + (y + h) + '" stroke="#1F2A44" stroke-width="' + (h >= 14 ? 3 : 2) + '"/>';
+      if (L[k] != null) g += nlLab(xk, y + 20, L[k], 26, '#1F2A44'); }
+    var goal = nlGoal(d), sel = s.sel;
+    if (c.hint && s.phase === 'place' && sel >= 0 && sel < goal.length && s.at[sel] !== goal[sel]) g += '<circle class="ckn-glow" cx="' + nlX(d, goal[sel], n).toFixed(1) + '" cy="' + y + '" r="13" fill="none" stroke="#FF7A3D" stroke-width="4"/>';
+    var placed = []; (s.at || []).forEach(function (k2, i) { if (k2 != null) placed.push(i); });
+    placed.sort(function (i, j) { return s.at[i] - s.at[j]; });
+    var ends = [], stems = '', boxes = ''; placed.forEach(function (i) { var x = nlX(d, s.at[i], n), txt = S(d.pts[i]), fr = txt.indexOf('/') >= 0, fw = Math.max(44, (fr ? Math.max.apply(null, txt.split(/[ \/]/).map(function (q) { return q.length; })) + (txt.indexOf(' ') >= 0 ? 2 : 0) : txt.length) * 14 + 22), fh = fr ? NL_FH : 40;
+      var fx = Math.max(2, Math.min(NL_W - fw - 2, x - fw / 2)), row = 0; while (row < lay.rows - 1 && ends[row] != null && fx < ends[row] + 6) row++;   /* a flag that would cover another rides one row higher */
+      ends[row] = Math.max(ends[row] == null ? -999 : ends[row], fx + fw);
+      var top = lay.low - row * (NL_FH + 10) + NL_FH - fh, bad = s.bad && s.bad[i], col = s.ok || s.phase === 'then' || s.phase === 'done' ? '#2E8B57' : bad ? '#C2453D' : NL_COL[i % 3], on = i === sel && s.phase === 'place';
+      stems += '<line x1="' + x.toFixed(1) + '" y1="' + (top + fh) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 3) + '" stroke="' + col + '" stroke-width="3"/>';   /* every stem first: a higher flag's stem passes BEHIND a lower flag */
+      boxes += '<g class="ckn-pin' + (s.bad && s.bad[i] ? ' bad' : '') + '">' +
+        '<rect x="' + fx.toFixed(1) + '" y="' + top + '" width="' + fw + '" height="' + fh + '" rx="10" fill="' + (bad ? '#FDECEA' : '#fff') + '" stroke="' + col + '" stroke-width="' + (on ? 5 : 3) + '"' + (bad ? ' stroke-dasharray="7 4"' : '') + '/>' + nlLab(fx + fw / 2, top + (fr ? 3 : 5), txt, fr ? 23 : 25, col) +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="8" fill="' + col + '" stroke="#fff" stroke-width="2"/></g>'; });
+    return g + stems + boxes; }
+  function nlBox(d) { var lay = nlTall(d); return '0 0 ' + NL_W + ' ' + (lay.line + 80); }
+  T.numberline = { check: true,
+    goal: nlGoal, cmp: nlCmp, rnd: nlRnd, n: nlN, parts: function (d) { return nlStep(d).d; },   /* for the tests (tests/lib/coreacts.js, tests/lib/onebite.js) */
+    err: function (d) { return nlErr(d, false); },
+    init: function (d) { return { at: d.pts.map(function () { return null; }), sel: 0, phase: d.cut ? 'cut' : 'place', parts: 1, bad: {}, off: {} }; },
+    say: function (d) { return (d.cut ? 'Cut the wholes. Then place ' + nlList(d) + '.' : 'Put ' + nlList(d) + ' on the number line.') + (d.then === 'compare' ? ' Then compare.' : d.then === 'round' ? ' Then round it.' : ''); },
+    sayNow: function (d, s) { return s.phase === 'cut' ? 'Look at the bottom numbers. Cut each whole.' : s.phase === 'place' ? (d.cut ? 'Put ' + nlList(d) + ' on the number line.' : '') : s.phase === 'then' ? (d.then === 'compare' ? 'Tap the sign that makes it true.' : 'Tap the end it is nearer to.') : ''; },   /* place: the lesson's own say line (with its key words) */
+    how: function (d) { var fr = nlFrac(d), w = fr ? (d.cut ? 'The bottom number tells how many equal parts make one whole. Cut each whole into that many. ' : 'Each part is ' + nlStepT(d) + '. ') + 'Count the parts from ' + S(d.from) + '.' + (nlP(d.from).n !== 0 ? '' : function () { var mx = d.pts.map(S).filter(function (p) { return / /.test(p); })[0], m = mx && /^(\d+) (\d+)\/(\d+)$/.exec(mx); return m ? ' ' + mx + ' is ' + m[1] + (m[1] === '1' ? ' whole' : ' wholes') + ' and ' + m[2] + (m[2] === '1' ? ' more part.' : ' more parts.') : ''; }())
+        : 'Each space is ' + nlStepT(d) + '. Count by ' + nlStepT(d) + ' from ' + S(d.from) + ' until you reach the number.';
+      return w + (d.then === 'compare' ? ' On a number line, the one further right is more.' : d.then === 'round' ? ' Then see which end it is nearer to.' : ''); },
+    label: function (d) { return 'Number line: ' + d.pts.map(S).join(', '); },
+    view: function (d, s, c) { c = c || {}; var n = nlN(d), fin = s.over || s.phase === 'done', h = '<div class="ckn' + (s.ok ? ' lit' : '') + '">';
+      if (fin && s.phase === 'place') s = Object.assign({}, s, { phase: 'done' });   /* finished: no chips, arrows or live line (taps are over) */
+      if ((s.phase === 'place' || s.phase === 'cut') && !c.still) h += '<div class="ckn-chips' + (s.phase === 'cut' ? ' wait' : '') + '" role="group" aria-label="points to put on the line">' + d.pts.map(function (p, i) {
+          var inner = '<em class="ckn-dot" aria-hidden="true"></em>' + (isArr(d.names) ? '<b>' + E(d.names[i]) + '</b> ' : '') + nlFrH(p);
+          if (s.phase === 'cut') return '<span class="ckn-chip" style="--c:' + NL_COL[i % 3] + '">' + inner + '</span>';   /* while he cuts: shown, not a button */
+          return '<button type="button" class="ckn-chip' + (i === s.sel ? ' sel' : '') + (s.at[i] != null ? ' on' : '') + (s.bad[i] ? ' bad' : '') + '" data-obk="pt" data-k="' + i + '" style="--c:' + NL_COL[i % 3] + '" aria-pressed="' + (i === s.sel) + '">' + inner + '</button>'; }).join('') + '</div>';
+      h += '<svg class="ckn-svg' + (s.phase === 'place' && !c.still ? ' live' : '') + '" viewBox="' + nlBox(d) + '" role="img" aria-label="a number line from ' + E(S(d.from)) + ' to ' + E(S(d.to)) + (s.phase === 'cut' ? ', each whole cut into ' + (s.parts || 1) + ' equal parts' : '') + '">' + nlSvg(d, s, c) + '</svg>';
+      if (c.still) return h + '</div>';
+      if (s.phase === 'place') { var i = s.sel, k = s.at[i];
+        h += '<span class="ckn-drag" data-obk="at" data-k="" hidden></span><div class="obk-row ckn-mv"><button type="button" class="obk-btn" data-obk="mv" data-k="-1" aria-label="move ' + E(S(d.pts[i])) + ' left"' + (k != null && k <= 1 ? ' disabled' : '') + '>◀</button>' +
+          '<p class="ckn-read" aria-live="polite">' + (k == null ? 'Tap the line, or use the arrows.' : c.guided ? (k === 1 ? '1 space' : k + ' spaces') + ' from ' + E(S(d.from)) : 'Move it, or tap Check.') + '</p>' +
+          '<button type="button" class="obk-btn obk-pri" data-obk="mv" data-k="1" aria-label="move ' + E(S(d.pts[i])) + ' right"' + (k != null && k >= n - 1 ? ' disabled' : '') + '>▶</button></div>'; }
+      else if (s.phase === 'cut') h += '<div class="obk-row ckn-cut"><p class="ckn-read">Equal parts in each whole:</p><button type="button" class="obk-btn" data-obk="cut" data-k="-1" aria-label="fewer parts"' + (s.parts <= 1 ? ' disabled' : '') + '>−</button>' +
+          '<b class="ckn-n" aria-live="polite">' + s.parts + '</b><button type="button" class="obk-btn obk-pri" data-obk="cut" data-k="1" aria-label="more parts"' + (s.parts >= 12 ? ' disabled' : '') + '>+</button></div>';
+      else if (s.res != null && d.then === 'compare') h += '<div class="ckn-sent done"><span>' + nlFrH(d.pts[0]) + '</span><span class="ckn-q on">' + { lt: '&lt;', gt: '&gt;', eq: '=' }[nlCmp(d)] + '</span><span>' + nlFrH(d.pts[1]) + '</span></div>';
+      else if (s.res != null && d.then === 'round') h += '<h3 class="ckn-q2">' + nlFrH(d.pts[0]) + ' rounds to ' + nlFrH(nlRnd(d) ? d.to : d.from) + '.</h3>';
+      else if (s.phase === 'then' && d.then === 'compare') { var SG = { lt: ['&lt;', 'is less than'], gt: ['&gt;', 'is more than'], eq: ['=', 'is equal to'] };
+        h += '<div class="ckn-sent"><span>' + nlFrH(d.pts[0]) + '</span><span class="ckn-q">?</span><span>' + nlFrH(d.pts[1]) + '</span></div><div class="obk-opts">' + ['lt', 'gt', 'eq'].map(function (x) {
+          return '<button type="button" class="obk-opt' + (s.off[x] ? ' off' : '') + (c.hint && x === nlCmp(d) && !s.off[x] ? ' obk-pulse' : '') + '" data-obk="cmp" data-k="' + x + '" aria-label="' + E(S(d.pts[0]) + ' ' + SG[x][1] + ' ' + S(d.pts[1])) + '"' + (s.off[x] ? ' disabled' : '') + '>' + SG[x][0] + '</button>'; }).join('') + '</div>'; }
+      else if (s.phase === 'then' && d.then === 'round') h += '<h3 class="ckn-q2">Which end is ' + nlFrH(d.pts[0]) + ' nearer to?</h3><div class="obk-opts">' + [0, 1].map(function (j) {
+          return '<button type="button" class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && j === nlRnd(d) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="rnd" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + nlFrH(j ? d.to : d.from) + '</button>'; }).join('') + '</div>';
+      return h + '</div>'; },
+    mount: function (root, d, s, c) { var sv = root && root.querySelector ? root.querySelector('svg.ckn-svg.live') : null; if (!sv || sv.__ckn || s.phase !== 'place') return; sv.__ckn = 1;
+      var n = nlN(d), down = false, k = null;
+      var at = function (e) { var r = sv.getBoundingClientRect(); if (!r.width) return null; var x = (e.clientX - r.left) / r.width * NL_W, kk = Math.round((x - NL_PAD) / (NL_W - 2 * NL_PAD) * n); return Math.max(1, Math.min(n - 1, kk)); };
+      var paint = function () { var tmp = { at: s.at.slice(), sel: s.sel, phase: 'place', bad: {} }; tmp.at[s.sel] = k; sv.innerHTML = nlSvg(d, tmp, c); };
+      sv.addEventListener('pointerdown', function (e) { if (s.over || s.solved || s.phase !== 'place') return; e.preventDefault(); down = true; try { sv.setPointerCapture(e.pointerId); } catch (x) {} k = at(e); if (k != null) paint(); });
+      sv.addEventListener('pointermove', function (e) { if (!down) return; e.preventDefault(); var kk = at(e); if (kk != null && kk !== k) { k = kk; paint(); } });
+      var up = function () { if (!down) return; down = false; var sp = root.querySelector('.ckn-drag'); if (sp && k != null) { sp.setAttribute('data-k', String(k)); sp.click(); } };
+      sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up); },
+    tap: function (d, s, a, k) { var n = nlN(d);
+      if (a === 'cut' && s.phase === 'cut') { s.parts = Math.max(1, Math.min(12, (s.parts || 1) + (+k > 0 ? 1 : -1))); return; }
+      if (s.phase === 'place') { var i = s.sel;
+        if (a === 'pt') { var j = +k; if (j >= 0 && j < d.pts.length) s.sel = j; return; }
+        if (a === 'mv') { var cur = s.at[i]; s.at[i] = Math.max(1, Math.min(n - 1, cur == null ? (+k > 0 ? 1 : n - 1) : cur + (+k > 0 ? 1 : -1))); delete s.bad[i]; return; }
+        if (a === 'at') { var v = +k; if (!(v >= 1 && v <= n - 1) || v !== Math.floor(v)) return; var other = s.at.findIndex(function (x, jj) { return jj !== i && x === v; }); if (other >= 0 && s.at[i] != null && d.then !== 'compare') { s.sel = other; return; }   /* a tap on another point picks it up */
+          var was = s.at[i]; s.at[i] = v; delete s.bad[i];
+          if (was == null) { var nx = s.at.findIndex(function (x) { return x == null; }); if (nx >= 0) s.sel = nx; } return; }
+        return; }
+      if (s.phase === 'then' && a === 'cmp' && d.then === 'compare') { if (s.off[k]) return; if (k === nlCmp(d)) { s.res = k; return 'ok'; } s.off[k] = 1;
+        s.msg = nlCmp(d) === 'eq' ? 'Look at the line: they are on the same mark. Try again.' : 'Look at the line: the one further right is more. Try again.'; return 'bump'; }
+      if (s.phase === 'then' && a === 'rnd' && d.then === 'round') { var r = +k; if (s.off[r]) return; if (r === nlRnd(d)) { s.res = r; return 'ok'; } s.off[r] = 1;
+        s.msg = 2 * nlGoal(d)[0] === n ? 'Look: it is exactly halfway. Halfway rounds up.' : 'Look at the line: count the spaces to each end. Which is fewer?'; return 'bump'; } },
+    ready: function (d, s) { return s.phase === 'cut' || (s.phase === 'place' && s.at.every(function (x) { return x != null; })); },
+    judge: function (d, s) { var st = nlStep(d);
+      if (s.phase === 'cut') { if (s.parts === st.d) { s.phase = 'place'; speakIt('Good. Now put ' + nlList(d) + ' on the line.'); return { ok: false, soft: true, msg: 'Good cut! Now put ' + nlList(d) + ' on the line.' }; }
+        var same = d.pts.every(function (p) { var m = /\/(\d+)$/.exec(S(p)); return m && +m[1] === st.d; });
+        return { ok: false, soft: true, msg: 'Look again: ' + (s.parts < st.d ? 'cut more parts. ' : 'that is too many parts. ') + (same ? 'The bottom number of ' + S(d.pts[0]) + ' tells the parts in one whole.' : 'Make the parts small enough for every point.') }; }   /* soft: the cut is a step; his two tries are for placing */
+      var goal = nlGoal(d), wrong = []; s.bad = {}; goal.forEach(function (g, i) { if (s.at[i] !== g) { wrong.push(i); s.bad[i] = 1; } });
+      if (!wrong.length) { if (d.then) { s.phase = 'then'; s.sel = -1; speakIt(d.then === 'compare' ? 'Right! Now tap the sign that makes it true.' : 'Right! Now tap the end it is nearer to.'); return { ok: false, soft: true, msg: d.then === 'compare' ? 'Right! Now tap the sign that makes it true.' : 'Right! Now tap the end it is nearer to.' }; } return { ok: true }; }
+      var i = wrong[0], far = s.at[i] > goal[i], tip, p = S(d.pts[i]), m = /^(\d+)\/(\d+)$/.exec(p);
+      if (nlFrac(d) && m && +m[2] === st.d && nlP(d.from).n === 0) tip = 'The bottom number, ' + m[2] + ', means each whole has ' + m[2] + ' equal parts. Count ' + m[1] + (m[1] === '1' ? ' part' : ' parts') + ' from 0.';
+      else if (nlFrac(d) && m && st.d % +m[2] === 0 && nlP(d.from).n === 0) tip = p + ' is the same as ' + (+m[1] * st.d / +m[2]) + '/' + st.d + '. Count ' + (+m[1] * st.d / +m[2]) + ' parts from 0.';
+      else if (nlFrac(d)) tip = 'Each space is ' + nlStepT(d) + '. Count the spaces from ' + S(d.from) + '.';
+      else if (nlDp(d) && p.indexOf('/') >= 0) { var unit = { 1: 'tenths', 2: 'hundredths', 3: 'thousandths' }[nlDp(d)], fm = /^(\d+)\/(\d+)$/.exec(p);
+        tip = fm && +fm[2] === Math.pow(10, nlDp(d)) ? p + ' is ' + fm[1] + ' ' + unit + '. Each space is ' + nlStepT(d) + '.' : 'Change ' + p + ' to ' + unit + ' first. Each space is ' + nlStepT(d) + '.'; }   /* 8/10 is already tenths; 80/100 on a line of tenths must change first */
+      else { var c3 = [1, 2, 3].map(function (q) { return nlFmt(d, q); }).join(', '); tip = 'Each space is ' + nlStepT(d) + '. Count from ' + S(d.from) + ': ' + c3 + ' and on.'; }
+      s.sel = i; return { ok: false, msg: 'Look again: ' + nlName(d, i) + ' is too far ' + (far ? 'right' : 'left') + '. ' + tip }; },
+    solve: function (d, s) { if (d.cut) s.parts = nlStep(d).d; s.at = nlGoal(d); s.bad = {}; s.phase = 'done'; s.sel = -1; if (d.then) s.res = d.then === 'compare' ? nlCmp(d) : nlRnd(d); }   /* the compare or round still shows its answer */
+  };
+  CSS += '.ckn{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}' +
+    '.ckn-svg{display:block;width:100%;max-width:440px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.ckn-svg.live{cursor:pointer}' +
+    '.ckn-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}' +
+    '.ckn-chip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;padding:6px 14px;border-radius:16px;background:#fff;border:3px solid #E4DED2;box-shadow:0 4px 0 #E4DED2;font-weight:900;font-size:20px;color:#1F2A44;cursor:pointer}' +
+    '.ckn-dot{display:block;width:14px;height:14px;border-radius:50%;background:var(--c);flex:0 0 14px}.ckn-chip b{font-weight:700;font-size:16px;color:#4B5B78}' +
+    '.ckn-chip.sel{border-color:var(--c);box-shadow:0 0 0 4px rgba(47,111,216,.18),0 4px 0 var(--c)}.ckn-chip.on:not(.sel){opacity:.75}.ckn-chip.bad{border-color:#C2453D}.ckn-chip:focus-visible{outline:3px solid #E0AE4F;outline-offset:2px}' +
+    '.ckn-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.86em}.ckn-fr i{font-style:normal;padding:0 3px}.ckn-fr i:first-child{border-bottom:2px solid currentColor}' +
+    '.ckn-mv,.ckn-cut{gap:12px}.ckn-read{margin:0;font-weight:800;font-size:17px;color:#4B5B78;text-align:center}.ckn-mv .obk-btn{min-width:72px}.ckn-n{font-size:30px;font-weight:900;min-width:40px;text-align:center;color:#2A55B0}' +
+    '.ckn-sent{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:900;color:#1F2A44}.ckn-q{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;border:3px dashed #B9B1A2;color:#9AA6BA}' +
+    '.ckn-chips.wait .ckn-chip{cursor:default;box-shadow:none}.ckn-q.on{border-style:solid;border-color:#2E8B57;color:#2E8B57}.ckn-q2{margin:4px 0 0;font-size:20px;font-weight:900;color:#1F2A44;text-align:center}' +
+    '.ckn.lit .ckn-svg{filter:drop-shadow(0 0 6px rgba(63,163,107,.45))}.ckn-pin.bad{animation:ckaShake .3s}' +
+    '.ckn-glow{animation:cknGlow 1.2s ease-in-out infinite}@keyframes cknGlow{50%{opacity:.25}}' +
+    '@media (max-width:480px){.ckn-chip{font-size:18px;padding:6px 10px}.ckn-read{font-size:16px}.ckn-mv .ckn-read,.ckn-cut .ckn-read{order:-1;flex-basis:100%}.ckn-sent{font-size:26px}}' +
+    '@media (prefers-reduced-motion:reduce){.ckn-glow,.ckn-pin.bad{animation:none}}';
+  W.TLCORE = W.TLCORE || {};
+  W.TLCORE.nlErr = function (m) { return nlErr(m, true); };
+  W.TLCORE.nlModel = function (m) { try { var bad = nlErr(m, true); if (bad) { try { console.warn('numberline picture: ' + bad); } catch (e) {} return ''; } css(); var pts = m.pts || [];
+    var d = Object.assign({}, m, { pts: pts }), s = { at: pts.map(function (p) { return nlK(d, p); }), sel: -1, phase: 'pic', bad: {} };
+    return '<div class="ckn still"><svg class="ckn-svg" viewBox="' + nlBox(d) + '" role="img" aria-label="a number line from ' + E(S(m.from)) + ' to ' + E(S(m.to)) + (pts.length ? ' with ' + E(pts.map(S).join(', ')) + ' on it' : '') + '">' + nlSvg(d, s, {}) + '</svg></div>'; } catch (e) { return ''; } };
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
      Gap A6 (2026-11-26): the parts loader (Speed.js) HOLDS every timer a piece starts until all pieces have run, then replays a boy's
