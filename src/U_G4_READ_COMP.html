@@ -241,7 +241,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say:'Tap every sentence that does not support the main idea.', how:['Read the main idea first.','Ask of each sentence: does it tell about the library?']} },
       { who:{ q:'Main idea: the shul opened a new library. Does "The gabbai\'s car is blue" belong?',
           o:[['Meshulam','Yes. It is about the shul.'],['Gedalya','No. It does not tell about the library.']], a:1,
-          why:'Being about the shul is not enough. It must *support* the main idea.' } } ],
+          why:'Being about the shul is not enough. It must *support* the main idea.' } },
+      { t:'Details that *support* hold up the main idea.',
+        m:{type:'organizer', shape:'web', center:'The shul opened a new library.', cards:['It has 500 seforim.','It is open after Maariv.']} } ],
     play:[
       {type:'storymap', story:'The shul got a new Sefer Torah. A sofer wrote it over one year. Everyone danced in the street. The gabbai\'s car is blue.', q:'A second article: the new Sefer Torah', slots:['Main idea','A detail that belongs','A detail to cut'],
         cards:['The shul got a new Sefer Torah.','Everyone danced in the street.','The gabbai\'s car is blue.'], extra:['A Sefer Torah'],
