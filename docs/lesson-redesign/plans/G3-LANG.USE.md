@@ -136,3 +136,11 @@ Checks after round 2: kit and gate clean (0 other fails), untaught 0, played as 
 - Played as a made-up boy (`tools/lesson-redesign/audit.js`) at 1366x768 and 390x844: mastered at both sizes, 0 page errors, 12 screens each, 48 taps (37 thinking).
 - Untaught check answers: 0 on this branch, 0 on origin/main.
 - Not done yet: a fresh plan review and the bored-boy test by a fresh agent.
+
+## Lesson review (fresh reviewer, round 3, the last: A9) and fixes
+Scores: goal 4, method 4, progression 4, thinking 3, mistakes 3, age fit 4, taught then asked 5, correct and clear 3 (no wrong answer key), warm 5, variety and making 3, visuals 3, fun 3. Fixes:
+1. REQUIRED: the write screen told "I marched to shul." "That word is slow." → marched and stomped have their own trap: "That is not a hurry word. How does a late boy move?"
+2. Fair answers refused → run, rush, race added to the hurry key; "I raced to mincha." passes (the second key is shul or mincha).
+3. The edit help "Find a word that tells very little." could read as size → "Find a word that does not show much."
+Checked with the kit's own write check: marched/stomped get the new tip; run, rush, "raced to mincha", "I did not walk, I ran to shul." pass; "I never raced", "I hurled", "went quickly", "tiptoed" are refused.
+Left as 3s (listed in the pull request): the chart is close to a quiet/loud sort (thinking, making); emoji only, no picture of Refoel's letter (visuals); fun. Check question 3 (huge / big / little) and a retry hint that names its answer live in the shared src/CoreDataG6.html: a separate small pull request.
