@@ -50,7 +50,7 @@ function open(){ if(!ok()) return; close(true); css(); var k=K(); S.open=true; S
   f.src=SRC+'?v='+encodeURIComponent(String(window.TL_PAGE_BUILT||'1'));
   S.coverT=setTimeout(function(){ if(S.open&&!S.ready) showCover(true); },10000);
   try{ var M=window.TashbarMusic; if(M&&M.state&&M.state.audio&&!M.state.paused){ M.pause(); S.music=true; } }catch(e){}
-  S.watch=setInterval(watch,700);
+  S.watch=setInterval(watch,700); try{ S.mo=new MutationObserver(watch); S.mo.observe(document.body,{attributes:true,attributeFilter:['class']}); }catch(e){}
   try{ f.focus(); }catch(e){} }
 function cover(retry){ var k=K(); return '<div class="mdash-cover" id="mdash-cover"><div class="mdash-sand" aria-hidden="true"></div><h2>Here comes your game!</h2>'+
   (retry?'<p>It is taking a long time.</p>'+(k?k.main((k.WORDS&&k.WORDS.tryAgain)||'Try again','data-mdash="retry"'):'<button type="button" data-mdash="retry">Try again</button>'):'')+'</div>'; }
@@ -58,7 +58,7 @@ function showCover(retry){ var ov=document.getElementById(OV); if(!ov) return; v
 function retry(){ if(!S.frame) return; S.ready=false; showCover(false); var f=S.frame; f.src='about:blank'; setTimeout(function(){ if(S.frame===f) f.src=SRC+'?v='+encodeURIComponent(String(window.TL_PAGE_BUILT||'1'))+'&r='+Date.now(); },50);
   clearTimeout(S.coverT); S.coverT=setTimeout(function(){ if(S.open&&!S.ready) showCover(true); },10000); }
 /* close: the frame is removed completely (its timers, animation and sound end with it); his progress is saved */
-function close(quiet){ var ov=document.getElementById(OV); clearTimeout(S.coverT); clearInterval(S.watch); S.watch=null; S.coverT=null;
+function close(quiet){ var ov=document.getElementById(OV); clearTimeout(S.coverT); clearInterval(S.watch); S.watch=null; if(S.mo){ try{ S.mo.disconnect(); }catch(e){} S.mo=null; } S.coverT=null;
   var had=!!ov; if(ov){ try{ var f=ov.querySelector('iframe'); if(f){ f.src='about:blank'; } }catch(e){} ov.remove(); }
   S.frame=null; S.open=false; S.ready=false; Object.keys(S.spoken).forEach(function(k){ clearTimeout(S.spoken[k]); }); S.spoken={};
   try{ if(had&&window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}

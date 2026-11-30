@@ -176,7 +176,7 @@
       if (B.glasses) { x.strokeStyle = '#1F2937'; x.lineWidth = 3; x.beginPath(); x.arc(cx - 13, hip - 134, 10, 0, 7); x.moveTo(cx + 23, hip - 134); x.arc(cx + 13, hip - 134, 10, 0, 7); x.stroke(); }
       if (B.big) { x.fillStyle = '#fff'; x.fillRect(cx - 4, hip - 120, 8, 5); } }
     else { x.fillStyle = B.hair; x.beginPath(); x.ellipse(cx, hip - 134, 35, 38, 0, 0, Math.PI * 2); x.fill(); }
-    if (B.peyos) { x.strokeStyle = B.hair; x.lineWidth = 6; x.beginPath(); x.moveTo(cx - 33, hip - 126); x.quadraticCurveTo(cx - 40, hip - 108, cx - 33, hip - 96); x.moveTo(cx + 33, hip - 126); x.quadraticCurveTo(cx + 40, hip - 108, cx + 33, hip - 96); x.stroke(); }
+    if (B.peyos) { x.strokeStyle = B.hair; x.lineWidth = 4; x.beginPath(); x.moveTo(cx - 34, hip - 128); x.quadraticCurveTo(cx - 40, hip - 120, cx - 35, hip - 112); x.moveTo(cx + 34, hip - 128); x.quadraticCurveTo(cx + 40, hip - 120, cx + 35, hip - 112); x.stroke(); }
     x.fillStyle = B.kip; x.beginPath(); x.ellipse(cx, hip - 166, 24, 11, 0, Math.PI, 0); x.fill(); x.fillRect(cx - 24, hip - 167, 48, 3);
     x.restore(); return c; }
   function drawZeidy() { var c = cv(220, 320), x = c.getContext('2d'), cx = 110; x.fillStyle = '#1F2937'; rr(x, cx - 48, 120, 96, 190, 26); x.fill(); x.fillStyle = '#F2C7A5'; x.beginPath(); x.ellipse(cx, 92, 34, 38, 0, 0, 7); x.fill();
@@ -195,7 +195,10 @@
   var app = null, G = {}, RUN = null;
   function makeApp() {
     var res = Math.min(window.devicePixelRatio || 1, 1.5);
-    app = new PX.Application({ resizeTo: STAGE, antialias: true, backgroundColor: 0xF6D9A8, resolution: res, autoDensity: true, powerPreference: 'default' });
+    /* WebGL drawn by the processor instead of a graphics chip (SwiftShader, llvmpipe: some Chromebooks, test browsers) is slower than plain canvas: use canvas there */
+    var soft = false; try { var tc = document.createElement('canvas'), gl = tc.getContext('webgl'), di = gl && gl.getExtension('WEBGL_debug_renderer_info'); soft = !gl || /swiftshader|llvmpipe|software|softpipe/i.test(String(di ? gl.getParameter(di.UNMASKED_RENDERER_WEBGL) : '')); var lose = gl && gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); } catch (e) { soft = true; }
+    S.renderer = soft ? 'canvas' : 'webgl';
+    app = new PX.Application({ forceCanvas: soft, resizeTo: STAGE, antialias: !soft && (window.devicePixelRatio || 1) > 1, backgroundColor: 0xF6D9A8, resolution: soft ? 1 : res, autoDensity: true, powerPreference: 'default' });
     STAGE.appendChild(app.view);
     G.root = new PX.Container(); app.stage.addChild(G.root);
     G.sky = new PX.Sprite(); G.sun = new PX.Sprite(); G.far = new PX.TilingSprite(PX.Texture.EMPTY, 10, 10); G.mid = new PX.TilingSprite(PX.Texture.EMPTY, 10, 10);
@@ -268,7 +271,7 @@
       '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
     say(S.focus ? T.titleCalm : T.title, { drop: 1 }); }
   var BG = {};
-  function titleBg() { if (BG.title) return BG.title; var who = RUNNERS.map(function (id, i) { return { c: drawBoy(id, 'cheer', true), x: 0.28 + i * 0.15, y: 0.98, s: 0.34 * CAST[id].tall }; });
+  function titleBg() { if (BG.title) return BG.title; var who = [];   /* the runners are on their tiles; none drawn behind the card */
     G.img = {}; RUNNERS.forEach(function (id) { G.img[id] = boyImg(id); }); BG.title = scene('oasis', 960, 540, who).toDataURL('image/jpeg', 0.85); return BG.title; }
   function endBg() { if (BG.end) return BG.end; var who = [{ c: drawZeidy(), x: 0.78, y: 0.86, s: 0.42 }].concat(RUNNERS.map(function (id, i) { return { c: drawBoy(id, 'cheer', true), x: 0.22 + i * 0.13, y: 0.98, s: 0.32 * CAST[id].tall }; }));
     var L = { sky: [[0, '#3B2A6B'], [0.45, '#E8708A'], [0.8, '#FFB37A'], [1, '#FFD9A0']], sun: '#FFD08A', far: ['#7A4A7E', '#B76A86'], mid: '#3F7A4A', sand: ['#E7A672', '#B9774A'], near: '#7A4A2A' };
@@ -331,8 +334,8 @@
     var md = mx.getImageData(0, 0, W, H).data, pts = []; for (var yy = 0; yy < H; yy += 3) for (var xx = 0; xx < W; xx += 3) if (md[(yy * W + xx) * 4 + 3] > 100) pts.push([xx, yy]);
     var paintC = cv(W, H), px = paintC.getContext('2d'), gold = cv(W, H), gc = gold.getContext('2d');
     var hit = new Uint8Array(pts.length), n = 0, moves = 0, done = false, R = W * 0.075, R2 = R * R;
-    function paint() { x.clearRect(0, 0, W, H); glyph(x, it.he, 'rgba(120,80,30,.14)');
-      x.save(); x.globalAlpha = 0.55 + 0.25 * Math.sin(Date.now() / 300); x.drawImage(m, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgba(245,158,11,.35)'; x.fillRect(0, 0, W, H); x.restore();
+    function paint() { x.clearRect(0, 0, W, H); glyph(x, it.he, 'rgba(120,80,30,.3)');
+      x.save(); x.globalAlpha = 0.55 + 0.25 * Math.sin(Date.now() / 300); x.drawImage(m, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgba(245,158,11,.7)'; x.fillRect(0, 0, W, H); x.restore();
       gc.clearRect(0, 0, W, H); gc.drawImage(m, 0, 0); gc.globalCompositeOperation = 'source-in'; gc.drawImage(paintC, 0, 0); gc.globalCompositeOperation = 'source-over';
       x.save(); x.shadowColor = 'rgba(255,190,40,.9)'; x.shadowBlur = 14; x.drawImage(gold, 0, 0); x.restore(); }
     function at(e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
@@ -428,7 +431,7 @@
     var gr = G.ground; gr.clear(); var L = G.L, zf = 60, zn = 1.2, hw = V.lane * 1.5 + 0.35;
     gr.beginFill(hex(L.sand[1])); gr.drawRect(0, V.hz, w, h - V.hz); gr.endFill();
     gr.beginFill(hex(L.sand[0]), 1); gr.drawPolygon([sx(-hw, zf), sy(zf), sx(hw, zf), sy(zf), sx(hw, zn), sy(zn), sx(-hw, zn), sy(zn)]); gr.endFill();
-    var step = 2.2, off = R.z % step; for (var z = zn + step - off; z < 40; z += step) { var a = Math.max(0, Math.min(0.5, 6 / z)); gr.beginFill(0xFFF1D6, a * 0.5); gr.drawPolygon([sx(-hw, z), sy(z), sx(hw, z), sy(z), sx(hw, z + 0.35), sy(z + 0.35), sx(-hw, z + 0.35), sy(z + 0.35)]); gr.endFill();
+    var step = 3, off = R.z % step; for (var z = zn + step - off; z < 30; z += step) { var a = Math.max(0, Math.min(0.5, 6 / z)); gr.beginFill(0xFFF1D6, a * 0.5); gr.drawPolygon([sx(-hw, z), sy(z), sx(hw, z), sy(z), sx(hw, z + 0.35), sy(z + 0.35), sx(-hw, z + 0.35), sy(z + 0.35)]); gr.endFill();
       [-0.5, 0.5].forEach(function (lx) { var r = Math.max(1.5, 0.09 * V.f / z); gr.beginFill(0xA77A4A, Math.min(1, 9 / z)); gr.drawCircle(sx(lx * V.lane, z), sy(z), r); gr.endFill(); }); }
     /* the runner */
     var bt = boyTex(S.rn || 'ari'), run = R.v > 0.5; G.runner.texture = R.cheerT > 0 ? bt.cheer : R.stumbleT > 0 ? bt.stumble : R.jy > 0 ? bt.jump : run && Math.floor(R.t * (R.v > 5 ? 9 : 5)) % 2 ? bt.runB : bt.runA;
@@ -445,7 +448,7 @@
   function placeGate(g) { var minW = Math.max(84, Math.min(170, V.w * (g.rows[0].tabs.length === 2 ? 0.26 : 0.2))), w = V.w;
     var zF = g.rows[0].z, s = V.f / Math.max(0.6, zF), alpha = Math.max(0, Math.min(1, (30 - zF) / 5));
     g.rows.forEach(function (row, k) { var z = Math.max(0.6, row.z), sc = V.f / z, tw = Math.max(0.95 * sc, k === g.row || z < 18 ? minW : minW * 0.6), sp = Math.max(V.lane * sc, tw * 1.08), cx = sx(0, z), y = sy(z) - Math.max(0.95 * sc, tw * 0.62);
-      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? alpha * Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done ? Math.min(t.alpha, 0.0) : a; t.visible = t.alpha > 0.01; t.position.set(cx + t.lane * sp, y); t.scale.set(tw / 256);
+      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done ? Math.min(t.alpha, 0.0) : a; t.visible = t.alpha > 0.01; t.position.set(cx + t.lane * sp, y); t.scale.set(tw / 256);
         t.gl.visible = g.glow && t.c.right && !row.done; if (t.gl.visible) { t.gl.scale.set(1.25 + 0.08 * Math.sin(RUN.t * 6)); } }); });
     var zg = Math.max(0.6, g.rows[g.rows.length - 1].z), sg = V.f / zg, tw0 = Math.max(0.95 * sg, minW), spg = Math.max(V.lane * sg, tw0 * 1.08), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
     var tabTop = gb - Math.max(0.95 * sg, tw0 * 0.62) - tw0 * 0.39, lh = Math.max(0.5 * sg, Math.min(70, tw0 * 0.42)), gh = Math.max(2.2 * sg, gb - tabTop + lh * 0.25), pw = Math.max(0.3 * sg, Math.min(26, tw0 * 0.14));
@@ -529,7 +532,7 @@
     UI.querySelectorAll('[data-tt]').forEach(function (t) { t.addEventListener('click', function () { if (sel) tryAt(sel, t); }); }); }
 
   /* for the tests and the preview page: the state, and a way to answer without steering (made-up boys only) */
-  window.MD_GAME = { S: S, T: T, run: function () { return RUN; }, V: V, VQ: VQ, AU: AU,
+  window.MD_GAME = { app: function () { return app; }, S: S, T: T, run: function () { return RUN; }, V: V, VQ: VQ, AU: AU,
     steer: steer, jump: jump, go: goNow, trace: function () { var c = document.getElementById('trace'); return c; },
     laneOfRight: function () { var g = RUN && RUN.gates[0]; if (!g) return null; var t = g.rows[g.row].tabs.filter(function (x) { return x.c.right; })[0]; return t ? t.lane : null; },
     meetNext: function () { if (MEET) MEET.next(); }, traceFill: function () { var p = MEET && MEET.pad(); if (p) p.fill(); }, fast: function (k) { SPEED = k || 1; } };

@@ -35,7 +35,7 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨אָ⁩ ⁨אַ⁩ | Kometz has a little leg. Patach is flat. |
 | ⁨אֵ⁩ ⁨אֶ⁩ | Count the dots: two is Tzeirei, three is Segol. |
 | ⁨אֵ⁩ ⁨אְ⁩ | Side by side: Tzeirei. One on top of the other: Sheva. |
-| ⁨אֶ⁩ ⁨אֻ⁩ | Segol is a triangle. Kubutz is a slanted line. |
+| ⁨אֶ⁩ ⁨אֻ⁩ | Segol is a triangle. Kubutz is three slanted dots. |
 | ⁨אִ⁩ ⁨אֹ⁩ | Chirik’s dot is under. Cholam’s dot is on top. |
 
 ## Aleph-Beis Oasis (W1)

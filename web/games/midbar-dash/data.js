@@ -126,7 +126,7 @@
     { ids: ['n.kometz', 'n.patach'], tell: 'Kometz has a little leg. Patach is flat.' },
     { ids: ['n.tzeirei', 'n.segol'], tell: 'Count the dots: two is Tzeirei, three is Segol.' },
     { ids: ['n.tzeirei', 'n.sheva'], tell: 'Side by side: Tzeirei. One on top of the other: Sheva.' },
-    { ids: ['n.segol', 'n.kubutz'], tell: 'Segol is a triangle. Kubutz is a slanted line.' },
+    { ids: ['n.segol', 'n.kubutz'], tell: 'Segol is a triangle. Kubutz is three slanted dots.' },
     { ids: ['n.chirik', 'n.cholam'], tell: 'Chirik’s dot is under. Cholam’s dot is on top.' }
   ];
   /* where the difference is on each look-alike letter (0..1 of the letter's box, from the top right): the part that glows */
