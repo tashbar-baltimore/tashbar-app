@@ -119,6 +119,7 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
   if(m.type==='sequence'&&window.TLCORE&&TLCORE.sequenceModel) return TLCORE.sequenceModel(m);   /* real pictures of a process, in order (src/CoreKitActs.html) */
   if(m.type==='clock'&&window.TLCORE&&TLCORE.clockModel) return TLCORE.clockModel(m);   /* a still clock to look at (src/CoreKitActs.html) */
+  if(m.type==='numberline'&&window.TLCORE&&TLCORE.nlModel) return TLCORE.nlModel(m);   /* a number line with its points on it (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
@@ -296,7 +297,8 @@ const _r=render;
 render=function(){
   const p=P();
   if(p&&p.ob.stage!=='q'){ css(); const el=document.getElementById('app'); bodyCls(true,p);
-    const st=p.ob.stage; el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
+    const st=p.ob.stage; if(st==='hook') document.querySelectorAll('.tlms-ban').forEach(b=>b.remove());   /* master prompt 4.3: no reward banner left over on the opening screen */
+    el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
     if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); if(kctx(p).hint) setTimeout(()=>pointHand(el),60); }
     if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html); return; }
   if(A.view==='result'&&A.res&&OB.res&&OB.res.id===A.res.id&&A.res.kind!=='boss'&&OB.res.live){ css(); bodyCls(true,{ob:OB.res}); A.res.shown=true; A.overlay=null;
@@ -625,7 +627,7 @@ body.ob-on.lf-on .play.ob-play .qcard .how, body.ob-on .play.ob-play .qcard .how
 body.ob-on .play.ob-play .qcard.ob-fold .how{ display:none !important; }
 .ob-peek{ display:block; margin:0 0 10px; background:#EEF3FD; color:#2A55B0; border:2px solid #C9D7F5; border-radius:999px; padding:8px 16px; font-weight:800; font-size:16px; cursor:pointer; min-height:44px; font-family:inherit; }
 .ob-rescue{ margin-top:12px; background:#FFF8E6; border:2px solid #F2D58A; border-radius:16px; padding:12px 14px; font-size:17px; line-height:1.45; } .ob-rescue ol{ margin:6px 0 0 20px; padding:0; }
-body.ob-on.ob-b-K1 .play.ob-play .qtext{ font-size:26px !important; } body.ob-on.ob-b-B23 .play.ob-play .qtext{ font-size:22px !important; }
+body.ob-on.ob-b-K1 .play.ob-play .qtext{ font-size:26px !important; } body.ob-on.ob-b-B23 .play.ob-play .qtext{ font-size:22px !important; } body.ob-on.ob-b-E45 .play.ob-play .qtext, body.ob-on.ob-b-M68 .play.ob-play .qtext{ font-size:22px !important; line-height:1.35; }   /* master prompt 4.4: a Grade 4-8 check question no longer pushes its How to do it box off a Chromebook screen */
 body.ob-on .play.ob-play .opt, body.ob-on .play.ob-play .tile{ min-height:52px; }
 body.ob-dys .ob, body.ob-dys .play.ob-play{ font-family:Verdana,Tahoma,'Trebuchet MS',sans-serif !important; letter-spacing:.06em; word-spacing:.16em; line-height:1.7; }
 body.ob-dys .ob-today, body.ob-dys .ob-q, body.ob-dys .play.ob-play .qtext{ font-weight:700; }
@@ -645,6 +647,7 @@ body.ob-dys .ob-today, body.ob-dys .ob-q, body.ob-dys .play.ob-play .qtext{ font
 .ob-hookpic{ font-size:104px; line-height:1.05; animation:obPop .6s ease; } .ob-hookpic .obk-bar,.ob-hookpic svg{ max-width:260px; }
 .ob-M68 .ob-hookpic{ font-size:72px; }
 .ob-hooktxt{ display:flex; flex-direction:column; gap:14px; align-items:center; width:100%; }
+.ob-hook .rp{ max-width:min(560px,100%,calc(17vh * 1.8)); margin:0 auto; }.ob-hook .rp figcaption{ font-size:13px; margin-top:2px; }   /* a real opening picture leaves the question and its buttons on a Chromebook screen (master prompt 4.3) */
 .ob-hookt{ font-size:calc(var(--fs) * 1.15); line-height:1.5; margin:0; color:#33405C; max-width:34ch; }
 .ob-hookq{ font-size:calc(var(--fs) * 1.45); line-height:1.25; margin:0; font-weight:900; max-width:24ch; }
 .ob-hopts{ grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); width:100%; max-width:620px; }
