@@ -53,6 +53,9 @@ module.exports.page = async function (pg, map) {
         P.av = (A.st && A.st.av) || ''; P.want = pk[2] && pk[2].getAttribute('data-k'); P.pickGone = !$('#shk-profile-pick'); P.big = ($('#shk-profile .shp-bav') || {}).textContent || '';
         P.saved = calls.slice(n0).some(c => c[0] === 'msSave' && c[1][0] === 't' && c[1][2] && c[1][2].av === P.want); try { P.arena = localStorage.getItem('arAv'); } catch (e) {}
         { const t = document.createElement('div'); t.innerHTML = K.tile('profile'); P.onTile = (t.querySelector('.shk-ic') || {}).textContent || ''; }
+        { const fx0 = A.st && A.st.fx, m0 = calls.filter(c => c[0] === 'msSave').length; await tap('#shk-profile [data-shp=fx]', 120);   /* the finger effects switch (2026-11-30) */
+          P.fxOff = !!A.st && A.st.fx === 'off' && /Finger effects\s*Off/.test($('#shk-profile').textContent) && calls.slice(m0).some(c => c[0] === 'msSave' && c[1][2] && c[1][2].fx === 'off');
+          await tap('#shk-profile [data-shp=fx]', 120); P.fxOn = !!A.st && A.st.fx !== 'off' && /Finger effects\s*On/.test($('#shk-profile').textContent); if (fx0 !== undefined) A.st.fx = fx0; }
         await tap('#shk-profile [data-shp=sound]', 100); await tap('#shk-profile [data-shp=music]'); await tap('#shk-profile [data-shp=out]'); P.menu = menu.join(',');
         /* the inner pages: Back returns to My profile, the house goes home */
         P.inner = {};
@@ -115,6 +118,7 @@ module.exports.page = async function (pg, map) {
   chk(P.school, 'My profile shows his school band from sbMySchool (a family, homeschool pod, group or another school)', P.school);
   chk(P.stInfo && P.bought, 'My profile asks the store (stInfo with his token) and shows what he bought and his things', { stInfo: P.stInfo, bought: P.bought });
   chk(P.pick === 16 && popOk(P.pickLook) && P.av && P.av === P.want && P.pickGone && P.big === P.av && P.saved && P.arena === P.av && P.onTile === P.av, 'his picture: Change opens 16 pictures (a pop-up with one x); the one he taps is kept, saved (msSave), given to the Arena and shows on the page and his home tile', P);
+  chk(P.fxOff && P.fxOn, 'My settings: Finger effects turns off (saved on his record) and back on', JSON.stringify({ off: P.fxOff, on: P.fxOn }));
   chk(/sound:false|sound:true/.test(P.menu || '') && /music/.test(P.menu || '') && /out/.test(P.menu || ''), 'My settings: Sound, Music and Sign out do their jobs', P.menu);
   for (const k of ['lessons', 'tree', 'week']) { const r = (P.inner || {})[k] || {}; chk(pageOk(r) && r.backs === 1 && r.hasBack && r.backTo, (k === 'lessons' ? 'All my lessons' : k === 'tree' ? 'Skill tree' : 'My week') + ' (from My profile) has the round Back and the house, only kit buttons, and Back returns to My profile', r); }
   { const L = (P.inner || {}).lessons || {}, T = (P.inner || {}).tree || {}, W = (P.inner || {}).week || {};

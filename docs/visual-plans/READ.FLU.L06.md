@@ -20,3 +20,11 @@ No places, directions, maps or time order in this batch's questions.
 ## 3. Accuracy
 - Word parts: un + break + able, help + less + ly, re + build + ing, thank + ful + ness, un + comfort + able. Checked.
 - Bioluminescence: light made by living things; mostly blue-green in the sea because blue-green light travels farthest in seawater (as the article says). Checked.
+
+## 4. Batch 2 (.11-.15, Read It 3 Times)
+| # | Text | Visual the boy builds | Priority |
+|---|---|---|---|
+| V5 | .11: a 46-word sentence read in phrases (check: where the first pause is) | He puts the phrases in order and leaves out a broken one; the read-aloud groups each phrase | **HIGH** |
+| V6 | .15: Zeidy's father's story behind the message | He puts the story on a First / Next / Then timeline before reading the message | MEDIUM |
+| V7 | .13: a talk's points (check: how many points to expect) | He puts Avrumi's points back in order, then fills the web of five points | MEDIUM |
+| V8 | .14: a poem's sentences across lines | He rebuilds verse 2 line by line, ending at the period | MEDIUM |
