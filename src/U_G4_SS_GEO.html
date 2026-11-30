@@ -1,0 +1,114 @@
+<script>
+/* U_G4_SS_GEO.html: Grade 4 map skills, SS.GEO.L05 (Round 2): the five regions; latitude and longitude.
+   Built by claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY. Plan: docs/lesson-redesign/plans/G4-SS.GEO.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   The check questions have fixed text, so their "How to do it" steps are keyed by it. packs (HowToDo) load after this file and assign
+   whole TL_DO entries, so each entry here is a property whose setter keeps these steps (as in U_G3_READ_FLU.html).
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+
+  L('SS.GEO.L05.01', {
+    style: 'immersive',
+    band: 'E45',
+    pic: '🗺️',
+    today: 'Group the states into five regions',
+    why: 'Fifty states is a lot. Five regions make the map easy.',
+    hook: { kind: 'story', pic: '✉️', m: { type: 'scene', e: '✉️✉️✉️✉️✉️', t: 'Bar mitzvah answers: Los Angeles · Phoenix · Chicago · Miami · Monsey' },
+      t: 'Elchanan’s bar mitzvah is in Baltimore. Cousins are flying in!',
+      q: 'How could Elchanan group all these far places?',
+      pay: 'Put places that are alike together. Each group is a *region*.' },
+    learn: [
+      { t: 'We use five *regions*. Build them as you read.',
+        act: { type: 'map', map: 'usa',
+          steps: [
+            { tap: 'northeast', o: ['northeast', 'southeast'], line: 'Cousin Tzvi flies from Monsey, near New York. The Northeast has big, old cities.', say: 'Tap the Northeast, up near New York.', hint: 'Find north on the compass. Go up and to the right.' },
+            { tap: 'southeast', o: ['southeast', 'southwest'], line: 'Cousin Shlomo comes from Miami, Florida. The Southeast is warm, with beaches.', say: 'Tap the warm Southeast, with Florida.', hint: 'Go down and to the right. Florida pokes into the ocean.' },
+            { tap: 'midwest', o: ['midwest', 'west'], line: 'Cousin Mendy lives in Chicago. The Midwest has flat farms and the Great Lakes.', say: 'Tap the Midwest, by the Great Lakes.', hint: 'Find the big lakes in the middle. The Midwest is under them.' },
+            { tap: 'southwest', o: ['southwest', 'southeast'], line: 'Cousin Ovadia lives in Phoenix, Arizona. The Southwest is hot and dry, with deserts.', say: 'Tap the hot, dry Southwest.', hint: 'Go down and to the left. Big Texas is there.' },
+            { tap: 'west', line: 'Cousin Akiva lives in Los Angeles. The West has the Rocky Mountains and the Pacific coast.', say: 'Tap the West, along the Pacific Ocean.', hint: 'Go all the way left, to the Pacific Ocean.' },
+            { tap: 'alaska', o: ['alaska', 'hawaii'], line: 'Alaska, far to the north, belongs to the West too. The map draws it small, in a box.', say: 'Tap Alaska, the big land in the box.', hint: 'Alaska is the big land. The tiny dots are Hawaii.' }],
+          say: 'Build the five regions as you read each line.',
+          how: ['Read the cousin’s line.', 'Check the compass for north.', 'Tap the region the line tells about.'] } },
+      { t: 'Each region has its own *land* and *weather*.',
+        act: { type: 'organizer', shape: 'compare', cols: ['Southwest', 'Southeast'], rows: ['Weather', 'Land'],
+          cards: ['hot and dry', 'warm and rainy', 'deserts and cactus', 'beaches and swamps'], extra: ['snowy mountains'],
+          say: 'Put each clue in its box on the chart.',
+          how: ['Both names say south. Look at west and east.', 'The Southwest is the dry one, by Arizona.', 'One card fits neither region.']
+          } }],
+    play: [
+      { type: 'evidence', q: 'Mendy’s note to Elchanan', p: ['I can’t wait for your bar mitzvah!', 'My father drives past huge corn farms.', 'In winter we skate on a Great Lake.', 'I will bring you a new siddur.'], a: 2,
+        look: 'the clue that shows Mendy’s region',
+        say: 'Tap the sentence that proves Mendy’s region.',
+        how: ['Read the whole note.', 'Which sentence names something only one region has?', 'Corn farms are in many places. Look for something special.'],
+        why: { q: 'Why does the Great Lake prove the Midwest?', o: ['The Great Lakes touch the Midwest', 'Every region has a Great Lake', 'Great Lakes are near deserts'], a: 'The Great Lakes touch the Midwest' } },
+      { type: 'findall', q: 'Akiva’s photo captions from his trip home', grid: ['the Pacific Ocean', 'the Rocky Mountains', 'snow in Alaska', 'a cactus in Arizona', 'a Great Lake', 'a beach in Florida', 'Hawaii’s islands', 'a Boston street'],
+        find: ['the Pacific Ocean', 'the Rocky Mountains', 'snow in Alaska', 'Hawaii’s islands'], findSay: 'photo from the West',
+        say: 'Tap every photo from the West.',
+        how: ['The West runs along the Pacific Ocean.', 'Alaska and Hawaii count too.', 'Arizona is hot and dry. Which region is that?'],
+        why: { q: 'Why is the cactus photo not from the West?', o: ['Arizona is in the Southwest', 'Cactus grows only in Alaska', 'The West has no plants'], a: 'Arizona is in the Southwest' } },
+      { type: 'write', q: 'Ovadia mails a postcard from Phoenix, Arizona.', start: 'Ovadia lives in the',
+        keys: [{ w: ['Southwest', 'south west'], tip: 'Which region is Arizona in?' }, { w: ['hot', 'dry', 'desert', 'deserts', 'cactus', 'cactuses', 'sand', 'sandy', 'sunny', 'heat'], tip: 'Add one clue: what is the land or weather like there?' }],
+        traps: [{ w: ['Southeast', 'south east'], tip: 'Southeast is Florida. Arizona is to the west.' }],
+        min: 4, max: 16, caps: true, model: 'Ovadia lives in the Southwest, where it is hot and dry.',
+        say: 'Write Ovadia’s region and one clue about it.',
+        how: ['Find Arizona on your map.', 'Name the region.', 'Add one land or weather clue.'] }],
+    done: 'Five *regions*: alike places grouped together. Read the land and the weather.' });
+
+  L('SS.GEO.L05.02', {
+    style: 'discover',
+    band: 'E45',
+    pic: '🌐',
+    today: 'Find places with latitude and longitude',
+    why: 'Two numbers find any spot on Earth.',
+    hook: { kind: 'mystery', pic: '❄️', m: { type: 'scene', e: '🌴 ☀️   ·   ❄️ ⛄', t: 'Chanukah night: Miami, Florida is about 70°. Duluth, Minnesota is about 10°.' },
+      t: 'Gedalya makes his class’s winter weather chart.',
+      q: 'Why is one city warm and one so cold?',
+      pay: 'How far *north* a city is matters. *Latitude* tells it.' },
+    learn: [
+      { t: 'Maps have a grid. *Latitude* runs across. *Longitude* runs up and down.',
+        act: { type: 'map', map: 'usagrid',
+          steps: [
+            { tap: 'lat40', o: ['lat40', 'lon100'], line: 'Latitude lines run across the map, east to west, like ladder steps.', say: 'Tap a line of latitude. It runs across.', hint: 'Look for a line that goes from left to right.' },
+            { tap: 'lon80', o: ['lon80', 'lat30'], line: 'Longitude lines run up and down, from the North Pole to the South Pole.', say: 'Tap a line of longitude. It runs up and down.', hint: 'Look for a line that goes from top to bottom.' },
+            { tap: 'baltimore', o: ['baltimore', 'denver', 'miami', 'seattle'], line: 'Gedalya’s school is about 39° north and 76° west.', say: 'Tap Baltimore: just under 40° N, just east of 80° W.', hint: 'Find the 40° line. Go a bit below it. Then find the 80° line, and go a bit right.' }],
+          say: 'Build the grid as you read each line.',
+          how: ['Read the line.', 'Across is latitude. Up and down is longitude.', 'For a city, use both numbers.'] } },
+      { t: 'Two *0°* lines: the equator and the *Prime Meridian*.',
+        act: { type: 'organizer', shape: 'compare', cols: ['Latitude', 'Longitude'], rows: ['Runs', 'Its 0° line'],
+          cards: ['across, east to west', 'up and down, pole to pole', 'the equator, around the middle', 'the Prime Meridian, through England'], extra: ['the North Pole, at the top'],
+          say: 'Put each card in its box on the chart.',
+          how: ['Start with how each line runs.', 'The equator goes around the middle, like the across lines.', 'One card fits no box.']
+          } }],
+    play: [
+      { type: 'graph', kind: 'bar', cats: ['Miami 26°N', 'Houston 30°N', 'Baltimore 39°N', 'Duluth 47°N'], data: [70, 50, 30, 10], scale: 10, source: 'table', label: 'January °F',
+        title: 'About how warm in January?',
+        q: 'Gedalya’s chart: four cities, from south to north.',
+        say: 'Build the bar for each city from the chart.',
+        how: ['Read one city’s number on the chart.', 'Each step on the side is 10°.', 'Tap where that city’s bar ends.'],
+        why: { q: 'Why is Duluth the coldest?', o: ['It is farthest north, far from the equator', 'It is the farthest west', 'It is closest to the equator'], a: 'It is farthest north, far from the equator' } },
+      { type: 'cloze', t: 'Denver and Baltimore are both near 40° north. They have about the same ___.', o: ['latitude', 'longitude', 'ocean'], a: 'latitude',
+        say: 'Fill in what Denver and Baltimore share.',
+        how: ['40° north tells how far north.', 'Which kind of line tells how far north?'],
+        why: { q: 'Why is their longitude different?', o: ['Denver is far west of Baltimore', 'Denver is farther north', 'Denver is on the equator'], a: 'Denver is far west of Baltimore' } },
+      { type: 'write', q: 'A plane brings a new sefer Torah to a shul. The pilot radios: “26° north, 80° west.”', start: 'The plane is near',
+        keys: [{ w: ['Miami', 'Florida'], tip: 'Use the chart: which city is about 26° north?' }],
+        traps: [{ w: ['Duluth', 'Houston', 'Seattle', 'Denver'], tip: 'Look again: which city on the chart is at 26° north?' }],
+        min: 1, max: 14, caps: true, sentence: false, model: 'The plane is near Miami, Florida, close to the equator.',
+        say: 'Write the city the plane is near.',
+        how: ['Find 26° north on Gedalya’s chart.', 'Which city is there?', 'Add how you know, if you like.'] }],
+    done: '*Latitude*: across, how far north or south. *Longitude*: up and down, how far east or west.' });
+
+  KEEP('SS.GEO.L05.01', { unit: 'U_G4_SS_GEO', s: 'Picture the five regions on the map you built.\nUse the land and weather clues.\nTap your answer.', q: {
+    'Which region has the Pacific coast and Alaska? The West, or the Southeast?': 'Picture the map you built.\nThe Pacific Ocean is on the left side.\nWhich region runs along it?',
+    'Arizona has deserts. Which region is it in? The Southwest, the Northeast, or the Midwest?': 'Deserts mean hot, dry land.\nWhich region did you fill in as hot and dry?\nTap it.',
+    'How many regions do we use for the United States in this lesson? 5, 50, or 2?': 'Say each region name you put on the map.\nCount them on your fingers.\nTap that number.' } });
+  KEEP('SS.GEO.L05.02', { unit: 'U_G4_SS_GEO', s: 'Latitude lines run across and tell how far north or south.\nLongitude lines run up and down and tell how far east or west.\nPicture the grid you built.', q: {
+    'Which lines go north to south? Longitude, or latitude?': 'Picture the grid you built.\nOne kind runs across, like ladder steps.\nWhich kind runs from pole to pole?',
+    'What is 0° longitude called? The Prime Meridian, or the equator?': 'There are two 0° lines.\nOne goes around the middle of the Earth.\nWhich one runs through England?',
+    'A place is at 10° north. Is it close to the equator, or close to the North Pole? Close to the equator, or close to the North Pole?': 'The equator is 0°. The pole is 90°.\nIs 10 closer to 0 or to 90?\nTap your answer.' } });
+})(window.ONE_BITE, window.TL_DO);
+</script>
