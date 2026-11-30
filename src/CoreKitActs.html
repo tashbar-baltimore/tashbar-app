@@ -2735,18 +2735,22 @@ T.coins={ check:true,
   function nlName(d, i) { return isArr(d.names) ? S(d.names[i]) + '’s ' + S(d.pts[i]) : S(d.pts[i]); }
   function nlList(d) { var p = d.pts.map(S); return p.length === 1 ? p[0] : p.length === 2 ? p[0] + ' and ' + p[1] : p[0] + ', ' + p[1] + ' and ' + p[2]; }
   function nlDp(d) { var f = function (t) { var m = /\.(\d+)$/.exec(S(t)); return m ? m[1].length : 0; }; return Math.max(f(nlStepT(d)), f(d.from)); }   /* enough places for the step and the start (0.05 + 0.1 = 0.15) */
-  function nlFmt(d, k) { var v = nlVal(d, k), dp = nlDp(d); return dp ? (v.n / v.d).toFixed(dp) : v.d === 1 ? String(v.n) : v.n + '/' + v.d; }
+  function nlFmt(d, k) { var v = nlVal(d, k), dp = nlDp(d); return dp ? String(parseFloat((v.n / v.d).toFixed(dp))) : v.d === 1 ? String(v.n) : v.n + '/' + v.d; }   /* 0.1, not 0.10 (read aloud as it is written) */
   function nlErr(d, model) { var a = nlP(d.from), b = nlP(d.to), st = nlStep(d);
     if (!a || !b) return 'give from and to (numbers like 0, 1, 0.3 or 240)';
     if (d.d != null && d.step != null) return 'give step or d, not both';
     if (!st) return 'give step (what one space is worth, like 1/4, 0.1 or 10) or d (2 to 12 equal parts in one whole)';
     if (nlSub(b, a).n <= 0) return 'to must be more than from';
+    if (a.n < 0) return 'from must be 0 or more (this kit is for Grades 2-5)';
+    if (d.d == null && S(d.step).indexOf('/') >= 0 && (st.n !== 1 || S(d.step).trim() !== '1/' + st.d)) return 'a fraction step must be one part, like 1/4 (not ' + S(d.step) + ')';
+    if (d.d == null && S(d.step).indexOf('/') < 0 && (S(d.from).indexOf('/') >= 0 || S(d.to).indexOf('/') >= 0)) return 'write from and to the same way as the step (decimals or whole numbers)';
     var n = nlN(d); if (n == null) return 'from ' + S(d.from) + ' to ' + S(d.to) + ' is not a whole number of steps of ' + nlStepT(d);
     if (n < 2 || n > 20) return 'the line must have 2 to 20 spaces from end to end (it has ' + n + ')';
     if (d.show != null) { if (!isArr(d.show) || d.show.length > 6) return 'show must be a list of up to 6 values';
       for (var j = 0; j < d.show.length; j++) { var ks = nlK(d, d.show[j]); if (ks == null || ks < 0 || ks > n) return 'show: ' + S(d.show[j]) + ' is not on a mark of the line'; } }
     var L = nlLabels(d); for (var q in L) if (L[q].length > 7) return 'the label ' + L[q] + ' is too long (7 characters at most)';
     var lk = Object.keys(L).map(Number).sort(function (x, y) { return x - y; });
+    if (nlLabW(L[0]) / 2 > NL_PAD - 2 || nlLabW(L[n]) / 2 > NL_PAD + 10) return 'the end label ' + (nlLabW(L[0]) / 2 > NL_PAD - 2 ? L[0] : L[n]) + ' is too wide: it would be cut off at the edge';
     for (var z = 1; z < lk.length; z++) { var gap = (lk[z] - lk[z - 1]) * (NL_W - 2 * NL_PAD) / n; if (gap < (nlLabW(L[lk[z]]) + nlLabW(L[lk[z - 1]])) / 2 + 8) return 'the labels ' + L[lk[z - 1]] + ' and ' + L[lk[z]] + ' are too close: they would print on top of each other'; }
     var pts = d.pts == null && model ? [] : d.pts;
     if (!isArr(pts) || (!model && pts.length < 1) || pts.length > 3) return 'pts must be 1 to 3 values to put on the line';
@@ -2766,6 +2770,7 @@ T.coins={ check:true,
     if (d.then != null && ['compare', 'round'].indexOf(d.then) < 0) return 'then must be compare or round';
     if (d.then === 'compare' && pts.length !== 2) return 'then compare needs exactly 2 points';
     if (d.then === 'round' && pts.length !== 1) return 'then round needs exactly 1 point';
+    if (d.then === 'round') { var span = nlSub(b, a), sv2 = span.n / span.d, lg = Math.log(sv2) / Math.LN10, q2 = nlDiv(a, span); if (Math.abs(lg - Math.round(lg)) > 1e-9 || q2.d !== 1) return 'round: the ends must be the two round numbers next to each other (like 240 and 250, 200 and 300, 2.3 and 2.4)'; }
     return ''; }
   function nlGoal(d) { return d.pts.map(function (p) { return nlK(d, p); }); }
   function nlCmp(d) { var g = nlGoal(d); return g[0] < g[1] ? 'lt' : g[0] > g[1] ? 'gt' : 'eq'; }
@@ -2799,14 +2804,15 @@ T.coins={ check:true,
     if (c.hint && s.phase === 'place' && sel >= 0 && sel < goal.length && s.at[sel] !== goal[sel]) g += '<circle class="ckn-glow" cx="' + nlX(d, goal[sel], n).toFixed(1) + '" cy="' + y + '" r="13" fill="none" stroke="#FF7A3D" stroke-width="4"/>';
     var placed = []; (s.at || []).forEach(function (k2, i) { if (k2 != null) placed.push(i); });
     placed.sort(function (i, j) { return s.at[i] - s.at[j]; });
-    var ends = []; placed.forEach(function (i) { var x = nlX(d, s.at[i], n), txt = S(d.pts[i]), fr = txt.indexOf('/') >= 0, fw = Math.max(44, (fr ? Math.max.apply(null, txt.split(/[ \/]/).map(function (q) { return q.length; })) + (txt.indexOf(' ') >= 0 ? 2 : 0) : txt.length) * 14 + 22), fh = fr ? NL_FH : 40;
+    var ends = [], stems = '', boxes = ''; placed.forEach(function (i) { var x = nlX(d, s.at[i], n), txt = S(d.pts[i]), fr = txt.indexOf('/') >= 0, fw = Math.max(44, (fr ? Math.max.apply(null, txt.split(/[ \/]/).map(function (q) { return q.length; })) + (txt.indexOf(' ') >= 0 ? 2 : 0) : txt.length) * 14 + 22), fh = fr ? NL_FH : 40;
       var fx = Math.max(2, Math.min(NL_W - fw - 2, x - fw / 2)), row = 0; while (row < lay.rows - 1 && ends[row] != null && fx < ends[row] + 6) row++;   /* a flag that would cover another rides one row higher */
       ends[row] = Math.max(ends[row] == null ? -999 : ends[row], fx + fw);
       var top = lay.low - row * (NL_FH + 10) + NL_FH - fh, bad = s.bad && s.bad[i], col = s.ok || s.phase === 'then' || s.phase === 'done' ? '#2E8B57' : bad ? '#C2453D' : NL_COL[i % 3], on = i === sel && s.phase === 'place';
-      g += '<g class="ckn-pin' + (s.bad && s.bad[i] ? ' bad' : '') + '"><line x1="' + x.toFixed(1) + '" y1="' + (top + fh) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 3) + '" stroke="' + col + '" stroke-width="3"/>' +
+      stems += '<line x1="' + x.toFixed(1) + '" y1="' + (top + fh) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 3) + '" stroke="' + col + '" stroke-width="3"/>';   /* every stem first: a higher flag's stem passes BEHIND a lower flag */
+      boxes += '<g class="ckn-pin' + (s.bad && s.bad[i] ? ' bad' : '') + '">' +
         '<rect x="' + fx.toFixed(1) + '" y="' + top + '" width="' + fw + '" height="' + fh + '" rx="10" fill="' + (bad ? '#FDECEA' : '#fff') + '" stroke="' + col + '" stroke-width="' + (on ? 5 : 3) + '"' + (bad ? ' stroke-dasharray="7 4"' : '') + '/>' + nlLab(fx + fw / 2, top + (fr ? 3 : 5), txt, fr ? 23 : 25, col) +
         '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="8" fill="' + col + '" stroke="#fff" stroke-width="2"/></g>'; });
-    return g; }
+    return g + stems + boxes; }
   function nlBox(d) { var lay = nlTall(d); return '0 0 ' + NL_W + ' ' + (lay.line + 80); }
   T.numberline = { check: true,
     goal: nlGoal, cmp: nlCmp, rnd: nlRnd, n: nlN, parts: function (d) { return nlStep(d).d; },   /* for the tests (tests/lib/coreacts.js, tests/lib/onebite.js) */
@@ -2814,11 +2820,12 @@ T.coins={ check:true,
     init: function (d) { return { at: d.pts.map(function () { return null; }), sel: 0, phase: d.cut ? 'cut' : 'place', parts: 1, bad: {}, off: {} }; },
     say: function (d) { return (d.cut ? 'Cut the wholes. Then place ' + nlList(d) + '.' : 'Put ' + nlList(d) + ' on the number line.') + (d.then === 'compare' ? ' Then compare.' : d.then === 'round' ? ' Then round it.' : ''); },
     sayNow: function (d, s) { return s.phase === 'cut' ? 'Look at the bottom numbers. Cut each whole.' : s.phase === 'place' ? (d.cut ? 'Put ' + nlList(d) + ' on the number line.' : '') : s.phase === 'then' ? (d.then === 'compare' ? 'Tap the sign that makes it true.' : 'Tap the end it is nearer to.') : ''; },   /* place: the lesson's own say line (with its key words) */
-    how: function (d) { var fr = nlFrac(d), w = fr ? (d.cut ? 'The bottom number tells how many equal parts make one whole. Cut each whole into that many. ' : '') + 'Each part is ' + nlStepT(d) + '. Count the parts from ' + S(d.from) + '.' + (function () { var mx = d.pts.map(S).filter(function (p) { return / /.test(p); })[0], m = mx && /^(\d+) (\d+)\/(\d+)$/.exec(mx); return m ? ' ' + mx + ' is ' + m[1] + (m[1] === '1' ? ' whole' : ' wholes') + ' and ' + m[2] + (m[2] === '1' ? ' more part.' : ' more parts.') : ''; })()
-        : 'First find what one space is worth (' + nlStepT(d) + '). Then count by ' + nlStepT(d) + ' from ' + S(d.from) + ' until you reach it.';
+    how: function (d) { var fr = nlFrac(d), w = fr ? (d.cut ? 'The bottom number tells how many equal parts make one whole. Cut each whole into that many. ' : '') + 'Each part is ' + nlStepT(d) + '. Count the parts from ' + S(d.from) + '.' + (nlP(d.from).n !== 0 ? '' : function () { var mx = d.pts.map(S).filter(function (p) { return / /.test(p); })[0], m = mx && /^(\d+) (\d+)\/(\d+)$/.exec(mx); return m ? ' ' + mx + ' is ' + m[1] + (m[1] === '1' ? ' whole' : ' wholes') + ' and ' + m[2] + (m[2] === '1' ? ' more part.' : ' more parts.') : ''; }())
+        : 'Each space is ' + nlStepT(d) + '. Count by ' + nlStepT(d) + ' from ' + S(d.from) + ' until you reach the number.';
       return w + (d.then === 'compare' ? ' On a number line, the one further right is more.' : d.then === 'round' ? ' Then see which end it is nearer to.' : ''); },
     label: function (d) { return 'Number line: ' + d.pts.map(S).join(', '); },
-    view: function (d, s, c) { c = c || {}; var n = nlN(d), h = '<div class="ckn' + (s.ok ? ' lit' : '') + '">';
+    view: function (d, s, c) { c = c || {}; var n = nlN(d), fin = s.over || s.phase === 'done', h = '<div class="ckn' + (s.ok ? ' lit' : '') + '">';
+      if (fin && s.phase === 'place') s = Object.assign({}, s, { phase: 'done' });   /* finished: no chips, arrows or live line (taps are over) */
       if ((s.phase === 'place' || s.phase === 'cut') && !c.still) h += '<div class="ckn-chips' + (s.phase === 'cut' ? ' wait' : '') + '" role="group" aria-label="points to put on the line">' + d.pts.map(function (p, i) {
           return '<button type="button" class="ckn-chip' + (i === s.sel ? ' sel' : '') + (s.at[i] != null ? ' on' : '') + (s.bad[i] ? ' bad' : '') + '" data-obk="pt" data-k="' + i + '" style="--c:' + NL_COL[i % 3] + '" aria-pressed="' + (i === s.sel) + '"><em class="ckn-dot" aria-hidden="true"></em>' +
             (isArr(d.names) ? '<b>' + E(d.names[i]) + '</b> ' : '') + nlFrH(p) + '</button>'; }).join('') + '</div>';
@@ -2865,9 +2872,10 @@ T.coins={ check:true,
         var same = d.pts.every(function (p) { var m = /\/(\d+)$/.exec(S(p)); return m && +m[1] === st.d; });
         return { ok: false, soft: true, msg: 'Look again: ' + (s.parts < st.d ? 'cut more parts. ' : 'that is too many parts. ') + (same ? 'The bottom number of ' + S(d.pts[0]) + ' tells the parts in one whole.' : 'Make the parts small enough for every point.') }; }   /* soft: the cut is a step; his two tries are for placing */
       var goal = nlGoal(d), wrong = []; s.bad = {}; goal.forEach(function (g, i) { if (s.at[i] !== g) { wrong.push(i); s.bad[i] = 1; } });
-      if (!wrong.length) { if (d.then) { s.phase = 'then'; s.sel = -1; speakIt(d.then === 'compare' ? 'Right! Now compare them.' : 'Right! Now round it.'); return { ok: false, soft: true, msg: d.then === 'compare' ? 'Right! Now tap the sign that makes it true.' : 'Right! Now tap the end it is nearer to.' }; } return { ok: true }; }
+      if (!wrong.length) { if (d.then) { s.phase = 'then'; s.sel = -1; speakIt(d.then === 'compare' ? 'Right! Now tap the sign that makes it true.' : 'Right! Now tap the end it is nearer to.'); return { ok: false, soft: true, msg: d.then === 'compare' ? 'Right! Now tap the sign that makes it true.' : 'Right! Now tap the end it is nearer to.' }; } return { ok: true }; }
       var i = wrong[0], far = s.at[i] > goal[i], tip, p = S(d.pts[i]), m = /^(\d+)\/(\d+)$/.exec(p);
       if (nlFrac(d) && m && +m[2] === st.d && nlP(d.from).n === 0) tip = 'The bottom number, ' + m[2] + ', means each whole has ' + m[2] + ' equal parts. Count ' + m[1] + (m[1] === '1' ? ' part' : ' parts') + ' from 0.';
+      else if (nlFrac(d) && m && st.d % +m[2] === 0 && nlP(d.from).n === 0) tip = p + ' is the same as ' + (+m[1] * st.d / +m[2]) + '/' + st.d + '. Count ' + (+m[1] * st.d / +m[2]) + ' parts from 0.';
       else if (nlFrac(d)) tip = 'Each space is ' + nlStepT(d) + '. Count the spaces from ' + S(d.from) + '.';
       else { var c3 = [1, 2, 3].map(function (q) { return nlFmt(d, q); }).join(', '); tip = 'Each space is ' + nlStepT(d) + '. Count from ' + S(d.from) + ': ' + c3 + ' and on.'; }
       s.sel = i; return { ok: false, msg: 'Look again: ' + nlName(d, i) + ' is too far ' + (far ? 'right' : 'left') + '. ' + tip }; },

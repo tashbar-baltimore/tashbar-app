@@ -601,9 +601,9 @@ N('MATH.FRAC.L05.04',{ today:'Turn tenths into hundredths, like dimes into cents
     {type:'order', steps:['3/10 + 39/100','3/10 = 30/100','30/100 + 39/100 = 69/100','69/100 = 0.69'], extra:['3/10 + 39/100 = 42/110'],
       say:'Add *3/10 + 39/100*. Put the steps in order.', how:'Make the tenths into *hundredths* first. Then add the tops.',
       why:{q:'Why change 3/10 to 30/100 first?', o:['You add parts of the same size','30 is bigger','Tenths are wrong'], a:'You add parts of the same size'}},
-    {type:'numberline', from:0, to:1, step:'0.05', show:['0.5'], pts:['0.25','0.7'], names:['Avi','Yehuda'], then:'compare',
-      q:'Avi has 0.25 of a dollar. Yehuda has 0.7 of a dollar.', say:'Put 0.25 and 0.7 on the line. Then compare.',
-      how:'Each space is *0.05*, or 5 cents. Count by 5 cents from 0, or from 0.5. Further right is more.'} ],
+    {type:'numberline', from:0, to:1, step:'0.1', show:['0.5'], pts:['80/100','0.8'], names:['Avi','Yehuda'], then:'compare',
+      q:'Avi has 80/100 of a dollar. Yehuda has 0.8 of a dollar.', say:'Put 80/100 and 0.8 on the line. Then compare.',
+      how:'Each space is *0.1*, one dime. 80/100 is 80 cents. How many dimes is that?'} ],
   done:'*Tenths* are dimes, *hundredths* are cents. 0.4 = 40/100.' });
 
 N('MATH.GEO.L05.01',{ today:'Measure, name and find missing angles',

@@ -1,6 +1,6 @@
 /* Pictures of the number line activity (src/CoreKitActs.html, KIT-WISHLIST line 20) as a made-up TEST- boy, in the real lesson player.
    node tools/lesson-redesign/numberline-shots.js OUTDIR   [W=1366 H=768]
-   1. MATH.FRAC.L05.04 Try it 4: Avi's 0.75 and Yehuda's 0.4 by nickels (a real tap on the line, a real drag, a wrong try, then compare).
+   1. MATH.FRAC.L05.04 Try it 4: Avi's 80/100 and Yehuda's 0.8 on a line of tenths (a real tap on the line, a real drag, a wrong try, then compare: =).
    2. A fraction line he cuts into fourths first, then places 3/4 (shown as "Do it with me").
    3. Rounding 247 to the nearest ten, and a learn-card picture of 1 1/2 and 5/2 on a line of halves. Saves small JPGs and a JSON log. */
 const fs = require('fs'), path = require('path');
@@ -16,7 +16,7 @@ fs.mkdirSync(OUT, { recursive: true });
   await pg.route('**/*', r => r.request().url() === 'http://app.test/' ? r.fulfill({ contentType: 'text/html', body: K.page }) : r.abort());
   await pg.goto('http://app.test/');
   await pg.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 }); await pg.waitForTimeout(8000);
-  const shot = async (name, sel) => { await pg.waitForTimeout(350); await pg.evaluate(sel => { const el = document.querySelector(sel || '.ckn'); if (el && innerWidth < 700) el.scrollIntoView({ block: 'end' }); else scrollTo(0, 0); }, sel || null); await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(OUT, tag + '-' + name + '.jpg'), type: 'jpeg', quality: 70 }); };
+  const shot = async (name, sel) => { await pg.waitForTimeout(350); await pg.evaluate(sel => { const el = document.querySelector(sel || '.ckn'); if (el && innerWidth < 700) { el.scrollIntoView({ block: 'end' }); scrollBy(0, (document.querySelector('.ob-foot') || { offsetHeight: 0 }).offsetHeight + 12); } else scrollTo(0, 0); }, sel || null); await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(OUT, tag + '-' + name + '.jpg'), type: 'jpeg', quality: 70 }); };
   const ev = (fn, arg) => pg.evaluate(fn, arg);
   const info = [];
   const open = (id, over) => ev(async ([id, over]) => { const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -46,11 +46,11 @@ fs.mkdirSync(OUT, { recursive: true });
   /* 1. the real lesson: MATH.FRAC.L05.04, Try it 4 */
   info.push(['open', await open('MATH.FRAC.L05.04')]); info.push(['to play', await toKit('your')]); info.push(['to numberline', await toType('numberline')]);
   await shot('1-start'); info.push(['start', await state()]);
-  await pointer(4); info.push(['tap line at 4 (0.20) for 0.25', await state()]);
-  await drag(10, 14); info.push(['drag Yehuda to 14', await state()]); await shot('2-placed-one-off');
-  info.push(['check (0.25 one off)', await tap('.ob-foot [data-obk=check]')]); info.push(['miss', await state()]); await shot('3-miss', '.ob-foot');
+  await pointer(7); info.push(['tap line at 7 (0.7) for 80/100', await state()]);
+  await drag(4, 8); info.push(['drag Yehuda to 8', await state()]); await shot('2-placed-one-off');
+  info.push(['check (80/100 one off)', await tap('.ob-foot [data-obk=check]')]); info.push(['miss', await state()]); await shot('3-miss', '.ob-foot');
   info.push(['arrow right', await tap('[data-obk=mv][data-k="1"]')]); info.push(['check', await tap('.ob-foot [data-obk=check]')]); info.push(['to compare', await state()]); await shot('4-compare');
-  info.push(['sign <', await tap('[data-obk=cmp][data-k="lt"]')]); info.push(['done', await state()]); await shot('5-done');
+  info.push(['sign =', await tap('[data-obk=cmp][data-k="eq"]')]); info.push(['done', await state()]); await shot('5-done');
 
   /* 2. cut first, as "Do it with me" (the guided count of spaces shows) */
   info.push(['open cut', await open('MATH.FRAC.L05.04', { play: [{ type: 'numberline', from: 0, to: 2, d: 4, pts: ['3/4', '1 3/4'], cut: true, q: 'Bubby made 2 kugels. She cuts them for Shabbos.' }, { type: 'cloze', t: '4/10 = ___/100', o: ['40', '4'], a: '40' }, { type: 'findall', grid: ['0.3', '0.03', '30/100', '3/100'], find: ['0.3', '30/100'] }] })]);
