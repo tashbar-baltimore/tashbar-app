@@ -94,7 +94,7 @@ how:['A fraction names equal parts of one whole.','The bottom number tells how m
 gen(){ const b=PICK([2,3,4,6,8]), a=RI(1,b-1), k=RI(0,2);
 if(k===0) return MX('What fraction of the bar is blue?', op(`${a}/${b}`,[`${b}/${a}`,`${a}/${b-a}`,`${b-a}/${b}`,`1/${b}`]), `Count all the equal parts: that is the bottom. Count the blue parts: that is the top.`, {picw:1,pic:bar(b,a)});
 if(k===1) return N('How many equal parts is this whole bar cut into?', b, 'Count every box, blue and white. That number is the bottom of the fraction.', {picw:1,pic:bar(b,a)});
-const x=nm(); return MX(`${x} cut a challah into ${b} equal pieces and ate ${a}. What fraction of the challah did he eat?`, op(`${a}/${b}`,[`${b}/${a}`,`${b-a}/${b}`,`${a}/${b+1}`]), `Count all the equal pieces: that is the bottom. Count the pieces he ate: that is the top.`, {picw:1,pic:bar(b,a,'\u{1F956}','⬜')}); }},
+const x=nm(); return MX(`${x} cut a challah into ${b} equal pieces and ate ${a}. What fraction of the challah did he eat?`, op(`${a}/${b}`,[`${b}/${a}`,`${b-a}/${b}`,`${a}/${b+1}`]), `Count all the equal pieces: that is the bottom. Count the pieces he ate: that is the top.`, {picw:1,pic:bar(b,a)}); }},
 'MATH.FRAC.L04.01':{name:'Fraction Trail',
 how:['Cut the line from 0 to 1 into equal jumps.','If there are 4 equal jumps, each jump is 1/4.','The dot 3 jumps from 0 is at 3/4.'],
 gen(){ const b=PICK([2,3,4,6,8]), a=RI(1,b-1), k=RI(0,2);

@@ -967,7 +967,7 @@ Object.assign(TL_DO, (function(){
  'MATH.FRAC.L04.02': { s: 'Count all the equal parts. That number goes on the bottom.\nCount the parts that are shaded or eaten. That number goes on the top.\nTap or type your answer.',
   f: SA(function(it){ var q = Q(it), m;
    if ((m = q.match(/into (\d+) equal pieces and ate (\d+)/i)))
-    return 'The challah has ' + m[1] + ' equal pieces. That number goes on the bottom.\nHe ate ' + m[2] + '. That number goes on the top.\nTap the fraction that matches.';
+    return 'Example: a challah in 5 pieces, 2 eaten, is 2/5.\nCount all the pieces: that is the bottom.\nCount the eaten (blue) pieces: that is the top. Tap it.';
    if (/fraction of the bar is blue/i.test(q))
     return 'Count all the boxes in the bar, blue and white. That number goes on the bottom.\nCount only the blue boxes. That number goes on the top.\nTap the fraction that matches.';
    if (/how many equal parts/i.test(q))
@@ -989,7 +989,7 @@ Object.assign(TL_DO, (function(){
     if (f[1][1] !== L) parts.push(f[1][0] + '/' + f[1][1] + ' = ' + b + '/' + L + ' (times ' + (L / f[1][1]) + ' on top and bottom)');
     return 'Picture both fractions on two same-size bars.\nCut the bigger pieces into smaller ones until both bottoms match. Example: 1/5 = 2/10.\nNow do the tops match too? Then the fractions are equal.'; }
    if ((m = q.match(/(\d+)\/(\d+)\s*=\s*\?\/(\d+)/))){ var k = +m[3] / +m[2];
-    return 'The bottom went from ' + m[2] + ' to ' + m[3] + '. That is times ' + k + '.\nDo the same to the top: ' + m[1] + ' × ' + k + ' = ?\nType it.'; }
+    return 'Example: 1/5 = ?/10. The bottom went times 2, so the top goes times 2: 2/10.\nNow your bottoms: ' + m[2] + ' to ' + m[3] + '. Times what?\nDo the same to the top. Type it.'; }
    if ((m = q.match(/equal to (\d+)\/(\d+)/i)))
     return 'Picture each choice on a bar the same size as ' + m[1] + '/' + m[2] + '.\nCut each of your pieces into 2, 3 or 4 equal pieces.\nDoes a choice cover just the same amount? Tap it.';
    return ''; }) },
@@ -998,7 +998,7 @@ Object.assign(TL_DO, (function(){
   f: SA(function(it){ var q = Q(it), m;
    if (/equal to 1 whole/i.test(q)) return '1 whole means you have all the pieces.\nSo the top and the bottom are the same number.\nTap the fraction where they match.';
    if ((m = q.match(/(\d+)\/1\s*=/))) return 'The bottom 1 means 1 piece makes a whole.\nSo ' + m[1] + ' pieces make ' + m[1] + ' groups of 1.\nHow many wholes is that? Type it.';
-   if ((m = q.match(/(\d+)\/(\d+)\s*=/))) return 'The bottom ' + m[2] + ' means ' + m[2] + ' pieces make 1 whole.\nHow many groups of ' + m[2] + ' are in ' + m[1] + '? ' + m[1] + ' ÷ ' + m[2] + ' = ?\nType it.';
+   if ((m = q.match(/(\d+)\/(\d+)\s*=/))) return 'Example: 10/5. 5 pieces fill 1 whole, so 10 pieces fill 2 wholes.\nHere ' + m[2] + ' pieces fill 1 whole.\nHow many wholes do ' + m[1] + ' pieces fill? Type it.';
    return ''; }) },
 
  'MATH.FRAC.L04.05': { s: 'Same bottoms: the bigger top is bigger.\nSame tops: the smaller bottom is bigger, because the pieces are bigger.\nTap your answer.',
@@ -1007,7 +1007,7 @@ Object.assign(TL_DO, (function(){
    if ((m = q.match(/^(\w+) ate \d+\/\d+[\w ]*?\. (\w+) ate/i)))
     return (A[0] === B[0] ? 'Picture two same-size kugels.\nThe smaller bottom number means bigger pieces. Example: 1/9 of a kugel is more than 1/10.\n' : 'Make the bottoms the same, then compare the tops.\n') + 'Who got more kugel? Tap your answer.';
    var sign = '\nTap < if the left is smaller, > if the left is bigger, = if they are the same.';
-   if (A[1] === B[1]) return 'Same bottoms mean same-size pieces.\nMore pieces is more. Example: 7/10 > 3/10.' + sign;
+   if (A[1] === B[1]) return 'Same bottoms mean same-size pieces.\nMore shaded pieces is more. Example: 7/10 > 3/10.' + sign;
    if (A[0] === B[0]) return 'Same tops: both have the same number of pieces.\nThe smaller bottom means bigger pieces. Example: 2/5 > 2/7.' + sign;
    var L = lcm(A[1], B[1]);
    return 'Make the bottoms the same: ' + A[0] + '/' + A[1] + ' = ' + (A[0] * L / A[1]) + '/' + L + ' and ' + B[0] + '/' + B[1] + ' = ' + (B[0] * L / B[1]) + '/' + L + '.\nCompare the tops.' + sign; }) },
