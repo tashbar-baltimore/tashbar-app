@@ -36,6 +36,7 @@
      staff:  staffSignIn(code) · girls(token) · addGirl(token, profile) · editGirl(token, id, profile)
              newCode(token, id) · girlCard(token, id) · addStaff(token, name) (lead only) · signOut(token)
              okGirl(token, id) · removeGirl(token, id): a new girl who signed up herself is OKed (she stays) or removed (her sign-in stops)
+     board:  houses(): the three houses' points only, with no sign-in and no names, for the classroom board (M. Heinemann 2026-11-30)
      gems:   myGems(token): her gems, her house and the three houses' points (keser/GEMS.md, M. Heinemann 2026-11-30: "every 1000 gems should
              get a house point ... gems like I did in the app originally ... finishing a section or getting a streak or doing it well").
              saveSteps pays her gems for NEW steps only (a step sent twice pays once): a right answer 1, a finished lesson 10 (once per lesson),
@@ -225,6 +226,11 @@ function payFor(g, fresh, today) {
   return { gems, days, fin, chest };
 }
 
+/* the three houses' points: every 1,000 of a girl's gems is 1 point for her house */
+async function housePoints(db) { const houses = { torah: 0, malchus: 0, kehuna: 0 };
+  (await db.collection('girls').get()).forEach(d => { const g = d.data(); if (!g.off && houses[g.house] !== undefined) houses[g.house] += Math.floor((g.gems || 0) / GEMS_PER_POINT); });
+  return houses; }
+
 /* ---------- the calls ---------- */
 const GIRL = {
   async signIn(db, ip, code) { const r = await signInWith(db, ip, code, 'girl'); return { token: r.token, me: girlOut(r.id, r.who) }; },
@@ -267,11 +273,12 @@ const GIRL = {
     return { saved: list.length, gems: paid };
   },
   async myGems(db, ip, token) {
-    const s = await session(db, token, 'girl'); const houses = { torah: 0, malchus: 0, kehuna: 0 };
-    (await db.collection('girls').get()).forEach(d => { const g = d.data(); if (!g.off && houses[g.house] !== undefined) houses[g.house] += Math.floor((g.gems || 0) / GEMS_PER_POINT); });
+    const s = await session(db, token, 'girl'); const houses = await housePoints(db);
     const mine = (await db.collection('girls').doc(s.id).get()).data() || {}, gems = mine.gems || 0;
     return { gems, house: mine.house || '', toNext: GEMS_PER_POINT - (gems % GEMS_PER_POINT), perPoint: GEMS_PER_POINT, houses };
   },
+  /* THE CLASSROOM BOARD (M. Heinemann 2026-11-30): the three houses' points and nothing else: no names, no gems of any girl, no sign-in */
+  async houses(db) { return { houses: await housePoints(db), perPoint: GEMS_PER_POINT }; },
   async signOut(db, ip, token) { if (typeof token === 'string' && token.length >= 30 && token.length <= 100) await db.collection('sessions').doc(sha(token)).delete(); return { out: true }; }
 };
 const STAFF = {

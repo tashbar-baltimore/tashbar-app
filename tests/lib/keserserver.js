@@ -137,6 +137,7 @@ module.exports = async function keserServer() {
         db.docs.get('girls/' + su.result.me.id).gems = 2950; const m2 = await call('myGems', [T]); t(m2.result.houses.malchus === 2 && m2.result.toNext === 50, 'every 1,000 of her gems is a point for her house');
         const ed = await call('editGirl', [ST, su.result.me.id, { house: 'kehuna' }]); t(ed.ok && ed.result.house === 'kehuna' && (await call('myGems', [T])).result.houses.kehuna === 2, 'a teacher can change her house, and her points move with her');
         t(/Pick a house/.test(err(await call('editGirl', [ST, su.result.me.id, { house: 'not-a-house' }]))), 'only the three Keser houses');
+        { const hb = await call('houses', []); t(hb.ok && hb.result.houses.kehuna === 2 && hb.result.perPoint === 1000 && Object.keys(hb.result).sort().join() === 'houses,perPoint' && Object.keys(hb.result.houses).sort().join() === 'kehuna,malchus,torah', 'the classroom board call gives only the three houses\' points, with no sign-in and no names'); }
         /* streaks and the treasure chest, by the day (Shabbos does not break a streak) */
         const P = K.payFor, st = (d, n, goal) => ({ [d]: { n: n || 1, goal: !!goal } });
         t(P({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-01').gems === 1 + 10, 'a third school day in a row pays the 3-day streak');
