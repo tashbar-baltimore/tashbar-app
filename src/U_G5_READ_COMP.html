@@ -433,5 +433,72 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     '"What did Volta stack to build his battery?" Under which heading is the answer?': 'Find the key word in the question. Which heading is about making the battery?',
     '"What does a charger do?" Under which heading is the answer?': 'What problem does a charger fix? Find that heading.' });
 
+  /* ---------- READ.COMP.L06.17 Which Source?: Avrumi's Purim project (build) ---------- */
+  L('READ.COMP.L06.17', { style: 'build', band: 'E45', pic: '📜', today: 'Pick the right source for each question',
+    why: 'Each kind of source answers its own kind of question.',
+    hook: { kind: 'predict', pic: '📜', t: 'Avrumi\'s Purim project has four questions. The shelf has four books.',
+      m: { type: 'photo', id: 'megillas-esther-scroll', file: 'megillas-esther-scroll.webp', w: 883, h: 459, alt: 'A Megillas Esther scroll rolled open on a wooden handle', cap: 'Avrumi\'s Purim project' },
+      q: 'Which book tells how to make a grogger?', o: ['A dictionary', 'A how-to guide', 'A history book'],
+      pay: 'A *how-to guide*. It gives the steps.' },
+    learn: [
+      { t: 'Each *source* answers a different kind of question.', m: { type: 'tiles', w: ['Dictionary: what a word means', 'How-to guide: the steps', 'History book: long ago', 'Table: exact numbers'], hi: [0] } },
+      { t: 'A *dictionary* tells what a word means.', act: { type: 'cloze', story: 'Avrumi asks: "What does the word grogger mean?"',
+          t: 'He should open the ___', o: ['dictionary.', 'history book.', 'how-to guide.'], a: 'dictionary.',
+          say: 'Pick the best source.', how: ['Is he asking for a meaning, steps, or the past?', 'Match the question to the book.'] } }],
+    play: [
+      { type: 'edit', story: 'Avrumi wrote a plan for two questions. He picked the wrong book for each one.',
+        t: 'For the hamantaschen steps, I will read a dictionary. For megillah, I will read a table.',
+        fix: [{ at: 'dictionary.', to: 'how-to guide.', o: ['history book.'], why: 'Steps come from a how-to guide.' },
+          { at: 'table.', to: 'dictionary.', o: ['how-to guide.'], why: 'The meaning of a word is in a dictionary.' }],
+        say: 'Fix the two wrong sources in Avrumi\'s plan.', how: ['Ask what each question needs.', 'A meaning, steps, the past, or numbers?'],
+        why: { q: 'Why is a table wrong for "megillah"?', o: ['A table gives numbers, not meanings', 'A table is too short', 'A table is only for Purim'], a: 'A table gives numbers, not meanings' } },
+      { type: 'organizer', shape: 'compare', story: 'Three more questions for the project. Each one needs a different source on the shelf.',
+        cols: ['History book', 'How-to guide', 'Table of numbers'], rows: ['Avrumi asks'],
+        cards: ['When did Jews first read the Megillah?', 'How do I fold a Purim mask?', 'How many minutes is each play?'], extra: ['What did Avrumi eat today?'],
+        tell: { 'What did Avrumi eat today?': 'No book on the shelf knows that.' },
+        say: 'Put each question under its best source.', how: ['Long ago, steps, or exact numbers?', 'One question fits no book.'],
+        why: { q: 'Why does the minutes question go under the table?', o: ['It asks for an exact number', 'It is about long ago', 'It asks for steps'], a: 'It asks for an exact number' } },
+      { type: 'combine', story: 'Avrumi needs to know how Purim plays began long ago. He opens the history book.', q: 'Join his question and his source.',
+        a: 'Avrumi wants to know how Purim plays began.', b: 'He opens the history book.', o: ['so', 'but', 'although'], j: 'so',
+        say: 'Join the question and the source.', how: ['Does the question lead to the book?', 'Try each word aloud.'] }],
+    done: 'Ask what the question needs. Then pick the *source* that has it.' });
+
+  HOW('READ.COMP.L06.17', {
+    'Which source tells exactly when the bedroom lamp goes off?': 'Exactly when asks for a number. Which source gives exact numbers?',
+    'Which source tells how families began to use timers for Shabbos?': 'Began asks about the past. Which source tells about long ago?',
+    'Which source tells what a "dial" is?': 'What a word is asks for its meaning. Which source gives meanings?' });
+
+  /* ---------- READ.COMP.L06.18 Read the Table: the Shabbos lamps (discover) ---------- */
+  var LAMPS = 'Our Shabbos timer turns each lamp off by itself. The table shows when each lamp goes off.';
+  var LAMPT = { type: 'table', head: ['Lamp', 'Off at'], rows: [['Kitchen', '6'], ['Bedroom', '8'], ['Living room', '10'], ['Hall', '12']] };
+  L('READ.COMP.L06.18', { style: 'discover', band: 'E45', pic: '💡', today: 'Read a table and compare its rows',
+    why: 'A table puts many facts in rows, so you can compare them.',
+    hook: { kind: 'fact', pic: '💡', t: 'Before Shabbos, Abba sets a timer for each lamp.',
+      m: { type: 'photo', id: 'cream-light-switch-on-wall', file: 'cream-light-switch-on-wall.webp', w: 1024, h: 819, alt: 'A plain cream light switch on a wall', cap: 'Erev Shabbos at Chaim\'s house' },
+      q: 'How can Chaim know which lamp goes off first?', pay: 'Read the *table*. Compare every *row*.' },
+    learn: [
+      { t: 'A *table* has *rows* and *columns*.', m: { type: 'table', head: ['Lamp', 'Off at'], rows: [['Kitchen', '6'], ['Bedroom', '8'], ['Living room', '10'], ['Hall', '12']], hi: [[1, 1]] } },
+      { t: 'Some answers are in the *table*. Some are in the words.', act: { type: 'evidence', q: 'When does the bedroom lamp go off? Where is the answer?', story: LAMPS, m: LAMPT,
+          p: ['In the table', 'In the words above it', 'Not in the article'], a: 0, look: 'where the exact time is',
+          say: 'Tap where the answer is.', how: ['Exact times sit in the table.', 'Find the bedroom row.'] } }],
+    play: [
+      { type: 'graph', kind: 'bar', title: 'When each lamp goes off', label: 'Off at (o\'clock)', story: LAMPS,
+        cats: ['Kitchen', 'Bedroom', 'Living room', 'Hall'], data: [6, 8, 10, 12], scale: 2, max: 12, source: 'table',
+        say: 'Build a bar for each lamp from the table.', how: ['Read one row at a time.', 'Make each bar reach that lamp\'s time.'],
+        why: { q: 'Which lamp goes off first?', o: ['The kitchen lamp', 'The hall lamp', 'The bedroom lamp'], a: 'The kitchen lamp' } },
+      { type: 'timeline', story: LAMPS, m: LAMPT, start: 'First off', end: 'Last off', cards: ['First', 'Second', 'Third', 'Last'],
+        events: [['The hall lamp goes off.', 3, 'Find the biggest number.'], ['The kitchen lamp goes off.', 0, 'Find the smallest number.'], ['The living room lamp goes off.', 2, 'Compare it with the others.'], ['The bedroom lamp goes off.', 1, 'Compare it with the others.']],
+        say: 'Put the lamps in the order they go off.', how: ['Compare every row, not just two.', 'Smaller numbers come first.'],
+        why: { q: 'How do you find the first lamp off?', o: ['Compare every row', 'Read one row', 'Compare two rows'], a: 'Compare every row' } },
+      { type: 'evidence', q: 'Chaim asks: why does the timer click? Where is the answer?', story: LAMPS, m: LAMPT,
+        p: ['In the table', 'In the words', 'Not in the article'], a: 2, look: 'whether the article tells it at all',
+        say: 'Tap where the answer is, or not there.', how: ['Read the words. Read the table.', 'Is a click told anywhere?'] }],
+    done: 'Read the *table* row by row. Compare every *row* to find first and last.' });
+
+  HOW('READ.COMP.L06.18', {
+    'What do the little pins on the dial do? Where is the answer?': 'Is it a number, or how something works? Look in both places.',
+    'When does the living room lamp go off? Where is the answer?': 'An exact time is a number. Where do numbers sit?',
+    'Which light goes off first? How do you find out?': 'First means earliest of all. How many rows must you check?' });
+
 })(window.ONE_BITE, window.TL_DO);
 </script>
