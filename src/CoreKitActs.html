@@ -95,6 +95,8 @@
              he PUTS fractions, decimals or whole numbers on a number line: picks a point, taps or drags it onto its mark (or ◀ ▶), Check.
              cut:true: he first cuts each whole into equal parts. then: compare two points (<, >, =) or round one to the nearer end.
              m:{type:'numberline', ...} draws the line with its points, as a picture. Details at T.numberline below.
+   ruler     {type:'ruler', unit:'in'|'cm', to:8, from:2, len:5, name:'crayon'}   (KIT-WISHLIST 15)
+             he slides the thing to 0 on a drawn ruler (◀ / ▶), types its length, Check. slide:false = count the spaces. Details at T.ruler below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -3343,6 +3345,72 @@ T.coins={ check:true,
   W.TLCORE.nlModel = function (m) { try { var bad = nlErr(m, true); if (bad) { try { console.warn('numberline picture: ' + bad); } catch (e) {} return ''; } css(); var pts = m.pts || [];
     var d = Object.assign({}, m, { pts: pts }), s = { at: pts.map(function (p) { return nlK(d, p); }), sel: -1, phase: 'pic', bad: {} };
     return '<div class="ckn still"><svg class="ckn-svg" viewBox="' + nlBox(d) + '" role="img" aria-label="a number line from ' + E(S(m.from)) + ' to ' + E(S(m.to)) + (pts.length ? ' with ' + E(pts.map(S).join(', ')) + ' on it' : '') + '">' + nlSvg(d, s, {}) + '</svg></div>'; } catch (e) { return ''; } };
+  /* ---------- ruler: slide a thing to 0 on a drawn ruler, then type its length (KIT-WISHLIST line 15, kit-3, 2026-11-29) ----------
+     {type:'ruler', unit:'in', to:8, from:2, len:5, name:'crayon'}   unit 'in' (to 4-12) or 'cm' (to 5-30); the thing lies from `from` to
+     from+len (whole units). He taps ◀ / ▶ to slide it one space at a time, types its length on the keypad, then Check.
+     slide:false keeps it where it is: he counts the spaces (a thing that does not start at 0). The ruler is the one the learn
+     pictures draw (m:{type:'ruler'} in src/OneBite.html), the same yellow look: a number on every inch, or a mark on each cm and a number
+     every 5 cm (the learn picture numbers each cm up to 15). Whole units only: no half-inch marks (Grade 2 counts whole spaces).
+     A miss names the mistake: the end number read from a thing not at 0 ("It starts at the 2, not 0"), one too many (counting
+     lines, not spaces), anything else ("Slide it to 0 and read the end"). After 2 misses the slide button glows and an arrow points
+     at the end. Never the answer in the How line. */
+  var RUN = { 'in': ['inch', 'inches'], cm: ['centimeter', 'centimeters'] };
+  function ruUnit(d, n) { return RUN[d.unit][n === 1 ? 0 : 1]; }
+  function ruSvg(d, pos, arrow) {
+    var cm = d.unit === 'cm', to = +d.to, W = 360, pad = 16, sx = function (v) { return pad + v * (W - 2 * pad) / to; }, oy = 10, ry = 54, H = ry + 46;
+    var x1 = sx(pos), x2 = sx(pos + d.len), s = '<svg class="ckr-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + E('a ruler in ' + RUN[d.unit][1] + ', the ' + d.name + ' from ' + pos + ' to ' + (pos + d.len)) + '">';
+    s += '<line x1="' + x1 + '" y1="' + (oy + 26) + '" x2="' + x1 + '" y2="' + ry + '" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="' + x2 + '" y1="' + (oy + 26) + '" x2="' + x2 + '" y2="' + ry + '" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<g class="ckr-obj"><rect x="' + x1 + '" y="' + oy + '" width="' + Math.max(6, x2 - x1) + '" height="26" rx="8" fill="#E85D75" stroke="#1F2A44" stroke-width="2"/>' +
+      (x2 - x1 > 58 ? '<text x="' + ((x1 + x2) / 2) + '" y="' + (oy + 18) + '" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">' + E(d.name) + '</text>' : '') + '</g>';
+    s += '<rect x="' + (pad - 8) + '" y="' + ry + '" width="' + (W - 2 * pad + 16) + '" height="40" rx="5" fill="#F7D774" stroke="#1F2A44" stroke-width="2"/>';
+    for (var v = 0; v <= to; v++) { var x = sx(v), big = !cm || v % 5 === 0;
+      s += '<line x1="' + x + '" y1="' + ry + '" x2="' + x + '" y2="' + (ry + (big ? 18 : 10)) + '" stroke="#1F2A44" stroke-width="' + (big ? 2 : 1.2) + '"/>';
+      if (big) s += '<text x="' + x + '" y="' + (ry + 34) + '" font-size="14" font-weight="800" text-anchor="middle" fill="#1F2A44">' + v + '</text>';
+    }
+    if (arrow) s += '<path d="M' + x2 + ' ' + (ry - 2) + ' l-6 -9 h12 z" fill="#D92D20"/>';
+    return s + '</svg>'; }
+  T.ruler = { check: true,
+    err: function (d) {
+      if (!RUN[d.unit]) return "unit must be 'in' or 'cm'";
+      var cm = d.unit === 'cm', to = d.to;
+      if (!(to === +to && to % 1 === 0 && to >= (cm ? 5 : 4) && to <= (cm ? 30 : 12))) return cm ? 'to must be a whole number of cm from 5 to 30' : 'to must be a whole number of inches from 4 to 12';
+      if (!(d.from === +d.from && d.from % 1 === 0 && d.from >= 0)) return 'from must be a whole number from 0 (where the thing starts)';
+      if (!(d.len === +d.len && d.len % 1 === 0 && d.len >= 1)) return 'len must be a whole number from 1 (its length)';
+      if (d.from + d.len > to) return 'the thing must fit on the ruler: from + len is at most to';
+      if (!S(d.name).trim() || S(d.name).length > 18) return 'name the thing in name (18 letters or fewer), like crayon';
+      if (d.slide != null && typeof d.slide !== 'boolean') return 'slide must be true or false';
+      if (d.from === 0) return d.slide === false ? 'with slide:false the thing should not start at 0 (that is the counting-spaces screen)' : 'the thing starts at 0, so there is nothing to slide: give it a from above 0';
+      return ''; },
+    init: function (d) { return { pos: d.from, typed: '' }; },
+    say: function (d) { return d.slide === false ? 'Count the spaces under the ' + S(d.name) + '.' : 'Slide the ' + S(d.name) + ' to 0.'; },   /* one action (DESIGN 6b); typing is in the How line */
+    how: function (d) { return d.slide === false ? 'Put your finger on its start. Count each space to its end. Type that number, then Check.' : 'Tap ◀ until it starts at 0. Read the number at its end. Type it, then Check.'; },
+    label: function (d) { return 'Measure the ' + S(d.name) + ' in ' + RUN[d.unit][1]; },
+    view: function (d, s, c) { c = c || {}; var slide = d.slide !== false, hint = c.hint && !s.over, done = !!(s.ok || s.over), off = done ? ' disabled' : '';
+      var h = '<div class="ckr' + (s.ok ? ' lit' : '') + '">' + ruSvg(d, s.pos, hint && (s.pos === 0 || !slide));
+      if (slide) h += '<div class="ckr-move"><button type="button" class="obk-btn ckr-b' + (hint && s.pos > 0 ? ' obk-pulse' : '') + '" data-obk="mv" data-k="-1" aria-label="slide the ' + E(d.name) + ' left"' + (s.pos <= 0 || done ? ' disabled' : '') + '>◀<span class="ckr-bt"> Slide</span></button>' +
+        '<span class="ckr-at">It starts at <b>' + s.pos + '</b></span>' +
+        '<button type="button" class="obk-btn ckr-b" data-obk="mv" data-k="1" aria-label="slide the ' + E(d.name) + ' right"' + (s.pos + d.len >= d.to || done ? ' disabled' : '') + '><span class="ckr-bt">Slide </span>▶</button></div>';
+      h += '<div class="ckr-ans" aria-live="polite">The ' + E(d.name) + ' is <span class="ans' + (s.typed ? '' : ' empty') + '">' + (s.typed ? E(s.typed) : '?') + '</span> ' + E(RUN[d.unit][1]) + ' long.</div>';
+      h += '<div class="cka-bm-keys ckr-keys">' + '1234567890'.split('').map(function (k) { return '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="' + k + '"' + off + '>' + k + '</button>'; }).join('') +
+        '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="del" aria-label="Rub out"' + (s.typed && !done ? '' : ' disabled') + '>⌫</button></div>';
+      return h + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.over) return;
+      if (a === 'mv') { var np = s.pos + (+k < 0 ? -1 : 1); if (d.slide !== false && np >= 0 && np + d.len <= d.to) s.pos = np; return; }
+      if (a === 'key') { if (k === 'del') s.typed = s.typed.slice(0, -1); else if (/^\d$/.test(k) && s.typed.length < 2) s.typed = (s.typed === '0' ? '' : s.typed) + k; } },
+    ready: function (d, s) { return s.typed !== ''; },
+    judge: function (d, s) { var t = +s.typed, end = s.pos + d.len; if (t === d.len) return { ok: true };
+      s.typed = '';
+      if (s.pos > 0 && t === end) return { ok: false, msg: 'Look: ' + end + ' is where it ends. It starts at the ' + s.pos + ', not 0. ' + (d.slide === false ? 'Count the spaces.' : 'Slide it to 0, or count the spaces.') };
+      if (t === d.len + 1) return { ok: false, msg: 'Look: count the spaces between the numbers, not the lines.' };
+      return { ok: false, msg: d.slide === false ? 'Look: start at its first end. Count each space to the other end.' : 'Look: slide it to 0. Then read the number at its end.' }; },
+    solve: function (d, s) { if (d.slide !== false) s.pos = 0; s.typed = String(d.len); }
+  };
+  CSS += '.ckr{width:100%;max-width:620px;margin:0 auto;display:grid;gap:10px;justify-items:center}.ckr-svg{width:100%;height:auto;display:block}' +
+    '.ckr-move{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.ckr-b{min-height:48px;min-width:104px;font-size:18px}.ckr-at{font-weight:700;font-size:17px;color:#33415C}.ckr-at b{font-size:20px;color:#1F2A44}' +
+    '.ckr-ans{font-weight:800;font-size:20px;color:#1F2A44;text-align:center}.ckr-ans .ans{display:inline-block;min-width:40px;padding:2px 10px;margin:0 2px;border-radius:10px;background:#FFF8E6;border:3px solid #E0AE4F;text-align:center}.ckr-ans .ans.empty{color:#B8A27A}' +
+    '.ckr.lit .ckr-ans .ans{border-color:#3FA36B;background:#E7F6EC}.ckr .obk-pulse{outline:4px dashed #0E7C86;outline-offset:2px}' +
+    '@media (max-width:640px){.ckr-svg text{font-size:18px}.ckr{gap:6px}.ckr-move{flex-wrap:nowrap;gap:6px}.ckr-b{min-width:56px;padding:0 8px;font-size:20px}.ckr-bt{display:none}.ckr-at{font-size:15px;white-space:nowrap}.ckr-ans{font-size:17px}.ckr-keys{gap:4px;max-width:310px}.ckr-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
+
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
      Gap A6 (2026-11-26): the parts loader (Speed.js) HOLDS every timer a piece starts until all pieces have run, then replays a boy's
