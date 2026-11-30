@@ -241,7 +241,7 @@
         { id: 'W2.R3', review: true, boss: true, title: 'Review: Nekudos Canyon', from: ['W2.7', 'W2.8', 'W2.9'] }
       ] }
     ,
-    { id: 'W3', name: 'Blending Bridge', look: 'oasis', art: 'bridge', story: ['Beats join into words, and words build the bridge.', 'Blend them smoothly and race across!'], goal: 'Blend the beats into real words.', kinds: ['hear', 'look', 'name', 'build'],
+    { id: 'W3', name: 'Blending Bridge', look: 'bridge', story: ['Beats join into words, and words build the bridge.', 'Blend them smoothly and race across!'], goal: 'Blend the beats into real words.', kinds: ['hear', 'look', 'name', 'build'],
       levels: [
         { id: 'W3.1', step: 'LK.KRI.L02.02.a', title: 'Closed beats', items: WORDS.closed },
         { id: 'W3.2', step: 'LK.KRI.L02.02.b', title: 'Two-beat words', items: WORDS.two },
@@ -253,7 +253,7 @@
         { id: 'W3.R2', review: true, boss: true, title: 'Review: Blending Bridge', from: ['W3.4', 'W3.5', 'W3.6'] }
       ] }
     ,
-    { id: 'W4', name: 'Tricky Dunes', look: 'oasis', art: 'dunes', story: ['Tricky spots hide in the dunes, like sneaky ah sounds.', 'Spot each trick and read it the right way!'], goal: 'Spot the tricky spots and read them right.', kinds: ['rule', 'hear', 'name'],
+    { id: 'W4', name: 'Tricky Dunes', look: 'dunes', story: ['Tricky spots hide in the dunes, like sneaky ah sounds.', 'Spot each trick and read it the right way!'], goal: 'Spot the tricky spots and read them right.', kinds: ['rule', 'hear', 'name'],
       levels: [
         { id: 'W4.1', step: 'LK.KRI.L03.02.a', title: 'The sneaky Patach', items: W4['0302'] },
         { id: 'W4.2', step: 'LK.KRI.L03.03.a', title: 'A Hei with a dot', items: W4['0303'] },
@@ -274,7 +274,7 @@
         { id: 'W5.R2', review: true, boss: true, title: 'Review: Siddur Springs', from: ['W5.3', 'W5.4'] }
       ] }
     ,
-    { id: 'W6', name: 'Chumash Camp', look: 'oasis', art: 'camp', bossName: 'The Gold Shoresh Gate!', story: ['The camp is close! Zeidy is waiting with the Chumash.', 'Read each word and know what it means.'], goal: 'Read Chumash words and know what they mean.', kinds: ['mean', 'rule'],
+    { id: 'W6', name: 'Chumash Camp', look: 'camp', bossName: 'The Gold Shoresh Gate!', story: ['The camp is close! Zeidy is waiting with the Chumash.', 'Read each word and know what it means.'], goal: 'Read Chumash words and know what they mean.', kinds: ['mean', 'rule'],
       levels: [
         { id: 'W6.1', step: 'LK.CHU.L02.02', title: 'First Chumash words', items: W6.c0202 },
         { id: 'W6.2', step: 'LK.CHU.L02.03', title: 'The hook means and', items: W6.c0203 },
@@ -306,7 +306,9 @@
     'dash-yehuda-sheet': 2, 'dash-ari-sheet': 2, 'dash-mendel-sheet': 2, 'dash-tzvi-sheet': 2, 'dash-path': 1,
     /* order 2 (2026-11-30): run cycles and moves of each runner, plaques, props, light, clouds, Zeidy Shlomo, the map markers, the stone tablet */
     'dash-run-yehuda': 2, 'dash-run-ari': 2, 'dash-run-mendel': 2, 'dash-run-tzvi': 2, 'dash-moves-yehuda': 2, 'dash-moves-ari': 2, 'dash-moves-mendel': 2, 'dash-moves-tzvi': 2,
-    'dash-plaques': 2, 'dash-markers': 2, 'dash-fx': 2, 'dash-sky-fx': 2, 'dash-zeidy': 2, 'dash-props-oasis': 2, 'dash-props-canyon': 2, 'dash-tablet': 1 };
+    'dash-plaques': 2, 'dash-markers': 2, 'dash-fx': 2, 'dash-sky-fx': 2, 'dash-zeidy': 2, 'dash-props-oasis': 2, 'dash-props-canyon': 2, 'dash-tablet': 1,
+    /* order 3 (2026-11-30): dunes, World 3's gorge and plank bridge, bridge and camp props, the stars, light streaks (the banner waits: see the picture orders) */
+    'dash-w1-dunes': 2, 'dash-w2-dunes': 2, 'dash-w3-sky': 2, 'dash-w3-far': 2, 'dash-w3-mid': 2, 'dash-w3-near': 2, 'dash-bridge-path': 1, 'dash-props-bridge': 2, 'dash-props-camp': 2, 'dash-stars': 1, 'dash-run-dust': 2 };
   /* each runner's sheets (order 2): run = 10 frames of one stride in a row (both slices joined), moves = 6 frames (lean left, lean right, take-off,
      in the air, landing, cheering to us); [frame width, frame height, the boy's usual height in it] in app-ready pixels; every frame stands on its bottom edge */
   var SHEETS = { yehuda: { run: [141, 301, 296], moves: [180, 301, 262] }, ari: { run: [148, 301, 293], moves: [203, 301, 277] },
@@ -324,7 +326,14 @@
     canyon: [{ pic: 'dash-props-canyon', box: [91, 15, 185, 408], h: 2.8, far: 1 }, { pic: 'dash-props-canyon', box: [444, 235, 212, 188], h: 0.85, rock: 1 },
       { pic: 'dash-props-canyon', box: [813, 306, 207, 117], h: 0.38, wt: 1.3, rock: 1 }, { pic: 'dash-props-canyon', box: [1174, 239, 216, 184], h: 0.55 },
       { pic: 'dash-props-canyon', box: [1529, 228, 242, 195], h: 0.5 }, { pic: 'dash-props-canyon', box: [1875, 232, 283, 191], h: 0.85 },
-      { pic: 'dash-w2-near', box: [307, 240, 348, 102], h: 0.9, wt: 0.8 }]
+      { pic: 'dash-w2-near', box: [307, 240, 348, 102], h: 0.9, wt: 0.8 }],
+    bridge: [{ pic: 'dash-props-bridge', box: [44, 50, 231, 320], h: 1.1 }, { pic: 'dash-props-bridge', box: [297, 200, 418, 170], h: 0.45 },
+      { pic: 'dash-props-bridge', box: [682, 70, 484, 300], h: 0.9, sway: 1 }, { pic: 'dash-props-bridge', box: [1100, 180, 385, 190], h: 0.5, rock: 1 },
+      { pic: 'dash-props-bridge', box: [1500, 40, 304, 330], h: 1.5 }, { pic: 'dash-props-bridge', box: [1804, 120, 396, 250], h: 0.8, sway: 1 }],
+    /* the camp: jars, dates, the cooking fire, fruit, a stool, with the oasis palms and tents (the rolled rugs are left out: their pattern waits for the HoS) */
+    camp: [{ pic: 'dash-props-camp', box: [24, 69, 324, 265], h: 0.9 }, { pic: 'dash-props-camp', box: [376, 161, 330, 168], h: 0.45 },
+      { pic: 'dash-props-camp', box: [1116, 119, 352, 215], h: 0.6 }, { pic: 'dash-props-camp', box: [1491, 132, 341, 203], h: 0.55 }, { pic: 'dash-props-camp', box: [1863, 146, 319, 192], h: 0.5 },
+      { pic: 'dash-props-oasis', box: [49, 15, 267, 408], h: 2.6, far: 1, sway: 1 }, { pic: 'dash-props-oasis', box: [755, 235, 323, 188], h: 1.25, far: 1 }, { pic: 'dash-props-oasis', box: [1168, 251, 230, 172], h: 0.75, rock: 1 }]
   };   /* name: slices (art/pics/<name>-1.webp ...; 1 = one file) */
 
   /* where each pose is on a runner sheet (x, y, width, height in the full 2048 x 512 sheet; measured from the picture): run, jump, stumble, cheer */

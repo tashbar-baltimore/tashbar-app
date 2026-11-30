@@ -251,11 +251,11 @@
     G.root = new PX.Container(); app.stage.addChild(G.root);
     /* back to front: sky, light, clouds, mountains, the oasis, the ground and its path, haze, props, gates, the runner and his light, close rocks, choices, effects, grade */
     G.sky = strip(); G.sun = sp(); G.rays = sp(TX.rays); G.rays.blendMode = ADD; G.lens = sp(TX.glow); G.lens.blendMode = ADD; G.clouds = new PX.Container();
-    G.far = strip(); G.mid = strip(); G.sky2 = new PX.Container(); G.gbg = new PX.Sprite(); G.groundL = new PX.Container(); G.ground = new PX.Graphics(); G.haze = new PX.Sprite();
+    G.far = strip(); G.dunes = strip(); G.mid = strip(); G.sky2 = new PX.Container(); G.gbg = new PX.Sprite(); G.groundL = new PX.Container(); G.ground = new PX.Graphics(); G.haze = new PX.Sprite();
     G.props = new PX.Container(); G.gates = new PX.Container(); G.shadow = sp(TX.shadow); G.behind = new PX.Container(); G.aura = sp(TX.glow); G.aura.blendMode = ADD; G.ring = sp(TX.ring); G.ring.blendMode = ADD;
     G.runner = sp(null, 0.5, 1); G.near = strip(); G.tabs = new PX.Container(); G.fxl = new PX.Container(); G.grade = new PX.Sprite(); G.grade.blendMode = ADD; G.goldG = new PX.Sprite(); G.goldG.blendMode = ADD; G.goldG.alpha = 0;
     G.vig = new PX.Sprite(TX.vig); G.edge = new PX.Sprite(TX.vigGold); G.edge.blendMode = ADD; G.edge.alpha = 0; G.cele = new PX.Container();
-    [G.sky, G.rays, G.lens, G.clouds, G.far, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
+    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
     G.path = new LOOKS.Ground(PX, G.groundL, soft ? 48 : 64, !soft); G.P = new LOOKS.Particles(PX, G.fxl, soft ? 70 : 240); G.PB = new LOOKS.Particles(PX, G.behind, soft ? 24 : 90); G.PS = new LOOKS.Particles(PX, G.sky2, 40);
     [TX.cloud1, TX.cloud2, TX.cloud3].forEach(function (t, i) { var c = sp(t); c.k = i; G.clouds.addChild(c); }); G.pl = [];
     /* heat shimmer over the mountains (graphics chip only; never with Reduce motion) */
@@ -280,7 +280,7 @@
     c.tileScale = { set: function (v) { st.s = v; lay(); } };
     c.tilePosition = {}; Object.defineProperty(c.tilePosition, 'x', { set: function (v) { if (v === st.ox) return; st.ox = v; var tw = Math.max(1, st.tex.width * st.s), o = ((v % tw) + tw) % tw - tw; c.children.forEach(function (sp, i) { sp.x = Math.round(o + i * tw); }); }, get: function () { return st.ox; } });
     return c; }
-  function lookTex(look) { if (G.looks[look]) return G.looks[look]; var L = LOOK[look];
+  function lookTex(look) { if (G.looks[look]) return G.looks[look]; var L = LOOK[look] || LOOK.oasis;
     return (G.looks[look] = { sky: PX.Texture.from(drawSky(L)), sun: PX.Texture.from(drawSun(L)), far: PX.Texture.from(drawFar(L, look === 'oasis' ? 1 : 4)), mid: PX.Texture.from(drawMid(L, look)), near: PX.Texture.from(drawNear(L)), L: L }); }
   function boyTex(id) { var b = G.boys[id]; if (b && b.v2) return b;
     /* order 2: a real 10-frame stride and six moves (lean left, lean right, take-off, in the air, landing, cheering to us) */
@@ -294,15 +294,24 @@
       var bt1 = PX.BaseTexture.from(sheet), F = D.frames[id], cut = function (i) { var f = F[i]; return new PX.Texture(bt1, new PX.Rectangle(Math.max(0, f[0] - 6), Math.max(0, f[1] - 6), Math.min(sheet.width - f[0] + 6, f[2] + 12), Math.min(sheet.height - f[1] + 6, f[3] + 12))); };
       var run = cut(0); return (G.boys[id] = { real: true, h: F[0][3], mk: 1, runA: run, runB: run, jump: cut(1), stumble: cut(2), cheer: cut(3) }); }
     if (b) return b; var o = { mk: 1 }; ['runA', 'runB', 'jump', 'stumble', 'cheer'].forEach(function (p) { o[p] = PX.Texture.from(drawBoy(id, p, p === 'cheer')); }); return (G.boys[id] = o); }
-  var WART = { oasis: 'dash-w1', canyon: 'dash-w2' };
-  function realLook(look) { var w = WART[look]; if (!w) return null; if (G.real && G.real[look]) return G.real[look];
-    var parts = ['sky', 'far', 'mid', 'near'].map(function (k) { return joined(w + '-' + k); }); if (!parts.every(Boolean)) return null;
-    G.real = G.real || {}; return (G.real[look] = { sky: PX.Texture.from(parts[0]), far: PX.Texture.from(parts[1]), mid: PX.Texture.from(parts[2]), near: PX.Texture.from(parts[3]), skyAR: parts[0].width / parts[0].height, skyH: parts[0].height, farH: parts[1].height, midH: parts[2].height, nearH: parts[3].height }); }
+  /* each world's look: its painted layers (order 1 and order 3), its path, and the props beside it */
+  var LSET = { oasis: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', mid: 'dash-w1-mid', near: 'dash-w1-near', path: 'dash-path', props: 'oasis' },
+    canyon: { sky: 'dash-w2-sky', far: 'dash-w2-far', dunes: 'dash-w2-dunes', mid: 'dash-w2-mid', near: 'dash-w2-near', path: 'dash-path', props: 'canyon' },
+    bridge: { sky: 'dash-w3-sky', far: 'dash-w3-far', mid: 'dash-w3-mid', near: 'dash-w3-near', path: 'dash-bridge-path', pw: 5, props: 'bridge', water: 1 },
+    dunes: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', near: 'dash-w1-near', path: 'dash-path', props: 'oasis' },
+    camp: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', mid: 'dash-w1-mid', near: 'dash-w1-near', path: 'dash-path', props: 'camp' } };
+  var WART = { oasis: 1, canyon: 1, bridge: 1, dunes: 1, camp: 1 };
+  var LKEYS = ['sky', 'far', 'dunes', 'mid', 'near'];
+  function lsetPics(look) { var L = LSET[look] || LSET.oasis; return LKEYS.map(function (k) { return L[k]; }).filter(Boolean); }
+  function realLook(look) { var L = LSET[look]; if (!L) return null; if (G.real && G.real[look]) return G.real[look];
+    var parts = {}, ok = true; LKEYS.forEach(function (k) { if (L[k]) { parts[k] = joined(L[k]); if (!parts[k]) ok = false; } }); if (!ok) return null;
+    var o = { skyAR: parts.sky.width / parts.sky.height, skyH: parts.sky.height }; LKEYS.forEach(function (k) { if (parts[k]) { o[k] = PX.Texture.from(parts[k]); o[k + 'H'] = parts[k].height; } });
+    G.real = G.real || {}; return (G.real[look] = o); }
   function groundTex(L) { var c = cv(256, 256), x = c.getContext('2d'); x.fillStyle = grad(x, 0, 256, [[0, L.haze || '#F7D9A8'], [0.25, L.sand[0]], [1, L.sand[1]]]); x.fillRect(0, 0, 256, 256); return PX.Texture.from(c); }
   function setLook(look) { var t = lookTex(look), r = realLook(look); G.look = look; G.L = t.L; G.R = r; G.gbg.texture = (G.gbgT && G.gbgT[look]) || t.gtex || (t.gtex = groundTex(t.L));
     G.sky.texture = r ? r.sky : t.sky; G.sun.visible = !r; G.sun.texture = t.sun; var L2 = G.L2 = LOOK2[look] || LOOK2.oasis; G.grade.texture = L2.gT || (L2.gT = TX.grade(L2.grade[0], L2.grade[1], L2.grade[2])); G.haze.texture = L2.hT || (L2.hT = TX.haze(L2.haze));
-    G.goldG.texture = G.goldT || (G.goldT = TX.grade('rgba(255,206,80,.5)', 'rgba(255,180,40,.12)', 'rgba(255,165,30,.3)')); G.rays.visible = !!r && !S.lite; G.lens.visible = G.clouds.visible = !!r; if (G.propLook !== look) { G.propLook = look; propsFor(look); } pathFor(look); G.far.texture = r ? r.far : t.far; G.mid.texture = r ? r.mid : t.mid; G.near.texture = r ? r.near : t.near; layout();
-    if (!r && WART[look]) { var w = WART[look], left = 4; ['sky', 'far', 'mid', 'near'].forEach(function (k) { whenReady(w + '-' + k, function () { if (--left === 0 && G.look === look) setLook(look); }); }); } }
+    G.goldG.texture = G.goldT || (G.goldT = TX.grade('rgba(255,206,80,.5)', 'rgba(255,180,40,.12)', 'rgba(255,165,30,.3)')); G.rays.visible = !!r && !S.lite; G.lens.visible = G.clouds.visible = !!r; if (G.propLook !== look) { G.propLook = look; propsFor(look); } pathFor(look); G.far.texture = r ? r.far : t.far; G.mid.texture = r ? (r.mid || PX.Texture.EMPTY) : t.mid; G.dunes.texture = r && r.dunes ? r.dunes : PX.Texture.EMPTY; G.near.texture = r ? r.near : t.near; layout();
+    if (!r && LSET[look]) { var ls = lsetPics(look), left = ls.length; ls.forEach(function (b) { whenReady(b, function () { if (--left === 0 && G.look === look) setLook(look); }); }); } }
   /* the camera: three lanes, the runner near the bottom, a horizon a third of the way down */
   var V = { w: 800, h: 600, hz: 220, f: 600, camH: 1.3, zR: 2.4, lane: 1.25 };
   function layout() { if (!app) return; var w = STAGE.clientWidth || window.innerWidth, h = STAGE.clientHeight || window.innerHeight; V.w = w; V.h = h; V.hz = h * 0.36;
@@ -315,7 +324,8 @@
       var sh = Math.max(V.hz + 30, w / R.skyAR); G.sky.width = w; G.sky.height = sh; G.sky.tileScale.set(sh / R.skyH); G.sky.x = 0; G.sky.y = Math.min(0, V.hz + 30 - sh);
       var fh = Math.min(h * 0.34, w * 0.32), mh = Math.min(h * 0.3, w * 0.28), nh = Math.min(h * 0.16, w * 0.14);
       G.far.width = w; G.far.height = fh; G.far.y = V.hz - fh + 4; G.far.tileScale.set(fh / R.farH);
-      G.mid.width = w; G.mid.height = mh; G.mid.y = V.hz - mh + 6; G.mid.tileScale.set(mh / R.midH);
+      if (R.mid) { G.mid.width = w; G.mid.height = mh; G.mid.y = V.hz - mh + 6; G.mid.tileScale.set(mh / R.midH); }
+      if (R.dunes) { var dh = Math.min(h * 0.4, w * 0.36); G.dunes.width = w; G.dunes.height = dh; G.dunes.y = V.hz - dh + 8; G.dunes.tileScale.set(dh / R.dunesH); }
       G.near.width = w; G.near.height = nh; G.near.y = h - nh; G.near.tileScale.set(nh / R.nearH); G.near.alpha = 1; return; }
     G.sky.x = 0; G.sky.y = 0; G.sky.width = w; G.sky.height = V.hz + 40; G.sky.tileScale.set((V.hz + 40) / 512);
     G.far.width = w; G.far.height = h * 0.2; G.far.y = V.hz - h * 0.17; G.far.tileScale.set(h * 0.2 / 256);
@@ -326,6 +336,9 @@
   V.camX = 0;
   /* ---- the look of each world (part 2): where the sun is in its sky picture, its colour grade and haze, the path's tint, what drifts in the air ---- */
   var LOOK2 = { oasis: { sun: [0.47, 0.78], rays: 0.34, grade: ['rgba(255,196,110,.42)', 'rgba(255,190,110,.05)', 'rgba(255,170,90,.2)'], haze: 'rgba(255,226,184,.55)', path: null, air: 'pond', clouds: 0.5, dust: 'dust' },
+    bridge: { sun: [0.53, 0.92], rays: 0.3, grade: ['rgba(255,226,170,.3)', 'rgba(200,230,255,.04)', 'rgba(120,200,220,.14)'], haze: 'rgba(225,240,245,.5)', path: null, air: 'sand', clouds: 0.3, dust: 'dust' },
+    dunes: { sun: [0.47, 0.78], rays: 0.34, grade: ['rgba(255,196,110,.42)', 'rgba(255,190,110,.05)', 'rgba(255,170,90,.2)'], haze: 'rgba(255,226,184,.55)', path: null, air: 'sand', clouds: 0.45, dust: 'dust' },
+    camp: { sun: [0.47, 0.78], rays: 0.34, grade: ['rgba(255,196,110,.42)', 'rgba(255,190,110,.05)', 'rgba(255,170,90,.2)'], haze: 'rgba(255,226,184,.55)', path: null, air: 'pond', clouds: 0.5, dust: 'dust' },
     canyon: { sun: [0.55, 0.0], rays: 0.4, grade: ['rgba(255,190,120,.4)', 'rgba(255,150,90,.05)', 'rgba(230,120,70,.2)'], haze: 'rgba(252,206,164,.55)', path: 'rgba(222,120,80,.32)', air: 'sand', clouds: 0.36, dust: 'dustRed' } };
   var PATHW = 3.47;   /* how wide the path picture is, in world units: its two pebble lines sit one lane apart */
   /* order 2 pictures for the scene, cut once when they are here: carved plaques (stone, gold, glowing), light (burst, ring, orb) and clouds */
@@ -337,14 +350,14 @@
   function plaqueTex(kind) { return G.PLQ ? G.PLQ[kind] : TX[kind === 'stone' ? 'plaque' : kind === 'gold' ? 'plaqueGold' : 'plaqueGlow']; }
   function plaqueGhost(kind, t, s0, s1, extra) { var tex = plaqueTex(kind), k = G.PLQ ? 268 / tex.width : 0.8; return G.P.add(Object.assign({ tex: tex, x: t.x, y: t.y, s0: t.scale.x * k * s0, s1: t.scale.x * k * s1 }, extra || {})); }
   function zAt(y) { return V.f * V.camH / Math.max(0.5, y - V.hz); }
-  function pathFor(look) { var L2 = LOOK2[look]; whenReady('dash-path', function () { if (G.look !== look || G.pathLook === look) return; var im = pics('dash-path')[0], c = LOOKS.cv(im.naturalWidth, im.naturalHeight), x = c.getContext('2d'); x.drawImage(im, 0, 0);
-    if (L2 && L2.path) { x.globalCompositeOperation = 'multiply'; x.fillStyle = L2.path; x.fillRect(0, 0, c.width, c.height); } G.path.set(c, PATHW); G.pathLook = look;
+  function pathFor(look) { var L2 = LOOK2[look], LS = LSET[look] || LSET.oasis; whenReady(LS.path, function () { if (G.look !== look || G.pathLook === look) return; var im = pics(LS.path)[0], c = LOOKS.cv(im.naturalWidth, im.naturalHeight), x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    if (L2 && L2.path) { x.globalCompositeOperation = 'multiply'; x.fillStyle = L2.path; x.fillRect(0, 0, c.width, c.height); } G.path.set(c, LS.pw || PATHW); G.pathLook = look;
     /* the sand around the path takes the path's own colour, lit from the horizon */
     var sd = G.path.sand, col = function (k, a) { return 'rgba(' + Math.round(Math.min(255, sd[0] * k)) + ',' + Math.round(Math.min(255, sd[1] * k)) + ',' + Math.round(Math.min(255, sd[2] * k)) + ',' + (a == null ? 1 : a) + ')'; },
-      gc = LOOKS.cv(64, 256), gx = gc.getContext('2d'), gd = gx.createLinearGradient(0, 0, 0, 256); gd.addColorStop(0, col(1.05)); gd.addColorStop(0.3, col(0.98)); gd.addColorStop(1, col(0.84)); gx.fillStyle = gd; gx.fillRect(0, 0, 64, 256);
+      gc = LOOKS.cv(64, 256), gx = gc.getContext('2d'), gd = gx.createLinearGradient(0, 0, 0, 256); if (LS.water) { gd.addColorStop(0, '#9fd6e2'); gd.addColorStop(0.3, '#46a9c4'); gd.addColorStop(1, '#1f6f8c'); } else { gd.addColorStop(0, col(1.05)); gd.addColorStop(0.3, col(0.98)); gd.addColorStop(1, col(0.84)); }   /* beside the bridge: the river */ gx.fillStyle = gd; gx.fillRect(0, 0, 64, 256);
     G.gbg.texture = (G.gbgT = G.gbgT || {})[look] = PX.Texture.from(gc); layout(); }); }
   /* props beside the path: cut from the world's own pictures (crop boxes in data.js PROPS) */
-  function propsFor(look) { G.pl.forEach(function (p) { p.sp.destroy(); }); G.pl = []; G.propT = null; var list = D.props && D.props[look], w = WART[look]; if (!list || !w) return;
+  function propsFor(look) { G.pl.forEach(function (p) { p.sp.destroy(); }); G.pl = []; G.propT = null; var list = D.props && D.props[(LSET[look] || {}).props]; if (!list) return;
     var keys = list.map(function (p) { return p.pic; }).filter(function (k, i, a) { return a.indexOf(k) === i; }), left = keys.length;
     keys.forEach(function (k) { whenReady(k, function () { if (--left || G.look !== look) return; var J = {}; keys.forEach(function (kk) { J[kk] = joined(kk); });
       G.propT = list.map(function (p) { return { tex: PX.Texture.from(LOOKS.cutProp(J[p.pic], p.box, /-near$/.test(p.pic) ? 0.2 : 0.04)), h: p.h, far: !!p.far, sway: !!p.sway, wt: p.wt || 1, rock: !!p.rock }; }); }); }); }
@@ -575,7 +588,7 @@
     var run = new LE.Run(S.p, lid, now, { focus: S.focus }); runScene({ run: run, lid: lid }); }
   function runScene(o) {
     var lid = o.lid, wid = worldOf(lid), w = D.worlds.filter(function (x) { return x.id === wid; })[0];
-    askPics([WART[w.look] + '-sky', WART[w.look] + '-far', WART[w.look] + '-mid', WART[w.look] + '-near', 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-run-' + (S.rn || 'ari'), 'dash-moves-' + (S.rn || 'ari'), 'dash-end', 'dash-map', 'dash-plaques', 'dash-fx', 'dash-sky-fx']);
+    askPics(lsetPics(w.look).concat([(LSET[w.look] || LSET.oasis).path]).concat([ 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-run-' + (S.rn || 'ari'), 'dash-moves-' + (S.rn || 'ari'), 'dash-end', 'dash-map', 'dash-plaques', 'dash-fx', 'dash-sky-fx']));
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
     RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place };
     if (o.run) RUN.total = o.run.plan.queue.length;
@@ -676,7 +689,7 @@
       else G.PB.add({ tex: TX.gold, add: 1, x: x, y: y, vx: (Math.random() - 0.5) * 50, vy: 120 + Math.random() * 60, s0: 0.7, s1: 0.1, a: 0.8, life: 0.45 }); } }
   function draw(dt, reduce) { var R = RUN, w = V.w, h = V.h, t = R.t, dz = R.dz || 0;
     /* parallax: far layers move a little as he changes lanes */
-    G.far.tilePosition.x = -V.camX * 18; G.mid.tilePosition.x = -V.camX * 40; G.near.tilePosition.x = -V.camX * 160 - (reduce ? 0 : R.z * 4);
+    G.far.tilePosition.x = -V.camX * 18; G.dunes.tilePosition.x = -V.camX * 28; G.mid.tilePosition.x = -V.camX * 40; G.near.tilePosition.x = -V.camX * 160 - (reduce ? 0 : R.z * 4);
     skyTick(dt, t, reduce);
     /* the path: the painted sand path in perspective, streaming toward him (drawn bands; the plain sand stand-in until the picture is here) */
     var gr = G.ground; gr.clear();
