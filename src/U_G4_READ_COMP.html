@@ -92,7 +92,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say:'Sort each quote: copied exactly, or changed.', how:['Line the quote up with the page.','One changed word means it is not exact.'],
         why:{q:'Why is "It must eat many times a day" not exact?', o:['The page says every day','It is too short','It has no capital'], a:'The page says every day'}},
       {type:'storymap', story:HUM.join(' '), q:'Card for the nature wall: the hum', slots:['Exact quote','In my own words'],
-        cards:['That is why it hums.','Its fast wings make the humming sound.'], extra:['That is why it sings.','It hums with its voice.'],
+        cards:['"That is why it hums."','Its fast wings make the humming sound.'], extra:['"That is why it sings."','It hums with its voice.'],
         say:'Put the exact quote and the true own words in place.', how:['The quote matches the page word for word.','Own words say the same thing a new way.','A changed word or meaning fits nowhere.'],
         why:{q:'Why does "That is why it sings" fit nowhere?', o:['It changes a word and the meaning','It is too short','It has no capital'], a:'It changes a word and the meaning'}},
       {type:'write', q:'Say it in your own words: "At night, it rests in a deep, cold sleep."', p:'At night, it rests in a deep, cold sleep.', traps:[{w:['rests in a deep','deep cold sleep','cold sleep'], tip:'Those are the page\'s words. Say it your own way.'}],
@@ -120,9 +120,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           o:[['Tuvia','Ima is tired. She fell asleep in her apron.'],['Hillel','Ima went to a wedding last night.']], a:0,
           why:'No clue holds up Hillel\'s idea. It is a *guess*.' } } ],
     play:[
-      {type:'storymap', story:KITCHEN.join(' '), slots:['Clue','What I know','Inference'],
+      {type:'storymap', story:KITCHEN.join(' '), q:'The inference ladder', slots:['Clue','What I know','Inference'],
         cards:['A note on the oven said, "Do not open!"','Ovens stay closed while food bakes.','Something is still baking.'], extra:['Ima likes to write notes.'],
-        say:'Build the ladder: clue, what you know, inference.', how:['Start with the clue from the story.','Add what you know.','Then say what must be true.'],
+        say:'Build the ladder: clue, what you know, inference.', how:['Start with the clue from the story.','Add what you know, then the inference.'],
         why:{q:'Why is "something is still baking" an inference, not a guess?', o:['A clue and what I know hold it up','The story says it word for word','It is a fun idea'], a:'A clue and what I know hold it up'}},
       {type:'sort', story:'Reuven ran into class late. His tzitzis were muddy. He held a ball under his arm. He was breathing hard.', bins:['Inference','Wild guess'],
         cards:[['Reuven got dirty outside.',0],['Reuven is tired from running.',0],['Reuven will be a famous player.',1],['Reuven has a new puppy.',1]],
@@ -213,11 +213,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say:'Fill in what all the details tell about.', how:['Read every detail.','Pick the one that fits all of them, not just one.']} } ],
     play:[
       {type:'organizer', shape:'web', story:PESACH.join(' '),
-        cards:['The whole family got the house ready for Pesach.','Abba checked every coat pocket for crumbs.','Bubby scrubbed the big pots.','The little ones swept under the beds.'], extra:['The family cleaned the car.','Pesach has a Seder.'],
-        say:'Put the hidden main idea in the middle, details around it.', how:['The middle card must cover every detail.','A card about one part is not the middle.','Each detail goes in a box around it.'],
-        why:{q:'Why is "The family cleaned the car" not the main idea?', o:['It covers only one part','It is not true','It is too long'], a:'It covers only one part'}},
+        cards:['The family got ready for Pesach.','Abba checked pockets.','Bubby scrubbed pots.','The little ones swept.'], extra:['Pesach has a Seder.'],
+        say:'Put the hidden main idea in the middle, details around it.', how:['The middle card must cover every detail.','Each detail goes in a box around it.'],
+        why:{q:'Why does "Pesach has a Seder" stay out?', o:['The page does not tell about it','It is too long','It is the main idea'], a:'The page does not tell about it'}},
       {type:'write', story:'Zeidy came to visit from Eretz Yisroel. The boys gave him their room. Ima made his favorite soup. At night, he told stories from long ago.', q:'Write the main idea of this page in one sentence.',
-        keys:[{w:['zeidy','zaidy','zeide','zaidie','zayde','zaide','zeidi','saba','grandfather','grandpa'], tip:'Tell who it is about.'},{w:['welcome','welcomed','loved','happy','special','honored','cared','treated','enjoyed','great','wonderful','nice'], tip:'Tell what all the details add up to.'}],
+        keys:[{w:['zeidy','zaidy','zeide','zaidie','zayde','zaide','zeidi','saba','grandfather','grandpa'], tip:'Tell who it is about.'},{w:['welcome','welcomed','loved','happy','special','honored','cared','treated','enjoyed','great','wonderful','nice','home','took care','cared for','loved','love','comfortable','warmly'], tip:'Tell what all the details add up to.'}],
         sentence:false, min:5, max:15, model:'The family made Zeidy feel welcome when he came to visit.',
         say:'Write the big idea nobody says.', how:['What do all the details tell about?','Say it in one sentence.']},
       {type:'storymap', story:'The boys packed lunches. Rabbi Meyer counted heads on the bus. At the museum, everyone saw giant whale bones. They sang the whole way home.',
@@ -236,7 +236,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       t:'Rabbi Azoulay asks Nachman to edit the library article.', q:'Which sentence does not belong?', o:['It has 500 seforim.','The parking lot was paved.','It is open after Maariv.'],
       pay:'*The parking lot!* It does not tell about the library.' },
     learn:[
-      { t:'A *detail* must *support* the main idea.', m:{type:'scene', e:'📰✂️', t:'Nachman\'s red pen cuts what does not fit.'},
+      { t:'A *detail* must *support* the main idea.',
         act:{type:'findall', story:LIB.join(' '), q:'The library article', grid:LIB.slice(1), find:['The parking lot was paved last year.','The gabbai\'s son loves baseball.'], findSay:'sentence that does not belong',
           say:'Tap every sentence that does not support the main idea.', how:['Read the main idea first.','Ask of each sentence: does it tell about the library?']} },
       { who:{ q:'Main idea: the shul opened a new library. Does "The gabbai\'s car is blue" belong?',
@@ -257,8 +257,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done:'Keep details that *support* the main idea. Cut the rest.' });
 
   /* ---------- L05.13 GIST: Sum It Up in 15 Words (workshop; a matzah bakery, then a birdhouse) ---------- */
-  var MATZAH = ['At a matzah bakery, everyone works fast.', 'First, flour and cold water are mixed.', 'The dough is rolled into thin circles.',
-    'Holes are poked so it bakes flat.', 'The matzos bake in a very hot oven.', 'From water to oven takes under 18 minutes.'];
+  var MATZAH = ['First, flour and cold water are mixed.', 'The dough is rolled thin and poked with holes.', 'Then it bakes in a very hot oven.', 'From water to oven takes under 18 minutes.'];
   var BIRD = ['Shmuel and Zeidy built a birdhouse.', 'First, they cut six wooden boards.', 'Next, they nailed the boards together.', 'Then they painted the roof green.', 'Last, they hung it on the maple tree.'];
   L('READ.COMP.L05.13', { style:'workshop', band:'E45', pic:'🫓', today:'Sum up a whole text in about 15 words',
     why:'Telling a friend what you read? Give the GIST: short, and about all of it.',
@@ -268,7 +267,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn:[
       { t:'First, find the *big steps* of the page.',
         act:{type:'storymap', story:MATZAH.join(' '), q:'The matzah page', slots:['First','Then','Last'], cards:['Mix flour and cold water.','Roll and poke the dough.','Bake it, under 18 minutes in all.'], extra:['Everyone works fast.'],
-          say:'Put the three big steps in their places.', how:['Read the page.','Keep the steps; skip what is not a step.']} },
+          say:'Put the three big steps in their places.', how:['Keep the steps; skip what is not a step.']} },
       { t:'A *GIST* is a short summary of all of it.',
         act:{type:'sort', story:'Dov\'s bike had a flat tire. Abba took the wheel off. They found the hole in a bucket of water. They glued on a round patch. Then they pumped the tire up.',
           q:'Four summaries of the bike page', bins:['Good summary','Only one detail','Lots of details'],
@@ -280,7 +279,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why:{q:'Why keep these two pieces, not "painted the roof green"?', o:['They tell the whole page; the roof is one detail','They are longer','The roof is not on the page'], a:'They tell the whole page; the roof is one detail'}},
       {type:'write', what:'GIST', q:'Write the birdhouse page GIST, about 15 words.', p:BIRD,
         keys:[{w:['birdhouse','bird house','house for birds','birdhouses','home for birds','birds'], tip:'Tell what the page is about.'},{w:['built','build','builds','made','make','makes','created'], tip:'Tell the big thing they did: they built it.'}],
-        min:6, max:16, model:'Shmuel and Zeidy built a birdhouse, painted it and hung it on a tree.',
+        min:6, max:18, model:'Shmuel and Zeidy built a birdhouse, painted it and hung it on a tree.',
         say:'Write the GIST: the whole page, short.', how:['Who and what is it about?','Keep the big steps.','Stop at about 15 words.']},
       {type:'tiles', story:MATZAH.join(' '), q:'Build a GIST of the matzah page.', w:['matzah dough','is mixed, rolled and poked','and baked','in under 18 minutes'], extra:['in two hours','with warm water'],
         say:'Join the GIST pieces in order.', how:['Start with what the page is about.','Add what happens to it, in order.','Leave out pieces the page does not say.'],
