@@ -42,8 +42,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'write', story: 'Zaidy\'s Sunday sale lasts 3 hours and 20 minutes.', q: 'How many minutes is that?',
         keys: [{ w: ['200', 'two hundred'], tip: 'Change 3 hours to minutes first. Then add 20.' }],
         traps: [{ w: ['320'], tip: 'An hour is 60 minutes, not 100.' }],
-        sentence: true, min: 3, max: 25, model: 'It is 200 minutes: 3 × 60, plus 20.',
-        say: 'Write the minutes in a sentence, with one reason.',
+        mode: 'math', max: 25, model: 'It is 200 minutes: 3 × 60, plus 20.',
+        say: 'Write the minutes. You may show your steps.',
         how: ['Change the hours first: 3 × 60.', 'Add the extra minutes.'] },
       { type: 'barmodel', story: 'A big roll holds 2 kilometers 8 meters of wire. 2 kilometers is 2,000 meters. How many meters of wire in all?',
         shape: 'join', vals: { part: 2000, part2: 8 }, ask: 'whole', unit: 'meters',
@@ -83,9 +83,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Start from the mats: they cover the whole top.', 'One side is the length you know.', 'What times 7 makes 42?'],
         why: { q: 'Why divide 42 by 7?', o: ['Length × width is 42, so 42 ÷ 7 is the width', 'Area minus length is the width', 'The width is half the area'], a: 'Length × width is 42, so 42 ÷ 7 is the width' } },
       { type: 'write', story: 'The paper chain around the sukkah is 10 yards long. The sukkah is 9 feet long.', q: 'How many feet wide is it?',
-        keys: [{ w: ['6', 'six', '6ft'], tip: 'Change 10 yards to feet. Take away both long sides. Split the rest in two.' }],
-        sentence: true, min: 3, max: 25, model: 'It is 6 feet wide: 30 − 18, split in two.',
-        say: 'Write the width in a sentence, and how you know.',
+        keys: [{ w: ['6', 'six'], tip: 'Change 10 yards to feet. Take away both long sides. Split the rest in two.' }],
+        mode: 'math', max: 25, model: 'It is 6 feet wide: 30 − 18, split in two.',
+        say: 'Write the width. You may show your steps.',
         how: ['Change the yards to feet: 10 × 3.', 'Take away the two long sides.', 'Split what is left in two.'] } ],
     done: 'Mats cover the *inside*: length × width. A chain goes *around*: add every side.' });
 
