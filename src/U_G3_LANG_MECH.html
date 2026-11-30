@@ -1,0 +1,89 @@
+<script>
+/* U_G3_LANG_MECH.html: Grade 3 mechanics, LANG.MECH.L04.03-.05 (Round 2). Built by claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   L(id, lesson) replaces the older versions in src/CoreDataG5.html (this file loads after it). Plan: docs/lesson-redesign/plans/G3-LANG.MECH.md.
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+
+  L('LANG.MECH.L04.03', { style: 'workshop', band: 'B23', pic: '✉️', today: 'Put commas in an address',
+    why: 'Commas keep a street, a city and a state apart.',
+    hook: { kind: 'story', pic: '✉️', t: 'Mendel writes his Chanukah card list. One line says Cleveland Ohio.',
+      m: { type: 'scene', e: '✉️', t: 'Cleveland Ohio' }, q: 'Abba says one small mark is missing. Where does it go?',
+      pay: 'Between the *city* and the *state*: Cleveland, Ohio.' },
+    learn: [
+      { t: 'A comma goes after the *street*. One goes after the *city*.', m: { type: 'tiles', w: ['We live at', '14 Oak Street,', 'Chicago,', 'Illinois.'], hi: [1, 2] } },
+      { t: 'Two words can be one *place*. No comma inside it.', act: { type: 'cloze', story: 'Our cousins live in Monsey New York.', t: 'Monsey___ New York', o: [',', '.', '!'], a: ',',
+          say: 'Pick the mark that goes after Monsey.', how: ['The mark goes between the city and the state.', 'New York is one state, two words.'] } },
+      { t: 'Build a place with its *comma*.', act: { type: 'tiles', w: ['Miami Beach,', 'Florida'], extra: ['Miami,', 'Beach Florida'],
+          say: 'Build Miami Beach, Florida, with one comma.', how: ['Miami Beach is one city.', 'The comma comes after the whole city.'] } },
+      { t: '*Clap* at each comma!', m: { type: 'move', t: 'Say an address out loud. Clap at each comma: 14 Oak Street, clap! Chicago, clap! Illinois.' } }],
+    play: [
+      { type: 'storymap', q: 'Mendel\'s card says: We moved to 7 Elm Road Los Angeles California.', slots: ['Street', 'City', 'State'],
+        cards: ['7 Elm Road,', 'Los Angeles,', 'California.'], extra: ['Los, Angeles', 'Los Angeles'],
+        say: 'Put each part of the address in its box, with its marks.', how: ['A comma goes after the street and after the city.', 'Los Angeles is one city: no comma inside it.'] },
+      { type: 'edit', t: 'Mendel\'s last card went to Cleveland Ohio. His first card went to Monsey New York.',
+        fix: [{ at: 'Cleveland', to: 'Cleveland,', o: ['Cleveland.'], why: 'A comma goes between the city and the state.' },
+          { at: 'Monsey', to: 'Monsey,', o: ['Monsey.'], why: 'Monsey is the city. New York is the state.' }],
+        say: 'Fix the missing commas on Mendel\'s list.', how: ['Find each city.', 'The comma goes right after the city.'] },
+      { type: 'dictation', hear: 'Zeidy lives at 9 Park Lane, Detroit, Michigan.', w: ['Zeidy lives at', '9 Park Lane,', 'Detroit,', 'Michigan.'], extra: ['9 Park, Lane', 'Detroit'],
+        say: 'Listen. Build Zeidy\'s address with its commas.', how: ['Listen for the street, the city, the state.', 'A comma after the street and after the city.'] }],
+    done: 'Street, *comma*, city, *comma*, state.' });
+
+  L('LANG.MECH.L04.04', { style: 'discover', band: 'B23', pic: '🪧', today: 'Write that many people own something',
+    why: 'The apostrophe shows who owns it, one or many.',
+    hook: { kind: 'notice', pic: '🪧', t: 'Bunk 4 has eight boys. They made a sign.',
+      m: { type: 'scene', e: '🪧', t: 'THE BOYS BUNK' }, q: 'What is missing on the sign?',
+      pay: 'Eight boys own it, so it is the *boys\'* bunk.' },
+    learn: [
+      { t: 'Look where the *apostrophe* sits.', m: { type: 'organizer', shape: 'compare', cols: ['One owner', 'Many owners'], rows: ['bike', 'balls'],
+          cards: ['the boy\'s bike', 'the boys\' bikes', 'the coach\'s ball', 'the coaches\' balls'] } },
+      { t: 'Many *owners* end in s. The apostrophe goes after the s.', act: { type: 'evidence', q: 'Which sentence shows bikes owned by many boys?',
+          p: ['The boy\'s bike is red.', 'The boys\' bikes are red.', 'The boys bikes are red.'], a: 1, look: 'many owners',
+          say: 'Tap the sentence that shows many owners.', how: ['Many boys: the word ends in s first.', 'Then the apostrophe comes after the s.'] } },
+      { t: 'No s at the end? Add an apostrophe and *s*.', act: { type: 'cloze', story: 'Five children left their shoes by the door.', t: 'These are the ___ shoes.', o: ['children\'s', 'childrens\'', 'childrens'], a: 'children\'s',
+          say: 'Pick the right way to write it.', how: ['Children does not end in s.', 'So add the apostrophe, then s.'] } },
+      { t: 'Show *one* or *many* with your hand.', m: { type: 'move', t: 'Point to one boy and say: boy\'s. Wave at the whole bunk and say: boys\'.' } }],
+    play: [
+      { type: 'edit', t: 'Bunk 4 has eight boys and two counselors. The boys bunk is next to the counselors room.',
+        fix: [{ at: 'boys', n: 1, to: 'boys\'', o: ['boy\'s', 'boys\'s'], why: 'Eight boys own the bunk: boys\'.' },
+          { at: 'counselors', n: 1, to: 'counselors\'', o: ['counselor\'s'], why: 'Two counselors share the room: counselors\'.' }],
+        say: 'Fix the two words that need an apostrophe.', how: ['Count the owners first.', 'Many owners ending in s: the apostrophe goes after the s.'] },
+      { type: 'dictation', hear: 'Three brothers\' bikes stood by the men\'s door.', w: ['Three brothers\'', 'bikes stood by', 'the men\'s door.'], extra: ['Three brother\'s', 'the mens\' door.'],
+        say: 'Listen. Build the sentence with its apostrophes.', how: ['Three brothers own the bikes.', 'Men does not end in s.'] },
+      { type: 'organizer', shape: 'compare', cols: ['One owner', 'Many owners'], rows: ['gloves', 'hats'],
+        cards: ['the player\'s gloves', 'the players\' gloves', 'the man\'s hats', 'the men\'s hats'], extra: ['the mens\' hats', 'the players gloves'],
+        tell: { 'the mens\' hats': 'Men does not end in s. Write men\'s.', 'the players gloves': 'Owners need an apostrophe.' },
+        say: 'Put each tag in its box: one owner or many.', how: ['Look at the word before the mark: one or many?', 'Then check where the apostrophe sits.'] }],
+    done: 'One owner: *\'s*. Many owners with s: *s\'*. People, men, children: *\'s*.' });
+
+  L('LANG.MECH.L04.05', { style: 'levels', band: 'B23', pic: '🏕️', today: 'Spell words when an ending changes them',
+    why: 'Some words change a little when you add -ed or -ing.',
+    hook: { kind: 'puzzle', pic: '🏕️', t: 'Eli writes a postcard from camp. One word gave him trouble.',
+      m: { type: 'tiles', w: ['hop', '+ ing', '= ?'] }, q: 'Is hop + ing hoping or hopping?',
+      pay: '*Hop* doubles the p: hopping. *Hope* drops the e: hoping.' },
+    learn: [
+      { t: 'Look at the *end* of the *base word* first.', m: { type: 'organizer', shape: 'compare', cols: ['Base word', 'With the ending'], rows: ['Drop the e', 'Double it', 'y to i'],
+          cards: ['bake', 'baking', 'shop', 'shopped', 'cry', 'cried'] } },
+      { t: 'Level 1: a *silent e* drops before -ing.', act: { type: 'cloze', story: 'Dovi rides his bike every day.', t: 'Right now, Dovi is ___ his bike.', o: ['riding', 'rideing', 'ridding'], a: 'riding',
+          say: 'Pick ride with its ending.', how: ['Ride ends in a silent e.', 'Drop the e, then add the ending.'] } },
+      { t: 'Level 2: one short vowel and one last letter? *Double* it.', act: { type: 'tiles', w: ['stop', 'p', 'ed'], extra: ['e', 'pp'],
+          say: 'Build stop with ed.', how: ['Stop has one short vowel, then one letter.', 'Jump ends in two letters, so it does not double.'] } },
+      { t: 'Level 3: *y* turns to i. Before -ing, y stays.', m: { type: 'move', t: 'Drop the e: wipe it away. Double: clap twice. y to i: draw an i in the air. Before ing, keep the y: hold up your hand!' } }],
+    play: [
+      { type: 'organizer', shape: 'compare', cols: ['Drop the e', 'Double it', 'Change y to i'], rows: ['Rule'],
+        cards: ['smiled', 'hugged', 'dried'], extra: ['jumped', 'crying'],
+        tell: { 'jumped': 'Jump needs no change: it ends in two letters.', 'crying': 'Before ing, the y stays: cry, crying.' },
+        say: 'Put each word under the rule it used.', how: ['Find the base word: smile, hug, dry.', 'A word with no change fits no box.'] },
+      { type: 'edit', t: 'At camp we went swiming. I carryed the canoe paddle.',
+        fix: [{ at: 'swiming', to: 'swimming', o: ['swimeing'], why: 'Swim has one short vowel, then m: double it.' },
+          { at: 'carryed', to: 'carried', o: ['carryd'], why: 'Carry ends in y. Change y to i, add ed.' }],
+        say: 'Fix the two misspelled words on Eli\'s postcard.', how: ['Look at the end of each base word.', 'Use the three levels: drop, double, y to i.'] },
+      { type: 'storymap', q: 'Eli adds ing to three words.', slots: ['hope + ing', 'hop + ing', 'fry + ing'],
+        cards: ['hoping', 'hopping', 'frying'], extra: ['hopeing', 'friing'],
+        say: 'Put each word with its base word and ending.', how: ['Hope ends in a silent e. Hop ends in one letter.', 'Before ing, a y stays.'] }],
+    done: 'Drop the e, *double* it, or y to i. Before -ing, the y stays.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

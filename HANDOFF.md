@@ -1,5 +1,4 @@
-# HANDOFF: G3-LANG.MECH (LANG.MECH.L04.*, 3 lessons)
+# HANDOFF: G3-LANG.MECH (LANG.MECH.L04.03-.05)
 Owner: claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR (lock claude/claim-G3-LANG.MECH)
-Done: claimed; reading the lessons and check questions.
-Next: plan in docs/lesson-redesign/plans/G3-LANG.MECH.md (master prompt 4.2: one file per unit, src/U_G3_LANG_MECH.html), plan review, build, lesson review (max 3), bored-boy test, pull request.
-Tools: the edit kit kind is DONE (fix-the-mistake in a real sentence) and fits mechanics.
+Done: plan + plan review; built in src/U_G3_LANG_MECH.html; gate passes; all 3 mastered at both sizes; all 9 check answers taught.
+Next: lesson review (max 3 rounds), bored-boy test, pull request.
