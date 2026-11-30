@@ -9,7 +9,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
     await pg.evaluate(g => { try { Object.keys(localStorage).filter(k => k.indexOf('tl-tourhint') === 0).forEach(k => localStorage.removeItem(k)); } catch (e) {} TL_MAP.grade = g; A.st.grade = g; A.overlay = null; A.view = 'hub'; render(); }, GR);
     await pg.waitForTimeout(4000);
     await pg.screenshot({ path: `${OUT}/${TAG}-hint-${nm}.png` }); console.log(nm, 'hint shown:', await pg.evaluate(() => !!document.getElementById('tl-tourhint')));
-    await pg.evaluate(() => document.querySelector('#gm [data-gm="pftour"]').click()); await pg.waitForTimeout(800);
+    await pg.evaluate(() => document.querySelector('#gm [data-gm="pftour"]').click()); await pg.waitForTimeout(800); await pg.evaluate(() => { const b = document.querySelector('#tl-choose [data-tlc="buttons"]'); b && b.click(); }); await pg.waitForTimeout(400);
     const n = await pg.evaluate(() => TLTOUR.cards().length);
     for (let i = 0; i < n; i++) {
       await pg.screenshot({ path: `${OUT}/${TAG}-card${i + 1}-${nm}.png` });
