@@ -2,6 +2,11 @@ name: test
 on:
   pull_request:
   workflow_dispatch:
+# A newer push to the same pull request cancels the older run (HoS 2026-11-29: "make this go very fast"): the old result
+# no longer matters, and its machines go to the next pull request in line. auto-publish acts only on a passing run.
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   pull-requests: read
@@ -9,6 +14,9 @@ jobs:
   # KESER-ONLY LANE (HoS 2026-11-26): a pull request that changes ONLY keser/ and art/ (with at least one keser/ file) runs the
   # Keser lane (LANE=keser in tests/run.js: static checks, art library, 2.0 and Keser checks, every Keser test) instead of the
   # whole boys' kit (a file renamed from outside keser/ or art/ counts as outside). Anything else, or any doubt (the file list cannot be read, a manual run), runs the whole kit as before.
+  # QUICK LANE (Esti 2026-11-29, issue #806): a pull request that changes ONLY web/, tools/, docs/ and art/ (nothing in src/, packs/,
+  # tests/, texts/, server/, functions/, v2/, keser/ or .github/) runs LANE=quick (static checks, art library, a real site build from this
+  # repository with every world picture, the sign-in screen as a made-up boy: about 5 minutes) instead of the whole boys' kit.
   scope:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -20,7 +28,8 @@ jobs:
         run: |
           lane=full
           if [ -n "$PR" ] && files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)') && [ -n "$files" ]; then
-            if grep -q '^keser/' <<<"$files" && ! grep -Eqv '^(keser|art)/' <<<"$files"; then lane=keser; fi
+            if grep -q '^keser/' <<<"$files" && ! grep -Eqv '^(keser|art)/' <<<"$files"; then lane=keser;
+            elif ! grep -Eqv '^(web|tools|docs|art)/' <<<"$files"; then lane=quick; fi
           fi
           echo "lane: $lane"; echo "lane=$lane" >> "$GITHUB_OUTPUT"
   # The kit runs in 2 parts, each on its own machine at the same time. Every part runs every check; the lessons that are
@@ -28,7 +37,7 @@ jobs:
   kit:
     name: test kit part ${{ matrix.part }} of 2
     needs: scope
-    if: needs.scope.outputs.lane != 'keser'
+    if: needs.scope.outputs.lane == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -67,16 +76,40 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'test-report-keser', path: tests/out/ }
+  quick:
+    name: Quick lane
+    needs: scope
+    if: needs.scope.outputs.lane == 'quick'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Run the quick lane (static checks, art library, site build with every world picture, sign-in screen)
+        run: node tests/run.js
+        env:
+          LANE: quick
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'test-report-quick', path: tests/out/ }
   # The one check named `test`: auto-publish (workflow_run on this workflow) and v2-gate (check run "test") wait for it.
   # It passes only when every part passed (or, for a keser/ + art/ change, when the Keser lane passed).
   test:
-    needs: [scope, kit, keser]
+    needs: [scope, kit, keser, quick]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Every part of the test kit passed (or the Keser lane, for a keser/ + art/ change)
         run: |
-          echo "lane: ${{ needs.scope.outputs.lane }} · test kit parts: ${{ needs.kit.result }} · Keser lane: ${{ needs.keser.result }}"
+          echo "lane: ${{ needs.scope.outputs.lane }} · test kit parts: ${{ needs.kit.result }} · Keser lane: ${{ needs.keser.result }} · quick lane: ${{ needs.quick.result }}"
           [ "${{ needs.scope.result }}" = success ] || exit 1
-          if [ "${{ needs.scope.outputs.lane }}" = keser ]; then [ "${{ needs.keser.result }}" = success ]; else [ "${{ needs.kit.result }}" = success ]; fi
+          case "${{ needs.scope.outputs.lane }}" in
+            keser) [ "${{ needs.keser.result }}" = success ] ;;
+            quick) [ "${{ needs.quick.result }}" = success ] ;;
+            full)  [ "${{ needs.kit.result }}" = success ] ;;
+            *) exit 1 ;;
+          esac

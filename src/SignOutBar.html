@@ -20,8 +20,20 @@
   var inpage=Array.prototype.some.call(document.querySelectorAll('[data-act="signout"]'),function(x){ return x!==fb&&x.offsetParent!==null; });
   fb.style.display=on&&!inpage?'':'none';
   Array.prototype.forEach.call(document.querySelectorAll('a,button'),function(x){ if(x!==fb&&/Placement/.test(x.textContent||'')&&fixedUp(x)) x.style.display='none'; });
-  if(on&&Date.now()-last>IDLE){ last=Date.now(); doOut(); }
+  if(on&&Date.now()-last>IDLE){ last=Date.now(); warn(false); doOut(); }
+  else warn(on&&Date.now()-last>IDLE-30000);
  }
+ /* "Still there?" (shell overhaul, 2026-11-29): 30 seconds before the quiet sign-out, a calm note on a card; any tap keeps him signed in.
+   Same rule as before (5 quiet minutes, his work saved first). Added and removed only when it changes; never over a K-1 game. */
+ function warn(show){ var w=document.getElementById('tl-still'); if(show&&document.body.classList.contains('k1-home')) show=false;
+  if(!show){ if(w) w.remove(); return; } if(w) return;
+  w=document.createElement('div'); w.id='tl-still'; w.setAttribute('role','status');
+  w.innerHTML='<div class="tl-still-c"><b>Still there?</b><span>Tap anywhere to keep going.</span></div>'; document.body.appendChild(w); }
+ var wcss=document.createElement('style');
+ wcss.textContent='#tl-still{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;z-index:2147483002;pointer-events:none;padding:0 16px}'
+ +'#tl-still .tl-still-c{display:flex;flex-direction:column;align-items:center;gap:2px;background:#FFFBF0;color:#1E1B4B;border:2px solid #E9C46A;border-radius:18px;padding:12px 22px;box-shadow:0 12px 30px rgba(30,27,75,.22);font:600 17px var(--body,system-ui),sans-serif;text-align:center}'
+ +'#tl-still b{font-size:20px;font-weight:900}';
+ document.head.appendChild(wcss);
  setInterval(tick,1000); tick();
 })();
 </script>
@@ -45,6 +57,8 @@
  +'.tl-back:active .c{transform:translateY(3px);box-shadow:0 1px 0 #D4D0EC,0 4px 10px rgba(30,27,75,.12);transition-duration:.06s}'
  +'.tl-back:focus-visible{outline:none}.tl-back:focus-visible .c{box-shadow:0 0 0 3px #1E1B4B,0 0 0 6px #FDE047}'
  +'body.tl-back-on .phero [data-act="quit"]{visibility:hidden}'
+ +'.tl-back.tlk.tlk-x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:2147483001;width:44px;height:44px}'
+ +'.tl-bq .tlk-ask h2{font-size:22px;font-weight:900}.tl-bq .tlk-ask p{color:#4C4A7A;line-height:1.4}'
  +'.tl-bq{position:fixed;inset:0;z-index:2147483002;display:grid;place-items:center;padding:20px;background:rgba(10,14,40,.45);animation:tlbf .18s ease both}'
  +'.tl-bq .bx{width:min(380px,100%);background:#fff;border-radius:22px;padding:22px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(10,14,40,.35);font-family:system-ui,"Segoe UI",sans-serif;color:#1E1B4B;animation:tlbp .22s cubic-bezier(.2,1.2,.4,1) both}'
  +'.tl-bq h2{margin:0 0 6px;font-size:22px;font-weight:900}.tl-bq p{margin:0 0 16px;font-size:16px;color:#4C4A7A;line-height:1.4}'
@@ -55,18 +69,22 @@
  document.head.appendChild(css);
  var bk=document.createElement('button'); bk.type='button'; bk.className='tl-back'; bk.style.display='none';
  bk.innerHTML='<span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1E1B4B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="l"></span>';
+ /* BUTTON SYSTEM (HoS 2026-11-23, finished 2026-11-30): in a lesson this is the kit's round X top left, and it always asks "Leave this lesson?"
+    with Keep learning (main) and Leave (quiet). The old arrow and its word ("Map") stay only as a fallback when the kit is missing. */
+ var KIT=!!window.TLK; if(KIT){ bk.className='tl-back tlk tlk-x'; bk.innerHTML=TLK.X_SVG; bk.setAttribute('aria-label','Leave this lesson'); }
  document.body.appendChild(bk);
  function leave(){ var v=view(); if(v==='result') act('tohub'); else act('quit-yes'); }
  function ask(){ if(document.querySelector('.tl-bq')) return; var q=document.createElement('div'); q.className='tl-bq'; q.setAttribute('role','dialog'); q.setAttribute('aria-modal','true');
-  q.innerHTML='<div class="bx"><h2>Go back to the '+where().toLowerCase()+'?</h2><p>Your answers in this lesson won’t be saved. You can start it again any time.</p><div class="r"><button type="button" class="stay">Keep going</button><button type="button" class="go">Go back</button></div></div>';
-  document.body.appendChild(q); var st=q.querySelector('.stay'); st.focus();
-  q.addEventListener('click',function(e){ if(e.target===q||e.target.closest('.stay')){ q.remove(); return; } if(e.target.closest('.go')){ q.remove(); leave(); } });
+  q.innerHTML=KIT?'<div class="bx">'+TLK.ask({title:TLK.WORDS.leaveLesson,text:'Your answers in this lesson won’t be saved. You can start it again any time.',yes:TLK.WORDS.keepLearning,yesAttrs:'data-tlb="stay"',no:TLK.WORDS.leave,noAttrs:'data-tlb="go"'})+'</div>'
+   :'<div class="bx"><h2>Go back to the '+where().toLowerCase()+'?</h2><p>Your answers in this lesson won’t be saved. You can start it again any time.</p><div class="r"><button type="button" class="stay">Keep going</button><button type="button" class="go">Go back</button></div></div>';
+  document.body.appendChild(q); var st=q.querySelector('.stay,[data-tlb="stay"]'); st.focus();
+  q.addEventListener('click',function(e){ if(e.target===q||e.target.closest('.stay,[data-tlb="stay"]')){ q.remove(); return; } if(e.target.closest('.go,[data-tlb="go"]')){ q.remove(); leave(); } });
   q.addEventListener('keydown',function(e){ if(e.key==='Escape'){ q.remove(); bk.focus(); } }); }
  bk.addEventListener('click',function(e){ e.stopPropagation(); var v=view(), p=null; try{ p=A.play; }catch(err){}
-  if(v==='play'&&p&&(p.i>0||p.fb)) ask(); else leave(); });
+  if(v==='play'&&p&&(KIT||p.i>0||p.fb)) ask(); else leave(); });
  function tick(){ var v=view(), on=v==='play'||v==='result';
   bk.style.display=on?'':'none'; document.body.classList.toggle('tl-back-on',on);
-  if(on){ var w=where(); if(bk.lastW!==w){ bk.lastW=w; bk.querySelector('.l').textContent=w; bk.setAttribute('aria-label','Back to the '+w.toLowerCase()); } }
+  if(on){ var w=where(); if(!KIT&&bk.lastW!==w){ bk.lastW=w; bk.querySelector('.l').textContent=w; bk.setAttribute('aria-label','Back to the '+w.toLowerCase()); } }
   else { var q=document.querySelector('.tl-bq'); if(q) q.remove(); } }
  setInterval(tick,300); tick();
 })();
@@ -266,5 +284,70 @@
 
  window.TL_MENU={open:function(){ setOpen(true); },close:function(){ setOpen(false); },actions:actions,state:state};
  renderIcons(); layout(true);
+})();
+</script>
+<script>
+/* THE LESSON FRAME ON THE KIT (button system, HoS 2026-11-23; finished 2026-11-30 at Moshe's ask: "anything that doesn't make it over
+   to the new button system should be addressed now"). The classic lesson screen, its end screen and the teacher show (Teacher Time)
+   are drawn by older code (QuestPage.html is at its size limit, Activities.html), so each time they draw, this gives their buttons the
+   kit's look and words. It only adds kit classes and cleans the words; the buttons keep their own actions, ids and classes.
+   - The one thing to do now (Check, Next, Finish, Turn it in, Next level, Start the questions, Try again ...) = MAIN, words only.
+   - Every other choice (Take a picture, Write it, Teach me how, See my map, Back to map, ‹ Back, Pause, Say it again ...) = QUIET.
+   - Read the question aloud (🔊) and Report a problem (🚩) = round TOOLS. The teacher show's "Start the questions ✕" = the round X top right.
+   - "1 / 8" = a progress label, "🔥 3 in a row" = a rank label.
+   The Joke Jar (it opens after a lesson): Read it = tool, I give up / My Joke Book = quiet, Flip it / Back to work = main (its punchline picks and votes are answers).
+   Answer cards, tiles, letter chips and map stops are answers or places, not buttons of the system: they are not touched. */
+(function(){
+ if(window.__TLLKIT) return; window.__TLLKIT=1;
+ var SCOPE='.play,.result,#tchb,#jj-ctl';
+ var SKIP='.opt,.tile,.node,.chip,.opts button,.pick button:not(.gobig),.spot button,.ordpick button,#tchb .numrow button,.lp-x,.phero [data-act="quit"],.jj-opts button,.jj-votes button,[data-act="untile"],.tl-back,.tlk';
+ var LEAD=/^[\s←-⯿☀-➿️‍\u{1F000}-\u{1FAFF}]+/u, TAIL=/[\s←-⯿☀-➿️‍\u{1F000}-\u{1FAFF}]+$/u;
+ function clean(t){ t=String(t||'').replace(/^GO!\s*/,'').replace(LEAD,'').replace(TAIL,'').replace(/^GO!\s*/,'').trim();
+  if(t==='Again') return 'Say it again'; if(t==='Back') return (window.TLK&&TLK.WORDS.back)||'‹ Back'; return t; }
+ function words(b){ if(b.children.length) return; var t=b.textContent, c=clean(t); if(c&&c!==t) b.textContent=c; }
+ function kind(b){
+  if(b.matches('#tchb .skip')) return 'x';
+  if(b.matches('[data-act="say"],.say,.tlrep,[data-tbv]')) return 'tool';
+  if(b.matches('.go,.gobig,.nextbtn,#nextbtn,[data-tb="next"]')) return 'main';
+  return 'quiet'; }
+ function fix(b){ if(b.classList.contains('tlk')||b.matches(SKIP)) return; var k=kind(b);
+  if(k==='x'){ var lab=clean(b.textContent)||'Start the questions'; b.classList.add('tlk','tlk-x','tll-x'); b.setAttribute('aria-label',lab); b.innerHTML=TLK.X_SVG; return; }
+  if(k==='tool'){ if(/[A-Za-z]/.test(b.textContent)&&b.matches('[data-act="say"]')){ if(!b.getAttribute('aria-label')) b.setAttribute('aria-label',clean(b.textContent)); b.title=b.getAttribute('aria-label'); b.textContent='\u{1F50A}'; } b.classList.add('tlk','tlk-tool','tll'); return; }
+  b.classList.add('tlk',k==='main'?'tlk-main':'tlk-quiet','tll'); words(b); }
+ function labels(root){
+  root.querySelectorAll('.phero .qn:not(.tlk-pill)').forEach(function(e){ e.classList.add('tlk-pill','tlk-prog'); });
+  root.querySelectorAll('.phero .combo:not(.tlk-pill)').forEach(function(e){ if(e.textContent.trim()) e.classList.add('tlk-pill','tlk-rank'); });
+  root.querySelectorAll('.phero .combo.tlk-pill').forEach(function(e){ if(!e.textContent.trim()) e.classList.remove('tlk-pill','tlk-rank'); }); }
+ function k2(){ try{ var g=Number(window.TL_MAP&&TL_MAP.grade!=null?TL_MAP.grade:A.st.grade); return !isNaN(g)&&g<=2; }catch(e){ return false; } }
+ function pass(){ if(!window.TLK) return; document.body.classList.toggle('tll-k2',k2()); document.querySelectorAll(SCOPE).forEach(function(r){
+   r.querySelectorAll('button').forEach(fix); labels(r);
+   r.querySelectorAll('button.tll').forEach(function(b){ if(b.classList.contains('tlk-tool')){ voice(b); return; } words(b); }); }); }
+ /* the teacher show's voice button (Full voice / Quick voice / Quiet) is one round tool: only its icon shows, its words are its name */
+ function voice(b){ if(!b.matches('[data-tbv]')||!/[A-Za-z]/.test(b.textContent)) return; var t=b.textContent.trim(); b.setAttribute('aria-label',clean(t)); b.title=clean(t); b.textContent=t.replace(/[A-Za-z]+/g,'').trim(); }
+ var css=document.createElement('style');
+ /* the older screens style their buttons by id and with !important, so the kit's look is repeated here, scoped to these screens */
+ var S=':is(.play,.result,#tchb,#jj-ctl)';
+ css.textContent=
+  'html body '+S+' button.tll.tlk-main,html body '+S+' button.tll.tlk-quiet{min-height:52px!important;padding:0 24px!important;border-radius:14px!important;font-weight:700!important;font-size:18px!important;line-height:1.15!important;font-family:inherit!important;text-transform:none!important;letter-spacing:normal!important;animation:none!important;width:auto;transform:none}'
+ +'html body '+S+' button.tll.tlk-main{background:var(--tlk-gold)!important;color:var(--tlk-gold-ink)!important;border:0!important;box-shadow:var(--tlk-lift-gold)!important}'
+ +'html body '+S+' button.tll.tlk-quiet{background:#fff!important;color:var(--tlk-ink)!important;border:1.5px solid var(--tlk-line)!important;box-shadow:var(--tlk-lift)!important;font-weight:600!important;font-size:17px!important}'
+ +'html body '+S+' button.tll.tlk-main[disabled],html body '+S+' button.tll.tlk-quiet[disabled]{background:#E5E7EB!important;color:#6B7280!important;border-color:#E5E7EB!important;box-shadow:none!important}'
+ +'html body '+S+' button.tll.tlk-tool{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--tlk-purple)!important;color:#fff!important;font-size:20px!important;box-shadow:var(--tlk-lift-purple)!important}'
+ +'html body '+S+' button.tll:is(.tlk-main,.tlk-quiet,.tlk-tool):active:not([disabled]){box-shadow:var(--tlk-settled)!important;transform:translateY(2px)}'
+ +'html body #tchb button.tll-x{position:absolute!important;top:14px!important;right:14px!important;left:auto!important;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border-radius:50%!important;border:1.5px solid var(--tlk-line)!important;background:#fff!important;color:var(--tlk-ink)!important;box-shadow:var(--tlk-lift)!important}'
+ +'html body #tchb .bar{flex-wrap:wrap;gap:8px}'
+ /* a pop-up with its own X on top of the lesson (the teacher show, the Joke Jar): the lesson X steps back so there is one X */
+ +'body:has(#tchb,#jj-ctl) .tl-back{visibility:hidden}'
+ /* button system: "‹ Back" on teaching screens only for grade 3 and up, never for K-2 */
+ +'body.tll-k2 #tchb [data-tb="back"]{display:none!important}'
+ +'html body .phero .qn.tlk-pill,html body .phero .combo.tlk-pill{font-size:15px;padding:5px 12px;border-radius:8px;box-shadow:none;border:0}'
+ /* the lesson X sits top left: the clock moves to the bottom left on wide screens (it was under the X), and on a phone the goal bar starts after the X */
+ +'@media (min-width:1130px){html body.tlplay.tl-back-on #tlclock{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px))}html body.tlplay.tl-back-on #tlclock:not(.big){transform-origin:bottom left}}'
+ +'@media (max-width:1129px){html body.tl-back-on .tlgoal{margin-left:58px!important}}'
+ +'@media (max-width:700px){html body #tchb .bar button.tll{min-height:44px!important;padding:0 14px!important;font-size:15px!important}}';
+ document.head.appendChild(css);
+ var busy=false; function soon(){ if(busy) return; busy=true; (window.requestAnimationFrame||setTimeout)(function(){ busy=false; try{ pass(); }catch(e){} }); }
+ try{ new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,characterData:true}); }catch(e){ setInterval(pass,500); }
+ soon();
 })();
 </script>

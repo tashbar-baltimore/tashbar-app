@@ -149,10 +149,23 @@ async function page(pg, rep) {
   try { const su = await require('./ssunits.js').page(pg); su.fails.forEach(f => fails.push(f)); su.oks.forEach(o => oks.push(o)); } catch (e) { fail('Social Studies unit checks crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-11-25 (#432): src/CoreDataS11.html */
   try { const cu = await require('./corewriteui.js')(pg); cu.fails.forEach(f => fails.push(f)); cu.oks.forEach(o => oks.push(o)); } catch (e) { fail('Writing Workshop screens crashed: ' + String(e).slice(0, 200)); }
   try { const qw = await require('./quickwrite.js')(pg); qw.fails.forEach(f => fails.push(f)); qw.oks.forEach(o => oks.push(o)); } catch (e) { fail('quick writes crashed: ' + String(e).slice(0, 200)); }   /* W13 helper, HoS 2026-11-27: src/CoreDataW13H7.html */
+  try { for (const [w, h] of [[360, 740], [390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const ba = await require('./balance.js')(pg); ba.fails.forEach(f => fails.push((w < 600 ? w + 'px: ' : '') + f)); if (w > 600) ba.oks.forEach(o => oks.push(o)); } } catch (e) { fail('balance crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 12, kit-2 */
+  try { for (const [w, h] of [[360, 740], [390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const ln = await require('./lines.js')(pg); ln.fails.forEach(f => fails.push((w < 600 ? w + 'px: ' : '') + f)); if (w > 600) ln.oks.forEach(o => oks.push(o)); } } catch (e) { fail('lines crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 18, kit-2 */
   await pg.setViewportSize({ width: 390, height: 844 });
   try { const ca = await require('./coreacts.js')(pg); ca.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('new activity kinds (390 px) crashed: ' + String(e).slice(0, 200)); }
+  try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('scene3d (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 4 */
+  try { const s4 = await require('./scene3d2.js')(pg); s4.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('scene3d part 2 (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 4b */
+  try { const bm = await require('./barmodel.js')(pg); bm.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('barmodel (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 6 */
+  try { const co = await require('./coins.js')(pg); co.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('coins (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 11 */
   await pg.setViewportSize({ width: 1366, height: 768 });
   try { const ca = await require('./coreacts.js')(pg); ca.fails.forEach(f => fails.push(f)); ca.oks.forEach(o => oks.push(o)); } catch (e) { fail('new activity kinds crashed: ' + String(e).slice(0, 200)); }
+  try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push(f)); s3.oks.forEach(o => oks.push(o)); } catch (e) { fail('scene3d crashed: ' + String(e).slice(0, 200)); }
+  try { const s4 = await require('./scene3d2.js')(pg); s4.fails.forEach(f => fails.push(f)); s4.oks.forEach(o => oks.push(o)); } catch (e) { fail('scene3d part 2 crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 4b */
+  try { const bm = await require('./barmodel.js')(pg); bm.fails.forEach(f => fails.push(f)); bm.oks.forEach(o => oks.push(o)); } catch (e) { fail('barmodel crashed: ' + String(e).slice(0, 200)); }
+  await pg.setViewportSize({ width: 1366, height: 650 });   /* a real Chromebook tab is shorter than its screen */
+  try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push('1366x650: ' + f)); } catch (e) { fail('scene3d (1366x650) crashed: ' + String(e).slice(0, 200)); }
+  await pg.setViewportSize({ width: 1366, height: 768 });
+  try { const co = await require('./coins.js')(pg); co.fails.forEach(f => fails.push(f)); co.oks.forEach(o => oks.push(o)); } catch (e) { fail('coins crashed: ' + String(e).slice(0, 200)); }
   /* TLCORE.upgrade: a One Bite lesson for a skill that already has its lesson (job S), with nothing replaced; refusals are named */
   {
     const u = await pg.evaluate(() => {
