@@ -30,3 +30,12 @@ Right-angle part: hook, Try 1. Straight-line part: Try 3, Done. Fraction of a tu
 
 ## Capped list and words
 Hop 1, sort 1, no order strip, no tiles; no wrapper words. Sentences 10 words or fewer.
+
+## Lesson review round 1 (fresh agent) and the bored-boy test
+Review: taught-then-asked 2, correct 2, method/progression/thinking/visuals/fun 3, the rest 4; every answer key right. Fixed:
+- Learn 2 printed its answer (both marks shown, he tapped the one he could read): now "One side is on 20°. The angle is 60°." and he hops 60° (6 hops of 10°) to where the other side lands; How says "60° is 6 hops".
+- Straight (180°) and "right = exactly 90°" were never taught: a new learn card (a straight angle picture), then acute and obtuse with an acute picture (40°); the sort's How names right as "exactly 90".
+- Turns other than a quarter were never taught: learn 1 says "Each part is 360 ÷ the parts" and a new Try it (storymap) puts 180°, 120°, 60°, 270° on 1/2, 1/3, 1/6 and 3/4 turns (extra 90°; How: "3/4 turn is 3 quarters: 3 × 90").
+- Write: "seventy" counts; "a straight line is not 180" is a trap; the screen shows the 110° angle picture instead of a ruler emoji (visual support).
+- The Who's right's key word is the *angle*, not "30°".
+- Bored-boy: kept the bar model (the balance kind holds only 1-20, too small for degrees) and the write (it is the reason the check needs); named the straight line before it is used. Learn cards: 5, three hands-on. Try it: 4 (barmodel, sort, storymap, write).
