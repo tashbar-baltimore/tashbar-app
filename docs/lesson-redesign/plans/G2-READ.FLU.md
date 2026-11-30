@@ -44,6 +44,9 @@
 ## Master prompt 4.3 (2026-11-30)
 Batch 1 was brought to 4.3: every opening has a real library picture (bean sprout, father and son building a sukkah, a car drawing, a boy reading aloud, a shelf of handmade books); every sentence a boy reads in the hook, learn cards and Try it questions is 8 words or fewer, every block 20 or fewer; move cards only where the move IS the skill (.02 scooping phrases, .05 clapping the beat); in a reading unit "write" is not real making, so .05 builds a poem line (dictation) and a poem word (parts) instead. Lessons .06-.20 follow the same rules; the move cards left in the unit are .02, .05, .17 (a chant of real facts) and .19.
 
+## Batches 2-4 as built (2026-11-30)
+All 15 were drafted from this skeleton, then changed by 3 review rounds and master prompt 4.3: no move cards except .17 (a chant of -ful, -less, -ly, -ness) and .19 (say one line shivering, shouting, whispering); a real library photo on every opening (.14's hamster is ordered, QUEUE.md); trace is gone (handwriting is not reading); chains only where turns or steps really happen in order (.06 and .18 cue chains, .10's note-to-note hunt is a timeline); .12 teaches the right y-to-i rule; .13 adds dis-; .18 opens with the cue chain, not a story mountain. Two check questions were made fair in their own pull requests (#829 .01's typed answer, #865 .20's "wrapped" choices).
+
 ## Which check question each lesson's parts teach
 - **.01** typed "How should this line sound?" → learn 1, 2, 4 and Try it 3 (he writes "asking" for a ? line). "What did Zev plant?" / "Where will they bring the pumpkin?" (the garden story) → Try it 2 retells a parallel story (who, what they planted, what came up) so the check is a fresh read, not a memory.
 - **.02** "before Shabbos" tells when → learn 4 and Try it 1 (when box). Good or broken scoop → learn 2. Where did he pause → the voice screen's "which reader" step (one reader breaks the scoops) and learn 1.

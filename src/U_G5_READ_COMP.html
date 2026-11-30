@@ -171,5 +171,336 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Conclusion: "The Pony Express made a lot of money." Supported or not?': 'Find each fact. Does any lead there?',
     'Mail moved fast: "jumped onto a fresh horse, and galloped on." Good or mistake?': 'A good answer has an idea and the author\'s words that back it. Check both parts.' });
 
+  /* ================= BATCH 2: .10-.13 (plan: docs/lesson-redesign/plans/G5-READ.COMP.md, "Batch 2") ================= */
+  var TP = window.TL_PICS = window.TL_PICS || {};
+  if (!TP['core-c45-p-tower']) TP['core-c45-p-tower'] = { file: 'core-c45-p-tower.webp', w: 1100, h: 620, alt: 'A tall stone tower on a hill above brick rowhouses, cut away to show its water tank and pipe' };
+
+  /* ---------- READ.COMP.L06.10 Sum Up an Article: the honey farm sign (teachback) ---------- */
+  var BEES = 'Part 1: Bees sip nectar from flowers. They make it into honey. Part 2: They store honey in wax cells. They eat it in winter.';
+  L('READ.COMP.L06.10', { style: 'teachback', band: 'E45', pic: '🐝', today: 'Sum up an article: big ideas and key details',
+    why: 'A summary tells a whole article in two short sentences.',
+    hook: { kind: 'fact', pic: '🐝', t: 'Akiva reads: a bee visits 100 flowers a trip!',
+      m: { type: 'photo', id: 'bees-on-flower-pollen', file: 'bees-on-flower-pollen.webp', w: 960, h: 640, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the honey farm before Rosh Hashanah' },
+      q: 'Would Akiva put that in a short summary?', pay: 'Fun, but no! A *summary* keeps big ideas and *key details*.' },
+    learn: [
+      { t: 'A *summary* keeps the big idea and *key details*. *Leave out* extras.',
+        m: { type: 'organizer', shape: 'web', center: 'Apples go from tree to table each fall.', hub: 'Big idea', slots: ['Key detail', 'Key detail', 'Key detail'],
+          cards: ['They ripen on the tree.', 'Farmers pick them by hand.', 'Trucks bring them to stores.'] } },
+      { t: 'Every part has one big idea. Find the sentence that holds *all* the rest.', act: { type: 'evidence', q: 'What is this paragraph mostly about?', look: 'what the whole paragraph is about',
+          p: ['Rain falls on the hills.', 'Rainwater travels from the hills to the sea.', 'One storm can drop a billion drops!', 'Streams carry it to rivers.'], a: 1,
+          say: 'Tap the sentence that covers the whole paragraph.', how: ['Each sentence tells one part. Which one holds them all?', 'A wow number is fun, but it is only one part.'] } }],
+    play: [
+      { type: 'organizer', shape: 'web', story: 'Bees sip nectar and turn it into honey. They store it in wax cells for winter. Wow: a hive can hold 50,000 bees!',
+        center: 'Bees make honey to eat in winter.', hub: 'Big idea', slots: ['Key detail', 'Key detail', 'Key detail'],
+        cards: ['They sip nectar from flowers.', 'They turn nectar into honey.', 'They store it in wax cells.'],
+        extra: ['A hive can hold 50,000 bees.', 'A bee visits 100 flowers a trip.'],
+        tell: { 'A hive can hold 50,000 bees.': 'A wow number. It does not explain how bees get winter food.', 'A bee visits 100 flowers a trip.': 'Fun, but it does not explain the big idea.' },
+        say: 'Put each key detail around the big idea.', how: ['Ask of each card: does it explain the big idea?', 'A fact can be true and fun and still stay out.'],
+        why: { q: 'Why keep "They store it in wax cells"?', o: ['It tells how bees save honey for winter', 'Every true sentence goes in a summary', 'It is the shortest card'], a: 'It tells how bees save honey for winter' } },
+      { type: 'write', what: 'summary', story: BEES, q: 'Akiva\'s little brother missed the sign.',
+        keys: [{ w: ['nectar', 'make', 'makes', 'made', 'making', 'turn', 'turns'], neg: false, tip: 'Start with Part 1. What do bees do with nectar?' }, { w: ['winter'], neg: false, tip: 'Your summary stops early. Add Part 2: when do they eat it?' }],
+        traps: [{ w: ['100', 'hundred', 'a trip', '50,000'], tip: 'That number is a wow fact. A summary can leave it out.', soft: true },
+          { w: ['coolest', 'cool', 'amazing', 'awesome', 'best', 'yummy', 'delicious', 'love', 'like honey'], tip: 'That is your opinion. Tell only what the sign says.' },
+          { w: ['not eat', 'never eat', 'not need', 'starve'], tip: 'Look at Part 2 again. What do bees do in winter?' },
+          { w: ['not make', 'never make', 'not turn', 'not collect'], tip: 'Look at Part 1 again. What do bees do with nectar?' }],
+        min: 8, max: 30, model: 'Bees make honey from nectar. They store it in wax cells and eat it in winter.',
+        say: 'Write the whole sign in two short sentences.', how: ['Tell Part 1 in a few words.', 'Then tell Part 2.', 'Check: no wow facts, no opinions.'] },
+      { type: 'combine', story: 'From the sign: Bees make honey from nectar. They eat it in winter.', q: 'Join the two key details into one summary sentence.',
+        a: 'Bees make honey from nectar.', b: 'They eat it in winter.', o: ['and', 'but', 'or'], j: 'and',
+        say: 'Join the two key details with the right word.', how: ['Do both parts belong in the summary?', 'Try each word aloud.'],
+        why: { q: 'Why does a summary join these two?', o: ['Together they tell the whole sign', 'They are wow facts', 'They are the shortest lines'], a: 'Together they tell the whole sign' } }],
+    done: 'A *summary* is short: the big ideas, the *key details*, no extras.' });
+
+  HOW('READ.COMP.L06.10', {
+    'Which detail should you LEAVE OUT of a summary of "Cities Under the Sea"?': 'Ask of each detail: would the summary miss it? A fun fact can be true and still stay out.',
+    'Which is a KEY detail to keep in the summary?': 'Find the big idea first. A key detail explains it. Test each one.',
+    'Which is the best summary of "Cities Under the Sea"?': 'Check three things: the whole article, no opinion, no wow facts.' });
+
+  /* ---------- READ.COMP.L06.11 Link Map: the hurricane hunters (discover) ---------- */
+  L('READ.COMP.L06.11', { style: 'discover', band: 'E45', pic: '🌀', today: 'Name how two ideas link, then map it',
+    why: 'Ideas in an article link up. The link helps you follow it.',
+    hook: { kind: 'predict', pic: '🌀', t: 'Yoni reads: a plane flies right into a hurricane!',
+      m: { type: 'photo', id: 'core-c45-p-hunters', file: 'core-c45-p-hunters.webp', w: 1100, h: 620, alt: 'A four-propeller airplane flies into a swirling hurricane over the sea', cap: 'Late summer: the hurricane hunters' },
+      q: 'What do you think it does in there?', o: ['Measure the storm', 'Push the storm back', 'Make the rain stop'],
+      pay: 'It *measures* the wind. Then people know what is coming. Ideas *link*!' },
+    learn: [
+      { t: 'Ideas link three ways: *cause and effect*, *sequence*, *comparison*.',
+        m: { type: 'tiles', w: ['➡️ Cause and effect: so, because', '🔢 Sequence: first, then, finally', '⚖️ Comparison: but, while, both'] } },
+      { t: 'No signal word? Ask if one *made* the other happen.', act: { type: 'findall',
+          grid: ['The wind blew hard. Trees fell down.', 'The plane flew in. Later, it flew home.', 'The sea was warm. The storm grew.', 'Rain fell, but the sun came out.'],
+          find: ['The wind blew hard. Trees fell down.', 'The sea was warm. The storm grew.'], findSay: 'pair where one made the other happen',
+          say: 'Tap every pair where one made the other happen.', how: ['Read the pair. Did the first make the second happen?', 'Coming next is not the same as causing.'] } }],
+    play: [
+      { type: 'timeline', story: 'First, the plane flies into the storm. Next, it drops tubes on parachutes. The tubes measure the wind. Finally, it flies home.',
+        start: 'Takeoff', end: 'Home again', cards: ['First', 'Next', 'Finally'],
+        events: [['The plane flies into the storm.', 0, 'Which signal word starts the trip?'], ['It drops tubes on parachutes.', 1, 'What comes after the plane is inside?'], ['The tubes measure the wind.', 1, 'This happens right after the drop.'], ['The plane flies home.', 2, 'Which signal word ends the trip?']],
+        say: 'Put each step of the trip on its time.', how: ['Find the signal words first, next and finally.', 'Each step goes with the signal word before it.'],
+        why: { q: 'Why is this link a sequence?', o: ['The steps tell what came next, in time', 'Flying in makes the plane fly home', 'It puts two planes side by side'], a: 'The steps tell what came next, in time' } },
+      { type: 'edit', story: 'A thunderstorm lasts an hour or two. A hurricane can last for days. Both bring wind and rain.',
+        t: 'A thunderstorm lasts an hour, so a hurricane lasts days. First, storms bring wind and rain.',
+        fix: [{ at: 'so', to: 'while', o: ['because', 'then'], why: 'The two storms are side by side. One does not cause the other.' },
+          { at: 'First,', to: 'Both', o: ['Then', 'Next'], why: 'This tells what the two storms share, not when.' }],
+        say: 'Fix the two signal words in Yoni\'s caption.', how: ['Read the article. How are the two storms shown?', 'Read each fix out loud. Does it fit?'],
+        why: { q: 'Why does "so" not fit the caption?', o: ['A thunderstorm does not make a hurricane last', 'So only goes with time order', 'The sentence needs a comma'], a: 'A thunderstorm does not make a hurricane last' } },
+      { type: 'organizer', shape: 'chain', join: 'so', title: 'Before the hurricane: why chairs come inside', story: 'In Tishrei, the ocean is still warm. The hurricane grows stronger. Its winds can throw chairs. Yoni\'s family brings the sukkah chairs inside.',
+        cards: ['The ocean is very warm.', 'The hurricane grows stronger.', 'Its winds can throw chairs.', 'Yoni\'s family brings the chairs inside.'],
+        extra: ['The plane flies home.', 'A thunderstorm lasts an hour.'],
+        tell: { 'The plane flies home.': 'That only comes later. It does not make anything happen here.', 'A thunderstorm lasts an hour.': 'That compares storms. It is not a cause in this chain.' },
+        say: 'Build the chain so each box makes the next happen.', how: ['Find the card that starts it all.', 'Then ask: so what happens next?'],
+        why: { q: 'Why is "The plane flies home" not in the chain?', o: ['It causes nothing here, and nothing here causes it', 'It happens last, so it goes last', 'Planes never fly in storms'], a: 'It causes nothing here, and nothing here causes it' } }],
+    done: 'Ask how two ideas *link*. Then map them in the shape that fits.' });
+
+  HOW('READ.COMP.L06.11', {
+    'Everest is about 29,000 feet tall; the trench is almost 36,000. The link?': 'Read both parts. Ask: did one make the other happen, come after it, or stand beside it?',
+    'They sank for almost five hours, stayed about twenty minutes, then rose. The link?': 'Find the signal words. What kind of link do they show?',
+    'Sunlight cannot reach the bottom. It is completely dark there. The link?': 'No signal word here. Try each link question on the two sentences.' });
+
+  /* ---------- READ.COMP.L06.12 Explain It with the Text: the old water tower (story) ---------- */
+  var SIGN = 'The sign: Pumps fill the tank at night. Few people use water then. Water flows downhill. From up high, it rushes to every sink.';
+  L('READ.COMP.L06.12', { style: 'story', band: 'E45', pic: '💧', today: 'Explain why with the text\'s own details',
+    why: 'A guess can sound right. The text\'s details prove it.',
+    hook: { kind: 'story', pic: '💧', t: 'Tzvi guesses the tank keeps the water cold.',
+      m: { type: 'photo', id: 'core-c45-p-tower', file: 'core-c45-p-tower.webp', w: 1100, h: 620, alt: 'A tall stone tower on a hill above brick rowhouses, cut away to show its water tank and pipe', cap: 'Bein hazmanim: the old water tower' },
+      q: 'Why keep a town\'s water way up high?', pay: 'Is that on the sign? Let\'s read the *sign*.' },
+    learn: [
+      { t: 'An *outside guess* is your own idea. Explain *from the text*.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Outside guess', 'From the text'], rows: ['Why is the cholent hot at lunch?'],
+          cards: ['Abba likes it hot.', 'It cooked on the blech all night.'] } },
+      { t: 'Can you point to it in the text? If not, it is a *guess*.', act: { type: 'findall', story: SIGN,
+          grid: ['Water flows downhill.', 'The tank keeps water cold.', 'Few people use water at night.', 'Birds cannot drink it up there.'],
+          find: ['The tank keeps water cold.', 'Birds cannot drink it up there.'], findSay: 'outside guess',
+          say: 'Tap every outside guess, not on the sign.', how: ['Point to each card on the sign.', 'No match on the sign? It is a guess.'] } }],
+    play: [
+      { type: 'write', what: 'answer', story: SIGN, q: 'Dod Shmuel asks how water gets to every sink.',
+        start: 'Water reaches every sink because',
+        keys: [{ w: ['high', 'tank', 'top', 'tower', 'up', 'hill'], neg: false, tip: 'Tell where the water starts, from the sign.' }, { w: ['downhill', 'down', 'rushes', 'rush', 'flows', 'flow'], neg: false, tip: 'Tell which way water moves, in the sign\'s words.' }],
+        traps: [{ w: ['cold', 'birds', 'clean'], tip: 'Is that on the sign? Use only the sign\'s details.' }, { w: ['not flow', 'not rush', 'not go', 'never flow', 'uphill', 'flows up', 'not high', 'not up'], tip: 'Look at the sign again. Which way does water flow?' }],
+        min: 4, max: 20, model: 'Water reaches every sink because the tank is up high, and water flows downhill.',
+        say: 'Finish the answer with two details from the sign.', how: ['Find the sign\'s sentences about water moving.', 'Tell where it starts and which way it flows.'],
+        why: { q: 'Why not write "because the pipes are big"?', o: ['The sign never says that', 'Big pipes are too heavy', 'It is too short to explain'], a: 'The sign never says that' } },
+      { type: 'label', photo: 'core-c45-p-tower', story: SIGN,
+        spots: [{ x: 73, y: 30, lx: 45, ly: 14, name: 'Water stored up high', tell: 'Pumps fill the tank at night.' },
+          { x: 73, y: 68, lx: 47, ly: 52, name: 'Water rushes down', tell: 'Water flows downhill.' },
+          { x: 16, y: 84, lx: 18, ly: 58, name: 'Water reaches every sink', tell: 'From up high, it rushes to every sink.' }],
+        extra: ['Keeps the water cold', 'A lookout for birds'],
+        say: 'Label the tower with the sign\'s words, not guesses.', how: ['Follow the water from the top down.', 'Is each label on the sign? Guesses stay off.'],
+        why: { q: 'Why does "Keeps the water cold" stay off?', o: ['The sign never says it', 'Water is never cold', 'It is too long for a label'], a: 'The sign never says it' } },
+      { type: 'storymap', story: SIGN, q: 'Why do pumps fill the tank at night?',
+        slots: ['Answer in my words', 'Proof: the sign\'s words', 'Guess to leave out'],
+        cards: ['They fill it when few people need water.', '"Few people use water then."', 'Night air keeps the water cool.'],
+        extra: ['"Water flows downhill."'],
+        say: 'Build the answer: your words, the sign\'s words, the guess.', how: ['Which card can you point to on the sign?', 'Your own words still tell the same reason.'],
+        why: { q: 'Why does "Water flows downhill" not prove this answer?', o: ['It explains the height, not the night', 'It is an outside guess', 'It has no quotation marks'], a: 'It explains the height, not the night' } }],
+    done: 'Use the text\'s *details*, not a *guess*. Then you can prove it.' });
+
+  HOW('READ.COMP.L06.12', {
+    'Which idea is an outside guess, NOT from the text?': 'Try to point to each idea in the text. Which one can you not find?',
+    'Why does a river not taste salty? Which answer uses the text?': 'Find the sentence about rivers. Which answer says what it says?',
+    'Why is the Dead Sea so salty? Which answer uses the text?': 'Find the part about the Dead Sea. Use its reason, not a guess.' });
+
+  /* ---------- READ.COMP.L06.13 Built Two Ways: three shofar texts for Elul (workshop) ---------- */
+  L('READ.COMP.L06.13', { style: 'workshop', band: 'E45', pic: '🐏', today: 'See how each text is built from its signal words',
+    why: 'Texts on one topic can be built different ways.',
+    hook: { kind: 'oddone', pic: '🐏', t: 'It is Elul. Nachum writes three shofar texts for shul.',
+      q: 'Which opening is built a different way?', o: ['First, soak the horn. Next, shape it.', 'One horn is short, while one is long.', 'Then drill a hole. Finally, polish it.'],
+      pay: 'Two go in *time order*. The odd one *compares*.' },
+    learn: [
+      { t: 'Same topic, different build. *Signal words* show the plan.',
+        m: { type: 'table', head: ['Built in', 'Signal words'], rows: [['Time order', 'first, next, finally'], ['Compare and contrast', 'both, while, unlike'], ['Cause and effect', 'so, because, as a result'], ['Problem and solution', 'the problem, to fix it']] } },
+      { t: 'Text B sets two horns side by side. Pick its *signal word*.', act: { type: 'cloze', story: 'Text B: A ram\'s horn is short. A Yemenite shofar is long.',
+          t: 'A ram\'s horn is short, ___ a Yemenite one is long.', o: ['while', 'so', 'finally'], a: 'while',
+          say: 'Pick the signal word that sets two things side by side.', how: ['Read the sentence with each word.', 'Which word fits a text that compares?'] } }],
+    play: [
+      { type: 'timeline', story: 'Text A: First, the maker soaks a ram\'s horn. Next, he heats it until it bends. Then he drills the mouthpiece. Finally, he polishes it.',
+        start: 'A raw horn', end: 'Ready to blow', cards: ['First', 'Next', 'Then', 'Finally'],
+        events: [['He soaks the horn.', 0, 'Which signal word starts Text A?'], ['He heats it until it bends.', 1, 'What comes after the soaking?'], ['He drills the mouthpiece.', 2, 'Find then in Text A.'], ['He polishes it.', 3, 'Which signal word ends Text A?']],
+        say: 'Put each step of Text A on its signal word.', how: ['Find first, next, then and finally in Text A.', 'Each step sits with the signal word before it.'],
+        why: { q: 'Why is Text A built in time order?', o: ['Its steps come one after another', 'Soaking makes the horn shine', 'It sets two horns side by side'], a: 'Its steps come one after another' } },
+      { type: 'storymap', story: 'Text B: A ram\'s horn is short and curved. A Yemenite shofar is long and twisty. Both are blown on Rosh Hashanah.',
+        slots: ['Text B: only the ram\'s horn', 'Text B: both', 'Text B: only the Yemenite'], cards: ['short and curved', 'blown on Rosh Hashanah', 'long and twisty'],
+        extra: ['soaked, then heated', 'drilled, then polished'],
+        say: 'Build Text B\'s chart: what differs, and what is the same.', how: ['Read Text B one sentence at a time.', 'Which sentence is about both shofars?'],
+        why: { q: 'Why is Text B built as compare and contrast?', o: ['It sets two shofars side by side', 'One shofar makes the other sound', 'It tells how a shofar is made, step by step'], a: 'It sets two shofars side by side' } },
+      { type: 'combine', story: 'Text C: He presses his lips to the shofar and blows hard. His lips buzz, and the horn sounds.', q: 'Join Text C\'s cause and effect.',
+        a: 'He presses his lips and blows.', b: 'His lips buzz and the horn sounds.', o: ['so', 'while', 'unlike'], j: 'so',
+        say: 'Join the cause and its effect.', how: ['Did the first part make the second happen?', 'Try each word aloud.'],
+        why: { q: 'Why is Text C built as cause and effect?', o: ['It tells what makes the shofar sound', 'It puts two horns side by side', 'It lists steps in time order'], a: 'It tells what makes the shofar sound' } }],
+    done: 'Find the *signal words*. They show how the text is built.' });
+
+  HOW('READ.COMP.L06.13', {
+    'How is Text A built?': 'Find the signal words in Text A. Which build do they belong to?',
+    'How is Text B built?': 'Read Text B. What do its signal words tell you about its plan?',
+    'Which words show how Text B is built?': 'Name Text B\'s build first. Which set of words goes with that build?' });
+
+  /* ---------- READ.COMP.L06.14 One Event, Many Accounts: the snow day (case) ---------- */
+  var SNOW2 = 'Account A, Dovi\'s diary: "I shoveled our steps. My hands froze. Snow closed the yeshiva." Account B, the newsletter: "Snow closed the yeshiva on Monday. Forty buses stayed in the garage."';
+  L('READ.COMP.L06.14', { style: 'case', band: 'E45', pic: '❄️', today: 'Compare a firsthand and a secondhand account',
+    why: 'Two people can tell one day in two ways.',
+    hook: { kind: 'story', pic: '❄️', t: 'A big snow day! Dovi writes about it. So does the yeshiva newsletter.',
+      m: { type: 'photo', id: 'core-c45-p-snow', file: 'core-c45-p-snow.webp', w: 1100, h: 620, alt: 'A quiet snowy street of rowhouses where a father shovels', cap: 'Monday morning on Dovi\'s street' },
+      q: 'Will they tell the same story?', pay: 'No. One writer was *there*. One only heard about it.' },
+    learn: [
+      { t: 'A *firsthand* account: he was there. *Secondhand*: he heard.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Account A: Dovi\'s diary', 'Account B: the newsletter'], rows: ['Who wrote it', 'Was he there?'],
+          cards: ['Dovi, age 11', 'the yeshiva office', 'yes, he shoveled', 'no, parents phoned in'] } },
+      { t: 'Ask: was the writer *there*?', act: { type: 'cloze', story: 'The newsletter writer stayed home. Parents phoned him the news.',
+          t: 'His account is ___', o: ['secondhand.', 'firsthand.', 'a diary.'], a: 'secondhand.',
+          say: 'Pick the kind of account.', how: ['Was he out in the snow?', 'Hearing the news is not being there.'] } }],
+    play: [
+      { type: 'edit', story: SNOW2, t: 'Account A is secondhand. It is mostly about buses.',
+        fix: [{ at: 'secondhand.', to: 'firsthand.', o: ['a newsletter.'], why: 'Dovi was there. He shoveled the steps himself.' },
+          { at: 'buses.', to: 'shoveling.', o: ['parents.'], why: 'Dovi tells about his own steps and his own hands.' }],
+        say: 'Fix the two mistakes in this note.', how: ['Read Account A. Who wrote it? Was he there?', 'What does Dovi mostly tell about?'],
+        why: { q: 'Why does Account B tell about everyone?', o: ['The office writes news for every family', 'The writer shoveled the steps', 'It is a diary'], a: 'The office writes news for every family' } },
+      { type: 'combine', story: SNOW2, q: 'Join the proof and what it shows about Account A.',
+        a: 'His account is firsthand.', b: 'Dovi was out shoveling in the snow.', o: ['because', 'so', 'but'], j: 'because',
+        say: 'Join the proof and the kind of account.', how: ['Which part is the proof?', 'Read each join aloud. Does it make sense?'],
+        why: { q: 'Why is "My hands froze" good proof?', o: ['Only someone outside could feel it', 'It tells the date', 'It is in both accounts'], a: 'Only someone outside could feel it' } },
+      { type: 'storymap', story: SNOW2, q: 'Where does each fact appear?', slots: ['Only in Account A', 'In both accounts', 'Only in Account B'],
+        cards: ['His hands froze on the shovel.', 'Snow closed the yeshiva.', 'Forty buses stayed in the garage.'], extra: ['The buses got stuck on the hill.'],
+        say: 'Put each fact where it appears.', how: ['Look for each fact in both accounts.', 'One card is in neither account.'] }],
+    done: '*Firsthand*: he was there. *Secondhand*: he heard. Compare what each tells.' });
+
+  HOW('READ.COMP.L06.14', {
+    'Is Account A a firsthand or a secondhand account?': 'Ask: was the writer there himself? Look for "I" and what he saw.',
+    'The fire stopping at the Jones Falls: where does this fact appear?': 'Look for the fact in Account A. Then look in Account B.',
+    'What does Account B mostly focus on?': 'Read Account B. Is it about one family, the firefighters, or everyone?' });
+
+  /* ---------- READ.COMP.L06.15 Why Accounts Differ: a letter home vs a faraway newspaper (teachback) ---------- */
+  L('READ.COMP.L06.15', { style: 'teachback', band: 'E45', pic: '✉️', today: 'Explain why two accounts of one event differ',
+    why: 'Where he stood and why he wrote change the account.',
+    hook: { kind: 'wouldyou', pic: '📰', t: 'Yossel writes to Bubby after a fire. A faraway paper writes too.',
+      m: { type: 'photo', id: 'core-c45-b4-ch3-microfilm', file: 'core-c45-b4-ch3-microfilm.webp', w: 1100, h: 825, alt: 'Boys read an old newspaper on a microfilm screen', cap: 'An old newspaper from 1904' },
+      q: 'Which would sound calmer?', o: ['Yossel\'s letter to Bubby', 'The faraway newspaper'],
+      pay: 'The letter. Yossel wants Bubby *not to worry*.' },
+    learn: [
+      { t: 'How *close* was the writer? It changes what he can tell.', m: { type: 'organizer', shape: 'chain', join: 'farther', slots: ['Saw it up close', 'Saw it from far away', 'Only heard about it'],
+          cards: ['Yossel, at the sukkah fire', 'A man on a far hill', 'A cousin in another city'] } },
+      { t: 'Ask *why* he wrote. That is his *purpose*.', act: { type: 'cloze', story: 'Yossel writes to his Bubby: "Don\'t worry. We are all fine."',
+          t: 'He wrote to ___', o: ['comfort Bubby.', 'tell the news.', 'share a scary story.'], a: 'comfort Bubby.',
+          say: 'Pick why Yossel wrote.', how: ['Who is the letter to?', 'What does he want her to feel?'] } }],
+    play: [
+      { type: 'label', pic: 'letter', story: 'Yossel saw a sukkah catch fire next door. Then he wrote to Bubby.',
+        words: { date: 'Sukkos', greeting: 'Dear Bubby,', body: 'The fire next door is out. Our sukkah is fine. Do not worry.', closing: 'Love,', name: 'Yossel' },
+        spots: [{ at: 'greeting', name: 'Who he writes to' }, { at: 'body', name: 'Calm words to comfort' }, { at: 'name', name: 'The one who saw it' }], extra: ['A news headline'],
+        say: 'Label the parts that show why Yossel wrote.', how: ['Read the letter top to bottom.', 'Which part shows his purpose?'],
+        why: { q: 'Why does Yossel sound so calm?', o: ['He wants Bubby not to worry', 'He did not see the fire', 'The fire was small'], a: 'He wants Bubby not to worry' } },
+      { type: 'storymap', story: 'Three people tell about one fire on Main Street. The baker stood at his door. A boy watched from a far roof. A reporter in another city got the news by phone.',
+        q: 'How close was each writer?', slots: ['Saw it up close', 'Saw it from far away', 'Only heard about it'],
+        cards: ['The baker at his door', 'The boy on a far roof', 'The reporter in another city'], extra: ['A man who sang in shul'],
+        say: 'Put each writer on the ladder.', how: ['Find where each one was.', 'Could he see it from where he was?'],
+        why: { q: 'Who can tell the most details?', o: ['The baker at his door', 'The boy on the far roof', 'The reporter in another city'], a: 'The baker at his door' } },
+      { type: 'write', story: 'A reporter in another city got the news by phone. His newspaper went to thousands of homes.', q: 'Why does his report sound different from Yossel\'s letter?', what: 'answer', sentence: true,
+        keys: [{ w: ['far', 'away', 'heard', 'phoned', 'another city', 'not there'], tip: 'Where was he? Tell it.' }, { w: ['news', 'readers', 'report', 'tell everyone', 'newspaper', 'thousands', 'homes'], tip: 'Why did he write? Tell his purpose.' }],
+        min: 6, max: 25, model: 'He only heard about it from far away, and he wrote news for many readers.',
+        say: 'Write two reasons his account is different.', how: ['Tell where he was.', 'Tell why he wrote.'] }],
+    done: 'Ask *how close* he was, and *why* he wrote.' });
+
+  HOW('READ.COMP.L06.15', {
+    'How close was Hershel to the fire?': 'Find where Hershel was. Did he see it, from near or far, or only hear?',
+    'How does the writer of Account B know about the fire?': 'Look for clues: was he there, or did someone tell him?',
+    'Why did Hershel write his letter?': 'Who is the letter to? What does he want them to feel?' });
+
+  /* ---------- READ.COMP.L06.16 Skim and Scan: a library book for the science fair (levels) ---------- */
+  var MOTOR = 'The Electric Motor. HOW A MOTOR SPINS: A magnet pushes a wire. THE FIRST MOTORS: In 1821, a wire spun. In 1838, a motor ran a boat. MOTORS AT WORK: In 1888, motors ran trolleys.';
+  L('READ.COMP.L06.16', { style: 'levels', band: 'E45', pic: '🔋', today: 'Skim the headings and scan for one fact',
+    why: 'You do not read every word to find one fact.',
+    hook: { kind: 'challenge', pic: '🔋', t: 'In the shul library, Moshe finds a motor book.',
+      m: { type: 'photo', id: 'bulb-wired-to-battery', file: 'bulb-wired-to-battery.webp', w: 1100, h: 822, alt: 'Drawing of a light bulb joined by two wires to a battery', cap: 'Moshe builds a circuit for the science fair' },
+      q: 'Can you find it in one minute?', pay: 'Yes! *Skim* the headings. *Scan* for the key word.' },
+    learn: [
+      { t: '*Skim*: read the headings fast. *Scan*: hunt for one word.', m: { type: 'tiles', w: ['Skim: the headings', 'Scan: one word or number'], hi: [1] } },
+      { t: 'To find *when*, scan for a year.', act: { type: 'findall', story: MOTOR,
+          grid: ['1821', 'magnet', 'HOW A MOTOR SPINS', '1838', 'trolleys', '1888'], find: ['1821', '1838', '1888'], findSay: 'year',
+          say: 'Tap every year on the page.', how: ['A year is a number like 1900.', 'Skip the words. Hunt numbers.'] } }],
+    play: [
+      { type: 'timeline', story: MOTOR, start: 'Earliest', end: 'Latest', cards: ['First year', 'Next year', 'Last year'],
+        events: [['A motor runs a boat.', 1, 'Scan for the year next to boat.'], ['Motors run trolleys.', 2, 'Scan for trolleys.'], ['A wire spins near a magnet.', 0, 'Scan for the smallest year.']],
+        say: 'Find each year. Put the events in order.', how: ['Find the key word, then the year beside it.', 'Smaller years came first.'],
+        why: { q: 'Why scan instead of reading every word?', o: ['You need only one fact, a year', 'Scanning reads every word', 'Headings have no facts'], a: 'You need only one fact, a year' } },
+      { type: 'storymap', story: MOTOR, q: 'Skim the headings. Which one answers each question?', slots: ['HOW A MOTOR SPINS', 'THE FIRST MOTORS', 'MOTORS AT WORK'],
+        cards: ['Why does the wire turn?', 'When did a wire first spin?', 'What jobs did motors do?'], extra: ['What is inside a battery?'],
+        say: 'Put each question under its heading.', how: ['Read only the headings first.', 'One question is not in this book.'],
+        why: { q: 'Why does "What is inside a battery?" fit no heading?', o: ['No heading is about batteries', 'It belongs under THE FIRST MOTORS', 'Headings never answer questions'], a: 'No heading is about batteries' } },
+      { type: 'write', story: MOTOR + ' Moshe asks: "What year does the book give for trolleys?"', q: 'What will you scan for, and what is the answer?', what: 'answer', sentence: false,
+        keys: [{ w: ['year', 'date', 'number', 'trolley', 'trolleys'], tip: 'What kind of word do you scan for?' }, { w: ['1888'], tip: 'Scan MOTORS AT WORK for the year.' }],
+        min: 3, max: 15, model: 'Scan for a year near trolleys: 1888.',
+        say: 'Write the key word, then the answer.', how: ['When asks for a year.', 'Find trolleys, then read the year beside it.'] }],
+    done: '*Skim* the headings. *Scan* for the one fact you need.' });
+
+  HOW('READ.COMP.L06.16', {
+    'To find WHEN the first battery was built, scan for...': 'When asks for a time. What kind of word shows a time?',
+    '"What did Volta stack to build his battery?" Under which heading is the answer?': 'Find the key word in the question. Which heading is about making the battery?',
+    '"What does a charger do?" Under which heading is the answer?': 'What problem does a charger fix? Find that heading.' });
+
+  /* ---------- READ.COMP.L06.17 Which Source?: Avrumi's Purim project (build) ---------- */
+  L('READ.COMP.L06.17', { style: 'build', band: 'E45', pic: '📜', today: 'Pick the right source for each question',
+    why: 'Each kind of source answers its own kind of question.',
+    hook: { kind: 'predict', pic: '📜', t: 'Avrumi\'s Purim project has four questions. The shelf has four sources.',
+      m: { type: 'photo', id: 'megillas-esther-scroll', file: 'megillas-esther-scroll.webp', w: 883, h: 459, alt: 'A Megillas Esther scroll rolled open on a wooden handle', cap: 'Avrumi\'s Purim project' },
+      q: 'Which book helps him build his own grogger?', o: ['A dictionary', 'A how-to guide', 'A history book'],
+      pay: 'A *how-to guide*. It gives the steps.' },
+    learn: [
+      { t: 'Each *source* answers a different kind of question.', m: { type: 'tiles', w: ['Dictionary: what a word means', 'How-to guide: the steps', 'History book: long ago', 'Table: exact numbers'], hi: [0] } },
+      { t: 'A *dictionary* tells what a word means.', act: { type: 'cloze', story: 'Avrumi asks: "What does the word grogger mean?"',
+          t: 'He should open the ___', o: ['dictionary.', 'history book.', 'how-to guide.'], a: 'dictionary.',
+          say: 'Pick the best source.', how: ['Is he asking for a meaning, steps, or the past?', 'Match the question to the book.'] } }],
+    play: [
+      { type: 'edit', story: 'Avrumi wrote a plan for two questions. He picked the wrong book for each one.',
+        t: 'For the hamantaschen steps, I will read a dictionary. For what megillah means, I will read a table.',
+        fix: [{ at: 'dictionary.', to: 'how-to guide.', o: ['history book.'], why: 'Steps come from a how-to guide.' },
+          { at: 'table.', to: 'dictionary.', o: ['how-to guide.'], why: 'The meaning of a word is in a dictionary.' }],
+        say: 'Fix the two wrong sources in Avrumi\'s plan.', how: ['Ask what each question needs.', 'A meaning, steps, the past, or numbers?'],
+        why: { q: 'Why is a table wrong for "megillah"?', o: ['A table gives numbers, not meanings', 'A table is too short', 'A table is only for Purim'], a: 'A table gives numbers, not meanings' } },
+      { type: 'organizer', shape: 'compare', story: 'Three more questions for the project. Each one needs a different source on the shelf.',
+        cols: ['History book', 'How-to guide', 'Table of numbers'], rows: ['Avrumi asks'],
+        cards: ['When did Jews first read the Megillah?', 'How do I fold a Purim mask?', 'How many minutes is each play?'], extra: ['What did Avrumi eat today?'],
+        tell: { 'What did Avrumi eat today?': 'No book on the shelf knows that.' },
+        say: 'Put each question under its best source.', how: ['Long ago, steps, or exact numbers?', 'One question fits no book.'],
+        why: { q: 'Why does the minutes question go under the table?', o: ['It asks for an exact number', 'It is about long ago', 'It asks for steps'], a: 'It asks for an exact number' } },
+      { type: 'combine', story: 'Avrumi asks: "How did Purim plays begin?" He picks a source from the shelf.', q: 'Join his question and his source.',
+        a: 'Avrumi wants to know how Purim plays began.', b: 'He opens the history book.', o: ['so', 'but', 'although'], j: 'so',
+        say: 'Join the question and the source.', how: ['Does the question lead to the book?', 'Try each word aloud.'],
+        why: { q: 'It starts with "how." Why not the how-to guide?', o: ['"Begin" asks about long ago', 'How-to guides have no steps', 'Plays have no history'], a: '"Begin" asks about long ago' } }],
+    done: 'Ask what the question needs. Then pick the *source* that has it.' });
+
+  HOW('READ.COMP.L06.17', {
+    'Which source tells exactly when the bedroom lamp goes off?': 'Exactly when asks for a number. Which source gives exact numbers?',
+    'Which source tells how families began to use timers for Shabbos?': 'Began asks about the past. Which source tells about long ago?',
+    'Which source tells what a "dial" is?': 'What a word is asks for its meaning. Which source gives meanings?' });
+
+  /* ---------- READ.COMP.L06.18 Read the Table: the Shabbos lamps (discover) ---------- */
+  var LAMPS = 'Our Shabbos timer turns each lamp off by itself. The table shows when each lamp goes off.';
+  var LAMPT = { type: 'table', head: ['Lamp', 'Off at'], rows: [['Kitchen', '10'], ['Bedroom', '8'], ['Living room', '12'], ['Hall', '6']] };
+  L('READ.COMP.L06.18', { style: 'discover', band: 'E45', pic: '💡', today: 'Read a table and compare its rows',
+    why: 'A table puts many facts in rows, so you can compare them.',
+    hook: { kind: 'fact', pic: '💡', t: 'Before Shabbos, Abba sets a timer for each lamp.',
+      m: { type: 'photo', id: 'cream-light-switch-on-wall', file: 'cream-light-switch-on-wall.webp', w: 1024, h: 819, alt: 'A plain cream light switch on a wall', cap: 'Erev Shabbos at Chaim\'s house' },
+      q: 'How can Chaim know which lamp goes off first?', pay: 'Read the *table*. Compare every *row*.' },
+    learn: [
+      { t: 'A *table* has *rows* and *columns*.', m: { type: 'table', head: ['Lamp', 'Off at'], rows: [['Kitchen', '10'], ['Bedroom', '8'], ['Living room', '12'], ['Hall', '6']], hi: [[1, 1]] } },
+      { t: 'Some answers are in the *table*. Some are in the words.', act: { type: 'evidence', q: 'When does the bedroom lamp go off? Where is the answer?', story: LAMPS, m: LAMPT,
+          p: ['In the table', 'In the words', 'Not in the article'], a: 0, look: 'where the exact time is',
+          say: 'Tap where the answer is.', how: ['Exact times sit in the table.', 'Find the bedroom row.'] } }],
+    play: [
+      { type: 'graph', kind: 'bar', title: 'When each lamp goes off', label: 'Off at (o\'clock)', story: LAMPS,
+        cats: ['Kitchen', 'Bedroom', 'Living room', 'Hall'], data: [10, 8, 12, 6], scale: 2, max: 12, source: 'table',
+        say: 'Build a bar for each lamp from the table.', how: ['Read one row at a time.', 'Make each bar reach that lamp\'s time.'],
+        why: { q: 'Which lamp goes off first?', o: ['The hall lamp', 'The kitchen lamp', 'The bedroom lamp'], a: 'The hall lamp' } },
+      { type: 'timeline', story: LAMPS, m: LAMPT, start: 'First off', end: 'Last off', cards: ['First', 'Second', 'Third', 'Last'],
+        events: [['The hall lamp goes off.', 0, 'Find the smallest number.'], ['The kitchen lamp goes off.', 2, 'Is it before or after 8?'], ['The living room lamp goes off.', 3, 'Find the biggest number.'], ['The bedroom lamp goes off.', 1, 'Is it before or after 10?']],
+        say: 'Put the lamps in the order they go off.', how: ['Compare every row, not just two.', 'Smaller numbers come first.'],
+        why: { q: 'How do you find the first lamp off?', o: ['Compare every row', 'Read one row', 'Compare two rows'], a: 'Compare every row' } },
+      { type: 'evidence', q: 'Chaim asks: what does the timer do? Where is the answer?', story: LAMPS, m: LAMPT,
+        p: ['In the table', 'In the words', 'Not in the article'], a: 1, look: 'what the timer does',
+        say: 'Tap where the answer is.', how: ['A job is not a number.', 'Read the words above the table.'],
+        why: { q: 'Is "why the timer clicks" in this article?', o: ['No, not in the article', 'Yes, in the table', 'Yes, in the words'], a: 'No, not in the article' } }],
+    done: 'Read the *table* row by row. Compare every *row* to find first and last.' });
+
+  HOW('READ.COMP.L06.18', {
+    'What do the little pins on the dial do? Where is the answer?': 'Is it a number, or how something works? Look in both places.',
+    'When does the living room lamp go off? Where is the answer?': 'An exact time is a number. Where do numbers sit?',
+    'Which light goes off first? How do you find out?': 'First means earliest of all. How many rows must you check?' });
+
 })(window.ONE_BITE, window.TL_DO);
 </script>

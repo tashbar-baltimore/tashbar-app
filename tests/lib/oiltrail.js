@@ -46,9 +46,19 @@ module.exports = async function oiltrail(pg) {
       const ta = document.createElement('textarea'); ta.style.cssText = 'position:fixed;left:10px;top:60px'; document.body.appendChild(ta);
       const o2 = e2.olives(); PT(ta, 'pointerdown', 15, 65, 64); await sleep(30); PT(ta, 'pointerup', 15, 65, 64); await sleep(30);
       if (e2.olives() !== o2) f('a tap in a writing box must never drop an olive'); btn.remove(); ta.remove(); }
+    /* THE FINGER EFFECTS SWITCH (2026-11-30, My profile > My settings): off = no oil, no jelly, no streak, no tap splash; on again = back */
+    if (typeof window.tlFxOff !== 'function') f('window.tlFxOff (HomePlus.html, the finger effects switch) is missing');
+    else if (A.st) { const keepFx = A.st.fx; A.st.fx = 'off'; TL_OIL.sync(); await sleep(30);
+      if (!tlFxOff()) f('the switch: tlFxOff() must be true when his record says fx off');
+      if (tlOilOn() || TL_OIL.engine()) f('the switch: with finger effects off the olive oil must stop');
+      if (typeof window.tlJellyOn === 'function' && tlJellyOn()) f('the switch: with finger effects off the jelly donut must stop');
+      if (typeof bladeOn === 'function' && bladeOn()) f('the switch: with finger effects off the glowing streak must stop');
+      fx = 0; P('pointerdown', 30, 700); await sleep(40); P('pointerup', 31, 700); await sleep(60); if (fx) f('the switch: with finger effects off a tap must fire no splash');
+      if (keepFx === undefined) delete A.st.fx; else A.st.fx = keepFx; TL_OIL.sync(); await sleep(30);
+      if (keepFx !== 'off' && !TL_OIL.engine()) f('the switch: turned back on, the olive oil must come back'); }
     mo.disconnect();
     window.TL_OIL_DAY = undefined; TL_OIL.sync();
-    if (!fails.length) oks.push('olive oil (Chanukah): the default trail 23 Nov 2026 to 3 Tevet 5787, off before and after; the free streak and tap splash step aside, a bought trail wins; clicks pass through; drawing canvases are kept clear; a swipe fires no tap effect and no olive, a real tap does (buttons too, never in a writing box)');
+    if (!fails.length) oks.push('olive oil (Chanukah), with the finger effects switch: the default trail 23 Nov 2026 to 3 Tevet 5787, off before and after; the free streak and tap splash step aside, a bought trail wins; clicks pass through; drawing canvases are kept clear; a swipe fires no tap effect and no olive, a real tap does (buttons too, never in a writing box)');
     return { fails, oks };
   });
 };

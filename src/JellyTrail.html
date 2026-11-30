@@ -948,7 +948,7 @@ const ID = 'hol-jelly';
 function signedIn() { try { return typeof A !== 'undefined' && A && A.st && A.view !== 'signin'; } catch (e) { return false; } }
 function wear() { try { return (A.st && A.st.store && A.st.store.wear) || {}; } catch (e) { return {}; } }
 /* on while he wears it as his trail; a tap blast he wears separately wins the tap (the store's matching-sets rule) */
-window.tlJellyOn = function () { return window.TL_JELLY_OFF !== true && signedIn() && wear().trail === ID; };
+window.tlJellyOn = function () { return window.TL_JELLY_OFF !== true && !(typeof window.tlFxOff === 'function' && window.tlFxOff()) && signedIn() && wear().trail === ID; };
 window.tlJellyTapOn = function () { return window.tlJellyOn() && !wear().tap; };
 
 /* LIGHT BENDING (the olive oil's way, OilTrail.html): on every page of the boy's home (#gm) a half-size snapshot of the screen is taken
