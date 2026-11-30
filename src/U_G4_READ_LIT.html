@@ -340,7 +340,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write the real cause, after because.', how: ['Find the line that starts with So.', 'The lines just before it tell why.'],
         why: { q: 'Why is yours a real cause?', o: ['It made him turn back', 'It happened first that day', 'It is about Tzvi Hirsch'], a: 'It made him turn back' } },
       { type: 'edit', story: 'Tzvi Hirsch counted blue marks. A cloud grew tall, flat on top. Avrumi knew: a storm. So Reb Akiva turned back.',
-        t: 'Tzvi Hirsch counted, so a cloud grew. Its top spread flat, then rain moved closer. Avrumi saw it, but he feared a storm. Reb Akiva turned back, later rain came.',
+        t: 'Tzvi Hirsch counted, so a cloud grew. Its top spread flat, then rain came. Avrumi saw it, but he feared a storm. Reb Akiva turned back, later he saw it.',
         fix: [{ at: 'so', to: 'while', o: ['because', 'since'], why: 'Counting did not make the cloud. They only happened together.', hint: 'Can counting marks make a cloud grow?' },
           { at: 'but', to: 'so', o: ['until', 'or'], why: 'Seeing the flat top made him fear a storm.', hint: 'Did seeing the flat top cause his fear?' },
           { at: 'later', to: 'since', o: ['then', 'until'], why: 'Since gives the reason he turned back.', hint: 'Which word tells why he turned back?' }],
@@ -483,27 +483,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { who: { q: '"What color was his long, heavy, wet raincoat?" Is it *thick*?', o: [['Amram', 'Yes, it is a long question.'], ['Elazar', 'No, one fact answers it.']], a: 1,
         why: 'Long is not *thick*. One fact makes it thin.' } } ],
     play: [
-      { type: 'timeline', story: CH5.join(' '), start: 'Night falls', end: 'Morning comes', cards: ['Start', 'Middle', 'End'],
-        events: [['What was dead?', 0, 'Find the flashlight. Which part is it in?'], ['How did the forest look?', 0, 'Find black. Which part is it in?'],
-          ['Who said, "It is my fault"?', 1, 'Find those words. Which part are they in?'], ['What did they say together?', 2, 'Find Shema. Which part is it in?'], ['How many times did a light blink?', 2, 'Find the light. Which part is it in?']],
-        say: 'Put each question where its answer sits.',
-        how: ['Read the question. Find the one line that answers it.', 'Put the question on that part of the chapter.'],
-        why: { q: 'Why does each question fit one place?', o: ['Each is thin: one line answers it', 'Each one starts with what', 'Each is about Shema'], a: 'Each is thin: one line answers it' } },
-      { type: 'write', story: CH5.join(' '), q: 'Ask your own thick question. It needs clues from two places.', what: 'thick question', sentence: false,
-        keys: [{ w: ['why', 'how did', 'how could', 'how can', 'how might', 'how come', 'what made', 'what makes', 'what if', 'what would'], tip: 'Start with why, how did, or what if, so he must think.' },
-          { w: ['Tzvi', 'Hirsch', 'Avrumi', 'Abba', 'Shema', 'light', 'flashlight', 'fault', 'mistake', 'mistakes', 'letter', 'scared', 'afraid', 'night', 'dark', 'black', 'better', 'blame', 'blamed', 'boys', 'ledge', 'forest', 'worked', 'calm', 'brave'], tip: 'Ask about the boys or their night.', neg: false }],
-        traps: [{ w: ['how many', 'how much', 'how old', 'what color', 'what colour', 'how long', 'what time', 'how does abba fix', 'how did abba fix', 'how do you fix', 'how does he fix', 'how did the boys feel', 'how did they feel', 'how did tzvi hirsch feel', 'how did he feel'], tip: 'One line answers that. Ask something you must think about.' },
-          { w: ['pizza', 'eat', 'ate', 'swim', 'school', 'bus', 'sky blue', 'did they blink', 'do they blink', 'they blinked', 'did he blink', 'birthday', 'game'], tip: 'Is that in the story? Ask about what really happened.' }],
-        min: 4, max: 16, model: 'Why did Tzvi Hirsch say it was his fault?',
-        say: 'Write a thick question about the night.',
-        how: ['Pick something the chapter does not say right out.', 'Check: could one finger point to the answer? Then try again.'],
-        why: { q: 'Why is yours a thick question?', o: ['Its answer needs clues from more than one place', 'One word answers it', 'Its answer is in one line'], a: 'Its answer needs clues from more than one place' } },
+      { type: 'edit', story: CH5.join(' '), q: 'Tzvi Hirsch sorted his questions about Chapter 5. Two labels are wrong.',
+        t: 'What was dead? Thick. Why did Avrumi tell his story? Thin. Who said "my fault"? Thin.',
+        fix: [{ at: 'Thick.', to: 'Thin.', o: ['Long.'], why: 'One line says the flashlight was dead. One finger can point to it.', hint: 'Can one finger point to the answer?' },
+          { at: 'Thin.', n: 0, to: 'Thick.', o: ['Short.'], why: 'No line says why. You join clues to answer it.', hint: 'Does any one line say why Avrumi told it?' }],
+        say: 'Tap each wrong label. Pick the right one.',
+        how: ['Read each question.', 'Look in the chapter: does one line answer it?', 'One line: thin. Clues from more places: thick.'],
+        why: { q: 'Why is "Who said my fault?" thin?', o: ['One line names who said it', 'It is a short question', 'It starts with who'], a: 'One line names who said it' } },
       { type: 'organizer', shape: 'web', story: CH5.join(' '), center: 'Why did Avrumi tell about his Abba?', hub: 'Thick question', slots: ['Clue', 'Clue', 'Clue'],
         cards: ['Tzvi Hirsch was scared.', 'He blamed himself.', 'Abba fixes mistakes slowly.'], extra: ['A light blinked.', 'They said Shema.'],
         say: 'Build the web with the clues that answer it.',
         how: ['Read the question in the middle.', 'Keep a clue only if it helps answer why.', 'For example, "Why was Dov late?" The bus broke. He walked.'],
-        why: { q: 'Why does this answer need clues from many lines?', o: ['No one line says the answer', 'Every line has a clue', 'Thick answers are always long'], a: 'No one line says the answer' } } ],
-    done: 'Thin questions check facts. *Thick* questions dig into why.' });
+        why: { q: 'Why does this answer need clues from many lines?', o: ['No one line says the answer', 'Every line has a clue', 'Thick answers are always long'], a: 'No one line says the answer' } },
+      { type: 'write', story: CH5.join(' '), q: 'Ask your own thick question. It needs clues from two places.', what: 'thick question', sentence: false,
+        keys: [{ w: ['why', 'how did', 'how could', 'how can', 'how might', 'how come', 'what made', 'what makes', 'what if', 'what would', 'was it', 'what did', 'teach', 'learn', 'do you think', 'really'], tip: 'Ask something no single line answers. You need clues to answer it.' },
+          { w: ['Tzvi', 'Hirsch', 'Avrumi', 'Abba', 'Shema', 'light', 'flashlight', 'fault', 'mistake', 'mistakes', 'letter', 'scared', 'afraid', 'night', 'dark', 'black', 'better', 'blame', 'blamed', 'boys', 'ledge', 'forest', 'worked', 'calm', 'brave'], tip: 'Ask about the boys or their night.', neg: false }],
+        traps: [{ w: ['how many', 'how much', 'how old', 'what color', 'what colour', 'how long', 'what time', 'what did they say', 'what was dead', 'what blinked', 'who said'], tip: 'One line answers that. Ask something you must think about.' },
+          { w: ['pizza', 'eat', 'ate', 'swim', 'school', 'bus', 'sky blue', 'forest dark', 'dark at night', 'why is the', 'did they blink', 'do they blink', 'they blinked', 'did he blink', 'birthday', 'game'], tip: 'Is that in this story? Ask about what happened to the boys.' }],
+        min: 4, max: 16, model: 'Why did Tzvi Hirsch say it was his fault?',
+        say: 'Write a thick question about the night.',
+        how: ['Pick something the chapter does not say right out.', 'Check: could one finger point to the answer? Then try again.'],
+        why: { q: 'Why is yours a thick question?', o: ['Its answer needs clues from more than one place', 'One word answers it', 'Its answer is in one line'], a: 'Its answer needs clues from more than one place' } } ],
+    done: 'One line answers a *thin* question. A *thick* one needs clues from many lines.' });
 
   /* "How to do it" for the fixed check questions (src/CoreDataC455.html): the way, never the answer. */
   HOW('READ.LIT.L05.03', {
@@ -539,9 +540,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('READ.LIT.L05.30', {
     'In the notebook, the fog thinning is the ___ of the sun warming the air.': 'Find the sun warming and the fog thinning.\nWhich one made the other happen?\nLike this: the oven got hot, so the cookies baked. Which came because of the other?',
     'A boy says: "The canoe trip starting made the wind blow stronger." Sort his idea.': 'Say it with because: wind grew because the trip started.\nCan a canoe trip change the wind?',
-    'Which word in the 1:30 entry signals the reason the canoes came back?': 'Read only the 1:30 entry.\nThen and now tell when. Find the word that tells why.' });
+    'Which word in the 1:30 entry signals the reason the canoes came back?': 'Read only the 1:30 entry.\nFind the word that gives a reason.\nLike this: "We stayed in because it rained." Which word gives the reason?' });
   HOW('READ.LIT.L05.31', {
-    'The crack made the boys find a new barrel. In this chain, the crack is the...': 'Which made the other happen: crack or new barrel?\nA nail hit the tire, so Abba fixed it. The nail is the cause.',
+    'The crack made the boys find a new barrel. In this chain, the crack is the...': 'Which made the other happen: crack or new barrel?\nLike this: a nail hit the tire, so Abba fixed it. Which came first and made the other?',
     'In the raft story, when did Bunk Gimmel paddle in the swim race: first, last or in between?': 'Find the swim race in the article.\nRead the time word in front of it.\nFor example, "First, we washed" means washing came first.',
     'If no barrel had been cracked, would "the boys found a new barrel" still happen?': 'Find why the boys needed a new barrel.\nNow picture the raft with no crack at all.' });
   HOW('READ.LIT.L05.32', {
@@ -550,12 +551,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'By the card, why does the lifeguard wait 30 minutes after the last thunder?': 'Find Step 4.\nThe sentence after "30 minutes" gives the reason.\nWait to swim after eating, or you may feel sick.' });
   HOW('READ.LIT.L05.33', {
     'At 9:00, Dovid sees dark clouds piling up and predicts the race will be called off. The dark clouds are...': 'Did Dovid see the clouds, or only hope for them?\nA hot oven points to cake soon. What is it called?',
-    'Read on to 12:00. The sky turned blue. What would you tell Dovid?': 'Read the 12:00 entry. It is a new clue.\nDoes it still fit "the race will be called off"?\nYou guess rain, then the sky darkens. Keep that guess.',
+    'Read on to 12:00. The sky turned blue. What would you tell Dovid?': 'Read the 12:00 entry. It is a new clue.\nDoes it still fit "the race will be called off"?\nLike this: you guess rain, then the sun comes out. Does your guess still fit?',
     'At 2:00, the race starts on time. For Dovid\'s prediction, this is the part where you...': 'First you predict. Then you read on.\nAt 2:00, Dovid finds out what really happens.' });
   HOW('READ.LIT.L05.34', {
-    '"What does the owl eat?" This question is a...': 'Look for the owl\'s food in the article.\nCan one finger point to the answer?\n"What did Chaim pack?" A flashlight, in one line: thin.',
+    '"What does the owl eat?" This question is a...': 'Look for the owl\'s food in the article.\nCan one finger point to the answer?\nLike this: "What did Chaim pack?" Is it in one line?',
     '"Why might the owl stay near the dining hall?" This question is a...': 'Look for one line that answers it.\nNo such line? Then you join two parts.\n"Why is the grass wet?" Rain fell, and rain wets grass.',
-    '"What has Rabbi Weiss asked campers to do?" This question is a...': 'Find Rabbi Weiss in the article.\nIs his ask written in one place?\n"Who forgot a pillow?" Yossi, right there: thin.' });
+    '"What has Rabbi Weiss asked campers to do?" This question is a...': 'Find Rabbi Weiss in the article.\nIs his ask written in one place?\nLike this: "Who forgot a pillow?" Can you point to one line?' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
