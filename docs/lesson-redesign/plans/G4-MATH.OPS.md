@@ -1,0 +1,126 @@
+# G4-MATH.OPS: Grade 4 operations (MATH.OPS.L05.02, .04, .05), Round 2 unit plan
+
+**What the HoS asked for, in his words:** "Easy and fun for kids, based on real methods that actually teach ... Boys learning and producing: building, explaining, solving. Constant variety."
+**The one-line check for this unit:** a Grade 4 boy SHARES money place by place and TRADES what cannot be shared, then WRITES the same sharing as long division; BUILDS bars that are "times as many" and FIXES a note that added instead; and DECIDES what a leftover means on a real trip (round up, drop it, use it), WRITING it in his own words.
+
+## Read this first
+- **Order and set:** the unit's lessons with lesson data are .02, .04, .05 (MATH.OPS.L05.01 "multiply multi-digit numbers" has no One Bite lesson; it is not on this row). The gate checks these three as one set, in that order.
+- **File (master prompt 4.2):** all three live in `src/U_G4_MATH_OPS.html`. It loads after `src/OneBiteDataMath*.html` and replaces the Round 1 versions there (left untouched). None of the three is on `tests/quality-baseline.json`.
+- **Standards (CCSS Grade 4):** 4.NBT.6 (whole-number quotients and remainders, up to 4-digit by 1-digit, using place value; illustrate and explain), 4.OA.1 and 4.OA.2 (multiplicative comparison: "times as many"; tell it apart from additive comparison), 4.OA.3 (multistep word problems; interpret remainders).
+- **Check questions (Show me): I read every branch and dumped 30 rounds of each in the app.**
+  - .02: one generator, `n ÷ d = ?  (type like 23 R4)`, d 3-9, quotient 21-149, remainder 0 to d-1 (so dividends to 1349: 3- and 4-digit; zeros in the quotient happen, e.g. 80 R2, 109 R1). The typed answer is upper-cased and spaces removed, so 23 R4, 23r4 and 23 R 4 all pass; R0 may be left off. Fair.
+  - .04: five forms: (a) "Which equation means '27 is 3 times as many as 9'?" (27 = 3 × 9 / 27 = 3 + 9 / 3 = 27 × 9); (b) "30 is how many times as many as 5?"; (c) "X has 8 stickers. Y has 9 times as many. How many?"; (d) "X has 12 marbles. Y has 6 times as many. How many MORE?"; (e) "X read 84 pages. That is 7 times as many as Y read. How many did Y read?" All have one right answer. Fair.
+  - .05: five forms: full shelves (drop), cookies left over (use), vans needed (round up), full boxes (drop), and a two-step "buys 5 packs of 12, gives away 19, how many left". Fair.
+  - The "How to do it" box these questions fall back to (`TL_DO[id].s`) taught other steps (take away groups of 100; "times as many means multiply" only). The unit file now sets it in this lesson's words for each lesson (SKILL(...)); no pack changes.
+- **Which check question each part teaches:**
+  - .02: hook + learn 1 (trade, share each place), learn 2 (the written steps), Who's right (a 0 in the ones place), Try 2 (a 0 in the tens place), Try 1 (3-digit, no remainder, checked by multiplying back), Try 3 (4-digit with a remainder: R3) → every branch of `n ÷ d`.
+  - .04: learn 1 (c: times as many = multiply), learn 2 (e: know the big amount, divide), learn 3 (d: how many more), Try 1 (a: the equation, big amount first, ×), Try 2 (b: how many times as many), Try 3 (c again, the add-instead mistake).
+  - .05: learn 1 + Try 1 (vans: round up), learn 2 (round up, drop, use, on one division), Try 3 (full coolers: drop), learn 3 + Try 2 (two steps: packs, then take away; Try 2 is the check's own pencils story shape).
+- **Kit:** real making in every lesson with kinds DONE in the last 7 days: organizer, barmodel, graph, write, edit. No missing kind is faked. Long division would be best with a "share" kind (place-value pieces shared into groups, with trading) and a "long division" writing frame: two wishlist lines are added (WAITING-KIT ideas, not blocking: today the organizer chain carries the sharing and the storymap the written rounds).
+- **Visual support plan:** `docs/visual-plans/MATH.OPS.L05.md`.
+
+## The plan
+
+| | **.02** Long division | **.04** Times as many | **.05** What the leftover means |
+|---|---|---|---|
+| **What a person with the skill does** | Shares a big amount fairly place by place, trades what cannot be shared for the next smaller place, writes each round, checks by multiplying back | Sees one amount as copies of another; multiplies for "times as many", divides when the big amount is known, subtracts for "how many more"; never adds for "times" | Divides, then reads the question: everyone needs a place (round up), only full ones count (drop it), or what is left (use it); plans a two-step problem |
+| **Method (A2)** | Concrete (money: $100, $10, $1) → picture (the sharing chain, the written table) → abstract (rounds on 4-digit numbers). I do (worked first box and table), we do (barmodel with every help line), you do (4-digit with help fading) | Discover: notice the bars, build copies, then the rule gets its name; bar model for the divide case; errors fixed in a real note | Worked meaning first (rows of boys), one division with three answers, then decisions on new stories; two-step planned in a chain |
+| **Style** | `build` | `discover` | `mission` |
+| **Setting (A7)** | Chanukah: Zaidy's gelt for 6 grandsons; the yeshiva Chanukah party (donuts, candles, latkes) | Erev Pesach at the matzah bakery (Avi, Moshe, Eli, Yosef, Dovid, Zev) | The Lag BaOmer class trip (cars, drinks, pencils, sandwiches in coolers) |
+| **Hook kind and look** | `puzzle`, 3 buttons: what should Zaidy do with the $100? | `notice`, NO buttons: a drawn bar graph (2 and 6) | `whatswrong`, 3 buttons: Rebbi's plan says 6 cars |
+| **Learn** | organizer chain: the sharing, step by step (first box worked) · table picture: 157 ÷ 6 written as divide, multiply, subtract, bring down · Who's right: 913 ÷ 7 (13 R3 or 130 R3) | graph: build Eli's and Yosef's bars (4 and 3 times as many) · barmodel times: know the big amount, divide · cloze over a picture of 4 rows of 5 matzos: how many more | emoji rows (26 boys, rows of 4) + write: what R2 means · match: 43 ÷ 8 = 5 R3, three questions, three answers · organizer chain: two steps of a plan |
+| **Try it** | barmodel times: 744 donuts by 6 classes (why: multiply back) · cloze: 832 ÷ 4, the 0 in the tens (why) · storymap: every round of 1187 ÷ 8 | tiles: build 35 = 5 × 7 (why) · write: how many times as many (30 and 5) · edit (mis): the bakery note says 9, fix to 18 (why) | cloze: 41 boys, 4 per car (why) · storymap: 5 packs of 12, gives 19 · hop (land): 41 sandwiches, coolers of 8, how many full (why) |
+| **Real making (A4)** | organizer, barmodel, storymap | graph, barmodel, write (+ tiles, edit) | write, organizer, storymap |
+| **New kit kind used** | organizer, barmodel | graph, barmodel, write, edit | write, organizer |
+| **Judging screen** | Who's right (a skipped 0: the classic long-division mistake) | edit (mis: adding for "times as many": the heart of 4.OA.2) | none |
+| **Retrieval** | Grade 3 multiplication facts (6 × 2, 8 × 4) inside every round | .02: dividing (24 ÷ 4, 30 ÷ 5) | .02: the quotient and remainder (43 ÷ 8 = 5 R3) |
+| **Move or chant (A8)** | none (Grade 4) | none | none |
+| **New words (Gr 4: at most 3)** | *long division*, *remainder* (R) | *times as many*, *equation* | *leftover*, *round up* |
+
+**Capped list and pattern check (A5, PATTERNS.md 2026-11-29 22:05):** frog hop once in the unit (.05, last Try it, the number line shows full coolers and the leftover; .04 has none, so no hop two lessons in a row) · no order strip · tiles once (.04) · guess-button hooks in .02 and .05 only (not two in a row) · hook kinds puzzle / notice / whatswrong, looks: money buttons / a bar graph / a plan to check · first Try it kinds barmodel / tiles / cloze · last Try it storymap / edit / hop (no lesson ends with write) · Who's right in 1 of 3, mistake activity in 1 of 3 · sort and match together: 0 / 0 / 1 · no move cards (Grade 4) · barmodel in 2 of 3 lessons (not every lesson) · storymap never first · gimmick words (code, secret, mission, detective, expert): none in what a boy reads · styles build / discover / mission. The id order is the boy's order.
+
+**Read-aloud check (A3), Grade 4 alone:** hard words he may stumble on, each taught or replaced: *remainder* (taught: "1 is left" in the chain, then R1 in the table), *long division* (taught: the table is the sharing written down), *equation* (taught on the tiles screen: 35 = 5 × 7), *quotient*: NOT used. Kept as everyday: share, trade, bills, copies, leftover, cooler. "Lag BaOmer", "matzah", "latkes", "gelt": known words for a frum Grade 4 boy.
+
+## Every text, written out (generated from the lesson data)
+
+### MATH.OPS.L05.02 (`build`, band E45)
+- today: "Long division: share each place, trade what is left" · why: "Zaidy gives Chanukah gelt to 6 grandsons. Long division shares it fairly."
+- hook (`puzzle`, pic 💵): t "Zaidy has *$157* of Chanukah gelt: one $100, five $10s, seven $1s. His 6 grandsons share it fairly." q "What should Zaidy do first?" o Give the $100 to the oldest | Trade the $100 for ten $10s | Cut the $100 into 6 pieces. pay "*Trade* it! Now there are *15* tens to share."
+- learn 1: t "Share the *biggest* bills first. Trade what you cannot share."
+  - act `organizer` · shape: chain · join: then · q: $157 for 6 grandsons · cards: One $100 cannot go to 6 boys. Trade it for ten $10s. | 15 tens: each boy gets 2. 3 tens are left. | Trade the 3 tens for 30 ones. Now 37 ones. | 37 ones: each boy gets 6. 1 is left. · show: 0 · extra: 15 tens: each boy gets 3. None are left.
+  - say: "Put each step of the sharing in order."
+  - how: Start with the biggest bills. | Each boy gets 2 tens: 6 × 2 = 12 tens. | Trade what is left for smaller bills.
+- learn 2: t "*Long division* writes the same sharing. Each round: divide, multiply, subtract, bring down." · picture {"type":"table","head":["Step","157 ÷ 6","Write"],"rows":[["Divide","15 tens ÷ 6","2 on top"],["Multiply","2 × 6","12"],["Subtract","15 − 12","3"],["Bring down","the 7 ones","37"],["Divide","37 ÷ 6","6 on top, R1"]],"hi":[[4,2]]}
+- learn 3: Who's right: q "913 ÷ 7 = ?" Shimon: 13 R3 · Akiva: 130 R3 (right: Akiva). why "Shimon forgot the *ones* place. 3 ÷ 7 is 0. Write *0*."
+- Try 1: `barmodel` · story: The yeshiva got 744 donuts for Chanukah. 6 classes share them evenly. How many does each class get? · shape: times · vals: {"big":744,"times":6} · ask: small · unit: donuts
+  - say: "Build the bar model. Then share 744 donuts by 6 classes."
+  - how: 744 is all the donuts. | Each class is one equal part. | Share the hundreds, then the tens, then the ones.
+  - tap the reason: q "How do you know 124 is right?" o 6 × 124 = 744 | 744 − 124 = 620 | 124 is less than 744 (right: 6 × 124 = 744)
+- Try 2: `cloze` · q: 832 Chanukah candles for 4 classes. 8 hundreds ÷ 4 = 2 hundreds each. · t: 3 tens shared by 4 classes: each class gets ___ tens. · o: 0 | 1 | 3 · a: 0
+  - say: "Pick how many tens each class gets."
+  - how: Can 3 tens go to 4 classes? | Not enough? Write 0 on top. Trade the tens for ones.
+  - tap the reason: q "Why write the 0?" o It holds the tens place: 208, not 28 | A 0 means a mistake | It makes the answer smaller (right: It holds the tens place: 208, not 28)
+- Try 3: `storymap` · q: 1187 ÷ 8: 1187 latkes for 8 tables at the party. · slots: Hundreds: each table gets | Hundreds left | Tens: each table gets | Tens left | Ones: each gets, and left over · cards: 1 | 3 | 4 | 6 | 8 R3 · extra: 2 | 7 R11
+  - say: "Fill in each round of 1187 ÷ 8."
+  - how: 11 hundreds ÷ 8. How many 8s fit? | Trade the hundreds left for tens. Bring down the 8. | Do the same with the tens, then the ones.
+- done: "You can do *long division*: share each place, trade, and write it down."
+- Show me fallback "How to do it": "Share the biggest place first: hundreds, then tens, then ones.\nWhat is left trades down to the next place. Bring down the next digit.\nNot enough to share? Write 0 on top.\nType it like 23 R4."
+
+### MATH.OPS.L05.04 (`discover`, band E45)
+- today: "Times as many: multiply, not add" · why: "At the matzah bakery, times as many tells you who rolled how many."
+- hook (`notice`, pic 🫓, picture {"type":"graph","kind":"bar","title":"Matzos rolled","cats":["Avi","Moshe"],"data":[2,6],"scale":1,"max":8,"label":"matzos"}): t "At the matzah bakery, Avi rolled 2 matzos. Moshe rolled 6." q "Look at the two bars. What do you notice?" (no buttons). pay "Moshe's bar is *3* of Avi's bars. 6 is *3 times as many* as 2."
+- learn 1: t "*Times as many* means copies of the small amount."
+  - act `graph` · kind: bar · title: Matzos rolled · q: Avi rolled 2 matzos. Eli rolled 4 times as many. Yosef rolled 3 times as many. · cats: Avi | Eli | Yosef · data: 2 | 8 | 6 · scale: 1 · max: 8 · source: none · show: 0 · label: matzos
+  - say: "Build the bars for Eli and Yosef."
+  - how: Avi's bar is 2. | Eli has 4 copies of Avi's bar. | Yosef has 3 copies. Count up by twos.
+- learn 2: t "Know the *big* amount? *Divide* to find the small one."
+  - act `barmodel` · story: Moshe rolled 24 matzos. That is 4 times as many as Dovid. How many did Dovid roll? · shape: times · vals: {"big":24,"times":4} · ask: small · unit: matzos · names: {"big":"Moshe","small":"Dovid"}
+  - say: "Build the bar model. Then find Dovid's matzos."
+  - how: Moshe's 24 is all 4 copies. | Dovid's amount is one copy. | Share 24 into 4 equal parts.
+- learn 3: t "How many *more*? Find both amounts. Then *subtract*." · picture {"type":"emoji","rows":true,"group":5,"n":20,"e":"🫓"}
+  - act `cloze` · q: Dovid rolled 5 matzos. Moshe rolled 4 times as many: 20. · t: Moshe rolled ___ more than Dovid. · o: 15 | 4 | 25 · a: 15
+  - say: "Pick how many more Moshe rolled."
+  - how: Find both amounts first. | More means take away the small amount.
+- Try 1: `tiles` · q: 35 is 5 times as many as 7. · w: 35 = | 5 × | 7 · extra: 5 +
+  - say: "Build the equation for 35 is 5 times as many as 7."
+  - how: Start with the big amount. | Times as many uses ×.
+  - tap the reason: q "Why ×, not +?" o Times as many means equal copies | Plus is only for small numbers | The equation is too short with + (right: Times as many means equal copies)
+- Try 2: `write` · q: At the bakery, Eli packed 30 matzos. Zev packed 5. · what: answer · keys: [object Object] | [object Object] · min: 5 · max: 16 · model: Eli packed 6 times as many matzos as Zev.
+  - say: "Write how many times as many matzos Eli packed."
+  - how: Divide the big amount by the small one. | Use the words times as many.
+- Try 3: `edit` (mis) · mis: true · t: Avi rolled 6 matzos. Moshe rolled 3 times as many as Avi: 9 matzos. · fix: [object Object]
+  - say: "Fix the mistake in the bakery note."
+  - how: Read each number in the note. | Times as many: multiply, do not add.
+  - tap the reason: q "Why is 18 right?" o 3 copies of 6 make 18 | 18 is bigger than 9 | 6 + 3 + 9 = 18 (right: 3 copies of 6 make 18)
+- done: "*Times as many* means copies: multiply. Know the big amount? *Divide*."
+- Show me fallback "How to do it": "Times as many: multiply the small amount.\nKnow the big amount? Divide to find the small one, or how many times.\nHow many MORE? Find both amounts, then subtract."
+
+### MATH.OPS.L05.05 (`mission`, band E45)
+- today: "Decide what the leftover means, and solve two-step stories" · why: "Planning the Lag BaOmer trip: every boy needs a ride, even the last 2."
+- hook (`whatswrong`, pic 🚗): t "Lag BaOmer trip: 26 boys, 4 boys in each car. The plan says 26 ÷ 4 = 6, so 6 cars." q "What is wrong with the plan?" o Nothing, 6 cars is right | 2 boys have no ride | Each car needs 6 boys. pay "*2 boys* would stay home! The trip needs *7* cars."
+- learn 1: t "Divide first: 26 ÷ 4 = *6 R2*. Then ask what R2 means." · picture {"type":"emoji","rows":true,"group":4,"n":26,"e":"👦"}
+  - act `write` · q: 26 boys, 4 in each car. 26 ÷ 4 = 6 R2. · what: answer · keys: [object Object] | [object Object] · min: 5 · max: 20 · model: 2 boys still need a ride, so we need 7 cars.
+  - say: "Write what R2 means for the boys on the trip."
+  - how: R2 means 2 boys are left. | Do those boys come on the trip too?
+- learn 2: t "One division, *three* answers. Read what the *question* asks."
+  - act `match` · q: 43 ÷ 8 = 5 R3 · pairs: [43 boys, 8 in a van. How many vans? / 6] | [43 drinks, 8 in a pack. How many full packs? / 5] | [43 drinks, 8 in a pack. How many are left over? / 3]
+  - say: "Match each trip question to its answer."
+  - how: Everyone needs a seat? One more for the leftover. | Only full ones count? Drop the leftover. | It asks what is left? The leftover is the answer.
+- learn 3: t "Some plans take *two steps*. Find the total. Then take away."
+  - act `organizer` · shape: chain · join: then · q: Rebbi buys 6 packs of 12 drinks. The boys drink 58. · cards: 6 packs × 12 = 72 drinks in all | 72 − 58 = 14 drinks left · extra: 72 + 58 = 130 drinks | 12 − 6 = 6 drinks
+  - say: "Put the two steps of the plan in order."
+  - how: Step 1: how many drinks in all? | Step 2: take away what the boys drank.
+- Try 1: `cloze` · q: 41 boys, 4 in each car. 41 ÷ 4 = 10 R1. · t: The trip needs ___ cars so every boy gets a ride. · o: 10 | 11 | 1 · a: 11
+  - say: "Pick how many cars the trip needs."
+  - how: Every boy needs a seat. | Look at the R. Do those boys need a ride?
+  - tap the reason: q "Why 11, not 10?" o The 1 boy left needs a car too | Always add 1 when you divide | 11 is closer to 41 (right: The 1 boy left needs a car too)
+- Try 2: `storymap` · q: Avi buys 5 packs of 12 pencils for the trip. He gives 19 to Baruch. · slots: Pencils in all | Pencils left · cards: 60 | 41 · extra: 31 | 79
+  - say: "Put the total and the pencils left in the plan."
+  - how: Step 1: 5 packs of 12. | Step 2: take away the 19 he gave.
+- Try 3: `hop` · q: The bus has 41 sandwiches. Each cooler holds 8. How many coolers are full? · start: 0 · add: 40 · unit: 8 · from: 0 · to: 48 · land: true
+  - say: "Tap where the frog lands after the full coolers."
+  - how: Each hop is one full cooler of 8. | Stop before you pass 41.
+  - tap the reason: q "So how many coolers are full?" o 5: the 1 sandwich left cannot fill a cooler | 6: round up for the last sandwich | 41: count every sandwich (right: 5: the 1 sandwich left cannot fill a cooler)
+- done: "Divide, then decide: *round up*, *drop it*, or *use* the leftover."
+- Show me fallback "How to do it": "Divide first. Then ask what the leftover means.\nEveryone needs a place? Add 1. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away."
+

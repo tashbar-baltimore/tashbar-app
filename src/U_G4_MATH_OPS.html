@@ -1,0 +1,157 @@
+<script>
+/* U_G4_MATH_OPS.html: Grade 4 operations, MATH.OPS.L05 (Round 2): long division (.02), times as many (.04), what the leftover means (.05).
+   Built by https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv. Plan: docs/lesson-redesign/plans/G4-MATH.OPS.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either). SKILL(id, text) sets the box every check question of
+     the lesson falls back to (TL_DO[id].s), so it matches the way this lesson teaches.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+  function SKILL(id, s) { var d = D[id] = D[id] || {}; d.s = s; }
+
+  /* .02 Long division (4.NBT.6): share each place, trade what cannot be shared, write it down. Chanukah: Zaidy's gelt, the yeshiva party. */
+  L('MATH.OPS.L05.02', {
+    band: 'E45', style: 'build', pic: '💵',
+    today: 'Long division: share each place, trade what is left',
+    why: 'Zaidy gives Chanukah gelt to 6 grandsons. Long division shares it fairly.',
+    hook: { kind: 'puzzle', pic: '💵',
+      t: 'Zaidy has *$157* of Chanukah gelt: one $100, five $10s, seven $1s. His 6 grandsons share it fairly.',
+      q: 'What should Zaidy do first?',
+      o: ['Give the $100 to the oldest', 'Trade the $100 for ten $10s', 'Cut the $100 into 6 pieces'],
+      pay: '*Trade* it! Now there are *15* tens to share.' },
+    learn: [
+      { t: 'Share the *biggest* bills first. Trade what you cannot share.',
+        act: { type: 'organizer', shape: 'chain', join: 'then', q: '$157 for 6 grandsons',
+          cards: ['One $100 cannot go to 6 boys. Trade it for ten $10s.', '15 tens: each boy gets 2. 3 tens are left.', 'Trade the 3 tens for 30 ones. Now 37 ones.', '37 ones: each boy gets 6. 1 is left.'],
+          show: [0], extra: ['15 tens: each boy gets 3. None are left.'],
+          say: 'Put each step of the sharing in order.',
+          how: ['Start with the biggest bills.', 'Each boy gets 2 tens: 6 × 2 = 12 tens.', 'Trade what is left for smaller bills.'] } },
+      { t: '*Long division* writes the same sharing. Each round: divide, multiply, subtract, bring down.',
+        m: { type: 'table', head: ['Step', '157 ÷ 6', 'Write'], rows: [['Divide', '15 tens ÷ 6', '2 on top'], ['Multiply', '2 × 6', '12'], ['Subtract', '15 − 12', '3'], ['Bring down', 'the 7 ones', '37'], ['Divide', '37 ÷ 6', '6 on top, R1']], hi: [[4, 2]] } },
+      { who: { q: '913 ÷ 7 = ?', o: [['Shimon', '13 R3'], ['Akiva', '130 R3']], a: 1,
+        why: 'Shimon forgot the *ones* place. 3 ÷ 7 is 0. Write *0*.' } }
+    ],
+    play: [
+      { type: 'barmodel', story: 'The yeshiva got 744 donuts for Chanukah. 6 classes share them evenly. How many does each class get?',
+        shape: 'times', vals: { big: 744, times: 6 }, ask: 'small', unit: 'donuts',
+        say: 'Build the bar model. Then share 744 donuts by 6 classes.',
+        how: ['744 is all the donuts.', 'Each class is one equal part.', 'Share the hundreds, then the tens, then the ones.'],
+        why: { q: 'How do you know 124 is right?', o: ['6 × 124 = 744', '744 − 124 = 620', '124 is less than 744'], a: '6 × 124 = 744' } },
+      { type: 'cloze', q: '832 Chanukah candles for 4 classes. 8 hundreds ÷ 4 = 2 hundreds each.',
+        t: '3 tens shared by 4 classes: each class gets ___ tens.', o: ['0', '1', '3'], a: '0',
+        say: 'Pick how many tens each class gets.',
+        how: ['Can 3 tens go to 4 classes?', 'Not enough? Write 0 on top. Trade the tens for ones.'],
+        why: { q: 'Why write the 0?', o: ['It holds the tens place: 208, not 28', 'A 0 means a mistake', 'It makes the answer smaller'], a: 'It holds the tens place: 208, not 28' } },
+      { type: 'storymap', q: '1187 ÷ 8: 1187 latkes for 8 tables at the party.',
+        slots: ['Hundreds: each table gets', 'Hundreds left', 'Tens: each table gets', 'Tens left', 'Ones: each gets, and left over'],
+        cards: ['1', '3', '4', '6', '8 R3'], extra: ['2', '7 R11'],
+        say: 'Fill in each round of 1187 ÷ 8.',
+        how: ['11 hundreds ÷ 8. How many 8s fit?', 'Trade the hundreds left for tens. Bring down the 8.', 'Do the same with the tens, then the ones.'] }
+    ],
+    done: 'You can do *long division*: share each place, trade, and write it down.'
+  });
+
+  /* .04 Times as many (4.OA.1, 4.OA.2): multiplicative comparison, not additive. Erev Pesach at the matzah bakery. */
+  L('MATH.OPS.L05.04', {
+    band: 'E45', style: 'discover', pic: '🫓',
+    today: 'Times as many: multiply, not add',
+    why: 'At the matzah bakery, times as many tells you who rolled how many.',
+    hook: { kind: 'notice', pic: '🫓',
+      m: { type: 'graph', kind: 'bar', title: 'Matzos rolled', cats: ['Avi', 'Moshe'], data: [2, 6], scale: 1, max: 8, label: 'matzos' },
+      t: 'At the matzah bakery, Avi rolled 2 matzos. Moshe rolled 6.',
+      q: 'Look at the two bars. What do you notice?',
+      pay: 'Moshe\'s bar is *3* of Avi\'s bars. 6 is *3 times as many* as 2.' },
+    learn: [
+      { t: '*Times as many* means copies of the small amount.',
+        act: { type: 'graph', kind: 'bar', title: 'Matzos rolled', q: 'Avi rolled 2 matzos. Eli rolled 4 times as many. Yosef rolled 3 times as many.', cats: ['Avi', 'Eli', 'Yosef'], data: [2, 8, 6], scale: 1, max: 8, source: 'none', show: [0], label: 'matzos',
+          say: 'Build the bars for Eli and Yosef.',
+          how: ['Avi\'s bar is 2.', 'Eli has 4 copies of Avi\'s bar.', 'Yosef has 3 copies. Count up by twos.'] } },
+      { t: 'Know the *big* amount? *Divide* to find the small one.',
+        act: { type: 'barmodel', story: 'Moshe rolled 24 matzos. That is 4 times as many as Dovid. How many did Dovid roll?',
+          shape: 'times', vals: { big: 24, times: 4 }, ask: 'small', unit: 'matzos', names: { big: 'Moshe', small: 'Dovid' },
+          say: 'Build the bar model. Then find Dovid\'s matzos.',
+          how: ['Moshe\'s 24 is all 4 copies.', 'Dovid\'s amount is one copy.', 'Share 24 into 4 equal parts.'] } },
+      { t: 'How many *more*? Find both amounts. Then *subtract*.',
+        m: { type: 'emoji', rows: true, group: 5, n: 20, e: '🫓' },
+        act: { type: 'cloze', q: 'Dovid rolled 5 matzos. Moshe rolled 4 times as many: 20.', t: 'Moshe rolled ___ more than Dovid.', o: ['15', '4', '25'], a: '15',
+          say: 'Pick how many more Moshe rolled.',
+          how: ['Find both amounts first.', 'More means take away the small amount.'] } }
+    ],
+    play: [
+      { type: 'tiles', q: '35 is 5 times as many as 7.', w: ['35 =', '5 ×', '7'], extra: ['5 +'],
+        say: 'Build the equation for 35 is 5 times as many as 7.',
+        how: ['Start with the big amount.', 'Times as many uses ×.'],
+        why: { q: 'Why ×, not +?', o: ['Times as many means equal copies', 'Plus is only for small numbers', 'The equation is too short with +'], a: 'Times as many means equal copies' } },
+      { type: 'write', q: 'At the bakery, Eli packed 30 matzos. Zev packed 5.',
+        what: 'answer', keys: [{ w: ['6', 'six'], tip: 'Divide 30 by 5.' }, { w: ['times'], tip: 'Use the words times as many.' }],
+        min: 5, max: 16, model: 'Eli packed 6 times as many matzos as Zev.',
+        say: 'Write how many times as many matzos Eli packed.',
+        how: ['Divide the big amount by the small one.', 'Use the words times as many.'] },
+      { type: 'edit', mis: true, t: 'Avi rolled 6 matzos. Moshe rolled 3 times as many as Avi: 9 matzos.',
+        fix: [{ at: '9', to: '18', o: ['3', '12'], why: 'Times as many: 3 × 6, not 6 + 3.' }],
+        say: 'Fix the mistake in the bakery note.',
+        how: ['Read each number in the note.', 'Times as many: multiply, do not add.'],
+        why: { q: 'Why is 18 right?', o: ['3 copies of 6 make 18', '18 is bigger than 9', '6 + 3 + 9 = 18'], a: '3 copies of 6 make 18' } }
+    ],
+    done: '*Times as many* means copies: multiply. Know the big amount? *Divide*.'
+  });
+
+  /* .05 What the leftover means (4.OA.3): round up, drop it, or use it; two-step stories. The Lag BaOmer class trip. */
+  L('MATH.OPS.L05.05', {
+    band: 'E45', style: 'mission', pic: '🚗',
+    today: 'Decide what the leftover means, and solve two-step stories',
+    why: 'Planning the Lag BaOmer trip: every boy needs a ride, even the last 2.',
+    hook: { kind: 'whatswrong', pic: '🚗',
+      t: 'Lag BaOmer trip: 26 boys, 4 boys in each car. The plan says 26 ÷ 4 = 6, so 6 cars.',
+      q: 'What is wrong with the plan?',
+      o: ['Nothing, 6 cars is right', '2 boys have no ride', 'Each car needs 6 boys'],
+      pay: '*2 boys* would stay home! The trip needs *7* cars.' },
+    learn: [
+      { t: 'Divide first: 26 ÷ 4 = *6 R2*. Then ask what R2 means.',
+        m: { type: 'emoji', rows: true, group: 4, n: 26, e: '👦' },
+        act: { type: 'write', q: '26 boys, 4 in each car. 26 ÷ 4 = 6 R2.', what: 'answer',
+          keys: [{ w: ['2', 'two'], tip: 'How many boys are left after 6 cars?' }, { w: ['car', 'cars', 'ride', 'seat', 'seats'], tip: 'Tell what those boys need.' }],
+          min: 5, max: 20, model: '2 boys still need a ride, so we need 7 cars.',
+          say: 'Write what R2 means for the boys on the trip.',
+          how: ['R2 means 2 boys are left.', 'Do those boys come on the trip too?'] } },
+      { t: 'One division, *three* answers. Read what the *question* asks.',
+        act: { type: 'match', q: '43 ÷ 8 = 5 R3',
+          pairs: [['43 boys, 8 in a van. How many vans?', '6'], ['43 drinks, 8 in a pack. How many full packs?', '5'], ['43 drinks, 8 in a pack. How many are left over?', '3']],
+          say: 'Match each trip question to its answer.',
+          how: ['Everyone needs a seat? One more for the leftover.', 'Only full ones count? Drop the leftover.', 'It asks what is left? The leftover is the answer.'] } },
+      { t: 'Some plans take *two steps*. Find the total. Then take away.',
+        act: { type: 'organizer', shape: 'chain', join: 'then', q: 'Rebbi buys 6 packs of 12 drinks. The boys drink 58.',
+          cards: ['6 packs × 12 = 72 drinks in all', '72 − 58 = 14 drinks left'], extra: ['72 + 58 = 130 drinks', '12 − 6 = 6 drinks'],
+          say: 'Put the two steps of the plan in order.',
+          how: ['Step 1: how many drinks in all?', 'Step 2: take away what the boys drank.'] } }
+    ],
+    play: [
+      { type: 'cloze', q: '41 boys, 4 in each car. 41 ÷ 4 = 10 R1.', t: 'The trip needs ___ cars so every boy gets a ride.', o: ['10', '11', '1'], a: '11',
+        say: 'Pick how many cars the trip needs.',
+        how: ['Every boy needs a seat.', 'Look at the R. Do those boys need a ride?'],
+        why: { q: 'Why 11, not 10?', o: ['The 1 boy left needs a car too', 'Always add 1 when you divide', '11 is closer to 41'], a: 'The 1 boy left needs a car too' } },
+      { type: 'storymap', q: 'Avi buys 5 packs of 12 pencils for the trip. He gives 19 to Baruch.',
+        slots: ['Pencils in all', 'Pencils left'], cards: ['60', '41'], extra: ['31', '79'],
+        say: 'Put the total and the pencils left in the plan.',
+        how: ['Step 1: 5 packs of 12.', 'Step 2: take away the 19 he gave.'] },
+      { type: 'hop', q: 'The bus has 41 sandwiches. Each cooler holds 8. How many coolers are full?',
+        start: 0, add: 40, unit: 8, from: 0, to: 48, land: true,
+        say: 'Tap where the frog lands after the full coolers.',
+        how: ['Each hop is one full cooler of 8.', 'Stop before you pass 41.'],
+        why: { q: 'So how many coolers are full?', o: ['5: the 1 sandwich left cannot fill a cooler', '6: round up for the last sandwich', '41: count every sandwich'], a: '5: the 1 sandwich left cannot fill a cooler' } }
+    ],
+    done: 'Divide, then decide: *round up*, *drop it*, or *use* the leftover.'
+  });
+
+  /* "How to do it" for the Show me questions: the box each check question falls back to, in this unit's words (the old boxes taught other steps). */
+  SKILL('MATH.OPS.L05.02', 'Share the biggest place first: hundreds, then tens, then ones.\nWhat is left trades down to the next place. Bring down the next digit.\nNot enough to share? Write 0 on top.\nType it like 23 R4.');
+  SKILL('MATH.OPS.L05.04', 'Times as many: multiply the small amount.\nKnow the big amount? Divide to find the small one, or how many times.\nHow many MORE? Find both amounts, then subtract.');
+  SKILL('MATH.OPS.L05.05', 'Divide first. Then ask what the leftover means.\nEveryone needs a place? Add 1. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away.');
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
