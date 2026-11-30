@@ -165,7 +165,7 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Try 3:** findall: inside, basket, sunrise, napkin, bedtime, muffin → tap inside, sunrise, bedtime. Prompt: "Bubby's Purim note has six long words.". Say: "Find the three words with a *quiet e* part." How: "Split each word in two.,Does one part end with a quiet e?"
 - **Done:** "In long words, the part with a *quiet e* is long."
 
-## Batch 2: .07 .08 .09 .10 .11 (all in src/CoreDataF1.html)
+## Batch 2: .07 .08 .09 .10 .11 (in the unit file src/U_G2_READ_PHON.html, master prompt 4.2)
 
 ### .07 Table or Puddle? (boy's #6) · `levels` · Chanukah party
 - **Checks:** bugle, first part open (learn 1 le takes the consonant; Try 2 open column) · jungle, u short (learn 4 puddle; Try 2 closed column) · giggle, first i short (Try 1 sizzle; Try 2 little).
@@ -204,6 +204,7 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 
 ### Batch 2 as built
 
+
 #### READ.PHON.L03.07 · `levels` · today: Read le words: long or short?
 - **Hook** (compare, buttons; tiles model ta ble · pud dle (lit: ble, dle)): "Chanukah party! Wax drips down into a little *puddle*." Q: "Which word has a long first part?" [table / puddle] Pay: "*Table*! Ta is open: long a. Pud is closed: short u."
 - **Learn 1:** "Le takes the *consonant* before it: can | dle." · tiles model can dle (lit: dle)
@@ -222,13 +223,13 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Learn 3:** "After a short vowel, the j sound is spelled *dge*." · cloze: "Mud left a smu___ on Ari's shirt." dge / ge → dge. Say: "Pick the ending for the word." How: "Say smu. Listen to the u.,Short vowels take the longer ending."
 - **Learn 4:** "Short vowel, short *step*. Long vowel, long step!" · MOVE: "Say catch: take one quick step. Say coach: take one long, slow step. Short vowels are closed, like a closed door!"
 - **Try 1:** dictation: hears "Abba will pitch the ball by the hedge." (extra pich, hej.). Prompt: "At the park, Abba gets the ball game ready.". Say: "Build what Abba says, word by word." How: "Listen to the whole sentence first.,Short vowel before the end? Use the longer ending."
-- **Try 2:** findall: fech, stage, juge, coach, bage, watch → tap fech, juge, bage **(mistake screen)**. Prompt: "Ari Mizrachi made signs for the trip. Some are spelled wrong.". Say: "Find the three *mistakes* on the signs." How: "Say each word out loud.,Listen to the vowel before the end."
-- **Try 3:** storymap: Short a, then ch ← match; Long a, then j ← cage; Short e, then j ← ledge; Long e, then ch ← beach (extra mach). Prompt: "Pack the trip bag. Each word has its own pocket.". Say: "Put each word in its *pocket*." How: "Say the vowel first. Short or long?,Then listen for ch or j."
+- **Try 2:** findall: fech, stage, coatch, coach, bridg, badge → tap fech, coatch, bridg **(mistake screen)**. Prompt: "Ari Mizrachi made signs for the trip. Some are spelled wrong.". Say: "Find the three *mistakes* on the signs." How: "Say each word out loud. Short or long vowel?,Short vowel: the end needs tch or dge.,Long vowel: just ch or ge."
+- **Try 3:** storymap: Short a, then ch ← match; Long a, then j ← cage; Short e, then j ← ledge; Long e, then ch ← beach (extra huge). Prompt: "Pack the trip bag. Each word has its own pocket.". Say: "Put each word in its *pocket*." How: "Say the vowel first. Short or long?,Then listen for ch or j."
 - **Done:** "After a short vowel: *tch* or *dge*. After a long vowel: just ch or ge."
 
 #### READ.PHON.L03.09 · `discover` · today: Read soft c and hard c
-- **Hook** (oddone, buttons; kpic {"type":"kpic","p":["🛒","🍰","🥕","🍚","🌽"]}): "Natan's Shabbos list: *cake, carrots, rice, corn*." Q: "Which c word sounds different?" [rice / cake / corn] Pay: "*Rice*! Its c says sss. Let's see why."
-- **Learn 1:** "Look at the letter *after* the c." · tiles (hears "city"): c · i · t · y (extra s). Say: "Spell the *city* word." How: "Look at the rule tiles.,Which letter says sss before an i?"
+- **Hook** (oddone, buttons; kpic {"type":"kpic","p":["🛒","🍰","🥕","🍚","🌽"]}): "Natan's Shabbos list: *cake, carrots, rice, corn*." Q: "Which c word sounds different?" [rice / cake / corn] Pay: "*Rice*! Its c says sss. The c in cake and corn says kuh."
+- **Learn 1:** "Look at the letter *after* the c." · tiles (hears "city"): c · i · t · y (extra s). Say: "Listen. Spell the word you hear." How: "It starts with sss.,Which letter can say sss before i?"
 - **Learn 2:** "E, i or y after c makes a *soft c*." · tiles model ce ci cy (lit: ce, ci, cy)
 - **Learn 3:** "Sing the *soft c* rule." · CHANT: "Ce, ci, cy: a soft sss," / "like city, cell and ice." / "Ca, co, cu: a hard kuh," / "like cake and corn and cup."
 - **Learn 4:** "A word can have *two* c's. Check each one." · listen (hears "circus") cir | cus: sss, then kuh / kuh, then sss / sss, then sss → sss, then kuh. Prompt: "cir | cus". Say: "Pick what *each* c says in circus." How: "Look at the letter after each c.,An i makes it soft. A u keeps it hard."
@@ -241,11 +242,11 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Hook** (fact, no buttons; emoji {"type":"emoji","e":"🦒","n":1}): "Did you know? A *giraffe* is the tallest animal in the world!" Q: "What sound does the g in giraffe make?" Pay: "*Juh*! The i after g makes it soft."
 - **Learn 1:** "At the zoo, Yoni sees a *goat* and a giraffe. Goat has *guh*. Giraffe has juh." · scene 🐐 🦒 "g, then o: guh. g, then i: juh."
 - **Learn 2:** "Jump for *juh*, gallop for *guh*!" · MOVE: "Zeidy reads: gate, gem, gum, giant. Hear juh? Jump up! Hear guh? Gallop in place!"
-- **Learn 3:** "Like soft c, *soft g* comes before e or i." · findall: gem, gum, gel, gas, gym, goat → tap gem, gel, gym. Say: "Find three words that start with a *soft g*." How: "Look at the letter after the g.,E, i or y often makes it juh."
+- **Learn 3:** "Like c, *g* goes soft before e, i or y." · findall: gem, gum, gel, gas, gym, goat → tap gem, gel, gym. Say: "Find three words that start with a *soft g*." How: "Look at the letter after the g.,E, i or y often makes it juh."
 - **Learn 4:** "At the *end*, ge says juh too." · tiles (hears "cage"): c · a · ge (extra g, j). Say: "Build the word for the lion's home." How: "Say it slowly.,Long a, then juh at the end."
-- **Try 1:** parts: gen + tle (extra jen, gle) = soft and kind. Prompt: "The zoo sign says: be soft and kind with the baby goats.". Say: "Spell the sign word that means *soft and kind*." How: "It starts with juh.,Then le takes the letter before it."
+- **Try 1:** parts: gen + tle (extra gan, gle) = soft and kind. Prompt: "The zoo sign says: be soft and kind with the baby goats.". Say: "Spell the sign word that means *soft and kind*." How: "It starts with juh.,Then le takes the letter before it."
 - **Try 2:** organizer web: center "g says juh, like jam"; cards germ · giant · page (extra gate, gum). Prompt: "Yoni makes a chart from the zoo map.". Say: "Put each *juh* word around the middle." How: "Look at the letter after the g.,A, o or u keeps it guh."
-- **Try 3:** cloze: "Yoni saw a ___ eat leaves from a tall tree." giraffe / gate / gum → giraffe. Say: "Pick the animal word that fits." How: "Read each g word.,Which one eats leaves from tall trees?"
+- **Try 3:** listen (hears "Who is right?") Dovi reads *gym* with guh. Shmuli reads it with juh.: Shmuli: juh / Dovi: guh → Shmuli: juh **(mistake screen)**. Prompt: "Dovi reads *gym* with guh. Shmuli reads it with juh.". Say: "Tap the boy who is right." How: "Look at the letter after the g.,E, i or y: try juh first. Is it a word?"
 - **Done:** "G before e, i or y can say *juh*. G before a, o or u says *guh*."
 
 #### READ.PHON.L03.11 · `case` · today: Read words with quiet letters
@@ -254,12 +255,12 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Learn 2:** "The note says *wrote*. The w is quiet. The e is quiet too, like a quiet e!" · tiles model w r o t e (lit: w, e)
 - **Learn 3:** "In *mb*, the b is quiet, like in comb." · tiles (hears "lamb"): l · a · mb (extra m, b). Say: "Make the animal word with a *quiet* b." How: "Say l, a, mmm.,The mmm at the end has a quiet letter."
 - **Learn 4:** "*Quiet* letters make no sound. Show it!" · MOVE: "Say knee, write, lamb. Put a finger on your lips for each quiet letter."
-- **Try 1:** write: starter "I "; keys [["wrote","write"]]; model "I wrote this note for you.". Prompt: "The boy wrote a note. One word is missing.". Say: "Finish the note. Mind the *quiet* letter." How: "The word starts with rrr.,A quiet letter comes first."
+- **Try 1:** write: starter "I "; keys [["wrote","write"]]; model "I wrote this note for you.". Prompt: "The note says: I ___ this note for you.". Say: "Write the note with the missing word." How: "What do you do with a pencil?,The word starts with rrr. A quiet letter comes first."
 - **Try 2:** trace: mb. Prompt: "The note has a thumb print at the bottom.". Say: "Draw *mb* on the dots. Say only mmm." How: "Draw the m with its two humps.,Add the tall b, but keep it silent."
 - **Try 3:** evidence: {"type":"evidence","q":"Read the clues on the note.","p":["The note has a thumb print.","The thumb print is very small.","Abba has big hands.","Little Dudi has small hands."],"a":3,"look":"who has a small hand","say":"Tap the sentence that names *who* left it.","how":["A small print needs a small hand.","Who in the story is small?"],"find":"Who left the note?"}. Prompt: "Read the clues on the note.". Say: "Tap the sentence that names *who* left it." How: "A small print needs a small hand.,Who in the story is small?"
 - **Done:** "Little Dudi left it! In *kn*, *wr* and mb, one letter is *quiet*."
 
-## Batch 3: .12 (src/CoreDataF3.html) .13 .14 .15 (src/CoreDataF1.html)
+## Batch 3: .12 .13 .14 .15 (in the unit file src/U_G2_READ_PHON.html)
 
 ### .12 Phone and Photo (boy's #11) · `workshop` · the siyum class book
 - **Checks:** photograph, ph says fff (learn 1; Try 1 trace) · telephone spelling (learn 3 photo vs foto: words spell fff with ph) · xylophone, which two letters (learn 1 p + h = fff; Try 2 web).
@@ -291,11 +292,12 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 
 ### Batch 3 as built
 
+
 #### READ.PHON.L03.12 · `workshop` · today: Read ph, which says fff
-- **Hook** (puzzle, no buttons; kpic {"type":"kpic","p":["📷","📖"]}): "The class book of the siyum says *PHOTOS*." Q: "There is no f in it. What makes the fff sound?" Pay: "*P* and *h* side by side say *fff*."
+- **Hook** (puzzle, no buttons; kpic {"type":"kpic","p":["📷","📖"]}): "The class book of the siyum says *PHOTOS*." Q: "There is no f. Which two letters say fff?" Pay: "*P* and *h* side by side say *fff*."
 - **Learn 1:** "Two letters, *p* and *h*, make one sound: *fff*. Like kn, two letters work as one." · tiles model p h = fff (lit: p, h) · tiles (hears "phone"): ph · o · n · e (extra f). Say: "Build the word with the tiles." How: "It starts with fff.,Here, two letters on one tile make that sound."
 - **Learn 2:** "Fan your hand when you see *ph*." · MOVE: "Fan your hand by your mouth. Say fff for every ph you read!"
-- **Learn 3:** "Some words spell fff with *ph*. Learn how they look." · cloze: "Avi took a ___ of the Sefer Torah." photo / foto → photo. Say: "Pick the spelling from the class book." How: "Think of the title: PHOTOS.,How did it spell fff?"
+- **Learn 3:** "Some words spell fff with *ph*. Learn how they look." · cloze: "Avi took a ___ of the Sefer Torah." photo / foto → photo. Say: "Pick the spelling from the class book." How: "Fff can be spelled f or ph.,How did the class book spell it?"
 - **Try 1:** trace: ph. Prompt: "Every word in the class book needs a ph.". Say: "Draw *ph* on the dots. Say fff as you go." How: "Go down the long stick of the p first.,Then the tall h. Breathe out fff."
 - **Try 2:** organizer web: center "ph, like phone"; cards dolphin · elephant · alphabet (extra fish, fan). Prompt: "Rabbi Pinto puts up a ph chart for the siyum.". Say: "Put each *ph* word around the middle." How: "Look for p and h side by side.,Some fff words use f."
 - **Try 3:** parts: tro + phy (extra fy, trof) = a prize cup. Prompt: "The class won a prize cup for learning all year.". Say: "Spell the *prize* word in two parts." How: "Tro is open: long o.,The end says fee, with the two letters for fff."
@@ -307,31 +309,31 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Learn 2:** "Rub out the *e* with your finger!" · MOVE: "Write bake in the air. Rub out the e with your finger. Then add ing!"
 - **Learn 3:** "A word with no *quiet e* keeps all its letters." · sort: Drop the e | Just add the ending: shape→1, braid→2, wave→1, mix→2, smile→1, twist→2. Prompt: "Words from Tatty's challah card". Say: "Sort the words: *quiet e*, or not." How: "Look at the last letter.,Is it a quiet e?"
 - **Try 1:** parts: ris + ing (extra rise, ed) = getting bigger. Prompt: "The challah grows big in the pan.". Say: "Make rise + ing." How: "Rise ends in a quiet e.,Which letter goes away before ing?"
-- **Try 2:** findall: waveing, baked, smileing, sliced, rideing, tasting → tap waveing, smileing, rideing **(mistake screen)**. Prompt: "Yehuda wrote the Friday list. Some words kept an extra e.". Say: "Find the three *mistakes* on the list." How: "Look at the letters before ing or ed.,Did a quiet e stay?"
+- **Try 2:** findall: waveing, baked, smileing, sliced, hopeed, shining → tap waveing, smileing, hopeed **(mistake screen)**. Prompt: "Yehuda wrote the Friday list. Three words are spelled wrong.". Say: "Find the three *mistakes* on the list." How: "Find the main word inside each one.,Did a quiet e stay before the ending?"
 - **Try 3:** dictation: hears "Tatty and I shaped the challah." (extra shapped, shapeed). Prompt: "The challah is ready for its braid.". Say: "Build what you and Tatty did." How: "Listen to the whole sentence.,Shape ends in a quiet e."
 - **Done:** "A *quiet e* drops before -ing and -ed."
 
 #### READ.PHON.L03.14 · `teachback` · today: Double the last letter, then add -ing
-- **Hook** (notice, no buttons; tiles model t a p p i n g (lit: p, p)): "At recess, Shmuel is *tapping* the ball. Dani is *taping* it." Q: "Look at the two words. What do you notice?" Pay: "Tapping has *two p's*. They keep the a *short*."
+- **Hook** (notice, no buttons; tiles model tapping · taping): "At recess, Shmuel is *tapping* the ball. Dani is *taping* it." Q: "Look at the two words. What do you notice?" Pay: "Tapping has *two p's*. They keep the a *short*."
 - **Learn 1:** "Grab has a *short a* and one last letter. That letter gets *doubled*." · tiles (hears "grabbing"): gra · b · b · ing (extra e). Say: "Spell grab + ing." How: "Keep the a short.,Give the b a partner. Then add ing."
 - **Learn 2:** "Clap two times for the *two* letters!" · MOVE: "Say hop: one short hop. Say hopping: clap two times for the two p's!"
-- **Learn 3:** Who's right: "Dani is happy. Add -ing to *smile*." Shmuel: smilling vs Dani: smiling → Dani. Why: "Smile has a *quiet e*. It drops. Nothing doubles."
-- **Try 1:** organizer chain: cards Hug has a short u and one g at the end. · So the g gets a partner: gg. · Then ed goes on: hugged. (extra Hug ends in a quiet e.). Prompt: "Dani hugged his friend after the game.". Say: "Make the chain for *hug + ed*." How: "What do you see at the end of hug?,What does that make you do?"
+- **Learn 3:** Who's right: "Add -ing to *smile*." Shmuel: smilling vs Dani: smiling → Dani. Why: "Smile has a *quiet e*. It drops. Nothing doubles."
+- **Try 1:** organizer chain: cards Hug has a short u and one g at the end. · So the g gets a partner. · Then ed goes on at the end. (extra Hug ends in a quiet e.). Prompt: "Dani hugs his friend after the game.". Say: "Make the chain for *hug + ed*." How: "What do you see at the end of hug?,What does that make you do?"
 - **Try 2:** storymap: hit + ing ← hitting; kick + ed ← kicked; skate + ing ← skating; bat + ed ← batted (extra skatting, kickked). Prompt: "The recess scoreboard needs its words.". Say: "Fill the scoreboard with the right spellings." How: "Look at the end of each word.,One letter after a short vowel?"
 - **Try 3:** write (answer): keys [{"w":["short"],"tip":"Tell about the vowel in get. Is it short?"},{"w":["double","doubled","two","twice","another","partner"],"tip":"Tell what you do to the last letter."}]; model "Get has a short vowel, so you double the last letter.". Prompt: "Why does get become getting?". Say: "Write the rule for *getting* in your words." How: "First tell what you see in get.,Then what you do to the last letter."
 - **Done:** "One last letter after a short vowel gets *doubled*. A quiet e drops instead."
 
 #### READ.PHON.L03.15 · `levels` · today: Change y to i before -es or -ed
-- **Hook** (wouldyou, buttons; emoji {"type":"emoji","e":"🍒","n":6}): "Eliyahu Ohana's family picks fruit at the *berry* farm." Q: "Would you pick one berry, or a whole basket?" [One berry / A whole basket] Pay: "Pick more than one, and you have *berries*. The y turned into an *i*."
+- **Hook** (wouldyou, buttons; emoji {"type":"emoji","e":"🫐","n":6}): "Eliyahu Ohana's family picks fruit at the *berry* farm." Q: "Would you pick one berry, or a whole basket?" [One berry / A whole basket] Pay: "Pick more than one, and you have *berries*. The y turned into an *i*."
 - **Learn 1:** "After a *consonant*, y turns into *i* before -es." · tiles model ch e rr y (lit: rr, y) · tiles (hears "cherries"): ch · e · rr · i · es (extra y, s). Say: "Make the fruit word for many." How: "Cherry ends in r, then y.,The y changes before the ending."
 - **Learn 2:** "Watch the *y* become an *i*!" · MOVE: "Write a big y in the air. Rub out its tail. Put a dot on top: now it is an i!"
-- **Learn 3:** "Before -ed, the *y* turns into *i* too." · findall: cried, fried, plays, tryed, spyed, babys → tap cried, fried, plays. Say: "Find the three words spelled *right*." How: "Look at the letter before the y.,A consonant before y? It turns to i before ed."
+- **Learn 3:** "Before -ed, the *y* turns into *i* too." · findall: cried, fried, dried, tryed, spyed, dryed → tap cried, fried, dried. Say: "Find the three words spelled *right*." How: "Look at the letter before the y.,A consonant before y? It turns to i before ed."
 - **Try 1:** parts: berr + ies (extra berry, s) = more than one berry. Prompt: "Level 1: fill the basket.". Say: "Build the word for many berries." How: "Berry ends in r, then y.,Change the y, then add the ending."
-- **Try 2:** organizer compare: cols Change y to i | Keep the y; rows dry | fry; cards dried · drying · fried · frying. Prompt: "Level 2: Ima's jam chart.". Say: "Fill Ima's jam chart, one word in each *box*." How: "Look at the ending: ed or ing?,With ing, the y stays."
+- **Try 2:** organizer compare: cols Change y to i | Keep the y; rows dry | carry; cards dried · drying · carried · carrying. Prompt: "Level 2: Ima's kitchen chart.". Say: "Fill Ima's kitchen chart, one word in each *box*." How: "Look at the ending: ed or ing?,With ing, the y stays."
 - **Try 3:** sort: Change y to i | Keep the y: fly + es→1, fly + ing→2, hurry + ed→1, hurry + ing→2, play + ed→2, puppy + es→1. Prompt: "Last level: Ima's word list.". Say: "Sort each word: change the *y*, or keep it." How: "Look at the letter before the y.,A vowel before y keeps the y."
 - **Done:** "*Y* after a consonant turns to *i* before -es and -ed. *-ing* keeps it."
 
-## Batch 4: .16 .17 (src/CoreDataF1.html) .18 (src/CoreDataFH4.html) .03 (src/OneBiteDataRead2.html)
+## Batch 4: .16 .17 .18 .03 (in the unit file src/U_G2_READ_PHON.html)
 
 ### .16 Helpful Endings (boy's #15) · `mission` · chesed food boxes with Moshe Abittan
 - **Checks:** painless, -less adds "without" (learn 2 move, learn 3 useless) · softness, the ending adds "being" (learn 4 kindness) · proudly, -ly says "lee, like see" (learn 4: -ly says lee).
@@ -363,6 +365,7 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 
 ### Batch 4 as built
 
+
 #### READ.PHON.L03.16 · `mission` · today: Read -ful, -less, -ly and -ness
 - **Hook** (story, no buttons; scene 📦 "Sunday chesed: food boxes for Shabbos"): "Moshe Abittan and his Abba pack *food boxes* for families." Q: "Abba says, "Be careful with the eggs!" What does careful mean?" Pay: "*Full of* care! The ending -ful adds that."
 - **Learn 1:** "An *ending* sits at the back of a word. -ful means *full of*." · tiles (hears "thankful"): thank · ful (extra less). Say: "Spell the main word, then the ending." How: "The main word comes first.,Then the ending that means full of."
@@ -375,10 +378,10 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Done:** "Endings add meaning: *-ful*, *-less*, -ly and -ness."
 
 #### READ.PHON.L03.17 · `discover` · today: Peel off un, re, pre and dis
-- **Hook** (riddle, buttons; kpic {"type":"kpic","p":["🚲","🔧","🍌"]}): "I sit at the start of a word. Peel me off!" Q: "Which part am I in "unpack"?" [un / pack] Pay: "*Un*! A part in front is a *prefix*. Peel it off."
+- **Hook** (riddle, buttons; kpic {"type":"kpic","p":["🚲","🔧","🍌"]}): "I sit at the start of a word. Peel me off!" Q: "Peel me off "unpack". What is left?" [pack / unp] Pay: "*Pack* is left! The *un* you peeled is a *prefix*."
 - **Learn 1:** "A *prefix* sits in front. The main word is the *base word*." · tiles model re fill (lit: re) · tiles (hears "repaint"): re · paint (extra un). Say: "Make the word for painting again." How: "Hear the front part first.,Then the base word."
 - **Learn 2:** "Peel the *front* like a banana skin!" · MOVE: "Hold a pretend banana. Peel the front! Peel the back! Read the middle!"
-- **Learn 3:** "*Pre* is a hint for *before*." · listen (hears "Zeidy will prewash the bike. Then he will paint it. When does he wash it?") Zeidy will prewash the bike. Then he will paint it.: before he paints / after he paints → before he paints. Prompt: "Zeidy will prewash the bike. Then he will paint it.". Say: "Listen, then pick *when* he washes it." How: "Peel off pre.,Pre is a hint for before."
+- **Learn 3:** "*Pre* is a hint for *before*." · listen (hears "Zeidy painted the bike. He had prewashed it. When did he wash it?") Zeidy painted the bike. He had prewashed it.: before he painted / after he painted → before he painted. Prompt: "Zeidy painted the bike. He had prewashed it.". Say: "Listen, then pick *when* he washes it." How: "Peel off pre. What is left?,What does pre tell you?"
 - **Learn 4:** "*Dis* is a hint for *not*. *Re* is a hint for *again*." · scene 🛞 "Eli dislikes flat tires. Zeidy fills them again: refill!"
 - **Try 1:** parts: un + pack + ing (extra re) = taking things out. Prompt: "Zeidy takes the tools out of the bag.". Say: "Build it: *prefix*, base word, then the ending." How: "The prefix goes first.,The base word sits in the middle."
 - **Try 2:** sort: Real prefix | Fake prefix: unfold→1, uncle→2, repaint→1, ready→2, dislike→1, dish→2 **(mistake screen)**. Prompt: "Eli thinks every un, re and dis is a prefix.". Say: "Sort each word: real prefix or *fake prefix*." How: "Peel off the front.,Is a real word left?"
@@ -386,24 +389,24 @@ Each batch: the builder's notes, then **the lesson as built** (rendered from the
 - **Done:** "You *peel* off the prefix and read the *base word*."
 
 #### READ.PHON.L03.18 · `workshop` · today: Hear a word and spell its pattern
-- **Hook** (challenge, no buttons; tiles model dge tch ies pp (lit: dge, tch, ies, pp)): "Shimon writes a *thank-you letter* to Dod Eli in Yerushalayim." Q: "Can you help him spell the tricky words?" Pay: "You can! Hear it, think of the *pattern*, then spell."
+- **Hook** (challenge, no buttons; tiles model dge ies pp (lit: dge, ies, pp)): "Shimon writes a *thank-you letter* to Dod Eli in Yerushalayim." Q: "Can you help him spell the tricky words?" Pay: "You can! Hear it, think of the *pattern*, then spell."
 - **Learn 1:** "After a short vowel, the j sound is spelled *dge*." · tiles model h e dge (lit: dge) · trace: dge. Say: "Draw *dge* on the dots. Say the j sound." How: "Make the round d with its tall stick.,The g hangs low. End with a small e."
-- **Learn 2:** "One last letter after a short vowel gets *doubled*." · evidence: {"type":"evidence","q":"Shimon wrote three lines for Zeidy.","p":["On Sunday, we went swimming.","Then we ate lunch.","Dod Eli's letter came."],"a":0,"look":"a double letter","say":"Tap the sentence with a *double* letter before ing.","how":["Swim has a short i and one m.","Look for the m and its partner."]}. Prompt: "Shimon wrote three lines for Zeidy.". Say: "Tap the sentence with a *double* letter before ing." How: "Swim has a short i and one m.,Look for the m and its partner."
+- **Learn 2:** "One last letter after a short vowel gets *doubled*." · evidence: {"type":"evidence","q":"Shimon wrote three lines for Zeidy.","p":["On Sunday, we went swimming.","Then we were eating lunch.","Dod Eli's note was coming."],"a":0,"look":"a double letter before ing","say":"Tap the sentence with a *double* letter before ing.","how":["Find the word that ends in ing.","Look at the letters just before ing."]}. Prompt: "Shimon wrote three lines for Zeidy.". Say: "Tap the sentence with a *double* letter before ing." How: "Find the word that ends in ing.,Look at the letters just before ing."
 - **Learn 3:** "After a consonant, y changes to *i* before -es." · tiles model p o n y → p o n ies (lit: y, ies)
 - **Learn 4:** "Spell with your *arm*!" · MOVE: "Say fudge slowly. Tap your arm for each sound: f, u, j!"
 - **Try 1:** dictation: hears "Thank you for the fudge, Dod Eli." (extra fuge,, fuj,). Say: "Spell the *first line* of the letter." How: "Listen to the line first.,Capital first, period last."
 - **Try 2:** timeline: Start "Shimon hears: clapping" · First → Next → Then · End "He writes it right!"; events Say the main word: clap → First; Short a, one last p: give the p a partner → Next; Add ing to the end → Then. Prompt: "Shimon spells the word for the line about recess.". Say: "Put Shimon's spelling steps in *order*." How: "Find the main word first.,Then fix its end."
-- **Try 3:** sort: dge: after a short vowel | ge: after a long vowel: judge→1, page→2, ledge→1, cage→2, nudge→1, stage→2. Prompt: "Shimon's word list for the letter". Say: "Say the *vowel* in each word. Then sort it." How: "Is the vowel short, like up?,Or long, like cake?"
+- **Try 3:** sort: dge | ge: bri__ over a river→1, sta__ for a play→2, le__ on a cliff→1, ca__ for a bird→2, nu__: a little push→1, pa__ in a book→2. Prompt: "Shimon's word list for the letter". Say: "Say each word. Then sort how it ends." How: "Say the whole word. Is the vowel short, like up?,Short vowel: dge. Long vowel: ge."
 - **Done:** "You *spell it back*: hear it, find the pattern, then *check*."
 
 #### READ.PHON.L03.03 · `case` · today: Read soft c and quiet letters
-- **Hook** (mystery, no buttons; kpic {"type":"kpic","p":["📜","🌧️"]}): "Rain smudged Bubby's *cooking card*: "Cut with a _nife. Pla_e it in a pan."" Q: "Which letters are missing? Look closely." Pay: "Quiet letters and *soft c* will fill the gaps."
+- **Hook** (mystery, no buttons; kpic {"type":"kpic","p":["📜","🌧️"]}): "Rain smudged Bubby's *cooking card*: "Cut with a _nife. Pla_e it in a pan. _nead the dough."" Q: "Which letters are missing? Look closely." Pay: "Quiet letters and *soft c* will fill the gaps."
 - **Learn 1:** "Act out the *quiet* letters first!" · MOVE: "Hiss like a snake when c says sss. Cover your mouth for a quiet k!"
 - **Learn 2:** "*C* before e, i or y says *sss*, like city." · tiles (hears "mice"): m · i · c · e (extra k, s). Say: "Make the word with the tiles." How: "Say m, long i, then sss.,An e comes after the sss sound."
 - **Learn 3:** "In *kn*, the k is *quiet*. Kn says nnn." · listen (hears "knit"): knit / kit / nut → knit. Say: "Listen, then tap Bubby's word." How: "Bubby's word starts with nnn.,Look for the quiet letter."
 - **Learn 4:** "Read the whole *sentence*. Then answer." · cloze: "Ima gave him cold ___." juice / jug → juice. Prompt: "Gavi was hot after the game.". Say: "Read the sentence, then pick the word that fits." How: "Read the sentence with each word.,Can you drink it?"
 - **Try 1:** storymap: the k is quiet ← knife; the w is quiet ← wrap; c says sss ← place (extra cake). Prompt: "Fill in the case file from Bubby's card.". Say: "Put each word in its *box*." How: "Look at the start of each word.,Look at the letter after any c."
-- **Try 2:** findall: wrap, nife, cut, plase, pan, rite → tap nife, plase, rite **(mistake screen)**. Prompt: "Avi copied Bubby's card. Some words are wrong.". Say: "Check Avi's copy. Find his three *mistakes*." How: "Look for the quiet letters and the soft c.,Is one missing, or swapped?"
+- **Try 2:** findall: dough, nife, cut, plase, pan, nead → tap nife, plase, nead **(mistake screen)**. Prompt: "Avi copied Bubby's card. Some words are wrong.". Say: "Check Avi's copy. Find his three *mistakes*." How: "Look for the quiet letters and the soft c.,Is one missing, or swapped?"
 - **Try 3:** trace: kn. Say: "Draw *kn* on the dots. Say nnn." How: "Draw the k with its two short lines.,Then the n. Only the n makes a sound."
 - **Try 4:** write: keys [{"w":["slice"],"tip":"Read the last sentence. What did she give him?"},{"w":["cake"],"tip":"A slice of what?"}]; model "Ima gave Dov a slice of cake.". Prompt: "What did Ima give Dov?". Say: "Write what Ima gave *Dov*." How: "Find the word gave.,Read what comes next."
 - **Done:** "Bubby's card is fixed! You read *soft c* and *quiet letters*."
