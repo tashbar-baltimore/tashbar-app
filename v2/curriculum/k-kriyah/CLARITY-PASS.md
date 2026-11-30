@@ -185,3 +185,23 @@ Partner Match (phone): the five plain letters now stand in two rows (3 + 2), big
 |---|---|---|
 | Dot Builder | Sin's left-head dot was only told, then asked first; empty orange rings stayed beside a finished letter; no "Now you!" before the Tuf/Suf tasks. | "Watch me" for Sin too (the hand puts the dot on the left head); the rings show only while there is a dot to place; "Now you!" before the Tuf/Suf tasks (and in the review). |
 | Partner Match | On a Chromebook the waiting letters' long legs ran off the bottom; on a phone they were small and bunched. | The camera shows a little more floor, the waiting letters whole with their legs; on a phone bigger, in two clear rows. |
+
+## Round 8 (2026-11-30, a new reviewer; the last 2 games plus Partner Match): Partner Match 4; Dot Builder and its review 3, fixed
+| Game | Finding | Change |
+|---|---|---|
+| Dot Builder (Unit 8) and Review: Dot Builder (Unit 9) | In "Make it Suf!" the only orange ring lit up *inside* Tuf (the one wrong place) while he carried the dot out; the dish, the right place, had no ring. A boy who let go without moving the dot heard only "Move the dot!": no rule, no hand, no count toward help, so he could loop for ever. | The ring marks only the right place: on the dish for Suf, inside the letter for Tuf. Letting go without moving the dot is a miss: "Suf has no dot. Put the dot in the dish!" / "Tuf's dot goes inside the ring!", the hand carries the dot there, then "Now you! Make it Suf." (two misses turn on the glow help). Pictures: `before-dotbuild-suf-ring-phone.jpg`, `after-dotbuild-suf-ring-phone.jpg`, `after-dotbuild-tuf-ring-phone.jpg`, `after-dotbuild-stuck-help-chromebook.jpg`. |
+
+## Round 9 (2026-11-30, another new reviewer, full look, Chromebook and phone, a wrong head, a wrong place and a stuck move): Dot Builder 4, Review: Dot Builder 4
+Small things the reviewer listed for games already at 4:
+- **Fixed:** the help hand's fingertip landed about 39 px right of the spot (on a phone, the Suf help ran off the screen); now the fingertip is on the dot, as everywhere else (`handBelow`). The help carry is slower (1.2 s, then a 0.6 s hold), like the "Watch me". Pictures: `after-dotbuild-stuck-help-phone.jpg`, `after-dotbuild-wrong-head-help-phone.jpg`.
+- **Seen, not changed:** a stuck move on Shin/Sin still hears "Put the dot on top of a head!" (it says what to do, without the hand); the review shows Sin, Tuf and Suf again but not Shin (Shin is the first thing taught in Unit 8); right and left are words only.
+
+## Final scores (every Kriyah game, Units 1–10)
+Each round re-scored, with a fresh reviewer, only the games still under 4 (as the headings above say):
+- Round 3 (all 80 games, new pictures): 46 scored 4 (11 of 15, 22 of 32, 7 of 16, 6 of 17).
+- Round 4: part 1, 9 of 19 now 4; part 2, 7 of 15 now 4.
+- Round 5: 7 of 9 now 4; part 2, My hard letters now 4.
+- Round 6: 7 of 12 now 4. Round 7: 3 of the last 5 now 4.
+- Round 8: Partner Match 4; Dot Builder and Review: Dot Builder fixed. Round 9: both 4.
+
+**Every one of the 80 Kriyah games now scores 4 or more.** None reached 5: each reviewer still listed small things (above).

@@ -96,7 +96,7 @@ export default function setup(E, { struggled, unit, game }) {
     await E.say(want === 'sav' ? 'Suf has no dot. Put the dot in the dish!' : 'Tuf’s dot goes inside the ring!');
     if (wrongInRow >= 2 || mistakes >= 3) help = true;
     const a = dot.position.clone(), b = spotPos(goodSpot(want));
-    await E.tween(700, q => { dot.position.lerpVectors(a, b, q); const [x, y] = E.toScreen(dot.position); E.hand.at(x, y); }); await E.wait(250); E.hand.hide(); await E.tween(350, q => dot.position.lerpVectors(b, a, q));
+    await E.tween(1200, q => { dot.position.lerpVectors(a, b, q); const [x, y] = E.toScreen(dot.position); E.hand.at(x - 39, y - 9); }); await E.wait(600); E.hand.hide(); await E.tween(350, q => dot.position.lerpVectors(b, a, q));
     kid.mood('calm'); busy = false; enabled = true; await E.say('Now you! Make it ' + NM(want) + '.');
   }
   async function judge() {
@@ -113,7 +113,7 @@ export default function setup(E, { struggled, unit, game }) {
       if (shape === 'ש') await moveDot('dish', 450); kid.mood('calm');
       if (E.CALM && goodSpot(want) !== at) { /* show how (K-CLARITY 16): the hand carries the dot halfway to its place, then he does it */
         const a = dot.position.clone(), b = spotPos(goodSpot(want));   /* the hand carries it all the way, then it goes back for him to do */
-        await E.tween(700, q => { dot.position.lerpVectors(a, b, q); const [x, y] = E.toScreen(dot.position); E.hand.at(x, y); }); await E.wait(250); E.hand.hide(); await E.tween(350, q => dot.position.lerpVectors(b, a, q)); }
+        await E.tween(1200, q => { dot.position.lerpVectors(a, b, q); const [x, y] = E.toScreen(dot.position); E.hand.at(x - 39, y - 9); }); await E.wait(600); E.hand.hide(); await E.tween(350, q => dot.position.lerpVectors(b, a, q)); }
       else if (E.CALM && okBtn.style.display !== 'none') { const r = okBtn.getBoundingClientRect(); E.hand.at(r.x + r.width / 2, r.y + 20, true); await E.say('It is already ' + NM(want) + '. Tap the green check!'); E.hand.hide(); }   /* already right: the hand shows the check */
       busy = false; enabled = true; await E.say((E.CALM ? 'Now you! ' : 'Try again! ') + 'Make it ' + NM(want) + '.');
     }
@@ -130,8 +130,8 @@ export default function setup(E, { struggled, unit, game }) {
   }
   async function demo(k, line) {
     want = k; busy = true; await E.say('Watch me. Make it ' + NM(k) + '!');
-    const to = goodSpot(k); let [x, y] = E.toScreen(dot.position); E.hand.at(x, y); await E.wait(400);
-    const p0 = dot.position.clone(), p1 = spotPos(to); await E.tween(1200, q => { dot.position.lerpVectors(p0, p1, q); dot.position.y += Math.sin(q * Math.PI) * .5; const [a, b] = E.toScreen(dot.position); E.hand.at(a, b); });
+    const to = goodSpot(k); let [x, y] = E.toScreen(dot.position); E.hand.at(x - 39, y - 9);   /* the fingertip, not the picture's corner, on the dot (as handBelow) */ await E.wait(400);
+    const p0 = dot.position.clone(), p1 = spotPos(to); await E.tween(1200, q => { dot.position.lerpVectors(p0, p1, q); dot.position.y += Math.sin(q * Math.PI) * .5; const [a, b] = E.toScreen(dot.position); E.hand.at(a - 39, b - 9); });
     E.hand.hide(); at = to; L.setKey && L.setKey(k); if (L.userData.dot) L.userData.dot.visible = false; E.sparkle(spotPos(to).add(new THREE.Vector3(0, .1, .4)), 16, .8); E.hop(L, .2, 300);
     await E.say(line); await E.say(E.nameLine(k)); want = null;
   }
