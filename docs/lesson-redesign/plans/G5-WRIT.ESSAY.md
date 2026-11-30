@@ -56,3 +56,12 @@
   - .08 sorts the three two-text mistakes.
   - .09 opens with a riddle and a Chanukah link, and its fix sort is 2 and 2.
   - Every write judge was tested with the reviewers' sentences. The kit shuffles "why" options.
+- Round 2 fixes (all three write judges):
+  - .07 catches swapped fuels, "both" and "similarly".
+  - .08 needs a real raven detail: by day or by sight, not after "not".
+  - .09 catches steps as endings. It takes "important" and "needed". It uses sentence:false, because the kit's small-word rule refused fair endings like "Clay lamps made dark homes bright."
+  - .07's Try 3 is now an order of Ezra's point-by-point plan. That teaches check 3.
+- Kit layout, not changed here:
+  - On .08's storymap the How box does not show.
+  - On .07's order screen, one strip sits under the Check bar at 1366x768.
+  - The organizer's note text is small on the phone.
