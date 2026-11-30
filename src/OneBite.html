@@ -292,7 +292,8 @@ if(typeof burst==='function'){ const _bu=burst; burst=function(){ if(P()||(A.vie
 /* ---------- drawing ---------- */
 let dysOn=LS.get('ob-dys')==='1';
 function bodyCls(on,p){ const bd=document.body; bd.classList.toggle('ob-on',!!on); bd.classList.toggle('ob-dys',!!on&&dysOn);
-  ['K1','B23','E45','M68'].forEach(k=>bd.classList.toggle('ob-b-'+k,!!on&&p&&p.ob&&p.ob.bite.band===k)); }
+  ['K1','B23','E45','M68'].forEach(k=>bd.classList.toggle('ob-b-'+k,!!on&&p&&p.ob&&p.ob.bite.band===k));
+  bd.classList.toggle('ob-r2',!!on&&!!(p&&p.ob&&p.ob.bite&&p.ob.bite.style!=null)); }   /* the bright look (HoS 2026-11-30, "build this into the lesson player"): Round 2 lessons only */
 const _r=render;
 render=function(){
   const p=P();
@@ -468,6 +469,7 @@ function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=s
   if(!st&&!fd&&!extraTop&&!how&&!pic&&!mm) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+mm+fd+(how||'')+'</section>'; }
 /* "tap the reason": the reasons in a shuffled order, the same for the whole activity, so the right one is not always first (data lists it first) */
 function whyOrder(s,n){ if(!s.whyOrd||s.whyOrd.length!==n){ const o=[]; for(let i=0;i<n;i++) o.push(i); for(let i=n-1;i>0;i--){ const r=Math.floor(Math.random()*(i+1)); const t=o[i]; o[i]=o[r]; o[r]=t; } s.whyOrd=o; } return s.whyOrd; }
+const OB_BIG=['blocks','tenframe','map','timeline','label','graph','fbar','barmodel','scene3d','area','sequence','coins','clock','balance','lines','polygon','partition','ruler','numberline','protractor','voice','edit','trace','combine'];   /* the big-moment kinds (tests/lib/obquality.js R2_BIG) */
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
   const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
   const tag=nf?'Practice '+(kit.i+1)+' of '+kit.acts.length:guided?'With me '+(kit.i+1)+' of '+kit.acts.length:'Your turn';
@@ -483,7 +485,8 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
   const rd=readPanel(d,stars,howBox(f,nf?K:E));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
-  const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
+  const big=nf&&ob.bite.style!=null&&OB_BIG.indexOf(d.type)>=0;   /* bright look: the big moment gets the whole width; what he reads is a band on top */
+  const inner='<div class="ob-zones'+(rd?'':' ob-solo')+(big?' ob-big':'')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
   let btn='';
   if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
@@ -508,7 +511,9 @@ const HOOK_OK=['Good thinking! Let\'s find out.','Nice guess! Let\'s see.','Hmm,
 function vHook(p){ const ob=p.ob, h=ob.bite.hook, sel=ob.hsel, hk=HOOKS[h.kind]||['🤔','Think'];
   const opts=(h.o||[]).map((o,k)=>'<button type="button" class="ob-opt ob-hopt'+(sel===k?' picked':'')+'" data-ob="hpick" data-k="'+k+'"'+(sel!=null?' disabled':'')+'>'+K(o)+'</button>').join('');
   let n=0; String(p.id).split('').forEach(ch=>{ n=(n*31+ch.charCodeAt(0))%997; });
-  const inner='<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook">'+(h.m&&h.m.type==='photo'?'':'<div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div>')+'<div class="ob-hooktxt">'+
+  const hero=ob.bite.style!=null&&h.m&&h.m.type==='photo'&&!!(h.m.file||(window.TL_PICS&&TL_PICS[h.m.id]));   /* bright look: a real opening picture fills the screen, the question sits on it */
+  const inner=hero?'<div class="ob-hero"><div class="ob-heroimg">'+model(h.m)+'</div><div class="ob-herotxt"><div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div>'+(h.t?'<p class="ob-hookt">'+K(h.t)+'</p>':'')+'<h1 class="ob-hookq">'+K(h.q)+'</h1>'+(opts?'<div class="ob-opts ob-hopts">'+opts+'</div>':'')+
+    (sel!=null?'<p class="ob-good" role="status">'+E(HOOK_OK[n%HOOK_OK.length])+'</p>':'')+'</div></div>':'<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook">'+(h.m&&h.m.type==='photo'?'':'<div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div>')+'<div class="ob-hooktxt">'+
     (h.t?'<p class="ob-hookt">'+K(h.t)+'</p>':'')+model(h.m)+'<h1 class="ob-hookq">'+K(h.q)+'</h1>'+(opts?'<div class="ob-opts ob-hopts">'+opts+'</div>':'')+
     (sel!=null?'<p class="ob-good" role="status">'+E(HOOK_OK[n%HOOK_OK.length])+'</p>':'')+'</div></div>';
   const ready=sel!=null||!(h.o&&h.o.length);
@@ -627,7 +632,7 @@ body.ob-on.lf-on .play.ob-play .qcard .how, body.ob-on .play.ob-play .qcard .how
 body.ob-on .play.ob-play .qcard.ob-fold .how{ display:none !important; }
 .ob-peek{ display:block; margin:0 0 10px; background:#EEF3FD; color:#2A55B0; border:2px solid #C9D7F5; border-radius:999px; padding:8px 16px; font-weight:800; font-size:16px; cursor:pointer; min-height:44px; font-family:inherit; }
 .ob-rescue{ margin-top:12px; background:#FFF8E6; border:2px solid #F2D58A; border-radius:16px; padding:12px 14px; font-size:17px; line-height:1.45; } .ob-rescue ol{ margin:6px 0 0 20px; padding:0; }
-body.ob-on.ob-b-K1 .play.ob-play .qtext{ font-size:26px !important; } body.ob-on.ob-b-B23 .play.ob-play .qtext{ font-size:22px !important; }
+body.ob-on.ob-b-K1 .play.ob-play .qtext{ font-size:26px !important; } body.ob-on.ob-b-B23 .play.ob-play .qtext{ font-size:22px !important; } body.ob-on.ob-b-E45 .play.ob-play .qtext, body.ob-on.ob-b-M68 .play.ob-play .qtext{ font-size:22px !important; line-height:1.35; }   /* master prompt 4.4: a Grade 4-8 check question no longer pushes its How to do it box off a Chromebook screen */
 body.ob-on .play.ob-play .opt, body.ob-on .play.ob-play .tile{ min-height:52px; }
 body.ob-dys .ob, body.ob-dys .play.ob-play{ font-family:Verdana,Tahoma,'Trebuchet MS',sans-serif !important; letter-spacing:.06em; word-spacing:.16em; line-height:1.7; }
 body.ob-dys .ob-today, body.ob-dys .ob-q, body.ob-dys .play.ob-play .qtext{ font-weight:700; }
@@ -708,6 +713,34 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-pay > span{ font-size:42px; } .ob-pay p{ margin:4px 0 0; font-size:var(--fs); line-height:1.45; } .ob-pay i{ font-style:normal; font-weight:800; }
 .ob-nf .ob-why,.ob-nf .obk-how p{ line-height:1.55; }
 @media (prefers-reduced-motion: reduce){ .ob-hookpic,.ob-card{ animation:none; } }
-`; document.head.appendChild(s); }
+
+/* ---------- the bright look (HoS 2026-11-30: "much better pictures ... much more simple for the kids to figure out what to do ... much sharper, much brighter, much more exciting to read"). Round 2 lessons only (body.ob-r2) ---------- */
+body.ob-on.ob-r2{ background:#FFF7EA !important; }
+body.ob-r2 .ob-hookq, body.ob-r2 .ob-now .ob-noww, body.ob-r2 .ob-card h2, body.ob-r2 .ob-done{ font-family:'Baloo 2','Nunito','Fredoka',system-ui,sans-serif; letter-spacing:0; }
+body.ob-r2 .ob-hookq{ font-size:calc(var(--fs) * 1.7); font-weight:800; line-height:1.05; max-width:22ch; }
+body.ob-r2 .ob-hookt{ font-size:calc(var(--fs) * 1.25); font-weight:700; color:#1F2A44; }
+body.ob-r2 .ob-now{ background:#F97316; padding:14px 20px; }
+body.ob-r2 .ob-now .ob-noww{ font-size:calc(var(--fs) * 1.5); font-weight:800; line-height:1.1; }
+body.ob-r2 .ob-now.ok{ background:#16A34A; }
+body.ob-r2 .ob-read, body.ob-r2 .ob-do{ border-radius:28px; box-shadow:0 12px 30px rgba(20,32,58,.10); }
+body.ob-r2 .ob-story{ font-size:calc(var(--fs) * 1.35); font-weight:700; line-height:1.45; } body.ob-r2 .ob-story b{ color:#C2410C; }
+/* the opening: a real picture fills the screen, the question on a bright card over it */
+.ob-hero{ position:relative; border-radius:28px; overflow:hidden; height:calc(100vh - 236px); min-height:340px; display:flex; align-items:flex-end; background:#0B1F3A; box-shadow:0 14px 34px rgba(20,32,58,.18); }
+.ob-heroimg{ position:absolute; inset:0; } .ob-heroimg .rp{ margin:0; height:100%; max-width:none !important; } .ob-heroimg .rpbox{ height:100%; aspect-ratio:auto !important; border-radius:0; }
+.ob-heroimg .rpbox img{ width:100%; height:100%; object-fit:cover; } .ob-heroimg figcaption{ display:none; }
+.ob-heroimg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(11,31,58,0) 45%,rgba(11,31,58,.55) 100%); pointer-events:none; }
+.ob-herotxt{ position:relative; margin:20px; max-width:720px; max-height:calc(100% - 40px); overflow:auto; background:rgba(255,255,255,.96); border-radius:24px; padding:18px 24px; display:flex; flex-direction:column; gap:10px; box-shadow:0 10px 26px rgba(0,0,0,.22); }
+.ob-herotxt .ob-tag{ margin:0; align-self:flex-start; } .ob-herotxt .ob-hookt{ margin:0; max-width:none; text-align:left; } .ob-herotxt .ob-hookq{ margin:0; text-align:left; }
+.ob-herotxt .ob-hopts{ justify-content:flex-start; }
+.ob:not(.ob-K1) .ob-hero{ height:calc((100vh - 236px) / var(--bw-z, 1)); min-height:calc(340px / var(--bw-z, 1)); }   /* the big-work zoom (src/BigWork.html) scales the lesson: the picture still fits the screen */
+@media (max-width:899px){ .ob-hero, .ob:not(.ob-K1) .ob-hero{ display:block; height:auto; min-height:0; background:none; box-shadow:none; overflow:visible; } .ob-heroimg{ position:relative; height:170px; border-radius:24px; overflow:hidden; } .ob-heroimg::after{ display:none; }
+  .ob-herotxt{ margin:12px 0 0; max-width:none; max-height:none; overflow:visible; box-shadow:0 8px 20px rgba(20,32,58,.08); padding:14px 16px; gap:8px; } }
+@media (max-width:600px){ body.ob-r2 .ob-hookq{ font-size:calc(var(--fs) * 1.3); } body.ob-r2 .ob-hookt{ font-size:var(--fs); } body.ob-r2 .ob-now .ob-noww{ font-size:calc(var(--fs) * 1.2); } }
+/* the big moment: what he reads is a band on top, the work gets the whole width */
+@media (min-width:900px){ .ob-zones.ob-big{ display:flex; flex-direction:column; gap:14px; }
+  .ob-zones.ob-big > .ob-read{ flex-direction:row; align-items:center; justify-content:flex-start; gap:22px; padding:14px 22px; }
+  .ob-zones.ob-big > .ob-read > .ob-story{ flex:1 1 auto; } .ob-zones.ob-big > .ob-read > .obk-how{ flex:0 1 420px; margin:0; } .ob-zones.ob-big > .ob-read > .ob-bigpic{ flex:none; } }
+`; document.head.appendChild(s);
+  try{ if(!document.getElementById('ob-font')){ const l=document.createElement('link'); l.id='ob-font'; l.rel='stylesheet'; l.href='https:'+'/'+'/fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap'; document.head.appendChild(l); } }catch(e){} }
 })();
 </script>

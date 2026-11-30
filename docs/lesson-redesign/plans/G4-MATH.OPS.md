@@ -154,3 +154,5 @@ Scores of 3 (listed, not held, CLAUDE.md ship rule): method, progression and thi
 - done: "Divide, then decide: *one more*, *drop it*, or *use* the leftover."
 - Show me fallback "How to do it": "Divide first. Then ask what the leftover means.\nEveryone needs a place? Add one more. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away."
 
+
+**Kit share (KIT-WISHLIST 25, kit-4, 2026-11-30):** .02 learn card 2 now uses the new `share` kind: he shares Zaidy's real bills ($157 among 6 grandsons) himself, trading the $100 and the $10s left, then types each share and what is left. The organizer chain stood in for it until now.

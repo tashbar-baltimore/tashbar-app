@@ -516,8 +516,9 @@ function unitNow(c){ var all=unit(c); if(!c.now) return {name:'',sk:all.sk,done:
 function unit(c){ var sk=(c&&c.skills||[]).filter(function(x){ return x[1]; }), done=sk.filter(function(x){ return x[2]; }).length; return {sk:sk,done:done,total:sk.length}; }
 function mapChips(id){ var C=cellsOf(id), out=[];
   SUBJ.forEach(function(x){ var c=C[x[0]]; if(!c||!c.level) return; var u=unit(c);
-    var un=unitNow(c); out.push(c.now?'<span title="'+E(x[2])+' Level '+c.level+', unit '+E(un.name)+' ('+un.done+' of '+un.total+' done)">'+x[1]+' '+E(x[2])+': Level '+c.level+', working on <b>'+E(skName(c.now))+'</b></span>':'<span class="done">'+x[1]+' '+E(x[2])+': Level '+c.level+' · unit done ✓</span>'); });
-  var noMR=!(C.MATH&&C.MATH.level)&&!(C.READ&&C.READ.level); return (noMR?'<span class="none">No Math or Reading level yet</span>':'')+out.join(''); }
+    var un=unitNow(c), tg='<i class="skx-ic">'+x[1]+'</i><span class="skx-tag skx-pink">'+E(x[2])+'</span><span class="skx-tag skx-violet">Level '+c.level+'</span>';   /* staff look (Moshe 2026-11-30): subject pink, level violet, done green, plain words */
+    out.push(c.now?'<span class="skx-sl" title="'+E(x[2])+' Level '+c.level+', unit '+E(un.name)+' ('+un.done+' of '+un.total+' done)">'+tg+'<span class="skx-w">working on <b>'+E(skName(c.now))+'</b></span></span>':'<span class="skx-sl done">'+tg+'<span class="skx-tag skx-green">Unit done</span></span>'); });
+  var noMR=!(C.MATH&&C.MATH.level)&&!(C.READ&&C.READ.level); return (noMR?'<span class="none skx-tag skx-yellow">No Math or Reading level yet</span>':'')+out.join(''); }
 function mapOpen(id){ boyOpen(id); }
 function boyNow(id){ var out=[], N=nowData(), T=todayData(), x=((N&&N.list)||[]).filter(function(y){ return y.sid===id; })[0];
   if(x){ var w=NOWW[x.kind]||['❗',x.kind]; out.push('<span class="'+(x.kind==='idle'?'':'hot')+'">'+w[0]+' '+E(w[1])+(x.skill?' · '+E(skName(x.skill)):'')+'</span>'); }
@@ -786,6 +787,15 @@ html,body,.wrap,main{background:var(--sk-bg)!important}
 #sh-find,html body.sh-on #sh-find #slBar{border:1px solid var(--sk-line2)!important;box-shadow:none!important;outline:0!important}body.sh-on #sh-find #slBar{border-radius:10px!important;background:#fff!important}#sh-find *{color:var(--sk-ink)!important}
 #sh-needs .nd>i{display:none!important}
 #sh-needs .nm{text-decoration:none!important}
+/* Students: each subject line is tags + plain words; the grade is a gray tag */
+html body .st-lv.mp .skx-sl{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;background:none!important;padding:2px 0!important;font:500 13px/1.4 system-ui,'Segoe UI',sans-serif!important;color:var(--sk-ink)!important}
+html body .st-lv .skx-tag{border-radius:4px!important;padding:2px 8px!important;font:600 12px/1.5 system-ui,'Segoe UI',sans-serif!important;white-space:nowrap!important}
+html body .st-lv .skx-w{background:none!important;padding:0 0 0 2px!important;font:500 13px/1.4 system-ui,'Segoe UI',sans-serif!important;color:#4B5563!important;white-space:normal!important}
+html body .st-lv .skx-w b{color:var(--sk-ink)!important;font-weight:700!important}
+html body .st-lv{flex-direction:column;align-items:flex-start;gap:2px!important}
+body.skx-noemoji .skx-ic{display:none}.skx-ic{font-style:normal}
+html body .st-gr{background:#fff!important;color:#374151!important;border:1px solid #C9CED6!important;border-radius:4px!important;font:600 12px/1.5 system-ui,'Segoe UI',sans-serif!important;padding:2px 8px!important;justify-self:start}   /* the grade keeps its box where teachers know it, but no key color (Moshe 2026-11-30) */
+html body .chip em{color:inherit!important;font-style:normal;font-weight:700;margin-left:4px}
 /* the home's three start buttons: the same action button, a little larger */
 html body #sh-page .skx-btn.skx-big,.skx-big{min-height:52px!important;font-size:15px!important;justify-content:flex-start!important;padding:10px 16px!important}
 .skx-big *{background:none!important;color:inherit!important;box-shadow:none!important}
@@ -808,8 +818,11 @@ document.querySelectorAll('#td-class .td-row button:not(.nmb)').forEach(b=>{ if(
 document.querySelectorAll('#sh-needs .nm').forEach(b=>{ b.classList.add('skx-btn'); b.style.cssText='min-height:28px!important;padding:3px 10px!important;margin:4px 6px 0 0'; });
 document.querySelectorAll('#sh-needs small').forEach(s=>{ [...s.childNodes].forEach(n=>{ if(n.nodeType===3&&/^,\s*$/.test(n.textContent)) n.textContent=''; }); });
 document.querySelectorAll('#sh-needs .nd').forEach(n=>{ const b=n.querySelector('span>b'); if(b&&!b.dataset.skx&&/not worked today/.test(b.textContent)){ b.dataset.skx=1; b.insertAdjacentHTML('beforebegin','<span class="skx-tag skx-gray" style="margin-right:8px">Not started</span>'); } });
+document.body.classList.toggle('skx-noemoji',NOEMOJI);
+document.querySelectorAll('.st-b button,.st-head button,[data-st=add]').forEach(b=>{ b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('.st-b .lvb').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
 /* pills */
-document.querySelectorAll('.chip').forEach(b=>b.classList.add('skx-pill'));
+document.querySelectorAll('.chip').forEach(b=>{ b.classList.add('skx-pill'); words(b); });
 document.querySelectorAll('select.grp').forEach(s=>{ s.style.cssText='border:1px solid #D5DAE1;border-radius:8px;min-height:36px;padding:6px 10px;font:600 14px system-ui;background:#fff;color:#111827'; });
 /* status tags in the class list */
 const ST={'needs you':['red','Needs help'],'working now':['blue','Working now'],'worked today':['green','Done today'],'not started':['gray','Not started']};
