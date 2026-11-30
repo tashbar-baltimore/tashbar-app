@@ -8,7 +8,7 @@ BUILDER seats are unlimited: a session that finds no free seat above is a builde
 
 | Seat | Role | Status | Owner (session link) | Last update (UTC) | Notes |
 |---|---|---|---|---|---|
-| coordinator | COORDINATOR | TAKEN | https://claude.ai/code/session_01BjtXCQEoEMXejxJBxThrMg | 2026-11-30 01:19 | Taken over 01:19 (last coordinator quiet since 22:03; its pass 6, #797, never went live and is folded into pass 7). Board, stale work, stuck pull requests, quality look, Flyby, 3-5 line report to the HoS. |
+| coordinator | COORDINATOR | TAKEN | https://claude.ai/code/session_01BjtXCQEoEMXejxJBxThrMg | 2026-11-30 01:19 | Taken over 01:19 (last coordinator quiet since 22:03; its pass 6, #797, never went live and is folded into pass 7). Board, stale work, stuck pull requests, quality look, 3 sample lessons, 3-5 line report to the HoS. |
 | art-desk | ART DESK | TAKEN | https://claude.ai/code/session_01AAtYyp9c99qttfgRvMsPHe | 2026-11-29 21:08 | Needs Gmail on its account. Order A1 sent (#769); its 2 pictures are #779. |
 | kit-1 | KIT BUILDER | TAKEN | https://claude.ai/code/session_01JPKZXFucNDicLmYtXdkpw5 | 2026-11-30 00:41 | write, clock (#785) and scene3d part 2 (#802) are live. Next: the top free KIT-WISHLIST line. |
 | kit-2 | KIT BUILDER | TAKEN | https://claude.ai/code/session_011PPoh5qqXBhSE5qAXu1jaw | 2026-11-30 01:16 | label, fbar, edit, balance (#780) and lines (#813) are live. Now also building row G4-MATH.ALG. (edit weak-word mode #808 is live, built by session_01F5TiU3.) |
