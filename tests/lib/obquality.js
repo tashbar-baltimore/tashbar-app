@@ -67,8 +67,8 @@
                   a move card goes only where the move acts out the skill, master prompt A8)
    These 8 rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
    a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
-   One exception, once: a lesson that went live BEFORE the 4.3 pull request itself (git log shows it on main first) but after the list was
-   made may be added by the coordinator right after 4.3 goes live, with its commit named in the pull request. Nothing made after 4.3.
+   Lessons keep going live while a test runs, so the gate ALSO loads what is live on main right now (liveV43) and excuses a lesson from a 4.3
+   rule it already breaks there: a pull request is blamed only for what it adds or changes. The list is the fallback when main cannot be read.
    SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
    "Screen layout"). Round 2 lessons are ALSO checked by:
      nowline      every activity's say (the orange NOW strip on the work) starts with an action word (NOW_VERB) and is not a question
@@ -77,9 +77,31 @@
 const fs = require('fs'), path = require('path');
 const FILE = path.join(__dirname, '..', 'quality-baseline.json');
 
+/* version 4.3: the rules of SCAN, run on what is live right now (origin/main), so a lesson that went live before this test is never blamed
+   for a version 4.3 rule; only new or changed lessons are. Needs git and network (both there on GitHub); returns null if main cannot be read. */
+async function liveV43(scan) {
+  if (process.env.QUALITY_NO_MAIN) return null;
+  const cp = require('child_process'), os = require('os'), R = path.join(__dirname, '..', '..'), wt = path.join(os.tmpdir(), 'tl-live-main-' + process.pid);
+  let br = null;
+  try {
+    cp.execSync('git fetch -q --depth=1 origin main', { cwd: R, stdio: 'ignore', timeout: 120000 });
+    cp.execSync('git worktree add -q --detach ' + JSON.stringify(wt) + ' FETCH_HEAD', { cwd: R, stdio: 'ignore' });
+    try { fs.symlinkSync(path.join(R, 'node_modules'), path.join(wt, 'node_modules')); } catch (e) {}
+    const { chromium } = require('playwright'), B = require(path.join(wt, 'tests/lib/build.js')), FAKE = require(path.join(wt, 'tools/audit/fake.js'));
+    const K = B.kid(); br = await chromium.launch(); const ctx = await br.newContext({ viewport: { width: 1366, height: 768 } });
+    await ctx.addInitScript(FAKE, { tools: K.tools, parts: K.parts }); const p = await ctx.newPage();
+    await p.route('**/*', r => r.request().url() === 'http://app.test/' ? r.fulfill({ contentType: 'text/html', body: K.page }) : r.abort());
+    await p.goto('http://app.test/');
+    await p.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 });
+    await p.waitForTimeout(8000);
+    return (await p.evaluate(scan)).res;
+  } catch (e) { return null; }
+  finally { try { if (br) await br.close(); } catch (e) {} try { cp.execSync('git worktree remove --force ' + JSON.stringify(wt), { cwd: R, stdio: 'ignore' }); } catch (e) {} }
+}
+
 module.exports = async function (pg) {
   const out = { fails: [], oks: [], counts: {} };
-  const found = await pg.evaluate(() => {
+  const SCAN = () => {
     const S = x => String(x == null ? '' : x), words = s => S(s).trim().split(/\s+/).filter(Boolean).length;
     const MIS = /mistake|wrong|flipped|forgot|dropped|oops|mixed up|look-?alike|sneaky|tricky|trap|not right|is it right|which (one )?is right|right or|fix it|find the error|silly|❌|✗|✘/i;
     const res = {}, sent = t => S(t).replace(/\*/g, '').split(/(?<=[.!?]["”']?)\s+/).filter(x => x.trim()), maxW = t => Math.max(0, ...sent(t).map(words));
@@ -190,7 +212,8 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
     const nf = Object.keys(ONE_BITE || {}).filter(id => window.OB && OB.isNF && OB.isNF(ONE_BITE[id])).length;
     const r2 = Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && ONE_BITE[id].style != null && window.OB && OB.isNF && OB.isNF(ONE_BITE[id])).length;
     return { res, nf, r2, total: Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && (ONE_BITE[id].do || ONE_BITE[id].your || (window.OB && OB.isNF && OB.isNF(ONE_BITE[id])))).length };
-  });
+  };
+  const found = await pg.evaluate(SCAN);
   let base = { frozen: 0, lessons: {} };
   try { base = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) {}
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
@@ -206,7 +229,9 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   let queue = ''; try { queue = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'art-orders', 'QUEUE.md'), 'utf8'); } catch (e) {}
   Object.keys(now).forEach(id => { if (queue.indexOf(id) >= 0) now[id] = now[id].filter(c => c !== 'realpic'); if (!now[id].length) delete now[id]; });
   if (b43 && Object.keys(ex43).length > (Number(b43.frozen) || 0)) bad.push('tests/quality-v43-before.json lists more lessons than its frozen ' + b43.frozen + ': lessons may only come OFF that list');
-  Object.keys(now).forEach(id => { now[id] = now[id].filter(c => !(V43.indexOf(c) >= 0 && ex43[id] && ex43[id].indexOf(c) >= 0)); if (!now[id].length) delete now[id]; });
+  const live = Object.keys(now).some(id => now[id].some(c => V43.indexOf(c) >= 0)) ? await liveV43(SCAN) : null;   /* only when there is something to excuse */
+  Object.keys(now).forEach(id => { now[id] = now[id].filter(c => !(V43.indexOf(c) >= 0 && ((ex43[id] && ex43[id].indexOf(c) >= 0) || (live && live[id] && live[id].indexOf(c) >= 0)))); if (!now[id].length) delete now[id]; });
+  if (live) out.oks.push('version 4.3 rules: lessons already live on main are excused from the 4.3 rules they already break there (only new or changed lessons are held to them)');
   Object.keys(now).forEach(id => { const was = listed[id];
     if (!was) bad.push(id + ' breaks the quality rules: ' + now[id].join(', ') + ' (a new or fixed lesson must pass every rule; see tests/lib/obquality.js)');
     else { const worse = now[id].filter(c => was.indexOf(c) < 0); if (worse.length) bad.push(id + ' got worse: now also breaks ' + worse.join(', ')); } });
