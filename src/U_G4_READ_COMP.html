@@ -93,10 +93,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say:'Sort each quote: copied exactly, or changed.', how:['Line the quote up with the page.','One changed word means it is not exact.'],
         why:{q:'Why is "It must eat many times a day" not exact?', o:['The page says every day','It is too short','It has no capital'], a:'The page says every day'}},
       {type:'organizer', shape:'compare', story:HUM.join(' '), cols:['Exact quote','In my own words'], rows:['Wings','Food'],
-        cards:['"Its wings can beat fifty times a second, or more."','Its wings can flap about fifty times each second.','"It drinks nectar with a long tongue."','It sips flower juice with its long tongue.'], extra:['It drinks water with a short tongue.','"It drinks nectar with a short tongue."'],
+        cards:['"Its wings can beat fifty times a second, or more."','Its wings flap fifty times a second, or even faster.','"It drinks nectar with a long tongue."','It sips flower juice with its long tongue.'], extra:['It drinks water with a short tongue.','"It drinks nectar with a short tongue."'],
         say:'Fill Pinchas\'s card: a quote and own words for each.', how:['A quote has quote marks and the exact words.','Own words say the same thing a new way.'],
         why:{q:'How do you know a quote is exact?', o:['Every word matches the text','It has big words','It is short'], a:'Every word matches the text'}},
-      {type:'write', q:'Say it in your own words: "At night, it rests in a deep, cold sleep."', p:['At night, it rests','rests in a deep','a deep, cold sleep'],
+      {type:'write', q:'Say it in your own words: "At night, it rests in a deep, cold sleep."', p:'At night, it rests in a deep, cold sleep.', traps:[{w:['rests in a deep','deep cold sleep','cold sleep'], tip:'Those are the page\'s words. Say it your own way.'}],
         keys:[{w:['night','dark','evening','nighttime','sunset','sundown','sun goes down','sun sets'], tip:'Tell when it happens.'},{w:['sleep','sleeps','rest','rests','asleep','nap','naps'], tip:'Tell what it does.'},{w:['deep','deeply','hard','sound','cold','chilly','heavy'], tip:'Tell what kind of sleep it is.'}],
         own:true, min:5, max:20, model:'When it gets dark, the bird goes into a very deep sleep.',
         say:'Write it your way. Keep the meaning true.', how:['Say what happens and when.','Use your own words, not the text\'s.']} ],
@@ -107,7 +107,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Two braided loaves sat under a towel.', 'Ima was asleep on the couch, still in her apron.', 'A note on the oven said, "Do not open!"'];
   L('READ.COMP.L05.08', { style:'discover', band:'E45', pic:'🍞', today:'Climb the ladder: a clue plus what I know makes an inference',
     why:'Writers do not tell everything. Clues and what you know fill the gaps.',
-    hook:{ kind:'predict', pic:'🚪', m:{type:'scene', e:'🚪👃', t:'Shimon opens the front door.'},
+    hook:{ kind:'predict', pic:'🚪', m:{type:'scene', e:'🚪👃', t:'A warm, sweet smell fills the hall.'},
       t:'Shimon opens the door. Something smells warm and sweet.', q:'What happened in the kitchen?', o:['Someone baked','The oven broke','A guest came'],
       pay:'*Someone baked!* A clue plus what you know told you.' },
     learn:[
@@ -126,11 +126,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say:'Build the ladder: clue, what you know, inference.', how:['Start with the clue from the story.','Add what you know.','Then say what must be true.'],
         why:{q:'Why is "something is still baking" an inference, not a guess?', o:['A clue and what I know hold it up','The story says it word for word','It is a fun idea'], a:'A clue and what I know hold it up'}},
       {type:'sort', story:'Reuven ran into class late. His tzitzis were muddy. He held a ball under his arm. He was breathing hard.', bins:['Inference','Wild guess'],
-        cards:[['Reuven played ball at recess.',0],['Reuven is tired from running.',0],['Reuven will be a famous player.',1],['Reuven has a new puppy.',1]],
+        cards:[['Reuven got dirty outside.',0],['Reuven is tired from running.',0],['Reuven will be a famous player.',1],['Reuven has a new puppy.',1]],
         say:'Sort each idea: inference or wild guess.', how:['Look for a clue that holds it up.','No clue? It is a wild guess.'],
         why:{q:'Why is "Reuven has a new puppy" a wild guess?', o:['No clue holds it up','Puppies are fun','It is too short'], a:'No clue holds it up'}},
       {type:'write', q:'What was Reuven doing? Write your inference and a clue.', p:['Reuven ran into class late.','His tzitzis were muddy.','He held a ball under his arm.','He was breathing hard.'],
-        keys:[{w:['played','playing','game','recess','soccer','football','catch','sports','run','running','rushed','kick','kicking','outside','basketball','baseball'], tip:'What was Reuven doing before class?'},{w:['muddy','mud','dirty','breathing','breath','ball'], tip:'Add a clue from the story.'}],
+        keys:[{w:['played','playing','game','recess','soccer','football','catch','sports','run','running','rushed','kick','kicking','outside','basketball','baseball'], tip:'What was Reuven doing before class?'},{w:['muddy','mud','dirty','breathing','breath','ball','ran','late'], tip:'Add a clue from the story.'}],
         min:6, max:25, model:'Reuven was playing ball outside, because his tzitzis were muddy.',
         say:'Write what Reuven was doing, with one clue.', how:['Pick a clue from the story.','Add what you know.','Write the inference.']} ],
     done:'Climb the ladder: a *clue*, what you *know*, then the *inference*.' });
@@ -157,12 +157,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play:[
       {type:'write', q:'How does Rabbi Toledano feel? Write the feeling and the clue.', p:SIYUM,
         traps:[{w:['sad','upset'], tip:'Look again: everyone is singing. Can tears be happy here?'}],
-        keys:[{w:['happy','proud','moved','glad','joy','joyful','touched','thankful','emotional','nachas','naches','grateful','overjoyed','pleased','delighted'], tip:'Name a feeling.'},{w:['wiped','eyes','tears','crying','cried'], tip:'Add the clue from the story.'}],
+        keys:[{w:['happy','proud','moved','glad','joy','joyful','touched','thankful','emotional','nachas','naches','grateful','overjoyed','pleased','delighted'], tip:'Name a feeling.'},{w:['wiped','eyes','tears','crying','cried','singing','sang'], tip:'Add the clue from the story.'}],
         min:5, max:20, model:'Rabbi Toledano feels proud, because he wiped his eyes.',
         say:'Write the rebbe\'s feeling and your clue.', how:['Find Rabbi Toledano in the story.','What does he do?','Name the feeling it shows.'],
         why:{q:'Why can tears mean happy here?', o:['Everyone is singing at a happy siyum','Tears always mean sad','He is tired'], a:'Everyone is singing at a happy siyum'}},
-      {type:'evidence', p:SIYUM, a:6, q:'Which family member is excited for Yechiel?', look:'a family member who is excited',
-        say:'Tap the clue that shows who is excited.', how:['Find someone in Yechiel\'s family.','What does his body do?'],
+      {type:'evidence', p:SIYUM, a:6, q:'Which person, by name, shows he is excited?', look:'a named person who is excited',
+        say:'Tap the clue that shows who is excited.', how:['Look for a person\'s name.','What does his body do?'],
         why:{q:'Why does that show excited?', o:['Jumping up and down shows excitement','Little brothers are loud','He is sitting still'], a:'Jumping up and down shows excitement'}},
       {type:'edit', story:SIYUM.join(' '), t:'At the end, the people in the room felt bored.', fix:[{at:'bored', to:'joyful', o:['sleepy','angry'], why:'They burst into singing.', hint:'What did the room do?'}],
         say:'Fix the feeling word so the clues prove it.', how:['Find what the room did.','Swap in the feeling it shows.']} ],
@@ -176,12 +176,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('READ.COMP.L05.06', {
     'Claim: the yellow was in the leaf all summer. Which sentence proves it?': 'Read the claim. What must the sentence show?\nA true sentence is not enough.\nPick the one that shows the claim.',
     'Claim: weather makes maple reds brighter. Which sentence proves it?': 'The claim is about weather.\nFind a sentence that talks about weather and red.',
-    'Claim: chlorophyll helps the tree get food. Which sentence proves it?': 'The claim is about food.\nFind the sentence about chlorophyll and food.' });
+    'Claim: chlorophyll helps the tree get food. Which sentence proves it?': 'What does the claim say chlorophyll does?\nFind the sentence that shows that.' });
   HOW('READ.COMP.L05.07', {
     'Which quote is copied exactly from the text?': 'Line the quote up with the text.\nCheck every word, one by one.\nOne changed word means it is not exact.',
     'Which is own words that stay true to the text?': 'Own words have no quote marks.\nThe meaning must match the text.\nCheck: does it say the same thing?' });
   HOW('READ.COMP.L05.08', {
-    'Abba\'s boots stood in a puddle, and his cheeks were bright red. What can you infer?': 'Use the clues: wet boots, red cheeks.\nAdd what you know about snow and cold.\nPick what the clues hold up.',
+    'Abba\'s boots stood in a puddle, and his cheeks were bright red. What can you infer?': 'Use the clues: wet boots, red cheeks.\nWhat makes boots wet and cheeks red?\nPick what the clues hold up.',
     'Which one is a CLUE from the text?': 'A clue is in the story itself.\nThings everyone knows are not clues.',
     'Tzvi says, "They are going to the beach today." Is that an inference?': 'Look for a clue that holds it up.\nNo clue? It is a wild guess.' });
   HOW('READ.COMP.L05.09', {
