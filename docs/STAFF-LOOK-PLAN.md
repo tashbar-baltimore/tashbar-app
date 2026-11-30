@@ -25,6 +25,9 @@ No money (green or T$) on staff screens. Number boxes on Today get a thin left b
 ## Emojis: may have to come back
 The test look takes emojis out of the top bar, buttons and headings. **Moshe (30 Nov): the Head of School is attached to the emojis, so this may be reverted.** Build it so emojis are removed in ONE place (one switch in the staff look file), not by editing every page, so turning them back on is one line.
 
+## Guard
+`tests/lib/stafflook.js` (in `node tests/run.js`) checks Home, Today and Students at 1366 and 390 px: no underlined actions, one button look, only the seven key colors, plain-word tabs (while `NOEMOJI` is on), the Color key opens and closes, the grade in its white box. Add each new page to it as it moves to the new look.
+
 ## Status
 - Built (Moshe approved the pictures, 30 Nov): the last script in `src/StaffHome.html` ("STAFF LOOK"). The emoji switch is `NOEMOJI` at its top. Top bar and Color key on every staff page; Home and Today fully on the new look. Pictures: `docs/screens/staff-look-*.jpg`.
 - Students done (30 Nov, Moshe: "the topics are not red ... blue writing"): each subject line is a pink subject tag + violet level tag + plain "working on ..." (no blue); unit done = green tag; "No Math or Reading level yet" = yellow (waiting on you); grade = a white box with a thin gray border, in the same place as before (Moshe: teachers know where it is; no key color, since a grade is not a status); Set level / Open plain buttons. Pictures: `docs/screens/staff-students-*.jpg`.
