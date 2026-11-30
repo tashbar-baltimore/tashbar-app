@@ -784,6 +784,8 @@ Object.assign(TL_DO, (function(){
   f: SA(function(it){ var q = Q(it), m;
    if ((m = q.match(/short hand is just past (\d+)\. The long hand points to (\d+)/i)))
     return 'The short hand is just past ' + m[1] + ', so the hour is ' + m[1] + '.\nThe long hand is on ' + m[2] + '. Count by 5s, one count for each number from 1 to ' + m[2] + '.\nPut the hour, then the minutes. Tap that time.';
+   if ((m = q.match(/short hand is between (\d+) and (\d+)\. The long hand points to (\d+)/i)))
+    return 'The short hand is between ' + m[1] + ' and ' + m[2] + '. It has not reached ' + m[2] + ' yet, so the hour is ' + m[1] + '.\nThe long hand is on ' + m[3] + '. Count by 5s, one count for each number from 1 to ' + m[3] + '.\nPut the hour, then the minutes. Tap that time.';
    if ((m = q.match(/long hand points to (\d+)/i)))
     return 'Each number on the clock is 5 minutes.\nCount by 5s, one count for each number from 1 to ' + m[1] + '.\nType the number you stop on.';
    if (/a\.m\.|p\.m\.|…/.test(q) || /morning|afternoon|night|evening/i.test(q))
@@ -966,7 +968,7 @@ Object.assign(TL_DO, (function(){
  'MATH.FRAC.L04.02': { s: 'Count all the equal parts. That number goes on the bottom.\nCount the parts that are shaded or eaten. That number goes on the top.\nTap or type your answer.',
   f: SA(function(it){ var q = Q(it), m;
    if ((m = q.match(/into (\d+) equal pieces and ate (\d+)/i)))
-    return 'The challah has ' + m[1] + ' equal pieces. That number goes on the bottom.\nHe ate ' + m[2] + '. That number goes on the top.\nTap the fraction with ' + m[2] + ' on top and ' + m[1] + ' on the bottom.';
+    return 'Example: a challah in 5 pieces, 2 eaten, is 2/5.\nCount all the pieces: that is the bottom.\nCount the eaten (blue) pieces: that is the top. Tap it.';
    if (/fraction of the bar is blue/i.test(q))
     return 'Count all the boxes in the bar, blue and white. That number goes on the bottom.\nCount only the blue boxes. That number goes on the top.\nTap the fraction that matches.';
    if (/how many equal parts/i.test(q))
@@ -980,34 +982,34 @@ Object.assign(TL_DO, (function(){
    if (/red dot/i.test(q)) return 'Count all the equal jumps from 0 to 1. That is the bottom number.\nCount the jumps from 0 to the red dot. That is the top.\nTap the fraction that matches.';
    return ''; }) },
 
- 'MATH.FRAC.L04.03': { s: 'Two fractions are equal when you can multiply the top and bottom of one by the same number to get the other.\nMake the bottoms the same, then compare the tops.\nTap or type your answer.',
+ 'MATH.FRAC.L04.03': { s: 'Equal fractions cover the same amount of the same whole.\nCut each piece again: the top and bottom grow the same way.\nExample: 1/5 = 2/10.',
   f: SA(function(it){ var q = Q(it), m, f = frs(q);
    if (/^Are /i.test(q) && f.length === 2){ var L = lcm(f[0][1], f[1][1]), a = f[0][0] * L / f[0][1], b = f[1][0] * L / f[1][1];
     var s1 = 'Make the bottoms the same: ' + L + '.', parts = [];
     if (f[0][1] !== L) parts.push(f[0][0] + '/' + f[0][1] + ' = ' + a + '/' + L + ' (times ' + (L / f[0][1]) + ' on top and bottom)');
     if (f[1][1] !== L) parts.push(f[1][0] + '/' + f[1][1] + ' = ' + b + '/' + L + ' (times ' + (L / f[1][1]) + ' on top and bottom)');
-    return s1 + ' ' + parts.join('. ') + '.\nNow compare ' + a + '/' + L + ' and ' + b + '/' + L + '.\nSame tops: tap Yes. Different tops: tap No.'; }
+    return 'Picture both fractions on two same-size bars.\nCut the bigger pieces into smaller ones until both bottoms match. Example: 1/5 = 2/10.\nNow do the tops match too? Then the fractions are equal.'; }
    if ((m = q.match(/(\d+)\/(\d+)\s*=\s*\?\/(\d+)/))){ var k = +m[3] / +m[2];
-    return 'The bottom went from ' + m[2] + ' to ' + m[3] + '. That is times ' + k + '.\nDo the same to the top: ' + m[1] + ' × ' + k + ' = ?\nType it.'; }
+    return 'Example: 1/5 = ?/10. The bottom went times 2, so the top goes times 2: 2/10.\nNow your bottoms: ' + m[2] + ' to ' + m[3] + '. Times what?\nDo the same to the top. Type it.'; }
    if ((m = q.match(/equal to (\d+)\/(\d+)/i)))
-    return 'Take each choice. How many times bigger is its bottom than ' + m[2] + '?\nMultiply the top, ' + m[1] + ', by that same number.\nIf you get the choice\'s top, it is equal. Tap it.';
+    return 'Picture each choice on a bar the same size as ' + m[1] + '/' + m[2] + '.\nCut each of your pieces into 2, 3 or 4 equal pieces.\nDoes a choice cover just the same amount? Tap it.';
    return ''; }) },
 
  'MATH.FRAC.L04.04': { s: 'The bottom number tells how many pieces make 1 whole.\nTop and bottom the same means exactly 1 whole.\nTo find how many wholes, divide the top by the bottom.',
   f: SA(function(it){ var q = Q(it), m;
    if (/equal to 1 whole/i.test(q)) return '1 whole means you have all the pieces.\nSo the top and the bottom are the same number.\nTap the fraction where they match.';
    if ((m = q.match(/(\d+)\/1\s*=/))) return 'The bottom 1 means 1 piece makes a whole.\nSo ' + m[1] + ' pieces make ' + m[1] + ' groups of 1.\nHow many wholes is that? Type it.';
-   if ((m = q.match(/(\d+)\/(\d+)\s*=/))) return 'The bottom ' + m[2] + ' means ' + m[2] + ' pieces make 1 whole.\nHow many groups of ' + m[2] + ' are in ' + m[1] + '? ' + m[1] + ' ÷ ' + m[2] + ' = ?\nType it.';
+   if ((m = q.match(/(\d+)\/(\d+)\s*=/))) return 'Example: 10/5. 5 pieces fill 1 whole, so 10 pieces fill 2 wholes.\nHere ' + m[2] + ' pieces fill 1 whole.\nHow many wholes do ' + m[1] + ' pieces fill? Type it.';
    return ''; }) },
 
  'MATH.FRAC.L04.05': { s: 'Same bottoms: the bigger top is bigger.\nSame tops: the smaller bottom is bigger, because the pieces are bigger.\nTap your answer.',
   f: SA(function(it){ var q = Q(it), f = frs(q), m; if (f.length !== 2) return '';
    var A = f[0], B = f[1];
    if ((m = q.match(/^(\w+) ate \d+\/\d+[\w ]*?\. (\w+) ate/i)))
-    return (A[0] === B[0] ? 'Both ate ' + A[0] + ' piece' + (A[0] > 1 ? 's' : '') + ' on top.\nCutting into ' + A[1] + ' makes ' + (A[1] < B[1] ? 'bigger' : 'smaller') + ' pieces than cutting into ' + B[1] + '.\n' : 'Make the bottoms the same, then compare the tops.\n') + 'Who got more kugel? Tap your answer.';
+    return (A[0] === B[0] ? 'Picture two same-size kugels.\nThe smaller bottom number means bigger pieces. Example: 1/9 of a kugel is more than 1/10.\n' : 'Make the bottoms the same, then compare the tops.\n') + 'Who got more kugel? Tap your answer.';
    var sign = '\nTap < if the left is smaller, > if the left is bigger, = if they are the same.';
-   if (A[1] === B[1]) return 'Both have ' + A[1] + ' on the bottom, so the pieces are the same size.\nCompare the tops: ' + A[0] + ' and ' + B[0] + '.' + sign;
-   if (A[0] === B[0]) return 'Both have ' + A[0] + ' on top.\nThe smaller bottom has bigger pieces: ' + Math.min(A[1], B[1]) + ' pieces are bigger than ' + Math.max(A[1], B[1]) + ' pieces.' + sign;
+   if (A[1] === B[1]) return 'Same bottoms mean same-size pieces.\nMore shaded pieces is more. Example: 7/10 > 3/10.' + sign;
+   if (A[0] === B[0]) return 'Same tops: both have the same number of pieces.\nThe smaller bottom means bigger pieces. Example: 2/5 > 2/7.' + sign;
    var L = lcm(A[1], B[1]);
    return 'Make the bottoms the same: ' + A[0] + '/' + A[1] + ' = ' + (A[0] * L / A[1]) + '/' + L + ' and ' + B[0] + '/' + B[1] + ' = ' + (B[0] * L / B[1]) + '/' + L + '.\nCompare the tops.' + sign; }) },
 
@@ -3314,7 +3316,7 @@ Object.assign(TL_DO,{
    "Write three sentences: one with have or has, one with had, and one with will have. For example: I have finished my homework. Write in the box, or on paper and take a photo. Then tick each box.": "Think of something done up to now: has or have.\nSomething done before another past thing: had.\nSomething done by a future time: will have.",
    "Which word should replace has? Had, or will?": "Find the time clue: yesterday, the past.\nThe davening began even earlier.\nTap the helper for the earlier past.",
    "Last year, before Pesach came, we ___ the whole house. Had cleaned, or will have cleaned?": "Find the time clue: last year, the past.\nThe cleaning came first.\nTap the helper for the earlier past.",
-   "By Friday, I ___ all my Mishnayos. Will have learned, or had learned?": "Find the time clue: by Friday, still coming.\nUse the helper for finished by a future time.\nTap that one.",
+   "By next Friday, I ___ all my Mishnayos. Will have learned, or had learned?": "Find the time clue: by Friday, still coming.\nUse the helper for finished by a future time.\nTap that one.",
    "Yosef ___ just come home, so he is still wearing his coat. Has, or had?": "Find the clue: he is still wearing his coat, right now.\nFor up to now, use the helper for now.\nTap that one.",
    "Which helper touches right now? Have, or had?": "Picture the time line.\nFind the helper that reaches up to now.\nTap that one.",
    "I ___ eaten already. Have, or will?": "Already means finished up to now.\nPick the helper for up to now.\nTap that one.",

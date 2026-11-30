@@ -43,7 +43,7 @@
              its tip and counts as a try, and after 2 tries "One good way" shows. NO answer is marked right by key words alone: when every
              key is found he still compares his own with one good way and taps "Mine says it all" (offered only for the exact words that found every part and
              hit no trap; the box locks until he taps "Let me fix mine") or "Let me fix mine"; a 4th try that still misses shows his words and one good way. traps:[{w:[...], tip}] name wrong
-             ideas (soft:true for a small detail: a note, not a try; a GIST or summary also catches "I think", "boring"). With a starter, min and max count his own words. A phrase key may skip one word ("from a tall tree"). With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
+             ideas (soft:true for a small detail: a note, not a try; a GIST or summary also catches "I think", "boring"). With a starter, min and max count his own words. A phrase key may skip one word ("from a tall tree"). A missing-word trap {adj:true, w:['went shul', 'wanted give up']} matches only words that touch, so "went to shul" is fine; it is a soft note that names the spot (Look at "went shul". Read it out loud. Is a small word missing?) unless tip says more, never a try; a colon, dash, quote mark or new line between the words is a break. With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
              (-s, -ed, -ing) still count; numbers must be exact. order:[0, 1, 2] (key numbers) asks for those keys in that order, sentence by sentence
              (a retell: start, middle, end, lesson); a lesson word in the middle does not count; out of order gives orderTip (or "tell the parts in order")
              as a try, and the last key not at the end gives its own tip. After a right answer the model shows as "Another good way". The model must pass its own
@@ -83,6 +83,9 @@
    clock     {type:'clock', h:7, m:35} he sets the hands of a geared clock (drags the long hand, or uses the arrows); {type:'clock', h:2, m:15, add:45}
              elapsed: from 2:15 he moves the long hand 45 minutes on; the face shades the time passed (KIT-WISHLIST line 10). step: 5|10|15|30|60.
              The digital time shows only in "Do it with me" and after he finishes. Misses teach (which hand, swapped hands, the next-hour mistake).
+   partition {type:'partition', rows:3, cols:5, ask:'multiply', unit:'panes'}   (KIT-WISHLIST 17)
+             he splits an empty rectangle into equal rows and columns by tapping dots on its edges (a dot every half square), then counts
+             the squares (count) or picks rows x columns (multiply). Unequal parts get a note and their lines turn red. Details at T.partition below.
    coins     {type:'coins', total:37, coins:['q','d','n','p'], fewest:false, hide:false}   tap (or drag) drawn coins into the purse to make the amount ('D' = a dollar bill);
              fewest:true asks for the fewest coins; hide:true leaves the values off the coin names (he knows each coin by its look)
    lines     {type:'lines', t:'Bubby lets me braid the challah.', cols:19, rows:3, indent:true}   (KIT-WISHLIST line 18)
@@ -95,6 +98,10 @@
              he PUTS fractions, decimals or whole numbers on a number line: picks a point, taps or drags it onto its mark (or ◀ ▶), Check.
              cut:true: he first cuts each whole into equal parts. then: compare two points (<, >, =) or round one to the nearer end.
              m:{type:'numberline', ...} draws the line with its points, as a picture. Details at T.numberline below.
+   ruler     {type:'ruler', unit:'in'|'cm', to:8, from:2, len:5, name:'crayon'}   (KIT-WISHLIST 15)
+             he slides the thing to 0 on a drawn ruler (◀ / ▶), types its length, Check. slide:false = count the spaces. Details at T.ruler below.
+   protractor {type:'protractor', mode:'measure'|'draw', angle:60, base:'right'|'left', start:90}   (KIT-WISHLIST 22)
+             a two-scale protractor on the angle: he types the size (measure) or turns the ray (draw), reading from the 0 on the flat ray. Details at T.protractor below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -1311,18 +1318,18 @@
   /* ws = his words, with '|' where a clause ends (, ; . ! ? but so); a phrase key may skip one extra word between its words ("from a tall tree");
      a key up to 6 words after not, never, no, nobody, refused, failed, tried, too ... in the same clause (clauses end at , ; . but so and then
      until because when) does not count; a key with neg:false is never cancelled ("couldn't reach his kite" still names the kite) ("nobody could get it down") */
-  function wrHas(ws, form, noNeg, exact) { return wrAt(ws, form, noNeg, exact, 0) >= 0; }
-  function wrAt(ws, form, noNeg, exact, from) { var f = wrWords(form); if (!f.length) return -1;
+  function wrHas(ws, form, noNeg, exact, adj) { return wrAt(ws, form, noNeg, exact, 0, adj) >= 0; }
+  function wrAt(ws, form, noNeg, exact, from, adj) { var f = wrWords(form); if (!f.length) return -1;   /* adj: the words must touch (no skipped word) */
     var eq = function (w, x) { return w != null && w !== '|' && (w === x || (exact ? w.indexOf(x) === 0 && WR_END.indexOf(w.slice(x.length)) >= 0 : wrSame(w, x))); };   /* exact: a trap matches only itself plus -s, -ed, -ing */
     for (var i = from || 0; i < ws.length; i++) { if (!eq(ws[i], f[0])) continue; var at = i, ok = true;
-      for (var j = 1; j < f.length && ok; j++) { if (eq(ws[at + 1], f[j])) at++; else if (ws[at + 1] != null && ws[at + 1] !== '|' && WR_NOT.indexOf(ws[at + 1]) < 0 && eq(ws[at + 2], f[j])) at += 2; else ok = false; }
+      for (var j = 1; j < f.length && ok; j++) { if (eq(ws[at + 1], f[j])) at++; else if (!adj && ws[at + 1] != null && ws[at + 1] !== '|' && WR_NOT.indexOf(ws[at + 1]) < 0 && eq(ws[at + 2], f[j])) at += 2; else ok = false; }
       if (!ok) continue; var neg = false; if (noNeg) return i;
       for (var b = i - 1; b >= 0 && b >= i - 6 && ws[b] !== '|'; b--) { if (WR_NOT.indexOf(ws[b]) >= 0 && !(ws[b] === 'not' && /^(as|only)$/.test(ws[b + 1] || '')) && !(ws[b] === 'no' && ws[b + 1] === 'longer')) neg = true; }
       if (!neg) return i; } return -1; }
   var WR_NOT = ['not', 'never', 'no', 'cannot', 'nobody', 'nothing', 'refused', 'failed', 'without', 'too', 'tried', 'almost', 'want', 'wanted', 'wants', 'hope', 'hoped', 'hopes', 'wish', 'wished', 'would', 'will', 'going', 'planned', 'if', 'unable', 'couldnt'];   /* also: wishes and plans did not happen yet */
   function wrClauses(t) { return wrWords(S(t).replace(/[,;.!?]+|\b(but|so|and|then|until|because|when|while)\b/gi, ' qqclause ')).map(function (w) { return w === 'qqclause' ? '|' : w; }); }
   function wrKeys(d) { return (d.keys || []).map(function (k) { return isArr(k) ? { w: k.map(S) } : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip, neg: !(k && k.neg === false) }; }); }
-  function wrTraps(d) { var t = (d.traps || []).map(function (k) { return { w: (isArr(k && k.w) ? k.w : []).map(S), tip: S(k && k.tip), soft: !!(k && k.soft) }; });
+  function wrTraps(d) { var t = (d.traps || []).map(function (k) { return { w: (isArr(k && k.w) ? k.w : []).map(S), tip: S(k && k.tip) || (k && k.adj ? 'Read yours out loud, one word at a time. Is a small word missing?' : ''), soft: !!(k && (k.soft || k.adj)), adj: !!(k && k.adj), own: !!(k && S(k.tip).trim()) }; });
     if (/^(gist|summary)$/i.test(S(d.what))) t.push({ w: ['i think', 'i like', 'i feel', 'boring', 'my favorite', 'in my opinion'], tip: 'A ' + S(d.what) + ' tells what happened, not what you think. Look again.', opinion: true });
     return t; }
   function WR_KEYW(d) { var o = []; wrKeys(d).forEach(function (k) { k.w.forEach(function (f) { o = o.concat(wrWords(f)); }); }); return o; }
@@ -1360,7 +1367,7 @@
     if (/[\u0590-\u05FF]/.test(full) && !/[A-Za-z]/.test(full)) return { soft: true, msg: 'Write it in English, please. Then tap Check.' };
     if (n < mn) return { soft: true, msg: 'Write a little more: at least ' + mn + ' words. Try again.' };
     if (n > mx) return { soft: true, msg: 'Too long: ' + n + ' words. Try to say it in ' + mx + ' words or fewer.' };
-    if (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (n >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > n)) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };
+    if (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (ws.length >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > ws.length)) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };
     var cnt = {}; if (ws.some(function (w) { if (WR_SMALL.indexOf(w) >= 0) return false; cnt[w] = (cnt[w] || 0) + 1; return cnt[w] >= (WR_KEYW(d).indexOf(w) >= 0 ? 4 : 3); })) return { soft: true, msg: 'A word comes again and again. Look again: say each idea once.' };
     if (ws.some(function (w) { return WR_JUNK.indexOf(w) >= 0; })) return { soft: true, msg: 'Some words are not part of your ' + S(d.what || 'answer') + '. Take them out.' };
     if (ws.some(function (w) { return w.length >= 3 && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
@@ -1371,7 +1378,9 @@
     if (wrSent(d) && ((commas >= 2 && small < 2 && !verb) || (n >= 4 && !small && !verb && !verbish))) return { msg: 'That is a list of words. Look again: make one sentence that tells who did what.' };
     var cw = wrClauses(full);
     if (/^(gist|summary)$/i.test(S(d.what)) && (cw.filter(function (w, i) { return w === '|' && i < cw.length - 1 && cw[i + 1] !== '|'; }).length >= 4 || commas >= 4)) return { soft: true, msg: 'That is every step. A ' + S(d.what) + ' keeps the big idea. Look again: what went wrong, and how did it end?' };
-    var trap = wrTraps(d).filter(function (k) { return k.w.some(function (f) { return wrHas(cw, f, !!k.opinion, true); }); })[0];   /* "did not give up" is not the trap "gave up" */
+    var cwa = wrClauses(S(full).replace(/[:\u2014\u2013"\u201C\u201D\n\r]+|\s-+\s/g, ', ')), spot = '';   /* a missing-word trap: a colon, dash, quote mark or new line is a break too */
+    var trap = wrTraps(d).filter(function (k) { return k.w.some(function (f) { var a = wrAt(k.adj ? cwa : cw, f, !!k.opinion || k.adj, true, 0, k.adj); if (a >= 0 && k.adj) spot = cwa.slice(a, a + wrWords(f).length).join(' '); return a >= 0; }); })[0];   /* "did not give up" is not the trap "gave up" */
+    if (trap && trap.adj && !trap.own) return { soft: true, msg: 'Look at "' + spot + '". Read it out loud. Is a small word missing?' };   /* names the spot */
     if (trap) return trap.soft ? { soft: true, msg: trap.tip || 'Look again: keep the big idea.' } : { msg: trap.tip || 'Look again: is that what really happened?', trap: true };   /* soft:true (a small detail) is a note, not a try */
     var hit = K.filter(function (k) { return wrKeyHit(cw, k); }).length;
     if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !wrKeyHit(cw, k); })[0];
@@ -1396,7 +1405,7 @@
       if (d.bank != null && !(isArr(d.bank) && d.bank.length >= 2 && d.bank.length <= 10 && d.bank.every(function (x) { return typeof x === 'string' && x.trim(); }))) return 'bank must be 2 to 10 helper words';
       if (d.lines != null && [1, 2, 3, 4].indexOf(d.lines) < 0) return 'lines must be 1 to 4';
       if (d.plan != null && !(isArr(d.plan) && d.plan.length >= 2 && d.plan.length <= 4 && d.plan.every(function (x) { return S(x).trim(); }))) return 'plan must be 2 to 4 short parts (like Who, What went wrong, How it ended)';
-      if (d.traps != null && !(isArr(d.traps) && d.traps.length <= 5 && d.traps.every(function (k) { return k && isArr(k.w) && k.w.length && S(k.tip).trim(); }))) return 'traps must be up to 5 wrong ideas, each {w:[words or phrases], tip:"what to look at again"}';
+      if (d.traps != null && !(isArr(d.traps) && d.traps.length <= 5 && d.traps.every(function (k) { return k && isArr(k.w) && k.w.length && (S(k.tip).trim() || k.adj) && (!k.adj || k.w.every(function (f) { return wrWords(f).length >= 2; })); }))) return 'traps must be up to 5 wrong ideas, each {w:[words or phrases], tip:"what to look at again"}; a missing-word trap {adj:true, w:["went shul"]} needs 2 or more words in each phrase (its tip may be left out)';
       if (d.order != null && !(isArr(d.order) && d.order.length >= 2 && d.order.every(function (k, i) { return num(k) && k >= 0 && k < d.keys.length && d.order.indexOf(k) === i; }))) return 'order must list 2 or more different key numbers (from 0), in the order they must come';
       if (d.orderTip != null && !S(d.orderTip).trim()) return 'orderTip must say what to fix, like "Look again: what happened first?"';
       if (d.start && S(d.model).trim().indexOf(S(d.start).trim()) !== 0) return 'model must begin with the sentence starter (start)';
@@ -3057,6 +3066,103 @@ T.coins={ check:true,
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
   CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } @media (max-width:640px){ .obk-bank{ flex-wrap:nowrap; gap:6px; } .obk-bank .obk-cb{ flex:1 1 0; min-width:0; padding:4px 2px; border-radius:14px; } .obk-bank .obk-cb svg{ max-width:100%; height:auto; } .obk-bank .obk-cb span{ font-size:13px; line-height:1.1; text-align:center; } .obk-purse{ min-height:72px; } } .obk-coin{ display:block; }';
 
+  /* ---------- partition: he splits a rectangle into equal rows and columns by tapping where the lines go, then counts the squares (KIT-WISHLIST line 17, kit-4, 2026-11-29) ----------
+     {type:'partition', rows:3, cols:5, ask:'multiply', unit:'panes'}
+     rows, cols  how many equal rows and columns (1 to 6 each, not both 1); the rectangle is drawn empty and grows to fit its card
+                 (squares 40 to 72 px). KNOWN EXCEPTION to the 44 px rule: a dot's tap zone is half a square (20 to 36 px; about 25 px on a
+                 390 px phone with 5 columns), because equal parts need a dot every half square. So a slip is never a miss: it is a note.
+     Along the top and the left side runs a strip with a dot every half square, all dots alike. He taps the strip: a line goes from the
+     nearest dot across the rectangle (tap its dot again to take it away). Equal parts means the same number of dots between lines, which
+     he must find himself. When the right number of lines is there (after any tap, adding or taking away) it checks itself: equal, the
+     squares fill in; parts that are not the same size get a note, not a miss ("Look: the parts are not the same size"; a finger can land one dot off),
+     and the wrong lines turn red until he moves them; after two such slips the right dots glow. Too many lines is a note, never a miss. Keyboard: Tab to a strip, arrows move the ring, Enter or Space puts a line.
+     ask   count (default): then he picks how many squares; multiply: he picks rows x columns; none: drawing the lines is the whole task.
+     unit  what one square is ('panes', 'tiles'), shown in the question; o and a: your own choices (2-4); a must be the true answer.
+     After two misses the right dots glow, and so do the dots of lines in the wrong place. */
+  function ptOk(d, s) { var want = function (n) { var o = []; for (var i = 1; i < n; i++) o.push(i * 2); return o.join(','); };
+    return Object.keys(s.c).map(Number).sort(function (a, b) { return a - b; }).join(',') === want(d.cols) && Object.keys(s.r).map(Number).sort(function (a, b) { return a - b; }).join(',') === want(d.rows); }
+  function ptAD(d) { return { w: d.cols, h: d.rows, ask: d.ask, o: d.o, a: d.a }; }   /* the counting step speaks area's language: the same choices and answers */
+  function ptTrue(d) { return d.ask === 'multiply' ? d.rows + ' × ' + d.cols + ' = ' + d.rows * d.cols : String(d.rows * d.cols); }
+  function ptCheck(d, s) { var nc = Object.keys(s.c).length, nr = Object.keys(s.r).length;   /* runs after every tap on a dot */
+    if (nc > d.cols - 1 || nr > d.rows - 1) { var C = nc > d.cols - 1, need = C ? d.cols - 1 : d.rows - 1; s.msg = (C ? d.cols + ' columns' : d.rows + ' rows') + ' need ' + need + ' line' + (need === 1 ? '' : 's') + '. Tap a dot to take one away.'; return; }
+    if (nc < d.cols - 1 || nr < d.rows - 1) return;
+    if (ptOk(d, s)) { s.bad = {}; if ((d.ask || 'count') === 'none') { s.phase = 'done'; return 'ok'; } s.phase = 'ask'; speakIt(d.ask === 'multiply' ? 'Equal parts! Which one finds how many squares?' : 'Equal parts! How many squares?'); return; }
+    s.bad = {}; Object.keys(s.c).forEach(function (q) { if (+q % 2) s.bad['c' + q] = 1; }); Object.keys(s.r).forEach(function (q) { if (+q % 2) s.bad['r' + q] = 1; });
+    s.slips = (s.slips || 0) + 1; s.msg = 'Look: the parts are not the same size. Move the red lines.'; return; }   /* a note, not a miss: on a phone a finger can land one dot off */
+  T.partition = {
+    err: function (d) {
+      if (!(d.rows >= 1 && d.rows <= 6 && d.rows % 1 === 0) || !(d.cols >= 1 && d.cols <= 6 && d.cols % 1 === 0)) return 'rows and cols must be whole numbers from 1 to 6 (so it fits a phone)';
+      if (d.rows === 1 && d.cols === 1) return 'rows and cols cannot both be 1: there is nothing to split';
+      if (['count', 'multiply', 'none'].indexOf(d.ask || 'count') < 0) return 'ask must be count, multiply or none';
+      if (d.ask === 'multiply' && (d.rows < 2 || d.cols < 2)) return 'ask multiply needs at least 2 rows and 2 columns';
+      if ((d.ask || 'count') === 'none' && (d.o != null || d.a != null)) return 'ask none has no question: leave out o and a';
+      if (d.a != null && d.o == null) return 'a (the right answer) needs o (the choices)';
+      if (d.o != null) { if (!isArr(d.o) || d.o.length < 2 || d.o.length > 4) return 'o must be 2 to 4 answer choices'; if (d.o.map(S).indexOf(S(d.a)) < 0) return 'a (the right answer) must be one of o'; if (new Set(d.o.map(S)).size < d.o.length) return 'two answer choices are the same';
+        if (S(d.a) !== ptTrue(d)) return 'a must be the true answer: ' + ptTrue(d); }
+      else if ((d.ask || 'count') !== 'none' && arOpts(ptAD(d)).length < 2) return 'could not make answer choices: give o and a';
+      if (d.unit != null && (!S(d.unit).trim() || S(d.unit).length > 16)) return 'unit must be a short word, 16 letters or fewer (like panes)';
+      return ''; },
+    opts: function (d) { return (d.ask || 'count') === 'none' ? null : arOpts(ptAD(d)); },
+    init: function (d) { return { c: {}, r: {}, bad: {}, cur: { c: 1, r: 1 }, phase: 'cut', order: shufNot(arOpts(ptAD(d))), off: {} }; },
+    say: function (d) { return d.rows > 1 && d.cols > 1 ? 'Cut it into ' + d.rows + ' equal rows and ' + d.cols + ' equal columns.' : d.cols > 1 ? 'Cut it into ' + d.cols + ' equal columns.' : 'Cut it into ' + d.rows + ' equal rows.'; },
+    how: function (d) { return 'Tap the dots on the edge to draw lines. Make every part the same size: count the dots between your lines.'; },
+    sayNow: function (d, s) { return s.phase === 'ask' ? (d.ask === 'multiply' ? 'Pick the one that finds how many squares.' : 'Count the squares. Pick how many.') : ''; },   /* the orange line follows the step */
+    label: function (d) { return 'Rows and columns: ' + d.rows + ' by ' + d.cols; },
+    view: function (d, s, c) { c = c || {}; var h = '', i, done = s.phase !== 'cut', hint = c.hint && !done;
+      hint = hint || ((s.slips || 0) >= 2 && !done); var dots = function (n, side) { var o = '', set = side === 'c' ? s.c : s.r; for (i = 1; i < 2 * n; i++) { var on = set[i], glow = hint && ((i % 2 === 0 && !on) || (i % 2 && on));
+          o += '<i class="cka-ptd' + (on ? ' on' : '') + (glow ? ' obk-pulse' : '') + (!done && s.kb === side && s.cur[side] === i ? ' kb' : '') + '" style="' + (side === 'c' ? 'left:' : 'top:') + 'calc(var(--u) * ' + (i / 2) + ')"></i>'; } return o; };
+      var line = function (pos, side) { return '<i class="cka-ptl ' + side + (s.bad[side + pos] ? ' bad' : '') + '" style="' + (side === 'c' ? 'left:' : 'top:') + 'calc(var(--u) * ' + (pos / 2) + ')"></i>'; };
+      h += '<div class="cka-pt' + (done ? ' lit' : '') + '" style="--c:' + d.cols + ';--r:' + d.rows + '">';
+      h += '<span class="cka-ptk" aria-hidden="true"></span>';
+      var strip = function (side, n, word) { return '<div class="cka-pts ' + side + (n > 1 && !done ? '' : ' off') + '" data-pt="' + side + '"' + (n > 1 && !done ? ' tabindex="0" role="group" aria-label="' + word + ' edge: ' + (2 * n - 1) + ' dots. Arrows move, Enter draws or takes away a line."' : ' aria-hidden="true"') + '>' + (n > 1 ? dots(n, side) : '') + '</div>'; };
+      h += strip('c', d.cols, 'Top') + strip('r', d.rows, 'Side');
+      h += '<div class="cka-ptb" role="img" aria-label="a rectangle with ' + (Object.keys(s.r).length + 1) + ' rows and ' + (Object.keys(s.c).length + 1) + ' columns drawn">';
+      if (done) for (i = 0; i < d.rows * d.cols; i++) h += '<span class="cka-ptq" style="left:calc(var(--u) * ' + (i % d.cols) + ');top:calc(var(--u) * ' + Math.floor(i / d.cols) + ')"></span>';
+      Object.keys(s.c).forEach(function (p) { h += line(+p, 'c'); }); Object.keys(s.r).forEach(function (p) { h += line(+p, 'r'); });
+      h += '</div></div>';
+      if (!done) { var cnt = [d.cols > 1 ? 'Columns: ' + (Object.keys(s.c).length + 1) + ' of ' + d.cols : '', d.rows > 1 ? 'Rows: ' + (Object.keys(s.r).length + 1) + ' of ' + d.rows : ''].filter(Boolean).join(' · ');
+        h += '<div class="obk-row cka-ptrow"><span class="obk-note" aria-live="polite">' + cnt + '</span><button type="button" class="obk-btn" data-obk="clear">Start over</button></div>';
+        h += '<div class="cka-pthid">'; for (i = 1; i < 2 * d.cols; i++) h += '<button type="button" data-obk="cut" data-k="c' + i + '" tabindex="-1" aria-hidden="true"></button>'; for (i = 1; i < 2 * d.rows; i++) h += '<button type="button" data-obk="cut" data-k="r' + i + '" tabindex="-1" aria-hidden="true"></button>'; h += '</div>'; }
+      else if (s.phase === 'ask') { var A = ptAD(d);
+        h += '<h3 class="cka-arq">' + (d.ask === 'multiply' ? 'Which one finds how many squares?' : 'How many ' + E(d.unit || 'squares') + ' in all?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
+          return '<button class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && o === arAns(A) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + E(o) + '</button>'; }).join('') + '</div>'; }
+      return h; },
+    mount: function (root, d, s) {   /* the squares grow to fill the card (half a square is the space between dots); a tap or a key goes to a hidden button per dot */
+      var pt = root.querySelector('.cka-pt'); if (pt) { var wrap = pt.parentElement, avail = (wrap && wrap.clientWidth) || 600, U = Math.max(40, Math.min(72, Math.floor((avail - 56) / d.cols), Math.floor(300 / d.rows))); pt.style.setProperty('--u', U + 'px'); }
+      var hit = function (side, p) { var b = root.querySelector('[data-obk="cut"][data-k="' + side + p + '"]'); if (b) b.click(); };
+      Array.prototype.forEach.call(root.querySelectorAll('.cka-pts[data-pt]:not(.off)'), function (st) { var side = st.getAttribute('data-pt'), n = side === 'c' ? d.cols : d.rows;
+        st.addEventListener('click', function (e) { var r = st.getBoundingClientRect(), v = side === 'c' ? (e.clientX - r.left) / Math.max(1, r.width) * n * 2 : (e.clientY - r.top) / Math.max(1, r.height) * n * 2, p = Math.round(v);
+          if (p >= 1 && p <= 2 * n - 1) hit(side, p); });
+        st.addEventListener('keydown', function (e) { var k = e.key, cur = s.cur[side] || 1;
+          if (k === 'ArrowRight' || k === 'ArrowDown') { s.cur[side] = Math.min(2 * n - 1, cur + 1); }
+          else if (k === 'ArrowLeft' || k === 'ArrowUp') { s.cur[side] = Math.max(1, cur - 1); }
+          else if (k === 'Enter' || k === ' ') { e.preventDefault(); s.kb = side; hit(side, cur); setTimeout(function () { var f = document.querySelector('.cka-pts[data-pt="' + side + '"]'); if (f) try { f.focus({ preventScroll: true }); } catch (x) {} }, 30); return; }
+          else return;
+          e.preventDefault(); s.kb = side; Array.prototype.forEach.call(st.querySelectorAll('.cka-ptd'), function (el, j) { el.classList.toggle('kb', j + 1 === s.cur[side]); }); });
+        if (s.kb === side) try { st.focus({ preventScroll: true }); } catch (x) {} }); },
+    tap: function (d, s, a, k) {
+      if (a === 'clear' && s.phase === 'cut') { s.c = {}; s.r = {}; s.bad = {}; s.slips = 0; return; }
+      if (a === 'cut' && s.phase === 'cut') { var side = S(k).charAt(0), p = +S(k).slice(1), n = side === 'c' ? d.cols : d.rows, set = side === 'c' ? s.c : s.r;
+        if ((side !== 'c' && side !== 'r') || !(p >= 1 && p <= 2 * n - 1)) return;
+        if (set[p]) { delete set[p]; delete s.bad[side + p]; } else set[p] = 1;
+        s.cur[side] = p; return ptCheck(d, s); }
+      if (a === 'pick' && s.phase === 'ask') { var j = +k, pick = s.order[j], A = ptAD(d); if (s.off[j]) return;
+        if (pick === arAns(A)) { s.phase = 'done'; return 'ok'; }
+        s.off[j] = 1; s.msg = d.ask === 'multiply' ? 'Look again: count the rows, then the squares in one row.' : /\+/.test(pick) || +pick === d.rows + d.cols ? 'Look again: count the squares, not the rows and columns.' : 'Look again: count one row, then add it for every row.';
+        return 'bump'; } },
+    solve: function (d, s) { var i; s.c = {}; s.r = {}; for (i = 1; i < d.cols; i++) s.c[i * 2] = 1; for (i = 1; i < d.rows; i++) s.r[i * 2] = 1; s.bad = {}; s.phase = 'done'; }
+  };
+  CSS += '.cka-pt{--u:48px;display:grid;grid-template-columns:44px calc(var(--u) * var(--c));grid-template-rows:44px calc(var(--u) * var(--r));margin:0 auto;justify-content:center}' +
+    '.cka-pts{position:relative;cursor:pointer;touch-action:manipulation;border-radius:8px}.cka-pts.c{grid-column:2;grid-row:1;background:#F2F6FF;border-bottom:3px dotted #9DB7E8}.cka-pts.r{grid-column:1;grid-row:2;background:#F2F6FF;border-right:3px dotted #9DB7E8}.cka-pts.off{cursor:default;background:transparent;border-color:transparent}' +
+    '.cka-pts:focus-visible{outline:3px solid #E0AE4F;outline-offset:2px}' +
+    '.cka-ptd{position:absolute;width:12px;height:12px;border-radius:50%;background:#3B6FD8;transform:translate(-50%,-50%);pointer-events:none}' +
+    '.cka-pts.c .cka-ptd{top:30px}.cka-pts.r .cka-ptd{left:30px}.cka-ptd.on{background:#1F2A44;width:16px;height:16px}.cka-ptd.obk-pulse{outline:4px dashed #0E7C86;outline-offset:3px}.cka-ptd.kb{box-shadow:0 0 0 4px #E0AE4F}' +
+    '.cka-ptb{grid-column:2;grid-row:2;position:relative;box-sizing:border-box;background:#FFFDF6;outline:3px solid #1F2A44}' +
+    '.cka-ptl{position:absolute;background:#3B6FD8;pointer-events:none}.cka-ptl.c{top:0;bottom:0;width:3px;transform:translateX(-50%)}.cka-ptl.r{left:0;right:0;height:3px;transform:translateY(-50%)}.cka-ptl.bad{background:#D9534F;box-shadow:0 0 0 3px rgba(217,83,79,.25)}' +
+    '.cka-ptq{position:absolute;width:var(--u);height:var(--u);box-sizing:border-box;background:#E7F6EC;border:1px solid #BFE3CC}' +
+    '.cka-ptrow{align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}.cka-ptrow .obk-note{margin:0}' +
+    '.cka-pt.lit .cka-ptb{box-shadow:0 0 0 5px rgba(63,163,107,.3)}.cka-pt.lit .cka-ptl{background:#3FA36B}.cka-pthid{display:none}';
+
   /* ---------- polygon: draw a shape by tapping dots on a dot grid (KIT-WISHLIST line 16, kit-3, 2026-11-29) ----------
      {type:'polygon', want:'pentagon', cols:6, rows:5}   want: 'triangle', 'quadrilateral', 'pentagon', 'hexagon', 'square', 'rectangle',
      or a number of sides 3-8. He taps dots in order to place the corners; a side draws from each corner to the next; tapping his first dot
@@ -3343,6 +3449,148 @@ T.coins={ check:true,
   W.TLCORE.nlModel = function (m) { try { var bad = nlErr(m, true); if (bad) { try { console.warn('numberline picture: ' + bad); } catch (e) {} return ''; } css(); var pts = m.pts || [];
     var d = Object.assign({}, m, { pts: pts }), s = { at: pts.map(function (p) { return nlK(d, p); }), sel: -1, phase: 'pic', bad: {} };
     return '<div class="ckn still"><svg class="ckn-svg" viewBox="' + nlBox(d) + '" role="img" aria-label="a number line from ' + E(S(m.from)) + ' to ' + E(S(m.to)) + (pts.length ? ' with ' + E(pts.map(S).join(', ')) + ' on it' : '') + '">' + nlSvg(d, s, {}) + '</svg></div>'; } catch (e) { return ''; } };
+  /* ---------- ruler: slide a thing to 0 on a drawn ruler, then type its length (KIT-WISHLIST line 15, kit-3, 2026-11-29) ----------
+     {type:'ruler', unit:'in', to:8, from:2, len:5, name:'crayon'}   unit 'in' (to 4-12) or 'cm' (to 5-30); the thing lies from `from` to
+     from+len (whole units). He taps ◀ / ▶ to slide it one space at a time, types its length on the keypad, then Check.
+     slide:false keeps it where it is: he counts the spaces (a thing that does not start at 0). The ruler is the one the learn
+     pictures draw (m:{type:'ruler'} in src/OneBite.html), the same yellow look: a number on every inch, or a mark on each cm and a number
+     every 5 cm (the learn picture numbers each cm up to 15). Whole units only: no half-inch marks (Grade 2 counts whole spaces).
+     A miss names the mistake: the end number read from a thing not at 0 ("It starts at the 2, not 0"), one too many (counting
+     lines, not spaces), anything else ("Slide it to 0 and read the end"). After 2 misses the slide button glows and an arrow points
+     at the end. Never the answer in the How line. */
+  var RUN = { 'in': ['inch', 'inches'], cm: ['centimeter', 'centimeters'] };
+  function ruUnit(d, n) { return RUN[d.unit][n === 1 ? 0 : 1]; }
+  function ruSvg(d, pos, arrow) {
+    var cm = d.unit === 'cm', to = +d.to, W = 360, pad = 16, sx = function (v) { return pad + v * (W - 2 * pad) / to; }, oy = 10, ry = 54, H = ry + 46;
+    var x1 = sx(pos), x2 = sx(pos + d.len), s = '<svg class="ckr-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + E('a ruler in ' + RUN[d.unit][1] + ', the ' + d.name + ' from ' + pos + ' to ' + (pos + d.len)) + '">';
+    s += '<line x1="' + x1 + '" y1="' + (oy + 26) + '" x2="' + x1 + '" y2="' + ry + '" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="' + x2 + '" y1="' + (oy + 26) + '" x2="' + x2 + '" y2="' + ry + '" stroke="#8A94A6" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<g class="ckr-obj"><rect x="' + x1 + '" y="' + oy + '" width="' + Math.max(6, x2 - x1) + '" height="26" rx="8" fill="#E85D75" stroke="#1F2A44" stroke-width="2"/>' +
+      (x2 - x1 > 58 ? '<text x="' + ((x1 + x2) / 2) + '" y="' + (oy + 18) + '" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">' + E(d.name) + '</text>' : '') + '</g>';
+    s += '<rect x="' + (pad - 8) + '" y="' + ry + '" width="' + (W - 2 * pad + 16) + '" height="40" rx="5" fill="#F7D774" stroke="#1F2A44" stroke-width="2"/>';
+    for (var v = 0; v <= to; v++) { var x = sx(v), big = !cm || v % 5 === 0;
+      s += '<line x1="' + x + '" y1="' + ry + '" x2="' + x + '" y2="' + (ry + (big ? 18 : 10)) + '" stroke="#1F2A44" stroke-width="' + (big ? 2 : 1.2) + '"/>';
+      if (big) s += '<text x="' + x + '" y="' + (ry + 34) + '" font-size="14" font-weight="800" text-anchor="middle" fill="#1F2A44">' + v + '</text>';
+    }
+    if (arrow) s += '<path d="M' + x2 + ' ' + (ry - 2) + ' l-6 -9 h12 z" fill="#D92D20"/>';
+    return s + '</svg>'; }
+  T.ruler = { check: true,
+    err: function (d) {
+      if (!RUN[d.unit]) return "unit must be 'in' or 'cm'";
+      var cm = d.unit === 'cm', to = d.to;
+      if (!(to === +to && to % 1 === 0 && to >= (cm ? 5 : 4) && to <= (cm ? 30 : 12))) return cm ? 'to must be a whole number of cm from 5 to 30' : 'to must be a whole number of inches from 4 to 12';
+      if (!(d.from === +d.from && d.from % 1 === 0 && d.from >= 0)) return 'from must be a whole number from 0 (where the thing starts)';
+      if (!(d.len === +d.len && d.len % 1 === 0 && d.len >= 1)) return 'len must be a whole number from 1 (its length)';
+      if (d.from + d.len > to) return 'the thing must fit on the ruler: from + len is at most to';
+      if (!S(d.name).trim() || S(d.name).length > 18) return 'name the thing in name (18 letters or fewer), like crayon';
+      if (d.slide != null && typeof d.slide !== 'boolean') return 'slide must be true or false';
+      if (d.from === 0) return d.slide === false ? 'with slide:false the thing should not start at 0 (that is the counting-spaces screen)' : 'the thing starts at 0, so there is nothing to slide: give it a from above 0';
+      return ''; },
+    init: function (d) { return { pos: d.from, typed: '' }; },
+    say: function (d) { return d.slide === false ? 'Count the spaces under the ' + S(d.name) + '.' : 'Slide the ' + S(d.name) + ' to 0.'; },   /* one action (DESIGN 6b); typing is in the How line */
+    how: function (d) { return d.slide === false ? 'Put your finger on its start. Count each space to its end. Type that number, then Check.' : 'Tap ◀ until it starts at 0. Read the number at its end. Type it, then Check.'; },
+    label: function (d) { return 'Measure the ' + S(d.name) + ' in ' + RUN[d.unit][1]; },
+    view: function (d, s, c) { c = c || {}; var slide = d.slide !== false, hint = c.hint && !s.over, done = !!(s.ok || s.over), off = done ? ' disabled' : '';
+      var h = '<div class="ckr' + (s.ok ? ' lit' : '') + '">' + ruSvg(d, s.pos, hint && (s.pos === 0 || !slide));
+      if (slide) h += '<div class="ckr-move"><button type="button" class="obk-btn ckr-b' + (hint && s.pos > 0 ? ' obk-pulse' : '') + '" data-obk="mv" data-k="-1" aria-label="slide the ' + E(d.name) + ' left"' + (s.pos <= 0 || done ? ' disabled' : '') + '>◀<span class="ckr-bt"> Slide</span></button>' +
+        '<span class="ckr-at">It starts at <b>' + s.pos + '</b></span>' +
+        '<button type="button" class="obk-btn ckr-b" data-obk="mv" data-k="1" aria-label="slide the ' + E(d.name) + ' right"' + (s.pos + d.len >= d.to || done ? ' disabled' : '') + '><span class="ckr-bt">Slide </span>▶</button></div>';
+      h += '<div class="ckr-ans" aria-live="polite">The ' + E(d.name) + ' is <span class="ans' + (s.typed ? '' : ' empty') + '">' + (s.typed ? E(s.typed) : '?') + '</span> ' + E(RUN[d.unit][1]) + ' long.</div>';
+      h += '<div class="cka-bm-keys ckr-keys">' + '1234567890'.split('').map(function (k) { return '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="' + k + '"' + off + '>' + k + '</button>'; }).join('') +
+        '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="del" aria-label="Rub out"' + (s.typed && !done ? '' : ' disabled') + '>⌫</button></div>';
+      return h + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.over) return;
+      if (a === 'mv') { var np = s.pos + (+k < 0 ? -1 : 1); if (d.slide !== false && np >= 0 && np + d.len <= d.to) s.pos = np; return; }
+      if (a === 'key') { if (k === 'del') s.typed = s.typed.slice(0, -1); else if (/^\d$/.test(k) && s.typed.length < 2) s.typed = (s.typed === '0' ? '' : s.typed) + k; } },
+    ready: function (d, s) { return s.typed !== ''; },
+    judge: function (d, s) { var t = +s.typed, end = s.pos + d.len; if (t === d.len) return { ok: true };
+      s.typed = '';
+      if (s.pos > 0 && t === end) return { ok: false, msg: 'Look: ' + end + ' is where it ends. It starts at the ' + s.pos + ', not 0. ' + (d.slide === false ? 'Count the spaces.' : 'Slide it to 0, or count the spaces.') };
+      if (t === d.len + 1) return { ok: false, msg: 'Look: count the spaces between the numbers, not the lines.' };
+      return { ok: false, msg: d.slide === false ? 'Look: start at its first end. Count each space to the other end.' : 'Look: slide it to 0. Then read the number at its end.' }; },
+    solve: function (d, s) { if (d.slide !== false) s.pos = 0; s.typed = String(d.len); }
+  };
+  CSS += '.ckr{width:100%;max-width:620px;margin:0 auto;display:grid;gap:10px;justify-items:center}.ckr-svg{width:100%;height:auto;display:block}' +
+    '.ckr-move{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.ckr-b{min-height:48px;min-width:104px;font-size:18px}.ckr-at{font-weight:700;font-size:17px;color:#33415C}.ckr-at b{font-size:20px;color:#1F2A44}' +
+    '.ckr-ans{font-weight:800;font-size:20px;color:#1F2A44;text-align:center}.ckr-ans .ans{display:inline-block;min-width:40px;padding:2px 10px;margin:0 2px;border-radius:10px;background:#FFF8E6;border:3px solid #E0AE4F;text-align:center}.ckr-ans .ans.empty{color:#B8A27A}' +
+    '.ckr.lit .ckr-ans .ans{border-color:#3FA36B;background:#E7F6EC}.ckr .obk-pulse{outline:4px dashed #0E7C86;outline-offset:2px}' +
+    '@media (max-width:640px){.ckr-svg text{font-size:18px}.ckr{gap:6px}.ckr-move{flex-wrap:nowrap;gap:6px}.ckr-b{min-width:56px;padding:0 8px;font-size:20px}.ckr-bt{display:none}.ckr-at{font-size:15px;white-space:nowrap}.ckr-ans{font-size:17px}.ckr-keys{gap:4px;max-width:310px}.ckr-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
+
+  /* ---------- protractor: measure or draw an angle in degrees, reading from the correct 0 (KIT-WISHLIST line 22, kit-3, 2026-11-30) ----------
+     {type:'protractor', mode:'measure', angle:60, base:'right'}   or   {type:'protractor', mode:'draw', angle:110, base:'left', start:90}
+     A real protractor with TWO scales sits on the vertex: the inner numbers start at 0 on the right, the outer numbers at 0 on the left
+     (marks every 5 degrees, a number every 10). One ray always lies flat along the base line, on the side named by base.
+     measure: the second ray is drawn; he types the size on the keypad, then Check.
+     draw: he turns the second ray with the -10 / -5 / +5 / +10 buttons (it starts at start, default 90, never the answer), then Check.
+     angle is 5 to 175, a multiple of 5 (and never 90 with mode draw starting at 90). A miss names the mistake: the other scale's
+     number (180 - angle) is "that is the other row: count up from the 0 on the black ray"; a draw that is too big or too small says so.
+     On a learn card, after two misses the 0 of the right scale glows (in Try it the player shows the answer at the second slip). Never the answer in the How line. On a phone the numbers show every 20 degrees, bigger
+     (the marks still show every 10 and every 5), so a Grade 4 boy can read them. */
+  function prP(cx, cy, d, r) { return [cx + r * Math.cos(d * Math.PI / 180), cy - r * Math.sin(d * Math.PI / 180)]; }
+  function prN(x) { return Math.round(x * 10) / 10; }
+  function prSvg(d, ray, glow, done) {   /* ray = the turning ray's angle FROM THE BASE RAY, in degrees */
+    var W = 360, cx = 180, cy = 176, R = 160, s = '<svg class="ckpr-svg" viewBox="0 0 ' + W + ' 200" role="img" aria-label="' + E('a protractor on an angle' + (d.mode === 'measure' ? '' : ', the moving ray at ' + ray + ' degrees from the flat ray')) + '">';
+    var std = function (a) { return d.base === 'left' ? 180 - a : a; };   /* standard position: 0 = pointing right */
+    s += '<path d="M' + (cx - R) + ' ' + cy + ' A' + R + ' ' + R + ' 0 0 1 ' + (cx + R) + ' ' + cy + ' Z" fill="rgba(247,215,116,.35)" stroke="#B88A1B" stroke-width="2"/>';
+    var tx = '';   /* the numbers go on last, over the rays, so a ray never hides the number at its tip */
+    for (var t = 0; t <= 180; t += 5) { var o = prP(cx, cy, t, R), i = prP(cx, cy, t, t % 10 ? R - 7 : R - 13); s += '<line x1="' + prN(o[0]) + '" y1="' + prN(o[1]) + '" x2="' + prN(i[0]) + '" y2="' + prN(i[1]) + '" stroke="#5B4A12" stroke-width="' + (t % 10 ? 1 : 1.6) + '"/>';
+      if (t % 10 === 0) { var po = prP(cx, cy, t, R - 21), pi = prP(cx, cy, t, R - 47), zo = t === 180, zi = t === 0, up = t % 180 ? 4 : 17;   /* 0 and 180 sit just below the base line, so the flat ray never covers them */
+        var cl = (t % 20 ? 'ckpr-t10' : '');
+        tx += '<text x="' + prN(po[0]) + '" y="' + prN(po[1] + up) + '" font-size="11" font-weight="800" text-anchor="middle" fill="#1F2A44" class="' + cl + (glow === 'outer' && zo ? ' ckpr-glow' : '') + '">' + (180 - t) + '</text>';
+        tx += '<text x="' + prN(pi[0]) + '" y="' + prN(pi[1] + up) + '" font-size="10" font-weight="700" text-anchor="middle" fill="#2A54A8" class="' + cl + (glow === 'inner' && zi ? ' ckpr-glow' : '') + '">' + t + '</text>'; } }
+    if (glow) { var g = prP(cx, cy, glow === 'inner' ? 0 : 180, glow === 'outer' ? R - 21 : R - 47); g[1] += 12; s += '<circle cx="' + prN(g[0]) + '" cy="' + prN(g[1]) + '" r="13" fill="none" stroke="#0E7C86" stroke-width="3" stroke-dasharray="4 3"/>'; }
+    var b0 = std(0), b1 = std(ray), A = prP(cx, cy, b0, R + 14), B = prP(cx, cy, b1, R + 14), a0 = prP(cx, cy, b0, 34), a1 = prP(cx, cy, b1, 34), sweep = d.base === 'left' ? 1 : 0;
+    s += '<path d="M' + cx + ' ' + cy + ' L' + prN(a0[0]) + ' ' + prN(a0[1]) + ' A34 34 0 0 ' + sweep + ' ' + prN(a1[0]) + ' ' + prN(a1[1]) + ' Z" fill="' + (done ? '#BDE7CB' : '#FFD9C2') + '"/>';
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + prN(A[0]) + '" y2="' + prN(A[1]) + '" stroke="#1F2A44" stroke-width="5" stroke-linecap="round"/>';
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + prN(B[0]) + '" y2="' + prN(B[1]) + '" stroke="#FF7A3D" stroke-width="5" stroke-linecap="round"/>';
+    return s + tx + '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#1F2A44"/></svg>'; }
+  T.protractor = { check: true,
+    err: function (d) {
+      if (d.mode !== 'measure' && d.mode !== 'draw') return "mode must be 'measure' or 'draw'";
+      if (!(d.angle === +d.angle && d.angle % 5 === 0 && d.angle >= 5 && d.angle <= 175)) return 'angle must be 5 to 175 degrees, a multiple of 5';
+      if (d.base != null && d.base !== 'left' && d.base !== 'right') return "base must be 'left' or 'right' (the side the flat ray lies on)";
+      if (d.mode === 'draw') { var st = d.start == null ? 90 : d.start; if (!(st === +st && st % 5 === 0 && st >= 5 && st <= 175)) return 'start must be 5 to 175, a multiple of 5';
+        if (st === d.angle) return 'the moving ray must not start on the answer: give a different start'; }
+      else if (d.start != null) return 'start is only for mode draw';
+      return ''; },
+    init: function (d) { return d.mode === 'draw' ? { ray: d.start == null ? 90 : d.start } : { typed: '' }; },
+    say: function (d) { return d.mode === 'draw' ? 'Turn the orange ray to make ' + d.angle + '°.' : 'Measure the angle with the protractor.'; },
+    how: function (d) { return 'Find the 0 where the flat black ray lies. Read the numbers that start at that 0.' + (d.mode === 'draw' ? ' Turn the orange ray to the number, then Check.' : ' Follow them up to the orange ray. Type the number, then Check.'); },
+    label: function (d) { return d.mode === 'draw' ? 'Draw an angle of ' + d.angle + '°' : 'Measure an angle'; },
+    view: function (d, s, c) { c = c || {}; var done = !!(s.ok || s.over), off = done ? ' disabled' : '', glow = c.hint && !done ? (d.base === 'left' ? 'outer' : 'inner') : '';
+      var h = '<div class="ckpr' + (s.ok ? ' lit' : '') + '">' + prSvg(d, d.mode === 'draw' ? s.ray : d.angle, glow, s.ok);
+      if (d.mode === 'draw') {
+        h += '<div class="ckpr-move">' + [[-10, '−10°'], [-5, '−5°'], [5, '+5°'], [10, '+10°']].map(function (b) { var to = s.ray + b[0]; return '<button type="button" class="obk-btn ckpr-b" data-obk="turn" data-k="' + b[0] + '" aria-label="turn the orange ray ' + (b[0] < 0 ? 'down' : 'up') + ' ' + Math.abs(b[0]) + ' degrees"' + (done || to < 5 || to > 175 ? ' disabled' : '') + '>' + b[1] + '</button>'; }).join('') + '</div>';
+        h += '<p class="obk-note ckpr-note">Turn it, then tap Check.</p>';
+      } else {
+        h += '<div class="ckpr-ans" aria-live="polite">The angle is <span class="ans' + (s.typed ? '' : ' empty') + '">' + (s.typed ? E(s.typed) : '?') + '</span> degrees.</div>';
+        h += '<div class="cka-bm-keys ckpr-keys">' + '1234567890'.split('').map(function (k) { return '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="' + k + '"' + off + '>' + k + '</button>'; }).join('') +
+          '<button type="button" class="obk-btn cka-bm-k" data-obk="key" data-k="del" aria-label="Rub out"' + (s.typed && !done ? '' : ' disabled') + '>⌫</button></div>';
+      }
+      return h + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.over) return;
+      if (a === 'turn' && d.mode === 'draw') { var to = s.ray + (+k); if ([-10, -5, 5, 10].indexOf(+k) >= 0 && to >= 5 && to <= 175) s.ray = to; return; }
+      if (a === 'key' && d.mode !== 'draw') { if (k === 'del') s.typed = s.typed.slice(0, -1); else if (/^\d$/.test(k) && s.typed.length < 3) s.typed = (s.typed === '0' ? '' : s.typed) + k; } },
+    ready: function (d, s) { return d.mode === 'draw' ? true : s.typed !== ''; },
+    judge: function (d, s) { var v = d.mode === 'draw' ? s.ray : +s.typed; if (v === d.angle) return { ok: true };
+      if (d.mode !== 'draw') s.typed = '';
+      var other = 'Look: that is the other row. Count up from the 0 on the black ray.';
+      if (v === 180 - d.angle) return { ok: false, msg: other };
+      if (d.mode === 'draw') return { ok: false, msg: 'Look: your angle is too ' + (v > d.angle ? 'big' : 'small') + '. Read the numbers from the 0 on the flat ray.' };
+      return { ok: false, msg: 'Look: start at 0 on the flat black ray. Follow those numbers up to the orange ray.' }; },
+    solve: function (d, s) { if (d.mode === 'draw') s.ray = d.angle; else s.typed = String(d.angle); },
+    /* on a phone the keypad or the turn buttons may sit under the footer (a learn card's text above, or a long slip in the strip):
+       scroll just enough to bring them above it, never so far that the top of the protractor leaves the screen */
+    mount: function (root) { var go = function () { var k = root && root.querySelector && root.querySelector('.ckpr'); if (!k || !k.isConnected || !W.scrollBy) return;
+        var r = k.getBoundingClientRect(), f = document.querySelector('.ob-foot'), bot = W.innerHeight - (f && f.offsetHeight < W.innerHeight / 2 ? f.offsetHeight : 0);
+        var need = Math.min(r.bottom - bot + 12, r.top - 150); if (need > 4) W.scrollBy(0, Math.ceil(need)); };
+      go(); setTimeout(go, 150); }
+  };
+  CSS += '.ckpr{width:100%;max-width:560px;margin:0 auto;display:grid;gap:10px;justify-items:center}.ckpr-svg{width:100%;max-width:440px;height:auto;display:block}' +
+    '.ckpr-move{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap}.ckpr-b{min-height:48px;min-width:64px;font-size:18px}.ckpr-note{margin:0}' +
+    '.ckpr-ans{font-weight:800;font-size:20px;color:#1F2A44;text-align:center}.ckpr-ans .ans{display:inline-block;min-width:52px;padding:2px 10px;margin:0 2px;border-radius:10px;background:#FFF8E6;border:3px solid #E0AE4F;text-align:center}.ckpr-ans .ans.empty{color:#B8A27A}' +
+    '.ckpr.lit .ckpr-ans .ans{border-color:#3FA36B;background:#E7F6EC}.ckpr-svg text{paint-order:stroke;stroke:#FFF8E6;stroke-width:3px;stroke-linejoin:round}.ckpr .ckpr-glow{fill:#0E7C86;font-size:13px}' +
+    '@media (max-width:640px){.ckpr-svg text.ckpr-glow{font-size:18px}.ckpr-svg{max-width:280px}.ckpr-ans{order:-1}.ckpr-svg text{font-size:16px}.ckpr-svg text.ckpr-t10{display:none}.ckpr .ckpr-move{width:100%;gap:6px}.ckpr .ckpr-move .ckpr-b{flex:1 1 0;width:auto;min-width:0;font-size:16px;padding:0 4px}.ckpr-ans{font-size:18px}.ckpr-keys{gap:4px;max-width:310px}.ckpr-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
+
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
      Gap A6 (2026-11-26): the parts loader (Speed.js) HOLDS every timer a piece starts until all pieces have run, then replays a boy's
