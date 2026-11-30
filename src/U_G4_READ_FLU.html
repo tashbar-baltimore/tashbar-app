@@ -14,30 +14,30 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     why:'Long words stop many readers. Beats make them easy.',
     hook:{ kind:'puzzle', pic:'🔭', m:{type:'photo', id:'brass-telescope-on-stand', file:'brass-telescope-on-stand.webp', w:1100, h:977, alt:'An old brass telescope on a three-legged stand', cap:'Abba\'s new telescope'},
       t:'The telescope came with a booklet. Yonah reads "adjustable" and freezes.',
-      q:'How can Yonah read a long word?',
-      pay:'Break it into *beats*: ad-just-a-ble. Then say it whole.' },
+      q:'How many beats does "adjustable" have?',
+      pay:'Four: ad-just-a-ble. *Beats* make a long word easy.' },
     learn:[
       { t:'Big word? First find the *parts* you know.',
-        act:{type:'parts', parts:['un','comfort','able'], extra:['re','ment'], mean:'not comfortable', roles:['prefix','root','suffix'],
-          say:'Build the word uncomfortable from its parts.', how:['Find the word you know inside: comfort.','Put un before it and able after it.','Now say its beats: un-com-fort-a-ble.']} },
+        act:{type:'parts', parts:['un','break','able'], extra:['re','ment'], mean:'cannot be broken', roles:['prefix','root','suffix'],
+          say:'Build the word that means "cannot be broken".', how:['Find a word you already know inside it.','What part comes before it? After it?','Then say its beats out loud.']} },
       { who:{ q:'How many *beats* are in "telescope"?',
-          o:[['Yehuda','Two: tele-scope'],['Ovadia','Three: tel-e-scope']], a:1,
+          o:[['Yehuda','Two: tele-scope'],['Akiva','Three: tel-e-scope']], a:1,
           why:'Count the *vowel sounds*: e, e, o. That is three beats.' } },
-      { t:'Some endings are one *chunk* you know: -tion, -ment, -able.',
+      { t:'Know these endings: *-tion* and *-ment* are one beat. *-able* is two.',
         m:{type:'scene', e:'📘', t:'con·di·tion   ·   e·quip·ment   ·   wash·a·ble'} } ],
     play:[
-      {type:'graph', kind:'bar', title:'Beats in each booklet word', cats:['telescope','lens','adjustable','eyepiece'], data:[3,1,4,2], max:5, scale:1, source:'none',
-        q:'Count the beats in each word from the booklet.',
-        say:'Build a bar for each word\'s beats.', how:['Say the word slowly.','Count each vowel sound: one beat each.','Tap where the bar should end.'],
-        why:{q:'Why is "adjustable" the tallest bar?', o:['It has the most vowel sounds','It is the most important word','It comes first in the booklet'], a:'It has the most vowel sounds'}},
+      {type:'voice', m:{type:'photo', id:'brass-telescope-on-stand', file:'brass-telescope-on-stand.webp', w:1100, h:977, alt:'An old brass telescope on a three-legged stand'}, q:'Read the booklet\'s first step out loud.', text:'Turn the knob slowly / to adjust the telescope. / Look through the eyepiece / with one eye.', focus:'words',
+        say:'Listen first. Then read it out loud yourself.', how:['A long word? Say its beats.','Then say the whole word.','Read the line smoothly.'],
+        tell:'Beats first, then the whole word.'},
       {type:'edit', story:'Yonah\'s brother split three booklet words into beats.', t:'He wrote: tel-esc-ope, eye-piece, adj-us-table.',
-        fix:[{at:'tel-esc-ope', to:'tel-e-scope', o:['te-les-cope'], why:'Each beat keeps its own vowel sound: tel, e, scope.', hint:'Say it slowly. Where does each beat end?'},
+        fix:[{at:'tel-esc-ope', to:'tel-e-scope', o:['te-les-cope'], why:'Say it: tel, e, scope. Nobody says "esc".', hint:'Say it slowly. Where does each beat end?'},
              {at:'adj-us-table', to:'ad-just-a-ble', o:['adju-sta-ble'], why:'Keep the root just whole, then a-ble.', hint:'Find the root word inside.'}],
         say:'Tap each word split the wrong way. Pick the right split.', how:['Say each word slowly, beat by beat.','A part you know stays whole.','A word split right is not a mistake.'],
         why:{q:'Why is "eye-piece" split right?', o:['It is two words you know: eye and piece','It has a dash','It is the shortest word'], a:'It is two words you know: eye and piece'}},
-      {type:'voice', m:{type:'photo', id:'brass-telescope-on-stand', file:'brass-telescope-on-stand.webp', w:1100, h:977, alt:'An old brass telescope on a three-legged stand'}, q:'Read the booklet\'s first step out loud.', text:'Turn the knob slowly / to adjust the telescope. / Look through the eyepiece / with one eye.', focus:'words',
-        say:'Listen first. Then read it out loud yourself.', how:['A long word? Say its beats.','Then say the whole word.','Read the line smoothly.'],
-        tell:'Beats first, then the whole word.'} ],
+      {type:'graph', kind:'bar', title:'Beats in each booklet word', story:'Four words from Abba\'s telescope booklet. Some are long, and some are short.', cats:['telescope','lens','adjustable','eyepiece'], data:[3,1,4,2], max:5, scale:1, source:'none',
+        q:'Count the beats in each word from the booklet.',
+        say:'Build a bar for each word\'s beats.', how:['Say the word slowly.','Count each vowel sound: one beat each.','Tap where the bar should end.'],
+        why:{q:'Why is "adjustable" the tallest bar?', o:['It has the most vowel sounds','It is the most important word','It comes first in the booklet'], a:'It has the most vowel sounds'}} ],
     done:'Long word? Find the parts you know, count the *beats*, then say it whole.' });
 
   L('READ.FLU.L05.03', { style:'discover', band:'E45', pic:'🎙️', today:'Read in scoops and pause at commas',
@@ -47,29 +47,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       q:'Why can nobody follow him?',
       pay:'He reads word by word. Read in *scoops*: words that go together.' },
     learn:[
-      { t:'A *scoop* is a group of words that go together.',
+      { t:'A *scoop*, or phrase, is words that go together.',
         act:{type:'sort', q:'Is each group a good scoop?', bins:['Good scoop','Broken scoop'],
-          cards:[['in the gym',0],['after recess',0],['the fourth',1],['grade will',1]],
+          cards:[['in the gym',0],['after recess',0],['in the',1],['grade will',1]],
           say:'Sort each group: a good scoop or a broken one.', how:['Say the group by itself.','Does it make one little picture?','A good scoop sounds whole.']} },
-      { t:'A *comma* says pause a little. A *period* says stop.',
+      { t:'At a *comma*, take a short breath. At a *period*, stop.',
         m:{type:'scene', e:'⏸️ ⏹️', t:'"After lunch, the boys will play."   pause at the comma · stop at the period'} },
       { t:'News scoops answer *who*, *what*, *where* and *when*.',
         act:{type:'storymap', story:'The fourth grade will meet in the gym after recess.', slots:['Who','Does what','Where','When'],
           cards:['The fourth grade','will meet','in the gym','after recess'], extra:['grade will'],
           say:'Put each scoop of the news in its box.', how:['Find who the news is about.','Then what they do, where, and when.','Each box holds one whole scoop.']} } ],
     play:[
-      {type:'edit', story:'Mordechai\'s news card is missing two commas. Without them, he forgets to pause.', q:'Put a comma where each pause belongs.', t:'On Friday the fifth grade will sing. After recess the boys will meet.',
-        fix:[{at:'Friday', to:'Friday,', o:['Friday.'], why:'"On Friday" is one scoop. A comma ends it.', hint:'Where does the first scoop end?'},
-             {at:'recess', to:'recess,', o:['recess.'], why:'"After recess" tells when. A comma ends that scoop.', hint:'Which words tell when?'}],
-        say:'Tap each word that needs a comma after it.', how:['Read each sentence out loud.','Where do you pause after the "when" words?','A period there would cut the sentence in two.'],
-        why:{q:'Why a comma after "Friday", not a period?', o:['It is a short pause, not the end','Friday is a day','Periods go first'], a:'It is a short pause, not the end'}},
+      {type:'edit', story:'Mordechai\'s news card is missing two commas. Without them, he forgets to pause.', q:'Where does each pause belong?', t:'When the bell rings the fourth grade will meet. If it rains the trip will move.',
+        fix:[{at:'rings', to:'rings,', o:['rings.'], why:'"When the bell rings" is one scoop. A comma ends it.', hint:'Where does the "when" part end?'},
+             {at:'rains', to:'rains,', o:['rains.'], why:'"If it rains" is one scoop. A comma ends it.', hint:'Where does the "if" part end?'}],
+        say:'Tap each word that needs a comma after it.', how:['Read each sentence out loud.','Where do you take a breath?','A period there would cut the sentence in two.'],
+        why:{q:'Why a comma after "rings", not a period?', o:['It is a short pause, not the end','Rings is a verb','Periods come first'], a:'It is a short pause, not the end'}},
+      {type:'voice', m:{type:'photo', id:'microphone-on-stand-warm-light', file:'microphone-on-stand-warm-light.webp', w:1100, h:733, alt:'A microphone on a stand, with soft warm lights behind it'}, q:'Read the last news line to the school.', text:'On Friday, / the fifth grade / will sing / for the whole school. / Please come / to the gym / on time.', focus:'scoops',
+        say:'Listen first. Then read it in scoops.', how:['Read each scoop as one piece.','Pause a little at each comma.','Stop at the period.'],
+        tell:'Scoops and pauses make news easy to follow.'},
       {type:'dictation', story:'Mordechai reads the news about a school trip.', q:'Listen for his pauses.', hear:'On Thursday, the whole school will visit the zoo.',
         w:['On Thursday,','the whole school','will visit','the zoo.'], extra:['school will','On'],
         say:'Listen. Build the line in scoops.', how:['Hear where the reader pauses.','Each tile is one scoop.','The comma ends a scoop.'],
-        why:{q:'Why does "On Thursday," end the first scoop?', o:['The comma says pause there','Thursday is a long word','It names a day of the week'], a:'The comma says pause there'}},
-      {type:'voice', m:{type:'photo', id:'microphone-on-stand-warm-light', file:'microphone-on-stand-warm-light.webp', w:1100, h:733, alt:'A microphone on a stand, with soft warm lights behind it'}, q:'Read the last news line to the school.', text:'On Friday, / the fifth grade / will sing / for the whole school. / Please come / to the gym / on time.', focus:'scoops',
-        say:'Listen first. Then read it in scoops.', how:['Read each scoop as one piece.','Pause a little at each comma.','Stop at the period.'],
-        tell:'Scoops and pauses make news easy to follow.'} ],
+        why:{q:'Why does "On Thursday," end the first scoop?', o:['The comma says pause there','Thursday is a long word','It names a day of the week'], a:'The comma says pause there'}} ],
     done:'Read in *scoops*. Pause a little at a comma; stop at a period.' });
 
   L('READ.FLU.L05.04', { style:'teachback', band:'E45', pic:'🛏️', today:'Let each punctuation mark tell your voice what to do',
@@ -85,20 +85,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act:{type:'match', pairs:[['! exclamation mark','say it with strong feeling'],['. period','let your voice drop, then stop'],[', comma','pause a little, then go on'],['" " quotation marks','someone talks: use his voice']],
           say:'Match each mark to its job for your voice.', how:['Look at each mark.','What does your voice do there?']} } ],
     play:[
-      {type:'dictation', story:'Pinchas reads on. In the story, Shloimy hears a noise in the woods.', q:'Listen to his voice.', hear:'"Is that a bear?" asked Shloimy.',
-        w:['"Is','that','a','bear?"','asked','Shloimy.'], extra:['bear."','bear!"'],
-        say:'Listen. Build the line with the right mark.', how:['Did the voice go up at "bear"?','Up means a question mark.','Pick the tile with that mark.'],
-        why:{q:'Why "bear?" and not "bear."?', o:['His voice went up, like asking','Bears are scary','It is a short word'], a:'His voice went up, like asking'}},
+      {type:'dictation', story:'Pinchas reads on. In the story, Baby Bear hears a noise outside.', q:'Listen to his voice.', hear:'"You heard a noise?" whispered Baby Bear.',
+        w:['"You','heard','a','noise?"','whispered','Baby','Bear.'], extra:['noise."','noise!"'],
+        say:'Listen. Build the line with the right mark.', how:['Did the voice go up at "noise"?','Up means a question mark.','Like this: "You ate it?" rises at the end.'],
+        why:{q:'Why "noise?" and not "noise."?', o:['His voice went up, like asking','Noises are scary','It is a short word'], a:'His voice went up, like asking'}},
       {type:'organizer', shape:'compare', story:'Same words, two marks: "It is snowing." and "It is snowing?"', cols:['It is snowing.','It is snowing?'], rows:['Your voice at the end','It means'],
-        cards:['drops down','goes up','telling','asking'],
+        cards:['drops down','goes up','telling','asking'], extra:['shouting'],
         say:'Fill in what each mark does to the same words.', how:['Read the first one. Where does your voice go?','Read the second. Where does it go now?','Then: which one tells, which one asks?'],
         why:{q:'Why do the same words sound different?', o:['The mark at the end changed','One is longer','One has a name in it'], a:'The mark at the end changed'}},
-      {type:'write', story:'The page says: "No more cookies!" cried the bear.', q:'Shloimy points at the ! and asks, "What does that mean?"', start:'It tells your voice to',
-        keys:[{w:['strong','strongly','feeling','feelings','loud','louder','excited','excitement','shout','shouting','surprise','surprised','big'], tip:'What does ! tell your voice to do? Think: how does "No school!" sound?'}],
-        traps:[{w:['go up','question','asking','stop and drop'], tip:'That is a different mark. Look at the !'}],
-        sentence:false, min:3, max:15, model:'It tells your voice to say it with strong feeling.',
-        say:'Write what ! tells your voice, for Shloimy.', how:['Think of "No school!" said out loud.','Say how the voice sounds.','Keep it short for a six-year-old.']},
-      {type:'voice', m:{type:'photo', id:'wooden-bunk-beds-dorm-room', file:'wooden-bunk-beds-dorm-room.webp', w:1100, h:733, alt:'A room with wooden bunk beds, made up neatly'}, q:'Read Shloimy the next lines the way the marks say.', text:'"Wait!" called Abba. "Is the light still on?" "No," said Pinchas.', focus:'marks',
+      {type:'write', story:'The page says: "No more honey!" cried Baby Bear.', q:'Shloimy points at the ! and asks, "What does that mean?"', start:'It tells your voice to',
+        keys:[{w:['strong','strongly','feeling','feelings','loud','louder','loudly','excited','excitement','shout','shouting','yell','yelling','scream','raise','emotion','expression','angry','mad','upset','scared','energy','exclaim','power','surprise','surprised','big','emphasis'], tip:'What does ! tell your voice to do? Think: how does "We won!" sound?'}],
+        traps:[{w:['stop and drop','whisper'], tip:'That is a different mark. Look at the !'}],
+        sentence:false, min:1, max:15, model:'It tells your voice to say it with strong feeling.',
+        say:'Write what ! tells your voice, for Shloimy.', how:['Say "We won!" out loud.','How does your voice sound?','Keep it short for a six-year-old.']},
+      {type:'voice', m:{type:'photo', id:'wooden-bunk-beds-dorm-room', file:'wooden-bunk-beds-dorm-room.webp', w:1100, h:733, alt:'A room with wooden bunk beds, made up neatly'}, story:'Pinchas reads Shloimy the bear story. Papa Bear checks the honey jar.', q:'Read the next lines the way the marks say.', text:'"Wait!" called Papa Bear. "Is the honey still here?" "No," said Baby Bear.', focus:'marks',
           say:'Listen first. Then read it out loud yourself.', how:['! means strong.','? from a yes-or-no question goes up.','A comma: a little pause.']} ],
     done:'Let the marks steer: *?* goes up, *!* is strong, *,* pauses, *.* stops.' });
 
@@ -107,30 +107,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     hook:{ kind:'whatswrong', pic:'🧁', m:{type:'photo', id:'muffins-in-tin', file:'muffins-in-tin.webp', w:1100, h:814, alt:'Twelve baked muffins in a muffin tin', cap:'Baking with Bubby'},
       t:'Elchonon reads Bubby\'s recipe card: "Add two cups of salt."',
       q:'What is wrong with what he read?',
-      pay:'Salt in muffins makes *no sense*. The card says *sugar*. Fix it, then reread.' },
+      pay:'Two cups of salt make *no sense*. The card says *sugar*. Fix it, then reread.' },
     learn:[
       { t:'Reading must *make sense*. If not, stop and look again.',
-        m:{type:'scene', e:'🥣🧈', t:'You *mix* batter with a spoon. You *melt* butter in a pot.'},
-        act:{type:'edit', story:'Elchonon read the next line out loud.', t:'He read: Melt the batter with a big spoon.',
-          fix:[{at:'Melt', to:'Mix', o:['Milk'], why:'You mix batter with a spoon. Melt makes no sense.', hint:'What do you do to batter with a spoon?'}],
-          say:'Tap the word that makes no sense. Pick the real word.', how:['Read the line. Does it make sense?','Find the word that does not fit.','Pick a word with those letters that fits.']} },
+        m:{type:'scene', e:'🧁❓', t:'He read: "Add two cups of salt." Does that make sense?'} },
       { who:{ q:'The card says "Add a *big* spoon of honey." Elchonon reads "a *large* spoon." What now?',
-          o:[['Shimon','Stop! Fix it and reread.'],['Elchonon','It still makes sense. Keep reading.']], a:1,
+          o:[['Shimon','Stop! Fix it and reread.'],['Chaim','It still makes sense. Keep reading.']], a:1,
           why:'*Large* means the same as big. The meaning did not change.' } },
       { t:'After a fix, *reread* the whole line the right way.',
         act:{type:'dictation', q:'Bubby reads the last line the right way. Build it.', hear:'Let the muffins cool before you eat them.',
-        w:['Let the muffins','cool','before you eat them.'], extra:['Let the mittens','cook'],
+        w:['Let the muffins','cool','before you eat them.'], extra:['Let the mittens','coal'],
         say:'Listen. Build Bubby\'s line from its scoops.', how:['Listen to the whole line.','Does each scoop make sense?','Pick the words Bubby really said.']} } ],
     play:[
-      {type:'sort', story:'Elchonon read more cards. Each card shows the real word and what he read.', q:'Keep reading, or fix it?', bins:['Makes sense: keep reading','No sense: fix and reread'],
-        cards:[['Card: a big bowl. He read: a large bowl.',0],['Card: two eggs. He read: two legs.',1],['Card: the warm oven. He read: the hot oven.',0],['Card: bake the muffins. He read: bike the muffins.',1]],
-        say:'Sort each slip: keep reading, or fix it.', how:['Read what he read.','Does it still make sense?','Same meaning? Keep reading.'],
-        why:{q:'Why keep reading after "a large bowl"?', o:['Large and big mean the same here','Bowls are always large','He read it very fast'], a:'Large and big mean the same here'}},
-      {type:'parts', q:'The card says "Bubby tested the oven." Elchonon read "tasted." Build the real word.', parts:['test','ed'], extra:['taste','d'], mean:'checked if it works', roles:['root','suffix'],
-        say:'Build the word the card really says.', how:['Look at the letters: t-e-s-t.','Find the root, then the ending.','Tasted makes no sense for an oven.'],
-        why:{q:'Why is "tasted" wrong here?', o:['You cannot taste an oven','Tasted is a long word','It has no ending'], a:'You cannot taste an oven'}},
+      {type:'organizer', shape:'compare', story:'Recipe: a little pinch of salt. He read: a small pinch of salt. / Recipe: two eggs. He read: two legs.', cols:['Makes sense?','What he does'], rows:['small pinch','two legs'],
+        cards:['yes, same meaning','keep reading','no sense','fix it and reread'], extra:['read faster'],
+        say:'Fill in what Elchonon should do after each slip.', how:['Read what he read.','Does it still make sense?','Like this: "a tiny cup" for "a little cup" still makes sense.'],
+        why:{q:'Why keep reading after "a small pinch"?', o:['Small and little mean the same here','Salt is always small','He read it fast'], a:'Small and little mean the same here'}},
       {type:'voice', m:{type:'photo', id:'muffins-in-tin', file:'muffins-in-tin.webp', w:1100, h:814, alt:'Twelve baked muffins in a muffin tin'}, q:'Read Bubby\'s next steps out loud. Does each one make sense?', text:'Stir the batter / until it is smooth. / Fill each cup / halfway. / Bake for twenty minutes.', focus:'words',
-          say:'Listen first. Then read it out loud yourself.', how:['Does each line make sense?','If not, look at the letters again.','Then reread the line.']} ],
+          say:'Listen first. Then read it out loud yourself.', how:['Does each line make sense?','If not, look at the letters again.','Then reread the line.']},
+      {type:'edit', story:'Elchonon reads the last step on Bubby\'s card. One word he read makes no sense.', q:'Find his slip and fix it.', t:'He read: Bake the muffins in the hot even.',
+        fix:[{at:'even', to:'oven', o:['over'], why:'You bake in an oven. Even makes no sense here.', hint:'Where do muffins bake?'}],
+        say:'Tap the word that makes no sense. Pick the real word.', how:['Read the line. Does every word make sense?','Look at the letters of the odd word.','Like this: "a glass of mild" should be milk.'],
+        why:{q:'How did you know "even" was wrong?', o:['The sentence made no sense with it','It is a short word','It came last'], a:'The sentence made no sense with it'}} ],
     done:'Does it *make sense*? If not, look at the letters, fix it and *reread*.' });
 
   /* ---------- Batch 2: Read It 3 Times, pieces 1-5 (.11 story, .12 play, .13 letter, .14 talk, .15 poem) ---------- */
@@ -151,13 +149,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         text:'"Whoa!" whispered Dovid. "Is it real?" asked Binyamin. "Look with your eyes," said Rabbi Feldman, "not with your fingers!"', focus:'marks',
         say:'Listen first. Then read the lines out loud.', how:['! means strong, even in a whisper.','A yes-or-no question goes up.','Like this: "Can I come?" rises on come.'],
         tell:'End marks steer the voice.'},
-      {type:'organizer', shape:'compare', story:'"Whoa!" whispered Dovid. "Is it real?" asked Binyamin. "Boys," he said, "please clear your desks."',
+      {type:'organizer', shape:'compare', story:'"Whoa!" whispered Dovid. "Is it real?" asked Binyamin. "Boys," said Rabbi Feldman, "please clear your desks."',
         cols:['Who says it','How it sounds'], rows:['"Whoa!"','"Is it real?"','"Please clear your desks."'],
         cards:['Dovid','excited, in a whisper','Binyamin','up at the end, asking','Rabbi Feldman','calm, down at the end'],
         say:'Fill in who says each line and how it sounds.', how:['Find the name next to each line.','Look at its end mark.','Like this: "Run!" yelled Ari: Ari, strong.'],
         why:{q:'Why does Binyamin\'s line go up?', o:['It is a yes-or-no question','He is shouting','It is the last line'], a:'It is a yes-or-no question'}},
       {type:'graph', kind:'bar', title:'Netanel reads the story three times (minutes)', cats:['Read 1','Read 2','Read 3'], data:[6,5,4], max:7, scale:1, source:'table',
-        q:'Netanel timed each read of the story. Build his graph.',
+        story:'Netanel read "Inside the Silver Box" three times. He timed each read: 6 minutes, then 5, then 4.', q:'Build Netanel\'s graph of his three reads.',
         say:'Build a bar for each of Netanel\'s reads.', how:['Read the time for each read.','Tap where each bar should end.','Like this: 3 minutes ends at the 3 line.'],
         why:{q:'Why did each read take less time?', o:['He knew the words better each time','The story got shorter','He skipped the end marks'], a:'He knew the words better each time'}} ],
     done:'Read once for the *events*. Read again and let the *end marks* steer.' });
@@ -167,7 +165,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     hook:{ kind:'notice', pic:'🎭', m:{type:'photo', id:'core-c45-b1-ch1-empty', file:'core-c45-b1-ch1-empty.webp', w:1100, h:825, alt:'After recess, the silver box is open and empty', cap:'After recess'},
       t:'After recess, the silver box is open. The esrog is gone!',
       q:'How would Dovid say, "The esrog is gone!"?',
-      pay:'Every boy feels something different. In a *play*, your voice shows it.' },
+      pay:'*Shocked and loud!* In a *play*, each boy\'s voice shows his feeling.' },
     learn:[
       { t:'A *play* is all talking. Read it once.',
         m:{type:'scene', e:'🎭', t:'DOVID: It\'s empty!   ←  say only the words after the name'},
@@ -184,9 +182,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         text:'It\'s empty! The box is empty! / Wait. / Don\'t touch anything. / Let\'s stay calm.', focus:'feel',
         say:'Listen first. Then read each line in its own voice.', how:['Shocked first, then careful, then calm.','Change your voice for each new boy.','Do not read the names.'],
         tell:'Each voice shows who is talking.'},
-      {type:'dictation', story:'Tzvi Hirsch blames the new boy. Yehuda answers him slowly, one idea at a time.', q:'Listen to Yehuda. Build his line in scoops.',
+      {type:'dictation', story:'Tzvi Hirsch blames the new boy. Yehuda answers him slowly, one idea at a time.', q:'Build Yehuda\'s line in scoops.',
         hear:'I saw him walking. I did not see him take anything.', w:['I saw him walking.','I did not see him','take anything.'], extra:['saw him take','walking I'],
-        say:'Listen. Build Yehuda\'s line, scoop by scoop.', how:['Hear where Yehuda stops.','A period ends his first idea.','Each tile is one scoop.'],
+        say:'Listen. Build Yehuda\'s line.', how:['Hear where Yehuda stops.','A period ends his first idea.','Each tile is one scoop.'],
         why:{q:'Why does Yehuda stop after "walking"?', o:['A period ends his first idea','He forgot the words','Walking is a long word'], a:'A period ends his first idea'}} ],
     done:'In a play, skip the *names*. Give each boy the *voice* his words show.' });
 
@@ -198,18 +196,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay:'*Like Nosson!* In scoops, with his *feelings*.' },
     learn:[
       { t:'Read Nosson\'s whole *letter* once.',
+        m:{type:'scene', e:'✉️', t:'Dear Yaakov,  ...  Your cousin, Nosson'},
         act:{type:'read', text:'C45.FL4.03', say:'Read "A Letter to Montreal".', how:['Read every page to the end.','Tap a blue word to see what it means.']} },
-      { t:'Each *part* of a letter has its own voice.',
-        act:{type:'label', pic:'letter', words:{ greeting:'Dear Yaakov,', body:'My face got so hot. I did not know what to say.', closing:'Your cousin,', name:'Nosson' },
-          spots:[{at:'greeting', tell:'Read it warmly. Pause at the comma.'},{at:'body', tell:'Read his news in scoops, with his feelings.'},{at:'closing', tell:'Slow down. The letter is ending.'},{at:'name', tell:'Say the name, then stop.'}],
-          say:'Label each part of Nosson\'s letter.', how:['The greeting comes first: Dear and a name.','The body is the big middle.','The closing and the name come last.']} } ],
-    play:[
-      {type:'dictation', story:'Nosson tells how he walked back from the office.', q:'Listen. Build his long sentence in scoops.',
+      { t:'Long sentences come in *scoops*. Hear one.',
+        act:{type:'dictation', 
         hear:'When the bell rang, I walked back up the stairs.', w:['When the bell rang,','I walked back','up the stairs.'], extra:['the bell','rang I'],
-        say:'Listen. Build the sentence, scoop by scoop.', how:['Hear where the reader pauses.','The comma ends the first scoop.','Like this: "After lunch, / we went / outside."'],
-        why:{q:'Why is "When the bell rang," one scoop?', o:['It tells when, and a comma ends it','It is the shortest part','Bell is a hard word'], a:'It tells when, and a comma ends it'}},
+        say:'Listen. Build the sentence, scoop by scoop.', how:['Hear where the reader pauses.','The comma ends the first scoop.','Like this: "After lunch, / we went / outside."']} } ],
+    play:[
+      {type:'label', pic:'letter', story:'Each part of a letter has its own voice. Label the parts of Nosson\'s letter.', words:{ greeting:'Dear Yaakov,', body:'My face got so hot. I did not know what to say.', closing:'Your cousin,', name:'Nosson' },
+          spots:[{at:'greeting', tell:'Read it warmly. Pause at the comma.'},{at:'body', tell:'Read his news in scoops, with his feelings.'},{at:'closing', tell:'Slow down. The letter is ending.'},{at:'name', tell:'Say the name, then stop.'}],
+          say:'Label each part of Nosson\'s letter.', how:['The greeting comes first: Dear and a name.','The body is the big middle.','The closing and the name come last.'],
+          why:{q:'Why slow down at the closing?', o:['The letter is ending','It is the longest part','It has a hard word'], a:'The letter is ending'}},
       {type:'voice', m:{type:'photo', id:'core-c45-b1-ch2-list', file:'core-c45-b1-ch2-list.webp', w:1100, h:825, alt:'Boys whisper over a notebook during reading time'}, q:'Read the hardest part of Nosson\'s letter, with his feelings.',
-        text:'My face / got so hot. / I did not know / what to say, / so I said / nothing at all. / Was that / the right thing to do?', focus:'feel',
+        text:'My face / got so hot. / I said / nothing at all. / Was that / the right thing to do?', focus:'feel',
         say:'Listen first. Then read it like Nosson.', how:['He feels upset and unsure.','A yes-or-no question goes up.','Read in scoops, not word by word.'],
         tell:'Scoops plus feelings: it sounds like Nosson.'},
       {type:'match', story:'Three lines from Nosson\'s letter. Each one has a different feeling.', q:'How should each line sound?',
@@ -233,7 +232,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       {type:'parts', q:'Level 1, a word: Mr. Weiss says "sandstorm." Build it.', parts:['sand','storm'], extra:['stone','form'], mean:'a storm of blowing sand', roles:['part','part'],
         say:'Build the long word from two small words.', how:['Find two words you know inside it.','Put them together.','Like this: rain + coat = raincoat.'],
         why:{q:'Why is "sandstorm" easy once you see it?', o:['It is two small words you know','It has no vowels','It rhymes'], a:'It is two small words you know'}},
-      {type:'dictation', story:'Level 2, a scoop: Mr. Weiss tells how the feet work.', q:'Listen. Build his sentence in scoops.',
+      {type:'dictation', story:'Level 2, a scoop: Mr. Weiss tells how the feet work.', q:'Build his sentence in scoops.',
         hear:'When a camel walks on hot sand, her feet spread out.', w:['When a camel walks','on hot sand,','her feet spread out.'], extra:['camel walks on','sand her'],
         say:'Listen. Build the sentence, scoop by scoop.', how:['Hear where the guide pauses.','Each tile is one scoop.','The comma ends a scoop.'],
         why:{q:'Why is "on hot sand," its own scoop?', o:['It tells where, and a comma ends it','Sand is a hard word','It is the last part'], a:'It tells where, and a comma ends it'}},
@@ -262,32 +261,53 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say:'Put each line on its time of day.', how:['Read each line.','Is it hot day, sunset, or night?','Like this: "The moon rose" goes at night.'],
         why:{q:'Why read the sunset line slowly?', o:['The sun sinks slowly, so the words do too','It is the longest line','It has a hard word'], a:'The sun sinks slowly, so the words do too'}},
       {type:'voice', m:{type:'photo', id:'harris-hawk-on-post', file:'harris-hawk-on-post.webp', w:1100, h:1100, alt:'A brown hawk standing on a wooden post'}, q:'Read the night part of the poem by its sense.',
-        text:'Now cool winds / whisper through the sand. / The fox comes out / across the land. / The owl wakes up. / The beetles creep.', focus:'pace',
-        say:'Listen first. Then read it by the sense.', how:['Pause a little at each line end with no period.','Stop at each period.','Do not bounce on the rhymes.'],
+        text:'Now cool winds / whisper through the sand. / The fox comes out / across the land.', focus:'pace',
+        say:'Listen first. Then read it by the sense.', how:['Pause a little at a line end with no period.','Stop at the period.','Do not bounce on the rhymes.'],
         tell:'Read by the sense, and the poem paints.'},
-      {type:'dictation', story:'The sun goes down in the poem. The words go slowly too.', q:'Listen. Build the slow line in scoops.',
+      {type:'dictation', story:'The sun goes down in the poem. The words go slowly too.', q:'Build the slow line in scoops.',
         hear:'Then slowly, slowly, sinks the sun.', w:['Then slowly,','slowly,','sinks the sun.'], extra:['slowly sinks','the sun'],
         say:'Listen. Build the line, scoop by scoop.', how:['Hear each little pause.','A comma ends each scoop.','Like this: "Then, / quietly, / the door opened."'],
         why:{q:'Why pause after each "slowly,"?', o:['The commas, and the slow sun, ask for it','Slowly is hard to say','The line is short'], a:'The commas, and the slow sun, ask for it'}} ],
     done:'Read a poem by its *sense*: pause where the meaning pauses, never *sing-song*.' });
 
-  /* ---------- How to do it: the check questions of .02-.05 (fixed lists in src/CoreDataC45*.html) ---------- */
+  /* ---------- How to do it: the check questions of .02-.15 (fixed lists in src/CoreDataC45*.html) ---------- */
   HOW('READ.FLU.L05.02', {
-    '"uncomfortable" broken as un-com-fort-a-ble. Right, or a mistake?': 'Say the word slowly, one beat at a time.\nEach beat has one vowel sound.\nLike this: wash-a-ble has 3 vowel sounds, so 3 beats.',
-    '"Information": what part do you know at the end?': 'Look at the last letters of the word.\nFind an ending chunk you know.\nLike this: in sta-tion, the end chunk -tion says shun.',
-    'How many beats in "instrument"?': 'Say the word slowly.\nClap once for each vowel sound.\nLike this: tel-e-scope gets 3 claps.' });
+    '"uncomfortable" broken as un-com-fort-a-ble. Right, or a mistake?': 'Look at each part of the split.\nDoes each part have one vowel sound?\nLike this: wash-a-ble: wash, a, ble. Each has one.',
+    '"Information": what part do you know at the end?': 'Look at the last few letters of the word.\nWhich choice is a whole ending you know?\nLike this: in "agreement", the ending is -ment.',
+    'How many beats in "instrument"?': 'Say the word slowly.\nClap once for each vowel sound.\nLike this: win-dow gets two claps.' });
   HOW('READ.FLU.L05.03', {
     '"past the bus stop" Good phrase or broken phrase?': 'Say the words by themselves.\nDo they make one little picture?\nLike this: "in the gym" is whole; "the gym was" is cut.',
     '"their shoes were" Good phrase or broken phrase?': 'Say the words by themselves.\nDoes it stop in the middle of an idea?\nLike this: "his hat was" leaves you asking: was what?',
     '"At the front door, Abba was waiting." Where do you pause?': 'Look for a mark inside the sentence.\nA comma says pause a little.\nLike this: "After lunch, we play." Pause after lunch.' });
   HOW('READ.FLU.L05.04', {
     '"Zeidy," he asked, "do you think there is school tomorrow?" How does your voice end?': 'Look at the last mark.\nCan you answer it with yes or no?\nLike this: "Is it raining?" goes up at the end.',
-    '"No school!" shouted Binyamin. What does the ! tell your voice?': 'Find the ! mark.\n! means say it with strong feeling.\nLike this: "We won!" sounds big and happy.',
+    '"No school!" shouted Binyamin. What does the ! tell your voice?': 'Find the ! mark.\nSay the line out loud, the way the boy feels.\nLike this: "Look out!" comes out loud and sharp.',
     '"First," he said, "finish the game." What do the quotation marks tell you?': 'Quotation marks hold someone\'s words.\nFind who is talking.\nLike this: "Sit down," said Abba. Read it in Abba\'s voice.' });
   HOW('READ.FLU.L05.05', {
     'Text: "made of thin metal." Eli reads: "made of thin meat." What now?': 'Read what Eli said in the sentence.\nDoes it make sense?\nLike this: "a bowl of soap" for soup makes no sense: fix it.',
     'Text: "made hundreds of glides". Eli reads: "did hundreds of glides". What now?': 'Read what Eli said in the sentence.\nDoes the meaning stay the same?\nLike this: "a large bowl" for "a big bowl" is fine: keep reading.',
     'Text: "They tested more than two hundred wing shapes". Eli reads "tasted". What now?': 'Read what Eli said in the sentence.\nDoes it make sense?\nLike this: "bike the muffins" makes no sense: fix it to bake.' });
+
+  HOW('READ.FLU.L05.11', {
+    'Find what Ari shouted in the kite story. How should his words sound?': 'Find the word shouted in the story.\nLook at the mark at the end of his words.\nLike this: "Look out!" yelled Dan is read big and sharp.',
+    'Find Shmuli\'s question in the story. What does your voice do at the end of it?': 'Find the line with a question mark.\nCan it be answered yes or no?\nLike this: "Is it lunch?" rises at the end.',
+    'Find the sentence with "sighed". What does your voice do at the end of it?': 'Find the word sighed.\nIs his sentence telling, asking, or shouting?\nLike this: "We lost," he said. A telling line drops and stops.' });
+  HOW('READ.FLU.L05.12', {
+    'Find Shlomo\'s line about the gate. How should it sound?': 'Find the line with the word gate.\nWhat is Shlomo afraid of?\nLike this: "The baby is missing!" sounds scared and fast.',
+    'Find what Rabbi Green tells the boys. How should his line sound?': 'Find RABBI GREEN in the play.\nWhat does he want the boys to do?\nLike this: "Sit down, boys. Breathe." sounds steady.',
+    'EZRA: "Your dog? Not since breakfast." Which part do you NOT say out loud?': 'In a play, look at the word before the colon.\nIt tells who is talking.\nLike this: in "MOSHE: Hi!", you say only Hi!' });
+  HOW('READ.FLU.L05.13', {
+    'Find what Gavriel asks his parents to send. How should that line sound?': 'Find the word send in the letter.\nLook at the mark at the end of that line.\nLike this: "Please bring a hat." is telling, so it drops.',
+    'Find the sentence that ends with "too". How should it sound?': 'Find the word too.\nLook at its mark. Can you answer yes or no?\nLike this: "Did you see it?" rises at the end.',
+    'Which shows "when the lights went out and the crickets started" in good scoops?': 'Say each choice out loud.\nEach scoop should be one little picture.\nLike this: "when the bus came / and the door opened".' });
+  HOW('READ.FLU.L05.14', {
+    'Find the sentence that ends with "spines". How should it sound?': 'Find the word spines.\nLook at its mark. Can you answer yes or no?\nLike this: "Do you see the bird?" rises at the end.',
+    'Which shows "When rain falls in the desert, the cactus drinks fast" in good scoops?': 'Say each choice out loud.\nThe comma ends a scoop.\nLike this: "When school ends, / we go home".',
+    'Find the guide\'s last line. How should it sound?': 'Read the guide\'s last line.\nIs it a rule to keep you safe?\nLike this: "Stay back from the fire!" is firm and clear.' });
+  HOW('READ.FLU.L05.15', {
+    'Look at the end of the first line of the snow poem. What do you do there?': 'Look at the mark at the end of line one.\nDoes the sentence go on to the next line?\nLike this: "The sun came up, / and birds sang." A comma: pause a bit.',
+    'Find the last line of the snow poem. How should it sound?': 'Read the last line.\nLook at its marks and its words.\nLike this: "We did it! We won!" sounds big.',
+    'Three boys read "It hushed the cars, it hid the gate,". Which one made the sing-song mistake?': 'Sing-song means bouncing on every other word.\nFind the boy who stresses words like a drum.\nLike this: "the CAT sat ON the MAT" is sing-song.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
