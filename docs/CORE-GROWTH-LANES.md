@@ -59,6 +59,7 @@ Job owners add pieces a second account can take. A helper claims a piece the sam
 | B23 (2–3) | the Shabbos Street Club, proposed by F; C23 confirms or extends (`docs/core-growth/F-map.md`, section 8) | F |
 | E45 (4–5) | The Glen Avenue Crew: `docs/core-growth/C45-map.md` section 5 | C45 |
 | M68 (6–8) | The Beacon newsroom: `docs/core-growth/W48-map.md` section 7 (C68 uses it too: `docs/core-growth/C68-map.md` section 5) | W48 |
+| Midbar Dash (game, grade 2+) | The Midbar Zoomers: Yehuda (9, tallest, dark straight hair, navy kippah, points the way), Ari (8, sandy-blond curls, freckles, orange-laced sneakers), Mendel (8, round glasses, black curls, peyos), Tzvi (7, smallest, reddish-brown hair, gap-toothed smile, big tzitzis), Zeidy Shlomo (white beard, black hat). Reference: `art/originals/dash-cast-zoomers.png` (`docs/games/midbar-dash-picture-orders.md`) | Midbar Dash |
 
 ## Shared texts
 The F and C jobs list texts that the G and W jobs may use for "his own sentence" and writing tasks.

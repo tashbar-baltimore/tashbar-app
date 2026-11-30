@@ -86,7 +86,7 @@ module.exports = function () {
   const cb = /TL_DASH_CLIPS=(\{[^}]*\})/.exec(br), clipsB = cb ? vm.runInNewContext('(' + cb[1] + ')') : null;
   if (!clipsB || JSON.stringify(clipsB) !== JSON.stringify(D.clipsReady)) bad('TL_DASH_CLIPS in src/MidbarDash.html must match CLIPS_READY in data.js');
   Object.keys(D.clipsReady).filter(w => D.clipsReady[w]).forEach(w => { const miss = D.clipsFor(w).filter(c => !fs.existsSync(path.join(ROOT, 'art', 'sounds', c + '.mp3'))); if (miss.length) bad(w + ' is marked ready but ' + miss.length + ' recordings are missing (e.g. ' + miss[0] + ')'); });
-  D.art.forEach(n => { if (!fs.existsSync(path.join(ROOT, 'art', 'pics', n))) bad('data.js lists a picture that is not in art/pics: ' + n); });
+  Object.keys(D.art).forEach(n => { const k = D.art[n]; (k > 1 ? Array.from({ length: k }, (_, i) => n + '-' + (i + 1)) : [n]).forEach(f => { if (!fs.existsSync(path.join(ROOT, 'art', 'pics', f + '.webp'))) bad('data.js lists a picture that is not in art/pics: ' + f); }); });
   if ((g.match(/new C\(\)/g) || []).length !== 1 || /new Audio\(|createElement\(['"]audio/.test(g + br)) bad('one AudioContext only, and never an <audio> element per sound');
   const own = ['index.html', 'game.js', 'data.js', 'learn.js'].map(f => fs.readFileSync(path.join(GAME, f), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, '');
   if (/https?:/.test(own)) bad('the game must load nothing from an outside link');

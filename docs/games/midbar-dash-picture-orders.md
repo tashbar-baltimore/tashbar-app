@@ -18,7 +18,7 @@ Order #0 is the reference for every later picture of them.
 
 (The gate is a sandstone *gateway*, two pillars and a flat lintel, not a curved arch, so it never reads as a religious arch.)
 
-## Order 1 (sent 2026-11-30) · status: WAITING
+## Order 1 (sent 2026-11-30) · status: LIVE (21 of 22), 1 REDO
 | # | File | Use, size | Prompt (the line above is added to every one) |
 |---|---|---|---|
 | 0★ | `dash-cast-zoomers` | Cast reference, 1920×1080 (landscape 16:9), **first** | Rich, glowing, painterly 2D game art at the level of a top mobile game. Character reference sheet: four Jewish boys standing side by side, full body, front view, on a plain light cream background, each clearly different: Yehuda (9), the tallest, dark straight hair, navy kippah, pointing ahead with a confident smile; Ari (8), sandy-blond hair, freckles, a big grin, running sneakers with bright orange laces; Mendel (8), round glasses, short black curly hair, short peyos, a thoughtful smile; Tzvi (7), the smallest, reddish-brown hair, a gap-toothed smile, tzitzis a little too big for him. All wear kippahs, tzitzis, long modest pants and short-sleeve button shirts in different soft colors. Behind them, a kind grandfather, Zeidy Shlomo: white beard, black hat, dark coat, kind eyes, waving. Soft rim light, clean readable shapes. |
@@ -46,7 +46,19 @@ Order #0 is the reference for every later picture of them.
 
 Sent 2026-11-30 from the developer@ account; follow-up the same day changed #2–5 to a back view.
 
-## What arrived
-| # | Arrived as | Status | Why |
+## What arrived (2026-11-30, 15:40–15:52 UTC: the 22 pictures plus 9 alternates)
+Checked by eye against the order and the picture rules (boys and men only, modest frum dress, no writing, no crosses or other religions' symbols, no animals). The HoS said not to hold the game for picture checks ("use"), so they went straight in. The first version of each ★ picture is used; the alternates stay in the email.
+
+| # | File | Status | Notes |
 |---|---|---|---|
-| — | — | waiting | — |
+| 0 | dash-cast-zoomers | LIVE (library: the cast reference) | Four clearly different boys and Zeidy Shlomo; matches the cast notes. Ari's sneakers have a small swoosh-like mark (no brand name). |
+| 1 | dash-title | LIVE, title screen | |
+| 2–5 | dash-yehuda/ari/mendel/tzvi-sheet | LIVE, the runner | Back view as asked. The poses are not evenly spaced, so the game cuts each pose from its measured box (`FRAMES` in data.js). One run pose only: the game adds a running bob. |
+| 6–13 | dash-w1-*, dash-w2-* | LIVE, the world layers | The cut-outs of the far and middle layers had a red and yellow fringe; cleaned when converted (the original keeps it). |
+| 14 | dash-path | in the library, not used yet | A top view; the game's path is drawn in perspective in code. |
+| 15–16 | dash-gate, dash-gate-gold | LIVE, the gates | Fringe cleaned. Stretched by its middle (nine-slice) so the pillars keep their shape. |
+| 17 | dash-stones | in the library, for World 3 (Slide-and-blend) | |
+| 18 | dash-fx | **REDO** | The four effects came with solid backgrounds and heavy red and yellow fringes. The game keeps its effects drawn in code. Ask again: transparent PNG, nothing behind the effects. |
+| 19 | dash-map | LIVE, the level map background | |
+| 20 | dash-end | LIVE, end screen | |
+| 21 | dash-card | LIVE, the "How to do it" card | Cropped to the card. |

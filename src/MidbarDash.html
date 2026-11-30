@@ -6,7 +6,7 @@
      always visible above it, and a "Here comes your game!" cover until the game says it is ready ("Try again" after 10 seconds);
    - removes the frame completely on X, Escape, leaving the Game Pavilion, sign-out and class time (so nothing keeps running);
    - keeps ONE voice at a time: the game's English lines are said here by the app's teacher voice (VoicePro), one after the other; the
-     rebbe's recorded Hebrew clips are fetched here from /sounds/ and handed to the game (no computer voice ever says a Hebrew sound);
+     rebbe's recorded Hebrew clips (/sounds/) and the game's pictures (/pics/dash-*) are fetched here and handed to the game (no computer voice ever says a Hebrew sound);
    - saves his progress in his state (st.dash, under 4,000 characters) and every answer as an evidence row with skill KRI.DASH.<world>.<item>
      (never LK.KRI.*). The server pays right answers like any answer (MiddleSchool.js msCheckPay_); nothing here sets an amount.
    Grade 2 and up only (the Pavilion's own rule); K-1 never sees it. No slash-slash comments in this file. */
@@ -85,6 +85,7 @@ window.addEventListener('message',function(e){ try{
     if(SRV.pendingEv.length>50) SRV.pendingEv.splice(0,SRV.pendingEv.length-50); later('evT',2500); return; }
   if(d.t==='say'){ say(d.id,d.text); return; }
   if(d.t==='clips'){ (Array.isArray(d.names)?d.names:[]).slice(0,260).forEach(clip); return; }
+  if(d.t==='pics'){ (Array.isArray(d.names)?d.names:[]).slice(0,80).forEach(pic); return; }
 }catch(err){ console.error('Midbar Dash',err); } });
 /* English only (never a Hebrew sound: those are the rebbe's recordings), through the app's voice; the game waits for "spoke" */
 function say(id,text){ id=+id||0; text=String(text||'').slice(0,160); var done=function(){ if(!S.spoken[id]) return; clearTimeout(S.spoken[id]); delete S.spoken[id]; send({t:'spoke',id:id}); };
@@ -96,6 +97,11 @@ function clip(name){ name=String(name||''); if(!/^md-[a-z0-9-]{1,40}$/.test(name
   var get=CLIP[name]||(CLIP[name]=fetch('/sounds/'+name+'.mp3').then(function(r){ if(!r.ok) throw new Error('no clip'); return r.arrayBuffer(); }));
   get.then(function(b){ send({t:'clip',name:name,buf:b.slice(0)}); },function(){ delete CLIP[name]; send({t:'clip',name:name,buf:null}); }); }
 
+/* the game's pictures (art/pics, served at /pics/): the sealed frame cannot read site pictures into its drawing, so they are handed in like the clips */
+var PIC={};
+function pic(name){ name=String(name||''); if(!/^dash-[a-z0-9-]{1,40}$/.test(name)) return;
+  var get=PIC[name]||(PIC[name]=fetch('/pics/'+name+'.webp').then(function(r){ if(!r.ok) throw new Error('no picture'); return r.arrayBuffer(); }));
+  get.then(function(b){ send({t:'pic',name:name,buf:b.slice(0)}); },function(){ delete PIC[name]; send({t:'pic',name:name,buf:null}); }); }
 /* ---------------- taps and keys ---------------- */
 document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('[data-mdash]'); if(!b) return; var a=b.getAttribute('data-mdash');
   if(a==='x'){ e.preventDefault(); close(); } else if(a==='retry'){ e.preventDefault(); retry(); } });

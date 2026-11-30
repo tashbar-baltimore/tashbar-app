@@ -180,11 +180,15 @@
   /* ---- the rebbe's recordings: which worlds have every clip they need. Until a world is true, real boys see "Coming soon"
      there and TEST- boys play it silent (PART 5). Set a world to true only in the pull request that adds all its clips to art/sounds. */
   var CLIPS_READY = { W1: false, W2: false };
-  /* the game's pictures that are in art/pics (the rest are drawn in code until they arrive; PART 3.6). Add a name when its file is added. */
-  var ART = [];
+  /* the game's pictures in art/pics (order 1, 2026-11-30). Anything not listed, or not loaded yet, is drawn in code (PART 3.6). */
+  var ART = { 'dash-title': 2, 'dash-end': 2, 'dash-map': 2, 'dash-card': 1, 'dash-gate': 1, 'dash-gate-gold': 1,
+    'dash-w1-sky': 2, 'dash-w1-far': 2, 'dash-w1-mid': 2, 'dash-w1-near': 2, 'dash-w2-sky': 2, 'dash-w2-far': 2, 'dash-w2-mid': 2, 'dash-w2-near': 2,
+    'dash-yehuda-sheet': 2, 'dash-ari-sheet': 2, 'dash-mendel-sheet': 2, 'dash-tzvi-sheet': 2 };   /* name: slices (art/pics/<name>-1.webp ...; 1 = one file) */
 
+  /* where each pose is on a runner sheet (x, y, width, height in the full 2048 x 512 sheet; measured from the picture): run, jump, stumble, cheer */
+  var FRAMES = {'yehuda': [[407, 78, 194, 373], [709, 65, 264, 289], [1051, 102, 286, 337], [1433, 68, 206, 382]], 'ari': [[402, 89, 188, 352], [746, 67, 180, 274], [1080, 110, 247, 328], [1470, 86, 196, 354]], 'mendel': [[316, 86, 236, 376], [623, 75, 295, 304], [993, 107, 299, 351], [1392, 79, 232, 385]], 'tzvi': [[360, 88, 192, 367], [711, 65, 203, 292], [1026, 107, 282, 335], [1446, 89, 206, 360]]};
   var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, twinsCaution: TWINS_CAUTION, looks: LOOKS, spot: SPOT,
-    clipsReady: CLIPS_READY, art: ART, cs: CS };
+    clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS };
   /* are a and b sound-twins? (same Litvish sound, or a pair named above) */
   D.twins = function (a, b) {
     if (a === b) return true; var A = ITEMS[a], B = ITEMS[b]; if (!A || !B) return false; if (A.snd === B.snd) return true;

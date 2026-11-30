@@ -56,6 +56,7 @@
       S.staffFocus = !!d.focus; S.focus = S.staffFocus || !!S.p.fm; S.mastered = Array.isArray(d.mastered) ? d.mastered.filter(function (x) { return /^LK\.KRI\./.test(x); }) : []; S.grade = d.grade; boot(); }
     else if (d.t === 'spoke' && spokeWait[d.id]) { var f = spokeWait[d.id]; delete spokeWait[d.id]; f(); }
     else if (d.t === 'clip' && typeof d.name === 'string') { if (d.buf) decode(d.name, d.buf); else S.lost[d.name] = 1; }
+    else if (d.t === 'pic' && typeof d.name === 'string') { gotPic(d.name, d.buf); }
     else if (d.t === 'sound') { S.sound = !!d.on; AU.mute(!S.sound); toolsDraw(); }
   });
   post({ t: 'hello' });
@@ -90,6 +91,21 @@
   function decode(name, buf) { AU.init(); if (!AU.ctx) return; try { var p = AU.ctx.decodeAudioData(buf, function (b) { BUF[name] = b; }, function () { S.lost[name] = 1; }); if (p && p.catch) p.catch(function () { S.lost[name] = 1; }); } catch (e) { S.lost[name] = 1; } }
   function clipsReady(wid) { return !!D.clipsReady[wid]; }
   function want(names) { var need = names.filter(function (n) { return n && !BUF[n] && !S.clips[n]; }); need.forEach(function (n) { S.clips[n] = 1; }); if (need.length) post({ t: 'clips', names: need }); }
+  /* PICTURES (order 1): asked from the app, kept as blob links, each loaded once. A picture not here yet is drawn in code meanwhile. */
+  var PIC = {}, PICW = {}, PICASK = {};
+  function sliceNames(base) { var k = D.art[base]; if (!k) return []; if (k === 1) return [base]; var o = []; for (var i = 1; i <= k; i++) o.push(base + '-' + i); return o; }
+  function askPics(bases) { var need = []; bases.forEach(function (b) { sliceNames(b).forEach(function (n) { if (!PIC[n] && !PICASK[n]) { PICASK[n] = 1; need.push(n); } }); }); if (need.length && !S.stand) post({ t: 'pics', names: need }); }
+  function gotPic(name, buf) { if (!buf) { PIC[name] = null; } else { try { var url = URL.createObjectURL(new Blob([buf], { type: 'image/webp' })), im = new Image(); im.onload = function () { PIC[name] = im; fire(name); }; im.onerror = function () { PIC[name] = null; fire(name); }; im.src = url; return; } catch (e) { PIC[name] = null; } } fire(name); }
+  function fire(name) { var l = PICW[name]; delete PICW[name]; (l || []).forEach(function (f) { try { f(); } catch (e) {} }); }
+  /* all slices of a picture, or null if any is missing; whenReady(base, f) calls f once they are all here */
+  function pics(base) { var n = sliceNames(base); if (!n.length) return null; var out = n.map(function (x) { return PIC[x]; }); return out.every(Boolean) ? out : null; }
+  function whenReady(base, f) { if (pics(base)) return f(); var n = sliceNames(base), left = n.filter(function (x) { return PIC[x] === undefined; }); if (!left.length) return; var done = false;
+    left.forEach(function (x) { (PICW[x] = PICW[x] || []).push(function () { if (!done && pics(base)) { done = true; f(); } }); }); askPics([base]); }
+  /* slices side by side as one canvas (for the scene) */
+  function joined(base) { var p = pics(base); if (!p) return null; var w = p.reduce(function (a, im) { return a + im.naturalWidth; }, 0), h = p[0].naturalHeight, c = cv(w, h), x = c.getContext('2d'), at = 0; p.forEach(function (im) { x.drawImage(im, at, 0); at += im.naturalWidth; }); return c; }
+  /* a full-screen picture behind a screen, covering it without stretching */
+  function bgDiv(base, veil) { var p = pics(base); if (!p) return ''; var n = p.length;
+    return '<div class="md-bg" aria-hidden="true"><div style="background-image:' + (veil ? veil + ',' : '') + p.map(function (im) { return 'url(' + im.src + ')'; }).join(',') + ';background-size:' + (veil ? '100% 100%,' : '') + p.map(function () { return (100 / n + 0.2) + '% 100%'; }).join(',') + ';background-position:' + (veil ? '0 0,' : '') + p.map(function (im, i) { return (n > 1 ? (100 * i / (n - 1)) : 0) + '% 0'; }).join(',') + ';background-repeat:no-repeat"></div></div>'; }
   /* THE VOICE QUEUE: one thing at a time, never cut off. A line no longer needed (the gate went by) is dropped before it starts. */
   var VQ = { q: [], busy: false, cur: null,
     add: function (x) { if (this.q.length > 3) this.q = this.q.filter(function (y) { return !y.drop; }); this.q.push(x); this.go(); },
@@ -118,8 +134,8 @@
   function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function grad(x, y0, y1, stops) { var g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g; }
   var LOOK = {
-    oasis: { sky: [[0, '#5B8BD9'], [0.45, '#F7B58A'], [0.75, '#FFD79A'], [1, '#FFE9C2']], sun: '#FFF3C4', far: ['#B98BB0', '#D9A9B8'], mid: '#3F7A4A', sand: ['#F3C98B', '#E2A964'], near: '#B7834F' },
-    canyon: { sky: [[0, '#6FA8DC'], [0.5, '#F6C27A'], [1, '#FFD9A0']], sun: '#FFE7A8', far: ['#C2563A', '#E08452'], mid: '#9C3B26', sand: ['#E9A86E', '#C97B45'], near: '#8A3A22' }
+    oasis: { sky: [[0, '#5B8BD9'], [0.45, '#F7B58A'], [0.75, '#FFD79A'], [1, '#FFE9C2']], sun: '#FFF3C4', far: ['#B98BB0', '#D9A9B8'], mid: '#3F7A4A', haze: '#F6D5A0', sand: ['#EDB46A', '#D98A3C'], near: '#B7834F' },
+    canyon: { sky: [[0, '#6FA8DC'], [0.5, '#F6C27A'], [1, '#FFD9A0']], sun: '#FFE7A8', far: ['#C2563A', '#E08452'], mid: '#9C3B26', haze: '#F2B98A', sand: ['#DE9A62', '#B8602F'], near: '#8A3A22' }
   };
   var ART = {};
   function drawSky(L) { var c = cv(64, 512), x = c.getContext('2d'); x.fillStyle = grad(x, 0, 512, L.sky); x.fillRect(0, 0, 64, 512); return c; }
@@ -198,28 +214,60 @@
     /* WebGL drawn by the processor instead of a graphics chip (SwiftShader, llvmpipe: some Chromebooks, test browsers) is slower than plain canvas: use canvas there */
     var soft = false; try { var tc = document.createElement('canvas'), gl = tc.getContext('webgl'), di = gl && gl.getExtension('WEBGL_debug_renderer_info'); soft = !gl || /swiftshader|llvmpipe|software|softpipe/i.test(String(di ? gl.getParameter(di.UNMASKED_RENDERER_WEBGL) : '')); var lose = gl && gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); } catch (e) { soft = true; }
     S.renderer = soft ? 'canvas' : 'webgl';
-    app = new PX.Application({ forceCanvas: soft, resizeTo: STAGE, antialias: !soft && (window.devicePixelRatio || 1) > 1, backgroundColor: 0xF6D9A8, resolution: soft ? 1 : res, autoDensity: true, powerPreference: 'default' });
+    app = new PX.Application({ forceCanvas: soft, resizeTo: STAGE, antialias: !soft && (window.devicePixelRatio || 1) > 1, backgroundColor: 0xF6D9A8, resolution: soft ? 0.7 : res, autoDensity: true, powerPreference: 'default' });
     STAGE.appendChild(app.view);
     G.root = new PX.Container(); app.stage.addChild(G.root);
-    G.sky = new PX.Sprite(); G.sun = new PX.Sprite(); G.far = new PX.TilingSprite(PX.Texture.EMPTY, 10, 10); G.mid = new PX.TilingSprite(PX.Texture.EMPTY, 10, 10);
-    G.ground = new PX.Graphics(); G.near = new PX.TilingSprite(PX.Texture.EMPTY, 10, 10); G.gates = new PX.Container(); G.tabs = new PX.Container(); G.fxl = new PX.Container(); G.runner = new PX.Sprite(); G.runner.anchor.set(0.5, 1);
-    G.shadow = new PX.Graphics(); G.sun.anchor.set(0.5);
-    [G.sky, G.sun, G.far, G.mid, G.ground, G.gates, G.shadow, G.runner, G.near, G.tabs, G.fxl].forEach(function (o) { G.root.addChild(o); });
+    G.sky = new PX.Sprite(); G.sun = new PX.Sprite(); G.far = strip(); G.mid = strip();
+    G.ground = new PX.Graphics(); G.near = strip(); G.gates = new PX.Container(); G.tabs = new PX.Container(); G.fxl = new PX.Container(); G.runner = new PX.Sprite(); G.runner.anchor.set(0.5, 1);
+    G.shadow = new PX.Graphics(); G.sun.anchor.set(0.5); G.gbg = new PX.Sprite();
+    [G.sky, G.sun, G.gbg, G.far, G.mid, G.ground, G.gates, G.shadow, G.runner, G.near, G.tabs, G.fxl].forEach(function (o) { G.root.addChild(o); });
     G.tx = { pillar: PX.Texture.from(drawPillar()), lintel: PX.Texture.from(drawLintel(false)), lintelGold: PX.Texture.from(drawLintel(true)), tablet: PX.Texture.from(drawTablet()), glow: PX.Texture.from(drawGlow()),
       gold: PX.Texture.from(drawDot('#FFD75E')), white: PX.Texture.from(drawDot('#FFFFFF')), dust: PX.Texture.from(drawDot('rgba(214,170,110,.9)')), orb: PX.Texture.from(drawOrb()) };
     G.looks = {}; G.boys = {};
     app.ticker.add(tick);
     window.addEventListener('resize', layout); layout();
   }
+  /* a layer that repeats sideways, made of plain sprites side by side (a canvas TilingSprite bleeds a line at its top edge).
+     Same handles as a TilingSprite: texture, width, height, y, tileScale.set(s), tilePosition.x */
+  function strip() { var c = new PX.Container(), st = { tex: PX.Texture.EMPTY, w: 10, h: 10, s: 1, ox: 0 };
+    function lay() { var tw = Math.max(1, st.tex.width * st.s); if (!st.tex.width) { c.removeChildren(); return; } var n = Math.ceil(st.w / tw) + 2;
+      while (c.children.length < n) c.addChild(new PX.Sprite()); while (c.children.length > n) c.removeChildAt(c.children.length - 1).destroy();
+      var o = ((st.ox % tw) + tw) % tw - tw; c.children.forEach(function (sp, i) { sp.texture = st.tex; sp.scale.set(st.s); sp.x = Math.round(o + i * tw); sp.y = Math.round(st.h - st.tex.height * st.s); }); }
+    Object.defineProperty(c, 'texture', { set: function (v) { st.tex = v || PX.Texture.EMPTY; lay(); }, get: function () { return st.tex; } });
+    Object.defineProperty(c, 'width', { set: function (v) { st.w = v; lay(); }, get: function () { return st.w; } });
+    Object.defineProperty(c, 'height', { set: function (v) { st.h = v; lay(); }, get: function () { return st.h; } });
+    c.tileScale = { set: function (v) { st.s = v; lay(); } };
+    c.tilePosition = {}; Object.defineProperty(c.tilePosition, 'x', { set: function (v) { if (v === st.ox) return; st.ox = v; var tw = Math.max(1, st.tex.width * st.s), o = ((v % tw) + tw) % tw - tw; c.children.forEach(function (sp, i) { sp.x = Math.round(o + i * tw); }); }, get: function () { return st.ox; } });
+    return c; }
   function lookTex(look) { if (G.looks[look]) return G.looks[look]; var L = LOOK[look];
     return (G.looks[look] = { sky: PX.Texture.from(drawSky(L)), sun: PX.Texture.from(drawSun(L)), far: PX.Texture.from(drawFar(L, look === 'oasis' ? 1 : 4)), mid: PX.Texture.from(drawMid(L, look)), near: PX.Texture.from(drawNear(L)), L: L }); }
-  function boyTex(id) { if (G.boys[id]) return G.boys[id]; var o = {}; ['runA', 'runB', 'jump', 'stumble', 'cheer'].forEach(function (p) { o[p] = PX.Texture.from(drawBoy(id, p, p === 'cheer')); }); return (G.boys[id] = o); }
-  function setLook(look) { var t = lookTex(look); G.sky.texture = t.sky; G.sun.texture = t.sun; G.far.texture = t.far; G.mid.texture = t.mid; G.near.texture = t.near; G.L = t.L; layout(); }
+  function boyTex(id) { if (G.boys[id] && G.boys[id].real) return G.boys[id];
+    var sheet = D.frames[id] && joined('dash-' + id + '-sheet'); if (sheet) { /* the runner sheet (both slices joined): run, jump, stumble, cheer at their measured places */
+      var bt = PX.BaseTexture.from(sheet), F = D.frames[id], cut = function (i) { var f = F[i]; return new PX.Texture(bt, new PX.Rectangle(Math.max(0, f[0] - 6), Math.max(0, f[1] - 6), Math.min(sheet.width - f[0] + 6, f[2] + 12), Math.min(sheet.height - f[1] + 6, f[3] + 12))); };
+      var run = cut(0); return (G.boys[id] = { real: true, h: F[0][3], runA: run, runB: run, jump: cut(1), stumble: cut(2), cheer: cut(3) }); }
+    if (G.boys[id]) return G.boys[id]; var o = {}; ['runA', 'runB', 'jump', 'stumble', 'cheer'].forEach(function (p) { o[p] = PX.Texture.from(drawBoy(id, p, p === 'cheer')); }); return (G.boys[id] = o); }
+  var WART = { oasis: 'dash-w1', canyon: 'dash-w2' };
+  function realLook(look) { var w = WART[look]; if (!w) return null; if (G.real && G.real[look]) return G.real[look];
+    var parts = ['sky', 'far', 'mid', 'near'].map(function (k) { return joined(w + '-' + k); }); if (!parts.every(Boolean)) return null;
+    G.real = G.real || {}; return (G.real[look] = { sky: PX.Texture.from(parts[0]), far: PX.Texture.from(parts[1]), mid: PX.Texture.from(parts[2]), near: PX.Texture.from(parts[3]), skyAR: parts[0].width / parts[0].height, farH: parts[1].height, midH: parts[2].height, nearH: parts[3].height }); }
+  function groundTex(L) { var c = cv(256, 256), x = c.getContext('2d'); x.fillStyle = grad(x, 0, 256, [[0, L.haze || '#F7D9A8'], [0.25, L.sand[0]], [1, L.sand[1]]]); x.fillRect(0, 0, 256, 256); return PX.Texture.from(c); }
+  function setLook(look) { var t = lookTex(look), r = realLook(look); G.look = look; G.L = t.L; G.R = r; G.gbg.texture = t.gtex || (t.gtex = groundTex(t.L));
+    G.sky.texture = r ? r.sky : t.sky; G.sun.visible = !r; G.sun.texture = t.sun; G.far.texture = r ? r.far : t.far; G.mid.texture = r ? r.mid : t.mid; G.near.texture = r ? r.near : t.near; layout();
+    if (!r && WART[look]) { var w = WART[look], left = 4; ['sky', 'far', 'mid', 'near'].forEach(function (k) { whenReady(w + '-' + k, function () { if (--left === 0 && G.look === look) setLook(look); }); }); } }
   /* the camera: three lanes, the runner near the bottom, a horizon a third of the way down */
   var V = { w: 800, h: 600, hz: 220, f: 600, camH: 1.3, zR: 2.4, lane: 1.25 };
   function layout() { if (!app) return; var w = STAGE.clientWidth || window.innerWidth, h = STAGE.clientHeight || window.innerHeight; V.w = w; V.h = h; V.hz = h * 0.36;
     V.f = Math.min(0.85 * w * V.zR / (3 * V.lane), h * 1.25); V.camH = (h * 0.86 - V.hz) * V.zR / V.f;
-    G.sky.width = w; G.sky.height = V.hz + 40; G.sun.width = G.sun.height = Math.min(w, h) * 0.5; G.sun.position.set(w * 0.62, V.hz * 0.72);
+    G.sun.width = G.sun.height = Math.min(w, h) * 0.5; G.sun.position.set(w * 0.62, V.hz * 0.72);
+    G.gbg.position.set(0, V.hz); G.gbg.width = w; G.gbg.height = h - V.hz;
+    var R = G.R;
+    if (R) { /* the painted layers: sky covers above the horizon; far and mid stand on the horizon; near rocks at the bottom edge */
+      var sh = Math.max(V.hz + 30, w / R.skyAR); G.sky.width = Math.max(w, sh * R.skyAR); G.sky.height = sh; G.sky.x = (w - G.sky.width) / 2; G.sky.y = Math.min(0, V.hz + 30 - sh);
+      var fh = Math.min(h * 0.34, w * 0.32), mh = Math.min(h * 0.3, w * 0.28), nh = Math.min(h * 0.16, w * 0.14);
+      G.far.width = w; G.far.height = fh; G.far.y = V.hz - fh + 4; G.far.tileScale.set(fh / R.farH);
+      G.mid.width = w; G.mid.height = mh; G.mid.y = V.hz - mh + 6; G.mid.tileScale.set(mh / R.midH);
+      G.near.width = w; G.near.height = nh; G.near.y = h - nh; G.near.tileScale.set(nh / R.nearH); G.near.alpha = 1; return; }
+    G.sky.x = 0; G.sky.y = 0; G.sky.width = w; G.sky.height = V.hz + 40;
     G.far.width = w; G.far.height = h * 0.2; G.far.y = V.hz - h * 0.17; G.far.tileScale.set(h * 0.2 / 256);
     G.mid.width = w; G.mid.height = h * 0.17; G.mid.y = V.hz - h * 0.14; G.mid.tileScale.set(h * 0.17 / 256);
     G.near.width = w; G.near.height = h * 0.08; G.near.y = h - h * 0.08; G.near.tileScale.set(h * 0.08 / 128); G.near.alpha = 0.95; }
@@ -252,6 +300,7 @@
     var go = function () { try { makeApp(); } catch (e) { return fail(e && e.message || e); }
       AU.mute(!S.sound); var lid = LE.current(S.p); setLook(D.worlds.filter(function (w) { return w.id === worldOf(lid); })[0].look);
       S.rn = S.p.rn || 'ari'; if (!S.p.pl && !S.stand) { /* first visit: find his starting spot */ }
+      askPics(['dash-title', 'dash-card', 'dash-gate', 'dash-gate-gold', 'dash-' + S.rn + '-sheet']); askPics(RUNNERS.map(function (id) { return 'dash-' + id + '-sheet'; }));
       title(); post({ t: 'ready', w: worldOf(lid), lv: lid, stars: LE.stars(S.p, lid), soon: !playable(lid) }); };
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MDHeb', 'בָּ'), document.fonts.ready]) : Promise.resolve();
     var timeout = new Promise(function (r) { setTimeout(r, 3000); });
@@ -262,14 +311,20 @@
   function levelPills(lid) { var lv = D.level(lid), w = D.worlds.filter(function (x) { return x.id === lv.world; })[0];
     return K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', stars(LE.stars(S.p, lid))) + (playable(lid) ? '' : K.pill('lock', T.soon)); }
   function title() { stopRun(); G.root.visible = false; titleBg(); var lid = LE.current(S.p), first = !S.p.pl;
-    var tiles = RUNNERS.map(function (id) { var on = id === S.rn; return '<button type="button" class="tlk tlk-tile' + (on ? ' md-pick' : '') + '" data-md="rn" data-id="' + id + '" aria-pressed="' + on + '"><img alt="" src="' + (G.img && G.img[id] || '') + '"><b>' + CAST[id].name + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
+    var tiles = RUNNERS.map(function (id) { var on = id === S.rn; return '<button type="button" class="tlk tlk-tile' + (on ? ' md-pick' : '') + '" data-md="rn" data-id="' + id + '" aria-pressed="' + on + '"><img alt="" src="' + (pics('dash-' + id + '-sheet') ? cheerImg(id) : (G.img && G.img[id] || '')) + '"><b>' + CAST[id].name + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
     var ok = playable(lid);
-    screen('<div class="md-scr" id="md-title" style="background:url(' + titleBg() + ') center/cover no-repeat">' +
+    var rb = pics('dash-title') ? bgDiv('dash-title') : '';
+    screen('<div class="md-scr" id="md-title" style="' + (rb ? '' : 'background:url(' + titleBg() + ') center/cover no-repeat') + '">' + rb +
       '<h1 class="md-title">Midbar Dash</h1>' +
       '<div class="md-card"><p class="md-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="md-runners">' + tiles + '</div>' +
       '<div class="md-row">' + levelPills(lid) + (S.focus ? K.pill('now', 'Calm run is on') : '') + '</div>' +
       '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
-    say(S.focus ? T.titleCalm : T.title, { drop: 1 }); }
+    say(S.focus ? T.titleCalm : T.title, { drop: 1 });
+    if (!rb) whenReady('dash-title', function () { if (S.screen === 'title') { var el = document.getElementById('md-title'); if (el) { el.style.background = ''; el.insertAdjacentHTML('afterbegin', bgDiv('dash-title')); } } });
+    RUNNERS.forEach(function (id) { whenReady('dash-' + id + '-sheet', function () { var p = pics('dash-' + id + '-sheet'), im = document.querySelector('[data-md="rn"][data-id="' + id + '"] img'); if (p && im) im.src = cheerImg(id); }); }); }
+  var CHEER = {};
+  function cheerImg(id) { if (CHEER[id]) return CHEER[id]; var s = joined('dash-' + id + '-sheet'), f = D.frames[id] && D.frames[id][3]; if (!s || !f) return G.img && G.img[id] || '';
+    var c = cv(300, 400), x = c.getContext('2d'), k = Math.min(300 / f[2], 400 / f[3]); x.drawImage(s, f[0], f[1], f[2], f[3], (300 - f[2] * k) / 2, 400 - f[3] * k, f[2] * k, f[3] * k); return (CHEER[id] = c.toDataURL('image/png')); }
   var BG = {};
   function titleBg() { if (BG.title) return BG.title; var who = [];   /* the runners are on their tiles; none drawn behind the card */
     G.img = {}; RUNNERS.forEach(function (id) { G.img[id] = boyImg(id); }); BG.title = scene('oasis', 960, 540, who).toDataURL('image/jpeg', 0.85); return BG.title; }
@@ -302,9 +357,9 @@
     var h = D.worlds.map(function (w) { return '<h2>' + E(w.name) + '</h2><div class="shk">' + w.levels.map(function (lv) { var open = LE.open(S.p, lv.id), ok = playable(lv.id), st = LE.stars(S.p, lv.id);
       return '<button type="button" class="tlk tlk-tile" data-md="lv" data-id="' + lv.id + '"' + (open && ok ? '' : ' aria-disabled="true"') + '><b>' + E(lv.title) + '</b><span class="md-row">' +
         (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', 'Locked') : K.pill('rank', stars(st))) + '</span></button>'; }).join('') + '</div>'; }).join('');
-    screen('<div class="md-scr" style="justify-content:flex-start;background:linear-gradient(#FDE7C0,#F4C98C)">' + K.back('data-md="back"', 'tl', K.young(S.grade)) +
+    screen('<div class="md-scr" style="justify-content:flex-start;background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv('dash-map', 'linear-gradient(rgba(255,248,235,.35),rgba(255,248,235,.35))') + K.back('data-md="back"', 'tl', K.young(S.grade)) +
       '<div class="md-card" style="max-width:920px;margin-top:56px"><p class="md-line">' + E(T.map) + '</p><div class="md-map">' + h + '</div></div></div>', 'map');
-    say(T.map, { drop: 1 }); }
+    say(T.map, { drop: 1 }); if (!pics('dash-map')) whenReady('dash-map', function () { if (S.screen === 'map') map(); }); }
 
   /* ---------------- MEET (PART 2.1): see it and hear it, say it with me, trace it ---------------- */
   var MEET = null;
@@ -361,6 +416,7 @@
     var run = new LE.Run(S.p, lid, now, { focus: S.focus }); runScene({ run: run, lid: lid }); }
   function runScene(o) {
     var lid = o.lid, wid = worldOf(lid), w = D.worlds.filter(function (x) { return x.id === wid; })[0];
+    askPics([WART[w.look] + '-sky', WART[w.look] + '-far', WART[w.look] + '-mid', WART[w.look] + '-near', 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-end', 'dash-map']);
     setLook(w.look); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
     RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place };
     if (o.run) RUN.total = o.run.plan.queue.length;
@@ -382,7 +438,9 @@
   var HEB = '"MDHeb","Noto Serif Hebrew","Frank Ruhl Libre",serif', LAT = 'system-ui,"Segoe UI",Roboto,Arial,sans-serif';
   function txt(s, he, size, col) { var t = new PX.Text(s, { fontFamily: he ? HEB : LAT, fontWeight: he ? '700' : '800', fontSize: size, fill: col || '#3B1F0A', padding: Math.round(size * 0.35), align: 'center' }); t.anchor.set(0.5); t.resolution = 1.5; return t; }
   function spawn(G1) { var g = { G: G1, z: 30, row: 0, rows: [], frame: new PX.Container(), done: false, crossed: false, glow: !!G1.glow };
-    var pl = new PX.Sprite(G.tx.pillar), pr = new PX.Sprite(G.tx.pillar), li = new PX.Sprite(G1.phase === 'gold' ? G.tx.lintelGold : G.tx.lintel); g.pl = pl; g.pr = pr; g.li = li; g.frame.addChild(pl, pr, li);
+    var gp = pics(G1.phase === 'gold' ? 'dash-gate-gold' : 'dash-gate');
+    if (gp) { /* the painted gateway, stretched by its middle so the pillars keep their shape (nine-slice) */ var gt = PX.Texture.from(gp[0]); g.ns = new PX.NineSlicePlane(gt, 270, 370, 270, 60); g.frame.addChild(g.ns); }
+    else { var pl = new PX.Sprite(G.tx.pillar), pr = new PX.Sprite(G.tx.pillar), li = new PX.Sprite(G1.phase === 'gold' ? G.tx.lintelGold : G.tx.lintel); g.pl = pl; g.pr = pr; g.li = li; g.frame.addChild(pl, pr, li); }
     var P = G1.prompt || {}; g.pt = P.he ? txt(P.he, true, 96) : txt(G1.kind === 'hear' ? (needClipText(G1) || '🔊') : '', false, 70); g.frame.addChild(g.pt);
     G.gates.addChildAt(g.frame, 0);
     var rows = G1.parts || [{ choices: G1.choices }];
@@ -429,14 +487,15 @@
     G.far.tilePosition.x = -V.camX * 18; G.mid.tilePosition.x = -V.camX * 40; G.near.tilePosition.x = -V.camX * 160 - (reduce ? 0 : R.z * 4);
     /* the path: sand, three lanes, pebbles and ripples that stream toward him */
     var gr = G.ground; gr.clear(); var L = G.L, zf = 60, zn = 1.2, hw = V.lane * 1.5 + 0.35;
-    gr.beginFill(hex(L.sand[1])); gr.drawRect(0, V.hz, w, h - V.hz); gr.endFill();
-    gr.beginFill(hex(L.sand[0]), 1); gr.drawPolygon([sx(-hw, zf), sy(zf), sx(hw, zf), sy(zf), sx(hw, zn), sy(zn), sx(-hw, zn), sy(zn)]); gr.endFill();
+    gr.beginFill(0xFFF1D6, 0.35); gr.drawPolygon([sx(-hw, zf), sy(zf), sx(hw, zf), sy(zf), sx(hw, zn), sy(zn), sx(-hw, zn), sy(zn)]); gr.endFill();
     var step = 3, off = R.z % step; for (var z = zn + step - off; z < 30; z += step) { var a = Math.max(0, Math.min(0.5, 6 / z)); gr.beginFill(0xFFF1D6, a * 0.5); gr.drawPolygon([sx(-hw, z), sy(z), sx(hw, z), sy(z), sx(hw, z + 0.35), sy(z + 0.35), sx(-hw, z + 0.35), sy(z + 0.35)]); gr.endFill();
       [-0.5, 0.5].forEach(function (lx) { var r = Math.max(1.5, 0.09 * V.f / z); gr.beginFill(0xA77A4A, Math.min(1, 9 / z)); gr.drawCircle(sx(lx * V.lane, z), sy(z), r); gr.endFill(); }); }
     /* the runner */
     var bt = boyTex(S.rn || 'ari'), run = R.v > 0.5; G.runner.texture = R.cheerT > 0 ? bt.cheer : R.stumbleT > 0 ? bt.stumble : R.jy > 0 ? bt.jump : run && Math.floor(R.t * (R.v > 5 ? 9 : 5)) % 2 ? bt.runB : bt.runA;
-    if (R.stumbleT > 0) R.stumbleT -= dt; var rs = Math.min(h * 0.37, w * 0.48) / 350, sq = R.land > 0 ? (R.land -= dt, 1 - R.land * 0.8) : 1;
-    G.runner.scale.set(rs * (2 - sq), rs * sq); G.runner.position.set(sx(R.x, V.zR), sy(V.zR) - R.jy * h * 0.13);
+    if (R.stumbleT > 0) R.stumbleT -= dt; var sq = R.land > 0 ? (R.land -= dt, 1 - R.land * 0.8) : 1, rs, bob = 0;
+    if (bt.real) { rs = Math.min(h * 0.3, w * 0.4) / bt.h; G.runner.anchor.set(0.5, 1); if (run && !R.jy && R.cheerT <= 0 && R.stumbleT <= 0) { var ph = R.t * (R.v > 5 ? 14 : 8); bob = Math.abs(Math.sin(ph)) * h * 0.012; G.runner.rotation = Math.sin(ph) * 0.035; } else G.runner.rotation = 0; }
+    else { rs = Math.min(h * 0.37, w * 0.48) / 350; G.runner.anchor.set(0.5, 1); G.runner.rotation = 0; }
+    G.runner.scale.set(rs * (2 - sq), rs * sq); G.runner.position.set(sx(R.x, V.zR), sy(V.zR) - R.jy * h * 0.13 - bob);
     G.shadow.clear(); G.shadow.beginFill(0x000000, 0.15 * (1 - R.jy * 0.6)); G.shadow.drawEllipse(sx(R.x, V.zR), sy(V.zR), h * 0.06 * (1 - R.jy * 0.3), h * 0.014); G.shadow.endFill();
     /* gates and their choices (kept readable: never smaller than a set size, spread apart when far) */
     R.gates.forEach(function (g) { placeGate(g); });
@@ -452,9 +511,13 @@
         t.gl.visible = g.glow && t.c.right && !row.done; if (t.gl.visible) { t.gl.scale.set(1.25 + 0.08 * Math.sin(RUN.t * 6)); } }); });
     var zg = Math.max(0.6, g.rows[g.rows.length - 1].z), sg = V.f / zg, tw0 = Math.max(0.95 * sg, minW), spg = Math.max(V.lane * sg, tw0 * 1.08), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
     var tabTop = gb - Math.max(0.95 * sg, tw0 * 0.62) - tw0 * 0.39, lh = Math.max(0.5 * sg, Math.min(70, tw0 * 0.42)), gh = Math.max(2.2 * sg, gb - tabTop + lh * 0.25), pw = Math.max(0.3 * sg, Math.min(26, tw0 * 0.14));
-    g.pl.position.set(gx - half - pw / 2, gb - gh); g.pl.width = pw; g.pl.height = gh; g.pr.position.set(gx + half - pw / 2, gb - gh); g.pr.width = pw; g.pr.height = gh;
+    if (g.ns) { /* the painted gate: sized so the panel on its beam holds a big symbol; the beam sits just above the choices, the pillars outside them */
+      var s = Math.max(0.08, Math.min(tw0 * 0.6, Math.max(60, tw0 * 0.42)) / 140), top = tabTop - 335 * s, GH = gb - top, GW = 2 * spg + tw0 * 1.1 + 2 * 250 * s;
+      g.ns.scale.set(s); g.ns.width = GW / s; g.ns.height = Math.max(440, GH / s); g.ns.position.set(gx - GW / 2, top);
+      g.pt.scale.set(Math.max(0.3, (140 * s * 0.66) / 96)); g.pt.position.set(gx, top + 212 * s); }
+    else { g.pl.position.set(gx - half - pw / 2, gb - gh); g.pl.width = pw; g.pl.height = gh; g.pr.position.set(gx + half - pw / 2, gb - gh); g.pr.width = pw; g.pr.height = gh;
     g.li.position.set(gx - half - pw * 0.7, gb - gh - lh * 0.75); g.li.width = 2 * half + pw * 1.4; g.li.height = lh;
-    var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); g.frame.alpha = g.crossed ? Math.max(0, (zg - 0.9) / 1.2) : Math.max(0, Math.min(1, (34 - zg) / 6)); }
+    var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } g.frame.alpha = g.crossed ? Math.max(0, (zg - 0.9) / 1.2) : Math.max(0, Math.min(1, (34 - zg) / 6)); }
   function puff(x, y, n) { if (S.reduce) n = Math.min(n, 2); for (var i = 0; i < n; i++) { var sp = new PX.Sprite(G.tx.dust); sp.anchor.set(0.5); sp.position.set(x + (Math.random() - 0.5) * 40, y); sp.scale.set(1.2 + Math.random()); G.fxl.addChild(sp); RUN.fx.push({ sp: sp, vx: (Math.random() - 0.5) * 80, vy: -30 - Math.random() * 40, gv: 0.05, t: 0, life: 0.5 }); } }
   function burst(x, y, n, tex) { if (S.reduce) n = Math.min(n, 4); if (RUN.fx.length > 80) return; for (var i = 0; i < n; i++) { var sp = new PX.Sprite(tex || G.tx.gold); sp.anchor.set(0.5); sp.position.set(x, y); sp.scale.set(0.8 + Math.random() * 1.2); G.fxl.addChild(sp); var a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260; RUN.fx.push({ sp: sp, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, gv: 0.6, t: 0, life: 0.7 + Math.random() * 0.4 }); } }
 
@@ -492,6 +555,7 @@
   function brk() { var d = document.createElement('div'); d.id = 'brk'; d.className = 'md-scr'; d.style.background = 'rgba(40,20,0,.3)'; d.innerHTML = '<div class="md-card"><p class="md-line">' + E(T.focusBreak) + '</p><div class="md-row">' + K.main('Keep going', 'data-md="keep"') + '</div></div>'; UI.appendChild(d); say(T.focusBreak, { drop: 1 }); }
   /* the "How to do it" card (PART 2.5): about 4 seconds, the music keeps going; the difference glows; never covers the gate */
   function howTo(c, G1) { var old = document.getElementById('howto'); if (old) old.remove(); var d = document.createElement('div'); d.id = 'howto'; d.setAttribute('role', 'status');
+    var cp = pics('dash-card'); if (cp) { d.style.backgroundImage = 'url(' + cp[0].src + ')'; d.style.backgroundSize = '100% 100%'; }
     d.innerHTML = '<canvas width="192" height="192"></canvas><div><small>' + E(T.again) + '</small><p>' + E(c.line) + '</p></div>'; UI.appendChild(d);
     spotDraw(d.querySelector('canvas'), c); say(c.line, { drop: 1 }); hear(c.clip, { drop: 1 });
     setTimeout(function () { d.style.opacity = '0'; setTimeout(function () { d.remove(); }, 300); }, 4200); }
@@ -512,7 +576,8 @@
       '</div><div class="md-learned">' + pairs.map(function (p) { return '<span class="md-line" style="flex-basis:100%">the difference between ' + heSpan(D.items[p[0]].he) + ' and ' + heSpan(D.items[p[1]].he) + '</span>'; }).join('');
     var reviewed = !learned.length ? '<p class="md-line">You made your sounds stronger today.</p>' : '';
     var tb = missed.length ? '<p class="md-line">' + E(T.teach) + '</p>' + teachHtml(missed) : '';
-    screen('<div class="md-scr" style="background:url(' + endBg() + ') center/cover no-repeat"><div class="md-card">' + '<div class="md-row">' + K.pill('rank', stars(fin.stars)) + K.pill('subj', D.level(lid2).title) + K.pill('rank', '⭐ ' + R.pts) + '</div>' +
+    var eb = pics('dash-end') ? bgDiv('dash-end') : '';
+    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + '<div class="md-card">' + '<div class="md-row">' + K.pill('rank', stars(fin.stars)) + K.pill('subj', D.level(lid2).title) + K.pill('rank', '⭐ ' + R.pts) + '</div>' +
       (learned.length ? '<p class="md-line">' + E(sentence) + '</p><div class="md-learned">' + chips + '</div>' : reviewed) + tb +
       '<div class="md-row">' + K.main('Play again', 'data-md="again"') + K.quiet('Pick a level', 'data-md="map"') + K.quiet(WORDS.close || 'Close', 'data-md="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
     say(T.end, { drop: 1 }); if (missed.length) teachWire(missed);
