@@ -31,17 +31,17 @@ module.exports = async function (pg) {
       tp(d, s, 'trade', 't'); if (s.tb.t !== 15 || !/Give one to each first/.test(s.msg || '')) out.bad.push('trading 15 tens that can still go to 6 must be refused with a note (got "' + s.msg + '")');
       s.msg = ''; tp(d, s, 'pile', 't'); tp(d, s, 'grp', '0'); if (s.g[0].t !== 1 || s.tb.t !== 14) out.bad.push('tap a pile, then a box: one piece must go into that box');
       if (!OBK.ready(d, s)) out.bad.push('Check must turn on once a piece is given');
-      let j = OBK.judge(d, s); if (j.ok || j.soft || !/some grandsons have more \$10 bills\. Make the shares equal/.test(j.msg) || /\b26\b/.test(j.msg)) out.bad.push('unequal shares must be a miss that says so, never the answer (got ' + JSON.stringify(j) + ')');
+      let j = OBK.judge(d, s); if (j.ok || j.soft || !/some grandsons have more than others\. Make the shares equal/.test(j.msg) || /\b26\b/.test(j.msg)) out.bad.push('unequal shares must be a miss that says so, never the answer (got ' + JSON.stringify(j) + ')');
       tp(d, s, 'clear'); if (s.tb.t !== 5 || s.tb.h !== 1 || s.g.some(x => x.h + x.t + x.o)) out.bad.push('Start over must put every piece back as it was');
       tp(d, s, 'trade', 'h'); tp(d, s, 'deal', 't'); tp(d, s, 'deal', 't'); j = OBK.judge(d, s);
       if (j.ok || !/3 \$10 bills are still on the table/.test(j.msg) || !/Trade, then share/.test(j.msg)) out.bad.push('tens left on the table must be a miss that says to trade (got "' + j.msg + '")');
       tp(d, s, 'trade', 't'); if (s.tb.o !== 37) out.bad.push('3 tens traded must give 30 more ones (37 in all)');
       tp(d, s, 'deal', 'o'); j = OBK.judge(d, s); if (j.ok || !/enough for one more each/.test(j.msg)) out.bad.push('ones that can still go around must be a miss that says so (got "' + j.msg + '")');
       for (let i = 0; i < 5; i++) tp(d, s, 'deal', 'o'); tp(d, s, 'deal', 'o'); if (!/It is left over/.test(s.msg || '')) out.bad.push('One to each with 1 one for 6 must say it is left over (got "' + s.msg + '")');
-      j = OBK.judge(d, s); if (j.ok || !j.soft || s.phase !== 'ask' || !/1 \$1 bill is left/.test(s.tell)) out.bad.push('fair shares must move on to the typed answer (soft, not a miss) and say what is left (got ' + JSON.stringify(j) + ', "' + s.tell + '")');
+      j = OBK.judge(d, s); if (j.ok || !j.soft || s.phase !== 'ask' || !/Some are left: they cannot go around/.test(s.tell) || /1 \$1 bill/.test(s.tell)) out.bad.push('fair shares must move on to the typed answer (soft, not a miss) and say what is left (got ' + JSON.stringify(j) + ', "' + s.tell + '")');
       if (!/Type what each grandson gets, and what is left/.test(OBK.say(d, s))) out.bad.push('on the answer step the orange line must say what to type (got "' + OBK.say(d, s) + '")');
       '62'.split('').forEach(k => tp(d, s, 'key', k)); if (s.ty.e !== '62' && s.ty.e !== '6' ) out.bad.push('the keypad must type into the first box');
-      s.ty = { e: '62', l: '1' }; j = OBK.judge(d, s); if (j.ok || !/Look at one grandson/.test(j.msg) || s.ty.e !== '') out.bad.push('a wrong share must be a miss that says to look at one grandson, and clear the box (got "' + j.msg + '")');
+      s.ty = { e: '62', l: '1' }; j = OBK.judge(d, s); if (j.ok || !/Count the bills in one grandson's box/.test(j.msg) || s.ty.e !== '') out.bad.push('a wrong share must be a miss that says to count the bills in one grandson\'s box, and clear the box (got "' + j.msg + '")');
       s.ty = { e: '26', l: '3' }; j = OBK.judge(d, s); if (j.ok || !/What is left there/.test(j.msg)) out.bad.push('a wrong leftover must be a miss that says to look at the table (got "' + j.msg + '")');
       s.ty = { e: '26', l: '1' }; if (!OBK.judge(d, s).ok) out.bad.push('26 and 1 left must be right for $157 among 6');
       const v = T.view(d, s, {}); if (!/= \$26/.test(v)) out.bad.push('when it is done each box must show its share (= $26)'); }
@@ -69,6 +69,17 @@ module.exports = async function (pg) {
     if (!/6 men/.test(OBK.say(D({ n: 60, groups: 6, group: 'man' }))) || !/4 shelves/.test(OBK.say(D({ n: 60, groups: 4, group: 'shelf' }))) || !/3 children/.test(OBK.say(D({ n: 60, groups: 3, group: 'child' }))) || !/3 teams/.test(OBK.say(D({ n: 60, groups: 3, group: 'side', plural: 'teams' }))))
       out.bad.push('plurals: men, shelves, children, and a plural field, must be right');
     if (!/needs group/.test(OBK.err(D({ n: 60, groups: 3, plural: 'teams' }), 'B23'))) out.bad.push('plural without group must be refused');
+    /* review round 2 */
+    { const d = G[0], s = OBK.init(d); tp(d, s, 'trade', 'h'); tp(d, s, 'pile', 't'); tp(d, s, 'grp', '0'); let v = T.view(d, s, { hint: true });
+      if (/obk-pulse[^"]*" data-obk="clear"/.test(v)) out.bad.push('Start over must not glow while he deals by hand and a fair finish is left');
+      if (!/cksh-g[^"]*obk-pulse" data-obk="grp" data-k="1"/.test(v)) out.bad.push('dealing by hand with the pile picked: the next box with less must glow');
+      s.sel = ''; v = T.view(d, s, { hint: true }); if (!/cksh-pile[^"]*obk-pulse" data-obk="pile" data-k="t"/.test(v)) out.bad.push('dealing by hand with no pile picked: the pile must glow');
+      tp(d, s, 'pile', 't'); tp(d, s, 'grp', '0'); tp(d, s, 'grp', '0'); v = T.view(d, s, { hint: true }); if (!/obk-pulse" data-obk="clear"/.test(v)) out.bad.push('a box with more than a fair share (30 of $157 among 6): Start over must glow'); }
+    { const d = G[0], s = OBK.init(d); tp(d, s, 'trade', 'h'); tp(d, s, 'deal', 't'); tp(d, s, 'deal', 't'); tp(d, s, 'trade', 't'); for (let q = 0; q < 6; q++) tp(d, s, 'deal', 'o'); OBK.judge(d, s);
+      if (/\bhis\b|\bits\b/.test(OBK.judge(d, Object.assign(s, { ty: { e: '5', l: '1' } })).msg || '')) out.bad.push('the answer miss must not say his or its'); }
+    { const d = D({ n: 63, groups: 3, group: 'class' }), s = OBK.init(d); tp(d, s, 'deal', 't'); tp(d, s, 'deal', 't');
+      if (!/No tens left on the table/.test(s.tell) || /\b0 tens/.test(s.tell)) out.bad.push('an emptied place must read "No tens left on the table" (got "' + s.tell + '")'); }
+    if (!/If too few go around, trade them down\./.test(T.how(G[0]))) out.bad.push('the How line must say: If too few go around, trade them down.');
     T.how(G[0]).split(/[.?!]\s*/).filter(Boolean).forEach(x => { if (x.trim().split(/\s+/).length > 10) out.bad.push('the How line has a sentence over 10 words: ' + x); });
 /* in the real player, at this screen size */
     const hiddenUnder = (els) => { const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight);
@@ -107,6 +118,15 @@ module.exports = async function (pg) {
                 pile.dispatchEvent(new PointerEvent('pointerdown', { clientX: a.left + 10, clientY: a.top + 10, bubbles: true })); ev('pointermove', a.left + 40, a.top + 40); ev('pointermove', b.left + b.width / 2, b.top + b.height / 2); ev('pointerup', b.left + b.width / 2, b.top + b.height / 2); await sleep(30);
                 const g = A.play && A.play.ob.kit && A.play.ob.kit.s.g[1]; if (!g || g.h + g.t + g.o !== 1) { err = 'dragging a pile onto box 2 did not give it one piece'; break; }
                 out.did.drag = 1; { const c = app.querySelector('[data-obk=clear]'); if (c) c.click(); } await sleep(20); lastSig = ''; continue; } }
+            if (st === 'do' && s0.phase === 'ask' && !s0.misses && !out.did.askmiss) {   /* one wrong typed answer: the keypad must sit above Check with no scrolling by him */
+              const key = app.querySelector('.cksh-keys [data-obk=key][data-k="9"]'); if (!key) { err = 'no keypad on the answer step'; break; }
+              if (s0.cur !== 'e') app.querySelector('[data-obk=fld][data-k=e]').click(); await sleep(10); app.querySelector('.cksh-keys [data-obk=key][data-k="9"]').click(); await sleep(10);
+              if ((d.ask || 'both') === 'both') { app.querySelector('[data-obk=fld][data-k=l]').click(); await sleep(10); app.querySelector('.cksh-keys [data-obk=key][data-k="9"]').click(); await sleep(10); }
+              const cb = app.querySelector('.ob-foot [data-obk=check]:not([disabled])'); if (!cb) { err = 'no Check after typing an answer'; break; } cb.click(); await sleep(300);
+              if (!s0.misses) { err = 'a wrong typed answer was not a miss'; break; }
+              const ft = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top, kp = app.querySelector('.cksh-keys');
+              if (!kp || kp.getBoundingClientRect().bottom > ft + 1 || kp.getBoundingClientRect().top < 0) { err = 'after a wrong answer the keypad is not between the top of the screen and the Check bar at ' + innerWidth + ' px (keypad ' + (kp ? Math.round(kp.getBoundingClientRect().top) + '-' + Math.round(kp.getBoundingClientRect().bottom) : 'gone') + ', Check bar ' + Math.round(ft) + ')'; break; }
+              out.did.askmiss = 1; lastSig = ''; continue; }
             const a = step(st === 'do'); if (/^no |unknown|share:/.test(a || '')) { err = st + ' ' + (k.i + 1) + ': ' + a; break; }
             await sleep(3); continue; }
           const a = step(false); if (/^no |unknown/.test(a || '')) { err = st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a; break; } await sleep(3); continue; }
@@ -122,7 +142,7 @@ module.exports = async function (pg) {
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   await pg.evaluate(() => { if (window.__shSpeak && window.speechSynthesis) { speechSynthesis.speak = window.__shSpeak; delete window.__shSpeak; } }).catch(() => {});
   r.bad.forEach(b => fails.push('share: ' + b));
-  const missing = ['money', 'blocks', 'three', 'both', 'each', 'none'].filter(k => !r.seen[k]).concat(['ask', 'miss'].concat(r.wide ? ['drag'] : []).filter(k => !r.did[k]).map(k => 'the ' + k + ' step'));
+  const missing = ['money', 'blocks', 'three', 'both', 'each', 'none'].filter(k => !r.seen[k]).concat(['ask', 'miss', 'askmiss'].concat(r.wide ? ['drag'] : []).filter(k => !r.did[k]).map(k => 'the ' + k + ' step'));
   if (missing.length) fails.push('share: never played: ' + missing.join(', '));
   if (!fails.length) oks.push('share: blocks and money, with and without a remainder, ask both, each and none play by tap and by drag to "mastered"; too few to go around and trading too soon are notes; unequal shares, pieces left to trade or to share are misses that say where to look; bad data refused for its reason');
   return { fails, oks };

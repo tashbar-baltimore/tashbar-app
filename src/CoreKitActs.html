@@ -3636,7 +3636,13 @@ T.coins={ check:true,
   function shEven(s) { var a = shVal(s.g[0]); return s.g.every(function (x) { return shVal(x) === a; }); }   /* fair = the same amount; 1 ten and 1 one is as much as 11 ones */
   function shGiven(s) { return s.g.some(function (x) { return x.h + x.t + x.o > 0; }); }
   function shNext(d, s) {   /* the next right move: deal a place that goes around, trade one that cannot, or Check */
-    if (!shEven(s)) return { a: 'clear' };
+    if (!shEven(s)) { var V = { h: 100, t: 10, o: 1 }, vals = s.g.map(shVal), top = Math.max.apply(null, vals), q = shQ(d);
+      if (top > q) return { a: 'clear' };   /* a box already has more than a fair share: only Start over fixes it */
+      var bi = vals.indexOf(Math.min.apply(null, vals)), need = top - vals[bi];
+      var fit = SH_P.filter(function (p) { return s.tb[p] > 0 && V[p] <= need; })[0];
+      if (fit) return s.sel === fit ? { a: 'grp', k: String(bi) } : { a: 'pile', k: fit };   /* top up the box with less, piece by piece */
+      var big = SH_P.slice().reverse().filter(function (p) { return s.tb[p] > 0 && SH_NEXT[p]; })[0];
+      return big ? { a: 'trade', k: big } : { a: 'clear' }; }
     for (var i = 0; i < 3; i++) { var p = SH_P[i]; if (!s.tb[p]) continue; if (s.tb[p] >= d.groups) return { a: 'deal', k: p }; if (p !== 'o') return { a: 'trade', k: p }; }
     return { a: 'check' }; }
   function shArt(d, p, cls) { return '<i class="cksh-a ' + p + (d.money ? ' m' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + (d.money ? (p === 'h' ? '100' : p === 't' ? '10' : '1') : '') + '</i>'; }
@@ -3653,7 +3659,7 @@ T.coins={ check:true,
     init: function (d) { var g = []; for (var i = 0; i < d.groups; i++) g.push({ h: 0, t: 0, o: 0 }); return { tb: shStart(d), g: g, sel: '', phase: 'deal', ty: { e: '', l: '' }, cur: 'e', tell: '' }; },
     say: function (d) { return 'Share ' + shAmt(d, d.n) + ' fairly among ' + d.groups + ' ' + shGs(d) + '.'; },
     sayNow: function (d, s) { return s.phase === 'ask' ? 'Type what each ' + shG(d) + ' gets' + ((d.ask || 'both') === 'both' ? ', and what is left' : '') + '. Then Check.' : ''; },
-    how: function (d) { return 'Start with the biggest pieces. Give one to each, round after round. Too few to go around? Trade them for the next place. The pieces left at the end are the remainder.'; },
+    how: function (d) { return 'Start with the biggest pieces. Give one to each, round after round. If too few go around, trade them down. The pieces left at the end are the remainder.'; },
     label: function (d) { return 'Share: ' + d.n + ' ÷ ' + d.groups; },
     view: function (d, s, c) { c = c || {}; var done = !!(s.ok || s.over || s.phase === 'done'), deal = s.phase === 'deal' && !done, nx = (c.hint && deal) ? shNext(d, s) : null, h = '<div class="cksh' + (done ? ' lit' : '') + '">';
       if (!deal) { var lo = s.tb.o, la = ''; for (var li = 0; li < Math.min(lo, 8); li++) la += shArt(d, 'o', li ? 'x' : '');
@@ -3666,8 +3672,8 @@ T.coins={ check:true,
         var cap = d.money ? 5 : 8; for (k = 0; k < Math.min(n, cap); k++) art += shArt(d, p, k ? 'x' : '');
         var glow = function (a) { return nx && nx.a === a && nx.k === p ? ' obk-pulse' : ''; };
         h += '<div class="cksh-row' + (p === 'o' && !deal ? ' left' : '') + '">';
-        h += '<button type="button" class="obk-btn cksh-pile' + (s.sel === p ? ' sel' : '') + '" data-obk="pile" data-k="' + p + '"' + (deal && n ? ' data-obk-drag="pile"' : ' disabled') + ' aria-label="' + E(shW(d, p, n)) + (deal && n ? '. Tap, then tap a box, or drag it to a box.' : '') + '">' +
-          '<span class="cksh-art">' + (art || '<i class="cksh-none">none</i>') + (n > cap ? '<b class="cksh-more">+' + (n - cap) + '</b>' : '') + '</span><span class="cksh-n"><b>' + n + '</b> <span class="cksh-w">' + E(n === 1 ? shW(d, p, 1).replace(/^1 /, '') : shPl(d, p)) + '</span></span></button>';
+        h += '<button type="button" class="obk-btn cksh-pile' + (s.sel === p ? ' sel' : '') + glow('pile') + '" data-obk="pile" data-k="' + p + '"' + (deal && n ? ' data-obk-drag="pile"' : ' disabled') + ' aria-label="' + E(shW(d, p, n)) + (deal && n ? '. Tap, then tap a box, or drag it to a box.' : '') + '">' +
+          '<span class="cksh-art">' + (art || '<i class="cksh-none">none</i>') + (n > cap ? '<b class="cksh-more">+' + (n - cap) + '</b>' : '') + '</span><span class="cksh-n"><b>' + n + '</b> <span class="cksh-w">' + E(n === 1 ? shW(d, p, 1).replace(/^1 /, '') : shPl(d, p)) + '</span><span class="cksh-ws">' + (p === 'h' ? '100s' : p === 't' ? '10s' : '1s') + '</span></span></button>';
         if (deal) { h += '<button type="button" class="obk-btn cksh-deal' + glow('deal') + '" data-obk="deal" data-k="' + p + '"' + (n ? '' : ' disabled') + ' aria-label="give one ' + E(shW(d, p, 1).replace(/^1 /, '')) + ' to each ' + E(shG(d)) + '">One to each</button>';
           if (p !== 'o') h += '<button type="button" class="obk-btn cksh-tr' + glow('trade') + '" data-obk="trade" data-k="' + p + '"' + (n ? '' : ' disabled') + ' aria-label="trade the ' + E(shPl(d, p)) + ' for ' + E(shPl(d, SH_NEXT[p])) + '">Trade</button>'; }
         h += '</div>'; });
@@ -3675,7 +3681,7 @@ T.coins={ check:true,
       h += '<p class="cksh-gh">The ' + d.groups + ' ' + E(shGs(d)) + '</p><div class="cksh-gs' + (d.groups > 6 ? ' tight' : '') + '" style="--c:' + d.groups + '" role="group" aria-label="the ' + E(shGs(d)) + '">' + s.g.map(function (x, i) { var parts = '', words = [];
           shTops(d).forEach(function (p) { if (x[p]) { parts += '<span class="cksh-c">' + shArt(d, p, 'sm') + '×' + x[p] + '</span>'; words.push(shW(d, p, x[p])); } });
           var show = done || (c.guided && deal);   /* never while he types the answer: no copying */
-          return '<button type="button" class="cksh-g' + (s.sel && deal ? ' on' : '') + '" data-obk="grp" data-k="' + i + '"' + (deal ? ' data-obk-drop="grp"' : ' disabled') + ' aria-label="' + E(shName(d, i)) + ': ' + E(words.join(', ') || 'nothing yet') + '">' +
+          return '<button type="button" class="cksh-g' + (s.sel && deal ? ' on' : '') + (nx && nx.a === 'grp' && nx.k === String(i) ? ' obk-pulse' : '') + '" data-obk="grp" data-k="' + i + '"' + (deal ? ' data-obk-drop="grp"' : ' disabled') + ' aria-label="' + E(shName(d, i)) + ': ' + E(words.join(', ') || 'nothing yet') + '">' +
             '<span class="cksh-gn" aria-hidden="true">' + (i + 1) + '</span><span class="cksh-gp">' + (parts || '<i class="cksh-none">empty</i>') + '</span>' + (show && parts ? '<span class="cksh-gv">= ' + E(shAmt(d, shVal(x))) + '</span>' : '') + '</button>'; }).join('') + '</div>';
       if (s.tell) h += '<p class="cksh-tell" aria-live="polite">' + E(s.tell) + '</p>';
       if (s.msg && !done) h += '<p class="cksh-why" role="status">' + E(s.msg) + '</p>';   /* on a phone the orange strip is far up the page: the reason shows here too */
@@ -3698,7 +3704,7 @@ T.coins={ check:true,
       if (a === 'deal' && SH_P.indexOf(k) >= 0) { var n = s.tb[k]; if (!n) return;
         if (n < d.groups) { var big = SH_P.slice(0, SH_P.indexOf(k)).some(function (q) { return s.tb[q] > 0; });
           s.msg = 'Only ' + shW(d, k, n) + ' for ' + d.groups + ' ' + shGs(d) + ': not enough for one each. ' + (big ? 'Share and trade the bigger pieces first.' : k === 'o' ? (n === 1 ? 'It is' : 'They are') + ' left over.' : n === 1 ? 'Trade it.' : 'Trade them.'); return; }
-        s.g.forEach(function (x) { x[k]++; }); s.tb[k] -= d.groups; if (!s.tb[k] && s.sel === k) s.sel = ''; s.tell = 'Each ' + shG(d) + ' got 1 more. ' + shW(d, k, s.tb[k]) + ' still on the table.'; return; }
+        s.g.forEach(function (x) { x[k]++; }); s.tb[k] -= d.groups; if (!s.tb[k] && s.sel === k) s.sel = ''; s.tell = 'Each ' + shG(d) + ' got 1 more. ' + (s.tb[k] ? shW(d, k, s.tb[k]) + ' still on the table.' : 'No ' + shPl(d, k) + ' left on the table.'); return; }
       if (a === 'trade' && SH_NEXT[k]) { var m = s.tb[k], to = SH_NEXT[k]; if (!m) return;
         if (m >= d.groups) { s.msg = shW(d, k, m) + ' can still go to ' + d.groups + ' ' + shGs(d) + '. Give one to each first.'; return; }
         s.tb[k] = 0; s.tb[to] += 10 * m; if (s.sel === k) s.sel = ''; s.tell = shW(d, k, m) + ' became ' + shW(d, to, 10 * m) + '.'; return; }
@@ -3707,19 +3713,23 @@ T.coins={ check:true,
     judge: function (d, s) {
       if (s.phase === 'ask') { var q = shQ(d), r = shR(d), e = +s.ty.e, l = +s.ty.l, both = (d.ask || 'both') === 'both';
         if (e === q && (!both || l === r)) { s.phase = 'done'; s.misses = (s.misses || 0) + (s.m0 || 0); s.m0 = 0; return { ok: true }; }
-        if (e !== q) { s.ty.e = ''; s.cur = 'e'; return { ok: false, msg: 'Look at one ' + shG(d) + '. Count its ' + shTops(d).map(function (p) { return shPl(d, p); }).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' }; }
+        if (e !== q) { s.ty.e = ''; s.cur = 'e'; return { ok: false, msg: 'Count the ' + (d.money ? 'bills' : 'pieces') + ' in one ' + shG(d) + '\'s box.' }; }
         s.ty.l = ''; s.cur = 'l'; return { ok: false, msg: 'Look at the table. What is left there?' }; }
-      if (!shEven(s)) { var p0 = SH_P.filter(function (p) { return s.g.some(function (x) { return x[p] !== s.g[0][p]; }); })[0];
-        return { ok: false, msg: 'Look: some ' + shGs(d) + ' have more ' + shPl(d, p0) + '. Make the shares equal.' }; }
+      if (!shEven(s)) {
+        return { ok: false, msg: 'Look: some ' + shGs(d) + ' have more than others. Make the shares equal.' }; }
       for (var i = 0; i < 2; i++) { var p = SH_P[i]; if (s.tb[p]) return { ok: false, msg: 'Look: ' + shW(d, p, s.tb[p]) + (s.tb[p] === 1 ? ' is' : ' are') + ' still on the table. ' + (s.tb[p] >= d.groups ? 'They can still go around.' : 'Trade, then share.') }; }
       if (s.tb.o >= d.groups) return { ok: false, msg: 'Look: ' + shW(d, 'o', s.tb.o) + ' on the table. That is enough for one more each.' };
       if ((d.ask || 'both') === 'none') { s.phase = 'done'; return { ok: true }; }
       s.m0 = (s.m0 || 0) + (s.misses || 0); s.misses = 0;   /* the answer step gets its own two tries before Here is how it looks; s.m0 is added back when it ends (the record keeps every miss) */
-      s.phase = 'ask'; s.sel = ''; s.tell = 'Fair shares!' + (s.tb.o ? ' ' + shW(d, 'o', s.tb.o) + (s.tb.o === 1 ? ' is' : ' are') + ' left: ' + (s.tb.o === 1 ? 'it cannot' : 'they cannot') + ' go around.' : ' Nothing is left.');
+      s.phase = 'ask'; s.sel = ''; s.tell = 'Fair shares!' + (s.tb.o ? ' Some are left: they cannot go around.' : ' Nothing is left.');   /* no number: counting what is left is his job */
       speakIt(T.share.sayNow(d, s)); return { ok: false, soft: true, msg: '' }; },
     solve: function (d, s) { if (s.m0) { s.misses = (s.misses || 0) + s.m0; s.m0 = 0; } var q = shQ(d), z = T.share.init(d); s.g = z.g.map(function () { return { h: Math.floor(q / 100), t: Math.floor(q / 10) % 10, o: q % 10 }; });
       s.tb = { h: 0, t: 0, o: shR(d) }; s.sel = ''; s.phase = 'done'; s.ty = { e: String(q), l: String(shR(d)) }; s.tell = ''; },
     mount: function (root) { var go = function () { var k = root && root.querySelector && root.querySelector('.cksh'); if (!k || !k.isConnected || !W.scrollBy || W.innerWidth > 640) return;
+        var fo0 = document.querySelector('.ob-foot'), lim0 = W.innerHeight - (fo0 && fo0.offsetHeight < W.innerHeight / 2 ? fo0.offsetHeight : 0), keys = k.querySelector('.cksh-keys');
+        if (keys) { var kr = keys.getBoundingClientRect(), wy = k.querySelector('.cksh-why'), up = kr.bottom - (lim0 - 8);   /* the answer step: the keypad just above Check, the reason still in view when it fits */
+          if (up < 0 && wy && W.getComputedStyle(wy).display !== 'none') { var wt = wy.getBoundingClientRect().top; if (wt < 8) up = Math.max(up, wt - 8); else up = 0; }
+          if (up > 4 || up < -4) W.scrollBy(0, Math.round(up)); return; }
         var why = k.querySelector('.cksh-why'); if (why && W.getComputedStyle(why).display !== 'none') { var wr = why.getBoundingClientRect(), fo = document.querySelector('.ob-foot'), lim = W.innerHeight - (fo && fo.offsetHeight < W.innerHeight / 2 ? fo.offsetHeight : 0);
           if (wr.top < 8 || wr.bottom > lim - 8) W.scrollBy(0, Math.round(wr.top - Math.max(8, (lim - wr.height) / 2))); return; }
         var ask = k.querySelector('.cksh-keys'); if (!ask) return; var r = ask.getBoundingClientRect(), f = document.querySelector('.ob-foot'), bot = W.innerHeight - (f && f.offsetHeight < W.innerHeight / 2 ? f.offsetHeight : 0);
@@ -3731,7 +3741,7 @@ T.coins={ check:true,
     '.cksh-row{display:flex;gap:8px;align-items:stretch}.obk .cksh-row .obk-btn{min-height:48px}.obk .cksh-pile{flex:1 1 auto;min-width:0;justify-content:space-between;padding:2px 12px;gap:10px}.obk .cksh-pile.sel{border-color:#3B6FD8;background:#EAF1FF;box-shadow:0 4px 0 #C9D7F5}' +
     '.obk .cksh-deal,.obk .cksh-tr{flex:0 0 auto;padding:2px 12px;font-size:16px}.obk .cksh-deal{border-color:#3B6FD8;color:#2A55B0;box-shadow:0 4px 0 #C9D7F5}' +
     '.cksh-art{display:flex;flex-wrap:nowrap;gap:3px;align-items:flex-end;min-width:0;overflow:hidden}.cksh-n{white-space:nowrap;font-size:17px}.cksh-n b{font-size:22px}.cksh-more{font-size:15px;color:#5B6478;margin-left:2px}.cksh-none{font-style:normal;font-size:14px;color:#9AA3B5;font-weight:700}' +
-    '.cksh-a{display:inline-block;flex:none;box-sizing:border-box;font-style:normal}' +
+    '.cksh-a{display:inline-block;flex:none;box-sizing:border-box;font-style:normal}.cksh-ws{display:none}' +
     '.cksh-a.h{width:26px;height:26px;border:2px solid #2A55B0;border-radius:3px;background:#3B6FD8;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:4.6px 4.6px}' +
     '.cksh-a.t{width:8px;height:26px;border:2px solid #2A55B0;border-radius:2px;background:repeating-linear-gradient(#3B6FD8 0 3.4px,#fff 3.4px 4.6px)}' +
     '.cksh-a.o{width:9px;height:9px;border:2px solid #2A55B0;border-radius:2px;background:#3B6FD8}' +
@@ -3745,8 +3755,8 @@ T.coins={ check:true,
     '.cksh-left{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;min-height:40px;padding:4px 12px;border-radius:14px;background:#FFF8E6;border:2px solid #E0AE4F;font-weight:800;font-size:17px;color:#6B5A33}.cksh-left b{color:#1F2A44}' +
     '.cksh-ask{display:flex;gap:6px 22px;justify-content:center;flex-wrap:wrap}.cksh-ans{margin:0;font-weight:800;font-size:20px;color:#1F2A44;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}' +
     '.cksh-f{all:unset;box-sizing:border-box;min-width:64px;min-height:44px;padding:2px 10px;border-radius:10px;background:#FFF8E6;border:3px solid #E4DED2;text-align:center;font-weight:900;font-size:22px;line-height:36px;cursor:pointer}.cksh-f.cur{border-color:#E0AE4F;box-shadow:0 0 0 3px rgba(224,174,79,.3)}.cksh-f.empty{color:#B8A27A}.cksh.lit .cksh-f{border-color:#3FA36B;background:#E7F6EC}' +
-    '@media (max-width:640px){.cksh-why{display:block}.cksh-tb{padding:4px 8px 6px;gap:4px}.obk .cksh-row .obk-btn{min-height:44px}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cksh-g{min-height:64px;padding:4px 6px}.cksh-gn{font-size:13px}.obk .cksh-pile{padding:4px 8px;gap:6px;justify-content:flex-start}.cksh-n{font-size:15px}.cksh-n b{font-size:19px}.obk .cksh-deal,.obk .cksh-tr{padding:4px 8px;font-size:15px}.cksh-a.x,.cksh-more,.cksh-w{display:none}.cksh-art{flex:none;overflow:visible}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}' +
-    '@container (max-width:290px){.cksh-w{display:inline}.cksh-row{flex-wrap:wrap;gap:6px}.obk .cksh-pile{flex:1 1 100%;justify-content:flex-start}.obk .cksh-deal,.obk .cksh-tr{flex:1 1 0;min-width:0}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr))}.cksh-hd .cksh-h{font-size:13px}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
+    '@media (max-width:640px){.cksh-why{display:block}.cksh-tb{padding:4px 8px 6px;gap:4px}.obk .cksh-row .obk-btn{min-height:44px}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cksh-g{min-height:64px;padding:4px 6px}.cksh-gn{font-size:13px}.obk .cksh-pile{padding:4px 8px;gap:6px;justify-content:flex-start}.cksh-n{font-size:15px}.cksh-n b{font-size:19px}.obk .cksh-deal,.obk .cksh-tr{padding:4px 8px;font-size:15px}.cksh-a.x,.cksh-more,.cksh-w{display:none}.cksh-ws{display:inline;font-size:14px}.cksh-art{flex:none;overflow:visible}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}' +
+    '@container (max-width:290px){.cksh-w{display:inline}.cksh-ws{display:none}.cksh-row{flex-wrap:wrap;gap:6px}.obk .cksh-pile{flex:1 1 100%;justify-content:flex-start}.obk .cksh-deal,.obk .cksh-tr{flex:1 1 0;min-width:0}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr))}.cksh-hd .cksh-h{font-size:13px}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
