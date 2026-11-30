@@ -465,6 +465,8 @@ function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=s
   const pic=d.pic&&d.type!=='count'&&d.type!=='label'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
   const mm=d.m?[].concat(d.m).map(model).join(''):'';   /* a picture model on a Try it (G2-MATH.MEAS: the rulers he reads) */
   if(!st&&!fd&&!extraTop&&!how&&!pic&&!mm) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+mm+fd+(how||'')+'</section>'; }
+/* "tap the reason": the reasons in a shuffled order, the same for the whole activity, so the right one is not always first (data lists it first) */
+function whyOrder(s,n){ if(!s.whyOrd||s.whyOrd.length!==n){ const o=[]; for(let i=0;i<n;i++) o.push(i); for(let i=n-1;i>0;i--){ const r=Math.floor(Math.random()*(i+1)); const t=o[i]; o[i]=o[r]; o[r]=t; } s.whyOrd=o; } return s.whyOrd; }
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
   const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
   const tag=nf?'Practice '+(kit.i+1)+' of '+kit.acts.length:guided?'With me '+(kit.i+1)+' of '+kit.acts.length:'Your turn';
@@ -476,7 +478,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   else strip=nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'',tag);
   let why='';
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
-    d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
+    whyOrder(s,d.why.o.length).map(j=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(d.why.o[j])+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
   const rd=readPanel(d,stars,howBox(f,nf?K:E));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
