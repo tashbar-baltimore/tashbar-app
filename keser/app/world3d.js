@@ -93,7 +93,7 @@ export function start(o) {
       rr(P, P, CW - 2 * P, CH - 2 * P, R0); x.fillStyle = gold; x.fill();                                  /* the gold frame */
       rr(P + 8, P + 8, CW - 2 * P - 16, CH - 2 * P - 16, R0 - 8); x.fillStyle = pl.color; x.fill();        /* the house color */
       if (img) { x.save(); rr(P + 14, P + 14, CW - 2 * P - 28, CH - 2 * P - 28, R0 - 14); x.clip();
-        const W = CW - 2 * P - 28, H = CH - 2 * P - 28, cover = pl.id !== 'timeline', s = cover ? Math.max(W / img.width, H / img.height) : Math.min(W / img.width, H / img.height) * 0.92;
+        const W = CW - 2 * P - 28, H = CH - 2 * P - 28, cover = true,   /* every place picture now fills its card (the new Timeline picture, M. Heinemann 2026-11-30) */ s = cover ? Math.max(W / img.width, H / img.height) : Math.min(W / img.width, H / img.height) * 0.92;
         if (!cover) { const gr = x.createRadialGradient(CW / 2, CH / 2, 40, CW / 2, CH / 2, CH * 0.6); gr.addColorStop(0, 'rgba(255,255,255,.16)'); gr.addColorStop(1, 'rgba(0,0,0,.25)'); x.fillStyle = gr; x.fillRect(P + 14, P + 14, W, H); }   /* the timeline sits on its own deep green, not on white */
         x.drawImage(img, P + 14 + (W - img.width * s) / 2, P + 14 + (H - img.height * s) / 2, img.width * s, img.height * s);
         const v = x.createLinearGradient(0, P, 0, CH - P); v.addColorStop(0, 'rgba(255,255,255,.18)'); v.addColorStop(0.25, 'rgba(255,255,255,0)'); x.fillStyle = v; x.fillRect(0, 0, CW, CH);   /* a soft sheen, like glass */
