@@ -21,9 +21,9 @@ module.exports = async function (pg) {
       if (keys !== '0123456789') bad.push('the keypad must keep its 10 number keys (got ' + keys + ')');
       if (!document.querySelector('.sg5keys [data-act="del"]') || !document.querySelector('[data-act="signin"]')) bad.push('the keypad lost Delete or Let\'s go');
       /* THE NEW-SHELL SIGN-IN (2026-11-30): the shell's own pieces in front of the Gate, kit buttons only; TL_SIGNIN_SHELL=false brings back the old card */
-      if (!document.querySelector('#app .sgd .sgd-panel') || !document.body.classList.contains('sgk-on')) bad.push('the new-shell sign-in (plaque, glass card, kit keypad) is not drawn in front of the Gate');
+      if (!document.querySelector('#app .sgd .sgd-plate') || !document.body.classList.contains('sgk-on')) bad.push('the new-shell sign-in (plaque, glass card, kit keypad) is not drawn in front of the Gate');
       const nonKit = [...document.querySelectorAll('#app .sgd button')].filter(b => !b.classList.contains('tlk')).length; if (nonKit) bad.push('the new-shell sign-in has ' + nonKit + ' buttons not from the kit');
-      A.pin = '12'; render(); await sleep(50); if (document.querySelectorAll('#app .sgd-code b.on').length !== 2) bad.push('the code boxes must fill as numbers go in'); A.pin = ''; render();
+      A.pin = '12'; render(); await sleep(50); if (document.querySelectorAll('#app .sgd-tb.on').length !== 2) bad.push('the code boxes must fill as numbers go in'); A.pin = ''; render();
       window.TL_SIGNIN_SHELL = false; render(); await sleep(100); if (document.querySelector('#app .sgd') || !document.querySelector('#app .sg5keys [data-act="pin"]')) bad.push('TL_SIGNIN_SHELL=false must bring back the old card with its keypad'); delete window.TL_SIGNIN_SHELL; render(); await sleep(100);
       window.TL_GATE = false; render(); await sleep(500);
       if (!on() || !document.body.classList.contains('w3d-si') || !cv() || getComputedStyle(cv()).display === 'none') bad.push('with TL_GATE=false the galaxy keypad does not come back');
