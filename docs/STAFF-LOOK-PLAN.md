@@ -27,4 +27,5 @@ The test look takes emojis out of the top bar, buttons and headings. **Moshe (30
 
 ## Status
 - Built (Moshe approved the pictures, 30 Nov): the last script in `src/StaffHome.html` ("STAFF LOOK"). The emoji switch is `NOEMOJI` at its top. Top bar and Color key on every staff page; Home and Today fully on the new look. Pictures: `docs/screens/staff-look-*.jpg`.
-- Next: Students, Reports, School and the panels (Your Classes & Bucket, Assign, Bucket, Access) still have some old buttons (dark "Open ›", emoji buttons, underlined words). Same rules, page by page, pictures first. Try a look without changing the app: `STAFFKIT=file.js node tools/screens/staff.js OUT TAG teacher home,today`.
+- Students done (30 Nov, Moshe: "the topics are not red ... blue writing"): each subject line is a pink subject tag + violet level tag + plain "working on ..." (no blue); unit done = green tag; "No Math or Reading level yet" = yellow (waiting on you); grade = gray tag; Set level / Open plain buttons. Pictures: `docs/screens/staff-students-*.jpg`.
+- Next: Reports, School and the panels (Your Classes & Bucket, Assign, Bucket, Access) still have some old buttons (dark "Open ›", emoji buttons, underlined words). Same rules, page by page, pictures first. Try a look without changing the app: `STAFFKIT=file.js node tools/screens/staff.js OUT TAG teacher home,today`.
