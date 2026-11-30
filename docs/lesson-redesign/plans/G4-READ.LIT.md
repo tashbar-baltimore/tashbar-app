@@ -102,3 +102,12 @@ Write harness results, round 3 (the reviewer's harness, its answers plus 10-13 o
 - Quality gate and kit data check: no failures for READ.LIT.L05.03-.06; every activity well formed.
 - Write tests (round 2, with every answer the reviewer listed): 27 for .04, 16 for .05, 33 for .06; every fair answer passes and every wrong one gets a fair tip.
 - Played as a made-up boy at 1366×768 and 390×844: all four reach mastered, 0 page errors.
+
+## Takeover for master prompt 4.3 (https://claude.ai/code/session_01RanvknxBnrnvbpAwiQmi3J, 2026-11-30)
+#848 failed its test and its builder was quiet over 90 minutes (B1). After merging main, the four lessons broke the new 4.3 rules; fixed with the least change:
+- realpic: the four opening pictures are ordered in docs/art-orders/QUEUE.md (#3-6); the art desk links them in this file when they come.
+- orgmix (the organizer in 3 of 4): .06's "then, then" chain (problem → help → lesson) is now a story map (The problem / What helped / How he changed); the organizer stays where its shape is the idea (.03 story mountain, .04 compare chart of the two boys).
+- writelast (3 of 4 ended with write): .05 now ends with the findall of proven reasons, .06 with the story map; .04 keeps its trait-with-proof write last (one lesson may).
+- writemake (.05: write was its second making screen): learn 1's action / motive / setting match is now a combine: he joins "Asher carried a pot of soup." to "He wanted Mr. Gutman to eat a hot supper." with because (but, so are wrong), which is the action-to-motive link itself.
+- short (.03): the hook's first line is now 8 words.
+Played all four to mastered at 1366x768 and 390x844, 0 page errors; the quality gate passes for the whole app.
