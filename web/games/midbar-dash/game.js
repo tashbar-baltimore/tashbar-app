@@ -154,7 +154,7 @@
   var CAST = { yehuda: { name: 'Yehuda', hair: '#2B1B12', kip: '#1E3A8A', shirt: '#7DB7E8', tall: 1.08 }, ari: { name: 'Ari', hair: '#D9B36B', kip: '#0F766E', shirt: '#F6A06A', tall: 1.0, laces: '#FF7A1A' },
     mendel: { name: 'Mendel', hair: '#121212', kip: '#111827', shirt: '#B9A6E8', tall: 1.0, glasses: 1, peyos: 1 }, tzvi: { name: 'Tzvi', hair: '#9A4A23', kip: '#7C2D12', shirt: '#9BD39A', tall: 0.92, big: 1 } };
   var RUNNERS = ['yehuda', 'ari', 'mendel', 'tzvi'];
-  function drawBoy(id, pose, front) { var B = CAST[id], c = cv(200, 300), x = c.getContext('2d'), s = B.tall, cx = 100, base = 290;
+  function drawBoy(id, pose, front) { var B = CAST[id], c = cv(200, 350), x = c.getContext('2d'), s = B.tall, cx = 100, base = 340;
     var leg = pose === 'runA' ? 1 : pose === 'runB' ? -1 : 0, up = pose === 'jump', arms = pose === 'cheer' ? 'up' : pose === 'stumble' ? 'out' : 'swing';
     x.save(); x.translate(cx, base); x.scale(s, s); x.translate(-cx, -base);
     x.fillStyle = 'rgba(0,0,0,.18)'; if (!up) { x.beginPath(); x.ellipse(cx, base - 2, 44, 9, 0, 0, Math.PI * 2); x.fill(); }
@@ -171,7 +171,7 @@
     if (arms === 'up') { arm(-1, -16, -70); arm(1, 16, -70); } else if (arms === 'out') { arm(-1, -60, -10); arm(1, 60, -10); } else { arm(-1, -10, 62 * (leg >= 0 ? 0.8 : 1.1)); arm(1, 10, 62 * (leg >= 0 ? 1.1 : 0.8)); }
     /* head from behind: neck, ears, hair, kippah */
     x.fillStyle = '#F2C7A5'; x.fillRect(cx - 9, hip - 104, 18, 16); x.beginPath(); x.ellipse(cx - 34, hip - 132, 7, 11, 0, 0, Math.PI * 2); x.ellipse(cx + 34, hip - 132, 7, 11, 0, 0, Math.PI * 2); x.fill();
-    if (front) { x.beginPath(); x.ellipse(cx, hip - 132, 34, 38, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = B.hair; x.beginPath(); x.ellipse(cx, hip - 158, 35, 16, 0, Math.PI, 0); x.fill();
+    if (front) { var sk = x.fillStyle; x.fillStyle = B.hair; x.beginPath(); x.ellipse(cx, hip - 140, 38, 36, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = sk; x.beginPath(); x.ellipse(cx, hip - 128, 31, 32, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = B.hair; x.beginPath(); x.ellipse(cx, hip - 152, 33, 13, 0, Math.PI, 0); x.fill();
       x.fillStyle = '#3B2414'; x.beginPath(); x.arc(cx - 12, hip - 134, 4, 0, 7); x.arc(cx + 12, hip - 134, 4, 0, 7); x.fill(); x.strokeStyle = '#9A4A33'; x.lineWidth = 4; x.beginPath(); x.arc(cx, hip - 122, 13, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke();
       if (B.glasses) { x.strokeStyle = '#1F2937'; x.lineWidth = 3; x.beginPath(); x.arc(cx - 13, hip - 134, 10, 0, 7); x.moveTo(cx + 23, hip - 134); x.arc(cx + 13, hip - 134, 10, 0, 7); x.stroke(); }
       if (B.big) { x.fillStyle = '#fff'; x.fillRect(cx - 4, hip - 120, 8, 5); } }
@@ -189,7 +189,7 @@
     x.drawImage(drawFar(L, 2), 0, hy - h * 0.22, w, h * 0.26); x.drawImage(drawMid(L, look), 0, hy - h * 0.16, w, h * 0.22);
     x.fillStyle = grad(x, hy, h, [[0, L.sand[0]], [1, L.sand[1]]]); x.fillRect(0, hy, w, h - hy);
     x.fillStyle = 'rgba(255,240,210,.55)'; x.beginPath(); x.moveTo(w * 0.47, hy); x.lineTo(w * 0.53, hy); x.lineTo(w * 0.8, h); x.lineTo(w * 0.2, h); x.closePath(); x.fill();
-    (who || []).forEach(function (b) { x.drawImage(b.c, b.x * w - b.s * h * 0.33, h * b.y - b.s * h, b.s * h * 0.66, b.s * h); }); return c; }
+    (who || []).forEach(function (b) { var ar = b.c.width / b.c.height; x.drawImage(b.c, b.x * w - b.s * h * ar / 2, h * b.y - b.s * h, b.s * h * ar, b.s * h); }); return c; }
 
   /* ================= THE RUNNING SCENE (PixiJS) ================= */
   var app = null, G = {}, RUN = null;
@@ -432,7 +432,7 @@
       [-0.5, 0.5].forEach(function (lx) { var r = Math.max(1.5, 0.09 * V.f / z); gr.beginFill(0xA77A4A, Math.min(1, 9 / z)); gr.drawCircle(sx(lx * V.lane, z), sy(z), r); gr.endFill(); }); }
     /* the runner */
     var bt = boyTex(S.rn || 'ari'), run = R.v > 0.5; G.runner.texture = R.cheerT > 0 ? bt.cheer : R.stumbleT > 0 ? bt.stumble : R.jy > 0 ? bt.jump : run && Math.floor(R.t * (R.v > 5 ? 9 : 5)) % 2 ? bt.runB : bt.runA;
-    if (R.stumbleT > 0) R.stumbleT -= dt; var rs = Math.min(h * 0.32, w * 0.42) / 300, sq = R.land > 0 ? (R.land -= dt, 1 - R.land * 0.8) : 1;
+    if (R.stumbleT > 0) R.stumbleT -= dt; var rs = Math.min(h * 0.37, w * 0.48) / 350, sq = R.land > 0 ? (R.land -= dt, 1 - R.land * 0.8) : 1;
     G.runner.scale.set(rs * (2 - sq), rs * sq); G.runner.position.set(sx(R.x, V.zR), sy(V.zR) - R.jy * h * 0.13);
     G.shadow.clear(); G.shadow.beginFill(0x000000, 0.15 * (1 - R.jy * 0.6)); G.shadow.drawEllipse(sx(R.x, V.zR), sy(V.zR), h * 0.06 * (1 - R.jy * 0.3), h * 0.014); G.shadow.endFill();
     /* gates and their choices (kept readable: never smaller than a set size, spread apart when far) */
@@ -456,11 +456,11 @@
   function burst(x, y, n, tex) { if (S.reduce) n = Math.min(n, 4); if (RUN.fx.length > 80) return; for (var i = 0; i < n; i++) { var sp = new PX.Sprite(tex || G.tx.gold); sp.anchor.set(0.5); sp.position.set(x, y); sp.scale.set(0.8 + Math.random() * 1.2); G.fxl.addChild(sp); var a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260; RUN.fx.push({ sp: sp, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, gv: 0.6, t: 0, life: 0.7 + Math.random() * 0.4 }); } }
 
   /* ---- the flow of gates ---- */
-  function nextGate() { var R = RUN, src = R.o.place || R.o.run, x = src.next(Date.now());
+  function nextGate() { var R = RUN, src = R.o.place || R.o.run, x = R.pend || src.next(Date.now()); R.pend = null;
     if (!x) { return finishRun(); }
     if (x.reteach) { var id = x.reteach; R.paused = true; tip(''); say(T.reteach); meetItems([id], function () { screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); R.paused = false; R.gateT = 0.6; startTicker(); }, 'Again'); return; }
     var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : R.place ? '' : 'Run';
-    if (ph !== R.phase) { var was = R.phase; R.phase = ph; hud(); if (ph === T.gold) { banner(T.gold); AU.fanfare(); } }
+    if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold) { banner(T.gold); AU.fanfare(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
     var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.kind === 'build') builtShow('');
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
@@ -504,9 +504,9 @@
       screen('<div class="md-scr" style="background:url(' + titleBg() + ') center/cover"><div class="md-card"><p class="md-line">' + E(T.placed) + '</p><div class="md-row">' + levelPills(lid) + '</div><div class="md-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-md="placed"') : '') + K.quiet('Pick a level', 'data-md="map"') + '</div></div>' + toolsHtml() + '</div>', 'placed');
       say(T.placed, { drop: 1 }); return; }
     var fin = R.o.run.finish(now); save(); var lid2 = R.lid, missed = R.missed.slice(0, 4), learned = R.learned.slice(0, 6), pairs = (R.pairs || []).slice(0, 2); stopRun();
-    var lineParts = learned.map(function (i) { return D.items[i].he; }); var sentence = 'Today you learned: ';
+    var seenHe = {}; learned = learned.filter(function (i) { var h = D.items[i].he; if (seenHe[h]) return false; seenHe[h] = 1; return true; }); var sentence = 'Today you learned: ';
     var chips = learned.map(function (i) { var it = D.items[i]; return K.quiet(it.he, 'data-md="hearit" data-clip="' + (clipOf(it) || '') + '" aria-label="Hear ' + E(it.name) + '"', 'he'); }).join('') +
-      pairs.map(function (p) { return '<span class="md-line">the difference between ' + heSpan(D.items[p[0]].he) + ' and ' + heSpan(D.items[p[1]].he) + '</span>'; }).join('');
+      '</div><div class="md-learned">' + pairs.map(function (p) { return '<span class="md-line" style="flex-basis:100%">the difference between ' + heSpan(D.items[p[0]].he) + ' and ' + heSpan(D.items[p[1]].he) + '</span>'; }).join('');
     var reviewed = !learned.length ? '<p class="md-line">You made your sounds stronger today.</p>' : '';
     var tb = missed.length ? '<p class="md-line">' + E(T.teach) + '</p>' + teachHtml(missed) : '';
     screen('<div class="md-scr" style="background:url(' + endBg() + ') center/cover no-repeat"><div class="md-card">' + '<div class="md-row">' + K.pill('rank', stars(fin.stars)) + K.pill('subj', D.level(lid2).title) + K.pill('rank', '⭐ ' + R.pts) + '</div>' +
