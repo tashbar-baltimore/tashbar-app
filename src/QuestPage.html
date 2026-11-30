@@ -1865,6 +1865,8 @@ level(){ [392,523,659,784,1047,1319,1568].forEach((f,i)=>this.t(f,.22,'square',i
 thunk(){ this.t(110,.25,'sine',0,.25); this.t(1568,.3,'triangle',.12,.08); },
 boss(){ this.t(150,.18,'sawtooth',0,.08); this.t(90,.3,'sine',.05,.2); }
 };
+/* HoS 2026-11-30: a question that asks him to read a word never says that word out loud (he would hear the answer before he sounds it out) */
+function hideReadWord(t){ return String(t==null?'':t).replace(/\bRead (the word )?["“*][A-Za-z'’-]{1,20}["”*]/g,'Read this word'); }
 function speak(text){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.rate=.95; speechSynthesis.speak(u);}catch(e){ toast('Read-aloud isn’t available on this device.'); } }
 const FXL=()=>document.getElementById('fx');
 function burst(el,colors,n){ if(RM||!el) return; const r=el.getBoundingClientRect(); const x=r.left+r.width/2, y=r.top+r.height/2;
@@ -2072,7 +2074,7 @@ const next= locked?`<button class="btn go big nextbtn" data-act="next" id="nextb
 const ic=p.kind==='boss'?WORLD[c].bf:WORLD[c].icon;
 return `<div class="play" style="--wc:${WCOL[c]};--wg:${p.kind==='boss'?WG.BOSS:WG[c]}"><div class="phero" data-icon="${ic}"><button class="icon-btn" data-act="quit" aria-label="Leave the mission">✕</button><span class="pi" aria-hidden="true">${ic}</span><div class="t"><small>${WORLD[c].name}${p.kind==='retry'?' · Practice round':p.kind==='boss'?' · Boss':''}</small><b>${esc(p.title)}</b></div>
 <span class="combo ${p.bump?'bump':''}" id="combo">${p.combo>=2?'🔥 '+p.combo+' in a row':''}</span><span class="qn">${p.i+1} / ${p.items.length}</span></div>${trail}${boss}
-<div class="stage ${passage?'withp':''}">${passage}<div class="qcard">${how}<div class="qrow"><p class="qtext ${it.pre?'pre':''} ${!it.pre&&!it.how&&!it.p&&it.q.length<34?'short':''}">${esc(it.q).replace(/\n/g,'<br>')}</p><button class="say" data-act="say" data-text="${esc(it.q)}" aria-label="Read the question aloud">🔊</button></div>${body}${fb}${next}</div></div></div>`;
+<div class="stage ${passage?'withp':''}">${passage}<div class="qcard">${how}<div class="qrow"><p class="qtext ${it.pre?'pre':''} ${!it.pre&&!it.how&&!it.p&&it.q.length<34?'short':''}">${esc(it.q).replace(/\n/g,'<br>')}</p><button class="say" data-act="say" data-text="${esc(hideReadWord(it.q))}" aria-label="Read the question aloud">🔊</button></div>${body}${fb}${next}</div></div></div>`;
 }
 const CHEERS=['Yes!','Nailed it!','Right on!','That’s it!','Sharp!','Solid!','Exactly!'];
 function answer(ans,el){
