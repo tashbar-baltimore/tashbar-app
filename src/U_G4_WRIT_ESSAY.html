@@ -160,7 +160,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: 'Eli\'s name fits one part. *Mail* is too big: it names the whole report.' } }
     ],
     play: [
-      { type: 'organizer', shape: 'chain', join: 'then', q: 'Akiva\'s three paragraphs follow the letter.',
+      { type: 'organizer', shape: 'chain', join: 'then', slots: ['Paragraph 1', 'Paragraph 2', 'Paragraph 3'], q: 'Akiva\'s three paragraphs follow the letter.',
         cards: ['At the Post Office', 'On the Truck', 'At the Door'], extra: ['Mail'],
         tell: { 'Mail': 'Mail is too big. It names the whole report.' },
         say: 'Put the group names in the order the letter travels.',
@@ -172,12 +172,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         caps: false, min: 1, max: 5, model: 'Getting It Ready',
         say: 'Name Moishy\'s group in a few words.',
         how: ['What are all three facts about?', 'Not too big: not the whole trip.'] },
-      { type: 'cloze', q: 'Akiva\'s On the Truck paragraph needs one more fact.',
-        t: 'The carrier loads the truck. ___ It stops on every block.',
-        o: ['The truck drives the same route.', 'Machines read each address.', 'He rings the bell for a box.'], a: 'The truck drives the same route.',
-        say: 'Pick the fact that keeps the paragraph one group.',
-        how: ['Every fact here is about the truck.', 'Which one is about the truck?'],
-        why: { q: 'Why not the address fact?', o: ['It belongs to another group', 'It is too short', 'It has no number'], a: 'It belongs to another group' } }
+      { type: 'storymap', q: 'Build Akiva\'s On the Truck paragraph. One fact is from another group.',
+        slots: ['Sentence 1', 'Sentence 2', 'Sentence 3'], cards: ['The carrier loads the truck.', 'The truck drives the same route.', 'It stops on every block.'], extra: ['Machines read each address.'],
+        say: 'Build the paragraph with only truck facts.',
+        how: ['Every fact here is about the truck.', 'Leave out the fact from another group.'],
+        why: { q: 'Why leave out the address fact?', o: ['It belongs to another group', 'It is too short', 'It has no number'], a: 'It belongs to another group' } }
     ],
     done: 'Next report: sort the facts, name each group, then write.'
   });
@@ -214,7 +213,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write a short heading for this paragraph.',
         how: ['What is every line about?', 'Say it in five words or fewer.'] },
       { type: 'organizer', shape: 'page', img: '📬', q: 'Build the At Each Home part of the page.',
-        cards: ['At Each Home', 'A carrier puts letters in a mailbox.', 'Mail comes six days a week.'], extra: ['Wow!', 'On the Road'],
+        cards: ['At Each Home', 'Letters wait in a home\'s mailbox.', 'Mail comes six days a week.'], extra: ['Wow!', 'On the Road'],
         tell: { 'Wow!': 'Wow tells nothing about the picture.', 'On the Road': 'That heading names a different part.' },
         say: 'Put the heading, caption and fact in their boxes.',
         how: ['The heading names the whole part.', 'The caption tells what is in the picture.'],
@@ -314,7 +313,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why does "a" need a capital?', o: ['It starts the sentence', 'It is a name', 'It is short'], a: 'It starts the sentence' } },
       { type: 'write', q: 'Level 3: Reuven\'s last line has three mistakes. Write it again, fixed.', what: 'sentence',
         p: ['Reuven wrote: my dog book is dun'],
-        keys: [{ w: ['book'], neg: false, tip: 'Write Reuven\'s line about his dog book.' }, { w: ['done', 'finished'], neg: false, tip: 'S: dun is not spelled right.' }],
+        keys: [{ w: ['book'], neg: false, tip: 'Write Reuven\'s line about his dog book.' }, { w: ['dog'], neg: false, tip: 'Write all of Reuven\'s line: my dog book.' }, { w: ['done', 'finished'], neg: false, tip: 'S: dun is not spelled right.' }],
         traps: [{ w: ['dun'], tip: 'S: dun is not spelled right. Sound it out, then check.' }],
         caps: true, min: 4, max: 10, model: 'My dog book is done.',
         say: 'Write Reuven\'s line again with every mistake fixed.',
