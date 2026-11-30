@@ -182,3 +182,10 @@ Hook kinds in the unit: puzzle, mystery, challenge, notice, fact, predict, story
 - **Try 3 findall** (whole screen): tap every signal word that compares: both, while, unlike (not so, first, finally).
 - **Checks:** Q1 cause and effect: learn 1-2, why in Try 1. Q2 compare and contrast: Try 2. Q3 both / while / unlike: Try 3, learn 2.
 - **Accuracy:** a shofar is a horn soaked, heated to soften and shape, drilled and polished; the long twisty Yemenite shofar is from a kudu; both are blown on Rosh Hashanah. Lips buzz, the air in the horn shakes, the shofar sounds. REBBE: review after live (shofar).
+
+### Batch 2 as built (2026-11-30, taken over by session_01884AzDCJ5B9GPii6xxVoSR; master prompt 4.4)
+- .10 Try it: organizer web (key details vs wow facts), write the summary, combine two key details (big moment). Learn 2 now uses a rain paragraph (not the apple big idea from learn 1).
+- .11 Try it: timeline, edit the caption's signal words (big moment), chain with its own story text.
+- .12 Try it: write, label the tower (big moment), storymap (answer, proof, guess) with the sign on screen. The evidence Try was dropped (at most 2 slot screens).
+- .13 Learn: cloze on Text B's compare word. Try it: timeline (Text A), storymap (Text B only), combine (Text C cause and effect).
+- Who's right?: none in batch 2. Write as the last Try: none in batch 2.
