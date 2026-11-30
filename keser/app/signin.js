@@ -8,7 +8,8 @@
    The practice code 1234 (names left empty) works only on a look link or a test page, and saves nothing. The tests read the KSIGN object. */
 const $ = id => document.getElementById(id);
 const PRACTICE = '1234', OWN = 4, TEACHER = 6, GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8'];
-const S = { mode: 'in', code: '', first: '', grade: '', tries: 0, open: false, busy: false };
+const S = { mode: 'in', code: '', first: '', grade: '', house: '', tries: 0, open: false, busy: false };
+const HOUSES = [['torah', 'Keser Torah', '#6E1428'], ['malchus', 'Keser Malchus', '#1E3F8F'], ['kehuna', 'Keser Kehuna', '#155E3C']];
 const keys = $('keys');
 
 /* A CHIME FOR EVERY NUMBER (M. Heinemann 2026-11-30: "put sound in for when I put in my code ... for each different number to be like a different chime").
@@ -40,6 +41,9 @@ const sound = {
 GRADES.forEach(g => { const b = document.createElement('button'); b.type = 'button'; b.textContent = g; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', g === 'K' ? 'Kindergarten' : 'Grade ' + g);
   b.onclick = () => { S.grade = g; [...$('grades').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); bell(NOTE[g === 'K' ? '1' : g] || 0, 0, 0.05); }; $('grades').appendChild(b); });
 
+HOUSES.forEach(([k, n, c], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.h = k; b.style.setProperty('--c', c); b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<small>Keser</small>' + n.replace('Keser ', ''); b.setAttribute('aria-label', n);
+  b.onclick = () => { S.house = k; [...$('houses').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); bell([0, 4, 7][i] + 12, 0, 0.06); }; $('houses').appendChild(b); });
 const need = () => S.mode === 'teacher' ? TEACHER : OWN;
 const say = (m, bad) => { $('msg').textContent = m || ''; $('msg').classList.toggle('bad', !!bad); };
 function show() {
@@ -49,7 +53,7 @@ function show() {
 function setMode(m) {
   S.mode = m; S.code = ''; S.first = ''; S.busy = false;
   $('title').textContent = m === 'in' ? 'Sign in' : m === 'teacher' ? 'Code from my teacher' : 'Make my sign-in';
-  $('names').hidden = m === 'teacher'; $('grades').hidden = m !== 'new';
+  $('names').hidden = m === 'teacher'; $('grades').hidden = m !== 'new'; $('houses').hidden = m !== 'new';
   $('pad').classList.toggle('small', m !== 'in');
   $('ask').textContent = m === 'in' ? 'My code' : m === 'teacher' ? 'The 6 numbers my teacher gave me' : 'Choose 4 numbers for my code';
   $('toNew').hidden = m === 'new'; $('toIn').hidden = m === 'in'; $('toTeacher').hidden = m === 'teacher';
@@ -79,9 +83,10 @@ function whole() {
   /* new here: choose 4 numbers, then the same 4 again */
   if (!n.first || !n.last) return nope('Type your first name and your last name.');
   if (!S.grade) return nope('Tap your grade.');
+  if (!S.house) return nope('Tap your house.');
   if (!S.first) { S.first = code; S.code = ''; show(); $('ask').textContent = 'Type the same 4 numbers again'; say('One more time, to be sure.'); return; }
   if (S.first !== code) { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; return nope('Those were not the same. Choose your 4 numbers again.'); }
-  S.busy = true; return K.signUp({ first: n.first, last: n.last, grade: S.grade, code }).then(goIn, e => { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; nope(e.message); });
+  S.busy = true; return K.signUp({ first: n.first, last: n.last, grade: S.grade, house: S.house, code }).then(goIn, e => { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; nope(e.message); });
 }
 function press(k) {
   if (S.open || S.busy) return;

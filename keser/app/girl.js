@@ -27,7 +27,7 @@
     if (!S.token || !S.q.length) return;
     var steps = S.q.splice(0, 50), body = JSON.stringify({ api: 1, keser: 'saveSteps', args: [S.token, steps] });
     if (leaving && navigator.sendBeacon) { try { navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (e) {} return; }
-    post('saveSteps', [S.token, steps]).catch(function (e) { if (!/sign in again/i.test(e.message) && !/a lot of learning/i.test(e.message)) { S.q = steps.concat(S.q).slice(0, 500); later(); } });
+    post('saveSteps', [S.token, steps]).then(function (r) { if (r && r.gems > 0) { try { dispatchEvent(new CustomEvent('keser-gems', { detail: { gems: r.gems } })); } catch (e) {} } }).catch(function (e) { if (!/sign in again/i.test(e.message) && !/a lot of learning/i.test(e.message)) { S.q = steps.concat(S.q).slice(0, 500); later(); } });
     if (S.q.length) later();
   }
   function later() { clearTimeout(S.timer); S.timer = setTimeout(function () { send(false); }, 2500); }
@@ -35,6 +35,8 @@
   window.KGIRL = {
     get on() { return !!S.token; },
     me: function () { return S.me; },
+    /* her gems, her house and the three houses' points (the server counts every gem: keser/GEMS.md) */
+    gems: function () { return S.token ? post('myGems', [S.token]) : Promise.reject(new Error('Please sign in.')); },
     signUp: function (p) { return post('signUp', [p]).then(signedIn); },
     nameSignIn: function (first, last, code) { return post('nameSignIn', [first, last, code]).then(signedIn); },
     codeSignIn: function (code) { return post('signIn', [code]).then(signedIn); },

@@ -24,6 +24,30 @@ body.intro .hud{ opacity:0; transform:translateY(14px); }
 .hud{ position:fixed; z-index:5; transition:opacity .6s var(--glide), transform .7s var(--glide); }
 body.in .hud{ opacity:0; pointer-events:none; transform:translateY(20px); }
 .corner{ top:max(16px,env(safe-area-inset-top)); right:16px; display:flex; gap:10px; align-items:center; }
+/* THE HOUSE POINTS BOARD (M. Heinemann 2026-11-30): the three houses, their points and who leads; her own gems and how close she is to
+   winning a point for her house. No other girl's name. Gems: keser/GEMS.md (every 1,000 of her gems = 1 point for her house). */
+#board{ position:fixed; inset:0; z-index:30; display:grid; place-items:center; padding:16px; background:rgba(14,5,30,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+#board[hidden]{ display:none; }
+#board .sheet{ position:relative; width:min(760px,100%); max-height:100%; overflow:auto; padding:26px 22px 24px; border-radius:26px; text-align:center;
+  background:linear-gradient(160deg,#3A1F6A,#1C0D38); box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(212,170,80,.6); }
+#board h2{ margin:0 0 4px; font:700 clamp(26px,3.4vw,36px)/1.1 var(--serif); }
+#board .sub{ margin:0 0 18px; color:rgba(255,255,255,.75); font-size:15px; }
+#board .houses{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+#board .house{ position:relative; border-radius:18px; padding:12px 8px 14px; background:var(--c); box-shadow:inset 0 0 0 1.5px rgba(246,227,176,.55); }
+#board .house img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; display:block; box-shadow:0 6px 16px rgba(0,0,0,.4); }
+#board .house b{ display:block; margin-top:10px; font:800 clamp(28px,4vw,40px)/1 var(--serif); color:var(--gold1); }
+#board .house span{ display:block; margin-top:4px; font-size:13px; font-weight:700; }
+#board .house.lead::before{ content:""; position:absolute; left:50%; top:-22px; width:46px; height:36px; transform:translateX(-50%); background:url(/pics/keser-logo-mark.webp) center/contain no-repeat; filter:drop-shadow(0 0 10px rgba(246,227,176,.9)); }
+#board .house.mine{ box-shadow:0 0 0 3px var(--gold1), 0 0 22px rgba(246,227,176,.55); }
+#board .me{ margin:20px auto 0; max-width:460px; }
+#board .me p{ margin:0 0 8px; font-size:16px; }
+#board .bar{ height:14px; border-radius:999px; background:rgba(255,255,255,.12); overflow:hidden; box-shadow:inset 0 0 0 1px rgba(246,227,176,.4); }
+#board .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#C9A6FF,#F6E3B0); transition:width .8s ease; }
+#board .x{ position:absolute; top:12px; right:12px; }
+#gemPop{ position:fixed; z-index:31; right:70px; top:64px; font:800 18px/1 system-ui,sans-serif; color:var(--gold1); text-shadow:0 0 10px rgba(246,227,176,.8); pointer-events:none; opacity:0; transition:opacity .3s, transform .9s; }
+#gemPop.on{ opacity:1; transform:translateY(-14px); }
+@media (max-width:600px){ #board .houses{ gap:6px } #board .house span{ font-size:11px } }
+@media (max-width:440px){ .corner .hi{ display:none !important } }
 .corner .hi{ font:600 15px/1 var(--serif); color:var(--gold1); text-shadow:0 1px 6px rgba(0,0,0,.6); margin-right:4px; }   /* her name when she is signed in (M. Heinemann 2026-11-30) */
 .side{ top:50%; margin-top:-24px; }
 .side.l{ left:max(18px,3vw); } .side.r{ right:max(18px,3vw); }
@@ -120,7 +144,7 @@ body.greeting .hud{ opacity:0; }
 
 <img class="hud brand" src="/pics/keser-logo-mark.webp" alt="Keser">
 <div class="hud corner">
-  <span class="hi" id="hi" hidden></span><button class="k-icon small" id="signout" aria-label="Sign out" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></button>
+  <span class="hi" id="hi" hidden></span><button class="k-chip" id="gems" hidden aria-label="My gems and the house points"><i class="k-gem"></i><b id="gemN">0</b></button><button class="k-icon small" id="signout" aria-label="Sign out" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg></button>
   <button class="k-icon small" id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg></button>
   <button class="k-icon small" id="lite" aria-label="Light mode for slow computers" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 4 5 9 4 20M20 4c0 9-5 13-12 12M20 4L9 15"/></svg></button>
 </div>
@@ -137,6 +161,13 @@ body.greeting .hud{ opacity:0; }
   <button class="k-icon back" id="back" aria-label="Back to my world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="card"><img class="host" id="roomHost" src="/pics/keser-logo-mark.webp" alt="Keser"><p class="k-foil" id="roomName"></p><p class="soon" id="roomSoon">✦ Lessons coming soon ✦</p><button class="k-btn lab" id="openLab" hidden><svg class="k-star" viewBox="0 0 24 24"><path fill="#fff" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span id="labName">Chumash Lab</span></button></div>
 </div>
+<div id="board" role="dialog" aria-modal="true" aria-labelledby="bTitle" hidden><div class="sheet">
+  <button class="k-icon small x" id="bClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 class="k-foil" id="bTitle">House Points</h2><p class="sub">Every 1,000 gems wins a point for your house.</p>
+  <div class="houses" id="bHouses"></div>
+  <div class="me"><p id="bMe"></p><div class="bar"><i id="bBar"></i></div></div>
+</div></div>
+<div id="gemPop" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="academy.js"></script>
 <script src="girl.js"></script>
@@ -144,7 +175,26 @@ body.greeting .hud{ opacity:0; }
 /* her name and Sign out, when she signed in with her own sign-in (M. Heinemann 2026-11-30); a shared Chromebook is ready for the next girl */
 (function () { var K = window.KGIRL, me = K && K.on && K.me(); if (!me) return;
   var hi = document.getElementById('hi'), so = document.getElementById('signout'); hi.textContent = 'Hi, ' + me.first; hi.hidden = false; so.hidden = false;
-  so.onclick = function () { K.signOut(); location.href = 'signin.html'; }; })();
+  so.onclick = function () { K.signOut(); location.href = 'signin.html'; };
+  /* her gems and the house points board */
+  var HOUSES = [['torah', 'Keser Torah', '#6E1428', 'keser-keter-torah'], ['malchus', 'Keser Malchus', '#1E3F8F', 'keser-keter-malchut'], ['kehuna', 'Keser Kehuna', '#155E3C', 'keser-keter-kehuna']];
+  var gb = document.getElementById('gems'), board = document.getElementById('board'), last = null;
+  function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function load() { return K.gems().then(function (g) { last = g; document.getElementById('gemN').textContent = fmt(g.gems); gb.hidden = false; return g; }).catch(function () {}); }
+  function draw(g) { var top = Math.max(g.houses.torah, g.houses.malchus, g.houses.kehuna);
+    document.getElementById('bHouses').innerHTML = HOUSES.map(function (h) { var pts = g.houses[h[0]] || 0;
+      return '<div class="house' + (top > 0 && pts === top ? ' lead' : '') + (g.house === h[0] ? ' mine' : '') + '" style="--c:' + h[2] + '"><img src="/pics/' + h[3] + '.webp" alt=""><b>' + fmt(pts) + '</b><span>' + h[1] + '</span></div>'; }).join('');
+    var hn = (HOUSES.filter(function (h) { return h[0] === g.house; })[0] || [])[1];
+    document.getElementById('bMe').innerHTML = 'You have <b>' + fmt(g.gems) + '</b> gems. ' + (hn ? fmt(g.toNext) + ' more to win a point for <b>' + hn + '</b>!' : 'Ask your teacher to set your house.');
+    var bar = document.getElementById('bBar'); bar.style.width = '0'; setTimeout(function () { bar.style.width = Math.round((g.perPoint - g.toNext) / g.perPoint * 100) + '%'; }, 60); }
+  gb.onclick = function () { board.hidden = false; if (last) draw(last); load().then(function (g) { if (g) draw(g); }); document.getElementById('bClose').focus(); };
+  document.getElementById('bClose').onclick = function () { board.hidden = true; gb.focus(); };
+  board.addEventListener('click', function (e) { if (e.target === board) { board.hidden = true; } });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !board.hidden) board.hidden = true; });
+  /* when she earns gems in the labs, the counter grows with a little "+11" */
+  addEventListener('keser-gems', function (e) { var p = document.getElementById('gemPop'); p.textContent = '+' + e.detail.gems; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
+    setTimeout(function () { p.classList.remove('on'); }, 1400); load(); });
+  load(); })();
 </script>
 <script type="module" src="world.js"></script>
 </body>
