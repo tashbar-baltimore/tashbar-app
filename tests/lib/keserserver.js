@@ -54,7 +54,7 @@ module.exports = async function keserServer() {
     t(b.ok && b.result.girl.grade === 'K' && b.result.girl.crown === 'gold' && a.result.girl.place === K.START && b.result.girl.place === K.START, 'every girl starts at the same place; crown colour defaults to gold');
     for (const bad of [{ first: '', grade: '3' }, { first: 'Tova', grade: '12' }, { first: 'Tova', grade: '3', crown: 'green-money' }, { first: '<script>', grade: '3' }]) t(!(await call('addGirl', [ST, bad])).ok, 'a bad profile is refused: ' + JSON.stringify(bad));
     const list = await call('girls', [T2]); const lj = JSON.stringify(list);
-    t(list.ok && list.result.length === 2 && list.result.every(g => Object.keys(g).sort().join() === 'cls,crown,first,grade,id,isNew,last,place'), 'My girls: each girl has only id, first and last name, grade, class, crown, place, and whether she is new (never a code)');
+    t(list.ok && list.result.length === 2 && list.result.every(g => Object.keys(g).sort().join() === 'cls,crown,first,grade,house,id,isNew,last,place'), 'My girls: each girl has only id, first and last name, grade, class, crown, house, place, and whether she is new (never a code, never her gems)');
     t(lj.indexOf(a.result.code) < 0 && lj.indexOf(b.result.code) < 0 && !/codeKey/.test(lj), 'My girls never carries a code or its scramble');
     const all = JSON.stringify([...db.docs.values()]); t(secrets.every(s => all.indexOf(s) < 0), 'the database keeps no code and no token, only scrambles');
 
@@ -106,16 +106,16 @@ module.exports = async function keserServer() {
     t(card.ok && (await call('girlCard', [ST, a.result.girl.id])).result.finished.length === 1, 'her work stays with her after a new code');
 
     /* her own sign-in (M. Heinemann 2026-11-30): she signs up with her name and a 4-number code she chooses, signs in with name + code; staff OK or remove new girls */
-    { const su = await call('signUp', [{ first: 'Rivka', last: 'Made-up', grade: '4', code: '2468' }], '10.40.0.1'); secrets.push(su.result && su.result.token);
+    { const su = await call('signUp', [{ first: 'Rivka', last: 'Made-up', grade: '4', code: '2468', house: 'malchus' }], '10.40.0.1'); secrets.push(su.result && su.result.token);
       t(su.ok && su.result.token && su.result.me.first === 'Rivka' && su.result.me.last === 'Made-up' && su.result.me.isNew === true && !JSON.stringify(su.result).includes('2468'), 'a girl signs up herself with her name and a code she chooses; she is in at once, marked new, and her code is not sent back');
       const si = await call('nameSignIn', ['rivka', '  MADE-UP ', '2468'], '10.40.0.2'); secrets.push(si.result && si.result.token);
       t(si.ok && si.result.me.id === su.result.me.id, 'she signs in with her name and code (case and spaces do not matter)');
       t(/did not open/.test(err(await call('nameSignIn', ['Rivka', 'Made-up', '1357'], '10.40.0.3'))) && /did not open/.test(err(await call('nameSignIn', ['Leah', 'Made-up', '2468'], '10.40.0.3'))), 'a wrong code, or her code with another name, does not open');
       t(/did not open/.test(err(await call('signIn', ['2468'], '10.40.0.3'))), 'her code alone opens nothing');
-      t(/different code/.test(err(await call('signUp', [{ first: 'Rivka', last: 'Made-up', grade: '4', code: '2468' }], '10.40.0.4'))), 'the same name with the same code cannot sign up twice ("Choose a different code")');
-      const su2 = await call('signUp', [{ first: 'Leah', last: 'Made-up', grade: '4', code: '2468' }], '10.40.0.4'); secrets.push(su2.result && su2.result.token);
+      t(/different code/.test(err(await call('signUp', [{ first: 'Rivka', last: 'Made-up', grade: '4', code: '2468', house: 'malchus' }], '10.40.0.4'))), 'the same name with the same code cannot sign up twice ("Choose a different code")');
+      const su2 = await call('signUp', [{ first: 'Leah', last: 'Made-up', grade: '4', code: '2468', house: 'malchus' }], '10.40.0.4'); secrets.push(su2.result && su2.result.token);
       t(su2.ok && su2.result.me.id !== su.result.me.id, 'another girl may choose the same four numbers (her name makes it hers)');
-      for (const bad of [{ first: 'Rivka', last: 'Made-up', grade: '4', code: '12' }, { first: 'Rivka', last: '', grade: '4', code: '1111' }, { first: '<script>', last: 'X', grade: '4', code: '1111' }, { first: 'Rivka', last: 'Made-up', grade: '12', code: '1111' }])
+      for (const bad of [{ first: 'Rivka', last: 'Made-up', grade: '4', code: '12' }, { first: 'Rivka', last: '', grade: '4', code: '1111' }, { first: '<script>', last: 'X', grade: '4', code: '1111' }, { first: 'Rivka', last: 'Made-up', grade: '12', code: '1111', house: 'torah' }, { first: 'Rivka', last: 'Made-up', grade: '4', code: '1111', house: 'not-a-house' }])
         t(!(await call('signUp', [bad], '10.40.0.5')).ok, 'a bad sign-up is refused: ' + JSON.stringify(bad));
       const all = JSON.stringify([...db.docs.values()]); t(!/"2468"|\|2468/.test(all), 'the database never keeps the code she chose, only its scramble');
       const list = (await call('girls', [ST])).result || []; const rv = list.find(g => g.id === su.result.me.id);
@@ -126,8 +126,26 @@ module.exports = async function keserServer() {
       const rm = await call('removeGirl', [ST, su2.result.me.id]); t(rm.ok, 'a teacher removes a new girl');
       t(/did not open/.test(err(await call('nameSignIn', ['Leah', 'Made-up', '2468'], '10.40.0.7'))) && /sign in again/.test(err(await call('me', [su2.result.token]))), 'a removed girl cannot sign in, and her open session ends');
       t(!((await call('girls', [ST])).result || []).some(g => g.id === su2.result.me.id), 'a removed girl is off the list');
-      for (let i = 0; i < 10; i++) await call('signUp', [{ first: 'Made', last: 'Up' + 'abcdefghij'[i], grade: '2', code: '10' + (10 + i) }], '10.41.0.1');
-      t(/Too many tries/.test(err(await call('signUp', [{ first: 'Made', last: 'Upk', grade: '2', code: '1099' }], '10.41.0.1'))), 'one device can make only 10 sign-ups in ten minutes');
+      /* gems and house points (keser/GEMS.md, M. Heinemann 2026-11-30) */
+      { const T = si.result.token; let r = await call('saveSteps', [T, [{ sid: 'g1', lesson: 'L.A', step: 'q', q: 'x', right: true }, { sid: 'g2', lesson: 'L.A', step: 'q', q: 'x', right: false }, { sid: 'g3', lesson: 'L.A', step: 'end', done: true }]]);
+        t(r.ok && r.result.gems === 11, 'a right answer pays 1 gem, a wrong one none, a finished lesson 10 (got ' + (r.result && r.result.gems) + ')');
+        r = await call('saveSteps', [T, [{ sid: 'g1', lesson: 'L.A', step: 'q', q: 'x', right: true }, { sid: 'g3', lesson: 'L.A', step: 'end', done: true }]]); t(r.ok && r.result.gems === 0, 'the same steps sent again pay nothing');
+        r = await call('saveSteps', [T, [{ sid: 'g4', lesson: 'L.A', step: 'end', done: true }]]); t(r.ok && r.result.gems === 0, 'finishing the same lesson again pays nothing');
+        r = await call('saveSteps', [T, [{ sid: 'g5', lesson: 'L.B', step: 'end', done: true }, { sid: 'g6', lesson: 'L.C', step: 'end', done: true }]]); t(r.ok && r.result.gems === 30, 'the third lesson in one day pays the daily goal (10 + 10 + 10 extra)');
+        const my = await call('myGems', [T]); t(my.ok && my.result.gems === 41 && my.result.house === 'malchus' && my.result.toNext === 959 && my.result.houses.malchus === 0, 'myGems: her gems, her house, how many to her next house point');
+        t(/girls only/.test(err(await call('myGems', [ST]))), 'staff cannot call myGems');
+        db.docs.get('girls/' + su.result.me.id).gems = 2950; const m2 = await call('myGems', [T]); t(m2.result.houses.malchus === 2 && m2.result.toNext === 50, 'every 1,000 of her gems is a point for her house');
+        const ed = await call('editGirl', [ST, su.result.me.id, { house: 'kehuna' }]); t(ed.ok && ed.result.house === 'kehuna' && (await call('myGems', [T])).result.houses.kehuna === 2, 'a teacher can change her house, and her points move with her');
+        t(/Pick a house/.test(err(await call('editGirl', [ST, su.result.me.id, { house: 'not-a-house' }]))), 'only the three Keser houses');
+        /* streaks and the treasure chest, by the day (Shabbos does not break a streak) */
+        const P = K.payFor, st = (d, n, goal) => ({ [d]: { n: n || 1, goal: !!goal } });
+        t(P({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-01').gems === 1 + 10, 'a third school day in a row pays the 3-day streak');
+        t(P({ days: Object.assign(st('2026-11-26'), st('2026-11-27'), st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-01').gems === 1 + 25, 'a fifth school day in a row pays the 5-day streak (Shabbos skipped)');
+        t(P({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-02').gems === 1, 'a missed school day breaks the streak');
+        t(P({ days: Object.assign(st('2026-11-29', 3, 1), st('2026-11-30', 3, 1), st('2026-12-01', 3, 1), st('2026-12-02', 2)) }, [{ done: true, lesson: 'Z' }], '2026-12-02').gems === 10 + 10 + 50, 'the daily goal on a fourth day of the week opens the treasure chest (50)');
+      }
+      for (let i = 0; i < 10; i++) await call('signUp', [{ first: 'Made', last: 'Up' + 'abcdefghij'[i], grade: '2', code: '10' + (10 + i), house: 'kehuna' }], '10.41.0.1');
+      t(/Too many tries/.test(err(await call('signUp', [{ first: 'Made', last: 'Upk', grade: '2', code: '1099', house: 'malchus' }], '10.41.0.1'))), 'one device can make only 10 sign-ups in ten minutes');
     }
 
     /* wrong tries and sessions that run out */
