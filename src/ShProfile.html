@@ -2,7 +2,7 @@
 /* ShProfile.html — THE NEW SHELL (docs/SHELL-OVERHAUL.md; rules: docs/SHELL-CONTRACT.md). Workstream B: who he is.
    Three places, rebuilt fresh with every function the old screens had (GameMap more/me tabs, TorahTracks, TaryagQuest map, TorahPlus):
    - profile  (his room, Mountain Kingdom): his picture (16 to pick, saved with saveStudent, shown on the page, the home tile and the Arena),
-     settings (Sound, Music, Sign out), a level row per subject, Find my levels, the button tour, recently finished, his badges and rank,
+     settings (Sound, Finger effects, Music, Sign out), a level row per subject, Find my levels, the button tour, recently finished, his badges and rank,
      his bank, what he bought and his things (stInfo), and the doors: All my lessons, Skill tree, My week (each with the round Back to My profile),
      the Trophy Hall, his passport and the Store.
    - trophies (the Trophy Hall): rank, XP, the rank ladder, the 8 badges with what each asks and how close he is, this week vs last week,
@@ -61,13 +61,13 @@ const card=(h,cls)=>`<div class="shk-card shp-card${cls?' '+cls:''}">${h}</div>`
 const tileB=(ic,ti,sub,attrs,extra)=>`<button type="button" class="tlk tlk-tile shk-tile shp-tile" ${attrs}><span class="shp-in">${K.ic(ic)}<b>${esc(ti)}</b>${sub?`<small>${esc(sub)}</small>`:''}${extra||''}</span></button>`;
 function css(){ if(document.getElementById('shp-css')) return; const s=document.createElement('style'); s.id='shp-css'; s.textContent=`
 .shp-cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
-.shp-me{display:grid;justify-items:center;gap:10px;text-align:center;position:sticky;top:76px}
+.shp-me{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px;text-align:center;position:sticky;top:76px}
 .shp-big{width:124px;height:124px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFFDF5,#FFE8A8 70%,#F4C95D);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 0 9px #E9C46A,0 16px 34px rgba(120,80,10,.25);animation:shp-glow 5s ease-in-out infinite alternate}
 .shp-big .shp-av{font-size:70px;line-height:1}.shp-av.ltr{font-weight:900;font-size:56px;color:#7C5A10}
 @keyframes shp-glow{from{box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 0 9px #E9C46A,0 16px 34px rgba(120,80,10,.22)}to{box-shadow:0 0 0 6px rgba(255,255,255,.95),0 0 0 9px #F6D77E,0 18px 44px rgba(233,196,106,.55)}}
 .shp-me h1{margin:4px 0 0;font-size:26px;font-weight:900}
 .shp-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-.shp-set{display:flex;align-items:center;gap:8px;width:100%;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(30,27,75,.08)}
+.shp-set{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;min-width:0;box-sizing:border-box;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(30,27,75,.08)}.shp-set>.tlk{margin-left:auto;max-width:100%}   /* 2026-11-30: the buttons wrap inside the card (they spilled into the next column at 1366) */
 .shp-set>span:first-child{font-weight:800}
 .shp-main{display:grid;gap:14px;min-width:0}
 .shp-h{margin:4px 2px 0;font-size:20px;font-weight:900;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#1E1B4B;text-shadow:0 1px 0 rgba(255,255,255,.8)}
@@ -144,12 +144,13 @@ function storeInfo(redraw){ const I=window.TLSTORE&&TLSTORE.info; if(I) return I
  return null; }
 /* ===================================================================== MY PROFILE (his room) */
 const SHELF=[['trail','🌈 Trails'],['tap','💥 Tap blasts'],['color','🎨 App colors'],['bonus','🎁 Bonuses'],['home','🏠 Home upgrades'],['other','✨ Other things']];
-function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worlds(), B=badges(), earned=B.filter(earnedB).length, g=M()&&M().growth, lessons=g&&g.total!=null?g.total:steps(), snd=soundOn(), S=srvMast();
+function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worlds(), B=badges(), earned=B.filter(earnedB).length, g=M()&&M().growth, lessons=g&&g.total!=null?g.total:steps(), snd=soundOn(), fxOn=s.fx!=='off', S=srvMast();
  const me=card(`<div class="shp-big">${avHTML('shp-av shp-bav'+(av()?'':' ltr'))}</div>${Q().quiet('Change','data-shp="pick" aria-label="Change my picture"','tlk-small')}
   <h1>${esc(nm0||'Me')}</h1>${gradeWord()?pill('subj',gradeWord()):''}${schoolHTML()}
   <div class="shp-boxes">${box('rank','Days in a row',(s.streak&&s.streak.n)||0)}${box('rank','Badges',earned)}${box('prog','Lessons done',lessons)}</div>
   <h2 class="shp-h">My settings</h2>
   <div class="shp-set"><span>Sound</span>${pill(snd?'prog':'lock',snd?'On':'Off')}${Q().quiet(snd?'Turn off':'Turn on','data-shp="sound"','tlk-small')}</div>
+  <div class="shp-set"><span>Finger effects</span>${pill(fxOn?'prog':'lock',fxOn?'On':'Off')}${Q().quiet(fxOn?'Turn off':'Turn on','data-shp="fx"','tlk-small')}</div>
   <div class="shp-set"><span>Music</span>${Q().quiet('Choose music','data-shp="music"','tlk-small')}</div>
   <div class="shp-set"><span>Done for now?</span>${Q().quiet('Sign out','data-shp="out"','tlk-small')}</div>`,'shp-me');
  /* his levels: one row per subject on his map */
@@ -369,6 +370,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='pick') return openPick();
  if(a==='avk') return pickAv(b.getAttribute('data-k'));
  if(a==='sound'){ const on=soundOn(); try{ if(window.TL_MENU) TL_MENU.actions.setSound(!on); }catch(x){} setTimeout(redrawProfile,60); return; }
+ if(a==='fx'){ const s=st(); if(!s) return; if(s.fx==='off') delete s.fx; else s.fx='off'; try{ saveStudent(s); }catch(x){ console.error('ShProfile fx',x); } redrawProfile(); return; }   /* the finger effects switch (HomePlus.html tlFxOff): trails, tap splashes, the olive oil, the jelly donut */
  if(a==='music'){ if(K.go('music')) return; try{ if(window.TL_MENU) TL_MENU.actions.openMusicPanel(); }catch(x){} return; }
  if(a==='out'){ K.closeAll(); try{ if(window.TL_MENU) TL_MENU.actions.signOut(); }catch(x){} return; }
  if(a==='check'){ K.closeAll(); try{ window.tlOpenCheck(b.getAttribute('data-s')); }catch(x){} return; }
