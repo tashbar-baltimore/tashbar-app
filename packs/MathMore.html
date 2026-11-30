@@ -92,40 +92,40 @@ const p=RI(3,9), d=RI(2,5), T=p*d+RI(5,40); return N(`${x}'s sefer has ${T} page
 'MATH.FRAC.L04.02':{name:'Fair Pieces',
 how:['A fraction names equal parts of one whole.','The bottom number tells how many equal parts. The top number tells how many parts we mean.','3/4: the whole is cut into 4 equal parts and we take 3.'],
 gen(){ const b=PICK([2,3,4,6,8]), a=RI(1,b-1), k=RI(0,2);
-if(k===0) return MX('What fraction of the bar is blue?', op(`${a}/${b}`,[`${b}/${a}`,`${a}/${b-a}`,`${b-a}/${b}`,`1/${b}`]), `Count all the equal parts: that is the bottom. Count the blue parts: that is the top.`, {pic:bar(b,a)});
-if(k===1) return N('How many equal parts is this whole bar cut into?', b, 'Count every box, blue and white. That number is the bottom of the fraction.', {pic:bar(b,a)});
-const x=nm(); return MX(`${x} cut a challah into ${b} equal pieces and ate ${a}. What fraction of the challah did he eat?`, op(`${a}/${b}`,[`${b}/${a}`,`${b-a}/${b}`,`${a}/${b+1}`]), `The challah has ${b} equal pieces: that is the bottom. He ate ${a}: that is the top.`, {pic:bar(b,a,'\u{1F956}','⬜')}); }},
+if(k===0) return MX('What fraction of the bar is blue?', op(`${a}/${b}`,[`${b}/${a}`,`${a}/${b-a}`,`${b-a}/${b}`,`1/${b}`]), `Count all the equal parts: that is the bottom. Count the blue parts: that is the top.`, {picw:1,pic:bar(b,a)});
+if(k===1) return N('How many equal parts is this whole bar cut into?', b, 'Count every box, blue and white. That number is the bottom of the fraction.', {picw:1,pic:bar(b,a)});
+const x=nm(); return MX(`${x} cut a challah into ${b} equal pieces and ate ${a}. What fraction of the challah did he eat?`, op(`${a}/${b}`,[`${b}/${a}`,`${b-a}/${b}`,`${a}/${b+1}`]), `Count all the equal pieces: that is the bottom. Count the pieces he ate: that is the top.`, {picw:1,pic:bar(b,a)}); }},
 'MATH.FRAC.L04.01':{name:'Fraction Trail',
 how:['Cut the line from 0 to 1 into equal jumps.','If there are 4 equal jumps, each jump is 1/4.','The dot 3 jumps from 0 is at 3/4.'],
 gen(){ const b=PICK([2,3,4,6,8]), a=RI(1,b-1), k=RI(0,2);
-let line='0 ├'; for(let i=1;i<b;i++) line+='──'+(i===a&&k!==1?'\u{1F534}':'┼'); line+='──┤ 1';
-if(k===0) return MX('Where is the red dot?', op(`${a}/${b}`,[`${a}/${b-1}`,`${a}/${b+1}`,`${b}/${a}`,`1/${b}`]), `Count the equal jumps from 0 to 1: that is the bottom. Count the jumps from 0 to the dot: that is the top.`, {pic:line});
-if(k===1) return N('The line from 0 to 1 is cut into equal jumps. How many jumps?', b, 'Count the spaces between the marks, not the marks themselves.', {pic:line});
-return MX('Each jump on this line is what fraction?', op(`1/${b}`,[`1/${b-1}`,`1/${b+1}`,`${b}/1`]), `There are ${b} equal jumps from 0 to 1. One jump is 1 out of ${b}.`, {pic:line}); }},
+const sg=b>=6?'─':'──'; let line='0 ├'; for(let i=1;i<b;i++) line+=sg+(i===a&&k===0?'\u{1F534}':'┼'); line+=sg+'┤ 1';
+if(k===0) return MX('Where is the red dot?', op(`${a}/${b}`,[`${a}/${b-1}`,`${a}/${b+1}`,`${b}/${a}`,`1/${b}`]), `Count the equal jumps from 0 to 1: that is the bottom. Count the jumps from 0 to the dot: that is the top.`, {picw:1,pic:line});
+if(k===1) return N('The line from 0 to 1 is cut into equal jumps. How many jumps?', b, 'Count the spaces between the marks, not the marks themselves.', {picw:1,pic:line});
+return MX('Each jump on this line is what fraction?', op(`1/${b}`,[`1/${b-1}`,`1/${b+1}`,`${b}/1`]), `Count the equal jumps from 0 to 1: that is the bottom. One jump is one of those parts.`, {picw:1,pic:line}); }},
 'MATH.FRAC.L04.03':{name:'Same Size Shares',
 how:['Equal fractions cover the same amount of the whole.','1/2 of a bar is the same as 2/4 of the same bar.','Cut every piece into 2: twice as many parts and twice as many shaded.'],
 gen(){ const [a,b]=PICK([[1,2],[1,3],[2,3],[1,4],[3,4]]), m=b===2?PICK([2,3,4]):2, k=RI(0,2);
 const two=`${a}/${b}:  `+[...Array(b)].map((_,i)=>i<a?rep('\u{1F7E6}',m):rep('⬜',m)).join('│')+`\n?/${b*m}:  `+bar(b*m,a*m);
-if(k===0) return N(`${a}/${b} = ?/${b*m}`, a*m, `Each of the ${b} parts is cut into ${m} smaller parts. How many small parts are blue now?`, {pic:two});
-if(k===1) return MX(`Which fraction is equal to ${a}/${b}?`, op(`${a*m}/${b*m}`,[`${a+m}/${b+m}`,`${a*m}/${b}`,`${a*m+1}/${b*m}`]), `Multiply the top and the bottom by the same number. Adding the same number does not work.`, {pic:bar(b,a)});
+if(k===0) return N(`${a}/${b} = ?/${b*m}`, a*m, `Each of the ${b} parts is cut into ${m} smaller parts. How many small parts are blue now?`, {picw:1,pic:two});
+if(k===1) return MX(`Which fraction is equal to ${a}/${b}?`, op(`${a*m}/${b*m}`,[`${a+m}/${b+m}`,`${a*m}/${b}`,`${a*m+1}/${b*m}`]), `Multiply the top and the bottom by the same number. Adding the same number does not work.`, {picw:1,pic:bar(b,a)});
 const eq=RI(0,1)===1, c=eq?a*m:a*m+1;
-return MX(`Are ${a}/${b} and ${c}/${b*m} equal?`, op(eq?'Yes':'No',['Yes','No']), `Cut each of the ${b} parts into ${m}. Then ${a}/${b} becomes ${a*m}/${b*m}. Compare that with ${c}/${b*m}.`, {pic:bar(b,a)+'\n'+bar(b*m,c)}); }},
+return MX(`Are ${a}/${b} and ${c}/${b*m} equal?`, op(eq?'Yes':'No',['Yes','No']), `Picture two same-size bars. Cut each of the ${b} parts into ${m} smaller parts. Do both cover the same amount?`, {picw:1,pic:`${a}/${b}      ${c}/${b*m}`}); }},
 'MATH.FRAC.L04.04':{name:'Whole Numbers in Disguise',
 how:['When the top and bottom are the same, it is 1 whole: 4/4 = 1.','A whole number over 1 is just that number: 3/1 = 3.','8/4 means 8 fourths. 4 fourths make 1 whole, so 8/4 = 2.'],
 gen(){ const k=RI(0,3);
-if(k===0){ const b=RI(2,8); return N(`${b}/${b} = ?`, 1, `All ${b} parts are blue. The whole bar is full.`, {pic:bar(b,b)}); }
-if(k===1){ const n=RI(2,9); return N(`${n}/1 = ?`, n, `Each whole is cut into just 1 part. ${n} parts like that make ${n} wholes.`, {pic:rows('\u{1F7E6}',1,n)}); }
-if(k===2){ const b=PICK([2,3,4]), w=RI(2,3); return N(`${w*b}/${b} = how many wholes?`, w, `Every ${b} parts make 1 whole bar. How many full bars do ${w*b} parts make?`, {pic:Array(w).fill(bar(b,b)).join('\n')}); }
+if(k===0){ const b=RI(2,8); return N(`${b}/${b} = ?`, 1, `All ${b} parts are blue. The whole bar is full.`, {picw:1,pic:bar(b,b)}); }
+if(k===1){ const n=RI(2,9); return N(`${n}/1 = ?`, n, `Each whole is cut into just 1 part. So every part is a whole by itself.`, {picw:1,pic:rows('\u{1F7E6}',1,n)}); }
+if(k===2){ const b=PICK([2,3,4]), w=RI(2,3); return N(`${w*b}/${b} = how many wholes?`, w, `Every ${b} parts make 1 whole bar. How many full bars do ${w*b} parts make?`, {picw:1,pic:Array(w).fill(bar(b,b)).join('\n')}); }
 const b=RI(2,8); return MX('Which fraction is equal to 1 whole?', op(`${b}/${b}`,[`1/${b}`,`${b}/1`,`${b+1}/${b}`]), 'One whole means the top and the bottom are the same.'); }},
 'MATH.FRAC.L04.05':{name:'Fraction Face-Off',
 how:['Same bottom: the bigger top is more. 3/5 > 2/5.','Same top: the bigger bottom means smaller pieces. 1/3 > 1/4.','Use > for greater than, < for less than, and = for the same.'],
 gen(){ const k=RI(0,2);
 if(k===0){ const b=PICK([3,4,5,6,8]); let a=RI(1,b-1), c=RI(1,b-1); const s=a>c?'>':a<c?'<':'=';
- return MX(`Which sign goes in the box?   ${a}/${b}  ☐  ${c}/${b}`, op(s,['>','<','=']), `The bottoms are the same, so the pieces are the same size. Compare the tops: ${a} and ${c}.`, {pic:bar(b,a)+'\n'+bar(b,c)}); }
+ return MX(`Which sign goes in the box?   ${a}/${b}  ☐  ${c}/${b}`, op(s,['>','<','=']), `The bottoms are the same, so the pieces are the same size. Compare the tops: ${a} and ${c}.`, {picw:1,pic:bar(b,a)+'\n'+bar(b,c)}); }
 if(k===1){ const t=RI(1,3); const bs=[3,4,6,8].filter(x=>x>t); let b=PICK(bs), d=PICK(bs); while(d===b) d=PICK(bs); const s=b<d?'>':b>d?'<':'=';
- return MX(`Which sign goes in the box?   ${t}/${b}  ☐  ${t}/${d}`, op(s,['>','<','=']), `The tops are the same. More pieces means smaller pieces. Which is bigger, a piece cut into ${b} or into ${d}?`, {pic:bar(b,t)+'\n'+bar(d,t)}); }
+ return MX(`Which sign goes in the box?   ${t}/${b}  ☐  ${t}/${d}`, op(s,['>','<','=']), `The tops are the same. More pieces means smaller pieces. Which is bigger, a piece cut into ${b} or into ${d}?`, {picw:1,pic:`${t}/${b}   ☐   ${t}/${d}`}); }
 const [x,y]=pr(), b=RI(2,4), d=b+RI(1,4);
-return MX(`${x} ate 1/${b} of a potato kugel. ${y} ate 1/${d} of the same size kugel. Who ate more?`, op(x,[y,'They ate the same']), `Cutting into ${b} makes bigger pieces than cutting into ${d}.`); }},
+return MX(`${x} ate 1/${b} of a potato kugel. ${y} ate 1/${d} of the same size kugel. Who ate more?`, op(x,[y,'They ate the same']), `Picture both kugels the same size. Fewer pieces means bigger pieces.`, {picw:1,pic:`${x}: 1/${b}      ${y}: 1/${d}`}); }},
 'MATH.MEAS.L04.01':{name:'Area by Squares',
 how:['Area is how many unit squares cover a shape, with no gaps and no overlaps.','Count the squares inside: that is the area in square units.','A shape 3 squares long and 2 rows tall covers 6 square units.'],
 gen(){ const k=RI(0,2);
