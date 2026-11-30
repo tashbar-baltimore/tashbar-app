@@ -89,15 +89,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Find Ezra\'s amount first.', 'More means take away Dovid\'s amount.'] } }
     ],
     play: [
-      { type: 'graph', kind: 'bar', title: 'Trays baked', q: 'The bakery\'s week. Monday: 20 trays. Tuesday: 4 times Monday. Wednesday: 30 more than Monday. Tuesday was 2 times Thursday.',
-        cats: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], data: [20, 80, 50, 40], scale: 10, max: 80, source: 'none', show: [0], label: 'trays',
+      { type: 'graph', kind: 'bar', title: 'Trays baked', q: 'The bakery\'s week. Monday: 10 trays. Tuesday: 5 times as many as Monday. Wednesday: 60 more than Monday. Wednesday was 7 times as many as Thursday.',
+        cats: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], data: [10, 50, 70, 10], scale: 10, max: 80, source: 'none', show: [0], label: 'trays',
         say: 'Work out each day from the clues. Then build its bar.',
-        how: ['Times: copies, so multiply. More than: add.', 'Thursday: Tuesday is 2 copies of it, so divide.', 'Like this: 60 is 3 times 20, so 20 is 60 divided by 3.'],
-        why: { q: 'How did you find Thursday?', o: ['Tuesday\'s 80 is 2 copies of it: 80 divided by 2', 'Tuesday\'s 80 minus 2', 'Monday\'s 20 times 2'], a: 'Tuesday\'s 80 is 2 copies of it: 80 divided by 2' } },
+        how: ['Times: copies, so multiply. More than: add.', 'Thursday: Wednesday is 7 copies of it, so divide.', 'Like this: 60 is 3 times 20, so 20 is 60 divided by 3.'],
+        why: { q: 'How did you find Thursday?', o: ['Wednesday\'s 70 is 7 copies of it: 70 divided by 7', 'Wednesday\'s 70 minus 7', 'Monday\'s 10 times 7'], a: 'Wednesday\'s 70 is 7 copies of it: 70 divided by 7' } },
       { type: 'write', q: 'At the bakery, Eli packed 30 matzos. Zev packed 5.', find: 'Eli packed how many times as many as Zev?', what: 'answer',
         keys: [{ w: ['6', 'six', '6x'], tip: 'Divide 30 by 5.' }, { w: ['times', '6x'], tip: 'Use the words times as many.' }],
         traps: [{ w: ['Zev packed 6', 'Zev has 6', 'Zev 6 times', 'Zev packed six', 'Zev has six'], tip: 'Eli packed more. Start with Eli.' }, { w: ['fewer', 'less'], tip: 'Eli packed MORE than Zev. Say times as many.' }],
-        min: 5, max: 16, model: 'Eli packed 6 times as many matzos as Zev.',
+        min: 3, max: 16, model: 'Eli packed 6 times as many matzos as Zev.',
         say: 'Write how many times as many matzos Eli packed.',
         how: ['Divide the big amount by the small one.', 'Start with Eli: he packed more.'] },
       { type: 'edit', mis: true, q: 'True facts: Yehuda rolled 6. Tzvi rolled 3 times as many. Fix Gedalya\'s note.', t: 'Yehuda rolled 6 matzos. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
@@ -175,7 +175,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   (D['MATH.OPS.L05.02'] = D['MATH.OPS.L05.02'] || {}).f = LD_STEPS;
   if (D['MATH.OPS.L05.05']) delete D['MATH.OPS.L05.05'].f;
   SKILL('MATH.OPS.L05.02', 'Share the biggest place first. 1 thousand is 10 hundreds. Then tens, then ones.\nWhat is left trades down to the next place. Bring down the next digit.\nNot enough to share? Write 0 on top. The remainder is smaller than the number you divide by.\nType it like 23 R4. Nothing left? Type just the number.');
-  SKILL('MATH.OPS.L05.04', 'Times as many: copies of the small amount, so multiply. Like this: 4 times as many as 30 is 120, because 120 = 4 x 30.\nKnow the big amount? Divide it into the copies. Like this: 150 is how many times 50? 150 / 50 = 3.\nHow many MORE? Find both amounts, then subtract. Like this: 20, and 4 times as many is 80. 80 - 20 = 60 more.');
+  SKILL('MATH.OPS.L05.04', 'Times as many: copies of the small amount, so multiply. Like this: 4 times as many as 30 is 120, because 120 = 4 x 30.\nKnow the big amount? Divide it into the copies. Like this: 150 is how many times 50? 150 / 50 = 3.\nHow many MORE? Find both amounts, then subtract. Like this: Avi has 20, and Ben has 4 times as many, 80. 80 - 20 = 60 more.');
   SKILL('MATH.OPS.L05.05', 'Divide first. Then ask what the leftover means.\nEveryone needs a place? Add one more. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away.');
 
 })(window.ONE_BITE, window.TL_DO);
