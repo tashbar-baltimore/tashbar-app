@@ -426,7 +426,7 @@ function drawStudents(){ var L=q('#st-list'); if(!L) return; var c=q('#st-count'
   if(!ST.list){ L.innerHTML='<div class="st-empty">Loading…</div>'; return; }
   var all=ST.list, n=all.filter(noLevel).length; if(c) c.textContent=all.length+' boys'+(n?' · '+n+' still need a level':''); if(nl) nl.textContent=n?String(n):'';
   var a=shown(); if(!a.length){ L.innerHTML='<div class="st-empty">'+(all.length?'No boy matches.':'No students yet. Tap “Add a student”.')+'</div>'; selbar(); return; }
-  L.innerHTML=a.map(function(b){ var on=!!ST.sel[b.id]; return '<div class="st-row'+(on?' sel':'')+(ST.pick?'':' nopick')+'">'+(ST.pick?'<input type="checkbox" data-st="pick" data-id="'+E(b.id)+'"'+(on?' checked':'')+' aria-label="Pick '+E(b.name)+'">':'<span aria-hidden="true"></span>')+'<div class="st-nm"><button type="button" class="nmb" data-shb="'+E(b.id)+'">'+E(b.name)+'</button></div><span class="st-gr">'+E(gName(b.grade)||'No grade')+'</span><div class="st-lv mp">'+((S0().boys||[]).some(function(x){ return x.id===b.id; })?mapChips(b.id):lvChips(b))+'</div><div class="st-b"><button type="button" data-st="lv" data-id="'+E(b.id)+'">🎯 Set level</button><button type="button" class="lvb" data-shb="'+E(b.id)+'">Open ›</button></div></div>'; }).join('');
+  L.innerHTML=a.map(function(b){ var on=!!ST.sel[b.id]; return '<div class="st-row'+(on?' sel':'')+(ST.pick?'':' nopick')+'">'+(ST.pick?'<input type="checkbox" data-st="pick" data-id="'+E(b.id)+'"'+(on?' checked':'')+' aria-label="Pick '+E(b.name)+'">':'<span aria-hidden="true"></span>')+'<div class="st-nm"><button type="button" class="nmb" data-shb="'+E(b.id)+'">'+E(b.name)+'</button></div><span class="st-gr">'+E(b.grade==null||b.grade===''?'No grade':String(b.grade)==='0'||b.grade==='K'?'Kindergarten':'Grade '+String(b.grade).replace(/^Gr\s*/i,''))+'</span><div class="st-lv mp">'+((S0().boys||[]).some(function(x){ return x.id===b.id; })?mapChips(b.id):lvChips(b))+'</div><div class="st-b"><button type="button" data-st="lv" data-id="'+E(b.id)+'">🎯 Set level</button><button type="button" class="lvb" data-shb="'+E(b.id)+'">Open ›</button></div></div>'; }).join('');
   selbar(); }
 function selbar(){ var ids=Object.keys(ST.sel).filter(function(k){ return ST.sel[k]; }), bar=q('#sh-selbar');
   if(!ids.length||S.area!=='students'){ if(bar) bar.remove(); return; }
@@ -794,7 +794,7 @@ html body .st-lv .skx-w{background:none!important;padding:0 0 0 2px!important;fo
 html body .st-lv .skx-w b{color:var(--sk-ink)!important;font-weight:700!important}
 html body .st-lv{flex-direction:column;align-items:flex-start;gap:2px!important}
 body.skx-noemoji .skx-ic{display:none}.skx-ic{font-style:normal}
-html body .st-gr{background:#F1F3F6!important;color:#4B5563!important;border-radius:4px!important;font:600 12px/1.5 system-ui,'Segoe UI',sans-serif!important;padding:2px 8px!important;justify-self:start}
+html body .st-gr{background:none!important;color:#4B5563!important;border-radius:0!important;font:600 13px/1.5 system-ui,'Segoe UI',sans-serif!important;padding:0!important;justify-self:start}   /* the grade is plain words, not a color tag (Moshe: gray means Not started) */
 html body .chip em{color:inherit!important;font-style:normal;font-weight:700;margin-left:4px}
 /* the home's three start buttons: the same action button, a little larger */
 html body #sh-page .skx-btn.skx-big,.skx-big{min-height:52px!important;font-size:15px!important;justify-content:flex-start!important;padding:10px 16px!important}
