@@ -1,5 +1,5 @@
 # HANDOFF: G4-WRIT.ESSAY (claude/work-G4-WRIT.ESSAY-1)
-Owner: https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2 (master prompt v4.2)
+Owner: https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv (took over 2026-11-30 07:40; was session_01L63diatMaJeesyk41oo2L2). Master prompt v4.3.
 - Done: claimed. Found the 7 lessons (Core skills; each has LESSONS[id] with teach / practice / check (3 fixed items, first option right) / re in its file):
   .01 POW + WWW (story plan) -> src/CoreDataW486.html (has a BITE already, old shape)
   .02 POW + TREE (opinion plan) -> src/CoreDataW4811.html
