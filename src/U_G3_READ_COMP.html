@@ -11,14 +11,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   L('READ.COMP.L04.01', { style: 'build', band: 'B23', pic: '🏷️', today: 'Answer who, what, where and when with the exact words',
     why: 'The answer is in the words. Find the exact words and you are right.',
     hook: { kind: 'whatswrong', pic: '🏷️', t: 'Mr. Dahan runs the lost-and-found. Someone filled in this tag.',
-      m: { type: 'scene', e: '🏷️', t: 'Who: Monday. What: the coat room. Where: a scarf.' },
+      m: { type: 'scene', e: '🏷️', t: 'Who: Monday. What: the library. Where: a scarf.' },
       q: 'What is wrong with this tag?', pay: 'Each question wants its own kind: a *person*, a *thing*, a *place*, a *time*.' },
     learn: [
-      { t: 'Each *question word* wants one kind of answer.', m: { type: 'organizer', shape: 'web', center: 'Friday baking', slots: ['Who? a person', 'What did he bake? a thing', 'Where? a place', 'When? a time'],
-          cards: ['Moshe Leib', 'challah', 'in Bubby\'s kitchen', 'on Friday'] } },
+      { t: 'Each *question word* wants one kind of answer.', m: { type: 'organizer', shape: 'compare', cols: ['It wants', 'In the story'], rows: ['Who?', 'What did he bake?', 'Where?', 'When?'],
+          cards: ['a person', 'Moshe Leib', 'a thing', 'challah', 'a place', 'in Bubby\'s kitchen', 'a time', 'on Friday'] } },
       { t: 'Find the action in the question. Point to the *exact words*.', act: { type: 'evidence', q: 'Who kicked the ball over the fence?',
-          p: ['At recess, Dovid and Eli played ball.', 'Eli kicked it over the fence.', 'Dovid climbed up and got it back.'], a: 1, look: 'who kicked it',
-          say: 'Tap the sentence that tells who kicked it.', how: ['The action is kicked. Find that word.', 'Two boys played. Only one kicked.'] } },
+          p: ['At recess, Dovid and Eli played ball.', 'Dovid kicked it hard to Eli.', 'Eli kicked it over the fence.', 'Dovid climbed up and got it back.'], a: 2, look: 'who kicked it',
+          say: 'Tap the sentence that tells who kicked it.', how: ['The action is kicked over the fence. Find those words.', 'Both boys kicked. Only one kicked it over the fence.'] } },
       { t: 'Where it *was*, not where he looked.', act: { type: 'cloze', story: 'Ezra searched the garden and the porch for his cat. Ima spotted it under the car.',
           t: 'The cat was ___.', o: ['under the car', 'in the garden', 'on the porch'], a: 'under the car',
           say: 'Pick where the cat really was.', how: ['Find the word spotted.', 'Searching a place is not finding it there.'] } },
@@ -31,16 +31,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         extra: ['the bus', 'Tzvi'],
         tell: { 'the bus': 'Reuven only searched the bus. Where were they found?', 'Tzvi': 'Tzvi only helped look. He did not find it.' },
         say: 'Fill in Mr. Dahan\'s chart with the notes\' exact words.', how: ['Read the row\'s question. Find its action word.', 'Take the exact words from that note.'] },
-      { type: 'findall', mis: true, story: 'Shlomo looked for his hat in the hall, under the bench and by the window. He found it on his chair.',
+      { type: 'findall', story: 'Shlomo could not find his hat. He looked in the hall, under the bench and by the window. At last, Abba found it on his chair.',
         grid: ['the hall', 'the bench', 'the window', 'his chair', 'Shlomo', 'his hat'], find: ['the hall', 'the bench', 'the window'], findSay: 'place he only looked',
-        say: 'Tap every place Shlomo only looked.', how: ['Find the word looked. Read the places after it.', 'The place with found is where it was.'] },
+        say: 'Tap every place Shlomo only looked.', how: ['Could not find means lost. Find the word looked.', 'The place with found is where it was.'] },
       { type: 'write', q: 'Who planted the tree, and where?', what: 'answer',
-        p: ['On Tu B\'Shvat, Rabbi Gold\'s class planted a tree.', 'Yitzy dug the hole.', 'Avrumi planted the tree next to the fence.'],
+        p: ['On Tu B\'Shvat, Rabbi Gold\'s class went out to plant trees.', 'Yitzy dug the hole.', 'Avrumi planted the tree next to the fence.'],
         keys: [{ w: ['Avrumi'], tip: 'Find the word planted. Who did it?' }, { w: ['fence'], tip: 'Where did he plant it?' }],
         traps: [{ w: ['Yitzy'], tip: 'Yitzy dug the hole. Who planted the tree?' }],
         min: 4, max: 14, model: 'Avrumi planted the tree next to the fence.',
         say: 'Write who planted the tree, and where.', how: ['Find the sentence with planted.', 'Use the person and the place from that sentence.'] }],
     done: 'Who, what, where, when: find the *exact words*.' });
+
+  var H1 = 'Find the words could not find. What could he not find?', H2 = 'Find the word found. Who did the finding?', H3 = 'Skip the places he only looked. Where was it found?';
+  var MINE = { 'Siddur story, on your own. What did Moshe lose?': H1, 'What did Moshe lose?': H1,
+    'Siddur story, on your own. Who found it?': H2, 'Who found it?': H2, 'Siddur story, on your own. Where was it?': H3, 'Where was it?': H3 };
+  HOW('READ.COMP.L04.01', MINE);
+  /* Known: packs/HowToDo3.html (TL_DEEP_READ4B) rewrites the long-form keys each time the questions are built, so its boxes still win there (reported in the pull request). */
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
