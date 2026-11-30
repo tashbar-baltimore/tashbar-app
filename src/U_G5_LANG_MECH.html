@@ -1,0 +1,130 @@
+<script>
+/* U_G5_LANG_MECH.html: Grade 5 mechanics, LANG.MECH.L06 (Round 2): capitals in titles and commas in letters; suffix spelling; commas in a series.
+   Built by claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY. Plan: docs/lesson-redesign/plans/G5-LANG.MECH.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Check-question steps are keyed by their fixed text; packs (HowToDo) load after this file, so KEEP makes each entry a property whose
+   setter keeps these steps (as in U_G3_READ_FLU.html). Cast (C45, the Glen Avenue Crew). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+
+  L('LANG.MECH.L06.01', {
+    style: 'story',
+    band: 'E45',
+    pic: '✉️',
+    today: 'Capitals in titles, commas in letters',
+    why: 'Capitals and commas help the reader understand you.',
+    hook: { kind: 'notice', pic: '✉️', m: { type: 'photo', id: 'core-c45-b1-ch2-list', file: 'core-c45-b1-ch2-list.webp', w: 1100, h: 825, alt: 'Boys lean over a notebook at their desks during reading time', cap: 'Avrumi starts a letter' },
+      t: 'Avrumi writes to his cousin Mendy about a great book.',
+      q: 'What small marks help Mendy read it right?',
+      pay: '*Capitals* and *commas* help the reader.' },
+    learn: [
+      { t: 'In a *title*, first and big words get capitals.',
+        m: { type: 'organizer', shape: 'web', center: 'Title capitals', cards: ['the first word', 'names and big words', 'small words stay small: a, the, of', 'the first word, even if small'] },
+        act: { type: 'tiles', q: 'Build the name of Avrumi’s book.', w: ['The', 'Lost', 'Kippah'], extra: ['the', 'lost'],
+          say: 'Build the book title with the right capitals.', how: ['The first word gets a capital.', 'Big words get capitals too.'] } },
+      { t: 'Talking to someone? A *comma* sets off his name.',
+        m: { type: 'organizer', shape: 'web', center: 'Commas in a letter', cards: ['talking to someone: Mendy, come see!', 'city and state: Chicago, Illinois', 'greeting: Dear Mendy,', 'closing: Your cousin,'] } }],
+    play: [
+      { type: 'edit', q: 'Avrumi’s letter. Mendy lives in Chicago. Five marks are missing.', t: 'We moved to Chicago Illinois. Mendy read the lost kippah next.',
+        fix: [{ at: 'Chicago', to: 'Chicago,', o: ['Chicago.'], why: 'A comma goes between the city and the state.' }, { at: 'Mendy', to: 'Mendy,', o: ['Mendy.'], why: 'He talks to Mendy, so a comma follows the name.' },
+          { at: 'the', to: 'The', o: ['THE'], why: 'The first word of a title gets a capital.' }, { at: 'lost', to: 'Lost', o: ['LOST'], why: 'Big words in a title get capitals.' }, { at: 'kippah', to: 'Kippah', o: ['KIPPAH'], why: 'Big words in a title get capitals.' }],
+        say: 'Find the five missing marks. Fix each one.',
+        how: ['Look for a city and its state.', 'Look for a name he talks to.', 'Look for the book title.'],
+        why: { q: 'Why does Chicago need a comma here?', o: ['A comma goes between a city and its state', 'Chicago is a name he talks to', 'It ends the sentence'], a: 'A comma goes between a city and its state' } },
+      { type: 'dictation', q: 'Mendy answers on the phone. He talks to Avrumi about his new city.', hear: 'Avrumi, my family lives in Chicago, Illinois.', w: ['Avrumi,', 'my', 'family', 'lives', 'in', 'Chicago,', 'Illinois.'], extra: ['Avrumi', 'Chicago'],
+        say: 'Listen to Mendy. Build his words with the right marks.',
+        how: ['Who is Mendy talking to?', 'Where do the city and state meet?'],
+        why: { q: 'Why is there a comma after Avrumi?', o: ['Mendy is talking to Avrumi', 'Avrumi is a city', 'It is a list'], a: 'Mendy is talking to Avrumi' } },
+      { type: 'label', q: 'Avrumi’s letter is ready. Name each part.', pic: 'letter', words: { greeting: 'Dear Mendy,', body: 'Have you read The Lost Kippah?', closing: 'Your cousin,', name: 'Avrumi' },
+        spots: [{ at: 'greeting', tell: 'Dear and a name, then a comma.' }, { at: 'body', tell: 'The book title has capitals.' }, { at: 'closing', tell: 'The closing ends with a comma too.' }, { at: 'name' }], extra: ['date'],
+        say: 'Put each label on its part of the letter.',
+        how: ['The greeting says hello.', 'The closing says goodbye.', 'His name comes last.'] }],
+    done: 'Capitals for *titles*. Commas after a name you talk to, and between city and state.' });
+
+  L('LANG.MECH.L06.02', {
+    style: 'levels',
+    band: 'E45',
+    pic: '🐝',
+    today: 'Spell words when you add an ending',
+    why: 'Adding an ending can change a word’s spelling.',
+    hook: { kind: 'riddle', pic: '🐝', m: { type: 'photo', id: 'core-c45-p-spell', file: 'core-c45-p-spell.webp', w: 1100, h: 620, alt: 'A school spelling bee on a stage', cap: 'The school spelling bee' },
+      t: 'At the spelling bee, Dovid hears the word hoping.',
+      q: 'Does hoping keep the e from hope?',
+      pay: 'No. *Drop the e* before -ing: hope, hoping.' },
+    learn: [
+      { t: 'Silent e at the end? *Drop the e* before -ing.',
+        m: { type: 'organizer', shape: 'web', center: 'Adding an ending', cards: ['silent e: drop it (hope, hoping)', 'short vowel, one last letter: double it (plan, planned)', 'letter before y: change y to i (happy, happiest)'] },
+        act: { type: 'parts', parts: ['hop', 'ing'], extra: ['hope', 'e'], mean: 'hope + ing', roles: ['part', 'part'],
+          say: 'Build hoping from its parts.', how: ['Hope ends in a silent e.', 'Drop the e, then add -ing.'] } },
+      { t: 'Hope or hop? The *double* letter tells.',
+        act: { type: 'organizer', shape: 'compare', cols: ['Drop the e', 'Double the letter'], rows: ['Word', 'With -ing'], cards: ['hope', 'hoping', 'hop', 'hopping'], extra: ['hopeing'],
+          say: 'Put each word in its box on the chart.', how: ['Hop has a short o and one p.', 'Hope ends in a silent e.', 'One card is spelled wrong.'] } }],
+    play: [
+      { type: 'dictation', q: 'Round 2 of the bee. The judge reads a sentence. Each word must be spelled right.', hear: 'The baby was smiling and clapping.', w: ['The', 'baby', 'was', 'smiling', 'and', 'clapping.'], extra: ['smileing', 'claping.'],
+        say: 'Listen. Build the sentence with the right spellings.',
+        how: ['Smile ends in a silent e.', 'Clap has a short vowel and one p.'],
+        why: { q: 'Why does clapping have two p’s?', o: ['Clap has a short vowel and one p', 'Clap ends in a silent e', 'Clap ends in y'], a: 'Clap has a short vowel and one p' } },
+      { type: 'sort', q: 'Round 3: the hard words. Which rule made each spelling?', bins: ['Drop the e', 'Double the letter', 'Change y to i'],
+        cards: [['making', 0], ['riding', 0], ['running', 1], ['hopped', 1], ['cried', 2], ['happiest', 2]],
+        say: 'Sort each word by the rule that made it.',
+        how: ['Say the base word: make, run, cry.', 'Which rule changed it?'],
+        why: { q: 'Why does cry become cried?', o: ['A letter that is not a vowel comes before the y', 'Cry ends in a silent e', 'Cry has a short vowel'], a: 'A letter that is not a vowel comes before the y' } },
+      { type: 'edit', q: 'Dovid’s practice list for the final round. Three words are spelled wrong.', t: 'Shmuel was hopeing to win. He planed every word. It was the funnyest day.',
+        fix: [{ at: 'hopeing', to: 'hoping', o: ['hopping'], why: 'Hope ends in a silent e. Drop it before -ing.' }, { at: 'planed', to: 'planned', o: ['plannd'], why: 'Plan has a short a. Double the n.' }, { at: 'funnyest', to: 'funniest', o: ['funnyst'], why: 'A letter comes before the y. Change y to i.' }],
+        say: 'Find the three misspelled words. Fix each one.',
+        how: ['Say each base word.', 'Check the rule for each ending.'] }],
+    done: '*Drop the e*. *Double* after a short vowel. Change *y to i*.' });
+
+  L('LANG.MECH.L06.03', {
+    style: 'immersive',
+    band: 'E45',
+    pic: '🕯️',
+    today: 'Use commas in a list of three or more',
+    why: 'Commas keep the things in a list apart.',
+    hook: { kind: 'fact', pic: '🕯️', m: { type: 'photo', id: 'core-c45-b5-ch4', file: 'core-c45-b5-ch4.webp', w: 1100, h: 825, alt: 'The Shabbos meal and zemiros in the lighthouse', cap: 'Shabbos in the lighthouse' },
+      t: 'The lighthouse table had challah, fish, soup, and kugel.',
+      q: 'What do the commas do in this list?',
+      pay: 'They split a *series*: three or more things in a row.' },
+    learn: [
+      { t: 'A *series* is three or more things in a row.',
+        m: { type: 'photo', id: 'challah-on-shabbos-tray', file: 'challah-on-shabbos-tray.webp', w: 930, h: 720, alt: 'A big braided challah with sesame seeds on a silver challah tray', cap: 'wine, challah, and salt' },
+        act: { type: 'tiles', q: 'Build the list for the Shabbos table.', w: ['wine,', 'challah,', 'and', 'salt.'], extra: ['wine', 'challah'],
+          say: 'Build the list with a comma after each thing.', how: ['Put a comma after each thing.', 'The last thing comes after and.'] } },
+      { t: 'Two things? *No* comma. Three or more? Commas.',
+        act: { type: 'sort', bins: ['Needs commas', 'No commas'],
+          cards: [['We ate soup fish and kugel.', 0], ['We sang zemiros told stories and laughed.', 0], ['Cups plates and forks were set.', 0], ['Eli and Shmuel cleared the table.', 1], ['Abba and Zeidy sang.', 1], ['We had challah and salt.', 1]],
+          say: 'Sort each sentence by whether it needs commas.', how: ['Count the things or actions joined by and.', 'Two: no commas. Three or more: commas.'] } }],
+    play: [
+      { type: 'write', q: 'Reb Shimon asks the boys about their own Shabbos. Name three things you do.', start: 'On Shabbos, I',
+        keys: [{ w: ['eat', 'sing', 'daven', 'learn', 'play', 'read', 'rest', 'sleep', 'walk', 'visit', 'go', 'hear', 'listen', 'say', 'make', 'wear', 'help', 'drink', 'nap', 'talk', 'shul', 'zemiros', 'kiddush', 'parsha', 'cholent', 'challah', 'kugel', 'family', 'friends', 'Abba', 'Zeidy', 'Bubby', 'Ima'], neg: false, tip: 'Name things you do on Shabbos, like daven or sing.' }],
+        min: 6, max: 20, caps: true, model: 'On Shabbos, I daven, eat with my family, and learn with Abba.',
+        say: 'Finish the sentence with three things, with commas.',
+        how: ['Pick three things you do.', 'Put a comma after each of the first two.', 'Put and before the last one.'] },
+      { type: 'edit', q: 'Tzvi Hirsch’s note about Friday night. Two commas are missing.', t: 'Reb Shimon climbed up lit the lamp and watched.',
+        fix: [{ at: 'up', to: 'up,', o: ['up.'], why: 'Three actions in a row need commas.' }, { at: 'lamp', to: 'lamp,', o: ['lamp.'], why: 'A comma goes before and in a series.' }],
+        say: 'Find where the commas go. Add them.',
+        how: ['Count what Reb Shimon did.', 'Put a comma after each action but the last.'],
+        why: { q: 'Why does this sentence need commas?', o: ['There are three actions in a row', 'There are only two actions', 'It is a question'], a: 'There are three actions in a row' } },
+      { type: 'dictation', q: 'From the window, the boys watched the bay.', hear: 'We saw big waves, a green light, and a small boat.', w: ['We', 'saw', 'big waves,', 'a green light,', 'and', 'a small boat.'], extra: ['big waves', 'a green light'],
+        say: 'Listen. Build the sentence with commas in the series.',
+        how: ['Listen for the three things they saw.', 'A comma goes after each but the last.'],
+        why: { q: 'Why is there a comma after big waves?', o: ['It is one thing in a series of three', 'Big waves is a name', 'It ends the sentence'], a: 'It is one thing in a series of three' } }],
+    done: 'Three or more in a row? A *comma* after each, and before and.' });
+
+  KEEP('LANG.MECH.L06.01', { unit: 'U_G5_LANG_MECH', s: 'Titles: the first word and big words get capitals.\nTalking to someone? A comma after his name.\nCity and state: a comma between them.', q: {
+    'Which story title is written the right way?': 'Look at the first word.\nLook at the big words.\nWhich title gives them capitals?',
+    'Which sentence speaking to Yosef has the comma in the right place?': 'Who is being talked to?\nThe comma sets off that name.\nWhere is the name?',
+    'Which address is written the right way? Chicago, Illinois, or Chicago Illinois?': 'Find the city and the state.\nWhat goes between them?' } });
+  KEEP('LANG.MECH.L06.02', { unit: 'U_G5_LANG_MECH', s: 'Say the base word.\nSilent e: drop it. Short vowel: double. Letter before y: change y to i.', q: {
+    'Add ing to write. Writing, or writeing?': 'Does write end in a silent e?\nWhat happens to a silent e before -ing?',
+    'Add ed to stop. Stopped, or stoped?': 'Is the vowel in stop short?\nHow many letters end it?\nWhat does that rule say?',
+    'Add est to easy. Easiest, or easyest?': 'Look at the letter before the y.\nWhat happens to y then?' } });
+  KEEP('LANG.MECH.L06.03', { unit: 'U_G5_LANG_MECH', s: 'Count the things in the list.\nTwo: no commas. Three or more: a comma after each but the last.', q: {
+    '"Moshe set out plates___ cups, and forks." What fills the gap?': 'Count the things Moshe set out.\nWhat goes after each one in a series?',
+    '"Eli and Shmuel swept the floor." Why are there no commas?': 'Count the people.\nHow many need commas?',
+    '"We sang zemiros, ate cholent, and told stories." What is each item in this series?': 'Read one item: sang zemiros.\nIs it one word, or a group of words?' } });
+})(window.ONE_BITE, window.TL_DO);
+</script>
