@@ -117,8 +117,8 @@ function editForm(){ const E2=Y.edit, c=Y.d.classes.find(x=>x.id===E2.id)||{sids
   if(E2.kind==='bkt'){ const BK=Y.bk; if(!BK) return '<p>Loading…</p>';
     const q=(E2.bq||'').toLowerCase(), boys=BK.boys.filter(b=>!q||b.name.toLowerCase().includes(q)).slice(0,200);
     const sum=id=>{ const b=BK.buckets[id]; return b?`${b.core.length} core${b.addons.length?' · '+b.addons.length+' add-on'+(b.addons.length===1?'':'s'):''}`:'no bucket'; };
-    const lineList=(arr,part)=>arr.length?arr.map((x,i)=>`<div class="fix"><span>${x.t==='subj'?'🎯 ':x.t==='sheet'?'📝 ':'📘 '}${esc(x.t==='subj'||x.t==='sheet'?x.name:(Y.catMap[x.id]||x.name||x.id))}</span><button class="q" data-yc="bdel" data-part="${part}" data-i="${i}">Remove</button></div>`).join(''):`<p class="soft" style="color:var(--soft)">${part==='core'?'Nothing yet. Add 3 to 6 things he must do.':'No add-ons yet (optional).'}</p>`;
-    const adder=part=>`<div class="ycdays">${BK.subjects.map(x=>`<button class="q" data-yc="badd" data-part="${part}" data-k="${esc(x.k)}">+ ${esc(x.name)}</button>`).join('')}</div>`;
+    const lineList=(arr,part)=>arr.length?arr.map((x,i)=>`<div class="fix"><span>${x.t==='subj'?'🎯 ':x.t==='sheet'?'📝 ':x.t==='game'?'🏃 ':'📘 '}${esc(x.t==='subj'||x.t==='sheet'||x.t==='game'?x.name:(Y.catMap[x.id]||x.name||x.id))}</span><button class="q" data-yc="bdel" data-part="${part}" data-i="${i}">Remove</button></div>`).join(''):`<p class="soft" style="color:var(--soft)">${part==='core'?'Nothing yet. Add 3 to 6 things he must do.':'No add-ons yet (optional).'}</p>`;
+    const adder=part=>`<div class="ycdays">${BK.subjects.map(x=>`<button class="q" data-yc="badd" data-part="${part}" data-k="${esc(x.k)}">+ ${esc(x.name)}</button>`).join('')}<button class="q" data-yc="bdash" data-part="${part}" title="The Kriah running game (grade 2 and up). Done when he finishes a run that day.">+ 🏃 Midbar Dash</button></div>`;
     const ls=(E2.lq||'').toLowerCase(), found=ls.length>1?(Y.cat||[]).filter(x=>x[1].toLowerCase().includes(ls)||x[0].toLowerCase().startsWith(ls)).slice(0,40):[];
     return `<p class="soft" style="color:var(--soft)">1. Pick the boys (one boy, or a whole level group). 2. Build the list. 3. Save: every boy you picked gets this same list. Picking one boy shows his list now.</p>
     <div class="sec"><h3>1. Boys (${E2.sids.length} picked)</h3>${groupChips(BK)}<div class="sxf"><label>Find a boy<input id="yc-bq" value="${esc(E2.bq||'')}" placeholder="Type a name"></label></div>
@@ -247,6 +247,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   if(a==='seeone'&&E2){ const w=E2.w, sid=b.dataset.sid, nm=(w.boys.find(x=>x.sid===sid)||{}).name||sid; Y.back=E2; Y.edit={kind:'one',title:'📝 '+w.sheet.title,name:nm,a:null}; render();
     return run('ycSheetAnswer',S.token,w.sheet.id,sid).then(a2=>{ if(!Y.edit||Y.edit.kind!=='one') return; Y.edit.a=a2; render(); showWork(a2); }).catch(e2=>{ Y.err=msg(e2); render(); }); }
   if(a==='backwork'&&Y.back){ Y.edit=Y.back; Y.back=null; return render(); }
+  if(a==='bdash'&&E2){ const L=E2[b.dataset.part]; if(!L.some(x=>x.t==='game')) L.push({t:'game',id:'DASH',name:'Midbar Dash (Kriah run)'}); toast('Added.'); return render(); }   /* HoS 2026-11-30: Midbar Dash as part of his day */
   if(a==='bsheet'&&E2){ const w=Y.sheets.find(x=>x.id===id); if(w) E2[b.dataset.part].push({t:'sheet',id:w.id,name:w.title}); toast('Added.'); return render(); }
   if(a==='bkt'){ Y.edit={kind:'bkt',title:'📚 Independent Study buckets',sids:[],core:[],addons:[],bq:'',lq:''}; render();
     if(!Y.groups) run('sgGroups',S.token).then(g=>{ Y.groups=g||[]; if(Y.edit&&Y.edit.kind==='bkt') render(); }).catch(()=>{ Y.groups=[]; });

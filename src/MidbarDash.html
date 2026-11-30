@@ -65,7 +65,8 @@ function close(quiet){ var ov=document.getElementById(OV); clearTimeout(S.coverT
   if(S.music){ S.music=false; try{ window.TashbarMusic.resume(); }catch(e){} }
   if(had){ flush(); try{ window.dispatchEvent(new Event('tl-dash-closed')); }catch(e){} if(!quiet) try{ var t=document.querySelector('[data-dash="open"]'); if(t) t.focus(); }catch(e){} } }
 /* class time, sign-out or a teacher closing the games door: shut it at once */
-function watch(){ if(!S.open) return; var s=st(); var shut=!s||document.body.classList.contains('yc-lock')||(window.TMC&&TMC.closed&&TMC.closed.indexOf('games')>=0); if(shut) close(true); }
+function watch(){ if(!S.open) return; var s=st(); var ok2=false; try{ ok2=typeof window.tlDashAssigned==='function'&&window.tlDashAssigned(); }catch(e){}
+  var shut=!s||(!ok2&&(document.body.classList.contains('yc-lock')||(window.TMC&&TMC.closed&&TMC.closed.indexOf('games')>=0))); if(shut) close(true); }
 function flush(){ clearTimeout(S.saveT); clearTimeout(S.evT); S.saveT=S.evT=null; try{ if(S.dirty&&typeof saveStudent==='function'&&st()) saveStudent(st()); }catch(e){} S.dirty=false; }
 function later(which,ms){ S.dirty=true; clearTimeout(S[which]); S[which]=setTimeout(function(){ S[which]=null; flush(); },ms); }
 function send(m){ try{ if(S.frame&&S.frame.contentWindow) S.frame.contentWindow.postMessage(Object.assign({dash:1},m),'*',m.buf?[m.buf]:undefined); }catch(e){} }
@@ -78,7 +79,8 @@ window.addEventListener('message',function(e){ try{
   if(d.t==='ready'){ S.ready=true; clearTimeout(S.coverT); showCover(null); try{ S.frame.focus(); }catch(x){} return; }
   if(d.t==='fail'){ showCover(true); return; }
   if(d.t==='close'){ close(); return; }
-  if(d.t==='save'){ var p=d.p; if(!p||typeof p!=='object'||Array.isArray(p)) return; var j=''; try{ j=JSON.stringify(p); }catch(x){ return; } if(j.length>4000) return; s.dash=JSON.parse(j); later('saveT',4000); return; }
+  if(d.t==='done'){ if(s.dash&&typeof s.dash==='object'){ s.dash.ld=Date.now(); later('saveT',800); } return; }   /* a finished run: his list (if his rebbe put Midbar Dash on it) ticks it off */
+  if(d.t==='save'){ var p=d.p; if(!p||typeof p!=='object'||Array.isArray(p)) return; var j=''; try{ j=JSON.stringify(p); }catch(x){ return; } if(j.length>4000) return; var ld=s.dash&&s.dash.ld; s.dash=JSON.parse(j); if(ld) s.dash.ld=ld; later('saveT',4000); return; }
   if(d.t==='ev'){ var skill=String(d.skill||''); if(!/^KRI\.DASH\.W[1-6]\.[a-z0-9.]{1,28}$/.test(skill)) return; if(typeof SRV==='undefined'||!SRV||!Array.isArray(SRV.pendingEv)) return;
     var item=String(d.item||'').replace(/<[^>]*>/g,'').slice(0,80), good=d.ok===true;
     SRV.pendingEv.push({at:Date.now(),student:s.id,skill:skill,phase:'dash',item:item,first:good&&d.first===true,tries:good?(d.first?1:2):1,hints:0,ms:0,ok:good});

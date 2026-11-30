@@ -264,6 +264,7 @@ function ycCleanItems_(list, max) {
     if (x.t === 'subj' && YC.SUBJ.some(function (y) { return y[0] === x.k; })) return { t: 'subj', k: x.k, name: ycSubjName_(x.k) + ' at his level' };
     var id = String(x.id || ''); if (x.t === 'lesson' && (names[id] || built[id])) return { t: 'lesson', id: id, name: names[id] || id };
     if (x.t === 'sheet') { var sh = ycSheetRow_(id); if (sh && sh.j.ready) return { t: 'sheet', id: sh.key, name: sh.j.title }; }
+    if (x.t === 'game' && id === 'DASH') return { t: 'game', id: 'DASH', name: 'Midbar Dash (Kriah run)' };   /* HoS 2026-11-30: a rebbe may assign Midbar Dash as part of the day */
     return null;
   }).filter(Boolean).slice(0, max);
 }
@@ -283,6 +284,10 @@ function ycMasteredToday_(sid, day) {
   try { moneyRowsFor_(sid).forEach(function (r) { if (String(r.key || '').indexOf(pre) === 0 && ycDayOf_(r.at) === day) out.push(String(r.key).slice(pre.length)); }); } catch (e) {}
   return out;
 }
+/* Midbar Dash on his list: null for K-1 (no game), else { done: he finished a run today } (st.dash.ld, set when a run ends) */
+function ycDashToday_(sid, day) { var st = {}, g = ''; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {}
+  try { msRows_('roster').forEach(function (r) { if (String(r[0]) === sid) g = String(r[8] || ''); }); } catch (e) {} var n = Number((/\d+/.exec(g) || [''])[0]); if (!(n >= 2)) return null;
+  var ld = st.dash && Number(st.dash.ld) || 0; return { done: !!(ld && ycDayOf_(new Date(ld).toISOString()) === day) }; }
 function ycMasteredEver_(sid) { var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {} try { return sgMastered_(st) || {}; } catch (e) { return {}; } }
 /* his bucket today, resolved: which lesson each line opens, what is done; null = no bucket / nothing he can do */
 function ycBucketNow_(sid, st, now) {
@@ -298,6 +303,7 @@ function ycBucketNow_(sid, st, now) {
     }
     if (x.t === 'sheet') { var sh = ycSheetRow_(x.id, st.rows); if (!sh || !sh.j.ready) return null; var an = ycAnsRow_(sh.key, sid, st.rows);
       o.skill = 'SHEET.' + sh.key; o.k = 'SHEET'; o.name = sh.j.title; o.done = !!(an && an.j.status === 'handed'); return o; }
+    if (x.t === 'game') { var gd = ycDashToday_(sid, st.date); if (!gd) return null; o.skill = 'GAME.DASH'; o.k = 'GAME'; o.name = x.name || 'Midbar Dash (Kriah run)'; o.done = gd.done; return o; }   /* K-1: left out (the game is grade 2 and up) */
     o.skill = x.id; ever = ever || ycMasteredEver_(sid);
     if (today.indexOf(x.id) >= 0 || ever[x.id]) o.done = true;
     return o;
