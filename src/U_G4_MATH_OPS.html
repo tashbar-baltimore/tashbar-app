@@ -25,10 +25,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       o: ['Give it to the oldest boy', 'Trade it for ten $10s'],
       pay: 'Ten $10s plus five more: now *15 tens* to share.' },
     learn: [
+      { t: 'A *flat* is $100. A *rod* is $10. A cube is $1.',
+        act: { type: 'scene3d', model: 'blocks', n: 157, start: { h: 0, t: 0, o: 0 }, brk: true,
+          say: 'Build Zaidy\'s $157 with blocks.',
+          how: ['One flat for the $100.', 'A rod for each $10, a cube for each $1.', 'Try Break a hundred: one flat becomes ten rods.'] } },
       { t: 'Share the *biggest* bills first. Trade what you cannot share.',
         act: { type: 'organizer', shape: 'chain', join: 'then', q: '$157 for 6 grandsons',
           slots: ['Hundreds each', 'Tens after the trade', 'Tens each', 'Ones after the trade', 'Ones each, and left over'],
-          cards: ['0', '15', '2', '37', '6 R1'], show: [0], extra: ['1', '3'],
+          cards: ['0', '15', '2', '37', '6 each, 1 left'], show: [0], extra: ['1', '3'],
           say: 'Fill in Zaidy\'s sharing, bill by bill.',
           how: ['One $100 cannot go to 6 boys.', 'How many 6s fit in 15?', 'Trade the $10s left for $1s. Add the seven $1s.'] } },
       { t: 'Same sharing, written short: *long division*. *R* means *remainder*: what is left. 157 ÷ 6 = 26 R1.',
@@ -44,13 +48,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why write the 0?', o: ['It holds the tens place: 208, not 28', 'A 0 means a mistake', 'It makes the answer smaller'], a: 'It holds the tens place: 208, not 28' } },
       { type: 'storymap', q: '1187 ÷ 8',
         slots: ['Hundreds: each gets', 'Hundreds left', 'Tens: each gets', 'Ones after the trade', 'The whole answer'],
-        cards: ['1', '3', '4', '67', '148 R3'], extra: ['2', '148 R11'],
+        cards: ['1', '3', '4', '67', '148 R3'], extra: ['2', '18 R3'],
         say: 'Fill in each round of 1187 ÷ 8, then the whole answer.',
         how: ['1 thousand is 10 hundreds: start with 11 hundreds ÷ 8.', 'Trade the hundreds left for tens. Bring down the 8.', 'The remainder must be smaller than 8.'],
         why: { q: 'How do you know 148 R3 is right?', o: ['8 × 148 + 3 = 1187', '1187 − 148 = 3', '148 + 3 + 8 = 1187'], a: '8 × 148 + 3 = 1187' } },
       { type: 'write', q: 'The yeshiva party has 350 dreidels for 8 classes.', find: 'How many does each class get? How many are left?', what: 'answer',
         keys: [{ w: ['43', 'forty-three'], tip: 'Share 35 tens by 8 first, then the ones.' }, { w: ['6', 'six', 'r6'], tip: 'Tell how many dreidels are left over.' }],
-        traps: [{ w: ['43 are left', '43 left', '43 dreidels are left'], tip: '43 is what each class gets. How many are left?' }],
+        traps: [{ w: ['43 are left', '43 left', '43 dreidels are left'], tip: '43 is what each class gets. How many are left?' }, { w: ['6 each', 'gets 6', 'get 6'], tip: '6 is what is left. How many does each class get?' }],
         min: 4, max: 20, model: 'Each class gets 43 dreidels, and 6 are left.',
         say: 'Tell how many dreidels each class gets, and the extras.',
         how: ['Share 35 tens by 8 first.', 'Trade the tens left for ones. Then share the ones.'] }
@@ -73,7 +77,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'graph', kind: 'bar', title: 'Matzos rolled', q: 'Refael rolled 2 matzos. Gedalya rolled 4 times as many. Yosef rolled 2 times as many.', cats: ['Refael', 'Gedalya', 'Yosef'], data: [2, 8, 4], scale: 2, max: 8, source: 'none', show: [0], label: 'matzos',
           say: 'Build the bars for Gedalya and Yosef.',
           how: ['One step is Refael\'s 2 matzos.', 'Gedalya has 4 copies of Refael\'s bar.', 'Yosef has 2 copies.'] } },
-      { t: 'An *equation* says it with numbers. Here we write the *big* amount first.',
+      { t: 'An *equation* says it with numbers. Gedalya\'s 8 is 4 times Refael\'s 2. Here we write the *big* amount first.',
         m: { type: 'tiles', w: ['8', '=', '4', '×', '2'], hi: [0] } },
       { t: 'Given the *big* amount? *Divide* it into equal copies.',
         act: { type: 'barmodel', story: 'Mendy rolled 24 matzos. That is 3 times as many as Ari. How many did Ari roll?',
@@ -117,6 +121,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       o: ['Nothing, 5 cars is right', '2 boys have no ride', 'Each car needs 2 boys'],
       pay: '*2 boys* would stay home! We need *6* cars.' },
     learn: [
+      { t: 'Each row is a car with *5* seats.',
+        act: { type: 'area', shape: ['xxxxx', 'xxxxx', 'xx...'], unit: 'seats', ask: 'none',
+          say: 'Cover a seat for each of 12 boys, row by row.',
+          how: ['Fill one car before the next.', 'Look at the last car. Do those boys need it?'] } },
       { t: '27 ÷ 5 = 5 R2. *Everyone* needs a ride? Add *one more* car.',
         act: { type: 'write', q: '33 ÷ 5', what: 'answer',
           keys: [{ w: ['7', 'seven'], tip: '33 ÷ 5 = 6 R3. Do the 3 boys left need a car?' }, { w: ['car', 'cars'], tip: 'Say how many cars.' }],
@@ -126,31 +134,41 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Divide 33 by 5.', 'Do the boys left over need a ride too?'] } },
       { t: 'Read what the question asks about the *leftover*.',
         act: { type: 'sort', bins: ['Add one more', 'Drop it', 'Use the leftover'],
-          cards: [['43 boys, vans of 8: vans needed', 0], ['43 drinks, packs of 8: packs filled completely', 1], ['43 drinks, packs of 8: drinks left over', 2], ['50 boys, tables of 6: tables needed', 0], ['50 seforim, shelves of 6: seforim left over', 2]],
+          cards: [['43 boys, vans of 8: how many vans so nobody stays home?', 0], ['43 drinks, packs of 8: how many packs are filled completely?', 1], ['43 drinks, packs of 8: how many drinks have no pack?', 2], ['50 boys, tables of 6: how many tables so every boy sits?', 0], ['50 seforim, shelves of 6: how many seforim are not on a full shelf?', 2]],
           say: 'Sort each question by what the leftover means.',
           how: ['Everyone needs a place? One more.', 'Only full ones count? Drop it.', 'It asks what is left? Use it.'] } },
       { t: '*Two steps*: how many in all, then how many gone.',
         m: { type: 'table', head: ['Rebbi\'s drinks', ''], rows: [['In all: 6 packs × 12', '72'], ['Given out', '58'], ['Left: 72 − 58', '14']], hi: [[2, 1]] } }
     ],
     play: [
+      { type: 'organizer', shape: 'chain', join: 'then', q: 'Pinchas buys 5 packs of 12 pencils for the trip. He gives 19 to Baruch.',
+        slots: ['Step 1: pencils in all', 'Step 2: pencils left'], cards: ['60', '41'], extra: ['31', '79'],
+        say: 'Fill in both steps of Pinchas\'s plan.',
+        how: ['Step 1: 5 packs of 12.', 'Step 2: take away the 19 he gave.'] },
       { type: 'cloze', q: '68 water bottles, 7 in each box. 9 boxes are full.', t: '___ bottles are left over.', o: ['5', '9', '10'], a: '5',
         say: 'Tap how many bottles are left over.',
         how: ['How many bottles are in the 9 full boxes?', 'Count up from there to 68.'],
-        why: { q: 'Why 5?', o: ['68 − 63 = 5 are not in a box', '5 boxes are full', 'One more box makes 10'], a: '68 − 63 = 5 are not in a box' } },
+        why: { q: 'Why 5?', o: ['68 − 63 = 5 bottles have no box', '5 boxes are full', 'One more box makes 10'], a: '68 − 63 = 5 bottles have no box' } },
       { type: 'storymap', q: 'Rebbi has 128 seforim. Each shelf holds 10.',
         slots: ['Shelves filled completely', 'Seforim left over'], cards: ['12', '8'], extra: ['13', '2'],
         say: 'Fill in the shelves and the seforim left over.',
         how: ['Divide 128 by 10.', 'A shelf with only some seforim is not full.'],
-        why: { q: 'Why not 13 shelves?', o: ['The last 8 seforim do not fill a shelf', 'Always drop what is left', '13 is an odd number'], a: 'The last 8 seforim do not fill a shelf' } },
-      { type: 'organizer', shape: 'chain', join: 'then', q: 'Pinchas buys 5 packs of 12 pencils for the trip. He gives 19 to Baruch.',
-        slots: ['Step 1: pencils in all', 'Step 2: pencils left'], cards: ['60', '41'], extra: ['31', '79'],
-        say: 'Fill in both steps of Pinchas\'s plan.',
-        how: ['Step 1: 5 packs of 12.', 'Step 2: take away the 19 he gave.'] }
+        why: { q: 'Why not 13 shelves?', o: ['The last 8 seforim do not fill a shelf', 'Always drop what is left', '13 is an odd number'], a: 'The last 8 seforim do not fill a shelf' } }
     ],
     done: 'Divide, then decide: *one more*, *drop it*, or *use* the leftover.'
   });
 
   /* "How to do it" for the Show me questions: the box each check question falls back to, in this unit's words (the old boxes taught other steps). */
+  /* The shared pack (packs/HowToDo.html) also gives these lessons a per-question box (TL_DO[id].f), which the player shows before .s.
+     .02: its old box took away groups and printed the remainder; this one walks the lesson's place-by-place sharing and never gives a number
+     of the answer. .05: its old box spoke of the "whole number part" (not taught here): removed, so the .s below shows. .04: its per-question box
+     names the operation only (no answer) and stays. */
+  function LD_STEPS(it) { var m = /^(\d+) ÷ (\d+) = \?/.exec(String((it && it.q) || '')); if (!m) return '';
+    var n = m[1], d = +m[2], P = ['ones', 'tens', 'hundreds', 'thousands'], top = P[n.length - 1], next = P[n.length - 2];
+    var first = +n.charAt(0) < d ? n.charAt(0) + ' ' + top + ' cannot go to ' + d + ' groups. Trade them: ' + n.slice(0, 2) + ' ' + next + '.' : 'Start with ' + n.charAt(0) + ' ' + top + ' ÷ ' + d + '.';
+    return ['Share ' + n + ' into ' + d + ' equal groups, one place at a time.', first, 'Trade what is left down to the next place. Bring down the next digit.', 'Not enough to share? Write 0 on top.', 'Type it like 23 R4. Nothing left? Type just the number.'].join('\n'); }
+  (D['MATH.OPS.L05.02'] = D['MATH.OPS.L05.02'] || {}).f = LD_STEPS;
+  if (D['MATH.OPS.L05.05']) delete D['MATH.OPS.L05.05'].f;
   SKILL('MATH.OPS.L05.02', 'Share the biggest place first. 1 thousand is 10 hundreds. Then tens, then ones.\nWhat is left trades down to the next place. Bring down the next digit.\nNot enough to share? Write 0 on top. The remainder is smaller than the number you divide by.\nType it like 23 R4. Nothing left? Type just the number.');
   SKILL('MATH.OPS.L05.04', 'Times as many: multiply the small amount.\nKnow the big amount? Divide to find the small one, or how many times.\nHow many MORE? Find both amounts, then subtract.');
   SKILL('MATH.OPS.L05.05', 'Divide first. Then ask what the leftover means.\nEveryone needs a place? Add one more. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away.');
