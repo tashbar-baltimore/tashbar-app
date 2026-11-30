@@ -48,7 +48,7 @@
 | G3-READ.COMP | 3 | READ.COMP.L04 | 1 | 0 | IN REVIEW | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 01:11 | open: #814 (L04.01) |
 | G3-READ.FLU | 3 | READ.FLU.L04 | 2 | 0 | OPEN | https://claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc | 2026-11-29 22:06 | STALE (quiet since 22:06): carry on from claude/work-G3-READ.FLU-1 (2 lessons built, review round 1 fixes done; next: review round 2, look as a boy, pull request) |
 | G3-READ.LIT | 3 | READ.LIT.L04 | 1 | 0 | BUILDING | https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw | 2026-11-29 22:53 | branch claude/work-G3-READ.LIT-1 (review fixes) |
-| G3-READ.VOC | 3 | READ.VOC.L04 | 4 | 0 | IN REVIEW | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 00:58 | open: #812 (L04.04-.07) |
+| G3-READ.VOC | 3 | READ.VOC.L04 | 4 | 0 | DONE | https://claude.ai/code/session_01F5TiU2JovUbad2xo946NhE | 2026-11-30 00:58 | 4 of 4 live (#812) |
 | G3-LANG.GRAM | 3 | LANG.GRAM.L04 | 4 | 4 of 4 (UPGRADE) | IN REVIEW | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-30 00:45 | open: #815 (batch 1) |
 | G3-LANG.MECH | 3 | LANG.MECH.L04 | 3 | 0 | BUILDING | https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR | 2026-11-30 00:34 | claimed |
 | G3-LANG.SENT | 3 | LANG.SENT.L04 | 4 | 4 of 4 (UPGRADE) | BUILDING | https://claude.ai/code/session_01AAtYyjrnFtMCrGAjocX6pB | 2026-11-30 00:50 | branch claude/work-G3-LANG.SENT-1 |
