@@ -18,10 +18,10 @@ module.exports = async function (pg) {
      [D({ t: 'We read Mishnayosshebeaachmekomos today.', cols: 16 }), /every word must fit/], [D({ t: 'I can run.', cols: 20 }), /must need a second line/],
      [D({ t: 'Dovi packed his lunch for the long bus ride.', cols: 16, rows: 3 }), /needs 4 lines/], [D({ t: 'Abcdefgh klmnopq at', cols: 18 }), /3 or more letters/], [D({ t: 'We sing - at the Shabbos table.', cols: 16 }), /every word has a letter/],
      [D({ t: 'אבא נתן לי ספר טוב היום', cols: 16 }), /Hebrew/], [D({ t: 'Bubby lets me braid the challah.', cols: 19, q: 'Bubby lets me bake the challah.' }), /same sentence as t/],
-     [D({ t: 'Bubby lets me braid the challah.', cols: 20 }), /only just misses|to the edge/]]
+     [D({ t: 'Bubby lets me braid the challah.', cols: 20 }), /only just misses|too near the edge/], [D({ t: 'The fish swim to the top when Yosef comes in.', cols: 20 }), /too near the edge/]]
       .forEach(([d, re]) => { const e = OBK.err(d, 'B23'); if (!re.test(e)) out.bad.push('bad data not refused for its reason (want ' + re + '): ' + (e || 'accepted') + ' ' + JSON.stringify(d)); });
-    const G = [D({ t: 'Bubby lets me braid the challah.', cols: 19, say: 'Copy the sentence onto the lines.' }), D({ t: 'Dovi packed his lunch for the long bus ride.', cols: 19, rows: 3 }),
-      D({ t: 'We sing at the Shabbos table.', cols: 16, rows: 2, indent: false }), D({ t: 'The fish swim to the top when Yosef comes in.', cols: 20, rows: 3 })];   /* the last is the real lesson's (WRIT.HAND.L03.01) */
+    const G = [D({ t: 'Bubby lets me braid the challah.', cols: 19, say: 'Copy the sentence onto the lines.' }), D({ t: 'Dovi packed lunch for the long bus ride.', cols: 16, rows: 3 }),
+      D({ t: 'We sing at the Shabbos table.', cols: 17, rows: 2, indent: false }), D({ t: 'Yosef feeds our fish two small flakes.', cols: 20, rows: 3 })];   /* the last is the real lesson's (WRIT.HAND.L03.01) */
     G.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e); });
     /* the rules: each mistake is found, named and placed */
     { const d = G[0], P = L.plan(d), j = (ops) => { const s = OBK.init(d); s.ops = ops.map(o => Object.assign({}, o)); return { j: OBK.judge(d, s), s }; };
@@ -32,16 +32,19 @@ module.exports = async function (pg) {
         [P.slice(0, 3).concat([{ k: 'sp' }], P.slice(3)), /Too big a gap before "lets"/, 0, 7],
         [P.map(o => o.k === 'nl' ? { k: 'sp' } : o), /"braid" got split/, 0, 16],
         [P.slice(0, 4).concat([{ k: 'nl' }, { k: 'w', i: 2 }, { k: 'nl' }, { k: 'w', i: 3 }], P.slice(8)), /moved down too soon. "me" still fit/, 0, 12],
-        [P.slice(0, 7).concat([{ k: 'in' }], P.slice(7)), /indent on line 2/, 1, 0], [P.slice(0, 7).concat([{ k: 'sp' }], P.slice(7)), /A new line starts at the edge/, 1, 0],
-        [P.slice(0, 6).concat([{ k: 'sp' }], P.slice(6)), /space at the end of the line/, 0, 15], [[P[0], { k: 'sp' }].concat(P.slice(1)), /The indent is enough/, 0, 2],
+        [P.slice(0, 7).concat([{ k: 'in' }], P.slice(7)), /Line 2 got an indent/, 1, 0], [P.slice(0, 3).concat([{ k: 'in' }], P.slice(3)), /indent between words/, 0, 8], [P.slice(0, 7).concat([{ k: 'sp' }], P.slice(7)), /A new line starts at the edge/, 1, 0],
+        [P.slice(0, 6).concat([{ k: 'sp' }], P.slice(6)), /space at the line's end/, 0, 15], [P.slice(0, 6).concat([{ k: 'sp' }, { k: 'sp' }], P.slice(6)), /space at the line's end/, 0, 15], [[P[0], { k: 'sp' }].concat(P.slice(1)), /The indent is enough/, 0, 2],
         [[P[0], P[0]].concat(P.slice(1)), /second indent/, 0, 2]];
       cases.forEach(([ops, re, row, x]) => { const { j: v, s } = j(ops); if (v.ok || !re.test(v.msg || '')) out.bad.push('a mistake was not named (want ' + re + '): ' + (v.ok ? 'marked right' : v.msg));
         else if (!s.mark || s.mark.r !== row || s.mark.x !== x) out.bad.push('the ring is in the wrong place for ' + re + ' (got ' + JSON.stringify(s.mark) + ', want row ' + row + ' at ' + x + ')'); });
       const cut = j(P.map(o => o.k === 'nl' ? { k: 'sp' } : o)).s, svg = L.paper(d, cut, cut.ops);
       if (!/>br-<\/text>/.test(svg) || !/>aid<\/text>/.test(svg)) out.bad.push('a word that did not fit is not drawn cut at the edge (chal- / lah)');
       G.forEach(g => { const W = g.t.split(' '), C = g.cols, ops = []; if (g.indent !== false) ops.push({ k: 'in' }); W.forEach((w, n) => { if (n) ops.push({ k: 'sp' }); ops.push({ k: 'w', i: n }); });   /* he never taps New line: every word must still be drawn inside the paper */
-        const lay = OBK.types.lines.paper(g, OBK.init(g), ops), vb = +(/viewBox="0 0 (\d+)/.exec(lay) || [])[1], xs = [...lay.matchAll(/<text x="([\d.]+)"[^>]*textLength="([\d.]+)"/g)].map(m => +m[1] + +m[2]);
-        if (!xs.length || xs.length < W.length || xs.some(x => x > vb)) out.bad.push('a word runs off the paper when he never taps New line: "' + g.t + '"'); });
+        const lay = OBK.types.lines.paper(g, OBK.init(g), ops), vb = +(/stroke-dasharray="7 7"/.test(lay) && /<path d="M([\d.]+) 10V/.exec(lay) || [])[1] + 1, xs = [...lay.matchAll(/<text x="([\d.]+)"[^>]*textLength="([\d.]+)"/g)].map(m => +m[1] + +m[2]);
+        if (!xs.length || xs.length < W.length || xs.some(x => x > vb)) out.bad.push('a word runs off the paper (past the edge line) when he never taps New line: "' + g.t + '"');
+        const s8 = OBK.init(g); s8.ops = ops; const f8 = OBK.judge(g, s8); if (f8.ok || !/got split/.test(f8.msg || '') || !/-<\/text>/.test(lay)) out.bad.push('a missed New line must show a split word and say so: "' + g.t + '" (got ' + (f8.ok ? 'right' : f8.msg) + ')'); });
+      { const g = G[0], ops9 = L.plan(g).slice(0, 6).concat([{ k: 'sp' }, { k: 'sp' }, { k: 'sp' }, { k: 'w', i: 3 }]), lay9 = L.paper(g, OBK.init(g), ops9);   /* extra spaces leave no room: the word starts the next line, never past the edge */
+        if (!/>braid<\/text>/.test(lay9)) out.bad.push('a word with no room at all must start the next line whole'); }
       { const s5 = OBK.init(d); s5.ops = P.slice(1).map(o => Object.assign({}, o)); OBK.judge(d, s5); OBK.tap(d, s5, 'lbk'); if (s5.ops.length !== 0 || s5.mark) out.bad.push('Back to the ring did not go back to just before the missing indent');
         const s6 = OBK.init(d); s6.ops = P.map(o => o.k === 'nl' ? { k: 'sp' } : o); OBK.judge(d, s6); OBK.tap(d, s6, 'lbk'); if (s6.ops.length !== 6) out.bad.push('Back to the ring after a split word must keep the indent and "Bubby lets me" and take away the space (kept ' + s6.ops.length + ' steps)'); }
       const s2 = OBK.init(d); OBK.tap(d, s2, 'lw', '1'); if (s2.ops.length) out.bad.push('a word out of order was taken (he copies in order)');

@@ -33,7 +33,7 @@ function obkStep(wrong) {
       let best = null; for (let m = 1; m < 1 << d.pool.length; m++) { let t = 0; const js = []; d.pool.forEach((x, i) => { if (m & 1 << i) { t += x; js.push(i); } }); if (t === need && (!best || js.length < best.length)) best = js; }
       if (!best) return 'balance: no way to balance'; const out = s.cup.find(j => best.indexOf(j) < 0); if (out != null) return tap('out', out);
       return tap('blk', best.find(j => s.cup.indexOf(j) < 0)); }
-    case 'lines': { const P = OBK.types.lines.plan(d).filter((o, j) => !(w && j === 0 && o.k === 'in')), same = (a, b) => a.k === b.k && a.i === b.i;   /* a wrong try: no indent, then Check */
+    case 'lines': { const P0 = OBK.types.lines.plan(d), cut = !w ? -1 : P0[0].k === 'in' ? 0 : P0.findIndex(o => o.k === 'sp'), P = P0.filter((o, j) => j !== cut), same = (a, b) => a.k === b.k && a.i === b.i;   /* a wrong try: no indent (or, with no indent, two words squeezed), then Check */
       let n = 0; while (n < s.ops.length && n < P.length && same(s.ops[n], P[n])) n++;
       if (n < s.ops.length) return tap('lun'); if (n === P.length) return check();
       return P[n].k === 'w' ? tap('lw', P[n].i) : tap({ in: 'lin', sp: 'lsp', nl: 'lnl' }[P[n].k]); }
