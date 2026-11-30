@@ -144,26 +144,34 @@ module.exports = async function (pg, shots) {
      { type: 'numberline', from: 0, to: 1, step: 'half', pts: ['1/2'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '2/8'] }, { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.3'], cut: true },
      { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], then: 'compare' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '3/4'], then: 'round' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], then: 'order' },
      { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], names: ['A', 'B'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '2/4', '3/4', '1/2'] }, { type: 'numberline', from: 0, to: 1, step: '0.3', pts: ['0.3'] },
-     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['abc'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], show: ['1/3'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('numberline: bad data was not refused (' + JSON.stringify(d) + ')'); });
-    { const N = OBK.types.numberline, d = { type: 'numberline', from: 0, to: 2, d: 4, pts: ['1 1/2', '3/4'], cut: true };
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['abc'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], show: ['1/3'] },
+     { type: 'numberline', from: 0, to: 1, step: '1/16', pts: ['3/16'], cut: true }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/2'], cut: true }, { type: 'numberline', from: 0, to: 2, d: 4, pts: ['1 1/2'], cut: true },
+     { type: 'numberline', from: 0, to: 1, step: '0.05', pts: ['0.35'], show: ['0.05', '0.1'] }, { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.3', '0.30'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('numberline: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    { const N = OBK.types.numberline, d = { type: 'numberline', from: 0, to: 2, d: 4, pts: ['1 3/4', '3/4'], cut: true };
       if (OBK.err(d, 'B23')) out.bad.push('numberline: a fair mixed-number line was refused (' + OBK.err(d, 'B23') + ')');
-      if (N.goal(d).join() !== '6,3') out.bad.push('numberline: 1 1/2 and 3/4 on fourths from 0 to 2 must be marks 6 and 3 (got ' + N.goal(d).join() + ')');
+      if (N.goal(d).join() !== '7,3') out.bad.push('numberline: 1 3/4 and 3/4 on fourths from 0 to 2 must be marks 7 and 3 (got ' + N.goal(d).join() + ')');
       const dec = { type: 'numberline', from: '0', to: '1', step: '0.05', pts: ['0.75', '0.4'], then: 'compare' }; if (N.goal(dec).join() !== '15,8' || N.cmp(dec) !== 'gt') out.bad.push('numberline: 0.75 and 0.4 by 0.05 must be marks 15 and 8, and 0.75 > 0.4');
       const big = { type: 'numberline', from: 240, to: 250, step: 1, pts: [245], then: 'round' }; if (N.goal(big)[0] !== 5 || N.rnd(big) !== 1) out.bad.push('numberline: 245 is exactly halfway and must round up to 250');
       if (N.rnd({ type: 'numberline', from: 240, to: 250, step: 1, pts: [243], then: 'round' }) !== 0) out.bad.push('numberline: 243 must round down to 240');
       const s = OBK.init(d), v0 = OBK.view(d, s, {}); if (s.phase !== 'cut' || !/data-obk="cut"/.test(v0)) out.bad.push('numberline: cut:true did not start with the cut buttons');
-      if (/>1 1\/2<|>6<|>3<\/i><i>4/.test(v0.replace(/<span class="ckn-fr"[^>]*><i>3<\/i><i>4<\/i><\/span>/, ''))) out.bad.push('numberline: an answer is printed on the line');
-      OBK.tap(d, s, 'cut', 1); const j1 = OBK.judge(d, s); if (j1.ok || j1.soft || !/cut more parts/.test(j1.msg)) out.bad.push('numberline: too few parts did not say "cut more parts" (' + j1.msg + ')');
+      if (!/ckn-chip/.test(v0)) out.bad.push('numberline: the points to cut for are not shown while he cuts');
+      { const pv = OBK.view(dec, OBK.init(dec), {}), svg = (pv.match(/<svg[\s\S]*<\/svg>/) || [''])[0], txt = (svg.match(/>[^<]+<\/text>/g) || []).map(x => x.slice(1, -7));
+        if (!/ckn-chip/.test(pv) || txt.indexOf('0') < 0 || txt.indexOf('1') < 0 || txt.some(x => x === '0.75' || x === '0.4')) out.bad.push('numberline: before he places them, the line must print its ends and never the points (' + txt.join(' ') + ')'); }
+      { const ft = { type: 'numberline', from: '0.05', to: '1.05', step: '0.1', pts: ['0.35'] }, fs = OBK.init(ft); fs.at = [2]; const jf = OBK.judge(ft, fs); if (!/0\.15, 0\.25, 0\.35/.test(jf.msg || '')) out.bad.push('numberline: counting from 0.05 by 0.1 must say 0.15, 0.25, 0.35 (' + jf.msg + ')'); }
+      { const eq = { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.3', '0.30'], then: 'compare' }; if (OBK.err(eq, 'B23') || N.cmp(eq) !== 'eq') out.bad.push('numberline: 0.3 and 0.30 must be a fair compare whose answer is ='); }
+      if (!/Count the parts from 0/.test(OBK.how(d)) || /top number tells how many parts to count from 0/.test(OBK.how(d))) out.bad.push('numberline: the How to do it for a mixed number must say count the parts (' + OBK.how(d) + ')');
+      OBK.tap(d, s, 'cut', 1); const j1 = OBK.judge(d, s); if (j1.ok || !j1.soft || !/cut more parts/.test(j1.msg)) out.bad.push('numberline: too few parts did not say "cut more parts" softly (a cut slip must not use up his placing tries) (' + j1.msg + ')');
       OBK.tap(d, s, 'cut', 1); OBK.tap(d, s, 'cut', 1); const j2 = OBK.judge(d, s); if (!j2.soft || s.phase !== 'place') out.bad.push('numberline: the right cut did not move on to placing');
       if (OBK.ready(d, s)) out.bad.push('numberline: Check is on before every point is placed');
-      OBK.tap(d, s, 'at', '6'); if (s.at[0] !== 6 || s.sel !== 1) out.bad.push('numberline: a tap on the line did not place the point and pick the next one');
+      OBK.tap(d, s, 'at', '7'); if (s.at[0] !== 7 || s.sel !== 1) out.bad.push('numberline: a tap on the line did not place the point and pick the next one');
       OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); const j3 = OBK.judge(d, s);
       if (j3.ok || !/3\/4 is too far right/.test(j3.msg) || !s.bad[1] || s.bad[0]) out.bad.push('numberline: 3/4 on mark 4 did not say "too far right" for that point only (' + j3.msg + ')');
       OBK.tap(d, s, 'mv', -1); if (!OBK.judge(d, s).ok) out.bad.push('numberline: both points on their marks were not accepted');
       OBK.tap(d, s, 'at', '0'); OBK.tap(d, s, 'at', '8'); if (s.at[1] !== 3) out.bad.push('numberline: a point could be put on an end of the line');
       const ds = OBK.init(dec); ds.at = [15, 8]; const jd = OBK.judge(dec, ds); if (!jd.soft || ds.phase !== 'then') out.bad.push('numberline: compare did not follow the right placing');
       if (OBK.tap(dec, ds, 'cmp', 'lt') !== 'bump' || !/further right is more/.test(ds.msg)) out.bad.push('numberline: the wrong sign did not teach "further right is more"');
-      if (OBK.tap(dec, ds, 'cmp', 'gt') !== 'ok') out.bad.push('numberline: the right sign was not accepted');
+      if (OBK.tap(dec, ds, 'cmp', 'gt') !== 'ok' || !/ckn-sent done[\s\S]*&gt;/.test(OBK.view(dec, ds, {}))) out.bad.push('numberline: the right sign was not accepted, or the finished sentence (0.75 > 0.4) did not show');
+      { const rs = OBK.init(dec); OBK.solve(dec, rs); if (!/ckn-sent done/.test(OBK.view(dec, rs, {}))) out.bad.push('numberline: after the rescue the compare answer is not shown'); }
       const dw = OBK.init(dec); dw.at = [14, 8]; const jw = OBK.judge(dec, dw); if (!/Count from 0: 0\.05, 0\.10, 0\.15/.test(jw.msg || '')) out.bad.push('numberline: a decimal miss did not show how to count the spaces (' + jw.msg + ')');
       const bs = OBK.init(big); bs.at = [5]; OBK.judge(big, bs); if (OBK.tap(big, bs, 'rnd', 0) !== 'bump' || !/[Hh]alfway rounds up/.test(bs.msg)) out.bad.push('numberline: rounding 245 down did not teach "halfway rounds up"');
       if (!/^(Cut|Put) /.test(OBK.say(d)) || OBK.say(dec).split(/\s+/).length > 12) out.bad.push('numberline: the say line must start with an action word and have 12 words or fewer');

@@ -2734,7 +2734,7 @@ T.coins={ check:true,
     L[0] = S(d.from); L[n] = S(d.to); (isArr(d.show) ? d.show : []).forEach(function (x) { var k = nlK(d, x); if (k != null) L[k] = S(x); }); return L; }
   function nlName(d, i) { return isArr(d.names) ? S(d.names[i]) + '’s ' + S(d.pts[i]) : S(d.pts[i]); }
   function nlList(d) { var p = d.pts.map(S); return p.length === 1 ? p[0] : p.length === 2 ? p[0] + ' and ' + p[1] : p[0] + ', ' + p[1] + ' and ' + p[2]; }
-  function nlDp(d) { var m = /\.(\d+)$/.exec(nlStepT(d)); return m ? m[1].length : 0; }
+  function nlDp(d) { var f = function (t) { var m = /\.(\d+)$/.exec(S(t)); return m ? m[1].length : 0; }; return Math.max(f(nlStepT(d)), f(d.from)); }   /* enough places for the step and the start (0.05 + 0.1 = 0.15) */
   function nlFmt(d, k) { var v = nlVal(d, k), dp = nlDp(d); return dp ? (v.n / v.d).toFixed(dp) : v.d === 1 ? String(v.n) : v.n + '/' + v.d; }
   function nlErr(d, model) { var a = nlP(d.from), b = nlP(d.to), st = nlStep(d);
     if (!a || !b) return 'give from and to (numbers like 0, 1, 0.3 or 240)';
@@ -2746,6 +2746,8 @@ T.coins={ check:true,
     if (d.show != null) { if (!isArr(d.show) || d.show.length > 6) return 'show must be a list of up to 6 values';
       for (var j = 0; j < d.show.length; j++) { var ks = nlK(d, d.show[j]); if (ks == null || ks < 0 || ks > n) return 'show: ' + S(d.show[j]) + ' is not on a mark of the line'; } }
     var L = nlLabels(d); for (var q in L) if (L[q].length > 7) return 'the label ' + L[q] + ' is too long (7 characters at most)';
+    var lk = Object.keys(L).map(Number).sort(function (x, y) { return x - y; });
+    for (var z = 1; z < lk.length; z++) { var gap = (lk[z] - lk[z - 1]) * (NL_W - 2 * NL_PAD) / n; if (gap < (nlLabW(L[lk[z]]) + nlLabW(L[lk[z - 1]])) / 2 + 8) return 'the labels ' + L[lk[z - 1]] + ' and ' + L[lk[z]] + ' are too close: they would print on top of each other'; }
     var pts = d.pts == null && model ? [] : d.pts;
     if (!isArr(pts) || (!model && pts.length < 1) || pts.length > 3) return 'pts must be 1 to 3 values to put on the line';
     var seen = {};
@@ -2755,11 +2757,12 @@ T.coins={ check:true,
       if (k == null) return 'pts: ' + S(p) + ' is not on a mark (each space is ' + nlStepT(d) + ')';
       if (k < (model ? 0 : 1) || k > (model ? n : n - 1)) return 'pts: ' + S(p) + (model ? ' is off the line' : ' must be inside the line, not at an end or past it');
       if (!model && L[k] != null) return 'pts: ' + S(p) + ' is printed under its mark, so the answer would be on the screen';
-      if (seen[k]) return 'pts: two points are on the same mark'; seen[k] = 1; }
+      if (seen[k] && !(d.then === 'compare' && !model)) return 'pts: two points are on the same mark (only a compare may have two equal values)'; seen[k] = 1; }
     if (d.names != null) { if (!isArr(d.names) || d.names.length !== pts.length) return 'names must give one name for each point';
       if (d.names.some(function (x) { return !S(x).trim() || S(x).length > 12; })) return 'each name must be 1 to 12 letters'; }
     if (model) return '';
-    if (d.cut) { if (!nlFrac(d)) return 'cut is for a fraction line (step 1/2 to 1/12)'; if (a.d !== 1 || b.d !== 1) return 'cut needs whole-number ends (like 0 and 1)'; }
+    if (d.cut) { if (!nlFrac(d) || st.d > 12) return 'cut is for a fraction line (step 1/2 to 1/12)'; if (a.d !== 1 || b.d !== 1) return 'cut needs whole-number ends (like 0 and 1)';
+      if (!pts.every(function (p2) { var m2 = /\/(\d+)$/.exec(S(p2)); return m2 && +m2[1] === st.d; })) return 'cut: every point must be a fraction with the bottom number ' + st.d + ', so the cut he must make is fair (1/2 on fourths could fairly be cut in 2)'; }
     if (d.then != null && ['compare', 'round'].indexOf(d.then) < 0) return 'then must be compare or round';
     if (d.then === 'compare' && pts.length !== 2) return 'then compare needs exactly 2 points';
     if (d.then === 'round' && pts.length !== 1) return 'then round needs exactly 1 point';
@@ -2767,7 +2770,8 @@ T.coins={ check:true,
   function nlGoal(d) { return d.pts.map(function (p) { return nlK(d, p); }); }
   function nlCmp(d) { var g = nlGoal(d); return g[0] < g[1] ? 'lt' : g[0] > g[1] ? 'gt' : 'eq'; }
   function nlRnd(d) { return 2 * nlGoal(d)[0] >= nlN(d) ? 1 : 0; }   /* the nearer end; exactly halfway goes up */
-  var NL_W = 420, NL_PAD = 30, NL_COL = ['#2F6FD8', '#D9692A', '#8A4FD0'];
+  var NL_W = 420, NL_PAD = 30, NL_COL = ['#2F6FD8', '#0E8A8A', '#8A4FD0'];   /* blue, teal, purple: never red (a miss) or green (right) */
+  function nlLabW(t) { var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(S(t)); return m ? (Math.max(m[2].length, m[3].length) * 15 + 6 + (m[1] ? m[1].length * 15.6 + 3 : 0)) : S(t).length * 15.6; }   /* label width at 26 px */
   function nlX(d, k, n) { return NL_PAD + k * (NL_W - 2 * NL_PAD) / (n || nlN(d)); }
   function nlLab(x, y, t, fs, col) { t = S(t); var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t), cw = fs * 0.6;
     if (!m) return '<text x="' + x.toFixed(1) + '" y="' + (y + fs).toFixed(1) + '" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + E(t) + '</text>';
@@ -2778,7 +2782,7 @@ T.coins={ check:true,
       '<text x="' + fx.toFixed(1) + '" y="' + (y + fs * 1.95).toFixed(1) + '" font-size="' + (fs * 0.92).toFixed(1) + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + m[3] + '</text>'; }
   function nlFrH(t) { t = S(t); var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t); return m ? (m[1] ? m[1] + ' ' : '') + '<span class="ckn-fr" aria-label="' + E(t) + '"><i>' + m[2] + '</i><i>' + m[3] + '</i></span>' : E(t); }
   var NL_FH = 54;   /* the tallest flag (a stacked fraction) */
-  function nlTall(d) { var p = d.pts || [], two = p.length > 1, low = two ? NL_FH + 10 : 4; return { two: two, low: low, line: low + NL_FH + 22 }; }
+  function nlTall(d) { var p = d.pts || [], rows = Math.max(1, p.length), low = 4 + (rows - 1) * (NL_FH + 10); return { rows: rows, low: low, line: low + NL_FH + 22 }; }
   function nlSvg(d, s, c) { c = c || {}; var n = nlN(d), L = nlLabels(d), lay = nlTall(d), y = lay.line, g = '', frac = nlFrac(d), cutting = s.phase === 'cut';
     var st = nlStep(d), sv = st.n / st.d, u = Math.pow(10, Math.ceil(Math.log(sv) / Math.LN10 - 1e-9)), mid = !frac && Math.abs(u - sv) > 1e-9 && u < (nlP(d.to).n / nlP(d.to).d - nlP(d.from).n / nlP(d.from).d) - 1e-9;
     g += '<line x1="' + (NL_PAD - 14) + '" y1="' + y + '" x2="' + (NL_W - NL_PAD + 14) + '" y2="' + y + '" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/>';
@@ -2795,12 +2799,12 @@ T.coins={ check:true,
     if (c.hint && s.phase === 'place' && sel >= 0 && sel < goal.length && s.at[sel] !== goal[sel]) g += '<circle class="ckn-glow" cx="' + nlX(d, goal[sel], n).toFixed(1) + '" cy="' + y + '" r="13" fill="none" stroke="#FF7A3D" stroke-width="4"/>';
     var placed = []; (s.at || []).forEach(function (k2, i) { if (k2 != null) placed.push(i); });
     placed.sort(function (i, j) { return s.at[i] - s.at[j]; });
-    var low = -999; placed.forEach(function (i) { var x = nlX(d, s.at[i], n), txt = S(d.pts[i]), fr = txt.indexOf('/') >= 0, fw = Math.max(44, (fr ? Math.max.apply(null, txt.split(/[ \/]/).map(function (q) { return q.length; })) + (txt.indexOf(' ') >= 0 ? 2 : 0) : txt.length) * 14 + 22), fh = fr ? NL_FH : 40;
-      var up = lay.two && x - low < fw + 6; if (!up) low = x;   /* a flag that would cover the one before it rides one row higher */
-      var top = (up ? 4 : lay.low) + NL_FH - fh, col = s.ok || s.phase === 'then' || s.phase === 'done' ? '#2E8B57' : s.bad && s.bad[i] ? '#C2453D' : NL_COL[i % 3], on = i === sel && s.phase === 'place';
-      var fx = Math.max(2, Math.min(NL_W - fw - 2, x - fw / 2));
+    var ends = []; placed.forEach(function (i) { var x = nlX(d, s.at[i], n), txt = S(d.pts[i]), fr = txt.indexOf('/') >= 0, fw = Math.max(44, (fr ? Math.max.apply(null, txt.split(/[ \/]/).map(function (q) { return q.length; })) + (txt.indexOf(' ') >= 0 ? 2 : 0) : txt.length) * 14 + 22), fh = fr ? NL_FH : 40;
+      var fx = Math.max(2, Math.min(NL_W - fw - 2, x - fw / 2)), row = 0; while (row < lay.rows - 1 && ends[row] != null && fx < ends[row] + 6) row++;   /* a flag that would cover another rides one row higher */
+      ends[row] = Math.max(ends[row] == null ? -999 : ends[row], fx + fw);
+      var top = lay.low - row * (NL_FH + 10) + NL_FH - fh, bad = s.bad && s.bad[i], col = s.ok || s.phase === 'then' || s.phase === 'done' ? '#2E8B57' : bad ? '#C2453D' : NL_COL[i % 3], on = i === sel && s.phase === 'place';
       g += '<g class="ckn-pin' + (s.bad && s.bad[i] ? ' bad' : '') + '"><line x1="' + x.toFixed(1) + '" y1="' + (top + fh) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 3) + '" stroke="' + col + '" stroke-width="3"/>' +
-        '<rect x="' + fx.toFixed(1) + '" y="' + top + '" width="' + fw + '" height="' + fh + '" rx="10" fill="#fff" stroke="' + col + '" stroke-width="' + (on ? 5 : 3) + '"/>' + nlLab(fx + fw / 2, top + (fr ? 3 : 5), txt, fr ? 23 : 25, col) +
+        '<rect x="' + fx.toFixed(1) + '" y="' + top + '" width="' + fw + '" height="' + fh + '" rx="10" fill="' + (bad ? '#FDECEA' : '#fff') + '" stroke="' + col + '" stroke-width="' + (on ? 5 : 3) + '"' + (bad ? ' stroke-dasharray="7 4"' : '') + '/>' + nlLab(fx + fw / 2, top + (fr ? 3 : 5), txt, fr ? 23 : 25, col) +
         '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="8" fill="' + col + '" stroke="#fff" stroke-width="2"/></g>'; });
     return g; }
   function nlBox(d) { var lay = nlTall(d); return '0 0 ' + NL_W + ' ' + (lay.line + 80); }
@@ -2808,14 +2812,14 @@ T.coins={ check:true,
     goal: nlGoal, cmp: nlCmp, rnd: nlRnd, n: nlN, parts: function (d) { return nlStep(d).d; },   /* for the tests (tests/lib/coreacts.js, tests/lib/onebite.js) */
     err: function (d) { return nlErr(d, false); },
     init: function (d) { return { at: d.pts.map(function () { return null; }), sel: 0, phase: d.cut ? 'cut' : 'place', parts: 1, bad: {}, off: {} }; },
-    say: function (d) { return (d.cut ? 'Cut each whole into equal parts. Then place ' + nlList(d) + '.' : 'Put ' + nlList(d) + ' on the number line.') + (d.then === 'compare' ? ' Then compare.' : d.then === 'round' ? ' Then round it.' : ''); },
-    sayNow: function (d, s) { return s.phase === 'cut' ? 'Cut each whole into equal parts.' : s.phase === 'place' ? 'Put ' + nlList(d) + ' on the number line.' : s.phase === 'then' ? (d.then === 'compare' ? 'Tap the sign that makes it true.' : 'Tap the end it is nearer to.') : ''; },
-    how: function (d) { var fr = nlFrac(d), w = fr ? (d.cut ? 'First cut each whole into equal parts: the bottom number tells how many. ' : 'Each whole is cut into ' + nlStep(d).d + ' equal parts. ') + 'The top number tells how many parts to count from 0.'
+    say: function (d) { return (d.cut ? 'Cut the wholes. Then place ' + nlList(d) + '.' : 'Put ' + nlList(d) + ' on the number line.') + (d.then === 'compare' ? ' Then compare.' : d.then === 'round' ? ' Then round it.' : ''); },
+    sayNow: function (d, s) { return s.phase === 'cut' ? 'Look at the bottom numbers. Cut each whole.' : s.phase === 'place' ? (d.cut ? 'Put ' + nlList(d) + ' on the number line.' : '') : s.phase === 'then' ? (d.then === 'compare' ? 'Tap the sign that makes it true.' : 'Tap the end it is nearer to.') : ''; },   /* place: the lesson's own say line (with its key words) */
+    how: function (d) { var fr = nlFrac(d), w = fr ? (d.cut ? 'The bottom number tells how many equal parts make one whole. Cut each whole into that many. ' : '') + 'Each part is ' + nlStepT(d) + '. Count the parts from ' + S(d.from) + '.' + (d.pts.some(function (p) { return / /.test(S(p)); }) ? ' 1 1/2 is 1 whole and 1 more half.' : '')
         : 'First find what one space is worth (' + nlStepT(d) + '). Then count by ' + nlStepT(d) + ' from ' + S(d.from) + ' until you reach it.';
       return w + (d.then === 'compare' ? ' On a number line, the one further right is more.' : d.then === 'round' ? ' Then see which end it is nearer to.' : ''); },
     label: function (d) { return 'Number line: ' + d.pts.map(S).join(', '); },
     view: function (d, s, c) { c = c || {}; var n = nlN(d), h = '<div class="ckn' + (s.ok ? ' lit' : '') + '">';
-      if (s.phase === 'place' && !c.still) h += '<div class="ckn-chips" role="group" aria-label="points to put on the line">' + d.pts.map(function (p, i) {
+      if ((s.phase === 'place' || s.phase === 'cut') && !c.still) h += '<div class="ckn-chips' + (s.phase === 'cut' ? ' wait' : '') + '" role="group" aria-label="points to put on the line">' + d.pts.map(function (p, i) {
           return '<button type="button" class="ckn-chip' + (i === s.sel ? ' sel' : '') + (s.at[i] != null ? ' on' : '') + (s.bad[i] ? ' bad' : '') + '" data-obk="pt" data-k="' + i + '" style="--c:' + NL_COL[i % 3] + '" aria-pressed="' + (i === s.sel) + '"><em class="ckn-dot" aria-hidden="true"></em>' +
             (isArr(d.names) ? '<b>' + E(d.names[i]) + '</b> ' : '') + nlFrH(p) + '</button>'; }).join('') + '</div>';
       h += '<svg class="ckn-svg' + (s.phase === 'place' && !c.still ? ' live' : '') + '" viewBox="' + nlBox(d) + '" role="img" aria-label="a number line from ' + E(S(d.from)) + ' to ' + E(S(d.to)) + (s.phase === 'cut' ? ', each whole cut into ' + (s.parts || 1) + ' equal parts' : '') + '">' + nlSvg(d, s, c) + '</svg>';
@@ -2826,7 +2830,9 @@ T.coins={ check:true,
           '<button type="button" class="obk-btn obk-pri" data-obk="mv" data-k="1" aria-label="move ' + E(S(d.pts[i])) + ' right"' + (k != null && k >= n - 1 ? ' disabled' : '') + '>▶</button></div>'; }
       else if (s.phase === 'cut') h += '<p class="ckn-read">Equal parts in each whole:</p><div class="obk-row ckn-cut"><button type="button" class="obk-btn" data-obk="cut" data-k="-1" aria-label="fewer parts"' + (s.parts <= 1 ? ' disabled' : '') + '>−</button>' +
           '<b class="ckn-n" aria-live="polite">' + s.parts + '</b><button type="button" class="obk-btn obk-pri" data-obk="cut" data-k="1" aria-label="more parts"' + (s.parts >= 12 ? ' disabled' : '') + '>+</button></div>';
-      else if (s.phase === 'then' && d.then === 'compare') { var SG = { lt: ['<', 'is less than'], gt: ['>', 'is more than'], eq: ['=', 'is equal to'] };
+      else if (s.res != null && d.then === 'compare') h += '<div class="ckn-sent done"><span>' + nlFrH(d.pts[0]) + '</span><span class="ckn-q on">' + { lt: '&lt;', gt: '&gt;', eq: '=' }[nlCmp(d)] + '</span><span>' + nlFrH(d.pts[1]) + '</span></div>';
+      else if (s.res != null && d.then === 'round') h += '<h3 class="ckn-q2">' + nlFrH(d.pts[0]) + ' rounds to ' + nlFrH(nlRnd(d) ? d.to : d.from) + '.</h3>';
+      else if (s.phase === 'then' && d.then === 'compare') { var SG = { lt: ['&lt;', 'is less than'], gt: ['&gt;', 'is more than'], eq: ['=', 'is equal to'] };
         h += '<div class="ckn-sent"><span>' + nlFrH(d.pts[0]) + '</span><span class="ckn-q">?</span><span>' + nlFrH(d.pts[1]) + '</span></div><div class="obk-opts">' + ['lt', 'gt', 'eq'].map(function (x) {
           return '<button type="button" class="obk-opt' + (s.off[x] ? ' off' : '') + (c.hint && x === nlCmp(d) && !s.off[x] ? ' obk-pulse' : '') + '" data-obk="cmp" data-k="' + x + '" aria-label="' + E(S(d.pts[0]) + ' ' + SG[x][1] + ' ' + S(d.pts[1])) + '"' + (s.off[x] ? ' disabled' : '') + '>' + SG[x][0] + '</button>'; }).join('') + '</div>'; }
       else if (s.phase === 'then' && d.then === 'round') h += '<h3 class="ckn-q2">Which end is ' + nlFrH(d.pts[0]) + ' nearer to?</h3><div class="obk-opts">' + [0, 1].map(function (j) {
@@ -2845,26 +2851,27 @@ T.coins={ check:true,
       if (s.phase === 'place') { var i = s.sel;
         if (a === 'pt') { var j = +k; if (j >= 0 && j < d.pts.length) s.sel = j; return; }
         if (a === 'mv') { var cur = s.at[i]; s.at[i] = Math.max(1, Math.min(n - 1, cur == null ? (+k > 0 ? 1 : n - 1) : cur + (+k > 0 ? 1 : -1))); delete s.bad[i]; return; }
-        if (a === 'at') { var v = +k; if (!(v >= 1 && v <= n - 1) || v !== Math.floor(v)) return; var was = s.at[i]; s.at[i] = v; delete s.bad[i];
+        if (a === 'at') { var v = +k; if (!(v >= 1 && v <= n - 1) || v !== Math.floor(v)) return; var other = s.at.findIndex(function (x, jj) { return jj !== i && x === v; }); if (other >= 0 && s.at[i] != null && d.then !== 'compare') { s.sel = other; return; }   /* a tap on another point picks it up */
+          var was = s.at[i]; s.at[i] = v; delete s.bad[i];
           if (was == null) { var nx = s.at.findIndex(function (x) { return x == null; }); if (nx >= 0) s.sel = nx; } return; }
         return; }
-      if (s.phase === 'then' && a === 'cmp' && d.then === 'compare') { if (s.off[k]) return; if (k === nlCmp(d)) return 'ok'; s.off[k] = 1;
-        s.msg = 'Look at the line: the one further right is more. Try again.'; return 'bump'; }
-      if (s.phase === 'then' && a === 'rnd' && d.then === 'round') { var r = +k; if (s.off[r]) return; if (r === nlRnd(d)) return 'ok'; s.off[r] = 1;
+      if (s.phase === 'then' && a === 'cmp' && d.then === 'compare') { if (s.off[k]) return; if (k === nlCmp(d)) { s.res = k; return 'ok'; } s.off[k] = 1;
+        s.msg = nlCmp(d) === 'eq' ? 'Look at the line: they are on the same mark. Try again.' : 'Look at the line: the one further right is more. Try again.'; return 'bump'; }
+      if (s.phase === 'then' && a === 'rnd' && d.then === 'round') { var r = +k; if (s.off[r]) return; if (r === nlRnd(d)) { s.res = r; return 'ok'; } s.off[r] = 1;
         s.msg = 2 * nlGoal(d)[0] === n ? 'Look: it is exactly halfway. Halfway rounds up.' : 'Look at the line: count the spaces to each end. Which is fewer?'; return 'bump'; } },
     ready: function (d, s) { return s.phase === 'cut' || (s.phase === 'place' && s.at.every(function (x) { return x != null; })); },
     judge: function (d, s) { var st = nlStep(d);
       if (s.phase === 'cut') { if (s.parts === st.d) { s.phase = 'place'; speakIt('Good. Now put ' + nlList(d) + ' on the line.'); return { ok: false, soft: true, msg: 'Good cut! Now put ' + nlList(d) + ' on the line.' }; }
         var same = d.pts.every(function (p) { var m = /\/(\d+)$/.exec(S(p)); return m && +m[1] === st.d; });
-        return { ok: false, msg: 'Look again: ' + (s.parts < st.d ? 'cut more parts. ' : 'that is too many parts. ') + (same ? 'The bottom number of ' + S(d.pts[0]) + ' tells how many equal parts make one whole.' : 'Make the parts small enough for every point.') }; }
+        return { ok: false, soft: true, msg: 'Look again: ' + (s.parts < st.d ? 'cut more parts. ' : 'that is too many parts. ') + (same ? 'The bottom number of ' + S(d.pts[0]) + ' tells the parts in one whole.' : 'Make the parts small enough for every point.') }; }   /* soft: the cut is a step; his two tries are for placing */
       var goal = nlGoal(d), wrong = []; s.bad = {}; goal.forEach(function (g, i) { if (s.at[i] !== g) { wrong.push(i); s.bad[i] = 1; } });
       if (!wrong.length) { if (d.then) { s.phase = 'then'; s.sel = -1; speakIt(d.then === 'compare' ? 'Right! Now compare them.' : 'Right! Now round it.'); return { ok: false, soft: true, msg: d.then === 'compare' ? 'Right! Now tap the sign that makes it true.' : 'Right! Now tap the end it is nearer to.' }; } return { ok: true }; }
       var i = wrong[0], far = s.at[i] > goal[i], tip, p = S(d.pts[i]), m = /^(\d+)\/(\d+)$/.exec(p);
-      if (nlFrac(d) && m && +m[2] === st.d && nlP(d.from).n === 0) tip = 'The bottom number, ' + m[2] + ', means each whole has ' + m[2] + ' equal parts. Count ' + m[1] + ' parts from 0.';
+      if (nlFrac(d) && m && +m[2] === st.d && nlP(d.from).n === 0) tip = 'The bottom number, ' + m[2] + ', means each whole has ' + m[2] + ' equal parts. Count ' + m[1] + (m[1] === '1' ? ' part' : ' parts') + ' from 0.';
       else if (nlFrac(d)) tip = 'Each space is ' + nlStepT(d) + '. Count the spaces from ' + S(d.from) + '.';
       else { var c3 = [1, 2, 3].map(function (q) { return nlFmt(d, q); }).join(', '); tip = 'Each space is ' + nlStepT(d) + '. Count from ' + S(d.from) + ': ' + c3 + ' and on.'; }
       s.sel = i; return { ok: false, msg: 'Look again: ' + nlName(d, i) + ' is too far ' + (far ? 'right' : 'left') + '. ' + tip }; },
-    solve: function (d, s) { if (d.cut) s.parts = nlStep(d).d; s.at = nlGoal(d); s.bad = {}; s.phase = 'done'; s.sel = -1; }
+    solve: function (d, s) { if (d.cut) s.parts = nlStep(d).d; s.at = nlGoal(d); s.bad = {}; s.phase = 'done'; s.sel = -1; if (d.then) s.res = d.then === 'compare' ? nlCmp(d) : nlRnd(d); }   /* the compare or round still shows its answer */
   };
   CSS += '.ckn{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}' +
     '.ckn-svg{display:block;width:100%;max-width:500px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.ckn-svg.live{cursor:pointer}' +
@@ -2875,7 +2882,7 @@ T.coins={ check:true,
     '.ckn-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.86em}.ckn-fr i{font-style:normal;padding:0 3px}.ckn-fr i:first-child{border-bottom:2px solid currentColor}' +
     '.ckn-mv,.ckn-cut{gap:12px}.ckn-read{margin:0;font-weight:800;font-size:17px;color:#4B5B78;text-align:center}.ckn-mv .obk-btn{min-width:72px}.ckn-n{font-size:30px;font-weight:900;min-width:40px;text-align:center;color:#2A55B0}' +
     '.ckn-sent{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:900;color:#1F2A44}.ckn-q{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;border:3px dashed #B9B1A2;color:#9AA6BA}' +
-    '.ckn-q2{margin:4px 0 0;font-size:20px;font-weight:900;color:#1F2A44;text-align:center}' +
+    '.ckn-chips.wait .ckn-chip{cursor:default;box-shadow:none}.ckn-q.on{border-style:solid;border-color:#2E8B57;color:#2E8B57}.ckn-q2{margin:4px 0 0;font-size:20px;font-weight:900;color:#1F2A44;text-align:center}' +
     '.ckn.lit .ckn-svg{filter:drop-shadow(0 0 6px rgba(63,163,107,.45))}.ckn-pin.bad{animation:ckaShake .3s}' +
     '.ckn-glow{animation:cknGlow 1.2s ease-in-out infinite}@keyframes cknGlow{50%{opacity:.25}}' +
     '@media (max-width:480px){.ckn-chip{font-size:18px;padding:6px 10px}.ckn-read{font-size:16px}.ckn-sent{font-size:26px}}' +

@@ -146,7 +146,7 @@ function obkStep(wrong) {
       if (sum > d.total) return tap('rm', s.bag.length - 1); if (sum === d.total) return check(); const k = K.find(x => V[x] <= d.total - sum); if (!k) return 'no coin fits the amount left'; return tap('add', k); }
     /* numberline (src/CoreKitActs.html, KIT-WISHLIST line 20): cut with − and +, move each point with the arrows, Check; then the sign or the nearer end. A wrong try is one mark off */
     case 'numberline': { const N = OBK.types.numberline, g = N.goal(d), n = N.n(d);
-      if (s.phase === 'cut') { const want = N.parts(d); if (w && s.parts === 1) return check(); if (s.parts !== want) return tap('cut', s.parts < want ? 1 : -1); return check(); }
+      if (s.phase === 'cut') { const want = N.parts(d); if (s.parts !== want) return tap('cut', s.parts < want ? 1 : -1); return check(); }
       if (s.phase === 'place') { const want = g.map((x, ii) => w && ii === 0 ? (x + 1 < n ? x + 1 : x - 1) : x), i = s.at.findIndex((x, ii) => x !== want[ii]); if (i < 0) return check();
         if (s.sel !== i) return tap('pt', i); return tap('mv', s.at[i] == null || s.at[i] < want[i] ? 1 : -1); }
       if (s.phase === 'then') { if (d.then === 'compare') { const c = N.cmp(d); return tap('cmp', w ? (c === 'lt' ? 'gt' : 'lt') : c); } const r = N.rnd(d); return tap('rnd', w ? 1 - r : r); }

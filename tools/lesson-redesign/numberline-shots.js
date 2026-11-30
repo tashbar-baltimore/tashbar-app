@@ -16,7 +16,7 @@ fs.mkdirSync(OUT, { recursive: true });
   await pg.route('**/*', r => r.request().url() === 'http://app.test/' ? r.fulfill({ contentType: 'text/html', body: K.page }) : r.abort());
   await pg.goto('http://app.test/');
   await pg.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 }); await pg.waitForTimeout(8000);
-  const shot = async (name, sel) => { await pg.waitForTimeout(350); await pg.evaluate(sel => { const el = document.querySelector(sel || '.ckn'); if (el) el.scrollIntoView({ block: sel ? 'end' : 'center' }); }, sel || null); await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(OUT, tag + '-' + name + '.jpg'), type: 'jpeg', quality: 70 }); };
+  const shot = async (name, sel) => { await pg.waitForTimeout(350); await pg.evaluate(sel => { const el = document.querySelector(sel || '.ckn'); if (el && innerWidth < 700) el.scrollIntoView({ block: 'end' }); else scrollTo(0, 0); }, sel || null); await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(OUT, tag + '-' + name + '.jpg'), type: 'jpeg', quality: 70 }); };
   const ev = (fn, arg) => pg.evaluate(fn, arg);
   const info = [];
   const open = (id, over) => ev(async ([id, over]) => { const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -46,18 +46,18 @@ fs.mkdirSync(OUT, { recursive: true });
   /* 1. the real lesson: MATH.FRAC.L05.04, Try it 4 */
   info.push(['open', await open('MATH.FRAC.L05.04')]); info.push(['to play', await toKit('your')]); info.push(['to numberline', await toType('numberline')]);
   await shot('1-start'); info.push(['start', await state()]);
-  await pointer(14); info.push(['tap line at 14 (0.70) for 0.75', await state()]);
-  await drag(5, 8); info.push(['drag Yehuda to 8', await state()]); await shot('2-placed-one-off');
-  info.push(['check (0.75 one off)', await tap('.ob-foot [data-obk=check]')]); info.push(['miss', await state()]); await shot('3-miss', '.ob-foot');
+  await pointer(4); info.push(['tap line at 4 (0.20) for 0.25', await state()]);
+  await drag(10, 14); info.push(['drag Yehuda to 14', await state()]); await shot('2-placed-one-off');
+  info.push(['check (0.25 one off)', await tap('.ob-foot [data-obk=check]')]); info.push(['miss', await state()]); await shot('3-miss', '.ob-foot');
   info.push(['arrow right', await tap('[data-obk=mv][data-k="1"]')]); info.push(['check', await tap('.ob-foot [data-obk=check]')]); info.push(['to compare', await state()]); await shot('4-compare');
-  info.push(['sign >', await tap('[data-obk=cmp][data-k="gt"]')]); info.push(['done', await state()]); await shot('5-done');
+  info.push(['sign <', await tap('[data-obk=cmp][data-k="lt"]')]); info.push(['done', await state()]); await shot('5-done');
 
   /* 2. cut first, as "Do it with me" (the guided count of spaces shows) */
-  info.push(['open cut', await open('MATH.FRAC.L05.04', { play: [{ type: 'numberline', from: 0, to: 2, d: 4, pts: ['3/4', '1 1/2'], cut: true, q: 'Bubby cuts each kugel into 4 equal pieces.', say: 'Cut each whole into fourths. Then place 3/4 and 1 1/2.' }, { type: 'cloze', t: '4/10 = ___/100', o: ['40', '4'], a: '40' }, { type: 'findall', grid: ['0.3', '0.03', '30/100', '3/100'], find: ['0.3', '30/100'] }] })]);
+  info.push(['open cut', await open('MATH.FRAC.L05.04', { play: [{ type: 'numberline', from: 0, to: 2, d: 4, pts: ['3/4', '1 3/4'], cut: true, q: 'Bubby made 2 kugels. She cuts them for Shabbos.' }, { type: 'cloze', t: '4/10 = ___/100', o: ['40', '4'], a: '40' }, { type: 'findall', grid: ['0.3', '0.03', '30/100', '3/100'], find: ['0.3', '30/100'] }] })]);
   info.push(['to play', await toKit('your')]); await ev(() => { A.play.ob.kit.list = 'do'; render(); });
   await shot('6-cut-start'); info.push(['cut +3', await tap('[data-obk=cut][data-k="1"]', 3)]); await shot('7-cut-fourths');
   info.push(['check cut', await tap('.ob-foot [data-obk=check]')]); info.push(['cut done', await state()]);
-  info.push(['arrow x3', await tap('[data-obk=mv][data-k="1"]', 3)]); info.push(['pick 1 1/2', await tap('[data-obk=pt][data-k="1"]')]); await pointer(6); await shot('8-fractions-guided');
+  info.push(['arrow x3', await tap('[data-obk=mv][data-k="1"]', 3)]); info.push(['pick 1 3/4', await tap('[data-obk=pt][data-k="1"]')]); await pointer(7); await shot('8-fractions-guided');
   info.push(['check', await tap('.ob-foot [data-obk=check]')]); info.push(['fractions done', await state()]); await shot('9-fractions-done');
 
   /* 3. rounding, then a learn-card picture */
