@@ -494,13 +494,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Wrap up: say it in *new words*, or ask the reader to act.' });
 
   /* ---------- batch 4: .14 .15 .16 .17 (master prompt 4.4: a big moment in every lesson, at most 2 slot screens; write is the last Try it only in .17) ---------- */
-  P['wpara3-bees-wide'] = P['wpara3-bees-wide'] || { file: 'wpara3-bees-wide.webp', w: 960, h: 384, alt: 'Two honey bees on a white flower with a yellow middle' };
+  P['wpara3-bees-wide'] = P['wpara3-bees-wide'] || { file: 'wpara3-bees-wide.webp', w: 960, h: 320, alt: 'Two honey bees on a white flower with a yellow middle' };
   P['wpara3-honeycomb-dipper'] = P['wpara3-honeycomb-dipper'] || { file: 'wpara3-honeycomb-dipper.webp', w: 660, h: 220, alt: 'A wooden honey dipper on a piece of honeycomb' };
 
   L('WRIT.PARA.L04.14', { style: 'mission', band: 'B23', pic: '🍯',
     today: 'Use facts, definitions and details', why: 'A definition helps your reader understand a new word.',
     hook: { kind: 'riddle', pic: '🍯',
-      m: { type: 'photo', id: 'wpara3-bees-wide', file: 'wpara3-bees-wide.webp', w: 960, h: 384, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the bee farm before Rosh Hashana' },
+      m: { type: 'photo', id: 'wpara3-bees-wide', file: 'wpara3-bees-wide.webp', w: 960, h: 320, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the bee farm before Rosh Hashana' },
       t: 'I am yellow dust. Bees carry me home.',
       q: 'What am I?',
       pay: '*Pollen*! The clue told you what it is: a *definition*.' },
@@ -515,13 +515,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Read the first sentence. Does it teach you anything?', 'Swap the repeat for what the thing is.'] } }],
     play: [
       { type: 'label', photo: 'wpara3-bees-wide', q: '',
-        spots: [{ x: 67, y: 50, lx: 85, ly: 15, name: 'a bug that makes honey' },
-          { x: 47, y: 45, lx: 45, ly: 8, name: 'yellow dust flowers make' },
-          { x: 30, y: 75, lx: 15, ly: 92, name: 'a soft white part of a flower' }],
-        extra: ['a box where bees live'],
-        story: 'Uri’s fact cards need definitions. Put each one on its pin.',
+        spots: [{ x: 67, y: 40, lx: 86, ly: 85, name: 'a bug that makes honey' },
+          { x: 47, y: 34, lx: 45, ly: 8, name: 'yellow flower dust' },
+          { x: 30, y: 70, lx: 14, ly: 90, name: 'a soft flower part' }],
+        extra: ['a home for bees'],
+        story: 'Each pin needs a definition from Uri’s cards.',
         say: 'Put each definition on the part it explains.',
-        how: ['Look at each pin. What is it?', 'Find the card that tells what that thing is.', 'One card is about something not in this picture.'] },
+        how: ['What is at each pin?', 'One card is not in this picture.'] },
       { type: 'write', m: { type: 'photo', id: 'wpara3-honeycomb-dipper', cap: 'Honeycomb on the honey table' },
         q: 'Hillel’s card needs a definition. What is honeycomb?', sentence: true, caps: true, min: 5, max: 16,
         keys: [{ w: ['wax', 'rooms', 'room', 'cells', 'cell', 'holes', 'hole', 'shapes', 'six sides', 'boxes', 'little', 'tiny', 'made of', 'built', 'place', 'where', 'home', 'house'], neg: false, tip: 'Tell what honeycomb is made of, or what it looks like.' },
@@ -594,7 +594,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         model: 'So set the pins before Shabbos, and the lights will wait for you.',
         say: 'Write an ending: sum it up, then why it matters.',
         how: ['Say what the timer does, in new words.', 'Tell why a family needs it.', 'Like this: “So feed your fish, and they will stay healthy.”'] },
-      { type: 'edit', mode: 'weak', m: { type: 'paper', rows: ['Daniel’s first try:', 'the ending is too vague.'], alt: 'Daniel’s first try at an ending' },
+      { type: 'edit', mode: 'weak', m: { type: 'paper', rows: ['Daniel’s first try is vague.'], alt: 'Daniel’s first try at an ending' },
         t: 'So the timer is good. It makes Shabbos nice. Set it sometime.',
         fix: [{ at: 'good.', to: 'helpful.', ok: ['handy.'], o: ['okay.', 'nice.'], why: 'That word tells what the timer does for you.', hint: 'Which word shows how it helps?' },
           { at: 'nice.', to: 'calm.', ok: ['restful.', 'peaceful.'], o: ['good.', 'fine.'], why: 'That word tells why it matters on Shabbos.', hint: 'How does Shabbos feel with a timer?' },
