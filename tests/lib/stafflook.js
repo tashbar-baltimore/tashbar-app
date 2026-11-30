@@ -1,5 +1,5 @@
 /* THE STAFF LOOK (Moshe 2026-11-30, cleared with the Head of School; rules docs/STAFF-LOOK-PLAN.md), on the real staff page + real server code,
-   MADE-UP boys only, at 1366x768 and 390x844, on Home, Today, Students and Reports:
+   MADE-UP boys only, at 1366x768 and 390x844, on Home, Today, Students, Reports and School:
    - no underlined words that do something (every action is a button);
    - every action button has the one staff button look (skx-btn);
    - every color tag is one of the seven in the key (and nothing else);
@@ -23,7 +23,7 @@ module.exports = async function staffLook(browser) {
           const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('aside.drawer,#sh-dlg,#skx-key'); };
           const o = {};
           o.underlined = [...document.querySelectorAll('a,button,[role=button]')].filter(e => vis(e) && /underline/.test(getComputedStyle(e).textDecorationLine)).map(e => e.textContent.trim().slice(0, 30));
-          o.notKit = [...document.querySelectorAll('[data-sh=do],.go,[data-st=lv],.st-b .lvb,[data-sh=idle],.rp-row button:not(.nmb),.rp-bar button')].filter(e => vis(e) && !e.closest('.sh-tlist') && !e.classList.contains('skx-btn')).map(e => e.textContent.trim().slice(0, 30));
+          o.notKit = [...document.querySelectorAll('[data-sh=do],.go,[data-st=lv],.st-b .lvb,[data-sh=idle],.rp-row button:not(.nmb),.rp-bar button,.sc-stat')].filter(e => vis(e) && !e.closest('.sh-tlist') && !e.classList.contains('skx-btn')).map(e => e.textContent.trim().slice(0, 30));
           o.badTags = [...document.querySelectorAll('.skx-tag')].filter(e => vis(e) && KEYS.filter(k => e.classList.contains(k)).length !== 1).map(e => e.className + ':' + e.textContent.trim().slice(0, 20));
           o.tabEmoji = !document.body.classList.contains('skx-noemoji') ? [] : [...document.querySelectorAll('#sh-top [data-sh=area]')].filter(e => /[☀-➿\u{1F300}-\u{1FAFF}]/u.test(e.textContent)).map(e => e.textContent.trim());
           o.pills = [...document.querySelectorAll('.chip')].filter(e => vis(e) && (!e.classList.contains('skx-pill') || e.classList.contains('skx-btn') || (e.classList.contains('on') && getComputedStyle(e).backgroundColor !== 'rgb(31, 42, 68)'))).map(e => e.textContent.trim().slice(0, 20));
@@ -33,7 +33,7 @@ module.exports = async function staffLook(browser) {
           return o;
         }, KEY);
       };
-      for (const area of ['home', 'today', 'students', 'reports']) {
+      for (const area of ['home', 'today', 'students', 'reports', 'school']) {
         const o = await look(area), tag = 'staff look (' + nm + ', ' + area + ')';
         if (o.underlined.length) fails.push(tag + ': underlined words that do something should be buttons: ' + o.underlined.join(' | '));
         if (o.notKit.length) fails.push(tag + ': action buttons without the staff button look: ' + o.notKit.join(' | '));
@@ -47,7 +47,7 @@ module.exports = async function staffLook(browser) {
       const key = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const b = document.getElementById('skx-keyb'); if (!b) return {}; b.click(); await s(400);
         const k = document.getElementById('skx-key'), rows = k ? k.querySelectorAll('.skx-tag').length : 0; document.body.click(); await s(300); return { open: !!k, rows, closed: !document.getElementById('skx-key') }; });
       if (!key.open || key.rows < 7 || !key.closed) fails.push('staff look (' + nm + '): the Color key should open with the seven colors and close with a tap outside (got ' + JSON.stringify(key) + ')');
-      if (!fails.length) oks.push('staff look (' + nm + '): Home, Today, Students and Reports: no underlined actions, one button look, pill choices, only the seven key colors, plain-word tabs, a Color key that opens and closes, the grade in its white box');
+      if (!fails.length) oks.push('staff look (' + nm + '): Home, Today, Students, Reports and School: no underlined actions, one button look, pill choices, only the seven key colors, plain-word tabs, a Color key that opens and closes, the grade in its white box');
     } catch (e) { fails.push('staff look (' + nm + '): could not run: ' + String(e && e.message || e).slice(0, 200)); }
     try { ctx && await ctx.close(); } catch (e) {}
   }
