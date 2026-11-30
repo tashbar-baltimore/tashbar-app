@@ -1,0 +1,244 @@
+{
+ "info": [
+  [
+   "open",
+   true
+  ],
+  [
+   "to longdiv",
+   "your 1"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 0,
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 259,
+     "bottom": 351,
+     "seen": true
+    },
+    "keys": {
+     "top": 398,
+     "bottom": 502,
+     "seen": true
+    },
+    "down": {
+     "top": 511,
+     "bottom": 563,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "round 1",
+   "ok ok ok ok ok ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 3,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 222,
+     "bottom": 389,
+     "seen": true
+    },
+    "keys": {
+     "top": 436,
+     "bottom": 539,
+     "seen": true
+    },
+    "down": {
+     "top": 548,
+     "bottom": 601,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "down",
+   "ok"
+  ],
+  [
+   "round 2 wrong top 5",
+   "ok ok ok ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 6,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 200,
+     "bottom": 442,
+     "seen": true
+    },
+    "keys": {
+     "top": 489,
+     "bottom": 593,
+     "seen": true
+    },
+    "down": {
+     "top": 601,
+     "bottom": 654,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "minus",
+   "ok ok"
+  ],
+  [
+   "down",
+   "ok"
+  ],
+  [
+   "round 3",
+   "ok ok ok ok ok ok"
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 4,
+    "typing": "",
+    "ok": false,
+    "msg": "Look: in round 2, 5 × 8 is more than 38. Try a smaller top digit.",
+    "frame": {
+     "top": 181,
+     "bottom": 348,
+     "seen": true
+    },
+    "keys": {
+     "top": 395,
+     "bottom": 499,
+     "seen": true
+    },
+    "down": {
+     "top": 508,
+     "bottom": 560,
+     "seen": true
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "round 2 right",
+   "ok ok ok ok ok ok"
+  ],
+  [
+   "down",
+   "ok"
+  ],
+  [
+   "round 3",
+   "ok ok ok ok ok ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 11,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 149,
+     "bottom": 466,
+     "seen": true
+    },
+    "keys": {
+     "top": 513,
+     "bottom": 616,
+     "seen": true
+    },
+    "down": {
+     "top": 625,
+     "bottom": 678,
+     "seen": false
+    },
+    "check": {
+     "top": 682,
+     "bottom": 750,
+     "seen": false
+    },
+    "footTop": 663,
+    "scrollX": false
+   }
+  ],
+  [
+   "check",
+   "ok"
+  ],
+  [
+   "",
+   {
+    "stage": "your",
+    "at": 11,
+    "typing": "",
+    "ok": false,
+    "msg": "",
+    "frame": {
+     "top": 149,
+     "bottom": 466,
+     "seen": true
+    },
+    "keys": {
+     "top": 513,
+     "bottom": 616,
+     "seen": true
+    },
+    "down": {
+     "top": 625,
+     "bottom": 678,
+     "seen": false
+    },
+    "check": null,
+    "footTop": 663,
+    "scrollX": false
+   }
+  ]
+ ],
+ "errs": []
+}
