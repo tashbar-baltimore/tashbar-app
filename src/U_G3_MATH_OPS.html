@@ -9,6 +9,52 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 (function (B, D) {
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
 
+  /* ---------- .01 Every times fact to 10 x 10 (levels, Rebbe's classroom) ---------- */
+  L('MATH.OPS.L04.01', { style: 'levels', band: 'B23', pic: '🏆', today: 'Every times fact to 10 × 10',
+    hook: { kind: 'fact', pic: '🏆', m: { type: 'photo', id: 'empty-classroom-desks', file: 'empty-classroom-desks.webp', w: 1100, h: 785, alt: 'An empty classroom with rows of desks and chairs facing the board', cap: 'Rebbe’s classroom' },
+      t: 'Many boys find *7 × 8* hard.', q: 'How can you find it fast?', pay: '*Break it apart*! 5 × 8 = 40. 2 × 8 = 16. Add them: 56.' },
+    learn: [
+      { t: 'Hard fact? *Break it apart* into easy ones.',
+        act: { type: 'area', w: 4, h: 7, ask: 'multiply', unit: 'chumashim', askq: 'Which way finds all the chumashim?', o: ['5 × 4 + 2 × 4 = 28', '7 + 4 = 11', '5 × 4 + 2 = 22'], a: '5 × 4 + 2 × 4 = 28', q: 'Yehuda lines up 7 rows of 4 chumashim',
+          say: 'Cover 7 rows of 4. Then pick the way that works.', how: ['Cover 5 rows first: 5 × 4.', 'Then 2 more rows: 2 × 4.'] } },
+      { t: 'Six nines? *Five nines* and one more nine.',
+        act: { type: 'blocks', n: 54, story: '6 × 9', find: '5 nines, then 1 more nine', say: 'Build 5 nines. Then add one more nine.', how: ['5 × 9 is 4 tens and 5 ones.', 'Add 9 more ones. Trade 10 ones for a ten.'] } },
+      { t: '*Turn it around*: the answer stays the same.',
+        act: { type: 'cloze', t: '6 × 9 = 54. So 9 × 6 = ___.', o: ['54', '45', '15'], a: '54', say: 'Tap the answer for 9 × 6.', how: ['9 × 6 has the same numbers as 6 × 9.', 'Turned around, the answer stays the same.'] } }],
+    play: [
+      { type: 'findall', q: 'Rebbe’s chart. Some facts have an easy rule.', grid: ['9 × 10', '7 × 6', '2 × 8', '6 × 1', '8 × 7', '5 × 4', '9 × 9', '0 × 7'],
+        find: ['9 × 10', '2 × 8', '6 × 1', '5 × 4', '0 × 7'], findSay: 'fact with an easy rule',
+        say: 'Tap every fact with an easy rule.', how: ['Easy rules: times 0, 1, 2, 5 and 10.', 'Look for one of those numbers.'] },
+      { type: 'organizer', shape: 'web', center: '48', hub: 'Makes 48', slots: ['Way 1', 'Way 2', 'Way 3'], title: 'Facts that make 48', cards: ['6 × 8', '8 × 6', '5 × 8 + 8'], extra: ['7 × 7', '5 × 9'],
+        say: 'Build the web: every way to make 48.', how: ['Turn it around: 6 × 8 is 8 × 6.', 'Break it apart: 5 eights, then one more 8.'] },
+      { type: 'edit', mis: true, t: 'Yehuda filled in Rebbe’s chart. 7 × 6 = 44. 6 × 9 = 54. 8 × 4 = 34.',
+        fix: [{ at: '44', to: '42', o: ['40', '48'], why: '5 × 6 and 2 × 6 make 42.', hint: 'Break 7 into 5 and 2.' }, { at: '34', to: '32', o: ['30', '36'], why: 'Double 8 is 16. Double 16.', hint: 'Times 4 is two doubles.' }],
+        say: 'Find the two wrong answers. Tap each one and fix it.', how: ['Check each fact a quick way.', 'Break it apart, or double it.'] }],
+    done: 'You can find *every fact* to 10 × 10.' });
+
+  /* ---------- .02 Divide: a times question backwards (teachback, getting ready for the Seder) ---------- */
+  L('MATH.OPS.L04.02', { style: 'teachback', band: 'B23', pic: '🔍', today: 'Divide by asking a times question backwards',
+    hook: { kind: 'mystery', pic: '🔍', m: { type: 'photo', id: 'seder-plate-simanim', file: 'seder-plate-simanim.webp', w: 1024, h: 768, alt: 'A Seder plate with its foods for the Pesach Seder', cap: 'Getting ready for the Seder' },
+      t: 'Akiva’s Haggados box has a torn label. It says *6 × ▢ = 24*.', q: 'What number is missing?', pay: '*4*! 24 ÷ 6 asks: 6 times what makes 24?' },
+    learn: [
+      { t: '*Divide* asks a times question backwards.',
+        act: { type: 'storymap', q: '24 Haggados, 6 at each table. How many tables?', slots: ['The question', 'Think times', 'The times fact', 'The answer'], cards: ['24 ÷ 6 = ?', '6 × ? = 24', '6 × 4 = 24', '4'], extra: ['6 + 4 = 10'],
+          say: 'Put each step of 24 ÷ 6 in its box.', how: ['Divide asks: 6 times what makes 24?', 'Count by 6s until you reach 24.'] } },
+      { t: 'Times goes *forward*. Divide goes backward.',
+        act: { type: 'cloze', t: '7 × 3 = 21. So 21 ÷ 3 = ___.', o: ['7', '3', '63'], a: '7', say: 'Tap the answer for 21 ÷ 3.', how: ['21 ÷ 3 asks: 3 times what makes 21?', 'Look at the times fact above it.'] } },
+      { t: 'Every divide has a *times fact* inside.',
+        act: { type: 'match', pairs: [['42 ÷ 6', '6 × 7 = 42'], ['40 ÷ 5', '5 × 8 = 40'], ['27 ÷ 3', '3 × 9 = 27']],
+          say: 'Match each divide to the times fact that solves it.', how: ['Read the divide: big number ÷ small number.', 'The times fact is: small number × ? = big number.'] } }],
+    play: [
+      { type: 'barmodel', story: 'Tzvi has 35 matzah crackers. He puts 5 on each plate. How many plates?', shape: 'times', choose: ['join', 'times'], vals: { big: 35, small: 5 }, ask: 'times', unit: 'plates',
+        say: 'Build the bars. Find how many plates.', how: ['Divide asks: 5 times what makes 35?', 'Count by 5s until you reach 35.'] },
+      { type: 'write', q: 'Tzvi has 32 cups. He puts 8 on each tray. He fills 4 trays. Why 4?',
+        keys: [{ w: ['8 × 4 = 32', '4 × 8 = 32', '8 times 4 is 32', '4 times 8 is 32'], tip: 'Write the times fact: 8 times what makes 32?' }], min: 4, max: 20, model: '8 × 4 = 32, so 32 ÷ 8 = 4.',
+        say: 'Write the times fact that proves it.', how: ['Divide asks: 8 times what makes 32?', 'Write that times fact. Then say so.'] },
+      { type: 'tiles', q: 'Akiva has 36 cups. 9 go at each table.', w: ['36 ÷ 9 = ?', '9 × 4 = 36', 'So 36 ÷ 9 = 4'], extra: ['9 + 4 = 13', 'So 36 ÷ 9 = 27'],
+        say: 'Build the steps for 36 ÷ 9.', how: ['Start with the divide question.', 'Then the times fact. Then the answer.'] }],
+    done: 'You *divide* by asking: times what makes it?' });
+
   /* ---------- .04 Easy times: 0, 1, 2, 5, 10 (discover, the class pushka) ---------- */
   L('MATH.OPS.L04.04', { style: 'discover', band: 'B23', pic: '🪙', today: 'Easy times: 0, 1, 2, 5 and 10',
     hook: { kind: 'riddle', pic: '❓', t: 'I am a number. Any number *times* me stays the same.',
@@ -75,6 +121,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Build the bars for 8 rows of 6.', how: ['One short bar is one row of 6.', 'Times 8: double 6 three times.'] }],
     done: '*7s, 8s, 9s*: each has a quick way.' });
 
+  /* ---------- .07 Fair shares (mission, the Lag Ba'omer trip snacks) ---------- */
+  L('MATH.OPS.L04.07', { style: 'mission', band: 'B23', pic: '🍪', today: 'Divide: share equally, or make equal groups',
+    hook: { kind: 'wouldyou', pic: '🍪', m: { type: 'photo', id: 'chocolate-chip-cookies', file: 'chocolate-chip-cookies.webp', w: 729, h: 640, alt: 'A white bowl full of chocolate chip cookies', cap: 'The trip cookies' },
+      t: 'Ezra has *18 cookies* for Lag Ba’omer.', q: 'Share them among 3 boys or 6?', pay: '3 boys: *6 each*. 6 boys: *3 each*. More boys, smaller shares!' },
+    learn: [
+      { t: 'Share *equally*: deal them out one by one.', m: { type: 'emoji', e: '🍪', n: 12, rows: true, group: 4 },
+        act: { type: 'cloze', t: '12 cookies dealt to 3 boys. Each boy gets ___.', o: ['4', '3', '9'], a: '4', say: 'Count one boy’s row. Tap the number.', how: ['Each row is one boy.', 'Count the cookies in one row.'] } },
+      { t: '3 in each bag? Count the bags. That is *divide* too.',
+        m: { type: 'table', head: ['', 'Sharing', 'Bags'], rows: [['We know', 'How many boys', 'How many in a bag'], ['We find', 'How many each', 'How many bags'], ['We write', '12 ÷ 3 = 4', '12 ÷ 3 = ?']] },
+        act: { type: 'barmodel', story: 'Yosef has 12 pretzels. He puts 3 in each bag. How many bags does he fill?', shape: 'times', choose: ['join', 'times'], vals: { big: 12, small: 3 }, ask: 'times', unit: 'bags',
+          say: 'Build the bars. Find how many bags.', how: ['The long bar is all 12.', 'Each short bar is one bag of 3.'] } },
+      { who: { q: '*15 ÷ 3*: 15 pretzels shared equally among 3 boys.', o: [['Ezra', '12 each'], ['Yosef', '5 each']], a: 1, why: '*Divide* means share: 3 × 5 = 15.' } }],
+    play: [
+      { type: 'organizer', shape: 'compare', title: 'Two kinds of divide', q: 'Sharing: 20 pretzels among 4 boys. Bags: 20 pretzels, 5 in each bag.', cols: ['Sharing', 'Bags'], rows: ['We know', 'We find'],
+        cards: ['4 boys', '5 in each bag', '5 each', '4 bags'], extra: ['16 each'],
+        say: 'Fill in the chart for both stories.', how: ['Sharing: you know the boys. Find each share.', 'Bags: you know each bag. Find the bags.'] },
+      { type: 'findall', q: 'Ezra has 24 rugelach for the bus.', grid: ['3 boys, 8 each', '4 boys, 6 each', '5 boys, 5 each', '6 boys, 4 each', '7 boys, 3 each', '8 boys, 3 each'],
+        find: ['3 boys, 8 each', '4 boys, 6 each', '6 boys, 4 each', '8 boys, 3 each'], findSay: 'fair way to share 24',
+        say: 'Tap every fair way to share 24.', how: ['Check it: boys times each one.', 'Fair means 24, no more and no less.'] },
+      { type: 'sort', bins: ['Sharing', 'Grouping'], cards: [['18 cookies, 3 boys. How many each?', 0], ['18 cookies, 3 in a bag. How many bags?', 1], ['20 pens, 5 in a box. How many boxes?', 1], ['20 pens, 4 boys. How many each?', 0], ['16 seforim, 4 on a shelf. How many shelves?', 1], ['16 seforim, 2 shelves. How many on each?', 0]],
+        say: 'Sort each story: sharing or grouping.', how: ['Know how many boys or shelves? Sharing.', 'Know how many in each? Grouping.'] }],
+    done: 'You *divide* two ways: share it out, or make groups.' });
+
   /* ---------- "How to do it" for the check questions (plan: Unfair check questions, items 7 and 8): the lesson's own quick way, nothing worked out ---------- */
   var WAY = { 9: 'Find 10 × N. Take away one N.', 8: 'Double N three times.', 7: 'Find 5 × N and 2 × N. Add them.', 6: 'Find 3 × N. Then double it.',
     4: 'Double N. Then double again.', 3: 'Double N. Then add one more N.', 5: 'Times 5 is half of times 10.\nFind N tens. Then take half.',
@@ -88,11 +157,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     if ((m = q.match(/(\d+) packs? of \w+\. Each pack has (\d+)/i)) || (m = q.match(/(\d+) [\w ]+?\. Each [\w ]+? gets (\d+)/i)) || (m = q.match(/(\d+) rows[\w ]*\. Each row has (\d+)/i)))
       return m[1] + (+m[1] === 1 ? ' group' : ' groups') + ' of ' + m[2] + ' is ' + m[1] + ' × ' + m[2] + '.\n' + way(+m[1], +m[2], order) + '\nType it.';
     return ''; }; }
-  var S = { 'MATH.OPS.L04.04': 'Times 0 is 0. Times 1 stays the same. Times 10 puts a 0 on the end.\nTimes 5 is half of times 10.\nFor a missing number, count by the number you know. Count your counts.',
+  /* .01: easy rules, then break apart (5 and the rest); never works it out. .02: ab ÷ a asks a × ? = ab. .07 keeps packs/HowToDo.html (fair as it is). */
+  function steps01(a, b) { var big = Math.max(a, b), sm = Math.min(a, b), e = [0, 1, 10, 2, 5];
+    for (var i = 0; i < e.length; i++) if (a === e[i] || b === e[i]) return way(a, b, e);
+    if (big > 5) return 'Break it apart. Split ' + big + ' into 5 and ' + (big - 5) + '.\nFind 5 × ' + sm + ' and ' + (big - 5) + ' × ' + sm + '.\nAdd them.';
+    return way(a, b, [3, 4]); }
+  function f01(it) { var q = String((it && it.q) || ''), m;
+    if ((m = q.match(/Which is (\d+)\s*×\s*(\d+)/i))) return steps01(+m[1], +m[2]) + '\nTap the choice that matches.';
+    if ((m = q.match(/(\d+)\s*×\s*(\d+)\s*=\s*\?/))) return steps01(+m[1], +m[2]) + '\nType it.';
+    if ((m = q.match(/in (\d+) rows with (\d+) in each row/i))) return m[1] + ' rows of ' + m[2] + ' is ' + m[1] + ' × ' + m[2] + '.\n' + steps01(+m[1], +m[2]) + '\nType it.';
+    return ''; }
+  function f02(it) { var q = String((it && it.q) || ''), m;
+    if ((m = q.match(/helps you solve (\d+)\s*÷\s*(\d+)/i))) return m[1] + ' ÷ ' + m[2] + ' asks: ' + m[2] + ' × ? = ' + m[1] + '.\nWhich fact fills in the ?\nTap it.';
+    if ((m = q.match(/(\d+)\s*×\s*\?\s*=\s*(\d+)/))) return 'Count by ' + m[1] + 's until you reach ' + m[2] + '.\nCount your counts.\nType it.';
+    if ((m = q.match(/(\d+)\s*÷\s*(\d+)\s*=\s*\?/))) return m[1] + ' ÷ ' + m[2] + ' asks: ' + m[2] + ' × ? = ' + m[1] + '.\nCount by ' + m[2] + 's until you reach ' + m[1] + '.\nCount your counts. Type it.';
+    return ''; }
+  var FN = { 'MATH.OPS.L04.01': f01, 'MATH.OPS.L04.02': f02 };
+  var S = { 'MATH.OPS.L04.01': 'Easy rules first: times 0, 1, 2, 5 and 10.\nTurn it around if that helps.\nOr break it apart: 5 groups and the rest. Add them.',
+    'MATH.OPS.L04.02': 'Divide asks a times question backwards.\n24 ÷ 6 asks: 6 × ? = 24.\nCount by 6s until you reach 24. Count your counts.',
+    'MATH.OPS.L04.04': 'Times 0 is 0. Times 1 stays the same. Times 10 puts a 0 on the end.\nTimes 5 is half of times 10.\nFor a missing number, count by the number you know. Count your counts.',
     'MATH.OPS.L04.05': 'Times 3: double, then one more group.\nTimes 4: double, then double again.\nTimes 6: find times 3, then double it.',
     'MATH.OPS.L04.06': 'Times 9: times 10, take away one group.\nTimes 8: double three times.\nTimes 7: times 5 plus times 2.' };
   /* packs/HowToDo.html assigns TL_DO entries later with Object.assign; this unit's steps must win (the same way as src/U_G3_MATH_ALG.html). */
-  Object.keys(S).forEach(function (id) { var H = { s: S[id], f: opsStepsFor(ORDERS[id]), unit: 'U_G3_MATH_OPS' };
+  Object.keys(S).forEach(function (id) { var H = { s: S[id], f: FN[id] || opsStepsFor(ORDERS[id]), unit: 'U_G3_MATH_OPS' };
     try { Object.defineProperty(D, id, { get: function () { return H; }, set: function () {}, enumerable: true, configurable: true }); } catch (e) { D[id] = H; } });
 })(window.ONE_BITE, window.TL_DO);
 </script>
