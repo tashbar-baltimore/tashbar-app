@@ -1,0 +1,30 @@
+# Staff pages: a clean, professional look (PLAN, test pictures only; nothing live yet)
+
+Moshe (30 Nov 2026), cleared with the Head of School to change the staff pages: "make sure that things are navigable and clear, easy to find and easy to read ... making underlined things that are supposed to be buttons into buttons, making buttons of uniform size and shape and a color coding system with a key so teachers can reference it." Adults, not boys: **no gold main button, no main/quiet, no "Are you sure?" pop-ups.**
+
+## The shapes (each shape means one thing)
+- **Rounded rectangle (8 px corners) = an action button.** One look everywhere: white, 1 px gray border (#D5DAE1), dark words (#111827), 36 px tall, 14 px semibold; light gray on hover. Every underlined link that does something becomes one. No emojis inside buttons (see "Emojis" below).
+- **Pill = a choice you pick or filter by** (Everyone / Working now / Not started, days, boys, groups). Picked = filled dark navy (#1F2A44) with white words.
+- **Circle (36 px) = an icon-only button** (✕, ⋯, ‹).
+- **Square tag (4 px corners) = a color label, information only** (never tapped).
+- **Top bar tabs:** plain words; the page you are on bold and underlined (on a phone the bottom menu is white, a line above the current page).
+- **Tappable rows** (a boy, the "More for today" list): the whole row is the button, › at the end.
+
+## The colors (with a "Color key" button next to Sign out on every page)
+| Tag | Means | Colors (background / words) |
+|---|---|---|
+| Needs help | stuck, or needs you now | #FDECEC / #B42318 (Moshe: keep this soft red; option B adds a small red dot) |
+| Waiting on you | work to check, a note to answer | #FEF3C7 / #92400E |
+| Done | finished, mastered, on track | #E7F6EE / #146C43 |
+| In progress | working now, counts | #E8F0FE / #1D4ED8 |
+| Not started | not started, or off | #F1F3F6 / #4B5563 |
+| Subject | Math, Chumash ... | #FCE7F3 / #9D174D (Moshe: pink stays) |
+| Level | Level 4 | #EFEAFE / #5B21B6 |
+No money (green or T$) on staff screens. Number boxes on Today get a thin left bar in their color.
+
+## Emojis: may have to come back
+The test look takes emojis out of the top bar, buttons and headings. **Moshe (30 Nov): the Head of School is attached to the emojis, so this may be reverted.** Build it so emojis are removed in ONE place (one switch in the staff look file), not by editing every page, so turning them back on is one line.
+
+## Status
+- Test pictures of Home and Today (made-up school): the test layer is `STAFFKIT=file.js node tools/screens/staff.js OUT TAG teacher home,today`.
+- Next: Moshe approves the look; list every staff page's links/buttons/status; build page by page (Home and Today first), pictures before each goes live.
