@@ -31,3 +31,8 @@
 | Learn | order: build the ending (photo) · findall: the lines that belong in an ending | mountain picture · tiles: a rising event for a flat plan | tiles: the Topic line (photo) · evidence: the fact from the article |
 | Try it | storymap: restate / sum up / final thought (why) · evidence: the ending that makes a mistake (why) · write a final thought (last) | organizer mountain (why) · write a rising event · evidence: the plan that skips the climb (why) | storymap TREE (why) · write the Explain line · findall: reasons from the text (why) |
 | Real making | storymap, write | organizer, write | storymap, write |
+
+## Batch 2 as built after 3 review rounds (the file wins over the table above)
+- Try it order as built: .04 storymap, evidence, write; .05 timeline (a story path), write, evidence; .06 write, storymap, findall. Write is never the last Try it; the organizer is in .05's Learn only.
+- Round 1 had 2s (flat plan and skips-the-climb taught differently from how the checks mean them; sewing on Yom Tov; judges that let the taught mistakes through). Round 2 had 2s (fair final thoughts and Explain lines refused; printed answers; Shmuel's side unnamed). Round 3 had 2s (the Explain judge took lines with no proof; the coat-rack wrong card was judged by a different standard; the lost-siddur "right" plans had no turning point). All fixed; every write judge tested with the reviewers' own sentences.
+- Bored-boy test: repeated settings and names, answers always in the same place. Fixed: new settings (old-age home, bike trail, lobby coats), new names, answers in varied places.
