@@ -20,10 +20,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     today: 'Commas and quotation marks with a speaker tag',
     hook: {
       kind: 'notice', pic: '💬',
-      m: pic('lang-mech-l0502-hook', 'core-c45-b5-ch4.webp', 'Reb Shimon and the boys talk and laugh at the Shabbos table in the lighthouse', 'Reb Shimon is Tzvi Hirsch\'s great-uncle.', 1100, 330),
-      t: 'Tzvi Hirsch wrote the talk. Reb Shimon asked who knows Dovid said yes.',
-      q: 'No commas, no quotation marks. Who said what?',
-      pay: 'Reb Shimon asked, "Who knows?" Dovid said, "Yes." *Quotation marks* show who said what.'
+      m: pic('lang-mech-l0502-hook', 'core-c45-b5-ch4.webp', 'Reb Shimon and the boys talk and laugh at the Shabbos table in the lighthouse', 'After Shabbos, Tzvi Hirsch wrote down this lunch talk.', 1100, 370),
+      t: 'Reb Shimon asked who knows Dovid said yes.',
+      q: 'Who said what?',
+      pay: 'Was it "Who knows Dovid?" or "Who knows?" *Quotation marks* show the exact words.'
     },
     learn: [
       { t: 'A *speaker tag* tells who is talking: Reb Shimon said.',
@@ -34,23 +34,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { who: { q: 'Nosson makes a guess. How should Tzvi Hirsch write it?', o: [['Binyamin', '"Is it Moshe?," Nosson asked.'], ['Avrumi', '"Is it Moshe?" Nosson asked.']], a: 1, why: 'The *question mark* does the job. No comma.' } }
     ],
     play: [
-      { type: 'dictation', m: pic('lang-mech-l0502-t1', 'core-c45-b5-ch3.webp', 'Reb Shimon lights the Shabbos candles while the boys watch', 'Before Shabbos, at the candles'),
-        story: 'The boys wait by the candles. Reb Shimon smiles. He has one more for them. Tzvi Hirsch writes down his question.',
-        hear: 'Reb Shimon asked, "Who has the next one?"', w: ['Reb', 'Shimon', 'asked,', '"Who', 'has', 'the', 'next', 'one?"'], extra: ['asked', 'one?",'],
+      { type: 'dictation', m: pic('lang-mech-l0502-t1', 'core-c45-b5-ch11.webp', 'Two boys read an old book at a table while Reb Shimon looks on', 'Motzei Shabbos: Tzvi Hirsch and Nosson at the table', 1100, 420),
+        story: 'It is Motzei Shabbos. Tzvi Hirsch writes his page about lunch.',
+        hear: 'Reb Shimon asked, "Who has the next one?"', w: ['Reb Shimon', 'asked,', '"Who has', 'the next one?"'], extra: ['asked', 'the next one?",'],
         say: 'Build what Reb Shimon asked, with the tag first.',
-        how: ['Start with who is talking: the speaker tag.', 'A tag that comes first needs a mark after it.', 'His words go inside the quotation marks.'],
+        how: ['Start with the speaker tag. It needs a mark after it.', 'His words go inside the quotation marks.'],
         why: { q: 'Why is there a comma after asked?', o: ['The tag comes before his words.', 'Reb Shimon is asking a question.', 'The sentence is over.', 'It starts a list.'], a: 'The tag comes before his words.' } },
       { type: 'organizer', shape: 'compare', m: pic('lang-mech-l0502-t2', 'core-c45-b5-ch10.webp', 'The boys draw a big chart on a table while Reb Shimon watches', 'The boys draw a chart'),
-        story: 'After Shabbos, Tzvi Hirsch draws a chart for the class book. The tag-first lines are done. Now he flips each one.',
+        story: 'After Shabbos, Tzvi Hirsch draws a chart for the class book. The tag-first lines are done. Now each line gets the tag after.',
         cols: ['Tag first', 'Tag after'], rows: ['👦 Avrumi', '👦 Dovid', '👦 Nosson'],
         cards: ['Avrumi said, "Think hard."', '"Think hard," Avrumi said.', 'Dovid said, "I need a hint."', '"I need a hint," Dovid said.', 'Nosson asked, "Is it Eli?"', '"Is it Eli?" Nosson asked.'],
         show: [0, 2, 4], extra: ['"I need a hint", Dovid said.'],
-        say: 'Put each flipped line next to its tag-first line.',
+        say: 'Put each tag-after line next to its tag-first line.',
         how: ['Find the same words in each row.', 'Tag after? Look where the comma sits.', 'A question mark needs no comma.'],
-        why: { q: 'Why is the comma inside after "hint"?', o: ['Commas go inside the closing marks.', 'Dovid likes commas.', 'It ends the whole sentence.', 'Dovid is asking.'], a: 'Commas go inside the closing marks.' } },
-      { type: 'edit', m: pic('lang-mech-l0502-t3', 'core-c45-b5-ch11.webp', 'Two boys read an old book together while Reb Shimon looks on', 'Reading it back'),
-        story: 'Tzvi Hirsch and Nosson read his page back. Every speaker tag must be right. They find four mistakes.',
-        t: 'Reb Shimon asked "Who built the teivah?" "Is it Noach?," Nosson asked. "I think so." Dovid said. "Yes, it is", Reb Shimon said.',
+        why: { q: 'Why is the comma inside after "hint"?', o: ['Commas go inside the closing marks.', 'Commas always go after said.', 'It ends the whole sentence.', 'Dovid is asking.'], a: 'Commas go inside the closing marks.' } },
+      { type: 'edit', q: 'Tzvi Hirsch\'s page',
+        t: 'Reb Shimon asked "Who built the ark?" "Is it Noach?," Nosson asked. "I think so." Dovid said. "Yes, it is", Reb Shimon said.',
         fix: [
           { at: 'asked', n: 0, to: 'asked,', o: ['asked.', 'asked?'], why: 'A tag that comes first gets a comma.', hint: 'Look at the end of the tag.' },
           { at: 'Noach?,"', to: 'Noach?"', o: ['Noach,"', 'Noach"?'], why: 'A question mark is enough. No comma after it.', hint: 'Look at the marks after his question.' },
@@ -70,42 +69,42 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     today: 'Capitals for titles, names and places',
     hook: {
       kind: 'whatswrong', pic: '📚',
-      m: pic('lang-mech-l0503-hook', 'core-t-cover-e45.webp', 'A boy on a library ladder reaches for a book', 'The shul library', 1100, 520),
+      m: pic('lang-mech-l0503-hook', 'core-t-cover-e45.webp', 'A boy on a library ladder reaches for a book', 'The shul library', 1100, 825),
       t: 'Avraham Chaim helps in the shul library. One book title says: the missing esrog.',
       q: 'How many of its words need a capital?',
       o: ['1', '2', '3'],
       pay: 'All *three*: The Missing Esrog. The first word of a title always gets one.'
     },
     learn: [
-      { t: 'A *title* starts with a capital. Most of its words get one too.', m: { type: 'tiles', w: ['The', 'Map', 'in', 'Zeidy\'s', 'Attic'], hi: [0, 1, 3, 4] } },
+      { t: 'A *title* starts with a capital. Big words get one too: Map, Attic.', m: { type: 'tiles', w: ['The', 'Map', 'in', 'Zeidy\'s', 'Attic'], hi: [0, 1, 3, 4] } },
       { t: 'These *short words* stay small: a, an, the, and. Also of, to, in, on, at, for. Only in the middle!',
         act: { type: 'findall', story: 'Another book title: shabbos at the lighthouse', grid: ['shabbos', 'at', 'the', 'lighthouse'], find: ['shabbos', 'lighthouse'], findSay: 'word that needs a capital',
           say: 'Tap each word that needs a capital.', how: ['Is it the first word? It gets a capital.', 'Is it on the short-word list, in the middle? It stays small.'] } },
-      { t: '*Exact names* get capitals: Dr. Stern, Lake Roland. *Plain words* stay small: a doctor, a lake. Lake and town are *plain place words*. Inside a name, lake gets a capital.',
-        act: { type: 'sort', bins: ['Exact name: capital', 'Plain word: small'], cards: [['mr. bloom', 0], ['our teacher', 1], ['dr. stern', 0], ['the doctor', 1], ['lake erie', 0], ['a town', 1]],
-          say: 'Sort each one: exact name or plain word.', how: ['Does it name just one person or place?', 'Mr. or Dr. before a name is part of the name.'] } }
+      { t: '*Exact names* get capitals: Rabbi Toledano, Baltimore. *Plain words* stay small: our rabbi, a city.',
+        m: { type: 'organizer', shape: 'compare', cols: ['Plain word: small', 'Exact name: capital'], rows: ['🧑 a teacher', '🩺 a doctor'], cards: ['our teacher', 'Mr. Bloom', 'the doctor', 'Dr. Stern'] } },
+      { t: 'Lake and town are *plain place words*. Inside a name, Lake gets a capital.',
+        act: { type: 'cloze', t: 'We went fishing at ___ Roland.', o: ['Lake', 'lake'], a: 'Lake', say: 'Put the right word in the gap.', how: ['Is lake part of a place name here?'] } }
     ],
     play: [
-      { type: 'tiles', m: pic('lang-mech-l0503-t1', 'core-t-mybook.webp', 'A wooden shelf of handmade books with colorful covers', 'The shul newsletter corner', 1100, 400),
-        story: 'Refael Dahan writes a note for the shul newsletter. He wants every capital right.',
+      { type: 'tiles', hear: 'After shul, Rabbi Toledano took us to Lake Roland.',
+        story: 'Refael Dahan writes a note for the shul news sheet. He tells where the boys went. Tap Hear it, then build his note.',
         w: ['After', 'shul,', 'Rabbi', 'Toledano', 'took us to', 'Lake', 'Roland.'], extra: ['Shul,', 'rabbi', 'lake'],
         say: 'Build Refael\'s note with the right capitals.',
         how: ['The first word always gets a capital.', 'Exact name or plain word? Ask of each one.'],
         why: { q: 'Why does Lake get a capital here?', o: ['It is part of the name Lake Roland.', 'Every lake gets a capital.', 'It is a long word.', 'It ends the sentence.'], a: 'It is part of the name Lake Roland.' } },
       { type: 'write', m: pic('lang-mech-l0503-t2', 'core-c45-b2-cover.webp', 'A book cover: two boys on a mountain rock at dawn', 'A new book for the library'),
-        q: 'Avraham Chaim wrote this title: Lost On The Ridge Trail. Tell him what to fix, and why.',
+        q: 'Avraham Chaim made a card for a new book. He wrote: Lost On The Ridge Trail. Tell him what to fix, and why.',
         keys: [{ w: ['small', 'lowercase', 'lower case', 'lower', 'little letter', 'no capital', 'not capital', 'not a capital', 'without a capital', 'not get a capital', 'no capitals', 'not capitals'], tip: 'Tell him how On and The should look.' },
-          { w: ['short', 'tiny', 'little', 'small word', 'small words', 'middle', 'list', 'not important', 'unimportant', 'not big', 'little word', 'little words'], tip: 'Tell him why: what kind of words are they?' }],
+          { w: ['short', 'tiny', 'little', 'small word', 'small words', 'middle', 'list', 'not important', 'unimportant', 'not big', 'little word', 'little words', 'not the first', 'not first'], tip: 'Tell him why: what kind of words are they?' }],
         min: 5, max: 30, model: 'On and The should be small, because they are short words in the middle.',
         say: 'Write what to fix, and why.', how: ['Tell him how On and The should look.', 'Then tell him why.'] },
-      { type: 'dictation', m: pic('lang-mech-l0503-t3', 'core-c45-b1-cover.webp', 'A book cover: four boys stare into an empty silver box', 'The first book on the new shelf'),
-        story: 'The new shelf is full. Avraham Chaim asks which book to read first. Rabbi Toledano points to one.',
+      { type: 'dictation', q: 'Rabbi Toledano\'s choice',
         hear: 'Rabbi Toledano said, "Read The Missing Esrog."', w: ['Rabbi', 'Toledano', 'said,', '"Read', 'The', 'Missing', 'Esrog."'], extra: ['rabbi', 'the', 'esrog."'],
         say: 'Build what Rabbi Toledano said.',
         how: ['Listen, then start with who is talking.', 'His name and the book title need capitals.', 'Check the comma and the marks too.'],
         why: { q: 'Why does The get a capital in the middle?', o: ['It is the first word of the title.', 'It is a short word.', 'It ends his words.', 'It comes after a comma.'], a: 'It is the first word of the title.' } }
     ],
-    done: 'First words, title words and *exact names* get capitals.'
+    done: 'Titles: first word and big words get capitals. Short words in the middle stay small. *Exact names* get capitals too.'
   });
 
   /* "How to do it" boxes for the check questions (src/CoreDataG5.html, texts as fixed in this pull request). Each shows the way, never the answer. */
