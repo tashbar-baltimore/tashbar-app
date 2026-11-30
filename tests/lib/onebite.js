@@ -77,11 +77,23 @@ function obkStep(wrong) {
       const i = d.fix.findIndex((x, ii) => !s.done[ii]); if (i < 0) return 'edit has no mistake left';
       if (s.sel !== i) { if (w) { const o = tk.findIndex((t, ii) => !d.fix.some(x => wi(x) === ii)); if (o >= 0) return tap('w', o); } return tap('w', wi(d.fix[i])); }
       return tap('fx', w ? s.ch[i].findIndex((o, j) => o !== String(d.fix[i].to) && !(s.off[i] || {})[j]) : s.ch[i].indexOf(String(d.fix[i].to))); }
+    case 'protractor': { const want = w ? 180 - d.angle : d.angle;
+      if (d.mode === 'draw') { if (s.ray !== want) return tap('turn', s.ray < want ? (want - s.ray >= 10 ? 10 : 5) : (s.ray - want >= 10 ? -10 : -5)); return check(); }
+      const w2 = String(want); if (s.typed !== w2) { if (s.typed && w2.indexOf(s.typed) !== 0) return tap('key', 'del'); return tap('key', w2[s.typed.length]); } return check(); }
     case 'polygon': { if (s.closed) return check(); const x = OBK.init(d); OBK.types.polygon.solve(d, x); const path = w && x.v.length > 3 ? x.v.slice(0, -1) : x.v;   /* a wrong try: one corner short */
       if (s.v.length && (s.v.length > path.length || s.v.some((p, i) => !path[i] || p[0] !== path[i][0] || p[1] !== path[i][1]))) return tap('clear');
       const nx = s.v.length < path.length ? path[s.v.length] : path[0]; return tap('dot', nx.join(',')); }
+    case 'ruler': { if (d.slide !== false && s.pos > 0 && !w) return tap('mv', -1); const want = w ? String(s.pos > 0 ? s.pos + d.len : d.len + 1) : String(d.len);
+      if (s.typed !== want) { if (s.typed && want.indexOf(s.typed) !== 0) return tap('key', 'del'); return tap('key', want[s.typed.length]); } return check(); }
     case 'sequence': { const j = d.steps.findIndex((x, jj) => !s.at[jj]); if (j < 0) return 'sequence has no picture left'; if (s.sel !== j) return tap('pic', j);
       return tap('box', w ? d.steps.findIndex((x, ii) => ii !== j && !s.at[ii]) : j); }
+    case 'partition': { if (s.phase === 'ask') { const A = (d.ask === 'multiply') ? d.rows + ' × ' + d.cols + ' = ' + d.rows * d.cols : String(d.rows * d.cols), want = d.a != null ? String(d.a) : A; return tap('pick', w && !s.off[s.order.findIndex(o => o !== want)] ? s.order.findIndex(o => o !== want) : s.order.indexOf(want)); }
+      if (w && !Object.keys(s.c).length && !Object.keys(s.r).length && d.cols > 1) return tap('cut', 'c1');   /* one line in the wrong place first */
+      for (const k of Object.keys(s.c)) if (+k % 2) return tap('cut', 'c' + k);
+      for (const k of Object.keys(s.r)) if (+k % 2) return tap('cut', 'r' + k);
+      for (let i = 1; i < d.cols; i++) if (!s.c[i * 2]) return tap('cut', 'c' + i * 2);
+      for (let i = 1; i < d.rows; i++) if (!s.r[i * 2]) return tap('cut', 'r' + i * 2);
+      return 'partition has nothing left to tap'; }
     case 'voice': {   /* read out loud: the bot cannot listen or read, so it marks the readers heard and moves the timer back past a quarter second a word */
       if (s.step === 0) { if (!s.heard) { s.heard = true; return tap('model'); } return tap('go'); }
       if (s.step === 1) { if (!(s.h[0] && s.h[1])) { s.h = { 0: 1, 1: 1 }; return tap('ab', 0); } return tap('pick', w && !s.off[1 - s.good] ? 1 - s.good : s.good); }

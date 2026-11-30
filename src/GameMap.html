@@ -43,7 +43,7 @@ body.gm-on #gm{display:block}
 #gm *{box-sizing:border-box}
 #gm .gm-sky{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 88% 6%,rgba(255,240,150,.95) 0 34px,rgba(255,220,90,.35) 35px 70px,transparent 71px),radial-gradient(60px 26px at 14% 18%,rgba(255,255,255,.75),transparent),radial-gradient(80px 30px at 22% 20%,rgba(255,255,255,.6),transparent),radial-gradient(70px 26px at 70% 38%,rgba(255,255,255,.55),transparent),radial-gradient(90px 30px at 30% 62%,rgba(255,255,255,.45),transparent),radial-gradient(80px 28px at 80% 78%,rgba(255,255,255,.45),transparent)}
 #gm .gm-in{position:relative;max-width:640px;margin:0 auto;padding:12px 16px calc(330px + env(safe-area-inset-bottom,0px))}
-#gm .gm-top{position:sticky;top:0;z-index:3;margin:-12px -16px 0;padding:12px 16px 4px;background:#7B61FF;box-shadow:0 0 0 100vmax #7B61FF;clip-path:inset(0 -100vmax 0 -100vmax);border-bottom:2px solid rgba(255,255,255,.08)}
+#gm .gm-top{position:sticky;top:0;z-index:3;margin:-12px -16px 0;padding:12px 16px 22px;background:#7B61FF;box-shadow:0 0 0 100vmax #7B61FF;clip-path:inset(0 -100vmax 0 -100vmax);border-bottom:2px solid rgba(255,255,255,.08)}
 #gm .gm-hud{display:flex;gap:6px;align-items:center;padding-right:96px;min-height:40px}
 #gm .gm-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.42);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:5px 9px;font-weight:900;font-size:14px;color:#fff;white-space:nowrap;font-family:inherit}
 #gm .gm-rank{background:linear-gradient(135deg,#FFE259,#FFA751);color:#3A1C00;border:0}
@@ -651,7 +651,11 @@ function moreHTML(ws,P){ const k2=document.body.classList.contains('gm-k2'), st=
   +`<span class="pr-tc"><span class="tlk tlk-main tlk-small">Start</span><small>Gold button</small></span>`
   +`<span class="pr-tc"><span class="tlk tlk-x">${TLK.X_SVG}</span><small>Round ✕</small></span>`
   +`<span class="pr-tc">${Q.pill('money','$5')}${Q.pill('prog','2 of 3')}${Q.pill('now','Now')}<small>Colors</small></span>`
-  +`</span><span class="pr-tgo"><b>Show me how</b><small>A short tour on your home page</small></span></button>`;
+  +`</span><span class="pr-tgo"><b>Show me how</b><small>A short tour on your home page</small></span></button>`
+  /* Moshe 2026-11-30: the app tour (docs/APP-TOUR-PLAN.md): what each place on the home is for; the whole card opens it */
+  +sec('How the app works')+`<button type="button" class="tlk tlk-tile pr-tour pr-app" data-tlapp="open" aria-label="Show me how the app works"><span class="pr-tprev" aria-hidden="true">`
+  +`<span class="pr-tc"><span class="pr-ai">✏️</span><small>My work</small></span><span class="pr-tc"><span class="pr-ai">🗺️</span><small>My map</small></span><span class="pr-tc"><span class="pr-ai">🥪</span><small>Canteen</small></span>`
+  +`</span><span class="pr-tgo"><b>Show me around</b><small>What each place on your home is for</small></span></button>`;
  /* what he finished lately (his map's growth: mastered steps in the last 7 days) */
  const wk=((g&&g.week)||[]).slice(0,5), subjOf=id=>{ const w=ws.find(x=>x.ids.indexOf(id)>=0||((x.c&&x.c.skills)||[]).some(s=>s[0]===id)); return w?w.name:''; };
  const fin=sec('Recently finished')+`<div class="pr-card">${wk.length?wk.map(x=>`<div class="pr-li">${subjOf(x[0])?Q.pill('subj',subjOf(x[0])):''}<b>${esc(nm(x[0])[0])}</b><span class="sp"></span><span class="d">${esc(dayWord(x[1]))}</span></div>`).join(''):'<p class="pr-none">Nothing finished this week yet. Your next lesson is waiting on My map.</p>'}</div>`;
@@ -687,16 +691,17 @@ function moreHTML(ws,P){ const k2=document.body.classList.contains('gm-k2'), st=
  return `<div class="gm-pf"><div class="pr-title">My profile</div><div class="pr-cols">${me}<div class="pr-main">${levels}${fin}${bdg}${bank}${bought}${stuff}${more}</div></div></div>`; }
 /* his picture: a pop-up with the Arena's pictures (round X top right); kept in his state and given to the Arena too */
 function pfPick(){ const Q=window.TLK; let d=document.getElementById('pr-pick'); if(!d){ d=document.createElement('div'); d.id='pr-pick'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Pick your picture'); document.body.appendChild(d); }
- const cur=pfAvOf(); d.innerHTML=`<div class="pr-pk">${Q.x('data-gm="pfavx"','tr')}<h2>Pick your picture</h2><div class="pr-avs">${PF_AVS.map(a=>`<button type="button" class="pr-avb${a===cur?' on':''}" data-gm="pfavk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div></div>`; }
+ const cur=pfAvOf(); d.innerHTML=`<div class="pr-pk">${Q.x('data-gm="pfavx"','tr')}<h2>Pick your picture</h2><div class="pr-avs">${(()=>{ const L=esc((String((A.st&&A.st.name)||'').trim()[0]||'?').toUpperCase()); return `<button type="button" class="pr-avb pr-avl ltr${cur?'':' on'}" data-gm="pfavk" data-k="" aria-label="My first letter, ${L}" aria-pressed="${!cur}">${L}</button>`; })()}${PF_AVS.map(a=>`<button type="button" class="pr-avb${a===cur?' on':''}" data-gm="pfavk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div></div>`; }
 function pfClick(a,b){
  if(a==='pfav'){ try{ SND.tap(); }catch(x){} pfPick(); return true; }
  if(a==='pfavx'){ const d=document.getElementById('pr-pick'); if(d) d.remove(); return true; }
- if(a==='pfavk'){ const k=b.dataset.k; if(PF_AVS.indexOf(k)<0||!A.st) return true; A.st.av=k; try{ localStorage.setItem('arAv',k); }catch(x){} try{ saveStudent(A.st); }catch(x){}
+ if(a==='pfavk'){ const k=b.dataset.k||''; if((k&&PF_AVS.indexOf(k)<0)||!A.st) return true;   /* Moshe 2026-11-30: "" = back to his first letter (the start look); nothing is typed */
+  if(k){ A.st.av=k; try{ localStorage.setItem('arAv',k); }catch(x){} } else { delete A.st.av; try{ localStorage.removeItem('arAv'); }catch(x){} } try{ saveStudent(A.st); }catch(x){}
   const d=document.getElementById('pr-pick'); if(d) d.remove(); GM.sig=''; sync(); pfDot(GM.tab==='home'); return true; }
  if(a==='pfsnd'){ const on=pfSoundOn(); try{ if(window.TL_MENU) TL_MENU.actions.setSound(!on); else { const s=document.createElement('button'); s.dataset.act='sound'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); } }catch(x){} setTimeout(()=>{ GM.sig=''; sync(); },60); return true; }
  if(a==='pfmus'){ try{ if(window.TL_MENU) TL_MENU.actions.openMusicPanel(); }catch(x){} return true; }
  if(a==='pfout'){ try{ if(window.TL_MENU) TL_MENU.actions.signOut(); else { const s=document.createElement('button'); s.dataset.act='signout'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); } }catch(x){} return true; }
- if(a==='pftour'){ try{ SND.tap(); }catch(x){} GM.from=null; GM.tab='home'; GM.sig=''; try{ root().scrollTop=0; }catch(x){} sync(); setTimeout(()=>{ try{ window.TLTOUR&&TLTOUR.open(); }catch(x){ console.error('tour',x); } },250); return true; }   /* the button tour (HoS 2026-11-26) always plays on the real home */
+ if(a==='pftour'){ try{ SND.tap(); }catch(x){} GM.from=null; GM.tab='home'; GM.sig=''; try{ root().scrollTop=0; }catch(x){} sync(); const pick=!b.closest('.pr-tour'); setTimeout(()=>{ try{ if(pick&&window.TLAPP) TLAPP.choose(); else window.TLTOUR&&TLTOUR.open(); }catch(x){ console.error('tour',x); } },250); return true; }   /* Moshe 2026-11-30: the lightbulb asks "What do you want to learn?" (the buttons or the app) */   /* the button tour (HoS 2026-11-26) always plays on the real home */
  if(a==='pfshop'){ try{ SND.tap(); }catch(x){} try{ if(window.TLSTORE) TLSTORE.tab=b.dataset.t||'fun'; if(window.tlStore) tlStore(true); }catch(x){} return true; }
  return false; }
 /* the small round picture next to Workbook on the home, in front of the corner menu: opens My profile (the tile is the other way in) */
@@ -1266,7 +1271,7 @@ body #gm .gm-more{background:#fff;color:#047857}
 #gm .pr-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
 #gm .pr-boxes .tlk-box{padding:8px 4px}#gm .pr-boxes .tlk-box small{font-size:10px;letter-spacing:.03em}
 #gm .pr-sec{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:22px 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4C4A7A}
-#gm .pr-tour{width:100%;padding:14px;gap:12px}#gm .pr-tprev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;pointer-events:none}
+#gm .pr-tour{width:100%;padding:14px;gap:12px}#gm .pr-app{margin-top:4px}#gm .pr-ai{font-size:30px;line-height:1.2}#gm .pr-tprev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;pointer-events:none}
 #gm .pr-tc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;align-content:center;min-height:96px;padding:10px 8px;border-radius:14px;background:#F5F3FF;text-align:center}
 #gm .pr-tc small{flex-basis:100%;font-size:12px;font-weight:700;color:#4B4778}#gm .pr-tc .tlk{box-shadow:none;cursor:inherit}#gm .pr-tc .tlk-pill{font-size:12px;padding:3px 7px}
 #gm .pr-tgo{display:grid;gap:2px}#gm .pr-tgo b{font-size:19px}#gm .pr-tgo small{font-size:14px;color:#4B4778}
@@ -1337,7 +1342,7 @@ body.pr-av-on #bbx-door{right:104px}
 #pr-pick h2{margin:4px 56px 16px;font-size:22px}
 #pr-pick .pr-avs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 #pr-pick .pr-avb{aspect-ratio:1;border-radius:50%;border:1.5px solid #E6E2F7;background:#fff;font-size:34px;cursor:pointer;box-shadow:0 6px 14px rgba(30,27,75,.12);-webkit-tap-highlight-color:transparent}
-#pr-pick .pr-avb.on{border:3px solid #5B3FD0;background:#F5F3FF}
+#pr-pick .pr-avb.on{border:3px solid #5B3FD0;background:#F5F3FF}.pr-avb.pr-avl{font-family:Rubik,system-ui,sans-serif;font-weight:900;color:#5B21B6}
 #pr-pick .pr-avb:active{box-shadow:0 1px 3px rgba(30,27,75,.14);transform:translateY(2px)}
 #gm .gm-shelf i{font-style:normal;font-size:34px;line-height:1;flex:none}
 #gm .gm-shelf span{flex:1}
@@ -1596,12 +1601,100 @@ function hint(){ const id=sid(); if(!id){ hintFor=''; hideHint(); return; }
  hintFor=id; const k='tl-tourhint-'+id, n=+(LS.get(k)||0); if(n>=10) return; LS.set(k,String(n+1)); css();
  const T=window.TLK, r=bulb.getBoundingClientRect(), w=Math.min(300,innerWidth-24);
  hintEl=document.createElement('div'); hintEl.id='tl-tourhint'; hintEl.setAttribute('role','dialog'); hintEl.setAttribute('aria-label','The lightbulb');
- hintEl.innerHTML=T.x('data-th="x"','tr')+'<p><b>💡 This is the lightbulb.</b></p><p>Tap it to learn how the buttons work.</p><p>You can also find it in <b>My profile</b>.</p>';
+ hintEl.innerHTML=T.x('data-th="x"','tr')+'<p><b>💡 This is the lightbulb.</b></p><p>Tap it to learn how the buttons and the app work.</p><p>You can also find it in <b>My profile</b>.</p>';
  hintEl.style.width=w+'px'; hintEl.style.top=(r.bottom+14)+'px'; hintEl.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+'px';
  hintEl.style.setProperty('--ax',Math.max(22,Math.min(w-22,r.left+r.width/2-parseFloat(hintEl.style.left)))+'px');
  document.body.appendChild(hintEl); hintEl.addEventListener('click',e=>{ if(e.target.closest('[data-th="x"]')){ e.stopPropagation(); hideHint(); } }); }
 document.addEventListener('click',e=>{ if(hintEl&&e.target.closest&&e.target.closest('[data-gm="pftour"]')) hideHint(); },true);
 (function tick(){ try{ hint(); }catch(e){} setTimeout(tick,2500); })();   /* one cheap look every 2.5 s, nothing else */
-window.TLTOUR={open,close,cards,hint};
+window.TLTOUR={open,close,cards,hint,css};
+})();
+/* APP TOUR (Moshe 2026-11-30, plan docs/APP-TOUR-PLAN.md): what each place on the home is for, on the REAL home.
+   Not the buttons (the button tour above does those). Each card lights one place and says what it is for; the boy taps the REAL card
+   to go on (the tour catches that tap, so the place does not open in the middle of the tour). Welcome and the last card have a gold button.
+   Opens from the lightbulb on the home ("What do you want to learn?" The buttons / The app) and from "How the app works" in My profile.
+   Grades 2-3: 8 cards read out loud by itself; grade 4 and up: 10 cards with a Read it to me tool. K-1: never (games only).
+   Every button and label comes from the kit (window.TLK). No money, no rewards. It reuses the button tour's look (#tl-tour). */
+(function(){
+if(window.TLAPP) return;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grade=()=>{ try{ return window.TL_MAP&&TL_MAP.grade; }catch(e){ return null; } };
+const young=()=>window.TLK.young(grade());
+const Q=sel=>{ const e=document.querySelector(sel); if(!e) return null; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0?e:null; };
+const ALL=[
+ {k:'hi',find:null,name:'Welcome!',what:'This is your home. Let’s see what everything does.'},
+ {k:'work',find:'#gm .gm-ht.work',tap:'My work',name:'My work',what:'Your work for today. Start here every day.'},
+ {k:'map',find:'#gm .gm-ht.map',tap:'My map',name:'My map',what:'All your subjects. See your level in each one.'},
+ {k:'food',find:'#gm .gm-ht.food',tap:'Canteen',name:'Canteen',what:'Buy real food with canteen money.'},
+ {k:'store',find:'#gm .gm-ht.store',tap:'Store',name:'Store',what:'Your money. Spend it, save it, or give tzedakah.'},
+ {k:'arcade',find:'#gm .gm-ht.arcade',tap:'Arcade',name:'Arcade',what:'Games. They open when today’s work is done.'},
+ {k:'me',find:'#gm .gm-ht.things',tap:'My profile',name:'My profile',what:'Everything about you in one place: levels, money, your day.'},
+ {k:'bb',find:'#bbx-door',tap:'Workbook',name:'Workbook',what:'Worksheets you finish on the screen.',old:true},
+ {k:'lab',find:'#clab-door',tap:'Chumash & Timeline Lab',name:'Chumash & Timeline Lab',what:'Build timelines and learn Chumash.',old:true},
+ {k:'end',find:null,name:'Now you know your way around!',what:'You can see this again in My profile.'}];
+const S={i:0,list:null,el:null,tgt:null};
+function list(){ const y=young(); return ALL.filter(c=>!(y&&c.old)&&(!c.find||Q(c.find))); }
+function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=.95; speechSynthesis.speak(u); }catch(e){} }
+function words(c){ return (c.tap?c.name+'. ':c.name+' ')+c.what+(c.tap?' Tap '+c.tap+'.':''); }
+function draw(){ const T=window.TLK, c=S.list[S.i], n=S.list.length, y=young(), last=S.i===n-1;
+ document.body.classList.toggle('tla-lab',c.k==='lab'); const tgt=c.find?Q(c.find):null; S.tgt=tgt; if(tgt) try{ tgt.scrollIntoView({block:'center',behavior:'auto'}); }catch(e){}
+ const r=tgt?tgt.getBoundingClientRect():null, pad=8;
+ S.el.innerHTML=(r?`<div class="tlt-ring tla-ring" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px;border-radius:${(parseFloat(getComputedStyle(tgt).borderRadius)||10)+pad}px"></div>`:'<div class="tlt-dim"></div>')+
+  `<div class="tlt-bub" role="dialog" aria-modal="true" aria-label="How the app works">${T.x('data-tla="x"','tr')}
+   <div class="tlt-top">${T.pill('prog',(S.i+1)+' of '+n)}${y?'':T.tool('🔊','Read it to me','data-tla="say"')}</div>
+   <h2>${E(c.name)}</h2><p>${E(c.what)}</p>
+   ${c.tap?`<p class="tla-tap">${T.pill('now','Your turn')}<span>Tap <b>${E(c.tap)}</b>.</span></p>`:`<div class="tlt-act">${T.main(last?'Done':S.i===0?'Start':T.WORDS.next,'data-tla="'+(last?'x':'next')+'"')}</div>`}</div>`;
+ const b=S.el.querySelector('.tlt-bub'), bw=Math.min(380,innerWidth-24); b.style.width=bw+'px'; const bh=b.offsetHeight;
+ let top, left; if(r){ top=r.bottom+pad+14; if(top+bh>innerHeight-8) top=Math.max(8,r.top-pad-14-bh); left=Math.min(Math.max(12,r.left+r.width/2-bw/2),innerWidth-bw-12); b.classList.add(top>r.top?'tlt-under':'tlt-over'); b.style.setProperty('--ax',Math.max(20,Math.min(bw-20,r.left+r.width/2-left))+'px'); }
+ else { top=Math.max(12,(innerHeight-bh)/2); left=(innerWidth-bw)/2; }
+ b.style.top=top+'px'; b.style.left=left+'px';
+ const g=b.querySelector('.tlk-main'); if(g) setTimeout(()=>{ try{ g.focus({preventScroll:true}); }catch(e){} },30);
+ if(y) say(words(c)); }
+function css(){ try{ window.TLTOUR&&TLTOUR.css&&TLTOUR.css(); }catch(e){} if(document.getElementById('tla-css')) return; const s=document.createElement('style'); s.id='tla-css'; s.textContent=`
+#tl-tour .tla-ring{animation:tlapulse 1.4s ease-in-out infinite}
+body:has(#tl-tour):not(.tla-lab) #clab-door{visibility:hidden}
+@keyframes tlapulse{0%,100%{box-shadow:0 0 0 4px #FDE047,0 0 0 9999px rgba(15,12,40,.55)}50%{box-shadow:0 0 0 9px #FDE047,0 0 0 9999px rgba(15,12,40,.55)}}
+#tl-tour .tla-tap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:18px}
+#tl-tour .tla-yes{animation:none!important;box-shadow:0 0 0 6px #22C55E,0 0 0 9999px rgba(15,12,40,.55)!important}
+@media (prefers-reduced-motion:reduce){#tl-tour .tla-ring{animation:none}}
+#tl-choose{position:fixed;inset:0;z-index:2147483300;display:grid;place-items:center;padding:16px;background:rgba(15,12,40,.55);font-family:inherit}
+#tl-choose .tlc-card{position:relative;box-sizing:border-box;width:min(560px,100%);background:#fff;color:#1E1B4B;border-radius:22px;padding:22px 20px 20px;box-shadow:0 18px 40px rgba(15,12,40,.35)}
+#tl-choose h2{margin:0 52px 16px 2px;font-size:24px}
+#tl-choose .tlc-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#tl-choose h2{text-align:center;margin:0 44px 18px}
+#tl-choose .tlc-t{padding:22px 16px;gap:8px;min-height:190px;align-items:center;justify-content:center;text-align:center}#tl-choose .tlc-t b{font-size:24px}#tl-choose .tlc-t small{font-size:16px;color:#4B4778;line-height:1.3}
+#tl-choose .tlc-big{font-size:56px;line-height:1;pointer-events:none}
+@media (max-width:480px){#tl-choose .tlc-t{min-height:0;padding:16px 12px}#tl-choose .tlc-big{font-size:44px}}`; document.head.appendChild(s); }
+function seen(){ const id=sid(); if(id) LS.set('tl-apptour-seen-'+id,'1'); }
+function close(){ try{ speechSynthesis.cancel(); }catch(e){} document.body.classList.remove('tla-lab'); if(S.el){ S.el.remove(); seen(); } S.el=null; removeEventListener('resize',draw); }
+function next(){ if(S.i<S.list.length-1){ S.i++; draw(); } else close(); }
+function hit(e){ if(!S.tgt) return false; const r=S.tgt.getBoundingClientRect(), x=e.clientX, y=e.clientY; return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom; }
+function open(){ if(!window.TLK) return; const g=grade(); if(g!=null&&g!==''&&Number(g)<=1) return; close(); unchoose(); css();
+ S.list=list(); S.i=0; S.el=document.createElement('div'); S.el.id='tl-tour'; document.body.appendChild(S.el);
+ S.el.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-tla]');
+  if(b){ const a=b.dataset.tla; if(a==='x') return close(); if(a==='say') return say(words(S.list[S.i])); if(a==='next') return next(); return; }
+  if(!e.target.closest('.tlt-bub')&&S.list[S.i].tap&&hit(e)){ const ring=S.el.querySelector('.tla-ring'); if(ring) ring.classList.add('tla-yes'); try{ SND.tap(); }catch(x){} setTimeout(next,350); } });
+ addEventListener('resize',draw); draw(); }
+function goHome(){ try{ if(GM.tab!=='home'||GM.from){ const b=document.createElement('button'); b.type='button'; b.dataset.gmnav='home'; b.style.display='none'; document.body.appendChild(b); b.click(); b.remove(); } }catch(e){} }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-tlapp="open"]'); if(!b) return; e.preventDefault(); e.stopPropagation(); try{ SND.tap(); }catch(x){}
+ goHome(); setTimeout(()=>{ try{ root().scrollTop=0; }catch(x){} try{ open(); }catch(x){ console.error('app tour',x); } },350); },true);
+document.addEventListener('keydown',e=>{ if(S.el&&e.key==='Escape') close(); },true);
+/* THE CHOOSER (Moshe 2026-11-30): the lightbulb on the home opens "What do you want to learn?" with two big tiles, the buttons or the app.
+   A pop-up: round X top right; tapping outside or Escape closes it. Grades 2-3 hear the question. */
+function sid(){ try{ return A.st&&A.st.id&&A.view!=='signin'?String(A.st.id):''; }catch(e){ return ''; } }
+const LS={ get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+function unchoose(){ const c=document.getElementById('tl-choose'); if(c) c.remove(); }
+function choose(){ if(!window.TLK) return; const g=grade(); if(g!=null&&g!==''&&Number(g)<=1) return; unchoose(); css(); const T=window.TLK;
+ const c=document.createElement('div'); c.id='tl-choose';
+ c.innerHTML=`<div class="tlc-card" role="dialog" aria-modal="true" aria-label="What do you want to learn?">${T.x('data-tlc="x"','tr')}<h2>What do you want to learn?</h2><div class="tlc-two">
+  <button type="button" class="tlk tlk-tile tlc-t" data-tlc="buttons"><span class="tlc-big" aria-hidden="true">👆</span><b>The buttons</b><small>What each button does</small></button>
+  <button type="button" class="tlk tlk-tile tlc-t" data-tlc="app"><span class="tlc-big" aria-hidden="true">🏠</span><b>The app</b><small>What each place on your home is for</small></button></div></div>`;
+ document.body.appendChild(c);
+ c.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-tlc]'); if(!b){ if(!e.target.closest('.tlc-card')) unchoose(); return; }
+  const a=b.dataset.tlc; unchoose(); if(a==='buttons'){ try{ window.TLTOUR&&TLTOUR.open(); }catch(x){} } if(a==='app') open(); });
+ const f=c.querySelector('.tlc-t'); if(f) setTimeout(()=>{ try{ f.focus({preventScroll:true}); }catch(e){} },30);
+ if(young()) say('What do you want to learn? The buttons, or the app?'); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('tl-choose')) unchoose(); },true);
+window.TLAPP={open,close,list,choose};
 })();
 </script>

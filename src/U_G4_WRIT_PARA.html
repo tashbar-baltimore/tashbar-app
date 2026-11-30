@@ -1,0 +1,121 @@
+<script>
+/* U_G4_WRIT_PARA.html: Grade 4 paragraphs, stories and opinions, WRIT.PARA.L05.06-.21 (Round 2). Planned by https://claude.ai/code/session_01A28b32R7TvgSnuWDfUuEWw, built by https://claude.ai/code/session_01A6aeyhGVwvw8wDcbN9cB5M
+   Plan: docs/lesson-redesign/plans/G4-WRIT.PARA.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* Batch 1: .06-.09 (plan docs/lesson-redesign/plans/G4-WRIT.PARA.md; boy's order = id order). Band E45. */
+  L('WRIT.PARA.L05.06', { style: 'discover', band: 'E45', today: 'Write a topic sentence that covers every detail.',
+    hook: { kind: 'notice', pic: '📦', m: { type: 'photo', id: 'wpara-hook-boxes', file: 'brown-cardboard-box.webp', w: 1100, h: 520, alt: 'A stack of boxes with lids', cap: 'Thursday night' },
+      t: 'Thursday night in the shul basement. Eliyahu adds grape juice. Yitzchak adds challah. Pinchas tapes boxes.', q: 'What are all three boys doing together?',
+      pay: 'They *pack Shabbos food* for families. One idea covers *all* three jobs.' },
+    learn: [
+      { t: 'Every *detail* fits under one *big idea*.', act: { type: 'organizer', shape: 'web', cards: ['The boys pack Shabbos boxes for families.', 'Eliyahu puts in grape juice.', 'Yitzchak adds challah rolls.', 'Pinchas tapes each box shut.'], extra: ['Thursday is a busy night for everyone.'],
+          say: 'Put the big idea in the middle. Put the details around it.', how: ['Find the card that tells about all three jobs.', 'Each detail tells one job.'] } },
+      { t: 'A topic sentence is an *umbrella sentence*. It covers every detail.', m: { type: 'organizer', shape: 'compare', cols: ['Too small', 'Just right', 'Too big'], rows: ['Umbrella?'], cards: ['Pinchas tapes boxes.', 'The boys pack Shabbos boxes for families.', 'Thursday is a busy night for everyone.'] } },
+      { t: 'Test each one: too *small*, too *big*, or just right?', act: { type: 'sort', q: 'Yitzchak wipes the tables. He stacks the chairs. He sweeps the floor.', bins: ['Too small', 'Just right', 'Too big'], cards: [['Yitzchak stacks the chairs.', 0], ['Yitzchak cleans up the basement.', 1], ['Everyone works hard all week.', 2], ['Yitzchak puts the basement back in order.', 1]],
+          say: 'Sort each sentence: too small, just right, or too big.', how: ['Hold each sentence over all three details.', 'One job? All three? Or the whole world?'] } }],
+    play: [
+      { type: 'tiles', q: 'Pinchas folds the boxes. He fills them with soup. He carries them to the van.', w: ['Pinchas', 'gets the', 'soup boxes', 'ready.'], extra: ['carries them', 'Everyone'],
+        say: 'Build an umbrella sentence for Pinchas.', how: ['Start with who.', 'Then one job that covers all three.'],
+        why: { q: 'Why does it fit?', o: ['It covers all three jobs.', 'It names one job.', 'It tells about everyone.'], a: 'It covers all three jobs.' } },
+      { type: 'write', q: 'Write an umbrella sentence for Yitzchak’s details.', p: ['Yitzchak writes each family’s name on a box.', 'He checks the list two times.', 'He lines up the boxes by street.'], sentence: true, caps: true, min: 4, max: 14,
+        keys: [{ w: ['Yitzchak', 'he'], tip: 'Name who it is about.' }, { w: ['boxes ready', 'box ready', 'ready for delivery', 'list', 'labels', 'names', 'order', 'organizes', 'sorts', 'plans', 'plans where', 'prepares', 'takes care', 'sets up', 'set to go', 'each family', 'helps with', 'delivery', 'deliver', 'delivering', 'sure', 'families', 'homes', 'track', 'charge'], tip: 'Tell the one job all three details share.' }],
+        traps: [{ w: ['two times', 'by street', 'name on'], soft: true, tip: 'That is one detail. Cover all three.' }, { w: ['everyone gets', 'everyone works', 'everything', 'all week'], tip: 'Too big. Tell about Yitzchak’s job.' }, { w: ['does yitzchak', 'is yitzchak', 'can yitzchak', 'did yitzchak'], tip: 'Tell. Do not ask.' }],
+        model: 'Yitzchak gets the boxes ready for delivery.', say: 'Write one sentence that covers all three details.', how: ['What one job do all three share?', 'Start with who. Tell, do not ask.'],
+        why: { q: 'Why not “He checks the list two times”?', o: ['It is only one detail.', 'It is too big.'], a: 'It is only one detail.' } },
+      { type: 'cloze', t: '___ Mr. Dahan drives the van. Eliyahu rings each bell. Pinchas hands over the box.', o: ['Our team brings the Shabbos boxes to families.', 'Pinchas hands over the box.', 'People do many things on Thursday.'], a: 'Our team brings the Shabbos boxes to families.',
+        say: 'Pick the umbrella sentence for the delivery.', how: ['Try each one over the three details.', 'Which covers all three, and no more?'] }],
+    done: 'The Shabbos boxes went out, and you wrote an *umbrella sentence* that covers every detail.' });
+  L('WRIT.PARA.L05.07', { style: 'case', band: 'E45', today: 'Keep every detail on topic. Cut the one that wanders.',
+    hook: { kind: 'mystery', pic: '📋', m: { type: 'photo', id: 'wpara-hook-clipboard', file: 'wooden-clipboard-with-blank-paper.webp', w: 1100, h: 520, alt: 'A wooden clipboard holding a blank sheet of paper', cap: 'Two reports' },
+      t: 'Chaim Leib and Yosef rode along with Abba. Each wrote a report.', q: 'Which report stays on its topic?', o: ['A: Abba checks every eruv wire. The eruv is older than me.', 'B: Abba checks every eruv wire. He calls the rav if one is down.'],
+      pay: '*Report B*. “Older than me” is about the eruv, not *checking* it.' },
+    learn: [
+      { t: 'Name the *topic*. A detail that does not show it *wanders off*.', m: { type: 'organizer', shape: 'web', center: 'Checking the eruv', cards: ['drives the route', 'stops at every corner', 'calls the rav'] } },
+      { who: { q: 'Topic: Abba *checks* the eruv. Detail: “The eruv wire is thin as string.”', o: [['Yosef', 'Keep it. It is about the eruv.'], ['Chaim Leib', 'Cut it. It does not show checking.']], a: 1, why: 'Same thing, wrong idea. It *wanders off* from checking.' } }],
+    play: [
+      { type: 'organizer', shape: 'web', q: 'Chaim Leib’s notes from the ride. Some wander off.', center: 'Abba checks the eruv', cards: ['He looks up at every pole.', 'He climbs a tall ladder.', 'He pulls each wire to test it.', 'He marks each loose wire on a map.'], extra: ['The eruv was built long ago.', 'Abba learned to drive in Eretz Yisrael.'],
+        say: 'Put each detail that belongs around the topic.', how: ['Read the topic in the middle first.', 'Does the card show checking? Then it belongs.'],
+        why: { q: 'Why does “He looks up at every pole” belong?', o: ['It shows him checking.', 'It names a pole.'], a: 'It shows him checking.' } },
+      { type: 'cloze', t: 'Abba checks the eruv every Friday. He drives the route slowly. ___ He calls the rav if a wire is down.', o: ['He counts every pole on the way.', 'The eruv is eight years old.', 'Abba likes Friday mornings.'], a: 'He counts every pole on the way.',
+        say: 'Pick the detail that fits the gap.', how: ['Does it show Abba checking?', 'Same eruv, different idea? Cut it.'],
+        why: { q: 'Why not “The eruv is eight years old”?', o: ['It is about the eruv, not checking it.', 'It is too long.'], a: 'It is about the eruv, not checking it.' } },
+      { type: 'write', q: 'Write one more detail for Chaim Leib’s report.', p: ['Abba checks the eruv every Friday.', 'He drives the route slowly.', 'He stops at every corner.'], start: 'Then', caps: true, min: 4, max: 14,
+        keys: [{ w: ['wire', 'wires', 'pole', 'poles', 'line', 'lines', 'string', 'eruv', 'rav', 'ladder'], tip: 'Tell what part of the eruv he checks.' }, { w: ['pull', 'pulls', 'test', 'tests', 'check', 'checks', 'look', 'looks', 'see', 'sees', 'fix', 'fixes', 'tie', 'ties', 'mark', 'marks', 'call', 'calls', 'climb', 'climbs', 'shine', 'shines', 'count', 'counts', 'write', 'writes', 'tighten', 'tightens', 'makes sure', 'find', 'finds', 'spot', 'spots', 'tell', 'tells'], tip: 'Tell what Abba does to check it.' }],
+        traps: [{ w: ['eats', 'buys', 'gas', 'sandwich', 'lunch', 'snack'], tip: 'Is that about checking the eruv?' }, { w: ['old', 'older', 'built', 'years', 'beard', 'likes'], soft: true, tip: 'Is that about checking the eruv?' }, { w: ['thin as'], soft: true, tip: 'Is that about checking the eruv?' }],
+        model: 'Then he writes down any wire that hangs loose.', say: 'Write one detail that fits the topic.', how: ['Picture Abba on his Friday drive.', 'What else does he do to check?'] }],
+    done: 'Every detail must show the *topic*. Same thing, wrong idea? *Cut it*.' });
+  L('WRIT.PARA.L05.08', { style: 'build', band: 'E45', today: 'Say more: add an example or a fact.',
+    hook: { kind: 'fact', pic: '🐄', m: { type: 'photo', id: 'wpara-hook-cow', file: 'cow-with-calf.webp', w: 1100, h: 520, alt: 'A brown cow standing with a black calf in a field', cap: 'At the dairy farm' },
+      t: 'Menachem wrote: “Cows drink a lot.” The farmer smiled.', q: 'What could Menachem add to show it?',
+      pay: '*In fact*, one cow drinks a bathtub of water daily! That *says more*.' },
+    learn: [
+      { t: 'An *example* tells one time it happened.', act: { type: 'combine', a: 'The calves were hungry.', b: 'one calf drank a bottle in a minute.', o: ['For example,', 'But', 'Or'], j: 'For example,', r: 'The calves were hungry. For example, one calf drank a bottle in a minute.',
+          say: 'Join Menachem’s detail and his example.', how: ['Does part two show one time it happened?', 'Pick the words that bring an example.'] } },
+      { t: 'A *fact* can be checked. It often has a *number*.', m: { type: 'organizer', shape: 'compare', cols: ['Example', 'Fact'], rows: ['Often starts with', 'Tells'], cards: ['For example,', 'In fact,', 'one time it happened', 'something you can check'] } },
+      { t: 'Saying it *louder* does not say more.', act: { type: 'sort', q: 'Detail: The barn is huge.', bins: ['An example', 'A fact', 'Says it again'], cards: [['For example, our whole class fit inside with room to spare.', 0], ['In fact, it holds 120 cows.', 1], ['The barn is really, really big.', 2], ['It is a very huge barn.', 2]],
+          say: 'Sort each next sentence: example, fact, or says it again.', how: ['Did you learn something new?', 'One time it happened, or something you can check?'] } }],
+    play: [
+      { type: 'write', q: 'Say more about Menachem’s detail. Add an example or a fact.', p: ['The calves at the farm are always hungry.'], bank: ['For example,', 'In fact,'], caps: true, min: 5, max: 16,
+        keys: [{ w: ['for example', 'in fact', 'for instance'], tip: 'Start with For example or In fact.' }, { w: ['drank', 'drink', 'drinks', 'ate', 'eat', 'eats', 'bottle', 'bottles', 'milk', 'gallons', 'quarts', 'food', 'fed', 'feed', 'hay', 'meal', 'meals', 'cried', 'mooed', 'licked', 'pushed', 'bumped', 'grabbed', 'chewed', 'nibbled', 'sucked', 'finished', 'minute', 'minutes', 'pulled', 'bit', 'ran', 'bucket', 'chased'], tip: 'Tell one time a calf was hungry, or a number about how much they eat.', neg: false }],
+        traps: [{ w: ['really hungry', 'very hungry', 'super hungry', 'are hungry', 'were hungry', 'always hungry', 'hungry all'], tip: 'That says it again, louder. Add something new.' }],
+        model: 'For example, one calf chewed on my sleeve!', say: 'Write one sentence that says more about the calves.', how: ['Pick one: one time it happened, or a number.', 'Start with For example or In fact.'],
+        why: { q: 'What makes your sentence say more?', o: ['It adds a new example or fact.', 'It says the detail louder.'], a: 'It adds a new example or fact.' } },
+      { type: 'tiles', q: 'Detail: The farm makes a lot of milk.', w: ['In fact,', 'the farm fills', 'two milk trucks', 'each day.'], extra: ['very, very', 'is big.'],
+        say: 'Build a fact that says more about the milk.', how: ['Start with the fact words.', 'Then a number you could check.'],
+        why: { q: 'What makes it a fact?', o: ['It has a number you could check.', 'It tells one time it happened.', 'It says the detail again.'], a: 'It has a number you could check.' } },
+      { type: 'evidence', q: 'Menachem’s journal.', p: ['Our class visited a cholov Yisroel farm.', 'The cows are milked two times a day.', 'Some cows do not like milking.', 'One cow kicked the pail over!', 'The farm was so much fun.'], a: 3, look: 'the example about the cows',
+        say: 'Tap the example that says more about the cows.', how: ['An example shows the cows in one moment.', 'Find the sentence with a little story inside.'],
+        why: { q: 'Why is it an example?', o: ['It tells one time it happened.', 'It has a number.'], a: 'It tells one time it happened.' } }],
+    done: '*For example* tells one time. *In fact* adds something you can check.' });
+  L('WRIT.PARA.L05.09', { style: 'workshop', band: 'E45', today: 'End with a closing sentence in new words.',
+    hook: { kind: 'puzzle', pic: '🧰', m: { type: 'photo', id: 'wpara-hook-tools', file: 'carpenter-tool-chest.webp', w: 1100, h: 520, alt: 'A wooden tool chest with a saw, a wood plane and a hammer on top', cap: 'Shlomo’s tools' },
+      t: 'Shlomo’s flyer: “Our garage is a tool gemach. Neighbors borrow ladders and drills.” It has no ending!', q: 'What one sentence could finish it?',
+      pay: 'A *closing sentence*: the big idea again, in *new words*.' },
+    learn: [
+      { t: 'A closing goes back to the *big idea*.', m: { type: 'tiles', w: ['Starts it: Our shul lends out sefarim.', 'Tells more: Boys borrow Chumashim for the summer.', 'Ties it up: All in all, no boy goes without a sefer.'] } },
+      { t: 'No *copy*. No *new detail*. Same idea, new words.', act: { type: 'cloze', t: 'Our class gets ready for the siyum. We hang a banner. We set out cake and juice. ___', o: ['In short, we are ready to celebrate!', 'Our class gets ready for the siyum.', 'Also, the cake is chocolate.'], a: 'In short, we are ready to celebrate!',
+          say: 'Pick the closing that ties it up.', how: ['Find the big idea in the first sentence.', 'Same idea, new words, nothing new?'] } }],
+    play: [
+      { type: 'match', pairs: [['Mr. Benhamu fixes clocks.', 'That is why every broken watch ends up with him.'], ['Our class learns Mishnayos every morning.', 'In short, our day begins with Torah.'], ['Eli trains his puppy to sit.', 'In the end, the puppy is the calmest dog on our street.']],
+        say: 'Match each topic sentence to its closing.', how: ['Find the big idea in each topic.', 'Find the closing that says it in new words.'],
+        why: { q: 'How did you match them?', o: ['Same big idea, new words.', 'Same words, copied.', 'A new detail at the end.'], a: 'Same big idea, new words.' } },
+      { type: 'write', q: 'Write a closing for Shlomo’s flyer.', p: ['Our garage is a tool gemach.', 'Neighbors borrow ladders and drills.', 'They bring them back clean.'], bank: ['All in all,', 'That is why', 'In short,'], caps: true, own: true, min: 5, max: 16,
+        keys: [{ w: ['all in all', 'that is why', 'in short', 'in the end'], tip: 'Start with closing words.' }, { w: ['gemach', 'tools', 'tool', 'borrow', 'lend', 'lends', 'help', 'helps', 'fix', 'neighbors', 'block', 'share', 'shares', 'street', 'everyone', 'everybody', 'nobody', 'anyone', 'need', 'needs', 'chesed', 'kindness'], tip: 'Say the big idea again: the tool gemach.' }],
+        traps: [{ w: ['our garage is a tool gemach'], tip: 'That copies the topic. Say it in new words.' }, { w: ['borrow ladders', 'ladders and drills', 'bring them back'], tip: 'That repeats a detail. Say the big idea.' }, { w: ['also', 'paint', 'hammer', 'bike', 'loves shlomo'], soft: true, tip: 'That adds a new detail. Go back to the big idea.' }],
+        model: 'All in all, one garage helps our whole block.', say: 'Write a closing for Shlomo’s flyer.', how: ['Which words in sentence one name the big idea?', 'Say that idea in new words.'],
+        why: { q: 'Why not end with “Also, we have paint”?', o: ['It adds a new detail.', 'It copies the topic.'], a: 'It adds a new detail.' } },
+      { type: 'dictation', hear: 'In short, the gemach helps every family on our block.', w: ['In', 'short,', 'the', 'gemach', 'helps', 'every', 'family', 'on', 'our', 'block.'], extra: ['short.', 'Also,'],
+        say: 'Hear the closing Shlomo’s Abba wrote. Build it.', how: ['Listen for the closing words first.', 'A comma comes after In short.'] }],
+    done: 'Shlomo’s flyer has its ending now: the big idea again, in *new words*.' });
+  ['WRIT.PARA.L05.06', 'WRIT.PARA.L05.07', 'WRIT.PARA.L05.08', 'WRIT.PARA.L05.09'].forEach(function (id) { var b = B[id]; if (b && b.hook) { delete b.watch; delete b.oops; } });
+
+  HOW('WRIT.PARA.L05.06', {
+    'Details: Tzvi Hirsch rakes the leaves. He bags them. He sweeps the walk. Topic sentence: “Fall is a busy season.” Is it just right, too small, or too big?': 'Hold the topic sentence over all three details.\nOne detail only? Much more than these? Or all three, no more?',
+    'Details: Dovid oils the chain. He pumps the tires. He tightens the seat. Topic sentence: “Dovid gets his bike ready to ride.” Is it just right, too small, or too big?': 'Read all three details first.\nDoes the topic sentence cover all three, one, or the whole world?',
+    'Details: Avrumi waters the plants. He pulls the weeds. He picks the tomatoes. Build the umbrella sentence. Tap the tiles in order.': 'Ask: what one job holds all three?\nStart with who. Then the words that cover all three.' });
+  HOW('WRIT.PARA.L05.07', {
+    'Topic: Avrumi’s map shows three ways to get to shul. Detail: “The map is drawn in green ink.” Belongs, or wanders off?': 'Name the topic in a few words.\nDoes the detail show THAT, or just talk about the same thing?',
+    'Topic: Dovid’s family moved to a new house. Detail: “The moving truck came at 8 o’clock.” Belongs, or wanders off?': 'Name the topic in a few words.\nPicture it happening. Is this detail part of it?',
+    'Fix the paragraph: leave out the detail that wanders off. Tap the sentences that belong, in order.': 'Find the topic sentence. It goes first.\nThen follow the order words.',
+    'Dovid sets up his table. First, he spreads the cloth. The table is made of wood. Next, he stands up his poster. Which sentence wanders off?': 'Name the topic in a few words: setting it up.\nTest each sentence: does it show setting it up?' });
+  HOW('WRIT.PARA.L05.08', {
+    'Detail: The shul library is big. Next sentence: “It has over 2,000 sefarim.” What does the next sentence add?': 'Cover the detail. Read only the next sentence.\nDid you learn something new? One moment, or something you can check?',
+    'Detail: Mr. Halpern makes science fun. Next sentence: “Science is really, really fun with him.” What does the next sentence add?': 'Cover the detail. Read only the next sentence.\nWhat new thing did it add, if anything?',
+    'Detail: Tzvi Hirsch’s Abba is a great baker. Build the sentence that says more. Tap the tiles in order.': 'Pick the starting words that bring one moment.\nThen who or what, then what happened.' });
+  HOW('WRIT.PARA.L05.09', {
+    'Topic: Dovid’s family loves Sukkos. Closing: “All in all, Sukkos is the favorite Yom Tov in Dovid’s house.” Ties it up, copies, or new detail?': 'Find the big idea of the topic.\nIn the closing: same words, new words, or something new?',
+    'Topic: The Crew’s newsletter comes out every month. Closing: “The newsletter costs 50 cents.” Ties it up, copies, or new detail?': 'Find the big idea of the topic.\nIs that big idea in the closing? Or something else?',
+    'Topic: Avrumi’s maps help his friends. Build the closing sentence. Tap the tiles in order.': 'Closing words come first, with their comma.\nThen the big idea, in new words.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
