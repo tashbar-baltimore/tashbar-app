@@ -427,3 +427,63 @@ Edges that remain (all acceptable, and he still compares with one good way befor
   - The .07 cloze reads "if a wire is down".
   - The .07 check How line is clearer.
 - **.07 check item 3** printed the paragraph to rebuild. It is its own pull request (#878; master prompt 4.2).
+
+## Batch 2 (.10-.13) in `src/U_G4_WRIT_PARA.html` (master prompt 4.3, 2026-11-30)
+- **Hooks:** .10 is a photo of Shabbos candles; .11 is a photo of a wall clock; .13 is a photo of the inside of a shul. The .12 falafel booth picture is ordered in `docs/art-orders/QUEUE.md` (G4-WRIT.PARA-1), and the emoji stands in until it arrives.
+- **Lesson review, round 1:** no wrong answers.
+  - .13 write: the "words" way ("I did it!") and face words were refused. Fixed with `sentence:false`, wider keys, and a trap for other feelings (sad, cried, nervous).
+  - .10 write: fair answers about the problem were refused ("left his siddur at home"). Fixed. The write also needs the siddur, and "bag" no longer counts as the place.
+  - .10 hook: it now says where ("In the kitchen").
+  - Reading panels added on the .11 write and the .10 and .12 tiles.
+  - .13 write moved to the last Try, so the order is storymap, dictation, write.
+  - Real wrong ideas replace the joke "spelled wrong" choices.
+- **Round 2:** no wrong answers, and no score below 3.
+  - Fixed false passes: "tasty" (it was read as "toasty"), "singing" (read as "string"), and sad answers ("eyes down", "said nothing").
+  - The .11 mountain has one surprise. The surprise card is now "After that, Mr. Attias tied it with string."
+  - Clearer How lines for .10 Q3, .12 Q3 and .13 Q2-Q3.
+  - The .10 tiles no longer print the answer in the question.
+- **Round 3 (the last under A9):** no wrong answers, and no score below 3.
+  - The .11 write now accepts "Right away", "Quickly" and "After a minute".
+  - The .12 write no longer asks for his own words (`own` removed), and the reading line no longer holds a sense word.
+  - The .13 write: "ran" was dropped.
+  - The .11 riddle reads "I am a few words. I show when."
+
+## Batch 3 (.14-.17), and master prompt 4.4 for batches 2-3 (2026-11-30)
+- **Batch 3 hooks:** photos of a dog (.14), an empty classroom (.15), a stack of books (.16) and lemons (.17). Two button hooks never come in a row, so .17 has no buttons.
+- **Round 1 (batch 3):** no wrong answers.
+  - The writes accept fair answers ("more responsible", "feel good", "chesed").
+  - Wrong proof and "everyone knows" are refused.
+  - The asleep dog now snores.
+  - No sentence shows three times.
+  - The "why" wrong choices are real near-misses.
+- **Round 2 (batch 3):** no wrong answers.
+  - The "so" choice was ambiguous; it became "but".
+  - A write that only repeats the reason is now refused.
+  - Wider writing keys.
+- **Master prompt 4.4 (new checks: big moment, slot cap, reading panels, How boxes that teach).**
+  - **Big moments:** each lesson's big moment is a real draft he fixes (`edit`): .10 a vague opening, .11 plain Thens, .12 vague sense words, .13 flat words that should show proud, .15 a feeling and an off-topic word that should be reasons, .16 proofs that do not prove their reasons, .17 wrong linking words. In .14 it is a timeline of the ending steps (problem, worked out, felt, learned), with a decoy new problem; .14's write is now the whole three-step ending.
+  - **Slot screens:** at most 2 per lesson.
+  - **Reading panels:** every Try it panel has 8 words or more.
+  - **How boxes:** every check How box has a "Like this:" example on other words. The 8 boxes that named the answer (AnswerGuard would have swapped them for the generic box) were rewritten.
+- **Two strict 4.4 reviews:** no wrong answers in the second.
+  - Writes that passed a wrong feeling (.13), the old mistake (.14) or a proof for another reason (.16) now refuse them. Fair answers still pass: "In the end, …", "never forgot", "relief", "gone", "fly out".
+  - .15's draft needs one swap per sentence.
+  - .17's draft has three linking words that are really wrong.
+  - The check Q3 How boxes no longer list the tiles in order.
+
+## Batch 4 (.18-.21), master prompt 4.4 (2026-11-30)
+- **Changed from the plan for 4.4:**
+  - Big moments: .18 an edit of an unsure, bossy ending; .19 an edit that adds the missing quotation marks; .20 labels on the real bike photo; .21 a timeline of how the trash moves.
+  - No more reading organizers (the unit is at the half cap), except .19's fact/quote/feeling chart.
+  - .20's hook is a puzzle, because the unit's one "What's wrong?" opening is .15.
+  - .21 teaches back by putting the 4 steps in order, starting from a boy's guess.
+  - Check-question fixes for .18 Q3 and .21 Q2-Q3 went in on their own (#927).
+- **Strict 4.4 reviews (3 rounds):** no wrong answer keys.
+  - **.18:** the write is the whole ending (the opinion again, then a polite push). It refuses switching sides, ordering him, asking for something else, the opposite opinion and a new reason. The ending is built in a storymap before he writes it.
+  - **.19:** the write is a fact with a number plus a quote from Gedalia's notebook. It needs the right speaker and his exact words, and it refuses "said bees…" and feelings.
+  - **.20:** the edit is a squeaky-chain note, and none of its answers are printed earlier. The repair write refuses wrong steps.
+  - **.21:**
+    - The texts are short.
+    - The fact is fixed: rakes lift the trash, not the wheel itself.
+    - The write needs the rain sentence and the word trash.
+- **Pictures:** .18 envelopes, .19 honey and honeycomb, .20 two bike photos. The .21 Mr. Trash Wheel picture is ordered (G4-WRIT.PARA-2); an emoji stands in.

@@ -14,6 +14,8 @@ fs.mkdirSync(OUT, { recursive: true });
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   let TX = null; const realText = id => { if (!TX) { TX = {}; try { require('../core/texts.js').load().out.forEach(t => { TX[t.id] = t; }); } catch (e) {} } return TX[id]; };
   await pg.route('**/*', r => { const u = r.request().url(); if (u === 'http://app.test/') return r.fulfill({ contentType: 'text/html', body: K.page });
+    const pm = /\/pics\/([A-Za-z0-9._-]+\.(webp|png|jpe?g|svg))$/.exec(u), pf = pm && path.join(__dirname, '..', '..', 'art', 'pics', pm[1]);   /* real library pictures, so the screens show what a boy sees (master prompt 4.4) */
+    if (pf && fs.existsSync(pf)) return r.fulfill({ contentType: 'image/' + (pm[2] === 'jpg' ? 'jpeg' : pm[2] === 'svg' ? 'svg+xml' : pm[2]), body: fs.readFileSync(pf) });
     const m = /\/texts\/([A-Za-z0-9.]+)\.json$/.exec(u), t = m && realText(m[1]); return t ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(t) }) : r.abort(); });
   await pg.goto('http://app.test/');
   await pg.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 }); await pg.waitForTimeout(12000);

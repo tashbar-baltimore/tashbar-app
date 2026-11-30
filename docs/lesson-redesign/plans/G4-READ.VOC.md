@@ -366,3 +366,21 @@ One fresh reviewer read the plan, every check question and the kit's validators.
 - **Bored-boy test** (after round 1): fixed inside the unit: fill-the-blank in all 4 (.02 Try 1 is now a match), Abba in 3 lessons (.05 uses the menahel and the rebbe), Zeidy in 2 (.04 uses Uncle Shmuel and Rabbi Toledano), the colon done line in .04. Kept (kit look, the same in every unit): the label hint line, the edit "Your fixes" box, the type box, "Remember? You guessed", Show me emoji tiles.
 - **Round 2** (no wrong answer): the stress rule now says "in pairs like record" (it is not true of all words); port = carry and re = back taught for the reporter retry item; auto on its own card; findall grid of 4 (no word broken inside its root on a phone); tallis is the spare label (mezuzah was arguable).
 - **Round 3** (every answer right, no score below 3): .02 learn 3 he builds autograph (tiles); .03 Try 2 is a write (the blank pick was multiple choice); .04 Try 3 no longer prints what a tik is; .05 payoff uses a new sentence.
+
+## Batch 2 as built (master prompt 4.4, 2026-11-30)
+Master prompt 4.4 landed while batch 2 was being built, so its lessons differ from the "Every text (batch 2)" blocks above. Each now has a BIG MOMENT and at most 2 slot screens. The data in `src/U_G4_READ_VOC.html` is the source.
+
+| | .06 Similes and metaphors | .07 Idioms and proverbs | .08 School words |
+|---|---|---|---|
+| Learn | storymap (simile parts) · metaphor card + beehive photo | organizer (3 idioms: plain words / real meaning) · proverb card + chick photo | organizer (sukkah / both / house) · Who's right? (explain) · describe/summarize card + sukkah photo |
+| Try it | sort (simile / metaphor / plain fact) · **edit, weak mode** (5 plain words become metaphors) · combine (a simile with like) | **edit** (Mordy's note: 4 mixed-up idioms, hints about meaning) · write (why the early bird fits) · storymap (3 sayings and their advice, one from Pirkei Avos) | write (one-sentence summary) · **edit** (a homework sheet: 4 school words doing the wrong job) · combine (a contrast with but) |
+| Slot screens | 2 | 2 | 1 |
+| Real making (not write) | storymap, combine | organizer, storymap | organizer, combine |
+
+Picture orders: g4voc-purim-delivery (.07 opening) and g4voc-homework-table (.08 opening; a library stand-in shows meanwhile).
+
+## Batch 2 lesson review, 3 rounds (A9)
+- **Round 1:** .06 had no big moment, so the write and joining screens became an edit (weak mode: plain words into metaphors). .07: "all ears" taught; "eyes" removed (all eyes is a real idiom); the joining-word screen removed. .08: the caption now matches the picture; fair summary keys; two wrong school words. Help boxes that named their answer were reworded (the answer guard was swapping them for the generic box).
+- **Round 2:** .06 had none required. .07: lend a hand taught; one clear note to Bubby; kugel, not pie (easy as pie is a real idiom); a chick picture for the proverb; the storymap cards no longer share a key word with their slot. .08: explain is taught before it is judged; contrast is built with combine; a help box now names the real story.
+- **Round 3:** every answer was right; scores of 2 for big moments that took seconds. Fixed without a 4th round: 5 metaphors to make (.06); 4 idioms, each with its own meaning hint (.07); a 4-question homework sheet where every school word is wrong (.08). Also: fair write keys and a soft trap (.07); the help boxes point to real screens; .06 and .07 have no Who's right? card (so it is never in two lessons in a row).
+- **Bored-boy test (batch 2):** fixed: fill-the-blank no longer in every lesson; no joining-word screen in .07; the lost-siddur story became Eliyahu's library book (another builder had a lost siddur); the Who's right? pair is only in .08. Kept: edit in .05-.08, the right tool where he fixes or strengthens a real text; the kit's fixed look.

@@ -388,6 +388,7 @@ async function staffTests(browser) {
   catch (e) { fail('kid map test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const sc = await require('./lib/staffcard.js')(browser); sc.fails.forEach(fail); sc.oks.forEach(ok); }
   catch (e) { fail('staff card test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const sl = await require('./lib/stafflook.js')(browser); sl.fails.forEach(fail); sl.oks.forEach(ok); } catch (e) { fail('staff look: ' + e); }   /* Moshe 2026-11-30: the staff look (docs/STAFF-LOOK-PLAN.md) stays in place */
   try { const d = require('./lib/dailyplan.js').server(); d.fails.forEach(fail); d.oks.forEach(ok); }
   catch (e) { fail("today's list test crashed: " + String(e && e.stack || e).slice(0, 300)); }
   try { const yc = require('./lib/classesbucket.js')(); yc.fails.forEach(fail); yc.oks.forEach(ok); }   /* Your Classes & Bucket (src/ClassesBucket.js) */
