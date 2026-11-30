@@ -4,7 +4,7 @@ _Made by `node tools/midbar-dash-proof.js` from `web/games/midbar-dash/data.js`.
 
 Rabbi Khaver records every Hebrew sound in the game: no computer voice ever says one (our havara is Litvish). The list was sent to him by email on 2026-11-30 in 4 parts (the email is the one he answers; this page is the same list, kept with the game).
 
-**How:** one recording per part, on a phone, about 2 seconds of quiet between items. The builder cuts each recording at the quiet gaps, checks the count matches the part, listens to every clip, saves each as a small mono MP3 in `art/sounds/` (the file name below) with a catalog row, and asks again for any clip that is unclear. A world turns on for boys (`CLIPS_READY` in the data file and `TL_DASH_CLIPS` in `src/MidbarDash.html`) only when every clip it needs is in.
+**How:** one recording per part, on a phone, about 2 seconds of quiet between items. The builder runs `node tools/midbar-dash-clips.js` (it cuts each recording at the quiet gaps, checks the count matches the part, trims and evens out each clip), listens to every clip, saves each as a small mono MP3 in `art/sounds/` (the file name below) with a catalog row, and asks again for any clip that is unclear. A world turns on for boys (`CLIPS_READY` in the data file and `TL_DASH_CLIPS` in `src/MidbarDash.html`) only when every clip it needs is in.
 
 **If the emailed list differs from this page** (for example a different 13th nekuda name), the emailed list decides the order of the clips in each recording; map them to these file names by what is said.
 
