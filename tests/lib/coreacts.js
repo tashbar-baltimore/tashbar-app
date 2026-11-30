@@ -7,7 +7,7 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'numberline'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
@@ -137,6 +137,39 @@ module.exports = async function (pg, shots) {
       if (!(window.OB && OB.model && /ckg-c/.test(OB.model(m)))) out.bad.push('graph: the ' + kd + ' picture did not draw on a learn card'); });
     if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
     if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
+    /* the number line (KIT-WISHLIST line 20): bad data refused and named; no answer printed; marks found exactly; each miss teaches */
+    [{ type: 'numberline', from: 0, to: 1, step: '1/4' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/3'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1'] },
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['5/4'] }, { type: 'numberline', from: 0, to: 2, step: '1/4', pts: ['1'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/2'], show: ['1/2'] },
+     { type: 'numberline', from: 0, to: 1, step: '0.01', pts: ['0.5'] }, { type: 'numberline', from: 1, to: 0, step: '1/4', pts: ['1/2'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', d: 4, pts: ['1/2'] },
+     { type: 'numberline', from: 0, to: 1, step: 'half', pts: ['1/2'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '2/8'] }, { type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.3'], cut: true },
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], then: 'compare' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '3/4'], then: 'round' }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], then: 'order' },
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], names: ['A', 'B'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4', '2/4', '3/4', '1/2'] }, { type: 'numberline', from: 0, to: 1, step: '0.3', pts: ['0.3'] },
+     { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['abc'] }, { type: 'numberline', from: 0, to: 1, step: '1/4', pts: ['1/4'], show: ['1/3'] }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('numberline: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    { const N = OBK.types.numberline, d = { type: 'numberline', from: 0, to: 2, d: 4, pts: ['1 1/2', '3/4'], cut: true };
+      if (OBK.err(d, 'B23')) out.bad.push('numberline: a fair mixed-number line was refused (' + OBK.err(d, 'B23') + ')');
+      if (N.goal(d).join() !== '6,3') out.bad.push('numberline: 1 1/2 and 3/4 on fourths from 0 to 2 must be marks 6 and 3 (got ' + N.goal(d).join() + ')');
+      const dec = { type: 'numberline', from: '0', to: '1', step: '0.05', pts: ['0.75', '0.4'], then: 'compare' }; if (N.goal(dec).join() !== '15,8' || N.cmp(dec) !== 'gt') out.bad.push('numberline: 0.75 and 0.4 by 0.05 must be marks 15 and 8, and 0.75 > 0.4');
+      const big = { type: 'numberline', from: 240, to: 250, step: 1, pts: [245], then: 'round' }; if (N.goal(big)[0] !== 5 || N.rnd(big) !== 1) out.bad.push('numberline: 245 is exactly halfway and must round up to 250');
+      if (N.rnd({ type: 'numberline', from: 240, to: 250, step: 1, pts: [243], then: 'round' }) !== 0) out.bad.push('numberline: 243 must round down to 240');
+      const s = OBK.init(d), v0 = OBK.view(d, s, {}); if (s.phase !== 'cut' || !/data-obk="cut"/.test(v0)) out.bad.push('numberline: cut:true did not start with the cut buttons');
+      if (/>1 1\/2<|>6<|>3<\/i><i>4/.test(v0.replace(/<span class="ckn-fr"[^>]*><i>3<\/i><i>4<\/i><\/span>/, ''))) out.bad.push('numberline: an answer is printed on the line');
+      OBK.tap(d, s, 'cut', 1); const j1 = OBK.judge(d, s); if (j1.ok || j1.soft || !/cut more parts/.test(j1.msg)) out.bad.push('numberline: too few parts did not say "cut more parts" (' + j1.msg + ')');
+      OBK.tap(d, s, 'cut', 1); OBK.tap(d, s, 'cut', 1); const j2 = OBK.judge(d, s); if (!j2.soft || s.phase !== 'place') out.bad.push('numberline: the right cut did not move on to placing');
+      if (OBK.ready(d, s)) out.bad.push('numberline: Check is on before every point is placed');
+      OBK.tap(d, s, 'at', '6'); if (s.at[0] !== 6 || s.sel !== 1) out.bad.push('numberline: a tap on the line did not place the point and pick the next one');
+      OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); OBK.tap(d, s, 'mv', 1); const j3 = OBK.judge(d, s);
+      if (j3.ok || !/3\/4 is too far right/.test(j3.msg) || !s.bad[1] || s.bad[0]) out.bad.push('numberline: 3/4 on mark 4 did not say "too far right" for that point only (' + j3.msg + ')');
+      OBK.tap(d, s, 'mv', -1); if (!OBK.judge(d, s).ok) out.bad.push('numberline: both points on their marks were not accepted');
+      OBK.tap(d, s, 'at', '0'); OBK.tap(d, s, 'at', '8'); if (s.at[1] !== 3) out.bad.push('numberline: a point could be put on an end of the line');
+      const ds = OBK.init(dec); ds.at = [15, 8]; const jd = OBK.judge(dec, ds); if (!jd.soft || ds.phase !== 'then') out.bad.push('numberline: compare did not follow the right placing');
+      if (OBK.tap(dec, ds, 'cmp', 'lt') !== 'bump' || !/further right is more/.test(ds.msg)) out.bad.push('numberline: the wrong sign did not teach "further right is more"');
+      if (OBK.tap(dec, ds, 'cmp', 'gt') !== 'ok') out.bad.push('numberline: the right sign was not accepted');
+      const dw = OBK.init(dec); dw.at = [14, 8]; const jw = OBK.judge(dec, dw); if (!/Count from 0: 0\.05, 0\.10, 0\.15/.test(jw.msg || '')) out.bad.push('numberline: a decimal miss did not show how to count the spaces (' + jw.msg + ')');
+      const bs = OBK.init(big); bs.at = [5]; OBK.judge(big, bs); if (OBK.tap(big, bs, 'rnd', 0) !== 'bump' || !/[Hh]alfway rounds up/.test(bs.msg)) out.bad.push('numberline: rounding 245 down did not teach "halfway rounds up"');
+      if (!/^(Cut|Put) /.test(OBK.say(d)) || OBK.say(dec).split(/\s+/).length > 12) out.bad.push('numberline: the say line must start with an action word and have 12 words or fewer');
+      const pic = TLCORE.nlModel({ type: 'numberline', from: 0, to: 1, d: 4, pts: ['3/4'] }); if (!/ckn-svg/.test(pic) || !/3<\/text>/.test(pic)) out.bad.push('numberline: the picture (m:{type:numberline}) did not draw 3/4 on the line');
+      if (TLCORE.nlModel({ type: 'numberline', from: 0, to: 1, d: 4, pts: ['1/3'] })) out.bad.push('numberline: the picture drew a point that is not on a mark');
+      if (!(window.OB && OB.model && /ckn-svg/.test(OB.model({ type: 'numberline', from: 0, to: 1, step: '0.1', pts: ['0.7'] })))) out.bad.push('numberline: the picture did not draw on a learn card'); }
     /* the clock (KIT-WISHLIST line 10): bad data refused and named; geared hands; each miss teaches; the elapsed counter */
     [{ type: 'clock', h: 0, m: 0 }, { type: 'clock', h: 3, m: 60 }, { type: 'clock', h: 3, m: 7 }, { type: 'clock', h: 3, m: 35, step: 15 }, { type: 'clock', h: 3, m: 0, step: 7 },
      { type: 'clock', h: 3, m: 0, add: 0 }, { type: 'clock', h: 3, m: 0, add: 720 }, { type: 'clock', h: 3, m: 0, add: 25, step: 15 }, { type: 'clock', h: 2.5, m: 0 }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('clock: bad data was not refused (' + JSON.stringify(d) + ')'); });
@@ -315,7 +348,9 @@ module.exports = async function (pg, shots) {
       seqShow: [{ type: 'sequence', steps: [{ pic: 'hen-in-nest-box-with-eggs', cap: 'A hen waits by her eggs' }, { pic: 'chick-hatching-egg', cap: 'A chick hatches' }, { pic: 'yellow-chicks-eggshells', cap: 'Chicks dry off' }], show: [0] }, null, 'sq'],
       voice: [{ type: 'voice', text: 'Mendy and Yossi / swept the porch / after lunch.', focus: 'scoops', q: 'Read it in scoops: who, did what, when.' }, null, 'vo'],
       write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'],
-      clock: [{ type: 'clock', h: 7, m: 35 }, null, 'ck'], clockAdd: [{ type: 'clock', h: 2, m: 15, add: 45 }, null, 'ck'] };
+      clock: [{ type: 'clock', h: 7, m: 35 }, null, 'ck'], clockAdd: [{ type: 'clock', h: 2, m: 15, add: 45 }, null, 'ck'],
+      numberline: [{ type: 'numberline', from: 0, to: 1, d: 4, pts: ['3/4'], cut: true }, null, 'nl'], nlDec: [{ type: 'numberline', from: 0, to: 1, step: '0.05', show: ['0.5'], pts: ['0.75', '0.4'], names: ['Avi', 'Yehuda'], then: 'compare' }, null, 'nl'],
+      nlMixed: [{ type: 'numberline', from: 0, to: 3, step: '1/2', pts: ['1 1/2', '5/2', '1/2'] }, null, 'nl'], nlRound: [{ type: 'numberline', from: 240, to: 250, step: 1, pts: [247], then: 'round' }, null, 'nl'] };
     Object.keys(F).forEach(k => { const e = OBK.err(F[k][0], 'B23'); if (e) out.bad.push('test fixture ' + k + ' is refused by its own kind (' + e + '): it would never be played'); });
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
     /* one tap toward solving the current screen of one of the new kinds */
@@ -356,6 +391,16 @@ module.exports = async function (pg, shots) {
         if (d.x && s.rel !== wantRel) return click(Q('[data-obk=rel][data-k="' + wantRel + '"]')) ? 'rel' : 'no rel';
         if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; }
         return chk(); }
+      if (f[2] === 'nl') { const N = OBK.types.numberline, g = N.goal(d), n = N.n(d), wr = wrongOnce && !s.__w;   /* the wrong try: the first point one mark off, then Check */
+        if (s.phase === 'cut') { const want = N.parts(d); if (wr && s.parts === 1) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } if (s.parts !== want) return click(Q('[data-obk=cut][data-k="' + (s.parts < want ? 1 : -1) + '"]')) ? 'cut' : 'no cut'; return chk(); }
+        if (s.phase === 'place') { const want = g.map((x, ii) => wr && ii === 0 ? (x + 1 < n ? x + 1 : x - 1) : x), i = s.at.findIndex((x, ii) => x !== want[ii]);
+          if (i < 0) { if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+          if (s.sel !== i) return click(Q('[data-obk=pt][data-k="' + i + '"]')) ? 'point' : 'no point chip';
+          if (s.at[i] == null && !wr) { const sp = Q('.ckn-drag'); if (!sp) return 'no line to tap'; sp.setAttribute('data-k', String(want[i])); return click(sp) ? 'line' : 'no line'; }   /* a tap on the line (as mount() sends it) */
+          return click(Q('[data-obk=mv][data-k="' + (s.at[i] == null || s.at[i] < want[i] ? 1 : -1) + '"]')) ? 'arrow' : 'no arrow'; }
+        if (s.phase === 'then') { if (d.then === 'compare') { const c = N.cmp(d), x = wr ? (c === 'lt' ? 'gt' : 'lt') : c; if (wr) s.__w = 1; return click(Q('[data-obk=cmp][data-k="' + x + '"]')) ? (wr ? 'wrong' : 'sign') : 'no sign'; }
+          const r = N.rnd(d), x = wr ? 1 - r : r; if (wr) s.__w = 1; return click(Q('[data-obk=rnd][data-k="' + x + '"]')) ? (wr ? 'wrong' : 'end') : 'no end'; }
+        return 'no numberline step (' + s.phase + ')'; }
       if (f[2] === 'ck') { const C = OBK.types.clock, st = C.step(d), el = d.add != null, wr = wrongOnce && !s.__w;   /* the wrong try: one step off (same hour), then Check */
         if (el) { const want = d.add - (wr ? st : 0); if (s.e !== want) return click(Q('[data-obk=' + (s.e < want ? 'mf' : 'mb') + ']')) ? 'hand' : 'no hand';
           if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
@@ -415,7 +460,8 @@ module.exports = async function (pg, shots) {
                     { do: ['write', 'cloze'], your: ['order', 'write', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['sequence', 'cloze'], your: ['seqCycle', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1, your1: 1 } },
                     { do: ['voice', 'cloze'], your: ['order', 'voice', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
-                    { do: ['clock', 'cloze'], your: ['clockAdd', 'order', 'clock', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } } ];
+                    { do: ['clock', 'cloze'], your: ['clockAdd', 'order', 'clock', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } },
+                    { do: ['numberline', 'cloze'], your: ['nlDec', 'order', 'nlMixed', 'evidence', 'nlRound'], wrongAt: { do0: 1, your0: 1, your2: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
       fresh(); await sleep(15); startMission(worldOf(FIX), FIX, 'skill'); await sleep(20);
@@ -452,9 +498,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'numberline'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way), cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off) and the clock (set the hands, elapsed time) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way), cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off) the clock (set the hands, elapsed time) and the number line (cut, place, compare, round) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
