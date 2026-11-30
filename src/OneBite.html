@@ -119,6 +119,7 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
   if(m.type==='sequence'&&window.TLCORE&&TLCORE.sequenceModel) return TLCORE.sequenceModel(m);   /* real pictures of a process, in order (src/CoreKitActs.html) */
   if(m.type==='clock'&&window.TLCORE&&TLCORE.clockModel) return TLCORE.clockModel(m);   /* a still clock to look at (src/CoreKitActs.html) */
+  if(m.type==='numberline'&&window.TLCORE&&TLCORE.nlModel) return TLCORE.nlModel(m);   /* a number line with its points on it (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
