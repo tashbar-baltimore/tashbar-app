@@ -1,0 +1,152 @@
+<script>
+/* U_G5_SS_HIST.html: Grade 5 American history, SS.HIST.L06 (Round 2): the road to revolution; the Declaration of Independence; a growing nation and the Civil War.
+   Built by https://claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR. Plan: docs/lesson-redesign/plans/G5-SS.HIST.md. Book: texts/S/S.NATN5.01 and S.NATN5.02 (part 3).
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   The check questions have fixed text, so their "How to do it" steps are keyed by it. packs (HowToDo, HowToDo2 pc()) load after this file and
+   assign whole TL_DO entries, so each entry here is a property whose setter keeps these steps (as in U_G4_SS_GEO.html).
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+
+  /* ---------- SS.HIST.L06.01 The Road to Revolution (immersive: Yehuda walks the road with Mr. Halpern) ---------- */
+  L('SS.HIST.L06.01', { style: 'immersive', band: 'E45', pic: '⛵', today: 'How taxes with no voice led to war',
+    why: 'Each step on the road caused the next one.',
+    hook: { kind: 'riddle', pic: '⛵',
+      m: { type: 'photo', id: 'old-sailing-ship-at-sea', file: 'old-sailing-ship-at-sea.webp', w: 1100, h: 733, alt: 'An old wooden sailing ship with big cloth sails out on the open sea', cap: 'A sailing ship like the tea ships' },
+      t: 'In 1773, colonists dumped me into Boston Harbor. Hundreds of chests!',
+      q: 'What am I, and why was I dumped?',
+      pay: 'British *tea*! A *protest* against taxes with no voice.' },
+    learn: [
+      { t: 'Britain needed money. So it made the colonists pay *taxes*.',
+        act: { type: 'combine', story: 'Mr. Halpern: "Britain had fought a long, costly war in America. Its money was gone."',
+          a: 'Britain needed money after a long war.', b: 'Parliament put new taxes on the colonists.', o: ['so', 'but', 'or'], j: 'so',
+          r: 'Britain needed money after a long war, so Parliament put new taxes on the colonists.',
+          say: 'Join the cause and what it led to.', how: ['Did the first part make the second happen?', 'Pick the word for a result.'] } },
+      { t: 'In 1765, the *Stamp Act* taxed every printed paper.',
+        m: { type: 'tiles', w: ['1765: the Stamp Act taxes paper', '1773: the Boston Tea Party'] } },
+      { t: '*Representation* means having a voice in the government.',
+        act: { type: 'edit', story: 'Parliament made Britain’s laws in London. The colonists cried: "No taxation without representation!"',
+          t: 'Many colonists sat in Parliament in London.',
+          fix: [{ at: 'Many', to: 'No', o: ['Some', 'All'], why: 'Not one colonist sat in Parliament. They had no voice.' }],
+          say: 'Fix the word that makes this untrue.', how: ['Read the cry again: what did they lack?', 'How many colonists sat in Parliament?'] } }],
+    play: [
+      { type: 'timeline', story: 'Fighting began at Lexington in 1775. Ten years earlier, the Stamp Act taxed paper. After the 1773 Tea Party, Britain sent soldiers. Congress chose Washington in 1775 too.',
+        start: 'Thirteen colonies of Britain', end: 'War for freedom', cards: ['1765', '1773', '1775'],
+        events: [['The Stamp Act taxes paper', 0, 'Ten years before 1775.'], ['Colonists dump tea in Boston Harbor', 1, 'Find the Tea Party year.'],
+          ['Fighting begins at Lexington and Concord', 2, 'Find the year fighting began.'], ['Congress chooses Washington to lead', 2, 'The same year the fighting began.']],
+        say: 'Put each event on its year.', how: ['The story is not in time order.', 'Work out "ten years earlier" from 1775.'],
+        why: { q: 'Why did fighting come after the Tea Party?', o: ['Britain sent soldiers to punish Boston', 'The colonists wanted more tea', 'Washington started it in 1765'], a: 'Britain sent soldiers to punish Boston' } },
+      { type: 'storymap', story: 'Why did fighting begin in 1775? Britain had closed Boston Harbor. It was angry about the tea. Colonists had dumped it to protest new taxes.',
+        slots: ['Step 1', 'Step 2', 'Step 3', 'Step 4'],
+        cards: ['Parliament puts new taxes on the colonists.', 'Colonists dump the tea in protest.', 'Britain closes Boston Harbor and sends soldiers.', 'Fighting begins at Lexington.'],
+        extra: ['Jefferson writes the Declaration.'],
+        say: 'Put the causes in order, each one causing the next.', how: ['The story goes backward. Find the first cause.', 'Then ask: so what happened next?'],
+        why: { q: 'Why does the road start with taxes?', o: ['The taxes started every protest after them', 'Taxes came last', 'The tea started the taxes'], a: 'The taxes started every protest after them' } },
+      { type: 'sort', story: 'Representation means someone speaks for you where laws are made. Sort who has a voice.',
+        bins: ['Has a voice', 'No voice'],
+        cards: [['Baltimore sends someone to make the laws', 0], ['A king far away makes all your laws', 1], ['Your town votes for its own leaders', 0], ['Colonists taxed by Parliament in London', 1]],
+        say: 'Sort each case: a voice, or no voice.', how: ['Ask: does someone speak for them where laws are made?', 'Far away, with no one of theirs there? No voice.'],
+        why: { q: 'Why did "no voice" make the colonists so angry?', o: ['They paid taxes they had no say in', 'They wanted to pay more taxes', 'Parliament met in Boston'], a: 'They paid taxes they had no say in' } }],
+    done: 'Taxes with no *voice*, then protests, then war: 1765, 1773, 1775.' });
+
+  KEEP('SS.HIST.L06.01', { q: {
+    'Which event came first: the Boston Tea Party, or the Stamp Act? The Stamp Act, or the Boston Tea Party?': 'Picture your timeline. Find each year.\nLike this: 1790 is before 1800. The smaller year came first.\nTap the event with the smaller year.',
+    'In what year did fighting with Britain begin? 1775, 1783, or 1492?': 'Picture your timeline: Lexington and Concord.\nLike this: a war begins with its first battle, not its peace.\nTap the year of the first battle.',
+    'What does representation mean? Having a voice in the government, paying more taxes to the King of England, or drinking tea?': 'Think: "No taxation without representation."\nLike this: a class picks one boy to speak for it to the principal.\nTap the meaning that fits.' } });
+
+  /* ---------- SS.HIST.L06.02 One Paper, One Country (teachback: Yehuda explains July 4 to little Moishy) ---------- */
+  L('SS.HIST.L06.02', { style: 'teachback', band: 'E45', pic: '📜', today: 'The Declaration of Independence: who wrote it, what it said',
+    why: 'It is why America has a birthday every July 4.',
+    hook: { kind: 'fact', pic: '📜',
+      m: { type: 'photo', id: 'declaration-of-independence', file: 'declaration-of-independence.webp', w: 960, h: 489, alt: 'The top of the Declaration of Independence as it was first printed in July 1776', cap: 'Printed in July 1776' },
+      t: 'This paper was printed in July 1776. It made a new country.',
+      q: 'How could one paper make a country?',
+      pay: 'It told the world: we are *free* of Britain. The *Declaration of Independence*.' },
+    learn: [
+      { t: 'In 1776, *Thomas Jefferson* wrote most of the *Declaration*.',
+        m: { type: 'photo', id: 'thomas-jefferson-portrait', file: 'thomas-jefferson-portrait.webp', w: 732, h: 900, alt: 'Painting of Thomas Jefferson, a man with gray hair and a dark coat', cap: 'Thomas Jefferson of Virginia' } },
+      { t: 'It said all men are created *equal*. No king may take their *rights*.',
+        act: { type: 'findall', story: 'Yehuda reads: every man has rights no king may take. Life, liberty and the pursuit of happiness.',
+          grid: ['life', 'a crown', 'liberty', 'a palace', 'the pursuit of happiness', 'a big army'], find: ['life', 'liberty', 'the pursuit of happiness'], findSay: 'right',
+          say: 'Tap every right the Declaration names.', how: ['Read Yehuda’s line.', 'Tap only the three it names.'] } },
+      { t: 'On *July 4, 1776*, Congress approved it. *Washington* led the army.',
+        act: { type: 'combine', story: 'Mr. Halpern: "Washington was a calm soldier. His men trusted him."',
+          a: 'Jefferson wrote the Declaration.', b: 'Washington led the army in battle.', o: ['while', 'because', 'or'], j: 'while',
+          r: 'Jefferson wrote the Declaration, while Washington led the army in battle.',
+          say: 'Join the two jobs with the word that fits.', how: ['Are these two different jobs, side by side?', 'Did one cause the other?'] } }],
+    play: [
+      { type: 'edit', story: 'Little Moishy made a July 4 poster. He mixed up the two men.',
+        t: 'In 1776, Washington wrote the Declaration. Jefferson led the army.',
+        fix: [{ at: 'Washington', to: 'Jefferson', o: ['Lincoln', 'Revere'], why: 'Jefferson wrote most of the Declaration.' },
+          { at: 'Jefferson', to: 'Washington', o: ['Franklin', 'Revere'], why: 'Washington was the general of the army.' }],
+        say: 'Fix the two names on Moishy’s poster.', how: ['Who was the writer?', 'Who was the general?'],
+        why: { q: 'Why did Congress choose Washington to lead?', o: ['He was a calm soldier his men trusted', 'He wrote the best letters', 'He was the king'], a: 'He was a calm soldier his men trusted' } },
+      { type: 'write', story: 'At the barbecue on July 4, Moishy asks: "Why is today America’s birthday?"', q: 'Write Yehuda’s answer for Moishy.', what: 'answer',
+        keys: [{ w: ['Declaration', 'declared', 'independence', 'independent'], tip: 'Name the paper Congress approved.' },
+          { w: ['free', 'freedom', 'Britain', 'British', 'king', 'own country', 'new country', 'broke away', 'break away'], tip: 'Tell what the paper said about Britain.' }],
+        traps: [{ w: ['Tea Party', 'Thanksgiving'], tip: 'Check what Congress approved on July 4.' }], min: 6, max: 25,
+        model: 'On July 4, 1776, the Declaration said we are free from Britain.',
+        say: 'Write the answer in your own words.', how: ['Name the paper.', 'Tell what it said about Britain.'] },
+      { type: 'organizer', shape: 'compare', story: 'The Declaration said all men are created equal. It said no king may take their rights.',
+        cols: ['The Declaration says it', 'It does not say it'], rows: ['About people', 'About a king'],
+        cards: ['All men are created equal.', 'Some men are born better.', 'No king may take our rights.', 'The king may tax us as he likes.'],
+        extra: ['July 4 is Thanksgiving.'], tell: { 'July 4 is Thanksgiving.': 'That is not about the Declaration at all.' },
+        say: 'Put each idea in its box.', how: ['Read the row: people, or a king?', 'Then: did the Declaration say it?'],
+        why: { q: 'Why may no king take these rights?', o: ['Every man is created equal, with rights', 'They wanted a new king', 'Britain had no king'], a: 'Every man is created equal, with rights' } }],
+    done: '*July 4, 1776*: the Declaration, written by *Jefferson*. *Washington* led the army.' });
+
+  KEEP('SS.HIST.L06.02', { q: {
+    'What do we celebrate on July 4? The Declaration of Independence, the Boston Tea Party, or Thanksgiving?': 'Think: what did Congress approve on July 4, 1776?\nLike this: a birthday is the day something began.\nTap what Congress approved that day.',
+    'Thomas Jefferson is famous for writing what? The Declaration of Independence, or the Star-Spangled Banner?': 'Picture Moishy’s poster after your fixes.\nOne man wrote, one man led the army.\nTap what Jefferson wrote.',
+    'Who led the army in the American Revolution? George Washington, or Thomas Jefferson?': 'Remember: one man wrote, one man led.\nThe leader was a calm soldier his men trusted.\nTap that man.' } });
+
+  /* ---------- SS.HIST.L06.03 A Growing Nation (levels: from the Louisiana Purchase to the end of slavery) ---------- */
+  L('SS.HIST.L06.03', { style: 'levels', band: 'E45', pic: '🗺️', today: 'From the Louisiana Purchase to the Civil War',
+    why: 'The country grew. Then it fought to end a terrible wrong.',
+    hook: { kind: 'compare', pic: '🗺️',
+      m: { type: 'photo', id: 'louisiana-purchase-map', file: 'louisiana-purchase-map.webp', w: 941, h: 559, alt: 'Map of the United States in 1803 with the big Louisiana Purchase shown in green', cap: 'America in 1803' },
+      t: 'In 1803, America bought the big dark-green land from France.',
+      q: 'Did the country grow a little, or a lot?', o: ['It doubled in size', 'It grew a little', 'It got smaller'],
+      pay: 'It *doubled*! The *Louisiana Purchase*.' },
+    learn: [
+      { t: 'Farmers needed the *Mississippi River* to ship their crops.',
+        act: { type: 'findall', story: 'Farmers grew crops far inland. To ship them, they needed a river and a port. The river was the Mississippi. The port was New Orleans.',
+          grid: ['the Mississippi River', 'a king', 'the port of New Orleans', 'more taxes', 'a palace', 'a fort in Boston'], find: ['the Mississippi River', 'the port of New Orleans'], findSay: 'thing farmers needed',
+          say: 'Tap every thing the farmers needed.', how: ['Read the story.', 'What helped them ship crops?'] } },
+      { t: 'In the South, millions of Black people were *enslaved*. They had no pay and no freedom.',
+        m: { type: 'tiles', w: ['Enslaved: owned and forced to work', 'Families could be sold apart'] } },
+      { who: { q: 'Many Southern states broke away. Who names their side right?',
+          o: [['Dovid', 'They were the Union.'], ['Ari', 'They were the Confederacy.']], a: 1,
+          why: 'The *Confederacy* was the South. The *Union* was the North.' } }],
+    play: [
+      { type: 'label', photo: 'louisiana-purchase-map', story: 'Jefferson bought Louisiana from France in 1803. It doubled the country. Its river and port mattered most.',
+        spots: [{ x: 45, y: 41, lx: 40, ly: 8, name: 'Land bought in 1803', tell: 'The Louisiana Purchase doubled the country.' },
+          { x: 61, y: 56, lx: 74, ly: 62, name: 'The Mississippi River', tell: 'Farmers shipped crops down this river.' },
+          { x: 62, y: 80, lx: 50, ly: 94, name: 'New Orleans', tell: 'The port where the river meets the sea.' },
+          { x: 81, y: 45, lx: 90, ly: 16, name: 'The first states', tell: 'States east of the river, in red-orange.' },
+          { x: 24, y: 58, lx: 10, ly: 86, name: 'Land of Spain', tell: 'Not part of the purchase.' }],
+        say: 'Label the map of 1803.', how: ['Start with the big green land.', 'The river is its long east edge.'],
+        why: { q: 'Why did farmers need New Orleans?', o: ['To ship crops out to sea', 'To grow more cotton', 'To meet the king'], a: 'To ship crops out to sea' } },
+      { type: 'timeline', story: 'Slavery ended in 1865, when the war ended. The war began in 1861. A year before, Lincoln was elected. He wanted to stop slavery spreading. In 1803, Jefferson bought Louisiana.',
+        start: 'A young country', end: 'Slavery ends everywhere', cards: ['1803', '1860', '1861', '1865'],
+        events: [['Jefferson buys Louisiana from France', 0, 'Find the earliest year.'], ['Lincoln is elected President', 1, 'A year before the war began.'],
+          ['The Civil War begins', 2, 'Find when the war began.'], ['The North wins the war', 3, 'The year the war ended.'], ['The 13th Amendment ends slavery', 3, 'The same year the war ended.']],
+        say: 'Put each event on its year.', how: ['The story goes backward in time.', 'Work out "a year before" from 1861.'],
+        why: { q: 'Why did many Southern states break away?', o: ['Lincoln wanted to stop slavery spreading', 'They wanted a king', 'France bought them'], a: 'Lincoln wanted to stop slavery spreading' } },
+      { type: 'sort', story: 'Binyamin says quietly: "We say it at the Seder. We know how terrible slavery is." The Union fought to keep the country together.',
+        bins: ['The Union', 'The Confederacy'],
+        cards: [['The North', 0], ['The South', 1], ['Fought to keep the country together', 0], ['Broke away to make a new country', 1], ['Led by President Lincoln', 0], ['Won the war in 1865', 0]],
+        say: 'Sort each card to its side.', how: ['Union: the North. Confederacy: the South.', 'Who broke away? Who held the country together?'],
+        why: { q: 'Why do we remember slavery at the Seder?', o: ['We were slaves in Mitzrayim', 'The Civil War was in Mitzrayim', 'Lincoln made the Seder'], a: 'We were slaves in Mitzrayim' } }],
+    done: '*1803*: the country doubled. *1865*: the North won, and slavery ended.' });
+
+  KEEP('SS.HIST.L06.03', { q: {
+    'From which country did America buy the Louisiana Territory? France, England, or Spain?': 'Picture the map you labeled.\nWho sold the green land in 1803?\nTap that country.',
+    'The Confederacy was which side? The South, or the North?': 'Remember the two sides: Union and Confederacy.\nLike this: the states that broke away made a new country.\nWere they North or South?',
+    'In what year did slavery end in all of the United States? 1865, 1776, or 1803?': 'Picture the end of your timeline.\nThe war ended, and slavery ended that same year.\nTap that year.' } });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

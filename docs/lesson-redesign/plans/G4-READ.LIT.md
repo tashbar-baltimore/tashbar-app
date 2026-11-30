@@ -223,3 +223,62 @@ Played all four to mastered at 1366x768 and 390x844, 0 page errors; the quality 
 
 ## Master prompt 4.4 (2026-11-30 afternoon)
 Merging main brought the 4.4 checks. .07 had 3 "card in a slot" screens (the cloze in learn 1, the sort, the chain): learn 1 is now a picture card only ("Elisha peeked at the judges. His heart pounded. Only Elisha knows that."), so .07 has 2. The quality gate (4.4) passes for the whole app; .07 replayed to mastered at both sizes. The art queue clash was settled by keeping both sides' rows; this unit's teaching-picture orders are now named G4-READ.LIT-11 to -14.
+
+# Batch 3: READ.LIT.L05.30-.34 (Ridge Trail, chapters 1-5), master prompt 4.4
+
+**The one-line check (batch 3):** a Grade 4 boy reading "Lost on the Ridge Trail" FOLLOWS a chain of causes (and knows what only came first), KEEPS events in order with time words and asks "what if", EXPLAINS each safety step and why it helps, PREDICTS from a clue then reads on and checks, and ASKS thin and thick questions.
+
+## Read this first (batch 3)
+- **File:** `src/U_G4_READ_LIT.html`, section "Batch 3" (`L(id, ...)`, and `HOW(...)` boxes for the 15 check questions at the end). The old Core lessons (`src/CoreDataC45H34.html` .30-.32, `src/CoreDataC45H32.html` .33-.34) stay as they are and are replaced at load.
+- **Check questions:** read every one against its cold passage (b2wx notebook, b2k2 raft, b2k3 thunder card, b2k4 race-day notebook, b2k5 owl). All fair: one right answer, answer not printed in any lesson. No Core file changed. Every check question now has a 3-step "How to do it" box with a worked example on other words (4.4).
+- **Pictures:** every opening links the chapter's own picture from the library (`core-c45-b2-ch1` ... `ch5`, 1100x825, alt kept short so the question and buttons stay on screen at 1366x768). ch3 and ch5 are registered in `TL_PICS` in the unit file so the label screens can pin them. Teaching pictures: .30 the drawn chain model (learn 1), .32 and .34 labels on the real chapter pictures; .31 and .33 ordered (`docs/art-orders/QUEUE.md` G4-READ.LIT-15, -16).
+
+## The plan (as built)
+| | .30 Twenty Blue Marks | .31 The Anvil Cloud | .32 Count the Seconds | .33 What We Have | .34 The Longest Night |
+|---|---|---|---|---|---|
+| Skill | cause and effect; "only came first" is not a cause; reason words | order of events, time words, one choice starts a chain, what if | a process: each step and its reason; problem and solution | predict from a clue + what you know; read on, check, change | thin and thick questions |
+| Style / hook | story / `fact`, 3 buttons | levels / `wouldyou`, no buttons | teachback / `compare`, 2 buttons | workshop / `whatswrong`, no buttons | discover / `oddone`, 3 buttons |
+| Learn | chain picture + dictation "The sun shone, so the snowman melted." · combine *since* | dictation with time words · chain scene · cloze: what if the gate stayed shut | fire-drill reason line (evidence) · Who's right: the tallest tree | clue + know = prediction (scene; picture ordered) · cloze: Shimmy changes his prediction | thin answer in one line (evidence) · dictation of a thick question · Who's right: a long question is not thick |
+| Try it | organizer chain · **edit Avrumi's notebook** · sort cause / only first | **timeline before / after the rain** · edit time words · sort what if | **label the chapter picture** · match problem / fix · graph flash-to-thunder (15, 10, 5: coming closer) | storymap clue / know / prediction · write own prediction · **timeline before / after reading on** | **label thin questions on the chapter picture (the thick one has no spot)** · write own thick question · organizer web |
+| Big moment (4.4) | edit | timeline | label (+ graph) | timeline | label |
+| Slot screens (4.4, at most 2) | 2: organizer, sort | 2: cloze, sort | 2: evidence, match | 2: cloze, storymap | 2: evidence, organizer |
+| Real making, not write | dictation, combine, organizer | dictation, timeline | label, graph | storymap, timeline | dictation, label, organizer |
+
+## Variety check (all 13, id order)
+- Styles: build, discover, story, case, workshop, teachback, levels, mission, **story, levels, teachback, workshop, discover**: never two in a row.
+- Hook kinds: guess, story, puzzle, notice, mystery, predict, riddle, challenge, **fact, wouldyou, compare, whatswrong, oddone**: all different; guess buttons never two in a row (.07 yes, .08 no, .30 yes, .31 no, .32 yes, .33 no, .34 yes); one "What's wrong?" opening (.33).
+- First Try it: ... sort, listen, **organizer, timeline, label, storymap, label**: never two in a row the same; no Try it order repeats.
+- Organizer: 6 of 13 (.02, .03, .04, .07, .30, .34). Write as last Try it: 2 of 13 (.01, .04); none in batch 3. Who's right: 6 of 13 (.32, .34 in batch 3), never two in a row. Combine in batch 3: .30 only. No tiles, hop, order strip, song or move.
+
+## Write tests (OBK.err with the answer as model; '' = passes)
+- .33 (start "I predict"), 9 fair pass: a dark, hard night because the flashlight went out · scared in the dark because the flashlight died · stay by the ledge since the sun sank · cold and dark because the sun went down · searchers will see the orange poncho · not see anything because the light went out · a long scary night because they have no flashlight · sleep under the ledge because the flashlight broke · wait in the dark since the light flickered out. 11 wrong refused: pizza · home for supper · the flashlight will work again · a sunny night · walk home in the dark · go home · something will happen (too short) · a dark and scary night (no clue) · a helicopter · sleep in their own beds · sleep at home. (Keys use neg:false because "will" counts as a not-yet word in the kit; wish traps include their "will ..." forms.)
+- .34, 8 fair thick questions pass (why / how did / what made ...); 9 refused: how many, what did they say, what color, where, how long, who said, why is the sky blue (not about the story), what time, too short.
+
+## Tests run (batch 3)
+- Unit file syntax passes; every activity `OBK.err` ''; played order as in the table.
+- Quality gate (whole app, after merging origin/main with master prompt 4.4 and origin/claude/work-G4-READ.LIT-2): `"fails": []`.
+- Played all five to mastered at 1366x768 and 390x844, 0 page errors, every screen looked at. Known kit layout: the label pictures and the timelines' End bar sit partly under the bottom bar at 1366x768 (every pin and both timeline parts are on screen); on the phone the story sits above the work, as in batches 1-2.
+
+## Batch 3 review round 1 (what changed)
+Both reviewers: the big moments were quick placements and the five lessons repeated each other. Rebuilt so each big moment is a different kind of real work:
+- **.30** (book fixed to c45h3_b2c1: no "Avrumi told Reb Akiva"; counting marks after breakfast, not at it): learn = combine on the chain picture, then "coming first is not a cause" (the sneeze and the lights). Try: the chain built forward from Reb Akiva's backward telling (slots Cause / Leads to / Leads to / Last effect; counting marks left over) · write the real cause after "because" · **BIG MOMENT: edit Avrumi's notebook: three wrong joining words (so → while, but → so, later → since) and one right "then" he must leave.** Slots: 2 (evidence, organizer).
+- **.31**: learn = dictation "Before that" (heard second, happened first) and a drawn chain. Try: **BIG MOMENT: Tzvi Hirsch tells it out of order; he rebuilds First / Next / Then / At last from Start (thunder) to End (no blue marks), reading "before that" and "had"** · tap the first choice (wind is not a choice) · sort what if. Slots: 2. No edit, no combine.
+- **.32**: the evidence answer is now a step with its reason. **BIG MOMENT: he puts each REASON on the step the boys do in the chapter picture (pins moved up so all show at 1366x768)**, matches problem to fix, and turns 15, 10, 5 seconds into 3, 2, 1 miles on a graph (a new step; the miles are printed nowhere). Slots: 2.
+- **.33**: learn = combine (clue so prediction) and Shimmy's changed guess. Try: poncho-clue map (no longer near the write's model) · write his own prediction (keys and traps rebuilt: 10 fair pass, 10 wrong refused) · **BIG MOMENT: Chapter 5 is read; he fixes Tzvi Hirsch's guess log (bright → dark, bunk → ledge) and keeps the guess that came true.** Opening fits at 1366x768. Slots: 2.
+- **.34**: **BIG MOMENT: the finger test: five thin questions, each placed on the part of Chapter 5 (Start / Middle / End) where its one answer sits** · write a thick question (judged by needing clues, not by why/how: thin "how" questions and off-story ones refused; "What if the flashlight had worked?" passes) · web of clues (hub "Thick question", boxes "Clue"). The second label screen is gone; the opening's options are now three what/why questions of the same look. Slots: 2.
+- All: sentences 10 words or fewer; help boxes vary (2 or 3 lines; examples only where they help, on other words); check-question boxes use examples from outside their articles; Done and pay lines no longer repeat the learn cards. Across the five: dictation 2 (.31, .34), edit 2 (.30, .33, not in a row), combine 2 (.30, .33; both learn-card joins), sort 1, "left over" decoy asked about once.
+
+### Write tests (round 1)
+- .30 (start "Reb Akiva turned back because"): 10 fair pass (storm, rain closer, flat top, anvil cloud, dangerous weather, gray curtain, Avrumi knew, storm cloud, breeze and rain, stormy sky); 10 wrong refused (ran ahead, counted marks, lunch, tired, sunny, hungry, no storm, wanted home, rule one, late).
+- .33: 10 fair pass (incl. found because the poncho is bright orange; stay by the ledge because it got dark; shiver because the sun went down; safe because they have water and trail mix; scary night because the woods are dark); 10 wrong refused (long party, Reb Akiva at camp, long lunch, pizza, home for supper, flashlight works, sunny night, walk home, no clue, own beds).
+- .34: 10 fair pass (incl. "What if the flashlight had worked?"); 10 wrong refused (how many, what did they say, how does Abba fix a mistake, how did the boys feel, pizza at the ledge, why did they blink, what color, who said, sky blue, how long).
+
+## Batch 3 check review (master prompt 4.6: one review, then a yes or no from the same reviewer)
+Taken over 2026-11-30 by https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g. Every check-question key right; no answer printed. .34 scored 2 (thinking, correct): its timeline only placed five thin questions. Now its big moment is an edit where the boy decides thin or thick (two of Tzvi Hirsch's three labels are wrong), then the web of clues, then he writes a thick question (keys no longer need a "why" word; thin and off-story questions are refused, tested in the real checker with 12 answers). Help boxes that ended in their answer were rewritten (.30 q3, .31 q1, .33 q2, .34 q1 and q3); .30's notebook line "later he saw it" is no longer true; .34's edit fits at 1366x768. The same reviewer's re-check found the last two .34 points; both fixed.
+| | goal | method | progr | think | mistakes | age | taught>asked | correct | warm | variety | visuals | simple | Fun |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| .30 | 4 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3 | 3 |
+| .31 | 4 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 4 | 3 | 3 | 3 | 3 |
+| .32 | 4 | 4 | 4 | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 4 |
+| .33 | 4 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 3 | 4 | 3 |
+| .34 | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 3 | 3 | 3 | 3 |
