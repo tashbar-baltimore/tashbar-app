@@ -15,9 +15,9 @@
 | | **.01** POW + W-W-W | **.02** POW + TREE | **.03** TIDE |
 |---|---|---|---|
 | **What a writer does** | Picks an idea, makes a note for each W question, then writes and says more | States his opinion, gives reasons, backs each with a fact, ends by saying it again | Names the topic, picks the big parts, adds a fact to each, keeps each detail with its own idea |
-| **Style** |  |  |  |
+| **Style** | `workshop` | `build` | `discover` |
 | **Setting** | Shmuel's siddur, lost on the school bus; Binyamin's sukkah wall; Tzvi's kite | our class needs a bike rack; Chaim's shul water fountain | how the eruv gets checked each week |
-| **Hook** | , no buttons | , 2 buttons (two notes to the menahel) | , no buttons |
+| **Hook** | `predict`, no buttons | `puzzle`, 2 buttons (two notes to the menahel) | `mystery`, no buttons |
 | **Learn** | match POW steps · storymap of W-W-W notes | organizer web: reasons around the topic sentence · match each reason to the fact that proves it | sort important idea / detail (full sentences) · TIDE picture |
 | **Try it** | order (why) · write and say more from his notes (detail + feeling) · evidence: what goes wrong (why) | storymap: a whole T-R-E-E plan (why) · write the ending from the plan · evidence: the line that does not help (why) | write a detail from the notes · storymap: a whole TIDE plan, one detail does not fit (why) · evidence: the line that belongs in another paragraph (why) |
 | **Real making** | storymap, write | organizer, storymap, write | write, storymap |
