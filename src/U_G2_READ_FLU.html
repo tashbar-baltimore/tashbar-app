@@ -136,5 +136,141 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Build the word one clap at a time.', how: ['Clap it as you say it.', 'Each clap has one vowel sound.'] }],
     done: 'Poems have a *beat* and *rhymes*. No mark? Keep going! In SHIN-ing, shin is strong.' });
 
+  /* ---------- batch 2: .06 .07 .08 .09 .10 ---------- */
+
+  L('READ.FLU.L03.06', {
+    style: 'mission', band: 'B23',
+    today: 'Read your part in a play, right on cue',
+    hook: { kind: 'wouldyou', pic: '🎭', m: { type: 'photo', id: 'core-c45-p-spell', file: 'core-c45-p-spell.webp', w: 1100, h: 620, alt: 'Two boys at microphones on a stage as the school watches' },
+      t: 'Our class is on the school stage. We will read a play!', q: 'Which job would you pick?', o: ['read a part', 'make hats', 'set chairs'],
+      pay: 'Every job helps! Readers need one big skill: their *cue*.' },
+    learn: [
+      { t: 'Each play line starts with a *name*.', m: { type: 'tiles', w: ['SHIMON: (smiling) Good morning!', 'ZEV: (sleepy) Is it time to get up?'] } },
+      { t: 'Skip the *name*. Skip the ( ) words too.', act: { type: 'findall', grid: ['EZRA:', '(softly)', 'Shh,', 'Abba', 'is', 'resting.'], find: ['EZRA:', '(softly)'], findSay: 'part Ezra does not read out loud',
+        say: 'Tap every part Ezra does not read out loud.', how: ['Find the name at the start.', 'Look for words inside ( ).'] } },
+      { t: 'The *( ) words* tell how you sound.', act: { type: 'match', pairs: [['(sleepy)', 'slow and soft'], ['(happy)', 'bright and loud'], ['(in a little voice)', 'small and soft']],
+        say: 'Match each ( ) word to how the voice sounds.', how: ['Read the word inside the ( ).', 'Try each voice out loud.'] } },
+      { t: 'Your *cue* is the line right before yours.', m: { type: 'tiles', w: ['MOSHE: The cake is ready!', 'YOU: I will get the plates.'], hi: [0] } }],
+    play: [
+      { type: 'organizer', shape: 'chain', join: 'then', story: 'MOSHE: It is dark! NISSIM: I need a lamp. EZRA: Here it is! DOVID: Now we see!',
+        find: 'You read EZRA.',
+        slots: ['Your cue', 'Your line'], cards: ['I need a lamp.', 'Here it is!'], extra: ['It is dark!', 'Now we see!'],
+        say: 'Build the chain: Ezra\'s cue, then Ezra\'s line.', how: ['Find EZRA in the play first.', 'If Chaim read right before you, Chaim\'s line is your cue.'] },
+      { type: 'storymap', story: 'DOVID: (proud) We did it! ZEV: (happy) Nice job, boys! EZRA: (smiling) Thank you all!',
+        find: 'What does each boy say?',
+        slots: ['Dovid says', 'Zev says', 'Ezra says'], cards: ['We did it!', 'Nice job, boys!', 'Thank you all!'], extra: ['(proud) We did it!', 'ZEV: Nice job, boys!'],
+        say: 'Put the words each boy says out loud in his box.', how: ['Find each name, then read his line.', 'Leave out what stays quiet.'] },
+      { type: 'voice', text: 'Where is my hat? Look on the shelf! It is on your head!', focus: 'feel',
+        story: 'NISSIM: (worried) Where is my hat? MOSHE: (calm) Look on the shelf! EZRA: (laughing) It is on your head!',
+        q: 'The boys practice the hat play.', say: 'Read your hat-play part, then once more.',
+        how: ['Look at the ( ) word before each line.', 'Change your voice for each new reader.'], tell: 'Your voice made the play come alive!' }],
+    done: 'Skip the name and the ( ) words. Read on your *cue*!' });
+
+  L('READ.FLU.L03.07', {
+    style: 'teachback', band: 'B23',
+    today: 'Catch a word that does not make sense, and fix it',
+    hook: { kind: 'whatswrong', pic: '✉️', m: { type: 'photo', id: 'core-w13-letter-today', file: 'core-w13-letter-today.webp', w: 1100, h: 619, alt: 'A boy puts a thank-you letter into an envelope as his grandfather smiles' },
+      t: 'Yosef reads his thank-you letter to Zeidy. "I rode a candle in the sand!"', q: 'What went wrong?',
+      pay: 'Candle makes *no sense*! He looks again: *camel*.' },
+    learn: [
+      { t: 'Good readers *fix it* as they go.', m: { type: 'tiles', w: ['1. Does it make sense?', '2. No? Stop.', '3. Look at the letters.', '4. Read it again.'], hi: [0] } },
+      { t: 'Ask each time: does it *make sense*?', act: { type: 'sort', bins: ['Makes sense', 'Does not make sense'], cards: [['We ate dates from a tree.', 0], ['We ate dots from a tree.', 1], ['A duck swam in the pond.', 0], ['A sock swam in the pond.', 1], ['Abba went to the shop.', 0], ['The bike has a chain.', 0]],
+        say: 'Sort each line by whether it makes sense.', how: ['Read it like talking.', 'Could it really happen?'] } },
+      { t: 'The fix must *look right* and make sense.', act: { type: 'evidence', q: 'Yosef wrote: I wore a sun h_t.', p: ['I wore a sun hot.', 'I wore a sun hat.', 'I wore a sun cap.'], a: 1, look: 'the line that looks right and makes sense',
+        say: 'Tap the line that looks right and makes sense.', how: ['Does the word match the letters h _ t?', 'Then read it. Does it make sense?'] } }],
+    play: [
+      { type: 'edit', story: 'Yosef reads on. One word sounds silly.', find: 'Which word does not make sense?',
+        t: 'Then we hiked up a pill.',
+        fix: [{ at: 'pill', to: 'hill', o: ['hall', 'fill'], why: 'You hike up a hill. A pill makes no sense.', hint: 'What is tall that you hike up?' }],
+        say: 'Tap the word that does not make sense, then fix it.', how: ['Read the line like talking.', 'Pick the fix that makes sense.'] },
+      { type: 'storymap', story: 'Yosef read: "I fed the birds brad." The letter says "bread."', find: 'How does Yosef fix it?',
+        slots: ['Which word was silly?', 'Which letter did he skip?', 'What is the real word?'], cards: ['brad', 'e', 'bread'], extra: ['birds', 'a'],
+        say: 'Put each part of Yosef\'s fix in its box.', how: ['First find the word that sounds silly.', 'Then look at its letters again.'] },
+      { type: 'write', story: 'Avi read: "The dog dug in the yarn." Avi is your little brother. He kept going.', q: 'What should Avi do now?',
+        keys: [{ w: ['stop', 'pause', 'wait'], tip: 'Tell him to stop when it sounds silly.' }, { w: ['look', 'letters', 'check', 'sound'], tip: 'Tell him to look at the word again.' }, { w: ['again', 'reread', 'back'], tip: 'Tell him to read the line again.' }],
+        need: 2, min: 4, max: 20, model: 'Stop and look at the letters, then read it again.',
+        say: 'Write the steps to teach Avi the fix.', how: ['Think: what do you do when it sounds silly?', 'What do you do after that?'] },
+      { type: 'organizer', shape: 'compare', story: 'A drop of water hid one letter (_). I packed my b_g. I sat on a b_nch.', find: 'Which words fit?',
+        cols: ['Only looks right', 'Both', 'Only makes sense'], rows: ['I packed my b_g.', 'I sat on a b_nch.'], cards: ['bug', 'bag', 'box', 'bunch', 'bench', 'chair'],
+        say: 'Put each word where it fits on the chart.', how: ['Try the word in the line. Does it make sense?', 'Then check the letters around the gap.'] }],
+    done: 'Ask: does it *make sense*? If not, *stop*, look, and *read again*.' });
+
+  L('READ.FLU.L03.08', {
+    style: 'levels', band: 'B23',
+    today: 'Read a story full of soft c words, smoothly',
+    hook: { kind: 'oddone', pic: '🥖', m: { type: 'photo', id: 'core-c45-p-bakery', file: 'core-c45-p-bakery.webp', w: 1100, h: 620, alt: 'A father braids challah while a boy folds bakery boxes' },
+      t: 'Friday at the bakery! Tzvi Hirsch reads four signs.', q: 'Which c sounds different?', o: ['fancy', 'spice', 'cookie', 'slice'],
+      pay: 'Cookie! Its c says *k*. The others hiss: sss.' },
+    learn: [
+      { t: 'C before *e, i or y* says sss.', m: { type: 'tiles', w: ['ce', 'ci', 'cy'], hi: [0, 1, 2] } },
+      { t: 'Read soft c words *smoothly*, inside the scoop.', m: { type: 'tiles', w: ['Abba got', 'a spice cake', 'for Shabbos.'], hi: [1] } },
+      { t: 'Tzvi Hirsch read two words *wrong*. Fix them.', act: { type: 'edit', t: 'A slike of spike cake!', fix: [{ at: 'slike', to: 'slice', o: ['slide', 'slim'], why: 'C before e says sss: slice.', hint: 'Look at the letter after the c.' },
+        { at: 'spike', to: 'spice', o: ['spin', 'spit'], why: 'C before e says sss: spice.', hint: 'Which letter comes after the c?' }],
+        say: 'Tap each word Tzvi Hirsch read wrong, then fix it.', how: ['A soft c says sss, not k.', 'Find the words that say k by mistake.'] } },
+      { t: '*Icing* is the sweet top of a cake.', act: { type: 'listen', hear: 'icing', q: 'icing 🧁', o: ['sss', 'k', 'ch'], a: 'sss',
+        say: 'Tap the sound the c in icing makes.', how: ['Find the c in the middle.', 'Look at the letter after it.'] } }],
+    play: [
+      { type: 'dictation', story: 'At home, Tzvi Hirsch tells Ima.', find: 'What did they eat?',
+        hear: 'We ate spice cake with icing.', w: ['We', 'ate', 'spice', 'cake', 'with', 'icing.'], extra: ['iking.', 'spike'],
+        say: 'Build what Tzvi Hirsch tells Ima, word by word.', how: ['Say the line softly as you tap.', 'Listen for each sss sound. Which letter makes it here?'] },
+      { type: 'voice', text: 'Abba and I / went to the bakery. / He got a spice cake / with icing / in the center. / The baker cut a slice / for me. / It was so nice!', focus: 'words',
+        q: 'Tzvi Hirsch tells his class about Friday.', say: 'Read the bakery story. Make each soft c hiss.',
+        how: ['Look at the letter after each c.', 'Read each scoop together, then read it again smoother.'], tell: 'You read every soft c just right!' },
+      { type: 'parts', story: 'The baker adds a sweet brown spice. The rolls smell so good!', find: 'Which spice did he add?',
+        parts: ['cin', 'na', 'mon'], roles: ['part', 'part', 'part'], extra: ['kin', 'cam'], mean: 'a sweet brown spice for cakes and rolls',
+        say: 'Build the name of the sweet brown spice.', how: ['Say each part out loud.', 'Which first part hisses?'] }],
+    done: 'Soft c says *sss*. Read it *smoothly*, scoop by scoop!' });
+
+  L('READ.FLU.L03.09', {
+    style: 'case', band: 'B23',
+    today: 'Read past quiet letters: kn and wr',
+    hook: { kind: 'puzzle', pic: '🧤', m: { type: 'photo', id: 'gray-glove-on-fallen-leaves', file: 'gray-glove-on-fallen-leaves.webp', w: 1100, h: 733, alt: 'One gray knitted glove lying on the ground among fallen leaves' },
+      t: 'Ben finds a knit glove in the leaves.', q: 'Whose glove can it be?',
+      pay: 'Read the hints. *Quiet letters* hide inside them!' },
+    learn: [
+      { t: 'A *quiet letter* is seen, not heard.', m: { type: 'tiles', w: ['k', 'n', 'i', 't'], hi: [0] } },
+      { t: 'Meet a small brown *bird*.', m: { type: 'photo', id: 'marsh-wren-singing', file: 'marsh-wren-singing.webp', w: 1100, h: 832, alt: 'A small brown marsh wren on a branch among green leaves, its beak wide open as it sings' },
+        act: { type: 'match', pairs: [['wren', 'a small bird'], ['wrist', 'part of your arm'], ['knee', 'part of your leg']],
+          say: 'Match each word to what it means.', how: ['Skip the quiet letter and read the rest.', 'Which one is a bird? Which is on your arm?'] } },
+      { t: 'In *kn*, k hides. In *wr*, w hides.', act: { type: 'findall', grid: ['knot', 'rap', 'know', 'nut', 'wrong', 'ring'], find: ['knot', 'know', 'wrong'], findSay: 'word with a quiet letter',
+        say: 'Tap each word that starts with kn or wr.', how: ['Look at the first two letters.', 'Kn or wr? The first one is silent.'] } }],
+    play: [
+      { type: 'parts', story: 'Zeidy sits by the fire. His two long needles go click, click.', find: 'What is Zeidy doing?',
+        parts: ['knit', 'ting'], roles: ['part', 'part'], extra: ['nit'], mean: 'making something from yarn with two needles',
+        say: 'Build the word for what Zeidy is doing.', how: ['Say each part out loud.', 'The first part has a quiet letter.'] },
+      { type: 'voice', text: 'Ben found a glove / on the wet leaves. / It was knit / from soft gray wool. / He knew / that Zeidy made it.', focus: 'scoops',
+        q: 'Ben tells Abba about the glove he found.', say: 'Read the glove story; skip the quiet letters.',
+        how: ['Keep each quiet letter quiet.', 'Read each scoop together. Pause a tiny bit between.'], tell: 'Every quiet letter stayed quiet!' },
+      { type: 'storymap', story: 'The lost glove is gray. Zeidy knit gray gloves for Eli. Avi wrote, "Mine are red."', find: 'Whose glove is it?',
+        slots: ['The color of the glove', 'Why it is not Avi\'s', 'Whose glove it is'], cards: ['gray', 'Avi\'s gloves are red.', 'Eli'], extra: ['red', 'Avi'],
+        say: 'Put each card in its box to solve the case.', how: ['Read each hint. Keep the quiet letters quiet.', 'Whose gloves are that color?'] }],
+    done: 'In *kn* and *wr*, the first letter keeps *quiet*.' });
+
+  L('READ.FLU.L03.10', {
+    style: 'mission', band: 'B23',
+    today: 'Follow Zeidy\'s notes: soft c and quiet letters',
+    hook: { kind: 'predict', pic: '🌳', m: { type: 'photo', id: 'core-math-meas0403-today', file: 'core-math-meas0403-today.webp', w: 1100, h: 620, alt: 'A grandfather and boys run string around a vegetable garden between corner stakes' },
+      t: 'Zeidy hid a treat in his spring garden.', q: 'Where do you think he hid it?', o: ['in the shed', 'under a tree', 'by the steps'],
+      pay: 'Read Zeidy\'s notes to find out. Look for *soft c* and *quiet letters*!' },
+    learn: [
+      { t: 'Quiet letters come in *teams*: kn, wr, mb.', m: { type: 'tiles', w: ['kn', 'wr', 'mb'] } },
+      { t: 'In *mb*, the b stays quiet.', act: { type: 'parts', parts: ['climb', 'ing'], roles: ['part', 'part'], extra: ['clim', 'ed'], mean: 'going up, right now',
+        say: 'Build the word for going up right now.', how: ['Start with the whole main word.', 'Then pick the ending that means right now.'] } },
+      { t: 'Find the *soft c* and the quiet letters.', act: { type: 'sort', bins: ['soft c', 'quiet k, w or b'], cards: [['city', 0], ['wrench', 1], ['celery', 0], ['thumbs', 1], ['pencil', 0], ['knees', 1]],
+        say: 'Sort each word by its pattern.', how: ['Look for a c before e, i or y.', 'Look for a k, w or b you see but do not say.'] } }],
+    play: [
+      { type: 'timeline', start: 'Zev starts at the back door', end: 'He finds the treat!', cards: ['Stop 1', 'Stop 2', 'Stop 3'],
+        story: 'Note 1: Go to the center. Bench note: Find the knotty tree. Center note: Climb to the bench.',
+        find: 'Where next?',
+        events: [['the center', 0, 'Note 1 names the first stop.'], ['the bench', 1, 'Read the center note.'], ['the knotty tree', 2, 'Read the bench note.']],
+        say: 'Put each stop on Zev\'s path, note to note.', how: ['Start with note 1.', 'Each note says where to go next.'] },
+      { type: 'findall', story: 'The last note says: Kneel. Find the crumbs. Wrap up the treat.',
+        grid: ['kneel', 'find', 'crumbs', 'wrap', 'up', 'treat'], find: ['kneel', 'crumbs', 'wrap'], findSay: 'note word with a quiet k, w or b',
+        say: 'Tap each note word with a quiet k, w or b.', how: ['Read the note out loud, word by word.', 'Which words have kn, wr or mb?'] },
+      { type: 'dictation', story: 'Zev does what the last note says. Zeidy smiles.', find: 'What did Zev do?',
+        hear: 'Zev knelt and found a nice treat.', w: ['Zev', 'knelt', 'and', 'found', 'a', 'nice', 'treat.'], extra: ['nelt'],
+        say: 'Build what Zev did at the tree.', how: ['Say each word as you build it.', 'Check the first letters of each word.'] }],
+    done: 'You read *soft c* (sss) and a quiet *k*, *w* and *b*, note to note!' });
+
 })(window.ONE_BITE, window.TL_DO);
 </script>
