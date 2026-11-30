@@ -74,7 +74,7 @@ how:['Division asks a times question backwards.','24 ÷ 6 = ? means 6 × ? = 24.
 gen(){ const a=RI(2,10), b=RI(1,10), k=RI(0,2);
 if(k===0) return N(`${a} ${X} ? = ${a*b}`, b, `Count by ${a}s up to ${a*b}. How many jumps?`);
 if(k===1) return N(`${a*b} ${D} ${a} = ?`, b, `Think: ${a} ${X} what = ${a*b}?`);
-return MX(`Which times fact helps you solve ${a*b} ${D} ${a}?`, op(`${a} ${X} ${b} = ${a*b}`,[`${a} + ${b} = ${a+b}`,`${a*b} ${S} ${a} = ${a*b-a}`,`${a} ${X} ${a} = ${a*a}`]), `Division undoes times. Find the fact that has ${a} and ${a*b} in it.`); }},
+return MX(`Which times fact helps you solve ${a*b} ${D} ${a}?`, op(`${a} ${X} ${b} = ${a*b}`,[`${a} + ${a*b-a} = ${a*b}`,`${a} ${X} ${b+1} = ${a*(b+1)}`]), `Division undoes times. Find the fact that has ${a} and ${a*b} in it.`); }},
 'MATH.OPS.L04.08':{name:'Tens Times',
 how:['3 × 40 means 3 groups of 4 tens.','3 × 4 tens = 12 tens = 120.','Do the small fact, then put a 0 on the end.'],
 gen(){ const a=RI(2,9), t=RI(1,9)*10, k=RI(0,2);
