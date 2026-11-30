@@ -492,10 +492,10 @@
     colonies: { lat: [30.3, 47.6], lon: [-86.5, -64.8], draw: ['atlantic2', 'gulf', 'superior', 'michigan', 'huron', 'erie', 'ontario', 'newengland', 'middle', 'southern'], home: [39.29, -76.61, 38.9, -72.2], homeName: 'Baltimore',
       at: { atlantic2: [34.4, -71.5], newengland: [44.6, -69.3, 45.7, -69.3], middle: [41.6, -77.3, 41.6, -77.6], southern: [35.6, -79.6, 35.0, -80.4], erie: [42.2, -81.2],
         jamestown: [37.21, -76.78, 36.2, -72.4], plymouth: [41.96, -70.67, 41.0, -67.8], newamsterdam: [40.71, -74.0, 40.15, -69.6], newport: [41.49, -71.31, 42.7, -67.2] } },
-    atlantic: { lat: [-18.0, 56.0], lon: [-98.0, 24.0], vh: 36, small: 1.4, draw: ['worldsea', 'atlocean', 'americas', 'africa', 'europe', 'spain', 'islands'], alias: { atlocean: 'atlantic' }, pin: { newamsterdam: [33.0, -54.0] },
-      home: [39.29, -76.61, 53.5, -60.0], homeName: 'Baltimore', compass: [760, 537, 0.85],
-      at: { spain: [37.2, -6.0, 35.0, -18.0], europe: [51.5, 10.0, 49.5, 2.0], africa: [13.0, 2.0, 19.0, 2.0], atlantic: [17.0, -42.0, 12.0, -40.0], islands: [21.6, -79.0, 26.0, -64.0],
-        americas: [-2.0, -60.0, -8.0, -58.0], recife: [-8.05, -34.9, -3.0, -29.0], newamsterdam: [40.71, -74.0, 31.0, -60.0] } }
+    atlantic: { lat: [-18.0, 56.0], lon: [-98.0, 24.0], vh: 36, small: 1.2, draw: ['worldsea', 'atlocean', 'americas', 'africa', 'europe', 'spain', 'islands'], alias: { atlocean: 'atlantic' }, pin: { newamsterdam: [44.0, -50.0] }, apart: [['spain', 'europe']],
+      home: [39.29, -76.61, 52.0, -79.0], homeName: 'Baltimore', compass: [730, 535, 0.9, 1],
+      at: { spain: [37.2, -6.0, 31.0, -12.0], europe: [54.0, 15.0, 49.5, 2.0], africa: [13.0, 2.0, 19.0, 2.0], atlantic: [17.0, -42.0, 12.0, -40.0], islands: [21.6, -79.0, 26.0, -64.0],
+        americas: [-2.0, -60.0, -8.0, -58.0], recife: [-8.05, -34.9, -15.0, -45.0], newamsterdam: [40.71, -74.0, 41.5, -50.0] } }
   };
   var INSET = {   /* small pictures that appear under a map once a place is found (Rule 1: sizes and heights he cannot picture) */
     jordanfall: function () { var t = function (x, y, s, sz, a, c) { return '<text x="' + x + '" y="' + y + '" font-size="' + sz + '" font-weight="800" text-anchor="' + (a || 'start') + '" fill="' + (c || '#1F2A44') + '" stroke="#FFF8E6" stroke-width="8" paint-order="stroke">' + s + '</text>'; };
@@ -527,6 +527,9 @@
         seen[x.tap] = 1; });
       if (!e) (d.show || []).concat(d.extra || []).forEach(function (y) { if (!e && !m.at[y] && m.draw.indexOf(y) < 0) e = y + ' is not on the ' + d.map + ' map'; });
       if (!e && (d.show || []).some(function (y) { return seen[y]; })) e = 'a place cannot be both shown and asked';
+      if (!e) (m.apart || []).forEach(function (pr) { st.forEach(function (x, i) { if (e) return;   /* two places too close to offer together on a phone (apart) */
+        var o = isArr(x.o) ? x.o : st.slice(i).map(function (y) { return y.tap; }).concat(d.extra || []);
+        if (o.indexOf(pr[0]) >= 0 && o.indexOf(pr[1]) >= 0) e = 'step ' + (i + 1) + ': ' + pr[0] + ' and ' + pr[1] + ' sit too close to offer together on a phone; give this step its own o without one of them'; }); });
       return e; },
     opts: function (d) { return mapSteps(d).map(function (x) { return x.tap; }); },
     init: function () { return { k: 0, got: {}, bad: '' }; },
@@ -587,19 +590,20 @@
     mount: function (root) { var sv = root && root.querySelector && root.querySelector('.cka-gm svg'); if (!sv || sv.__gm) return; sv.__gm = 1;
       sv.addEventListener('click', function (e) { var t = e.target && e.target.closest ? e.target.closest('[data-gm]') : null; if (!t || !W.OB || !W.OB.kitTap) return; e.preventDefault(); e.stopPropagation(); W.OB.kitTap('place', t.getAttribute('data-gm'), null); }); },
     solve: function (d, s) { mapSteps(d).forEach(function (x) { s.got[x.tap] = 1; }); s.k = mapSteps(d).length; },
-    bases: function () { return Object.keys(MAPS); }, places: function (b) { return MAPS[b] ? Object.keys(MAPS[b].at) : []; },   /* for tests */
+    bases: function () { return Object.keys(MAPS); }, places: function (b) { return MAPS[b] ? Object.keys(MAPS[b].at) : []; }, apart: function (b) { return (MAPS[b] && MAPS[b].apart) || []; },   /* for tests */
     pt: function (b, q) { var m = MAPS[b], P = proj(m), p = P.f(q); return [p[0] / P.W, p[1] / P.H]; }   /* where a latitude and longitude sit on a base, as fractions of its width and height */
   };
   function star(x, y, R, r) { var p = []; for (var i = 0; i < 10; i++) { var t = (i * 36 - 90) * Math.PI / 180, q = i % 2 ? r : R; p.push((x + q * Math.cos(t)).toFixed(1) + ' ' + (y + q * Math.sin(t)).toFixed(1)); } return 'M' + p.join('L') + 'Z'; }
   function compass(at) { var x = at ? at[0] : 132, y = at ? at[1] : 142, k = at && at[2] ? at[2] : 1, g = '<g aria-label="compass: north is up"' + (k !== 1 ? ' transform="translate(' + x + ' ' + y + ') scale(' + k + ') translate(' + (-x) + ' ' + (-y) + ')"' : '') + '>' + '<circle cx="' + x + '" cy="' + y + '" r="116" fill="#fff" fill-opacity=".94" stroke="#1F2A44" stroke-width="4"/>';
     g += '<path d="M' + x + ' ' + (y - 62) + 'L' + (x + 13) + ' ' + y + 'L' + x + ' ' + (y + 62) + 'L' + (x - 13) + ' ' + y + 'Z" fill="#1F2A44"/><path d="M' + (x - 62) + ' ' + y + 'L' + x + ' ' + (y - 13) + 'L' + (x + 62) + ' ' + y + 'L' + x + ' ' + (y + 13) + 'Z" fill="#7A879C"/><path d="M' + x + ' ' + (y - 62) + 'L' + (x + 13) + ' ' + y + 'L' + (x - 13) + ' ' + y + 'Z" fill="#C0392B"/>';
-    var t = function (dx, dy, s, sz) { return '<text x="' + (x + dx) + '" y="' + (y + dy) + '" text-anchor="middle" dominant-baseline="middle" font-size="' + sz + '" font-weight="900" fill="#1F2A44">' + s + '</text>'; };
-    g += t(0, -92, 'N', 42) + t(0, 94, 'S', 36) + t(92, 2, 'E', 36) + t(-92, 2, 'W', 36) + t(62, -62, 'NE', 25) + t(-62, -62, 'NW', 25) + t(62, 64, 'SE', 25) + t(-62, 64, 'SW', 25);
+    var big = at && at[3], t = function (dx, dy, s, sz, cl) { return '<text' + (cl ? ' class="' + cl + '"' : '') + ' x="' + (x + dx) + '" y="' + (y + dy) + '" text-anchor="middle" dominant-baseline="middle" font-size="' + sz + '" font-weight="900" fill="#1F2A44">' + s + '</text>'; };
+    if (big) g += t(0, -88, 'N', 58) + t(0, 90, 'S', 58) + t(86, 2, 'E', 58) + t(-86, 2, 'W', 58) + t(64, -64, 'NE', 25, 'cka-cd') + t(-64, -64, 'NW', 25, 'cka-cd') + t(64, 66, 'SE', 25, 'cka-cd') + t(-64, 66, 'SW', 25, 'cka-cd');   /* big (at[3]): N E S W readable on a phone learn card; the corner letters only where there is room */
+    else g += t(0, -92, 'N', 42) + t(0, 94, 'S', 36) + t(92, 2, 'E', 36) + t(-92, 2, 'W', 36) + t(62, -62, 'NE', 25) + t(-62, -62, 'NW', 25) + t(62, 64, 'SE', 25) + t(-62, 64, 'SW', 25);
     return g + '</g>'; }
   CSS += '.cka-gq{width:100%;max-width:640px;margin:0 auto;display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:#FFF8E6;border:2px solid #EAD9AE;text-align:left;box-sizing:border-box}' +
     '.cka-gq.done{background:#DDF4E6;border-color:#3FA36B;text-align:center}.cka-gl{font-size:18px;line-height:1.45;color:#33415C;font-style:italic}.cka-gt{font-size:20px;font-weight:800;color:#1F2A44;line-height:1.35}' +
     '.cka-gn{display:inline-block;font-size:14px;font-weight:800;color:#fff;background:#3B6FD8;border-radius:999px;padding:2px 10px;margin-right:6px;vertical-align:2px}' +
-    '.cka-gm{position:relative;margin:4px auto 0;max-width:100%;border-radius:14px;overflow:hidden;border:3px solid #1F2A44;box-sizing:border-box;touch-action:manipulation}.cka-gm svg{display:block;width:100%;height:auto}' +
+    '.cka-gm{position:relative;margin:4px auto 0;max-width:100%;border-radius:14px;overflow:hidden;border:3px solid #1F2A44;box-sizing:border-box;touch-action:manipulation;container-type:inline-size}@container (max-width:420px){.cka-cd{display:none}}.cka-gm svg{display:block;width:100%;height:auto}' +
     '.cka-pin{all:unset;box-sizing:border-box;position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;border:4px solid #3B6FD8;color:#3B6FD8;font-weight:900;font-size:24px;line-height:38px;text-align:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3)}' +
     '.cka-gin{width:min(100%,640px);margin:8px auto 0;border-radius:14px;overflow:hidden;border:3px solid #EAD9AE}.cka-gin svg{display:block;width:100%;height:auto}' +
     '.cka-pin:hover{background:#EAF1FF}.cka-pin:focus-visible{outline:4px solid #E0AE4F;outline-offset:2px}' +
