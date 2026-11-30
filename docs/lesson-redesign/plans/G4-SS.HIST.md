@@ -214,4 +214,11 @@ The plan above was written before the 4.3 gate rules. Where it differs, this sec
 - **.02 Try 2:** the label spots go on the `flag-on-pole` photo if it shows stripes and stars clearly (checked at build); otherwise a flag drawn in code.
 
 ## Fresh plan reviewer's verdict
-(waiting for the plan review, master prompt D1 step 3)
+GO WITH FIXES (fresh agent, 2026-11-30, against master prompt 4.4). All MUST fixes done at build: the 1621 feast is "the first harvest feast, in Plymouth" (Massasoit's men came too); .01 learn 2 teaches that the earth is round, and learn 3 says explorers began to map the world; no "Start:" in the timeline text (the kit adds it); the page's img is an emoji; every Try it panel has 8+ words; .03's evidence became a label of the corn-and-fish drawing (slotcap); .02 Try 2 labels a flag drawn in code; the .03 write needs 1863; help boxes have a worked example.
+
+## As built (2026-11-30, session_01BjtXCTnczHguxY6C2dGRdj; master prompt 4.4)
+The unit file wins where this plan differs.
+- **Pictures:** drawn in code and added to `art/`: `g4-ss-hist-saba-key` (.01 hook), `g4-ss-hist-corn-fish` (.03 learn 2) and wide crops for the three label screens (`g4-ss-hist-sea-routes-wide` from the library map, `g4-ss-hist-flag-wide`, `g4-ss-hist-corn-fish-wide`, 1100x400 so the pictures fit a Chromebook). .03 opens with the library's `mayflower-ii` ("A copy of the Mayflower").
+- **Bored-boy test** (against GEO.L05, JHIST.L05.01): .03's hook was a predict with a ship right after JHIST's predict with a ship, so it is now a mystery ("It is a Thursday in November ... Why is Tatty home today?"); write is last in .03 (it is Try 2 in .01, so write-last stays 1 of 3); timeline say and how lines differ between .01 and .02; fewer Columbus decoys in .03; varied help-box openings; .02 ends on Lord Baltimore's name.
+- **Lesson review** (fresh agent): every fact and key right. Fixed its MUST items: three help boxes ruled out the other choice (Maryland, Lincoln's year, the flag); "three ships" is now in the .01 sort story; the flag fits; the corn label's "grows strong" points at the stalk. SHOULD items done: page heading "Thanksgiving for Everyone", the .03 write needs Lincoln (not just "President"), the .01 write takes "expelled", plain map lines, "Asia is this way, around Africa".
+
