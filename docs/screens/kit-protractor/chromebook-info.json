@@ -66,7 +66,7 @@
     "stage": "learn",
     "typed": "",
     "ok": false,
-    "msg": "Look: you read the other row of numbers. Find the 0 on the flat black ray. Count",
+    "msg": "Look: that is the other row. Count up from the 0 on the black ray.",
     "ans": {
      "top": 515,
      "bottom": 559,
@@ -98,8 +98,8 @@
     "ok": true,
     "msg": "",
     "ans": {
-     "top": 461,
-     "bottom": 504,
+     "top": 494,
+     "bottom": 537,
      "seen": true
     },
     "move": null,
@@ -148,11 +148,11 @@
     "stage": "your",
     "ray": 50,
     "ok": false,
-    "msg": "Look: you read the other row of numbers. Find the 0 on the flat black ray. Count",
+    "msg": "Look: that is the other row. Count up from the 0 on the black ray.",
     "ans": null,
     "move": {
-     "top": 534,
-     "bottom": 598,
+     "top": 510,
+     "bottom": 574,
      "seen": true
     },
     "check": {

@@ -66,10 +66,10 @@
     "stage": "learn",
     "typed": "",
     "ok": false,
-    "msg": "Look: you read the other row of numbers. Find the 0 on the flat black ray. Count",
+    "msg": "Look: that is the other row. Count up from the 0 on the black ray.",
     "ans": {
-     "top": 408,
-     "bottom": 445,
+     "top": 451,
+     "bottom": 488,
      "seen": true
     },
     "move": null,
@@ -148,7 +148,7 @@
     "stage": "your",
     "ray": 50,
     "ok": false,
-    "msg": "Look: you read the other row of numbers. Find the 0 on the flat black ray. Count",
+    "msg": "Look: that is the other row. Count up from the 0 on the black ray.",
     "ans": null,
     "move": {
      "top": 657,
@@ -177,8 +177,8 @@
     "msg": "",
     "ans": null,
     "move": {
-     "top": 559,
-     "bottom": 617,
+     "top": 619,
+     "bottom": 677,
      "seen": true
     },
     "check": {
@@ -203,8 +203,8 @@
     "msg": "",
     "ans": null,
     "move": {
-     "top": 403,
-     "bottom": 461,
+     "top": 463,
+     "bottom": 521,
      "seen": true
     },
     "check": null,

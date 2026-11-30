@@ -278,11 +278,11 @@ module.exports = async function (pg, shots) {
        { type: 'protractor', mode: 'measure', angle: 60, base: 'up' }, { type: 'protractor', mode: 'measure', angle: 60, start: 90 }, { type: 'protractor', mode: 'draw', angle: 90 }, { type: 'protractor', mode: 'draw', angle: 60, start: 3 }]
        .forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('protractor: bad data was not refused (' + JSON.stringify(d) + ')'); });
       const Pr = OBK.types.protractor, m = { type: 'protractor', mode: 'measure', angle: 60 }; if (OBK.err(m, 'B23')) out.bad.push('protractor: good data was refused');
-      const ms = OBK.init(m); '120'.split('').forEach(k => Pr.tap(m, ms, 'key', k)); let j = Pr.judge(m, ms); if (j.ok || !/other row of numbers/.test(j.msg) || ms.typed) out.bad.push('protractor: reading the other scale (120 for 60) must be named and clear the box');
+      const ms = OBK.init(m); '120'.split('').forEach(k => Pr.tap(m, ms, 'key', k)); let j = Pr.judge(m, ms); if (j.ok || !/other row/.test(j.msg) || ms.typed) out.bad.push('protractor: reading the other scale (120 for 60) must be named and clear the box');
       '65'.split('').forEach(k => Pr.tap(m, ms, 'key', k)); j = Pr.judge(m, ms); if (j.ok || !/start at 0 on the flat/.test(j.msg)) out.bad.push('protractor: another wrong size must say where to start');
       '60'.split('').forEach(k => Pr.tap(m, ms, 'key', k)); if (!Pr.judge(m, ms).ok) out.bad.push('protractor: the right size must be accepted');
       const dr = { type: 'protractor', mode: 'draw', angle: 110, base: 'left' }, ds = OBK.init(dr); if (ds.ray !== 90) out.bad.push('protractor: draw starts at 90 by default');
-      Pr.tap(dr, ds, 'turn', '-10'); Pr.tap(dr, ds, 'turn', '-10'); j = Pr.judge(dr, ds); if (j.ok || !/other row of numbers/.test(j.msg)) out.bad.push('protractor: drawing 70 for 110 must be named as the other scale');
+      Pr.tap(dr, ds, 'turn', '-10'); Pr.tap(dr, ds, 'turn', '-10'); j = Pr.judge(dr, ds); if (j.ok || !/other row/.test(j.msg)) out.bad.push('protractor: drawing 70 for 110 must be named as the other scale');
       Pr.tap(dr, ds, 'turn', '10'); j = Pr.judge(dr, ds); if (j.ok || !/too small/.test(j.msg)) out.bad.push('protractor: a too-small draw must say so');
       Pr.tap(dr, ds, 'turn', '10'); Pr.tap(dr, ds, 'turn', '10'); Pr.tap(dr, ds, 'turn', '10'); if (!Pr.judge(dr, ds).ok) out.bad.push('protractor: the right draw must be accepted');
       const e = OBK.init(dr); e.ray = 170; Pr.tap(dr, e, 'turn', '10'); if (e.ray !== 170) out.bad.push('protractor: the ray must not turn past 175');
