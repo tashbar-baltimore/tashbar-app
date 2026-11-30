@@ -86,7 +86,7 @@
              to the start). m:{type:'sequence', ...} draws it in order, as a picture. Details at T.sequence below.
    voice     {type:'voice', text:'Avi and Moshe / baked muffins / in the kitchen / on Friday.', focus:'scoops'}
              read it out loud (KIT-WISHLIST line 14): he hears the reader, picks the good one of two readers, reads it, taps his hard words and hears them, reads it again.
-             " / " marks the scoops. The microphone is OFF until the HoS decides (TLCORE.voiceMic). Details at T.voice below.
+             " / " marks the scoops. No recording (HoS 2026-11-30). Details at T.voice below.
    clock     {type:'clock', h:7, m:35} he sets the hands of a geared clock (drags the long hand, or uses the arrows); {type:'clock', h:2, m:15, add:45}
              elapsed: from 2:15 he moves the long hand 45 minutes on; the face shades the time passed (KIT-WISHLIST line 10). step: 5|10|15|30|60.
              The digital time shows only in "Do it with me" and after he finishes. Misses teach (which hand, swapped hands, the next-hour mistake).
@@ -1420,6 +1420,8 @@
   function wrFull(d, t) { if (!d.start) return S(t).trim(); var st = S(d.start).trim(), m = S(t).trim(); if (m.toLowerCase().indexOf(st.toLowerCase()) === 0) m = m.slice(st.length).trim(); return (st + ' ' + m).trim(); }   /* he retyped the starter: it is not doubled */
   var WR_JUNK = 'blah bla lol haha hahaha hehe idk lmao umm um uh yay yayy ok okay omg wow'.split(' ');
   var WR_GLUE = 'a an the his her its their my our your in on at to of with from by he she they we into for up out off'.split(' ');
+  /* KIT-WISHLIST line 30: more proof that he wrote a sentence, not a word list (it, and, has, takes, every, always ...): "It would bring fathers and sons closer together.", "Zeidy always takes two big pieces." */
+  var WR_SENT = 'it and but or has have had does did gets got goes went comes takes take bring brings makes make likes loves wants needs tells shows looks feels thinks every always never also this that these those there'.split(' ');
   var WR_VERB = 'keep keeps kept stop stops start starts ask try help give say made took ran ate saw went came fell gave found flew sat put won lost told said left brought bought caught built wrote broke kept slept grew rode sang drank drove fed hid hit hung knew led let lit met paid read rose sent shook shot shut sold spent stood stuck swam taught thought threw tore wore woke can will could would should must'.split(' ');
   function wrMath(t) { return S(t).replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)([A-Za-z]+)/g, '$1 $2'); }   /* math mode (KIT-WISHLIST 24): 1,000 is 1000 and 6ft is 6 ft, so the number counts */
   function wrSent(d) { if (d.mode === 'math') return false; return d.sentence != null ? !!d.sentence : !/^(headline|caption|title|label|list|word|words|topic)$/i.test(S(d.what)); }
@@ -1433,7 +1435,7 @@
     var wq = d.quote ? ws.filter(function (w) { return !/^(wow|ok|okay|yay|oh|sh+|ps+t|hm+|um+|uh)$/.test(w); }) : ws;   /* quote:true: a spoken Shh, Wow or Psst is a real line of dialogue */
     if (wq.some(function (w) { return WR_JUNK.indexOf(w) >= 0; })) return { soft: true, msg: 'Some words are not part of your ' + S(d.what || 'answer') + '. Take them out.' };
     if (wq.some(function (w) { return w.length >= (d.mode === 'math' ? 5 : 3) && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
-    if (wrSent(d) && n >= 5 && !ws.some(function (w) { return WR_GLUE.indexOf(w) >= 0 || /^(is|are|was|were|am|so|than|as)$/.test(w) || (w.length > 4 && /ed$/.test(w)); })) return { soft: true, msg: 'Make it a full sentence. Look again: add small words like the, his, in.' };
+    if (wrSent(d) && n >= 5 && !ws.some(function (w) { return WR_GLUE.indexOf(w) >= 0 || WR_VERB.indexOf(w) >= 0 || WR_SENT.indexOf(w) >= 0 || /^(is|are|was|were|am|so|than|as)$/.test(w) || (w.length > 4 && /ed$/.test(w)); })) return { soft: true, msg: 'Make it a full sentence. Look again: add small words like the, his, in.' };
     if (wrSent(d) && n >= 4 && (/^(a|an|the|and|they|he|his|of|with|to)$/.test(ws[ws.length - 1]) || S(full).split(/[.!?]+/).some(function (x) { var v = wrWords(x); return v.some(function (w, i) { return i && w === v[i - 1] && w.length < 4; }); }))) return { soft: true, msg: 'Look at the end of yours. Take out extra words.' };   /* "kite stuck got it down the a" is a word list padded with small words */
     var small = ws.filter(function (w) { return WR_SMALL.indexOf(w) >= 0; }).length, verb = ws.some(function (w) { return (w.length > 4 && /ed$/.test(w)) || WR_VERB.indexOf(w) >= 0; }), commas = (S(full).match(/,/g) || []).length;
     var verbish = ws.slice(1).some(function (w) { return /(s|ed)$/.test(w); });   /* an -ing word alone does not make a list a sentence ("puzzle hard Tuvia helping") */
@@ -2822,10 +2824,8 @@
      scoops, marks (periods and question marks), feel (read it the way the person feels), pace, words. goal (optional) = seconds to beat on
      the second read (3 to 120; for Grade 2 allow about a second a word). tell (optional) = a line shown at the end (12 words or fewer).
      Put a 4+ word q (what to read for) so the READ panel says it.
-     THE MICROPHONE IS OFF (school decision, src/Pathfinder5.js "Stage C": recording a boy waits for the microphone permission and the parent
-     notice from the HoS). With TLCORE.voiceMic false (the default) nothing is recorded and the browser never asks for the microphone.
-     Only the HoS may turn it on. When on, each read is recorded in the page's memory only ("Hear mine" plays it back next to the reader);
-     nothing is ever saved or sent; the microphone stops when he taps Done, when the screen changes, and when the next voice activity starts. */
+     NO RECORDING (HoS 2026-11-30: "take out the recording"): the boy reads out loud and taps Done; nothing is recorded and the browser
+     never asks for the microphone. */
   var V_TIPS = { scoops: 'Read each scoop together. Pause between scoops.', marks: 'Stop at a period. At a question mark, let your voice go up.', feel: 'Read it the way the person feels.', pace: 'Not too fast, not too slow: read like you talk.', words: 'Read every word just as it is written.' };
   var VREC = { mr: null, stream: null, chunks: [], urls: {}, timer: 0, id: 0, lt: 0, safe: 0, watch: 0, drop: false, gen: 0, tok: 0, talking: false, tt: 0 };
   function vToks(d) { var out = [], sc = 0; S(d.text).trim().split(/\s+/).forEach(function (w) { if (w === '/') { sc++; return; } out.push({ w: w, sc: sc }); }); return out; }
@@ -2839,7 +2839,7 @@
       at.push(str.length); str += w; });
     return { str: str, at: at }; }
   function vMin(d, band) { var per = band === 'M68' ? 0.3 : band === 'E45' ? 0.35 : 0.5; return Math.max(2, vToks(d).length * per); }   /* faster than this is not reading aloud (Grade 2: about 120 words a minute is already quick) */
-  function vMicOn() { return !!(W.TLCORE && W.TLCORE.voiceMic === true && W.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && W.MediaRecorder); }
+  function vMicOn() { return false; }   /* recording a boy is taken out (HoS 2026-11-30: "take out the recording"): the browser never asks for the microphone */
   function vKill() { try { if (VREC.mr && VREC.mr.state !== 'inactive') VREC.mr.stop(); } catch (e) {} try { if (VREC.stream) VREC.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} VREC.mr = null; VREC.stream = null; }
   function vRefresh() { try { var b = document.querySelector('[data-obk="vtick"]'); if (b) b.click(); } catch (e) {} }
   function vLight(i) { try { Array.prototype.forEach.call(document.querySelectorAll('.cka-vw'), function (el) { el.classList.toggle('on', +el.getAttribute('data-i') === i); }); } catch (e) {} }
@@ -2938,14 +2938,6 @@
       if (a === 'mine') { var u = (VREC.urls[s.vid] || [])[+k]; if (u) try { vHush(); new Audio(u).play(); } catch (e) {} return; }
       if (a === 'go') { if (s.step === 0) { if (!s.heard) return; vHush(); s.play = ''; s.step = 1; return; }
         if (s.step !== 2 && s.step !== 4) return; vHush(); s.play = '';
-        if (!s.nomic) { var n = s.step === 2 ? 0 : 1, tok = ++VREC.tok;   /* the microphone only when the HoS turned it on (TLCORE.voiceMic); one token for each Start */
-          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-            if (VREC.id !== vid || !s.rec || tok !== VREC.tok) { stream.getTracks().forEach(function (x) { x.stop(); }); return; }   /* he tapped Done (or left) before the browser answered */
-            VREC.stream = stream; VREC.chunks = []; VREC.drop = false; var mr = VREC.mr = new MediaRecorder(stream);
-            mr.ondataavailable = function (e) { if (e.data && e.data.size) VREC.chunks.push(e.data); };
-            mr.onstop = function () { var keep = !VREC.drop; try { var bl = new Blob(VREC.chunks, { type: mr.mimeType || 'audio/webm' }); if (keep && VREC.id === vid && bl.size) { (VREC.urls[vid] = VREC.urls[vid] || [])[n] = URL.createObjectURL(bl); } } catch (e) {} try { stream.getTracks().forEach(function (x) { x.stop(); }); } catch (e) {} if (keep) vRefresh(); };
-            mr.start(); vWatch(); })
-            ['catch'](function () { s.nomic = true; vRefresh(); }); }
         s.rec = true; s.t0 = Date.now(); s.msg = ''; vWatch(); return; }
       if (a === 'stop') { if (!s.rec) return; var sec = Math.round((Date.now() - s.t0) / 100) / 10; VREC.tok++;
         if (sec < vMin(d, band)) { s.rec = false; VREC.drop = true; vKill(); s.msg = 'Too fast! Read every word out loud. Then tap Done.'; return; }
@@ -2978,7 +2970,6 @@
     '@media (max-width:640px){.cka-vtext{font-size:19px;line-height:1.35;gap:4px 12px;padding:8px}.cka-vsc{gap:0 6px;padding:0 3px}.cka-vsteps{margin-bottom:6px}.cka-vsteps li{font-size:13px;padding:3px}.cka-vsteps li:not(.now) span{display:none}.cka-vsteps li.now{padding-right:10px}' +
     '.cka-vtext.pick{font-size:18px;gap:4px}.cka-vtext.pick .cka-vsc{display:contents}.cka-vtext.pick .cka-vw{min-height:44px;padding:0 6px}.cka-vsteps{display:none}.cka-voice.pickstep .cka-vt{display:none}.cka-vbar{order:-1;margin:0 auto 8px}.cka-vtip{display:none}.cka-vsum{font-size:16px}}';
   W.TLCORE = W.TLCORE || {}; W.TLCORE.voiceSpoken = vSpoken;   /* for the tests: the good and the broken reader's words */
-  if (W.TLCORE.voiceMic == null) W.TLCORE.voiceMic = false;   /* the microphone stays OFF until the HoS decides (see voice above) */
 
   /* ---------- clock: he sets the hands of a real, geared clock; or shows elapsed time (KIT-WISHLIST line 10, kit-1, HoS 2026-11-29) ----------
      set:     {type:'clock', h:7, m:35}           he sets the hands to 7:35. step (minutes per long-hand move) is 30 for :00 and :30, 15 for :15 and :45,
