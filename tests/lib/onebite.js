@@ -77,6 +77,12 @@ function obkStep(wrong) {
       const i = d.fix.findIndex((x, ii) => !s.done[ii]); if (i < 0) return 'edit has no mistake left';
       if (s.sel !== i) { if (w) { const o = tk.findIndex((t, ii) => !d.fix.some(x => wi(x) === ii)); if (o >= 0) return tap('w', o); } return tap('w', wi(d.fix[i])); }
       return tap('fx', w ? s.ch[i].findIndex((o, j) => o !== String(d.fix[i].to) && !(s.off[i] || {})[j]) : s.ch[i].indexOf(String(d.fix[i].to))); }
+    case 'longdiv': { const FL = OBK.types.longdiv.fields(d); if (s.at >= FL.length) return check(); const fl = FL[s.at]; if (fl.k === 'b') return tap('down');
+      const want = w && s.at === 0 ? String(+fl.want < 9 ? +fl.want + 1 : +fl.want - 1) : fl.want, ty = s.typing || '';   /* a wrong try: the first top digit one off, the rest right */
+      if (ty !== want) { if (ty && want.indexOf(ty) !== 0) return tap('key', 'del'); return tap('key', want[ty.length]); } return tap('key', 'next'); }
+    case 'protractor': { const want = w ? 180 - d.angle : d.angle;
+      if (d.mode === 'draw') { if (s.ray !== want) return tap('turn', s.ray < want ? (want - s.ray >= 10 ? 10 : 5) : (s.ray - want >= 10 ? -10 : -5)); return check(); }
+      const w2 = String(want); if (s.typed !== w2) { if (s.typed && w2.indexOf(s.typed) !== 0) return tap('key', 'del'); return tap('key', w2[s.typed.length]); } return check(); }
     case 'polygon': { if (s.closed) return check(); const x = OBK.init(d); OBK.types.polygon.solve(d, x); const path = w && x.v.length > 3 ? x.v.slice(0, -1) : x.v;   /* a wrong try: one corner short */
       if (s.v.length && (s.v.length > path.length || s.v.some((p, i) => !path[i] || p[0] !== path[i][0] || p[1] !== path[i][1]))) return tap('clear');
       const nx = s.v.length < path.length ? path[s.v.length] : path[0]; return tap('dot', nx.join(',')); }

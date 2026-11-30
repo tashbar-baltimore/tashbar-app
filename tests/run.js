@@ -51,6 +51,7 @@ function staticChecks() {
   try { const cf = require('./lib/cssfont.js')(); cf.fails.forEach(fail); cf.oks.forEach(ok); } catch (e) { fail('CSS font check crashed: ' + String(e).slice(0, 200)); }
   /* LESSON DATA FILES (B1b): a listed lesson must be in the data file it names (two PRs once shared a file name and 6 lessons vanished) */
   try { const cd = require('./lib/corefiles.js')(); cd.fails.forEach(fail); cd.oks.forEach(ok); } catch (e) { fail('lesson data files check crashed: ' + String(e).slice(0, 200)); }
+  try { const uf = require('./lib/unitfiles.js')(); uf.fails.forEach(fail); uf.oks.forEach(ok); } catch (e) { fail('unit files check crashed: ' + String(e).slice(0, 200)); }
   /* ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): every src/U_*.html must be named in TL_UNIT_FILES, or it would silently not load */
   { const uj = fs.readFileSync(path.join(B.SRC, 'Units.js'), 'utf8'), named = new Set((uj.match(/'U_[A-Z0-9_]+'/g) || []).map(x => x.slice(1, -1)));
     const uf = files.filter(f => /^U_.*\.html$/.test(f)).map(f => f.replace(/\.html$/, '')), miss = uf.filter(n => !named.has(n));
@@ -384,6 +385,7 @@ async function staffTests(browser) {
   catch (e) { fail('kid map test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const sc = await require('./lib/staffcard.js')(browser); sc.fails.forEach(fail); sc.oks.forEach(ok); }
   catch (e) { fail('staff card test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  try { const sl = await require('./lib/stafflook.js')(browser); sl.fails.forEach(fail); sl.oks.forEach(ok); } catch (e) { fail('staff look: ' + e); }   /* Moshe 2026-11-30: the staff look (docs/STAFF-LOOK-PLAN.md) stays in place */
   try { const d = require('./lib/dailyplan.js').server(); d.fails.forEach(fail); d.oks.forEach(ok); }
   catch (e) { fail("today's list test crashed: " + String(e && e.stack || e).slice(0, 300)); }
   try { const yc = require('./lib/classesbucket.js')(); yc.fails.forEach(fail); yc.oks.forEach(ok); }   /* Your Classes & Bucket (src/ClassesBucket.js) */
