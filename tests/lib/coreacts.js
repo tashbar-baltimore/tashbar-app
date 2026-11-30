@@ -97,7 +97,8 @@ module.exports = async function (pg, shots) {
     [{ type: 'area' }, { type: 'area', w: 1, h: 1 }, { type: 'area', w: 6, h: 6 }, { type: 'area', shape: ['xx', 'x'] }, { type: 'area', shape: ['xo', 'xx'] }, { type: 'area', shape: ['xx', 'x.'], w: 2, h: 2 },
      { type: 'area', w: 3, h: 2, ask: 'guess' }, { type: 'area', shape: ['xx', 'x.'], ask: 'multiply' }, { type: 'area', w: 3, h: 2, o: ['6', '5'], a: '7' }, { type: 'area', w: 3, h: 2, o: ['6', '6'], a: '6' },
      { type: 'area', shape: ['xx', 'x.'], sides: true }, { type: 'area', shape: ['x.', '.x'] }, { type: 'area', shape: ['xxx', '...'] }, { type: 'area', w: 7, h: 2 },
-     { type: 'area', w: 3, h: 2, unit_side: 'a very long side unit' }, { type: 'area', w: 3, h: 2, ask: 'none', o: ['6', '5'], a: '6' }, { type: 'area', w: 3, h: 2, a: '6' }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
+     { type: 'area', w: 3, h: 2, unit_side: 'a very long side unit' }, { type: 'area', w: 3, h: 2, ask: 'none', o: ['6', '5'], a: '6' }, { type: 'area', w: 3, h: 2, a: '6' },
+     { type: 'area', w: 3, h: 2, askq: 'Which fact shows the rows of chairs that Shalom set up for the kiddush?' }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('area: bad data was not refused (' + JSON.stringify(d) + ')'); });
     { const a = { type: 'area', w: 4, h: 3, unit: 'square feet' }, u = OBK.init(a); if (u.order.indexOf('12') < 0 || u.order.indexOf('7') < 0) out.bad.push('area: the choices must hold the area (12) and the add-the-sides mistake (7)');
       OBK.tap(a, u, 'sq', 999); if (Object.keys(u.on).length) out.bad.push('area: a square outside the shape could be covered');
       OBK.tap(a, u, 'sq', 0); OBK.tap(a, u, 'sq', 0); if (u.on[0]) out.bad.push('area: tapping a mat again did not lift it');

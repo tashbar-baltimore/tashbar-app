@@ -2301,6 +2301,9 @@
      ask      count (default): after he covers it, he picks the area. multiply (rectangles only): he picks the matching equation
               (rows x squares in a row). none: covering it is the whole task.
      unit     what one square is ('square feet'); sides:true labels the two sides of a rectangle (w and h, with unit_side, e.g. 'ft')
+     askq     the question after he covers it (optional, 60 letters or fewer), when the squares are not floor area, e.g. chairs in rows:
+              'Which fact shows the rows?' (default: 'Which one finds the area?' or 'What is the area?'). A unit without the word square
+              (chairs, seats) also changes the tip under the grid: 'Tap a square to put one chair there.'
      o        the answer choices (2-4, the right one included); made from the common mistakes when left out (adding the sides, the edge).
      He taps every square inside the outline (tap again to lift a mat). Only inside squares can be tapped, so no gaps and no overlaps.
      m:{type:'area', ...} on a learn card draws the covered shape (sides labelled when sides:true): information only. */
@@ -2329,6 +2332,7 @@
       if (['count', 'multiply', 'none'].indexOf(d.ask || 'count') < 0) return 'ask must be count, multiply or none';
       if (d.ask === 'multiply' && !rect) return 'ask multiply is for rectangles (w and h)';
       if (d.unit_side != null && (!S(d.unit_side).trim() || S(d.unit_side).length > 8)) return 'unit_side must be a short word (like ft), 8 letters or fewer';
+      if (d.askq != null && (!S(d.askq).trim() || S(d.askq).length > 60)) return 'askq must be a short question, 60 letters or fewer';
       if ((d.ask || 'count') === 'none' && (d.o != null || d.a != null)) return 'ask none has no question: leave out o and a';
       if (d.a != null && d.o == null) return 'a (the right answer) needs o (the choices)';
       if (d.o != null) { if (!isArr(d.o) || d.o.length < 2 || d.o.length > 4) return 'o must be 2 to 4 answer choices'; if (d.o.map(S).indexOf(S(d.a)) < 0) return 'a (the right answer) must be one of o'; if (new Set(d.o.map(S)).size < d.o.length) return 'two answer choices are the same'; }
@@ -2359,8 +2363,8 @@
       var key = d.unit ? '<p class="cka-ark"><span class="cka-ac on mini" aria-hidden="true"></span> = 1 ' + E(arOne(d.unit)) + '</p>' : '';
       if (still) return '<div class="cka-arwrap still" role="img" aria-label="' + E(T.area.label(d) + (d.unit ? ', ' + cells.length + ' ' + d.unit : '')) + '">' + g + key + '</div>';
       var low = '';
-      if (s.phase === 'tile') low = '<p class="obk-note" aria-live="polite">' + (done ? 'Keep covering. Each full row shows its count.' : 'Tap a square to lay a mat.') + '</p>';
-      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
+      if (s.phase === 'tile') low = '<p class="obk-note" aria-live="polite">' + (done ? 'Keep covering. Each full row shows its count.' : (d.unit && !/square/i.test(S(d.unit)) ? 'Tap a square to put one ' + E(arOne(d.unit)) + ' there.' : 'Tap a square to lay a mat.')) + '</p>';
+      else if (s.phase === 'ask') low = '<h3 class="cka-arq">' + (d.askq ? E(d.askq) : d.ask === 'multiply' ? 'Which one finds the area?' : 'What is the area' + (d.unit ? ' in ' + E(d.unit) : '') + '?') + '</h3><div class="obk-opts' + (d.ask === 'multiply' ? ' cka-areq' : '') + '">' + s.order.map(function (o, j) {
           return '<button class="obk-opt' + (s.off[j] ? ' off' : '') + (c.hint && o === arAns(d) && !s.off[j] ? ' obk-pulse' : '') + '" data-obk="pick" data-k="' + j + '"' + (s.off[j] ? ' disabled' : '') + '>' + E(o) + '</button>'; }).join('') + '</div>';
       return '<div class="cka-arwrap' + (s.ok ? ' lit' : '') + '">' + g + key + low + '</div>'; },
     tap: function (d, s, act, k) { var cells = arCells(d);
