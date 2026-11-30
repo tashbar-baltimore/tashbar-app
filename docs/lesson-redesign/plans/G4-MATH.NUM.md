@@ -9,47 +9,50 @@
 - **Kit:** area, organizer (web), findall, tiles, sort, write, barmodel: all DONE. No kind is missing. The kind that would fit best, an array builder where he picks the number of rows and the chairs arrange themselves, is close to KIT-WISHLIST 17 (partition, being built); the area kind stands in honestly (he covers the rows, then picks rows × chairs).
 - **Retrieval:** multiplying rows × squares in a row (Grade 3 area, MATH.MEAS.L04.02) and dividing with a remainder (Grade 3/4 division): "24 ÷ 5 leaves 4 over".
 
-## The plan
-| | **MATH.NUM.L05.01 Chairs for the Kiddush** |
+## The plan (as built; the review history is below)
+| | **MATH.NUM.L05.01 Setting Up the Kiddush** |
 |---|---|
 | Skill | Factor pairs of a whole number 1-100; a number is a multiple of each of its factors; prime or composite (4.OA.4) |
-| What an expert does | Splits the number into equal rows every way it can (1 row, 2 rows, 3 rows ... in order), stops when a pair turns around, counts every factor; tests a number for prime by trying 2, 3, 5, 7; skip-counts for multiples |
-| Method | Concrete → picture → abstract: chairs in rows (area cover, I do / we do), the factor-pair web (picture), then the numbers (factor list, sort, a written proof, a bar model). Worked step first, help fades (how lines). Feedback names the remainder ("24 ÷ 5 leaves 4 over") |
-| Style | `build` (he builds the rows, the web, the factor list, the proof) |
-| Setting (A7) | One real moment: the shul hall before Yehuda's bar mitzvah kiddush. Shalom (a Sefardi name) and Rabbi Toledano set up the chairs; Mendy and Nissim disagree once. Not a simcha hall picnic, not the siyum of G2-MATH.STAT |
-| Hook | `puzzle`, **no buttons**; the picture is the 13 chairs themselves, standing in one line (the art library's photo `core-math-num0501-today` was tried first: on a Chromebook it pushed the question under the button, so it is left for later): t "Yehuda's bar mitzvah kiddush! Shalom sets up *13 chairs*." q "Can 13 chairs make equal rows of 2 or more?" pay "No way! 13 chairs make only *one row*. So 13 is *prime*." |
-| Learn 1 (we do) | t "Equal rows show *factors*. 3 rows of 4 make 12." act area 4 × 3, unit chairs, ask multiply: he covers the 12 spots, then taps 3 × 4 = 12 (wrong: 3 + 4 = 7, 4 × 4 = 16). say "Set 12 chairs in 3 rows. Tap the matching fact." how: "Tap each empty spot to put a chair." / "Count the rows. Count the chairs in one row." / "Rows times chairs in a row makes 12." |
-| Learn 2 (we do) | t "Every *factor pair* makes 24. Each pair gives 2 factors." act organizer web, hub "All the chairs", center "24 chairs", every box named "Factor pair", cards 1 × 24, 2 × 12, 3 × 8, 4 × 6; extra 5 × 5 ("5 × 5 is 25. 24 ÷ 5 leaves 4 over."), 7 × 3 ("7 × 3 is 21, not 24."). say "Put every way to set 24 chairs on the web." how: "Try 1 row, then 2 rows, then 3 rows." / "Multiply each card. Does it make 24?" / "Stop when the pairs turn around." |
-| Learn 3 (Who's right) | q "Is *21* a prime number?" Mendy "Yes: 21 is odd" / Nissim "No: 3 rows of 7" (right). why "*3 × 7* is 21. Odd does not mean *prime*." (the heart mistake: odd composites like 21, 51, 91 come up in check branch 0) |
-| Learn 4 (we do) | t "*Multiples* of 6: skip count by 6." m: 18 🪑 in 3 rows of 6 (three full tables). act findall 6, 9, 12, 14, 18, 20, 24, 27, 30, 32, 36, 40 → 6, 12, 18, 24, 30, 36. say "Tap every *multiple* of 6: chairs for full tables." how: "Each table seats 6." / "Count by 6s: 6, 12, 18 and on." / "A number you never say is not a multiple." |
-| Try 1 | tiles: "Rabbi Toledano wants 28 chairs in equal rows." Build 1, 2, 4, 7, 14, 28 smallest first (extra 3, 6). why "How many factors does 28 have?" 6 / 4 / 28 |
-| Try 2 | sort Prime / Composite / Neither: 2, 17, 31 · 9, 27 · 1. why "Why is 2 a prime number?" "Its only factors are 1 and 2" / "It is an even number" / "It is the smallest number" |
-| Try 3 (real making) | write: "Shalom says 51 chairs make only one row. He says 51 is prime." say "Write what you tell Shalom about 51 chairs." keys: 3 or 17 (tip "Try rows of 3. How many chairs in each row?"), and rows / row / composite / factor / factors / times / divided / left / prime (tip "Tell Shalom about the rows you found."), 5 to 20 words; trap "he is right" / "Shalom is right"; model "51 chairs fit in 3 rows of 17, so 51 is composite." Tested on 18 answers: passes "51 is not prime because 3 × 17 = 51.", "51 ÷ 3 = 17 with none left over.", "Shalom is wrong, 17 rows of 3 work.", "It is not prime: 17 rows of 3.", "Shalom says it is prime, but 3 rows of 17 work."; refuses "51 is prime because it is odd.", "He is right, 51 is prime.", "51 is composite." (too short: a soft note). Kit limits: "51 has factors 1, 3, 17 and 51." gets the soft note "Make it a full sentence"; a self-contradicting "51 is prime because 3 × 17 = 51" is not caught (he then compares his with the model) |
-| Try 4 (real making) | barmodel times (equal groups): "Shalom has 91 chairs. 2, 3 or 5 rows leave chairs over. He tries 7 equal rows." All 91, 7 groups, he finds 13 in one row (the kit draws at most 10 groups, so 7 rows of 13, not 13 rows of 7). say "Build the bar model for 91 chairs in 7 equal rows." why "Why is 91 not prime?" "7 × 13 is 91, so it has more factors" / "It is an odd number" / "It ends in a 1" |
-| Real making | organizer web (learn 2), write (Try 3), barmodel (Try 4): 3. Also area (learn 1) and tiles (Try 1), which the gate counts as making but this prompt does not |
-| Judging | one Who's right (odd is not prime); no `mis:true` |
+| What an expert does | Splits the number into equal rows every way it can (1 row, 2 rows, 3 rows ... in order), stops when the pairs flip around, counts every different factor; tests a number for prime by trying 2, 3, 5, 7; skip-counts for multiples |
+| Method | Concrete → picture → abstract: chairs in rows (area cover, I do / we do), the factor-pair web, a filled compare chart (13 vs 12), then the numbers (factor list, sort, a written proof, a bar model). Help fades (how lines). Feedback names the remainder ("30 ÷ 4 leaves 2 over") |
+| Style | `build` |
+| Setting (A7) | One real moment: setting up Yehuda's bar mitzvah kiddush in shul. Each screen has its own thing to arrange (bored-boy fix): chairs (hook, learn 1), rugelach on trays (learn 2), cups in packs of 6 (learn 5), Zaidy's cupcakes (Try 1), Yehuda's new seforim on shelves (Try 3), cups of grape juice on trays (Try 4). Names: Shalom, Ari, Mendy, Nissim, Zaidy, Yehuda, Eli |
+| Hook | `puzzle`, no buttons; 13 🪑 in one line. t "Yehuda's bar mitzvah kiddush! Shalom sets up *13 chairs*. He wants 2 or more equal rows, 2 chairs or more each." q "Can Shalom do it with 13 chairs?" pay "Only *one long row* works. So 13 is *prime*." |
+| Learn 1 (we do) | t "Rows times chairs in a row: both are *factors*." act area 4 × 3, unit chairs, ask multiply, askq "Which fact shows the rows of chairs?" (kit #825). say "Set 12 chairs in 3 rows." |
+| Learn 2 (we do, real making) | t "Ari sets *30 rugelach* on trays. Every *factor pair* makes 30." act organizer web around "30 rugelach", 4 boxes named "Factor pair": 1 × 30, 2 × 15, 3 × 10, 5 × 6; extra 4 × 8 ("30 ÷ 4 leaves 2 over"), 7 × 4 ("28, not 30"). (30, not 24: Grade 3 area already used 24's pairs) |
+| Learn 3 (picture) | t "*Prime*: exactly 2 factors. *Composite*: more than 2. The number 1 has one factor: neither." m: a filled compare chart, 13 chairs vs 12 chairs: ways to make rows, factors, so it is prime / composite |
+| Learn 4 (Who's right) | "Is *21* a prime number?" Mendy "Yes: 21 is odd" / Nissim "No: 3 rows of 7" (right). why "*3 × 7* is 21. Odd does not mean *prime*." |
+| Learn 5 (we do) | t "Cups come in packs of 6. *Multiples* of 6: 6, 12, 18." m: 18 🥤 in 3 rows of 6. act findall: every multiple of 6 among 6, 9, 12, 14, 18, 20, 24, 27, 30, 32, 36, 40 |
+| Try 1 | tiles, a picture of 16 🧁: "Build every factor of 16, smallest first." 1, 2, 4, 8, 16 (extra 3, 6). why "Why is 4 in the list only once?" "4 × 4 uses the same 4 twice" / "4 is not a factor of 16" / "Big numbers come once" (square numbers: check branch 3 asks about 16 and 36) |
+| Try 2 | sort Prime / Composite / Neither: 2, 17, 31 · 9, 27 · 1. why "Why is 2 a prime number?" "Its only factors are 1 and 2" / "All small numbers are prime" / "It is the first number" |
+| Try 3 (real making) | write: "Yehuda got 51 new seforim. He says they fit only one shelf. He says 51 is prime." keys 3 or 17; and rows / shelves / composite / factor(s) / times / divided / none / equal / wrong / not prime; traps "he is right", "Yehuda is right", "do not work", "does not work", "51 is prime". Model "51 seforim fit on 3 shelves of 17, so 51 is composite." |
+| Try 4 (real making) | barmodel, equal groups: "Eli has 91 cups of grape juice. 2, 3 or 5 trays leave cups over. He tries 7 equal trays." He finds 13 cups a tray (the kit draws at most 10 groups). why "Why is 91 not prime?" "7 × 13 is 91, so it has more factors" / "91 is bigger than 50" / "It ends in a 1". The one word problem in the lesson, so a bar model fits (PATTERNS: not for facts) |
+| Real making | organizer web, write, barmodel (3); area and tiles also make, but this prompt does not count them |
+| Judging | one Who's right; no `mis:true` |
 | Song or move | none (Grade 4, A8) |
-| Tap the reason | Try 1, Try 2, Try 4 (E45 needs 2) |
-| New words (Grade 4, at most 3) | *prime*, *composite*, *multiple*. *factor* is review (Grade 3 "Missing Factor", the bridge lesson); *factor pair* is taught on the web with a picture |
-| Done | "Shalom set *24 chairs* four ways. *13* had one row: prime!" (pays off the hook) |
+| Tap the reason | Try 1, 2, 4 |
+| New words (Grade 4, at most 3) | *prime*, *composite*, *multiple*. *factor* is review (Grade 3, the bridge lesson "Missing Factor"); *factor pair* is two known words, shown on the web |
+| Done | "Fun fact: *2* is the only even prime number." (the Done screen already shows the hook's answer above it) |
 
 ## Which check question each part teaches
-- Prime or composite (branch 0, up to 99): hook (13), Who's right (21 is odd, still composite), Try 2 sort, Try 3 (51 = 3 × 17), Try 4 (91 = 7 × 13: try 2, 3, 5, then 7). Each how line names the test: try 2, 3, 5, 7.
-- Which is a factor (branch 1): learn 1 (rows that come out equal), learn 2 (24 ÷ 5 leaves 4 over: not a factor), Try 1.
-- Which is a multiple (branch 2): learn 4 (skip count by 6; numbers never said are not multiples).
-- How many factors (branch 3): learn 2 ("each pair gives 2 factors"), Try 1 (why: how many factors does 28 have).
-- Smallest factor after 1 (branch 4): Try 4 (2, 3 or 5 rows leave chairs over; 7 is the first that fits), Try 1 (try 2, 3, 4 in order).
+- Prime or composite (branch 0, 11 to 99): hook (13), learn 3 (the rule and why 1 is neither), Who's right (21 is odd but composite), Try 2, Try 3 (51 = 3 × 17), Try 4 (91 = 7 × 13); how lines name the test: try 2, 3, 5, 7.
+- Which is a factor (branch 1): learn 1, learn 2 (divide; none left over), Try 1.
+- Which is a multiple (branch 2): learn 5 (skip count; a number you never say is not a multiple).
+- How many factors (branch 3): learn 2 (pairs), Try 1 (16: 4 × 4 counts the 4 once).
+- Smallest factor after 1 (branch 4): Try 4 (2, 3, 5 fail, 7 fits), Try 1 and Try 3 how lines (try 2, then 3).
+
+## Check-question fixes (packs/MathMore.html and its TL_PACKS line)
+- Branch 4 ("smallest factor of n"): n = p × q ran up to 13 × 19 = 247, past 4.OA.4 (1-100) and past "try 2, 3, 5, 7"; it could also ask 51 and 91, the numbers solved in Try 3 and 4. Now n is one of 21, 33, 39, 57, 69, 87, 93, 35, 55, 65, 85, 95, 49, 77 (all 100 or less, smallest factor 3, 5 or 7).
+- Branch 1 ("which is a factor of n"): the wrong choices were always 20 or less while the right one could be 21 to 48, so the only big number was the answer. Wrong choices now come from 2 to n − 1.
+- Branch 2 ("which is a multiple of m"): its help counts "m, 2m, 3m, 4m", which printed the answer when it was 3m or 4m. The answer is now 5m to 12m.
 
 ## Read-aloud check (a Grade 4 boy reading alone)
-kiddush, bar mitzvah, Rabbi Toledano, Shalom, Nissim: everyday for a Tashbar boy. factor (review), factor pair, prime, composite, multiple: taught with a picture (chairs in rows) the first time. "left over" and "leaves 4 over" instead of "remainder". No "identify, determine". Every sentence 10 words or fewer; every NOW strip 12 words or fewer and starts with an action word.
+kiddush, bar mitzvah, rugelach, seforim, Shalom, Toledano: everyday for a Tashbar boy. factor (review), prime, composite, multiple: taught with a picture the first time. "left over" instead of "remainder". Every sentence 10 words or fewer (hook 12); every NOW strip 12 words or fewer, starting with an action word.
 
 ## Capped list and patterns (PATTERNS.md, 2026-11-29 22:05)
-- No hop, no order strip, one tiles screen, one sort (no match), one Who's right.
-- Hook: the 13 chairs in a line, no buttons (PATTERNS: vary the hook LOOK; no STORY TIME card, no guess buttons).
-- Last Try it is a barmodel he builds, not write (PATTERNS: write as the last Try it is capped).
-- No move card (Grade 4). barmodel is used once, for the one word problem in the lesson (91 chairs in rows of 7), not for every screen.
-- Gimmick words: none (no code, secret, mission, detective, expert).
-- One kind per screen; no kind twice in the lesson (area, organizer, findall, tiles, sort, write, barmodel).
+- No hop, no order strip, one tiles screen, one sort (no match), one Who's right; no kind twice in the lesson.
+- Hook without buttons and not the STORY TIME card; last Try it is a bar model, not write.
+- No gimmick words. No move card (Grade 4).
 
 ## Visual support
 `docs/visual-plans/MATH.NUM.L05.md`: equal rows of chairs (HIGH, built in learn 1 and the web in learn 2); multiples as full tables (HIGH, the rows picture in learn 4); the bar model for 91 in rows of 7 (MEDIUM, Try 4).
