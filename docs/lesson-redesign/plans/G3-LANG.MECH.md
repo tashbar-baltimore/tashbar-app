@@ -25,5 +25,9 @@
 | Move | clap at each comma | point one / wave many | wipe, clap twice, draw an i |
 | New words (≤2) | *comma*, *city*/*state* (known) | *owner*, the mark (apostrophe said as "the mark") | *base word*, *ending* |
 
-Across the unit: styles workshop / discover / levels; hooks story / notice / puzzle (no buttons); first Try storymap / edit / edit → .05 first Try must differ from .04: .05 Try order becomes dictation, edit, organizer. Try orders all different. Capped: tiles once per lesson (.03 learn 3, .05 learn 3; .04 none); no hop, no order strip. storymap in 2 of 3 lessons (not in a row: .03, .04 are in a row → .04 Try 3 becomes organizer compare instead? .04 already has an organizer in learn) → .04 Try 3 is a `combine`? No: .04 Try 3 stays storymap and .03 Try 1 becomes `label` ... (to settle in the plan review).
-Words: no school words; "apostrophe" is said once as "the mark (an apostrophe)".
+**Settled (binding over the table):**
+- .04 learn 1 is a picture (m organizer compare filled: the boy's bike / the boys' bikes / the player's cap / the players' caps; "discover": he looks where the mark sits). .04 learn 2 is an act: evidence, q "Which sentence shows bikes owned by many boys?" p "The boy's bike is red." / "The boys' bikes are red." / "The boys ride their bikes."; a 1. Learn 3 cloze (children's), learn 4 move. (The m tiles card is dropped.)
+- .04 Try 3 is an organizer compare (not a storymap, so storymap is never two lessons in a row): cols One owner / Many owners, rows glove / hats; cards the player's glove / the players' gloves / the man's hat / the men's hats.
+- .05 Try order: dictation, edit, organizer (first Try differs from .04's edit). .05 learn 1 cards: bake → baking, stop → stopped, cry → cried.
+- Across the unit: styles workshop / discover / levels; hooks story / notice / puzzle (no buttons); first Try storymap / edit / dictation; orders all different; storymap only in .03; tiles at most once per lesson; no hop or order strip; no chant.
+- Words: no school words; "apostrophe" said once as "the mark".
