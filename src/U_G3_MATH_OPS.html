@@ -15,7 +15,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       t: 'Many boys find *7 × 8* hard.', q: 'How can you find it fast?', pay: '*Break it apart*! 5 × 8 = 40. 2 × 8 = 16. Add them: 56.' },
     learn: [
       { t: 'Hard fact? *Break it apart* into easy ones.',
-        act: { type: 'area', w: 4, h: 7, ask: 'multiply', unit: 'chumashim', askq: 'Which way finds all the chumashim?', o: ['5 × 4 + 2 × 4 = 28', '7 + 4 = 11', '5 × 4 + 2 = 22'], a: '5 × 4 + 2 × 4 = 28', q: 'Yehuda lines up 7 rows of 4 chumashim',
+        act: { type: 'area', w: 4, h: 7, ask: 'multiply', unit: 'books', askq: 'Which way finds all the books?', o: ['5 × 4 + 2 × 4 = 28', '7 + 4 = 11', '5 × 4 + 2 = 22'], a: '5 × 4 + 2 × 4 = 28', q: 'Yehuda lines up 7 rows of 4 books',
           say: 'Cover 7 rows of 4. Then pick the way that works.', how: ['Cover 5 rows first: 5 × 4.', 'Then 2 more rows: 2 × 4.'] } },
       { t: 'Six nines? *Five nines* and one more nine.',
         act: { type: 'blocks', n: 54, story: '6 × 9', find: '5 nines, then 1 more nine', say: 'Build 5 nines. Then add one more nine.', how: ['5 × 9 is 4 tens and 5 ones.', 'Add 9 more ones. Trade 10 ones for a ten.'] } },
@@ -128,8 +128,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'Share *equally*: deal them out one by one.', m: { type: 'emoji', e: '🍪', n: 12, rows: true, group: 4 },
         act: { type: 'cloze', t: '12 cookies dealt to 3 boys. Each boy gets ___.', o: ['4', '3', '9'], a: '4', say: 'Count one boy’s row. Tap the number.', how: ['Each row is one boy.', 'Count the cookies in one row.'] } },
-      { t: '3 in each bag? Count the bags. That is *divide* too.',
-        m: { type: 'table', head: ['', 'Sharing', 'Bags'], rows: [['We know', 'How many boys', 'How many in a bag'], ['We find', 'How many each', 'How many bags'], ['We write', '12 ÷ 3 = 4', '12 ÷ 3 = ?']] },
+      { t: '3 in each bag? Count the bags. That is *divide*: 12 ÷ 3.',
         act: { type: 'barmodel', story: 'Yosef has 12 pretzels. He puts 3 in each bag. How many bags does he fill?', shape: 'times', choose: ['join', 'times'], vals: { big: 12, small: 3 }, ask: 'times', unit: 'bags',
           say: 'Build the bars. Find how many bags.', how: ['The long bar is all 12.', 'Each short bar is one bag of 3.'] } },
       { who: { q: '*15 ÷ 3*: 15 pretzels shared equally among 3 boys.', o: [['Ezra', '12 each'], ['Yosef', '5 each']], a: 1, why: '*Divide* means share: 3 × 5 = 15.' } }],
