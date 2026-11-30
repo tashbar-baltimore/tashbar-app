@@ -175,7 +175,8 @@ function obkStep(wrong) {
         if (s.ty.e !== q) return typeIn('e', q); if (both && s.ty.l !== r) return typeIn('l', r); return check(); }
       const given = s.g.some(x => x.h + x.t + x.o > 0), top = ['h', 't', 'o'].find(p => s.tb[p] > 0);
       if (w && top) { if (!given) { if (s.sel !== top) return tap('pile', top); return tap('grp', 0); } return check(); }
-      if (!s.g.every(x => x.h === s.g[0].h && x.t === s.g[0].t && x.o === s.g[0].o)) return tap('clear');
+      const val = x => x.h * 100 + x.t * 10 + x.o; if (!s.g.every(x => val(x) === val(s.g[0]))) return tap('clear');
+      s.dt = 0;   /* the kind takes a second tap on the same button within 300 ms as a double tap; a boy pauses between rounds, this bot does not */
       for (const p of ['h', 't', 'o']) { if (!s.tb[p]) continue; if (s.tb[p] >= d.groups) return tap('deal', p); if (p !== 'o') return tap('trade', p); }
       return check(); }
     /* numberline (src/CoreKitActs.html, KIT-WISHLIST line 21): cut with − and +, move each point with the arrows, Check; then the sign or the nearer end. A wrong try is one mark off */

@@ -20,37 +20,57 @@ module.exports = async function (pg) {
     const G = [D({ n: 157, groups: 6, money: true, group: 'grandson' }), D({ n: 84, groups: 3, group: 'class' }), D({ n: 832, groups: 4, ask: 'each' }),
       D({ n: 95, groups: 9, ask: 'none' }), D({ n: 350, groups: 8, money: true, group: 'boy' })];
     G.forEach(d => { const e = OBK.err(d, 'B23'); if (e) out.bad.push('good data was refused: ' + e + ' ' + JSON.stringify(d)); });
-    /* the rules themselves */
+    /* the rules themselves (tp: a tap after a pause; the kind takes a second tap on the same button within 300 ms as a double tap) */
+    const tp = (d, s, a, k) => { s.dt = 0; return OBK.tap(d, s, a, k); };
     { const d = G[0], s = OBK.init(d);
       if (!/\$157/.test(OBK.say(d)) || !/6 grandsons/.test(OBK.say(d))) out.bad.push('the orange line must say what is shared and among whom (got "' + OBK.say(d) + '")');
       if (/\b26\b|\bR ?1\b/.test(T.how(d) + OBK.say(d))) out.bad.push('the How line or the orange line gives the answer');
       if (s.tb.h !== 1 || s.tb.t !== 5 || s.tb.o !== 7) out.bad.push('157 must start as 1 hundred, 5 tens and 7 ones on the table');
-      OBK.tap(d, s, 'deal', 'h'); if (s.tb.h !== 1 || !/not enough for one each/.test(s.msg || '') || !/Trade it\./.test(s.msg || '')) out.bad.push('One to each with 1 hundred for 6 must be a note that says to trade (got "' + s.msg + '")');
-      s.msg = ''; OBK.tap(d, s, 'trade', 'h'); if (s.tb.h || s.tb.t !== 15 || !/became 10 \$10 bills/.test(s.tell)) out.bad.push('Trade must make 1 $100 bill into 10 $10 bills and say so (got ' + JSON.stringify(s.tb) + ', "' + s.tell + '")');
-      OBK.tap(d, s, 'trade', 't'); if (s.tb.t !== 15 || !/Give one to each first/.test(s.msg || '')) out.bad.push('trading 15 tens that can still go to 6 must be refused with a note (got "' + s.msg + '")');
-      s.msg = ''; OBK.tap(d, s, 'pile', 't'); OBK.tap(d, s, 'grp', '0'); if (s.g[0].t !== 1 || s.tb.t !== 14) out.bad.push('tap a pile, then a box: one piece must go into that box');
+      tp(d, s, 'deal', 'h'); if (s.tb.h !== 1 || !/not enough for one each/.test(s.msg || '') || !/Trade it\./.test(s.msg || '')) out.bad.push('One to each with 1 hundred for 6 must be a note that says to trade (got "' + s.msg + '")');
+      s.msg = ''; tp(d, s, 'trade', 'h'); if (s.tb.h || s.tb.t !== 15 || !/became 10 \$10 bills/.test(s.tell)) out.bad.push('Trade must make 1 $100 bill into 10 $10 bills and say so (got ' + JSON.stringify(s.tb) + ', "' + s.tell + '")');
+      tp(d, s, 'trade', 't'); if (s.tb.t !== 15 || !/Give one to each first/.test(s.msg || '')) out.bad.push('trading 15 tens that can still go to 6 must be refused with a note (got "' + s.msg + '")');
+      s.msg = ''; tp(d, s, 'pile', 't'); tp(d, s, 'grp', '0'); if (s.g[0].t !== 1 || s.tb.t !== 14) out.bad.push('tap a pile, then a box: one piece must go into that box');
       if (!OBK.ready(d, s)) out.bad.push('Check must turn on once a piece is given');
       let j = OBK.judge(d, s); if (j.ok || j.soft || !/some grandsons have more \$10 bills\. Make the shares equal/.test(j.msg) || /\b26\b/.test(j.msg)) out.bad.push('unequal shares must be a miss that says so, never the answer (got ' + JSON.stringify(j) + ')');
-      OBK.tap(d, s, 'clear'); if (s.tb.t !== 5 || s.tb.h !== 1 || s.g.some(x => x.h + x.t + x.o)) out.bad.push('Start over must put every piece back as it was');
-      OBK.tap(d, s, 'trade', 'h'); OBK.tap(d, s, 'deal', 't'); OBK.tap(d, s, 'deal', 't'); j = OBK.judge(d, s);
+      tp(d, s, 'clear'); if (s.tb.t !== 5 || s.tb.h !== 1 || s.g.some(x => x.h + x.t + x.o)) out.bad.push('Start over must put every piece back as it was');
+      tp(d, s, 'trade', 'h'); tp(d, s, 'deal', 't'); tp(d, s, 'deal', 't'); j = OBK.judge(d, s);
       if (j.ok || !/3 \$10 bills are still on the table/.test(j.msg) || !/Trade, then share/.test(j.msg)) out.bad.push('tens left on the table must be a miss that says to trade (got "' + j.msg + '")');
-      OBK.tap(d, s, 'trade', 't'); if (s.tb.o !== 37) out.bad.push('3 tens traded must give 30 more ones (37 in all)');
-      OBK.tap(d, s, 'deal', 'o'); j = OBK.judge(d, s); if (j.ok || !/enough for one more each/.test(j.msg)) out.bad.push('ones that can still go around must be a miss that says so (got "' + j.msg + '")');
-      for (let i = 0; i < 5; i++) OBK.tap(d, s, 'deal', 'o'); OBK.tap(d, s, 'deal', 'o'); if (!/It is left over/.test(s.msg || '')) out.bad.push('One to each with 1 one for 6 must say it is left over (got "' + s.msg + '")');
+      tp(d, s, 'trade', 't'); if (s.tb.o !== 37) out.bad.push('3 tens traded must give 30 more ones (37 in all)');
+      tp(d, s, 'deal', 'o'); j = OBK.judge(d, s); if (j.ok || !/enough for one more each/.test(j.msg)) out.bad.push('ones that can still go around must be a miss that says so (got "' + j.msg + '")');
+      for (let i = 0; i < 5; i++) tp(d, s, 'deal', 'o'); tp(d, s, 'deal', 'o'); if (!/It is left over/.test(s.msg || '')) out.bad.push('One to each with 1 one for 6 must say it is left over (got "' + s.msg + '")');
       j = OBK.judge(d, s); if (j.ok || !j.soft || s.phase !== 'ask' || !/1 \$1 bill is left/.test(s.tell)) out.bad.push('fair shares must move on to the typed answer (soft, not a miss) and say what is left (got ' + JSON.stringify(j) + ', "' + s.tell + '")');
       if (!/Type what each grandson gets, and what is left/.test(OBK.say(d, s))) out.bad.push('on the answer step the orange line must say what to type (got "' + OBK.say(d, s) + '")');
-      '62'.split('').forEach(k => OBK.tap(d, s, 'key', k)); if (s.ty.e !== '62' && s.ty.e !== '6' ) out.bad.push('the keypad must type into the first box');
+      '62'.split('').forEach(k => tp(d, s, 'key', k)); if (s.ty.e !== '62' && s.ty.e !== '6' ) out.bad.push('the keypad must type into the first box');
       s.ty = { e: '62', l: '1' }; j = OBK.judge(d, s); if (j.ok || !/Look at one grandson/.test(j.msg) || s.ty.e !== '') out.bad.push('a wrong share must be a miss that says to look at one grandson, and clear the box (got "' + j.msg + '")');
       s.ty = { e: '26', l: '3' }; j = OBK.judge(d, s); if (j.ok || !/What is left there/.test(j.msg)) out.bad.push('a wrong leftover must be a miss that says to look at the table (got "' + j.msg + '")');
       s.ty = { e: '26', l: '1' }; if (!OBK.judge(d, s).ok) out.bad.push('26 and 1 left must be right for $157 among 6');
       const v = T.view(d, s, {}); if (!/= \$26/.test(v)) out.bad.push('when it is done each box must show its share (= $26)'); }
-    { const d = G[3], s = OBK.init(d); OBK.tap(d, s, 'deal', 't'); OBK.tap(d, s, 'trade', 't'); OBK.tap(d, s, 'deal', 'o'); if (!OBK.judge(d, s).ok) out.bad.push('ask none: fair shares must finish it'); }
+    { const d = G[3], s = OBK.init(d); tp(d, s, 'deal', 't'); tp(d, s, 'trade', 't'); tp(d, s, 'deal', 'o'); if (!OBK.judge(d, s).ok) out.bad.push('ask none: fair shares must finish it'); }
     { const d = G[2], s = OBK.init(d); T.solve(d, s); if (s.ty.e !== '208' || s.tb.o !== 0 || s.g.some(x => x.h !== 2 || x.t !== 0 || x.o !== 8)) out.bad.push('Show me for 832 among 4 must give each box 2 hundreds, 0 tens, 8 ones');
       const v = T.view(d, s, {}); if (/Left over/.test(v)) out.bad.push('ask each must not ask what is left'); }
     { const d = G[1], s = OBK.init(d), v = T.view(d, s, { hint: true }); if (!/obk-pulse[^>]*data-obk="deal" data-k="t"|cksh-deal obk-pulse" data-obk="deal" data-k="t"/.test(v)) out.bad.push('on a learn card the next right button (One to each, tens) must glow');
       if (!/aria-label="Class 1/.test(v) || !/The 3 classes/.test(v)) out.bad.push("the boxes must be named by group (The 3 classes; Class 1 for a reader)"); }
     if (OBK.err(D({ n: 999, groups: 2 }), 'B23') || OBK.err(D({ n: 10, groups: 9 }), 'B23')) out.bad.push('the ends (999 among 2, 10 among 9) must be good data');
-    /* in the real player, at this screen size */
+        /* review round 1 */
+    { const d = G[0], s = OBK.init(d); tp(d, s, 'trade', 'h'); tp(d, s, 'pile', 't'); tp(d, s, 'grp', '0'); tp(d, s, 'pile', 't'); tp(d, s, 'grp', '1');
+      if (s.g[0].t !== 1 || s.g[1].t !== 1 || /First tap a pile/.test(s.msg || '')) out.bad.push('pile, box, pile, box must give one piece to each box (a pile tap never un-picks it)');
+      const s2 = OBK.init(d); tp(d, s2, 'trade', 'h'); OBK.tap(d, s2, 'deal', 't'); OBK.tap(d, s2, 'deal', 't'); if (s2.tb.t !== 9) out.bad.push('a double tap on One to each must give one round, not two (tens left ' + s2.tb.t + ')');
+      if (!/data-obk="pile" data-k="h"/.test(T.view(d, s2, {}))) out.bad.push('an emptied row must stay on screen while sharing (the hundreds row went away, so the next row moves under his finger)'); }
+    { const d = D({ n: 22, groups: 2 }), s = OBK.init(d); s.tb = { h: 0, t: 0, o: 0 }; s.g = [{ h: 0, t: 1, o: 1 }, { h: 0, t: 0, o: 11 }]; const j = OBK.judge(d, s);
+      if (j.ok === false && !j.soft) out.bad.push('22 among 2 as 1 ten and 1 one, and 11 ones, is fair (the same amount) but was a miss: ' + j.msg); }
+    { const d = G[2], s = OBK.init(d); tp(d, s, 'deal', 'o'); if (!/bigger pieces first/.test(s.msg || '') || /left over/.test(s.msg || '')) out.bad.push('One to each on the ones while bigger pieces are on the table must say to share them first, not left over (got "' + s.msg + '")'); }
+    { const d = G[0], s = OBK.init(d);
+      const s3 = OBK.init(d); s3.misses = 1; tp(d, s3, 'trade', 'h'); tp(d, s3, 'deal', 't'); tp(d, s3, 'deal', 't'); tp(d, s3, 'trade', 't'); for (let q = 0; q < 6; q++) tp(d, s3, 'deal', 'o');
+      OBK.judge(d, s3); if (s3.phase !== 'ask' || s3.misses !== 0 || s3.m0 !== 1) out.bad.push('the answer step must get its own two tries (misses ' + s3.misses + ', carried ' + s3.m0 + ')');
+      if (/cksh-gv/.test(T.view(d, s3, { guided: true }))) out.bad.push('the box totals (= $26) must be hidden while he types the answer');
+      tp(d, s3, 'key', '2'); tp(d, s3, 'key', '6'); if (s3.cur !== 'e') out.bad.push('typing must not move on to the next box by itself (it gives away how many digits)');
+      s3.ty = { e: '26', l: '1' }; OBK.judge(d, s3); if (s3.misses !== 1) out.bad.push('when it ends, the record must keep the sharing-step miss (misses ' + s3.misses + ')'); }
+    { const d = D({ n: 30, groups: 3, ask: 'both' }), s = OBK.init(d); T.solve(d, s); const v = T.view(d, s, {}); if (!/Left on the table: <b>nothing<\/b>/.test(v) || /0 ones/.test(v)) out.bad.push('nothing left must read just "nothing"'); }
+    if (!/6 men/.test(OBK.say(D({ n: 60, groups: 6, group: 'man' }))) || !/4 shelves/.test(OBK.say(D({ n: 60, groups: 4, group: 'shelf' }))) || !/3 children/.test(OBK.say(D({ n: 60, groups: 3, group: 'child' }))) || !/3 teams/.test(OBK.say(D({ n: 60, groups: 3, group: 'side', plural: 'teams' }))))
+      out.bad.push('plurals: men, shelves, children, and a plural field, must be right');
+    if (!/needs group/.test(OBK.err(D({ n: 60, groups: 3, plural: 'teams' }), 'B23'))) out.bad.push('plural without group must be refused');
+    T.how(G[0]).split(/[.?!]\s*/).filter(Boolean).forEach(x => { if (x.trim().split(/\s+/).length > 10) out.bad.push('the How line has a sentence over 10 words: ' + x); });
+/* in the real player, at this screen size */
     const hiddenUnder = (els) => { const phone = innerWidth < 600; if (phone) scrollTo(0, document.documentElement.scrollHeight);
       const ft = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
       const bad = els.filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.bottom > ft + 1; }); if (phone) scrollTo(0, 0); return bad; };
@@ -76,8 +96,10 @@ module.exports = async function (pg) {
               const boxes = app.querySelectorAll('.cksh-g'); if (boxes.length !== d.groups) { err = 'there must be ' + d.groups + ' boxes (got ' + boxes.length + ')'; break; }
               if (s0.phase === 'ask' && !app.querySelector('.cksh-keys')) { err = 'the answer step has no keypad'; break; }
               if (s0.phase === 'ask') out.did.ask = 1;
-              if (st === 'do' && s0.misses && !out.did.miss) { const strip = [...app.querySelectorAll('.ob-now, .obk-msg')].find(e => /Make the shares equal/.test(e.textContent || ''));
-                if (!strip || hiddenUnder([strip]).length) { err = 'the miss reason is not shown where he can see it at ' + innerWidth + ' px'; break; } out.did.miss = 1; }
+              if (st === 'do' && s0.misses && s0.phase === 'deal' && !out.did.miss) { await sleep(250);   /* after the kind brings it into view */
+                const ft = (document.querySelector('#app .ob-foot') || { getBoundingClientRect: () => ({ top: innerHeight }) }).getBoundingClientRect().top;
+                const seen = [...app.querySelectorAll('.ob-now, .obk-msg, .cksh-why')].filter(e => /Make the shares equal/.test(e.textContent || '') && e.getBoundingClientRect().height > 0).some(e => { const b = e.getBoundingClientRect(); return b.top >= 0 && b.bottom <= ft + 1; });
+                if (!seen) { err = 'the miss reason is not inside the screen at ' + innerWidth + ' px (it must be where he is looking)'; break; } out.did.miss = 1; }
               if (s0.over && s0.solved) out.did.solved = 1; }
             if (innerWidth > 600 && st === 'do' && i === 0 && s0.phase === 'deal' && !s0.misses && !out.did.drag) {   /* a drag of a pile onto a box gives one piece (drag is also a tap-tap; on a phone he taps) */
               const pile = app.querySelector('.cksh-pile[data-obk-drag]'), box = app.querySelector('.cksh-g[data-k="1"]');

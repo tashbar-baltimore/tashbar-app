@@ -9,6 +9,6 @@
 - The wishlist line is marked DONE.
 - The pictures are in docs/screens/kit-share/.
 
-**Next:** review rounds (A9), then the pull request. Delete this file in the last commit before it.
+**Next:** review round 1 fixes done (pile stays picked, rows stay, double tap, fair by amount, bigger pieces first, the reason on a phone, separate tries, plurals, short How). Round 2, then the pull request. Delete this file in the last commit before it.
 
 **Problems:** none known. The quality gate is 0 failures. MATH.OPS.L05.02 plays to mastered at both sizes with 0 page errors.
