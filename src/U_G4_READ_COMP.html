@@ -1,0 +1,193 @@
+<script>
+/* U_G4_READ_COMP.html: Grade 4 reading comprehension, READ.COMP.L05.05-.25 (Round 2). Built by claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Plan: docs/lesson-redesign/plans/G4-READ.COMP.md. Every text is new (not the check passages). No Divine Name. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* ---------- L05.05 Where Does the Answer Live? (build; at the sofer's desk) ---------- */
+  var SOFER = ['A sofer writes a Sefer Torah by hand.', 'He writes on klaf, a special kind of parchment.', 'Klaf is made from the skin of a kosher animal.',
+    'His pen is a feather called a quill.', 'Before writing, he scratches light lines on the klaf.', 'They keep every row of letters straight.',
+    'A Sefer Torah has over 300,000 letters.', 'Writing all of them takes about a year.'];
+  L('READ.COMP.L05.05', { style:'build', band:'E45', pic:'✒️', today:'Find where an answer lives: one sentence or two places',
+    why:'Answering questions about a text? First find where the answer lives.',
+    hook:{ kind:'notice', pic:'📜', m:{type:'scene', e:'✒️📜🪶', t:'What is his pen? Why are the rows so straight?'},
+      t:'Yaakov visits a sofer. He has two questions.', q:'Where will he find the answers?',
+      pay:'One answer sits in *one sentence*. One hides in *two places*.' },
+    learn:[
+      { t:'A *right there* answer lives in one sentence.',
+        act:{type:'evidence', p:SOFER, a:3, q:'What does the sofer write with?', look:'what the sofer writes with',
+          say:'Tap the one sentence that holds the answer.', how:['Look for a word like pen.','That one sentence holds the whole answer.']} },
+      { t:'*Think and search*: the pieces sit in two places. Join them.',
+        act:{type:'combine', q:'Why are the rows of letters straight?', a:'He scratches light lines on the klaf.', b:'The rows of letters stay straight.',
+          o:['so','but','or'], j:'so', r:'He scratches light lines, so the rows stay straight.',
+          say:'Join the two pieces into one answer.', how:['Read both pieces.','Pick the word that joins them.']} },
+      { t:'A full answer has *every piece*. Each piece must answer.',
+        m:{type:'scene', e:'✅❌', t:'How long does it take? "About a year" ✅. "Over 300,000 letters" ❌: true, but not the answer.'} } ],
+    play:[
+      {type:'sort', story:SOFER.join(' '), q:'Where does each answer live?', bins:['Right there','Think and search','Not in the text'],
+        cards:[['How many letters are in a Sefer Torah?',0],['What is the sofer\'s pen called?',0],['Why does the sofer scratch lines?',1],['What is klaf, and where is it from?',1],['How old is the sofer?',2],['What color is his desk?',2]],
+        say:'Put each question where its answer lives.', how:['Hunt for the answer in the text.','One sentence? Right there.','Two places? Think and search.','Nowhere? Not in the text.'],
+        why:{q:'Why is "Why does the sofer scratch lines?" think and search?', o:['Its pieces are in two sentences','It is a long question','The answer is not there'], a:'Its pieces are in two sentences'}},
+      {type:'storymap', story:SOFER.join(' '), q:'What does the sofer write with, and what does he write on?', slots:['He writes with','He writes on'], cards:['a quill','klaf'], extra:['a crayon','a window'],
+        say:'Fill both pieces of the answer from the page.', how:['Find the pen in one sentence.','Find what he writes on in another.'],
+        why:{q:'Why does the answer need two pieces?', o:['The question asks two things','Long answers are better','The text is long'], a:'The question asks two things'}},
+      {type:'findall', q:'How is the ink made, and why does it stick?',
+        grid:['Some sofrim make their own ink.','They mix crushed oak galls, water and a few other things.','They add a little sticky tree sap.','The sap makes the ink stick to the klaf.','The sofer sits by a window.','He keeps his quills in a cup.'],
+        find:['They mix crushed oak galls, water and a few other things.','They add a little sticky tree sap.','The sap makes the ink stick to the klaf.'], findSay:'piece of the answer',
+        say:'Tap every sentence with a piece of the answer.', how:['The question asks how and why.','Find the how pieces.','Find the why piece.']} ],
+    done:'Ask: is the answer in *one sentence*, or in *two places*? Then bring every piece.' });
+
+  /* ---------- L05.06 Prove It! (case; a Shabbos table debate about camels) ---------- */
+  var CAMEL = ['A camel can walk for days without drinking.', 'Its hump does not hold water.', 'The hump stores fat, which gives the camel energy.',
+    'When a camel finds water, it drinks very fast.', 'It can drink about 30 gallons in ten minutes.', 'Long eyelashes keep flying sand out of its eyes.',
+    'It can close its nose to keep sand out.', 'Wide, flat feet keep it from sinking in sand.'];
+  L('READ.COMP.L05.06', { style:'case', band:'E45', pic:'🐪', today:'Prove a claim with a sentence from the text',
+    why:'Saying something is true? Show the sentence that proves it.',
+    hook:{ kind:'story', pic:'🐪', m:{type:'scene', e:'🕯️🍷🐪', t:'Parshas Chayei Sarah: Eliezer\'s ten camels'},
+      t:'At the Shabbos table, Meir says camels store water in their humps.', q:'Is Meir right?', o:['Yes','No','Not sure'],
+      pay:'Let\'s check the *page*. It can *prove* who is right.' },
+    learn:[
+      { t:'A *claim* says something is true. *Proof* shows it.', m:{type:'scene', e:'🐪🏜️', t:'Camels: built for the desert'},
+        act:{type:'evidence', p:CAMEL, a:2, q:'Claim: the hump gives a camel energy.', look:'the hump and energy',
+          say:'Tap the sentence that proves the claim.', how:['Read the claim.','Find the sentence that shows it is true.']} },
+      { who:{ q:'Claim: camels are built for *sand*. Which sentence proves it?',
+          o:[['Chaim','A camel can walk for days without drinking.'],['Ezra','Wide, flat feet keep it from sinking in sand.']], a:1,
+          why:'Chaim\'s sentence is true. But it is not about *sand*.' } } ],
+    play:[
+      {type:'organizer', shape:'compare', story:CAMEL.join(' '), cols:['Claim','Proof from the page'], rows:['Water','Sand'],
+        cards:['Camels drink fast.','It can drink about 30 gallons in ten minutes.','Camels keep sand out of their eyes.','Long eyelashes keep flying sand out of its eyes.'], extra:['A camel can walk for days without drinking.'],
+        say:'Fill the case file: each claim with its proof.', how:['A claim says what is true.','Proof is the page\'s sentence that shows it.','A true sentence about something else is not proof.'],
+        why:{q:'What makes a sentence proof?', o:['It shows the claim is true','It is the longest sentence','It is the first sentence'], a:'It shows the claim is true'}},
+      {type:'write', q:'Meir says the hump holds water. What does it really store? Prove it.', p:CAMEL,
+        keys:[{w:['fat','energy'], tip:'What does the hump really store? Read about the hump.'}],
+        min:4, max:20, model:'The page says the hump stores fat, which gives the camel energy.',
+        say:'Write what the hump really holds. Use the page.', how:['Find the sentence about the hump.','Tell what it really stores.']},
+      {type:'edit', t:'Meir wrote: A thirsty camel drinks very slowly.', fix:[{at:'slowly', to:'fast', o:['little','never'], why:'The page says it drinks very fast.', hint:'Read what a camel does when it finds water.'}],
+        story:CAMEL.join(' '), say:'Fix Meir\'s claim so the page proves it.', how:['Find the wrong word.','Swap in the word the page uses.'],
+        why:{q:'How do you know it drinks fast?', o:['The page says it drinks very fast','Camels are big','Fast is a short word'], a:'The page says it drinks very fast'}} ],
+    done:'A claim needs *proof*: a sentence that shows it, not just a true one.' });
+
+  /* ---------- L05.07 Quote It or Say It (workshop; cards for the class nature wall) ---------- */
+  var HUM = ['Most hummingbirds are smaller than your hand.', 'Its wings can beat fifty times a second, or more.', 'That is why it makes a humming sound.',
+    'It can fly up, down and even backward.', 'It drinks nectar with a long tongue.', 'Nectar is sweet juice inside flowers.', 'It must eat many times every day.', 'At night, it rests in a deep, cold sleep.'];
+  L('READ.COMP.L05.07', { style:'workshop', band:'E45', pic:'🐦', today:'Quote exact words, or say it in your true words',
+    why:'Writing about what you read? Copy exactly, or say it your way and keep it true.',
+    hook:{ kind:'riddle', pic:'🌺', m:{type:'scene', e:'🌺🐦', t:'Pinchas\'s card for the nature wall'},
+      t:'I hum, but not with my voice. I fly backward.', q:'What am I?',
+      pay:'A *hummingbird*! Its wings make the hum.' },
+    learn:[
+      { t:'A *quote* copies the words exactly, inside quote marks.',
+        act:{type:'dictation', story:'From the page: "It can fly up, down and even backward."', hear:'It can fly up, down and even backward.', w:['It','can','fly','up,','down','and','even','backward.'], extra:['backwards.','quickly'],
+          say:'Build the exact quote, word for word.', how:['Read the page\'s sentence.','Use the exact words. No extra letters.']} },
+      { t:'One small change, and it is *not* a quote.',
+        act:{type:'cloze', story:HUM.join(' '), t:'"Its wings can beat ___ times a second, or more."', o:['fifty','fifteen','forty'], a:'fifty',
+          say:'Fill in the exact word from the text.', how:['Find the sentence about wings.','Copy the word exactly.']} },
+      { t:'*Own words* say it your way. The meaning stays *true*.',
+        m:{type:'scene', e:'📝', t:'"It must eat many times every day." → It needs food again and again all day.'} } ],
+    play:[
+      {type:'sort', story:HUM.join(' '), q:'Pinchas wrote these quotes. Are they exact?', bins:['Copied exactly','Changed a word'],
+        cards:[['"It can fly up, down and even backward."',0],['"It can fly up, down and backwards."',1],['"That is why it makes a humming sound."',0],['"That is how it makes a humming sound."',1],['"It must eat many times every day."',0],['"It must eat many times a day."',1]],
+        say:'Sort each quote: copied exactly, or changed.', how:['Line the quote up with the page.','One changed word means it is not exact.'],
+        why:{q:'Why is "It must eat many times a day" not exact?', o:['The page says every day','It is too short','It has no capital'], a:'The page says every day'}},
+      {type:'organizer', shape:'compare', story:HUM.join(' '), cols:['Exact quote','In my own words'], rows:['Wings','Food'],
+        cards:['"Its wings can beat fifty times a second, or more."','Its wings flap fifty times a second, or even faster.','"It drinks nectar with a long tongue."','It sips flower juice with its long tongue.'], extra:['It drinks water with a short tongue.','"It drinks nectar with a short tongue."'],
+        say:'Fill Pinchas\'s card: a quote and own words for each.', how:['A quote has quote marks and the exact words.','Own words say the same thing a new way.'],
+        why:{q:'How do you know a quote is exact?', o:['Every word matches the text','It has big words','It is short'], a:'Every word matches the text'}},
+      {type:'write', q:'Say it in your own words: "At night, it rests in a deep, cold sleep."', p:'At night, it rests in a deep, cold sleep.', traps:[{w:['rests in a deep','deep cold sleep','cold sleep'], tip:'Those are the page\'s words. Say it your own way.'}],
+        keys:[{w:['night','dark','evening','nighttime','sunset','sundown','sun goes down','sun sets'], tip:'Tell when it happens.'},{w:['sleep','sleeps','rest','rests','asleep','nap','naps'], tip:'Tell what it does.'},{w:['deep','deeply','hard','sound','cold','chilly','heavy'], tip:'Tell what kind of sleep it is.'}],
+        own:true, min:5, max:20, model:'When it gets dark, the bird goes into a very deep sleep.',
+        say:'Write it your way. Keep the meaning true.', how:['Say what happens and when.','Use your own words, not the text\'s.']} ],
+    done:'A *quote* is exact. *Own words* change the words, never the meaning.' });
+
+  /* ---------- L05.08 Inference Ladder (discover; clues in the kitchen) ---------- */
+  var KITCHEN = ['Shimon came home from cheder at four.', 'The kitchen smelled like cinnamon and warm dough.', 'Flour dusted the counter and the floor.',
+    'Two braided loaves sat under a towel.', 'Ima was asleep on the couch, still in her apron.', 'A note on the oven said, "Do not open!"'];
+  L('READ.COMP.L05.08', { style:'discover', band:'E45', pic:'🍞', today:'A clue plus what I know makes an inference',
+    why:'Writers do not tell everything. Clues and what you know fill the gaps.',
+    hook:{ kind:'predict', pic:'🚪', m:{type:'scene', e:'🚪👃', t:'A warm, sweet smell fills the hall.'},
+      t:'Shimon opens the door. Something smells warm and sweet.', q:'What happened in the kitchen?', o:['Someone baked','The oven broke','A guest came'],
+      pay:'*Someone baked!* A clue plus what you know told you.' },
+    learn:[
+      { t:'*Clue* plus what I *know* makes an *inference*.',
+        m:{type:'organizer', shape:'chain', slots:['Clue','What I know','Inference'], cards:['Two braided loaves sat under a towel.','Challah is braided bread.','Ima baked challah today.']} },
+      { t:'A *clue* comes from the story itself.',
+        act:{type:'findall', story:KITCHEN.join(' '), q:'Story sentences and other ideas', grid:KITCHEN.slice(1, 4).concat(['Challah is fun to eat.','Kitchens are often busy.','Bread is made from flour.']),
+          find:KITCHEN.slice(1, 4), findSay:'clue from the story',
+          say:'Tap every clue from the story that shows baking.', how:['A clue is a sentence in the story.','Things you just know are not clues.']} },
+      { who:{ q:'Shimon\'s kitchen: which one is an *inference* with a clue?',
+          o:[['Tuvia','Ima is tired. She fell asleep in her apron.'],['Hillel','Ima went to a wedding last night.']], a:0,
+          why:'No clue holds up Hillel\'s idea. It is a *guess*.' } } ],
+    play:[
+      {type:'organizer', shape:'chain', story:KITCHEN.join(' '), slots:['Clue','What I know','Inference'],
+        cards:['A note on the oven said, "Do not open!"','Ovens stay closed while food bakes.','Something is still baking.'], extra:['Ima likes to write notes.'],
+        say:'Build the ladder: clue, what you know, inference.', how:['Start with the clue from the story.','Add what you know.','Then say what must be true.'],
+        why:{q:'Why is "something is still baking" an inference, not a guess?', o:['A clue and what I know hold it up','The story says it word for word','It is a fun idea'], a:'A clue and what I know hold it up'}},
+      {type:'sort', story:'Reuven ran into class late. His tzitzis were muddy. He held a ball under his arm. He was breathing hard.', bins:['Inference','Wild guess'],
+        cards:[['Reuven got dirty outside.',0],['Reuven is tired from running.',0],['Reuven will be a famous player.',1],['Reuven has a new puppy.',1]],
+        say:'Sort each idea: inference or wild guess.', how:['Look for a clue that holds it up.','No clue? It is a wild guess.'],
+        why:{q:'Why is "Reuven has a new puppy" a wild guess?', o:['No clue holds it up','Puppies are fun','It is too short'], a:'No clue holds it up'}},
+      {type:'write', q:'What was Reuven doing? Write your inference and a clue.', p:['Reuven ran into class late.','His tzitzis were muddy.','He held a ball under his arm.','He was breathing hard.'],
+        keys:[{w:['played','playing','game','recess','soccer','football','catch','sports','run','running','rushed','kick','kicking','outside','basketball','baseball'], tip:'What was Reuven doing before class?'},{w:['muddy','mud','dirty','breathing','breath','ball','ran','late'], tip:'Add a clue from the story.'}],
+        min:6, max:25, model:'Reuven was playing ball outside, because his tzitzis were muddy.',
+        say:'Write what Reuven was doing, with one clue.', how:['Pick a clue from the story.','Add what you know.','Write the inference.']} ],
+    done:'Climb the ladder: a *clue*, what you *know*, then the *inference*.' });
+
+  /* ---------- L05.09 Feelings Detective (story; Yechiel reads at the siyum) ---------- */
+  var SIYUM = ['Yechiel stood up to read the last line.', 'His hands shook, and the page rattled.', 'He swallowed hard and began.',
+    'He read every word without a mistake.', 'The room burst into singing.', 'Yechiel grinned so wide his cheeks hurt.',
+    'His little brother Moshe jumped up and down.', 'In the corner, Rabbi Toledano wiped his eyes.'];
+  L('READ.COMP.L05.09', { style:'story', band:'E45', pic:'📖', today:'Name a feeling from clues, even with no feeling word',
+    why:'Writers show feelings with faces and bodies. You name them.',
+    hook:{ kind:'notice', pic:'✋', m:{type:'scene', e:'✋📄', t:'"His hands shook, and the page rattled."'},
+      t:'Read one line from a story. No feeling word!', q:'How does the boy feel?',
+      pay:'Shaking hands can show *nervous*. The body is a *clue*.' },
+    learn:[
+      { t:'Writers *show* feelings. You *name* them.',
+        m:{type:'organizer', shape:'compare', cols:['Clue in the story','Feeling'], rows:['Before','After'], cards:['His hands shook.','nervous','He grinned wide.','proud']} },
+      { t:'Each body *clue* points to a feeling.',
+        act:{type:'match', pairs:[['Hid his face in his hands','embarrassed'],['His shoulders dropped, and he smiled','relieved'],['Bounced on his toes','excited'],['Clenched his fists','angry']],
+          say:'Match each clue to its feeling.', how:['Picture someone doing it.','What would they feel?']} },
+      { t:'Feelings can *change* in one story.',
+        act:{type:'timeline', story:SIYUM.join(' '), start:'Yechiel stands up', end:'The siyum ends', cards:['Before he reads','While he reads','After he reads'],
+          events:[['nervous',0,'Look: his hands shook before he began.'],['focused',1,'Look: he read every word without a mistake.'],['proud',2,'Look: he grinned so wide his cheeks hurt.']],
+          say:'Put each feeling at its time in the story.', how:['Find the clue for each feeling.','When did that clue happen?']} } ],
+    play:[
+      {type:'write', q:'How does Rabbi Toledano feel? Write the feeling and the clue.', p:SIYUM,
+        traps:[{w:['sad','upset'], tip:'Look again: everyone is singing. Can tears be happy here?'}],
+        keys:[{w:['happy','proud','moved','glad','joy','joyful','touched','thankful','emotional','nachas','naches','grateful','overjoyed','pleased','delighted'], tip:'Name a feeling.'},{w:['wiped','eyes','tears','crying','cried','singing','sang'], tip:'Add the clue from the story.'}],
+        min:5, max:20, model:'Rabbi Toledano feels proud, because he wiped his eyes.',
+        say:'Write the rebbe\'s feeling and your clue.', how:['Find Rabbi Toledano in the story.','What does he do?','Name the feeling it shows.'],
+        why:{q:'Why can tears mean happy here?', o:['Everyone is singing at a happy siyum','Tears always mean sad','He is tired'], a:'Everyone is singing at a happy siyum'}},
+      {type:'evidence', p:SIYUM, a:6, q:'Which person, by name, shows he is excited?', look:'a named person who is excited',
+        say:'Tap the clue that shows who is excited.', how:['Look for a person\'s name.','What does his body do?'],
+        why:{q:'Why does that show excited?', o:['Jumping up and down shows excitement','Little brothers are loud','He is sitting still'], a:'Jumping up and down shows excitement'}},
+      {type:'edit', story:SIYUM.join(' '), t:'At the end, the people in the room felt bored.', fix:[{at:'bored', to:'joyful', o:['sleepy','angry'], why:'They burst into singing.', hint:'What did the room do?'}],
+        say:'Fix the feeling word so the clues prove it.', how:['Find what the room did.','Swap in the feeling it shows.']} ],
+    done:'No feeling word? Read the *body clues* and name the feeling.' });
+
+  /* ---------- "How to do it" boxes for this unit's check questions (show the way, never the answer) ---------- */
+  HOW('READ.COMP.L05.05', {
+    '"What do the bees eat in winter?" Where does the answer live?': 'Look for one sentence that answers it all.\nIf one sentence holds it, it is right there.\nIf you need two places, it is think and search.',
+    '"Why does a beekeeper leave honey?" Where does the answer live?': 'Hunt for the pieces of the answer.\nDo you need one sentence or two?\nTwo places means think and search.',
+    '"How do bees make heat, and what gives them the energy?" Which answer has EVERY piece, and each piece answers the question?': 'The question asks two things.\nCheck each answer: does every piece answer the question?\nA true piece that answers something else does not count.' });
+  HOW('READ.COMP.L05.06', {
+    'Claim: the yellow was in the leaf all summer. Which sentence proves it?': 'Read the claim. What must the sentence show?\nA true sentence is not enough.\nPick the one that shows the claim.',
+    'Claim: weather makes maple reds brighter. Which sentence proves it?': 'The claim is about weather.\nFind a sentence that talks about weather and red.',
+    'Claim: chlorophyll helps the tree get food. Which sentence proves it?': 'What does the claim say chlorophyll does?\nFind the sentence that shows that.' });
+  HOW('READ.COMP.L05.07', {
+    'Which quote is copied exactly from the text?': 'Line the quote up with the text.\nCheck every word, one by one.\nOne changed word means it is not exact.',
+    'Which is own words that stay true to the text?': 'Own words have no quote marks.\nThe meaning must match the text.\nCheck: does it say the same thing?' });
+  HOW('READ.COMP.L05.08', {
+    'Abba\'s boots stood in a puddle, and his cheeks were bright red. What can you infer?': 'Use the clues: wet boots, red cheeks.\nWhat makes boots wet and cheeks red?\nPick what the clues hold up.',
+    'Which one is a CLUE from the text?': 'A clue is in the story itself.\nThings everyone knows are not clues.',
+    'Tzvi says, "They are going to the beach today." Is that an inference?': 'Look for a clue that holds it up.\nNo clue? It is a wild guess.' });
+  HOW('READ.COMP.L05.09', {
+    'Find Eli\'s clues after the judge says "Correct." How does Eli feel?': 'Find what Eli does after "Correct."\nPicture someone doing that.\nName the feeling.',
+    'Who in the story is excited for Eli? Use the clues.': 'Excited people move and cheer.\nFind who does that.',
+    'The boys laughed. Shloimy\'s ears turned red. How does he feel?': 'Red ears are a body clue.\nThe boys are laughing at him.\nWhich feeling fits both clues?' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
