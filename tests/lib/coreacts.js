@@ -305,6 +305,12 @@ module.exports = async function (pg, shots) {
         if (!judge(mm, '3x60=180+20=200').ok) out.bad.push('write math: 3x60=180+20=200 (no spaces) must pass');
         if (!judge(ft, '30 - 18 = 12, 12 / 2 = 6').ok || judge(ft, '6 x 2 = 12 so 12 feet').ok) out.bad.push('write math: the number after the last = decides (6 passes, 12 does not)');
         [{ w: ['2.5'], tip: 'x' }, { w: ['1/2'], tip: 'x' }].forEach(k => { if (!/whole numbers/.test(OBK.err(Object.assign({}, mm, { keys: [k] }), 'E45') || '')) out.bad.push('write math: a decimal or fraction key must be refused by name'); }); } }
+    /* write: the full-sentence note never holds back a real sentence (KIT-WISHLIST line 30) */
+    { const W = OBK.types.write, op = { type: 'write', what: 'sentence', q: 'Write your opinion.', min: 4, max: 14, model: 'Every boy should learn to swim this year.' };
+      const msg = t => { const s = OBK.init(op); s.text = t; const r = W.judge(op, s) || {}; return r.msg || ''; };
+      ['It would bring fathers and sons closer together.', 'Every boy should take swimming lessons this year.', 'Zeidy always takes two big pieces.', 'Swimming keeps every boy safe near water.']
+        .forEach(t => { if (/full sentence/.test(msg(t))) out.bad.push('write: a real sentence was told to be a full sentence: "' + t + '"'); });
+      ['fathers sons closer together trip', 'boys swimming lessons summer pool'].forEach(t => { if (!/full sentence|list of words/.test(msg(t))) out.bad.push('write: a bare word list was not held back: "' + t + '"'); }); }
     /* longdiv: long division round by round (KIT-WISHLIST line 26) */
     { [{ type: 'longdiv' }, { type: 'longdiv', n: 5, d: 7 }, { type: 'longdiv', n: 100, d: 1 }, { type: 'longdiv', n: 100, d: 100 }, { type: 'longdiv', n: 123456, d: 3 }, { type: 'longdiv', n: 74.5, d: 3 }]
        .forEach(d => { if (!OBK.err(d, 'E45')) out.bad.push('longdiv: bad data was not refused (' + JSON.stringify(d) + ')'); });
