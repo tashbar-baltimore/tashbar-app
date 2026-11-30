@@ -2877,6 +2877,7 @@ T.coins={ check:true,
       if (nlFrac(d) && m && +m[2] === st.d && nlP(d.from).n === 0) tip = 'The bottom number, ' + m[2] + ', means each whole has ' + m[2] + ' equal parts. Count ' + m[1] + (m[1] === '1' ? ' part' : ' parts') + ' from 0.';
       else if (nlFrac(d) && m && st.d % +m[2] === 0 && nlP(d.from).n === 0) tip = p + ' is the same as ' + (+m[1] * st.d / +m[2]) + '/' + st.d + '. Count ' + (+m[1] * st.d / +m[2]) + ' parts from 0.';
       else if (nlFrac(d)) tip = 'Each space is ' + nlStepT(d) + '. Count the spaces from ' + S(d.from) + '.';
+      else if (nlDp(d) && p.indexOf('/') >= 0) { var unit = { 1: 'tenths', 2: 'hundredths', 3: 'thousandths' }[nlDp(d)]; tip = 'Change ' + p + ' to ' + unit + ' first. Each space is ' + nlStepT(d) + '.'; }   /* 80/100 on a line of tenths */
       else { var c3 = [1, 2, 3].map(function (q) { return nlFmt(d, q); }).join(', '); tip = 'Each space is ' + nlStepT(d) + '. Count from ' + S(d.from) + ': ' + c3 + ' and on.'; }
       s.sel = i; return { ok: false, msg: 'Look again: ' + nlName(d, i) + ' is too far ' + (far ? 'right' : 'left') + '. ' + tip }; },
     solve: function (d, s) { if (d.cut) s.parts = nlStep(d).d; s.at = nlGoal(d); s.bad = {}; s.phase = 'done'; s.sel = -1; if (d.then) s.res = d.then === 'compare' ? nlCmp(d) : nlRnd(d); }   /* the compare or round still shows its answer */
