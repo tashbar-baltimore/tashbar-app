@@ -28,9 +28,9 @@ Takeover by https://claude.ai/code/session_01L63dibSnxZk2GaHkQW2cSE. Batch 1 (.0
 | .08 | levels | predict (3) | `wpara3-blossom-wide` (crop of `apple-blossom-branch`) | sequence picture, edit (Then, Then, Then) | timeline, write, dictation | - | - |
 | .09 | teachback | story (-) | `core-f-cast-b23` (the club in the garage) | read, chain picture, Who's right | proof, organizer mountain, write | W | O |
 | .10 | story | **puzzle** (-) | `wpara3-classroom-wide` until ORDER -4 arrives | findall, tiles | write, evidence, combine | - | - |
-| .11 | case | riddle (-) | `old-shul-interior-wooden-benches` until ORDER -5 arrives | evidence, Who's right | organizer web, write, sort | - | O |
-| .12 | build | oddone (3) | `seedlings-in-small-pots` until ORDER -6 arrives | organizer chain, dictation, chant | write (start: "... since"), edit, tiles | - | O |
-| .13 | workshop | whatswrong (-) (the unit’s only one) | `wpara3-menorah-wide` (crop of `chanukah-menorah-candles-lit`) | evidence, Who's right (new words) | order, combine, write | W | - |
+| .11 | case | riddle (-) | `old-shul-interior-wooden-benches` until ORDER -5 arrives | reason picture (tiles), evidence, Who's right | organizer web, write, sort | - | O |
+| .12 | build | oddone (3) | `seedlings-in-small-pots` until ORDER -6 arrives | organizer chain (so), sort (since vs for example), chant | write (start: "... since"), edit, tiles | - | O |
+| .13 | workshop | whatswrong (-) (the unit’s only one) | `wpara3-menorah-wide` (crop of `chanukah-menorah-candles-lit`) | two-ways picture (tiles), cloze, Who's right (new words) | order, dictation, write | W | - |
 | .14 | mission | riddle (-) | `honey-jars-and-honeycomb` | label (bees photo), Who's right | dictation, write, organizer compare | - | O |
 | .15 | discover | compare (2) | ORDER -7 (pushka) | combine, sort | write, tiles, edit | - | - |
 | .16 | teachback | predict (-) | ORDER -8 (Shabbos timer) | evidence, cloze | organizer compare, write, order | - | O |
