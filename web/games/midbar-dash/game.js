@@ -75,6 +75,7 @@
     whoosh: function () { if (!this.ctx) return; var c = this.ctx, n = Math.floor(c.sampleRate * 0.18), b = this.wb || (this.wb = c.createBuffer(1, n, c.sampleRate)); if (!this.noiseMade) { var d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); this.noiseMade = 1; }
       var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 900; g.gain.value = 0.12; s.connect(f); f.connect(g); g.connect(this.fx); s.start(); },
     rise: function (k) { var b = 523 * Math.pow(2, Math.min(k, 8) / 12); this.tone(b, 0, 0.15, 0.12, 'triangle'); this.tone(b * 1.5, 0.08, 0.2, 0.1, 'triangle'); },
+    orb: function (k) { var f = 880 * Math.pow(2, (Math.min(k, 9) * 2) / 12); this.tone(f, 0, 0.12, 0.08); this.tone(f * 1.5, 0.04, 0.16, 0.05); },
     sparkle: function () { this.tone(1568, 0, 0.12, 0.08); this.tone(2093, 0.05, 0.16, 0.06); },
     /* noise for sand, dust and drums (made once) */
     nz: function (sec) { var c = this.ctx; this.nb = this.nb || {}; var k = Math.round(sec * 10); if (this.nb[k]) return this.nb[k]; var n = Math.floor(c.sampleRate * sec), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return (this.nb[k] = b); },
@@ -337,13 +338,17 @@
     var keys = list.map(function (p) { return p.pic; }).filter(function (k, i, a) { return a.indexOf(k) === i; }), left = keys.length;
     keys.forEach(function (k) { whenReady(k, function () { if (--left || G.look !== look) return; var J = {}; keys.forEach(function (kk) { J[kk] = joined(kk); });
       G.propT = list.map(function (p) { return { tex: PX.Texture.from(LOOKS.cutProp(J[p.pic], p.box, /-near$/.test(p.pic) ? 0.2 : 0.04)), h: p.h, far: !!p.far, sway: !!p.sway, wt: p.wt || 1 }; }); }); }); }
-  function propAdd(z) { var T = G.propT, tot = 0; T.forEach(function (p) { tot += p.wt; }); var r = Math.random() * tot, pick = T[0]; for (var i = 0; i < T.length; i++) { r -= T[i].wt; if (r <= 0) { pick = T[i]; break; } }
-    G.side = -(G.side || 1); var side = G.side, x = side * (PATHW / 2 + 0.45 + (pick.far ? 3.5 + Math.random() * 3 : Math.random() * 1.8)), sp = new PX.Sprite(pick.tex); sp.anchor.set(0.5, 0.97);
-    G.props.addChildAt(sp, 0); G.pl.push({ sp: sp, x: x, z: z, h: pick.h * (0.85 + Math.random() * 0.3), th: pick.tex.height, flip: Math.random() < 0.5 ? -1 : 1, sway: pick.sway }); }
+  function propAdd(z, back) { var T = back ? G.propT.filter(function (p) { return p.far; }) : G.propT, tot = 0; if (!T.length) return; T.forEach(function (p) { tot += p.wt; }); var r = Math.random() * tot, pick = T[0]; for (var i = 0; i < T.length; i++) { r -= T[i].wt; if (r <= 0) { pick = T[i]; break; } }
+    G.side = -(G.side || 1); var side = G.side, x = side * (PATHW / 2 + 0.45 + (back ? 6 + Math.random() * 5 : pick.far ? 3.5 + Math.random() * 3 : Math.random() * 1.8)), sp = new PX.Sprite(pick.tex); sp.anchor.set(0.5, 0.97);
+    G.props.addChildAt(sp, 0); G.pl.push({ sp: sp, x: x, z: z, h: pick.h * (0.85 + Math.random() * 0.3) * (back ? 1.3 : 1), th: pick.tex.height, flip: Math.random() < 0.5 ? -1 : 1, sway: pick.sway, back: !!back }); }
   function propsTick(dz, t) { if (!G.propT) return; var far = 44, i;
-    if (!G.pl.length) for (var z = 2.5; z < far; z += 1.7) propAdd(z);
+    if (!G.pl.length) { for (var z = 2.5; z < far; z += 1.7) propAdd(z); for (var zb = 6; zb < far; zb += 2.6) propAdd(zb, true); }
     for (i = G.pl.length - 1; i >= 0; i--) { var p = G.pl[i]; p.z -= dz; if (p.z < 0.9) { p.sp.destroy(); G.pl.splice(i, 1); } }
-    var last = G.pl.length ? G.pl[G.pl.length - 1].z : 0; if (last < far - 1.7) propAdd(far + Math.random() * 0.6);
+    var near = G.pl.filter(function (p) { return !p.back; }), back = G.pl.filter(function (p) { return p.back; });
+    var last = near.length ? near[near.length - 1].z : 0; if (last < far - 1.7) propAdd(far + Math.random() * 0.6);
+    var lastB = back.length ? back[back.length - 1].z : 0; if (lastB < far - 2.6) propAdd(far + 1 + Math.random(), true);
+    /* the far props stand behind the near ones */
+    if (G.sortT === undefined || (G.sortT -= 1) <= 0) { G.sortT = 20; G.pl.slice().sort(function (a, b) { return b.z - a.z; }).forEach(function (p, i) { G.props.setChildIndex(p.sp, i); }); }
     G.pl.forEach(function (p) { var s = V.f / p.z, sp = p.sp, k = p.h * s / p.th; sp.position.set(sx(p.x, p.z), sy(p.z)); sp.scale.set(k * p.flip, k); sp.alpha = Math.max(0, Math.min(1, (far + 1 - p.z) / 7, (p.z - 0.9) / 1.4)); sp.visible = sp.alpha > 0.01;
       if (p.sway && !S.reduce) sp.skew.x = Math.sin(t * 1.2 + p.x) * 0.025; }); }
   function sunAt() { var L2 = G.L2, c0 = G.sky.children[0]; if (!L2 || !c0 || !G.R) return null; var u = L2.sun[0] * c0.width, best = null;
@@ -563,7 +568,7 @@
   var ticking = false;
   function startTicker() { ticking = true; if (app) app.ticker.start(); }
   function stopTicker(hide) { ticking = false; if (app) app.ticker.stop(); if (hide && G.root) G.root.visible = false; }
-  function stopRun() { AU.stop(); stopTicker(true); RUN = null; clearGates(); }
+  function stopRun() { AU.stop(); stopTicker(true); RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
   function clearGates() { if (!G.gates) return; G.gates.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); G.tabs.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); G.P.clear(); G.PB.clear(); if (G.cA) { G.cA.c.destroy({ children: true }); G.cA = null; } G.edge.alpha = 0; G.goldG.alpha = 0; }
 
   /* ---- making a gate in the scene ---- */
@@ -598,7 +603,7 @@
 
   /* ---- the frame loop ---- */
   var SPEED = 1;
-  function tick() { if (!RUN || !ticking) return; var dt = Math.min(0.05, app.ticker.deltaMS / 1000) * SPEED; RUN.t += dt; var R = RUN, reduce = S.reduce;
+  function tick() { if (!RUN || !ticking) return; var dt = Math.min(0.05, app.ticker.deltaMS / 1000) * SPEED; if (RUN && RUN.slowmo > 0) { RUN.slowmo -= dt; dt *= 0.32; } RUN.t += dt; var R = RUN, reduce = S.reduce;
     /* speed: run, walk in Focus Mode, a little faster in the Gold Rush, slower for 2 s after a miss, stopped while waiting */
     var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold ? 8.2 : 6; if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
     var g0 = R.gates[0]; if (R.focus && g0 && !g0.crossed && g0.rows[g0.row].z <= 8.5 && !R.go) { vT = 0; if (!R.waiting) { R.waiting = true; waitUi(true); } }
@@ -615,15 +620,17 @@
       if (g.G.magnet && row.z < V.zR + 3.2) { var rt = row.tabs.filter(function (t) { return t.c.right; })[0]; if (rt && R.target !== rt.lane) { g.helped = true; R.lx0 = R.x; R.target = rt.lane; R.lt = 0; } }
       if (row.z <= V.zR) cross(g); });
     for (var i = R.gates.length - 1; i >= 0; i--) { var gg = R.gates[i], zl = gg.rows[gg.rows.length - 1].z; if (gg.crossed && zl < 0.9) { if (gg.mask) gg.mask.destroy(); gg.frame.destroy({ children: true }); gg.rows.forEach(function (r) { r.tabs.forEach(function (t) { t.destroy({ children: true }); }); }); R.gates.splice(i, 1); } }
-    /* light orbs between gates: jump to catch them (a bonus; missing one costs nothing) */
+    /* light orbs between gates: a curve of light that weaves across all three lanes; he catches them by running through them (a bonus; missing one costs nothing) */
     if (!R.focus && !R.place && (!R.gates.length || R.gates.every(function (g) { return g.crossed; })) && !R.orbs.length && R.n > 0 && Math.random() < dt * 0.6) orb();
-    R.orbs.forEach(function (o) { o.z -= dz; }); for (var j = R.orbs.length - 1; j >= 0; j--) { var ob = R.orbs[j]; if (!ob.got && ob.z <= V.zR + 0.3 && ob.z > V.zR - 0.5 && Math.abs(ob.x - R.x) < 0.6 && R.jy > 0.4) { ob.got = 1; R.pts++; hud(); AU.sparkle(); goldBurst(ob.sp.x, ob.sp.y, Math.max(0.5, ob.sp.scale.x * 0.9), false); ob.sp.visible = false; }
+    R.orbs.forEach(function (o) { o.z -= dz; }); for (var j = R.orbs.length - 1; j >= 0; j--) { var ob = R.orbs[j]; if (!ob.got && ob.z <= V.zR + 0.3 && ob.z > V.zR - 0.5 && Math.abs(ob.x - R.x) < 0.6) { ob.got = 1; R.pts++; hud(); AU.orb(R.orbRun = (R.orbRun || 0) + 1); goldBurst(ob.sp.x, ob.sp.y, Math.max(0.5, ob.sp.scale.x * 0.9), false); ob.sp.visible = false; }
       if (ob.z < 1) { ob.sp.destroy({ children: true }); R.orbs.splice(j, 1); } }
     var hc = document.getElementById('howto'); if (hc && R.gates[0] && !R.gates[0].crossed && R.gates[0].rows[0].z < 10 && hc.style.opacity !== '0') hc.style.opacity = '0';
     draw(dt, reduce);
     if (R.cheerT > 0) { R.cheerT -= dt; if (R.cheerT <= 0) endRun(); } }
-  function orb() { [-1, 0, 1].forEach(function (lane) { var c = new PX.Container(), hl = new PX.Sprite(TX.glow), o = new PX.Sprite(G.FXA ? G.FXA.orb : G.tx.orb); if (G.FXA) { o.blendMode = PX.BLEND_MODES.ADD; o.scale.set(96 / 240); }
-    hl.anchor.set(0.5); o.anchor.set(0.5); hl.blendMode = PX.BLEND_MODES.ADD; hl.scale.set(0.75); c.addChild(hl, o); c.o = o; c.hl = hl; G.tabs.addChild(c); RUN.orbs.push({ z: 14, x: lane * V.lane, sp: c }); }); }
+  function orb() { var ph = Math.random() * Math.PI * 2, dir = Math.random() < 0.5 ? -1 : 1; RUN.orbRun = 0;
+    for (var k = 0; k < 9; k++) { var c = new PX.Container(), hl = new PX.Sprite(TX.glow), o = new PX.Sprite(G.FXA ? G.FXA.orb : G.tx.orb); if (G.FXA) { o.blendMode = PX.BLEND_MODES.ADD; o.scale.set(96 / 240); }
+      hl.anchor.set(0.5); o.anchor.set(0.5); hl.blendMode = PX.BLEND_MODES.ADD; hl.scale.set(0.75); c.addChild(hl, o); c.o = o; c.hl = hl; G.tabs.addChild(c);
+      RUN.orbs.push({ z: 11 + k * 1.6, x: dir * Math.sin(ph + k * 0.55) * V.lane * 1.05, sp: c }); } }
   function draw(dt, reduce) { var R = RUN, w = V.w, h = V.h, t = R.t, dz = R.dz || 0;
     /* parallax: far layers move a little as he changes lanes */
     G.far.tilePosition.x = -V.camX * 18; G.mid.tilePosition.x = -V.camX * 40; G.near.tilePosition.x = -V.camX * 160 - (reduce ? 0 : R.z * 4);
@@ -670,9 +677,12 @@
     /* gates and their choices (kept readable: never smaller than a set size, spread apart when far) */
     R.gates.forEach(function (g) { placeGate(g, dt); });
     R.orbs.forEach(function (o) { var s = V.f / o.z, k = Math.max(18, 0.6 * s) / 96, c = o.sp; c.visible = !o.got && o.z > 1; c.position.set(sx(o.x, o.z), sy(o.z) - 1.15 * s - (reduce ? 0 : Math.sin(t * 4 + o.x) * 0.08 * s)); c.scale.set(k);
-      c.o.scale.x = (G.FXA ? 0.4 : 1) * (reduce ? 1 : 0.72 + 0.28 * Math.cos(t * 5)); c.hl.alpha = 0.6 + 0.3 * Math.sin(t * 6); c.alpha = Math.min(1, (16 - o.z) / 3); });
+      c.o.scale.x = (G.FXA ? 0.4 : 1) * (reduce ? 1 : 0.72 + 0.28 * Math.cos(t * 5)); c.hl.alpha = 0.6 + 0.3 * Math.sin(t * 6); c.alpha = Math.max(0, Math.min(1, (27 - o.z) / 4)); });
     G.P.update(dt); G.PB.update(dt); celeTick(dt);
-    if (R.shake > 0 && !reduce) { R.shake -= dt; G.root.position.set((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 4); } else G.root.position.set(0, 0); }
+    /* the camera rushes forward through an open gate and settles back (never with Reduce motion) */
+    R.rush = Math.max(0, (R.rush || 0) - dt * 2.4); var zk = reduce ? 0 : Math.sin(Math.min(1, R.rush) * Math.PI) * 0.05, px = w / 2, py = h * 0.62;
+    var shx = 0, shy = 0; if (R.shake > 0 && !reduce) { R.shake -= dt; shx = (Math.random() - 0.5) * 6; shy = (Math.random() - 0.5) * 4; }
+    G.root.pivot.set(px, py); G.root.position.set(px + shx, py + shy); G.root.scale.set(1 + zk); }
   function hex(c) { return parseInt(String(c).replace('#', ''), 16); }
   function placeGate(g, dt) { var minW = Math.max(84, Math.min(170, V.w * (g.rows[0].tabs.length === 2 ? 0.26 : 0.2))), w = V.w;
     var zF = g.rows[0].z, s = V.f / Math.max(0.6, zF), alpha = Math.max(0, Math.min(1, (30 - zF) / 5));
@@ -714,7 +724,7 @@
     if (g.G.kind === 'build' && ok) hear(D.items[g.G.item].clip);
     if (res && res.ev && !R.place) ev(g.G, res.ev);
     else if (R.place && !helped) ev(g.G, { id: g.G.item, ok: ok, first: ok });
-    R.n++; if (ok) { R.pts++; R.combo++; R.kick = 1; AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
+    R.n++; if (ok) { R.pts++; R.combo++; R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
     else { R.combo = 0; if (g.G.kind !== 'build') { AU.crumble(); if (pick) crumble(pick); } R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
     if (!R.place && ok && R.learned.indexOf(g.G.item) < 0 && g.G.isNew) R.learned.push(g.G.item);
     if (g.G.kind === 'look' && !ok) { var pk = pick && pick.c.id; if (pk && LE.looksOf(g.G.item).indexOf(pk) >= 0 && !(R.pairs || []).some(function (q) { return q[0] === g.G.item && q[1] === pk; })) R.pairs = (R.pairs || []).concat([[g.G.item, pk]]); }
