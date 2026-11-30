@@ -167,7 +167,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- .08 Tens times (immersive, the yeshiva supply room) ---------- */
   L('MATH.OPS.L04.08', { style: 'immersive', band: 'B23', pic: '✏️', today: 'Times tens: small fact, then the tens',
     hook: { kind: 'compare', pic: '✏️', m: { type: 'photo', id: 'core-math-ops0408-today', file: 'core-math-ops0408-today.webp', w: 1100, h: 620, alt: 'Boys stack boxes of pencils onto a cart in a school supply room', cap: 'The supply room' },
-      t: 'Rabbi Sasson has boxes of pencils.', q: 'Which is more: 3 × 40 or 4 × 30?', o: ['3 × 40', '4 × 30', 'The same'], pay: '*The same*! Both are 12 tens: 120.' },
+      t: 'Rabbi Sasson has boxes of pencils. *3 × 40* or *4 × 30*?', q: 'Which is more?', o: ['3 × 40', '4 × 30', 'The same'], pay: '*The same*! Both are 12 tens: 120.' },
     learn: [
       { t: '6 × 30 is 6 groups of *3 tens*.',
         act: { type: 'scene3d', model: 'blocks', n: 180, start: { h: 0, t: 0, o: 0 }, say: 'Put down 6 groups of 3 tens.', how: ['Each group is 3 rods.', 'Ten rods snap into one hundred.'] } },
@@ -179,7 +179,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         q: 'Room 1: 2 boxes of 30. Room 2: 4 boxes of 20. Room 3: 5 boxes of 10.',
         say: 'Make the graph. Each pencil stands for 10.', how: ['Like 3 × 20: 3 × 2 = 6 tens.', 'One picture for each ten.'] },
       { type: 'coins', total: 200, coins: ['D', 'q', 'd'], fewest: true, q: 'Gavriel buys 4 erasers. Each costs 50¢.',
-        say: 'Pay for 4 × 50¢. Use as few as you can.', how: ['4 × 5 dimes is 20 dimes.', '10 dimes make 1 dollar.'] },
+        say: 'Make 4 × 50¢. Use as few as you can.', how: ['4 × 5 dimes is 20 dimes.', '10 dimes make 1 dollar.'] },
       { type: 'edit', mis: true, t: 'Rabbi Sasson ordered 6 boxes of 50 pencils. That is 3000 pencils.',
         fix: [{ at: '3000', to: '300', o: ['30', '350'], why: '6 × 5 = 30. So 30 tens.', hint: '6 × 5 already ends in 0.' }],
         say: 'Find the mistake on the slip. Fix it.', how: ['Do the small fact first.', 'Then count the tens.'] }],
