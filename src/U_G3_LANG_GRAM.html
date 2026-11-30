@@ -25,7 +25,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: 'Fast tells *how* they ran: an adverb.' } } ],
     play: [
       { type: 'write', q: 'Saba hammers the nail. Tell how he does it.', what: 'sentence', start: 'Saba hammers the nail',
-        model: 'Saba hammers the nail carefully.', keys: [{ w: ['carefully', 'hard', 'fast', 'slowly', 'quickly', 'loudly', 'gently', 'softly', 'well', 'quietly', 'firmly', 'neatly', 'strongly', 'nicely', 'safely', 'straight', 'steadily', 'perfectly', 'evenly', 'lightly'], tip: 'Add a word that tells how he hammers.' }], traps: [{ w: ['careful', 'gentle', 'quick', 'slow', 'loud', 'soft', 'quiet', 'neat'], tip: 'That word tells which kind. Add -ly to tell how.' }],
+        model: 'Saba hammers the nail carefully.', keys: [{ w: ['carefully', 'hard', 'fast', 'slowly', 'quickly', 'loudly', 'gently', 'softly', 'well', 'quietly', 'firmly', 'neatly', 'strongly', 'nicely', 'safely', 'straight', 'steadily', 'perfectly', 'evenly', 'lightly', 'happily', 'tightly', 'proudly', 'skillfully', 'beautifully', 'smoothly', 'correctly', 'straight', 'calmly', 'patiently', 'right'], tip: 'Add a word that tells how he hammers.' }], traps: [{ w: ['careful', 'gentle', 'quick', 'slow', 'loud', 'soft', 'quiet', 'neat'], tip: 'That word tells which kind. Add -ly to tell how.' }],
         min: 1, max: 6, say: 'Write how Saba hammers. Finish the sentence.', how: 'Ask: how does he hammer? Add one word that tells *how*.' },
       { type: 'dictation', hear: 'The tall boy lifted the heavy board slowly.', w: ['The', 'tall', 'boy', 'lifted', 'the', 'heavy', 'board', 'slowly.'], extra: ['slow.', 'heavily'],
         say: 'Tap Hear it. Build what Saba said, word by word.', how: 'Build it one word at a time. Which word tells *how* he lifted?' },
@@ -49,12 +49,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'An idea noun is *abstract*. Add -ness to *kind* to make one.', act: { type: 'parts', parts: ['kind', 'ness'], roles: ['part', 'part'], extra: ['ly', 'er'], pic: '💛', mean: 'being kind',
         say: 'Build the idea word from kind.', how: 'Start with kind. Which ending names the *idea*?' } } ],
     play: [
-      { type: 'organizer', shape: 'compare', title: 'Describing word or idea noun?', cols: ['describes', 'abstract noun'], rows: ['kind', 'honest', 'happy'], cards: ['a kind boy', 'his kindness', 'an honest boy', 'his honesty', 'a happy face', 'his happiness'], extra: ['kindly'],
+      { type: 'organizer', shape: 'compare', title: 'Describing word or idea noun?', cols: ['describes', 'abstract noun'], rows: ['kind', 'honest', 'happy'], cards: ['a kind boy', 'his kindness', 'an honest boy', 'his honesty', 'a happy face', 'his happiness'], extra: ['joyful'],
         say: 'Put each one in its box.', how: 'Does it describe a person or thing? Or does it *name* the idea?' },
-      { type: 'write', q: 'Think of a time you were a good friend.', what: 'sentence',
-        model: 'I showed kindness when I helped my brother carry bags.', keys: [{ w: ['kindness', 'courage', 'honesty', 'bravery', 'happiness'], tip: 'Use the idea noun: kindness, courage or honesty.', neg: false }],
+      { type: 'write', q: 'Think of a time you showed a good middah.', what: 'sentence',
+        model: 'I showed kindness when I helped my brother carry bags.', keys: [{ w: ['kindness', 'courage', 'honesty', 'bravery', 'happiness', 'friendship', 'patience', 'respect', 'thankfulness', 'gratitude'], tip: 'Use the idea noun: kindness, courage or honesty.', neg: false }],
         min: 5, max: 16, say: 'Write about a time you showed kindness, courage or honesty.', how: 'Start with *I showed*. Then tell what you did.' },
-      { type: 'cloze', t: 'Moshe\'s ___ helped the new boy feel at home.', o: ['kindness', 'kind', 'kindly'], a: 'kindness',
+      { type: 'cloze', t: 'Moshe\'s ___ made his rebbe trust him.', o: ['honesty', 'honest', 'honestly'], a: 'honesty',
         say: 'Pick the word that names the idea.', how: 'After *Moshe\'s* comes a noun. Which one names an idea?' } ],
     done: 'You found *abstract* nouns: ideas like kindness and courage!'
   });
@@ -75,12 +75,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Tap every verb that already happened.', how: 'Look at the end of each verb. Past often ends in *-ed*.' } } ],
     play: [
       { type: 'timeline', start: 'Last month', end: 'Next month', cards: ['Past', 'Now', 'Future'],
-        events: [['We started the last perek.', 0], ['We learned many mishnayos.', 0], ['Today we review the last one.', 1], ['We will make a siyum.', 2], ['Abba will come to the seudah.', 2]],
+        events: [['We started the last perek.', 0], ['We learned many mishnayos.', 0], ['Today we review the hard parts.', 1], ['We will make a siyum.', 2], ['Abba will come to the seudah.', 2]],
         say: 'Put each sentence on its time.', how: 'Look at the verb. Did it happen, is it now, or will it be?' },
       { type: 'dictation', hear: 'Tomorrow the class will finish the last mishnah.', w: ['Tomorrow', 'the', 'class', 'will', 'finish', 'the', 'last', 'mishnah.'], extra: ['finished', 'finishes'],
         say: 'Tap Hear it. Put Rebbe\'s words in order.', how: 'Tomorrow is later. Find the word that shows *future*.' },
-      { type: 'match', pairs: [['Yesterday, we', 'cleaned the shul.'], ['Every Shabbos, we', 'clean the shul.'], ['Tomorrow, we', 'will clean the shul.']],
-        say: 'Match each time to the right verb.', how: 'Yesterday is past. Every Shabbos is present. Tomorrow is *future*.' } ],
+      { type: 'match', pairs: [['Yesterday, we', 'cleaned the shul.'], ['Every Friday, we', 'clean the shul.'], ['Tomorrow, we', 'will clean the shul.']],
+        say: 'Match each time to the right verb.', how: 'Yesterday is past. Every Friday is present. Tomorrow is *future*.' } ],
     done: 'You told *past*, present and *future*. Verbs show when!'
   });
 
@@ -95,17 +95,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Most verbs add *-ed*. Some *change*.', m: { type: 'tiles', w: ['sing', '→', 'sang'], hi: [2] },
         act: { type: 'sort', bins: ['adds -ed', 'changes'], cards: [['jump', 0], ['sing', 1], ['play', 0], ['write', 1], ['help', 0], ['bring', 1]],
           say: 'Sort each verb by how its past looks.', how: 'Say: Yesterday I... Does it end in *-ed*, or change?' } },
-      { t: 'Sing the *families* that change!', m: { type: 'chant', lines: ['Sing, sang! Swim, swam! Ride, rode! Write, wrote!', 'Bring, brought! Think, thought! Buy, bought!'] } } ],
+      { t: 'Sing the *verbs* that change!', m: { type: 'chant', lines: ['Sing, sang! Swim, swam! Ride, rode! Write, wrote!', 'Bring, brought! Think, thought! Buy, bought!'] } } ],
     play: [
       { type: 'edit', t: 'Last Purim, I buyed a mask. We ate a big seudah. Then Abba thinked of a joke.',
         fix: [{ at: 'buyed', to: 'bought', o: ['buys', 'boughted'], why: 'Buy changes: bought.' }, { at: 'thinked', to: 'thought', o: ['thank', 'thunk'], why: 'Think changes: thought.' }],
         say: 'Fix Shimon\'s Purim diary. Tap each wrong verb.', how: 'Say each verb with *Yesterday I...* Does it sound right?' },
-      { type: 'organizer', shape: 'chain', title: 'Shimon\'s Purim', cards: ['Abba bought me a mask.', 'I wore it to shul.', 'Everyone laughed.'], extra: ['I weared it to shul.'],
+      { type: 'organizer', shape: 'chain', title: 'Shimon\'s Purim', cards: ['I bought a mask.', 'I wore it to shul.', 'Everyone laughed.'], slots: ['First', 'Next', 'Then'], extra: ['I weared it to shul.'],
         say: 'Build the chain of Shimon\'s Purim. Skip the wrong verb.', how: 'Read each card. Is the verb the right past form?' },
-      { type: 'write', q: 'Write what you did last Purim.', what: 'sentence', start: 'Last Purim, I',
-        model: 'Last Purim, I brought shalach manos to my rebbe.', keys: [{ w: ['sang', 'brought', 'thought', 'bought', 'gave', 'ate', 'wore', 'made', 'drank', 'wrote', 'went', 'saw', 'got', 'heard', 'rode', 'took', 'had', 'sent', 'came', 'did', 'ran', 'told', 'won', 'found', 'sat', 'drove', 'fed', 'left', 'met', 'paid', 'stood', 'swam', 'threw', 'woke', 'spent', 'read', 'was', 'were', 'felt', 'said', 'kept', 'taught', 'dressed'], tip: 'Use a past verb that changes, like brought or sang.' }],
-        traps: [{ w: ['gived', 'maked', 'rided', 'writed', 'readed', 'bringed', 'thinked', 'buyed', 'eated', 'weared', 'goed', 'drinked', 'singed', 'brang', 'sended', 'runned', 'taked', 'telled', 'finded'], tip: 'Use the past form that changes, like brought or wore.' }],
-        min: 3, max: 14, say: 'Finish the sentence. Use a past verb that changes.', how: 'Pick a verb that *changes*: sang, brought, wore, ate.' } ],
+      { type: 'dictation', hear: 'On Purim, Moshe wore a crown and ate hamantaschen.', w: ['On', 'Purim,', 'Moshe', 'wore', 'a', 'crown', 'and', 'ate', 'hamantaschen.'], extra: ['weared', 'eated'],
+        say: 'Tap Hear it. Build Moshe\'s Purim sentence.', how: 'Two verbs *change* in the past. Pick the right ones.' } ],
     done: 'You used past verbs that *change*: sang, brought, thought!'
   });
 
