@@ -164,3 +164,20 @@ Pending: one fresh reviewer (D1 step 3), with the step 5 brief, the read-aloud c
 ## Not decided here
 - Decided (coordinator, 4.3): the four unfair check questions (.02 check 2; .03 check 1, check 2, re 2) are fixed in `src/CoreDataG5.html` in the same pull request as the lessons; their HOW boxes go in the unit file with the fixed texts as keys.
 - Open: the label's spot positions wait for the ordered street picture (or are set on the interim picture at build time).
+
+## Plan review (fresh reviewer, the only round, A9) and what was built
+Verdict NOT READY, no wrong answer key. Every REQUIRED and SUGGESTED point is fixed in the built lessons (`src/U_G4_LANG_MECH.html` is the truth; the tables above are the first draft):
+1. .03 learn 3 `label` could not work (the kit refuses capital-only decoys; the street picture is not in TL_PICS) → learn 3 is a `sort` (exact name / plain word: mr. bloom, our teacher, dr. stern, the doctor, chicago, a town; all in small letters, so he sorts by meaning). Real making in .03 is now `write` and `dictation` (both on the gate's list); `edit` stays as Try 1. Try order .03: edit, write, dictation (never ends with write). The street picture order (QUEUE line 4) is no longer needed by a screen; the art desk may cancel it.
+2. .03 write: the question no longer says "small" ("Lost On The Ridge Trail. Tell him what to fix, and why."); key 1 small / lowercase / little, key 2 short / middle / list.
+3. HOW .02 re 2 no longer prints the comma ("first who talks, then his words").
+4. Old `h` lines rewritten in `src/CoreDataG5.html` (.02 re 1-3, .03 re 3) so none gives the answer.
+5. Mr./Dr. before a name and plain person words (our teacher, the doctor) are taught in .03 learn 3.
+6. "Short words" is now the list itself on learn 2 (a, an, the, and, of, to, in, on, at, for; only in the middle); learn 1 shows the title The Map in Zeidy's Attic as lit tiles (capitals lit, "in" plain).
+7. Every sentence 10 words or fewer and every panel 30 words or fewer (the gate passes `short` and `wordy`).
+8. .02 chart: the tag-first column is shown (show 0 and 2); he places only the two tag-after lines among two decoys. Two rows (Meir, Abba) so the chart fits a Chromebook screen.
+9. Every photo has w and h. The .02 opening uses the challah photo under its own id with a wide frame, so the question shows on a Chromebook without scrolling.
+Suggested, done: .02 check 2 text "Shmuel says: We are late. The tag comes after. Where does the comma go?"; .03 check 1 HOW points at the list, not the word; "a word like Mr."; no picture shows a named cast that does not match (the .02 opening is the challah, no people; .03 uses the library photo and the real covers of The Missing Esrog and Lost on the Ridge Trail for the books named); the Checkmate title is gone; the "Meir likes commas" reason is clearly wrong; no "Remember" in hints; .02 learn 1 (speaker tag) and learn 2 (tag first, comma) are two cards; the throwaway all-caps choices are replaced (Shule, Rabbi, with a stray comma, Rolland ...).
+
+Check-question fixes made in `src/CoreDataG5.html` (same pull request): .02 check 2 text; .03 check 1 (all small letters), check 2 and re 2 (choices in small letters); the four old `h` lines. HOW boxes for all 12 in the unit file.
+
+Built and checked: quality gate passes (both lessons meet every rule). Played as a made-up boy at 1366x768 and 390x844: both reach mastered, 0 page errors. Pictures: docs/screens/G4-LANG.MECH/.

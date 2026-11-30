@@ -1,0 +1,124 @@
+<script>
+/* U_G4_LANG_MECH.html: Grade 4 speaker tags and capital rules, LANG.MECH.L05 (Round 2). Built by claude.ai/code/session_01TScHB4vrjjV8VuRNN2QCor
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Plan: docs/lesson-redesign/plans/G4-LANG.MECH.md. L() replaces the Core Growth versions of these lessons (src/CoreDataG5.html).
+   HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* ---------- LANG.MECH.L05.02 "Quote," He Said: levels (tag first, tag after, tag after with a question) ---------- */
+  L('LANG.MECH.L05.02', {
+    style: 'levels',
+    band: 'E45',
+    pic: '💬',
+    today: 'Commas and quotation marks with a speaker tag',
+    hook: {
+      kind: 'notice', pic: '💬',
+      m: { type: 'photo', id: 'lang-mech-l0502-hook', file: 'challah-on-shabbos-tray.webp', w: 1000, h: 430, alt: 'A big braided challah on a silver challah tray, on a dining table', cap: 'Shabbos lunch: Saba runs a riddle game.' },
+      t: 'Ezra wrote: Saba asked who knows Meir said I do.',
+      q: 'No commas or quotation marks! Who said what?',
+      pay: '*Quotation marks* hug the exact words someone says. Now you can tell!'
+    },
+    learn: [
+      { t: 'A *speaker tag* tells who is talking: Saba said.', m: { type: 'tiles', w: ['Saba said', '"Let\'s start the riddles."'], hi: [0] } },
+      { t: 'Tag first? Put a *comma* right after the tag.', m: { type: 'tiles', w: ['Saba said,', '"Let\'s start the riddles."'], hi: [0] } },
+      { t: 'Tag after? End his words with a comma *inside* the marks.',
+        act: { type: 'cloze', t: '"I know it___" Meir said.', o: [',', '.', '?'], a: ',', say: 'Put the right mark in the gap.', how: ['The tag comes after his words.', 'Which mark lets the sentence keep going?'] } },
+      { who: { q: 'Meir makes a guess. How should Ezra write it?', o: [['Nissim', '"Is it Moshe?," Meir asked.'], ['Shloimy', '"Is it Moshe?" Meir asked.']], a: 1, why: 'The *question mark* does the job. No comma.' } }
+    ],
+    play: [
+      { type: 'dictation', story: 'After the riddles, Abba has one more. Ezra writes down Abba\'s question.',
+        hear: 'Abba asked, "Who has the next riddle?"', w: ['Abba', 'asked,', '"Who', 'has', 'the', 'next', 'riddle?"'], extra: ['asked', 'riddle?",'],
+        say: 'Build what Abba asked, with the tag first.',
+        how: ['Start with who is talking: the speaker tag.', 'A tag that comes first needs a mark after it.', 'His words go inside the quotation marks.'],
+        why: { q: 'Why is there a comma after asked?', o: ['The tag comes before his words.', 'Abba is asking a question.', 'The sentence is over.', 'It starts a list.'], a: 'The tag comes before his words.' } },
+      { type: 'organizer', shape: 'compare', story: 'Ezra makes a chart for the class book. The tag-first lines are done. Now he flips each one: the tag goes last.',
+        cols: ['Tag first', 'Tag after'], rows: ['👦 Meir', '👨 Abba'],
+        cards: ['Meir said, "I need a hint."', '"I need a hint," Meir said.', 'Abba asked, "Who is ready?"', '"Who is ready?" Abba asked.'],
+        show: [0, 2], extra: ['"I need a hint", Meir said.', '"Who is ready?," Abba asked.'],
+        say: 'Put each flipped line next to its tag-first line.',
+        how: ['Find the same words in each row.', 'Tag after? Look where the comma sits.', 'A question mark needs no comma.'],
+        why: { q: 'Why is the comma inside after "hint"?', o: ['Commas go inside the closing marks.', 'Meir likes commas.', 'It ends the whole sentence.', 'Meir is asking.'], a: 'Commas go inside the closing marks.' } },
+      { type: 'edit', story: 'Ezra reads his page back. He finds four mistakes in the marks.',
+        t: 'Saba asked "Who built the teivah?" "Is it Noach?," Meir asked. "Yes it is", Saba said.',
+        fix: [
+          { at: 'asked', n: 0, to: 'asked,', o: ['asked.', 'asked?'], why: 'A tag that comes first gets a comma.', hint: 'Look at the end of the tag.' },
+          { at: 'Noach?,"', to: 'Noach?"', o: ['Noach,"', 'Noach"?'], why: 'A question mark is enough. No comma after it.', hint: 'Look at the marks after his question.' },
+          { at: '"Yes', to: '"Yes,', o: ['"Yes.'], why: 'Yes opens his words. A comma follows it.', hint: 'An opening word needs a pause after it.' },
+          { at: 'is",', to: 'is,"', o: ['is".', 'is"'], why: 'Commas go inside the closing marks.', hint: 'Where do commas sit: inside or outside?' }],
+        say: 'Fix the four mistakes on Ezra\'s page.',
+        how: ['Read each line out loud.', 'Check each tag and each comma.', 'Look at every mark next to a quotation mark.'] }
+    ],
+    done: 'Tag first: comma after the tag. Tag after: comma *inside* the marks.'
+  });
+
+  /* ---------- LANG.MECH.L05.03 Capital Rules Review: teachback (first word? exact name? short word in a title?) ---------- */
+  L('LANG.MECH.L05.03', {
+    style: 'teachback',
+    band: 'E45',
+    pic: '🔠',
+    today: 'Capitals for titles, names and places',
+    hook: {
+      kind: 'whatswrong', pic: '📚',
+      m: { type: 'photo', id: 'core-t-cover-e45', file: 'core-t-cover-e45.webp', w: 1100, h: 825, alt: 'A boy on a library ladder reaches for a book', cap: 'The shul library' },
+      t: 'Avraham Chaim wrote the labels for the shul library. One label says: the missing esrog.',
+      q: 'How many of its words need a capital?',
+      o: ['1', '2', '3'],
+      pay: 'All *three*! The first word of a title always gets one.'
+    },
+    learn: [
+      { t: 'A *title* starts with a capital. Most of its words get one too.', m: { type: 'tiles', w: ['The', 'Map', 'in', 'Zeidy\'s', 'Attic'], hi: [0, 1, 3, 4] } },
+      { t: 'These *short words* stay small: a, an, the, and. Also of, to, in, on, at, for. Only in the middle!',
+        act: { type: 'findall', story: 'Avraham Chaim\'s next label: shabbos at the lighthouse', grid: ['shabbos', 'at', 'the', 'lighthouse'], find: ['shabbos', 'lighthouse'], findSay: 'word that needs a capital',
+          say: 'Tap each word that needs a capital.', how: ['Is it the first word? It gets a capital.', 'Is it on the short-word list, in the middle? It stays small.'] } },
+      { t: 'An *exact name* names just one: Dr. Stern, Chicago. A *plain word* names any one: a doctor, a city. City and town are *plain place words*.',
+        act: { type: 'sort', bins: ['Exact name: capital', 'Plain word: small'], cards: [['mr. bloom', 0], ['our teacher', 1], ['dr. stern', 0], ['the doctor', 1], ['chicago', 0], ['a town', 1]],
+          say: 'Sort each one: exact name or plain word.', how: ['Does it name just one person or place?', 'Mr. or Dr. before a name is part of the name.'] } }
+    ],
+    play: [
+      { type: 'edit', story: 'Binyamin wrote a note for the shul newsletter. Five capitals are wrong.',
+        t: 'After Shul, rabbi toledano took us to lake roland. Then he said, "Bring the pretzels."',
+        fix: [
+          { at: 'Shul', to: 'shul', o: ['Shule'], why: 'Shul is a plain word. It stays small.', hint: 'Is it a plain word or an exact name?' },
+          { at: 'rabbi', to: 'Rabbi', o: ['Rabbi,'], why: 'Rabbi before a name is part of the name.', hint: 'What comes right after it?' },
+          { at: 'toledano', to: 'Toledano', o: ['Toledano,'], why: 'Toledano is his family name.', hint: 'Whose name is it?' },
+          { at: 'lake', to: 'Lake', o: ['Lake,'], why: 'Lake Roland is one exact place.', hint: 'Does it name one exact place?' },
+          { at: 'roland', to: 'Roland', o: ['Rolland'], why: 'Roland is part of the place name.', hint: 'Check the spelling, and the capital.' }],
+        say: 'Fix the five capital mistakes in Binyamin\'s note.',
+        how: ['Read it out loud.', 'Ask each word: first word, exact name or plain word?'],
+        why: { q: 'Why does Rabbi get a capital here?', o: ['It comes right before his name.', 'It is a long word.', 'Every rabbi gets a capital.', 'It ends the sentence.'], a: 'It comes right before his name.' } },
+      { type: 'write', m: { type: 'photo', id: 'core-c45-b2-cover', file: 'core-c45-b2-cover.webp', w: 825, h: 1100, alt: 'A book cover: two boys on a mountain rock at dawn', cap: 'The new book for the shelf' }, q: 'Avraham Chaim wrote this label: Lost On The Ridge Trail. Tell him what to fix, and why.',
+        keys: [{ w: ['small', 'lowercase', 'little'], tip: 'Tell him how On and The should look.' }, { w: ['short', 'middle', 'list'], tip: 'Tell him why: what kind of words are they?' }],
+        min: 6, max: 25, caps: true, model: 'On and the are short words in the middle, so they stay small.',
+        say: 'Write what to fix, and why.', how: ['Tell him how On and The should look.', 'Then tell him why.'] },
+      { type: 'dictation', m: { type: 'photo', id: 'core-c45-b1-cover', file: 'core-c45-b1-cover.webp', w: 825, h: 1100, alt: 'A book cover: four boys stare into an empty silver box', cap: 'The first book on the shelf' }, story: 'The shelf is ready. Rabbi Toledano picks the first book for Avraham Chaim.',
+        hear: 'Rabbi Toledano said, "Read The Missing Esrog."', w: ['Rabbi', 'Toledano', 'said,', '"Read', 'The', 'Missing', 'Esrog."'], extra: ['rabbi', 'the', 'esrog."'],
+        say: 'Build what Rabbi Toledano said.',
+        how: ['Listen, then start with who is talking.', 'His name and the book title need capitals.', 'Check the comma and the marks too.'],
+        why: { q: 'Why does The get a capital in the middle?', o: ['It is the first word of the title.', 'It is a short word.', 'It ends his words.', 'It comes after a comma.'], a: 'It is the first word of the title.' } }
+    ],
+    done: 'First words, title words and *exact names* get capitals.'
+  });
+
+  /* "How to do it" boxes for the check questions (src/CoreDataG5.html, texts as fixed in this pull request). Each shows the way, never the answer. */
+  HOW('LANG.MECH.L05.02', {
+    'Moshe said___ "The sukkah is ready." Which mark fills the gap?': 'Find the speaker tag. Is it before or after his words?\nSay it out loud. Where does your voice pause?\nThat pause gets a mark.',
+    'Shmuel says: We are late. The tag comes after. Where does the comma go?': 'Picture it: his words first, then Shmuel said.\nHis words end with a comma, not a period.\nDoes that comma sit inside or outside the marks?',
+    '"Where is my siddur___" Eli asked. Which mark fills the gap?': 'Read his words. Is Eli telling or asking?\nHis own end mark stays inside the marks.\nDoes it need a comma too?',
+    'Which is right?': 'Find the tag. Is it first or after?\nLook at the mark at the end of his words.\nIs it inside or outside the closing marks?',
+    'The tag comes first. Where does the comma go?': 'Say it out loud: first who talks, then his words.\nWhere did your voice pause?',
+    '"Is it raining___" Dovid asked.': 'Read Dovid\'s words. Is he telling or asking?\nHis own end mark stays inside.\nDoes it need a comma too?'
+  });
+  HOW('LANG.MECH.L05.03', {
+    'Title: a mitzvah for moshe. Which word stays small?': 'The first word of a title always gets a capital.\nNames get capitals too.\nCheck each other word against the short-word list.',
+    'Avrumi wrote: "We met rabbi Gold at the shul." Which word needs a capital?': 'Read the sentence. Who did Avrumi meet?\nIs any word part of a person\'s name?',
+    'Which one needs a capital?': 'Does it name just one exact thing?\nThen it gets a capital.',
+    'Which title is right?': 'The first word gets a capital.\nMost words get capitals.\nWords on the short-word list stay small in the middle.',
+    'Which needs a capital?': 'Does it name just one exact place?\nThen it gets a capital.',
+    'Which is right?': 'Find the name in each sentence.\nIs a word like Mr. right before it?\nCheck the plain words too.'
+  });
+})(window.ONE_BITE, window.TL_DO);
+</script>
