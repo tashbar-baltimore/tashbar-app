@@ -191,7 +191,7 @@ function msSave(token, sid, state, evidenceRows, bankRows) { tlGuard_(token, sid
     var pay = msCheckPay_(sess, sid, (bankRows || []).slice(0, 10), evIn, (state && state.badges) || []);
     var balance = msBalanceDollars_(sid);
     state = state || {}; state.balance = balance; state.ledger = msLedger_(sid);
-    try { if (typeof mdFocusOf_ === 'function') state.dashFocus = mdFocusOf_(sid); } catch (e) {}   /* Midbar Dash Calm run: set by the rebbe (MidbarDash.js), never by the boy's own save */
+    try { if (typeof mdFocusOf_ === 'function') state.dashFocus = mdFocusOf_(sid); } catch (e) {}   /* Midbar Dash Calm run: set by the rebbe (MidbarDashServer.js), never by the boy's own save */
     var json = JSON.stringify(state); if (json.length > 45000) throw new Error('Too much data.');
     var sh = msTab_('state'), idx = msStateIdx_(sh, sid);   /* v214 speed: read the id column, not every boy's state */
     var ver = idx >= 0 ? Number(sh.getRange(idx + 2, 4).getValue() || 0) + 1 : 1;

@@ -117,7 +117,7 @@ module.exports = function () {
   try { const fb = JSON.parse(fs.readFileSync(path.join(ROOT, 'firebase.json'), 'utf8')), hs = (fb.hosting && fb.hosting.headers) || [];
     if (!hs.some(h => /games\/\*\*\/\*\.woff2/.test(h.source) && (h.headers || []).some(x => /access-control-allow-origin/i.test(x.key) && x.value === '*'))) bad('firebase.json must send Access-Control-Allow-Origin: * for /games/**/*.woff2 (the sealed frame cannot read the Hebrew font without it)'); }
   catch (e) { bad('firebase.json could not be read: ' + e.message); }
-  /* the rebbe's view (src/MidbarDash.js on the real server code, a made-up school): staff only; his row shows his world and progress; the Calm run
+  /* the rebbe's view (src/MidbarDashServer.js on the real server code, a made-up school): staff only; his row shows his world and progress; the Calm run
      switch is saved on the server, shows in his state at once, and his own save can never turn it off again; no money on the staff screen */
   try { const { createRuntime } = require(path.join(ROOT, 'server', 'runtime.js')), BOOK = 'SELFTEST_MDSTAFF', store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK } };
     const rt = createRuntime({ store }); if (rt.loadErrors.length) throw new Error(rt.loadErrors.join('; '));
@@ -137,7 +137,7 @@ module.exports = function () {
     if (!call('dashClass', 'md-staff').boys.find(b => b.id === 'MDBOY01').focus) bad('the rebbe\'s view does not show Calm run as on');
     call('dashSetFocus', 'md-staff', 'MDBOY01', false); call('msSave', 'md-kid', 'MDBOY01', { id: 'MDBOY01', dash: st1.dash, dashFocus: true }, [], []);
     if (JSON.parse(bk.tabs.MS_State.rows.find(r => r[0] === 'MDBOY01')[1]).dashFocus !== false) bad('turning Calm run off did not reach the boy');
-    const ui = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashStaff.html'), 'utf8') + fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.js'), 'utf8');
+    const ui = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashStaff.html'), 'utf8') + fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashServer.js'), 'utf8');
     if (/T\$|\$\d|balance|ledger/i.test(ui)) bad('the rebbe\'s view must show no money');
     if (!/MidbarDashStaff/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffGrid.js'), 'utf8')) || !/#mds-btn/.test(fs.readFileSync(path.join(ROOT, 'src', 'StaffHome.html'), 'utf8'))) bad('the rebbe\'s view is not on the staff page (StaffGrid.js, StaffHome.html Reports)');
     oks.push('Midbar Dash, the rebbe\'s view: staff only, his world, level and sounds, the Calm run switch saved on the server and never undone by his own save, no money');
