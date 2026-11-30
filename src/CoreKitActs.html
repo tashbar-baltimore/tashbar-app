@@ -43,7 +43,7 @@
              its tip and counts as a try, and after 2 tries "One good way" shows. NO answer is marked right by key words alone: when every
              key is found he still compares his own with one good way and taps "Mine says it all" (offered only for the exact words that found every part and
              hit no trap; the box locks until he taps "Let me fix mine") or "Let me fix mine"; a 4th try that still misses shows his words and one good way. traps:[{w:[...], tip}] name wrong
-             ideas (soft:true for a small detail: a note, not a try; a GIST or summary also catches "I think", "boring"). With a starter, min and max count his own words. A phrase key may skip one word ("from a tall tree"). With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
+             ideas (soft:true for a small detail: a note, not a try; a GIST or summary also catches "I think", "boring"). With a starter, min and max count his own words. A phrase key may skip one word ("from a tall tree"). A missing-word trap {adj:true, w:['went shul', 'wanted give up']} matches only words that touch, so "went to shul" is fine; it is a soft note that names the spot (Look at "went shul". Read it out loud. Is a small word missing?) unless tip says more, never a try; a colon, dash, quote mark or new line between the words is a break. With 2+ keys, every key needs a tip. didn't = did not, fifteen = 15; Hebrew letters count as words. Small spelling slips (same first letter; never a real everyday word like bother for brother) and endings
              (-s, -ed, -ing) still count; numbers must be exact. order:[0, 1, 2] (key numbers) asks for those keys in that order, sentence by sentence
              (a retell: start, middle, end, lesson); a lesson word in the middle does not count; out of order gives orderTip (or "tell the parts in order")
              as a try, and the last key not at the end gives its own tip. After a right answer the model shows as "Another good way". The model must pass its own
@@ -1313,18 +1313,18 @@
   /* ws = his words, with '|' where a clause ends (, ; . ! ? but so); a phrase key may skip one extra word between its words ("from a tall tree");
      a key up to 6 words after not, never, no, nobody, refused, failed, tried, too ... in the same clause (clauses end at , ; . but so and then
      until because when) does not count; a key with neg:false is never cancelled ("couldn't reach his kite" still names the kite) ("nobody could get it down") */
-  function wrHas(ws, form, noNeg, exact) { return wrAt(ws, form, noNeg, exact, 0) >= 0; }
-  function wrAt(ws, form, noNeg, exact, from) { var f = wrWords(form); if (!f.length) return -1;
+  function wrHas(ws, form, noNeg, exact, adj) { return wrAt(ws, form, noNeg, exact, 0, adj) >= 0; }
+  function wrAt(ws, form, noNeg, exact, from, adj) { var f = wrWords(form); if (!f.length) return -1;   /* adj: the words must touch (no skipped word) */
     var eq = function (w, x) { return w != null && w !== '|' && (w === x || (exact ? w.indexOf(x) === 0 && WR_END.indexOf(w.slice(x.length)) >= 0 : wrSame(w, x))); };   /* exact: a trap matches only itself plus -s, -ed, -ing */
     for (var i = from || 0; i < ws.length; i++) { if (!eq(ws[i], f[0])) continue; var at = i, ok = true;
-      for (var j = 1; j < f.length && ok; j++) { if (eq(ws[at + 1], f[j])) at++; else if (ws[at + 1] != null && ws[at + 1] !== '|' && WR_NOT.indexOf(ws[at + 1]) < 0 && eq(ws[at + 2], f[j])) at += 2; else ok = false; }
+      for (var j = 1; j < f.length && ok; j++) { if (eq(ws[at + 1], f[j])) at++; else if (!adj && ws[at + 1] != null && ws[at + 1] !== '|' && WR_NOT.indexOf(ws[at + 1]) < 0 && eq(ws[at + 2], f[j])) at += 2; else ok = false; }
       if (!ok) continue; var neg = false; if (noNeg) return i;
       for (var b = i - 1; b >= 0 && b >= i - 6 && ws[b] !== '|'; b--) { if (WR_NOT.indexOf(ws[b]) >= 0 && !(ws[b] === 'not' && /^(as|only)$/.test(ws[b + 1] || '')) && !(ws[b] === 'no' && ws[b + 1] === 'longer')) neg = true; }
       if (!neg) return i; } return -1; }
   var WR_NOT = ['not', 'never', 'no', 'cannot', 'nobody', 'nothing', 'refused', 'failed', 'without', 'too', 'tried', 'almost', 'want', 'wanted', 'wants', 'hope', 'hoped', 'hopes', 'wish', 'wished', 'would', 'will', 'going', 'planned', 'if', 'unable', 'couldnt'];   /* also: wishes and plans did not happen yet */
   function wrClauses(t) { return wrWords(S(t).replace(/[,;.!?]+|\b(but|so|and|then|until|because|when|while)\b/gi, ' qqclause ')).map(function (w) { return w === 'qqclause' ? '|' : w; }); }
   function wrKeys(d) { return (d.keys || []).map(function (k) { return isArr(k) ? { w: k.map(S) } : { w: (isArr(k && k.w) ? k.w : []).map(S), tip: k && k.tip, neg: !(k && k.neg === false) }; }); }
-  function wrTraps(d) { var t = (d.traps || []).map(function (k) { return { w: (isArr(k && k.w) ? k.w : []).map(S), tip: S(k && k.tip), soft: !!(k && k.soft) }; });
+  function wrTraps(d) { var t = (d.traps || []).map(function (k) { return { w: (isArr(k && k.w) ? k.w : []).map(S), tip: S(k && k.tip) || (k && k.adj ? 'Read yours out loud, one word at a time. Is a small word missing?' : ''), soft: !!(k && (k.soft || k.adj)), adj: !!(k && k.adj), own: !!(k && S(k.tip).trim()) }; });
     if (/^(gist|summary)$/i.test(S(d.what))) t.push({ w: ['i think', 'i like', 'i feel', 'boring', 'my favorite', 'in my opinion'], tip: 'A ' + S(d.what) + ' tells what happened, not what you think. Look again.', opinion: true });
     return t; }
   function WR_KEYW(d) { var o = []; wrKeys(d).forEach(function (k) { k.w.forEach(function (f) { o = o.concat(wrWords(f)); }); }); return o; }
@@ -1373,7 +1373,9 @@
     if (wrSent(d) && ((commas >= 2 && small < 2 && !verb) || (n >= 4 && !small && !verb && !verbish))) return { msg: 'That is a list of words. Look again: make one sentence that tells who did what.' };
     var cw = wrClauses(full);
     if (/^(gist|summary)$/i.test(S(d.what)) && (cw.filter(function (w, i) { return w === '|' && i < cw.length - 1 && cw[i + 1] !== '|'; }).length >= 4 || commas >= 4)) return { soft: true, msg: 'That is every step. A ' + S(d.what) + ' keeps the big idea. Look again: what went wrong, and how did it end?' };
-    var trap = wrTraps(d).filter(function (k) { return k.w.some(function (f) { return wrHas(cw, f, !!k.opinion, true); }); })[0];   /* "did not give up" is not the trap "gave up" */
+    var cwa = wrClauses(S(full).replace(/[:\u2014\u2013"\u201C\u201D\n\r]+|\s-+\s/g, ', ')), spot = '';   /* a missing-word trap: a colon, dash, quote mark or new line is a break too */
+    var trap = wrTraps(d).filter(function (k) { return k.w.some(function (f) { var a = wrAt(k.adj ? cwa : cw, f, !!k.opinion || k.adj, true, 0, k.adj); if (a >= 0 && k.adj) spot = cwa.slice(a, a + wrWords(f).length).join(' '); return a >= 0; }); })[0];   /* "did not give up" is not the trap "gave up" */
+    if (trap && trap.adj && !trap.own) return { soft: true, msg: 'Look at "' + spot + '". Read it out loud. Is a small word missing?' };   /* names the spot */
     if (trap) return trap.soft ? { soft: true, msg: trap.tip || 'Look again: keep the big idea.' } : { msg: trap.tip || 'Look again: is that what really happened?', trap: true };   /* soft:true (a small detail) is a note, not a try */
     var hit = K.filter(function (k) { return wrKeyHit(cw, k); }).length;
     if (hit < wrNeed(d)) { var miss = K.filter(function (k) { return !wrKeyHit(cw, k); })[0];
@@ -1398,7 +1400,7 @@
       if (d.bank != null && !(isArr(d.bank) && d.bank.length >= 2 && d.bank.length <= 10 && d.bank.every(function (x) { return typeof x === 'string' && x.trim(); }))) return 'bank must be 2 to 10 helper words';
       if (d.lines != null && [1, 2, 3, 4].indexOf(d.lines) < 0) return 'lines must be 1 to 4';
       if (d.plan != null && !(isArr(d.plan) && d.plan.length >= 2 && d.plan.length <= 4 && d.plan.every(function (x) { return S(x).trim(); }))) return 'plan must be 2 to 4 short parts (like Who, What went wrong, How it ended)';
-      if (d.traps != null && !(isArr(d.traps) && d.traps.length <= 5 && d.traps.every(function (k) { return k && isArr(k.w) && k.w.length && S(k.tip).trim(); }))) return 'traps must be up to 5 wrong ideas, each {w:[words or phrases], tip:"what to look at again"}';
+      if (d.traps != null && !(isArr(d.traps) && d.traps.length <= 5 && d.traps.every(function (k) { return k && isArr(k.w) && k.w.length && (S(k.tip).trim() || k.adj) && (!k.adj || k.w.every(function (f) { return wrWords(f).length >= 2; })); }))) return 'traps must be up to 5 wrong ideas, each {w:[words or phrases], tip:"what to look at again"}; a missing-word trap {adj:true, w:["went shul"]} needs 2 or more words in each phrase (its tip may be left out)';
       if (d.order != null && !(isArr(d.order) && d.order.length >= 2 && d.order.every(function (k, i) { return num(k) && k >= 0 && k < d.keys.length && d.order.indexOf(k) === i; }))) return 'order must list 2 or more different key numbers (from 0), in the order they must come';
       if (d.orderTip != null && !S(d.orderTip).trim()) return 'orderTip must say what to fix, like "Look again: what happened first?"';
       if (d.start && S(d.model).trim().indexOf(S(d.start).trim()) !== 0) return 'model must begin with the sentence starter (start)';
