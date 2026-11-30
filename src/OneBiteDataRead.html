@@ -18,17 +18,26 @@ B['READ.PA.L01.05']={ band:'K1', pic:'🐢', today:'Push sounds together to make
   oops:{ q:'Push together: c, a, t.', wrong:'c … a … t (still apart)', right:'cat 🐱', why:'Slide the sounds into each other, like going down a slide.' },
   ways:['letter tiles','movement','picture','Mistake Detective'], done:'You can push sounds together to read a word!',
   board:{ one:'Turtle, then race car: push the sounds together.', activity:'Three boys each hold one sound card and walk closer until they say the word.', mistakes:['Leaving a gap between sounds','Adding uh after a sound (buh-a-tuh)','Saying the first sound only'] } };
-B['READ.PHON.L03.01']={ band:'B23', pic:'🤖', today:'Split long words into beats', why:'Long words are just short beats stuck together. Split them and you can read them.',
-  ready:[{q:'Clap it: how many beats in "basket"?', o:['2','1','3'], a:'2'},{q:'Which is a vowel?', o:['a','b','t'], a:'a'}],
-  bridge:'READ.PA.L01.03', bridgeName:'Clap the Beats',
-  watch:{ q:'robot', pic:'🤖', steps:[
-    {t:'Find the vowels: r-O-b-O-t. Two vowels, two beats.', m:{type:'tiles',w:['r','o','b','o','t'],hi:[1,3]}},
-    {t:'Stand up! Stomp each beat: ro … bot.', m:{type:'move',t:'Stomp: ro! bot!'}},
-    {t:'Split between the beats.', m:{type:'tiles',w:['ro','bot']}},
-    {t:'Read each beat, then blend: robot!'}], a:'ro | bot = robot' },
-  oops:{ q:'bottle or button?', wrong:'button', right:'bottle', why:'Stomp it: bot … tle. The second beat is tle, not ton.' },
-  ways:['part tiles','movement','picture','Mistake Detective'], done:'You can split long words into beats and read them.',
-  board:{ one:'Every beat has one vowel sound. Split between beats.', activity:'Stomp-and-split: write words on cards, boys cut them into beats.', mistakes:['Splitting in the middle of a blend','Giving a beat no vowel','Reading every letter separately'] } };
+B['READ.PHON.L03.01'] = {
+  band: 'B23',
+  pic: '✂️',
+  today: 'Snip long words into parts',
+  why: 'Long words are just short beats stuck together. Snip them and you can read them.',
+  bridge: 'READ.PA.L01.03',
+  bridgeName: 'Clap the Beats',
+  hook: { kind: 'puzzle', pic: '✂️', m: { type: 'kpic', p: ['🍽️', '🖍️', '📎'] }, t: 'The new supply bin says *NAPKINS*. Shmuel gets stuck.', q: 'Where would you snip this long word?', pay: 'Between *p* and *k*: nap | kins. Two short parts!' },
+  learn: [
+    { t: 'Find the two *vowels*. Snip *between* the middle letters. Bas is closed, so the a is short.', m: { type: 'tiles', w: ['b', 'a', 's', 'k', 'e', 't'], hi: [2, 3] } },
+    { t: 'Two *same* letters in the middle get snipped apart.', act: { type: 'tiles', w: ['rab', 'bit'], extra: ['ra', 'bet'], hear: 'rabbit', pic: '🐇', say: 'Make the animal word in two parts.', how: ['Find the two same letters in the middle.', 'Each part gets one of them.'] } },
+    { t: 'The *le* at the end takes the *letter* before it.', act: { type: 'listen', hear: 'candle', q: 'candle', o: ['can | dle', 'cand | le'], a: 'can | dle', say: 'Pick the right snip for *candle*.', how: ['Find le at the end.', 'Le takes the letter just before it.'] } },
+    { t: 'Every part has a *vowel*. Clap each part!', m: { type: 'move', t: 'Clap each part: nap-kin, bas-ket, rab-bit. Then snip with two fingers!' } }],
+  play: [
+    { type: 'parts', parts: ['muf', 'fin'], roles: ['part', 'part'], extra: ['mu', 'fun'], mean: 'a small cake for snack', q: 'Rabbi Gold labels the snack bin.', say: 'Build the snack word, part by part.', how: ['Find the two vowels.', 'Look at the two letters between them.'] },
+    { type: 'storymap', slots: ['mitten', 'window', 'table'], cards: ['mit | ten', 'win | dow', 'ta | ble'], extra: ['mitt | en', 'tab | le'], q: 'Three shelves in the supply room. Each word needs its snip.', say: 'Put the right snip under each *word*.', how: ['Find the two vowels in the word.', 'Two letters between? Snip between them. Le at the end takes one letter.'] },
+    { type: 'sort', q: 'Rabbi Gold has two bins of word cards.', bins: ['Snip between the middle letters', 'Le takes the letter before it'], cards: [['kitten', 0], ['button', 0], ['napkin', 0], ['title', 1], ['stable', 1], ['maple', 1]], say: 'Sort each word by how you *snip* it.', how: ['Look at the end of the word first.', 'Ends in le? Le takes one letter. If not, snip between.'] }],
+  done: 'You *snip* long words into parts, then read each part.',
+  board: { one: 'Find the vowels. Two consonants between them? Snip between the consonants.', activity: 'Stomp-and-snip: write words on cards, boys cut them into beats with scissors.', mistakes: ['Snipping before both consonants (ba | sket)', 'Snipping after both consonants (bask | et)', 'Reading every letter separately'] },
+  style: 'build' };
 
 /* ==== QUALITY ROUND q1 (2026-11-22 night, HoS: "boys must genuinely learn the skill"): Grade 1 phonics, 5 lessons ====
    READ.PA.L02.01 swap a sound, READ.PHON.L02.01 digraphs, READ.PHON.L02.02 blends, READ.LV.L02.01 silent e, READ.LV.L02.02 vowel teams.

@@ -1,0 +1,1537 @@
+<script>
+/* PICS-2 (2026-11-23, CLAUDE for developer@ and the HoS): real pictures where the TEACHING happens.
+   RealPics.html puts a picture on question cards (.qcard). One Bite draws its TODAY WE LEARN and WATCH ME screens itself
+   and never calls the inner render(), so RealPics cannot see them. This add-on loads AFTER OneBite / OneBiteMoney and
+   adds the same kind of picture (same library TL_PICS, same figure, zoom and credit) to:
+     'SKILL.ID|@today'   the TODAY WE LEARN screen (the unit opener): replaces the big emoji;
+     'SKILL.ID|@watch'   the WATCH ME screens (worked example): a smaller picture under the tag, only while no model is drawn;
+     '@passage|KEY'      a reading passage (aside.passage, PASS[KEY]): one topic picture under its title.
+   A skill key may also be a UNIT prefix ('SCI.ANIM.L04|@today' covers SCI.ANIM.L04.01, .02 ...); the most exact key wins.
+   Lanes add entries with TL_PIC_ADD({...lib}, {...map}) like every PICS lane. tools/pics-check.js checks these keys too.
+   Never on the K-1 hub, the K-1 game overlays, the oops (Mistake Detective) screen, staff screens or results.
+   If this file fails or a picture is missing, the screens look exactly as before. */
+(function () {
+  if (typeof window.TL_PIC_MAP === 'undefined' || typeof window.rpHTML !== 'function') return;
+  function rtFind(id, tag) { const M = window.TL_PIC_MAP; let k = String(id || '');
+    while (k) { if (M[k + '|' + tag]) return M[k + '|' + tag]; const d = k.lastIndexOf('.'); if (d < 0) break; k = k.slice(0, d); }
+    return null; }
+  function rtWire(fig) { if (!fig) return; fig.querySelector('.rpz').onclick = () => rpZoom(fig); fig.querySelector('.rpbox').onclick = () => rpZoom(fig);
+    rpFit(fig.querySelector('.rpbox')); requestAnimationFrame(() => rpFit(fig.querySelector('.rpbox'))); }
+  const RT_VH = { 'rt-today': 30, 'rt-watch': 26, 'rt-pass': 30 };
+  function rtPut(where, before, use, cls) { const h = rpHTML(use), P = window.TL_PICS[use.id]; if (!h || !P) return null;
+    where.insertAdjacentHTML(before ? 'beforebegin' : 'afterend', h);
+    const fig = before ? where.previousElementSibling : where.nextElementSibling; if (fig) { fig.classList.add('rt', cls); fig.style.maxWidth = 'min(' + (cls === 'rt-today' ? 560 : 420) + 'px, 100%, calc(' + RT_VH[cls] + 'vh * ' + (P.w / P.h).toFixed(3) + '))'; rtWire(fig); } return fig; }
+  function rtDecorate() { try {
+    if (typeof A === 'undefined' || A.view !== 'play' || !A.play) return; const p = A.play, app = document.getElementById('app'); if (!app) return;
+    const st = p.ob && p.ob.stage;
+    if (st === 'today') { const big = app.querySelector('.ob-main > .ob-bigpic'); if (!big || app.querySelector('.rt')) return;
+      const use = rtFind(p.id, '@today'); if (!use) return; if (rtPut(big, true, use, 'rt-today')) big.classList.add('rt-gone'); return; }
+    if (st === 'watch') { if (app.querySelector('.rt') || app.querySelector('.ob-oops')) return; const steps = app.querySelector('.ob-steps'); if (!steps) return;
+      if (steps.querySelector('li.new .ob-tf, li.new .ob-tiles, li.new .ob-bl, li.new .ob-fb, li.new .ob-nl, li.new svg, li.new canvas')) return;
+      const use = rtFind(p.id, '@watch'); if (!use) return; const tag = app.querySelector('.ob-main > .ob-tag'); if (!tag) return;
+      const sm = app.querySelector('.ob-main > .ob-bigpic.sm'); if (rtPut(tag, false, use, 'rt-watch') && sm) sm.classList.add('rt-gone'); return; }
+    const it = p.items && p.items[p.i]; if (!it || !it.p) return;
+    const pas = app.querySelector('aside.passage'); if (!pas || pas.querySelector('.rt')) return;
+    const key = typeof PASS !== 'undefined' && PASS[it.p] ? it.p : null; if (!key) return;
+    const use = window.TL_PIC_MAP['@passage|' + key]; if (!use) return; const h3 = pas.querySelector('h3'); if (h3) rtPut(h3, false, use, 'rt-pass');
+  } catch (e) { console.error('RealPicsTeach', e); } }
+  window.rtDecorate = rtDecorate;
+  if (typeof window.render === 'function' && !window.render.__rt) { const _r = window.render;
+    window.render = function () { const out = _r.apply(this, arguments); rtDecorate(); return out; }; window.render.__rt = true; }
+  document.head.insertAdjacentHTML('beforeend', `<style id="realpics-teach-css">
+.rt.rp{margin:2px auto 4px;width:100%}.rt-gone{display:none!important}
+.rt-pass.rp{margin:6px auto 10px}
+.rt figcaption{font-size:14px}
+</style>`);
+})();
+/* Core Growth job F, picture order 1 (2026-11-24): Grade 2 Unit 1 TODAY WE LEARN pictures and the two cast reference pictures
+   (docs/core-growth/F-picture-orders.md). The cast pictures are in the library for later orders to match. */
+TL_PIC_ADD({
+ "core-f-g2u1-opener": {
+  "file": "core-f-g2u1-opener.webp",
+  "w": 1100,
+  "h": 618,
+  "alt": "Four boys in kippahs cut long blank paper strips at a workbench while their grandfather watches",
+  "source": "Tashbar picture order 1 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-l0304-today": {
+  "file": "core-f-l0304-today.webp",
+  "w": 1100,
+  "h": 618,
+  "alt": "A red-haired boy holds one door open and points at a closed door",
+  "source": "Tashbar picture order 1 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-l0306-today": {
+  "file": "core-f-l0306-today.webp",
+  "w": 1100,
+  "h": 618,
+  "alt": "A boy and his grandfather take a tray of cupcakes from the oven, with two challahs on the table",
+  "source": "Tashbar picture order 1 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-l0301-today": {
+  "file": "core-f-l0301-today.webp",
+  "w": 1100,
+  "h": 618,
+  "alt": "A boy cuts a blank paper card in half while a pet rabbit watches from a basket",
+  "source": "Tashbar picture order 1 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-flu0301-today": {
+  "file": "core-f-flu0301-today.webp",
+  "w": 1100,
+  "h": 618,
+  "alt": "Two boys in a backyard garden with corn, a hose and a big pumpkin, a sukkah frame behind them",
+  "source": "Tashbar picture order 1 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-k1": {
+  "file": "core-f-cast-k1.webp",
+  "w": 1100,
+  "h": 618,
+  "alt": "A father in a baker's apron hands a challah to two young boys in kippahs",
+  "source": "Tashbar picture order 1 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-b23": {
+  "file": "core-f-cast-b23.webp",
+  "w": 1100,
+  "h": 618,
+  "alt": "Four boys in a garage clubhouse with a map and jars of gears, their grandfather in the doorway",
+  "source": "Tashbar picture order 1 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "READ.PHON.L03.04|@today": {
+  "id": "core-f-l0304-today",
+  "mark": []
+ },
+ "READ.PHON.L03.05|@today": {
+  "id": "core-f-l0305-today",
+  "mark": []
+ },
+ "READ.PHON.L03.06|@today": {
+  "id": "core-f-l0306-today",
+  "mark": []
+ },
+ "READ.PHON.L03.01|@today": {
+  "id": "core-f-l0301-today",
+  "mark": []
+ },
+ "READ.FLU.L03.01|@today": {
+  "id": "core-f-flu0301-today",
+  "mark": []
+ }
+});
+/* Core Growth job F, picture order 2 (2026-11-24): the slide-line redo, Grade 2 Unit 2 TODAY WE LEARN pictures, and the 8 cast cards
+   (K1: Eli, Shmuli, Abba; B23: Naftali, Avi, Chaim, Dovid, Zaidy). The cast cards are in the library for later orders to match. */
+TL_PIC_ADD({
+ "core-f-l0305-today": {
+  "file": "core-f-l0305-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A curly-haired boy slides a big wooden door along its track while his friend with a notebook watches",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-l0303-today": {
+  "file": "core-f-l0303-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy sips through a straw by a soccer ball and little paw tracks in the mud while his grandfather smiles on a park bench",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-l0304b-today": {
+  "file": "core-f-l0304b-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy with glasses at a sunny table with juice, a bowl of fruit, a blue cup and a toy boat",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-l0305b-today": {
+  "file": "core-f-l0305b-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy in a yellow raincoat holds a bag of peanuts and looks up at a rainbow after the rain",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-eli": {
+  "file": "core-f-cast-eli.webp",
+  "w": 800,
+  "h": 1000,
+  "alt": "Eli, a smiling 5-year-old boy with curly hair, a blue kippah and tzitzis",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-shmuli": {
+  "file": "core-f-cast-shmuli.webp",
+  "w": 800,
+  "h": 1000,
+  "alt": "Shmuli, a 6-year-old boy with round glasses and a green kippah, holding a small book",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-abba": {
+  "file": "core-f-cast-abba.webp",
+  "w": 800,
+  "h": 1000,
+  "alt": "Abba Peretz, a bearded father in a baker's apron holding a braided challah",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-naftali": {
+  "file": "core-f-cast-naftali.webp",
+  "w": 800,
+  "h": 1000,
+  "alt": "Naftali, a red-haired freckled boy in a kippah with a notebook and pencil",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-avi": {
+  "file": "core-f-cast-avi.webp",
+  "w": 800,
+  "h": 1000,
+  "alt": "Avi, a curly-haired boy in a green kippah holding a rolled-up map",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-chaim": {
+  "file": "core-f-cast-chaim.webp",
+  "w": 800,
+  "h": 1000,
+  "alt": "Chaim, a tall boy with glasses and a kippah hugging a book",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-dovid": {
+  "file": "core-f-cast-dovid.webp",
+  "w": 800,
+  "h": 1000,
+  "alt": "Dovid, a small brave boy in a maroon kippah and sneakers",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-f-cast-zaidy": {
+  "file": "core-f-cast-zaidy.webp",
+  "w": 800,
+  "h": 1000,
+  "alt": "Zaidy, a smiling grandfather with a white beard, black hat and watchmaker's apron",
+  "source": "Tashbar picture order 2 (job F), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "READ.LV.L03.03|@today": {
+  "id": "core-f-l0303-today",
+  "mark": []
+ },
+ "READ.LV.L03.04|@today": {
+  "id": "core-f-l0304b-today",
+  "mark": []
+ },
+ "READ.LV.L03.05|@today": {
+  "id": "core-f-l0305b-today",
+  "mark": []
+ }
+});
+/* Core Growth job W48, picture order W48-1 (2026-11-24): Grade 4 and Grade 5 Unit 1 TODAY WE LEARN pictures
+   (docs/core-growth/W48-picture-orders.md). The unit openers sit on the unit prefix; the exact lesson keys win. */
+TL_PIC_ADD({
+ "w48-notebook-clues": {
+  "file": "w48-notebook-clues.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A spiral notebook on a park bench with pencil sketches of footprints, a key and a little map",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-beehive": {
+  "file": "w48-beehive.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "Two boys watch a beekeeper hold up a frame of honeycomb in a blossoming apple orchard",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-g4u1-opener": {
+  "file": "w48-g4u1-opener.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Five boys around a kitchen table making a club newsletter with paper, pencils and rugelach",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-umbrella": {
+  "file": "w48-umbrella.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A smiling boy in a bakery apron holds a big umbrella over three cards: a challah, a broom and a box of rugelach",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-bakery-friday": {
+  "file": "w48-bakery-friday.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "Friday morning in a kosher bakery: a boy braids challah while his friends watch and men wait in line",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-scissors-paragraph": {
+  "file": "w48-scissors-paragraph.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy with glasses cuts one wavy paper strip out of a row of strips laid out like a paragraph",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-shabbos-prep": {
+  "file": "w48-shabbos-prep.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "Erev Shabbos: a boy polishes candlesticks, his father arranges flowers and two brothers set the table",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-prove-it": {
+  "file": "w48-prove-it.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy looks through a magnifying glass at a footprint in the snow while two friends lean in",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-closing-bow": {
+  "file": "w48-closing-bow.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy ties a red ribbon around a neat stack of finished newsletter pages",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-g5u1-opener": {
+  "file": "w48-g5u1-opener.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Five boys at a library table plan a big three-part poster with a bee at the top",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-sofer-quill": {
+  "file": "w48-sofer-quill.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy watches his father, a sofer, at a slanted desk with a feather quill and blank parchment",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-three-readers": {
+  "file": "w48-three-readers.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "Three scenes: a boy hands a letter to his teacher, high-fives a friend, and shows a gold ribbon to a little cousin",
+  "source": "Tashbar picture order W48-1 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "WRIT.ESSAY.L06.02|@today": {
+  "id": "w48-sofer-quill",
+  "mark": []
+ },
+ "WRIT.PARA.L06.03|@today": {
+  "id": "w48-three-readers",
+  "mark": []
+ },
+ "WRIT.PARA.L05|@today": {
+  "id": "w48-g4u1-opener",
+  "mark": []
+ },
+ "WRIT.PARA.L05.06|@today": {
+  "id": "w48-umbrella",
+  "mark": []
+ },
+ "WRIT.PARA.L05.07|@today": {
+  "id": "w48-scissors-paragraph",
+  "mark": []
+ },
+ "WRIT.PARA.L05.08|@today": {
+  "id": "w48-prove-it",
+  "mark": []
+ },
+ "WRIT.PARA.L05.09|@today": {
+  "id": "w48-closing-bow",
+  "mark": []
+ },
+ "WRIT.ESSAY.L06.03|@today": {
+  "id": "w48-beehive",
+  "mark": []
+ },
+ "WRIT.ESSAY.L06|@today": {
+  "id": "w48-g5u1-opener",
+  "mark": []
+ }
+});
+/* Core Growth job W48, picture order W48-2 (2026-11-24): Grade 6-8 writing TODAY WE LEARN pictures, The Beacon newsroom
+   (docs/core-growth/W48-picture-orders.md). Unit prefixes carry each grade's opener; the exact lesson keys win.
+   w48-beacon-cast is the cast reference for later orders. */
+TL_PIC_ADD({
+ "w48-beacon-cast": {
+  "file": "w48-beacon-cast.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-g6u1-opener": {
+  "file": "w48-g6u1-opener.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Five boys around a newsroom table covered in papers and photos, talking over which story to run",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-g7u1-opener": {
+  "file": "w48-g7u1-opener.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A friendly school debate: two boys at small podiums while a teacher judges and classmates watch",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-g8u1-opener": {
+  "file": "w48-g8u1-opener.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys check a page proof with red pens beside stacks of the finished school newspaper",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-best-evidence": {
+  "file": "w48-best-evidence.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "Two boys sort evidence cards: a folder with a chart on one side, a crumpled flyer on the other",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-glue-words": {
+  "file": "w48-glue-words.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy links paper notes on a corkboard with red string while a friend points to one link",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-formal-voice": {
+  "file": "w48-formal-voice.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy writes a careful letter and pictures himself handing it respectfully to the menahel",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-close-case": {
+  "file": "w48-close-case.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy finishes a short speech to his class, one hand open, while classmates listen",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-check-source": {
+  "file": "w48-check-source.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy compares two open books and a printed page with a magnifying glass while a friend looks on",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "w48-qualify-claim": {
+  "file": "w48-qualify-claim.webp",
+  "w": 800,
+  "h": 600,
+  "alt": "A boy draws a long arrow and a shorter, careful arrow on a whiteboard while two friends watch",
+  "source": "Tashbar picture order W48-2 (job W48), 2026-11-24",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "WRIT.ESSAY.L07|@today": {
+  "id": "w48-g6u1-opener",
+  "mark": []
+ },
+ "WRIT.PARA.L07|@today": {
+  "id": "w48-g6u1-opener",
+  "mark": []
+ },
+ "WRIT.ESSAY.L07.04|@today": {
+  "id": "w48-best-evidence",
+  "mark": []
+ },
+ "WRIT.PARA.L07.01|@today": {
+  "id": "w48-glue-words",
+  "mark": []
+ },
+ "WRIT.PARA.L07.02|@today": {
+  "id": "w48-formal-voice",
+  "mark": []
+ },
+ "WRIT.PARA.L07.03|@today": {
+  "id": "w48-close-case",
+  "mark": []
+ },
+ "WRIT.PARA.L08|@today": {
+  "id": "w48-g7u1-opener",
+  "mark": []
+ },
+ "WRIT.ESSAY.L08|@today": {
+  "id": "w48-g7u1-opener",
+  "mark": []
+ },
+ "WRIT.PARA.L08.02|@today": {
+  "id": "w48-check-source",
+  "mark": []
+ },
+ "WRIT.PARA.L08.04|@today": {
+  "id": "w48-qualify-claim",
+  "mark": []
+ },
+ "WRIT.ESSAY.L09|@today": {
+  "id": "w48-g8u1-opener",
+  "mark": []
+ },
+ "WRIT.PARA.L09|@today": {
+  "id": "w48-g8u1-opener",
+  "mark": []
+ }
+});
+/* Core Growth job W13 helper, picture order W13H3-1 (2026-11-26): Grade 3 Writing Unit 4 "Explain It", the Shabbos Street Club
+   (docs/core-growth/W13H3-picture-orders.md). The opener is on TIDE Plan, the first lesson of the unit. */
+TL_PIC_ADD({
+ "core-w13-g3u4-opener": {
+  "file": "core-w13-g3u4-opener.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "Four boys watch their grandfather open an old clock full of brass gears in his workshop",
+  "source": "Tashbar picture order W13H3-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-tide-today": {
+  "file": "core-w13-tide-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy plans on a big sheet with four empty boxes while his grandfather holds up a brass gear",
+  "source": "Tashbar picture order W13H3-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-groups-today": {
+  "file": "core-w13-groups-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy sorts blank cards into two piles, one by a gear and one by a winding key, while a friend watches",
+  "source": "Tashbar picture order W13H3-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-define-today": {
+  "file": "core-w13-define-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy swings his arm like the pendulum of a tall clock to show his puzzled friend",
+  "source": "Tashbar picture order W13H3-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-linking-today": {
+  "file": "core-w13-linking-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A small boy links the cars of a wooden toy train, each car carrying a clock part, while his grandfather smiles",
+  "source": "Tashbar picture order W13H3-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-ending-today": {
+  "file": "core-w13-ending-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "Four boys proudly hold up their finished newspaper page with drawings of a clock and gears as their grandfather claps",
+  "source": "Tashbar picture order W13H3-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "WRIT.ESSAY.L04.03|@today": {
+  "id": "core-w13-g3u4-opener",
+  "mark": []
+ },
+ "WRIT.ESSAY.L04.03|@watch": {
+  "id": "core-w13-tide-today",
+  "mark": []
+ },
+ "WRIT.ESSAY.L04.04|@today": {
+  "id": "core-w13-groups-today",
+  "mark": []
+ },
+ "WRIT.PARA.L04.14|@today": {
+  "id": "core-w13-define-today",
+  "mark": []
+ },
+ "WRIT.PARA.L04.15|@today": {
+  "id": "core-w13-linking-today",
+  "mark": []
+ },
+ "WRIT.PARA.L04.16|@today": {
+  "id": "core-w13-ending-today",
+  "mark": []
+ }
+});
+/* Core Growth job W13 helper, picture order W13H3-2 (2026-11-26): Grade 3 Writing Unit 5 "Little Researcher", the Shabbos Street Club
+   (docs/core-growth/W13H3-picture-orders.md). */
+TL_PIC_ADD({
+ "core-w13-question-today": {
+  "file": "core-w13-question-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "Boys in the fall leaves wonder why a red leaf changed color",
+  "source": "Tashbar picture order W13H3-2 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-notes-today": {
+  "file": "core-w13-notes-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy jots short notes while his friend points to a book about leaves",
+  "source": "Tashbar picture order W13H3-2 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-sortnotes-today": {
+  "file": "core-w13-sortnotes-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy sorts note cards into three piles under a green, a yellow and a red leaf",
+  "source": "Tashbar picture order W13H3-2 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-source-today": {
+  "file": "core-w13-source-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy proudly shows his rebbe the book where the club found its facts",
+  "source": "Tashbar picture order W13H3-2 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "WRIT.RES.L04.01|@today": {
+  "id": "core-w13-question-today",
+  "mark": []
+ },
+ "WRIT.RES.L04.02|@today": {
+  "id": "core-w13-notes-today",
+  "mark": []
+ },
+ "WRIT.RES.L04.03|@today": {
+  "id": "core-w13-sortnotes-today",
+  "mark": []
+ },
+ "WRIT.RES.L04.04|@today": {
+  "id": "core-w13-source-today",
+  "mark": []
+ }
+});
+/* Core Growth job W13 helper, picture order W13H3-2 (2026-11-26): Grade 3 Writing Unit 6 "Revise, Edit, Publish", the Shabbos Street Club
+   (docs/core-growth/W13H3-picture-orders.md). */
+TL_PIC_ADD({
+ "core-w13-arms-today": {
+  "file": "core-w13-arms-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A small boy flexes his arms like a strongman beside a draft page with arrows",
+  "source": "Tashbar picture order W13H3-2 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-cops-today": {
+  "file": "core-w13-cops-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy in a paper police cap checks a page with a magnifying glass",
+  "source": "Tashbar picture order W13H3-2 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-letter-today": {
+  "file": "core-w13-letter-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy puts a thank-you letter into an envelope as his grandfather smiles",
+  "source": "Tashbar picture order W13H3-2 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "WRIT.ESSAY.L04.05|@today": {
+  "id": "core-w13-arms-today",
+  "mark": []
+ },
+ "WRIT.ESSAY.L04.06|@today": {
+  "id": "core-w13-cops-today",
+  "mark": []
+ },
+ "WRIT.PARA.L04.17|@today": {
+  "id": "core-w13-letter-today",
+  "mark": []
+ }
+});
+/* Louisiana Purchase map on the "How America grew" opener (Esti for the HoS, 2026-11-26: picture already in the library). */
+TL_PIC_ADD({}, {
+ "SS.HIST.L06.03|@today": {
+  "id": "louisiana-purchase-map",
+  "mark": []
+ }
+});
+/* Visual support picture order S.U08-1 (2026-11-27; docs/visual-plans/S.U08-picture-orders.md): objects Grade 6 boys read about but have never seen. */
+TL_PIC_ADD({
+ "s-u08-papyrus-by-the-nile": { "file": "s-u08-papyrus-by-the-nile.webp", "w": 1100, "h": 619, "alt": "Papyrus: tall papyrus plants by a wide river, and a blank sheet of papyrus paper on a stone", "source": "Tashbar picture order S.U08-1 (visual support), 2026-11-27", "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school", "author": "Tashbar Baltimore", "cap": "Papyrus: a plant by the Nile, and the paper made from it" },
+ "s-u08-cedars-of-lebanon": { "file": "s-u08-cedars-of-lebanon.webp", "w": 1100, "h": 619, "alt": "Cedar trees: huge old cedars on a mountain slope in Lebanon, with snowy mountains behind", "source": "Tashbar picture order S.U08-1 (visual support), 2026-11-27", "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school", "author": "Tashbar Baltimore", "cap": "Cedar trees in the mountains of Lebanon" },
+ "s-u08-roman-stone-road": { "file": "s-u08-roman-stone-road.webp", "w": 1100, "h": 619, "alt": "A Roman stone road: big flat stones crossing green hills, with a stone arch bridge over a stream", "source": "Tashbar picture order S.U08-1 (visual support), 2026-11-27", "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school", "author": "Tashbar Baltimore", "cap": "A Roman stone road and an arch bridge" }
+}, {});
+/* Sweep picture orders SWEEP-1 and MATH-1 (Esti, 2026-11-26; docs/core-growth/SWEEP-picture-orders.md): maps on Social Studies and Parsha screens, Math openers. */
+TL_PIC_ADD({
+ "core-map-eretz-yisroel": {
+  "file": "core-map-eretz-yisroel.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A painted map of Eretz Yisroel from above, with the sea on the left, a small lake in the north, a river running south into a long lake, and desert hills",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-map-us-five-regions": {
+  "file": "core-map-us-five-regions.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A painted map of the United States split into five colored regions, each with its own scenery",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-map-galus-bavel": {
+  "file": "core-map-galus-bavel.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A painted map of a long road from the sea, around the desert, to a walled city between two rivers, with men walking with bundles",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-map-poland-lithuania-kehillos": {
+  "file": "core-map-poland-lithuania-kehillos.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A painted map of green plains, forests and rivers below a northern sea, with small wooden shuls in towns across the land",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-map-explorer-sea-routes": {
+  "file": "core-map-explorer-sea-routes.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A world map of the Atlantic Ocean with sailing ships following four colored dotted routes from Europe",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-map-silk-road": {
+  "file": "core-map-silk-road.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A painted map of a long dotted trade route across deserts and mountains, with camel caravans and walled towns along the way",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-map-yetzias-mitzrayim": {
+  "file": "core-map-yetzias-mitzrayim.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A painted map of a trail of tents winding from a green river delta through the desert past a tall mountain, with a pillar of cloud above",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-map-avraham-journey": {
+  "file": "core-map-avraham-journey.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A painted map of a dotted path from a walled city by two rivers, up to a second town, then down to green hills by the sea, with a camel caravan",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-map-chesapeake-bay": {
+  "file": "core-map-chesapeake-bay.webp",
+  "w": 1100,
+  "h": 825,
+  "alt": "A painted bird's-eye map of a wide bay with many rivers flowing in, marshes, boats and a harbor town, opening to the ocean",
+  "source": "Tashbar picture order SWEEP-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0301-today": {
+  "file": "core-math-ops0301-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys line up long strips of star and smiley stickers in neat rows on a clubhouse table",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-pv0401-today": {
+  "file": "core-math-pv0401-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy on a step stool looks along a very long shelf of seforim while a smaller boy looks up in wonder",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-frac0401-today": {
+  "file": "core-math-frac0401-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys at a bus stop point down a long road lined with evenly spaced bus stops",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-frac0402-today": {
+  "file": "core-math-frac0402-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A grandfather cuts a round honey cake into equal slices while two boys watch",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-frac0403-today": {
+  "file": "core-math-frac0403-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys hold up pizza pieces to compare them, with one pizza cut in halves and one cut in quarters",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-frac0404-today": {
+  "file": "core-math-frac0404-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy lifts the cloth off a braided challah that is cut into pieces and pushed back together",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-frac0405-today": {
+  "file": "core-math-frac0405-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys at a Shabbos table each hold a piece of kugel from two pans cut into different numbers of pieces",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-pv0502-today": {
+  "file": "core-math-pv0502-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys look out from a balcony at a huge crowd filling a stadium for a siyum",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-frac0501-today": {
+  "file": "core-math-frac0501-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy cuts a pizza into smaller slices while his friend watches, next to another pizza already cut into slices",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-frac0503-today": {
+  "file": "core-math-frac0503-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy scoops flour with a small measuring cup into a big bowl while his friend holds the flour bag",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-frac0504-today": {
+  "file": "core-math-frac0504-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy counts a row of dimes beside stacks of pennies at a table in a toy store at Chanukah time",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "SS.GEO.L07.01|@today": {
+  "id": "core-map-eretz-yisroel",
+  "mark": []
+ },
+ "SS.GEO.L05.01|@today": {
+  "id": "core-map-us-five-regions",
+  "mark": []
+ },
+ "SS.HIST.L07.02|@today": {
+  "id": "core-map-galus-bavel",
+  "mark": []
+ },
+ "SS.GEO.L07.01|@watch": {
+  "id": "s-u08-cedars-of-lebanon",
+  "mark": []
+ },
+ "SS.HIST.L07.01|@today": {
+  "id": "nile-delta-from-space",
+  "mark": []
+ },
+ "SS.HIST.L07.01|@watch": {
+  "id": "s-u08-papyrus-by-the-nile",
+  "mark": []
+ },
+ "SS.HIST.L07.03|@today": {
+  "id": "chanukah-menorah-all-lit",
+  "mark": []
+ },
+ "SS.HIST.L07.04|@today": {
+  "id": "kosel-stones-at-night",
+  "mark": []
+ },
+ "SS.HIST.L07.04|@watch": {
+  "id": "s-u08-roman-stone-road",
+  "mark": []
+ },
+ "SS.JHIST.L08.03|@today": {
+  "id": "core-map-poland-lithuania-kehillos",
+  "mark": []
+ },
+ "SS.HIST.L05.01|@today": {
+  "id": "core-map-explorer-sea-routes",
+  "mark": []
+ },
+ "MATH.OPS.L03.01|@today": {
+  "id": "core-math-ops0301-today",
+  "mark": []
+ },
+ "MATH.PV.L04.01|@today": {
+  "id": "core-math-pv0401-today",
+  "mark": []
+ },
+ "MATH.FRAC.L04.01|@today": {
+  "id": "core-math-frac0401-today",
+  "mark": []
+ },
+ "MATH.FRAC.L04.02|@today": {
+  "id": "core-math-frac0402-today",
+  "mark": []
+ },
+ "MATH.FRAC.L04.03|@today": {
+  "id": "core-math-frac0403-today",
+  "mark": []
+ },
+ "MATH.FRAC.L04.04|@today": {
+  "id": "core-math-frac0404-today",
+  "mark": []
+ },
+ "MATH.FRAC.L04.05|@today": {
+  "id": "core-math-frac0405-today",
+  "mark": []
+ },
+ "MATH.PV.L05.02|@today": {
+  "id": "core-math-pv0502-today",
+  "mark": []
+ },
+ "MATH.FRAC.L05.01|@today": {
+  "id": "core-math-frac0501-today",
+  "mark": []
+ },
+ "MATH.FRAC.L05.03|@today": {
+  "id": "core-math-frac0503-today",
+  "mark": []
+ },
+ "MATH.FRAC.L05.04|@today": {
+  "id": "core-math-frac0504-today",
+  "mark": []
+ },
+ "LK.PAR.L02.42|@watch": {
+  "id": "core-map-yetzias-mitzrayim",
+  "mark": []
+ },
+ "LK.PAR.L02.04|@watch": {
+  "id": "core-map-yetzias-mitzrayim",
+  "mark": []
+ },
+ "LK.PAR.L02.43|@watch": {
+  "id": "core-map-yetzias-mitzrayim",
+  "mark": []
+ },
+ "LK.PAR.L03.05|@watch": {
+  "id": "core-map-avraham-journey",
+  "mark": []
+ },
+ "SS.HIST.L10.01|Follow the Silk Road from east to west.": {
+  "id": "core-map-silk-road",
+  "mark": []
+ }
+});
+/* MATH-1 #8, redone without the watermark (Esti, 2026-11-26). */
+TL_PIC_ADD({
+ "core-math-pv0501-today": {
+  "file": "core-math-pv0501-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys look up at a tall fundraising board shaped like a thermometer outside a shul being built",
+  "source": "Tashbar picture order MATH-1 (Esti, sweep of 1.0), 2026-11-26, redone without a watermark",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "MATH.PV.L05.01|@today": {
+  "id": "core-math-pv0501-today",
+  "mark": []
+ }
+});
+/* Core Growth job W13 helper, picture order W13H4-1 (2026-11-26): Grade 3 Writing Units 5 and 6, the Shabbos Street Club
+   (docs/core-growth/W13H4-picture-orders.md). */
+TL_PIC_ADD({
+ "core-w13-g2u5-opener": {
+  "file": "core-w13-g2u5-opener.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy with glasses makes a draft better in the club notebook while his friend watches",
+  "source": "Tashbar picture order W13H4-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-findit-today": {
+  "file": "core-w13-findit-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "Two boys find a picture of a red bird in a library book",
+  "source": "Tashbar picture order W13H4-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-factnotes-today": {
+  "file": "core-w13-factnotes-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy jots short notes on small cards next to a bird book",
+  "source": "Tashbar picture order W13H4-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-bookresponse-today": {
+  "file": "core-w13-bookresponse-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy gives a thumbs up as he tells his friends about a book he liked",
+  "source": "Tashbar picture order W13H4-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "WRIT.ESSAY.L03.05|@today": {
+  "id": "core-w13-g2u5-opener",
+  "mark": []
+ },
+ "WRIT.RES.L03.01|@today": {
+  "id": "core-w13-findit-today",
+  "mark": []
+ },
+ "WRIT.RES.L03.02|@today": {
+  "id": "core-w13-factnotes-today",
+  "mark": []
+ },
+ "WRIT.PARA.L03.16|@today": {
+  "id": "core-w13-bookresponse-today",
+  "mark": []
+ }
+});
+/* Picture order MATH-2 (Esti, 2026-11-27; docs/core-growth/SWEEP-picture-orders.md): the remaining Math openers. */
+TL_PIC_ADD({
+ "core-math-alg0401-today": {
+  "file": "core-math-alg0401-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys watch a friend line up stepping stones that grow taller one by one",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-alg0501-today": {
+  "file": "core-math-alg0501-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy drops a coin into the next of a row of jars that each hold a little more",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-alg0702-today": {
+  "file": "core-math-alg0702-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two teenage boys in a grocery aisle compare a small and a big box of cereal",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-geo0501-today": {
+  "file": "core-math-geo0501-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys hold a big metal carpenter square against the corner of a sukkah wall",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-meas0401-today": {
+  "file": "core-math-meas0401-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys lay square straw mats edge to edge to cover a sukkah floor",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-meas0402-today": {
+  "file": "core-math-meas0402-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys stretch a measuring tape along a long table in a beis medrash",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-meas0403-today": {
+  "file": "core-math-meas0403-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A grandfather and boys run string around a vegetable garden between corner stakes",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-meas0404-today": {
+  "file": "core-math-meas0404-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-meas0405-today": {
+  "file": "core-math-meas0405-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "In a shul kitchen a boy fills a hot-water urn and another weighs a bag of pretzels on a scale",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-meas0501-today": {
+  "file": "core-math-meas0501-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys and a father measure a long wooden board in a lumber store, the father holding a sukkah drawing",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-meas0502-today": {
+  "file": "core-math-meas0502-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A father unrolls a rug on a patio while two boys set up a small picket fence",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-num0501-today": {
+  "file": "core-math-num0501-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys set up folding chairs in equal rows in a simcha hall",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-num0701-today": {
+  "file": "core-math-num0701-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Teenage boys and their rebbe in coats look at an outdoor thermometer on a frosty morning",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0401-today": {
+  "file": "core-math-ops0401-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Two boys point at chumashim standing in neat rows on a long bookshelf",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0402-today": {
+  "file": "core-math-ops0402-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Four boys at a table with plates that each hold the same number of cookies",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0403-today": {
+  "file": "core-math-ops0403-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy sizes up a big jar of marbles with his thumb while his friend waits with a notebook",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0404-today": {
+  "file": "core-math-ops0404-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A small boy holds up both hands with fingers spread beside pairs of socks and a stack of coins",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0405-today": {
+  "file": "core-math-ops0405-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys watch a friend build a tower of colored blocks in matching groups",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0406-today": {
+  "file": "core-math-ops0406-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys look down long rows of wooden shtenders in a beis medrash",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0407-today": {
+  "file": "core-math-ops0407-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy shares a plate of cookies so each friend gets the same pile",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0408-today": {
+  "file": "core-math-ops0408-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys stack boxes of pencils onto a cart in a school supply room",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0409-today": {
+  "file": "core-math-ops0409-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy buys packs of juice boxes, and then the friends share them on a bench",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0502-today": {
+  "file": "core-math-ops0502-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A grandfather puts rugelach from a tray into small boxes for his grandsons",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0504-today": {
+  "file": "core-math-ops0504-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys compare one kugel pan on one side with a row of kugel pans on the other",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-ops0505-today": {
+  "file": "core-math-ops0505-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A rebbe with a clipboard watches boys climb into vans, two boys waving from the last van",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-stat0401-today": {
+  "file": "core-math-stat0401-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys stand proudly by a chart made of rows of small paper scroll stickers",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-math-stat0501-today": {
+  "file": "core-math-stat0501-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "A boy measures seedlings with a ruler while his friend marks Xs on a clipboard",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "MATH.ALG.L04.01|@today": {
+  "id": "core-math-alg0401-today",
+  "mark": []
+ },
+ "MATH.ALG.L05.01|@today": {
+  "id": "core-math-alg0501-today",
+  "mark": []
+ },
+ "MATH.ALG.L07.02|@today": {
+  "id": "core-math-alg0702-today",
+  "mark": []
+ },
+ "MATH.GEO.L05.01|@today": {
+  "id": "core-math-geo0501-today",
+  "mark": []
+ },
+ "MATH.MEAS.L04.01|@today": {
+  "id": "core-math-meas0401-today",
+  "mark": []
+ },
+ "MATH.MEAS.L04.02|@today": {
+  "id": "core-math-meas0402-today",
+  "mark": []
+ },
+ "MATH.MEAS.L04.03|@today": {
+  "id": "core-math-meas0403-today",
+  "mark": []
+ },
+ "MATH.MEAS.L04.04|@today": {
+  "id": "core-math-meas0404-today",
+  "mark": []
+ },
+ "MATH.MEAS.L04.05|@today": {
+  "id": "core-math-meas0405-today",
+  "mark": []
+ },
+ "MATH.MEAS.L05.01|@today": {
+  "id": "core-math-meas0501-today",
+  "mark": []
+ },
+ "MATH.MEAS.L05.02|@today": {
+  "id": "core-math-meas0502-today",
+  "mark": []
+ },
+ "MATH.NUM.L05.01|@today": {
+  "id": "core-math-num0501-today",
+  "mark": []
+ },
+ "MATH.NUM.L07.01|@today": {
+  "id": "core-math-num0701-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.01|@today": {
+  "id": "core-math-ops0401-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.02|@today": {
+  "id": "core-math-ops0402-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.03|@today": {
+  "id": "core-math-ops0403-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.04|@today": {
+  "id": "core-math-ops0404-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.05|@today": {
+  "id": "core-math-ops0405-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.06|@today": {
+  "id": "core-math-ops0406-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.07|@today": {
+  "id": "core-math-ops0407-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.08|@today": {
+  "id": "core-math-ops0408-today",
+  "mark": []
+ },
+ "MATH.OPS.L04.09|@today": {
+  "id": "core-math-ops0409-today",
+  "mark": []
+ },
+ "MATH.OPS.L05.02|@today": {
+  "id": "core-math-ops0502-today",
+  "mark": []
+ },
+ "MATH.OPS.L05.04|@today": {
+  "id": "core-math-ops0504-today",
+  "mark": []
+ },
+ "MATH.OPS.L05.05|@today": {
+  "id": "core-math-ops0505-today",
+  "mark": []
+ },
+ "MATH.STAT.L04.01|@today": {
+  "id": "core-math-stat0401-today",
+  "mark": []
+ },
+ "MATH.STAT.L05.01|@today": {
+  "id": "core-math-stat0501-today",
+  "mark": []
+ }
+});
+/* MATH-2 #11, redone with a single-pane window (Esti, 2026-11-27). */
+TL_PIC_ADD({
+ "core-math-geo0401-today": {
+  "file": "core-math-geo0401-today.webp",
+  "w": 1100,
+  "h": 620,
+  "alt": "Boys walking down a street point at a window, a door, an awning and a kite in a tree",
+  "source": "Tashbar picture order MATH-2 (Esti), 2026-11-27, redone with a single-pane window",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "MATH.GEO.L04.01|@today": {
+  "id": "core-math-geo0401-today",
+  "mark": []
+ }
+});
+/* Core Growth job W13 helper, picture order W13H4-1 (2026-11-26): Grade 2 Writing Units 5 and 6 (redrawn), the Shabbos Street Club
+   (docs/core-growth/W13H4-picture-orders.md). */
+TL_PIC_ADD({
+ "core-w13-cups-today": {
+  "file": "core-w13-cups-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A boy holds up four fingers beside four colorful mugs while he checks a page",
+  "source": "Tashbar picture order W13H4-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ },
+ "core-w13-g2u6-opener": {
+  "file": "core-w13-g2u6-opener.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "Four boys hand the grocer a letter while one holds a bird feeder",
+  "source": "Tashbar picture order W13H4-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "WRIT.ESSAY.L03.06|@today": {
+  "id": "core-w13-cups-today",
+  "mark": []
+ },
+ "WRIT.PARA.L03.15|@today": {
+  "id": "core-w13-g2u6-opener",
+  "mark": []
+ }
+});
+/* Core Growth job W13 helper, picture order W13H4-1 (2026-11-26): Grade 2 Writing Unit 5 (redrawn again), the Shabbos Street Club
+   (docs/core-growth/W13H4-picture-orders.md). */
+TL_PIC_ADD({
+ "core-w13-readaloud-today": {
+  "file": "core-w13-readaloud-today.webp",
+  "w": 1100,
+  "h": 619,
+  "alt": "A small boy reads his page out loud, pointing, while his friend listens",
+  "source": "Tashbar picture order W13H4-1 (job W13 helper), 2026-11-26",
+  "licence": "made for Tashbar Baltimore with an AI image tool, owned by the school",
+  "author": "Tashbar Baltimore"
+ }
+}, {
+ "WRIT.ESSAY.L03.07|@today": {
+  "id": "core-w13-readaloud-today",
+  "mark": []
+ }
+});
+</script>

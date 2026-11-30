@@ -268,78 +268,78 @@ var SCI_K8 = [["SCI.PHYS.L01.01","Sun Warms","Sun and Sky — Observe: what do I
 ["SCI.MATT.L06.02","Mixtures and Solutions","Matter and Its Changes — Measure mass and volume"],
 ["SCI.MATT.L06.03","Nothing Is Lost","Matter and Its Changes — Measure mass and volume"],
 ["SCI.MATT.L06.04","Ice Floats!","Matter and Its Changes — Measure mass and volume"],
-["SCI.SKY.L07.01","Gravity Holds the Planets","Gravity and Orbits — Read patterns in orbit data"],
-["SCI.SKY.L07.02","Why We Have Seasons","Gravity and Orbits — Read patterns in orbit data"],
-["SCI.SKY.L07.03","Eclipses","Gravity and Orbits — Read patterns in orbit data"],
-["SCI.SKY.L07.04","The Molad: Chazal’s Calculation","Gravity and Orbits — Read patterns in orbit data"],
+["SCI.SKY.L07.01","Gravity Pulls Everything","Gravity and Orbits — Read patterns in orbit data"],
+["SCI.SKY.L07.02","Falling Together","Gravity and Orbits — Read patterns in orbit data"],
+["SCI.SKY.L07.03","Orbits: Falling Around","Gravity and Orbits — Read patterns in orbit data"],
+["SCI.SKY.L07.04","Satellites at Work","Gravity and Orbits — Read patterns in orbit data"],
 ["SCI.LAND.L07.01","Layers of the Earth","The Ground Beneath Us — Model the earth’s layers"],
 ["SCI.LAND.L07.02","Volcanoes","The Ground Beneath Us — Model the earth’s layers"],
 ["SCI.LAND.L07.03","Earthquakes and Staying Safe","The Ground Beneath Us — Model the earth’s layers"],
 ["SCI.LAND.L07.04","Moving Ground, Measured Today","The Ground Beneath Us — Model the earth’s layers"],
-["SCI.ANIM.L07.01","Each After Its Kind","Sorting Living Things — Classify with a key"],
-["SCI.ANIM.L07.02","Mammals, Birds, Reptiles, Amphibians and Fish","Sorting Living Things — Classify with a key"],
-["SCI.ANIM.L07.03","Insects and Spiders","Sorting Living Things — Classify with a key"],
-["SCI.ANIM.L07.04","Kosher Fish: Fins and Scales","Sorting Living Things — Classify with a key"],
-["SCI.PLANT.L07.01","Flowering and Non-flowering Plants","The Plant Kingdom — Classify with a key"],
-["SCI.PLANT.L07.02","Germination Experiment","The Plant Kingdom — Classify with a key"],
-["SCI.PLANT.L07.03","Kilayim and Grafting","The Plant Kingdom — Classify with a key"],
-["SCI.PLANT.L07.04","Fungi: Not Plants at All","The Plant Kingdom — Classify with a key"],
-["SCI.BODY.L07.01","The Eye: Faster Than Any Camera","Senses and the Brain — Measure reaction time and graph it"],
-["SCI.BODY.L07.02","The Ear and Balance","Senses and the Brain — Measure reaction time and graph it"],
-["SCI.BODY.L07.03","The Brain","Senses and the Brain — Measure reaction time and graph it"],
-["SCI.BODY.L07.04","Reflexes","Senses and the Brain — Measure reaction time and graph it"],
+["SCI.ANIM.L07.01","Backbone or Not","Sorting Living Things — Classify with a key"],
+["SCI.ANIM.L07.02","The Five Vertebrate Groups","Sorting Living Things — Classify with a key"],
+["SCI.ANIM.L07.03","Insect or Spider?","Sorting Living Things — Classify with a key"],
+["SCI.ANIM.L07.04","Groups Inside Groups","Sorting Living Things — Classify with a key"],
+["SCI.PLANT.L07.01","Flowering or Not?","The Plant Kingdom — Classify with a key"],
+["SCI.PLANT.L07.02","The Germination Experiment","The Plant Kingdom — Classify with a key"],
+["SCI.PLANT.L07.03","Fungi: Not a Plant","The Plant Kingdom — Classify with a key"],
+["SCI.PLANT.L07.04","Plant Families","The Plant Kingdom — Classify with a key"],
+["SCI.BODY.L07.01","Count the Beats","Healthy Habits by the Numbers — Measure and graph your own data"],
+["SCI.BODY.L07.02","Sleep Log Detective","Healthy Habits by the Numbers — Measure and graph your own data"],
+["SCI.BODY.L07.03","The Germ Trail Test","Healthy Habits by the Numbers — Measure and graph your own data"],
+["SCI.BODY.L07.04","Read the Label","Healthy Habits by the Numbers — Measure and graph your own data"],
 ["SCI.MATT.L07.01","Mirrors and Reflection","Light and Sound — Graph and compare measurements"],
 ["SCI.MATT.L07.02","Rainbows and Refraction","Light and Sound — Graph and compare measurements"],
 ["SCI.MATT.L07.03","Pitch and Volume","Light and Sound — Graph and compare measurements"],
 ["SCI.MATT.L07.04","Lightning, Then Thunder","Light and Sound — Graph and compare measurements"],
-["SCI.SKY.L08.01","Latitude and the North Star","Navigating by the Heavens — Use models and maps"],
-["SCI.SKY.L08.02","Kiddush HaChodesh","Navigating by the Heavens — Use models and maps"],
-["SCI.SKY.L08.03","How Planets Move","Navigating by the Heavens — Use models and maps"],
-["SCI.SKY.L08.04","Satellites and GPS","Navigating by the Heavens — Use models and maps"],
-["SCI.LAND.L08.01","Layers of the Air","The Air Around Us — Model the atmosphere"],
-["SCI.LAND.L08.02","Air Pressure","The Air Around Us — Model the atmosphere"],
-["SCI.LAND.L08.03","Fronts and Forecasts","The Air Around Us — Model the atmosphere"],
-["SCI.LAND.L08.04","Kinds of Clouds","The Air Around Us — Model the atmosphere"],
-["SCI.ANIM.L08.01","Navigators of the Sky","Navigators of the Sky — Model how animals find their way"],
-["SCI.ANIM.L08.02","Navigators of the Sea","Navigators of the Sky — Model how animals find their way"],
-["SCI.ANIM.L08.03","Animal Architects","Navigators of the Sky — Model how animals find their way"],
-["SCI.ANIM.L08.04","Ants and Teamwork","Navigators of the Sky — Model how animals find their way"],
-["SCI.PLANT.L08.01","Pipes in a Plant","Inside a Plant — Draw and label a model"],
-["SCI.PLANT.L08.02","Food Factories","Inside a Plant — Draw and label a model"],
-["SCI.PLANT.L08.03","Plants Respond","Inside a Plant — Draw and label a model"],
-["SCI.PLANT.L08.04","The Masada Date Palm","Inside a Plant — Draw and label a model"],
-["SCI.BODY.L08.01","Cells: Building Blocks","Cells and Body Systems — Model a cell"],
-["SCI.BODY.L08.02","Parts of a Cell","Cells and Body Systems — Model a cell"],
-["SCI.BODY.L08.03","Systems Working Together","Cells and Body Systems — Model a cell"],
-["SCI.BODY.L08.04","The Body’s Defenders","Cells and Body Systems — Model a cell"],
-["SCI.MATT.L08.01","Atoms","Atoms and Elements — Use models of atoms"],
-["SCI.MATT.L08.02","The Periodic Table","Atoms and Elements — Use models of atoms"],
-["SCI.MATT.L08.03","Metals in the Torah","Atoms and Elements — Use models of atoms"],
-["SCI.MATT.L08.04","Compounds","Atoms and Elements — Use models of atoms"],
-["SCI.SKY.L09.01","How the Sun Shines","The Sun and Stars Up Close — Analyze light data"],
-["SCI.SKY.L09.02","Reading Starlight","The Sun and Stars Up Close — Analyze light data"],
-["SCI.SKY.L09.03","Measuring Huge Distances","The Sun and Stars Up Close — Analyze light data"],
-["SCI.SKY.L09.04","Birkas HaChamah","The Sun and Stars Up Close — Analyze light data"],
-["SCI.LAND.L09.01","Hurricanes","Hazards and Forecasting — Analyze weather data and explain"],
-["SCI.LAND.L09.02","Floods and Rivers","Hazards and Forecasting — Analyze weather data and explain"],
-["SCI.LAND.L09.03","Tsunamis","Hazards and Forecasting — Analyze weather data and explain"],
-["SCI.LAND.L09.04","Forecasting with Data","Hazards and Forecasting — Analyze weather data and explain"],
-["SCI.ANIM.L09.01","Traits and Genes","Traits Within Each Kind — Analyze patterns of traits"],
-["SCI.ANIM.L09.02","Predicting Traits","Traits Within Each Kind — Analyze patterns of traits"],
-["SCI.ANIM.L09.03","Variety Within a Kind","Traits Within Each Kind — Analyze patterns of traits"],
-["SCI.ANIM.L09.04","Engineers Learn from Creation","Traits Within Each Kind — Analyze patterns of traits"],
-["SCI.PLANT.L09.01","Populations and Communities","Ecosystems — Analyze population data"],
-["SCI.PLANT.L09.02","Energy Pyramids","Ecosystems — Analyze population data"],
-["SCI.PLANT.L09.03","Cycles of Matter","Ecosystems — Analyze population data"],
-["SCI.PLANT.L09.04","Shemitah: Resting the Land","Ecosystems — Analyze population data"],
-["SCI.BODY.L09.01","How the Body Fights Germs","Health and Healing — Analyze health data"],
-["SCI.BODY.L09.02","Food Energy and Calories","Health and Healing — Analyze health data"],
-["SCI.BODY.L09.03","The Heart Pump","Health and Healing — Analyze health data"],
-["SCI.BODY.L09.04","Healing Bones and Skin","Health and Healing — Analyze health data"],
-["SCI.MATT.L09.01","Physical and Chemical Changes","Chemical Reactions — Explain results with evidence"],
-["SCI.MATT.L09.02","Acids and Bases: Vinegar on Soda","Chemical Reactions — Explain results with evidence"],
-["SCI.MATT.L09.03","Nothing Lost, Nothing Gained","Chemical Reactions — Explain results with evidence"],
-["SCI.MATT.L09.04","Reactions and Energy","Chemical Reactions — Explain results with evidence"]];
+["SCI.SKY.L08.01","Air Has Weight","Weather Up Close — Read weather data and forecast"],
+["SCI.SKY.L08.02","High Runs to Low","Weather Up Close — Read weather data and forecast"],
+["SCI.SKY.L08.03","When Air Masses Meet","Weather Up Close — Read weather data and forecast"],
+["SCI.SKY.L08.04","Be the Forecaster","Weather Up Close — Read weather data and forecast"],
+["SCI.LAND.L08.01","Three Kinds of Rock","The Rock Cycle — Read rock layers and model the cycle"],
+["SCI.LAND.L08.02","Break, Carry, Drop","The Rock Cycle — Read rock layers and model the cycle"],
+["SCI.LAND.L08.03","Reading the Layers","The Rock Cycle — Read rock layers and model the cycle"],
+["SCI.LAND.L08.04","Round the Rock Cycle","The Rock Cycle — Read rock layers and model the cycle"],
+["SCI.ANIM.L08.01","Arrows Follow the Energy","Food Webs and Energy Flow — Model how energy moves"],
+["SCI.ANIM.L08.02","Reading a Food Web","Food Webs and Energy Flow — Model how energy moves"],
+["SCI.ANIM.L08.03","The Ten Percent Pyramid","Food Webs and Energy Flow — Model how energy moves"],
+["SCI.ANIM.L08.04","Matter Loops, Energy Flows","Food Webs and Energy Flow — Model how energy moves"],
+["SCI.PLANT.L08.01","Built from Cells","Cells Up Close — Use a microscope and label a cell"],
+["SCI.PLANT.L08.02","Using the Microscope","Cells Up Close — Use a microscope and label a cell"],
+["SCI.PLANT.L08.03","Plant Cell or Animal Cell?","Cells Up Close — Use a microscope and label a cell"],
+["SCI.PLANT.L08.04","Cell Parts at Work","Cells Up Close — Use a microscope and label a cell"],
+["SCI.BODY.L08.01","The Ruler Drop","Body in Action Lab — Measure, calculate and stay safe"],
+["SCI.BODY.L08.02","Water Math","Body in Action Lab — Measure, calculate and stay safe"],
+["SCI.BODY.L08.03","First Aid First Steps","Body in Action Lab — Measure, calculate and stay safe"],
+["SCI.BODY.L08.04","Eye Break Planner","Body in Action Lab — Measure, calculate and stay safe"],
+["SCI.MATT.L08.01","Tiny Building Blocks","Atoms and Chemical Change — Use models of atoms"],
+["SCI.MATT.L08.02","Atoms Join Up","Atoms and Chemical Change — Use models of atoms"],
+["SCI.MATT.L08.03","Physical or Chemical?","Atoms and Chemical Change — Use models of atoms"],
+["SCI.MATT.L08.04","Count Both Sides","Atoms and Chemical Change — Use models of atoms"],
+["SCI.SKY.L09.01","Shrink the Solar System","Space by the Numbers — Scale distances and light time"],
+["SCI.SKY.L09.02","Astronomical Units","Space by the Numbers — Scale distances and light time"],
+["SCI.SKY.L09.03","Light Takes Time","Space by the Numbers — Scale distances and light time"],
+["SCI.SKY.L09.04","Planet Data Detective","Space by the Numbers — Scale distances and light time"],
+["SCI.LAND.L09.01","Where Things Come From","Resources at Home — Measure and calculate what a home uses"],
+["SCI.LAND.L09.02","Read the Water Meter","Resources at Home — Measure and calculate what a home uses"],
+["SCI.LAND.L09.03","Watts Times Hours","Resources at Home — Measure and calculate what a home uses"],
+["SCI.LAND.L09.04","Rain Gauge Data","Resources at Home — Measure and calculate what a home uses"],
+["SCI.ANIM.L09.01","Built for the Job","Built to Survive — Explain how traits help animals survive"],
+["SCI.ANIM.L09.02","Leave, Sleep or Stay","Built to Survive — Explain how traits help animals survive"],
+["SCI.ANIM.L09.03","Hide or Warn","Built to Survive — Explain how traits help animals survive"],
+["SCI.ANIM.L09.04","Copy the Design","Built to Survive — Explain how traits help animals survive"],
+["SCI.PLANT.L09.01","Parent or Place?","Seeds of the Family — Predict traits with a Punnett square"],
+["SCI.PLANT.L09.02","Count the Pods","Seeds of the Family — Predict traits with a Punnett square"],
+["SCI.PLANT.L09.03","Fill the Four Boxes","Seeds of the Family — Predict traits with a Punnett square"],
+["SCI.PLANT.L09.04","Copy or Mix?","Seeds of the Family — Predict traits with a Punnett square"],
+["SCI.BODY.L09.01","The Defense Team","The Healing Body — Explain how the body heals"],
+["SCI.BODY.L09.02","Blood on the Move","The Healing Body — Explain how the body heals"],
+["SCI.BODY.L09.03","Mending Bones","The Healing Body — Explain how the body heals"],
+["SCI.BODY.L09.04","Scrape to Scab","The Healing Body — Explain how the body heals"],
+["SCI.MATT.L09.01","Clues of a Reaction","Reaction Lab — Explain results with evidence"],
+["SCI.MATT.L09.02","Acid, Base or Neutral?","Reaction Lab — Explain results with evidence"],
+["SCI.MATT.L09.03","Weigh Before and After","Reaction Lab — Explain results with evidence"],
+["SCI.MATT.L09.04","Hot or Cold Reactions","Reaction Lab — Explain results with evidence"]];
 var SCI_HS = [["SCI.SKY.L10.01","Motions of the Sky","Sun, Moon and Calendar — Measure angles and time"],
 ["SCI.SKY.L10.02","The Moon’s Orbit and Phases","Sun, Moon and Calendar — Measure angles and time"],
 ["SCI.SKY.L10.03","Eclipses and Their Prediction","Sun, Moon and Calendar — Measure angles and time"],
@@ -520,8 +520,10 @@ var SS_K12 = [["SS.COMM.L01.01", "My Family", ""],
 ["SS.ECON.L13.01", "Measuring an Economy", ""],
 ["SS.ECON.L13.02", "Government and the Economy", ""],
 ["SS.CIV.L13.04", "The Jewish Community and Public Life", ""]];
+/* Core Growth (job T, 2026-11-24): new skills listed in src/CoreData<Job>.js join these ladders here (CoreSkills.js), once. */
+function plCore_() { try { if (typeof coreMerge_ === 'function') coreMerge_(); } catch (e) {} }
 /* TL-041: one list per subject that has a skill-by-skill path (Math, Reading; Science added SCI-PAGE 2026-11-10). */
-function plList_(k) { return k === 'READ' ? READ_K8 : k === 'MATH' ? MATH_K8 : k === 'SCI' ? SCI_K8 : k === 'LANG' ? LANG_K8 : k === 'SOC' ? SS_K12 : (k === 'COMP' || k === 'HEB') ? plIdxList_(k) : null; }
+function plList_(k) { plCore_(); return k === 'READ' ? READ_K8 : k === 'MATH' ? MATH_K8 : k === 'SCI' ? SCI_K8 : k === 'LANG' ? LANG_K8 : k === 'SOC' ? SS_K12 : (k === 'COMP' || k === 'HEB') ? plIdxList_(k) : null; }
 /* HoS 2026-11-20 ("a lot of screens don't go where they're supposed to"): Computing and Lashon Hakodesh have real lessons at every level
    (CurriculumIndex.js), and staff can place a boy in them, but they had no list here, so his map showed the subject with nothing to play
    (it even said CLEARED). Their list is now read from the curriculum index: every lesson of that subject, level by level, in id order. */
@@ -567,12 +569,12 @@ function plMathPath_(start) { var ids = MATH_K8.map(function (x) { return x[0]; 
 function plBand_(level) { return level <= 4 ? 'A' : level <= 6 ? 'B' : level <= 8 ? 'C' : 'D'; }
 /* Skills that already have playable lessons, read from the student page itself so this list never drifts. */
 function plBuilt_() {
-  var c = CacheService.getScriptCache(), hit = c.get('pl_built_v13');
+  var c = CacheService.getScriptCache(), hit = c.get('pl_built_v14');
   if (hit) return JSON.parse(hit);
-  var html = HtmlService.createHtmlOutputFromFile('QuestPage').getContent() + plFileText_('MathMore') + plFileText_('ReadMore') + plFileText_('ScienceMore') + plFileText_('ScienceMore2') + plFileText_('ElectivesMore') + plFileText_('ComputingMore') + plFileText_('LifeMore') + plFileText_('SocialMore') + plFileText_('OneBiteDataRead'), re = /['"]((?:MATH|READ|WRIT|LANG|VOC|SCI|ELEC|COMP|LIFE|SS)\.[A-Z]+\.L\d\d\.\d\d(?:\.[a-z])?)['"]\s*\]?\s*[:=]\s*\{\s*["']?name["']?\s*:/g, m, out = [];
+  var html = HtmlService.createHtmlOutputFromFile('QuestPage').getContent() + plFileText_('MathMore') + plFileText_('ReadMore') + plFileText_('ScienceMore') + plFileText_('ScienceMore2') + plFileText_('ElectivesMore') + plFileText_('ComputingMore') + plFileText_('LifeMore') + plFileText_('SocialMore') + plFileText_('OneBiteDataRead') + (typeof coreFiles_ === 'function' ? coreFiles_().filter(function (n) { return CORE_TOOL_FILES.indexOf(n) < 0; }).map(function (n) { return plFileText_(n); }).join('') : '') /* Core Growth data files (CoreSkills.js) */, re = /['"]((?:MATH|READ|WRIT|LANG|VOC|SCI|ELEC|COMP|LIFE|SS)\.[A-Z]+\.L\d\d\.\d\d(?:\.[a-z])?)['"]\s*\]?\s*[:=]\s*\{\s*["']?name["']?\s*:/g, m, out = [];
   while ((m = re.exec(html))) if (out.indexOf(m[1]) < 0) out.push(m[1]);
   ['COMP', 'HEB'].forEach(function (k) { plIdxList_(k).forEach(function (x) { if (out.indexOf(x[0]) < 0) out.push(x[0]); }); });   /* lessons in other packs (KodeshMore for HEB), listed in the curriculum index */
-  c.put('pl_built_v13', JSON.stringify(out), 300);
+  c.put('pl_built_v14', JSON.stringify(out), 300);
   return out;
 }
 /* Called by msLoad (MiddleSchool.gs): what this boy's own page follows. */
@@ -592,7 +594,8 @@ function plPlanFor_(sid, ranges) {
   }
   Object.keys(p).forEach(function (k) { if (!out[k]) out[k] = { level: p[k].level }; });
   try { if (typeof pfPlanPatch_ === 'function') pfPlanPatch_(String(sid), p, out); } catch (e) {}   /* PATHFINDER: gap fillers first */
-  try { if (typeof pfLcPlanPatch_ === 'function') pfLcPlanPatch_(String(sid), out); } catch (e) {}   /* LEVEL CHECK (PathfinderLevel.js): skills he already knows are skipped */
+  try { if (typeof pfLcPlanPatch_ === 'function') pfLcPlanPatch_(String(sid), out); } catch (e) {}
+  try { if (typeof coreUnitPlanPatch_ === 'function') coreUnitPlanPatch_(String(sid), out); } catch (e) {}   /* CORE GROWTH unit pre-check (CoreChecks.js): skills he showed he knows are skipped */   /* LEVEL CHECK (PathfinderLevel.js): skills he already knows are skipped */
   return { ranges: r, place: out };
 }
 
@@ -607,7 +610,7 @@ function plMastered_() {
   return out;
 }
 function plLoad(token) {
-  plStaff_(token);
+  plStaff_(token); plCore_();
   return { version: PL.VERSION, subjects: PL.SUBJECTS, worlds: PL.WORLDS, math: MATH_K8, read: READ_K8, sci: SCI_K8, lang: LANG_K8, built: plBuilt_(), students: plRoster_(), place: plPlacements_(), groups: plGroups_(), checks: plChecks_(), mastered: plMastered_() };
 }
 function plLocked_(fn) { var l = LockService.getScriptLock(); l.waitLock(20000); try { PL_CACHE_ = null; return fn(); } finally { PL_CACHE_ = null; l.releaseLock(); } }
@@ -681,3 +684,4 @@ function plSelfTest() {
 
 /* Editor helper for the TEST student only (TEST-01, Head of School 2026-11-08). Sets his Math level so a tester can play that level. Change lvl, run, log it in HQ. */
 function plPlaceTestStudent() { var lvl = 4; return plLocked_(function () { plUpsert_('TEST-01', 'MATH', lvl, '', 'test'); Logger.log('TEST-01 placed at Math Level ' + lvl); return lvl; }); }
+plCore_();   /* Core Growth: on the server every src/*.js runs in name order, so the CoreData<Job>.js lists and CoreSkills.js are already loaded here */

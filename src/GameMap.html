@@ -19,9 +19,16 @@
 if(typeof render!=='function'||typeof A==='undefined') return;
 const GM=window.GM=window.GM||{};
 if(GM.on) return; GM.on=true;
-GM.tab='map'; GM.view='path'; GM.world=''; GM.sig=''; GM.sid=''; GM.fetching=false;
+GM.tab='home'; GM.view='path'; GM.world=''; GM.sig=''; GM.sid=''; GM.fetching=false;
 const WORLDS={MATH:['🧮','Math'],READ:['📖','Reading'],LANG:['✍️','Writing'],SCI:['🔬','Science'],SOC:['🌍','Social Studies'],COMP:['💻','Computing'],HEB:['🔤','Lashon Hakodesh'],ELEC:['🛠️','Electives'],VOC:['🧰','Trades'],LIFE:['💰','Life & Money'],
  'K:KRI':['🔤','Kriyah'],'K:CHU':['📜','Chumash'],'K:RAS':['✒️','Rashi'],'K:MSH':['📚','Mishnayos'],'K:GEM':['🏛️','Gemara']};
+/* Game Map art (HoS yes 2026-11-26, picture order SWEEP-1): painted world badges and the boss castle from the shared art library.
+   A subject with no badge keeps its emoji. Pictures are decoration (alt=""): every place they show already says the subject in words. */
+const GM_ART={MATH:'core-gm-world-math.webp',READ:'core-gm-world-reading.webp',LANG:'core-gm-world-writing.webp',SCI:'core-gm-world-science.webp',SOC:'core-gm-world-social-studies.webp',COMP:'core-gm-world-computing.webp','K:CHU':'core-gm-world-chumash.webp','K:GEM':'core-gm-world-gemara.webp'};
+/* the same address rule as the theme tune: the site serves the library at /pics/; anywhere else, the live site */
+function gmPic(f){ const b=/\.web\.app$|\.firebaseapp\.com$|^localhost$|^127\./.test(location.hostname)?'/pics/':'https:'+'/'+'/tashbar-learning-live.web.app/pics/'; return '<img class="gm-art" src="'+b+f+'" alt="" draggable="false">'; }
+function gmIco(k,emo){ return GM_ART[k]?gmPic(GM_ART[k]):emo; }
+const GM_CASTLE=()=>gmPic('core-gm-castle.webp');
 const ORDER=['MATH','K:CHU','READ','K:GEM','K:MSH','K:RAS','K:KRI','LANG','HEB','SCI','SOC','LIFE','COMP','ELEC','VOC'];
 const RANKS=[[0,'🥉','Bronze'],[10,'🥈','Silver'],[30,'🥇','Gold'],[60,'💎','Platinum'],[100,'💠','Diamond'],[160,'👑','Legend']];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -36,7 +43,7 @@ body.gm-on #gm{display:block}
 #gm *{box-sizing:border-box}
 #gm .gm-sky{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 88% 6%,rgba(255,240,150,.95) 0 34px,rgba(255,220,90,.35) 35px 70px,transparent 71px),radial-gradient(60px 26px at 14% 18%,rgba(255,255,255,.75),transparent),radial-gradient(80px 30px at 22% 20%,rgba(255,255,255,.6),transparent),radial-gradient(70px 26px at 70% 38%,rgba(255,255,255,.55),transparent),radial-gradient(90px 30px at 30% 62%,rgba(255,255,255,.45),transparent),radial-gradient(80px 28px at 80% 78%,rgba(255,255,255,.45),transparent)}
 #gm .gm-in{position:relative;max-width:640px;margin:0 auto;padding:12px 16px calc(330px + env(safe-area-inset-bottom,0px))}
-#gm .gm-top{position:sticky;top:0;z-index:3;margin:-12px -16px 0;padding:12px 16px 4px;background:#7B61FF;box-shadow:0 0 0 100vmax #7B61FF;clip-path:inset(0 -100vmax 0 -100vmax);border-bottom:2px solid rgba(255,255,255,.08)}
+#gm .gm-top{position:sticky;top:0;z-index:3;margin:-12px -16px 0;padding:12px 16px 22px;background:#7B61FF;box-shadow:0 0 0 100vmax #7B61FF;clip-path:inset(0 -100vmax 0 -100vmax);border-bottom:2px solid rgba(255,255,255,.08)}
 #gm .gm-hud{display:flex;gap:6px;align-items:center;padding-right:96px;min-height:40px}
 #gm .gm-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.42);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:5px 9px;font-weight:900;font-size:14px;color:#fff;white-space:nowrap;font-family:inherit}
 #gm .gm-rank{background:linear-gradient(135deg,#FFE259,#FFA751);color:#3A1C00;border:0}
@@ -181,7 +188,8 @@ body.gm-k2 #gm-nav button{font-size:13px}
 #gm .gm-score b{display:block;font-size:24px;color:#39FF88;font-family:'JetBrains Mono',ui-monospace,monospace}
 #gm .gm-score small{font-size:10px;color:#A9A6E8;font-weight:900;letter-spacing:.06em}
 #gm .gm-chest{margin-top:10px;border-radius:14px;padding:9px 12px;background:rgba(255,216,77,.12);border:2px solid rgba(255,216,77,.4);font-weight:800;font-size:13px;color:#FFE9A8}
-#gm .gm-cta{position:fixed;left:50%;transform:translateX(-50%);width:min(608px,calc(100% - 24px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:31}
+#gm .gm-cta{position:fixed;left:50%;transform:translateX(-50%);width:min(608px,calc(100% - 24px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:31}
+@media (max-width:600px){#gm .gm-cta{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 #gm .gm-cta .gm-play{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #gm .gm-play2 small{display:block;margin-top:3px;font-size:13px;font-style:normal;text-transform:none;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
 #gm .gm-lock{margin-top:16px;border-radius:24px;padding:20px 16px;text-align:center;background:rgba(0,0,0,.35);border:3px dashed rgba(255,255,255,.25)}
@@ -209,10 +217,10 @@ body.gm-k2 #gm-nav{--gmhalo:70px}
 #gm-nav .cnt{position:absolute;top:6px;left:calc(50% + 8px);min-width:20px;height:20px;border-radius:10px;background:#FF2E63;color:#fff;font-size:12px;line-height:20px;text-align:center;padding:0 5px;letter-spacing:0}
 #gm-cel{position:fixed;inset:0;z-index:10010;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-family:var(--display,'Rubik'),'Inter',system-ui,sans-serif;
  background:radial-gradient(circle at 50% 38%,#FFB800 0%,#FF3C7A 38%,#4A0A6A 75%,#14042A 100%)}
-#gm-cel .rays{position:absolute;left:50%;top:38%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:gmspin 1.6s cubic-bezier(.2,.8,.3,1) both}
+#gm-cel:not(.shw-cel) .rays{position:absolute;left:50%;top:38%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:gmspin 1.6s cubic-bezier(.2,.8,.3,1) both}
 #gm-cel .bx{position:relative;width:min(440px,calc(100% - 32px));text-align:center}
 #gm-cel .s{font-size:14px;font-weight:900;letter-spacing:.24em;color:#FFF3A6}
-#gm-cel h1{margin:6px 0 0;font-size:58px;line-height:.92;font-weight:900;font-style:italic;text-transform:uppercase;text-shadow:0 6px 0 #7A0B3A,0 0 30px rgba(255,255,255,.4);animation:gmpop .55s cubic-bezier(.2,1.6,.4,1) both}
+#gm-cel:not(.shw-cel) h1{margin:6px 0 0;font-size:58px;line-height:.92;font-weight:900;font-style:italic;text-transform:uppercase;text-shadow:0 6px 0 #7A0B3A,0 0 30px rgba(255,255,255,.4);animation:gmpop .55s cubic-bezier(.2,1.6,.4,1) both}
 #gm-cel .ic{font-size:110px;line-height:1.1;margin:14px 0 4px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));animation:gmpop .6s .12s cubic-bezier(.2,1.6,.4,1) both}
 #gm-cel .stars{font-size:44px;letter-spacing:6px}
 #gm-cel .loot{margin:14px 0 0;background:rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.3);border-radius:22px;padding:10px 14px;text-align:left}
@@ -220,9 +228,9 @@ body.gm-k2 #gm-nav{--gmhalo:70px}
 #gm-cel .loot b{color:#FFE259;text-align:right}
 #gm-cel .loot .paid b{color:#39FF88}
 #gm-cel .row{display:flex;gap:8px;margin-top:16px}
-#gm-cel button{flex:1;border:0;border-radius:18px;padding:15px 10px;font-family:inherit;font-weight:900;font-size:22px;font-style:italic;text-transform:uppercase;color:#2B1400;background:linear-gradient(180deg,#FFF06A,#FFB800);box-shadow:0 6px 0 #B36B00;cursor:pointer}
-#gm-cel button.alt{flex:0 0 auto;font-size:16px;color:#fff;background:rgba(0,0,0,.3);box-shadow:0 6px 0 rgba(0,0,0,.35)}
-#gm-cel button:active{transform:translateY(5px);box-shadow:0 1px 0 #B36B00}
+#gm-cel:not(.shw-cel) button{flex:1;border:0;border-radius:18px;padding:15px 10px;font-family:inherit;font-weight:900;font-size:22px;font-style:italic;text-transform:uppercase;color:#2B1400;background:linear-gradient(180deg,#FFF06A,#FFB800);box-shadow:0 6px 0 #B36B00;cursor:pointer}
+#gm-cel:not(.shw-cel) button.alt{flex:0 0 auto;font-size:16px;color:#fff;background:rgba(0,0,0,.3);box-shadow:0 6px 0 rgba(0,0,0,.35)}
+#gm-cel:not(.shw-cel) button:active{transform:translateY(5px);box-shadow:0 1px 0 #B36B00}
 #gm-cel .cf{position:absolute;top:-20px;width:10px;height:6px;border-radius:2px;animation:gmfall 1.8s cubic-bezier(.3,.6,.5,1) both}
 @keyframes gmspin{from{transform:rotate(-30deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
 @keyframes gmpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
@@ -264,6 +272,8 @@ body.gm-k2 #gm-nav{--gmhalo:70px}
 #gm .gm-ladder span{flex:1;border-radius:10px;padding:5px 0;font-size:20px;background:rgba(255,255,255,.06);filter:grayscale(1);opacity:.45}
 #gm .gm-ladder span.got{filter:none;opacity:1;background:rgba(255,226,89,.16)}
 #gm .gm-ladder span.cur{outline:3px solid #FFE259}
+#gm .gm-rkp{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+#gm .gm-stk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#gm .gm-stk .tlk-box{display:grid;width:100%;box-sizing:border-box;text-align:left;padding:12px 14px}#gm .gm-stk .tlk-box b{font-size:30px}
 #gm .gm-stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 #gm .gm-stat div{border-radius:18px;padding:12px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12)}
 #gm .gm-stat b{display:block;font-size:32px;font-weight:900;line-height:1.05}
@@ -332,8 +342,8 @@ body.gm-nav .stbox{background:#140A44;color:#F4F2FF;border:3px solid #FFD84D;box
 body.gm-nav .sthead{background:linear-gradient(120deg,#FF2E63,#B5179E 50%,#7C4DFF)}
 body.gm-nav .sthead h2{font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
 body.gm-nav .stbal b{color:#FFE259;text-shadow:0 3px 0 rgba(0,0,0,.25)}
-body.gm-nav .sttabs button{background:rgba(0,0,0,.28);color:#fff}
-body.gm-nav .sttabs button.on{background:#140A44;color:#FFE259}
+body.gm-nav .sttabs button:not(.tlk){background:rgba(0,0,0,.28);color:#fff}
+body.gm-nav .sttabs button.on:not(.tlk){background:#140A44;color:#FFE259}
 body.gm-nav .stintro{color:#C9C4FF}
 body.gm-nav .stcard{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#F4F2FF;box-shadow:none}
 body.gm-nav .stcard h4{color:#fff}
@@ -406,10 +416,12 @@ body.gm-nav .stkpis b{color:#39FF88!important}body.gm-nav .stkpis small,body.gm-
 #gm-room{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:linear-gradient(180deg,#7B61FF 0%,#4F8CFF 48%,#22B8F0 100%);color:#fff;font-family:var(--display,'Rubik'),'Inter',system-ui,sans-serif}
 #gm-room .hd{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#7B61FF;border-bottom:2px solid rgba(255,255,255,.1)}
 #gm-room .hd b{flex:1;font-size:20px;font-weight:900;font-style:italic;text-transform:uppercase}
-#gm-room .hd button{border:0;border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:900;font-size:15px;color:#2B1400;background:linear-gradient(180deg,#FFF06A,#FFB800);box-shadow:0 4px 0 #B36B00;cursor:pointer}
+#gm-room .hd button:not(.tlk){border:0;border-radius:14px;padding:10px 14px;font-family:inherit;font-weight:900;font-size:15px;color:#2B1400;background:linear-gradient(180deg,#FFF06A,#FFB800);box-shadow:0 4px 0 #B36B00;cursor:pointer}
 #gm-room .bd{flex:1;overflow:auto;padding:14px}
 #gm-room .bd>*{max-width:900px;margin-left:auto!important;margin-right:auto!important}
-#gm-room .bd .panel,#gm-room .bd section{border-radius:22px!important}
+#gm-room .bd .panel,#gm-room .bd section{border-radius:22px!important;color:#1E1B4B}   /* the room is white text; its panels are white cards, so their words are dark (the titles were invisible) */
+#gm-room .bd .tlk-pill{border:0!important;box-shadow:none!important;text-transform:none;letter-spacing:0}#gm-room .bd .tlk-pill.tlk-money{background:var(--tlk-money-bg)!important;color:var(--tlk-money-fg)!important}#gm-room .bd .tlk-pill.tlk-prog{background:var(--tlk-prog-bg)!important;color:var(--tlk-prog-fg)!important}#gm-room .bd .tlk-pill.tlk-rank{background:var(--tlk-rank-bg)!important;color:var(--tlk-rank-fg)!important}
+#gm-room .bd .tier.tlk-pill{font-size:11px;padding:2px 8px;align-self:flex-start;width:max-content}#gm-room .bd .p3h .tlk-quiet{margin-left:auto}#gm-room .bd .p3shab.tlk,#gm-room .bd .tlk-main.tlk-wide{margin-top:12px}
 #gm-room [id^=p3w]{color:#5B3FD9!important;-webkit-text-fill-color:#5B3FD9!important}
 body.gm-nav .hpdraw{background:rgba(10,7,38,.8)!important}
 body.gm-nav .hpsheet{border-left:4px solid #FFD84D!important;box-shadow:-10px 0 40px rgba(0,0,0,.5)!important;background:linear-gradient(180deg,#7B61FF 0%,#4F8CFF 48%,#22B8F0 100%)!important;color:#fff}
@@ -418,6 +430,118 @@ body.gm-nav #hlx-shelf{background:rgba(10,7,38,.82)!important}
 body.gm-nav #hlx-shelf .sh-in{border:4px solid #FFD84D;box-shadow:0 0 0 4px #3B1E8F,0 30px 70px rgba(0,0,0,.55)}
 body.gm-nav #hlx-shelf .sh-hd h2{font-style:italic;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){#gm .gm-n:active,#gm .gm-play:active,#gm .gm-say:active{transform:none}#gm .gm-n:active{transform:translate(-50%,-50%)}}
+/* ===== HOME: bright, crisp, calm (HoS 2026-11-23) ===== */
+body.gm-home #gm{background:linear-gradient(180deg,#FFF7D6 0%,#FFFDF5 55%,#EAF7FF 100%);color:#1E1B4B}
+body.gm-home #gm .gm-sun{position:absolute;inset:0 0 auto 0;height:220px;pointer-events:none;background:radial-gradient(circle at 92% -10%,rgba(255,214,64,.55) 0 120px,transparent 260px)}
+#gm .gm-in.gm-wide{max-width:1000px;padding:22px 20px calc(28px + env(safe-area-inset-bottom,0px))}
+#gm .gm-hi{padding:4px 110px 14px 4px}
+#gm .gm-hi h1{margin:0;font-size:34px;line-height:1.1;font-weight:900;color:#1E1B4B;letter-spacing:-.01em}
+#gm .gm-hi p{margin:8px -110px 0 0;font-size:19px;font-weight:800;color:#3F3A7A;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#gm .gm-hi .dots{display:inline-flex;gap:6px}
+#gm .gm-hi .gm-out{margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+#gm .gm-hi .dots i{width:18px;height:18px;border-radius:50%;background:#E3E0F5;border:2px solid #C9C4EA}
+#gm .gm-hi .dots i.on{background:#22C55E;border-color:#15803D}
+#gm .gm-hts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#gm .gm-ht{position:relative;display:flex;flex-direction:column;height:270px;padding:0;border:3px solid #E6E2F7;border-radius:26px;background:#fff;color:#1E1B4B;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit;box-shadow:0 6px 0 #E6E2F7,0 10px 24px rgba(40,30,110,.08);-webkit-tap-highlight-color:transparent}
+#gm .gm-ht:active{transform:translateY(3px);box-shadow:0 3px 0 #E6E2F7}
+#gm .gm-ht:focus-visible{outline:4px solid #2563EB;outline-offset:3px}
+#gm .gm-ht .top{flex:0 0 50%;display:flex;align-items:center;justify-content:center;background:var(--c)}
+#gm .gm-ht .ic{font-size:84px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+#gm .gm-ht .bot{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 18px}
+#gm .gm-ht .bot b{font-size:28px;line-height:1.05;font-weight:900}
+#gm .gm-ht .bot small{font-size:16px;line-height:1.25;font-weight:700;color:#4B4880;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#gm .gm-ht .bot small b{font-size:inherit;color:#047857}
+#gm .gm-ht .bdg{position:absolute;top:12px;left:12px;background:#fff;color:#1E1B4B;font-weight:900;font-size:14px;letter-spacing:.04em;border-radius:12px;padding:6px 10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#gm .gm-ht.work{--c:linear-gradient(135deg,#FFD23F,#FF9F1C)}
+#gm .gm-ht.work.now{border-color:#FFB800;box-shadow:0 6px 0 #E09A00,0 0 0 6px rgba(255,200,0,.35),0 12px 28px rgba(255,160,0,.3)}
+#gm .gm-ht.work.now .bdg{background:#1E1B4B;color:#FFE259}
+#gm .gm-ht.map{--c:linear-gradient(135deg,#7DD3FC,#38BDF8)}
+#gm .gm-ht.food{--c:linear-gradient(135deg,#86EFAC,#34D399)}
+#gm .gm-ht.store{--c:linear-gradient(135deg,#F9A8D4,#F472B6)}
+#gm .gm-ht.arcade{--c:linear-gradient(135deg,#C4B5FD,#A78BFA)}
+#gm .gm-ht.arcade.locked .ic{opacity:.55}
+#gm .gm-ht.things{--c:linear-gradient(135deg,#FDBA74,#FB923C)}
+body.gm-home #gm .gm-none{background:#fff;color:#1E1B4B;border-radius:22px;margin-bottom:16px}
+body.gm-home #gm .gm-none p{color:#3F3A7A!important}body.gm-home #gm .gm-none h1{color:#1E1B4B!important;text-shadow:none!important}
+@media (max-width:760px){#gm .gm-hts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#gm .gm-ht{height:210px;border-radius:22px}#gm .gm-ht .ic{font-size:64px}#gm .gm-ht .bot{padding:8px 12px;gap:3px}#gm .gm-ht .bot b{font-size:22px}#gm .gm-ht .bot small{font-size:14px}#gm .gm-hi h1{font-size:27px}#gm .gm-hi p{font-size:16px}#gm .gm-hi{padding-right:60px}#gm .gm-hi p{margin-right:-60px}#gm .gm-ht .bdg{font-size:12px;top:8px;left:8px;padding:4px 8px}}
+#gm-nav .gm-homebtn{flex:1;flex-direction:row;gap:12px;font-size:22px;color:#1E1B4B;letter-spacing:.02em}
+#gm-nav .gm-homebtn b{font-size:32px}
+body.gm-home #gm-nav{display:none!important}
+#gm-nav{display:none!important}
+#gm .gm-hud{gap:8px}@media (max-width:760px){body:has(#bbx-door):not(.gm-home) #gm .gm-hud{flex-wrap:wrap;row-gap:8px;padding-right:200px}}#gm .gm-hud .tlk-home,#gm .gm-hud .tlk-back{flex:none}
+
+/* bright pages (HoS 2026-11-23: "brighter and happier ... ADHD friendly"): his work, My things and Change subject match the home */
+body.gm-lite #gm{background:linear-gradient(180deg,#FFF7D6 0%,#FFFDF5 55%,#EAF7FF 100%)!important;color:#1E1B4B}
+body.gm-lite #gm .gm-sky{display:none}
+body.gm-lite #gm .gm-top{background:#FFF7D6!important;box-shadow:0 0 0 100vmax #FFF7D6!important;border-bottom:0!important}
+body.gm-lite #gm .gm-marq{background:#fff!important;border:3px solid #E6E2F7!important;box-shadow:0 6px 0 #E6E2F7!important}
+body.gm-lite #gm .gm-marq:before{display:none}
+body.gm-lite #gm .gm-marq .s{color:#6D28D9!important;font-size:14px!important}
+body.gm-lite #gm .gm-marq h1{color:#1E1B4B!important;text-shadow:none!important;font-style:normal!important;font-size:36px!important}
+body.gm-lite #gm .gm-marq small{color:#3F3A7A!important;font-size:17px!important}
+body.gm-lite #gm .gm-rd{background:#fff!important;border:3px solid #E6E2F7!important;color:#1E1B4B!important;padding:14px 16px!important;min-height:78px;box-shadow:none!important}
+body.gm-lite #gm .gm-rd .t{font-size:18px!important}body.gm-lite #gm .gm-rd .t small{font-size:15px!important;color:#4B4880;opacity:1!important}
+body.gm-lite #gm .gm-rd .n{background:#EEEAFB!important;color:#1E1B4B!important}
+body.gm-lite #gm .gm-rd .p{color:#6D28D9!important;font-size:13px!important}
+body.gm-lite #gm .gm-rd.live{background:linear-gradient(135deg,#FFE27A,#FFC53D)!important;border-color:#FFB800!important;box-shadow:0 0 0 5px rgba(255,200,0,.3)!important}
+body.gm-lite #gm .gm-rd.live .n{background:#1E1B4B!important;color:#FFE259!important}body.gm-lite #gm .gm-rd.live .p{color:#1E1B4B!important}
+body.gm-lite #gm .gm-rd.won{background:#ECFDF5!important;border-color:#34D399!important}body.gm-lite #gm .gm-rd.won .n{background:#22C55E!important;color:#fff!important}body.gm-lite #gm .gm-rd.won .p{color:#047857!important}
+body.gm-lite #gm .gm-rd.rebbe{background:#F0F9FF!important;border-color:#7DD3FC!important}
+body.gm-lite #gm .gm-rd.final{background:#FAF5FF!important;border-color:#E9D5FF!important}body.gm-lite #gm .gm-rd.final .n{background:#E9D5FF!important}
+body.gm-lite #gm .gm-rd.final.open{background:#ECFDF5!important;border-color:#34D399!important}
+body.gm-lite #gm .gm-chest{background:#FFFBEB!important;border-color:#FCD34D!important;color:#78350F!important;font-size:15px!important}
+body.gm-lite #gm .gm-pg,body.gm-lite #gm .gm-pg h1{color:#1E1B4B!important;text-shadow:none!important;font-style:normal!important}
+body.gm-lite #gm .gm-why{color:#3F3A7A!important;font-size:18px!important}
+body.gm-lite #gm .gm-shelf{border-color:#E6E2F7!important;box-shadow:0 6px 0 #E6E2F7!important;min-height:92px!important;font-size:23px!important}
+body.gm-lite #gm .gm-shelf i{font-size:44px!important}#gm .gm-art{display:inline-block;width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;pointer-events:none;-webkit-user-drag:none;border-radius:50%}#gm .gm-art[src*="core-gm-castle"]{border-radius:22%}#gm .gm-n .gm-art{width:74%;height:74%}#gm .gm-shelf i .gm-art{width:1em;height:1em}#gm .gm-unit b .gm-art{width:1.4em;height:1.4em;margin:-.2em .1em 0 0}.ic .gm-art{display:inline-block;width:1em;height:1em;object-fit:contain;vertical-align:middle;border-radius:22%}
+body.gm-lite #gm .gm-quiet{color:#3F3A7A!important}
+@media (max-width:760px){body:has(#bbx-door).gm-home #gm .gm-hi{padding-top:46px}}
+body.gm-home #tlmenu,body.gm-lite #tlmenu{--cm-dot:#1E1B4B!important}
+
+/* ===== ALL HIS PAGES BRIGHT (HoS 2026-11-23: "give it all the same look"): map, skill tree, trophies, arcade, money, lessons, my stuff.
+   White cards, dark crisp text, nothing moving in the background (no drifting statues or dark hills on the map). ===== */
+body.gm-lite #gm .gm-land,body.gm-lite #gm .gm-dec{display:none!important}
+body.gm-lite #gm .gm-path>svg path{stroke:#A78BFA!important}
+body.gm-lite #gm .gm-unit,body.gm-lite #gm .gm-none,body.gm-lite #gm .gm-lock,body.gm-lite #gm .gm-br,body.gm-lite #gm .gm-rk,body.gm-lite #gm .gm-stat div,body.gm-lite #gm .gm-learned div,body.gm-lite #gm .gm-bdg div,body.gm-lite #gm .gm-games div,
+body.gm-lite #gm .mm-story,body.gm-lite #gm .mm-mine,body.gm-lite #gm .gm-find,body.gm-lite #gm .gm-subj,body.gm-lite #gm .gm-quest,body.gm-lite #gm .gm-earn div,body.gm-lite #gm .gm-mgrid button:not(.big),body.gm-lite #gm .gm-pop,body.gm-lite #gm .gm-chip2:not(.on),body.gm-lite #gm .gm-acts button,body.gm-lite #gm .mm-tabs button:not(.on){
+ background:#fff!important;border:3px solid #E6E2F7!important;color:#1E1B4B!important;box-shadow:0 4px 0 #E6E2F7!important;text-shadow:none!important}
+body.gm-lite #gm .gm-lock,body.gm-lite #gm .gm-none{border-style:dashed!important;border-color:#D4CDF3!important}
+body.gm-lite #gm .gm-unit small,body.gm-lite #gm .gm-lock p,body.gm-lite #gm .gm-none p,body.gm-lite #gm .gm-rk small,body.gm-lite #gm .gm-stat small,body.gm-lite #gm .gm-learned small,body.gm-lite #gm .gm-subj .nx,body.gm-lite #gm .gm-subj .cnt,body.gm-lite #gm .gm-earn small,body.gm-lite #gm .mm-story .r small,body.gm-lite #gm .mm-story .r em,body.gm-lite #gm .gm-pop .k,body.gm-lite #gm .gm-done small{color:#4B4880!important}
+body.gm-lite #gm .gm-unit .left{color:#B45309!important}
+body.gm-lite #gm .gm-lock h1,body.gm-lite #gm .gm-none h1,body.gm-lite #gm .gm-done,body.gm-lite #gm .gm-subj .top,body.gm-lite #gm .gm-subj b,body.gm-lite #gm .gm-quest h3,body.gm-lite #gm .gm-quest div,body.gm-lite #gm .mm-story .r,body.gm-lite #gm .gm-find input,body.gm-lite #gm .gm-br .h{color:#1E1B4B!important;text-shadow:none!important}
+body.gm-lite #gm .gm-find input::placeholder{color:#7A76B0!important}
+body.gm-lite #gm .gm-sec,body.gm-lite #gm .gm-grp,body.gm-lite #gm .mm-h{color:#6D28D9!important;text-shadow:none!important}
+body.gm-lite #gm .gm-games div{filter:none!important;opacity:.7!important}
+/* map */
+body.gm-lite #gm .gm-n.u{background:#F1EEFC!important;border-color:#D4CDF3!important;box-shadow:0 6px 0 #D4CDF3!important;color:#8B87C9!important}
+body.gm-lite #gm .gm-num b{animation:none!important;text-shadow:none!important;color:#8B87C9!important}
+body.gm-lite #gm .gm-num.now b{color:#D97706!important}body.gm-lite #gm .gm-num.d b{color:#059669!important}
+body.gm-lite #gm .gm-more{background:#ECFDF5!important;color:#047857!important}
+/* skill tree */
+body.gm-lite #gm .gm-br.here{background:#FFFBEB!important;border-color:#FCD34D!important}
+body.gm-lite #gm .gm-br.full{background:#ECFDF5!important;border-color:#6EE7B7!important}
+body.gm-lite #gm .gm-br .h small{color:#B45309!important}body.gm-lite #gm .gm-br.full .h small{color:#047857!important}
+body.gm-lite #gm .gm-tn span{color:#3F3A7A!important}body.gm-lite #gm .gm-tn.now span{color:#B45309!important}
+body.gm-lite #gm .gm-tn.u .hx{background:#F1EEFC!important;color:#8B87C9!important}
+body.gm-lite #gm .gm-tn.s .hx{outline-color:#D4CDF3!important;color:#8B87C9!important}
+/* trophies */
+body.gm-lite #gm .gm-rk{border-color:#FCD34D!important;box-shadow:0 6px 0 #FDE68A!important}
+body.gm-lite #gm .gm-rk h1{color:#B45309!important;text-shadow:none!important}
+body.gm-lite #gm .gm-ladder span{background:#F5F3FF!important}body.gm-lite #gm .gm-ladder span.got{background:#FEF3C7!important}body.gm-lite #gm .gm-ladder span.cur{outline-color:#F59E0B!important}
+body.gm-lite #gm .gm-stat b{color:#1E1B4B!important}
+/* money */
+body.gm-lite #gm .mm-chest,body.gm-lite #gm .gm-pay{background:#FFFBEB!important;border:2px solid #FCD34D!important;color:#78350F!important}
+body.gm-lite #gm .mm-story .r{border-bottom-color:#EEEAFB!important}
+body.gm-lite #gm .mm-story .r b.p{color:#047857!important}body.gm-lite #gm .mm-story .r b.m{color:#BE185D!important}
+body.gm-lite #gm .mm-mine{color:#1E1B4B!important}body.gm-lite #gm .mm-mine .go{color:#6D28D9!important}
+body.gm-lite #gm .gm-earn b{color:#047857!important}body.gm-lite #gm .gm-earn b.neg{color:#BE185D!important}
+/* lessons */
+body.gm-lite #gm .gm-strip{background:#ECFDF5!important;border-color:#6EE7B7!important;color:#1E1B4B!important}body.gm-lite #gm .gm-strip .t small{color:#047857!important}
+body.gm-lite #gm .gm-subj .bar,body.gm-lite #gm .gm-quest .bar{background:#EEEAFB!important}
+body.gm-lite #gm .gm-subj .row2 .s{background:#F5F3FF!important;color:#3F3A7A!important;border:2px solid #E6E2F7!important}
+body.gm-lite #gm .gm-subj .done,body.gm-lite #gm .gm-quest div.ok{color:#047857!important}
+body.gm-lite #gm .gm-mgrid button:not(.big){color:#1E1B4B!important}
+body.gm-lite #gm .gm-goal,body.gm-lite #gm .gm-cheer,body.gm-lite #gm .gm-thead,body.gm-lite #gm .gm-room-h,body.gm-lite #gm .mm-bal,body.gm-lite #gm .gm-vault{color:#fff}
 `; document.head.appendChild(s); }
 function root(){ let g=document.getElementById('gm'); if(!g){ g=document.createElement('div'); g.id='gm'; g.setAttribute('role','main'); g.setAttribute('aria-label','My Map'); document.body.appendChild(g); } return g; }
 function nav(){ let n=document.getElementById('gm-nav'); if(!n){ n=document.createElement('nav'); n.id='gm-nav'; n.setAttribute('aria-label','My places'); document.body.appendChild(n); } return n; }
@@ -450,21 +574,142 @@ function pick(ws){ const live=ws.filter(w=>w.now); return live.find(w=>!doneToda
 function rankOf(n){ let r=RANKS[0],nx=null; for(let i=0;i<RANKS.length;i++){ if(n>=RANKS[i][0]){ r=RANKS[i]; nx=RANKS[i+1]||null; } } return {r,nx}; }
 function steps(){ const sk=(A.st&&A.st.skills)||{}; return Object.keys(sk).filter(id=>sk[id]&&sk[id].m).length; }
 function money(){ const b=Number(A.st&&A.st.balance)||0; return '$'+b.toFixed(2); }
+/* INFORMATION (button system step 5, HoS 2026-11-23 "Information is never a button"): every label a boy reads is a kit pill or box,
+   one color per meaning (money green, progress blue, do-this-now yellow, rank violet, locked gray, subject pink). No shadow, outline or hand pointer. */
+function pill(k,t){ return window.TLK?TLK.pill(k,t):'<span class="gm-lbl">'+esc(t)+'</span>'; }
+function box(k,l,v){ return window.TLK?TLK.box(k,l,v):'<span class="gm-lbl">'+esc(l)+' '+esc(v)+'</span>'; }
 function pfOn(){ const c=document.querySelector('.pf-card'); return !!(c&&c.style.display!=='none'&&c.querySelector('button')); }
-function hud(){ const n=steps(), R=rankOf(n), xp=n*100, s=(A.st&&A.st.streak&&A.st.streak.n)||0;
+/* SIMPLE HOME (HoS 2026-11-23: "much simpler ... clear and clean and helpful and big"): the top shows only his money; rank and XP live in Trophies */
+/* BACK (HoS 2026-11-24): a page he reached from another menu page gets the kit's Back top left (K-3: arrow + "Back"); it returns to that page */
+function backHTML(){ if(!GM.from||!window.TLK) return ''; const g=M()&&M().grade; return TLK.back('data-gm="gmback"','',TLK.young(g)); }
+/* HOUSE (HoS 2026-11-23, button system step 2): every full page leaves by the kit's house top left (K-3: house + "Home"), after Back; it replaced the big HOME bar (#gm-nav) */
+function houseHTML(){ const g=M()&&M().grade; return window.TLK?TLK.home('data-gmnav="home"','',TLK.young(g)):'<button type="button" class="gm-chip" data-gmnav="home" aria-label="Home">🏠</button>'; }
+function hud(){ return `<div class="gm-hud">${backHTML()}${houseHTML()}<span class="gm-mny" role="img" aria-label="My money ${money()}">${pill('money',money())}</span></div>`; }
+function hudOld(){ const n=steps(), R=rankOf(n), xp=n*100, s=(A.st&&A.st.streak&&A.st.streak.n)||0;
  const pct=R.nx?Math.round(100*(n-R.r[0])/(R.nx[0]-R.r[0])):100;
  return `<div class="gm-hud"><span class="gm-chip gm-rank" title="Your rank: ${n} steps mastered">${R.r[1]} ${R.r[2].toUpperCase()}</span>${s?`<span class="gm-chip" title="Days in a row">🔥${s}</span>`:''}<button type="button" class="gm-chip gm-money" data-gmnav="money" aria-label="My money ${money()}">💵 ${money()}</button></div>
  <div class="gm-xp" aria-label="${xp} XP"><i style="width:${pct}%"></i><span>⚡ ${xp.toLocaleString()} XP${R.nx?` · ${R.nx[0]-n} step${R.nx[0]-n===1?'':'s'} to ${R.nx[1]} ${R.nx[2].toUpperCase()}`:' · TOP RANK!'}</span></div>`; }
 function subjectsHTML(ws){ const cur=GM.world;
- return `<div class="gm-pg"><h1>Change subject</h1><p class="gm-why">Pick the subject you want on your map.</p></div><div class="gm-shelves">${ws.map(w=>`<button type="button" class="gm-shelf${w.k===cur?' on':''}" data-gm="world" data-k="${esc(w.k)}"><i>${w.icon}</i><span>${esc(w.name)}<small>${w.cleared||!w.now?'✓ All cleared':lcOf(w)?'🎫 Level check first':'Level '+w.level+(w.k===cur?' · on your map now':'')}</small></span><em>›</em></button>`).join('')}</div>
- <button type="button" class="gm-quiet" data-gmnav="map">← Back to my map</button>`; }
-function moreHTML(ws,P){ const k2=document.body.classList.contains('gm-k2');
- const rows=[['🎮','The Arcade',P.open?'Open! Go play.':'Opens when you finish today’s 3 rounds.','data-gmnav="games"'],
-  ['📚','All my lessons','Every subject. Pick any lesson.','data-gm="lib"']];
- if(!k2&&ws.length) rows.push(['🌳','Skill tree','Every skill on your map, in order.','data-gm="treeview"']);
- rows.push(['🎒','My stuff','Bank, passport, Shabbos page and more.','data-gm="stuff"']);
- if(pfOn()) rows.push(['🧭','Pathfinder','Your level checks.','data-gm="pf"']);
- return `<div class="gm-pg"><h1>More</h1><p class="gm-why">Everything else lives here. Pick a shelf.</p></div><div class="gm-shelves">${rows.map(r=>`<button type="button" class="gm-shelf" ${r[3]}><i>${r[0]}</i><span>${r[1]}<small>${r[2]}</small></span><em>›</em></button>`).join('')}</div>`; }
+ return `<div class="gm-pg"><h1>Change subject</h1><p class="gm-why">Pick the subject you want on your map.</p></div><div class="gm-shelves">${ws.map(w=>`<button type="button" class="gm-shelf${w.k===cur?' on':''}" data-gm="world" data-k="${esc(w.k)}"><i>${gmIco(w.k,w.icon)}</i><span>${esc(w.name)}<small>${w.cleared||!w.now?'✓ All cleared':lcOf(w)?'🎫 Level check first':'Level '+w.level+(w.k===cur?' · on your map now':'')}</small></span><em>›</em></button>`).join('')}</div>
+`; }
+/* ===== HOME (HoS 2026-11-23: "how the student sees his day and his things ... much simpler ... what he needs to be doing should be clear
+   ... the canteen should be clear ... his work should be clear in front of him ... not so many vague options ... big ... equal size ...
+   one icon covering half the thing"; then "brighter and happier, clearer and crispier, simple and ADHD friendly"). The first screen after
+   sign-in: his name, one line on today's work, and SIX equal tiles. The top half of each tile is one big icon. Only his work glows.
+   Every door leads to a page that was already here; nothing new is paid or saved. Plan: docs/HOME-SIMPLE-PROMPT.md */
+function homeHTML(ws,P){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/)[0]||'', h=new Date().getHours(), hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+ const live=P.rounds.findIndex(r=>!r.won&&r.w), lw=live>=0?P.rounds[live].w:null;
+ const dots=P.rounds.length?`<span class="dots" aria-hidden="true">${P.rounds.map(r=>`<i class="${r.won?'on':''}"></i>`).join('')}</span>`:'';
+ const line=!ws.length?'Your map is almost ready.':P.rounds.length?(P.open?pill('prog','All your work is done today!'):pill('prog',`${P.done} of ${P.total||ROUNDS} done today`)):'Every world is cleared!';
+ const tile=(cls,ic,name,sub,attr,badge)=>`<button type="button" class="gm-ht ${cls}" ${attr}><span class="top" aria-hidden="true"><span class="ic">${ic}</span></span>${badge?`<span class="bdg">${badge}</span>`:''}<span class="bot"><b>${name}</b><small>${sub}</small></span></button>`;
+ let tiles='';
+ if(ws.length){
+  const wsub=lw?`${P.list?'Next':'Round '+(live+1)}: ${esc(lw.name)} · ${esc(nm(lw.now)[0])}`:P.open?'All done! Play more if you like.':P.list?'Open to see your list':'Every world is cleared!';
+  tiles+=tile('work'+(lw?' now':''),'✏️','My work',wsub,'data-gmnav="missions"',lw?pill('now','Do this now'):P.open?pill('prog','Done'):'');
+  const p=pick(ws); tiles+=tile('map','🗺️','My map',p?pill('subj',`${p.name} · Level ${p.level}`):'Your levels','data-gmnav="map"');
+ }
+ tiles+=tile('food','🥪','Canteen','Buy food with your money','data-cno="open"');   /* HoS 2026-11-23: opens the 3D canteen (CanteenKid.html): buy food, get canteen money, money story, money lessons */
+ tiles+=tile('store','🛍️','Store',pill('money','You have '+money()),'data-gmnav="money"');
+ tiles+=tile('arcade'+(P.open?'':' locked'),'🎮','Arcade',P.open?'Open! Go play.':'Opens when your work is done','data-gmnav="games"',P.open?'':pill('lock','Locked'));
+ tiles+=tile('things',pfAv('pr-tav'),'My profile','Badges, levels, my stuff','data-gmnav="more"');   /* HoS 2026-11-24: My things became My profile (his picture on the tile) */
+ const out=window.TLK?`<span class="gm-out">${TLK.quiet('Sign out','data-gm="pfout"','tlk-small')}${TLK.tool('💡','How the buttons work','data-gm="pftour"')}</span>`:'';   /* HoS 2026-11-26: a small round lightbulb beside Sign out opens the button tour */   /* HoS 2026-11-25: "the kids can't figure out how to log out": a clear Sign out on the home, not only in the corner menu and My profile */
+ return `<div class="gm-hi"><h1>${hi}${nm0?', '+esc(nm0):''}!</h1><p>${dots}${line}${out}</p></div>${ws.length?'':noMapHTML()}<div class="gm-hts">${tiles}</div>`; }
+/* ===== MY PROFILE (HoS 2026-11-24, boss cleared the general page; mock-up from Claude Chat): "My things" became "My profile".
+   One page with who he is (his picture, name, grade, days in a row, badges, lessons), his settings, Sign out,
+   his levels in every subject, what he finished lately, his badges, his bank, what he bought, his things from the store, and the doors
+   that were on My things / My stuff. Nothing new is paid or counted here: every number comes from his map, his state or the store
+   (stInfo), and every door presses the same button as before. His picture is kept in his state (st.av) and shared with the Arena. */
+const PF_AVS=['🦁','🦅','🐻','🦌','🐬','🐢','🦉','🐝','🐎','🐑','🦒','🐘','🚀','⭐','🎺','🏰'];   /* the Arena's pictures (ArenaPage.html AVS) */
+function pfAvOf(){ const a=A.st&&A.st.av; return PF_AVS.indexOf(a)>=0?a:''; }
+function pfAv(cls){ const a=pfAvOf(), n=String((A.st&&A.st.name)||'').trim();
+ return a?`<span class="${cls}" aria-hidden="true">${a}</span>`:`<span class="${cls} ltr" aria-hidden="true">${esc((n[0]||'?').toUpperCase())}</span>`; }
+function pfGrade(){ const g=M()&&M().grade; return g==null||g===''?'':Number(g)===0?'Kindergarten':'Grade '+Number(g); }
+function pfSoundOn(){ try{ return typeof SND==='undefined'||SND.on!==false; }catch(e){ return true; } }
+const PF_SHELF=[['trail','🌈 Trails'],['tap','💥 Tap blasts'],['color','🎨 App colors'],['bonus','🎁 Bonuses'],['home','🏠 Home upgrades'],['other','✨ Other things']];
+const PF_LINE={bank:'Your money and paychecks',badges:'Every badge and what it pays',map:'See how far you have come',pass:'Stamps for what you learned',p3replay:'Watch your week, step by step',p3shab:'Share your learning at the Shabbos table'};
+function moreHTML(ws,P){ const k2=document.body.classList.contains('gm-k2'), st=A.st||{}, Q=window.TLK, nm0=String(st.name||'').trim();
+ const sec=(t,extra)=>`<h2 class="pr-sec">${t}${extra||''}</h2>`;
+ /* who he is */
+ const streak=(st.streak&&st.streak.n)||0, earned=BADGES.filter(b=>(st.badges||[]).indexOf(b[0])>=0).length, g=M()&&M().growth, lessons=g&&g.total!=null?g.total:steps();
+ const snd=pfSoundOn();
+ const me=`<aside class="pr-me"><div class="pr-big">${pfAv('pr-bav')}</div>${Q.quiet('Change','data-gm="pfav" aria-label="Change my picture"','tlk-small')}
+  <h1>${esc(nm0||'Me')}</h1>${pfGrade()?`<p class="pr-gr">${pfGrade()}</p>`:''}
+  <div class="pr-boxes">${Q.box('rank','Days in a row',String(streak))}${Q.box('rank','Badges',String(earned))}${Q.box('prog','Lessons done',String(lessons))}</div>
+  <h2 class="pr-sec">My settings</h2>
+  <div class="pr-set"><span>Sound</span>${Q.pill(snd?'prog':'lock',snd?'On':'Off')}${Q.quiet(snd?'Turn off':'Turn on','data-gm="pfsnd"','tlk-small')}</div>
+  <div class="pr-set"><span>Music</span>${Q.quiet('Choose music','data-gm="pfmus"','tlk-small')}</div>
+  <div class="pr-out">${Q.quiet('Sign out','data-gm="pfout"')}</div></aside>`;
+ /* his levels */
+ const isDone=(w,x)=>!!(x[2]||done(x[0]));
+ let lv=ws.map(w=>{ const sk=(w.c&&w.c.skills)||[], tot=sk.length||w.ids.length, dn=sk.length?sk.filter(x=>isDone(w,x)).length:w.ids.filter(id=>done(id)).length, pc=tot?Math.round(100*dn/tot):0;
+  return `<div class="pr-lv"><div class="r">${Q.pill('subj',w.name)}${Q.pill('rank','Level '+w.level)}<span class="n">${dn} of ${tot} steps</span></div><span class="pr-bar" role="img" aria-label="${dn} of ${tot} steps"><i style="width:${pc}%"></i></span></div>`; }).join('');
+ if(!lv) lv='<p class="pr-none">Your rebbe or teacher sets your levels. Until then, find your levels below.</p>';
+ const find=document.querySelector('#app [data-hp=levels]');
+ const levels=sec('My levels')+`<div class="pr-card">${lv}</div>`+(find?`<div class="pr-row">${Q.quiet('Find my levels',px(find).trim())}</div>`:'')
+  /* HoS 2026-11-26: the button tour has its own section here, with small previews of its cards; the whole card opens the tour */
+  +sec('How the buttons work')+`<button type="button" class="tlk tlk-tile pr-tour" data-gm="pftour" aria-label="Show me how the buttons work"><span class="pr-tprev" aria-hidden="true">`
+  +`<span class="pr-tc"><span class="tlk tlk-main tlk-small">Start</span><small>Gold button</small></span>`
+  +`<span class="pr-tc"><span class="tlk tlk-x">${TLK.X_SVG}</span><small>Round ✕</small></span>`
+  +`<span class="pr-tc">${Q.pill('money','$5')}${Q.pill('prog','2 of 3')}${Q.pill('now','Now')}<small>Colors</small></span>`
+  +`</span><span class="pr-tgo"><b>Show me how</b><small>A short tour on your home page</small></span></button>`
+  /* Moshe 2026-11-30: the app tour (docs/APP-TOUR-PLAN.md): what each place on the home is for; the whole card opens it */
+  +sec('How the app works')+`<button type="button" class="tlk tlk-tile pr-tour pr-app" data-tlapp="open" aria-label="Show me how the app works"><span class="pr-tprev" aria-hidden="true">`
+  +`<span class="pr-tc"><span class="pr-ai">✏️</span><small>My work</small></span><span class="pr-tc"><span class="pr-ai">🗺️</span><small>My map</small></span><span class="pr-tc"><span class="pr-ai">🥪</span><small>Canteen</small></span>`
+  +`</span><span class="pr-tgo"><b>Show me around</b><small>What each place on your home is for</small></span></button>`;
+ /* what he finished lately (his map's growth: mastered steps in the last 7 days) */
+ const wk=((g&&g.week)||[]).slice(0,5), subjOf=id=>{ const w=ws.find(x=>x.ids.indexOf(id)>=0||((x.c&&x.c.skills)||[]).some(s=>s[0]===id)); return w?w.name:''; };
+ const fin=sec('Recently finished')+`<div class="pr-card">${wk.length?wk.map(x=>`<div class="pr-li">${subjOf(x[0])?Q.pill('subj',subjOf(x[0])):''}<b>${esc(nm(x[0])[0])}</b><span class="sp"></span><span class="d">${esc(dayWord(x[1]))}</span></div>`).join(''):'<p class="pr-none">Nothing finished this week yet. Your next lesson is waiting on My map.</p>'}</div>`;
+ /* badges (the same 8 as My trophies; earned = in his state) */
+ const R=rankOf(steps()).r;
+ const bdg=sec('My badges',' '+Q.pill('prog',earned+' of '+BADGES.length+' earned')+' '+Q.pill('rank','Rank: '+R[2]))+`<div class="pr-bdg">${BADGES.map(b=>{ const on=(st.badges||[]).indexOf(b[0])>=0;
+  return `<div class="pr-b${on?' on':''}"><span class="e" aria-hidden="true">${b[1]}</span><b>${esc(b[2])}</b>${Q.pill('money',b[5])}${on?Q.pill('rank','Earned'):''}</div>`; }).join('')}</div>`;
+ /* bank (the server's numbers) */
+ const L=(st.ledger||[]).filter(x=>x&&x.at&&Number(x.amt)>0), last=L[0];
+ const bank=sec('My bank')+`<div class="pr-two">${Q.box('money','Balance',money())}${last?Q.box('money','Latest money in · '+dayWord(last.at),'+$'+Number(last.amt).toFixed(2)):Q.box('money','Latest money in','None yet')}</div><div class="pr-row">${Q.quiet('Open my bank','data-gm="room" data-t="bank"')}</div>`;
+ /* what he bought, and his things (the store's own list) */
+ const I=storeInfo(), items={}; ((I&&I.items)||[]).forEach(x=>{ items[x.id]=x; });
+ const SW={waiting:'⏳ On its way',handed:'✅ Got it',cancelled:'↩️ Money back'};
+ const ord=((I&&I.orders)||[]).slice(0,5).map(o=>{ const it=items[o.item]||{}, kept=it.kind==='wear'||it.kind==='keep', w=o.status==='cancelled'?SW.cancelled:kept?'':(SW[o.status]||'✅ Done');
+  return `<div class="pr-li"><span class="e" aria-hidden="true">${esc(o.emoji||'🎁')}</span><b>${esc(o.label||it.name||'')}<small>${esc(it.cat==='real'?'Real prize':/canteen|card/.test(it.kind||'')?'Canteen':'Store')} · ${esc(dayWord(o.at))}</small></b><span class="sp"></span>${Q.pill('money','$'+(Number(o.cents||0)/100).toFixed(2))}${w?Q.pill('prog',w):''}</div>`; }).join('');
+ const bought=sec('Recently bought')+`<div class="pr-card">${!I?'<p class="pr-none">Loading…</p>':ord||'<p class="pr-none">Nothing bought yet.</p>'}</div>`+(ord?`<div class="pr-row">${Q.quiet('See all','data-gm="pfshop" data-t="mine"')}</div>`:'');
+ const wear=(st.store&&st.store.wear)||{}, own=((I&&I.owned)||[]).map(id=>items[id]).filter(Boolean), by={};
+ own.forEach(x=>{ const k=x.slot==='trail'||x.slot==='tap'||x.slot==='color'?x.slot:x.slot==='theme'||x.grp==='home'?'home':x.grp==='bonus'?'bonus':'other'; (by[k]=by[k]||[]).push(x); });
+ const shelves=PF_SHELF.filter(s=>by[s[0]]).map(s=>`<div class="pr-shelf"><div class="h"><b>${s[1]}</b>${by[s[0]].some(x=>x.kind==='wear')?Q.quiet('Change','data-gm="pfshop" data-t="fun"','tlk-small'):''}</div>${by[s[0]].map(x=>`<div class="pr-it"><span class="e" aria-hidden="true">${esc(x.emoji||'🎁')}</span>${esc(x.name)}${wear[x.slot]===x.id?' '+Q.pill('prog','In use'):''}</div>`).join('')}</div>`).join('');
+ const stuff=sec('My stuff')+(!I?'<div class="pr-card"><p class="pr-none">Loading…</p></div>':shelves?`<div class="pr-shelves">${shelves}</div>`:'<div class="pr-card"><p class="pr-none">Nothing yet. Things you buy in the Tashbar Store show up here.</p></div>');
+ /* doors: the same buttons My things and My stuff pressed */
+ const T=(ic,ti,sub,attr)=>`<button type="button" class="tlk tlk-tile pr-tile" ${attr}><span class="e" aria-hidden="true">${ic}</span><b>${esc(ti)}</b><small>${esc(sub)}</small></button>`;
+ const mine=document.querySelector('.hlx-mine'); let doors='';
+ const store=mine&&[...mine.querySelectorAll('#hlx-mrow > .hlx-btn')].find(b=>/store/i.test(b.textContent));
+ doors+=store?T('🛍️','Tashbar Store','Find more things to buy',px(store).trim()):T('🛍️','Tashbar Store','Find more things to buy','data-gmnav="money"');
+ if(mine) [...mine.querySelectorAll('#hlx-mrow > .hlx-btn')].forEach(b=>{ const key=b.dataset.t||b.dataset.tj||b.dataset.act||'', ic=(b.querySelector('.ic')||{}).textContent||'⭐', ti=b.textContent.replace(ic,'').replace(/\s+/g,' ').trim();
+  if(b===store||b.dataset.hp==='levels'||key==='bank'||key==='badges') return;   /* the store, Find my levels, the bank and the badges have their own place above */
+  doors+=T(ic,ti,PF_LINE[key]||'',b.dataset.hp==='tab'?`data-gm="room" data-t="${esc(b.dataset.t)}"`:px(b).trim()); });
+ doors+=T('📚','All my lessons','Every lesson in one place','data-gm="lib"');
+ if(!k2&&ws.length) doors+=T('🌳','Skill tree','Every skill on your map, in order','data-gm="treeview"');
+ if(!k2) doors+=T('📈','My week','Your rank and what you learned','data-gmnav="me"');
+ const more=sec('More of my things')+`<div class="pr-tiles">${doors}</div>`;
+ return `<div class="gm-pf"><div class="pr-title">My profile</div><div class="pr-cols">${me}<div class="pr-main">${levels}${fin}${bdg}${bank}${bought}${stuff}${more}</div></div></div>`; }
+/* his picture: a pop-up with the Arena's pictures (round X top right); kept in his state and given to the Arena too */
+function pfPick(){ const Q=window.TLK; let d=document.getElementById('pr-pick'); if(!d){ d=document.createElement('div'); d.id='pr-pick'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Pick your picture'); document.body.appendChild(d); }
+ const cur=pfAvOf(); d.innerHTML=`<div class="pr-pk">${Q.x('data-gm="pfavx"','tr')}<h2>Pick your picture</h2><div class="pr-avs">${(()=>{ const L=esc((String((A.st&&A.st.name)||'').trim()[0]||'?').toUpperCase()); return `<button type="button" class="pr-avb pr-avl ltr${cur?'':' on'}" data-gm="pfavk" data-k="" aria-label="My first letter, ${L}" aria-pressed="${!cur}">${L}</button>`; })()}${PF_AVS.map(a=>`<button type="button" class="pr-avb${a===cur?' on':''}" data-gm="pfavk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div></div>`; }
+function pfClick(a,b){
+ if(a==='pfav'){ try{ SND.tap(); }catch(x){} pfPick(); return true; }
+ if(a==='pfavx'){ const d=document.getElementById('pr-pick'); if(d) d.remove(); return true; }
+ if(a==='pfavk'){ const k=b.dataset.k||''; if((k&&PF_AVS.indexOf(k)<0)||!A.st) return true;   /* Moshe 2026-11-30: "" = back to his first letter (the start look); nothing is typed */
+  if(k){ A.st.av=k; try{ localStorage.setItem('arAv',k); }catch(x){} } else { delete A.st.av; try{ localStorage.removeItem('arAv'); }catch(x){} } try{ saveStudent(A.st); }catch(x){}
+  const d=document.getElementById('pr-pick'); if(d) d.remove(); GM.sig=''; sync(); pfDot(GM.tab==='home'); return true; }
+ if(a==='pfsnd'){ const on=pfSoundOn(); try{ if(window.TL_MENU) TL_MENU.actions.setSound(!on); else { const s=document.createElement('button'); s.dataset.act='sound'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); } }catch(x){} setTimeout(()=>{ GM.sig=''; sync(); },60); return true; }
+ if(a==='pfmus'){ try{ if(window.TL_MENU) TL_MENU.actions.openMusicPanel(); }catch(x){} return true; }
+ if(a==='pfout'){ try{ if(window.TL_MENU) TL_MENU.actions.signOut(); else { const s=document.createElement('button'); s.dataset.act='signout'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); } }catch(x){} return true; }
+ if(a==='pftour'){ try{ SND.tap(); }catch(x){} GM.from=null; GM.tab='home'; GM.sig=''; try{ root().scrollTop=0; }catch(x){} sync(); const pick=!b.closest('.pr-tour'); setTimeout(()=>{ try{ if(pick&&window.TLAPP) TLAPP.choose(); else window.TLTOUR&&TLTOUR.open(); }catch(x){ console.error('tour',x); } },250); return true; }   /* Moshe 2026-11-30: the lightbulb asks "What do you want to learn?" (the buttons or the app) */   /* the button tour (HoS 2026-11-26) always plays on the real home */
+ if(a==='pfshop'){ try{ SND.tap(); }catch(x){} try{ if(window.TLSTORE) TLSTORE.tab=b.dataset.t||'fun'; if(window.tlStore) tlStore(true); }catch(x){} return true; }
+ return false; }
+/* the small round picture next to Workbook on the home, in front of the corner menu: opens My profile (the tile is the other way in) */
+function pfDot(on){ let d=document.getElementById('pr-av'); on=!!on&&typeof A!=='undefined'&&A&&A.view==='hub'&&!!A.st;
+ if(!on){ if(d) d.remove(); document.body.classList.remove('pr-av-on'); return; }
+ if(!d){ d=document.createElement('button'); d.type='button'; d.id='pr-av'; d.setAttribute('aria-label','My profile'); d.dataset.gmnav='more'; document.body.appendChild(d); }
+ const h=pfAv('pr-dav'); if(d.innerHTML!==h) d.innerHTML=h; document.body.classList.add('pr-av-on'); }
+setInterval(()=>{ try{ pfDot(document.body.classList.contains('gm-on')&&GM.tab==='home'); }catch(e){} },800);
 /* PATH (HoS 2026-11-20): the page starts where he is and runs DOWN to the BOSS at the end; a longer path with wide, gentle curves;
    a small floating number over every step (1, 2, 3 ...); quiet subject symbols in the empty space beside the path (Math + - x / ...). */
 const DECO={MATH:['+','−','×','÷','=','%','½','<','>'],READ:['A','b','?','!','“','”','a','Z'],LANG:['✎','A','?','!','a','.'],
@@ -512,7 +757,7 @@ function pathHTML(w){
  const lc=lcOf(w);
  ids.forEach((id,i)=>{ const p=pts[i], isBoss=(hidden+i)===w.ids.length-1, isNow=id===w.now, isDone=mast(id), isKnown=known(id), n=nm(id);
   const cls=(isBoss?'boss ':'')+(isNow?'now':isDone||isKnown?'d':'u')+(isKnown?' kn':'')+(isNow&&lc?' lc':'');
-  const ico=isNow?(lc?'🎫':isBoss?'🏰':w.icon):isDone?'✓':isKnown?'⏭':(isBoss?'🏰':'🔒');
+  const ico=isNow?(lc?'🎫':isBoss?GM_CASTLE():gmIco(w.k,w.icon)):isDone?'✓':isKnown?'⏭':(isBoss?GM_CASTLE():'🔒');
   const lab=isNow?(lc?'🎫 LEVEL CHECK FIRST · '+lc.min+' MIN':isBoss?'BOSS LEVEL · YOU ARE HERE':'▶ YOU ARE HERE'):isKnown?'⏭ YOU KNOW IT · SKIPPED':isBoss?'BOSS · UNIT FINISH 🏁':isDone?'CLEARED':'LOCKED';
   const big=isNow||isBoss, num=hidden+i+1;
   h+=`<span class="gm-num ${isNow?'now':isDone||isKnown?'d':'u'}" style="left:${p[0]}%;top:${p[1]-(big?(isNow?54:46):33)}px" aria-hidden="true"><b style="animation-delay:-${(i*0.7).toFixed(1)}s">${num}</b></span>`;
@@ -548,20 +793,21 @@ function sheet(id,st){ const g=root(), old=g.querySelector('.gm-sheet'); if(old)
 function learnLine(n){ if(!n[1]) return ''; if(/ Level \d+$/.test(n[1])) return `<div class="learn">🧠 Real skill: <b>${esc(n[0])}</b> · ${esc(n[1])}</div>`; return `<div class="learn">🧠 You'll learn: <b>${esc(n[1])}</b></div>`; }
 function lcGoalHTML(w,isPick,lc){ const n=nm(w.now), L=lc.L, sub=w.name;
  const say=`Level check first. ${sub} Level ${L}. About ${lc.min} minutes. Questions you get right are skills you skip, and taking it unlocks full pay at this level. Tap Play to start!`;
- return `<div class="gm-goal gm-lcg" aria-label="Level check first"><div class="k"><span>🎫 LEVEL CHECK · ${esc(sub).toUpperCase()} LEVEL ${L}</span>${isPick?'<span class="pick">⭐ TODAY\'S PICK</span>':''}</div><h1>🎫 Level Check</h1><div class="learn">⏭ <b>Skip what you know</b> · 💵 <b>unlock full pay</b> at Level ${L}</div><div class="m">About ${lc.min} minutes · then: ${esc(n[0])}</div>
+ return `<div class="gm-goal gm-lcg" aria-label="Level check first"><div class="k">${pill('subj','Level check · '+sub+' Level '+L)}${isPick?pill('now',"Today's pick"):''}</div><h1>🎫 Level Check</h1><div class="learn">⏭ <b>Skip what you know</b> · 💵 <b>unlock full pay</b> at Level ${L}</div><div class="m">About ${lc.min} minutes · then: ${esc(n[0])}</div>
  <div class="gm-row"><button type="button" class="gm-play" data-gm="play" data-id="${esc(w.now)}">▶ Play</button><button type="button" class="gm-say" data-gm="say" data-text="${esc(say)}" aria-label="Read it to me">Read it to me<span class="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="18.5"/><circle class="bar" cx="20" cy="20" r="18.5" stroke-dasharray="116.24" stroke-dashoffset="116.24"/></svg><span class="dot"><span class="tri"></span><span class="sq"></span></span></span></button></div></div>`; }
 function goalHTML(w,isPick){
  const lc=lcOf(w); if(lc) return lcGoalHTML(w,isPick,lc);
  if(!w.now) return `<div class="gm-goal"><div class="gm-done">🏆 ${esc(w.name)} unit cleared!<small>Your rebbe or teacher opens your next unit. Pick another world above, or tap 📚 Learn.</small></div></div>`;
  const n=nm(w.now), left=w.ids.length-w.ids.indexOf(w.now)-1, isBoss=left===0;
- const meta=isBoss?`🏰 BOSS LEVEL! Beat it to finish ${esc(w.unitName)}`:`${esc(w.name)} · Level ${w.level} · ${left} level${left===1?'':'s'} to the BOSS 🏰`;
+ const meta=isBoss?pill('now','Boss level')+' Beat it to finish '+esc(w.unitName):pill('subj',w.name+' · Level '+w.level)+pill('prog',left+' level'+(left===1?'':'s')+' to the boss');
  const say=`Your next level: ${n[0]}.${n[1]?(/ Level \d+$/.test(n[1])?' A real '+n[1]+' skill.':' You will learn: '+n[1]+'.'):''} Tap Play to start!`;
- return `<div class="gm-goal" aria-label="Your next level"><div class="k"><span>⚡ YOUR NEXT LEVEL</span>${isPick?'<span class="pick">⭐ TODAY\'S PICK</span>':''}</div><h1>${esc(n[0])}</h1>${learnLine(n)}<div class="m">${meta}</div>
+ return `<div class="gm-goal" aria-label="Your next level"><div class="k">${pill('now','Your next level')}${isPick?pill('now',"Today's pick"):''}</div><h1>${esc(n[0])}</h1>${learnLine(n)}<div class="m">${meta}</div>
  <div class="gm-row"><button type="button" class="gm-play" data-gm="play" data-id="${esc(w.now)}">▶ Play</button><button type="button" class="gm-say" data-gm="say" data-text="${esc(say)}" aria-label="Read it to me">Read it to me<span class="ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="18.5"/><circle class="bar" cx="20" cy="20" r="18.5" stroke-dasharray="116.24" stroke-dashoffset="116.24"/></svg><span class="dot"><span class="tri"></span><span class="sq"></span></span></span></button></div></div>`; }
 /* ONE BUTTON, ONE JOB (HoS 2026-11-21, simplify step 3): 4 tabs (K-2: 3). Arcade, all lessons, skill tree, My Stuff and Pathfinder sit on
    ONE "More" page; Money opens from the money chip at the top (one door, not two). */
 function navOn(){ const t=GM.tab; return /^(games|lib|mine|more)$/.test(t)?'more':t==='subjects'?'map':t; }
-function navHTML(k2,left){ const items=k2?[['map','🗺️','Map'],['missions','🎯','Missions'],['more','🧺','More']]:[['map','🗺️','Map'],['missions','🎯','Missions'],['me','🏆','Trophies'],['more','🧺','More']]; const on=navOn();
+function navHTML(k2,left){ return ''; }   /* the HOME bar is gone (button system step 2): the house sits top left on each page (hud) */
+function navHTMLOld(k2,left){ const items=k2?[['map','🗺️','Map'],['missions','🎯','Missions'],['more','🧺','More']]:[['map','🗺️','Map'],['missions','🎯','Missions'],['me','🏆','Trophies'],['more','🧺','More']]; const on=navOn();
  return items.map(x=>`<button type="button" data-gmnav="${x[0]}" class="${[on===x[0]?'on':'',GM.tap===x[0]&&Date.now()-(GM.tapAt||0)<450?'tap':''].filter(Boolean).join(' ')}"${on===x[0]?' aria-current="page"':''}><b aria-hidden="true">${x[1]}</b>${x[2]}${x[0]==='missions'&&left?`<span class="cnt" aria-label="${left} left">${left}</span>`:''}</button>`).join(''); }
 /* ===== TODAY'S MISSIONS: "The Tashbar Challenge!" (HoS 2026-11-20: game show; today's plan built from his map + what his rebbe picked).
    3 rounds a day = the school's daily goal (3 lessons mastered in one day; the server pays its bonus, Money.js moneyDailyGoal_; nothing here
@@ -571,7 +817,8 @@ function navHTML(k2,left){ const items=k2?[['map','🗺️','Map'],['missions','
 const ROUNDS=3;
 function todayDone(){ const t=today(), sk=(A.st&&A.st.skills)||{}; return Object.keys(sk).filter(id=>sk[id]&&sk[id].m&&dayOf(sk[id].at)===t).sort((a,b)=>sk[a].at-sk[b].at); }
 function weekCounts(){ const sk=(A.st&&A.st.skills)||{}, now=Date.now(), d=864e5; let w=0,p=0; Object.keys(sk).forEach(id=>{ const x=sk[id]; if(!x||!x.m) return; const at=Number(x.at)||0; if(at>=now-7*d) w++; else if(at>=now-14*d) p++; }); return {w,p}; }
-function plan(ws){ const live=ws.filter(w=>w.now), done=todayDone(), n=Math.min(ROUNDS,done.length), out=[];
+function plan(ws){ try{ const dp=typeof window.tlDailyPlan==='function'?window.tlDailyPlan(ws):null; if(dp) return dp; }catch(e){ console.error('DailyPlan',e); } /* TODAY'S LIST (Core Growth job D, DailyPlanUI.html): his list of material to cover; null = the 3 rounds below */
+ const live=ws.filter(w=>w.now), done=todayDone(), n=Math.min(ROUNDS,done.length), out=[];
  if(!live.length) return {rounds:[],done:n,open:true,left:0};
  const fresh=live.filter(w=>!doneToday(w)), order=fresh.concat(live.filter(w=>fresh.indexOf(w)<0));
  for(let i=0;i<ROUNDS;i++){ if(i<n){ out.push({won:true,id:done[i]}); continue; } out.push({w:order[(i-n)%order.length]}); }
@@ -582,20 +829,21 @@ function missionsHTML(ws){ const P=plan(ws), wk=weekCounts(), pk=pick(ws), picks
  const toBoss=pk&&pk.now?pk.ids.length-pk.ids.indexOf(pk.now)-1:0;
  let rows='', live=null;
  P.rounds.forEach((r,i)=>{ const num=i+1;
-  if(r.won){ const n=nm(r.id), W=WORLDS[subjOfId(r.id)]||['⭐','']; rows+=`<div class="gm-rd won"><div class="n">✓</div><div class="t">ROUND ${num} · ${esc((W[1]||'').toUpperCase())}<small>${esc(n[0])}</small></div><div class="p">CLEARED<br>⭐⭐⭐</div></div>`; return; }
+  if(r.won){ const lc=/^LEVELCHECK\./.test(String(r.id)), n=lc?['Level check passed: you already knew it','']:nm(r.id), W=WORLDS[subjOfId(r.id)]||['⭐',r.name||'']; rows+=`<div class="gm-rd won"><div class="n">✓</div><div class="t">${P.list?'':'ROUND '+num+' · '}${esc(String(P.list&&r.name?r.name:(W[1]||'')).toUpperCase())}<small>${esc(n[0])}</small></div><div class="p">${pill('prog',P.list?'Done':'Cleared')}</div></div>`; return; }
+  if(!r.w){ rows+=`<div class="gm-rd"><div class="n">${num}</div><div class="t">${esc(String(r.name||'').toUpperCase())}<small>Nothing left at your level today. Tell your rebbe!</small></div><div class="p">${pill('now','Ask your rebbe')}</div></div>`; return; }
   const w=r.w, n=nm(w.now), isLive=!live; if(isLive) live=w;
-  rows+=`<button type="button" class="gm-rd ${isLive?'live':''}" data-gm="play" data-id="${esc(w.now)}" aria-label="Round ${num}: ${esc(w.name)}, ${esc(n[0])}"><div class="n">${isLive?num:w.icon}</div><div class="t">ROUND ${num} · ${esc(w.name.toUpperCase())}<small>${esc(n[0])}${n[1]&&!/ Level \d+$/.test(n[1])?' · '+esc(n[1]):''}</small></div><div class="p">${isLive?'YOUR<br>TURN!':'NEXT'}</div></button>`; });
- picks.forEach(p=>{ const n=nm(p.id)[0]!==p.id?nm(p.id)[0]:(p.name||p.id); rows+=`<button type="button" class="gm-rd rebbe" data-gm="play" data-id="${esc(p.id)}"><div class="n">📌</div><div class="t">FROM ${esc(String(p.by||'YOUR REBBE').toUpperCase())}<small>${esc(n)}</small></div><div class="p">PICKED<br>FOR YOU</div></button>`; });
- rows+=P.rounds.length?`<button type="button" class="gm-rd final${P.open?' open':''}" ${P.open?'data-gmnav="games"':''}><div class="n">${P.open?'🎮':'🏆'}</div><div class="t">BONUS ROUND<small>${P.open?'The Arcade is OPEN! Go play!':'Clear all '+ROUNDS+' → 🎮 Arcade opens + daily goal ✓'}</small></div><div class="p">${P.open?'OPEN':'🔒'}</div></button>`:'';
- const ch=A.st&&A.st.chest, chest=ch&&ch.need?`<div class="gm-chest">🎁 Treasure chest: daily goal on <b>${Math.min(ch.days||0,ch.need)} of ${ch.need}</b> days this week${ch.paid?' · opened ✓':''}</div>`:'';
- const cta=live?`<div class="gm-cta"><button type="button" class="gm-play" data-gm="play" data-id="${esc(live.now)}">▶ Play round ${P.done+1}</button></div>`:(pk&&pk.now?`<div class="gm-cta"><button type="button" class="gm-play" data-gm="play" data-id="${esc(pk.now)}">▶ Keep climbing</button></div>`:'');
- const head=P.open?`<div class="s">★ CHALLENGE COMPLETE ★</div><h1>You did it!</h1><small>All ${ROUNDS} rounds cleared today. Every extra level still counts!</small>`:`<div class="s">★ TODAY ON ★</div><h1>The Tashbar<br>Challenge!</h1><small>${P.rounds.length?'Clear '+ROUNDS+' rounds today. Round '+(P.done+1)+' is up!':'No rounds today: every world is cleared!'}</small>`;
- return `<div class="gm-marq">${head}</div><div class="gm-rounds">${rows}</div>
- <div class="gm-score"><div><small>THIS WEEK</small><b>${String(wk.w).padStart(2,'0')}</b></div><div><small>LAST WEEK</small><b style="color:#A9A6E8">${String(wk.p).padStart(2,'0')}</b></div><div><small>TO BOSS</small><b style="color:#FF5C8A">${String(toBoss).padStart(2,'0')}</b></div></div>${chest}${cta}`; }
+  rows+=`<button type="button" class="gm-rd ${isLive?'live':''}" data-gm="play" data-id="${esc(w.now)}" aria-label="${P.list?esc(r.name||w.name):'Round '+num+': '+esc(w.name)}, ${esc(n[0])}"><div class="n">${isLive?num:w.icon}</div><div class="t">${P.list?esc(String(r.name||w.name).toUpperCase()):'ROUND '+num+' · '+esc(w.name.toUpperCase())}<small>${esc(n[0])}${n[1]&&!/ Level \d+$/.test(n[1])?' · '+esc(n[1]):''}</small></div><div class="p">${isLive?pill('now','Your turn'):pill('prog','Next')}</div></button>`; });
+ picks.forEach(p=>{ const n=nm(p.id)[0]!==p.id?nm(p.id)[0]:(p.name||p.id); rows+=`<button type="button" class="gm-rd rebbe" data-gm="play" data-id="${esc(p.id)}"><div class="n">📌</div><div class="t">FROM ${esc(String(p.by||'YOUR REBBE').toUpperCase())}<small>${esc(n)}</small></div><div class="p">${pill('now','Picked for you')}</div></button>`; });
+ rows+=P.rounds.length?`<button type="button" class="gm-rd final${P.open?' open':''}" ${P.open?'data-gmnav="games"':''}><div class="n">${P.open?'🎮':'🏆'}</div><div class="t">BONUS ROUND<small>${P.open?'The Arcade is OPEN! Go play!':P.list?'Finish your list → 🎮 Arcade opens + daily bonus ✓':'Clear all '+ROUNDS+' → 🎮 Arcade opens + daily goal ✓'}</small></div><div class="p">${P.open?pill('prog','Open'):pill('lock','Locked')}</div></button>`:'';
+ const ch=A.st&&A.st.chest, chest=ch&&ch.need?`<div class="gm-chest">🎁 Treasure chest: daily goal ${pill('prog',Math.min(ch.days||0,ch.need)+' of '+ch.need+' days this week')}${ch.paid?pill('prog','Opened'):''}</div>`:'';
+ const cta=live?`<div class="gm-cta"><button type="button" class="gm-play" data-gm="play" data-id="${esc(live.now)}">▶ ${P.list?'Next':'Play round '+(P.done+1)}</button></div>`:(pk&&pk.now?`<div class="gm-cta"><button type="button" class="gm-play" data-gm="play" data-id="${esc(pk.now)}">▶ Keep climbing</button></div>`:'');
+ const TOT=P.total||ROUNDS, KICK=P.list?"TODAY'S LIST":'MY WORK TODAY';
+ const head=P.open?`<div class="s">${KICK}</div><h1>All done!</h1><small>${P.list?(P.rounds.length?'Your whole list is done today. Every extra level still counts!':'Nothing on your list today: every world is cleared!'):'All '+ROUNDS+' rounds cleared today. Every extra level still counts!'}</small>`:`<div class="s">${KICK}</div><h1>${P.rounds.length?P.done+' of '+TOT+' done':'All clear!'}</h1><small>${P.rounds.length?(P.list?(P.left?P.left+' more to go. Tap Next.':'Saving your work…'):'Round '+(P.done+1)+' is next. Tap Play.'):'No rounds today: every world is cleared!'}</small>`;
+ return `<div class="gm-marq">${head}</div><div class="gm-rounds">${rows}</div>${chest}${cta}`; }
 function arcadeHTML(ws){ const P=plan(ws);
- return `<div class="gm-lock"><div class="ic">🔒</div><h1>Arcade locked</h1><p>Clear ${P.left} more round${P.left===1?'':'s'} of today's challenge to open the Arcade!</p></div>
+ return `<div class="gm-lock"><div class="ic">🔒</div><h1>Arcade locked</h1><p>${P.list?`Finish ${P.left} more thing${P.left===1?'':'s'} on today's list to open the Arcade!`:`Clear ${P.left} more round${P.left===1?'':'s'} of your work to open the Arcade!`}</p></div>
  <div class="gm-games"><div><b>⚔️</b>SHOWDOWN</div><div><b>🕵️</b>DETECTIVE</div><div><b>📒</b>JOKE BOOK</div></div>
- <div class="gm-cta"><button type="button" class="gm-play" data-gmnav="missions">🎯 Go to my rounds</button></div>`; }
+ <div class="gm-cta"><button type="button" class="gm-play" data-gmnav="missions">▶ Go to my work</button></div>`; }
 /* ===== MY GROWTH / TROPHIES (HoS 2026-11-20: "steps climbed this week (vs last week), streaks, units finished, badges, you're stronger
    than last week, all from his own mastery data"). Rank ladder, this week vs last, streak, bosses beaten in his level, WHAT I LEARNED
    (game name + real skill: "I learned how to multiply"), badges he has (no amounts here: the server pays), and the old My Stuff door. */
@@ -607,9 +855,9 @@ function growthHTML(ws){ const n=steps(), R=rankOf(n), wk=weekCounts(), s=(A.st&
  const ladder=RANKS.map(r=>`<span class="${n>=r[0]?'got':''}${r===R.r?' cur':''}" title="${r[2]}: ${r[0]} steps">${r[1]}</span>`).join('');
  const L=learnedList(), learned=L.length?L.map(id=>{ const x=nm(id), W=WORLDS[subjOfId(id)]||['⭐','']; return `<div><i>${W[0]}</i><span>${esc(x[0])}${x[1]?`<small>${/ Level \d+$/.test(x[1])?esc(x[1]):'I learned: '+esc(x[1])}</small>`:''}</span></div>`; }).join(''):'<div><i>🌱</i><span>Nothing yet this week<small>Clear a level and it shows up here!</small></span></div>';
  let bdg=''; try{ if(typeof BADGES!=='undefined'&&A.st&&A.st.badges) bdg=BADGES.map(b=>`<div class="${A.st.badges.includes(b[0])?'':'no'}" title="${esc(b[3])}"><b>${b[1]}</b>${esc(b[2])}</div>`).join(''); }catch(e){ bdg=''; }
- return `<div class="gm-rk"><div class="md">${R.r[1]}</div><h1>${R.r[2]}</h1><small>⚡ ${(n*100).toLocaleString()} XP · ${n} step${n===1?'':'s'} mastered${R.nx?` · ${R.nx[0]-n} to ${R.nx[2]}`:' · TOP RANK!'}</small><div class="gm-ladder">${ladder}</div></div>
+ return `<div class="gm-rk"><div class="md">${R.r[1]}</div><h1>${R.r[2]}</h1>${window.TLK?`<div class="gm-rkp">${TLK.pill('rank','⚡ '+(n*100).toLocaleString()+' XP')}${TLK.pill('prog',n+' step'+(n===1?'':'s')+' mastered')}${R.nx?TLK.pill('prog',(R.nx[0]-n)+' to '+R.nx[2]):TLK.pill('rank','Top rank!')}</div>`:`<small>⚡ ${(n*100).toLocaleString()} XP · ${n} step${n===1?'':'s'} mastered${R.nx?` · ${R.nx[0]-n} to ${R.nx[2]}`:' · TOP RANK!'}</small>`}<div class="gm-ladder">${ladder}</div></div>
  <div class="gm-cheer">${cheer}</div>
- <div class="gm-stat"><div><small>📈 THIS WEEK</small><b>${wk.w}</b></div><div><small>⏪ LAST WEEK</small><b style="color:#A9A6E8">${wk.p}</b></div><div><small>🔥 DAYS IN A ROW</small><b style="color:#FFB86B">${s}</b></div><div><small>🏰 BOSSES BEATEN</small><b style="color:#FF8AB0">${bb}</b></div></div>
+ ${window.TLK?`<div class="gm-stk">${TLK.box('prog','This week',wk.w)}${TLK.box('prog','Last week',wk.p)}${TLK.box('rank','Days in a row',s)}${TLK.box('rank','Bosses beaten',bb)}</div>`:`<div class="gm-stat"><div><small>📈 THIS WEEK</small><b>${wk.w}</b></div><div><small>⏪ LAST WEEK</small><b style="color:#A9A6E8">${wk.p}</b></div><div><small>🔥 DAYS IN A ROW</small><b style="color:#FFB86B">${s}</b></div><div><small>🏰 BOSSES BEATEN</small><b style="color:#FF8AB0">${bb}</b></div></div>`}
  <div class="gm-sec">🧠 WHAT I LEARNED THIS WEEK</div><div class="gm-learned">${learned}</div>
  ${bdg?`<div class="gm-sec">🏅 MY BADGES</div><div class="gm-bdg">${bdg}</div>`:''}`; }
 /* ===== WIN MOMENTS: right after he masters a level and comes back to the map (his success only, once each).
@@ -627,7 +875,7 @@ function winMoment(newIds,ws,rankBefore){ const id=newIds[newIds.length-1], w=ws
  else if(w.now){ const left=w.ids.length-w.ids.indexOf(w.now)-1; loot.push(['🔓 Unlocked',nm(w.now)[0]]); loot.push(['🏰 Boss',left?left+' level'+(left===1?'':'s')+' away!':'NEXT! Get ready!']); }
  const nx=w.now||(pick(ws)||{}).now;
  const paid=earnedFor(id); if(paid>0) loot.splice(1,0,['💵 You earned','+'+usd(paid)]); else watchPay(id);
- celebrate({kicker:n[0],title:isBoss?'Boss<br>beaten!':up?'Rank<br>up!':'Level<br>clear!',icon:isBoss?'🏰':up?R.r[1]:'🏆',stars:true,loot,
+ celebrate({kicker:n[0],title:isBoss?'Boss<br>beaten!':up?'Rank<br>up!':'Level<br>clear!',icon:isBoss?GM_CASTLE():up?R.r[1]:'🏆',stars:true,loot,
   go:nx?['▶ Next level',()=>play(nx)]:['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; sync(); }],alt:nx?['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; GM.rescroll=true; sync(); }]:null});
  return true; }
 /* ===== MY MONEY (HoS 2026-11-20: "the money is very important ... buy things in the store ... in the canteen. That should be a big deal";
@@ -646,22 +894,22 @@ function usd(x){ const v=Math.abs(Number(x)||0); return '$'+v.toFixed(2); }
    4. Things I bought. All amounts come from the server (ledger); this page only shows them. */
 function storeInfo(){ const I=window.TLSTORE&&TLSTORE.info; if(I) return I;
  if(!GM.infoAsk&&typeof SRV!=='undefined'&&SRV.token&&window.google&&google.script&&google.script.run){ GM.infoAsk=1;
-  try{ google.script.run.withSuccessHandler(r=>{ if(r&&r.ok&&window.TLSTORE){ TLSTORE.info=r; TLSTORE.at=Date.now(); GM.sig=''; if(GM.tab==='money') sync(); } }).withFailureHandler(()=>{}).stInfo(SRV.token); }catch(e){} }
+  try{ google.script.run.withSuccessHandler(r=>{ if(r&&r.ok&&window.TLSTORE){ TLSTORE.info=r; TLSTORE.at=Date.now(); GM.sig=''; if(GM.tab==='money'||GM.tab==='more') sync(); } }).withFailureHandler(()=>{}).stInfo(SRV.token); }catch(e){} }
  return null; }
 function dayWord(at){ const d=new Date(at), t=new Date(), y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);
  return d.toDateString()===t.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}); }
 function moneyHTML(){ const L=((A.st&&A.st.ledger)||[]).filter(x=>x&&x.at), d0=new Date(), td=d0.toDateString(), wk0=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()-d0.getDay()).getTime();
  const today=L.filter(x=>new Date(x.at).toDateString()===td&&x.amt>0).reduce((a,x)=>a+Number(x.amt),0), week=L.filter(x=>x.at>=wk0&&x.amt>0).reduce((a,x)=>a+Number(x.amt),0);
- const dow=d0.getDay(), pay=dow===4||dow===5?'🎉 It\'s PAYDAY! Your week\'s money is ready to use.':'📅 Payday is Thursday and Friday.';
- const ch=A.st&&A.st.chest, chest=ch&&ch.need?`<div class="mm-chest">🎁 Treasure chest: daily goal on <b>${Math.min(ch.days||0,ch.need)} of ${ch.need}</b> days this week${ch.paid?' · opened ✓':''}</div>`:'';
+ const dow=d0.getDay(), pay=dow===4||dow===5?pill('now','Payday today')+' Your week\'s money is ready to use.':pill('money','Payday is Thursday and Friday');
+ const ch=A.st&&A.st.chest, chest=ch&&ch.need?`<div class="mm-chest">🎁 Treasure chest: daily goal ${pill('prog',Math.min(ch.days||0,ch.need)+' of '+ch.need+' days this week')}${ch.paid?pill('prog','Opened'):''}</div>`:'';
  const bal=Number(A.st&&A.st.balance)||0, I=storeInfo(), S=(A.st&&A.st.store)||{}, gi=S.goal&&I&&(I.items||[]).find(x=>x.id===S.goal);
  const save=gi?`<span class="d">My goal: <b>${esc(gi.emoji||'')} ${esc(gi.name)}</b><br>${usd(Math.min(bal,gi.cents/100))} of ${usd(gi.cents/100)}${bal>=gi.cents/100?' · you can buy it! 🎉':''}</span><span class="bar"><i style="width:${Math.min(100,Math.round(bal/(gi.cents/100)*100))}%"></i></span><span class="go">See my goal ›</span>`
   :S.goal?`<span class="d">You have a goal. Tap to see how close you are.</span><span class="go">See my goal ›</span>`:`<span class="d">Pick something you want, and watch your money grow toward it.</span><span class="go">Pick a goal ›</span>`;
  const all=GM.mstory==='all', run0=bal; let run=run0; const rowsAll=L.map(x=>{ const r={x,after:run}; run-=Number(x.amt)||0; return r; });
- const rows=(all?rowsAll:rowsAll.filter(r=>r.x.at>=wk0)).slice(0,all?60:30).map(r=>`<div class="r"><small>${esc(dayWord(r.x.at))}</small><span>${esc(whyText(r.x.why))}</span><b class="${r.x.amt<0?'m':'p'}">${r.x.amt<0?'−':'+'}${usd(r.x.amt)}</b><em>${usd(r.after)}</em></div>`).join('')
+ const rows=(all?rowsAll:rowsAll.filter(r=>r.x.at>=wk0)).slice(0,all?60:30).map(r=>`<div class="r"><small>${esc(dayWord(r.x.at))}</small><span>${esc(whyText(r.x.why))}</span><b class="${r.x.amt<0?'m':'p'}">${pill('money',(r.x.amt<0?'−':'+')+usd(r.x.amt))}</b><em>${usd(r.after)}</em></div>`).join('')
   ||`<div class="r none">${all?'💵 Nothing yet. Clear a level to earn your first money!':'Nothing this week yet. Clear a level to earn money!'}</div>`;
  const owned=(I&&(I.items||[]).filter(x=>(S.owned||[]).indexOf(x.id)>=0||(I.owned&&I.owned[x.id])).length)||((S.owned||[]).length), waiting=I&&(I.orders||[]).filter(o=>o.status==='waiting').length;
- return `<div class="mm"><div class="mm-bal"><div><div class="k">💰 MY MONEY</div><b>${money()}</b><div class="sub">${today>0?'+'+usd(today)+' today · ':''}${week>0?'+'+usd(week)+' this week':'Earned by mastering skills'}</div></div><div class="pay">${pay}</div></div>${chest}
+ return `<div class="mm"><div class="mm-bal">${box('money','My money',money())}<div class="sub">${today>0?pill('money','+'+usd(today)+' today'):''}${week>0?pill('money','+'+usd(week)+' this week'):'Earned by mastering skills'}</div><div class="mm-pay">${pay}</div></div>${chest}
  <h2 class="mm-h">What can I do with my money?</h2>
  <div class="mm-four">
   <button type="button" class="mm-c spend" data-st="open" data-t="fun"><span class="i">🛍️</span><span class="t">Spend</span><span class="d">Fun upgrades for the app, or a real prize your rebbe hands you.</span><span class="go">Open the Store ›</span></button>
@@ -729,29 +977,76 @@ function stuffHTML(){ const M=document.querySelector('.hlx-mine'); if(!M) return
  return `<div class="gm-room-h" style="--a:#00C46A;--b:#00B3FF"><div class="s">🎒 MY STUFF</div><h1>My Stuff</h1><small>Your bank, trophies, Torah passport, Shabbos page and more.</small></div><div class="gm-tiles">${tiles}</div>${mixH}${qH}${nH}`; }
 function room(t){ try{ SND.tap(); }catch(e){} const map={bank:['.bank','🏦 My bank'],badges:['.badgepanel','🏅 My badges'],map:['.journey','🗺️ My journey map'],week:['.p3week','🚀 Look how far you\'ve come']}, m=map[t]; if(!m) return;
  let html=''; try{ const tpl=document.createElement('div'); tpl.innerHTML=(window.HP&&HP._vHub?HP._vHub():vHub()); const e=tpl.querySelector(m[0]); html=e?e.outerHTML:''; }catch(e){ html=''; }
+ /* button system (HoS 2026-11-23): in these old rooms the information is kit labels (one color per meaning) and the buttons are kit buttons, words only */
+ if(window.TLK&&html){ html=html.replace(/class="bpc"/g,'class="bpc tlk-pill tlk-prog"').replace(/class="rew"/g,'class="rew tlk-pill tlk-money"').replace(/class="earned"/g,'class="earned tlk-pill tlk-prog"').replace(/class="tier"/g,'class="tier tlk-pill tlk-rank"')
+   .replace(/<button class="btn" data-act="p3replay">[^<]*<\/button>/,TLK.quiet('Play my week','data-act="p3replay"')).replace(/<button class="btn[^"]*p3shab" data-act="p3shab">[^<]*<\/button>/,TLK.main('My Shabbos page','data-act="p3shab"','tlk-wide')); }
  let r=document.getElementById('gm-room'); if(!r){ r=document.createElement('div'); r.id='gm-room'; r.setAttribute('role','dialog'); document.body.appendChild(r); }
- r.innerHTML=`<div class="hd"><b>${m[1]}</b><button type="button" data-gm="roomx">✕ Close</button></div><div class="bd">${html||'<p>Nothing here yet.</p>'}</div>`; }
+ r.innerHTML=`<div class="hd"><b>${m[1]}</b>${window.TLK?TLK.x('data-gm="roomx"',''):'<button type="button" data-gm="roomx" aria-label="Close">✕</button>'}</div><div class="bd">${html||'<p>Nothing here yet.</p>'}</div>`; }
 function noMapHTML(){ const lv=document.querySelector('#app [data-hp=levels]'), lg=document.querySelector('#app [data-hp=check]');
  return `<div class="gm-none"><div class="i">🗺️</div><h1>Your map is almost ready!</h1><p>Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.</p>${lv?`<button type="button" class="gm-mini"${px(lv)}>🧭 Find my levels</button> `:''}<button type="button" class="gm-mini" data-gm="lib">📚 All my lessons</button></div>`; }
 /* ===== CELEBRATIONS: one short burst, only when he wins (never on its own). Reduced motion: no movement, same words. */
-function celebrate(o){ try{ const old=document.getElementById('gm-cel'); if(old) old.remove(); const d=document.createElement('div'); d.id='gm-cel'; d.setAttribute('role','dialog'); d.setAttribute('aria-label',o.title);
+/* THE NEW SHELL's look for his celebrations and his welcome (Esti 2026-11-29: "the Summit and gold confetti everywhere"; docs/WORLD.md):
+   only for a boy the new home is live for (grade 2+, the SH_LIVE switch); everyone else keeps today's look. Same buttons, same actions. */
+function shLive(){ try{ if(!window.SHK||!SHK.on()||!window.TLK) return false; const v=window.SH_LIVE; return v==='on'||(v==='test'&&/^TEST-/i.test(String(A.st&&A.st.id||''))); }catch(e){ return false; } }
+const noIc=t=>String(t||'').replace(/^[^A-Za-z0-9]+/,'').trim();
+function shCss(){ if(document.getElementById('shw-css')) return; const s=document.createElement('style'); s.id='shw-css'; s.textContent=`
+#gm-cel.shw-cel{background:#CFE8FF;color:#1E1B4B;font-family:var(--body,'Barlow'),system-ui,sans-serif}
+#gm-cel.shw-cel>.shk-bg{position:absolute;inset:0;z-index:0}
+#gm-cel.shw-cel .shw-gold{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#gm-cel.shw-cel .shw-gold img{position:absolute;left:50%;top:-4%;width:min(1100px,140vw);transform:translateX(-50%);animation:shwfall 3.2s ease-out both}
+#gm-cel.shw-cel .shw-gold i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;background:linear-gradient(160deg,#FFF3B0,#F5C542 50%,#C9921A);animation:shwdrop 3.4s ease-in both}
+@keyframes shwfall{from{opacity:0;transform:translate(-50%,-30px)}20%{opacity:1}to{opacity:.95;transform:translate(-50%,0)}}
+@keyframes shwdrop{from{transform:translateY(0) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+#gm-cel.shw-cel .bx{z-index:2;width:min(520px,calc(100% - 32px))}
+#gm-cel.shw-cel .shk-plaque{display:block;margin:0 auto 12px}
+#gm-cel.shw-cel .shw-k{display:block;margin-bottom:4px}
+#gm-cel.shw-cel h1{margin:4px 0 0;font:900 clamp(28px,6vw,44px)/1.05 var(--display,'Barlow'),system-ui,sans-serif;color:#1E1B4B;text-transform:none;font-style:normal;text-shadow:none;animation:none}
+#gm-cel.shw-cel .shk-card{padding:14px 16px;text-align:center}
+#gm-cel.shw-cel .shw-ic{font-size:56px;line-height:1.1}
+#gm-cel.shw-cel .shw-loot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+#gm-cel.shw-cel .shw-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.overlay:has(.shw){background:linear-gradient(180deg,#BFE3FF 0%,#E8F5FF 55%,#FFF6DA 100%)!important;backdrop-filter:none!important}
+.ocard:has(.shw){background:transparent!important;box-shadow:none!important;border:0!important;max-width:600px!important;width:100%!important;padding:0!important}
+.ocard:has(.shw) .oband{display:none}
+.gmw.shw{color:#1E1B4B;font-family:var(--body,'Barlow'),system-ui,sans-serif;text-align:center;padding:8px 12px 14px}
+.gmw.shw>.shk-bg{position:fixed;inset:0;z-index:-1}
+.gmw.shw .shk-plaque{display:block;width:fit-content;max-width:100%;margin:0 auto 12px;padding:8px 24px;border-radius:22px;box-sizing:border-box}
+.gmw.shw h2{margin:4px 0 0;font:900 clamp(22px,4vw,32px)/1.12 var(--display,'Barlow'),system-ui,sans-serif;color:#1E1B4B;text-transform:none;font-style:normal;text-shadow:none}
+.gmw.shw .shw-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.gmw.shw .shk-card{padding:14px 16px;margin:0 0 12px;text-align:center}
+.gmw.shw .shw-nx small{display:block;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#7C5A0B}
+.gmw.shw .shw-nx b{display:block;font-size:22px;line-height:1.2;margin:4px 0}
+.gmw.shw .shw-nx em{display:block;font-style:normal;color:#475569;margin-bottom:10px}
+.gmw.shw .shw-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.gmw.shw .shw-vort{font-size:16px;line-height:1.4}.gmw.shw .shw-vort small{display:block;color:#64748B;margin-top:4px}
+@media (prefers-reduced-motion:reduce){#gm-cel.shw-cel .shw-gold img,#gm-cel.shw-cel .shw-gold i{animation:none}#gm-cel.shw-cel .shw-gold i{display:none}}`; document.head.appendChild(s); }
+function shCelebrate(o,d){ const K=window.TLK; shCss(); d.className='shw-cel';
+ let g=''; for(let i=0;i<34;i++) g+=`<i style="left:${(i*29)%100}%;animation-delay:${((i%11)*0.09).toFixed(2)}s"></i>`;
+ const title=String(o.title||'').replace(/<br\s*\/?>/gi,' ');
+ d.innerHTML=`${SHK.scene('ycw-k-summit','k')}<div class="shw-gold" aria-hidden="true">${SHK.has('ycb-confetti')?'<img src="/pics/ycb-confetti.webp" alt="">':''}${g}</div>
+  <div class="bx"><div class="shk-plaque"><div>${o.kicker?`<span class="shw-k">${K.pill('rank',noIc(o.kicker)||o.kicker)}</span>`:''}<h1>${esc(title)}</h1></div></div>
+  <div class="shk-card"><div class="shw-ic" aria-hidden="true">${o.icon||'🏆'}</div>${o.stars?'<div aria-hidden="true">⭐⭐⭐</div>':''}
+  ${o.loot&&o.loot.length?`<div class="shw-loot">${o.loot.map(l=>K.box('rank',noIc(l[0])||l[0],l[1])).join('')}</div>`:''}
+  <div class="shw-row">${o.alt?K.quiet(noIc(o.alt[0])||'Not now','data-cel="alt"'):''}${K.main(noIc(o.go?o.go[0]:'')||'Let\'s go','data-cel="go"')}</div></div></div>`; }
+function celebrate(o){ try{ const old=document.getElementById('gm-cel'); if(old) old.remove(); const d=document.createElement('div'); d.id='gm-cel'; d.setAttribute('role','dialog'); d.setAttribute('aria-label',String(o.title||'').replace(/<[^>]*>/g,' '));
   const col=['#39FF88','#00E5FF','#FFE259','#FF9AB5','#fff','#B388FF']; let cf=''; for(let i=0;i<26;i++) cf+=`<i class="cf" style="left:${(i*37)%100}%;background:${col[i%col.length]};animation-delay:${(i%9)*0.06}s"></i>`;
   d.innerHTML=`<div class="rays"></div>${cf}<div class="bx"><div class="s">${esc(o.kicker||'')}</div><h1>${o.title}</h1><div class="ic" aria-hidden="true">${o.icon||'🏆'}</div>${o.stars?'<div class="stars" aria-hidden="true">⭐⭐⭐</div>':''}
   ${o.loot&&o.loot.length?`<div class="loot">${o.loot.map(l=>`<div><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')}</div>`:''}<div class="row">${o.alt?`<button type="button" class="alt" data-cel="alt">${esc(o.alt[0])}</button>`:''}<button type="button" data-cel="go">${esc(o.go?o.go[0]:'▶ Let\'s go')}</button></div></div>`;
+  if(shLive()) shCelebrate(o,d);
   document.body.appendChild(d); try{ (SND.win||SND.tap)(); }catch(e){}
   d.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cel]'); if(!b) return; d.remove(); const f=b.dataset.cel==='go'?(o.go&&o.go[1]):(o.alt&&o.alt[1]); try{ f&&f(); }catch(x){} });
   setTimeout(()=>{ const b=d.querySelector('[data-cel=go]'); try{ b&&b.focus({preventScroll:true}); }catch(e){} },50); }catch(e){ console.error('GameMap',e); } }
 GM.celebrate=celebrate;
-function dailyLoot(ws,wk){ const L=[['🎯 Rounds cleared',ROUNDS+' of '+ROUNDS],['🎮 Arcade','OPEN!'],['✅ Daily goal','3 lessons today'],['📈 Steps this week',String(wk.w)]];
+function dailyLoot(ws,wk){ const P=plan(ws), T=P.total||ROUNDS; const L=P.list?[["📋 Today's list",T+' of '+T+' done'],['🎮 Arcade','OPEN!'],['✅ Daily bonus','Whole list done'],['📈 Steps this week',String(wk.w)]]:[['🎯 Rounds cleared',ROUNDS+' of '+ROUNDS],['🎮 Arcade','OPEN!'],['✅ Daily goal','3 lessons today'],['📈 Steps this week',String(wk.w)]];
  try{ const d=todayDone(), last=d[d.length-1]; if(last){ const w=ws.find(x=>x.ids.indexOf(last)>=0); if(w&&w.ids.indexOf(last)===w.ids.length-1&&w.ids.every(mast)) L.splice(1,0,['🏰 Boss beaten',w.unitName]); const n=nm(last); L.splice(1,0,['🧠 Last level',n[0]]); } }catch(e){}
  return L; }
 function dayKey(){ return 'gm-day-'+(A.st&&A.st.id)+'-'+today(); }
 function seen(k){ try{ return localStorage.getItem(k)==='1'; }catch(e){ return !!GM['_'+k]; } }
 function mark(k){ try{ localStorage.setItem(k,'1'); }catch(e){} GM['_'+k]=1; }
-function checkDaily(ws){ const P=plan(ws); if(GM.prevDone===undefined||GM.prevSid!==A.st.id){ GM.prevDone=P.done; GM.prevSid=A.st.id; return false; }
- if(P.rounds.length&&GM.prevDone<ROUNDS&&P.done>=ROUNDS&&!seen(dayKey())){ mark(dayKey()); GM.prevDone=P.done; const wk=weekCounts();
-  setTimeout(()=>celebrate({kicker:'THE TASHBAR CHALLENGE',title:'Challenge<br>complete!',icon:'🏆',stars:true,loot:dailyLoot(ws,wk),go:['🎮 Arcade',()=>{ GM.tab='games'; GM.sig=''; sync(); }],alt:['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; sync(); }]}),250); return true; }
- GM.prevDone=P.done; return false; }
+function checkDaily(ws){ const P=plan(ws), PD=P.list&&!P.open?Math.min(P.done,(P.total||ROUNDS)-1):P.done; /* today's list: the party waits for the server */ if(GM.prevDone===undefined||GM.prevSid!==A.st.id){ GM.prevDone=PD; GM.prevSid=A.st.id; return false; }
+ const TOT=P.total||ROUNDS; if(P.rounds.length&&GM.prevDone<TOT&&PD>=TOT&&!seen(dayKey())){ mark(dayKey()); GM.prevDone=PD; const wk=weekCounts();
+  setTimeout(()=>celebrate({kicker:P.list?"TODAY'S LIST":'THE TASHBAR CHALLENGE',title:P.list?'All done<br>today!':'Challenge<br>complete!',icon:'🏆',stars:true,loot:dailyLoot(ws,wk),go:['🎮 Arcade',()=>{ GM.tab='games'; GM.sig=''; sync(); }],alt:['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; sync(); }]}),250); return true; }
+ GM.prevDone=PD; return false; }
 function mastSet(){ const sk=(A.st&&A.st.skills)||{}, o={}; Object.keys(sk).forEach(id=>{ if(sk[id]&&sk[id].m) o[id]=Number(sk[id].at)||0; }); return o; }
 function checkWin(ws,daily){ const now=mastSet(); if(!GM.snap||GM.snapSid!==A.st.id){ GM.snap=now; GM.snapSid=A.st.id; GM.snapRank=rankOf(steps()); return; }
  const fresh=Object.keys(now).filter(id=>!(id in GM.snap)&&Date.now()-now[id]<15*60e3).sort((a,b)=>now[a]-now[b]), rk=GM.snapRank;
@@ -763,7 +1058,7 @@ function show(on,navOn){ document.body.classList.toggle('gm-on',!!on); document.
 function sync(){
  css(); const g=root(), nv=nav();
  const m=M(), hub=A.view==='hub'&&!!A.st&&!document.body.classList.contains('tm-on');
- if(A.st&&GM.sid!==A.st.id){ GM.sid=A.st.id; GM.tab='map'; GM.world=''; GM.sig=''; }
+ if(A.st&&GM.sid!==A.st.id){ GM.sid=A.st.id; GM.tab='home'; GM.world=''; GM.sig=''; GM.from=null; }
  const ws=m?worldsOf(m):[];
  liftDrawer();
  if(!hub){ show(false,false); return; }
@@ -771,19 +1066,23 @@ function sync(){
  const k2=ws.length>0&&ws.every(w=>w.level<=2); document.body.classList.toggle('gm-k2',k2);
  if(k2&&GM.tab==='me') GM.tab='map';
  const P=plan(ws), daily=checkDaily(ws); checkWin(ws,daily);
- const nh=navHTML(k2,P.left&&P.rounds.length?P.left:0); if(nv.innerHTML!==nh) nv.innerHTML=nh;
+ const nh=navHTML(k2,P.left&&P.rounds.length?P.left:0); if(nv.innerHTML!==nh) nv.innerHTML=nh; document.body.classList.toggle('gm-home',GM.tab==='home'); document.body.classList.toggle('gm-lite',true);   /* HoS 2026-11-23: "give it all the same look": every page of his home is bright */
+ pfDot(GM.tab==='home');
+ if(GM.tab==='home'){ const html=`<div class="gm-sun"></div><div class="gm-in gm-wide">${homeHTML(ws,P)}</div>`;
+  const first=!document.body.classList.contains('gm-on')||GM.rescroll; GM.rescroll=false; if(html!==GM.sig){ GM.sig=html; g.innerHTML=html; } show(true,true); if(first) g.scrollTop=0; return; }
  if(GM.tab!=='map'||!ws.length){ const T=ws.length?GM.tab:(GM.tab==='map'?'nomap':GM.tab); const body=T==='subjects'?subjectsHTML(ws):T==='more'?moreHTML(ws,P):T==='missions'?missionsHTML(ws):T==='me'?growthHTML(ws):T==='money'?moneyHTML():T==='games'?(P.open?arcadeOpenHTML():arcadeHTML(ws)):T==='lib'?libHTML():T==='mine'?stuffHTML():noMapHTML();
   const html=`<div class="gm-sky"></div><div class="gm-in"><div class="gm-top">${hud()}</div>${body}</div>`;
   const first=!document.body.classList.contains('gm-on')||GM.rescroll; GM.rescroll=false; if(html!==GM.sig){ GM.sig=html; g.innerHTML=html; } show(true,true); if(first) g.scrollTop=0; return; }
  const p=pick(ws), cur=ws.find(w=>w.k===GM.world)||p; GM.world=cur.k;
  const html=`<div class="gm-sky"></div><div class="gm-in"><div class="gm-top">${hud()}</div>
- <div class="gm-unit"><div><b>${cur.icon} ${esc(cur.unitName)}</b><small>${esc(cur.name)} · Level ${cur.level}${cur.isK?'':' unit'}</small></div><div class="left">${cur.now?(()=>{ const l=cur.ids.length-cur.ids.indexOf(cur.now)-1; return l?l+' TO 🏰':'🏰 BOSS NOW!'; })():'✓ CLEARED'}</div>${GM.view==='tree'?'<button type="button" class="gm-chg" data-gm="tree">🗺️ Back to my path</button>':ws.length>1?'<button type="button" class="gm-chg" data-gmnav="subjects">Change subject</button>':''}</div>
+ <div class="gm-unit"><div><b>${gmIco(cur.k,cur.icon)} ${esc(cur.unitName)}</b><small>${pill('subj',cur.name+' · Level '+cur.level)}</small></div><div class="left">${cur.now?(()=>{ const l=cur.ids.length-cur.ids.indexOf(cur.now)-1; return l?pill('prog',l+' to the boss'):pill('now','Boss now!'); })():pill('prog','Cleared')}</div>${GM.view==='tree'?(window.TLK?TLK.quiet('Back to my path','data-gm="tree"','tlk-small'):'<button type="button" class="gm-chg" data-gm="tree">Back to my path</button>'):ws.length>1?(window.TLK?TLK.quiet('Change subject','data-gmnav="subjects"','tlk-small'):'<button type="button" class="gm-chg" data-gmnav="subjects">Change subject</button>'):''}</div>
  ${GM.view==='tree'?treeHTML(cur):pathHTML(cur)}</div>${GM.view==='tree'?(cur.now?`<div class="gm-cta"><button type="button" class="gm-play gm-play2" data-gm="play" data-id="${esc(cur.now)}">▶ Play<small>${esc(nm(cur.now)[0])}</small></button></div>`:''):goalHTML(cur,p&&cur.k===p.k)}`;
  const first=!document.body.classList.contains('gm-on')||GM.rescroll; GM.rescroll=false;
  if(html!==GM.sig){ GM.sig=html; g.innerHTML=html; }
  show(true,true);
  if(first){ if(GM.view==='tree') scrollToNow(g); else scrollToHim(g); }
 }
+{ const s0=sync; sync=function(){ const r=s0.apply(this,arguments); try{ if(typeof window.SH_SYNC==='function') window.SH_SYNC(); }catch(e){ console.error('SH_SYNC',e); } return r; }; }   /* the new shell's home (ShHome.html) follows every redraw of the map */
 /* HoS 2026-11-20: the map always opens at the step he is up to (near the top), even when he is far down the road */
 function scrollToHim(g){ try{ g.scrollTop=0; const n=g.querySelector('.gm-n.now'); if(!n) return; const tp=g.querySelector('.gm-unit')||g.querySelector('.gm-top'), top=tp?tp.getBoundingClientRect().bottom:0;
  const want=n.getBoundingClientRect().top-(top+70); if(want>0) g.scrollTop=Math.round(want); zoomIntro(g); }catch(e){} }
@@ -817,6 +1116,8 @@ function play(id){ if(RD.on){ rdStop(); try{ speechSynthesis.cancel(); }catch(e)
   const K=ob?null:[window.KL,window.KR,window.KK].find(x=>x&&typeof x.has==='function'&&x.has(id)&&(typeof x.on!=='function'||x.on())); if(K){ GM.sig=''; K.open(id); return; } }catch(e){}
  if(c&&typeof startMission==='function'&&((typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id]))){ GM.sig=''; startMission(c,id,'skill'); return; }
  GM.tab='lib'; GM.sig=''; root().scrollTop=0; sync(); }
+window.GM_PLAY=play;   /* the new shell's SHK.openLesson(id) opens a lesson exactly as the map's Play does (docs/SHELL-CONTRACT.md) */
+window.GM_STATE=()=>{ const ws=worldsOf(M()||{}); return {ws,P:plan(ws),pick:pick(ws),tab:GM.tab,name:id=>nm(id)[0]}; };   /* the new shell's home reads today's work from here (docs/SHELL-CONTRACT.md) */
 /* "Read it to me": tap to read, tap the square to stop. The ring follows the real audio (TL_VOICE.now from VoicePro); with the device
    voice it follows an estimate of the reading time and finishes when the voice ends. The button is found again each frame, since the home redraws. */
 const RD={on:false,t0:0,est:0,u:null,raf:0,stopAt:0};
@@ -862,19 +1163,22 @@ document.addEventListener('click',e=>{
  const a=b.dataset.gm, t=b.dataset.gmnav;
  if(t){ e.preventDefault(); try{ SND.tap(); }catch(x){}
   if(t==='store'){ const s=document.createElement('button'); s.dataset.st='open'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); return; }
+  GM.from=t!=='home'&&GM.tab!=='home'&&GM.tab!==t?{tab:GM.tab,view:GM.view}:t==='subjects'?{tab:'map',view:'path'}:null;
   GM.tab=t; GM.sig=''; GM.rescroll=true; sync(); return; }
- if(a==='world'){ GM.world=b.dataset.k; GM.tab='map'; GM.sig=''; try{ SND.tap(); }catch(x){} root().scrollTop=0; GM.rescroll=true; sync(); return; }
- if(a==='treeview'){ try{ SND.tap(); }catch(x){} GM.tab='map'; GM.view='tree'; GM.sig=''; root().scrollTop=0; sync(); return; }
+ if(a==='world'){ GM.world=b.dataset.k; GM.from=null; GM.tab='map'; GM.sig=''; try{ SND.tap(); }catch(x){} root().scrollTop=0; GM.rescroll=true; sync(); return; }
+ if(a==='gmback'){ try{ SND.tap(); }catch(x){} const f=GM.from||{tab:'home'}; GM.from=null; GM.tab=f.tab; GM.view=f.view||'path'; GM.sig=''; root().scrollTop=0; GM.rescroll=true; sync(); return; }
+ if(a==='treeview'){ try{ SND.tap(); }catch(x){} GM.from=GM.tab!=='map'&&GM.tab!=='home'?{tab:GM.tab,view:GM.view}:null; GM.tab='map'; GM.view='tree'; GM.sig=''; root().scrollTop=0; sync(); return; }
  if(a==='play') return play(b.dataset.id);
  if(a==='stuff'){ try{ SND.tap(); }catch(x){} GM.tab='mine'; GM.sig=''; root().scrollTop=0; sync(); return; }
  if(a==='room'){ room(b.dataset.t); return; }
  if(a==='mstory'){ try{ SND.tap(); }catch(x){} GM.mstory=b.dataset.v; GM.sig=''; sync(); return; }
  if(a==='roomx'){ const r=document.getElementById('gm-room'); if(r) r.remove(); return; }
+ if(a&&a.indexOf('pf')===0&&pfClick(a,b)) return;
  if(a==='lf'){ GM.lf=b.dataset.f; GM.sig=''; sync(); return; }
  if(a==='tree'){ try{ SND.tap(); }catch(x){} GM.view=GM.view==='tree'?'path':'tree'; root().scrollTop=0; GM.rescroll=GM.view!=='tree'; sync(); return; }
  if(a==='tn'){ try{ SND.tap(); }catch(x){} sheet(b.dataset.id,b.dataset.st); return; }
  if(a==='sheetx'){ const s=root().querySelector('.gm-sheet'); if(s) s.remove(); return; }
- if(a==='lib'){ try{ SND.tap(); }catch(x){} GM.tab='lib'; GM.sig=''; root().scrollTop=0; sync(); return; }
+ if(a==='lib'){ try{ SND.tap(); }catch(x){} GM.from=GM.tab!=='lib'&&GM.tab!=='home'?{tab:GM.tab,view:GM.view}:null; GM.tab='lib'; GM.sig=''; root().scrollTop=0; sync(); return; }
  if(a==='pf'){ const c=document.querySelector('.pf-card button'); if(c) c.click(); return; }
  if(a==='say'){ readAloud(b.dataset.text); return; }
  if(a==='node'){ const id=b.dataset.id, m=M(); if(!m) return; const ws=worldsOf(m), w=ws.find(x=>x.k===GM.world);
@@ -883,7 +1187,7 @@ document.addEventListener('click',e=>{
   lockPop(b,id); }
  if(a==='info'){ infoToggle(b); return; }
 });
-document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-hf="home"]'); if(b&&b.classList.contains('hf-back')&&GM.tab!=='map'&&document.body.classList.contains('gm-nav')){ setTimeout(()=>{ GM.tab='map'; GM.sig=''; GM.rescroll=true; sync(); },0); } },true);
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-hf="home"]'); if(b&&b.classList.contains('hf-back')&&GM.tab!=='home'&&document.body.classList.contains('gm-nav')){ setTimeout(()=>{ GM.tab='home'; GM.sig=''; GM.rescroll=true; sync(); },0); } },true);
 const oldRender=render;
 render=function(){ const r=oldRender.apply(this,arguments);
  try{ GM.lessonLook&&GM.lessonLook(); }catch(e){}
@@ -911,6 +1215,9 @@ let pfWatch=null; setTimeout(function hook(){ const c=document.querySelector('.p
  const st2=document.createElement('style'); st2.id='gmw-css'; st2.textContent=`
 .overlay:has(.gmw){background:linear-gradient(180deg,#7B61FF 0%,#4F8CFF 48%,#22B8F0 100%)!important;backdrop-filter:none!important}
 .ocard:has(.gmw){background:transparent!important;box-shadow:none!important;border:0!important;max-width:560px!important;width:100%!important;padding:0!important}
+.ocard{position:relative}
+body:has(.overlay,#hlx-shelf,#lg-games,#gm-room,#tlstore,.hpdraw,.kkov,.tq-ov,.tt-ov,#bl-ov,.rpzoom,#tr-ov,#mdx.on) :is(#pr-av,#bbx-door,#tlmenu,#clab-door){visibility:hidden!important}
+.ocard:has(>.tlk-x) .oband{padding-left:24px!important;padding-right:80px!important;box-sizing:border-box}
 .ocard:has(.gmw) .oband{display:none}
 .gmw{color:#fff;text-align:center;padding:8px 14px 14px;font-family:var(--display,'Rubik'),'Inter',system-ui,sans-serif}
 .gmw .k{font-size:13px;font-weight:900;letter-spacing:.16em;color:#FFE259}
@@ -942,13 +1249,101 @@ body #gm .gm-l small{color:#5B5FA8}body #gm .gm-l .k{color:#C2410C}body #gm .gm-
 body #gm .gm-l.now{background:#FFFBEA;border:3px solid #FFB800}
 body #gm .gm-unit{background:#fff;color:#1E1B4B;border-color:#FFD84D}body #gm .gm-unit small{color:#5B5FA8}body #gm .gm-unit .left{color:#C2410C}
 body #gm .gm-more{background:#fff;color:#047857}
-#gm .gm-chg{flex:none;border:0;background:none;color:#4338CA;font:800 14px/1.2 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
+#gm .gm-chg{flex:none;border:0;background:none;color:#4338CA;font-weight:800;font-size:14px;line-height:1.2;font-family:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
 #gm .gm-pg{margin-top:14px;text-align:center;color:#fff}
 #gm .gm-pg h1{margin:0;font:900 italic 34px/1.05 var(--display,'Rubik'),'Inter',sans-serif;text-transform:uppercase;text-shadow:0 3px 0 rgba(43,20,120,.35)}
 #gm .gm-why{margin:6px 0 0;font-weight:800;font-size:16px;color:#F4F2FF}
 #gm .gm-shelves{display:flex;flex-direction:column;gap:10px;margin:16px auto 0;max-width:620px}
 #gm .gm-shelf{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;text-align:left;border:3px solid #FFD84D;border-radius:20px;background:#fff;color:#1E1B4B;padding:12px 16px;font:900 20px/1.15 var(--display,'Rubik'),'Inter',sans-serif;box-shadow:0 6px 0 rgba(43,20,120,.25);cursor:pointer}
 #gm .gm-shelf.on{background:#FFFBEA;border-color:#FFB800}
+/* MY PROFILE (HoS 2026-11-24): two columns on a Chromebook, one column on a phone (his card on top). Information is flat (kit pills
+   and boxes); buttons are the kit's. */
+#gm .gm-pf{max-width:1080px;margin:0 auto;padding:4px 0 120px;color:#1E1B4B}
+#gm .gm-pf .pr-title{font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.01em;margin:4px 0 14px;text-align:center}
+#gm .pr-cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+#gm .pr-me{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:22px;padding:16px 16px 18px;text-align:center}
+#gm .pr-big{width:88px;height:88px;border-radius:50%;background:#F5F3FF;border:4px solid #EDE9FE;display:grid;place-items:center}
+#gm .pr-bav{font-size:48px;line-height:1}
+#gm .pr-bav.ltr,#gm .pr-tav.ltr,.pr-dav.ltr{font-weight:800;color:#5B3FD0}
+#gm .pr-bav.ltr{font-size:42px}
+#gm .pr-me h1{margin:2px 0 0;font-size:22px;line-height:1.15}
+#gm .pr-gr{margin:0;color:#4C4A7A;font-weight:600}
+#gm .pr-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+#gm .pr-boxes .tlk-box{padding:8px 4px}#gm .pr-boxes .tlk-box small{font-size:10px;letter-spacing:.03em}
+#gm .pr-sec{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:22px 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4C4A7A}
+#gm .pr-tour{width:100%;padding:14px;gap:12px}#gm .pr-app{margin-top:4px}#gm .pr-ai{font-size:30px;line-height:1.2}#gm .pr-tprev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;pointer-events:none}
+#gm .pr-tc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;align-content:center;min-height:96px;padding:10px 8px;border-radius:14px;background:#F5F3FF;text-align:center}
+#gm .pr-tc small{flex-basis:100%;font-size:12px;font-weight:700;color:#4B4778}#gm .pr-tc .tlk{box-shadow:none;cursor:inherit}#gm .pr-tc .tlk-pill{font-size:12px;padding:3px 7px}
+#gm .pr-tgo{display:grid;gap:2px}#gm .pr-tgo b{font-size:19px}#gm .pr-tgo small{font-size:14px;color:#4B4778}
+#gm .pr-sec .tlk-pill{text-transform:none;letter-spacing:0;font-size:13px}
+#gm .pr-me .pr-sec{align-self:flex-start;margin:6px 0 0}
+#gm .pr-set{display:flex;align-items:center;gap:8px;width:100%;justify-content:space-between;font-weight:700}
+#gm .pr-set span:first-child{flex:1;text-align:left}
+#gm .pr-out{width:100%;margin-top:10px;padding-top:14px;border-top:1px solid #EEF0F6}
+#gm .pr-main>.pr-sec:first-child{margin-top:0}
+#gm .pr-card{background:#fff;border-radius:18px;padding:6px 14px}
+#gm .pr-lv{padding:10px 0;border-bottom:1px solid #F1F1F7}#gm .pr-lv:last-child{border-bottom:0}
+#gm .pr-lv .r{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+#gm .pr-lv .n,#gm .pr-li .d{margin-left:auto;white-space:nowrap;font-size:14px;font-weight:700;color:#075985}
+#gm .pr-bar{display:block;height:10px;border-radius:6px;background:#E0F2FE;overflow:hidden}
+#gm .pr-bar i{display:block;height:100%;border-radius:6px;background:#38BDF8}
+#gm .pr-row{margin-top:10px}
+#gm .pr-li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #F1F1F7}#gm .pr-li:last-child{border-bottom:0}
+#gm .pr-li b{font-size:15px}#gm .pr-li b small{display:block;font-weight:600;color:#64748B;font-size:12px}
+#gm .pr-li .sp{flex:1}
+#gm .pr-li .e,#gm .pr-it .e{font-size:22px}
+#gm .pr-li .d{color:#64748B}
+#gm .pr-none{margin:8px 0;color:#64748B;font-weight:600}
+#gm .pr-bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+#gm .pr-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;background:#F8FAFC;text-align:center}
+#gm .pr-b .e{font-size:30px;filter:grayscale(1);opacity:.55}#gm .pr-b.on .e{filter:none;opacity:1}#gm .pr-b.on{background:#F5F3FF}
+#gm .pr-b b{font-size:13px;line-height:1.2;min-height:2.4em}
+#gm .pr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gm .pr-two .tlk-box{text-align:left;padding:12px 16px}#gm .pr-two .tlk-box b{font-size:26px}
+#gm .pr-shelves{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gm .pr-shelf{background:#fff;border-radius:18px;padding:12px 14px}
+#gm .pr-shelf .h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;min-height:44px}
+#gm .pr-it{display:flex;align-items:center;gap:8px;padding:5px 0;font-weight:600}
+#gm .pr-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#gm .tlk.tlk-tile.pr-tile{padding:14px 16px;gap:2px;min-height:112px}
+#gm .pr-tile .e{font-size:30px;line-height:1.1}#gm .pr-tile b{font-size:17px}#gm .pr-tile small{color:#64748B;font-weight:600;font-size:13px}
+#gm .gm-ht .ic .pr-tav{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.45);font-size:.82em;line-height:1}
+@media (max-width:860px){#gm .pr-cols{grid-template-columns:1fr}#gm .pr-tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){#gm .pr-shelves,#gm .pr-two{grid-template-columns:1fr}#gm .pr-li{flex-wrap:wrap}}
+/* INFORMATION ON THE KIT (button system step 5): the labels on the home tiles, My map, My work and the money page are kit pills and boxes.
+   Their holders are flat (no shadow, no outline), so nothing a boy only reads looks like something to tap. The money by the house is a pill, not a button. */
+#gm .gm-hud .gm-mny{display:inline-flex;flex:none}#gm .gm-hud .gm-mny .tlk-pill{font-size:16px;padding:7px 12px}
+body #gm .gm-ht .bdg,body #gm .gm-ht.work.now .bdg{background:none;box-shadow:none;padding:0;border-radius:8px;letter-spacing:0;display:flex}
+#gm .gm-ht .bdg .tlk-pill{font-size:14px;padding:6px 10px}
+#gm .gm-ht .bot small .tlk-pill{font-size:15px;white-space:normal}
+#gm .gm-hi p .tlk-pill{font-size:17px;padding:5px 12px}
+#gm .gm-unit small .tlk-pill{margin-top:4px}
+#gm .gm-goal .k{justify-content:flex-start;gap:8px;flex-wrap:wrap;letter-spacing:.06em}
+#gm .gm-goal .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#gm .gm-rd .p .tlk-pill{white-space:nowrap}
+body #gm .gm-chest,body #gm .mm-chest{background:none!important;border:0!important;padding:4px 0!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body #gm .mm-bal{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:#1E1B4B!important;align-items:center;gap:10px}
+#gm .mm-bal .tlk-box{padding:12px 22px;text-align:left}#gm .mm-bal .tlk-box b{font-size:40px;line-height:1.05}
+#gm .mm-bal .sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:#4B4880!important;margin:0}
+#gm .mm-bal .mm-pay{margin-left:auto;color:#4B4880;font-size:14px;font-weight:800;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#gm .mm-bal .tlk-box b{color:inherit;text-shadow:none;display:block}#gm .mm-bal .sub{font-size:14px;font-weight:800}
+#gm .gm-goal .k .tlk-pill{letter-spacing:.04em}
+@media (max-width:700px){#gm .mm-bal .mm-pay{margin-left:0}#gm .mm-bal .tlk-box{justify-self:start;width:max-content}}
+#gm .mm-story .r b .tlk-pill{font-size:15px}
+/* his picture by Workbook (outside #gm, like Workbook): round, the kit's floating look; Workbook steps left to make room */
+#pr-av{position:fixed;right:52px;top:calc(env(safe-area-inset-top) + 11px);z-index:60;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid #E6E2F7;background:#fff;box-shadow:0 8px 20px rgba(30,27,75,.14),0 1px 3px rgba(30,27,75,.10);cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s,transform .12s}
+#pr-av:active{box-shadow:0 1px 3px rgba(30,27,75,.14);transform:translateY(2px)}#pr-av:focus-visible{outline:3px solid #FDE047;outline-offset:3px}
+#pr-av .pr-dav{font-size:24px;line-height:1}
+body.pr-av-on #bbx-door{right:104px}
+@media (max-width:760px){body.pr-av-on.gm-home #gm .gm-hi{padding-top:46px}}
+/* the picture pop-up */
+#pr-pick{position:fixed;inset:0;z-index:2147482000;background:rgba(30,27,75,.35);display:grid;place-items:center;padding:16px}
+#pr-pick .pr-pk{position:relative;background:#fff;border-radius:22px;padding:22px 20px 20px;max-width:440px;width:100%;box-sizing:border-box;text-align:center;color:#1E1B4B}
+#pr-pick h2{margin:4px 56px 16px;font-size:22px}
+#pr-pick .pr-avs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#pr-pick .pr-avb{aspect-ratio:1;border-radius:50%;border:1.5px solid #E6E2F7;background:#fff;font-size:34px;cursor:pointer;box-shadow:0 6px 14px rgba(30,27,75,.12);-webkit-tap-highlight-color:transparent}
+#pr-pick .pr-avb.on{border:3px solid #5B3FD0;background:#F5F3FF}.pr-avb.pr-avl{font-family:Rubik,system-ui,sans-serif;font-weight:900;color:#5B21B6}
+#pr-pick .pr-avb:active{box-shadow:0 1px 3px rgba(30,27,75,.14);transform:translateY(2px)}
 #gm .gm-shelf i{font-style:normal;font-size:34px;line-height:1;flex:none}
 #gm .gm-shelf span{flex:1}
 #gm .gm-shelf small{display:block;margin-top:3px;font:700 14px/1.3 'Inter',system-ui,sans-serif;color:#5B5FA8}
@@ -1058,7 +1453,7 @@ body.gm-nav #pf-cf button.go{background:linear-gradient(180deg,#FFF06A,#FFC21A 5
   try{ if(c.state==='running') return run(); const r=c.resume(); const s=c.createBufferSource(); s.buffer=c.createBuffer(1,1,22050); s.connect(c.destination); s.start(0);
    if(r&&r.then) r.then(run,()=>{}); else setTimeout(run,50); }catch(e){} }
  ['pointerdown','touchend','keydown','click'].forEach(ev=>document.addEventListener(ev,themeUnlock,{capture:true,passive:true}));
- /* first choice: the same tune already saved as a sound file on the site (web/sounds/theme.mp3, made from themeBuild), so the tablet has
+ /* first choice: the same tune already saved as a sound file on the site (art/sounds/theme.mp3 in the shared art library, made from themeBuild), so the tablet has
     nothing to record; it downloads while the boy types his code. If that fails, it records the tune itself (themeRender). */
  function themeLoad(){ if(GM.themeL) return GM.themeL;
   const url=/\.web\.app$|\.firebaseapp\.com$|^localhost$|^127\./.test(location.hostname)?'/sounds/theme.mp3':'https://tashbar-learning-live.web.app/sounds/theme.mp3';
@@ -1101,6 +1496,13 @@ body.gm-nav #pf-cf button.go{background:linear-gradient(180deg,#FFF06A,#FFC21A 5
   else { const x=GM.nextLevel(); t=x.split(' · ')[0]; l=x.split(' · ')[1]||''; }
   const v=pickDay(S().vort);
   const needs=(S().need||[]).filter(x=>!/rebbe/i.test(x.label)), ci=needs.findIndex(x=>/chizuk/i.test(x.label));
+  if(shLive()){ const K=window.TLK; shCss(); const hello=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+   overlay(`<div class="gmw shw">${SHK.scene('ycw-k-gate','k')}<div class="shk-plaque"><div>${K.pill('now',hello)}<h2>Welcome back, ${esc(first)}!</h2></div></div>`+
+    `<div class="shw-chips">${K.pill('rank','🔥 '+n+' day'+(n===1?'':'s')+' in a row')}${bank?K.pill('money',bank):''}</div>`+
+    (t?`<div class="shk-card shw-nx"><small>Your next level</small><b>${esc(t)}</b>${l?`<em>${esc(l)}</em>`:''}${K.main('Play','data-gmw="play"')}</div>`:'')+
+    `<div class="shw-row">${K.quiet('My home','data-act="closeov"')}${ci>=0?K.quiet('Some chizuk','data-act="sm-need" data-i="'+ci+'"'):''}</div>`+
+    (v?`<div class="shk-card shw-vort"><b>Today's vort:</b> ${esc(typeof v==='string'?v:v.text)}${v.src?`<small>${esc(v.src)}</small>`:''}</div>`:'')+`</div>`);
+   return; }
   overlay(`<div class="gmw"><div class="k">⚡ ${hi}</div><h2>Welcome back, ${esc(first)}!</h2>`+
    `<div class="chips"><span>🔥 ${n} day${n===1?'':'s'} in a row</span>${bank?`<span>💵 ${esc(bank)}</span>`:''}</div>`+
    (t?`<div class="nx"><small>🎯 YOUR NEXT LEVEL</small><b>${esc(t)}</b>${l?`<em>${esc(l)}</em>`:''}</div><button type="button" class="go" data-gmw="play">▶ PLAY</button>`:'')+
@@ -1120,5 +1522,179 @@ body.gm-nav #pf-cf button.go{background:linear-gradient(180deg,#FFF06A,#FFC21A 5
   if(b.dataset.gmw==='play'){ A.overlay=null; render(); setTimeout(()=>{ const p=document.querySelector('#gm .gm-goal .gm-play'); if(p) p.click(); },60); } },true);
 })();
 try{ sync(); }catch(e){ console.error('GameMap',e); }
+})();
+/* BUTTON TOUR (HoS 2026-11-26, plan docs/BUTTON-TUTORIAL-PLAN.md): simple cards on the REAL home. Each card lights up one button or label,
+   with a bubble under it saying what it does and when to tap it, and Next. Never plays by itself: the round lightbulb beside Sign out
+   on the home and "How the buttons work" in My profile open it. K-3: a short tour (6 cards) that reads each bubble out loud by itself;
+   grade 4 and up: 12 cards with a Read it to me tool. Every button and label in it comes from the kit (window.TLK). No money, no rewards. */
+(function(){
+if(window.TLTOUR) return;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grade=()=>{ try{ return window.TL_MAP&&TL_MAP.grade; }catch(e){ return null; } };
+const Q=sel=>{ const e=document.querySelector(sel); if(!e) return null; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0?e:null; };
+function cards(){ const T=window.TLK, y=T.young(grade());
+ const all={
+  main:{find:null,show:T.main('Start',''),name:'Gold button',what:'Starts, or goes on to the next part.',when:'Most screens have one, at the bottom.'},
+  quiet:{find:'#gm .gm-out [data-gm="pfout"]',show:T.quiet('Not now',''),name:'White button',what:'Other choices, like Not now or Sign out.',when:'Often next to the gold button.'},
+  x:{find:null,show:T.x(''),name:'Round ✕',what:'Closes a pop-up. In a lesson, it leaves the lesson.',when:'Top right of a pop-up, top left in a lesson.'},
+  home:{find:null,show:T.home('','',y),name:'House',what:'Goes back to your home page.',when:'Top left of a page.'},
+  back:{find:null,show:T.back('','',y),name:'Back',what:'Goes back to the page you came from.',when:'Top left, before the house.'},
+  tool:{find:'#gm .gm-out [data-gm="pftour"]',show:T.tool('🔊','Read it to me',''),name:'Purple circle',what:'A helper: it reads to you, plays music or shows you how.',when:'Next to what it helps with.'},
+  money:{find:'#gm .gm-hts .tlk-money',show:T.pill('money','$5.00'),name:'Green = money',what:'Shows money.',when:'A label is only to read. It is not a button.'},
+  prog:{find:'#gm .gm-hi .tlk-prog,#gm .gm-hts .tlk-prog',show:T.pill('prog','2 of 3 done'),name:'Blue = how far you got',what:'Shows how much you finished.',when:'A label is only to read. It is not a button.'},
+  now:{find:'#gm .gm-hts .tlk-now',show:T.pill('now','Do this now'),name:'Yellow = do this now',what:'Shows what to do next.',when:'A label is only to read. It is not a button.'},
+  rank:{find:'#gm .gm-hts .tlk-rank',show:T.pill('rank','Level 5'),name:'Purple = your rank',what:'Shows your rank, levels and trophies.',when:'A label is only to read. It is not a button.'},
+  lock:{find:'#gm .gm-hts .tlk-lock',show:T.pill('lock','Locked'),name:'Gray = not open yet',what:'Shows what is still locked.',when:'A label is only to read. It is not a button.'},
+  subj:{find:'#gm .gm-hts .tlk-subj',show:T.pill('subj','Math'),name:'Pink = the subject',what:'Shows which subject it is.',when:'A label is only to read. It is not a button.'},
+  colors:{find:null,show:['money','prog','now','rank','lock','subj'].map((k,i)=>T.pill(k,['Money','How far','Do now','Rank','Locked','Subject'][i])).join(' '),name:'Colors are labels',what:'Green money, blue how far, yellow do now, purple rank, gray locked, pink subject.',when:'Labels are only to read. They are not buttons.'} };
+ return (y?['main','quiet','x','home','tool','colors']:['main','quiet','x','home','back','tool','money','prog','now','rank','lock','subj']).map(k=>all[k]); }
+const S={i:0,list:null,el:null};
+function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=.95; speechSynthesis.speak(u); }catch(e){} }
+function words(c){ return c.name.replace(/=/,'means')+'. '+c.what+' '+c.when; }
+function draw(){ const T=window.TLK, c=S.list[S.i], n=S.list.length, y=T.young(grade()), last=S.i===n-1;
+ const tgt=c.find?Q(c.find):null; if(tgt) try{ tgt.scrollIntoView({block:'center',behavior:'auto'}); }catch(e){}
+ const r=tgt?tgt.getBoundingClientRect():null, pad=8;
+ S.el.innerHTML=(r?`<div class="tlt-ring" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px;border-radius:${getComputedStyle(tgt).borderRadius==='50%'?'50%':(parseFloat(getComputedStyle(tgt).borderRadius)||10)+pad+'px'}"></div>`:'<div class="tlt-dim"></div>')+
+  `<div class="tlt-bub" role="dialog" aria-modal="true" aria-label="How the buttons work">${T.x('data-tlt="x"','tr')}
+   <div class="tlt-top">${T.pill('prog',(S.i+1)+' of '+n)}${y?'':T.tool('🔊','Read it to me','data-tlt="say"')}</div>
+   <div class="tlt-show" aria-hidden="true">${c.show}</div>
+   <h2>${E(c.name)}</h2><p>${E(c.what)}</p><p class="tlt-when">${E(c.when)}</p>
+   <div class="tlt-act">${S.i>0&&!y?T.quiet(T.WORDS.back,'data-tlt="back"'):''}${T.main(last?'Done':T.WORDS.next,'data-tlt="'+(last?'x':'next')+'"')}</div></div>`;
+ const b=S.el.querySelector('.tlt-bub'), bw=Math.min(380,innerWidth-24), bh=b.offsetHeight;
+ let top, left; if(r){ top=r.bottom+pad+14; if(top+bh>innerHeight-8) top=Math.max(8,r.top-pad-14-bh); left=Math.min(Math.max(12,r.left+r.width/2-bw/2),innerWidth-bw-12); b.classList.add(top>r.top?'tlt-under':'tlt-over'); b.style.setProperty('--ax',Math.max(20,Math.min(bw-20,r.left+r.width/2-left))+'px'); }
+ else { top=Math.max(12,(innerHeight-bh)/2); left=(innerWidth-bw)/2; }
+ b.style.width=bw+'px'; b.style.top=top+'px'; b.style.left=left+'px';
+ const g=b.querySelector('.tlk-main'); if(g) setTimeout(()=>{ try{ g.focus({preventScroll:true}); }catch(e){} },30);
+ if(y) say(words(c)); }
+function css(){ if(document.getElementById('tlt-css')) return; const s=document.createElement('style'); s.id='tlt-css'; s.textContent=`
+#tl-tour{position:fixed;inset:0;z-index:2147483300;font-family:inherit}
+#tl-tour .tlt-dim{position:absolute;inset:0;background:rgba(15,12,40,.55)}
+#tl-tour .tlt-ring{position:absolute;border-radius:18px;box-shadow:0 0 0 4px #FDE047,0 0 0 9999px rgba(15,12,40,.55);pointer-events:none;transition:all .2s}
+#tl-tour .tlt-bub{position:absolute;box-sizing:border-box;background:#fff;color:#1E1B4B;border-radius:20px;padding:18px 18px 16px;box-shadow:0 18px 40px rgba(15,12,40,.35)}
+#tl-tour .tlt-bub.tlt-under::before,#tl-tour .tlt-bub.tlt-over::after{content:"";position:absolute;left:var(--ax);margin-left:-11px;width:0;height:0;border:11px solid transparent}
+#tl-tour .tlt-bub.tlt-under::before{top:-21px;border-bottom-color:#fff;border-top:0;border-bottom-width:12px;top:-12px}#tl-tour .tlt-bub.tlt-over::after{bottom:-12px;border-top-color:#fff;border-bottom:0;border-top-width:12px}
+#tl-tour .tlt-top{display:flex;align-items:center;gap:10px;margin-right:52px}
+#tl-tour .tlt-show{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;pointer-events:none}
+#tl-tour h2{margin:8px 0 4px;font-size:22px}#tl-tour p{margin:0 0 4px;font-size:17px;line-height:1.35}#tl-tour .tlt-when{font-weight:700}
+#tl-tour .tlt-act{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){#tl-tour .tlt-ring{transition:none}}
+#tl-tourhint{position:fixed;z-index:2147483200;box-sizing:border-box;background:#fff;color:#1E1B4B;border-radius:16px;padding:14px 56px 12px 16px;box-shadow:0 14px 34px rgba(15,12,40,.28);font-size:16px;line-height:1.35}
+#tl-tourhint::before{content:"";position:absolute;top:-12px;left:var(--ax);margin-left:-11px;width:0;height:0;border:11px solid transparent;border-top:0;border-bottom:12px solid #fff}
+#tl-tourhint p{margin:0 0 4px}`; document.head.appendChild(s); }
+function close(){ try{ speechSynthesis.cancel(); }catch(e){} if(S.el) S.el.remove(); S.el=null; removeEventListener('resize',draw); }
+function open(){ if(!window.TLK) return; close(); css(); S.list=cards(); S.i=0; S.el=document.createElement('div'); S.el.id='tl-tour'; document.body.appendChild(S.el);
+ S.el.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-tlt]'); if(!b) return; const a=b.dataset.tlt;
+  if(a==='x') return close(); if(a==='say') return say(words(S.list[S.i])); if(a==='next'&&S.i<S.list.length-1){ S.i++; draw(); } if(a==='back'&&S.i>0){ S.i--; draw(); } });
+ addEventListener('resize',draw); draw(); }
+document.addEventListener('keydown',e=>{ if(S.el&&e.key==='Escape') close(); },true);
+/* THE HINT (HoS 2026-11-26): for his first 10 sign-ins, a small pop-up by the lightbulb says what it is and that the tour is also in My profile.
+   Once per sign-in, counted per boy on this device; it goes away with its round X, when he taps the lightbulb, or when he leaves the home. */
+function sid(){ try{ return A.st&&A.st.id&&A.view!=='signin'?String(A.st.id):''; }catch(e){ return ''; } }
+const LS={ get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+let hintFor='', hintEl=null;
+function hideHint(){ if(hintEl) hintEl.remove(); hintEl=null; }
+function hint(){ const id=sid(); if(!id){ hintFor=''; hideHint(); return; }
+ const bulb=Q('#gm .gm-out [data-gm="pftour"]');
+ if(hintEl){ if(!bulb||S.el||document.querySelector('.overlay,#gm-room,#mdx.on,#tlstore')) hideHint(); return; }
+ const gr=grade(); if(gr!=null&&gr!==''&&Number(gr)<=1) return;   /* K-1: games only, no pop-ups */
+ if(hintFor===id||!bulb||S.el||document.querySelector('.overlay,#gm-room,#mdx.on,#tlstore')) return;
+ hintFor=id; const k='tl-tourhint-'+id, n=+(LS.get(k)||0); if(n>=10) return; LS.set(k,String(n+1)); css();
+ const T=window.TLK, r=bulb.getBoundingClientRect(), w=Math.min(300,innerWidth-24);
+ hintEl=document.createElement('div'); hintEl.id='tl-tourhint'; hintEl.setAttribute('role','dialog'); hintEl.setAttribute('aria-label','The lightbulb');
+ hintEl.innerHTML=T.x('data-th="x"','tr')+'<p><b>💡 This is the lightbulb.</b></p><p>Tap it to learn how the buttons and the app work.</p><p>You can also find it in <b>My profile</b>.</p>';
+ hintEl.style.width=w+'px'; hintEl.style.top=(r.bottom+14)+'px'; hintEl.style.left=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12)+'px';
+ hintEl.style.setProperty('--ax',Math.max(22,Math.min(w-22,r.left+r.width/2-parseFloat(hintEl.style.left)))+'px');
+ document.body.appendChild(hintEl); hintEl.addEventListener('click',e=>{ if(e.target.closest('[data-th="x"]')){ e.stopPropagation(); hideHint(); } }); }
+document.addEventListener('click',e=>{ if(hintEl&&e.target.closest&&e.target.closest('[data-gm="pftour"]')) hideHint(); },true);
+(function tick(){ try{ hint(); }catch(e){} setTimeout(tick,2500); })();   /* one cheap look every 2.5 s, nothing else */
+window.TLTOUR={open,close,cards,hint,css};
+})();
+/* APP TOUR (Moshe 2026-11-30, plan docs/APP-TOUR-PLAN.md): what each place on the home is for, on the REAL home.
+   Not the buttons (the button tour above does those). Each card lights one place and says what it is for; the boy taps the REAL card
+   to go on (the tour catches that tap, so the place does not open in the middle of the tour). Welcome and the last card have a gold button.
+   Opens from the lightbulb on the home ("What do you want to learn?" The buttons / The app) and from "How the app works" in My profile.
+   Grades 2-3: 8 cards read out loud by itself; grade 4 and up: 10 cards with a Read it to me tool. K-1: never (games only).
+   Every button and label comes from the kit (window.TLK). No money, no rewards. It reuses the button tour's look (#tl-tour). */
+(function(){
+if(window.TLAPP) return;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const grade=()=>{ try{ return window.TL_MAP&&TL_MAP.grade; }catch(e){ return null; } };
+const young=()=>window.TLK.young(grade());
+const Q=sel=>{ const e=document.querySelector(sel); if(!e) return null; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0?e:null; };
+const ALL=[
+ {k:'hi',find:null,name:'Welcome!',what:'This is your home. Let’s see what everything does.'},
+ {k:'work',find:'#gm .gm-ht.work',tap:'My work',name:'My work',what:'Your work for today. Start here every day.'},
+ {k:'map',find:'#gm .gm-ht.map',tap:'My map',name:'My map',what:'All your subjects. See your level in each one.'},
+ {k:'food',find:'#gm .gm-ht.food',tap:'Canteen',name:'Canteen',what:'Buy real food with canteen money.'},
+ {k:'store',find:'#gm .gm-ht.store',tap:'Store',name:'Store',what:'Your money. Spend it, save it, or give tzedakah.'},
+ {k:'arcade',find:'#gm .gm-ht.arcade',tap:'Arcade',name:'Arcade',what:'Games. They open when today’s work is done.'},
+ {k:'me',find:'#gm .gm-ht.things',tap:'My profile',name:'My profile',what:'Everything about you in one place: levels, money, your day.'},
+ {k:'bb',find:'#bbx-door',tap:'Workbook',name:'Workbook',what:'Worksheets you finish on the screen.',old:true},
+ {k:'lab',find:'#clab-door',tap:'Chumash & Timeline Lab',name:'Chumash & Timeline Lab',what:'Build timelines and learn Chumash.',old:true},
+ {k:'end',find:null,name:'Now you know your way around!',what:'You can see this again in My profile.'}];
+const S={i:0,list:null,el:null,tgt:null};
+function list(){ const y=young(); return ALL.filter(c=>!(y&&c.old)&&(!c.find||Q(c.find))); }
+function say(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=.95; speechSynthesis.speak(u); }catch(e){} }
+function words(c){ return (c.tap?c.name+'. ':c.name+' ')+c.what+(c.tap?' Tap '+c.tap+'.':''); }
+function draw(){ const T=window.TLK, c=S.list[S.i], n=S.list.length, y=young(), last=S.i===n-1;
+ document.body.classList.toggle('tla-lab',c.k==='lab'); const tgt=c.find?Q(c.find):null; S.tgt=tgt; if(tgt) try{ tgt.scrollIntoView({block:'center',behavior:'auto'}); }catch(e){}
+ const r=tgt?tgt.getBoundingClientRect():null, pad=8;
+ S.el.innerHTML=(r?`<div class="tlt-ring tla-ring" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px;border-radius:${(parseFloat(getComputedStyle(tgt).borderRadius)||10)+pad}px"></div>`:'<div class="tlt-dim"></div>')+
+  `<div class="tlt-bub" role="dialog" aria-modal="true" aria-label="How the app works">${T.x('data-tla="x"','tr')}
+   <div class="tlt-top">${T.pill('prog',(S.i+1)+' of '+n)}${y?'':T.tool('🔊','Read it to me','data-tla="say"')}</div>
+   <h2>${E(c.name)}</h2><p>${E(c.what)}</p>
+   ${c.tap?`<p class="tla-tap">${T.pill('now','Your turn')}<span>Tap <b>${E(c.tap)}</b>.</span></p>`:`<div class="tlt-act">${T.main(last?'Done':S.i===0?'Start':T.WORDS.next,'data-tla="'+(last?'x':'next')+'"')}</div>`}</div>`;
+ const b=S.el.querySelector('.tlt-bub'), bw=Math.min(380,innerWidth-24); b.style.width=bw+'px'; const bh=b.offsetHeight;
+ let top, left; if(r){ top=r.bottom+pad+14; if(top+bh>innerHeight-8) top=Math.max(8,r.top-pad-14-bh); left=Math.min(Math.max(12,r.left+r.width/2-bw/2),innerWidth-bw-12); b.classList.add(top>r.top?'tlt-under':'tlt-over'); b.style.setProperty('--ax',Math.max(20,Math.min(bw-20,r.left+r.width/2-left))+'px'); }
+ else { top=Math.max(12,(innerHeight-bh)/2); left=(innerWidth-bw)/2; }
+ b.style.top=top+'px'; b.style.left=left+'px';
+ const g=b.querySelector('.tlk-main'); if(g) setTimeout(()=>{ try{ g.focus({preventScroll:true}); }catch(e){} },30);
+ if(y) say(words(c)); }
+function css(){ try{ window.TLTOUR&&TLTOUR.css&&TLTOUR.css(); }catch(e){} if(document.getElementById('tla-css')) return; const s=document.createElement('style'); s.id='tla-css'; s.textContent=`
+#tl-tour .tla-ring{animation:tlapulse 1.4s ease-in-out infinite}
+body:has(#tl-tour):not(.tla-lab) #clab-door{visibility:hidden}
+@keyframes tlapulse{0%,100%{box-shadow:0 0 0 4px #FDE047,0 0 0 9999px rgba(15,12,40,.55)}50%{box-shadow:0 0 0 9px #FDE047,0 0 0 9999px rgba(15,12,40,.55)}}
+#tl-tour .tla-tap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:18px}
+#tl-tour .tla-yes{animation:none!important;box-shadow:0 0 0 6px #22C55E,0 0 0 9999px rgba(15,12,40,.55)!important}
+@media (prefers-reduced-motion:reduce){#tl-tour .tla-ring{animation:none}}
+#tl-choose{position:fixed;inset:0;z-index:2147483300;display:grid;place-items:center;padding:16px;background:rgba(15,12,40,.55);font-family:inherit}
+#tl-choose .tlc-card{position:relative;box-sizing:border-box;width:min(560px,100%);background:#fff;color:#1E1B4B;border-radius:22px;padding:22px 20px 20px;box-shadow:0 18px 40px rgba(15,12,40,.35)}
+#tl-choose h2{margin:0 52px 16px 2px;font-size:24px}
+#tl-choose .tlc-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#tl-choose h2{text-align:center;margin:0 44px 18px}
+#tl-choose .tlc-t{padding:22px 16px;gap:8px;min-height:190px;align-items:center;justify-content:center;text-align:center}#tl-choose .tlc-t b{font-size:24px}#tl-choose .tlc-t small{font-size:16px;color:#4B4778;line-height:1.3}
+#tl-choose .tlc-big{font-size:56px;line-height:1;pointer-events:none}
+@media (max-width:480px){#tl-choose .tlc-t{min-height:0;padding:16px 12px}#tl-choose .tlc-big{font-size:44px}}`; document.head.appendChild(s); }
+function seen(){ const id=sid(); if(id) LS.set('tl-apptour-seen-'+id,'1'); }
+function close(){ try{ speechSynthesis.cancel(); }catch(e){} document.body.classList.remove('tla-lab'); if(S.el){ S.el.remove(); seen(); } S.el=null; removeEventListener('resize',draw); }
+function next(){ if(S.i<S.list.length-1){ S.i++; draw(); } else close(); }
+function hit(e){ if(!S.tgt) return false; const r=S.tgt.getBoundingClientRect(), x=e.clientX, y=e.clientY; return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom; }
+function open(){ if(!window.TLK) return; const g=grade(); if(g!=null&&g!==''&&Number(g)<=1) return; close(); unchoose(); css();
+ S.list=list(); S.i=0; S.el=document.createElement('div'); S.el.id='tl-tour'; document.body.appendChild(S.el);
+ S.el.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-tla]');
+  if(b){ const a=b.dataset.tla; if(a==='x') return close(); if(a==='say') return say(words(S.list[S.i])); if(a==='next') return next(); return; }
+  if(!e.target.closest('.tlt-bub')&&S.list[S.i].tap&&hit(e)){ const ring=S.el.querySelector('.tla-ring'); if(ring) ring.classList.add('tla-yes'); try{ SND.tap(); }catch(x){} setTimeout(next,350); } });
+ addEventListener('resize',draw); draw(); }
+function goHome(){ try{ if(GM.tab!=='home'||GM.from){ const b=document.createElement('button'); b.type='button'; b.dataset.gmnav='home'; b.style.display='none'; document.body.appendChild(b); b.click(); b.remove(); } }catch(e){} }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-tlapp="open"]'); if(!b) return; e.preventDefault(); e.stopPropagation(); try{ SND.tap(); }catch(x){}
+ goHome(); setTimeout(()=>{ try{ root().scrollTop=0; }catch(x){} try{ open(); }catch(x){ console.error('app tour',x); } },350); },true);
+document.addEventListener('keydown',e=>{ if(S.el&&e.key==='Escape') close(); },true);
+/* THE CHOOSER (Moshe 2026-11-30): the lightbulb on the home opens "What do you want to learn?" with two big tiles, the buttons or the app.
+   A pop-up: round X top right; tapping outside or Escape closes it. Grades 2-3 hear the question. */
+function sid(){ try{ return A.st&&A.st.id&&A.view!=='signin'?String(A.st.id):''; }catch(e){ return ''; } }
+const LS={ get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+function unchoose(){ const c=document.getElementById('tl-choose'); if(c) c.remove(); }
+function choose(){ if(!window.TLK) return; const g=grade(); if(g!=null&&g!==''&&Number(g)<=1) return; unchoose(); css(); const T=window.TLK;
+ const c=document.createElement('div'); c.id='tl-choose';
+ c.innerHTML=`<div class="tlc-card" role="dialog" aria-modal="true" aria-label="What do you want to learn?">${T.x('data-tlc="x"','tr')}<h2>What do you want to learn?</h2><div class="tlc-two">
+  <button type="button" class="tlk tlk-tile tlc-t" data-tlc="buttons"><span class="tlc-big" aria-hidden="true">👆</span><b>The buttons</b><small>What each button does</small></button>
+  <button type="button" class="tlk tlk-tile tlc-t" data-tlc="app"><span class="tlc-big" aria-hidden="true">🏠</span><b>The app</b><small>What each place on your home is for</small></button></div></div>`;
+ document.body.appendChild(c);
+ c.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-tlc]'); if(!b){ if(!e.target.closest('.tlc-card')) unchoose(); return; }
+  const a=b.dataset.tlc; unchoose(); if(a==='buttons'){ try{ window.TLTOUR&&TLTOUR.open(); }catch(x){} } if(a==='app') open(); });
+ const f=c.querySelector('.tlc-t'); if(f) setTimeout(()=>{ try{ f.focus({preventScroll:true}); }catch(e){} },30);
+ if(young()) say('What do you want to learn? The buttons, or the app?'); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('tl-choose')) unchoose(); },true);
+window.TLAPP={open,close,list,choose};
 })();
 </script>

@@ -1,0 +1,14 @@
+id: FH1.K.20
+title: The Hat on Hop
+grade: K
+kind: story
+topic: Hop the bunny
+source: original
+---
+Tal had a hat. It is not on Tal. Is it on the rug? It is not.
+===
+Is it in the hut? It is not. Is it on Hop? It is!
+===
+Hop had a nap on the hat.
+
+Tal got his hat. Hop got a pat.

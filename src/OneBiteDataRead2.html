@@ -102,28 +102,7 @@ B['READ.FLU.L03.01']={ band:'B23', pic:'🎙️', today:'Read smoothly, follow t
     {type:'sort', bins:['Voice up','Excited','Stop'], cards:[['Is it ripe?',0],['Can I help?',0],['Look at it!',1],['Wow, so tall!',1],['It is big.',2]], say:'How does your voice sound on this line?', how:'Look at the mark at the end. ? voice up. ! excited. Period: stop.'},
     {type:'listen', q:'Challenge: read the whole story', hear:'Ben and Zev had a garden. Zev put in corn seeds. Ben put in pumpkin seeds. Each day they gave the seeds a drink from the hose. By the end of the summer, a big pumpkin sat by the fence. What will we do with it? asked Zev. We will bring it to the shul for Sukkos! said Ben. Where did the big pumpkin sit?', o:['the fence','the shul','the hose'], a:'the fence', say:'Challenge! Read along, then answer.', how:'Read it again, smoother each time. A big pumpkin sat by the fence. They will bring it to the shul for Sukkos.'}] };
 
-B['READ.VOC.L03.01']={ band:'B23', pic:'🔁', today:'Snap on un or re to change a word', why:'Learn two tiny parts and you can read hundreds of new words.',
-  ready:[{q:'Clap it: how many beats in "unpack"?', o:['2','1','3'], a:'2'},{q:'Which word means the same as glad?', o:['happy','sad','mad'], a:'happy'}],
-  bridge:'READ.VOC.L02.01',
-  watch:{ q:'unhappy, untie, refill', m:{type:'tiles',w:['un','happy']}, steps:[
-    {t:'I see a new word: unhappy. I cover un with my finger. I read: happy. A prefix is a word part at the start.', m:{type:'tiles',w:['un','happy'],hi:[1]}},
-    {t:'I snap un back on. Un means not. So unhappy means not happy. Unkind means not kind.', m:{type:'tiles',w:['un','happy'],hi:[0]}},
-    {t:'With an action word, un means undo: untie means undo the tie. Unpack means take things out.', m:{type:'tiles',w:['un','tie'],hi:[0]}},
-    {t:'Re means again. Refill means fill again. In a sentence: Mordy had to retie his shoe. Retie means tie again.', m:{type:'tiles',w:['re','fill'],hi:[0]}},
-    {t:'I check: is a real word left? Uncle: cover un, and cle is not a word. So uncle has no prefix.'}], a:'un = not, or undo. re = again.' },
-  oops:{ q:'What does redo mean?', wrong:'not do', right:'do again', why:'Re means again. Un means not or undo. Do not mix them up!' },
-  ways:['think-aloud','build words with tiles','match word and meaning','sort by prefix','Mistake Detective'], done:'You can use un and re to read new words!',
-  board:{ one:'Cover the prefix, read the word, snap it back: un means not or undo, re means again.', activity:'Prefix cards: boys hold un or re in front of base-word cards and say the new meaning.', mistakes:['Mixing up un and re','Thinking every word that starts with un has a prefix (uncle)','Reading the prefix but not the base word'] },
-  do:[
-    {type:'match', pairs:[['unhappy','not happy'],['untie','undo the tie'],['redo','do again']], say:'Match each word to what it means.', how:'Cover the prefix and read the word. Un means not or undo. Re means again.'},
-    {type:'tiles', w:['un','safe'], extra:['re'], q:'Build the word that means not safe.', say:'Build the word that means not safe.', how:'Not is un. Put un first, then safe: unsafe.'}],
-  your:[
-    {type:'listen', hear:'reread', o:['read again','not read','read fast'], a:'read again', say:'Listen to the word. Tap what it means.', how:'Cover re: read. Re means again. Reread means read again.'},
-    {type:'tiles', w:['re','paint'], extra:['un','ing'], q:'Build the word that means paint again.', say:'Build the word that means paint again.', how:'Again is re. Re goes first, then paint: repaint.'},
-    {type:'sort', bins:['un: not, undo','re: again'], cards:[['unkind',0],['redo',1],['unfair',0],['reread',1],['untie',0],['retie',1]], say:'Mistake Detective: un, or re?', how:'The mistake is mixing them up. Redo means do again. Unfair means not fair.'},
-    {type:'findall', grid:['redo','red','undo','unit','real','up'], find:['redo','undo'], findSay:'word with a prefix', say:'Tap every word that has a prefix.', how:'Cover un or re. Is a real word left? Unit and real have no prefix.'},
-    {type:'match', q:'Challenge: Mordy\'s trip home', pairs:[['relocked door','locked again'],['unlocked door','not locked'],['repacked bag','packed again'],['unpacked bag','took it all out']], say:'Challenge! The prefix decides. Match them.', how:'The base word is the same. Look at the prefix: re means again, un means not or undo.'}] };
-
+B['READ.VOC.L03.01']={"band":"B23","style":"build","today":"Snap on un or re to change a word","hook":{"kind":"notice","pic":"📦","m":{"type":"tiles","w":["pack","unpack","repack"],"hi":[1,2]},"t":"Sukkos is over. Shimon packs the sukkah *boxes*.","q":"Look at the three words. What do you notice?","pay":"Two words have a small part in *front*. It changes the word!"},"learn":[{"t":"A *prefix* goes in front. *un* means not, or the opposite.","m":{"type":"scene","e":"🪢","t":"tie: make a knot. untie: open the knot."},"act":{"type":"parts","q":"The opposite of tie","parts":["un","tie"],"roles":["prefix","part"],"extra":["re"],"mean":"open the knot","say":"Build the word that means the *opposite* of tie.","how":"Which small part means the *opposite*? It goes first."}},{"t":"*re* in front means *again*.","m":{"type":"scene","e":"🧳","t":"unpack: things come out. repack: they go back in again."},"act":{"type":"organizer","shape":"compare","cols":["un: not, the opposite","re: again"],"rows":["tie","pack"],"cards":["open the knot","tie it again","take things out","pack it again"],"say":"Look at the *prefix*. Put each meaning in its box.","how":"un turns the word around. re does it one more time."}},{"t":"Act it out: *tie*, *untie*, *retie*!","m":{"type":"move","t":"Pretend to tie your shoe. Untie it: the opposite! Now tie it again: retie!"}}],"play":[{"type":"findall","q":"Abba's list: which words have a real prefix?","grid":["unpack","under","refill","ready","unlock","uncle"],"find":["unpack","refill","unlock"],"findSay":"word with a real prefix","say":"Tap every word that has a real *prefix*.","how":"Cover un in unpack: *pack* is a word. Cover un in uncle: cle is not."},{"type":"tiles","q":"Shimon saw a lulav box on a high shelf. The old ladder was not safe.","w":["un","safe"],"extra":["re"],"say":"Build one word for that ladder: *not safe*.","how":"Which prefix means not? Put it in front of safe."},{"type":"write","q":"What did you have to do again? Use a re word.","start":"I had to","bank":["redo","refill","rebuild","retie","reread","replay"],"keys":[["redo","redid","rebuild","retie","refill","repack","reread","rewrite","redraw","retake","rewash","retell","replant","repaint","refold","reheat","recheck","restart","reset","relearn","reglue","rewind","rezip","rebake","resew","reload","reopen","retype","respell","recopy","retry","retried","remake","remade","reuse","recount","rewrote","rewritten","rebuilt","retook","retaken","retold","redone","refilled","reran","rerun","resend","resent","rebuy","rebought","regrow","regrew","rehang","rehung","refreeze","rewear","reclean","retrace","reroll","replay","replayed","recolor","rearrange","rewatch","rename","rethink","rejoin","rewrap","refix","reboil","refill"]],"min":2,"max":10,"model":"I had to redo my homework.","say":"Write about a time you did something *again*.","how":"Use a *re* word. Tap one from the bank, or use your own."}],"done":"Cover the prefix: *un* means not, *re* means again."};
 
 B['READ.LIT.L03.01']={ band:'B23', pic:'⛰️', today:'Retell a story: beginning, middle, end and lesson', why:'When you can retell a story in order, you really understand it, and you can share it at the Shabbos table.',
   ready:[{q:'"Chaim flew his kite." Who is in the story?', o:['Chaim','the kite','the sky'], a:'Chaim'},{q:'"Then the kite got stuck." What happened?', o:['the kite got stuck','Chaim ate','it rained'], a:'the kite got stuck'}],
@@ -147,69 +126,56 @@ B['READ.LIT.L03.01']={ band:'B23', pic:'⛰️', today:'Retell a story: beginnin
     {type:'match', pairs:[['Beginning','how it starts'],['Middle','the problem'],['End','how it is solved'],['Lesson','what to do']], say:'Match each part of a retell to what it tells.', how:'Crouch for beginning, stand for middle, reach up for end. The lesson tells us what to do.'},
     {type:'tiles', w:['rain','tent leaks','move bags','laugh'], extra:['green tent'], hear:'At camp, rain came in the night. Their tent was green. The tent leaked. Shimon and Tzvi moved everyone\'s bags to a dry corner. In the morning, they laughed about it.', q:'Challenge: camp', say:'Challenge! Retell the big parts in order.', how:'A retell tells the big parts. The green tent is a small detail: leave it out. Beginning: the rain. Middle: the leak. End: they fixed it and laughed.'}] };
 
-B['READ.LV.L03.01']={ band:'B23', pic:'🦉', today:'Read the vowel teams oo, ow and ou', why:'Moon, snow, mouth: these teams are in hundreds of words you read every day.',
-  ready:[{q:'Which word has the ai team?', o:['rain','ran','run'], a:'rain'},{q:'Oa says long o. Which word has oa?', o:['goat','got','gate'], a:'goat'}],
+B['READ.LV.L03.01']={ band:'B23', pic:'🦉', style:'discover', today:'Read the vowel teams oo, ow and ou', why:'Moon, snow, mouth: these teams are in hundreds of words you read every day.',
   bridge:'READ.LV.L02.02',
-  watch:{ q:'moon, snow, mouth', m:{type:'tiles',w:['m','oo','n'],hi:[1]}, steps:[
-    {t:'Listen: oo. I make a round mouth: oo. Now I look: o and o together spell that one sound. Moon!', m:{type:'tiles',w:['m','oo','n'],hi:[1]}},
-    {t:'I see o and w at the end: snow. Ow can say o, like snow.', m:{type:'tiles',w:['s','n','ow'],hi:[2]}},
-    {t:'C, ow. Does it say co? Not a word. Try ow: cow! I try both sounds and keep the real word.', m:{type:'tiles',w:['c','ow'],hi:[1]}},
-    {t:'I see o and u: ou says ow, like mouth. I blend: m, ou, th. Mouth!', m:{type:'tiles',w:['m','ou','th'],hi:[1]}}], a:'oo = moon, ow = snow or cow, ou = mouth' },
-  oops:{ q:'Snow or snap?', wrong:'snap', right:'snow', why:'Read all the way to the end. Snow ends with the ow team. Here ow says oh.' },
-  ways:['think-aloud','hear and tap','build words with tiles','sort by sound','Mistake Detective'], done:'You can read oo, ow and ou!',
-  board:{ one:'Two letters, one sound: oo (moon), ow (snow, cow), ou (mouth).', activity:'Team hunt: boys circle oo, ow and ou in a short story and sort the words on the board.', mistakes:['Guessing from the first letters (snap for snow)','Reading the two letters as two sounds','Forgetting that ow has two sounds'] },
-  do:[
-    {type:'listen', hear:'cow', o:['cow','cot','cub'], a:'cow', pic:'🐄', say:'Listen. Tap the word you hear.', how:'C, ow. Try co: not a word. Try ow: cow! Ow says ow here.'},
-    {type:'tiles', w:['b','r','oo','m'], extra:['o'], hear:'broom', pic:'🧹', say:'Help Ima sweep! Build the word broom.', how:'Say it slowly: b, r, oo, m. The oo team is one tile.'}],
-  your:[
-    {type:'sort', bins:['ow says oh','ow says ow'], cards:[['grow',0],['cow',1],['show',0],['town',1],['blow',0],['down',1]], say:'Try both sounds. Which one makes a real word?', how:'Grow, show, blow: ow says oh. Cow, town, down: ow says ow.'},
-    {type:'tiles', w:['c','l','ou','d'], extra:['oo'], hear:'cloud', pic:'☁️', say:'Listen. Build the word cloud.', how:'C, l, then the ou team, then d. Ou says ow.'},
-    {type:'listen', q:'Zaidy saw a brown cow in town.', hear:'What did Zaidy see?', o:['a cow','a crow','a cloud'], a:'a cow', say:'Mistake Detective: read it, then tap.', how:'Read to the end. C, ow: cow. Crow has an r.'},
-    {type:'match', pairs:[['the moon is out','🌙'],['a cow in town','🐄'],['Zaidy\'s house','🏠'],['snow on a roof','❄️']], say:'Read each one. Match it to its picture.', how:'Find the team in each word: oo, ou or ow. Blend, then read it all.'},
-    {type:'findall', q:'Challenge: ow says ow, like cow!', grid:['how','snow','now','show','wow','grow','town','low'], find:['how','now','wow','town'], findSay:'ow that says ow', say:'Challenge! Tap every word where ow says ow.', how:'Try both sounds. How, now, wow, town: ow says ow. Snow, show, grow, low: ow says oh.'}] };
+  board:{ one:'Two letters, one sound: oo (moon), ow (snow, cow), ou (out).', activity:'Two sounds of ow: boys wave bye for oh (snow) and pat a knee for ow (cow) as the rebbe reads.', mistakes:['Guessing from the first letters (snap for snow)','Reading the two letters as two sounds','Forgetting that ow has two sounds'] },
+  hook:{ kind:'notice', pic:'❄️ 🐄', t:'Look: *snow* and *cow*. Both end in *ow*.', q:'Say them. Do they sound the same?', pay:'*Snow* says oh. *Cow* says ow. Ow has *two* sounds!' },
+  learn:[
+    { t:'Two letters, *one* sound: a *vowel team*. You know oa!', act:{type:'cloze', t:'At the farm, we sit in a ___ on the pond.', o:['boat','bat','bit'], a:'boat', say:'Pick the word that makes sense.', how:'Read the sentence with each word. O and a team up to say o.'} },
+    { t:'*oo* says oo, like *moon*. *ou* says ow, like *out*.', m:{type:'tiles', w:['m','oo','n'], hi:[1]}, act:{type:'tiles', w:['sh','ou','t'], extra:['oo','o'], hear:'shout', pic:'📣', say:'Tap Hear it. Build the word.', how:'Say it slowly. Find the team that says ow, like out.'} },
+    { t:'*ow* is tricky. Try *both* sounds!', act:{type:'findall', q:'Try oh. Try ow.', grid:['snow','grow','cow','slow','frown','down'], find:['cow','down','frown'], findSay:'word where ow says ow, like cow', say:'Tap every word where ow says ow, like cow.', how:'Read it with *oh*. Read it with *ow*. Keep the real word.'} },
+    { t:'Now you know: ow has *two* sounds!', m:{type:'move', t:'Wave bye: oh, snow! Pat your knee: ow, cow!'} },
+    { who:{ q:'The farm dog starts to *growl*. How do you read it?', o:[['Ezra','grole, like snow'],['Shmuel','growl, like cow']], a:1, why:'Grole is not a word. *Ow* like cow is.' } } ],
+  play:[
+    {type:'dictation', q:'At the farm', hear:'The cow says moo in the barn.', w:['The','cow','says','moo','in','the','barn.'], extra:['moon','crow'], say:'Listen to Shmuel. Build his sentence.', how:'Build it one word at a time. Find each *team*.'},
+    {type:'label', photo:'cow-with-calf', spots:[{x:40, y:20, lx:14, ly:8, name:'brown cow'},{x:73, y:38, lx:90, ly:48, name:'mouth'},{x:88, y:78, lx:70, ly:92, name:'ground'}], extra:['snow','moon'], say:'Label the farm photo. Read each word first.', how:'Every label has a *team*. Find its thing in the picture.'},
+    {type:'write', q:'In the dark, the owl wakes up. What does it say?', what:'sentence', bank:['owl','says','dark'], model:'The owl says hoot.', keys:[{w:['owl'], tip:'Who says it? Add the owl.'},{w:['hoot','hoo','who','whoo','hooo'], tip:'What sound does an owl make? Add it.'}], min:3, max:10, say:'Write what the owl says. Use the word owl.', how:'Start with a capital. Tell *who* and *what* it says.'} ],
+  done:'You read *oo*, *ow* and *ou*! For ow, try both sounds.' };
 
-B['READ.LV.L03.02']={ band:'B23', pic:'💡', today:'Read igh, and y at the end of a word', why:'Night, light, fly, happy: you will find these in every storybook.',
-  ready:[{q:'Ou says ow. Which word has ou?', o:['out','oat','at'], a:'out'},{q:'Which word has oo?', o:['moon','man','men'], a:'moon'}],
+B['READ.LV.L03.02']={ band:'B23', pic:'💡', style:'story', today:'Read igh, and y at the end of a word', why:'Night, light, fly, happy: you will find these in every storybook.',
   bridge:'READ.LV.L03.01', bridgeName:'Vowel Teams 2',
-  watch:{ q:'light, cry, bunny', m:{type:'tiles',w:['l','igh','t'],hi:[1]}, steps:[
-    {t:'Listen: i, like night. Three letters spell that one sound: i, g, h. The g and h are quiet. Light!', m:{type:'tiles',w:['l','igh','t'],hi:[1]}},
-    {t:'I see y at the end of cry. I clap it: one beat. A short word, so y says eye. Cry!', m:{type:'tiles',w:['c','r','y'],hi:[2]}},
-    {t:'I see y at the end of bunny. I clap it: bun, ny. Two beats, a long word, so y says ee. Bunny!', m:{type:'tiles',w:['b','u','n','n','y'],hi:[4]}},
-    {t:'Y at the start says yuh, like yes. Y at the end is a vowel. My rule: clap first. One beat: y says eye. Two beats: y says ee.'}], a:'igh = eye; end y says eye (one beat) or ee (two beats)' },
-  oops:{ q:'Cry: what does y say?', wrong:'e', right:'i', why:'Cry is a short word, one beat. Short word: y says eye.' },
-  ways:['think-aloud','clap the beats','build words with tiles','sort by sound','Mistake Detective'], done:'You can read igh and the end y!',
-  board:{ one:'Igh says eye. End y: one beat says eye, two beats says ee.', activity:'Clap and sort: boys clap each y word and stand on the i side or the e side.', mistakes:['Using e for short words like fly','Saying the g and h in igh','Reading end y as y-uh'] },
-  do:[
-    {type:'listen', hear:'spy', o:['spy','spin','sip'], a:'spy', say:'Listen. Tap the word you hear.', how:'Clap spy: one beat. Short word, so y says eye. Spy!'},
-    {type:'tiles', w:['b','r','igh','t'], extra:['i'], hear:'bright', say:'Listen. Build the word bright.', how:'B, r, then igh, then t. Igh is one tile. It says eye.'}],
-  your:[
-    {type:'sort', bins:['y says eye','y says ee'], cards:[['cry',0],['dry',0],['my',0],['funny',1],['happy',1],['puppy',1]], say:'Help Ima sort! Clap it. Does y say i, or e?', how:'One beat: y says eye. Two beats: y says ee.'},
-    {type:'tiles', w:['p','u','p','p','y'], extra:['i'], hear:'puppy', pic:'🐶', say:'Listen. Build the word puppy.', how:'Clap it: pup, py. Two p letters in the middle. The y at the end says ee.'},
-    {type:'findall', grid:['my','yes','by','cry','copy','shy','body','try'], find:['my','by','cry','shy','try'], findSay:'y that says eye', say:'Mistake Detective: tap every word where y says eye.', how:'The mistake is saying e in short words. Clap: my, by, cry, shy, try have one beat, so y says eye. In yes, y is at the start: it says yuh.'},
-    {type:'match', pairs:[['night','time to sleep'],['candy','a Purim treat'],['baby','a little one'],['sky','up above us']], say:'Read each word. Match it to what it means.', how:'Read the word first: igh says eye, end y says eye or e. Then think what it means.'},
-    {type:'listen', q:'Challenge: Baby Shira may cry at night.', hear:'Which word has a y that says e?', o:['baby','cry','night'], a:'baby', say:'Challenge! Read it. Which word has y saying e?', how:'Clap baby: ba, by. Two beats, so y says ee. Cry has one beat.'}] };
+  board:{ one:'Igh says eye. End y: one beat says eye, two beats says ee.', activity:'Clap and sort: boys clap each y word and stand on the eye side or the ee side.', mistakes:['Using ee for short words like fly','Saying the g and h in igh','Reading end y as y-uh'] },
+  hook:{ kind:'riddle', pic:'✨', t:'Shabbos is over. Abba lights me. I am bright!', q:'What am I?', o:['the Havdalah light','the moon','a kite'], pay:'The *light*! Light, bright, night: they all have *igh*.' },
+  learn:[
+    { t:'*igh* says eye, like *night*. G and h are *quiet*.', m:{type:'organizer', shape:'web', center:'igh says eye', cards:['night 🌙','light 💡','bright ☀️','high 🪁'], slots:['igh word','igh word','igh word','igh word']}, act:{type:'trace', glyph:'igh', name:'igh team', say:'Draw over igh with your finger. Say eye as you go.', how:'Trace i, then g, then h. Only *i* makes a sound.'} },
+    { t:'Clap and sing the *y* rule!', m:{type:'chant', lines:['One clap: my, spy: y says eye!','Two claps: hap-py, ba-by: y says ee!']} },
+    { t:'Yossi hears a *y* at the end. Clap it!', act:{type:'listen', q:'Baby Moshe will cry.', hear:'Clap cry. One beat or two?', o:['one beat: y says eye','two beats: y says ee'], a:'one beat: y says eye', say:'Clap cry. Then tap what y says.', how:'Clap the word. Count the *beats*. Then tap.'} } ],
+  play:[
+    {type:'tiles', w:['s','u','n','n','y'], extra:['i'], hear:'sunny', pic:'☀️', say:'Tap Hear it. Build the word for a warm, bright day.', how:'Clap it. Each beat gets its own *n*. Two beats: y says ee.'},
+    {type:'cloze', t:'Abba holds up the ___ Havdalah candle.', o:['bright','bring','brick'], a:'bright', say:'Pick the word that makes sense.', how:'Read the sentence with each word. *Igh* says eye.'},
+    {type:'sort', bins:['one clap: y says eye','two claps: y says ee'], cards:[['sky',0],['puppy',1],['candy',1],['try',0],['funny',1],['shy',0]], say:'Clap each word. Sort it by what y says.', how:'Clap it. One beat: *eye*. Two beats: *ee*.'},
+    {type:'write', q:'Yossi looks out the window. What does he see?', what:'sentence', bank:['moon','stars','sky'], model:'Yossi sees a bright moon in the night sky.', keys:[{w:['light','lights','bright','night','high'], tip:'Use an igh word, like the ones you traced.'}], min:3, max:12, say:'Write what Yossi sees. Use a word with igh.', how:'Start with *Yossi sees*. Use a word with igh.'} ],
+  done:'You read *igh* and end *y*! Clap to find what y says.' };
 
-B['READ.PHON.L03.02']={ band:'B23', pic:'🌽', today:'Read words with Bossy R', why:'Car, corn, bird, shirt: Bossy R is in so many words you use every day.',
-  ready:[{q:'Which word has a short a?', o:['cat','cake','car'], a:'cat'},{q:'Which word has a short o?', o:['fox','for','foe'], a:'fox'}],
-  bridge:'READ.PHON.L02.04',
-  watch:{ q:'car, corn, bird', m:{type:'tiles',w:['c','ar'],hi:[1]}, steps:[
-    {t:'I see a vowel with r right after it. That r is Bossy R. He tells the vowel what to say.'},
-    {t:'C, a, r: the a does not say a like cat. Ar says ar. Car!', m:{type:'tiles',w:['c','ar'],hi:[1]}},
-    {t:'C, o, r, n: or says or. Corn!', m:{type:'tiles',w:['c','or','n'],hi:[1]}},
-    {t:'B, i, r, d: ir says er. Bird! I read the vowel and the r together, as one sound.', m:{type:'tiles',w:['b','ir','d'],hi:[1]}},
-    {t:'F, ur: fur. H, er: her. Er, ir, ur look different, but they say the same sound.', m:{type:'tiles',w:['f','ur'],hi:[1]}}], a:'ar, or, er/ir/ur' },
-  oops:{ q:'Fork or fox?', wrong:'fox', right:'fork', why:'Fork has or. Bossy R makes the o say or, not the short o in fox.' },
-  ways:['think-aloud','hear and tap','build words with tiles','sort by sound','Mistake Detective'], done:'You can read Bossy R words!',
-  board:{ one:'The r bosses the vowel: ar, or, er, ir, ur.', activity:'Bossy R game: one boy is the r and stands next to a vowel boy, who must change his sound.', mistakes:['Reading the vowel short (fox for fork)','Reading the r as a separate sound','Thinking er, ir and ur sound different'] },
-  do:[
-    {type:'listen', hear:'car', o:['car','cat','cab'], a:'car', pic:'🚗', say:'Listen. Tap the word you hear.', how:'Car has ar. Bossy R makes the a say ar.'},
-    {type:'tiles', w:['f','or','k'], extra:['o'], hear:'fork', pic:'🍴', say:'Listen. Build the word fork.', how:'F, then or, then k. Or is one tile.'}],
-  your:[
-    {type:'sort', bins:['ar','or','er, ir, ur'], cards:[['star',0],['corn',1],['bird',2],['farm',0],['fork',1],['turn',2]], say:'Which Bossy R sound is in this word?', how:'Find the vowel with the r after it. Ar, or, or the er sound?'},
-    {type:'tiles', w:['b','ar','n'], extra:['a'], hear:'barn', say:'Listen. Build the word barn.', how:'B, then ar, then n. Ar is one tile.'},
-    {type:'listen', q:'Mordy got a shirt for Shabbos.', hear:'What did Mordy get?', o:['shirt','shut','shot'], a:'shirt', say:'Mistake Detective: read it, then tap.', how:'Look for r after the vowel: sh-ir-t. Not shut, not shot.'},
-    {type:'sort', bins:['Bossy R','Short vowel'], cards:[['fork',0],['fox',1],['park',0],['pack',1],['hurt',0],['hut',1]], say:'Mistake Detective: is there a Bossy R?', how:'The mistake is reading the short vowel. Look for r after the vowel: fork, not fox.'},
-    {type:'findall', q:'Challenge: after Shabbos, find the stars!', grid:['dark','ran','star','frog','corn','trip','bird','drum'], find:['dark','star','corn','bird'], findSay:'Bossy R word', say:'Challenge! Tap every Bossy R word.', how:'Bossy R comes right AFTER the vowel: d-ar-k. In ran, frog, trip and drum, the r comes before the vowel. No boss!'}] };
+B['READ.PHON.L03.02'] = {
+  band: 'B23',
+  pic: '🌽',
+  today: 'Read words with bossy r',
+  why: 'Car, corn, bird, shirt: Bossy R is in so many words you use every day.',
+  bridge: 'READ.PHON.L02.04',
+  hook: { kind: 'story', pic: '🚌', m: { type: 'scene', e: '🚌', t: 'The class bus stops at Mr. Mizrachi\'s farm.' }, t: 'Class trip! Mr. Mizrachi opens his big red *barn*.', q: 'Barn and bat both have an a. Do they sound alike?', o: ['No, they sound different', 'Yes, they sound alike'], pay: 'Different! In barn, the *r* changes the a to *ar*.' },
+  learn: [
+    { t: 'Cat has a short a. Take off the t. Put *r* after the a: car! The r is *bossy*.', m: { type: 'tiles', w: ['c', 'ar'], hi: [1] } },
+    { t: 'The cows eat *corn*. O and r make one sound.', act: { type: 'trace', glyph: 'or', say: 'Draw *or* on the dots and say its sound.', how: ['Draw the o first, round and round.', 'Then draw the r.', 'Say or, like corn.'] } },
+    { t: '*Er*, *ir* and *ur* all sound the same, like her.', act: { type: 'findall', grid: ['bird', 'her', 'fur', 'barn', 'fork', 'hen'], find: ['bird', 'her', 'fur'], findSay: 'word that says er', say: 'Find the three words that say *er*.', how: ['Look for e, i or u with r right after it.', 'Say each word out loud.'] } },
+    { t: 'A *bossy r* pulls the vowel. Show the pull!', m: { type: 'move', t: 'Hold out a hand for the vowel. Pull it close as you say car, corn, bird!' } }],
+  play: [
+    { type: 'dictation', hear: 'The horse ate corn in the barn.', w: ['The', 'horse', 'ate', 'corn', 'in', 'the', 'barn.'], extra: ['harse', 'burn'], q: 'Mr. Mizrachi tells what the horse did.', say: 'Build the sentence about the *horse*.', how: ['Listen to the whole sentence first.', 'Say each word slowly. Listen to its vowel.'] },
+    { type: 'organizer', shape: 'web', center: 'or, like corn', cards: ['fork', 'storm', 'sport', 'short'], extra: ['barn', 'bird'], q: 'Make the class chart of or words from the trip.', say: 'Put each *or* word around the middle.', how: ['Read each card.', 'Do o and r make or, like corn?'], slots: ['or word', 'or word', 'or word', 'or word'] },
+    { type: 'write', q: 'Mr. Mizrachi asks: what did you see on the farm?', keys: [{ w: ['farm', 'barn', 'cart', 'yard', 'car', 'park', 'star', 'hard', 'dark', 'jar', 'part'], tip: 'Use a word with ar, like barn.' }], min: 3, max: 12, model: 'We saw a big red barn.', say: 'Write one sentence about the farm with an *ar* word.', how: ['Think of a farm word with ar.', 'Say it slowly. Spell a, then r.'] }],
+  done: 'Bossy r: *ar* in barn, *or* in corn, the *er* sound in bird.',
+  board: { one: 'The r bosses the vowel: ar, or, er, ir, ur.', activity: 'Bossy R game: one boy is the r and stands next to a vowel boy, who must change his sound.', mistakes: ['Reading the vowel short (fox for fork)', 'Reading the r as a separate sound', 'Thinking er, ir and ur sound different'] },
+  style: 'story' };
 
 B['READ.PHON.L03.03']={ band:'B23', pic:'🔪', today:'Read silent letters and soft c', why:'Knee, knife, rice, face: tricky spellings stop tricking you once you know the spy letters.',
   ready:[{q:'What sound does c make in cat?', o:['k','s','ch'], a:'k'},{q:'Which word has a long i?', o:['ride','rid','red'], a:'ride'}],

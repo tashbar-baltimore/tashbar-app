@@ -2,7 +2,7 @@
 /* PICS-1 core (2026-11-18, CLAUDE for developer@; LOG RULE+LANES 0120-ET).
    Real pictures (photos, old printed scans, screenshots of free software) on lesson screens, with a BOX, an ARROW and a LABEL
    on the part the lesson talks about (e.g. the Gemara page with Rashi boxed).
-   - TL_PICS:    the picture library. id -> {file, w, h, alt, source, licence, author}. Files are served by Firebase Hosting under /pics/.
+   - TL_PICS:    the picture library. id -> {file, w, h, alt, source, licence, author}. Files live once in the shared art library art/pics (art/CATALOG.md) and are served by Firebase Hosting under /pics/.
    - TL_PIC_MAP: which screen shows which picture. Key 'LESSON.ID|question text' (one screen) or 'LESSON.ID|*' (every screen of
                  that lesson that has no picture of its own). Value {id, mark:[{box:[x,y,w,h] in % of the picture, label, from}], cap, keep}. keep: true also keeps the old emoji picture.
                  from = the side the arrow comes from: 'left' | 'right' | 'top' | 'bottom' (default 'left');
@@ -85,7 +85,7 @@ TL_PIC_ADD({
     'LK.GEM.L06.02|On the daf, which comes first?': { id: G, mark: [MISHNA], cap: "A real daf: Berachos daf 2, amud aleph (Vilna Shas)" },
     'LK.GEM.L06.04|Which comes first?': { id: G, mark: [MISHNA], cap: "A real daf: Berachos daf 2, amud aleph (Vilna Shas)" },
     'LK.GEM.L06.04|What is in the middle of the daf?': { id: G, mark: [KING], cap: CAP },
-    'LK.GEM.L06.01|What do we call the back side of a daf?': { id: G, mark: [], cap: "A real daf from the Vilna Shas" },
+    'LK.GEM.L06.01|What do we call the back side of a daf?': { id: G, mark: [], cap: "A real daf from the Vilna Shas. This is the front side." },
     'LK.GEM.L07.05|Are Rashi letters a different alphabet?': { id: G, mark: [{ box: RASHI.box, label: 'Rashi script', from: 'left', at: 0.3 }], cap: 'Rashi script: the same letters, a different shape' },
     'LK.GEM.L06.01|Daf Check 3. On the daf, what is printed in the middle in big letters?': look0,
     'LK.GEM.L06.02|Mishna or Gemara 6. Put them in the order they come on the daf.': look0,
@@ -228,8 +228,8 @@ function rpHTML(use) { const P = window.TL_PICS[use.id]; if (!P) return '';
     `<div class="rpbox" style="aspect-ratio:${P.w}/${P.h}"><img src="${RP_BASE + rpEsc(P.file)}" alt="" loading="eager" decoding="async" onerror="this.closest('.rp').classList.add('rpno')">${rpMarks(use.mark)}</div>` +
     `<figcaption>${rpEsc(use.cap || P.alt)}<button type="button" class="rpz" aria-label="Make the picture bigger">🔍</button></figcaption></figure>`; }
 function rpZoom(fig) { const id = fig.getAttribute('data-rp'), P = window.TL_PICS[id]; if (!P) return; const d = document.createElement('div'); d.className = 'rpzoom';
-  d.innerHTML = `<div class="rpzin">${fig.querySelector('.rpbox').outerHTML}<p class="rpcred">Picture: ${rpEsc(P.author)} · ${rpEsc(P.licence)}</p><button type="button" class="rpclose">Close ✕</button></div>`;
-  d.addEventListener('click', e => { if (e.target === d || e.target.classList.contains('rpclose')) d.remove(); }); document.body.appendChild(d); requestAnimationFrame(() => rpFit(d.querySelector('.rpbox'))); }
+  d.innerHTML = `<div class="rpzin">${fig.querySelector('.rpbox').outerHTML}<p class="rpcred">Picture: ${rpEsc(P.author)} · ${rpEsc(P.licence)}</p></div>${window.TLK?TLK.x('data-rpx="1"','tr'):'<button type="button" class="rpclose" data-rpx="1" aria-label="Close">✕</button>'}`;
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-rpx]')) d.remove(); }); document.body.appendChild(d); requestAnimationFrame(() => rpFit(d.querySelector('.rpbox'))); }
 function rpDecorate() { try { if (typeof A === 'undefined' || A.view !== 'play' || !A.play) return; const p = A.play, it = p.items[p.i]; const card = document.querySelector('.qcard'); if (!card || card.querySelector('.rp')) return;
   const use = rpFind(p.id, it); if (!use) return; const h = rpHTML(use); if (!h) return;
   const old = card.querySelector('.tlpic');   /* an emoji picture is replaced; Hebrew text the boy must read (a Rashi, a pasuk) always stays */
@@ -502,8 +502,8 @@ TL_PIC_ADD({
  },
  "fort-mchenry-flag": {
   "file": "fort-mchenry-flag.webp",
-  "w": 1200,
-  "h": 959,
+  "w": 1100,
+  "h": 879,
   "alt": "The American flag flying over the brick walls of Fort McHenry in Baltimore",
   "source": "https://www.loc.gov/item/2011630165/",
   "licence": "No known restrictions on publication (Library of Congress, Carol M. Highsmith Archive)",
@@ -979,8 +979,8 @@ TL_PIC_ADD({
  },
  "wind-turbines": {
   "file": "wind-turbines.webp",
-  "w": 1200,
-  "h": 755,
+  "w": 1100,
+  "h": 692,
   "alt": "Tall wind turbines standing behind a green farm field.",
   "source": "https://www.loc.gov/item/2010630507/",
   "licence": "Public domain (LOC Carol M. Highsmith Archive, no known restrictions)",
@@ -1865,8 +1865,8 @@ TL_PIC_ADD({
  },
  "baltimore-map-with-key": {
   "file": "baltimore-map-with-key.webp",
-  "w": 1200,
-  "h": 1057,
+  "w": 1100,
+  "h": 969,
   "alt": "An old colored map of Baltimore streets around the harbor, with a box at the top that explains the map",
   "source": "https://www.loc.gov/item/sanborn03573_001/",
   "licence": "Public domain (published 1890; Library of Congress, no known restrictions)",
@@ -2144,8 +2144,8 @@ TL_PIC_ADD({
  },
  "footprints-in-sand": {
   "file": "footprints-in-sand.webp",
-  "w": 1200,
-  "h": 871,
+  "w": 1100,
+  "h": 798,
   "alt": "A long line of footprints pressed into smooth sand",
   "source": "https://www.loc.gov/item/2017885479/",
   "licence": "No known restrictions on publication (Library of Congress, Carol M. Highsmith Archive)",
@@ -2153,8 +2153,8 @@ TL_PIC_ADD({
  },
  "freight-train-cars": {
   "file": "freight-train-cars.webp",
-  "w": 1200,
-  "h": 455,
+  "w": 1100,
+  "h": 417,
   "alt": "A long freight train: yellow engines in front pulling a long line of cars behind them on the track",
   "source": "https://www.loc.gov/item/2014630943/",
   "licence": "No known restrictions on publication (Library of Congress, Carol M. Highsmith Archive)",
@@ -2270,8 +2270,8 @@ TL_PIC_ADD({
  },
  "house-plan-and-elevation": {
   "file": "house-plan-and-elevation.webp",
-  "w": 1200,
-  "h": 772,
+  "w": 1100,
+  "h": 708,
   "alt": "Architect's line drawings of an old log farmhouse: the side of the house seen straight on, the house drawn as if cut open, and the floor plan seen from straight above",
   "source": "https://www.loc.gov/item/mt0696/",
   "licence": "Public domain (Historic American Buildings Survey, US Government; LOC: no known restrictions)",
@@ -2378,8 +2378,8 @@ TL_PIC_ADD({
  },
  "marsh-wren-singing": {
   "file": "marsh-wren-singing.webp",
-  "w": 1200,
-  "h": 908,
+  "w": 1100,
+  "h": 832,
   "alt": "A small brown marsh wren on a branch among green leaves, its beak wide open as it sings",
   "source": "https://commons.wikimedia.org/wiki/File:Marsh_wren_at_Hammonasset_Beach_(12908).jpg",
   "licence": "CC BY-SA 4.0",
@@ -2485,7 +2485,7 @@ TL_PIC_ADD({
   "author": "Eli Pousson / Baltimore Heritage"
  },
  "ner-israel-bais-medrash": {
-  "file": "ner-israel-bais-medrash.webp",
+  "file": "ner-israel-beis-medrash.webp",
   "w": 960,
   "h": 720,
   "alt": "Bochurim learning Gemara in the bais medrash of Ner Israel in Baltimore",
@@ -2513,8 +2513,8 @@ TL_PIC_ADD({
  },
  "piano-keys": {
   "file": "piano-keys.webp",
-  "w": 1200,
-  "h": 800,
+  "w": 1100,
+  "h": 733,
   "alt": "Close-up of piano keys: long white keys with shorter black keys between some of them",
   "source": "https://commons.wikimedia.org/wiki/File:Piano_keys_jacob.jpg",
   "licence": "CC BY-SA 4.0",
@@ -2594,8 +2594,8 @@ TL_PIC_ADD({
  },
  "rainbow-over-prairie": {
   "file": "rainbow-over-prairie.webp",
-  "w": 1200,
-  "h": 908,
+  "w": 1100,
+  "h": 832,
   "alt": "A rainbow in a blue sky with white clouds, over a wide flat prairie",
   "source": "https://www.loc.gov/item/2011633304/",
   "licence": "No known restrictions on publication (Library of Congress, Carol M. Highsmith Archive)",
@@ -2621,8 +2621,8 @@ TL_PIC_ADD({
  },
  "ram-and-hard-drive": {
   "file": "ram-and-hard-drive.webp",
-  "w": 1200,
-  "h": 541,
+  "w": 1100,
+  "h": 496,
   "alt": "Two computer parts side by side: a long green memory stick on the left and an opened hard drive with a shiny round disk on the right",
   "source": "https://commons.wikimedia.org/wiki/File:Kingston_DDR_Memory_Module.jpg ; https://commons.wikimedia.org/wiki/File:Laptop-hard-drive-exposed.jpg",
   "licence": "CC BY-SA 2.0 ; CC BY-SA 3.0",
@@ -4870,7 +4870,7 @@ TL_PIC_ADD({
   "author": "Alexas_Fotos"
  },
  "dry-burdock-burrs": {
-  "file": "dry-burdock-burrs.webp",
+  "file": "burdock-burrs.webp",
   "w": 1100,
   "h": 733,
   "alt": "Dry brown burrs on a plant stem",
@@ -6318,7 +6318,7 @@ TL_PIC_ADD({
   "author": "adege"
  },
  "bread-dough-risen-pot": {
-  "file": "bread-dough-risen-pot.webp",
+  "file": "risen-dough-in-pot.webp",
   "w": 1100,
   "h": 733,
   "alt": "Soft bread dough in a big pot, dusted with flour",
@@ -13235,7 +13235,7 @@ TL_PIC_ADD({
   "id": "yarden-river",
   "mark": []
  },
- "SS.GEO.L07.01|The Jordan River ends in which sea? The Dead Sea, or the Mediterranean Sea?": {
+ "SS.GEO.L07.01|The Jordan River ends in which sea? The Dead Sea, the Mediterranean Sea, or the Red Sea?": {
   "id": "yarden-river",
   "mark": []
  },
@@ -13323,7 +13323,7 @@ TL_PIC_ADD({
   "id": "wooden-ballot-box",
   "mark": []
  },
- "SS.CIV.L09.02|Serving on a jury is a citizen's what? Duty, or holiday?": {
+ "SS.CIV.L09.02|Serving on a jury is a citizen's what? A duty, a right he may skip, or a holiday?": {
   "id": "courtroom-jury-box",
   "mark": []
  },
@@ -16407,7 +16407,7 @@ TL_PIC_ADD({
   "author": "stux"
  },
  "ice-cubes-white": {
-  "file": "ice-cubes-white.webp",
+  "file": "ice-cubes.webp",
   "w": 896,
   "h": 597,
   "alt": "Four ice cubes on a white table",
@@ -24933,7 +24933,7 @@ TL_PIC_ADD({
   "id": "shabbos-candles-glass",
   "mark": []
  },
- "READ.COMP.L07.01|Claim: the monarch's trip is longer than any other butterfly's. Best evidence?": {
+ "READ.COMP.L07.01|Claim: the monarch's trip is longer than any other butterfly's. Sort each sentence.": {
   "id": "monarch-butterfly",
   "mark": []
  },
@@ -25098,10 +25098,6 @@ TL_PIC_ADD({
   "mark": []
  },
  "READ.COMP.L05.02|Why did Yehuda miss davening?": {
-  "id": "row-of-yellow-buses",
-  "mark": []
- },
- "READ.COMP.L07.01|School bus passage, on your own. Claim: a huge number of children use school buses today. Best evidence?": {
   "id": "row-of-yellow-buses",
   "mark": []
  },
@@ -25861,7 +25857,7 @@ TL_PIC_ADD({
   "author": "Hans"
  },
  "vegetable-garden-raised-beds": {
-  "file": "vegetable-garden-raised-beds.webp",
+  "file": "vegetable-garden-beds.webp",
   "w": 1100,
   "h": 733,
   "alt": "A vegetable garden with rows of green plants in wooden beds",
@@ -28260,7 +28256,7 @@ TL_PIC_ADD({
   "id": "ww1-trench-sandbags",
   "mark": []
  },
- "SS.HIST.L08.03|Which side was Germany on? The Central Powers, or the Allies?": {
+ "SS.HIST.L08.03|Which side was Germany on in World War I? The Central Powers, the Allies, or neither side?": {
   "id": "ww1-trench-sandbags",
   "mark": []
  },
@@ -32516,7 +32512,7 @@ TL_PIC_ADD({
   "author": "Larisa-K"
  },
  "open-ocean-blue-water": {
-  "file": "open-ocean-blue-water.webp",
+  "file": "open-sea-waves.webp",
   "w": 1100,
   "h": 726,
   "alt": "The wide blue ocean under a clear sky",
@@ -34101,7 +34097,7 @@ TL_PIC_ADD({
   "id": "courtroom-judge-bench-wood",
   "mark": []
  },
- "SS.CIV.L09.02|Serving on a jury is a citizen's what? Duty, or holiday?": {
+ "SS.CIV.L09.02|Serving on a jury is a citizen's what? A duty, a right he may skip, or a holiday?": {
   "id": "courtroom-judge-bench-wood",
   "mark": []
  },
@@ -34242,10 +34238,6 @@ TL_PIC_ADD({
   "mark": []
  },
  "READ.COMP.L05.02|Why did Yehuda miss davening?": {
-  "id": "school-bus-drawing-side",
-  "mark": []
- },
- "READ.COMP.L07.01|School bus passage, on your own. Claim: a huge number of children use school buses today. Best evidence?": {
   "id": "school-bus-drawing-side",
   "mark": []
  }

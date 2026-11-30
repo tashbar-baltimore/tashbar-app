@@ -3,6 +3,8 @@
 For any Claude Code session that continues this work. The starter prompt is at the bottom.
 CLAUDE.md wins where anything here differs: publish ONLY by pull request (auto-publish), never by hand, never clasp.
 
+**Shared art library (HoS 2026-11-24):** every picture lives once in `art/` (see CLAUDE.md, "Shared art library", and `art/README.md`). Search `art/CATALOG.md` before finding or ordering a picture; a new picture goes into `art/pics/` with a catalog row in the same pull request.
+
 ## What PICS-1 is
 - Every lesson screen that talks about something a boy should see gets a real photo, scan, drawing or model, not an emoji.
 - When the screen's "how" line teaches a part of the thing, that part gets a red box, an arrow and a short label.
@@ -20,7 +22,7 @@ CLAUDE.md wins where anything here differs: publish ONLY by pull request (auto-p
 - `src/RealPics.html` holds everything. `TL_PICS` is the library: id -> {file, w, h, alt, source, licence, author}.
   `TL_PIC_MAP` maps `'LESSON.ID|exact question'` -> `{id, mark:[{box:[x,y,w,h] %, label, from, at}], cap, keep}`.
   Each batch is its own `TL_PIC_ADD({...lib}, {...map})` block at the end of the file.
-- `web/pics/` holds the files (WebP, <=1100 px wide, <=200 KB; aim for 150 KB). `web/pics/SOURCES.md` has one line per file.
+- `art/pics/` (the shared art library) holds the files (WebP, <=1100 px wide, <=200 KB; aim for 150 KB). `art/CATALOG.md` has one row per file (`node tools/art-catalog.js` adds it; `web/pics/SOURCES.md` was merged into it on 2026-11-24).
 - `node tests/run.js` runs `tools/pics-check.js`, so a bad link fails the `test` check and nothing goes live. The checker fails on:
   - a link to a screen that does not exist;
   - a picture missing source, licence, author or alt;
@@ -35,6 +37,11 @@ CLAUDE.md wins where anything here differs: publish ONLY by pull request (auto-p
   Kodesh teach screens (REBBE list) -> upgrades of weak live pictures -> round-2 leftovers (thermometer with no numbers,
   rain gauge, the ~30 screens un-linked from Capitol, White House, Liberty Bell, Louisiana map, transistor).
 - One PICS-2 pull request open at a time; title starts "PICS-2".
+- Teaching screens use `src/RealPicsTeach.html` (loads after One Bite) with the same TL_PICS library and TL_PIC_ADD blocks. Keys:
+  - `'SKILL.ID|@today'`: TODAY WE LEARN (the unit opener); replaces the big emoji. A UNIT prefix works too (`'SCI.ANIM.L04|@today'`); the most exact key wins.
+  - `'SKILL.ID|@watch'`: WATCH ME (worked example); a smaller picture under the tag, only while no model is drawn.
+  - `'@passage|KEY'`: a reading passage (`p:'KEY'`); one topic picture under its title.
+  - No marks on these. `pics-check.js` checks that the skill, unit or passage exists. `tests/lib/teachpics.js` tests the screens at 390 px and 1366x768.
 - Round 2's lane folders and its list of bad live pictures are on branch `claude/adoring-ramanujan-bwh0ev` in `pics-pending2/`
   (`upgrades.md`). Never link a picture on that list again; replace it with a new id.
 
@@ -61,19 +68,26 @@ CLAUDE.md wins where anything here differs: publish ONLY by pull request (auto-p
 - A lane folder = `lib.json`, `map.json`, `pics/`, `sources.md`. Commands:
   - `node tools/pics-lane.js check <lane> screens.json` runs the real checker on RealPics + the lane (must say 0 problems);
   - `... sheet <lane> out.png "ID|q" ...` draws screens through the real add-on;
-  - `... merge <lane> "note"` adds the block to RealPics.html, copies the files and adds the source lines.
-- `node tools/pics-sheet.js src/RealPics.html web/pics out.png "ID|q" ...` draws screens from the repo itself.
+  - `... merge <lane> "note"` adds the block to RealPics.html, copies the files into `art/pics` and adds their catalog rows.
+- `node tools/pics-sheet.js src/RealPics.html art/pics out.png "ID|q" ...` draws screens from the repo itself.
 
 ## Rules that do not bend
 1. **Picture rules:**
    - boys and men only: no women or girls anywhere, even small in the background;
+     (only exception, HoS 2026-11-26: pictures for the girls' app Keser Girls 3.0 may show girls and women, modestly dressed, in modest frum settings. Write "Keser Girls only" in the catalog's "what it shows" cell; such a picture is never used in 1.0 or 2.0, and the tests check that. See `keser/README.md`.)
    - frum, modest settings; kosher food;
    - no churches, crosses or other religions' symbols (also minarets, menhirs);
    - no alcohol, Halloween or fantasy creatures;
    - body topics: drawings or models only;
    - Kosel: stones only, no crowds;
    - no Divine Name readable in any picture;
-   - when in doubt, leave it out.
+   - when in doubt, ask the creator (see "Exceptions" below); until he or she answers, leave it out.
+   **Exceptions (HoS 2026-11-26).** HoS: "The point of these rules is that pictures we didn't review first shouldn't go in without us realizing it. We only realize it once the kids are seeing it. Not that they're restricting creators from creating content that they feel is suitable."
+   - When a picture breaks one of the rules above, do not use it quietly and do not drop it quietly. Show the picture to the **creator of that lesson** (the staff member who asked for it or built it), say which rule it breaks, and ask whether to use it.
+   - The creator may allow it as a **one-time exception**: that picture, in that lesson or screen, after seeing it first. Using the same picture somewhere else needs that creator's OK again.
+   - Write the exception at the end of the row's "what it shows" cell in `art/CATALOG.md`: `EXCEPTION (<rule>): allowed by <creator>, <date>, for <screen>`. Put it in the pull request too, under "Picture exceptions".
+   - Until the creator answers, leave the picture out (show the name only) and list it in the pull request as waiting.
+   - Only the picture rules in point 1 bend this way. Licences (point 2) and never giving the answer away (point 3) still hold.
 2. **Licences:** public domain, CC0, CC BY, CC BY-SA, Pixabay, Pexels, LOC "no known restrictions". Source, licence and author are recorded for every file.
 3. **Never give the answer away:**
    - labels only with words from the screen's "how" line;
@@ -116,7 +130,7 @@ developer@ and the Head of School have approved this work. Use a workflow.
 1. Read CLAUDE.md, CONTRIBUTING.md and docs/HANDOFF-PICS.md. CLAUDE.md wins: publish ONLY by pull request (auto-publish),
    never push to main, never clasp, never deploy by hand.
 2. Check PIXABAY_KEY and the allowed domains in the hand-off. Tell me in one line if anything is missing, then continue.
-3. python3 tools/pics-screens.py /tmp/screens.json; node tools/pics-check.js src/RealPics.html /tmp/screens.json web/pics (0 problems).
+3. python3 tools/pics-screens.py /tmp/screens.json; node tools/pics-check.js src/RealPics.html /tmp/screens.json art/pics (0 problems).
    List the screens that still have no picture, by subject. Group them by THING; things that cover the most screens go first.
 4. Run a workflow: one worker per subject group using tools/pics-find.py, pics-save.py and pics-lane.js (lane folders), then a
    separate checker per group that removes anything doubtful. Follow every rule in the hand-off; reuse existing pictures first.
