@@ -4,14 +4,14 @@
 **The one-line check (CgIntent):** "Follow a rule ('start at 3, add 4') to make a pattern, then find hidden features the rule never said, like all odd numbers."
 
 ## Read this first
-- One lesson. Round 1 version: `N('MATH.ALG.L05.01', ...)` in `src/OneBiteDataMath2.html` (old shape `B[...]` above it). The Round 2 version lives only in `src/U_G4_MATH_ALG.html` (`L()`), which loads last and replaces it. No shared data file, pack or TL_PACKS line is touched. Not on `tests/quality-baseline.json`.
+- One lesson. Round 1 version: `N('MATH.ALG.L05.01', ...)` in `src/OneBiteDataMath2.html` (old shape `B[...]` above it). The Round 2 version lives only in `src/U_G4_MATH_ALG.html` (`L()`), which loads last and replaces it. No shared data file is touched; the one pack change is the check-question How-to text in packs/MathMore.html, with its TL_PACKS line. Not on `tests/quality-baseline.json`.
 - **Check questions** come from the generator in `packs/MathMore.html` ('MATH.ALG.L05.01', 5 branches), read in full:
   - (0) typed: "Rule: start at s (1-15), add a (2-9). What is the 5th-8th number?"
   - (1) typed: "Rule: start at 1-4, multiply by 2 or 3. What is the 4th-6th number?" (up to 972)
   - (2) tap: "Rule: start at s, add a. Which is true?" All odd / All even / They switch between odd and even.
   - (3) tap: "Pattern: s, s+a, s+2a, s+3a, ... What is the rule?" Add a / Add a+1 / Multiply by a / Add s.
   - (4) typed: "Rule: start at 40-100, subtract 2-8. What is the 4th-7th number?"
-  All fair: one right answer each, nothing printed, typed answers are whole numbers. No fix needed. Their "How to do it" lines are generated per question, so a `HOW()` (exact text) cannot replace them; the generator's own lines show the way (write the numbers, count each one) without the number.
+  All fair: one right answer each, nothing printed, typed answers are whole numbers. Their How-to text for k2 and k3 nearly solved the question, so it now shows the method on other numbers (packs/MathMore.html; TL_PACKS sha256 + bytes updated in the same pull request). Their "How to do it" lines are generated per question, so a `HOW()` (exact text) cannot replace them; the generator's own lines show the way (write the numbers, count each one) without the number.
 - **Kit (A4):** balance (DONE 2026-11-29, listed for MATH.ALG), organizer (chain and compare), graph (bar), write: all newly DONE. Blocks and one hop as well.
 
 ## Keep and fix from Round 1
@@ -25,7 +25,7 @@ Fixed: "Mistake Detective" and the mistake cloze are gone (judging is now 1 scre
 | What an expert does | Writes the numbers one by one, counting places (the start is the 1st, so the Nth is N-1 jumps away); finds the rule as the jump between neighbours and checks it on the next pair; looks down the list for what stays the same (odd, even, last digit) and explains it (odd + even stays odd; adding an odd number flips) |
 | Method (A2) | Concrete, then picture, then numbers: paper links, dots in ten frames, cookies on bars, folded layers (concrete); a number line, a table of pairs, bar graphs, a chart (picture); then the bare rule (numbers). I do: learn 1 is a worked example on a number line. We do: guided learn cards. You do: Try it, help fading. Feedback with the picture (tell lines on the chart and graph) |
 | Style | `discover` |
-| Setting (A7), all true to life | The weeks before Sukkos: Ezra (Sefardi) builds a paper chain, adding 4 links each day before Sukkos (the hook asks "if he keeps adding 4"; no claim it reaches 50 before Yom Tov). A phone chain about the siyum (the Rebbe calls 2 boys, each calls 2 more). Saba hangs light strings and sets out chairs (5 at the head table, each long table adds 10). Ima bakes 60 cookies; guests eat 8 a night. Yanky (Ashkenazi) folds paper in thirds: 1, 3, 9, 27 layers (true for real folding). Pinchas and Nissim in the Who's right |
+| Setting (A7), all true to life | The weeks before Sukkos: Ezra (Sefardi) builds a paper chain, adding 4 links each day before Sukkos (the hook asks "if he keeps adding 4"; no claim it reaches 50 before Yom Tov). Ezra doubles the paper links he cuts (ten frames, 8 to 16). Saba hangs light strings and sets out chairs (5 at the head table, each long table adds 10). Ima bakes 60 cookies; guests eat 8 a night. Yanky (Ashkenazi) folds paper in thirds: 1, 3, 9, 27 layers (true for real folding). Pinchas and Nissim in the Who's right |
 | Hook | `predict`, the big link 🔗, three buttons. t "Ezra makes a paper chain for the sukkah. It starts with *3* links. Each day before Sukkos, he adds *4*." q "If he keeps adding 4, will it ever have exactly 50?" o Yes / No / Can't tell yet. pay "*No!* It goes 47, then 51. Every number is *odd*, and 50 is even." |
 | Learn 1 (worked example, picture) | t "A *rule* tells how to get the next number. Start at 3, add 4: 3, 7, 11, 15, 19." m: a number line 0-20 with jumps of 4 from 3 to 19. (Round 3: the timeline was taller than a Chromebook screen; tiles in a learn card show every answer as a ghost in the slots, the kit's guided mode. So learn 1 is the "I do" he watches; he builds add patterns himself in Try 1, 2 and 4.) |
 | Learn 2 (Who's right, the one judging screen) | "Start at *5*, add 2. What is the *6th* number?" Pinchas 17 (the off-by-one) / Nissim 15 (right). why "5 is the *1st* number. The 6th is *5 jumps* later." |
@@ -63,7 +63,7 @@ Words he might stumble on: sukkah, Chol Hamoed (not on screen), Saba, Ima (every
 - Theme words: none. First Try it: balance.
 
 ## Visual support
-Patterns are steps a boy pictures; every question that depends on the list has the list built in front of him (chain, bars, chart, number line). Anchors: "1st night" is always the start box; the number line marks the start (60) and the end.
+Patterns are steps a boy pictures; every question that depends on the list has the list built in front of him (chain, bars, chart, number line). Anchors: the start is always the 1st number; the learn-1 number line marks the start and the end; the cookie bars start at the given first bar.
 
 ## Seen as a boy
 Audit (3-second wait per screen, so the coin animation is gone) at 1366x768 and 390x844: see the round 3 notes below. Pictures: `docs/screens/G4-MATH.ALG/` (learn 1, learn 3 and every Try it).
@@ -83,3 +83,5 @@ Audit (3-second wait per screen, so the coin animation is gone) at 1366x768 and 
 - 5: learn 3's story is now short (one rule line); Try 3 has its story in story: and a short rule line, so both are full size on a phone.
 - 6: learn 1 fits (a worked number line, no tall timeline).
 - Also: Try 1 say and setting; learn 4 shows adding even and adding odd; "After 3 folds is the 4th number."; write min 2 and ones place; "thirds" is now "3 equal parts". The kit's timeline said "event"; it is no longer used.
+
+- Round 3 (final): no required fixes, scores 4-5. Small fixes after it: three 11-word sentences shortened; Yanky's folding tied to the sukkah (paper snowflakes). Learn 3 is ten frames (Ezra doubles his links), Try 3 is falling cookie bars (25, 20, 15, 10, 5), Try 5 is an equal-groups bar model (9 layers, 3 times as many).

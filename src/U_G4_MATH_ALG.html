@@ -13,7 +13,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   L('MATH.ALG.L05.01', { style: 'discover', band: 'E45', pic: '🔗', today: 'Follow a rule, find a rule, spot what else is true',
     why: 'Sukkah decorations follow rules. A rule tells you what comes next.',
     hook: { kind: 'predict', pic: '🔗', t: 'Ezra makes a paper chain for the sukkah. It starts with *3* links. Each day before Sukkos, he adds *4*.',
-      q: 'If he keeps adding 4, will it ever have exactly 50?', o: ['Yes', 'No', 'Can\'t tell yet'],
+      q: 'Will it ever have exactly 50 links?', o: ['Yes', 'No', 'Can\'t tell yet'],
       pay: '*No!* It goes 47, then 51. Every number is *odd*, and 50 is even.' },
     learn: [
       { t: 'A *rule* tells how to get the next number. Start at 3, add 4: 3, 7, 11, 15, 19.',
@@ -27,7 +27,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: { type: 'table', head: ['Links', 'Pairs', 'Alone'], rows: [['11 + 4 = 15', '🔗🔗 × 7', '1: odd'], ['11 + 5 = 16', '🔗🔗 × 8', '0: even'], ['10 + 4 = 14', '🔗🔗 × 7', '0: even']], hi: [[1, 2]] } } ],
     play: [
       { type: 'balance', left: [14], right: [6, '?'], pool: [3, 5, 6, 10],
-        story: 'Saba buys lights for the sukkah. The store sells strings of 6, 14, 22 and 30 bulbs.', find: 'What is the jump from one size to the next?',
+        story: 'Saba buys lights for the sukkah. The store has strings of 6, 14, 22, 30 bulbs.', find: 'What is the jump from one size to the next?',
         say: 'Put blocks in the cup so both sides match.', how: ['The next number is the one before, plus the jump.', 'Make both sides weigh the same.'],
         why: { q: 'How do you know the rule is add 8?', o: ['The next jump is 8 too: 22 − 14', 'One jump is enough to know', 'The numbers are all even'], a: 'The next jump is 8 too: 22 − 14' } },
       { type: 'organizer', shape: 'compare', cols: ['Start 5, add 6', 'Start 5, add 3', 'Start 4, add 8'], rows: ['First four', 'Odd or even?'],
@@ -48,7 +48,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         traps: [{ w: ['all even', 'are all even', 'they are even', 'all of them are even'], tip: 'Look at the last digit: 5 is odd.' }],
         min: 2, max: 20, model: 'They are all odd, because they all end in 5.',
         say: 'Write one thing every number has. The rule never said it.', how: ['Look at the last digit of each number.', 'Odd or even? Write what you see.'] },
-      { type: 'barmodel', story: 'Yanky folds a paper into 3 equal parts, again and again. After 2 folds it is 9 layers thick. One more fold makes 3 times as many layers. How many layers after 3 folds?',
+      { type: 'barmodel', story: 'Yanky folds paper for sukkah snowflakes. Each fold makes 3 equal parts. After 2 folds it is 9 layers thick. One more fold makes 3 times as many layers. How many layers after 3 folds?',
         shape: 'times', vals: { small: 9, times: 3 }, ask: 'big', unit: 'layers', m: { type: 'emoji', e: '📄', n: 9, group: 3, rows: true },
         say: 'Build the bars, then find the layers after 3 folds.', how: ['Start: 1 layer. Fold 1: 3. Fold 2: 9.', 'One more fold: 3 times as many.', 'After 3 folds is the 4th number.'] } ],
     done: 'Follow the *rule*. The start is the *1st* number. Then look for what else is true!' });
