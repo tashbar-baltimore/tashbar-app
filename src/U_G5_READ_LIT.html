@@ -463,9 +463,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   L('READ.LIT.L06.32', { style: 'case', band: 'E45', pic: '🌊', today: 'Read Chapter 3 and explain with the text\'s own details',
     why: 'A good explanation uses what the text says, not a guess.',
-    hook: { kind: 'puzzle', t: 'A post on the gallery says: August 1933. Water here.',
+    hook: { kind: 'puzzle', t: 'Shabbos candles inside. A storm outside. The water keeps rising.',
       m: { type: 'photo', id: 'core-c45-b5-ch3', file: 'core-c45-b5-ch3.webp', w: 1100, h: 825, alt: 'An old man lights Shabbos candles in the lighthouse while boys watch' },
-      q: 'How could water climb that high?', pay: 'The chapter explains it. Use *the text\'s own details*.' },
+      q: 'Why is the water rising?', pay: 'The chapter explains it. Use *the text\'s own details*.' },
     learn: [
       { t: 'Read Chapter 3. Find *why* the water rises.', act: { type: 'read', text: 'C45.B5.03', say: 'Read Chapter 3 of Shabbos at the Lighthouse.', how: ['Read every page.', 'Look hard at what Reb Shimon explains.'] } },
       { t: 'Explain with *the text\'s own details*. Two reasons add up.', m: { type: 'organizer', shape: 'chain', join: 'and', slots: ['Reason 1', 'Reason 2', 'What it causes'],
@@ -478,12 +478,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         p: ['So nothing could bang or break in the wind.', 'Because he was scared of the dark.', 'Because Reb Shimon was cold.'], a: 0, look: 'the reason the chapter gives',
         say: 'Tap the explanation from the text.', how: ['Which reason does the chapter give?', 'The others are guesses.'],
         why: { q: 'Why is "scared of the dark" a guess?', o: ['The chapter never says it', 'The chapter says it twice', 'It is a summary'], a: 'The chapter never says it' } },
-      { type: 'combine', q: 'Join the two reasons, like Reb Shimon.', story: 'Binyamin: "So the tide and the surge add up."', a: 'The tide came in.', b: 'The storm surge piled the water higher.', o: ['and', 'but', 'or'], j: 'and',
-        say: 'Join the two reasons.', how: ['Do the reasons add up or fight?', 'Try each word aloud.'] },
-      { type: 'storymap', q: 'Explain why the water rose.', story: 'Reb Shimon: "The water is higher for two reasons."', slots: ['A reason from the text', 'Another reason from the text', 'What it caused'],
-        cards: ['The tide is coming in.', 'The storm surge piles water up.', 'The weed ring is under water.'], extra: ['It is springtime.'],
-        say: 'Build the explanation from the chapter.', how: ['Use only what Reb Shimon said.', 'One card is a guess.'],
-        why: { q: 'Why is "It is springtime" left out?', o: ['The chapter never says it', 'It is what the water caused', 'It is the tide'], a: 'The chapter never says it' } }],
+      { type: 'combine', q: 'Join the two reasons, like Reb Shimon.', story: 'Reb Shimon gave two reasons.', a: 'The tide came in.', b: 'The storm surge piled the water higher.', o: ['and', 'but', 'or'], j: 'and',
+        say: 'Join the two reasons.', how: ['Do both reasons push the same way?', 'Try each word aloud.'] },
+      { type: 'storymap', q: 'Explain where the candles went, and why.', story: 'Think back to candle lighting in Chapter 3.', slots: ['What they did', 'The text\'s reason'],
+        cards: ['They set the candles in the middle of the table.', 'So drafts would not reach the flames.'], extra: ['Because the candles were new.', 'So the boys could read by them.'],
+        say: 'Build the explanation from the chapter.', how: ['Use only what the chapter says.', 'Two cards are guesses.'],
+        why: { q: 'Why is "the candles were new" left out?', o: ['The chapter never says it', 'It is what they did', 'It is the text\'s reason'], a: 'The chapter never says it' } }],
     done: 'Explain with *the text\'s own details*. A guess is not proof.' });
 
   L('READ.LIT.L06.33', { style: 'workshop', band: 'E45', pic: '🕯️', today: 'Read Chapter 4 and see its job in the whole book',
@@ -493,7 +493,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       q: 'Would you want to be there?', pay: 'Read on. This calm chapter has a *job*, and a surprise.' },
     learn: [
       { t: 'Read Chapter 4. Watch for a *clue* and a *surprise*.', act: { type: 'read', text: 'C45.B5.04', say: 'Read Chapter 4 of Shabbos at the Lighthouse.', how: ['Read every page.', 'Look hard at the last page.'] } },
-      { t: 'Each chapter does a *job* in the whole book.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Chapter 2', 'Chapter 3', 'Chapter 4'],
+      { t: 'Chapter *jobs*: set up, make harder, add a clue, solve.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['Chapter 2', 'Chapter 3', 'Chapter 4'],
           cards: ['Sets up the problem: they must stay.', 'Makes it harder: the water rises.', 'Adds a clue, then a new problem.'] } },
       { t: 'A *clue* is a hint about something later.', act: { type: 'evidence', q: 'Which part of Chapter 4 is a clue for later?', story: 'Think about Reb Shimon at the table.',
           p: ['Reb Shimon starts a fog story, then stops.', 'Dovid cuts the babka into five pieces.', 'They sing three tunes for one song.'], a: 0, look: 'a story we still need to hear',
@@ -503,7 +503,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards: [['Reb Shimon stops his fog story.', 0], ['The beam does not come back.', 1], ['Nobody knows why he loves the light.', 0], ['A storm outside, and now no light.', 1]],
         say: 'Sort each part by its job.', how: ['A clue makes you wonder.', 'Harder means more danger.'],
         why: { q: 'Why does the dark light make it harder?', o: ['Boats cannot see the shoal', 'The boys get hungry', 'Shabbos ends early'], a: 'Boats cannot see the shoal' } },
-      { type: 'timeline', start: 'Candle lighting', end: 'Lights out', cards: ['First', 'Next', 'Then', 'Last'],
+      { type: 'timeline', start: 'Candle lighting', end: 'The beam is gone', cards: ['First', 'Next', 'Then', 'Last'],
         story: 'Chapter 4, mixed up.',
         events: [['They sing zemiros, three tunes for one song.', 2, 'What comes after the meal?'], ['They greet Shabbos at the window.', 0, 'What comes right after candles?'], ['The beam does not come back.', 3, 'How does the chapter end?'], ['Kiddush, then the squashed challah.', 1, 'What starts the meal?']],
         say: 'Put Chapter 4 in order.', how: ['Davening comes before the meal.', 'The surprise comes last.'],
@@ -520,22 +520,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'Read Chapter 5. Notice where each *scene* changes.', act: { type: 'read', text: 'C45.B5.05', say: 'Read Chapter 5 of Shabbos at the Lighthouse.', how: ['Read every page.', 'A new scene starts when something big changes.'] } },
       { t: 'A *scene* can do one of these jobs.', m: { type: 'tiles', w: ['Brings the problem', 'Makes it more dangerous', 'Explains the rule', 'Turns it around', 'Ends on a hook'], hi: [2] } },
-      { t: 'A scene that *explains the rule* tells what to do.', act: { type: 'cloze', story: 'Reb Shimon: "To save a life comes first, even on Shabbos."',
+      { t: 'A scene that *explains the rule* tells what to do.', act: { type: 'cloze', story: 'Reb Shimon: "To save a life is a mitzvah."',
           t: 'This scene ___', o: ['explains the rule.', 'brings the problem.', 'ends on a hook.'], a: 'explains the rule.',
           say: 'Pick the job of this scene.', how: ['Does it tell what we must do?', 'A rule says what to do.'] } }],
     play: [
       { type: 'organizer', shape: 'chain', join: 'then', slots: ['Brings the problem', 'Explains the rule', 'Turns it around', 'Ends on a hook'],
-        story: 'Chapter 5 has four scenes, mixed up below.',
+        story: 'Four parts of Chapter 5, mixed up below.',
         cards: ['The light fails, and a boat is drifting.', 'Reb Shimon explains pikuach nefesh.', 'He lights the backup lamp.', 'A green light drifts toward the shoal.'], extra: ['The boys eat babka.'],
         tell: { 'The boys eat babka.': 'That was Chapter 4.' },
         say: 'Put each scene in its job.', how: ['Find the problem first.', 'The last scene makes you read on.'],
         why: { q: 'Why does the green light end on a hook?', o: ['You must read on to learn if they are safe', 'It explains the rule', 'It solves the problem'], a: 'You must read on to learn if they are safe' } },
-      { type: 'evidence', q: 'In "The Ice Pond", which scene makes it more dangerous?', story: 'Avi skates on the pond. Abba says, "Never go past the flag." Avi chases his puck past it.',
+      { type: 'evidence', q: 'In "The Ice Pond", which scene makes it more dangerous?', story: 'Avi skates. Abba says, "Never go past the flag." Avi chases his puck past it. The ice cracks! Avi crawls back to shore.',
         p: ['The ice cracks under Avi.', 'Abba says, "Never go past the flag."', 'Avi crawls back to shore.'], a: 0, look: 'the scene where danger grows',
         say: 'Tap the scene that adds danger.', how: ['Which scene makes you hold your breath?', 'A rule is not danger.'],
         why: { q: 'What job does Abba\'s line do?', o: ['It explains the rule', 'It turns it around', 'It ends on a hook'], a: 'It explains the rule' } },
-      { type: 'combine', q: 'Join the problem and the turn.', story: 'The beacon failed. Reb Shimon lit the backup lamp.', a: 'The beacon failed.', b: 'Reb Shimon lit the backup lamp.', o: ['so', 'or', 'but'], j: 'so',
-        say: 'Join the problem and the turn.', how: ['Did the first part cause the second?', 'Try each word aloud.'] }],
+      { type: 'combine', q: 'Join the reason and what he did.', story: 'A boat was lost in the dark. The Coast Guard asked for light.', a: 'A boat was in danger.', b: 'Reb Shimon lit the backup lamp.', o: ['so', 'or', 'but'], j: 'so',
+        say: 'Join the reason and what he did.', how: ['Why was he allowed to do it?', 'Try each word aloud.'] }],
     done: 'Each *scene* has a job: problem, rule, turn, hook.' });
 
   L('READ.LIT.L06.35', { style: 'story', band: 'E45', pic: '🟢', today: 'Read Chapter 6 and see how the author builds suspense',
@@ -548,7 +548,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Authors build *suspense* in four steps.', m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['The problem', 'Rising tension', 'The turn', 'The cliffhanger'],
           cards: ['Shmuli\'s kite string snaps.', 'The kite drifts toward the river.', 'Shmuli catches the string on a fence.', 'A gust tears it loose again!'] } },
       { t: '*Rising tension* grows slowly. A *cliffhanger* stops at the worst moment.', act: { type: 'sort', q: 'Tension or cliffhanger?', story: 'Lines from four stories.', bins: ['Rising tension', 'The cliffhanger'],
-          cards: [['The clock ticks. His hands sweat.', 0], ['The door creaks open, and the page ends.', 1], ['Closer. Closer. Still closer.', 0], ['Then the phone went dead.', 1]],
+          cards: [['The clock ticks. His hands sweat.', 0], ['The door creaks open. A cold hand...', 1], ['Closer. Closer. Still closer.', 0], ['Then the phone went dead.', 1]],
           say: 'Sort each line.', how: ['Does it build slowly?', 'Or does it stop at the worst moment?'] } }],
     play: [
       { type: 'timeline', start: 'Green light seen', end: 'End of Chapter 6', cards: ['The problem', 'Rising tension', 'The turn', 'The cliffhanger'],
@@ -561,9 +561,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Match each line to its job.', how: ['Worry grows, then it gets better.', 'The worst moment comes last.'],
         why: { q: 'Why is "Gut Shabbos" left out?', o: ['It is not from Chapter 6', 'It is the cliffhanger', 'It is the turn'], a: 'It is not from Chapter 6' } },
       { type: 'write', q: 'Write a cliffhanger for your own story.', what: 'cliffhanger', sentence: true,
-        p: ['Shmuli\'s kite drifts toward the river. He runs after it.'],
-        keys: [{ w: ['then', 'suddenly', 'just as', 'but', 'gone', 'snap', 'snapped', 'dark', 'tore', 'flew', 'fell'], tip: 'Stop right at the worst moment.' }],
-        min: 6, max: 30, model: 'Just as Shmuli grabbed the string, it snapped, and the kite was gone.',
+        p: ['Yanky\'s hat blows toward the lake. He runs after it.'],
+        keys: [{ w: ['then', 'suddenly', 'just as', 'but', 'gone', 'gust', 'lifted', 'water', 'blew', 'flew', 'fell', 'splash'], tip: 'Stop right at the worst moment.' }],
+        min: 6, max: 30, model: 'Just as Yanky reached the hat, a gust lifted it over the water.',
         say: 'Write one sentence that stops at the worst moment.', how: ['Start with something going wrong.', 'Stop before we learn what happens.'] }],
     done: 'Problem, *rising tension*, the turn, then the *cliffhanger*.' });
 
