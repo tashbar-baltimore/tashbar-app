@@ -1035,12 +1035,12 @@
       s.seen[k] = 1; s.note = line; speakIt(S(line).replace(/\*/g, ''));
       if (Object.keys(d.parts).every(function (p) { return s.seen[p]; })) return 'ok'; return; }
     var n = s.found.length, want = O[n];
-    if (s.found.indexOf(k) >= 0) { s.note = 'You found the *' + nm(k) + '*. Now go one ' + M.unit + ' in.'; return; }
+    if (s.found.indexOf(k) >= 0) { s.note = 'You found the *' + nm(k) + '*. ' + (s.cut ? 'Now go one ' + M.unit + ' in.' : 'Now tap *Cut it open*.'); return; }
     if (k !== want) { s.bad = k; s.msg = s.keep = n === 0 ? 'Look: the ' + nm(k) + ' is under the ' + nm(O[0]) + '. Start at the outside.' : 'Look: the ' + nm(want) + ' comes before the ' + nm(k) + '. Go one ' + M.unit + ' in.'; return 'bump'; }
     s.found.push(k); s.sel = k; var ln = d.parts && d.parts[k];
     if (ln) speakIt(S(ln).replace(/\*/g, ''));
     if (s.found.length === O.length) { s.note = (ln ? ln + ' ' : '') + s3InSum(M); return 'ok'; }
-    s.note = ln || (n + 1) + '. The *' + nm(k) + '*. Now go one ' + M.unit + ' in.'; };
+    s.note = (ln ? ln + ' ' : (n + 1) + '. The *' + nm(k) + '*. ') + (s.cut ? 'Now go one ' + M.unit + ' in.' : 'Now tap *Cut it open*.'); };
   /* see inside, after each draw: a turn eases from the last view to the new one; after Cut it open the piece comes away (reduce-motion: at once) */
   S3.insideMount = function (st, d, s) { var sv = st.querySelector('[data-s3i]'); if (!sv) return; var c = s.inC || {}, raf = W.requestAnimationFrame || function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
     var paint = function (rx, ry) { s.inShown = { rx: rx, ry: ry }; sv.innerHTML = s3InDraw(d, s, c, rx, ry); };
@@ -1055,6 +1055,7 @@
     if (quick) fr(0); else raf(fr); };
   function s3ErrIn(d) { var m = d.model, M = S3_IN[m];
     if (d.task !== 'explore' && d.task !== 'layers') return 'the ' + m + ' task must be explore or layers';
+    if (m === 'seed' && d.task === 'layers') return 'the seed is explore only: its baby plant lies beside the food store, not inside it';
     if (d.task === 'explore' && (!d.parts || typeof d.parts !== 'object' || isArr(d.parts))) return 'explore needs parts: {part: "a short learn line"}';
     if (d.parts != null && (typeof d.parts !== 'object' || isArr(d.parts))) return 'parts is {part: "a short learn line"}';
     var ks = Object.keys(d.parts || {}); if (d.task === 'explore' && !ks.length) return 'explore needs at least 1 part';

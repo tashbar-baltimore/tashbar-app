@@ -37,7 +37,7 @@ module.exports = async function (pg) {
     if (!(sd.r.coat[1] - sd.r.coat[0] < 0.1)) out.bad.push('the seed coat must be a thin skin');
     /* 2. bad data refused (and named), good data kept */
     const bad = [[{ model: 'earth', task: 'faces' }, /explore or layers/], [{ model: 'seed', task: 'unfold' }, /explore or layers/], [{ model: 'earth', task: 'explore' }, /parts/],
-      [{ model: 'earth', task: 'explore', parts: { core: 'The core.' } }, /no part "core"/], [{ model: 'seed', task: 'layers', parts: { crust: 'The crust.' } }, /no part "crust"/],
+      [{ model: 'earth', task: 'explore', parts: { core: 'The core.' } }, /no part "core"/], [{ model: 'seed', task: 'explore', parts: { crust: 'The crust.' } }, /no part "crust"/],
       [{ model: 'earth', task: 'explore', parts: { crust: 'one two three four five six seven eight nine ten eleven twelve thirteen.' } }, /12 words/],
       [{ model: 'earth', task: 'explore', parts: { mantle: 'One two three four five six seven eight nine ten eleven. Yes.' } }, /10 words/],
       [{ model: 'seed', task: 'explore', parts: { food: 'Take a bite of it.' } }, /bite/], [{ model: 'earth', task: 'layers', parts: [] }, /parts/],
@@ -46,8 +46,8 @@ module.exports = async function (pg) {
     const EX = { type: 'scene3d', model: 'earth', task: 'explore', parts: { crust: 'The *crust* is the thin, rocky outside.', mantle: 'The *mantle* is thick, hot rock.', outer: 'The *outer core* is liquid metal.', inner: 'The *inner core* is solid metal.' } };
     const EL = { type: 'scene3d', model: 'earth', task: 'layers', parts: { crust: 'The *crust* is the thinnest layer.' } };
     const SX = { type: 'scene3d', model: 'seed', task: 'explore', parts: { coat: 'The *seed coat* keeps the seed safe.', food: 'The *food store* feeds the baby plant.', plant: 'The *baby plant* has a tiny root.' } };
-    const SL = { type: 'scene3d', model: 'seed', task: 'layers' };
-    [EX, EL, SX, SL].forEach(d => { const e = OBK.err(d, 'E45'); if (e) out.bad.push('good data was refused: ' + e); });
+    if (!/explore only/.test(OBK.err({ type: 'scene3d', model: 'seed', task: 'layers' }, 'E45') || '')) out.bad.push('the seed must refuse layers (its baby plant is beside the food store, not inside it)');
+    [EX, EL, SX].forEach(d => { const e = OBK.err(d, 'E45'); if (e) out.bad.push('good data was refused: ' + e); });
     const app = document.getElementById('app'), FIX = 'MATH.PV.L03.02', keep = ONE_BITE[FIX], prev = window.OB_LIVE; window.OB_LIVE = 'test';
     const base = { band: 'E45', pic: '🌍', today: 'Kit test lesson', why: 'Testing see inside.', watch: { q: 'Watch', steps: ['One.', 'Two.'] }, oops: { wrong: '1', right: '2', why: 'x' }, ways: ['a', 'b'] };
     const cloze = { type: 'cloze', t: 'The crust is the ___ layer.', o: ['thinnest', 'hottest'], a: 'thinnest' }, order = { type: 'order', steps: ['Crust.', 'Mantle.', 'Core.'] };
@@ -108,15 +108,15 @@ module.exports = async function (pg) {
         answer(it.t === 'num' ? String(it.a) : it.t === 'write' ? p.text : it.correct); await sleep(2); next(); await sleep(2); }
       if (!(A.st.skills[FIX] && A.st.skills[FIX].m)) return 'the lesson did not reach "mastered" (stage ' + (A.play && A.play.ob && A.play.ob.stage) + ')';
       return ''; };
-    const L = [{ do: [EX, cloze], your: [EL, order, cloze] }, { do: [SX, cloze], your: [SL, order, cloze] }];
+    const L = [{ do: [EX, cloze], your: [EL, order, cloze] }, { do: [SX, cloze], your: [order, SX, cloze] }];
     for (let i = 0; i < L.length; i++) { const e = await play({ do: L[i].do.map(x => Object.assign({}, x)), your: L[i].your.map(x => Object.assign({}, x)) }); if (e) { out.bad.push('lesson ' + (i + 1) + ': ' + e); break; } }
     if (keep) ONE_BITE[FIX] = keep; else delete ONE_BITE[FIX]; window.OB_LIVE = prev; A.overlay = null; A.play = null; A.view = 'hub'; render();
     return out;
     } finally { if (ss) ss.speak = realSpeak; }
   }, require('./onebite.js').obkStep.toString()).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], seen: {}, did: {} }));
   r.bad.forEach(b => fails.push('scene3d see inside: ' + b));
-  if (!r.bad.length) { const missing = ['earth:explore', 'earth:layers', 'seed:explore', 'seed:layers'].filter(k => !r.seen[k])
-      .concat(['zoom', 'fingers', 'miss-earth', 'miss-seed', 'line-earth', 'line-seed', 'done-earth', 'done-seed'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
+  if (!r.bad.length) { const missing = ['earth:explore', 'earth:layers', 'seed:explore'].filter(k => !r.seen[k])
+      .concat(['zoom', 'fingers', 'miss-earth', 'line-earth', 'line-seed', 'done-earth'].filter(k => !r.did[k]).map(k => 'the ' + k + ' check'));
     if (missing.length) fails.push('scene3d see inside: never played: ' + missing.join(', ')); }
   if (!fails.length) oks.push('scene3d see inside (earth, seed): layers in order with real thickness (crust thinnest, mantle about 45%, outer core 35%, inner core 19%); cut open, explore and layers play by tap to "mastered"; a too-deep tap teaches; every layer is a 44 px target under his finger; zoom; bad data refused by name');
   return { fails, oks };

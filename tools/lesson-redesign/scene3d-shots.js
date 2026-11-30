@@ -1,7 +1,7 @@
 /* Pictures of scene3d "see inside" (src/CoreKitActs.html, KIT-WISHLIST line 4b: model earth and seed) as a made-up TEST- boy, in the real lesson player.
    node tools/lesson-redesign/scene3d-shots.js OUTDIR   [W=1366 H=768]
    Plays SCI.LAND.L07.01 to its scene3d earth "layers" Try it: closed, cut open, two layers found, a miss, done. Then the same screen as an
-   "explore" (a layer lit, its line under the model) and the seed (cut open, explore, layers done). Taps go where a finger would (the kit's spot()).
+   "explore" (a layer lit, its line under the model) and the seed (cut open, explore; the seed is explore only). Taps go where a finger would (the kit's spot()).
    Saves small JPGs (quality 70) and an info file; speech is off while it plays. */
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
@@ -54,10 +54,6 @@ fs.mkdirSync(OUT, { recursive: true });
   await shot('8-seed-closed');
   info.push(['cut', await button('open')]); await pg.waitForTimeout(1800);
   info.push(['plant', await finger('plant')], ['', await st()]); await shot('9-seed-explore');
-  info.push(['seed layers', await ev(async () => { const kit = A.play.ob.kit; kit.acts[kit.i] = { type: 'scene3d', model: 'seed', task: 'layers' }; kit.s = OBK.init(kit.acts[kit.i]); render(); return 'ok'; })]);
-  info.push(['coat', await finger('coat')], ['cut', await button('open')]); await pg.waitForTimeout(1800);
-  info.push(['plant too soon', await finger('plant')], ['', await st()]); await shot('10-seed-miss', 400);
-  info.push(['food', await finger('food')], ['plant', await finger('plant')], ['', await st()]); await shot('11-seed-done');
   fs.writeFileSync(path.join(OUT, tag + '-info.json'), JSON.stringify({ info, errs }, null, 1));
   console.log(JSON.stringify(info)); console.log('page errors', errs.length, errs.slice(0, 3)); await br.close();
 })();

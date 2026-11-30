@@ -20,7 +20,7 @@
     "found": "crust",
     "seen": "",
     "over": false,
-    "note": "The *crust* is the thinnest layer. We live on it.",
+    "note": "The *crust* is the thinnest layer. We live on it. Now tap *Cut it open*.",
     "msg": "",
     "scrollX": false
    }
@@ -41,7 +41,7 @@
     "found": "crust,mantle",
     "seen": "",
     "over": false,
-    "note": "The *mantle* is the thickest: hot rock, about 2,900 km.",
+    "note": "The *mantle* is the thickest: hot rock, about 2,900 km. Now go one layer in.",
     "msg": "",
     "scrollX": false
    }
@@ -134,56 +134,6 @@
     "seen": "plant",
     "over": false,
     "note": "The *baby plant* has a tiny root and tiny leaves.",
-    "msg": "",
-    "scrollX": false
-   }
-  ],
-  [
-   "seed layers",
-   "ok"
-  ],
-  [
-   "coat",
-   "coat"
-  ],
-  [
-   "cut",
-   "open"
-  ],
-  [
-   "plant too soon",
-   "plant"
-  ],
-  [
-   "",
-   {
-    "stage": "your",
-    "cut": 1,
-    "found": "coat",
-    "seen": "",
-    "over": false,
-    "note": "",
-    "msg": "Look: the food store comes before the baby plant. Go one part in.",
-    "scrollX": false
-   }
-  ],
-  [
-   "food",
-   "food"
-  ],
-  [
-   "plant",
-   "plant"
-  ],
-  [
-   "",
-   {
-    "stage": "your",
-    "cut": 1,
-    "found": "coat,food,plant",
-    "seen": "",
-    "over": true,
-    "note": "Seed coat, food store, baby plant: outside to inside!",
     "msg": "",
     "scrollX": false
    }
