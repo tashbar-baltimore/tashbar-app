@@ -251,6 +251,12 @@ module.exports = async function (pg, shots) {
           if (judge(li, 'Tuvia helping finish puzzle').ok) out.bad.push('write: a bare word list with an -ing word was offered the finish');
           const ls = { type: 'write', what: 'lesson', q: 'What is the lesson?', keys: [['keep', 'never', 'always']], min: 3, max: 10, model: 'Always keep trying hard.' };
           if (OBK.err(ls, 'B23') || !judge(ls, 'Keep trying, never quitting.').ok) out.bad.push('write: a fair lesson like "Always keep trying hard." must be a sentence'); } }
+      { /* missing-word trap (KIT-WISHLIST line 20): {adj:true} matches only words that touch, so "went to shul" is fine and "went shul" gets a soft note */
+        const mw = { type: 'write', what: 'sentence', q: 'Where did you go?', keys: [['shul']], min: 3, max: 12, model: 'I went to shul with Abba.', traps: [{ adj: true, w: ['went shul'] }] };
+        if (OBK.err(mw, 'B23')) out.bad.push('write missing-word: good data was refused (' + OBK.err(mw, 'B23') + ')');
+        if (!judge(mw, 'I went to shul with Abba.').ok || !judge(mw, 'We all went into shul together.').ok) out.bad.push('write missing-word: a sentence with the small word was refused');
+        { const s = OBK.init(mw); s.text = 'I went shul with Abba.'; const r = W.judge(mw, s) || {}; if (s.selfOk || !r.soft || !/small word/.test(r.msg || '') || s.misses) out.bad.push('write missing-word: "went shul" must get a soft "is a small word missing?" note, not a try (got ' + JSON.stringify(r) + ')'); }
+        if (!OBK.err(Object.assign({}, mw, { traps: [{ adj: true, w: ['shul'] }] }), 'B23')) out.bad.push('write missing-word: a one-word missing-word trap was not refused'); }
       ['kite stuck tree brother got it down the a', 'kite stuck they got it down a a'].forEach(t => { if (judge(kite, t).ok) out.bad.push('write: a word list padded with small words was offered the finish: "' + t + '"'); });
       ["Shimon's kite got stuck in a tree, and his brother helped him get it. It flew again."].forEach(t => { const r = judge(kite, t); if (!r.ok) out.bad.push('write: a word repeated across a full stop ("it. It") is not an extra word, but this fair answer was refused: "' + t + '" (' + r.msg + ')'); });
       { const c = OBK.init(kite); c.text = 'Shimon got his kite back from his brother.'; W.judge(kite, c); W.judge(kite, c); c.text = kite.model; const r1 = W.judge(kite, c), r2 = W.judge(kite, c);
