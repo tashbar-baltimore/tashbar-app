@@ -34,22 +34,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Read the box name. Find the note that answers it.', 'Feelings go in How he feels.'] } }
     ],
     play: [
-      { type: 'order', q: 'Binyamin plans a story about the sukkah. Put his notes in W-W-W order.',
-        steps: ['Binyamin and Abba, the sukkah, Erev Sukkos', 'They want it ready by Yom Tov', 'The wind knocks a wall down', 'They tie it up with strong rope'], extra: [],
-        say: 'Put Binyamin\'s notes in W-W-W order.',
-        how: ['Who, when and where come first.', 'How it ends comes last.'],
-        why: { q: 'Why does "Who, when, where" come first?', o: ['The reader must meet him first', 'It is the longest note', 'It sounds best'], a: 'The reader must meet him first' } },
-      { type: 'write', q: 'Write and say more. Use Shmuel\'s notes: add a detail and how he felt.', what: 'sentence', start: 'Shmuel lost his siddur',
-        p: ['Shmuel\'s notes: the school bus, Monday; it slid under a seat; worried, then glad.'],
-        keys: [{ w: ['bus', 'Monday', 'seat', 'under', 'slid', 'slide', 'school', 'ride', 'morning', 'way'], neg: false, tip: 'Add a detail from the notes: the bus, Monday ...' }, { w: ['worried', 'scared', 'sad', 'upset', 'nervous', 'afraid', 'felt', 'feel', 'feeling', 'frightened', 'unhappy', 'happy', 'glad', 'proud', 'relieved', 'cried', 'cry', 'tears', 'heart', 'panic', 'panicked', 'shocked', 'surprised', 'calm', 'excited', 'thankful', 'grateful', 'terrible', 'awful', 'lonely', 'shaking', 'gasped', 'sank', 'miserable', 'hurt', 'stomach', 'worry', 'anxious', 'devastated', 'heartbroken', 'uneasy', 'stressed', 'troubled', 'crushed', 'embarrassed', 'desperate', 'upset', 'tense', 'frantic'], neg: false, tip: 'Add how he felt: worried, scared, glad ...' }],
-        caps: true, min: 5, max: 24, model: 'Shmuel lost his siddur on the bus on Monday, and he felt worried.',
-        say: 'Finish Shmuel\'s first line with a detail and a feeling.',
-        how: ['Look at the notes: where and when?', 'How did he feel?'] },
-      { type: 'evidence', q: 'Tzvi wrote a story about his kite. Which line tells what goes wrong?',
-        p: ['Tzvi flew his new kite in the park.', 'A gust blew it into a tall tree.', 'His brother brought a long pole.', 'Together they poked it free.'], a: 1,
-        say: 'Tap the line that tells what goes wrong.',
-        how: ['What happens: something goes wrong.', 'Which line makes the reader worry?'],
-        why: { q: 'Why is it what goes wrong?', o: ['Something goes wrong there', 'It is the first line', 'It names his brother'], a: 'Something goes wrong there' } }
+      { type: 'timeline', q: 'Binyamin\'s sukkah story notes got mixed up. Put each note on its part of the story.',
+        start: 'Erev Sukkos morning', end: 'Yom Tov begins', cards: ['Who, when, where', 'What he wants', 'What happens', 'How it ends'],
+        events: [['Binyamin and Abba, in the yard', 0], ['A sukkah ready before Yom Tov', 1], ['The wind knocks a wall down', 2], ['The schach falls on the grass', 2], ['A neighbor brings strong rope', 3], ['Binyamin feels proud of the wall', 3]],
+        say: 'Put each of Binyamin\'s notes on its part of the story.',
+        how: ['Who, when and where come first. How it ends comes last.', 'Like this: "the rope holds" tells how it ends.'],
+        why: { q: 'Why does "The wind knocks a wall down" go in What happens?', o: ['It is the trouble in the middle', 'It is who is there', 'It is how it ends'], a: 'It is the trouble in the middle' } },
+      { type: 'write', q: 'Now your own story. Think of a time you lost something. Write your first line.', what: 'sentence',
+        p: ['Tell what you lost or where, and how you felt.', 'Like Shmuel: "I lost my siddur on the bus, and I felt worried."'],
+        keys: [{ w: ['lost', 'lose', 'losing', 'missing', 'left', 'dropped', 'forgot', 'find', 'found', 'looked', 'search', 'searched', 'gone', 'misplaced', 'disappeared', 'vanished', 'fell'], neg: false, tip: 'Tell what you lost, or where.' }, { w: ['worried', 'scared', 'sad', 'upset', 'nervous', 'afraid', 'felt', 'feel', 'feeling', 'frightened', 'unhappy', 'happy', 'glad', 'proud', 'relieved', 'cried', 'cry', 'tears', 'heart', 'panic', 'panicked', 'shocked', 'surprised', 'calm', 'excited', 'thankful', 'grateful', 'terrible', 'awful', 'lonely', 'shaking', 'gasped', 'miserable', 'hurt', 'stomach', 'worry', 'anxious', 'devastated', 'heartbroken', 'upset', 'mad', 'angry', 'embarrassed', 'confused', 'frantic', 'thrilled', 'joyful', 'disappointed'], neg: false, tip: 'Say more: how did you feel?' }],
+        caps: true, min: 6, max: 24, model: 'I lost my tefillin bag at shul, and I felt scared.',
+        say: 'Write the first line of your own lost-something story.',
+        how: ['Who, where: I lost my ... at ...', 'Add a feeling: and I felt ...'] },
+      { type: 'edit', mode: 'weak', q: 'Tzvi wrote about his kite. Two feeling words say too little. Make them say more.',
+        t: 'Tzvi flew his new kite. A gust blew it into a tree. Tzvi felt bad. His brother poked it free. Tzvi felt good.',
+        fix: [{ at: 'bad.', to: 'worried.', ok: ['upset.'], o: ['nice.', 'fine.'], hint: 'Think: how do you feel when your kite is stuck?' },
+          { at: 'good.', to: 'relieved.', ok: ['thankful.'], o: ['bad.', 'okay.'], hint: 'Think: how do you feel when the worry is over?' }],
+        say: 'Tap each weak feeling word. Swap in one that says more.',
+        how: ['Bad and good tell little. Which feeling exactly?', 'Like this: "I felt bad" becomes "I felt embarrassed".'],
+        why: { q: 'Why is "worried" better than "bad"?', o: ['It tells exactly how Tzvi felt', 'It is longer', 'It rhymes with kite'], a: 'It tells exactly how Tzvi felt' } }
     ],
     done: 'Lost something? Your story starts with W-W-W notes.'
   });
@@ -150,28 +153,24 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'The bell is at the door! Facts about one part make a *group*.' },
     learn: [
       { t: 'A *group* holds facts about one part. One group makes one paragraph.',
-        m: { type: 'tiles', w: ['one part', 'one group', 'one paragraph'], hi: [1] },
-        act: { type: 'sort', q: 'Akiva\'s facts about a letter\'s trip', bins: ['At the Post Office', 'On the Truck', 'At the Door'],
-          cards: [['Machines read each address.', 0], ['Workers sort letters by street.', 0], ['The truck drives the same route.', 1], ['It stops on every block.', 1], ['The carrier fills each mailbox.', 2], ['He rings the bell for a big box.', 2]],
-          say: 'Sort each fact into its group.',
-          how: ['Ask: where does this happen?', 'Same place, same group.'] } },
-      { who: { q: 'Akiva needs a name for the truck group. Who named it well?',
+        m: { type: 'tiles', w: ['one part', 'one group', 'one paragraph'], hi: [1] } },
+      { who: { q: 'Akiva needs a name for his truck facts. Who named the group well?',
         o: [['Hillel', 'Mail'], ['Eli', 'On the Truck']], a: 1,
-        why: 'Eli\'s name fits one part. *Mail* is too big: it names the whole report.' } }
+        why: 'Eli\'s name fits one part. *Mail* names the whole report: too big.' } }
     ],
     play: [
-      { type: 'organizer', shape: 'chain', join: 'then', slots: ['Paragraph 1', 'Paragraph 2', 'Paragraph 3'], q: 'Akiva\'s three paragraphs follow the letter.',
-        cards: ['At the Post Office', 'On the Truck', 'At the Door'], extra: ['Mail'],
-        tell: { 'Mail': 'Mail is too big. It names the whole report.' },
-        say: 'Put the group names in the order the letter travels.',
-        how: ['Where is the letter first?', 'Where does it end up?'],
-        why: { q: 'Why does At the Door come last?', o: ['The letter gets there last', 'It is the shortest name', 'It sounds best'], a: 'The letter gets there last' } },
-      { type: 'write', q: 'Akiva found one more group. Write a short name for it.', what: 'group name', sentence: false,
+      { type: 'timeline', q: 'Akiva\'s facts about a letter\'s trip are in a jumble. Put each fact on its group, in trip order.',
+        start: 'Moishy mails a letter', end: 'Zeidy opens it', cards: ['At the Post Office', 'On the Truck', 'At the Door'],
+        events: [['Machines read each address.', 0], ['Workers sort letters by street.', 0], ['The carrier loads the truck.', 1], ['The truck drives the same route.', 1], ['The carrier fills each mailbox.', 2], ['He rings the bell for a big box.', 2]],
+        say: 'Put each fact on its group, from mailing to reading.',
+        how: ['Ask: where does this fact happen?', 'Like this: "loads the truck" happens on the truck.'],
+        why: { q: 'Why does "rings the bell" go At the Door?', o: ['It happens at Zeidy\'s house', 'It is the shortest fact', 'It is about machines'], a: 'It happens at Zeidy\'s house' } },
+      { type: 'write', q: 'Akiva found one more group. Read the facts. Write a short name for the group.', what: 'group name', sentence: false,
         p: ['Moishy writes to his Zeidy.', 'He folds the letter into an envelope.', 'He adds the address and a stamp.'],
         keys: [{ w: ['writing', 'write', 'writes', 'ready', 'address', 'addressing', 'stamp', 'stamps', 'envelope', 'envelopes', 'folding', 'fold', 'before', 'start', 'starting', 'first', 'home', 'sending', 'send', 'mailing', 'preparing', 'prepare', 'getting', 'packing', 'desk', 'zeidy', 'moishy', 'beginning', 'step'], neg: false, tip: 'Name this part only: what happens before the post office?' }],
         caps: false, min: 1, max: 5, model: 'Getting It Ready',
         say: 'Name Moishy\'s group in a few words.',
-        how: ['What are all three facts about?', 'Not too big: not the whole trip.'] },
+        how: ['What are all three facts about?', 'Not too big: not the whole trip. Like this: "Baking the Challah", not "Challah".'] },
       { type: 'storymap', q: 'Build Akiva\'s On the Truck paragraph. One fact is from another group.',
         slots: ['Sentence 1', 'Sentence 2', 'Sentence 3'], cards: ['The carrier loads the truck.', 'The truck drives the same route.', 'It stops on every block.'], extra: ['Machines read each address.'],
         say: 'Build the paragraph with only truck facts.',
@@ -197,32 +196,30 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Match each paragraph to its heading.',
           how: ['Read the paragraph. What is it all about?', 'The heading says that in a few words.'] } },
       { t: 'A *caption* goes under a picture. It tells what the picture shows.',
-        m: { type: 'organizer', shape: 'page', img: '🚚', cards: ['On the Road', 'The mail truck waits at the curb.'] },
-        act: { type: 'cloze', q: 'The picture: a carrier puts letters in a red mailbox.',
-          t: 'Caption: ___',
-          o: ['The carrier fills a mailbox.', 'The truck drives the route.', 'Mail is fun.'], a: 'The carrier fills a mailbox.',
-          say: 'Pick the caption that tells what the picture shows.',
-          how: ['Look at what is in the picture.', 'A true fact is not enough: it must match.'] } }
+        m: { type: 'organizer', shape: 'page', img: '🚚', cards: ['On the Road', 'The mail truck waits at the curb.'] } }
     ],
     play: [
-      { type: 'write', q: 'Akiva wrote one more paragraph. Write its heading.', what: 'heading', sentence: false,
+      { type: 'write', q: 'Akiva wrote one more paragraph. Read it, then write its heading.', what: 'heading', sentence: false,
         p: ['A clerk weighs each big box.', 'He prints a label with the price.', 'Then the box goes in a cart.'],
         keys: [{ w: ['box', 'boxes', 'package', 'packages', 'parcel', 'parcels', 'weigh', 'weighing', 'weight', 'weighed', 'scale', 'clerk', 'clerks', 'counter', 'label', 'labels', 'labeling', 'shipping', 'ship', 'big', 'heavy', 'price', 'prices', 'paying', 'cost'], neg: false, tip: 'Name what the paragraph is about: the big boxes.' }],
         traps: [{ w: ['wow', 'look', 'fun', 'cool'], tip: 'A heading names the part. It is not a cheer.' }],
         caps: false, min: 1, max: 5, model: 'Weighing the Boxes',
         say: 'Write a short heading for this paragraph.',
-        how: ['What is every line about?', 'Say it in five words or fewer.'] },
+        how: ['What is every line about?', 'Say it in five words or fewer. Like this: "Feeding the Ducks".'] },
       { type: 'organizer', shape: 'page', img: '📬', q: 'Build the At Each Home part of the page.',
         cards: ['At Each Home', 'Letters wait in a home\'s mailbox.', 'Mail comes six days a week.'], extra: ['Wow!', 'On the Road'],
         tell: { 'Wow!': 'Wow tells nothing about the picture.', 'On the Road': 'That heading names a different part.' },
         say: 'Put the heading, caption and fact in their boxes.',
         how: ['The heading names the whole part.', 'The caption tells what is in the picture.'],
         why: { q: 'Why does the heading go on top?', o: ['A reader sees what the part is about first', 'It is the longest card', 'It tells about the picture'], a: 'A reader sees what the part is about first' } },
-      { type: 'evidence', q: 'Yaakov\'s page about the shul Chanukah party. One heading does not match.',
-        p: ['Lighting: The rav lights the big menorah.', 'Food: Men fry latkes in a big pan.', 'Music: The boys spin dreidels for nuts.', 'Prizes: Every boy gets a new sefer.'], a: 2,
-        say: 'Tap the part whose heading does not match.',
-        how: ['Read each heading, then its line.', 'Does the line tell about the heading?'],
-        why: { q: 'Why does it not match?', o: ['The line is about dreidels, not music', 'The heading is too short', 'It has a number'], a: 'The line is about dreidels, not music' } }
+      { type: 'edit', q: 'Yaakov\'s Chanukah party page has three mistakes. Fix each heading and caption.',
+        t: 'Lighting: The rav lights the big menorah. Music: The boys spin dreidels for nuts. Prizes: Men fry latkes. Caption: Wow!',
+        fix: [{ at: 'Music:', to: 'Dreidels:', o: ['Songs:', 'Lighting:'], why: 'The paragraph is about dreidels, so the heading must say so.' },
+          { at: 'Prizes:', to: 'Latkes:', o: ['Music:', 'Lighting:'], why: 'The paragraph is about latkes, not prizes.' },
+          { at: 'Wow!', to: 'Boys spin dreidels.', o: ['Look!', 'Fun!'], why: 'A caption tells what the picture shows.' }],
+        say: 'Tap each heading or caption that is wrong. Pick the fix.',
+        how: ['Read each heading, then its line. Do they match?', 'A caption tells what is in the picture. Like this: "Abba lights the menorah."'],
+        why: { q: 'Why is "Wow!" a mistake?', o: ['It does not tell what the picture shows', 'It is too short to read', 'It is a heading'], a: 'It does not tell what the picture shows' } }
     ],
     done: 'Every part gets a heading. Every picture gets a caption.'
   });
@@ -239,15 +236,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: '*Revising* makes the meaning better. Writers use *ARMS*.' },
     learn: [
       { t: '*ARMS*: Add, Remove, Move, Substitute. Each fixes the meaning.',
-        act: { type: 'match', q: 'Problems in Reuven\'s draft',
-          pairs: [['No one knows how long training takes.', 'Add'], ['"My cousin has a cat."', 'Remove'], ['The ending is at the top.', 'Move'], ['"The puppy learns stuff."', 'Substitute']],
-          say: 'Match each problem to the ARMS move that fixes it.',
-          how: ['Missing? Add. Off the topic? Remove.', 'Wrong place? Move. Weak word? Substitute.'] } },
+        m: { type: 'tiles', w: ['A: Add what is missing', 'R: Remove what wanders', 'M: Move what is out of place', 'S: Substitute a weak word'], hi: [0] } },
       { who: { q: 'Reuven wrote: "The puppy learns stuff." Who revised it?',
         o: [['Shimon', 'The puppy learns to stop at every curb.'], ['Yaakov', 'The puppy learns stuff!']], a: 0,
-        why: 'Shimon *substituted* clear words for "stuff". Yaakov only changed the mark.' } },
-      { t: '*Revise* first, for meaning. *Edit* spelling and marks later.',
-        m: { type: 'tiles', w: ['1. Revise: ARMS', '2. Edit: spelling, marks'], hi: [0] } }
+        why: 'Shimon *substituted* clear words. Yaakov only edited the mark.' } }
     ],
     play: [
       { type: 'edit', mode: 'weak', q: 'Reuven\'s report has unclear words. Substitute clear ones.',
@@ -321,6 +313,36 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     ],
     done: 'Your next piece: revise with ARMS, then edit with COPS.'
   });
+
+  /* How to do it boxes for every check question (version 4.4: walk HIS question, with a worked example). */
+  HOW("WRIT.ESSAY.L05.01", {
+    "Avrumi has finished his notes. Now he writes: “Avrumi carried the rolled-up map into shul.” Then he adds two more details. Which POW step is he doing?": "P picks the idea. O makes the notes. W writes sentences and adds details.\nHis notes are done, and he is writing sentences now.\nLike this: Shmuel turns \"bus, Monday\" into \"Shmuel lost his siddur on the bus on Monday.\" That is W.",
+    "Binyamin’s plan note says: “scared at first, then proud.” Which W-W-W question does it answer?": "Read the note: scared, proud. What kind of words are they?\nThey are feelings, so the note answers How does he feel?\nLike this: \"worried, then glad\" answered How he feels for Shmuel.",
+    "Dovid plans a story. Put his notes in W-W-W order. Tap the tiles in order.": "First: who, when, where. Next: what he wants. Then: what happens. Last: how it ends.\nFind the note that names the people and place. Tap it first.\nLike this: \"Binyamin and Abba, the yard\" came before \"the wind knocks a wall down\"." });
+  HOW("WRIT.ESSAY.L05.02", {
+    "Binyamin plans a piece: our class should start a chess club. His first note says: “I think every class needs a chess club.” Which TREE part is it?": "T is the topic sentence: it says what he thinks.\n\"I think ... needs\" tells his opinion.\nLike this: \"Our class needs a bike rack.\" was Yehuda's topic sentence.",
+    "Avrumi plans a piece: Glen Avenue needs a crosswalk by the shul. His reason: the street is too busy to cross safely. His next note: “cars pass the shul every minute.” Which TREE part is the next note?": "R is a reason: why. E explains a reason with a fact.\n\"Cars pass every minute\" is a fact that proves the street is busy.\nLike this: \"Two bikes were stepped on this week\" explained \"Bikes get broken\".",
+    "Yehuda plans a piece about a class library shelf. Put his notes in TREE order. Tap the tiles in order.": "T: what he thinks. R: a reason. E: a fact for it. E: the ending says it again.\nFind the opinion note first. The note that starts So or For all these reasons goes last.\nLike this: \"The shul needs a fountain\", \"The line is long\", \"Twelve boys waited\", \"So add a fountain\"." });
+  HOW("WRIT.ESSAY.L05.03", {
+    "Binyamin plans a Gazette piece: how his family makes plov for Shabbos. His first note says: “My family makes plov for Shabbos in three steps.” Which TIDE part is it?": "T is the topic sentence: it tells what the whole piece is about.\nThis note names the whole piece: plov, in three steps.\nLike this: \"Every week, the eruv is checked.\" was Natan's topic sentence.",
+    "Dovid plans a piece: how the class weather station works. One important idea is “the rain gauge.” His next note: “it filled to 2 inches last week.” Which TIDE part is the next note?": "I is an important idea: a big part. D is a detail: a fact that tells more about it.\n\"Filled to 2 inches\" tells more about the rain gauge.\nLike this: \"A torn wire is tied the same day\" was a detail of \"breaks get fixed\".",
+    "Yehuda plans a piece about how his shul gets ready for Pesach. Put his notes in TIDE order. Tap the tiles in order.": "T: what it is about. I: a big part. D: a fact about that part. E: the ending.\nPut the whole-piece note first and the wrap-up note last.\nLike this: topic, \"The weekly check\", \"A checker drives the line\", \"So everyone can carry\"." });
+  HOW("WRIT.ESSAY.L05.04", {
+    "Binyamin writes how his family makes plov for Shabbos. His groups are The Rice, The Meat and Cooking. He names one more group “Plov.” What is wrong with that name?": "A group names ONE part of the piece.\nPlov is the whole piece, so the name is too big.\nLike this: \"Mail\" was too big for Akiva; \"On the Truck\" fit one part.",
+    "Dovid writes about the class weather station. One paragraph says: “The rain gauge filled to 2 inches. The wind vane points north. It rained on Tuesday too.” What is wrong?": "Ask of each line: which part is it about?\nRain gauge, wind vane, rain: two parts in one paragraph.\nLike this: \"Machines read each address\" did not belong in On the Truck.",
+    "Avrumi writes how his Abba, a sofer, makes a mezuzah. Put his group names in the order the work happens. Tap the tiles in order.": "Ask: what must happen first? What comes last?\nThe klaf must be ready before the writing; checking comes after.\nLike this: the letter went to the post office, then the truck, then the door." });
+  HOW("WRIT.ESSAY.L05.05", {
+    "Dovid writes about the class weather station. His paragraph tells how the rain gauge fills up and how to read the inches. He gives it the heading “The Wind Vane.” What is wrong with the heading?": "Read the paragraph: what is it about? The rain gauge.\nRead the heading: The Wind Vane. Same thing? No.\nLike this: \"Music\" did not match a paragraph about dreidels.",
+    "Avrumi draws his Abba, a sofer, writing a mezuzah with a feather quill. Under it he writes: “My Abba writes a mezuzah with a feather quill.” What kind of caption is it?": "A good caption tells what the picture shows.\nThe picture shows Abba writing with a quill. The caption says just that.\nLike this: \"Letters wait in a home's mailbox\" told what the mailbox picture showed.",
+    "Yehuda builds one part of his piece about Pesach cleaning in shul. Tap the parts in order, top to bottom.": "The heading goes on top: it names the part.\nThe picture comes next, and the caption goes right under it.\nLike this: \"At Each Home\", then the mailbox picture, then its caption." });
+  HOW("WRIT.ESSAY.L05.06", {
+    "Dovid’s paragraph is about how a lighthouse helps ships at night. One sentence says: “My Zeidy likes fishing.” Which ARMS move fixes it?": "Ask: is this sentence about the topic, a lighthouse helping ships?\nNo, it wanders off. A sentence that wanders gets R: Remove.\nLike this: \"My cousin's cat wears a bell\" was removed from the harness paragraph.",
+    "Binyamin writes: “The moon goes around the earth in some time.” “Some time” is weak. Which ARMS move swaps in “about 27 days”?": "Swapping a weak word for a clear one is S: Substitute.\nNothing is added or taken away; one part is traded.\nLike this: \"thing\" became \"curb\" in Reuven's report.",
+    "Tzvi Hirsch revises his paragraph about trains. Move his sentences into the order that makes sense. Tap the tiles in order.": "Start with the sentence that tells what the paragraph is about.\nThen follow the time words: First, Next. The wrap-up goes last.\nLike this: the family raised the puppy before it went to dog school." });
+  HOW("WRIT.ESSAY.L05.07", {
+    "Dovid’s report says: “A lighthouse helps ships at night” with no mark at the end. Which COPS letter fixes it?": "Look at the end of the sentence: is there a period, ? or !?\nNo mark at the end is a P problem: Punctuation.\nLike this: \"It rests at nite\" needed a period after night.",
+    "Binyamin wrote: “the moon goes around the earth.” Which COPS letter fixes it?": "Look at the first letter: the. Is it a capital?\nA sentence starts with a capital, so this is C: Capitals.\nLike this: \"a guide dog works hard\" needed A.",
+    "Tzvi Hirsch wrote: “Trains on run tracks steel.” Read it aloud and fix the Order of words. Tap the tiles in order.": "Read it aloud. Who or what? Trains. What do they do? run.\nThen where: on steel tracks.\nLike this: \"The dog the street crosses\" became \"The dog crosses the street.\"" });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
