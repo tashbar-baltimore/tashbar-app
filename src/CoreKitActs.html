@@ -2781,7 +2781,7 @@ T.coins={ check:true,
       '<line x1="' + (fx - fw / 2 + 1).toFixed(1) + '" y1="' + (y + fs * 1.05).toFixed(1) + '" x2="' + (fx + fw / 2 - 1).toFixed(1) + '" y2="' + (y + fs * 1.05).toFixed(1) + '" stroke="' + col + '" stroke-width="2"/>' +
       '<text x="' + fx.toFixed(1) + '" y="' + (y + fs * 1.95).toFixed(1) + '" font-size="' + (fs * 0.92).toFixed(1) + '" font-weight="800" text-anchor="middle" fill="' + col + '">' + m[3] + '</text>'; }
   function nlFrH(t) { t = S(t); var m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t); return m ? (m[1] ? m[1] + ' ' : '') + '<span class="ckn-fr" aria-label="' + E(t) + '"><i>' + m[2] + '</i><i>' + m[3] + '</i></span>' : E(t); }
-  var NL_FH = 54;   /* the tallest flag (a stacked fraction) */
+  var NL_FH = 50;   /* the tallest flag (a stacked fraction) */
   function nlTall(d) { var p = d.pts || [], rows = Math.max(1, p.length), low = 4 + (rows - 1) * (NL_FH + 10); return { rows: rows, low: low, line: low + NL_FH + 22 }; }
   function nlSvg(d, s, c) { c = c || {}; var n = nlN(d), L = nlLabels(d), lay = nlTall(d), y = lay.line, g = '', frac = nlFrac(d), cutting = s.phase === 'cut';
     var st = nlStep(d), sv = st.n / st.d, u = Math.pow(10, Math.ceil(Math.log(sv) / Math.LN10 - 1e-9)), mid = !frac && Math.abs(u - sv) > 1e-9 && u < (nlP(d.to).n / nlP(d.to).d - nlP(d.from).n / nlP(d.from).d) - 1e-9;
@@ -2814,7 +2814,7 @@ T.coins={ check:true,
     init: function (d) { return { at: d.pts.map(function () { return null; }), sel: 0, phase: d.cut ? 'cut' : 'place', parts: 1, bad: {}, off: {} }; },
     say: function (d) { return (d.cut ? 'Cut the wholes. Then place ' + nlList(d) + '.' : 'Put ' + nlList(d) + ' on the number line.') + (d.then === 'compare' ? ' Then compare.' : d.then === 'round' ? ' Then round it.' : ''); },
     sayNow: function (d, s) { return s.phase === 'cut' ? 'Look at the bottom numbers. Cut each whole.' : s.phase === 'place' ? (d.cut ? 'Put ' + nlList(d) + ' on the number line.' : '') : s.phase === 'then' ? (d.then === 'compare' ? 'Tap the sign that makes it true.' : 'Tap the end it is nearer to.') : ''; },   /* place: the lesson's own say line (with its key words) */
-    how: function (d) { var fr = nlFrac(d), w = fr ? (d.cut ? 'The bottom number tells how many equal parts make one whole. Cut each whole into that many. ' : '') + 'Each part is ' + nlStepT(d) + '. Count the parts from ' + S(d.from) + '.' + (d.pts.some(function (p) { return / /.test(S(p)); }) ? ' 1 1/2 is 1 whole and 1 more half.' : '')
+    how: function (d) { var fr = nlFrac(d), w = fr ? (d.cut ? 'The bottom number tells how many equal parts make one whole. Cut each whole into that many. ' : '') + 'Each part is ' + nlStepT(d) + '. Count the parts from ' + S(d.from) + '.' + (function () { var mx = d.pts.map(S).filter(function (p) { return / /.test(p); })[0], m = mx && /^(\d+) (\d+)\/(\d+)$/.exec(mx); return m ? ' ' + mx + ' is ' + m[1] + (m[1] === '1' ? ' whole' : ' wholes') + ' and ' + m[2] + (m[2] === '1' ? ' more part.' : ' more parts.') : ''; })()
         : 'First find what one space is worth (' + nlStepT(d) + '). Then count by ' + nlStepT(d) + ' from ' + S(d.from) + ' until you reach it.';
       return w + (d.then === 'compare' ? ' On a number line, the one further right is more.' : d.then === 'round' ? ' Then see which end it is nearer to.' : ''); },
     label: function (d) { return 'Number line: ' + d.pts.map(S).join(', '); },
@@ -2825,10 +2825,10 @@ T.coins={ check:true,
       h += '<svg class="ckn-svg' + (s.phase === 'place' && !c.still ? ' live' : '') + '" viewBox="' + nlBox(d) + '" role="img" aria-label="a number line from ' + E(S(d.from)) + ' to ' + E(S(d.to)) + (s.phase === 'cut' ? ', each whole cut into ' + (s.parts || 1) + ' equal parts' : '') + '">' + nlSvg(d, s, c) + '</svg>';
       if (c.still) return h + '</div>';
       if (s.phase === 'place') { var i = s.sel, k = s.at[i];
-        h += '<span class="ckn-drag" data-obk="at" data-k="" hidden></span><p class="ckn-read" aria-live="polite">' + (k == null ? 'Tap the line, or use the arrows.' : c.guided ? (k === 1 ? '1 space' : k + ' spaces') + ' from ' + E(S(d.from)) : 'Move it, or tap Check.') + '</p>' +
-          '<div class="obk-row ckn-mv"><button type="button" class="obk-btn" data-obk="mv" data-k="-1" aria-label="move ' + E(S(d.pts[i])) + ' left"' + (k != null && k <= 1 ? ' disabled' : '') + '>◀</button>' +
+        h += '<span class="ckn-drag" data-obk="at" data-k="" hidden></span><div class="obk-row ckn-mv"><button type="button" class="obk-btn" data-obk="mv" data-k="-1" aria-label="move ' + E(S(d.pts[i])) + ' left"' + (k != null && k <= 1 ? ' disabled' : '') + '>◀</button>' +
+          '<p class="ckn-read" aria-live="polite">' + (k == null ? 'Tap the line, or use the arrows.' : c.guided ? (k === 1 ? '1 space' : k + ' spaces') + ' from ' + E(S(d.from)) : 'Move it, or tap Check.') + '</p>' +
           '<button type="button" class="obk-btn obk-pri" data-obk="mv" data-k="1" aria-label="move ' + E(S(d.pts[i])) + ' right"' + (k != null && k >= n - 1 ? ' disabled' : '') + '>▶</button></div>'; }
-      else if (s.phase === 'cut') h += '<p class="ckn-read">Equal parts in each whole:</p><div class="obk-row ckn-cut"><button type="button" class="obk-btn" data-obk="cut" data-k="-1" aria-label="fewer parts"' + (s.parts <= 1 ? ' disabled' : '') + '>−</button>' +
+      else if (s.phase === 'cut') h += '<div class="obk-row ckn-cut"><p class="ckn-read">Equal parts in each whole:</p><button type="button" class="obk-btn" data-obk="cut" data-k="-1" aria-label="fewer parts"' + (s.parts <= 1 ? ' disabled' : '') + '>−</button>' +
           '<b class="ckn-n" aria-live="polite">' + s.parts + '</b><button type="button" class="obk-btn obk-pri" data-obk="cut" data-k="1" aria-label="more parts"' + (s.parts >= 12 ? ' disabled' : '') + '>+</button></div>';
       else if (s.res != null && d.then === 'compare') h += '<div class="ckn-sent done"><span>' + nlFrH(d.pts[0]) + '</span><span class="ckn-q on">' + { lt: '&lt;', gt: '&gt;', eq: '=' }[nlCmp(d)] + '</span><span>' + nlFrH(d.pts[1]) + '</span></div>';
       else if (s.res != null && d.then === 'round') h += '<h3 class="ckn-q2">' + nlFrH(d.pts[0]) + ' rounds to ' + nlFrH(nlRnd(d) ? d.to : d.from) + '.</h3>';
@@ -2874,7 +2874,7 @@ T.coins={ check:true,
     solve: function (d, s) { if (d.cut) s.parts = nlStep(d).d; s.at = nlGoal(d); s.bad = {}; s.phase = 'done'; s.sel = -1; if (d.then) s.res = d.then === 'compare' ? nlCmp(d) : nlRnd(d); }   /* the compare or round still shows its answer */
   };
   CSS += '.ckn{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}' +
-    '.ckn-svg{display:block;width:100%;max-width:500px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.ckn-svg.live{cursor:pointer}' +
+    '.ckn-svg{display:block;width:100%;max-width:440px;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}.ckn-svg.live{cursor:pointer}' +
     '.ckn-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}' +
     '.ckn-chip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;padding:6px 14px;border-radius:16px;background:#fff;border:3px solid #E4DED2;box-shadow:0 4px 0 #E4DED2;font-weight:900;font-size:20px;color:#1F2A44;cursor:pointer}' +
     '.ckn-dot{display:block;width:14px;height:14px;border-radius:50%;background:var(--c);flex:0 0 14px}.ckn-chip b{font-weight:700;font-size:16px;color:#4B5B78}' +
@@ -2885,7 +2885,7 @@ T.coins={ check:true,
     '.ckn-chips.wait .ckn-chip{cursor:default;box-shadow:none}.ckn-q.on{border-style:solid;border-color:#2E8B57;color:#2E8B57}.ckn-q2{margin:4px 0 0;font-size:20px;font-weight:900;color:#1F2A44;text-align:center}' +
     '.ckn.lit .ckn-svg{filter:drop-shadow(0 0 6px rgba(63,163,107,.45))}.ckn-pin.bad{animation:ckaShake .3s}' +
     '.ckn-glow{animation:cknGlow 1.2s ease-in-out infinite}@keyframes cknGlow{50%{opacity:.25}}' +
-    '@media (max-width:480px){.ckn-chip{font-size:18px;padding:6px 10px}.ckn-read{font-size:16px}.ckn-sent{font-size:26px}}' +
+    '@media (max-width:480px){.ckn-chip{font-size:18px;padding:6px 10px}.ckn-read{font-size:16px}.ckn-mv .ckn-read,.ckn-cut .ckn-read{order:-1;flex-basis:100%}.ckn-sent{font-size:26px}}' +
     '@media (prefers-reduced-motion:reduce){.ckn-glow,.ckn-pin.bad{animation:none}}';
   W.TLCORE = W.TLCORE || {};
   W.TLCORE.nlErr = function (m) { return nlErr(m, true); };
