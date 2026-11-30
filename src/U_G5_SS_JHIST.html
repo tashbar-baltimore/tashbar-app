@@ -33,7 +33,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'timeline', story: 'Haym Salomon died poor in 1785. Nine years before, the British arrested him as a spy. Two years after that, he was sentenced to death. He escaped to Philadelphia.',
         start: 'He comes to New York', end: 'Hakaras hatov: we remember him', cards: ['1776', '1778', '1785'],
-        events: [['The British arrest him as a spy', 0, 'Nine years before 1785.'], ['He is sentenced to death and escapes', 1, 'Two years after his first arrest.'], ['He dies poor, after giving so much', 2, 'Find the year he died.']],
+        events: [['The British arrest him as a spy', 0, 'Nine years before 1785.'], ['He is sentenced to death and escapes', 1, 'Two years after his first arrest.'], ['He dies', 2, 'Find the year he died.']],
         say: 'Put each event in Salomon’s life on its year.', how: ['The story starts at the end.', 'Work out "nine years before" from 1785.'],
         why: { q: 'Why was Salomon poor when he died?', o: ['He gave and lent so much to America', 'The British took his house', 'He never worked'], a: 'He gave and lent so much to America' } },
       { type: 'organizer', shape: 'compare', story: 'Salomon came from Poland and raised money. Salvador came from London. He died defending his neighbors in 1776.',
@@ -42,18 +42,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         tell: { 'a Sunday school': 'That was Rebecca Gratz, in 1838.' },
         say: 'Fill the chart for the two patriots.', how: ['Read the row name first.', 'Then find each man in the story.'],
         why: { q: 'What did both men show?', o: ['Jews stood up for America’s freedom', 'Jews stayed out of the war', 'Both were generals'], a: 'Jews stood up for America’s freedom' } },
-      { type: 'edit', story: 'Tzvi Hirsch wrote a card for the class timeline. Two words are wrong.',
+      { type: 'edit', story: 'Tzvi Hirsch wrote a card for the class timeline. Two parts are wrong.',
         t: 'Francis Salvador was the first Jew elected President. He gave money for America.',
         fix: [{ at: 'President.', to: 'to a colonial government.', o: ['king.', 'a general.'], why: 'His neighbors elected him to South Carolina’s new government.' },
           { at: 'money', to: 'his life', o: ['a farm', 'a ship'], why: 'Salvador died in battle in 1776.' }],
-        say: 'Fix the two wrong words on Tzvi Hirsch’s card.', how: ['Check each part against your chart.', 'Salomon gave money. What did Salvador give?'],
+        say: 'Fix the two wrong parts of Tzvi Hirsch’s card.', how: ['Check each part against your chart.', 'Who chose him? What did he give?'],
         why: { q: 'Why do we remember them with hakaras hatov?', o: ['They did good for the country we live in', 'They were kings', 'They wrote the Declaration'], a: 'They did good for the country we live in' } }],
     done: '*Haym Salomon* gave money. *Francis Salvador* gave his life. Jews helped America win.' });
 
   KEEP('SS.JHIST.L06.01', { q: {
-    'Who was arrested as a spy and later raised money for the American army? Haym Salomon, Thomas Jefferson, or Francis Scott Key?': 'Picture your timeline: 1776, 1778, 1785.\nWho was arrested, escaped, then raised money?\nTap that patriot.',
+    'Who was arrested as a spy and later raised money for the American army? Haym Salomon, Thomas Jefferson, or Francis Scott Key?': 'Picture your timeline: 1776, 1778, 1785.\nLike this: if a card says "gave his life", find who died in battle.\nWho was arrested, escaped, then raised money?',
     'Francis Salvador was the first Jew elected to what? A colonial government, king of England, or President?': 'Remember the card you fixed.\nLike this: when a town votes for its leaders, it elects them.\nTap what his neighbors elected him to.',
-    'Did Jews help America win its freedom? Yes, or no?': 'Think of your chart: what did each man give?\nLike this: giving money or your life is helping.\nTap your answer.' } });
+    'Did Jews help America win its freedom? Yes, or no?': 'Think of your chart: what did each man give?\nLike this: a neighbor who carries your boxes on moving day is helping you.\nDid Salomon and Salvador do that for America?' } });
 
   /* ---------- SS.JHIST.L06.02 A Life of Chessed (build: the last card on the class timeline) ---------- */
   L('SS.JHIST.L06.02', { style: 'build', band: 'E45', pic: '📖', today: 'Rebecca Gratz: a life of chessed',
@@ -68,26 +68,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: { type: 'tiles', w: ['Orphans: children whose parents died', 'Volunteers: people who help with no pay'] } },
       { t: 'Her *chessed* helped many kinds of people.',
         act: { type: 'findall', story: 'She helped start a home for orphans. Her group brought food and fuel to poor families. She started a Sunday school.',
-          grid: ['a home for orphans', 'a palace', 'food for poor families', 'an army', 'fuel in winter', 'a Sunday school'],
-          find: ['a home for orphans', 'food for poor families', 'fuel in winter', 'a Sunday school'], findSay: 'act of chessed',
+          grid: ['a home for orphans', 'lent money to the army', 'food for poor families', 'rode out to defend neighbors', 'fuel for poor families', 'a Sunday school'],
+          find: ['a home for orphans', 'food for poor families', 'fuel for poor families', 'a Sunday school'], findSay: 'act of chessed',
           say: 'Tap every act of chessed she helped start.', how: ['Read the story.', 'Did it help someone in need?'] } },
-      { t: 'She saw a need. Then she *acted*.',
-        act: { type: 'combine', story: 'Many Jewish children did not know about their own religion.',
-          a: 'Many Jewish children had no place to learn.', b: 'Rebecca Gratz started the Hebrew Sunday School.', o: ['so', 'but', 'or'], j: 'so',
-          r: 'Many Jewish children had no place to learn, so Rebecca Gratz started the Hebrew Sunday School.',
-          say: 'Join the need and what she did.', how: ['Did the need lead to the school?', 'Pick the word for a result.'] } }],
+      { t: 'Her teachers were *volunteers*. They taught for free.',
+        act: { type: 'combine', story: 'In 1838, Rebecca Gratz started the Hebrew Sunday School. Its teachers were never paid.',
+          a: 'The teachers earned no pay.', b: 'they taught every Sunday.', o: ['but', 'so', 'because'], j: 'but',
+          r: 'The teachers earned no pay, but they taught every Sunday.',
+          say: 'Join the two facts about her teachers.', how: ['Is the second part a surprise after the first?', 'Pick the word that shows a surprise.'] } }],
     play: [
-      { type: 'edit', story: 'Nosson wrote the last card for the timeline. He mixed up two facts.',
-        t: 'In 1776, Salomon started the first Jewish Sunday school.',
-        fix: [{ at: '1776,', to: '1838,', o: ['1654,', '1785,'], why: 'The Hebrew Sunday School began in 1838.' },
-          { at: 'Salomon', to: 'Rebecca Gratz', o: ['Asser Levy', 'Salvador'], why: 'Salomon gave money. Rebecca Gratz started the school.' }],
-        say: 'Fix the year and the name on Nosson’s card.', how: ['Who gave kindness, not money or a life?', 'The school came long after the war.'],
-        why: { q: 'Who taught at her school?', o: ['Volunteers, with no pay', 'Soldiers', 'Paid teachers from London'], a: 'Volunteers, with no pay' } },
-      { type: 'timeline', story: 'In 1838 she started the Sunday school. The orphans’ home came 23 years earlier. Help for poor families came four years later. A foster home came in 1855.',
-        start: 'She is born, 1781', end: 'Other cities copy her school', cards: ['1815', '1819', '1838', '1855'],
-        events: [['A home for orphans', 0, 'Work out 1838 minus 23.'], ['Help for poor Jewish families', 1, 'Four years after the orphans’ home.'], ['The Hebrew Sunday School', 2, 'Find the year of the school.'], ['A Jewish foster home', 3, 'Find the last year.']],
-        say: 'Put each act of chessed on its year.', how: ['The story is not in time order.', 'Work out "23 years earlier" from 1838.'],
-        why: { q: 'Why did other cities start schools like hers?', o: ['Her school worked, so others copied it', 'The law made them', 'Haym Salomon paid them'], a: 'Her school worked, so others copied it' } },
+      { type: 'sort', story: 'Three builders stand on the class timeline. Each one gave something different. Sort what each one did.',
+        bins: ['Haym Salomon', 'Francis Salvador', 'Rebecca Gratz'],
+        cards: [['lent his own money to the army', 0], ['was elected by his neighbors', 1], ['started the Hebrew Sunday School', 2], ['escaped a death sentence', 0], ['died defending his neighbors in 1776', 1], ['helped start a home for orphans', 2]],
+        say: 'Sort each card to the builder who did it.', how: ['Money, his life, or chessed?', 'Picture the class timeline.'],
+        why: { q: 'Why do we call Rebecca Gratz’s life chessed?', o: ['She gave kindness to people in need', 'She gave money to the army', 'She fought in a battle'], a: 'She gave kindness to people in need' } },
+      { type: 'timeline', story: 'The orphans’ home opened in 1815. Help for poor families came four years after that. The Sunday school came 19 years after the help. The foster home came 17 years after the school.',
+        start: 'She is born, 1781', end: 'She passes away, 1869', cards: ['1815', '1819', '1838', '1855'],
+        events: [['A home for orphans', 0, 'Find the year in the story.'], ['Help for poor Jewish families', 1, 'Add four years.'], ['The Hebrew Sunday School', 2, 'Add 19 years to the help.'], ['A Jewish foster home', 3, 'Add 17 years to the school.']],
+        say: 'Work out each year. Put each act of chessed on it.', how: ['Start from 1815.', 'Add each gap to the year before it.'],
+        why: { q: 'Why was her school free for children?', o: ['Volunteers taught with no pay', 'The army paid for it', 'Haym Salomon paid them'], a: 'Volunteers taught with no pay' } },
       { type: 'write', story: 'Nosson pins up the last card: "Each one gave something different." Tzvi Hirsch asks: "What did each one give?"', q: 'Write what each of the three gave.', what: 'answer',
         keys: [{ w: ['money', 'raised', 'lent'], tip: 'What did Haym Salomon give?' }, { w: ['life', 'died', 'killed'], tip: 'What did Francis Salvador give?' },
           { w: ['chessed', 'kindness', 'kind', 'school', 'orphans', 'help'], tip: 'What did Rebecca Gratz give?' }],
@@ -97,8 +96,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: '*Rebecca Gratz*: a life of *chessed*, and the first Jewish Sunday school, 1838.' });
 
   KEEP('SS.JHIST.L06.02', { q: {
-    'Who started the first Jewish Sunday school in America? Rebecca Gratz, Haym Salomon, or Asser Levy?': 'Picture Nosson’s card after your fixes.\nWho gave kindness, not money or a life?\nTap that name.',
-    'In what year did the Hebrew Sunday School start? 1838, 1776, or 1654?': 'Picture your timeline: 1815, 1819, then the school.\nLike this: the school came 23 years after the orphans’ home.\nTap that year.',
+    'Who started the first Jewish Sunday school in America? Rebecca Gratz, Haym Salomon, or Asser Levy?': 'Picture your sort of the three builders.\nLike this: "lent money to the army" went to the one who gave money.\nWho started the school?',
+    'In what year did the Hebrew Sunday School start? 1838, 1776, or 1654?': 'Picture your timeline and its gaps.\nLike this: 1800 plus 10 years is 1810.\nFind the school’s year the same way.',
     'Rebecca Gratz helped orphans, poor families and children. What do we call that kindness? Chessed, taxes, or exploring?': 'Remember the word on the first learn card.\nLike this: bringing a meal to a sick neighbor is kindness.\nTap the word for that kindness.' } });
 
 })(window.ONE_BITE, window.TL_DO);
