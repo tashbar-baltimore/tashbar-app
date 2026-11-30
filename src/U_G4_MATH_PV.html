@@ -28,21 +28,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: ['300,000', '200', '0', '70', '5,000', '1'], show: [0], extra: ['50,000'],
           tell: { '50,000': 'The 5 is the third digit from the left. That is the thousands place: 5,000.', '0': 'The 0 holds the ten thousands place, right after the 3.' },
           say: 'Put each part of 305,271 in its place on the chart.',
-          how: ['The first three digits go down the Thousands group.', 'The last three digits go down the Ones group.', 'The 0 is a part too. It holds a place.'] } },
-      { who: { q: 'Write *nine hundred thousand, one hundred ninety-four* in digits.', o: [['Shmuel', '9,194'], ['Eli', '900,194']], a: 1,
-        why: 'Nine *hundred* thousand needs 900 before the comma.' } } ],
+          how: ['The first three digits go down the Thousands group.', 'The last three digits go down the Ones group.', 'The 0 is a part too. It holds a place.'] } } ],
     play: [
       { type: 'findall', story: 'Zaidy points at six totals on the fund board.',
         grid: ['472,105', '74,210', '207,451', '571,000', '47,320', '170,524'], find: ['472,105', '74,210', '571,000', '170,524'], findSay: 'total where the 7 is worth 70,000',
         say: 'Tap every total where the 7 is worth 70,000.', how: ['Find the 7. Count places from the right: ones, tens, hundreds...', 'Ten thousands is the fifth place from the right.'],
         why: { q: 'Why is the 7 in 207,451 worth only 7,000?', o: ['It is in the thousands place', 'It comes right after a 0', 'The number is too small'], a: 'It is in the thousands place' } },
-      { type: 'organizer', shape: 'web', center: '406,052', hub: 'The total', slots: ['Part', 'Part', 'Part', 'Part'], story: 'Akiva\'s shul raised $406,052 for a new Aron Kodesh.',
-        cards: ['400,000', '6,000', '50', '2'], extra: ['60,000', '500'],
-        tell: { '60,000': 'The 6 is in the thousands place, so it is worth 6,000.', '500': 'The 5 is in the tens place, so it is worth 50.' },
-        say: 'Build the web: put each part of 406,052 around it.', how: ['Say each digit with its place.', 'A 0 adds nothing, so it gets no part.'] },
+      { type: 'match', story: 'Three classes wrote their totals in parts on cards.',
+        pairs: [['300,000 + 40,000 + 90', '340,090'], ['300,000 + 4,000 + 90', '304,090'], ['30,000 + 4,000 + 900', '34,900']],
+        say: 'Match each sum of parts to its number.', how: ['Give each part its place: hundred thousands, ten thousands...', 'An empty place gets a 0 that holds it.'] },
       { type: 'order', story: 'The gabbai lists four fund totals on the board.', steps: ['259,300', '295,030', '529,300', '592,030'],
         say: 'Put the four totals in order, from least to most.', how: ['Compare the first digits from the left.', 'Same first digit? Compare the next place.'],
-        why: { q: 'Why is 295,030 less than 529,300?', o: ['2 hundred thousands is less than 5', 'It has a 9 in it', 'It ends in a 0'], a: '2 hundred thousands is less than 5' } },
+        why: { q: 'Why is 295,030 less than 529,300?', o: ['2 hundred thousands is less than 5 hundred thousands', 'It has a 9 in it', 'It ends in a 0'], a: '2 hundred thousands is less than 5 hundred thousands' } },
       { type: 'write', q: 'The gabbai reads the dinner total out loud. Three hundred four thousand, sixty-five dollars!', find: 'How much did the dinner raise?',
         keys: [{ w: ['304', '304065'], tip: 'Before the comma, write the thousands part: three hundred four.' }, { w: ['065', '304065'], tip: 'After the comma come three digits. No hundreds means a 0 comes first.' }],
         traps: [{ w: ['30465'], tip: 'After the comma come exactly three digits. Do not skip the hundreds.' }],
@@ -53,37 +50,33 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .02 Round any number (4.NBT.3): look one place to the right; halfway; a 9 that goes up carries. Setting: the yeshiva newsletter's siyum report. */
   L('MATH.PV.L05.02', { style: 'story', band: 'E45', pic: '📰', today: 'Round any number: look one place to the right',
     why: 'Rafael writes the siyum story for the yeshiva newsletter. Round numbers are easy to read.',
-    hook: { kind: 'notice', pic: '📰', t: 'Rafael\'s newsletter says: *about 92,000* came to the siyum.',
+    hook: { kind: 'notice', pic: '📰', t: 'Rafael writes the *siyum* story for the yeshiva newsletter.',
       m: { type: 'tiles', w: ['Real count: 92,471', 'Newsletter: about 92,000'], hi: [1] },
       q: 'What did Rafael do to the real count?',
       pay: 'He *rounded* it! A round number is close, and easy to read.' },
     learn: [
-      { t: 'Round to the nearest *thousand*. Find the thousands digit. Look one place *right*: 5 or more goes *up*.',
-        act: { type: 'organizer', shape: 'chain', join: 'then', q: 'The siyum had 57,384 sefarim on the tables. Round to the nearest thousand.',
-          slots: ['The thousands digit', 'The digit to its right', 'Up or stay?', 'Rounded'],
-          cards: ['7', '3', 'stay: 3 is less than 5', '57,000'], show: [0], extra: ['58,000', 'up: the 7 goes up'],
-          tell: { '58,000': '3 is less than 5, so the 7 stays.', 'up: the 7 goes up': 'Only 5 or more goes up. Look at the 3.' },
-          say: 'Build the rounding chain for 57,384.', how: ['Look at the digit just right of the 7.', '5 or more goes up. 4 or less stays.', 'Every digit after it becomes 0.'] } },
+      { t: 'Round to the nearest *thousand*. Find the thousands digit. Look one place *right*: 5 or more goes *up*. 57,384 rounds to 57,000.',
+        m: { type: 'organizer', shape: 'chain', join: 'then', slots: ['The thousands digit', 'The digit to its right', 'Up or stay?', 'Rounded'],
+          cards: ['7', '3', 'stay: 3 is less than 5', '57,000'] } },
       { t: '*Halfway* is the line. At halfway or past it, round *up*.',
         act: { type: 'hop', start: 57000, add: 500, unit: 250, from: 57000, to: 58000, land: true,
-          story: '57,384 sits between 57,000 and 58,000.',
+          story: 'The siyum raised $57,384. It sits between 57,000 and 58,000.',
           say: 'Tap the halfway mark between 57,000 and 58,000.', how: ['Each hop is 250.', 'Halfway is the middle of the line: as far from each end.'] } },
-      { t: 'A *9* that goes up becomes 10. Carry 1 to the left. 971,575 rounds to *1,000,000*: one million!',
-        m: { type: 'tiles', w: ['971,575', 'nearest hundred thousand', '1,000,000'], hi: [2] } } ],
+      { who: { q: 'Round *49,640* to the nearest thousand.', o: [['Nissim', '40,000'], ['Daniel', '50,000']], a: 1,
+        why: '6 hundreds goes *up*. 49 thousands becomes *50*: carry 1.' } } ],
     play: [
       { type: 'organizer', shape: 'compare', q: 'Rafael rounds two numbers for his story, in two ways.',
-        cols: ['Nearest hundred', 'Nearest thousand'], rows: ['Boys at the siyum: 64,358', 'Sefarim sold: 49,640'],
-        cards: ['64,400', '64,000', '49,600', '50,000'], extra: ['64,300'],
-        tell: { '64,300': 'For the nearest hundred, look at the tens: 5 is 5 or more, so go up.', '50,000': '49,640: 6 hundreds goes up. The 9 thousands becomes 10, so carry 1.' },
+        cols: ['Nearest hundred', 'Nearest thousand'], rows: ['Boys at the siyum: 64,358', 'Sefarim sold: 29,815'],
+        cards: ['64,400', '64,000', '29,800', '30,000'], extra: ['64,300'],
+        tell: { '64,300': 'For the nearest hundred, look at the tens: 5 is 5 or more, so go up.', '30,000': '29,815: 8 hundreds goes up. 29 thousands becomes 30: carry 1.' },
         say: 'Fill the chart: round each number both ways.', how: ['Find the digit in the rounding place.', 'Look one place to its right.', 'Every digit after it becomes 0.'],
-        why: { q: 'Why does 64,358 go up for hundreds, but down for thousands?', o: ['The digit to the right is different', 'Hundreds always round up', 'The number changed'], a: 'The digit to the right is different' } },
-      { type: 'graph', kind: 'bar', title: 'Siyum crowds to the nearest ten thousand', cats: ['Lakewood', 'Monsey', 'Brooklyn'], data: [50, 30, 60], scale: 10, label: 'thousand people', source: 'none',
+        why: { q: 'Why up for hundreds, but stay for thousands?', o: ['The digit to the right is different', 'Hundreds always round up', 'The number changed'], a: 'The digit to the right is different' } },
+      { type: 'graph', kind: 'bar', title: 'Siyum crowds to the nearest ten thousand', cats: ['Lakewood', 'Monsey', 'Brooklyn'], data: [50, 30, 60], scale: 10, max: 80, label: 'thousand people', source: 'none',
         q: 'Real counts: Lakewood 47,682. Monsey 31,250. Brooklyn 58,904.',
         tell: { 'Lakewood': '47,682: the thousands digit 7 is 5 or more, so go up.', 'Monsey': '31,250: the thousands digit 1 is less than 5, so stay.', 'Brooklyn': '58,904: the thousands digit 8 is 5 or more, so go up.' },
-        say: 'Build each bar to its rounded number of thousands.', how: ['Round each count to the nearest ten thousand first.', '70,000 is 70 thousand: that bar would reach 70.'] },
+        say: 'Build each bar to the nearest ten thousand.', how: ['Round each count to the nearest ten thousand first.', '70,000 is 70 thousand: that bar would reach 70.'] },
       { type: 'write', q: 'Rafael\'s last line: 39,682 people came to the evening siyum.',
-        keys: [{ w: ['40', '40000'], tip: '39,682: look at the 6 hundreds. 6 is 5 or more, so the 9 goes up.' }, { w: ['000', '40000'], tip: 'To the nearest thousand, the last three digits are 000.' }, { w: ['about', 'around', 'nearly'], tip: 'Use a word like about, so readers know it is rounded.' }],
-        traps: [{ w: ['39'], tip: 'The 6 hundreds goes up. Then 39 thousands becomes 40: carry 1.' }],
+        keys: [{ w: ['40', '40000'], neg: false, tip: '39,682: look at the 6 hundreds. 6 is 5 or more, so the 9 goes up.' }, { w: ['000', 'thousand', '40000'], neg: false, tip: 'To the nearest thousand, the last three digits are 000.' }, { w: ['about', 'around', 'nearly', 'almost', 'roughly'], neg: false, tip: 'Use a word like about, so readers know it is rounded.' }],
         sentence: true, min: 4, max: 15, model: 'About 40,000 people came to the evening siyum.',
         say: 'Write Rafael\'s line again, rounded to the nearest thousand.', how: ['Find the thousands digit in 39,682.', 'Look one place to its right.', 'Start with about.'] },
       { type: 'findall', story: 'Rafael rounds six crowd counts to the nearest hundred thousand.',
@@ -91,6 +84,19 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Tap every number that rounds to 300,000.', how: ['Find the hundred thousands digit.', 'Look one place to its right: 5 or more goes up.'],
         why: { q: 'Why does 350,000 round to 400,000?', o: ['It is halfway, and halfway rounds up', 'It has many zeros', '3 is an odd digit'], a: 'It is halfway, and halfway rounds up' } } ],
     done: 'Find the place. Look one to the *right*: 5 or more goes *up*. Zeros after.' });
+
+  /* Check-question "How to do it" boxes (review 2026-11-30): the generated steps named his digits and the up-or-stay verdict, so they solved it.
+     TL_DO[id].f comes before the generated steps (src/Activities.html stepsFor); these show the way, on no number of his. */
+  D['MATH.PV.L05.01'] = D['MATH.PV.L05.01'] || {};
+  D['MATH.PV.L05.01'].f = function (it) { var q = String(it && it.q || '');
+    if (/value of the digit/.test(q)) return 'Find the place the question names.\nEach place has a worth: 1, 10, 100, 1,000, 10,000, 100,000.\nThe value is the digit times its place\'s worth.\nNow type it.';
+    if (/\+/.test(q)) return 'Make one box for each place, hundred thousands down to ones.\nPut each part\'s first digit in its box.\nPut a 0 in every empty box.\nNow type the number.';
+    if (/greater/.test(q)) return 'Line the numbers up, one under the other.\nCompare digits from the left.\nAt the first place that is different, the bigger digit wins.';
+    if (/in digits/.test(q)) return 'Write the part before thousand in digits.\nPut a comma.\nAfter it, write exactly three digits. Use 0 for an empty place.';
+    if (/What digit/.test(q)) return 'Start at the last digit: that is the ones place.\nMove left one place at a time: ones, tens, hundreds, thousands...\nStop at the place named. Type that one digit, not its value.';
+    return ''; };
+  D['MATH.PV.L05.02'] = D['MATH.PV.L05.02'] || {};
+  D['MATH.PV.L05.02'].f = function () { return 'Find the digit in the rounding place.\nLook at the digit just to its right.\n5 or more: the rounding digit goes up 1. A 9 becomes 10: carry 1 left. 4 or less: it stays.\nEvery digit after the rounding place becomes 0.'; };
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
