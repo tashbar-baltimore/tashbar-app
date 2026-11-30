@@ -1,0 +1,110 @@
+# G3-LANG.GRAM: Grade 3 grammar (LANG.GRAM.L04.04-.07), Round 2 unit plan
+
+**What the HoS asked for, in his words:** "Rich activities, varieties ... no repetition, no routine. Not so much judging. Boys learning and producing: building, explaining, solving." "Simple, quick, super kid-friendly language."
+**The one-line check for this unit:** a Grade 3 boy finds each word's job by its meaning, builds and writes sentences that use the jobs, makes idea words, puts sentences on a past/now/future line, and fixes real notes with the wrong word in them.
+
+## Read this first
+- **The unit is .04-.07** (BOARD.md: 4 lessons, all Round 1 new-shape upgrades; .01-.03 have no hand-written lesson). The data lives in `src/U_G3_LANG_GRAM.html` (one file per unit, master prompt 4.2); the Round 1 copies stay in `src/CoreDataG3.html` / `src/CoreDataG4.html` as the fallback.
+- **The boy's order:** .04 (after LANG.SENT.L04.04), .05, .06 (after .05), .07 (src/CoreDataG.js). The gate checks .04-.07 in id order, which is the same.
+- **Check questions** (dumped with `buildMission`, 6 times each; and the `re:` retry sets in CoreDataG3/G4):
+  - .04: "Chaim works hard": hard = adverb; "The hard test was long": hard = adjective; "Zeidy fixed the clock": fixed = verb. Retry: big = adjective, happily = adverb, shul = noun.
+  - .05: which is an abstract noun (friendship / pillow / sukkah); "Yanky's honesty made his rebbe proud": honesty; what an abstract noun names (an idea or a feeling you cannot touch). Retry: which can you touch (a ladder); make an abstract noun from kind (kindness); which is abstract (courage).
+  - .06: "Bubby will visit on Sunday": future; "Avi fixed the wagon": past; "Last Sunday, the boys ___ ball": played. Retry: which is past (jumped); which is future (will sing); "Every morning, I ___ my teeth" (brush).
+  - .07: "Last Purim, Shimon ___ a new niggun" (sang / sings / singed); "Yesterday, Ari ___ hard about the answer" (thought); which one is a mistake (swimmed / wrote / bought). Retry: ride → rode; buy → bought; swim → swam.
+  - All fair: one right answer each, nothing printed. One small note: .07's "singed" is a real word (it means burned), but it does not fit the sentence, so the key holds.
+- **Kit:** edit (fix the wrong word in a real note) is DONE and was first shown in .07; here it is in .04 and .07. Also write, organizer, parts, timeline, dictation. No WAITING-KIT screen.
+
+## The plan
+
+| | **.04** word jobs | **.05** abstract nouns | **.06** past, present, future | **.07** past verbs that change |
+|---|---|---|---|---|
+| **What a writer does** | Asks what each word does in THIS sentence (the same word can do two jobs) | Names ideas and feelings, makes idea words (kind + ness), shows what an idea looks like | Picks the verb form by when it happens, keeps a story in one time | Knows the verbs that change, hears "bringed" as wrong, fixes it |
+| **Method (A2)** | Discover: one word (hard) in two jobs; retrieval of verbs; sort which-kind vs how; then he writes, builds and fixes | Workshop: model web, find, make (kind + ness), then show kindness in acts and in his own sentence | Build: the time line he builds is the model; I do (cloze), we do (find -ed), you do (timeline, dictation, match) | Story: Shimon's Purim day; sort, chant the families (a real fact to memorize), fix his diary, write his own |
+| **Style** | `discover` | `workshop` | `build` | `story` |
+| **Setting (A7)** | building the sukkah with Saba Yosef | Yanky's bikur cholim visit | the class siyum on Mishnayos | Purim (Shimon, Rebbe, Abba, Moshe) |
+| **Hook** | `puzzle`, no buttons | `riddle`, 3 buttons | `predict`, no buttons | `whatswrong`, 3 buttons |
+| **Real making** | write, dictation (+ edit) | parts, organizer, write | timeline, dictation | write, dictation (+ edit) |
+| **Judging** | Who's right? (fast) | - | - | - |
+| **Move or chant** | move | move | move | chant (the irregular families) |
+| **New words (A3)** | adjective, adverb | abstract (concrete is not used) | future (past and present are known) | none |
+| **Retrieval** | verbs (Grade 2) | nouns name things (Grade 2) | -ed endings (.07 builds on it; Grade 2 past tense) | sort by -ed vs change (from .06) |
+
+## The lessons, every text in full (generated from the lesson data)
+The hook's `pay` line is shown on the DONE screen ("Remember? ..."), never on the hook itself.
+
+### LANG.GRAM.L04.04 (discover)
+- today: Find the job each word does
+- **Hook** (puzzle, pic 🔨): t "Saba says: "A *hard* job! You boys worked *hard*!"" q "Same word twice. Does it do the same job?" (no buttons). pay (shown on DONE) "*A hard job*: hard tells which kind. *Worked hard*: hard tells how. Two jobs!"
+- **Learn**
+  1. t "Every word has a *job*. You know nouns and verbs." act {"type":"findall","q":"Saba cut the long board fast.","grid":["Saba","cut","the","long","board","fast"],"find":["cut"],"findSay":"verb: the word that does it","say":"Tap the verb: the word that tells what Saba did.","how":"Ask: what did Saba do? That word is the *verb*."}
+  2. t "An *adjective* tells which kind. An *adverb* tells how." act {"type":"sort","bins":["tells which kind","tells how it is done"],"cards":[["a loud hammer",0],["banged loudly",1],["a quick boy",0],["ran quickly",1],["a soft cloth",0],["wiped softly",1]],"say":"Sort each one: which kind, or how it is done.","how":"Find the describing word. Does it tell about a thing, or an action?"}
+  3. t "Act out each *job* with Saba!" m {"type":"move","t":"Noun: point at it! Verb: do it! Adjective: show how big! Adverb: do it fast, then slow!"}
+  4. Who's right: q "In "The boys ran *fast*," what job does fast do?" Eli: "adjective" / Moshe: "adverb"; a Moshe; why "Fast tells *how* they ran: an adverb."
+- **Try it**
+  1. {"type":"write","q":"Saba hammers the nail. Tell how he does it.","what":"sentence","start":"Saba hammers the nail","model":"Saba hammers the nail carefully.","keys":[{"w":["carefully","hard","fast","slowly","quickly","loudly","gently","softly","well","quietly"],"tip":"Add a word that tells how he hammers."}],"min":1,"max":6,"say":"Write how Saba hammers. Finish the sentence.","how":"Ask: how does he hammer? Add one word that tells *how*."}
+  2. {"type":"dictation","hear":"The tall boy lifted the heavy board slowly.","w":["The","tall","boy","lifted","the","heavy","board","slowly."],"extra":["slow","heavily"],"say":"Listen to Saba. Build his sentence.","how":"Say it softly. Which words tell *which kind*? Which tells *how*?"}
+  3. {"type":"edit","t":"Saba works careful. He uses a sharp saw. The sukkah looks beautifully.","fix":[{"at":"careful","to":"carefully","o":["careless","cared"],"why":"It tells how he works: carefully."},{"at":"beautifully","to":"beautiful","o":["beauty","beautify"],"why":"It tells which kind of sukkah: beautiful."}],"say":"Fix Saba's note. Tap each word in the wrong job.","how":"Find each describing word. Does it tell *how*, or which kind?"}
+- done: "You found each word's *job*: noun, verb, adjective, adverb!"
+
+### LANG.GRAM.L04.05 (workshop)
+- today: Find nouns you cannot touch
+- **Hook** (riddle, pic 💛): t "You cannot touch me. Yanky showed me to a sick friend." q "What am I?" o kindness / a cookie / a blanket. pay (shown on DONE) "*Kindness*! It is a noun you cannot touch: an *abstract* noun."
+- **Learn**
+  1. t "You can *touch* some nouns. Others are *ideas*." m {"type":"organizer","shape":"web","center":"nouns you cannot touch","cards":["kindness 💛","joy 😊","courage 🦁","honesty ✋"],"slots":["idea","idea","idea","idea"]} act {"type":"findall","q":"Yanky's visit","grid":["basket","joy","soup","courage","flower","hope","card","honesty"],"find":["joy","courage","hope","honesty"],"findSay":"noun you cannot touch","say":"Tap every noun you cannot touch.","how":"Ask: could I hold it in my *hand*?"}
+  2. t "An idea noun is *abstract*. Add -ness to make one." act {"type":"parts","parts":["kind","ness"],"roles":["part","part"],"extra":["ly","er"],"pic":"💛","mean":"being kind","say":"Build the idea word from kind.","how":"Start with kind. Which ending names the *idea*?"}
+  3. t "Can you *touch* it? Show with your hand!" m {"type":"move","t":"Pat a chair: you can touch it! Hand on your heart: an idea!"}
+- **Try it**
+  1. {"type":"organizer","shape":"web","title":"What kindness looks like","center":"kindness","cards":["Yanky brought soup.","He made a get-well card.","He sat and talked."],"extra":["He grabbed the last cookie."],"say":"Put each kind act on the web.","how":"Read each card. Is it a *kind* thing to do?"}
+  2. {"type":"write","q":"Write about a time you showed kindness, courage or honesty.","what":"sentence","model":"I showed kindness when I helped my brother carry bags.","keys":[{"w":["kindness","courage","honesty","kind","brave","honest"],"tip":"Name the idea: kindness, courage or honesty.","neg":false}],"min":5,"max":16,"say":"Write one sentence about a time you showed an idea.","how":"Start with *I showed*. Then tell what you did."}
+  3. {"type":"listen","q":"Read: \"Eli's courage helped him talk to the new boy.\"","hear":"Which word names an idea you cannot touch?","o":["courage","Eli","boy"],"a":"courage","say":"Listen. Tap the idea word in the sentence.","how":"Two words are people. Which one is an *idea*?"}
+- done: "You found *abstract* nouns: ideas like kindness and courage!"
+
+### LANG.GRAM.L04.06 (build)
+- today: Tell past, present and future
+- **Hook** (predict, pic 📜): t "Three boys talk: "We *learned* it." "We *learn* it." "We *will learn* it."" q "Which boy is talking about tomorrow?" (no buttons). pay (shown on DONE) "*Will learn* is later: the *future*. Verbs tell when!"
+- **Learn**
+  1. t "Past already happened. *Future* has not happened yet." m {"type":"tiles","w":["learned","learn","will learn"],"hi":[2]} act {"type":"cloze","t":"Next week, the boys ___ a cake for the siyum.","o":["will bake","baked","bake"],"a":"will bake","say":"Pick the verb that fits next week.","how":"Next week is *later*. What word shows later?"}
+  2. t "Many past verbs end in *-ed*." act {"type":"findall","q":"Which already happened?","grid":["jumped","jumps","will jump","cleaned","will clean","cleans"],"find":["jumped","cleaned"],"findSay":"past verb","say":"Tap every verb that already happened.","how":"Look at the end of each verb. Past often ends in *-ed*."}
+  3. t "Point to *when* it happens!" m {"type":"move","t":"Point behind you: past! Point down: now! Point ahead: future!"}
+- **Try it**
+  1. {"type":"timeline","start":"Last month","end":"Next month","cards":["Past","Now","Future"],"events":[["We started the last perek.",0],["We learned every mishnah.",0],["Today we review the last one.",1],["We will make a siyum.",2],["Abba will come to the party.",2]],"say":"Put each sentence on its time.","how":"Look at the verb. Did it happen, is it now, or will it be?"}
+  2. {"type":"dictation","hear":"Tomorrow the class will finish the last mishnah.","w":["Tomorrow","the","class","will","finish","the","last","mishnah."],"extra":["finished","finishes"],"say":"Listen to Rebbe. Build his sentence.","how":"Tomorrow is later. Which word shows *future*?"}
+  3. {"type":"match","pairs":[["Yesterday, we","sang a niggun."],["Right now, we","sing a niggun."],["Tomorrow, we","will sing a niggun."]],"say":"Match each time to the right verb.","how":"Yesterday: past. Right now: present. Tomorrow: *future*."}
+- done: "You told *past*, present and *future*. Verbs show when!"
+
+### LANG.GRAM.L04.07 (story)
+- today: Use past tense verbs that change
+- **Hook** (whatswrong, pic 🎭): t "Shimon wrote: "Last Purim, I *bringed* shalach manos."" q "Which word is wrong?" o bringed / Purim / shalach. pay (shown on DONE) "*Bringed* should be *brought*. Some verbs change inside!"
+- **Learn**
+  1. t "Most verbs add *-ed*. Some *change* inside." m {"type":"tiles","w":["sing","→","sang"],"hi":[2]} act {"type":"sort","bins":["adds -ed","changes inside"],"cards":[["jump",0],["sing",1],["play",0],["write",1],["bake",0],["bring",1]],"say":"Sort each verb by how its past looks.","how":"Say: Yesterday I... Does it end in *-ed*, or change?"}
+  2. t "Sing the *families* that change!" m {"type":"chant","lines":["Sing, sang! Ring, rang! Swim, swam!","Bring, brought! Think, thought! Buy, bought!"]}
+- **Try it**
+  1. {"type":"edit","t":"Last Purim, I bringed shalach manos to Rebbe. We sang a niggun. Then Abba thinked of a joke.","fix":[{"at":"bringed","to":"brought","o":["brang","brung"],"why":"Bring changes: brought."},{"at":"thinked","to":"thought","o":["thank","thunk"],"why":"Think changes: thought."}],"say":"Fix Shimon's Purim diary. Tap each wrong verb.","how":"Say each verb with *Yesterday I...* Does it sound right?"}
+  2. {"type":"write","q":"Write what you did last Purim.","what":"sentence","start":"Last Purim, I","model":"Last Purim, I brought shalach manos to my rebbe.","keys":[{"w":["sang","brought","gave","ate","wore","made","drank","wrote","went","saw","got","heard","rode","read"],"tip":"Use a past verb that changes, like brought or sang."}],"min":3,"max":14,"say":"Finish the sentence about last Purim.","how":"Use a verb that *changes*: sang, brought, wore, ate."}
+  3. {"type":"dictation","hear":"On Purim, Moshe wore a crown and ate hamantaschen.","w":["On","Purim,","Moshe","wore","a","crown","and","ate","hamantaschen."],"extra":["weared","eated"],"say":"Listen to Shimon. Build his sentence.","how":"Two verbs *change* in the past. Pick the right ones."}
+- done: "You used past verbs that *change*: sang, brought, thought!"
+
+## Variety check
+
+| | style | Learn | Try it | real making | judging | sort+match | tiles | song/move |
+|---|---|---|---|---|---|---|---|---|
+| .04 | discover | findall, sort, move, who | write, dictation, edit | write, dictation | 1 | 1 | 0 | move |
+| .05 | workshop | findall + web, parts, move | organizer, write, listen | parts, organizer, write | 0 | 0 | 0 | move |
+| .06 | build | cloze, findall, move | timeline, dictation, match | timeline, dictation | 0 | 1 | 0 | move |
+| .07 | story | sort, chant | edit, write, dictation | write, dictation | 0 | 1 | 0 | chant |
+
+Across the unit: four styles, four hook kinds (buttons in .05 and .07 only, never two in a row), four first Try it kinds (write, organizer, timeline, edit), no Try it order twice, Who's right in 1 of 4, one chant (.07), no hop, no order strip, no tiles. Wrapper words: none. Settings: four different ones, Ashkenazi and Sefardi names (Saba Yosef, Yanky, Eli, Moshe, Shimon, Ari).
+
+**Pattern check (PATTERNS.md):** no storymap (the current habit), no barmodel; reach-for kinds used: write (3), organizer, timeline, parts, edit (the new kind). Sort appears in 2 of 4 lessons (learn cards, never the first Try it).
+
+## Which check question each part teaches
+- **.04** hard = adverb ("works hard"): hook (worked hard: how), learn 2 (tells how it is done), Who's right (ran fast), Try 1 (he writes how Saba hammers), Try 3 (careful → carefully). hard = adjective ("the hard test"): hook (a hard job: which kind), learn 2, Try 2 (tall, heavy), Try 3 (beautiful sukkah). fixed = verb: learn 1 (cut: what Saba did), move card.
+- **.05** which is abstract (friendship): learn 1 (find the nouns you cannot touch), web model. honesty in a sentence: Try 3 (courage in a sentence). what it names: hook pay, learn 1-2, move card. Retry kindness: learn 2 (kind + ness).
+- **.06** future (will visit): hook, learn 1 (will bake), Try 1-3. past (fixed): learn 2 (-ed), Try 1. "Last Sunday ... played": learn 2, Try 1 (we started ... last month), Try 3 (yesterday ↔ sang). Retry "every morning ... brush" (present): Try 1 (today we review), Try 3 (right now we sing).
+- **.07** sang: learn 1 (sing → changes), chant, Try 2-3. thought: chant, Try 1 (thinked → thought). swimmed is a mistake: chant (swim, swam), Try 1 (wrong verbs look like -ed on a changing verb). Retry rode, bought, swam: chant (bought, swam), learn 1 (write → changes, like ride).
+
+## Kit needs and decisions
+- None waiting. Visual support: no check question depends on a place, sequence or comparison he must picture; the time line in .06 is the picture of "when". LOW.
+
+## Fresh plan reviewer's verdict
+(pending)
