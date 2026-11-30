@@ -581,14 +581,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Sort each line by where it comes from.', how: ['A log line starts with a time.', 'A story line paints a picture.'] } }],
     play: [
       { type: 'combine', q: 'Join what each text does.', story: 'Chapter 7 has two parts: a log and a story.', a: 'The log tells when things happened.', b: 'The story tells how they felt.', o: ['but', 'so', 'because'], j: 'but',
-        say: 'Join the two sentences.', how: ['Do the two texts do the same job?', 'Try each word aloud.'] },
+        say: 'Show how the log and story differ.', how: ['Does the log paint pictures?', 'Pick the word that shows a difference.'] },
       { type: 'evidence', q: 'What time did the anchor hold?', story: 'Look back at the keeper\'s log.',
         p: ['9:39 p.m.', '9:47 p.m.', '11:15 p.m.'], a: 0, look: 'the log line about the anchor',
         say: 'Tap the time from the log.', how: ['Find the line that says anchor holding.', 'A story would not give the minute.'],
         why: { q: 'Why is the sunrise not in the log?', o: ['A log tells plain facts, not pictures', 'The keeper was asleep', 'The log was lost'], a: 'A log tells plain facts, not pictures' } },
       { type: 'storymap', q: 'Log or story? Place each line.', story: 'Lines from Chapter 7.', slots: ['Log: a time', 'Log: a plain fact', 'Story: a feeling', 'Story: a word picture'],
         cards: ['9:47 p.m.', 'Storm passed. Rain stopped.', 'For a moment he did not know where he was.', 'A boat on her side, like a tired dog.'], extra: ['The boat had a blue roof.'],
-        say: 'Put each line in its box.', how: ['Times and plain facts go in the log.', 'Feelings and pictures go in the story.'],
+        say: 'Sort each line: the keeper\'s log or the story.', how: ['Times and plain facts go in the log.', 'Feelings and pictures go in the story.'],
         why: { q: 'Why is "The boat had a blue roof" left out?', o: ['Chapter 7 never says it', 'It is a log time', 'It is a feeling'], a: 'Chapter 7 never says it' } }],
     done: 'A *log* tells times and plain facts. A *story* tells feelings and pictures.' });
 
@@ -606,7 +606,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'evidence', q: 'Why can\'t Reb Shimon tell us the keeper\'s name?', story: 'Reb Shimon: "I never met him. I never learned his name."',
         p: ['He can tell only what he knew', 'He forgot to write it down', 'It was a secret'], a: 0, look: 'what a first-person narrator can tell',
-        say: 'Tap the reason.', how: ['Read his own words.', 'Could he tell what he never learned?'],
+        say: 'Tap why he never knew the name.', how: ['Read his own words.', 'Could he tell what he never learned?'],
         why: { q: 'Who tells this story?', o: ['A first-person narrator', 'A newspaper reporter', 'A third-person narrator'], a: 'A first-person narrator' } },
       { type: 'timeline', start: 'October 1971', end: 'Years later', cards: ['First', 'Next', 'Then', 'Last'],
         story: 'Reb Shimon\'s story, mixed up.',
@@ -614,7 +614,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put his story in order.', how: ['What happened before the bell?', 'Which event came years later?'],
         why: { q: 'Why did he come back to the lighthouse?', o: ['To thank the light that saved him', 'To find his old ship', 'To earn money'], a: 'To thank the light that saved him' } },
       { type: 'dictation', hear: 'I said I was calm, but my hands were shaking.', w: ['I said', 'I was calm,', 'but my hands', 'were shaking.'], extra: ['so I smiled.'],
-        say: 'Build the sentence you hear.', how: ['Listen for what he says.', 'Then listen for what shows his feelings.'],
+        say: 'Hear Reb Shimon. Build what he felt.', how: ['Listen for what he says.', 'Then listen for what shows his feelings.'],
         why: { q: 'What do his shaking hands show?', o: ['He was scared', 'He was cold', 'He was tired'], a: 'He was scared' } }],
     done: 'A *first-person narrator* says I. He tells only what he knew.' });
 
@@ -669,8 +669,63 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put each fact in its box.', how: ['Check the chart in the chapter.', 'Which time did they argue about?'],
         why: { q: 'Why is "sank to the bottom" left out?', o: ['No account says it', 'All four agree on it', 'It is a time'], a: 'No account says it' } },
       { type: 'combine', q: 'Join the two times so both can be true.', story: 'Tzvi Hirsch: "They can both be telling the truth."', a: 'The lamp was lit at 9:15.', b: 'The captain first saw it at 9:30.', o: ['but', 'so', 'or'], j: 'but',
-        say: 'Join the two sentences.', how: ['Do the times match?', 'Try each word aloud.'] }],
+        say: 'Make both times true at once.', how: ['Is 9:15 the same as 9:30?', 'Which word shows the times differ?'] }],
     done: '*Firsthand* or *secondhand*? Each tells what he saw, from where he was.' });
+
+  L('READ.LIT.L06.40', { style: 'discover', band: 'E45', pic: '🔥', today: 'Read Chapter 11 and explain why accounts differ',
+    why: 'Every account comes from one place and one reason.',
+    hook: { kind: 'guess', t: 'In 1904, a keeper wrote twelve words about a fire.', o: ['He could see only a glow', 'He was in a hurry', 'Ink cost too much'],
+      m: { type: 'photo', id: 'core-c45-b5-ch11', file: 'core-c45-b5-ch11.webp', w: 1100, h: 825, alt: 'Two boys read the old 1904 logbook in the lighthouse' },
+      q: 'Why only twelve words?', pay: 'He wrote *what he could see*, from *where he stood*.' },
+    learn: [
+      { t: 'Read Chapter 11. Find *why* the accounts differ.', act: { type: 'read', text: 'C45.B5.11', say: 'Read Chapter 11 of Shabbos at the Lighthouse.', how: ['Read every page.', 'Look hard at what Reb Shimon asks.'] } },
+      { t: 'Four *reasons* accounts are different.', m: { type: 'tiles', w: ['Where he stood', 'What he could see', 'Who wrote it', 'Why he wrote it'], hi: [0] } },
+      { t: 'Sort each reason: *where*, *who*, or *why*?', act: { type: 'sort', q: 'Accounts from Chapter 11.', story: 'Think about the keeper, the captain, the reporter and the Coast Guard.', bins: ['Where he stood', 'Who wrote it', 'Why he wrote it'],
+          cards: [['The keeper was five miles out in the water.', 0], ['A reporter wrote the newspaper story.', 1], ['The Coast Guard wanted only the facts.', 2], ['The captain was on a rocking boat.', 0], ['Officials wrote the Coast Guard report.', 1]],
+          say: 'Sort each reason.', how: ['Is it a place, a writer, or a purpose?', 'Read each card slowly.'] } }],
+    play: [
+      { type: 'storymap', q: 'Match each account to its reason.', story: 'Chapter 11: why each account is different.', slots: ['Where he stood', 'Who wrote it', 'Why he wrote it'],
+        cards: ['The 1904 keeper was far out in the bay.', 'Tzvi Hirsch wrote down the captain\'s story.', 'The Coast Guard wanted only facts and times.'], extra: ['The bay was blue on Wednesday.'],
+        say: 'Put each card with its reason.', how: ['A place, a writer, or a purpose?', 'One card explains nothing.'],
+        why: { q: 'Why did the 1904 keeper write so little?', o: ['He could see only the glow', 'He was tired of writing', 'The fire was small'], a: 'He could see only the glow' } },
+      { type: 'evidence', q: 'Why did the captain say 9:30, not 9:15?', story: 'Captain Turner: "I looked at my watch the second I saw it."',
+        p: ['He first saw it then, from his boat', 'He was writing for a newspaper', 'Reb Shimon told him 9:30'], a: 0, look: 'where the captain was',
+        say: 'Tap why he saw it late.', how: ['Where was the captain?', 'Could he see the lamp right away?'],
+        why: { q: 'Which reason is this?', o: ['Where he stood', 'Who wrote it', 'Why he wrote it'], a: 'Where he stood' } },
+      { type: 'dictation', hear: 'He was far away, so he got some things wrong.', w: ['He was', 'far away,', 'so he got', 'some things wrong.'], extra: ['and he saw it all.'],
+        say: 'Build why the reporter got it wrong.', how: ['Listen for where he was.', 'Then listen for what it caused.'] }],
+    done: 'Ask: *where he stood*, *who wrote it*, *why he wrote it*.' });
+
+  L('READ.LIT.L06.41', { style: 'story', band: 'E45', pic: '🔔', today: 'Read the last chapter and find the big lesson',
+    why: 'A whole book can teach one big lesson.',
+    hook: { kind: 'notice', t: 'The new wall says: ONE NIGHT, MANY EYES.',
+      m: { type: 'photo', id: 'core-c45-b5-ch12', file: 'core-c45-b5-ch12.webp', w: 1100, h: 825, alt: 'The new wall of accounts at the lighthouse opening' },
+      q: 'Why put up every account?', pay: 'Because *nobody saw everything*.' },
+    learn: [
+      { t: 'Read Chapter 12, the *last chapter*.', act: { type: 'read', text: 'C45.B5.12', say: 'Read Chapter 12 of Shabbos at the Lighthouse.', how: ['Read every page.', 'Look hard at Tzvi Hirsch\'s note.'] } },
+      { t: 'Four frames, four *ways to see* one night.', m: { type: 'organizer', shape: 'chain', join: 'and', slots: ['Reporter', 'Coast Guard', 'Keeper', 'Captain'],
+          cards: ['far away, on the phone', 'for the record', 'in the lighthouse', 'on a rocking boat'] } },
+      { t: 'A *big lesson* is true beyond one story.', act: { type: 'cloze', story: 'Tzvi Hirsch wrote: "Nobody saw everything."',
+          t: '"Nobody saw everything" is ___', o: ['a big lesson.', 'an event.', 'a key detail.'], a: 'a big lesson.',
+          say: 'Pick what kind of line it is.', how: ['Is it true about other events too?', 'Or did it just happen once?'] } }],
+    play: [
+      { type: 'timeline', start: 'Three weeks later', end: 'The beacon comes on', cards: ['First', 'Next', 'Then', 'Last'],
+        story: 'Chapter 12, mixed up.',
+        events: [['Tzvi Hirsch rings the bell.', 2, 'What sound has the bell lacked for fifty years?'], ['The guests look at the new wall.', 0, 'What do people look at inside?'], ['Reb Shimon adds a line to his note.', 3, 'What happens as guests climb down?'], ['The Miss Ellie pulls up.', 1, 'Who arrives by boat?']],
+        say: 'Put the opening night in order.', how: ['Think about inside, then the gallery.', 'What happens last, at night?'],
+        why: { q: 'Why does Reb Shimon add "four boys" to his note?', o: ['The boys helped two people get home', 'The boys wrote the log', 'The boys fixed the beacon'], a: 'The boys helped two people get home' } },
+      { type: 'organizer', shape: 'compare', cols: ['An event', 'A big lesson'], rows: ['The clapper', 'The wall'],
+        story: 'Chapter 12: the clapper comes home, and the wall goes up.',
+        cards: ['Captain Turner brings the clapper home.', 'Give back what belongs to someone else.', 'The boys hang four frames.', 'Nobody saw everything.'], extra: ['The Miss Ellie sank.'],
+        tell: { 'The Miss Ellie sank.': 'She was towed off the shoal and fixed.' },
+        say: 'Sort: this one night, or every story.', how: ['An event happens once.', 'A big lesson fits many stories.'],
+        why: { q: 'Why is "The Miss Ellie sank" left out?', o: ['It never happened', 'It is a big lesson', 'It is a key detail'], a: 'It never happened' } },
+      { type: 'write', q: 'What did the whole book teach you?', what: 'lesson', sentence: true,
+        p: ['Think of the wall, the 1904 page, and the bell.'],
+        keys: [{ w: ['nobody', 'listen', 'stood', 'everything', 'account', 'accounts', 'thank', 'thanks', 'grateful', 'remember'], tip: 'Say a lesson that fits any story.' }],
+        min: 8, max: 30, model: 'Nobody sees everything, so listen to every account.',
+        say: 'Write the big lesson in one sentence.', how: ['Make it true beyond this book.', 'Use your own words.'] }],
+    done: '*Nobody saw everything.* Listen to every account.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
