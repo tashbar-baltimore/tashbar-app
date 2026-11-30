@@ -13,9 +13,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'A *full turn* is 360°. Divide by the number of parts.', act: { type: 'fbar', cut: 3, a: 1, shape: 'pie', whole: 'One full turn',
           say: 'Cut the full turn into 3 equal parts. Shade one.', how: ['A full turn is 360°.', 'One of 3 equal parts is 360 ÷ 3 = 120°.', 'A quarter is 90°, so 3 quarters is 3 × 90 = 270°.'] } },
-      { t: 'A *protractor* is a ruler for angles.', m: { type: 'angle', a: 20, b: 80, show: false },
-        act: { type: 'hop', start: 20, add: 60, unit: 10, from: 20, to: 90, land: true, q: 'One side is on 20°. The angle is 60°.',
-          say: 'Hop 60° from 20°. Tap where the other side lands.', how: ['Each hop is 10°, so 60° is 6 hops.', 'Count 6 hops from 20.'] } },
+      { t: 'A *protractor* is a ruler for angles. Start at its *0*.',
+        act: { type: 'protractor', mode: 'measure', angle: 50, base: 'right', q: 'Mr. Assaraf cut this corner of the shtender board.',
+          say: 'Measure the angle with the protractor.', how: ['Find the 0 where the flat black ray lies.', 'Read the numbers that start at that 0, up to the orange ray.', 'Type the number, then Check.'] } },
       { who: { q: 'One side on 30°, the other on 110°. How big is the *angle*?', o: [['Netanel', '140°'], ['Shaul', '80°']], a: 1,
           why: 'Netanel added. *Subtract* the marks: 110 − 30.' } },
       { t: '*Right*: exactly 90°. *Straight*: 180°, half a turn.', m: { type: 'angle', a: 0, b: 180 } },
