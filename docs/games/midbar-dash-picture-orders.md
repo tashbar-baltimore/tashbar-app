@@ -108,3 +108,6 @@ Sent the same way as order 2 (12 pictures: dunes for Worlds 1/2/4, a camp-props 
 | 10 | dash-bridge-path | LIVE, World 3 runs on a plank bridge over the river | |
 | 11 | dash-props-bridge | LIVE, beside the bridge | Fringe cleaned. |
 | 12 | dash-run-dust | in the library (light streaks) | On black, added as light. |
+
+## Order 4 (sent 2026-11-30, after the second fresh review: "Worlds 4-6 reuse World 1's look") · status: SENT, waiting
+Sent the same way as order 3 (14 pictures): sky, far, middle and near layers for World 4 Tricky Dunes (wind-carved dunes, late afternoon), World 5 Siddur Springs (spring pools between sandstone ledges, morning) and World 6 Chumash Camp (the great camp of plain woven tents at dusk, lanterns); `dash-finale` (Zeidy Shlomo welcomes the four Zoomers at the camp, the trail of light behind them) for the end of World 6; `dash-level-stones` (four blank carved level stones: plain, glowing rim, gold ring, not open) for the map. The prompts warn about cross shapes in rug patterns this time.
