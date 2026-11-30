@@ -272,3 +272,13 @@ Both reviewers: the big moments were quick placements and the five lessons repea
 - .30 (start "Reb Akiva turned back because"): 10 fair pass (storm, rain closer, flat top, anvil cloud, dangerous weather, gray curtain, Avrumi knew, storm cloud, breeze and rain, stormy sky); 10 wrong refused (ran ahead, counted marks, lunch, tired, sunny, hungry, no storm, wanted home, rule one, late).
 - .33: 10 fair pass (incl. found because the poncho is bright orange; stay by the ledge because it got dark; shiver because the sun went down; safe because they have water and trail mix; scary night because the woods are dark); 10 wrong refused (long party, Reb Akiva at camp, long lunch, pizza, home for supper, flashlight works, sunny night, walk home, no clue, own beds).
 - .34: 10 fair pass (incl. "What if the flashlight had worked?"); 10 wrong refused (how many, what did they say, how does Abba fix a mistake, how did the boys feel, pizza at the ledge, why did they blink, what color, who said, sky blue, how long).
+
+## Batch 3 check review (master prompt 4.6: one review, then a yes or no from the same reviewer)
+Taken over 2026-11-30 by https://claude.ai/code/session_01Ub8m787SQukuA7a6e5vY2g. Every check-question key right; no answer printed. .34 scored 2 (thinking, correct): its timeline only placed five thin questions. Now its big moment is an edit where the boy decides thin or thick (two of Tzvi Hirsch's three labels are wrong), then the web of clues, then he writes a thick question (keys no longer need a "why" word; thin and off-story questions are refused, tested in the real checker with 12 answers). Help boxes that ended in their answer were rewritten (.30 q3, .31 q1, .33 q2, .34 q1 and q3); .30's notebook line "later he saw it" is no longer true; .34's edit fits at 1366x768. The same reviewer's re-check found the last two .34 points; both fixed.
+| | goal | method | progr | think | mistakes | age | taught>asked | correct | warm | variety | visuals | simple | Fun |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| .30 | 4 | 3 | 3 | 3 | 4 | 4 | 4 | 3 | 4 | 3 | 3 | 3 | 3 |
+| .31 | 4 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 4 | 3 | 3 | 3 | 3 |
+| .32 | 4 | 4 | 4 | 3 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 3 | 4 |
+| .33 | 4 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 3 | 3 | 3 | 4 | 3 |
+| .34 | 3 | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 3 | 3 | 3 | 3 |
