@@ -9,7 +9,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- L05.05 Where Does the Answer Live? (build; at the sofer's desk) ---------- */
   var SOFER = ['A sofer writes a Sefer Torah by hand.', 'He writes on klaf, a special kind of parchment.', 'Klaf is made from the skin of a kosher animal.',
-    'His pen is a feather called a quill.', 'Before writing, he scratches light lines on the klaf.', 'The lines keep every row of letters straight.',
+    'His pen is a feather called a quill.', 'Before writing, he scratches light lines on the klaf.', 'They keep every row of letters straight.',
     'A Sefer Torah has over 300,000 letters.', 'Writing all of them takes about a year.'];
   L('READ.COMP.L05.05', { style:'build', band:'E45', pic:'✒️', today:'Find where an answer lives: one sentence, or pieces in two places',
     why:'Answering questions about a text? First find where the answer lives.',
@@ -21,8 +21,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act:{type:'evidence', p:SOFER, a:3, q:'What does the sofer write with?', look:'what the sofer writes with',
           say:'Tap the one sentence that holds the answer.', how:['Look for a word like pen.','That one sentence holds the whole answer.']} },
       { t:'*Think and search*: the pieces sit in two places. Join them.',
-        act:{type:'combine', q:'Why are the rows of letters straight?', a:'He scratches light lines on the klaf.', b:'The lines keep every row straight.',
-          o:['and','but','or'], j:'and', r:'He scratches light lines on the klaf, and the lines keep every row straight.',
+        act:{type:'combine', q:'Why are the rows of letters straight?', a:'He scratches light lines on the klaf.', b:'The rows of letters stay straight.',
+          o:['so','but','or'], j:'so', r:'He scratches light lines, so the rows stay straight.',
           say:'Join the two pieces into one answer.', how:['Read both pieces.','Pick the word that joins them.']} },
       { t:'A full answer has *every piece*. Each piece must answer.',
         m:{type:'scene', e:'✅❌', t:'How long does it take? "About a year" ✅. "Over 300,000 letters" ❌: true, but not the answer.'} } ],
@@ -31,18 +31,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards:[['How many letters are in a Sefer Torah?',0],['What is the sofer\'s pen called?',0],['Why does the sofer scratch lines?',1],['What is klaf, and where is it from?',1],['How old is the sofer?',2],['What color is his desk?',2]],
         say:'Put each question where its answer lives.', how:['Hunt for the answer in the text.','One sentence? Right there.','Two places? Think and search.','Nowhere? Not in the text.'],
         why:{q:'Why is "Why does the sofer scratch lines?" think and search?', o:['Its pieces are in two sentences','It is a long question','The answer is not there'], a:'Its pieces are in two sentences'}},
-      {type:'storymap', story:SOFER.join(' '), q:'What does the sofer write with, and what does he write on?', slots:['He writes with','He writes on'], cards:['a quill','klaf'], extra:['black ink','a window'],
+      {type:'storymap', story:SOFER.join(' '), q:'What does the sofer write with, and what does he write on?', slots:['He writes with','He writes on'], cards:['a quill','klaf'], extra:['a crayon','a window'],
         say:'Fill both pieces of the answer from the page.', how:['Find the pen in one sentence.','Find what he writes on in another.'],
         why:{q:'Why does the answer need two pieces?', o:['The question asks two things','Long answers are better','The text is long'], a:'The question asks two things'}},
       {type:'findall', q:'How is the ink made, and why does it stick?',
-        grid:['Some scribes make their own ink.','They mix crushed oak galls with water.','They add a little sticky tree sap.','The sap makes the ink stick to the klaf.','The sofer sits by a window.','He keeps his quills in a cup.'],
-        find:['They mix crushed oak galls with water.','They add a little sticky tree sap.','The sap makes the ink stick to the klaf.'], findSay:'piece of the answer',
+        grid:['Some sofrim make their own ink.','They mix crushed oak galls, water and a few other things.','They add a little sticky tree sap.','The sap makes the ink stick to the klaf.','The sofer sits by a window.','He keeps his quills in a cup.'],
+        find:['They mix crushed oak galls, water and a few other things.','They add a little sticky tree sap.','The sap makes the ink stick to the klaf.'], findSay:'piece of the answer',
         say:'Tap every sentence with a piece of the answer.', how:['The question asks how and why.','Find the how pieces.','Find the why piece.']} ],
     done:'Ask: is the answer in *one sentence*, or in *two places*? Then bring every piece.' });
 
   /* ---------- L05.06 Prove It! (case; a Shabbos table debate about camels) ---------- */
   var CAMEL = ['A camel can walk for days without drinking.', 'Its hump does not hold water.', 'The hump stores fat, which gives the camel energy.',
-    'When a camel finds water, it drinks very fast.', 'It can drink about 30 gallons in ten minutes.', 'Long eyelashes keep blowing sand out of its eyes.',
+    'When a camel finds water, it drinks very fast.', 'It can drink about 30 gallons in ten minutes.', 'Long eyelashes keep flying sand out of its eyes.',
     'It can close its nose to keep sand out.', 'Wide, flat feet keep it from sinking in sand.'];
   L('READ.COMP.L05.06', { style:'case', band:'E45', pic:'🐪', today:'Prove a claim with a sentence from the text',
     why:'Saying something is true? Show the sentence that proves it.',
@@ -58,12 +58,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           why:'Chaim\'s sentence is true. But it is not about *sand*.' } } ],
     play:[
       {type:'organizer', shape:'compare', story:CAMEL.join(' '), cols:['Claim','Proof from the page'], rows:['Water','Sand'],
-        cards:['Camels drink fast.','It can drink about 30 gallons in ten minutes.','Camels keep sand out of their eyes.','Long eyelashes keep blowing sand out of its eyes.'], extra:['A camel can walk for days without drinking.'],
+        cards:['Camels drink fast.','It can drink about 30 gallons in ten minutes.','Camels keep sand out of their eyes.','Long eyelashes keep flying sand out of its eyes.'], extra:['A camel can walk for days without drinking.'],
         say:'Fill the case file: each claim with its proof.', how:['A claim says what is true.','Proof is the page\'s sentence that shows it.','A true sentence about something else is not proof.'],
         why:{q:'What makes a sentence proof?', o:['It shows the claim is true','It is the longest sentence','It is the first sentence'], a:'It shows the claim is true'}},
-      {type:'write', q:'Meir says the hump holds water. Set him straight, with proof.', p:CAMEL,
-        keys:[{w:['fat'], tip:'What does the hump really store?'}],
-        min:5, max:20, model:'The page says the hump stores fat, which gives the camel energy.',
+      {type:'write', q:'Meir says the hump holds water. What does it really store? Prove it.', p:CAMEL,
+        keys:[{w:['fat','energy'], tip:'What does the hump really store? Read about the hump.'}],
+        min:4, max:20, model:'The page says the hump stores fat, which gives the camel energy.',
         say:'Write what the hump really holds. Use the page.', how:['Find the sentence about the hump.','Tell what it really stores.']},
       {type:'edit', t:'Meir wrote: A thirsty camel drinks very slowly.', fix:[{at:'slowly', to:'fast', o:['little','never'], why:'The page says it drinks very fast.', hint:'Read what a camel does when it finds water.'}],
         story:CAMEL.join(' '), say:'Fix Meir\'s claim so the page proves it.', how:['Find the wrong word.','Swap in the word the page uses.'],
@@ -71,35 +71,35 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done:'A claim needs *proof*: a sentence that shows it, not just a true one.' });
 
   /* ---------- L05.07 Quote It or Say It (workshop; cards for the class nature wall) ---------- */
-  var HUM = ['Most hummingbirds are smaller than your hand.', 'Its wings beat more than fifty times a second.', 'That is why it makes a humming sound.',
+  var HUM = ['Most hummingbirds are smaller than your hand.', 'Its wings can beat fifty times a second, or more.', 'That is why it makes a humming sound.',
     'It can fly up, down and even backward.', 'It drinks nectar with a long tongue.', 'Nectar is sweet juice inside flowers.', 'It must eat many times every day.', 'At night, it rests in a deep, cold sleep.'];
   L('READ.COMP.L05.07', { style:'workshop', band:'E45', pic:'🐦', today:'Quote the exact words, or say it in your own true words',
     why:'Writing about what you read? Copy exactly, or say it your way and keep it true.',
     hook:{ kind:'riddle', pic:'🌺', m:{type:'scene', e:'🌺🐦', t:'Pinchas\'s card for the nature wall'},
-      t:'I hum, but I have no voice. I fly backward.', q:'What am I?',
+      t:'I hum, but not with my voice. I fly backward.', q:'What am I?',
       pay:'A *hummingbird*! Its wings make the hum.' },
     learn:[
       { t:'A *quote* copies the words exactly, inside quote marks.',
         act:{type:'dictation', story:'From the page: "It can fly up, down and even backward."', hear:'It can fly up, down and even backward.', w:['It','can','fly','up,','down','and','even','backward.'], extra:['backwards.','quickly'],
           say:'Build the exact quote, word for word.', how:['Read the page\'s sentence.','Use the exact words. No extra letters.']} },
       { t:'One small change, and it is *not* a quote.',
-        act:{type:'cloze', story:HUM.join(' '), t:'"Its wings beat more than ___ times a second."', o:['fifty','fifteen','forty'], a:'fifty',
+        act:{type:'cloze', story:HUM.join(' '), t:'"Its wings can beat ___ times a second, or more."', o:['fifty','fifteen','forty'], a:'fifty',
           say:'Fill in the exact word from the text.', how:['Find the sentence about wings.','Copy the word exactly.']} },
       { t:'*Own words* say it your way. The meaning stays *true*.',
         m:{type:'scene', e:'📝', t:'"It must eat many times every day." → It needs food again and again all day.'} } ],
     play:[
-      {type:'write', q:'Say it in your own words: "At night, it rests in a deep, cold sleep."', p:['At night, it rests','rests in a deep','a deep, cold sleep'],
-        keys:[{w:['night','dark','evening','nighttime'], tip:'Tell when it happens.'},{w:['sleep','sleeps','rest','rests','asleep','nap','naps'], tip:'Tell what it does.'}],
-        own:true, min:5, max:20, model:'When it gets dark, the bird goes into a very deep sleep.',
-        say:'Write it your way. Keep the meaning true.', how:['Say what happens and when.','Use your own words, not the text\'s.']},
-      {type:'organizer', shape:'compare', story:HUM.join(' '), cols:['Exact quote','In my own words'], rows:['Wings','Food'],
-        cards:['"Its wings beat more than fifty times a second."','Its wings flap over fifty times each second.','"It drinks nectar with a long tongue."','It sips flower juice with its long tongue.'], extra:['It drinks water with a short tongue.'],
-        say:'Fill Pinchas\'s card: a quote and own words for each.', how:['A quote has quote marks and the exact words.','Own words say the same thing a new way.'],
-        why:{q:'How do you know a quote is exact?', o:['Every word matches the text','It has big words','It is short'], a:'Every word matches the text'}},
       {type:'sort', story:HUM.join(' '), q:'Pinchas wrote these quotes. Are they exact?', bins:['Copied exactly','Changed a word'],
         cards:[['"It can fly up, down and even backward."',0],['"It can fly up, down and backwards."',1],['"That is why it makes a humming sound."',0],['"That is how it makes a humming sound."',1],['"It must eat many times every day."',0],['"It must eat many times a day."',1]],
         say:'Sort each quote: copied exactly, or changed.', how:['Line the quote up with the page.','One changed word means it is not exact.'],
-        why:{q:'Why is "It must eat many times a day" not exact?', o:['The page says every day','It is too short','It has no capital'], a:'The page says every day'}} ],
+        why:{q:'Why is "It must eat many times a day" not exact?', o:['The page says every day','It is too short','It has no capital'], a:'The page says every day'}},
+      {type:'organizer', shape:'compare', story:HUM.join(' '), cols:['Exact quote','In my own words'], rows:['Wings','Food'],
+        cards:['"Its wings can beat fifty times a second, or more."','Its wings can flap about fifty times each second.','"It drinks nectar with a long tongue."','It sips flower juice with its long tongue.'], extra:['It drinks water with a short tongue.','"It drinks nectar with a short tongue."'],
+        say:'Fill Pinchas\'s card: a quote and own words for each.', how:['A quote has quote marks and the exact words.','Own words say the same thing a new way.'],
+        why:{q:'How do you know a quote is exact?', o:['Every word matches the text','It has big words','It is short'], a:'Every word matches the text'}},
+      {type:'write', q:'Say it in your own words: "At night, it rests in a deep, cold sleep."', p:['At night, it rests','rests in a deep','a deep, cold sleep'],
+        keys:[{w:['night','dark','evening','nighttime','sunset','sundown','sun goes down','sun sets'], tip:'Tell when it happens.'},{w:['sleep','sleeps','rest','rests','asleep','nap','naps'], tip:'Tell what it does.'},{w:['deep','deeply','hard','sound','cold','chilly','heavy'], tip:'Tell what kind of sleep it is.'}],
+        own:true, min:5, max:20, model:'When it gets dark, the bird goes into a very deep sleep.',
+        say:'Write it your way. Keep the meaning true.', how:['Say what happens and when.','Use your own words, not the text\'s.']} ],
     done:'A *quote* is exact. *Own words* change the words, never the meaning.' });
 
   /* ---------- L05.08 Inference Ladder (discover; clues in the kitchen) ---------- */
@@ -125,14 +125,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards:['A note on the oven said, "Do not open!"','Ovens stay closed while food bakes.','Something is still baking.'], extra:['Ima likes to write notes.'],
         say:'Build the ladder: clue, what you know, inference.', how:['Start with the clue from the story.','Add what you know.','Then say what must be true.'],
         why:{q:'Why is "something is still baking" an inference, not a guess?', o:['A clue and what I know hold it up','The story says it word for word','It is a fun idea'], a:'A clue and what I know hold it up'}},
-      {type:'write', q:'What was Reuven doing? Write your inference and a clue.', p:['Reuven ran into class late.','His tzitzis were muddy.','He held a ball under his arm.','He was breathing hard.'],
-        keys:[{w:['played','playing','game','recess','soccer','football','catch','sports'], tip:'What was Reuven doing before class?'},{w:['muddy','mud','dirty','breathing','breath','ball'], tip:'Add a clue from the story.'}],
-        min:6, max:25, model:'Reuven was playing ball outside, because his tzitzis were muddy.',
-        say:'Write what Reuven was doing, with one clue.', how:['Pick a clue from the story.','Add what you know.','Write the inference.']},
       {type:'sort', story:'Reuven ran into class late. His tzitzis were muddy. He held a ball under his arm. He was breathing hard.', bins:['Inference','Wild guess'],
-        cards:[['Reuven played ball at recess.',0],['Reuven ran to get to class.',0],['Reuven will be a famous player.',1],['Reuven has a new puppy.',1]],
+        cards:[['Reuven played ball at recess.',0],['Reuven is tired from running.',0],['Reuven will be a famous player.',1],['Reuven has a new puppy.',1]],
         say:'Sort each idea: inference or wild guess.', how:['Look for a clue that holds it up.','No clue? It is a wild guess.'],
-        why:{q:'Why is "Reuven has a new puppy" a wild guess?', o:['No clue holds it up','Puppies are fun','It is too short'], a:'No clue holds it up'}} ],
+        why:{q:'Why is "Reuven has a new puppy" a wild guess?', o:['No clue holds it up','Puppies are fun','It is too short'], a:'No clue holds it up'}},
+      {type:'write', q:'What was Reuven doing? Write your inference and a clue.', p:['Reuven ran into class late.','His tzitzis were muddy.','He held a ball under his arm.','He was breathing hard.'],
+        keys:[{w:['played','playing','game','recess','soccer','football','catch','sports','run','running','rushed','kick','kicking','outside','basketball','baseball'], tip:'What was Reuven doing before class?'},{w:['muddy','mud','dirty','breathing','breath','ball'], tip:'Add a clue from the story.'}],
+        min:6, max:25, model:'Reuven was playing ball outside, because his tzitzis were muddy.',
+        say:'Write what Reuven was doing, with one clue.', how:['Pick a clue from the story.','Add what you know.','Write the inference.']} ],
     done:'Climb the ladder: a *clue*, what you *know*, then the *inference*.' });
 
   /* ---------- L05.09 Feelings Detective (story; Yechiel reads at the siyum) ---------- */
@@ -152,20 +152,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say:'Match each clue to its feeling.', how:['Picture someone doing it.','What would they feel?']} },
       { t:'Feelings can *change* in one story.',
         act:{type:'timeline', story:SIYUM.join(' '), start:'Yechiel stands up', end:'The siyum ends', cards:['Before he reads','While he reads','After he reads'],
-          events:[['nervous',0,'Look: his hands shook before he began.'],['brave',1,'Look: he swallowed hard and began.'],['proud',2,'Look: he grinned so wide his cheeks hurt.']],
+          events:[['nervous',0,'Look: his hands shook before he began.'],['focused',1,'Look: he read every word without a mistake.'],['proud',2,'Look: he grinned so wide his cheeks hurt.']],
           say:'Put each feeling at its time in the story.', how:['Find the clue for each feeling.','When did that clue happen?']} } ],
     play:[
       {type:'write', q:'How does Rabbi Toledano feel? Write the feeling and the clue.', p:SIYUM,
         traps:[{w:['sad','upset'], tip:'Look again: everyone is singing. Can tears be happy here?'}],
-        keys:[{w:['happy','proud','moved','glad','joy','joyful','touched','thankful','emotional'], tip:'Name a feeling.'},{w:['wiped','eyes','tears','crying','cried'], tip:'Add the clue from the story.'}],
+        keys:[{w:['happy','proud','moved','glad','joy','joyful','touched','thankful','emotional','nachas','naches','grateful','overjoyed','pleased','delighted'], tip:'Name a feeling.'},{w:['wiped','eyes','tears','crying','cried'], tip:'Add the clue from the story.'}],
         min:5, max:20, model:'Rabbi Toledano feels proud, because he wiped his eyes.',
         say:'Write the rebbe\'s feeling and your clue.', how:['Find Rabbi Toledano in the story.','What does he do?','Name the feeling it shows.'],
         why:{q:'Why can tears mean happy here?', o:['Everyone is singing at a happy siyum','Tears always mean sad','He is tired'], a:'Everyone is singing at a happy siyum'}},
       {type:'evidence', p:SIYUM, a:6, q:'Which family member is excited for Yechiel?', look:'a family member who is excited',
         say:'Tap the clue that shows who is excited.', how:['Find someone in Yechiel\'s family.','What does his body do?'],
         why:{q:'Why does that show excited?', o:['Jumping up and down shows excitement','Little brothers are loud','He is sitting still'], a:'Jumping up and down shows excitement'}},
-      {type:'edit', story:SIYUM.join(' '), t:'Moshe felt bored at the siyum.', fix:[{at:'bored', to:'excited', o:['sleepy','angry'], why:'He jumped up and down.', hint:'What did Moshe do?'}],
-        say:'Fix the feeling word so the clues prove it.', how:['Find what Moshe did.','Swap in the feeling it shows.']} ],
+      {type:'edit', story:SIYUM.join(' '), t:'At the end, the people in the room felt bored.', fix:[{at:'bored', to:'joyful', o:['sleepy','angry'], why:'They burst into singing.', hint:'What did the room do?'}],
+        say:'Fix the feeling word so the clues prove it.', how:['Find what the room did.','Swap in the feeling it shows.']} ],
     done:'No feeling word? Read the *body clues* and name the feeling.' });
 
   /* ---------- "How to do it" boxes for this unit's check questions (show the way, never the answer) ---------- */
