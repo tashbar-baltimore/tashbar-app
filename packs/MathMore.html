@@ -129,43 +129,43 @@ return MX(`${x} ate 1/${b} of a potato kugel. ${y} ate 1/${d} of the same size k
 'MATH.MEAS.L04.01':{name:'Area by Squares',
 how:['Area is how many unit squares cover a shape, with no gaps and no overlaps.','Count the squares inside: that is the area in square units.','A shape 3 squares long and 2 rows tall covers 6 square units.'],
 gen(){ const k=RI(0,2);
-if(k===0){ const r=RI(2,5), c=RI(2,7); return N('Each \u{1F7E9} is 1 square unit. What is the area of this rug?', r*c, `Count every square. Tip: count one row (${c}), then count by ${c}s for each row.`, {pic:rows('\u{1F7E9}',r,c)}); }
-if(k===1){ const r1=RI(1,3), c1=RI(4,7), r2=RI(1,3), c2=RI(2,c1-1); return N('Each \u{1F7E8} is 1 square unit. What is the area of this shape?', r1*c1+r2*c2, `Split it into two rectangles. Top part: ${r1} row${r1>1?'s':''} of ${c1}. Bottom part: ${r2} row${r2>1?'s':''} of ${c2}. Add them.`, {pic:rows('\u{1F7E8}',r1,c1)+'\n'+rows('\u{1F7E8}',r2,c2)}); }
-const r=RI(2,4), c=RI(3,6); return N(`${nm()} covers the sukkah floor with square mats. Each \u{1F7EB} is 1 square foot. What is the area of the floor in square feet?`, r*c, `Count every mat. ${r} rows with ${c} in each row.`, {pic:rows('\u{1F7EB}',r,c)}); }},
+if(k===0){ const r=RI(2,5), c=RI(2,5);   /* rows of 6+ wrap on a Chromebook and the drawing stops matching */ return N('Each \u{1F7E9} is 1 square unit. What is the area of this rug?', r*c, `Count every square. Tip: count one row (${c}), then count by ${c}s for each row.`, {pic:rows('\u{1F7E9}',r,c)}); }
+if(k===1){ const r1=RI(1,3), c1=RI(4,5), r2=RI(1,3), c2=RI(2,c1-1); return N('Each \u{1F7E8} is 1 square unit. What is the area of this shape?', r1*c1+r2*c2, `Split it into two rectangles. Top part: ${r1} row${r1>1?'s':''} of ${c1}. Bottom part: ${r2} row${r2>1?'s':''} of ${c2}. Add them.`, {pic:rows('\u{1F7E8}',r1,c1)+'\n'+rows('\u{1F7E8}',r2,c2)}); }
+const r=RI(2,4), c=RI(3,5); return N(`${nm()} covers the sukkah floor with square mats. Each \u{1F7EB} is 1 square foot. What is the area of the floor in square feet?`, r*c, `Count every mat. ${r} rows with ${c} in each row.`, {pic:rows('\u{1F7EB}',r,c)}); }},
 'MATH.MEAS.L04.02':{name:'Area by Multiplying',
 how:['Count the squares in one row: that is the length.','Count the rows: that is the width.','Area = length × width. 4 rows of 6 is 24 square units.'],
 gen(){ const l=RI(3,9), w=RI(2,6), k=RI(0,2);
-if(k===0) return N(`This rectangle is ${l} squares long and ${w} rows wide. What is its area?`, l*w, `Area = length ${X} width = ${l} ${X} ${w}.`, l*w<=40?{pic:rows('\u{1F7E6}',w,l)}:{});
+if(k===0) return N(`This rectangle is ${l} squares long and ${w} rows wide. What is its area?`, l*w, `Area = length ${X} width = ${l} ${X} ${w}.`, l<=5?{pic:rows('\u{1F7E6}',w,l)}:{});
 if(k===1) return N(`A table in the beis medrash is ${l} feet long and ${w} feet wide. What is its area in square feet?`, l*w, `Multiply length by width: ${l} ${X} ${w}.`);
 return N(`A rectangle has an area of ${l*w} square inches. One side is ${l} inches. How long is the other side?`, w, `${l} ${X} ? = ${l*w}. Think of the division fact ${l*w} ${D} ${l}.`); }},
 'MATH.MEAS.L04.03':{name:'Perimeter',
 how:['Perimeter is the distance all the way around a shape.','Add every side: a 5 by 3 rectangle is 5 + 3 + 5 + 3 = 16.','For a square, all 4 sides are the same: multiply one side by 4.'],
 gen(){ const k=RI(0,3);
-if(k===0){ const l=RI(3,12), w=RI(2,9); const pic=[rep('\u{1F7EB}',Math.min(l,10))].concat(Array(Math.min(w,5)-2>0?Math.min(w,5)-2:0).fill('\u{1F7EB}'+rep('⬜',Math.min(l,10)-2)+'\u{1F7EB}'),[rep('\u{1F7EB}',Math.min(l,10))]).join('\n');
- return N(`${nm()} walks all the way around a garden ${l} meters long and ${w} meters wide. How many meters does he walk?`, 2*(l+w), `Add all 4 sides: ${l} + ${w} + ${l} + ${w}.`, {pic}); }
+if(k===0){ const l=RI(3,12), w=RI(2,9);   /* no picture: a drawing of border squares could be counted as the perimeter (it is 4 short) */
+ return N(`${nm()} walks all the way around a garden ${l} meters long and ${w} meters wide. How many meters does he walk?`, 2*(l+w), `Add all 4 sides: ${l} + ${w} + ${l} + ${w}.`); }
 if(k===1){ const s=RI(2,12); return N(`A square challah board has sides of ${s} inches. What is its perimeter?`, 4*s, `A square has 4 equal sides: ${s} ${X} 4.`); }
-if(k===2){ const n=RI(3,6), sd=[...Array(n)].map(()=>RI(2,12)); return N(`A shape has ${n} sides: ${sd.join(' cm, ')} cm. What is its perimeter in cm?`, sd.reduce((p,c)=>p+c,0), 'Add up every side. Go one side at a time.'); }
+if(k===2){ const n=RI(3,6); let sd; do { sd=[...Array(n)].map(()=>RI(2,12)); } while(Math.max(...sd)*2>=sd.reduce((p,c)=>p+c,0));   /* a real shape: the longest side is shorter than all the others together */ return N(`A shape has ${n} sides: ${sd.join(' cm, ')} cm. What is its perimeter in cm?`, sd.reduce((p,c)=>p+c,0), 'Add up every side. Go one side at a time.'); }
 const l=RI(4,12), w=RI(2,l-1), P=2*(l+w); return N(`A rectangle has a perimeter of ${P} feet. Its length is ${l} feet. What is its width?`, w, `The two lengths make ${l} + ${l} = ${2*l}. The two widths make ${P} ${S} ${2*l}. Split that in half.`); }},
 'MATH.MEAS.L04.04':{name:'How Long Did It Take?',
 how:['Count from the start time to the end time.','Jump to the next hour first, then add the rest. 3:40 to 4:15 is 20 + 15 = 35 minutes.','60 minutes make 1 hour.'],
 gen(){ const h=RI(1,10), m=RI(0,11)*5+RI(0,4), e=RI(6,110), E=h*60+m+e, h2=Math.floor(E/60), m2=E%60, k=RI(0,2);
 const t1=tm(h,m), t2=tm(h2,m2), ev=PICK(['Mincha','the learning seder','the bus ride to yeshiva','baking challah','the Chumash shiur','the walk to shul']);
-const hint=m===0?`Count the minutes from ${t1}. 60 minutes is one hour.`:`From ${t1} to ${tm(h+1,0)} is ${60-m} minutes. Then count on to ${t2}.`;
+const hint=m===0?`Count the minutes from ${t1}. 60 minutes is one hour.`:h2===h?`Count on from ${t1} to ${t2}, by 5s, then by 1s.`:`From ${t1} to ${tm(h+1,0)} is ${60-m} minutes. Then count on to ${t2}.`;   /* no jump to the next hour when it ends in the same hour */
 if(k<2) return N(`${ev[0].toUpperCase()+ev.slice(1)} started at ${t1} and ended at ${t2}. How many minutes did it take?`, e, hint, {pic:`\u{1F552} ${t1}   ➡️   ${t2}`});
 return MX(`${ev[0].toUpperCase()+ev.slice(1)} starts at ${t1} and takes ${e} minutes. What time does it end?`, op(t2,[tm(h2,(m2+10)%60),tm(h2+1,m2),tm(h2,(m2+50)%60),tm(h2-1>0?h2-1:h2+2,m2)]), m===0?`Add ${e} minutes to ${t1}. Every 60 minutes is one more hour.`:`From ${t1}, ${60-m} minutes gets you to ${tm(h+1,0)}. Then add the rest of the ${e} minutes.`, {pic:`\u{1F552} ${t1}   ➕ ${e} min`}); }},
 'MATH.MEAS.L04.05':{name:'Liters and Grams',
 how:['Liters (L) measure how much liquid a container holds. A big water bottle holds about 1 liter.','Grams (g) and kilograms (kg) measure how heavy something is. A paper clip is about 1 gram; a big Gemara is about 1 kilogram.','Add and subtract liters, grams and kilograms like regular numbers.'],
 gen(){ const k=RI(0,3);
-if(k===0){ const [it,u]=PICK([['a bathtub full of water','liters'],['a pot of chicken soup','liters'],['a bucket of water','liters'],['a raisin','grams'],['a pencil','grams'],['a grape','grams'],['a watermelon','kilograms'],['a big bag of flour for challah','kilograms'],['a boy','kilograms']]);
+if(k===0){ const [it,u]=PICK([['the water in a bathtub','liters'],['the soup in a pot','liters'],['the water in a bucket','liters'],['how heavy a raisin is','grams'],['how heavy a pencil is','grams'],['how heavy a grape is','grams'],['how heavy a watermelon is','kilograms'],['how heavy a big bag of flour is','kilograms'],['how heavy a boy is','kilograms']]);
  return MX(`Which unit is best for measuring ${it}?`, op(u,['liters','grams','kilograms']), 'Liquid that fills a container: liters. Light things: grams. Heavy things: kilograms.'); }
 if(k===1){ const a=RI(2,12), b=RI(2,12); return N(`${nm()} pours ${a} liters of water into the urn for Shabbos, then ${b} liters more. How many liters are in the urn?`, a+b, `Put the two amounts together: ${a} + ${b}.`, {pic:'\u{1FAD7}'}); }
 if(k===2){ const a=RI(5,20), b=RI(1,a-1); return N(`A bag of flour weighs ${a} kilograms. ${nm()}'s father uses ${b} kilograms for challah. How many kilograms are left?`, a-b, `Start with ${a} and take away ${b}.`, {pic:'\u{1F35E}'}); }
-const g=RI(2,9)*100, n=RI(2,4); return N(`Each bag of pretzels weighs ${g} grams. How many grams do ${n} bags weigh?`, g*n, `${n} bags of ${g} grams: ${g} ${X} ${n}. Do ${g/100} ${X} ${n} first, then put two 0s on the end.`); }},
+const g=RI(2,9)*10, n=RI(2,4); return N(`Each small bag of pretzels weighs ${g} grams. How many grams do ${n} bags weigh?`, g*n, `${n} bags of ${g} grams: ${g} ${X} ${n}. Do ${g/10} ${X} ${n} first, then put one 0 on the end.`); }},   /* multiples of 10: Grade 3 (3.NBT.3) */
 'MATH.STAT.L04.01':{name:'Scaled Graphs',
 how:['Read the key first: each picture can stand for more than 1.','If each ⭐ = 5, then ⭐⭐⭐ = 15.','On a line plot, each ✖️ is one thing, placed above its measurement.'],
 gen(){ const k=RI(0,3);
-if(k<3){ const key=PICK([2,5,10]), lab=['Sun','Mon','Tue','Wed','Thu'].slice(0,RI(3,5)), c=lab.map(()=>RI(1,6)); let pic=lab.map((d,i)=>`${d}:  ${rep('⭐',c[i])}`).join('\n')+`\nKey: ⭐ = ${key} mishnayos`;
- const i=RI(0,lab.length-1); let j=RI(0,lab.length-1); while(j===i) j=RI(0,lab.length-1); if(c[j]===c[i]){ c[j]=c[i]>1?c[i]-1:c[i]+1; pic=lab.map((d,x)=>`${d}:  ${rep('⭐',c[x])}`).join('\n')+`\nKey: ⭐ = ${key} mishnayos`; }
+if(k<3){ const key=PICK([2,5,10]), lab=['Sun','Mon','Tue','Wed','Thu'].slice(0,RI(3,5)), c=lab.map(()=>RI(1,6)); let pic=`Key: ⭐ = ${key} mishnayos\n`+lab.map((d,i)=>`${d}:  ${rep('⭐',c[i])}`).join('\n');
+ const i=RI(0,lab.length-1); let j=RI(0,lab.length-1); while(j===i) j=RI(0,lab.length-1); if(c[j]===c[i]){ c[j]=c[i]>1?c[i]-1:c[i]+1; pic=`Key: ⭐ = ${key} mishnayos\n`+lab.map((d,x)=>`${d}:  ${rep('⭐',c[x])}`).join('\n'); }
  if(k===0) return N(`The class learned mishnayos each day. How many mishnayos on ${lab[i]}?`, c[i]*key, `Count the stars on ${lab[i]} (${c[i]}). Each star stands for ${key}, so count by ${key}s.`, {pic});
  if(k===1){ const hi=c[i]>=c[j]?i:j, lo=hi===i?j:i; return N(`How many more mishnayos on ${lab[hi]} than on ${lab[lo]}?`, (c[hi]-c[lo])*key, `${lab[hi]} has ${c[hi]-c[lo]} more stars than ${lab[lo]}. Each star is ${key}.`, {pic}); }
  return N('How many mishnayos did the class learn in all these days?', c.reduce((p,x)=>p+x,0)*key, `Count all the stars, then multiply by ${key} (each star is ${key}).`, {pic}); }
@@ -293,7 +293,7 @@ re:['A different way: think money. 4/10 of a dollar is 4 dimes, 40 cents. 40/100
 gen(){ const k=RI(0,4); const t=RI(1,9), h=RI(1,99);
  if(k===0) return ND5(`${t}/10 = ?/100. What number goes in the box?`, t*10, 'Tenths to hundredths: multiply the top and the bottom by 10.', `10 × 10 makes 100 on the bottom.\nDo the same to the top: ${t} × 10.\nNow type it.`);
  if(k===1){ if(t*10+h>=100) return this.gen(); return ND5(`${t}/10 + ${h}/100 = ? Type a fraction like 63/100.`, (t*10+h)/100, 'Change the tenths to hundredths first, then add the tops.', `Change ${t}/10 into hundredths: ${t} × 10 over 100.\nAdd it to ${h}/100: add the tops.\nKeep 100 on the bottom. Now type it.`); }
- if(k===2) return ND5(`Write ${h}/100 as a decimal.`, h/100, 'Hundredths fill two places after the decimal point.', `Hundredths take two places after the point.\nWrite 0, a point, then ${h<10?'0 and '+h:h}.\nNow type it.`);
+ if(k===2) return ND5(`Write ${h}/100 as a decimal.`, h/100, 'Hundredths fill two places after the decimal point.', `Hundredths take two places after the point.\n${h<10?'Fewer than 10 hundredths? The first place after the point is a 0.':'The top number fills both places.'}\nNow type it.`);
  if(k===3) return ND5(`0.${t} = ?/100. What number goes in the box?`, t*10, '0.' + t + ' is ' + t + ' tenths. Each tenth is 10 hundredths.', `0.${t} means ${t} tenths.\nEach tenth is 10 hundredths: multiply ${t} × 10.\nNow type it.`);
  let a=RI(1,9)/10, b=RI(1,99)/100; if(Math.abs(a-b)<1e-9) return this.gen(); const A=String(a), B=String(b); const big=a>b?A:B, sm=a>b?B:A; return MD5(`Which decimal is greater: ${A} or ${B}?`, [big, sm], 'Write both with two places (add a 0 to tenths), then compare.', `Give both numbers two places after the point.\nCompare them like whole numbers of hundredths.\nNow tap the greater one.`); }},
 
