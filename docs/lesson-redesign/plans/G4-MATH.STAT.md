@@ -1,0 +1,43 @@
+# G4-MATH.STAT: Grade 4 line plots in eighths (MATH.STAT.L05.01), Round 2 unit plan
+
+**What the HoS asked for, in his words:** "Boys learning and producing: building, explaining, solving. No repetition, no routine, not so much judging."
+**The one-line check:** a Grade 4 boy BUILDS a line plot from a list of lengths in eighths, reads the tallest stack, SUBTRACTS the lengths (not the Xs) to find the spread, and ADDS a stack (as many copies of the length as there are Xs) to find a total, even past one whole.
+
+## Read this first
+- One lesson: `MATH.STAT.L05.01` in its own unit file `src/U_G4_MATH_STAT.html` (`L()`), which replaces the Round 1 version in `src/OneBiteDataMath2.html`. Not on the quality baseline.
+- **Check questions** come from the generator in `packs/MathMore.html` ('MATH.STAT.L05.01', 4 branches). Every branch writes a line plot of 4 lengths in eighths, next to each other (st/8 to st+3/8), 1-5 Xs each, about bean sprouts, rainfall, ribbon scraps or crayon pieces: (0) how many measured v/8 (type a number); (1) largest minus smallest (type a fraction; always 3/8); (2) the total of all the v/8 measurements together (type n × v/8, often past 1, e.g. 15/8); (3) which length happened most often (tap; ties are re-drawn). All fair: one answer, a typed fraction is read as its value (15/8 and 1 7/8 both count), nothing printed. The lesson teaches each without its numbers or its setting.
+- **Kit:** graph (line), fbar, write, findall, tiles: all DONE. No kind twice. New kit kinds used: graph, fbar, write (PATTERNS "reach for": write, graph, fbar).
+
+## The plan
+| | **MATH.STAT.L05.01 Saba's Candle Stubs** |
+|---|---|
+| Skill | Make a line plot of measurements in eighths; read how many and most often; find largest minus smallest and the total of a stack (4.MD.4) |
+| What an expert does | Puts one X above each length on a line marked in eighths; reads a stack's height as "how many"; the tallest stack is "most often"; subtracts the lengths under the Xs for the spread (never the X counts); adds the length once for each X for a total (eighths stay eighths; 8/8 is one inch) |
+| Method | I do: a finished plot next to its list (learn 1), he finds every 2/8 stub on the list and sees they are the 4 Xs above 2/8. The one mistake that matters (subtracting Xs) as the Who's right. Concrete: he shades four 2/8 stubs into one inch (fbar), then sees 3 × 5/8 = 15/8 past one whole. You do: he builds a plot from a list of 10, builds the total of a stack step by step, writes the spread in a sentence |
+| Style | `story` (one story runs through: Saba melts candle stubs into new candles; G3-MATH.STAT before it is `build`) |
+| Setting (A7) | After Chanukah, Saba (Sefardi grandfather) and Netanel measure the leftover candle stubs to melt them into new candles; Yehuda and Ovadia in the Who's right. Not sprouts, rain, ribbons or crayons (the check), not the bonfire (G3) |
+| Hook | `puzzle`, no buttons · scene 🕯️🕯️🕯️🕯️ "Four stubs, each 2/8 inch tall"; t "After Chanukah, Saba melts four short *stubs* into one candle." q "How tall is the new candle?" pay "Four 2/8s make *8/8*: one whole *inch*!" |
+| Learn | 1. m line plot (1/8: 2, 2/8: 4, 3/8: 2) + findall on Netanel's list of 8: "Tap every stub that is 2/8 inch." (t "Each *X* is one stub. The *tallest stack* came most often.") 2. Who's right: "Longest stub: 3/8 inch, 2 Xs. Shortest: 1/8 inch, 2 Xs. How much longer?" Yehuda "2 − 2 = 0. Same length!" / Ovadia "3/8 − 1/8 = 2/8 inch" (right): "Subtract the *lengths* under the Xs, not the Xs." 3. fbar: shade 2 eighths for each of four stubs = 8/8, one inch (the hook, solved by hand). 4. m scene: "More than 8 eighths? Keep counting. Three *5/8* stubs make *15/8*." |
+| Try it | 1. graph line: 10 stubs from the second box (2/8: 1, 3/8: 2, 4/8: 4, 5/8: 2, 6/8: 1), he crosses off and builds; why "Why is the 4/8 stack the tallest?" (came the most times / is the longest / is in the middle). 2. tiles: the four 4/8 stubs into one candle: 4/8 + 4/8 + 4/8 + 4/8 = 16/8 = 2 inches (extra "= 16/32", "= 4 inches"); why "Why is it 16/8, not 16/32?" 3. write: "How much longer is the longest stub than the shortest?" key 4/8 (or 1/2, half) and longer; model "The longest stub is 4/8 inch longer." |
+| Real making | fbar (learn 3), graph (Try 1), write (Try 3): 3 |
+| Judging | one Who's right (Xs vs lengths: the heart of the spread question) |
+| Song or move | none (Grade 4) |
+| Tap the reason (E45) | Try 1 and Try 2 |
+| Retrieval | adding fractions with the same bottom (MATH.FRAC, Grade 4: 4/8 + 4/8 ...) and the Grade 3 line plot (MATH.STAT.L04.01) |
+| New words (Grade 4, at most 3) | *stub* (with the 🕯️ picture), *line plot* (from Grade 3), *eighths* |
+| Done | "Each *X* is one stub. Add and subtract the *lengths*, not the Xs." |
+
+## Which check question each part teaches
+- How many measured v/8: learn 1 (the 2/8 stubs on the list are the 4 Xs), Try 1 (he builds every stack).
+- Largest minus smallest: Who's right (lengths, not Xs), Try 3 (he writes it).
+- Total of a stack: hook, learn 3 (8/8 shaded), learn 4 (15/8, past one whole), Try 2 (16/8; eighths stay eighths).
+- Most often: learn 1 (tallest stack), Try 1's tap-the-reason (most times, not the longest).
+
+## Read-aloud check
+Words a Grade 4 boy reads alone: stub (taught with the picture), line plot, eighths, longest, shortest, stack, measures, melts, height. Sentences 10 words or fewer. No school words (identify, determine ...).
+
+## Capped list and patterns
+No hop, no order strip, tiles once, no sort or match, no storymap or barmodel. Hook without buttons. One judging screen. Big models: the line plot he builds fills the work area; the fbar is the whole work area.
+
+## Visual support
+The line plot itself is the picture: he builds it from a list (Try 1) and reads it on every later screen; the fbar shows the stubs joined into one inch.
