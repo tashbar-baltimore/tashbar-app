@@ -7,11 +7,11 @@ module.exports = async function (pg, shots) {
   const r = await pg.evaluate(async () => {
     const out = { bad: [], kinds: {}, shots: [] }, sleep = ms => new Promise(x => setTimeout(x, ms));
     for (let i = 0; i < 100 && !(window.TLCORE && TLCORE.actsJoined); i++) await sleep(50);
-    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'partition'];
+    const KINDS = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'partition'];
     KINDS.forEach(k => { if (!OBK.types[k]) out.bad.push(k + ' did not join the Activity Kit'); });
     /* bad data is refused */
     const badData = { evidence: { type: 'evidence', p: ['One.'], a: 0, q: 'x' }, combine: { type: 'combine', a: 'A.', b: 'B.', o: ['and', 'but'], j: 'so' }, storymap: { type: 'storymap', slots: ['Who'], cards: ['x'] },
-      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } , area: { type: 'area', w: 9, h: 2 }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] }, sequence: { type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds' }, { pic: 'no-such-picture', cap: 'A sprout' }, { pic: 'pea-plant-flowers', cap: 'Flowers' }] }, voice: { type: 'voice', text: 'Too short.' }, partition: { type: 'partition', rows: 1, cols: 1 } };
+      parts: { type: 'parts', parts: ['un', 'kind'] }, cloze: { type: 'cloze', t: 'No gap here.', o: ['a', 'b'], a: 'a' }, dictation: { type: 'dictation', hear: 'The cat sat.', w: ['The', 'dog', 'sat.'] }, order: { type: 'order', steps: ['only one'] }, map: { type: 'map', map: 'moon', steps: [] }, timeline: { type: 'timeline', cards: ['A'], events: [] }, label: { type: 'label', pic: 'plant', spots: [{ at: 'flower' }, { at: 'flower' }] }, organizer: { type: 'organizer', shape: 'chain', cards: ['only one'] }, graph: { type: 'graph', kind: 'bar', cats: ['A'], data: [1] } , fbar: { type: 'fbar', d: 12, a: 1 }, write: { type: 'write', q: 'Write a headline.', keys: [['seed', 'seeds']], model: 'Water is good for plants.' } , area: { type: 'area', w: 9, h: 2 }, edit: { type: 'edit', t: 'The cat sat.', fix: [{ at: 'dog', to: 'cat', o: ['cow'] }] }, sequence: { type: 'sequence', steps: [{ pic: 'pea-pod-open', cap: 'Seeds' }, { pic: 'no-such-picture', cap: 'A sprout' }, { pic: 'pea-plant-flowers', cap: 'Flowers' }] }, voice: { type: 'voice', text: 'Too short.' }, clock: { type: 'clock', h: 13, m: 0 } };
     KINDS.forEach(k => { if (!OBK.err(badData[k], 'B23')) out.bad.push(k + ': bad data was not refused'); });
     /* the organizer refuses each kind of bad data, and names it */
     [{ type: 'organizer', shape: 'tree', cards: ['a', 'b'] }, { type: 'organizer', shape: 'compare', cols: ['A', 'B'], rows: ['x'], cards: ['1', '2', '3'] },
@@ -51,6 +51,28 @@ module.exports = async function (pg, shots) {
       T('w', 5); const r = T('fx', s.ch[1].indexOf('went')); if (r !== 'ok' || !/went/.test(V()) || !/You fixed every mistake/.test(V())) e.push('fixing the last mistake did not finish');
       { const s2 = OBK.init(d); OBK.tap(d, s2, 'w', '6', null, {}); if (!/^“home” is right/.test(s2.msg)) e.push('a right word with its period must be named without it (got "' + s2.msg + '")'); }
       e.forEach(x => out.bad.push('edit: ' + x)); }
+    { /* edit mode:'weak' (KIT-WISHLIST 19): weak words, not mistakes; any strong word that fits (to or ok) is right; nothing calls the old word wrong */
+      const e = [], W = (x) => Object.assign({ type: 'edit', mode: 'weak', t: 'Bubby gave us a nice blanket.' }, x);
+      [W({ mode: 'strong', fix: [{ at: 'nice', to: 'cozy', o: ['okay'] }] }), { type: 'edit', t: 'Bubby gave us a nice blanket.', fix: [{ at: 'nice', to: 'cozy', ok: ['warm'], o: ['okay'] }] },
+       W({ fix: [{ at: 'nice', to: 'cozy', ok: 'warm', o: ['okay'] }] }), W({ fix: [{ at: 'nice', to: 'cozy', ok: ['warm', 'soft', 'snug'], o: ['okay'] }] }), W({ fix: [{ at: 'nice', to: 'cozy', ok: ['okay'], o: ['okay'] }] }),
+       W({ fix: [{ at: 'nice', to: 'cozy', ok: ['cozy'], o: ['okay'] }] }), W({ fix: [{ at: 'nice', to: 'cozy', ok: ['warm'], o: ['okay'], hint: 'Is it warm?' }] }),
+       W({ fix: [{ at: 'nice', to: 'cozy', ok: ['warm'], o: ['okay'], why: 'Cozy shows how it feels.' }] })].forEach(d => { if (!OBK.err(d, 'E45')) e.push('bad data was not refused (' + JSON.stringify(d) + ')'); });
+      const d = W({ t: 'Bubby gave us a nice blanket. The soup was good.', fix: [{ at: 'nice', to: 'cozy', ok: ['warm'], o: ['delicious', 'okay'], why: 'Now you can feel the blanket.', hint: 'How does a blanket feel?' }, { at: 'good', to: 'steaming', o: ['fine', 'freezing'] }] });
+      if (OBK.err(d, 'E45')) e.push('refused good data: ' + OBK.err(d, 'E45'));
+      const s = OBK.init(d), V = () => OBK.view(d, s, {}), T = (a, k) => OBK.tap(d, s, a, String(k), null, {});
+      if (!/^Find the two weak words\. Make each one stronger\.$/.test(OBK.say(d))) e.push('the say line must ask for weak words to make stronger (got "' + OBK.say(d) + '")');
+      if (!/tells very little/.test(OBK.types.edit.how(d)) || /wrong/.test(OBK.types.edit.how(d))) e.push('the how line must talk about weak words, never wrong ones');
+      if (!/Made 0 of 2 words stronger/.test(V()) || /mistake/i.test(V())) e.push('the screen must count words made stronger and never say mistake');
+      if (T('w', 0) !== 'bump' || !/^“Bubby” is fine\. Look for a word that tells very little\.$/.test(s.msg)) e.push('a word not on the list must be "fine", not "right ... sounds wrong" (got "' + s.msg + '")');
+      T('w', 4); if (!/Pick a stronger word for “nice”/.test(V())) e.push('the tray must ask for a stronger word');
+      if (s.ch[0].length !== 4 || s.ch[0].indexOf('warm') < 0) e.push('the tray must hold to, ok and o (got ' + s.ch[0].join(', ') + ')');
+      if (T('fx', s.ch[0].indexOf('delicious')) !== 'bump' || !/^“delicious” does not show this moment\. How does a blanket feel\?/.test(s.msg)) e.push('a word that does not fit must be a miss that says it does not show this moment, with its hint (got "' + s.msg + '")');
+      if (T('fx', s.ch[0].indexOf('warm')) !== undefined || !s.done[0]) e.push('an ok word that fits (warm) was not accepted');
+      if (!/cke-w fixed weak" aria-label="made stronger: warm"><i aria-hidden="true">nice<\/i>warm/.test(V()) || /<s[ >]/.test(V())) e.push('the swap must show "warm" with the old word in grey, never crossed out (and not the to word cozy)');
+      if (!/✓ warm/.test(V())) e.push('the top panel must show the word he picked');
+      T('w', 9); const r = T('fx', s.ch[1].indexOf('steaming')); if (r !== 'ok' || !/Every word paints a picture now/.test(V())) e.push('the last swap did not finish with "Every word paints a picture now"');
+      const ds = W({ fix: [{ at: 'nice', to: 'cozy', o: ['okay'] }] }); if (OBK.say(ds) !== 'Find the weak word. Make it stronger.') e.push('one weak word: the say line is wrong (' + OBK.say(ds) + ')');
+      e.forEach(x => out.bad.push('edit weak: ' + x)); }
     /* drag: a card dropped on a box goes in; dropped on a filled-in example box it does not */
     { const d = { type: 'organizer', shape: 'chain', cards: ['A1', 'B2', 'C3'], show: [0] }, s = OBK.init(d), j = s.pool.indexOf('B2');
       OBK.tap(d, s, 'card', j, { a: 'slot', k: 0 }); if (s.at[0] !== -1) out.bad.push('organizer: a card dropped on an example box went in');
@@ -115,6 +137,30 @@ module.exports = async function (pg, shots) {
       if (!(window.OB && OB.model && /ckg-c/.test(OB.model(m)))) out.bad.push('graph: the ' + kd + ' picture did not draw on a learn card'); });
     if (!(window.OB && OB.model) || !/cko-chain/.test(OB.model({ type: 'organizer', shape: 'chain', cards: ['The heater broke.', 'The shul got cold.'] }))) out.bad.push('organizer: a learn card m:{type:organizer} did not draw in the lesson player');
     if (!(window.TLCORE && TLCORE.orgModel && /cko-slot/.test(TLCORE.orgModel({ type: 'organizer', shape: 'web', center: 'Frogs live two lives', cards: ['in water', 'on land'] })))) out.bad.push('organizer: the learn-card picture (m:{type:organizer}) did not draw');
+    /* the clock (KIT-WISHLIST line 10): bad data refused and named; geared hands; each miss teaches; the elapsed counter */
+    [{ type: 'clock', h: 0, m: 0 }, { type: 'clock', h: 3, m: 60 }, { type: 'clock', h: 3, m: 7 }, { type: 'clock', h: 3, m: 35, step: 15 }, { type: 'clock', h: 3, m: 0, step: 7 },
+     { type: 'clock', h: 3, m: 0, add: 0 }, { type: 'clock', h: 3, m: 0, add: 720 }, { type: 'clock', h: 3, m: 0, add: 25, step: 15 }, { type: 'clock', h: 2.5, m: 0 }].forEach(d => { if (!OBK.err(d, 'B23')) out.bad.push('clock: bad data was not refused (' + JSON.stringify(d) + ')'); });
+    { const C = OBK.types.clock, d = { type: 'clock', h: 7, m: 35 }, s = OBK.init(d); OBK.tap(d, s, 'mf'); OBK.tap(d, s, 'mf'); OBK.tap(d, s, 'mf'); const hd = C.hands(d, s);
+      if (hd.min !== 90 || Math.abs(hd.hour - 7.5) > 1e-9) out.bad.push('clock: moving the long hand 15 minutes did not move the short hand 7.5 degrees (geared) ' + JSON.stringify(hd));
+      OBK.tap(d, s, 'hf'); if (C.hands(d, s).min !== 90 || Math.abs(C.hands(d, s).hour - 37.5) > 1e-9) out.bad.push('clock: the hour arrow moved the long hand, or the short hand the wrong way');
+      if (/7:35/.test(OBK.view(d, Object.assign(OBK.init(d), { t: 455, moved: true }), {}))) out.bad.push('clock: the answer is printed on the screen while he must find it');
+      if (!/ckc-read/.test(OBK.view(d, s, { guided: true }))) out.bad.push('clock: no digital time in "Do it with me"');
+      const msg = (dd, t) => (OBK.types.clock.judge(dd, Object.assign(OBK.init(dd), { t, moved: true })) || {}).msg || '';
+      if (!/Swap them/.test(msg({ type: 'clock', h: 3, m: 0 }, 15))) out.bad.push('clock: swapped hands (12:15 for 3:00) did not say "Swap them" (' + msg({ type: 'clock', h: 3, m: 0 }, 15) + ')');
+      [[{ type: 'clock', h: 7, m: 40 }, 455], [{ type: 'clock', h: 8, m: 45 }, 520], [{ type: 'clock', h: 12, m: 30 }, 180], [{ type: 'clock', h: 6, m: 0 }, 90]].forEach(([dd, t]) => { if (/Swap them/.test(msg(dd, t))) out.bad.push('clock: "Swap them" said when the hands are not swapped (' + dd.h + ':' + dd.m + ' with his clock at ' + t + ' minutes)'); });
+      if (/count by 5s/.test(msg({ type: 'clock', h: 7, m: 30 }, 420))) out.bad.push('clock: a half-hour clock must not say "count by 5s"');
+      { const cm = TLCORE.clockModel({ type: 'clock', h: 7, m: 45 }); if (!/ckc-still/.test(cm) || !/between 7 and 8/.test(cm)) out.bad.push('clock: the still clock picture (m:{type:clock}) did not draw 7:45 with the short hand between 7 and 8');
+        if (TLCORE.clockModel({ type: 'clock', h: 13, m: 0 })) out.bad.push('clock: the still clock picture drew bad data');
+        if (!/ckc-sm/.test(OBK.pic('clock:7:45'))) out.bad.push('clock: pic "clock:7:45" (a still clock on a card) did not draw a clock');
+        if (!/^Show /.test(OBK.say({ type: 'clock', h: 2, m: 15, add: 45 }))) out.bad.push('clock: the elapsed say line must start with an action word'); }
+      { const ce = { type: 'clock', h: 9, m: 5, add: 45 }; if (!/Count the minutes/.test(OBK.types.clock.how(ce)) || /next hour/.test(OBK.types.clock.how(ce))) out.bad.push('clock: the elapsed "How to do it" must not send him to the next hour first'); }
+      if (!/just before 3\. It is still the 2 o.clock hour/.test(msg({ type: 'clock', h: 2, m: 50 }, 230))) out.bad.push('clock: 3:50 for 2:50 did not get the next-hour message (' + msg({ type: 'clock', h: 2, m: 50 }, 230) + ')');
+      if (!/hour is right/.test(msg({ type: 'clock', h: 2, m: 50 }, 160))) out.bad.push('clock: right hour, wrong minutes did not say the hour is right');
+      if (!/long hand is right/.test(msg({ type: 'clock', h: 2, m: 50 }, 350))) out.bad.push('clock: right minutes, wrong hour did not say the long hand is right');
+      const e = { type: 'clock', h: 2, m: 15, add: 45 }, es = OBK.init(e); OBK.tap(e, es, 'mf'); OBK.tap(e, es, 'mf');
+      if (!/\+30 minutes/.test(OBK.view(e, es, {})) || !/ckc-arc/.test(OBK.view(e, es, {}))) out.bad.push('clock: elapsed shows no +30 minutes counter or no shaded arc');
+      const ej = OBK.judge(e, es); if (ej.ok || !/30 minutes.*15 minutes more/.test(ej.msg)) out.bad.push('clock: an elapsed miss did not say how far he went and how far to go (' + ej.msg + ')');
+      OBK.tap(e, es, 'drag', '45'); if (!OBK.judge(e, es).ok) out.bad.push('clock: a drag to 45 minutes later was not accepted'); }
     /* write: fair answers pass and bad ones are refused (two strict reviews, 2026-11-29); every miss says what to do */
     { const W = OBK.types.write, kite = { type: 'write', what: 'GIST', q: 'Write the GIST.', min: 6, max: 18, model: "Shimon's kite got stuck in a tree, and his brother helped get it down.",
         keys: [{ neg: false, w: ['kite', 'kit'], tip: 'Look again: name it.' }, { neg: false, w: ['stuck', 'caught', 'tangled', 'trapped', 'in a tree', 'in the tree', 'from the tree', 'out of the tree', 'into a tree'], tip: 'Look again: add the problem.' },
@@ -299,7 +345,8 @@ module.exports = async function (pg, shots) {
       seqShow: [{ type: 'sequence', steps: [{ pic: 'hen-in-nest-box-with-eggs', cap: 'A hen waits by her eggs' }, { pic: 'chick-hatching-egg', cap: 'A chick hatches' }, { pic: 'yellow-chicks-eggshells', cap: 'Chicks dry off' }], show: [0] }, null, 'sq'],
       partition: [{ type: 'partition', rows: 3, cols: 4, unit: 'tiles' }, null, 'pt'], partNone: [{ type: 'partition', rows: 2, cols: 2, ask: 'none' }, null, 'pt'],
       voice: [{ type: 'voice', text: 'Mendy and Yossi / swept the porch / after lunch.', focus: 'scoops', q: 'Read it in scoops: who, did what, when.' }, null, 'vo'],
-      write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'] };
+      write: [{ type: 'write', q: 'Write a headline for this paragraph.', what: 'headline', p: ['Seeds need water.', 'Then they sprout.'], keys: [{ w: ['seed', 'seeds'], tip: 'Look again: what is it about? Name it.' }, { w: ['grow', 'sprout'], tip: 'Look again: what do the seeds do? Add it.' }], min: 3, max: 10, bank: ['seeds', 'sprout', 'water'], model: 'Seeds sprout when they get water.' }, null, 'wr'],
+      clock: [{ type: 'clock', h: 7, m: 35 }, null, 'ck'], clockAdd: [{ type: 'clock', h: 2, m: 15, add: 45 }, null, 'ck'] };
     Object.keys(F).forEach(k => { const e = OBK.err(F[k][0], 'B23'); if (e) out.bad.push('test fixture ' + k + ' is refused by its own kind (' + e + '): it would never be played'); });
     const app = document.getElementById('app'), Q = s => app.querySelector(s), click = el => { if (!el || el.disabled) return false; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; };   /* a pie slice is an SVG shape: no .click() */
     /* one tap toward solving the current screen of one of the new kinds */
@@ -351,6 +398,13 @@ module.exports = async function (pg, shots) {
         if (d.x && s.rel !== wantRel) return click(Q('[data-obk=rel][data-k="' + wantRel + '"]')) ? 'rel' : 'no rel';
         if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; }
         return chk(); }
+      if (f[2] === 'ck') { const C = OBK.types.clock, st = C.step(d), el = d.add != null, wr = wrongOnce && !s.__w;   /* the wrong try: one step off (same hour), then Check */
+        if (el) { const want = d.add - (wr ? st : 0); if (s.e !== want) return click(Q('[data-obk=' + (s.e < want ? 'mf' : 'mb') + ']')) ? 'hand' : 'no hand';
+          if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
+        const g = C.goal(d), want = wr ? (g % 60 >= st ? g - st : g + st) : g, t = s.t;
+        if (t !== want) { const dm = ((want % 60) - (t % 60) + 60) % 60; if (dm) return click(Q('[data-obk=' + (dm <= 30 ? 'mf' : 'mb') + ']')) ? 'hand' : 'no hand';
+          const dh = ((want - t) + 720) % 720; return click(Q('[data-obk=' + (dh <= 360 ? 'hf' : 'hb') + ']')) ? 'hand' : 'no hand'; }
+        if (wr) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
       if (f[2] === 'org') { const n = d.cards.length, sh = {}; (d.show || []).forEach(i => { sh[i] = 1; }); const open = [...Array(n).keys()].filter(i => !sh[i]);
         if (OBK.ready(d, s)) { if (wrongOnce && !s.__w) { s.__w = 1; return chk() === 'check' ? 'wrong' : 'no check'; } return chk(); }
         const i = open.find(x => s.at[x] < 0), want = String(wrongOnce && !s.__w ? ((d.extra || []).length && i === open[0] ? d.extra[0] : d.cards[open[(open.indexOf(i) + 1) % open.length]]) : d.cards[i]);   /* the wrong try puts a decoy in the first box when there is one */
@@ -403,6 +457,7 @@ module.exports = async function (pg, shots) {
                     { do: ['write', 'cloze'], your: ['order', 'write', 'combine', 'parts', 'storymap'], wrongAt: { do0: 1 } },
                     { do: ['sequence', 'cloze'], your: ['seqCycle', 'seqShow', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your0: 1, your1: 1 } },
                     { do: ['voice', 'cloze'], your: ['order', 'voice', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, your1: 1 } },
+                    { do: ['clock', 'cloze'], your: ['clockAdd', 'order', 'clock', 'evidence', 'combine'], wrongAt: { do0: 1, your0: 1 } },
                     { do: ['partition', 'cloze'], your: ['partNone', 'order', 'evidence', 'combine', 'parts'], wrongAt: { do0: 1, do1: 1 } } ];
     for (const plan of plans) {
       ONE_BITE[FIX] = Object.assign({}, base, { do: plan.do.map(k => Object.assign({}, F[k][0])), your: plan.your.map(k => Object.assign({}, F[k][0])) });
@@ -440,9 +495,9 @@ module.exports = async function (pg, shots) {
     return out;
   }).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], kinds: {}, shots: [] }));
   r.bad.forEach(b => fails.push('new activity kinds: ' + b));
-  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'partition'].filter(k => !r.kinds[k]);
+  const missing = ['evidence', 'combine', 'storymap', 'parts', 'cloze', 'dictation', 'order', 'map', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'write', 'area', 'edit', 'sequence', 'voice', 'clock', 'partition'].filter(k => !r.kinds[k]);
   const noShape = ['chain', 'compare', 'web', 'mountain', 'page'].filter(k => !(r.shapes || {})[k]); if (!r.bad.length && noShape.length) fails.push('new activity kinds: organizer shapes never played: ' + noShape.join(', '));
   if (missing.length) fails.push('new activity kinds: never played: ' + missing.join(', '));
-  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way, cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off) and equal rows and columns (partition) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
+  if (!fails.length) oks.push('new activity kinds: evidence, combine, story map, word parts, fill the gap, dictation, story order, the build-a-map map, the timeline, label-the-picture, the organizer (chain, compare, web, mountain, page), build-a-graph (bar, picture, line plot), fraction bars, short writing (typed, checked for key ideas, then compared with one good way), cover-the-area, fix-the-mistakes (edit), real pictures put in order, read-it-out-loud (voice, microphone off) and the clock (set the hands, elapsed time) play by tap inside the real lesson player to "mastered"; misses say what to do; bad data refused');
   return { fails, oks };
 };
