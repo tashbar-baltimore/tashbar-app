@@ -978,8 +978,8 @@
   function s3InNext(d, s) { var O = S3_IN[d.model].order; return d.task === 'explore' ? O.filter(function (p) { return d.parts[p] && !s.seen[p]; })[0] : O[s.found.length]; }
   function s3InTag(d, g, k, cutOpen) { var M = g.M, F = g.faces, r;   /* where a layer's name tag (and the test's finger) goes */
     if (k === M.order[0]) { var top = g.V(g.su(0, 90)); if (!cutOpen || d.model === 'earth') { var best = null;   /* the outside: a point that faces him, not cut away, well inside the outline */
-        for (var f = -180; f < 180; f += 10) { if (cutOpen && f > M.cut[0] - 15 && f < M.cut[1] + 15) continue; var p = g.V(g.su(f, 15)); if (p[2] > 0 && (!best || Math.abs(p[0]) < Math.abs(best[0]))) best = p; }
-        if (best && cutOpen) { var l = Math.abs(best[0]) / g.R; if (l < 0.76) best = [best[0] * 0.76 / Math.max(l, 0.01), best[1]]; }
+        for (var f = -180; f < 180; f += 10) { if (cutOpen && f > M.cut[0] - 15 && f < M.cut[1] + 15) continue; var p = g.V(g.su(f, cutOpen ? 40 : 15)); if (p[2] > 0 && (!best || Math.abs(p[0]) < Math.abs(best[0]))) best = p; }
+        if (best && cutOpen) { var l = Math.abs(best[0]) / g.R; if (l < 0.62) best = [best[0] * 0.62 / Math.max(l, 0.01), best[1]]; }
         return best ? [best[0], best[1]] : g.push(top[0], top[1]); }
       var tp = g.push(top[0], top[1]), l = Math.sqrt(tp[0] * tp[0] + tp[1] * tp[1]) || 1; return [tp[0] * (1 + 12 / l), tp[1] * (1 + 12 / l)]; }   /* the open seed: just outside its edge */
     if (d.model === 'seed') { if (k === 'food') return F[0].at(0.45 * F[0].hm, 0.15 * F[0].vm);
@@ -1010,7 +1010,8 @@
         O.forEach(function (k) { var r = M.r[k]; if (!r) return; h += '<path class="s3i-p' + s3InCls(d, s, k, c) + '" d="' + s3D(s3Ring(F, r[0], r[1], whole)) + '" fill="' + M.fill[k] + '"' + lab(k) + '/>'; });
         h += '<path d="' + s3D(s3Ring(F, 0, 1, whole)) + '" fill="#1C2C48" fill-opacity="' + sh + '" pointer-events="none"/>';
         if (!earth) { var pc = s3InCls(d, s, 'plant', c); h += '<g' + lab('plant') + '>' + S3_PLANT.map(function (a, i) { return '<path class="s3i-p s3i-pl' + pc + '" d="' + s3Shape(F, g.R, a) + '" fill="' + S3_PLANT_LOOK[i][0] + '" style="stroke:' + (pc ? '' : S3_PLANT_LOOK[i][1]) + '"/>'; }).join('') +
-          S3_VEIN.map(function (v) { var a = F.at(v[0] * g.R, v[1] * g.R), b = F.at(v[2] * g.R, v[3] * g.R); return '<path d="M' + s3F(a[0]) + ' ' + s3F(a[1]) + 'L' + s3F(b[0]) + ' ' + s3F(b[1]) + '" stroke="#6E8E3A" stroke-width="1.2" fill="none" pointer-events="none"/>'; }).join('') + '</g>'; }
+          S3_VEIN.map(function (v) { var a = F.at(v[0] * g.R, v[1] * g.R), b = F.at(v[2] * g.R, v[3] * g.R); return '<path d="M' + s3F(a[0]) + ' ' + s3F(a[1]) + 'L' + s3F(b[0]) + ' ' + s3F(b[1]) + '" stroke="#6E8E3A" stroke-width="1.2" fill="none" pointer-events="none"/>'; }).join('') +
+          (function () { var q = F.at(0.24 * g.R, -0.42 * g.R); return '<circle cx="' + s3F(q[0]) + '" cy="' + s3F(q[1]) + '" r="24" fill="transparent"/>'; })() + '</g>'; }   /* small on a phone: a 48 px target where root and leaves join */
         if (earth && j === 1) { var ic = F.at(0, 0); h += '<circle cx="' + s3F(ic[0]) + '" cy="' + s3F(ic[1]) + '" r="24" fill="transparent"' + lab('inner').replace(' tabindex="0"', ' tabindex="-1"') + '/>'; } });   /* the middle is small: a 48 px target */
       h += '</g>';
       if (t < 1) { var go = g.V(M.go), l = Math.sqrt(go[0] * go[0] + go[1] * go[1]), dx = l > 0.3 ? go[0] / l : 0.8, dy = l > 0.3 ? go[1] / l : -0.6;   /* the piece comes away toward him and fades */
