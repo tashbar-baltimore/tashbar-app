@@ -220,3 +220,6 @@ A new fresh reviewer: .02 passes every point (correct and clear 5). Three MUSTs,
 - .08 (correct 2): the listen screen's third card "The lamb sniffed it." was also never heard: now "Mr. Levin opened the gate." (not on the page at all).
 Points that stay at 3, and why (no hold): progression in .01, .02, .07 (the last Try it is a little easier than the one before); thinking in .01, .07, .08 (calm practice); mistakes in .08; visuals in .08 (the timeline is two parts of text cards); simple and beautiful in .01 (a 29-word story is short to sum up). Kit layout: the check stories (85-220 words, from the older Core files) need scrolling at 1366x768; the timeline's End bar fits now.
 Played all four to mastered at 1366x768 and 390x844, 0 page errors; the quality gate passes for the whole app.
+
+## Master prompt 4.4 (2026-11-30 afternoon)
+Merging main brought the 4.4 checks. .07 had 3 "card in a slot" screens (the cloze in learn 1, the sort, the chain): learn 1 is now a picture card only ("Elisha peeked at the judges. His heart pounded. Only Elisha knows that."), so .07 has 2. The quality gate (4.4) passes for the whole app; .07 replayed to mastered at both sizes. The art queue clash was settled by keeping both sides' rows; this unit's teaching-picture orders are now named G4-READ.LIT-11 to -14.
