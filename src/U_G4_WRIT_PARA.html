@@ -117,5 +117,354 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Topic: The Crew’s newsletter comes out every month. Closing: “The newsletter costs 50 cents.” Ties it up, copies, or new detail?': 'Find the big idea of the topic.\nIs that big idea in the closing? Or something else?',
     'Topic: Avrumi’s maps help his friends. Build the closing sentence. Tap the tiles in order.': 'Closing words come first, with their comma.\nThen the big idea, in new words.' });
 
+  /* Batch 2: .10-.13. Band E45. */
+  L('WRIT.PARA.L05.10', { style: 'story', band: 'E45', today: 'Open a story with who, where, and the problem.',
+    hook: { kind: 'story', pic: '🕯️', m: { type: 'photo', id: 'wpara-hook-candles', file: 'shabbos-candles-glass.webp', w: 1100, h: 520, alt: 'Two lit candles in glass candlesticks', cap: 'Erev Shabbos' },
+      t: 'Erev Shabbos. Candles at 4:30. In the kitchen, Netanel touches the hot plate. Cold!', q: 'Do you want to read on? What made you want to?',
+      pay: 'You met *who*, *where*, and the *problem* fast.' },
+    learn: [
+      { t: 'A strong *opening* tells who, where, and the problem.', act: { type: 'storymap', slots: ['Who', 'Where', 'Problem'], cards: ['Netanel', 'the kitchen on Erev Shabbos', 'The hot plate is cold.'], extra: ['a pot of cholent', 'Shabbos is a happy day.'],
+          say: 'Put each part of Netanel’s opening in its box.', how: ['Who is it about?', 'Where is he? What went wrong?'] } },
+      { who: { q: 'Which opening *jumps right in*?', o: [['Aryeh', 'I woke up. I ate. I got dressed.'], ['Netanel', 'The hot plate was cold, and Shabbos was coming!']], a: 1,
+          why: 'Aryeh has a *slow start*. Netanel jumps to the problem.' } }],
+    play: [
+      { type: 'evidence', q: 'Yoni’s story starts slow. Where does the problem start?', p: ['Yoni woke up early.', 'He brushed his teeth.', 'He walked to shul with Abba.', 'He reached into his bag for his siddur.', 'It was not there!'], a: 4, look: 'where something goes wrong',
+        say: 'Tap the sentence where the problem starts.', how: ['Read until something goes wrong.', 'Is the reader still waiting?'],
+        why: { q: 'Why should Yoni start closer to it?', o: ['The reader meets the problem fast.', 'Short stories are always better.'], a: 'The reader meets the problem fast.' } },
+      { type: 'write', q: 'Yoni’s story starts too slow. Write a new opening for it.', p: ['Yoni woke up early.', 'He brushed his teeth.', 'He walked to shul with Abba.', 'He reached into his bag for his siddur.', 'It was not there!'], plan: ['Who', 'Where', 'The problem'], lines: 3, min: 8, max: 30,
+        keys: [{ w: ['Yoni', 'he'], tip: 'Say who the story is about.' }, { w: ['shul', 'davening', 'minyan', 'beis medrash', 'kitchen', 'yard', 'car', 'bus', 'class', 'bench', 'seat', 'home', 'room', 'hall', 'street', 'house', 'school'], tip: 'Say where he is.' },
+          { w: ['gone', 'missing', 'lost', 'not there', 'not in', 'empty', 'nowhere', 'could not find', 'cannot find', 'can not find', 'couldn’t find', 'no siddur', 'forgot', 'left it', 'left his', 'at home', 'did not have', 'didn’t have', 'without', 'disappeared', 'where is', 'where was', 'gasped', 'oh no'], tip: 'Get to the problem fast.', neg: false }, { w: ['siddur', 'siddurim'], tip: 'Tell what is missing.', neg: false }],
+        traps: [{ w: ['woke up', 'brushed', 'ate breakfast', 'got dressed'], tip: 'That is a slow start. Jump to the problem.' }, { w: ['this story is about', 'i will tell you'], tip: 'Do not announce it. Just start.' }],
+        model: 'In shul on Shabbos morning, Yoni opened his bag. His siddur was gone!', say: 'Write Yoni’s opening: who, where, and the problem.', how: ['Name who and where in the first line.', 'Get to the problem in the next one.'],
+        why: { q: 'Why not start with “Yoni woke up”?', o: ['It is a slow start.', 'It names the wrong boy.'], a: 'It is a slow start.' } },
+      { type: 'edit', mode: 'weak', q: 'Dovid’s opening is not clear. Make the who, the where, and the problem clear.', t: 'One day, someone walked into somewhere. Then something broke!',
+        fix: [{ at: 'someone', to: 'Dovid', ok: ['Abba'], o: ['Ima', 'the urn'], hint: 'Who is the story about? Give a name.' },
+          { at: 'somewhere', to: 'the shul kitchen', ok: ['the yard'], o: ['a place', 'the hot urn'], hint: 'Where is he? Name a real place.' },
+          { at: 'something', to: 'the hot urn', ok: ['a window'], o: ['a thing', 'stuff'], hint: 'What went wrong? Name it.' }],
+        say: 'Swap each unclear word for a clear one.', how: ['Find the word that hides who, where, or what.', 'Swap in a name, a real place, or a real thing.', 'Like this: “someone sat somewhere” becomes “Eli sat on the bus.”'],
+        why: { q: 'Why is the new opening better?', o: ['The reader meets who, where, and the problem.', 'It has more words in it.'], a: 'The reader meets who, where, and the problem.' } }],
+    done: 'Open strong: *who*, *where*, then the *problem*, fast.' });
+
+  L('WRIT.PARA.L05.11', { style: 'levels', band: 'E45', today: 'Move a story with strong time words.',
+    hook: { kind: 'riddle', pic: '⏱️', m: { type: 'photo', id: 'wpara-hook-clock', file: 'round-wall-clock-white.webp', w: 1100, h: 520, alt: 'A round wall clock with a white face and black hands', cap: 'Tick, tock' },
+      t: 'I am a few words. I show when. I can jump a whole week.', q: 'What am I?',
+      pay: '*Time words*! “Meanwhile” means at the same time. “A week later” jumps.' },
+    learn: [
+      { t: '*Time words* show *when* each part happens.', act: { type: 'timeline', start: 'The sefer Torah leaves the house', end: 'The sefer Torah reaches the shul', cards: ['Beginning', 'Middle', 'End'],
+          events: [['One Sunday afternoon, music filled the street.', 0, 'One Sunday afternoon starts the story.'], ['Next, Moshe Chaim lifted his flag.', 1, 'Next keeps the story going.'], ['Later, the crowd turned the corner.', 1, 'Later keeps it going.'], ['In the end, the sefer Torah went into the aron.', 2, 'In the end wraps it up.']],
+          say: 'Put each event on its part of the story.', how: ['Look at the first words of each event.', 'Some words start, some keep going, some end.'] } },
+      { t: 'Some time words tell *how much* time passed.', m: { type: 'organizer', shape: 'compare', cols: ['Same time', 'A short time', 'A long time'], rows: ['Time words'], cards: ['Meanwhile,', 'A moment later,', 'A week later,'] } },
+      { t: 'A *sudden* time word warns: a surprise!', act: { type: 'cloze', t: 'Moshe Chaim waved his flag high. ___ the stick snapped in two!', o: ['Suddenly,', 'Finally,', 'One morning,'], a: 'Suddenly,',
+          say: 'Pick the time word for the surprise.', how: ['Read the sentence after the blank.', 'Did something happen all at once?', 'Like this: “Eli sat down. ___ the chair broke!” needs a surprise word.'] } }],
+    play: [
+      { type: 'edit', mode: 'weak', q: 'Yaakov’s draft about the parade says Then, Then, Then.', t: 'Moshe Chaim got his flag. Then he lined up. Then the music started. Then rain came down!',
+        fix: [{ at: 'Then', n: 0, to: 'Next,', ok: ['After that,'], o: ['In the end,', 'Long ago,'], hint: 'Does this step follow the one before?' },
+          { at: 'Then', n: 1, to: 'A moment later,', ok: ['Soon,'], o: ['A year later,', 'That night,'], hint: 'How long did they wait?' },
+          { at: 'Then', n: 2, to: 'Just then,', ok: ['Suddenly,'], o: ['In the end,', 'Last year,'], hint: 'Was the rain a surprise?' }],
+        say: 'Swap each plain Then for a stronger time word.', how: ['Read each Then sentence.', 'Is it the next step, a short wait, or a surprise?'],
+        why: { q: 'Why swap the Thens?', o: ['The same word again and again is dull.', 'Then is not a time word.'], a: 'The same word again and again is dull.' } },
+      { type: 'write', q: 'The flag stick broke. Write what happens to the flag next.', p: ['One Sunday, Moshe Chaim marched with his flag.', 'Suddenly, the flag stick snapped!'], bank: ['A moment later,', 'Meanwhile,', 'That night,', 'Just then,'], caps: true, min: 5, max: 16,
+        keys: [{ w: ['a moment later', 'meanwhile', 'that night', 'just', 'later', 'soon', 'after that', 'next', 'suddenly', 'a minute later', 'right away', 'at once', 'quickly', 'after a', 'minute', 'minutes', 'second', 'in a flash', 'an hour'], tip: 'Start with a strong time word, not plain Then.' },
+          { w: ['flag', 'stick', 'tape', 'taped', 'fix', 'fixed', 'tied', 'with string', 'wrapped', 'picked', 'pieces', 'lifted', 'waved', 'held', 'carried', 'new', 'glued', 'hands', 'pole'], tip: 'Tell what happens with the broken flag.' }],
+        traps: [{ w: ['broke', 'snapped', 'breaks', 'snaps'], soft: true, tip: 'That already happened. What happens next?' }],
+        model: 'A moment later, Mr. Attias tied the stick with string.', say: 'Write the next part. Start with a time word.', how: ['Pick a time word that fits.', 'Then tell what happened to the flag.'],
+        why: { q: 'What does “Meanwhile” tell?', o: ['Two things happen at the same time.', 'A long time passed.'], a: 'Two things happen at the same time.' } },
+      { type: 'organizer', shape: 'mountain', q: 'Moshe Chaim’s parade story has five parts. Build its story mountain.', cards: ['One Sunday, Moshe Chaim marched with his flag.', 'A moment later, a strong wind bent the stick.', 'Suddenly, the flag stick snapped!', 'Right away, Mr. Attias tied it with string.', 'In the end, the flag waved all the way to shul.'], extra: ['A year earlier, the shul painted its doors.'],
+        say: 'Build the story mountain with its time words.', how: ['The time words show the order.', 'The big moment sits at the top.'] }],
+    done: '*Time words* move a story: same time, a short jump, a long jump, a surprise.' });
+
+  L('WRIT.PARA.L05.12', { style: 'mission', band: 'E45', today: 'Add details you can see, hear, smell, taste, and touch.',
+    hook: { kind: 'oddone', pic: '🧆', t: 'Avraham writes about Zeidy’s falafel booth for the school paper.', q: 'Which line lets you sense nothing?', o: ['The oil popped in the pot.', 'Steam fogged up my glasses.', 'The booth was great.'],
+      pay: 'You cannot see, hear, or smell “great.” It is *vague*.' },
+    learn: [
+      { t: 'Stand in the scene. Use your five *senses*.', m: { type: 'organizer', shape: 'web', center: 'Zeidy’s falafel booth', cards: ['See: golden balls in the oil', 'Hear: a sizzle and a pop', 'Smell: warm spices in the air', 'Taste: crunchy outside, soft inside', 'Touch: a warm pita in my hand'] } },
+      { t: 'Each *sense detail* belongs to one sense.', act: { type: 'organizer', shape: 'compare', cols: ['See', 'Hear', 'Smell'], rows: ['At the booth'], cards: ['Steam floats up from the pot.', 'A plate bangs down on the table.', 'Fresh onions smell sharp.'], extra: ['The food was good.', 'The booth was nice.'],
+          say: 'Put each detail under its sense. Leave out the vague ones.', how: ['Which body part notices it?', 'Eyes, ears, nose? Or no sense at all?'] } }],
+    play: [
+      { type: 'write', q: 'Picture the pita on Zeidy’s grill. Write one sense detail about it.', p: ['Zeidy puts the pita on the grill.'], caps: true, min: 5, max: 16,
+        keys: [{ w: ['warm', 'hot', 'soft', 'fluffy', 'puffy', 'puffed', 'golden', 'brown', 'black', 'dark', 'lines', 'bubbles', 'smell', 'smelled', 'smells', 'smoke', 'smoky', 'steam', 'crackled', 'sizzled', 'sizzle', 'hissed', 'popped', 'heard', 'toasty', 'crisp', 'crispy', 'crunchy', 'chewy', 'tasted', 'fresh', 'sweet', 'burned', 'round', 'shiny'], tip: 'Tell what you see, hear, smell, taste, or feel.' }],
+        traps: [{ w: ['good', 'nice', 'great', 'fine', 'okay', 'yummy', 'tasty', 'delicious', 'yum', 'awesome', 'amazing', 'cool', 'best'], tip: 'That word is vague. Name what a sense notices.' }],
+        model: 'The warm pita puffed up and smelled like fresh bread.', say: 'Write one detail the reader can see, hear, smell, taste, or touch.', how: ['Stand by the grill in your head.', 'Pick one sense. Tell what it notices.'],
+        why: { q: 'Why is a sense detail better than “good”?', o: ['The reader can picture it.', 'It is shorter.'], a: 'The reader can picture it.' } },
+      { type: 'edit', mode: 'weak', q: 'Avraham’s first try for the paper has three vague words.', t: 'The falafel smelled good. The oil was great. The pita felt fine.',
+        fix: [{ at: 'good', to: 'spicy', ok: ['warm', 'fresh'], o: ['okay', 'loud'], hint: 'What would your nose notice?' }, { at: 'great', to: 'sizzling', ok: ['popping', 'crackling'], o: ['super', 'big'], hint: 'What would your ears hear?' }, { at: 'fine', to: 'warm', ok: ['soft', 'fluffy'], o: ['okay', 'spicy'], hint: 'What would your hands feel?' }],
+        say: 'Swap each vague word for a sense word.', how: ['Picture the booth.', 'What would your nose, ears, or hands notice?'],
+        why: { q: 'Why is “fine” a weak word?', o: ['No sense can catch it.', 'Fine is too short.'], a: 'No sense can catch it.' } },
+      { type: 'tiles', q: 'Avraham’s page: “The oil popped. Steam fogged my glasses.” He needs one more line.', w: ['The paper bags', 'rustled', 'in Zeidy’s', 'busy hands.'], extra: ['were good', 'looked'],
+        say: 'Build a sense detail for the booth.', how: ['Start with what you notice.', 'Then what it does, then where.'],
+        why: { q: 'Which sense does it use?', o: ['hear', 'see', 'taste'], a: 'hear' } }],
+    done: '*Sense details* let the reader stand in your scene. Swap *vague* words.' });
+
+  L('WRIT.PARA.L05.13', { style: 'build', band: 'E45', today: 'Show a feeling with actions, face, and words.',
+    hook: { kind: 'mystery', pic: '📖', m: { type: 'photo', id: 'wpara-hook-shul', file: 'old-shul-interior-wooden-benches.webp', w: 1100, h: 520, alt: 'Inside an old shul with rows of wooden benches', cap: 'Mincha in the shul' },
+      t: 'Shmuel walked to the amud. His hands shook. He swallowed hard.', q: 'How does Shmuel feel? How do you know?',
+      pay: '*Nervous*! Nobody wrote “nervous.” The writer *showed* it.' },
+    learn: [
+      { t: 'Find the feeling word. Then *show* it instead.', m: { type: 'tiles', w: ['Tells it: Shmuel was nervous.', 'Ask: What do his body, face, or words show?', 'Shows it: His knees bounced under the amud.'] } },
+      { who: { q: 'Who *shows* that Shmuel is proud?', o: [['Eitan', 'Shmuel felt very proud.'], ['Refael', 'Shmuel walked back with his chin up.']], a: 1,
+          why: 'Eitan *tells* it. Refael *shows* it with an *action*.' } }],
+    play: [
+      { type: 'storymap', q: 'Shmuel finished Ashrei. Here is how he walked back.', slots: ['Actions', 'Face', 'Words'], cards: ['He hurried back to his seat with a hop.', 'His eyes sparkled at Abba.', '“I did not get lost!” he told Abba.'], extra: ['Shmuel was so happy.'],
+        say: 'Put each line in its box: actions, face, or words.', how: ['What does his body do? How does he look? What does he say?', 'One line only tells. Leave it out.'],
+        why: { q: 'Why did “Shmuel was so happy” fit nowhere?', o: ['It tells the feeling.', 'It is about Mincha.'], a: 'It tells the feeling.' } },
+      { type: 'write', q: 'Shmuel finished Ashrei with no mistakes. Show he is proud, without the word proud.', p: ['Shmuel led Ashrei at class Mincha.', 'He did not make one mistake.', 'Now he walks back to his seat.'], sentence: false, caps: true, min: 4, max: 16,
+        keys: [{ w: ['smiled', 'smile', 'smiling', 'grinned', 'grin', 'chin', 'tall', 'straight', 'shoulders', 'chest', 'beamed', 'beaming', 'winked', 'thumbs', 'high five', 'head up', 'head high', 'hummed', 'skipped', 'marched', 'bounced', 'jumped', 'clapped', 'cheeks', 'hugged', 'sparkled', 'did it', 'whispered', 'shouted', 'cheered', 'laughed', 'lit up', 'glowed', 'yes'], tip: 'Show it: what does his body, face, or voice do?', neg: false }],
+        traps: [{ w: ['proud', 'happy', 'glad', 'excited'], tip: 'Leave out the feeling word. Show it instead.' }, { w: ['sad', 'cried', 'crying', 'frown', 'frowned', 'nervous', 'scared', 'upset', 'worried', 'yawned', 'hands shook', 'knees shook', 'did not smile', 'didn’t smile', 'eyes down', 'head down', 'sighed', 'slowly', 'said nothing', 'mistake', 'hate', 'tears'], tip: 'That shows a different feeling. Show proud.' }],
+        model: 'Shmuel stood up tall and grinned at Abba.', say: 'Write how Shmuel looks or acts. Leave out the feeling word.', how: ['Picture Shmuel walking back to his seat.', 'What do his face and body do?'],
+        why: { q: 'Why leave out the feeling word?', o: ['The reader figures it out.', 'The reader cannot guess feelings.'], a: 'The reader figures it out.' } },
+      { type: 'edit', mode: 'weak', q: 'Shmuel’s draft tells what he did, not how he felt. Make it show proud.', t: 'Shmuel walked back. He looked at Abba. He said, “I did it!”',
+        fix: [{ at: 'walked', to: 'marched', ok: ['strode'], o: ['went', 'crept'], hint: 'How does a proud boy walk?' },
+          { at: 'looked', to: 'grinned', ok: ['beamed'], o: ['stared', 'frowned'], hint: 'What does a proud face do?' },
+          { at: 'said,', to: 'cheered,', ok: ['laughed,'], o: ['mumbled,', 'sighed,'], hint: 'How does a proud voice sound?' }],
+        say: 'Swap each plain word for one that shows proud.', how: ['Read each plain word: walked, looked, said.', 'Pick a word that shows proud in his body, face, or voice.', 'Like this: “Eli walked” becomes “Eli skipped” to show happy.'],
+        why: { q: 'Why swap the plain words?', o: ['The new words show the feeling.', 'The new words are longer.'], a: 'The new words show the feeling.' } }],
+    done: 'Do not *tell* the feeling. *Show* it: actions, face, words.' });
+  ['WRIT.PARA.L05.10', 'WRIT.PARA.L05.11', 'WRIT.PARA.L05.12', 'WRIT.PARA.L05.13'].forEach(function (id) { var b = B[id]; if (b && b.hook) { delete b.watch; delete b.oops; } });
+
+  HOW('WRIT.PARA.L05.10', {
+    'Opening: “In the shul kitchen, Binyamin held the tray. The kiddush cake had slid onto the floor.” What do the words “in the shul kitchen” tell?': 'Read the words in the marks.\nIs it a person, a place, or something that went wrong?\nLike this: in “Eli waited at the bus stop,” Eli is a person and “at the bus stop” is a place.',
+    'Avrumi’s story begins: “I packed my bag. I zipped my coat. I walked to the corner.” What kind of opening is this?': 'Read the opening.\nHas anything gone wrong yet? Is it an end?\nLike this: “Mo ate cereal. Then he tied his shoes.” Nothing has gone wrong yet.',
+    'Build Dovid’s opening. Tap the sentences in order.': 'Find the line that names who and where.\nThen ask: which line is the problem?\nLike this: “Eli sat in the car.” comes before “The tire went flat!”' });
+  HOW('WRIT.PARA.L05.11', {
+    'Yehuda’s story: he loses his esrog box, he searches the house, and he finds it. Where in the story do the words “After that,” belong?': 'Does the time word start a story, keep it going, or end it?\nWhere do keep-going words sit?\nLike this: “Next,” keeps the story going, so it comes after the start and before the end.',
+    'Dovid is flying his kite in the park. All at once, a gust of wind snaps the string. Which time word fits that moment?': 'Picture the moment. Planned, or out of nowhere?\nPick the time word that fits that moment.\nLike this: a dog runs out all at once. That needs “Suddenly,”.',
+    'Put Avrumi’s story in order. Tap the sentences in order.': 'Find the time word in each sentence.\nStart words first, end words last. Where does a surprise fit?\nLike this: One morning, After that, Suddenly, Finally.' });
+  HOW('WRIT.PARA.L05.12', {
+    'Which sense does this detail use: “The kettle whistled in the kitchen.”?': 'Picture yourself there.\nWhich body part notices it: eyes, ears, nose, tongue, or hands?\nLike this: “The bell rang.” Your ears catch it. “The soup steamed.” Your eyes catch it.',
+    'Dovid writes: “The science fair was nice.” Mr. Halpern says it is not a sense detail. What is it?': 'Try to catch the word with each sense.\nCan any sense catch it? If not, it is not a sense detail.\nLike this: no sense can catch “fine” or “fun”. “Crunchy” or “loud” you can catch.',
+    'Build a sense detail for a fall morning. Tap the tiles in order.': 'Start with what you notice.\nThen what it does. Then where.\nLike this: “The rain / tapped / on the window.”' });
+  HOW('WRIT.PARA.L05.13', {
+    'Nosson is new in class, and Rabbi Feldman calls on him to read aloud. “Nosson’s voice shook, and he gripped the edge of his desk.” Does this sentence show the feeling or tell it?': 'A feeling word? It tells.\nNo feeling word, but you can tell from his body or voice? It shows.\nLike this: “His hands shook.” shows. “He was scared.” tells.',
+    'Binyamin’s story: “Binyamin smiled so wide his cheeks hurt.” Which way does it show the feeling?': 'Find the body part.\nEyes, mouth, cheeks? Face. Quote marks? Words. The rest of him? Actions.\nLike this: “He frowned.” is his face.',
+    'Show that Binyamin is proud. Build the sentence. Tap the tiles in order.': 'Start with who.\nThen what his body does. Then what he shows.\nLike this: “Eli / held up / his drawing.”' });
+
+  /* Batch 3: .14-.17. Band E45. */
+  L('WRIT.PARA.L05.14', { style: 'story', band: 'E45', today: 'End a story: worked out, felt, learned.',
+    hook: { kind: 'predict', pic: '🐕', m: { type: 'photo', id: 'wpara-hook-dog', file: 'dog-sitting-on-grass.webp', w: 1100, h: 520, alt: 'A brown and black dog with long floppy ears sitting on the grass', cap: 'Shadow' },
+      t: 'Rafi was watching Mr. Amsalem’s dog, Shadow. Now the gate is open. Shadow is gone!', q: 'How will the story end?', o: ['They find Shadow.', 'They stop looking.', 'A new problem starts.'],
+      pay: 'A good ending *solves the problem*. Then a *feeling*, then a *lesson*.' },
+    learn: [
+      { t: 'The story climbs to the *big moment*. Then it comes down.', act: { type: 'organizer', shape: 'mountain', cards: ['Rafi left the gate open.', 'He and Dani searched every yard.', 'They heard snoring from the shed.', 'Shadow was asleep on old blankets.', 'Rafi carried Shadow home and shut the gate.'], extra: ['Then a storm knocked out the lights.'],
+          say: 'Build Rafi’s story mountain, from start to end.', how: ['The problem climbs to the big moment.', 'The end comes down: the problem is solved.'] } },
+      { t: 'End in three steps: *worked out*, *felt*, *learned*.', m: { type: 'tiles', w: ['Worked out: Dani’s library book was under his bed.', 'Felt: Dani hugged it and grinned.', 'Learned: Now he puts books back on the shelf.'] } }],
+    play: [
+      { type: 'sort', q: 'Rafi left the gate open. Shadow ran off. They found him in the shed. Sort the endings.', bins: ['Good ending', 'Just stops', 'New problem'], cards: [['Shadow was home. Rafi smiled and checked the latch.', 0], ['Then we went home. The end.', 1], ['And that was that.', 1], ['Just then, the cat ran away too.', 2], ['Suddenly, Dani lost his shoe.', 2]],
+        say: 'Sort each ending: good, just stops, or new problem.', how: ['Is the problem solved?', 'Does something new go wrong?'],
+        why: { q: 'Why is “The end.” not enough?', o: ['We never find out how it worked out.', 'It starts a new problem.'], a: 'We never find out how it worked out.' } },
+      { type: 'timeline', q: 'Tuvia lost his hat in shul. Build his story, right to the last line.', start: 'Tuvia’s hat is missing', end: 'The story is over', cards: ['The problem', 'How it worked out', 'How he felt', 'What he learned'],
+        events: [['Tuvia could not find his hat after Mincha.', 0, 'This is what went wrong.'], ['He searched every bench in shul.', 0, 'He is still looking: the problem is not solved yet.'], ['Then the lights went out.', 0, 'That would start a new problem. It belongs with the trouble, not the ending.'], ['At last, he found it on the coat rack.', 1, 'Here the problem is solved.'], ['He laughed and put it on.', 2, 'This shows a feeling.'], ['Now he always hangs his hat on one hook.', 3, 'This is what he will do from now on.']],
+        say: 'Put each part of Tuvia’s story on its step.', how: ['First the problem. Then how it worked out.', 'Then a feeling. The lesson comes last.', 'Like this: lost key, found it, smiled, now he keeps it on a hook.'],
+        why: { q: 'Why does the lesson come last?', o: ['It leaves the reader with the big idea.', 'It tells how the problem worked out.'], a: 'It leaves the reader with the big idea.' } },
+      { type: 'write', q: 'Shadow is home safe. Write Rafi’s whole ending: worked out, felt, learned.', p: ['Rafi left the gate open.', 'He and Dani found Shadow asleep in the shed.'], plan: ['How it worked out', 'How he felt', 'What he learned'], lines: 3, min: 10, max: 40,
+        keys: [{ w: ['home', 'carried', 'brought', 'walked', 'took', 'safe', 'back', 'found'], tip: 'Tell how it worked out: Shadow got home.' },
+          { w: ['smiled', 'laughed', 'grinned', 'breath', 'hugged', 'relieved', 'relief', 'sigh', 'thankful', 'thanked', 'cheered', 'sighed', 'happy', 'glad'], tip: 'Tell or show how Rafi felt.' },
+          { w: ['always', 'never forgot', 'from then on', 'next time', 'double-checks', 'will always', 'will lock', 'will check', 'will close', 'will shut', 'will remember', 'from now on', 'from that day', 'never again', 'learned', 'checks', 'check', 'latch', 'close', 'closes', 'shut', 'shuts', 'careful', 'remember', 'remembers', 'lock', 'locks'], tip: 'Tell what Rafi learned: what will he do now?' }],
+        traps: [{ w: ['storm', 'ran away again', 'went to sleep'], tip: 'No new problem, and no sudden stop.' }, { w: ['forgot to', 'did not check', 'didn’t check', 'not careful', 'left it open', 'left the gate'], tip: 'That is the old mistake. What will Rafi do now?' }],
+        model: 'Rafi carried Shadow home. He let out a long breath and laughed. From that day on, he always checked the latch.', say: 'Write Rafi’s ending in three steps.', how: ['First, how did it work out?', 'Next, how did Rafi feel? Then what did he learn?', 'Like this: “I found my key. I grinned. Now I keep it on a hook.”'],
+        why: { q: 'Why does the ending need all three steps?', o: ['The reader sees it solved, felt, and learned.', 'Long endings are always better.'], a: 'The reader sees it solved, felt, and learned.' } }],
+    done: 'End in three steps: *worked out*, *felt*, *learned*. No sudden stop.' });
+
+  L('WRIT.PARA.L05.15', { style: 'case', band: 'E45', today: 'Give a real reason, not just a feeling.',
+    hook: { kind: 'whatswrong', pic: '🗳️', m: { type: 'photo', id: 'wpara-hook-class', file: 'empty-classroom-desks.webp', w: 1100, h: 520, alt: 'An empty classroom with rows of desks facing the board', cap: 'The class vote' },
+      t: 'Visit the old-age home on Fridays? 1. It is fun. 2. Everyone wants to. 3. The people there get lonely.', q: 'Which two are not real reasons? Why?',
+      pay: 'Only number *3* tells *why* the visit helps. 1 is a *feeling*. 2 only says who wants it.' },
+    learn: [
+      { t: 'A *reason* answers: “Why is that good?”', m: { type: 'tiles', w: ['Opinion: Our shul should have a bike rack.', 'because', 'Real reason: Bikes would not block the door.'] } },
+      { who: { q: 'Who gave a *real reason* for a class garden?', o: [['Nachman', 'Because gardens are the best!'], ['Yisrael', 'Because we can grow vegetables for the class party.']], a: 1,
+          why: '“The best” is only a *feeling*. Yisrael tells *why*.' } }],
+    play: [
+      { type: 'write', q: 'Rabbi Hollander’s class will vote. Write a real reason for a Friday visit.', start: 'We should visit the old-age home because', sentence: false, min: 3, max: 14,
+        keys: [{ w: ['lonely', 'alone', 'visitors', 'nobody', 'no one', 'someone', 'cheer', 'smile', 'smiles', 'happy', 'joy', 'brighten', 'help', 'helps', 'learn', 'talk', 'listen', 'stories', 'songs', 'sing', 'singing', 'company', 'mitzvah', 'bikur cholim', 'family', 'families', 'older', 'feel good', 'feel better', 'feel happy', 'feel special', 'chesed', 'kindness', 'elderly', 'bored', 'sad', 'miss', 'grandparents', 'respect', 'kibud'], tip: 'Tell how the visit helps someone.', neg: false }],
+        traps: [{ w: ['fun', 'cool', 'awesome', 'the best', 'everyone wants', 'i like', 'i love', 'my friends', 'i feel', 'my family', 'my parents'], tip: 'That is only a feeling. Tell why it helps.' }],
+        model: 'We should visit the old-age home because many people there have no visitors.', say: 'Write a real reason to win the class vote.', how: ['Finish the sentence after because.', 'Tell how it helps someone.'],
+        why: { q: 'Why is “it is fun” not enough?', o: ['It is only a feeling.', 'It is off topic.'], a: 'It is only a feeling.' } },
+      { type: 'edit', mode: 'weak', q: 'Mendy’s note for the vote has no real reasons yet. Fix it.', t: 'We should visit because it is fun. The people there are tall.',
+        fix: [{ at: 'fun.', to: 'a mitzvah.', ok: ['kind.'], o: ['awesome.', 'the best.'], hint: 'A feeling is not a reason. Why is the visit good?' },
+          { at: 'tall.', to: 'lonely.', ok: ['alone.'], o: ['clean.', 'busy.'], hint: 'What do the people there need?' }],
+        say: 'Fix the note so it gives real reasons.', how: ['Ask each sentence: why is the visit good?', 'Swap a feeling or an off-topic word for a real reason.', 'Like this: “Recess is cool” becomes “Recess lets us run.”'],
+        why: { q: 'Why is “The people there are lonely” a real reason?', o: ['It tells how the visit helps.', 'It is a strong feeling.'], a: 'It tells how the visit helps.' } },
+      { type: 'organizer', shape: 'compare', q: 'Two class ideas, six sentences. Which ones give a real reason?', cols: ['A real reason', 'Only a feeling', 'Off topic'], rows: ['Visit the old-age home', 'Start a class pencil bin'], cards: ['Many people there get no visitors all week.', 'Visits are the best!', 'The building has three floors.', 'Boys who forget pencils can still do their work.', 'Pencil bins are so cool!', 'Pencils come in yellow.'],
+        say: 'Fill in the chart: real reason, feeling, or off topic.', how: ['Ask each card: why is that good?', 'True, but not about why? Off topic.'] }],
+    done: 'A *real reason* tells why it is good. A feeling is not a reason.' });
+
+  L('WRIT.PARA.L05.16', { style: 'build', band: 'E45', today: 'Back up a reason with proof that fits it.',
+    hook: { kind: 'oddone', pic: '📌', m: { type: 'photo', id: 'wpara-hook-books', file: 'stack-of-hardcover-books.webp', w: 1100, h: 520, alt: 'A stack of thick hardcover books', cap: 'Old books in a stack' },
+      t: 'Natan’s reason: older men cannot read our small siddurim.', q: 'Which proof does not belong?', o: ['Mr. Levi holds his siddur up to his nose.', 'Zeidy Weiss reads with a magnifying glass.', 'Big-print siddurim cost $18.'],
+      pay: 'The *$18*. True, but it does not prove *this* reason.' },
+    learn: [
+      { t: 'Stack it up: *opinion*, *reason*, then *proof*.', act: { type: 'storymap', slots: ['Opinion', 'Reason', 'Proof'], cards: ['Our shul should buy big-print siddurim.', 'Older men could read along.', 'Mr. Katz holds his siddur far from his eyes.'], extra: ['The new siddurim have blue covers.'],
+          say: 'Build Natan’s stack: opinion, reason, then proof that fits.', how: ['The reason tells why.', 'The proof shows the reason is true.'] } },
+      { t: '*Proof* can be a fact or a *detail* you see.', m: { type: 'organizer', shape: 'compare', cols: ['A fact you can check', 'A detail you can see', 'Not proof: a guess'], rows: ['Proof'], cards: ['Six men asked for big-print siddurim.', 'Mr. Cohen holds the page far away.', 'I bet everyone wants them.'] } }],
+    play: [
+      { type: 'match', q: 'Natan has three reasons. Each one needs its own proof.', pairs: [['Big print would help older men read.', 'Mr. Dweck, who is 85, squints at every word.'], ['Big print would help guests who forget glasses.', 'Last Shabbos, two guests forgot their glasses.'], ['New siddurim would last longer.', 'The new covers are thick and strong.']],
+        say: 'Match each reason to the proof that fits it.', how: ['Read the reason first.', 'Which proof shows that reason is true?'],
+        why: { q: 'Why can’t the guest proof back up the older men?', o: ['It proves a different reason.', 'It is not true.'], a: 'It proves a different reason.' } },
+      { type: 'write', q: 'Reason: our shul’s old siddurim are falling apart. Write proof that fits.', sentence: false, caps: true, min: 4, max: 16,
+        keys: [{ w: ['torn', 'ripped', 'loose', 'fell', 'fall', 'apart', 'split', 'cracked', 'glue', 'glued', 'rubber band', 'tape', 'taped', 'missing', 'broken', 'worn', 'spine', 'spines', 'no cover', 'no covers', 'without cover', 'come out', 'came out', 'coming out', 'peel', 'peeling', 'peeled', 'pages missing', 'lost pages', 'a hole', 'gone', 'fly out', 'falling out', 'fall out', 'crumbly', 'crumbling'], tip: 'Tell something you saw that shows it.' }],
+        traps: [{ w: ['falling apart', 'fall apart', 'falls apart'], tip: 'That is the reason again. What did you see that shows it?' }, { w: ['guest', 'guests', 'nose', 'squint', 'squints', 'glasses', 'magnifying'], tip: 'That proves a different reason.' }, { w: ['cost', 'price', 'dollars', 'pretty', 'big print', 'i think', 'i feel', 'everyone knows', 'everybody knows', 'i bet'], tip: 'Does that prove the siddurim are falling apart?' }],
+        model: 'Last week, three pages fell out of my siddur at Mincha.', say: 'Write proof for Natan’s new reason.', how: ['Ask: but how do we know?', 'Tell what you saw, or a number you can check.'],
+        why: { q: 'What makes your proof strong?', o: ['It fits this reason.', 'It is a strong feeling.'], a: 'It fits this reason.' } },
+      { type: 'edit', mode: 'weak', q: 'Natan’s two proofs do not fit their reasons.', t: 'Big print helps older men read. For instance, Mr. Levi reads every word. Old siddurim fall apart. For instance, ours look shiny.',
+        fix: [{ at: 'reads', to: 'squints at', ok: ['struggles with'], o: ['enjoys', 'loves'], hint: 'The proof must show small print is hard.' },
+          { at: 'shiny.', to: 'torn.', ok: ['ripped.'], o: ['new.', 'clean.'], hint: 'The proof must show they fall apart.' }],
+        say: 'Fix each proof so it proves its reason.', how: ['Read the reason. Then read its proof.', 'Does the proof show the reason is true? Swap the word that does not.', 'Like this: reason “buses are late”, proof “ours came 20 minutes late”.'],
+        why: { q: 'Why was “ours look shiny” weak proof?', o: ['It shows the opposite of falling apart.', 'It is too short.'], a: 'It shows the opposite of falling apart.' } }],
+    done: '*Proof* must fit *its* reason: a fact to check, or a detail to see.' });
+
+  L('WRIT.PARA.L05.17', { style: 'workshop', band: 'E45', today: 'Glue ideas together with the right linking word.',
+    hook: { kind: 'wouldyou', pic: '🍋', m: { type: 'photo', id: 'wpara-hook-lemons', file: 'lemon-and-lemon-slices.webp', w: 1100, h: 520, alt: 'A whole lemon and lemon slices on a green cutting board', cap: 'Lemons for Aharon’s stand' },
+      t: 'Sign A: Lemonade. Hatzalah. Buy it. Sign B: Buy lemonade, because it helps Hatzalah!', q: 'Which sign makes you stop and buy? Why?',
+      pay: '*Sign B*! *Because* glues the idea to its reason.' },
+    learn: [
+      { t: 'Each *linking word* has a job.', m: { type: 'organizer', shape: 'compare', cols: ['Gives a reason', 'Adds a reason', 'Brings proof'], rows: ['Linking words'], cards: ['because, in order to', 'In addition, Also', 'For instance,'] } },
+      { t: 'After *in order to*, put an *action word*.', act: { type: 'combine', a: 'Aharon sets up a lemonade stand', b: 'raise money for Hatzalah.', o: ['in order to', 'For instance,', 'In addition,'], j: 'in order to', r: 'Aharon sets up a lemonade stand in order to raise money for Hatzalah.',
+          say: 'Join the two parts with the right linking word.', how: ['Look at the first word of part two.', 'Is part two a sentence? Or does it start with an action?'] } }],
+    play: [
+      { type: 'edit', q: 'Aharon’s first sign has three wrong linking words.', t: 'Buy lemonade, but Hatzalah helps our block. Also, they came fast when Mr. Tawil fell. We sell it also raise money.',
+        fix: [{ at: 'but', to: 'because', o: ['or', 'until'], why: 'A reason needs the word that tells why.' }, { at: 'Also,', to: 'For instance,', o: ['But,', 'Then,'], why: 'This line proves the reason before it.' }, { at: 'also', to: 'in order to', o: ['for instance', 'because'], why: 'An action word comes next: it tells the goal.' }],
+        say: 'Find each wrong linking word and fix it.', how: ['Read each line. What job does it do?', 'A reason, proof, or a goal? Pick its word.'],
+        why: { q: 'Why does “For instance” fit the second line?', o: ['It proves the reason before it.', 'It adds a new reason.'], a: 'It proves the reason before it.' } },
+      { type: 'write', q: 'Write Aharon’s next reason. Start with a word that adds.', p: ['Our class should sell lemonade for Hatzalah.', 'First, Hatzalah helps everyone on our block.'], bank: ['In addition,', 'Also,'], caps: true, min: 5, max: 16,
+        keys: [{ w: ['in addition', 'also'], tip: 'Start with a word that adds a reason.' }, { w: ['help', 'helps', 'money', 'pay', 'buys', 'neighbors', 'supplies', 'chesed', 'mitzvah', 'tzedakah', 'saves', 'people', 'learn', 'learns', 'teaches', 'practice', 'counting', 'friends', 'together', 'cold', 'thirsty', 'treat', 'hot', 'tasty', 'refreshing', 'dollar', 'dollars', 'zechus', 'job', 'raise', 'raises', 'ambulances'], tip: 'Give another reason to buy lemonade.' }],
+        traps: [{ w: ['for instance', 'for example'], tip: 'For instance brings proof. Add a new reason.' }, { w: ['came', 'minutes', 'fell'], soft: true, tip: 'That is proof. Add a new reason.' }],
+        model: 'In addition, the stand teaches us to work together.', say: 'Write the next reason. Start with a word that adds.', how: ['Pick In addition or Also.', 'Then give a new reason, not proof.'],
+        why: { q: 'Why not start with “For instance”?', o: ['For instance brings proof, not a new reason.', 'For instance starts an opinion.'], a: 'For instance brings proof, not a new reason.' } },
+      { type: 'order', q: 'Aharon’s sign has four lines. Put them in order, top to bottom.', steps: ['Our class should sell lemonade for Hatzalah.', 'First, Hatzalah helps everyone on our block.', 'For instance, they rushed Mr. Hakimi to the hospital last week.', 'In addition, the stand teaches us to count money.'],
+        say: 'Put Aharon’s sign in order, top to bottom.', how: ['The opinion goes first.', 'Proof sits right after its reason.'],
+        why: { q: 'Why is the For instance line third?', o: ['It proves the reason just before it.', 'It adds a brand new reason.'], a: 'It proves the reason just before it.' } }],
+    done: '*Linking words* show the job: a reason, one more reason, or proof.' });
+  ['WRIT.PARA.L05.14', 'WRIT.PARA.L05.15', 'WRIT.PARA.L05.16', 'WRIT.PARA.L05.17'].forEach(function (id) { var b = B[id]; if (b && b.hook) { delete b.watch; delete b.oops; } });
+
+  HOW('WRIT.PARA.L05.14', {
+    'Binyamin’s chess story ends: “From that day on, Binyamin knew that every loss teaches you something.” What does the last line tell?': 'Read the last line.\nThe problem’s end, a feeling, or something he keeps forever?\nLike this: “Now I always pack the night before.” is a lesson.',
+    'Avrumi’s story about the Purim snowstorm ends: “Then everyone went to sleep. The end.” What kind of ending is it?': 'Do we find out how the problem worked out?\nDoes anything new go wrong?\nLike this: “So that was that.” We never find out how it worked out.',
+    'Build Yehuda’s ending. He lost Abba’s key to the shul. Tap the sentences in order.': 'Which line must come first so the others make sense?\nWhich line would he carry with him after the story?\nLike this: found it, then smiled, then the lesson.' });
+  HOW('WRIT.PARA.L05.15', {
+    'Yehuda thinks the class should have a reading corner. He writes: “Because reading corners are the coolest.” What is this?': 'Ask: why is that good for the class?\nDoes the sentence answer it? Or is it true but about something else?\nLike this: “Recess is awesome!” does not say why. “Recess lets us run off energy” does.',
+    'Yehuda’s next reason: “A quiet corner helps boys read longer.” What is this?': 'Ask: why is that good for the class?\nDoes the sentence answer it, only say a feeling, or talk about something else?\nLike this: “A bin keeps the floor clean.” tells why. It is a reason.',
+    'Binyamin wants a chess club. Build his real reason. Tap the tiles in order.': 'Find the opinion and the reason.\nRead it aloud: does the reason tell how it helps?\nLike this: “We should plant trees / because / they give shade.”' });
+  HOW('WRIT.PARA.L05.16', {
+    'Yehuda wants a class reading corner. Reason: a quiet corner helps boys read longer. Proof: “In the quiet library last month, boys read for 30 minutes, not 10.” What is the proof?': 'Read the reason, then the proof.\nCould you check it? Does it prove THIS reason?\nLike this: reason “buses are late”, proof “ours came 20 minutes late”.',
+    'Binyamin wants a chess club. Reason: chess teaches us to keep trying. Proof: “A chess set costs only $10.” What is the proof?': 'Read the reason, then the proof.\nIs the proof true? Is it about THIS reason, or another?\nLike this: reason “buses are late”, proof “buses are yellow”. True, but it does not show they are late.',
+    'Build Avrumi’s reason with its proof. Tap the sentences in order.': 'What does Avrumi think? That goes first.\nEach proof sits right after the reason it backs up.\nLike this: “We need a bike rack. Bikes block the door. Yesterday I tripped on one.”' });
+  HOW('WRIT.PARA.L05.17', {
+    'Mr. Halpern asks if the class should build a weather station. Dovid writes: “We should build one because we would learn to read the weather. ___ each morning we would read the rain gauge and write the number on a chart.” Which linking word fits?': 'Read the sentence before the blank.\nDoes the next one add a new reason, or show this one in action?\nLike this: “Dogs help people. ___ they guide the blind.” Guiding shows the helping, so pick the proof word.',
+    'Binyamin writes: “Our class should start a chess club ___ learn to keep trying when we lose.” Which linking word fits?': 'Read the words right after the blank.\nA whole new sentence, or an action word like learn?\nLike this: “We save money ___ buy a gift.” Buy is an action, so pick the goal word.',
+    'Glue Tzvi Hirsch’s paragraph about baking challah together. Tap the sentences in order.': 'Read the linking word that starts each line.\nWhat job does it do? Proof follows its reason.\nLike this: “Dogs help people. For example, they guide the blind.” Proof sits right after its reason.' });
+
+  /* Batch 4: .18-.21. Band E45. */
+  L('WRIT.PARA.L05.18', { style: 'mission', band: 'E45', today: 'End an opinion: say it again, then ask politely.',
+    hook: { kind: 'notice', pic: '✉️', m: { type: 'photo', id: 'wpara-hook-envelopes', file: 'fanned-white-envelopes.webp', w: 1100, h: 520, alt: 'A row of plain white envelopes spread out on a table', cap: 'Letters on Rabbi Sasson’s desk' },
+      t: 'Ending A: Soup would be good. But sandwiches are fine too. Ending B: That is why we need hot soup. Please try it this week!', q: 'Which ending gets a yes?',
+      pay: '*Ending B*. It says the opinion again and *asks politely*. A *switches sides*.' },
+    learn: [
+      { t: 'End with the *opinion again*. Then a *polite push*.', m: { type: 'tiles', w: ['Opinion again: That is why our shul needs a bike rack.', 'Polite push: So please, let’s put one by the door this week!'] } },
+      { who: { q: 'Who makes a *polite push*?', o: [['Ovadia', 'So please let us try soup this week!'], ['Meir', 'So start soup this week, or else!']], a: 0,
+          why: 'Meir orders. Ovadia *asks politely*.' } }],
+    play: [
+      { type: 'storymap', story: 'Ovadia’s letter: Hot soup warms us on cold days. It helps us learn in the afternoon.', q: 'Build the end of Ovadia’s letter, step by step.', slots: ['First', 'Then', 'Last'], cards: ['Hot soup also keeps us warm for afternoon classes.', 'For all these reasons, our lunchroom needs hot soup.', 'So please let us try it this week, Rabbi Sasson!'], extra: ['Salad is good too, so maybe skip the soup.', 'That is all I think.'],
+        say: 'Put each line of the ending in its box.', how: ['The last reason is still in the body. Then the opinion again.', 'The polite ask comes last. Leave out new reasons and switched sides.', 'Like this: last reason, “That is why…”, then “So please…”.'],
+        why: { q: 'What does “For all these reasons” point to?', o: ['The reasons already in the letter.', 'A new reason coming next.'], a: 'The reasons already in the letter.' } },
+      { type: 'edit', mode: 'weak', q: 'Meir’s soup letter ends unsure, then bossy. Fix both words.', t: 'For all these reasons, we maybe need hot soup. So, Rabbi Sasson, start it this week!',
+        fix: [{ at: 'maybe', to: 'really', ok: ['truly'], o: ['not', 'sometimes'], hint: 'Stay on your side to the last word.' },
+          { at: 'start', to: 'please start', ok: ['let’s start'], o: ['you must start', 'just start'], hint: 'Ask, do not order.' }],
+        say: 'Swap each weak word so the ending is sure and polite.', how: ['Find the word that sounds unsure.', 'Find the word that sounds bossy.', 'Like this: “Maybe we need a rack” becomes “We really need a rack.”'],
+        why: { q: 'Why is “maybe” weak in an ending?', o: ['It sounds like you are not sure.', 'It is a new reason.'], a: 'It sounds like you are not sure.' } },
+      { type: 'write', q: 'Write Ovadia’s ending: the opinion again, then a polite push.', p: ['Opinion: Our lunchroom should serve hot soup.', 'Hot soup warms us on cold days.', 'It helps us learn in the afternoon.'], caps: true, lines: 2, min: 10, max: 28,
+        keys: [{ w: ['for all these reasons', 'for these reasons', 'that is why', 'this is why', 'need hot soup', 'needs hot soup', 'should serve', 'should have hot soup', 'really need', 'really needs', 'we need', 'in the end'], tip: 'Say the opinion again first: For all these reasons…' },
+          { w: ['please', 'let’s', 'lets', 'let us', 'could you', 'can we', 'we hope', 'i hope', 'we ask', 'would you'], tip: 'Ask politely: please, or let us.' },
+          { w: ['soup', 'try it', 'start it', 'serve it', 'say yes'], tip: 'Ask for the soup.', neg: false }],
+        traps: [{ w: ['fine too', 'okay too', 'good too', 'maybe not', 'either way', 'or not', 'don’t need', 'don\'t need', 'dont need', 'do not need', 'something else'], tip: 'Stay on your side to the end.' }, { w: ['stop the soup', 'stop having', 'stop serving', 'no longer', 'no soup', 'not soup', 'instead of soup', 'skip the soup', 'pizza', 'ice cream'], tip: 'Stay on your side: ask for the soup.' }, { w: ['another reason', 'plus', 'also', 'besides'], soft: true, tip: 'No new reason in the ending.' }, { w: ['or else', 'you have to', 'you must', 'or we'], tip: 'Ask politely, not bossy.' }],
+        model: 'For all these reasons, our lunchroom needs hot soup. So please let us try it next week!', say: 'Write the opinion again, then a polite push.', how: ['Start with For all these reasons or That is why.', 'Then ask for one clear thing: please, or let us.', 'Like this: “That is why we need a bike rack. So please help us build one!”'],
+        why: { q: 'Why ask politely?', o: ['A kind ask is easier to say yes to.', 'A polite ask can switch sides.'], a: 'A kind ask is easier to say yes to.' } }],
+    done: 'End strong: the *opinion again*, a *polite push*, and stay on your side.' });
+
+  L('WRIT.PARA.L05.19', { style: 'levels', band: 'E45', today: 'Build a report with facts and a quote.',
+    hook: { kind: 'fact', pic: '🍯', m: { type: 'photo', id: 'wpara-hook-honey', file: 'honey-jars-and-honeycomb.webp', w: 1100, h: 520, alt: 'Jars of golden honey, a honey dipper and a piece of honeycomb', cap: 'Mr. Benzaquen’s honey' },
+      t: 'Bees visit two million flowers for one pound of honey.', q: 'Who could tell Gedalia more true facts?',
+      pay: 'A *beekeeper*! His *exact words* make the report strong.' },
+    learn: [
+      { t: 'A *fact* can be checked: a number, date, or name.', m: { type: 'photo', id: 'wpara-bees-comb', file: 'honey-bees-on-yellow-comb.webp', w: 1100, h: 520, alt: 'Many honey bees walking on a yellow honeycomb', cap: 'Fact: in summer, a worker bee lives about six weeks.' } },
+      { t: 'A *quote* is someone’s *exact words*, in quotation marks.', act: { type: 'dictation', hear: '“A strong hive hums all day,” says Mr. Benzaquen.', w: ['“A', 'strong', 'hive', 'hums', 'all', 'day,”', 'says', 'Mr.', 'Benzaquen.'], extra: ['day.”', 'said'],
+          say: 'Hear Mr. Benzaquen. Build his quote.', how: ['His exact words go inside the marks.', 'A comma sits inside the closing mark.'] } }],
+    play: [
+      { type: 'organizer', shape: 'compare', q: 'Gedalia has four notes. One is just a question. Sort the other three.', cols: ['A fact', 'A quote, who said it', 'A feeling'], rows: ['Bees'], cards: ['A summer hive can hold over 20,000 bees.', '“Smoke keeps the bees calm,” says Mr. Benzaquen.', 'Bees are so cute.'], extra: ['How do bees make wax?'],
+        say: 'Fill in the chart: fact, quote, or feeling.', how: ['A number you can check? A fact.', 'Marks and a name? A quote. What someone likes? A feeling.', 'Like this: “Cats sleep 15 hours a day” is a fact.'] },
+      { type: 'edit', q: 'Gedalia forgot the quotation marks around Mr. Benzaquen’s words.', t: 'Bees can fly 15 miles an hour, says Mr. Benzaquen.',
+        fix: [{ at: 'Bees', to: '“Bees', o: ['bees', 'Bees,'], why: 'A quote starts with a mark.' }, { at: 'hour,', to: 'hour,”', o: ['hour.', 'hour”'], why: 'The closing mark comes after the comma.' }],
+        say: 'Fix the quote: add the missing quotation marks.', how: ['Find his exact words.', 'Put a mark before them and after them.', 'Like this: “Dogs need walks,” says Dr. Stein.'],
+        why: { q: 'Why do his words need marks?', o: ['They are his exact words.', 'They are a number.'], a: 'They are his exact words.' } },
+      { type: 'write', q: 'Use Gedalia’s notebook. Write a fact with a number, then a quote.', p: ['Mr. Benzaquen, beekeeper, 30 years.', 'He said: Bees dance to show where flowers are.', 'Bees are amazing.'], lines: 2, min: 14, max: 34,
+        keys: [{ w: ['30', 'thirty'], tip: 'Use the fact with a number: 30 years.' }, { w: ['dance', 'dances'], tip: 'Use his exact words.' }, { w: ['to show where'], tip: 'Use all his exact words: to show where flowers are.' }, { w: ['says mr', 'said mr', 'says benzaquen', 'said benzaquen', 'benzaquen says', 'benzaquen said', 'says the beekeeper', 'said the beekeeper', 'he says', 'he said'], tip: 'Tell who said it: says Mr. Benzaquen.' }, { w: ['benzaquen', 'benzakan', 'benzaken', 'beekeeper'], tip: 'Name the beekeeper.' }],
+        traps: [{ w: ['says that', 'said that', 'said bees', 'says bees'], tip: 'Put a comma after says, then his exact words inside marks.' }, { w: ['i think', 'i feel', 'amazing'], tip: 'Use facts and his words, not a feeling.' }],
+        model: 'Mr. Benzaquen has kept bees for 30 years. “Bees dance to show where flowers are,” says Mr. Benzaquen.', say: 'Write a fact, then his words as a quote.', how: ['First, the fact with the number.', 'Then his exact words inside marks, then says and his name. Check your marks when you compare.', 'Like this: Mr. Gold has baked for 20 years. “Bread needs time,” says Mr. Gold.'],
+        why: { q: 'Why leave out “Bees are amazing”?', o: ['It is a feeling, not a fact.', 'It is too short.'], a: 'It is a feeling, not a fact.' } }],
+    done: 'A *fact* can be checked. A *quote* uses exact words and says who.' });
+
+  L('WRIT.PARA.L05.20', { style: 'discover', band: 'E45', today: 'Use the exact word, not thing or stuff.',
+    hook: { kind: 'puzzle', pic: '🚲', m: { type: 'photo', id: 'wpara-hook-bike', file: 'bicycle-at-rack.webp', w: 1100, h: 520, alt: 'A bicycle with orange wheels parked at a metal bike rack', cap: 'Akiva’s bike' },
+      t: 'Akiva’s note: “Fix the thing on the wheel. Put stuff on the chain.”', q: 'What is “the thing on the wheel”?', o: ['The tire.', 'The seat.', 'We cannot tell.'],
+      pay: 'Which thing? What stuff? We cannot tell! *Exact words* fix it: the *tire*, the *oil*.' },
+    learn: [
+      { t: 'Hunt for *thing* and *stuff*. Ask: what *exactly*?', m: { type: 'photo', id: 'wpara-bike-chain', file: 'bicycle-chain-back-wheel.webp', w: 1100, h: 733, alt: 'The back wheel of a bicycle, with the chain and a pedal', cap: 'A bike in Uncle Yehoshua’s shop, up close' } },
+      { who: { q: 'Which sentence uses the *exact word*?', o: [['Akiva', 'Tighten the thing on the seat.'], ['Uncle Yehoshua', 'Tighten the bolt on the seat.']], a: 1, why: '“Thing” could be anything. *Bolt* names it.' } }],
+    play: [
+      { type: 'label', photo: 'bicycle-chain-back-wheel', q: 'Uncle Yehoshua points at a bike in his shop. Name each part with its exact word.',
+        spots: [{ x: 55, y: 66, lx: 40, ly: 92, name: 'chain', tell: 'The chain turns the back wheel.' }, { x: 77, y: 82, lx: 92, ly: 94, name: 'pedal', tell: 'Your foot pushes the pedal.' },
+          { x: 70, y: 40, lx: 84, ly: 10, name: 'gear', tell: 'The gear’s teeth grab the chain.' }, { x: 15, y: 62, lx: 8, ly: 92, name: 'spokes', tell: 'The spokes hold the wheel round.' }], extra: ['thing', 'stuff'],
+        say: 'Label each bike part with its exact word.', how: ['Look where each line points.', 'Pick the word that names that part.', 'Like this: the part you sit on is the seat.'],
+        why: { q: 'Why is “chain” better than “thing”?', o: ['It names exactly which part.', 'It is a longer word.'], a: 'It names exactly which part.' } },
+      { type: 'write', q: 'Akiva’s how-to stops after three steps. Write step four with exact bike words.', p: ['First, take the wheel off the bike.', 'Next, find the hole in the tube.', 'Then, glue a patch over the hole.'], caps: true, min: 5, max: 16,
+        keys: [{ w: ['pump', 'air', 'tire', 'tube', 'wheel', 'rim', 'fill', 'inflate', 'put back'], tip: 'Name the parts with their exact words.' }],
+        traps: [{ w: ['thing', 'stuff', 'things'], tip: 'Swap thing or stuff for the exact word.' }, { w: ['take the wheel off', 'find the hole', 'glue a patch', 'glue'], soft: true, tip: 'That step is done. What comes last?' }, { w: ['let the air out', 'air out', 'take the tire off', 'pop', 'garbage', 'buy a new'], tip: 'Does that fix the tire? What comes last?' }],
+        model: 'Last, pump air into the tire and put the wheel back.', say: 'Write the last step with exact words.', how: ['Picture what Uncle Yehoshua does last.', 'Name every part exactly.', 'Like this: “Last, check the brakes before you ride.”'],
+        why: { q: 'How can you check your words?', o: ['Ask: does it name exactly what I mean?', 'Use the longest word.'], a: 'Ask: does it name exactly what I mean?' } },
+      { type: 'edit', mode: 'weak', q: 'Akiva’s bike squeaks. His note for Uncle Yehoshua still has weak words. Fix them.', t: 'First, put the stuff on the thing. Then turn the thing to check it.',
+        fix: [{ at: 'stuff', to: 'oil', o: ['things', 'goop'], hint: 'What do you put on a squeaky part?' }, { at: 'thing', n: 0, to: 'chain', ok: ['links'], o: ['wheel', 'part'], hint: 'Which part loops around the gears?' }, { at: 'thing', n: 1, to: 'pedal', o: ['seat', 'item'], hint: 'Which part do you turn with your foot?' }],
+        say: 'Swap each weak word for the exact word.', how: ['Tap thing or stuff.', 'Ask: what exactly does Akiva mean?', 'Like this: “Hand me the thing” becomes “Hand me the wrench.”'] }],
+    done: '*Thing* and *stuff* hide your meaning. Use the *exact word*.' });
+
+  L('WRIT.PARA.L05.21', { style: 'teachback', band: 'E45', today: 'Answer a question with a detail from the text.',
+    hook: { kind: 'notice', pic: '🌊', t: 'A machine in the Baltimore harbor has big googly eyes.', q: 'What do you think it does?',
+      pay: 'It scoops up *trash*! Now read the text to *check*.' },
+    learn: [
+      { t: 'Find the *sentence* that answers the question.', act: { type: 'evidence', q: 'Question: Why does Mr. Trash Wheel look like a face?', p: ['Mr. Trash Wheel sits in the Baltimore harbor.', 'It stands where a river flows in.', 'After rain, the river carries trash from the streets.', 'The moving water turns a big wheel.', 'The wheel moves rakes that lift trash onto a belt.', 'The belt drops it into a dumpster.', 'When the dumpster is full, a boat pulls it away.', 'People gave the machine big eyes for fun.'], a: 7, look: 'why it looks like a face',
+          say: 'Tap the sentence that answers the question.', how: ['Find the question’s main idea: a face.', 'Which sentence tells about a part of a face?'] } },
+      { t: 'Turn the question around. Add the *detail from the text*.', m: { type: 'tiles', w: ['Question: Where does the cat sleep?', 'Text: Every night, Mitzi curls up on the porch.', 'Answer: The cat sleeps on the porch.'] } }],
+    play: [
+      { type: 'timeline', story: 'After rain, the river carries trash. The water turns a big wheel. The wheel moves rakes that lift trash onto a belt. The belt drops it into a dumpster.', q: 'Follow the trash.', start: 'Rain washes trash into the river', end: 'A boat pulls the dumpster away', cards: ['First', 'Next', 'Then', 'Last'],
+        events: [['The river carries trash to the harbor.', 0, 'Where does the trash start?'], ['The water turns the big wheel.', 1, 'What does the moving water do?'], ['Rakes lift the trash onto a belt.', 2, 'What do the rakes do with the trash?'], ['The belt drops trash into a dumpster.', 3, 'Where does the trash end up?']],
+        say: 'Read the text. Put each step of the trash on the timeline.', how: ['Find each step in the text.', 'Follow the trash from the river to the dumpster.', 'Like this: rain, then puddles, then the drain.'],
+        why: { q: 'How do you know the belt comes after the wheel?', o: ['The text says the rakes lift trash onto the belt.', 'Belts always come last.'], a: 'The text says the rakes lift trash onto the belt.' } },
+      { type: 'write', story: 'Mr. Trash Wheel sits where a river flows in. After rain, the river carries trash from the streets. The moving water turns a big wheel.', q: 'Question: Why does the wheel catch more trash after rain?', min: 6, max: 20, caps: true,
+        keys: [{ w: ['rain', 'rains', 'rained'], tip: 'Turn the question around: After rain…' }, { w: ['trash', 'garbage', 'litter'], tip: 'What does the river carry? Look in the text.' }, { w: ['carries', 'carry', 'brings', 'bring', 'washes', 'wash', 'flows', 'goes', 'go', 'has', 'fills', 'comes'], tip: 'Add the detail from the text: what does the river do?' }],
+        traps: [{ w: ['i think', 'maybe', 'probably', 'people throw', 'more people', 'the ocean'], tip: 'Is that in the text? No guesses.' }],
+        model: 'After rain, the river carries trash from the streets to the wheel.', say: 'Write a full answer with a detail from the text.', how: ['Find the sentence that tells about rain.', 'Turn the question around. Finish with the detail from the text.', 'Like this: “Why is the grass wet?” “After rain, the grass is wet.”'],
+        why: { q: 'How do you know your answer is right?', o: ['The text says it.', 'It sounds smart.'], a: 'The text says it.' } },
+      { type: 'order', q: 'Elchanan’s brother wrote: “I think it likes trash.” Teach him the steps.', steps: ['Read the question. What does it ask?', 'Find the sentence that answers it.', 'Use that sentence: turn the question around.', 'Finish with the detail from that sentence.'],
+        say: 'Put the four steps in order to teach his brother.', how: ['What must you know before you look?', 'What do you write last?', 'Like this: to bake, first read the recipe, then gather, then mix.'],
+        why: { q: 'Why find the sentence before you write?', o: ['So the answer comes from the text.', 'So the answer is longer.'], a: 'So the answer comes from the text.' } }],
+    done: 'Find it, *turn the question around*, add the *detail from the text*.' });
+  ['WRIT.PARA.L05.18', 'WRIT.PARA.L05.19', 'WRIT.PARA.L05.20', 'WRIT.PARA.L05.21'].forEach(function (id) { var b = B[id]; if (b && b.hook) { delete b.watch; delete b.oops; } });
+
+  HOW('WRIT.PARA.L05.18', {
+    'Avrumi wants a crosswalk by the shul. His ending: “That is why Glen Avenue needs a crosswalk. Please ask the city for one today!” What kind of ending is it?': 'Check three things: the opinion said again?\nOne side only? A polite ask?\nLike this: “That is why we need a rack. Please help us!” has all three.',
+    'Binyamin wants a chess club. His ending: “For all these reasons, sign up for chess club! But a drawing club would be good too.” What is wrong?': 'Read the last sentence.\nWhich side is it on? Does it still ask?\nLike this: “Plant trees! Please help us today!” stays on one side and asks.',
+    'Build Yehuda’s ending for a class reading corner. Tap the sentences in order.': '“For all these reasons” points back. What must come before it?\nEach line: a reason, the opinion again, or the ask?\nLike this: a last reason, “That is why…”, then “So please…”.' });
+  HOW('WRIT.PARA.L05.19', {
+    'Dovid writes about the class weather station: “It rained 2 inches last Tuesday.” What kind of sentence is it?': 'Look for a number or a date you can check.\nOr exact words in marks? Or what someone likes?\nLike this: “Our class has 24 boys” can be counted.',
+    'Binyamin writes about chess: “Think three moves ahead,” says Zeidy Yusupov, who has played chess for 50 years. What is this?': 'Look for quotation marks first. Marks and a name? A quote with who said it.\nA number can sit inside a quote sentence. The marks decide.\nLike this: Mr. Gold has baked for 20 years. No marks, so a fact.',
+    'Build Avrumi’s sentence with a quote. Tap the tiles in order.': 'Find the speaker’s exact words. They go inside the marks.\nThen says, his name, and his job.\nLike this: “Bread needs time,” says Mr. Gold, a baker.' });
+  HOW('WRIT.PARA.L05.20', {
+    'Dovid writes about the weather station: “The thing on the roof shows where the wind blows.” What kind of word is “the thing”?': 'If you were not there, would you know what it means?\nCould it mean many things?\nLike this: “the stuff in the box” could be toys, books, or food.',
+    'Avrumi writes about his Abba’s work: “A sofer writes on the klaf with a feather quill.” What kind of word is “klaf”?': 'If you were not there, would you know what it means?\nDoes it name one real thing?\nLike this: “wrench” names one tool. “thing” could be any tool.',
+    'Binyamin wrote: “Zeidy cooks the stuff in the big pot thing.” Fix it with exact words. Tap the tiles in order.': 'Ask of each weak word: what exactly does he mean?\nRead it aloud: does every word name one real thing?\nLike this: “Ima bakes stuff” becomes “Ima bakes challah.”\nA kazan is a big pot.' });
+  HOW('WRIT.PARA.L05.21', {
+    'Text: “A tugboat is small but strong. It pushes big ships into their place at the dock.” Question: What does a tugboat do? Binyamin answers: “It pushes big ships into their place at the dock.” What kind of answer is it?': 'Read the question. Find the sentence that answers it.\nIs his answer in that sentence? Does it answer the question?\nLike this: “Cows eat grass.” Question: What do cows eat? Answer: grass.',
+    'Same tugboat text. Same question: What does a tugboat do? Dovid answers: “I think tugboats carry fish.” What kind of answer is it?': 'Read the question. Find the sentence that answers it.\nIs his answer there, or did he make it up?\nLike this: the text says cows eat grass. “Cows eat cake” is not there.',
+    'Text: “A tugboat is small but strong. It pushes big ships into their place at the dock.” Question: What does a tugboat do? Dovid answers: “I think tugboats carry fish.” What kind of answer is it?': 'Read the question. Find the sentence that answers it.\nIs his answer there, or did he make it up?\nLike this: the text says cows eat grass. “Cows eat cake” is not there.',
+    'Same tugboat text. Question: What does a tugboat do? Build Yehuda’s answer. Tap the tiles in order.': 'Turn the question around: start with what it asks about.\nFinish with the words from the text.\nLike this: “What do cows eat?” “Cows / eat / green / grass.”',
+    'Text: “A tugboat is small but strong. It pushes big ships into their place at the dock.” Question: What does a tugboat do? Build Yehuda’s answer. Tap the tiles in order.': 'Turn the question around: start with what it asks about.\nFinish with the words from the text.\nLike this: “What do cows eat?” “Cows / eat / green / grass.”' });
+
 })(window.ONE_BITE, window.TL_DO);
 </script>
