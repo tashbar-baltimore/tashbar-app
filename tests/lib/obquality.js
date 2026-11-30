@@ -57,12 +57,15 @@
    and, across its set:
      realpic      the opening (hook) shows a real picture from the art library (an m with a file, or a TL_PIC_MAP entry for the lesson), or
                   the lesson is named in docs/art-orders/QUEUE.md (the picture is ordered); an emoji alone is not a picture
+     wordy        a text block a boy reads (the hook, a learn card, a Try it reading panel) longer than his grade allows: K-1 12 words,
+                  Grades 2-3 20, 4-5 30, 6-8 40 (HoS 2026-11-30: "exceedingly simple for kids to understand and beautiful to look at")
+     short        a sentence in those blocks longer than K-1 6 words, Grades 2-3 8 words (4-8 keep the 10-word limit)
      wrongmix     a "What's wrong?" hook in more than one lesson of the set
      orgmix       the reading organizer (organizer kind) in more than half of a set of 2+
      writelast    "write" as the last Try it in more than a quarter of the set (one lesson of any set may)
      songrepeat   a song or move card two lessons in a row (Round 2 lessons no longer NEED one: song applies to Round 1 lessons only;
                   a move card goes only where the move acts out the skill, master prompt A8)
-   These 6 rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
+   These 8 rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
    a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
    SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
    "Screen layout"). Round 2 lessons are ALSO checked by:
@@ -118,6 +121,10 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (all.filter(a => R2_MAKE.indexOf(ty(a)) >= 0 && !(ty(a) === 'scene3d' && R2_FIND3D.indexOf(a.model) >= 0)).length < 2) v.push('make');   /* the 3D box and solids tasks are finding, not making */
         if (!L.some(c => c && (c.m || (c.act && R2_VISUAL.indexOf(c.act.type) >= 0)))) v.push('visual');
         if (all.filter(a => R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('realmake');
+        const capW = { K1: 12, B23: 20, E45: 30, M68: 40 }[b.band] || 40, capS = { K1: 6, B23: 8 }[b.band] || 10;
+        const blocks = [S(h.t) + ' ' + S(h.q)].concat(L.map(c => S(c && c.t)), Y.map(a => S(a && a.q) + ' ' + S(a && a.t))).map(x => x.replace(/\*/g, '').trim()).filter(Boolean);
+        if (blocks.some(x => words(x) > capW)) v.push('wordy');   /* version 4.3: exceedingly simple (HoS 2026-11-30) */
+        if (blocks.some(x => maxW(x) > capS)) v.push('short');
         const pm = (typeof TL_PIC_MAP !== 'undefined' && TL_PIC_MAP) || window.TL_PIC_MAP || {}, hasFile = o => /"file":"[^"]+\.(webp|png|jpe?g|svg)"/.test(JSON.stringify(o));
         if (!hasFile(h) && !Object.keys(pm).some(k => k.indexOf(id + '|') === 0)) v.push('realpic');   /* version 4.3: a real opening picture, or one ordered (QUEUE.md, checked below) */
         if (!/^(WRIT|LANG)\./.test(id) && all.filter(a => ty(a) !== 'write' && R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('writemake');   /* version 4.3: write is real making only where writing is the skill */
@@ -187,7 +194,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
   const now = found.res, bad = [];
   /* version 4.3 rules (HoS 2026-11-30): live lessons that broke them on the day they began are excused from those rules only */
-  const V43 = ['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix'], F43 = path.join(__dirname, '..', 'quality-v43-before.json');
+  const V43 = ['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short'], F43 = path.join(__dirname, '..', 'quality-v43-before.json');
   let b43 = null; try { b43 = JSON.parse(fs.readFileSync(F43, 'utf8')); } catch (e) {}
   if (!b43 && process.env.QUALITY_V43_WRITE) {
     const first = {}; Object.keys(now).forEach(id => { const c = now[id].filter(x => V43.indexOf(x) >= 0); if (c.length) first[id] = c; });
