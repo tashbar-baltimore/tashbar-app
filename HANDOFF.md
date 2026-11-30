@@ -1,4 +1,4 @@
-# HANDOFF: G4-READ.FLU batch 4 (.21-.25)
-Done: lessons .21-.25 built in src/U_G4_READ_FLU.html with How-to-do-it boxes; plan table in docs/lesson-redesign/plans/G4-READ.FLU.md; picture orders G4-READ.FLU-6..10 in docs/art-orders/QUEUE.md. Quality gate: 0 failures for this unit; untaught audit: all 15 check answers taught.
-Next: play at both sizes (audit.js), hand-play the slot screens, sheets into docs/screens/G4-READ.FLU/, then the batch review.
-Problems: none yet.
+# HANDOFF: G4-READ.FLU batch 4 (.21-.25), branch claude/work-G4-READ.FLU-4 (built on claude/work-G4-READ.FLU-b3, PR #988)
+Done: lessons .21-.25 in src/U_G4_READ_FLU.html with How-to-do-it boxes for all 15 check questions; plan table and checks in docs/lesson-redesign/plans/G4-READ.FLU.md ("Batch 4"); picture orders G4-READ.FLU-6..10 (one new opening per lesson) in docs/art-orders/QUEUE.md; sheets in docs/screens/G4-READ.FLU/READ.FLU.L05.21-25-chromebook.jpg / -phone.jpg. Quality gate 0 failures for this unit; untaught audit 0; all mastered at both sizes, 0 page errors; position-judged slot screens hand-played right.
+Next: the batch review (one fresh reviewer + bored-boy test), fixes, then a pull request after #988 is live (merge origin/main first). No pull request opened yet.
+Problems: at 1366x768 the graph's bottom row, the 4-step timeline and the compare chart need a short scroll (kit layout); phone scrolls as in every unit.
