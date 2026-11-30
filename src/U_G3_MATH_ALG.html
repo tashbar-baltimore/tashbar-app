@@ -1,0 +1,51 @@
+<script>
+/* U_G3_MATH_ALG.html: Grade 3 number patterns, MATH.ALG.L04 (Round 2). Built by claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Plan: docs/lesson-redesign/plans/G3-MATH.ALG.md. The check questions are made by GEN['MATH.ALG.L04.01'] (packs/MathMore.html) with
+   new numbers each time, so their "How to do it" steps cannot be keyed by exact text (HOW): this file gives the skill its own steps (s)
+   and a per-question step maker (f) that shows the way on other numbers and never the sum to type. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+
+  L('MATH.ALG.L04.01', {
+    band: 'B23',
+    pic: '🔁',
+    bridge: 'MATH.NUM.L03.02',
+    bridgeName: 'Skip counting',
+    board: { one: 'What changes each time? That is the rule.', activity: 'Color a hundred chart by 5s and 9s; look for the stripes.', mistakes: ['Adding 1 instead of the rule', 'Checking only two numbers', 'Mixing up the 5s and 10s endings'] },
+    style: 'discover',
+    today: 'Find the rule in a number pattern',
+    hook: { kind: 'notice', pic: '🪙', m: { type: 'scene', e: '🪙📋', t: 'Eli’s pushka list: Week 1: 5 coins. Week 2: 10 coins. Week 3: 15 coins.' }, t: 'Each Erev Shabbos, Eli fills his pushka.', q: 'What do you notice about his numbers?', pay: 'They *jump* by 5 each week. That *rule* makes a *pattern*.' },
+    learn: [
+      { t: 'Count by *5s*. Look: they end in *0* or *5*. Count by 10s: they end in 0.', act: { type: 'findall', q: 'A number chart, 1 to 20.', grid: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20'], find: ['5', '10', '15', '20'], findSay: 'number you say counting by 5s', say: 'Tap every number you say when you count by 5s.', how: ['Start at 5. Add 5 each time.', 'What do all your numbers end in?'] } },
+      { t: '*Odd*: one coin is left over. Odd + odd? The two left-over coins *pair up*!', m: { type: 'move', t: 'Hold out one hand: a left-over coin. Hold out the other: one more. Clap them together: a pair!' } },
+      { t: '*Even*: every coin has a partner. 7 coins? One is left over.', m: { type: 'scene', e: '🪙', t: '7 coins = 🪙🪙 + 🪙🪙 + 🪙🪙 + 🪙. One left over: odd.' }, act: { type: 'sort', bins: ['Always even', 'Always odd'], cards: [['odd + odd', 0], ['even + even', 0], ['odd + even', 1], ['any number × 2', 0], ['odd × odd', 1]], say: 'Sort each rule into its bin.', how: ['Try each rule with two small numbers.', 'Pair up the coins in the answer. Is one left over?'] } },
+      { t: 'In the *9s*, add the digits. You get *9*. It works up to 9 × 9.', m: { type: 'scene', e: '9️⃣', t: '18: 1 + 8 = 9. 27: 2 + 7 = 9. 36: 3 + 6 = 9.' } }],
+    play: [
+      { type: 'graph', kind: 'bar', title: 'Yosef’s pushka, week by week', q: 'Yosef’s list: Week 1: 2 coins. Week 2: 6 coins. He adds the same amount each week.', cats: ['1', '2', '3', '4'], data: [2, 6, 10, 14], scale: 2, max: 16, source: 'none', show: [0, 1], say: 'Build weeks 3 and 4 by Yosef’s rule.', how: ['Find the jump from week 1 to week 2.', 'Add the jump for each new week.'] },
+      { type: 'cloze', t: 'Shimon’s pushka list: 8, 14, ___, 26, 32.', o: ['20', '18', '24'], a: '20', say: 'Fill in Shimon’s missing week.', how: ['Find the jump: 14 − 8.', 'Check it on 26 and 32 too.'] },
+      { type: 'numberline', from: 0, to: 32, step: 2, pts: [14, 20, 26], q: 'Shimon fills his pushka each week. Week 1: 14 coins. Week 2: 20. Week 3: 26.', say: 'Put Shimon’s weeks on the number line.', how: ['Find each number on the line.', 'Look at the jumps. Are they the same?'] },
+      { type: 'edit', q: 'Rafael wrote the 9s table. One answer is wrong.', t: '9, 18, 27, 37, 45, 54', fix: [{ at: '37', to: '36', o: ['38', '35'], why: '9s digits add to 9: 3 + 6 = 9.' }], say: 'Find the wrong number. Tap it and fix it.', how: ['Add the digits of each answer.', 'In the 9s up to 9 × 9, they make 9.'] },
+      { type: 'write', q: 'Moshe: “7 and 9 are odd. So 7 + 9 is odd.”', start: '7 + 9 is even because', keys: [{ w: ['pair', 'pairs', 'partner', 'partners', 'buddy', 'buddies', 'left over', 'leftover', 'leftovers', 'extra', 'extras', 'match', 'make even', 'makes even', 'even number', '16', '8 + 8'], tip: 'Say why: what happens to the two left-over coins?' }], traps: [{ w: ['15', '14', '17', '18', '13'], tip: 'Look again: add 7 + 9.' }, { w: ['odd plus odd is odd', 'odd + odd is odd', 'it is odd', '16 is odd', 'answer is odd', 'sum is odd', 'total is odd', 'odd plus even'], tip: 'Odd plus odd: do the left-over coins pair up?' }], min: 1, max: 18, caps: true, sentence: false, model: '7 + 9 is even because the two left-over coins make a pair.', say: 'Write why 7 + 9 is even.', how: ['Add 7 + 9 first.', 'Think of the coins. What happens to each left-over one?'] }],
+    done: 'Find the *jump* and check it. Odd + odd is even. 5s end in 0 or 5.' });
+  var ALG_S = 'A number pattern? Find the jump and check it on every pair.\nAn always-rule? Try it with two small numbers.\nThen tap or type your answer.';
+  function algSteps(it) { var q = String((it && it.q) || '');
+    if (/comes next/i.test(q)) return 'Find the jump between two numbers next to each other.\nCheck it on the next pair too.\nLike 2, 5, 8: the jump is 3, so next is 11. Do the same here.';
+    if (/is missing/i.test(q)) return 'Find the jump between two numbers next to each other.\nCheck it on another pair.\nAdd the jump to the number just before the gap.';
+    if (/even number plus an even/i.test(q)) return 'Pick two small even numbers and add them.\nDoes every coin find a partner in the answer?\nTry one more pair to be sure.';
+    if (/odd number plus an even/i.test(q)) return 'Pick one small odd number and one small even number.\nAdd them. Does one coin stay left over?\nTry one more pair to be sure.';
+    if (/odd number plus an odd/i.test(q)) return 'Pick two small odd numbers and add them.\nDo the two left-over coins find each other?\nTry one more pair to be sure.';
+    if (/times 2/i.test(q)) return 'Times 2 is two equal groups.\nTry 4 × 2 and 7 × 2. Can every coin find a partner?\nThen tap your answer.';
+    if (/odd number times an odd/i.test(q)) return 'Pick two small odd numbers and multiply them.\nIs one left over when you pair them up?\nTry one more pair to be sure.';
+    if (/9 times table/i.test(q)) return 'Write a few answers of the 9 times table.\nAdd the two digits of each one.\nWhat do you get each time?';
+    var m = q.match(/In the (\d+) times table/i);
+    if (m) return 'Write the first few answers of the ' + m[1] + ' times table yourself.\nLook at them side by side.\nWhat is the same every time?';
+    return ''; }
+  /* packs/HowToDo.html loads after this file and assigns TL_DO entries with Object.assign; this unit's steps must win, so the entry is a
+     property whose setter keeps this unit's steps (the pack's old line for this skill is not used). */
+  var ALG_HOW = { s: ALG_S, f: algSteps, unit: 'U_G3_MATH_ALG' };
+  try { Object.defineProperty(D, 'MATH.ALG.L04.01', { get: function () { return ALG_HOW; }, set: function () {}, enumerable: true, configurable: true }); }
+  catch (e) { D['MATH.ALG.L04.01'] = ALG_HOW; }
+})(window.ONE_BITE, window.TL_DO);
+</script>
