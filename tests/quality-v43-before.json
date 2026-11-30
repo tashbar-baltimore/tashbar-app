@@ -1,0 +1,445 @@
+{
+ "note": "Round 2 lessons already live on 2026-11-30 that broke the version 4.3 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.",
+ "frozen": 85,
+ "lessons": {
+  "MATH.OPS.L03.02": [
+   "realpic",
+   "songrepeat"
+  ],
+  "MATH.MEAS.L03.04": [
+   "wordy",
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "MATH.GEO.L03.01": [
+   "short",
+   "realpic"
+  ],
+  "MATH.MEAS.L03.01": [
+   "short"
+  ],
+  "MATH.MEAS.L03.02": [
+   "short",
+   "songrepeat"
+  ],
+  "MATH.NUM.L03.01": [
+   "short",
+   "realpic"
+  ],
+  "MATH.NUM.L03.02": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "MATH.OPS.L03.03": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "MATH.OPS.L03.04": [
+   "realpic",
+   "songrepeat"
+  ],
+  "MATH.OPS.L03.05": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "MATH.OPS.L03.06": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "MATH.STAT.L03.01": [
+   "wordy",
+   "short",
+   "realpic"
+  ],
+  "MATH.PV.L04.01": [
+   "short",
+   "writemake"
+  ],
+  "MATH.MEAS.L04.01": [
+   "short",
+   "orgmix",
+   "writelast"
+  ],
+  "MATH.MEAS.L04.02": [
+   "wordy",
+   "short",
+   "orgmix",
+   "songrepeat"
+  ],
+  "MATH.MEAS.L04.03": [
+   "wordy",
+   "short",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "MATH.MEAS.L04.04": [
+   "short",
+   "orgmix",
+   "songrepeat"
+  ],
+  "MATH.MEAS.L04.05": [
+   "writemake",
+   "orgmix",
+   "songrepeat"
+  ],
+  "MATH.STAT.L04.01": [
+   "short"
+  ],
+  "READ.PHON.L03.01": [
+   "short"
+  ],
+  "WRIT.SENT.L03.01": [
+   "short",
+   "realpic"
+  ],
+  "READ.VOC.L03.01": [
+   "short",
+   "realpic",
+   "orgmix",
+   "writelast"
+  ],
+  "READ.LV.L03.01": [
+   "realpic",
+   "writelast"
+  ],
+  "READ.LV.L03.02": [
+   "realpic",
+   "writemake",
+   "writelast",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.02": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.03": [
+   "wordy",
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "READ.COMP.L04.01": [
+   "short",
+   "writemake"
+  ],
+  "READ.LIT.L04.01": [
+   "wordy",
+   "short"
+  ],
+  "MATH.PV.L05.01": [
+   "wordy",
+   "writemake",
+   "orgmix"
+  ],
+  "MATH.STAT.L05.01": [
+   "short"
+  ],
+  "READ.PHON.L03.04": [
+   "wordy",
+   "short",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.06": [
+   "wordy",
+   "short",
+   "writemake",
+   "songrepeat"
+  ],
+  "READ.LV.L03.03": [
+   "short",
+   "songrepeat"
+  ],
+  "READ.LV.L03.04": [
+   "short",
+   "writemake",
+   "songrepeat"
+  ],
+  "READ.LV.L03.06": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.07": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.08": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.09": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.10": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.11": [
+   "short",
+   "realpic",
+   "writemake",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.13": [
+   "short",
+   "realpic",
+   "songrepeat",
+   "wrongmix"
+  ],
+  "READ.PHON.L03.14": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.15": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.16": [
+   "wordy",
+   "short",
+   "realpic",
+   "writemake",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.17": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.12": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.18": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "WRIT.HAND.L03.01": [
+   "short",
+   "realpic"
+  ],
+  "LANG.SENT.L03.02": [
+   "realpic",
+   "orgmix",
+   "writelast"
+  ],
+  "LANG.SENT.L03.03": [
+   "short",
+   "realpic",
+   "writelast",
+   "songrepeat"
+  ],
+  "LANG.SENT.L03.04": [
+   "short",
+   "realpic",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "LANG.GRAM.L03.03": [
+   "short",
+   "realpic"
+  ],
+  "LANG.GRAM.L03.04": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "LANG.GRAM.L05.02": [
+   "realpic",
+   "writelast"
+  ],
+  "LANG.GRAM.L05.03": [
+   "short",
+   "realpic",
+   "writelast"
+  ],
+  "LANG.GRAM.L03.05": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "LANG.GRAM.L03.06": [
+   "realpic",
+   "songrepeat"
+  ],
+  "LANG.GRAM.L05.04": [
+   "realpic",
+   "writelast"
+  ],
+  "LANG.MECH.L03.02": [
+   "short",
+   "realpic"
+  ],
+  "LANG.MECH.L03.03": [
+   "short",
+   "realpic",
+   "songrepeat"
+  ],
+  "LANG.USE.L03.01": [
+   "wordy",
+   "short"
+  ],
+  "READ.VOC.L03.02": [
+   "short",
+   "realpic",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "READ.VOC.L03.03": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.VOC.L03.04": [
+   "short",
+   "realpic",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "READ.VOC.L03.05": [
+   "wordy",
+   "realpic",
+   "writemake",
+   "songrepeat"
+  ],
+  "READ.VOC.L03.06": [
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.VOC.L04.04": [
+   "realpic",
+   "writemake",
+   "orgmix"
+  ],
+  "READ.VOC.L04.05": [
+   "wordy",
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.VOC.L04.06": [
+   "realpic",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "READ.VOC.L04.07": [
+   "short",
+   "realpic",
+   "writemake",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "LANG.USE.L04.01": [
+   "wordy",
+   "short",
+   "realpic"
+  ],
+  "WRIT.ESSAY.L03.01": [
+   "wordy",
+   "short",
+   "realpic",
+   "writelast"
+  ],
+  "WRIT.PARA.L03.04": [
+   "wordy",
+   "short",
+   "realpic",
+   "orgmix",
+   "writelast"
+  ],
+  "WRIT.PARA.L03.05": [
+   "wordy",
+   "short",
+   "realpic",
+   "orgmix",
+   "songrepeat"
+  ],
+  "WRIT.PARA.L03.06": [
+   "short",
+   "realpic",
+   "writelast",
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L03.05": [
+   "wordy",
+   "short",
+   "orgmix",
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L03.06": [
+   "short",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "WRIT.PARA.L03.15": [
+   "wordy",
+   "short",
+   "songrepeat"
+  ],
+  "WRIT.RES.L03.01": [
+   "wordy",
+   "short"
+  ],
+  "WRIT.RES.L03.02": [
+   "short",
+   "songrepeat"
+  ],
+  "WRIT.PARA.L03.16": [
+   "wordy",
+   "short",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.05": [
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.LV.L03.05": [
+   "songrepeat"
+  ],
+  "MATH.PV.L05.02": [
+   "orgmix"
+  ],
+  "WRIT.ESSAY.L03.07": [
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ]
+ }
+}
