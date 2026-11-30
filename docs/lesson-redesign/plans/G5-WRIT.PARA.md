@@ -25,7 +25,7 @@
 | .07 | Picture words: exact verbs and nouns, no piling on (W.5.3d) | build | A snowy morning: Abba shovels, Tzvi Hirsch at the window | notice · none · `core-c45-p-snow` | write, label, tiles | write, label | - |
 | .08 | An ending that follows (W.5.3e) | case | Sunday morning in shul: Zeidy's old siddur is missing | mystery · 3 · `w48-notebook-clues` | storymap, write, evidence | storymap, write | yes |
 | .09 | Order reasons: build up or best first (W.5.1a) | teachback | The classroom shelf: a sefarim gemach | fact · none · `core-math-pv0401-today` | organizer, evidence, write | organizer, write | - |
-| .10 | Proof from a text, tagged (W.5.1b, W.5.9) | mission | The library table: a letter asking for shade over the yard | wouldyou · 2 · `w48-g5u1-opener` | storymap, write, tiles | storymap, write | - |
+| .10 | Proof from a text, tagged (W.5.1b, W.5.9) | mission | The library table: a letter asking for shade over the yard | wouldyou · 2 · `empty-playground-slides` (art order 3) | storymap, write, tiles | storymap, write | - |
 | .11 | Links: because, therefore, specifically (W.5.1c) | discover | The yeshiva vans leave before Mincha ends; a note to Mr. Dahan | whatswrong · none · `core-math-ops0505-today` | write, dictation, edit | combine, write, dictation | yes |
 | .12 | Ending that pushes this reader (W.5.1d) | workshop | Meir's piece: Motzei Shabbos learning for fathers and sons | story · none · `ner-israel-beis-medrash` (art order 2) | cloze, storymap, write | storymap, write | - |
 | .13 | Compare words: alike, different, Unlike (W.5.2c) | build | Shimon's Shabbos at Saba Pinto's and at Zeidy Gold's | guess · 3 · `shabbos-candles-glass` (art order 1) | write, tiles, dictation | organizer, write, dictation | yes |
@@ -46,7 +46,7 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Setting (A7)** | The day after the science fair: Yehuda tells his teacher Mr. Halpern, his friend Shaul and his cousin of five (the picture shows exactly these three). The Try it screens move to other readers (Rav Pinto, Dr. Katz), so the check's menahel note and "Dear Mr. Stern" opening stay a true transfer. |
 | **Hook** | `puzzle`, no buttons. Look: the three-scene picture `w48-three-readers` (a letter to the teacher, a high-five, a ribbon for a little cousin). |
 | **Learn** | 1 label on the hook photo: formal, friendly, simple (the "simple" tell: easy words and a picture he knows, check Q2) · 2 findall: every slang word (awesome, dude, gonna) among formal words |
-| **Try it** | 1 write: the news for the cousin of five (hard words are soft traps; keys + number one, came out on top, `neg:false`) **why** · 2 edit `mode:'weak'`: Yosef's thank-you note to Rav Pinto for the shul Chanukah party (Thanks, awesome, yummy, Bye) **why** · 3 tiles: "Dear Dr. Katz, / Thank you / for visiting / our class." **why** |
+| **Try it** | 1 write: the news for the cousin of five (keys are whole phrases like "we won", "won a", "first place": short keys such as gold, beat, best were fuzzy-matched by the kit to good, bear, belt) **why** · 2 edit `mode:'weak'`: Yosef's thank-you note to Rav Pinto for the shul Chanukah party (Thanks, awesome, yummy, Bye) **why** · 3 tiles: "Dear Dr. Katz, / Thank you / for visiting / our class." **why** |
 | **Real making (R2_REAL)** | label (learn), write |
 | **Judging** | none |
 | **Retrieval** | WRIT.PARA.L06.02 Letter Writer (greeting and closing, in the tiles and the edit closing) |
@@ -62,7 +62,7 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Setting (A7)** | Erev Sukkos at night: Yehuda holds the boards while Abba drills by lantern light; Zeidy Benaim brings the schach. |
 | **Hook** | `compare`, 2 buttons (Draft A, Draft B: "Which draft shows what their hands are doing?"). Look: `core-c45-p-sukkah` (a boy holds a board, his father drills by lantern light). |
 | **Learn** | 1 storymap: You hear it / Who / You see it · 2 Who's right: fix the talking heads (more talk, or an action) · 3 edit: “Hold the lantern higher.” Abba said. (period to comma; the card adds: a ! or ? can stay) |
-| **Try it** | 1 combine: “Watch the edge,” Zeidy said ___ the bamboo mat steady. (holding / because / after: only "holding" reads right) **why** · 2 dictation: “Almost done,” Abba called, wiping his hands. (decoy done.”) · 3 write: Yehuda's words and one action (wide speech and action keys, `neg:false`) **why** |
+| **Try it** | 1 combine: “Watch the edge,” Zeidy said ___ the bamboo mat steady. (holding / because / after: only "holding" reads right) **why** · 2 dictation: “Almost done,” Abba called, wiping his hands. (decoy done.”) · 3 write: Yehuda's words and one action. The action key has no word a said-word can fuzz into (sat, put, held, ran are out), so a talking-heads line is held. The write kit cannot see quotation marks or the comma: those are checked on Learn 3 (edit) and Try 1-2 (combine, dictation). **why** |
 | **Real making (R2_REAL)** | storymap, combine, dictation, write |
 | **Judging** | Who's right (talking heads: the heart of the skill) |
 | **Retrieval** | G4 WRIT.PARA.L05.13 show a feeling with an action (the write trap "felt / happy") |
@@ -78,7 +78,7 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Setting (A7)** | The class siyum on Mishnayos in a simcha hall: the boys set up 80 chairs, the rebbe comes, Ovadia reads the last mishnah. |
 | **Hook** | `riddle`, no buttons ("I can stretch one second into six sentences ..."). Look: `core-math-num0501-today` (boys setting up chairs: the part that gets one quick line, as the pay line says). |
 | **Learn** | 1 picture (mountain): Quick: setting up / Slow: the last mishnah / Quick: going home · 2 timeline: Second 1-3 of Ovadia reading the last line |
-| **Try it** | 1 sort: speed up or slow down (the panel holds Netanel's plan: five parts of the siyum night) **why** · 2 write: the moment after Ovadia finished, in two tiny steps (`neg:false`; + yelled, hug, tears, Mazel Tov) **why** · 3 evidence (`mis:true`): Avrumi's draft as real text; tap the four sentences that drag the bus ride |
+| **Try it** | 1 sort: speed up or slow down (the panel holds Netanel's plan: five parts of the siyum night) **why** · 2 write: the moment after Ovadia finished: two keys, a small action AND a sound, look or feeling, so one rushed sentence is held; traps for ride home, ate cake, party ended, went home **why** · 3 evidence (`mis:true`): Avrumi's draft as real text; tap the four sentences that drag the bus ride |
 | **Real making (R2_REAL)** | timeline, write |
 | **Judging** | one mistake screen (dragging the boring part: check Q2) |
 | **Retrieval** | .04 (small actions of hands and face, in the slow-motion write) |
@@ -93,8 +93,8 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Style** | levels |
 | **Setting (A7)** | Erev Shabbos at Avrumi's house: potatoes, kugel, candlesticks, flowers; Zeidy is coming for Shabbos. |
 | **Hook** | `oddone`, 3 buttons (By two o'clock, / That evening, / and then). Look: `w48-shabbos-prep` (Avrumi polishes candlesticks, Abba arranges flowers, brothers set the table). |
-| **Learn** | 1 cloze: "Avrumi peeled the potatoes. ___ the kugel was baking." (By two o'clock,) · 2 picture (table): That night, (phrase) vs When the kettle whistled, (clause: a what + a doing word) · 3 combine: "Meanwhile," joins two jobs at the same time |
-| **Try it** | 1 findall: tap the three clauses (As soon as Zeidy knocked, / When Bubby lit the oven, / After Abba came home from shul,) among six time jumps **why** · 2 write: "Meanwhile," what Zeidy does on his last errand before Shabbos (the panel no longer says where: he decides) **why** · 3 order (3 short strips): Zeidy's fish-store errand by its time jumps, one order only |
+| **Learn** | 1 cloze: "Avrumi peeled the potatoes. ___ the kugel was baking." (the NOW line no longer gives the answer) · 2 picture (2-column table, fits a phone): That night, (none: a phrase) vs When the kettle whistled, (kettle + whistled: a clause) · 3 combine: "Meanwhile," joins two jobs at the same time |
+| **Try it** | 1 findall: tap the three clauses (As soon as Zeidy knocked, / When Bubby lit the oven, / After Abba came home from shul,) among six time jumps **why** · 2 write: "Meanwhile," what Zeidy does on his last errand (any errand: fish, mikvah, barber, bakery ...; store, line, wine, buy, waited are out of the keys because the kit fuzzed them into story, like, wind, boys, wanted) **why** · 3 order (3 short strips): Zeidy's fish-store errand by its time jumps, one order only |
 | **Real making (R2_REAL)** | combine, write |
 | **Judging** | none |
 | **Retrieval** | .05 (a time jump IS a speed-up: one line skips the boring days) and G4 L05.11 time words (Meanwhile) |
@@ -109,8 +109,8 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Style** | build (he builds sharper sentences, word by word) |
 | **Setting (A7)** | A snowy morning on the block: Abba shovels the steps, Tzvi Hirsch watches from the window, Zeidy shuffles up the icy steps. |
 | **Hook** | `notice`, no buttons. Look: `core-c45-p-snow` (a father shovels snowy steps, a boy at the window). |
-| **Learn** | 1 picture (compare chart): Blurry vs Sharp for Snow / Lunch / Cold (did the snow / shoveled; ate quickly / gobbled; very, very cold / icy) · 2 edit `mode:'weak'`: went, moved, hurt · 3 cloze: "He ___ his hot soup." gobbled (check Q1's "shuffled" is not drilled: the check is a true transfer) |
-| **Try it** | 1 write: what the wind did to his face, one exact verb; three keys (the wind, the verb, the face part), all `neg:false`, so "The wind howled in the street" is held **why** · 2 label on the photo `snowy-street-winter`: buried car, frozen hedge, snowbank, slushy sidewalk (extras "stuff", "thing" fit nowhere) **why** · 3 tiles: "The heavy shovel / scraped / the frozen / bottom step." (decoys "did stuff", "very very") |
+| **Learn** | 1 picture (table): Blurry vs Sharp (did the snow / shoveled; ran fast / dashed; very, very cold / icy) · 2 edit `mode:'weak'`: went, moved, got (snow crept into his boots: the stinging wind is left for Try 1 and check Q3) · 3 cloze: "He ___ his hot soup." gobbled (not printed on the chart first) |
+| **Try it** | 1 write: what the wind did to his face, one exact verb (present forms too: burns, slaps, whips, pinches, stings, freezes, nips; "blew" is a soft note), three keys (the wind, the verb, the face part) **why** · 2 label on the photo `snowy-street-winter`: buried car, frozen hedge, snowbank, slushy sidewalk (shorter q and NOW line so the photo sits higher) **why** · 3 tiles: "The heavy shovel / scraped / the frozen / bottom step." (decoys "did stuff", "very very") |
 | **Real making (R2_REAL)** | write, label |
 | **Judging** | none |
 | **Retrieval** | G4 WRIT.PARA.L05.12 (vague words, sense details): *vague* is not new |
@@ -124,9 +124,9 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Method (A2)** | case: the hook opens the case of the missing siddur and does NOT solve it; I do: a story mountain from set-up to ending (Avi's bike chain); we do: Who's right (sudden rescue), match each weak ending to its name; you do: map a story, write an ending, and at the end close the case: tap the set-up that found Zeidy's siddur. |
 | **Style** | case |
 | **Setting (A7)** | Sunday morning in shul: Zeidy's old siddur is missing; all week Yehuda wrote clues in his notebook. |
-| **Hook** | `mystery`, 3 buttons (Yehuda reads his notes / A stranger brings it back / He wakes up: a dream). Look: `w48-notebook-clues`. The pay line keeps the case open ("Hold on to your guess"). |
+| **Hook** | `mystery`, 3 buttons (Yehuda reads his notes / A stranger brings it back / He wakes up: a dream). Look: `w48-notebook-clues`. The opening ("Everyone is looking.") no longer points to the notebook; the pay line keeps the case open. |
 | **Learn** | 1 picture (mountain, its boxes named Set-up / Problem / It gets harder / Ending that follows, the same words as Try 1): Avi's bike chain on the way to shul · 2 Who's right: the shul timer is set wrong before Shabbos (a repairman walks in, or Meir sets it the way Zeidy showed him) · 3 match: four endings to All a dream / Sudden rescue / It just stops / It follows |
-| **Try it** | 1 storymap: Set-up / Problem / It gets harder / Ending that follows (decoy: a locksmith drives by) **why** · 2 write: the ending of Moshe's flashlight story (dream, sudden-rescue and "lights came back on" traps; wide action keys, `neg:false`) **why** · 3 evidence: back to Zeidy's siddur: tap the set-up of Yehuda's ending (the case closes here; "five minutes to Mincha" appears only here) |
+| **Try it** | 1 storymap: Set-up / Problem / It gets harder / Ending that follows (the panel says only where and who, not the problem; decoy: a locksmith drives by) **why** · 2 write: the ending of Moshe's flashlight story (dream, sudden-rescue and "lights came back on" traps; only "flashlight" names the set-up) **why** · 3 evidence: back to Zeidy's siddur: tap the set-up of Yehuda's ending (the case closes here) |
 | **Real making (R2_REAL)** | storymap, write |
 | **Judging** | Who's right (sudden rescue vs follows: the heart of the skill) |
 | **Retrieval** | .05 (the big moment in the mountain) and G4 L05.14 (end a story: worked out) |
@@ -141,8 +141,8 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Style** | teachback (the last screen is his tip to a friend) |
 | **Setting (A7)** | The classroom bookshelf: the class wants a sefarim gemach (lend sefarim to boys who cannot buy them). Changed from a garden, which Grade 3 L04.02 used. |
 | **Hook** | `fact`, no buttons ("Readers skim the middle of a letter."). Look: `core-math-pv0401-today` (a boy on a step stool looks along a long shelf of seforim). |
-| **Learn** | 1 picture (table): reason / who is helped / how (the weakest is a real small reason: the empty shelf would be used) · 2 order: build-up order; the card says the reader remembers the last one · 3 cloze: Refael's best-first order: the reader is on his side early (a different boy from Try 2's Shaul) |
-| **Try it** | 1 organizer web: the opinion in the middle, three real reasons around (decoys "The shelf is six feet long", "Netanel's Zeidy has 400 sefarim") **why** · 2 evidence: "Tap Shaul's strongest reason." (the header no longer says where it is) **why** · 3 write: teach Shaul where his best reason goes and why (three keys: the borrowing reason, the place, the reader; all `neg:false`) |
+| **Learn** | 1 picture (table): reason / who is helped / how ("Boys who cannot afford sefarim could borrow them." strongest; the empty shelf weakest) · 2 order: build-up order in short new words (The shelf gets used. / Old sefarim get learned again. / Every boy gets a sefer to learn from.) · 3 cloze: Refael's best-first order: the reader is on his side early |
+| **Try it** | 1 organizer web: Netanel's own three reasons (take a sefer home for Shabbos, old sefarim out of boxes, find a sefer fast; decoys "The shelf is six feet long", "Netanel's Zeidy has 400 sefarim") **why** · 2 evidence: "Tap Shaul's strongest reason." (a Chumash for boys who cannot afford one) **why** · 3 write: teach Shaul where his best reason goes and why (a trap for "so the reader skims it") |
 | **Real making (R2_REAL)** | organizer, write |
 | **Judging** | none |
 | **Retrieval** | G4 WRIT.PARA.L05.15 (a real reason, not a fact: the web's decoys) |
@@ -156,9 +156,9 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Method (A2)** | mission (a real job: the boys' letter to the menahel): we do: finds the proof in the Gazette; I do: the fact-vs-quote chart; we do: finds the source tags; you do: plans the proof paragraph, writes a tagged proof, builds the explain line. |
 | **Style** | mission (the word never appears; the job is real: a letter that must convince the menahel) |
 | **Setting (A7)** | The library table: the Crew writes to the menahel for shade over the hot yard, with the yeshiva newspaper, the Gazette. |
-| **Hook** | `wouldyou`, 2 buttons ("Everyone knows ..." / "The Gazette says ..."). Look: `w48-g5u1-opener` (five boys at a library table, planning a poster). |
-| **Learn** | 1 evidence: the Gazette article (4 sentences); reason "the heat makes boys sick": tap the one sentence that proves it · 2 picture (compare chart): a fact in my words vs a quote · 3 findall: every source tag, mixed among made-up starts |
-| **Try it** | 1 storymap: Why we need it / Where it is from / What it says / What it shows (decoy: made-up proof) **why** · 2 write: Avrumi's next tagged fact or quote (an opinion like "we need shade" is held; `neg:false`) **why** · 3 tiles: "This shows that / our yard / needs shade / before summer." **why** |
+| **Hook** | `wouldyou`, 2 buttons ("Everyone knows ..." / "The Gazette says ..."). Look: `empty-playground-slides` (a sunny yard with no shade) until art order 3 arrives. |
+| **Learn** | 1 evidence: the Gazette article (4 sentences); reason "the heat makes boys sick": tap the one sentence that proves it · 2 picture (table): a fact in my words vs a quote · 3 findall: every source tag; the card names the two mistakes apart: made-up proof (not in the text) and no source tag (a real fact with no tag, check Q1) |
+| **Try it** | 1 storymap: Part 1-4 (the box names no longer give the answer; decoy: made-up proof) **why** · 2 write: Avrumi's next tagged fact or quote (opinions and a twisted fact such as "sick from the cold" are held) **why** · 3 tiles: "This shows that / our yard / needs shade / before summer." **why** |
 | **Real making (R2_REAL)** | storymap, write |
 | **Judging** | none |
 | **Retrieval** | .09 (the reason comes first) and G4 L05.19 (a quote with who said it) |
@@ -173,8 +173,8 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Style** | discover |
 | **Setting (A7)** | The yeshiva vans leave at 4:00, but Mincha ends at 4:10: Shaul writes to Mr. Dahan, who runs the vans. |
 | **Hook** | `whatswrong` (the unit's only one), no buttons. Look: `core-math-ops0505-today` (a rebbe with a clipboard, boys climbing into vans). |
-| **Learn** | 1 picture (chain): vans leave at 4:00, so boys run out before Mincha ends, so they miss Aleinu · 2 combine: opinion + "because" + reason · 3 Who's right: "The vans leave at 4:00. Therefore, boys rush out of Mincha." or the backward one · 4 cloze: "As a result," (the card: As a result points ahead; Specifically zooms in) |
-| **Try it** | 1 write: "As a result," what happens to the boys (restating the cause is held; daven, minyan, walk out, middle accepted; `neg:false`) **why** · 2 dictation: The vans should wait because boys need to finish Mincha. (decoys Therefore, Specifically,) **why** · 3 edit `mode:'weak'`: "Specifically, they miss stuff." (stuff: Aleinu) |
+| **Learn** | 1 picture (chain, boxes named Reason / Result / Next result): vans leave at 4:00, so boys rush out before Mincha ends, so they miss the end of davening · 2 combine: opinion + "because" + reason · 3 Who's right: "The vans leave at 4:00. Therefore, boys rush out of Mincha." or the backward one · 4 cloze: "As a result," (the card: As a result points ahead; Specifically zooms in) |
+| **Try it** | 1 write: a NEW cause: the vans now wait until 4:15. "As a result," what can the boys do? (finish, stay, Aleinu, Kaddish, the minyan, calmly; restating the cause is a soft note; min 3 words) **why** · 2 dictation: The vans should wait because boys need to finish Mincha. (decoys Therefore, Specifically,) **why** · 3 edit `mode:'weak'`: "Specifically, they miss stuff." (stuff: Aleinu) |
 | **Real making (R2_REAL)** | combine, write, dictation |
 | **Judging** | Who's right (the wrong-way link: the heart of the skill) |
 | **Retrieval** | .10 (a reason backed by a fact: the 4:10 time) and G4 L05.17 linking words |
@@ -190,7 +190,7 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Setting (A7)** | Meir's opinion piece: the shul should start Motzei Shabbos learning for fathers and sons; he reads it to the class, sends it to Rabbi Sasson the rav, and writes it for the fathers. |
 | **Hook** | `story`, no buttons (his last line: "The end."; the pay line does not print a push). Look: `ner-israel-beis-medrash` until art order 2 arrives. |
 | **Learn** | 1 picture (table): 1 Opinion again / 2 Sum up / 3 One push, with what each does · 2 sort: call to act or call to think |
-| **Try it** | 1 cloze: the push his classmates can do (short cards; the how lines and reason card name "wrong reader" and "off-topic push") **why** · 2 storymap: Step 1 / 2 / 3 of Meir's ending for the rav (decoys "So remember to clean your room!" (an off-topic push), "That is all.") **why** · 3 write with `plan` and `order:[0,1,2]`: the ending for the fathers (shul newsletter) |
+| **Try it** | 1 cloze: the push his classmates can do (short cards: "Ask your Abba to sign up."; the how lines and reason card name "wrong reader" and "off-topic push") **why** · 2 storymap: Step 1 / 2 / 3 of Meir's ending for the rav (decoys "So remember to clean your room!" (an off-topic push), "That is all.") **why** · 3 write with `plan` and `order:[0,1,2]`: the ending for the fathers (shul newsletter); opinion keys + must, ought to, would help, important; a hard trap for the wrong-reader push "open the beis medrash" |
 | **Real making (R2_REAL)** | storymap, write |
 | **Judging** | none |
 | **Retrieval** | .09 (sum up the ranked reasons) and .11 (the links in the sum-up) |
@@ -206,7 +206,7 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Setting (A7)** | Shimon's two Shabbosim: one at Saba Pinto's (hamin, spicy fish, he sits for Kiddush), one at Zeidy Gold's (cholent, gefilte fish, he stands for Kiddush). |
 | **Hook** | `guess`, 3 buttons (the challahs / the stew / the fish). Look: `shabbos-candles-glass` (no food, so the picture does not answer the guess) until art order 1 arrives. |
 | **Learn** | 1 organizer compare: Stew and Fish rows for the two tables, from four mixed facts · 2 cloze: the card lists every alike and different word (Similarly, Both; In contrast, However, On the other hand, Unlike); "Saba has two challahs. ___ Zeidy has two challahs." Similarly, · 3 Who's right: "Similarly" before spicy and sweet is a *wrong signal* |
-| **Try it** | 1 write: the two stews with a different word (bank of the taught words; `neg:false`) **why** · 2 tiles: one sentence that shows the difference (decoys Similarly, / Both men / sits; the NOW line no longer says "start with Unlike") **why** · 3 dictation: "Saba's table seats twenty. In contrast, Zeidy's seats eight." (decoy Similarly,) **why** |
+| **Try it** | 1 write: the two stews with a different word (bank of the taught words; a trap catches swapped facts like "Saba Pinto served cholent") **why** · 2 tiles: one sentence that shows the difference (decoys Similarly, / Both men / sits) **why** · 3 dictation: "Saba's table seats twenty. In contrast, Zeidy's seats eight." (decoy Similarly,) **why** |
 | **Real making (R2_REAL)** | organizer (learn), write, dictation |
 | **Judging** | Who's right (the wrong signal: the heart of the skill) |
 | **Retrieval** | .11 (However and Therefore are both links: which way does each point?) |
@@ -222,7 +222,7 @@ Notation as in the G4 plans. *Stars* mark key words (1-3 per card). Every `say` 
 | **Setting (A7)** | Avrumi interviews his Abba, a sofer, for the class newsletter. |
 | **Hook** | `challenge`, no buttons ("Which of Abba's words matter most?"; the pay line says many choices work). Look: `w48-sofer-quill` (Avrumi watches his father write with a quill). |
 | **Learn** | 1 picture (compare chart): Full quote / Woven quote / No quotation marks · 2 edit: "Abba says the ink, “Must dry all night.”" (comma out, capital down) · 3 storymap: Your own words / His exact words (decoys "“a road of letters.”" = changed words, "“A road for letters.”" = a capital) |
-| **Try it** | 1 evidence: tap the woven quote among four lines **why** · 2 tiles: "Abba says / a sofer / “checks every / letter twice.”" (decoys ", “Checks every" and "checks every" without the mark: the marks are checked) **why** · 3 dictation: Abba says a good quill “feels like a finger.” (decoys quill, and “Feels) |
+| **Try it** | 1 evidence: Abba said “A sofer must be patient.”: tap the woven quote that CHANGED his words ("has to be patient"; check Q2's "changed words", not check Q1 again) **why** · 2 tiles: "Abba says / a sofer / “checks every / letter twice.”" (decoys ", “Checks every" and "checks every" without the mark: the marks are checked) **why** · 3 dictation: Abba says a good quill “feels like a finger.” (decoys quill, and “Feels) |
 | **Real making (R2_REAL)** | storymap, dictation (the write screen is gone: the write kit strips quotation marks, so it could not check this skill) |
 | **Judging** | none |
 | **Retrieval** | .10 (a full quote with a source tag: learn 1) |
@@ -238,7 +238,7 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
     why: 'The same news sounds right to a friend and rude to a rav.',
     hook: { kind: 'puzzle', pic: '🏆',
       m: { type: 'photo', id: 'w48-three-readers', file: 'w48-three-readers.webp', w: 800, h: 600, alt: 'A boy hands a letter to his teacher, high-fives a friend, and shows a ribbon to a little cousin' },
-      t: 'Yehuda’s class won the science fair. He tells three people the news.',
+      t: 'Yehuda’s class won the science fair. He tells three people.',
       q: 'Why do his words change each time?',
       pay: 'The *reader* changes! A teacher, a friend, and a cousin of five.' },
     learn: [
@@ -254,7 +254,7 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
     play: [
       { type: 'write', q: 'Tell the news to Yehuda’s cousin. He is five.', p: ['Yehuda’s class won the science fair.', 'Their weather box got first prize.'],
         sentence: true, caps: true, min: 4, max: 14,
-        keys: [{ w: ['won', 'win', 'winner', 'prize', 'ribbon', 'first', 'best', 'gold', 'trophy', 'medal', 'beat', 'champion', 'champions', 'number one', 'the greatest', 'came out on top'], tip: 'Tell the news: what happened?', neg: false }],
+        keys: [{ w: ['we won', 'they won', 'class won', 'box won', 'it won', 'won the prize', 'won the fair', 'won a', 'won first', 'winner', 'prize', 'ribbon', 'trophy', 'champion', 'champions', 'first place', 'number one', 'the greatest', 'came out on top', 'beat everyone', 'beat all'], tip: 'Tell the news: what happened?', neg: false }],
         traps: [{ w: ['competition', 'judges', 'awarded', 'meteorological', 'congratulations'], soft: true, tip: 'Would a five-year-old know that word? Pick an easy one.' }],
         model: 'We made a weather box, and it won a big prize!',
         say: 'Write the news in short, easy words for a five-year-old.', how: ['Picture a little boy of five.', 'Use words he says himself.'],
@@ -307,7 +307,7 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
       { type: 'write', q: 'The last mat is up. Write what Yehuda says and does.', p: ['Abba climbed down the ladder.', 'The sukkah was finished.'],
         caps: true, lines: 2, min: 6, max: 20,
         keys: [{ w: ['said', 'says', 'asked', 'called', 'shouted', 'whispered', 'cheered', 'yelled', 'laughed', 'exclaimed', 'cried', 'answered', 'announced', 'told', 'replied', 'gasped', 'added'], tip: 'Say who talks: Yehuda said.', neg: false },
-          { w: ['clapping', 'clapped', 'jumping', 'jumped', 'grinning', 'grinned', 'grin', 'smiling', 'smiled', 'pointing', 'pointed', 'hugging', 'hugged', 'hug', 'waving', 'waved', 'looking', 'looked', 'running', 'ran', 'holding', 'held', 'dancing', 'danced', 'stepping', 'stepped', 'wiping', 'lifting', 'grabbing', 'grabbed', 'hands', 'arms', 'feet', 'face', 'nodded', 'nodding', 'climbed', 'climbing', 'stood', 'standing', 'giving', 'gave', 'patted', 'patting', 'threw', 'throwing', 'raised', 'raising', 'walked', 'walking', 'hung', 'hanging', 'put', 'sat', 'carried', 'carrying', 'tapped', 'tapping', 'high-fived', 'high five'], tip: 'Add what Yehuda does: hands, feet, or face.', neg: false }],
+          { w: ['clapping', 'clapped', 'jumping', 'jumped', 'grinning', 'grinned', 'smiling', 'smiled', 'pointing', 'pointed', 'hugging', 'hugged', 'waving', 'waved', 'looking', 'looked', 'running', 'holding', 'dancing', 'danced', 'stepping', 'stepped', 'wiping', 'lifting', 'grabbing', 'grabbed', 'nodded', 'nodding', 'climbed', 'climbing', 'standing', 'giving', 'patted', 'threw', 'throwing', 'raised', 'raising', 'walked', 'hanging', 'sitting', 'carried', 'carrying', 'tapped', 'tapping', 'touching', 'touched', 'high five', 'high-fived', 'his hands', 'his arms', 'his feet', 'his face', 'a hug', 'gave Abba'], tip: 'Add what Yehuda does: hands, feet, or face.', neg: false }],
         traps: [{ w: ['felt', 'happy', 'excited', 'proud'], soft: true, tip: 'Show it with an action, not a feeling word.' }],
         model: '“We did it!” Yehuda said, clapping his hands.',
         say: 'Write Yehuda’s words and one action.', how: ['Put his words inside quotation marks.', 'Add what his hands or face do.'],
@@ -333,15 +333,16 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
           events: [['Ovadia opened his Mishnayos to the last page.', 0], ['His finger slid down to the last line.', 1], ['He read the last words out loud.', 2]],
           say: 'Put each tiny step on its second.', how: ['Picture it in slow motion.', 'What must happen before the next step?'] } } ],
     play: [
-      { type: 'sort', q: 'Netanel plans his story: the night Ovadia finished Mishnayos. It has five parts. Which one is the reader waiting for?',
+      { type: 'sort', q: 'Netanel plans his story: the night Ovadia finished Mishnayos. It has five parts. Which parts is the reader waiting for?',
         bins: ['Speed up', 'Slow down'],
         cards: [['the van ride to the hall', 0], ['carrying in the drinks', 0], ['Ovadia reading the last mishnah', 1], ['the moment the hall starts singing', 1], ['finding a seat', 0]],
         say: 'Sort each part: speed it up or slow it down.', how: ['Which part is the reader waiting for?', 'The rest gets one quick line.'],
         why: { q: 'Why speed up the van ride?', o: ['It is not the big moment.', 'The reader wants every detail of it.'], a: 'It is not the big moment.' } },
-      { type: 'write', q: 'Slow down the moment after Ovadia finished. Write two tiny steps.', p: ['Ovadia read the last words of the Mishnayos.'],
-        lines: 3, min: 8, max: 30,
-        keys: [{ w: ['closed', 'shut', 'kissed', 'looked up', 'stood', 'breath', 'breathed', 'smiled', 'grinned', 'hands', 'eyes', 'heart', 'silent', 'quiet', 'still', 'clapped', 'clapping', 'began', 'started', 'sang', 'singing', 'cheered', 'hugged', 'hug', 'danced', 'dancing', 'stand', 'stood up', 'clap', 'deep breath', 'yelled', 'shouted', 'cried', 'tears', 'mazel tov'], tip: 'Zoom in: tell one tiny thing he or the hall does.', neg: false }],
-        traps: [{ w: ['went home', 'and that was it'], soft: true, tip: 'That rushes past the big moment. Zoom in first.' }],
+      { type: 'write', q: 'Slow down the moment after Ovadia finished. Write an action, then a sound or a look.', p: ['Ovadia read the last words of the Mishnayos.'],
+        lines: 3, min: 10, max: 30,
+        keys: [{ w: ['closed', 'kissed', 'kiss', 'looked up', 'stood up', 'stand up', 'stands up', 'smiled', 'grinned', 'hugged', 'clapped', 'clapping', 'danced', 'dancing', 'reached', 'lifted', 'shut the', 'put down', 'turned to', 'ran over', 'stood'], tip: 'Zoom in: tell one small action.', neg: false },
+          { w: ['silent', 'quiet', 'tears', 'breath', 'breathed', 'heart', 'red', 'face', 'forehead', 'eyes', 'sang', 'sing', 'singing', 'cheer', 'cheers', 'cheered', 'shouted', 'yelled', 'mazel tov', 'whispered', 'voice', 'sound', 'noise', 'smile', 'cried', 'music', 'began to sing'], tip: 'Add a sound, a look, or a feeling.', neg: false }],
+        traps: [{ w: ['went home', 'and that was it', 'ate cake', 'party ended', 'ride home', 'bus ride'], tip: 'That rushes past the big moment. Zoom in first.' }],
         model: 'Ovadia closed the sefer slowly. The hall was silent, and then everyone began to sing.',
         say: 'Write the moment second by second.', how: ['What does Ovadia do first?', 'Add a sound, a look, or a breath.'],
         why: { q: 'Why write so many small steps here?', o: ['It is the big moment. The reader waits for it.', 'Longer stories always win.'], a: 'It is the big moment. The reader waits for it.' } },
@@ -364,9 +365,9 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
     learn: [
       { t: 'A *time-jump phrase* moves the clock: “By noon,”.',
         act: { type: 'cloze', t: 'Avrumi peeled the potatoes. ___ the kugel was baking.', o: ['By two o’clock,', 'and then', 'Last year,'], a: 'By two o’clock,',
-          say: 'Pick the time jump that moves the clock to the afternoon.', how: ['Which words tell when?', 'Last year is too far back.'] } },
+          say: 'Pick the words that move the clock.', how: ['Which words tell when?', 'Try each one in the gap.'] } },
       { t: 'A *time-jump clause* has a who-or-what and a doing word.',
-        m: { type: 'table', head: ['Time jump', 'Who or what?', 'Doing word?', 'Kind'], rows: [['That night,', 'none', 'none', 'phrase'], ['When the kettle whistled,', 'the kettle', 'whistled', 'clause']] } },
+        m: { type: 'table', head: ['Time jump', 'Who or what + doing word?'], rows: [['That night,', 'none: a phrase'], ['When the kettle whistled,', 'kettle + whistled: a clause']] } },
       { t: '*Meanwhile* jumps to someone else, at the same time.',
         act: { type: 'combine', a: 'Avrumi polished the candlesticks.', b: 'his brothers set the table.', o: ['Meanwhile,', 'Three days later,', 'Last year,'], j: 'Meanwhile,',
           r: 'Avrumi polished the candlesticks. Meanwhile, his brothers set the table.',
@@ -380,7 +381,7 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
       { type: 'write', q: 'Avrumi sets the table. Tell what Zeidy does at the same time.', p: ['Avrumi folded the napkins at home.', 'Zeidy had one errand left before Shabbos.'],
         start: 'Meanwhile,', caps: true, min: 4, max: 16,
         keys: [{ w: ['Zeidy', 'he'], tip: 'Say who: jump to Zeidy.', neg: false },
-          { w: ['fish', 'salmon', 'store', 'shop', 'bakery', 'flowers', 'wine', 'challah', 'line', 'waited', 'waiting', 'paid', 'bought', 'buying', 'buy', 'ordered', 'asked', 'cashier', 'wrapped', 'carried', 'drove', 'driving', 'car', 'bag', 'counter', 'picked', 'shopping', 'groceries'], tip: 'Tell what Zeidy does on his errand.', neg: false }],
+          { w: ['fish', 'salmon', 'bakery', 'flowers', 'challah', 'mikvah', 'haircut', 'barber', 'groceries', 'shopping', 'errand', 'long line', 'stood in line', 'bought', 'buying', 'ordered', 'cashier', 'wrapped', 'carried', 'drove', 'driving', 'picked up', 'paid for', 'in line', 'grocery', 'butcher', 'cleaners', 'post office', 'supermarket'], tip: 'Tell what Zeidy does on his errand.', neg: false }],
         model: 'Meanwhile, Zeidy waited in line at the fish store.',
         say: 'Write what Zeidy does at the same time.', how: ['Meanwhile jumps to Zeidy, at the same time.', 'Tell one thing he does on his errand.'],
         why: { q: 'What does “Meanwhile” tell the reader?', o: ['Same time, someone else.', 'A whole day later.'], a: 'Same time, someone else.' } },
@@ -401,13 +402,12 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
       pay: 'Lots! “Did the snow” is *vague*. “*Shoveled*” is a picture word.' },
     learn: [
       { t: '*Vague* words blur the picture. *Piling on* “very” still blurs. One sharp word wins.',
-        m: { type: 'organizer', shape: 'compare', cols: ['Blurry', 'Sharp'], rows: ['Snow', 'Lunch', 'Cold'],
-          cards: ['did the snow', 'shoveled the snow', 'ate quickly', 'gobbled', 'very, very cold', 'icy'] } },
+        m: { type: 'table', head: ['Blurry', 'Sharp'], rows: [['did the snow', 'shoveled the snow'], ['ran fast', 'dashed'], ['very, very cold', 'icy']] } },
       { t: 'Swap each vague word for an exact *picture word*.',
-        act: { type: 'edit', mode: 'weak', t: 'Abba went out with a shovel. He moved the snow. The wind hurt his face.',
+        act: { type: 'edit', mode: 'weak', t: 'Abba went out with a shovel. He moved the snow. Snow got into his boots.',
           fix: [{ at: 'went', to: 'stomped', ok: ['trudged'], o: ['came', 'walked'], hint: 'How do you walk in deep snow?' },
             { at: 'moved', to: 'scraped', ok: ['shoveled', 'pushed'], o: ['did', 'had'], hint: 'What does a shovel do?' },
-            { at: 'hurt', to: 'stung', ok: ['bit', 'nipped'], o: ['touched', 'got'], hint: 'How does icy wind feel?' }],
+            { at: 'got', to: 'crept', ok: ['slid', 'spilled'], o: ['went', 'came'], hint: 'How does snow get into a boot?' }],
           say: 'Swap each weak word for a picture word.', how: ['Picture Abba on the steps.', 'Which word shows exactly what happened?'] } },
       { t: 'One exact *verb* can replace “ate quickly.”',
         act: { type: 'cloze', t: 'Abba came in, frozen and hungry. He ___ his hot soup.', o: ['gobbled', 'nibbled', 'had'], a: 'gobbled',
@@ -416,20 +416,20 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
       { type: 'write', q: 'Write one sentence about the wind on Tzvi Hirsch’s face.', p: ['Tzvi Hirsch opened the door.', 'A cold wind blew in.'],
         caps: true, min: 5, max: 16,
         keys: [{ w: ['wind', 'air', 'gust', 'blast', 'breeze'], tip: 'Tell about the wind.', neg: false },
-          { w: ['stung', 'sting', 'stings', 'bit', 'nipped', 'nips', 'slapped', 'pinched', 'burned', 'froze', 'prickled', 'whipped', 'scratched', 'numbed', 'pricked', 'blasted', 'smacked', 'lashed', 'chilled', 'hit', 'slammed', 'cut', 'cuts', 'sliced', 'blew into', 'blew on', 'stabbed', 'tickled', 'pushed'], tip: 'Use one exact verb: what did the wind do?', neg: false },
+          { w: ['stung', 'sting', 'stings', 'bit', 'nipped', 'nips', 'slapped', 'slaps', 'pinched', 'pinches', 'burned', 'burns', 'froze', 'freezes', 'prickled', 'whipped', 'whips', 'scratched', 'numbed', 'pricked', 'blasted', 'smacked', 'lashed', 'chilled', 'hit', 'slammed', 'cut', 'cuts', 'sliced', 'stabbed', 'tickled', 'pushed'], tip: 'Use one exact verb: what did the wind do?', neg: false },
           { w: ['face', 'nose', 'cheeks', 'cheek', 'ears', 'ear', 'chin', 'lips', 'eyes', 'forehead', 'skin', 'neck'], tip: 'Tell what it did to his face.', neg: false }],
         traps: [{ w: ['very', 'really', 'super', 'so cold'], soft: true, tip: 'No piling on. One sharp word is enough.' },
-          { w: ['it was cold', 'wind was cold', 'it was windy'], soft: true, tip: 'That is vague. What did the wind do?' }],
+          { w: ['it was cold', 'wind was cold', 'it was windy', 'blew'], soft: true, tip: 'That is vague. What exactly did the wind do?' }],
         model: 'The icy wind nipped at Tzvi Hirsch’s ears.',
         say: 'Write what the wind did to his face, with one exact verb.', how: ['Feel the wind in your mind.', 'What did it do to his face?'],
         why: { q: 'Why not “It was very, very cold”?', o: ['Piling on still makes a blurry picture.', 'It is too short.'], a: 'Piling on still makes a blurry picture.' } },
-      { type: 'label', photo: 'snowy-street-winter', q: 'Tzvi Hirsch looks down the street. Name what he sees, exactly.',
+      { type: 'label', photo: 'snowy-street-winter', q: 'Name what Tzvi Hirsch sees, exactly.',
         spots: [{ name: 'buried car', x: 73, y: 47, tell: 'A car under a foot of snow.' },
           { name: 'frozen hedge', x: 13, y: 40, tell: 'Bushes stiff with ice.' },
           { name: 'snowbank', x: 24, y: 68, tell: 'A tall pile of shoveled snow.' },
           { name: 'slushy sidewalk', x: 81, y: 85, tell: 'Wet, gray snow mixed with water.' }],
         extra: ['stuff', 'thing'],
-        say: 'Label the picture with exact picture words.', how: ['Look where each line points.', 'Pick the most exact name.'],
+        say: 'Label each thing with its exact name.', how: ['Look where each line points.', 'Pick the most exact name.'],
         why: { q: 'Why do “stuff” and “thing” fit nowhere?', o: ['They are vague. They name nothing exact.', 'They are too long.'], a: 'They are vague. They name nothing exact.' } },
       { type: 'tiles', q: 'Abba finished the last step. Build Tzvi Hirsch’s picture-word line.',
         w: ['The heavy shovel', 'scraped', 'the frozen', 'bottom step.'], extra: ['did stuff', 'very very'],
@@ -443,7 +443,7 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
     why: 'An ending that follows makes the reader think, “Of course!”',
     hook: { kind: 'mystery', pic: '📓',
       m: { type: 'photo', id: 'w48-notebook-clues', file: 'w48-notebook-clues.webp', w: 800, h: 600, alt: 'A spiral notebook on a bench with pencil sketches of footprints, a key and a little map' },
-      t: 'Zeidy’s old siddur is missing from shul. Yehuda opens his notebook.',
+      t: 'Zeidy’s old siddur is missing from shul. Everyone is looking.',
       q: 'How should this story end?', o: ['Yehuda reads his notes.', 'A stranger brings it back.', 'Yehuda wakes up. A dream!'],
       pay: 'Hold on to your guess. A strong ending *follows*: it uses what the story set up.' },
     learn: [
@@ -457,15 +457,15 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
         act: { type: 'match', pairs: [['He wakes up in bed.', 'All a dream'], ['A stranger hands it back.', 'Sudden rescue'], ['The bell rings. The end.', 'It just stops'], ['His notes lead to it.', 'It follows']],
           say: 'Match each ending to its name.', how: ['Did the story really happen?', 'Did someone new fix it? Did it end at all?'] } } ],
     play: [
-      { type: 'storymap', q: 'Meir’s story: the shul door is locked on Sunday morning. His Abba is the gabbai.', slots: ['Set-up', 'Problem', 'It gets harder', 'Ending that follows'],
+      { type: 'storymap', q: 'Meir’s story happens at shul on a Sunday morning. His Abba is the gabbai.', slots: ['Set-up', 'Problem', 'It gets harder', 'Ending that follows'],
         cards: ['Meir knows Abba keeps a spare shul key.', 'On Sunday morning, the shul door is locked.', 'Twenty men wait outside in the cold.', 'Meir runs home for the spare key.'],
         extra: ['Suddenly, a locksmith drives by.'],
         say: 'Put each part of Meir’s story in its box.', how: ['The set-up comes early.', 'The ending uses the set-up.'],
         why: { q: 'Why does Meir’s ending follow?', o: ['The key was set up at the start.', 'It is in the last box.'], a: 'The key was set up at the start.' } },
       { type: 'write', q: 'Write an ending that follows Moshe’s story.', p: ['Moshe always keeps a tiny flashlight in his bag.', 'At Thursday night learning, the shul lights go out.', 'Nobody can see the Gemara.'],
         caps: true, lines: 2, min: 5, max: 20,
-        keys: [{ w: ['flashlight', 'torch'], tip: 'Use the set-up: what does Moshe always carry?', neg: false },
-          { w: ['turned on', 'turns on', 'switched on', 'shined', 'shone', 'clicked', 'pulled out', 'took out', 'held up', 'pointed', 'lit up', 'read', 'used', 'grabbed', 'held', 'flicked', 'take out', 'turn on', 'pull out', 'shine', 'hold up', 'use', 'got out', 'brought out', 'found', 'turned', 'gave', 'handed', 'shared', 'opened', 'lent'], tip: 'Tell what Moshe does with it.', neg: false }],
+        keys: [{ w: ['flashlight'], tip: 'Use the set-up: what does Moshe always carry?', neg: false },
+          { w: ['turned on', 'turns on', 'switched on', 'shined', 'clicked', 'pulled out', 'took out', 'held up', 'pointed', 'lit up', 'grabbed', 'flicked', 'take out', 'turn on', 'pull out', 'shine', 'hold up', 'got out', 'brought out', 'found', 'turned', 'handed', 'shared', 'opened', 'remembered', 'used', 'gave'], tip: 'Tell what Moshe does with it.', neg: false }],
         traps: [{ w: ['dream', 'woke up', 'wakes up'], tip: 'That is “all a dream.” Use the set-up.' },
           { w: ['suddenly a', 'someone came', 'a man came', 'a stranger'], tip: 'That is a sudden rescue. Use what Moshe has.' },
           { w: ['lights came back', 'light came back', 'came back on'], tip: 'That is luck, not the set-up. Use what Moshe has.' }],
@@ -491,32 +491,33 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
     learn: [
       { t: '*Rank* your reasons. Who is helped, and how much?',
         m: { type: 'table', head: ['Yehuda’s reason for a sefarim gemach', 'Who is helped?', 'How?'],
-          rows: [['Boys could borrow sefarim they cannot buy.', 'boys who cannot buy them', 'they can learn every day'], ['Old sefarim would be learned from again.', 'the old sefarim', 'they get used'], ['The empty shelf would be used.', 'the classroom', 'it looks neater']] } },
+          rows: [['Boys who cannot afford sefarim could borrow them.', 'boys who cannot afford them', 'they can learn every day'], ['Old sefarim would be learned from again.', 'the old sefarim', 'they get used'], ['The empty shelf would be used.', 'the classroom', 'it looks neater']] } },
       { t: '*Build up*: weakest first, strongest last. The reader remembers the last one.',
-        act: { type: 'order', steps: ['The empty shelf would be used.', 'Old sefarim would be learned from again.', 'Boys could borrow sefarim they cannot buy.'],
+        act: { type: 'order', steps: ['The shelf gets used.', 'Old sefarim get learned again.', 'Every boy gets a sefer to learn from.'],
           say: 'Put Yehuda’s reasons in build-up order.', how: ['Use the chart: who is helped most?', 'Weakest first. Strongest last.'] } },
       { t: '*Best first*: the reader is on your side early.',
         act: { type: 'cloze', t: 'Refael puts his strongest reason first, ___.', o: ['so the reader agrees with him early', 'so the reader will skim it', 'because it is the shortest'], a: 'so the reader agrees with him early',
           say: 'Pick why Refael starts with his best reason.', how: ['A strong start wins the reader early.', 'How does the reader feel after reason one?'] } } ],
     play: [
       { type: 'organizer', shape: 'web', q: 'Netanel plans a letter. Our class should start a sefarim gemach. Keep only real reasons.', center: 'Our class should start a sefarim gemach.',
-        cards: ['Boys could borrow sefarim they cannot buy.', 'Old sefarim would be learned from again.', 'Boys could find a sefer fast for davening.'],
+        cards: ['Boys could take a sefer home for Shabbos.', 'Old sefarim would not sit in boxes.', 'Boys could find a sefer fast for davening.'],
         extra: ['The shelf is six feet long.', 'Netanel’s Zeidy has 400 sefarim.'],
         say: 'Put each real reason around the opinion.', how: ['Does it say why we should?', 'A plain fact with no why is not a reason.'],
         why: { q: 'Why is “The shelf is six feet long” not a reason?', o: ['It does not tell why we should.', 'It has a number in it.'], a: 'It does not tell why we should.' } },
       { type: 'evidence', q: 'Shaul wrote his gemach letter. Which reason is his strongest?',
-        p: ['Our class should start a sefarim gemach.', 'First, the empty shelf would be used.', 'Also, boys could borrow sefarim they cannot buy.', 'Last, old sefarim would be learned again.'],
+        p: ['Our class should start a sefarim gemach.', 'First, the empty shelf would be used.', 'Also, boys who cannot afford a Chumash could have one.', 'Last, old sefarim would be learned again.'],
         a: 2, look: 'the strongest reason',
         say: 'Tap Shaul’s strongest reason.', how: ['Rank them: who is helped most?', 'Then look where Shaul put it.'],
         why: { q: 'Why is that spot a bad place for it?', o: ['Readers skim the middle.', 'The middle is too short.'], a: 'Readers skim the middle.' } },
       { type: 'write', q: 'Teach Shaul to fix his order. Tell him where his best reason goes and why.',
-        p: ['Shaul’s order: use the empty shelf; borrow sefarim; old sefarim learned again.'],
+        p: ['Shaul’s order: the empty shelf; boys who cannot afford sefarim; old sefarim used again.'],
         caps: true, lines: 2, min: 8, max: 24,
-        keys: [{ w: ['borrow', 'borrowing', 'cannot buy', 'can’t buy', 'best reason', 'strongest'], tip: 'Name his best reason: boys borrow sefarim.', neg: false },
-          { w: ['last', 'end', 'first', 'start', 'beginning'], tip: 'Tell Shaul where that reason should go.', neg: false },
-          { w: ['remember', 'agree', 'on his side', 'on your side', 'skim', 'notice', 'buried'], tip: 'Tell him why: what will the reader do?', neg: false }],
-        traps: [{ w: ['in the middle'], soft: true, tip: 'The middle is where it gets buried.' }],
-        model: 'Put the borrowing reason last, so the reader remembers it best.',
+        keys: [{ w: ['afford', 'borrow', 'borrowing', 'cannot buy', 'best reason', 'strongest', 'boys who'], tip: 'Name his best reason: boys who cannot afford sefarim.', neg: false },
+          { w: ['last', 'first', 'beginning', 'the end', 'at the start'], tip: 'Tell Shaul where that reason should go.', neg: false },
+          { w: ['remember', 'agree', 'on his side', 'on your side', 'notice', 'buried', 'skim the middle', 'skims the middle'], tip: 'Tell him why: what will the reader do?', neg: false }],
+        traps: [{ w: ['in the middle'], soft: true, tip: 'The middle is where it gets buried.' },
+          { w: ['reader skims it', 'reader will skim it', 'readers skim it', 'so they skim it'], tip: 'Skimming is what you do NOT want. What should the reader do?' }],
+        model: 'Put the afford reason last, so the reader remembers it best.',
         say: 'Write Shaul one tip: where his best reason goes, and why.', how: ['Pick: build up, or best first.', 'Say what the reader will do.'] } ],
     done: '*Build up*: the reader remembers the last reason. *Best first*: he is on your side from the start. Never *buried*.' });
 ```
@@ -526,7 +527,7 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
   L('WRIT.PARA.L06.10', { style: 'mission', band: 'E45', pic: '📰', today: 'Back up a reason with proof from the text.',
     why: 'A reader believes your reason when he can find the proof himself.',
     hook: { kind: 'wouldyou', pic: '📰',
-      m: { type: 'photo', id: 'w48-g5u1-opener', file: 'w48-g5u1-opener.webp', w: 1100, h: 620, alt: 'Five boys at a library table plan a big poster together' },
+      m: { type: 'photo', id: 'empty-playground-slides', file: 'empty-playground-slides.webp', w: 1100, h: 733, alt: 'An empty playground with slides and swings in the sun' },
       t: 'Avrumi asks the menahel for shade over the hot yard.',
       q: 'Which line would make the menahel believe him?', o: ['Everyone knows the yard is too hot.', 'The Gazette says the yard hit 98 degrees.'],
       pay: 'The *Gazette* line! Proof from a *text*, and it says where.' },
@@ -537,13 +538,12 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
           a: 2, look: 'what the heat did to boys',
           say: 'Tap the sentence that proves the heat makes boys sick.', how: ['Read the Gazette article.', 'Which sentence tells what happened to boys?'] } },
       { t: 'Say *where* it came from: a *source tag*. A quote copies the exact words.',
-        m: { type: 'organizer', shape: 'compare', cols: ['A fact in my words', 'A quote'], rows: ['Example', 'Quotation marks?'],
-          cards: ['According to the Gazette, it got as hot as 98 degrees.', 'Mr. Halpern said, “Shade keeps boys safe at play.”', 'none', 'yes, around his exact words'] } },
-      { t: 'A source tag says where proof came from. *Made-up proof* has no tag.',
+        m: { type: 'table', head: ['', 'A fact in my words', 'A quote'], rows: [['Example', 'According to the Gazette, it got as hot as 98 degrees.', 'Mr. Halpern said, “Shade keeps boys safe at play.”'], ['Quotation marks?', 'none', 'yes, around his exact words']] } },
+      { t: '*Made-up proof* is not in the text. A real fact with no tag? *No source tag*.',
         act: { type: 'findall', grid: ['Everyone knows', 'According to the Gazette,', 'I am sure', 'Mr. Halpern said,', 'For sure,', 'In the article,'], find: ['According to the Gazette,', 'Mr. Halpern said,', 'In the article,'], findSay: 'source tag',
           say: 'Tap every source tag.', how: ['A source tag names where it came from.', 'Can the reader go and check it?'] } } ],
     play: [
-      { type: 'storymap', q: 'Plan Avrumi’s proof paragraph from the Gazette. Four parts, one decoy.', slots: ['Why we need it', 'Where it is from', 'What it says', 'What it shows'],
+      { type: 'storymap', q: 'Plan Avrumi’s proof paragraph from the Gazette. Four parts, one decoy.', slots: ['Part 1', 'Part 2', 'Part 3', 'Part 4'],
         cards: ['The yard is too hot for recess.', 'According to the Gazette,', 'twelve boys felt sick from the heat in one week.', 'This shows the yard needs shade.'],
         extra: ['Everyone knows summer is hot.'],
         say: 'Put each part of Avrumi’s plan in its box.', how: ['Reason first.', 'Then where it came from, the fact, and what it shows.'],
@@ -553,7 +553,8 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
         caps: true, lines: 2, min: 8, max: 24,
         keys: [{ w: ['according to', 'the gazette', 'in the article', 'the article', 'mr. halpern said', 'halpern said'], tip: 'Start with a source tag: where is it from?', neg: false },
           { w: ['98', 'degrees', 'twelve', '12', 'sick', 'no shade', 'keeps boys safe'], tip: 'Give a fact or a quote from the Gazette.', neg: false }],
-        traps: [{ w: ['everyone knows', 'i am sure', 'for sure'], tip: 'That is not from the text. Use the Gazette.' }],
+        traps: [{ w: ['everyone knows', 'i am sure', 'for sure'], tip: 'That is not from the text. Use the Gazette.' },
+          { w: ['cold', 'snow', 'winter'], tip: 'Read the Gazette again. Was it about the cold?' }],
         model: 'According to the Gazette, the yard got as hot as 98 degrees last June.',
         say: 'Write a source tag, then one fact from the Gazette.', how: ['Find a fact in the article.', 'Tag it: According to the Gazette.'],
         why: { q: 'Why add “According to the Gazette”?', o: ['The reader can check where it came from.', 'It makes the sentence sound long.'], a: 'The reader can check where it came from.' } },
@@ -574,8 +575,8 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
       q: 'Read it like an arrow. What points backward?',
       pay: '“*Therefore*” must lead to a *result*. Mincha ending is the reason!' },
     learn: [
-      { t: 'A reason leads to a *result*. Read each link as an arrow.',
-        m: { type: 'organizer', shape: 'chain', cards: ['The vans leave at 4:00.', 'Boys run out before Mincha ends.', 'They miss Aleinu.'], join: 'so' } },
+      { t: 'A reason leads to a *result*. Each link points one way.',
+        m: { type: 'organizer', shape: 'chain', slots: ['Reason', 'Result', 'Next result'], cards: ['The vans leave at 4:00.', 'Boys rush out before Mincha ends.', 'They miss the end of davening.'], join: 'so' } },
       { t: '*Because* points back to the reason.',
         act: { type: 'combine', a: 'The vans should wait until 4:15.', b: 'Mincha ends at 4:10.', o: ['because', 'so', 'Specifically,'], j: 'because',
           say: 'Join Shaul’s opinion and its reason.', how: ['Which part is the reason?', 'Pick the word that points back to it.'] } },
@@ -586,11 +587,12 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
         act: { type: 'cloze', t: 'The vans leave too early. ___ boys skip the end of Mincha.', o: ['As a result,', 'Specifically,', 'Because'], a: 'As a result,',
           say: 'Pick the link that points ahead to the result.', how: ['Is the next part a reason, a result, or a close-up?', 'Skipping is what happens next.'] } } ],
     play: [
-      { type: 'write', q: 'Write the result. What happens because the vans leave at 4:00?', p: ['The vans leave at 4:00.', 'Mincha ends at 4:10.', 'Aleinu is at the very end.'],
-        start: 'As a result,', caps: true, min: 4, max: 16,
-        keys: [{ w: ['miss', 'rush', 'run', 'ran', 'skip', 'hurry', 'hurried', 'late', 'aleinu', 'finish', 'daven', 'davening', 'minyan', 'walk out', 'walked out', 'middle', 'leave shul', 'leave mincha', 'leave early', 'boys leave'], tip: 'Tell what happens to the boys because of it.', neg: false }],
-        model: 'As a result, boys rush out before Aleinu.',
-        say: 'Finish the sentence with the result.', how: ['Picture the boys at 4:00 in shul.', 'What happens to them?'],
+      { type: 'write', q: 'Write the result. The vans now wait until 4:15. What happens?', p: ['Mincha ends at 4:10.', 'The vans now wait until 4:15.', 'No one has to rush.'],
+        start: 'As a result,', caps: true, min: 3, max: 16,
+        keys: [{ w: ['finish', 'finishes', 'aleinu', 'kaddish', 'stay', 'stays', 'daven', 'davening', 'minyan', 'the end of', 'whole', 'calm', 'calmly', 'no rush', 'relax', 'walk', 'slowly', 'take their time', 'answer', 'not have to rush', 'not rush', 'no one has to rush'], tip: 'Tell what happens to the boys because of it.', neg: false }],
+        traps: [{ w: ['vans wait', 'mincha ends', 'until 4'], soft: true, tip: 'That is the reason. Tell the result.' }],
+        model: 'As a result, boys can finish Mincha with the minyan.',
+        say: 'Finish the sentence with the result.', how: ['Picture the boys at 4:10 in shul now.', 'What can they do now?'],
         why: { q: 'Which way does “As a result” point?', o: ['Ahead, to what happens.', 'Back, to the reason.'], a: 'Ahead, to what happens.' } },
       { type: 'dictation', q: 'Shaul writes to Mr. Dahan, who runs the vans. His letter starts with his opinion.',
         hear: 'The vans should wait because boys need to finish Mincha.',
@@ -610,7 +612,7 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
     why: 'The last sentence is what the reader carries away.',
     hook: { kind: 'story', pic: '📣',
       m: { type: 'photo', id: 'ner-israel-beis-medrash', file: 'ner-israel-beis-medrash.webp', w: 960, h: 720, alt: 'Bochurim learning Gemara in a big beis medrash in Baltimore' },
-      t: 'Meir read his piece to the class. It asks for Motzei Shabbos learning. His last line: “The end.”',
+      t: 'Meir’s piece asks for Motzei Shabbos learning. His last line: “The end.”',
       q: 'What should his last line make them do?',
       pay: 'Something! His ending needs a push that tells *this reader* what to do.' },
     learn: [
@@ -624,7 +626,7 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
     play: [
       { type: 'cloze', q: 'Meir’s piece asks for Motzei Shabbos learning. Fathers and sons would learn together. His readers are his classmates.',
         t: 'His last line: ___',
-        o: ['Bring your Abba this week.', 'Open the beis medrash at night.', 'Drink more water!'], a: 'Bring your Abba this week.',
+        o: ['Ask your Abba to sign up.', 'Open the beis medrash at night.', 'Drink more water!'], a: 'Ask your Abba to sign up.',
         say: 'Pick the push his classmates can really do.', how: ['Is it about the learning, or an off-topic push?', 'Can this reader do it, or is it the wrong reader?'],
         why: { q: 'Why not “Open the beis medrash at night”?', o: ['Wrong reader: only the rav can do that.', 'It is an off-topic push.'], a: 'Wrong reader: only the rav can do that.' } },
       { type: 'storymap', q: 'Meir sends his piece to Rabbi Sasson, the rav. Build its ending.', slots: ['Step 1', 'Step 2', 'Step 3'],
@@ -635,11 +637,12 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
       { type: 'write', q: 'Now Meir writes for the fathers, in the shul newsletter. Use all three steps.',
         p: ['Opinion: our shul should start Motzei Shabbos learning.', 'Reasons: fathers are home. Sons are free. It is Torah.', 'Reader: the fathers.'],
         plan: ['Opinion again', 'Sum up', 'One push'], lines: 4, caps: true, min: 12, max: 40,
-        keys: [{ w: ['should start', 'should have', 'should learn', 'should begin', 'should open', 'needs', 'need', 'learning program', 'would be great', 'great for', 'good for'], tip: 'Say the opinion again, in new words.', neg: false },
+        keys: [{ w: ['should start', 'should have', 'should learn', 'should begin', 'should open', 'needs', 'learning program', 'would be great', 'great for', 'good for', 'must start', 'must have', 'is a must', 'ought to', 'would help', 'important'], tip: 'Say the opinion again, in new words.', neg: false },
           { w: ['home', 'free', 'torah', 'warm', 'close', 'closer', 'fun', 'together'], tip: 'Sum up the reasons in one sentence.', neg: false },
-          { w: ['bring', 'come', 'sign up', 'join', 'imagine', 'what if', 'try', 'register', 'please'], tip: 'End with one push the fathers can do.', neg: false }],
+          { w: ['bring', 'come', 'sign up', 'join', 'imagine', 'what if', 'try', 'register', 'please', 'this week'], tip: 'End with one push the fathers can do.', neg: false }],
         order: [0, 1, 2], orderTip: 'Opinion again first. Then sum up. The push comes last.',
-        traps: [{ w: ['the end', 'that is all'], soft: true, tip: 'Do not just stop. Push the reader.' }],
+        traps: [{ w: ['the end', 'that is all'], soft: true, tip: 'Do not just stop. Push the reader.' },
+          { w: ['open the beis medrash'], tip: 'Fathers cannot open it. That push is for the wrong reader.' }],
         model: 'Our shul should start Motzei Shabbos learning. Fathers are home, sons are free, and it is Torah. Bring your son this week.',
         say: 'Write the ending for the fathers: three steps.', how: ['Use the plan: three steps, three sentences.', 'The push must fit the fathers.'] } ],
     done: 'End strong: opinion again, *sum up*, then one push that fits *this* reader.' });
@@ -671,7 +674,8 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
         bank: ['In contrast,', 'However,', 'On the other hand,', 'Unlike'],
         keys: [{ w: ['in contrast', 'however', 'on the other hand', 'unlike'], tip: 'Use a different word: In contrast, However, On the other hand, or Unlike.', neg: false },
           { w: ['hamin'], tip: 'Name Saba’s stew.', neg: false }, { w: ['cholent'], tip: 'Name Zeidy’s stew.', neg: false }],
-        traps: [{ w: ['similarly'], tip: 'Hamin and cholent are different. That is a wrong signal.' }, { w: ['both'], soft: true, tip: 'Both is an alike word. Are the stews the same?' }],
+        traps: [{ w: ['similarly'], tip: 'Hamin and cholent are different. That is a wrong signal.' }, { w: ['both'], soft: true, tip: 'Both is an alike word. Are the stews the same?' },
+          { w: ['saba served cholent', 'saba pinto served cholent', 'saba made cholent', 'saba pinto made cholent', 'zeidy served hamin', 'zeidy gold served hamin', 'zeidy made hamin', 'zeidy gold made hamin'], tip: 'Look again: whose stew is whose?' }],
         model: 'Saba Pinto served hamin. In contrast, Zeidy Gold served cholent.',
         say: 'Write the stews sentence with a different word.', how: ['Same point on both sides: the stew.', 'Pick a word that says “not the same.”'],
         why: { q: 'Why a different word here?', o: ['Hamin and cholent are not the same.', 'Different words sound smarter.'], a: 'Hamin and cholent are not the same.' } },
@@ -693,8 +697,8 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
     why: 'A few exact words, woven in, make your writing sharp.',
     hook: { kind: 'challenge', pic: '🪶',
       m: { type: 'photo', id: 'w48-sofer-quill', file: 'w48-sofer-quill.webp', w: 800, h: 600, alt: 'A boy watches his father, a sofer, at a slanted desk with a feather quill' },
-      t: 'Abba said, “Every letter must be whole.” Avrumi wants only a few words.',
-      q: 'Which of Abba’s words matter most?',
+      t: 'Abba said, “Every letter must be whole.”',
+      q: 'Avrumi wants a few words. Which matter most?',
       pay: 'Many choices work. Avrumi picks “*must be whole*” and *weaves* them into his sentence.' },
     learn: [
       { t: 'A *full quote* follows a comma. A *woven quote* sits inside your sentence. No marks? Then it is not a quote.',
@@ -709,11 +713,11 @@ Each block is the lesson exactly as the boy sees it. `today`, `why` and `done` a
         act: { type: 'storymap', slots: ['Your own words', 'His exact words'], cards: ['Abba calls the parchment', '“a road for letters.”'], extra: ['“a road of letters.”', '“A road for letters.”'],
           say: 'Build Avrumi’s woven quote from its two parts.', how: ['Your own words go first.', 'Then his words, exactly, with a small first letter.'] } } ],
     play: [
-      { type: 'evidence', q: 'Avrumi’s draft has three quotes. Tap the woven one.',
-        p: ['Abba said, “Every letter must be whole.”', '“A sofer must be patient,” Abba said.', 'Abba calls his ink “the sofer’s heartbeat.”', 'Abba likes his new quill.'],
-        a: 2, look: 'Abba’s words inside Avrumi’s own sentence',
-        say: 'Tap the quote woven into Avrumi’s sentence.', how: ['A woven quote has no comma before it.', 'His words sit in the middle or at the end.'],
-        why: { q: 'How do you know it is woven?', o: ['His words sit inside Avrumi’s sentence.', 'It has quotation marks.'], a: 'His words sit inside Avrumi’s sentence.' } },
+      { type: 'evidence', q: 'Abba said, “A sofer must be patient.” Avrumi tried three woven quotes.',
+        p: ['Abba says a sofer “must be patient.”', 'Abba says a sofer “has to be patient.”', 'Abba says a good sofer “must be patient.”'],
+        a: 1, look: 'words Abba never said',
+        say: 'Tap the quote that changed Abba’s words.', how: ['Read Abba’s exact words first.', 'Check each word inside the marks.'],
+        why: { q: 'What is wrong with that one?', o: ['Changed words: Abba never said “has to.”', 'It has no quotation marks.'], a: 'Changed words: Abba never said “has to.”' } },
       { type: 'tiles', q: 'Abba said, “A sofer checks every letter twice.” Weave his last words into Avrumi’s sentence.',
         w: ['Abba says', 'a sofer', '“checks every', 'letter twice.”'], extra: [', “Checks every', 'checks every'],
         say: 'Build the woven quote, marks and all.', how: ['Your own words come first.', 'His exact words go inside the marks.'],
@@ -768,8 +772,8 @@ Method only; no line names an answer; each line helps alone. The keys are the ex
     'In the library article, Mr. Halpern said, “Reading every day makes you a stronger thinker.” A boy writes: Mr. Halpern said, “Reading every day makes you a stronger thinker.” What kind of proof is it?': 'Are these his exact words?\nLook for quotation marks.',
     'Build a reason with proof from the library article: reason, source tag, fact, explain. Tap the parts in order.': 'The reason comes first.\nThen where it came from, the fact, and what it shows.' });
   HOW('WRIT.PARA.L06.11', {
-    '“Our yeshiva library is open only at lunch. ___, many boys never get time to read.” Which kind of link fits the blank?': 'Read it as an arrow.\nIs the next part a cause, a result, or a closer look?',
-    '“Our library should stay open after school. Therefore, forty boys signed a list asking for more time to read.” What is wrong?': 'Read it as an arrow: reason, then result.\nWhich part is the reason here?',
+    '“Our yeshiva library is open only at lunch. ___, many boys never get time to read.” Which kind of link fits the blank?': 'Is the next part a cause, a result, or a closer look?\nPick the kind of link that fits.',
+    '“Our library should stay open after school. Therefore, forty boys signed a list asking for more time to read.” What is wrong?': 'Which part is the reason here?\nWhich part is the result?',
     'Build the sentence: opinion, link, reason. Tap the parts in order.': 'The opinion comes first.\nThen the link that points back to the reason.' });
   HOW('WRIT.PARA.L06.12', {
     'Binyamin’s piece: our class should collect coats for families in need. His ending: “Our class should collect coats this winter. Bring one coat you have outgrown to school on Monday.” What kind of push is it?': 'Does the last line ask him to do something?\nOr does it give him a picture to think about?',
@@ -862,12 +866,12 @@ Method only; no line names an answer; each line helps alone. The keys are the ex
 - Q3 "Put Binyamin’s chess club reasons in build-up order: weakest first, strongest last. Tap the sentences in order." → Learn 1 (rank, with a small real reason), Learn 2 (build-up order), Try 1 (only real reasons: facts like "40 feet long" are left out).
 
 **.10 Proof from the Text**
-- Q1 "New article: “Our yeshiva library is open only at lunch. Forty boys signed a list asking for more time to read.” A boy writes: “Forty boys signed their names to ask for more reading time.” He writes nothing before it. Which mistake is it?" → Learn 3 (source tags), Try 2 (a tagged fact) and its reason card, Learn 2 (a fact in my words still gets a tag).
+- Q1 "New article: “Our yeshiva library is open only at lunch. Forty boys signed a list asking for more time to read.” A boy writes: “Forty boys signed their names to ask for more reading time.” He writes nothing before it. Which mistake is it?" → Learn 3 (the card names "no source tag": a real fact with no tag, apart from made-up proof), Try 2 (a tagged fact) and its reason card, Learn 2.
 - Q2 "In the library article, Mr. Halpern said, “Reading every day makes you a stronger thinker.” A boy writes: Mr. Halpern said, “Reading every day makes you a stronger thinker.” What kind of proof is it?" → Learn 2 (a quote: his exact words in quotation marks), Try 2 (a quote with "Mr. Halpern said," counts).
 - Q3 "Build a reason with proof from the library article: reason, source tag, fact, explain. Tap the parts in order." → Try 1 (why we need it, where it is from, what it says, what it shows; made-up proof left out), Try 3 (This shows that ...).
 
 **.11 Because, So, Therefore**
-- Q1 "“Our yeshiva library is open only at lunch. ___, many boys never get time to read.” Which kind of link fits the blank?" → Learn 1 (the cause chain: so, a result), Learn 4 ("As a result," points ahead), Try 1 (a result after "As a result," and its reason card).
+- Q1 "“Our yeshiva library is open only at lunch. ___, many boys never get time to read.” Which kind of link fits the blank?" → Learn 1 (the cause chain: Reason, Result), Learn 4 ("As a result," points ahead), Try 1 (a result after "As a result,", from a new cause, and its reason card).
 - Q2 "“Our library should stay open after school. Therefore, forty boys signed a list asking for more time to read.” What is wrong?" → The hook (Therefore before the reason), Learn 3 (Who's right: "The vans leave at 4:00. Therefore, boys rush out of Mincha." vs the backward line).
 - Q3 "Build the sentence: opinion, link, reason. Tap the parts in order." → Learn 2 (opinion + because + reason), Try 2 (the same sentence by ear, decoys Therefore, Specifically,).
 
@@ -882,8 +886,8 @@ Method only; no line names an answer; each line helps alone. The keys are the ex
 - Q3 "Bubby’s challah is free. The bakery challah costs $6. Build the sentence with “Unlike”. Tap the parts in order." → Try 2 ("Unlike" and the first person, a comma, then the other; decoys "Similarly,", "Both men").
 
 **.14 Quote It Right**
-- Q1 "Tzvi Hirsch’s Bubby said, “Challah tastes best when you braid it with love.” Tzvi Hirsch writes: Bubby says challah “tastes best when you braid it with love.” What kind of quote is it?" → Learn 1 (full quote, woven quote and no quotation marks side by side), Try 1 (tap the woven one) and its reason card.
-- Q2 "Bubby’s real words: “Challah tastes best when you braid it with love.” A boy writes: Bubby says to braid challah, “With love.” What is wrong?" → Learn 2 (a comma and a capital before a woven quote are fixed), Learn 3 (a changed word and a capital are decoys), Try 2 and Try 3 (comma and capital decoys).
+- Q1 "Tzvi Hirsch’s Bubby said, “Challah tastes best when you braid it with love.” Tzvi Hirsch writes: Bubby says challah “tastes best when you braid it with love.” What kind of quote is it?" → Learn 1 (full quote, woven quote and no quotation marks side by side), Try 2 and Try 3 (he builds woven quotes), Learn 3.
+- Q2 "Bubby’s real words: “Challah tastes best when you braid it with love.” A boy writes: Bubby says to braid challah, “With love.” What is wrong?" → Try 1 (the changed-words mistake), Learn 2 (a comma and a capital before a woven quote are fixed), Learn 3 (a changed word and a capital are decoys), Try 2 and Try 3 (comma and capital decoys).
 - Q3 "Bubby said, “Challah tastes best when you braid it with love.” Weave her last few words into your own sentence. Tap the parts in order." → Try 2 (his own words, then the exact words inside the marks, as tiles), Try 3 (the same by ear), Learn 3.
 
 
@@ -893,15 +897,16 @@ Method only; no line names an answer; each line helps alone. The keys are the ex
 2. **Noted, not changed:** the `order` checks with an `extra` tile (.09-.14 Q3) never show the extra (the order check ignores `extra`, as found in G4-WRIT.PARA), so the order is still fair and unique. .09 Q3's tiles start "First, / Also, / Most important," which help with the order; the boy still has to know that the most important reason goes last in build-up order, so it stays.
 
 ## Art
-**From the library (all checked against the picture rules: boys and men only, modest, kosher, no text in the picture):** .03 `w48-three-readers` (800x600), .04 `core-c45-p-sukkah` (1100x620), .05 `core-math-num0501-today` (1100x620), .06 `w48-shabbos-prep` (800x600), .07 `core-c45-p-snow` (1100x620) and, for the label, `snowy-street-winter` (614x826, in TL_PICS), .08 `w48-notebook-clues` (800x600), .10 `w48-g5u1-opener` (1100x620), .11 `core-math-ops0505-today` (1100x620), .12 `ner-israel-beis-medrash` (960x720, until order 2 comes), .13 `shabbos-candles-glass` (1023x685, two candles and no food, so it does not answer the hook's guess; until order 1 comes), .09 `core-math-pv0401-today` (1100x620, a long shelf of seforim), .14 `w48-sofer-quill` (800x600). The label on .03 uses `w48-three-readers` (in TL_PICS, src/RealPicsTeach.html); its spot x/y are my reading of the picture (Mr. Halpern, the teacher in the tweed jacket, 28/24, the friend 60/30, the cousin 95/43): check them at both sizes and move the label boxes (lx, ly) so no box covers a face.
+**From the library (all checked against the picture rules: boys and men only, modest, kosher, no text in the picture):** .03 `w48-three-readers` (800x600), .04 `core-c45-p-sukkah` (1100x620), .05 `core-math-num0501-today` (1100x620), .06 `w48-shabbos-prep` (800x600), .07 `core-c45-p-snow` (1100x620) and, for the label, `snowy-street-winter` (614x826, in TL_PICS), .08 `w48-notebook-clues` (800x600), .10 `empty-playground-slides` (1100x733, a sunny yard with no shade, until order 3 comes), .11 `core-math-ops0505-today` (1100x620), .12 `ner-israel-beis-medrash` (960x720, until order 2 comes), .13 `shabbos-candles-glass` (1023x685, two candles and no food, so it does not answer the hook's guess; until order 1 comes), .09 `core-math-pv0401-today` (1100x620, a long shelf of seforim), .14 `w48-sofer-quill` (800x600). The label on .03 uses `w48-three-readers` (in TL_PICS, src/RealPicsTeach.html); its spot x/y are my reading of the picture (Mr. Halpern, the teacher in the tweed jacket, 28/24, the friend 60/30, the cousin 95/43): check them at both sizes and move the label boxes (lx, ly) so no box covers a face.
 **Teaching pictures (the second real picture, A10):** drawn models in every lesson (tables, a mountain, a chain, compare charts, the timeline, the labeled photos).
 
-**Art orders (add these 2 lines to `docs/art-orders/QUEUE.md` in the first batch's pull request; the interim picture stays until they arrive):**
+**Art orders (3 lines, in `docs/art-orders/QUEUE.md`; the interim picture stays until they arrive):**
 
 | # | File name (art/pics/...) | Screen and size | Exact prompt | Lessons waiting | Ordered by (row) | Status |
 |---|---|---|---|---|---|---|
 | G5-WRIT.PARA-1 | wpara-two-shabbos-tables.png | WRIT.PARA.L06.13 hook (opening), 1100x620 (landscape) | Warm, realistic illustration split down the middle into two Friday-night Shabbos tables. Left: a Sefardi grandfather (white beard, kippah) at the head of a table with a pot of hamin with brown eggs, a plate of spicy red fish, two covered challahs; he is seated, holding a silver Kiddush cup. Right: an Ashkenazi grandfather (beard, black yarmulke) standing with a silver Kiddush cup, a pot of cholent, a plate of gefilte fish with carrot slices, two covered challahs. The same boy about 10 (kippah, white shirt, tzitzis) sits at each table. Candles glowing on a side buffet. Boys and men only; modest; no text, no letters anywhere. | WRIT.PARA.L06.13 | G5-WRIT.PARA | NEW |
 | G5-WRIT.PARA-2 | wpara-avos-ubanim.png | WRIT.PARA.L06.12 hook (opening), 1100x620 (landscape) | Warm, realistic illustration of Motzei Shabbos learning in a shul beis medrash in winter: fathers with beards and kippahs learning in pairs with their sons about 10 (kippahs, white shirts, tzitzis) at long wooden tables, open sefarim with no readable letters, mugs of hot cocoa, winter coats on the chairs, dark windows, warm lamps. Boys and men only; no text, no letters anywhere. | WRIT.PARA.L06.12 | G5-WRIT.PARA | NEW |
+| G5-WRIT.PARA-3 | wpara-hot-yeshiva-yard.png | WRIT.PARA.L06.10 hook (opening), 1100x620 (landscape) | Warm, realistic illustration of a yeshiva yard on a very hot June day: a wide blacktop with no trees and no shade, heat shimmering above it, a bright sun high in a pale sky; a few boys about 10 (kippahs, white shirts, tzitzis, dark pants) stand in the only thin strip of shade by the brick school wall, fanning themselves with their hands; a water fountain with a short line; a closed school door behind. Boys and men only; modest; no text, no letters or numbers anywhere, no signs. | WRIT.PARA.L06.10 | G5-WRIT.PARA | NEW |
 
 ## Kit notes (found while testing every write with real answers; for the builder and KIT-WISHLIST)
 - **write and dialogue (.04 Try 3):** the write check treats *yay, wow, okay, ok* as junk (`WR_JUNK`) and asks him to take them out, even inside quotation marks ("“Yay!” Yehuda said, jumping up" gets a soft note, not a try). Fair answers with other words pass. Builder: leave the model as is; add a KIT-WISHLIST line "write: words inside quotation marks are speech, not junk" (a kit pull request, not this unit).
@@ -941,6 +946,23 @@ Method only; no line names an answer; each line helps alone. The keys are the ex
 - **.08:** the hook no longer reads oddly ("Yehuda opens his notebook"); the mountain uses the lesson's own box names; "five minutes to Mincha" appears once.
 - **Not changed (should):** .05, .09 and .10 hook pictures: .09 has a fitting new one; .05 (setting up chairs) is the part that gets one quick line, which the pay line says; .10 (boys planning a poster at a library table) is the setting. The cast is still mostly the Crew (as in the checks), with more Sefardi names on the Try it screens.
 - **Write tests (real kit, `OBK.types.write.judge`), 85 answers, 0 mismatches:** every fair answer the reviewers listed passes (e.g. .07 "The wind would sting his nose and ears.", "The freezing wind cut into his face."; .08 "Moshe got out his flashlight so everyone could see.", "Moshe turned his flashlight on ...", "Moshe gave his flashlight to the Rebbi."; .09 "If you put the borrowing reason last, the reader will remember it."; .10 "... the yard would get as hot as 98 degrees.", "... our yard has no shade at all."; .11 "boys cannot daven Mincha with the minyan", "boys walk out in the middle of davening", "will / would / are going to miss"; .12 "Motzei Shabbos learning would be great ...", "Please register your son by Thursday.", "... learn Torah with your son. Sign up today."; .13 "Zeidy Gold would serve cholent", "is going to serve"), and every wrong answer listed is held.
+
+**Lesson review round 2 (three new reviewers): no wrong key; all required points fixed, and the quick should points.**
+- **Fuzzy matching (the big one):** the write kit accepts a one-letter slip with the same first letter (and the same after -s, -ed, -ing). I ran every one-word key of all 11 writes against every word used 4+ times in the lesson data and texts (a script with the kit's own `wrSame`) and removed or replaced each risky key: .03 gold, beat, best, win, first (good, bear, belt, wind, fist) became whole phrases ("we won", "won a", "first place", "beat everyone"); .04 sat, put, held, ran, hug, grin, face, hands (said, puts, head, rang, huge) became longer words or phrases ("his hands", "a hug"); .06 store, shop, line, wine, buy, car, bag, paid, waited (story, shoes, like, wind, boys, card, band, pain, wanted) are out; .08 light, lit, torch, read, held are out.
+- **.04:** a talking-heads line is now held (no action word a said-word can fuzz into). The write kit cannot see quotation marks or commas; the marks are checked on Learn 3 (edit), Try 1 (combine) and Try 2 (dictation). "Wow" and "Yay" in a quote get the kit's junk note (a kit limit, listed in Kit notes); the model avoids them.
+- **.05:** the write needs two things, a small action AND a sound, look or feeling; traps for ride home, ate cake, party ended, went home, bus ride. Added kiss, red, face, forehead, stand up, cheer.
+- **.06:** the clause table has 2 columns (fits a phone); the cloze NOW line no longer gives the answer; the errand keys take any real errand (mikvah, barber, bakery ...) and hold "Zeidy would like to rest" and "Zeidy told a long story".
+- **.07:** present forms (burns, slaps, whips, pinches, freezes) accepted; "blew" is a soft note; the chart no longer prints "gobbled" before the cloze asks it; the stinging wind is gone from the edit (snow crept into his boots); the label screen has a shorter question and NOW line so the photo sits higher.
+- **.09:** the best reason is worded differently on each screen (table, order strips, Netanel's own web, Shaul's letter, the write); a trap for "so the reader skims it".
+- **.10:** Learn 3 names the two mistakes apart: made-up proof (not in the text) and no source tag (a real fact with no tag: check Q1). The storymap boxes are Part 1-4. A trap holds twisted facts ("sick from the cold"). The opening picture is `empty-playground-slides` (a sunny yard with no shade) until art order 3 (`docs/art-orders/QUEUE.md`, G5-WRIT.PARA-3) arrives.
+- **.11:** Try 1 has a new cause (the vans now wait until 4:15: what can the boys do?), so it copies nothing from the chain, and "Aleinu" is the answer once (Try 3). The chain's boxes are Reason / Result / Next result; "arrow" is left on the hook only, and no HOW line uses it. min 3 words.
+- **.12:** opinion keys + must, ought to, would help, important; push key + this week (no "learn with your", which crossed into sentence 2); a hard trap for the wrong-reader push "open the beis medrash"; the hook text is shorter (the question was under the button); the class push is "Ask your Abba to sign up."
+- **.13:** a trap catches swapped facts ("Saba Pinto served cholent ...").
+- **.14:** Try 1 now asks for the woven quote that changed Abba's words (check Q2's "changed words"), not check Q1 again; the hook text is shorter.
+- **.03 and .08 hooks:** shorter (.03) and no longer pointing to the notebook (.08: "Everyone is looking."). .08's storymap panel no longer prints the problem.
+- **Picture models:** two organizer pictures became tables (.07, .10): organizer pictures or activities are now in 6 lessons (.05, .08, .09, .11, .13, .14).
+- **Not done:** .14 has no screen where the boy picks his own few words to weave (a free choice the kit cannot check fairly; the hook asks it as a thought question). .13 Learn 1 cards near the Check bar on a phone and the photo label's height at 1366x768 are layout points for the look-as-a-boy step. .05's "Ovadia looked up at his father. His father had tears in his eyes." gets the kit's soft "say each idea once" note (it reads "his father his father" as a stutter): a kit limit; the boy can say it another way.
+- **Write tests (real kit judge), 118 answers: 74 of 75 fair answers pass (the one held is the kit-limit case above), all 43 wrong answers are held.**
 
 ## Next steps for the builder
 1. Plan review (one fresh reviewer, D1 step 3) on this file; fix every required point here first.
