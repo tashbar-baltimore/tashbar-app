@@ -32,68 +32,68 @@
 - today: "Plan a story with POW and the W-W-W questions" · why: "A story you plan first is a story people want to hear."
 - hook (`predict`, pic 🚌): t "Shmuel lost his siddur on the bus. He wants to write about it." q "What should he do before he writes?" (no buttons). pay "*Plan* first! Writers use *POW*."
 - learn 1: t "*POW*: Pick an idea. Organize notes. Write and say more."
-  - act `match` · q: Shmuel plans his story. · pairs: [P: Pick my idea / The lost siddur on the bus] | [O: Organize my notes / A note for each W question] | [W: Write and say more / Write it, and add details]
+  - act `match` · q: Shmuel plans his story. · pairs: [P: Pick my idea / The day the siddur slid away] | [O: Organize my notes / One answer for each W question] | [W: Write and say more / Sentences that add details]
   - say: "Match each POW step to what Shmuel does."
-  - how: P comes first: the idea. | O is notes. W is the writing.
-- learn 2: t "*W-W-W* notes answer the story questions. Who? When? Where? What happens? How does it end? How does he feel?"
-  - act `storymap` · q: Shmuel's notes · slots: Who, when, where | What happens | How it ends | How he feels · cards: Shmuel, the school bus, Monday | the siddur slides under a seat | the driver finds it | worried, then glad · extra: Shmuel likes window seats
+  - how: First he chooses what the story is about. | Then he gets ready. Last he writes.
+- learn 2: t "*W-W-W* notes answer the story questions. Who? What does he want? What happens? How does he feel?"
+  - act `storymap` · q: Shmuel's notes · slots: Who, when, where | What he wants | What happens | How it ends | How he feels · cards: Shmuel, bus, Monday | his siddur back | it slid under a seat | the driver finds it | worried, then glad · extra: his friend lost a pencil
   - say: "Put each of Shmuel's notes in its box."
-  - how: Read the box name. Find the note that answers it. | One note does not help the story.
-- Try 1: `order` · q: Gavriel plans a story about a snow day. Put his notes in W-W-W order. · steps: Gavriel and his brother, home, a snowy Sunday | They want to build a snowman | The snow is too soft | They make a snow fort instead · extra: 
-  - say: "Put Gavriel's notes in W-W-W order."
+  - how: Read the box name. Find the note that answers it. | One note is from another story.
+- Try 1: `order` · q: Binyamin plans a story about the sukkah. Put his notes in W-W-W order. · steps: Binyamin and Abba, the sukkah, Erev Sukkos | They want it ready by Yom Tov | The wind knocks a wall down | They tie it up with strong rope · extra: 
+  - say: "Put Binyamin's notes in W-W-W order."
   - how: Who, when and where come first. | How it ends comes last.
   - tap the reason: q "Why does "Who, when, where" come first?" o The reader must meet him first | It is the longest note | It sounds best (right: The reader must meet him first)
-- Try 2: `write` · q: Write and say more. Use Shmuel's notes: add a detail and how he felt. · what: sentence · start: Shmuel lost his siddur · p: Shmuel's notes: the school bus, Monday; the siddur slides under a seat; worried, then glad. · keys: [object Object] · caps: true · min: 5 · max: 22 · model: Shmuel lost his siddur on the bus on Monday, and he felt worried.
+- Try 2: `write` · q: Write and say more. Use Shmuel's notes: add a detail and how he felt. · what: sentence · start: Shmuel lost his siddur · p: Shmuel's notes: the school bus, Monday; it slid under a seat; worried, then glad. · keys: [object Object] | [object Object] · caps: true · min: 5 · max: 24 · model: Shmuel lost his siddur on the bus on Monday, and he felt worried.
   - say: "Finish Shmuel's first line with a detail and a feeling."
   - how: Look at the notes: where and when? | How did he feel?
-- Try 3: `evidence` · q: Avi wrote a story about his lost kitten. Which line answers "How does it end?" · p: Avi heard his kitten meow in the yard. | He wanted to find her. | She was stuck behind the shed. | Abba helped him lift her out, safe. · a: 3
-  - say: "Tap the line that tells how the story ends."
-  - how: Which line solves the problem? | Look for the kitten getting out.
-  - tap the reason: q "Why is it the ending?" o The problem is solved | It names Abba | It tells where the yard is (right: The problem is solved)
-- done: "Next time you write a story, make W-W-W notes first."
+- Try 3: `evidence` · q: Tzvi wrote a story about his kite. Which line is the problem? · p: Tzvi flew his new kite in the park. | A gust blew it into a tall tree. | His brother brought a long pole. | Together they poked it free. · a: 1
+  - say: "Tap the line that tells the problem."
+  - how: A problem is what goes wrong. | Which line makes the reader worry?
+  - tap the reason: q "Why is it the problem?" o Something goes wrong there | It is the first line | It names his brother (right: Something goes wrong there)
+- done: "Lost something? Your story starts with W-W-W notes."
 
 ### WRIT.ESSAY.L05.02 (`build`, band E45)
 - today: "Plan an opinion with POW and TREE" · why: "Want something changed? Reasons and facts help people say yes."
-- hook (`wouldyou`, pic ⏰): t "Rebbi asks: longer recess, or longer lunch?" q "Which would you pick?" o Longer recess | Longer lunch. pay "Both are fine! An *opinion* needs *reasons*. TREE helps."
+- hook (`compare`, pic ✉️): t "Note A: "We want a bike rack." Note B: "We need a bike rack. Two bikes broke this week."" q "Which note will the menahel say yes to?" o Note A | Note B. pay "Note B! It gives a *reason* and a *fact*. TREE helps."
 - learn 1: t "*TREE*: Topic sentence, Reasons, Explain, Ending. Reasons tell why."
-  - act `organizer` · shape: web · center: Our class needs a bike rack. · hub: Topic sentence · slots: Reason | Reason | Reason · cards: Bikes get broken. | Bikes block the door. | Boys could ride more. · extra: I have a blue bike.
+  - act `organizer` · shape: web · center: Our class needs a bike rack. · hub: Topic sentence · slots: Reason | Reason | Reason · cards: Bikes get broken. | Bikes block the door. | Boys could ride more. · extra: Yehuda rides a blue bike.
   - say: "Put each reason around Yehuda's topic sentence."
-  - how: A reason tells why we need it. | One card is not a reason.
+  - how: Ask: does it tell why the class needs a rack? | One card is only about Yehuda.
 - learn 2: t "*Explain* each reason with a fact that proves it."
-  - act `match` · q: Yehuda's reasons and facts · pairs: [Bikes get broken. / Two bikes were stepped on this week.] | [Bikes block the door. / Rebbi tripped on one Tuesday.] | [Boys could ride more. / Six boys said they would ride.]
+  - act `match` · q: Yehuda's reasons and facts · pairs: [Bikes get broken. / Two bikes were stepped on this week.] | [Bikes block the door. / Rebbi tripped on a bike by the door.] | [Boys could ride more. / Six boys said they would ride.]
   - say: "Match each reason to the fact that explains it."
   - how: A fact can be checked: a number, a day. | Which fact proves that reason?
-- Try 1: `storymap` · q: Moshe's plan: the shul needs a coat rack. · slots: Topic sentence | Reason | Explain | Ending · cards: The shul needs a coat rack. | Coats fall on the floor. | Five coats fell last Shabbos. | So the shul should get a coat rack. · extra: Coats are warm.
-  - say: "Put Moshe's notes in TREE order."
+- Try 1: `storymap` · q: Chaim's plan: the shul needs a second water fountain. · slots: Topic sentence | Reason | Explain | Ending · cards: The shul needs a second fountain. | The line is too long. | 12 boys waited after Mincha. | So add a second fountain. · extra: Water is good.
+  - say: "Fill the holes in Chaim's TREE plan."
   - how: The topic sentence says what he thinks. | Explain is a fact. The ending says it again.
-  - tap the reason: q "Why is "Five coats fell last Shabbos." the Explain note?" o It is a fact that proves the reason | It says what he thinks | It ends the piece (right: It is a fact that proves the reason)
-- Try 2: `write` · q: Yehuda needs an ending. Say his opinion again, a new way. · what: sentence · p: Topic sentence: Our class needs a bike rack. | Reasons: bikes get broken, they block the door, boys could ride more. · keys: [object Object] · traps: [object Object] · caps: true · min: 5 · max: 22 · model: For all these reasons, our class needs a bike rack.
+  - tap the reason: q "Why is "12 boys waited after Mincha." the Explain note?" o It is a fact that proves the reason | It says what he thinks | It ends the piece (right: It is a fact that proves the reason)
+- Try 2: `write` · q: Yehuda needs an ending. Say his opinion again, a new way. · what: sentence · p: Topic sentence: Our class needs a bike rack. | Reasons: bikes get broken. They block the door. Boys could ride more. · keys: [object Object] | [object Object] · traps: [object Object] | [object Object] · caps: true · min: 5 · max: 24 · model: For all these reasons, our class needs a bike rack.
   - say: "Write an ending for Yehuda's piece."
   - how: The ending says the opinion again. | Try For all these reasons ...
 - Try 3: `evidence` · q: Yehuda's middle part. One line does not help his opinion. · p: Bikes get broken on the grass. | Two bikes were stepped on this week. | My bike has a bell. | A rack would keep them safe. · a: 2
   - say: "Tap the line that does not help Yehuda's opinion."
   - how: Does each line help say why? | Which line is about something else?
-  - tap the reason: q "Why does it not help?" o It gives no reason or fact for a rack | It is too short | It is about Yehuda (right: It gives no reason or fact for a rack)
-- done: "Next time you want something, plan it with TREE."
+  - tap the reason: q "Why does it not help?" o It gives no reason or fact for a rack | It is too short | It is a question (right: It gives no reason or fact for a rack)
+- done: "Ask Rebbi for something this week: give a reason and a fact."
 
 ### WRIT.ESSAY.L05.03 (`discover`, band E45)
 - today: "Plan an information piece with POW and TIDE" · why: "A report with a plan teaches the reader step by step."
-- hook (`notice`, pic undefined, picture {"type":"tiles","w":["8 pails","milk tank","cows","truck","kept cold"]}): t "Natan's notes from the dairy farm trip." q "What do you notice?" (no buttons). pay "No *order*! *TIDE* puts the facts in a plan."
+- hook (`mystery`, pic 🧵): t "Every Friday, the shul says the eruv is up." q "How do they know it is not broken?" (no buttons). pay "Men check it! Natan wrote the *facts*. *TIDE* puts them in a plan."
 - learn 1: t "An *important idea* is a big part. A *detail* tells more about it."
-  - act `sort` · q: Natan's notes · bins: Important idea | Detail · cards: [The milking barn / 0] | [Each cow gives 8 pails a day / 1] | [The milk tank / 0] | [It keeps the milk cold / 1]
+  - act `sort` · q: Natan's notes about the eruv · bins: Important idea | Detail · cards: [The Friday walk / 0] | [Two men walk the whole line / 1] | [Fixing breaks / 0] | [A torn wire gets tied / 1]
   - say: "Sort Natan's notes: important idea or detail."
-  - how: A big part of the farm: important idea. | More about one part: detail.
-- learn 2: t "*TIDE*: Topic sentence, Important ideas, Details, Ending." · picture {"type":"table","head":["TIDE","Natan's plan"],"rows":[["Topic sentence","A dairy farm gets milk to the store."],["Important idea","The milking barn"],["Detail","30 cows are milked at once."],["Ending","Now you know where our milk comes from."]],"hi":[[2,1]]}
-- Try 1: `write` · q: Important idea: the milk truck. Write one detail from Natan's notes. · what: sentence · p: Notes about the milk truck: it comes every morning; it takes the milk to the store; the tank inside stays cold. · keys: [object Object] | [object Object] · caps: true · min: 4 · max: 22 · model: The milk truck comes every morning.
-  - say: "Write one detail about the milk truck."
-  - how: Pick one note about the truck. | Turn it into a sentence.
-- Try 2: `storymap` · q: Natan plans the part about the milk tank. · slots: Topic sentence | Important idea | Detail | Ending · cards: A farm keeps milk fresh. | The milk tank | It keeps the milk cold. | That is how milk stays fresh. · extra: Cows say moo.
-  - say: "Put Natan's notes in his TIDE plan."
-  - how: The topic sentence tells what the piece is about. | A detail tells more about the important idea.
-  - tap the reason: q "Why is "It keeps the milk cold." a detail?" o It tells more about the tank | It names the whole piece | It ends the piece (right: It tells more about the tank)
-- Try 3: `cloze` · q: Natan's topic: "A dairy farm gets milk to the store." · t: Now you know how a farm ___. · o: gets milk to the store | has a red barn | was fun for our class · a: gets milk to the store
-  - say: "Tap the ending that matches Natan's topic sentence."
-  - how: An ending sums up the topic sentence.
-  - tap the reason: q "Why is it the best ending?" o It matches the topic sentence | It adds a new fact | It tells how he felt (right: It matches the topic sentence)
-- done: "Next time you write a report, plan it with TIDE."
+  - how: A big part of the job: important idea. | More about one part: detail.
+- learn 2: t "*TIDE*: Topic sentence, Important ideas, Details, Ending." · picture {"type":"table","head":["TIDE","Natan's plan"],"rows":[["Topic sentence","Every Friday, the eruv is checked."],["Important idea","The Friday walk"],["Detail","Two men walk the whole line."],["Ending","Then everyone can carry on Shabbos."]],"hi":[[2,1]]}
+- Try 1: `write` · q: Important idea: fixing breaks. Write one detail from Natan's notes. · what: sentence · p: Notes about fixing breaks: a torn wire gets tied; a fallen pole is put back; the rav is told when it is done. · keys: [object Object] · caps: true · min: 4 · max: 24 · model: A torn wire gets tied up again.
+  - say: "Write one detail about fixing breaks."
+  - how: Pick one note. | Turn it into a sentence.
+- Try 2: `combine` · a: Two men walk the eruv. · b: They look up at every wire. · o: and | but | or · j: and · r: Two men walk the eruv, and they look up at every wire. · q: Two details about the Friday walk. Join them into one.
+  - say: "Join Natan's two details with the word that fits."
+  - how: Both lines say what the men do. | Read the joined line with each word.
+  - tap the reason: q "Why does "and" fit?" o Both details add to the same idea | The second line disagrees | It gives a choice (right: Both details add to the same idea)
+- Try 3: `cloze` · q: Natan's important ideas: the Friday walk, and fixing breaks. · t: Topic sentence: ___ · o: Every Friday, the eruv is walked and fixed. | Two men walk the eruv. | A wire can tear in the wind. · a: Every Friday, the eruv is walked and fixed.
+  - say: "Tap the topic sentence that covers both big ideas."
+  - how: A topic sentence covers every important idea.
+  - tap the reason: q "Why is it the best topic sentence?" o It covers both important ideas | It is the shortest | It gives a number (right: It covers both important ideas)
+- done: "Your next report: find the big ideas first, then the details."
 
