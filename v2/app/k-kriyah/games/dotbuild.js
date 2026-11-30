@@ -25,7 +25,7 @@ export default function setup(E, { struggled, unit, game }) {
   /* soft rings where a dot can go; the right one glows when he needs help */
   const ringM = () => E.CALM ? new THREE.MeshBasicMaterial({ color: 0xff7a2a }) :   /* unlit: the same strong orange on every screen */ new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe9a0, emissiveIntensity: .6, transparent: true, opacity: .55 });   /* calm: clear orange rings for the dot's places */
   const spotRing = () => { const r = E.mesh(new THREE.TorusGeometry(.3, .035, 10, 32), ringM(), 0, 0, 0, false); r.visible = false; E.scene.add(r); return r; };
-  const rings = { right: spotRing(), left: spotRing(), in: spotRing() };
+  const rings = { right: spotRing(), left: spotRing(), in: spotRing(), dish: spotRing() };   /* dish: calm look only, the place for Suf's dot */
   const helpGlow = E.glowSprite('#fff7b0', 1.6, 0); E.scene.add(helpGlow);
   let P = false, H = 2.6, letterAt = new THREE.Vector3(), dishAt = new THREE.Vector3(), shape = null, L = null, want = null, at = 'dish', busy = true, enabled = false, dragging = false, mistakes = 0, wrongInRow = 0, missed = false, help = struggled, resolveTask = null, done = 0, total = 12;
   E.onLayout(p => { P = p; H = p ? 2.1 : 2.6;
@@ -46,7 +46,7 @@ export default function setup(E, { struggled, unit, game }) {
   function setShape(sh, quick) {
     if (shape === sh && L) return; shape = sh;
     if (L) E.scene.remove(L); L = E.letter(KEY_OF[sh], H); if (L.userData.dot) L.userData.dot.visible = false; L.position.copy(letterAt); E.scene.add(L);
-    Object.entries(rings).forEach(([n, r]) => { r.visible = spotsFor().includes(n); if (r.visible) r.position.copy(spotPos(n)); });
+    Object.entries(rings).forEach(([n, r]) => { r.visible = spotsFor().includes(n) && (n !== 'dish' || E.CALM); if (r.visible) r.position.copy(spotPos(n)); });
     if (!quick) E.popIn(L);
   }
   /* what the dot makes, where it is */
@@ -57,7 +57,7 @@ export default function setup(E, { struggled, unit, game }) {
     dotGlow.material.opacity = .45 + Math.sin(t * 4) * .15;
     if (typeof okBtn !== 'undefined' && okBtn.style.display !== 'none') okBtn.style.transform = 'translateX(-50%) scale(' + (help && want && goodSpot(want) === at ? 1 + Math.abs(Math.sin(t * 4)) * .12 : 1) + ')';   /* with help on and the letter already right, the check button pulses */
     Object.values(rings).forEach(r => r.visible && (r.scale.setScalar(1 + Math.sin(t * 3) * .06)));
-    if (E.CALM) { if (shape === 'ת') rings.in.visible = !!dragging || (want === 'tav' && at !== 'in'); else { rings.right.visible = rings.left.visible = !!dragging || (!!want && at === 'dish'); } }   /* calm: the places show only while there is a dot to place; no empty ring beside a finished letter */
+    if (E.CALM) { if (shape === 'ת') { rings.in.visible = want === 'tav' && at !== 'in'; rings.dish.visible = want === 'sav' && at !== 'dish'; if (rings.dish.visible) rings.dish.position.copy(dishAt); } else { rings.right.visible = rings.left.visible = !!dragging || (!!want && at === 'dish'); } }   /* calm: the places show only while there is a dot to place; no empty ring beside a finished letter */
     if (E.CALM && !dragging && dot.scale.x !== dotS()) dot.scale.setScalar(dotS());   /* calm: no empty ring inside Tuf unless he is carrying the dot */
     if (L && !E.CALM) L.rotation.y = Math.sin(t * .9) * .12;
     const g = want && enabled && help ? goodSpot(want) : null; if (g && g !== at) { helpGlow.position.copy(spotPos(g)).add(new THREE.Vector3(0, 0, -.1)); helpGlow.material.opacity = .6 + Math.sin(t * 5) * .3; } else helpGlow.material.opacity = 0;
@@ -80,7 +80,9 @@ export default function setup(E, { struggled, unit, game }) {
   const RULE = { shin: 'Shin’s dot goes on the right head.', sin: 'Sin’s dot goes on the left head.', tav: 'Tuf’s dot goes inside.', sav: 'Suf has no dot. Take the dot out!' };
   const SAYS = k => ['Yes! ' + NM(k) + '!', ...E.nameLine(k).slice(1)];
   async function dropAt(spot) {
-    if (!spot || spot === at) { busy = true; await moveDot(at, 300); busy = false; if (!spot && shape === 'ש') await E.say('Put the dot on top of a head!'); else if (shape === 'ת') await E.say(E.CALM ? 'Move the dot!' : 'Already right? Tap the green check!'); return; }
+    if (!spot || spot === at) { busy = true; await moveDot(at, 300);
+      if (E.CALM && shape === 'ת' && want && goodSpot(want) !== at) { enabled = false; await stuck(); return; }   /* calm: a Tuf/Suf task where the dot did not move gets help that shows how (K-CLARITY 16) */
+      busy = false; if (!spot && shape === 'ש') await E.say('Put the dot on top of a head!'); else if (shape === 'ת') await E.say(E.CALM ? 'Move the dot!' : 'Already right? Tap the green check!'); return; }
     busy = true; enabled = false; await moveDot(spot, 220);
     await judge();
   }
@@ -88,6 +90,15 @@ export default function setup(E, { struggled, unit, game }) {
   const okBtn = document.createElement('button'); okBtn.className = 'ui btn green'; okBtn.id = 'dotok'; okBtn.setAttribute('aria-label', 'It is ready');
   okBtn.style.cssText = 'left:50%;bottom:34px;transform:translateX(-50%);width:110px;height:110px;display:none'; okBtn.innerHTML = E.ICON.yes.replace('<svg', '<svg style="width:60px;height:60px"'); document.body.appendChild(okBtn);
   okBtn.onclick = async () => { if (!enabled || busy) return; E.sfx.pop && E.sfx.pop(); busy = true; enabled = false; await judge(); };
+  /* calm Tuf/Suf: he let go but the dot is still where it started. Count it as a miss once per task, say exactly what to do, the hand shows it, then he does it. */
+  async function stuck() {
+    E.sfx.boop(); if (!missed) mistakes++; missed = true; wrongInRow++; kid.mood('think');
+    await E.say(want === 'sav' ? 'Suf has no dot. Put the dot in the dish!' : 'Tuf’s dot goes inside the ring!');
+    if (wrongInRow >= 2 || mistakes >= 3) help = true;
+    const a = dot.position.clone(), b = spotPos(goodSpot(want));
+    await E.tween(700, q => { dot.position.lerpVectors(a, b, q); const [x, y] = E.toScreen(dot.position); E.hand.at(x, y); }); await E.wait(250); E.hand.hide(); await E.tween(350, q => dot.position.lerpVectors(b, a, q));
+    kid.mood('calm'); busy = false; enabled = true; await E.say('Now you! Make it ' + NM(want) + '.');
+  }
   async function judge() {
     const k = made();
     if (k === want) {
