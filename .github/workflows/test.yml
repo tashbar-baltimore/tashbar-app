@@ -2,6 +2,11 @@ name: test
 on:
   pull_request:
   workflow_dispatch:
+# A newer push to the same pull request cancels the older run (HoS 2026-11-29: "make this go very fast"): the old result
+# no longer matters, and its machines go to the next pull request in line. auto-publish acts only on a passing run.
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
   pull-requests: read

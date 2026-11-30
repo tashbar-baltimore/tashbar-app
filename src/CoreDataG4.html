@@ -33,38 +33,45 @@
   BITE['LANG.MECH.L09.02'] = {"band": "M68", "pic": "✂️", "today": "Use an ellipsis to shorten a quote fairly", "why": "Reporters shorten quotes every day. Doing it fairly keeps the reader's trust.", "ready": [{"q": "Which marks show a quote?", "o": ["quotation marks \" \"", "a dash —", "a colon :", "a comma ,"], "a": "quotation marks \" \""}], "bridge": "LANG.MECH.L09.01", "bridgeName": "Punctuation Pro", "watch": {"q": "\"The fire, which started in a bakery, spread fast.\"", "m": {"type": "tiles", "w": ["\"The fire,", "which started in a bakery,", "spread fast.\""], "hi": [1]}, "steps": [{"t": "The article needs only the main idea: the fire spread fast."}, {"t": "Leave out the extra part and put an ellipsis where it was.", "m": {"type": "tiles", "w": ["\"The fire", "...", "spread fast.\""], "hi": [1]}}, {"t": "Check: does the short quote still mean what the writer meant? Yes."}, {"t": "Never cut \"not\": \"not easy\" must never become \"easy\"."}, {"t": "Teach your chavrusa what the dots mean and the meaning rule."}], "a": "\"The fire ... spread fast.\""}, "oops": {"q": "Original: \"The test was not easy.\" Shortened: \"The test was ... easy.\"", "wrong": "Fine: it is shorter", "right": "\"The test was not easy.\"", "why": "Cutting \"not\" flips the meaning. An ellipsis never changes what the writer said."}, "ways": ["worked example", "sort", "match", "build with tiles", "teach it back", "Mistake Detective"], "done": "You can shorten a quote fairly with an ellipsis!", "board": {"one": "Ellipsis (...) = words left out of a quote. Never change the meaning.", "activity": "Pairs shorten three quotes from a Beacon interview, then swap and check that the meaning stayed true.", "mistakes": ["Cutting a word like \"not\"", "Dots in the middle of a name", "Using ... for a pause in a quote"]}, "do": [{"type": "match", "pairs": [["...", "words left out of a quote"], ["—", "a sharp break"], [":", "here comes a list"]], "say": "Match each mark to its job.", "how": "Which job does each mark do?"}, {"type": "sort", "mis": true, "bins": ["Fair", "Changes the meaning"], "cards": [["\"The new library ... is not small.\"", 0], ["\"The new library ... is ... small.\"", 1], ["\"The new library ... is never empty.\"", 0], ["\"The new library ... is ... empty.\"", 1]], "q": "Original: The new library, which opened in Elul, is not small, and it is never empty.", "say": "Mistake Detective! Fair, or does it change the meaning?", "how": "Do the dots keep what the writer meant?"}], "your": [{"type": "tiles", "w": ["\"The fundraiser", "...", "raised $500.\""], "extra": ["which"], "q": "Original: The fundraiser, which the Beacon ran, raised $500.", "say": "Build the short quote with an ellipsis.", "how": "Start, dots, end."}, {"type": "sort", "q": "Original: The archive, in the basement, held old letters. Rabbi Rosen, our menahel, read every issue.", "bins": ["Right place", "Wrong place"], "cards": [["\"The archive ... held old letters.\"", 0], ["\"The ... archive held old letters.\"", 1], ["\"Rabbi Rosen ... read every issue.\"", 0], ["\"Rabbi ... Rosen read every issue.\"", 1]], "say": "Are the dots in the right place?", "how": "Dots replace whole words."}, {"type": "tiles", "q": "Original: The menahel, who spoke for an hour, praised the team.", "w": ["\"The menahel", "...", "praised the team.\""], "extra": ["—", ":"], "say": "Build the short quote. Pick the mark for left-out words.", "how": "Words were left out of the quote."}, {"type": "match", "q": "Original: The game, which went late, was not boring.", "pairs": [["\"The game ... was not boring.\"", "fair"], ["\"The game ... was ... boring.\"", "unfair: changes the meaning"], ["\"The ... game was not boring.\"", "wrong place"]], "say": "Match each quote to its verdict.", "how": "Fair, unfair, or misplaced?"}, {"type": "tiles", "w": ["\"Our team", "...", "won the debate.\""], "extra": ["lost"], "q": "Original: Our team, after weeks of practice, won the debate.", "say": "Build the short quote.", "how": "Keep the main idea true."}]};
   /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words. */
   function NL(id, o) { var b = BITE[id]; if (!b) return; Object.keys(o).forEach(function (k) { b[k] = o[k]; }); delete b.do; delete b.your; delete b.ready; }
-  NL('LANG.GRAM.L03.05', {
-    hook: { kind: 'secret', pic: '🐢', t: 'Crack the code: make *quick* tell *how* he ran.', q: 'Which ending cracks it?', o: ['-ly', '-ness', '-ed'],
-      pay: '*-ly*! He ran *quickly*. Now the word tells *how*.' },
+  /* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-LANG.GRAM.md */
+  NL('LANG.GRAM.L03.05', { style: 'build', today: 'Tell what kind, or tell how',
+    hook: { kind: 'whatswrong', pic: '🏃', m: { type: 'tiles', w: ['Gavriel ran', 'careful.'], hi: [1] }, t: 'Lag BaOmer race! Look at Shimon\'s note.',
+      q: 'Something sounds wrong. Can you hear it?', pay: 'Gavriel ran *carefully*! A how word often ends in *-ly*.' },
     learn: [
-      { t: '*Quick* tells about a noun: an *adjective*.', act: { type: 'sort', bins: ['Tells about a thing', 'Tells how'], cards: [['a quick boy', 0], ['he ran quickly', 1], ['a slow turtle', 0], ['it walked slowly', 1]],
-          say: 'About a *thing*, or *how*?', how: 'Look at the word next to it. A *thing*, or an *action*?' } },
-      { t: '*Quickly* tells *how*: an *adverb*. Add *-ly*!', m: { type: 'chant', lines: ['Soft, softly,', 'slow, slowly,', 'add -ly to tell how!'] },
-        act: { type: 'parts', parts: ['soft', 'ly'], extra: ['er'], mean: 'in a soft way', roles: ['root', 'suffix'], say: 'Build the *adverb* that means in a soft way.', how: 'Adjective + *ly*.' } },
-      { who: { q: 'The baby slept ___.', o: [['Leibel', 'quiet'], ['Nosson', 'quietly']], a: 1, why: '*How* did he sleep? *How* needs an *adverb*.' } }],
+      { t: 'An *adjective* tells about a thing: a *quick* boy.', m: { type: 'organizer', shape: 'compare', cols: ['What kind (a thing)', 'How (a doing word)'], rows: ['quick', 'soft'], cards: ['🏃 a quick boy', 'he ran quickly', '🤫 a soft voice', 'he spoke softly'] } },
+      { t: 'An *adverb* tells *how* he did it.', act: { type: 'tiles', w: ['quick', 'ly'], extra: ['er'], say: 'Build the word that tells *how*.', how: 'Put the ending after quick. Now it tells how he ran.' } },
+      { t: 'A *how* word tells about a doing word.', act: { type: 'evidence', p: ['Gavriel has fast feet.', 'He ran quickly to the line.', 'Shimon has a loud voice.', 'He cheered loudly.'], a: [1, 3], q: 'Shimon\'s notes from the race', look: 'how',
+          say: 'Tap each sentence that tells *how*.', how: 'Ask: does a word tell how someone *did* something?' } },
+      { t: 'Feel *how* with your feet and hands.', m: { type: 'move', t: 'Walk in place slowly. Now quickly! Clap softly. Now loudly!' } } ],
     play: [
-      { type: 'sort', mis: true, bins: ['Right', 'Mistake'], cards: [['Chaim did it carefully.', 0], ['Chaim did it careful.', 1], ['Mendy hummed softly.', 0], ['Mendy hummed soft.', 1]],
-        say: 'Mistake Detective! Right, or a mistake?', how: '*How* something is done needs an *adverb*.' },
-      { type: 'cloze', t: 'Naftali carried the eggs ___.', o: ['carefully', 'careful', 'cares'], a: 'carefully', say: 'How did he carry them?', how: '*How* needs an *adverb*: the -ly word.' },
-      { type: 'parts', q: 'Eli stacked the chairs in a neat way.', parts: ['neat', 'ly'], extra: ['er', 'ness'], mean: 'in a neat way', roles: ['root', 'suffix'], say: 'Build one word for *in a neat way*.', how: 'Adjective + *ly* tells *how*.' },
-      { type: 'tiles', w: ['Zeidy', 'read', 'the letter', 'slowly.'], extra: ['slow.'], say: 'Build it with an *adverb*.', how: 'Who, the action, what, then *how*.' }],
-    done: 'The code was *-ly*! An *adjective* tells about a thing. An *adverb* tells *how*.' });
-  NL('LANG.GRAM.L03.06', {
-    hook: { kind: 'compare', pic: '🎨', t: 'A: “a nice tree.” B: “a towering tree.”', q: 'Which one can you see better?', o: ['A: a nice tree', 'B: a towering tree'],
-      pay: '*Towering*! A *strong* word paints a picture.' },
+      { type: 'write', q: 'How did Naftali throw the ball to Gavriel?', pic: '🏐', start: 'Naftali threw the ball',
+        keys: [{ w: ['quickly', 'strongly', 'carefully', 'gently', 'softly', 'slowly', 'proudly', 'happily', 'powerfully', 'perfectly', 'easily', 'nicely', 'wildly', 'neatly', 'calmly', 'quietly', 'loudly', 'safely', 'smoothly', 'swiftly', 'lightly', 'gracefully', 'sadly', 'bravely', 'firmly', 'gladly', 'kindly', 'rapidly', 'silently', 'excitedly', 'eagerly', 'badly', 'skillfully', 'angrily', 'politely', 'roughly', 'accurately', 'lovingly', 'nervously', 'forcefully', 'quietly', 'boldly', 'brightly', 'cleverly', 'evenly', 'fairly', 'freely', 'gracefully', 'honestly', 'joyfully', 'lazily', 'loosely', 'madly', 'nicely', 'playfully', 'proudly', 'quickly', 'rudely', 'shyly', 'sharply', 'sloppily', 'speedily', 'sweetly', 'tightly', 'warmly', 'weakly', 'wisely', 'zippily', 'cheerfully', 'easily', 'happily', 'perfectly', 'powerfully', 'carefully', 'hard', 'fast', 'high', 'well', 'far', 'low', 'straight', 'far away', 'with all his might'], tip: 'Add a *how* word. Many end in -ly.' }],
+        traps: [{ w: ['fastly'], tip: 'Fast already tells how. Say *fast*.' }, { w: ['careful', 'gentle', 'perfect', 'powerful', 'quick', 'slow', 'soft', 'loud', 'happy', 'proud', 'neat', 'calm', 'quiet', 'safe', 'smooth', 'easy', 'nice', 'wild', 'strong'], tip: 'That word tells what kind. Add *-ly* to tell how.' }, { w: ['good', 'goodly'], tip: 'For how, say *well*: he threw it well.' }],
+        min: 1, max: 6, model: 'Naftali threw the ball carefully.', say: 'Finish it with a *how* word.', how: 'Ask: *how* did he throw? Many how words end in *-ly*.' },
+      { type: 'dictation', hear: 'Shimon cheered loudly for his team.', w: ['Shimon', 'cheered', 'loudly', 'for', 'his', 'team.'], extra: ['loud'], say: 'Listen. Build the sentence you hear.', how: 'It tells *how* he cheered. Pick the word with *-ly*.' },
+      { type: 'storymap', q: 'A turtle 🐢 and a rabbit 🐇 race at the park. The turtle crawls. The rabbit zooms!', slots: ['a ___ turtle', 'the turtle walked ___', 'a ___ rabbit', 'the rabbit ran ___'], cards: ['slow', 'slowly', 'quick', 'quickly'],
+        say: 'Fill each gap with a what-kind word or a how word.', how: 'Before a thing: what kind. After a doing word: *how*. A turtle is slow!' } ],
+    done: 'Quick tells what kind. *Quickly* tells how: an *adverb*.',
+    one: 'Adjective = what kind (a quick boy). Adverb = how (he ran quickly); many add -ly.' });
+  NL('LANG.GRAM.L03.06', { style: 'workshop', today: 'Pick the strongest describing word that fits',
+    hook: { kind: 'wouldyou', pic: '🍲', m: { type: 'scene', e: '🍲  🍲', t: 'Soup 1: a good soup. Soup 2: a steaming soup.' }, t: 'Two soups. Which one can you almost taste?',
+      q: 'Which soup do you want?', o: ['Soup 1: a good soup', 'Soup 2: a steaming soup'], pay: 'Both are fine! But *steaming* lets you see it and taste it: a *strong word*.' },
     learn: [
-      { t: '*Nice* is a weak word. It paints no picture.', act: { type: 'sort', bins: ['Weak word', 'Strong word'], cards: [['nice', 0], ['towering', 1], ['good', 0], ['steaming', 1], ['okay', 0], ['cozy', 1]],
-          say: '*Weak* word, or *strong* word?', how: 'Does it *paint a picture* in your head?' } },
-      { t: 'Ask: what was it *really* like? Or *how* exactly?', m: { type: 'chant', lines: ['Not nice,', 'not good,', 'paint it strong,', 'like a picture should!'] },
-        act: { type: 'match', pairs: [['a big tree', 'towering'], ['a nice smell', 'fragrant'], ['a good story', 'exciting']], say: 'Match each weak phrase to a *stronger* one.', how: 'Which one lets you *see* it?' } },
-      { who: { q: 'Which fits “a ___ blanket”?', o: [['Zalmy', 'delicious'], ['Tuli', 'cozy']], a: 1, why: '*Delicious* is for food. It must *make sense*.' } }],
+      { t: '*Steaming* is a strong word. You can see the steam!', act: { type: 'label', photo: 'kettle-with-steam',
+          spots: [{ x: 20, y: 45, lx: 20, ly: 88, name: 'steaming', tell: 'Hot water makes *steam*. Steaming!' }, { x: 93, y: 30, lx: 75, ly: 8, name: 'shiny', tell: 'It shines like a new coin.' }], extra: ['crunchy'],
+          say: 'Label the kettle with strong words.', how: 'Look at the picture. Which word can you *see* there?' } },
+      { who: { q: 'Bubby\'s blanket is ___.', o: [['Mendy', 'cozy'], ['Yaakov', 'delicious']], a: 0, why: 'Delicious is strong, but a blanket is not food! It must *make sense*.' } },
+      { t: 'Act out each *strong* word.', m: { type: 'move', t: 'A towering tree: reach up high! Freezing: hug and shiver! Run in place swiftly!' } } ],
     play: [
-      { type: 'sort', mis: true, bins: ['Fits', 'Mistake'], cards: [['a delicious kugel', 0], ['a delicious chair', 1], ['a cozy blanket', 0], ['a cozy thunderstorm', 1]],
-        say: 'Mistake Detective! Does the strong word fit?', how: 'Strong is good, but it must still *make sense*.' },
-      { type: 'cloze', t: 'It was a ___ morning, so we wore coats.', o: ['freezing', 'nice', 'cozy'], a: 'freezing', say: 'Why did we wear coats? Pick the word.', how: 'Pick the word that fits *exactly*.' },
-      { type: 'match', pairs: [['freezing', 'very cold'], ['tiny', 'very small'], ['enormous', 'very big']], say: 'Match each *strong* word to its meaning.', how: 'One strong word, not two weak ones.' },
-      { type: 'tiles', w: ['Avi', 'ran', 'to the bus', 'swiftly.'], extra: ['okay.'], say: 'Build it with a *strong adverb* for how.', how: 'How did he run? Not okay: *swiftly*!' }],
-    done: '*Towering* painted the picture! Pick a *strong* word that still *makes sense*.' });
+      { type: 'sort', bins: ['Paints a clear picture', 'Tells very little'], cards: [['freezing', 0], ['nice', 1], ['sizzling', 0], ['okay', 1], ['crispy', 0], ['good', 1]],
+        say: 'Sort the words: a clear picture, or very little.', how: 'Can you see, feel or taste it? Then it paints a picture.' },
+      { type: 'write', q: 'How big is Bubby\'s tree?', pic: '🌲', p: ['Mendy\'s thank-you note to Bubby: The tree in your yard is big.'],
+        keys: [{ w: ['towering', 'enormous', 'huge', 'giant', 'gigantic', 'massive', 'mighty', 'humongous', 'tremendous', 'immense', 'colossal', 'reaches the sky', 'touches the sky', 'touches the clouds', 'reaches the clouds', 'ginormous', 'super tall', 'taller than', 'tall as', 'so tall'], tip: 'Swap *big* for a stronger word. How big is it?' }, { w: ['tree', 'oak'], tip: 'Keep the tree in your line.' }],
+        traps: [{ w: ['big'], tip: 'Big is weak. Show how big!', soft: true }], min: 4, max: 12, caps: true, model: 'The enormous tree in Bubby\'s yard sways.',
+        say: 'Write Mendy\'s line again with a *strong word*.', how: ['Swap *big* for a word that shows how big.', 'Keep the tree in your line.'] },
+      { type: 'dictation', hear: 'Bubby\'s cozy blanket kept us warm on a freezing night.', w: ['Bubby\'s', 'cozy', 'blanket', 'kept', 'us', 'warm', 'on', 'a', 'freezing', 'night.'], extra: ['good', 'nice'], say: 'Listen. Build Mendy\'s strong sentence.', how: 'Listen for the two *strong words*. Good and nice are weak.' } ],
+    done: 'Strong words paint a picture, like *steaming* soup. Make sure they *fit*!',
+    one: 'A strong describing word paints a clear picture, and it must make sense.' });
   NL('LANG.GRAM.L04.06', {
     hook: { kind: 'notice', pic: '🚶', t: '“Yesterday I walked.” “Every day I walk.” “Tomorrow I will walk.”', q: 'Look at the action words. What changes?', o: ['the verb', 'the punctuation', 'nothing'],
       pay: 'The *verb* changes! It shows *when*: past, present, future.' },
@@ -122,7 +129,7 @@
         why: { q: 'Why small before old?', o: ['Size comes before age', 'It is shorter', 'It is an opinion'], a: 'Size comes before age' } }],
     done: 'A big old red truck! Opinion, size, age, color, then *material* last.' });
   NL('LANG.USE.L05.02', {
-    hook: { kind: 'guess', pic: '🎯', t: 'The ice cream truck is leaving!', q: 'Which word shows how Chaim ran to it?', o: ['went', 'dashed', 'walked'],
+    hook: { kind: 'guess', pic: '🎯', t: 'The ice cream truck is leaving!', q: 'Which word shows how Chaim got to it?', o: ['went', 'dashed', 'walked'],
       pay: '*Dashed*! One *precise* word shows exactly *how*.' },
     learn: [
       { t: '*Said* is plain. *Whispered* shows *how*.', act: { type: 'match', pairs: [['said loudly', 'shouted'], ['said softly', 'whispered'], ['went quietly', 'tiptoed'], ['said as a question', 'asked']],
@@ -139,7 +146,12 @@
         why: { q: 'Why raced?', o: ['It shows he was in a hurry', 'It starts with r', 'It is longer than went'], a: 'It shows he was in a hurry' } },
       { type: 'cloze', t: 'The tired baby ___ and closed his eyes.', o: ['yawned', 'cheered', 'raced'], a: 'yawned', say: 'Pick the word that fits the *moment*.', how: 'He is *tired*. What do tired babies do?',
         why: { q: 'Why yawned?', o: ['Tired babies yawn', 'It is loud', 'It is the longest'], a: 'Tired babies yawn' } },
-      { type: 'match', pairs: [['ate fast', 'gobbled'], ['looked a long time', 'stared'], ['walked slowly', 'strolled']], say: 'Match each plain phrase to one *precise* verb.', how: 'One word that shows *exactly* how.' }],
+      { type: 'edit', mode: 'weak', t: 'Late for the bus, Chaim went down the block. Starving at lunch, he ate his sandwich. “Watch out!” he said to Yossi.',
+        hear: 'Late for the bus, Chaim went down the block. Starving at lunch, he ate his sandwich. Watch out! he said to Yossi.',
+        fix: [{ at: 'went', to: 'raced', ok: ['dashed', 'hurried'], o: ['strolled', 'moved'], why: 'Late? Now the verb shows his hurry.', hint: 'The bus will not wait. How does he move?' },
+          { at: 'ate', to: 'gobbled', ok: ['devoured'], o: ['nibbled', 'had'], why: 'Starving? Now the verb shows how he ate.', hint: 'He is starving. How does he eat?' },
+          { at: 'said', to: 'shouted', ok: ['yelled'], o: ['whispered', 'told'], why: 'A warning is loud. Now we hear it.', hint: 'A warning must be loud.' }],
+        say: 'Find three *plain* verbs. Swap in *precise* ones.', how: 'Find a verb that tells very little. Pick one that fits the moment.' }],
     done: 'Chaim *dashed*! Pick the *precise* word that is right for the moment.' });
   NL('LANG.USE.L05.03', {
     hook: { kind: 'predict', pic: '❗', t: 'Shimon opened the old box... and found...', q: 'What do the dots make you do?', o: ['wait for a surprise', 'stop reading', 'count the dots'],
