@@ -80,7 +80,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     4: 'Double N. Then double again.', 3: 'Double N. Then add one more N.', 5: 'Times 5 is half of times 10.\nFind N tens. Then take half.',
     10: 'Times 10: N tens.', 2: 'Times 2 is a double: N + N.', 1: 'Times 1: N stays the same.', 0: 'Times 0 is 0.' };
   /* each lesson's own order: the methods it teaches first, never a later lesson's method; 0 and 1 before 10 */
-  var ORDERS = { 'MATH.OPS.L04.04': [0, 1, 10, 2, 5], 'MATH.OPS.L04.05': [0, 1, 3, 4, 6, 10, 2, 5], 'MATH.OPS.L04.06': [0, 1, 9, 8, 7, 6, 4, 3, 10, 2, 5] };
+  var ORDERS = { 'MATH.OPS.L04.04': [0, 1, 10, 2, 5], 'MATH.OPS.L04.05': [0, 1, 10, 2, 3, 4, 6, 5], 'MATH.OPS.L04.06': [0, 1, 10, 2, 9, 8, 7, 6, 4, 3, 5] };
   function way(a, b, order) { for (var i = 0; i < order.length; i++) { var k = order[i]; if (a === k || b === k) { var n = a === k ? b : a; return WAY[k].replace(/N/g, n); } } return 'Break it into facts you know.\nAdd the parts.'; }
   function opsStepsFor(order) { return function (it) { var q = String((it && it.q) || ''), m;
     if ((m = q.match(/(\d+)\s*×\s*\?\s*=\s*(\d+)/))) return 'Count by ' + m[1] + 's until you reach ' + m[2] + '.\nCount your counts.\nType it.';
