@@ -64,11 +64,13 @@
   /* the ladder (PART 2.3): 1 the right one glows, 2 clearly different, 3 close (never twins), 4 the other direction, 5 builder, 6 at speed */
   function ladder(s) { return Math.min(6, s + 1); }
   function kindsFor(item, step, wid) { var w = world(wid) || D.worlds[0], it = D.items[item], k = w.kinds;
-    if (step <= 2) return ['hear', 'look'];
-    if (step === 3) return hasLooks(item) ? ['look', 'hear'] : ['hear', 'look'];
+    /* every gate is real reading (HoS 2026-11-30: "not match the aleph to the aleph"): he hears it and finds it, or sees it and says
+       what it is, or builds it. "look" is never a shape-to-same-shape match: he HEARS it and must find it among its look-alikes. */
+    if (step <= 2) return ['hear', 'name'];
+    if (step === 3) return hasLooks(item) ? ['look', 'hear'] : ['hear', 'name'];
     if (step === 4) return ['name', 'hear'];
-    if (step === 5) return it.kind === 'syl' && k.indexOf('build') >= 0 ? ['build', 'name'] : (hasLooks(item) ? ['look', 'name'] : ['name', 'hear']);
-    return ['hear', 'look']; }
+    if (step === 5) return (it.kind === 'syl' || (it.kind === 'word' && it.tiles)) && k.indexOf('build') >= 0 ? ['build', 'name'] : (hasLooks(item) ? ['look', 'name'] : ['name', 'hear']);
+    return hasLooks(item) ? ['hear', 'look'] : ['hear', 'name']; }
   function hasLooks(id) { return D.looks.some(function (g) { return g.ids.indexOf(id) >= 0; }); }
   function looksOf(id) { var out = []; D.looks.forEach(function (g) { if (g.ids.indexOf(id) >= 0) g.ids.forEach(function (x) { if (x !== id && out.indexOf(x) < 0) out.push(x); }); }); return out; }
   function tellOf(a, b) { var g = D.looks.filter(function (g) { return g.ids.indexOf(a) >= 0 && g.ids.indexOf(b) >= 0; })[0]; return g ? g.tell : ''; }
@@ -97,10 +99,14 @@
   function gate(P, lid, id, step, o) { o = o || {}; var R = o.R || Math.random, it = D.items[id], wid = D.level(lid).world, n = o.focus ? 2 : 3;
     var ks = o.kind ? [o.kind] : kindsFor(id, step, wid), kind = ks[0];
     if (o.avoid && ks.length > 1 && ks[0] === o.avoid) kind = ks[1];
-    if (kind === 'build' && it.kind !== 'syl') kind = 'name';
+    if (kind === 'build' && it.kind !== 'syl' && !(it.kind === 'word' && it.tiles)) kind = 'name';
     var g = { item: id, kind: kind, step: step, glow: step <= 1 || !!o.hint, magnet: step <= 1 || !!o.hint, phase: o.phase || 'run', world: wid };
-    if (kind === 'build' && pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).length < 2) kind = 'name';   /* too few nekudos taught yet to build with */
+    if (kind === 'build' && it.kind === 'syl' && pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).length < 2) kind = 'name';
+    if (kind === 'build' && it.kind === 'word' && wordParts(lid, it, n, R).some(function (r) { return r.length < 2; })) kind = 'name';   /* too few nekudos taught yet to build with */
     g.kind = kind;
+    if (kind === 'build' && it.kind === 'word') {   /* World 3: build the word beat by beat, from the pieces its lesson gives (never split by a rule) */
+      g.parts = wordParts(lid, it, n, R).map(function (row, k) { return { choices: shuffle(row, R).map(function (pc) { return { id: 'p:' + pc, he: pc, right: pc === it.tiles[k] }; }) }; });
+      g.prompt = { he: '', clip: it.clip, text: it.sound }; g.choices = g.parts[0].choices; return g; }
     if (kind === 'build') {
       var lp = pickChoices(P, lid, it.letter, 2, n, 'hear', R), np = pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).filter(function (x) { return x !== 'n.shuruk' || it.nek === 'shuruk'; });
       g.parts = [{ choices: shuffle(lp, R).map(function (x) { return { id: x, he: D.items[x].he, right: x === it.letter }; }) },
@@ -111,9 +117,13 @@
       g.prompt = { he: '', clip: it.clip, text: it.sound }; g.choices = g.parts[0].choices; return g; }
     var ch = pickChoices(P, lid, id, step, n, kind, R);
     g.choices = shuffle(ch, R).map(function (x) { var X = D.items[x];
-      var label = kind === 'name' ? (X.kind === 'syl' ? X.sound : X.name) : ''; return { id: x, he: kind === 'name' ? '' : X.he, label: label, right: x === id }; });
-    g.prompt = kind === 'hear' ? { he: '', clip: it.clip, text: it.kind === 'syl' ? it.sound : it.name } : { he: it.he, clip: '', text: '' };
+      var label = kind === 'name' ? (X.kind === 'syl' || X.kind === 'word' ? X.sound : X.name) : ''; return { id: x, he: kind === 'name' ? '' : X.he, label: label, right: x === id }; });
+    g.prompt = kind === 'hear' || kind === 'look' ? { he: '', clip: it.clip, text: it.kind === 'syl' || it.kind === 'word' ? it.sound : it.name } : { he: it.he, clip: '', text: '' };
     return g; }
+  /* for a word's Builder gate: each beat's row is the right piece and other pieces from words he may meet at this level (different pieces,
+     never one that sounds the same: pieces only from the lessons' own tiles) */
+  function wordParts(lid, it, n, R) { var other = []; D.order.forEach(function (x) { var X = D.items[x]; if (x !== it.id && X.kind === 'word' && X.tiles && reachable(lid, x)) X.tiles.forEach(function (pc) { if (other.indexOf(pc) < 0) other.push(pc); }); });
+    return it.tiles.map(function (pc) { var row = [pc]; shuffle(other, R).forEach(function (o) { if (row.length < n && row.indexOf(o) < 0 && it.tiles.indexOf(o) < 0 && o.replace(/[\u0591-\u05C7]/g, '') !== pc.replace(/[\u0591-\u05C7]/g, '')) row.push(o); }); return row; }); }
   /* is this gate fair? (one right answer, no sound-twins among choices of a listening gate, no repeats) */
   function fair(g) { var ids = g.parts ? g.parts.reduce(function (a, p) { return a.concat([p.choices.map(function (c) { return c.id; })]); }, []) : [g.choices.map(function (c) { return c.id; })];
     return ids.every(function (l) { if (new Set(l).size !== l.length || l.length < 2) return false;
@@ -152,8 +162,10 @@
   function Run(P, lid, now, o) { o = o || {}; this.P = P; this.lid = lid; this.o = o; this.R = o.R || Math.random; this.plan = plan(P, lid, now, o);
     this.q = this.plan.queue.slice(); this.miss = {}; this.missed = {}; this.helped = {}; this.lastKinds = []; this.log = []; this.done = 0; this.clean = true; this.reteach = []; }
   Run.prototype.next = function (now) { if (this.reteach.length) return { reteach: this.reteach.shift() };
-    var g = this.q.shift(); if (!g) return null; var avoid = this.lastKinds.length >= 2 && this.lastKinds[0] === this.lastKinds[1] ? this.lastKinds[0] : '';
-    var G = gate(this.P, this.lid, g.item, g.step, { R: this.R, focus: this.plan.focus, phase: g.phase, hint: g.hint, avoid: avoid, kind: g.kind });
+    var g, G, avoid = this.lastKinds.length >= 2 && this.lastKinds[0] === this.lastKinds[1] ? this.lastKinds[0] : '';
+    /* a gate needs at least 2 choices: an item with nothing yet to stand beside (Kometz, the very first nekuda) is practiced inside its syllables */
+    do { g = this.q.shift(); if (!g) return null; G = gate(this.P, this.lid, g.item, g.step, { R: this.R, focus: this.plan.focus, phase: g.phase, hint: g.hint, avoid: avoid, kind: g.kind }); }
+    while ((G.parts ? G.parts : [G]).some(function (p) { return p.choices.length < 2; }));
     G.isNew = !!g.isNew; G.easy = !!g.easy; G.hint = !!g.hint; this.lastKinds.unshift(G.kind); this.lastKinds.length = 2; this.cur = G; return { gate: G }; };
   /* answer: ok true/false; helped: the glowing lane pulled him in (not right, not a miss). Returns what to show. */
   Run.prototype.answer = function (G, ok, now, helped) { var id = G.item, P = this.P, out = { ok: ok, item: id, card: null, ev: null };
@@ -183,7 +195,9 @@
     this.i = Math.max(0, this.levels.map(function (l) { return l.id; }).indexOf(startLevel(mastered))); this.lo = 0; this.hi = this.levels.length; this.jump = 1; this.k = 0; this.asked = 0; this.stop = false; }
   Place.prototype.next = function () { if (this.stop || this.asked >= 14 || this.i >= this.hi || this.i < this.lo) return null; var lv = this.levels[this.i];
     if (this.k === 0) this.pair = shuffle(lv.items, this.R).slice(0, 2); var id = this.pair[this.k % this.pair.length]; this.lv = lv;
-    var G = gate(this.P, lv.id, id, 2, { R: this.R, phase: 'place', kind: 'hear' }); this.cur = G; return { gate: G }; };
+    var G = gate(this.P, lv.id, id, 2, { R: this.R, phase: 'place', kind: 'hear' });
+    if (G.choices.length < 2) { var self = this, alt = shuffle(lv.items, this.R).filter(function (x) { return gate(self.P, lv.id, x, 2, { R: self.R, kind: 'hear' }).choices.length >= 2; })[0]; if (alt) G = gate(this.P, lv.id, alt, 2, { R: this.R, phase: 'place', kind: 'hear' }); }   /* never a one-choice gate */
+    this.cur = G; return { gate: G }; };
   Place.prototype.answer = function (G, ok) { this.asked++;
     if (ok) { this.k++; if (this.k >= 2) { this.lo = this.i + 1; this.jump *= 2; this.i = Math.min(this.hi - 1, this.lo + this.jump - 1); this.k = 0; if (this.lo >= this.hi) this.stop = true; } }
     else { this.hi = this.i; this.k = 0; this.jump = 1; if (this.i <= this.lo) this.stop = true; else this.i = Math.floor((this.lo + this.hi - 1) / 2); }

@@ -25,8 +25,8 @@
     trace: 'Trace it with your finger.',
     traced: 'Beautiful! Press Next.',
     hear: 'Listen. Run through the one you hear.',
-    look: 'Run through the one that matches.',
-    name: 'Run to its name.',
+    look: 'Listen. Find it. Watch out for its look-alikes!',
+    name: 'Read it. Run to its name or sound.',
     build: 'Build what you hear, piece by piece.',
     warm: 'Warm-up!',
     run: 'Here we go!',
@@ -584,12 +584,12 @@
     else { var pl = new PX.Sprite(G.tx.pillar), pr = new PX.Sprite(G.tx.pillar), li = new PX.Sprite(gold ? G.tx.lintelGold : G.tx.lintel); g.pl = pl; g.pr = pr; g.li = li; g.frame.addChild(pl, pr, li); }
     /* the panel on the beam glows while its sound plays */
     g.pg = new PX.Sprite(TX.glow); g.pg.anchor.set(0.5); g.pg.blendMode = PX.BLEND_MODES.ADD; g.frame.addChild(g.pg);
-    var P = G1.prompt || {}; g.pt = P.he ? txt(P.he, true, 96, null, 1) : txt(G1.kind === 'hear' ? (needClipText(G1) || '🔊') : '', false, 70, null, 1); g.frame.addChild(g.pt);
+    var P = G1.prompt || {}; g.pt = P.he ? txt(P.he, true, 96, null, 1) : txt(G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look' ? (needClipText(G1) || '🔊') : '', false, 70, null, 1); g.frame.addChild(g.pt);
     /* it rises out of the sand: everything below the ground line is hidden while it comes up */
     g.mask = new PX.Graphics(); G.gates.addChild(g.mask); g.frame.mask = g.mask;
     G.gates.addChildAt(g.frame, 0);
     var rows = G1.parts || [{ choices: G1.choices }];
-    rows.forEach(function (r, k) { var row = { z: 30 + k * 7, tabs: [] }, n = r.choices.length, lanes = n === 2 ? [-1, 1] : [-1, 0, 1];
+    rows.forEach(function (r, k) { var row = { z: 30 + k * 11, tabs: [] },   /* each beat's pieces come into view after the last beat is built: room to read them */ n = r.choices.length, lanes = n === 2 ? [-1, 1] : [-1, 0, 1];
       r.choices.forEach(function (c, i) { var t = new PX.Container(), pk = gold ? 'gold' : g.glow && c.right ? 'glow' : 'stone', bg, gl = new PX.Sprite(G.tx.glow);
         if (G.PLQ) { var pt = G.PLQ[pk]; bg = new PX.NineSlicePlane(pt, 120, 110, 120, 110); bg.scale.set(0.42); bg.width = 268 / 0.42; bg.height = 212 / 0.42; bg.position.set(-134, -106); } else { bg = new PX.Sprite(TX[pk === 'stone' ? 'plaque' : pk === 'gold' ? 'plaqueGold' : 'plaqueGlow']); bg.anchor.set(0.5); bg.scale.set(0.8); } gl.anchor.set(0.5); gl.blendMode = PX.BLEND_MODES.ADD; gl.visible = false;
         var label = c.he ? txt(c.he, true, 110, gold ? '#5B2C00' : '#45220A', 1) : txt(c.label || '', false, c.label && c.label.length > 7 ? 44 : 56, gold ? '#5B2C00' : '#45220A', 1); label.y = c.he ? 6 : 0; t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
@@ -599,13 +599,13 @@
   function gateSpeak(G1, g) { var stale = function () { return !RUN || g.crossed; }, it = D.items[G1.item];
     var first = !RUN.seenKind[G1.kind]; RUN.seenKind[G1.kind] = 1; var line = T[G1.kind];
     if (first || RUN.focus) { tip(line); say(line, { stale: stale, drop: 1 }); } else tip(line);
-    if (G1.kind === 'hear' || G1.kind === 'build') hear(G1.prompt.clip, { stale: stale }); }
+    if (G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look') hear(G1.prompt.clip, { stale: stale }); }
 
   /* ---- the frame loop ---- */
   var SPEED = 1;
   function tick() { if (!RUN || !ticking) return; var dt = Math.min(0.05, app.ticker.deltaMS / 1000) * SPEED; if (RUN && RUN.slowmo > 0) { RUN.slowmo -= dt; dt *= 0.32; } RUN.t += dt; var R = RUN, reduce = S.reduce;
     /* speed: run, walk in Focus Mode, a little faster in the Gold Rush, slower for 2 s after a miss, stopped while waiting */
-    var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold ? 8.2 : 6; if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
+    var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold ? 8.2 : 6 * (1 + 0.03 * Math.min(8, R.combo || 0));   /* fluency: the more he reads right in a row, the faster the gates come (up to a quarter faster); a miss resets it */ if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
     var g0 = R.gates[0]; if (R.focus && g0 && !g0.crossed && g0.rows[g0.row].z <= 8.5 && !R.go) { vT = 0; if (!R.waiting) { R.waiting = true; waitUi(true); } }
     R.v += (vT - R.v) * Math.min(1, dt * 4); var dz = R.v * dt; R.z += dz; R.dz = dz;
     /* lane changes: about 120 ms with easing; buffered input */
@@ -687,9 +687,9 @@
   function placeGate(g, dt) { var minW = Math.max(84, Math.min(170, V.w * (g.rows[0].tabs.length === 2 ? 0.26 : 0.2))), w = V.w;
     var zF = g.rows[0].z, s = V.f / Math.max(0.6, zF), alpha = Math.max(0, Math.min(1, (30 - zF) / 5));
     g.rows.forEach(function (row, k) { var z = Math.max(0.6, row.z), sc = V.f / z, tw = Math.max(0.95 * sc, k === g.row || z < 18 ? minW : minW * 0.6), sp = Math.max(V.lane * sc, tw * 1.08), cx = sx(0, z), y = sy(z) - Math.max(0.95 * sc, tw * 0.62);
-      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done ? Math.min(t.alpha, 0.0) : a; t.visible = t.alpha > 0.01; var pop = S.reduce ? 1 : easeBack((Math.min(1, Math.max(0, (33 - row.z) / 3.2)) - 0.45) / 0.55); t.position.set(cx + t.lane * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); t.scale.set(tw / 256 * (0.25 + 0.75 * pop));
+      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done || k > g.row ? 0 : a; t.visible = t.alpha > 0.01; var pop = S.reduce ? 1 : easeBack((Math.min(1, Math.max(0, (33 - row.z) / 3.2)) - 0.45) / 0.55); t.position.set(cx + t.lane * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); t.scale.set(tw / 256 * (0.25 + 0.75 * pop));
         t.gl.visible = g.glow && t.c.right && !row.done; if (t.gl.visible) { t.gl.scale.set(1.25 + 0.08 * Math.sin(RUN.t * 6)); } }); });
-    var zg = Math.max(0.6, g.rows[g.rows.length - 1].z), sg = V.f / zg, tw0 = Math.max(0.95 * sg, minW), spg = Math.max(V.lane * sg, tw0 * 1.08), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
+    var zg = Math.max(0.6, g.rows[Math.min(g.row, g.rows.length - 1)].z),   /* the gate stands over the beat he is building now */ sg = V.f / zg, tw0 = Math.max(0.95 * sg, minW), spg = Math.max(V.lane * sg, tw0 * 1.08), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
     var tabTop = gb - Math.max(0.95 * sg, tw0 * 0.62) - tw0 * 0.39, lh = Math.max(0.5 * sg, Math.min(70, tw0 * 0.42)), gh = Math.max(2.2 * sg, gb - tabTop + lh * 0.25), pw = Math.max(0.3 * sg, Math.min(26, tw0 * 0.14));
     if (g.ns) { /* the painted gate: sized so the panel on its beam holds a big symbol; the beam sits just above the choices, the pillars outside them */
       var s = Math.max(0.08, Math.min(tw0 * 0.6, Math.max(60, tw0 * 0.42)) / 140), top = tabTop - 335 * s, GH = gb - top, GW = 2 * spg + tw0 * 1.1 + 2 * 250 * s;
@@ -733,7 +733,7 @@
     setTimeout(function () { var b = document.getElementById('built'); if (b) b.remove(); }, 1500); }
   function ev(G1, e) { var it = D.items[e.id]; post({ t: 'ev', skill: 'KRI.DASH.' + G1.world + '.' + e.id, item: G1.kind + ':' + (it.he || it.name), ok: !!e.ok, first: !!e.first }); }
   function builtShow(t) { var b = document.getElementById('built'); if (!b) { b = document.createElement('div'); b.id = 'built'; b.className = 'he'; b.dir = 'rtl'; UI.appendChild(b); } b.textContent = t; }
-  function waitUi(on) { var g = document.getElementById('go'); if (on && !g) { var d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-md="go"'); UI.appendChild(d); tip(T.focusGo); if (RUN && RUN.gates[0]) { var G1 = RUN.gates[0].G; if (G1.kind === 'hear') hear(G1.prompt.clip); } }
+  function waitUi(on) { var g = document.getElementById('go'); if (on && !g) { var d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-md="go"'); UI.appendChild(d); tip(T.focusGo); if (RUN && RUN.gates[0]) { var G1 = RUN.gates[0].G; if (G1.prompt && G1.prompt.clip) hear(G1.prompt.clip); } }
     if (!on && g) g.remove(); }
   function goNow() { if (!RUN || !RUN.waiting) return; RUN.go = true; RUN.waiting = false; waitUi(false); }
   function brk() { var d = document.createElement('div'); d.id = 'brk'; d.className = 'md-scr'; d.style.background = 'rgba(40,20,0,.3)'; d.innerHTML = '<div class="md-card"><p class="md-line">' + E(T.focusBreak) + '</p><div class="md-row">' + K.main('Keep going', 'data-md="keep"') + '</div></div>'; UI.appendChild(d); say(T.focusBreak, { drop: 1 }); }

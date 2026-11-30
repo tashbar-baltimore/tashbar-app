@@ -41,7 +41,10 @@ function recordings() { const { D } = load(), out = [], VS = { aw: 'aw (as in "s
   const part = (title, VV) => { out.push('', '## ' + title + ' (' + CS.length * VV.length + ')', '', '| # | File | Say this | How it should sound | Used in |', '|---|---|---|---|---|');
     VV.forEach(v => CS.forEach(c => { const h = c[1].replace(/(ׁ)?$/, m => v[1] + m).replace(/(ש)(ׁ)/, '$1$2'); row('md-syl-' + c[0] + '-' + v[0] + '.mp3', c[1] + v[1], v[0] === 'uh' ? c[0] + ' with a quick sound (Sheva at the start)' + (c[0] === 'h' || c[0] === 'ch' ? '; a Hei or Ches never starts a word this way: say it the same, for later worlds' : '') : c[0] + v[0] + ' (' + v[2] + ')'); })); };
   part('Part 3 · every sound with Kometz, Patach, Tzeirei, Segol', V8); part('Part 4 · every sound with Chirik, Cholam, Kubutz, Sheva', V9);
-  out.push('', 'Total: ' + n + ' clips.', '', '## Later parts (sent the same way when their world is built)', '', '- Part 5: the Builder and Slide words (World 3)', '- Part 6: the tefillah phrases (World 5)', '- Part 7: the Chumash words (World 6)', '');
+  const WDS = D.order.map(i => D.items[i]).filter(i => i.kind === 'word');
+  if (WDS.length) { out.push('', '## Part 5 · World 3 (Blending Bridge): the words (' + WDS.length + ')', '', 'Say each whole word clearly, the way the Blending lessons say it.', '', '| # | File | Say this word | How it should sound | Used in |', '|---|---|---|---|---|');
+    WDS.forEach(it => { n++; out.push('| ' + n + ' | `' + it.clip + '.mp3` | ' + he(it.he) + ' | ' + it.sound + ' | World 3 |'); }); }
+  out.push('', 'Total: ' + n + ' clips.', '', '## Later parts (sent the same way when their world is built)', '', '- Part 6: the tefillah phrases (World 5)', '- Part 7: the Chumash words (World 6)', '');
   return out.join('\n'); }
 function write() { const a = path.join(ROOT, 'docs', 'games', 'midbar-dash-proof.md'), b = path.join(ROOT, 'docs', 'games', 'midbar-dash-recordings.md'); fs.writeFileSync(a, proof()); fs.writeFileSync(b, recordings()); return [a, b]; }
 module.exports = { proof, recordings, write };

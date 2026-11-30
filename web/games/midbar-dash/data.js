@@ -98,6 +98,33 @@
   var SYL = {};
   Object.keys(SY).forEach(function (k) { SYL[k] = SY[k].map(function (s) { return syl(s[0], s[2] || k, s[1]).id; }); });
 
+  /* ---- WORLD 3, Blending Bridge (part 2, HoS 2026-11-30): WHOLE WORDS, exactly as the app's live Blending lessons have them
+     (src/KriyahMore.html K2, LK.KRI.L02.02.a-L02.06.a, lines 256-404; their sounds are the lessons' own). A word is split into beats ONLY where
+     a lesson gives its pieces (OneBiteDataKodesh.html 792-797 tiles, KriyahMore.html 296/304/395): those are the Builder gates; every other word
+     is read whole. Nothing is split by a rule. Left out on purpose: מִי and בֵּית from "Quiet Letters" (the lesson does not say which letter is quiet). */
+  var WD = [
+    /* step, hook kind, [he, sound, tiles?] */
+    ['LK.KRI.L02.02.a', 'closed', [['בַּת', 'bas'], ['דָּג', 'dawg', ['דָּ', 'ג']], ['יָד', 'yawd'], ['שֵׁם', 'shaym', ['שֵׁ', 'ם']], ['גַּן', 'gan'], ['גַּם', 'gam'], ['גַּל', 'gal'], ['לֵב', 'layv'], ['נֵר', 'nayr'], ['עֵץ', 'aytz'], ['סַל', 'sal', ['סַ', 'ל']], ['מִן', 'min']]],
+    ['LK.KRI.L02.02.b', 'two', [['זָהָב', 'zaw-hawv', ['זָ', 'הָ', 'ב']], ['יֶלֶד', 'yeh-led', ['יֶ', 'לֶ', 'ד']], ['סֵפֶר', 'say-fer'], ['לֶחֶם', 'leh-chem'], ['גָּמָל', 'gaw-mawl'], ['חָלָב', 'chaw-lawv'], ['כֶּלֶב', 'keh-lev', ['כֶּ', 'לֶ', 'ב']], ['שֶׁמֶשׁ', 'sheh-mesh'], ['דָּבָר', 'daw-vawr']]],
+    ['LK.KRI.L02.03.a', 'vav', [['יוֹם', 'yohm', ['י', 'וֹ', 'ם']], ['סוּס', 'soos', ['ס', 'וּ', 'ס']], ['טוֹב', 'tohv'], ['הוּא', 'hoo'], ['אוֹר', 'ohr'], ['קוֹל', 'kohl'], ['שׁוּק', 'shook'], ['דּוֹד', 'dohd'], ['שׁוֹפָר', 'sho-fawr']]],
+    ['LK.KRI.L02.03.b', 'quiet', [['מָה', 'maw', ['מָ', 'ה']], ['לֹא', 'loh', ['לֹ', 'א']], ['תּוֹרָה', 'toh-raw'], ['זֶה', 'zeh'], ['יָפֶה', 'yaw-feh'], ['בָּא', 'baw'], ['מֹשֶׁה', 'moh-sheh', ['מֹ', 'שֶׁ', 'ה']], ['שָׂדֶה', 'saw-deh', ['שָׂ', 'דֶ', 'ה']], ['קָרָא', 'kaw-raw']]],
+    ['LK.KRI.L02.05.a', 'dagesh', [['שַׁבָּת', 'shab-bos'], ['אִמָּא', 'im-maw', ['אִ', 'מָּ', 'א']], ['סֻכָּה', 'sook-kaw', ['סֻ', 'כָּ', 'ה']], ['חַלָּה', 'chal-law'], ['מִטָּה', 'mit-taw'], ['אַבָּא', 'ab-baw'], ['כִּסֵּא', 'kis-say'], ['סֻכָה', 'soo-chaw', null, 'soo-chaw: no dot in the Kaf, so it says ch.'], ['חָלָה', 'chaw-law', null, 'chaw-law: no dot in the Lamed. Two open beats.']]],
+    ['LK.KRI.L02.06.a', 'real', [['שָׁלוֹם', 'shaw-lohm'], ['אָמֵן', 'aw-mayn'], ['מִצְוָה', 'mitz-vaw'], ['אַבְרָהָם', 'av-raw-hawm', ['אַבְ', 'רָ', 'הָם']], ['אֱמֶת', 'eh-mes'], ['חֶסֶד', 'cheh-sed'], ['בָּרוּךְ', 'baw-rooch'], ['חֲנֻכָּה', 'cha-noo-kaw']]]
+  ];
+  /* the hook for each word (12 words or fewer), in the words of its lesson */
+  function wordHook(kind, he, sound) {
+    if (kind === 'closed') return sound + ': no nekudah on the last letter. It closes the beat.';
+    if (kind === 'two') return sound + ': two beats. Read each beat, then slide them together.';
+    if (kind === 'vav') return sound + (he.indexOf('וּ') >= 0 ? ': a Vav with a dot in its middle says oo.' : ': a Vav with a dot on top says oh.');
+    if (kind === 'quiet') return sound + ': the last letter has no nekudah. It is quiet.';
+    if (kind === 'dagesh') return sound + ': the dot in the middle closes one beat, opens the next.';
+    return sound + ': read it beat by beat, then say the whole word.'; }
+  var WORDS = {};
+  WD.forEach(function (g) { var key = { 'LK.KRI.L02.02.a': 'closed', 'LK.KRI.L02.02.b': 'two', 'LK.KRI.L02.03.a': 'vav', 'LK.KRI.L02.03.b': 'quiet', 'LK.KRI.L02.05.a': 'dagesh', 'LK.KRI.L02.06.a': 'real' }[g[0]];
+    WORDS[key] = g[2].map(function (w) { var id = 'w.' + w[1].replace(/[^a-z]/g, '');
+      return add({ id: id, kind: 'word', he: w[0], name: w[1], sound: w[1], snd: 'W:' + w[1], step: g[0], hook: w[3] || wordHook(g[1], w[0], w[1]), tiles: w[2] || null,
+        clip: 'md-word-' + id.slice(2), say: w[1], checked: 'src/KriyahMore.html K2 ' + g[0] + (w[2] ? '; pieces: src/OneBiteDataKodesh.html / KriyahMore.html tiles' : '') }).id; }); });
+
   /* ---- SOUND-TWINS (critical, PART 1.4 A): pairs that sound the same in Litvish havara. Two items with the same sound key are
      twins automatically; these lists are the HoS's named pairs (checked by the test to really be twins) plus pairs the rebbe marks. */
   var TWINS_NAMED = [['veis', 'vav'], ['ches', 'chaf'], ['tes', 'tav'], ['kaf', 'kuf'], ['samech', 'sin'], ['samech', 'sav'], ['sin', 'sav'], ['alef', 'ayin'],
@@ -127,7 +154,9 @@
     { ids: ['n.tzeirei', 'n.segol'], tell: 'Count the dots: two is Tzeirei, three is Segol.' },
     { ids: ['n.tzeirei', 'n.sheva'], tell: 'Side by side: Tzeirei. One on top of the other: Sheva.' },
     { ids: ['n.segol', 'n.kubutz'], tell: 'Segol is a triangle. Kubutz is three slanted dots.' },
-    { ids: ['n.chirik', 'n.cholam'], tell: 'Chirik’s dot is under. Cholam’s dot is on top.' }
+    { ids: ['n.chirik', 'n.cholam'], tell: 'Chirik’s dot is under. Cholam’s dot is on top.' },
+    { ids: ['w.sookkaw', 'w.soochaw'], tell: 'A dot in the Kaf: sook-kaw. No dot: soo-chaw.' },
+    { ids: ['w.challaw', 'w.chawlaw'], tell: 'A dot in the Lamed: chal-law. No dot: chaw-law.' }
   ];
   /* where the difference is on each look-alike letter (0..1 of the letter's box, from the top right): the part that glows */
   var SPOT = { beis: [0.12, 0.86], kaf: [0.12, 0.8], veis: [0.12, 0.86], chaf: [0.12, 0.8], daled: [0.1, 0.18], reish: [0.12, 0.2], fchaf: [0.14, 0.92],
@@ -169,17 +198,30 @@
         { id: 'W2.9', step: 'LK.KRI.L02.04.a', title: 'The Chatafim', items: ['n.chpatach', 'n.chsegol', 'n.chkometz'].concat(SYL.chataf) },
         { id: 'W2.R3', review: true, title: 'Review: Nekudos Canyon', from: ['W2.7', 'W2.8', 'W2.9'] }
       ] }
+    ,
+    { id: 'W3', name: 'Blending Bridge', look: 'oasis', art: 'bridge', goal: 'Blend the beats into real words.', kinds: ['hear', 'look', 'name', 'build'],
+      levels: [
+        { id: 'W3.1', step: 'LK.KRI.L02.02.a', title: 'Closed beats', items: WORDS.closed },
+        { id: 'W3.2', step: 'LK.KRI.L02.02.b', title: 'Two-beat words', items: WORDS.two },
+        { id: 'W3.3', step: 'LK.KRI.L02.03.a', title: 'The Vav has three jobs', items: WORDS.vav },
+        { id: 'W3.R1', review: true, title: 'Review: beats and the Vav', from: ['W3.1', 'W3.2', 'W3.3'] },
+        { id: 'W3.4', step: 'LK.KRI.L02.03.b', title: 'Quiet letters', items: WORDS.quiet },
+        { id: 'W3.5', step: 'LK.KRI.L02.05.a', title: 'The dot in the middle', items: WORDS.dagesh },
+        { id: 'W3.6', step: 'LK.KRI.L02.06.a', title: 'First real words', items: WORDS.real },
+        { id: 'W3.R2', review: true, title: 'Review: Blending Bridge', from: ['W3.4', 'W3.5', 'W3.6'] }
+      ] }
   ];
   /* a review level has the items of the levels it reviews */
   W.forEach(function (w) { w.levels.forEach(function (lv) { lv.world = w.id; if (lv.review) { lv.items = []; lv.from.forEach(function (f) { w.levels.filter(function (x) { return x.id === f; })[0].items.forEach(function (i) { if (lv.items.indexOf(i) < 0) lv.items.push(i); }); }); lv.step = 'review'; } }); });
   /* the order the steps are taught (the app's LK.KRI order: TL_LK_ORDER after KriyahMore.html v203) */
   var STEPS = ['LK.KRI.L01.01.a', 'LK.KRI.L01.01.b', 'LK.KRI.L01.02.a', 'LK.KRI.L01.02.b', 'LK.KRI.L01.02.c', 'LK.KRI.L01.02.d', 'LK.KRI.L01.03.a', 'LK.KRI.L01.04.a',
     'LK.KRI.L01.05.a', 'LK.KRI.L01.05.b', 'LK.KRI.L01.05.c', 'LK.KRI.L01.06.a', 'LK.KRI.L01.06.b', 'LK.KRI.L01.07.a', 'LK.KRI.L01.07.b', 'LK.KRI.L02.01.a',
-    'LK.KRI.L01.08.a', 'LK.KRI.L01.07.c', 'LK.KRI.L01.08.b', 'LK.KRI.L02.04.a'];
+    'LK.KRI.L01.08.a', 'LK.KRI.L01.07.c', 'LK.KRI.L01.08.b', 'LK.KRI.L02.04.a',
+    'LK.KRI.L02.02.a', 'LK.KRI.L02.02.b', 'LK.KRI.L02.03.a', 'LK.KRI.L02.03.b', 'LK.KRI.L02.05.a', 'LK.KRI.L02.06.a'];
 
   /* ---- the rebbe's recordings: which worlds have every clip they need. Until a world is true, real boys see "Coming soon"
      there and TEST- boys play it silent (PART 5). Set a world to true only in the pull request that adds all its clips to art/sounds. */
-  var CLIPS_READY = { W1: false, W2: false };
+  var CLIPS_READY = { W1: false, W2: false, W3: false };
   /* the game's pictures in art/pics (order 1, 2026-11-30). Anything not listed, or not loaded yet, is drawn in code (PART 3.6). */
   var ART = { 'dash-title': 2, 'dash-end': 2, 'dash-map': 2, 'dash-card': 1, 'dash-gate': 1, 'dash-gate-gold': 1,
     'dash-w1-sky': 2, 'dash-w1-far': 2, 'dash-w1-mid': 2, 'dash-w1-near': 2, 'dash-w2-sky': 2, 'dash-w2-far': 2, 'dash-w2-mid': 2, 'dash-w2-near': 2,

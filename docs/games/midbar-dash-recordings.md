@@ -232,10 +232,72 @@ Rabbi Khaver records every Hebrew sound in the game: no computer voice ever says
 | 203 | `md-syl-r-uh.mp3` | ⁨רְ⁩ | r with a quick sound (Sheva at the start) | later worlds |
 | 204 | `md-syl-sh-uh.mp3` | ⁨שְׁ⁩ | sh with a quick sound (Sheva at the start) | Worlds 1–2 |
 
-Total: 204 clips.
+## Part 5 · World 3 (Blending Bridge): the words (56)
+
+Say each whole word clearly, the way the Blending lessons say it.
+
+| # | File | Say this word | How it should sound | Used in |
+|---|---|---|---|---|
+| 205 | `md-word-bas.mp3` | ⁨בַּת⁩ | bas | World 3 |
+| 206 | `md-word-dawg.mp3` | ⁨דָּג⁩ | dawg | World 3 |
+| 207 | `md-word-yawd.mp3` | ⁨יָד⁩ | yawd | World 3 |
+| 208 | `md-word-shaym.mp3` | ⁨שֵׁם⁩ | shaym | World 3 |
+| 209 | `md-word-gan.mp3` | ⁨גַּן⁩ | gan | World 3 |
+| 210 | `md-word-gam.mp3` | ⁨גַּם⁩ | gam | World 3 |
+| 211 | `md-word-gal.mp3` | ⁨גַּל⁩ | gal | World 3 |
+| 212 | `md-word-layv.mp3` | ⁨לֵב⁩ | layv | World 3 |
+| 213 | `md-word-nayr.mp3` | ⁨נֵר⁩ | nayr | World 3 |
+| 214 | `md-word-aytz.mp3` | ⁨עֵץ⁩ | aytz | World 3 |
+| 215 | `md-word-sal.mp3` | ⁨סַל⁩ | sal | World 3 |
+| 216 | `md-word-min.mp3` | ⁨מִן⁩ | min | World 3 |
+| 217 | `md-word-zawhawv.mp3` | ⁨זָהָב⁩ | zaw-hawv | World 3 |
+| 218 | `md-word-yehled.mp3` | ⁨יֶלֶד⁩ | yeh-led | World 3 |
+| 219 | `md-word-sayfer.mp3` | ⁨סֵפֶר⁩ | say-fer | World 3 |
+| 220 | `md-word-lehchem.mp3` | ⁨לֶחֶם⁩ | leh-chem | World 3 |
+| 221 | `md-word-gawmawl.mp3` | ⁨גָּמָל⁩ | gaw-mawl | World 3 |
+| 222 | `md-word-chawlawv.mp3` | ⁨חָלָב⁩ | chaw-lawv | World 3 |
+| 223 | `md-word-kehlev.mp3` | ⁨כֶּלֶב⁩ | keh-lev | World 3 |
+| 224 | `md-word-shehmesh.mp3` | ⁨שֶׁמֶשׁ⁩ | sheh-mesh | World 3 |
+| 225 | `md-word-dawvawr.mp3` | ⁨דָּבָר⁩ | daw-vawr | World 3 |
+| 226 | `md-word-yohm.mp3` | ⁨יוֹם⁩ | yohm | World 3 |
+| 227 | `md-word-soos.mp3` | ⁨סוּס⁩ | soos | World 3 |
+| 228 | `md-word-tohv.mp3` | ⁨טוֹב⁩ | tohv | World 3 |
+| 229 | `md-word-hoo.mp3` | ⁨הוּא⁩ | hoo | World 3 |
+| 230 | `md-word-ohr.mp3` | ⁨אוֹר⁩ | ohr | World 3 |
+| 231 | `md-word-kohl.mp3` | ⁨קוֹל⁩ | kohl | World 3 |
+| 232 | `md-word-shook.mp3` | ⁨שׁוּק⁩ | shook | World 3 |
+| 233 | `md-word-dohd.mp3` | ⁨דּוֹד⁩ | dohd | World 3 |
+| 234 | `md-word-shofawr.mp3` | ⁨שׁוֹפָר⁩ | sho-fawr | World 3 |
+| 235 | `md-word-maw.mp3` | ⁨מָה⁩ | maw | World 3 |
+| 236 | `md-word-loh.mp3` | ⁨לֹא⁩ | loh | World 3 |
+| 237 | `md-word-tohraw.mp3` | ⁨תּוֹרָה⁩ | toh-raw | World 3 |
+| 238 | `md-word-zeh.mp3` | ⁨זֶה⁩ | zeh | World 3 |
+| 239 | `md-word-yawfeh.mp3` | ⁨יָפֶה⁩ | yaw-feh | World 3 |
+| 240 | `md-word-baw.mp3` | ⁨בָּא⁩ | baw | World 3 |
+| 241 | `md-word-mohsheh.mp3` | ⁨מֹשֶׁה⁩ | moh-sheh | World 3 |
+| 242 | `md-word-sawdeh.mp3` | ⁨שָׂדֶה⁩ | saw-deh | World 3 |
+| 243 | `md-word-kawraw.mp3` | ⁨קָרָא⁩ | kaw-raw | World 3 |
+| 244 | `md-word-shabbos.mp3` | ⁨שַׁבָּת⁩ | shab-bos | World 3 |
+| 245 | `md-word-immaw.mp3` | ⁨אִמָּא⁩ | im-maw | World 3 |
+| 246 | `md-word-sookkaw.mp3` | ⁨סֻכָּה⁩ | sook-kaw | World 3 |
+| 247 | `md-word-challaw.mp3` | ⁨חַלָּה⁩ | chal-law | World 3 |
+| 248 | `md-word-mittaw.mp3` | ⁨מִטָּה⁩ | mit-taw | World 3 |
+| 249 | `md-word-abbaw.mp3` | ⁨אַבָּא⁩ | ab-baw | World 3 |
+| 250 | `md-word-kissay.mp3` | ⁨כִּסֵּא⁩ | kis-say | World 3 |
+| 251 | `md-word-soochaw.mp3` | ⁨סֻכָה⁩ | soo-chaw | World 3 |
+| 252 | `md-word-chawlaw.mp3` | ⁨חָלָה⁩ | chaw-law | World 3 |
+| 253 | `md-word-shawlohm.mp3` | ⁨שָׁלוֹם⁩ | shaw-lohm | World 3 |
+| 254 | `md-word-awmayn.mp3` | ⁨אָמֵן⁩ | aw-mayn | World 3 |
+| 255 | `md-word-mitzvaw.mp3` | ⁨מִצְוָה⁩ | mitz-vaw | World 3 |
+| 256 | `md-word-avrawhawm.mp3` | ⁨אַבְרָהָם⁩ | av-raw-hawm | World 3 |
+| 257 | `md-word-ehmes.mp3` | ⁨אֱמֶת⁩ | eh-mes | World 3 |
+| 258 | `md-word-chehsed.mp3` | ⁨חֶסֶד⁩ | cheh-sed | World 3 |
+| 259 | `md-word-bawrooch.mp3` | ⁨בָּרוּךְ⁩ | baw-rooch | World 3 |
+| 260 | `md-word-chanookaw.mp3` | ⁨חֲנֻכָּה⁩ | cha-noo-kaw | World 3 |
+
+Total: 260 clips.
 
 ## Later parts (sent the same way when their world is built)
 
-- Part 5: the Builder and Slide words (World 3)
 - Part 6: the tefillah phrases (World 5)
 - Part 7: the Chumash words (World 6)

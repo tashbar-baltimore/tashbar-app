@@ -58,15 +58,16 @@ module.exports = function () {
       run.finish(now); now += 20 * 60000; } now += DAY; }
     return P; }
   for (let s = 1; s <= 24; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, s % 5 === 0 ? ['LK.KRI.L01.05.c'] : s % 7 === 0 ? ['LK.KRI.L01.08.a'] : null);
-  if (unfair) bad(unfair + ' of ' + gates + ' gates were unfair (sound-twins together, a repeat, or not exactly one right answer)'); else oks.push('Midbar Dash: ' + gates + ' gates by 24 made-up boys (strong, struggling, Focus Mode, placed in World 2): no two sound-twins ever share a gate, one right answer each');
+  for (let s = 25; s <= 32; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L02.04.a']);   /* World 3: boys who know all the nekudos, placed at Blending Bridge */
+  if (unfair) bad(unfair + ' of ' + gates + ' gates were unfair (sound-twins together, a repeat, or not exactly one right answer)'); else oks.push('Midbar Dash: ' + gates + ' gates by 32 made-up boys (strong, struggling, Focus Mode, placed in Worlds 2 and 3): no two sound-twins ever share a gate, one right answer each');
   if (notMet) bad(notMet + ' gates tested an item he had not met'); if (notErrorless) bad(notErrorless + ' new items had a first gate that was not errorless'); if (tooNew) bad(tooNew + ' runs brought more than 3 new items');
   if (triple) bad(triple + ' times the same gate kind came 3 times in a row'); if (three) bad(three + ' times a boy missed the same item 3 times in a row'); if (hintMiss) bad(hintMiss + ' times 2 misses were not followed by a hint (glow)'); if (reteachMiss) bad(reteachMiss + ' re-teaches came without 2 misses first');
   if (!reteaches) bad('no re-teach ever happened after 2 misses'); if (focusBad) bad('Focus Mode: a gate without exactly 2 choices or a Gold Rush (' + focusBad + ')');
   if (!notMet && !notErrorless && !tooNew && !triple && !three && !hintMiss && !focusBad) oks.push('Midbar Dash: every new item met before its first gate (errorless), at most 3 new a run, no kind 3 times in a row, 2 misses bring a hint then a re-teach, never 3 misses in a row, Focus Mode 2 choices and no Gold Rush');
   { /* every Builder gate: fair, and its right pieces make exactly the syllable (מוֹ from מ + וֹ) */ let bb = 0, nb = 0;
-    D.worlds.forEach(w => w.levels.forEach(lv => lv.items.filter(i => D.items[i].kind === 'syl').forEach(i => { for (let s = 1; s < 6; s++) { const G = LE.gate(LE.fresh(), lv.id, i, 5, { R: LE.rng(s), kind: 'build' }); if (G.kind !== 'build') continue; nb++;
+    D.worlds.forEach(w => w.levels.forEach(lv => lv.items.filter(i => D.items[i].kind === 'syl' || (D.items[i].kind === 'word' && D.items[i].tiles)).forEach(i => { for (let s = 1; s < 6; s++) { const G = LE.gate(LE.fresh(), lv.id, i, 5, { R: LE.rng(s), kind: 'build' }); if (G.kind !== 'build') continue; nb++;
       const made = G.parts.map(p => p.choices.filter(c => c.right)[0].he.replace('\u25CC', '')).join(''); if (!LE.fair(G) || made.normalize('NFC') !== D.items[i].he.normalize('NFC')) bb++; } })));
-    if (bb || !nb) bad(bb + ' Builder gates were unfair or built the wrong shape (' + nb + ' built)'); else oks.push('Midbar Dash: ' + nb + ' Builder gates: fair, and the pieces always make the exact syllable'); }
+    if (bb || !nb) bad(bb + ' Builder gates were unfair or built the wrong shape (' + nb + ' built)'); else oks.push('Midbar Dash: ' + nb + ' Builder gates (syllables and World 3 words): fair, and the pieces always make the exact syllable or word'); }
   { /* spacing and stars */ const P = LE.fresh(), t = T0; LE.meet(P, 'alef', t); LE.right(P, 'alef', t); const a = LE.st(P, 'alef');
     LE.right(P, 'alef', t + 60000); const b = LE.st(P, 'alef'); LE.right(P, 'alef', t + 120000); const c = LE.st(P, 'alef'); LE.right(P, 'alef', t + DAY); const d = LE.st(P, 'alef'); LE.wrong(P, 'alef', t + DAY); const e = LE.st(P, 'alef');
     if (!(a.s === 1 && a.due === LE.minOf(t + 10 * 60000))) bad('spacing: first right answer should come back in 10 minutes'); if (!(b.s === 2 && b.due === LE.minOf(t + 60000 + DAY))) bad('spacing: second right answer should come back in 1 day');
@@ -88,12 +89,12 @@ module.exports = function () {
   /* the recordings tool (tools/midbar-dash-clips.js): it reads every part of the list, every clip the worlds need is in the list, and it cuts a take
      with long names (a dip inside a word) and quiet gaps into exactly the right pieces (made-up sound, no ffmpeg needed) */
   try { const MC = fresh(path.join(ROOT, 'tools', 'midbar-dash-clips.js')), P = MC.parts(), all = [].concat(...Object.values(P)), names = new Set(all.map(x => x.file));
-    if (all.length !== 204 || Object.keys(P).length !== 4) bad('the recordings tool reads ' + all.length + ' clips in ' + Object.keys(P).length + ' parts (204 in 4 expected)');
-    D.clipsFor('W1').concat(D.clipsFor('W2')).forEach(c => { if (!names.has(c)) bad('clip ' + c + ' is not in the recording list'); });
+    if (P['1'].length + P['2'].length + P['3'].length + P['4'].length !== 204 || !P['5']) bad('the recordings tool reads ' + all.length + ' clips in ' + Object.keys(P).length + ' parts (Worlds 1-2: 204 in parts 1-4; World 3: part 5)');
+    D.worlds.forEach(w => D.clipsFor(w.id).forEach(c => { if (!names.has(c)) bad('clip ' + c + ' (' + w.id + ') is not in the recording list'); }));
     let sd = 9; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, db = []; const push = (sec, lvl) => { for (let i = 0; i < Math.round(sec / 0.02); i++) db.push(lvl + rnd() * 3); };
     push(1, -62); for (let k = 0; k < 20; k++) { push(0.3 + rnd() * 0.5, -18); if (k % 3 === 0) { push(0.14, -55); push(0.3, -20); } push(1.5 + rnd(), -62); }
     const r = MC.split(db, 20); if (!r.ok || r.p.length !== 20) bad('the recordings tool cut a 20-item take into ' + (r.p ? r.p.length : r.near) + ' pieces');
-    else oks.push('Midbar Dash: the recordings tool reads all 204 clips in 4 parts and cuts a take at its quiet gaps');
+    else oks.push('Midbar Dash: the recordings tool reads every part of the list (' + all.length + ' clips) and cuts a take at its quiet gaps');
   } catch (e) { bad('the recordings tool did not load: ' + e.message); }
   /* part 2: every picture the game names is in the library (each slice), the props and boxes point inside their pictures,
      and the Hebrew font may be read by the sealed frame (its origin is "null": the site must send Access-Control-Allow-Origin for it) */
