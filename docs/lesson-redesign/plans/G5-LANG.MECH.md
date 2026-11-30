@@ -17,3 +17,10 @@
 | New words | title (taught) | (rules, no new terms) | series |
 
 Checks: gate 0 failures (4.3 rules). Across the unit: 3 styles, 3 hook kinds, first Try kinds edit / dictation / write, write last in none, the organizer as an activity only in .02, no song or move, no "Who's right?", no "What's wrong?".
+
+## As built after 3 review rounds (the file wins over the table above)
+- .01: Naftali (picture: the boy with his notebook) writes to cousin Mendy in Denver: build a title (The Boy in the Boat), a web of letter commas; Try it: edit his letter (Mendy, + The Hidden Map + Denver, Colorado), dictation of Mendy's answer (Naftali, ... Lakewood, New Jersey), label the letter. Chicago is left for the check question.
+- .02: the spelling bee with Pinchas (bake + -ing hook); rules stated exactly (silent e before -ing/-ed; one short vowel then one consonant: double; consonant then y: y to i, keep y before -ing); tape/tap chart; Try it: parts (shop + -ing, not printed), dictation hoping vs hopping, sort by rule, find the right spellings.
+- .03: Shabbos at Saba's house (picture: two boys and the kugel): tiles (Saba's list, commas added by him), sort (phrases taught); Try it: evidence (four notes without commas; the one with two items), write three Shabbos things (min 3 words; commas are judged in the edit and the dictation), edit Ovadia's thank-you note, dictation of a phrase series.
+- Rounds: round 1 had 2s (wrong spelling rules, a comma not really needed, phrase untaught, the write refusing a right answer); round 2 had 2s (shopping printed, commas shown on the judging screen); round 3 had a 1 in .03 (fish soup read as one item) and 2s (Boston, Maine; Chicago three times; the rule summary; .02 making; .01 visuals). All fixed.
+- Kept, with reason: dictation is in all three lessons (in .02 it is the only screen where he hears and spells; in .01 and .03 it is how commas are built by ear); the .03 write cannot see commas (the judge strips punctuation), so commas are judged by its edit and dictation.
