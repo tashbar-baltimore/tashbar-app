@@ -33,6 +33,10 @@ function obkStep(wrong) {
       let best = null; for (let m = 1; m < 1 << d.pool.length; m++) { let t = 0; const js = []; d.pool.forEach((x, i) => { if (m & 1 << i) { t += x; js.push(i); } }); if (t === need && (!best || js.length < best.length)) best = js; }
       if (!best) return 'balance: no way to balance'; const out = s.cup.find(j => best.indexOf(j) < 0); if (out != null) return tap('out', out);
       return tap('blk', best.find(j => s.cup.indexOf(j) < 0)); }
+    case 'lines': { const P0 = OBK.types.lines.plan(d), cut = !w ? -1 : P0[0].k === 'in' ? 0 : P0.findIndex(o => o.k === 'sp'), P = P0.filter((o, j) => j !== cut), same = (a, b) => a.k === b.k && a.i === b.i;   /* a wrong try: no indent (or, with no indent, two words squeezed), then Check */
+      let n = 0; while (n < s.ops.length && n < P.length && same(s.ops[n], P[n])) n++;
+      if (n < s.ops.length) return tap('lun'); if (n === P.length) return check();
+      return P[n].k === 'w' ? tap('lw', P[n].i) : tap({ in: 'lin', sp: 'lsp', nl: 'lnl' }[P[n].k]); }
     case 'blocks': { const T = Math.floor(d.n / 10), O = d.n % 10; if (s.t < T) return tap('ten'); if (s.t > T) return tap('rmt', 0); if (s.o < O) return tap('one'); if (s.o > O) return tap('rmo', 0); return check(); }
     case 'tiles': { for (let i = 0; i < d.w.length; i++) { const j = s.slots[i]; if (j >= 0 && s.pool[j] !== S(d.w[i])) return tap('slot', i);
         if (j < 0) { const k = s.pool.findIndex((t, kk) => t === S(d.w[i]) && !s.used[kk]); return tap('tile', k); } } return check(); }
@@ -73,6 +77,9 @@ function obkStep(wrong) {
       const i = d.fix.findIndex((x, ii) => !s.done[ii]); if (i < 0) return 'edit has no mistake left';
       if (s.sel !== i) { if (w) { const o = tk.findIndex((t, ii) => !d.fix.some(x => wi(x) === ii)); if (o >= 0) return tap('w', o); } return tap('w', wi(d.fix[i])); }
       return tap('fx', w ? s.ch[i].findIndex((o, j) => o !== String(d.fix[i].to) && !(s.off[i] || {})[j]) : s.ch[i].indexOf(String(d.fix[i].to))); }
+    case 'polygon': { if (s.closed) return check(); const x = OBK.init(d); OBK.types.polygon.solve(d, x); const path = w && x.v.length > 3 ? x.v.slice(0, -1) : x.v;   /* a wrong try: one corner short */
+      if (s.v.length && (s.v.length > path.length || s.v.some((p, i) => !path[i] || p[0] !== path[i][0] || p[1] !== path[i][1]))) return tap('clear');
+      const nx = s.v.length < path.length ? path[s.v.length] : path[0]; return tap('dot', nx.join(',')); }
     case 'sequence': { const j = d.steps.findIndex((x, jj) => !s.at[jj]); if (j < 0) return 'sequence has no picture left'; if (s.sel !== j) return tap('pic', j);
       return tap('box', w ? d.steps.findIndex((x, ii) => ii !== j && !s.at[ii]) : j); }
     case 'voice': {   /* read out loud: the bot cannot listen or read, so it marks the readers heard and moves the timer back past a quarter second a word */
@@ -119,6 +126,11 @@ function obkStep(wrong) {
         if (d.task === 'explore') { const pt = Object.keys(d.parts).find(x => !s.seen[x]); return click(q('[data-part="' + pt + '"]')) ? 'part' : 'no part ' + pt; }
         if (w && q('.s3-sf[data-k=side]')) return tap('face', 'side');
         const fk = [...app.querySelectorAll('.s3-sf[data-part=face], .s3-sf[data-part=base]')].map(e => e.dataset.k).find(x => !s.lit[x]); return tap('face', fk); }
+      if (OBK.types.scene3d.inside && OBK.types.scene3d.inside(d)) {   /* see inside (KIT-WISHLIST line 4b): the outside first, Cut it open, then the layers inward (a wrong try: one too deep) */
+        const O = OBK.types.scene3d.inside(d).order, nx = d.task === 'explore' ? O.find(x => d.parts[x] && !s.seen[x]) : O[s.found.length];
+        if (nx !== O[0] && !s.cut) return tap('open');
+        if (w && d.task === 'layers' && O[s.found.length + 1]) { if (!s.cut) return tap('open'); return tap('face', O[s.found.length + 1]); }
+        return tap('face', nx); }
       return 'unknown scene3d model ' + d.model; }
     /* write (src/CoreKitActs.html): he types into the box (an input event, as a keyboard sends); a wrong first try leaves a key idea out */
     case 'write': { const box = app.querySelector('.cka-wrin'); if (!box) return 'no writing box';
@@ -144,6 +156,13 @@ function obkStep(wrong) {
     case 'coins': { const V = { p: 1, n: 5, d: 10, q: 25, D: 100 }, sum = s.bag.reduce((a, k) => a + V[k], 0), K = (d.coins || (d.total >= 100 ? ['D', 'q', 'd', 'n', 'p'] : ['q', 'd', 'n', 'p'])).slice().sort((a, b) => V[b] - V[a]);
       if (w && s.bag.length && sum !== d.total) return check();
       if (sum > d.total) return tap('rm', s.bag.length - 1); if (sum === d.total) return check(); const k = K.find(x => V[x] <= d.total - sum); if (!k) return 'no coin fits the amount left'; return tap('add', k); }
+    /* numberline (src/CoreKitActs.html, KIT-WISHLIST line 21): cut with − and +, move each point with the arrows, Check; then the sign or the nearer end. A wrong try is one mark off */
+    case 'numberline': { const N = OBK.types.numberline, g = N.goal(d), n = N.n(d);
+      if (s.phase === 'cut') { const want = N.parts(d); if (s.parts !== want) return tap('cut', s.parts < want ? 1 : -1); return check(); }
+      if (s.phase === 'place') { const want = g.map((x, ii) => w && ii === 0 ? (x + 1 < n ? x + 1 : x - 1) : x), i = s.at.findIndex((x, ii) => x !== want[ii]); if (i < 0) return check();
+        if (s.sel !== i) return tap('pt', i); return tap('mv', s.at[i] == null || s.at[i] < want[i] ? 1 : -1); }
+      if (s.phase === 'then') { if (d.then === 'compare') { const c = N.cmp(d); return tap('cmp', w ? (c === 'lt' ? 'gt' : 'lt') : c); } const r = N.rnd(d); return tap('rnd', w ? 1 - r : r); }
+      return 'numberline: no step to take (phase ' + s.phase + ')'; }
     /* the two Reader kinds (src/CoreKitActs.html): the book opens over the lesson; read every page to the end, or tap the proof sentence */
     case 'read': case 'proof': { const R = window.TLCORE && TLCORE.reader, cr = document.getElementById('crd'), cq = sel => cr && cr.querySelector(sel);
       if (R && R.isOpen() && cr) { const st = R.state();
@@ -168,6 +187,7 @@ async function oneBiteSetup(worker) {
     if (!worker) ids.forEach(id => { const b = ONE_BITE[id], m = s => o.bad.push(id + ': ' + s);
       if (!has(id)) m('is not a real lesson id');
       (function walk(x, k) { if (!x || typeof x !== 'object') return; if (k === 'm' && x.type === 'organizer') { const e = window.TLCORE && TLCORE.orgErr ? TLCORE.orgErr(x) : 'the organizer picture kit did not load'; if (e) m('organizer picture: ' + e); return; }
+        if (k === 'm' && x.type === 'numberline') { const e = window.TLCORE && TLCORE.nlErr ? TLCORE.nlErr(x) : 'the number line picture kit did not load'; if (e) m('number line picture: ' + e); return; }
         if (k === 'm' && x.type === 'area') { const e = window.TLCORE && TLCORE.areaErr ? TLCORE.areaErr(x) : 'the area picture kit did not load'; if (e) m('area picture: ' + e); return; }
         if (k === 'm' && x.type === 'graph') { const e = window.TLCORE && TLCORE.graphErr ? TLCORE.graphErr(x) : 'the graph picture kit did not load'; if (e) m('graph picture: ' + e); return; }
         if (k === 'm' && x.type === 'sequence') { const e = window.TLCORE && TLCORE.sequenceErr ? TLCORE.sequenceErr(x) : 'the sequence picture kit did not load'; if (e) m('sequence picture: ' + e); return; }
