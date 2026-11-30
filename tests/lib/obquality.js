@@ -67,7 +67,7 @@ module.exports = async function (pg) {
     const MIS = /mistake|wrong|flipped|forgot|dropped|oops|mixed up|look-?alike|sneaky|tricky|trap|not right|is it right|which (one )?is right|right or|fix it|find the error|silly|❌|✗|✘/i;
     const res = {}, sent = t => S(t).replace(/\*/g, '').split(/(?<=[.!?]["”']?)\s+/).filter(x => x.trim()), maxW = t => Math.max(0, ...sent(t).map(words));
     const KINDS = (window.OB && OB.HOOKS) || {}, nfSets = {}, r2Sets = {};
-    const R2_REAL = ['blocks', 'tenframe', 'trace', 'combine', 'dictation', 'map', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'write', 'balance', 'lines'];
+    const R2_REAL = ['blocks', 'tenframe', 'trace', 'combine', 'dictation', 'map', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'write', 'balance', 'lines', 'numberline'];
     const R2_CAPPED = ['hop', 'order', 'tiles'], GIMMICK = /\b(codes?|secrets?|missions?|detectives?|experts?)\b/gi;
     const KIDWORDS = /\b(tri|quad|quadri|penta|hexa|hepta|octa|gon|gons|identify|determine|categori[sz]e|classify|analy[sz]e|evaluate|interpret|demonstrate)\b/i;
     const seenText = o => JSON.stringify(o, (k, v) => /^(type|kind|style|band|id|src|img|pic|art|a|ans|key|land)$/.test(k) ? undefined : v);
@@ -75,9 +75,10 @@ module.exports = async function (pg) {
    an action word, never a question ("Tap one step or two steps.", not "Does the story need one step or two?") */
 const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color|colour|label|fill|find|pick|choose|match|sort|count|read|say|hop|trade|add|take|show|circle|place|line|look|listen|hear|split|share|fold|mark|use|work|solve|check|order|tell|name|give|plan|fix|edit|record|measure|cover|turn|open|follow|compare|group|start|set|clap|stand|jump|hold|point|press|spin|break|join|slide|swap|zoom|lift|cross|underline|highlight|copy|finish|try|think|decide|guess|sound|blend|spell|say)\b/i;
     const R2_STYLES = ['build', 'case', 'story', 'workshop', 'discover', 'levels', 'teachback', 'mission', 'immersive'];
-    const R2_MAKE = ['blocks', 'count', 'hop', 'tenframe', 'tiles', 'trace', 'combine', 'dictation', 'map', 'order', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'write', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon'];
-    const R2_FIND3D = ['box', 'cube', 'pyramid', 'cylinder', 'cone', 'sphere'];   /* scene3d models whose tasks find and count (KIT-WISHLIST 4, 4b) */
-    const R2_VISUAL = ['blocks', 'count', 'hop', 'tenframe', 'trace', 'map', 'timeline', 'storymap', 'parts', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon'];
+    const R2_MAKE = ['blocks', 'count', 'hop', 'tenframe', 'tiles', 'trace', 'combine', 'dictation', 'map', 'order', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'write', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'numberline'];
+    const R2_FIND3D = ['box', 'cube', 'pyramid', 'cylinder', 'cone', 'sphere',
+      'earth', 'seed'];   /* scene3d models whose tasks find and count (KIT-WISHLIST 4, 4b) */
+    const R2_VISUAL = ['blocks', 'count', 'hop', 'tenframe', 'trace', 'map', 'timeline', 'storymap', 'parts', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'numberline'];
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(window.OB && OB.isNF && OB.isNF(b))) return;
       const v = [], h = b.hook, L = b.learn, Y = b.play, r2 = b.style != null;
       if (!KINDS[h.kind] || !h.q || !h.pay || (h.o && (!Array.isArray(h.o) || h.o.length < 2 || h.o.length > 4)) || maxW(h.t) > 12 || maxW(h.q) > 12) v.push('hook');
