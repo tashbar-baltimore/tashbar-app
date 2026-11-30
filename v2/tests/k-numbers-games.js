@@ -10,6 +10,12 @@ const GAMES = (() => { try { const src = fs.readFileSync(path.join(R, 'v2', 'app
   return [].concat(...w.NK_UNITS.map(u => u.stops)).filter(s => s[1] !== 'peek.html').map(s => [s[0], s[1]])
     .filter(s => !process.env.KNUM_ONLY || process.env.KNUM_ONLY.split(',').includes(s[1]));   /* KNUM_ONLY=a.html,b.html: only those (a builder's quick run); unset = every game */ } catch (e) { return null; } })();
 
+/* CI runs the kit in parts on separate machines (PART=k/n, tests/run.js): like the lessons, the games are shared out over the parts,
+   every n-th game starting with the k-th, so each game is still played once per run (a whole run passes only if every part passes).
+   With PART unset (a builder's own run) every game is played. The map is checked in every part. */
+const PART = (() => { const m = /^(\d+)\/(\d+)$/.exec(process.env.PART || ''); const k = m ? +m[1] : 1, n = m ? +m[2] : 1;
+  return k >= 1 && n >= 1 && k <= n ? { k, n } : { k: 1, n: 1 }; })();
+
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, bad = m => out.fails.push('2.0 K Numbers: ' + m);
   if (!GAMES) { bad('units.js does not read'); return out; }
@@ -40,7 +46,8 @@ module.exports = async function (browser) {
     }
   }
 
-  for (const [id, file] of GAMES) {
+  const MINE = GAMES.filter((_, i) => i % PART.n === PART.k - 1);
+  for (const [id, file] of MINE) {
     let w;
     try {
       w = await open(file + '?fast=1', 1366, 768); const pg = w.pg, name = file.replace('.html', '');
@@ -111,6 +118,6 @@ module.exports = async function (browser) {
     m.errs.forEach(e => bad('map page error: ' + e)); await m.ctx.close(); m = null;
   } catch (e) { bad('map crashed: ' + String(e).slice(0, 200)); }
   finally { if (m) await m.ctx.close().catch(() => {}); fs.rmSync(dist, { recursive: true, force: true }); }
-  if (!out.fails.length) out.oks.push('2.0 K Numbers: ' + GAMES.length + ' games load, show first, explain a mistake, can be won, save stars, fit a phone; the map opens stops in order');
+  if (!out.fails.length) out.oks.push('2.0 K Numbers: ' + MINE.length + (PART.n > 1 ? ' of ' + GAMES.length + ' (part ' + PART.k + ' of ' + PART.n + ')' : '') + ' games load, show first, explain a mistake, can be won, save stars, fit a phone; the map opens stops in order');
   return out;
 };
