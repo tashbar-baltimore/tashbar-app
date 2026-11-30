@@ -30,9 +30,9 @@ The boy picks his runner from **the Midbar Zoomers** (Yehuda, Ari, Mendel, Tzvi;
 - **World 2, Nekudos Canyon** (`LK.KRI.L01.06`–`L02.04`): 9 levels + 3 review levels, in the app's own teaching order (Kometz, Patach, Tzeirei, Segol, Sheva, Cholam, Chirik, Kubutz and Shuruk, the Chatafim).
 - Worlds 3–6 follow, one pull request each, on the same engine.
 
-## Gate kinds now
+## Gate kinds now (part 2: every gate is real reading; no gate matches a shape to the same shape)
 - **Hear → pick:** he hears the rebbe say it; three lanes show three written choices. Sound-twins never sit together (`data.js`, checked by the test over thousands of gates).
-- **Look-alike / match:** the gate shows one; the lanes show it and others (later: its look-alikes). After a miss the difference glows and is named in 12 words or fewer.
+- **Look-alikes:** he HEARS it (the gate shows no symbol) and must find it beside its look-alikes (בּ/כּ, ד/ר, סֻכָּה/סֻכָה). After a miss the difference glows and is named in 12 words or fewer.
 - **Its name (the other direction):** the gate shows the symbol; the lanes show names or sounds.
 - **Builder (World 2):** letter, then nekuda; the syllable builds above him and the rebbe says it.
 - Never the same kind three times in a row. Light orbs between gates are a jumping bonus; missing one costs nothing.
@@ -61,6 +61,15 @@ Where: `web/games/midbar-dash/look.js` (textures made in code, the particle pool
 
 ## Recordings
 `node tools/midbar-dash-clips.js --part 1 take1.m4a --part 2 ...` cuts the rabbi's takes at the quiet gaps, checks each part's count (204 in all), trims, evens out and writes `art/sounds/md-*.mp3` with catalog rows (`--preview <dir>` writes a listening page first; nothing is written to art/ unless every count is right). Listen to every clip, then turn a world on (`CLIPS_READY` and `TL_DASH_CLIPS`).
+
+## The fun layer (HoS 2026-11-30: "why would a kid want to play it? Is there an element of thrill?")
+Never at the cost of reading time, never a punishment:
+- **Light:** every right answer, every light orb and every rock he jumps over adds 1 light (the ✨ count). It adds up from run to run on his record (`lt`). It is not money and buys nothing in the store.
+- **Trails of light:** at 40, 120, 250 and 450 light a new trail opens behind his runner (Starlight, Sky blue, Comet, Crown of light); he runs with the newest. The end screen says how much light is left to the next one.
+- **Rocks:** after about half the gates a rock lies in a lane with a light orb floating over it: jump to catch the orb. Bumping it is a little stumble, nothing more. Never in Calm run, Reduce motion or the Gold Rush.
+- **Personal best:** his best streak on each level is kept (`bs`); beating it shows "New record!".
+- **Fluency:** the run speeds up (up to a quarter) while he reads right in a row; a miss resets it.
+- **The journey:** the map shows all six worlds on the way to the camp; Worlds 4–6 say what they will teach and "Coming next".
 
 ## The rebbe's view (HoS 2026-11-30)
 Staff portal → Reports → **🏃 Midbar Dash** (`src/MidbarDashStaff.html`, server `src/MidbarDash.js`): one row per boy the staff member may see: his world, level and stars; the sounds he has **strong** (right on two different days), is **still learning**, and **keeps missing** (2 misses or more), shown as the Hebrew itself (from the game's own `data.js`); and a **Calm run** switch. The switch is kept on the server (`MD_FOCUS`) and `msSave` writes it into his state every time (`state.dashFocus`), so his own saves never undo it; when it is on he cannot turn Calm run off himself. No money on this screen. Tested on the real server code (`tests/lib/midbardash.js`).

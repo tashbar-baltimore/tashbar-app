@@ -86,6 +86,13 @@ module.exports = function () {
   if (!/KRI\\\.DASH\\\.W\[1-6\]/.test(br) || !/'KRI\.DASH\.'/.test(g)) bad('evidence must use KRI.DASH.<world>.<item> ids');
   const cb = /TL_DASH_CLIPS=(\{[^}]*\})/.exec(br), clipsB = cb ? vm.runInNewContext('(' + cb[1] + ')') : null;
   if (!clipsB || JSON.stringify(clipsB) !== JSON.stringify(D.clipsReady)) bad('TL_DASH_CLIPS in src/MidbarDash.html must match CLIPS_READY in data.js');
+  /* the fun layer: light, best streaks and the trail are kept on his record (bad values dropped); trails open at rising light, the first at 0;
+     never money: no T$ or amounts anywhere in the game */
+  { const P = LE.load({ v: 1, lt: 75, bs: { 'W1.1': 9, 'NOPE': 4 }, tr: 'stars' });
+    if (P.lt !== 75 || P.bs['W1.1'] !== 9 || P.bs.NOPE || P.tr !== 'stars') bad('light, best streaks or trail are not kept on his record');
+    const tr = D.trails || []; if (!tr.length || tr[0].at !== 0 || tr.some((t, i) => i && t.at <= tr[i - 1].at)) bad('trails must open at rising light, the first at 0');
+    if (!(D.coming || []).length) bad('the map must show the rest of the journey (Worlds 4-6)');
+    else oks.push('Midbar Dash fun layer: light and best streaks saved, ' + tr.length + ' trails to open, ' + D.coming.length + ' more worlds shown on the map'); }
   /* the recordings tool (tools/midbar-dash-clips.js): it reads every part of the list, every clip the worlds need is in the list, and it cuts a take
      with long names (a dip inside a word) and quiet gaps into exactly the right pieces (made-up sound, no ffmpeg needed) */
   try { const MC = fresh(path.join(ROOT, 'tools', 'midbar-dash-clips.js')), P = MC.parts(), all = [].concat(...Object.values(P)), names = new Set(all.map(x => x.file));

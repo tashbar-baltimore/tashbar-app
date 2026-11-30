@@ -21,8 +21,10 @@
   function shuffle(a, R) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* ---------------- progress (saved on his record) ---------------- */
-  function fresh() { return { v: 1, it: {}, lv: {}, cur: '', fm: 0, rn: '', pl: 0, n: 0 }; }
-  function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0; }
+  function fresh() { return { v: 1, it: {}, lv: {}, cur: '', fm: 0, rn: '', pl: 0, n: 0, lt: 0, bs: {}, tr: '' }; }
+  function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0;
+      /* the fun layer (part 2): light he has collected, his best streak on each level, the trail he runs with */
+      P.lt = Math.max(0, Math.min(99999, +p.lt || 0)); P.tr = typeof p.tr === 'string' ? p.tr.slice(0, 12) : ''; if (p.bs && typeof p.bs === 'object') { P.bs = {}; Object.keys(p.bs).forEach(function (k) { if (D.level(k)) P.bs[k] = Math.max(0, Math.min(999, p.bs[k] | 0)); }); } }
     Object.keys(P.it).forEach(function (k) { if (!D.items[k] || !Array.isArray(P.it[k])) delete P.it[k]; }); return P; }
   function st(P, id) { var a = P.it[id]; return a ? { s: a[0] | 0, due: a[1] | 0, rd: a[2] | 0, miss: a[3] | 0, met: a[4] | 0 } : { s: 0, due: 0, rd: -1, miss: 0, met: 0 }; }
   function put(P, id, x) { P.it[id] = [x.s, x.due, x.rd, x.miss, x.met]; }

@@ -41,7 +41,10 @@
     map: 'Pick a level. Stars show what you know.',
     soon: 'Coming soon',
     locked: 'Opens at two stars',
-    jump: 'Jump for the stars!'
+    jump: 'Jump for the stars!',
+    rocks: 'Jump over the rocks for extra light!',
+    record: 'New record!',
+    trail: 'New trail of light!'
   };
   var WORDS = K.WORDS || {};
 
@@ -337,7 +340,7 @@
   function propsFor(look) { G.pl.forEach(function (p) { p.sp.destroy(); }); G.pl = []; G.propT = null; var list = D.props && D.props[look], w = WART[look]; if (!list || !w) return;
     var keys = list.map(function (p) { return p.pic; }).filter(function (k, i, a) { return a.indexOf(k) === i; }), left = keys.length;
     keys.forEach(function (k) { whenReady(k, function () { if (--left || G.look !== look) return; var J = {}; keys.forEach(function (kk) { J[kk] = joined(kk); });
-      G.propT = list.map(function (p) { return { tex: PX.Texture.from(LOOKS.cutProp(J[p.pic], p.box, /-near$/.test(p.pic) ? 0.2 : 0.04)), h: p.h, far: !!p.far, sway: !!p.sway, wt: p.wt || 1 }; }); }); }); }
+      G.propT = list.map(function (p) { return { tex: PX.Texture.from(LOOKS.cutProp(J[p.pic], p.box, /-near$/.test(p.pic) ? 0.2 : 0.04)), h: p.h, far: !!p.far, sway: !!p.sway, wt: p.wt || 1, rock: !!p.rock }; }); }); }); }
   function propAdd(z, back) { var T = back ? G.propT.filter(function (p) { return p.far; }) : G.propT, tot = 0; if (!T.length) return; T.forEach(function (p) { tot += p.wt; }); var r = Math.random() * tot, pick = T[0]; for (var i = 0; i < T.length; i++) { r -= T[i].wt; if (r <= 0) { pick = T[i]; break; } }
     G.side = -(G.side || 1); var side = G.side, x = side * (PATHW / 2 + 0.45 + (back ? 6 + Math.random() * 5 : pick.far ? 3.5 + Math.random() * 3 : Math.random() * 1.8)), sp = new PX.Sprite(pick.tex); sp.anchor.set(0.5, 0.97);
     G.props.addChildAt(sp, 0); G.pl.push({ sp: sp, x: x, z: z, h: pick.h * (0.85 + Math.random() * 0.3) * (back ? 1.3 : 1), th: pick.tex.height, flip: Math.random() < 0.5 ? -1 : 1, sway: pick.sway, back: !!back }); }
@@ -422,8 +425,8 @@
   }
   function toolsHtml(run) { return '<div id="tools">' + (run ? K.tool('\u25B6', 'Hear it again', 'data-md="replay"') : '') + K.tool(S.sound ? '🔊' : '🔇', S.sound ? 'Sound off' : 'Sound on', 'data-md="snd"') + '</div>'; }
   function toolsDraw() { var t = document.getElementById('tools'); if (t) t.outerHTML = toolsHtml(S.screen === 'run'); }
-  function levelPills(lid) { var lv = D.level(lid), w = D.worlds.filter(function (x) { return x.id === lv.world; })[0];
-    return K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', stars(LE.stars(S.p, lid))) + (playable(lid) ? '' : K.pill('lock', T.soon)); }
+  function levelPills(lid) { var lv = D.level(lid), w = D.worlds.filter(function (x) { return x.id === lv.world; })[0], tr = D.trails.filter(function (t) { return t.id === (S.p.tr || 'gold'); })[0];
+    return K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', stars(LE.stars(S.p, lid))) + (S.p.lt ? K.pill('rank', '✨ ' + S.p.lt) : '') + (tr && S.p.lt ? K.pill('now', tr.name) : '') + (playable(lid) ? '' : K.pill('lock', T.soon)); }
   function title() { stopRun(); G.root.visible = false; titleBg(); var lid = LE.current(S.p), first = !S.p.pl;
     var tiles = RUNNERS.map(function (id) { var on = id === S.rn; return '<button type="button" class="tlk tlk-tile' + (on ? ' md-pick' : '') + '" data-md="rn" data-id="' + id + '" aria-pressed="' + on + '"><img alt="" src="' + (pics('dash-moves-' + id) || pics('dash-' + id + '-sheet') ? cheerImg(id) : (G.img && G.img[id] || '')) + '"><b>' + CAST[id].name + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
     var ok = playable(lid);
@@ -478,6 +481,7 @@
     var h = D.worlds.map(function (w) { return '<h2>' + E(w.name) + '</h2><div class="shk">' + w.levels.map(function (lv) { var open = LE.open(S.p, lv.id), ok = playable(lv.id), st = LE.stars(S.p, lv.id);
       return '<button type="button" class="tlk tlk-tile" data-md="lv" data-id="' + lv.id + '"' + (open && ok ? '' : ' aria-disabled="true"') + '><b>' + E(lv.title) + '</b><span class="md-row">' +
         (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', 'Locked') : K.pill('rank', stars(st))) + '</span></button>'; }).join('') + '</div>'; }).join('');
+    h += (D.coming || []).map(function (c) { return '<h2>' + E(c.name) + '</h2><div class="shk"><div class="tlk tlk-tile" aria-disabled="true"><b>' + E(c.goal) + '</b><span class="md-row">' + K.pill('lock', 'Coming next') + '</span></div></div>'; }).join('');
     screen('<div class="md-scr" style="justify-content:flex-start;background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv('dash-map', 'linear-gradient(rgba(255,248,235,.35),rgba(255,248,235,.35))') + K.back('data-md="back"', 'tl', K.young(S.grade)) + trailHtml() +
       '<div class="md-card" style="max-width:920px;margin-top:4px"><p class="md-line">' + E(T.map) + '</p><div class="md-map">' + h + '</div></div></div>', 'map');
     trailWire(); say(T.map, { drop: 1 }); if (!pics('dash-map')) whenReady('dash-map', function () { if (S.screen === 'map') map(); }); }
@@ -562,14 +566,14 @@
     if (o.run && o.run.plan.meet.length) { RUN.learned = o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
   function hud() { var h = document.getElementById('hud'); if (!h || !RUN) return; var lv = D.level(RUN.lid);
     h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : lv.title) + (RUN.phase ? K.pill('now', RUN.phase) : '') + '</div><div class="md-hudr">' +
-      (RUN.place ? '' : K.pill('prog', Math.min(RUN.n + 1, Math.max(RUN.total, RUN.n + 1)) + ' of ' + Math.max(RUN.total, RUN.n + 1))) + K.pill('rank', '⭐ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
+      (RUN.place ? '' : K.pill('prog', Math.min(RUN.n + 1, Math.max(RUN.total, RUN.n + 1)) + ' of ' + Math.max(RUN.total, RUN.n + 1))) + K.pill('rank', '✨ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
   function comboCol() { var k = Math.min(RUN.combo, 10) / 10; return 'hsl(' + Math.round(48 - k * 26) + ',95%,' + Math.round(80 - k * 18) + '%)'; }
   function tip(t) { var el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
   var ticking = false;
   function startTicker() { ticking = true; if (app) app.ticker.start(); }
   function stopTicker(hide) { ticking = false; if (app) app.ticker.stop(); if (hide && G.root) G.root.visible = false; }
-  function stopRun() { AU.stop(); stopTicker(true); RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
-  function clearGates() { if (!G.gates) return; G.gates.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); G.tabs.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); G.P.clear(); G.PB.clear(); if (G.cA) { G.cA.c.destroy({ children: true }); G.cA = null; } G.edge.alpha = 0; G.goldG.alpha = 0; }
+  function stopRun() { AU.stop(); stopTicker(true); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
+  function clearGates() { if (!G.gates) return; G.gates.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); G.tabs.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } G.P.clear(); G.PB.clear(); if (G.cA) { G.cA.c.destroy({ children: true }); G.cA = null; } G.edge.alpha = 0; G.goldG.alpha = 0; }
 
   /* ---- making a gate in the scene ---- */
   var HEB = '"MDHeb","Noto Serif Hebrew","Frank Ruhl Libre",serif', LAT = 'system-ui,"Segoe UI",Roboto,Arial,sans-serif';
@@ -631,6 +635,25 @@
     for (var k = 0; k < 9; k++) { var c = new PX.Container(), hl = new PX.Sprite(TX.glow), o = new PX.Sprite(G.FXA ? G.FXA.orb : G.tx.orb); if (G.FXA) { o.blendMode = PX.BLEND_MODES.ADD; o.scale.set(96 / 240); }
       hl.anchor.set(0.5); o.anchor.set(0.5); hl.blendMode = PX.BLEND_MODES.ADD; hl.scale.set(0.75); c.addChild(hl, o); c.o = o; c.hl = hl; G.tabs.addChild(c);
       RUN.orbs.push({ z: 11 + k * 1.6, x: dir * Math.sin(ph + k * 0.55) * V.lane * 1.05, sp: c }); } }
+  /* ROCKS between gates: jump over one for 1 light; bumping one is only a little stumble (nothing is taken away). Never in Calm run. */
+  function rock() { var T = G.propT && G.propT.filter(function (p) { return p.rock; }); if (!T || !T.length) return; var t = T[Math.floor(Math.random() * T.length)], sp = new PX.Container(), sh = new PX.Sprite(TX.shadow), gl = new PX.Sprite(TX.glow), rk = new PX.Sprite(t.tex);
+    sh.anchor.set(0.5); gl.anchor.set(0.5, 0.75); gl.blendMode = PX.BLEND_MODES.ADD; rk.anchor.set(0.5, 0.95); sh.width = t.tex.width * 1.2; sh.height = t.tex.height * 0.35; gl.width = t.tex.width * 1.8; gl.height = t.tex.height * 1.6; gl.alpha = 0.45; var ob = new PX.Sprite(G.FXA ? G.FXA.orb : G.tx.orb); ob.anchor.set(0.5); if (G.FXA) ob.blendMode = PX.BLEND_MODES.ADD; ob.width = ob.height = t.tex.height * (G.FXA ? 1.4 : 0.7); ob.y = -t.tex.height * 1.25; sp.addChild(sh, gl, rk, ob); sp.gl = gl; sp.ob = ob;   /* a light orb floats over it: jump to catch it */   /* a shadow under it and a soft glow: "jump me" */
+    G.props.addChild(sp); RUN.rocks = RUN.rocks || []; RUN.rocks.push({ z: 13 + Math.random() * 2, x: [-1, 0, 1][Math.floor(Math.random() * 3)] * V.lane, sp: sp, th: t.tex.height });
+    if (!RUN.toldRocks) { RUN.toldRocks = 1; tip(T.rocks); setTimeout(function () { var el = document.getElementById('tip'); if (el && el.textContent === T.rocks) tip(''); }, 1800); } }
+  function rocksTick(dt, dz) { var R = RUN; if (!R.rocks) return;
+    for (var i = R.rocks.length - 1; i >= 0; i--) { var k = R.rocks[i]; k.z -= dz; var s = V.f / Math.max(0.6, k.z), sc = 0.55 * s / k.th; k.sp.position.set(sx(k.x, k.z), sy(k.z)); k.sp.scale.set(sc); k.sp.gl.alpha = k.done ? 0 : 0.35 + 0.25 * Math.sin(R.t * 8); k.sp.ob.visible = !k.got; k.sp.ob.y = -k.th * (1.25 + 0.08 * Math.sin(R.t * 5)); k.sp.alpha = Math.min(1, (16 - k.z) / 2);
+      if (!k.done && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < 0.55) { k.done = 1;
+        if (R.jy > 0.3) { k.got = 1; R.pts++; hud(); AU.orb(3); goldBurst(k.sp.x, k.sp.y - k.th * k.sp.scale.y * 1.2, 0.6, false); }
+        else { R.stumbleT = 0.35; R.slowT = Math.max(R.slowT, 0.5); AU.crumble(); puff(k.sp.x, k.sp.y, 6); } }
+      if (k.z < 1) { k.sp.destroy(); R.rocks.splice(i, 1); } } }
+  /* his TRAIL of light (the newest one his light has opened) streams behind him while he runs */
+  function trailTick(dt, rx, ry, rw, rh) { var R = RUN; if (S.reduce || R.v < 0.5) return; var id = S.p.tr || 'gold'; G.trT = (G.trT || 0) + dt * (S.lite ? 7 : 14);
+    while (G.trT >= 1) { G.trT--; var x = rx + (Math.random() - 0.5) * rw * 0.35, y = ry - rh * (0.1 + Math.random() * 0.25);
+      if (id === 'stars') G.PB.add({ tex: TX.spark, add: 1, x: x, y: y, vx: (Math.random() - 0.5) * 60, vy: 120 + Math.random() * 80, s0: 0.35, s1: 0.05, life: 0.6, vr: 3 });
+      else if (id === 'sky') G.PB.add({ tex: TX.glowBlue, add: 1, x: x, y: y, vx: (Math.random() - 0.5) * 40, vy: 110 + Math.random() * 60, s0: 0.12, s1: 0.02, life: 0.6 });
+      else if (id === 'comet') G.PB.add({ tex: TX.streak, add: 1, x: x, y: y + 10, vx: 0, vy: 260, s0: 0.5, s1: 0.2, a: 0.7, life: 0.4 });
+      else if (id === 'crown') { G.PB.add({ tex: TX.gold, add: 1, x: x, y: y, vx: (Math.random() - 0.5) * 60, vy: 140, s0: 0.9, s1: 0.1, life: 0.5 }); if (Math.random() < 0.3) G.P.add({ tex: TX.spark, add: 1, x: rx + (Math.random() - 0.5) * rw, y: ry - rh * (0.85 + Math.random() * 0.2), s0: 0.05, s1: 0.4, life: 0.5, w: 1 }); }
+      else G.PB.add({ tex: TX.gold, add: 1, x: x, y: y, vx: (Math.random() - 0.5) * 50, vy: 120 + Math.random() * 60, s0: 0.7, s1: 0.1, a: 0.8, life: 0.45 }); } }
   function draw(dt, reduce) { var R = RUN, w = V.w, h = V.h, t = R.t, dz = R.dz || 0;
     /* parallax: far layers move a little as he changes lanes */
     G.far.tilePosition.x = -V.camX * 18; G.mid.tilePosition.x = -V.camX * 40; G.near.tilePosition.x = -V.camX * 160 - (reduce ? 0 : R.z * 4);
@@ -661,12 +684,12 @@
     G.runner.texture = tex; rs *= mk;
     var rx = sx(R.x, V.zR), ry = sy(V.zR) - R.jy * h * 0.13 - bob;
     G.runner.scale.set(rs * sqx * (2 - land) * flip, rs * sqy * land); G.runner.rotation = rot; G.runner.position.set(rx, ry);
-    var rw = G.runner.width, rh = G.runner.height;
+    var rw = G.runner.width, rh = G.runner.height; rocksTick(dt, dz); trailTick(dt, rx, ry, rw, rh);
     G.shadow.position.set(rx, sy(V.zR) + 2); G.shadow.scale.set(rw * 1.05 * (1 - R.jy * 0.35) / 128, rw * 0.7 * (1 - R.jy * 0.35) / 128 * 1.4); G.shadow.alpha = 0.85 * (1 - R.jy * 0.6);
     /* his light: a glow that grows with the combo, a ring of light from 5 in a row, sparkles streaming off him, speed lines in the Gold Rush */
     var cb = R.combo || 0, gold = R.phase === T.gold;
     G.aura.visible = cb >= 2 || gold; if (G.aura.visible) { G.aura.position.set(rx, ry - rh * 0.45); G.aura.scale.set(rh * (1.25 + Math.min(cb, 10) * 0.07) / 256); G.aura.alpha = Math.min(0.75, 0.2 + cb * 0.07 + (gold ? 0.2 : 0)) * (reduce ? 1 : 0.85 + 0.15 * Math.sin(t * 7)); }
-    G.ring.visible = cb >= 5; if (G.ring.visible) { var rk = rw * 1.7 / 256 * (G.ring.k || 1) * (reduce ? 1 : 1 + 0.06 * Math.sin(t * 5)); G.ring.position.set(rx, ry - rh * 0.3); G.ring.scale.set(rk, rk * 0.3); G.ring.alpha = 0.8; }
+    G.ring.visible = cb >= 5 || (S.p.tr === 'crown' && !reduce); if (G.ring.visible) { var rk = rw * 1.7 / 256 * (G.ring.k || 1) * (reduce ? 1 : 1 + 0.06 * Math.sin(t * 5)); G.ring.position.set(rx, ry - rh * 0.3); G.ring.scale.set(rk, rk * 0.3); G.ring.alpha = 0.8; }
     if (!reduce) { G.emit = (G.emit || 0) + dt * (cb >= 3 ? Math.min(cb, 12) * 4 : 0) + dt * (gold ? 10 : 0);
       while (G.emit >= 1) { G.emit--; G.P.add({ tex: TX.spark, add: 1, x: rx + (Math.random() - 0.5) * rw * 0.6, y: ry - rh * (0.25 + Math.random() * 0.55), vx: (Math.random() - 0.5) * 120, vy: 150 + Math.random() * 170, s0: 0.3 + Math.random() * 0.35, s1: 0.04, life: 0.7 }); }
       G.lines = (G.lines || 0) + dt * (gold || cb >= 6 ? 18 : 0);
@@ -694,7 +717,7 @@
     if (g.ns) { /* the painted gate: sized so the panel on its beam holds a big symbol; the beam sits just above the choices, the pillars outside them */
       var s = Math.max(0.08, Math.min(tw0 * 0.6, Math.max(60, tw0 * 0.42)) / 140), top = tabTop - 335 * s, GH = gb - top, GW = 2 * spg + tw0 * 1.1 + 2 * 250 * s;
       g.ns.scale.set(s); g.ns.width = GW / s; g.ns.height = Math.max(440, GH / s); g.ns.position.set(gx - GW / 2, top);
-      g.pt.scale.set(Math.max(0.3, (140 * s * 0.66) / 96)); g.pt.position.set(gx, top + 212 * s); }
+      g.pt.scale.set(Math.max(0.3, (140 * s * (g.G.prompt && g.G.prompt.he ? 1.05 : 0.66)) / 96)); g.pt.position.set(gx, top + 212 * s); }   /* a symbol to READ fills the panel; a word to hear is smaller */
     else { g.pl.position.set(gx - half - pw / 2, gb - gh); g.pl.width = pw; g.pl.height = gh; g.pr.position.set(gx + half - pw / 2, gb - gh); g.pr.width = pw; g.pr.height = gh;
     g.li.position.set(gx - half - pw * 0.7, gb - gh - lh * 0.75); g.li.width = 2 * half + pw * 1.4; g.li.height = lh;
     var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } g.frame.alpha = g.crossed ? Math.max(0, (zg - 0.9) / 1.2) : Math.max(0, Math.min(1, (34 - zg) / 6)); 
@@ -724,10 +747,11 @@
     if (g.G.kind === 'build' && ok) hear(D.items[g.G.item].clip);
     if (res && res.ev && !R.place) ev(g.G, res.ev);
     else if (R.place && !helped) ev(g.G, { id: g.G.item, ok: ok, first: ok });
-    R.n++; if (ok) { R.pts++; R.combo++; R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
+    R.n++; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
     else { R.combo = 0; if (g.G.kind !== 'build') { AU.crumble(); if (pick) crumble(pick); } R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
     if (!R.place && ok && R.learned.indexOf(g.G.item) < 0 && g.G.isNew) R.learned.push(g.G.item);
     if (g.G.kind === 'look' && !ok) { var pk = pick && pick.c.id; if (pk && LE.looksOf(g.G.item).indexOf(pk) >= 0 && !(R.pairs || []).some(function (q) { return q[0] === g.G.item && q[1] === pk; })) R.pairs = (R.pairs || []).concat([[g.G.item, pk]]); }
+    if (!R.focus && !R.place && !S.reduce && R.phase !== T.gold && Math.random() < 0.45) rock();
     hud(); save(); R.gateT = ok ? 0.9 : 3.8;
     if (R.focus && R.n % 5 === 0 && R.n > 0) { R.paused = true; setTimeout(function () { if (RUN === R) brk(); }, 900); }
     setTimeout(function () { var b = document.getElementById('built'); if (b) b.remove(); }, 1500); }
@@ -756,7 +780,10 @@
     if (R.place) { R.o.place.finish(); save(); stopRun(); var lid = LE.current(S.p); setLook(D.worlds.filter(function (w) { return w.id === worldOf(lid); })[0].look);
       screen('<div class="md-scr" style="background:url(' + titleBg() + ') center/cover"><div class="md-card"><p class="md-line">' + E(T.placed) + '</p><div class="md-row">' + levelPills(lid) + '</div><div class="md-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-md="placed"') : '') + K.quiet('Pick a level', 'data-md="map"') + '</div></div>' + toolsHtml() + '</div>', 'placed');
       say(T.placed, { drop: 1 }); return; }
-    var fin = R.o.run.finish(now); save(); var lid2 = R.lid, missed = R.missed.slice(0, 4), learned = R.learned.slice(0, 6), pairs = (R.pairs || []).slice(0, 2); stopRun();
+    var fin = R.o.run.finish(now);
+    /* the fun layer: his light adds up, his best streak on this level, and a new trail when his light reaches it */
+    var lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + (R.pts || 0)); S.p.bs = S.p.bs || {}; var best = R.best || 0, rec = best >= 3 && best > (S.p.bs[R.lid] | 0); if (rec) S.p.bs[R.lid] = best;
+    var newT = D.trails.filter(function (t) { return t.at > lt0 && t.at <= S.p.lt; }).pop(), nextT = D.trails.filter(function (t) { return t.at > S.p.lt; })[0]; if (newT) S.p.tr = newT.id; save(); var lid2 = R.lid, missed = R.missed.slice(0, 4), learned = R.learned.slice(0, 6), pairs = (R.pairs || []).slice(0, 2); stopRun();
     var seenHe = {}; learned = learned.filter(function (i) { var h = D.items[i].he; if (seenHe[h]) return false; seenHe[h] = 1; return true; }); var sentence = 'Today you learned: ';
     var chips = learned.map(function (i) { var it = D.items[i]; return K.quiet(it.he, 'data-md="hearit" data-clip="' + (clipOf(it) || '') + '" aria-label="Hear ' + E(it.name) + '"', 'he'); }).join('') +
       '</div><div class="md-learned">' + pairs.map(function (p) { return '<span class="md-line" style="flex-basis:100%">the difference between ' + heSpan(D.items[p[0]].he) + ' and ' + heSpan(D.items[p[1]].he) + '</span>'; }).join('');
@@ -766,10 +793,12 @@
     /* the stars fly in one by one (a chime each); Zeidy Shlomo waves from the camp */
     var starRow = !st ? '' : '<div class="md-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map(function (k) { return '<i class="' + (k < st ? '' : 'off') + '" style="animation-delay:' + (0.35 + k * 0.45) + 's">⭐</i>'; }).join('') + '</div>';
     for (var sk = 0; sk < st; sk++) setTimeout(function (k) { return function () { if (S.screen === 'end') AU.hit(k * 3); }; }(sk), 380 + sk * 450);
-    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + '<div class="md-row">' + K.pill('rank', stars(fin.stars)) + K.pill('subj', D.level(lid2).title) + K.pill('rank', '⭐ ' + R.pts) + '</div>' +
+    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + '<div class="md-row">' + K.pill('rank', stars(fin.stars)) + K.pill('subj', D.level(lid2).title) + K.pill('rank', '✨ +' + R.pts + ' light') + '</div>' +
+      '<div class="md-row">' + (best >= 2 ? K.pill('subj', 'Best streak ' + best) : '') + (rec ? K.pill('now', T.record) : '') + (nextT ? K.pill('prog', (nextT.at - S.p.lt) + ' light to ' + nextT.name) : '') + '</div>' +
+      (newT ? '<p class="md-line md-unlock">✨ ' + E(T.trail) + ' ' + E(newT.name) + '</p>' : '') +
       (learned.length ? '<p class="md-line">' + E(sentence) + '</p><div class="md-learned">' + chips + '</div>' : reviewed) + tb +
       '<div class="md-row">' + K.main('Play again', 'data-md="again"') + K.quiet('Pick a level', 'data-md="map"') + K.quiet(WORDS.close || 'Close', 'data-md="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
-    say(T.end, { drop: 1 }); if (missed.length) teachWire(missed);
+    say(T.end, { drop: 1 }); if (missed.length) teachWire(missed); if (newT || rec) setTimeout(function () { if (S.screen === 'end') AU.goldRush(); }, 1900);
     post({ t: 'done', lv: lid2, stars: fin.stars, w: worldOf(lid2) }); }
   /* TEACH IT BACK: drag (or tap, then tap) each item he missed to its match */
   function teachHtml(ids) { var R2 = LE.shuffle(ids, Math.random); return '<div class="md-tb"><div class="md-col">' + ids.map(function (i) { return '<div class="md-chip he" data-tb="' + i + '" tabindex="0" role="button" aria-label="' + E(D.items[i].name) + '">' + E(D.items[i].he) + '</div>'; }).join('') + '</div><div class="md-col">' +
