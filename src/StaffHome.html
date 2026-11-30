@@ -593,7 +593,7 @@ function schoolHTML(){ var d=S0(), boys=(d.boys||[]).filter(function(b){ return 
   h+=toolList('People',['famall','staff','classes']);
   return h; }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-sc]'); if(!b) return; e.preventDefault();
-  if(b.dataset.sc==='music'){ var off=!!S0().musicOff; if(!confirm('Turn music '+(off?'ON':'OFF')+' for every boy in the school?')) return; var m=q('#app [data-act=music]'); if(m) m.click(); setTimeout(function(){ if(S.area==='school') draw(); },900); } });
+  if(b.dataset.sc==='music'){ var m=q('#app [data-act=music]'); if(m) m.click(); setTimeout(function(){ if(S.area==='school') draw(); },900); } });
 function area(v){ S.area=v; S.from=v; draw(); }
 /* open a feature by pressing its own button */
 function after(sel,fn,tries){ var n=0; (function w(){ var el=q(sel); if(el) return fn(el); if(++n<(tries||25)) setTimeout(w,120); })(); }
@@ -799,10 +799,40 @@ html body .chip em{color:inherit!important;font-style:normal;font-weight:700;mar
 /* the home's three start buttons: the same action button, a little larger */
 html body #sh-page .skx-btn.skx-big,.skx-big{min-height:52px!important;font-size:15px!important;justify-content:flex-start!important;padding:10px 16px!important}
 .skx-big *{background:none!important;color:inherit!important;box-shadow:none!important}
+/* Reports: number tags, one bar color, report tiles as even cards */
+html body #sh-page .rp-row .skx-n{min-width:34px;height:28px;border-radius:4px!important;display:inline-grid;place-items:center;padding:0 8px;font:700 14px/1 system-ui,'Segoe UI',sans-serif!important}
+html body #sh-page .rp-row .skx-red.skx-n::before{display:none}
+html body #sh-page .rp-bar .t i{background:#1D4ED8!important}
+html body #sh-page .td-card.need{border-color:var(--sk-line2)!important}
+html body #sh-page .tile.skx-btn{display:flex!important;flex-direction:row;align-items:flex-start!important;justify-content:flex-start;text-align:left;padding:14px 16px!important;min-height:92px!important;height:100%!important;width:100%;box-sizing:border-box}
+html body #sh-page .tile.skx-btn b{font:700 15px/1.25 system-ui,'Segoe UI',sans-serif!important;color:var(--sk-ink)!important}
+html body #sh-page .tile.skx-btn small{font:500 13px/1.4 system-ui,'Segoe UI',sans-serif!important;color:#4B5563!important}
+/* School: the three cards */
+html body #sh-page .sc-stat.skx-card{display:flex!important;align-items:flex-start!important;justify-content:flex-start;text-align:left;padding:14px 16px!important;min-height:84px!important;border-radius:10px!important;width:100%;box-sizing:border-box;border:1px solid var(--sk-line2)!important}
+html body #sh-page .sc-stat.skx-card:hover{background:#F9FAFB!important;border-color:var(--sk-line)!important}
+html body #sh-page .sc-stat.skx-card b{font:700 16px/1.3 system-ui,'Segoe UI',sans-serif!important;color:var(--sk-ink)!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}
+html body #sh-page .sc-stat.skx-card small{font:500 13px/1.4 system-ui,'Segoe UI',sans-serif!important;color:#4B5563!important;margin-top:4px}
+/* the staff pop-up panels */
+html body #app aside.skx-dr{color:var(--sk-ink)}
+html body #app aside.skx-dr .soft,html body #app aside.skx-dr p{color:#4B5563!important}
+html body #app aside.skx-dr h2,html body #app aside.skx-dr h4,html body #app aside.skx-dr label{color:var(--sk-ink)!important}
+html body #app aside.skx-dr .ycs,html body #app aside.skx-dr .sxc{border:1px solid var(--sk-line2)!important;border-radius:10px!important;box-shadow:none!important}
+html body #app aside.skx-dr .sxchips span{background:var(--sk-bg)!important;color:#4B5563!important;border:1px solid var(--sk-line2)!important;border-radius:4px!important}
+html body #app aside.skx-dr hr,html body #app aside.skx-dr .sep,html body #app aside.skx-dr .sec{border-color:var(--sk-line2)!important}
+html body #app aside.skx-dr .ycwork,html body #app aside.skx-dr .ycwork.none,html body #app aside.skx-dr .ycsum div{background:var(--sk-bg)!important;border:1px solid var(--sk-line2)!important}
+html body #app aside.skx-dr button.skx-btn{width:auto!important;margin:4px 6px 4px 0!important;display:inline-flex!important}
+html body #app aside.skx-dr button.skx-pill{margin:3px 4px 3px 0!important;font-weight:600!important}
+html body #app aside.skx-dr button.skx-pill.on{background:var(--sk-navy)!important;border-color:var(--sk-navy)!important;color:#fff!important}
+html body #app aside.skx-dr button.skx-pill.on *{color:#fff!important}
+html body #app aside.skx-dr .dh .skx-circ{font-size:16px!important;flex:none}
+html body #app aside.skx-dr select,html body #app aside.skx-dr input:not([type=checkbox]):not([type=radio]),html body #app aside.skx-dr textarea{border:1px solid var(--sk-line)!important;border-radius:8px!important;background:#fff!important;color:var(--sk-ink)!important;min-height:36px;box-shadow:none!important}
+html body #app aside.skx-dr .sxpick,html body #app aside.skx-dr .ycpick{border-color:var(--sk-line2)!important}
+html body #app aside.skx-dr .sxpick button.on{background:#F3F4F6!important}
 /* color key */
 #skx-key{position:fixed;top:56px;right:16px;z-index:99999;width:340px;background:#fff;border:1px solid var(--sk-line);border-radius:10px;box-shadow:0 12px 30px rgba(17,24,39,.14);padding:14px 16px;font:14px/1.4 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 #skx-key h4{margin:0 0 10px;font-size:15px}#skx-key div{display:flex;align-items:center;gap:10px;margin:6px 0}#skx-key .skx-tag{min-width:112px;text-align:center}#skx-key .skx-ex .skx-tag{min-width:0}#skx-key .skx-ex .skx-tag{min-width:0}
 `; document.head.appendChild(s); }
+const SKXPILL='[data-yc=allboys],[data-yc=bboy],[data-yc=bgrp],[data-yc=boy],[data-yc=day],[data-yc=live],[data-yc=min],[data-yc=nboy],[data-yc=ndays],[data-yc=ndoor],[data-yc=rboy],[data-yc=rcls],[data-yc=rday],[data-yc=rdoor],[data-yc=rwhen],[data-sx=cboy]';   /* the panels' choices: pills */
 const NOEMOJI=true;   /* Moshe 2026-11-30: the Head of School may want the emojis back. Set this to false and the staff pages keep every emoji (top bar, buttons, headings). */
 const strip=t=>!NOEMOJI?String(t).trim():String(t).replace(/^[\s←-⯿☀-➿️‍\u{1F000}-\u{1FAFF}▶]+/u,'').replace(/[\s→›]+$/u,'').trim();
 const words=b=>{ if(b.dataset.skx) return; b.dataset.skx=1; [...b.childNodes].forEach(n=>{ if(n.nodeType===3) n.textContent=strip(n.textContent)?' '+strip(n.textContent):''; else if(n.tagName==='I'&&/^[^A-Za-z]*$/.test(n.textContent)) n.remove(); }); };
@@ -819,7 +849,8 @@ document.querySelectorAll('#sh-needs .nm').forEach(b=>{ b.classList.add('skx-btn
 document.querySelectorAll('#sh-needs small').forEach(s=>{ [...s.childNodes].forEach(n=>{ if(n.nodeType===3&&/^,\s*$/.test(n.textContent)) n.textContent=''; }); });
 document.querySelectorAll('#sh-needs .nd').forEach(n=>{ const b=n.querySelector('span>b'); if(b&&!b.dataset.skx&&/not worked today/.test(b.textContent)){ b.dataset.skx=1; b.insertAdjacentHTML('beforebegin','<span class="skx-tag skx-gray" style="margin-right:8px">Not started</span>'); } });
 document.body.classList.toggle('skx-noemoji',NOEMOJI);
-document.querySelectorAll('.st-b button,.st-head button,[data-st=add]').forEach(b=>{ b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('.st-b button,.st-head button:not(.chip),[data-st=add]').forEach(b=>{ b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('.chip.skx-btn').forEach(b=>b.classList.remove('skx-btn'));
 document.querySelectorAll('.st-b .lvb').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
 /* pills */
 document.querySelectorAll('.chip').forEach(b=>{ b.classList.add('skx-pill'); words(b); });
@@ -832,6 +863,27 @@ document.querySelectorAll('.td-row .td-stat').forEach(s=>{ if(/No answers yet/.t
 const NB=['blue','green','gray','green','blue']; document.querySelectorAll('.td-nums .td-num').forEach((n,i)=>n.classList.add('skx-n-'+NB[i]));
 /* the tool list rows: words only, the whole row is the button */
 document.querySelectorAll('.sh-tlist>button').forEach(b=>{ const em=b.querySelector('em'); if(em) em.style.cssText='color:#9CA3AF;font-style:normal;font-size:18px'; });
+/* Reports (Moshe 2026-11-30): Open / See the tree / On the tree are plain buttons; the number squares are key tags
+   (moved = Done green, stuck = Needs help red, not moved = Not started gray, most-climbed = Done green); emojis in the small lines go with NOEMOJI */
+document.querySelectorAll('.rp-row button:not(.nmb),.rp-bar button').forEach(b=>{ b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('.rp-row .n').forEach(n=>{ if(n.dataset.skx) return; n.dataset.skx=1; const bg=n.style.background||'', card=n.closest('.td-card'), h=card&&card.querySelector('h2'), stuck=/C8402F|200, 64, 47/i.test(bg)||/stuck/i.test(h?h.textContent:''), still=/not moving/i.test(h?h.textContent:'');
+ n.style.background=''; n.classList.add('skx-tag','skx-'+(stuck?'red':still?'gray':'green'),'skx-n'); });
+if(NOEMOJI) document.querySelectorAll('.rp-row small,.rp-bar b,#rp-body .td-ok').forEach(x=>{ if(x.dataset.skx) return; x.dataset.skx=1; [...x.childNodes].forEach(n=>{ if(n.nodeType===3) n.textContent=n.textContent.replace(/[☀-➿\u{1F300}-\u{1FAFF}️]\s?/gu,'').replace(/\s+$/,''); }); });
+/* School (Moshe 2026-11-30): the three cards are the same white card (no icons); Music shows an On (Done green) / Off (Not started gray) tag,
+   store orders to hand out a Waiting on you tag; the card words stay */
+document.querySelectorAll('#sh-page .sc-stat').forEach(c=>{ c.classList.add('skx-btn','skx-card'); words(c); const i=c.querySelector('i'); if(i&&NOEMOJI) i.remove();
+ const b=c.querySelector('b'); if(!b||b.dataset.skx) return; b.dataset.skx=1;
+ if(c.dataset.sc==='music'){ const on=!/is off/.test(b.textContent); b.innerHTML='Music <span class="skx-tag skx-'+(on?'green':'gray')+'">'+(on?'On':'Off')+'</span>'; }
+ else if(c.classList.contains('warn')) b.insertAdjacentHTML('beforeend',' <span class="skx-tag skx-yellow">Waiting on you</span>'); });
+/* The staff pop-up panels (Moshe 2026-11-30): Your Classes & Bucket, Assign work, Bucket, Who gets what, Edit class.
+   Choices (days, boys, groups, doors, minutes ...) are pills (picked = dark navy); ✕ is a circle; every other button is the one plain
+   action button (Save too: no dark main button); lesson lists stay plain rows. Sections get a thin gray frame, notes no key color. */
+document.querySelectorAll('#app aside.drawer').forEach(d=>{ if(!(d.classList.contains('ycp')||d.querySelector('[data-sx=cboy]'))) return; d.classList.add('skx-dr');
+ d.querySelectorAll('button').forEach(b=>{ if(b.closest('.sxpick')||b.dataset.yc==='pick'||b.dataset.sx==='pick') return;
+  if(b.matches('.dh .x,[data-act=close]')){ b.classList.add('skx-circ'); b.textContent='✕'; return; }
+  if(b.matches(SKXPILL)){ b.classList.add('skx-pill'); b.classList.remove('skx-btn'); const f=b.firstChild; if(NOEMOJI&&f&&f.nodeType===3) f.textContent=f.textContent.replace(/^[\s☀-➿️‍\u{1F000}-\u{1FAFF}]+/u,''); return; }
+  b.classList.remove('big','a','b','c','q'); b.classList.add('skx-btn'); words(b); });
+ d.querySelectorAll('h2,h4,label,.soft,p').forEach(h=>{ if(h.dataset.skx||!NOEMOJI) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); }); });
 /* headings without emojis */
 document.querySelectorAll('h1,h2,h3').forEach(h=>{ if(h.dataset.skx) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); });
 /* color key panel (shown in the picture when SKX_KEY is set) */

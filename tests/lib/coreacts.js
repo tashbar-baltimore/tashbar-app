@@ -254,6 +254,17 @@ module.exports = async function (pg, shots) {
       { /* a starter's own words (two "the") must not count against his answer (found in READ.LIT.L05.01, 2026-11-30) */
         const st = { type: 'write', q: 'Finish it.', start: 'Chananya wanted the waterfall, but Abba missed the exit. So', keys: [['map']], min: 4, max: 20, model: 'Chananya wanted the waterfall, but Abba missed the exit. So he read the map. They got to the waterfall.' };
         if (OBK.err(st, 'E45')) out.bad.push('write: the starter\'s "the" words counted against his own answer (' + OBK.err(st, 'E45') + ')'); }
+      { /* quote check (KIT-WISHLIST line 27): marks around only the spoken words, the end mark inside, a speaker tag outside */
+        const qd = { type: 'write', what: 'sentence', q: 'Write what Tzvi whispers.', keys: [['duck']], min: 4, max: 15, quote: true, model: '“Look at the duck!” Tzvi whispered.' };
+        if (OBK.err(qd, 'B23')) out.bad.push('write quote: good data was refused (' + OBK.err(qd, 'B23') + ')');
+        if (!OBK.err(Object.assign({}, qd, { model: 'Tzvi whispered look at the duck.' }), 'B23')) out.bad.push('write quote: a model with no quotation marks was not refused');
+        ['“Look at the duck!” Tzvi whispered.', 'Tzvi whispered, "Look at the duck!"', '"Look at the duck," Tzvi whispered to Abba.', '“Is that a duck?” asked Tzvi.'].forEach(x => { if (!judge(qd, x).ok) out.bad.push('write quote: a right line of dialogue was refused: ' + x + ' (' + judge(qd, x).msg + ')'); });
+        [['Tzvi said look at the duck.', /Put quotation marks/], ['“Look at the duck, said Tzvi.”', /only the spoken words/], ['"Look at the duck", Tzvi whispered.', /comma goes inside/], ['"Look at the duck" Tzvi whispered.', /end the spoken words/],
+         ['"Look at the duck! Tzvi whispered.', /in pairs/], ['"Look at the duck!" he wanted to see it.', /Add who said it/]].forEach(([x, re]) => { const r = judge(qd, x); if (r.ok || !re.test(r.msg || '')) out.bad.push('write quote: "' + x + '" must get the tip ' + re + ', got "' + r.msg + '"'); });
+        ['“Look,” whispered Tzvi, “a duck!”', 'Abba said, “Sit down.” Tzvi whispered, “Look at the duck!”', '“Shh, look at the duck!” Tzvi whispered.', '“Look at the duck!” Tzvi whisperd.', '“Look at the duck!” Tzvi muttered.', '“I said look at the duck!” Tzvi whispered.'].forEach(x => { if (!judge(qd, x).ok) out.bad.push('write quote: a right line was refused: ' + x + ' (' + judge(qd, x).msg + ')'); });
+        [['Tzvi whispered “Look at the duck!”', /comma after who/], ['Tzvi whispered that "the duck is here."', /exact words/], ['“Look at the duck.” Tzvi whispered.', /comma, not a period/], ['Tzvi whispered, "Look at the duck!".', /extra/], ['Tzvi whispered, "Look at the duck,"', /period, ! or \?/],
+         ['“Look at the duck, said Tzvi.” Abba said.', /only the spoken words/], ["Tzvi whispered, 'Look at the duck!'", /double/]].forEach(([x, re]) => { const r = judge(qd, x); if (r.ok || !re.test(r.msg || '')) out.bad.push('write quote: "' + x + '" must get the tip ' + re + ', got "' + r.msg + '"'); });
+        const plain = Object.assign({}, qd, { quote: false, model: 'Tzvi whispered that he saw a duck.' }); if (!judge(plain, 'Tzvi whispered that he saw a duck.').ok) out.bad.push('write quote: without quote:true no marks are needed'); }
       { /* missing-word trap (KIT-WISHLIST line 20): {adj:true} matches only words that touch, so "went to shul" is fine and "went shul" gets a soft note */
         const mw = { type: 'write', what: 'sentence', q: 'Where did you go?', keys: [['shul']], min: 3, max: 12, model: 'I went to shul with Abba.', traps: [{ adj: true, w: ['went shul'] }] };
         if (OBK.err(mw, 'B23')) out.bad.push('write missing-word: good data was refused (' + OBK.err(mw, 'B23') + ')');
@@ -694,8 +705,9 @@ module.exports = async function (pg, shots) {
         if (st === 'do' || st === 'your') { const k = p.ob.kit, d = k.acts[k.i], key = st + k.i;
           if (key !== lastKey) { lastKey = key; out.kinds[d.type] = (out.kinds[d.type] || 0) + 1; await sleep(20);
             if (document.documentElement.scrollWidth > innerWidth + 1) { err = d.type + ': scrolls sideways at ' + innerWidth + ' px'; break; }
-            const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
-            if (small.length) { err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ')'; break; }
+            const tiny = () => [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
+            let small = tiny(); if (small.length) { await sleep(400); small = tiny(); }   /* a screen that is still animating in (or a word still snapping into place) is measured again: only a target that STAYS under 44 px fails */
+            if (small.length) { const r = small[0].getBoundingClientRect(); err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ', ' + Math.round(r.width) + 'x' + Math.round(r.height) + ')'; break; }
             if (d.type === 'edit') { const hid = [...app.querySelectorAll('.cke-w[data-obk=w]')].filter(el => el.textContent.length > 3).find(el => { const r = el.getBoundingClientRect(); return [r.left + 1, r.right - 1].some(x => { const h = document.elementFromPoint(x, r.top + r.height / 2); return h && h.closest('.cke-w') && h.closest('.cke-w') !== el; }); });
               if (hid) { err = 'edit: the edge of "' + hid.textContent + '" is covered by the word next to it (a tap there hits the wrong word)'; break; } }
           if (d.type === 'organizer') out.shapes = Object.assign(out.shapes || {}, { [d.shape]: 1 });
