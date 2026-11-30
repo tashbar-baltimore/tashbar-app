@@ -460,7 +460,7 @@ module.exports = async function (pg, shots) {
       const stage = document.createElement('div'); stage.className = 'cka-vtext'; stage.hidden = true; document.body.appendChild(stage);   /* the voice screen is "on" while these taps run (the reader stops when it is gone) */
       if (md) md.getUserMedia = function () { asked++; return Promise.reject(new Error('no')); };
       const s = OBK.init(V), sayAt = () => OBK.say(Object.assign({ say: 'Listen to the reader read the scoops.' }, V), s);
-      if (TLCORE.voiceMic !== false || !s.nomic) out.bad.push('voice: the microphone must be OFF until the HoS decides (TLCORE.voiceMic false, nothing recorded)');
+      if (!s.nomic) out.bad.push('voice: recording is taken out (HoS 2026-11-30): nothing may be recorded');
       if (sayAt() !== 'Listen to the reader read the scoops.') out.bad.push('voice: on the first step the orange line must be the lesson\'s own say');
       T.tap(V, s, 'go'); if (s.step !== 0) out.bad.push('voice: he must hear the reader to the end before going on');
       T.tap(V, s, 'model'); if (s.heard || s.play !== 'good') out.bad.push('voice: tapping the reader must not count until the reader has finished');
@@ -473,7 +473,7 @@ module.exports = async function (pg, shots) {
       const g = T.tap(V, s, 'pick', String(1 - s.good)); if (g !== 'miss' || !/middle of a scoop/.test(s.msg || '') || !s.off[1 - s.good]) out.bad.push('voice: picking the broken reader must be a miss that says why');
       T.tap(V, s, 'pick', String(s.good)); if (s.step !== 2) out.bad.push('voice: picking the good reader did not open his turn');
       T.tap(V, s, 'go'); if (!s.rec) out.bad.push('voice: Start did not start his reading');
-      if (asked) out.bad.push('voice: the browser was asked for the microphone while it is off');
+      if (asked) out.bad.push('voice: the browser was asked for the microphone (recording is taken out, HoS 2026-11-30)');
       if (!/Tap Done/.test(sayAt())) out.bad.push('voice: while he reads the orange line must say to tap Done at the end');
       if (T.tap(V, s, 'stop') !== undefined || s.rec || s.step !== 2 || !/Too fast/.test(s.msg || '')) out.bad.push('voice: Done right away (faster than anyone reads) must say to read every word, never a miss, and start that read over');
       T.tap(V, s, 'go'); s.t0 = Date.now() - 12000; T.tap(V, s, 'stop'); if (s.step !== 3 || !(s.sec[0] >= 11.9)) out.bad.push('voice: the first read did not save its time and move to the hard words');
@@ -487,18 +487,10 @@ module.exports = async function (pg, shots) {
       const s0 = OBK.init(V), v0 = T.view(V, s0, {});
       if ((v0.match(/class="cka-vsc"/g) || []).length !== 4) out.bad.push('voice: the scoops must show as 4 groups');
       if (/[\/]/.test(v0.replace(/<\/[a-z]+>/g, ''))) out.bad.push('voice: a scoop mark (/) is printed on screen');
-      /* the HoS may turn the microphone on later: then each read is recorded in memory only, "Hear mine" plays it, and the microphone stops */
-      if (md && window.MediaRecorder) { const MR0 = window.MediaRecorder; let started = 0, stopped = 0; const track = () => ({ getTracks: () => [{ stop() { stopped++; } }] });
-        window.MediaRecorder = function () { const me = this; me.state = 'inactive'; me.mimeType = 'audio/webm'; me.start = () => { started++; me.state = 'recording'; }; me.stop = () => { me.state = 'inactive'; me.ondataavailable({ data: new Blob(['x'], { type: 'audio/webm' }) }); me.onstop(); }; };
-        md.getUserMedia = () => Promise.resolve(track());
-        TLCORE.voiceMic = true; const m = OBK.init(V); m.heard = true; T.tap(V, m, 'go'); m.h = { 0: 1, 1: 1 }; T.tap(V, m, 'pick', String(m.good)); T.tap(V, m, 'go'); await sleep(30);
-        m.t0 = Date.now() - 8000; T.tap(V, m, 'stop'); await sleep(30);
-        if (m.nomic || !started || !/data-obk="mine"/.test(T.view(V, m, {}))) out.bad.push('voice: with the microphone on, his reading must be recorded and "Hear mine" offered');
-        if (!stopped) out.bad.push('voice: with the microphone on, Done must stop the microphone');
-        stopped = 0; let resolve; md.getUserMedia = () => new Promise(x => { resolve = x; });
-        const m2 = OBK.init(V); m2.heard = true; T.tap(V, m2, 'go'); m2.h = { 0: 1, 1: 1 }; T.tap(V, m2, 'pick', String(m2.good)); T.tap(V, m2, 'go'); T.tap(V, m2, 'stop'); resolve(track()); await sleep(30);
-        if (!stopped) out.bad.push('voice: Done before the browser answered must still stop the microphone when it answers');
-        TLCORE.voiceMic = false; window.MediaRecorder = MR0; OBK.init(V); }
+      /* recording is taken out (HoS 2026-11-30): even with an old switch set, nothing asks for the microphone */
+      { asked = 0; TLCORE.voiceMic = true; const m = OBK.init(V); m.heard = true; T.tap(V, m, 'go'); m.h = { 0: 1, 1: 1 }; T.tap(V, m, 'pick', String(m.good)); T.tap(V, m, 'go'); await sleep(30);
+        if (asked || !m.nomic || /data-obk="mine"/.test(T.view(V, m, {}))) out.bad.push('voice: recording must stay out even if TLCORE.voiceMic is set');
+        delete TLCORE.voiceMic; OBK.init(V); }
       if (md) md.getUserMedia = gum;
       { const sp = TLCORE.voiceSpoken, g1 = sp(V, 'good').str, b1 = sp(V, 'bad').str, r1 = sp({ text: 'Avi ran home fast.' }, 'bad').str;
         if (!/Moshe, baked muffins, in the kitchen, on Friday/.test(g1)) out.bad.push('voice: the good reader must pause at the end of each scoop (got "' + g1 + '")');
