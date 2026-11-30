@@ -69,9 +69,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     today: 'Times as many: copies of the small amount',
     why: 'At the matzah bakery, times as many tells you who rolled how many.',
     hook: { kind: 'notice',
-      m: { type: 'emoji', group: 2, n: 6, e: '🫓' },
-      t: 'At the matzah bakery, Chaim rolled 2 matzos. Nissim rolled these 6.',
-      q: 'Look at Nissim\'s pairs. What do you notice?',
+      m: { type: 'photo', id: 'r1-bakery-matzah-boys', file: 'r1-bakery-matzah-boys.webp', w: 1100, h: 619, alt: 'Boys rolling round matzos at a floured table in a matzah bakery' },
+      t: 'At the matzah bakery, Chaim rolled 2 matzos. Nissim rolled 6.',
+      q: 'How many of Chaim\'s 2 fit in Nissim\'s 6?',
       pay: 'Each pair is Chaim\'s 2. *3* pairs: 6 is *3 times as many* as 2.' },
     learn: [
       { t: '*Times as many* means copies of the small amount.',
@@ -91,18 +91,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Find Ezra\'s amount first.', 'More means take away Dovid\'s amount.'] } }
     ],
     play: [
-      { type: 'match', q: 'These equations start with the big amount.',
-        pairs: [['12 is 3 times as many as 4', '12 = 3 × 4'], ['7 is 3 more than 4', '7 = 4 + 3'], ['12 is 8 more than 4', '12 = 4 + 8']],
-        say: 'Match each sentence to its equation.',
-        how: ['Times as many: look for ×.', 'More than: look for +.'],
-        why: { q: 'Why is 12 = 4 + 8 not times as many?', o: ['It adds 8 more: no copies', 'It has no 3 in it', '12 is too small'], a: 'It adds 8 more: no copies' } },
+      { type: 'barmodel', story: 'Erev Pesach, step 1. On Monday, Shimon\'s team baked 9 trays of matzos. On Tuesday they baked 4 times as many. How many trays on Tuesday?',
+        shape: 'times', vals: { small: 9, times: 4 }, ask: 'big', unit: 'trays', names: { big: 'Tuesday', small: 'Monday' },
+        say: 'Build the bars for Monday and Tuesday. Then solve.',
+        how: ['Monday is one bar of 9.', 'Tuesday is 4 copies of Monday\'s bar.', 'Like this: 3 times as many as 5 is 5 + 5 + 5 = 15.'],
+        why: { q: 'Why do we multiply 9 by 4?', o: ['Tuesday is 4 copies of 9', 'We add 4 more trays', '9 is bigger than 4'], a: 'Tuesday is 4 copies of 9' } },
+      { type: 'balance', q: 'Step 2. Tuesday baked 36 trays (20 + 16). Monday baked 9. How many MORE on Tuesday?',
+        left: [20, 16], right: [9, '?'], pool: [20, 7, 4, 13],
+        say: 'Add trays to Monday until both sides weigh the same.',
+        how: ['Tuesday is 36. Monday is 9.', 'More means: what do we add to 9 to get 36? You may use 2 blocks.', 'Like this: 20 is 15 more than 5, since 5 + 15 = 20.'],
+        why: { q: 'Why is the answer 27, not 4?', o: ['More means the difference: 36 minus 9', '4 is too small to weigh', 'We always pick the biggest block'], a: 'More means the difference: 36 minus 9' } },
       { type: 'write', q: 'At the bakery, Eli packed 30 matzos. Zev packed 5.', find: 'Eli packed how many times as many as Zev?', what: 'answer',
         keys: [{ w: ['6', 'six'], tip: 'Divide 30 by 5.' }, { w: ['times'], tip: 'Use the words times as many.' }],
         traps: [{ w: ['Zev packed 6'], tip: 'Eli packed more. Start with Eli.' }],
         min: 5, max: 16, model: 'Eli packed 6 times as many matzos as Zev.',
         say: 'Write how many times as many matzos Eli packed.',
         how: ['Divide the big amount by the small one.', 'Start with Eli: he packed more.'] },
-      { type: 'edit', mis: true, t: 'Yehuda rolled 6 matzos: we counted. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
+      { type: 'edit', mis: true, q: 'Gedalya wrote a note about the bakery. One number in it is wrong.', t: 'Yehuda rolled 6 matzos: we counted. Tzvi rolled 3 times as many. So Tzvi rolled 9 matzos.',
         fix: [{ at: '9', to: '18', o: ['3', '12'], why: 'Times as many: 3 copies of 6 make 18.' }],
         say: 'Fix the wrong number in the bakery note.',
         how: ['Read each number in the note.', 'How many copies of 6?'],
@@ -177,7 +182,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   (D['MATH.OPS.L05.02'] = D['MATH.OPS.L05.02'] || {}).f = LD_STEPS;
   if (D['MATH.OPS.L05.05']) delete D['MATH.OPS.L05.05'].f;
   SKILL('MATH.OPS.L05.02', 'Share the biggest place first. 1 thousand is 10 hundreds. Then tens, then ones.\nWhat is left trades down to the next place. Bring down the next digit.\nNot enough to share? Write 0 on top. The remainder is smaller than the number you divide by.\nType it like 23 R4. Nothing left? Type just the number.');
-  SKILL('MATH.OPS.L05.04', 'Times as many: multiply the small amount.\nKnow the big amount? Divide to find the small one, or how many times.\nHow many MORE? Find both amounts, then subtract.');
+  SKILL('MATH.OPS.L05.04', 'Times as many: copies of the small amount, so multiply. Like this: 4 times as many as 3 is 3 x 4 = 12.\nKnow the big amount? Divide. Like this: 24 is how many times 3? 24 / 3 = 8.\nHow many MORE? Find both amounts, then subtract. Like this: 5, and 4 times as many is 20. 20 - 5 = 15 more.');
   SKILL('MATH.OPS.L05.05', 'Divide first. Then ask what the leftover means.\nEveryone needs a place? Add one more. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away.');
 
 })(window.ONE_BITE, window.TL_DO);
