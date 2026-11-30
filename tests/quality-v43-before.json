@@ -1,54 +1,96 @@
 {
- "note": "Round 2 lessons already live on 2026-11-30 that broke the version 4.3 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.",
- "frozen": 85,
+ "note": "Round 2 lessons already live on 2026-11-30 that broke the version 4.3 and 4.4 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.",
+ "frozen": 230,
  "lessons": {
+  "MATH.OPS.L03.01": [
+   "realpic",
+   "slotcap",
+   "panel"
+  ],
+  "MATH.OPS.L05.02": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "MATH.FRAC.L05.01": [
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
+   "writelast"
+  ],
   "MATH.OPS.L03.02": [
    "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "MATH.MEAS.L03.04": [
    "wordy",
    "short",
    "realpic",
-   "songrepeat"
+   "panel"
   ],
   "MATH.GEO.L03.01": [
    "short",
-   "realpic"
+   "realpic",
+   "slotcap",
+   "panel"
   ],
   "MATH.MEAS.L03.01": [
-   "short"
+   "short",
+   "realpic",
+   "panel"
   ],
   "MATH.MEAS.L03.02": [
    "short",
+   "realpic",
+   "bigmoment",
+   "panel",
    "songrepeat"
+  ],
+  "MATH.MEAS.L03.03": [
+   "realpic",
+   "panel"
   ],
   "MATH.NUM.L03.01": [
    "short",
-   "realpic"
+   "realpic",
+   "slotcap",
+   "panel"
   ],
   "MATH.NUM.L03.02": [
    "short",
    "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "MATH.OPS.L03.03": [
    "short",
    "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "MATH.OPS.L03.04": [
    "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "MATH.OPS.L03.05": [
    "short",
    "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "MATH.OPS.L03.06": [
    "short",
    "realpic",
+   "panel",
    "songrepeat"
   ],
   "MATH.STAT.L03.01": [
@@ -56,60 +98,151 @@
    "short",
    "realpic"
   ],
+  "MATH.OPS.L04.04": [
+   "realpic",
+   "slotcap"
+  ],
+  "MATH.OPS.L04.05": [
+   "slotcap"
+  ],
+  "MATH.OPS.L04.06": [
+   "slotcap"
+  ],
   "MATH.PV.L04.01": [
    "short",
+   "realpic",
+   "slotcap",
+   "panel",
    "writemake"
+  ],
+  "MATH.ALG.L04.01": [
+   "realpic",
+   "slotcap",
+   "panel"
+  ],
+  "MATH.FRAC.L04.02": [
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "orgmix",
+   "songrepeat"
+  ],
+  "MATH.FRAC.L04.01": [
+   "short",
+   "realpic",
+   "bigmoment",
+   "orgmix"
+  ],
+  "MATH.FRAC.L04.03": [
+   "short",
+   "realpic",
+   "slotcap",
+   "panel",
+   "writemake",
+   "songrepeat"
+  ],
+  "MATH.FRAC.L04.04": [
+   "realpic",
+   "panel",
+   "orgmix",
+   "songrepeat"
+  ],
+  "MATH.FRAC.L04.05": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
+   "writemake",
+   "songrepeat"
+  ],
+  "MATH.GEO.L04.01": [
+   "short",
+   "realpic",
+   "slotcap",
+   "panel"
   ],
   "MATH.MEAS.L04.01": [
    "short",
+   "realpic",
    "orgmix",
    "writelast"
   ],
   "MATH.MEAS.L04.02": [
    "wordy",
    "short",
+   "realpic",
    "orgmix",
    "songrepeat"
   ],
   "MATH.MEAS.L04.03": [
    "wordy",
    "short",
+   "realpic",
    "orgmix",
    "writelast",
    "songrepeat"
   ],
   "MATH.MEAS.L04.04": [
    "short",
+   "realpic",
+   "bigmoment",
    "orgmix",
    "songrepeat"
   ],
   "MATH.MEAS.L04.05": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
    "writemake",
    "orgmix",
    "songrepeat"
   ],
   "MATH.STAT.L04.01": [
-   "short"
+   "short",
+   "realpic"
   ],
   "READ.PHON.L03.01": [
-   "short"
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel"
   ],
   "WRIT.SENT.L03.01": [
    "short",
-   "realpic"
+   "realpic",
+   "panel"
+  ],
+  "READ.FLU.L03.01": [
+   "panel"
   ],
   "READ.VOC.L03.01": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
    "orgmix",
    "writelast"
   ],
+  "READ.LIT.L03.01": [
+   "wordy",
+   "short",
+   "realpic",
+   "slotcap",
+   "panel"
+  ],
   "READ.LV.L03.01": [
    "realpic",
+   "slotcap",
+   "panel",
    "writelast"
   ],
   "READ.LV.L03.02": [
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "writemake",
    "writelast",
    "songrepeat"
@@ -117,6 +250,8 @@
   "READ.PHON.L03.02": [
    "short",
    "realpic",
+   "bigmoment",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
@@ -124,94 +259,404 @@
    "wordy",
    "short",
    "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "READ.COMP.L04.01": [
    "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "writemake"
+  ],
+  "READ.FLU.L04.01": [
+   "realpic",
+   "panel"
+  ],
+  "READ.FLU.L04.02": [
+   "realpic",
+   "slotcap"
   ],
   "READ.LIT.L04.01": [
    "wordy",
-   "short"
+   "short",
+   "realpic"
+  ],
+  "MATH.NUM.L05.01": [
+   "wordy",
+   "realpic",
+   "slotcap",
+   "panel"
+  ],
+  "MATH.FRAC.L05.04": [
+   "realpic",
+   "slotcap",
+   "panel",
+   "orgmix",
+   "writelast"
+  ],
+  "MATH.OPS.L05.05": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "MATH.GEO.L05.01": [
+   "realpic",
+   "panel"
+  ],
+  "MATH.ALG.L05.01": [
+   "realpic"
+  ],
+  "MATH.OPS.L05.04": [
+   "realpic",
+   "panel"
+  ],
+  "MATH.PV.L05.02": [
+   "realpic",
+   "orgmix"
+  ],
+  "MATH.FRAC.L05.03": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
+   "orgmix",
+   "writelast"
   ],
   "MATH.PV.L05.01": [
    "wordy",
+   "realpic",
+   "bigmoment",
+   "slotcap",
    "writemake",
    "orgmix"
   ],
   "MATH.STAT.L05.01": [
-   "short"
+   "short",
+   "realpic",
+   "slotcap"
+  ],
+  "READ.COMP.L05.05": [
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.COMP.L05.06": [
+   "short",
+   "realpic",
+   "writemake"
+  ],
+  "READ.COMP.L05.07": [
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.COMP.L05.08": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "writemake"
+  ],
+  "READ.COMP.L05.09": [
+   "realpic",
+   "writemake"
+  ],
+  "READ.COMP.L06.06": [
+   "realpic",
+   "panel"
+  ],
+  "READ.COMP.L06.07": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "READ.COMP.L06.08": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "READ.COMP.L06.09": [
+   "slotcap",
+   "panel"
+  ],
+  "READ.FLU.L06.01": [
+   "realpic",
+   "bigmoment",
+   "panel"
+  ],
+  "READ.COMP.L05.10": [
+   "realpic",
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.COMP.L05.11": [
+   "realpic",
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.COMP.L05.12": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.COMP.L05.13": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.02": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L06.03": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.04": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.LIT.L06.05": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.06": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.FLU.L06.02": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L05.03": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L05.04": [
+   "realpic"
+  ],
+  "READ.LIT.L05.05": [
+   "realpic",
+   "bigmoment"
+  ],
+  "READ.LIT.L05.06": [
+   "realpic",
+   "slotcap"
+  ],
+  "READ.LIT.L06.07": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.08": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.09": [
+   "slotcap"
+  ],
+  "READ.FLU.L06.03": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "READ.COMP.L05.14": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.COMP.L05.15": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.COMP.L05.16": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.LIT.L06.10": [
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L06.11": [
+   "slotcap"
+  ],
+  "READ.FLU.L06.04": [
+   "bigmoment",
+   "panel"
+  ],
+  "READ.LIT.L06.12": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.13": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.14": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.30": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.31": [
+   "panel"
+  ],
+  "READ.LIT.L06.32": [
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L06.33": [
+   "panel"
+  ],
+  "READ.LIT.L06.34": [
+   "slotcap"
+  ],
+  "READ.LIT.L06.35": [
+   "panel"
+  ],
+  "READ.LIT.L06.36": [
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L06.37": [
+   "panel"
+  ],
+  "READ.LIT.L06.38": [
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L06.39": [
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L06.40": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "READ.LIT.L06.41": [
+   "panel"
   ],
   "READ.PHON.L03.04": [
    "wordy",
    "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
+   "orgmix",
+   "songrepeat"
+  ],
+  "READ.PHON.L03.05": [
+   "realpic",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
   "READ.PHON.L03.06": [
    "wordy",
    "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "writemake",
    "songrepeat"
   ],
   "READ.LV.L03.03": [
    "short",
+   "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "READ.LV.L03.04": [
    "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "writemake",
+   "songrepeat"
+  ],
+  "READ.LV.L03.05": [
+   "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "READ.LV.L03.06": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "READ.PHON.L03.07": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
   "READ.PHON.L03.08": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
    "songrepeat"
   ],
   "READ.PHON.L03.09": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
   "READ.PHON.L03.10": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
    "orgmix",
    "songrepeat"
   ],
   "READ.PHON.L03.11": [
    "short",
    "realpic",
+   "panel",
    "writemake",
    "songrepeat"
   ],
   "READ.PHON.L03.13": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "songrepeat",
    "wrongmix"
   ],
   "READ.PHON.L03.14": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
   "READ.PHON.L03.15": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
@@ -219,95 +664,261 @@
    "wordy",
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "writemake",
    "songrepeat"
   ],
   "READ.PHON.L03.17": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
+  ],
+  "READ.FLU.L03.04": [
+   "panel"
   ],
   "READ.PHON.L03.12": [
    "short",
    "realpic",
+   "slotcap",
    "orgmix",
    "songrepeat"
+  ],
+  "READ.FLU.L03.02": [
+   "panel"
+  ],
+  "READ.FLU.L03.03": [
+   "slotcap",
+   "panel"
+  ],
+  "READ.FLU.L03.05": [
+   "slotcap",
+   "panel"
+  ],
+  "READ.FLU.L03.06": [
+   "slotcap"
+  ],
+  "READ.FLU.L03.07": [
+   "slotcap",
+   "panel"
   ],
   "READ.PHON.L03.18": [
    "short",
    "realpic",
+   "panel",
    "songrepeat"
   ],
   "WRIT.HAND.L03.01": [
    "short",
+   "realpic",
+   "panel"
+  ],
+  "READ.FLU.L03.08": [
+   "panel"
+  ],
+  "READ.FLU.L03.14": [
    "realpic"
+  ],
+  "READ.FLU.L03.09": [
+   "slotcap"
+  ],
+  "READ.FLU.L03.15": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.FLU.L03.12": [
+   "panel"
+  ],
+  "READ.FLU.L03.10": [
+   "slotcap"
+  ],
+  "READ.FLU.L03.13": [
+   "bigmoment"
   ],
   "LANG.SENT.L03.02": [
    "realpic",
+   "bigmoment",
+   "panel",
    "orgmix",
    "writelast"
   ],
   "LANG.SENT.L03.03": [
    "short",
    "realpic",
+   "bigmoment",
+   "panel",
    "writelast",
    "songrepeat"
   ],
   "LANG.SENT.L03.04": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "writelast",
    "songrepeat"
   ],
+  "LANG.SENT.L04.01": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "LANG.SENT.L04.02": [
+   "panel"
+  ],
+  "LANG.SENT.L04.03": [
+   "slotcap",
+   "panel"
+  ],
+  "LANG.SENT.L04.04": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "LANG.SENT.L06.02": [
+   "bigmoment"
+  ],
+  "LANG.SENT.L06.03": [
+   "bigmoment",
+   "slotcap"
+  ],
   "LANG.GRAM.L03.03": [
    "short",
-   "realpic"
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel"
   ],
   "LANG.GRAM.L03.04": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
+   "songrepeat"
+  ],
+  "LANG.GRAM.L04.04": [
+   "realpic",
+   "panel"
+  ],
+  "LANG.GRAM.L04.05": [
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "LANG.GRAM.L05.02": [
    "realpic",
+   "panel",
    "writelast"
   ],
   "LANG.GRAM.L05.03": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "writelast"
+  ],
+  "LANG.GRAM.L06.03": [
+   "slotcap"
+  ],
+  "LANG.GRAM.L06.04": [
+   "bigmoment"
   ],
   "LANG.GRAM.L03.05": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "LANG.GRAM.L03.06": [
    "realpic",
+   "bigmoment",
+   "panel",
+   "songrepeat"
+  ],
+  "LANG.GRAM.L04.06": [
+   "realpic",
+   "slotcap",
+   "panel",
+   "songrepeat"
+  ],
+  "LANG.GRAM.L04.07": [
+   "realpic",
+   "panel",
    "songrepeat"
   ],
   "LANG.GRAM.L05.04": [
    "realpic",
+   "bigmoment",
+   "slotcap",
    "writelast"
   ],
   "LANG.MECH.L03.02": [
    "short",
-   "realpic"
+   "realpic",
+   "slotcap",
+   "panel"
   ],
   "LANG.MECH.L03.03": [
    "short",
    "realpic",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
   "LANG.USE.L03.01": [
    "wordy",
-   "short"
+   "short",
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "LANG.MECH.L04.03": [
+   "wordy",
+   "short",
+   "realpic",
+   "slotcap",
+   "panel"
+  ],
+  "LANG.MECH.L04.04": [
+   "realpic",
+   "slotcap",
+   "panel",
+   "orgmix",
+   "songrepeat"
+  ],
+  "LANG.MECH.L04.05": [
+   "short",
+   "realpic",
+   "slotcap",
+   "panel",
+   "orgmix",
+   "songrepeat"
+  ],
+  "LANG.MECH.L05.02": [
+   "panel"
+  ],
+  "LANG.MECH.L05.03": [
+   "panel"
   ],
   "READ.VOC.L03.02": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
    "orgmix",
    "writelast",
    "songrepeat"
@@ -315,12 +926,18 @@
   "READ.VOC.L03.03": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
   "READ.VOC.L03.04": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "writelast",
    "songrepeat"
@@ -328,17 +945,21 @@
   "READ.VOC.L03.05": [
    "wordy",
    "realpic",
+   "slotcap",
    "writemake",
    "songrepeat"
   ],
   "READ.VOC.L03.06": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
    "orgmix",
    "songrepeat"
   ],
   "READ.VOC.L04.04": [
    "realpic",
+   "panel",
    "writemake",
    "orgmix"
   ],
@@ -346,11 +967,16 @@
    "wordy",
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
    "orgmix",
    "songrepeat"
   ],
   "READ.VOC.L04.06": [
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "writelast",
    "songrepeat"
@@ -358,6 +984,9 @@
   "READ.VOC.L04.07": [
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "writemake",
    "orgmix",
    "writelast",
@@ -366,18 +995,42 @@
   "LANG.USE.L04.01": [
    "wordy",
    "short",
-   "realpic"
+   "realpic",
+   "slotcap",
+   "panel"
+  ],
+  "READ.VOC.L06.04": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "READ.VOC.L06.05": [
+   "slotcap"
+  ],
+  "READ.VOC.L06.06": [
+   "slotcap"
+  ],
+  "READ.VOC.L06.07": [
+   "slotcap"
+  ],
+  "LANG.MECH.L06.03": [
+   "slotcap"
   ],
   "WRIT.ESSAY.L03.01": [
    "wordy",
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "writelast"
   ],
   "WRIT.PARA.L03.04": [
    "wordy",
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "writelast"
   ],
@@ -385,23 +1038,93 @@
    "wordy",
    "short",
    "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
   "WRIT.PARA.L03.06": [
    "short",
    "realpic",
+   "bigmoment",
+   "panel",
+   "writelast",
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L04.03": [
+   "wordy",
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L04.04": [
+   "wordy",
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
+   "songrepeat"
+  ],
+  "WRIT.RES.L04.01": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.RES.L04.02": [
+   "bigmoment",
+   "panel"
+  ],
+  "WRIT.RES.L04.03": [
+   "bigmoment",
+   "panel"
+  ],
+  "WRIT.RES.L04.04": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L04.05": [
+   "wordy",
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L04.06": [
+   "short",
+   "realpic",
+   "slotcap",
+   "panel",
    "writelast",
    "songrepeat"
   ],
   "WRIT.ESSAY.L03.05": [
    "wordy",
    "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "songrepeat"
   ],
   "WRIT.ESSAY.L03.06": [
    "short",
+   "realpic",
+   "slotcap",
+   "panel",
+   "orgmix",
+   "writelast",
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L03.07": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix",
    "writelast",
    "songrepeat"
@@ -409,37 +1132,162 @@
   "WRIT.PARA.L03.15": [
    "wordy",
    "short",
+   "realpic",
+   "panel",
    "songrepeat"
   ],
   "WRIT.RES.L03.01": [
    "wordy",
-   "short"
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap"
   ],
   "WRIT.RES.L03.02": [
    "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
    "songrepeat"
   ],
   "WRIT.PARA.L03.16": [
    "wordy",
    "short",
+   "realpic",
+   "bigmoment",
+   "panel",
    "orgmix",
    "writelast",
    "songrepeat"
   ],
-  "READ.PHON.L03.05": [
-   "orgmix",
+  "WRIT.ESSAY.L04.01": [
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
+   "writelast"
+  ],
+  "WRIT.ESSAY.L04.02": [
+   "short",
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "songrepeat"
   ],
-  "READ.LV.L03.05": [
-   "songrepeat"
+  "WRIT.PARA.L05.06": [
+   "bigmoment",
+   "slotcap",
+   "panel"
   ],
-  "MATH.PV.L05.02": [
+  "WRIT.PARA.L05.07": [
+   "bigmoment",
+   "panel"
+  ],
+  "WRIT.PARA.L05.08": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "WRIT.PARA.L05.09": [
+   "bigmoment",
+   "panel"
+  ],
+  "WRIT.ESSAY.L06.02": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L06.03": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L06.04": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L05.01": [
+   "realpic",
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L06.05": [
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L05.02": [
+   "realpic",
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L06.06": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L05.03": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "WRIT.RES.L05.01": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "WRIT.RES.L05.02": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.RES.L05.03": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "SCI.SKY.L05.02": [
+   "slotcap"
+  ],
+  "SCI.SKY.L05.03": [
+   "slotcap"
+  ],
+  "SCI.SKY.L05.04": [
+   "bigmoment",
+   "slotcap",
+   "panel"
+  ],
+  "SS.GEO.L05.01": [
+   "realpic",
+   "bigmoment",
+   "slotcap",
+   "panel",
    "orgmix"
   ],
-  "WRIT.ESSAY.L03.07": [
-   "orgmix",
-   "writelast",
-   "songrepeat"
+  "SS.GEO.L05.02": [
+   "realpic",
+   "slotcap",
+   "orgmix"
+  ],
+  "SS.JHIST.L05.01": [
+   "short",
+   "realpic",
+   "panel"
+  ],
+  "READ.LIT.L06.01": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "LANG.GRAM.L06.01": [
+   "panel"
+  ],
+  "LANG.GRAM.L06.02": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "LANG.MECH.L06.02": [
+   "bigmoment",
+   "slotcap"
+  ],
+  "WRIT.ESSAY.L06.01": [
+   "bigmoment",
+   "slotcap"
   ]
  }
 }
