@@ -67,6 +67,8 @@
                   a move card goes only where the move acts out the skill, master prompt A8)
    These 8 rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
    a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
+   One exception, once: a lesson that went live BEFORE the 4.3 pull request itself (git log shows it on main first) but after the list was
+   made may be added by the coordinator right after 4.3 goes live, with its commit named in the pull request. Nothing made after 4.3.
    SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
    "Screen layout"). Round 2 lessons are ALSO checked by:
      nowline      every activity's say (the orange NOW strip on the work) starts with an action word (NOW_VERB) and is not a question

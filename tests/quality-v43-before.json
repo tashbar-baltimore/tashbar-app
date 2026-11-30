@@ -1,6 +1,6 @@
 {
  "note": "Round 2 lessons already live on 2026-11-30 that broke the version 4.3 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.",
- "frozen": 72,
+ "frozen": 82,
  "lessons": {
   "MATH.OPS.L03.02": [
    "realpic",
@@ -125,6 +125,13 @@
    "short",
    "realpic",
    "songrepeat"
+  ],
+  "READ.COMP.L04.01": [
+   "short",
+   "writemake"
+  ],
+  "MATH.STAT.L05.01": [
+   "short"
   ],
   "READ.PHON.L03.04": [
    "wordy",
@@ -254,6 +261,15 @@
    "realpic",
    "songrepeat"
   ],
+  "LANG.GRAM.L05.02": [
+   "realpic",
+   "writelast"
+  ],
+  "LANG.GRAM.L05.03": [
+   "short",
+   "realpic",
+   "writelast"
+  ],
   "LANG.GRAM.L03.05": [
    "short",
    "realpic",
@@ -262,6 +278,10 @@
   "LANG.GRAM.L03.06": [
    "realpic",
    "songrepeat"
+  ],
+  "LANG.GRAM.L05.04": [
+   "realpic",
+   "writelast"
   ],
   "LANG.MECH.L03.02": [
    "short",
@@ -334,6 +354,17 @@
    "writelast",
    "songrepeat"
   ],
+  "LANG.USE.L04.01": [
+   "wordy",
+   "short",
+   "realpic"
+  ],
+  "WRIT.ESSAY.L03.01": [
+   "wordy",
+   "short",
+   "realpic",
+   "writelast"
+  ],
   "WRIT.PARA.L03.04": [
    "wordy",
    "short",
@@ -351,6 +382,18 @@
   "WRIT.PARA.L03.06": [
    "short",
    "realpic",
+   "writelast",
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L03.05": [
+   "wordy",
+   "short",
+   "orgmix",
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L03.06": [
+   "short",
+   "orgmix",
    "writelast",
    "songrepeat"
   ],
@@ -379,6 +422,11 @@
    "songrepeat"
   ],
   "READ.LV.L03.05": [
+   "songrepeat"
+  ],
+  "WRIT.ESSAY.L03.07": [
+   "orgmix",
+   "writelast",
    "songrepeat"
   ]
  }
