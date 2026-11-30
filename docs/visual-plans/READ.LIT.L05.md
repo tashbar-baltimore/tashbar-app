@@ -10,3 +10,11 @@
 | V6 | Problem → change → what he learns | Yoel's start/end scene, then Netanel's chain he builds; he writes the theme himself (.06) | **HIGH** |
 
 No book/question/fact mismatches.
+
+## Batch 2 (READ.LIT.L05.01, .02, .07, .08)
+| Lesson | What a boy must picture | Visual he builds | Priority |
+|---|---|---|---|
+| .01 Summarize | the story's big parts, in order | a five-part story map (Somebody, Wanted, But, So, Then) he fills, then he finishes the summary | HIGH |
+| .02 Who's telling | inside the story (I) or outside it (he, she, a name) | a story map (who tells it, clue words, which kind) and a compare chart of the two tellers | HIGH |
+| .07 What the narrator knows | what an "I" teller can see and hear, and what he cannot | a compare chart of what Elisha knows and cannot know | MEDIUM |
+| .08 Read it, hear it | the page next to the voice | a story map of what the voice follows, adds or leaves out | MEDIUM |

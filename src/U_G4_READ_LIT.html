@@ -164,7 +164,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* .01 Summarize the Story: a family car trip; he sorts big parts from small ones, joins Wanted and But, then finishes the summary. */
   var TRIP = ['On Sunday, the Mizrahi family drove to the state park.', 'Chananya wanted to see the big waterfall.', 'But Abba missed the exit.',
-    'Soon the GPS lost its signal!', 'So Chananya opened the old paper map.', 'He found the right road and called out each turn.',
+    'Soon the phone map stopped working!', 'So Chananya opened the old paper map.', 'He found the right road and called out each turn.',
     'Then they parked by the waterfall, just before sunset.'];
   L('READ.LIT.L05.01', { style: 'build', band: 'E45', pic: '🚗',
     today: 'Sum up a story in a few words, in order',
@@ -181,25 +181,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: 'A *summary* needs the problem and the end. Ruvi gives one step.' } } ],
     play: [
       { type: 'findall', story: TRIP.join(' '), q: 'The Waterfall Trip',
-        grid: ['The GPS lost its signal.', 'The trip was on a Sunday.', 'Chananya used the paper map.', 'The map was old.', 'They got to the waterfall.', 'He called out each turn.'],
+        grid: ['The phone map stopped working.', 'The trip was on a Sunday.', 'Chananya used the paper map.', 'The map was old.', 'They got to the waterfall.', 'He called out each turn.'],
         find: ['The trip was on a Sunday.', 'The map was old.', 'He called out each turn.'], findSay: 'small detail',
         say: 'Tap every small detail a summary can skip.', how: ['Ask: would the story still make sense without it?', 'Big parts are the trouble and how it ends.'],
         why: { q: 'Why can a summary skip "The map was old"?', o: ['It is the problem', 'It does not change what happens', 'It is how the story ends'], a: 'It does not change what happens' } },
       { type: 'combine', story: TRIP.join(' '), a: 'Chananya wanted to see the waterfall.', b: 'Abba missed the exit.', o: ['but', 'so', 'because'], j: 'but',
         say: 'Join what he wanted to what got in the way.', how: ['Read both parts.', 'Try each word. Which one shows a problem?'],
         why: { q: 'Why does but fit here?', o: ['It shows what got in the way', 'It gives the reason he wanted it', 'It tells how it ended'], a: 'It shows what got in the way' } },
-      { type: 'write', story: TRIP.join(' '), q: 'Finish the summary: So and Then', start: 'Chananya wanted to see the waterfall, but Abba missed the exit. So',
+      { type: 'write', story: TRIP.join(' '), q: 'Finish the summary: So and Then', start: 'Chananya wanted the waterfall, but Abba missed the exit. So',
         keys: [{ w: ['map', 'maps'], tip: 'Tell what Chananya did to fix it.', neg: false },
           { w: ['reached', 'arrived', 'got there', 'got to', 'made it', 'parked', 'sunset', 'saw the waterfall', 'found the waterfall', 'found it', 'there in time'], tip: 'Tell how it ended.', neg: false }],
         traps: [{ w: ['swam', 'swim', 'lake', 'ice cream', 'went home', 'gave up', 'never found', 'got lost forever'], tip: 'Look again: is that what happened in the story?' },
-          { w: ['sunday', 'gps', 'old map', 'each turn', 'torn'], tip: 'That is a small detail. Keep only the big parts.', soft: true }],
-        min: 5, max: 20, model: 'Chananya wanted to see the waterfall, but Abba missed the exit. So Chananya read the map, and they got there before sunset.',
+          { w: ['sunday', 'old map', 'each turn', 'torn'], tip: 'That is a small detail. Keep only the big parts.', soft: true }],
+        min: 5, max: 20, model: 'Chananya wanted the waterfall, but Abba missed the exit. So he read the map. They got there by sunset.',
         say: 'Finish the summary. Tell the So and the Then.', how: ['So: what did Chananya do?', 'Then: how did it end?'],
         why: { q: 'Why is yours a good summary?', o: ['It tells every small detail', 'It names the day of the trip', 'It keeps the big parts in order'], a: 'It keeps the big parts in order' } } ],
-    done: '*Somebody*, Wanted, But, So, Then: the story in a few words.' });
+    done: '*Somebody*, Wanted, But, So, Then: a story in five parts.' });
 
   /* .02 Who's Telling?: a ball game in the park; he finds the clue words, turns the story into first person, then tells his own catch. */
-  var GAME = ['Sunday afternoon, the boys played ball in the park.', 'Yonatan stood in left field.', 'A high fly ball came his way.', 'He ran back, back, back.',
+  var GAME = ['At recess, the boys played ball in the schoolyard.', 'Yonatan stood in left field.', 'A high fly ball came his way.', 'He ran back, back, back.',
     'He stretched out his glove.', 'The ball dropped right into it!', 'His team cheered.', 'Yonatan grinned and tossed the ball to the pitcher.'];
   L('READ.LIT.L05.02', { style: 'discover', band: 'E45', pic: '⚾',
     today: 'Tell who is telling: first person or third person',
@@ -209,7 +209,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: '*First person*: the teller says I, me, my, we.',
         act: { type: 'findall', grid: ['I', 'he', 'my', 'they', 'we', 'his', 'me', 'him'], find: ['I', 'my', 'we', 'me'], findSay: 'first-person word',
           say: 'Tap every first-person word.', how: ['First person is the teller talking about himself.', 'Would a boy say it about himself?'] } },
-      { t: '*Third person*: he, his, they, or a name.',
+      { t: '*Third person*: he, she, they, or a name.',
         m: { type: 'scene', e: '🏟️', t: 'Playing on the field: first person. Watching from the stands: third person.' },
         act: { type: 'storymap', story: 'Moshe ran to the bus. His bag bounced on his back. He made it just in time.',
           slots: ['Who tells it', 'Clue words', 'So it is'], cards: ['someone watching Moshe', 'he, his, Moshe', 'third person'], extra: ['first person'],
@@ -228,13 +228,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Write the catch as Yonatan, with I and my.', how: ['You are Yonatan. What did you do?', 'Use my or me once more.'],
         why: { q: 'Why is yours first person?', o: ['It is about baseball', 'It uses I and my', 'It has a name in it'], a: 'It uses I and my' } },
       { type: 'organizer', shape: 'compare', story: GAME.join(' '), cols: ['First person', 'Third person'], rows: ['Who tells it', 'Clue words'],
-        cards: ['A boy inside the story', 'I, me, my, we', 'Someone outside the story', 'he, his, they, a name'],
+        cards: ['A boy inside the story', 'I, me, my, we', 'Someone outside the story', 'he, she, they, a name'],
         say: 'Fill in the chart for the two kinds of tellers.', how: ['Read each card.', 'Ask: inside the story, or outside it?'],
         why: { q: 'Why is the park story third person?', o: ['It has a ball game', 'It uses he, his and Yonatan', 'It is very short'], a: 'It uses he, his and Yonatan' } } ],
     done: '*I* and my: first person. He and a name: third person.' });
 
   /* .07 What the Narrator Knows: a science fair told by "I" (Elisha); three rising levels. */
-  var FAIR = ['I set my volcano on the table at the science fair.', 'My hands were shaking.', 'Boaz stood by his solar oven.', 'He did not look at me.',
+  var FAIR = ['I set my volcano on the science fair table.', 'My hands were shaking.', 'Boaz stood by his solar oven.', 'He did not look at me.',
     'Rabbi Fried tasted a cookie from the oven.', 'I heard him say, "Wonderful!"', 'Then I poured in the vinegar.', 'Foam rushed over the top, and everyone clapped.', 'I felt proud.'];
   L('READ.LIT.L05.07', { style: 'levels', band: 'E45', pic: '🌋',
     today: 'Tell what an "I" teller can and cannot know',
@@ -272,9 +272,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var FARM = ['Our class visited Mr. Levin\'s farm.', 'A little lamb ran up to the fence.', 'Shaya reached out his hand.', 'The lamb sniffed it and said, "Baa!"',
     'Shaya laughed.', 'Then the lamb trotted off to find its mother.', 'Mr. Levin whispered, "She is only two days old."'];
   L('READ.LIT.L05.08', { style: 'mission', band: 'E45', pic: '🐑',
-    today: 'Compare a story on the page with the story you hear',
+    today: 'Compare a story you read with one you hear',
     hook: { kind: 'fact', pic: '🎧', t: 'Story readers sometimes add sounds, music and voices.',
-      q: 'Is a recording always the same as the page?', pay: 'Not always! It can *follow*, *add* or *leave out*.' },
+      q: 'Is a story you hear always like the page?', pay: 'Not always! It can *follow*, *add* or *leave out*.' },
     learn: [
       { t: 'Hear a part. Find it on the *page*. Compare.',
         m: { type: 'scene', e: '📄', t: 'Page: "The dog barked loudly." Recording: a loud bark. It follows the page.' } },
@@ -287,14 +287,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Listen. Tap the page line the reader left out.', how: ['Read the page lines first.', 'Listen. Which line did you not hear?'],
         why: { q: 'Why is that "leaves something out"?', o: ['The reader added a sound', 'It is on the page, but not heard', 'The reader whispered it'], a: 'It is on the page, but not heard' } },
       { type: 'storymap', story: FARM.join(' '), slots: ['Follows the page', 'Adds something', 'Leaves something out'],
-        cards: ['Mr. Levin\'s words come in a soft whisper.', 'A cow moos at the very start.', 'You never hear "Shaya laughed."'],
+        cards: ['Mr. Levin\'s words come in a soft whisper.', 'A cow moos at the very start.', 'The page says "Shaya laughed." The voice skips it.'],
         extra: ['The reader is Shaya\'s uncle.'],
-        say: 'Put each recording note in its box.', how: ['Find the part on the page first.', 'Ask: did the page ask for it, not have it, or lose it?'],
+        say: 'Put each recording note in its box.', how: ['Find the part on the page first.', 'Ask: on the page, not on it, or skipped?'],
         why: { q: 'Why does the whisper follow the page?', o: ['The page says "whispered"', 'Whispers are always added', 'The page never says it'], a: 'The page says "whispered"' } },
       { type: 'dictation', q: 'Page: "Then the lamb trotted off to find its mother."', hear: 'Then the lamb trotted off.', w: ['Then', 'the', 'lamb', 'trotted', 'off.'], extra: ['to', 'find'],
         say: 'Listen. Build only the words the reader says.', how: ['Listen to the whole line first.', 'Build only what you hear, not the page.'],
         why: { q: 'What did this reader leave out?', o: ['Then the lamb', 'trotted off', 'to find its mother'], a: 'to find its mother' } } ],
-    done: 'Hear it, find it on the page: *follows*, *adds* or *leaves out*.' });
+    done: 'Listen, then check the page: *follows*, *adds* or *leaves out*.' });
 
   /* "How to do it" for the fixed check questions (src/CoreDataC455.html): the way, never the answer. */
   HOW('READ.LIT.L05.03', {
