@@ -96,8 +96,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'Too slow sounds like a *robot*.', act: { type: 'listen', hear: 'My. Brother. Is. Six.', q: 'Eli reads: My. Brother. Is. Six.', o: ['too slow', 'too fast', 'just right'], a: 'too slow',
         say: 'Listen, then tap how Eli sounds.', how: ['Read it the way Eli does.', 'Does it sound like talking?'] } },
-      { t: 'Too fast *skips* parts of words. Slow down and reread.', act: { type: 'edit', q: 'The book says: I can\'t go out. It is raining.', t: 'Avi read: I can go out. It is raining.',
-        fix: [{ at: 'can', to: 'can\'t', o: ['cap', 'cane'], why: 'The book says can\'t. Reading too fast skipped the end.', hint: 'Look at the book line again.' }],
+      { t: 'Too fast *skips* parts of words. Slow down and reread.', act: { type: 'edit', q: 'The book says: The dogs ran home.', t: 'Avi read: The dog ran home.',
+        fix: [{ at: 'dog', to: 'dogs', o: ['dig', 'dot'], why: 'The book says dogs. Reading too fast skipped the s.', hint: 'Look at the book line again.' }],
         say: 'Tap the word Avi read wrong, then fix it.', how: ['Read the book line, then Avi\'s line.', 'Find the word that is not the same.'] } },
       { t: 'Find your *just-right* speed.', m: { type: 'move', t: 'Walk in place like a snail. Now run like a rocket. Now walk the way you talk!' } },
       { t: 'A *new word*? Slow down for it, then speed back up.', m: { type: 'tiles', w: ['fan', 'tas', 'tic'], hi: [1] } }],
