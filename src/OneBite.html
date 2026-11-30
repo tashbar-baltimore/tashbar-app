@@ -111,11 +111,14 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='scene'){ return '<div class="ob-scene"><span class="ob-scene-e">'+E(m.e||'🏠')+'</span><p>'+E(m.t||'')+'</p></div>'; }
   if(m.type==='chant'){ return '<div class="ob-chant">'+(m.lines||[]).map(l=>'<p>🎵 '+E(l)+'</p>').join('')+'</div>'; }
   if(m.type==='move'){ return '<div class="ob-move"><span>🧍</span><p>'+E(m.t||'Stand up!')+'</p></div>'; }
+  if(m.type==='photo'&&typeof rpHTML==='function'&&window.TL_PICS){ if(!TL_PICS[m.id]&&m.file) TL_PICS[m.id]={file:m.file,w:+m.w||4,h:+m.h||3,alt:m.alt||''}; return rpHTML({id:m.id,cap:m.cap}); }   /* a picture from the shared art library (src/RealPics.html figure); a unit file may give file, w, h, alt itself */
   if(m.type==='organizer'&&window.TLCORE&&TLCORE.orgModel) return TLCORE.orgModel(m);   /* a reading organizer drawn filled in (src/CoreKitActs.html) */
+  if(m.type==='paper'&&window.TLCORE&&TLCORE.paperModel) return TLCORE.paperModel(m);   /* a short note on writing paper (src/CoreKitActs.html) */
   if(m.type==='graph'&&window.TLCORE&&TLCORE.graphModel) return TLCORE.graphModel(m);   /* a finished graph to read (src/CoreKitActs.html) */
   if(m.type==='area'&&window.TLCORE&&TLCORE.areaModel) return TLCORE.areaModel(m);   /* a shape covered with unit squares (src/CoreKitActs.html) */
   if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
   if(m.type==='sequence'&&window.TLCORE&&TLCORE.sequenceModel) return TLCORE.sequenceModel(m);   /* real pictures of a process, in order (src/CoreKitActs.html) */
+  if(m.type==='clock'&&window.TLCORE&&TLCORE.clockModel) return TLCORE.clockModel(m);   /* a still clock to look at (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
@@ -328,7 +331,7 @@ function autoSay(){ try{ const p=P(); if(!p) return; if(BANDS[p.ob.bite.band].re
 
 /* ---------- taps ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data-obk]'); if(!b) return;
-  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }
+  if(b.dataset.ob==null){ e.preventDefault(); e.stopPropagation(); if(window.OBK&&OBK.suppressed()) return; try{ if(typeof SND!=='undefined'&&b.dataset.obk!=='vtick') SND.tap(); }catch(x){} return kitTap(b.dataset.obk,b.dataset.k,null); }   /* vtick: a kind redraws itself (voice); no click sound */
   const a=b.dataset.ob, p=P(); e.preventDefault(); e.stopPropagation();
   try{ if(typeof SND!=='undefined') SND.tap(); }catch(x){}
   if(a==='say') return say(b.dataset.text);
@@ -405,6 +408,7 @@ function kitTap(a,k,drop){ const p=P(); if(!p||!p.ob.kit||!/^(do|your|learn)$/.t
   if(a==='help'){ s.help=true; s.hn=(s.hn||0)+1; return render(); }
   if(a==='why'){ if(s.phase!=='why') return; const j=+k; if(String(d.why.o[j])===String(d.why.a)){ s.phase=''; s.whyOk=true; return actDone(p,true); }
     s.whyOff=Object.assign({},s.whyOff,{[j]:1}); s.msg='Not that reason. Think about what you did.'; return render(); }
+  if(s.over&&s.phase!=='why'){ const ot=OBK.types[d.type]; if(ot&&ot.overTaps&&ot.overTaps.indexOf(a)>=0){ OBK.tap(d,s,a,k,drop,kctx(p)); render(); } return; }   /* a kind may keep a few buttons alive on its finished screen (voice: hear the reader, hear mine) */
   if(s.over||s.phase==='why') return;
   if(a==='check'){ if(!OBK.ready(d,s)) return; const r=OBK.judge(d,s)||{}; if(r.ok) return actOk(p); if(r.soft){ s.msg=r.msg||''; return render(); } return actMiss(p,r.msg,true); }
   s.msg=''; const r=OBK.tap(d,s,a,k,drop,kctx(p));
@@ -468,12 +472,12 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   let strip;
   if(s.over&&s.ok) strip=nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok',tag);
   else if(s.msg&&s.phase!=='why') strip=nowStrip(E(s.msg),s.msg,'slip',tag);
-  else strip=nowStrip(sayWords(OBK.say(d)),OBK.say(d),'',tag);
+  else strip=nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'',tag);
   let why='';
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
-  const rd=readPanel(d,stars+(nf&&d.m?model(d.m):''),howBox(f,nf?K:E));   /* a new-shape Try it may carry a picture m (his graph, a chart): it is read, so it sits in READ */
+  const rd=readPanel(d,stars,howBox(f,nf?K:E));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
@@ -500,7 +504,7 @@ const HOOK_OK=['Good thinking! Let\'s find out.','Nice guess! Let\'s see.','Hmm,
 function vHook(p){ const ob=p.ob, h=ob.bite.hook, sel=ob.hsel, hk=HOOKS[h.kind]||['🤔','Think'];
   const opts=(h.o||[]).map((o,k)=>'<button type="button" class="ob-opt ob-hopt'+(sel===k?' picked':'')+'" data-ob="hpick" data-k="'+k+'"'+(sel!=null?' disabled':'')+'>'+K(o)+'</button>').join('');
   let n=0; String(p.id).split('').forEach(ch=>{ n=(n*31+ch.charCodeAt(0))%997; });
-  const inner='<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook"><div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div><div class="ob-hooktxt">'+
+  const inner='<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook">'+(h.m&&h.m.type==='photo'?'':'<div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div>')+'<div class="ob-hooktxt">'+
     (h.t?'<p class="ob-hookt">'+K(h.t)+'</p>':'')+model(h.m)+'<h1 class="ob-hookq">'+K(h.q)+'</h1>'+(opts?'<div class="ob-opts ob-hopts">'+opts+'</div>':'')+
     (sel!=null?'<p class="ob-good" role="status">'+E(HOOK_OK[n%HOOK_OK.length])+'</p>':'')+'</div></div>';
   const ready=sel!=null||!(h.o&&h.o.length);
@@ -518,7 +522,7 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
   let body='', btn='', sayT='';
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
-    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d)),OBK.say(d),'');
+    const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'');
     const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'');
     const lhow=howBox(lf,K);
     body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+

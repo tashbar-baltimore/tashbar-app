@@ -55,7 +55,7 @@ Inside a lesson:
 - `judge`: judging screens ("Who's right?" plus mistake activities with `mis:true`) are at most 1.
 - `kinds2`: no Try it kind twice.
 - `sortmatch`: sort and match together are at most 1 screen.
-- `make`: at least 2 making screens (blocks, count, hop, tenframe, tiles, trace, combine, dictation, map, order, organizer, parts, storymap, timeline, label, graph, fbar, write, area, sequence, or new kit kinds).
+- `make`: at least 2 making screens (blocks, count, hop, tenframe, tiles, trace, combine, dictation, map, order, organizer, parts, storymap, timeline, label, graph, fbar, write, area, sequence, clock, or new kit kinds).
 - `visual`: at least one learn card with a picture model or a model he works with.
 
 Across the unit (its Round 2 lessons in lesson order):
@@ -82,7 +82,7 @@ HoS: "Every time I look at a page, I'm not going to wonder, what do they want fr
 
 ### 7. Process
 1. Plan the unit in `plans/<row>.md`, and have a fresh reviewer check the plan.
-2. Build 3–5 lessons per pull request.
+2. Build 3–5 lessons per pull request, in your unit's own file `src/U_<row>.html` (template `UNIT-FILE-TEMPLATE.html`; never a shared data file or pack).
 3. A fresh reviewer scores 11 points (PROMPTS.md): no wrong answer, nothing below 3 (CLAUDE.md ship rule, HoS 2026-11-29). 3s are listed in the PR, not held.
 4. Look as a boy at both sizes, plus the side-by-side test.
 5. Ship.
