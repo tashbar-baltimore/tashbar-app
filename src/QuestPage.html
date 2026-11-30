@@ -1736,7 +1736,7 @@ gen(){ const [x]=two(), a=RI(30,90), b=RI(12,a-5); if(Math.random()<.5) return N
 'MATH.MEAS.L03.03':{name:'Time to 5 minutes',
 how:['The long hand counts by 5s: on the 1 it is 5 minutes, on the 4 it is 20.','The short hand shows the hour it just passed.','a.m. is morning, p.m. is afternoon and evening.'],
 gen(){ const k=RI(0,2); if(k===0){ const n=RI(1,11); return N(`The long hand points to ${n}. How many minutes after the hour is it?`, n*5, `Count by 5s up to ${n}.`); }
-if(k===1){ const h=RI(1,12), n=RI(1,11), mm=String(n*5).padStart(2,'0'); return MX(`The short hand is ${n<=5?'just past '+h:'between '+h+' and '+(h%12+1)}. The long hand points to ${n}. What time is it?`, three(`${h}:${mm}`,[`${n}:${String(h*5%60).padStart(2,'0')}`,`${h%12+1}:${mm}`,`${h}:${String(n).padStart(2,'0')}`]), 'Hour from the short hand. Minutes: long hand number times 5.'); }
+if(k===1){ const h=RI(1,12), n=RI(1,11), mm=String(n*5).padStart(2,'0'); return MX(`The short hand is ${n<=5?'just past '+h:'between '+h+' and '+(h%12+1)}. The long hand points to ${n}. What time is it?`, three(`${h}:${mm}`,[`${h}:${String(n).padStart(2,'0')}`,`${h%12+1}:${mm}`,`${n}:${String(h*5%60).padStart(2,'0')}`]), 'Hour from the short hand. Minutes: count by 5s to the long hand.'); }
 const E=[['Shacharis at 8:00 in the morning','a.m.'],['Supper at 6:00 in the evening','p.m.'],['Mincha at 1:30 in the afternoon','p.m.'],['Waking up at 7:00 in the morning','a.m.']], [q,r]=PICK(E); return MX(`${q} is…`,[r, r==='a.m.'?'p.m.':'a.m.'],'Morning is a.m. After 12 noon is p.m.'); }},
 'MATH.STAT.L03.01':{name:'Bar graphs',
 how:['Each square in the bar stands for one.','Read each bar by counting its squares.','Compare bars by subtracting.'],
