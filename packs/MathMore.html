@@ -30,11 +30,11 @@ how:['Round each number first, then add or subtract.','312 + 489 is about 300 + 
 gen(){ const k=RI(0,3);
 if(k===0){ const a=RI(12,89), b=RI(12,89); return N(`Estimate ${a} + ${b} by rounding each number to the nearest 10.`, r10(a)+r10(b), `${a} is about ${r10(a)}. Now round ${b} and add the two round numbers.`); }
 if(k===1){ const a=RI(320,899), b=RI(110,a-120); return N(`Estimate ${a} ${S} ${b} by rounding each number to the nearest 100.`, r100(a)-r100(b), `${a} is about ${r100(a)}. Round ${b} the same way, then subtract.`); }
-if(k===2){ const a=RI(120,480), b=RI(120,480), s=a+b, kind=RI(0,2), x=nm(); const said=kind===0?s:kind===1?s+PICK([200,300,400]):s-PICK([200,100]);
- const est=r100(a)+r100(b); const right=kind===0?'Yes, it is close to the estimate':kind===1?'No, it is much too big':'No, it is much too small';
- return MX(`${x} added ${a} + ${b} and got ${said}. Is that answer reasonable?`, op(right,['Yes, it is close to the estimate','No, it is much too big','No, it is much too small']), `Round first: ${r100(a)} + ${r100(b)} = ${est}. Is ${said} close to ${est}?`); }
+if(k===2){ const a=RI(120,480), b=RI(120,480), s=a+b, kind=RI(0,2), x=nm(); const small=kind===2&&s>=500, said=kind===0?s:small?s-300:s+PICK([300,400]);   /* G3-MATH.OPS plan item 2: a wrong total is always 200+ from the estimate (the estimate is within 100 of the sum) */
+ const est=r100(a)+r100(b); const right=kind===0?'Yes, it is close to the estimate':small?'No, it is much too small':'No, it is much too big';
+ return MX(`${x} added ${a} + ${b} and got ${said}. Is that answer reasonable?`, op(right,['Yes, it is close to the estimate','No, it is much too big','No, it is much too small']), `Round each number to the nearest 100 and add them. Is ${said} close to that estimate?`); }
 const a=RI(410,890), b=RI(110,a-150); const e=r100(a)-r100(b);
-return MX(`Which is the best estimate for ${a} ${S} ${b}?`, op(e,[e+200,e-100>0?e-100:e+300,a-b+500]), `Round each number to the nearest hundred, then subtract.`); }},
+return MX(`Round each number to the nearest 100. Which is the best estimate for ${a} ${S} ${b}?`, op(e,[e+200,e-200>0?e-200:e+400]), `Round each number to the nearest hundred, then subtract.`); }},
 'MATH.OPS.L04.04':{name:'Easy Times',
 how:['Any number times 0 is 0. Any number times 1 stays the same.','Times 2 is a double: 2 × 7 = 7 + 7 = 14.','Times 10 puts a 0 on the end: 10 × 6 = 60. Times 5 is half of times 10.'],
 gen(){ const f=PICK([0,1,2,5,10]), n=RI(1,10), k=RI(0,2);
@@ -62,24 +62,24 @@ how:['Know your facts up to 10 × 10.','Use a fact you know: 7 × 8 is 7 × 4 do
 gen(){ const a=RI(2,10), b=RI(2,10), k=RI(0,2);
 if(k===0) return N(`${a} ${X} ${b} = ?`, a*b, `Use a fact you know: ${a} ${X} ${b-1} = ${a*(b-1)}. Add one more ${a}.`);
 if(k===1) return MX(`Which is ${a} ${X} ${b}?`, nw(a*b,[a*b+a,a*b-a,a+b,(a+1)*b]), `Count by ${a}s, ${b} times. Or use ${a} ${X} ${b-1} = ${a*(b-1)} and add ${a}.`);
-const x=nm(); return N(`${x} lines up his chumashim in ${a} rows with ${b} in each row. How many chumashim?`, a*b, `${a} rows of ${b}: that is ${a} ${X} ${b}.`, a*b<=60?{pic:rows('\u{1F4D7}',a,b)}:{}); }},
+const x=nm(); return N(`${x} lines up his chumashim in ${a} rows with ${b} in each row. How many chumashim?`, a*b, `${a} rows of ${b}: that is ${a} ${X} ${b}.`, a<=5?{pic:rows('\u{1F4D7}',a,b)}:{}); }},
 'MATH.OPS.L04.07':{name:'Fair Shares',
 how:['Sharing: 12 cookies shared by 3 boys. Deal them out: each boy gets 4.','Grouping: 12 cookies, 3 in each bag. How many bags? 4 bags.','Both are 12 ÷ 3 = 4.'],
 gen(){ const d=RI(2,6), q=RI(2,8), t=d*q, k=RI(0,2);
-if(k===0) return N(`${t} cookies are shared equally by ${d} boys. How many cookies does each boy get?`, q, `Deal the cookies out one at a time to each of the ${d} boys until they are all gone. Or think: ${d} ${X} ? = ${t}.`, {pic:rep('\u{1F36A}',t)});
-if(k===1) return N(`${nm()} puts ${t} seforim on shelves, ${q} on each shelf. How many shelves does he fill?`, d, `Make groups of ${q} until all ${t} are used. Or think: ? ${X} ${q} = ${t}.`, {pic:rep('\u{1F4D8}',t)});
+if(k===0) return N(`${t} cookies are shared equally by ${d} boys. How many cookies does each boy get?`, q, `Deal the cookies out one at a time to each of the ${d} boys until they are all gone. Or think: ${d} ${X} ? = ${t}.`, t<=20?{pic:rep('\u{1F36A}',t)}:{});
+if(k===1) return N(`${nm()} puts ${t} seforim on shelves, ${q} on each shelf. How many shelves does he fill?`, d, `Make groups of ${q} until all ${t} are used. Or think: ? ${X} ${q} = ${t}.`);
 return N(`${t} ${D} ${d} = ?`, q, `Share ${t} into ${d} equal groups. Think: ${d} ${X} what = ${t}?`); }},
 'MATH.OPS.L04.02':{name:'Missing Factor',
 how:['Division asks a times question backwards.','24 ÷ 6 = ? means 6 × ? = 24.','6 × 4 = 24, so 24 ÷ 6 = 4.'],
 gen(){ const a=RI(2,10), b=RI(1,10), k=RI(0,2);
 if(k===0) return N(`${a} ${X} ? = ${a*b}`, b, `Count by ${a}s up to ${a*b}. How many jumps?`);
 if(k===1) return N(`${a*b} ${D} ${a} = ?`, b, `Think: ${a} ${X} what = ${a*b}?`);
-return MX(`Which times fact helps you solve ${a*b} ${D} ${a}?`, op(`${a} ${X} ${b} = ${a*b}`,[`${a} + ${b} = ${a+b}`,`${a*b} ${S} ${a} = ${a*b-a}`,`${a} ${X} ${a} = ${a*a}`]), `Division undoes times. Find the fact that has ${a} and ${a*b} in it.`); }},
+return MX(`Which times fact helps you solve ${a*b} ${D} ${a}?`, op(`${a} ${X} ${b} = ${a*b}`,[`${a} + ${a*b-a} = ${a*b}`,`${a} ${X} ${b+1} = ${a*(b+1)}`]), `Division undoes times. Find ${a} ${X} ? = ${a*b}.`); }},
 'MATH.OPS.L04.08':{name:'Tens Times',
 how:['3 × 40 means 3 groups of 4 tens.','3 × 4 tens = 12 tens = 120.','Do the small fact, then put a 0 on the end.'],
 gen(){ const a=RI(2,9), t=RI(1,9)*10, k=RI(0,2);
-const hint=`${a} ${X} ${t/10} = ${a*t/10}. Now put a 0 on the end: ${a} ${X} ${t/10} tens.`;
-if(k===0) return N(`${a} ${X} ${t} = ?`, a*t, hint, a*t/10<=30?{pic:rows('\u{1F51F}',a,t/10)}:{});
+const hint=`Think of ${t} as ${t/10} tens. Do the small fact first: ${a} ${X} ${t/10}. That many tens.`;
+if(k===0) return N(`${a} ${X} ${t} = ?`, a*t, hint, a<=5&&a*t/10<=30?{pic:rows('\u{1F51F}',a,t/10)}:{});
 if(k===1) return N(`${nm()} brings ${a} boxes of pencils to yeshiva. Each box has ${t} pencils. How many pencils?`, a*t, hint);
 return N(`${t} ${X} ${a} = ?`, a*t, `Turn it around: ${a} ${X} ${t}. `+hint); }},
 'MATH.OPS.L04.09':{name:'Four-Way Stories',
