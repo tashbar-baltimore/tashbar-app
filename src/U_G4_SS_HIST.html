@@ -14,8 +14,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   var P = window.TL_PICS = window.TL_PICS || {};   /* this unit's drawn pictures (art/pics, catalog rows), so the label screens can use them */
   P['g4-ss-hist-flag-wide'] = P['g4-ss-hist-flag-wide'] || { file: 'g4-ss-hist-flag-wide.webp', w: 1100, h: 480, alt: 'The American flag on a pole, with 13 stripes and 50 stars' };
   P['g4-ss-hist-corn-fish'] = P['g4-ss-hist-corn-fish'] || { file: 'g4-ss-hist-corn-fish.webp', w: 1100, h: 620, alt: 'A cutaway drawing: a fish buried in a small hill of soil under a corn plant, with ripe ears of corn beside it' };
-  P['g4-ss-hist-corn-fish-wide'] = P['g4-ss-hist-corn-fish-wide'] || { file: 'g4-ss-hist-corn-fish-wide.webp', w: 1100, h: 480, alt: 'A cutaway drawing: a fish buried in a small hill of soil under a corn plant, with ripe ears of corn beside it' };
-  P['g4-ss-hist-sea-routes-wide'] = P['g4-ss-hist-sea-routes-wide'] || { file: 'g4-ss-hist-sea-routes-wide.webp', w: 1100, h: 480, alt: 'A world map of the Atlantic Ocean with sailing ships following dotted routes from Europe' };
+  P['g4-ss-hist-corn-fish-wide'] = P['g4-ss-hist-corn-fish-wide'] || { file: 'g4-ss-hist-corn-fish-wide.webp', w: 1100, h: 400, alt: 'A cutaway drawing: a fish buried in a small hill of soil under a corn plant, with ripe ears of corn beside it' };
+  P['g4-ss-hist-sea-routes-wide'] = P['g4-ss-hist-sea-routes-wide'] || { file: 'g4-ss-hist-sea-routes-wide.webp', w: 1100, h: 400, alt: 'A world map of the Atlantic Ocean with sailing ships following dotted routes from Europe' };
   P['g4-ss-hist-saba-key'] = P['g4-ss-hist-saba-key'] || { file: 'g4-ss-hist-saba-key.webp', w: 1100, h: 620, alt: 'An old iron house key lying on a red cushion inside a glass box' };
 
   /* ---------- .01 Saba's Key (story: Motzei Shabbos at Saba Toledano's house) ---------- */
@@ -29,12 +29,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: { type: 'photo', id: 'core-map-silk-road', file: 'core-map-silk-road.webp', w: 1100, h: 620, alt: 'Camel caravans on a long dotted road across a map from Europe to Asia', cap: 'The long road to Asia' } },
       { t: 'The earth is round. *Explorers* sailed west to find a new *route*.',
         act: { type: 'label', photo: 'g4-ss-hist-sea-routes-wide', q: 'Saba tells Columbus’s trip on his old map.',
-          spots: [{ x: 64, y: 20, lx: 80, ly: 6, name: 'Spain', tell: 'Columbus set out from here in 1492.' },
-            { x: 40, y: 71, lx: 46, ly: 92, name: 'the Atlantic Ocean', tell: 'He sailed west across this ocean.' },
-            { x: 23, y: 41, lx: 32, ly: 54, name: 'the islands he reached', tell: 'He reached them after ten weeks.' },
-            { x: 14, y: 20, lx: 24, ly: 6, name: 'the Americas', tell: 'Millions of people already lived here.' },
-            { x: 4, y: 59, lx: 8, ly: 78, name: 'west', tell: 'Columbus sailed this way.' },
-            { x: 96, y: 59, lx: 90, ly: 78, name: 'east', tell: 'Asia is this way, the long way round.' }],
+          spots: [{ x: 64, y: 19, lx: 80, ly: 6, name: 'Spain', tell: 'Columbus set out from here in 1492.' },
+            { x: 40, y: 81, lx: 50, ly: 94, name: 'the Atlantic Ocean', tell: 'He sailed west across this ocean.' },
+            { x: 23, y: 44, lx: 32, ly: 58, name: 'the islands he reached', tell: 'He reached them after ten weeks.' },
+            { x: 14, y: 19, lx: 24, ly: 6, name: 'the Americas', tell: 'Millions of people already lived here.' },
+            { x: 4, y: 65, lx: 8, ly: 84, name: 'west', tell: 'Columbus sailed this way.' },
+            { x: 96, y: 65, lx: 90, ly: 84, name: 'east', tell: 'Asia is this way, the long way round.' }],
           extra: ['Asia'], say: 'Label Saba’s map as he tells it.', how: ['Read each line. Find the place it names.', 'West is to the left. East is to the right.'] } },
       { t: 'In *1492*, two big things happened. Explorers began to *map the world*.',
         act: { type: 'timeline', start: 'spices come by a long land road', end: 'explorers map the whole world', cards: ['1492', '1519', '1522'],
@@ -121,9 +121,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         model: 'In 1863, President Lincoln made Thanksgiving a day for the whole country.',
         say: 'Write Moishy an answer: who made the day, and when.', how: ['Start with the year and the President.', 'Then tell what the day is for.'] },
       { type: 'label', photo: 'g4-ss-hist-corn-fish-wide', q: 'Moishy asks how Squanto’s corn kept the Pilgrims alive. Show him on the drawing.',
-        spots: [{ x: 50, y: 79, lx: 74, ly: 93, name: 'the fish feeds the soil', tell: 'Squanto buried a fish with the seeds.' },
-          { x: 53, y: 35, lx: 72, ly: 10, name: 'the corn grows strong', tell: 'The fed soil helped the corn grow.' },
-          { x: 82, y: 50, lx: 90, ly: 68, name: 'food for the winter', tell: 'That fall, they had food for the winter.' }],
+        spots: [{ x: 50, y: 85, lx: 74, ly: 95, name: 'the fish feeds the soil', tell: 'Squanto buried a fish with the seeds.' },
+          { x: 53, y: 40, lx: 72, ly: 10, name: 'the corn grows strong', tell: 'The fed soil helped the corn grow.' },
+          { x: 82, y: 50, lx: 92, ly: 72, name: 'food for the winter', tell: 'That fall, they had food for the winter.' }],
         extra: ['gold for England'], say: 'Label how Squanto’s way of planting worked.', how: ['Like this: rain feeds a plant from above.', 'Follow it from the bottom: soil, plant, then food.'],
         why: { q: 'Why did the corn matter so much?', o: ['Without food, they could not live through winter', 'Corn was worth gold in England', 'They needed corn to fix the ship'], a: 'Without food, they could not live through winter' } }],
     done: 'Now you can tell Moishy why. We thank ה׳ every day, in our brachos.' });
