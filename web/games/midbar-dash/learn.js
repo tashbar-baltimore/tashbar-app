@@ -86,7 +86,7 @@
     if (A.kind === 'syl' && B.kind === 'syl') return A.letter === B.letter || A.nek === B.nek || looksOf(A.letter).indexOf(B.letter) >= 0; return false; }
   /* the pool of choices: the same kind of item, already reachable at this level; met ones first */
   function pool(P, lid, id) { var A = D.items[id], lv = D.level(lid), w = world(lv.world), all = [];
-    D.order.forEach(function (x) { var X = D.items[x]; if (x === id || X.kind !== A.kind || !reachable(lid, x)) return; if (A.kind === 'nek' && (X.id === 'n.shuruk') !== (A.id === 'n.shuruk') && A.id !== 'n.shuruk') { /* Shuruk is a Vav, shown alone */ } all.push(x); });
+    D.order.forEach(function (x) { var X = D.items[x]; if (x === id || X.kind !== A.kind || !reachable(lid, x)) return; if (A.kind === 'phrase' && !!X.part !== !!A.part) return;   /* a word part (a letter like ם, "them or their") never sits with whole words (אֹתָם, "them"): both would be right */ if (A.kind === 'nek' && (X.id === 'n.shuruk') !== (A.id === 'n.shuruk') && A.id !== 'n.shuruk') { /* Shuruk is a Vav, shown alone */ } all.push(x); });
     /* words and phrases (Worlds 3-6): the other choices come from his own level first, then his own world, so they are as close as can be */
     if (A.kind === 'phrase' || A.kind === 'word') { var sameLv = all.filter(function (x) { return lv.items.indexOf(x) >= 0; }), sameW = all.filter(function (x) { return w.levels.some(function (l) { return l.items.indexOf(x) >= 0; }); });
       all = sameLv.length >= 2 ? sameLv.concat(sameW.filter(function (x) { return sameLv.indexOf(x) < 0; })) : sameW.length >= 2 ? sameW : all; }
@@ -143,7 +143,9 @@
   /* is this gate fair? (one right answer, no sound-twins among choices of a listening gate, no repeats) */
   function fair(g) { var ids = g.parts ? g.parts.reduce(function (a, p) { return a.concat([p.choices.map(function (c) { return c.id; })]); }, []) : [g.choices.map(function (c) { return c.id; })];
     return ids.every(function (l) { if (new Set(l).size !== l.length || l.length < 2) return false;
-      for (var i = 0; i < l.length; i++) for (var j = i + 1; j < l.length; j++) if (D.twins(l[i], l[j])) return false; return true; }) &&
+      for (var i = 0; i < l.length; i++) for (var j = i + 1; j < l.length; j++) { if (D.twins(l[i], l[j])) return false;
+        var A = D.items[l[i]], B = D.items[l[j]]; if (A && B && A.kind === 'phrase' && (!!A.part !== !!B.part || A.mean === B.mean)) return false; }   /* a word part never with a whole word; never two of the same meaning */
+      return true; }) &&
       (g.parts || [g]).every(function (p) { return p.choices.filter(function (c) { return c.right; }).length === 1; }); }
 
   /* ---------------- a run (PART 1.6): Meet, Warm-up, the Run, Gold Rush, End; always ends on a win ---------------- */
@@ -151,7 +153,9 @@
     var items = lv.items.filter(function (i) { return reachable(lid, i); });
     var learning = items.filter(function (i) { return met(P, i) && strength(P, i) <= 1; }).length;
     var nNew = Math.max(0, Math.min(NEW_MAX, 5 - learning));
-    var fresh = items.filter(function (i) { return !met(P, i); }).slice(0, nNew);
+    var unmet = items.filter(function (i) { return !met(P, i); }), byK = {}, kOrd = [];   /* new items take turns by kind (a rule, a word or meaning, a siddur order): a run is never all sorts (fresh review 2026-11-30) */
+    unmet.forEach(function (i) { var k = D.items[i].kind; if (!byK[k]) { byK[k] = []; kOrd.push(k); } byK[k].push(i); });
+    var fresh = []; for (var rr = 0; fresh.length < Math.min(nNew, unmet.length); rr++) kOrd.forEach(function (k) { if (fresh.length < nNew && byK[k][rr]) fresh.push(byK[k][rr]); });
     var known = []; D.order.forEach(function (i) { if (met(P, i) && reachable(lid, i)) known.push(i); });
     var strong = known.filter(function (i) { return strength(P, i) >= 2; }).sort(function (a, b) { return strength(P, b) - strength(P, a); });
     var warm = shuffle(strong.slice(0, 6), R).slice(0, focus ? 2 : 3);

@@ -51,7 +51,7 @@
     trail: 'New trail of light!',
     boss: 'The Great Gate!',
     worldDone: 'World complete! The great gate is open.',
-    letsGo: 'Let’s go!'
+    letsGo: 'Let’s go!', pickOne: 'Pick a door! Run left or right.'
   };
   var WORDS = K.WORDS || {};
 
@@ -753,7 +753,7 @@
       g.pt.scale.set(Math.max(0.3, (140 * s * (g.G.prompt && g.G.prompt.he ? 1.05 : 0.66)) / 96)); g.pt.position.set(gx, top + 212 * s); var pw2 = GW * 0.62; if (g.pt.width > pw2) g.pt.scale.set(g.pt.scale.x * pw2 / g.pt.width); }   /* a symbol to READ fills the panel; a word to hear is smaller */
     else { g.pl.position.set(gx - half - pw / 2, gb - gh); g.pl.width = pw; g.pl.height = gh; g.pr.position.set(gx + half - pw / 2, gb - gh); g.pr.width = pw; g.pr.height = gh;
     g.li.position.set(gx - half - pw * 0.7, gb - gh - lh * 0.75); g.li.width = 2 * half + pw * 1.4; g.li.height = lh;
-    var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } g.frame.alpha = g.crossed ? Math.max(0, (zg - 0.9) / 1.2) : Math.max(0, Math.min(1, (34 - zg) / 6)); 
+    var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } if (g.crossed) g.ca = Math.max(0, (g.ca == null ? 1 : g.ca) - (dt || 0) * 2.6); g.frame.alpha = g.crossed ? Math.min(g.ca, Math.max(0, (zg - 0.9) / 1.2)) : Math.max(0, Math.min(1, (34 - zg) / 6)); 
     /* it rises out of the sand with a rumble and dust; the panel glows while its sound plays */
     var gTop = g.ns ? top : gb - gh - lh * 0.75, rise = Math.max(0, Math.min(1, (33 - zg) / 3.2)), e = S.reduce ? (rise > 0 ? 1 : 0) : easeBack(rise);
     if (rise > 0 && !g.rose) { g.rose = 1; if (!S.reduce) { AU.rumble(); for (var q = 0; q < 10; q++) G.P.add({ tex: TX[(G.L2 && G.L2.dust) || 'dust'], x: gx + (Math.random() - 0.5) * (g.ns ? GW : 2 * half), y: gb, vx: (Math.random() - 0.5) * 50, vy: -20 - Math.random() * 30, s0: 0.6, s1: 2.6, a: 0.6, life: 1.1, w: 1 }); } }
@@ -772,8 +772,12 @@
     howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.kind === 'build') builtShow('');
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
+    if (!pick && g.G.kind !== 'build' && row.tabs.length === 2) {   /* a 2-choice gate and he stayed in the middle: not a miss, the gate just comes again (fresh review 2026-11-30) */
+      row.done = true; g.crossed = true; R.waiting = false; waitUi(false); tip(T.pickOne || 'Pick a door!'); say(T.pickOne || 'Pick a door!', { drop: 1 });
+      var q = R.o.place ? null : R.o.run && R.o.run.q; if (q) q.splice(Math.min(1, q.length), 0, { item: g.G.item, step: g.G.step, phase: g.G.phase === 'boss' ? 'boss' : 'run', kind: g.G.kind });
+      R.gateT = 1.6; return; }
     row.done = true; var rt = row.tabs.filter(function (t) { return t.c.right; })[0];
-    if (g.G.kind === 'build') { g.okAll = (g.okAll !== false) && ok; builtShow((document.getElementById('built') ? document.getElementById('built').textContent : '') + rt.c.he.replace('◌', ''));
+    if (g.G.kind === 'build') { g.okAll = (g.okAll !== false) && ok; builtShow((document.getElementById('built') ? document.getElementById('built').textContent : '') + (D.items[g.G.item].kind === 'order' && g.row ? ' ' : '') + rt.c.he.replace('◌', ''));   /* siddur pieces keep their spaces */
       if (ok) { AU.chime(); goldBurst(pick.x, pick.y, pick.scale.x * 0.8, false); } else { AU.crumble(); if (pick) crumble(pick); R.stumbleT = 0.45; }
       if (g.row < g.rows.length - 1) { g.row++; return; } ok = g.okAll; }
     g.crossed = true; R.waiting = false; waitUi(false); tip('');
@@ -786,7 +790,7 @@
     if (!R.place && ok && R.learned.indexOf(g.G.item) < 0 && g.G.isNew) R.learned.push(g.G.item);
     if (g.G.kind === 'look' && !ok) { var pk = pick && pick.c.id; if (pk && LE.looksOf(g.G.item).indexOf(pk) >= 0 && !(R.pairs || []).some(function (q) { return q[0] === g.G.item && q[1] === pk; })) R.pairs = (R.pairs || []).concat([[g.G.item, pk]]); }
     if (!R.focus && !R.place && !S.reduce && R.phase !== T.gold && Math.random() < 0.45) rock();
-    hud(); save(); R.gateT = ok ? 0.9 : 3.8;
+    hud(); save(); R.gateT = ok ? 0.9 : 4.6;
     if (R.focus && R.n % 5 === 0 && R.n > 0) { R.paused = true; setTimeout(function () { if (RUN === R) brk(); }, 900); }
     setTimeout(function () { var b = document.getElementById('built'); if (b) b.remove(); }, 1500); }
   function ev(G1, e) { var it = D.items[e.id]; post({ t: 'ev', skill: 'KRI.DASH.' + G1.world + '.' + e.id, item: G1.kind + ':' + (it.he || it.name), ok: !!e.ok, first: !!e.first }); }
@@ -798,12 +802,15 @@
   /* the "How to do it" card (PART 2.5): about 4 seconds, the music keeps going; the difference glows; never covers the gate */
   function howTo(c, G1) { var old = document.getElementById('howto'); if (old) old.remove(); var d = document.createElement('div'); d.id = 'howto'; d.setAttribute('role', 'status');
     var cp = pics('dash-card'); if (cp) { d.style.backgroundImage = 'url(' + cp[0].src + ')'; d.style.backgroundSize = '100% 100%'; }
-    d.innerHTML = '<canvas width="192" height="192"></canvas><div><small>' + E(T.again) + '</small><p>' + E(c.line) + '</p></div>'; UI.appendChild(d);
-    spotDraw(d.querySelector('canvas'), c); say(c.line, { drop: 1 }); hear(c.clip, { drop: 1 });
-    setTimeout(function () { d.style.opacity = '0'; setTimeout(function () { d.remove(); }, 300); }, 4200); }
+    var bare = String(c.he || '').replace(/[\u0591-\u05C7]/g, ''), wide = bare.length > 3, para = bare.replace(/[^\u05D0-\u05EA]/g, '').length > 9;   /* a long phrase or a siddur order: real text that wraps, not a picture */
+    var ord = String(c.he || '').indexOf(' · ') > 0 ? c.he.split(' · ') : null;   /* siddur order: the pieces as a numbered list, first on top */
+    d.innerHTML = (ord ? '<ol class="md-hhe md-ord" dir="rtl">' + ord.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ol>' : para ? '<b class="md-hhe" dir="rtl">' + E(c.he) + '</b>' : '<canvas ' + (wide ? 'class="wide" width="384"' : 'width="192"') + ' height="192"></canvas>') + '<div><small>' + E(T.again) + '</small><p>' + E(c.line) + '</p></div>'; UI.appendChild(d);
+    if (!para) spotDraw(d.querySelector('canvas'), c); say(c.line, { drop: 1 }); hear(c.clip, { drop: 1 });
+    setTimeout(function () { d.style.opacity = '0'; setTimeout(function () { d.remove(); }, 300); }, 5200); }
   /* the card is about one answer: it is gone before the next gate or a celebration comes */
   function howtoGone() { var d = document.getElementById('howto'); if (d) d.remove(); }
-  function spotDraw(c, card) { var x = c.getContext('2d'), W = c.width, H = c.height; x.font = '700 ' + Math.round(H * 0.62) + 'px MDHeb, serif'; x.textAlign = 'center'; x.direction = 'rtl';
+  function spotDraw(c, card) { var x = c.getContext('2d'), W = c.width, H = c.height, fs = Math.round(H * 0.62); x.textAlign = 'center'; x.direction = 'rtl';
+    x.font = '700 ' + fs + 'px MDHeb, serif'; var w0 = x.measureText(card.he).width; if (w0 > W * 0.92) { fs = Math.max(12, Math.floor(fs * W * 0.92 / w0)); x.font = '700 ' + fs + 'px MDHeb, serif'; }   /* a long phrase shrinks to fit: never cut into pieces (fresh review 2026-11-30) */
     var m = x.measureText(card.he), l = W / 2 - m.actualBoundingBoxLeft, r = W / 2 + m.actualBoundingBoxRight, base = H * 0.7, top = base - m.actualBoundingBoxAscent, bot = base + m.actualBoundingBoxDescent;
     if (card.spot) { var px = r - card.spot[0] * (r - l), py = top + card.spot[1] * (bot - top), g = x.createRadialGradient(px, py, 2, px, py, W * 0.2); g.addColorStop(0, 'rgba(255,200,50,.95)'); g.addColorStop(1, 'rgba(255,200,50,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     x.fillStyle = '#3B1F0A'; x.fillText(card.he, W / 2, base); }

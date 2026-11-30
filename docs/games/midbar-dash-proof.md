@@ -545,7 +545,6 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨מְכַלְכֵּל חַיִּים בְּחֶֽסֶד⁩ | (phrase) | means: **feeds the living** | It means: feeds the living. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
 | ⁨סוֹמֵךְ נוֹפְלִים⁩ | (phrase) | means: **holds up the falling** | It means: holds up the falling. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
 | ⁨וְרוֹפֵא חוֹלִים⁩ | (phrase) | means: **heals the sick** | It means: heals the sick. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
-| ⁨כׇּל־יְמֵי־שֵׁת⁩ | (phrase) | means: **keep going, no stop** | It means: keep going, no stop. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
 | ⁨וְהָאֵר עֵינֵֽינוּ בְּתוֹרָתֶֽךָ⁩ | (phrase) | means: **light up our eyes** | It means: light up our eyes. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
 | ⁨וְדַבֵּק לִבֵּֽנוּ בְּמִצְוֹתֶֽיךָ⁩ | (phrase) | means: **attach our hearts** | It means: attach our hearts. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
 | ⁨שִׂים שָׁלוֹם⁩ → ⁨טוֹבָה וּבְרָכָה⁩ → ⁨חֵן וָחֶֽסֶד וְרַחֲמִים⁩ | (in order) | Build the start of the Sim Shalom line from its trains. | A train ends where its idea ends. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, tiles in order) |

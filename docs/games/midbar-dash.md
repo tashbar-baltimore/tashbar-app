@@ -90,6 +90,17 @@ Staff portal → Reports → **🏃 Midbar Dash** (`src/MidbarDashStaff.html`, s
 ## As part of his day (HoS 2026-11-30)
 In the bucket list editor (Your classes → a boy's bucket) a rebbe taps **+ 🏃 Midbar Dash** (core or add-on). The boy sees a "Kriah game" card on his list; it opens the game, also in class time (only while it is on his list; Close always works). It is done once he finishes a run that day (`st.dash.ld`). Never for K–1 (left out of their list). Tested in `tests/lib/classesbucket.js`.
 
+## Second fresh review, all six worlds (2026-11-30)
+A reviewer who did not build it played every world at Chromebook and phone size. Scores: fun 4, teaches 3, special ed 4, beauty 4, smooth 3, calm 5, answers 1 (two found, both fixed), picture rules 5, speed 4. Fixed in this branch:
+- **Answers.** A reading-mark match from L03.10 ("keep going, no stop" for the top line) had become a meaning; reading-mark matches are now never meanings (the test checks). A word part (ם, "them or their") could sit beside a whole word (אֹתָם, "them"), so two answers were right; parts and whole words never share a gate now, and `fair()` rejects it.
+- **Real work in Worlds 4-6.** New items take turns by kind (a rule, then a word or meaning, then a siddur order), so a run is no longer nine 2-choice sorts in a row.
+- **2-choice gates.** Running down the empty middle is not a miss: "Pick a door!", and the same gate comes again.
+- **How-to card.** It is bigger and stays longer (the next gate waits 4.6 s). Long Hebrew phrases are real text that wraps; a siddur order shows its pieces as a numbered list; no phrase is cut into pieces.
+- **The miss.** A crossed gate fades where it stands instead of flying up off the screen. The siddur pieces he built keep their spaces.
+- **Worlds 5 and 6** have no Hebrew recordings (reading and English meanings only), so they no longer wait on recordings.
+- The end screen has the glossy gold stars (picture order 3).
+Still to do from the review: each of Worlds 4-6 gets its own picture set (an order), a finale when the camp is reached, the level map as stone tiles, smoother bridge edges in the canvas fallback, and the rebbe's spelling check ("shab-bos" next to kometz "aw"; "vo" and "oh").
+
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).
