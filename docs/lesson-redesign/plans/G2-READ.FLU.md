@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | .01 (1) | Marks Steer Your Voice | story | two brothers grow beans on the windowsill | predict (yes) | voice | voice, storymap, write, dictation | storymap, write, dictation | no | move: lift your hand as your voice goes up | shoot (picture), asking |
 | .04 (2) | Just-Right Speed | discover | reading a bedtime story to a little brother | fact (no) | parts | parts, voice, graph | parts, graph | no | move: snail, rocket, then walk like you talk | just-right speed |
-| .02 (3) | Scoop and Read | build | hanging paper chains in the sukkah | notice (no) | storymap | storymap, voice, dictation | storymap, dictation | no | move: sweep your arm under each scoop | scoop |
+| .02 (3) | Scoop and Read | build | hanging paper chains in the sukkah | notice (no) | dictation | dictation (from scoops), voice, storymap | storymap, dictation | no | move: sweep your arm under each scoop | scoop |
 | .03 (4) | Who Is Talking? | case | the car ride to Bubby | mystery (yes) | organizer | organizer (who / his words), voice, storymap | organizer, storymap | no | move: whisper "Shh", then a big "We are here!" | quotation marks, tag |
 | .05 (5) | Poem Beat | workshop | the class Chanukah poem | riddle (no) | write | write, voice, organizer (rhyme web) | write, organizer | no | move: clap the beat, big claps on strong parts | rhyme, strong part |
 | .06 (6) | Readers' Theater | mission | a play for the old-age home (chesed visit) | wouldyou (yes) | timeline | timeline (lines onto readers, in order), storymap (name / ( ) words / read it), voice | timeline, storymap | no | move: stand up when your cue line ends | cue |
@@ -54,5 +54,9 @@
 ## Batches
 1. `.01 .02 .03 .04 .05` (boy's 1-5). 2. `.06 .07 .08 .09 .10`. 3. `.11 .12 .13 .14 .15`. 4. `.16 .17 .18 .19 .20`.
 
-## Plan review
-(The fresh reviewer's verdict and the fixes go here.)
+## Plan review (fresh reviewer, 2026-11-30)
+Verdict: 15 required fixes, all made.
+- Batch 1: .04 edit card used the check's own can/can't case (now dogs/dog); .04 parts how line named the parts (now shows the way on bas-ket-ball); .01 "asked" printed the answer next to every ? line (now "said"); .01 a comma line was sorted as "telling ." (now Eli said, "Not yet."); .03 hook showed 3 people for "four" and hid the tag (fixed); .03 check "Chaim told Yanky" needs a two-name tag (Try it 1 now "Moshe asked Abba ... Abba told Moshe", how: the first name is the talker); .05 rhyme write accepts every fair -ight rhyme; .02 and .05 repeated one sentence on 4 screens (now different lines); more names (Moshe, Nissim, Ezra, Dovid, Refael, Meir, Shimon, Yosef, Chaim); storymaps got decoy cards; the check sentence "Each day, they gave the seeds a drink" no longer appears.
+- Skeleton: .02 and .18 no longer open with storymap (capped as a first Try it): .02 opens with dictation, .18 with an organizer story mountain. .12 and .14 had the same Try it order (now .12: write, organizer, voice). .06's timeline could not order play lines (now an organizer cue chain). Play voice texts hold only the spoken words. Untaught checks added: wr (.09), mb (.10), y to i before -ed (.12), pre- (.13), mophead (.15), -ness (.17). Moves that echoed the phonics unit replaced (.09, .11, .14, .15).
+- Voice cut from 15 lessons to about 11: .07 .10 .13 .15 .16 and more have none; no voice focus twice in a row.
+
