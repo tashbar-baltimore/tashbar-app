@@ -136,7 +136,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           p: ['The cap blew down the slope.', 'Its brim was torn.', 'Friends held hands in a chain.'], a: 1, look: 'a detail the story does not need',
           say: 'Tap the detail a summary can leave out.', how: ['Would the story change without it?', 'If not, it is too small.'] } },
       { t: 'End the summary with the *theme*.', act: { type: 'cloze', story: 'Tzvi Hirsch lost his cap. His friends made a chain. He got it back.',
-          t: 'Last sentence of the summary: ___', o: ['Friends make hard things easier.', 'The slope was muddy.', 'The cap was red.'], a: 'Friends make hard things easier.',
+          t: 'Last sentence of the summary: ___', o: ['Friends make hard things easier.', 'Tzvi Hirsch ran down the slope.', 'Caps should have straps.'], a: 'Friends make hard things easier.',
           say: 'Pick the sentence that ends the summary.', how: ['The last sentence gives the lesson.', 'A detail is not a lesson.'] } }],
     play: [
       { type: 'storymap', q: 'Summarize "The Lost Lulav".', story: 'Before Sukkos, Shalom left his lulav on the bus. He felt sick about it. He called the bus company. A driver found it and brought it back.', slots: ['Start', 'Middle', 'End'],
@@ -148,11 +148,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         events: [['The bus had a flat tire.', 0, 'What went wrong first?'], ['The driver and Rabbi Fried fixed it.', 1, 'What did they do about it?'], ['The class reached the zoo late.', 2, 'How did it end?']],
         say: 'Put the trip\'s big events in time order.', how: ['The story does not start at the start.', 'Find the problem, then the fix, then the end.'],
         why: { q: 'Why does "the flat tire" come first?', o: ['It is the problem that starts it all', 'It is the last thing', 'It is a small detail'], a: 'It is the problem that starts it all' } },
-      { type: 'write', q: 'Summarize "The Lost Lulav" and end with its theme.', what: 'summary', sentence: true,
+      { type: 'write', q: 'Summarize "The Lost Lulav" in two sentences. Then add: "This story teaches..."', what: 'summary', sentence: true,
         p: ['Before Sukkos, Shalom left his lulav on the bus.', 'He felt sick about it.', 'He called the bus company.', 'A driver found it and brought it back.'],
         keys: [{ w: ['lulav'], tip: 'What did Shalom lose?' }, { w: ['called', 'call', 'asked', 'phoned'], tip: 'What did Shalom do about it?' }, { w: ['back', 'returned', 'brought', 'found'], tip: 'How did it end?' }, { w: ['help', 'ask', 'asking', 'fix', 'mistake'], tip: 'What lesson does the story teach?' }],
-        min: 12, max: 40, model: 'Shalom left his lulav on the bus. He called the bus company, and a driver brought it back. Asking for help can fix a mistake.',
-        say: 'Write a short summary, then the theme.', how: ['Tell the problem, what he did, and the end.', 'Finish with the lesson.'] }],
+        min: 10, max: 40, model: 'Shalom left his lulav on the bus. He called the bus company, and a driver brought it back. Asking for help can fix a mistake.',
+        say: 'Write a short summary, then the theme.', how: ['Tell the problem, what he did, and the end.', 'Start the last line: This story teaches that...'] }],
     done: 'Big events in order, then the *theme*.' });
 
   L('READ.LIT.L06.06', { style: 'case', band: 'E45', pic: '🗺️', today: 'Summarize without your own opinion',
@@ -179,7 +179,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Build the summary from facts only.', how: ['Take the sentences that tell what happened.', 'Leave out what someone thinks.'],
         why: { q: 'Why is "Eli was careless to forget" left out?', o: ['Careless is an opinion', 'Eli did not forget', 'It is the ending'], a: 'Careless is an opinion' } },
       { type: 'evidence', q: 'Which summary keeps the writer out?', story: 'Moshe\'s team practiced every day. They lost the first game. They won the second.',
-        p: ['Moshe\'s team practiced, lost one game, then won the next.', 'Moshe\'s amazing team won, which they deserved.', 'Losing the first game was unfair.'], a: 0, look: 'only what happened',
+        p: ['Moshe\'s team practiced, lost one game, then won the next.', 'Moshe\'s amazing team won, which they deserved.', 'Moshe\'s team practiced, won one game, then lost the next.'], a: 0, look: 'only what happened, in the right order',
         say: 'Tap the summary with no opinion.', how: ['Look for words that judge.', 'The good summary has none.'] }],
     done: 'A summary tells *what happened*. Your opinion stays out.' });
 
@@ -195,7 +195,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: [['The creek rose high.', 0], ['Ferns grew by the trail.', 1], ['Rain fell all night.', 0], ['A bird sang nearby.', 1]],
           say: 'Sort each detail: shapes it or background.', how: ['Take the detail away in your mind.', 'If the story changes, it shapes what happens.'] } },
       { t: 'Ask: what *if* the setting were different?', act: { type: 'cloze', story: 'The creek was high. So the boys walked to the bridge.',
-          t: 'If the creek were low, the boys would ___', o: ['cross right there.', 'still walk to the bridge.', 'grow ferns.'], a: 'cross right there.',
+          t: 'If the creek were low, the boys would ___', o: ['cross right there.', 'still walk to the bridge.', 'wait for the rain.'], a: 'cross right there.',
           say: 'Pick what would happen in a different setting.', how: ['Change the setting in your mind.', 'What would the boys do then?'] } }],
     play: [
       { type: 'combine', q: 'Join the setting and what it caused.', story: 'Snow piled up all night. The roads were closed.', a: 'Snow piled up all night.', b: 'The roads were closed.', o: ['so', 'but', 'although'], j: 'so',
@@ -220,8 +220,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     learn: [
       { t: 'Find what each one *did*. Then find how the other *changed*.', m: { type: 'organizer', shape: 'compare', cols: ['What he did', 'How the other one changed'], rows: ['Nachum helps', 'Grandfather helps'],
           cards: ['showed him how to video call', 'now calls his brother in Haifa', 'told him old family stories', 'now asks to hear more stories'] } },
-      { t: 'Sort: something one *did*, or how the other *changed*.', act: { type: 'sort', q: 'Nachum and his grandfather.', story: 'Nachum showed his grandfather how to video call. Now Grandfather calls Haifa every week. Grandfather told Nachum old stories. Now Nachum asks for more.', bins: ['What one did', 'How the other changed'],
-          cards: [['Nachum showed him how to video call.', 0], ['Grandfather calls Haifa every week.', 1], ['Grandfather told old stories.', 0], ['Nachum asks for more stories.', 1]],
+      { t: 'Sort: something one *did*, or how the other *changed*.', act: { type: 'sort', q: 'Dovi and Yossi.', story: 'Dovi taught his brother Yossi to ride a bike. Now Yossi rides to shul. Yossi made Dovi a card. Now Dovi keeps it on his desk.', bins: ['What one did', 'How the other changed'],
+          cards: [['Dovi taught Yossi to ride.', 0], ['Yossi rides to shul.', 1], ['Yossi made Dovi a card.', 0], ['Dovi keeps the card on his desk.', 1]],
           say: 'Sort each sentence: did, or changed.', how: ['An action by one person is what he did.', 'A new habit in the other is a change.'] } },
       { t: 'A change has a *before* and an *after*.', act: { type: 'cloze', story: 'Before, Grandfather sat alone and said little. Now he laughs on calls with his brother.',
           t: 'After the change, Grandfather ___', o: ['laughs on calls with his brother.', 'sits alone.', 'says little.'], a: 'laughs on calls with his brother.',
