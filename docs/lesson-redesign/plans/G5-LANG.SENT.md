@@ -17,3 +17,10 @@
 | New words | combine (the ways are named as the checks name them) | appositive | (tight, meaning) |
 
 Checks: gate 0 failures (4.3 rules). Across the unit: 3 styles, 3 hook kinds, first Try kinds evidence / dictation / write, write last only in .01, the organizer activity only in .03, no song or move, no "Who's right?", no "What's wrong?".
+
+## As built after 3 review rounds (the file wins over the table above)
+- .01 (style build, hook compare): the club's wagon log. Learn: web of the three ways (and = more, but = surprise, so = what happens next) and the sort; the comma-splice edit. Try it: combine (but), write (tuck it in), find the comma splice in Avi's log page.
+- .02 (style mission, hook story): Gavriel writes about Zeidy's photo. Learn: the photo itself as the teaching picture ("an appositive renames; a prepositional phrase tells when or where"), commas around an appositive. Try it: dictation, sort notes with and without an appositive (after lunch, in the photo are prepositional phrases), write Rabbi Elbaz with an appositive (traps for an appositive on the wrong noun), the try with the commas right.
+- .03 (style case, hook mystery): Shaul's sign on his door. Learn: cut a repeat (the hat), sort whole sentences too wordy or tight. Try it: which cut kept the meaning, the trip note chart with two decoys (one cut too much, one still repeats), and last Shaul fixes his whole sign (the case closes at the end).
+- Rounds: round 1 had 2s (an uncle called a cousin, a check help box that misexplained appositives, a positional chart, the same answer three times); round 2 had a 2 (comma tiles refused a fair order; prepositional phrase untaught); round 3 had 2s (prepositional phrase still only in a hidden help line; parts judged without their sentence; a chart solved by its row names). All fixed.
+- Bored-boy test: .01 had the grammar unit's style and hook; Yehuda led three lessons in a row; the web opened all three lessons; a sixth dictation in seven lessons. Fixed: new style and hook for .01, Gavriel, the photo as .02's teaching picture, the tiles screen removed (dictation stays only in .02).
