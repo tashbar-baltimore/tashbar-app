@@ -171,3 +171,30 @@ Why: batch 2 (.11-.15) failed the new checks bigmoment, slotcap and panel, and t
 - **.14:** dictation (verse 3) → voice (verse 1 as one sentence) → storymap (verse 2 in order). Evidence removed; the Who's right card removed so it never comes two lessons in a row in the boy's order (.02 then .14).
 - **.15:** sort (Benny's readings, the mistake) → voice (Zeidy's message with pauses) → dictation ("Every night, one more."). Storymap and the order strip removed (both slot screens; .15 keeps one).
 Unit checks still pass: first Try it kinds differ in id and boy order, no Try it order repeats, organizer in 1 of 9 lessons, write last in none. Changed Try it "How to do it" boxes have 2-3 steps, most with a worked "Like this" line.
+
+## Final review round 3 and fixes (2026-11-30)
+Strict final review of .02 and .11-.15 (11 points of the master prompt, then Fun). No answer was wrong.
+
+| Lesson | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Fun |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| .02 | 4 | 3 | 4 | 3 | 3 | 4 | 3 | 4 | 5 | 3 | 3 | 4 | 3 |
+| .11 | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 3 | 5 | 3 | 2 | 4 | 3 |
+| .12 | 4 | 3 | 4 | 3 | 3 | 4 | 4 | 4 | 5 | 3 | 3 | 4 | 3 |
+| .13 | 4 | 3 | 3 | 3 | 3 | 4 | 3 | 3 | 4 | 3 | 3 | 4 | 3 |
+| .14 | 3 | 3 | 3 | 2 | 3 | 4 | 4 | 4 | 4 | 3 | 3 | 4 | 2 |
+| .15 | 4 | 3 | 3 | 3 | 3 | 4 | 4 | 3 | 5 | 3 | 2 | 3 | 3 |
+
+What was fixed (all in `src/U_G5_READ_FLU.html`):
+- **Show me "How to do it" boxes:** real `HOW()` boxes for all 18 check questions of .02 and .11-.15: 2-3 steps that walk his question, each with a "Like this:" on other words, none naming an answer choice.
+- **.11 checks 1 and 3 gave the answer away** (only the right choice had a comma, `after "Monday,"`). The check list in `CoreDataC45H2.html` is the same object in `BANK_ALL`, and the unit file loads after it, so the unit file rewrites those choices with no commas (`after Monday`, `after landed`, `after tired`; `after Yerushalayim`, `after Yesterday`, `after went`; right choice still first). The shared file is unchanged. Checked in the browser: the choices show without commas and the right one is still marked right.
+- **.02:** the storymap's boxes no longer repeat the tag words. They now say what the listener should hear: "Hushed: the twins are asleep", "Annoyed at himself", "Rising: a yes-or-no question" (the wh-question card is now "Did everything go smoothly?" asked Mr. Gold). The tap-the-reason asks why "Shh" is hushed. A learn card now teaches that an action also sets the voice: "Ari lowered his voice: soft too. Ari groaned: tired and unhappy." That matches check 2's answer key (dropped his voice = soft voice). The question card now says "A *yes-or-no* question goes *up*", with "Where is it?" falling.
+- **.13:** the push-word grid is rebuilt. Each of Avrumi's points (date, key, scale) has one news word, against fillers that carry nothing ("look for the", "read the", "check the"). The right answers sit in different columns. The learn card now says "Stress the *news*". The emoji was taken off the note-card storymap.
+- **.14 rebuilt around the beat and the meaning:** the line-end sort and the line-order storymap are gone. Learn: a `combine` (verse 5: "So I climb, and so I look, *like* a reader with a book": the next line finishes the thought), and a beat card ("SO I CLIMB, and SO I LOOK": four beats). Try it: dictation (verse 3), then `voice` (verse 4, whose line 1 has no mark at all, so he reads right on after "keeps"), then a thinking `edit` (Benny's copy of verse 1 has two wrong periods; alone, "Keep the stories no one told." becomes an order). That gives no slot screens, two BIG kinds and two reasons to tap.
+- **.15:** the sort's "Like this" now uses a different line ("Mazel tov!" read flat). The timeline box now has 3 steps with a "Like this".
+- **Dictation no longer always comes last:** .11 edit, sort, dictation, voice · .12 voice, dictation, storymap · .13 findall, voice, dictation (the only one that ends with it) · .14 dictation, voice, edit · .15 sort, dictation, voice. The dictations are harder: .13 is a list with commas ("That is the little star with the letters N, S, E and W.", 12 words), and .15 is "He had one suitcase, one wool scarf from his mother, and almost no English." (14 words). In .12, the dictation that asked him to leave out "ZEIDY:" is replaced by the narrator's calm line with its rests ("Yehuda peels off the tape, slowly, gently, so the old key will not break.").
+- **Openings:** .11 has the library picture `fanned-white-envelopes` and .15 has `chanukah-menorah-all-lit`, both until their ordered pictures arrive. The .11 and .15 hook lines are shorter so the guess buttons show at 1366x768. .12 keeps `black-flashlight`: the `core-c45-b4-ch6-tape` row shows two boys taping the key back (book 4, ch. 6), not Yehuda alone choosing a box, and its 4:3 shape pushed the opening question below the fold.
+- **Fewer emoji cards:** removed the extra scene card from the .12 name-tag card, from the .13 note-card storymap, and from .14. .12's feeling card now uses "Locked. Of course it’s locked." (the "A key!" line was on 3 screens).
+- **Worked examples added** to the storymap and dictation boxes (.02, .11, .12, .13, .15).
+- **Not done: the voice activity on the whole screen (no reading panel).** Not done because it breaks the quality gate. Its `panel` rule fails any Try it with no `m` whose `story`/`q` has fewer than 8 words, so a voice activity with `q: ''` fails. Giving it an `m` would put a picture back in the panel. Every voice activity keeps its 8+-word panel line.
+
+Checks: the gate run on READ.FLU.L06 shows every activity ok and FAILS [] (no page errors). Played to mastered at 1366x768 and 390x844 with real pictures: all 6 reached mastered, 0 page errors. New pictures are in `docs/screens/G5-READ.FLU/r44/`.
