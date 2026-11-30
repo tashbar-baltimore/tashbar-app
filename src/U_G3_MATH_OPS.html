@@ -67,7 +67,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Far from the estimate? It is not *reasonable*.',
         act: { type: 'cloze', t: 'Estimate: 900. Slip says 412. That is ___.', o: ['not reasonable', 'reasonable'], a: 'not reasonable', say: 'Tap the word for this slip.', how: ['412 is far from 900.', 'Far from the estimate: count again.'] } }],
     play: [
-      { type: 'tiles', q: 'Slip A says 312 + 489 = 801. Check it.', w: ['312 is about 300.', '489 is about 500.', '300 + 500 = 800.', '801 is reasonable.'], extra: ['489 is about 400.', '801 is not reasonable.'],
+      { type: 'tiles', q: 'Slip A says 312 + 489 = 801. Check it.', w: ['312: about 300', '489: about 500', '300 + 500 = 800', '801 is close.'], extra: ['489: about 400'],
         say: 'Put the clues for slip A in order.', how: ['Round each number to the nearest hundred.', 'Add the round numbers. Is 801 close?'] },
       { type: 'organizer', shape: 'compare', title: 'Rabbi Toledano’s case file', rows: ['Slip B: 538 − 207', 'Slip C: 675 + 219'], cols: ['Round them', 'Estimate'], cards: ['500 − 200', '300', '700 + 200', '900'], extra: ['500 − 300'],
         say: 'Fill in the estimates for slips B and C.', how: ['Round each number to the nearest hundred.', 'Then add or take away the round numbers.'] },
@@ -172,11 +172,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: '6 × 30: 6 groups of *3 tens*.',
         act: { type: 'scene3d', model: 'blocks', n: 180, start: { h: 0, t: 0, o: 0 }, say: 'Put down 6 groups of 3 tens.', how: ['Each group is 3 rods.', 'Ten rods snap into one hundred.'] } },
       { t: 'Tens first? Same thing. Do the *small fact*.',
-        act: { type: 'tiles', q: '70 × 4', w: ['7 × 4 = 28', 'so 28 tens', 'So 70 × 4 = 280.'], extra: ['so 11 tens', 'So 70 × 4 = 2,800.'],
+        act: { type: 'tiles', q: '70 × 4', w: ['7 × 4 = 28', 'so 28 tens', 'So 70 × 4 = 280.'], extra: ['So 70 × 4 = 2,800.'],
           say: 'Put 70 × 4 in order: small fact, then tens.', how: ['70 is 7 tens. 7 × 4 is the small fact.', 'Each ten is a 0 on the end.'] } }],
     play: [
-      { type: 'graph', kind: 'picture', title: 'Pencils in each room', cats: ['Room 1', 'Room 2', 'Room 3'], data: [60, 80, 50], scale: 10, pic: '✏️', source: 'none',
-        q: 'Room 1: 2 boxes of 30. Room 2: 4 boxes of 20. Room 3: 5 boxes of 10.',
+      { type: 'graph', kind: 'picture', title: 'Pencils in each room', cats: ['Room 1', 'Room 2', 'Room 3'], data: [60, 40, 50], scale: 10, pic: '✏️', source: 'none',
+        q: 'Room 1: 2 boxes of 30. Room 2: 2 boxes of 20. Room 3: 5 boxes of 10.',
         say: 'Make the graph. Each pencil stands for 10.', how: ['Like 3 × 20: 3 × 2 = 6 tens.', 'One picture for each ten.'] },
       { type: 'coins', total: 200, coins: ['D', 'q', 'd'], fewest: true, q: 'Gavriel buys 4 erasers. Each costs 50¢.',
         say: 'Make 4 × 50¢. Use as few as you can.', how: ['4 × 5 dimes is 20 dimes.', '10 dimes make 1 dollar.'] },

@@ -79,7 +79,7 @@ return MX(`Which times fact helps you solve ${a*b} ${D} ${a}?`, op(`${a} ${X} ${
 how:['3 × 40 means 3 groups of 4 tens.','3 × 4 tens = 12 tens = 120.','Do the small fact, then put a 0 on the end.'],
 gen(){ const a=RI(2,9), t=RI(1,9)*10, k=RI(0,2);
 const hint=`Think of ${t} as ${t/10} tens. Do the small fact first: ${a} ${X} ${t/10}. That many tens.`;
-if(k===0) return N(`${a} ${X} ${t} = ?`, a*t, hint, a*t/10<=30?{pic:rows('\u{1F51F}',a,t/10)}:{});
+if(k===0) return N(`${a} ${X} ${t} = ?`, a*t, hint, a<=5&&a*t/10<=30?{pic:rows('\u{1F51F}',a,t/10)}:{});
 if(k===1) return N(`${nm()} brings ${a} boxes of pencils to yeshiva. Each box has ${t} pencils. How many pencils?`, a*t, hint);
 return N(`${t} ${X} ${a} = ?`, a*t, `Turn it around: ${a} ${X} ${t}. `+hint); }},
 'MATH.OPS.L04.09':{name:'Four-Way Stories',
