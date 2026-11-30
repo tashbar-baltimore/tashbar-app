@@ -86,6 +86,8 @@
              he copies the sentence onto three-line writing paper, word by word: he taps Indent (only at the start), Finger space and New line himself; a word that will
              not fit is drawn cut at the edge (br- / aid; with no room at all it starts the next line). The data must leave 3 spaces at each line end, so a
              missed New line always shows a split word. Check finds the first problem (indent, finger space, split word, a new line too soon).
+   polygon   {type:'polygon', want:'pentagon'|'square'|..., cols:6, rows:5}   (KIT-WISHLIST 16)
+             he draws the shape by tapping dots for its corners, closes it on his first dot, Check counts the real sides and corners. Details at T.polygon below.
    No double slash in this file (HtmlService rule). */
 (function () {
   var W = window;
@@ -2821,6 +2823,91 @@ T.coins={ check:true,
     return {ok:false,msg:t>d.total?'Look: that is too much. Count on from your '+big+', then take a coin out.':'Look: that is not enough yet. Count on from your '+big+' and add more.'}; },   /* no totals: counting is his job */
   solve(d,s){ s.bag=(coinBest(d)||[]).slice(); } };
   CSS += '.obk-purse{ min-height:96px; width:100%; max-width:440px; display:flex; flex-wrap:wrap; gap:4px; align-items:center; justify-content:center; padding:10px; border:3px dashed #C9A86A; border-radius:22px; background:#FFF9EC; box-sizing:border-box; } .obk-pc{ width:48px; height:48px; padding:0; border:0; background:none; display:grid; place-items:center; } .obk-pc.bill{ width:68px; } .obk-pc:focus-visible,.obk-cb:focus-visible{ outline:3px solid #E0AE4F; outline-offset:2px; } .obk-pc:active,.obk-cb:active{ transform:scale(.96); } .obk-bank{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; width:100%; } .obk-cb{ min-width:var(--tap); min-height:calc(var(--tap) * 1.25); padding:6px 8px; border-radius:18px; border:3px solid #E4DED2; background:#fff; box-shadow:0 4px 0 #E4DED2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; } .obk-cb span{ font-size:16px; font-weight:800; color:#5B6478; } @media (max-width:640px){ .obk-bank{ flex-wrap:nowrap; gap:6px; } .obk-bank .obk-cb{ flex:1 1 0; min-width:0; padding:4px 2px; border-radius:14px; } .obk-bank .obk-cb svg{ max-width:100%; height:auto; } .obk-bank .obk-cb span{ font-size:13px; line-height:1.1; text-align:center; } .obk-purse{ min-height:72px; } } .obk-coin{ display:block; }';
+
+  /* ---------- polygon: draw a shape by tapping dots on a dot grid (KIT-WISHLIST line 16, kit-3, 2026-11-29) ----------
+     {type:'polygon', want:'pentagon', cols:6, rows:5}   want: 'triangle', 'quadrilateral', 'pentagon', 'hexagon', 'square', 'rectangle',
+     or a number of sides 3-8. He taps dots in order to place the corners; a side draws from each corner to the next; tapping his first dot
+     closes the shape; "Take back" removes the last corner. Check counts the real sides and corners: dots on one straight line make ONE side,
+     sides that cross are refused, a square needs 4 equal sides and 4 square corners, a rectangle 4 square corners. Every miss says what
+     to look at (how many sides he made, the straight line, the crossing side, the corner) and keeps his drawing so he can fix it.
+     cols 4-7, rows 4-6 (dots 44 px+ on a phone). */
+  var PGW = { triangle: 3, quadrilateral: 4, pentagon: 5, hexagon: 6, square: 4, rectangle: 4 };
+  var PGN = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon' };
+  function pgSides(d) { return typeof d.want === 'number' ? d.want : PGW[d.want]; }
+  function pgName(d) { return typeof d.want === 'number' ? 'a shape with ' + d.want + ' sides' : 'a ' + d.want; }
+  function pgCr(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+  function pgCross(p1, p2, p3, p4) {   /* do segments p1p2 and p3p4 meet (touching counts)? */
+    var d1 = pgCr(p3, p4, p1), d2 = pgCr(p3, p4, p2), d3 = pgCr(p1, p2, p3), d4 = pgCr(p1, p2, p4);
+    var on = function (a, b, c) { return Math.min(a[0], b[0]) <= c[0] && c[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= c[1] && c[1] <= Math.max(a[1], b[1]); };
+    if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
+    return (d1 === 0 && on(p3, p4, p1)) || (d2 === 0 && on(p3, p4, p2)) || (d3 === 0 && on(p1, p2, p3)) || (d4 === 0 && on(p1, p2, p4)); }
+  function pgShape(v) {   /* the real corners of a closed path: drop corners on a straight line */
+    var n = v.length, c = [], i; for (i = 0; i < n; i++) { if (pgCr(v[(i + n - 1) % n], v[i], v[(i + 1) % n]) !== 0) c.push(v[i]); }
+    var crossed = false; for (i = 0; i < n; i++) for (var j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; if (pgCross(v[i], v[(i + 1) % n], v[j], v[(j + 1) % n])) crossed = true; }
+    return { corners: c, crossed: crossed, straight: n - c.length }; }
+  T.polygon = { check: true,
+    err: function (d) {
+      var k = pgSides(d); if (!(k >= 3 && k <= 8 && k % 1 === 0)) return "want must be triangle, quadrilateral, pentagon, hexagon, square, rectangle, or a number of sides 3-8";
+      var c = d.cols == null ? 6 : d.cols, r = d.rows == null ? 5 : d.rows;
+      if (!(c === +c && c % 1 === 0 && c >= 4 && c <= 7)) return 'cols must be 4 to 7 dots across';
+      if (!(r === +r && r % 1 === 0 && r >= 4 && r <= 6)) return 'rows must be 4 to 6 dots down';
+      if (k > 6 && (c < 5 || r < 5)) return 'a shape with ' + k + ' sides needs at least 5 dots across and 5 down';
+      return ''; },
+    init: function (d) { return { v: [], closed: false }; },
+    say: function (d) { return 'Draw ' + pgName(d) + ' on the dots.'; },
+    how: function (d) { return 'Count its sides first. Put one dot at each corner. Go around the shape. Tap your first dot to end it.' + (d.want === 'square' ? ' Make all 4 sides the same length.' : ''); },   /* never the number: knowing it is the skill (DESIGN 6b) */
+    label: function (d) { return 'Draw ' + pgName(d); },
+    view: function (d, s, c) { c = c || {}; var cols = d.cols || 6, rows = d.rows || 5, v = s.v, done = !!(s.ok || s.over), i;
+      var key = function (p) { return p[0] + ',' + p[1]; }, used = {}; v.forEach(function (p, i2) { used[key(p)] = i2 + 1; });
+      var pts = v.map(function (p) { return (p[0] + 0.5) + ',' + (p[1] + 0.5); }).join(' ');
+      var svg = '<svg class="ckp-lines" viewBox="0 0 ' + cols + ' ' + rows + '" preserveAspectRatio="none" aria-hidden="true">' +
+        (v.length > 1 ? (s.closed ? '<polygon points="' + pts + '" fill="rgba(76,141,240,.22)" stroke="#2A54A8" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' : '<polyline points="' + pts + '" fill="none" stroke="#2A54A8" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>') : '') + '</svg>';
+      var g = '<div class="ckp-grid' + (s.closed ? ' closed' : '') + (s.ok ? ' lit' : '') + '" style="--c:' + cols + ';--r:' + rows + '">' + svg;
+      for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) { var u = used[x + ',' + y], first = u === 1 && v.length >= 3 && !s.closed;
+        g += '<button type="button" class="ckp-dot' + (u ? ' on' : '') + (first ? ' first' : '') + '" data-obk="dot" data-k="' + x + ',' + y + '"' + (done ? ' disabled' : '') +
+          ' aria-label="dot ' + (x + 1) + ' across, ' + (y + 1) + ' down' + (u ? ', corner ' + u : '') + (first ? ', tap to close the shape' : '') + '"><i></i></button>'; }
+      g += '</div>';
+      var note = done && s.closed ? 'It has ' + pgShape(v).corners.length + ' sides and ' + pgShape(v).corners.length + ' corners.' : s.closed ? 'Your shape is done. Tap Check.' : v.length === 0 ? 'Tap a dot to start.' : v.length >= 3 ? 'Tap the next dot, or your first dot to end the shape.' : 'Tap the next dot.';   /* no count before Check: counting is his job */
+      var h = '<div class="ckp">';   /* the buttons sit above the dots, so on a phone they never hide under the Check bar */
+      if (!done) h += '<div class="ckp-row"><button type="button" class="obk-btn ckp-b" data-obk="back"' + (v.length ? '' : ' disabled') + '>↶ Take back</button><button type="button" class="obk-btn ckp-b" data-obk="clear"' + (v.length ? '' : ' disabled') + '>Start again</button></div>';
+      return h + '<p class="obk-note ckp-note" aria-live="polite">' + E(note) + '</p>' + g + '</div>'; },
+    tap: function (d, s, a, k) { if (s.ok || s.over) return;
+      if (a === 'back') { if (s.closed) s.closed = false; else s.v.pop(); return; }
+      if (a === 'clear') { s.v = []; s.closed = false; return; }
+      if (a !== 'dot' || s.closed) return;
+      var p = String(k).split(',').map(Number), cols = d.cols || 6, rows = d.rows || 5;
+      if (p.length !== 2 || !(p[0] >= 0 && p[0] < cols && p[1] >= 0 && p[1] < rows)) return;
+      var at = s.v.findIndex(function (q) { return q[0] === p[0] && q[1] === p[1]; });
+      if (at === 0 && s.v.length >= 3) { s.closed = true; return; }
+      if (at === 0) { s.msg = 'Make at least 3 corners first. Then tap your first dot to end the shape.'; return; }
+      if (at > 0) { s.msg = 'That dot is already a corner. Tap a new dot, or your first dot to close it.'; return; }
+      if (s.v.length >= 12) { s.msg = 'That is a lot of dots. Take some back.'; return; }
+      s.v.push(p); },
+    ready: function (d, s) { return s.closed; },
+    judge: function (d, s) { var g = pgShape(s.v), n = g.corners.length, k = pgSides(d), sq = function (a, b) { return (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]); };
+      var open = function (m) { s.closed = false; return { ok: false, msg: m }; };
+      if (g.crossed) return open('Look: two of your sides cross. Tap the dots in order, around the shape.');
+      if (n < 3) return open('Look: that is a straight line, not a shape. Take back a dot and make a corner.');
+      if (n !== k) return open('Look: your shape has ' + n + ' sides' + (g.straight ? ' (dots on one straight line make one side)' : '') + '. ' + (typeof d.want === 'number' ? 'You need ' + k + '.' : 'A ' + d.want + ' has ' + k + '.') + ' Count the sides.');
+      if (d.want === 'square' || d.want === 'rectangle') { var c = g.corners, right = true, eq = true;
+        for (var i = 0; i < 4; i++) { var a = c[(i + 3) % 4], b = c[i], e = c[(i + 1) % 4]; if ((a[0] - b[0]) * (e[0] - b[0]) + (a[1] - b[1]) * (e[1] - b[1]) !== 0) right = false; if (sq(c[i], c[(i + 1) % 4]) !== sq(c[0], c[1])) eq = false; }
+        if (!right) return open('Look: every corner of a ' + d.want + ' is a square corner, like the corner of a page.');
+        if (d.want === 'square' && !eq) return open('Look: a square has 4 sides of the same length. Count the dots along each side.'); }
+      return { ok: true }; },
+    solve: function (d, s) { var k = pgSides(d);   /* every shown answer fits the smallest grid allowed for it (4 x 4; 5 x 5 for 7 and 8 sides) */
+      var M = { 3: [[0, 3], [1, 0], [3, 3]], 4: d.want === 'square' ? [[0, 0], [3, 0], [3, 3], [0, 3]] : d.want === 'rectangle' ? [[0, 1], [3, 1], [3, 3], [0, 3]] : [[0, 0], [2, 0], [3, 3], [0, 3]],
+        5: [[1, 0], [3, 1], [3, 3], [0, 3], [0, 1]], 6: [[1, 0], [2, 0], [3, 1], [2, 3], [1, 3], [0, 1]], 7: [[1, 0], [3, 0], [4, 2], [3, 4], [1, 4], [0, 3], [0, 1]], 8: [[1, 0], [3, 0], [4, 1], [4, 3], [3, 4], [1, 4], [0, 3], [0, 1]] }[k];
+      s.v = M.map(function (p) { return p.slice(); }); s.closed = true; }
+  };
+  CSS += '.ckp{width:100%;max-width:560px;margin:0 auto;display:grid;gap:8px;justify-items:center}' +
+    '.ckp-grid{position:relative;display:grid;grid-template-columns:repeat(var(--c),50px);grid-template-rows:repeat(var(--r),50px);background:#FFFDF6;border:2px solid #EAD9AE;border-radius:16px;padding:4px}' +
+    '.ckp-lines{position:absolute;left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none;z-index:1}' +
+    '.ckp-dot{all:unset;box-sizing:border-box;width:50px;height:50px;display:grid;place-items:center;cursor:pointer;position:relative;z-index:2;border-radius:50%}' +
+    '.ckp-dot i{display:block;width:12px;height:12px;border-radius:50%;background:#8A94A6}.ckp-dot:hover i{background:#3B6FD8;transform:scale(1.3)}' +
+    '.ckp-dot.on i{width:18px;height:18px;background:#2A54A8;box-shadow:0 0 0 3px #fff}.ckp-dot.first i{background:#E07B39;box-shadow:0 0 0 4px #FFE2C7}' +
+    '.ckp-dot:focus-visible{outline:3px solid #E0AE4F;outline-offset:-4px}.ckp-grid.lit{border-color:#3FA36B;box-shadow:0 0 0 3px rgba(63,163,107,.3)}' +
+    '.ckp-row{display:flex;gap:10px;flex-wrap:nowrap;justify-content:center}.ckp-b{min-height:46px;font-size:17px;white-space:nowrap}.ckp-note{margin:0;text-align:center}' +
+    '@media (max-width:640px){.ckp-grid{grid-template-columns:repeat(var(--c),46px);grid-template-rows:repeat(var(--r),46px)}.ckp-dot{width:46px;height:46px}.ckp{gap:4px}.ckp-row{width:100%;max-width:330px}.ckp-b{flex:1 1 0;min-width:0;font-size:15px;padding:0 8px}.ckp-note{font-size:15px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
