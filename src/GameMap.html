@@ -217,10 +217,10 @@ body.gm-k2 #gm-nav{--gmhalo:70px}
 #gm-nav .cnt{position:absolute;top:6px;left:calc(50% + 8px);min-width:20px;height:20px;border-radius:10px;background:#FF2E63;color:#fff;font-size:12px;line-height:20px;text-align:center;padding:0 5px;letter-spacing:0}
 #gm-cel{position:fixed;inset:0;z-index:10010;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-family:var(--display,'Rubik'),'Inter',system-ui,sans-serif;
  background:radial-gradient(circle at 50% 38%,#FFB800 0%,#FF3C7A 38%,#4A0A6A 75%,#14042A 100%)}
-#gm-cel .rays{position:absolute;left:50%;top:38%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:gmspin 1.6s cubic-bezier(.2,.8,.3,1) both}
+#gm-cel:not(.shw-cel) .rays{position:absolute;left:50%;top:38%;width:1400px;height:1400px;margin:-700px 0 0 -700px;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:gmspin 1.6s cubic-bezier(.2,.8,.3,1) both}
 #gm-cel .bx{position:relative;width:min(440px,calc(100% - 32px));text-align:center}
 #gm-cel .s{font-size:14px;font-weight:900;letter-spacing:.24em;color:#FFF3A6}
-#gm-cel h1{margin:6px 0 0;font-size:58px;line-height:.92;font-weight:900;font-style:italic;text-transform:uppercase;text-shadow:0 6px 0 #7A0B3A,0 0 30px rgba(255,255,255,.4);animation:gmpop .55s cubic-bezier(.2,1.6,.4,1) both}
+#gm-cel:not(.shw-cel) h1{margin:6px 0 0;font-size:58px;line-height:.92;font-weight:900;font-style:italic;text-transform:uppercase;text-shadow:0 6px 0 #7A0B3A,0 0 30px rgba(255,255,255,.4);animation:gmpop .55s cubic-bezier(.2,1.6,.4,1) both}
 #gm-cel .ic{font-size:110px;line-height:1.1;margin:14px 0 4px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35));animation:gmpop .6s .12s cubic-bezier(.2,1.6,.4,1) both}
 #gm-cel .stars{font-size:44px;letter-spacing:6px}
 #gm-cel .loot{margin:14px 0 0;background:rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.3);border-radius:22px;padding:10px 14px;text-align:left}
@@ -228,9 +228,9 @@ body.gm-k2 #gm-nav{--gmhalo:70px}
 #gm-cel .loot b{color:#FFE259;text-align:right}
 #gm-cel .loot .paid b{color:#39FF88}
 #gm-cel .row{display:flex;gap:8px;margin-top:16px}
-#gm-cel button{flex:1;border:0;border-radius:18px;padding:15px 10px;font-family:inherit;font-weight:900;font-size:22px;font-style:italic;text-transform:uppercase;color:#2B1400;background:linear-gradient(180deg,#FFF06A,#FFB800);box-shadow:0 6px 0 #B36B00;cursor:pointer}
-#gm-cel button.alt{flex:0 0 auto;font-size:16px;color:#fff;background:rgba(0,0,0,.3);box-shadow:0 6px 0 rgba(0,0,0,.35)}
-#gm-cel button:active{transform:translateY(5px);box-shadow:0 1px 0 #B36B00}
+#gm-cel:not(.shw-cel) button{flex:1;border:0;border-radius:18px;padding:15px 10px;font-family:inherit;font-weight:900;font-size:22px;font-style:italic;text-transform:uppercase;color:#2B1400;background:linear-gradient(180deg,#FFF06A,#FFB800);box-shadow:0 6px 0 #B36B00;cursor:pointer}
+#gm-cel:not(.shw-cel) button.alt{flex:0 0 auto;font-size:16px;color:#fff;background:rgba(0,0,0,.3);box-shadow:0 6px 0 rgba(0,0,0,.35)}
+#gm-cel:not(.shw-cel) button:active{transform:translateY(5px);box-shadow:0 1px 0 #B36B00}
 #gm-cel .cf{position:absolute;top:-20px;width:10px;height:6px;border-radius:2px;animation:gmfall 1.8s cubic-bezier(.3,.6,.5,1) both}
 @keyframes gmspin{from{transform:rotate(-30deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
 @keyframes gmpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
@@ -980,10 +980,54 @@ function room(t){ try{ SND.tap(); }catch(e){} const map={bank:['.bank','🏦 My 
 function noMapHTML(){ const lv=document.querySelector('#app [data-hp=levels]'), lg=document.querySelector('#app [data-hp=check]');
  return `<div class="gm-none"><div class="i">🗺️</div><h1>Your map is almost ready!</h1><p>Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.</p>${lv?`<button type="button" class="gm-mini"${px(lv)}>🧭 Find my levels</button> `:''}<button type="button" class="gm-mini" data-gm="lib">📚 All my lessons</button></div>`; }
 /* ===== CELEBRATIONS: one short burst, only when he wins (never on its own). Reduced motion: no movement, same words. */
-function celebrate(o){ try{ const old=document.getElementById('gm-cel'); if(old) old.remove(); const d=document.createElement('div'); d.id='gm-cel'; d.setAttribute('role','dialog'); d.setAttribute('aria-label',o.title);
+/* THE NEW SHELL's look for his celebrations and his welcome (Esti 2026-11-29: "the Summit and gold confetti everywhere"; docs/WORLD.md):
+   only for a boy the new home is live for (grade 2+, the SH_LIVE switch); everyone else keeps today's look. Same buttons, same actions. */
+function shLive(){ try{ if(!window.SHK||!SHK.on()||!window.TLK) return false; const v=window.SH_LIVE; return v==='on'||(v==='test'&&/^TEST-/i.test(String(A.st&&A.st.id||''))); }catch(e){ return false; } }
+const noIc=t=>String(t||'').replace(/^[^A-Za-z0-9]+/,'').trim();
+function shCss(){ if(document.getElementById('shw-css')) return; const s=document.createElement('style'); s.id='shw-css'; s.textContent=`
+#gm-cel.shw-cel{background:#CFE8FF;color:#1E1B4B;font-family:var(--body,'Barlow'),system-ui,sans-serif}
+#gm-cel.shw-cel>.shk-bg{position:absolute;inset:0;z-index:0}
+#gm-cel.shw-cel .shw-gold{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#gm-cel.shw-cel .shw-gold img{position:absolute;left:50%;top:-4%;width:min(1100px,140vw);transform:translateX(-50%);animation:shwfall 3.2s ease-out both}
+#gm-cel.shw-cel .shw-gold i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;background:linear-gradient(160deg,#FFF3B0,#F5C542 50%,#C9921A);animation:shwdrop 3.4s ease-in both}
+@keyframes shwfall{from{opacity:0;transform:translate(-50%,-30px)}20%{opacity:1}to{opacity:.95;transform:translate(-50%,0)}}
+@keyframes shwdrop{from{transform:translateY(0) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+#gm-cel.shw-cel .bx{z-index:2;width:min(520px,calc(100% - 32px))}
+#gm-cel.shw-cel .shk-plaque{display:block;margin:0 auto 12px}
+#gm-cel.shw-cel .shw-k{display:block;margin-bottom:4px}
+#gm-cel.shw-cel h1{margin:4px 0 0;font:900 clamp(28px,6vw,44px)/1.05 var(--display,'Barlow'),system-ui,sans-serif;color:#1E1B4B;text-transform:none;font-style:normal;text-shadow:none;animation:none}
+#gm-cel.shw-cel .shk-card{padding:14px 16px;text-align:center}
+#gm-cel.shw-cel .shw-ic{font-size:56px;line-height:1.1}
+#gm-cel.shw-cel .shw-loot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+#gm-cel.shw-cel .shw-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.overlay:has(.shw){background:linear-gradient(180deg,#BFE3FF 0%,#E8F5FF 55%,#FFF6DA 100%)!important;backdrop-filter:none!important}
+.ocard:has(.shw){background:transparent!important;box-shadow:none!important;border:0!important;max-width:600px!important;width:100%!important;padding:0!important}
+.ocard:has(.shw) .oband{display:none}
+.gmw.shw{color:#1E1B4B;font-family:var(--body,'Barlow'),system-ui,sans-serif;text-align:center;padding:8px 12px 14px}
+.gmw.shw>.shk-bg{position:fixed;inset:0;z-index:-1}
+.gmw.shw .shk-plaque{display:block;width:fit-content;max-width:100%;margin:0 auto 12px;padding:8px 24px;border-radius:22px;box-sizing:border-box}
+.gmw.shw h2{margin:4px 0 0;font:900 clamp(22px,4vw,32px)/1.12 var(--display,'Barlow'),system-ui,sans-serif;color:#1E1B4B;text-transform:none;font-style:normal;text-shadow:none}
+.gmw.shw .shw-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.gmw.shw .shk-card{padding:14px 16px;margin:0 0 12px;text-align:center}
+.gmw.shw .shw-nx small{display:block;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#7C5A0B}
+.gmw.shw .shw-nx b{display:block;font-size:22px;line-height:1.2;margin:4px 0}
+.gmw.shw .shw-nx em{display:block;font-style:normal;color:#475569;margin-bottom:10px}
+.gmw.shw .shw-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.gmw.shw .shw-vort{font-size:16px;line-height:1.4}.gmw.shw .shw-vort small{display:block;color:#64748B;margin-top:4px}
+@media (prefers-reduced-motion:reduce){#gm-cel.shw-cel .shw-gold img,#gm-cel.shw-cel .shw-gold i{animation:none}#gm-cel.shw-cel .shw-gold i{display:none}}`; document.head.appendChild(s); }
+function shCelebrate(o,d){ const K=window.TLK; shCss(); d.className='shw-cel';
+ let g=''; for(let i=0;i<34;i++) g+=`<i style="left:${(i*29)%100}%;animation-delay:${((i%11)*0.09).toFixed(2)}s"></i>`;
+ const title=String(o.title||'').replace(/<br\s*\/?>/gi,' ');
+ d.innerHTML=`${SHK.scene('ycw-k-summit','k')}<div class="shw-gold" aria-hidden="true">${SHK.has('ycb-confetti')?'<img src="/pics/ycb-confetti.webp" alt="">':''}${g}</div>
+  <div class="bx"><div class="shk-plaque"><div>${o.kicker?`<span class="shw-k">${K.pill('rank',noIc(o.kicker)||o.kicker)}</span>`:''}<h1>${esc(title)}</h1></div></div>
+  <div class="shk-card"><div class="shw-ic" aria-hidden="true">${o.icon||'🏆'}</div>${o.stars?'<div aria-hidden="true">⭐⭐⭐</div>':''}
+  ${o.loot&&o.loot.length?`<div class="shw-loot">${o.loot.map(l=>K.box('rank',noIc(l[0])||l[0],l[1])).join('')}</div>`:''}
+  <div class="shw-row">${o.alt?K.quiet(noIc(o.alt[0])||'Not now','data-cel="alt"'):''}${K.main(noIc(o.go?o.go[0]:'')||'Let\'s go','data-cel="go"')}</div></div></div>`; }
+function celebrate(o){ try{ const old=document.getElementById('gm-cel'); if(old) old.remove(); const d=document.createElement('div'); d.id='gm-cel'; d.setAttribute('role','dialog'); d.setAttribute('aria-label',String(o.title||'').replace(/<[^>]*>/g,' '));
   const col=['#39FF88','#00E5FF','#FFE259','#FF9AB5','#fff','#B388FF']; let cf=''; for(let i=0;i<26;i++) cf+=`<i class="cf" style="left:${(i*37)%100}%;background:${col[i%col.length]};animation-delay:${(i%9)*0.06}s"></i>`;
   d.innerHTML=`<div class="rays"></div>${cf}<div class="bx"><div class="s">${esc(o.kicker||'')}</div><h1>${o.title}</h1><div class="ic" aria-hidden="true">${o.icon||'🏆'}</div>${o.stars?'<div class="stars" aria-hidden="true">⭐⭐⭐</div>':''}
   ${o.loot&&o.loot.length?`<div class="loot">${o.loot.map(l=>`<div><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')}</div>`:''}<div class="row">${o.alt?`<button type="button" class="alt" data-cel="alt">${esc(o.alt[0])}</button>`:''}<button type="button" data-cel="go">${esc(o.go?o.go[0]:'▶ Let\'s go')}</button></div></div>`;
+  if(shLive()) shCelebrate(o,d);
   document.body.appendChild(d); try{ (SND.win||SND.tap)(); }catch(e){}
   d.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cel]'); if(!b) return; d.remove(); const f=b.dataset.cel==='go'?(o.go&&o.go[1]):(o.alt&&o.alt[1]); try{ f&&f(); }catch(x){} });
   setTimeout(()=>{ const b=d.querySelector('[data-cel=go]'); try{ b&&b.focus({preventScroll:true}); }catch(e){} },50); }catch(e){ console.error('GameMap',e); } }
@@ -1033,6 +1077,7 @@ function sync(){
  show(true,true);
  if(first){ if(GM.view==='tree') scrollToNow(g); else scrollToHim(g); }
 }
+{ const s0=sync; sync=function(){ const r=s0.apply(this,arguments); try{ if(typeof window.SH_SYNC==='function') window.SH_SYNC(); }catch(e){ console.error('SH_SYNC',e); } return r; }; }   /* the new shell's home (ShHome.html) follows every redraw of the map */
 /* HoS 2026-11-20: the map always opens at the step he is up to (near the top), even when he is far down the road */
 function scrollToHim(g){ try{ g.scrollTop=0; const n=g.querySelector('.gm-n.now'); if(!n) return; const tp=g.querySelector('.gm-unit')||g.querySelector('.gm-top'), top=tp?tp.getBoundingClientRect().bottom:0;
  const want=n.getBoundingClientRect().top-(top+70); if(want>0) g.scrollTop=Math.round(want); zoomIntro(g); }catch(e){} }
@@ -1066,6 +1111,8 @@ function play(id){ if(RD.on){ rdStop(); try{ speechSynthesis.cancel(); }catch(e)
   const K=ob?null:[window.KL,window.KR,window.KK].find(x=>x&&typeof x.has==='function'&&x.has(id)&&(typeof x.on!=='function'||x.on())); if(K){ GM.sig=''; K.open(id); return; } }catch(e){}
  if(c&&typeof startMission==='function'&&((typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id]))){ GM.sig=''; startMission(c,id,'skill'); return; }
  GM.tab='lib'; GM.sig=''; root().scrollTop=0; sync(); }
+window.GM_PLAY=play;   /* the new shell's SHK.openLesson(id) opens a lesson exactly as the map's Play does (docs/SHELL-CONTRACT.md) */
+window.GM_STATE=()=>{ const ws=worldsOf(M()||{}); return {ws,P:plan(ws),pick:pick(ws),tab:GM.tab,name:id=>nm(id)[0]}; };   /* the new shell's home reads today's work from here (docs/SHELL-CONTRACT.md) */
 /* "Read it to me": tap to read, tap the square to stop. The ring follows the real audio (TL_VOICE.now from VoicePro); with the device
    voice it follows an estimate of the reading time and finishes when the voice ends. The button is found again each frame, since the home redraws. */
 const RD={on:false,t0:0,est:0,u:null,raf:0,stopAt:0};
@@ -1444,6 +1491,13 @@ body.gm-nav #pf-cf button.go{background:linear-gradient(180deg,#FFF06A,#FFC21A 5
   else { const x=GM.nextLevel(); t=x.split(' · ')[0]; l=x.split(' · ')[1]||''; }
   const v=pickDay(S().vort);
   const needs=(S().need||[]).filter(x=>!/rebbe/i.test(x.label)), ci=needs.findIndex(x=>/chizuk/i.test(x.label));
+  if(shLive()){ const K=window.TLK; shCss(); const hello=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+   overlay(`<div class="gmw shw">${SHK.scene('ycw-k-gate','k')}<div class="shk-plaque"><div>${K.pill('now',hello)}<h2>Welcome back, ${esc(first)}!</h2></div></div>`+
+    `<div class="shw-chips">${K.pill('rank','🔥 '+n+' day'+(n===1?'':'s')+' in a row')}${bank?K.pill('money',bank):''}</div>`+
+    (t?`<div class="shk-card shw-nx"><small>Your next level</small><b>${esc(t)}</b>${l?`<em>${esc(l)}</em>`:''}${K.main('Play','data-gmw="play"')}</div>`:'')+
+    `<div class="shw-row">${K.quiet('My home','data-act="closeov"')}${ci>=0?K.quiet('Some chizuk','data-act="sm-need" data-i="'+ci+'"'):''}</div>`+
+    (v?`<div class="shk-card shw-vort"><b>Today's vort:</b> ${esc(typeof v==='string'?v:v.text)}${v.src?`<small>${esc(v.src)}</small>`:''}</div>`:'')+`</div>`);
+   return; }
   overlay(`<div class="gmw"><div class="k">⚡ ${hi}</div><h2>Welcome back, ${esc(first)}!</h2>`+
    `<div class="chips"><span>🔥 ${n} day${n===1?'':'s'} in a row</span>${bank?`<span>💵 ${esc(bank)}</span>`:''}</div>`+
    (t?`<div class="nx"><small>🎯 YOUR NEXT LEVEL</small><b>${esc(t)}</b>${l?`<em>${esc(l)}</em>`:''}</div><button type="button" class="go" data-gmw="play">▶ PLAY</button>`:'')+
