@@ -55,6 +55,27 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Line up the steps for 36 ÷ 9.', how: ['Start with the divide question.', 'Then the times fact. Then the answer.'] }],
     done: 'You *divide* by asking: times what makes it?' });
 
+  /* ---------- .03 Good guess: estimate to check (case, the shul seforim sale) ---------- */
+  L('MATH.OPS.L04.03', { style: 'case', band: 'B23', pic: '📝', today: 'Estimate first: is the answer about right?',
+    hook: { kind: 'whatswrong', pic: '📝', m: { type: 'photo', id: 'core-math-ops0403-today', file: 'core-math-ops0403-today.webp', w: 1100, h: 620, alt: 'A boy sizes up a big jar of marbles with his thumb while his friend waits with a notebook', cap: 'A good guess' },
+      t: 'Yosef added *296 + 412*. He got 1,008.', q: 'What is wrong with his answer?', pay: '296 is about 300. 412 is about 400. About *700*, not 1,008!' },
+    learn: [
+      { t: '*Estimate*: round each number, then add.',
+        act: { type: 'blocks', n: 90, story: 'Estimate 47 + 38', find: 'the estimate: both round numbers together', say: 'Build the estimate with tens.', how: ['Round each number to the nearest ten.', 'Build the two round numbers with tens.'] } },
+      { t: 'Round to the *nearer* hundred.',
+        act: { type: 'numberline', from: 400, to: 500, step: 10, pts: [480], then: 'round', say: 'Put 480 on the line. Then tap the nearer hundred.', how: ['Count by 10s from 400.', 'Which end is fewer jumps away?'] } },
+      { t: 'Far from the estimate? It is not *reasonable*.',
+        act: { type: 'cloze', t: 'Estimate: 900. Slip says 412. That is ___.', o: ['not reasonable', 'reasonable'], a: 'not reasonable', say: 'Tap the word for this slip.', how: ['412 is far from 900.', 'Far from the estimate: count again.'] } }],
+    play: [
+      { type: 'tiles', q: 'Slip A says 312 + 489 = 801. Check it.', w: ['312: about 300', '489: about 500', '300 + 500 = 800', '801 is close.'], extra: ['489: about 400'],
+        say: 'Put the clues for slip A in order.', how: ['Which hundred is 312 nearest? And 489?', 'Add the two hundreds. Is 801 close?'] },
+      { type: 'organizer', shape: 'compare', title: 'Rabbi Toledano’s case file', q: 'Rabbi Toledano needs two estimates.', rows: ['Slip B: 538 − 207', 'Slip C: 675 + 219'], cols: ['Round them', 'Estimate'], cards: ['500 − 200', '300', '700 + 200', '900'], extra: ['500 − 300'],
+        say: 'Fill in the estimates for slips B and C.', how: ['Round each number to the nearest hundred.', 'Then add or take away the round numbers.'] },
+      { type: 'sort', mis: true, q: 'Five more slips. Which must be counted again?', bins: ['Reasonable', 'Not reasonable'],
+        cards: [['214 + 386 = 600', 0], ['612 − 288 = 524', 1], ['249 + 351 = 600', 0], ['703 − 196 = 307', 1], ['158 + 437 = 595', 0]],
+        say: 'Sort each slip: reasonable or not reasonable.', how: ['Estimate first.', 'Close to the estimate? Reasonable.'] }],
+    done: '1,008? Too big! A quick *estimate* catches it.' });
+
   /* ---------- .04 Easy times: 0, 1, 2, 5, 10 (discover, the class pushka) ---------- */
   L('MATH.OPS.L04.04', { style: 'discover', band: 'B23', pic: '🪙', today: 'Easy times: 0, 1, 2, 5 and 10',
     hook: { kind: 'riddle', pic: '❓', t: 'I am a number. Any number *times* me stays the same.',
@@ -143,6 +164,48 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Sort each story: sharing or grouping.', how: ['Know how many boys or shelves? Sharing.', 'Know how many in each? Grouping.'] }],
     done: 'Share it out, or pack it in *groups*: both divide!' });
 
+  /* ---------- .08 Tens times (immersive, the yeshiva supply room) ---------- */
+  L('MATH.OPS.L04.08', { style: 'immersive', band: 'B23', pic: '✏️', today: 'Times tens: small fact, then the tens',
+    hook: { kind: 'compare', pic: '✏️', m: { type: 'photo', id: 'core-math-ops0408-today', file: 'core-math-ops0408-today.webp', w: 1100, h: 620, alt: 'Boys stack boxes of pencils onto a cart in a school supply room', cap: 'The supply room' },
+      t: 'Rabbi Sasson has boxes of pencils. *3 × 40* or *4 × 30*?', q: 'Which is more?', o: ['3 × 40', '4 × 30', 'The same'], pay: '*The same*! Both are 12 tens: 120.' },
+    learn: [
+      { t: '6 × 30: 6 groups of *3 tens*.',
+        act: { type: 'scene3d', model: 'blocks', n: 180, start: { h: 0, t: 0, o: 0 }, say: 'Set out 6 groups of 3 tens.', how: ['Each group is 3 rods.', 'Ten rods snap into one hundred.'] } },
+      { t: 'Tens first? Same thing. Do the *small fact*.',
+        act: { type: 'tiles', q: '70 × 4', w: ['7 × 4 = 28', 'so 28 tens', 'So 70 × 4 = 280.'], extra: ['So 70 × 4 = 2,800.'],
+          say: 'Put 70 × 4 in order: small fact, then tens.', how: ['70 is 7 tens. 7 × 4 is the small fact.', 'Each ten is a 0 on the end.'] } }],
+    play: [
+      { type: 'edit', mis: true, t: 'Rabbi Sasson ordered 6 boxes of 50 pencils. That is 3,000 pencils.',
+        fix: [{ at: '3,000', to: '300', o: ['30', '350'], why: '6 × 5 = 30. So 30 tens.', hint: '6 × 5 already ends in 0.' }],
+        say: 'Find the mistake on the slip. Fix it.', how: ['Do the small fact first.', 'Then count the tens.'] },
+      { type: 'coins', total: 200, coins: ['D', 'q', 'd'], fewest: true, q: 'Gavriel buys 4 erasers. Each costs 50¢.',
+        say: 'Give the shopkeeper 4 × 50¢. Use the fewest you can.', how: ['4 × 5 dimes is 20 dimes.', '10 dimes make 1 dollar.'] },
+      { type: 'graph', kind: 'bar', title: 'Seforim on each shelf', cats: ['Shelf 1', 'Shelf 2', 'Shelf 3'], data: [60, 40, 50], scale: 10, max: 60, source: 'none',
+        q: 'Shelf 1: 2 stacks of 30. Shelf 2: 2 stacks of 20. Shelf 3: 5 stacks of 10.',
+        say: 'Make a bar for each shelf.', how: ['Like 4 × 20: 4 × 2 = 8 tens.', 'Each line up is 10 seforim.'] }],
+    done: '70 × 4 is just 7 × 4, in *tens*.' });
+
+  /* ---------- .09 Four-way stories (workshop, planning the class siyum) ---------- */
+  L('MATH.OPS.L04.09', { style: 'workshop', band: 'B23', pic: '🧃', today: 'Two-step stories: find step 1, then use it',
+    hook: { kind: 'predict', pic: '🧃', m: { type: 'photo', id: 'core-math-ops0409-today', file: 'core-math-ops0409-today.webp', w: 1100, h: 620, alt: 'A boy buys packs of juice boxes, and then the friends share them on a bench', cap: 'At the makolet' },
+      t: 'Dovid buys 4 packs of 5 juice boxes. He gives 3 away.', q: 'Will he have more than 15 left?', pay: 'Yes! 4 × 5 = 20. Then 20 − 3 = *17*.' },
+    learn: [
+      { t: '*Step 1*: find the hidden number.',
+        act: { type: 'tiles', q: 'For the siyum, Shlomo sets 3 rows of 4 chairs.', w: ['3 rows of 4', '3 × 4', '= 12 chairs'], extra: ['3 + 4', '= 7 chairs'],
+          say: 'Line up step 1: the chairs in the rows.', how: ['Rows of the same size: times.', 'Rows times chairs in a row.'] } },
+      { t: '*Step 2*: use it to answer the question.',
+        act: { type: 'tenframe', start: 12, n: 17, q: 'Then Shlomo adds 5 more chairs.', say: 'Start with the 12 chairs. Add 5 more.', how: ['The 12 from step 1 are there.', 'Put in 5 more dots.'] } },
+      { who: { q: 'Hillel has 15 seforim. He brings 3 more. He puts them on *3 shelves*, the same on each.', o: [['Meir', '6 on each'], ['Asher', '5 on each']], a: 0, why: 'Add first: 18. Then 18 ÷ *3 shelves* = 6.' } }],
+    play: [
+      { type: 'storymap', q: 'Baruch’s masechta has 40 pages. Each day for 5 days, he learns 6. How many pages are left?', slots: ['Step 1', 'Step 2', 'Pages left'], cards: ['6 × 5 = 30', '40 − 30', '10'], extra: ['6 + 5 = 11', '40 + 30'],
+        say: 'Plan both steps. Then put the answer.', how: ['Step 1: all the pages he learns.', 'Step 2: take them from the whole masechta.'] },
+      { type: 'barmodel', q: 'Siyum plan, step 1.', story: 'For the siyum, Yaakov has 23 stickers. Zevi gives him 9 more. How many stickers does Yaakov have now?', shape: 'join', choose: ['join', 'compare', 'times'], vals: { part: 23, part2: 9 }, ask: 'whole', unit: 'stickers',
+        say: 'Show step 1 with bars.', how: ['23 and 9 are the two parts.', 'The whole bar is all of Yaakov’s stickers.'] },
+      { type: 'write', q: 'Now Yaakov shares all his stickers. He and 3 friends make 4 boys. How many does each boy get?',
+        keys: [{ w: ['32'], tip: 'Use step 1: how many stickers in all?' }, { w: ['4 = 8', 'by 4 is 8', 'boy gets 8', 'gets 8', '8 each'], tip: 'Share them among the 4 boys: Yaakov and 3 friends.' }], min: 3, max: 20, sentence: false,
+        model: 'Step 1 gave 32. Then 32 ÷ 4 = 8, so each boy gets 8.', say: 'Write step 2 and the answer.', how: ['Use your step 1 answer.', 'Count the boys: 3 friends and Yaakov.'] }],
+    done: 'Hidden number first. Then *step 2* answers it.' });
+
   /* ---------- "How to do it" for the check questions (plan: Unfair check questions, items 7 and 8): the lesson's own quick way, nothing worked out ---------- */
   var WAY = { 9: 'Find 10 × N. Take away one N.', 8: 'Double N three times.', 7: 'Find 5 × N and 2 × N. Add them.', 6: 'Find 3 × N. Then double it.',
     4: 'Double N. Then double again.', 3: 'Double N. Then add one more N.', 5: 'Times 5 is half of times 10.\nFind N tens. Then take half.',
@@ -176,10 +239,32 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     if ((m = q.match(/puts (\d+) \w+ on shelves, (\d+) on each shelf/i))) return 'Make shelves of ' + m[2] + ' until all ' + m[1] + ' are used.\nThink: ? × ' + m[2] + ' = ' + m[1] + '.\nCount by ' + m[2] + 's to ' + m[1] + '. Count your counts. Type it.';
     if ((m = q.match(/(\d+)\s*÷\s*(\d+)\s*=\s*\?/))) return 'Think: ' + m[2] + ' × ? = ' + m[1] + '.\nCount by ' + m[2] + 's to ' + m[1] + '. Count your counts. Type it.';
     return ''; }
-  var FN = { 'MATH.OPS.L04.01': f01, 'MATH.OPS.L04.02': f02, 'MATH.OPS.L04.07': f07 };
+  function r10(n) { return Math.round(n / 10) * 10; }
+  function r100(n) { return Math.round(n / 100) * 100; }
+  function f03(it) { var q = String((it && it.q) || ''), m;
+    if ((m = q.match(/Estimate (\d+) \+ (\d+) by rounding each number to the nearest 10/))) return 'To the nearest 10, ' + m[1] + ' is about ' + r10(+m[1]) + '.\nRound ' + m[2] + ' the same way.\nThen add the round numbers. Type it.';
+    if ((m = q.match(/Estimate (\d+) − (\d+) by rounding each number to the nearest 100/))) return 'To the nearest 100, ' + m[1] + ' is about ' + r100(+m[1]) + '.\nRound ' + m[2] + ' the same way.\nThen take away. Type it.';
+    if ((m = q.match(/added (\d+) \+ (\d+) and got (\d+)/))) return 'Round ' + m[1] + ' and ' + m[2] + ' to the nearest 100.\nAdd the round numbers: your estimate.\nIs ' + m[3] + ' close to it, or far? Tap your answer.';
+    if ((m = q.match(/best estimate for (\d+) − (\d+)/))) return 'Round ' + m[1] + ' and ' + m[2] + ' to the nearest 100.\nTake away the round numbers.\nTap that estimate.';
+    return ''; }
+  function f08(it) { var q = String((it && it.q) || ''), m, a, t;
+    if ((m = q.match(/(\d+)\s*×\s*(\d+)\s*=\s*\?/))) { a = +m[1]; t = +m[2]; if (a % 10 === 0 && t % 10) { var x = a; a = t; t = x; } }
+    else if ((m = q.match(/brings (\d+) boxes of \w+ to \w+\. Each box has (\d+)/))) { a = +m[1]; t = +m[2]; }
+    else return '';
+    return 'Think of ' + t + ' as ' + (t / 10) + (t === 10 ? ' ten' : ' tens') + '.\nDo the small fact: ' + a + ' × ' + (t / 10) + '. That many tens.\nPut a 0 on the end. Type it.'; }
+  function f09(it) { var q = String((it && it.q) || '');
+    if (/pages/.test(q)) return 'Step 1: find all the pages he learns (times).\nStep 2: take them from the whole sefer.\nType it.';
+    if (/markers/.test(q)) return 'Step 1: how many markers did he buy? (times)\nStep 2: take away what he gave.\nType it.';
+    if (/raisins/.test(q)) return 'Step 1: how many raisins in all? (add)\nStep 2: count the boys: him and his friends. Share equally.\nType it.';
+    if (/chairs/.test(q)) return 'Step 1: chairs in the rows (times).\nStep 2: add the extra chairs.\nType it.';
+    return ''; }
+  var FN = { 'MATH.OPS.L04.01': f01, 'MATH.OPS.L04.02': f02, 'MATH.OPS.L04.07': f07, 'MATH.OPS.L04.03': f03, 'MATH.OPS.L04.08': f08, 'MATH.OPS.L04.09': f09 };
   var S = { 'MATH.OPS.L04.01': 'Easy rules first: times 0, 1, 2, 5 and 10.\nTurn it around if that helps.\nOr break it apart: 5 groups and the rest. Add them.',
     'MATH.OPS.L04.02': 'Divide asks a times question backwards.\n24 ÷ 6 asks: 6 × ? = 24.\nCount by 6s until you reach 24. Count your counts.',
     'MATH.OPS.L04.07': 'Sharing: boys × ? = all of them.\nBags: ? × in each bag = all of them.\nCount by the number you know.',
+    'MATH.OPS.L04.03': 'Round each number (to the nearest 10 or 100).\nAdd or take away the round numbers: your estimate.\nFar from the estimate? Not reasonable.',
+    'MATH.OPS.L04.08': 'Think of the tens number as tens.\nDo the small fact. That many tens.\nPut a 0 on the end.',
+    'MATH.OPS.L04.09': 'Step 1: find the hidden number.\nStep 2: use it to answer the question.\nDoes it make sense in the story?',
     'MATH.OPS.L04.04': 'Times 0 is 0. Times 1 stays the same. Times 10 puts a 0 on the end.\nTimes 5 is half of times 10.\nFor a missing number, count by the number you know. Count your counts.',
     'MATH.OPS.L04.05': 'Times 3: double, then one more group.\nTimes 4: double, then double again.\nTimes 6: find times 3, then double it.',
     'MATH.OPS.L04.06': 'Times 9: times 10, take away one group.\nTimes 8: double three times.\nTimes 7: times 5 plus times 2.' };
