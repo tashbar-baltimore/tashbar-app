@@ -1,0 +1,166 @@
+<script>
+/* U_G5_READ_COMP.html: Grade 5 reading comprehension, READ.COMP.L06 (Round 2). Built by claude.ai/code/session_011PPoh5qqXBhSE5qAXu1jaw
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   L(id, lesson) replaces the Round 1 version in src/CoreDataC452.html (NL), because this file loads after it. Show me keeps its cold passages there.
+   Plan: docs/lesson-redesign/plans/G5-READ.COMP.md. Visual plan: docs/visual-plans/READ.COMP.L06.md.
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* ---------- READ.COMP.L06.06 Quote to Prove It: the matzah bakery report (workshop) ---------- */
+  L('READ.COMP.L06.06', { style: 'workshop', band: 'E45', pic: '📰', today: 'Quote the exact words that answer the question',
+    why: 'A quote proves your answer only when it is exact.',
+    hook: { kind: 'whatswrong', pic: '📰', t: 'Chaim copied the bakery sign into his class report.',
+      m: { type: 'scene', e: '🫓📰', t: 'The sign: "Every matzah is done in 18 minutes."   Chaim\'s report: The sign says "every matzah is done in 20 minutes.' },
+      q: 'What went wrong with his quote?', pay: 'He changed a *word* and lost a *mark*. A quote copies *exact words*.' },
+    learn: [
+      { t: 'A *quote* uses the text\'s *exact words*. It must *answer* the question.',
+        m: { type: 'scene', e: '🔍', t: 'Question: Why do the bakers poke holes?   Not an answer: "Boys roll it thin." (true, but not why)   Answer: They poke holes "so the matzah stays flat."' } },
+      { t: 'Copy *every word*. Put a *quotation mark* at both ends.', act: { type: 'dictation', hear: 'Rabbi Gross said, "Roll it thin."',
+          w: ['Rabbi', 'Gross', 'said,', '"Roll', 'it', 'thin."'], extra: ['thin.', 'flat."'],
+          say: 'Build Rabbi Gross\'s exact words, with both quotation marks.', how: ['Tap the speaker to hear it again.', 'His words open with a mark and close with a mark.'] } }],
+    play: [
+      { type: 'evidence', q: 'Why must the bakers work fast?', look: 'why they rush',
+        p: ['Matzah is made of flour and water.', 'Dough that waits too long starts to rise.', 'Boys roll the dough with wooden pins.', 'A baker pokes rows of tiny holes.', 'The oven is as hot as a fire.'], a: 1,
+        say: 'Tap the sentence that says why they rush.', how: ['Say the answer in your head first.', 'Some sentences are about the bakery but never say why.'],
+        why: { q: 'Why not "The oven is as hot as a fire"?', o: ['It is true, but it does not say why they rush', 'It does not use the text\'s words', 'It is too long'], a: 'It is true, but it does not say why they rush' } },
+      { type: 'write', what: 'answer', q: 'Why do the workers put down fresh paper?',
+        p: ['After each batch, workers put fresh paper on the tables.', 'Then every table is clean for the next matzah.'],
+        start: 'They put down fresh paper so',
+        keys: [{ w: ['clean'], tip: 'Use the text\'s words about a clean table.' }, { w: ['next matzah'], tip: 'Finish with the text\'s exact words.' }],
+        traps: [{ w: ['each batch'], tip: 'That tells when, not why. Read the second sentence.' }],
+        min: 4, max: 12, model: 'They put down fresh paper so "every table is clean for the next matzah."',
+        say: 'Write the reason, blending in the text\'s exact words.', how: ['Find the sentence that tells why.', 'Copy those words inside quotation marks.'],
+        why: { q: 'Why put quotation marks only around the end?', o: ['Only those words are copied from the text', 'Every answer needs marks all around it', 'Marks make it look neat'], a: 'Only those words are copied from the text' } },
+      { type: 'edit', story: 'The sign: "Wash your hands before you work." Rabbi Gross: "Keep your table clean and dry."',
+        t: 'Rabbi Gross said, "Keep your table clean and neat." A sign said, "Wash your hands before you work.',
+        fix: [{ at: 'neat."', to: 'dry."', o: ['tidy."', 'wet."'], why: 'He said dry. Copy his exact word.' },
+          { at: 'work.', to: 'work."', o: ['work', 'work!'], why: 'A quote needs a mark at both ends.' }],
+        say: 'Fix the two quote mistakes in Chaim\'s report.', how: ['Read the sign and Rabbi Gross\'s words first.', 'Check every word. Then check for a mark at each end.'],
+        why: { q: 'Why fix "neat" when the table should be neat?', o: ['A quote must use the exact words', 'Neat is spelled wrong', 'Dry is a shorter word'], a: 'A quote must use the exact words' } }],
+    done: 'A strong quote is *exact*, and it *answers* the question.' });
+
+  HOW('READ.COMP.L06.06', {
+    '"Why did the papermaker soak the rags?" Which quote answers it?': 'Say the answer in your head first. Then find the words that say why, not just words about rags.',
+    'Which is quoted right? The pulp was...': 'Find the sentence in the text. Check every word. Then check for a mark at each end.',
+    'Which is quoted right? He hung the sheets to dry...': 'Find those words in the text. Does each word match? Is there a mark at each end?' });
+
+  /* ---------- READ.COMP.L06.07 Two Clues, One Inference: who set up the menorah? (case) ---------- */
+  var CASE = 'At five, the silver menorah stood ready on the windowsill. A stool stood under the window. The wicks leaned this way and that. Small, oily fingerprints dotted the glass. Latkes were frying in the kitchen.';
+  L('READ.COMP.L06.07', { style: 'case', band: 'E45', pic: '🕎', today: 'Join clues from all over a story into one inference',
+    why: 'Clues hide all over a story. Join them to see the answer.',
+    hook: { kind: 'mystery', pic: '🕎', t: 'Someone set up the menorah before Abba came home.',
+      m: { type: 'scene', e: '🕎', t: 'Fifth night of Chanukah. Abba gets home late. The menorah is already set up!' },
+      q: 'Who do you think did it?', o: ['Saba', 'Big brother Yehuda', 'Little Ezra'], pay: 'Only *Ezra* fits *every* clue. One clue is never enough.' },
+    learn: [
+      { t: '*Clue* plus *clue* plus what I know: an *inference*.',
+        m: { type: 'scene', e: '☔', t: 'Clue: Dovi\'s boots are wet.   A later clue: his coat drips by the door.   I know: rain makes things wet.   Inference: it rained on Dovi\'s walk.' } },
+      { t: 'Clues hide *far apart*. Find the one that *joins*.', act: { type: 'evidence', q: 'The menorah sits up high on the windowsill. Which clue joins it?', look: 'how someone reached up high',
+          p: ['Abba called to say he would be late.', 'Latkes were frying in the kitchen.', 'A kitchen stool stood right under the window.', 'The shamash stood in its place.'], a: 2,
+          say: 'Tap the clue that joins with "up high".', how: ['Up high means hard to reach.', 'Which clue tells how someone reached it?'] } },
+      { who: { q: 'Saba is tall. Clues: a stool, small fingerprints. Who did it?', o: [['Yosef', 'Saba did it.'], ['Nissim', 'A child did it.']], a: 1,
+          why: 'Tall Saba needs no *stool*. Test *every* clue.' } }],
+    play: [
+      { type: 'organizer', shape: 'web', story: CASE, center: 'A young child did it.', hub: 'Inference', slots: ['Clue', 'Clue', 'Clue'],
+        cards: ['A stool under the window', 'Wicks leaning every way', 'Small, oily fingerprints'],
+        extra: ['Latkes frying', 'A silver menorah'],
+        tell: { 'Latkes frying': 'Latkes tell nothing about who set it up.', 'A silver menorah': 'Silver tells nothing about who set it up.' },
+        say: 'Put each clue that holds up the inference on the web.', how: ['Ask of each card: does it point to a child?', 'Leave out cards that tell nothing about who.'],
+        why: { q: 'Why use three clues, not just one?', o: ['One clue alone could fit someone else', 'The web has to look full', 'Long clues are better'], a: 'One clue alone could fit someone else' } },
+      { type: 'findall', story: 'Clues: a stool under the window. Crooked wicks. Small, oily fingerprints. Moishe says: "Big brother Yehuda did it." Yehuda is fifteen and tall.',
+        grid: ['the stool under the window', 'the five wicks', 'the small fingerprints', 'the silver menorah', 'the latkes frying'],
+        find: ['the stool under the window', 'the small fingerprints'], findSay: 'clue that breaks Moishe\'s idea',
+        say: 'Tap every clue that breaks Moishe\'s idea.', how: ['Picture tall Yehuda setting it up.', 'Would he need that? Would he leave that?'],
+        why: { q: 'Why does the stool break Moishe\'s idea?', o: ['Tall Yehuda can reach without one', 'Stools belong in the kitchen', 'Yehuda was eating latkes'], a: 'Tall Yehuda can reach without one' } },
+      { type: 'write', what: 'answer', story: 'One more clue! At bedtime, Ima found oil spots on Ezra\'s sleeve. Ezra is seven.',
+        q: 'Who set up the menorah? Write it with two clues.',
+        keys: [{ w: ['Ezra'], tip: 'Who fits every clue? Name him.' }, { w: ['oil', 'sleeve', 'stool', 'fingerprints', 'fingerprint', 'wicks'], tip: 'Add a clue that points to him.' }],
+        min: 5, max: 25, model: 'Ezra set it up, because of the stool and the oil on his sleeve.',
+        say: 'Write who set it up, with two clues.', how: ['Test each person on every clue.', 'Name him. Then add two clues with because.'] }],
+    done: 'Ezra set it up! The *stool*, the *fingerprints* and the *oil* all join.' });
+
+  HOW('READ.COMP.L06.07', {
+    'Who emptied the feeder? Which inference fits ALL the clues?': 'List every clue first. Test each answer on each clue.',
+    '"A big bird ate it all." Which clue does NOT fit that inference?': 'Picture a big bird at the feeder. Which clue could a bird never leave?',
+    'Abba says the "bird" has no feathers. Which clue from earlier joins with his words?': 'No feathers means it is not a bird. Look back for a clue another animal would leave.' });
+
+  /* ---------- READ.COMP.L06.08 Strongest Evidence: the Pesach food drive (levels) ---------- */
+  var DRIVE = 'Rabbi Azulay\'s class ran a Pesach food drive. They hung signs in every hallway. Each boy brought cans from home. Some boys gave up recess to pack boxes. Forty families got a box before Yom Tov. One mother wrote, "Your box made our Seder special."';
+  L('READ.COMP.L06.08', { style: 'levels', band: 'E45', pic: '📦', today: 'Pick the proof that shows the claim best',
+    why: 'Many quotes fit a claim. The strongest one leaves no doubt.',
+    hook: { kind: 'compare', pic: '📦', t: 'Claim: the Pesach food drive was a big *success*.',
+      m: { type: 'scene', e: '📦', t: 'Proof A: "Each boy brought cans from home."   Proof B: "Forty families got a box before Yom Tov."' },
+      q: 'Which proof would convince the principal?', pay: 'B shows how it *turned out*. A only shows the *work*.' },
+    learn: [
+      { t: '*Strong* proof *shows* the *claim*. Weak proof only hints.',
+        m: { type: 'scene', e: '💪', t: 'Claim: Moshe was happy.   Only hints: "Moshe got a letter."   Shows it: "Moshe jumped up and cheered."' } },
+      { t: 'Rank each proof on the *ladder*.', act: { type: 'storymap', story: 'Wednesday night, Shimon helped Abba deliver boxes. It was a windy March night. Shimon zipped his coat to his chin. His teeth chattered, and his hands shook.',
+          q: 'Claim: Shimon was cold.', slots: ['Strongest proof', 'A good hint', 'A weak hint'],
+          cards: ['"His teeth chattered, and his hands shook."', '"Shimon zipped his coat to his chin."', '"It was a windy March night."'],
+          say: 'Put each quote on its step, strongest at the top.', how: ['Ask: does it show Shimon himself was cold?', 'A windy night only tells the weather.'] } }],
+    play: [
+      { type: 'findall', story: DRIVE, q: 'Claim: the drive helped families.',
+        grid: ['"Forty families got a box before Yom Tov."', '"They hung signs in every hallway."', '"Your box made our Seder special."', '"Each boy brought cans from home."', '"Some boys gave up recess to pack boxes."'],
+        find: ['"Forty families got a box before Yom Tov."', '"Your box made our Seder special."'], findSay: 'quote that shows families got help',
+        say: 'Tap every quote that shows families got help.', how: ['Read the claim again: helped families.', 'Work and giving only hint. Find what happened to families.'],
+        why: { q: 'Why is "Each boy brought cans" not enough?', o: ['It shows giving, not families getting help', 'It does not use the text\'s words', 'It is too short'], a: 'It shows giving, not families getting help' } },
+      { type: 'write', what: 'answer', p: ['They hung signs in every hallway.', 'Each boy brought cans from home.', 'Some boys gave up recess to pack boxes.'], q: 'Claim: the boys worked hard. Write it with the strongest proof.',
+        start: 'The boys worked hard:',
+        keys: [{ w: ['recess'], tip: 'Which quote shows the hardest work? Use its words.' }, { w: ['pack boxes', 'gave up'], tip: 'Copy the exact words of that proof.' }],
+        traps: [{ w: ['signs', 'hallway'], tip: 'Hanging signs only hints. Find stronger proof.' }],
+        min: 4, max: 14, model: 'The boys worked hard: "Some boys gave up recess to pack boxes."',
+        say: 'Write the claim with its strongest proof, in quotation marks.', how: ['Find each quote about work.', 'Pick the one that would convince a friend.'],
+        why: { q: 'Why is "gave up recess" stronger than "hung signs"?', o: ['Giving up recess shows real hard work', 'It is a longer quote', 'It comes later in the text'], a: 'Giving up recess shows real hard work' } },
+      { type: 'evidence', q: 'Claim: the principal loved the drive.', look: 'that the principal loved it',
+        p: ['They hung signs in every hallway.', 'Forty families got a box before Yom Tov.', 'The principal said, "Next year, the whole school will join."', 'One mother wrote, "Your box made our Seder special."'], a: 2,
+        say: 'Tap the strongest proof that the principal loved it.', how: ['Find the line about the principal.', 'Would he want more of something he did not like?'],
+        why: { q: 'Why does the principal\'s line prove it best?', o: ['He wants the whole school to do it again', 'It is the last line', 'It has quotation marks'], a: 'He wants the whole school to do it again' } }],
+    done: 'Strong proof *shows* the claim. Weak proof only *hints*.' });
+
+  HOW('READ.COMP.L06.08', {
+    'Claim: the garden kept the classroom cool. Which proof is STRONGEST?': 'Read each quote. Which one is about the classroom itself?',
+    'Claim: the garden was a big success. Which proof is STRONGEST?': 'Planting and watering are work. Look for how it turned out.',
+    'Claim: other schools liked the idea. Which proof is STRONGEST?': 'Find the quote about other schools. What did they do?' });
+
+  /* ---------- READ.COMP.L06.09 Draw a Conclusion: a Shabbos walk with Saba (build) ---------- */
+  var SABA = 'Most workers walked to work every day. Land near the harbor cost a lot. Twenty narrow rowhouses fit on one block. Sharing walls saved bricks, so each house cost less. Families scrubbed their white marble steps every week.';
+  L('READ.COMP.L06.09', { style: 'build', band: 'E45', pic: '🏘️', today: 'Join facts into a conclusion, then prove it',
+    why: 'Facts are bricks. A conclusion is the house they build.',
+    hook: { kind: 'notice', pic: '🏘️', t: 'On a Shabbos walk, Saba Mizrahi points at twenty narrow houses.',
+      m: { type: 'scene', e: '🏘️', t: 'Old Baltimore: twenty narrow rowhouses on one block, each sharing its side walls.' },
+      q: 'Why would builders squeeze houses together like that?', o: ['To fit more homes on costly land', 'To keep the houses dark', 'To use up extra bricks'],
+      pay: 'Facts *add up*: costly land, shared walls, *cheaper* homes.' },
+    learn: [
+      { t: 'Facts *add up* to a *conclusion*. Then you *prove* it.',
+        m: { type: 'scene', e: '🧱', t: 'Fact: workers walked to work.   Fact: land near the harbor cost a lot.   Fact: shared walls saved bricks.   Conclusion: rowhouses gave workers cheap homes near jobs.   Not enough: an idea with no proof.' } },
+      { t: 'Collect the facts that hold up the *conclusion*.', act: { type: 'organizer', shape: 'web', center: 'Baltimore was a busy work city.', hub: 'Conclusion', slots: ['Fact', 'Fact'],
+          cards: ['Ships crowded the harbor.', 'Factories needed workers.'],
+          extra: ['Families scrubbed steps.'],
+          tell: { 'Families scrubbed steps.': 'Clean steps are not about work.' },
+          say: 'Put each fact about work on the web.', how: ['Ask of each fact: is it about work and jobs?', 'Leave out facts about something else.'] } }],
+    play: [
+      { type: 'sort', story: SABA, q: 'Does Saba\'s text support each conclusion?', bins: ['Supported', 'Not supported'],
+        cards: [['Rowhouses were cheaper to build.', 0], ['Many workers lived close to their jobs.', 0], ['Rowhouse builders became very rich.', 1], ['Families did not care how their homes looked.', 1]],
+        say: 'Sort each conclusion: supported by the text, or not.', how: ['Point to the facts that lead there.', 'If the text never says it, it is not supported.'],
+        why: { q: 'Why is "builders became very rich" not supported?', o: ['The text never says it', 'The text says builders were poor', 'It is too long'], a: 'The text never says it' } },
+      { type: 'combine', story: 'Saba\'s conclusion: families were proud of their homes.', a: 'Families were proud of their homes.', b: 'The text says, "Families scrubbed their white marble steps every week."',
+        o: ['because', 'but', 'so'], j: 'because',
+        say: 'Join the conclusion and its proof with the best word.', how: ['Read it out loud with each word.', 'Does the second part prove the first?'],
+        why: { q: 'Why does "but" not fit?', o: ['The proof agrees with the idea', 'But is too short', 'But needs a capital'], a: 'The proof agrees with the idea' } },
+      { type: 'write', what: 'answer', p: ['Today, many rowhouses are over one hundred years old.', 'Families still live in them.', 'On summer nights, neighbors sit out on the steps.'],
+        q: 'Write a conclusion about rowhouses today, with proof.',
+        keys: [{ w: ['last', 'lasted', 'lasting', 'strong', 'sturdy'], tip: 'What do the facts add up to? Do rowhouses last?' }, { w: ['hundred', '100', 'still live'], tip: 'Back it with the text\'s exact words.' }],
+        traps: [{ w: ['best houses', 'the best'], tip: 'That is an opinion. Build it from the facts.' }],
+        min: 5, max: 25, model: 'Rowhouses were built to last: "Families still live in them."',
+        say: 'Write a conclusion about rowhouses today, then prove it.', how: ['Read the facts. What do they add up to?', 'Write your idea. Then add exact words in quotation marks.'] }],
+    done: 'Facts *add up* to a conclusion. A *quote* proves it.' });
+
+  HOW('READ.COMP.L06.09', {
+    '"The telegraph made the Pony Express unneeded." Supported or not?': 'Find what the text says about the telegraph. Do those facts lead there?',
+    'Conclusion: "The Pony Express made a lot of money." Supported or not?': 'Look for facts about money. Can you point to one?',
+    'Mail moved fast: "jumped onto a fresh horse, and galloped on." Good or mistake?': 'A good answer has an idea and exact words that back it. Check both parts.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
