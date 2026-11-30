@@ -79,3 +79,8 @@ M. Heinemann: "every girl should be wearing a uniform ... Use those pictures to 
 
 ## Order 5 (2026-11-30) · the Yedios Klalios picture · status: ARRIVED, checked and in the library
 M. Heinemann: "something about the Yamim Tovim ... a few different designs put together." She made it from the builder's prompt: a jeweled gold tray in the four Keser colors on royal purple holding the Yamim Tovim (shofar, apple and honey; lulav and esrog; a menorah with 8 branches and a shamash; a Purim basket; matzah and a Kiddush cup; flowers and cheesecake). Checked: no people, no writing, kosher. In use: the ידיעות כלליות card in her world and on home (`keser-place-yomtov`).
+
+## Order 6 (2026-11-30) · new pictures for the Chumash and Timeline cards · status: ARRIVED, both checked and in the library
+M. Heinemann asked for "a different picture for the Chumash and a different picture for the timeline lab" and made both from the builder's prompts.
+- `keser-place-chumash`: an open Chumash glowing on a carved wooden shtender with gold trim and Keser-colored gems. The pages are blurred, so nothing can be read. In use on the חומש card in her world and on home.
+- `keser-place-timeline-path`: a gold path with five framed scenes in order (sun, moon and stars; the teivah and a rainbow; a tent under the stars; a mountain in clouds; Yerushalayim). No people, no writing. **Asked the owner first:** the Yerushalayim scene has a large round dome that could be read as the dome on Har HaBayis. Not used until she decides.
