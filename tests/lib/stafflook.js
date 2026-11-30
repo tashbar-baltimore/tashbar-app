@@ -6,6 +6,7 @@
    - the top bar tabs are plain words (only while the NOEMOJI switch is on: the HoS may want emojis back), and "Color key" sits next to Sign out and opens the key (7 rows), which closes again;
    - choices (This week / This month ...) are pills, the picked one filled dark navy, never the action button look;
    - on Reports the number squares are key tags (no other colors);
+   - Home is a hub: "At a glance" cards that open each tab (Moshe 2026-11-30);
    - on Students the grade keeps its white box with a thin gray border (no key color).
    Returns { fails: [...], oks: [...] }. */
 const H = require('./staffscreens.js');
@@ -28,6 +29,7 @@ module.exports = async function staffLook(browser) {
           o.tabEmoji = !document.body.classList.contains('skx-noemoji') ? [] : [...document.querySelectorAll('#sh-top [data-sh=area]')].filter(e => /[☀-➿\u{1F300}-\u{1FAFF}]/u.test(e.textContent)).map(e => e.textContent.trim());
           o.pills = [...document.querySelectorAll('.chip')].filter(e => vis(e) && (!e.classList.contains('skx-pill') || e.classList.contains('skx-btn') || (e.classList.contains('on') && getComputedStyle(e).backgroundColor !== 'rgb(31, 42, 68)'))).map(e => e.textContent.trim().slice(0, 20));
           o.numTags = [...document.querySelectorAll('.rp-row .n')].filter(e => vis(e) && !e.classList.contains('skx-tag')).map(e => e.textContent.trim());
+          o.hub = document.querySelectorAll('#sh-hub .hub-c[data-sh=area]').length;
           o.keyBtn = !!document.querySelector('#sh-top #skx-keyb');
           const g = document.querySelector('.st-gr'); if (g && vis(g)) { const c = getComputedStyle(g); o.grade = c.backgroundColor === 'rgb(255, 255, 255)' && parseFloat(c.borderTopWidth) >= 1; }
           return o;
@@ -41,6 +43,7 @@ module.exports = async function staffLook(browser) {
         if (o.tabEmoji.length) fails.push(tag + ': top bar tabs should be plain words: ' + o.tabEmoji.join(' | '));
         if (o.pills.length) fails.push(tag + ': choices should be pills (the picked one dark navy), not action buttons: ' + o.pills.join(' | '));
         if (o.numTags.length) fails.push(tag + ': the number squares should be color key tags: ' + o.numTags.join(' | '));
+        if (area === 'home' && o.hub < 4) fails.push(tag + ': Home should have its "At a glance" cards (one per tab), got ' + o.hub);
         if (!o.keyBtn) fails.push(tag + ': no "Color key" button in the top bar');
         if (area === 'students' && o.grade === false) fails.push(tag + ': the grade should keep its white box with a thin gray border');
       }
