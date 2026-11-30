@@ -665,8 +665,9 @@ module.exports = async function (pg, shots) {
         if (st === 'do' || st === 'your') { const k = p.ob.kit, d = k.acts[k.i], key = st + k.i;
           if (key !== lastKey) { lastKey = key; out.kinds[d.type] = (out.kinds[d.type] || 0) + 1; await sleep(20);
             if (document.documentElement.scrollWidth > innerWidth + 1) { err = d.type + ': scrolls sideways at ' + innerWidth + ' px'; break; }
-            const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
-            if (small.length) { err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ')'; break; }
+            const tiny = () => [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44; });
+            let small = tiny(); if (small.length) { await sleep(400); small = tiny(); }   /* a screen that is still animating in (or a word still snapping into place) is measured again: only a target that STAYS under 44 px fails */
+            if (small.length) { const r = small[0].getBoundingClientRect(); err = d.type + ': a tap target is smaller than 44 px (' + small[0].className + ', ' + Math.round(r.width) + 'x' + Math.round(r.height) + ')'; break; }
             if (d.type === 'edit') { const hid = [...app.querySelectorAll('.cke-w[data-obk=w]')].filter(el => el.textContent.length > 3).find(el => { const r = el.getBoundingClientRect(); return [r.left + 1, r.right - 1].some(x => { const h = document.elementFromPoint(x, r.top + r.height / 2); return h && h.closest('.cke-w') && h.closest('.cke-w') !== el; }); });
               if (hid) { err = 'edit: the edge of "' + hid.textContent + '" is covered by the word next to it (a tap there hits the wrong word)'; break; } }
           if (d.type === 'organizer') out.shapes = Object.assign(out.shapes || {}, { [d.shape]: 1 });
