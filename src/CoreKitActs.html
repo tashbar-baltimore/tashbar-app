@@ -1362,7 +1362,7 @@
     if (/[\u0590-\u05FF]/.test(full) && !/[A-Za-z]/.test(full)) return { soft: true, msg: 'Write it in English, please. Then tap Check.' };
     if (n < mn) return { soft: true, msg: 'Write a little more: at least ' + mn + ' words. Try again.' };
     if (n > mx) return { soft: true, msg: 'Too long: ' + n + ' words. Try to say it in ' + mx + ' words or fewer.' };
-    if (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (n >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > n)) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };
+    if (ws.some(function (w) { return w.length === 1 && !/^(a|i|\d)$/.test(w); }) || ws.some(function (w, i) { return i > 2 && w === ws[i - 2] && ws[i - 1] === ws[i - 3]; }) || (ws.length >= 6 && ws.filter(function (w) { return w === 'the'; }).length * 3 > ws.length)) return { soft: true, msg: 'Look again at your words. Say each idea once, in a sentence.' };
     var cnt = {}; if (ws.some(function (w) { if (WR_SMALL.indexOf(w) >= 0) return false; cnt[w] = (cnt[w] || 0) + 1; return cnt[w] >= (WR_KEYW(d).indexOf(w) >= 0 ? 4 : 3); })) return { soft: true, msg: 'A word comes again and again. Look again: say each idea once.' };
     if (ws.some(function (w) { return WR_JUNK.indexOf(w) >= 0; })) return { soft: true, msg: 'Some words are not part of your ' + S(d.what || 'answer') + '. Take them out.' };
     if (ws.some(function (w) { return w.length >= 3 && !/\d/.test(w) && (!/[aeiouy\u05D0-\u05EA]/.test(w) || /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)); })) return { soft: true, msg: 'Some words do not look like real words. Look again.' };
