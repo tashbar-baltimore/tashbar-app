@@ -95,12 +95,18 @@ $('aSave').addEventListener('click', async () => {
 
 /* ---------- her card ---------- */
 async function openCard(id) {
-  show('card'); ['cDone', 'cTodo', 'cHard'].forEach(k => { $(k).innerHTML = ''; }); $('h-card').textContent = 'Loading…'; $('cSub').textContent = '';
+  show('card'); ['cNow', 'cDone', 'cTodo', 'cHard'].forEach(k => { $(k).innerHTML = ''; }); $('h-card').textContent = 'Loading…'; $('cSub').textContent = '';
   let c; try { c = await call('girlCard', S.token, id); } catch (e) { $('h-card').textContent = e.message; return; }
   S.girl = c.girl; const g = c.girl;
   $('h-card').textContent = g.first; $('cGem').style.background = CROWNS[g.crown];
   $('cSub').textContent = gradeName(g.grade) + (g.cls ? ' · ' + g.cls : '') + ' · ' + (c.last ? 'last here ' + when(c.last) : 'not started yet');
   const list = (el, items, row, empty) => { $(el).innerHTML = items.length ? items.map(row).join('') : '<li class="none">' + empty + '</li>'; };
+  /* UP TO (M. Heinemann 2026-11-30: "what she is up to"): the lesson she worked on last. Not finished: she is in the middle of it; finished: she just finished it
+     (lessons go in order by unit, so the next one in her unit comes after it). */
+  { const all = c.finished.map(x => ({ ...x, done: true })).concat(c.notDone.map(x => ({ ...x, done: false }))).sort((a, b) => (b.at || 0) - (a.at || 0)), now = all[0];
+    $('cNow').innerHTML = !now ? 'Not started yet' + '<small>She has not done any lessons yet.</small>'
+      : now.done ? 'Just finished ' + esc(lessonName(now.lesson)) + '<small>' + esc(when(now.at)) + ' · next comes the next lesson in her unit</small>'
+      : 'In the middle of ' + esc(lessonName(now.lesson)) + '<small>last worked on it ' + esc(when(now.at)) + '</small>'; }
   list('cDone', c.finished, x => '<li>' + esc(lessonName(x.lesson)) + '<small>' + esc(when(x.at)) + '</small></li>', 'Nothing finished yet.');
   list('cTodo', c.notDone, x => '<li>' + esc(lessonName(x.lesson)) + '<small>started ' + esc(when(x.at)) + '</small></li>', 'Nothing half done.');
   list('cHard', c.hard, x => '<li>' + esc(x.q) + '<small>' + esc(lessonName(x.lesson)) + ' · missed ' + (x.wrong === 1 ? 'once' : x.wrong === 2 ? 'twice' : x.wrong + ' times') + (x.right ? ', then got it' : '') + '</small></li>', 'Nothing yet.');
