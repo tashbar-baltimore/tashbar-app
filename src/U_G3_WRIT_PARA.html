@@ -494,13 +494,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Wrap up: say it in *new words*, or ask the reader to act.' });
 
   /* ---------- batch 4: .14 .15 .16 .17 (master prompt 4.4: a big moment in every lesson, at most 2 slot screens; write is the last Try it only in .17) ---------- */
-  P['wpara3-bees-wide'] = P['wpara3-bees-wide'] || { file: 'wpara3-bees-wide.webp', w: 960, h: 320, alt: 'Two honey bees on a white flower with a yellow middle' };
+  P['wpara3-bees-wide'] = P['wpara3-bees-wide'] || { file: 'wpara3-bees-wide.webp', w: 960, h: 240, alt: 'Two honey bees on a white flower with a yellow middle' };
   P['wpara3-honeycomb-dipper'] = P['wpara3-honeycomb-dipper'] || { file: 'wpara3-honeycomb-dipper.webp', w: 660, h: 220, alt: 'A wooden honey dipper on a piece of honeycomb' };
 
   L('WRIT.PARA.L04.14', { style: 'mission', band: 'B23', pic: '🍯',
     today: 'Use facts, definitions and details', why: 'A definition helps your reader understand a new word.',
     hook: { kind: 'riddle', pic: '🍯',
-      m: { type: 'photo', id: 'wpara3-bees-wide', file: 'wpara3-bees-wide.webp', w: 960, h: 320, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the bee farm before Rosh Hashana' },
+      m: { type: 'photo', id: 'wpara3-bees-wide', file: 'wpara3-bees-wide.webp', w: 960, h: 240, alt: 'Two honey bees on a white flower with a yellow middle', cap: 'At the bee farm before Rosh Hashana' },
       t: 'I am yellow dust. Bees carry me home.',
       q: 'What am I?',
       pay: '*Pollen*! The clue told you what it is: a *definition*.' },
@@ -515,10 +515,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Read the first sentence. Does it teach you anything?', 'Swap the repeat for what the thing is.'] } }],
     play: [
       { type: 'label', photo: 'wpara3-bees-wide', q: '',
-        spots: [{ x: 67, y: 40, lx: 86, ly: 85, name: 'a bug that makes honey' },
-          { x: 47, y: 34, lx: 45, ly: 8, name: 'yellow flower dust' },
-          { x: 30, y: 70, lx: 14, ly: 90, name: 'a soft flower part' }],
-        extra: ['a home for bees'],
+        spots: [{ x: 67, y: 44, lx: 86, ly: 85, name: 'makes honey' },
+          { x: 47, y: 36, lx: 45, ly: 8, name: 'flower dust' },
+          { x: 22, y: 62, lx: 10, ly: 90, name: 'soft flower part' }],
+        extra: ['bee home'],
         story: 'Each pin needs a definition from Uri’s cards.',
         say: 'Put each definition on the part it explains.',
         how: ['What is at each pin?', 'One card is not in this picture.'] },
@@ -566,7 +566,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         model: 'Our candlesticks are silver. Also, they hold tall candles.',
         say: 'Write two facts. Join them with a linking word.',
         how: ['Write one fact.', 'Start the next one with Also.', 'Like this: “A sukkah has walls. Also, it has schach.”'] },
-      { type: 'combine', m: { type: 'paper', rows: ['The pushka is light.', 'It is made of strong tin.'], alt: 'Two of Zalman’s facts' },
+      { type: 'combine',
         q: 'Zalman joins two facts that turn. Pick the link.', a: 'The pushka is light.', b: 'It is made of strong tin.', o: ['but', 'also', 'because'], j: 'but',
         r: 'The pushka is light, but it is made of strong tin.',
         say: 'Join the two facts with the right linking word.',
