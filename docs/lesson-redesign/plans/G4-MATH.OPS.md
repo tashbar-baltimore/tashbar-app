@@ -37,6 +37,8 @@
 | **Move or chant (A8)** | none (Grade 4) | none | none |
 | **New words (Gr 4: at most 3)** | *long division*, *remainder* (R) | *times as many*, *equation* | *leftover*, "one more" (not "round up": that is rounding in Grade 4) |
 
+**Master prompt 4.3 (merged 2026-11-30 06:30):** the opening pictures: .02 the lit Chanukah menorah (art/, chanukah-menorah-all-lit), .05 the class-trip vans picture made for this lesson (core-math-ops0505-today; the lesson now says vans), .04 a matzah-bakery picture ordered (docs/art-orders/QUEUE.md #3; the opening keeps its 3 pairs of matzos until it comes). The reading organizer is now in .02 only (orgmix): .05's two steps are a bar model (learn) and a storymap of the two steps (Try 1). "write" is not real making in math (writemake): every lesson still has 2+ other real making screens (.02 scene3d, organizer, storymap; .04 graph, barmodel; .05 barmodel, storymap). Only .02 ends with write (writelast). Sentences with ÷ and = shortened (short).
+
 **Plan review (fresh reviewer, 2026-11-30):** no wrong answers; 19 required points, all fixed in the lesson data before the lesson review: three true wrong cards made false; the edit note says "really 3 times as many" so only the number can be fixed; *remainder* and *equation* taught on learn cards; the whole quotient is written (43 R6 in words) and picked (148 R3); "how many more" makes him find both amounts; .05 makes him divide himself (30 ÷ 4, 68 ÷ 7, 128 ÷ 10) and practises "left over" and "filled completely"; the order-like chains now hold numbers he works out; one storymap in the unit (a stand-in for the long-division frame, KIT-WISHLIST 25); 41 appears once; the why line no longer gives away the hook. Not done: a concrete trade with 3D blocks (scene3d blocks check the value only, so a trade cannot be checked; the "share" kind, KIT-WISHLIST 24, is the real fix).
 
 **Capped list and pattern check (A5, PATTERNS.md 2026-11-29 22:05, the coordinator's pass-7 copy on claude/work-coordinator-6; main still had 15:50):** frog hop once in the unit (.05, first Try it: the line shows full boxes and the leftover; .04 has none) · no order strip, no tiles · guess-button hooks in .02 and .05 only (not two in a row) · hook kinds puzzle / notice / whatswrong, looks: money buttons / a bar graph / a plan to check · first Try it kinds cloze / match / hop · last Try it storymap / edit / organizer (no lesson ends with write) · Who's right in 1 of 3, mistake activity in 1 of 3 · sort and match together: 0 / 1 / 1 · no move cards (Grade 4) · barmodel in 1 of 3 lessons · storymap once in the unit, never first · gimmick words (code, secret, mission, detective, expert): none in what a boy reads · styles build / discover / mission. The id order is the boy's order.
@@ -64,7 +66,7 @@ Scores of 3 (listed, not held, CLAUDE.md ship rule): method, progression and thi
 
 ### MATH.OPS.L05.02 (`build`, band E45)
 - today: "Long division: share one place at a time" · why: "Zaidy gives Chanukah gelt to 6 grandsons. Long division shares it fairly."
-- hook (`wouldyou`, pic 💵): t "Zaidy has *$157* of Chanukah gelt. That is one $100, five $10s and seven $1s. His 6 grandsons share it fairly." q "What would you do with the $100?" o Give it to the oldest boy | Trade it for ten $10s. pay "Ten $10s plus five more: now *15 tens* to share."
+- hook (`wouldyou`, pic 💵, picture {"type":"photo","id":"g4ops-hook-menorah","file":"chanukah-menorah-all-lit.webp","w":887,"h":280,"alt":"A Chanukah menorah with all its candles lit"}): t "Chanukah gelt: *$157*, one $100, five $10s, seven $1s. Six grandsons share it." q "What would you do with the $100?" o Give it to the oldest boy | Trade it for ten $10s. pay "Ten $10s plus five more: now *15 tens* to share."
 - learn 1: t "A *flat* is $100. A *rod* is $10. A cube is $1."
   - act `scene3d` · model: blocks · n: 157 · start: {"h":0,"t":0,"o":0} · brk: true
   - say: "Build Zaidy's $157 with blocks."
@@ -75,7 +77,7 @@ Scores of 3 (listed, not held, CLAUDE.md ship rule): method, progression and thi
   - how: One $100 cannot go to 6 boys. | How many 6s fit in 15? | Trade the $10s left for $1s. Add the seven $1s.
 - learn 3: t "Same sharing, written short: *long division*. *R* means *remainder*: what is left. 157 ÷ 6 = 26 R1." · picture {"type":"table","head":["157 ÷ 6","Round 1: tens","Round 2: ones"],"rows":[["Divide","15 ÷ 6 = 2","37 ÷ 6 = 6"],["Multiply, subtract","12 used, 3 left","36 used, 1 left"],["Bring down","trade, add the 7: 37","nothing to bring: R1"]],"hi":[[2,2]]}
 - learn 4: Who's right: q "913 ÷ 7 = ?" Shimon: 13 R3 · Akiva: 130 R3 (right: Akiva). why "Shimon forgot the ones place. 7 cannot go into 3: write *0*."
-- Try 1: `cloze` · q: 832 Chanukah candles for 4 classes. 8 hundreds ÷ 4 = 2 hundreds each. · t: 3 tens shared by 4 classes: each class gets ___ tens. · o: 0 | 1 | 3 · a: 0
+- Try 1: `cloze` · q: 832 Chanukah candles for 4 classes. 8 hundreds ÷ 4 = 2 each. Now share the 3 tens. · t: Each class gets ___ tens. · o: 0 | 1 | 3 · a: 0
   - say: "Tap the tens each class gets."
   - how: Can 3 tens go to 4 classes? | Look back at Shimon and Akiva.
   - tap the reason: q "Why write the 0?" o It holds the tens place: 208, not 28 | A 0 means a mistake | It makes the answer smaller (right: It holds the tens place: 208, not 28)
@@ -120,32 +122,35 @@ Scores of 3 (listed, not held, CLAUDE.md ship rule): method, progression and thi
 - Show me fallback "How to do it": "Times as many: multiply the small amount.\nKnow the big amount? Divide to find the small one, or how many times.\nHow many MORE? Find both amounts, then subtract."
 
 ### MATH.OPS.L05.05 (`mission`, band E45)
-- today: "Decide what the leftover means, and solve two-step stories" · why: "Planning for Lag BaOmer: cars, water bottles, seforim and pencils."
-- hook (`whatswrong`, pic 🚗): t "Lag BaOmer trip: 27 boys, 5 boys in each car. The plan says 27 ÷ 5 = 5 R2, so 5 cars." q "What is wrong with the plan?" o Nothing, 5 cars is right | 2 boys have no ride | Each car needs 2 boys. pay "*2 boys* would stay home! We need *6* cars."
-- learn 1: t "Each row is a car with *5* seats."
+- today: "Decide what the leftover means, and solve two-step stories" · why: "Planning for Lag BaOmer: vans, water bottles, seforim and pencils."
+- hook (`whatswrong`, pic 🚐, picture {"type":"photo","id":"g4ops-hook-vans","file":"core-math-ops0505-today.webp","w":1100,"h":250,"alt":"Rebbi watches the boys climb into the vans"}): t "Lag BaOmer trip: 27 boys, 5 in each van. Rebbi's plan: 27 ÷ 5 = 5 R2. So 5 vans." q "What is wrong with the plan?" o Nothing, 5 vans is right | 2 boys have no ride | Each van needs 2 boys. pay "*2 boys* would stay home! We need *6* vans."
+- learn 1: t "Each row is a van with *5* seats."
   - act `area` · shape: xxxxx | xxxxx | xx... · unit: seats · ask: none
   - say: "Cover a seat for each of 12 boys, row by row."
-  - how: Fill one car before the next. | Look at the last car. Do those boys need it?
-- learn 2: t "27 ÷ 5 = 5 R2. *Everyone* needs a ride? Add *one more* car."
-  - act `write` · q: 33 ÷ 5 · what: answer · keys: [object Object] | [object Object] · traps: [object Object] · min: 4 · max: 20 · model: We need 7 cars, so every boy gets a ride.
-  - say: "Write how many cars 33 boys need, 5 per car."
+  - how: Fill one van before the next. | Look at the last van. Do those boys need it?
+- learn 2: t "27 ÷ 5 = 5 R2. *Everyone* needs a ride? Add *one more* van."
+  - act `write` · q: 33 ÷ 5 · what: answer · keys: [object Object] | [object Object] · traps: [object Object] · min: 4 · max: 20 · model: We need 7 vans, so every boy gets a ride.
+  - say: "Write how many vans 33 boys need, 5 per van."
   - how: Divide 33 by 5. | Do the boys left over need a ride too?
 - learn 3: t "Read what the question asks about the *leftover*."
   - act `sort` · bins: Add one more | Drop it | Use the leftover · cards: [43 boys, vans of 8: how many vans so nobody stays home? / 0] | [43 drinks, packs of 8: how many packs are filled completely? / 1] | [43 drinks, packs of 8: how many drinks have no pack? / 2] | [50 boys, tables of 6: how many tables so every boy sits? / 0] | [50 seforim, shelves of 6: how many seforim are not on a full shelf? / 2]
   - say: "Sort each question by what the leftover means."
   - how: Everyone needs a place? One more. | Only full ones count? Drop it. | It asks what is left? Use it.
-- learn 4: t "*Two steps*: how many in all, then how many gone." · picture {"type":"table","head":["Rebbi's drinks",""],"rows":[["In all: 6 packs × 12","72"],["Given out","58"],["Left: 72 − 58","14"]],"hi":[[2,1]]}
-- Try 1: `organizer` · shape: chain · join: then · q: Pinchas buys 5 packs of 12 pencils for the trip. He gives 19 to Baruch. · slots: Step 1: pencils in all | Step 2: pencils left · cards: 60 | 41 · extra: 31 | 79
+- learn 4: t "*Two steps*: how many in all, then how many gone."
+  - act `barmodel` · story: Rebbi buys 6 packs of 12 drinks: 72 drinks. The boys drink 58. How many are left? · shape: join · vals: {"whole":72,"part":58} · ask: part2 · unit: drinks
+  - say: "Build the bar model for step 2: what is left."
+  - how: Step 1 is done: 6 × 12 = 72 in all. | The whole bar is 72. One part is 58.
+- Try 1: `storymap` · q: Pinchas buys 5 packs of 12 pencils. He gives 19 to Baruch. · slots: Step 1: pencils in all | Step 2: pencils left · cards: 60 | 41 · extra: 31 | 79
   - say: "Fill in both steps of Pinchas's plan."
   - how: Step 1: 5 packs of 12. | Step 2: take away the 19 he gave.
-- Try 2: `cloze` · q: 68 water bottles, 7 in each box. 9 boxes are full. · t: ___ bottles are left over. · o: 5 | 9 | 10 · a: 5
+  - tap the reason: q "Why find all the pencils first?" o You need the total before taking 19 away | Multiplying always comes first | 19 is a small number (right: You need the total before taking 19 away)
+- Try 2: `write` · q: Rebbi has 128 seforim. Each shelf holds 10. · find: How many shelves are full? How many seforim are left? · what: answer · keys: [object Object] | [object Object] · traps: [object Object] · min: 6 · max: 20 · model: Rebbi fills 12 shelves, and 8 seforim are left.
+  - say: "Write how many shelves are full and how many seforim are left."
+  - how: Divide 128 by 10. | Only full shelves count. The rest are left over.
+- Try 3: `cloze` · q: 68 water bottles, 7 in each box. 9 boxes are full. · t: ___ bottles are left over. · o: 5 | 9 | 10 · a: 5
   - say: "Tap how many bottles are left over."
   - how: How many bottles are in the 9 full boxes? | Count up from there to 68.
   - tap the reason: q "Why 5?" o 68 − 63 = 5 bottles have no box | 5 boxes are full | One more box makes 10 (right: 68 − 63 = 5 bottles have no box)
-- Try 3: `storymap` · q: Rebbi has 128 seforim. Each shelf holds 10. · slots: Shelves filled completely | Seforim left over · cards: 12 | 8 · extra: 13 | 2
-  - say: "Fill in the shelves and the seforim left over."
-  - how: Divide 128 by 10. | A shelf with only some seforim is not full.
-  - tap the reason: q "Why not 13 shelves?" o The last 8 seforim do not fill a shelf | Always drop what is left | 13 is an odd number (right: The last 8 seforim do not fill a shelf)
 - done: "Divide, then decide: *one more*, *drop it*, or *use* the leftover."
 - Show me fallback "How to do it": "Divide first. Then ask what the leftover means.\nEveryone needs a place? Add one more. Only full ones count? Drop it. Asks what is left? The leftover is the answer.\nTwo steps? Find the total first, then take away."
 
