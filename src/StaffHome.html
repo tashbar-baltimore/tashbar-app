@@ -593,7 +593,7 @@ function schoolHTML(){ var d=S0(), boys=(d.boys||[]).filter(function(b){ return 
   h+=toolList('People',['famall','staff','classes']);
   return h; }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-sc]'); if(!b) return; e.preventDefault();
-  if(b.dataset.sc==='music'){ var off=!!S0().musicOff; if(!confirm('Turn music '+(off?'ON':'OFF')+' for every boy in the school?')) return; var m=q('#app [data-act=music]'); if(m) m.click(); setTimeout(function(){ if(S.area==='school') draw(); },900); } });
+  if(b.dataset.sc==='music'){ var m=q('#app [data-act=music]'); if(m) m.click(); setTimeout(function(){ if(S.area==='school') draw(); },900); } });
 function area(v){ S.area=v; S.from=v; draw(); }
 /* open a feature by pressing its own button */
 function after(sel,fn,tries){ var n=0; (function w(){ var el=q(sel); if(el) return fn(el); if(++n<(tries||25)) setTimeout(w,120); })(); }
@@ -807,6 +807,11 @@ html body #sh-page .td-card.need{border-color:var(--sk-line2)!important}
 html body #sh-page .tile.skx-btn{display:flex!important;flex-direction:row;align-items:flex-start!important;justify-content:flex-start;text-align:left;padding:14px 16px!important;min-height:92px!important;height:100%!important;width:100%;box-sizing:border-box}
 html body #sh-page .tile.skx-btn b{font:700 15px/1.25 system-ui,'Segoe UI',sans-serif!important;color:var(--sk-ink)!important}
 html body #sh-page .tile.skx-btn small{font:500 13px/1.4 system-ui,'Segoe UI',sans-serif!important;color:#4B5563!important}
+/* School: the three cards */
+html body #sh-page .sc-stat.skx-card{display:flex!important;align-items:flex-start!important;justify-content:flex-start;text-align:left;padding:14px 16px!important;min-height:84px!important;border-radius:10px!important;width:100%;box-sizing:border-box;border:1px solid var(--sk-line2)!important}
+html body #sh-page .sc-stat.skx-card:hover{background:#F9FAFB!important;border-color:var(--sk-line)!important}
+html body #sh-page .sc-stat.skx-card b{font:700 16px/1.3 system-ui,'Segoe UI',sans-serif!important;color:var(--sk-ink)!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}
+html body #sh-page .sc-stat.skx-card small{font:500 13px/1.4 system-ui,'Segoe UI',sans-serif!important;color:#4B5563!important;margin-top:4px}
 /* color key */
 #skx-key{position:fixed;top:56px;right:16px;z-index:99999;width:340px;background:#fff;border:1px solid var(--sk-line);border-radius:10px;box-shadow:0 12px 30px rgba(17,24,39,.14);padding:14px 16px;font:14px/1.4 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 #skx-key h4{margin:0 0 10px;font-size:15px}#skx-key div{display:flex;align-items:center;gap:10px;margin:6px 0}#skx-key .skx-tag{min-width:112px;text-align:center}#skx-key .skx-ex .skx-tag{min-width:0}#skx-key .skx-ex .skx-tag{min-width:0}
@@ -847,6 +852,12 @@ document.querySelectorAll('.rp-row button:not(.nmb),.rp-bar button').forEach(b=>
 document.querySelectorAll('.rp-row .n').forEach(n=>{ if(n.dataset.skx) return; n.dataset.skx=1; const bg=n.style.background||'', card=n.closest('.td-card'), h=card&&card.querySelector('h2'), stuck=/C8402F|200, 64, 47/i.test(bg)||/stuck/i.test(h?h.textContent:''), still=/not moving/i.test(h?h.textContent:'');
  n.style.background=''; n.classList.add('skx-tag','skx-'+(stuck?'red':still?'gray':'green'),'skx-n'); });
 if(NOEMOJI) document.querySelectorAll('.rp-row small,.rp-bar b,#rp-body .td-ok').forEach(x=>{ if(x.dataset.skx) return; x.dataset.skx=1; [...x.childNodes].forEach(n=>{ if(n.nodeType===3) n.textContent=n.textContent.replace(/[☀-➿\u{1F300}-\u{1FAFF}️]\s?/gu,'').replace(/\s+$/,''); }); });
+/* School (Moshe 2026-11-30): the three cards are the same white card (no icons); Music shows an On (Done green) / Off (Not started gray) tag,
+   store orders to hand out a Waiting on you tag; the card words stay */
+document.querySelectorAll('#sh-page .sc-stat').forEach(c=>{ c.classList.add('skx-btn','skx-card'); words(c); const i=c.querySelector('i'); if(i&&NOEMOJI) i.remove();
+ const b=c.querySelector('b'); if(!b||b.dataset.skx) return; b.dataset.skx=1;
+ if(c.dataset.sc==='music'){ const on=!/is off/.test(b.textContent); b.innerHTML='Music <span class="skx-tag skx-'+(on?'green':'gray')+'">'+(on?'On':'Off')+'</span>'; }
+ else if(c.classList.contains('warn')) b.insertAdjacentHTML('beforeend',' <span class="skx-tag skx-yellow">Waiting on you</span>'); });
 /* headings without emojis */
 document.querySelectorAll('h1,h2,h3').forEach(h=>{ if(h.dataset.skx) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); });
 /* color key panel (shown in the picture when SKX_KEY is set) */
