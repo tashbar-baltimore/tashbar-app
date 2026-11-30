@@ -153,11 +153,13 @@ async function page(pg, rep) {
   await pg.setViewportSize({ width: 390, height: 844 });
   try { const ca = await require('./coreacts.js')(pg); ca.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('new activity kinds (390 px) crashed: ' + String(e).slice(0, 200)); }
   try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('scene3d (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 4 */
+  try { const s4 = await require('./scene3d2.js')(pg); s4.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('scene3d part 2 (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 4b */
   try { const bm = await require('./barmodel.js')(pg); bm.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('barmodel (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 6 */
   try { const co = await require('./coins.js')(pg); co.fails.forEach(f => fails.push('390px: ' + f)); } catch (e) { fail('coins (390 px) crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 11 */
   await pg.setViewportSize({ width: 1366, height: 768 });
   try { const ca = await require('./coreacts.js')(pg); ca.fails.forEach(f => fails.push(f)); ca.oks.forEach(o => oks.push(o)); } catch (e) { fail('new activity kinds crashed: ' + String(e).slice(0, 200)); }
   try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push(f)); s3.oks.forEach(o => oks.push(o)); } catch (e) { fail('scene3d crashed: ' + String(e).slice(0, 200)); }
+  try { const s4 = await require('./scene3d2.js')(pg); s4.fails.forEach(f => fails.push(f)); s4.oks.forEach(o => oks.push(o)); } catch (e) { fail('scene3d part 2 crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 4b */
   try { const bm = await require('./barmodel.js')(pg); bm.fails.forEach(f => fails.push(f)); bm.oks.forEach(o => oks.push(o)); } catch (e) { fail('barmodel crashed: ' + String(e).slice(0, 200)); }
   await pg.setViewportSize({ width: 1366, height: 650 });   /* a real Chromebook tab is shorter than its screen */
   try { const s3 = await require('./scene3d.js')(pg); s3.fails.forEach(f => fails.push('1366x650: ' + f)); } catch (e) { fail('scene3d (1366x650) crashed: ' + String(e).slice(0, 200)); }
