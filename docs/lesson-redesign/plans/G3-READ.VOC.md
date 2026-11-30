@@ -23,71 +23,89 @@
 | **New words (Gr 3: at most 2)** | *prefix* (known from Gr 2), pre, dis | *suffix* | *root* | *suspected* (wondered, believed, knew are everyday) |
 
 ## Every text, written out (generated from the lesson data)
-
 ### READ.VOC.L04.04 (`workshop`)
 - today: "Add re, pre, dis or un to change a word"
-- hook (`oddone`, pic 🏕️): t "Day camp sign-up! Nachum reads three words on the board." q "Which word has no prefix?" o preview / dislike / uncle. pay "*uncle*! Cover un: cle is not a word. The others have a real *prefix*."
-- learn 1: t "*pre* means before. *dis* means not, or the opposite." m scene "preheat: heat before. dislike: not like." act `parts` q "Heat the oven before the camp cookies go in." {parts:[pre, heat], roles:[prefix, root], extra:[dis, re], mean:heat before}. say "Build one word for heat before." how "Which prefix means before?,Put it in front of heat."
-- learn 2: t "Point it out: *re*, *pre* and *dis*!" m move "Thumb back over your shoulder: re, again! Point ahead: pre, before! Shake your head: dis, not!"
-- learn 3: t "Each *prefix* changes the word its own way." act `organizer` {shape:compare, cols:[re: again, pre: before, dis: not], rows:[Camp words], cards:[rebuild, preview, disobey], extra:[uncle], tell:{uncle:Cover un in uncle. Is a real word left?}}. say "Put each camp word under the prefix it has." how "Look at the front of each word.,Cover it. Is a real word left?"
-- Try 1: `findall` q "Words from the camp list. Some only look like they have a prefix." {grid:[preview, press, dislike, dish, reheat, read, unlock, under], find:[preview, dislike, reheat, unlock], findSay:word with a real prefix}. say "Tap every word with a real prefix." how "Cover the first letters.,Is a real word left? Press: ss is not a word."
-- Try 2: `evidence` q "Tap the sentence with a word that means "before"." {p:[Nachum packed his camp bag., He had to prepay for the trip., He did not dislike the bus ride., Then he reread the camp rules.], a:1}. say "Tap the sentence with a before word." how "Which prefix means before?,Find a word that starts with it."
-- Try 3: `match` q "Words from the camp newsletter." {pairs:[[preview, see before], [review, see again], [disagree, not agree]]}. say "Match each word to its meaning." how "Cover the prefix. Read the word left.,Add the prefix meaning."
+- hook (`oddone`, pic 🏕️): t "Sign-up day! Nachum reads three words." q "Which word has no prefix?" o prepay / dislike / pretty. pay "*pretty*! Cover pre: tty is not a word. The others have a real *prefix*."
+- learn 1: t "*re* means again. *pre* means before. *dis* and *un* mean not." m scene "prewash: wash before. dislike: not like. unlock: the opposite of lock." act `organizer` {shape:compare, cols:[re: again, pre: before, dis or un: not], rows:[Words], cards:[rebuild, precook, unpack], extra:[dish], tell:{dish:Cover dis in dish. Is a real word left?}}. say "Put each word under the prefix it has." how "Look at the front of each word.,What does that front part mean?"
+- learn 2: t "Point it out: *re*, *pre*, *dis* and *un*!" m move "Thumb over your shoulder: re, again! Point ahead: pre, before! Shake your head: dis, un, not!"
+- Try 1: `edit` q "Nachum wrote the camp gate sign. Two prefixes are wrong." t "Please dislock the gate. Then prelock it at night." {fix:[{at:dislock, to:unlock, o:[relock], why:Opening a lock is the opposite: un.}, {at:prelock, to:relock, o:[unlock], why:Lock it again at night: re.}]}. say "Tap each wrong prefix word. Pick the right word." how "Read the sign. What should happen to the gate?,Which prefix means the opposite? Which means again?"
+- Try 2: `write` q "Write a sentence about your day. Use a prefix word." {start:I, bank:[reread, refill, preheat, prepay, dislike, disagree, unpack, unlock], keys:[{w:[reread, refill, redo, rebuild, preheat, prepay, preview, dislike, disagree, disobey, unpack, unlock, untie, unkind, replay, repack, retell, rewrite], tip:Use a word with re,  pre,  dis or un., neg:false}], min:3, max:14, model:I had to unpack my bag after the trip.}. say "Write about your day with one prefix word." how "Pick a word from the bank, or your own.,Make it a whole sentence."
+- Try 3: `match` q "Words on the board." {pairs:[[preview, see before], [review, see again], [disagree, not agree]]}. say "Match each word to its meaning." how "Cover the prefix. Read the word left.,Add the prefix meaning."
 - done: "*re* again, *pre* before, *dis* and *un* not."
 
 ### READ.VOC.L04.05 (`build`)
 - today: "Add ful, less or able to the end of a word"
-- hook (`riddle`, pic 🚲): t "I go on and on. I never stop." q "I am end plus an ending. What word am I?" (no buttons). pay "*endless*! *less* at the end means without: without an end."
-- learn 1: t "A *suffix* goes at the end. *ful* means full of." act `parts` q "Akiva carried every tool for Uncle Dov." {parts:[help, ful], roles:[root, suffix], extra:[less, able], mean:full of help}. say "Build the word for what Akiva was." how "Which ending means full of?,Put it after help."
-- learn 2: t "*less* means without. *able* means it can be done." act `organizer` {shape:compare, cols:[ful: full of, less: without, able: can be], rows:[Bike shop words], cards:[careful, careless, fixable], extra:[table], tell:{table:Cover able in table. Is a real word left?}}. say "Put each bike shop word under its suffix." how "Look at the end of each word.,Cover it. Is a real word left?"
-- learn 3: t "Act out each *suffix*!" m move "Hug a big pile: full! Show empty hands: less! Thumbs up, you can do it: able!"
-- Try 1: `storymap` q "Uncle Dov can wash Akiva's muddy bike seat cover." {slots:[The root, The suffix, The new word, What it means], cards:[wash, able, washable, it can be washed], extra:[washful]}. say "Build the new word for the seat cover." how "Can it be washed?,Which suffix means can be?"
-- Try 2: `tiles` q "The bell on the old bike made no sound at all." {w:[sound, less], extra:[ful, able]}. say "Build one word for that bell." how "No sound means without sound.,Which suffix means without?"
+- hook (`riddle`, pic 🚲): t "Akiva rides down the steep hill. He has no fear at all." q "Fear plus an ending. What kind of boy is he?" (no buttons). pay "*fearless*! *less* at the end means without: without fear."
+- learn 1: t "A *suffix* goes at the end. *ful* means full of. *less* means without. *able* means it can be." act `organizer` {shape:compare, cols:[ful: full of, less: without, able: can be], rows:[Shop words], cards:[thankful, careless, breakable], extra:[table], tell:{table:Cover able in table. Is a real word left?}}. say "Put each word under its suffix." how "Look at the end of each word.,What does that ending mean?"
+- learn 2: t "Act out each *suffix*!" m move "Hug a big pile: full! Show empty hands: less! Thumbs up, you can do it: able!"
+- Try 1: `parts` q "Uncle Dov can wash the muddy seat cover in the machine." {parts:[wash, able], roles:[part, suffix], extra:[ful, less], mean:it can be washed}. say "Build one word for a cover you can wash." how "Can it be washed?,Which ending means can be?"
+- Try 2: `findall` q "Words on Uncle Dov's shop wall. Some only look like they have a suffix." {grid:[careful, table, useless, bless, breakable, cable], find:[careful, useless, breakable], findSay:word with a real suffix}. say "Tap every word with a real suffix." how "Cover the ending.,Is a real word left?"
 - Try 3: `cloze` q "Uncle Dov held up a tire with a big hole. It could not hold air." t "The old tire was ___." {o:[useless, useful, usable], a:useless}. say "Pick the word for the old tire." how "Can anyone use it now?,Which ending means without?"
 - done: "*ful* full of, *less* without, *able* can be."
 
 ### READ.VOC.L04.06 (`case`)
 - today: "Find the root inside a long word, then the meaning"
-- hook (`puzzle`, pic 📜): t "The siyum card has a long word: unbelievable." q "Which part is the root, the main part?" o believe / un / able. pay "*believe*! Cover un and able. The *root* is left."
+- hook (`puzzle`, pic 📜): t "A long word on the sign: replaying." q "Which part is the root, the main part?" o play / re / ing. pay "*play*! Cover re and ing. The *root* is left."
 - learn 1: t "Cover the front and the end. The *root* is left." act `parts` q "They are rebuilding the old shul for the siyum." {parts:[re, build, ing], roles:[prefix, root, suffix], extra:[dis, ful], mean:building again}. say "Build rebuilding. Put the root in the middle." how "Which part is the main word?,The prefix goes first. The ending goes last."
 - learn 2: t "Squash off both ends. Find the *root*!" m move "Press your hands together from both sides. Squash off the front and the end!"
 - learn 3: t "One *root*, a whole family of words." act `organizer` {shape:web, center:read, hub:Root word, slots:[Family word, Family word, Family word, Family word], cards:[reader, reread, readable, reading], extra:[ready, bread]}. say "Build the read family. Leave out look-alikes." how "Cover the front and the end.,Is read left? Does it mean read?"
-- learn 4: t "Some roots hide in harder words: *company*, *companion*." m scene "company: people together with us. companion: a friend together with you. Same root, same idea: together."
-- Try 1: `findall` q "Words on the siyum program. Some have the root play." {grid:[player, plan, replay, plane, playful, please], find:[player, replay, playful], findSay:word with the root play}. say "Tap every word built on the root play." how "Cover the front and the end.,Is play left?"
-- Try 2: `match` q "The siyum helpers." {pairs:[[singer, someone who sings], [reread, read again], [thankful, full of thanks]]}. say "Match each word to its meaning, using the root." how "Find the root.,Then add what the front or end means."
-- Try 3: `write` q "Rabbi Abittan thanked Gedalya for his kindness at the siyum. What is kindness? Use the root." {keys:[{w:[kind], tip:Find the root inside kindness. Use it., neg:false}], what:meaning, sentence:false, min:2, max:12, model:being kind to other people}. say "Write what kindness means. Use its root." how "Cover ness at the end.,What word is left? Kindness is being ..."
+- learn 4: t "*er* at the end means someone who." act `tiles` q "Rabbi Peretz teaches the boys every day." {w:[teach, er], extra:[ing, ful]}. say "Build one word for someone who teaches." how "Start with the root teach.,Which ending means someone who?"
+- learn 5: t "Some words share one *meaning*: company, companion." m scene "company: people with us. companion: a friend with us." act `cloze` t "Company and companion are both about being ___." {o:[together, alone, asleep], a:together}. say "Pick the idea both words share." how "Who is there when you have company?,Is a companion with you?"
+- Try 1: `findall` q "Some words here have the root play." {grid:[player, plan, replay, plane, playful, please], find:[player, replay, playful], findSay:word with the root play}. say "Tap every word built on the root play." how "Cover the front and the end.,Is play left?"
+- Try 2: `match` q "Words from the siyum." {pairs:[[singer, someone who sings], [companion, a friend together with you], [thankful, full of thanks]]}. say "Match each word to its meaning, using the root." how "Find the root.,Then add what the front or end means."
+- Try 3: `write` q "Gedalya was a big helper at the siyum. What is a helper? Use the root." {keys:[{w:[help, helps, helped], tip:Find the root inside helper. Use it., neg:false}], what:meaning, sentence:false, min:3, max:12, model:someone who helps others}. say "Write what a helper is. Use its root." how "Cover er at the end.,What does er tell you?"
 - done: "Find the *root*, and the long word opens up."
 
 ### READ.VOC.L04.07 (`story`)
 - today: "Pick the word that shows how sure someone is"
-- hook (`compare`, pic ⚾): t "At the ball field, Rafi knew it would rain. Binyomin wondered if it would." q "Who was more sure? What word tells you?" (no buttons). pay "Rafi! *Knew* means sure, with proof. He saw the dark clouds."
-- learn 1: t "Show how *sure* you are with your hands!" m move "Hands low: wondered. A bit higher: suspected. Higher: believed. All the way up: knew!"
-- learn 2: t "Some words tell how *sure* someone is." act `organizer` {shape:chain, slots:[Not sure at all, A guess, Pretty sure, Sure,  with proof], join:surer, cards:[wondered, suspected, believed, knew], extra:[jumped], tell:{wondered:Wondered is just a question in his head., suspected:Suspected is a guess,  with no proof yet., believed:Believed is pretty sure,  like thought., knew:Knew is sure,  with proof., jumped:Jumped does not tell how sure.}}. say "Line up the sure words, from not sure to sure." how "Which is only a question?,Which one has proof?"
-- Try 1: `evidence` q "Binyomin's glove was missing after the game." {p:[Binyomin wondered where his glove was., He suspected it was in the dugout., Rafi thought it was on the bench., Then Binyomin saw it in his own bag.], a:3}. say "Tap the sentence where Binyomin could say he knew." how "Knew needs proof.,Which sentence shows he saw it?"
-- Try 2: `sort` {bins:[Not sure yet, Sure,  with proof], cards:[[Rafi suspected the game was off., 0], [Rafi read the coach's note: no game., 1], [Binyomin wondered who won., 0], [Binyomin saw the score board himself., 1]]}. say "Sort each sentence: not sure yet, or sure with proof." how "Is there proof, like seeing or reading it?,A guess or a question is not sure yet."
+- hook (`compare`, pic ⚾): t "Rafi felt raindrops. He knew it was raining. Binyomin only wondered." q "Who was more sure? Which word shows it?" (no buttons). pay "Rafi! *Knew* means sure, with proof: he felt the drops."
+- learn 1: t "*Suspected* means a guess, with no proof yet." act `cloze` q "Binyomin thinks his glove is in the dugout. He has not looked yet." t "Binyomin ___ the glove was in the dugout." {o:[suspected, knew], a:suspected}. say "Pick the word for a guess with no proof." how "Did he look yet?,Knew needs proof."
+- learn 2: t "Show how *sure* you are with your hands!" m move "Not sure? Hands low. A bit sure? Higher. Very sure, with proof? Hands up high!"
+- learn 3: t "Some words tell how *sure* someone is." act `organizer` {shape:chain, slots:[Least sure, More sure, Even more sure, Most sure], join:more, cards:[wondered, suspected, believed, knew], extra:[heard], tell:{wondered:Wondered is just a question in his head., suspected:Suspected is a guess,  with no proof yet., believed:Believed is pretty sure,  like thought., knew:Knew is sure,  with proof., heard:Heard tells what he did,  not how sure he is.}}. say "Line up the sure words, from not sure to sure." how "Which is only a question?,Which one has proof?"
+- Try 1: `evidence` q "Binyomin's glove was missing after the game." {p:[Binyomin wondered where his glove was., He suspected it was in the dugout., Rafi thought it was on the bench., Then Binyomin saw it in his own bag.], a:3}. say "Tap the sentence where Binyomin could say he knew." how "Knew needs proof.,Which sentence has proof?"
+- Try 2: `sort` {bins:[Not sure yet, Sure,  with proof], cards:[[Rafi suspected the game was canceled., 0], [Rafi read the coach's note: no game., 1], [Binyomin wondered who won., 0], [Binyomin saw the scoreboard himself., 1]]}. say "Sort each sentence: not sure yet, or sure with proof." how "Is there proof, like seeing or reading it?,A guess or a question is not sure yet."
 - Try 3: `write` q "Write about something you wondered about, or something you knew." {start:I, keys:[{w:[wondered, wonder, knew, know, suspected, believed, thought], tip:Use one of the sure words., neg:false}], min:3, max:14, model:I wondered if it would snow on Shabbos.}. say "Write about you, with one sure word." how "Pick wondered, suspected, believed or knew.,Did you have proof?"
 - done: "Wondered, suspected, believed, *knew*: from a question to proof."
-
 
 ## Variety check
 | | .04 | .05 | .06 | .07 |
 |---|---|---|---|---|
 | style | workshop | build | case | story |
 | hook / buttons | oddone / 3 | riddle / none | puzzle / 3 | compare / none |
-| first Try it | findall | storymap | findall | evidence |
-| Try it order | findall evidence match | storymap tiles cloze | findall match write | evidence sort write |
-| move card | 2 | 3 | 2 | 1 |
+| first Try it | edit | parts | findall | evidence |
+| Try it order | edit write match | parts findall cloze | findall match write | evidence sort write |
+| move card | learn 2 | learn 2 | learn 2 | learn 2 |
 
-- Styles and hook kinds all different; a button hook never two lessons in a row; first Try it never the same two in a row; no two Try it orders alike. No Who's right, no mistake activity, no hop, no order strip; tiles once. Sort/match: one per lesson at most.
-- Against the Grade 2 vocabulary unit: no setting, name or hook look repeats; organizer shapes differ by job.
+- Styles and hook kinds all different; a button hook never two lessons in a row; first Try it never the same; no two Try it orders alike. Tiles once (.06 learn). Sort or match at most one per lesson. A likely mistake is used in every lesson (.04 the wrong-prefix sign, .05 the look-alike suffix words, .06 the look-alike roots, .07 heard, which is not a sure word).
+- Against the Grade 2 vocabulary unit: no "uncle" trap, no "tap every real prefix" screen, new settings and names.
 
 ## Which check question each part teaches
-- **.04** reheat (heat again), reread (one more time), dislike (does not like): learn 1 (pre, dis), learn 3 (re, pre, dis chart), Try 1 (real prefixes), Try 3 (meanings).
-- **.05** fixable (can be fixed), endless (no end), helpful (carried the bags): the hook (endless), learn 1 (helpful), learn 2 (fixable), Try 1-3.
-- **.06** reader (someone who reads), company / companion (together), the root of helpless: learn 1-3 (cover the ends; the read family), learn 4 (company, companion), Try 2 (meanings from roots).
-- **.07** knew (saw it), wondered (no idea), suspected (not sure yet): learn 1-2 (the ladder), Try 1 (proof), Try 2 (not sure yet or sure with proof).
+- **.04** reheat (heat again), reread (one more time), dislike (does not like): learn 1 (the re / pre / dis-un chart, with its scene), Try 1 (fix the wrong prefixes on the sign: un, re), Try 3 (meanings).
+- **.05** fixable (can be fixed), endless (no end), helpful (carried the bags): learn 1 (the ful / less / able chart), Try 1 (build washable), Try 2 (real suffixes), Try 3 (useless: less means without).
+- **.06** reader (someone who reads), company / companion (together), the root of helpless: learn 1 and 3 (cover the ends; the read family), learn 4 (teacher: er means someone who), learn 5 (company and companion), Try 1 and 3 (find the root).
+- **.07** knew (saw it), wondered (no idea), suspected (not sure yet): learn 1 (suspected), learn 3 (the how-sure chain), Try 1 (proof), Try 2 (not sure yet or sure with proof).
 
 ## Visual support
 `docs/visual-plans/READ.VOC.L04.md`: the "how sure" ladder (HIGH: two check questions turn on its order) is a chain he builds; word parts are the picture everywhere else (LOW).
 
 ## Reviews
+Fresh reviewers only (none wrote the lessons). Lesson review: 3 rounds (the cap). Bored-boy test: 1 fresh agent (these four lessons plus Grade 2 vocabulary and Grade 3 measurement).
+
+| Round | .04 | .05 | .06 | .07 | What was fixed |
+|---|---|---|---|---|---|
+| 1 | lowest 2 | lowest 3 | lowest 2 | lowest 2 | HOW boxes for all 12 check questions; un taught; read trap replaced; grey answers off; fewer "camp" and "siyum" |
+| 2 | lowest 3 | lowest 3 | lowest 3 | lowest 2 | no printed answer (prewash scene); help lines that solved a cell; preview used less; com no longer called a root; suspected taught before asked; an edit screen for un and re |
+| 3 | lowest 3 | lowest 2 | lowest 3 | lowest 2 | .05 Try it rebuilt (build washable, find real suffixes, useless tire), help lines softened; .07 hook says knew, neutral chain slots, move card no longer recites the order; .06 er card is a build, company card hands-on, helper write; fewer "camp", "bike", "program" |
+
+Round 3 scores, before its fixes (points 1-11, then Fun):
+
+| Lesson | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | Fun |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| .04 | 4 | 4 | 4 | 3 | 4 | 3 | 4 | 4 | 4 | 4 | 3 | 3 |
+| .05 | 4 | 3 | 3 | 2 → fixed | 2 → fixed | 4 | 4 | 4 | 4 | 2 → fixed | 3 | 3 |
+| .06 | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 3 | 4 | 3 | 3 | 3 |
+| .07 | 4 | 4 | 4 | 3 | 3 | 4 | 4 | 2 → fixed | 4 | 3 | 3 | 3 |
+
+No wrong answer key in any round (every Try it key and all 12 check questions solved by each reviewer).
+
+Bored-boy test: fixed in the lessons: .04 no longer repeats Grade 2 L03.01 (no uncle trap, no tap-every-prefix screen; an edit screen instead); tiles build on learn 1 dropped from .04 and .05; help boxes no longer all start "Cover"; fake-word wrong answers removed. Player-wide repeats (not lesson data): the same hook card, A/B/C check cards with emoji "story" and chair pictures, streak and "+$" banners, and a $0.00 counter for the test boy.
