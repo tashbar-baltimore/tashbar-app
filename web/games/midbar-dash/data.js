@@ -139,6 +139,21 @@
         clip: 'md-word-' + id.slice(2), say: pr[0], checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', match)' }).id); });
     W4[key] = ids; });
 
+  /* ---- WORLD 5, Siddur Springs (part 2): the app's live tefillah-reading lessons (src/OneBiteDataKodesh.html, LK.KRI.L03.07.a-L03.10.a: Birchos
+     Hashachar, Shema, Shemoneh Esrei, word trains), in the app's own safe forms (ה׳, אֱלֹקֵֽינוּ). Generated from the lessons' own activities:
+     SORT cards (rule gates), MATCH pairs (read the phrase, run to its meaning: kind "phrase") and TILES in siddur order (build the order: kind
+     "order"). Only pieces short enough to read on a plaque are used (16 letters or fewer); nothing is changed. */
+  var W5SRC = [{"step": "LK.KRI.L03.07.a", "line": 680, "a": "The new end, right after Melech ha-olam.", "sorts": [{"bins": ["Same start: in every bracha", "New end: only in its bracha"], "cards": [["בָּרוּךְ אַתָּה", 0], ["מַלְבִּישׁ עֲרֻמִּים", 1], ["מֶֽלֶךְ הָעוֹלָם", 0], ["מַתִּיר אֲסוּרִים", 1], ["זוֹקֵף כְּפוּפִים", 1]]}, {"bins": ["Has a sneaky ah", "No sneaky ah"], "cards": [["פּוֹקֵֽחַ עִוְרִים", 0], ["מַתִּיר אֲסוּרִים", 1], ["הַנּוֹתֵן לַיָּעֵף כֹּֽחַ", 0], ["מַלְבִּישׁ עֲרֻמִּים", 1], ["זוֹקֵף כְּפוּפִים", 1], ["רוֹקַע הָאָֽרֶץ עַל הַמָּֽיִם", 1]]}], "pairs": [["Who gives", "הַנּוֹתֵן"], ["to the weary", "לַיָּעֵף"], ["strength", "כֹּֽחַ"], ["Who straightens the bent", "זוֹקֵף כְּפוּפִים"], ["Who gives strength to the weary", "הַנּוֹתֵן לַיָּעֵף כֹּֽחַ"], ["Who removes sleep from my eyes", "הַמַּעֲבִיר שֵׁנָה מֵעֵינָי"]], "orders": [{"w": ["פּוֹקֵֽחַ עִוְרִים", "מַלְבִּישׁ עֲרֻמִּים", "מַתִּיר אֲסוּרִים", "זוֹקֵף כְּפוּפִים"], "say": "Challenge: put the first four new ends in siddur order."}]}, {"step": "LK.KRI.L03.08.a", "line": 734, "a": "Read the key word: it tells the meaning.", "sorts": [{"bins": ["On the hand", "Between the eyes", "On the door"], "cards": [["לְאוֹת עַל־יָדֶֽךָ", 0], ["בֵּין עֵינֶֽיךָ", 1], ["עַל־מְזֻזוֹת בֵּיתֶֽךָ", 2], ["וּקְשַׁרְתָּם לְאוֹת עַל־יָדֶֽךָ", 0]]}], "pairs": [["song", "שִׁירָה"], ["new", "חֲדָשָׁה"], ["the sea", "הַיָּם"], ["teach your children", "וְשִׁנַּנְתָּם לְבָנֶֽיךָ"], ["doorposts of your house", "עַל־מְזֻזוֹת בֵּיתֶֽךָ"], ["a sign on your hand", "לְאוֹת עַל־יָדֶֽךָ"]], "orders": [{"w": ["בְּכָל־לְבָבְךָ", "וּבְכָל־נַפְשְׁךָ", "וּבְכָל־מְאֹדֶֽךָ"], "say": "Put the three pieces with all in order. Start on the right."}]}, {"step": "LK.KRI.L03.09.a", "line": 761, "a": "Praise first, asks in the middle, thanks at the end.", "sorts": [{"bins": ["Praise", "Ask", "Thank"], "cards": [["מָגֵן אַבְרָהָם", 0], ["מְחַיֵּה הַמֵּתִים", 0], ["חוֹנֵן הַדָּֽעַת", 1], ["הָרוֹצֶה בִּתְשׁוּבָה", 1], ["מוֹדִים אֲנַחְנוּ לָךְ", 2]]}, {"bins": ["First bracha: our Avos", "Last bracha: peace"], "cards": [["מָגֵן אַבְרָהָם", 0], ["שִׂים שָׁלוֹם טוֹבָה וּבְרָכָה", 1], ["וְזוֹכֵר חַסְדֵי אָבוֹת", 0]]}], "pairs": [["shield", "מָגֵן"], ["peace", "שָׁלוֹם"], ["we thank", "מוֹדִים"], ["bring us back", "הֲשִׁיבֵֽנוּ"], ["our Father", "אָבִֽינוּ"], ["to Your Torah", "לְתוֹרָתֶֽךָ"], ["blow", "תְּקַע"], ["with a shofar", "בְּשׁוֹפָר"], ["great", "גָּדוֹל"]], "orders": [{"w": ["מָגֵן אַבְרָהָם", "מְחַיֵּה הַמֵּתִים", "הָרוֹצֶה בִּתְשׁוּבָה", "גּוֹאֵל יִשְׂרָאֵל", "מוֹדִים אֲנַחְנוּ לָךְ"], "say": "Challenge: put these in Shemoneh Esrei order."}]}, {"step": "LK.KRI.L03.10.a", "line": 707, "a": "A train ends where its idea ends.", "sorts": [{"bins": ["Real train: one idea", "Broken train: cut apart"], "cards": [["סוֹמֵךְ נוֹפְלִים", 0], ["נוֹפְלִים וְרוֹפֵא", 1], ["וְרוֹפֵא חוֹלִים", 0], ["חוֹלִים וּמַתִּיר", 1], ["מְכַלְכֵּל חַיִּים בְּחֶֽסֶד", 0]]}, {"bins": ["Real train: one idea", "Broken train: cut apart"], "cards": [["וְהָאֵר עֵינֵֽינוּ בְּתוֹרָתֶֽךָ", 0], ["בְּתוֹרָתֶֽךָ וְדַבֵּק", 1], ["וְדַבֵּק לִבֵּֽנוּ בְּמִצְוֹתֶֽיךָ", 0], ["לִבֵּֽנוּ בְּמִצְוֹתֶֽיךָ וְיַחֵד", 1]]}], "pairs": [["feeds the living", "מְכַלְכֵּל חַיִּים בְּחֶֽסֶד"], ["holds up the falling", "סוֹמֵךְ נוֹפְלִים"], ["heals the sick", "וְרוֹפֵא חוֹלִים"], ["keep going, no stop", "כׇּל־יְמֵי־שֵׁת"], ["light up our eyes", "וְהָאֵר עֵינֵֽינוּ בְּתוֹרָתֶֽךָ"], ["attach our hearts", "וְדַבֵּק לִבֵּֽנוּ בְּמִצְוֹתֶֽיךָ"]], "orders": [{"w": ["שִׂים שָׁלוֹם", "טוֹבָה וּבְרָכָה", "חֵן וָחֶֽסֶד וְרַחֲמִים"], "say": "Build the start of the Sim Shalom line from its trains."}]}];
+  var W5 = {};
+  W5SRC.forEach(function (L) { var key = L.step.slice(8, 13).replace('.', ''), ids = [];
+    L.sorts.forEach(function (so, k) { so.cards.forEach(function (c, n) { ids.push(add({ id: 'r.' + key + '.' + k + n, kind: 'rule', he: c[0], name: so.bins[c[1]], bins: so.bins, bin: c[1], snd: 'R:' + key + k + n,
+      step: L.step, hook: L.a, say: so.bins[c[1]], clip: '', checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', sort ' + (k + 1) + ')' }).id); }); });
+    L.pairs.forEach(function (pr, n) { ids.push(add({ id: 'p.' + key + '.' + n, kind: 'phrase', he: pr[1], name: pr[0], mean: pr[0], snd: 'P:' + key + n, step: L.step,
+      hook: 'It means: ' + pr[0] + '.', clip: '', say: pr[0], checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', match)' }).id); });
+    L.orders.forEach(function (o, n) { ids.push(add({ id: 'o.' + key + '.' + n, kind: 'order', he: o.w.join(' · '), name: o.say, tiles: o.w, snd: 'O:' + key + n, step: L.step,
+      hook: L.a, clip: '', say: o.say, checked: 'src/OneBiteDataKodesh.html line ' + L.line + ' (' + L.step + ', tiles in order)' }).id); });
+    W5[key] = ids; });
+
   /* ---- SOUND-TWINS (critical, PART 1.4 A): pairs that sound the same in Litvish havara. Two items with the same sound key are
      twins automatically; these lists are the HoS's named pairs (checked by the test to really be twins) plus pairs the rebbe marks. */
   var TWINS_NAMED = [['veis', 'vav'], ['ches', 'chaf'], ['tes', 'tav'], ['kaf', 'kuf'], ['samech', 'sin'], ['samech', 'sav'], ['sin', 'sav'], ['alef', 'ayin'],
@@ -235,6 +250,16 @@
         { id: 'W4.5', step: 'LK.KRI.L03.06.a', title: 'Check the end', items: W4['0306'] },
         { id: 'W4.R2', review: true, boss: true, title: 'Review: Tricky Dunes', from: ['W4.3', 'W4.4', 'W4.5'] }
       ] }
+    ,
+    { id: 'W5', name: 'Siddur Springs', look: 'oasis', art: 'springs', story: ['The springs flow with the words of davening.', 'Read each phrase smoothly, and know what it means!'], goal: 'Read tefillah phrases smoothly and know what they mean.', kinds: ['rule', 'mean', 'build'],
+      levels: [
+        { id: 'W5.1', step: 'LK.KRI.L03.07.a', title: 'Birchos Hashachar', items: W5['0307'] },
+        { id: 'W5.2', step: 'LK.KRI.L03.08.a', title: 'Shema', items: W5['0308'] },
+        { id: 'W5.R1', review: true, title: 'Review: brachos and Shema', from: ['W5.1', 'W5.2'] },
+        { id: 'W5.3', step: 'LK.KRI.L03.09.a', title: 'Shemoneh Esrei', items: W5['0309'] },
+        { id: 'W5.4', step: 'LK.KRI.L03.10.a', title: 'Word trains', items: W5['0310'] },
+        { id: 'W5.R2', review: true, boss: true, title: 'Review: Siddur Springs', from: ['W5.3', 'W5.4'] }
+      ] }
   ];
   /* a review level has the items of the levels it reviews */
   W.forEach(function (w) { w.levels.forEach(function (lv) { lv.world = w.id; if (lv.review) { lv.items = []; lv.from.forEach(function (f) { w.levels.filter(function (x) { return x.id === f; })[0].items.forEach(function (i) { if (lv.items.indexOf(i) < 0) lv.items.push(i); }); }); lv.step = 'review'; } }); });
@@ -243,11 +268,12 @@
     'LK.KRI.L01.05.a', 'LK.KRI.L01.05.b', 'LK.KRI.L01.05.c', 'LK.KRI.L01.06.a', 'LK.KRI.L01.06.b', 'LK.KRI.L01.07.a', 'LK.KRI.L01.07.b', 'LK.KRI.L02.01.a',
     'LK.KRI.L01.08.a', 'LK.KRI.L01.07.c', 'LK.KRI.L01.08.b', 'LK.KRI.L02.04.a',
     'LK.KRI.L02.02.a', 'LK.KRI.L02.02.b', 'LK.KRI.L02.03.a', 'LK.KRI.L02.03.b', 'LK.KRI.L02.05.a', 'LK.KRI.L02.06.a',
-    'LK.KRI.L03.02.a', 'LK.KRI.L03.03.a', 'LK.KRI.L03.04.a', 'LK.KRI.L03.05.a', 'LK.KRI.L03.06.a'];
+    'LK.KRI.L03.02.a', 'LK.KRI.L03.03.a', 'LK.KRI.L03.04.a', 'LK.KRI.L03.05.a', 'LK.KRI.L03.06.a',
+    'LK.KRI.L03.07.a', 'LK.KRI.L03.08.a', 'LK.KRI.L03.09.a', 'LK.KRI.L03.10.a'];
 
   /* ---- the rebbe's recordings: which worlds have every clip they need. Until a world is true, real boys see "Coming soon"
      there and TEST- boys play it silent (PART 5). Set a world to true only in the pull request that adds all its clips to art/sounds. */
-  var CLIPS_READY = { W1: false, W2: false, W3: false, W4: false };
+  var CLIPS_READY = { W1: false, W2: false, W3: false, W4: false, W5: false };
   /* the game's pictures in art/pics (order 1, 2026-11-30). Anything not listed, or not loaded yet, is drawn in code (PART 3.6). */
   var ART = { 'dash-title': 2, 'dash-end': 2, 'dash-map': 2, 'dash-card': 1, 'dash-gate': 1, 'dash-gate-gold': 1,
     'dash-w1-sky': 2, 'dash-w1-far': 2, 'dash-w1-mid': 2, 'dash-w1-near': 2, 'dash-w2-sky': 2, 'dash-w2-far': 2, 'dash-w2-mid': 2, 'dash-w2-near': 2,

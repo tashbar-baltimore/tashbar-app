@@ -464,6 +464,92 @@ Also: every pair of items in the tables below with the same sound. Marked by the
 | ⁨מִכַּדֵּֽךְ⁩ | mi-kad-daych | mi-kad-daych | mi-kad-daych: Pieces first, check the end, then fast. |  | ⁨יָד⁩ ⁨מִטָּה⁩ ⁨זָהָב⁩ ⁨אוֹר⁩ ⁨לִגְמַלֶּיךָ⁩ ⁨דָּבָר⁩ ⁨חֲנֻכָּה⁩ ⁨אִשָּׁה⁩ ⁨כַּדָּהּ⁩ ⁨תּוֹרָה⁩ ⁨אַבְרָהָם⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨סֻכָּה⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨שׁוּק⁩ ⁨נֹחַ⁩ ⁨לֹא⁩ ⁨מָה⁩ ⁨עֲוֺן⁩ ⁨בָּא⁩ ⁨מִצְוֺתַי⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨רוּחַ⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨בָרַח⁩ ⁨לֶחֶם⁩ ⁨חָלָה⁩ ⁨אִמָּהּ⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨יוֹם⁩ ⁨שַׁבָּת⁩ ⁨אֱמֶת⁩ ⁨חֶסֶד⁩ ⁨אִמָּא⁩ ⁨הוּא⁩ ⁨חָלָב⁩ ⁨לֵב⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
 | ⁨וַיַּבְרֵךְ⁩ | va-yav-raych | va-yav-raych | va-yav-raych: Pieces first, check the end, then fast. |  | ⁨יָד⁩ ⁨מִטָּה⁩ ⁨זָהָב⁩ ⁨אוֹר⁩ ⁨לִגְמַלֶּיךָ⁩ ⁨דָּבָר⁩ ⁨חֲנֻכָּה⁩ ⁨אִשָּׁה⁩ ⁨כַּדָּהּ⁩ ⁨תּוֹרָה⁩ ⁨אַבְרָהָם⁩ ⁨קָרָא⁩ ⁨גַּם⁩ ⁨סֻכָּה⁩ ⁨סַל⁩ ⁨שֶׁמֶשׁ⁩ ⁨שׁוּק⁩ ⁨נֹחַ⁩ ⁨לֹא⁩ ⁨מָה⁩ ⁨עֲוֺן⁩ ⁨בָּא⁩ ⁨מִצְוֺתַי⁩ ⁨שֵׁם⁩ ⁨סֵפֶר⁩ ⁨קוֹל⁩ ⁨רוּחַ⁩ ⁨כֶּלֶב⁩ ⁨יֶלֶד⁩ ⁨בָרַח⁩ ⁨לֶחֶם⁩ ⁨חָלָה⁩ ⁨אִמָּהּ⁩ ⁨אַבָּא⁩ ⁨חַלָּה⁩ ⁨יוֹם⁩ ⁨שַׁבָּת⁩ ⁨אֱמֶת⁩ ⁨חֶסֶד⁩ ⁨אִמָּא⁩ ⁨הוּא⁩ ⁨חָלָב⁩ ⁨לֵב⁩ | src/OneBiteDataKodesh.html line 653 (LK.KRI.L03.06.a, match) |
 
+
+## Siddur Springs (W5)
+
+### W5.1 · Birchos Hashachar (`LK.KRI.L03.07.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨בָּרוּךְ אַתָּה⁩ | (rule) | lesson's answer: **Same start: in every bracha** | The new end, right after Melech ha-olam. |  | New end: only in its bracha | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 1) |
+| ⁨מַלְבִּישׁ עֲרֻמִּים⁩ | (rule) | lesson's answer: **New end: only in its bracha** | The new end, right after Melech ha-olam. |  | Same start: in every bracha | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 1) |
+| ⁨מֶֽלֶךְ הָעוֹלָם⁩ | (rule) | lesson's answer: **Same start: in every bracha** | The new end, right after Melech ha-olam. |  | New end: only in its bracha | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 1) |
+| ⁨מַתִּיר אֲסוּרִים⁩ | (rule) | lesson's answer: **New end: only in its bracha** | The new end, right after Melech ha-olam. |  | Same start: in every bracha | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 1) |
+| ⁨זוֹקֵף כְּפוּפִים⁩ | (rule) | lesson's answer: **New end: only in its bracha** | The new end, right after Melech ha-olam. |  | Same start: in every bracha | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 1) |
+| ⁨פּוֹקֵֽחַ עִוְרִים⁩ | (rule) | lesson's answer: **Has a sneaky ah** | The new end, right after Melech ha-olam. |  | No sneaky ah | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 2) |
+| ⁨מַתִּיר אֲסוּרִים⁩ | (rule) | lesson's answer: **No sneaky ah** | The new end, right after Melech ha-olam. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 2) |
+| ⁨הַנּוֹתֵן לַיָּעֵף כֹּֽחַ⁩ | (rule) | lesson's answer: **Has a sneaky ah** | The new end, right after Melech ha-olam. |  | No sneaky ah | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 2) |
+| ⁨מַלְבִּישׁ עֲרֻמִּים⁩ | (rule) | lesson's answer: **No sneaky ah** | The new end, right after Melech ha-olam. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 2) |
+| ⁨זוֹקֵף כְּפוּפִים⁩ | (rule) | lesson's answer: **No sneaky ah** | The new end, right after Melech ha-olam. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 2) |
+| ⁨רוֹקַע הָאָֽרֶץ עַל הַמָּֽיִם⁩ | (rule) | lesson's answer: **No sneaky ah** | The new end, right after Melech ha-olam. |  | Has a sneaky ah | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, sort 2) |
+| ⁨הַנּוֹתֵן⁩ | (phrase) | means: **Who gives** | It means: Who gives. |  |  | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, match) |
+| ⁨לַיָּעֵף⁩ | (phrase) | means: **to the weary** | It means: to the weary. |  |  | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, match) |
+| ⁨כֹּֽחַ⁩ | (phrase) | means: **strength** | It means: strength. |  |  | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, match) |
+| ⁨זוֹקֵף כְּפוּפִים⁩ | (phrase) | means: **Who straightens the bent** | It means: Who straightens the bent. |  |  | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, match) |
+| ⁨הַנּוֹתֵן לַיָּעֵף כֹּֽחַ⁩ | (phrase) | means: **Who gives strength to the weary** | It means: Who gives strength to the weary. |  |  | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, match) |
+| ⁨הַמַּעֲבִיר שֵׁנָה מֵעֵינָי⁩ | (phrase) | means: **Who removes sleep from my eyes** | It means: Who removes sleep from my eyes. |  |  | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, match) |
+| ⁨פּוֹקֵֽחַ עִוְרִים⁩ → ⁨מַלְבִּישׁ עֲרֻמִּים⁩ → ⁨מַתִּיר אֲסוּרִים⁩ → ⁨זוֹקֵף כְּפוּפִים⁩ | (in order) | Challenge: put the first four new ends in siddur order. | The new end, right after Melech ha-olam. |  |  | src/OneBiteDataKodesh.html line 680 (LK.KRI.L03.07.a, tiles in order) |
+
+### W5.2 · Shema (`LK.KRI.L03.08.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨לְאוֹת עַל־יָדֶֽךָ⁩ | (rule) | lesson's answer: **On the hand** | Read the key word: it tells the meaning. |  | Between the eyes · On the door | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, sort 1) |
+| ⁨בֵּין עֵינֶֽיךָ⁩ | (rule) | lesson's answer: **Between the eyes** | Read the key word: it tells the meaning. |  | On the hand · On the door | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, sort 1) |
+| ⁨עַל־מְזֻזוֹת בֵּיתֶֽךָ⁩ | (rule) | lesson's answer: **On the door** | Read the key word: it tells the meaning. |  | On the hand · Between the eyes | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, sort 1) |
+| ⁨וּקְשַׁרְתָּם לְאוֹת עַל־יָדֶֽךָ⁩ | (rule) | lesson's answer: **On the hand** | Read the key word: it tells the meaning. |  | Between the eyes · On the door | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, sort 1) |
+| ⁨שִׁירָה⁩ | (phrase) | means: **song** | It means: song. |  |  | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, match) |
+| ⁨חֲדָשָׁה⁩ | (phrase) | means: **new** | It means: new. |  |  | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, match) |
+| ⁨הַיָּם⁩ | (phrase) | means: **the sea** | It means: the sea. |  |  | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, match) |
+| ⁨וְשִׁנַּנְתָּם לְבָנֶֽיךָ⁩ | (phrase) | means: **teach your children** | It means: teach your children. |  |  | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, match) |
+| ⁨עַל־מְזֻזוֹת בֵּיתֶֽךָ⁩ | (phrase) | means: **doorposts of your house** | It means: doorposts of your house. |  |  | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, match) |
+| ⁨לְאוֹת עַל־יָדֶֽךָ⁩ | (phrase) | means: **a sign on your hand** | It means: a sign on your hand. |  |  | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, match) |
+| ⁨בְּכָל־לְבָבְךָ⁩ → ⁨וּבְכָל־נַפְשְׁךָ⁩ → ⁨וּבְכָל־מְאֹדֶֽךָ⁩ | (in order) | Put the three pieces with all in order. Start on the right. | Read the key word: it tells the meaning. |  |  | src/OneBiteDataKodesh.html line 734 (LK.KRI.L03.08.a, tiles in order) |
+
+### W5.3 · Shemoneh Esrei (`LK.KRI.L03.09.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨מָגֵן אַבְרָהָם⁩ | (rule) | lesson's answer: **Praise** | Praise first, asks in the middle, thanks at the end. |  | Ask · Thank | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, sort 1) |
+| ⁨מְחַיֵּה הַמֵּתִים⁩ | (rule) | lesson's answer: **Praise** | Praise first, asks in the middle, thanks at the end. |  | Ask · Thank | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, sort 1) |
+| ⁨חוֹנֵן הַדָּֽעַת⁩ | (rule) | lesson's answer: **Ask** | Praise first, asks in the middle, thanks at the end. |  | Praise · Thank | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, sort 1) |
+| ⁨הָרוֹצֶה בִּתְשׁוּבָה⁩ | (rule) | lesson's answer: **Ask** | Praise first, asks in the middle, thanks at the end. |  | Praise · Thank | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, sort 1) |
+| ⁨מוֹדִים אֲנַחְנוּ לָךְ⁩ | (rule) | lesson's answer: **Thank** | Praise first, asks in the middle, thanks at the end. |  | Praise · Ask | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, sort 1) |
+| ⁨מָגֵן אַבְרָהָם⁩ | (rule) | lesson's answer: **First bracha: our Avos** | Praise first, asks in the middle, thanks at the end. |  | Last bracha: peace | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, sort 2) |
+| ⁨שִׂים שָׁלוֹם טוֹבָה וּבְרָכָה⁩ | (rule) | lesson's answer: **Last bracha: peace** | Praise first, asks in the middle, thanks at the end. |  | First bracha: our Avos | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, sort 2) |
+| ⁨וְזוֹכֵר חַסְדֵי אָבוֹת⁩ | (rule) | lesson's answer: **First bracha: our Avos** | Praise first, asks in the middle, thanks at the end. |  | Last bracha: peace | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, sort 2) |
+| ⁨מָגֵן⁩ | (phrase) | means: **shield** | It means: shield. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨שָׁלוֹם⁩ | (phrase) | means: **peace** | It means: peace. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨מוֹדִים⁩ | (phrase) | means: **we thank** | It means: we thank. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨הֲשִׁיבֵֽנוּ⁩ | (phrase) | means: **bring us back** | It means: bring us back. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨אָבִֽינוּ⁩ | (phrase) | means: **our Father** | It means: our Father. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨לְתוֹרָתֶֽךָ⁩ | (phrase) | means: **to Your Torah** | It means: to Your Torah. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨תְּקַע⁩ | (phrase) | means: **blow** | It means: blow. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨בְּשׁוֹפָר⁩ | (phrase) | means: **with a shofar** | It means: with a shofar. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨גָּדוֹל⁩ | (phrase) | means: **great** | It means: great. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, match) |
+| ⁨מָגֵן אַבְרָהָם⁩ → ⁨מְחַיֵּה הַמֵּתִים⁩ → ⁨הָרוֹצֶה בִּתְשׁוּבָה⁩ → ⁨גּוֹאֵל יִשְׂרָאֵל⁩ → ⁨מוֹדִים אֲנַחְנוּ לָךְ⁩ | (in order) | Challenge: put these in Shemoneh Esrei order. | Praise first, asks in the middle, thanks at the end. |  |  | src/OneBiteDataKodesh.html line 761 (LK.KRI.L03.09.a, tiles in order) |
+
+### W5.4 · Word trains (`LK.KRI.L03.10.a`)
+
+| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |
+|---|---|---|---|---|---|---|
+| ⁨סוֹמֵךְ נוֹפְלִים⁩ | (rule) | lesson's answer: **Real train: one idea** | A train ends where its idea ends. |  | Broken train: cut apart | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 1) |
+| ⁨נוֹפְלִים וְרוֹפֵא⁩ | (rule) | lesson's answer: **Broken train: cut apart** | A train ends where its idea ends. |  | Real train: one idea | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 1) |
+| ⁨וְרוֹפֵא חוֹלִים⁩ | (rule) | lesson's answer: **Real train: one idea** | A train ends where its idea ends. |  | Broken train: cut apart | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 1) |
+| ⁨חוֹלִים וּמַתִּיר⁩ | (rule) | lesson's answer: **Broken train: cut apart** | A train ends where its idea ends. |  | Real train: one idea | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 1) |
+| ⁨מְכַלְכֵּל חַיִּים בְּחֶֽסֶד⁩ | (rule) | lesson's answer: **Real train: one idea** | A train ends where its idea ends. |  | Broken train: cut apart | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 1) |
+| ⁨וְהָאֵר עֵינֵֽינוּ בְּתוֹרָתֶֽךָ⁩ | (rule) | lesson's answer: **Real train: one idea** | A train ends where its idea ends. |  | Broken train: cut apart | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 2) |
+| ⁨בְּתוֹרָתֶֽךָ וְדַבֵּק⁩ | (rule) | lesson's answer: **Broken train: cut apart** | A train ends where its idea ends. |  | Real train: one idea | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 2) |
+| ⁨וְדַבֵּק לִבֵּֽנוּ בְּמִצְוֹתֶֽיךָ⁩ | (rule) | lesson's answer: **Real train: one idea** | A train ends where its idea ends. |  | Broken train: cut apart | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 2) |
+| ⁨לִבֵּֽנוּ בְּמִצְוֹתֶֽיךָ וְיַחֵד⁩ | (rule) | lesson's answer: **Broken train: cut apart** | A train ends where its idea ends. |  | Real train: one idea | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, sort 2) |
+| ⁨מְכַלְכֵּל חַיִּים בְּחֶֽסֶד⁩ | (phrase) | means: **feeds the living** | It means: feeds the living. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
+| ⁨סוֹמֵךְ נוֹפְלִים⁩ | (phrase) | means: **holds up the falling** | It means: holds up the falling. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
+| ⁨וְרוֹפֵא חוֹלִים⁩ | (phrase) | means: **heals the sick** | It means: heals the sick. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
+| ⁨כׇּל־יְמֵי־שֵׁת⁩ | (phrase) | means: **keep going, no stop** | It means: keep going, no stop. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
+| ⁨וְהָאֵר עֵינֵֽינוּ בְּתוֹרָתֶֽךָ⁩ | (phrase) | means: **light up our eyes** | It means: light up our eyes. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
+| ⁨וְדַבֵּק לִבֵּֽנוּ בְּמִצְוֹתֶֽיךָ⁩ | (phrase) | means: **attach our hearts** | It means: attach our hearts. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, match) |
+| ⁨שִׂים שָׁלוֹם⁩ → ⁨טוֹבָה וּבְרָכָה⁩ → ⁨חֵן וָחֶֽסֶד וְרַחֲמִים⁩ | (in order) | Build the start of the Sim Shalom line from its trains. | A train ends where its idea ends. |  |  | src/OneBiteDataKodesh.html line 707 (LK.KRI.L03.10.a, tiles in order) |
+
 ## Not in Worlds 1 and 2
 
 No beat splits and no word meanings yet: those come with World 3 (Blending Bridge) and later, only from the rebbe-checked data in `src/K1LettersUI.html` and `src/Chumash.js`.

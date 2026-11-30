@@ -18,6 +18,8 @@ function proof() { const { D, LE } = load(), out = [];
   D.worlds.forEach(w => { out.push('', '## ' + w.name + ' (' + w.id + ')', '');
     w.levels.filter(l => !l.review).forEach(lv => { out.push('### ' + lv.id + ' · ' + lv.title + ' (`' + lv.step + '`)', '', '| Item | Name | Sound (Litvish) | Hook (12 words or fewer) | Look-alikes | Close choices it may sit beside | Checked against |', '|---|---|---|---|---|---|---|');
       lv.items.forEach(id => { const it = D.items[id], P = LE.fresh(), close = new Set();
+        if (it.kind === 'phrase') { out.push('| ' + he(it.he) + ' | (phrase) | means: **' + it.mean + '** | ' + it.hook + ' |  |  | ' + it.checked + ' |'); return; }
+        if (it.kind === 'order') { out.push('| ' + it.tiles.map(he).join(' → ') + ' | (in order) | ' + it.say + ' | ' + it.hook + ' |  |  | ' + it.checked + ' |'); return; }
         if (it.kind === 'rule') { out.push('| ' + he(it.he) + ' | (rule) | lesson\'s answer: **' + it.bins[it.bin] + '** | ' + it.hook + ' |  | ' + it.bins.filter((b, i) => i !== it.bin).join(' · ') + ' | ' + it.checked + ' |'); return; }
         for (let s = 0; s < 40; s++) { const g = LE.gate(P, lv.id, id, 3, { R: LE.rng(s + 1), kind: 'hear' }); g.choices.forEach(c => { if (!c.right) close.add(c.id); }); }
         const snd = it.kind === 'letter' ? (it.cs || 'quiet') : it.kind === 'nek' ? (it.vow === '’' ? 'quick sound' : it.vow) : it.sound;

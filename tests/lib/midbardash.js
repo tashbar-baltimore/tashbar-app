@@ -50,7 +50,7 @@ module.exports = function () {
         const G = x.gate; gates++; if (!LE.fair(G)) unfair++; if (!LE.met(P, G.item)) notMet++;
         if (focus && !G.parts && G.choices.length !== 2) focusBad++;
         if (metNow[G.item] && !firstGate[G.item]) { firstGate[G.item] = 1; if (!G.glow) notErrorless++; }
-        kinds.push(G.kind); if (G.kind !== 'rule' && kinds.length >= 3 && kinds.slice(-3).every(k => k === G.kind)) triple++;   /* World 4's rule gates may come in a row (a level of rules has nothing else); each asks a different lesson question */
+        kinds.push(G.kind); if (G.kind !== 'rule' && G.kind !== 'mean' && kinds.length >= 3 && kinds.slice(-3).every(k => k === G.kind)) { triple++; if (process.env.MDDBG) console.log('TRIPLE', G.kind, run.lid, G.item); }   /* Worlds 4-5: rule and meaning gates may come in a row when nothing else is waiting (they swap with another kind when one is); each asks a different lesson question */
         let ok = R() > missRate, helped = false; if (G.magnet && !ok) { helped = true; ok = true; }
         if (after2[G.item] === 2) { if (!G.glow) hintMiss++; after2[G.item] = 'hinted'; }
         run.answer(G, ok, now, helped && !ok ? false : helped);
@@ -60,7 +60,8 @@ module.exports = function () {
   for (let s = 1; s <= 24; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, s % 5 === 0 ? ['LK.KRI.L01.05.c'] : s % 7 === 0 ? ['LK.KRI.L01.08.a'] : null);
   for (let s = 25; s <= 32; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L02.04.a']);   /* World 3: boys who know all the nekudos, placed at Blending Bridge */
   for (let s = 33; s <= 40; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L02.06.a']);   /* World 4: boys who can blend words, placed at Tricky Dunes */
-  if (unfair) bad(unfair + ' of ' + gates + ' gates were unfair (sound-twins together, a repeat, or not exactly one right answer)'); else oks.push('Midbar Dash: ' + gates + ' gates by 40 made-up boys (strong, struggling, Focus Mode, placed in Worlds 2, 3 and 4): no two sound-twins ever share a gate, one right answer each');
+  for (let s = 41; s <= 48; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L03.06.a']);   /* World 5: boys who read tricky spots, placed at Siddur Springs */
+  if (unfair) bad(unfair + ' of ' + gates + ' gates were unfair (sound-twins together, a repeat, or not exactly one right answer)'); else oks.push('Midbar Dash: ' + gates + ' gates by 48 made-up boys (strong, struggling, Focus Mode, placed in Worlds 2 to 5): no two sound-twins ever share a gate, one right answer each');
   if (notMet) bad(notMet + ' gates tested an item he had not met'); if (notErrorless) bad(notErrorless + ' new items had a first gate that was not errorless'); if (tooNew) bad(tooNew + ' runs brought more than 3 new items');
   if (triple) bad(triple + ' times the same gate kind came 3 times in a row'); if (three) bad(three + ' times a boy missed the same item 3 times in a row'); if (hintMiss) bad(hintMiss + ' times 2 misses were not followed by a hint (glow)'); if (reteachMiss) bad(reteachMiss + ' re-teaches came without 2 misses first');
   if (!reteaches) bad('no re-teach ever happened after 2 misses'); if (focusBad) bad('Focus Mode: a gate without exactly 2 choices or a Gold Rush (' + focusBad + ')');

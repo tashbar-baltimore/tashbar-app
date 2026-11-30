@@ -29,6 +29,9 @@
     name: 'Read it. Run to its name or sound.',
     build: 'Build what you hear, piece by piece.',
     rule: 'Read the word. Run to the rule it follows.',
+    mean: 'Read it. Run to what it means.',
+    order: 'Run through the pieces in siddur order.',
+    meetW: 'Meet something new. Read it, then say it with me.',
     warm: 'Warm-up!',
     run: 'Here we go!',
     gold: 'Gold Rush!',
@@ -507,15 +510,17 @@
   function meetItems(list, done, why) { if (!list.length) return done(); stopTicker(false); G.root.visible = true; RUN && (RUN.paused = true);
     var i = 0, step = 0, it = null, pad = null;
     function draw() { it = D.items[list[i]]; var c = clipOf(it);
-      var big = '<p class="md-big he" dir="rtl"><span class="md-glowl">' + E(it.he) + '</span></p>', nm = '<p class="md-line">' + E(it.kind === 'syl' ? it.sound : it.name) + '</p>';
-      var dots = '<div class="md-steps">' + [0, 1, 2].map(function (k) { return '<span class="' + (k <= step ? 'on' : '') + '"></span>'; }).join('') + '</div>';
+      var notrace = it.kind === 'rule' || it.kind === 'phrase' || it.kind === 'order';
+      var big = it.kind === 'order' ? '<ol class="md-order he" dir="rtl">' + it.tiles.map(function (x) { return '<li><span class="md-glowl">' + E(x) + '</span></li>'; }).join('') + '</ol>'
+        : '<p class="md-big he' + (it.he.length > 8 ? ' md-long' : '') + '" dir="rtl"><span class="md-glowl">' + E(it.he) + '</span></p>', nm = '<p class="md-line">' + E(it.kind === 'syl' ? it.sound : it.kind === 'rule' ? '“' + it.name + '”' : it.name) + '</p>';
+      var dots = '<div class="md-steps">' + (notrace ? [0, 1] : [0, 1, 2]).map(function (k) { return '<span class="' + (k <= step ? 'on' : '') + '"></span>'; }).join('') + '</div>';
       var body = step === 0 ? '<p class="md-line">' + E(it.hook) + '</p>' : step === 1 ? '<p class="md-say">' + E(T.say) + '</p><p class="md-line">' + E(it.hook) + '</p>' : '<p class="md-line">' + E(T.trace) + '</p><canvas class="md-trace" width="300" height="300" id="trace"></canvas>';
       screen('<div class="md-scr" style="background:radial-gradient(ellipse at 50% 45%,rgba(255,220,150,.12),rgba(40,16,0,.5))">' + bgDiv('dash-w1-sky', 'radial-gradient(ellipse at 50% 45%,rgba(255,220,150,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:45%" aria-hidden="true"></div>' + motes(10) + '<div class="md-card' + tabletStyle() + '">' + K.pill('now', why || (list.length > 1 ? 'New ' + (i + 1) + ' of ' + list.length : 'New')) + (step < 2 ? big : '') + nm + body + dots +
-        '<div class="md-row">' + (c ? K.tool('▶', 'Hear it', 'data-md="hearit" data-clip="' + c + '"') : '') + '<span id="nextslot">' + (step < 2 ? K.main('Next', 'data-md="next"') : '') + '</span></div></div>' + toolsHtml() + '</div>', 'meet');
-      if (step === 0) { if (i === 0 && !why) say(it.kind === 'letter' ? T.meetL : T.meet, { drop: 1 }); hear(c); }
+        '<div class="md-row">' + (c ? K.tool('▶', 'Hear it', 'data-md="hearit" data-clip="' + c + '"') : '') + '<span id="nextslot">' + (step < 2 || notrace ? K.main('Next', 'data-md="next"') : '') + '</span></div></div>' + toolsHtml() + '</div>', 'meet');
+      if (step === 0) { if (i === 0 && !why) say(notrace ? T.meetW : it.kind === 'letter' ? T.meetL : T.meet, { drop: 1 }); hear(c); }
       if (step === 1) { say(T.say); hear(c); }
-      if (step === 2) { say(T.trace, { drop: 1 }); pad = tracePad(document.getElementById('trace'), it, function () { var s = document.getElementById('nextslot'); if (s && !s.innerHTML) { s.innerHTML = K.main('Next', 'data-md="next"'); AU.chime(); say(T.traced, { drop: 1 }); } }); } }
-    MEET = { pad: function () { return pad; }, next: function () { if (pad) { pad.stop(); pad = null; } step++; if (step > 2) { LE.meet(S.p, list[i], Date.now()); save(); step = 0; i++; if (i >= list.length) { MEET = null; return done(); } } draw(); } };
+      if (step === 2 && !notrace) { say(T.trace, { drop: 1 }); pad = tracePad(document.getElementById('trace'), it, function () { var s = document.getElementById('nextslot'); if (s && !s.innerHTML) { s.innerHTML = K.main('Next', 'data-md="next"'); AU.chime(); say(T.traced, { drop: 1 }); } }); } }
+    MEET = { pad: function () { return pad; }, next: function () { if (pad) { pad.stop(); pad = null; } var it2 = D.items[list[i]], lastStep = it2 && (it2.kind === 'rule' || it2.kind === 'phrase' || it2.kind === 'order') ? 1 : 2; step++; if (step > lastStep) { LE.meet(S.p, list[i], Date.now()); save(); step = 0; i++; if (i >= list.length) { MEET = null; return done(); } } draw(); } };
     draw(); }
   function clipOf(it) { return it.kind === 'nek' ? (it.vclip || it.clip) : it.clip; }
   /* TRACE: he paints over the letter's shape; done when most of the shape is covered (works for any letter or nekuda) */
@@ -602,7 +607,7 @@
     /* the panel on the beam glows while its sound plays */
     if (G1.phase === 'boss') { g.bossR = new PX.Sprite(G.FXA ? G.FXA.burst : TX.burst); g.bossR.anchor.set(0.5); g.bossR.blendMode = PX.BLEND_MODES.ADD; g.frame.addChildAt(g.bossR, 0); }   /* THE GREAT GATE: a sun burst turning behind it */
     g.pg = new PX.Sprite(TX.glow); g.pg.anchor.set(0.5); g.pg.blendMode = PX.BLEND_MODES.ADD; g.frame.addChild(g.pg);
-    var P = G1.prompt || {}; g.pt = P.he ? txt(P.he, true, 96, null, 1) : txt(G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look' ? (needClipText(G1) || '🔊') : '', false, 70, null, 1); g.frame.addChild(g.pt);
+    var P = G1.prompt || {}; g.pt = P.he ? txt(P.he, true, 96, null, 1) : txt(P.always ? P.text : G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look' ? (needClipText(G1) || '🔊') : '', false, 70, null, 1); g.frame.addChild(g.pt);
     /* it rises out of the sand: everything below the ground line is hidden while it comes up */
     g.mask = new PX.Graphics(); G.gates.addChild(g.mask); g.frame.mask = g.mask;
     G.gates.addChildAt(g.frame, 0);
@@ -616,7 +621,7 @@
     g.rowsData = rows; return g; }
   function needClipText(G1) { var it = D.items[G1.item]; if (G1.prompt && G1.prompt.clip && BUF[G1.prompt.clip] && !AU.muted) return ''; return S.test || S.stand ? (G1.prompt && G1.prompt.text || '') : ''; }
   function gateSpeak(G1, g) { var stale = function () { return !RUN || g.crossed; }, it = D.items[G1.item];
-    var first = !RUN.seenKind[G1.kind]; RUN.seenKind[G1.kind] = 1; var line = T[G1.kind];
+    var kk = D.items[G1.item] && D.items[G1.item].kind === 'order' ? 'order' : G1.kind, first = !RUN.seenKind[kk]; RUN.seenKind[kk] = 1; var line = T[kk];
     if (first || RUN.focus) { tip(line); say(line, { stale: stale, drop: 1 }); } else tip(line);
     if (G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look') hear(G1.prompt.clip, { stale: stale }); }
 
@@ -732,7 +737,7 @@
     if (g.ns) { /* the painted gate: sized so the panel on its beam holds a big symbol; the beam sits just above the choices, the pillars outside them */
       var s = Math.max(0.08, Math.min(tw0 * 0.6, Math.max(60, tw0 * 0.42)) / 140), top = tabTop - 335 * s, GH = gb - top, GW = 2 * spg + tw0 * 1.1 + 2 * 250 * s;
       g.ns.scale.set(s); g.ns.width = GW / s; g.ns.height = Math.max(440, GH / s); g.ns.position.set(gx - GW / 2, top);
-      g.pt.scale.set(Math.max(0.3, (140 * s * (g.G.prompt && g.G.prompt.he ? 1.05 : 0.66)) / 96)); g.pt.position.set(gx, top + 212 * s); }   /* a symbol to READ fills the panel; a word to hear is smaller */
+      g.pt.scale.set(Math.max(0.3, (140 * s * (g.G.prompt && g.G.prompt.he ? 1.05 : 0.66)) / 96)); g.pt.position.set(gx, top + 212 * s); var pw2 = GW * 0.62; if (g.pt.width > pw2) g.pt.scale.set(g.pt.scale.x * pw2 / g.pt.width); }   /* a symbol to READ fills the panel; a word to hear is smaller */
     else { g.pl.position.set(gx - half - pw / 2, gb - gh); g.pl.width = pw; g.pl.height = gh; g.pr.position.set(gx + half - pw / 2, gb - gh); g.pr.width = pw; g.pr.height = gh;
     g.li.position.set(gx - half - pw * 0.7, gb - gh - lh * 0.75); g.li.width = 2 * half + pw * 1.4; g.li.height = lh;
     var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } g.frame.alpha = g.crossed ? Math.max(0, (zg - 0.9) / 1.2) : Math.max(0, Math.min(1, (34 - zg) / 6)); 
@@ -803,7 +808,7 @@
     var nextW = wdone ? D.worlds[D.worlds.map(function (w) { return w.id; }).indexOf(lvB.world) + 1] || (D.coming || [])[0] : null;
     var newT = D.trails.filter(function (t) { return t.at > lt0 && t.at <= S.p.lt; }).pop(), nextT = D.trails.filter(function (t) { return t.at > S.p.lt; })[0]; if (newT) S.p.tr = newT.id; save(); var lid2 = R.lid, missed = R.missed.slice(0, 4), learned = R.learned.slice(0, 6), pairs = (R.pairs || []).slice(0, 2); stopRun();
     var seenHe = {}; learned = learned.filter(function (i) { var h = D.items[i].he; if (seenHe[h]) return false; seenHe[h] = 1; return true; }); var sentence = 'Today you learned: ';
-    var chips = learned.map(function (i) { var it = D.items[i]; return K.quiet(it.he, 'data-md="hearit" data-clip="' + (clipOf(it) || '') + '" aria-label="Hear ' + E(it.name) + '"', 'he'); }).join('') +
+    var chips = learned.map(function (i) { var it = D.items[i]; return K.quiet(it.kind === 'order' ? it.tiles[0] + ' …' : it.he, 'data-md="hearit" data-clip="' + (clipOf(it) || '') + '" aria-label="Hear ' + E(it.name) + '"', 'he'); }).join('') +
       '</div><div class="md-learned">' + pairs.map(function (p) { return '<span class="md-line" style="flex-basis:100%">the difference between ' + heSpan(D.items[p[0]].he) + ' and ' + heSpan(D.items[p[1]].he) + '</span>'; }).join('');
     var reviewed = !learned.length ? '<p class="md-line">You made your sounds stronger today.</p>' : '';
     var tb = missed.length ? '<p class="md-line">' + E(T.teach) + '</p>' + teachHtml(missed) : '';
