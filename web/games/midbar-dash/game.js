@@ -256,7 +256,7 @@
     G.runner = sp(null, 0.5, 1); G.near = strip(); G.tabs = new PX.Container(); G.fxl = new PX.Container(); G.grade = new PX.Sprite(); G.grade.blendMode = ADD; G.goldG = new PX.Sprite(); G.goldG.blendMode = ADD; G.goldG.alpha = 0;
     G.vig = new PX.Sprite(TX.vig); G.edge = new PX.Sprite(TX.vigGold); G.edge.blendMode = ADD; G.edge.alpha = 0; G.cele = new PX.Container();
     [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
-    G.path = new LOOKS.Ground(PX, G.groundL, soft ? 48 : 64, !soft); G.P = new LOOKS.Particles(PX, G.fxl, soft ? 70 : 240); G.PB = new LOOKS.Particles(PX, G.behind, soft ? 24 : 90); G.PS = new LOOKS.Particles(PX, G.sky2, 40);
+    G.path = new LOOKS.Ground(PX, G.groundL, soft ? 96 : 64, !soft);   /* canvas: 96 thin bands, so the bridge's edges do not stair-step (fresh review 2026-11-30) */ G.P = new LOOKS.Particles(PX, G.fxl, soft ? 70 : 240); G.PB = new LOOKS.Particles(PX, G.behind, soft ? 24 : 90); G.PS = new LOOKS.Particles(PX, G.sky2, 40);
     [TX.cloud1, TX.cloud2, TX.cloud3].forEach(function (t, i) { var c = sp(t); c.k = i; G.clouds.addChild(c); }); G.pl = [];
     /* heat shimmer over the mountains (graphics chip only; never with Reduce motion) */
     if (!soft && !S.reduce && PX.filters && PX.filters.DisplacementFilter) try { var nc = LOOKS.cv(128, 128), nx = nc.getContext('2d'), R0 = LOOKS.rng(5), im = nx.createImageData(128, 128);
@@ -363,6 +363,7 @@
       G.propT = list.map(function (p) { return { tex: PX.Texture.from(LOOKS.cutProp(J[p.pic], p.box, /-near$/.test(p.pic) ? 0.2 : 0.04)), h: p.h, far: !!p.far, sway: !!p.sway, wt: p.wt || 1, rock: !!p.rock }; }); }); }); }
   function propAdd(z, back) { var T = back ? G.propT.filter(function (p) { return p.far; }) : G.propT, tot = 0; if (!T.length) return; T.forEach(function (p) { tot += p.wt; }); var r = Math.random() * tot, pick = T[0]; for (var i = 0; i < T.length; i++) { r -= T[i].wt; if (r <= 0) { pick = T[i]; break; } }
     G.side = -(G.side || 1); var side = G.side, x = side * (PATHW / 2 + 0.45 + (back ? 6 + Math.random() * 5 : pick.far ? 3.5 + Math.random() * 3 : Math.random() * 1.8)), sp = new PX.Sprite(pick.tex); sp.anchor.set(0.5, 0.97);
+    if (!back) { var c = new PX.Container(), sh = new PX.Sprite(G.tx.shadow || TX.shadow); sh.anchor.set(0.5); sh.width = pick.tex.width * 0.95; sh.height = Math.max(8, pick.tex.width * 0.16); sh.y = -pick.tex.height * 0.025; sh.alpha = 0.42; c.addChild(sh, sp); sp = c; }   /* a soft shadow on the sand: nothing floats (fresh review 2026-11-30) */
     G.props.addChildAt(sp, 0); G.pl.push({ sp: sp, x: x, z: z, h: pick.h * (0.85 + Math.random() * 0.3) * (back ? 1.3 : 1), th: pick.tex.height, flip: Math.random() < 0.5 ? -1 : 1, sway: pick.sway, back: !!back }); }
   function propsTick(dz, t) { if (!G.propT) return; var far = 44, i;
     if (!G.pl.length) { for (var z = 2.5; z < far; z += 1.7) propAdd(z); for (var zb = 6; zb < far; zb += 2.6) propAdd(zb, true); }
