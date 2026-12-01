@@ -305,8 +305,8 @@ function bookTurn(p,key,dot,host){ if(!p||!p.ob||p.ob.bite.style==null) return; 
   if(key===bookKey) return; bookKey=key; if(bookCalm()) { bookDot=dot; return; }
   const lf=document.createElement('div'); lf.className='ob-leaf'; lf.setAttribute('aria-hidden','true'); bookHost().appendChild(lf); setTimeout(()=>lf.remove(),900);
   if(host) host.classList.add('ob-turnin');
-  if(dot!==bookDot&&BOOK_CH[dot]){ const c=document.createElement('div'); c.className='ob-chapter'; c.setAttribute('aria-hidden','true'); c.innerHTML='<small>'+BOOK_CH[dot][0]+'</small><b>'+BOOK_CH[dot][1]+'</b>'; bookHost().appendChild(c); setTimeout(()=>c.remove(),1900); }
-  bookDot=dot; }
+  if(dot>bookDot&&BOOK_CH[dot]&&!(p.ob.ret)){ const c=document.createElement('div'); c.className='ob-chapter'; c.setAttribute('aria-hidden','true'); c.innerHTML='<small>'+BOOK_CH[dot][0]+'</small><b>'+BOOK_CH[dot][1]+'</b>'; bookHost().appendChild(c); setTimeout(()=>c.remove(),1900); }
+  bookDot=Math.max(bookDot,dot); }   /* a flow goes Learn, Try it, Learn ...: the chapter page shows only when he reaches a NEW chapter, never for a help card */
 const _r=render;
 render=function(){
   const p=P();
@@ -363,7 +363,9 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   if(!p) return;
   const ob=p.ob;
   if(a==='hpick'){ ob.hsel=+b.dataset.k; if(OB.res&&OB.res.id===p.id) OB.res.guess=(ob.bite.hook.o||[])[ob.hsel]; render(); return; }
-  else if(a==='hgo'){ ob.stage='learn'; ob.li=0; learnCard(p); }
+  else if(a==='hgo'){ if(ob.flow&&!ob.retry){ ob.fi=1; flowGo(p); } else { ob.stage='learn'; ob.li=0; learnCard(p); } }
+  else if(a==='kback'){ if(ob.ret){ ob.kit=ob.ret.kit; ob.ret=null; ob.who=null; ob.stage='your'; } }
+  else if(a==='khelp'){ const k=ob.kit; if(!k||!k.help||!k.help.length||ob.stage!=='your') return; ob.ret={kit:k}; ob.stage='learn'; ob.li=k.help[k.hk%k.help.length]; k.hk++; learnCard(p); }
   else if(a==='wpick'){ if(ob.wsel==null){ ob.wsel=+b.dataset.k; const c=(ob.bite.learn||[])[ob.li]||{}; try{ if(typeof SND!=='undefined'&&c.who&&ob.wsel===+c.who.a) SND.right(1); }catch(x){} } render(); return; }
   else if(a==='lnext'){ learnNext(p); }
   else if(a==='go'){ ob.stage=(ob.bite.ready&&ob.bite.ready.length)?'ready':ob.bite.watch?'watch':postWatch(p); }
@@ -374,10 +376,10 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   else if(a==='wstep'){ ob.ws++; }
   else if(a==='wnext'){ const steps=(ob.bite.watch&&ob.bite.watch.steps)||[]; if(ob.ws<steps.length-1){ ob.ws++; } else if(!ob.oopsDone&&ob.ws<steps.length){ ob.ws=steps.length; } else { ob.oopsDone=true; ob.stage=postWatch(p); } }
   else if(a==='rstep'){ ob.rk=(ob.rk||0)+1; render(); return; }
-  else if(a==='wiggled'){ ob.wiggled=true; ob.stage=ob.kitOn?startYour(p):'q'; }
+  else if(a==='wiggled'){ ob.wiggled=true; if(flowOn(ob)) flowGo(p); else ob.stage=ob.kitOn?startYour(p):'q'; }
   else if(a==='knext'){ kitNext(p); }
   if(ob.stage==='q'){ A.overlay=null; }
-  render(); if(ob.stage==='learn'&&/^(hgo|lnext|knext)$/.test(a)){ toCard(); autoSay(); return; }
+  render(); if(ob.stage==='learn'&&/^(hgo|lnext|knext|khelp|wiggled)$/.test(a)){ toCard(); autoSay(); return; }
   if(a==='wstep'||(a==='wnext'&&ob.stage==='watch')){ const n=document.querySelector('.ob-steps li.new'); if(n&&n.scrollIntoView) n.scrollIntoView({block:'center',behavior:'auto'}); else scrollTo({top:0,behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); autoSay(); },true);
 function has(id){ return !!((typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id])); }
 function worldFor(id){ const pre=String(id).split('.')[0], map=/^(LK|HEB)$/.test(pre)?'LK':/^(READ|WRIT|LANG)$/.test(pre)?'READ':/^(SS|SOC|FACT)$/.test(pre)?'SS':/^(COMP|VOC)$/.test(pre)?'COMP':pre;
@@ -392,11 +394,82 @@ const _fin=finish; finish=function(){ const p=P(); if(p&&OB.res&&OB.res.id===p.i
 document.addEventListener('keydown',e=>{ const p=P(); if(!p||p.ob.stage==='q') return; if(e.key==='Enter'||e.key===' '){ const g=document.querySelector('.ob-foot .ob-go'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } } });
 
 
+/* ---------- LESSON FLOWS (KIT-WISHLIST 31, master prompt A4c; HoS 2026-12-01: "most styles should break that order") ----------
+   A Round 2 lesson may set flow: the order of its steps. Either a list of steps
+     flow:['hook','try:0','learn:0','try:1','learn:1','try:2','check']
+   ('learn:N' is learn card N as its own screen; 'help:N' is learn card N kept as help inside the next Try it: a "Help card" button opens it
+   and Next brings him back to his work, untouched; 'try:N' is play[N]), or a recipe name that builds that list from the lesson's own cards:
+     classic   the old order: every learn card, then every Try it
+     discover, levels   Try it 1 first, then the learn cards, then the other Try its
+     case      clue (Try it), learn card, clue, learn card ... the last Try it is the solve
+     story, build, workshop   beats: a learn card, then its Try it at once
+     teachback a learn card and a Try it, then the other learn cards, then the other Try its
+     immersive, mission   the big moment first, the learn cards as help inside it, then the other Try its
+   Rules (OB.flowErr; the quality gate refuses a lesson that breaks them): 'hook' first and 'check' (Show me) last, each once; every learn
+   card exactly once (learn or help) and every Try it exactly once, each in its own order; a help step comes right before a Try it.
+   With no flow the lesson plays as it always did. */
+const FLOW_RECIPES=['classic','discover','levels','case','story','build','workshop','teachback','immersive','mission'];
+function chunks(a,k){ const out=[]; let at=0; for(let j=0;j<k;j++){ const n=Math.floor(a.length/k)+(j<a.length%k?1:0); out.push(a.slice(at,at+n)); at+=n; } return out; }
+function flowList(b){ const f=b&&b.flow; if(Array.isArray(f)) return f.map(String); if(typeof f!=='string') return null;
+  const nL=(b.learn||[]).length, nT=(b.play||[]).length, L=[], T=[]; for(let i=0;i<nL;i++) L.push('learn:'+i); for(let i=0;i<nT;i++) T.push('try:'+i);
+  const H=L.map(x=>x.replace('learn','help')); let mid=null;
+  if(f==='classic') mid=L.concat(T);
+  else if(f==='discover') mid=T.slice(0,1).concat(L,T.slice(1));
+  else if(f==='levels'){ if(nT<2) mid=L.concat(T); else { const g=chunks(L,nT-1); mid=[]; T.forEach((t,i)=>{ mid.push(t); if(i<g.length) mid=mid.concat(g[i]); }); } }
+  else if(f==='case'){ if(nT<2) mid=L.concat(T); else { const g=chunks(L,nT-1); mid=[]; T.forEach((t,i)=>{ mid.push(t); if(i<g.length) mid=mid.concat(g[i]); }); } }
+  else if(f==='build'||f==='workshop') mid=L.slice(0,1).concat(T.slice(0,1),L.slice(1),T.slice(1));
+  else if(f==='story'){ const k=Math.min(nL,nT)||1, g=chunks(L,k); mid=[]; for(let i=0;i<k;i++) mid=mid.concat(g[i]||[],T.slice(i,i+1)); mid=mid.concat(T.slice(k)); }
+  else if(f==='teachback') mid=L.slice(0,1).concat(T.slice(0,1),L.slice(1),T.slice(1));
+  else if(f==='immersive') mid=L.slice(0,1).concat(H.slice(1),T);
+  else if(f==='mission') mid=H.concat(T);
+  return mid?['hook'].concat(mid,['check']):null; }
+function flowErr(b){ if(!b||b.flow==null) return ''; const f=b.flow;
+  if(typeof f==='string'&&FLOW_RECIPES.indexOf(f)<0) return 'flow "'+f+'" is not a recipe ('+FLOW_RECIPES.join(', ')+')';
+  if(typeof f!=='string'&&!Array.isArray(f)) return 'flow must be a list of steps or a recipe name';
+  const F=flowList(b), nL=(b.learn||[]).length, nT=(b.play||[]).length; if(!F||!F.length) return 'flow is empty';
+  if(F[0]!=='hook') return 'flow must start with "hook"'; if(F[F.length-1]!=='check') return 'flow must end with "check" (Show me comes last)';
+  const seenL={}, seenT={}; let lastL=-1, lastT=-1;
+  for(let j=1;j<F.length-1;j++){ const m=/^(learn|help|try):(0|[1-9]\d*)$/.exec(F[j]); if(!m) return 'flow step "'+F[j]+'" is not hook, learn:N, help:N, try:N or check (each of hook and check once)';
+    const n=+m[2];
+    if(m[1]==='try'){ if(n>=nT) return 'flow step "'+F[j]+'": there is no Try it '+n; if(seenT[n]) return 'flow has "'+F[j]+'" twice'; if(n<lastT) return 'flow plays the Try its out of order ("'+F[j]+'")'; seenT[n]=1; lastT=n; }
+    else { if(n>=nL) return 'flow step "'+F[j]+'": there is no learn card '+n; if(seenL[n]) return 'flow has learn card '+n+' twice'; if(n<lastL) return 'flow plays the learn cards out of order ("'+F[j]+'")'; seenL[n]=1; lastL=n;
+      if(m[1]==='help'&&!/^(help|try):/.test(F[j+1]||'')) return 'flow step "'+F[j]+'" must come right before a Try it (it is help inside it)'; } }
+  for(let i=0;i<nL;i++) if(!seenL[i]) return 'flow leaves out learn card '+i;
+  for(let i=0;i<nT;i++) if(!seenT[i]) return 'flow leaves out Try it '+i;
+  return ''; }
+/* the steps the player walks: [{k:'hook'|'learn'|'try'|'check', i, help:[learn card numbers]}]; null = the old order */
+function flowSteps(b){ if(!b||b.flow==null||flowErr(b)) return null; const F=flowList(b), out=[]; let help=[];
+  F.forEach(x=>{ const m=/^(learn|help|try):(\d+)$/.exec(x); if(!m){ out.push({k:x}); return; }
+    if(m[1]==='help'){ help.push(+m[2]); return; } if(m[1]==='try'){ out.push({k:'try',i:+m[2],help}); help=[]; return; } out.push({k:'learn',i:+m[2]}); });
+  return out; }
+/* the shape the gate compares between lessons of a unit ('classic' = the old order) */
+function flowShape(b){ const S=flowSteps(b); if(!S) return 'classic'; const s=S.map(x=>x.k==='try'?(x.help.length?'T+'+x.help.length:'T'):x.k==='learn'?'L':x.k==='hook'?'H':'C').join(' ');
+  const nL=(b.learn||[]).length, nT=(b.play||[]).length, cl=['H'].concat(Array(nL).fill('L'),Array(nT).fill('T'),['C']).join(' '); return s===cl?'classic':s; }
+/* the shape with runs folded (L L L = L, T+2 = T+), so the same recipe with other card counts still counts as the same flow */
+function flowKind(b){ const s=flowShape(b); return s==='classic'?s:s.replace(/T\+\d+/g,'T+').split(' ').filter((x,i,a)=>!i||x!==a[i-1]).join(' '); }
+OB.flowKind=flowKind; OB.flowErr=flowErr; OB.flowSteps=flowSteps; OB.flowShape=flowShape; OB.FLOW_RECIPES=FLOW_RECIPES;
+/* walk the flow: ob.fi is the step he is on */
+function flowGo(p){ const ob=p.ob, F=ob.flow; ob.ret=null;
+  while(ob.fi<F.length){ const st=F[ob.fi];
+    if(st.k==='learn'){ ob.stage='learn'; ob.li=st.i; learnCard(p); return; }
+    if(st.k==='try'){ const j=ob.kitYour.indexOf((ob.bite.play||[])[st.i]); if(j<0||!window.OBK){ ob.fi++; continue; }
+      if(needWiggle(ob)&&F.slice(0,ob.fi).some(x=>x.k==='learn')){ ob.stage='wiggle'; return; }   /* K1: the wiggle break after some learning, not right after the opening */
+      const n=ob.kit&&ob.kit.list==='your'?ob.kit.n:0; ob.kit={list:'your',acts:ob.kitYour,i:j,streak:0,n,s:null,help:st.help||[],hk:0}; ob.kit.s=OBK.init(ob.kitYour[j],kctx(p)); ob.stage='your'; return; }
+    if(st.k==='check'){ toChecks(p); return; }
+    ob.fi++; }
+  toChecks(p); }
+function flowNext(p){ const ob=p.ob, st=ob.flow[ob.fi]||{}, seen=ob.lseen||[];
+  if(st.k==='try'&&!ob.after){ const miss=(st.help||[]).filter(i=>seen.indexOf(i)<0); if(miss.length) ob.after=miss; }   /* a help card he never opened is shown once after the Try it: the teaching is never skipped */
+  if(ob.after&&ob.after.length){ ob.kit=null; ob.stage='learn'; ob.li=ob.after.shift(); learnCard(p); return; }
+  ob.after=null; ob.fi++; flowGo(p); }
+function flowOn(ob){ return !!(ob.flow&&ob.fi!=null&&!ob.retry); }
+/* the next step's name, for the learn card's button */
+function flowNextKind(ob){ if(ob.ret) return 'back'; if(!flowOn(ob)) return ''; if(ob.after&&ob.after.length) return 'learn'; const st=ob.flow[ob.fi+1]; return st?st.k:'check'; }
 /* ---------- round 2: the Activity Kit in steps 3 and 4 ---------- */
 function kitSetup(p){ try{ if(window.TLCORE&&window.TLCORE.joinActs&&!window.TLCORE.actsJoined) window.TLCORE.joinActs(); }catch(e){}   /* gap A6: never pick activities before the new kinds (CoreKitActs.html) have joined the kit */
   const ob=p.ob, b=ob.bite, K=window.OBK; ob.kitDo=[]; ob.kitYour=[]; ob.krec=[];
   if(K&&b.nf){ const ok=d=>{ const e=K.err(d,b.band); if(e) console.warn('OneBite: skipped an activity in '+p.id+': '+e); return !e; };
-    ob.kitYour=noTwice(b.play.filter(ok),'').slice(0,5); }
+    ob.flow=flowSteps(b); ob.kitYour=ob.flow?b.play.filter(ok).slice(0,5):noTwice(b.play.filter(ok),'').slice(0,5); }
   else if(K&&(isA(b.do)||isA(b.your))){ const ok=d=>{ const e=K.err(d,b.band); if(e) console.warn('OneBite: skipped an activity in '+p.id+': '+e); return !e; };
     ob.kitDo=(b.do||[]).filter(ok).slice(0,3); const last=ob.kitDo.length?ob.kitDo[ob.kitDo.length-1].type:'';
     ob.kitYour=noTwice((b.your||[]).filter(ok),last).slice(0,Math.max(3,8-ob.kitDo.length)); }
@@ -449,6 +522,7 @@ function actDone(p,ok){ const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s; s
 function kitNext(p){ const ob=p.ob, kit=ob.kit; if(!kit||!kit.s||!kit.s.over) return;
   if(kit.list==='learn'){ learnNext(p); return; }
   if(kit.list==='do'){ if(kit.i+1<kit.acts.length){ kit.i++; kit.s=OBK.init(kit.acts[kit.i],kctx(p)); return; } ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; }
+  if(kit.list==='your'&&flowOn(ob)){ flowNext(p); return; }
   if((!ob.bite.nf&&kit.streak>=3)||kit.i+1>=kit.acts.length){ toChecks(p); return; }
   kit.i++; kit.s=OBK.init(kit.acts[kit.i],kctx(p)); }
 function kitSay(d){ return String(d.q?d.q+'. ':'')+OBK.say(d); }
@@ -504,12 +578,14 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   const big=nf&&ob.bite.style!=null&&OB_BIG.indexOf(d.type)>=0;   /* bright look: the big moment gets the whole width; what he reads is a band on top */
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+(big?' ob-big':'')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
+  const hc=kit.help&&kit.help.length&&!s.over&&kit.list==='your'?'<button type="button" class="'+LKC()+' ob-helpcard" data-ob="khelp">💡 Help'+(kit.help.length>1?' '+(kit.hk%kit.help.length+1)+'/'+kit.help.length:'')+'</button>':'';   /* a flow: learn cards as help inside the big moment */
   let btn='';
   if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
-    btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(lastDo?'Your turn':endYour?(!nf&&kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
+    const fk=!guided&&flowOn(ob)?((kit.help||[]).some(i=>(ob.lseen||[]).indexOf(i)<0)?'learn':(ob.flow[ob.fi+1]||{k:'check'}).k):'';
+    btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(fk?(fk==='check'?'Show me':'Next'):lastDo?'Your turn':endYour?(!nf&&kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
   else if(OBK.isCheck(d)&&s.phase!=='why') btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
   if(s.msg&&!s.over) slipSay(p,kit.i+':'+s.msg,s.msg);
-  return shell(dot,inner,btn,kitSay(d),peek); }
+  return shell(dot,inner,btn,kitSay(d),hc+peek); }
 /* K-3 (HoS 2026-11-29): screens read themselves aloud (BANDS read: K1 and B23, autoSay); after a slip the reason is read too. Grades 4-8 tap the speaker */
 let saidKey='';
 function slipSay(p,key,t){ const b=p.ob.bite.band; if(b!=='K1'&&b!=='B23') return; const k=p.id+':'+p.ob.stage+':'+key; if(k===saidKey) return; saidKey=k;
@@ -540,10 +616,14 @@ function learnCard(p){ const ob=p.ob, c=(ob.bite.learn||[])[ob.li]||{}; ob.kit=n
   if(c.act&&window.OBK&&!OBK.err(c.act,ob.bite.band)){ ob.kit={list:'learn',acts:[c.act],i:0,streak:0,n:0,s:null}; ob.kit.s=OBK.init(c.act,kctx(p)); } }
 /* phone: the new card comes into view just under the top bar (Chromebook: the page starts at the top) */
 function toCard(){ const n=document.querySelector('.ob-cardnew'), h=document.querySelector('.ob-head'); if(n&&innerWidth<900){ const y=n.getBoundingClientRect().top+scrollY-((h&&h.offsetHeight)||80)-12; scrollTo({top:Math.max(0,y),behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); }
-function learnNext(p){ const ob=p.ob; ob.li++; if(ob.li>=(ob.bite.learn||[]).length){ ob.kit=null; ob.who=null; ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; } learnCard(p); }
+function learnNext(p){ const ob=p.ob; if(ob.ret){ ob.kit=ob.ret.kit; ob.ret=null; ob.who=null; ob.stage='your'; return; }   /* a help card (flow): back to his work, as he left it */
+  if(flowOn(ob)){ ob.kit=null; ob.who=null; flowNext(p); return; }
+  ob.li++; if(ob.li>=(ob.bite.learn||[]).length){ ob.kit=null; ob.who=null; ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; } learnCard(p); }
 function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, last=i>=L.length-1;
-  const goTxt=last?'Let\'s try it!':'Next';
-  const old=i?'<aside class="ob-notes"><div class="ob-notes-t">So far</div><ol class="ob-cards">'+L.slice(0,i).map((x,k)=>'<li><b>'+(k+1)+'</b><span>'+K(cardText(x))+'</span></li>').join('')+'</ol></aside>':'';
+  const nk=flowNextKind(ob), goTxt=nk==='back'?'Back to my work':nk?(nk==='learn'?'Next':nk==='check'?'Show me':'Let\'s try it!'):last?'Let\'s try it!':'Next';
+  const seen=ob.flow&&ob.fi!=null?(ob.lseen=ob.lseen||[]):null; if(seen&&seen.indexOf(i)<0) seen.push(i);
+  const prev=seen?seen.filter(k=>k!==i).sort((x,y)=>x-y):L.slice(0,i).map((x,k)=>k);   /* a flow: the cards he has already seen (a help card he never opened is not "so far") */
+  const old=prev.length?'<aside class="ob-notes"><div class="ob-notes-t">So far</div><ol class="ob-cards">'+prev.map(k=>'<li><b>'+(k+1)+'</b><span>'+K(cardText(L[k]))+'</span></li>').join('')+'</ol></aside>':'';
   let body='', btn='', sayT='';
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
@@ -554,6 +634,7 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
       '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div></div>';
     if(s.msg&&!s.over) slipSay(p,'L'+ob.li+':'+s.msg,s.msg);
     if(s.over) btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+goTxt+'</button>';
+    else if(ob.ret) btn='<button type="button" class="'+LKC()+' ob-help" data-ob="kback">Back to my work</button>'+(OBK.isCheck(d)?'<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>':'');   /* a help card he only wanted to peek at */
     else if(OBK.isCheck(d)) btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
     sayT=(c.t?c.t+' ':'')+OBK.say(d); }
   else if(c.who){ const w=c.who, sel=ob.wsel, a=+w.a;
@@ -713,6 +794,7 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-card .ob-cardact.ob-do{ border:2px solid #E6E9F0; box-shadow:none; }
 .ob-foot{ background:rgba(255,255,255,.92) !important; border-top:1px solid #E6E9F0; }
 .ob-foot .ob-help{ flex:none; margin-right:auto; }
+.ob-foot .ob-helpcard{ flex:0 1 auto; min-width:0; white-space:normal; line-height:1.15; margin-right:auto; }   /* lesson flows: the Help card button shrinks, never pushes Check off a phone */
 .ob-zones:has(> .ob-read .ob-story) .cka-bm-storyrow{ display:none !important; }
 .ob-foot .ob-go[disabled]{ opacity:.4; }
 @media (min-width:900px){ .ob-lgrid:has(.ob-zones){ display:block !important; } .ob-lgrid:has(.ob-zones) > .ob-notes{ display:none !important; } }
