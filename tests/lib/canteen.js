@@ -38,6 +38,7 @@ module.exports = async function canteenDay() {
     const crewTok = await signIn('2000'), boyTok = await signIn('2003'), boy4 = await signIn('2004');
     if (!crewTok || !boyTok || !boy4) fails.push('canteen crew: made-up boys could not sign in');
     else {
+      const h0 = await run(srv, 'cnHours', boyTok); if (h0.error || !/Sun–Fri 10:00–10:15 · Sun–Fri 11:00–11:15 · Sun–Thu 12:00–12:15 · Sun–Thu 1:00–1:20 · Sun–Thu 2:20–2:40/.test(h0.result.text)) fails.push('canteen hours: before the Head saves any, the school times show (got ' + (h0.error || h0.result.text) + ')');
       const allDay = [{ days: [0, 1, 2, 3, 4, 5], from: '00:00', to: '23:59' }];
       const bad = await run(srv, 'cnHoursSave', boyTok, allDay); if (!bad.error) fails.push('canteen hours: a boy must not set canteen hours');
       const hs = await run(srv, 'cnHoursSave', tok, allDay); if (hs.error) fails.push('canteen hours: staff could not save them: ' + hs.error);
