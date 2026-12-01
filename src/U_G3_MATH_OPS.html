@@ -10,7 +10,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
 
   /* ---------- .01 Every times fact to 10 x 10 (levels, Rebbe's classroom) ---------- */
-  L('MATH.OPS.L04.01', { style: 'levels', band: 'B23', pic: '🏆', today: 'Every times fact to 10 × 10',
+  L('MATH.OPS.L04.01', { style: 'levels', flow: 'levels', band: 'B23', pic: '🏆', today: 'Every times fact to 10 × 10',
     hook: { kind: 'fact', pic: '🏆', m: { type: 'photo', id: 'core-math-ops0401-today', file: 'core-math-ops0401-today.webp', w: 1100, h: 620, alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf', cap: 'Rebbe’s shelf' },
       t: 'Many boys find *7 × 8* hard.', q: 'How can you find it fast?', pay: '*Double* it! 7 × 4 = 28. Double 28 is 56.' },
     learn: [
@@ -33,7 +33,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'You can find *every fact* to 10 × 10.' });
 
   /* ---------- .02 Divide: a times question backwards (teachback, getting ready for the Seder) ---------- */
-  L('MATH.OPS.L04.02', { style: 'teachback', band: 'B23', pic: '🔍', today: 'Divide by asking a times question backwards',
+  L('MATH.OPS.L04.02', { style: 'teachback', flow: 'teachback', band: 'B23', pic: '🔍', today: 'Divide by asking a times question backwards',
     hook: { kind: 'mystery', pic: '🔍', m: { type: 'photo', id: 'seder-plate-simanim', file: 'seder-plate-simanim.webp', w: 1024, h: 768, alt: 'A Seder plate with its foods for the Pesach Seder', cap: 'Getting ready for the Seder' },
       t: 'Akiva’s Haggados box has a torn label. It says *6 × ▢ = 24*.', q: 'What number is missing?', pay: '*4*! 24 ÷ 6 asks: 6 times what makes 24?' },
     learn: [
@@ -56,7 +56,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'You *divide* by asking: times what makes it?' });
 
   /* ---------- .03 Good guess: estimate to check (case, the shul seforim sale) ---------- */
-  L('MATH.OPS.L04.03', { style: 'case', band: 'B23', pic: '📝', today: 'Estimate first: is the answer about right?',
+  L('MATH.OPS.L04.03', { style: 'case', flow: 'case', band: 'B23', pic: '📝', today: 'Estimate first: is the answer about right?',
     hook: { kind: 'whatswrong', pic: '📝', m: { type: 'photo', id: 'core-math-ops0403-today', file: 'core-math-ops0403-today.webp', w: 1100, h: 620, alt: 'A boy sizes up a big jar of marbles with his thumb while his friend waits with a notebook', cap: 'A good guess' },
       t: 'Yosef added *296 + 412*. He got 1,008.', q: 'What is wrong with his answer?', pay: '296 is about 300. 412 is about 400. About *700*, not 1,008!' },
     learn: [
@@ -77,7 +77,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: '1,008? Too big! A quick *estimate* catches it.' });
 
   /* ---------- .04 Easy times: 0, 1, 2, 5, 10 (discover, the class pushka) ---------- */
-  L('MATH.OPS.L04.04', { style: 'discover', band: 'B23', pic: '🪙', today: 'Easy times: 0, 1, 2, 5 and 10',
+  L('MATH.OPS.L04.04', { style: 'discover', flow: 'discover', band: 'B23', pic: '🪙', today: 'Easy times: 0, 1, 2, 5 and 10',
     hook: { kind: 'riddle', pic: '❓', t: 'I am a number. Any number *times* me stays the same.',
       q: 'Which number am I?', o: ['0', '1', '10'], pay: '*1*! One group of 7 is just 7.' },
     learn: [
@@ -99,7 +99,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Easy facts: *0, 1, 2, 5 and 10*!' });
 
   /* ---------- .05 Times 3, 4, 6 (build, Shabbos guests at the Abergel home) ---------- */
-  L('MATH.OPS.L04.05', { style: 'build', band: 'B23', pic: '🥖', today: 'Times 3, 4 and 6 from facts you know',
+  L('MATH.OPS.L04.05', { style: 'build', flow: 'build', band: 'B23', pic: '🥖', today: 'Times 3, 4 and 6 from facts you know',
     hook: { kind: 'puzzle', pic: '🥖', m: { type: 'photo', id: 'challah-on-shabbos-tray', file: 'challah-on-shabbos-tray.webp', w: 930, h: 720, alt: 'A big braided challah on a silver challah tray, on a dining table', cap: 'The Abergel table' },
       t: 'Ovadia knows *2 × 7 = 14*. Abba asks for 3 × 7.', q: 'How can 2 × 7 help him?', pay: 'Add *one more group*: 14 + 7 = 21.' },
     learn: [
@@ -120,7 +120,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'You build *3s, 4s and 6s* from doubles.' });
 
   /* ---------- .06 Times 7, 8, 9 (story, the Sunday shiur in the beis medrash) ---------- */
-  L('MATH.OPS.L04.06', { style: 'story', band: 'B23', pic: '📖', today: 'Times 7, 8 and 9 with quick ways',
+  L('MATH.OPS.L04.06', { style: 'story', flow: 'story', band: 'B23', pic: '📖', today: 'Times 7, 8 and 9 with quick ways',
     hook: { kind: 'story', pic: '📖', m: { type: 'photo', id: 'ner-israel-beis-medrash', file: 'ner-israel-beis-medrash.webp', w: 960, h: 720, alt: 'Bochurim learning Gemara in a beis medrash', cap: 'The beis medrash' },
       t: 'Chaim sets up *9 rows* of 6 shtenders. He has 50.', q: 'Does he have enough?', o: ['Yes, enough', 'No, not enough'],
       pay: 'Not enough! *9 × 6 = 54*. 10 rows is 60, less one row.' },
@@ -143,7 +143,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: '*7s, 8s, 9s*: each has a quick way.' });
 
   /* ---------- .07 Fair shares (mission, the Lag Ba'omer trip snacks) ---------- */
-  L('MATH.OPS.L04.07', { style: 'mission', band: 'B23', pic: '🍪', today: 'Divide: share equally, or make equal groups',
+  L('MATH.OPS.L04.07', { style: 'mission', flow: 'mission', band: 'B23', pic: '🍪', today: 'Divide: share equally, or make equal groups',
     hook: { kind: 'wouldyou', pic: '🍪', m: { type: 'photo', id: 'core-math-ops0407-today', file: 'core-math-ops0407-today.webp', w: 1100, h: 620, alt: 'A boy shares a plate of cookies so each friend gets the same pile', cap: 'The trip cookies' },
       t: 'Ezra has *18 cookies* for Lag Ba’omer.', q: 'You are hungry! Share among 3 boys or 6?', pay: '3 boys: *6 each*. 6 boys: *3 each*. Fewer boys, bigger shares!' },
     learn: [
@@ -186,7 +186,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: '70 × 4 is just 7 × 4, in *tens*.' });
 
   /* ---------- .09 Four-way stories (workshop, planning the class siyum) ---------- */
-  L('MATH.OPS.L04.09', { style: 'workshop', band: 'B23', pic: '🧃', today: 'Two-step stories: find step 1, then use it',
+  L('MATH.OPS.L04.09', { style: 'workshop', flow: 'workshop', band: 'B23', pic: '🧃', today: 'Two-step stories: find step 1, then use it',
     hook: { kind: 'predict', pic: '🧃', m: { type: 'photo', id: 'core-math-ops0409-today', file: 'core-math-ops0409-today.webp', w: 1100, h: 620, alt: 'A boy buys packs of juice boxes, and then the friends share them on a bench', cap: 'At the makolet' },
       t: 'Dovid buys 4 packs of 5 juice boxes. He gives 3 away.', q: 'Will he have more than 15 left?', pay: 'Yes! 4 × 5 = 20. Then 20 − 3 = *17*.' },
     learn: [
