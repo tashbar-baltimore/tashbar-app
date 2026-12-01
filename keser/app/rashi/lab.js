@@ -2,7 +2,7 @@
    Her lab, in the Keser Academy look. Made right for Keser: the two hidden stations ("Find Rashi on the page" and "Read real Rashi")
    are left out (her choice), and every answer goes to her records when she is signed in (girl.js), so a right answer earns her a gem
    and a finished round counts as a finished lesson. The Rashi letters are Noto Rashi Hebrew (SIL Open Font License, OFL.txt here).
-   REBBE: review after live (the words, the names and the "What is Rashi script?" lines). window.KRASHI is for the tests. */
+   Review after live by M. Heinemann herself, a teacher (her choice, 2026-12-01): the words, the names and the "What is Rashi script?" lines). window.KRASHI is for the tests. */
 (function(){
 "use strict";
 /* ---------- data ---------- */
