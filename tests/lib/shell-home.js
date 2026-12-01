@@ -28,7 +28,9 @@ module.exports.page = async function (pg, map) {
         o.money = h.querySelectorAll('.sh-top .sh-me .tlk-money').length; o.out = h.querySelectorAll('[data-gm="pfout"]').length; o.tour = h.querySelectorAll('[data-gm="pftour"]').length;
         const tiles = [...h.querySelectorAll('.shk-tile')]; o.first = tiles[0] && tiles[0].getAttribute('data-shgo'); o.nowPill = !!(tiles[0] && /Do this now|Done for today/.test(tiles[0].textContent));
         o.nows = h.querySelectorAll('.sh-now').length; o.city = h.querySelectorAll('[data-shgo="city"]').length; o.tiles = tiles.length;
-        const need = { bank: 'store', trophies: 'profile', profile: 'profile' }; o.doors = Object.keys(need).every(k => { const t = h.querySelector(`[data-shgo="${k}"]`); return t && t.getAttribute('data-shdoor') === need[k]; });
+        const need = { bank: 'store', profile: 'profile' }; o.doors = Object.keys(need).every(k => { const t = h.querySelector(`[data-shgo="${k}"]`); return t && t.getAttribute('data-shdoor') === need[k]; });
+        /* one route to each thing (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the Trophy Hall lives in My profile, not on the home; Start opens today's lesson at once */
+        o.noTrophies = !h.querySelector('[data-shgo="trophies"]'); const st = h.querySelector('.shk-lgo .tlk-main'); o.startNow = !st || (st.getAttribute('data-shnow') || '') === ((SHK.workNow && SHK.workNow()) || '') && !!st.getAttribute('data-shnow');
         const sig0 = h.innerHTML; SH_SYNC(); o.quiet = h.innerHTML === sig0;
       }
       const sid = TL_MAP.sid; window.SH_LIVE = 'test'; A.st.id = 'X-01'; TL_MAP.sid = 'X-01'; o.onForReal = SHK.on(); SH_SYNC(); o.hiddenForReal = o.onForReal && !home(); A.st.id = keep.id; TL_MAP.sid = sid; window.SH_LIVE = 'on';
@@ -62,6 +64,8 @@ module.exports.page = async function (pg, map) {
     chk(o.money === 1 && o.out === 1 && o.tour === 1, 'one money pill at the top, one Sign out, one tour tool');
     chk(o.first === 'work' && o.nowPill && o.nows === 1 && o.city === 1 && o.tiles >= 6, 'his work first as the one big "Do this now", kingdom tiles, one way up to the Golden City');
     chk(o.doors, 'every place tile carries its class-lock door');
+    chk(o.noTrophies, 'the Trophy Hall is not on the home (it lives in My profile)');
+    chk(o.startNow, 'the home\'s Start opens today\'s lesson at once (the same lesson as DO THIS NOW)');
     chk(o.quiet, 'drawing again with nothing changed changes nothing');
     chk(o.hiddenForReal && o.hiddenK1 && o.hiddenLock, 'with the switch on test only TEST- boys see it; never grade 1; never during a class lock');
     chk(o.cityOpen && o.cityHouse === 1 && o.cityKit && (o.cityTiles || []).includes('store') && (o.cityTiles || []).includes('canteen') && o.cityClosed, 'the Golden City page: a tile per city place (Store, Canteen, ...), one house that brings him home');
