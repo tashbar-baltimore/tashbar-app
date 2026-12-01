@@ -66,7 +66,7 @@
 | 5 | I do 3 (tiles model) | Fix 2: "While Dovid ran for the bus, his hat flew off." | The second fix, used in the edit. | 1 |
 | 6 | I do 4 (table + write) | Only Ari ate the kugel (no one else) / Ari ate only the kugel (nothing else). He writes "Moshe came to the siyum" so no one else came ("Moshe only came" gets a tip). | Only (check 2). | 2 |
 | 7 | Teach it back (write) | Fix "Walking into shul, the lights were off.": ask who, put the doer right after the comma. | Says the method. | 1, 3 |
-| 8 | Try it 2, WE DO (sort, farm trip) | Six notes, clear or dangling; the bins say the test ("the doer is right after the comma"). Pairs: "Chewing its hay, the cow stared at us." / "Chewing its hay, we watched the cow." | The test with help showing (check 3's shape). | 1, 3 |
+| 8 | Try it 2, WE DO (sort, farm trip) | Six notes, clear or dangling; the bins say the test ("the doer is right after the comma"). Pairs: "Chewing its hay, the goat stared at us." / "Chewing its hay, we watched the goat." | The test with help showing (check 3's shape). | 1, 3 |
 | 9 | Try it 3, BIG MOMENT (edit) | Dov's sukkah note: three dangling openers, each fixed on its first word by giving it its own subject (As Abba climbed, As Dov carried, When Dov looked); two correct openers stay. | The whole skill on a real text. | 1, 3 |
 | 10 | Show me, Done | | | |
 
