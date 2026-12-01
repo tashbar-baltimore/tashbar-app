@@ -486,7 +486,7 @@
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
   /* The unit's real task (gap A3b): a whole information essay for The Beacon, built on the pattern its question asks for. */
   var PIECE = { id: 'W48.G6.P3', title: 'Explain It in The Beacon', grade: 6, kind: 'information',
-    prompt: 'Write an information essay for The Beacon about something you know well. Choose a question: “What is a sukkah?”, “What kinds of jobs get a shul ready for Yom Tov?”, “How is a weekday morning like a Shabbos morning, and how is it different?”, or “Why does challah dough rise?” Pick the pattern that fits. Start with a thesis that previews your parts. Develop each part with different kinds of support. Begin each new paragraph with a bridge. Plan one chart, table or diagram, and write its caption.',
+    prompt: 'Write an information essay for The Beacon about something you know well. Choose a question: “What is a sukkah?”, “What kinds of jobs get a shul ready for Yom Tov?”, “How is a weekday morning like a Shabbos morning, and how is it different?”, or “Why does challah dough rise?” Pick the pattern that fits. End your opening paragraph with a thesis that previews your parts. Develop each part with different kinds of support. Begin each new paragraph with a bridge. Plan one chart, table or diagram. At the end, write its caption as one full sentence, like: The diagram shows the three parts of a sukkah.',
     strategy: { name: 'Question, Pattern, Thesis',
       steps: [['Q', 'Question: find the clue words'], ['P', 'Pattern: definition, kinds, compare, or cause and effect'], ['T', 'Thesis: the topic and its parts, in order']],
       more: [['D', 'Develop: facts, definitions, details, quotes, examples'], ['B', 'Bridge: point back and forward'], ['C', 'Caption: a graphic that adds information']] },
@@ -499,13 +499,13 @@
     starters: ['A sukkah is', 'For example,', 'This means', 'Besides', 'Once', 'The diagram shows'],
     min: 150,
     checks: [
-      { t: 'My first sentence is my thesis: the topic and its parts.', first: 'thesis' },
+      { t: 'My opening paragraph ends with my thesis: the topic and its parts, in order.', self: true },
       { t: 'I wrote at least 9 sentences.', sentences: 9 },
       { t: 'I used every part of my plan.', plan: true },
       { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
       { t: 'Each new paragraph starts with a bridge that points back and forward.', self: true },
       { t: 'My graphic adds information, and its caption says what it shows.', self: true } ],
-    rubric: ['A pattern that fits the question', 'A thesis that previews the parts in order', 'Each part developed with different kinds of support', 'Bridges between paragraphs', 'A graphic and caption that add information'],
+    rubric: ['A pattern that fits the question', 'A thesis that previews the parts in order', 'Each part developed with different kinds of support', 'Bridges between paragraphs', 'A graphic and caption that add information', 'Capitals, end marks and spelling'],
     pics: ['📊', '🔎', '📰', '🏠'] };
   if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U63', pre: 'lessons', title: 'The Informative Essay', c: 'WRIT', grade: 6,
     skills: ['WRIT.ESSAY.L07.07', 'WRIT.ESSAY.L07.08', 'WRIT.PARA.L07.06', 'WRIT.PARA.L07.07', 'WRIT.PARA.L07.08'],
