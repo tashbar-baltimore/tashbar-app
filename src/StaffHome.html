@@ -946,17 +946,6 @@ html body #sh-page .td-bc.hot{border:2px solid #D92D20}
 html body #sh-page .td-bc .nmb{all:unset;cursor:pointer;font:700 15px system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 html body #sh-page .td-bc small{color:#4B5563;font:500 13px/1.35 system-ui,'Segoe UI',sans-serif;flex:1}
 html body #sh-page .td-bt{display:flex;flex-wrap:wrap;gap:4px}html body #sh-page .td-bc .skx-btn{align-self:flex-start;margin-top:4px}
-/* Teach (What we teach): subject pills, grade cards as choices (picked = dark navy), key tags, plain buttons */
-html body #wt .wt-seg button.skx-pill{min-height:36px!important;font-size:14px!important}
-html body #wt .wt-sum,html body #wt .wt-list,html body #wt .wt-msg{border-radius:10px!important;border-color:var(--sk-line2)!important}
-html body #wt .wt-g{background:#fff!important;border-color:var(--sk-line)!important;border-radius:8px!important}
-html body #wt .wt-g.on{background:var(--sk-navy)!important;border-color:var(--sk-navy)!important;color:#fff!important}html body #wt .wt-g.on small{color:#D5DAE1!important}
-html body #wt .wt-g.gap small,html body #wt .wt-g.on.gap small{color:inherit!important}
-html body #wt .wt-g i span{background:#1D4ED8!important}
-html body #wt .wt-sk .st.skx-tag{border-radius:4px!important;padding:2px 8px!important;font:600 12px/1.5 system-ui,'Segoe UI',sans-serif!important}
-html body #wt .wt-det{border-top:1px solid #EEF1F7!important;background:#F9FAFB!important}
-html body #wt .wt-det .how{background:#fff!important;border:1px solid var(--sk-line2)!important;border-radius:8px!important}
-html body #wt .wt-det .gaps{color:#4B5563!important}
 /* every other staff panel and pop-up (Messages, Staff accounts, Families, Store orders, Grades and class lists, Access, Schools ...) */
 html body .skx-gen{color:var(--sk-ink)}
 html body .skx-gen .skx-btn{margin:4px 6px 4px 0!important;width:auto!important;max-width:100%}
@@ -968,7 +957,6 @@ html body.skx-noemoji .skx-gen .syo .em{display:none}
 html body #sh-dlg .box .opt{background:#fff!important;border:1px solid var(--sk-line2)!important;border-radius:10px!important;box-shadow:none!important}
 html body #sh-dlg .box .opt:hover{background:#F9FAFB!important;border-color:var(--sk-line)!important}
 html body.skx-noemoji #sh-dlg .box .opt>i{display:none!important}
-html body #wt .wt-sk:focus{box-shadow:none!important;outline:0!important}html body #wt .wt-sk:focus-visible{outline:2px solid var(--sk-navy)!important;outline-offset:-2px}
 html body #sb .hd{background:#fff!important;color:var(--sk-ink)!important;border-bottom:1px solid var(--sk-line2)!important}html body #sb .hd *{color:var(--sk-ink)!important}
 html body #sb{background:var(--sk-bg)!important}html body #sb .new{border:2px dashed var(--sk-line)!important;background:#fff!important}html body #sb .new *{color:var(--sk-ink)!important}
 html body #giPg,html body #acPanel,html body #sb,html body #sh-dlg .box{border-radius:12px!important}
@@ -1085,10 +1073,6 @@ document.querySelectorAll('#app aside.drawer').forEach(d=>{ if(!(d.classList.con
   if(b.matches(SKXPILL)){ b.classList.add('skx-pill'); b.classList.remove('skx-btn'); const f=b.firstChild; if(NOEMOJI&&f&&f.nodeType===3) f.textContent=f.textContent.replace(/^[\s☀-➿️‍\u{1F000}-\u{1FAFF}]+/u,''); return; }
   b.classList.remove('big','a','b','c','q'); b.classList.add('skx-btn'); words(b); });
  d.querySelectorAll('h2,h4,label,.soft,p').forEach(h=>{ if(h.dataset.skx||!NOEMOJI) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); }); });
-/* Teach (Moshe 2026-12-01): subjects are pills; Built = Done green, Check only = In progress blue, Coming = Not started gray; See it as a boy / See it on the tree are plain buttons */
-document.querySelectorAll('#wt .wt-seg button').forEach(b=>{ b.classList.add('skx-pill'); b.classList.toggle('on',b.getAttribute('aria-selected')==='true'); words(b); });
-document.querySelectorAll('#wt .wt-sk .st').forEach(t=>{ t.classList.add('skx-tag','skx-'+(t.classList.contains('ok')?'green':t.classList.contains('thin')?'blue':'gray')); });
-document.querySelectorAll('#wt .wt-det .go,#wt .wt-det .ql,#wt [data-wt=retry]').forEach(b=>{ b.classList.add('skx-btn'); b.removeAttribute('style'); words(b); });
 /* every other staff panel and pop-up (Moshe 2026-12-01): ✕ is a circle; choices (tabs, toggles) are pills; every other button is the one plain button; emojis go with NOEMOJI.
    Whole-row choices (the Families & access list, pickers) stay rows. Nothing is taken away. */
 document.querySelectorAll('#app aside.drawer:not(.skx-dr),#giPg,#acPanel,#sb,#sh-dlg:not(.boyp) .box').forEach(d=>{ d.classList.add('skx-gen');

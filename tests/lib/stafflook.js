@@ -24,17 +24,15 @@ module.exports = async function staffLook(browser) {
       const look = async area => {
         if (area !== 'home') await pg.evaluate(a => { const b = document.querySelector('#sh-top [data-sh=area][data-v=' + a + ']'); if (b) b.click(); }, area);
         await pg.waitForTimeout(1500);
-        if (area === 'curriculum') { await pg.evaluate(() => { const b = document.querySelector('#wt [data-wt=sk]'); if (b && !document.querySelector('#wt .wt-det')) b.click(); }); await pg.waitForTimeout(400); }
         return pg.evaluate(KEYS => {
           const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('aside.drawer,#sh-dlg,#skx-key'); };
           const o = {};
           o.underlined = [...document.querySelectorAll('a,button,[role=button]')].filter(e => vis(e) && /underline/.test(getComputedStyle(e).textDecorationLine)).map(e => e.textContent.trim().slice(0, 30));
-          o.notKit = [...document.querySelectorAll('[data-sh=do],.go,[data-st=lv],.st-b .lvb,[data-sh=idle],.rp-row button:not(.nmb),.rp-bar button,.sc-stat,.td-go,.td-now [data-sh=do],#sh-needs .nd-more button,#wt [data-wt=asg],#wt [data-mp],#wt [data-wt=tree],#wt [data-wt=lib],#wt .wt-det .go,#wt .wt-det .ql')].filter(e => vis(e) && !e.closest('.sh-tlist') && !e.classList.contains('skx-btn')).map(e => e.textContent.trim().slice(0, 30));
+          o.notKit = [...document.querySelectorAll('[data-sh=do],.go,[data-st=lv],.st-b .lvb,[data-sh=idle],.rp-row button:not(.nmb),.rp-bar button,.sc-stat,.td-go,.td-now [data-sh=do],#sh-needs .nd-more button,#wt [data-wt=asg],#wt [data-mp],#wt [data-wt=tree],#wt [data-wt=lib]')].filter(e => vis(e) && !e.closest('.sh-tlist') && !e.classList.contains('skx-btn')).map(e => e.textContent.trim().slice(0, 30));
           o.badTags = [...document.querySelectorAll('.skx-tag')].filter(e => vis(e) && KEYS.filter(k => e.classList.contains(k)).length !== 1).map(e => e.className + ':' + e.textContent.trim().slice(0, 20));
           o.tabEmoji = !document.body.classList.contains('skx-noemoji') ? [] : [...document.querySelectorAll('#sh-top [data-sh=area]')].filter(e => /[☀-➿\u{1F300}-\u{1FAFF}]/u.test(e.textContent)).map(e => e.textContent.trim());
-          o.pills = [...document.querySelectorAll('.chip,#wt .wt-seg button')].filter(e => vis(e) && (!e.classList.contains('skx-pill') || e.classList.contains('skx-btn') || (e.classList.contains('on') && getComputedStyle(e).backgroundColor !== 'rgb(31, 42, 68)'))).map(e => e.textContent.trim().slice(0, 20));
+          o.pills = [...document.querySelectorAll('.chip')].filter(e => vis(e) && (!e.classList.contains('skx-pill') || e.classList.contains('skx-btn') || (e.classList.contains('on') && getComputedStyle(e).backgroundColor !== 'rgb(31, 42, 68)'))).map(e => e.textContent.trim().slice(0, 20));
           o.numTags = [...document.querySelectorAll('.rp-row .n')].filter(e => vis(e) && !e.classList.contains('skx-tag')).map(e => e.textContent.trim());
-          o.wtTags = [...document.querySelectorAll('#wt .wt-sk .st')].filter(e => vis(e) && !e.classList.contains('skx-tag')).length;
           o.hub = document.querySelectorAll('#sh-hub .hub-c[data-sh=area]').length;
           o.cards = document.querySelectorAll('#td-class .td-bc').length;
           o.keyBtn = !!document.querySelector('#sh-top #skx-keyb');
@@ -50,7 +48,6 @@ module.exports = async function staffLook(browser) {
         if (o.tabEmoji.length) fails.push(tag + ': top bar tabs should be plain words: ' + o.tabEmoji.join(' | '));
         if (o.pills.length) fails.push(tag + ': choices should be pills (the picked one dark navy), not action buttons: ' + o.pills.join(' | '));
         if (o.numTags.length) fails.push(tag + ': the number squares should be color key tags: ' + o.numTags.join(' | '));
-        if (o.wtTags) fails.push(tag + ': the Built / Check only / Coming labels should be color key tags');
         if (area === 'home' && o.hub < 4) fails.push(tag + ': Home should have its "At a glance" cards (one per tab), got ' + o.hub);
         if (area === 'today' && !o.cards) fails.push(tag + ': Today should show a card per boy');
         if (!o.keyBtn) fails.push(tag + ': no "Color key" button in the top bar');
