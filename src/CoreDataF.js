@@ -167,5 +167,5 @@ CORE_SKILLS.F = [
   ["WRIT.HAND.L01.08", "Write g, h, e", "Say it, trace it, write it: g, h and e", { after: "WRIT.HAND.L01.07", std: "L.K.1a", file: "CoreDataF2", min: 5 }],
   ["READ.LIT.L02.02", "Book: Hop!", "Read a short-vowel book by himself and tell what happened", { after: "READ.LIT.L02.01", std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.03", "Book: Pita in the Mud", "Read a short-vowel book by himself and retell it in order", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
-  ["READ.LIT.L02.04", "Book: The Ship in the Bath", "Read a book with sh, ch and th by himself and tell its funny end", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }]
+  ["READ.LIT.L02.04", "Book: The Ship in the Tub", "Read a book with sh, ch and th by himself and tell its funny end", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }]
 ];

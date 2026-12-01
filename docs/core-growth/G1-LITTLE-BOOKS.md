@@ -12,6 +12,12 @@
 - **A real story.** A problem, a turn and a funny twist on the last page.
 - **Pictures that work.** Every picture shows exactly what its line says, so he can check his reading, and never shows the words. Hop the bunny hides in every picture, a running joke a six-year-old loves to find. Pictures are ordered in `docs/art-orders/QUEUE.md` (G1-BOOKS-n), with the series look and cast written into every prompt.
 
+## The look and the feel (HoS 2026-12-01)
+"The pictures should be orthodox. They should be wearing yarmulkes. They should be happy, so warm ... such delicious people to look at. And the content of the books shouldn't be dumb. They shouldn't be tacky, and they shouldn't be trying to be so orthodox either. To be just regular, comparable to the world, but just understand the religious sensitivities ... Silly is fine."
+- Every boy and man wears a yarmulke in every picture; warm, happy, lovable faces.
+- Stories as good as any good children's book: a real problem, real humor, a satisfying end. Frum life is simply the world they live in, never a lesson pasted on.
+- No bath or undressing scenes; everyone is dressed.
+
 ## The cast
 The Peretz family on Maple Street (`docs/core-growth/F-map.md` section 8):
 - **Shmuli** (6, Grade 1, round glasses, green kippah) and his little brother **Eli** (5);
@@ -24,7 +30,7 @@ The Peretz family on Maple Street (`docs/core-growth/F-map.md` section 8):
 |---|---|---|---|---|---|---|
 | 1 | Hop! | F.G1.01 | READ.LIT.L02.02 | READ.PHON.L02.22 CVC Speedway | short a, i, o, u (CVC) | batch 1 |
 | 2 | Pita in the Mud | F.G1.02 | READ.LIT.L02.03 | READ.PHON.L02.01 Digraph Duo | short vowels (CVC) | batch 1 |
-| 3 | The Ship in the Bath | F.G1.03 | READ.LIT.L02.04 | READ.PHON.L02.09 Spell It: sh, ch, th | sh, th, ck | batch 1 |
+| 3 | The Ship in the Tub | F.G1.03 | READ.LIT.L02.04 | READ.PHON.L02.09 Spell It: sh, ch, th | sh, th, ck | batch 1 |
 | 4 | Where Is Pita? | | | READ.FLU.L02.03 Heart Words: what, where | what, where | planned |
 | 5 | The Snack Stand | | | READ.PHON.L02.13 Hand and Tent | blends (st, sn, nd, nt) | planned |
 | 6 | Ring the Bell! | | | READ.PHON.L02.15 Ring and Bank | ff, ll, ss, ng, nk | planned |
@@ -40,4 +46,4 @@ Book 12 closes the year: Shmuli, who started with "Hop can hop", now reads a who
 ## Word lists (batch 1)
 - **Hop!** Shmuli, has, a, pet, it, is, Hop, can, hop, hid, not, on, the, mat, in, bag, no, box, bun, tin, sad, Abba, sat, his, hat, did, ha. Heart words: the, a, is, no, has, his.
 - **Pita in the Mud:** Pita, is, in, the, mud, sat, had, fun, get, up, said, Zeidy, did, not, Shmuli, can, tug, Eli, got, a, fig, ran, to, tub. Heart words: the, a, is, said, to.
-- **The Ship in the Bath:** it, is, Erev, Shabbos, Eli, in, the, bath, Shmuli, has, a, ship, this, red, can, go, said, yes, set, fish, on, duck, then, Hop, got, no, wet, had. Heart words: the, a, is, said, go, no, yes.
+- **The Ship in the Tub:** it, is, so, hot, Abba, got, a, big, tub, Shmuli, has, ship, this, red, can, the, go, in, said, Eli, yes, zip, set, fish, on, duck, then, Hop, no, wet, had, bath, nap. Heart words: the, a, is, so, said, go, no, yes.
