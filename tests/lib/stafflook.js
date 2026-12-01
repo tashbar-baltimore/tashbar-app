@@ -12,6 +12,8 @@
    - Teach (Moshe 2026-12-01): a search that opens a skill at its grade, subject/grade/class pills, every skill with key tags and an
      Assign button, Assign work / Library / Play any lesson on top, and every old curriculum tool in the side boxes;
    - Students (Moshe 2026-12-01): one even row per boy with a Today tag, subject boxes, a centered arrow that opens the row straight down, and the white Pick several bar;
+   - My profile (Moshe 2026-12-01): a round initials button in the top bar (letters centered) opens his name, My classes with Edit class,
+     My lessons, Messages, What I can see and Sign out;
    - on Students the grade keeps its white box with a thin gray border (no key color).
    Returns { fails: [...], oks: [...] }. */
 const H = require('./staffscreens.js');
@@ -23,7 +25,7 @@ module.exports = async function staffLook(browser) {
     try {
       const S = await H.staffPage({ browser, width: w, height: h, wait: 5000 }); ctx = S.ctx; const pg = S.pg;
       const look = async area => {
-        if (area !== 'home') await pg.evaluate(a => { const b = document.querySelector('#sh-top [data-sh=area][data-v=' + a + ']'); if (b) b.click(); }, area);
+        if (area !== 'home') await pg.evaluate(a => { const b = document.querySelector(a === 'me' ? '#sh-top [data-sh=me]' : '#sh-top [data-sh=area][data-v=' + a + ']'); if (b) b.click(); }, area);
         await pg.waitForTimeout(1500);
         return pg.evaluate(KEYS => {
           const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('aside.drawer,#sh-dlg,#skx-key'); };
@@ -37,11 +39,14 @@ module.exports = async function staffLook(browser) {
           o.hub = document.querySelectorAll('#sh-hub .hub-c[data-sh=area]').length;
           o.cards = document.querySelectorAll('#td-class .td-bc').length;
           o.keyBtn = !!document.querySelector('#sh-top #skx-keyb');
+          const av = document.querySelector('#sh-top [data-sh=me]'); if (av && vis(av)) { const r = av.getBoundingClientRect(), t = document.createRange(); t.selectNodeContents(av); const x = t.getBoundingClientRect(), tb = document.querySelector('#sh-top').getBoundingClientRect();
+            o.av = { round: Math.abs(r.width - r.height) < 1 && parseFloat(getComputedStyle(av).borderTopLeftRadius) >= r.width / 2 - 1, centered: Math.abs((x.left + x.right) / 2 - (r.left + r.right) / 2) < 2 && Math.abs((x.top + x.bottom) / 2 - (r.top + r.bottom) / 2) < 2, inBar: r.bottom <= tb.bottom + 1 && r.top >= tb.top - 1 && tb.height < 80, text: av.textContent.trim() }; }
+          const me = document.querySelector('#sh-me'); if (me && vis(me)) o.me = { h1: (document.querySelector('#sh-page h1') || {}).textContent || '', heads: [...me.querySelectorAll('.hub-k')].map(e => e.textContent.trim()), edit: me.querySelectorAll('[data-sh=do][data-k=yc],[data-sh=do][data-k=mycls]').length, mine: !!me.querySelector('[data-k=myles]'), msg: !!me.querySelector('[data-k=msg]'), out: !!document.querySelector('#sh-page .st-acts [data-sh=out].skx-btn'), on: !!document.querySelector('#sh-top [data-sh=me].on') };
           const g = document.querySelector('.st-gr'); if (g && vis(g)) { const c = getComputedStyle(g); o.grade = c.backgroundColor === 'rgb(255, 255, 255)' && parseFloat(c.borderTopWidth) >= 1; }
           return o;
         }, KEY);
       };
-      for (const area of ['home', 'today', 'students', 'curriculum', 'reports', 'school']) {
+      for (const area of ['home', 'today', 'students', 'curriculum', 'reports', 'school', 'me']) {
         const o = await look(area), tag = 'staff look (' + nm + ', ' + area + ')';
         if (o.underlined.length) fails.push(tag + ': underlined words that do something should be buttons: ' + o.underlined.join(' | '));
         if (o.notKit.length) fails.push(tag + ': action buttons without the staff button look: ' + o.notKit.join(' | '));
@@ -113,6 +118,19 @@ module.exports = async function staffLook(browser) {
             if (!sr.pickbar) fails.push(tag + ': Pick several should show the white bar with plain buttons (not the dark bar)');
           }
         }
+        if (!o.av || !o.av.round || !o.av.centered || !o.av.inBar || !/^[A-Z]{1,2}$|^Me$/.test(o.av.text)) fails.push(tag + ': the round initials button (My profile) should sit in the top bar, its letters centered: ' + JSON.stringify(o.av));
+        if (area === 'me') {   /* My profile (Moshe 2026-12-01, basic mock-up): his name, My classes (Edit class), My work (My lessons, Messages), What I can see, Sign out; nothing new saved */
+          const m = o.me;
+          if (!m) fails.push(tag + ': the initials button should open My profile');
+          else {
+            if (!/Made-up/.test(m.h1)) fails.push(tag + ': My profile should show his name as the title, got "' + m.h1 + '"');
+            if (['My classes', 'My work', 'What I can see'].some(x => !m.heads.some(h => h.toLowerCase() === x.toLowerCase()))) fails.push(tag + ': My profile should have My classes, My work and What I can see, got ' + m.heads.join(' | '));
+            if (!m.edit) fails.push(tag + ': My classes should have Edit class (or Make a class when he has none)');
+            if (!m.mine || !m.msg) fails.push(tag + ': My work should open My lessons and Messages');
+            if (!m.out) fails.push(tag + ': My profile should have a Sign out button');
+            if (!m.on) fails.push(tag + ': the initials button should look picked (dark navy) on My profile');
+          }
+        }
         if (area === 'students' && o.grade === false) fails.push(tag + ': the grade should keep its white box with a thin gray border');
       }
       /* the pop-up panels: Your Classes & Bucket, Bucket, Who gets what, New opening time (Edit class uses the same rule) */
@@ -128,6 +146,10 @@ module.exports = async function staffLook(browser) {
         if (o.odd.length) fails.push(tag + ': buttons that are not an action button, a pill or a circle: ' + o.odd.join(' | '));
         if (o.under.length) fails.push(tag + ': underlined words that do something: ' + o.under.join(' | '));
         if (o.navy.length) fails.push(tag + ': a picked choice should be dark navy: ' + o.navy.join(' | ')); };
+      { const ok = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const a = document.querySelector('#sh-top [data-sh=me]'); if (a) a.click(); await s(1200);
+          const e = document.querySelector('#sh-me [data-sh=do][data-k=yc]'); if (!e) return document.querySelector('#sh-me [data-sh=do][data-k=mycls]') ? '' : 'no Edit class or Make a class button'; e.click(); await s(1500); const d = document.querySelector('#app aside.drawer'); const r = !!d && d.getBoundingClientRect().width > 0;
+          const c = document.querySelector('#app aside.drawer [data-act=close]'); if (c) c.click(); await s(600); return r ? '' : 'Edit class did not open Your Classes'; });
+        if (ok) fails.push('staff look (' + nm + ', My profile): ' + ok); }
       await pg.evaluate(() => { const b = document.querySelector('#sh-top [data-sh=area][data-v=today]'); if (b) b.click(); }); await pg.waitForTimeout(1200);
       await panel('[data-sh=do][data-k=yc]', 'Your Classes & Bucket');
       await panel('#app aside.drawer [data-yc=bkt]', 'Bucket'); await panel('#app aside.drawer [data-yc=bgrp]', 'Bucket, a group picked'); await panel('#app aside.drawer [data-yc=cancel]', 'Your Classes & Bucket again');
