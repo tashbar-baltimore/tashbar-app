@@ -2,7 +2,7 @@
 /* ShProfile.html — THE NEW SHELL (docs/SHELL-OVERHAUL.md; rules: docs/SHELL-CONTRACT.md). Workstream B: who he is.
    Three places, rebuilt fresh with every function the old screens had (GameMap more/me tabs, TorahTracks, TaryagQuest map, TorahPlus):
    - profile  (his room, Mountain Kingdom): his picture (16 to pick, saved with saveStudent, shown on the page, the home tile and the Arena),
-     settings (Sound, Finger effects, Music, Sign out), a level row per subject, Find my levels, the button tour, recently finished, his badges and rank,
+     settings (Sound, Effects, Music, Sign out), a level row per subject, Find my levels, the button tour, recently finished, his badges and rank,
      his bank, what he bought and his things (stInfo), and the doors: All my lessons, Skill tree, My week (each with the round Back to My profile),
      the Trophy Hall, his passport and the Store.
    - trophies (the Trophy Hall): rank, XP, the rank ladder, the 8 badges with what each asks and how close he is, this week vs last week,
@@ -150,7 +150,7 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
   <div class="shp-boxes">${box('rank','Days in a row',(s.streak&&s.streak.n)||0)}${box('rank','Badges',earned)}${box('prog','Lessons done',lessons)}</div>
   <h2 class="shp-h">My settings</h2>
   <div class="shp-set"><span>Sound</span>${pill(snd?'prog':'lock',snd?'On':'Off')}${Q().quiet(snd?'Turn off':'Turn on','data-shp="sound"','tlk-small')}</div>
-  <div class="shp-set"><span>Finger effects</span>${pill(fxOn?'prog':'lock',fxOn?'On':'Off')}${Q().quiet(fxOn?'Turn off':'Turn on','data-shp="fx"','tlk-small')}</div>
+  <div class="shp-set"><span>Effects</span>${pill(fxOn?'prog':'lock',fxOn?'On':'Off')}${Q().quiet(fxOn?'Turn off':'Turn on','data-shp="fx"','tlk-small')}</div>
   <div class="shp-set"><span>Music</span>${Q().quiet('Choose music','data-shp="music"','tlk-small')}</div>`,'shp-me');
  /* his levels: one row per subject on his map */
  const lv=ws.map(w=>{ const b=w.skills.filter(x=>x[1]), tot=b.length||w.skills.length, dn=(b.length?b:w.skills).filter(x=>done(x[0],S)).length, pc=tot?Math.round(100*dn/tot):0;
@@ -362,7 +362,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='pick') return openPick();
  if(a==='avk') return pickAv(b.getAttribute('data-k'));
  if(a==='sound'){ const on=soundOn(); try{ if(window.TL_MENU) TL_MENU.actions.setSound(!on); }catch(x){} setTimeout(redrawProfile,60); return; }
- if(a==='fx'){ const s=st(); if(!s) return; if(s.fx==='off') delete s.fx; else s.fx='off'; try{ saveStudent(s); }catch(x){ console.error('ShProfile fx',x); } redrawProfile(); return; }   /* the finger effects switch (HomePlus.html tlFxOff): trails, tap splashes, the olive oil, the jelly donut */
+ if(a==='fx'){ const s=st(); if(!s) return; if(window.tlSetEffects) window.tlSetEffects(s.fx==='off'); else { if(s.fx==='off') delete s.fx; else s.fx='off'; try{ saveStudent(s); }catch(x){ console.error('ShProfile fx',x); } } redrawProfile(); return; }   /* the effects switch (HomePlus.html tlEffectsOff; also in the corner menu and the lesson's top bar): every visual extra */
  if(a==='music'){ if(K.go('music')) return; try{ if(window.TL_MENU) TL_MENU.actions.openMusicPanel(); }catch(x){} return; }
  if(a==='out'){ K.closeAll(); try{ if(window.TL_MENU) TL_MENU.actions.signOut(); }catch(x){} return; }
  if(a==='check'){ K.closeAll(); try{ window.tlOpenCheck(b.getAttribute('data-s')); }catch(x){} return; }

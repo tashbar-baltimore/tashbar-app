@@ -569,10 +569,13 @@ function install(){ if(M.engine||window.TLSTORE) return false; M.engine=true;
  document.addEventListener('touchstart',e=>{ const t=e.touches[0]; if(t) TL={x:t.clientX,y:t.clientY}; },{passive:true,capture:true});
  document.addEventListener('touchmove',e=>{ const t=e.touches[0]; if(t) trailMove(t.clientX,t.clientY); },{passive:true,capture:true});
  const _p3=window.p3Ans;
- window.p3Ans=function(p,it,ok){ try{ if(ok&&!k1()){ const w=ST().wear||{}, calm=!!(window.tlCalm&&window.tlCalm());   /* COINS OFF THE LESSON (OneBite.html): no fireworks or pet over the lesson; the sounds stay */
-  if(w.combo==='bonus-combo'&&p&&p.combo>0&&p.combo%3===0&&!calm) setTimeout(fireworks,250);
+ window.p3Ans=function(p,it,ok){ try{ if(ok&&!k1()){ const w=ST().wear||{}, calm=!!(window.tlCalm&&window.tlCalm()), off=!!(window.tlEffectsOff&&window.tlEffectsOff()), PR=window.tlPerch;
+  /* EFFECTS SWITCH (HoS 2026-12-01: "bought items should be brought into lessons"): in a lesson the pet and the fireworks show in an empty spot
+     (tlPerch, OneBite.html), never on the lesson; with his effects off they do not show at all. The sounds stay. */
+  if(w.combo==='bonus-combo'&&p&&p.combo>0&&p.combo%3===0&&!off) setTimeout(calm?()=>{ if(PR) PR.burst(TAPS['tap-fireworks'].cols); }:fireworks,250);
   if(w.sound==='sound-duck') setTimeout(quack,140); if(w.sound==='sound-drum') setTimeout(drum,140);
-  const pet=w.pet&&item(w.pet); if(pet&&!rmo()&&!calm){ const q=document.querySelector('.qcard'); const [x,y]=q?[q.getBoundingClientRect().right-40,q.getBoundingClientRect().top+10]:[innerWidth-90,120]; const e=document.createElement('i'); e.className='stpop'; e.textContent=pet.emoji; e.style.left=x+'px'; e.style.top=y+'px'; document.body.appendChild(e); e.animate([{transform:'translateY(30px) scale(.4)',opacity:0},{transform:'translateY(-20px) scale(1.2) rotate(-10deg)',opacity:1,offset:.4},{transform:'translateY(0) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>e.remove(); }
+  const pet=w.pet&&item(w.pet); if(pet&&!rmo()&&!off&&calm){ if(PR) PR.pet(pet.emoji); }
+  else if(pet&&!rmo()&&!off){ const q=document.querySelector('.qcard'); const [x,y]=q?[q.getBoundingClientRect().right-40,q.getBoundingClientRect().top+10]:[innerWidth-90,120]; const e=document.createElement('i'); e.className='stpop'; e.textContent=pet.emoji; e.style.left=x+'px'; e.style.top=y+'px'; document.body.appendChild(e); e.animate([{transform:'translateY(30px) scale(.4)',opacity:0},{transform:'translateY(-20px) scale(1.2) rotate(-10deg)',opacity:1,offset:.4},{transform:'translateY(0) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>e.remove(); }
  } }catch(e){} return _p3?_p3.apply(this,arguments):undefined; };
  /* the paycheck: a lesson started; when its result shows with new money rows, the receipt prints */
  const _sm=window.startMission||(typeof startMission==='function'?startMission:null);

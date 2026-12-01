@@ -93,7 +93,9 @@
 /* THE CORNER MENU (HoS 2026-11-22, "bare dots" design from the HoS's reference corner-menu.html; replaces the 2026-11-20 menu).
    Closed: three plain dots stacked in the top-right corner (no circle), an invisible 44x44 tap area. Open: the dots slide out LEFT,
    bottom dot first; each travels as a dot, THEN grows into a 44px icon bubble with a slight bounce, then its icon fades in.
-   From the edge outward: close, music pill [music | play/pause | next], sound, messages, sign out. Close is the exact reverse, top first,
+   From the edge outward: close, music pill [music | play/pause | next], effects, sound, messages, sign out.
+   EFFECTS (HoS 2026-12-01: "there should be the ability on each screen to turn that off"): the sparkle beside Sound turns his visual extras off
+   and on (HomePlus.html window.tlSetEffects; saved on his record); it shows a slashed sparkle when they are off, like the speaker for sound. Close is the exact reverse, top first,
    and quicker. Play/pause and next show only while a song is loaded. Music opens the music panel and closes the menu; play/pause, next
    and sound keep it open; sign out and messages close it, then run. While music plays and the menu is closed, the dots breathe.
    Labels: press-and-hold on touch, hover with a mouse. Escape or a tap outside closes it. Reduced motion: no decorative animations.
@@ -105,6 +107,7 @@
  function act(a,attr){ var b=document.createElement('button'); b.type='button'; b.setAttribute(attr||'data-act',a); b.style.display='none'; document.body.appendChild(b); b.click(); b.remove(); }
  function signedIn(){ try{ return typeof A!=='undefined'&&A&&A.view!=='signin'&&!!A.st; }catch(e){ return false; } }
  function sndOn(){ try{ return typeof SND==='undefined'||SND.on!==false; }catch(e){ return true; } }
+ function fxOn(){ try{ return !(window.tlEffectsOff&&window.tlEffectsOff()); }catch(e){ return true; } }
  function mus(){ try{ var M=window.TashbarMusic, s=M&&M.state, p=M&&M.prefs?M.prefs():null; var loaded=!!(s&&(s.track||s.loading)&&p&&p.mood&&p.mood!=='off'); return {loaded:loaded,playing:loaded&&!s.paused}; }catch(e){ return {loaded:false,playing:false}; } }
 
  var css=document.createElement('style');
@@ -149,6 +152,7 @@
   '<button type="button" class="cm-bub danger cm-word" data-item="signout"><span class="cm-inner">Sign out</span></button>'
  +'<button type="button" class="cm-bub" data-item="message" aria-label="Message my rebbe" data-label="Message my rebbe"><span class="cm-inner">'+SVG(22,'<rect x="3" y="5" width="16" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 6.5l7 5.5 7-5.5" '+ST+'/>')+'</span></button>'
  +'<button type="button" class="cm-bub" data-item="sound" aria-label="Sound" data-label="Sound on"><span class="cm-inner" data-sound-icon></span></button>'
+ +'<button type="button" class="cm-bub" data-item="effects" aria-label="Effects on" aria-pressed="true" data-label="Effects on"><span class="cm-inner" data-fx-icon></span></button>'
  +'<div class="cm-bub" data-item="music"><span class="cm-inner" style="justify-content:flex-start">'
  +'<button type="button" class="cm-sub" data-action="musicPanel" aria-label="Music" data-label="Music">'+SVG(22,'<path d="M8.5 16V5.5L17 3.5V14" '+ST+'/><circle cx="6.3" cy="16" r="2.4" fill="currentColor"/><circle cx="14.8" cy="14" r="2.4" fill="currentColor"/>','data-note')+'</button>'
  +'<span class="cm-extra" data-extra="play"><span class="cm-sep"></span><button type="button" class="cm-sub narrow" data-action="playPause" aria-label="Pause" data-label="Pause"><span data-play-icon></span></button></span>'
@@ -162,33 +166,36 @@
   soundOn:'<svg class="cm-swap" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3.5 9H7l4-3.5v11L7 13H3.5z" fill="currentColor"/><path d="M14 8.5q1.6 2.5 0 5M16.6 6.2q3.2 4.8 0 9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   soundOff:'<svg class="cm-swap" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3.5 9H7l4-3.5v11L7 13H3.5z" fill="currentColor"/><path d="M14.5 8.5L19 13M19 8.5L14.5 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   pause:'<svg class="cm-swap" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="5.5" y="5" width="4" height="12" rx="1.2" fill="currentColor"/><rect x="12.5" y="5" width="4" height="12" rx="1.2" fill="currentColor"/></svg>',
-  play:'<svg class="cm-swap" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4.5L17.5 11 7 17.5z" fill="currentColor"/></svg>'
+  play:'<svg class="cm-swap" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4.5L17.5 11 7 17.5z" fill="currentColor"/></svg>',
+  fxOn:'<svg class="cm-swap" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1l2.6 6.4L19 10l-6.4 2.6L10 19l-2.6-6.4L1 10l6.4-2.6z" fill="currentColor"/><path d="M19 14l1.3 3.2 3.2 1.3-3.2 1.3L19 23l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="currentColor"/></svg>',
+  fxOff:'<svg class="cm-swap" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><g opacity=".45"><path d="M10 1l2.6 6.4L19 10l-6.4 2.6L10 19l-2.6-6.4L1 10l6.4-2.6z" fill="currentColor"/><path d="M19 14l1.3 3.2 3.2 1.3-3.2 1.3L19 23l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="currentColor"/></g><path d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
  };
  /* Timing (ms): the reference's T object, unchanged */
  var T={ gap:6, closeCenterX:-16, dotSize:6, dotSpacing:9,
-  openDelay:{signout:0,message:80,sound:160,music:220,close:280}, slideMs:420, growAfterMs:260, growMs:280, iconFadeAfterMs:380,
-  closeDelay:{close:0,music:40,sound:80,message:110,signout:140}, shrinkMs:140, slideBackAfterMs:100, slideBackMs:220 };
+  openDelay:{signout:0,message:60,sound:120,effects:170,music:220,close:280}, slideMs:420, growAfterMs:260, growMs:280, iconFadeAfterMs:380,
+  closeDelay:{close:0,music:40,effects:60,sound:80,message:110,signout:140}, shrinkMs:140, slideBackAfterMs:100, slideBackMs:220 };
  /* which dot each bubble comes out of: -1 top, 0 middle, 1 bottom */
- var ORDER=[{id:'close',dot:-1},{id:'music',dot:0},{id:'sound',dot:0},{id:'message',dot:1},{id:'signout',dot:1}];
+ var ORDER=[{id:'close',dot:-1},{id:'music',dot:0},{id:'effects',dot:0},{id:'sound',dot:0},{id:'message',dot:1},{id:'signout',dot:1}];
  var trigger=root.querySelector('.cm-trigger'), el=function(id){ return root.querySelector('[data-item="'+id+'"]'); };
- var state={open:false,songLoaded:false,playing:false,soundOn:sndOn(),showNext:true,showPlay:true};
+ var state={open:false,songLoaded:false,playing:false,soundOn:sndOn(),fxOn:fxOn(),showNext:true,showPlay:true};
 
  /* the app's real actions */
  var actions={
   signOut:function(){ act('signout'); },
   openMessages:function(){ act('open','data-tr'); },
   setSound:function(on){ if(sndOn()!==on) act('sound'); },
+  setEffects:function(on){ if(fxOn()!==on&&window.tlSetEffects) window.tlSetEffects(on); },
   openMusicPanel:function(){ act('mubtn'); },
   setPlaying:function(play){ var M=window.TashbarMusic; if(!M) return; if(play){ if(M.resume) M.resume(); } else if(M.pause) M.pause(); },
   nextSong:function(){ act('munext'); }
  };
 
- /* small phones: the music pill drops next (under 420 px), then play/pause (under 360 px), so the Sign out pill never runs off the left edge */
+ /* small phones: the music pill drops next (under 420 px), then play/pause (under 400 px since the effects bubble came, was 360 px), so the Sign out pill never runs off the left edge */
  var SIGNOUT_W=92;
  function groupWidth(){ return 44+(state.songLoaded&&state.showPlay?40:0)+(state.songLoaded&&state.showNext?40:0); }
  function layout(instant){
   root.style.right='calc('+(window.innerWidth>=700?22:18)+'px + env(safe-area-inset-right,0px))';
-  var sn=window.innerWidth>=420, sp=window.innerWidth>=360; if(sn!==state.showNext||sp!==state.showPlay){ state.showNext=sn; state.showPlay=sp; renderIcons(); }
+  var sn=window.innerWidth>=420, sp=window.innerWidth>=400; if(sn!==state.showNext||sp!==state.showPlay){ state.showNext=sn; state.showPlay=sp; renderIcons(); }
   var cx=T.closeCenterX, prevW=0;
   ORDER.forEach(function(it,i){
    var w=it.id==='music'?groupWidth():it.id==='signout'?SIGNOUT_W:44; if(i>0) cx=cx-prevW/2-T.gap-w/2; prevW=w;
@@ -217,6 +224,8 @@
   var s=root.querySelector('[data-sound-icon]'), want=state.soundOn?'on':'off';
   if(s.dataset.v!==want){ s.dataset.v=want; s.innerHTML=state.soundOn?ICONS.soundOn:ICONS.soundOff; }
   el('sound').dataset.label=state.soundOn?'Sound on':'Sound off'; el('sound').setAttribute('aria-label',state.soundOn?'Sound on':'Sound off');
+  var fi=root.querySelector('[data-fx-icon]'), fw=state.fxOn?'on':'off'; if(fi.dataset.v!==fw){ fi.dataset.v=fw; fi.innerHTML=state.fxOn?ICONS.fxOn:ICONS.fxOff; }
+  el('effects').dataset.label=state.fxOn?'Effects on':'Effects off'; el('effects').setAttribute('aria-label',state.fxOn?'Effects on':'Effects off'); el('effects').setAttribute('aria-pressed',String(state.fxOn));
   var p=root.querySelector('[data-play-icon]'), playing=state.songLoaded&&state.playing, pv=playing?'pause':'play';
   if(p.dataset.v!==pv){ p.dataset.v=pv; p.innerHTML=playing?ICONS.pause:ICONS.play; }
   var pb=root.querySelector('[data-action="playPause"]'); pb.setAttribute('aria-label',playing?'Pause':'Play'); pb.dataset.label=playing?'Pause':'Play';
@@ -234,6 +243,7 @@
  el('signout').addEventListener('click',function(){ setOpen(false); actions.signOut(); });
  el('message').addEventListener('click',function(){ setOpen(false); actions.openMessages(); });
  el('sound').addEventListener('click',function(){ state.soundOn=!state.soundOn; update(); actions.setSound(state.soundOn); });
+ el('effects').addEventListener('click',function(){ state.fxOn=!state.fxOn; actions.setEffects(state.fxOn); update(); });
  root.querySelector('[data-action="musicPanel"]').addEventListener('click',function(){ setOpen(false); actions.openMusicPanel(); });
  root.querySelector('[data-action="playPause"]').addEventListener('click',function(){ if(!state.songLoaded) return; state.playing=!state.playing; update(); actions.setPlaying(state.playing); });
  root.querySelector('[data-action="next"]').addEventListener('click',function(){ if(!state.songLoaded) return; state.playing=true; update();
@@ -254,8 +264,8 @@
  window.addEventListener('resize',function(){ layout(true); });
 
  /* the app's own state, read every 400 ms (sound from SND, music from TashbarMusic); only redraws when something changed */
- function sync(force){ var m=mus(), so=sndOn();
-  if(force||m.loaded!==state.songLoaded||m.playing!==state.playing||so!==state.soundOn){ state.songLoaded=m.loaded; state.playing=m.playing; state.soundOn=so; update(); } }
+ function sync(force){ var m=mus(), so=sndOn(), fo=fxOn();
+  if(force||m.loaded!==state.songLoaded||m.playing!==state.playing||so!==state.soundOn||fo!==state.fxOn){ state.songLoaded=m.loaded; state.playing=m.playing; state.soundOn=so; state.fxOn=fo; update(); } }
  setInterval(function(){ var on=signedIn(); root.style.display=on?'':'none'; if(!on){ if(state.open){ state.open=false; layout(true); } return; } sync(false); makeRoom(); },400);
 
  /* make room: a button the closed dots would sit on (a pop-up's Close or ✕ in the top corner) is moved left until it is clear,

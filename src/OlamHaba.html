@@ -24,7 +24,8 @@ const isK=p=>!!p&&(p.c==='LK'||/^(LK|HEB)\./.test(String(p.id||'')));
 const inK=()=>(A.view==='play'&&isK(A.play))||Date.now()-(OH.kAt||0)<20000;
 const HEB='אבגדהוזחטיכלמנסעפצקרשת';
 const wide=()=>innerWidth>=900;
-const LZ=()=>{ try{ return !!(window.tlCalm&&window.tlCalm()); }catch(e){ return false; } };   /* COINS OFF THE LESSON (OneBite.html): in a lesson the light stays in the Olam Haba column; nothing crosses the lesson */
+const FXO=()=>{ try{ return !!(window.tlEffectsOff&&window.tlEffectsOff()); }catch(e){ return false; } };   /* THE EFFECTS SWITCH (HomePlus.html): effects off = the light rises in its column, nothing flies */
+const LZ=()=>{ try{ return !!(window.tlCalm&&window.tlCalm())||FXO(); }catch(e){ return false; } };   /* COINS OFF THE LESSON (OneBite.html): in a lesson the light stays in the Olam Haba column; nothing crosses the lesson */
 const QZ=()=>{ try{ return !!(window.tlQuiet&&window.tlQuiet()); }catch(e){ return false; } };   /* QUIET MODE (issue #469, OneBite.html): the effort still counts; no light show, surge or chime */
 function ohb(){ const st=A.st; if(!st) return null; const o=st.ohb=st.ohb||{d:'',t:0,k:0,L:0}; if(o.d!==today()){ o.d=today(); o.t=0; o.k=0; } return o; }
 function glow(){ const o=ohb(); if(!o) return .15; return Math.min(1,.15+Math.sqrt(o.t+o.k*5)/14); }
@@ -269,7 +270,7 @@ function link(a,b){ const T=target(); if(!T) return; const L=document.createElem
 let sunAt=0;
 function nextPearl(){ const o=ohb(); if(!o) return 0; o.P=Array.isArray(o.P)?o.P:[]; const i=PEARLS.findIndex((_,j)=>o.P.indexOf(j)<0); const pick=i>=0?i:(o.pn=((o.pn||0)+1)%PEARLS.length); if(i>=0) o.P.push(i); return pick; }
 function busyScreen(){ return !!(document.getElementById('tchb')||document.querySelector('.strec')||document.querySelector('.ohsheet')||document.getElementById('kkov')||(typeof A!=='undefined'&&A.overlay)); }
-function sunrise(k,why,tries,force){ tries=tries||0; if(!shown()||QZ()) return; if(LZ()){ setTimeout(()=>sunrise(k,why,tries,force),1500); return; }   /* waits for the end of the lesson */ if(busyScreen()&&tries<40){ setTimeout(()=>sunrise(k,why,tries+1,force),800); return; }
+function sunrise(k,why,tries,force){ tries=tries||0; if(!shown()||QZ()||FXO()) return; if(LZ()){ setTimeout(()=>sunrise(k,why,tries,force),1500); return; }   /* waits for the end of the lesson */ if(busyScreen()&&tries<40){ setTimeout(()=>sunrise(k,why,tries+1,force),800); return; }
  if(Date.now()-sunAt<(force?8000:20000)) return; sunAt=Date.now(); css2(); const T=target(); const pi=nextPearl(), P=PEARLS[pi]; const o=ohb(); const newOne=o&&o.P.length&&o.P[o.P.length-1]===pi;
  if(!RM()){ const sun=document.createElement('div'); sun.className='oh2sun'; document.body.appendChild(sun); sun.animate([{opacity:0,transform:'translateY(30%)'},{opacity:1,transform:'translateY(0)',offset:.3},{opacity:1,offset:.7},{opacity:0}],{duration:4200,easing:'ease-out'}).onfinish=()=>sun.remove();
   const W=innerWidth, H=innerHeight, N=k?70:46;
