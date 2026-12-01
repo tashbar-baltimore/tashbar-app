@@ -19,6 +19,11 @@ function rcYearStart_(today) { var y = Number(today.slice(0, 4)), mo = Number(to
 function rcDay_(d) { return Utilities.formatDate(d, 'America/New_York', 'yyyy-MM-dd'); }
 function rcSubj_(id) { var p = String(id || '').split('.'); if (p[0] === 'LK' && p[1]) return 'K:' + p[1]; return sgSubjOf_(id); }
 function rcWeek_(ymd) { var p = ymd.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d.toISOString().slice(0, 10); }   /* weeks start on Sunday */
+/* a lesson's name in plain words (never a code on a staff screen); '' when there is no name */
+function rcName_(id, names) { var n = names && names[id] && names[id][0]; if (n) return n;
+  try { var K = (sgpKodeshLessons_() || {}).names || {}; if (K[id]) return K[id]; } catch (e) {}
+  try { if (typeof CI_INDEX !== 'undefined' && CI_INDEX.sk && CI_INDEX.sk[id]) return CI_INDEX.sk[id][0]; } catch (e) {}
+  return ''; }
 function rcMark_(pct) { return pct >= 90 ? 'Excellent' : pct >= 80 ? 'Very good' : pct >= 70 ? 'Good' : pct >= 60 ? 'Developing' : 'Needs support'; }
 function rcCard(token, sid, from, to) {
   tlGuard_(token, sid); sgStaff_(token); sid = String(sid || '');
@@ -57,7 +62,7 @@ function rcCard(token, sid, from, to) {
     var k = x[0], s = S[k] || { n: 0, ok: 0, cn: 0, cok: 0, weeks: {} }, c = /^K:/.test(k) ? (K[k.slice(2)] || {}) : (cells[k] || {}), wv = weekly(s.weeks), m = M[k] || [];
     if (!s.n && !c.level && !m.length) return null;
     var enough = wv.weeks >= RC.MIN_WEEKS && s.n >= RC.MIN_ANSWERS, exp = gNum == null || /^K:/.test(k) ? null : gNum + 1, vs = exp != null && c.level ? c.level - exp : null;
-    return { k: k, name: x[1], level: c.level || 0, vsGrade: vs, now: c.now ? ((names[c.now] && names[c.now][0]) || c.now) : '', mastered: m.length,
+    return { k: k, name: x[1], level: c.level || 0, vsGrade: vs, now: c.now ? rcName_(c.now, names) : '', mastered: m.length,
       answers: s.n, pct: wv.pct, weeks: wv.weeks, checkPct: s.cn ? Math.round(100 * s.cok / s.cn) : null, checks: s.cn,
       mark: enough && wv.pct != null ? rcMark_(wv.pct) : '', early: !enough };
   }).filter(Boolean);
