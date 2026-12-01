@@ -47,7 +47,15 @@ body.in .hud{ opacity:0; pointer-events:none; transform:translateY(20px); }
 #board .me p{ margin:0 0 8px; font-size:16px; }
 #board .bar{ height:14px; border-radius:999px; background:rgba(255,255,255,.12); overflow:hidden; box-shadow:inset 0 0 0 1px rgba(246,227,176,.4); }
 #board .bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#C9A6FF,#F6E3B0); transition:width .8s ease; }
-#board .x{ position:absolute; top:12px; right:12px; }
+#board .x{ position:absolute; top:12px; right:12px; z-index:3; }   /* above the title, so a tap on the X always closes the board */
+/* the banners glow softly (M. Heinemann 2026-12-01: "make the house banners kind of like glowing a little bit"); the house in the lead glows a little more */
+#board .house img{ filter:drop-shadow(0 0 6px rgba(246,227,176,.55)) drop-shadow(0 0 16px rgba(246,227,176,.25)); animation:k-glow 3.2s ease-in-out infinite; }
+#board .house:nth-child(2) img{ animation-delay:-1.1s } #board .house:nth-child(3) img{ animation-delay:-2.2s }
+#board .house.lead img{ animation-name:k-glow-lead; }
+@keyframes k-glow{ 50%{ filter:drop-shadow(0 0 10px rgba(246,227,176,.85)) drop-shadow(0 0 26px rgba(246,227,176,.4)); } }
+@keyframes k-glow-lead{ 0%,100%{ filter:drop-shadow(0 0 10px rgba(246,227,176,.8)) drop-shadow(0 0 24px rgba(246,227,176,.4)); } 50%{ filter:drop-shadow(0 0 16px rgba(255,240,200,1)) drop-shadow(0 0 40px rgba(246,227,176,.6)); } }
+@media (prefers-reduced-motion: reduce){ #board .house img{ animation:none } }
+
 #gemPop{ position:fixed; z-index:31; right:70px; top:64px; font:800 18px/1 system-ui,sans-serif; color:var(--gold1); text-shadow:0 0 10px rgba(246,227,176,.8); pointer-events:none; opacity:0; transition:opacity .3s, transform .9s; }
 #gemPop.on{ opacity:1; transform:translateY(-14px); }
 @media (max-width:600px){ #board .houses{ gap:6px } #board .house span{ font-size:11px } }

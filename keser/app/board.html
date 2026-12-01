@@ -31,7 +31,13 @@ h1{ margin:0; font-size:clamp(36px,6vw,84px); line-height:1; }
 .full{ position:fixed; z-index:5; right:16px; bottom:16px; }
 @media (max-height:900px){ .logo{ display:none } }
 @media (max-width:600px){ .house img{ width:100%; height:auto; } }
-@media (prefers-reduced-motion: reduce){ .house.lead::before,.house.up b{ animation:none } .house{ transition:none } }
+/* the banners glow softly (M. Heinemann 2026-12-01); the house in the lead glows a little more */
+.house img{ filter:drop-shadow(0 0 8px rgba(246,227,176,.55)) drop-shadow(0 0 22px rgba(246,227,176,.25)); animation:k-glow 3.2s ease-in-out infinite; }
+.house:nth-child(2) img{ animation-delay:-1.1s } .house:nth-child(3) img{ animation-delay:-2.2s }
+.house.lead img{ animation-name:k-glow-lead; }
+@keyframes k-glow{ 50%{ filter:drop-shadow(0 0 14px rgba(246,227,176,.85)) drop-shadow(0 0 34px rgba(246,227,176,.4)); } }
+@keyframes k-glow-lead{ 0%,100%{ filter:drop-shadow(0 0 14px rgba(246,227,176,.8)) drop-shadow(0 0 32px rgba(246,227,176,.4)); } 50%{ filter:drop-shadow(0 0 22px rgba(255,240,200,1)) drop-shadow(0 0 54px rgba(246,227,176,.6)); } }
+@media (prefers-reduced-motion: reduce){ .house.lead::before,.house.up b,.house img{ animation:none } .house{ transition:none } }
 </style>
 </head>
 <body data-academy>
