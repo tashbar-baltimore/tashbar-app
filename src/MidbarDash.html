@@ -12,7 +12,9 @@
    Grade 2 and up only (the Pavilion's own rule); K-1 never sees it. No slash-slash comments in this file. */
 (function(){
 if(typeof window==='undefined'||window.tlMidbarDash) return;
-var SRC='/games/midbar-dash/index.html', OV='mdashov';
+/* HoS 2026-12-01 ("sink all of our focus into the 3D games ... do it all"): the door opens MIDBAR DASH 3D (/games/midbar-3d/, docs/games/midbar-3d.md).
+   It shares Midbar Dash's learning engine, save and messages. A computer that cannot show 3D (the game says fail: webgl) gets the painted 2D game instead. */
+var SRC3='/games/midbar-3d/index.html', SRC2='/games/midbar-dash/index.html', SRC=SRC3, OV='mdashov';
 /* which worlds have every recorded clip (the same as CLIPS_READY in web/games/midbar-dash/data.js; tests/lib/midbardash.js checks they match).
    Until a world is ready, real boys see "Coming soon" for it; TEST- boys play it silent. */
 window.TL_DASH_CLIPS={W1:false,W2:false,W3:false,W4:false,W5:true,W6:true};
@@ -42,7 +44,8 @@ function css(){ if(document.getElementById('mdash-css')) return; var s=document.
  '@keyframes mdash-spin{to{transform:rotate(360deg)}}'+
  '@media (prefers-reduced-motion:reduce){#'+OV+' .mdash-sand{animation:none}}';
  document.head.appendChild(s); }
-function open(){ if(!ok()) return; close(true); css(); var k=K(); S.open=true; S.ready=false; S.spoken={};
+function open(){ if(!ok()) return; close(true); css(); SRC=window.TL_DASH_2D?SRC2:SRC3;   /* TL_DASH_2D: the painted 2D game (its own tests; one line to go back) */
+  var k=K(); S.open=true; S.ready=false; S.spoken={};
   var ov=document.createElement('div'); ov.id=OV; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Midbar Dash');
   ov.innerHTML='<div class="mdash-bar"><b>Midbar Dash</b>'+(k?k.x('data-mdash="x"','',(k.WORDS&&k.WORDS.close)||'Close'):'<button type="button" data-mdash="x" aria-label="Close">✕</button>')+'</div>'+
    '<div class="mdash-box"><iframe title="Midbar Dash" sandbox="allow-scripts" allow="autoplay" referrerpolicy="no-referrer"></iframe>'+cover(false)+'</div>';
@@ -77,7 +80,7 @@ window.addEventListener('message',function(e){ try{
   if(d.t==='hello'){ var sk=s.skills||{}; send({t:'init',p:s.dash||null,test:isTest(s),sound:!(typeof SND!=='undefined'&&SND&&SND.on===false),reduce:!!(window.SHK&&SHK.reduce)||matchMedia('(prefers-reduced-motion: reduce)').matches,
     focus:!!s.dashFocus,grade:String(grade()),mastered:Object.keys(sk).filter(function(k){ return /^LK\.KRI\./.test(k)&&sk[k]&&sk[k].m; })}); return; }
   if(d.t==='ready'){ S.ready=true; clearTimeout(S.coverT); showCover(null); try{ S.frame.focus(); }catch(x){} return; }
-  if(d.t==='fail'){ showCover(true); return; }
+  if(d.t==='fail'){ if(d.why==='webgl'&&SRC!==SRC2){ SRC=SRC2; retry(); return; } showCover(true); return; }   /* no 3D on this computer: the 2D game */
   if(d.t==='close'){ close(); return; }
   if(d.t==='done'){ if(s.dash&&typeof s.dash==='object'){ s.dash.ld=Date.now(); later('saveT',800); } return; }   /* a finished run: his list (if his rebbe put Midbar Dash on it) ticks it off */
   if(d.t==='save'){ var p=d.p; if(!p||typeof p!=='object'||Array.isArray(p)) return; var j=''; try{ j=JSON.stringify(p); }catch(x){ return; } if(j.length>4000) return; var ld=s.dash&&s.dash.ld; s.dash=JSON.parse(j); if(ld) s.dash.ld=ld; later('saveT',4000); return; }

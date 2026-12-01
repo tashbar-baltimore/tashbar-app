@@ -5,7 +5,7 @@
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
 import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
-import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
+import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT, setLook } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl, pic } from './art.js';
@@ -39,6 +39,9 @@ export const T = {
   fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
   daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.',
   focusGo: 'Pick a door, then press Go.', end: 'Great run! You reached the camp.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
+  scrollBtn: '📜 Zeidy’s scroll', scroll: 'Zeidy’s scroll: every sound you have read.', scrollKey: 'Gold sounds are strong. Keep reading the others!', scrollNone: 'Read your first sound to start the scroll!',
+  badges: 'Your badges', badgeNew: 'New badge: {b}!',
+  camelBtn: '🐪 Camel & trail', camel: 'Dress your camel. Pick your trail of light.', trailH: 'Trail of light', glowH: 'Camel glow', blanketH: 'Saddle blanket',
   camp: 'Your camp! Spend your light to build it.', campBtn: '⛺ My camp', campCan: 'You have light to build your camp!',
   soon: 'Coming soon', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
 };
@@ -110,7 +113,7 @@ async function goWorld(wid) { if (S.world === wid) return; if (!S.stand) await w
 
 /* ---------------- title, worlds, levels ---------------- */
 function title() {
-  stopRun(); titleMode(); const lid = LE.current(S.p), ok = playable(lid), lv = D.level(lid), w = worldObj(lv.world);
+  closeCamp(); stopRun(); titleMode(); const lid = LE.current(S.p), ok = playable(lid), lv = D.level(lid), w = worldObj(lv.world);
   const lost = S.p.r0 ? friends().filter((id) => freed().indexOf(id) < 0) : [];
   const tiles = RUNNERS.map((id) => { const on = id === S.rn, lk = lost.indexOf(id) >= 0, img = cheerImg(id);
     return lk ? '<button type="button" class="tlk tlk-tile m3-lost" disabled aria-disabled="true">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + K.pill('lock', '🔒 Lost') + '</button>'
@@ -121,7 +124,7 @@ function title() {
     '<div class="m3-row">' + K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', starTxt(LE.stars(S.p, lid))) + K.pill('rank', '✨ ' + (S.p.lt || 0) + ' light') + (S.focus ? K.pill('now', 'Calm run is on') : '') + (ok ? '' : K.pill('lock', T.soon)) + '</div>' +
     '<div class="m3-row">' + (ok ? K.main('Play', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') +
     (fi.n && ok ? K.quiet('🛠️ ' + T.fix + ' · ' + fi.n, 'data-m3="fix"') : '') + (di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-m3="daily"') : '') +
-    K.quiet(T.campBtn, 'data-m3="camp"') + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-m3="calm"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
+    K.quiet(T.campBtn, 'data-m3="camp"') + K.quiet(T.scrollBtn, 'data-m3="scroll"') + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-m3="calm"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
   say(S.focus ? T.titleCalm : T.title);
 }
 function worlds(again) {
@@ -168,13 +171,14 @@ async function startFix() { const lid = LE.current(S.p); if (!playable(lid)) ret
 async function startDaily() { const lid = LE.current(S.p); if (!playable(lid)) return title(); say(T.dailyGo); const run = new LE.Run(S.p, lid, Date.now(), { focus: S.focus, daily: true }); await runScene({ run, lid, daily: true }); }
 async function startPlace() { const pl = new LE.Place(S.p, S.mastered, {}); await runScene({ place: pl, lid: 'W1.1' }); }
 async function runScene(o) {
+  closeCamp();   /* a run never starts under his camp */
   const lid = o.lid, wid = worldOf(lid), lv = D.level(lid);
   screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">Getting the path ready…</p></div></div>', 'loading');
   const fr = o.place ? [] : freed(); if (!S.stand) await whenAll(['dash-ride-' + S.rn].concat(fr.map((id) => 'dash-run-' + id)), 4000);
-  await goWorld(wid); setRunner(S.rn, D); setFriends(fr);
+  await goWorld(wid); setRunner(S.rn, D); setFriends(fr); applyLook(); const badges0 = badgesHave();
   const focus = S.focus && !o.place, stormOn = !focus && !o.place && !o.fix;
   RC = { o, src: o.place || o.run, lid, wid, n: 0, total: o.run ? o.run.plan.queue.length : 14, pts: 0, combo: 0, best: 0, phase: '', learned: [], missed: [], seals: 0, okN: 0, esc: null, escDone: false, chestDue: false, ended: false,
-    place: !!o.place, fix: !!o.fix, daily: !!o.daily, focus, stormOn, boss: !!(lv && lv.boss), seenKind: {}, cur: null, lastLane: -1, quick: 0 };
+    place: !!o.place, fix: !!o.fix, daily: !!o.daily, focus, stormOn, badges0, boss: !!(lv && lv.boss), seenKind: {}, cur: null, lastLane: -1, quick: 0 };
   begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? 9 : 13.5 }); R.paused = true; R.storm = stormOn ? 0.12 : 0;
   AU.play(wid, focus); AU.gold = false;
   const go = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
@@ -308,7 +312,7 @@ function endRun() {
   if (wdone && r.who) setFriends(freed());
   const sg = cropUrl('dash-stars', [0, 0, 512, 512]), so = sg && cropUrl('dash-stars', [512, 0, 512, 512]);
   const stars = st ? '<div class="m3-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map((k) => '<i class="' + (k < st ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < st ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>').join('') + '</div>' : '';
-  const its = D.level(rc.lid).items, mt = its.filter((i) => LE.met(S.p, i)).length;
+  const its = D.level(rc.lid).items, mt = its.filter((i) => LE.met(S.p, i)).length, newB = BADGES.filter((b) => badgesHave().indexOf(b.id) >= 0 && (rc.badges0 || []).indexOf(b.id) < 0); if (newB.length) LOG.push({ k: 'badge', ids: newB.map((b) => b.id) });
   setTimeout(() => {
     screen('<div class="m3-scr m3-end"><div class="m3-card">' + '<h2 class="m3-h">' + E(fin.daily ? T.daily + ' done!' : fin.fix ? T.fix : T.end) + '</h2>' + stars +
       (fin.fix ? '<p class="m3-line">🛠️ ' + (fin.fixed.length ? E(T.fixDone) + ' ' + fin.fixed.map((i) => he(D.items[i].kind === 'order' ? D.items[i].tiles[0] : D.items[i].he)).join(' ') + '!' : E(T.fixMore)) + '</p>' : '') +
@@ -318,6 +322,7 @@ function endRun() {
       (freed().length && !wdone ? '<p class="m3-line">Your caravan: ' + freed().map((id) => E(NAMES[id])).join(', ') + '</p>' : '') +
       (learned.length ? '<p class="m3-line">Today you freed:</p><div class="m3-row">' + learned.map((i) => K.pill('now', D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he)).join('') + '</div>' : '') +
       (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? '<p class="m3-line">' + E(T.fixAsk) + '</p>' : '') +
+      newB.map((b) => '<p class="m3-line m3-unlock">' + b.icon + ' ' + E(T.badgeNew.replace('{b}', b.name)) + '</p>').join('') +
       (campCan() ? '<p class="m3-line">⛺ ' + E(T.campCan) + '</p>' : '') +
       '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet(T.campBtn, 'data-m3="camp"') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
     UI.querySelectorAll('.m3-row .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
@@ -374,6 +379,11 @@ UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.clo
   if (a === 'howto') { const d = document.getElementById('howto'); if (d) d.remove(); R.paused = false; return; }
   if (a === 'go') { steer(0); return; }
   if (a === 'camp') { VQ.clear(); return openCamp(); }
+  if (a === 'scroll') { VQ.clear(); return scrollScreen(); }
+  if (a === 'camel') return camelCard();
+  if (a === 'camelx') { const c = document.getElementById('camel'); if (c) c.remove(); return; }
+  if (a === 'tr') { const id = b.getAttribute('data-id'); if (D.trails.some((t) => t.id === id && t.at <= (S.p.lt || 0))) { S.p.tr = id; save(); applyLook(); } return camelCard(); }
+  if (a === 'tz') { treasure(b.getAttribute('data-id')); return camelCard(); }
   if (a === 'campback') { closeCamp(); return title(); }
   if (a === 'close') return post({ t: 'close' });
 });
@@ -398,7 +408,7 @@ const campCode = (b) => CAMP_ITEMS.map((it) => Math.min(CAMP_MAX_LEVEL, b[it.id]
 function campCan() { const b = campBuilt(), L = lightLeft(); return CAMP_ITEMS.some((it) => (b[it.id] | 0) < CAMP_MAX_LEVEL && L >= it.cost[b[it.id] | 0]); }
 async function openCamp() {
   stopRun(); closeCamp(); S.screen = 'camp'; const me = {};
-  screen('<div id="campui"></div><div id="campback">' + K.back('data-m3="campback"', '', K.young(S.grade)) + '</div>' + toolsHtml(), 'camp'); say(T.camp);
+  screen('<div id="campui"></div><div id="campback">' + K.back('data-m3="campback"', '', K.young(S.grade)) + K.quiet(T.camelBtn, 'data-m3="camel"') + '</div>' + toolsHtml(), 'camp'); say(T.camp);
   const bases = CAMP_ART.map((n) => n.replace(/-\d+$/, '')).filter((b, i, a) => a.indexOf(b) === i);
   if (!S.stand) await whenAll(bases, 6000); if (S.screen !== 'camp') return;
   const art = {}; CAMP_ART.forEach((n) => { const im = pic(n); if (im) art[n] = im; });
@@ -409,6 +419,53 @@ async function openCamp() {
   CAMP = me; me.c = c; c.ready.then(() => { if (CAMP === me) me.ok = true; });
 }
 function closeCamp() { if (!CAMP) return; const c = CAMP.c; CAMP = null; try { c.dispose(); } catch (e) { /* fine */ } resize(); setQuality(V.q); }
+
+/* ---------------- WHAT HE COLLECTS (round 4): his camel's glow and saddle blanket, his trail of light, Zeidy's scroll, badges ----------------
+   Treasures and trails come from data.js (the same as Midbar Dash's Treasure Tent: tb = owned, eq = worn, tr = his trail); bought with light left, in his camp only. */
+const owned = () => String(S.p.tb || '').split(',').filter(Boolean);
+const worn = (k) => (S.p.eq || {})[k] || '';
+function applyLook() { const g = D.treasures.filter((x) => x.id === worn('c'))[0], b = D.treasures.filter((x) => x.id === worn('b'))[0]; setLook({ trail: S.p.tr || 'gold', glow: g ? g.col : null, blanket: b ? b.cols : null }); }
+function treasure(id) { const x = D.treasures.filter((q) => q.id === id)[0]; if (!x) return; S.p.eq = S.p.eq || {};
+  if (owned().indexOf(id) >= 0) { S.p.eq[x.kind] = S.p.eq[x.kind] === id ? '' : id; }
+  else { if (lightLeft() < x.cost) return; S.p.ls = Math.min(99999, (S.p.ls || 0) + x.cost); S.p.tb = owned().concat(id).join(','); S.p.eq[x.kind] = id; LOG.push({ k: 'treasure', id, cost: x.cost }); AU.fanfare(); }
+  save(); applyLook(); if (CAMP && CAMP.c) CAMP.c.setLight(lightLeft()); }
+const hexOf = (n) => '#' + ('00000' + (n >>> 0).toString(16)).slice(-6);
+const TRAILCOL = { gold: '#F5B83D', stars: '#F4F1FF', sky: '#7FB8FF', comet: '#FF8A3D', crown: 'linear-gradient(90deg,#F5B83D,#E070B0,#7FB8FF)' };
+function camelCard() {
+  const old = document.getElementById('camel'); if (old) old.remove(); const L = lightLeft(), lt = S.p.lt || 0, own = owned();
+  const sw = (bg) => '<i class="m3-sw" style="background:' + bg + '"></i>';
+  const trails = D.trails.map((t) => { const open = t.at <= lt, on = (S.p.tr || 'gold') === t.id;
+    return '<button type="button" class="tlk tlk-tile' + (on ? ' m3-pick' : '') + '"' + (open ? ' data-m3="tr" data-id="' + t.id + '" aria-pressed="' + on + '"' : ' disabled aria-disabled="true"') + '>' + sw(TRAILCOL[t.id] || '#F5B83D') + '<b>' + E(t.name) + '</b>' + (on ? K.pill('now', 'On') : open ? '' : K.pill('lock', '🔒 ' + t.at + ' light')) + '</button>'; }).join('');
+  const tz = (kind) => D.treasures.filter((x) => x.kind === kind).map((x) => { const has = own.indexOf(x.id) >= 0, on = worn(kind) === x.id, can = has || L >= x.cost;
+    return '<button type="button" class="tlk tlk-tile' + (on ? ' m3-pick' : '') + '"' + (can ? ' data-m3="tz" data-id="' + x.id + '" aria-pressed="' + on + '"' : ' disabled aria-disabled="true"') + '>' + sw(kind === 'c' ? hexOf(x.col) : 'linear-gradient(90deg,' + x.cols.join(',') + ')') + '<b>' + E(x.name) + '</b>' +
+      (on ? K.pill('now', 'Wearing') : has ? K.pill('rank', 'Yours') : K.pill(can ? 'rank' : 'lock', '✨ ' + x.cost)) + '</button>'; }).join('');
+  const d = document.createElement('div'); d.id = 'camel'; d.className = 'm3-scr m3-top';
+  d.innerHTML = '<div class="m3-card m3-wide"><p class="m3-line">' + E(T.camel) + '</p><div class="m3-row">' + K.pill('rank', '✨ ' + L + ' light') + '</div>' +
+    '<p class="m3-line"><b>' + E(T.trailH) + '</b></p><div class="m3-grid">' + trails + '</div><p class="m3-line"><b>' + E(T.glowH) + '</b></p><div class="m3-grid">' + tz('c') + '</div>' +
+    '<p class="m3-line"><b>' + E(T.blanketH) + '</b></p><div class="m3-grid">' + tz('b') + '</div><div class="m3-row">' + K.main('Done', 'data-m3="camelx"') + '</div></div>';
+  UI.appendChild(d); say(T.camel);
+}
+/* badges: worked out from what he has done (nothing extra saved), so they never go away */
+const BADGES = [
+  { id: 's1', icon: '🌱', name: 'First sound', ok: (c) => c.met >= 1 }, { id: 's10', icon: '📗', name: '10 sounds', ok: (c) => c.met >= 10 }, { id: 's50', icon: '📘', name: '50 sounds', ok: (c) => c.met >= 50 },
+  { id: 's150', icon: '📚', name: '150 sounds', ok: (c) => c.met >= 150 }, { id: 's300', icon: '🎓', name: '300 sounds', ok: (c) => c.met >= 300 },
+  { id: 'l100', icon: '✨', name: '100 light', ok: (c) => c.lt >= 100 }, { id: 'l500', icon: '🌟', name: '500 light', ok: (c) => c.lt >= 500 }, { id: 'l1000', icon: '☀️', name: '1,000 light', ok: (c) => c.lt >= 1000 },
+  { id: 'camp', icon: '⛺', name: 'Camp builder', ok: (c) => c.built >= 5 },
+].concat(['W1', 'W2', 'W3', 'W4', 'W5', 'W6'].map((w) => ({ id: w, icon: '🏆', name: (worldObj(w) || {}).name || w, ok: () => wDone(w) })));
+function badgeCount() { return { met: Object.keys(D.items).filter((i) => LE.met(S.p, i)).length, lt: S.p.lt || 0, built: String(S.p.cb || '').split('').reduce((a, n) => a + (+n || 0), 0) }; }
+function badgesHave() { const c = badgeCount(); return BADGES.filter((b) => b.ok(c)).map((b) => b.id); }
+const heOf = (it) => it.kind === 'order' ? it.tiles[0] + ' …' : it.he || it.name;
+function scrollScreen() {
+  const have = badgesHave(), seen = {}; let any = 0;
+  const worlds = D.worlds.map((w) => { const ids = []; w.levels.forEach((l) => l.items.forEach((i) => { if (!seen[i] && D.items[i] && LE.met(S.p, i)) { seen[i] = 1; ids.push(i); } })); any += ids.length; if (!ids.length) return '';
+    return '<p class="m3-line"><b>' + E(w.name) + '</b> · ' + ids.length + '</p><div class="m3-row m3-scroll">' + ids.map((i) => K.pill((LE.strength(S.p, i) | 0) >= 4 ? 'rank' : 'prog', heOf(D.items[i]))).join('') + '</div>'; }).join('');
+  const zu = cropUrl('dash-zeidy', [512, 0, 512, 512]);
+  screen('<div class="m3-scr m3-top">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide m3-scrollcard">' + (zu ? '<img class="m3-zeidy" src="' + zu + '" alt="Zeidy Shlomo waves">' : '') +
+    '<p class="m3-line">' + E(any ? T.scroll : T.scrollNone) + '</p><p class="m3-line"><b>' + E(T.badges) + '</b></p><div class="m3-row">' +
+    BADGES.map((b) => K.pill(have.indexOf(b.id) >= 0 ? 'now' : 'lock', (have.indexOf(b.id) >= 0 ? b.icon : '🔒') + ' ' + b.name)).join('') + '</div>' + (any ? '<p class="m3-line">' + E(T.scrollKey) + '</p>' + worlds : '') + '</div>' + toolsHtml() + '</div>', 'scroll');
+  UI.querySelectorAll('.m3-scroll .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
+  say(any ? T.scroll : T.scrollNone);
+}
 
 /* ---------------- the loop ---------------- */
 let last = performance.now(), fpsAcc = 0, fpsN = 0, lowT = 0, highT = 0; const TEST = { fixed: false, steps: 1, auto: null, autoPlan: '', moment: '', finale: false };
@@ -452,5 +509,5 @@ window.MD3 = { S, R, P, T, V, get RC() { return RC; }, D, LE, title, worlds, lev
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },
-  camp: () => openCamp(), get CAMP() { return CAMP && CAMP.ok ? CAMP.c : null; }, campCode: () => S.p.cb || '', lightLeft,
+  camp: () => openCamp(), scroll: () => scrollScreen(), camelCard: () => camelCard(), badges: () => badgesHave(), get CAMP() { return CAMP && CAMP.ok ? CAMP.c : null; }, campCode: () => S.p.cb || '', lightLeft,
   wall: () => curWall(), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };

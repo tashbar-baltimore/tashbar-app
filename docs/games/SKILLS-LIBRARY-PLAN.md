@@ -1,0 +1,112 @@
+# The 3D Skills Library: the game plan (2026-12-01)
+
+> **The HoS, in his words (2026-12-01):** "I want to make crazy high end updated games that are of similar educational level than TorahGames.org ... obviously we need 2027 AI power and graphics ... a game plan on building a skills library using 3D high interest gaming to ensure the child gets the info by bypassing the normal limitations he may have. So it's a real special ed resource. First focusing on Kodesh skills, then general studies and other skills."
+>
+> Earlier (2026-11-30, Midbar Dash): "help kids who need special education, have a hard time sitting down, focusing, retention ... deeply educational. It has to build skills up. Comprehensive."
+
+**The one line we check everything against:** *a library of high-end 3D games where every skill (Kodesh first) is taught and kept, so a boy who struggles to sit, focus or remember still learns it, and his rebbe can see that he did.*
+
+Midbar Dash 3D is the first piece. Everything below grows from what it already proved.
+
+---
+
+## 1. What makes it a special-ed resource (not just a fun game)
+
+Every game in the library follows these rules. They are the "bypass" the HoS asked for.
+
+| A boy's limitation | What every game does about it |
+|---|---|
+| Can't sit still | He **moves** the whole time (runs, jumps, steers, builds); the learning is inside the movement, never a quiz screen in between. Runs are 3 to 5 minutes. |
+| Can't focus | **One thing to read at a time**, big and clear. The exciting part (a waterfall leap, a boulder chase) opens **only** by reading right, so attention and learning are the same act. |
+| Doesn't remember | A **memory engine** (already built for Kriah: strength 0-5 per item, spaced review, the Fix-It Tent, the Daily Gate) brings each item back just before he would forget it. A skill counts as known only after it has held over days. |
+| Reading is hard | He **hears** the rebbe's recordings and **sees** pictures with every new item; "meet" cards before he is asked; "How to do it" after every miss. |
+| Gives up after failing | **No losing.** A miss shows him how, then lets him try again; he is never sent back, never sees red X's or "game over". |
+| Overwhelmed by speed or noise | **Calm run** (slower, two choices, press Go), **Reduce motion**, sound off; a rebbe can switch Calm run on for a boy. |
+| Different starting points | **Placement** finds his level in two minutes; the game starts there. |
+| Needs a reason to come back | **His own world** grows only from reading: his camp, his camel, trails of light, Zeidy's scroll, badges, friends he frees. No money, nothing bought with dollars, no comparing with other boys. |
+
+**Accommodation profile (to build in phase 1):** one setting card per boy, set by his rebbe or the resource room: pace, number of choices, audio support always on, larger text, tap-only (no swipe), session length, which skills to focus on. Every game reads the same card.
+
+## 2. How it is built: one engine, many games
+
+Building each game from scratch would take years. Instead, three layers, each built once:
+
+1. **The skill engine** (today: `learn.js`). Knows the skill map (what comes before what), every item, his strength on each, what to teach next, what to review, and writes every answer as evidence for the rebbe. Phase 1 turns it from "Kriah only" into a general engine that takes any **skill pack**.
+2. **Skill packs.** Data only: the items, their pictures and recordings, the question kinds for them (hear it, look-alikes, name it, build it, meaning, put in order, sort it, match it), and "How to do it" for each. A Kodesh pack is written with a rebbe; a rebbe reviews it after it is live (school rule).
+3. **Game shells.** The 3D worlds. Any skill pack can run in any shell that fits its question kinds. So a new shell makes every pack more fun, and a new pack instantly has every shell.
+
+| Shell (3D) | What he does | Best for | Status |
+|---|---|---|---|
+| **Runner** (Midbar Dash 3D) | Runs through the right door, chest, slope, ledge | Telling look-alikes apart, sound-to-symbol, quick recall | Built |
+| **Builder** (his camp) | Spends what he earned to build his world | Motivation between runs | Built |
+| **Quest town** | Walks a 3D town, talks to characters, solves small jobs (bring the right item, open the right shop) | Meaning, vocabulary, Chumash words, halacha cases | Phase 2 |
+| **Sequence / build-it** | Puts pieces in order to build a bridge, a train, a Mishkan model | Order (siddur, steps of a mitzvah, events of a parsha, math steps) | Phase 2 |
+| **Rhythm** | Taps or chants on the beat | Fluency: reading a line smoothly, trop, times tables | Phase 3 |
+| **Racer / sports** | Races or plays a sport where right answers give speed | Facts at speed (math facts, word meanings) | Phase 3 |
+| **Sort station** | Sorts things on a moving belt or into bins | Categories (brachos on foods, kosher signs, parts of speech) | Phase 2 |
+
+## 3. The library, in order (Kodesh first)
+
+Each strand is a skill pack. A strand goes to the next only after real boys have proved the one before (section 5).
+
+**Kodesh**
+1. **Kriah** (letters, nekudos, blending, tricky look-alikes, siddur words): Midbar Dash 3D. Done except the rebbe's recordings.
+2. **Siddur fluency**: reading real tefillos smoothly (runner + rhythm), building from Kriah's last world.
+3. **Brachos**: which bracha on which food, rishonah and acharonah (sort station + quest town shops).
+4. **Chumash words**: the most common words, shorashim, prefixes and suffixes (ו, ה, ב, ל, ־תי, ־ו ...) (quest town + runner).
+5. **Parsha**: the story in order, who, where (sequence + quest town), matching what the class learns each week.
+6. **Rashi script**, then **Mishnah/Gemara words and Aramaic** (runner + quest).
+7. **Yomim Tovim and everyday halacha** (quest town cases).
+
+**General studies**
+1. **English phonics and reading fluency** (the runner works as-is with an English pack).
+2. **Math facts**, then **place value**, then **fractions** (racer, sequence, builder).
+3. **Spelling and vocabulary** (runner, quest).
+4. **Maps and timelines** for history and geography (quest town on a real map; the school's visual-support rules).
+
+**Other skills**
+- **Executive function**: planning a route, managing time in a run (built into shells).
+- **Middos and social scenes**: what would you do (quest town characters), written with the HoS.
+- **Life skills**: money and time (the Canteen already teaches money).
+
+## 4. The 2027 power (AI and graphics)
+
+| Power | What it gives the boy | Status / decision |
+|---|---|---|
+| Real-time 3D in the browser (three.js) | Console-like worlds on a school Chromebook, no install | In use. Needs a real Chromebook check. |
+| AI pictures (the HoS's image account) | Painted characters, worlds, props, all in the shared `art/` library | In use (orders 1-8). The boys and Zeidy are these pictures today. |
+| AI 3D models (Meshy) | Real 3D boys who turn, run toward us and wave | Parked to about 2026-12-08 (`docs/3d/MODEL-PROFILE.md`). Until then the AI pictures stand in. |
+| **Speech recognition: he reads aloud, the game listens** | The biggest leap for Kriah and fluency: he *reads* instead of only tapping, and gets help on the exact sound he missed | **HoS decision**: boys' voices are sensitive; it must run without storing recordings. Test first with a few boys. |
+| Adaptive engine | Every game adjusts to him from his own answers | In use (Kriah); phase 1 makes it general. |
+| AI voice for English lines | Instructions read to him | In use (the app's voice). **Never** a computer voice for a Hebrew sound: those are the rebbe's recordings. |
+| AI helper character (Zeidy) | Encouragement and hints | Scripted lines only, written and checked; no open chat for boys unless the HoS decides otherwise. |
+| AI building help (Claude) | Fast building of new packs and shells | In use. Each pack still gets a rebbe's review. |
+
+## 5. Proof: how we know it works
+
+- Every answer is already saved as evidence (`KRI.DASH.*`); the rebbe's view shows each boy's strong and weak items.
+- For each strand, a **pilot**: 5 to 10 boys (with the resource room), 2 to 3 weeks. Measure: minutes played without being told, accuracy, and **retention** (a short check one week later, without the game).
+- A strand moves forward only when the pilot shows boys keep what they learned.
+
+## 6. The phases
+
+| Phase | When (aim) | What |
+|---|---|---|
+| **0. Midbar Dash 3D live** | December 2026 | Rebbe records World 1; real Chromebook check; it opens behind the Midbar Dash door (done, held until the recordings); pilot with a few boys. Round 4 (collect: camel, trails, Zeidy's scroll, badges) in progress. |
+| **1. The engine** | January 2027 | General skill engine and skill-pack format; the accommodation profile card; Siddur fluency pack in the runner. |
+| **2. New shells** | February to March 2027 | Quest town, sequence, sort station; Brachos and Chumash-words packs. Real 3D boys (Meshy) if the profile is approved. |
+| **3. General studies** | Spring 2027 | English phonics pack (runner), math facts (racer); rhythm shell for fluency. |
+| **4. The library** | 2027-28 | One door for the whole library in the app; a rebbe picks strands per boy; more packs each month. |
+
+## 7. Decisions only the HoS can make
+
+1. **After Kriah, which Kodesh strand first?** Recommendation: Siddur fluency (it builds straight on Kriah and helps every boy daily), then Brachos.
+2. **Speech recognition** (boys read aloud to the game): yes to a small test?
+3. **Recordings**: who records the rebbe's clips, and when (World 1 first).
+4. **Pilot boys**: which 5 to 10 boys, with whom in the resource room.
+5. **Real 3D models** (Meshy, a paid tool): go ahead around 2026-12-08?
+6. **Where the library lives in the app** (one door, per the One Door rules).
+
+## 8. Rules every game keeps
+
+School picture rules (boys and men only, modest, no text in pictures, cast look the same, every item in `art/` with a catalog row); never the Divine Name; Kodesh reviewed by a rebbe after it is live; no money; buttons only from the kit; no real student data in the repository; every English line short; Reduce motion respected; speed checked on a Chromebook; nothing copied from TorahGames.org or any other game (names, art, levels, look, sounds).

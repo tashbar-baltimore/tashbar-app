@@ -225,6 +225,7 @@ module.exports.page = async function (pg, map) {
     const o = await pg.evaluate(async (KM) => {
       const sleep = ms => new Promise(r => setTimeout(r, ms)), o = { bad: [] }, bad = m => o.bad.push(m), K = window.SHK;
       if (!window.tlMidbarDash || !K) { o.missing = true; return o; }
+      window.TL_DASH_2D = true;   /* this test plays the painted 2D game through the door; the door's own game is Midbar Dash 3D (checked below and in tests/lib/midbar3d.js) */
       const keep = { st: A.st, view: A.view, map: window.TL_MAP, ev: SRV.pendingEv ? SRV.pendingEv.slice() : null, wd: K.workDone, save: window.saveStudent };
       let saves = 0; window.saveStudent = function () { saves++; };
       const READ = Object.keys(BANK_ALL).filter(id => /^READ\./.test(id) && BANK_ALL[id].name);
@@ -291,6 +292,7 @@ module.exports.page = async function (pg, map) {
         if (await reopen()) { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await sleep(60); if (document.getElementById('mdashov')) bad('Escape did not remove the game window'); if (!document.getElementById('shk-games')) bad('Escape in the game must close only the game, not the Pavilion'); } else bad('could not reopen the game');
         if (await reopen()) { K.close('games', 'home'); await sleep(60); if (document.getElementById('mdashov')) bad('leaving the Pavilion did not remove the game window'); }
         if (await reopen()) { document.body.classList.add('yc-lock'); const gone = await until(() => !document.getElementById('mdashov'), 2000); document.body.classList.remove('yc-lock'); if (!gone) bad('class time did not remove the game window'); }
+        window.TL_DASH_2D = false; if (await reopen()) { const f3 = frame(); if (!f3 || !/\/games\/midbar-3d\/index\.html/.test(f3.getAttribute('src') || '')) bad('the door must open Midbar Dash 3D (got ' + (f3 && f3.getAttribute('src')) + ')'); window.tlMidbarDash.close(true); } window.TL_DASH_2D = true;
         if (!(window.TL_DOORS && TL_DOORS.games && /#mdashov/.test(TL_DOORS.games.ov) && /\[data-dash\]/.test(TL_DOORS.games.sel))) bad('the class-time games door does not cover Midbar Dash');
       } catch (e) { bad('crashed: ' + (e && e.stack || e)); }
       finally { try { window.tlMidbarDash.close(true); } catch (e) {} K.closeAll(); window.saveStudent = keep.save; A.st = keep.st; A.view = keep.view; window.TL_MAP = keep.map; if (keep.ev) SRV.pendingEv = keep.ev; if (keep.wd) K.workDone = keep.wd; delete window.__mdKeep; }

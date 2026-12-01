@@ -16,6 +16,32 @@ export const R = { on: false, walls: [], orbs: [], rocks: [], chests: [], storm:
 const input = { left: 0, right: 0, jump: 0 };
 export function steer(d) { if (d < 0) input.left = 1; else if (d > 0) input.right = 1; else input.jump = 1; }
 
+/* ---------------- what he chose with his light (round 4): his trail of light, his camel's glow, its saddle blanket ---------------- */
+const TRAILS = { gold: [[1.6, 1.15, 0.55]], stars: [[1.6, 1.6, 1.7], [1.3, 1.3, 1.6]], sky: [[0.55, 1.0, 1.9], [0.8, 1.3, 1.9]], comet: [[1.9, 1.0, 0.4], [1.9, 1.6, 1.0]], crown: [[1.8, 1.4, 0.4], [1.7, 0.7, 1.2], [0.6, 1.2, 1.9]] };
+const LOOK = { trail: 'gold', glow: null, blanket: null }; let glowS = null, blanketM = null, trailT = 0;
+export function setLook(o) {
+  LOOK.trail = TRAILS[o.trail] ? o.trail : 'gold'; LOOK.glow = o.glow == null ? null : new THREE.Color(o.glow);
+  if (!glowS) { glowS = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); glowS.visible = false; scene.add(glowS); }
+  if (LOOK.glow) glowS.material.color.copy(LOOK.glow).multiplyScalar(1.3);
+  const key = (o.blanket || []).join(); if (key === LOOK.blanket) return; LOOK.blanket = key;
+  if (blanketM) { scene.remove(blanketM); blanketM.material.map.dispose(); blanketM.material.dispose(); blanketM = null; }
+  if (!o.blanket || !o.blanket.length) return;
+  /* a striped saddle blanket (made in code) laid over the camel's back, with a fringe */
+  const c = cv(256, 128), x = c.getContext('2d'), n = o.blanket.length; x.beginPath(); x.roundRect(8, 6, 240, 96, 22); x.save(); x.clip();
+  o.blanket.forEach((col, i) => { x.fillStyle = col; x.fillRect(8 + i * 240 / n, 0, 240 / n + 1, 128); }); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(0, 6, 256, 14); x.restore();
+  x.strokeStyle = 'rgba(60,30,0,.45)'; x.lineWidth = 4; x.beginPath(); x.roundRect(8, 6, 240, 96, 22); x.stroke();
+  x.fillStyle = o.blanket[0]; for (let i = 0; i < 16; i++) x.fillRect(20 + i * 14, 100, 5, 22);
+  blanketM = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.5), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide, color: 0xfff2e0 })); blanketM.visible = false; scene.add(blanketM);
+}
+function lookTick(dt, t, riding, H2) {
+  if (glowS) { glowS.visible = !!(riding && LOOK.glow); if (glowS.visible) { glowS.position.set(P.x, camel.position.y + H2 * 0.45, P.z - 0.2); const k = 3.4 + Math.sin(t * 5) * 0.25; glowS.scale.set(k * 1.3, k, 1); glowS.material.opacity = 0.55; } }
+  if (blanketM) { blanketM.visible = !!riding; if (riding) { blanketM.position.set(P.x, camel.position.y + H2 * 0.56, P.z + 0.03); blanketM.rotation.copy(camel.rotation); blanketM.scale.set(1.15, 1.15, 1); } }
+  /* the trail of light behind him while he runs (never in Reduce motion) */
+  if (!R.on || R.reduce || P.speed < 3 || R.paused) return; trailT -= dt; if (trailT > 0) return; trailT = V.q >= 1 ? 0.035 : 0.07;
+  const cols = TRAILS[LOOK.trail], c = cols[Math.floor(rnd() * cols.length)], sparkle = LOOK.trail === 'stars' || LOOK.trail === 'crown';
+  spawn(sparkle && rnd() < 0.5 ? T.spark : T.glow, new THREE.Vector3(P.x + (rnd() - 0.5) * 0.5, P.y + (riding ? 1.4 : 0.35) + rnd() * 0.5, P.z + 0.4), { add: 1, life: LOOK.trail === 'comet' ? 1.1 : 0.75, s0: riding ? 0.9 : 0.6, s1: 0.05, v: new THREE.Vector3((rnd() - 0.5) * 0.6, 0.4 + rnd() * 0.6, 1.5), g: 0, color: new THREE.Color(c[0], c[1], c[2]), drag: 0.95 });
+}
+
 /* ---------------- the boy, his camel, his friends ---------------- */
 let boy = null, boyShadow = null, fallback = null, camel = null, rider = null, BT = {};
 function sheet(base, n) { const j = joined(base); if (!j) return null; const t = tex(j); t.repeat.set(1 / n, 1); return { t, n, fw: j.width / n, fh: j.height }; }
@@ -310,6 +336,7 @@ export function draw(dt, rdt) {
   if (riding) { const ch = BT.camelH, H2 = 2.7, cf = Math.floor(P.dist / 0.9) % 6; frameOf(BT.camel, cf); camel.scale.set(H2 * ch[1] / ch[2] * ch[0] / ch[1], H2 * ch[1] / ch[2], 1); camel.position.set(P.x, P.y + (reduce ? 0 : Math.abs(Math.sin(t * 9)) * 0.06), P.z);
     camel.rotation.set(0, Math.atan2(camera.position.x - P.x, camera.position.z - P.z) * 0.6, 0);
     const rh = BT.rideH, H3 = 1.55; frameOf(BT.ride, R.streak % 4 === 0 && R.rideCheer > 0 ? 1 : 0); rider.scale.set(H3 * rh[0] / rh[2], H3 * rh[1] / rh[2], 1); rider.position.set(P.x, camel.position.y + H2 * 0.6, P.z + 0.05); rider.rotation.copy(camel.rotation); }
+  lookTick(dt, t, riding, 2.7);
   if (R.rideCheer > 0) R.rideCheer -= dt;
   boyShadow.position.set(P.x, groundY(P.x, P.z, t) + 0.03, P.z); const ss = Math.max(0.3, 1.0 - (P.y - groundY(P.x, P.z, t)) * 0.25) * (riding ? 1.6 : 1); boyShadow.scale.set(1.1 * ss, 1, 0.6 * ss * (riding ? 1.5 : 1));
   /* his freed friends run beside him, outside the lanes */

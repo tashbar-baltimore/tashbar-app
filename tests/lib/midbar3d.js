@@ -114,9 +114,16 @@ async function play(browserIn) {
       const c = await fr.evaluate(() => ({ code: MD3.campCode(), left: MD3.lightLeft(), built: MD3.CAMP.getState().built, log: MD3.log.filter((x) => x.k === 'build') }));
       const saves1 = await pg.evaluate(() => window.got.saves.length);
       if (c.code[0] !== '1' || c.built.campfire !== 1 || !c.log.length || left0 - c.left !== c.log[0].cost || saves1 <= saves0) bad('building the campfire must spend his light once and save it (' + JSON.stringify({ left0, c, saves0, saves1 }) + ')');
+      /* round 4: in his camp he buys a camel glow with light (worn at once, saved); Zeidy's scroll shows his badges */
+      await fr.click('[data-m3="camel"]'); const lb = await fr.evaluate(() => MD3.lightLeft()); await fr.click('[data-m3="tz"][data-id="c1"]');
+      const tz = await fr.evaluate(() => ({ tb: MD3.S.p.tb, eq: MD3.S.p.eq, left: MD3.lightLeft(), camp: MD3.CAMP.getState().light, kit: [].slice.call(document.querySelectorAll('#camel button')).every((b) => /\btlk\b/.test(b.className)) }));
+      if (tz.tb !== 'c1' || !tz.eq || tz.eq.c !== 'c1' || lb - tz.left !== 30 || tz.camp !== tz.left || !tz.kit) bad('buying the camel glow must spend 30 light once, wear it and show the new light in his camp (' + JSON.stringify(tz) + ')');
+      await fr.click('[data-m3="camelx"]');
       await fr.click('.mc-leave');
       const s = await fr.waitForFunction(() => !MD3.CAMP && ['story', 'meet', 'run'].indexOf(MD3.screen()) >= 0 && MD3.screen(), null, { timeout: 30000, polling: 300 }).then((h) => h.jsonValue(), () => '');
-      if (!s) bad('Go run! in his camp must start a run'); else campOk = 'built the campfire for ' + c.log[0].cost + ' light, saved, then Go run! went to ' + s;
+      const sc = await fr.evaluate(() => { MD3.scroll(); return { scr: MD3.screen(), b: MD3.badges(), n: document.querySelectorAll('.m3-scroll .tlk-pill').length }; });
+      if (sc.scr !== 'scroll' || sc.b.indexOf('s1') < 0 || !sc.n) bad("Zeidy's scroll must list the sounds he read and his First sound badge (" + JSON.stringify(sc) + ')');
+      if (!s) bad('Go run! in his camp must start a run'); else campOk = 'bought a camel glow (30 light, worn, saved); Zeidy\'s scroll shows ' + sc.n + ' sounds and ' + sc.b.length + ' badges; ' + 'built the campfire for ' + c.log[0].cost + ' light, saved, then Go run! went to ' + s;
     } catch (e) { bad('his camp: ' + String(e && e.message || e).slice(0, 200)); }
     /* THE BIG MOMENTS: each one starts and finishes; inside it the one wrong pick is counted once and only the right pick lets him on */
     const toRun = async (lid) => { await fr.evaluate((l) => MD3.startLevel(l), lid); for (let i = 0; i < 80; i++) { const s = await fr.evaluate(() => MD3.screen()); if (s === 'run') return true; if (s === 'story') await fr.click('[data-m3="story"]'); else if (s === 'meet') await fr.evaluate(() => MD3.meetNext()); await pg.waitForTimeout(150); } return false; };
