@@ -331,7 +331,7 @@ function whereHTML(){ return '<h3 class="sh-wh">Where everything is</h3><div cla
 function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar'); if(bar&&p.contains(bar)) body().appendChild(bar);   /* keep the search bar: a redraw must not throw it away */
   setMode(true,false); var h='';
   if(S.area==='home'){
-    h+='<div class="hello">'+E(hello())+'</div><h1>Today’s to-do</h1><div id="sh-find"></div>'+bigHTML()+needsHTML(3);
+    h+='<div class="hello">'+E(hello())+'</div><h1>Today’s to-do</h1><div id="sh-find"></div>'+bigHTML()+'<div id="sh-hub">'+hubHTML()+'</div>'+needsHTML(3);   /* Moshe 2026-11-30: Home as a hub (docs/STAFF-LOOK-PLAN.md); everything that was here stays */
   } else if(S.area==='students'){ h=studentsHTML();
   } else if(S.area==='today'){ h=todayHTML();
   } else if(S.area==='reports'){ h=reportHTML();
@@ -339,7 +339,7 @@ function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar');
   } else if(S.area==='curriculum'&&window.TEACH){ var P0=PAGE.curriculum;   /* HoS 2026-11-21 simplify step 5: ONE view (StaffTeach.html) + See what the kids see; the other tools are a plain list under it */
     h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+btn('see','shb')+'</div></div>'+window.TEACH.html()+toolList('Other curriculum tools',P0.more);
   } else { var P=PAGE.curriculum; h+='<h1>'+E(P.t)+'</h1><p class="lead">'+E(P.lead)+'</p>'+toolList('Curriculum tools',['see','tree'].concat(P.more)); }   /* only if StaffTeach.html did not load */
-  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='home'||S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='home'||S.area==='today') loadNeeds(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
+  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='home'||S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='home'||S.area==='today') loadNeeds(false); if(S.area==='home') loadHub(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
 function num(sel){ var e=q(sel); if(!e) return 0; var m=String(e.textContent||'').match(/(\d+)/g); return m?Number(m[m.length-1]):0; }
 
 /* ================= MY CLASS: one "Show" choice for Students, Today and Reports. It is the staff screen's own class/group choice
@@ -397,7 +397,54 @@ function needRows(){ var r=[], boys=realBoys().filter(function(b){ return inG(b.
 function needsHTML(max){ var r=needRows(), known=!!S0().boys, g=grpLabel(), more=max&&r.length>max?r.length-max:0; if(max) r=r.slice(0,max);
   return '<div id="sh-needs"><h2>👉 Needs me today'+(g?' <small>· '+E(g)+'</small>':'')+'</h2>'+(r.length?r.map(function(x){ return '<div class="nd'+(x.hot?' hot':'')+'"><i>'+x.ic+'</i><span><b>'+x.t+'</b><small>'+x.s+'</small>'+(x.q?'<small class="sh-q"><b>?</b> '+E(x.q)+'</small>':'')+'</span><button type="button" class="go" '+x.act+'>'+E(x.go)+' →</button></div>'; }).join('')+(more?'<div class="nd-more"><button type="button" data-sh="area" data-v="today">'+more+' more on Today →</button></div>':'')
     :(known?'<div class="okk">✅ All caught up. Nothing needs you right now.</div>':'<div class="nd"><i>⏳</i><span><b>Loading the boys…</b><small>This takes a few seconds.</small></span></div>'))+'</div>'; }
-function redrawNeeds(){ var n=q('#sh-needs'); if(!n) return; var t=document.createElement('div'); t.innerHTML=needsHTML(S.area==='home'?3:0); if(t.firstChild.innerHTML!==n.innerHTML) n.replaceWith(t.firstChild); }
+/* ================= HOME AS A HUB (Moshe 2026-11-30, mock-up approved): "At a glance" (a card per tab with a live number), "My day"
+   (his classes, their times, what is assigned), and Messages / To check / Wins this week / Coming up. Only adds; every button that
+   was on Home stays. Each card opens its tab; each row opens the feature it names. Tags are the Color key's. ================= */
+var HUB={yc:null,rp:null,at:0,busy:false};
+function loadHub(force){ var t=tok(); if(!t||HUB.busy||(!force&&HUB.at&&Date.now()-HUB.at<300000)) return; HUB.busy=true;
+  Promise.all([srv('ycMine',[t]).catch(function(){ return null; }),srv('sgMapReport',[t,7]).catch(function(){ return null; })])
+   .then(function(r){ HUB.yc=r[0]; HUB.rp=r[1]; HUB.at=Date.now(); HUB.busy=false; redrawHub(); }); }
+function hTag(c,t){ return '<span class="skx-tag skx-'+c+'">'+E(t)+'</span>'; }
+function hCard(area,title,n,small,tags){ return '<button type="button" class="hub-c" data-sh="area" data-v="'+area+'"><span class="hub-h">'+E(title)+'<i>›</i></span><span class="hub-n">'+n+'</span>'+(small?'<small>'+small+'</small>':'')+'<span class="hub-t">'+(tags||'')+'</span></button>'; }
+function hRow(left,mid,btn){ return '<div class="hub-r">'+(left!==''?'<span class="hub-l">'+(left||'')+'</span>':'')+'<span class="hub-m">'+mid+'</span>'+(btn||'')+'</div>'; }
+function hBtn(k,t){ return A[k]&&avail(k)?'<button type="button" data-sh="do" data-k="'+k+'">'+E(t)+'</button>':''; }
+function h12(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); if(!m) return ''; return (((+m[1]+11)%12)+1)+':'+m[2]; }
+function hubHTML(){ var boys=realBoys().filter(function(b){ return inG(b.id); }), n=boys.length, now=Date.now();
+  var T={}, X=todayData(); ((X&&X.boys)||[]).forEach(function(x){ T[x.id]=x; });
+  var N=nowData(), stuck=((N&&N.list)||[]).filter(function(x){ return x.kind!=='idle'&&inG(x.sid); }).length;
+  var working=boys.filter(function(b){ var t=T[b.id]; return t&&t.last&&now-t.last<10*60000; }).length;
+  var nl=boys.filter(function(b){ var C=cellsOf(b.id); return !(C.MATH&&C.MATH.level)&&!(C.READ&&C.READ.level); }).length;
+  var Y=HUB.yc, cls=(Y&&Y.classes)||[], aft=cls.filter(function(c){ return c.period; }), dayOn=Y&&Y.settings&&(Y.settings.days||[]).indexOf(Y.dow)>=0;
+  var asgToday=function(c){ return (c.assigned||[]).filter(function(a){ return a.date===Y.today; }); };
+  var withWork=aft.filter(function(c){ return asgToday(c).length; }).length;
+  var R=HUB.rp, rb=((R&&R.boys)||[]).filter(function(b){ return inG(b.id); }), steps=0, still=0; rb.forEach(function(b){ steps+=b.steps.length; if(!b.steps.length) still++; });
+  var store=num('#app [data-sy=open] .n')||(ND.store&&ND.store.waiting?ND.store.waiting.length:0), gr=num('#giBtn b');
+  var h='<h3 class="hub-k">At a glance</h3><div class="hub-cards">'
+   +hCard('today','Today',X?working+' <small>of '+n+' working</small>':'…','',(X?hTag('blue',working+' working now'):'')+(stuck?hTag('red',stuck+' need help'):''))
+   +hCard('students','Students',S0().boys?nl:'…','boys with no level yet',nl?hTag('yellow','Waiting on you'):hTag('green','Every boy has a level'))
+   +hCard('curriculum','Teach',Y?withWork+' <small>of '+aft.length+'</small>':'…','afternoon classes with work today',Y&&aft.length>withWork&&dayOn?hTag('yellow',(aft.length-withWork)+' nothing assigned'):'')
+   +hCard('reports','Reports',R?steps:'…','steps climbed this week',R&&still?hTag('gray',still+' not moving'):'')
+   +(avail('store')||avail('staff')?hCard('school','School',store+gr,'store orders and grades to confirm',store+gr?hTag('yellow','Waiting on you'):''):'')+'</div>';
+  /* My day */
+  var md=''; if(!Y) md='<p class="hub-e">Loading your classes…</p>'; else if(!cls.length) md='<p class="hub-e">You have no classes yet.</p>'+hBtn('mycls','Make a class');
+  else { var P=(Y.settings&&Y.settings.periods)||{}, order={T1:1,T2:2,'':3};
+    md=cls.slice().sort(function(a,b){ return order[a.period||'']-order[b.period||'']; }).map(function(c){ var p=P[c.period]||{}, tt=c.today||{}, from=tt.from||c.from||p.from, to=tt.to||c.to||p.to, a=asgToday(c), nm=[];
+      a.forEach(function(x){ (x.skills||[]).forEach(function(k){ nm.push((x.names&&x.names[k])||skName(k)); }); });
+      var st=!c.period?'<span class="hub-s">Not in the afternoon</span>':!dayOn?'<span class="hub-s">No Teacher Time today</span>':a.length?hTag('green','Assigned')+' <span class="hub-s">'+E(nm.slice(0,3).join(', '))+(nm.length>3?' +'+(nm.length-3):'')+'</span>':hTag('yellow','Nothing assigned');
+      return hRow(c.period&&from?E(h12(from)+'–'+h12(to)):null,' <b>'+E(c.name)+'</b> <span class="hub-s">· '+c.sids.length+' boy'+(c.sids.length===1?'':'s')+'</span><br>'+st,c.period&&dayOn&&!a.length?hBtn('yc','Assign work'):''); }).join('');
+    var is=P.IS; if(is&&dayOn) md+=hRow(E(h12(is.from)+'–'+h12(is.to)),'<b>Independent Study</b><br><span class="hub-s">Each boy’s own list</span>',hBtn('yc','The lists')); }
+  /* Messages, To check, Wins, Coming up */
+  var msgs=num('#app [data-sx=msg] .n'), rp=ND.rep&&ND.rep.reports?ND.rep.reports.length:0, DK=spd('desk'), picks=DK&&DK.picks?DK.picks.filter(function(p){ return !p.done&&inG(p.sid); }).length:0;
+  var side='<h3 class="hub-k">Messages</h3>'+hRow('',msgs?hTag('yellow',msgs+' new')+' <span class="hub-s">from boys or staff</span>':'<span class="hub-s">No new messages.</span>',hBtn('msg','Read'));
+  side+='<h3 class="hub-k">To check</h3>'+hRow('','Writing pieces the boys sent',hBtn('cw','Open'))+(picks?hRow('',hTag('yellow',String(picks))+' picked lessons not done yet',hBtn('picks','See')):'')+(rp?hRow('',hTag('yellow',String(rp))+' problem reports about a lesson',hBtn('rep','See')):'');
+  var wins=rb.filter(function(b){ return b.steps.length; }).sort(function(a,b){ return b.steps.length-a.steps.length; }).slice(0,3);
+  side+='<h3 class="hub-k">Wins this week</h3>'+(R?(wins.length?wins.map(function(b){ return hRow('',hTag('green','Done')+' <button type="button" class="hub-nm" data-shb="'+E(b.id)+'">'+E(b.name)+'</button> <span class="hub-s">climbed '+b.steps.length+' step'+(b.steps.length===1?'':'s')+'</span>'); }).join(''):'<p class="hub-e">No steps climbed yet this week.</p>'):'<p class="hub-e">Loading…</p>');
+  var RD=spd('ready'), ready=RD&&RD.ready?Object.keys(RD.ready.filter(function(x){ return inG(x.sid); }).reduce(function(o,x){ o[x.sid]=1; return o; },{})).length:0;
+  side+='<h3 class="hub-k">Coming up</h3>'+hRow('','This week: the Parsha, the Chumash page and each boy’s week',hBtn('wk','Open'))+(ready?hRow('',hTag('yellow',String(ready))+' ready for a level bechina',hBtn('ready','See')):'');
+  return h+'<div class="hub-g"><div class="hub-b"><h3 class="hub-k">My day</h3>'+md+'</div><div class="hub-b">'+side+'</div></div>'; }
+function redrawHub(){ var x=q('#sh-hub'); if(!x||S.area!=='home') return; var html=hubHTML(); if(x.innerHTML!==html) x.innerHTML=html; }
+setInterval(function(){ if(S.area==='home'&&!document.hidden){ loadHub(false); redrawHub(); } },60000);
+function redrawNeeds(){ redrawHub(); var n=q('#sh-needs'); if(!n) return; var t=document.createElement('div'); t.innerHTML=needsHTML(S.area==='home'?3:0); if(t.firstChild.innerHTML!==n.innerHTML) n.replaceWith(t.firstChild); }
 setInterval(function(){ if((S.area==='home'||S.area==='today')&&body().classList.contains('sh-page')) redrawNeeds(); },3000);
 function hello(){ var h=new Date().getHours(), nm=''; try{ nm=String(S0().staffName||'').split(' ')[0]; }catch(e){} return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:''); }
 function S0(){ try{ return (typeof window.S==='object'&&window.S&&window.S.d)||(new Function('try{ return S&&S.d; }catch(e){ return null; }'))()||{}; }catch(e){ return {}; } }
@@ -828,6 +875,19 @@ html body #app aside.skx-dr .dh .skx-circ{font-size:16px!important;flex:none}
 html body #app aside.skx-dr select,html body #app aside.skx-dr input:not([type=checkbox]):not([type=radio]),html body #app aside.skx-dr textarea{border:1px solid var(--sk-line)!important;border-radius:8px!important;background:#fff!important;color:var(--sk-ink)!important;min-height:36px;box-shadow:none!important}
 html body #app aside.skx-dr .sxpick,html body #app aside.skx-dr .ycpick{border-color:var(--sk-line2)!important}
 html body #app aside.skx-dr .sxpick button.on{background:#F3F4F6!important}
+/* Home as a hub */
+#sh-hub{margin:14px 0 6px}#sh-hub .hub-k{font:700 12px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4B5563;margin:14px 0 8px}
+#sh-hub .hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#sh-hub .hub-c{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:112px}
+#sh-hub .hub-c:hover{border-color:var(--sk-line);background:#F9FAFB}#sh-hub .hub-c:focus-visible{outline:2px solid var(--sk-navy);outline-offset:2px}
+#sh-hub .hub-h{display:flex;justify-content:space-between;font:700 15px system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}#sh-hub .hub-h i{font-style:normal;color:#9CA3AF}
+#sh-hub .hub-n{font:800 24px/1.2 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}#sh-hub .hub-n small{font-size:13px;font-weight:600;color:#4B5563}
+#sh-hub .hub-c>small{color:#4B5563;font:500 13px/1.35 system-ui,'Segoe UI',sans-serif}#sh-hub .hub-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+#sh-hub .hub-g{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px}@media (max-width:760px){#sh-hub .hub-g{grid-template-columns:1fr}}
+#sh-hub .hub-b{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:2px 14px 10px}
+#sh-hub .hub-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF0F3;font:500 14px/1.45 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}#sh-hub .hub-k+.hub-r{border-top:0}
+#sh-hub .hub-l{flex:none;width:86px;font-weight:700}#sh-hub .hub-m{flex:1;min-width:0}#sh-hub .hub-s{color:#4B5563}#sh-hub .hub-e{color:#4B5563;margin:4px 0 8px}
+#sh-hub .hub-nm{all:unset;cursor:pointer;font-weight:700;color:var(--sk-ink)}#sh-hub .hub-nm:hover{color:#1D4ED8}
 /* color key */
 #skx-key{position:fixed;top:56px;right:16px;z-index:99999;width:340px;background:#fff;border:1px solid var(--sk-line);border-radius:10px;box-shadow:0 12px 30px rgba(17,24,39,.14);padding:14px 16px;font:14px/1.4 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 #skx-key h4{margin:0 0 10px;font-size:15px}#skx-key div{display:flex;align-items:center;gap:10px;margin:6px 0}#skx-key .skx-tag{min-width:112px;text-align:center}#skx-key .skx-ex .skx-tag{min-width:0}#skx-key .skx-ex .skx-tag{min-width:0}
@@ -842,7 +902,7 @@ document.querySelectorAll('#sh-top [data-sh=area]').forEach(b=>{ if(!b.dataset.s
 const out=document.querySelector('#sh-top [data-sh=out]'); if(out){ out.classList.add('skx-btn'); if(!document.getElementById('skx-keyb')){ const k=document.createElement('button'); k.id='skx-keyb'; k.type='button'; k.className='skx-btn'; k.textContent='Color key'; k.style.marginRight='8px'; out.parentNode.insertBefore(k,out); } }
 /* action buttons */
 document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle]').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
-document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib]').forEach(b=>{ if(!b.closest('.st-acts')) b.classList.add('skx-big'); });
+document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib]').forEach(b=>{ if(!b.closest('.st-acts,#sh-hub')) b.classList.add('skx-big'); });
 document.querySelectorAll('#td-class .td-row button:not(.nmb)').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
 /* names in "Needs me today" become small buttons */
 document.querySelectorAll('#sh-needs .nm').forEach(b=>{ b.classList.add('skx-btn'); b.style.cssText='min-height:28px!important;padding:3px 10px!important;margin:4px 6px 0 0'; });
