@@ -74,7 +74,9 @@
      panel        every Try it reading panel holds real content: a story or question of 8+ words, or a picture model (m)
      realpic      (tightened) the real picture must be on the OPENING: the hook's m with a file, or TL_PIC_MAP 'ID|*', or an order in QUEUE.md
    VERSION 4.7 (HoS 2026-12-01: "the old repetition, fall into the same easy habit ... must be fixed"). Round 2 lessons are ALSO checked by:
-     shortedit    an edit with 1-2 fixes is not a big moment: a lesson whose only big Try it is such a short edit fails
+     shortedit    a "fix the text" (edit) screen is not the big moment (HoS 2026-12-01: "that should not be a big moment ... don't make
+                  it so hard for the kids"): outside writing and language units (WRIT., LANG.) a lesson whose only big Try it is an edit
+                  fails; in WRIT. and LANG., where fixing a real text IS the skill, an edit counts only with 3 or more fixes
      overused     the whole program, not one unit (the HoS: guess openings and "Who's right?" spread between builders): a lesson may not use
                   an activity kind that is already in more than a third of all Round 2 lessons (write is free in WRIT. and LANG. units,
                   where writing is the skill), a guess-button opening while more than a third of all openings have buttons, or a
@@ -171,7 +173,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         const R2_BIG = ['blocks', 'tenframe', 'map', 'timeline', 'label', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'partition', 'ruler', 'numberline', 'protractor', 'voice', 'edit', 'trace', 'combine'];
         const R2_SLOT = ['organizer', 'storymap', 'sort', 'match', 'tiles', 'order', 'cloze', 'evidence', 'findall', 'parts'];
         if (!Y.some(a => a && R2_BIG.indexOf(a.type) >= 0)) v.push('bigmoment');
-        { const bigs = Y.filter(a => a && R2_BIG.indexOf(a.type) >= 0); if (bigs.length && bigs.every(a => a.type === 'edit' && (a.fix || []).length < 3)) v.push('shortedit'); }   /* version 4.7 */
+        { const bigs = Y.filter(a => a && R2_BIG.indexOf(a.type) >= 0); if (bigs.length && bigs.every(a => a.type === 'edit' && (!/^(WRIT|LANG)\./.test(id) || (a.fix || []).length < 3))) v.push('shortedit'); }   /* version 4.7; HoS 2026-12-01: outside WRIT./LANG. an edit is never the big moment */
         r2Info[id] = { kinds: [...new Set(all.map(ty).filter(Boolean))], buttons: !!(Array.isArray(h.o) && h.o.length), who: whos > 0 };
         if (all.filter(a => R2_SLOT.indexOf(ty(a)) >= 0).length > 2) v.push('slotcap');
         if (Y.some(a => { if (!a || a.m) return false; const sv = a.story || (a.q && words(a.q) >= 4 ? a.q : ''); return words(S(sv).replace(/\*/g, '')) < 8; })) v.push('panel');   /* version 4.3: a real opening picture, or one ordered (QUEUE.md, checked below) */
