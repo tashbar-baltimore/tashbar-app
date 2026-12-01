@@ -88,9 +88,11 @@ Each strand is a skill pack. A strand goes to the next only after real boys have
 
 ## 5. Proof: how we know it works
 
+> **HoS (2026-12-01): "We don't pilot, we go live and pilot it live."** Every game goes live for all boys it is meant for as soon as it is ready; the measuring below happens live, from the evidence rows, and the next round fixes what the numbers show.
+
 - Every answer is already saved as evidence (`KRI.DASH.*`); the rebbe's view shows each boy's strong and weak items.
-- For each strand, a **pilot**: 5 to 10 boys (with the resource room), 2 to 3 weeks. Measure: minutes played without being told, accuracy, and **retention** (a short check one week later, without the game).
-- A strand moves forward only when the pilot shows boys keep what they learned.
+- For each strand, measured live from the first 2 to 3 weeks: minutes played without being told, accuracy, and **retention** (a short check one week later, without the game).
+- If the numbers show boys are not keeping it, the next round fixes that strand before more is added to it.
 
 ## 6. The phases
 
@@ -104,13 +106,23 @@ Each strand is a skill pack. A strand goes to the next only after real boys have
 
 ## 7. Decisions only the HoS can make
 
-1. **After Kriah, which Kodesh strand first?** Recommendation: Siddur fluency (it builds straight on Kriah and helps every boy daily), then Brachos.
+1. ~~After Kriah, which Kodesh strand first?~~ **Decided (HoS 2026-12-01: "let's do your order"): Siddur fluency, then Brachos.**
 2. **Speech recognition** (boys read aloud to the game): yes to a small test?
-3. **Recordings**: who records the rebbe's clips, and when (World 1 first).
-4. **Pilot boys**: which 5 to 10 boys, with whom in the resource room.
+3. ~~Recordings~~ **Rabbi Khaver records World 1 (the 32 letter names, Part 1) on 2026-12-01 night**; exact instructions emailed that day. World 2 needs Parts 2-4.
+4. ~~Pilot boys~~ **No separate pilot: live for everyone, measured live.**
 5. **Real 3D models** (Meshy, a paid tool): go ahead around 2026-12-08?
 6. **Where the library lives in the app** (one door, per the One Door rules).
 
 ## 8. Rules every game keeps
 
 School picture rules (boys and men only, modest, no text in pictures, cast look the same, every item in `art/` with a catalog row); never the Divine Name; Kodesh reviewed by a rebbe after it is live; no money; buttons only from the kit; no real student data in the repository; every English line short; Reduce motion respected; speed checked on a Chromebook; nothing copied from TorahGames.org or any other game (names, art, levels, look, sounds).
+
+## 9. Testing speech recognition (he reads aloud, the game listens)
+
+The game always knows what he *should* say, so it never has to understand open speech: it only asks "did he say this sound, or one of the two look-alikes?". That makes it much more reliable, and it can run **on the Chromebook itself**, so his voice never leaves the computer and nothing is stored.
+
+1. **Lab check (no boys).** A small on-device speech model is tried against the rebbe's own recordings and a few staff voices, including typical mistakes (Beis for Veis, Shin for Sin). Ordinary speech services expect modern Israeli Hebrew and miss our Litvish havara, so this is the real question. Pass mark: it hears right and wrong correctly at least 9 times in 10.
+2. **Live, kind and optional.** A "Say it!" microphone button on the meet cards and in the Fix-It Tent only. When it hears him right: a burst of light and praise. When it is not sure: "Let's hear the rebbe say it", never "wrong". It never changes his stars or his evidence until the numbers show it can be trusted.
+3. **Then it counts.** Only once the live numbers are good does saying it out loud count as reading, and it can open the big moments in Siddur fluency (reading a line smoothly).
+
+Needs from the HoS: yes to the microphone on school Chromebooks (the app asks once per Chromebook), and whether parents should be told.
