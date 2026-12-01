@@ -117,6 +117,14 @@
 #tp .p-pick button:first-child{border-top:0}
 #tp .p-pick button:hover{background:var(--soft)}
 #tp .p-pick small{color:var(--mut)}
+#tp .p-shelf{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+#tp .p-shu{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+#tp .p-shu h4{margin:0 0 6px;font-size:15px}#tp .p-shu h4 small{color:var(--mut);font-weight:600;margin-left:6px}
+#tp .p-shnext{background:#f6f8ff}#tp .p-shwide{margin-top:14px}#tp .p-shlab{align-self:center;font-weight:800;font-size:13px;color:var(--mut);margin-right:4px}
+#tp .p-shl{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:4px 0}#tp .p-shu h4+.p-shl{border-top:0}
+#tp .p-shl .p-link{white-space:nowrap;flex:0 0 auto}
+#tp .p-shadd{flex:1 1 auto;text-align:left;padding:7px 8px;border-radius:8px;font-size:14.5px;min-height:40px}
+#tp .p-shadd:hover{background:var(--soft)}#tp .p-shadd.p-sel{font-weight:700;color:var(--pri)}#tp .p-shadd small{color:var(--mut)}
 #tp .p-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 #tp .p-list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
 #tp .p-li{padding:12px 16px;border-top:1px solid var(--line)}
@@ -219,7 +227,7 @@
  ['teachers','Teach','Same-step groups','Boys on the same step, to teach together.','All staff','k:groups'],
  ['teachers','Give work','Assign work','Any lesson to a boy, group or class, with a due date; see who finished.','All staff','page:assign'],
  ['teachers','Give work','Work for a day','A day’s work for your class.','All staff','k:yc>[data-yc=assign]'],
- ['teachers','Give work','Independent Study buckets','Must-do and extra tasks.','All staff','k:yc>[data-yc=bkt]'],
+ ['teachers','Give work','Independent Study','Each boy’s levels and his afternoon list, in one place.','All staff','page:study'],
  ['teachers','Give work','This week','Parsha, teach it together, the week’s summary.','All staff','k:wk'],
  ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','k:cw'],
  ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','k:bb'],
@@ -394,7 +402,7 @@
    +'<label class="p-chk"><input type="checkbox" id="tpWk"'+(e.weekly?' checked':'')+'> Every week on this day</label>'
    +'<label class="p-f"><span>Class (who is in it)</span><select class="p-in" id="tpC">'+opt(S2.classes,e.classId,S2.classes.length?'Pick a class':'You have no classes yet (Teachers › Plan › My classes)')+'</select></label>'
    +'<label class="p-f"><span>Subject</span><input class="p-in" id="tpSu" maxlength="60" value="'+esc(e.subject||'')+'" placeholder="Math, Chumash, Reading…"></label>'
-   +'<div class="p-f"><span>Lessons</span><div class="p-chips" id="tpL"></div><input class="p-in" id="tpLq" placeholder="Find a lesson to add…"><div class="p-pick" id="tpLp" hidden></div></div>'
+   +'<div class="p-f"><span>Lessons</span><div class="p-chips" id="tpL"></div><input class="p-in" id="tpLq" placeholder="Find a lesson to add…"><div class="p-pick" id="tpLp" hidden></div>'+shBox('addl')+'</div>'
    +'<label class="p-f"><span>Worksheet (optional)</span><select class="p-in" id="tpW">'+opt(S2.sheets,e.sheet&&e.sheet.id,'None')+'</select></label>'
    +'<label class="p-f"><span>Playlist (optional)</span><select class="p-in" id="tpPl">'+opt(S2.playlists,e.playlist&&e.playlist.id,'None')+'</select></label>'
    +'<label class="p-f"><span>How you will teach it</span><select class="p-in" id="tpH">'+Object.keys(S2.how||{}).map(function(k){ return '<option value="'+k+'"'+(k===(e.how||'whole')?' selected':'')+'>'+esc(S2.how[k])+'</option>'; }).join('')+'</select></label>'
@@ -431,7 +439,7 @@
    +'<section class="p-stp"><h3><em>1</em> Who</h3><div class="p-pills">'+(C.classes||[]).map(function(c){ return '<button class="p-pill'+(c.id===C.sel?' p-sel':'')+'" data-csel="'+esc(c.id)+'">'+esc(c.name)+' <small>'+(c.sids||[]).length+'</small></button>'; }).join('')+'<button class="p-pill p-plus" data-cnew="1">+ New class</button></div>'
    +(sel?'<p class="p-small2">'+esc((sel.sids||[]).map(function(id){ var b=(C.boys||[]).filter(function(x){ return x.id===id; })[0]; return b?b.name:''; }).filter(Boolean).join(', '))+' · <button class="p-link" data-cedit="'+esc(sel.id)+'">Change who is in it</button></p>':'<p class="p-small2">Pick a class, or make a new one.</p>')+'</section>'
    +'<section class="p-stp"><h3><em>2</em> What they do</h3><div class="p-chips">'+(C.what.length?C.what.map(function(l,i){ return '<span class="p-chip">'+esc(l.name)+' <button data-cwrm="'+i+'" aria-label="Remove">✕</button></span>'; }).join(''):'')+'</div>'
-   +'<input class="p-in" id="tpCq" placeholder="Find a lesson, a game lesson or your own quiz…"><div class="p-pick" id="tpCp" hidden></div><p class="p-small2">Your own quiz: Teachers › Prepare › Write my own lesson. It then shows up in this search.</p></section>'
+   +'<input class="p-in" id="tpCq" placeholder="Find a lesson, a game lesson or your own quiz…"><div class="p-pick" id="tpCp" hidden></div>'+shBox('cwadd')+'<p class="p-small2">Your own quiz: Teachers › Prepare › Write my own lesson. It then shows up in this search.</p></section>'
    +'<section class="p-stp"><h3><em>3</em> How long, and what you expect</h3><div class="p-pills">'+[15,20,30,45,60].map(function(m){ return '<button class="p-pill'+(C.mins===m?' p-sel':'')+'" data-cmin="'+m+'">'+m+' min</button>'; }).join('')+'</div>'
    +'<input class="p-in" id="tpCn" maxlength="140" value="'+esc(C.note||'')+'" placeholder="Optional: what you expect, e.g. “When you finish, read quietly.” They see it on their screen."></section>'
    +'</div><button class="p-go" data-cstart="1"'+(sel&&C.what.length?'':' disabled')+'>▶ Start class'+(sel?' for '+esc(sel.name):'')+'</button>'+(sel&&C.what.length?'':'<p class="p-small2" style="text-align:center">Pick who and what first.</p>');
@@ -445,6 +453,39 @@
   p.innerHTML=L.length?L.map(function(x){ return '<button data-cwadd="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+esc(x[1])+' <small>'+esc(x[2]||'')+' · '+esc(x[0])+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; p.hidden=false; }
  function cnote(){ var n=$('tpCn'); if(n) P.C.note=n.value; }
 
+ /* ---------- THE LESSON SHELF (src/StaffShelf.js sgShelf / sgShelfNext; HoS 2026-12-01: "how do I find the lesson? There's nothing to look
+    through"; docs/staff/INDEPENDENT-STUDY-PLAN.md part 3). One shelf for every picker: Next for these boys, then subject, then grade, then
+    the units in teaching order, each lesson one plain line with See it (the curriculum preview, as on Teach). Its lesson buttons carry the
+    picker's own marker (data-awadd, data-addl, data-cwadd, data-bpin), so the picker's own code adds the lesson. Browsing redraws only the
+    shelf's box, never the page, so a half-filled form keeps what was typed. ---------- */
+ function shGrade(lv){ return lv<=1?'Kindergarten':lv<=9?'Grade '+(lv-1):'Level '+lv; }
+ function shSids(m){ var hk=P.SH&&P.SH.hook&&P.SH.hook[m]; if(hk) return hk.sids(); if(m==='awadd') return (P.A&&P.A.sids)||[]; if(m==='bpin') return P.boy&&P.boy.sid?[P.boy.sid]:[]; return []; }
+ function shPicked(m){ var hk=P.SH&&P.SH.hook&&P.SH.hook[m]; if(hk) return hk.picked(); if(m==='awadd') return ((P.A&&P.A.what)||[]).map(function(l){ return l.id; }); if(m==='addl') return ((P.edit&&P.edit.lessons)||[]).map(function(l){ return l.id; }); return []; }
+ function shLoad(m){ var H=P.SH; if(!H.data&&!H.loading){ H.loading=1; call('sgShelf',tok()).then(function(r){ H.data=(r&&r.subjects)||[]; H.loading=0; shDraw(m); }).catch(function(e){ H.loading=0; H.err=String(e); shDraw(m); }); }
+  var ids=shSids(m), key=m+':'+ids.slice().sort().join(','); if(key!==H.nkey){ H.nkey=key; H.next=null; if(ids.length) call('sgShelfNext',tok(),ids).then(function(r){ if(H.nkey!==key) return; H.next=r||null; if(!H.chose) H.k=''; shDraw(m); }).catch(function(){}); } }
+ function shBox(m,open){ P.SH=P.SH||{}; if(open&&P.SH.open==null) P.SH.open=m; var on=P.SH.open===m; if(on) setTimeout(function(){ shLoad(m); },0);
+  return '<div class="p-shelf" id="sh-'+m+'">'+(on?shInner(m):'<button class="p-btn p-light" data-shtog="'+m+'">Look through all lessons</button>')+'</div>'; }
+ function shDraw(m){ var b=$('sh-'+m); if(b&&P.SH.open===m) b.innerHTML=shInner(m); }
+ function shInner(m){ var H=P.SH, D=H.data; if(H.err) return '<div class="p-note">'+esc(H.err)+'</div>'; if(!D) return '<div class="p-empty">Loading the lessons…</div>';
+  if(!D.length) return '<div class="p-empty">No lessons yet.</div>';
+  var picked=shPicked(m), N=(H.next&&H.next.next)||{}, nk=Object.keys(N);
+  if(!H.k){ H.k=nk.length?nk[0]:'MATH'; H.lv=nk.length&&N[H.k][0]?N[H.k][0][3]:3; }   /* no boys picked yet: Grade 2 */
+  var S=D.filter(function(s){ return s.k===H.k; })[0]||D[0];
+  if(!S.levels.some(function(l){ return l.lv===H.lv; })){ var g=(N[S.k]&&N[S.k][0]&&N[S.k][0][3])||3; H.lv=S.levels.some(function(l){ return l.lv===g; })?g:(S.levels.filter(function(l){ return l.lv>=g; })[0]||S.levels[0]).lv; }
+  var row=function(id,name,extra){ var on=picked.indexOf(id)>=0; return '<div class="p-shl"><button class="p-shadd'+(on?' p-sel':'')+'" data-'+m+'="'+esc(id)+'" data-n="'+esc(name)+'">'+(on?'✓ ':'+ ')+esc(name)+(extra?' <small>'+esc(extra)+'</small>':'')+'</button><a class="p-link" href="/?cp=1&amp;skill='+encodeURIComponent(id)+'" target="_blank" rel="noopener">See it</a></div>'; };
+  var h='';
+  if(nk.length){ var nb=H.next.boys; h+='<div class="p-shu p-shnext"><h4>Next for '+(nb===1?'this boy':'these '+nb+' boys')+'</h4>'+nk.map(function(k){ var nm=(H.next.names&&H.next.names[k])||(D.filter(function(s){ return s.k===k; })[0]||{}).name||''; return N[k].slice(0,2).map(function(x){ return row(x[0],x[1],nm+(nb>1?' · '+x[2]+' of '+nb:'')); }).join(''); }).join('')+'</div>'; }
+  var pill=function(s){ return '<button class="p-pill'+(s.k===S.k?' p-sel':'')+'" data-shk="'+esc(s.k)+'" data-shm="'+m+'">'+esc(s.name)+'</button>'; };
+  h+='<div class="p-pills" role="group" aria-label="Subject">'+D.filter(function(s){ return !s.kodesh; }).map(pill).join('')+'</div>'
+   +(D.some(function(s){ return s.kodesh; })?'<div class="p-pills" role="group" aria-label="Kodesh"><span class="p-shlab">Kodesh</span>'+D.filter(function(s){ return s.kodesh; }).map(pill).join('')+'</div>':'')
+   +'<div class="p-pills" role="group" aria-label="Grade">'+S.levels.map(function(l){ return '<button class="p-pill'+(l.lv===H.lv?' p-sel':'')+'" data-shlv="'+l.lv+'" data-shm="'+m+'">'+esc(shGrade(l.lv))+'</button>'; }).join('')+'</div>';
+  var L=S.levels.filter(function(l){ return l.lv===H.lv; })[0];
+  if(L) h+=L.units.map(function(u){ return '<div class="p-shu"><h4>'+esc(u.name)+' <small>'+u.lessons.length+(u.lessons.length===1?' lesson':' lessons')+'</small></h4>'+u.lessons.map(function(x){ return row(x[0],x[1]); }).join('')+'</div>'; }).join('');
+  return h+'<p class="p-small2"><button class="p-link" data-shclose="'+m+'">Close the shelf</button></p>'; }
+ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-shtog],[data-shk],[data-shlv],[data-shclose]'); if(!b) return; var d=b.dataset; P.SH=P.SH||{};
+  if(d.shtog){ P.SH.open=d.shtog; var x=$('sh-'+d.shtog); if(x) x.outerHTML=shBox(d.shtog); return; }
+  if(d.shclose){ P.SH.open=''; var y=$('sh-'+d.shclose); if(y) y.outerHTML=shBox(d.shclose); return; }
+  if(d.shk){ P.SH.k=d.shk; P.SH.lv=0; P.SH.chose=1; } if(d.shlv){ P.SH.lv=Number(d.shlv); P.SH.chose=1; } shDraw(d.shm); });
  /* ---------- ASSIGN WORK (native; Library.js libRoster + libApply 'assign', the same call the classic Library makes).
     Who (a class, a group, or boys by name), what (lessons from the list the server accepts: StaffNotes.js sgPickCatalog), when it is due. Undo right after. ---------- */
  function pickCat(){ if(P.pc) return Promise.resolve(P.pc); return call('sgPickCatalog',tok()).then(function(r){ P.pc=(r&&r.lessons)||[]; return P.pc; }).catch(function(){ P.pc=[]; return P.pc; }); }
@@ -480,10 +521,10 @@
    +'<div class="p-boys">'+list.slice(0,80).map(function(b){ var on=A.sids.indexOf(b.id)>=0; return '<button class="p-boy'+(on?' p-sel':'')+'" data-atick="'+esc(b.id)+'">'+(on?'✓ ':'')+esc(b.name)+'</button>'; }).join('')+'</div>'
    +(A.sids.length?'<p class="p-small2"><button class="p-link" data-aclr="1">Clear</button></p>':'')+'</section>'
    +'<section class="p-stp"><h3><em>2</em> What</h3><div class="p-chips">'+A.what.map(function(l,i){ return '<span class="p-chip">'+esc(l.name)+' <button data-awrm="'+i+'" aria-label="Remove">✕</button></span>'; }).join('')+'</div>'
-   +'<input class="p-in" id="tpAl" placeholder="Find a lesson…" autocomplete="off"><div class="p-pick" id="tpAp" hidden></div></section>'
+   +'<input class="p-in" id="tpAl" placeholder="Find a lesson by name, or look through them below…" autocomplete="off"><div class="p-pick" id="tpAp" hidden></div></section>'
    +'<section class="p-stp"><h3><em>3</em> Due</h3><div class="p-pills"><button class="p-pill'+(!A.due?' p-sel':'')+'" data-adue="">No due date</button>'+dueDays().map(function(x){ return '<button class="p-pill'+(A.due===x[1]?' p-sel':'')+'" data-adue="'+x[1]+'">'+x[0]+'</button>'; }).join('')+'</div>'
    +'<input class="p-in" id="tpAn2" maxlength="160" value="'+esc(A.note||'')+'" placeholder="Optional: a word to them, e.g. “Do this before Shabbos.”"></section>'
-   +'</div><button class="p-go" data-ago="1"'+(A.sids.length&&A.what.length?'':' disabled')+'>Assign'+(A.sids.length?' to '+A.sids.length+(A.sids.length===1?' boy':' boys'):'')+'</button>'+(A.sids.length&&A.what.length?'':'<p class="p-small2" style="text-align:center">Pick who and what first.</p>');
+   +'</div><section class="p-stp p-shwide"><h3>Look through the lessons</h3>'+shBox('awadd',true)+'</section><button class="p-go" data-ago="1"'+(A.sids.length&&A.what.length?'':' disabled')+'>Assign'+(A.sids.length?' to '+A.sids.length+(A.sids.length===1?' boy':' boys'):'')+'</button>'+(A.sids.length&&A.what.length?'':'<p class="p-small2" style="text-align:center">Pick who and what first.</p>');
   return h+givenHTML()+'</div>'+foot(); }
  function apick(q){ var p=$('tpAp'), w=q.toLowerCase(); if(!p) return; if(!w){ p.hidden=true; return; } var L=findL(w,30);
   p.innerHTML=L.length?L.map(function(x){ return '<button data-awadd="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+esc(x[1])+' <small>'+esc(x[2]||'')+' · '+esc(x[0])+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; p.hidden=false; }
@@ -520,7 +561,7 @@
   var subs=(d.subjects||[]).filter(function(x){ return x[0]!=='HEB'; }), cells=(b.row&&b.row.cells)||{};
   C.levels=card('Levels',subs.length?'<div class="p-lv">'+subs.map(function(x){ var c=cells[x[0]]||{}; return '<label class="p-lvr"><span>'+esc(x[1])+'</span><select class="p-in" data-blv="'+esc(x[0])+'"><option value="0">Not set</option>'+[1,2,3,4,5,6,7,8,9].map(function(L){ return '<option value="'+L+'"'+(c.level===L?' selected':'')+'>Level '+L+(L===1?' (K)':' (Grade '+(L-1)+')')+'</option>'; }).join('')+'</select></label>'; }).join('')+'</div><p class="p-small2">Changing a level saves at once.</p>':'<p class="p-small2">Loading…</p>');
   /* pin a lesson */
-  C.pin=card('Pin a lesson on his home screen','<input class="p-in" id="tpBp" placeholder="Find a lesson…" autocomplete="off"><div class="p-pick" id="tpBpp" hidden></div>');
+  C.pin=card('Pin a lesson on his home screen','<input class="p-in" id="tpBp" placeholder="Find a lesson…" autocomplete="off"><div class="p-pick" id="tpBpp" hidden></div>'+shBox('bpin')+'');
   /* notes and shout-outs */
   var N=(b.notes&&b.notes.notes)||[];
   var nk=b.nk||'note';
@@ -568,7 +609,7 @@
    if(d.adue!=null) A.due=d.adue;
    var keep=d.atick!=null?($('tpAq')||{}).value:null; render();
    if(keep!=null){ var x=$('tpAq'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } }
-   if(d.awadd!=null){ var y=$('tpAl'); if(y) y.focus(); } return; }
+   if(d.awadd!=null&&!b.closest('.p-shelf')){ var y=$('tpAl'); if(y) y.focus(); } return; }
   if(d.ago){ anote(); var A2=P.A; b.disabled=true;
    call('libApply',tok(),{action:'assign',boys:A2.sids,cards:A2.what.map(function(l){ return l.id; }),due:A2.due,note:A2.note}).then(function(r){ A2.done=r; render(); loadGiven(); }).catch(function(x){ b.disabled=false; toast(String(x).replace(/^Error:\s*/,'')); }); return; }
   if(d.atake){ var g0=(P.A.given||[]).filter(function(p){ return p.id===d.atake&&!p.done&&(!P.A.me||!P.A.me.id||p.byId===P.A.me.id); }).map(function(p){ return p.sid; }); if(!g0.length) return; b.disabled=true;
@@ -641,7 +682,7 @@
 
  /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */
  function hide(){ $('tp').style.display='none'; $('tpBack').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
- window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
+ window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ shBox:shBox, shDraw:shDraw, card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
  setInterval(function(){ var d=me(), on=false; try{ on=!!(typeof S!=='undefined'&&S.token); }catch(e){}   /* signed in (StaffScreen sets S.token at once): show at once, no flash of the classic screen */
   if(on&&P.shown&&P.view==='home'&&P.named!==(d.staffName||'')){ P.named=d.staffName||''; $('tpWho').textContent='Staff · '+P.named; render(); }
   if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ classic=sessionStorage.getItem('tl-portal')==='classic'; }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }

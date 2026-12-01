@@ -235,9 +235,21 @@ module.exports = function () {
   call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []); r = mine('TEST-YC04'); chk(r && r.bucket.auto, 'taking his own list away brings back the standard list');
   call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'review' }], []); chk(call('ycBuckets', 'yc-t1').buckets['TEST-YC04'].core[0].t === 'review', 'a teacher can put the review line in a list too');
   call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []);
+  /* THE BOARD (plan part 2): one row per boy: levels, today's list, own or standard; up / down a grade, and his list follows */
+  chk(/not in your school/.test(tryErr(() => call('ycStudyBoard', 'yc-t1', ['TEST-YC04', 'NOT-A-BOY']))), 'the board refuses a boy who is not in the school');
+  let bd = call('ycStudyBoard', 'yc-t1', ['TEST-YC04', 'TEST-YC01']);
+  const b4 = bd.boys.find(b => b.id === 'TEST-YC04');
+  chk(bd.boys.length === 2 && b4 && b4.levels.MATH && b4.levels.MATH.byGrade && b4.levels.MATH.lv === 6 && !b4.own && b4.list && b4.list.auto && bd.standard.core.length === 4,
+    'the board: a grade 5 boy with no level shows his grade level (6) and the standard list (got ' + JSON.stringify(b4 && { lv: b4.levels, own: b4.own }).slice(0, 200) + ')');
+  const mathNow = b4 && (b4.list.core.find(x => x.k === 'MATH') || {}).skill;
+  bd = call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'MATH', -1, 0); const b4b = bd.boys[0];
+  const mathAfter = (b4b.list.core.find(x => x.k === 'MATH') || {}).skill;
+  chk(b4b.levels.MATH.lv === 5 && !b4b.levels.MATH.byGrade && mathAfter && mathAfter !== mathNow && /\.L05\./.test(mathAfter), 'down a grade: Math level 5, and his Math line opens a level 5 lesson at once (' + mathNow + ' -> ' + mathAfter + ')');
+  chk(/Math, Reading or Writing/.test(tryErr(() => call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'K:CHU', 1, 0))), 'the board moves only Math, Reading and Writing levels');
+  call('ycStudyLevel', 'yc-t1', ['TEST-YC04'], 'MATH', 0, 6);
   call('ycSaveSettings', 'yc-head', { auto: false }); chk(mine('TEST-YC04') === null, 'the Head of School can switch the standard list off');
   call('ycSaveSettings', 'yc-head', { auto: true });
-  if (!fails.length) oks.push('independent study autopilot: the standard list (Math, Reading, Writing, review; then Science, Social Studies, Typing; no Kodesh, Electives or Trades), a teacher\'s own list wins, the Quick review line when old lessons are due, the Head of School switch');
+  if (!fails.length) oks.push('independent study autopilot: the standard list (Math, Reading, Writing, review; then Science, Social Studies, Typing; no Kodesh, Electives or Trades), a teacher\'s own list wins, the Quick review line when old lessons are due, the Head of School switch; the board shows levels and lists and moves a level with the list following');
   if (!fails.length) oks.push('your classes & bucket (server): who gets what, when (rules open doors at set times, only after the core if asked, the whole app lifts the lock; take-aways hold all day, beat rules, come back by themselves; teachers only for their own boys); active sheets (write or upload, assign or bucket, only his to open, saves, hand in, teacher sees it and can reopen, closes after class); bucket list (core any order, add-ons open after, done = paid mastery, empty Teacher Time and Independent Study now open it); Mon-Thu 1:20/1:55/2:30/3:30, only the assigned work in each Teacher Time, empty = Independent Study, chosen boys only, K-1 and boys in no class untouched, Free Play / Independent Study now / live class (newest wins), class and one-day times, switch and school times Head of School only, teachers only their own classes');
   return { fails, oks };
 };
