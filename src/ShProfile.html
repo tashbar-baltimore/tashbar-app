@@ -151,22 +151,14 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
   <h2 class="shp-h">My settings</h2>
   <div class="shp-set"><span>Sound</span>${pill(snd?'prog':'lock',snd?'On':'Off')}${Q().quiet(snd?'Turn off':'Turn on','data-shp="sound"','tlk-small')}</div>
   <div class="shp-set"><span>Finger effects</span>${pill(fxOn?'prog':'lock',fxOn?'On':'Off')}${Q().quiet(fxOn?'Turn off':'Turn on','data-shp="fx"','tlk-small')}</div>
-  <div class="shp-set"><span>Music</span>${Q().quiet('Choose music','data-shp="music"','tlk-small')}</div>
-  <div class="shp-set"><span>Done for now?</span>${Q().quiet('Sign out','data-shp="out"','tlk-small')}</div>`,'shp-me');
+  <div class="shp-set"><span>Music</span>${Q().quiet('Choose music','data-shp="music"','tlk-small')}</div>`,'shp-me');
  /* his levels: one row per subject on his map */
  const lv=ws.map(w=>{ const b=w.skills.filter(x=>x[1]), tot=b.length||w.skills.length, dn=(b.length?b:w.skills).filter(x=>done(x[0],S)).length, pc=tot?Math.round(100*dn/tot):0;
   return `<div class="shp-lv"><div class="r">${pill('subj',w.name)}${pill('rank','Level '+w.level)}<span class="n">${dn} of ${tot} steps</span></div><span class="shp-bar" role="img" aria-label="${dn} of ${tot} steps"><i style="width:${pc}%"></i></span></div>`; }).join('')
-  ||'<p class="shp-none">Your rebbe or teacher sets your levels. Until then, find your levels below.</p>';
+  ||'<p class="shp-none">Your rebbe or teacher sets your levels. Until then, find your levels on My map.</p>';
  const P=s.place||{}, left=[['MATH','MATH','Math'],['READ','READ','Reading'],['SOC','SS','Social Studies']];
  const find=typeof window.tlOpenCheck==='function'&&left.some(x=>!P[x[0]])?`<div class="shp-row">${pill('now','Find my levels: a quick check each')}${left.map(x=>Q().quiet(x[2]+(P[x[0]]?' again':''),`data-shp="check" data-s="${x[1]}"`,'tlk-small')).join('')}</div>`:'';
- const levels=card(sec('My levels')+lv+find);
- const tour=sec('How the buttons work')+`<button type="button" class="tlk tlk-tile shk-tile shp-tour" data-shp="tour" aria-label="Show me how the buttons work"><span class="shp-in"><span class="shp-tprev" aria-hidden="true">${pill('money','$5')}${pill('prog','2 of 3')}${pill('now','Now')}${pill('rank','Gold')}</span><span><b>Show me how</b><small>A short tour on your home page</small></span></span></button>`;
- const wk=((g&&g.week)||[]).slice(0,5);
- const fin=card(sec('Recently finished')+(wk.length?wk.map(x=>{ const w=WORLDS[subjOf(x[0])]; return `<div class="shp-li">${w?pill('subj',w[1]):''}<b>${esc(nm(x[0])[0])}</b><span class="sp"></span><span>${esc(dayWord(x[1]))}</span></div>`; }).join(''):'<p class="shp-none">Nothing finished this week yet. Your next lesson is waiting on My map.</p>'));
- const R=rankOf(steps()).r;
- const bdg=card(sec('My badges',pill('prog',earned+' of '+B.length+' earned')+' '+pill('rank','Rank: '+R[2]))+`<div class="shp-badges">${B.map(b=>`<div class="shp-b${earnedB(b)?' on':''}"><span class="e" aria-hidden="true">${b[1]}</span><b>${esc(b[2])}</b>${pill('money',b[5])}${earnedB(b)?pill('rank','Earned'):''}</div>`).join('')}</div><div class="shp-row">${Q().quiet('Open the Trophy Hall','data-shp="go" data-k="trophies"')}</div>`);
- const L=(s.ledger||[]).filter(x=>x&&x.at&&Number(x.amt)>0), last=L[0];
- const bank=card(sec('My bank')+`<div class="shp-two">${box('money',(Q().WORDS&&Q().WORDS.money)||'My money',K.money())}${last?box('money','Latest money in · '+dayWord(last.at),'+$'+Number(last.amt).toFixed(2)):box('money','Latest money in','None yet')}</div><div class="shp-row">${Q().quiet('Open my bank','data-shp="bank"')}</div>`);
+ const levels=card(sec('My levels')+lv);   /* Find my levels lives on My map (My subjects) */
  const I=storeInfo(redrawProfile), items={}; ((I&&I.items)||[]).forEach(x=>{ items[x.id]=x; });
  const SW={waiting:'On its way',handed:'Got it',cancelled:'Money back'};
  const ord=((I&&I.orders)||[]).slice(0,5).map(o=>{ const it=items[o.item]||{}, kept=it.kind==='wear'||it.kind==='keep', w=o.status==='cancelled'?SW.cancelled:kept?'':(SW[o.status]||'Done');
@@ -176,14 +168,14 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
  const shelves=SHELF.filter(z=>by[z[0]]).map(z=>card(`<div class="h"><b>${z[1]}</b>${by[z[0]].some(x=>x.kind==='wear')?Q().quiet('Change','data-shp="shop" data-t="fun"','tlk-small'):''}</div>${by[z[0]].map(x=>`<div class="shp-it"><span aria-hidden="true">${esc(x.emoji||'🎁')}</span>${esc(x.name)}${wear[x.slot]===x.id?' '+pill('prog','In use'):''}</div>`).join('')}`,'shp-shelf')).join('');
  const stuff=sec('My stuff')+(!I?card('<p class="shp-none">Loading…</p>'):shelves?`<div class="shp-shelves">${shelves}</div>`:card('<p class="shp-none">Nothing yet. Things you buy in the Tashbar Store show up here.</p>'));
  const k2=young2();
- let doors=tileB(IC('ycw-ic-lessons'),'All my lessons','Every lesson in one place','data-shp="lessons"');
- if(!k2&&ws.length) doors+=tileB(IC('ycw-ic-skills'),'Skill tree','Every skill on your map, in order','data-shp="tree"');
+ /* ONE ROUTE TO EACH THING (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): My profile keeps only HIS things: his picture and settings, his
+    levels, the Trophy Hall (ranks, badges, trophies: it lives here now, not on the home), My week, and his stuff. Everything else has one
+    home of its own: All my lessons, Skill tree and Find my levels on My map; Torah Tracks and the button tour on the home; the bank in
+    My money; the Store in the Golden City; Sign out on the home. */
+ let doors=tileB(IC('ycw-ic-trophy'),'Trophy Hall','Rank, badges and trophies','data-shp="go" data-k="trophies"');
  if(!k2) doors+=tileB(IC('ycw-ic-week'),'My week','Your rank and what you learned','data-shp="week"');
- doors+=tileB(IC('ycw-ic-trophy'),'Trophy Hall','Rank, badges and trophies','data-shp="go" data-k="trophies"');
- doors+=tileB(IC('ycw-ic-passport'),'My Torah passport','Stamps, Taryag Quest, Torah Plus','data-shp="go" data-k="passport"');
- doors+=tileB(IC('ycb-ic-store'),'Tashbar Store','Find more things to buy','data-shp="shop" data-t="fun"');
- const more=sec('More of my things')+`<div class="shp-tiles">${doors}</div>`;
- return `<div class="shp-cols">${me}<div class="shp-main">${levels}${more}${tour}${fin}${bdg}${bank}${bought}${stuff}</div></div>`; }
+ const more=sec('My trophies and my week')+`<div class="shp-tiles">${doors}</div>`;
+ return `<div class="shp-cols">${me}<div class="shp-main">${more}${levels}${stuff}${bought}</div></div>`; }
 /* his school band (a family, homeschool pod, group or another school sees its own name; sbMySchool, as the old home asked) */
 const SCH={sid:null};
 function schoolHTML(){ const s=st(); if(!s) return ''; if(SCH.sid!==s.id&&window.TL_MYSCHOOL===undefined){ SCH.sid=s.id; K.call('sbMySchool').then(r=>{ window.TL_MYSCHOOL=r||null; redrawProfile(); }).catch(()=>{}); }

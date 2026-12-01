@@ -35,7 +35,7 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 .shp-grid .tlk-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:96px}
 .shp-grid .tlk-tile b{font-size:18px;white-space:normal;line-height:1.2}.shp-grid .tlk-tile small{white-space:normal}.shp-grid .tlk-tile small{font-size:16px;opacity:.85}
 .shp-em{font-size:40px;line-height:48px;height:48px}.shp-grid .tlk-tile img.shp-em{width:48px;object-fit:contain}
-.shp-tiles4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}
+.shp-tiles4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 14px}
 .shp-tiles4 .tlk-tile{display:flex;flex-direction:column;align-items:center!important;justify-content:center;gap:4px;text-align:center;min-height:112px}
 .shp-tiles4 .tlk-tile b{font-size:18px;white-space:normal;line-height:1.15}.shp-tiles4 .tlk-tile small{font-size:16px;opacity:.85}
 .shp-tiles4 .tlk-tile[aria-selected="true"],.shp-grid .tlk-tile[aria-pressed="true"]{box-shadow:0 0 0 4px #F4C542,0 10px 26px rgba(244,197,66,.45)}
@@ -101,10 +101,13 @@ const TIPS=[
  ['Tzedakah','Some money can help others. You can give in the Store.'],
  ['Locked','Locked food costs more than you have. Save up, and it opens by itself!']];
 /* the four doors, in this order (the order tests/run.js and tests/lib/shell-places.js check) */
-const CN_DOORS=[['buy','🍕','Buy food','Pick, pay, get it'],['cash','💳','Get canteen money','Where it comes from'],['story','📒','My story','Money in and out'],['learn','📚','Lessons','Learn to use money']];
+/* ONE ROUTE TO EACH THING (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the money lessons live in My money; the Canteen keeps only what is its
+   own: buying food, canteen money, its own story, and Canteen Crew (shown only to a boy his school put on the crew). */
+const CN_DOORS=[['buy','🍕','Buy food','Pick, pay, get it'],['cash','💳','Get canteen money','Where it comes from'],['story','📒','Canteen story','Canteen money in and out'],['learn','🧑‍🍳','Canteen Crew','Be the cashier']];
+const crewOn=()=>!!(CN.info&&CN.info.crew&&CN.info.crew.assigned);
 function inClass(){ try{ return !!(window.TM_CLASS&&TM_CLASS()); }catch(e){ return false; } }
 function cnInfo(force){ if(!S.on()||CN.infoBusy) return; if(!force&&CN.infoSid===sid()&&Date.now()-CN.infoAt<60000) return; CN.infoBusy=true; CN.infoSid=sid();
- S.call('cnKidInfo').then(r=>{ CN.infoBusy=false; CN.infoAt=Date.now(); CN.info=r&&r.ok?r:null; if(isOpen('canteen')&&CN.panel==='learn') cnDraw(); }).catch(()=>{ CN.infoBusy=false; CN.infoAt=Date.now(); }); }
+ S.call('cnKidInfo').then(r=>{ CN.infoBusy=false; CN.infoAt=Date.now(); CN.info=r&&r.ok?r:null; if(isOpen('canteen')) cnDraw(); }).catch(()=>{ CN.infoBusy=false; CN.infoAt=Date.now(); }); }
 function cnLoad(){ return S.call('cnOrderMenu').then(r=>{ r=r||{}; CN.menu=r.menu||[]; CN.cash=r.cash==null?null:r.cash; CN.pf=r.pf==null?1:r.pf; CN.story=r.story||[]; CN.order=(r.open||[])[0]||null; CN.recent=r.recent||[]; cnStatus(); cnDraw(); })
  .catch(e=>{ CN.msg=(e&&e.message)||'Could not load the menu.'; cnDraw(); }); }
 /* the canteen tells him when his food is ready: while he waits for an order, ask again every 15 s (only on that screen) */
@@ -129,7 +132,7 @@ function quarter(pf){ if(!(pf<1)) return ''; const on=Math.max(1,Math.min(3,Math
 function wallet(){ const c=cents(CN.cash);
  return card(`<div class="shp-wallet">${K().box('money','My canteen money',CN.cash==null?'…':money(CN.cash))}<div><div class="shp-coins" aria-hidden="true">${CN.cash==null?'':coinsHTML(c)}</div><p class="shp-sm">${CN.cash==null?'':'That is '+E(coinWords(c))+'.'}</p></div></div>`); }
 function cnDoors(){ const crew=CN.info&&CN.info.crew&&CN.info.crew.assigned;
- return `<div class="shp-tiles4" role="tablist" aria-label="In the canteen">${CN_DOORS.map(x=>`<button type="button" role="tab" class="tlk tlk-tile shp-door" aria-selected="${CN.panel===x[0]}" data-shp="cn-door" data-p="${x[0]}"><span class="shp-ti" aria-hidden="true">${x[1]}</span><b>${x[2]}</b><small>${x[0]==='learn'&&crew?'Money and Canteen Crew':x[3]}</small></button>`).join('')}</div>`; }
+ return `<div class="shp-tiles4" role="tablist" aria-label="In the canteen">${CN_DOORS.filter(x=>x[0]!=='learn'||crewOn()).map(x=>`<button type="button" role="tab" class="tlk tlk-tile shp-door" aria-selected="${CN.panel===x[0]}" data-shp="cn-door" data-p="${x[0]}"><span class="shp-ti" aria-hidden="true">${x[1]}</span><b>${x[2]}</b><small>${x[3]}</small></button>`).join('')}</div>`; }
 function vShop(){ const have=cents(CN.cash), used=trayCents(), left=have-used, L=trayLines();
  let h=steps(0)+`<div class="shp-grid">${CN.menu.map(m=>{ const p=cents(m.price), q=CN.tray[m.id]||0, lock=!m.out&&p>left;
   return `<button type="button" class="tlk tlk-tile shp-food" data-shp="cn-add" data-id="${E(m.id)}"${m.out||lock?' aria-disabled="true"':''} aria-label="${E(m.name)}, ${amt(p)}${m.out?', sold out':lock?', locked':''}">${m.pic?`<img class="shp-em" src="${E(m.pic)}" alt="">`:`<span class="shp-em" aria-hidden="true">${E(m.emoji||'🍪')}</span>`}<b>${E(m.name)}</b><span class="shp-row">${K().pill('money',amt(p))}${q?K().pill('now','In your tray: '+q):''}${m.out?K().pill('lock','Sold out'):lock?K().pill('lock',q?'No money for one more':'Need '+amt(p-left)+' more'):''}</span></button>`; }).join('')}</div>`;
@@ -162,10 +165,9 @@ const lessonName=id=>{ const b=lessonHave(id); return (b&&b.name)||id; };
 const mastered=id=>{ const s=st(); return !!(s&&s.skills&&s.skills[id]&&s.skills[id].m); };
 function lessonRow(ids,crewDone){ let nx=false; return `<div class="shp-grid">${ids.filter(lessonHave).map(id=>{ const d=mastered(id)||(crewDone||[]).indexOf(id)>=0, n=!d&&!nx; if(n) nx=true;
  return `<button type="button" class="tlk tlk-tile" data-shp="lesson" data-id="${E(id)}"><span class="shp-em" aria-hidden="true">${d?'✅':'📘'}</span><b>${E(lessonName(id))}</b>${d?K().pill('rank','Done'):n?K().pill('now','Next'):''}</button>`; }).join('')}</div>`; }
-function vLearn(){ const fin=(typeof BANK_ALL!=='undefined'?Object.keys(BANK_ALL):[]).filter(id=>/^LIFE\.FIN\./.test(id)).sort();
- let h=card(`<h3>Money lessons</h3><p class="shp-sm">Earning, saving, spending and giving. Tap a lesson to start it.</p>${fin.length?lessonRow(fin):'<p>The money lessons are still loading. Try again in a moment.</p>'}`);
+function vLearn(){ let h='';
  const cr=CN.info&&CN.info.crew; if(cr&&cr.assigned) h+=card(`<h3>Canteen Crew</h3><p class="shp-sm">${cr.isCrew?'You are Canteen Crew! You can be cashier at the canteen.':'Finish all 6 lessons to become Canteen Crew.'}</p>${lessonRow(cr.all||[],cr.done)}`);
- return h; }
+ return h||card('<p>Your school picks the Canteen Crew.</p>'); }
 function cnBody(){
  if(CN.cls) return card(`<div class="shp-c"><div style="font-size:54px" aria-hidden="true">🔔</div><h3>The canteen opens after class.</h3><p>Come back when class is over.</p></div>`);
  let h=(CN.msg?`<div class="shp-msg">${card('<p role="alert"><b>'+E(CN.msg)+'</b></p>')}</div>`:'')+wallet()+quarter(CN.pf)+cnDoors(), b='';
@@ -186,7 +188,7 @@ function cnSay(){ if(CN.cls) return say('The canteen opens after class.'); const
  if(o) t+=o.status==='picked'?'You got your food.':o.seen?'The canteen saw your order. It is still being made.':'You paid. Go to the canteen and say your name.';
  else if(CN.panel==='cash') t+='Canteen money comes from your teachers, 20 cents for each goal, and from Canteen Cards in the Store.';
  else if(CN.panel==='story') t+='This is your money story: money in, and money out.';
- else if(CN.panel==='learn') t+='Tap a money lesson to start it.';
+ else if(CN.panel==='learn') t+='Finish the Canteen Crew lessons to be the cashier.';
  else if(CN.step==='check') t+='Do you want to pay '+coinWords(trayCents())+'? Tap Buy it. Or tap Not now.';
  else t+='Tap the food you want. Food with a lock costs more than you have.';
  say(t); }
