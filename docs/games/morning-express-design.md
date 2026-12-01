@@ -1,5 +1,13 @@
 # Morning Express: the design (Siddur fluency)
 
+> **HoS decisions (2026-12-01, after round 1): "Davening is all about saying the words."** This changes the core verb. Binding on every round from now:
+> 1. **Saying the words is the heart.** He hears the rebbe's recording while the words light up, says it with the rebbe, then reads each car aloud; the train moves when the microphone hears him read the car right ("when he says שֶׁהֶחֱזַרְתָּ בִּי, the car goes further"). A wrong car holds him, as now. **Tapping is only the backup** when there is no microphone.
+> 2. **The microphone check comes first** (Skills Library plan, section 9, step 1: no boys), before more levels are built.
+> 3. **Kavana**: the words need heart: what they mean and why we say them, as inspiration, not only a word-for-word translation.
+> 4. **A separate game** teaches what to do when in davening and how to act in shul. This game is only about saying the words fluently.
+>
+> Round 1 (below) was built with tapping as the action; round 2 turns it into reading aloud. Sections a-i are kept as the record of round 1's design.
+
 Made with `docs/games/GAME-BUILDER-PROMPT.md` v2, 2026-12-01. Skill asked for: **"Skill: Siddur fluency"** (the plan's strand 2, `docs/games/SKILLS-LIBRARY-PLAN.md`: "reading real tefillos smoothly ... building from Kriah's last world").
 
 ## a. The skill

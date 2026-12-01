@@ -32,5 +32,14 @@ The Siddur fluency game of the 3D Skills Library (`docs/games/SKILLS-LIBRARY-PLA
 Scores: mission 3, challenge 4, wrong holds 5, no standing still 4, action is the skill 4, big moment 3, variety 2, look 2, educational 3, his world grows 2, Kodesh 4, usable alone 4.
 Fixes, most important first: (1) the trestle as a real moving beat that speeds up with strength, and hide unread words in the line bar there; (2) vary the seven junctions (station, open forest switches, sheds, tunnel, bridge); (3) show the men: waiting, boarding after a right car, walking into the shul; keep his train of tefillos on the title; (4) the paintings (order MX-1), or cast billboards until then; a less boxy engine; (5) the rebbe's Modeh Ani clip; a missed car comes back once later in the level; (6) "Tap that car" -> "Tap the sign that comes next"; label the line bar's "?"; (7) shorter tip on phones.
 
-## Open question from the HoS (2026-12-01)
-"How does this teach someone who's not fluent in davening how to daven? ... what to do at each part of davening and how to conduct himself in a shul?" Morning Express teaches reading the words fluently. Knowing the order of davening, what to do at each part (stand, bow, answer, be quiet) and shul conduct is a different skill; the answer and options went to the HoS. Do not build round 2 until he answers.
+## HoS decisions (2026-12-01): the game is about SAYING the words
+"Davening is all about saying the words. We're not so much doing Kriah now, we're doing davening." Also: "there's also an issue here of ... the kavana, the intention ... not just that you're saying words." And: "let's run the microphone check first."
+- **The action becomes reading aloud:** he hears the rebbe's recording while the words light up, says it with the rebbe, then reads each car aloud; the train moves when the microphone hears the right car. Tapping only when there is no microphone.
+- **Kavana:** each tefillah gets its meaning and its "why", as inspiration (to be written, checked by a rebbe, ideally in the rebbe's voice).
+- **A separate game** for what to do when in davening and how to act in shul (not this one).
+- Round 1's design questions and the 12-point fixes still apply where they fit, after the change above.
+
+## Next (in this order)
+1. **The microphone check, no boys** (plan section 9, step 1). Needs recordings: the rebbe reading Modeh Ani (each car, then the whole line, slow and at davening pace) and a few staff reading it right and with the real mistakes (skipping a car, לְפָנַי for לְפָנֶיךָ). Try small speech models that run on the Chromebook itself, plus matching his voice to the rebbe's recording; the computer only decides "this car, a look-alike, or not sure", never writes down free speech. Pass mark: right at least 9 times in 10. Nothing a boy says is recorded or sent anywhere.
+2. If it passes: round 2 builds reading aloud into the train (each car read aloud; the trestle read through at pace), the kavana lines, and the 12-point fixes. If it fails: read-along with the rebbe and tapping, and tell the HoS plainly what the computer could not hear.
+3. The "what to do when / how to act in shul" game gets its own design (Game Builder prompt, a new register row).

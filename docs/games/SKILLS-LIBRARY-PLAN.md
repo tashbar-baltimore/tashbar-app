@@ -55,7 +55,8 @@ Each strand is a skill pack. A strand goes to the next only after real boys have
 
 **Kodesh**
 1. **Kriah** (letters, nekudos, blending, tricky look-alikes, siddur words): Midbar Dash 3D. Done except the rebbe's recordings.
-2. **Siddur fluency**: reading real tefillos smoothly (runner + rhythm), building from Kriah's last world.
+2. **Siddur fluency** (Morning Express): saying real tefillos aloud, smoothly, with kavana (HoS 2026-12-01: "davening is all about saying the words"); the microphone listens, tapping only as a backup.
+2b. **How to daven** (its own game, HoS 2026-12-01): what to do at each part of davening (stand, bow, answer, be quiet) and how to act in shul.
 3. **Brachos**: which bracha on which food, rishonah and acharonah (sort station + quest town shops).
 4. **Chumash words**: the most common words, shorashim, prefixes and suffixes (ו, ה, ב, ל, ־תי, ־ו ...) (quest town + runner).
 5. **Parsha**: the story in order, who, where (sequence + quest town), matching what the class learns each week.
