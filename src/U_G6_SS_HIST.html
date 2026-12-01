@@ -1,0 +1,270 @@
+<script>
+/* U_G6_SS_HIST.html: Grade 6 history, SS.HIST.L07.01-.04 (Round 2, master prompt 5: the proven order, flow 'explicit').
+   Built by https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv. Plan: docs/lesson-redesign/plans/G6-SS.HIST.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Every lesson: hook, Try it 1 = review of the lesson it builds on (review:true), the learn cards (I do), then we do, then you do with
+   the big moment (a map or a timeline he builds as he reads), then Show me. The book: texts S.ANCI6.01 and S.ANCI6.02. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+  function P(id, file, w, h, alt) { return { type: 'photo', id: 'g6hist-' + id, file: file, w: w, h: h, alt: alt }; }
+  var KINGDOMS = { start: 'The first Beis Hamikdash stands', end: 'Today: we still wait for this galus to end', cards: ['Bavel', 'Persia', 'Greece', 'Rome'] };
+
+  /* .01 Ancient Mitzrayim: a desert with one river; the flood leaves mud; people live on the green strip; Pharaohs, pyramids, hieroglyphics. */
+  L('SS.HIST.L07.01', {
+    band: 'M68', style: 'discover', flow: 'explicit', pic: '🏜️',
+    today: 'I can explain how the Nile shaped life in Mitzrayim',
+    bridge: 'SS.GEO.L07.01',
+    why: 'Our people lived in Mitzrayim. Its river shaped the whole land.',
+    hook: { kind: 'riddle', pic: '🏜️', m: P('01-hook', 'nile-delta-from-space.webp', 700, 550, 'Satellite photo of a river flowing through the desert into the sea'),
+      t: 'I run through a dry desert. Yet I make it green.',
+      q: 'What am I?',
+      o: ['A river', 'The wind'],
+      pay: 'The *Nile*! Look at the green line in the brown desert.' },
+    learn: [
+      { t: 'Read the story. Follow Gavriel to *Mitzrayim*.',
+        act: { type: 'read', text: 'S.ANCI6.01', page: 2, say: 'Open the book. Follow the pencil to Mitzrayim.',
+          how: ['Read every page. Tap a blue word to see what it means.', 'Tap Next at the end.'] } },
+      { t: 'Each year the Nile *flooded*. It left rich *mud*.',
+        m: { type: 'tiles', w: ['1. The river rises over its banks.', '2. The water goes down and leaves mud.', '3. Farmers plant seeds in the mud.', '4. Wheat grows in the desert.'], hi: [1] } },
+      { who: { q: 'Which way does the *Nile* flow?',
+        o: [['Benny', 'South, because south is down'], ['Yoni', 'North, into the Mediterranean']], a: 1,
+        why: 'The Nile ends at the *sea*, up north.' } },
+      { t: '*Teach it back*: how did one river feed a desert?',
+        act: { type: 'write', q: 'Your chavrusa asks how farms grew in a desert. Explain it in order.', what: 'sentence', sentence: false, start: 'Every year the Nile',
+          keys: [{ w: ['flood', 'flooded', 'floods', 'rose', 'rises', 'overflowed', 'covered'], tip: 'First: what did the river do each year?' }, { w: ['mud', 'soil', 'dirt'], tip: 'Next: what did the water leave behind?' },
+            { w: ['grow', 'grew', 'farm', 'farms', 'farmers', 'wheat', 'crops', 'plant', 'planted', 'seeds'], tip: 'Last: what could farmers do?' }],
+          order: [0, 1, 2], caps: false, min: 8, max: 40, model: 'Every year the Nile flooded. It left rich mud. Farmers planted seeds in the mud, and wheat grew.',
+          say: 'Write the three steps for your chavrusa, in order.',
+          how: ['Use the four numbered steps on the card before.', 'Like this: "Every spring it rained. Then the grass grew."'] } }
+    ],
+    play: [
+      { review: true, type: 'write', q: 'Review: you learned the map of our region. Which way is Mitzrayim from Eretz Yisroel?', what: 'sentence',
+        start: 'Mitzrayim is',
+        keys: [{ w: ['southwest', 'south-west'], tip: 'Think of the compass: down and to the left.' }],
+        traps: [{ w: ['southeast', 'south-east', 'northeast', 'north-east', 'northwest', 'north-west', 'east'], tip: 'Check the compass again: down and to the left.' }],
+        caps: true, min: 3, max: 15, model: 'Mitzrayim is southwest of Eretz Yisroel.',
+        say: 'Write the direction from Eretz Yisroel to Mitzrayim.',
+        how: ['South is down. West is left.', 'Like this: "Lebanon is north of Eretz Yisroel."'] },
+      { type: 'sort', q: 'Where would you find each one in Mitzrayim? Sort it.',
+        m: P('01-papyrus', 's-u08-papyrus-by-the-nile.webp', 1100, 619, 'Tall papyrus plants by a wide river, and a blank sheet of papyrus paper on a stone'),
+        bins: ['Green strip by the Nile', 'Far desert'],
+        cards: [['wheat and barley grow', 0], ['most towns and cities', 0], ['dry sand, no farms', 1], ['papyrus plants grow', 0], ['almost nobody lives here', 1]],
+        say: 'Sort each one: by the Nile, or far desert.',
+        how: ['Water and mud make things grow.', 'Like this: a farm needs water, so it goes by the river.'] },
+      { type: 'storymap', q: 'Gavriel makes a museum card about the kings of Mitzrayim. Put each word in its box.',
+        m: P('01-pyramids', 'pyramids-giza-camel.jpg', 963, 627, 'The pyramids in Mitzrayim, with a camel in front'),
+        slots: ['A king of Mitzrayim', 'His giant stone tomb', 'Writing made of picture-signs'], cards: ['Pharaoh', 'pyramid', 'hieroglyphics'], extra: ['papyrus'],
+        say: 'Put each word in its box on the museum card.',
+        how: ['Use the blue words in the book.', 'One card does not fit any box.'] },
+      { type: 'map', map: 'nile', text: 'S.ANCI6.01', q: 'Follow Gavriel\'s pencil on the map. Read each line from the book, then tap.',
+        say: 'Read each line. Tap the place it names.',
+        how: ['Read the line from the book. Find that way on the compass.', 'Tap the place.'],
+        steps: [{ tap: 'egypt', o: ['egypt', 'jordan', 'arabia'], line: 'Then Gavriel moved his pencil southwest, to Mitzrayim.', say: 'Tap Mitzrayim.', hint: 'Reread: Mitzrayim is southwest. From the star, go down and to the left.' },
+          { tap: 'nile', o: ['nile', 'redsea'], line: 'But one great river runs through it: the Nile, one of the longest rivers in the world.', say: 'Tap the great river.', hint: 'The Nile is a long, thin river inside the desert, not a wide sea.' },
+          { tap: 'med', o: ['med', 'redsea'], line: 'The Nile flows north through the desert until it empties into the Mediterranean Sea.', say: 'Tap the sea where the Nile ends.', hint: 'Reread: the Nile flows north. North is at the top. Which sea is there?' },
+          { tap: 'strip', o: ['strip', 'wdesert', 'edesert'], line: 'So most people in Mitzrayim lived on a narrow green strip along the Nile.', say: 'Tap where most people lived.', hint: 'Reread: away from the river, nothing grew. Stay close to the Nile.' }] }
+    ],
+    done: 'The Nile flooded, left mud, and fed a desert land.'
+  });
+
+  /* .02 Bavel and Persia: Nevuchadnetzar of Bavel destroys the first Beis Hamikdash; galus; Persia conquers Bavel; Koresh lets us go home. */
+  L('SS.HIST.L07.02', {
+    band: 'M68', style: 'story', flow: 'explicit', pic: '🏛️',
+    today: 'I can explain the galus in Bavel and the return',
+    bridge: 'SS.HIST.L07.01',
+    why: 'This is our own story: we were sent away, and a king let us go home.',
+    hook: { kind: 'predict', pic: '🏛️', m: P('02-hook', 'core-map-galus-bavel.webp', 1100, 620, 'A painted map of a long road from the sea, around the desert, to a walled city between two rivers'),
+      t: 'A king destroys the Beis Hamikdash. The Jews are taken far away.',
+      q: 'What happens next?',
+      o: ['They stay there forever', 'A new king lets them go home'],
+      pay: 'As the navi *Yirmiyahu* promised, *Koresh* let them go home.' },
+    learn: [
+      { t: 'Read Yoni\'s two cards. Meet *Bavel* and *Persia*.',
+        act: { type: 'read', text: 'S.ANCI6.02', page: 0, say: 'Open the book. Read Yoni\'s two cards.',
+          how: ['Read every page. Tap a blue word to see what it means.', 'Tap Next at the end.'] } },
+      { t: 'Find *Bavel*, between two great *rivers*.',
+        act: { type: 'map', map: 'kingdoms', text: 'S.ANCI6.02', say: 'Find the first two kingdoms on Gavriel\'s map.',
+          how: ['Read the line from the book. Find that way on the compass.', 'Tap the place.'],
+          steps: [{ tap: 'rivers2', o: ['rivers2', 'nile'], line: 'It stood in the land between two great rivers, the Tigris and the Euphrates, in the country we call Iraq today.', say: 'Tap the two great rivers.', hint: 'Not the Nile. Find TWO rivers side by side, far to the east.' },
+            { tap: 'bavel', o: ['bavel', 'persia', 'egypt'], line: 'It stood in the land between two great rivers, the Tigris and the Euphrates, in the country we call Iraq today.', say: 'Tap Bavel, between the two rivers.', hint: 'Reread: Bavel stood BETWEEN the two rivers.' },
+            { tap: 'persia', o: ['persia', 'arabia', 'greece'], line: 'Persia, in the land that is Iran today, conquered Bavel.', say: 'Persia is Bavel\'s big neighbor to the east. Tap it.', hint: 'East is on the right. Find the big land just past Bavel.' }] } },
+      { t: '*Galus* means being forced to live far from home.',
+        m: { type: 'tiles', w: ['1. Nevuchadnetzar of Bavel destroys the first Beis Hamikdash.', '2. The Jews go into galus in Bavel.', '3. Persia conquers Bavel.', '4. Koresh of Persia lets the Jews go home.'], hi: [1] } },
+      { t: '*Teach it back*: what did each king do?',
+        act: { type: 'write', q: 'Your chavrusa mixes up the two kings. Teach him what each one did.', what: 'sentence', sentence: false,
+          keys: [{ w: ['nevuchadnetzar', 'bavel'], tip: 'Start with the king of Bavel.' }, { w: ['destroyed', 'destroy', 'burned', 'galus', 'exile'], tip: 'What did he do?' },
+            { w: ['koresh', 'persia'], tip: 'Then the king of Persia.' }, { w: ['home', 'return', 'back', 'rebuild'], tip: 'What did he let the Jews do?' }],
+          traps: [{ w: ['koresh destroyed', 'persia destroyed', 'bavel let', 'nevuchadnetzar let'], tip: 'Check who did what: one king destroyed, the other let us go home.' }],
+          order: [0, 2], caps: false, min: 8, max: 40, model: 'Nevuchadnetzar of Bavel destroyed the Beis Hamikdash. Koresh of Persia let the Jews go home.',
+          say: 'Write what each king did, in order.',
+          how: ['Use the numbered steps on the card before.', 'Like this: "First the king of ... did ... Then ..."'] } }
+    ],
+    play: [
+      { review: true, type: 'evidence', q: 'Review: why did most of Mitzrayim live by the Nile? Tap the reason.',
+        m: P('02-review', 'nile-sailboats.jpg', 461, 559, 'Sailboats on the Nile in Mitzrayim'),
+        p: ['The Pharaohs lived in palaces.', 'The Nile is one of the longest rivers in the world.', 'Away from the river, the land was dry sand where nothing grew.'], a: 2,
+        say: 'Tap the sentence that gives the reason.',
+        how: ['A true fact is not always the reason.', 'Ask: why not live far from the river?'] },
+      { type: 'sort', mis: true, q: 'Akiva wrote five facts for his card. Some are mixed up. Sort them.',
+        bins: ['True', 'Mix-up'],
+        cards: [['Bavel stood by the Tigris and Euphrates', 0], ['Rome destroyed the first Beis Hamikdash', 1], ['Persia is in today\'s Iran', 0], ['Koresh was a king of Bavel', 1], ['Galus means being forced to live away from your own land', 0]],
+        say: 'Sort each fact: true, or a mix-up.',
+        how: ['Check each fact against Yoni\'s two cards.', 'Like this: "The Nile ran through Bavel" is a mix-up: Bavel stood by two other rivers.'] },
+      { type: 'write', q: 'Koresh of Persia made the Jews in Bavel a promise. Write what he let them do.', what: 'sentence',
+        m: P('02-cyrus', 'cyrus-cylinder.webp', 960, 488, 'The Cyrus Cylinder, a clay barrel covered in old writing, from the time of King Koresh'),
+        keys: [{ w: ['home', 'return', 'back', 'eretz', 'yisroel', 'yerushalayim', 'israel'], tip: 'Where could they go?' },
+          { w: ['rebuild', 'mikdash', 'hamikdash', 'temple', 'restore'], tip: 'What could they build again?' }],
+        traps: [{ w: ['stay in bavel', 'go to bavel', 'back to bavel', 'palace', 'stayed'], tip: 'Reread Yoni\'s card: where did Koresh let them go, and what could they build?' }],
+        caps: true, min: 6, max: 25, model: 'Koresh let the Jews go home and rebuild the Beis Hamikdash.',
+        say: 'Write the two things Koresh let the Jews do.',
+        how: ['Reread the end of Yoni\'s card about Persia.', 'Like this: "The king let the boys go out and play."'] },
+      { type: 'timeline', start: KINGDOMS.start, end: KINGDOMS.end, cards: KINGDOMS.cards, open: 2,
+        q: 'Akiva pins events on his kingdom cards. Pin each event on the kingdom that ruled then.',
+        say: 'Put each event on its kingdom card.',
+        how: ['Tap an event, then the card of the kingdom it happened in.', 'The cards go in order: first Bavel, then Persia.'],
+        events: [['Nevuchadnetzar destroys the first Beis Hamikdash', 0, 'Reread: Nevuchadnetzar was the king of Bavel.'], ['the Jews go into galus', 0, 'Reread: the Jews were taken away to Bavel.'],
+          ['Persia conquers Bavel', 1, 'Reread: a new power rose and conquered Bavel. Who?'], ['Koresh lets the Jews go home', 1, 'Reread: Koresh was a king of Persia.'], ['the story of Purim', 1, 'Reread: the story of Purim happened in Persia.']] }
+    ],
+    done: 'Bavel sent us into galus. Koresh of Persia let us go home.'
+  });
+
+  /* .03 Greece and the Chashmonaim: Greece after Persia; Antiochus bans the Torah; the Chashmonaim, Kohanim, fight back; they rededicate the Beis Hamikdash. */
+  L('SS.HIST.L07.03', {
+    band: 'M68', style: 'story', flow: 'explicit', pic: '🕎',
+    today: 'I can tell how the Chashmonaim stood up to Greece',
+    bridge: 'SS.HIST.L07.02',
+    why: 'Every Chanukah we light to remember the miracles Hashem did for them.',
+    hook: { kind: 'story', pic: '⚔️', m: P('03-hook', 'chanukah-menorah-candles-lit.webp', 745, 871, 'A Chanukah menorah with candles burning in a dark room'),
+      t: 'A Greek king says: no more Shabbos, no more Torah. One old Kohen stands up.',
+      q: 'What do you think he did?',
+      o: ['He gave up', 'He fought back for the Torah'],
+      pay: 'He and his sons fought back. With *Hashem\'s* help, the *few* beat the *many*!' },
+    learn: [
+      { t: 'Read Eli\'s card about *Greece*.',
+        act: { type: 'read', text: 'S.ANCI6.02', page: 1, say: 'Open the book. Read Eli\'s card about Greece.',
+          how: ['Read every page. Tap a blue word to see what it means.', 'Tap Next at the end.'] } },
+      { t: 'After *Persia* came *Greece*. Find it on the map.',
+        act: { type: 'map', map: 'kingdoms', text: 'S.ANCI6.02', show: ['rivers2', 'bavel', 'persia'], say: 'Add the third kingdom to Gavriel\'s map.',
+          how: ['Read the line from the book. Find that way on the compass.', 'Tap the place.'],
+          steps: [{ tap: 'greece', o: ['greece', 'italy', 'egypt'], line: 'After Persia came Greece.', say: 'Greece is across the sea, to the northwest. Tap it.', hint: 'Northwest is up and to the left. Find the land of many islands across the sea.' }] } },
+      { who: { q: 'Whom did the *Chashmonaim* fight?',
+        o: [['Akiva', 'The Romans'], ['Benny', 'The Greeks']], a: 1,
+        why: 'Chanukah is about *Greece*. *Rome* came later.' } },
+      { t: '*Teach it back*: tell Chanukah in a few sentences.',
+        act: { type: 'write', q: 'Your chavrusa asks what Chanukah is about. Tell him the story in order.', what: 'sentence', sentence: false, start: 'First, the Greek king',
+          keys: [{ w: ['antiochus', 'greek', 'greeks', 'greece', 'yevanim'], tip: 'Start with the Greek king and his order.' }, { w: ['chashmonaim', 'kohanim', 'maccabi', 'yehuda', 'fought', 'fight'], tip: 'Who fought back?' },
+            { w: ['won', 'win', 'rededicated', 'menorah', 'oil', 'miracle'], tip: 'How did it end?' }],
+          order: [0, 1, 2], caps: false, min: 6, max: 40, model: 'First, the Greek king Antiochus banned the Torah. The Chashmonaim fought back. With Hashem\'s help they won and lit the Menorah.',
+          say: 'Write the Chanukah story in order for your chavrusa.',
+          how: ['The king, then who fought back, then how it ended.', 'Like this: "A king gave an order. A family said no. They won."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze', q: 'Review: the kingdom before Greece let the Jews go home.',
+        m: P('03-review', 'cyrus-cylinder.webp', 960, 488, 'The Cyrus Cylinder, a clay barrel covered in old writing, from the time of King Koresh'),
+        t: 'Koresh, king of ___, let the Jews go home.', o: ['Persia', 'Bavel', 'Greece'], a: 'Persia',
+        say: 'Pick the kingdom Koresh ruled.',
+        how: ['Bavel sent the Jews away. The next kingdom let them go.', 'Like this: first Bavel, then the kingdom that conquered it.'] },
+      { type: 'storymap', q: 'Eli builds the Chanukah story for his card. Put each part in its box.',
+        m: P('03-menorah', 'golden-menorah-seven-branches.webp', 629, 440, 'A golden Menorah with seven branches and seven lamps on top'),
+        slots: ['The ruler', 'His order', 'Who fought back', 'The miracle'], cards: ['King Antiochus', 'no more Torah', 'the Chashmonaim, Kohanim', 'oil for eight days'], extra: ['Koresh'],
+        say: 'Put each card in its box.',
+        how: ['A Greek king gave a cruel order. A family of Kohanim fought it.', 'One card is from an earlier kingdom.'] },
+      { type: 'write', q: 'The Chashmonaim won the war. Write what they did next in the Beis Hamikdash.', what: 'sentence',
+        m: P('03-model', 'beis-hamikdash-model-heichal.webp', 960, 901, 'A large model of the second Beis Hamikdash in Yerushalayim'),
+        keys: [{ w: ['rededicated', 'rededicate', 'cleaned', 'clean', 'purified', 'pure', 'purify', 'holy', 'fixed', 'lit', 'light', 'dedicated'], tip: 'What did they do to the Beis Hamikdash?' },
+          { w: ['mikdash', 'hamikdash', 'temple', 'menorah'], tip: 'Name the place.' }],
+        traps: [{ w: ['greek temple', 'broke', 'destroyed'], tip: 'Reread the end of Eli\'s card: they made the Beis Hamikdash ready again.' }],
+        caps: true, min: 5, max: 25, model: 'They cleaned and rededicated the Beis Hamikdash and lit the Menorah.',
+        say: 'Write what the Chashmonaim did after they won.',
+        how: ['Reread the end of Eli\'s card.', 'Like this: "After the storm, we cleaned the sukkah and used it again."'] },
+      { type: 'timeline', start: KINGDOMS.start, end: KINGDOMS.end, cards: KINGDOMS.cards, open: 3, show: [['the Jews go into galus', 0], ['Persia conquers Bavel', 1]],
+        q: 'Add Greece to Akiva\'s timeline. Pin each event on its kingdom.',
+        say: 'Put each event on its kingdom card.',
+        how: ['Tap an event, then the card of the kingdom it happened in.', 'The cards go in order: Bavel, Persia, then Greece.'],
+        events: [['Nevuchadnetzar destroys the first Beis Hamikdash', 0, 'Reread: Nevuchadnetzar was the king of Bavel.'], ['Koresh lets the Jews go home', 1, 'Reread: Koresh was a king of Persia.'],
+          ['Alexander the Great builds a huge empire', 2, 'Reread: Alexander was a young Greek king.'], ['Antiochus bans Shabbos and learning Torah', 2, 'Reread: Antiochus was a Greek king.'], ['the Chashmonaim win the war', 2, 'Reread: the Chashmonaim fought the Greeks.']] }
+    ],
+    done: 'Greece banned the Torah. The Chashmonaim fought back and won.'
+  });
+
+  /* .04 Rome and the Churban: Titus of Rome destroys the second Beis Hamikdash; the Kosel; the four kingdoms in order. */
+  L('SS.HIST.L07.04', {
+    band: 'M68', style: 'case', flow: 'explicit', pic: '🧱',
+    today: 'I can tell how Rome destroyed the second Beis Hamikdash',
+    bridge: 'SS.HIST.L07.03',
+    why: 'We still mourn the Churban, and we still daven at the Kosel.',
+    hook: { kind: 'fact', pic: '🏛️', m: P('04-hook', 'arch-of-titus-menorah.webp', 960, 1152, 'Stone carving on the Arch of Titus in Rome: Roman soldiers carrying the Menorah from the Beis Hamikdash'),
+      t: 'An old arch in Rome shows soldiers carrying our Menorah.',
+      q: 'Why did Roman soldiers carry it?',
+      o: ['They took it from the Beis Hamikdash', 'It was a gift'],
+      pay: 'Rome *destroyed* the second Beis Hamikdash and took its *Menorah*.' },
+    learn: [
+      { t: 'Read Gavriel\'s card about *Rome*.',
+        act: { type: 'read', text: 'S.ANCI6.02', page: 2, say: 'Open the book. Read Gavriel\'s card about Rome.',
+          how: ['Read every page. Tap a blue word to see what it means.', 'Tap Next at the end.'] } },
+      { t: '*Titus* of Rome destroyed the *second* one: the *Churban*.',
+        m: { type: 'tiles', w: ['First Beis Hamikdash: destroyed by Bavel.', 'Second Beis Hamikdash: destroyed by Rome.', 'The Churban: the destruction.'], hi: [1] } },
+      { t: 'Find the *Har Habayis*, then the *Kosel*.',
+        act: { type: 'map', map: 'harbayis', text: 'S.ANCI6.02', say: 'Find the Kosel. Read, then tap.',
+          how: ['Read the line from the book. West is on the left of the compass.', 'Tap the place. At the end you will teach it back to your chavrusa.'],
+          steps: [{ tap: 'harbayis', o: ['harbayis', 'oldcity'], line: 'But part of the western wall around the Har Habayis, the mountain where the Beis Hamikdash stood, still stands today.', say: 'Tap the Har Habayis, the mountain.', hint: 'The Har Habayis is the big flat mountain top inside the walls.' },
+            { tap: 'kosel', o: ['kosel', 'eastwall', 'southwall'], line: 'But part of the western wall around the Har Habayis, the mountain where the Beis Hamikdash stood, still stands today.', say: 'Tap the part of the western wall that still stands.', hint: 'Reread: the WESTERN wall. West is on the left of the compass.' }] } }    ],
+    play: [
+      { review: true, type: 'cloze', q: 'Review: the king in the Chanukah story banned the Torah.',
+        m: P('04-review', 'chanukah-menorah-candles-lit.webp', 745, 871, 'A Chanukah menorah with candles burning in a dark room'),
+        t: 'Antiochus was a king of ___.', o: ['Greece', 'Rome', 'Persia'], a: 'Greece',
+        say: 'Pick the kingdom Antiochus ruled.',
+        how: ['The Chashmonaim fought his army.', 'Like this: Koresh was a king of Persia.'] },
+      { type: 'timeline', start: KINGDOMS.start, end: KINGDOMS.end, cards: KINGDOMS.cards, open: 4, show: [['Nevuchadnetzar destroys the first Beis Hamikdash', 0], ['Koresh lets the Jews go home', 1], ['the Chashmonaim win the war', 2]],
+        q: 'Finish Akiva\'s timeline with the fourth kingdom. Pin each event.',
+        say: 'Put each event on its kingdom card.',
+        how: ['Tap an event, then the card of the kingdom it happened in.', 'Rome is the last card.'],
+        events: [['Titus destroys the second Beis Hamikdash', 3, 'Reread: Titus was a Roman general.'], ['strong stone roads tie the empire together', 3, 'Reread: the Romans built strong stone roads.'],
+          ['the story of Purim', 1, 'Reread: the story of Purim happened in Persia.'], ['Antiochus bans Shabbos and learning Torah', 2, 'Reread: Antiochus was a Greek king.'], ['a long galus begins that has not yet ended', 3, 'Reread: after the second Churban came the long galus. Who destroyed it?']] },
+      { type: 'map', map: 'kingdoms', text: 'S.ANCI6.02', q: 'Now the whole story on one map. Tap the four kingdoms in order.',
+        say: 'Tap each kingdom on the map, in order.',
+        how: ['First, the kingdom between two rivers.', 'Last, the long boot-shaped land far to the west.'],
+        steps: [{ tap: 'bavel', o: ['bavel', 'persia', 'greece', 'italy', 'egypt'], line: 'Akiva stepped back and read the four cards aloud, in order: Bavel, Persia, Greece, Rome.', say: 'Tap the 1st kingdom.', hint: 'Bavel is between the two rivers, in Iraq today.' },
+          { tap: 'persia', o: ['bavel', 'persia', 'greece', 'italy', 'egypt'], line: 'Akiva stepped back and read the four cards aloud, in order: Bavel, Persia, Greece, Rome.', say: 'Tap the 2nd kingdom.', hint: 'Persia is the big land east of Bavel, in Iran today.' },
+          { tap: 'greece', o: ['bavel', 'persia', 'greece', 'italy', 'egypt'], line: 'Akiva stepped back and read the four cards aloud, in order: Bavel, Persia, Greece, Rome.', say: 'Tap the 3rd kingdom.', hint: 'Greece is across the sea, to the northwest.' },
+          { tap: 'italy', o: ['bavel', 'persia', 'greece', 'italy', 'egypt'], line: 'From the city of Rome in Italy, it grew into a giant empire.', say: 'Tap the 4th kingdom, Rome.', hint: 'Rome is in Italy, the long land shaped like a boot, far to the west.' }] },
+      { type: 'sort', mis: true, q: 'Shimon wrote five facts about the Churban. Some are mixed up. Sort them.',
+        m: P('04-kosel', 'kosel-stones-at-night.webp', 830, 315, 'The big stones of the Kosel lit up at night'),
+        bins: ['True', 'Mix-up'],
+        cards: [['Titus was a Roman general', 0], ['Bavel destroyed the second Beis Hamikdash', 1], ['Rome was the last of the four kingdoms', 0], ['The Kosel is part of the wall around Har Habayis', 0], ['We mourn the Churban on Purim', 1]],
+        say: 'Sort each fact: true, or a mix-up.',
+        how: ['Check each fact against Gavriel\'s card.', 'Like this: "Persia came first" is a mix-up: Bavel came first.'] },
+      { type: 'write', q: 'Teach it back: your chavrusa asks what Rome did. Tell him, and name what we call it.', what: 'sentence', sentence: false,
+        keys: [{ w: ['rome destroyed', 'romans destroyed', 'edom destroyed', 'titus destroyed', 'rome burned', 'romans burned', 'titus burned'], tip: 'Say what Rome did: Rome destroyed ...' },
+          { w: ['second'], tip: 'Which Beis Hamikdash? The first, or the second?' }, { w: ['churban'], tip: 'Name what we call it.' }],
+        traps: [{ w: ['bavel destroyed the second', 'persia destroyed', 'greece destroyed', 'greeks destroyed', 'destroyed the first'], tip: 'Bavel destroyed the first one. Rome destroyed the second.' }],
+        caps: false, min: 8, max: 40, model: 'Rome destroyed the second Beis Hamikdash. We call it the Churban.',
+        say: 'Write what Rome did, and what we call it.',
+        how: ['Who destroyed it? Which one? What is it called?', 'Like this: "Bavel destroyed the first Beis Hamikdash."'] }
+    ],
+    done: 'Rome destroyed the second Beis Hamikdash. Part of its wall still stands.'
+  });
+
+  /* How to do it boxes for every check question: they show the way and never name the answer (src/AnswerGuard.html). */
+  HOW('SS.HIST.L07.01', {
+    'Where did most people in ancient Mitzrayim live? Along the Nile, on top of the pyramids, or in the far desert?': 'Ask: what do people need to live? Water and food.\nWhere in a desert is there water?\nLike this: in a dry land, towns grow near wells and springs.',
+    'Who were the pyramids built for? The Pharaohs, the farmers, or the Romans?': 'A pyramid is a giant stone tomb.\nAsk: in Mitzrayim, who had the power to make thousands of people build for him?\nLike this: in Rome, a great arch was built to honor a general.',
+    'Hieroglyphics are a kind of what? Writing, food, or boat?': 'Think of the carved stone from Mitzrayim in the book.\nAsk: what can rows of signs do?\nLike this: road signs tell drivers where to go.' });
+  HOW('SS.HIST.L07.02', {
+    'Tap every line where the answer after the arrow is right.': 'Read each question, then the answer after the arrow.\nCheck each one against Yoni\'s cards.\nLike this: "Which river ran through Mitzrayim? → the Tigris" is wrong: it was the Nile.',
+    'Which empire conquered Bavel? Persia, Rome, or America?': 'Say the four kingdoms in order.\nThe one that conquered Bavel is the one right after it.\nLike this: the kingdom that came after Greece was the last one.',
+    'What did Koresh let the Jews do? Return to Eretz Yisroel and rebuild the Beis Hamikdash, stay in Bavel forever, or sail to America?': 'Reread the end of Yoni\'s card about Persia.\nAsk: what did Koresh\'s order let the Jews do?\nLike this: "Abba let us stay up late": find what the person let them do.' });
+  HOW('SS.HIST.L07.03', {
+    'Who were the Chashmonaim? Kohanim who fought for the Torah, soldiers in the Greek army of Antiochus, or Roman kings?': 'Think of the Chanukah story in Eli\'s card.\nAsk: which side were they on, and what did they fight for?\nLike this: in Persia, Mordechai stood up for the Jews.',
+    'What did the Chashmonaim do after they won? Rededicated the Beis Hamikdash, built the pyramids, or sailed to Greece to make peace with the king?': 'Think of the end of Eli\'s card.\nAsk: after the war, what needed fixing first?\nLike this: after a flood, a family cleans its home and moves back in.',
+    'Which empire came right after Persia? Greece, Rome, or Bavel?': 'Say the four kingdoms in order: Bavel first, Rome last.\nFind Persia. Which one comes next?\nLike this: right after Bavel comes Persia.' });
+  HOW('SS.HIST.L07.04', {
+    'Which empire destroyed the second Beis Hamikdash? Rome, Bavel, or Persia?': 'Bavel destroyed the first one.\nAsk: which kingdom sent Titus and his army?\nLike this: Nevuchadnetzar was a king of Bavel.',
+    'What do we call the destruction of the Beis Hamikdash? The Churban, the Constitution, or the Renaissance?': 'Think of Tisha B\'Av, when we mourn.\nAsk: what word does your rebbe use for that destruction?\nLike this: the day we left Mitzrayim is called Yetzias Mitzrayim.',
+    'Which empire was the last in the order we learned? Rome, Greece, or Persia?': 'Say the four kingdoms in order, first to last.\nThe one you say last is the answer.\nLike this: in the days of the week, Shabbos comes last.' });
+})(window.ONE_BITE, window.TL_DO);
+</script>
