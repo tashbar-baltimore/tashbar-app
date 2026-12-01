@@ -12,7 +12,7 @@
 | **Setting** | the yeshiva's Sukkos newsletter (Doniel, Rabbi Gold) | a letter from Bubby and his answer |
 | **Hook** | `puzzle` (line A or B) | `challenge` (rec _ _ ve) |
 | **Learn** | dictation with the comma fence · three tools model · teach it back (the take-out test) | sort ie / ei · rule breakers model · teach it back (doubling for the beat) · soft g model |
-| **Try it** | sort: which marks fit each kind of extra info · **edit the newsletter** (big) · tiles: the dash surprise | dictation (level 1) · **edit Bubby's letter: 5 misspellings** (big, level 2) · write back with believe and beginning (level 3) |
+| **Try it** | sort lines with gaps: commas, dashes or parentheses · **edit the newsletter** (big) · read it aloud the way the marks say (voice) | dictation (level 1) · **edit Bubby's letter: 5 misspellings** (big, level 2) · write back with believe and beginning (level 3) |
 | **Slot screens** | 2 | 1 |
 
 Pictures ordered: QUEUE.md G6-LANG.MECH-1..4.
