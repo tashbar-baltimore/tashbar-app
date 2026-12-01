@@ -46,7 +46,7 @@
 #crd .crd-s.no{animation:crdNo .3s}
 #crd .crd-s.near{background:#EAF1FF}
 @keyframes crdNo{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-#crd .crd-pp{display:flex;justify-content:center;align-items:center;margin:0 auto 14px;max-width:560px;min-height:120px;border-radius:22px;background:#FFF;box-shadow:0 6px 20px rgba(31,38,51,.10);overflow:hidden}#crd .crd-pp img{display:block;width:100%;max-height:42vh;object-fit:contain}#crd .crd-pp span{font-size:84px;line-height:1.25;padding:10px 18px;letter-spacing:8px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}@media (max-width:520px){#crd .crd-pp span{font-size:60px;letter-spacing:4px}}
+#crd .crd-pp{display:flex;justify-content:center;align-items:center;margin:0 auto 14px;max-width:560px;min-height:120px;border-radius:22px;background:#FFF;box-shadow:0 6px 20px rgba(31,38,51,.10);overflow:hidden}#crd .crd-pp img{display:block;width:100%;height:min(42vh,320px);object-fit:contain}#crd .crd-pp span{font-size:84px;line-height:1.25;padding:10px 18px;letter-spacing:8px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}@media (max-width:520px){#crd .crd-pp span{font-size:60px;letter-spacing:4px}}
 #crd .crd-bub{position:fixed;z-index:2147483501;max-width:300px;padding:12px 14px;border-radius:14px;background:#1F2633;color:#fff;font:500 16px/1.35 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #crd .crd-bub b{display:block;font-size:18px;margin-bottom:2px;color:#FFD45C}
 #crd .crd-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #EADFC6;background:#FFFDF7}
@@ -134,7 +134,7 @@
     return '<div class="crd-top">' + ex + '<div class="crd-ttl">' + esc(S.t.title) + (S.t.chapter ? ' · Chapter ' + S.t.chapter : '') + '</div><div class="crd-tools">' + prog + (S.view === 'page' ? tools : '') + '</div></div>';
   }
   function foot() {
-    var last = S.q >= S.sheets.length - 1, back = S.q > 0 && S.g >= 3 ? btn('quiet', '‹ Back', 'data-crd="back"') : '';
+    var last = S.q >= S.sheets.length - 1, back = canBack() ? btn('quiet', '‹ Back', 'data-crd="back"') : '';
     if (S.ask && !S.ask.over) return '';   /* a question screen: no paging and no Back; the question opens on the page that holds the proof */
     return '<div class="crd-foot">' + back + '<span class="crd-sp"></span>' + btn('main', S.ask && S.ask.over ? 'Next' : (last ? 'Next' : 'Next'), 'data-crd="' + (S.ask && S.ask.over ? 'finish' : 'next') + '"') + '</div>';
   }
@@ -166,7 +166,8 @@
       var m = el.querySelector('.crd-main'), pe = el.querySelector('.crd-page'), mr = m.getBoundingClientRect(), pr = pe.getBoundingClientRect();
       var zf = pe.offsetWidth ? pr.width / pe.offsetWidth : 1, cs = getComputedStyle(pe), padT = parseFloat(cs.paddingTop) * zf, padB = parseFloat(cs.paddingBottom) * zf;
       var avail = mr.height - padT - padB - parseFloat(cs.fontSize) * zf * .7, list = [].slice.call(pe.querySelectorAll('.crd-s')), start = 0, base = pr.top + padT;
-      if (!list.length || !(avail > 40)) { sheets.push({ p: p, from: S.first[p], to: 1e9 }); continue; }
+      var endP = p + 1 < S.first.length ? S.first[p + 1] : S.sents.length;
+      if (!list.length || !(avail > 40) || S.ask) { sheets.push({ p: p, from: S.first[p], to: endP }); continue; }   /* a question: the whole book page, so the proof and the sentences around it are never cut */
       for (var i = 0; i < list.length; i++) { var r = list[i].getBoundingClientRect();
         if (i > start && r.bottom - base > avail) { sheets.push({ p: p, from: +list[start].getAttribute('data-crds'), to: +list[i].getAttribute('data-crds') }); start = i; base = r.top; } }
       sheets.push({ p: p, from: +list[start].getAttribute('data-crds'), to: +list[list.length - 1].getAttribute('data-crds') + 1 });
@@ -174,17 +175,23 @@
     S.sheets = sheets; S.view = view; S.size = innerWidth + 'x' + innerHeight;
     S.q = keepQ != null ? sheetOf(keepQ) : Math.max(0, sheets.findIndex(function (x) { return x.p === S.p; }));
   }
+  function canBack() { return S.q > 0 && (S.g >= 3 || S.sheets[S.q - 1].p === S.p); }
   function sheetOf(i) { for (var q = 0; q < S.sheets.length; q++) if (i >= S.sheets[q].from && i < S.sheets[q].to) return q; return 0; }
   function turn(d) { S.q += d; S.p = S.sheets[S.q].p; draw(d); }
   function draw(dir) {
     stopRead();
-    var el = S.el, old = dir && !RM ? el.querySelector('.crd-main') : null, strip = function (h) { return h.replace(/ (data-crd[a-z]*|role|tabindex)="[^"]*"/g, ''); }, oldHtml = '';
+    var el = S.el, old = dir && !RM ? el.querySelector('.crd-main') : null, strip = function (h) { return h.replace(/ (data-crd[a-z]*|role|tabindex)="[^"]*"/g, '').replace(/\bcrd-(s|w|g)\b/g, 'crd-$10'); }, oldHtml = '';
     if (old) { var oc = old.cloneNode(true); [].forEach.call(oc.querySelectorAll('.crd-flip,button'), function (x) { x.remove(); }); oldHtml = strip(oc.innerHTML); }
-    if (!S.sheets || S.size !== innerWidth + 'x' + innerHeight) layout();
+    if (!S.sheets || moved()) layout();
     el.className = cls();
     var body = S.view === 'cover' ? coverHtml() : S.view === 'end' ? endHtml() : '<div class="crd-page" lang="en">' + pageHtml() + '</div>';
     el.innerHTML = top() + '<div class="crd-main" data-crd-scroll="1">' + body + '</div>' + (S.view === 'page' ? askHtml() + foot() : '');
     var m = el.querySelector('.crd-main'); if (m) m.scrollTop = 0;
+    if (m && S.view === 'page' && !S.ask) { var sh = S.sheets[S.q], pe = m.querySelector('.crd-page');
+      for (var guard = 0; guard < 40 && pe && m.scrollHeight > m.clientHeight + 1 && sh.to - sh.from > 1; guard++) {
+        var nx = S.sheets[S.q + 1]; sh.to--; if (nx && nx.p === sh.p) nx.from = sh.to; else S.sheets.splice(S.q + 1, 0, { p: sh.p, from: sh.to, to: sh.to + 1 });
+        pe.innerHTML = pageHtml(); var pg2 = el.querySelector('.crd-top .tlk-pill'); if (pg2) pg2.textContent = 'Page ' + (S.q + 1) + ' of ' + S.sheets.length; }
+      if (S.q === S.sheets.length - 1 || !el.querySelector('[data-crd=next]')) { var ft = el.querySelector('.crd-foot'); if (ft) ft.outerHTML = foot(); } }
     if (m && oldHtml) {   /* forward: the old page turns over onto the left; back: the page before turns back over onto this one */
       var fl = document.createElement('div'); fl.className = 'crd-flip'; fl.setAttribute('aria-hidden', 'true');
       fl.innerHTML = dir > 0 ? '<div class="crd-leaf out">' + oldHtml + '</div>' : '<div class="crd-under">' + oldHtml + '</div><div class="crd-leaf in">' + strip(m.innerHTML) + '</div>';
@@ -267,19 +274,20 @@
     if (e.key === 'Escape') { e.preventDefault(); if (S.bub) closeBubble(); else if (!(S.ask && !S.ask.over)) finish(false); return; }
     if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('[data-crds]') && S.ask && !S.ask.over) { e.preventDefault(); pickSentence(Number(e.target.getAttribute('data-crds'))); return; }
     if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('[data-crdg]')) { e.preventDefault(); bubble(e.target, e.target.getAttribute('data-crdw')); return; }
-    if (e.key === 'ArrowRight' && S.view === 'page' && S.q < S.sheets.length - 1 && !(S.ask && !S.ask.over)) { e.preventDefault(); turn(1); }
-    else if (e.key === 'ArrowLeft' && S.view === 'page' && S.q > 0 && S.g >= 3 && !(S.ask && !S.ask.over)) { e.preventDefault(); turn(-1); }
+    if (e.key === 'ArrowRight' && S.view === 'page' && S.q < S.sheets.length - 1 && !S.ask) { e.preventDefault(); turn(1); }
+    else if (e.key === 'ArrowLeft' && S.view === 'page' && canBack() && !S.ask) { e.preventDefault(); turn(-1); }
   }
   /* swipe the page like a real book: left for the next page, right for the page before (the same rules as Next and Back) */
-  function onDown(e) { if (!S || S.view !== 'page' || (e.pointerType === 'mouse')) return; S.sw = { x: e.clientX, y: e.clientY, t: Date.now() }; }
+  function onDown(e) { if (!S || S.view !== 'page' || S.ask || e.pointerType === 'mouse' || e.isPrimary === false) return; S.sw = { x: e.clientX, y: e.clientY, t: Date.now() }; }
   function onUp(e) {
     if (!S || !S.sw) return; var d = S.sw, dx = e.clientX - d.x, dy = e.clientY - d.y; S.sw = null;
-    if (Date.now() - d.t > 900 || Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * .6 || (S.ask && !S.ask.over) || S.view !== 'page') return;
+    if (e.isPrimary === false || Date.now() - d.t > 900 || Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * .6 || S.ask || S.view !== 'page') return;
     S.swiped = Date.now(); closeBubble();
     if (dx < 0) { if (S.q < S.sheets.length - 1) turn(1); else { S.view = 'end'; if (!S.ask) keep(S.t.id, 'd'); draw(1); } }
-    else if (S.q > 0 && S.g >= 3) turn(-1);
+    else if (canBack()) turn(-1);
   }
-  function onResize() { if (S && S.view === 'page' && S.size !== innerWidth + 'x' + innerHeight) draw(); }
+  function moved() { var w = S.size ? S.size.split('x') : [0, 0]; return +w[0] !== innerWidth || Math.abs(+w[1] - innerHeight) >= 80; }   /* a phone's address bar coming and going is not a new screen */
+  function onResize() { if (S && S.view === 'page' && moved()) draw(); }
   function onClick(e) {
     if (!S) return;
     if (S.swiped && Date.now() - S.swiped < 400) return;   /* the end of a swipe is not a tap on a word */
@@ -291,7 +299,7 @@
     if (act === 'start') { S.view = 'page'; draw(1); return; }
     if (act === 'read') { if (S.reading) stopRead(); else readPage(); return; }
     if (act === 'next') { if (S.q < S.sheets.length - 1) turn(1); else { S.view = 'end'; if (!S.ask) keep(S.t.id, 'd'); draw(1); } return; }
-    if (act === 'back') { if (S.q > 0) turn(-1); return; }
+    if (act === 'back') { if (canBack()) turn(-1); return; }
     if (act === 'finish') return finish(true);
     if (S.ask && !S.ask.over && t.hasAttribute('data-crds') && !t.hasAttribute('data-crdw')) return pickSentence(Number(t.getAttribute('data-crds')));
     if (t.hasAttribute('data-crdw')) {
