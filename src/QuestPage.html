@@ -2056,7 +2056,8 @@ let passage='';
 if(it.p){ const P=PASS[it.p]; const T=P?P.title:'Read', X=P?P.text:it.p; passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 const how= it.phase==='teach'&&it.how?`<div class="how"><b>How to do it</b><p>${esc(it.how)}</p></div>`:'';
 let body='';
-if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+'" aria-hidden="true">'+esc(it.pic)+'</div>';
+if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic){ const rows=String(it.pic).split('\n'), cols=rows.length>1&&!it.picw?Math.max.apply(null,rows.map(r=>Array.from(r.replace(/[\uFE0F\u200D\s]/g,'')).length)):0;   /* issue #670, KIT-WISHLIST 34: an array picture keeps its rows on a phone */
+ body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+(cols?' tlpic-grid':'')+'"'+(cols?' style="--cols:'+cols+'"':'')+' aria-hidden="true">'+esc(it.pic)+'</div>'; }
 if(it.t==='mc') body+=`<div class="opts">${it.shown.map((o,k)=>{ let cls=''; if(locked&&o===it.correct) cls=p.fb.ok?'right':'reveal'; if(locked&&!p.fb.ok&&o===p.sel) cls='miss';
 return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${locked||cooling?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>`;
 if(it.t==='num') body+=`<form class="numrow" data-act="numform"><label for="numin" class="vh">Your answer</label><input id="numin" class="numin ${locked&&p.fb.ok?'ok':''}" inputmode="decimal" autocomplete="off" placeholder="${it.unit==='$'?'$':it.unit==='¢'?'¢':'Your answer'}" ${locked||cooling?'disabled':''} value="${locked?esc(p.sel||''):''}"><button class="btn go" ${locked?'disabled':''}>Check</button></form>${locked||cooling?'':tlPhotoTools()}`;
