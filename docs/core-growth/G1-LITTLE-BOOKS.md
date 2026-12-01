@@ -38,7 +38,7 @@ The Peretz family on Maple Street (`docs/core-growth/F-map.md` section 8):
 | 8 | Rain on the Sukkah | F.G1.08 | READ.LIT.L02.09 | READ.LV.L02.23 Which Team? | ai, ee, ea, ow | batch 3 |
 | 9 | The Party in the Barn | F.G1.09 | READ.LIT.L02.10 | READ.PHON.L02.44 Spell Bossy R | ar, or, er, y | batch 3 |
 | 10 | Snow Day | F.G1.10 | READ.LIT.L02.11 | READ.PHON.L02.18 Cats and Boxes | -s and -ed endings | batch 4 |
-| 11 | The Loose Tooth | F.G1.11 | READ.LIT.L02.12 | READ.LV.L02.28 Moon and Book | oo, ou, ow | batch 4 |
+| 11 | Where Is the Tooth? | F.G1.11 | READ.LIT.L02.12 | READ.LV.L02.28 Moon and Book | oo, ou, ow | batch 4 |
 | 12 | Shmuli Reads to Eli | F.G1.12 | READ.LIT.L02.13 | READ.MIX.L02.01 (last) | all of Grade 1 | batch 4 |
 
 Book 12 closes the year: Shmuli, who started with "Hop can hop", now reads a whole book to his little brother.
@@ -59,3 +59,8 @@ Names (Shmuli, Eli, Abba, Pita, Zeidy, Hop) are taught by the cover and the firs
 - **The Cake Mistake:** Shmuli, and, Abba, bake, a, cake, can, mix, Hop, sniff, it, is, big, Zeidy, will, like, then, made, jump, at, the, bam, fell, flat, no, said, mess, came, in, with, smile, I, pancake. Heart words: a, the, is, said, no, I.
 - **Rain on the Sukkah:** it, is, Sukkos, Shmuli, and, Eli, made, a, chain, the, green, red, they, hang, up, then, rain, came, drip, we, must, wait, said, Abba, did, not, like, at, last, no, rainbow, sat, in, sukkah (a story word, tap for its meaning), had, big, meal, fell, on, I, he. Heart words: the, a, is, they, we, said, no, I, he.
 - **The Party in the Barn:** Zeidy, had, a, party, at, the, farm, Shmuli, Eli, and, Abba, ran, to, corn, jam, for, all, go, in, barn, said, with, wink, was, dark, held, then, corner, goat, baby, can, pet, it, is, so, soft, this, best. Heart words: the, a, to, go, said, was, is, so, all.
+
+## Word lists (batch 4)
+- **Snow Day:** snow, fell, and, it, was, a, day, Shmuli, Eli, jumped, in, the, they, made, snowman, with, hat, needs, nose, said, set, plum, on, get, coat, Abba, ran, came, back, no, sniff, Hop, ate, gone. Endings practised: jumped, needs. Heart words: the, a, was, they, said, no, gone.
+- **Where Is the Tooth?** Shmuli, had, a, tooth, that, went, wig, wag, at, lunch, bit, the, toast, pop, my, said, it, came, out, where, did, go, not, on, plate, they, looked, down, all, around, in, jam, Hop, Eli, held, up, look, was, gap. Vowel teams practised: tooth, toast, out, down, around, look. Heart words: the, a, my, said, where, go, they, was, all.
+- **Shmuli Reads to Eli:** it, was, bedtime, but, Eli, not, sleepy, Shmuli, will, you, read, to, me, said, found, his, very, first, book, Hop, got, a, pet, is, sat, up, let, try, looked, hard, can, hop, like, hopped, on, the, bed. The whole year's skills, and the first book read again. Heart words: the, a, was, you, to, me, said, very, his.
