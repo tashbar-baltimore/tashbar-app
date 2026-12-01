@@ -1,0 +1,24 @@
+id: F.G2.08.1
+title: A Little Surprise
+grade: 2
+kind: chapter
+book: The Turtle in the Puddle
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-turtle-cover.webp
+---
+[pic: g2-turtle-c1p1.webp]
+It rained all night. In the morning, there were puddles all over the sidewalk. Eli put on his boots.
+===
+[pic: g2-turtle-c1p2.webp]
+Splash! Eli jumped in the biggest puddle. Then he stood still. Something in the puddle began to wiggle.
+===
+[pic: g2-turtle-c1p3.webp]
+Shmuli bent down to look. It was a little turtle! It had a green shell and a tiny, gentle face.
+===
+[pic: g2-turtle-c1p4.webp]
+"Can we keep him?" asked Eli. Abba smiled. "Just for one day," he said. "A turtle needs a pond. Then he goes back."
+--- words
+turtle: an animal with a hard shell on its back
+gentle: soft and kind

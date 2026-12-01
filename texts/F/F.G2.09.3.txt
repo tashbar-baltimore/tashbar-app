@@ -1,0 +1,25 @@
+id: F.G2.09.3
+title: Shaul's Sketch
+grade: 2
+kind: chapter
+book: The Badge on the Ledge
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-badge-cover.webp
+---
+[pic: g2-badge-c3p1.webp]
+Shaul took out a pad and made a quick sketch. A long stick. A string. A little net at the end. "Like this," he said.
+===
+[pic: g2-badge-c3p2.webp]
+They ran to Shaul's kitchen. They got a stick, a string and a tea strainer. Dov tied it all with a good knot.
+===
+[pic: g2-badge-c3p3.webp]
+Back at the bridge, Shmuli held the stick. He let the net down, down, down. Scoop! He got the badge!
+===
+[pic: g2-badge-c3p4.webp]
+But the badge was not alone. A little frog sat on it. Hop! It jumped right onto Dov's head. "Look," said Shaul. "Dov got a badge too!"
+--- words
+badge: a pin you wear when you did something great
+sketch: a quick drawing
+strainer: a small net cup used in the kitchen

@@ -1,0 +1,21 @@
+id: F.G2.10.2
+title: Too Many Best Things
+grade: 2
+kind: chapter
+book: Shmuli's Story
+chapter: 2
+topic: Shmuli in Grade 2
+source: original
+pic: g2-story-cover.webp
+---
+[pic: g2-story-c2p1.webp]
+At home, Shmuli flopped on his bed. Hop hopped up next to him. "What should I write?" Shmuli asked. Hop just twitched his nose.
+===
+[pic: g2-story-c2p2.webp]
+Shmuli thought about Shaul's giant chalk hawk. He thought about Pita and the chewed clue. He thought about Pear Bear and the stairs.
+===
+[pic: g2-story-c2p3.webp]
+He thought about Robo-Hop and the lemonade that was too sour. He thought about the Rainbow and the tiny crab.
+===
+[pic: g2-story-c2p4.webp]
+Then Shmuli sat up. "I know!" he said. "I will not pick one. I will write about all of it!"

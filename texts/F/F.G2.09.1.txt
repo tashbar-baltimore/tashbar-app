@@ -1,0 +1,23 @@
+id: F.G2.09.1
+title: The Star Badge
+grade: 2
+kind: chapter
+book: The Badge on the Ledge
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-badge-cover.webp
+---
+[pic: g2-badge-c1p1.webp]
+On Friday, Rabbi Gold called Shmuli to the front. "Shmuli read ten books this month," he said. He gave Shmuli a gold star badge.
+===
+[pic: g2-badge-c1p2.webp]
+The class began to clap. Shmuli's face turned red. He pinned the badge on his shirt. It was the best badge in the world.
+===
+[pic: g2-badge-c1p3.webp]
+After school, Shmuli walked home with Dov and Shaul. They went over the old bridge by the creek.
+===
+[pic: g2-badge-c1p4.webp]
+"Can I see the badge?" asked Dov. Shmuli took it off. He held it up. It was shining in the sun.
+--- words
+badge: a pin you wear when you did something great
