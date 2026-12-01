@@ -437,7 +437,7 @@
     var go = function () { try { makeApp(); } catch (e) { return fail(e && e.message || e); }
       AU.mute(!S.sound); var lid = LE.current(S.p); setLook(D.worlds.filter(function (w) { return w.id === worldOf(lid); })[0].look);
       S.rn = S.p.rn || 'ari'; if (!S.p.pl && !S.stand) { /* first visit: find his starting spot */ }
-      askPics(['dash-title', 'dash-card', 'dash-gate', 'dash-gate-gold', 'dash-' + S.rn + '-sheet']); askPics(RUNNERS.map(function (id) { return 'dash-moves-' + id; })); askPics(['dash-plaques', 'dash-fx', 'dash-sky-fx', 'dash-zeidy', 'dash-tablet', 'dash-markers', 'dash-end', 'dash-map', 'dash-w1-sky', 'dash-stars']);
+      askPics(['dash-title', 'dash-card', 'dash-gate', 'dash-gate-gold', 'dash-' + S.rn + '-sheet']); askPics(RUNNERS.map(function (id) { return 'dash-moves-' + id; })); askPics(['dash-plaques', 'dash-fx', 'dash-sky-fx', 'dash-zeidy', 'dash-tablet', 'dash-markers', 'dash-end', 'dash-map', 'dash-w1-sky', 'dash-stars', 'dash-banner']);
       title(); post({ t: 'ready', w: worldOf(lid), lv: lid, stars: LE.stars(S.p, lid), soon: !playable(lid) }); };
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MDHeb', 'בָּ'), document.fonts.ready]) : Promise.resolve();
     var timeout = new Promise(function (r) { setTimeout(r, 3000); });
@@ -452,12 +452,13 @@
     var ok = playable(lid);
     var rb = pics('dash-title') ? bgDiv('dash-title') : '';
     screen('<div class="md-scr" id="md-title" style="' + (rb ? '' : 'background:url(' + titleBg() + ') center/cover no-repeat') + '">' + rb +
-      '<div class="md-rays" aria-hidden="true"></div>' + motes(18) + '<h1 class="md-title" data-t="Midbar Dash">Midbar Dash</h1>' +
+      '<div class="md-rays" aria-hidden="true"></div>' + motes(18) + (function () { var bn = cropUrl('dash-banner'); return bn ? '<div class="md-ban" style="background-image:url(' + bn + ')"><h1 class="md-title md-onban" data-t="Midbar Dash">Midbar Dash</h1></div>' : '<h1 class="md-title" data-t="Midbar Dash">Midbar Dash</h1>'; })() +   /* the golden banner (order 3; allowed by the HoS 2026-12-01) */
       '<div class="md-card"><p class="md-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="md-runners">' + tiles + '</div>' +
       '<div class="md-row">' + levelPills(lid) + (S.focus ? K.pill('now', 'Calm run is on') : '') + '</div>' +
       '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
     say(S.focus ? T.titleCalm : T.title, { drop: 1 });
     if (!rb) whenReady('dash-title', function () { if (S.screen === 'title') { var el = document.getElementById('md-title'); if (el) { el.style.background = ''; el.insertAdjacentHTML('afterbegin', bgDiv('dash-title')); } } });
+    whenReady('dash-banner', function () { var h = S.screen === 'title' && !document.querySelector('.md-ban') && document.querySelector('#md-title h1.md-title'), bn = h && cropUrl('dash-banner'); if (bn) { var w = document.createElement('div'); w.className = 'md-ban'; w.style.backgroundImage = 'url(' + bn + ')'; h.parentNode.insertBefore(w, h); h.classList.add('md-onban'); w.appendChild(h); } });
     whenReady('dash-tablet', function () {}); RUNNERS.forEach(function (id) { whenReady('dash-moves-' + id, function () { var p = pics('dash-moves-' + id), im = document.querySelector('[data-md="rn"][data-id="' + id + '"] img'); if (p && im) im.src = cheerImg(id); }); }); }
   /* part 2 screen dressing (around the kit, never the kit itself): light rays and floating motes, the stone tablet, Zeidy Shlomo's wave, the trail map */
   function motes(n) { var o = '<div class="md-motes" aria-hidden="true">'; for (var i = 0; i < (S.reduce ? 0 : n); i++) o += '<i style="left:' + Math.round(Math.random() * 100) + '%;--s:' + (4 + Math.round(Math.random() * 7)) + 'px;--d:' + (7 + Math.random() * 7).toFixed(1) + 's;--w:-' + (Math.random() * 12).toFixed(1) + 's;--x:' + Math.round(Math.random() * 80 - 40) + 'px"></i>'; return o + '</div>'; }

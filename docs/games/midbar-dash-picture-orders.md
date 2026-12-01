@@ -95,15 +95,15 @@ Checked zoomed in, on a coloured background, against the order and the picture r
 | 16 | dash-markers | LIVE, the trail map | |
 | (order 1) | dash-path | now LIVE: the path in true perspective | |
 
-## Order 3 (sent 2026-11-30, "make it a 5" and the worlds) · status: LIVE 10 of 12, 2 wait for the HoS
+## Order 3 (sent 2026-11-30, "make it a 5" and the worlds) · status: LIVE (12 of 12)
 Sent the same way as order 2 (12 pictures: dunes for Worlds 1/2/4, a camp-props sheet, the stars, a title banner, World 3's sky, far, middle and near layers, the plank-bridge path, bridge props, light streaks). All 12 arrived 2026-11-30 (20:29 UTC).
 
 | # | File | Status | Notes |
 |---|---|---|---|
 | 1–2 | dash-w1-dunes, dash-w2-dunes | LIVE, a dunes layer behind the oasis / canyon / Tricky Dunes | Colour fringe cleaned when converted (the original keeps it). |
-| 3 | dash-props-camp | LIVE (5 of 6 things), Chumash Camp | **The rolled rugs are left out**: the red rug's stepped-diamond pattern could read as a cross shape (picture rule: no crosses or cross shapes). Asked the HoS. |
+| 3 | dash-props-camp | LIVE (all 6 things), Chumash Camp | **The rugs are in (HoS 2026-12-01: "Allow the banner and rugs ... It's only explicit religious things that are a problem").** Before that they were left out: the red rug's stepped-diamond pattern could read as a cross shape (picture rule: no crosses or cross shapes). Asked the HoS. |
 | 4 | dash-stars | in the library, for the end screen next | Fringe cleaned. |
-| 5 | dash-banner | **NOT ADDED** | Its carved stone ends have pointed-arch windows (picture rule: no arches or symbols of other religions). Asked the HoS: allow as a one-time exception, or redo without the windows. |
+| 5 | dash-banner | LIVE behind the title (HoS allowed it 2026-12-01; fringe cleaned) | Before that it was not added: Its carved stone ends have pointed-arch windows (picture rule: no arches or symbols of other religions). Asked the HoS: allow as a one-time exception, or redo without the windows. |
 | 6–9 | dash-w3-sky/far/mid/near | LIVE, Blending Bridge's river gorge | Fringe cleaned. |
 | 10 | dash-bridge-path | LIVE, World 3 runs on a plank bridge over the river | |
 | 11 | dash-props-bridge | LIVE, beside the bridge | Fringe cleaned. |

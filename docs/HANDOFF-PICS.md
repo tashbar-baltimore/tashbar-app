@@ -77,6 +77,7 @@ CLAUDE.md wins where anything here differs: publish ONLY by pull request (auto-p
      (only exception, HoS 2026-11-26: pictures for the girls' app Keser Girls 3.0 may show girls and women, modestly dressed, in modest frum settings. Write "Keser Girls only" in the catalog's "what it shows" cell; such a picture is never used in 1.0 or 2.0, and the tests check that. See `keser/README.md`.)
    - frum, modest settings; kosher food;
    - no churches, crosses or other religions' symbols (also minarets, menhirs);
+     (HoS 2026-12-01: "It's only explicit religious things that are a problem." Plain arches, arched window shapes and woven or carved patterns that only happen to look a little like a cross are fine; a church, a cross shown as a cross, or another religion's symbol is not.)
    - no alcohol, Halloween or fantasy creatures;
    - body topics: drawings or models only;
    - Kosel: stones only, no crowds;

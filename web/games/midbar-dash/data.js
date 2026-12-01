@@ -310,7 +310,7 @@
     'dash-run-yehuda': 2, 'dash-run-ari': 2, 'dash-run-mendel': 2, 'dash-run-tzvi': 2, 'dash-moves-yehuda': 2, 'dash-moves-ari': 2, 'dash-moves-mendel': 2, 'dash-moves-tzvi': 2,
     'dash-plaques': 2, 'dash-markers': 2, 'dash-fx': 2, 'dash-sky-fx': 2, 'dash-zeidy': 2, 'dash-props-oasis': 2, 'dash-props-canyon': 2, 'dash-tablet': 1,
     /* order 3 (2026-11-30): dunes, World 3's gorge and plank bridge, bridge and camp props, the stars, light streaks (the banner waits: see the picture orders) */
-    'dash-w1-dunes': 2, 'dash-w2-dunes': 2, 'dash-w3-sky': 2, 'dash-w3-far': 2, 'dash-w3-mid': 2, 'dash-w3-near': 2, 'dash-bridge-path': 1, 'dash-props-bridge': 2, 'dash-props-camp': 2, 'dash-stars': 1, 'dash-run-dust': 2 };
+    'dash-w1-dunes': 2, 'dash-w2-dunes': 2, 'dash-w3-sky': 2, 'dash-w3-far': 2, 'dash-w3-mid': 2, 'dash-w3-near': 2, 'dash-bridge-path': 1, 'dash-props-bridge': 2, 'dash-props-camp': 2, 'dash-stars': 1, 'dash-run-dust': 2, 'dash-banner': 2 };
   /* each runner's sheets (order 2): run = 10 frames of one stride in a row (both slices joined), moves = 6 frames (lean left, lean right, take-off,
      in the air, landing, cheering to us); [frame width, frame height, the boy's usual height in it] in app-ready pixels; every frame stands on its bottom edge */
   var SHEETS = { yehuda: { run: [141, 301, 296], moves: [180, 301, 262] }, ari: { run: [148, 301, 293], moves: [203, 301, 277] },
@@ -332,8 +332,8 @@
     bridge: [{ pic: 'dash-props-bridge', box: [44, 50, 231, 320], h: 1.1 }, { pic: 'dash-props-bridge', box: [297, 200, 418, 170], h: 0.45 },
       { pic: 'dash-props-bridge', box: [682, 70, 484, 300], h: 0.9, sway: 1 }, { pic: 'dash-props-bridge', box: [1100, 180, 385, 190], h: 0.5, rock: 1 },
       { pic: 'dash-props-bridge', box: [1500, 40, 304, 330], h: 1.5 }, { pic: 'dash-props-bridge', box: [1804, 120, 396, 250], h: 0.8, sway: 1 }],
-    /* the camp: jars, dates, the cooking fire, fruit, a stool, with the oasis palms and tents (the rolled rugs are left out: their pattern waits for the HoS) */
-    camp: [{ pic: 'dash-props-camp', box: [24, 69, 324, 265], h: 0.9 }, { pic: 'dash-props-camp', box: [376, 161, 330, 168], h: 0.45 },
+    /* the camp: jars, dates, rolled rugs (allowed by the HoS 2026-12-01), the cooking fire, fruit, a stool, with the oasis palms and tents */
+    camp: [{ pic: 'dash-props-camp', box: [24, 69, 324, 265], h: 0.9 }, { pic: 'dash-props-camp', box: [376, 161, 330, 168], h: 0.45 }, { pic: 'dash-props-camp', box: [713, 122, 381, 218], h: 0.55 },
       { pic: 'dash-props-camp', box: [1116, 119, 352, 215], h: 0.6 }, { pic: 'dash-props-camp', box: [1491, 132, 341, 203], h: 0.55 }, { pic: 'dash-props-camp', box: [1863, 146, 319, 192], h: 0.5 },
       { pic: 'dash-props-oasis', box: [49, 15, 267, 408], h: 2.6, far: 1, sway: 1 }, { pic: 'dash-props-oasis', box: [755, 235, 323, 188], h: 1.25, far: 1 }, { pic: 'dash-props-oasis', box: [1168, 251, 230, 172], h: 0.75, rock: 1 }]
   };   /* name: slices (art/pics/<name>-1.webp ...; 1 = one file) */
