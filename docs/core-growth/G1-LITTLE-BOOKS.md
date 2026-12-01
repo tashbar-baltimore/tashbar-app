@@ -31,9 +31,9 @@ The Peretz family on Maple Street (`docs/core-growth/F-map.md` section 8):
 | 1 | Hop! | F.G1.01 | READ.LIT.L02.02 | READ.PHON.L02.22 CVC Speedway | short a, i, o, u (CVC) | batch 1 |
 | 2 | Pita in the Mud | F.G1.02 | READ.LIT.L02.03 | READ.PHON.L02.01 Digraph Duo | short vowels (CVC) | batch 1 |
 | 3 | The Ship in the Tub | F.G1.03 | READ.LIT.L02.04 | READ.PHON.L02.09 Spell It: sh, ch, th | sh, th, ck | batch 1 |
-| 4 | Where Is Pita? | | | READ.FLU.L02.03 Heart Words: what, where | what, where | planned |
-| 5 | The Snack Stand | | | READ.PHON.L02.13 Hand and Tent | blends (st, sn, nd, nt) | planned |
-| 6 | Ring the Bell! | | | READ.PHON.L02.15 Ring and Bank | ff, ll, ss, ng, nk | planned |
+| 4 | Where Is Pita? | F.G1.04 | READ.LIT.L02.05 | READ.PHON.L02.11 Drum and Frog | l- and r-blends; where | batch 2 |
+| 5 | The Snack Stand | F.G1.05 | READ.LIT.L02.06 | READ.PHON.L02.13 Hand and Tent | s-blends, end blends (st, sn, nd) | batch 2 |
+| 6 | Ding, Ding! | F.G1.06 | READ.LIT.L02.07 | READ.PHON.L02.15 Ring and Bank | ll, ng, nk | batch 2 |
 | 7 | The Cake Mistake | | | READ.LV.L02.05 Spell It: Silent E | magic e | planned |
 | 8 | Rain on the Sukkah | | | READ.LV.L02.23 Which Team? | ai, ay, ee, ea, oa, ow | planned |
 | 9 | The Farm Party | | | the last bossy-r game | ar, or, er | planned |
@@ -49,3 +49,8 @@ Pages: at most 8 words in books 1-2 and at most 10 in book 3 (the HoS: "1, 2, 3,
 - **Pita in the Mud:** Pita, sat, in, the, mud, had, fun, get, up, did, not, tug, Eli, got, a, fig, ran, to, bam, is, Shmuli. Heart words: the, a, is, to.
 - **The Ship in the Tub:** it, is, hot, Abba, got, a, big, tub, Shmuli, red, ship, Hop, hid, can, go, in, the, said, Eli, yes, zip, set, fish, on, duck, then, no, wet, had, bath, nap. Heart words: the, a, is, said, go, no, yes.
 Names (Shmuli, Eli, Abba, Pita, Zeidy, Hop) are taught by the cover and the first picture.
+
+## Word lists (batch 2)
+- **Where Is Pita?** Zeidy, got, up, Pita, is, not, in, the, pen, where, said, Shmuli, at, brick, shed, no, truck, it, Hop, Eli, sad, then, had, a, plan, fig, trot, was, back. Heart words: where, said, the, a, is, no, was.
+- **The Snack Stand:** Shmuli, and, Dov, set, up, a, snack, stand, got, big, plum, bun, it, is, hot, Gad, ran, past, Tal, sad, then, Hop, sat, on, the, did, stop, Zev, can, I, pet, yes, hit, last. Heart words: the, a, is, I, yes.
+- **Ding, Ding!** Zeidy, got, a, big, bell, it, can, ring, ding, lunch, Shmuli, and, Eli, ran, up, the, hill, back, not, did, said, no, this, is, trick, then, spun, Pita, had, string. Heart words: the, a, is, said, no.
