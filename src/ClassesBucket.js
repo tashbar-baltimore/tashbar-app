@@ -561,3 +561,56 @@ function ycDecorate_(sid, res) {
     return { open: true, id: 'yc-open:' + closed.join(','), closed: closed, now: Date.now() };
   } catch (e) { return res; }
 }
+
+/* ---------- THE INDEPENDENT STUDY BOARD (staff seat, HoS 2026-12-01; plan docs/staff/INDEPENDENT-STUDY-PLAN.md part 2) ----------
+   One row per boy (at most 40 a call): his Math / Reading / Writing level (set by a teacher, or his grade's level), today's list (his own
+   or the standard list, exactly what Independent Study will show him), how many lessons he mastered yesterday, the lessons he is stuck
+   on (missed twice, not mastered yet), and "ready to move up" (his level is finished, or his last three lessons in that subject were all
+   right the first time). Read only; the level buttons call ycStudyLevel, the list editor calls ycSaveBucket. */
+YC.BOARD_SUBJ = ['MATH', 'READ', 'LANG'];
+function ycBoardState_(sid) { var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) { st = {}; } return st; }
+function ycStudyBoard(token, sids) {
+  crMe_(token);
+  sids = (Array.isArray(sids) ? sids : [sids]).map(String).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 40);
+  if (sids.length && typeof tlGuard_ === 'function') tlGuard_(token, sids);
+  var S = ycSettings_(), now = ycNow_(), clk = ycClock_(now), yday = ycClock_(now - 864e5).date, rows = ycRows_();
+  var st0 = { date: clk.date, auto: S.auto !== false, rows: rows }, place = plPlacements_(), ros = {};
+  ycBucketBoys_(token).forEach(function (b) { ros[b.id] = b; });
+  var boys = sids.map(function (sid) {
+    if (!ros[sid]) return null;
+    var g = typeof kmGradeOf_ === 'function' ? kmGradeOf_(sid) : null, lv = {};
+    YC.BOARD_SUBJ.forEach(function (k) { var p = (place[sid] || {})[k];
+      lv[k] = p && p.level ? { lv: p.level } : (g != null && g >= 0 ? { lv: Math.min(9, g + 1), byGrade: true } : null); });
+    var B = null; try { B = ycBucketNow_(sid, st0, now); } catch (e) { B = null; }
+    var ownRow = rows.filter(function (x) { return x.kind === 'bkt' && x.key === sid; })[0], own = !!ownRow;
+    var st = ycBoardState_(sid), fails = st.fails || {}, sk = st.skills || {}, N = ycNowIds_(sid), nowIds = N.now || {};
+    var stuck = [], ready = [];
+    YC.BOARD_SUBJ.forEach(function (k) {
+      var id = nowIds[k];
+      if (id && Number(fails[id]) >= 2 && !(sk[id] && sk[id].m)) stuck.push({ k: k, id: id, name: (N.names && N.names[id]) || id });
+      if (lv[k] && !id) { ready.push(k); return; }   /* nothing left at his level: the level is finished */
+      var last = Object.keys(sk).filter(function (x) { return sk[x] && sk[x].m && ycKeyOf_(x) === k; }).sort(function (a, b) { return Number(sk[b].at) - Number(sk[a].at); }).slice(0, 3);
+      if (last.length === 3 && last.every(function (x) { return sk[x].first; })) ready.push(k);
+    });
+    return { id: sid, name: ros[sid].name, grade: g, levels: lv, own: own, ownList: own ? { core: ownRow.j.core || [], addons: ownRow.j.addons || [] } : null, list: B ? B.view : null, yday: ycMasteredToday_(sid, yday).length, stuck: stuck, ready: ready };
+  }).filter(Boolean);
+  return { auto: st0.auto, date: clk.date, boys: boys, standard: { core: ycCleanItems_(YC.AUTO.core, YC.MAXCORE), addons: ycCleanItems_(YC.AUTO.addons, YC.MAXADD) }, subjects: YC.SUBJ.map(function (y) { return { k: y[0], name: y[1] }; }) };
+}
+/* move a level up or down (delta +1 / -1) or set it (level) for one boy or many; his list follows by itself */
+function ycStudyLevel(token, sids, k, delta, level) {
+  crMe_(token); k = String(k || '');
+  if (YC.BOARD_SUBJ.indexOf(k) < 0) throw new Error('Pick Math, Reading or Writing.');
+  sids = (Array.isArray(sids) ? sids : [sids]).map(String).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 40);
+  if (!sids.length) throw new Error('Pick at least one boy.');
+  if (typeof tlGuard_ === 'function') tlGuard_(token, sids);
+  var place = plPlacements_(), c = CacheService.getScriptCache();
+  sids.forEach(function (sid) {
+    var p = (place[sid] || {})[k], g = typeof kmGradeOf_ === 'function' ? kmGradeOf_(sid) : null;
+    var cur = p && p.level ? p.level : (g != null && g >= 0 ? Math.min(9, g + 1) : 0);
+    var to = level ? Math.round(Number(level)) : cur + (Number(delta) > 0 ? 1 : -1);
+    if (to < 1 || to > 9) return;
+    plPlace(token, [sid], k, to, '');
+    try { c.remove('yc_now2_' + sid); c.remove('yc_now_' + sid); } catch (e) {}   /* his next lesson follows the new level right away */
+  });
+  return ycStudyBoard(token, sids);
+}
