@@ -6,6 +6,7 @@ book: The Shabbos Street Club and the Clock Tower Mystery
 chapter: 2
 topic: The Shabbos Street Club
 source: original
+pic: g3-clock-cover.webp
 ---
 [pic: g3-clock-c2.webp]
 Early the next morning, before school, Zeidy walked slowly up Shabbos Street with his old leather tool bag. The five boys walked beside him, trying not to hurry him and trying very hard not to run ahead.
@@ -18,9 +19,9 @@ The tower door was at the back of the shul, behind the coat room. Reb Shloime ha
 
 Dovid counted out loud the whole way. At the top, he was out of breath. "Sixty-two," he gasped. "You were right, Zeidy."
 ===
-The clock room was small and dusty and full of a slow, heavy ticking sound. In the middle stood the clockworks: a tall iron frame packed with gears, some as small as a button and some as big as a dinner plate. A long rod ran from the gears to the wall, where it turned the hands on the other side of the big glass face.
+The clock room was small and dusty and full of a slow, heavy ticking sound. In the middle stood the clockworks: a tall iron frame packed with gears, some as small as a button and some as big as a dinner plate. A long rod ran from the gears through the wall, to the two great hands on the outside of the tower.
 
-Light came through the glass face from outside. From inside, everything looked backwards. The numbers were reversed, and the two great hands were black shadows against the white.
+From inside, the back of the clock face was a big circle of milky glass. Light came through it, and everything looked backwards. Next to it was a small round window. Through it you could see the long hand up close, as long as a broomstick.
 
 "It's beautiful," whispered Avi. For once, he did not make a joke.
 
@@ -32,11 +33,11 @@ At last he stood up. "There is nothing wrong in here," he said. "The gears are o
 
 "Yes," said Zeidy. He rubbed his beard. "It does."
 ===
-While everyone else watched Zeidy, Shimon walked to the glass face. He looked at the back of the long minute hand, where it came through the middle of the clock. Then he looked down at the floor.
+While everyone else watched Zeidy, Shimon walked to the small round window. He looked out at the long minute hand. Then he looked down at the window sill.
 
-There, in the dust under the clock face, lay a feather. It was long and shiny and black, so black that it looked almost blue when the light hit it.
+There, on the sill, lay a feather. It was long and shiny and black, so black that it looked almost blue when the light hit it.
 
-Shimon picked it up. He did not say anything yet. He turned to the glass and looked carefully, up close, at the shadow of the long hand. Along its edge, near the tip, there were tiny pale lines in the black paint. Three little scratches, then three more, side by side.
+Shimon picked it up. He did not say anything yet. He turned back to the window and looked carefully, up close, at the long hand. Along its edge, near the tip, there were tiny pale lines in the black paint. Three little scratches, then three more, side by side.
 
 "Naftali," he said quietly. "Come look at this."
 
@@ -52,21 +53,22 @@ That afternoon, all five boys sat on the shul steps after school, watching the t
 
 "Four o'clock," said Chaim.
 
-They waited. The sun was shining, low and golden, on the side of the tower.
+They waited. The sun was shining, low and golden, on the side of the tower. The glare off the clock face was so bright that they had to squint.
 
-"Four oh five," said Chaim.
+"Four ten," said Chaim.
 
-The long hand moved, slowly, slowly, toward the two.
+The long hand moved, slowly, slowly, toward the three.
 
-"Four oh nine," said Chaim. "Four ten."
+"Four fourteen," said Chaim. "Four fifteen."
 
-The long black hand reached the two. And there it stayed. It did not move again.
+The long black hand reached the three. It lay flat across the clock face, like a shelf. And there it stayed. It did not move again.
 
-"It stopped," said Avi. "Again. Ten after four."
+"It stopped," said Avi. "Again. A quarter past four."
 
 Nobody said anything for a moment. Then Naftali opened the notebook to a new page and wrote: Day three.
 --- words
 clockworks: all the gears and parts inside a clock that make it go
-reversed: turned the other way around
 worn: rubbed thin from being used a long time
 blessing: kind words that wish something well
+glare: a light so bright it hurts your eyes
+gears: wheels with teeth that turn each other inside a machine

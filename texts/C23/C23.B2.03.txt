@@ -6,6 +6,7 @@ book: The Shabbos Street Club and the Clock Tower Mystery
 chapter: 3
 topic: The Shabbos Street Club
 source: original
+pic: g3-clock-cover.webp
 ---
 [pic: g3-clock-c3.webp]
 That evening, the clubhouse was crowded. Naftali sat on an upside-down bucket with the case notebook on his knees. The others sat on boxes, on the old couch, and on the floor. Dovid sat on the floor, because he had brought a whole plate of rugelach and wanted to be close to it.
@@ -14,7 +15,7 @@ That evening, the clubhouse was crowded. Naftali sat on an upside-down bucket wi
 
 So Naftali drew a line down the middle of a page. On one side he wrote, What we know. On the other side he wrote, What we think.
 
-"What we know," said Naftali. "One. The clock stops at ten after four. Three days now."
+"What we know," said Naftali. "One. The clock stops at a quarter past four. Three days now."
 
 "Two," said Shimon. "There is nothing wrong inside. Zeidy said so."
 
@@ -26,13 +27,13 @@ Naftali wrote it all down. Then he looked at the other side of the page. It was 
 
 "Now," he said. "What do we think?"
 ===
-"I think it's a ghost," said Dovid.
+"I think a giant moth is eating the gears," said Dovid.
 
 Everyone groaned.
 
 "You don't think that," said Chaim.
 
-"No," Dovid admitted, and took another rugelach. "But it would be a good story."
+"No," Dovid admitted, and took another rugelach. "But it would be a good story. A moth as big as a cat."
 
 "I think somebody climbs up and stops it," said Avi. "Somebody who wants Chanukah to start late. Maybe somebody who hates latkes."
 
@@ -50,7 +51,7 @@ Everyone turned to look at him.
 
 "How do you know?" asked Naftali.
 
-"Reb Shloime said it stopped on Shabbos and on Sunday. And we saw it stop today," said Shimon. "But I asked him about Thursday and Friday. He said it kept perfect time. I remember Thursday. It rained all day."
+"Reb Shloime saw it stop on Shabbos. We saw it on Sunday, and again today," said Shimon. "This morning I asked him about Thursday and Friday. He said it kept perfect time. I remember Thursday. It rained all day."
 
 "And Friday was cloudy," said Chaim slowly. "Gray and cold. I remember because we could not play outside at recess."
 
@@ -73,6 +74,8 @@ Avi jumped up and pulled a map out of his pocket. It was his map of Shabbos Stre
 "Tomorrow, then," said Naftali. "Four o'clock. The park bench." He closed the notebook.
 
 Dovid looked at the empty plate. "Can somebody bring snacks?" he asked.
+
+Shimon turned the black feather over in his fingers. "Whatever it is," he said quietly, "it will be there at a quarter past four."
 --- words
 detective: someone who looks for clues to find out the truth
 admitted: said that something is true, even though he did not want to

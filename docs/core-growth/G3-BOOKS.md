@@ -22,12 +22,12 @@ Grade 1 got little books (one line a page). Grade 2 got first chapter books (thr
 **Grown-ups:** Rabbi Feld (their rebbe), Naftali's Zeidy (Yaakov Rosen, a retired watchmaker with a workshop full of gears), Mr. Benhamou (the corner grocery), Mr. Klein (the mail carrier), Reb Shloime the gabbai of the shul.
 
 ## Book C2: The Shabbos Street Club and the Clock Tower Mystery
-**The mystery:** before Chanukah, the old clock on the shul tower stops at ten after four, three afternoons in a row. Zeidy, who fixed that clock forty years ago, finds nothing wrong inside. The answer (revealed in chapter 9): a big black crow has taken to perching on the long minute hand. At ten after four the hand lies flat, like a branch, and the crow lands on it to sit in the late sun on the west side of the tower; its weight stops the old, worn gear. It never happens on cloudy days. **The clues, all on the page:** the black feather (ch. 2), the tiny scratch marks on the hand (ch. 2), the rainy day it did not stop (ch. 3), the minute hand "flat like a shelf" at ten after four (ch. 4), Chaim's bird book: crows keep the same habits every day and love a high, sunny perch (ch. 5).
+**The mystery:** before Chanukah, the old clock on the shul tower stops at a quarter past four, three afternoons in a row. Zeidy, who fixed that clock forty years ago, finds nothing wrong inside. The answer (revealed in chapter 9): a big black crow has taken to perching on the long minute hand. At a quarter past four the long hand lies flat, like a branch, and the crow lands on it to sit in the late sun on the west side of the tower; its weight stops the old, worn gear. It never happens on cloudy days. **The clues, all on the page:** the black feather on the window sill beside the long hand (ch. 2), the tiny scratch marks on the hand (ch. 2), the glare off the face that hides the hand from the street (ch. 2), the rainy day it did not stop (ch. 3), the minute hand lying flat "like a shelf" at a quarter past four (ch. 2), Chaim's bird book: crows keep the same habits every day and love a high, sunny perch (ch. 5).
 **The solution is kind:** Naftali designs a sunny perch on the tower ledge for the crow, Zeidy fixes the worn gear, and the clock chimes as the shul lights the first Chanukah candle.
 
 | Ch | Title | What happens | Shape | Unit |
 |---|---|---|---|---|
-| 1 | Stopped at Ten After Four | The boys notice the stopped clock; Reb Shloime says it stopped yesterday too; they bring Zeidy | third person | 3.1 |
+| 1 | Stopped at a Quarter Past Four | The boys notice the stopped clock; Reb Shloime says it stopped yesterday too; they bring Zeidy | third person | 3.1 |
 | 2 | Up the Tower Stairs | Zeidy takes them up into the clock room; nothing wrong inside; Shimon finds a black feather and scratches on the hand | third person | 3.1 |
 | 3 | The Case Notebook | What we know and what we guess; Thursday's rain (no stop); suspects, some silly; a plan to watch from the park | third person | 3.1 |
 | 4 | The Stakeout | Watching from the park bench with Saba's binoculars; it stops, but a truck blocks the view | third person | 3.3 |
@@ -35,7 +35,7 @@ Grade 1 got little books (one line a page). Grade 2 got first chapter books (thr
 | 6 | The Argument | The club splits over what to do; Avi and Naftali quarrel and make up | third person | 3.3 |
 | 7 | Shimon's Notebook | Shimon writes what he has noticed and does not say out loud | first person (notebook) | 3.7 |
 | 8 | A Letter from Montreal | Shimon's Zeidy writes back about the crows on his own shul | letter | 3.7 |
-| 9 | Ten After Four | The second stakeout: the crow lands; the reveal | third person | 3.7 |
+| 9 | A Quarter Past Four | The second stakeout: the crow lands; the reveal | third person | 3.7 |
 | 10 | A Perch for a Crow | Naftali's design; Zeidy's worn gear | third person | 3.8 |
 | 11 | Up the Ladder | Building and placing the perch with Reb Shloime | third person | 3.8 |
 | 12 | The First Light | Chanukah; the clock chimes; the crow sits on its new perch | third person | 3.8 |

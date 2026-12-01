@@ -1,11 +1,12 @@
 id: C23.B2.01
-title: Stopped at Ten After Four
+title: Stopped at a Quarter Past Four
 grade: 3
 kind: chapter
 book: The Shabbos Street Club and the Clock Tower Mystery
 chapter: 1
 topic: The Shabbos Street Club
 source: original
+pic: g3-clock-cover.webp
 ---
 [pic: g3-clock-c1.webp]
 Every boy on Shabbos Street knew the clock on the shul tower. It had a white face as big as a wagon wheel and two black hands as long as broomsticks. Every hour it rang. Bong. Bong. Bong. You could hear it all the way down at the river.
@@ -18,13 +19,13 @@ Nobody looked up. Shimon did not talk much, so when he did, it was usually becau
 
 "What's strange?" asked Chaim at last.
 
-Shimon pointed out the window, up at the tower. "The clock says ten after four."
+Shimon pointed out the window, up at the tower. "The clock says a quarter past four."
 
 "So?" said Dovid, with his mouth full.
 
-"So it is almost five," said Shimon. "I heard Mincha start ten minutes ago."
+"So it is almost a quarter to five," said Shimon. "Mincha started ten minutes ago."
 ===
-Naftali put down the screwdriver. He went to the window. The big black hands pointed at the four and the two, just as Shimon had said. Ten after four. But the light outside was already turning orange, and the street lamps were blinking on.
+Naftali put down the screwdriver. He went to the window. The big black hands pointed at the four and the three, just as Shimon had said. A quarter past four. But the light outside was already turning orange, and the street lamps were blinking on.
 
 "Maybe it's just slow," said Avi.
 
@@ -42,7 +43,7 @@ Reb Shloime sighed and set down the siddurim. "Again? It stopped yesterday, too,
 
 "What time did it stop yesterday?" asked Shimon.
 
-Reb Shloime thought. "Ten after four, I think. Yes. Ten after four."
+Reb Shloime thought. "A quarter past four, I think. Yes. A quarter past four."
 ===
 The boys looked at each other.
 
@@ -64,7 +65,7 @@ That night, the club met in the clubhouse in the Rosens' garage. Naftali opened 
 
 "It stops," said Dovid.
 
-"At ten after four," said Shimon.
+"At a quarter past four," said Shimon.
 
 "Two days in a row," said Chaim.
 
@@ -72,10 +73,10 @@ That night, the club met in the clubhouse in the Rosens' garage. Naftali opened 
 
 Naftali wrote it all down. Then he tapped the pencil on the page. "A clock that is broken stays broken," he said. "A push should not fix it. Something is stopping this clock on purpose. Or someone."
 
-Outside, the wind blew. Down the street, the tower clock stood silent in the dark, its hands still pointing at ten after four. And high on the tower ledge, something black ruffled its feathers and settled down to sleep.
+Outside, the wind blew. Down the street, the tower clock stood silent in the dark, its hands still pointing at a quarter past four. And high on the tower, something stirred, and then was still.
 --- words
 gabbai: the man who takes care of the shul and helps run the davening
 strange: odd, not the usual way
 accident: something that happens by chance, not on purpose
 silent: with no sound at all
-ledge: a thin flat shelf on the side of a wall
+stirred: moved a little
