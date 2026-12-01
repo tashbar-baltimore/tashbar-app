@@ -153,11 +153,11 @@ async function page(pg, rep) {
           const m = Q('#crd .crd-main'); out.pages++; if (m.scrollHeight > m.clientHeight + 1) out.over.push(out.pages + ': ' + (m.scrollHeight - m.clientHeight) + 'px');
           document.querySelectorAll('#crd .crd-main > .crd-page .crd-s').forEach(x => out.seen.push(+x.getAttribute('data-crds')));
           Q('#crd [data-crd=next]').click(); await wait(40); out.live = Math.max(out.live, document.querySelectorAll('#crd .crd-flip .crd-s, #crd .crd-flip [data-crd], #crd .crd-flip [data-crds]').length); await wait(650); }
-        TLCORE.reader.close(); await pr; return out; });
+        TLCORE.reader.close(); await pr; try { out.total = TLCORE.textSentences(await TLCORE.text('C45.B5.08')).length; } catch (e) { out.total = -1; } return out; });
       const at = vp.width + 'px: ';
       if (bk.err) { fail(at + 'the Reader did not open Chapter 8 of Shabbos at the Lighthouse (' + bk.err + ')'); continue; }
-      const inOrder = bk.seen.every((x, i) => x === i);
-      if (!inOrder || !bk.seen.length) fail(at + 'every sentence of a long chapter must show once, in order, across its screen pages (got ' + bk.seen.length + ' sentences, in order: ' + inOrder + ')');
+      const inOrder = bk.seen.every((x, i) => x === i) && bk.seen.length === bk.total;
+      if (!inOrder || !bk.seen.length) fail(at + 'every sentence of a long chapter must show once, in order, across its screen pages (got ' + bk.seen.length + ' of ' + bk.total + ' sentences, all once and in order: ' + inOrder + ')');
       if (bk.over.length) fail(at + 'a screen page of a long chapter must fit without scrolling: ' + bk.over.join(', '));
       if (bk.live) fail(at + 'the page turning over must be a dead copy (no live sentence, button or proof spot in it): found ' + bk.live);
       if (bk.pages < 6) fail(at + 'Chapter 8 must be cut into screen pages (got ' + bk.pages + ')');
