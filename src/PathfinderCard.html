@@ -35,8 +35,8 @@
  function cfClose(){ hush(); var o=document.getElementById('pf-cf'); if(o) o.remove(); }
  /* HoS 2026-11-22: "there's no way for him to get out of the test ... the X button". The ✕ stops the level check and goes back to the map.
     Nothing is saved, so it counts as not taken yet: he is asked again before his next lesson at this level (lessons there pay 1/4 until then). */
- function cfQuit(){ CF=null; cfClose(); try{ if(window.GM){ GM.sig=''; } A.view='hub'; A.overlay=null; render(); }catch(e){} }
- function cfBox(h){ cfClose(); var o=document.createElement('div'); o.id='pf-cf'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Level check'); var busy=/<h2>(Checking|One moment)/.test(h); o.innerHTML='<div class="bx">'+(busy?'':'<button type="button" class="x" aria-label="Stop the check and go back to my map" title="Back to my map">✕</button>')+h+'</div>'; document.body.appendChild(o);
+ function cfQuit(){ var dn=CF&&CF.done; CF=null; cfClose(); if(dn) return dn(null); try{ if(window.GM){ GM.sig=''; } A.view='hub'; A.overlay=null; render(); }catch(e){} }
+ function cfBox(h){ cfClose(); var o=document.createElement('div'); o.id='pf-cf'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Level check'); var busy=/<h2>(Checking|One moment)/.test(h); o.innerHTML='<div class="bx">'+(busy?'':'<button type="button" class="x" aria-label="Stop the check and go back to my map" title="Back to my map">✕</button>')+h+'</div>'; (CF&&CF.done?document.documentElement:document.body).appendChild(o);   /* a bonus check runs over the Done screen: on html, since a lesson screen (body.ob-on) hides the rest of body */
   var xb=o.querySelector('button.x'); if(xb) xb.onclick=cfQuit; var f=o.querySelector('input,button.go'); if(f) try{ f.focus(); }catch(e){} return o; }
  function say(t){ try{ var s=window.speechSynthesis; if(!s) return; s.cancel(); var u=new SpeechSynthesisUtterance(String(t||'')); u.rate=.95; s.speak(u); }catch(e){} }
  function cfQ(){ var it=CF.d.items[CF.i], n=CF.d.items.length, h='<div class="pg">🎫 '+esc(NAME[CF.k])+' Level '+CF.L+' · Question '+(CF.i+1)+' of '+n+'</div><div class="bar"><i style="width:'+Math.round(100*CF.i/n)+'%"></i></div>';
@@ -53,16 +53,24 @@
  function knownList(r){ if(!r.known||!r.known.length) return '<p>No skips this time: every skill at this level is waiting for you. That is fine. '+(cut()?'Now you get full pay while you learn them!':'Now you learn them, one by one.')+'</p>';
   return '<p><b>You already know '+r.known.length+' skill'+(r.known.length>1?'s':'')+'. You skip '+(r.known.length>1?'them':'it')+':</b></p><ul class="kn">'+r.known.map(function(id,i){ var n=(r.names||[])[i]||[id,'']; return '<li>⏭ <b>'+esc(n[0])+'</b>'+(n[1]?' · '+esc(n[1]):'')+'</li>'; }).join('')+'</ul>'; }
  function sfx(n){ try{ if(window.TLK&&TLK.sfx) TLK.sfx(n); }catch(e){} }   /* the shared sound library (no right or wrong in a check: just a soft click, and the badge for the pass) */
+ /* BONUS TESTS (HoS DECISION 2026-12-01; the offer is src/BonusOffer.html, the money src/BonusTests.js): the boy chose "Take it" after a lesson.
+    The same check, straight to question 1; at the end done(server reply, with .bonus in cents) instead of the pass screen; ✕ gives done(null). */
+ window.tlLevelCheckTake=function(k,L,done){ if(CF||!tok()) return done(null);
+  CF={k:k,L:L,id:'',go:function(){},done:done,i:0,ans:[],d:null}; cfBox('<div class="ic">🎫</div><h2>One moment…</h2>');
+  google.script.run.withSuccessHandler(function(d){ var m=map(), dn=CF&&CF.done; if(!dn) return;
+    if(!d||d.done||!d.items||!d.items.length){ if(m&&d&&d.done) m.lc[k][L-1]=2; CF=null; cfClose(); return dn(d&&d.done?{already:true}:null); }
+    CF.d=d; cfQ(); })
+   .withFailureHandler(function(e){ var dn=CF&&CF.done; CF=null; cfClose(); if(dn) dn(null,e); }).pfLevelCheckStart(tok(),k,L); };
  function cfNext(v){ CF.ans.push({item:CF.d.items[CF.i].id,value:v}); CF.i++; sfx('select'); if(CF.i<CF.d.items.length) return cfQ();
   cfBox('<div class="ic">🎫</div><h2>Checking…</h2>');
   var c=CF; google.script.run.withSuccessHandler(function(r){
     var m=map(); if(m){ m.lc[c.k][c.L-1]=2; (r.known||[]).forEach(function(id){ if(m.lc.known.indexOf(id)<0) m.lc.known.push(id); }); }
-    var skip=(r.known||[]).indexOf(c.id)>=0; sfx('badge');
+    var skip=(r.known||[]).indexOf(c.id)>=0; sfx('badge'); if(c.done){ cfClose(); CF=null; return c.done(r); }
     var o=cfBox('<div class="ic">🎫</div><div class="pass">LEVEL PASS · '+esc(NAME[c.k]).toUpperCase()+' LEVEL '+c.L+'</div><h2>'+r.right+' of '+r.of+' right</h2>'+knownList(r)+(c.cut?'<p class="full">💵 Full pay is unlocked for every lesson at '+esc(NAME[c.k])+' Level '+c.L+'.</p>':'')+'<button type="button" class="go">'+(skip?'Back to my map':'Go to my lesson →')+'</button>');
     o.querySelector('button.go').onclick=function(){ cfClose(); CF=null; if(!skip){ c.go(); return; }
       try{ if(window.GM){ GM.sig=''; GM.world=''; } A.view='hub'; render(); }catch(e){}
       try{ var t=tok(); if(t) google.script.run.withSuccessHandler(function(nm){ if(nm&&A&&A.st&&nm.sid===A.st.id){ window.TL_MAP=nm; try{ if(window.GM&&GM.sync){ GM.sig=''; GM.sync(); } }catch(e){} } }).kmMyMap(t); }catch(e){} }; })
-   .withFailureHandler(function(e){ var o=cfBox('<div class="ic">🙂</div><h2>We could not save the check</h2><p>'+esc(e&&e.message||'Try again in a minute.')+'</p><button type="button" class="go">Go to my lesson →</button>'); o.querySelector('button.go').onclick=function(){ cfClose(); CF=null; c.go(); }; })
+   .withFailureHandler(function(e){ if(c.done){ cfClose(); CF=null; return c.done(null,e); } var o=cfBox('<div class="ic">🙂</div><h2>We could not save the check</h2><p>'+esc(e&&e.message||'Try again in a minute.')+'</p><button type="button" class="go">Go to my lesson →</button>'); o.querySelector('button.go').onclick=function(){ cfClose(); CF=null; c.go(); }; })
    .pfLevelCheckSave(tok(),c.k,c.L,c.ans); }
  var _sm=window.startMission;
  if(typeof _sm==='function') window.startMission=function(c,id,kind){ var self=this, args=arguments, go=function(){ return _sm.apply(self,args); };

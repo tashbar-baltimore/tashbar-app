@@ -146,7 +146,7 @@ function pfLevelCheckStart(token, subj, lvl) {
   var fake = { ans: [], eng: 'E', appr: q.appr };
   return { subject: q.subj, level: q.lvl, minutes: pfLcMinutes_(q.subj, q.lvl, q.appr), items: ids.map(function (id) { var o = pfPresent_(pfIx_().byId[id], fake, q.sid + '|lc'); delete o.n; delete o.minMs; return o; }) };
 }
-/* answers: [{item, value}]. Scored here. Saves his Level Pass (any score) and the skills he already knows. Pays nothing. */
+/* answers: [{item, value}]. Scored here. Saves his Level Pass (any score) and the skills he already knows. Pays only the bonus for taking it (BonusTests.js, HoS 2026-12-01). */
 function pfLevelCheckSave(token, subj, lvl, answers) {
   var q = pfLcKid_(token, subj, lvl);
   if (!pfLcAvail_(q.subj, q.lvl, q.appr)) throw new Error('There is no level check here.');
@@ -169,7 +169,9 @@ function pfLevelCheckSave(token, subj, lvl, answers) {
     PF_LP_MEMO_ = {}; try { CacheService.getScriptCache().remove('pf_lp_' + q.sid); } catch (e) {}
     pfLcPasses_(q.sid);   /* re-read and re-cache with the new pass */
     var names = {}; (plList_(q.subj) || []).forEach(function (x) { names[x[0]] = [x[1], x[2] || '']; });
-    return { subject: q.subj, level: q.lvl, pass: true, right: right, of: ids.length, known: known, names: known.map(function (id) { return names[id] || [id, '']; }) };
+    /* BONUS TESTS (BonusTests.js, HoS DECISION 2026-12-01): taking it, any score, pays the bonus once; the server sets the amount */
+    var bonus = 0; try { if (typeof btLevelPaid_ === 'function') bonus = btLevelPaid_(q.sid, q.subj, q.lvl, sc.filter(function (s) { return s.code !== 'blank'; }).length, ids.length); } catch (e) { bonus = 0; }
+    return { subject: q.subj, level: q.lvl, pass: true, right: right, of: ids.length, known: known, names: known.map(function (id) { return names[id] || [id, '']; }), bonus: bonus, balance: bonus ? msBalanceDollars_(q.sid) : null };
   });
 }
 /* staff Pathfinder report (pfReport .levelChecks): every level check he took */

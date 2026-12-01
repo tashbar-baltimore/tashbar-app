@@ -77,6 +77,7 @@ Status words: **REBUILT** (in a shell place, new code) · **OPENS OLD SCREEN** (
 | 56 | All my lessons: search, filters, Pick up where you left off, bookshelf, subject cards | GameMap `lib` (proxies HomeLayout `.hlx-lib`) | — | `profile` → All my lessons (ShProfile) | REBUILT | old GameMap `lib` still reachable: `GM_PLAY` fallback when a lesson id is unknown (ShWork:387, GameMap `play`) |
 | 57 | Opening a lesson (the seam) | `startMission` via GameMap `play` | — | `SHK.openLesson` → `GM_PLAY` (GameMap:1121, stand-in ShWork:380) | ENGINE KEPT (GameMap `play` is the seam today; issue #647) | every Start |
 | 58 | Landing after a lesson (tohub / quit-yes) | QuestPage + GameMap keeps `GM.tab` | `kmMyMap` after mastery | ShellKit:379-382 lands on `#sh-home` with a short flight | REBUILT | — |
+| 58b | Bonus round after a lesson (HoS 2026-12-01): ONE calm card "Bonus round! Take a quick Level Check (or unit check) and earn an extra $5." with **Take it** (kit main) / **Skip** (kit quiet); Take it runs the Level Check or the unit check, then shows the bonus the server paid; Skip: may come back after a later lesson, at most once a day; never for K-1, never after a quiet lesson | BonusOffer.html (new; uses PathfinderCard `tlLevelCheckTake` and `TLCORE.units.check`) | `btMine`, `pfLevelCheckStart`, `pfLevelCheckSave`, `cuMine`, `cuSave` | the lesson's **Done** screen (a pop-up over it), or the **Just finished** landing on `#sh-home` when he left Done first; never before a lesson | REBUILT (new; its only home is the Done/landing moment) | — |
 | **D. Money** |||||||
 | 59 | My money page: balance, +today, +week, payday pill, chest, Spend/Save/Give | GameMap `money` | `stInfo` | `bank` (ShMoney) | REBUILT | — |
 | 60 | My money story (this week / everything, balance after each row) | GameMap `mstory` | `stInfo` | `bank` → My money story | REBUILT | — |
@@ -244,3 +245,9 @@ Result: on a normal day a grade 2+ boy sees **two** gold Starts for today's less
 ## Open PRs touching this (noted, not duplicated)
 - **#1135** (open) "New shell: every place in view on a phone (no sideways-scrolling rows)": changes only `src/ShellKit.html` (ledge layout on phones).
 - **#819** "Chromebooks: old screens' timers rest under the new look (step 4, part 1)": **merged 2026-12-01**; its `shk-on` rests are already on main (StoreKid:176, HomeLift:83/102, HomeLayout:499, OlamHaba:111, Shine:114, GameMap clockClear).
+
+
+## Bonus tests (HoS DECISION 2026-12-01)
+- HoS, 2026-12-01: "I want the kids to be able to just start ... the learning right away ... we should have the assessment as like a whole nother element ... we can have a bonus pop up. Hey, earn yourself an extra $2, $5, $10 ... to take this test ... You want it or you want to skip it?" He approved **$5 for a Level Check and $5 for a unit check, set in one place**.
+- The one place: `BONUS_TESTS = { LEVEL_CHECK: 5, UNIT_CHECK: 5 }` (dollars) in `src/BonusTests.js`. The server pays it as a normal lesson-pay ledger row ("Bonus: Level Check (Math Level 5) · for taking it", "Bonus: unit check (<unit>) · for taking it"), only when the server itself saved that he finished the test (`pfLevelCheckSave`, `cuSave`), once per test per boy, any score. The page never sends an amount.
+- The checks no longer open before a lesson (separate pull request); their only door for a boy is now this offer after a lesson (row 58b).
