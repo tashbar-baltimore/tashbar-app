@@ -27,7 +27,7 @@ module.exports = async function staffCard(browser) {
       o.alt = t ? t.querySelectorAll('.sh-alt button').length : 0; o.chooser = !!document.querySelector('#sh-dlg [data-shs=cls].opt');
       const tx = document.querySelector('#app aside.drawer button.x'); if (tx) tx.click(); await sleep(400); const bk = document.querySelector('#sh-back [data-sh=back]'); if (bk) bk.click(); await sleep(300);
       tab('Teach'); for (let i = 0; i < 40 && !document.querySelector('#wt .wt-sk'); i++) await sleep(150);
-      o.wtSum = ((document.querySelector('#wt .wt-sum h2') || {}).textContent || ''); o.wtHead = (() => { try { return !!(new Function('try{ return S&&S.d&&S.d.head; }catch(e){ return false; }'))(); } catch (e) { return false; } })(); o.wtAny = /skills built|Check only/.test((document.querySelector('#wt') || {}).textContent || ''); o.wtGrades = document.querySelectorAll('#wt [data-wt=grade]').length; o.wtSkills = document.querySelectorAll('#wt .wt-sk').length;
+      o.wtSum = ((document.querySelector('#wt .wt-help') || {}).textContent || ''); o.wtHead = (() => { try { return !!(new Function('try{ return S&&S.d&&S.d.head; }catch(e){ return false; }'))(); } catch (e) { return false; } })(); o.wtAny = /skills built|Check only/.test((document.querySelector('#wt') || {}).textContent || ''); o.wtGrades = document.querySelectorAll('#wt [data-wt=grade]').length; o.wtSkills = document.querySelectorAll('#wt .wt-sk').length;
       o.wtTiles = document.querySelectorAll('#sh-page .tiles .tile').length; const sk = document.querySelector('#wt .wt-sk'); if (sk) { sk.click(); await sleep(200); }
       o.wtHow = !!document.querySelector('#wt .wt-det .how'); o.wtPlay = !!document.querySelector('#wt .wt-det [data-mp=play]');
       return o; });
