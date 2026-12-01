@@ -222,3 +222,12 @@ Checks: the gate run on READ.FLU.L06 shows every activity ok and FAILS [] (no pa
 **Self-check, capped list:** no hop, order strip or tiles; organizer (as an activity) in .03, .16, .18: 3 of 13; "write" last in none; one "What's wrong?" opening (.19); guess-button hooks never two in a row (.15 yes, .16 no, .17 yes, .18 no, .19 yes); Who's right in .02, .04, .12, .16, .19 (never two in a row); mistake sorts in .01, .15, .17; voice in .16 and .18 only; dictation in .16 and .18 only; no emoji scene cards. Every first Try it kind differs from the lesson before, and no Try it order repeats in the unit.
 
 **Checks:** gate run on READ.FLU.L06: every activity ok, FAILS []. Played to mastered at 1366x768 and 390x844: all 4 mastered, 0 page errors. Sheets: `docs/screens/G5-READ.FLU/READ.FLU.L06.16-19-sheet-*.jpg`.
+
+## Batch 3 (.16-.19): built by session_01Ub8m77, taken over and reviewed by session_01WBvMWzx3Td2o7pL3bLtjDf (2026-12-01)
+One review (master prompt 4.6, A11), with the bored-boy test in the same pass, then a fix check by the same reviewer. No wrong answer keys were found.
+- **.16:** the check 1 and 3 help boxes no longer name the answer; the drop card lost its "..."; the dictation panel no longer gives away the two stops; fairer "why" options.
+- **.17:** the edit is gone. Try 1 is a voice screen where he reads both voices (fast, then slow) with no gap: the lesson's skill. The storymap slot no longer shares "now" with its card. The check 2 help points to the right line.
+- **.18:** the voice line is from the kitchen scene (it had said "at the science fair"). The one-voice mistake is the voice "why".
+- **.19:** new slips (angle/argue, shrub/shrugged, fist/first): seal was solved in the hook, and shrank was defensible. Tense slips are taught on a new learn card before they are asked. The write is a one-word fix, cloud to loud ("lord" is gone). A real letter line replaces the made-up simcha line.
+- Fix-check scores: no point below 3. The 3s are .17 and .18 thinking, mistakes and variety (fluency lessons share read-3-times, voice and dictation); .19 variety and visuals; .16 taught then asked.
+- Bored-boy (kept, unit-wide): read-3-times, voice and dictation in most lessons; "Like this:" help lines; a "why" tap after each Try it; Tzvi Hirsch and the esrog story in all four. To vary in batch 4: a different cast, no esrog story, and the new `scoop` kind (KIT-WISHLIST 31) once it is built.
