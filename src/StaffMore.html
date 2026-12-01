@@ -50,9 +50,9 @@ function stfPage(){ const L=X.stf;
 
 /* ---------- ✉️ Messages ---------- */
 function msgPage(){ const L=X.inbox;
-  let h=`<p style="color:var(--soft);margin:0 0 6px">Notes the students wrote to you with "Talk to my Rebbe or Teacher". Only you can see these notes.</p>`;
+  let h=`<p style="color:var(--soft);margin:0 0 6px">Notes the students wrote to you with "Talk to my Rebbe or Teacher". You can answer each note once, in a few words. He sees your answer on his screen. Every answer is kept, and the Head of School can read them all.</p>`;
   if(!L) h+='<p>Loading…</p>'; else if(!L.length) h+='<p style="color:var(--soft)">No notes yet.</p>';
-  else h+=L.map(m=>`<div class="sxm${m.read?'':' new'}"><div class="h"><span>${m.read?'':'🔵 '}${esc(m.from)}</span><small>${esc(when(m.at))}</small></div><p>${esc(m.text)}</p></div>`).join('');
+  else h+=L.map(m=>`<div class="sxm${m.read?'':' new'}"><div class="h"><span>${m.read?'':'🔵 '}${esc(m.from)}</span><small>${esc(when(m.at))}</small></div><p>${esc(m.text)}</p>${m.reply?`<p style="margin:6px 0 0;padding:8px 10px;border-radius:10px;background:rgba(37,99,235,.08)"><b>💬 Your answer</b> · ${esc(when(m.reply.at))}<br>${esc(m.reply.text)}</p>`:X.rep===m.id?`<div style="margin-top:6px"><textarea id="sx-rep" maxlength="300" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid #CBD5E1" placeholder="A few kind words. He will see this on his screen."></textarea><div style="display:flex;gap:8px;margin-top:6px"><button class="add" data-sx="repsend" data-id="${esc(m.id)}">Send answer</button><button class="add" data-sx="repno">Cancel</button></div></div>`:`<div style="margin-top:6px"><button class="add" data-sx="rep" data-id="${esc(m.id)}">💬 Answer him</button></div>`}</div>`).join('');
   return wrap('✉️ Messages',h); }
 function loadInbox(){ run('crInbox',S.token).then(l=>{ X.inbox=l||[]; render(); (l||[]).filter(m=>!m.read).forEach(m=>run('crMarkRead',S.token,m.id).catch(()=>{})); X.unread=0; }).catch(e=>{ X.inbox=[]; X.err=msg(e); render(); }); }
 function poll(){ if(!S.token||!S.d) return; run('crUnread',S.token).then(n=>{ if(n!==X.unread){ X.unread=n||0; if(!S.page) render(); else { const b=document.querySelector('[data-sx="msg"]'); if(b) b.innerHTML='✉️ Messages'+(X.unread?`<span class="n">${X.unread}</span>`:''); } } }).catch(()=>{}); }
@@ -126,6 +126,10 @@ document.addEventListener('change',e=>{ const t=e.target; if(t.id==='sx-srole'&&
 function act2(fn,args,done){ X.busy=true; X.err=''; render(); return run(fn,S.token,...args).then(r=>{ X.busy=false; done(r); render(); }).catch(e=>{ X.busy=false; X.err=msg(e); render(); }); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-sx]'); if(!b) return; const a=b.dataset.sx, id=b.dataset.id;
   S.last=Date.now();
+  if(a==='rep'){ X.rep=id; render(); const t=document.getElementById('sx-rep'); if(t) t.focus(); return; }
+  if(a==='repno'){ X.rep=null; return render(); }
+  if(a==='repsend'){ const t=document.getElementById('sx-rep'), v=t?t.value.trim():''; if(!v){ toast('Write your answer first.'); return; } b.disabled=true;
+    return run('crReply',S.token,id,v).then(r=>{ const m=(X.inbox||[]).find(x=>x.id===id); if(m) m.reply=r.reply; X.rep=null; render(); toast('Sent. He will see it on his screen.'); }).catch(e=>{ b.disabled=false; toast(msg(e)); }); }
   if(a==='msg'){ S.open=null; S.card=null; S.add=false; S.tm=false; X.err=''; S.page='sxmsg'; X.inbox=null; render(); return loadInbox(); }
   if(a==='cls'){ S.open=null; S.card=null; S.add=false; S.tm=false; X.err=''; X.edit=null; X.start=null; X.q=''; S.page='sxcls'; X.cls=null; render(); return loadCls(); }
   if(a==='les'){ S.open=null; S.card=null; S.add=false; S.tm=false; X.err=''; X.lesEdit=null; S.page='sxles'; X.les=null; render(); return loadLes(); }
