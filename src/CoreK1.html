@@ -10,6 +10,8 @@
    gets the new games spliced in, and its open() sends a new game to this player. His stars are saved where that pack saves its scores
    (st.klr for KR, st.g1r for G1R), so K1Only.html unlocks the next game the same way (2 stars or more passes). No money, no mastery,
    no evidence rows (the same as the K-1 game packs). Buttons from window.TLK. No double slash in this file.
+   A LITTLE BOOK HE READS HIMSELF (Grade 1, HoS 2026-12-01): the same piece with self:true ({ type:'story', text:'F.G1.01', self:true }):
+   the Reader does not read the pages aloud; he reads, taps a word to hear it, and the button says Read ▶ (src/CoreDataFH5.html).
    LISTEN-ALONG STORY (Core Growth job F helper, 2026-11-24): one piece may be { type: 'story', text: 'F.LA.K01', say: 'Listen to Eli and the goats.' }.
    It shows the book with one big button; the Reader (src/CoreReader.html, K-1 band) opens over the game, reads every page aloud with the
    words lighting up and the page's picture, and the piece is done when he reaches the end. Then the game's other pieces ask about the story. */
@@ -83,15 +85,15 @@
   function sayOf(d) { return d.type === 'story' ? String(d.say || STORY_SAY) : OBK.say(d); }
   function storyHtml(d, s) {   /* the book: its title (once loaded) and one big button; when he has listened to the end, Next */
     return '<div class="k1c-book"><div class="k1c-bk" aria-hidden="true">📖</div><div class="k1c-bt">' + esc(s.title || '') + '</div>' +
-      (s.over ? '' : btn('main', s.left ? 'Keep listening ▶' : 'Listen ▶', 'data-k1c="story"' + (s.busy ? ' aria-disabled="true"' : ''))) + '</div>';
+      (s.over ? '' : btn('main', d.self ? (s.left ? 'Keep reading ▶' : 'Read ▶') : (s.left ? 'Keep listening ▶' : 'Listen ▶'), 'data-k1c="story"' + (s.busy ? ' aria-disabled="true"' : ''))) + '</div>';
   }
   function openStory() {
     var d = G.g.acts[G.i], s = G.s, me = G; if (s.busy || s.over || !C.reader || !C.reader.open) return; s.busy = true; s.msg = '';
     try { speechSynthesis.cancel(); } catch (e) {} G.el.style.visibility = 'hidden';   /* the Reader opens on top; the game waits underneath */
     var back = function (r, fail) { if (G !== me || G.s !== s) return; G.el.style.visibility = ''; s.busy = false;
       if (r && r.done) return right();
-      s.left = !fail; s.msg = fail ? 'The story did not open. Tap Listen again.' : 'Listen to the end of the story. Then we play!'; say(s.msg); draw(); };
-    C.reader.open(d.text, { exit: 'x', grade: G.g.grade }).then(function (r) { back(r, false); }, function () { back(null, true); });
+      s.left = !fail; s.msg = fail ? (d.self ? 'The book did not open. Tap Read again.' : 'The story did not open. Tap Listen again.') : (d.self ? 'Read to the end of the book. Then we play!' : 'Listen to the end of the story. Then we play!'); say(s.msg); draw(); };
+    C.reader.open(d.text, { exit: 'x', grade: G.g.grade, self: !!d.self }).then(function (r) { back(r, false); }, function () { back(null, true); });
   }
   function start(i) {
     var d = G.g.acts[i];

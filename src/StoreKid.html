@@ -196,6 +196,7 @@ function group(rows){ const m=new Map(); rows.forEach(r=>{ const k=String(r.why|
 function nice(why){ let w=String(why); try{ if(typeof prettyWhy==='function') w=prettyWhy(w); }catch(e){} return w.replace(/^ms:\S+\s*/,'').replace(/\s+/g,' ').slice(0,46); }
 setInterval(()=>{ try{
   const L=T.lesson; if(!L||L.done||!A.st) return;
+  if(window.tlQuiet&&window.tlQuiet()){ L.done=true; return; }   /* QUIET MODE (issue #469): no paycheck show after a quiet lesson; the money is still paid */
   if(A.view!=='result'){ if(A.view!=='play') L.done=true; return; }
   L.tries++; const rows=(A.st.ledger||[]).filter(r=>r&&r.at>=L.at-3000&&Number(r.amt)>0);
   if(!rows.length){ if(L.tries>40) L.done=true; return; }
