@@ -14,64 +14,65 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
 
   /* ---------- READ.FLU.L07.02 Voices in the Scene (workshop: Grade 6 rehearses the Chanukah play "The Last Candle") ----------
-     The script (one setting for every screen):
+     The script (one setting for every screen; nobody uses the menorah's light: they look at it and sing near it):
        NARRATOR: The eighth night of Chanukah. Every light on the street goes out.
-       CHEZKY: (scared) Yanky! I can't see anything!
-       YANKY: (calmly) Shh. The baby is sleeping. Look at the window.
-       CHEZKY: (whispering, amazed) We have light!
-       ABBA: Come, boys. We will sit by the candles together.
+       CHEZKY: (scared, grabbing his arm) Yanky! I can't see anything!
+       ABBA: (calling from the kitchen, worried) Boys? Are you all right?
+       YANKY: (calmly) Don't be scared, Chezky. Look at the window.
+       CHEZKY: (whispering, amazed) The menorah is still burning!
+       ABBA: Come, boys. Let's sing near the candles.
        CHEZKY: Can we stay up and watch them?
-       NARRATOR: Then the lights flash back on. Nobody moves.
+       NARRATOR: Then the lights flash back on. Calm Yanky does not move.
        YANKY: Abba, can we turn them off again?
      Check questions it teaches (CoreDataC68H7.html, READ.FLU.L07.02 check): 1 the ( ) wins over loud words; 2 no ( ): who he is;
      3 no ( ): what just happened to him (his old feeling may not fit). The re questions: names and ( ) are not read aloud. */
   L('READ.FLU.L07.02', { band: 'M68', style: 'workshop', today: 'Read a play so each speaker sounds like himself',
     hook: { kind: 'story', pic: '🕯️',
       m: { type: 'photo', id: 'chanukah-menorah-candles-lit', file: 'chanukah-menorah-candles-lit.webp', w: 745, h: 871, alt: 'A Chanukah menorah with candles burning in a dark room' },
-      t: 'Grade 6 is putting on a Chanukah play. Moshe reads Chezky, a little boy in the dark.',
-      q: 'How will Moshe know how each line should sound?',
+      t: 'Grade 6 is putting on a Chanukah play. Nachum reads Chezky, a little boy in the dark.',
+      q: 'How will Nachum know how each line should sound?',
       pay: 'The *script* tells him, if he knows where to look.' },
     learn: [
       { t: '*Names* and *stage directions* ( ) guide you. Never say them.',
         act: { type: 'findall', q: 'The first lines of the play The Last Candle.',
-          grid: ['CHEZKY:', '(scared)', 'Yanky! I can’t see anything!', 'YANKY:', '(calmly)', 'Shh. The baby is sleeping.'],
-          find: ['CHEZKY:', '(scared)', 'YANKY:', '(calmly)'], findSay: 'part you never say',
+          grid: ['CHEZKY:', '(scared)', 'Yanky!', '(grabbing his arm)', 'I can’t see anything!', 'YANKY:', '(calmly)', 'Look at the window.'],
+          find: ['CHEZKY:', '(scared)', '(grabbing his arm)', 'YANKY:', '(calmly)'], findSay: 'part you never say',
           say: 'Tap every part of the script you never say.',
-          how: ['A *name* is in capitals, with two dots after it.', 'A *stage direction* sits inside ( ).', 'Like this: ABBA: (smiling) Good Shabbos. You say only Good Shabbos.'] } },
+          how: ['A *name* is in capitals, with two dots after it.', 'A *stage direction* sits in ( ), even mid-line.', 'Like this: ABBA: Good (smiling) Shabbos. You say only Good Shabbos.'] } },
       { t: 'Loud words, but a soft ( )? The ( ) *wins*.',
-        m: { type: 'scene', e: '🤫', t: 'DOVI: (whispering) We won the game! Zeidy is napping. Big news, tiny voice.' } },
-      { who: { q: 'ABBA: Come, boys. We will sit by the candles together. There is no ( ). How should Abba *sound*?',
-        o: [['Dovi', 'Flat. No ( ) means no feeling.'], ['Shmuel', 'Ask who he is, and what just happened.']], a: 1,
-        why: 'Abba is the calm father in charge. His *words* show it.' } },
+        m: { type: 'scene', e: '🏆', t: 'ELI: (whispering) We won the game! Zeidy is napping. Big news, tiny voice.' } },
+      { who: { q: 'First: ABBA: (worried) Boys? Are you all right? Then he sees them, safe. ABBA: Come, boys. Let’s sing near the candles. No ( ) now. How should Abba *sound*?',
+        o: [['Akiva', 'No ( )? Keep the voice from his last line.'], ['Pinny', 'Ask who he is, and what just happened.']], a: 1,
+        why: 'Abba sees his boys are safe. Now he sounds *warm*.' } },
       { t: 'Teach it back: tell your *chavrusa* the 3 *voice* questions.',
         m: { type: 'scene', e: '🗣️', t: '1. Do I say it out loud? 2. What does the ( ) say? 3. No ( )? Who is he, and what just happened?' } }
     ],
     play: [
       { type: 'timeline', q: 'Chezky has three lines in the play. His feeling changes each time.',
-        start: 'The lights go out', end: 'Abba sits the boys by the candles',
-        cards: ['Scared', 'Hushed and amazed', 'Eager'],
-        events: [['(scared) Yanky! I can’t see anything!', 0, 'Read the ( ). How does the dark make him feel?'],
-          ['(whispering, amazed) We have light!', 1, 'Read the ( ) before the line. It tells you how.'],
-          ['Can we stay up and watch them?', 2, 'No ( ). He just saw the candles glow. Is he still scared?']],
+        start: 'The lights go out', end: 'Abba and the boys sing near the candles',
+        cards: ['Quick and shaky', 'Soft, full of wonder', 'Bright and begging'],
+        events: [['(scared) Yanky! I can’t see anything!', 0, 'Read the ( ). How does a scared boy sound?'],
+          ['(whispering, amazed) The menorah is still burning!', 1, 'Read the ( ) before the line. It tells you how.'],
+          ['Can we stay up and watch them?', 2, 'No ( ). He just saw the candles. He wants something. How does he ask?']],
         say: 'Put each of Chezky’s lines on the voice it needs.',
-        how: ['Read the ( ) first. It tells you the voice.', 'No ( )? Ask what just happened to him.', 'Like this: Eli cried. Then he found his hat. Now he sounds glad.'] },
-      { type: 'storymap', q: 'The lights flash back on. Nobody moves. YANKY: Abba, can we turn them off again?',
+        how: ['Read the ( ) first. Picture how that voice sounds.', 'No ( )? Ask what just happened to him.', 'Like this: Eli cried. Then he found his hat. Now he sounds glad.'] },
+      { type: 'storymap', q: 'NARRATOR: The lights flash back on. Calm Yanky does not move. YANKY: Abba, can we turn them off again?',
         slots: ['Who is he?', 'What just happened?', 'So his voice is'],
-        cards: ['the calm big brother', 'the lights came back on', 'soft and hopeful'], extra: ['loud and cheerful'],
+        cards: ['the calm brother', 'the lights came back on', 'soft and hopeful'], extra: ['the scared little brother', 'the candles went out'],
         say: 'Build Yanky’s voice plan. His line has no ( ).',
         how: ['No ( )? First ask who he is.', 'Then ask what just happened, and how he feels about it.', 'Like this: Rebbe, steady, sees a boy fall. Rebbe sounds calm and caring.'] },
-      { type: 'edit', q: 'Moshe typed the play fast. Three stage directions do not fit.',
-        t: 'CHEZKY: (yawning) Yanky! I can’t see anything! YANKY: (shouting) Shh. The baby is sleeping. CHEZKY: (whispering) We have light! ABBA: (bored) Come, boys. Sit by the candles.',
+      { type: 'edit', q: 'Nachum typed the play fast. Three stage directions do not fit.',
+        t: 'CHEZKY: (yawning) Yanky! I can’t see anything! ABBA: (giggling) Boys? Are you all right? YANKY: (shouting) Don’t be scared, Chezky. CHEZKY: (whispering) The menorah is still burning!',
         fix: [{ at: 'yawning', to: 'scared', o: ['sleepy', 'cheerful'], why: 'The dark frightens him. A yawn does not fit.', hint: 'How does a dark room make a small boy feel?' },
-          { at: 'shouting', to: 'calmly', o: ['loudly', 'angrily'], why: 'The baby is sleeping. A shout would wake him.', hint: 'Read his words. Who is asleep?' },
-          { at: 'bored', to: 'warmly', o: ['sadly', 'sleepily'], why: 'Abba gathers his boys by the candles. He sounds kind.', hint: 'Think who Abba is. What is he doing for his boys?' }],
+          { at: 'giggling', to: 'worried', o: ['bored', 'cheerful'], why: 'Abba cannot see his boys. He is not laughing.', hint: 'Abba is in another room. The lights just went out.' },
+          { at: 'shouting', to: 'calmly', o: ['loudly', 'angrily'], why: 'A shout would scare Chezky more. Yanky calms him.', hint: 'Read his words. What is Yanky trying to do?' }],
         say: 'Fix the three stage directions that do not fit.',
         how: ['Read each line with its ( ). Does the voice fit what is happening?', 'Loud words can still need a soft voice. Leave a right ( ) alone.', 'Like this: ELI: (laughing) I lost my siddur. Worried fits, not laughing.'] },
-      { type: 'voice', q: 'Moshe reads Chezky on stage. Three lines, three feelings. Give each its own voice.',
-        text: 'Yanky! / I can’t see anything! / We have light! / Can we stay up / and watch them?', focus: 'feel',
-        tell: 'Scared, then hushed, then eager: one boy, three voices!',
-        say: 'Read Chezky’s three lines, each in its own voice.',
-        how: ['Line 1 is scared: quick and shaky.', 'Line 2 is a hushed whisper, full of wonder.', 'Line 3 has no ( ): he just saw the candles. Sound eager.'] }
+      { type: 'voice', q: 'Nachum reads Chezky, then Pinny reads Abba. Two speakers, back to back.',
+        text: 'The menorah / is still burning! / Come, boys. / Let’s sing / near the candles.', focus: 'feel',
+        tell: 'Hushed wonder, then a warm father: two voices!',
+        say: 'Read Chezky’s line, then switch to Abba’s voice.',
+        how: ['Chezky whispers, full of wonder.', 'Abba has no ( ). He sees his boys are safe: warm and calm.', 'Switch voices right away. Never say the names.'] }
     ],
     done: 'Skip the *names* and the ( ). Let the ( ) set the voice, and *who he is* fill the rest.' });
 
@@ -79,11 +80,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
      a worked example on other words, never the answer). Keys are the exact question texts in CoreDataC68H7.html. */
   var SNOW = 'Scene: MENDY: (yawning, half asleep) Is it morning already? / SHIMSHON: (bursting in, out of breath) Get up! The snow is up to the windows! / MENDY: (suddenly wide awake) Up to the WINDOWS? ';
   var HQ = {};
-  HQ[SNOW + 'New line: SHIMSHON: (whispering, so Zeidy won\'t hear) Get up! Snow! Which voice fits this new line?'] = 'Read the ( ) in front of the new line, not only the words.\nWhen the words and the ( ) pull apart, the ( ) wins.\nLike this: DOVI: (sadly) We won. Read it slow and low, not cheering.';
+  HQ[SNOW + 'New line: SHIMSHON: (whispering, so Zeidy won\'t hear) Get up! Snow! Which voice fits this new line?'] = 'Read the ( ) in front of the new line, not only the words.\nWhen the words and the ( ) pull apart, the ( ) wins.\nLike this: SHIMMY: (sadly) We won. Read it slow and low, not cheering.';
   HQ[SNOW + '/ ZEIDY: Nu, boys. Shoes on. The snow will wait for no one. Zeidy\'s line has no direction. Which voice fits it?'] = 'No ( )? Ask who he is: a boy, a father, a Zeidy?\nRead his words. Is he rushing, whispering, or telling them what to do?\nLike this: REBBE: Sit down, boys. Open to page ten. A rebbe in charge sounds sure.';
   HQ[SNOW + 'New line: MENDY: Shoes? Where are my shoes? It has no direction, and he just woke up to snow. Which voice fits?'] = 'No ( )? Ask what just happened to him.\nHis old ( ) may not fit any more: feelings change.\nLike this: ELI: (crying) My hat is gone! Then: Here it is! Now he sounds glad.';
-  HQ['In a play, the name before the colon is...'] = 'A play line looks like NAME: then the words.\nThe name only tells the reader who speaks.\nLike this: ABBA: Good Shabbos. You say only Good Shabbos.';
-  HQ['Words in ( ) tell you...'] = 'Look at a line with ( ) in it.\nAre those words spoken, or do they change your voice?\nLike this: ELI: (yawning) Good night. You sound sleepy, but never say yawning.';
+  HQ['In a play, the name before the colon is...'] = 'Test it: read ABBA: Good Shabbos out loud, as Abba.\nWhich part came out of your mouth? Which part only told you who?\nNow test the name in your question the same way.';
+  HQ['Words in ( ) tell you...'] = 'Test it: read ELI: (yawning) Good night, as Eli.\nDid the ( ) words come out of your mouth? What did they do to your voice?\nNow test the ( ) in your question the same way.';
   HQ['Eli is excited. His lines should sound...'] = 'Think how an excited boy talks at home.\nMatch your speed and loudness to that feeling.\nLike this: a sad boy talks slowly and softly.';
   KEEP('READ.FLU.L07.02', { unit: 'U_G6_READ_FLU', s: 'Never say the name or the ( ) out loud.\nThe ( ) sets the voice, even over loud words.\nNo ( )? Ask who he is and what just happened.', q: HQ });
 })(window.ONE_BITE, window.TL_DO);
