@@ -114,3 +114,6 @@ Sent the same way as order 3 (14 pictures): sky, far, middle and near layers for
 
 ## Order 5 (sent 2026-12-01, "a lot more scenery") · status: SENT, waiting
 20 pictures: a second area for every world (far, middle and near layers, plus a midday sky and a twilight sky): `dash-w1b-*` the date grove, `dash-w2b-*` the canyon narrows, `dash-w3b-*` the waterfall gorge, `dash-w4b-*` the twilight ridge (with `dash-w4b-sky`), `dash-w5b-*` the palm stream, `dash-w6b-*` the road of tents, `dash-sky-noon`. No people or animals; no religious symbols or buildings of worship. When they arrive: check each against the picture rules, add to `art/` with catalog rows and to `ART` in data.js; the game uses them by itself (`AREAS` in game.js).
+
+## Order 6 (sent 2026-12-01, the camel ride) · status: SENT, waiting
+5 pictures: `dash-camel-run` (the camel running away from us, 6 frames, a plain striped saddle blanket, nobody on it) and `dash-ride-<runner>` for each of the four boys (sitting astride seen from behind: holding on, cheering). Until they arrive the camel is drawn in code (`camelTex` in game.js) and the boy rides in his cheering pose.
