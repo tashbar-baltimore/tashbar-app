@@ -75,12 +75,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: { type: 'tiles', w: ['Avi bought', 'himself', 'a hat.', '(Who got the hat? Avi.)'], hi: [1] },
         act: { type: 'write', q: 'Your friend asks how to tell intensive from reflexive. *Teach it back*: give him both tests.', what: 'sentence', sentence: false,
           keys: [{ w: ['take', 'remove', 'drop', 'out', 'without', 'leave', 'cross'], neg: false, tip: 'Test one: what do you do with the -self word?' }, { w: ['gets', 'get', 'got', 'receives', 'comes back', 'back to'], neg: false, tip: 'Test two: ask who gets the action.' }],
-          caps: false, min: 8, max: 35, model: 'Take out the -self word: if nothing is lost, it is intensive. If the -self word gets the action, it is reflexive.',
+          traps: [{ w: ['gets broken', 'get broken', 'gets wrong'], tip: 'Test two asks who gets the action, not the sentence.' }],
+          caps: false, min: 8, max: 35, model: 'Take out the -self word. Nothing lost? Intensive. Does it get the action? Reflexive.',
           say: 'Write both tests for a friend.',
           how: ['Test one: what do you do with the -self word?', 'Test two: who gets the action?', 'Like this: "Dov fed himself." Who got fed? Dov.'] } },
       { t: '*Myself* needs an *I* earlier in the same sentence.',
-        act: { type: 'dictation', q: 'Listen to Yossi\'s photo caption. Then hide Yossi and read it.', hear: 'Yossi and I took the photos.',
-          w: ['Yossi', 'and', 'I', 'took', 'the', 'photos.'], extra: ['myself'],
+        act: { type: 'dictation', q: 'Listen to Yossi\'s line about the sign. Then hide Yossi and read it.', hear: 'Yossi and I hung the sign.',
+          w: ['Yossi', 'and', 'I', 'hung', 'the', 'sign.'], extra: ['myself'],
           say: 'Listen. Build the caption with the right word.',
           how: ['Hide Yossi. Which word sounds right alone?', 'Like this: "Dov and I ran", not "Dov and myself ran".'] } }
     ],
@@ -99,7 +100,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { at: 'hisself', to: 'himself', o: ['themself', 'itself'], why: 'Hisself is not a word. Abba hurt himself.', hint: 'Abba is one man. Which word is real?' },
           { at: 'theirselves', to: 'themselves', o: ['theirself', 'themself'], why: 'Theirselves is not a word. The twins made themselves masks.', hint: 'Many boys. Which word is real?' }],
         say: 'Fix the three wrong -self words in the newsletter.',
-        how: ['Find each word that is not real, or myself with no I.', 'Like this: "Call Dov or myself" has no I. Use me.'] }
+        how: ['Find each word that is not real.', 'Find myself with no I before it.', 'Like this: "Call Dov or myself" has no I. Use me.'] }
     ],
     done: 'Myself only after I. Himself to stress who did it.'
   });
