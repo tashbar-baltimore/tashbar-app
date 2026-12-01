@@ -5,7 +5,7 @@
    same counts as the Course map, dmUse_). Placing a boy uses the Library's libApply 'place' (its own rules, undo and history).
    Subjects (HoS 2026-11-19): English, Math, Science, Limudei Kodesh.
    Calls (API_ALLOW): sfFlow. */
-function sfFlow(token, subject) {
+function sfFlow(token, subject, mine) {
   sgStaff_(token);
   var D = typeof SF_DATA_JSON === 'string' ? JSON.parse(SF_DATA_JSON) : {};   /* stored as text (read only here; see tools/skill_flow.js) */
   var key = String(subject || 'ENGLISH').toUpperCase(); var F = D[key] || null;
@@ -13,5 +13,27 @@ function sfFlow(token, subject) {
   var use = {}; try { use = dmUse_(); } catch (e) {}
   var live = {}; F.nodes.forEach(function (n) { var u = use[n.id]; if (u) live[n.id] = [Math.max(0, u[0] - u[1]), u[1]]; });
   var subjects = Object.keys(D).filter(function (k) { return k !== 'built'; }).map(function (k) { return { key: k, title: D[k].title }; });
-  return { built: D.built, subjects: subjects, flow: F, live: live };
+  var out = { built: D.built, subjects: subjects, flow: F, live: live };
+  if (mine) { try { out.mine = sfMine_(token, F); } catch (e) { out.mine = null; } }
+  return out;
+}
+/* The Teach tab (Moshe 2026-12-01): "where are MY boys" on each skill. This teacher's own classes (Classroom.js), each with the grade
+   most of its boys are in and the subject it maps to, and for every skill of this flow which of his boys mastered it ('m'), are stuck
+   on it ('s': LIB.STUCK_FAILS misses, not mastered; the same rule as the Library) or are working on it ('w'). Read only. */
+function sfMine_(token, F) {
+  var me = crMe_(token), cls = crMyClasses_(me), boys = {}, grade = {};
+  msRows_('roster').forEach(function (r) { var m = /(\d+|k)/i.exec(String(r[8] || '')); if (r[0]) grade[String(r[0])] = m ? m[1].toUpperCase() : ''; });
+  var ros = {}; msRoster_().forEach(function (r) { ros[r.id] = r.name; });
+  var subj = function (s) { s = String(s || ''); return /math/i.test(s) ? 'MATH' : /read|english|writ|spell|vocab/i.test(s) ? 'ENGLISH' : /science/i.test(s) ? 'SCIENCE' : /kodesh|chumash|gemara|mishn|navi|halach|parsh|dikduk|ivrit|hebrew|tefil/i.test(s) ? 'KODESH' : ''; };
+  var classes = cls.map(function (c) { var sids = (c.sids || []).filter(function (s) { return ros[s]; }), n = {};
+    sids.forEach(function (s) { boys[s] = ros[s]; var g = grade[s]; if (g) n[g] = (n[g] || 0) + 1; });
+    var g = Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (a === 'K' ? -1 : b === 'K' ? 1 : a - b); })[0] || '';
+    return { id: c.id, name: c.name, subject: c.subject || '', key: subj(c.subject), grade: g, sids: sids }; });
+  var ids = {}; (F.nodes || []).forEach(function (x) { ids[x.id] = 1; });
+  var st = {}, stuckAt = (typeof LIB !== 'undefined' && LIB.STUCK_FAILS) || 3;
+  if (Object.keys(boys).length) msRows_('state').forEach(function (r) { var sid = String(r[0] || ''); if (!boys[sid]) return; var j = {}; try { j = JSON.parse(r[1] || '{}') || {}; } catch (e) {}
+    var sk = j.skills || {}, fl = j.fails || {};
+    Object.keys(sk).concat(Object.keys(fl)).forEach(function (id) { if (!ids[id]) return; var m = sk[id] && sk[id].m, f = Number(fl[id]) || 0;
+      if (!m && !sk[id] && f < stuckAt) return; (st[id] = st[id] || {})[sid] = m ? 'm' : f >= stuckAt ? 's' : 'w'; }); });
+  return { classes: classes, boys: boys, st: st };
 }

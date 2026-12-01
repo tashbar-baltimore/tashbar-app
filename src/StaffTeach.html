@@ -1,112 +1,178 @@
 <style id="wt-css">
-/* StaffTeach.html: WHAT WE TEACH, the staff Curriculum area (HoS 2026-11-21, "One button, one job" step 5).
-   One view: pick a subject, see a coverage line per grade ("Grade 4: 18 of 18 skills built"), then every skill of that grade in order,
-   in plain words (the real skill, with the game name small), whether it is built or coming, and how many boys are working on it and
-   have mastered it. One tap on a skill opens its "How to do it", what the boy sees, its check questions and "See it as a boy".
-   Server: SkillFlow.js sfFlow (read only, one call per subject, only when the area is opened). No double slash in this file. */
-#wt{--ink:#16202C;--mute:#5B6676;--line:#E6EAF2;--link:#2F5BD3;--ok:#178A5E;--thin:#B87D06;--plan:#7A8494}
-#wt .wt-seg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
-#wt .wt-seg button{border:1px solid #D9DFF0;background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:800 15px system-ui,sans-serif;min-height:44px;cursor:pointer}
-#wt .wt-seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-#wt .wt-sum{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:16px}
-#wt .wt-sum h2{margin:0 0 4px;font:900 20px/1.2 system-ui,sans-serif;color:var(--ink)}
-#wt .wt-sum p{margin:0;color:var(--mute);font-size:14.5px}
-#wt .wt-grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:14px}
-#wt .wt-g{border:1px solid var(--line);background:#F8FAFF;border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:64px}
-#wt .wt-g b{display:block;font:900 15px system-ui,sans-serif}
-#wt .wt-g small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
-#wt .wt-g i{display:block;height:6px;border-radius:3px;background:#E2E8F0;margin-top:7px;overflow:hidden}
-#wt .wt-g i span{display:block;height:100%;background:var(--ok)}
-#wt .wt-g.on{background:var(--ink);color:#fff;border-color:var(--ink)}#wt .wt-g.on small{color:#CBD5E1}#wt .wt-g.on i{background:#334155}
-#wt .wt-g.gap small{color:#B45309}#wt .wt-g.on.gap small{color:#FCD34D}
-#wt .wt-lvl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:6px 0 10px}
-#wt .wt-lvl h2{margin:0;font:900 22px/1.2 system-ui,sans-serif;color:var(--ink)}
-#wt .wt-lvl span{color:var(--mute);font-size:14px}
-#wt .wt-lane{margin:16px 0 6px;font:800 13px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-#wt .wt-lane small{display:block;text-transform:none;letter-spacing:0;font-weight:600;margin-top:3px}
-#wt .wt-list{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-#wt .wt-sk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid #EEF1F7;background:#fff;padding:12px 16px;min-height:60px;font:inherit;color:var(--ink);cursor:pointer}
-#wt .wt-list > div:first-child .wt-sk{border-top:0}
-#wt .wt-sk:hover,#wt .wt-sk:focus-visible{background:#F4F7FF}
-#wt .wt-sk .n{flex:none;width:26px;height:26px;border-radius:50%;background:#EEF2F8;color:var(--mute);font:800 12.5px/26px system-ui,sans-serif;text-align:center}
-#wt .wt-sk .t{flex:1;min-width:0}
-#wt .wt-sk .t b{display:block;font-size:15.5px}
-#wt .wt-sk .t small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-#wt .wt-sk .st{flex:none;font:800 12px system-ui,sans-serif;border-radius:999px;padding:4px 10px;white-space:nowrap}
-#wt .st.ok{background:#E3F5EC;color:var(--ok)}#wt .st.thin{background:#FDF3DC;color:#8A5A00}#wt .st.plan{background:#EEF1F5;color:var(--plan)}
-#wt .wt-sk .bo{flex:none;width:150px;text-align:right;color:var(--mute);font-size:13px}
-#wt .wt-sk .bo b{color:var(--ink)}
-#wt .wt-sk em{flex:none;font-style:normal;color:#9AA4B5;font-size:20px;transition:transform .15s}
-#wt .wt-sk[aria-expanded="true"] em{transform:rotate(90deg)}
-#wt .wt-det{padding:4px 16px 16px 54px;border-top:1px dashed #EEF1F7;background:#FBFCFF}
-#wt .wt-det h4{margin:12px 0 4px;font:800 13px system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-#wt .wt-det .how{background:#FFFBEA;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink)}
-#wt .wt-det ol{margin:4px 0 0;padding-left:20px;color:var(--ink);font-size:14px}
-#wt .wt-det li{margin:3px 0}
-#wt .wt-det li b{font-weight:800}
-#wt .wt-det .gaps{color:#8A5A00;font-size:13.5px;margin:6px 0 0;padding-left:18px}
-#wt .wt-det .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
-#wt .wt-det .go{border:0;border-radius:12px;background:var(--ink);color:#fff;padding:11px 18px;font:900 15px system-ui,sans-serif;min-height:46px;cursor:pointer}
-#wt .wt-det .ql{border:0;background:none;color:var(--link);font:800 14px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:40px;cursor:pointer;padding:0}
-#wt .wt-msg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--mute);text-align:center}
-#wt .wt-help{color:var(--mute);font-size:13px;margin:10px 0 0}
-#wt .wt-help b{color:var(--ink)}
-@media (max-width:640px){ #wt .wt-sk{flex-wrap:wrap} #wt .wt-sk .bo{width:auto;text-align:left;flex-basis:100%;padding-left:38px} #wt .wt-det{padding-left:16px} #wt .wt-sk em{display:none} }
+/* StaffTeach.html: the staff TEACH tab (Moshe 2026-12-01, mock-up v1 approved; before: HoS 2026-11-21 "What we teach").
+   What a teacher comes here for: find what to teach, see where HIS boys are on it, and give it to them.
+   - a search over every skill in every subject and grade (and "search the Library" for any lesson);
+   - "Your classes" pills: the page opens at his own class (its subject and the grade most of its boys are in), not Kindergarten;
+   - subject and grade pills (picked = dark navy); emojis go with the one NOEMOJI switch (body.skx-noemoji);
+   - one line for his boys in this grade, then every skill of the grade by topic, each with Color key tags for his boys
+     (green mastered, blue working, red needs help, gray not started) and an Assign button (opens Assign work with that skill);
+   - tap a skill: How to do it, What the boy sees, which of his boys are on it, Assign to the ones not done, See it as a boy, the tree;
+   - the side boxes (Lessons, Maps, Departments) come from StaffHome.html (every old tool keeps its place).
+   Server: SkillFlow.js sfFlow(token, subject, 1) (read only, one call per subject). No double slash in this file. */
+#wt{--ink:#111827;--mute:#4B5563;--soft:#6B7280;--line:#E3E6EB;--line2:#EEF0F3}
+#wt .wt-find{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #D5DAE1;border-radius:8px;min-height:42px;padding:0 14px;margin:14px 0 12px}
+#wt .wt-find span{color:var(--soft);font-size:16px}
+#wt .wt-find input{flex:1;border:0;outline:0;font:15px system-ui,'Segoe UI',sans-serif;color:var(--ink);background:transparent;min-height:40px;min-width:0}
+#wt .wt-find:focus-within{border-color:#1F2A44}
+#wt .wt-pick{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px}
+#wt .wt-ln{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#wt .wt-lb{width:96px;flex:none;color:var(--soft);font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+#wt .wt-ln .skx-pill{cursor:pointer}#wt .wt-ln .skx-pill small{font-weight:500;opacity:.75;margin-left:6px;font-size:12px}
+#wt .wt-g.skx-pill{min-width:40px;justify-content:center}
+body.skx-noemoji #wt .wt-ln .skx-pill i{display:none}#wt .wt-ln .skx-pill i{font-style:normal;margin-right:5px}
+#wt .wt-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:18px;align-items:start}
+#wt .wt-gh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+#wt .wt-gh h2{font:800 21px/1.25 system-ui,'Segoe UI',sans-serif;margin:0 6px 0 0;color:var(--ink)}
+#wt .wt-sumln{color:var(--mute);font-size:13px;margin-bottom:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#wt .wt-help{color:var(--mute);font-size:12.5px;margin:4px 0 0}#wt .wt-help b{color:var(--ink)}
+#wt .wt-lane{margin:16px 0 6px;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+#wt .wt-lane small{display:block;text-transform:none;letter-spacing:0;font-weight:500;margin-top:3px;color:var(--soft)}
+#wt .wt-list{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#wt .wt-it{border-top:1px solid var(--line2)}#wt .wt-list>.wt-it:first-child{border-top:0}
+#wt .wt-r{display:flex;align-items:center;gap:10px;padding-right:14px}
+#wt .wt-sk{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 0 11px 14px;min-height:58px}
+#wt .wt-sk:focus-visible{outline:2px solid #1F2A44;outline-offset:-2px}
+#wt .wt-it:hover{background:#FAFBFC}#wt .wt-it.open{background:#FAFBFC}
+#wt .wt-sk .n{flex:none;width:24px;height:24px;border-radius:50%;background:#F1F3F6;color:var(--mute);font:700 11px/24px system-ui,sans-serif;text-align:center}
+#wt .wt-sk .t{flex:1;min-width:0}#wt .wt-sk .t b{display:block;font-weight:600;color:var(--ink);font-size:15px}#wt .wt-sk .t small{display:block;color:var(--soft);font-size:12.5px;margin-top:1px}
+#wt .wt-tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+#wt .wt-sk em{flex:none;font-style:normal;color:#9CA3AF;font-size:18px;transition:transform .15s}#wt .wt-sk[aria-expanded="true"] em{transform:rotate(90deg)}
+#wt .wt-as.skx-btn{min-height:30px!important;height:30px;padding:0 12px!important;font-size:13px!important;flex:none}
+#wt .wt-det{padding:4px 14px 16px 50px;border-top:1px solid var(--line2);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#wt .wt-det h4{margin:10px 0 4px;font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+#wt .wt-det p,#wt .wt-det ol{margin:0;color:#374151;font-size:14px}#wt .wt-det ol{padding-left:18px}#wt .wt-det li{margin:2px 0}
+#wt .wt-det .gaps{color:#374151;font-size:13px;margin:0;padding-left:18px}
+#wt .wt-boys{display:grid;gap:5px}#wt .wt-boy{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+#wt .wt-acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+#wt .wt-msg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;color:var(--mute);text-align:center}
+#wt .wt-hits .wt-sk .t small{margin-top:3px}
+#wt .wt-gr{font-size:12.5px;color:#4B5563;white-space:nowrap;align-self:center}
+#wt .wt-more{padding:12px 14px;border-top:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:13.5px}
+#wt .wt-side .wt-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 4px;margin-bottom:14px}
+#wt .wt-side .wt-card h3{text-transform:none!important;letter-spacing:0!important;margin:0 0 2px;font:700 15px system-ui,sans-serif;color:var(--ink)}#wt .wt-side .wt-card>p{color:var(--soft);font-size:12.5px;margin:0 0 6px}
+#wt .wt-side .sh-tlist{border:0!important;box-shadow:none!important;background:none!important;margin:0!important;padding:0!important;border-radius:0!important}
+#wt .wt-side .sh-tlist>button{padding-left:0!important;padding-right:0!important;background:none!important}
+#wt .wt-side .sh-tlist>button i{display:none}
+#wt .wt-side .wt-card:not(:has(.sh-tlist>button:not([hidden]))){display:none}
+@media (max-width:760px){
+ #wt .wt-grid{grid-template-columns:1fr}
+ #wt .wt-lb{width:100%}
+ #wt .wt-ln.wt-grs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}#wt .wt-ln.wt-grs .wt-lb{display:none}
+ #wt .wt-r{flex-wrap:wrap;padding:0 14px 10px 0}#wt .wt-sk{flex-basis:100%;flex-wrap:wrap;padding-bottom:4px}
+ #wt .wt-sk .wt-tags{flex-basis:100%;justify-content:flex-start;padding-left:36px}#wt .wt-sk em{display:none}
+ #wt .wt-as.skx-btn{margin-left:50px}
+ #wt .wt-hits .wt-sk .wt-tags{padding-left:0}
+ #wt .wt-det{grid-template-columns:1fr;padding-left:14px}
+ #wt .wt-acts .skx-btn{flex:1 1 auto}
+}
 </style>
 <script>
 (function(){
 if(window.TEACH) return;
 var SUBJ=[['MATH','🔢','Math'],['ENGLISH','📖','Reading & Writing'],['SCIENCE','🔬','Science'],['KODESH','📜','Limudei Kodesh']];
 var GORD=['K','1','2','3','4','5','6','7','8','HS'];
-var W={subj:'MATH',grade:null,open:null,cache:{},busy:false,err:''};
+var W={subj:'MATH',grade:null,open:null,cache:{},busy:{},err:{},cls:null,first:true,mine:null,q:'',side:''};
 function E(s){ return String(s==null?'':s).replace(/\*([^*\n]+)\*/g,'$1').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-function root(){ return document.getElementById('wt'); }
+function root(){ return document.getElementById('wt-body'); }
 function tok(){ var t=null; try{ t=(new Function('try{ return S&&S.token; }catch(e){ return null; }'))(); }catch(e){} if(t) return t; try{ var x=JSON.parse(sessionStorage.getItem('tl-session')||'null'); if(x&&x.token) return x.token; }catch(e){} return null; }
 function gName(g){ return g==='K'?'Kindergarten':g==='HS'?'High school':'Grade '+g; }
+function gShort(g){ return g==='HS'?'HS':g; }
 function built(n){ return n.depth!=='planned'; }
 function full(n){ return n.depth==='taught'||n.depth==='guided'; }
 /* Esti 2026-11-29: how much is built is for the Head of School; teachers see the skills and where their boys are */
 function head(){ try{ return !!(new Function('try{ return S&&S.d&&S.d.head; }catch(e){ return false; }'))(); }catch(e){ return false; } }
-function stOf(n){ return n.depth==='planned'?['plan','Coming']:n.depth==='quiz'?['thin','Check only']:['ok','Built']; }
-function load(k){ if(W.cache[k]||W.busy) return; W.busy=true; W.err=''; draw();
-  try{ google.script.run.withSuccessHandler(function(r){ W.busy=false; W.cache[k]=r||{flow:{nodes:[]}}; draw(); }).withFailureHandler(function(e){ W.busy=false; W.err=String(e&&e.message||e||'Could not load'); draw(); }).sfFlow(tok(),k); }
-  catch(e){ W.busy=false; W.err='Could not load'; draw(); } }
-function byGrade(F){ var g={}; (F.nodes||[]).forEach(function(n){ var k=String(n.g||''); (g[k]=g[k]||[]).push(n); }); return g; }
+function stOf(n){ return n.depth==='planned'?['gray','Coming']:n.depth==='quiz'?['blue','Check only']:['green','Built']; }
+function tag(c,t){ return '<span class="skx-tag skx-'+c+'">'+E(t)+'</span>'; }
+function subjOf(k){ return SUBJ.filter(function(s){ return s[0]===k; })[0]||SUBJ[0]; }
+function load(k){ if(W.cache[k]||W.busy[k]) return; W.busy[k]=true; W.err[k]='';
+  try{ google.script.run.withSuccessHandler(function(r){ W.busy[k]=false; W.cache[k]=r||{flow:{nodes:[]}}; if(r&&r.mine) W.mine=r.mine; first(); draw(); }).withFailureHandler(function(e){ W.busy[k]=false; W.err[k]=String(e&&e.message||e||'Could not load'); draw(); }).sfFlow(tok(),k,1); }
+  catch(e){ W.busy[k]=false; W.err[k]='Could not load'; } }
+/* the first time: open at his own class (its subject and grade), not Kindergarten */
+function first(){ if(!W.first||!W.mine) return; W.first=false; var C=W.mine.classes||[]; if(!C.length) return;
+  var c=C.filter(function(x){ return x.key===W.subj; })[0]||C.filter(function(x){ return x.key; })[0]||C[0]; pickCls(c); }
+function pickCls(c){ W.cls=c.id; if(c.key) W.subj=c.key; W.grade=c.grade||null; W.open=null; }
+function classes(){ return (W.mine&&W.mine.classes)||[]; }
+function curCls(){ var C=classes(); return C.filter(function(c){ return c.id===W.cls; })[0]||null; }
+function myBoys(){ var c=curCls(); if(c) return c.sids.slice(); var o={}; classes().forEach(function(x){ x.sids.forEach(function(s){ o[s]=1; }); }); return Object.keys(o); }
+function bName(s){ return (W.mine&&W.mine.boys&&W.mine.boys[s])||s; }
+function stAt(id,s){ var x=W.mine&&W.mine.st&&W.mine.st[id]; return (x&&x[s])||''; }
 function liveOf(R,id){ var x=R&&R.live&&R.live[id]; return x||[0,0]; }
+function counts(R,id,B){ if(!B.length){ var x=liveOf(R,id); return {m:x[1],w:x[0],s:0,n:0,all:true}; } var o={m:0,w:0,s:0,n:0}; B.forEach(function(s){ var v=stAt(id,s); o[v||'n']++; }); return o; }
+function tagsOf(c){ var h=''; if(c.m) h+=tag('green',c.m+' mastered'); if(c.w) h+=tag('blue',c.w+' working'); if(c.s) h+=tag('red',c.s+' needs help'); return h||tag('gray','Not started'); }
+function byGrade(F){ var g={}; (F.nodes||[]).forEach(function(n){ var k=String(n.g||''); (g[k]=g[k]||[]).push(n); }); return g; }
+/* who gets "Assign": the class picked (or his class for this subject), the boys in it who have not mastered the skill */
+function asgCls(){ var c=curCls(); if(c) return c; var C=classes(); return C.filter(function(x){ return x.key===W.subj; })[0]||C[0]||null; }
+function notDone(id){ var c=asgCls(); if(!c) return []; return c.sids.filter(function(s){ return stAt(id,s)!=='m'; }); }
+function assign(id){ var c=asgCls(); if(c&&window.YCA){ window.YCA(c.id,[id],notDone(id)); return; }
+  var b=document.querySelector('#sh-page [data-sh=do][data-k=lib]')||document.getElementById('lbx-btn'); if(b) b.click(); }
 function quest(n,which){ var q=(n.quest||[]).filter(function(x){ return which.test(x.st); })[0]; return q?q.t:''; }
-function detHTML(n){ var chk=quest(n,/check/i), h='';
-  h+='<h4>How to do it</h4><div class="how">'+E(n.big||n.obj||'')+'</div>';
+function detHTML(n,R,B){ var chk=quest(n,/check/i), h='<div>';
+  h+='<h4>How to do it</h4><p class="how">'+E(n.big||n.obj||'')+'</p>';
   var steps=(n.quest&&n.quest.length?n.quest:n.steps)||[];
   if(steps.length) h+='<h4>What the boy sees</h4><ol>'+steps.map(function(s){ return '<li><b>'+E(s.st)+':</b> '+E(s.t)+'</li>'; }).join('')+'</ol>';
-  if(chk&&!(n.quest&&n.quest.length)) h+='<h4>Check questions</h4><div>'+E(chk)+'</div>';
+  if(chk&&!(n.quest&&n.quest.length)) h+='<h4>Check questions</h4><p>'+E(chk)+'</p>';
   if(n.flags&&n.flags.length) h+='<h4>Still missing</h4><ul class="gaps">'+n.flags.map(function(f){ return '<li>'+E(f)+'</li>'; }).join('')+'</ul>';
-  h+='<div class="row">'+(built(n)?'<button type="button" class="go" data-mp="play" data-id="'+E(n.id)+'">▶ See it as a boy</button>':'<span style="color:#5B6676">This skill is coming: no lesson yet.</span>')+(window.SF?'<button type="button" class="ql" data-wt="tree" data-id="'+E(n.id)+'">See it on the curriculum tree</button>':'')+'</div>';
+  h+='</div><div>';
+  var ORD={s:0,w:1,m:2,'':3}, LB={s:['red','Needs help'],w:['blue','Working'],m:['green','Mastered'],'':['gray','Not started']};
+  if(B.length){ var c=curCls(); h+='<h4>Your boys on this skill'+(c?' ('+E(c.name)+')':'')+'</h4><div class="wt-boys">'+B.slice().sort(function(a,b){ return ORD[stAt(n.id,a)]-ORD[stAt(n.id,b)]||bName(a).localeCompare(bName(b)); }).map(function(s){ var v=LB[stAt(n.id,s)]; return '<div class="wt-boy"><span>'+E(bName(s))+'</span>'+tag(v[0],v[1])+'</div>'; }).join('')+'</div>'; }
+  else { var x=liveOf(R,n.id); h+='<h4>All boys in the school</h4><p>'+x[0]+' working · '+x[1]+' mastered</p>'; }
+  h+='</div>';
+  var nd=notDone(n.id), ac=asgCls();
+  h+='<div class="wt-acts">'+(built(n)?(ac&&nd.length?'<button type="button" class="skx-btn" data-wt="asg" data-id="'+E(n.id)+'">Assign to the '+nd.length+' not done</button>':(!ac?'<button type="button" class="skx-btn" data-wt="asg" data-id="'+E(n.id)+'">Assign</button>':''))+'<button type="button" class="skx-btn go" data-mp="play" data-id="'+E(n.id)+'">See it as a boy</button>':'<span style="color:#4B5563;align-self:center">This skill is coming: no lesson yet.</span>')+(window.SF?'<button type="button" class="skx-btn" data-wt="tree" data-id="'+E(n.id)+'">See it on the curriculum tree</button>':'')+'</div>';
   return '<div class="wt-det">'+h+'</div>'; }
-function draw(){ var r=root(); if(!r) return; var h='<div class="wt-seg" role="tablist" aria-label="Subject">'+SUBJ.map(function(s){ return '<button type="button" role="tab" aria-selected="'+(W.subj===s[0])+'" class="'+(W.subj===s[0]?'on':'')+'" data-wt="subj" data-k="'+s[0]+'">'+s[1]+' '+E(s[2])+'</button>'; }).join('')+'</div>';
-  var R=W.cache[W.subj];
-  if(!R){ h+=W.err?'<div class="wt-msg">Could not load this subject. <button type="button" class="ql" data-wt="retry" style="color:#2F5BD3;border:0;background:none;font-weight:800;text-decoration:underline;cursor:pointer">Try again</button></div>':'<div class="wt-msg">Loading what we teach…</div>'; r.innerHTML=h; if(!W.err) load(W.subj); return; }
-  var F=R.flow||{nodes:[]}, G=byGrade(F), grades=GORD.filter(function(g){ return G[g]&&G[g].length; }), all=F.nodes||[];
-  if(!grades.length){ r.innerHTML=h+'<div class="wt-msg">Nothing listed for this subject yet.</div>'; return; }
-  if(!W.grade||!G[W.grade]) W.grade=grades[0];
-  var nf=all.filter(full).length, nq=all.filter(function(n){ return n.depth==='quiz'; }).length, np=all.filter(function(n){ return !built(n); }).length;
-  var sub=SUBJ.filter(function(s){ return s[0]===W.subj; })[0];
-  var HD=head(); h+='<div class="wt-sum'+(HD?'':' nohd')+'"><h2>'+E(sub[2])+(HD?': '+nf+' of '+all.length+' skills built':'')+'</h2><p>'+(HD?(nq?nq+' more have a check only (no teaching lesson yet). ':'')+(np?np+' still coming. ':'')+(!nq&&!np?'Every skill has its lessons. ':''):'')+'Tap a grade to see its skills.</p><div class="wt-grades">'+grades.map(function(g){ var L=G[g], b=L.filter(full).length, pct=Math.round(100*b/L.length); return '<button type="button" class="wt-g'+(g===W.grade?' on':'')+(b<L.length?' gap':'')+'" data-wt="grade" data-g="'+E(g)+'" aria-pressed="'+(g===W.grade)+'"><b>'+E(gName(g))+'</b>'+(HD?'<small>'+b+' of '+L.length+' built</small>':'')+'<i><span style="width:'+pct+'%"></span></i></button>'; }).join('')+'</div>'
-   +(HD?'':'<style>#wt .nohd .wt-g i{display:none}#wt .nohd .wt-g.gap:not(.on){border-color:#E3E8F0}</style>')+(HD?'<p class="wt-help"><b>Built</b> = has lessons the boys can play. <b>Check only</b> = a mastery check but no teaching lesson yet. <b>Coming</b> = planned, not built. <b>Working</b> = boys who tried it and have not mastered it yet.</p>':'')+'</div>';
-  var L=G[W.grade], lv={}; L.forEach(function(n){ if(n.L) lv[n.L]=1; }); var lvs=Object.keys(lv).sort(function(a,b){ return a-b; });
-  var wk=0, ms=0; L.forEach(function(n){ var x=liveOf(R,n.id); wk+=x[0]; ms+=x[1]; });
-  h+='<div class="wt-lvl"><h2>'+E(gName(W.grade))+' '+E(sub[2])+(lvs.length?' · Level '+lvs.join(', '):'')+'</h2><span>'+L.length+' skills · '+(HD?L.filter(full).length+' built · ':'')+wk+' working · '+ms+' mastered</span></div>';
-  var lanes=(F.lanes||[]).filter(function(l){ return L.some(function(n){ return n.lane===l.id; }); }), i=0;
-  var rest=L.filter(function(n){ return !lanes.some(function(l){ return l.id===n.lane; }); }); if(rest.length) lanes.push({id:'',name:'Other',about:''});
-  lanes.forEach(function(l){ var ns=L.filter(function(n){ return l.id?n.lane===l.id:!lanes.some(function(x){ return x.id&&x.id===n.lane; }); }); if(!ns.length) return;
-    h+='<div class="wt-lane">'+E(l.name)+(l.about?'<small>'+E(l.about)+'</small>':'')+'</div><div class="wt-list">'+ns.map(function(n){ i++; var s=stOf(n), x=liveOf(R,n.id), op=W.open===n.id, game=n.name&&n.name!==n.obj?n.name:'';
-      return '<div><button type="button" class="wt-sk" data-wt="sk" data-id="'+E(n.id)+'" aria-expanded="'+op+'"><span class="n">'+i+'</span><span class="t"><b>'+E(n.obj||n.name)+'</b>'+(game?'<small>Game: '+E(game)+'</small>':'')+'</span>'+(HD||s[0]==='plan'?'<span class="st '+s[0]+'">'+s[1]+'</span>':'')+'<span class="bo"><b>'+x[0]+'</b> working · <b>'+x[1]+'</b> mastered</span><em>›</em></button>'+(op?detHTML(n):'')+'</div>'; }).join('')+'</div>'; });
+function rowHTML(n,i,R,B,HD,extra){ var op=W.open===n.id, game=n.name&&n.name!==n.obj?n.name:'', s=stOf(n);
+  return '<div class="wt-it'+(op?' open':'')+'" data-skill="'+E(n.id)+'"><div class="wt-r"><button type="button" class="wt-sk" data-wt="'+(extra?'hit':'sk')+'" data-id="'+E(n.id)+'"'+(extra?' data-k="'+extra.k+'" data-g="'+E(extra.g)+'"':' aria-expanded="'+op+'"')+'>'+(extra?'':'<span class="n">'+i+'</span>')+'<span class="t"><b>'+E(n.obj||n.name)+'</b>'+(game?'<small>Game: '+E(game)+'</small>':'')+'</span>'
+   +'<span class="wt-tags">'+(extra?tag('pink',subjOf(extra.k)[2])+'<span class="wt-gr">'+E(gName(extra.g))+'</span>':((HD||s[1]==='Coming'?tag(s[0],s[1]):'')+(built(n)?tagsOf(counts(R,n.id,B)):'')))+'</span><em>›</em></button>'
+   +(!extra&&built(n)?'<button type="button" class="skx-btn wt-as" data-wt="asg" data-id="'+E(n.id)+'">Assign</button>':'')+'</div>'+(op&&!extra?detHTML(n,R,B):'')+'</div>'; }
+function pickHTML(){ var h='<div class="wt-pick">', C=classes();
+  if(C.length) h+='<div class="wt-ln"><span class="wt-lb">Your classes</span>'+C.map(function(c){ var on=c.id===W.cls; return '<button type="button" class="skx-pill'+(on?' on':'')+'" aria-pressed="'+on+'" data-wt="cls" data-id="'+E(c.id)+'">'+E(c.name)+(c.grade?'<small>'+E(gName(c.grade))+'</small>':'')+'</button>'; }).join('')+'</div>';
+  h+='<div class="wt-ln"><span class="wt-lb">Subject</span>'+SUBJ.map(function(s){ var on=W.subj===s[0]; return '<button type="button" class="skx-pill'+(on?' on':'')+'" aria-pressed="'+on+'" data-wt="subj" data-k="'+s[0]+'"><i aria-hidden="true">'+s[1]+'</i>'+E(s[2])+'</button>'; }).join('')+'</div>';
+  var R=W.cache[W.subj], G=R?byGrade(R.flow||{nodes:[]}):{}, grades=GORD.filter(function(g){ return G[g]&&G[g].length; });
+  if(grades.length) h+='<div class="wt-ln wt-grs"><span class="wt-lb">Grade</span>'+grades.map(function(g){ var on=g===W.grade; return '<button type="button" class="skx-pill wt-g'+(on?' on':'')+'" aria-pressed="'+on+'" aria-label="'+E(gName(g))+'" data-wt="grade" data-g="'+E(g)+'">'+E(gShort(g))+'</button>'; }).join('')+'</div>';
+  return h+'</div>'; }
+function searchHTML(){ var q=W.q.toLowerCase().trim(), hits=[], need=SUBJ.filter(function(s){ return !W.cache[s[0]]; });
+  need.forEach(function(s){ load(s[0]); });
+  SUBJ.forEach(function(s){ var R=W.cache[s[0]]; if(!R) return; ((R.flow&&R.flow.nodes)||[]).forEach(function(n){ var t=((n.obj||'')+' '+(n.name||'')+' '+(n.big||'')).toLowerCase(); if(t.indexOf(q)>=0) hits.push([n,s[0]]); }); });
+  var h='<div class="wt-gh"><h2>Search: “'+E(W.q.trim())+'”</h2></div><div class="wt-sumln">'+hits.length+' skill'+(hits.length===1?'':'s')+(need.length?' so far (still looking)':'')+' · tap one to open it at its grade</div><div class="wt-list wt-hits">';
+  h+=hits.slice(0,40).map(function(x){ return rowHTML(x[0],0,null,[],false,{k:x[1],g:String(x[0].g||'')}); }).join('');
+  if(!hits.length&&!need.length) h+='<div class="wt-msg" style="border:0">No skill matches that.</div>';
+  h+='<div class="wt-more"><span>Looking for a lesson, not a skill?</span><button type="button" class="skx-btn" data-wt="lib">Search every lesson in the Library</button></div></div>';
+  return h; }
+function draw(){ var r=root(); if(!r) return; var h=pickHTML();
+  var R=W.cache[W.subj], main='';
+  if(W.q.trim().length>=2) main=searchHTML();
+  else if(!R){ main=W.err[W.subj]?'<div class="wt-msg">Could not load this subject. <button type="button" class="skx-btn" data-wt="retry">Try again</button></div>':'<div class="wt-msg">Loading what we teach…</div>'; if(!W.err[W.subj]) load(W.subj); }
+  else { var F=R.flow||{nodes:[]}, G=byGrade(F), grades=GORD.filter(function(g){ return G[g]&&G[g].length; }), all=F.nodes||[];
+    if(!grades.length) main='<div class="wt-msg">Nothing listed for this subject yet.</div>';
+    else { if(!W.grade||!G[W.grade]) W.grade=grades[0];
+      var L=G[W.grade], lv={}; L.forEach(function(n){ if(n.L) lv[n.L]=1; }); var lvs=Object.keys(lv).sort(function(a,b){ return a-b; });
+      var HD=head(), B=myBoys(), sub=subjOf(W.subj), c=curCls();
+      main+='<div class="wt-gh"><h2>'+E(gName(W.grade))+' '+E(sub[2])+'</h2>'+tag('pink',sub[2])+(lvs.length?tag('violet','Level '+lvs.join(', ')):'')+'</div>';
+      var line=L.length+' skills';
+      if(B.length){ var per={s:0,w:0,n:0}; B.forEach(function(s){ var v=L.map(function(n){ return stAt(n.id,s); }); if(v.indexOf('s')>=0) per.s++; else if(v.indexOf('w')>=0) per.w++; else if(v.indexOf('m')<0) per.n++; });
+        line+=' · your '+B.length+' boy'+(B.length===1?'':'s')+(c?' in '+E(c.name):'')+':</span>'+(per.s?tag('red',per.s+' needs help'):'')+(per.w?tag('blue',per.w+' working'):'')+(per.n?tag('gray',per.n+' not started here'):'')+(!per.s&&!per.w&&!per.n?tag('green','all on track'):'');
+        main+='<div class="wt-sumln"><span>'+line+'</div>'; }
+      else main+='<div class="wt-sumln"><span>'+line+' · counts are for all boys in the school</span></div>';
+      if(HD){ var nf=all.filter(full).length, nq=all.filter(function(n){ return n.depth==='quiz'; }).length, np=all.filter(function(n){ return !built(n); }).length;
+        main+='<p class="wt-help">Head of School: '+E(sub[2])+' has '+nf+' of '+all.length+' skills built'+(nq?', '+nq+' with a check only':'')+(np?', '+np+' still coming':'')+'. <b>Built</b> = lessons the boys can play. <b>Check only</b> = a mastery check, no teaching lesson yet. <b>Coming</b> = planned.</p>'; }
+      var lanes=(F.lanes||[]).filter(function(l){ return L.some(function(n){ return n.lane===l.id; }); }), i=0;
+      var rest=L.filter(function(n){ return !lanes.some(function(l){ return l.id===n.lane; }); }); if(rest.length) lanes.push({id:'',name:'Other',about:''});
+      lanes.forEach(function(l){ var ns=L.filter(function(n){ return l.id?n.lane===l.id:!lanes.some(function(x){ return x.id&&x.id===n.lane; }); }); if(!ns.length) return;
+        main+='<div class="wt-lane">'+E(l.name)+(l.about?'<small>'+E(l.about)+'</small>':'')+'</div><div class="wt-list">'+ns.map(function(n){ i++; return rowHTML(n,i,R,B,HD); }).join('')+'</div>'; }); } }
+  h+='<div class="wt-grid"><div class="wt-main">'+main+'</div><aside class="wt-side">'+W.side+'</aside></div>';
   r.innerHTML=h; }
+function go(sel){ var x=document.querySelector(sel); if(x) try{ x.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#wt [data-wt]'); if(!b) return; e.preventDefault(); var a=b.dataset.wt;
-  if(a==='subj'){ W.subj=b.dataset.k; W.grade=null; W.open=null; draw(); return; }
-  if(a==='grade'){ W.grade=b.dataset.g; W.open=null; draw(); var l=document.querySelector('#wt .wt-lvl'); if(l) try{ l.scrollIntoView({block:'start',behavior:'smooth'}); }catch(x){} return; }
+  if(a==='cls'){ var c=classes().filter(function(x){ return x.id===b.dataset.id; })[0]; if(c) pickCls(c); draw(); return; }
+  if(a==='subj'){ W.subj=b.dataset.k; var c2=curCls(); W.grade=c2&&c2.key===W.subj?c2.grade:W.grade; W.open=null; draw(); return; }
+  if(a==='grade'){ W.grade=b.dataset.g; W.open=null; draw(); go('#wt .wt-main'); return; }
   if(a==='sk'){ var id=b.dataset.id; W.open=W.open===id?null:id; draw(); var x=document.querySelector('#wt [data-wt=sk][data-id="'+id+'"]'); if(x) try{ x.focus({preventScroll:true}); }catch(y){} return; }
-  if(a==='retry'){ W.err=''; draw(); return; }
+  if(a==='hit'){ W.subj=b.dataset.k; W.grade=b.dataset.g; W.open=b.dataset.id; W.q=''; var inp=document.getElementById('wt-q'); if(inp) inp.value=''; draw(); go('#wt [data-skill="'+b.dataset.id+'"]'); return; }
+  if(a==='asg'){ assign(b.dataset.id); return; }
+  if(a==='lib'){ var lb=document.querySelector('#sh-page [data-sh=do][data-k=lib]')||document.getElementById('lbx-btn'); if(lb) lb.click(); return; }
+  if(a==='retry'){ W.err[W.subj]=''; draw(); return; }
   if(a==='tree'){ if(window.SF) window.SF.open(W.subj,b.dataset.id); return; } });
-window.TEACH={ html:function(){ return '<div id="wt"></div>'; }, mount:function(){ draw(); }, state:W };
+var qt=0; document.addEventListener('input',function(e){ if(!e.target||e.target.id!=='wt-q') return; W.q=e.target.value; clearTimeout(qt); qt=setTimeout(draw,150); });
+window.TEACH={ html:function(side){ W.side=side||''; return '<div id="wt"><label class="wt-find"><span aria-hidden="true">⌕</span><input id="wt-q" type="search" autocomplete="off" placeholder="Find a skill or lesson" aria-label="Find a skill or lesson" value="'+E(W.q)+'"></label><div id="wt-body"></div></div>'; }, mount:function(){ draw(); }, state:W };
 })();
 </script>
