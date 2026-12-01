@@ -119,6 +119,11 @@ module.exports = function () {
     if (!pair) bad2.push('Beis never drilled beside Kaf'); if (!two) bad2.push('no 2-choice gates'); if (!glowAfterOne) bad2.push('no help after one miss'); if (!fin.fix || fin.fixed.length < 2) bad2.push('fixed ' + JSON.stringify(fin.fixed));
     if (bad2.length) bad('the Fix-It Tent: ' + bad2.slice(0, 4).join('; '));
     else oks.push('Midbar Dash: the Fix-It Tent re-teaches the sounds he keeps missing, drills each beside the one he mixes it up with (Beis beside Kaf), 2 choices first, help after one miss, and fixes a sound after 3 right in a row (' + fin.fixed.length + ' fixed)'); }
+  { /* the Treasure Tent: what he bought and uses, and the light he spent, survive saving; light is never negative */
+    const P = LE.fresh(); P.lt = 300; P.ls = 120; P.tb = 'c2,b3'; P.eq = { c: 'c2', b: 'b3' }; const back = LE.load(JSON.parse(JSON.stringify(LE.pack(P))));
+    const ids = (D.treasures || []).map(t => t.id), costs = (D.treasures || []).every(t => t.cost > 0 && (t.kind === 'c' ? typeof t.col === 'number' : Array.isArray(t.cols) && t.cols.length === 5));
+    if (back.ls !== 120 || back.tb !== 'c2,b3' || back.eq.c !== 'c2' || back.eq.b !== 'b3' || !costs || ids.length < 6) bad('the Treasure Tent: purchases did not survive saving, or a treasure is malformed');
+    else oks.push('Midbar Dash: the Treasure Tent: ' + ids.length + ' treasures; what he bought, uses and spent survives saving'); }
   /* ---- the bridge, the frame and the files ---- */
   const br = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
   if (/\/\//.test(br.replace(/<\/?script>/g, ''))) bad('src/MidbarDash.html must have no double slash (add-on rule)');

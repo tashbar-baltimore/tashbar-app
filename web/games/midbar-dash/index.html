@@ -42,12 +42,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F6D9A8;font-family:sy
 #hud .md-hudr{justify-content:flex-end}
 .md-pophe{font-family:MDHeb,'Frank Ruhl Libre',serif;font-size:1.25em;unicode-bidi:isolate}
 .md-lost img{filter:grayscale(1) brightness(.75) sepia(.5);opacity:.65}.md-lost{opacity:.95;cursor:default}
-.md-scroll{max-width:min(980px,94vw);max-height:84vh;overflow:auto}
+.md-scroll{width:min(980px,94vw);max-width:min(980px,94vw);max-height:84vh;overflow:auto}
 .md-scw{text-align:left;margin:8px 0}.md-scn{font-size:13px;color:#8A5A20;font-weight:800}
 .md-scl{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .md-sc{font-family:MDHeb,'Frank Ruhl Libre',serif;font-size:18px;min-width:30px;text-align:center;padding:2px 6px;border-radius:8px;background:rgba(120,80,30,.12);color:rgba(80,50,20,.35)}
 .md-sc.m{background:#FFF7E6;color:#3B1F0A;box-shadow:0 1px 0 rgba(120,70,20,.25)}
 .md-sc.g{background:linear-gradient(#FFE38A,#F5B52A);color:#4A2600;box-shadow:0 0 8px rgba(255,190,40,.7)}
+.md-fly{position:fixed;z-index:6;font:700 clamp(34px,5vw,56px)/1 MDHeb,'Frank Ruhl Libre',serif;color:#FFF3C4;text-shadow:0 0 14px rgba(255,200,60,.95),0 2px 0 #7A4300;transform:translate(-50%,-50%);transition:transform .7s cubic-bezier(.5,0,.6,1),opacity .7s;pointer-events:none;unicode-bidi:isolate}
+.md-bump{animation:mdBump .35s ease-out}@keyframes mdBump{50%{transform:scale(1.35)}}
+.md-tgrid{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:6px 0 12px}
+.md-tcard{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,250,238,.92);border-radius:14px;padding:10px;border:2px solid transparent}
+.md-tcard.on{border-color:#F2B21E;box-shadow:0 0 12px rgba(255,190,40,.6)}
+.md-tsw{width:58px;height:58px;border-radius:50%;display:block}
+.md-tbl{display:flex;flex-direction:column;border-radius:10px;overflow:hidden;width:80px;height:46px}.md-tbl i{flex:1}
 .md-pop{position:fixed;left:50%;bottom:34%;transform:translateX(-50%);font:900 clamp(20px,3.2vw,34px)/1.1 Nunito,'Segoe UI',sans-serif;color:#FFF7D6;text-shadow:0 2px 0 #8A4B00,0 0 18px rgba(255,190,40,.9);white-space:nowrap;pointer-events:none;animation:mdPop 1.3s ease-out forwards;z-index:5}
 @keyframes mdPop{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
 .md-camps{flex-basis:100%;display:flex;gap:5px;align-items:center;margin-top:2px}

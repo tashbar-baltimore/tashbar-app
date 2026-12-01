@@ -347,10 +347,19 @@
      TRAILS: light opens new trails of light behind his runner (he always runs with the newest). Drawn in code. */
   var TRAILS = [{ id: 'gold', name: 'Gold sparks', at: 0 }, { id: 'stars', name: 'Starlight', at: 40 }, { id: 'sky', name: 'Sky blue', at: 120 },
     { id: 'comet', name: 'Comet', at: 250 }, { id: 'crown', name: 'Crown of light', at: 450 }];
+  /* THE TREASURE TENT (HoS 2026-12-01: "the game should be the honey ... so rewarding, so motivating"): he spends the light he earned by
+     reading on things that are his. Companions fly beside him; blankets dress the camel. Light is the game's own points, never money. */
+  var TREASURES = [
+    { id: 'c1', kind: 'c', name: 'Little star', cost: 30, col: 0xFFE27A }, { id: 'c2', kind: 'c', name: 'Sky glow', cost: 80, col: 0x8FD8FF },
+    { id: 'c3', kind: 'c', name: 'Green spark', cost: 140, col: 0x9BF2A8 }, { id: 'c4', kind: 'c', name: 'Rose light', cost: 220, col: 0xFFA6C9 },
+    { id: 'b1', kind: 'b', name: 'Blue and gold blanket', cost: 40, cols: ['#2E6FB0', '#F2C14E', '#2E6FB0', '#F2C14E', '#2E6FB0'] },
+    { id: 'b2', kind: 'b', name: 'Green blanket', cost: 90, cols: ['#2F8F5B', '#F4E3B1', '#2F8F5B', '#F4E3B1', '#2F8F5B'] },
+    { id: 'b3', kind: 'b', name: 'Purple blanket', cost: 160, cols: ['#6B3FA0', '#F2C14E', '#B07CE0', '#F2C14E', '#6B3FA0'] },
+    { id: 'b4', kind: 'b', name: 'Golden blanket', cost: 260, cols: ['#E0A020', '#FFF1B8', '#E0A020', '#FFF1B8', '#E0A020'] }];
   /* the rest of the journey to the camp (shown on the map; built one world at a time, only from rebbe-checked content) */
   var COMING = [];   /* all six worlds are built; a later world goes here first */
   var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, twinsCaution: TWINS_CAUTION, looks: LOOKS, spot: SPOT,
-    clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS, props: PROPS, sheets: SHEETS, boxes: BOXES, trails: TRAILS, coming: COMING };
+    clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS, props: PROPS, sheets: SHEETS, boxes: BOXES, trails: TRAILS, treasures: TREASURES, coming: COMING };
   /* are a and b sound-twins? (same Litvish sound, or a pair named above) */
   D.twins = function (a, b) {
     if (a === b) return true; var A = ITEMS[a], B = ITEMS[b]; if (!A || !B) return false; if (A.snd === B.snd) return true;

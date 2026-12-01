@@ -158,6 +158,12 @@ A second fresh reviewer re-ran everything: fun 4, teaches 4, special ed 4, beaut
 ## The camel ride (HoS 2026-12-01: "jump on a camel and ride")
 After 6 right in a row a camel runs up and he rides it for the next 6 gates: faster, smashing through rocks and obstacles (each worth light), double light on every right gate, the storm blown back. A miss ends the ride ("The camel stops to rest. Read on!"). Not in Calm run, the placement run or the Fix-It Tent. Drawn in code for now; the camel picture is ordered (order 6).
 
+## The honey (HoS 2026-12-01: "the game should be the honey ... so rewarding, so motivating that he wants so desperately to know each word to continue")
+- **Every right read is collected:** the Hebrew he just read flies up off the gate into the 📜 scroll counter (top right), and the rabbi's recording of it plays again (once the recordings are in): see it, hear it, keep it, every time.
+- **The camel meter** (🐪 ●●●○○○ top left) fills with each right read; 6 brings the camel; a miss empties it.
+- **Treasure chests:** after 3 right in a row a chest may appear ahead in a lane; run through it for +5 light.
+- **The Treasure Tent** (title screen): he spends the light he earned on things that are his: friends of light that fly beside him (Little star, Sky glow, Green spark, Rose light) and camel blankets. Light is the game's own points, never money; trails of light still open by themselves as his light grows.
+
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).
