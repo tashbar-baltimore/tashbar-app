@@ -568,5 +568,31 @@
     b.done = 'Now the reader knows it worked out. You end with what *worked out*, how he *felt*, and what he *learned*.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L05.14']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 2 "Real Stories" (W48.U42) ends in a real piece for the teacher (gap A3b): a true story, planned with POW + W-W-W. */
+  var PIECE = { id: 'W48.G4.P2', title: 'A Real Story', grade: 4, kind: 'story',
+    prompt: 'Write a true story for the Glen Avenue Gazette: a time you helped get ready for Shabbos or Yom Tov, and something went wrong. Plan it with POW and the W-W-W questions. Open the scene fast. Tell the events in order with time words. Let someone talk, and add sense details. Show a feeling with actions. End with how it worked out and what you learned.',
+    strategy: { name: 'POW + WWW', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes: W-W-W'], ['W', 'Write and say more']],
+      more: [['W', 'Who? When? Where?'], ['W', 'What did I want? What happened?'], ['H', 'How did it end? How did I feel?']] },
+    plan: [ { k: 'who', label: 'Who?', hint: 'me, Abba and my brother Eli' },
+            { k: 'when', label: 'When?', hint: 'Erev Pesach, early morning' },
+            { k: 'where', label: 'Where?', hint: 'our kitchen' },
+            { k: 'want', label: 'What did I want? (the problem)', hint: 'the oven broke before Yom Tov' },
+            { k: 'happen', label: 'What happened? (in order)', hint: 'first… then… just then…' },
+            { k: 'end', label: 'How did it end?', hint: 'our neighbor lent us his oven' },
+            { k: 'feel', label: 'How did I feel? (show it)', hint: 'my hands shook; I grinned' } ],
+    starters: ['One Erev Shabbos,', 'First,', 'Just then,', 'After that,', 'In the end,', 'I learned that'],
+    min: 90,
+    checks: [
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'My first sentence opens the scene, with words from my Where? box.', first: 'where' },
+      { t: 'I used time words.', any: ['first', 'next', 'then', 'after', 'later', 'just then', 'suddenly', 'finally', 'in the end', 'at last', 'soon'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'I showed a feeling with actions, and my last line tells what I learned.', self: true } ],
+    rubric: ['An opening with who, where and the problem', 'Events in order, with time words', 'Talking, sense details and feelings that are shown', 'An ending: how it worked out and what I learned', 'Capitals, end marks and spelling'],
+    pics: ['🍞', '🏠', '⏰', '⭐'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U42', pre: 'lessons', title: 'Real Stories', c: 'WRIT', grade: 4,
+    skills: ['WRIT.ESSAY.L05.01', 'WRIT.PARA.L05.10', 'WRIT.PARA.L05.11', 'WRIT.PARA.L05.12', 'WRIT.PARA.L05.13', 'WRIT.PARA.L05.14'],
+    review: ['WRIT.PARA.L05.06', 'WRIT.PARA.L05.08', 'WRIT.PARA.L05.09'], n: 10, task: PIECE });
 })();
 </script>

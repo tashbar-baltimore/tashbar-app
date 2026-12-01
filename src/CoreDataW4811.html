@@ -391,5 +391,32 @@
         why:{q:'Why is “So that is my opinion.” a no-push ending?', o:['It does not ask the reader to do anything','It switches sides','It adds a new reason','It is very strong'], a:'It does not ask the reader to do anything'}}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 3 "My Opinion, My Reasons" (W48.U43) ends in a real piece for the teacher (gap A3b): a full POW + TREE opinion piece. */
+  var PIECE = { id: 'W48.G4.P3', title: 'Convince Them!', grade: 4, kind: 'opinion',
+    prompt: 'Write an opinion piece for the Glen Avenue Gazette to convince Rabbi Feldman or your parents. Pick one: (1) Should our class take its trip to the farm or to the aquarium? (2) Should our class grow a garden at yeshiva? (3) Something you believe should change at home, in shul or in yeshiva. Plan with POW and TREE. Give three real reasons, and back up each one. Join the parts with linking words. End with your opinion again and a polite push.',
+    strategy: { name: 'POW + TREE', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes: TREE'], ['W', 'Write and say more']],
+      more: [['T', 'Topic sentence: my opinion'], ['R', 'Reasons: three'], ['E', 'Explain each reason'], ['E', 'Ending: my opinion again, and a push']] },
+    plan: [ { k: 'topic', label: 'T · My opinion (topic sentence)', hint: 'I think our class should go to the farm.' },
+            { k: 'r1', label: 'R · Reason 1', hint: 'we learn where our food comes from' },
+            { k: 'e1', label: 'E · Explain reason 1 (a fact or detail)', hint: 'we watch wheat ground into flour' },
+            { k: 'r2', label: 'R · Reason 2', hint: 'we learn to care for animals' },
+            { k: 'e2', label: 'E · Explain reason 2 (a fact or detail)', hint: 'each boy feeds the goats' },
+            { k: 'r3', label: 'R · Reason 3' },
+            { k: 'e3', label: 'E · Explain reason 3 (a fact or detail)' },
+            { k: 'end', label: 'E · My ending and push', hint: 'For all these reasons… So please…' } ],
+    starters: ['I think', 'One reason is', 'For instance,', 'In addition,', 'Therefore,', 'For all these reasons,'],
+    min: 90,
+    checks: [
+      { t: 'I wrote at least 8 sentences.', sentences: 8 },
+      { t: 'My first sentence tells my opinion, with words from my plan.', first: 'topic' },
+      { t: 'I joined the parts with linking words.', any: ['because', 'in order to', 'in addition', 'also', 'for instance', 'for example', 'therefore'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'My ending says my opinion again and gives a polite push.', self: true } ],
+    rubric: ['My opinion is clear in the first sentence', 'Three real reasons, each backed up with a fact or detail', 'Linking words join opinion, reasons and proof', 'An ending with my opinion again and a push', 'Capitals, end marks and spelling'],
+    pics: ['🐄', '🐟', '🌱', '📣'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U43', pre: 'lessons', title: 'My Opinion, My Reasons', c: 'WRIT', grade: 4,
+    skills: ['WRIT.ESSAY.L05.02', 'WRIT.PARA.L05.15', 'WRIT.PARA.L05.16', 'WRIT.PARA.L05.17', 'WRIT.PARA.L05.18'],
+    review: ['WRIT.ESSAY.L05.01', 'WRIT.PARA.L05.06', 'WRIT.PARA.L05.09'], n: 10, task: PIECE });
 })();
 </script>

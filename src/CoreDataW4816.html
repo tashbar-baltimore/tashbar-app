@@ -389,5 +389,30 @@
         why:{q:'How do you know “the klaf” is an exact word?', o:['It is the real name of what a sofer writes on','It is a thing word','It is a feeling','It is a quote'], a:'It is the real name of what a sofer writes on'}}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 4 "Explain It" (W48.U44) ends in a real piece for the teacher (gap A3b): a POW + TIDE information piece with headings and a quote. */
+  var PIECE = { id: 'W48.G4.P4', title: 'How It Works', grade: 4, kind: 'information',
+    prompt: 'The Crew is building a How It Works corner for the class museum. Write an information piece that teaches how something is done. Pick one you know well: how your family gets ready for Pesach, how a sukkah goes up, how your shul gets ready for Shabbos, or a job you do at home. Plan with POW and TIDE. Sort your facts into three groups, and give each group a short heading. Add a fact and the exact words of someone who knows, like Abba, Zeidy or your rebbe. Use the exact words for things, not thing or stuff.',
+    strategy: { name: 'POW + TIDE', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes: TIDE'], ['W', 'Write and say more']],
+      more: [['T', 'Topic sentence: what I will teach'], ['I', 'Important ideas: three groups, each with a heading'], ['D', 'Details: facts and a quote'], ['E', 'Ending']] },
+    plan: [ { k: 'topic', label: 'T · Topic sentence: what I will teach', hint: 'Here is how our family builds our sukkah.' },
+            { k: 'p1', label: 'I + D · Part 1: its heading and details', hint: 'The Walls: Abba bolts 4 frames together' },
+            { k: 'p2', label: 'I + D · Part 2: its heading and details', hint: 'The Schach: …' },
+            { k: 'p3', label: 'I + D · Part 3: its heading and details', hint: 'The Decorations: …' },
+            { k: 'quote', label: 'D · A quote from someone who knows', hint: '“…,” says Zeidy, who has built sukkos for 40 years.' },
+            { k: 'end', label: 'E · My ending', hint: 'Now you know how…' } ],
+    starters: ['Here is how', 'First,', 'In fact,', 'says', 'After that,', 'Now you know'],
+    min: 100,
+    checks: [
+      { t: 'I wrote at least 8 sentences.', sentences: 8 },
+      { t: 'My first sentence tells what I will teach.', first: 'topic' },
+      { t: 'I quoted someone who knows, and said who he is.', any: ['says', 'said', 'explains', 'explained', 'tells', 'told'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'Each part has a short heading, and I used exact words, not thing or stuff.', self: true } ],
+    rubric: ['A topic sentence that tells what I will teach', 'Facts in three groups, each with a short heading', 'Details: facts and a quote, with who said it', 'Exact topic words, not thing or stuff', 'An ending, with capitals, end marks and spelling'],
+    pics: ['🏛️', '🔨', '🍞', '🔍'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U44', pre: 'lessons', title: 'Explain It', c: 'WRIT', grade: 4,
+    skills: ['WRIT.ESSAY.L05.03', 'WRIT.ESSAY.L05.04', 'WRIT.ESSAY.L05.05', 'WRIT.PARA.L05.19', 'WRIT.PARA.L05.20'],
+    review: ['WRIT.ESSAY.L05.02', 'WRIT.PARA.L05.16', 'WRIT.PARA.L05.07'], n: 10, task: PIECE });
 })();
 </script>

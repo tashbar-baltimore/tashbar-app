@@ -396,5 +396,30 @@
     b.done = 'The riddle answer: a *closing sentence*. You tie it up in *new words*, with no new details.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L05.09']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 1 "Paragraph Power" (W48.U41) ends in a real piece for the teacher (gap A3b): one paragraph for the Glen Avenue Gazette. */
+  var PIECE = { id: 'W48.G4.P1', title: 'A Paragraph for the Gazette', grade: 4, kind: 'information',
+    prompt: 'The Glen Avenue Gazette needs a strong paragraph for its next page. Pick a topic you know well: your Shabbos table, your shul on Shabbos morning, a job you do at home, or a place in Baltimore you like. Write one paragraph. Start with an umbrella sentence. Give three details that belong. Say more about one detail with For example or In fact. Tie it up with a closing in new words.',
+    strategy: { name: 'POW + Paragraph Power', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes'], ['W', 'Write and say more']],
+      more: [['U', 'Umbrella sentence'], ['B', 'Details that belong'], ['S', 'Say more: For example…'], ['T', 'Tie it up']] },
+    plan: [ { k: 'topic', label: 'U · My umbrella sentence', hint: 'Every Friday night, our Shabbos table is full.' },
+            { k: 'd1', label: 'B · Detail 1 (a note)', hint: 'Abba makes Kiddush' },
+            { k: 'd2', label: 'B · Detail 2 (a note)', hint: 'we sing zemiros' },
+            { k: 'd3', label: 'B · Detail 3 (a note)', hint: 'my little brother passes the challah' },
+            { k: 'more', label: 'S · Say more about one detail', hint: 'For example, we sing three zemiros after the fish.' },
+            { k: 'close', label: 'T · My closing sentence', hint: 'All in all, …' } ],
+    starters: ['Every Friday night,', 'First,', 'Also,', 'For example,', 'In fact,', 'All in all,'],
+    min: 60,
+    checks: [
+      { t: 'I wrote at least 6 sentences.', sentences: 6 },
+      { t: 'My first sentence is my umbrella sentence.', first: 'topic' },
+      { t: 'I said more with For example, For instance or In fact.', any: ['for example', 'for instance', 'in fact'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'My closing says the big idea in new words, with no new detail.', self: true } ],
+    rubric: ['An umbrella sentence that covers every detail', 'Details that all belong', 'One detail said more with an example or a fact', 'A closing sentence in new words', 'Capitals, end marks and spelling'],
+    pics: ['📰', '🏠', '🍞', '✏️'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U41', pre: 'lessons', title: 'Paragraph Power', c: 'WRIT', grade: 4,
+    skills: ['WRIT.PARA.L05.06', 'WRIT.PARA.L05.07', 'WRIT.PARA.L05.08', 'WRIT.PARA.L05.01', 'WRIT.PARA.L05.09'],
+    review: ['WRIT.PARA.L04.01', 'WRIT.PARA.L04.03', 'WRIT.PARA.L04.04'], n: 10, task: PIECE });
 })();
 </script>

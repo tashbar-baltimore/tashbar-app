@@ -462,5 +462,30 @@
         why:{q:'How do you know “Birds use the sun.” does not answer?', o:['It is about finding the way, not why they go','It is a guess','It is not in the text','It has no capital'], a:'It is about finding the way, not why they go'}}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 5 "Little Researcher" (W48.U45) ends in a real piece for the teacher (gap A3b): a short research report with its sources.
+     No caps check: the source list at the end (Title, by Author) has no end mark. COPS is his own check instead. */
+  var PIECE = { id: 'W48.G4.P5', title: 'My Research Report', grade: 4, kind: 'research',
+    prompt: 'Be a little researcher for the Glen Avenue Gazette. Ask a How or Why question about one thing you wonder about, like why challah dough rises, how geese find their way south, or how a sofer makes his ink. Find the answer in two sources your teacher says are OK: a library book, a kids’ article, or an expert you ask. Take key-word notes. Write two paragraphs in your own words. Revise with ARMS and edit with COPS. At the end, list each source: Title, by Author.',
+    strategy: { name: 'Little Researcher', steps: [['Q', 'A good question: How or Why'], ['N', 'Notes, not copies'], ['S', 'Sources: Title, by Author']],
+      more: [['A', 'ARMS: Add, Remove, Move, Substitute'], ['C', 'COPS: Capitals, Order, Punctuation, Spelling']] },
+    plan: [ { k: 'topic', label: 'Q · My question and topic sentence', hint: 'Why does challah dough rise? It rises because of yeast.' },
+            { k: 'g1', label: 'N · Key-word notes for paragraph 1', hint: 'yeast eats sugar, makes gas' },
+            { k: 'g2', label: 'N · Key-word notes for paragraph 2', hint: 'gas bubbles, dough puffs up' },
+            { k: 'end', label: 'My ending: the answer in one sentence', hint: 'So, …' },
+            { k: 'src', label: 'S · My sources (Title, by Author)', hint: 'the title, by the author' } ],
+    starters: ['Why does', 'This is because', 'In fact,', 'Also,', 'So,', 'Sources:'],
+    min: 80,
+    checks: [
+      { t: 'I wrote at least 6 sentences.', sentences: 6 },
+      { t: 'My first sentence tells my question or my topic.', first: 'topic' },
+      { t: 'I listed each source: Title, by Author.', any: ['by'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'I wrote my notes and sentences in my own words, not copied.', self: true },
+      { t: 'I revised with ARMS, then edited with COPS.', self: true } ],
+    rubric: ['A good How or Why question, answered', 'Facts in my own words, in two paragraphs', 'Each source listed: Title, by Author', 'Revised with ARMS and edited with COPS'],
+    pics: ['🔍', '📚', '🦆', '🍞'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U45', pre: 'lessons', title: 'Little Researcher', c: 'WRIT', grade: 4,
+    skills: ['WRIT.RES.L05.01', 'WRIT.RES.L05.02', 'WRIT.RES.L05.03', 'WRIT.ESSAY.L05.06', 'WRIT.ESSAY.L05.07', 'WRIT.PARA.L05.21'],
+    review: ['WRIT.ESSAY.L05.03', 'WRIT.ESSAY.L05.04', 'WRIT.PARA.L05.20'], n: 10, task: PIECE });
 })();
 </script>
