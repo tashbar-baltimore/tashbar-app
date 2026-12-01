@@ -11,6 +11,7 @@ Bands: K1 = K–1, B23 = 2–3, E45 = 4–5, M68 = 6–8, staff. Characters by c
 
 ## In the library
 
+| dead-sea-salt-shore | `pics/dead-sea-salt-shore.webp`, `originals/dead-sea-salt-shore.jpg` | The Dead Sea: still turquoise water with thick white salt crusted on the rocks along the shore, and tan desert cliffs behind |  | M68 | The HoS's image account (order G6-SS.GEO, 2026-12-01) | made for Tashbar Baltimore with an AI image tool, owned by the school | AI image tool (ordered by Tashbar Learning) | ordered by Tashbar Learning (QUEUE G6-SS.GEO-1, 2026-12-01); checked against the order: no people, no text inside | 1.0 src/U_G6_SS_GEO.html | 2026-12-01 | The Dead Sea: still turquoise water with thick white salt crusted on the rocks along the shore, and tan desert cliffs behind | 8067b9d87395 |
 | id | files | what it shows | characters | band | source | licence | author | ordered / made by | used by (app: screens) | date | alt text | sha256 (first 12) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | abraham-lincoln | `pics/abraham-lincoln.webp`, `originals/abraham-lincoln.jpg` | President Abraham Lincoln |  |  | https://www.loc.gov/item/scsm000764/ | Public domain (1860s photograph) | Mathew Brady studio | added in: PICS-1: picture checker enforces the rules (no answer give-aways, licences, file size) (#56) | not used yet | 2026-11-19 | President Abraham Lincoln | e7f4cb142d25 |

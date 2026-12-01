@@ -290,10 +290,14 @@ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) 
 .shk-pop .shk-scrim{background:rgba(15,12,40,.45)!important}
 @media (max-width:600px){
  .shk-page>.shk-bg .shk-veil{background:rgba(15,12,40,.28)!important}
- body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltags{align-self:stretch!important;justify-content:flex-start!important}
+ /* EVERY PLACE IN VIEW ON A PHONE (HoS 2026-11-30/12-01: "they shouldn't be fishing around looking for stuff"): the place row is a grid of
+    three across, never a row that scrolls sideways with places hidden off the edge. */
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltags{align-self:stretch!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px!important;overflow:visible!important;padding:2px 0 0!important;justify-items:center}
  body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shw-row,.shw-done) .t b{font-size:16px!important}body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) :is(.shw-row,.shw-done) .t span{font-size:18px!important;-webkit-line-clamp:3!important}   /* the place row starts at its first place (My map), never cut off on the left */
- body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{width:100px!important;flex:0 0 100px!important}
- body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{font-size:17px!important;max-width:100px!important}
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .tlk.tlk-tile.shk-tile.shk-tag{width:100%!important;max-width:120px;flex:none!important}
+ body:not(#shk-z) .shk-page .shk-ledge:has(.shk-lmain){position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:100%!important;margin:14px 0 20px!important}   /* a full page with a big ledge (My money): the ledge follows the page instead of covering it */
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx .tlk-pill{white-space:normal!important;max-width:100%}
+ body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-tlab{font-size:17px!important;max-width:100%!important}
  body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-ltx b{font-size:21px!important}
  body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip small{font-size:16px!important}
  body:not(#shk-z) :is(#sh-home,.shk-page,.shk-pop,.ycn,.gmw.shw,#gm-cel.shw-cel) .shk-chip :is(b,.tlk-pill){font-size:18px!important}}
