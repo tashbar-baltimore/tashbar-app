@@ -79,3 +79,44 @@
 - **.09 check 2 fixed (unfair):** "What did the story author do?" let a boy defend "he kept the fact" (the vaccine working is kept). The question lives in `src/CoreDataC68H1.html` (not a pack); the unit file now rewrites it in BANK_ALL to "... What did the story author do with the date?" (the shared file is unchanged), and its help box uses the new text.
 - **.09:** learn 1 starts "Step 1:"; learn 3 is now a choice between two true fact lines and Gedalya's line ("Which line lets you feel what that polio summer was like?"), not a cloze that repeats check 3; the teach-back keys no longer pass on the prompt's own words ("history", "check"); the lollipop write no longer passes by copying, and takes "He used the real fact" or "He changed nothing" (traps "changed it", "not the same").
 - **.10:** learn 1 works the move test ("Move it home: he would not get lost. So the setting made the problem."); links 2 and 3 are now two cards, each with its own worked test (what if he ran around looking? He stays lost; at the start he ran ahead of everyone, at the end he holds his brother's hand), and the link 3 card has him tap the start and the end of the change; the Binyamin story no longer prints "So"; the teach-back needs the three test words, not the link names; the Shimmy map has a believable distractor ("Reb Sender teaches the tune": a result, not his choice); the review write takes "lonely and could not swim" and no longer traps the number; the 1952 boy is Gedalya (as in .09); hook choice "The title and the author".
+
+# Batch 2 (.11, .12)
+- **Check questions:** .11: Reuven and the noon bus at 11:40 (a ticking deadline); the sealed box opened only in the last chapter (a question held back); the chapter that ends behind the locked cellar door (a cliffhanger ending). .12: "Friendship" (a topic); Chaim's three proofs all from chapter 1 (the beginning, middle and end); "A true friend tells you the hard truth" (a theme). All fair; each gets its own help box with a worked example on other words.
+- **Unit rules after batch 2 (5 Round 2 lessons):** the reading organizer in .09 and .11 (the limit, 2 of 5); "Who's right?" in .10 and .12 (not in a row); no lesson ends on a write; one "What's wrong?" opening (.12); all five lessons in the proven order.
+- **Pictures (all from the library):** core-c45-b5-ch5 (Reb Shimon on the dark lighthouse stairs, his own cast picture), library-bookshelves-lamps, w48-shabbos-prep, hand-plane-on-workbench, core-math-meas0404-today, old-carpentry-workshop, w48-close-case. The .11 edit screen has no picture, so the whole paragraph fits at 1366x768.
+
+## READ.LIT.L08.11 Keep Them Reading (style `build`)
+- **SKILL:** I can name the tools that keep me reading.
+- **BUILDS ON:** READ.LIT.L08.10 (How the Parts Fit: the review joins a choice to what it led to).
+- **READY WHEN:** he names each of three suspense tools by its clue and keeps them apart: a ticking deadline (a set time running out), a question held back (the story asks, then waits to answer), a cliffhanger ending (a chapter stops at the worst moment); and he can build each one into a flat paragraph.
+
+| # | Screen | What he sees and does | How it teaches the skill | Check |
+|---|---|---|---|---|
+| 1 | Hook (`story`, core-c45-b5-ch5) | Reb Shimon climbs the dark lighthouse stairs; a board creaks. Do you want the next line? -> "That pull is *suspense*. Authors build it on purpose, with tools." | The feeling the lesson names. | all |
+| 2 | Try it 1, REVIEW (combine, library-bookshelves-lamps) | Tuvia chooses to stay late, so he sees the smoke and runs for help (so / but / because / although). | Pulls the bridge skill: a choice changes the plot. | (bridge) |
+| 3 | I do 1 (table) | "Shabbos starts at 4:12." = a set time; "It is 3:40. The oven just died." = time running out. | Tool 1, *ticking deadline*, the exact name, with its clue. | 1 |
+| 4 | I do 2 (table + evidence) | Chapter 1: Zeidy says "I stopped the clock" and will not say why; chapter 6: at last we learn why. Then he taps the line that holds a question back (Eli reads the old letter, hides it, tells no one). | Tool 2, *question held back*, shown then tried once. | 2 |
+| 5 | I do 3 (tiles) | "Akiva reached the top of the attic stairs. / Then the light went out. / END OF CHAPTER 3" | Tool 3, *cliffhanger ending*: where the chapter stops. | 3 |
+| 6 | Teach it back (write) | One clue for each tool, for a chavrusa who mixes them up (keys: a time word, a waiting word, an ending word; naming the tools alone is too short). | Keeps the three apart in his own words. | 1, 2, 3 |
+| 7 | Try it 2, WE DO (organizer compare, w48-shabbos-prep) | Erev Shabbos, Zeidy's becher is gone: for each tool its line and the question it makes you ask. The deadline column is filled in as the example. | Each tool with what it does to the reader. | 1, 2, 3 |
+| 8 | Try it 3, BIG MOMENT (edit, weak words) | Mendy's flat lulav paragraph: "sometime" -> "by 7:00" (deadline), "told" -> "never told" (held back), "full." -> "empty." (cliffhanger). Wrong choices are believable flat words (soon, today; showed, asked; clean, heavy). | He builds all three tools into a real paragraph, as a writer. | 1, 2, 3 |
+| 9 | Show me, Done | "A *ticking deadline*, a *question held back* and a *cliffhanger ending* keep you reading." | | |
+
+## READ.LIT.L08.12 What the Whole Story Says (style `workshop`)
+- **SKILL:** I can state a theme and prove it three times.
+- **BUILDS ON:** READ.LIT.L08.11 (Keep Them Reading: the review names a suspense tool and its question).
+- **READY WHEN:** he tells a topic (a word or two) from a theme (a sentence about life) from a summary (what happens), knows a proof is a moment that shows the theme, and proves a theme from the beginning, the middle and the end of a story.
+
+| # | Screen | What he sees and does | How it teaches the skill | Check |
+|---|---|---|---|---|
+| 1 | Hook (`whatswrong`, hand-plane-on-workbench) | Yisroel says Naftali's theme is "Naftali builds a shtender." What is wrong? -> it is a summary. | The most common mistake, first. | 3 |
+| 2 | Try it 1, REVIEW (write, core-math-meas0404-today) | "Shabbos starts at 4:12. It is 3:55. The challah dough has not risen." He writes the tool and the question it raises (copying the lines does not pass). | Pulls the bridge skill. | (bridge) |
+| 3 | I do 1 (table + sort) | Naftali's story: topic "patience", theme "Good work takes patience.", summary "Naftali builds a shtender twice." Then he sorts six new cards into topic, theme, summary. | The three words of checks 1 and 3, worked then tried. | 1, 3 |
+| 4 | I do 2 (table) | A *proof* is a moment that shows the theme: beginning (he rushes, it tips), middle (he measures twice), end (it stands strong in shul). | Proofs across the story (check 2). | 2 |
+| 5 | Who's right? | Gavi's three proofs all come from the last page. Shloimy: yes, three proofs; Naftali: no, spread them across the story. | The mistake check 2 tests, on other words. | 2 |
+| 6 | Teach it back (write) | His chavrusa gave the topic "kindness" as his theme: teach the two steps. | Both steps in his own words. | 1, 2, 3 |
+| 7 | Try it 2, WE DO (combine, old-carpentry-workshop) | "Good work takes patience." + "Naftali measured every board twice." with For example, / However, / Instead,. | A theme stands on a proof. | 2 |
+| 8 | Try it 3, BIG MOMENT (storymap, w48-close-case) | Shaul is new; Dovid saves him a seat, splits his sandwich; at the siyum Shaul says "Dovid made school my home." He builds the theme map: the theme and a proof from the beginning, middle and end (extras: "Shaul is new.", "The class has a siyum.": true, but not proofs). | The whole skill on a new story. | 1, 2, 3 |
+| 9 | Show me, Done | "A *theme* is a sentence about life. Prove it from the *beginning*, the *middle* and the *end*." | | |
+
+- **Pictures to order later (none ordered):** `g7-lit-attic-stairs` (a boy at the top of dark attic stairs with a flashlight, for .11 learn 3); `g7-lit-new-boy-seat` (a boy saving a seat for a new boy in a yeshiva classroom, for the .12 big moment).

@@ -1,6 +1,6 @@
 <script>
 /* U_G7_READ_LIT.html: Grade 7 literature, READ.LIT.L08 (Round 2, master prompt 5). Batch 1: whose view (.02, RL.7.6), a story and a history
-   of the same events (.09, RL.7.9), how setting, choices and plot shape each other (.10, RL.7.3). Built by claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3.
+   of the same events (.09, RL.7.9), how setting, choices and plot shape each other (.10, RL.7.3). Batch 2: suspense tools (.11, RL.7.5), a theme proved three times (.12, RL.7.2). Built by claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3.
    Plan: docs/lesson-redesign/plans/G7-READ.LIT.md. The older versions (packs KindsMore/ReadMore for .02, src/CoreDataC68H1.html and
    src/CoreDataC68H8.html for .09 and .10) stay and are replaced here. Dovi's polio story (texts/C68/C68.POL.06) and its history
    (C68.POL.04) are reused, with the same facts: the first shots in April 1954, three shots for each child, the results on April 12, 1955.
@@ -219,6 +219,135 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'The *setting* shapes the problem. A *choice* changes the plot. The *plot* changes the character.'
   });
 
+  /* .11 Keep them reading (RL.7.5): three suspense tools, each with its own clue. A ticking deadline (a set time that runs out), a question
+     held back (the story asks, then waits to answer), a cliffhanger ending (a chapter stops at the worst moment). Proven order: review (a choice
+     changes the plot, READ.LIT.L08.10), I do (Shabbos is coming and the oven died; Zeidy's "I stopped it"; the attic light: one tool per card,
+     then tap the held-back line; teach it back), we do (the missing becher: the chart of tool, line and what he wants to know), you do (Mendy's
+     flat lulav paragraph: he swaps three flat words for the three tools, the big moment). */
+  L('READ.LIT.L08.11', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '⏰',
+    today: 'I can name the tools that keep me reading',
+    bridge: 'READ.LIT.L08.10', bridgeName: 'How the Parts Fit',
+    why: 'When you cannot put a story down, the author did that on purpose, with tools.',
+    hook: { kind: 'story',
+      m: { type: 'photo', id: 'core-c45-b5-ch5', file: 'core-c45-b5-ch5.webp', w: 1100, h: 825, alt: 'A man climbs to the lantern room of a lighthouse with a flashlight while boys watch', cap: 'Up the dark stairs' },
+      t: 'Reb Shimon climbs the dark lighthouse stairs. Behind him, a board creaks.',
+      q: 'Do you want to read the next line?',
+      o: ['Yes, right now!', 'No, I can wait'],
+      pay: 'That pull is *suspense*. Authors build it on purpose, with tools.' },
+    learn: [
+      { t: 'Tool 1: a *ticking deadline*. A set time is running out.',
+        m: { type: 'table', head: ['The line', 'The clue'], rows: [['"Shabbos starts at 4:12."', 'a set time'], ['"It is 3:40. The oven just died."', 'time is running out']], hi: [[1, 1]] } },
+      { t: 'Tool 2: a *question held back*. The story asks, then waits to answer.',
+        m: { type: 'table', head: ['Chapter 1', 'Chapter 6'], rows: [['Zeidy says, "I stopped the clock." He will not say why.', 'At last we learn why.']] },
+        act: { type: 'evidence', q: 'Which line holds a question back?',
+          p: ['Eli got home at four and ate supper.', 'Eli read the old letter, then hid it. He told no one what it said.', 'Eli\'s room had a blue rug.'],
+          a: 1, look: 'an answer the story keeps for later',
+          say: 'Tap the line that makes you wait for an answer.',
+          how: ['Ask: what do I want to know now?', 'Does the story tell me yet, or keep it for later?'] } },
+      { t: 'Tool 3: a *cliffhanger ending*. The chapter stops at the worst moment.',
+        m: { type: 'tiles', w: ['Akiva reached the top of the attic stairs.', 'Then the light went out.', 'END OF CHAPTER 3'], hi: [1] } },
+      { t: '*Teach it back*: give your chavrusa each clue.',
+        act: { type: 'write', q: 'Your chavrusa mixes up the three suspense tools. Teach him one clue for each.', what: 'sentence', sentence: false,
+          keys: [{ w: ['clock', 'time', 'minutes', 'hour', 'runs out', 'running out', 'hurry', 'late'], neg: false, tip: 'Give the clue for a ticking deadline.' },
+            { w: ['wait', 'waits', 'later', 'secret', 'answer', 'why', 'not tell', 'does not say', 'hidden', 'hides'], neg: false, tip: 'Give the clue for a question held back.' },
+            { w: ['end', 'ends', 'ending', 'stop', 'stops', 'worst', 'last line', 'chapter'], neg: false, tip: 'Give the clue for a cliffhanger ending.' }],
+          caps: false, min: 10, max: 40, model: 'A deadline has a time running out. A held-back question waits for its answer. A cliffhanger stops a chapter at the worst moment.',
+          say: 'Write one clue for each tool.',
+          how: ['Deadline: look for a time. Held back: an answer that waits.', 'Cliffhanger: where does the chapter stop?'] } }
+    ],
+    play: [
+      { review: true, type: 'combine',
+        m: { type: 'photo', id: 'library-bookshelves-lamps', file: 'library-bookshelves-lamps.webp', w: 1100, h: 1017, alt: 'Long shelves full of books in a library, with lamps hanging above', cap: 'The beis medrash shelves' },
+        story: 'Tuvia chose to stay late. He helped his rebbe stack sefarim. From the window, he saw smoke. It rose from the shul kitchen. He ran for help.',
+        a: 'Tuvia chose to stay late.', b: 'He saw the smoke and ran for help.', o: ['so', 'but', 'because', 'although'], j: 'so',
+        r: 'Tuvia chose to stay late, so he saw the smoke and ran for help.',
+        say: 'Join Tuvia\'s choice to what it led to.',
+        how: ['Which link is it? A choice changes the plot.', 'Ask: what if he went home on time?'] },
+      { type: 'organizer', shape: 'compare',
+        m: { type: 'photo', id: 'w48-shabbos-prep', file: 'w48-shabbos-prep.webp', w: 800, h: 600, alt: 'Erev Shabbos: a boy polishes candlesticks, his father arranges flowers and two brothers set the table', cap: 'Erev Shabbos' },
+        story: 'Shabbos starts at 4:12. It is 3:50, and Zeidy\'s becher is gone. Zeidy only says, "It went missing once before." Then the basement light goes out.',
+        cols: ['A ticking deadline', 'A question held back', 'A cliffhanger ending'], rows: ['The line', 'You want to know'],
+        cards: ['"It is 3:50. Shabbos starts at 4:12."', '"It went missing once before."', '"Then the basement light goes out."', 'Will they find it in time?', 'What happened the first time?', 'What is in the dark basement?'],
+        show: [0, 3],
+        say: 'Build the chart: each tool, its line, and your question.',
+        how: ['Find the line for each tool.', 'Under it, put what that line makes you want to know.'] },
+      { type: 'edit', mode: 'weak',
+        story: 'Mendy\'s paragraph is flat. Add a deadline, a held-back answer and a cliffhanger.',
+        t: 'Mendy needed his lulav for shul sometime. Tatty told him why the shed was locked. Mendy unlocked it. He opened the lulav box. It was full.',
+        fix: [{ at: 'sometime.', to: 'by 7:00.', o: ['soon.', 'today.'], why: 'A set time that runs out: a ticking deadline.', hint: 'Which choice gives a time that can run out?' },
+          { at: 'told', to: 'never told', o: ['showed', 'asked'], why: 'Now the reason waits: a question held back.', hint: 'Which choice keeps the answer for later?' },
+          { at: 'full.', to: 'empty.', o: ['clean.', 'heavy.'], why: 'The page stops at the worst moment: a cliffhanger.', hint: 'Which last word makes you need the next page?' }],
+        say: 'Tap three flat words. Swap each for a suspense tool.',
+        how: ['Find a vague time, a told answer, and a calm last word.', 'Swap each one so the reader must keep going.'] }
+    ],
+    done: 'A *ticking deadline*, a *question held back* and a *cliffhanger ending* keep you reading.'
+  });
+
+  /* .12 What the whole story says (RL.7.2): a theme is a sentence about life, not a topic (a word or two) and not a summary (what happens);
+     prove it three times, from the beginning, the middle and the end. Proven order: review (name a suspense tool and its question,
+     READ.LIT.L08.11), I do (Naftali's shtender: topic, theme and summary side by side, then a quick sort; three proofs across the story; who is
+     right; teach it back), we do (join the theme to one proof), you do (Dovid and Shaul: the theme proved from the beginning, middle and end,
+     the big moment). */
+  L('READ.LIT.L08.12', {
+    band: 'M68', style: 'workshop', flow: 'explicit', pic: '🔑',
+    today: 'I can state a theme and prove it three times',
+    bridge: 'READ.LIT.L08.11', bridgeName: 'Keep Them Reading',
+    why: 'A good story leaves you a lesson for life. Proving it from the whole story shows you really read it.',
+    hook: { kind: 'whatswrong',
+      m: { type: 'photo', id: 'hand-plane-on-workbench', file: 'hand-plane-on-workbench.webp', w: 1100, h: 733, alt: 'An old hand plane and pieces of wood on a carpenter\'s workbench', cap: 'Naftali\'s shtender' },
+      t: 'Yisroel says Naftali\'s theme is: "Naftali builds a shtender."',
+      q: 'What is wrong with his theme?',
+      o: ['It is a summary', 'Nothing is wrong', 'It is too long'],
+      pay: 'It tells what *happens*. A *theme* tells what the story teaches about life.' },
+    learn: [
+      { t: 'A *topic* is a word or two. A *theme* is a sentence about life. A *summary* tells what happens.',
+        m: { type: 'table', head: ['', 'Naftali\'s story'], rows: [['Topic', 'patience'], ['Theme', 'Good work takes patience.'], ['Summary', 'Naftali builds a shtender twice.']], hi: [[1, 1]] },
+        act: { type: 'sort', bins: ['Topic', 'Theme', 'Summary'],
+          cards: [['honesty', 0], ['brothers', 0], ['Telling the truth builds trust.', 1], ['Family helps you through hard times.', 1], ['Moshe broke the vase and told Abba.', 2], ['Two brothers fixed a bike together.', 2]],
+          say: 'Sort each card: topic, theme or summary.',
+          how: ['A word or two is a topic. Who did what is a summary.', 'A lesson for anyone\'s life is a theme.'] } },
+      { t: 'A *proof* is a moment that shows the theme. Take one from the beginning, middle and end.',
+        m: { type: 'table', head: ['Part', 'Proof of the theme'], rows: [['Beginning', 'Naftali rushes. The shtender tips over.'], ['Middle', 'He measures every board twice.'], ['End', 'His shtender stands strong in shul.']] } },
+      { who: { q: 'Gavi proves his theme with three lines, all from the last page. Is that enough?',
+        o: [['Shloimy', 'Yes, he has three proofs'], ['Naftali', 'No, spread them across the story']], a: 1,
+        why: 'A theme fits the *whole story*. Prove it from start to end.' } },
+      { t: '*Teach it back*: teach your chavrusa to prove a theme.',
+        act: { type: 'write', q: 'Your chavrusa gave the topic "kindness" as his theme. Teach him the two steps.', what: 'sentence', sentence: false,
+          keys: [{ w: ['sentence', 'lesson', 'about life', 'teaches', 'not one word', 'whole sentence'], neg: false, tip: 'First: say what a theme must be.' },
+            { w: ['beginning', 'start', 'middle', 'end', 'three', 'across', 'whole story', 'each part'], neg: false, tip: 'Then: say where his proofs come from.' }],
+          caps: false, min: 8, max: 40, model: 'Write the theme as a lesson about life, in a sentence. Prove it from the beginning, middle and end.',
+          say: 'Write the two steps for your chavrusa.',
+          how: ['Step 1: a theme is a whole sentence about life.', 'Step 2: one proof from each part of the story.'] } }
+    ],
+    play: [
+      { review: true, type: 'write',
+        m: { type: 'photo', id: 'core-math-meas0404-today', file: 'core-math-meas0404-today.webp', w: 1100, h: 620, alt: 'A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles', cap: 'Racing the clock' },
+        q: 'A chapter ends: "Shabbos starts at 4:12. It is 3:55. The challah dough has not risen."', what: 'sentence',
+        keys: [{ w: ['deadline', 'clock', 'time', 'running out', 'runs out', 'minutes', 'hurry', 'ticking'], neg: false, tip: 'Name the tool: what is running out?' },
+          { w: ['will', 'ready', 'in time', 'before', 'make it', 'finish', 'done', 'bake'], neg: false, tip: 'Then: what do you want to know?' }],
+        caps: true, min: 6, max: 25, model: 'It is a ticking deadline: will the challah be ready in time?',
+        say: 'Write the tool and the question it makes you ask.',
+        how: ['Is there a time, a secret, or a page that stops?', 'Then write what you need to find out.'] },
+      { type: 'combine',
+        m: { type: 'photo', id: 'old-carpentry-workshop', file: 'old-carpentry-workshop.webp', w: 1100, h: 656, alt: 'An old carpentry workshop with workbenches, wood and tools', cap: 'Zeidy\'s workshop' },
+        story: 'Theme: good work takes patience. In the middle, Naftali measured every board twice. He sanded each edge until it was smooth.',
+        a: 'Good work takes patience.', b: 'Naftali measured every board twice.', o: ['For example,', 'However,', 'Instead,'], j: 'For example,',
+        r: 'Good work takes patience. For example, Naftali measured every board twice.',
+        say: 'Join the theme to its proof.',
+        how: ['The second line shows the first one is true.', 'Pick the words that bring in a proof.'] },
+      { type: 'storymap',
+        m: { type: 'photo', id: 'w48-close-case', file: 'w48-close-case.webp', w: 800, h: 600, alt: 'A boy finishes a short speech to his class while classmates listen', cap: 'Shaul\'s siyum speech' },
+        story: 'BEGINNING: Shaul was new. Each morning Dovid saved him a seat. MIDDLE: Shaul forgot his lunch. Dovid split his sandwich. END: Shaul\'s siyum speech: "Dovid made school my home."',
+        slots: ['The theme', 'Proof from the beginning', 'Proof from the middle', 'Proof from the end'],
+        cards: ['Small kindnesses make someone feel at home.', 'Dovid saves Shaul a seat.', 'Dovid splits his sandwich.', '"Dovid made school my home."'],
+        extra: ['Shaul is new.', 'The class has a siyum.'],
+        say: 'Build the theme map: the theme, then three proofs.',
+        how: ['Write the lesson first. Then find it in each part.', 'A proof shows the theme. A plain event does not.'] }
+    ],
+    done: 'A *theme* is a sentence about life. Prove it from the *beginning*, the *middle* and the *end*.'
+  });
+
   HOWP('READ.LIT.L08.02', {
     'Why does Yanky understand how Avromi feels?': ['The Last Out\nAVROMI\nLast inning, and Yanky hit a high ball right to me. I reached up, and it bounced off my glove.',
       'Read the part of the boy who understands.\nFind a line where he thinks, not speaks. What is it about?\nLike this: Dani is not scared of thunder. He remembers Abba\'s counting game.'],
@@ -244,6 +373,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       'Look at the character at the start. Then at the end.\nAsk: did what happened make him different?\nLike this: Shimmy hated practice. After his weeks in the shul, he loved it.'
   });
 
+  HOW('READ.LIT.L08.11', {
+    '"The bus leaves at noon. Reuven still had to find his tefillin, and it was 11:40." What is this?':
+      'Look for a time in the lines.\nAsk: is that time running out?\nLike this: "Shabbos starts at 4:12. It is 3:40." You count the minutes with him.',
+    'On page 1 a stranger leaves a sealed box at the door. The book never says what is inside until the last chapter. What is this?':
+      'Ask: what do I want to know?\nDoes the story answer it now, or make me wait?\nLike this: Zeidy says, "I stopped the clock," and the reason waits five chapters.',
+    'A chapter ends: "Behind the locked cellar door, something heavy hit the floor." What is this?':
+      'Look at where the lines are: the end of a chapter.\nAsk: does it stop just before you find out?\nLike this: "Then the attic light went out." END OF CHAPTER.'
+  });
+  HOW('READ.LIT.L08.12', {
+    '"Friendship" is...':
+      'Count the words. Is it a whole sentence?\nOne or two words name what a story is about.\nLike this: "patience" names it. "Good work takes patience" teaches it.',
+    'Chaim\'s three proofs for his theme all come from chapter 1. Where should his proofs come from?':
+      'A theme is true for the whole story.\nSo where should you look for it?\nLike this: Naftali rushes at the start, measures in the middle, and his shtender stands at the end.',
+    '"A true friend tells you the hard truth" is...':
+      'Is it a whole sentence? Does it say who did what?\nOr does it teach a lesson for anyone\'s life?\nLike this: "Family helps you through hard times" teaches. "Two brothers fixed a bike" tells what happened.'
+  });
   /* .09 Show me, check 2 (shared file src/CoreDataC68H1.html): "What did the story author do?" let a boy defend "he kept the fact"
      (the vaccine working is kept; only the date moved). The check list is the same object in BANK_ALL, and this file loads after it:
      the question now asks what the author did with the date. The shared file is unchanged. */

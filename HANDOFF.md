@@ -8,3 +8,4 @@
 ## Batch 2 (branch claude/work-G7-READ.LIT-2, from batch 1 #1138)
 - Next: .11 Keep Them Reading (suspense) and .12 What the Whole Story Says (theme + three proofs).
 - Unit limits left: reading organizer in at most one more lesson; .11 may not have "Who's right?" (.10 has it), .12 may; at most one lesson ends on a write; at most half the unit opens with a puzzle (.09 did).
+- Batch 2 built: .11 Keep Them Reading, .12 What the Whole Story Says in src/U_G7_READ_LIT.html; plan updated. ob8 OK, gate8 (all five ids) no failures, audit mastered with 0 page errors at both sizes. Next: fresh reviewer, fixes, pull request.
