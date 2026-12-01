@@ -164,5 +164,14 @@ CORE_SKILLS.F = [
   ["READ.PHON.L01.15", "Egg Sound", "Know the sound of e, the first sound in egg", { after: "READ.PHON.L01.14", std: "RF.K.3b", file: "CoreDataF2", min: 4 }],
   ["READ.PA.L01.11", "Middle Sound", "Hear the middle sound in a word", { after: "READ.PA.L01.10", std: "RF.K.2d", file: "CoreDataF2", min: 4 }],
   ["READ.FLU.L01.05", "Heart Words: we, he, me", "Read the heart words we, he and me by sight", { after: "READ.PHON.L01.15", std: "RF.K.3c", file: "CoreDataF2", min: 4 }],
-  ["WRIT.HAND.L01.08", "Write g, h, e", "Say it, trace it, write it: g, h and e", { after: "WRIT.HAND.L01.07", std: "L.K.1a", file: "CoreDataF2", min: 5 }]
+  ["WRIT.HAND.L01.08", "Write g, h, e", "Say it, trace it, write it: g, h and e", { after: "WRIT.HAND.L01.07", std: "L.K.1a", file: "CoreDataF2", min: 5 }],
+  ["READ.LIT.L02.02", "Book: Hop!", "Read a short-vowel book by himself and tell what happened", { after: "READ.LIT.L02.01", std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.03", "Book: Pita in the Mud", "Read a short-vowel book by himself and retell it in order", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.04", "Book: The Ship in the Tub", "Read a book with sh, ch and th by himself and tell its funny end", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.05", "Book: Where Is Pita?", "Read a book with blends and what, where by himself and tell how it ends", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.06", "Book: The Snack Stand", "Read a book with end blends by himself and tell the problem and the fix", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.07", "Book: Ding, Ding!", "Read a book with ng, nk and ll by himself and solve its mystery", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.08", "Book: The Cake Mistake", "Read a magic-e book by himself and tell how the mistake turned out", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.09", "Book: Rain on the Sukkah", "Read a vowel-team book by himself and tell the problem and the end", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.10", "Book: The Party in the Barn", "Read a bossy-r book by himself and find the best part", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }]
 ];
