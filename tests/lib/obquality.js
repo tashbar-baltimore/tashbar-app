@@ -77,6 +77,10 @@
      shortedit    a "fix the text" (edit) screen is not the big moment (HoS 2026-12-01: "that should not be a big moment ... don't make
                   it so hard for the kids"): outside writing and language units (WRIT., LANG.) a lesson whose only big Try it is an edit
                   fails; in WRIT. and LANG., where fixing a real text IS the skill, an edit counts only with 3 or more fixes
+     flow         (KIT-WISHLIST 31) a lesson's flow (the order of its steps, master prompt A4c) is a recipe name or a list of steps that starts
+                  with hook, ends with check, and plays every learn card and every Try it once, each in order (OB.flowErr in src/OneBite.html)
+     flowmix      the old order (no flow, or flow 'classic') in more than 1 lesson in 4 of a unit (one lesson of any unit may)
+     flowrepeat   the same flow shape as the lesson before it in its unit (runs folded: L L L = L, so other card counts do not make it new) (HoS 2026-12-01: "most styles should break that order")
      overused     the whole program, not one unit (the HoS: guess openings and "Who's right?" spread between builders): a lesson may not use
                   an activity kind that is already in more than a third of all Round 2 lessons (write is free in WRIT. and LANG. units,
                   where writing is the skill), a guess-button opening while more than a third of all openings have buttons, or a
@@ -158,6 +162,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
       if (/\bbites?\b/i.test(JSON.stringify([b.today, b.done, h, L, Y.map(a => a && [a.say, a.how, a.q, a.bins, a.cards, a.pairs, a.o, a.grid, a.w, a.steps])]))) v.push('bite');
       if (r2) { const acts = L.filter(c => c && c.act).map(c => c.act), all = acts.concat(Y.filter(Boolean)), ty = a => a && a.type;
         if (R2_STYLES.indexOf(b.style) < 0) v.push('style');
+        if (b.flow != null && (!(window.OB && OB.flowErr) || OB.flowErr(b))) v.push('flow');   /* KIT-WISHLIST 31: lesson flows */
         if (whos + Y.filter(a => a && a.mis === true).length > 1) v.push('judge');
         if (new Set(Y.map(ty)).size < Y.length) v.push('kinds2');
         if (all.filter(a => ty(a) === 'sort' || ty(a) === 'match').length > 1) v.push('sortmatch');
@@ -205,6 +210,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
       const org = B.map(b => b.learn.concat(b.play).some(x => x && ((x.act && x.act.type === 'organizer') || x.type === 'organizer')));
       const wl = ids.map((id, i) => { let o = B[i].play; try { o = OB.kitOrder(id); } catch (e) {} const z = o[o.length - 1]; return !!(z && z.type === 'write'); });
       const song = B.map(b => /"type":"(chant|move)"/.test(JSON.stringify(b.learn)));
+      const shape = B.map(b => (window.OB && OB.flowKind) ? OB.flowKind(b) : 'classic'), nCls = shape.filter(x => x === 'classic').length;   /* KIT-WISHLIST 31 */
       const nOrg = org.filter(Boolean).length, nWl = wl.filter(Boolean).length;
       ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
         if (i && st[i] === st[i - 1]) add('stylerepeat');
@@ -221,7 +227,9 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (org[i] && n >= 2 && nOrg * 2 > n) add('orgmix');
         if (wl[i] && nWl > Math.max(1, Math.floor(n / 4))) add('writelast');
         if (i && song[i] && song[i - 1]) add('songrepeat');
-        if (B[i].hook.kind === 'whatswrong' && B.slice(0, i).some(b => b.hook.kind === 'whatswrong')) add('wrongmix'); }); });
+        if (B[i].hook.kind === 'whatswrong' && B.slice(0, i).some(b => b.hook.kind === 'whatswrong')) add('wrongmix');
+        if (shape[i] === 'classic' && nCls > Math.max(1, Math.floor(n / 4))) add('flowmix');
+        if (i && shape[i] === shape[i - 1]) add('flowrepeat'); }); });
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(b.do || b.your) || (window.OB && OB.isNF && OB.isNF(b))) return;
       const D = b.do || [], Y = b.your || [], all = D.concat(Y), v = [];
       if (D.length !== 2 || Y.length !== 5) v.push('count');
@@ -249,7 +257,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
   const now = found.res, bad = [];
   /* version 4.3 rules (HoS 2026-11-30): live lessons that broke them on the day they began are excused from those rules only */
-  const V47 = ['shortedit', 'overused'], V43 = V47.concat(['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel']), F43 = path.join(__dirname, '..', 'quality-v43-before.json');
+  const V47 = ['shortedit', 'overused', 'flowmix', 'flowrepeat'], V43 = V47.concat(['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel']), F43 = path.join(__dirname, '..', 'quality-v43-before.json');
   let b43 = null; try { b43 = JSON.parse(fs.readFileSync(F43, 'utf8')); } catch (e) {}
   if (!b43 && process.env.QUALITY_V43_WRITE) {
     const first = {}; Object.keys(now).forEach(id => { const c = now[id].filter(x => V43.indexOf(x) >= 0); if (c.length) first[id] = c; });

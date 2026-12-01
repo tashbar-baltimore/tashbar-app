@@ -354,7 +354,7 @@ if(S.d&&S.d.boys) render();
    Keyboard: Enter, Space or Down opens; Up/Down move; Enter picks; Escape or a click outside closes. */
 (function(){
 if(window.__SPDD) return; window.__SPDD=1;
-const SEL='select[data-sp="gss"],select[data-sd-sort],#sh-page select#st-g';
+const SEL='select[data-sp="gss"],select[data-sd-sort],#sh-page select#st-g,#sh-page .sr-tools select[data-shgrp]';   /* Moshe 2026-12-01: on Students the Class filter gets the same clean drop-down as Grade */
 const css=document.createElement('style'); css.textContent=`
 span.spdd{position:relative;display:inline-flex;vertical-align:middle;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:100%;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;border:0!important;background:none!important;box-shadow:none!important;align-self:center}
 .spdd select{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0!important;pointer-events:none!important}

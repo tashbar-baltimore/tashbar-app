@@ -43,7 +43,7 @@ Colorful and informative, never decoration: a model he works with, a scene, a di
 | `teachback` | He explains the steps in order, with the reason. |
 | `mission` | A real job from frum family life. |
 | `immersive` | The concept comes alive in 3D so he can see and touch it (HoS 2026-11-29: "not tacky, not a silly kindergarten thing; only an enhancement to understand what is being taught, more tangible, especially for special education"). The cubes become real blocks he turns and regroups; a sentence becomes pieces that fit together; he stands inside the story's place; he turns the science model and sees inside. Use it only when the 3D shows something about THIS concept a flat picture cannot. Calm, clean, real-looking; no gimmicks. Built with the `scene3d` kit kind. |
-The player still shows THINK, LEARN, TRY IT, SHOW ME, DONE. The style decides what happens inside.
+The player still shows THINK, LEARN, TRY IT, SHOW ME, DONE; the dots follow the step he is on. The style decides what happens inside, and its `flow` (5b) decides the order.
 
 ### 6. The rules the quality gate checks for a Round 2 lesson (`tests/lib/obquality.js`)
 Every Round 1 rule still applies (hook, learn, count, kinds, repeat, typing, say, song, why, teach, bite), EXCEPT two:
@@ -66,6 +66,13 @@ Across the unit (its Round 2 lessons in lesson order):
 - `phrase`: "Mistake Detective" at most once per unit, and no Try it line starting "Challenge" two lessons in a row.
 
 **The side-by-side test** (a person, not the gate): put one screen from each lesson of the unit side by side. If a boy would feel a pattern by lesson 5, redesign.
+
+### 5b. Lesson flows: every style has its own shape (KIT-WISHLIST 31; HoS 2026-12-01: "most styles should break that order")
+A Round 2 lesson sets `flow`, the order of its steps. Show me (the 3 check questions) always comes last, then Done. Write it as a recipe name or as a list.
+- **Recipes** (built from the lesson's own learn cards L and Try its T): `classic` H L L L T T T (the old order; at most 1 lesson in 4 of a unit) · `discover` H T L L L T T (he tries first, then the cards that name what he found) · `levels` and `case` H T L T L T (easy Try it, learn, harder ...; or clue, learn, clue ... the last Try it is the solve) · `story` H L T L T L T (beats: a learn card, then its Try it at once) · `build` / `workshop` H L T L L T T (I do, the long build, a tip, he finishes) · `teachback` H L T L L T T · `immersive` H L, then the big moment with the other learn cards as 💡 Help cards inside it, then the other Try its · `mission` the big moment first with every learn card as a Help card. With very few cards a recipe can come out as the old order: write a list instead.
+- **A list**: `flow:['hook','learn:0','try:0','learn:1','learn:2','try:1','learn:3','try:2','check']`. `learn:N` is learn card N on its own screen; `try:N` is `play[N]`; `help:N` keeps learn card N as a Help card inside the next Try it (he taps 💡 Help card, the card opens, Next brings him back to his work exactly as he left it; a help card he did not open plays once right after that Try it, so the teaching is never skipped; an activity help card has a "Back to my work" button too).
+- **Rules** (the gate refuses a broken flow and names why): `hook` first, `check` last; every learn card once (as `learn` or `help`) and every Try it once, each in its own order; a `help` step sits right before a Try it. Across a unit: `flowmix` (no flow or `classic` in more than 1 lesson in 4), `flowrepeat` (the same shape as the lesson before).
+- Write the cards for the order they play in: a Try it that comes before any teaching needs a full "How to do it" (the first Try it shows every line) and a story he can start without the rule.
 
 ### 6b. Screen layout: what a boy sees on every screen (HoS 2026-11-29, binding)
 HoS: "Every time I look at a page, I'm not going to wonder, what do they want from me here? What am I supposed to be doing?" The player draws every screen the same way (`src/OneBite.html`, "the screen"); the lesson data must feed it well. Samples: `docs/screens/layout-samples/v4-*` and the real screens in the pull request.
