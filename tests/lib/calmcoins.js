@@ -3,7 +3,7 @@
    Checked in the REAL lesson player as a made-up TEST- boy, at 1366 x 768 and 390 x 844:
      1. a normal One Bite lesson (READ.FLU.L05.03) played start to finish with right answers (its activities by tap, its Show me questions):
         while it is on the screen, NO effect element (a flying coin, FIRST TRY!, a streak banner, a coin jar, a sky vault, an Olam Haba beam or
-        word, a store pet or firework, confetti, a burst, any other piece added outside the lesson) overlaps the lesson (its panels, its work,
+        word, a store pet or firework (he wears both: they come back into lessons, in an empty spot), confetti, a burst, any other piece added outside the lesson) overlaps the lesson (its panels, its work,
         its questions) or the Check bar, and none of the words FIRST TRY / IN A ROW / STREAK / KEEP IT GOING show; the money counter itself
         never sits on the lesson either;
      2. the "ching" still plays (the coin sound) on right answers and the money counter goes up;
@@ -37,10 +37,13 @@ const run = pg => pg.evaluate(async ({ OBID }) => {
   let phase = 'One Bite';
   const loop = (async () => { while (watching) { try { sample(); } catch (e) {} await sleep(40); } })();
   const S0 = SND.coin; let chings = 0; SND.coin = function () { chings++; return S0 && S0.apply(this, arguments); };
-  const prev = window.OB_LIVE;
+  const prev = window.OB_LIVE, info0 = window.TLSTORE ? TLSTORE.info : undefined;
   try {
     /* 1-3: One Bite */
-    window.OB_LIVE = 'test'; A.overlay = null; A.play = null; A.res = null; SRV.token = 't'; SRV.states = {}; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.st.grade = 5; A.st.balance = 10; A.view = 'hub'; render(); await sleep(30);
+    window.OB_LIVE = 'test'; A.overlay = null; A.play = null; A.res = null; SRV.token = 't'; SRV.states = {}; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.st.grade = 5; A.st.balance = 10;
+    /* he bought a pet and the combo fireworks (EFFECTS SWITCH, HoS 2026-12-01: bought items come back into lessons): they must find an empty spot, never the lesson */
+    A.st.store = { wear: { pet: 'pet-lion', combo: 'bonus-combo' } }; if (window.TLSTORE) TLSTORE.info = { items: [{ id: 'pet-lion', cat: 'fun', emoji: '🦁', name: 'Lion cub buddy', kind: 'wear', slot: 'pet' }, { id: 'bonus-combo', cat: 'fun', emoji: '🎆', name: 'Combo fireworks', kind: 'wear', slot: 'combo' }], owned: ['pet-lion', 'bonus-combo'] };
+    A.view = 'hub'; render(); await sleep(30);
     startMission(window.__obWorldOf ? __obWorldOf(OBID) : 'READ', OBID, 'skill'); await sleep(150);
     const p = A.play; if (!(A.view === 'play' && p && p.ob)) { bad(OBID + ' did not open as a One Bite lesson'); return out; }
     if (!tlCalm()) bad('tlCalm() is false while a lesson is on the screen');
@@ -87,7 +90,7 @@ const run = pg => pg.evaluate(async ({ OBID }) => {
       if (!chings) bad('the plain lesson player: no "ching" on a right answer');
       if (!(pile() > c0)) bad('the plain lesson player: the money counter did not go up (' + c0 + ' to ' + pile() + ')'); }
   } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 240)); }
-  finally { watching = false; await loop; mo.disconnect(); SND.coin = S0; window.OB_LIVE = prev; A.play = null; A.res = null; A.overlay = null; A.view = 'hub'; try { render(); } catch (e) {} }
+  finally { watching = false; await loop; mo.disconnect(); SND.coin = S0; window.OB_LIVE = prev; if (window.TLSTORE) TLSTORE.info = info0; A.play = null; A.res = null; A.overlay = null; A.view = 'hub'; try { render(); } catch (e) {} }
   Object.keys(seen).forEach(k => bad('during the lesson ' + k + ' sat on the lesson or the Check bar (' + seen[k] + ' looks' + (where[k] || '') + ')'));
   return out;
 }, { OBID });
