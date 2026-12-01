@@ -98,6 +98,8 @@
      skill        its today line (the opening's title and the DONE line) is the skill as he says it: it starts with "I can"
      bridge       bridge names the lesson it builds on (another lesson that exists); a boy who misses the review can be sent there
      review       one Try it is the review of that earlier skill (review:true); in the proven order it is Try it 1
+     picmin       at least 3 real pictures in the lesson (pictures from the art library on the opening, learn cards or Try its, or TL_PIC_MAP
+                  entries), HoS 2026-12-01: "pictures keep kids immersed"
      explicit     Grades K-5 (bands K1, B23, E45): the proven order, flow 'explicit' or the same shape (hook, review Try it, every learn
                   card, then the other Try its, then check): review, I do, we do, you do, check
    and, across its unit:
@@ -199,7 +201,9 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
           if (!/^I can\b/i.test(S(b.today).replace(/\*/g, '').trim())) v.push('skill');
           if (!known(b.bridge)) v.push('bridge');
           if (!Y.some(a => a && a.review === true) || (expl && !(Y[0] && Y[0].review === true))) v.push('review');
-          if (b.band !== 'M68' && !expl) v.push('explicit'); }
+          if (b.band !== 'M68' && !expl) v.push('explicit');
+          const nPics = (JSON.stringify([h, L, Y]).match(/"file":"[^"]+\.(webp|png|jpe?g|svg)"/g) || []).length + Object.keys(pm).filter(k => k.indexOf(id + '|') === 0).length;
+          if (nPics < 3) v.push('picmin'); }   /* HoS 2026-12-01: "I wouldn't mind the steady stream of pictures just flooding the app" */
         if (all.filter(a => R2_SLOT.indexOf(ty(a)) >= 0).length > 2) v.push('slotcap');
         if (Y.some(a => { if (!a || a.m) return false; const sv = a.story || (a.q && words(a.q) >= 4 ? a.q : ''); return words(S(sv).replace(/\*/g, '')) < 8; })) v.push('panel');   /* version 4.3: a real opening picture, or one ordered (QUEUE.md, checked below) */
         if (!/^(WRIT|LANG)\./.test(id) && all.filter(a => ty(a) !== 'write' && R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('writemake');   /* version 4.3: write is real making only where writing is the skill */
@@ -262,7 +266,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
   const now = found.res, bad = [];
   /* version 4.3 rules (HoS 2026-11-30): live lessons that broke them on the day they began are excused from those rules only */
-  const V47 = ['shortedit', 'skill', 'bridge', 'review', 'explicit', 'explicitmix'], V43 = V47.concat(['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel']), F43 = path.join(__dirname, '..', 'quality-v43-before.json');
+  const V47 = ['shortedit', 'skill', 'bridge', 'review', 'explicit', 'explicitmix', 'picmin'], V43 = V47.concat(['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel']), F43 = path.join(__dirname, '..', 'quality-v43-before.json');
   let b43 = null; try { b43 = JSON.parse(fs.readFileSync(F43, 'utf8')); } catch (e) {}
   if (!b43 && process.env.QUALITY_V43_WRITE) {
     const first = {}; Object.keys(now).forEach(id => { const c = now[id].filter(x => V43.indexOf(x) >= 0); if (c.length) first[id] = c; });
