@@ -197,7 +197,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Find the star deep down first: the *focus*.', 'Go straight up to the surface: the *epicenter*.'] } },
       /* I do 3: the magnitude scale, worked: each step up is 10 times the shaking */
       { t: 'A *magnitude* number tells how strong a quake is. Each step up is 10 times the shaking.',
-        m: { type: 'organizer', shape: 'chain', join: '× 10', cards: ['Magnitude 4: 1 times', 'Magnitude 5: 10 times', 'Magnitude 6: 100 times'] } },
+        m: { type: 'organizer', shape: 'chain', join: '× 10', slots: ['Magnitude 4', 'Magnitude 5', 'Magnitude 6'], cards: ['1 times the shaking', '10 times the shaking', '100 times the shaking'] } },
       /* I do 4: what to do, and the mistake at the heart of it, taught back */
       { who: { q: 'Benny and Yoni teach it back, chavrusa style. Indoors, you drop, cover and hold on. But they are outside at recess. Where should they go?',
         o: [['Benny', 'Next to the school’s brick wall'], ['Yoni', 'Out to the middle of the field']], a: 1,
@@ -220,7 +220,6 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         cards: ['1 times', '10 times', '100 times', '1,000 times'],
         extra: ['20 times', '30 times'],
         tell: { '20 times': 'Not plus 10. Each step multiplies by 10.', '30 times': 'Not plus 10. Each step multiplies by 10.' },
-        m: M('sci-land-focus-epicenter', 'Each step up: 10 times the shaking'),
         say: 'Put each card in its box, from 5 up.',
         how: ['Each step up is 10 times the shaking.', 'Multiply by 10 at every step: 1, then 10, then 100.'] },
       /* you do, the BIG MOMENT: one earthquake on a timeline, from the stuck rock to after the shaking */
@@ -305,14 +304,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: M('tectonic-plates-world-map', 'The Pacific plate is one of the fastest'),
         say: 'Build the bar model. Find how far it moves.',
         how: ['One group is one year: 7 cm.', 'There are 8 years: 8 groups.', 'Multiply: cm each year × years.'] },
-      /* you do: the speed from two GPS readings */
-      { type: 'write', story: 'A GPS station in Iceland moved 24 cm in 12 years.', q: 'How many cm does it move each year?',
-        keys: [{ w: ['2', 'two'], tip: 'Share the distance over the years: divide.' }],
-        traps: [{ w: ['36'], tip: 'Do not add. Divide the cm by the years.' }, { w: ['288'], tip: 'Do not multiply. Divide the cm by the years.' }],
-        mode: 'math', max: 25, model: 'It moves 2 cm a year: 24 ÷ 12 = 2.',
+      /* you do: the speed from two GPS readings: he shares the distance fairly over the years, then types the cm each year */
+      { type: 'share', n: 16, groups: 8, group: 'year', ask: 'each',
+        q: 'An Iceland GPS station moved 16 cm in 8 years. Share the 16 cm fairly over the 8 years.',
         m: M('iceland-rift-crack', 'A GPS station measures this gap'),
-        say: 'Write the cm each year. You may show your steps.',
-        how: ['Speed = distance ÷ years.', 'Like this: 18 cm in 9 years: 18 ÷ 9 = 2.'] },
+        say: 'Share the cm fairly. Then type the cm each year.',
+        how: ['Speed = distance ÷ years.', 'The ten will not go around 8 years: trade it for ones.', 'Like this: 18 cm in 9 years: 18 ÷ 9 = 2.'] },
       /* you do, the BIG MOMENT: he works out the gap's growth at that speed, then graphs it */
       { type: 'graph', kind: 'bar', title: 'How much wider Iceland’s gap gets', cats: ['5 years', '10 years', '15 years', '20 years'], data: [10, 20, 30, 40],
         scale: 10, max: 50, label: 'cm wider', source: 'none',

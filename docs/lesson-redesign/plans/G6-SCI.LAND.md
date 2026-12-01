@@ -12,7 +12,7 @@
 | .01 | I can find how deep and hot each layer is | SCI.LAND.L06.03 Groundwater (depths under the ground: a well below its water table). The lane line says L06.04 (bal tashchis), but the skill underneath is depth, taught in L06.03. | He names the thinnest layer (crust); finds the depth of the outer core's top by adding the layers above it (30 + 2,900 = 2,930 km); orders a hot day, lava, outer core, inner core from coolest to hottest. |
 | .02 | I can explain how magma rises and erupts as lava | SCI.LAND.L07.01 (the depth of each layer: magma forms about 100 km down, in the upper mantle) | He tells runny lava (less silica, gas slips out, oozes: Hawaii) from sticky lava (more silica, gas trapped, explodes); finds how far lava cools (1,150 − 700 = 450, the subtraction is in its How box); orders chamber, vent, crater, ash cloud from deepest to highest. |
 | .03 | I can explain an earthquake and stay safe in one | SCI.LAND.L07.02 (pressure builds, then bursts out) | He picks the open spot outside (not a tree or a wall); finds that a magnitude 7 shakes 1,000 times a 4 (three steps of 10); orders drop, cover, hold on, check for damage. He also names the focus and the epicenter. |
-| .04 | I can use GPS to find a plate’s speed | SCI.LAND.L07.03 (plates stick and slip at their edges) | He finds a speed from two GPS readings (24 cm in 12 years = 2 cm a year), a distance from a speed (2 cm a year for 30 years = 60 cm), and a long time in meters (2 cm a year for 5,000 years = 100 m); says rising magma fills the gap where plates pull apart; orders the GPS steps. |
+| .04 | I can use GPS to find a plate’s speed | SCI.LAND.L07.03 (plates stick and slip at their edges) | He finds a speed from two GPS readings (16 cm in 8 years = 2 cm a year), a distance from a speed (2 cm a year for 30 years = 60 cm), and a long time in meters (2 cm a year for 5,000 years = 100 m); says rising magma fills the gap where plates pull apart; orders the GPS steps. |
 
 ## Screens, in the order he plays them (how each one teaches the skill)
 
@@ -42,9 +42,9 @@
 2. **Try it 1, REVIEW (label the volcano cutaway again, 3 parts):** why: gas pressure builds in the chamber (a quake also builds up, then lets go).
 3. **I do 1 (plate map):** plates stick, then slip; most quakes and volcanoes line the same plate edges.
 4. **I do 2 (label a cut-away drawn for this unit, art/pics/sci-land-focus-epicenter.webp):** *focus* (the star where rock slips), *epicenter* (on the surface right above), fault, seismic waves.
-5. **I do 3 (drawn chain, worked):** a *magnitude* number tells how strong a quake is: magnitude 4: 1 times, × 10, 5: 10 times, × 10, 6: 100 times.
+5. **I do 3 (drawn ladder, worked):** a *magnitude* number tells how strong a quake is: boxes named Magnitude 4, 5, 6 hold 1, 10, 100 times the shaking, with × 10 on each arrow.
 6. **I do 4 (Who's right, chavrusa):** indoors drop, cover, hold on; outside at recess: the wall or the middle of the field?
-7. **Try it 2, WE DO (storymap with named boxes):** Magnitude 5, 6, 7, 8: 1, 10, 100, 1,000 times; wrong cards 20 and 30 times ("not plus 10: each step multiplies by 10").
+7. **Try it 2, WE DO (storymap with named boxes, no picture):** Magnitude 5, 6, 7, 8: 1, 10, 100, 1,000 times; wrong cards 20 and 30 times ("not plus 10: each step multiplies by 10").
 8. **Try it 3, YOU DO, BIG MOMENT (timeline):** before (stuck, stress), while it shakes (slip, drop, cover under a sturdy table: "sturdy means strong", hold on), after (check for damage).
 9. **Try it 4, YOU DO (sort):** outside: open spots or things that could fall.
 
@@ -56,7 +56,7 @@
 5. **I do 3 (storymap, teach a chavrusa):** bolt a station, record its spot, record again, compare.
 6. **I do 4 (worked, Iceland photo):** *speed* = distance ÷ years: 18 cm in 9 years is 2 cm a year; 1,000 years: 2,000 cm = 20 m.
 7. **Try it 2, WE DO (bar model, equal groups):** Pacific plate 7 cm a year × 8 years = 56 cm.
-8. **Try it 3, YOU DO (write, math):** 24 cm in 12 years: how many cm a year? (2; adding gives 36 and multiplying gives 288, each with its own tip).
+8. **Try it 3, YOU DO (share):** 16 cm in 8 years: he shares the 16 cm fairly over 8 years (trading the ten for ones), then types the cm each year. The kit judges the exact number: only 2 passes (0.2, 2.5, 12, 1/2, 16, 8 and 288 were tried and fail).
 9. **Try it 4, YOU DO, BIG MOMENT (bar graph from his own totals):** 2 cm a year after 5, 10, 15, 20 years; why: 5,000 years = 100 m.
 
 ## Check questions (packs/ScienceMore2.html, fixed)
