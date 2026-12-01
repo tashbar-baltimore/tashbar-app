@@ -227,6 +227,7 @@ async function oneBiteSetup(worker) {
         b.learn.forEach((c, k) => { if (c && c.act) { const e = OBK.err(c.act, b.band); if (e) m('learn ' + (k + 1) + ': ' + e); } if (c && c.m && !OB.model(c.m)) m('learn ' + (k + 1) + ': the picture model does not draw'); });
         b.play.forEach((d, k) => { const e = OBK.err(d, b.band); if (e) m('play ' + (k + 1) + ': ' + e); });
         if (b.bridge && !has(b.bridge)) m('bridge ' + b.bridge + ' is not a real lesson');
+        if (b.flow != null) { const e = OB.flowErr ? OB.flowErr(b) : 'the player does not know flow'; if (e) m(e); }   /* KIT-WISHLIST 31: lesson flows */
         o.kitBites++; return; }
       if (!b.today || String(b.today).split(/\s+/).length > 10) m('needs a short today line (10 words or fewer)');
       if (!b.why) m('needs a why line');
@@ -258,7 +259,7 @@ async function oneBiteSetup(worker) {
       return WORLD[pre] ? pre : WORLD[map] ? map : Object.keys(WORLD)[0]; };
     const fresh = () => { A.overlay = null; A.play = null; A.res = null; SRV.token = 't'; SRV.states = {}; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.view = 'hub'; render(); };
     /* plays one bite to the end; wrongAt: index of the "your" activity that gets one wrong tap first */
-    async function play(id, opt) { opt = opt || {}; const s = { id, screens: 0, err: '', kit: 0, your: 0, items: null };
+    async function play(id, opt) { opt = opt || {}; const s = { id, screens: 0, err: '', kit: 0, your: 0, items: null, trail: [] };
       fresh(); await sleep(15); startMission(worldOf(id), id, 'skill'); await sleep(15);
       const p = A.play; if (!p || !p.ob) { s.err = 'did not open as a bite'; return s; }
       if (!p.ob.kitOn) { const t = p.items.filter(x => x.phase === 'teach').length, pr = p.items.filter(x => x.phase === 'practice').length; if (t > 2 || pr > 5) { s.err = 'no-kit bite plays ' + t + ' guided + ' + pr + ' practice (want at most 2 + 5)'; return s; } }
@@ -266,6 +267,10 @@ async function oneBiteSetup(worker) {
       while (A.view === 'play' && A.play === p && s.screens < 260) { s.screens++;
         if (A.overlay) { s.err = 'a pop-up opened during the bite'; break; }
         const st = p.ob.stage;
+        { const tk = st === 'learn' ? 'L' + p.ob.li : st === 'your' ? 'T' + (p.ob.kit ? p.ob.kit.i : '?') : st; if (s.trail[s.trail.length - 1] !== tk) s.trail.push(tk); }   /* the order he walks (lesson flows) */
+        if (st === 'your' && p.ob.kit && p.ob.kit.help && p.ob.kit.help.length && !p.ob.kit.helped && !p.ob.kit.s.over) { p.ob.kit.helped = 1;   /* a flow's help card: open it once, then back to the work */
+          const hb = document.querySelector('#app [data-ob=khelp]'); if (!hb) { s.err = 'Try it ' + (p.ob.kit.i + 1) + ' has help cards but no Help card button'; break; } hb.click(); await sleep(3);
+          if (p.ob.stage !== 'learn') { s.err = 'the Help card button did not open the learn card'; break; } continue; }
         if (st === 'learn' && !p.ob.kit) { seen.learn = 1;
           if (document.querySelectorAll('#app .ob-dots li').length !== 5) { s.err = 'learn screen has no 5-dot strip'; break; }
           const w = p.ob.who, wp = document.querySelector('#app [data-ob=wpick]:not([disabled])');
@@ -331,6 +336,24 @@ async function oneBiteSetup(worker) {
         else if (s.first !== s.kit - (f.opt && f.opt.wrongAt != null ? 1 : 0)) o.bad.push('Activity Kit (' + f.name + '): only ' + s.first + ' of ' + s.kit + ' activities were right on the first try by tap (an activity cannot be solved by tap)');
         else if (s.kit !== f.want.kit || s.your !== f.want.your) o.bad.push('Activity Kit (' + f.name + '): played ' + s.kit + ' activities (' + s.your + ' in Your turn), want ' + f.want.kit + ' (' + f.want.your + ')'); }
       catch (e) { o.bad.push('Activity Kit (' + f.name + '): ' + String(e && e.stack || e).slice(0, 200)); } }
+    /* lesson flows (KIT-WISHLIST 31): a case lesson plays clue, learn card, clue, then the solve with two learn cards kept as help inside it;
+       the help card opens on top of his work and Next brings him back to it as he left it; a help card he never opened plays after the Try it; Show me comes last */
+    try { const fl = { band: 'B23', style: 'case', today: 'Flow test', hook: { kind: 'puzzle', t: 'A *puzzle*.', q: 'What is it?', pay: 'It was 13.' },
+        learn: [{ t: '*Tens* first.', m: { type: 'blocks', tens: 1, ones: 3 } }, { t: '*Build* 13.', act: { type: 'blocks', n: 13, say: 'Build 13.', how: '1 ten, then 3 ones.' } }, { t: 'Count the *ones*.', m: { type: 'blocks', tens: 0, ones: 3 } }],
+        play: [{ type: 'tenframe', n: 4, say: 'Make 4.', how: 'Tap 4 boxes.' }, { type: 'count', n: 5, pic: '🍎', say: 'Count the apples.', how: 'Tap each one.' }, { type: 'blocks', n: 21, say: 'Build 21.', how: '2 tens, then 1 one.' }],
+        flow: ['hook', 'try:0', 'learn:0', 'try:1', 'help:1', 'help:2', 'try:2', 'check'] };
+      const bad = [OB.flowErr(fl), OB.flowErr(Object.assign({}, fl, { flow: ['hook', 'try:0', 'learn:0', 'try:1', 'try:2', 'check'] })) ? '' : 'a flow that leaves out a learn card was not refused',
+        OB.flowErr(Object.assign({}, fl, { flow: ['hook', 'learn:0', 'learn:1', 'learn:2', 'try:0', 'check', 'try:1', 'try:2'] })) ? '' : 'a flow where Show me is not last was not refused',
+        OB.flowErr(Object.assign({}, fl, { flow: 'zigzag' })) ? '' : 'an unknown recipe was not refused',
+        JSON.stringify(OB.flowSteps(Object.assign({}, fl, { flow: 'case' })).map(x => x.k + (x.i != null ? x.i : ''))) === JSON.stringify(['hook', 'try0', 'learn0', 'learn1', 'try1', 'learn2', 'try2', 'check']) ? '' : 'the case recipe does not give clue, learn, clue, learn, solve',
+        OB.flowShape(Object.assign({}, fl, { flow: 'classic' })) === 'classic' ? '' : 'flow classic is not the old order'].filter(Boolean);
+      bad.forEach(x => o.bad.push('Lesson flow: ' + x));
+      ONE_BITE[FIX] = fl; const s = await play(FIX);
+      if (s.err) o.bad.push('Lesson flow (case with help cards): ' + s.err);
+      else if (s.trail.join(' ') !== 'hook T0 L0 T1 T2 L1 T2 L2 q') o.bad.push('Lesson flow (case with help cards): played ' + s.trail.join(' ') + ', want hook T0 L0 T1 T2 L1 T2 L2 q (the help card he did not open comes after the Try it)');
+      ONE_BITE[FIX] = Object.assign({}, fl, { style: 'discover', flow: 'discover' }); const s2 = await play(FIX);
+      if (s2.err) o.bad.push('Lesson flow (discover): ' + s2.err); else if (s2.trail.join(' ') !== 'hook T0 L0 L1 L2 T1 T2 q') o.bad.push('Lesson flow (discover): played ' + s2.trail.join(' ') + ', want hook T0 L0 L1 L2 T1 T2 q'); }
+    catch (e) { o.bad.push('Lesson flow: ' + String(e && e.stack || e).slice(0, 200)); }
     /* fit-text and line breaks (Lane A2): long match words shrink to 2 lines and stay inside; a \n card stacks its rows */
     try { ONE_BITE[FIX] = Object.assign({}, base, fixtures[3].bite); fresh(); await sleep(10); startMission(worldOf(FIX), FIX, 'skill'); await sleep(10);
       const p = A.play, show = (list, i) => { p.ob.stage = list; const acts = list === 'do' ? p.ob.kitDo : p.ob.kitYour; p.ob.kit = { list, acts, i, streak: 0, n: 0, s: OBK.init(acts[i], {}) }; render(); };
@@ -344,6 +367,10 @@ async function oneBiteSetup(worker) {
       p.ob.kitDo[si] = { type: 'sort', bins: ['Beginning', 'Middle', 'End'], cards: [['First', 0], ['Next', 1], ['Last', 2]] }; show('do', si); await sleep(5);
       [...document.querySelectorAll('#app .obk-bin')].forEach(el => { const r = el.getBoundingClientRect(); if (r.right > innerWidth + 1 || r.left < -1) o.bad.push('Activity Kit: sort bin "' + el.textContent.trim() + '" is cut off at the edge at 390 px');
         const t = el.querySelector('.obk-bin-t'), rg = document.createRange(); rg.selectNodeContents(t); const tr = rg.getBoundingClientRect(); if (tr.right > r.right + 1 || tr.left < r.left - 1) o.bad.push('Activity Kit: sort bin name "' + t.textContent + '" sticks out of its box'); });
+      /* issue #1015: a long problem in the reading panel keeps its reading size on a phone (fit-text shrank it to about 10 px) */
+      p.ob.kitDo[si] = { type: 'sort', q: "Saba's water table was 11 m down. This dry summer it sank 3 m more. His well is 13 m deep. Sort each card.", bins: ['Wet', 'Dry'], cards: [['Rain', 0], ['Sun', 1]] }; show('do', si); await sleep(5);
+      { const st = document.querySelector('#app .ob-read .ob-story'), fs = st && parseFloat(getComputedStyle(st).fontSize), hw = document.querySelector('#app .ob-read .obk-how li, #app .obk-how li'), hs = hw ? parseFloat(getComputedStyle(hw).fontSize) : 0;
+        if (!st) o.bad.push('Activity Kit: a long problem (4+ words) must show in the reading panel'); else if (fs < 16 || fs < hs) o.bad.push('Activity Kit: the problem in the reading panel prints at ' + fs + ' px on a 390 px phone (want 16 px or more, never smaller than the How to do it text ' + hs + ' px; issue #1015)'); }
       const ti = p.ob.kitDo.findIndex(d => d.type === 'tenframe'); show('do', ti); await sleep(5);
       if (document.querySelectorAll('#app .obk-cell.on').length !== 9 || document.querySelector('#app .obk-tray')) o.bad.push('Activity Kit: take-away ten-frame must start with 9 dots he can tap off (and no dot tray)');
       const s = p.ob.kit.s, d = p.ob.kit.acts[ti]; document.querySelector('#app .obk-cell.on').click(); await sleep(2); if (!document.querySelector('#app .obk-cell.gone')) o.bad.push('Activity Kit: tapping a dot in a take-away ten-frame must take it away');
