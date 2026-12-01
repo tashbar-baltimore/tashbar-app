@@ -81,6 +81,7 @@ CLAUDE.md wins where anything here differs: publish ONLY by pull request (auto-p
    - body topics: drawings or models only;
    - Kosel: stones only, no crowds;
    - no Divine Name readable in any picture;
+   - no words inside a picture, so a picture never gives the answer away; EXCEPT real maps, globes and historical documents (a map of the time, the Declaration, a newspaper page, a letter) may show their own printed names and words (HoS 2026-12-01: "I say yes. No one should ever ask me again about that."); never ask about it. Such a picture still may not print the answer to the question on its own screen;
    - when in doubt, ask the creator (see "Exceptions" below); until he or she answers, leave it out.
    **Exceptions (HoS 2026-11-26).** HoS: "The point of these rules is that pictures we didn't review first shouldn't go in without us realizing it. We only realize it once the kids are seeing it. Not that they're restricting creators from creating content that they feel is suitable."
    - When a picture breaks one of the rules above, do not use it quietly and do not drop it quietly. Show the picture to the **creator of that lesson** (the staff member who asked for it or built it), say which rule it breaks, and ask whether to use it.
