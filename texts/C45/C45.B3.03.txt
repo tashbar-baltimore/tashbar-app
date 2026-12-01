@@ -1,0 +1,81 @@
+id: C45.B3.03
+title: The Map of Bridges
+grade: 4
+kind: chapter
+book: The Bridge Builders
+chapter: 3
+topic: The Glen Avenue Crew
+source: original
+pic: g4-bridge-cover.webp
+---
+[pic: g4-bridge-c3.webp]
+On Sunday morning, Mr. Lerner pulled up on Glen Avenue in his big gray van. He wore a hard hat for fun, and he handed one to each boy as they climbed in. Tzvi Hirsch put his on backwards and refused to fix it.
+
+"Six bridges," said Mr. Lerner, holding up six fingers. "Two of them are older than any building on your street. Avrumi, I hear you draw maps."
+
+Avrumi nodded.
+
+"Then you are the navigator," said Mr. Lerner, and he handed him a folded paper map of Baltimore and the country around it. "Draw our trip as we go."
+===
+They drove south through the city, past the tall buildings downtown, past the boats rocking in the Inner Harbor, and out toward the southwest, where the land got greener and the houses got farther apart. Every time the van crossed a bridge, Mr. Lerner called out what kind it was.
+
+"Beam!" he said, as they rolled over a highway. "See? Flat, with posts underneath. Simple and cheap. Fine for short spans."
+
+"What's a span?" asked Nosson.
+
+"The distance a bridge jumps between two supports," said Mr. Lerner. "A short span is easy. A long span is the hard part. Your science fair bridge has a span of thirty centimeters."
+
+"That sounds short," said Tzvi Hirsch.
+
+"For a bridge made of ice-pop sticks," said Mr. Lerner, "it is very long."
+===
+The first big stop was by the Patapsco River, near a town called Relay. Mr. Lerner parked, and they walked down a path under the trees until Yehuda stopped and pointed.
+
+Across the river valley stood a long, curving bridge made of gray stone. It had eight great arches, one after another, like a row of open doorways marching across the water. A train was crossing on top of it. The boys could feel the rumble in their feet.
+
+"The Thomas Viaduct," said Mr. Lerner. "It was finished in 1835. Trains have been crossing it for almost two hundred years. It was built of stone, with no steel at all."
+
+"How does stone hold up a train?" asked Binyamin.
+
+"Arches," said Dovid, before his father could answer. "The weight pushes down along the curve and into the ground. And stone is very good at being pushed."
+
+His Abba looked at him with a big smile. "Somebody has been reading."
+
+"And the ends?" asked Yehuda. "The book said arches need something to push against."
+
+Mr. Lerner pointed to where the bridge met the hillsides. "The whole hill," he said. "The ends of the arches push against solid rock and the stone piers between them. That is why an arch bridge belongs in a valley like this one."
+
+Avrumi drew it fast: a curve of little arches, the river under them, and a tiny train on top.
+===
+The second big stop was farther southwest, in a town called Savage. This bridge was small and painted white, and it stood by itself in a little park, next to an old mill. It was made of iron, and the whole side of it was a crisscross of rods and bars.
+
+"Triangles!" said Tzvi Hirsch, so loudly that a man walking his dog turned around.
+
+"This is a Bollman truss," said Mr. Lerner. "It was designed by Wendel Bollman, an engineer from right here in Baltimore. Iron bridges like this carried trains all over the country. This one is the last of its kind still standing."
+
+The boys walked all around it. Up close, they could see how every bar was part of a triangle, and how the triangles shared their sides with each other, so that a push on one part spread out through all of them.
+
+Binyamin put his hand flat on the cold white iron. "The book was right," he said softly.
+
+"Books are right more often than people think," said Mr. Lerner. "But you were right to check."
+===
+On the drive home, Avrumi finished his map. He showed it to everyone.
+
+At the top was Glen Avenue, with a little star. Below it, the city and the Inner Harbor, with tiny boats. Down at the bottom left, the Patapsco River snaked across the page. On the river he had drawn the stone bridge with its row of arches, and next to it he wrote Thomas Viaduct, 1835. Farther along, in a small green square, was a white bridge full of triangles, and the word Savage. In the top right corner he had drawn an arrow pointing up, with the letter N for north.
+
+"So the trip went south, then southwest," said Nosson, tracing it with his finger. "And the truss bridge is past the stone one."
+
+"You can see the whole trip at once," said Yehuda. "That's better than me telling you about it."
+
+Dovid was quiet, looking out the window. "I know what we're building," he said finally. "A truss. Triangles on both sides, like the bridge in Savage. And we'll make the glue joints really strong."
+
+"Why the joints?" asked his Abba.
+
+"Because the sticks are strong," said Dovid. "But the places where they meet are just glue."
+
+Mr. Lerner nodded slowly, the way engineers nod when somebody says something important. "Remember that," he said. "You will need it."
+--- words
+navigator: the person who finds the way on a trip
+span: the distance a bridge crosses between two supports
+viaduct: a long bridge with many arches, often for trains
+piers: strong posts that hold up a bridge in the middle

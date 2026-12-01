@@ -1,0 +1,89 @@
+id: C45.B3.02
+title: Beam, Arch or Truss?
+grade: 4
+kind: chapter
+book: The Bridge Builders
+chapter: 2
+topic: The Glen Avenue Crew
+source: original
+pic: g4-bridge-cover.webp
+---
+[pic: g4-bridge-c2.webp]
+The school library was quiet on Tuesday after davening, except for the hum of the old heater under the window. Mrs. Adler, the librarian, was not there yet, so Rabbi Feldman let the Glen Avenue Bridge Company in with his own key.
+
+"Ten minutes," he said, with a smile that meant fifteen. "And put every book back where it came from."
+
+Yehuda found the right shelf first. Under a sign that said HOW THINGS WORK, there was a thick blue book called Bridges of the World. It had a picture of a huge red bridge on the cover, its towers poking up out of the fog.
+
+They spread it open on the long table. Avrumi had his notebook ready before anyone else sat down.
+
+"Okay," said Dovid, running his finger down the first page. "It says there are three main kinds of bridges. Beam, arch and truss."
+
+"What's a truss?" asked Tzvi Hirsch.
+
+"Wait," said Dovid. "First the beam."
+===
+The book said a beam bridge was the simplest kind of bridge in the world. A log across a stream is a beam bridge. A plank across a puddle is a beam bridge. It is one long, straight piece, held up at both ends.
+
+Avrumi drew it: two short towers, one on each side, and a long flat line across the top, like a table with no middle legs.
+
+"The problem," Dovid read, "is the middle. When you push down on the middle of a beam, the top of the beam gets squeezed, and the bottom of the beam gets stretched. If you push too hard, the bottom stretches until it snaps."
+
+Binyamin took a single craft stick out of his pocket. He held it by the two ends and pressed his thumb into the middle. The stick bent into a smile. He pressed harder. Crack! It snapped right in the center.
+
+"Like that," said Binyamin quietly.
+
+"Exactly like that," said Dovid. "So a beam bridge is weak in the middle. And that's where Mr. Halpern hangs the bucket."
+===
+"Next is the arch," Dovid read. An arch bridge curves up, like a rainbow. When you push down on top of an arch, the push does not stay in the middle. It travels along the curve, down both sides, into the ground at each end. The ends must be held in place very firmly, or the arch spreads out and falls.
+
+Avrumi drew a curve, with two little arrows running down each side, and two small walls at the ends labeled push here.
+
+"That's the one in Montreal," said Nosson. "The one like a rainbow."
+
+"Arches are strong," said Yehuda, "but how do we hold the ends? The bridge just sits on two tables. There's nothing to push against."
+
+Nobody had an answer. Avrumi wrote a question mark next to the walls in his drawing.
+===
+"And the last one," said Dovid, turning the page, "is the truss."
+
+The picture showed a bridge that looked like a long fence made of triangles. There was a straight top, a straight bottom, and between them, sticks going up and down and slanting across, so that the whole side was filled with triangles, one after another.
+
+"Why triangles?" asked Tzvi Hirsch. "Why not squares? Squares are easier."
+
+Dovid read the next part slowly. "A square can be pushed out of shape. Press on one corner, and it leans over into a diamond. But a triangle cannot change its shape unless one of its sides breaks. That is why engineers call the triangle the strongest shape."
+
+Binyamin looked doubtful. "That sounds like something a book says," he said. "How do we know it's true?"
+
+Yehuda grinned. That was usually his line.
+
+"Easy," said Avrumi. He took six craft sticks and four of the little clips Rabbi Feldman used for papers. He clipped four sticks into a square. Then he clipped three sticks into a triangle. He set them both on the table, standing up.
+
+"Push," he said.
+
+Binyamin pushed the top corner of the square. It folded over sideways, like a box being flattened. He pushed the top corner of the triangle. It did not move. He pushed harder. Still nothing. The clips held, the sticks held, and the triangle stayed a triangle.
+===
+For a moment, nobody said anything. The heater hummed.
+
+"Okay," said Binyamin finally. "I believe the book."
+
+Dovid shut the big blue book with a thump. "Then we build a truss," he said. "A long box made of triangles. Two sides, all triangles, joined across the top and the bottom."
+
+"With two hundred sticks?" asked Yehuda. "Will that be enough?"
+
+"If we don't waste any," said Dovid.
+
+Rabbi Feldman knocked on the doorframe. "Time," he said. It had been eighteen minutes. The boys put Bridges of the World back exactly where they had found it.
+
+On the way back to class, Tzvi Hirsch walked next to Avrumi. "Can I see your drawings again?" he asked. Avrumi held out the notebook. On one page there were three bridges: a flat beam, a curved arch, and a long truss full of triangles. Under each one were tiny arrows showing where the push went.
+
+"You know," said Tzvi Hirsch, "when Dovid read it out loud, I didn't really get it. But when I look at your drawing, I see it."
+
+Avrumi did not say anything. But he smiled all the way down the hall.
+
+That afternoon, Dovid's Abba called. He had heard about the science fair. "On Sunday," he said, "I am going to show you six of the best bridges in Baltimore. Bring a notebook."
+--- words
+beam: a long, straight piece that holds something up
+squeezed: pressed together hard
+truss: a frame made of triangles that makes a bridge strong
+doubtful: not sure something is true
