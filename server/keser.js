@@ -15,6 +15,9 @@
      throttle/<hash>   wrong sign-in tries per device address, so codes cannot be guessed
      stepcount/<id>    how many steps a girl saved today (a cap, so no one can fill the records)
      sys/pepper        the random key for the scrambles (made on first use; it never leaves the server)
+     sys/housepoints   the points teachers added to each house (the House Points app), kept as one total per house
+     pointlog/<id>     each time a teacher added points: which house, how many, which teacher, when, and whether it was undone
+     pointcount/<id>   how many times a teacher added points today (a cap, so a stuck finger cannot run away)
 
    THE RULES (each one tested in tests/lib/keserserver.js)
      - A girl signs in with her code and from then on the server knows who she is from her session.
@@ -43,6 +46,12 @@
              3 lessons in one day 10, the treasure chest (that goal on 4 days of one week, Sunday to Friday) 50, a streak of 3 / 5 school days
              in a row 10 / 25. Every 1,000 gems of hers is 1 point for her house. Gems are never shown on staff screens.
              Her house: she taps it when she signs up; staff may change it (editGirl). M. Heinemann 2026-11-30.
+     points: the teachers' House Points app (M. Heinemann 2026-12-01: "a teacher can have the app open on her phone ... I can add points
+             accordingly ... whenever we add points on the other app, it automatically adds on to the keser Learning app"). Every teacher may add
+             points; a house gets +1, +5 or +10 at a time (never another amount: the server sets it). Undo takes back one adding: a teacher her own,
+             the lead anyone's. The points she adds go straight into the same house totals the girls' boards show.
+             teacherPoints(token) · addPoints(token, house, n) · undoPoints(token, id). The owner set aside "no rewards on staff screens" for
+             this app only (house points; a girl's own gems are still never shown to staff).
      staff:  staffMe(token) · setupLead(setup word, name): the first lead, once, with a setup word Rabbi Khaver puts in the database
      first:  firstLead(name) with body.key = the server's admin key; works only while there are no staff at all. */
 const crypto = require('crypto');
@@ -58,6 +67,8 @@ const HOUSES = ['torah', 'malchus', 'kehuna'];   /* Keser Torah, Keser Malchus, 
 const GEMS = { right: 1, lesson: 10, dailyGoal: 10, chest: 50, streak3: 10, streak5: 25 }, GEMS_PER_POINT = 1000, GOAL_LESSONS = 3, CHEST_DAYS = 4;
 const CROWNS = ['gold', 'rose', 'pearl', 'sapphire', 'emerald', 'amethyst', 'ruby'];
 const START = 'start';
+let pointSeq = 0;   /* orders addings made in the same millisecond */
+const POINT_STEPS = [1, 5, 10], POINT_TAPS_A_DAY = 300, POINT_LIST = 20, POINT_LIST_DAYS = 14;   /* the House Points app */
 const MAX_STEPS = 60;
 
 class KeserError extends Error {}
@@ -226,10 +237,25 @@ function payFor(g, fresh, today) {
   return { gems, days, fin, chest };
 }
 
-/* the three houses' points: every 1,000 of a girl's gems is 1 point for her house */
+/* the three houses' points: every 1,000 of a girl's gems is 1 point for her house, plus the points teachers added (House Points app) */
 async function housePoints(db) { const houses = { torah: 0, malchus: 0, kehuna: 0 };
   (await db.collection('girls').get()).forEach(d => { const g = d.data(); if (!g.off && houses[g.house] !== undefined) houses[g.house] += Math.floor((g.gems || 0) / GEMS_PER_POINT); });
+  const t = (await db.collection('sys').doc('housepoints').get()).data() || {};
+  HOUSES.forEach(h => { houses[h] += Math.max(0, Math.floor(Number(t[h]) || 0)); });
   return houses; }
+/* the House Points app's list: the latest addings (two weeks), newest first; who added them is shown only to staff */
+async function pointList(db, s) {
+  const rows = []; (await db.collection('pointlog').where('at', '>=', now() - POINT_LIST_DAYS * 864e5).get()).forEach(d => rows.push(Object.assign({ id: d.id }, d.data())));
+  const ord = r => r.ord || r.at * 1000; return rows.sort((a, b) => ord(b) - ord(a)).slice(0, POINT_LIST).map(r => ({ id: r.id, house: r.house, n: r.n, name: r.byName || '', at: r.at, undone: r.undone === true,
+    mine: r.by === s.id, canUndo: r.undone !== true && (r.by === s.id || s.role === 'lead') })); }
+
+/* what this teacher gave today (M. Heinemann 2026-12-01: "each teacher sees how many points she has given today"): her own addings
+   on this school day that were not undone, in all and per house. Only her own; never another teacher's. */
+async function myToday(db, s) {
+  const day = schoolDay(now()), out = { total: 0 }; HOUSES.forEach(h => { out[h] = 0; });
+  (await db.collection('pointlog').where('at', '>=', now() - 36 * 36e5).get()).forEach(d => { const r = d.data();
+    if (r.by === s.id && r.undone !== true && schoolDay(r.at) === day && HOUSES.indexOf(r.house) >= 0) { out[r.house] += r.n; out.total += r.n; } });
+  return out; }
 
 /* ---------- the calls ---------- */
 const GIRL = {
@@ -304,6 +330,28 @@ const STAFF = {
     return Object.assign({ girl: girlOut(ref.id, g) }, summary(rows)); },
   async addStaff(db, ip, token, name) { const s = await session(db, token, 'staff'); if (s.role !== 'lead') no('Only the lead can add staff.');
     return makeStaff(db, name, 'staff'); },
+  /* THE HOUSE POINTS APP (M. Heinemann 2026-12-01): every teacher; +1, +5 or +10; Undo */
+  async teacherPoints(db, ip, token) { const s = await session(db, token, 'staff');
+    return { houses: await housePoints(db), list: await pointList(db, s), today: await myToday(db, s), steps: POINT_STEPS, me: { name: s.who.name, role: s.who.role } }; },
+  async addPoints(db, ip, token, house, n) { const s = await session(db, token, 'staff');
+    house = clean(house, 12).toLowerCase(); if (HOUSES.indexOf(house) < 0) no('Pick a house.');
+    n = Number(n); if (POINT_STEPS.indexOf(n) < 0) no('Add 1, 5 or 10 points.');
+    const tref = db.collection('sys').doc('housepoints'), cref = db.collection('pointcount').doc(s.id + '_' + schoolDay(now())), id = newId('p'), lref = db.collection('pointlog').doc(id);
+    const v = await db.runTransaction(async tx => { const [t, c] = await tx.getAll(tref, cref); const td = t.exists ? t.data() : {}, cn = c.exists ? c.data().n || 0 : 0;
+      if (cn >= POINT_TAPS_A_DAY) return { many: true };
+      tx.set(cref, { n: cn + 1 }); tx.set(tref, { [house]: Math.max(0, Math.floor(Number(td[house]) || 0)) + n }, { merge: true });
+      const at = now(); tx.set(lref, { house, n, by: s.id, byName: s.who.name || '', at, ord: at * 1000 + (pointSeq++ % 1000), undone: false }); return { ok: true }; });
+    if (v.many) no('That is a lot of points for one day. Try again tomorrow.');
+    return { added: { id, house, n }, houses: await housePoints(db), list: await pointList(db, s), today: await myToday(db, s) }; },
+  async undoPoints(db, ip, token, id) { const s = await session(db, token, 'staff');
+    id = String(id == null ? '' : id); if (!/^p[A-Za-z0-9_-]{6,20}$/.test(id)) no('Pick one to undo.');
+    const tref = db.collection('sys').doc('housepoints'), lref = db.collection('pointlog').doc(id);
+    const v = await db.runTransaction(async tx => { const [t, l] = await tx.getAll(tref, lref); if (!l.exists) return { gone: true };
+      const e = l.data(); if (e.undone) return { already: true }; if (e.by !== s.id && s.role !== 'lead') return { notYours: true };
+      const td = t.exists ? t.data() : {}; tx.set(tref, { [e.house]: Math.max(0, Math.floor(Number(td[e.house]) || 0) - e.n) }, { merge: true });
+      tx.set(lref, { undone: true, undoneBy: s.id, undoneAt: now() }, { merge: true }); return { ok: true }; });
+    if (v.gone) no('Pick one to undo.'); if (v.already) no('That was already undone.'); if (v.notYours) no('Only the teacher who added it (or the lead) can undo it.');
+    return { undone: id, houses: await housePoints(db), list: await pointList(db, s), today: await myToday(db, s) }; },
   async staffMe(db, ip, token) { const s = await session(db, token, 'staff'); return { name: s.who.name, role: s.who.role }; },
   /* THE VERY FIRST STAFF CODE (the lead), with no secret key: Rabbi Khaver types a setup word of his own into the "keser" database
      (collection sys, document setup, field word: at least 8 letters, or field hash: the word's sha256, written by the keser-setup job) in the Google Cloud console. The staff page's "First time" screen
@@ -367,4 +415,4 @@ async function route(body, ip, getDb, adminKey) {
   }
 }
 
-module.exports = { route, DB_NAME, GIRL_CODE_LEN, STAFF_CODE_LEN, OWN_CODE_LEN, HOUSES, GEMS, payFor, CROWNS, GRADES, START, summary };
+module.exports = { route, DB_NAME, GIRL_CODE_LEN, STAFF_CODE_LEN, OWN_CODE_LEN, HOUSES, GEMS, POINT_STEPS, payFor, CROWNS, GRADES, START, summary };

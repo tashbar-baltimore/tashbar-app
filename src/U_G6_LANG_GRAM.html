@@ -64,10 +64,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     band: 'M68', style: 'discover', pic: '🎭',
     today: 'Use myself and himself for emphasis, the right way',
     why: 'The right -self word makes your writing sound sharp.',
-    hook: { kind: 'notice', pic: '👴',
-      t: 'Line A: "Zeidy baked the challah." Line B: "Zeidy himself baked the challah."',
+    hook: { kind: 'notice', pic: '🔧',
+      t: 'Line A: "The menahel fixed the sink." Line B: "The menahel himself fixed the sink."',
       q: 'What does "himself" add to line B?',
-      pay: 'It adds *emphasis*: Zeidy, no one else! That is an *intensive* pronoun.' },
+      pay: 'It adds *emphasis*: the menahel, no one else! That is an *intensive* pronoun.' },
     learn: [
       { t: '*Intensive*: adds emphasis. Take it out, and the sentence still works.',
         act: { type: 'sort', q: 'Four lines from Avi\'s Purim notes', bins: ['Intensive: take it out, still works', 'Reflexive: take it out, it breaks'],
@@ -82,29 +82,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Write the take-out test for a friend.',
           how: ['First: what do you do with the -self word?', 'Then: what do you check? Like this: "Read it again and listen."'] } },
       { t: '*Myself* needs an *I* earlier in the same sentence.',
-        act: { type: 'dictation', q: 'Listen to Benny\'s photo caption. Then hide Benny and read it.', hear: 'Benny and I took the photos.',
-          w: ['Benny', 'and', 'I', 'took', 'the', 'photos.'], extra: ['myself'],
-          say: 'Listen. Build the caption with the right word.',
-          how: ['Hide Benny. Which word sounds right alone?', 'Like this: "Dov and I ran", not "Dov and myself ran".'] } }
+        act: { type: 'dictation', q: 'Listen to Shmuel\'s note. Then hide Shmuel and read it.', hear: 'Shmuel and I fixed the bike.',
+          w: ['Shmuel', 'and', 'I', 'fixed', 'the', 'bike.'], extra: ['myself'],
+          say: 'Listen. Build the note with the right word.',
+          how: ['Hide Shmuel. Which word sounds right alone?', 'Like this: "Dov and I ran", not "Dov and myself ran".'] } }
     ],
     play: [
-      { type: 'tiles', q: 'No movers helped: the boys did it all. Build Avi\'s line with emphasis.',
+      { type: 'tiles', q: 'No movers helped: the boys did it all. Build Avi\'s line, -self word right after the boys.',
         w: ['The boys', 'themselves', 'carried', 'every box', 'up the stairs.'], extra: ['theirselves', 'themself'],
         say: 'Build the line that shows the boys did it.',
         how: ['Put the -self word right after the name.', 'Like this: "The rav himself came."'] },
-      { type: 'edit', q: 'Avi\'s Purim newsletter has three -self mistakes. Fix them.',
-        t: 'Benny and myself delivered the bags. The boys themselves packed them. Give extras to Dovi or myself. Abba hurt hisself lifting boxes.',
-        fix: [{ at: 'myself', n: 0, to: 'I', o: ['me', 'himself'], why: 'No I came first. Benny and I delivered.' },
-          { at: 'myself', n: 1, to: 'me', o: ['I', 'mine'], why: 'Hide Dovi: give extras to me.' },
-          { at: 'hisself', to: 'himself', o: ['hiself', 'themself'], why: 'Hisself is not a word. Use himself.' }],
-        say: 'Find each wrong -self word. Pick the fix.',
-        how: ['A -self word needs its doer in the same sentence.', 'Like this: "Call Dov or myself" has no I: use me.'] },
       { type: 'write', q: 'The rav gave out every bag, no one else. Add emphasis: "The rav gave out the bags."', what: 'sentence', start: 'The rav',
         keys: [{ w: ['himself'], neg: false, tip: 'Add the -self word that stresses the rav.' }],
         traps: [{ w: ['hisself', 'myself', 'themselves', 'yourself'], tip: 'The rav is one man. Which -self word fits him?' }, { w: ['gave himself'], tip: 'That means the rav got the bags. Put himself right after the rav.' }],
         caps: true, min: 4, max: 12, model: 'The rav himself gave out the bags.',
         say: 'Write the line again with a -self word for emphasis.',
-        how: ['Put the -self word right after the name.', 'Like this: "The menahel himself opened the door."'] }
+        how: ['Put the -self word right after the name.', 'Like this: "The menahel himself opened the door."'] },
+      { type: 'edit', q: 'Avi\'s whole Purim newsletter. Three -self words are wrong.',
+        t: 'Benny and myself packed bags. The boys gave themselves extras. The rav himself handed them out. The twins served theirselves cake. Abba hurt hisself lifting boxes. I myself wrote the poem.',
+        fix: [{ at: 'myself', n: 0, to: 'I', o: ['me', 'himself'], why: 'No I came first. Benny and I packed bags.' },
+          { at: 'theirselves', to: 'themselves', o: ['themself', 'theirself'], why: 'Theirselves is not a word. Use themselves.' },
+          { at: 'hisself', to: 'himself', o: ['hiself', 'themself'], why: 'Hisself is not a word. Use himself.' }],
+        say: 'Check every -self word. Fix only the wrong ones.',
+        how: ['For each -self word: intensive, reflexive, or wrong?', 'Like this: "Dov gave himself a break" is reflexive and right.'] }
     ],
     done: 'Myself only after I. Himself to stress who did it.'
   });
@@ -165,7 +165,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('LANG.GRAM.L07.02', {
     '"Zeidy himself baked the challah." What kind of pronoun is "himself"?': 'Take himself out: \"Zeidy baked the challah.\"\nDoes the sentence still work? If yes, the word only adds emphasis.\nLike this: \"Dov cut himself\" breaks without it: the action comes back to Dov.',
     'How can you test whether a -self pronoun is intensive?': 'An intensive pronoun only adds emphasis.\nThink: what happens to a sentence when you remove a word that only adds emphasis?\nLike this: \"The rav himself came\" and \"The rav came\".',
-    'What is wrong with "Benny and myself took the photos"?': 'Hide Benny: \"___ took the photos.\"\nWhich pronoun would you use alone? Myself needs a doer earlier in the sentence.\nLike this: \"Dov and myself ran\" sounds wrong as \"myself ran\".' });
+    'What is wrong with "Benny and myself took the photos"?': 'Hide Benny: \"___ took the photos.\"\nWhich pronoun would you use alone? Myself needs I earlier in the sentence.\nLike this: \"Dov and myself ran\" sounds wrong as \"myself ran\".' });
   HOW('LANG.GRAM.L07.03', {
     '"If a player practices, you get better." What is the problem?': 'Who does the first part talk about? Who does the second part talk about?\nAre they the same person, or does it switch?\nLike this: \"When a boy reads, you learn\" switches from a boy to you.',
     '"Each boy brought ___ camera." Which word keeps the number right?': 'Each boy means one boy at a time.\nPick the word that fits one boy.\nLike this: \"Every rebbi read ___ list\": one rebbi.',
