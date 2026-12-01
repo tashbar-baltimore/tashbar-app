@@ -24,7 +24,7 @@
     say: 'Say it with me!',
     trace: 'Trace it with your finger.',
     traced: 'Beautiful! Press Next.',
-    hear: 'Listen. Run through the one you hear.',
+    hear: 'Listen. Run through the one you hear.', hearW: 'Read it. Run through the one that says it.',
     look: 'Listen. Find it. Watch out for its look-alikes!',
     name: 'Read it. Run to its name or sound.',
     build: 'Build what you hear, piece by piece.',
@@ -159,7 +159,8 @@
   function stars(n) { return n >= 3 ? '⭐⭐⭐' : n === 2 ? '⭐⭐' : n === 1 ? '⭐' : '☆'; }
   function worldOf(lid) { var lv = D.level(lid); return lv ? lv.world : 'W1'; }
   function playable(lid) { var w = worldOf(lid); return S.test || clipsReady(w); }
-  function save() { if (S.stand) return; post({ t: 'save', p: LE.pack(S.p) }); }
+  function save() { if (S.stand) return; var p = LE.pack(S.p); if (JSON.stringify(p).length > LE.MAX_SAVE) { delete p.r; p.bs = {}; p.sw = ''; }   /* never let the app drop a save for its size */
+    post({ t: 'save', p: p }); }
 
   /* ================= STAND-IN ART, drawn in code (PART 3.6): clean shapes and gradients until the pictures arrive ================= */
   function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -590,7 +591,7 @@
       '<div class="md-card' + tabletStyle() + '">' + (zu ? '<img src="' + zu + '" alt="Zeidy Shlomo waves" style="width:min(170px,30vw);margin:-8px auto 0">' : '') + K.pill('subj', w.name) +
       w.story.map(function (l) { return '<p class="md-line">' + E(l) + '</p>'; }).join('') + '<div class="md-row">' + K.main(T.letsGo, 'data-md="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
     S.storyGo = go; w.story.forEach(function (l) { say(l, { drop: 1 }); }); }
-  function startLevel(lid) { if (!playable(lid)) return title(); var wl = D.worlds.filter(function (x) { return x.id === worldOf(lid); })[0];
+  function startLevel(lid) { if (!playable(lid)) return title(); if (RUN) stopRun(); var wl = D.worlds.filter(function (x) { return x.id === worldOf(lid); })[0];
     if (wl && wl.story && (S.p.sw || '').indexOf(wl.id) < 0) { return storyScreen(wl, function () { S.p.sw = (S.p.sw || '') + wl.id; save(); startLevel(lid); }); }
     S.p.cur = lid; var now = Date.now();
     var run = new LE.Run(S.p, lid, now, { focus: S.focus }); runScene({ run: run, lid: lid }); }
@@ -605,7 +606,7 @@
     if (o.run && o.run.plan.meet.length) { RUN.learned = o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
   function hud() { var h = document.getElementById('hud'); if (!h || !RUN) return; var lv = D.level(RUN.lid);
     h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : lv.title) + (RUN.phase ? K.pill('now', RUN.phase) : '') + (RUN.phase === T.boss ? K.pill('prog', 'Seals ' + (RUN.seals || 0) + ' of 7') : '') + '</div><div class="md-hudr">' +
-      (RUN.place ? '' : K.pill('prog', Math.min(RUN.n + 1, Math.max(RUN.total, RUN.n + 1)) + ' of ' + Math.max(RUN.total, RUN.n + 1))) + K.pill('rank', '✨ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
+      (RUN.place ? '' : RUN.total && RUN.n >= RUN.total ? K.pill('now', 'Bonus gate ' + (RUN.n - RUN.total + 1)) : K.pill('prog', (RUN.n + 1) + ' of ' + Math.max(1, RUN.total))) + K.pill('rank', '✨ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
   function comboCol() { var k = Math.min(RUN.combo, 10) / 10; return 'hsl(' + Math.round(48 - k * 26) + ',95%,' + Math.round(80 - k * 18) + '%)'; }
   function tip(t) { var el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
   var ticking = false;
@@ -636,14 +637,14 @@
     rows.forEach(function (r, k) { var row = { z: 30 + k * 11, tabs: [] },   /* each beat's pieces come into view after the last beat is built: room to read them */ n = r.choices.length, lanes = n === 2 ? [-1, 1] : [-1, 0, 1];
       r.choices.forEach(function (c, i) { var t = new PX.Container(), pk = gold ? 'gold' : g.glow && c.right ? 'glow' : 'stone', bg, gl = new PX.Sprite(G.tx.glow);
         if (G.PLQ) { var pt = G.PLQ[pk]; bg = new PX.NineSlicePlane(pt, 120, 110, 120, 110); bg.scale.set(0.42); bg.width = 268 / 0.42; bg.height = 212 / 0.42; bg.position.set(-134, -106); } else { bg = new PX.Sprite(TX[pk === 'stone' ? 'plaque' : pk === 'gold' ? 'plaqueGold' : 'plaqueGlow']); bg.anchor.set(0.5); bg.scale.set(0.8); } gl.anchor.set(0.5); gl.blendMode = PX.BLEND_MODES.ADD; gl.visible = false;
-        var label = c.he ? txt(c.he, true, 110, gold ? '#5B2C00' : '#45220A', 1) : txt(c.label || '', false, c.label && c.label.length > 14 ? 38 : c.label && c.label.length > 7 ? 44 : 56, gold ? '#5B2C00' : '#45220A', 1);
-        if (!c.he && c.label && c.label.length > 14) { label.style.wordWrap = true; label.style.wordWrapWidth = 236; label.style.lineHeight = 42; }   /* a rule (World 4) wraps onto two lines */ label.y = c.he ? 6 : 0; var lw = label.width, lh2 = label.height; if (lw > 224 || lh2 > 176) label.scale.set(Math.min(224 / lw, 176 / lh2));   /* a long sound (av-raw-hawm) shrinks to fit its plaque */ t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
+        var label = c.he ? txt(c.he, true, 110, gold ? '#5B2C00' : '#45220A', 1) : txt(c.label || '', false, c.label && c.label.length >= 12 ? 38 : c.label && c.label.length > 7 ? 44 : 56, gold ? '#5B2C00' : '#45220A', 1);
+        if (!c.he && c.label && c.label.length >= 12) { label.style.wordWrap = true; label.style.wordWrapWidth = 236; label.style.lineHeight = 42; }   /* a rule (World 4) wraps onto two lines */ label.y = c.he ? 6 : 0; var lw = label.width, lh2 = label.height; if (lw > 224 || lh2 > 176) label.scale.set(Math.min(224 / lw, 176 / lh2));   /* a long sound (av-raw-hawm) shrinks to fit its plaque */ t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
       g.rows.push(row); });
     g.rowsData = rows; return g; }
   /* he can hear the rabbi's clip: the panel shows only 🔊. He cannot (sound off, muted, or the clip missing): the sound is written out, so the gate is still real reading, never a guess (audit 2026-12-01) */
   function needClipText(G1) { if (G1.prompt && G1.prompt.clip && BUF[G1.prompt.clip] && !AU.muted) return ''; return G1.prompt && G1.prompt.text || ''; }
   function gateSpeak(G1, g) { var stale = function () { return !RUN || g.crossed; }, it = D.items[G1.item];
-    var kk = D.items[G1.item] && D.items[G1.item].kind === 'order' ? 'order' : G1.kind, first = !RUN.seenKind[kk]; RUN.seenKind[kk] = 1; var line = T[kk];
+    var kk = D.items[G1.item] && D.items[G1.item].kind === 'order' ? 'order' : G1.kind, first = !RUN.seenKind[kk]; RUN.seenKind[kk] = 1; var line = (kk === 'hear' || kk === 'look') && needClipText(G1) ? T.hearW : T[kk];   /* the sound is written out (no clip to hear): say so */
     if (first || RUN.focus) { tip(line); say(line, { stale: stale, drop: 1 }); } else tip(line);
     if (RUN.focus && G1.kind === 'mean') (G1.choices || []).forEach(function (c) { if (c.label && !/[\u0590-\u05FF]/.test(c.label)) say(c.label, { stale: stale }); });   /* Calm run reads each English meaning aloud (plain English words, never a sound spelling) */
     if (G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look') hear(G1.prompt.clip, { stale: stale }); }

@@ -115,6 +115,16 @@ An independent auditor played every world and simulated boys for 60-90 days. Fix
 - **Phone:** the answer plaques fill the width and always fit on the screen.
 - **The rebbe's view** reads the compact save with the game's own engine.
 
+## Re-score after the fixes (2026-12-01)
+A second fresh reviewer re-ran everything: fun 4, teaches 4, special ed 4, beauty 4, smooth 4, calm 4, answers 5, picture rules 5, speed 4. Then fixed:
+- **The save:** a folded level keeps its weak sounds' own records (a weak sound is never read as strong), and folds again when new strong records pile up after the finale; the game never sends a save the app would refuse for size.
+- **No more stalls:** a miss moves a sound one step back (not two); a level also counts as done after 5 runs at 80% right or better; finishing a level that way opens the next one.
+- **After the finale:** Play goes to the review level, in any world, with the most sounds due.
+- **The run counter** keeps its goal; gates that come again are "Bonus gate" 1, 2...
+- **A written-out sound** says "Read it. Run through the one that says it."
+- **Never the same gate kind 3 times in a row**, even in the first nekuda level.
+- Group names of 12+ letters wrap on two lines; starting a level always clears the last run.
+
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).

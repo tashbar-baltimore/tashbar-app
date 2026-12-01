@@ -22,7 +22,7 @@
 
   /* ---------------- progress (saved on his record) ---------------- */
   function fresh() { return { v: 1, it: {}, lv: {}, cur: '', fm: 0, rn: '', pl: 0, n: 0, lt: 0, bs: {}, tr: '', sw: '', wc: '' }; }
-  function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.fd = +p.fd || 0; P.zb = +p.zb || 0; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0;
+  function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.fd = +p.fd || 0; P.zb = +p.zb || 0; if (Array.isArray(p.cr) && p.cr.length === 4 && D.level(p.cr[0])) P.cr = [p.cr[0], p.cr[1] | 0, p.cr[2] | 0, p.cr[3] | 0]; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0;
       /* the fun layer (part 2): light he has collected, his best streak on each level, the trail he runs with */
       P.sw = typeof p.sw === 'string' ? p.sw.replace(/[^W0-9]/g, '').slice(0, 24) : ''; P.wc = typeof p.wc === 'string' ? p.wc.replace(/[^W0-9]/g, '').slice(0, 24) : '';   /* worlds he has been told the story of, worlds he has finished */
       P.lt = Math.max(0, Math.min(99999, +p.lt || 0)); P.tr = typeof p.tr === 'string' ? p.tr.slice(0, 12) : ''; if (p.bs && typeof p.bs === 'object') { P.bs = {}; Object.keys(p.bs).forEach(function (k) { if (D.level(k)) P.bs[k] = Math.max(0, Math.min(999, p.bs[k] | 0)); }); } }
@@ -54,7 +54,7 @@
     var s = Math.min(5, x.s + 1); if (s >= 3 && x.rd === today && x.s < 3) s = x.s >= 2 ? 2 : s;
     var gap = x.s >= 5 ? GAP[6] : GAP[s] || GAP[1]; if (s === 2 && x.s === 2) gap = GAP[2];
     x.s = s; x.due = minOf(now + gap); x.rd = today; put(P, id, x); return x.s; }
-  function wrong(P, id, now) { var x = st(P, id); x.met = 1; x.s = x.s >= 3 ? x.s - 2 : Math.max(0, x.s - 1); x.due = minOf(now); x.miss = Math.min(99, x.miss + 1); put(P, id, x); return x.s; }
+  function wrong(P, id, now) { var x = st(P, id); x.met = 1; x.s = Math.max(0, x.s - 1);   /* one step back (re-score 2026-12-01: two steps made strong boys stall for weeks) */ x.due = minOf(now); x.miss = Math.min(99, x.miss + 1); put(P, id, x); return x.s; }
   function due(P, id, now) { var x = st(P, id); return x.met && x.due <= minOf(now); }
 
   /* ---------------- levels, stars, what is open ---------------- */
@@ -67,15 +67,19 @@
   function placed(P, lid) { return !!((P.lv[lid] | 0) & 1); }
   /* a level is open when it is the first, he was placed there, or the level before reached 2 stars once (flag 4: it stays open) */
   function open(P, lid) { var L = allLevels(), i = L.map(function (l) { return l.id; }).indexOf(lid); if (i < 0) return false; if (i === 0) return true;
-    if ((P.lv[lid] | 0) & 5) return true; return stars(P, L[i - 1].id) >= 2; }
-  function opened(P) { var L = allLevels(); for (var i = 1; i < L.length; i++) if (!((P.lv[L[i].id] | 0) & 4) && stars(P, L[i - 1].id) >= 2) P.lv[L[i].id] = (P.lv[L[i].id] | 0) | 4; }
+    if ((P.lv[lid] | 0) & 5) return true; return stars(P, L[i - 1].id) >= 2 || !!((P.lv[L[i - 1].id] | 0) & 32); }
+  function opened(P) { var L = allLevels(); for (var i = 1; i < L.length; i++) if (!((P.lv[L[i].id] | 0) & 4) && (stars(P, L[i - 1].id) >= 2 || (P.lv[L[i - 1].id] | 0) & 32)) P.lv[L[i].id] = (P.lv[L[i].id] | 0) | 4; }
   /* the level he plays when he presses Play: the first open level that is not yet at 2 stars */
   /* a level is DONE (flag 32) once he has played it to 2 stars: Play walks forward in order, review levels and Great Gates included, and never
      sends him back because one old sound slipped (that sound comes back as a due review inside his runs) (audit 2026-12-01) */
   function done(P, lid) { return !!((P.lv[lid] | 0) & 32); }
   function current(P) { var L = allLevels(); opened(P); var todo = function (id) { return open(P, id) && !done(P, id) && !placed(P, id); };
     if (P.cur && D.level(P.cur) && todo(P.cur)) return P.cur;
-    for (var i = 0; i < L.length; i++) { if (todo(L[i].id)) return L[i].id; } var last = null; L.forEach(function (l) { if (open(P, l.id)) last = l.id; }); return last || L[0].id; }
+    for (var i = 0; i < L.length; i++) { if (todo(L[i].id)) return L[i].id; }
+    /* every level done (after the finale): Play goes to the review level, in any world, with the most sounds due, so he keeps reviewing the
+       whole midbar instead of replaying the last level (re-score 2026-12-01) */
+    var now = Date.now(), best = null, bn = -1; L.forEach(function (l) { if (!l.review || !open(P, l.id)) return; var n = l.items.filter(function (it) { return due(P, it, now); }).length; if (n > bn) { bn = n; best = l.id; } });
+    if (best) return best; var last = null; L.forEach(function (l) { if (open(P, l.id)) last = l.id; }); return last || L[0].id; }
   function stepIndex(step) { return D.steps.indexOf(step); }
   function levelStepIndex(lid) { var lv = D.level(lid); if (!lv) return -1; if (!lv.review) return stepIndex(lv.step);
     var m = -1; lv.from.forEach(function (f) { m = Math.max(m, stepIndex(D.level(f).step)); }); return m; }
@@ -137,6 +141,7 @@
     if (o.avoid && ks.length > 1 && ks[0] === o.avoid) kind = ks[1];
     if (it.kind === 'rule') kind = 'rule'; if (it.kind === 'phrase') kind = 'mean'; if (it.kind === 'order') kind = 'build';   /* World 5 */   /* World 4: he reads the lesson's word and runs to the lesson's rule for it */
     if (kind === 'build' && it.kind !== 'syl' && it.kind !== 'order' && !(it.kind === 'word' && it.tiles)) kind = 'name';
+    if (o.avoid && kind === o.avoid && !o.kind && (kind === 'hear' || kind === 'name' || kind === 'look')) kind = kind === 'hear' ? 'name' : 'hear';   /* never the same kind 3 times in a row */
     var g = { item: id, kind: kind, step: step, glow: step <= 1 || !!o.hint, magnet: step <= 1 || !!o.hint, phase: o.phase || 'run', world: wid };
     if (kind === 'build' && it.kind === 'syl' && pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).length < 2) kind = 'name';
     if (kind === 'build' && it.kind === 'word' && wordParts(lid, it, n, R).some(function (r) { return r.length < 2; })) kind = 'name';   /* too few nekudos taught yet to build with */
@@ -218,12 +223,17 @@
     if (avoid && this.q.length > 1) { var self = this, swap = -1; for (var qi = 1; qi < this.q.length && swap < 0; qi++) { var it0 = D.items[this.q[0].item], itq = D.items[this.q[qi].item];
         var k0 = kindsFor(this.q[0].item, this.q[0].step, D.level(this.lid).world), kq = kindsFor(this.q[qi].item, this.q[qi].step, D.level(this.lid).world);
         if (it0 && itq && k0.length === 1 && k0[0] === avoid && !(kq.length === 1 && kq[0] === avoid) && this.q[qi].phase === this.q[0].phase) swap = qi; } if (swap > 0) { var tmp = this.q[0]; this.q[0] = this.q[swap]; this.q[swap] = tmp; } }   /* Worlds 4-5: an item with only one kind of gate waits if another kind can come first */
-    do { g = this.q.shift(); if (!g) return null; G = gate(this.P, this.lid, g.item, g.step, { R: this.R, focus: this.plan.focus, phase: g.phase, hint: g.hint, avoid: avoid, kind: g.kind }); }
-    while ((G.parts ? G.parts : [G]).some(function (p) { return p.choices.length < 2; }));
+    var self2 = this, bad = function (X) { return (X.parts ? X.parts : [X]).some(function (p) { return p.choices.length < 2; }); },
+      mk = function (q) { return gate(self2.P, self2.lid, q.item, q.step, { R: self2.R, focus: self2.plan.focus, phase: q.phase, hint: q.hint, avoid: avoid, kind: q.kind }); };
+    /* the same kind a third time only if no gate waiting in this part of the run can be another kind */
+    if (avoid) for (var qa = 0; qa < Math.min(4, this.q.length); qa++) { var cand = this.q[qa]; if (cand.phase !== this.q[0].phase) break; var GC = mk(cand);
+      if (!bad(GC) && (GC.kind !== avoid || GC.kind === 'rule' || GC.kind === 'mean')) { this.q.splice(qa, 1); g = cand; G = GC; break; } }
+    if (!G) do { g = this.q.shift(); if (!g) return null; G = mk(g); } while (bad(G));
     G.isNew = !!g.isNew; G.easy = !!g.easy; G.hint = !!g.hint; this.lastKinds.unshift(G.kind); this.lastKinds.length = 2; this.cur = G; return { gate: G }; };
   /* answer: ok true/false; helped: the glowing lane pulled him in (not right, not a miss). Returns what to show. */
   Run.prototype.answer = function (G, ok, now, helped) { var id = G.item, P = this.P, out = { ok: ok, item: id, card: null, ev: null };
     if (helped) { this.helped[id] = 1; out.helped = true; this.log.push([id, 'help']); return out; }
+    if (!G.glow && G.phase !== 'gold') { this.tot = (this.tot || 0) + 1; if (ok) this.rt = (this.rt || 0) + 1; }   /* his own answers on this level (not the guided first gates, not the Gold Rush) */
     if (ok) { right(P, id, now); this.miss[id] = 0; out.ev = { id: id, ok: true, first: !this.missed[id] }; }
     else { wrong(P, id, now); this.clean = false; this.missed[id] = 1; var m = this.miss[id] = (this.miss[id] || 0) + 1; out.card = card(G, id); out.ev = { id: id, ok: false, first: false };
       var room = this.done < (this.plan.focus ? 14 : 24);
@@ -233,7 +243,12 @@
     if (G.hint && this.hintFor === id) { this.reteach.push(id); this.q.splice(Math.min(1, this.q.length), 0, { item: id, step: 1, phase: 'run', easy: 1 }); this.hintFor = null; }
     this.done++; this.log.push([id, ok ? 1 : 0]); return out; };
   Run.prototype.finish = function (now) { var P = this.P, lid = this.lid, x = P.lv[lid] | 0;
-    if (this.clean && this.done >= 5) P.lv[lid] = x | 2; P.n++; if (stars(P, lid) >= 2) { P.lv[lid] = (P.lv[lid] | 0) | 32; var nx = current(P); P.cur = nx; } else P.cur = lid;
+    if (this.clean && this.done >= 5) P.lv[lid] = x | 2; P.n++;
+    /* his record on the level he is on: after 5 runs at 80% right or better it counts as done even if a sound or two is not strong yet;
+       those come back as reviews in his next runs (re-score 2026-12-01: some boys played one level 50-100 times) */
+    var cr = Array.isArray(P.cr) && P.cr[0] === lid ? P.cr : [lid, 0, 0, 0]; cr = [lid, cr[1] + 1, cr[2] + (this.rt || 0), cr[3] + (this.tot || 0)]; P.cr = cr;
+    var steady = cr[1] >= 5 && cr[3] >= 20 && cr[2] >= 0.8 * cr[3];
+    if (stars(P, lid) >= 2 || (steady && stars(P, lid) >= 1)) { P.lv[lid] = (P.lv[lid] | 0) | 32; var nx = current(P); P.cur = nx; } else P.cur = lid;
     return { stars: stars(P, lid), level: lid }; };
   /* the "How to do it" card (PART 2.5): the item, what to notice (glowing), one line of 12 words or fewer, its sound */
   function card(G, id) { var it = D.items[id], pick = (G.choices || []).filter(function (c) { return !c.right; })[0];
@@ -273,9 +288,13 @@
        2. fold whole levels whose sounds are all strength 4+ (then 3+, then any) into the level's MASTERED flag (8), earliest levels first */
     if (s.length > max) { noR = true; s = write(); }
     var L = allLevels();
-    [4, 3, 0].forEach(function (need) { var strongIn = function (l) { return l.items.every(function (i) { var a = it[i]; return a ? (a[0] | 0) >= need : true; }); };
-      for (var k = 0; k < L.length && s.length > max; k++) { var l = L[k]; if ((out.lv[l.id] | 0) & 8 || !strongIn(l) || !l.items.every(function (i) { return it[i] || folded(out, i); })) continue;
-        out.lv[l.id] = (out.lv[l.id] | 0) | 8; out.fd = minOf(Date.now()); l.items.forEach(function (i) { delete it[i]; }); s = write(); } });
+    /* a level whose sounds he has all met is FOLDED (flag 8): its strong records (strength 4+, then 3+) are dropped and read back as strength 4;
+       a weak sound keeps its own record, so it stays weak and keeps coming back (re-score 2026-12-01: never mark a weak sound strong).
+       A folded level is folded again whenever new strong records pile up in it (after the finale he keeps playing). */
+    [4, 3].forEach(function (need) {
+      for (var k = 0; k < L.length && s.length > max; k++) { var l = L[k]; if (!l.items.every(function (i) { return it[i] || folded(out, i); })) continue;
+        var drop = l.items.filter(function (i) { var a = it[i]; return a && (a[0] | 0) >= need; }); if (!drop.length && (out.lv[l.id] | 0) & 8) continue;
+        out.lv[l.id] = (out.lv[l.id] | 0) | 8; out.fd = minOf(Date.now()); drop.forEach(function (i) { delete it[i]; }); s = write(); } });
     return out; }
 
   var LE = { MIN: MIN, DAY: DAY, GAP: GAP, MAX_SAVE: MAX_SAVE, NEW_MAX: NEW_MAX, fresh: fresh, load: load, st: st, met: met, strength: strength, meet: meet, right: right, wrong: wrong, due: due,
