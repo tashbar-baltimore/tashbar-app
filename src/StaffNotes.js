@@ -26,6 +26,10 @@ function sgdStates_(only) { var o = {}; msRows_('state').forEach(function (r) { 
 function sgdCatalog_() {
   var out = [], seen = {};
   try { tmCatalog_().forEach(function (x) { if (seen[x.id]) return; seen[x.id] = 1; out.push([x.id, x.name, x.subj, x.level]); }); } catch (e) {}
+  /* HoS 2026-12-01 ("do whatever you think"): Social Studies and Computing are on every boy's standard Independent Study list
+     (ClassesBucket.js YC.AUTO), so a teacher can find and give them too: every BUILT lesson of the two, Kindergarten to Grade 8 (Levels 1-9), in teaching order (plList_, plBuilt_) */
+  try { var bu = {}; plBuilt_().forEach(function (id) { bu[id] = 1; });
+    [['SOC', 'SS'], ['COMP', 'COMP']].forEach(function (k) { (plList_(k[0]) || []).forEach(function (y) { var id = String(y[0] || ''); var lv = plMathLevel_(id); if (!bu[id] || seen[id] || !(lv >= 1 && lv <= 9)) return; seen[id] = 1; out.push([id, String(y[1] || id), k[1], lv]); }); }); } catch (e) {}
   try { var L = sgpKodeshLessons_(); Object.keys(L.order).forEach(function (k) { L.order[k].forEach(function (id) { if (seen[id]) return; seen[id] = 1; out.push([id, L.names[id] || id, 'LK:' + k, plMathLevel_(id)]); }); }); } catch (e) {}
   return out;
 }
