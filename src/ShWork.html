@@ -83,6 +83,7 @@ function lockText(P){ return P.list?`Finish ${P.left} more thing${P.left===1?'':
 K.today=function(){ const ws=worlds(), P=plan(ws); return {done:P.done,total:P.total||ROUNDS,left:P.left,open:!!P.open,list:!!P.list,line:P.rounds.length?(P.open?'All your work is done today!':P.done+' of '+(P.total||ROUNDS)+' done today'):'',lock:P.open?'':lockText(P)}; };
 
 /* ---------- server calls this place needs (the old hidden home used to make them) ---------- */
+K.redrawWork=()=>redraw();
 function redraw(){ try{ if(K.open.indexOf('work')>=0) K.body('work',workHTML()); if(K.open.indexOf('map')>=0) K.body('map',mapHTML()); }catch(e){ console.error('ShWork redraw',e); } }
 function askList(){ const s=sid(); if(!s) return Promise.resolve(); return K.call('tdlToday').then(d=>{ if(sid()===s) W.tdl[s]={d:d&&d.on?d:null,at:Date.now()}; }).catch(()=>{}); }
 function askDesk(force){ const s=st(); if(!s) return Promise.resolve(); if(!force&&W.desk&&W.desk.sid===s.id&&Date.now()-W.deskAt<180000) return Promise.resolve();
@@ -208,7 +209,9 @@ function workHTML(){ const ws=worlds(), P=plan(ws), pk=pick(ws), T=P.total||ROUN
  else if(pk&&pk.now) now=nowCard(pk,pk.now,pk.name,'Start',P.open?'Your work is done. Keep climbing!':'');
  else now=`<section class="shk-card shw-card shw-now" aria-label="Do this now"><div class="shw-k">${pill('prog','All clear')}</div><h2>${M()?'Every subject is cleared!':'Your map is almost ready!'}</h2><p>${M()?'Your rebbe or teacher opens your next unit.':'Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.'}</p></section>`;
  const todayCard=`<section class="shk-card shw-card shw-today"><div class="shw-head"><div>${head}</div>${pill('prog',P.rounds.length?P.done+' of '+T+' done':'All clear')}</div><p>${E(why)}</p><div class="shw-rows">${rows}</div>${chest}</section>`;
- return `<div class="shw-wrap">${now}${todayCard}${pathHTML()}${rebbeHTML()}${moreWorkHTML()}</div>`; }
+ /* the Canteen Crew's work (src/ShPlaces.html SHK.crewCard): only for a boy on the crew; the orders open only in canteen hours */
+ const crew=(typeof K.crewCard==='function'&&K.crewCard())||'';
+ return `<div class="shw-wrap">${now}${todayCard}${crew}${pathHTML()}${rebbeHTML()}${moreWorkHTML()}</div>`; }
 /* TODAY'S PATH (Pathfinder D): only boys the server sends a path to (TEST- boys today). Kodesh first, one stop per subject, a booster stop last. */
 function pathHTML(){ const d=pfdData(), s=st(); if(!d||!Array.isArray(d.stops)||!d.stops.length||!s) return '';
  const playable=id=>{ try{ return !!((typeof GEN!=='undefined'&&GEN[id])||(typeof BANK_ALL!=='undefined'&&BANK_ALL[id])); }catch(e){ return false; } };
@@ -292,12 +295,14 @@ function noMapHTML(){ const lv=findLevels();
  return `<div class="shw-wrap"><section class="shk-card shw-card"><h2>🗺️ Your map is almost ready!</h2><p>Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.</p><div class="shw-act">${lv?L().quiet('Find my levels','data-shw="levels"'):''}${L().quiet('My subjects','data-shw="subjects"')}</div></section></div>`; }
 function mapHTML(){ const ws=worlds(); if(!ws.length) return noMapHTML();
  const p=pick(ws), w=curWorld(ws); W.world=w.k; const left=toBoss(w), K2=k2(ws);
- const unit=`<section class="shk-card shw-card shw-unit"><b>${badge(w.k,'shw-badge')||w.icon+' '}${E(w.unitName)}</b><div class="shw-k" style="margin-top:6px">${pill('subj',w.name+' · Level '+w.level)}${w.now?(left?pill('prog',left+' to the boss'):pill('now','Boss now!')):pill('prog','Cleared')}</div><div class="shw-act" style="margin-top:8px">${L().quiet(ws.length>1?'Change subject':'My subjects','data-shw="subjects"','tlk-small')}${K2?'':L().quiet('Skill tree','data-shw="tree"','tlk-small')}${L().quiet('All my lessons','data-shp="lessons"','tlk-small')}</div></section>`;
+ /* ONE DOOR (docs/ONE-DOOR.md): Torah Tracks, My Library, the Workshop and the Arena live here, in My learning, and nowhere else */
+ const more=(K.inside?K.inside('map'):[]).map(d=>{ const t=K.placeTag(d.id); return t?L().quiet(d.name,t.attrs,'tlk-small'):''; }).join('');
+ const unit=`<section class="shk-card shw-card shw-unit"><b>${badge(w.k,'shw-badge')||w.icon+' '}${E(w.unitName)}</b><div class="shw-k" style="margin-top:6px">${pill('subj',w.name+' · Level '+w.level)}${w.now?(left?pill('prog',left+' to the boss'):pill('now','Boss now!')):pill('prog','Cleared')}</div><div class="shw-act" style="margin-top:8px">${L().quiet(ws.length>1?'Change subject':'My subjects','data-shw="subjects"','tlk-small')}${K2?'':L().quiet('Skill tree','data-shw="tree"','tlk-small')}${L().quiet('All my lessons','data-shp="lessons"','tlk-small')}${more}</div></section>`;
  return `<div class="shw-map"><aside class="shw-side">${goalHTML(w,p&&w.k===p.k)}${unit}</aside>${trailHTML(w)}</div>`; }
 function intro(){ try{ const s=sid(), key='shw-zoom:'+s+':'+new Date().toDateString(); if(!s||W.zoom===key) return; W.zoom=key; try{ if(localStorage.getItem(key)) return; localStorage.setItem(key,'1'); }catch(e){}
  const t=document.querySelector('#shk-map .shw-trail'); if(t) t.classList.add('shw-intro'); }catch(e){} }
 function scrollToNow(){ try{ const pg=document.getElementById('shk-map'), n=pg&&pg.querySelector('.shw-stop.s-now'); if(!n) return; const r=n.getBoundingClientRect(), want=r.top+pg.scrollTop-pg.clientHeight*0.45; if(want>0) pg.scrollTop=Math.round(want); }catch(e){} }
-function openMap(){ css(); refreshMap(); K.page({id:'map',world:'k',scene:'ycw-k-trail',title:'My map',icon:'ycw-ic-trail',body:mapHTML(),onClose:()=>{ stopSay(); }});
+function openMap(){ css(); refreshMap(); K.page({id:'map',world:'k',scene:'ycw-k-trail',title:'My learning',icon:'ycw-ic-trail',body:mapHTML(),onClose:()=>{ stopSay(); }});
  scrollToNow(); intro(); }
 function lockMsg(b,id){ const tr=b.closest('.shw-trail'); if(!tr) return; tr.querySelectorAll('.shw-msg').forEach(x=>x.remove()); const n=nm(id), w=curWorld(worlds());
  const el=document.createElement('div'); el.className='shw-msg'; el.setAttribute('role','status'); const at=b.closest('.shw-at')||b; el.style.left=at.style.left; el.style.top=(parseFloat(at.style.top)+40)+'px';
@@ -392,7 +397,7 @@ K.place({id:'work',name:'My work',world:'k',icon:'ycw-ic-work',scene:'ycw-k-stud
  sub:()=>{ const ws=worlds(), P=plan(ws), r=P.rounds.find(x=>!x.won&&x.w); return r?nm(r.w.now)[0]:P.open?'All your work is done today!':''; },
  pill:()=>{ const t=K.today(); return t.left&&!t.open?pill('now','Do this now'):pill('prog',t.open?'All done':t.line); },
  open:()=>{ css(); K.page({id:'work',world:'k',scene:'ycw-k-study',title:'My work',icon:'ycw-ic-work',body:workHTML()}); refreshWork(); bigShout(); }});
-K.place({id:'map',name:'My map',world:'k',icon:'ycw-ic-trail',scene:'ycw-k-trail',order:2,
+K.place({id:'map',name:'My learning',world:'k',icon:'ycw-ic-trail',scene:'ycw-k-trail',order:2,
  show:()=>K.on(),
  sub:()=>{ const ws=worlds(), w=curWorld(ws); return w?w.name+' · Level '+w.level:'Your map is almost ready'; },
  pill:()=>{ const w=curWorld(worlds()); return w&&w.now?pill('prog',toBoss(w)+' to the boss'):''; },

@@ -1,6 +1,6 @@
 # New Lessons board, Round 2 (HoS 2026-11-29)
 
-Updated 2026-12-01 15:10 UTC (coordinator pass 14)
+Updated 2026-12-01 18:15 UTC (coordinator pass 15)
 
 > **Round 2 is on (HoS 2026-11-29).** Only sessions running the Round 2 master prompt (PROMPTS.md) claim rows. A session running the old Round 1 Builder prompt stops now: its prompt is retired.
 
@@ -105,14 +105,14 @@ Updated 2026-12-01 15:10 UTC (coordinator pass 14)
 | G6-LANG.USE | 6 | LANG.USE.L07 | 2 | 0 | DONE | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 13:04 | The unit (2 lessons) is live (#1085) |
 | G6-WRIT.ESSAY | 6 | WRIT.ESSAY.L07 | 7 | 5 of 7 (UPGRADE) | OPEN (stale since 08:43) | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 08:43 | Claimed 08:43; no work branch since: free to take over |
 | G6-WRIT.PARA | 6 | WRIT.PARA.L07 | 10 | 8 of 10 (UPGRADE) | DONE | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 14:24 | Unit complete (10 of 10): #1099, #1114, #1121 live |
-| G6-WRIT.RES | 6 | WRIT.RES.L07 | 4 | 0 | TAKEN | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-12-01 10:26 | #1102: coordinator fixed it (pass 13) and merged main (pass 14); waits for its test |
+| G6-WRIT.RES | 6 | WRIT.RES.L07 | 4 | 0 | DONE | https://claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM | 2026-12-01 12:02 | 4 lessons live (#1102) |
 | G6-SS.GEO | 6 | SS.GEO.L07 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 12:34 | 1 of 1 live (#1105) |
 | G6-SS.HIST | 6 | SS.HIST.L07 | 4 | 4 of 4 (UPGRADE) | OPEN (stale since 10:41) | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 10:41 | Claimed 10:41; no work branch since (that session now holds G7-READ.COMP): free to take over |
 | G6-SS.JHIST | 6 | SS.JHIST.L07 | 1 | 1 of 1 (UPGRADE) | DONE | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 11:42 | 1 of 1 live (#1110) |
-| G6-SCI.LAND | 6 | SCI.LAND.L07 | 4 | 0 | TAKEN | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 14:33 | #1119 in tests |
+| G6-SCI.LAND | 6 | SCI.LAND.L07 | 4 | 0 | DONE | https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY | 2026-12-01 17:33 | Live (#1119) |
 | G7-READ.COMP | 7 | READ.COMP.L08 | 11 | 10 of 11 (UPGRADE) | TAKEN | https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv | 2026-12-01 12:42 | Claimed |
-| G7-READ.LIT | 7 | READ.LIT.L08 | 5 | 4 of 5 (UPGRADE) | TAKEN | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 13:48 | Claimed |
-| G7-READ.VOC | 7 | READ.VOC.L08 | 8 | 6 of 8 (UPGRADE) | OPEN | | | |
+| G7-READ.LIT | 7 | READ.LIT.L08 | 5 | 4 of 5 (UPGRADE) | TAKEN | https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3 | 2026-12-01 18:01 | Unit built (5 of 5): batch 1 #1138, batch 2 #1140 in tests |
+| G7-READ.VOC | 7 | READ.VOC.L08 | 8 | 6 of 8 (UPGRADE) | TAKEN | https://claude.ai/code/session_01WBvMWzx3Td2o7pL3bLtjDf | 2026-12-01 16:48 | Claimed 15:32; work branch moving (16:48) |
 | G7-LANG.GRAM | 7 | LANG.GRAM.L08 | 3 | 0 | OPEN | | | |
 | G7-LANG.MECH | 7 | LANG.MECH.L08 | 2 | 0 | OPEN | | | |
 | G7-LANG.SENT | 7 | LANG.SENT.L08 | 2 | 0 | OPEN | | | |
