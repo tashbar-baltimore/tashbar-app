@@ -58,7 +58,7 @@ Names (Shmuli, Eli, Abba, Pita, Zeidy, Hop) are taught by the cover and the firs
 ## Word lists (batch 3)
 - **The Cake Mistake:** Shmuli, and, Abba, bake, a, cake, can, mix, Hop, sniff, it, is, big, Zeidy, will, like, then, made, jump, at, the, bam, fell, flat, no, said, mess, came, in, with, smile, I, pancake. Heart words: a, the, is, said, no, I.
 - **Rain on the Sukkah:** it, is, Sukkos, Shmuli, and, Eli, made, a, chain, the, green, red, they, hang, up, then, rain, came, drip, we, must, wait, said, Abba, did, not, like, at, last, no, rainbow, sat, in, sukkah (a story word, tap for its meaning), had, big, meal, fell, on, I, he. Heart words: the, a, is, they, we, said, no, I, he.
-- **The Party in the Barn:** Zeidy, had, a, party, at, the, farm, Shmuli, Eli, and, Abba, ran, to, corn, jam, for, all, go, in, barn, said, with, wink, was, dark, held, then, corner, goat, baby, can, pet, it, is, so, soft, this, best. Heart words: the, a, to, go, said, was, is, so.
+- **The Party in the Barn:** Zeidy, had, a, party, at, the, farm, Shmuli, Eli, and, Abba, ran, to, corn, jam, for, all, go, in, barn, said, with, wink, was, dark, held, then, corner, goat, baby, can, pet, it, is, so, soft, this, best. Heart words: the, a, to, go, said, was, is, so, all.
 
 ## Word lists (batch 4)
 - **Snow Day:** snow, fell, and, it, was, a, day, Shmuli, Eli, jumped, in, the, they, made, snowman, with, hat, needs, nose, said, set, plum, on, get, coat, Abba, ran, came, back, had, no, sniff, Hop. Endings practised: jumped, needs. Heart words: the, a, was, they, said, no.
