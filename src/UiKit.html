@@ -29,6 +29,20 @@
   --tlk-lock-bg:#F1F5F9;  --tlk-lock-fg:#475569;
   --tlk-subj-bg:#FCE7F3;  --tlk-subj-fg:#9D174D;
 }
+/* DARK (HoS 2026-12-01, the solemn lessons: "a darker mode, and a quiet mode"): the kit's ONE theme hook. A screen that needs the calm dark
+   look puts the class tlk-dark on body; only these colors change, never a shape, a size, a word or a rule. docs/BUTTON-SYSTEM.md, "Dark". */
+body.tlk-dark{
+  --tlk-ink:#E5E7EB; --tlk-ink-2:#B8BFCC; --tlk-line:#465063; --tlk-white:#252C38;
+  --tlk-gold:#D9B65E; --tlk-gold-ink:#1C1300; --tlk-purple:#4A5180;
+  --tlk-lift:0 4px 14px rgba(0,0,0,.40); --tlk-lift-gold:0 4px 14px rgba(0,0,0,.40); --tlk-lift-purple:0 4px 14px rgba(0,0,0,.40); --tlk-settled:0 1px 2px rgba(0,0,0,.4);
+  --tlk-off-bg:#2C3442; --tlk-off-fg:#9AA3B2; --tlk-key-bg:#5B4632; --tlk-key-fg:#F3D9B8;
+  --tlk-money-bg:#163428; --tlk-money-fg:#A7E3C4;
+  --tlk-prog-bg:#16304A;  --tlk-prog-fg:#AFD4F2;
+  --tlk-now-bg:#3D3220;   --tlk-now-fg:#F1D9A6;
+  --tlk-rank-bg:#2E2748;  --tlk-rank-fg:#D3C8F5;
+  --tlk-lock-bg:#2A303B;  --tlk-lock-fg:#C2C8D2;
+  --tlk-subj-bg:#3A2232;  --tlk-subj-fg:#F2C2DA;
+}
 /* ---------- buttons (two classes, so a screen's "footer buttons are links" style can never win over them) ---------- */
 .tlk.tlk-main,.tlk.tlk-quiet,.tlk.tlk-x,.tlk.tlk-home,.tlk.tlk-back,.tlk.tlk-tool,.tlk.tlk-tile{
   -webkit-appearance:none;appearance:none;box-sizing:border-box;margin:0;cursor:pointer;text-decoration:none;font-family:inherit;line-height:1.15;
@@ -53,7 +67,7 @@
 /* tapped: the shadow drops and the button settles onto the page */
 .tlk:is(.tlk-main,.tlk-quiet,.tlk-x,.tlk-home,.tlk-back,.tlk-tool,.tlk-tile):active:not([disabled]){box-shadow:var(--tlk-settled);transform:translateY(2px)}
 .tlk:is(.tlk-main,.tlk-quiet,.tlk-x,.tlk-home,.tlk-back,.tlk-tool,.tlk-tile):focus-visible{outline:3px solid #FDE047;outline-offset:3px}
-.tlk:is(.tlk-main,.tlk-quiet)[disabled]{background:#E5E7EB;color:#9CA3AF;border-color:#E5E7EB;box-shadow:none;cursor:default}
+.tlk:is(.tlk-main,.tlk-quiet)[disabled]{background:var(--tlk-off-bg,#E5E7EB);color:var(--tlk-off-fg,#9CA3AF);border-color:var(--tlk-off-bg,#E5E7EB);box-shadow:none;cursor:default}
 /* where the out-buttons sit: X on a pop-up top right; X in a lesson and the HOUSE on a full page top left */
 .tlk-at-tr{position:absolute;top:12px;right:12px;z-index:2}
 .tlk-at-tl{position:absolute;top:12px;left:12px;z-index:2}
@@ -69,7 +83,7 @@
 .tlk-lock{background:var(--tlk-lock-bg);color:var(--tlk-lock-fg)}
 .tlk-subj{background:var(--tlk-subj-bg);color:var(--tlk-subj-fg)}
 /* KEY WORD (HoS 2026-11-27: "the words that matter should be highlighted and pop"): a warm marker behind the word, inside the text. Not a pill, not a button. */
-.tlk-key{background:linear-gradient(transparent 52%,#FFD8A8 52%,#FFD8A8 92%,transparent 92%);color:#9A3412;font-weight:800;padding:0 .08em;border-radius:2px;box-shadow:none;border:0;cursor:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tlk-key{background:linear-gradient(transparent 52%,var(--tlk-key-bg,#FFD8A8) 52%,var(--tlk-key-bg,#FFD8A8) 92%,transparent 92%);color:var(--tlk-key-fg,#9A3412);font-weight:800;padding:0 .08em;border-radius:2px;box-shadow:none;border:0;cursor:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* ---------- the question pop-up: a main button and a quiet "Not now", no X ---------- */
 .tlk-ask{display:grid;gap:12px;justify-items:center;text-align:center}
 .tlk-ask .tlk-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
