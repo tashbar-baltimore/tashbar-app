@@ -139,7 +139,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- batch 2: .06 .07 .08 .09 .10 ---------- */
 
   L('READ.FLU.L03.06', {
-    style: 'mission', flow: ['hook', 'learn:0', 'learn:1', 'try:0', 'learn:2', 'try:1', 'learn:3', 'try:2', 'check'], band: 'B23',
+    style: 'mission', flow: ['hook', 'learn:0', 'learn:1', 'learn:2', 'help:3', 'try:0', 'try:1', 'try:2', 'check'], band: 'B23',
     today: 'Read your part in a play, right on cue',
     hook: { kind: 'wouldyou', pic: '🎭', m: { type: 'photo', id: 'core-c45-p-spell', file: 'core-c45-p-spell.webp', w: 1100, h: 620, alt: 'Two boys at microphones on a stage as the school watches' },
       t: 'Our class is on the school stage. We will read a play!', q: 'Which job would you pick?', o: ['read a part', 'make hats', 'set chairs'],
@@ -196,7 +196,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Ask: does it *make sense*? If not, *stop*, look, and *read again*.' });
 
   L('READ.FLU.L03.08', {
-    style: 'levels', flow: ['hook', 'learn:0', 'try:0', 'learn:1', 'learn:2', 'try:1', 'learn:3', 'try:2', 'check'], band: 'B23',
+    style: 'levels', flow: 'levels', band: 'B23',
     today: 'Read a story full of soft c words, smoothly',
     hook: { kind: 'oddone', pic: '🥖', m: { type: 'photo', id: 'core-c45-p-bakery', file: 'core-c45-p-bakery.webp', w: 1100, h: 620, alt: 'A father braids challah while a boy folds bakery boxes' },
       t: 'Friday at the bakery! Tzvi Hirsch reads four signs.', q: 'Which c sounds different?', o: ['fancy', 'spice', 'cookie', 'slice'],
@@ -207,7 +207,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Tzvi Hirsch read two words *wrong*. Fix them.', act: { type: 'edit', t: 'A slike of spike cake!', fix: [{ at: 'slike', to: 'slice', o: ['slide', 'slim'], why: 'C before e says sss: slice.', hint: 'Look at the letter after the c.' },
         { at: 'spike', to: 'spice', o: ['spin', 'spit'], why: 'C before e says sss: spice.', hint: 'Which letter comes after the c?' }],
         say: 'Tap each word Tzvi Hirsch read wrong, then fix it.', how: ['A soft c says sss, not k.', 'Find the words that say k by mistake.'] } },
-      { t: '*Icing* is the sweet top of a cake.', act: { type: 'listen', hear: 'icing', q: 'icing 🧁', o: ['sss', 'k', 'ch'], a: 'sss',
+      { t: 'Look at *icing* again. Its c is *soft* too.', act: { type: 'listen', hear: 'icing', q: 'icing 🧁', o: ['sss', 'k', 'ch'], a: 'sss',
         say: 'Tap the sound the c in icing makes.', how: ['Find the c in the middle.', 'Look at the letter after it.'] } }],
     play: [
       { type: 'dictation', story: 'At home, Tzvi Hirsch tells Ima.', find: 'What did they eat?',
