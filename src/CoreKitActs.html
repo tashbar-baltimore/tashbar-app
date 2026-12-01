@@ -1911,7 +1911,7 @@
     mount: function (root) { var el = root && root.querySelector && root.querySelector('.cka-lb'); if (!el || W.innerWidth < 700) return;
       var r = el.getBoundingClientRect(), z = el.offsetWidth ? r.width / el.offsetWidth : 1, ar = +el.getAttribute('data-ar') || 1.4, f = document.querySelector('.ob-foot'), fr = f && f.getBoundingClientRect();
       var bot = Math.min(W.innerHeight, fr && fr.top > r.top ? fr.top : W.innerHeight) - 14, room = bot - r.top - 50;
-      if (r.top < 0 || room <= 0 || Math.max(r.height, r.width / ar) <= room) return;   /* a photo that has not loaded yet has no height: use its shape (data-ar) */
+      if (r.top < 0 || room <= 0 || r.height <= room) return;
       el.style.width = 'min(100%,' + Math.max(Math.round(420 / z), Math.round(room / z * ar)) + 'px)'; },
     solve: function (d, s) { s.pool.forEach(function (x, j) { if (x.i >= 0) { s.at[x.i] = j; s.used[j] = 1; } }); s.sel = -1; s.ssel = -1; s.bad = -1; }
   };
