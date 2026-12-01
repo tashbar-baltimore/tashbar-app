@@ -205,13 +205,14 @@ async function kidTests(browser) {
     const lcg = await pg.evaluate(async M => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {};
       A.overlay = null; A.play = null; SRV.token = 't'; window.TL_MAP = M; A.st = loadStudent({ id: M.sid, name: 'Made-up Boy A' }); A.view = 'hub'; GM.world = 'MATH'; GM.sig = ''; render(); await sleep(50);
       const gm = document.getElementById('gm'); if (!gm) return o; const mt0 = gm.querySelector('.gm-hts [data-gmnav=map]'); if (mt0) { mt0.click(); await sleep(50); } o.h1 = (gm.querySelector('.gm-goal h1') || {}).textContent || ''; o.m = (gm.querySelector('.gm-goal .m') || {}).textContent || ''; o.node = (gm.querySelector('.gm-l.now') || {}).textContent || '';
-      gm.querySelector('.gm-goal [data-gm=play]').click(); await sleep(400); o.play = A.view === 'play' && A.play && A.play.id; const cf = document.getElementById('pf-cf'); if (cf) cf.remove();
+      gm.querySelector('.gm-goal [data-gm=play]').click(); await sleep(400); o.play = A.view === 'play' && A.play && A.play.id; const cf = document.getElementById('pf-cf'); o.cf = !!cf; if (cf) cf.remove();
       A.play = null; A.view = 'hub'; window.TL_MAP = null; GM.world = ''; render(); await sleep(30); return o; }, km.map);
     const wantLc = km.map.names[km.map.subjects.MATH.now] || [];
     if (!km.map.lc || km.map.lc.MATH[km.map.subjects.MATH.level - 1] !== 1) fail('map home: the made-up boy\'s Math level should have a level check waiting');
     else if (!/Level Check/.test(lcg.h1) || lcg.m.indexOf('then: ' + wantLc[0]) < 0 || !/LEVEL CHECK/.test(lcg.node)) fail('map home: a level with its check waiting must show "🎫 Level Check · then: ' + wantLc[0] + '" (got "' + lcg.h1 + '" / "' + lcg.m + '" / "' + lcg.node + '")');
     else if (lcg.play !== km.map.subjects.MATH.now) fail('map home: PLAY on the level check card must lead on (got ' + lcg.play + ')');
-    else ok('map home: a level whose check is waiting shows the 🎫 Level Check card and the lesson after it; PLAY leads into it');
+    else if (lcg.cf) fail('map home: HoS 2026-12-01 ("take out all ... pre lesson checks"): PLAY must open the lesson itself, never the level check first (#pf-cf opened)');
+    else ok('map home: a level whose check is waiting shows the 🎫 Level Check card and the lesson after it; PLAY opens the lesson itself, with no level check first (HoS 2026-12-01)');
     const passMap = JSON.parse(JSON.stringify(km.map)); if (passMap.lc) ['MATH', 'READ'].forEach(k => { passMap.lc[k] = passMap.lc[k].map(v => (v ? 2 : 0)); });
     const g = await pg.evaluate(async M => { const sleep = ms => new Promise(r => setTimeout(r, ms)), o = {};
       A.overlay = null; A.play = null; window.TL_MAP = M; A.st = loadStudent({ id: M.sid, name: 'Made-up Boy A' }); A.view = 'hub'; GM.sid = ''; render();  /* GM.sid = '': a fresh sign-in, which always lands on the home */ await sleep(50);
@@ -396,7 +397,7 @@ async function staffTests(browser) {
   catch (e) { fail('your classes & bucket test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const fc = require('./lib/flagchecker.js')(); fc.fails.forEach(fail); fc.oks.forEach(ok); } catch (e) { fail('flag checker check crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-11-24: docs/FLAG-CHECKER.md */
   try { const rc = require('./lib/reportcard.js')(); rc.fails.forEach(fail); if (!rc.fails.length) ok('report cards (src/ReportCard.js, made-up boy): the score is the average of weekly scores (strong last days do not lift it), too little data says so, only the chosen period counts, the basis is given, a boy cannot open one'); } catch (e) { fail('report card check crashed: ' + String(e).slice(0, 200)); }
-  try { const l = require('./lib/levelpass.js')(); l.fails.forEach(fail); if (!l.fails.length) ok('level checks and the 🎫 Level Pass: 25% before the check, full pay after, known skills skipped and not paid, one check per level, staff placement wins, no check = never cut'); report.timings.levelCheckStartMs = l.ms.start; report.timings.levelCheckSaveMs = l.ms.save; }
+  try { const l = require('./lib/levelpass.js')(); l.fails.forEach(fail); if (!l.fails.length) ok('level checks and the 🎫 Level Pass: full pay by default (HoS 2026-12-01: the cut is off); with the cut switched on, 25% before the check, full pay after, known skills skipped and not paid, one check per level, staff placement wins, no check = never cut'); report.timings.levelCheckStartMs = l.ms.start; report.timings.levelCheckSaveMs = l.ms.save; }
   catch (e) { fail('level pass test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   await browser.close();
   const bp = path.join(__dirname, 'baseline.json'); const base = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : null;

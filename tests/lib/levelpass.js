@@ -32,7 +32,15 @@ module.exports = function levelPass() {
   chk(M.lc.MATH[4] === 1, 'Math Level 5 must have a level check waiting (got ' + M.lc.MATH[4] + ')');
   chk(!JSON.stringify(M.lc).match(/TESTLP02|7311|lpsalt/), 'the level check list holds only his own data');
   const mathL5 = M.subjects.MATH.skills.filter(y => y[1]).map(y => y[0]);
-  /* 1. no pass at a checkable level: 25% */
+  /* 0. HoS DECISION 2026-12-01 ("take out all pathfinder tests and pre lesson checks for now"): the check no longer pops before a lesson,
+     so the shipped default is NO cut (PF_REWARD.ON false): a boy whose level check waits gets full pay, and his map says no cut (lc.cut).
+     The cut mechanism below is still tested, with PF_REWARD.ON switched on inside this test only. */
+  chk(ev('PF_REWARD.ON') === false, 'HoS 2026-12-01: the 25% pay cut must ship OFF (PF_REWARD.ON is ' + ev('PF_REWARD.ON') + ')');
+  chk(M.lc.cut === false, 'with the cut off, the map must say so (lc.cut false; got ' + M.lc.cut + ')');
+  { const c0 = pay(tok, 'TESTLP01', mathL5[0]); chk(c0 === 100, 'HoS 2026-12-01: with the shipped default, a Math Level 5 right answer before the level check pays in full (got ' + c0 + ')'); }
+  vm.runInContext('PF_REWARD.ON = true', rt.ctx);
+  chk(call('kmMyMap', tok).lc.cut === true, 'with the cut on, the map must say so (lc.cut true)');
+  /* 1. no pass at a checkable level: 25% (mechanism, PF_REWARD.ON true) */
   const c1 = pay(tok, 'TESTLP01', mathL5[0]); chk(c1 === 25, 'before the level check a Math Level 5 right answer pays 25¢ of $1 (got ' + c1 + ')');
   /* 2. a level with no check is never cut: Kodesh, Writing, and any Math/Reading level the bank cannot check */
   const ck = pay(tok, 'TESTLP01', 'LK.CHU.L03.03'); chk(ck === 100, 'a Kodesh lesson is never cut (got ' + ck + ')');
@@ -90,6 +98,7 @@ module.exports = function levelPass() {
   try { const rep = call('pfReport', 'lp-staff', 'TESTLP01'); chk(rep.levelChecks && rep.levelChecks.length === 1 && rep.levelChecks[0].level === 5 && rep.levelChecks[0].known.length === 2, 'the staff Pathfinder report lists the level check'); } catch (e) { fails.push('level pass: staff pfReport failed: ' + e.message); }
   try { const g = call('pfGateInfo', tok); chk(g && !g.show, 'the big Pathfinder gate is retired (pfGateInfo.show must be false)'); } catch (e) { fails.push('level pass: pfGateInfo failed: ' + e.message); }
   notes.push('checkable levels: MATH ' + M.lc.MATH.join('') + ' READ ' + M.lc.READ.join('') + ' (0 none, 1 waiting, 2 pass)');
+  vm.runInContext('PF_REWARD.ON = false', rt.ctx);
   return { fails, ms, notes };
 };
 if (require.main === module) { const r = module.exports(); console.log(JSON.stringify(r.ms), r.notes.join(' | ')); console.log(r.fails.length ? r.fails.join('\n') : 'LEVEL PASS OK'); }

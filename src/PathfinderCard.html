@@ -7,8 +7,15 @@
    In its place: the 🎫 LEVEL CHECK. Before his FIRST lesson in a Math or Reading level that has a check he has not taken
    (TL_MAP.lc from KidMap.js: 1 = waiting), startMission opens a short check of that level. The server (PathfinderLevel.js) picks and
    scores the questions and saves his 🎫 Level Pass (any score): lessons at that level then pay in full, and skills he got right are
-   skipped. No money for the check itself. "Not now" plays the lesson as before. */
+   skipped. No money for the check itself. "Not now" plays the lesson as before.
+   HEAD OF SCHOOL DECISION 2026-12-01: "lets take out all pathfinder tests and pre lesson checks for now. i think they are anticlimactic
+   and drag the excitement a little down ... until its up and running we should have it as an assessment feature and or an administrative
+   option or as a bonus add on". So window.PF_LC_BEFORE (default 'off') no longer opens the check before a lesson: Start goes straight into
+   the lesson. 'on' brings the old behaviour back. The check itself is kept: a boy takes it BY CHOICE from his map's "Level check" stop
+   (window.tlLevelCheckByChoice). The 25% pay cut is off on the server (PathfinderGate.js PF_REWARD.ON = false); the map's lc.cut says
+   whether it is on, and the words about pay show only while it is. */
 (function(){
+ if(window.PF_LC_BEFORE==null) window.PF_LC_BEFORE='off';   /* HoS 2026-12-01: no level check before a lesson ('on' = the old pop-up before his first lesson in a level) */
  window.pfCardInfo_=function(){ return { show:false, confirm:[] }; };   /* PathfinderGo waits for this; nothing to wait for now */
  var card=document.createElement('div'); card.className='pf-card'; card.style.display='none'; document.body.appendChild(card);
  function tok(){ try{ return typeof SRV!=='undefined'&&SRV&&SRV.token; }catch(e){ return null; } }
@@ -17,7 +24,12 @@
  var NAME={MATH:'Math',READ:'Reading'};
  /* also used by GameMap.html: {k, L, min} when this lesson's level still waits for its check, else null */
  window.tlLevelCheckFor=function(id){ var s=subjOf(id), m=map(); if(!s||!m||!m.lc[s.k]) return null; return m.lc[s.k][s.L-1]===1?{k:s.k,L:s.L,min:(m.lc.min&&m.lc.min[s.k]&&m.lc.min[s.k][s.L-1])||3}:null; };
- var CF=null;
+ var CF=null, WANT=null;
+ function cut(){ var m=map(); return !!(m&&m.lc&&m.lc.cut); }   /* the 25% pay cut (server PF_REWARD.ON); off since HoS 2026-12-01 */
+ /* BY CHOICE (HoS 2026-12-01): the map's "Level check" stop. Opens the lesson the usual way (open, else SHK.openLesson / GM_PLAY), and
+    this one start takes the check first. Nothing pops by itself. */
+ window.tlLevelCheckByChoice=function(id,open){ WANT={id:String(id||''),at:Date.now()};   /* kept a short while: an add-on before this one may start the lesson a moment later */
+  var f=typeof open==='function'?open:function(i){ if(window.SHK&&typeof SHK.openLesson==='function') return SHK.openLesson(i); if(typeof window.GM_PLAY==='function') return window.GM_PLAY(i); }; return f(id); };
  function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
  function hush(){ try{ speechSynthesis.cancel(); }catch(e){} }
  function cfClose(){ hush(); var o=document.getElementById('pf-cf'); if(o) o.remove(); }
@@ -38,7 +50,7 @@
   o.querySelectorAll('button[data-v]').forEach(function(b){ b.onclick=function(){ var v=it.fmt==='CHOICE'?b.getAttribute('data-v'):(document.getElementById('pf-cf-in')||{}).value||''; cfNext(v); }; });
   o.querySelector('[data-rd]').onclick=function(){ say([it.say||it.stem,it.show||''].concat(it.fmt==='CHOICE'?it.choices:[]).join('. ')); };
   var inp=document.getElementById('pf-cf-in'); if(inp) inp.onkeydown=function(e){ if(e.key==='Enter') cfNext(inp.value||''); }; }
- function knownList(r){ if(!r.known||!r.known.length) return '<p>No skips this time: every skill at this level is waiting for you. That is fine. Now you get full pay while you learn them!</p>';
+ function knownList(r){ if(!r.known||!r.known.length) return '<p>No skips this time: every skill at this level is waiting for you. That is fine. '+(cut()?'Now you get full pay while you learn them!':'Now you learn them, one by one.')+'</p>';
   return '<p><b>You already know '+r.known.length+' skill'+(r.known.length>1?'s':'')+'. You skip '+(r.known.length>1?'them':'it')+':</b></p><ul class="kn">'+r.known.map(function(id,i){ var n=(r.names||[])[i]||[id,'']; return '<li>⏭ <b>'+esc(n[0])+'</b>'+(n[1]?' · '+esc(n[1]):'')+'</li>'; }).join('')+'</ul>'; }
  function sfx(n){ try{ if(window.TLK&&TLK.sfx) TLK.sfx(n); }catch(e){} }   /* the shared sound library (no right or wrong in a check: just a soft click, and the badge for the pass) */
  function cfNext(v){ CF.ans.push({item:CF.d.items[CF.i].id,value:v}); CF.i++; sfx('select'); if(CF.i<CF.d.items.length) return cfQ();
@@ -46,7 +58,7 @@
   var c=CF; google.script.run.withSuccessHandler(function(r){
     var m=map(); if(m){ m.lc[c.k][c.L-1]=2; (r.known||[]).forEach(function(id){ if(m.lc.known.indexOf(id)<0) m.lc.known.push(id); }); }
     var skip=(r.known||[]).indexOf(c.id)>=0; sfx('badge');
-    var o=cfBox('<div class="ic">🎫</div><div class="pass">LEVEL PASS · '+esc(NAME[c.k]).toUpperCase()+' LEVEL '+c.L+'</div><h2>'+r.right+' of '+r.of+' right</h2>'+knownList(r)+'<p class="full">💵 Full pay is unlocked for every lesson at '+esc(NAME[c.k])+' Level '+c.L+'.</p><button type="button" class="go">'+(skip?'Back to my map':'Go to my lesson →')+'</button>');
+    var o=cfBox('<div class="ic">🎫</div><div class="pass">LEVEL PASS · '+esc(NAME[c.k]).toUpperCase()+' LEVEL '+c.L+'</div><h2>'+r.right+' of '+r.of+' right</h2>'+knownList(r)+(c.cut?'<p class="full">💵 Full pay is unlocked for every lesson at '+esc(NAME[c.k])+' Level '+c.L+'.</p>':'')+'<button type="button" class="go">'+(skip?'Back to my map':'Go to my lesson →')+'</button>');
     o.querySelector('button.go').onclick=function(){ cfClose(); CF=null; if(!skip){ c.go(); return; }
       try{ if(window.GM){ GM.sig=''; GM.world=''; } A.view='hub'; render(); }catch(e){}
       try{ var t=tok(); if(t) google.script.run.withSuccessHandler(function(nm){ if(nm&&A&&A.st&&nm.sid===A.st.id){ window.TL_MAP=nm; try{ if(window.GM&&GM.sync){ GM.sig=''; GM.sync(); } }catch(e){} } }).kmMyMap(t); }catch(e){} }; })
@@ -54,11 +66,13 @@
    .pfLevelCheckSave(tok(),c.k,c.L,c.ans); }
  var _sm=window.startMission;
  if(typeof _sm==='function') window.startMission=function(c,id,kind){ var self=this, args=arguments, go=function(){ return _sm.apply(self,args); };
-  try{ var lc=window.tlLevelCheckFor(id); if(CF||!lc||(kind&&kind!=='skill')||!tok()) return go();
-   CF={k:lc.k,L:lc.L,id:id,go:go,i:0,ans:[],d:null}; cfBox('<div class="ic">🎫</div><h2>One moment…</h2>');
+  try{ var asked=!!(WANT&&WANT.id===String(id)&&Date.now()-WANT.at<120000); if(asked||(WANT&&Date.now()-WANT.at>=120000)) WANT=null;
+   if(window.PF_LC_BEFORE==='off'&&!asked) return go();   /* HoS 2026-12-01: straight into the lesson */
+   var lc=window.tlLevelCheckFor(id); if(CF||!lc||(kind&&kind!=='skill')||!tok()) return go();
+   var pay=cut(); CF={k:lc.k,L:lc.L,id:id,go:go,i:0,ans:[],d:null,cut:pay}; cfBox('<div class="ic">🎫</div><h2>One moment…</h2>');
    google.script.run.withSuccessHandler(function(d){ var m=map();
      if(!d||d.done||!d.items||!d.items.length){ if(m&&d&&d.done) m.lc[lc.k][lc.L-1]=2; else if(m&&!d) m.lc[lc.k][lc.L-1]=0; CF=null; cfClose(); return go(); }
-     CF.d=d; var o=cfBox('<div class="ic">🎫</div><div class="pass">LEVEL CHECK · '+esc(NAME[lc.k]).toUpperCase()+' LEVEL '+lc.L+'</div><h2>New level! Quick check first</h2><p>'+d.items.length+' questions · about '+(d.minutes||lc.min)+' minutes. Just do your best.</p><ul class="kn"><li>⏭ A skill you get right is a skill you <b>skip</b>.</li><li>💵 Taking it unlocks <b>full pay</b> at this level.</li></ul><button type="button" class="go">Start the check →</button><button type="button" class="later">Not now (lessons here pay 25¢ of each $1)</button>');
+     CF.d=d; var o=cfBox('<div class="ic">🎫</div><div class="pass">LEVEL CHECK · '+esc(NAME[lc.k]).toUpperCase()+' LEVEL '+lc.L+'</div><h2>'+(asked?'Your level check':'New level! Quick check first')+'</h2><p>'+d.items.length+' questions · about '+(d.minutes||lc.min)+' minutes. Just do your best.</p><ul class="kn"><li>⏭ A skill you get right is a skill you <b>skip</b>.</li>'+(pay?'<li>💵 Taking it unlocks <b>full pay</b> at this level.</li>':'')+'</ul><button type="button" class="go">Start the check →</button><button type="button" class="later">'+(pay?'Not now (lessons here pay 25¢ of each $1)':'Not now: go to my lesson')+'</button>');
      o.querySelector('button.go').onclick=cfQ; o.querySelector('button.later').onclick=function(){ CF=null; cfClose(); go(); }; })
     .withFailureHandler(function(){ CF=null; cfClose(); go(); }).pfLevelCheckStart(tok(),lc.k,lc.L);
   }catch(e){ CF=null; cfClose(); return go(); } };

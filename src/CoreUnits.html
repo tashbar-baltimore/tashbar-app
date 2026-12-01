@@ -10,12 +10,21 @@
      win moment. 8 of 10 (80%) passes and opens the next unit. A miss names the skill, and "Practice" opens exactly that small lesson.
    Questions come from each skill's own check questions (tap kinds: choose one, put in order), or from unit.items (Activity Kit tap kinds).
    No money, no mastery: a pre-check or unit check pays nothing (an HoS DECISION would be needed). Buttons only from window.TLK.
-   Switch window.CU_LIVE: 'on' (every boy, the default: HoS decision 2026-11-24), 'test' (TEST- boys only), 'off'. With it on, starting the first lesson of a unit offers the
-   pre-check, and starting a unit whose earlier unit is finished but not passed opens that unit's check first.
+   Switch window.CU_LIVE: 'on' (every boy, the default: HoS decision 2026-11-24), 'test' (TEST- boys only), 'off'. With it on AND window.CU_PRE 'on', starting the
+   first lesson of a unit offers the pre-check; with window.CU_GATE 'on', starting a unit whose earlier unit is finished but not passed opens that unit's check first.
+   Both are 'off' since the HoS decision of 2026-12-01 (no check before a lesson; see below).
    No double slash in this file. */
 (function () {
   var W = window, C = W.TLCORE = W.TLCORE || {}, U = C.units = C.units || {};
   if (W.CU_LIVE == null) W.CU_LIVE = 'on';   /* HoS DECISION 2026-11-24: "Turn unit checks on for everyone." */
+  /* HEAD OF SCHOOL DECISION 2026-12-01: "lets take out all pathfinder tests and pre lesson checks for now. i think they are anticlimactic and
+     drag the excitement a little down", and "Just jump right into the lesson, right into a hook, and then right into learning ... I think we
+     should have the assessment as like a whole nother element". So Start ALWAYS opens the lesson: nothing below pops before it.
+     CU_PRE 'off' (default): no "Quick check" (pre-check) before the first lesson of a unit. CU_GATE 'off' (default): the unit check (boss
+     level) of an earlier unit he finished but did not pass no longer opens before his next lesson. 'on' brings either one back.
+     The engines stay (U.pre, U.check, the server CoreChecks.js and CU_LIVE) so they can come back as an opt-in or bonus assessment. */
+  if (W.CU_PRE == null) W.CU_PRE = 'off';
+  if (W.CU_GATE == null) W.CU_GATE = 'off';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var RM = false; try { RM = W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var LIST = U.list = U.list || [], BY = U.byId = U.byId || {}, OF = U.ofSkill = U.ofSkill || {}, S = null, MINE = null, WON = {};
@@ -219,10 +228,10 @@
       if (PASS || (kind && kind !== 'skill') || !live() || !OF[id] || mastered(id) || !MINE) return orig.apply(W, arguments);
       var m = MINE, u = BY[OF[id]], prev = prevUnit(u), pr = prev && m[prev.id];
       var prevDone = prev && prev.skills.every(function (s) { return mastered(s) || (pr && pr.shown && pr.shown.indexOf(s) >= 0); });
-      if (prev && prevDone && !(pr && pr.passed) && !OFFERED[prev.id]) { OFFERED[prev.id] = 1;
+      if (W.CU_GATE === 'on' && prev && prevDone && !(pr && pr.passed) && !OFFERED[prev.id]) { OFFERED[prev.id] = 1;   /* off by default: HoS 2026-12-01 */
         U.check(prev).then(function (r) { if (r && (r.passed || r.skipped || !r.done)) restart(c, id, kind); });   /* passed, no check to give, or he closed it: his lesson opens. Failed: Practice is on the screen. */
         return; }
-      if (u.skills.length >= 3 && !(m[u.id] && m[u.id].pre) && !OFFERED['pre:' + u.id] && !u.skills.some(mastered) && u.skills[0] === id) { OFFERED['pre:' + u.id] = 1;
+      if (W.CU_PRE === 'on' && u.skills.length >= 3 && !(m[u.id] && m[u.id].pre) && !OFFERED['pre:' + u.id] && !u.skills.some(mastered) && u.skills[0] === id) { OFFERED['pre:' + u.id] = 1;
         U.pre(u).then(function (r) { var sh = (r && r.shown) || [];
           var nx = sh.indexOf(id) < 0 ? id : (u.skills.filter(function (s2) { return sh.indexOf(s2) < 0 && !mastered(s2); })[0] || id);
           restart(c, nx, kind); });
