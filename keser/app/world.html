@@ -38,7 +38,7 @@ body.in .hud{ opacity:0; pointer-events:none; transform:translateY(20px); }
 #board .sub{ margin:0 0 18px; color:rgba(255,255,255,.75); font-size:15px; }
 #board .houses{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 #board .house{ position:relative; border-radius:18px; padding:12px 8px 14px; background:var(--c); box-shadow:inset 0 0 0 1.5px rgba(246,227,176,.55); }
-#board .house img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; display:block; box-shadow:0 6px 16px rgba(0,0,0,.4); }
+#board .house img{ width:100%; aspect-ratio:800/1066; object-fit:cover; border-radius:10px; display:block; box-shadow:0 6px 16px rgba(0,0,0,.4); }
 #board .house b{ display:block; margin-top:10px; font:800 clamp(28px,4vw,40px)/1 var(--serif); color:var(--gold1); }
 #board .house span{ display:block; margin-top:4px; font:700 17px/1.2 "Frank Ruhl Libre","David","Times New Roman",serif; }
 #board .house.lead::before{ content:""; position:absolute; left:50%; top:-22px; width:46px; height:36px; transform:translateX(-50%); background:url(/pics/keser-logo-mark.webp) center/contain no-repeat; filter:drop-shadow(0 0 10px rgba(246,227,176,.9)); }
@@ -162,7 +162,7 @@ body.greeting .hud{ opacity:0; }
 </div>
 
 <div id="room" aria-hidden="true">
-  <div class="crowns" id="crowns" aria-hidden="true"><img src="/pics/keser-keter-torah.webp" alt=""><img src="/pics/keser-keter-kehuna.webp" alt=""><img src="/pics/keser-keter-malchut.webp" alt=""></div>
+  <div class="crowns" id="crowns" aria-hidden="true"><img src="/pics/keser-keter-torah-3d.webp" alt=""><img src="/pics/keser-keter-kehuna-3d.webp" alt=""><img src="/pics/keser-keter-malchut-3d.webp" alt=""></div>
   <button class="k-icon back" id="back" aria-label="Back to my world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="card"><img class="host" id="roomHost" src="/pics/keser-logo-mark.webp" alt="Keser"><p class="k-foil" id="roomName"></p><p class="soon" id="roomSoon">✦ Lessons coming soon ✦</p><button class="k-btn lab" id="openLab" hidden><svg class="k-star" viewBox="0 0 24 24"><path fill="#fff" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><span id="labName">Chumash Lab</span></button></div>
 </div>
@@ -182,7 +182,7 @@ body.greeting .hud{ opacity:0; }
   var hi = document.getElementById('hi'), so = document.getElementById('signout'); hi.textContent = 'Hi, ' + me.first; hi.hidden = false; so.hidden = false;
   so.onclick = function () { K.signOut(); location.href = 'signin.html'; };
   /* her gems and the house points board */
-  var HOUSES = [['torah', 'כֶּתֶר תּוֹרָה', '#6E1428', 'keser-keter-torah'], ['malchus', 'כֶּתֶר מַלְכוּת', '#1E3F8F', 'keser-keter-malchut'], ['kehuna', 'כֶּתֶר כְּהֻנָּה', '#155E3C', 'keser-keter-kehuna']];   /* Hebrew with nekudos (M. Heinemann 2026-11-30) */
+  var HOUSES = [['torah', 'כֶּתֶר תּוֹרָה', '#6E1428', 'keser-keter-torah-3d'], ['malchus', 'כֶּתֶר מַלְכוּת', '#1E3F8F', 'keser-keter-malchut-3d'], ['kehuna', 'כֶּתֶר כְּהֻנָּה', '#155E3C', 'keser-keter-kehuna-3d']];   /* Hebrew with nekudos (M. Heinemann 2026-11-30) */
   var gb = document.getElementById('gems'), board = document.getElementById('board'), last = null;
   function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
   function load() { return K.gems().then(function (g) { last = g; document.getElementById('gemN').textContent = fmt(g.gems); gb.hidden = false; return g; }).catch(function () {}); }
