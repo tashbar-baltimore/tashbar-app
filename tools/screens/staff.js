@@ -66,6 +66,7 @@ function school() {
     const click = async sel => { const ok = await pg.evaluate(s => { const b = document.querySelector(s); if (!b) return false; b.click(); return true; }, sel); if (!ok) console.log('  (not found: ' + sel + ')'); await pg.waitForTimeout(900); return ok; };
     const steps = STEPS.split(',');
     if (steps.includes('home')) await shot('home');
+    if (steps.includes('pme')) { await click('#tp [data-pme]'); await pg.waitForTimeout(3000); await shot('pme'); }
     /* pg:<page>: open that staff portal page through its one tool, e.g. pg:reports, pg:classes */
     for (const st of steps.filter(x => /^pg:/.test(x))) { const k = st.slice(3); await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, k); await pg.waitForTimeout(3500); await shot('pg-' + k); }
     /* pboy: the staff portal's page for one made-up boy (src/PortalBoy.html adds his map, picks, work, parent report, parents), shot at 3 scroll spots */
