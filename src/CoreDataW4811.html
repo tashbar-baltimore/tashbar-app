@@ -27,7 +27,7 @@
     {t:'sort', q:'Sort each plan: ready to write, or missing a part?', bins:[{id:'G',label:'✅ Ready to write'},{id:'M',label:'❌ Missing a part'}],
       items:[{label:'Opinion, three reasons, explain notes, ending',bin:'G'},{label:'Opinion and one reason',bin:'M'},{label:'Three reasons, but no opinion',bin:'M'},{label:'T, R, E, E: every part has a note',bin:'G'},{label:'Opinion and three reasons, but nothing to explain them',bin:'M'}],
       h:'Check for all four TREE parts: Topic sentence, Reasons, Explain, Ending.'},
-    {t:'write', q:'Your turn to plan. Pick your side: the farm or the aquarium? Write POW at the top. Then make a TREE: your opinion, three reasons, a few words to explain each one, and an ending.', min:0, checks:['🌳 My Topic sentence tells what I believe.','💡 I have three reasons that tell why.','🔍 Each reason has an Explain note, and I have an Ending.'], h:'Pick your side first. Then ask: Why? Write three reasons. For each one, ask: How do I know?'}
+    {t:'write', q:'Your turn to plan. Pick your side: the farm or the aquarium? Write POW at the top. Then make a TREE: your opinion, three reasons, a few words to explain each one, and an ending.', min:15, checks:['🌳 My Topic sentence tells what I believe.','💡 I have three reasons that tell why.','🔍 Each reason has an Explain note, and I have an Ending.'], h:'Pick your side first. Then ask: Why? Write three reasons. For each one, ask: How do I know?'}
   ],
   check:[
     {q:'Binyamin plans a piece: our class should start a chess club. His first note says: “I think every class needs a chess club.” Which TREE part is it?', o:['Topic sentence','Explain','Reasons'], h:'Does the note tell what he believes, why, or how we know?'},
@@ -62,7 +62,7 @@
     {t:'sort', q:'Avrumi wants the farm. Sort each sentence: about Avrumi only, or good for the whole class?', bins:[{id:'M',label:'🙋 About me only'},{id:'C',label:'🏫 Good for the class'}],
       items:[{label:'I love goats.',bin:'M'},{label:'I want to ride the tractor.',bin:'M'},{label:'We learn to care for animals.',bin:'C'},{label:'We work as a team outside.',bin:'C'}],
       h:'Does it tell what Avrumi wants? Or why the trip helps everyone?'},
-    {t:'write', q:'Your turn to write. Use your TREE plan. Test every reason: is it a real reason? Write your opinion and two real reasons. If you find “I like it,” fix it.', min:0, checks:['✅ Each reason tells why it is good for the reader or the class.','😊 No reason is only a feeling, like “I like it.”','👥 No reason is just “everyone wants it.”'], h:'For each reason, ask: “Why is that good for the class?” If you have an answer, write the answer.'}
+    {t:'write', q:'Your turn to write. Use your TREE plan. Test every reason: is it a real reason? Write your opinion and two real reasons. If you find “I like it,” fix it.', min:15, checks:['✅ Each reason tells why it is good for the reader or the class.','😊 No reason is only a feeling, like “I like it.”','👥 No reason is just “everyone wants it.”'], h:'For each reason, ask: “Why is that good for the class?” If you have an answer, write the answer.'}
   ],
   check:[
     {q:'Yehuda thinks the class should have a reading corner. He writes: “Because reading corners are the coolest.” What is this?', o:['only a feeling','a real reason','off topic'], h:'Ask: why is that good for the class? Does the sentence answer that?'},
@@ -96,7 +96,7 @@
       h:'Good proof matches THIS reason and can be checked. A feeling or a guess cannot be checked. A true fact about another reason is the wrong reason.'},
     {t:'pairs', q:'Each proof is weak. Match it to a stronger fact or detail.', pairs:[['Farms are great for learning.','Each boy feeds the goats and milks a cow.'],['The farm is really cheap.','The farm is $8 a boy.'],['We would work together a lot.','The class plants a row of corn together.']],
       h:'Find the one about the same thing that you could check or see.'},
-    {t:'write', q:'Your turn to write. Take your two real reasons from last time. After each one, write a fact or a detail that backs it up.', min:0, checks:['🔍 Each reason has a fact or a detail right after it.','🎯 Each proof matches its own reason.','😊 No proof is just a feeling or a guess.'], h:'For each reason, ask Yehuda’s question: “But how do we know?” Your answer is the proof.'}
+    {t:'write', q:'Your turn to write. Take your two real reasons from last time. After each one, write a fact or a detail that backs it up.', min:20, checks:['🔍 Each reason has a fact or a detail right after it.','🎯 Each proof matches its own reason.','😊 No proof is just a feeling or a guess.'], h:'For each reason, ask Yehuda’s question: “But how do we know?” Your answer is the proof.'}
   ],
   check:[
     {q:'Yehuda wants a class reading corner. Reason: a quiet corner helps boys read longer. Proof: “In the quiet library last month, boys read for 30 minutes, not 10.” What is the proof?', o:['good proof','a feeling or a guess','wrong reason'], h:'Does it match the reason? Could you check it?'},
@@ -130,7 +130,7 @@
       h:'Proof gets For instance. A new reason gets In addition. After in order to comes an action word.'},
     {t:'pairs', q:'Match each linking word to its job.', pairs:[['In addition,','adds the next reason'],['For instance,','brings in proof'],['in order to','tells the goal, with an action word'],['Therefore,','leads back to the opinion']],
       h:'Think about where each word goes in an opinion piece.'},
-    {t:'write', q:'Your turn to write. Glue your opinion paragraph together. Use because or in order to in your first sentence, For instance before a proof, and In addition before your second reason.', min:0, checks:['🔗 I joined my opinion and a reason with because or in order to.','🔍 I used For instance before a proof.','➕ I used In addition before my next reason.'], h:'Write your opinion and first reason in one sentence with because. Then For instance and your proof. Then In addition and your next reason.'}
+    {t:'write', q:'Your turn to write. Glue your opinion paragraph together. Use because or in order to in your first sentence, For instance before a proof, and In addition before your second reason.', min:25, checks:['🔗 I joined my opinion and a reason with because or in order to.','🔍 I used For instance before a proof.','➕ I used In addition before my next reason.'], h:'Write your opinion and first reason in one sentence with because. Then For instance and your proof. Then In addition and your next reason.'}
   ],
   check:[
     {q:'Mr. Halpern asks if the class should build a weather station. Dovid writes: “We should build one because we would learn to read the weather. ___ each morning we would read the rain gauge and write the number on a chart.” Which linking word fits?', o:['For instance,','In addition,','because'], h:'Is it a new reason, or a detail that shows exactly how we would learn the weather?'},
@@ -164,7 +164,7 @@
       h:'A strong ending says the opinion again and pushes. Does it stay on one side? Does it ask the reader to act?'},
     {t:'pairs', q:'Match each opinion to its push.', pairs:[['Our class should collect tzedakah coins.','Bring one coin each Friday!'],['Our class should start a chess club.','Sign up with Binyamin today!'],['Our shul needs a map of Glen Avenue.','Let’s hang one by the door!']],
       h:'Find the push that asks for action on the same thing.'},
-    {t:'write', q:'Your turn to write. Write the Ending of your opinion piece: farm or aquarium. Say your opinion again in new words. Then give Rabbi Feldman a polite push.', min:0, checks:['🔁 I said my opinion again, in new words.','👉 I gave a push: I asked the reader to do something.','🔀 I stayed on my side, with no new reason.'], h:'Start with For all these reasons, or That is why. Then write So please … and tell him what to do.'}
+    {t:'write', q:'Your turn to write. Write the Ending of your opinion piece: farm or aquarium. Say your opinion again in new words. Then give Rabbi Feldman a polite push.', min:12, checks:['🔁 I said my opinion again, in new words.','👉 I gave a push: I asked the reader to do something.','🔀 I stayed on my side, with no new reason.'], h:'Start with For all these reasons, or That is why. Then write So please … and tell him what to do.'}
   ],
   check:[
     {q:'Avrumi wants a crosswalk by the shul. His ending: “That is why Glen Avenue needs a crosswalk. Please ask the city for one today!” What kind of ending is it?', o:['strong ending','switches sides','no push'], h:'Does it say the opinion again? Does it stay on one side? Does it push?'},
