@@ -121,7 +121,13 @@ async function liveV43(scan, v5) {
   let br = null;
   try {
     const shallow = String(cp.execSync('git rev-parse --is-shallow-repository', { cwd: R })).trim() === 'true';   /* never make a full clone shallow */
-    cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin main', { cwd: R, stdio: 'ignore', timeout: 120000 });
+    /* issue #1065: on a pull request, GitHub tests the merge commit it made when the run started. Compare with THAT main (the merge commit's
+       first parent), not with a fresh fetch of main: lessons that go live during the ~35-minute run would otherwise look "changed" by this pull
+       request. Read from the raw commit, because a shallow checkout hides the parents from rev-list. Anywhere else: main, as before. */
+    let base = null;
+    try { if (process.env.GITHUB_EVENT_NAME === 'pull_request') { const ps = String(cp.execSync('git cat-file -p HEAD', { cwd: R })).split('\n').filter(l => /^parent [0-9a-f]{40}$/.test(l)).map(l => l.slice(7)); if (ps.length === 2) base = ps[0]; } } catch (e) {}
+    try { if (base) cp.execSync('git fetch -q --depth=1 origin ' + base, { cwd: R, stdio: 'ignore', timeout: 120000 }); } catch (e) { base = null; }
+    if (!base) cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin main', { cwd: R, stdio: 'ignore', timeout: 120000 });
     cp.execSync('git worktree add -q --detach ' + JSON.stringify(wt) + ' FETCH_HEAD', { cwd: R, stdio: 'ignore' });
     try { fs.symlinkSync(path.join(R, 'node_modules'), path.join(wt, 'node_modules')); } catch (e) {}
     const { chromium } = require('playwright'), B = require(path.join(wt, 'tests/lib/build.js')), FAKE = require(path.join(wt, 'tools/audit/fake.js'));
