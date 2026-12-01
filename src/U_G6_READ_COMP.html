@@ -92,7 +92,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: '*Said outright*: the words are there. *Inferred*: clues hint it.' });
 
   /* ---------- READ.COMP.L07.06 Clue + What I Know (workshop: Avi's cold cocoa) ---------- */
-var AVI = 'Avi came home at six. He walked past Ima\'s fresh kugel without a word. His cocoa sat full and cold. His door stayed shut all evening. A note from his rebbe stuck out of his bag: "Please know the mishnah by Thursday." Through the door, his brother Eli heard him read one line again and again.';
+var AVI = 'Avi walked past Ima\'s kugel without a word. His cocoa sat full and cold. His rebbe\'s note said, "Know the mishnah by Thursday." Through the door, Eli heard him reread one line.';
   L('READ.COMP.L07.06', { style: 'workshop', flow: 'workshop', band: 'M68', pic: '☕', today: 'Build an inference: a clue plus what you know',
     why: 'Good readers figure out what the author leaves unsaid.',
     hook: { kind: 'predict', pic: '☕',
@@ -106,29 +106,25 @@ var AVI = 'Avi came home at six. He walked past Ima\'s fresh kugel without a wor
       { t: 'Every inference rests on a *clue* in the text.',
         act: { type: 'evidence', q: 'Inference: Avi was just outside in the rain. Tap the clue that shows it.',
           p: ['Avi’s boots are muddy, and his jacket drips.', 'Avi has two brothers.', 'Avi likes cocoa.', 'It is a Tuesday.'], a: 0, look: 'a clue about outside and rain',
-          say: 'Tap the clue that leads to the inference.', how: ['Picture a boy who just came in from the rain.', 'Find the line that shows that boy.', 'Like this: "wet hair" shows rain; "blue hat" does not.'] } },
-      { t: 'A *clue* leads to an inference.',
-        act: { type: 'combine', story: 'Avi’s cocoa is full and cold. He did not touch it.',
-          a: 'Avi’s cocoa is full and cold.', b: 'something is bothering him.', o: ['so', 'but', 'or'], j: 'so',
-          r: 'Avi’s cocoa is full and cold, so something is bothering him.',
-          say: 'Join the clue to the inference.', how: ['Read the clue first, then the inference.', 'Does the clue lead to it? Pick so.', 'Like this: The lights were off, so nobody was home.'] } }],
+          say: 'Tap the clue that leads to the inference.', how: ['Picture a boy who just came in from the rain.', 'Find the line that shows that boy.', 'Like this: "wet hair" shows rain; "blue hat" does not.'] } }],
     play: [
-      { type: 'findall', story: AVI,
-        grid: ['came home at six', 'walked past the kugel', 'cocoa full and cold', 'door stayed shut', 'Ima made kugel', 'Eli is his brother'],
-        find: ['walked past the kugel', 'cocoa full and cold', 'door stayed shut'], findSay: 'clue that Avi is upset',
-        say: 'Tap every clue that Avi is upset.', how: ['Ask: would a happy boy do this?', 'A plain fact is not a clue.', 'Like this: "he slammed the door" is a clue; "he wore a coat" is not.'] },
-      { type: 'edit', q: 'Clues: he skipped kugel and cocoa. He got a rebbe\'s note. He reread one line.',
+      { type: 'storymap', story: AVI,
+        slots: ['The clue', 'What I know', 'The inference'],
+        cards: ['His cocoa sat full and cold.', 'Upset boys often skip treats.', 'Avi is upset about something.'], extra: ['Avi does not like cocoa.'],
+        say: 'Put each part of the inference in its box.', how: ['The clue is a line from the story.', 'What I know is true for any boy.', 'Like this: clue "wet hair", I know "rain makes hair wet", so "he was outside".'],
+        why: { q: 'Why is "Avi does not like cocoa" weak?', o: ['It does not fit every clue', 'It is said in the story', 'It is what I know'], a: 'It does not fit every clue' } },
+      { type: 'edit', story: AVI,
         t: 'Avi skipped the kugel because he was full. He left his cocoa because he hates cocoa. His door stayed shut because he was sleeping.',
-        fix: [{ at: 'full', to: 'upset', o: ['hungry', 'late'], why: 'A full boy still drinks cocoa. Upset fits every clue.' },
-          { at: 'hates', to: 'was too worried for', o: ['loves', 'spilled'], why: 'The rebbe\'s note shows what is on his mind.' },
-          { at: 'sleeping', to: 'practicing', o: ['playing', 'eating'], why: 'Eli heard him read one line again and again.' }],
-        say: 'Fix each inference so it fits every clue.', how: ['Read Mendy\'s inference.', 'Check it against every clue in the story.', 'Like this: "he was sleeping" fails, because Eli heard him reading.'],
+        fix: [{ at: 'full', to: 'worried', o: ['sick', 'bored'], why: 'Sick or bored boys do not reread a mishnah. Worried fits every clue.' },
+          { at: 'hates', to: 'was too worried to drink', o: ['forgot about', 'spilled'], why: 'Forgetting does not explain the note or the rereading. Worry does.' },
+          { at: 'sleeping', to: 'practicing', o: ['playing a game', 'resting'], why: 'Eli heard him reread one line. That is practice.' }],
+        say: 'Fix Mendy\'s three inferences so each fits every clue.', how: ['Read one inference.', 'Test it against every clue in the story.', 'Like this: "he was sleeping" fails, because Eli heard him reading.'],
         why: { q: 'What makes an inference strong?', o: ['It fits every clue', 'It is about food', 'It is the first idea'], a: 'It fits every clue' } },
-      { type: 'combine', story: 'Through the door, Eli heard Avi read one line again and again.',
-        a: 'Avi read one line again and again', b: 'he wants to know the mishnah by Thursday.', o: ['because', 'but', 'or'], j: 'because',
-        r: 'Avi read one line again and again, because he wants to know the mishnah by Thursday.',
-        say: 'Join the clue and the reason.', how: ['Find the clue: what did Avi do?', 'Find why he did it.', 'Like this: Dovi ran, because the bus was leaving.'],
-        why: { q: 'Which clue tells why Avi is upset?', o: ['The note from his rebbe', 'Ima\'s fresh kugel', 'Coming home at six'], a: 'The note from his rebbe' } }],
+      { type: 'combine', story: AVI,
+        a: 'Avi is worried about Thursday', b: 'he reread one line all evening.', o: ['because', 'but', 'or'], j: 'because',
+        r: 'Avi is worried about Thursday because he reread one line all evening.',
+        say: 'Join the inference to its clue.', how: ['Find the part you figured out.', 'Find the part the story told you.', 'Like this: Dovi is late because the bus left.'],
+        why: { q: 'Which part is the clue from the story?', o: ['He reread one line all evening', 'Avi is worried about Thursday', 'Worried boys often read'], a: 'He reread one line all evening' } }],
     done: '*Clue* + *what I know* = *inference*. A strong one fits every clue.' });
 
   /* ---------- READ.COMP.L07.07 The Best Quote (levels: Gavriel and the puzzle; Menachem and the bench) ---------- */
