@@ -78,7 +78,7 @@
      flow         (KIT-WISHLIST 31) a lesson's flow (the order of its steps, master prompt A4c) is a recipe name or a list of steps that starts
                   with hook, ends with check, and plays every learn card and every Try it once, each in order (OB.flowErr in src/OneBite.html)
      flowmix      the old order (no flow, or flow 'classic') in more than 1 lesson in 4 of a unit (one lesson of any unit may)
-     flowrepeat   the same flow shape as the lesson before it in its unit (HoS 2026-12-01: "most styles should break that order")
+     flowrepeat   the same flow shape as the lesson before it in its unit (runs folded: L L L = L, so other card counts do not make it new) (HoS 2026-12-01: "most styles should break that order")
      overused     the whole program, not one unit (the HoS: guess openings and "Who's right?" spread between builders): a lesson may not use
                   an activity kind that is already in more than a third of all Round 2 lessons (write is free in WRIT. and LANG. units,
                   where writing is the skill), a guess-button opening while more than a third of all openings have buttons, or a
@@ -208,7 +208,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
       const org = B.map(b => b.learn.concat(b.play).some(x => x && ((x.act && x.act.type === 'organizer') || x.type === 'organizer')));
       const wl = ids.map((id, i) => { let o = B[i].play; try { o = OB.kitOrder(id); } catch (e) {} const z = o[o.length - 1]; return !!(z && z.type === 'write'); });
       const song = B.map(b => /"type":"(chant|move)"/.test(JSON.stringify(b.learn)));
-      const shape = B.map(b => (window.OB && OB.flowShape) ? OB.flowShape(b) : 'classic'), nCls = shape.filter(x => x === 'classic').length;   /* KIT-WISHLIST 31 */
+      const shape = B.map(b => (window.OB && OB.flowKind) ? OB.flowKind(b) : 'classic'), nCls = shape.filter(x => x === 'classic').length;   /* KIT-WISHLIST 31 */
       const nOrg = org.filter(Boolean).length, nWl = wl.filter(Boolean).length;
       ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
         if (i && st[i] === st[i - 1]) add('stylerepeat');

@@ -337,7 +337,7 @@ async function oneBiteSetup(worker) {
         else if (s.kit !== f.want.kit || s.your !== f.want.your) o.bad.push('Activity Kit (' + f.name + '): played ' + s.kit + ' activities (' + s.your + ' in Your turn), want ' + f.want.kit + ' (' + f.want.your + ')'); }
       catch (e) { o.bad.push('Activity Kit (' + f.name + '): ' + String(e && e.stack || e).slice(0, 200)); } }
     /* lesson flows (KIT-WISHLIST 31): a case lesson plays clue, learn card, clue, then the solve with two learn cards kept as help inside it;
-       the help card opens on top of his work and Next brings him back to it as he left it; Show me comes last */
+       the help card opens on top of his work and Next brings him back to it as he left it; a help card he never opened plays after the Try it; Show me comes last */
     try { const fl = { band: 'B23', style: 'case', today: 'Flow test', hook: { kind: 'puzzle', t: 'A *puzzle*.', q: 'What is it?', pay: 'It was 13.' },
         learn: [{ t: '*Tens* first.', m: { type: 'blocks', tens: 1, ones: 3 } }, { t: '*Build* 13.', act: { type: 'blocks', n: 13, say: 'Build 13.', how: '1 ten, then 3 ones.' } }, { t: 'Count the *ones*.', m: { type: 'blocks', tens: 0, ones: 3 } }],
         play: [{ type: 'tenframe', n: 4, say: 'Make 4.', how: 'Tap 4 boxes.' }, { type: 'count', n: 5, pic: '🍎', say: 'Count the apples.', how: 'Tap each one.' }, { type: 'blocks', n: 21, say: 'Build 21.', how: '2 tens, then 1 one.' }],
@@ -350,7 +350,7 @@ async function oneBiteSetup(worker) {
       bad.forEach(x => o.bad.push('Lesson flow: ' + x));
       ONE_BITE[FIX] = fl; const s = await play(FIX);
       if (s.err) o.bad.push('Lesson flow (case with help cards): ' + s.err);
-      else if (s.trail.join(' ') !== 'hook T0 L0 T1 T2 L1 T2 q') o.bad.push('Lesson flow (case with help cards): played ' + s.trail.join(' ') + ', want hook T0 L0 T1 T2 L1 T2 q');
+      else if (s.trail.join(' ') !== 'hook T0 L0 T1 T2 L1 T2 L2 q') o.bad.push('Lesson flow (case with help cards): played ' + s.trail.join(' ') + ', want hook T0 L0 T1 T2 L1 T2 L2 q (the help card he did not open comes after the Try it)');
       ONE_BITE[FIX] = Object.assign({}, fl, { style: 'discover', flow: 'discover' }); const s2 = await play(FIX);
       if (s2.err) o.bad.push('Lesson flow (discover): ' + s2.err); else if (s2.trail.join(' ') !== 'hook T0 L0 L1 L2 T1 T2 q') o.bad.push('Lesson flow (discover): played ' + s2.trail.join(' ') + ', want hook T0 L0 L1 L2 T1 T2 q'); }
     catch (e) { o.bad.push('Lesson flow: ' + String(e && e.stack || e).slice(0, 200)); }
