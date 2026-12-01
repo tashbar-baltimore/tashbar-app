@@ -17,18 +17,20 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function P(id, file, w, h, alt) { return { type: 'photo', id: id, file: file, w: w, h: h, alt: alt }; }
   /* the library pictures this unit shows (art/CATALOG.md; registered in TL_PICS, src/RealPics.html) */
   var PICS = {
-    'basalt-columns': ['basalt-columns.webp', 1100, 825, 'Rock standing in tall columns with six-sided tops'],
     'earth-layers-cutaway': ['earth-layers-cutaway.webp', 1100, 1100, 'A drawing of the earth with a piece cut out to show the inside'],
     'empty-classroom-desks': ['empty-classroom-desks.webp', 1100, 785, 'An empty classroom with rows of desks and chairs facing the board'],
-    'hawaiian-islands-from-space': ['hawaiian-islands-from-space.webp', 960, 639, 'A chain of islands in the blue ocean, seen from space'],
     'iceland-rift-crack': ['iceland-rift-crack.webp', 768, 1024, 'A deep crack between two walls of rock in Iceland'],
     'lava-flow-glowing': ['lava-flow-glowing.webp', 1100, 730, 'Glowing orange melted rock on dark rocky ground'],
     'obsidian-black-glassy': ['obsidian-black-glassy.webp', 896, 672, 'A shiny black rock that looks like glass'],
+    'sci-land-cracked-stone-wall': ['sci-land-cracked-stone-wall.webp', 1100, 733, 'An old wall of pale stone blocks with a long jagged crack running across it, small chips of stone on the ground'],
+    'sci-land-gps-station-rock': ['sci-land-gps-station-rock.webp', 1100, 733, 'A GPS station with a white dome on a metal pole, a gray box and a solar panel, bolted to dark mossy rock with a long crack in the ground behind'],
+    'sci-land-plates-pull-apart': ['sci-land-plates-pull-apart.webp', 1100, 733, 'A cut-away drawing under the ocean: two slabs of crust move apart and orange magma rises into the gap between them'],
+    'sci-land-quake-drill-desks': ['sci-land-quake-drill-desks.webp', 1100, 733, 'Three boys in a classroom crouch under wooden desks, each holding a desk leg, while their rebbe kneels by the door'],
+    'sci-land-runny-lava-river': ['sci-land-runny-lava-river.webp', 1100, 733, 'A glowing river of runny orange lava flowing down a gentle dark mountainside at dusk'],
     'sci-land-focus-epicenter': ['sci-land-focus-epicenter.webp', 1100, 733, 'A cut-away of the ground: a crack runs down through the rock, rings of waves spread from a star deep down, and a red mark sits on the surface right above the star'],
     'path-through-meadow': ['path-through-meadow.webp', 1100, 825, 'A narrow path through a grassy field with wildflowers'],
     'round-stone-well': ['round-stone-well.webp', 1100, 732, 'An old round well built of stones, in the grass'],
     'snowy-mountain-peaks': ['snowy-mountain-peaks.webp', 1100, 733, 'High snowy mountain peaks with clouds around the top'],
-    'split-boulder-snow': ['split-boulder-snow.webp', 640, 480, 'A big boulder broken into two pieces, lying in the snow'],
     'tectonic-plates-world-map': ['tectonic-plates-world-map.webp', 960, 609, 'A world map with the land and sea split into big coloured pieces'],
     'thermometer-scale': ['thermometer-scale.webp', 464, 648, 'An old wall thermometer with numbers on its scale (close-up)'],
     'volcano-lava-fountain': ['volcano-lava-fountain.webp', 1100, 733, 'A volcano with fiery orange rock shooting up and a white cloud rising'] };
@@ -150,7 +152,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { at: 'more', to: 'less', o: ['no', 'extra'], why: 'Runny lava has less silica.', hint: 'Silica makes lava thick.' },
           { at: 'trapped', to: 'free', o: ['stuck', 'held'], why: 'In runny lava, the gas slips out.', hint: 'Can gas slip out of runny lava?' },
           { at: 'explode', to: 'ooze', o: ['blast', 'burst'], why: 'Free gas means no big blast. The lava oozes.', hint: 'What does lava do when gas slips out?' }],
-        m: M('hawaiian-islands-from-space', 'Hawaii: runny lava built these islands'),
+        m: M('sci-land-runny-lava-river', 'Hawaii: runny lava flows in rivers'),
         say: 'Tap each wrong word. Pick the right one.',
         how: ['Start with the lava: runny or sticky?', 'Then follow it: silica, then gas, then the eruption.'] },
       /* you do, the BIG MOMENT: label the cutaway volcano, deepest part to highest */
@@ -177,8 +179,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     bridge: 'SCI.LAND.L07.02',
     why: 'Earthquakes come without warning. Knowing what to do keeps people safe.',
     hook: { kind: 'mystery', pic: '🪨',
-      m: P('split-boulder-snow', 'split-boulder-snow.webp', 640, 480, 'A big boulder broken into two pieces, lying in the snow'),
-      t: 'Yoni’s uncle sends a photo. A huge boulder is split in two.',
+      m: P('sci-land-cracked-stone-wall', 'sci-land-cracked-stone-wall.webp', 1100, 733, 'An old wall of pale stone blocks with a long jagged crack running across it, small chips of stone on the ground'),
+      t: 'Yoni’s uncle sends a photo. An old stone wall is cracked.',
       q: 'How can solid ground move enough to break stone?',
       pay: 'The ground is in giant *plates*. They stick, then slip.' },
     learn: [
@@ -234,7 +236,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           ['Cover under a sturdy table', 1, 'Sturdy means strong. Get under it while it shakes.'],
           ['Hold on until it stops', 1, 'Stay put while the ground still moves.'],
           ['Check around for damage', 2, 'Look around only once the shaking ends.']],
-        m: M('split-boulder-snow', 'Shaking can split even big rock'),
+        m: M('sci-land-quake-drill-desks', 'A drill: drop, cover, hold on'),
         say: 'Put each event on its card.',
         how: ['Ask: does it happen deep down, during the shaking, or after?', 'Drop, cover, hold on: all while it shakes.'] },
       /* you do: outside, find the open spot */
@@ -256,7 +258,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     bridge: 'SCI.LAND.L07.03',
     why: 'Mountains, new sea floor and earthquakes all come from moving plates.',
     hook: { kind: 'predict', pic: '🪨',
-      m: P('iceland-rift-crack', 'iceland-rift-crack.webp', 768, 1024, 'A deep crack between two walls of rock in Iceland'),
+      m: P('sci-land-gps-station-rock', 'sci-land-gps-station-rock.webp', 1100, 733, 'A GPS station with a white dome on a metal pole, a gray box and a solar panel, bolted to dark mossy rock with a long crack in the ground behind'),
       t: 'In Iceland, you can walk between two plates.',
       q: 'Is this crack still getting wider?', o: ['Yes, a little every year', 'No, it stopped long ago'],
       pay: 'Yes! About *2 cm* a year. *GPS* measures it.' },
@@ -272,7 +274,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Read each hint.', 'Mountains: push. A gap: pull apart. Sideways: slide.'] } },
       /* I do 2: what fills the gap */
       { t: 'Plates pull *apart*. Magma rises, fills the gap, and hardens.',
-        m: M('basalt-columns', 'Hardened lava: new rock where a gap filled') },
+        m: M('sci-land-plates-pull-apart', 'The plates pull apart; magma fills the gap') },
       /* I do 3: the GPS steps, put in order as he would teach them back */
       { t: 'Teach a chavrusa how *GPS* shows plates move.',
         act: { type: 'storymap', q: 'Mr. Gross shows how GPS proves a plate moves.', slots: ['Set it up', 'This year', 'Next year', 'Then'],
@@ -315,7 +317,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         scale: 10, max: 50, label: 'cm wider', source: 'none',
         q: 'The gap widens 2 cm each year. Work out the totals for 5, 10, 15, 20 years. Then build the graph.',
         tell: { '5 years': '2 cm each year, for 5 years.', '10 years': '2 cm each year, for 10 years.', '15 years': '2 cm each year, for 15 years.', '20 years': '2 cm each year, for 20 years.' },
-        m: M('basalt-columns', 'New rock forms where the gap fills'),
+        m: M('sci-land-gps-station-rock', 'A GPS station on Iceland’s rock'),
         say: 'Work out each total. Then build each bar.',
         how: ['Multiply 2 cm by the number of years.', 'Then tap each bar up to its total.'],
         why: { q: 'At 2 cm a year, how far in 5,000 years?', o: ['100 m', '10 m', '1,000 m'], a: '100 m' } }
