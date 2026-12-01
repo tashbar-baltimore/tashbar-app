@@ -1,7 +1,7 @@
 # The Button System (boys' app)
 
 Decided by the Head of School, 23 Nov 2026. The pictures are on "The Button System" page (claude.ai artifact G6kqMhNm71M57ZUYS8QUYj).
-The look lives in ONE file, `src/UiKit.html`, and the test `tests/lib/uikit.js` checks it. **Use the kit; do not draw your own buttons.**
+The look (and, from 2026-12-01, the sound) lives in ONE file, `src/UiKit.html`, and the test `tests/lib/uikit.js` checks it. **Use the kit; do not draw your own buttons.**
 
 ## Buttons
 | Kind | Job | Look | Kit |
@@ -48,6 +48,15 @@ Stat boxes: `TLK.box(kind, label, value)`, in the color of what they count.
 
 ## Dark (HoS 2026-12-01, the solemn lessons)
 The kit has ONE theme hook: the class `tlk-dark` on `<body>` swaps the kit's color variables (`--tlk-*` in `src/UiKit.html`) for calm dark ones. Shapes, sizes, words and every rule above stay the same; the main button stays gold (a softer gold), quiet buttons turn dark slate with light words, information pills keep one color per meaning. It is used only by a lesson marked `solemn:true` (today the Holocaust lesson), turned on and off by the lesson player. Screens that draw the kit's colors themselves read the same variables (`--tlk-white`, `--tlk-off-bg`, `--tlk-off-fg`, `--tlk-key-bg`, `--tlk-key-fg`, each with the normal color as its fallback), so they follow the hook too.
+
+## Sound (HoS 2026-12-01: "sound effects literally everywhere in this app")
+The kit now **sounds** as well as looks. Its look, shapes, words and every rule above stay exactly the same; only sound is added.
+- **Every kit button clicks** by itself (main, quiet, ✕, house, Back, tool, tile), and so does every tab (`role="tab"`) and toggle (`role="switch"`, `aria-pressed`, a checkbox). A screen that uses the kit gets the sounds with no extra code.
+- **The boy's moments** play from the shared sound library (`art/sounds/sfx-*`, 91 sounds from Kenney.nl, CC0): right answer, not yet (soft and low, never a buzzer), lesson done, mastered, level up, new badge, streak, personal best, money, a page or pop-up opening, a lesson opening, entering a place, warp, card flip, card slide, shuffle, dice, drag and drop, typing letters. Any screen calls `TLK.sfx(name)`; the names are in `TLK.SFX` (`src/UiKit.html`). **Everything means everything (HoS 2026-12-01):** the library is the app's one sound. The old beeps (`SND` in QuestPage, the recordings in Music.html, each screen's own tone helpers) play the library first and keep their old sound only as the fallback while a file loads.
+- **The voice** (a man's voice, Kenney Voiceover Pack): after the tune of a big moment he hears a short cheer ("Congratulations!", "Mission completed!", "Level up!", "Power up!", "Correct!" for 3 in a row, "New high score!"), and `TLK.readyGo()` says "Ready? Go!" before a timed round. The voice never talks over read-aloud and is off in the read-aloud "quiet" mode.
+- **Quiet by default, and his to control.** Sound starts only after his first tap (never autoplay) at a soft volume. The Sound switch in the corner menu mutes everything, and the device remembers it (`localStorage` `tlk-sfx`).
+- **Never** on staff or admin screens. In a solemn lesson (`tlk-dark`) and the quiet time after it, only right and not-yet sound. "Reduce motion" on the device = softer, and no typing clicks. The read-aloud "quiet" mode keeps only the answer and celebration sounds.
+- Do not add your own beeps or sound files outside the library: add a sound to `art/` (with its catalog row) and a name to `TLK.SFX`.
 
 ## Words (`TLK.WORDS`)
 Start · Next · ‹ Back · Check · Buy it / Not now · Send / Not now · Keep learning / Leave · Try again.

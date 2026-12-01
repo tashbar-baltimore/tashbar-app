@@ -13,14 +13,14 @@
    - KEEPS what a person wrote: a cell that already has text is never overwritten. Only the "used by" cell is refreshed
      (its "1.0 ..." and "2.0 ..." parts are re-counted; anything else a person wrote there stays).
    Checks (also in node tests/run.js, tests/lib/art.js): every file has a row; every row's file exists; every item has a source,
-   a licence and alt text; size limits (pics: WebP or JPEG, at most 1,100 px wide and 200 KB; originals: JPEG or PNG, at most
+   a licence and alt text; size limits (pics: WebP or JPEG, at most 1,100 px wide and 200 KB; originals: JPEG or PNG (a sound's original: OGG or WAV, HoS 2026-12-01), at most
    1.5 MB; sounds 2 MB; models 10 MB); short lowercase file names; no file in the library twice (same bytes). */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), vm = require('vm'), cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), ART = path.join(ROOT, 'art'), CAT = path.join(ART, 'CATALOG.md');
 const KINDS = ['pics', 'originals', 'sounds', 'models'];
 const LIMIT = { pics: 200 * 1024, originals: 1.5 * 1024 * 1024, sounds: 2 * 1024 * 1024, models: 10 * 1024 * 1024 }, MAX_W = 1100;
-const EXT = { pics: /\.(webp|jpe?g)$/, originals: /\.(jpe?g|png)$/, sounds: /\.(mp3|ogg|wav|m4a)$/, models: /\.(glb|gltf|obj|usdz)$/ };
+const EXT = { pics: /\.(webp|jpe?g)$/, originals: /\.(jpe?g|png|ogg|wav)$/, sounds: /\.(mp3|ogg|wav|m4a)$/, models: /\.(glb|gltf|obj|usdz)$/ };
 const COLS = ['id', 'files', 'shows', 'cast', 'band', 'source', 'licence', 'author', 'ordered / made by', 'used by', 'date', 'alt', 'sha256'];
 const HEAD = { id: 'id', files: 'files', shows: 'what it shows', cast: 'characters', band: 'band', source: 'source', licence: 'licence', author: 'author',
   'ordered / made by': 'ordered / made by', 'used by': 'used by (app: screens)', date: 'date', alt: 'alt text', sha256: 'sha256 (first 12)' };

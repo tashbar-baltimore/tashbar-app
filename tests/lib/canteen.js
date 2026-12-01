@@ -32,5 +32,34 @@ module.exports = async function canteenDay() {
   const two = await Promise.all([sell(7, srv, 'sale-test-0007'), sell(8, mk(), 'sale-test-0008')]); two.forEach((x, j) => { if (x.error || !x.ok) fails.push('canteen: two kiosks at once, sale ' + (j + 1) + ': ' + (x.error || JSON.stringify(x))); });
   const last = await run(srv, 'cnKioskLastSale', tok); if (last.error || !last.result || !/^sale-test-000[78]$/.test(last.result.saleId)) fails.push('canteen last sale: ' + (last.error || JSON.stringify(last.result)));
   else { const v = await run(srv, 'cnKioskVoid', tok, last.result.saleId, 'made-up test'); ms.undo = v.wall; if (v.error || !v.result || !v.result.ok || Math.round(v.result.after * 100) !== 2000) fails.push('canteen undo sale: ' + (v.error || JSON.stringify(v.result))); }
+  /* THE CANTEEN CREW AT WORK (HoS approval 2026-12-01): only a crew boy, only during canteen hours, never money, never his own order */
+  { const err = r => r.error || (r.result && r.result.ok === false && 'not ok') || '';
+    const signIn = async code => { const r = await run(srv, 'msSignInCode', code); return r.result && r.result.token; };
+    const crewTok = await signIn('2000'), boyTok = await signIn('2003'), boy4 = await signIn('2004');
+    if (!crewTok || !boyTok || !boy4) fails.push('canteen crew: made-up boys could not sign in');
+    else {
+      const allDay = [{ days: [0, 1, 2, 3, 4, 5], from: '00:00', to: '23:59' }];
+      const bad = await run(srv, 'cnHoursSave', boyTok, allDay); if (!bad.error) fails.push('canteen hours: a boy must not set canteen hours');
+      const hs = await run(srv, 'cnHoursSave', tok, allDay); if (hs.error) fails.push('canteen hours: staff could not save them: ' + hs.error);
+      const ord = await run(srv, 'cnOrderPlace', boyTok, [{ id: 'M002', qty: 1 }], 'crewtest0003'); if (err(ord)) fails.push('canteen crew: a made-up boy could not order: ' + err(ord));
+      const own = await run(srv, 'cnOrderPlace', crewTok, [{ id: 'M002', qty: 1 }], 'crewtest0000');
+      const notCrew = await run(srv, 'cnCrewOrders', boy4); if (!notCrew.error) fails.push('canteen crew: a boy not on the crew must not see the orders');
+      const sat = new Date().getDay() === 6;   /* no canteen on Shabbos: the hours have no Shabbos */
+      const L = await run(srv, 'cnCrewOrders', crewTok);
+      if (L.error) fails.push('canteen crew: the crew could not see the orders: ' + L.error);
+      else if (!sat) {
+        const o = (L.result.orders || []).find(x => x.name === boys[3][1]);
+        if (!L.result.open || !o) fails.push('canteen crew: during canteen hours the crew sees the open orders (got ' + JSON.stringify(L.result).slice(0, 200) + ')');
+        else {
+          const rd = await run(srv, 'cnCrewOrderSet', crewTok, o.id, 'ready'); if (rd.error) fails.push('canteen crew: mark ready: ' + rd.error);
+          const dn = await run(srv, 'cnCrewOrderSet', crewTok, o.id, 'done'); if (dn.error || (dn.result.orders || []).some(x => x.id === o.id)) fails.push('canteen crew: hand over: ' + (dn.error || 'still open'));
+          const mine = own.result && own.result.order; if (mine) { const self = await run(srv, 'cnCrewOrderSet', crewTok, mine.id, 'done'); if (!self.error) fails.push('canteen crew: a crew boy must not hand himself his own order'); }
+          const bal = await run(srv, 'cnKidInfo', boyTok); if (!bal.result || Math.round(bal.result.cash * 100) !== 1900) fails.push('canteen crew: handing over must not charge again (cash ' + (bal.result && bal.result.cash) + ')');
+        }
+      }
+      await run(srv, 'cnHoursSave', tok, [{ days: [0, 1, 2, 3, 4, 5], from: '00:00', to: '00:01' }]);
+      const shut = await run(srv, 'cnCrewOrders', crewTok); if (!sat && new Date().getHours() !== 0 && (shut.error || shut.result.open || shut.result.orders)) fails.push('canteen crew: outside canteen hours the crew sees no orders');
+      const late = await run(srv, 'cnCrewOrderSet', crewTok, 'Ocrewtest0000', 'ready'); if (!late.error) fails.push('canteen crew: outside canteen hours an order cannot move');
+    } }
   return { fails, ms };
 };

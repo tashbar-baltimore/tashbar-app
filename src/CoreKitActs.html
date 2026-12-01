@@ -4082,6 +4082,19 @@ T.coins={ check:true,
     '.ob-zones:has(.obk-scoop) > .ob-read .rp{max-width:min(100%,calc(18vh * 1.1));margin:0 auto}.ob-zones:has(.obk-scoop) > .ob-read .rp figcaption{font-size:13px;margin-top:2px}' +   /* the reading band stays small: on a Chromebook the marks and Check fit the screen, on a phone the passage comes sooner */
     '@media (max-width:640px){.cksc{gap:8px}.cksc-text{font-size:20px;padding:6px 6px;row-gap:2px}.cksc-w{padding:0 2px}.cksc-g{font-size:21px;margin:0}.cksc-key{font-size:14px;gap:2px 10px}.cksc-why.dup{display:block}.cksc-bar .obk-btn{padding:6px 12px;font-size:17px}}';
 
+  /* sounds (HoS 2026-12-01: "sound effects literally everywhere"): the player already plays right and "not yet" when a tap ends an activity
+     ('ok', 'miss', 'bump'). Every other tap inside these kinds gets one soft library sound (TLK.sfx): a gentle "not yet" when the tap left
+     him a note to fix, a snap for a drop, a tick for keys and turns, a click for a pick. Listening and reading buttons stay silent. */
+  var SFX_QUIET = /^(hear|vsay|readme|mine|self|stop|raw|go|next)/, SFX_TICK = /^(key|dot|down|at|pt|turn|zoom|mv|vtick|lw)$/;
+  function ckaSfx(n) { try { return !!(W.TLK && W.TLK.sfx && W.TLK.sfx(n)); } catch (e) { return false; } }
+  Object.keys(T).forEach(function (k) { var t = T[k]; if (!t || typeof t.tap !== 'function' || t.tap.__sfx) return; var tap0 = t.tap;
+    t.tap = function (d, s, a, kk, drop) { var was = s && s.over, m0 = s && s.msg, r = tap0.apply(this, arguments);
+      try { if (!was && r == null && s && !s.over && !SFX_QUIET.test(String(a || ''))) {
+        if (s.msg && s.msg !== m0) ckaSfx('wrong'); else if (drop) ckaSfx('snap'); else if (a === 'rnd') ckaSfx('dice') || ckaSfx('select');
+        else if (a === 'open' || a === 'deal') ckaSfx('flip'); else if (a === 'clear' || a === 'rm' || a === 'back' || a === 'out') ckaSfx('pop');
+        else ckaSfx(SFX_TICK.test(String(a || '')) ? 'tick' : 'select'); } } catch (e) {}
+      return r; };
+    t.tap.__sfx = 1; });
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
      Gap A6 (2026-11-26): the parts loader (Speed.js) HOLDS every timer a piece starts until all pieces have run, then replays a boy's

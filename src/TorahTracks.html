@@ -3900,8 +3900,8 @@ function draw(){ const s=SONGS()[S.id]||{}, L=lines();
   else { const parts=String(it.l).split(it.ans); body='<div class="song"><p class="hint">Line '+(g.k+1)+' of '+g.items.length+'</p><p class="gq">'+E(parts[0])+'<span class="gap">?</span>'+E(parts.slice(1).join(it.ans))+'</p><div class="chs">'+it.o.map(w=>'<button type="button" class="ch" data-csg="pick" data-w="'+E(w)+'">'+E(w)+'</button>').join('')+'</div></div><div class="bar"><button type="button" class="b g" data-csg="go">Skip to the lesson ▶</button></div>'; } }
  S.el.innerHTML='<div class="in"><div class="hd"><span class="tag">🎵 CHEMDAS SONG</span><h1>'+E(s.title||'Chemdas')+'</h1><button type="button" class="x" data-csg="go">Skip ✕</button></div><p class="sub">'+E(s.sub||'')+' · from Rabbi Brody\'s Chemdas booklet</p>'+body+'</div>';
  const f=S.el.querySelector(S.mode==='sing'?'[data-csg="sing"]':'.ch,[data-csg="go"]'); if(f) try{ f.focus({preventScroll:true}); }catch(e){} }
-function pick(b){ const g=S.g, it=g.items[g.k]; if(!it||g.lock) return; g.lock=true; const ok=b.dataset.w===it.ans; b.classList.add(ok?'ok':'no'); if(ok) g.ok++; else S.el.querySelectorAll('.ch').forEach(x=>{ if(x.dataset.w===it.ans) x.classList.add('ok'); });
- setTimeout(()=>{ g.lock=false; g.k++; draw(); },ok?650:1300); }
+function pick(b){ const g=S.g, it=g.items[g.k]; if(!it||g.lock) return; g.lock=true; const ok=b.dataset.w===it.ans; b.classList.add(ok?'ok':'no'); try{ if(window.TLK&&TLK.sfx) TLK.sfx(ok?'right':'wrong'); }catch(e){} if(ok) g.ok++; else S.el.querySelectorAll('.ch').forEach(x=>{ if(x.dataset.w===it.ans) x.classList.add('ok'); });
+ setTimeout(()=>{ g.lock=false; g.k++; if(g.k>=g.items.length) try{ if(window.TLK&&TLK.sfx) TLK.sfx('done'); }catch(e){} draw(); },ok?650:1300); }
 function key(e){ if(!S.el) return; if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); return start(); } if(e.key==='Enter'&&!(e.target&&e.target.closest&&e.target.closest('#csg button'))){ e.preventDefault(); e.stopPropagation(); return start(); } if(e.key===' '&&S.mode==='sing'&&!(e.target&&e.target.tagName==='BUTTON')){ e.preventDefault(); sing(); } }
 function start(){ const go=S.go; close(); if(go) go(); }
 function open(id,go){ css(); close(); S.id=id; S.go=go; S.mode='sing'; S.el=document.createElement('div'); S.el.id='csg'; S.el.setAttribute('role','dialog'); S.el.setAttribute('aria-modal','true'); S.el.setAttribute('aria-label','Chemdas song'); document.body.appendChild(S.el); draw(); document.addEventListener('keydown',key,true); }
@@ -4000,7 +4000,7 @@ function map(k){ const R=REG[k]; if(!R) return; shut(); try{ if(A.st){ A.st.ttLa
  ov.innerHTML='<div class="tt-hd"><h2>'+R[2]+' '+E(R[3])+'</h2><button data-tj="pass">🛂</button>'+(window.TLK?TLK.x('data-tj="x"',''):'<button data-tj="x" aria-label="Close">✕</button>')+'</div><div class="tt-in">'
   +'<div class="tt-guide"><div class="av">🧑‍🏫</div><div><b>Your guide</b><p>'+gd+'</p></div></div>'
   +'<div class="tt-path">'+L.map((id,i)=>{ const ok=done(id), nx=id===x; return '<button type="button" class="tt-st'+(i%2?' r':'')+(ok?' ok':'')+(nx?' nx':'')+'" data-tj="pv" data-id="'+id+'"><span class="tt-dot">'+(ok?'✓':(nx?'⭐':(i+1)))+'</span><span class="tt-lb"><b>'+E(short(TT[id].name))+'</b><small>'+GR[lvl(id)]+(ok?' · stamped ✓':'')+'</small></span></button>'; }).join('')+'</div></div>';
- document.body.appendChild(ov); try{ if(typeof SND!=='undefined') SND.tap(); }catch(e){}
+ document.body.appendChild(ov); try{ if(window.TLK&&TLK.sfx&&TLK.sfx('enter')){} else if(typeof SND!=='undefined') SND.tap(); }catch(e){}
  const nx=ov.querySelector('.tt-st.nx'); if(nx) setTimeout(()=>nx.scrollIntoView({block:'center'}),150); }
 function preview(id){ const k=id.split('.')[1], R=REG[k]; document.querySelectorAll('.tt-pv').forEach(x=>x.remove()); const sk=TT[id];
  const pv=document.createElement('div'); pv.className='tt-pv'; pv.style.cssText='--c:'+R[0]+';--b:'+R[1];
@@ -4014,11 +4014,11 @@ function passport(){ shut(); const ov=document.createElement('div'); ov.classNam
  document.body.appendChild(ov); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-tj]'); if(!b) return; const a=b.dataset.tj;
  if(a==='trk'){ e.preventDefault(); map(b.dataset.k); return; }
- if(a==='pv'){ preview(b.dataset.id); return; }
- if(a==='pvx'){ document.querySelectorAll('.tt-pv').forEach(x=>x.remove()); return; }
- if(a==='pass'){ passport(); return; }
+ if(a==='pv'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('pop'); }catch(x){} preview(b.dataset.id); return; }
+ if(a==='pvx'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('close'); }catch(x){} document.querySelectorAll('.tt-pv').forEach(x=>x.remove()); return; }
+ if(a==='pass'){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('open'); }catch(x){} passport(); return; }
  if(a==='x'){ shut(); try{ render(); }catch(x){} return; }
- if(a==='go'){ const id=b.dataset.id; shut(); try{ A.st&&(A.st.ttLast=id.split('.')[1]); A.overlay=null; startMission('LK',id,'skill'); }catch(x){ console.error('TorahTracks start',x); } return; } });
+ if(a==='go'){ const id=b.dataset.id; try{ if(window.TLK&&TLK.sfx) TLK.sfx('lesson'); }catch(x){} shut(); try{ A.st&&(A.st.ttLast=id.split('.')[1]); A.overlay=null; startMission('LK',id,'skill'); }catch(x){ console.error('TorahTracks start',x); } return; } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.querySelector('.tt-ov,.tt-pv')) shut(); });
 /* v264 HAND-WRITTEN TEACHER TIME for the youngest (takeover3, HoS 2026-11-15 "teaching in a real way, kid-friendly ... they shouldn't be confused").
    Kriyah Blending 1-6 and the K-2 Tu B'Shvat and Purim lessons. Short lines, one idea at a time, every example shows the word big (pic),

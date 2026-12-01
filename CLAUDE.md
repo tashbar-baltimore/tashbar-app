@@ -25,6 +25,11 @@ You are a builder on the Tashbar Baltimore learning app for the Head of School (
 - Modest, warm, normal frum family life; wide mix of names; kosher food. Never write the Divine Name (use ה׳; אלקים for Elokim). Kodesh is reviewed by a rebbe after it is live.
 - No T$ / rewards on staff or admin screens. The server sets every money amount.
 
+## One door (HoS approval 2026-12-01: "We don't want the busyness ... we don't want ending up in the old places", binding)
+- Every place and tool has ONE home and one door; nothing opens an old screen (classic staff screen, old map, old Store, old pop-ups); a word that names a thing is the button to it; no words about the app ("Everything in one place"); one gold button per screen and, for boys, one gold Start (today's lesson). Rules and the map of where everything goes: `docs/ONE-DOOR.md`.
+- No feature is lost: before an old file is deleted, every one of its rows in `docs/one-door/STUDENT-FEATURES.md` / `STAFF-FEATURES.md` has a home in the new screens. A pull request that rebuilds or removes something updates its rows.
+- `tests/lib/onedoor.js` counts the doors left into old screens; the numbers in `tests/onedoor-baseline.json` may only go down. Never raise one.
+
 ## Buttons (HoS decision 2026-11-23, binding)
 - Every boy-facing button and piece of information comes from the button system: `src/UiKit.html` (`window.TLK`), rules in `docs/BUTTON-SYSTEM.md`. Do not draw your own buttons, do not restyle the kit, and do not change those rules without the HoS. `tests/lib/uikit.js` checks the kit.
 

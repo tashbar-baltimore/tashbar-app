@@ -100,16 +100,16 @@ function paint(){ const on=shown(); if(!on){ if(OH.sky) OH.sky.style.display='no
  k.style.setProperty('--g',glow().toFixed(3)); k.style.setProperty('--b',busy().toFixed(2)); const t=tier(), d=OH.el;
  d.querySelector('.halo').style.display=t>=1?'':'none'; d.querySelectorAll('.orb').forEach((o,i)=>o.style.display=t>=2+i?'':'none'); d.classList.toggle('t2',t>=2||inK());
  const l=inK()?'<b>עוֹלָם הַבָּא</b>Olam Haba':'Olam Haba'; if(l!==OH.label){ d.querySelector('.ohl').innerHTML=l; OH.label=l; }
- k.querySelector('.tag').innerHTML=inK()?'Torah learning<br>shines brightest ✨':'Every try<br>adds light ✨'; try{ decorate(); }catch(e){} }
+ const tg=inK()?'Torah learning<br>shines brightest ✨':'Every try<br>adds light ✨'; if(tg!==OH.tag){ k.querySelector('.tag').innerHTML=tg; OH.tag=tg; }   /* only when it changes (Chromebook speed) */ try{ decorate(); }catch(e){} }
 function target(){ const c=OH.el&&OH.el.querySelector('.ohc'); if(!c) return null; const r=c.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; }
 function from(){ const el=document.querySelector('.opt.right')||document.querySelector('.opt.sel')||document.querySelector('.numin')||document.querySelector('.qcard'); if(el){ const r=el.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight) return {x:r.left+r.width/2,y:r.top+r.height/2}; } return {x:innerWidth/2,y:innerHeight*.6}; }
-function chime(big){ try{ if(typeof SND==='undefined'||!SND.on) return; const n=big?[784,988,1175,1568]:[1175,1568]; n.forEach((f,i)=>SND.t(f,big?.5:.25,'sine',i*.07,big?.05:.025)); }catch(e){} }
+function chime(big){ try{ if(typeof SND==='undefined'||!SND.on) return; if(window.TLK&&TLK.sfx&&TLK.sfx(big?'level':'open')) return; const n=big?[784,988,1175,1568]:[1175,1568]; n.forEach((f,i)=>SND.t(f,big?.5:.25,'sine',i*.07,big?.05:.025)); }catch(e){} }
 /* v197: a Kodesh surge sings a short niggun phrase (original, in the "freygish" mode of many niggunim) instead of a chime */
 const NG=[[440,.18],[466.2,.18],[440,.18],[392,.18],[370,.28],[392,.18],[440,.42]], NG2=[[293.7,.2],[370,.2],[440,.2],[466.2,.3],[440,.2],[392,.2],[370,.2],[293.7,.5]], NG3=[[587.3,.18],[523.3,.18],[466.2,.18],[440,.3],[392,.18],[440,.18],[466.2,.18],[440,.5]];
 function niggun(){ try{ if(typeof SND==='undefined'||!SND.on) return; const P=[NG,NG2,NG3][Math.floor(Math.random()*3)]; let w=0; P.forEach(([f,d])=>{ SND.t(f,d*1.1,'triangle',w,.045); SND.t(f*2,d,'sine',w,.012); w+=d; }); }catch(e){} }
 function pulse(cls){ const d=OH.el; if(!d) return; d.classList.remove(cls); void d.offsetWidth; d.classList.add(cls); setTimeout(()=>d.classList.remove(cls),cls==='surge'?900:380); }
 /* the never-ending stream up the column */
-function rise(n,k){ const S=OH.sky; if(QZ()||!S||S.style.display==='none'||RM()||document.hidden) return; const H=S.clientHeight, W=S.clientWidth, T=OH.el.offsetTop+30;
+function rise(n,k){ const S=OH.sky; if(QZ()||!S||S.style.display==='none'||RM()||document.hidden||document.body.classList.contains('shk-on')) return;   /* the new look hides #ohsky: no sparks in a hidden sky (his light is still counted) */ const H=S.clientHeight, W=S.clientWidth, T=OH.el.offsetTop+30;
  for(let i=0;i<n;i++){ if(OH.live>60) return; const p=document.createElement('i'); const letter=k&&Math.random()<.45; p.className='rise'+(letter?' l':k?' k':''); if(letter) p.textContent=HEB[Math.floor(Math.random()*HEB.length)];
   S.appendChild(p); OH.live++; const x0=W*(.15+Math.random()*.7), x1=W/2+(Math.random()-.5)*20, y0=H+10, dur=(k?2200:3800)*(1.2-busy()*.5)+Math.random()*900, sway=(Math.random()-.5)*30;
   p.animate([{transform:`translate(${x0}px,${y0}px) scale(.7)`,opacity:0},{transform:`translate(${x0+sway}px,${y0-(y0-T)*.3}px) scale(1)`,opacity:1,offset:.2},{transform:`translate(${x1-sway}px,${T+(y0-T)*.25}px) scale(1)`,opacity:1,offset:.75},{transform:`translate(${x1}px,${T}px) scale(.4)`,opacity:0}],{duration:dur,delay:i*120,easing:'ease-in-out',fill:'both'}).onfinish=()=>{ p.remove(); OH.live--; }; } }
@@ -250,7 +250,7 @@ function decorate(){ const k=OH.sky; if(!k) return; css2();
  if(!k.querySelector('.gate')){ const g=document.createElement('div'); g.className='gate'; g.innerHTML='<i></i><i></i>'; k.insertBefore(g,k.firstChild); const st=document.createElement('div'); st.className='stars'; k.insertBefore(st,k.firstChild); }
  const t=tier(), open=[1,.86,.7,.55,.4,.26][t]; k.querySelectorAll('.gate i').forEach(d=>d.style.transform=`scaleX(${open})`);
  const o=ohb(); const S=Math.min(90,(o&&o.S)||0), box=k.querySelector('.stars'); if(box&&box.childElementCount!==S){ let h=''; for(let i=0;i<S;i++){ const x=8+((i*37)%84), y=((i*53+i*i*7)%100); h+=`<i class="${i===S-1&&OH.newStar?'n':''}" style="left:${x}%;top:${y}%;animation-delay:-${(i*.37)%3}s"></i>`; } box.innerHTML=h; } }
-function harp(n){ try{ if(typeof SND==='undefined'||!SND.on) return; const P=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5]; const f=P[Math.min(P.length-1,n%P.length)]; SND.t(f,.6,'sine',0,.03); SND.t(f*1.5,.5,'sine',.04,.012); }catch(e){} }
+function harp(n){ try{ if(typeof SND==='undefined'||!SND.on) return; if(window.TLK&&TLK.sfx&&TLK.sfx('star',{v:.5,rate:1+Math.min(7,n)*.06})) return; const P=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5]; const f=P[Math.min(P.length-1,n%P.length)]; SND.t(f,.6,'sine',0,.03); SND.t(f*1.5,.5,'sine',.04,.012); }catch(e){} }
 let combo2=0, lastAt=0, lastSrc=null;
 function comet(k,ok,src){ const T=target(); if(!T||RM()||!shown()) return; const F=src||from(); css2();
  const n=k?(ok?3:2):1; const now=Date.now();
