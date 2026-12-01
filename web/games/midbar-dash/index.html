@@ -40,6 +40,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F6D9A8;font-family:sy
 #hud .tlk-pill{font-size:15px}
 #hud .md-hudl,#hud .md-hudr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #hud .md-hudr{justify-content:flex-end}
+.md-pop{position:fixed;left:50%;bottom:34%;transform:translateX(-50%);font:900 clamp(20px,3.2vw,34px)/1.1 Nunito,'Segoe UI',sans-serif;color:#FFF7D6;text-shadow:0 2px 0 #8A4B00,0 0 18px rgba(255,190,40,.9);white-space:nowrap;pointer-events:none;animation:mdPop 1.3s ease-out forwards;z-index:5}
+@keyframes mdPop{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
+.md-camps{flex-basis:100%;display:flex;gap:5px;align-items:center;margin-top:2px}
+.md-camps i{width:15px;height:15px;border-radius:50% 50% 3px 3px;background:rgba(255,248,230,.55);border:2px solid rgba(110,60,10,.55);box-sizing:border-box}
+.md-camps i.r{border-radius:3px;transform:rotate(45deg) scale(.85)}
+.md-camps i.d{background:#FFC23A;border-color:#8A4B00;box-shadow:0 0 8px rgba(255,190,40,.9)}
+.md-camps i.n{width:22px;height:22px;background:linear-gradient(0deg,#FFC23A var(--p,0%),rgba(255,248,230,.8) var(--p,0%));border-color:#5B2C00;animation:mdCamp 1.2s ease-in-out infinite alternate}
+@keyframes mdCamp{to{box-shadow:0 0 12px rgba(255,200,60,.95)}}
+.md-storm{letter-spacing:1px}
 #tip{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:rgba(255,251,240,.92);border-radius:999px;padding:6px 16px;font-weight:800;font-size:clamp(15px,2vw,19px);box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #built{position:fixed;left:50%;top:48px;transform:translateX(-50%);font-size:clamp(34px,5vw,52px);line-height:1.3;color:#3B1F0A;background:rgba(255,251,240,.9);border-radius:18px;padding:0 18px;min-width:60px;text-align:center;pointer-events:none}
 #tools{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
@@ -131,7 +140,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F6D9A8;font-family:sy
 .md-zeidy~.md-card{background:rgba(255,251,240,.98)}
 @media (max-width:560px){ #md-title{padding-bottom:76px}  .md-runners{grid-template-columns:repeat(2,minmax(0,1fr))} #howto{width:calc(100vw - 24px);bottom:76px} #tip{top:auto;bottom:70px;font-size:14px} #built{top:auto;bottom:112px} #hud .tlk-pill{font-size:13px} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .md-mk,.md-stars i{opacity:1!important;transform:translate(-50%,-62%)!important} .md-stars i{transform:none!important} .md-trail .md-tp{stroke-dashoffset:0!important} }
-body.md-calm *{animation:none!important;transition:none!important} body.md-calm .md-mk{opacity:1;transform:translate(-50%,-62%)} body.md-calm .md-stars i{opacity:1;transform:none} body.md-calm .md-trail .md-tp{stroke-dashoffset:0}
+body.md-calm *{animation:none!important;transition:none!important} body.md-calm .md-pop{opacity:1} body.md-calm .md-mk{opacity:1;transform:translate(-50%,-62%)} body.md-calm .md-stars i{opacity:1;transform:none} body.md-calm .md-trail .md-tp{stroke-dashoffset:0}
 </style>
 </head>
 <body>

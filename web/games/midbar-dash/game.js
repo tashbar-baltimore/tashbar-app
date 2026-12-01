@@ -24,6 +24,7 @@
     say: 'Say it with me!',
     trace: 'Trace it with your finger.',
     traced: 'Beautiful! Press Next.',
+    daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.', stormHit: 'The storm caught you! Shake it off!', storm1: 'A sandstorm is behind you! Read right to stay ahead!', quick: 'Quick Gate! Double light!',
     hear: 'Listen. Run through the one you hear.', hearW: 'Read it. Run through the one that says it.',
     look: 'Listen. Find it. Watch out for its look-alikes!',
     name: 'Read it. Run to its name or sound.',
@@ -163,6 +164,9 @@
     post({ t: 'save', p: p }); }
 
   /* ================= STAND-IN ART, drawn in code (PART 3.6): clean shapes and gradients until the pictures arrive ================= */
+  /* THE SANDSTORM behind him (HoS 2026-12-01: "where's the challenge?"): brown dust rising from the bottom and the sides */
+  function stormTex() { var c = cv(128, 128), x = c.getContext('2d'), g = x.createLinearGradient(0, 128, 0, 0); g.addColorStop(0, 'rgba(120,72,30,0.95)'); g.addColorStop(0.35, 'rgba(160,104,52,0.6)'); g.addColorStop(0.75, 'rgba(190,140,80,0.12)'); g.addColorStop(1, 'rgba(190,140,80,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    ['l', 'r'].forEach(function (sd) { var h = x.createLinearGradient(sd === 'l' ? 0 : 128, 0, sd === 'l' ? 40 : 88, 0); h.addColorStop(0, 'rgba(130,80,35,0.7)'); h.addColorStop(1, 'rgba(130,80,35,0)'); x.fillStyle = h; x.fillRect(0, 0, 128, 128); }); return c; }
   function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function grad(x, y0, y1, stops) { var g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g; }
   var LOOK = {
@@ -256,8 +260,8 @@
     G.far = strip(); G.dunes = strip(); G.mid = strip(); G.sky2 = new PX.Container(); G.gbg = new PX.Sprite(); G.groundL = new PX.Container(); G.ground = new PX.Graphics(); G.haze = new PX.Sprite();
     G.props = new PX.Container(); G.gates = new PX.Container(); G.shadow = sp(TX.shadow); G.behind = new PX.Container(); G.aura = sp(TX.glow); G.aura.blendMode = ADD; G.ring = sp(TX.ring); G.ring.blendMode = ADD;
     G.runner = sp(null, 0.5, 1); G.near = strip(); G.tabs = new PX.Container(); G.fxl = new PX.Container(); G.grade = new PX.Sprite(); G.grade.blendMode = ADD; G.goldG = new PX.Sprite(); G.goldG.blendMode = ADD; G.goldG.alpha = 0;
-    G.vig = new PX.Sprite(TX.vig); G.edge = new PX.Sprite(TX.vigGold); G.edge.blendMode = ADD; G.edge.alpha = 0; G.cele = new PX.Container();
-    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
+    G.vig = new PX.Sprite(TX.vig); G.storm = new PX.Sprite(PX.Texture.from(stormTex())); G.storm.alpha = 0; G.edge = new PX.Sprite(TX.vigGold); G.edge.blendMode = ADD; G.edge.alpha = 0; G.cele = new PX.Container();
+    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.storm, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
     G.path = new LOOKS.Ground(PX, G.groundL, soft ? 96 : 64, !soft);   /* canvas: 96 thin bands, so the bridge's edges do not stair-step (fresh review 2026-11-30) */ G.P = new LOOKS.Particles(PX, G.fxl, soft ? 70 : 240); G.PB = new LOOKS.Particles(PX, G.behind, soft ? 24 : 90); G.PS = new LOOKS.Particles(PX, G.sky2, 40);
     [TX.cloud1, TX.cloud2, TX.cloud3].forEach(function (t, i) { var c = sp(t); c.k = i; G.clouds.addChild(c); }); G.pl = [];
     /* heat shimmer over the mountains (graphics chip only; never with Reduce motion) */
@@ -460,7 +464,7 @@
       '<div class="md-rays" aria-hidden="true"></div>' + motes(18) + (function () { var bn = cropUrl('dash-banner'); return bn ? '<div class="md-ban" style="background-image:url(' + bn + ')"><h1 class="md-title md-onban" data-t="Midbar Dash">Midbar Dash</h1></div>' : '<h1 class="md-title" data-t="Midbar Dash">Midbar Dash</h1>'; })() +   /* the golden banner (order 3; allowed by the HoS 2026-12-01) */
       '<div class="md-card"><p class="md-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="md-runners">' + tiles + '</div>' +
       '<div class="md-row">' + levelPills(lid) + (S.focus ? K.pill('now', 'Calm run is on') : '') + '</div>' +
-      '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
+      '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (function () { var di = LE.dayInfo(S.p, Date.now()); return di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-md="daily"') : ''; })() + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
     say(S.focus ? T.titleCalm : T.title, { drop: 1 });
     if (!rb) whenReady('dash-title', function () { if (S.screen === 'title') { var el = document.getElementById('md-title'); if (el) { el.style.background = ''; el.insertAdjacentHTML('afterbegin', bgDiv('dash-title')); } } });
     whenReady('dash-banner', function () { var h = S.screen === 'title' && !document.querySelector('.md-ban') && document.querySelector('#md-title h1.md-title'), bn = h && cropUrl('dash-banner'); if (bn) { var w = document.createElement('div'); w.className = 'md-ban'; w.style.backgroundImage = 'url(' + bn + ')'; h.parentNode.insertBefore(w, h); h.classList.add('md-onban'); w.appendChild(h); } });
@@ -487,6 +491,7 @@
     if (a === 'snd') { S.sound = !S.sound; AU.mute(!S.sound); toolsDraw(); post({ t: 'sound', on: S.sound }); return; }
     if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; save(); return title(); }
     if (a === 'trail') { var ot = openTrails(), ix = ot.map(function (t) { return t.id; }).indexOf(S.p.tr || 'gold'); S.p.tr = ot[(ix + 1) % ot.length].id; save(); AU.chime && AU.chime(); return title(); }
+    if (a === 'daily') { VQ.clear(); return startDaily(); }
     if (a === 'calm') { S.focus = !S.focus; S.p.fm = S.focus ? 1 : 0; save(); return title(); }
     if (a === 'map') return map();
     if (a === 'back') return title();
@@ -595,19 +600,31 @@
     if (wl && wl.story && (S.p.sw || '').indexOf(wl.id) < 0) { return storyScreen(wl, function () { S.p.sw = (S.p.sw || '') + wl.id; save(); startLevel(lid); }); }
     S.p.cur = lid; var now = Date.now();
     var run = new LE.Run(S.p, lid, now, { focus: S.focus }); runScene({ run: run, lid: lid }); }
+  function startDaily() { var lid = LE.current(S.p); if (!playable(lid)) return title(); if (RUN) stopRun(); say(T.dailyGo, { drop: 1 });
+    var run = new LE.Run(S.p, lid, Date.now(), { focus: S.focus, daily: true }); runScene({ run: run, lid: lid, daily: true }); }
   function runScene(o) {
     var lid = o.lid, wid = worldOf(lid), w = D.worlds.filter(function (x) { return x.id === wid; })[0];
     askPics(lsetPics(w.look).concat([(LSET[w.look] || LSET.oasis).path]).concat([ 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-run-' + (S.rn || 'ari'), 'dash-moves-' + (S.rn || 'ari'), 'dash-end', 'dash-map', 'dash-plaques', 'dash-fx', 'dash-sky-fx']));
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
-    RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place };
+    RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, storm: 0, stormOn: !(S.focus && !o.place) && !o.place };
     if (o.run) RUN.total = o.run.plan.queue.length;
     if (clipsReady(wid)) want(D.clipsFor(wid));
     var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker(); };
     if (o.run && o.run.plan.meet.length) { RUN.learned = o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
+  /* THE CAMPS of this world along the top (HoS 2026-12-01): each level a camp; lit when done; his camp fills as the run goes */
+  function camps() { var R = RUN, w = D.worlds.filter(function (x) { return x.id === R.wid; })[0]; if (!w) return ''; var p = R.total ? Math.min(1, R.n / R.total) : 0;
+    return '<div class="md-camps" aria-label="' + E(w.name) + ': camps on the way">' + w.levels.map(function (l) { var d = LE.done(S.p, l.id), now = l.id === R.lid;
+      return '<i class="' + (d ? 'd' : '') + (now ? ' n' : '') + (l.review ? ' r' : '') + '" title="' + E(l.title) + '"' + (now ? ' style="--p:' + Math.round(p * 100) + '%"' : '') + '></i>'; }).join('') + '</div>'; }
   function hud() { var h = document.getElementById('hud'); if (!h || !RUN) return; var lv = D.level(RUN.lid);
-    h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : lv.title) + (RUN.phase ? K.pill('now', RUN.phase) : '') + (RUN.phase === T.boss ? K.pill('prog', 'Seals ' + (RUN.seals || 0) + ' of 7') : '') + '</div><div class="md-hudr">' +
+    var cur = RUN.gates[0] && !RUN.gates[0].crossed ? RUN.gates[0].G : null, sk = Math.round((RUN.storm || 0) * 5);
+    h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : RUN.daily ? '🔥 ' + T.daily : lv.title) + (RUN.phase && !RUN.daily ? K.pill('now', RUN.phase) : '') + (RUN.phase === T.boss ? K.pill('prog', 'Seals ' + (RUN.seals || 0) + ' of 7') : '') + (cur && cur.quick ? K.pill('now', '⚡ Quick Gate ×2') : '') +
+      (RUN.place || RUN.daily ? '' : camps()) + '</div><div class="md-hudr">' + (RUN.stormOn && RUN.n > 0 ? '<span class="tlk-pill tlk-prog md-storm" aria-label="The storm: ' + sk + ' of 5">🌪️ ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
       (RUN.place ? '' : RUN.total && RUN.n >= RUN.total ? K.pill('now', 'Bonus gate ' + (RUN.n - RUN.total + 1)) : K.pill('prog', (RUN.n + 1) + ' of ' + Math.max(1, RUN.total))) + K.pill('rank', '✨ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
   function comboCol() { var k = Math.min(RUN.combo, 10) / 10; return 'hsl(' + Math.round(48 - k * 26) + ',95%,' + Math.round(80 - k * 18) + '%)'; }
+  /* a quick word near the runner (never over a gate): Quick read!, Quick Gate!, the storm */
+  function pop(t) { var el = document.createElement('div'); el.className = 'md-pop'; el.textContent = t; UI.appendChild(el); setTimeout(function () { el.remove(); }, 1300); }
+  /* the storm catches him: he stumbles, his streak starts again, the storm falls back; nothing is taken away, it is never game over */
+  function stormHit() { var R = RUN; R.storm = 0.35; R.combo = 0; R.slowT = 1.2; R.stumbleT = 0.5; R.shake = 0.3; if (AU.rumble) AU.rumble(); pop('🌪️ ' + T.stormHit); hud(); }
   function tip(t) { var el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
   var ticking = false;
   function startTicker() { ticking = true; if (app) app.ticker.start(); }
@@ -654,6 +671,9 @@
   function tick() { if (!RUN || !ticking) return; var dt = Math.min(0.05, app.ticker.deltaMS / 1000) * SPEED; if (RUN && RUN.slowmo > 0) { RUN.slowmo -= dt; dt *= 0.32; } RUN.t += dt; var R = RUN, reduce = S.reduce;
     /* speed: run, walk in Focus Mode, a little faster in the Gold Rush, slower for 2 s after a miss, stopped while waiting */
     var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold || R.phase === T.boss ? 8.2 : 6 * (1 + 0.03 * Math.min(8, R.combo || 0));   /* fluency: the more he reads right in a row, the faster the gates come (up to a quarter faster); a miss resets it */ if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
+    if (R.daily) vT *= 1.12; var gq = R.gates[0]; if (gq && !gq.crossed && gq.G.quick && !R.paused) vT *= 1.45;   /* a Quick Gate rushes in */
+    /* the storm creeps up while he runs; right answers push it back (cross) */
+    if (R.stormOn && !R.paused && !R.ended && R.n > 0 && R.phase !== T.gold && R.phase !== T.boss) { R.storm = Math.min(1, (R.storm || 0) + dt * 0.04); if (R.storm >= 1) stormHit(); var sk = Math.round(R.storm * 5); if (sk !== R.sk) { R.sk = sk; hud(); } }
     var g0 = R.gates[0]; if (R.focus && g0 && !g0.crossed && g0.rows[g0.row].z <= 8.5 && !R.go) { vT = 0; if (!R.waiting) { R.waiting = true; waitUi(true); } }
     R.v += (vT - R.v) * Math.min(1, dt * 4); var dz = R.v * dt; R.z += dz; R.dz = dz;
     /* lane changes: about 120 ms with easing; buffered input */
@@ -665,11 +685,12 @@
     if (!R.gates.length && !R.ended && !R.paused) { R.gateT -= dt; if (R.gateT <= 0) nextGate(); }
     R.gates.forEach(function (g) { g.rows.forEach(function (r) { r.z -= dz; }); });
     R.gates.forEach(function (g) { if (g.crossed) return; var row = g.rows[g.row];
+      if (!g.G.parts) { var rq = row.tabs.filter(function (t) { return t.c.right; })[0]; if (rq && R.target === rq.lane) { if (g.rz == null) g.rz = row.z; } else g.rz = null; }   /* when he settled in the right lane: early = he read it fast */
       if (g.G.magnet && row.z < V.zR + 3.2) { var rt = row.tabs.filter(function (t) { return t.c.right; })[0]; if (rt && R.target !== rt.lane) { g.helped = true; R.lx0 = R.x; R.target = rt.lane; R.lt = 0; } }
       if (row.z <= V.zR) cross(g); });
     for (var i = R.gates.length - 1; i >= 0; i--) { var gg = R.gates[i], zl = gg.rows[gg.rows.length - 1].z; if (gg.crossed && zl < 0.9) { if (gg.mask) gg.mask.destroy(); gg.frame.destroy({ children: true }); gg.rows.forEach(function (r) { r.tabs.forEach(function (t) { t.destroy({ children: true }); }); }); R.gates.splice(i, 1); } }
     /* light orbs between gates: a curve of light that weaves across all three lanes; he catches them by running through them (a bonus; missing one costs nothing) */
-    if (!R.focus && !R.place && (!R.gates.length || R.gates.every(function (g) { return g.crossed; })) && !R.orbs.length && R.n > 0 && Math.random() < dt * 0.6) orb();
+    if (!R.focus && !R.place && (!R.gates.length || R.gates.every(function (g) { return g.crossed; })) && !R.orbs.length && R.n > 0 && Math.random() < dt * 1.1) orb();
     R.orbs.forEach(function (o) { o.z -= dz; }); for (var j = R.orbs.length - 1; j >= 0; j--) { var ob = R.orbs[j]; if (!ob.got && ob.z <= V.zR + 0.3 && ob.z > V.zR - 0.5 && Math.abs(ob.x - R.x) < 0.6) { ob.got = 1; R.pts++; hud(); AU.orb(R.orbRun = (R.orbRun || 0) + 1); goldBurst(ob.sp.x, ob.sp.y, Math.max(0.5, ob.sp.scale.x * 0.9), false); ob.sp.visible = false; }
       if (ob.z < 1) { ob.sp.destroy({ children: true }); R.orbs.splice(j, 1); } }
     var hc = document.getElementById('howto'); if (hc && R.gates[0] && !R.gates[0].crossed && R.gates[0].rows[0].z < 10 && hc.style.opacity !== '0') hc.style.opacity = '0';
@@ -741,6 +762,8 @@
     R.kick = Math.max(0, (R.kick || 0) - dt * 2);
     var et = (cb >= 3 ? Math.min(0.55, 0.12 + cb * 0.04) : 0) + (gold ? 0.22 : 0); G.edge.alpha += (et * (1 + R.kick * 0.7) - G.edge.alpha) * Math.min(1, dt * 5);
     G.goldG.alpha += ((gold ? 0.6 : 0) - G.goldG.alpha) * Math.min(1, dt * 2.5);
+    var stA = R.stormOn ? Math.max(0, Math.min(1, (R.storm - 0.15) / 0.85)) : 0; G.storm.width = w; G.storm.height = h * (0.45 + 0.5 * stA); G.storm.y = h - G.storm.height; G.storm.alpha += (stA * 0.92 - G.storm.alpha) * Math.min(1, dt * 3);
+    if (!reduce && stA > 0.35 && dt && Math.random() < dt * 22 * stA) { var sxd = Math.random() < 0.5 ? -0.05 * w : 1.05 * w; G.P.add({ tex: TX.dust || TX.spark, x: sxd, y: h * (0.55 + Math.random() * 0.45), vx: (sxd < 0 ? 1 : -1) * (500 + Math.random() * 500), vy: -60 - Math.random() * 80, s0: 0.8, s1: 2.6, a: 0.35 * stA, life: 1.1 }); }
     /* gates and their choices (kept readable: never smaller than a set size, spread apart when far) */
     R.gates.forEach(function (g) { placeGate(g, dt); });
     R.orbs.forEach(function (o) { var s = V.f / o.z, k = Math.max(18, 0.6 * s) / 96, c = o.sp; c.visible = !o.got && o.z > 1; c.position.set(sx(o.x, o.z), sy(o.z) - 1.15 * s - (reduce ? 0 : Math.sin(t * 4 + o.x) * 0.08 * s)); c.scale.set(k);
@@ -778,9 +801,11 @@
   function nextGate() { var R = RUN, src = R.o.place || R.o.run, x = R.pend || src.next(Date.now()); R.pend = null;
     if (!x) { return finishRun(); }
     if (x.reteach) { var id = x.reteach; R.paused = true; tip(''); say(T.reteach); meetItems([id], function () { screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); R.paused = false; R.gateT = 0.6; startTicker(); }, 'Again'); return; }
-    var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : G1.phase === 'boss' ? T.boss : R.place ? '' : 'Run';
+    var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : G1.phase === 'boss' ? T.boss : G1.phase === 'daily' ? T.daily : R.place ? '' : 'Run';
+    G1.quick = !R.focus && !R.place && (G1.phase === 'run' || G1.phase === 'daily') && !G1.glow && G1.step >= 2 && R.n >= 2 && Math.random() < 0.22;
+    if (R.stormOn && R.n === 1 && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1, { drop: 1 }); }
     if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); var wB = D.worlds.filter(function (w) { return w.id === R.wid; })[0]; celebrate(ph === T.boss && wB && wB.bossName ? wB.bossName : ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
-    howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.kind === 'build') builtShow('');
+    howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.quick) { AU.whoosh(); pop('⚡ ' + T.quick); hud(); } if (G1.kind === 'build') builtShow('');
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
     if (!pick && g.G.kind !== 'build' && row.tabs.length === 2) {   /* a 2-choice gate and he stayed in the middle: not a miss, the gate just comes again (fresh review 2026-11-30) */
@@ -796,12 +821,14 @@
     if (g.G.kind === 'build' && ok) hear(D.items[g.G.item].clip);
     if (res && res.ev && !R.place) ev(g.G, res.ev);
     else if (R.place && !helped) ev(g.G, { id: g.G.item, ok: ok, first: ok });
-    R.n++; if (ok && g.G.phase === 'boss') R.seals = (R.seals || 0) + 1; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
+    R.n++; if (R.stormOn) R.storm = ok ? Math.max(0, R.storm - 0.24 - Math.min(0.1, R.combo * 0.01)) : Math.min(0.95, R.storm + 0.2);
+    if (ok && !helped && !R.place) { var qr = g.rz != null && g.rz > V.zR + 8 && !R.focus, qg = !!g.G.quick; if (qr) { R.pts++; if (R.stormOn) R.storm = Math.max(0, R.storm - 0.08); } if (qg) R.pts++; if (qr || qg) pop(qg ? '⚡ Quick Gate! +2' : '⚡ Quick read! +1'); }
+    if (ok && g.G.phase === 'boss') R.seals = (R.seals || 0) + 1; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
     else { R.combo = 0; if (g.G.kind !== 'build') { AU.crumble(); if (pick) crumble(pick); } R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
     if (!R.place && ok && R.learned.indexOf(g.G.item) < 0 && g.G.isNew) R.learned.push(g.G.item);
     if (g.G.kind === 'look' && !ok) { var pk = pick && pick.c.id; if (pk && LE.looksOf(g.G.item).indexOf(pk) >= 0 && !(R.pairs || []).some(function (q) { return q[0] === g.G.item && q[1] === pk; })) R.pairs = (R.pairs || []).concat([[g.G.item, pk]]); }
-    if (!R.focus && !R.place && !S.reduce && R.phase !== T.gold && Math.random() < 0.45) rock();
-    hud(); save(); R.gateT = ok ? 0.9 : 4.6;
+    if (!R.focus && !R.place && !S.reduce && R.phase !== T.gold && Math.random() < 0.6) rock();
+    hud(); save(); R.gateT = ok ? (!R.focus && R.combo >= 3 && Math.random() < 0.35 ? 0.25 : 0.9) : 4.6;   /* on a streak, gates sometimes come back to back */
     if (R.focus && R.n % 5 === 0 && R.n > 0) { R.paused = true; setTimeout(function () { if (RUN === R) brk(); }, 900); }
     setTimeout(function () { var b = document.getElementById('built'); if (b) b.remove(); }, 1500); }
   function ev(G1, e) { var it = D.items[e.id]; post({ t: 'ev', skill: 'KRI.DASH.' + G1.world + '.' + e.id, item: G1.kind + ':' + (it.he || it.name), ok: !!e.ok, first: !!e.first }); }
@@ -834,7 +861,7 @@
       say(T.placed, { drop: 1 }); return; }
     var fin = R.o.run.finish(now);
     /* the fun layer: his light adds up, his best streak on this level, and a new trail when his light reaches it */
-    var lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + (R.pts || 0)); S.p.bs = S.p.bs || {}; var best = R.best || 0, rec = best >= 3 && best > (S.p.bs[R.lid] | 0); if (rec) S.p.bs[R.lid] = best;
+    var lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + (R.pts || 0)); S.p.bs = S.p.bs || {}; var best = R.best || 0, rec = !fin.daily && best >= 3 && best > (S.p.bs[R.lid] | 0); if (rec) S.p.bs[R.lid] = best;
     var wc0 = S.p.wc || '';
     var lvB = D.level(R.lid), wdone = !!(lvB && lvB.boss && (R.focus ? fin.stars >= 2 : (R.seals || 0) >= 1));   /* Calm run has no Great Gate: 2 stars on the last level finish the world */ if (wdone && (S.p.wc || '').indexOf(lvB.world) < 0) S.p.wc = (S.p.wc || '') + lvB.world;
     var nextW = wdone ? D.worlds[D.worlds.map(function (w) { return w.id; }).indexOf(lvB.world) + 1] || (D.coming || [])[0] : null;
@@ -853,8 +880,8 @@
     var sg = cropUrl('dash-stars', [0, 0, 512, 512], 'star-gold'), so = sg && cropUrl('dash-stars', [512, 0, 512, 512], 'star-off');   /* the glossy gold star and the empty sandstone one (order 3); an emoji until the picture loads */
     var starRow = !st ? '' : '<div class="md-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map(function (k) { var on = k < st; return '<i class="' + (on ? '' : 'off') + (sg ? ' md-pic' : '') + '" style="animation-delay:' + (0.35 + k * 0.45) + 's' + (sg ? ';background-image:url(' + (on ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>'; }).join('') + '</div>';
     for (var sk = 0; sk < st; sk++) setTimeout(function (k) { return function () { if (S.screen === 'end') AU.hit(k * 3); }; }(sk), 380 + sk * 450);
-    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + (st ? '' : (function () { var its = D.level(lid2).items, mt = its.filter(function (i) { return LE.met(S.p, i); }).length;   /* no star yet: how far he got, and what the first star needs (audit 2026-12-01) */
-        return '<p class="md-line md-unlock">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! Meet them all for your first star.' : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>'; })()) + '<div class="md-row">' + (st ? K.pill('rank', stars(fin.stars)) : '') + K.pill('subj', D.level(lid2).title) + K.pill('rank', '✨ +' + R.pts + ' light') + '</div>' +
+    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + (fin.daily ? '<p class="md-line md-unlock">🔥 ' + E(T.daily + ' done! ' + (fin.streak === 1 ? 'Day 1. Come back tomorrow!' : fin.streak + ' days in a row!')) + '</p>' : st ? '' : (function () { var its = D.level(lid2).items, mt = its.filter(function (i) { return LE.met(S.p, i); }).length;   /* no star yet: how far he got, and what the first star needs (audit 2026-12-01) */
+        return '<p class="md-line md-unlock">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! Meet them all for your first star.' : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>'; })()) + '<div class="md-row">' + (st ? K.pill('rank', stars(fin.stars)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(lid2).title) + K.pill('rank', '✨ +' + R.pts + ' light') + '</div>' +
       '<div class="md-row">' + (best >= 2 ? K.pill('subj', 'Best streak ' + best) : '') + (rec ? K.pill('now', T.record) : '') + (nextT ? K.pill('prog', (nextT.at - S.p.lt) + ' light to ' + nextT.name) : '') + '</div>' +
       (wdone ? '<p class="md-line md-unlock">🏆 ' + E(T.worldDone) + '</p>' + (nextW ? '<p class="md-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
       (newT ? '<p class="md-line md-unlock">✨ ' + E(T.trail) + ' ' + E(newT.name) + '</p>' : '') +
@@ -890,5 +917,5 @@
   window.MD_GAME = { app: function () { return app; }, S: S, T: T, run: function () { return RUN; }, V: V, VQ: VQ, AU: AU,
     steer: steer, jump: jump, go: goNow, trace: function () { var c = document.getElementById('trace'); return c; },
     laneOfRight: function () { var g = RUN && RUN.gates[0]; if (!g) return null; var t = g.rows[g.row].tabs.filter(function (x) { return x.c.right; })[0]; return t ? t.lane : null; },
-    meetNext: function () { if (MEET) MEET.next(); }, celebrate: function (t) { celebrate(t); }, traceFill: function () { var p = MEET && MEET.pad(); if (p) p.fill(); }, fast: function (k) { SPEED = k || 1; }, start: function (lid) { startLevel(lid); }, finale: function () { finaleScreen(function () { title(); }); } };
+    meetNext: function () { if (MEET) MEET.next(); }, celebrate: function (t) { celebrate(t); }, traceFill: function () { var p = MEET && MEET.pad(); if (p) p.fill(); }, fast: function (k) { SPEED = k || 1; }, start: function (lid) { startLevel(lid); }, finale: function () { finaleScreen(function () { title(); }); }, title: function () { title(); } };
 })();

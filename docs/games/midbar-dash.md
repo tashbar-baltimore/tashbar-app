@@ -49,7 +49,7 @@ Each world's last review is its Great Gate. Choices for words and phrases come f
 - Never the same kind three times in a row. Light orbs between gates are a jumping bonus; missing one costs nothing.
 
 ## The learning rules (`learn.js`)
-At most 3 new items a run; the first gate of a new item is errorless (the right lane glows and pulls him in); strength 0–5 climbs the ladder (glow, clear choices, close choices, the other direction, builder, Gold Rush); strength 3 only after right answers on two different days; a miss drops it back; 2 misses on one item bring a hint, a calm re-teach and an easier errorless gate, so he never misses the same item three times in a row. Stars measure knowing (1: every item met; 2: 80% strong; 3: all strong and a clean run); the next level opens at 2 stars. A 2-minute placement run (and his `LK.KRI.*` mastery) finds where he starts. Progress is saved on his record under 4,000 characters (the strongest and oldest trimmed first, never the struggling ones).
+At most 3 new items a run; he meets each new item on the tablet first, then its first gate is his own work (HoS 2026-12-01: no lit-up answers; only Calm run guides a first gate, and 2 misses bring a glowing hint); strength 0–5 climbs the ladder (glow, clear choices, close choices, the other direction, builder, Gold Rush); strength 3 only after right answers on two different days; a miss drops it back; 2 misses on one item bring a hint, a calm re-teach and an easier errorless gate, so he never misses the same item three times in a row. Stars measure knowing (1: every item met; 2: 80% strong; 3: all strong and a clean run); the next level opens at 2 stars. A 2-minute placement run (and his `LK.KRI.*` mastery) finds where he starts. Progress is saved on his record under 4,000 characters (the strongest and oldest trimmed first, never the struggling ones).
 
 **Focus Mode ("Calm run"):** he walks, each gate waits for him ("Pick a lane, then press Go"), 2 choices, every gate read aloud, softer music, no Gold Rush, a "Great focus!" break every 5 gates. The learning steps are identical.
 
@@ -124,6 +124,15 @@ A second fresh reviewer re-ran everything: fun 4, teaches 4, special ed 4, beaut
 - **A written-out sound** says "Read it. Run through the one that says it."
 - **Never the same gate kind 3 times in a row**, even in the first nekuda level.
 - Group names of 12+ letters wrap on two lines; starting a level always clears the last run.
+
+## The challenge (HoS 2026-12-01: "it doesn't feel like you're working hard ... where's the challenge? ... not so much happening")
+- **No lit-up answers.** A regular run never glows the right door on a first meeting; the glow is only a hint after 2 misses (Calm run still guides a first gate).
+- **The sandstorm.** A storm creeps up behind him while he runs (brown dust rising from the bottom and sides, a 🌪️ meter top right). Every right answer pushes it back, a fast read pushes it further, a miss lets it close in. If it catches him he stumbles and his streak starts again; nothing is taken away and it is never game over. Not in Calm run or the placement run.
+- **Quick read!** If he is already in the right lane while the gate is still far away, he gets +1 light: fluency pays.
+- **Quick Gates.** About 1 gate in 5 (after his first meeting with a sound) rushes in 45% faster, marked "⚡ Quick Gate ×2", for double light.
+- **More happening:** light-orb trails come almost twice as often, rocks to jump after more gates, and on a streak gates sometimes come back to back.
+- **The camps** of his world run along the top while he plays: lit when done, his own camp filling as the run goes.
+- **The Daily Gate** (title screen, once he has met 6 sounds): 12 gates mixed from every sound he has met (due ones first, then his weakest), a little faster, no new sounds, no glow; a 🔥 streak of days that starts again after a missed day.
 
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.

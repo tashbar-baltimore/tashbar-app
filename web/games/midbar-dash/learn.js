@@ -22,7 +22,7 @@
 
   /* ---------------- progress (saved on his record) ---------------- */
   function fresh() { return { v: 1, it: {}, lv: {}, cur: '', fm: 0, rn: '', pl: 0, n: 0, lt: 0, bs: {}, tr: '', sw: '', wc: '' }; }
-  function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.fd = +p.fd || 0; P.zb = +p.zb || 0; if (Array.isArray(p.cr) && p.cr.length === 4 && D.level(p.cr[0])) P.cr = [p.cr[0], p.cr[1] | 0, p.cr[2] | 0, p.cr[3] | 0]; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0;
+  function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.fd = +p.fd || 0; P.zb = +p.zb || 0; P.dd = Math.max(0, +p.dd || 0); P.ds = Math.max(0, Math.min(9999, +p.ds || 0)); if (Array.isArray(p.cr) && p.cr.length === 4 && D.level(p.cr[0])) P.cr = [p.cr[0], p.cr[1] | 0, p.cr[2] | 0, p.cr[3] | 0]; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0;
       /* the fun layer (part 2): light he has collected, his best streak on each level, the trail he runs with */
       P.sw = typeof p.sw === 'string' ? p.sw.replace(/[^W0-9]/g, '').slice(0, 24) : ''; P.wc = typeof p.wc === 'string' ? p.wc.replace(/[^W0-9]/g, '').slice(0, 24) : '';   /* worlds he has been told the story of, worlds he has finished */
       P.lt = Math.max(0, Math.min(99999, +p.lt || 0)); P.tr = typeof p.tr === 'string' ? p.tr.slice(0, 12) : ''; if (p.bs && typeof p.bs === 'object') { P.bs = {}; Object.keys(p.bs).forEach(function (k) { if (D.level(k)) P.bs[k] = Math.max(0, Math.min(999, p.bs[k] | 0)); }); } }
@@ -142,7 +142,7 @@
     if (it.kind === 'rule') kind = 'rule'; if (it.kind === 'phrase') kind = 'mean'; if (it.kind === 'order') kind = 'build';   /* World 5 */   /* World 4: he reads the lesson's word and runs to the lesson's rule for it */
     if (kind === 'build' && it.kind !== 'syl' && it.kind !== 'order' && !(it.kind === 'word' && it.tiles)) kind = 'name';
     if (o.avoid && kind === o.avoid && !o.kind && (kind === 'hear' || kind === 'name' || kind === 'look')) kind = kind === 'hear' ? 'name' : 'hear';   /* never the same kind 3 times in a row */
-    var g = { item: id, kind: kind, step: step, glow: step <= 1 || !!o.hint, magnet: step <= 1 || !!o.hint, phase: o.phase || 'run', world: wid };
+    var g = { item: id, kind: kind, step: step, glow: !!o.hint || (!!o.focus && step <= 1), magnet: !!o.hint || (!!o.focus && step <= 1), phase: o.phase || 'run', world: wid };
     if (kind === 'build' && it.kind === 'syl' && pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).length < 2) kind = 'name';
     if (kind === 'build' && it.kind === 'word' && wordParts(lid, it, n, R).some(function (r) { return r.length < 2; })) kind = 'name';   /* too few nekudos taught yet to build with */
     g.kind = kind;
@@ -182,7 +182,16 @@
       (g.parts || [g]).every(function (p) { return p.choices.filter(function (c) { return c.right; }).length === 1; }); }
 
   /* ---------------- a run (PART 1.6): Meet, Warm-up, the Run, Gold Rush, End; always ends on a win ---------------- */
-  function plan(P, lid, now, o) { o = o || {}; var R = o.R || Math.random, lv = D.level(lid), focus = !!o.focus;
+  /* THE DAILY GATE (HoS 2026-12-01): once a day, 12 gates mixed from every sound he has met in every world he has reached: the ones due
+     first, then his weakest, then the rest; no new sounds, no help; a streak of days. */
+  function dailyPlan(P, lid, now, o) { var R = o.R || Math.random, it = D.order.filter(function (i) { return met(P, i) && reachable(lid, i); });
+    var dueL = shuffle(it.filter(function (i) { return due(P, i, now); }), R), weak = shuffle(it.filter(function (i) { return !due(P, i, now) && strength(P, i) < 3; }), R), rest = shuffle(it.filter(function (i) { return !due(P, i, now) && strength(P, i) >= 3; }), R);
+    var pick = dueL.slice(0, 6); weak.concat(dueL.slice(6), rest).forEach(function (i) { if (pick.length < 12 && pick.indexOf(i) < 0) pick.push(i); });
+    var q = shuffle(pick, R).map(function (i) { return { item: i, step: Math.min(6, Math.max(2, ladder(strength(P, i)) + 1)), phase: 'daily' }; });
+    return { level: lid, meet: [], queue: q, focus: !!o.focus, daily: true }; }
+  function dayInfo(P, now) { var t = dayOf(now), n = D.order.filter(function (i) { return met(P, i); }).length, last = P.dd | 0;
+    return { ready: n >= 6, done: last === t, streak: last === t || last === t - 1 ? (P.ds | 0) : 0 }; }
+  function plan(P, lid, now, o) { o = o || {}; if (o.daily) return dailyPlan(P, lid, now, o); var R = o.R || Math.random, lv = D.level(lid), focus = !!o.focus;
     var items = lv.items.filter(function (i) { return reachable(lid, i); });
     var learning = items.filter(function (i) { return met(P, i) && strength(P, i) <= 1; }).length;
     var nNew = Math.max(0, Math.min(NEW_MAX, 5 - learning));
@@ -243,6 +252,7 @@
     if (G.hint && this.hintFor === id) { this.reteach.push(id); this.q.splice(Math.min(1, this.q.length), 0, { item: id, step: 1, phase: 'run', easy: 1 }); this.hintFor = null; }
     this.done++; this.log.push([id, ok ? 1 : 0]); return out; };
   Run.prototype.finish = function (now) { var P = this.P, lid = this.lid, x = P.lv[lid] | 0;
+    if (this.o.daily) { var t = dayOf(now || Date.now()), last = P.dd | 0; if (last !== t) { P.ds = last === t - 1 ? (P.ds | 0) + 1 : 1; P.dd = t; } P.n++; return { daily: true, streak: P.ds | 0, stars: 0, level: lid }; }
     if (this.clean && this.done >= 5) P.lv[lid] = x | 2; P.n++;
     /* his record on the level he is on: after 5 runs at 80% right or better it counts as done even if a sound or two is not strong yet;
        those come back as reviews in his next runs (re-score 2026-12-01: some boys played one level 50-100 times) */
@@ -299,7 +309,7 @@
 
   var LE = { MIN: MIN, DAY: DAY, GAP: GAP, MAX_SAVE: MAX_SAVE, NEW_MAX: NEW_MAX, fresh: fresh, load: load, st: st, met: met, strength: strength, meet: meet, right: right, wrong: wrong, due: due,
     stars: stars, open: open, current: current, done: done, allLevels: allLevels, reachable: reachable, ladder: ladder, gate: gate, fair: fair, plan: plan, Run: Run, Place: Place,
-    startLevel: startLevel, pack: pack, code: code, looksOf: looksOf, tellOf: tellOf, card: card, rng: rng, shuffle: shuffle, dayOf: dayOf, minOf: minOf, msOf: msOf, world: world, kindsFor: kindsFor, levelStepIndex: levelStepIndex, stepIndex: stepIndex };
+    startLevel: startLevel, pack: pack, code: code, dayInfo: dayInfo, looksOf: looksOf, tellOf: tellOf, card: card, rng: rng, shuffle: shuffle, dayOf: dayOf, minOf: minOf, msOf: msOf, world: world, kindsFor: kindsFor, levelStepIndex: levelStepIndex, stepIndex: stepIndex };
   root.MD_LEARN = LE;
   if (typeof module !== 'undefined' && module.exports) module.exports = LE;
 })(typeof window !== 'undefined' ? window : this);

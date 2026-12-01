@@ -49,7 +49,7 @@ module.exports = function () {
         if (x.reteach) { reteaches++; if (after2[x.reteach] !== 'hinted') reteachMiss++; after2[x.reteach] = 'reteach'; continue; }
         const G = x.gate; gates++; if (!LE.fair(G)) unfair++; if (!LE.met(P, G.item)) notMet++;
         if (focus && !G.parts && G.choices.length !== 2) focusBad++;
-        if (metNow[G.item] && !firstGate[G.item]) { firstGate[G.item] = 1; if (!G.glow) notErrorless++; }
+        if (metNow[G.item] && !firstGate[G.item]) { firstGate[G.item] = 1; if (focus ? !G.glow : (G.glow && !G.hint)) notErrorless++; }   /* HoS 2026-12-01 "already lit up": a regular run gives no free answers; Calm run guides a first meeting */
         kinds.push(G.kind); if (G.kind !== 'rule' && G.kind !== 'mean' && kinds.length >= 3 && kinds.slice(-3).every(k => k === G.kind)) { triple++; if (process.env.MDDBG) console.log('TRIPLE', G.kind, run.lid, G.item); }   /* Worlds 4-5: rule and meaning gates may come in a row when nothing else is waiting (they swap with another kind when one is); each asks a different lesson question */
         let ok = R() > missRate, helped = false; if (G.magnet && !ok) { helped = true; ok = true; }
         if (after2[G.item] === 2) { if (!G.glow) hintMiss++; after2[G.item] = 'hinted'; }
@@ -64,10 +64,10 @@ module.exports = function () {
   for (let s = 41; s <= 48; s++) boy(s, [0, 0.15, 0.4, 0.7][s % 4], 6, s % 3 === 0, ['LK.KRI.L03.06.a']);   /* World 5: boys who read tricky spots, placed at Siddur Springs */
   { const voice = items.filter(x => x.kind === 'phrase' && /^(a small breath|keep going, no stop|stop at the end)$/.test(x.mean)); if (voice.length) bad('a reading-mark match is used as a meaning: ' + voice.map(x => x.id).join(', ')); }
   if (unfair) bad(unfair + ' of ' + gates + ' gates were unfair (sound-twins together, a repeat, or not exactly one right answer)'); else oks.push('Midbar Dash: ' + gates + ' gates by 54 made-up boys (strong, struggling, Focus Mode, placed in Worlds 2 to 6): no two sound-twins ever share a gate, one right answer each');
-  if (notMet) bad(notMet + ' gates tested an item he had not met'); if (notErrorless) bad(notErrorless + ' new items had a first gate that was not errorless'); if (tooNew) bad(tooNew + ' runs brought more than 3 new items');
+  if (notMet) bad(notMet + ' gates tested an item he had not met'); if (notErrorless) bad(notErrorless + ' first gates had the wrong help (regular run: on his own, no glow; Calm run: guided)'); if (tooNew) bad(tooNew + ' runs brought more than 3 new items');
   if (triple) bad(triple + ' times the same gate kind came 3 times in a row'); if (three) bad(three + ' times a boy missed the same item 3 times in a row'); if (hintMiss) bad(hintMiss + ' times 2 misses were not followed by a hint (glow)'); if (reteachMiss) bad(reteachMiss + ' re-teaches came without 2 misses first');
   if (!reteaches) bad('no re-teach ever happened after 2 misses'); if (focusBad) bad('Focus Mode: a gate without exactly 2 choices or a Gold Rush (' + focusBad + ')');
-  if (!notMet && !notErrorless && !tooNew && !triple && !three && !hintMiss && !focusBad) oks.push('Midbar Dash: every new item met before its first gate (errorless), at most 3 new a run, no kind 3 times in a row, 2 misses bring a hint then a re-teach, never 3 misses in a row, Focus Mode 2 choices and no Gold Rush');
+  if (!notMet && !notErrorless && !tooNew && !triple && !three && !hintMiss && !focusBad) oks.push('Midbar Dash: every new item met before its first gate (on his own in a regular run, guided in Calm run), at most 3 new a run, no kind 3 times in a row, 2 misses bring a hint then a re-teach, never 3 misses in a row, Focus Mode 2 choices and no Gold Rush');
   { /* every Builder gate: fair, and its right pieces make exactly the syllable (מוֹ from מ + וֹ) */ let bb = 0, nb = 0;
     D.worlds.forEach(w => w.levels.forEach(lv => lv.items.filter(i => D.items[i].kind === 'syl' || (D.items[i].kind === 'word' && D.items[i].tiles)).forEach(i => { for (let s = 1; s < 6; s++) { const G = LE.gate(LE.fresh(), lv.id, i, 5, { R: LE.rng(s), kind: 'build' }); if (G.kind !== 'build') continue; nb++;
       const made = G.parts.map(p => p.choices.filter(c => c.right)[0].he.replace('\u25CC', '')).join(''); if (!LE.fair(G) || made.normalize('NFC') !== D.items[i].he.normalize('NFC')) bb++; } })));
@@ -93,6 +93,15 @@ module.exports = function () {
     const far = order.indexOf(LE.current(P));
     if (lost || back || !boss || far < order.indexOf('W5.1') || maxLen > 4000) bad('a strong boy with packed saves: lost ' + lost + ' times, sent back ' + back + ' times, ' + boss + ' Great Gate gates, reached ' + LE.current(P) + ', biggest save ' + maxLen);
     else oks.push('Midbar Dash: a strong boy, save packed after every run for 70 days: never forgets a sound, never sent back, ' + boss + ' Great Gate gates, reached ' + LE.current(P) + ', save at most ' + maxLen + ' characters'); }
+  { /* THE DAILY GATE (HoS 2026-12-01): 12 gates from sounds he has met, no new ones, fair; a streak that grows day by day and starts again after a missed day */
+    const R = LE.rng(9); let P = LE.fresh(); P.pl = 1; let t = Date.UTC(2026, 11, 1, 15);
+    for (let r = 0; r < 12; r++) { const lid = LE.current(P), run = new LE.Run(P, lid, t, { R }); run.plan.meet.forEach(i => LE.meet(P, i, t)); let x, n = 0; while ((x = run.next(t)) && n < 60) { if (x.reteach) continue; n++; run.answer(x.gate, true, t, false); t += 8000; } run.finish(t); t += 3 * 3600000; }
+    const lid = LE.current(P), bad1 = [], streaks = [];
+    for (const dd of [0, 1, 2, 4]) { const tt = t + dd * LE.DAY, run = new LE.Run(P, lid, tt, { R, daily: true }); let x, n = 0, gs = 0;
+      if (run.plan.meet.length) bad1.push('meets new sounds'); while ((x = run.next(tt)) && n < 60) { if (x.reteach) continue; n++; const G = x.gate; gs++; if (!LE.met(P, G.item)) bad1.push('unmet ' + G.item); if (!LE.fair(G)) bad1.push('unfair'); if (G.glow) bad1.push('lit up'); run.answer(G, true, tt, false); }
+      if (gs < 10) bad1.push(gs + ' gates'); streaks.push(run.finish(tt).streak); }
+    if (bad1.length || streaks.join() !== '1,2,3,1') bad('the Daily Gate: ' + bad1.slice(0, 4).join('; ') + ' streaks ' + streaks.join());
+    else oks.push('Midbar Dash: the Daily Gate gives 10-12 fair gates from sounds he has met, no new ones, no glow; its streak grows 1, 2, 3 and starts again after a missed day'); }
   /* ---- the bridge, the frame and the files ---- */
   const br = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
   if (/\/\//.test(br.replace(/<\/?script>/g, ''))) bad('src/MidbarDash.html must have no double slash (add-on rule)');
