@@ -296,8 +296,8 @@ function trailHTML(w){
   h+=`<span class="shw-at" style="left:${p[0]}%;top:${p[1]}px"><button type="button" class="tlk tlk-tile shw-stop ${cls}" data-shw="node" data-id="${E(id)}" aria-label="Step ${num}: ${E(n[0])}${n[1]?': '+E(n[1]):''}"><span class="pad">${pad}</span><span class="lab"><b>${E(n[0])}</b>${lab}</span></button></span>`; });
  if(from) h+=`<span class="shw-more" style="top:${H-40}px">${pill('prog','✓ '+from+' more cleared')}</span>`;
  return `<section class="shw-trail" style="height:${H}px" aria-label="The trail up the mountain">${h}</section>`; }
-function noMapHTML(){ const lv=findLevels();
- return `<div class="shw-wrap"><section class="shk-card shw-card"><h2>🗺️ Your map is almost ready!</h2><p>Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.</p><div class="shw-act">${lv?L().quiet('Find my levels','data-shw="levels"'):''}${L().quiet('My subjects','data-shw="subjects"')}</div></section></div>`; }
+function noMapHTML(){   /* HoS 2026-12-01: no level check; he goes straight to a lesson */
+ return `<div class="shw-wrap"><section class="shk-card shw-card"><h2>🗺️ Your map is almost ready!</h2><p>Pick any lesson and start now.</p><div class="shw-act">${L().quiet('My subjects','data-shw="subjects"')}</div></section></div>`; }
 function mapHTML(){ const ws=worlds(); if(!ws.length) return noMapHTML();
  const p=pick(ws), w=curWorld(ws); W.world=w.k; const left=toBoss(w), K2=k2(ws);
  /* ONE DOOR (docs/ONE-DOOR.md): Torah Tracks, My Library, the Workshop and the Arena live here, in My learning, and nowhere else */
@@ -312,12 +312,11 @@ function openMap(){ css(); refreshMap(); K.page({id:'map',world:'k',scene:'ycw-k
 function lockMsg(b,id){ const tr=b.closest('.shw-trail'); if(!tr) return; tr.querySelectorAll('.shw-msg').forEach(x=>x.remove()); const n=nm(id), w=curWorld(worlds());
  const el=document.createElement('div'); el.className='shw-msg'; el.setAttribute('role','status'); const at=b.closest('.shw-at')||b; el.style.left=at.style.left; el.style.top=(parseFloat(at.style.top)+40)+'px';
  el.innerHTML=pill('lock','Locked · '+(w&&w.now&&b.classList.contains('s-lock')?'clear '+nm(w.now)[0]+' first':n[0])); tr.appendChild(el); clearTimeout(W.msgT); W.msgT=setTimeout(()=>{ el.remove(); },2600); }
-/* MY SUBJECTS (change subject + more to learn + Find my levels): an inner page with the round Back */
+/* MY SUBJECTS (change subject + more to learn; no level check, HoS 2026-12-01): an inner page with the round Back */
 function subjectsHTML(){ const ws=worlds(), cur=W.world, S=subjectsList();
  const tiles=ws.map(w=>{ const lc=lcOf(w); return `<button type="button" class="tlk tlk-tile shw-tile${w.k===cur?' on':''}" data-shw="world" data-k="${E(w.k)}"><span class="ic">${badge(w.k)||E(w.icon)}</span><b>${E(w.name)}</b><small>${w.cleared?'All cleared':lc&&lcFirst()?'Level check first':'Level '+E(w.level)+(w.k===cur?' · on your map now':'')}</small>${w.cleared?pill('prog','Cleared'):pill('subj','Level '+w.level)}</button>`; }).join('');
  const more=S.filter(x=>x.kind==='panel').map(x=>`<button type="button" class="tlk tlk-tile shw-tile" data-shw="panel" data-k="${E(x.k)}"><span class="ic" aria-hidden="true">${E(x.icon)}</span><b>${E(x.name)}</b><small>${E(x.sub)}</small>${x.items.some(i=>i.state==='go')?pill('now','Open'):pill('lock','Not open yet')}</button>`).join('');
- const lv=S.find(x=>x.kind==='find');
- return `<div class="shw-wrap">${ws.length?`<section class="shk-card shw-card"><h3>On my map</h3><div class="shw-tiles">${tiles}</div></section>`:''}${lv?`<section class="shk-card shw-card"><h3>🧭 Find my levels</h3><p>${E(lv.sub)}</p><div class="shw-act">${L().quiet('Find my levels','data-shw="levels"')}</div></section>`:''}${more?`<section class="shk-card shw-card"><h3>More to learn</h3><div class="shw-tiles">${more}</div></section>`:''}</div>`; }
+ return `<div class="shw-wrap">${ws.length?`<section class="shk-card shw-card"><h3>On my map</h3><div class="shw-tiles">${tiles}</div></section>`:''}${more?`<section class="shk-card shw-card"><h3>More to learn</h3><div class="shw-tiles">${more}</div></section>`:''}</div>`; }
 function openSubjects(){ css(); K.page({id:'shw-subjects',world:'k',scene:'ycw-k-trail',title:'My subjects',icon:'ycw-ic-trail',back:true,body:subjectsHTML(),onBack:()=>K.close('shw-subjects','back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
 /* THE SKILL TREE: one branch per kind of skill in his level; tap a skill for its card */
 function treeHTML(w){ const c=w.c||{}, sk=c.skills||[], S=c.strands||{}, br=[], idx={};
@@ -343,11 +342,10 @@ function say(t){ if(W.say){ stopSay(); return; } try{ const u=new SpeechSynthesi
 /* ========== SHK.subjects(): his subjects and level panels ==========
    One clean list instead of the tlFindLevelCard chain on the old hub. The packs still describe their own panels (they are lesson files and
    stay as they are); this reads what each one offers him now and gives every panel the same shape:
-   {k, kind:'map'|'panel'|'find'|'place', name, icon, sub, level, now, items:[{label, group, state:'go'|'lock', run()}], open()}
+   {k, kind:'map'|'panel'|'place', name, icon, sub, level, now, items:[{label, group, state:'go'|'lock', run()}], open()}
    - 'map'   a subject on his map (opens the Trail on that subject)
    - 'panel' a subject or track outside his map (Limudei Kodesh, Science, Electives, Fact Finders, Spark Path, Computer Town, Life & Money,
              Social Studies, B'Simcha, Hashem Moments, the Kindergarten to Grade 6 packs, Algebra Ascent, Practice Again, Daily Mix ...)
-   - 'find'  Find my levels (math, reading, social studies), while any has no level yet
    - 'place' a card that belongs to another new-shell place (Mistake Detective and Kodesh Quest: the Game Pavilion; Talk to my Rebbe; the school goal: My work) */
 const PLACE_CARDS={mdcard:'games',kkcard:'games',trcard:'talk',sgoal:'work'};
 const txt=e=>e?(e.textContent||'').replace(/\s+/g,' ').trim():'';
@@ -365,25 +363,17 @@ function panelOf(sec){ const cls=String(sec.className||'').split(/\s+/).filter(B
   items.push({label,group,state:lock?'lock':'go',run:lock?null:()=>fire(b)}); });
  const note=items.length?'':[...sec.querySelectorAll('p')].filter(p=>!p.querySelector('button')).map(txt).find(Boolean)||'';
  return {k,kind:PLACE_CARDS[k]?'place':'panel',place:PLACE_CARDS[k]||'',name,icon,sub:txt(sm)||note,note,items,open(){ openPanel(k); }}; }
-function findLevels(){ const s=st(); if(!s) return null; const P=s.place||{}, left=[['MATH','Math'],['READ','Reading'],['SOC','Social Studies']].filter(x=>!P[x[0]]);
- if(!left.length||!(typeof window.tlOpenCheck==='function'||typeof window.tlFindLevel==='function')) return null;
- return {k:'levels',kind:'find',name:'Find my levels',icon:'🧭',sub:left.map(x=>x[1]).join(' · ')+': a quick check each. Not for marks.',left,items:[],open(){ openLevels(); }}; }
 function subjectsList(){ const out=[], s=st(); if(!s) return out;
  worlds().forEach(w=>out.push({k:w.k,kind:'map',name:w.name,icon:w.icon,sub:w.cleared?'All cleared':'Level '+w.level,level:w.level,now:w.now,items:[],open(){ W.world=w.k; K.closeAll(); K.go('map'); }}));
  let h=''; try{ h=typeof window.tlFindLevelCard==='function'?window.tlFindLevelCard(s)||'':''; }catch(e){ console.error('ShWork subjects',e); }
  const box=document.createElement('div'); box.innerHTML=h; let lv=false;
  [...box.children].forEach(sec=>{ if(sec.classList.contains('tlfind')){ lv=true; return; } if(sec.tagName==='STYLE'||sec.tagName==='SCRIPT') return; out.push(panelOf(sec)); });
- const f=findLevels(); if(f) out.push(f); else if(lv) out.push({k:'levels',kind:'find',name:'Find my levels',icon:'🧭',sub:'A quick check of a few questions.',left:[],items:[],open(){ openLevels(); }});
  return out; }
 K.subjects=function(){ try{ return subjectsList(); }catch(e){ console.error('ShWork subjects',e); return []; } };
 function openPanel(k){ const x=subjectsList().find(y=>y.k===k); if(!x) return; css(); W.panel=x;
  const groups=[]; x.items.forEach((it,i)=>{ let g=groups.find(z=>z.name===it.group); if(!g){ g={name:it.group,items:[]}; groups.push(g); } g.items.push([it,i]); });
  const body=`<div class="shw-wrap"><section class="shk-card shw-card"><div class="shw-big" style="display:flex;gap:12px;align-items:center"><span style="font-size:48px" aria-hidden="true">${E(x.icon)}</span><div><h2>${E(x.name)}</h2>${x.sub?`<p>${E(x.sub)}</p>`:''}</div></div>${x.note&&x.note!==x.sub?`<p>${E(x.note)}</p>`:''}</section>${groups.map(g=>`<section class="shk-card shw-card">${g.name&&g.name!==x.name?`<h3>${E(g.name)}</h3>`:''}<div class="shw-nodes">${g.items.map(([it,i])=>it.state==='go'?`<button type="button" class="tlk tlk-tile shw-node" data-shw="item" data-i="${i}"><b>${E(it.label)}</b>${pill('now','Open')}</button>`:`<div class="shk-card shw-node" style="box-shadow:none;padding:10px 12px"><b style="font-size:16px">${E(it.label)}</b> ${pill('lock','Locked')}</div>`).join('')}</div></section>`).join('')}</div>`;
  K.page({id:'shw-panel',world:'k',scene:'ycw-k-library',title:x.name,icon:x.icon,back:true,body,onBack:()=>K.close('shw-panel','back'),onClose:how=>{ if(how==='home') K.closeAll(); }}); }
-function openLevels(){ const f=findLevels(); const P=(st()&&st().place)||{};
- const rows=[['MATH','MATH','Math'],['READ','READ','Reading'],['SOC','SS','Social Studies']].map(r=>(P[r[0]]?L().quiet(r[2]+' · check again','data-shw="check" data-s="'+r[1]+'"'):L().quiet(r[2],'data-shw="check" data-s="'+r[1]+'"'))).join('');
- K.pop({id:'shw-levels',world:'k',title:'Find my levels',icon:'🧭',body:`<p style="font-size:17px">A short check for each subject finds where your own path starts. Not for marks.</p><div class="shw-list">${rows}</div>${f?'':'<p>All your levels are found.</p>'}`}); }
-function check(s){ K.closeAll(); if(typeof window.tlOpenCheck==='function') return window.tlOpenCheck(s); if(s==='READ'&&typeof window.tlFindReadLevel==='function') return window.tlFindReadLevel(); if(typeof window.tlFindLevel==='function') return window.tlFindLevel(); }
 
 /* STAND-IN for the seam (issue SHELL-KIT #647): SHK.openLesson calls window.GM_PLAY, which GameMap.html sets in the wrong scope today.
    Only when it is missing: the same steps as the map's Play (a K game pack that has the lesson, else startMission(world, id, 'skill')). */
@@ -425,8 +415,6 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='tn') return treeSheet(id,b.getAttribute('data-st'));
  if(a==='panel') return openPanel(b.getAttribute('data-k'));
  if(a==='item'){ const it=W.panel&&W.panel.items[Number(b.getAttribute('data-i'))]; if(it&&it.run) it.run(); return; }
- if(a==='levels') return openLevels();
- if(a==='check') return check(b.getAttribute('data-s'));
  if(a==='thanks'){ const d=desk(), s=d&&(d.shouts||[]).find(x=>x.id===id); if(!s||s.thanked) return; seen(s,true); return; }
  if(a==='shoutok'){ if(W.thank) W.thank(); return; }
  if(a==='climbok'){ K.close('shw-climb','x'); return; }

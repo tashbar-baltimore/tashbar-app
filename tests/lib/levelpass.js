@@ -15,17 +15,26 @@ module.exports = function levelPass() {
   TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
   call('msBootstrap');
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
-  const boys = [['TESTLP01', 'Made-up Boy A', '7311', 'grade 5'], ['TESTLP02', 'Made-up Boy B', '7312', 'grade 4']];
+  const boys = [['TESTLP01', 'Made-up Boy A', '7311', 'grade 5'], ['TESTLP02', 'Made-up Boy B', '7312', 'grade 4'], ['TESTLP03', 'Made-up Boy C', '7313', 'grade 4']];
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'lpsalt' + i; row[6] = H('lpsalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
   vm.runInContext("CacheService.getScriptCache().put('ms_tok_lp-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'LPT',name:'Made-up Rebbe',role:'head'}}), 600)", rt.ctx);
   const place = (sid, key, level) => { try { call('libApply', 'lp-staff', { action: 'place', boys: [sid], key, level }); } catch (e) { fails.push('level pass: placing ' + key + ' ' + level + ' failed: ' + e.message); } };
   place('TESTLP01', 'MATH', 5); place('TESTLP01', 'READ', 5);
-  bk.tabs.MS_State.rows.push(['TESTLP01', JSON.stringify({ id: 'TESTLP01', skills: {} }), new Date(), 1], ['TESTLP02', JSON.stringify({ id: 'TESTLP02', skills: {} }), new Date(), 1]);
+  bk.tabs.MS_State.rows.push(['TESTLP01', JSON.stringify({ id: 'TESTLP01', skills: {} }), new Date(), 1], ['TESTLP02', JSON.stringify({ id: 'TESTLP02', skills: {} }), new Date(), 1], ['TESTLP03', JSON.stringify({ id: 'TESTLP03', skills: {} }), new Date(), 1]);
   const chk = (c, msg) => { if (!c) fails.push('level pass: ' + msg); return c; };
   /* pay one right answer in a lesson through the real msSave; returns the cents the ledger row got */
   let n = 0; const pay = (tok, sid, skill) => { n++; const before = ev("moneyRowsFor_('" + sid + "').length");
     call('msSave', tok, sid, { id: sid, skills: {} }, [{ skill, phase: 'practice', item: 'q' + n, ok: true, first: false, at: Date.now() }], []);
     const rows = ev("moneyRowsFor_('" + sid + "')").slice(before).filter(r => r.lessonId === skill && r.type === 'earn'); return rows.length ? rows[0].cents : null; };
+  /* 0. HoS DECISION 2026-12-01 ("turn off the level check everywhere ... instantly a kid can get right into the work"): with the real
+        setting (PF_LC.ON false) no level waits on his map, every lesson pays in full and the check does not open. */
+  { chk(ev('PF_LC.ON') === false, 'the level check must be OFF (HoS 2026-12-01)');
+    const sc = call('msSignInFast', '7313'), MC = sc && sc.map; chk(MC && MC.lc && ['MATH', 'READ'].every(k => MC.lc[k].every(v => v === 0)), 'level check off: no level check waits on his map (got ' + JSON.stringify(MC && MC.lc && [MC.lc.MATH, MC.lc.READ]) + ')');
+    const cL5 = MC && MC.subjects.MATH.skills.filter(y => y[1])[0]; const c0 = cL5 ? pay(sc.token, 'TESTLP03', cL5[0]) : null; chk(c0 === 100, 'level check off: a Math lesson pays in full with no check (got ' + c0 + ')');
+    chk(call('pfLevelCheckStart', sc.token, 'MATH', 5) === null, 'level check off: the check does not open');
+    chk(ev('pfRewardRate_("TESTLP03")') === 1, 'level check off: the Store and Canteen note says full pay'); }
+  /* the rest proves the machinery still works, should the Head of School ever switch it back on */
+  vm.runInContext('PF_LC.ON = true', rt.ctx);
   const si = call('msSignInFast', '7311'); if (!si || !si.ok || si.sid !== 'TESTLP01') return { fails: fails.concat('level pass: made-up boy A could not sign in'), ms, notes };
   const tok = si.token, M = si.map;
   if (!chk(M && M.lc && Array.isArray(M.lc.MATH) && M.lc.MATH.length === 9, 'the map that rides with sign-in must carry .lc (the level checks)')) return { fails, ms, notes };
