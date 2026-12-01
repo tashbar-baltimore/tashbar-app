@@ -15,6 +15,7 @@
    - Students (Moshe 2026-12-01): one even row per boy with a Today tag, subject boxes, a centered arrow that opens the row straight down, and the white Pick several bar;
    - My profile (Moshe 2026-12-01): a round initials button in the top bar (letters centered) opens his name, My classes with Edit class,
      My lessons, Messages, What I can see and Sign out;
+   - Students → Classes (Moshe 2026-12-01): Boys / Classes pills, a card per class whose round arrow (centered) opens and closes its boys;
    - on Students the grade keeps its white box with a thin gray border (no key color).
    Returns { fails: [...], oks: [...] }. */
 const H = require('./staffscreens.js');
@@ -154,6 +155,23 @@ module.exports = async function staffLook(browser) {
           const e = document.querySelector('#sh-me [data-sh=do][data-k=yc]'); if (!e) return document.querySelector('#sh-me [data-sh=do][data-k=mycls]') ? '' : 'no Edit class or Make a class button'; e.click(); await s(1500); const d = document.querySelector('#app aside.drawer'); const r = !!d && d.getBoundingClientRect().width > 0;
           const c = document.querySelector('#app aside.drawer [data-act=close]'); if (c) c.click(); await s(600); return r ? '' : 'Edit class did not open Your Classes'; });
         if (ok) fails.push('staff look (' + nm + ', My profile): ' + ok); }
+      { /* Students → Classes (Moshe 2026-12-01): Boys / Classes pills; a card per class, the round arrow opens and closes its boys; only the staff look */
+        try { S.call('crSaveClass', 'ss-staff', { name: 'Made-up Class', subject: 'Math', sids: ['TESTSS02', 'TESTSS05'] }); } catch (e) { fails.push('staff look (' + nm + ', Students → Classes): could not make a made-up class: ' + e); }   /* made here and removed below, so the other checks see the school as before */
+        const r = await pg.evaluate(async KEYS => { const s = ms => new Promise(r => setTimeout(r, ms)); const t = document.querySelector('#sh-top [data-sh=area][data-v=students]'); if (t) t.click(); await s(1200);
+          const v = document.querySelector('[data-scv=cls]'); if (!v) return 'no Classes pill on Students'; v.click(); await s(2500);
+          const cards = document.querySelectorAll('#sc-body .sc-c[data-scid]'); if (!cards.length) { const e = document.querySelector('#sc-body .st-empty'); const ok = e && /no classes yet/i.test(e.textContent); document.querySelector('[data-scv=boys]').click(); await s(800); return ok ? '' : 'no class cards and no "You have no classes yet"'; }
+          const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+          const odd = [...document.querySelectorAll('#sc-body button')].filter(b => vis(b) && !['skx-btn', 'skx-pill', 'skx-circ'].some(c => b.classList.contains(c))).map(b => b.textContent.trim().slice(0, 20));
+          if (odd.length) return 'buttons that are not an action button, a pill or a circle: ' + odd.join(' | ');
+          const bad = [...document.querySelectorAll('#sc-body .skx-tag')].filter(e => KEYS.filter(k => e.classList.contains(k)).length !== 1).map(e => e.textContent.trim()); if (bad.length) return 'tags not in the key: ' + bad.join(' | ');
+          const on = document.querySelector('[data-scv=cls]'); if (!on || getComputedStyle(on).backgroundColor !== 'rgb(31, 42, 68)') return 'the picked pill (Classes) should be dark navy';
+          const tog = cards[0].querySelector('.sc-tog'), n0 = cards[0].querySelectorAll('.sc-r [data-shb]').length; if (!tog || !n0) return 'the first class should open by itself, each boy with His page';
+          const r = tog.getBoundingClientRect(), sv = tog.querySelector('svg').getBoundingClientRect(); if (Math.abs((r.left + r.right) / 2 - (sv.left + sv.right) / 2) > 1.5 || Math.abs((r.top + r.bottom) / 2 - (sv.top + sv.bottom) / 2) > 1.5) return 'the round arrow should sit centered in its circle';
+          tog.click(); await s(400); const c2 = document.querySelector('#sc-body .sc-c[data-scid]'); if (c2.querySelectorAll('.sc-r').length) return 'the round arrow should close the class';
+          c2.querySelector('.sc-tog').click(); await s(400); if (!document.querySelector('#sc-body .sc-c[data-scid] .sc-r')) return 'the round arrow should open the class again';
+          document.querySelector('[data-scv=boys]').click(); await s(800); return document.querySelector('#st-list') ? '' : 'the Boys pill should bring back the boys list'; }, KEY);
+        try { (S.call('crClasses', 'ss-staff').classes || []).filter(c => c.name === 'Made-up Class').forEach(c => S.call('crDeleteClass', 'ss-staff', c.id)); } catch (e) {}
+        if (r) fails.push('staff look (' + nm + ', Students → Classes): ' + r); }
       await pg.evaluate(() => { const b = document.querySelector('#sh-top [data-sh=area][data-v=today]'); if (b) b.click(); }); await pg.waitForTimeout(1200);
       await panel('[data-sh=do][data-k=yc]', 'Your Classes & Bucket');
       await panel('#app aside.drawer [data-yc=bkt]', 'Bucket'); await panel('#app aside.drawer [data-yc=bgrp]', 'Bucket, a group picked'); await panel('#app aside.drawer [data-yc=cancel]', 'Your Classes & Bucket again');
