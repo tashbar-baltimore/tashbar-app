@@ -395,6 +395,7 @@ async function staffTests(browser) {
   try { const yc = require('./lib/classesbucket.js')(); yc.fails.forEach(fail); yc.oks.forEach(ok); }   /* Your Classes & Bucket (src/ClassesBucket.js) */
   catch (e) { fail('your classes & bucket test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const fc = require('./lib/flagchecker.js')(); fc.fails.forEach(fail); fc.oks.forEach(ok); } catch (e) { fail('flag checker check crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-11-24: docs/FLAG-CHECKER.md */
+  try { const rc = require('./lib/reportcard.js')(); rc.fails.forEach(fail); if (!rc.fails.length) ok('report cards (src/ReportCard.js, made-up boy): the score is the average of weekly scores (strong last days do not lift it), too little data says so, only the chosen period counts, the basis is given, a boy cannot open one'); } catch (e) { fail('report card check crashed: ' + String(e).slice(0, 200)); }
   try { const l = require('./lib/levelpass.js')(); l.fails.forEach(fail); if (!l.fails.length) ok('level checks and the 🎫 Level Pass: 25% before the check, full pay after, known skills skipped and not paid, one check per level, staff placement wins, no check = never cut'); report.timings.levelCheckStartMs = l.ms.start; report.timings.levelCheckSaveMs = l.ms.save; }
   catch (e) { fail('level pass test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   await browser.close();

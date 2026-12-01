@@ -66,6 +66,8 @@ function school() {
     const click = async sel => { const ok = await pg.evaluate(s => { const b = document.querySelector(s); if (!b) return false; b.click(); return true; }, sel); if (!ok) console.log('  (not found: ' + sel + ')'); await pg.waitForTimeout(900); return ok; };
     const steps = STEPS.split(',');
     if (steps.includes('home')) await shot('home');
+    if (steps.includes('prc')) { await pg.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:reportcards'))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }); await pg.waitForTimeout(1200);
+      await pg.fill('#rcQ', process.env.RCBOY || 'Avi'); await pg.waitForTimeout(900); await click('#tp [data-pp=pick]'); await pg.waitForTimeout(5000); await shot('prc1'); await pg.evaluate(() => { const p = document.getElementById('rcPaper'); if (p) { const t = document.getElementById('tpM') || document.getElementById('tp'); p.scrollIntoView(); window.scrollBy(0, 600); const s = p.querySelector('h3:nth-of-type(3)'); if (s) s.scrollIntoView(); } }); await shot('prc2'); }
     if (steps.includes('pme')) { await click('#tp [data-pme]'); await pg.waitForTimeout(3000); await shot('pme'); }
     /* pg:<page>: open that staff portal page through its one tool, e.g. pg:reports, pg:classes */
     for (const st of steps.filter(x => /^pg:/.test(x))) { const k = st.slice(3); await pg.evaluate(k => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:' + k))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }, k); await pg.waitForTimeout(3500); await shot('pg-' + k); }
