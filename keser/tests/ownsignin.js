@@ -70,7 +70,8 @@ module.exports = async (browser) => {
       { const b = await pg.evaluate(() => ({ mine: (document.querySelector('#bHouses .house.mine span') || {}).textContent, me: document.getElementById('bMe').textContent, wide: document.documentElement.scrollWidth > innerWidth + 1 }));
         if (b.mine !== 'כֶּתֶר מַלְכוּת' || !/You have 1[01] gems/.test(b.me) || !/more to win a point for כֶּתֶר מַלְכוּת/.test(b.me)) say('the board does not show her house, her gems and how close she is (' + JSON.stringify(b) + ')');
         if (b.wide) say('the house points board is wider than the screen'); }
-      await pg.waitForTimeout(900); await snap('4-house-board'); await pg.evaluate(() => document.getElementById('bClose').click()); if (!(await pg.evaluate(() => document.getElementById('board').hidden))) say('Close does not close the board');
+      await pg.waitForTimeout(900); await snap('4-house-board'); { const ok = await pg.evaluate(() => { const x = document.getElementById('bClose').getBoundingClientRect(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2); return !!e && !!e.closest('#bClose'); }); if (!ok) say('something covers the X on the House Points board, so a tap does not reach it'); }
+      await pg.click('#bClose', { force: true }); if (!(await pg.evaluate(() => document.getElementById('board').hidden))) say('the X does not close the House Points board');
       /* sign out, then in again with her name and code */
       await pg.click('#signout'); if (!(await pg.waitForURL(/signin\.html/, { timeout: 8000 }).then(() => true, () => false))) say('Sign out does not go back to the sign-in');
       await pg.waitForFunction(() => window.KSIGN);
