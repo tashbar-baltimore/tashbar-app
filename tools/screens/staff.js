@@ -23,7 +23,11 @@ function school() {
   const boys = names.map((n, i) => ['MADEUP' + String(i + 1).padStart(2, '0'), 'Made-up ' + n, String(8100 + i), 'grade ' + (3 + (i % 4))]);
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'ss' + i; row[6] = H('ss' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
   const day = 864e5, m = d => ({ m: true, at: Date.now() - d * day, first: true, stars: 3 }), SK = [['MATH.OPS.L05.03', 'MATH.OPS.L05.04', 'READ.VOC.L05.06'], ['MATH.OPS.L05.03'], ['READ.VOC.L05.06', 'MATH.OPS.L05.04']];
-  boys.forEach((b, i) => { const sk = {}; (SK[i] || []).forEach((id, j) => sk[id] = m(j + 1)); bk.tabs.MS_State.rows.push([b[0], JSON.stringify({ id: b[0], skills: sk }), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
+  /* Teach (2026-12-01): a few made-up Grade 3 Math skills, mastered long ago (so Reports does not change), being worked on, or stuck (4 misses) */
+  const T3 = [{ 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 'm', 'MATH.OPS.L04.05': 'w' }, { 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 'w' }, { 'MATH.PV.L04.01': 'm', 'MATH.OPS.L04.04': 's' }, { 'MATH.PV.L04.01': 'm' }, { 'MATH.OPS.L04.04': 'm', 'MATH.OPS.L04.05': 'w' }];
+  boys.forEach((b, i) => { const sk = {}, fails = {}; (SK[i] || []).forEach((id, j) => sk[id] = m(j + 1));
+    Object.entries(T3[i] || {}).forEach(([id, v]) => { if (v === 'm') sk[id] = m(40); else sk[id] = { m: false, at: Date.now() - 2 * day }; if (v === 's') fails[id] = 4; });
+    bk.tabs.MS_State.rows.push([b[0], JSON.stringify({ id: b[0], skills: sk, fails }), new Date(), 1]); });   /* a few made-up steps climbed this week, so Reports has something to show */
   const tok = (t, id, name, role) => vm.runInContext("CacheService.getScriptCache().put('ms_tok_" + t + "', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'" + id + "',name:'" + name + "',role:'" + role + "'}}), 600000)", rt.ctx);
   tok('st-head', 'STH', 'Made-up Head', 'head'); tok('st-t1', 'STT1', 'Made-up Teacher', 'teacher');
   /* levels: Math 3/4/5 and Reading 3/4 so the level groups and "lessons at their level" have something to show */

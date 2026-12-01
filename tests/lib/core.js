@@ -103,7 +103,7 @@ async function page(pg, rep) {
       await pg.setViewportSize(vp);
       return pg.evaluate(async ([proof, wrong]) => {
         const out = { steps: [] }, Q = s => document.querySelector(s), tick = () => new Promise(r => setTimeout(r, 60));
-        const look = async name => { await new Promise(r => setTimeout(r, 380)); const el = Q('#crd'); const mains = el.querySelectorAll('.tlk-main').length, all = [...el.querySelectorAll('button')];
+        const look = async name => { await new Promise(r => setTimeout(r, 380)); for (let w = 0; w < 30 && document.getAnimations && document.getAnimations().some(a => a.playState === 'running' && isFinite((a.effect && a.effect.getComputedTiming().endTime) || 0)); w++) await new Promise(r => setTimeout(r, 100));   /* issue #680: measure after the page slide has finished (finite animations only, up to 3 s) */ const el = Q('#crd'); const mains = el.querySelectorAll('.tlk-main').length, all = [...el.querySelectorAll('button')];
           out.steps.push({ name, mains, ownButtons: all.filter(b => !b.classList.contains('tlk')).length, wide: el.scrollWidth > innerWidth + 1 || (Q('#crd .crd-main') && Q('#crd .crd-main').scrollWidth > innerWidth + 1), exitTL: !!el.querySelector('.tlk-home.tlk-at-tl,.tlk-x.tlk-at-tl') }); };
         if (!A.st) A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' });   /* the Reader keeps his page in his own state */
         try { if (A.st) delete (A.st.reads || {})['ZZTEST.KEY.01']; } catch (e) {}

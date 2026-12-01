@@ -196,12 +196,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           { name: 'frozen hedge', x: 13, y: 40, tell: 'Bushes stiff with ice.' },
           { name: 'snowbank', x: 24, y: 68, tell: 'A tall pile of shoveled snow.' },
           { name: 'slushy sidewalk', x: 81, y: 85, tell: 'Wet, gray snow mixed with water.' }],
-        extra: ['stuff', 'thing'],
-        say: 'Label each thing with its exact name.', how: ['Look where each line points.', 'Pick the most exact name.'],
-        why: { q: 'Why do “stuff” and “thing” fit nowhere?', o: ['They are vague. They name nothing exact.', 'They are too long.'], a: 'They are vague. They name nothing exact.' } },
-      { type: 'tiles', q: 'Abba finished the last step. Build Tzvi Hirsch’s picture-word line.',
-        w: ['The heavy shovel', 'scraped', 'the frozen', 'bottom step.'], extra: ['did stuff', 'very very'],
-        say: 'Build the line. Leave out the vague tiles.', how: ['What did it? Then what it did.', 'Then where.'] } ],
+        extra: ['car', 'bush', 'snow'],
+        say: 'Label each thing with its sharpest name.', how: ['Two labels could fit some spots.', 'Pick the one that paints the clearest picture.'],
+        why: { q: 'Why is “buried car” better than “car”?', o: ['It shows exactly what he sees.', 'It is a longer label.'], a: 'It shows exactly what he sees.' } },
+      { type: 'edit', mode: 'weak', story: 'Tzvi Hirsch writes about the street, but his line is blurry. Use the sharp names you labeled.',
+        t: 'A car sat by the snow.',
+        fix: [{ at: 'car', to: 'buried car', o: ['big car', 'thing'], why: 'Buried shows the car under the snow.' },
+          { at: 'snow', to: 'snowbank', o: ['stuff', 'white'], why: 'A snowbank is a tall pile of shoveled snow.' }],
+        say: 'Swap two blurry words for your sharp labels.', how: ['Find a word that tells very little.', 'Swap in a label from the picture.'],
+        why: { q: 'Why swap “snow” for “snowbank”?', o: ['Snowbank shows its shape and size.', 'Snowbank is a harder word.'], a: 'Snowbank shows its shape and size.' } } ],
     done: '*Picture words* are exact. One sharp word beats a *pile* of vague ones.' });
 
   L('WRIT.PARA.L06.08', { style: 'case', band: 'E45', pic: '📓', today: 'End a story with what the story set up.',
@@ -501,9 +504,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Yehuda is at home, searching for his notebook. The next sentence tells what Avrumi is doing at the same time, at the bakery. Which time jump starts it?': 'Same time, or later? Same place, or another?\nPick the time jump that says that.',
     'Put the chesed fair story in order. Tap the sentences in order.': 'Find the first day.\nEach time jump moves the clock forward.' });
   HOW('WRIT.PARA.L06.07', {
-    'Sentence: “Dovid walked slowly to the bimah.” Which ONE exact verb could take the place of “walked slowly”?': 'Picture slow, dragging steps.\nWhich one verb shows that all by itself?',
-    'Avrumi writes: “It was a really really very loud noise.” What is the mistake?': 'Count the extra words in front of “noise.”\nDo they make the picture sharper?',
-    'Build a sentence with picture words. Tap the parts in order.': 'What did it? Then what it did.\nThen to whom.' });
+    'Sentence: “Dovid walked slowly to the bimah.” Which ONE exact verb could take the place of “walked slowly”?': 'Picture slow, dragging steps.\nLike this: “ate quickly” becomes “gobbled”: one word shows fast eating.\nWhich one verb shows slow steps all by itself?',
+    'Avrumi writes: “It was a really really very loud noise.” What is the mistake?': 'Count the extra words in front of “noise.”\nLike this: “a very very big dog” is sharper as “a huge dog.”\nDo the extra words make the picture sharper?',
+    'Build a sentence with picture words. Tap the parts in order.': 'What did it? Then what it did. Then to whom.\nLike this: “The wind / nipped / Tzvi Hirsch’s ears.”\nTap the parts in that order.' });
   HOW('WRIT.PARA.L06.08', {
     'Story: Tzvi Hirsch is stuck on the sukkah roof in a storm. Ending: “Then he woke up in his bed.” What kind of ending is it?': 'Did the story really happen?\nRead the last line again.',
     'Story: the Crew’s Chanukah play falls apart because no one remembers the lines. All week, Avrumi wrote every line on cue cards. Ending: Avrumi hands out his cue cards, and the play goes on. What kind of ending is it?': 'Look early in the story for a set-up.\nDoes the ending use it?',
