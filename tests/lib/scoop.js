@@ -40,7 +40,7 @@ module.exports = async function (pg) {
       OBK.tap(d, s, 'gap', '0'); if (s.bad) out.bad.push('a new tap must clear the red outline');
       r = j(); if (!/Your pause splits "Night after night"\. Keep it together\./.test(r.msg)) out.bad.push('a pause inside a scoop must say it splits the scoop (got "' + r.msg + '")');
       OBK.tap(d, s, 'gap', '0'); OBK.tap(d, s, 'gap', '0'); OBK.tap(d, s, 'gap', '9'); OBK.tap(d, s, 'gap', '9'); r = j(); if (!/"realized" does not end a sentence/.test(r.msg)) out.bad.push('a long stop in the middle of a sentence must be named (got "' + r.msg + '")');
-      OBK.tap(d, s, 'gap', '9'); OBK.tap(d, s, 'gap', '9'); OBK.tap(d, s, 'gap', '5'); r = j(); if (!/Which word in "they were moons" matters most/.test(r.msg)) out.bad.push('a (/) place must take a pause, and the strong word must be asked for (got "' + r.msg + '")');
+      OBK.tap(d, s, 'gap', '9'); OBK.tap(d, s, 'gap', '9'); OBK.tap(d, s, 'gap', '5'); r = j(); if (!/Which word in "they were moons, circling around Jupiter" matters most/.test(r.msg)) out.bad.push('a (/) place must take a pause, and the strong word must be asked for (got "' + r.msg + '")');
       if (!/data-obk="model"/.test(T.view(d, s, {}))) out.bad.push('after a miss "Hear the reader" must open (the nudge)');
       OBK.tap(d, s, 'word', '12'); OBK.tap(d, s, 'word', '15'); OBK.tap(d, s, 'gap', '12'); r = j(); if (!r.ok) out.bad.push('a pause after a comma, a (/) taken, and one more strong word in another scoop must be right (got "' + r.msg + '")');
       OBK.tap(d, s, 'word', '13'); r = j(); if (!/has 2 strong words\. Keep just one/.test(r.msg)) out.bad.push('two strong words in one scoop must be named (got "' + r.msg + '")');

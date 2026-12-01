@@ -3981,7 +3981,8 @@ T.coins={ check:true,
       if (m === 1 && b === 0) { var A = scScoopOf(M, i)[0], Z = scScoopOf(M, i + 1)[1]; return { words: [A, Z], gap: i, msg: '"' + scSay(M, A, Z) + '" is two scoops. Find the pause between them.' }; }
       if (m === 0 && b === 1 && !SC_COMMA.test(w)) { var P = scScoopOf(M, i); return { gap: i, msg: 'Your pause splits "' + scSay(M, P[0], P[1]) + '". Keep it together.' }; } }
     var sc = scScoops(M);
-    for (i = 0; i < M.w.length; i++) if (M.st[i] && !s.st[i]) { var Q = scScoopOf(M, i); return { words: Q, word: i, msg: 'Which word in "' + scSay(M, Q[0], Q[1]) + '" matters most? Tap it to make it strong.' }; }
+    for (i = 0; i < M.w.length; i++) if (M.st[i] && !s.st[i]) { var Q = [i, i]; while (Q[0] > 0 && !(M.g[Q[0] - 1] === 1 || M.g[Q[0] - 1] === 2)) Q[0]--; while (Q[1] < M.g.length && !(M.g[Q[1]] === 1 || M.g[Q[1]] === 2)) Q[1]++;   /* the part between two marks he must make: a (/) never narrows it to the answer */
+      return { words: Q, msg: 'Which word in "' + scSay(M, Q[0], Q[1]) + '" matters most? Tap it to make it strong.' }; }
     for (var k = 0; k < sc.length; k++) { var n = 0; for (i = sc[k][0]; i <= sc[k][1]; i++) if (s.st[i]) n++;
       if (n > 1) return { words: sc[k], msg: '"' + scSay(M, sc[k][0], sc[k][1]) + '" has ' + n + ' strong words. Keep just one.' }; }
     var extra = []; for (i = 0; i < M.w.length; i++) if (s.st[i] && !M.st[i]) extra.push(i);
@@ -4029,7 +4030,7 @@ T.coins={ check:true,
     how: function (d) { return 'Put a long stop (' + SC_LONG + ') after each period. Put a short pause (/) between scoops. Never split a scoop.' + (scModel(d).st.some(Boolean) ? ' Tap the word that matters most.' : ''); },
     label: function (d) { return 'Mark the reading: ' + scModel(d).w.slice(0, 4).join(' ') + ' ...'; },
     view: function (d, s, c) { c = c || {}; var M = scModel(d), done = !!(s.over || s.ok), canSt = M.st.some(Boolean), nx = c.hint && !done ? scNext(d, s) : null, bad = done ? null : s.bad, h = '<div class="cksc' + (done ? ' lit' : '') + '">';
-      var key = '<span class="cksc-key" aria-label="How to mark: tap between two words for a short pause, tap again for a long stop' + (canSt ? ', tap a word to make it strong' : '') + '."><span><b class="cksc-k1">/</b> short pause</span><span><b class="cksc-k2">' + SC_LONG + '</b> long stop</span>' + (canSt ? '<span><b class="cksc-k3">word</b> strong</span>' : '') + '</span>';
+      var key = '<span class="cksc-key" aria-label="How to mark: tap between two words for a short pause, tap again for a long stop' + (canSt ? ', tap a word to make it strong' : '') + '."><i>Key:</i><span><b class="cksc-k1">/</b> short pause</span><span><b class="cksc-k2">' + SC_LONG + '</b> long stop</span>' + (canSt ? '<span><b class="cksc-k3">word</b> strong</span>' : '') + '</span>';
       h += '<div class="cksc-text" role="group" aria-label="The reading">';
       for (var i = 0; i < M.w.length; i++) { var bw = bad && ((bad.words && i >= bad.words[0] && i <= bad.words[1]) || bad.word === i), pw = nx && nx.a === 'word' && nx.k === i;
         h += '<span class="cksc-u">';
@@ -4065,7 +4066,7 @@ T.coins={ check:true,
   };
   CSS += '.cksc{width:100%;max-width:1100px;margin:0 auto;display:grid;gap:10px}' +
     '.cksc-key{margin:0 6px 0 0;display:inline-flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-weight:800;font-size:15px;color:#4B5B78}.cksc-key span{display:inline-flex;align-items:center;gap:6px}' +
-    '.cksc-key b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:8px;background:#fff;border:2px solid #E4DED2;font-size:17px}.cksc-k1{color:#2A55B0}.cksc-k2{color:#B4441C}.cksc-k3{color:#1F2A44;text-decoration:underline 3px #E0AE4F;text-underline-offset:3px}' +
+    '.cksc-key b{display:inline;font-size:19px;font-weight:900}.cksc-key i{font-style:normal;font-weight:900;color:#6B5A33}.cksc-k1{color:#2A55B0}.cksc-k2{color:#B4441C}.cksc-k3{color:#1F2A44;text-decoration:underline 3px #E0AE4F;text-underline-offset:3px}' +
     '.cksc-text{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;row-gap:6px;padding:10px 12px;border-radius:16px;background:#FFFDF6;border:3px solid #F0D58A;font-weight:800;font-size:24px;line-height:1.2;color:#1F2A44}' +
     '.cksc-u{display:inline-flex;align-items:center}' +
     '.cksc-w{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:46px;min-width:46px;padding:0 4px;border-radius:8px;border-bottom:4px solid transparent;cursor:pointer;white-space:nowrap;transition:background .15s}' +
@@ -4078,7 +4079,7 @@ T.coins={ check:true,
     '.cksc-why{margin:0;padding:6px 10px;border-radius:12px;background:#FFF3E8;border:2px solid #F0B27A;color:#8A3B12;font-weight:800;font-size:16px;text-align:center}.cksc-why.dup{display:none}' +
     '.cksc-note{margin:0;text-align:center;font-weight:800;font-size:16px;color:#4B5B78}' +
     '.cksc-bar{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:center}' +
-    '@media (min-width:900px){.ob-zones.ob-big:has(.obk-scoop) > .ob-read .rp{max-width:min(100%,calc(18vh * 1.1));margin:0 auto}.ob-zones.ob-big:has(.obk-scoop) > .ob-read .rp figcaption{font-size:13px;margin-top:2px}}' +   /* the reading band stays a band: the marks and Check fit a Chromebook screen */
+    '.ob-zones:has(.obk-scoop) > .ob-read .rp{max-width:min(100%,calc(18vh * 1.1));margin:0 auto}.ob-zones:has(.obk-scoop) > .ob-read .rp figcaption{font-size:13px;margin-top:2px}' +   /* the reading band stays small: on a Chromebook the marks and Check fit the screen, on a phone the passage comes sooner */
     '@media (max-width:640px){.cksc{gap:8px}.cksc-text{font-size:20px;padding:6px 6px;row-gap:2px}.cksc-w{padding:0 2px}.cksc-g{font-size:21px;margin:0}.cksc-key{font-size:14px;gap:2px 10px}.cksc-why.dup{display:block}.cksc-bar .obk-btn{padding:6px 12px;font-size:17px}}';
 
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
