@@ -107,7 +107,7 @@ Each strand is a skill pack. A strand goes to the next only after real boys have
 ## 7. Decisions only the HoS can make
 
 1. ~~After Kriah, which Kodesh strand first?~~ **Decided (HoS 2026-12-01: "let's do your order"): Siddur fluency, then Brachos.**
-2. **Speech recognition** (boys read aloud to the game): yes to a small test?
+2. ~~Speech recognition~~ **Yes, the microphone is on (HoS 2026-12-01); parents need not be told.** Test plan: section 9.
 3. ~~Recordings~~ **Rabbi Khaver records World 1 (the 32 letter names, Part 1) on 2026-12-01 night**; exact instructions emailed that day. World 2 needs Parts 2-4.
 4. ~~Pilot boys~~ **No separate pilot: live for everyone, measured live.**
 5. **Real 3D models** (Meshy, a paid tool): go ahead around 2026-12-08?
@@ -125,4 +125,4 @@ The game always knows what he *should* say, so it never has to understand open s
 2. **Live, kind and optional.** A "Say it!" microphone button on the meet cards and in the Fix-It Tent only. When it hears him right: a burst of light and praise. When it is not sure: "Let's hear the rebbe say it", never "wrong". It never changes his stars or his evidence until the numbers show it can be trusted.
 3. **Then it counts.** Only once the live numbers are good does saying it out loud count as reading, and it can open the big moments in Siddur fluency (reading a line smoothly).
 
-Needs from the HoS: yes to the microphone on school Chromebooks (the app asks once per Chromebook), and whether parents should be told.
+**Decided (HoS 2026-12-01): "yes turn on the mic, no need to tell parents."** The microphone is used only for this, only while he presses "Say it!", on the Chromebook itself; nothing is recorded or sent anywhere.
