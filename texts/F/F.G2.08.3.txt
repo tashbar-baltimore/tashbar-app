@@ -1,0 +1,24 @@
+id: F.G2.08.3
+title: Where Is Pickle?
+grade: 2
+kind: chapter
+book: The Turtle in the Puddle
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-turtle-cover.webp
+---
+[pic: g2-turtle-c3p1.webp]
+The next morning, Eli ran to the tub. It was empty! Just pebbles and water. "Pickle is gone!" he called.
+===
+[pic: g2-turtle-c3p2.webp]
+They looked under the table. They looked in Eli's boots. They looked in Hop's box. No Pickle.
+===
+[pic: g2-turtle-c3p3.webp]
+Then Shmuli saw him. Pickle was at the back door. His little nose pointed right at the pond. "He wants to go home," said Shmuli.
+===
+[pic: g2-turtle-c3p4.webp]
+They took Pickle to the pond by the park. He paddled away. "Bye, Pickle! Come and visit!" said Eli. A little head came up. It looked like a wave.
+--- words
+pebbles: small round stones
+paddled: swam by pushing the water with its feet
