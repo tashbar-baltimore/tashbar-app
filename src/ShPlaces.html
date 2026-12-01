@@ -15,7 +15,7 @@ const K=()=>window.TLK;
 const st=()=>{ try{ return (typeof A!=='undefined'&&A.st)||null; }catch(e){ return null; } };
 const sid=()=>{ const s=st(); return s?String(s.id||''):''; };
 const young=()=>S.young();
-const tap=()=>{ try{ SND.tap(); }catch(e){} };
+const tap=(n)=>{ try{ if(window.TLK&&TLK.sfx&&TLK.sfx(n||'tap')) return; SND.tap(); }catch(e){} };   /* 2026-12-01 sound everywhere: the shared library sound for the moment first, the old tap as the fallback */
 const say=t=>{ try{ const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,' ').replace(/\$(\d+)\.(\d\d)/g,(m,d,c)=>d+' dollars and '+c+' cents').replace(/(\d+)¢/g,'$1 cents')); u.rate=.95; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} };
 const card=(h,cls)=>`<div class="shk-card shp-card${cls?' '+cls:''}">${h}</div>`;
 const isOpen=id=>S.open.indexOf(id)>=0;
@@ -113,7 +113,7 @@ function cnLoad(){ return S.call('cnOrderMenu').then(r=>{ r=r||{}; CN.menu=r.men
 /* the canteen tells him when his food is ready: while he waits for an order, ask again every 15 s (only on that screen) */
 function cnWatch(){ clearTimeout(CN.poll); if(!isOpen('canteen')||!CN.order||CN.panel!=='buy') return; CN.poll=setTimeout(()=>{ if(isOpen('canteen')&&CN.order) cnLoad().then(cnWatch); },15000); }
 function cnStatus(){ const o=CN.order, s=o?(o.seen?'seen':o.status):null;
- if(s&&s!==CN.lastStatus&&CN.lastStatus){ try{ SND.right(3); }catch(e){} }
+ if(s&&s!==CN.lastStatus&&CN.lastStatus){ try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('star'))) SND.right(3); }catch(e){} }
  if(!o&&CN.lastStatus){ const r=CN.recent[0]; if(r&&r.status==='picked') CN.msg='The canteen gave you your food. Enjoy! Say a bracha!'; else if(r&&r.status==='cancelled') CN.msg='The canteen could not make it. All your money is back.'; CN.step='shop'; CN.last=null; }
  CN.lastStatus=s; }
 function coinsHTML(c){ c=Math.max(0,Math.round(c)); let h='', n=0; const max=14;
@@ -194,19 +194,19 @@ function cnSay(){ if(CN.cls) return say('The canteen opens after class.'); const
  say(t); }
 function cnClick(a,b){
  if(a==='cn-say') return cnSay();
- if(a==='cn-door'){ CN.panel=b.dataset.p; CN.msg=''; tap(); if(CN.panel!=='buy'&&!CN.menu) cnLoad(); if(CN.panel==='learn') cnInfo(); return cnDraw(); }
+ if(a==='cn-door'){ CN.panel=b.dataset.p; CN.msg=''; tap('enter'); if(CN.panel!=='buy'&&!CN.menu) cnLoad(); if(CN.panel==='learn') cnInfo(); return cnDraw(); }
  if(a==='cn-store'){ S.close('canteen'); if(S.places().some(d=>d.id==='store')) return S.go('store');
   const t=document.createElement('button'); t.type='button'; t.dataset.st='open'; t.dataset.t='canteen'; t.style.display='none'; document.body.appendChild(t); t.click(); t.remove(); return; }
  if(a==='cn-add'||a==='cn-sub'){ const m=(CN.menu||[]).find(x=>x.id===b.dataset.id); if(!m) return;
-  if(a==='cn-add'){ if(m.out) return; if(cents(m.price)>cents(CN.cash)-trayCents()){ CN.msg=m.name+' costs '+amt(cents(m.price))+'. You need '+amt(cents(m.price)-(cents(CN.cash)-trayCents()))+' more.'; tap(); return cnDraw(); } }
-  let q=(CN.tray[m.id]||0)+(a==='cn-add'?1:-1); q=Math.max(0,Math.min(10,q)); if(m.left!=null) q=Math.min(q,m.left); CN.tray[m.id]=q; CN.cid=null; CN.msg=''; tap(); return cnDraw(); }
+  if(a==='cn-add'){ if(m.out) return; if(cents(m.price)>cents(CN.cash)-trayCents()){ CN.msg=m.name+' costs '+amt(cents(m.price))+'. You need '+amt(cents(m.price)-(cents(CN.cash)-trayCents()))+' more.'; tap('locked'); return cnDraw(); } }
+  let q=(CN.tray[m.id]||0)+(a==='cn-add'?1:-1); q=Math.max(0,Math.min(10,q)); if(m.left!=null) q=Math.min(q,m.left); CN.tray[m.id]=q; CN.cid=null; CN.msg=''; tap(a==='cn-add'?'place':'pick'); return cnDraw(); }
  if(a==='cn-check'){ CN.step='check'; CN.msg=''; return cnDraw(); }
  if(a==='cn-back'){ CN.step='shop'; return cnDraw(); }
  if(a==='cn-buy'){ if(CN.busy) return; CN.busy=true; CN.cid=CN.cid||(Date.now().toString(36)+Math.random().toString(36).slice(2,8)); const before=CN.cash; cnDraw();
   return S.call('cnOrderPlace',trayLines().map(l=>({id:l.m.id,qty:l.q})),CN.cid).then(r=>{ CN.busy=false; r=r||{};
    if(!r.ok&&r.short){ CN.msg=`Not enough canteen money: this costs ${money(r.total)} and you have ${money(r.cash)}.`; CN.cash=r.cash; CN.step='shop'; return cnDraw(); }
    if(!r.order){ CN.msg='Could not buy. Try again.'; return cnDraw(); }
-   CN.last={before:r.before!=null?r.before:before,total:r.order.est,after:r.cash}; CN.cash=r.cash; CN.order=r.order; CN.tray={}; CN.msg=''; CN.step='paid'; cnStatus(); try{ SND.right(5); }catch(x){} cnDraw(); setTimeout(()=>{ if(isOpen('canteen')) cnLoad(); },800); })
+   CN.last={before:r.before!=null?r.before:before,total:r.order.est,after:r.cash}; CN.cash=r.cash; CN.order=r.order; CN.tray={}; CN.msg=''; CN.step='paid'; cnStatus(); try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('coin'))) SND.right(5); }catch(x){} cnDraw(); setTimeout(()=>{ if(isOpen('canteen')) cnLoad(); },800); })
    .catch(err=>{ CN.busy=false; CN.msg=String((err&&err.message)||'Could not buy. Try again.').replace(/^Error:\s*/,''); cnDraw(); }); }
  if(a==='cn-cancel'&&CN.order){ if(CN.busy) return; CN.busy=true; CN.lastStatus=null;
   return S.call('cnOrderCancel',CN.order.id).then(r=>{ CN.busy=false; CN.order=null; CN.last=null; CN.step='shop'; CN.msg=r&&r.back?'Cancelled. '+money(r.back)+' is back in your canteen money.':''; cnLoad(); })
@@ -278,7 +278,7 @@ S.place({id:'olamhaba',name:'Olam Haba',world:'c',icon:'ycw-ic-calm',scene:'ycw-
  show:()=>S.on(),
  sub:()=>'My cloud of light',
  pill:()=>'',
- open:()=>{ if(!S.on()) return; css(); S.page({id:'olamhaba',world:'c',scene:'ycw-c-calm',title:'Olam Haba',icon:'ycw-ic-calm',body:ohBody()}); try{ SND.right(2); }catch(e){} }});
+ open:()=>{ if(!S.on()) return; css(); S.page({id:'olamhaba',world:'c',scene:'ycw-c-calm',title:'Olam Haba',icon:'ycw-ic-calm',body:ohBody()}); try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('enter'))) SND.right(2); }catch(e){} }});
 
 /* ======================= THE MUSIC PAVILION (city; door music) =======================
    The panel only. The music player itself (sound effects, songs, fades, Next, school off switch) is the engine in src/Music.html
@@ -333,11 +333,11 @@ function trOpen(note){ if(!S.on()) return; css(); TR.step='write'; TR.msg=''; TR
  S.page({id:'talk',world:'k',scene:'ycw-k-post',title:'Talk to my Rebbe',icon:'ycw-ic-talk',body:trBody()});
  if(!TR.staff) S.call('crStaffList').then(l=>{ TR.staff=l||[]; trDraw(); }).catch(()=>{ TR.staff=[]; trDraw(); }); }
 function trClick(a){
- if(a==='tr-ask'){ trKeep(); if(!TR.to){ TR.msg='Pick who the note is for.'; return trDraw(); } if(!TR.text.trim()){ TR.msg='Write your note first.'; return trDraw(); } TR.msg=''; TR.step='ask'; tap(); return trDraw(); }
+ if(a==='tr-ask'){ trKeep(); if(!TR.to){ TR.msg='Pick who the note is for.'; return trDraw(); } if(!TR.text.trim()){ TR.msg='Write your note first.'; return trDraw(); } TR.msg=''; TR.step='ask'; tap('open'); return trDraw(); }
  if(a==='tr-no'){ TR.step='write'; return trDraw(); }
  if(a==='tr-new'){ TR.step='write'; TR.msg=''; return trDraw(); }
  if(a==='tr-send'){ if(TR.busy) return; TR.busy=true; trDraw();
-  return S.call('crSend',TR.to,TR.text).then(r=>{ TR.busy=false; TR.sent=(r&&r.to)||trName(TR.to); TR.text=''; TR.to=''; TR.step='sent'; try{ SND.right(3); }catch(e){} trDraw(); })
+  return S.call('crSend',TR.to,TR.text).then(r=>{ TR.busy=false; TR.sent=(r&&r.to)||trName(TR.to); TR.text=''; TR.to=''; TR.step='sent'; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('pop'))) SND.right(3); }catch(e){} trDraw(); })
    .catch(err=>{ TR.busy=false; TR.step='write'; TR.msg=String((err&&err.message)||err||'Could not send. Try again.').replace(/^Error:\s*/,''); trDraw(); }); }
 }
 document.addEventListener('input',e=>{ const t=e.target; if(!t) return;
@@ -356,7 +356,7 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a.indexOf('cn-')===0) return cnClick(a,b);
  if(a.indexOf('tr-')===0) return trClick(a);
  if(a==='lesson'){ const id=b.dataset.id; tap(); return S.openLesson(id); }
- if(a==='lb-tab'){ LB.tab=+b.dataset.i||0; tap(); return lbDraw(); }
+ if(a==='lb-tab'){ LB.tab=+b.dataset.i||0; tap('tab'); return lbDraw(); }
  if(a==='oh-go') return S.close('olamhaba','home');
  if(a==='mu-mood'&&mu()){ const m=muPrefs(); m.mood=b.dataset.m; try{ if(m.mood==='off') muStop(); else muPlay(false); }catch(x){} try{ if(A.st) saveStudent(A.st); }catch(x){} return muDraw(); }
  if(a==='mu-next'&&mu()){ try{ if(muPrefs().mood!=='off') muPlay(true); }catch(x){} return; }

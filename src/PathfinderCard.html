@@ -40,11 +40,12 @@
   var inp=document.getElementById('pf-cf-in'); if(inp) inp.onkeydown=function(e){ if(e.key==='Enter') cfNext(inp.value||''); }; }
  function knownList(r){ if(!r.known||!r.known.length) return '<p>No skips this time: every skill at this level is waiting for you. That is fine. Now you get full pay while you learn them!</p>';
   return '<p><b>You already know '+r.known.length+' skill'+(r.known.length>1?'s':'')+'. You skip '+(r.known.length>1?'them':'it')+':</b></p><ul class="kn">'+r.known.map(function(id,i){ var n=(r.names||[])[i]||[id,'']; return '<li>⏭ <b>'+esc(n[0])+'</b>'+(n[1]?' · '+esc(n[1]):'')+'</li>'; }).join('')+'</ul>'; }
- function cfNext(v){ CF.ans.push({item:CF.d.items[CF.i].id,value:v}); CF.i++; if(CF.i<CF.d.items.length) return cfQ();
+ function sfx(n){ try{ if(window.TLK&&TLK.sfx) TLK.sfx(n); }catch(e){} }   /* the shared sound library (no right or wrong in a check: just a soft click, and the badge for the pass) */
+ function cfNext(v){ CF.ans.push({item:CF.d.items[CF.i].id,value:v}); CF.i++; sfx('select'); if(CF.i<CF.d.items.length) return cfQ();
   cfBox('<div class="ic">🎫</div><h2>Checking…</h2>');
   var c=CF; google.script.run.withSuccessHandler(function(r){
     var m=map(); if(m){ m.lc[c.k][c.L-1]=2; (r.known||[]).forEach(function(id){ if(m.lc.known.indexOf(id)<0) m.lc.known.push(id); }); }
-    var skip=(r.known||[]).indexOf(c.id)>=0;
+    var skip=(r.known||[]).indexOf(c.id)>=0; sfx('badge');
     var o=cfBox('<div class="ic">🎫</div><div class="pass">LEVEL PASS · '+esc(NAME[c.k]).toUpperCase()+' LEVEL '+c.L+'</div><h2>'+r.right+' of '+r.of+' right</h2>'+knownList(r)+'<p class="full">💵 Full pay is unlocked for every lesson at '+esc(NAME[c.k])+' Level '+c.L+'.</p><button type="button" class="go">'+(skip?'Back to my map':'Go to my lesson →')+'</button>');
     o.querySelector('button.go').onclick=function(){ cfClose(); CF=null; if(!skip){ c.go(); return; }
       try{ if(window.GM){ GM.sig=''; GM.world=''; } A.view='hub'; render(); }catch(e){}

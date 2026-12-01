@@ -36,7 +36,10 @@
   trailblazers:{ right:[[880,0,.09,'square'],[1320,.07,.12,'square']], tap:[[1200,0,.03,'square']], again:[[220,0,.12,'square']], big:[[660,0,.08,'square'],[990,.08,.08,'square'],[1320,.16,.2,'square']] },
   navigators:{ right:[[1046,0,.08]], tap:[[1400,0,.02]], again:[[300,0,.08]], big:[[784,0,.1],[1046,.1,.18]] }
  };
- function sound(name){ var s=SND[cur]&&SND[cur][name]; if(s) tone(s); }
+ /* the shared sound library first (TLK.sfx), softer for the older worlds; the world tones are the fallback while it loads */
+ function sound(name){ if(!soundOn()) return; var lib={right:'right',tap:'tap',again:'wrong',big:'done',enter:'enter',level:'level'}[name];
+  try{ if(lib&&window.TLK&&TLK.sfx&&TLK.sfx(lib,{v:{on:1,light:.85,subtle:.65,off:.5}[W[cur].sound]||1})) return; }catch(e){}
+  var s=SND[cur]&&SND[cur][{enter:'tap',level:'big'}[name]||name]; if(s) tone(s); }
  /* voice: the Head of School's recorded clips when they exist (window.TL_CLIPS: key -> url, keys from the recording list, e.g. phrase:great-job, number:7).
     Until then, ENGLISH only may use the browser's English voice. Hebrew is never spoken by a computer voice (Israeli pronunciation). */
  var audio=null;
@@ -53,7 +56,7 @@
    ring:'<svg viewBox="0 0 60 60" width="56" aria-hidden="true"><circle cx="30" cy="30" r="25" stroke="#DDE1E8" stroke-width="6" fill="none"/><circle cx="30" cy="30" r="25" stroke="#15803D" stroke-width="6" fill="none" stroke-dasharray="157" stroke-dashoffset="0" transform="rotate(-90 30 30)"/><path d="M20 31l7 7 13-14" stroke="#15803D" stroke-width="4" fill="none" stroke-linecap="round"/></svg>' }[w.cheer];
   c.innerHTML='<div class="box" role="status">'+art+'<div>'+txt+'</div>'+(sub?'<small>'+String(sub).replace(/[<>&]/g,'')+'</small>':'')+'</div>';
   if(w.cheer==='confetti'){ var cols=['#FF7A3D','#2FB5E8','#7ACC4A','#B66CF0','#FFC940']; for(var i=0;i<40;i++){ var p=document.createElement('i'); p.style.left=(Math.random()*100)+'vw'; p.style.background=cols[i%5]; p.style.animationDelay=(Math.random()*.6)+'s'; c.appendChild(p); } }
-  document.body.appendChild(c); sound(kind==='level'||kind==='done'?'big':'right'); say(kind==='right'||!kind?'phrase:great-job':null,cur==='explorers'?txt:'');
+  document.body.appendChild(c); sound(kind==='level'?'level':kind==='done'?'big':'right'); say(kind==='right'||!kind?'phrase:great-job':null,cur==='explorers'?txt:'');
   setTimeout(function(){ if(c.parentNode) c.remove(); },cur==='navigators'?1200:2000); }
  /* ask once: a boy with no grade on file (plan.askGrade). Simplest world, big picture buttons, spoken question. Look only until staff confirm. */
  function askGrade(run,token,done){
@@ -91,7 +94,7 @@
    return '<button class="w-door'+(done.indexOf(k)>=0?' done':'')+'" role="listitem" type="button" data-open="'+e(k)+'" data-step="'+e(sub)+'" aria-label="'+e(SUBJ[k]||k)+'">'+icon(k)+'<span>'+e(SUBJ[k]||k)+'</span>'+(sub?'<span class="w-door-sub">'+e(sub)+'</span>':'')+'</button>'; }).join('')+'</div>';
   if(cur==='navigators'&&opts.goal){ var p=Math.round(100*Math.min(1,opts.goal.done/Math.max(1,opts.goal.of))); h+='<div class="w-card w-goal"><div class="w-ring" style="--p:'+p+'"><b>'+p+'%</b></div><div><b>Weekly goal</b><div class="w-sub" style="margin:2px 0 0">'+opts.goal.done+' of '+opts.goal.of+' lessons this week'+(p>=100?' · '+e(w.words.goal):'')+'</div></div></div>'; }
   mount.innerHTML=h+'</div>';
-  mount.querySelectorAll('[data-open]').forEach(function(b){ b.onclick=function(){ sound('tap'); if(opts.onOpen) opts.onOpen(b.getAttribute('data-open')); }; });
+  mount.querySelectorAll('[data-open]').forEach(function(b){ b.onclick=function(){ sound('enter'); if(opts.onOpen) opts.onOpen(b.getAttribute('data-open')); }; });
   var mb=mount.querySelector('[data-more]'); if(mb) mb.onclick=function(){ if(opts.onMore) opts.onMore(keys); };
   if(cur==='explorers'&&left.length) setTimeout(function(){ say('phrase:tap-picture','Tap a picture to start!'); },300); }
  window.TLWorld={ WORLDS:W, SUBJ:SUBJ, apply:apply, forGrade:forGrade, word:word, say:say, sound:sound, cheer:cheer, soundOn:soundOn, setSound:setSound, askGrade:askGrade, today:today, icon:icon, get world(){ return cur; } };
