@@ -4,3 +4,5 @@ One plain line each: date, the row or seat, the question or the thing to look at
 
 | Date | From (row or seat) | Question / look at this | Link |
 |---|---|---|---|
+| 2026-12-01 | G5-READ.FLU (builder) | Picture orders G5-READ.FLU-14 to -17 (Franklin and Folger's map, the deep-sea robot, the moon pulling the tide, the trench beside Everest) are in `docs/art-orders/QUEUE.md` but could not be emailed: the image account's address is not in that session. Please send them, or give a session the address. The lessons use library pictures meanwhile. | PR #1091 |
+| 2026-12-01 | coordinator (pictures) | About 50 finished pictures sit in the Tashbar Art Inbox (mostly the Grade 1 little books). Sessions can see them but cannot bring them in: the Drive tool hands each 2-3 MB picture back as text inside the conversation, far too big, and direct download is blocked. The pictures seat was given up at 08:58 for this reason. Needed: a way that does not go through the conversation, for example a GitHub job that copies new Art Inbox pictures into the repository, or allowing direct download from Google Drive in the environment. | coordinator pass 12 |

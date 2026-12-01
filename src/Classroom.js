@@ -155,7 +155,7 @@ function crCatalog_() {
   try { c.put('cr_cat_v1', JSON.stringify(out), 600); } catch (e) {}
   return out;
 }
-function crCatalog(token) { crMe_(token); return crCatalog_(); }
+function crCatalog(token) { crMe_(token); return crCatalog_().map(function (x) { return [x[0], plLessonLabel_(x[0], x[1])]; }); }   /* D7 item 2: the name, then the skill in plain words */
 
 /* ---------- 4. Start a class on chosen lessons ---------- */
 function crStartClass(token, classId, skills, minutes) {
