@@ -303,8 +303,8 @@ function ycCrystal(lit,i){ const n=lit?'ycw-k-crystal-lit':'ycw-k-crystal', has=
 function ycISHTML(){ const s=TMC.s, y=s.yc, B=s.bucket, K=window.TLK, pill=(k,t)=>K?K.pill(k,t):`<span>${E(t)}</span>`;
  const isDone=x=>x.done||(typeof mastered==='function'&&A.st&&x.skill&&mastered(A.st,x.skill));
  const done=B.core.filter(isDone).length, complete=done>=B.core.length&&B.complete;
- const title=x=>x.t==='sheet'?x.name:x.t==='subj'?(x.lesson||(x.skill&&nameOf(x.skill)!==x.skill?nameOf(x.skill):'')||'Your next '+x.name+' lesson'):nameOf(x.skill);
- const sub=x=>x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
+ const title=x=>x.t==='review'?(x.lesson||x.name):x.t==='sheet'?x.name:x.t==='subj'?(x.lesson||(x.skill&&nameOf(x.skill)!==x.skill?nameOf(x.skill):'')||'Your next '+x.name+' lesson'):nameOf(x.skill);
+ const sub=x=>x.t==='review'?'Quick review':x.t==='sheet'?'Worksheet':(SUBJ[subjOf(x.skill)]||['',''])[1]||x.name||'';
  const todo=B.core.filter(x=>!isDone(x)), finished=B.core.filter(isDone);
  if(complete&&ycCelebrated!==s.id){ ycCelebrated=s.id; setTimeout(ycConfetti,500); setTimeout(()=>tmS('done'),500); }
  const bkId=String(s.id||'').replace(/:\d+c?$/,''); if(ycDoneSeen.id===bkId&&done>ycDoneSeen.n&&!complete){ try{ if(!tmS('star')) SND.chime&&SND.chime(); }catch(e){} } ycDoneSeen={id:bkId,n:done};   /* a warm chime when a crystal lights (docs/WORLD.md) */
@@ -342,6 +342,7 @@ function lockManyHTML(){ const s=TMC.s, sk=SKILLS();
  <p class="sub" style="margin-top:18px">${s.note?'📝 '+E(s.note):'Your teacher picked these lessons for now. Tap one to start.'}</p><div class="tmlist">${rows}</div>
  <p class="foot">The rest of the app opens again when class ends${s.until?` (at ${E(tm(s.until))})`:''}.</p></div></section>`; }
 function startClass(pick){ const s=TMC.s; if(!s) return; const sk=SKILLS(); const id=pick&&sk.indexOf(pick)>=0?pick:sk[0]; const subj=subjOf(id);
+ if(id==='MR.REVIEW'){ A.overlay=null; if(typeof window.tlMasteryQuick==='function') window.tlMasteryQuick(); else { try{ toast('The review is still loading. Try again in a moment.'); }catch(e){} } return; }   /* the review line of his Independent Study list (src/ClassesBucket.js YC.REVIEW) */
  if(/^SHEET\./.test(id)){ const ln=s.bucket&&s.bucket.core.concat(s.bucket.addons).find(x=>x.skill===id); if(window.TL_SHEET) window.TL_SHEET.open(id.slice(6),ln?ln.name:nameOf(id)); return; }   /* an active sheet: the worksheet screen */
  if(subj==='SCI'||subj==='ELEC'){ const b=document.createElement('button'); if(subj==='SCI'){ b.dataset.sci='open'; } else { b.dataset.elec='open'; } b.dataset.id=id; b.style.display='none'; document.body.appendChild(b); b.click(); b.remove();
    if(document.getElementById(subj==='SCI'?'sci-ov':'elec-ov')) return; }
@@ -357,8 +358,8 @@ startMission=function(c,id,kind){ const s=TMC.s; if(s&&(SKILLS().indexOf(id)<0||
 const _render=render;
 render=function(){
  const sid=A.st&&A.st.id; if(sid&&TMC.checked!==sid) pre(sid); const s=TMC.s;
- if(A.view==='result'&&s&&A.play&&SKILLS().indexOf(A.play.id)>=0&&A.res&&!A.res.tmCounted){ A.res.tmCounted=1; TMC.done++; if(s.bucket) setTimeout(check,4000); }
- if(s&&A.view==='play'&&A.play&&SKILLS().indexOf(A.play.id)<0){ A.view='hub'; A.play=null; }
+ if(A.view==='result'&&s&&A.play&&(SKILLS().indexOf(A.play.id)>=0||(A.play.kind==='mrreview'&&SKILLS().indexOf('MR.REVIEW')>=0))&&A.res&&!A.res.tmCounted){ A.res.tmCounted=1; TMC.done++; if(s.bucket) setTimeout(check,4000); }
+ if(s&&A.view==='play'&&A.play&&SKILLS().indexOf(A.play.id)<0&&!(A.play.kind==='mrreview'&&SKILLS().indexOf('MR.REVIEW')>=0)){ A.view='hub'; A.play=null; }
  if(A.view==='hub'&&sid&&s){   /* v162: no "Getting your day ready…" wait any more: until the class answer comes the home shows as usual; a running class takes over the moment it is known */
    css(); if(s.yc){ ycCss(); document.body.classList.add('yc-world'); ycwGo(s.yc.k==='IS'?'spring':'hall'); } else document.body.classList.remove('yc-world'); A.overlay=null; const el=document.getElementById('app'); if(!el) return _render.apply(this,arguments);
    el.innerHTML=lockHTML(); document.body.classList.add('tm-on'); document.body.classList.remove('hp-on'); return; }

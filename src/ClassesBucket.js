@@ -15,7 +15,7 @@
    Nothing here pays or changes money, mastery or placement. */
 var YC = { KEY: 'yc_settings_v1', TAB: 'MS_YC', H: ['id', 'kind', 'key', 'json', 'updated', 'by', 'active'], AHEAD: 14, OMIN: 5, OMAX: 180,
   PERIODS: ['T1', 'T2', 'IS'],
-  DEF: { live: 'on', days: [1, 2, 3, 4],
+  DEF: { live: 'on', auto: true, days: [1, 2, 3, 4],
     periods: { T1: { name: 'Teacher Time 1', from: '13:20', to: '13:55' }, T2: { name: 'Teacher Time 2', from: '13:55', to: '14:30' }, IS: { name: 'Independent Study', from: '14:30', to: '15:30' } } } };
 
 function ycNow_() { return Date.now(); }   /* tests replace this to walk through an afternoon */
@@ -34,6 +34,7 @@ function ycSettings_() {
   var s = JSON.parse(JSON.stringify(YC.DEF));
   if (raw && typeof raw === 'object') {
     if (/^(off|test|on)$/.test(raw.live)) s.live = raw.live;
+    if (typeof raw.auto === 'boolean') s.auto = raw.auto;
     if (Array.isArray(raw.days) && raw.days.length) s.days = raw.days.map(Number).filter(function (d) { return d >= 1 && d <= 7; });
     YC.PERIODS.forEach(function (k) { var p = raw.periods && raw.periods[k]; if (p && ycMin_(p.from) >= 0 && ycMin_(p.to) > ycMin_(p.from)) { s.periods[k].from = p.from; s.periods[k].to = p.to; } });
   }
@@ -44,10 +45,11 @@ function ycSaveSettings(token, x) {
   ycHead_(token); x = x || {};
   var s = ycSettings_();
   if (x.live != null) { if (!/^(off|test|on)$/.test(String(x.live))) throw new Error('Pick off, test or on.'); s.live = String(x.live); }
+  if (x.auto != null) s.auto = !!x.auto;   /* the standard Independent Study list for a boy with no list of his own (HoS 2026-12-01) */
   if (x.periods) YC.PERIODS.forEach(function (k) { var p = x.periods[k]; if (!p) return;
     if (!(ycMin_(p.from) >= 0 && ycMin_(p.to) > ycMin_(p.from))) throw new Error(s.periods[k].name + ': the end must be after the start.');
     s.periods[k].from = ycHHMM_(ycMin_(p.from)); s.periods[k].to = ycHHMM_(ycMin_(p.to)); });
-  return sgLock_(function () { PropertiesService.getScriptProperties().setProperty(YC.KEY, JSON.stringify({ live: s.live, days: s.days, periods: s.periods })); return ycSettings_(); });
+  return sgLock_(function () { PropertiesService.getScriptProperties().setProperty(YC.KEY, JSON.stringify({ live: s.live, auto: s.auto, days: s.days, periods: s.periods })); return ycSettings_(); });
 }
 
 /* ---------- the MS_YC tab ---------- */
@@ -108,7 +110,7 @@ function ycState_(sid, now) {
   var isw = W.list.filter(function (w) { return w.k === 'IS'; })[0];
   var cur = tw || (clk.min >= isw.from && clk.min < isw.to ? isw : null); if (!cur) return null;
   var later = W.list.filter(function (w) { return w.from > clk.min && w !== cur; }).sort(function (a, b) { return a.from - b.from; })[0];
-  var st = { date: clk.date, k: cur.k, name: cur.name, until: at(cur.to), next: later ? { k: later.k, name: later.name, at: at(later.from), show: ycShow_(ycHHMM_(later.from)) } : null, cls: cur.cls, rows: rows };
+  var st = { date: clk.date, auto: S.auto !== false, k: cur.k, name: cur.name, until: at(cur.to), next: later ? { k: later.k, name: later.name, at: at(later.from), show: ycShow_(ycHHMM_(later.from)) } : null, cls: cur.cls, rows: rows };
   if (cur.k !== 'IS') {
     var a = rows.filter(function (x) { return x.kind === 'asg' && x.key === cur.cls.id + '|' + clk.date + '|' + cur.k; })[0];
     if (a && (!a.j.sids || !a.j.sids.length || a.j.sids.indexOf(sid) >= 0) && (a.j.skills || []).length) { st.skills = a.j.skills; st.asg = a; }
@@ -263,6 +265,14 @@ function ycBoyNow(token, sid) {
 YC.SUBJ = [['READ', 'Reading'], ['LANG', 'Writing'], ['MATH', 'Math'], ['K:CHU', 'Chumash'], ['K:RAS', 'Rashi'], ['K:MSH', 'Mishnah'], ['K:GEM', 'Gemara'], ['HEB', 'Lashon Hakodesh'],
   ['SCI', 'Science'], ['SOC', 'Social Studies'], ['COMP', 'Computing'], ['ELEC', 'Electives'], ['VOC', 'Trades'], ['LIFE', 'Life & Money']];
 YC.MAXCORE = 8; YC.MAXADD = 12;
+/* THE STANDARD LIST (autopilot, HoS 2026-12-01: "the core subjects, then the add-ons. Kodesh should be separate."; plan:
+   docs/staff/INDEPENDENT-STUDY-PLAN.md). A boy the afternoon covers who has no list of his own gets this one; a teacher's own list
+   always wins. Kodesh, Electives and Trades are left out on purpose (each gets its own overhaul); a teacher may still add them by hand.
+   Each "at his level" line opens his next lesson in that subject (ycNowIds_: his level, the lessons in teaching order, the first built
+   one he has not mastered). The review line opens the Quick review of his due old lessons (MasteryReview.html's schedule, st.mr). */
+YC.AUTO = { core: [{ t: 'subj', k: 'MATH' }, { t: 'subj', k: 'READ' }, { t: 'subj', k: 'LANG' }, { t: 'review' }],
+  addons: [{ t: 'subj', k: 'SCI' }, { t: 'subj', k: 'SOC' }, { t: 'subj', k: 'COMP' }] };
+YC.REVIEW = 'MR.REVIEW';   /* the review line's id: ClassMode.html starts the Quick review for it */
 function ycSubjName_(k) { var x = YC.SUBJ.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : k; }
 /* which bucket subject a lesson id belongs to */
 function ycKeyOf_(id) {
@@ -277,6 +287,7 @@ function ycCleanItems_(list, max) {
   return (Array.isArray(list) ? list : []).map(function (x) {
     x = x || {};
     if (x.t === 'subj' && YC.SUBJ.some(function (y) { return y[0] === x.k; })) return { t: 'subj', k: x.k, name: ycSubjName_(x.k) + ' at his level' };
+    if (x.t === 'review') return { t: 'review', name: 'Review of old lessons' };
     var id = String(x.id || ''); if (x.t === 'lesson' && (names[id] || built[id])) return { t: 'lesson', id: id, name: names[id] || id };
     if (x.t === 'sheet') { var sh = ycSheetRow_(id); if (sh && sh.j.ready) return { t: 'sheet', id: sh.key, name: sh.j.title }; }
     return null;
@@ -284,8 +295,10 @@ function ycCleanItems_(list, max) {
 }
 /* his own map, kept 10 minutes: what "his level" means for each subject */
 function ycNowIds_(sid) {
-  var c = CacheService.getScriptCache(), ck = 'yc_now_' + sid, hit = c.get(ck); if (hit) { try { return JSON.parse(hit); } catch (e) {} }
-  var m = null; try { m = kmMapFor_(String(sid)); } catch (e) { m = null; } if (!m) return {};
+  var c = CacheService.getScriptCache(), ck = 'yc_now2_' + sid, hit = c.get(ck); if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  /* with no level set by a teacher, his grade's level, as the map does for Math, Reading and Writing, here also for the add-on subjects
+     of the standard list (Science, Social Studies, Computing); his own map is unchanged */
+  var m = null; try { m = kmMapFor_(String(sid), { gradeSubj: ['MATH', 'READ', 'LANG', 'SCI', 'SOC', 'COMP'] }); } catch (e) { m = null; } if (!m) return {};
   var out = { now: {}, names: m.names || {} }, S = m.subjects || {}, K = m.kodesh || {};
   Object.keys(S).forEach(function (k) { if (S[k] && S[k].now) out.now[k] = S[k].now; });
   Object.keys(K).forEach(function (k) { if (K[k] && K[k].now) out.now[k] = K[k].now; });
@@ -298,12 +311,22 @@ function ycMasteredToday_(sid, day) {
   try { moneyRowsFor_(sid).forEach(function (r) { if (String(r.key || '').indexOf(pre) === 0 && ycDayOf_(r.at) === day) out.push(String(r.key).slice(pre.length)); }); } catch (e) {}
   return out;
 }
+/* how many of his mastered lessons are due for review today (MasteryReview.html: st.mr[id] = [level, dueDay, kind], dueDay = days
+   since 1970 by his own calendar date). 0 = no review line today. Teacher-made and B'Simcha lessons are never reviewed there either. */
+function ycReviewDue_(sid, date) {
+  var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) { return 0; }
+  var M = st.mr || {}, p = String(date || '').split('-').map(Number), t = p.length === 3 ? Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5) : 0;
+  return Object.keys(M).filter(function (id) { return !/^(SIM|TCH)/.test(id) && Array.isArray(M[id]) && Number(M[id][1]) <= t; }).length;
+}
 function ycMasteredEver_(sid) { var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {} try { return sgMastered_(st) || {}; } catch (e) { return {}; } }
 /* his bucket today, resolved: which lesson each line opens, what is done; null = no bucket / nothing he can do */
 function ycBucketNow_(sid, st, now) {
-  var b = st.rows.filter(function (x) { return x.kind === 'bkt' && x.key === sid; })[0]; if (!b || !(b.j.core || []).length) return null;
+  var b = st.rows.filter(function (x) { return x.kind === 'bkt' && x.key === sid; })[0];
+  if (!b && st.auto) b = { id: 'auto', at: st.date, by: 'Standard list', auto: true, j: YC.AUTO };   /* autopilot: no list of his own */
+  if (!b || !(b.j.core || []).length) return null;
   var N = ycNowIds_(sid), today = ycMasteredToday_(sid, st.date), ever = null, usedToday = {};
   var line = function (x) {
+    if (x.t === 'review') { var due = ycReviewDue_(sid, st.date); return due ? { t: 'review', k: 'REVIEW', name: 'Quick review', skill: YC.REVIEW, lesson: due + (due === 1 ? ' old lesson' : ' old lessons') + ' to keep strong' } : null; }
     var o = { t: x.t, name: x.name, k: x.t === 'subj' ? x.k : ycKeyOf_(x.id) };
     if (x.t === 'subj') {
       var hit = today.filter(function (id) { return !usedToday[id] && ycKeyOf_(id) === x.k; })[0];
@@ -323,7 +346,7 @@ function ycBucketNow_(sid, st, now) {
   var skills = core.map(function (x) { return x.skill; }).concat(complete ? adds.map(function (x) { return x.skill; }) : []).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
   if (!skills.length) skills = core.map(function (x) { return x.skill; });
   return { skills: skills, by: b.by, sig: b.id + ':' + b.at + ':' + done + (complete ? 'c' : ''),
-    view: { core: core, addons: adds, done: done, total: core.length, complete: complete } };
+    view: { core: core, addons: adds, done: done, total: core.length, complete: complete, auto: !!b.auto } };
 }
 /* staff: the boys he may set buckets for (his school), and their buckets */
 function ycBucketBoys_(token) {
