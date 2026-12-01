@@ -312,9 +312,13 @@
     /* order 3 (2026-11-30): dunes, World 3's gorge and plank bridge, bridge and camp props, the stars, light streaks (the banner waits: see the picture orders) */
     'dash-w1-dunes': 2, 'dash-w2-dunes': 2, 'dash-w3-sky': 2, 'dash-w3-far': 2, 'dash-w3-mid': 2, 'dash-w3-near': 2, 'dash-bridge-path': 1, 'dash-props-bridge': 2, 'dash-props-camp': 2, 'dash-stars': 1, 'dash-run-dust': 2, 'dash-banner': 2,
     /* order 4 (2026-12-01): Worlds 4-6 their own places, the finale, the level stones */
-    'dash-w4-sky': 2, 'dash-w4-far': 2, 'dash-w4-mid': 2, 'dash-w4-near': 2, 'dash-w5-sky': 2, 'dash-w5-far': 2, 'dash-w5-mid': 2, 'dash-w5-near': 2, 'dash-w6-sky': 2, 'dash-w6-far': 2, 'dash-w6-mid': 2, 'dash-w6-near': 2, 'dash-finale': 2, 'dash-level-stones': 2 };
+    'dash-w4-sky': 2, 'dash-w4-far': 2, 'dash-w4-mid': 2, 'dash-w4-near': 2, 'dash-w5-sky': 2, 'dash-w5-far': 2, 'dash-w5-mid': 2, 'dash-w5-near': 2, 'dash-w6-sky': 2, 'dash-w6-far': 2, 'dash-w6-mid': 2, 'dash-w6-near': 2, 'dash-finale': 2, 'dash-level-stones': 2,
+    /* order 5 (second areas) and order 6 (the camel ride) */
+    'dash-w1b-far': 2, 'dash-w1b-mid': 2, 'dash-w1b-near': 2, 'dash-w2b-far': 2, 'dash-w2b-mid': 2, 'dash-w2b-near': 2, 'dash-w3b-far': 2, 'dash-w3b-mid': 2, 'dash-w3b-near': 2, 'dash-w4b-far': 2, 'dash-w4b-mid': 2, 'dash-w4b-near': 2, 'dash-w5b-far': 2, 'dash-w5b-mid': 2, 'dash-w5b-near': 2, 'dash-w6b-far': 2, 'dash-w6b-mid': 2, 'dash-w6b-near': 2, 'dash-w4b-sky': 2, 'dash-sky-noon': 2, 'dash-camel-run': 2, 'dash-ride-yehuda': 2, 'dash-ride-ari': 2, 'dash-ride-mendel': 2, 'dash-ride-tzvi': 2 };
   /* each runner's sheets (order 2): run = 10 frames of one stride in a row (both slices joined), moves = 6 frames (lean left, lean right, take-off,
      in the air, landing, cheering to us); [frame width, frame height, the boy's usual height in it] in app-ready pixels; every frame stands on its bottom edge */
+  /* order 6: the camel (6 frames) and each boy riding (2 frames: holding on, cheering); [frame width, frame height, usual height] */
+  var RIDE = { camel: [141, 292, 284], yehuda: [228, 290, 285], ari: [233, 291, 286], mendel: [238, 293, 288], tzvi: [220, 291, 286] };
   var SHEETS = { yehuda: { run: [141, 301, 296], moves: [180, 301, 262] }, ari: { run: [148, 301, 293], moves: [203, 301, 277] },
     mendel: { run: [181, 301, 285], moves: [180, 301, 277] }, tzvi: { run: [148, 301, 289], moves: [196, 301, 281] } };
   /* where each piece is on the order-2 sheets (x, y, width, height of the slices joined) */
@@ -359,7 +363,7 @@
   /* the rest of the journey to the camp (shown on the map; built one world at a time, only from rebbe-checked content) */
   var COMING = [];   /* all six worlds are built; a later world goes here first */
   var D = { version: 1, items: ITEMS, order: ORDER, worlds: W, steps: STEPS, twinsNamed: TWINS_NAMED, twinsRebbe: TWINS_REBBE, twinsCaution: TWINS_CAUTION, looks: LOOKS, spot: SPOT,
-    clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS, props: PROPS, sheets: SHEETS, boxes: BOXES, trails: TRAILS, treasures: TREASURES, coming: COMING };
+    clipsReady: CLIPS_READY, art: ART, frames: FRAMES, cs: CS, props: PROPS, sheets: SHEETS, ride: RIDE, boxes: BOXES, trails: TRAILS, treasures: TREASURES, coming: COMING };
   /* are a and b sound-twins? (same Litvish sound, or a pair named above) */
   D.twins = function (a, b) {
     if (a === b) return true; var A = ITEMS[a], B = ITEMS[b]; if (!A || !B) return false; if (A.snd === B.snd) return true;

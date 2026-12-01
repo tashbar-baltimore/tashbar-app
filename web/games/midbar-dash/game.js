@@ -181,6 +181,10 @@
     ['l', 'r'].forEach(function (sd) { var h = x.createLinearGradient(sd === 'l' ? 0 : 128, 0, sd === 'l' ? 40 : 88, 0); h.addColorStop(0, 'rgba(130,80,35,0.7)'); h.addColorStop(1, 'rgba(130,80,35,0)'); x.fillStyle = h; x.fillRect(0, 0, 128, 128); }); return c; }
   /* THE CAMEL (HoS 2026-12-01: "when you get a certain amount of right answers you can jump on a camel and ride"): seen from behind, drawn
      in code until its pictures arrive: body, hump, a plain striped saddle blanket, galloping legs, the head held high */
+  function rideArt(id) { G.RIDEA = G.RIDEA || {}; if (G.RIDEA[id]) return G.RIDEA[id]; var cb = 'dash-camel-run', rb = 'dash-ride-' + id; if (!D.ride || !pics(cb) || !pics(rb)) { if (D.art[cb] && D.art[rb]) askPics([cb, rb]); return null; }
+    var cj = PX.BaseTexture.from(joined(cb)), rj = PX.BaseTexture.from(joined(rb)), C = D.ride.camel, Rr = D.ride[id] || D.ride.ari, o = { camel: [], rider: [] };
+    for (var i = 0; i < 6; i++) o.camel.push(new PX.Texture(cj, new PX.Rectangle(i * C[0], 0, C[0], C[1]))); for (var k = 0; k < 2; k++) o.rider.push(new PX.Texture(rj, new PX.Rectangle(k * Rr[0], 0, Rr[0], Rr[1])));
+    return (G.RIDEA[id] = o); }
   function camelTex(ph) { G.camT = G.camT || {}; if (G.camT[ph]) return G.camT[ph]; var c = cv(256, 280), x = c.getContext('2d'), body = '#C98F52', dark = '#9A6534';
     var leg = function (lx, up) { x.fillStyle = dark; x.beginPath(); x.roundRect ? x.roundRect(lx - 13, 165 - up, 26, 100 - (up ? 18 : 0), 12) : x.rect(lx - 13, 165 - up, 26, 100); x.fill(); x.fillStyle = '#6E4522'; x.fillRect(lx - 15, 255 - up - (up ? 18 : 0), 30, 12); };
     leg(92, ph ? 22 : 0); leg(164, ph ? 0 : 22);
@@ -691,6 +695,7 @@
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
     RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, fix: !!o.fix, water: null,   /* the water skins are gone (HoS 2026-12-01: 'the whole water thing seems very cheesy ... not clear'): the storm you can SEE is the danger */ areas: areas, ai: 0, gustT: 0, storm: 0, stormOn: !(S.focus && !o.place) && !o.place && !o.fix };
     if (o.run) RUN.total = o.run.plan.queue.length;
+    rideArt(S.rn || 'ari');   /* ask for the camel pictures early */
     if (S.camelNext && !RUN.focus && !RUN.fix && !RUN.place) { RUN.ride = 99; RUN.camelHi = 1; } S.camelNext = 0;
     if (clipsReady(wid)) want(D.clipsFor(wid));
     var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker();
@@ -933,6 +938,9 @@
     if (cam.visible) { R.rideIn = Math.min(1, (R.rideIn || 0) + dt * 3); var cph = Math.floor((R.t || 0) * 7) % 2, ck = Math.min(h * 0.36, w * 0.46) / 280 * (0.6 + 0.4 * R.rideIn); cam.texture = camelTex(cph); cam.scale.set(ck); cam.position.set(rx, sy(V.zR) - (cph ? h * 0.006 : 0)); ry -= 158 * ck; rs *= 0.72; }   /* he sits up on the hump, a little smaller than on foot */
     else R.rideIn = 0;
     G.runner.scale.set(rs * sqx * (2 - land) * flip, rs * sqy * land); G.runner.rotation = rot; G.runner.position.set(rx, ry);
+    var RA = R.ride > 0 ? rideArt(S.rn || 'ari') : null; if (RA) {   /* the painted camel and the boy riding it (order 6) */
+      var chh = Math.min(h * 0.44, w * 0.52) * (0.6 + 0.4 * R.rideIn), cf = Math.floor((R.t || 0) * 11) % 6, ckk = chh / D.ride.camel[2]; cam.texture = RA.camel[cf]; cam.anchor.set(0.5, 1); cam.scale.set(ckk); cam.position.set(rx, sy(V.zR) + 4 - (cf % 3 === 1 ? h * 0.008 : 0));
+      var rd = D.ride[S.rn || 'ari'] || D.ride.ari, rk = chh * 0.62 / rd[2], seatY = cam.y - chh * 0.70; G.runner.texture = RA.rider[R.cheerT > 0 ? 1 : 0]; G.runner.scale.set(rk); G.runner.rotation = Math.sin((R.t || 0) * 11) * 0.015; G.runner.position.set(rx, seatY + (1 - 0.58) * rd[2] * rk); }
     var rw = G.runner.width, rh = G.runner.height; rocksTick(dt, dz); trailTick(dt, rx, ry, rw, rh); friendsTick(dt, rs / (mk || 1), run); compTick(dt, rx, ry, rh);
     G.shadow.position.set(rx, sy(V.zR) + 2); G.shadow.scale.set(rw * 1.05 * (1 - R.jy * 0.35) / 128, rw * 0.7 * (1 - R.jy * 0.35) / 128 * 1.4); G.shadow.alpha = 0.85 * (1 - R.jy * 0.6);
     /* his light: a glow that grows with the combo, a ring of light from 5 in a row, sparkles streaming off him, speed lines in the Gold Rush */
@@ -973,7 +981,7 @@
     g.li.position.set(gx - half - pw * 0.7, gb - gh - lh * 0.75); g.li.width = 2 * half + pw * 1.4; g.li.height = lh;
     var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } if (g.crossed) g.ca = Math.max(0, (g.ca == null ? 1 : g.ca) - (dt || 0) * 2.6); g.frame.alpha = g.crossed ? Math.min(g.ca, Math.max(0, (zg - 0.9) / 1.2)) : Math.max(0, Math.min(1, (34 - zg) / 6)); if (behind) { g.frame.alpha = 0; g.va = 0; } else if (!g.crossed) { g.va = Math.min(1, (g.va == null ? 1 : g.va) + (dt || 0.016) * 3); g.frame.alpha *= g.va; } if (g.pt) g.pt.visible = !behind && !g.crossed; 
     /* it rises out of the sand with a rumble and dust; the panel glows while its sound plays */
-    var gTop0 = g.ns ? top : gb - gh - lh * 0.75; if (g.wall) { var wTop = gTop0 + (gb - gTop0) * 0.2, bk = Math.max(0.05, sg / 220); g.wall.position.set(-40, wTop); g.wall.width = V.w + 80; g.wall.height = Math.max(4, gb - wTop + 2); g.wall.tileScale.set(bk); g.wall.tilePosition.set(gx, 0); var ch = 64 * bk * 0.9; g.cren.position.set(-40, wTop - ch * 0.85); g.cren.width = V.w + 80; g.cren.height = ch; g.cren.tileScale.set(bk * 0.9); g.cren.tilePosition.set(gx, 0); }
+    var gTop0 = g.ns ? top : gb - gh - lh * 0.75; if (g.wall) { g.wall.visible = g.cren.visible = !g.crossed; } if (g.wall && !g.crossed) { var wTop = gTop0 + (gb - gTop0) * 0.2, bk = Math.max(0.16, sg / 220); g.wall.position.set(-40, wTop); g.wall.width = V.w + 80; g.wall.height = Math.max(4, gb - wTop + 2); g.wall.tileScale.set(bk); g.wall.tilePosition.set(gx, 0); var ch = 64 * bk * 0.9; g.cren.position.set(-40, wTop - ch * 0.85); g.cren.width = V.w + 80; g.cren.height = ch; g.cren.tileScale.set(bk * 0.9); g.cren.tilePosition.set(gx, 0); }
     var gTop = g.ns ? top : gb - gh - lh * 0.75, rise = 1,   /* the old stone gates stand on the path; he sees them far off in the haze and runs to them (they no longer rise or drop) */ e = S.reduce ? (rise > 0 ? 1 : 0) : easeBack(rise);
     if (rise > 0 && !g.rose) { g.rose = 1; if (false) { AU.rumble(); for (var q = 0; q < 10; q++) G.P.add({ tex: TX[(G.L2 && G.L2.dust) || 'dust'], x: gx + (Math.random() - 0.5) * (g.ns ? GW : 2 * half), y: gb, vx: (Math.random() - 0.5) * 50, vy: -20 - Math.random() * 30, s0: 0.6, s1: 2.6, a: 0.6, life: 1.1, w: 1 }); } }
     g.frame.y = (1 - e) * (gb - gTop) * 1.05;

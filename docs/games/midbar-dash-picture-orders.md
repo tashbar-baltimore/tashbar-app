@@ -113,8 +113,34 @@ Sent the same way as order 2 (12 pictures: dunes for Worlds 1/2/4, a camp-props 
 Sent the same way as order 3 (14 pictures): sky, far, middle and near layers for World 4 Tricky Dunes (wind-carved dunes, late afternoon), World 5 Siddur Springs (spring pools between sandstone ledges, morning) and World 6 Chumash Camp (the great camp of plain woven tents at dusk, lanterns); `dash-finale` (Zeidy Shlomo welcomes the four Zoomers at the camp, the trail of light behind them) for the end of World 6; `dash-level-stones` (four blank carved level stones: plain, glowing rim, gold ring, not open) for the map. The prompts warn about cross shapes in rug patterns this time.
 All 14 arrived 2026-12-01 and were checked against the order and the picture rules (no people in the scenery; the finale shows Zeidy Shlomo and the four boys, modest, kippah and tzitzis, the same cast; no writing; no religious symbols). Fringes and haze bands cleaned when converted. In the game: World 4 (`dunes`), World 5 (`springs`, new look) and World 6 (`camp`) stand in their own places, with their own light; the finale screen uses `dash-finale`; the level stones are in the library for the map.
 
-## Order 5 (sent 2026-12-01, "a lot more scenery") · status: SENT, waiting
+## Order 5 (sent 2026-12-01, "a lot more scenery") · status: ARRIVED 2026-12-01, in the library
 20 pictures: a second area for every world (far, middle and near layers, plus a midday sky and a twilight sky): `dash-w1b-*` the date grove, `dash-w2b-*` the canyon narrows, `dash-w3b-*` the waterfall gorge, `dash-w4b-*` the twilight ridge (with `dash-w4b-sky`), `dash-w5b-*` the palm stream, `dash-w6b-*` the road of tents, `dash-sky-noon`. No people or animals; no religious symbols or buildings of worship. When they arrive: check each against the picture rules, add to `art/` with catalog rows and to `ART` in data.js; the game uses them by itself (`AREAS` in game.js).
 
-## Order 6 (sent 2026-12-01, the camel ride) · status: SENT, waiting
+### What arrived (2026-12-01: all 20)
+Checked each against the order and the picture rules: no people or animals, no writing, no religious symbols or buildings of worship. Converted like order 4: transparent layers with the colour fringe cleaned, skies opaque, two slices each (`-1`, `-2`).
+
+| # | File | Status | Notes |
+|---|---|---|---|
+| 1–3 | dash-w1b-far/mid/near (date grove) | in the library | Fringe cleaned; a thin stray line along the top of the near layer removed. Plain clay jars, a stone well. |
+| 4–6 | dash-w2b-far/mid/near (canyon narrows) | in the library | Fringe cleaned. |
+| 7–9 | dash-w3b-far/mid/near (waterfall gorge) | in the library | Fringe cleaned; top-edge line removed from the middle layer. A rainbow in the waterfall mist. |
+| 10–12 | dash-w4b-far/mid/near (twilight ridge) | in the library | Fringe cleaned; top-edge line removed from the near layer. |
+| 13 | dash-w4b-sky | in the library | Opaque. A thin crescent moon and scattered stars (nature, not a symbol). |
+| 14–16 | dash-w5b-far/mid/near (palm stream) | in the library | Fringe cleaned; top-edge lines removed from the middle and near layers. |
+| 17–19 | dash-w6b-far/mid/near (road of tents) | in the library | Fringe cleaned; top-edge line removed from the near layer. Plain woven tents, striped cushions, lanterns. |
+| 20 | dash-sky-noon | in the library | Opaque. |
+
+Next: add them to `ART` in data.js; the game uses them by itself (`AREAS` in game.js).
+
+## Order 6 (sent 2026-12-01, the camel ride) · status: ARRIVED 2026-12-01, in the library
 5 pictures: `dash-camel-run` (the camel running away from us, 6 frames, a plain striped saddle blanket, nobody on it) and `dash-ride-<runner>` for each of the four boys (sitting astride seen from behind: holding on, cheering). Until they arrive the camel is drawn in code (`camelTex` in game.js) and the boy rides in his cheering pose.
+
+### What arrived (2026-12-01: all 5)
+Checked against the order and the picture rules: the four boys are the same cast as orders 1–2, modest, kippah and tzitzis; the blanket is plain stripes (blue, gold, red), no crosses; no writing.
+
+| # | File | Status | Notes |
+|---|---|---|---|
+| 1 | dash-camel-run | in the library | 6 frames. The white glow around the camel removed and the fringe cleaned. Stored like the `dash-moves-*` sheets: all frames cropped to one box, scaled to 0.625, frames 1–3 in slice 1 and 4–6 in slice 2; each frame 141 × 292 (camel about 284 tall), joined sheet 846 × 292. |
+| 2–5 | dash-ride-yehuda/ari/mendel/tzvi | in the library | 2 frames each (holding on, cheering), fringe cleaned. Slice 1 is holding on, slice 2 is cheering. Frame sizes: Yehuda 228 × 290, Ari 233 × 291, Mendel 238 × 293, Tzvi 220 × 291 (each boy about 286 tall). |
+
+Next: add them to `ART` in data.js (`'dash-camel-run': 2`, `'dash-ride-<runner>': 2`) and use them in place of `camelTex`.
