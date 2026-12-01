@@ -46,6 +46,17 @@
 #tp .p-playing{background:#fff7e3;border-bottom:1px solid #f1dfae;flex:0 0 auto}
 #tp .p-playing .p-w{display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px;font-size:14px;color:#5c4300}
 #tp .p-playing button{background:var(--navy);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+#tp .p-today-go{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+#tp .p-td{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;background:#fff;color:var(--pri);white-space:nowrap;flex:0 0 auto}
+#tp .p-td:hover{background:var(--soft)}
+#tp .p-today-go .p-td:first-child{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+#tp .p-needs{display:grid;gap:10px;margin-top:10px}
+#tp .p-nd{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
+#tp .p-nd.hot{border-color:#f2b84b;background:#fffaf0}
+#tp .p-nd i{font-style:normal;font-size:24px;flex:0 0 auto}
+#tp .p-nd span{flex:1 1 auto;display:flex;flex-direction:column;gap:2px}#tp .p-nd small{color:var(--mut);font-size:14px}
+#tp .p-nm{color:var(--pri);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:600px){#tp .p-nd{flex-wrap:wrap}#tp .p-nd .p-td{margin-left:38px}}
 #tp .p-hero{background:var(--navy);color:#fff}
 #tp .p-hero .p-w{padding-top:40px;padding-bottom:40px}
 #tp .p-hero h1{color:#fff!important;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 8px}
@@ -183,27 +194,18 @@
  /* ---------- every tool in the app, each in ONE place: [section, group, name, what it does, who, how it opens]
     how: 'k:<StaffHome tool>' (optionally '>selector' clicked once it is open, '|hint' shown), 'page:<portal page>', 'info' (a page that explains it) ---------- */
  var TOOLS=[
- ['students','Signing in','Sign-in','His 4-digit code on the sign-in pad; signs out by itself after 5 quiet minutes.','Every boy','info'],
- ['students','Signing in','What would help you today?','One tap after sign-in: chizuk, a vort, let’s go, or Talk to my Rebbe.','Every boy','info'],
  ['students','His day','My work','Today’s list, bonus round, picked lessons.','Grade 2 and up','play:place:work'],
- ['students','His day','My map','His path, subjects and levels.','Grade 2 and up','play:place:map'],
+ ['students','His day','My learning','His path, levels, Torah Tracks, Library, Workshop, Arena.','Grade 2 and up','play:place:map'],
  ['students','His day','My Library','Done, now and next.','Grade 2 and up','play:place:library'],
- ['students','His day','The K–1 game path','Real games for his grade, in order.','Kindergarten and Grade 1','info'],
- ['students','His day','Level check','A short check before a new level.','Every boy','info'],
- ['students','In class','Teacher Time and class lessons','His screen shows only what his teacher opened.','Boys in a class','info'],
- ['students','In class','Independent Study and Free Play','His must-do list, then extras; or free time.','Boys in a class','info'],
- ['students','Doing and making','Writing workshop','Plan, write, fix, send to his teacher.','Boys in Core units','info'],
  ['students','Doing and making','Torah Tracks passport','Lands, stations and stamps.','Grade 2 and up','play:place:passport'],
  ['students','Messages','Talk to my Rebbe','A note to any staff member.','Grade 2 and up','play:place:talk'],
- ['students','Messages','Shout-outs and answers','From his rebbe, once, big, then a card.','Every boy','info'],
- ['students','Messages','Reminders from home','A note from Abba or Ima; never on Shabbos.','Every boy (not K–1)','info'],
  ['students','Rewards','My money','Balance, payday, Spend, Save, Give.','Grade 2 and up','play:place:bank'],
  ['students','Rewards','Store','Prizes, canteen cards, savings goal.','Grade 2 and up','play:place:store'],
  ['students','Rewards','Canteen','Food with Canteen Cash.','Grade 2 and up','play:place:canteen'],
  ['students','Rewards','Trophy Hall','Rank, badges, streaks.','Grade 2 and up','play:place:trophies'],
  ['students','Rewards','Olam Haba sky','A cloud of light that grows with his learning.','Every boy','play:place:olamhaba'],
- ['students','Free time','The Golden City','Store, canteen, arena, games.','Grade 2 and up','play:place:city'],
- ['students','His profile','My profile','Picture, settings, levels, his week.','Grade 2 and up','play:place:profile'],
+ ['students','Free time','Free time','The Game Pavilion, after his work.','Grade 2 and up','play:place:games'],
+ ['students','Me','Me','Picture, rank, settings, his week, Talk to my Rebbe, Olam Haba.','Grade 2 and up','play:place:profile'],
  ['teachers','Class now','Class now','One class, one thing, everything else locked. See who is done.','All staff','page:class'],
  ['teachers','Plan','Calendar and lesson planner','Block out time; each block is your plan.','All staff','page:calendar'],
  ['teachers','Plan','Class schedule','Your Teacher Time slot.','All staff','k:yc>[data-yc=times]'],
@@ -229,11 +231,6 @@
  ['teachers','Encourage','Stars and certificates','The month’s stars; print certificates.','All staff','k:month'],
  ['teachers','Encourage','Tashbar Points','Daily sign-off: attendance, work, middos.','All staff','k:points'],
  ['teachers','Messages','Messages','Notes from boys and parents. Answer a boy once.','All staff','page:messages'],
- ['parents','Parents sign in','Parent code and page','His own code; only his own children.','Parents','info'],
- ['parents','Parents see','His week, subjects and levels','Mastered this week, streak, levels, savings.','Parents','info'],
- ['parents','Parents do','Reminders on his screen','Every day, school days, once, or next sign-in.','Parents','info'],
- ['parents','Parents do','Practice at home','Lessons at his level, in his Library.','Parents','info'],
- ['parents','Parents do','Message a teacher','Arrives in that teacher’s Messages.','Parents','info'],
  ['parents','The school sends','Friday family message','His week, to print or email.','All staff','k:fam'],
  ['admin','Boys','Find a boy','His page: code, name and grade, levels, notes, shout-outs, his day, a pinned lesson, parents, remove.','All staff','page:boys'],
  ['admin','Boys','Add a boy','A new boy and his sign-in code.','All staff','page:addboy'],
@@ -258,7 +255,7 @@
  var KODESH=[['KRI','Kriyah','K–3'],['HEB','Lashon Hakodesh',''],['CHU','Chumash','Grade 1–8'],['RAS','Rashi','Grade 2–8'],['MSH','Mishnayos','Grade 3–8'],['GEM','Gemara','Grade 5–8'],['NAV','Navi',''],['TEF','Tefillah',''],['HAL','Halacha',''],['YT','Yomim Tovim',''],['PAR','Parsha',''],['MID','Middos',''],['CHEM','Chemdas',''],['TRY','Taryag Mitzvos','']];
  var GSUB=[['MATH','Math'],['READ','Reading'],['LANG','Writing & Language'],['SCI','Science'],['SS','Social Studies'],['COMP','Computing & Code']];
  var ELEC=[['ART','Art'],['BEAT','Rhythm'],['FIX','Fixing things'],['FNATURE','Fun facts: nature'],['FNUM','Fun facts: numbers'],['FPAST','Fun facts: the past'],['FTECH','Fun facts: technology'],['FUSA','Fun facts: the USA'],['FWORLD','Fun facts: the world'],['KITCH','Kitchen skills'],['KNOT','Knots'],['LOGIC','Logic puzzles'],['MUS','Music'],['NUC','Nuclear science'],['PHOTO','Photography'],['PIANO','Piano'],['SEW','Sewing'],['SPEAK','Public speaking'],['WOOD','Woodworking']];
- var GAMES=[['Kodesh games',[[0,'Kodesh Quest'],[1,'Torah Tracks'],[2,'Taryag Quest'],[3,'Chumash & Timeline Lab'],[4,'Chumash by Parsha']]],['Play together',[[5,'Chavrusa Arena']]],['Review games',[[6,'Mistake Detective'],[7,'Daily Mix']]],['Workbooks',[[8,'Block Builders workbook']]],['Free time',[[9,'The Golden City'],[10,'Game Pavilion'],[11,'Joke Jar'],[12,'Music player']]]];
+ var GAMES=[['Kodesh games',[[0,'Kodesh Quest'],[1,'Torah Tracks'],[2,'Taryag Quest'],[3,'Chumash & Timeline Lab'],[4,'Chumash by Parsha']]],['Play together',[[5,'Chavrusa Arena']]],['Review games',[[6,'Mistake Detective'],[7,'Daily Mix']]],['Workbooks',[[8,'Block Builders workbook']]],['Free time',[[9,'Game Pavilion'],[10,'Joke Jar'],[11,'Music player']]]];
  var MENUS=[['ks','Limudei Kodesh'],['gs','General Studies'],['ls','Skills'],['games','Games'],['students','Students'],['teachers','Teachers'],['parents','Parents'],['admin','Administration'],['review','Review']];
 
  var P={view:'home',menu:null,cal:null,setup:null,wk:0,edit:null,shown:false};
@@ -266,11 +263,11 @@
  function grp(h,boxes){ return '<div class="p-grp">'+(h?'<h4>'+esc(h)+'</h4>':'')+'<div class="p-boxes">'+boxes.join('')+'</div></div>'; }
  function cur(h){ return 'data-cur="'+esc(h)+'"'; }
  function drop(m){
-  if(m==='ks') return '<p class="p-mmh">The Kodesh ladder, in order: each subject builds on the one before it. Each is one page, grade by grade.</p>'+grp('',KODESH.map(function(k,i){ return bx(k[1],k[2],cur('ks-'+k[0]),'Step '+(i+1)); }));
-  if(m==='gs') return '<p class="p-mmh">Each subject is one page: its whole skill ladder, Kindergarten to Grade 8. Pick a grade to jump to it.</p>'+GSUB.map(function(s){ return grp(s[1],[1,2,3,4,5,6,7,8,9].map(function(L){ return bx(L===1?'Kindergarten':'Grade '+(L-1),'',cur('gs-'+s[0]+'~'+L)); })); }).join('');
+  if(m==='ks') return grp('',KODESH.map(function(k,i){ return bx(k[1],k[2],cur('ks-'+k[0]),'Step '+(i+1)); }));
+  if(m==='gs') return GSUB.map(function(s){ return grp(s[1],[1,2,3,4,5,6,7,8,9].map(function(L){ return bx(L===1?'Kindergarten':'Grade '+(L-1),'',cur('gs-'+s[0]+'~'+L)); })); }).join('');
   if(m==='ls') return grp('Life skills',[bx('Life & Money','',cur('ls-LIFE')),bx('Trades','',cur('ls-VOC')),bx("B'Simcha",'',cur('ls-SIM'))])+grp('Electives',ELEC.map(function(e){ return bx(e[1],'',cur('ls-ELEC-'+e[0])); }));
-  if(m==='games') return '<p class="p-mmh">Stand-alone games that cover many skills. A game that teaches one skill lives on that skill’s ladder.</p>'+GAMES.map(function(g){ return grp(g[0],g[1].map(function(x){ return bx(x[1],'',cur('game-'+x[0])); })); }).join('');
-  if(SECT[m]){ var g={}; TOOLS.forEach(function(t,i){ if(t[0]!==m) return; if(t[4]==='Head of School'&&!me().head) return;   /* only what this person can open */ (g[t[1]]=g[t[1]]||[]).push(bx(t[2],t[3],'data-tool="'+i+'"')); }); return '<p class="p-mmh">'+esc(SECT[m][1])+'</p>'+Object.keys(g).map(function(k){ return grp(k,g[k]); }).join(''); }
+  if(m==='games') return GAMES.map(function(g){ return grp(g[0],g[1].map(function(x){ return bx(x[1],'',cur('game-'+x[0])); })); }).join('');
+  if(SECT[m]){ var g={}; TOOLS.forEach(function(t,i){ if(t[0]!==m) return; if(t[4]==='Head of School'&&!me().head) return;   /* only what this person can open */ (g[t[1]]=g[t[1]]||[]).push(bx(t[2],t[3],'data-tool="'+i+'"')); }); return esc(SECT[m][1])+'</p>'+Object.keys(g).map(function(k){ return grp(k,g[k]); }).join(''); }
   return ''; }
  function nav(){ var v=P.view; $('tpNav').innerHTML=MENUS.map(function(m){ var on=v===m[0]||(m[0]==='teachers'&&(v==='calendar'||v==='class'))||(m[0]==='admin'&&(v==='replies'||v==='boys'||v==='boy'||v==='addboy'))||(P.curSec===m[0]&&v==='cur')||(P.toolSec===m[0]&&v==='tool');
    return '<button data-m="'+m[0]+'" class="'+(on?'p-on ':'')+(P.menu===m[0]?'p-open':'')+'" aria-expanded="'+(P.menu===m[0])+'">'+esc(m[1])+(m[0]==='review'?'':'<span class="p-v">▼</span>')+'</button>'; }).join('');
@@ -278,12 +275,38 @@
 
  /* ---------- pages ---------- */
  function show(main){ $('tpCur').hidden=!!main; $('tpM').hidden=!main; }
- function home(){ var d=me(), first=String(d.staffName||'').split(' ')[0];
-  var secs=[['Limudei Kodesh','The Kodesh ladder, step by step, from Aleph-Beis to Gemara.',['Kriyah','Lashon Hakodesh','Chumash','Rashi','Mishnayos','Gemara','and 8 more']],['General Studies','One page per subject: its whole skill ladder, K to 8.',GSUB.map(function(s){ return s[1]; })],['Skills','Life & Money, Trades, B’Simcha, and each elective on its own page.',['Life & Money','Trades',"B'Simcha",'19 electives']],['Games','Stand-alone games that cover many skills.',['Kodesh Quest','Torah Tracks','Chavrusa Arena','Mistake Detective']]]
-   .concat(['students','teachers','parents','admin'].map(function(k){ var g=[]; TOOLS.forEach(function(t){ if(t[0]===k&&g.indexOf(t[1])<0) g.push(t[1]); }); return [SECT[k][0],SECT[k][1],g]; }))
-   .concat([['Review','What we have, what is thin, and where to work next.',['Ready by grade','The Kodesh ladder','Thinnest spots first']]]);
-  return '<section class="p-hero"><div class="p-w"><h1>'+(first?'Hello, '+esc(first)+'.':'Hello.')+'</h1><p>Everything in Tashbar Learning, in one place. Every tool has one home: pick a section in the top bar.</p></div></section>'
-   +'<div class="p-w p-band"><h2>Where everything is</h2><p class="p-lead">The same sections as the top bar. Nothing lives in two places.</p><div class="p-map">'+secs.map(function(s){ return '<div class="p-sec"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><ul>'+s[2].map(function(i){ return '<li>'+esc(i)+'</li>'; }).join('')+'</ul></div>'; }).join('')+'</div></div>'+foot(); }
+ /* ---------- TODAY: the front page (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md: "there shouldn't be anything on it except for
+    what's beneficial ... if you're writing something, it should be clickable"). Only what needs this person now; every line opens its
+    one page (the same tool the top bar opens, never a copy); every boy's name opens his page. Nothing about the app itself. ---------- */
+ var TD={at:0,busy:false,d:{}};
+ function loadToday(force){ var t=tok(); if(!t||TD.busy||(!force&&TD.at&&Date.now()-TD.at<120000)) return; TD.busy=true;
+  var F=[['now','sgNow'],['ready','sgBechinaReady'],['desk','sgDesk'],['rv','sgReviewAll'],['msg','crInbox'],['store','stStaffOrders'],['rep','sgReports']];
+  Promise.all(F.map(function(f){ return call(f[1],t).then(function(r){ return [f[0],r]; }).catch(function(){ return [f[0],null]; }); }))
+   .then(function(R){ R.forEach(function(x){ TD.d[x[0]]=x[1]; }); TD.at=Date.now(); TD.busy=false; if(P.view==='home') render(); }); }
+ function toolIx(how){ for(var i=0;i<TOOLS.length;i++){ if(String(TOOLS[i][5]).indexOf(how)===0) return i; } return -1; }
+ function tGo(how,label){ var i=toolIx(how); return i<0?'':'<button type="button" class="p-td" data-tool="'+i+'">'+esc(label)+' →</button>'; }
+ function boyB(sid,nm){ return '<button type="button" class="p-nm" data-boy="'+esc(sid)+'">'+esc(nm||sid)+'</button>'; }
+ function boysB(L){ return L.slice(0,5).map(function(x){ return boyB(x.sid||x.id,x.name); }).join(', ')+(L.length>5?' and '+(L.length-5)+' more':''); }
+ var NOWW={stuck:['🆘','is stuck'],checkin:['🙋','keeps missing the check'],guess:['🎲','may be guessing']};
+ function todayRows(){ var D=TD.d, r=[];
+  ((D.now&&D.now.list)||[]).filter(function(x){ return NOWW[x.kind]; }).slice(0,6).forEach(function(x){ var w=NOWW[x.kind];
+   r.push({hot:1,ic:w[0],t:boyB(x.sid,x.name)+' '+esc(w[1]),s:x.kind==='stuck'?x.n+' wrong in a row':'',go:''}); });
+  var by={}; ((D.ready&&D.ready.ready)||[]).forEach(function(x){ by[x.sid]=by[x.sid]||{sid:x.sid,name:x.name}; }); var RL=Object.keys(by).map(function(k){ return by[k]; });
+  if(RL.length) r.push({ic:'🎓',t:RL.length+(RL.length===1?' boy is':' boys are')+' ready for a level bechina',s:boysB(RL),go:tGo('k:ready','Give the bechina')});
+  var PK=((D.desk&&D.desk.picks)||[]).filter(function(p){ return !p.done; }); if(PK.length){ var pb={}; PK.forEach(function(p){ pb[p.sid]={sid:p.sid,name:p.name||p.sid}; });
+   r.push({ic:'📌',t:PK.length+' picked lesson'+(PK.length===1?' is':'s are')+' not done yet',s:boysB(Object.keys(pb).map(function(k){ return pb[k]; })),go:tGo('k:picks','See the picks')}); }
+  var SL=(Array.isArray(D.rv)?D.rv:[]).filter(function(x){ return x.slip>0; }); if(SL.length) r.push({ic:'📉',t:SL.length+(SL.length===1?' boy has':' boys have')+' skills slipping',s:boysB(SL),go:tGo('k:slip','See who')});
+  var MS=(Array.isArray(D.msg)?D.msg:[]).filter(function(m){ return !m.read; }); if(MS.length) r.push({ic:'✉️',t:MS.length+' new message'+(MS.length===1?'':'s'),s:'',go:tGo('page:messages','Read')});
+  var SW=(D.store&&D.store.waiting)||[]; if(SW.length) r.push({ic:'🏪',t:SW.length+' prize'+(SW.length===1?'':'s')+' to hand out',s:'',go:tGo('k:store','Hand them out')});
+  var RP=(D.rep&&D.rep.reports)||[]; if(RP.length) r.push({ic:'🚩',t:RP.length+' problem report'+(RP.length===1?'':'s')+' about a lesson',s:'',go:tGo('k:rep','See the reports')});
+  return r; }
+ function home(){ var d=me(), first=String(d.staffName||'').split(' ')[0]; loadToday(false);
+  var rows=todayRows(), when=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  var start='<div class="p-today-go">'+tGo('page:class','Class now')+tGo('page:calendar','My calendar')+tGo('page:assign','Assign work')+'</div>';
+  var list=rows.length?rows.map(function(x){ return '<div class="p-nd'+(x.hot?' hot':'')+'"><i aria-hidden="true">'+x.ic+'</i><span><b>'+x.t+'</b>'+(x.s?'<small>'+x.s+'</small>':'')+'</span>'+(x.go||'')+'</div>'; }).join('')
+   :(TD.at?'<p class="p-lead">✅ Nothing needs you right now.</p>':'<p class="p-lead">Loading…</p>');
+  return '<div class="p-ph"><div class="p-w"><div class="p-path">'+esc(when)+'</div><h1>'+(first?'Today, '+esc(first):'Today')+'</h1></div></div>'
+   +'<div class="p-w p-band">'+start+'<h2>Needs you</h2><div class="p-needs">'+list+'</div></div>'+foot(); }
  function foot(){ return '<footer class="p-ft"><div class="p-w">Tashbar Learning · staff <button data-classic="1">Classic staff screen</button></div></footer>'; }
  function head(path,title,lead){ return '<div class="p-ph"><div class="p-w"><div class="p-path">'+esc(path)+'</div><h1>'+esc(title)+'</h1>'+(lead?'<p class="p-lead" style="margin:0">'+esc(lead)+'</p>':'')+'</div></div>'; }
  function toolPage(i){ var t=TOOLS[i]; return head(SECT[t[0]][0]+' › '+t[1],t[2],t[3])+'<div class="p-w p-band"><dl class="p-dl"><dt>Who</dt><dd>'+esc(t[4])+'</dd></dl>'+(t[0]==='students'?'<p class="p-lead" style="margin-top:16px">This is what a boy sees on his own screen. To see it yourself, open any lesson in the curriculum and tap “Try it as a boy”.</p>':'<p class="p-lead" style="margin-top:16px">This is on the parent’s own page, which parents reach with their own code.</p>')+'</div>'+foot(); }
