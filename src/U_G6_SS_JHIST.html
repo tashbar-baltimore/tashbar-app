@@ -1,0 +1,77 @@
+<script>
+/* U_G6_SS_JHIST.html: Grade 6 Jewish history, SS.JHIST.L07.01 (Round 2, master prompt 5: the proven order, flow 'explicit').
+   Built by https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv. Plan: docs/lesson-redesign/plans/G6-SS.JHIST.md. The book: S.ANCI6.03.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+  function P(id, file, w, h, alt) { return { type: 'photo', id: 'g6jh-' + id, file: file, w: w, h: h, alt: alt }; }
+
+  /* .01 The era of the Mishnah and Gemara: the Oral Torah by mouth; Yavneh after the Churban; Rebbi writes the Mishnah; the Amoraim of Bavel make the Gemara. */
+  L('SS.JHIST.L07.01', {
+    band: 'M68', style: 'story', flow: 'explicit', pic: '📜',
+    today: 'I can tell how the sages guarded the Oral Torah',
+    bridge: 'SS.HIST.L07.04',
+    why: 'The empires are gone. The Gemara is still on our tables.',
+    hook: { kind: 'wouldyou', pic: '📜', m: P('hook', 'talmud-printed-venice-1522.webp', 873, 633, 'An old printed Gemara lying open'),
+      t: 'Picture Torah taught only by mouth. Nothing is written down.',
+      q: 'How would you keep it safe?',
+      o: ['Write it down', 'Say it louder'],
+      pay: 'In hard times, the sages *allowed* it: Rebbi wrote the *Mishnah*.' },
+    learn: [
+      { t: 'Read Benny\'s notebook about the *Oral Torah*.',
+        act: { type: 'read', text: 'S.ANCI6.03', page: 0, say: 'Open the book. Read Benny\'s notebook.',
+          how: ['Read every page. Tap a blue word to see what it means.', 'Tap Next at the end.'] } },
+      { t: 'The *chain* of the Oral Torah, link by link.',
+        m: { type: 'tiles', w: ['1. Har Sinai: taught by mouth, teacher to student.', '2. After the Churban: learning goes on at Yavneh.', '3. Rebbi writes the Mishnah. Its sages: the Tannaim.', '4. In Bavel, the Amoraim explain it: the Gemara.'], hi: [2] } },
+      { who: { q: 'Which came first, the *Mishnah* or the *Gemara*?',
+        o: [['Akiva', 'The Gemara, the bigger book'], ['Eli', 'The Mishnah']], a: 1,
+        why: 'The *Gemara* explains the Mishnah. So the Mishnah came first.' } },
+      { t: '*Teach it back*: who did what?',
+        act: { type: 'write', q: 'Your chavrusa mixes up the Mishnah and the Gemara. Teach him who made each one.', what: 'sentence', sentence: false,
+          keys: [{ w: ['rebbi', 'yehuda', 'hanasi', 'tannaim'], tip: 'Who wrote the Mishnah?' }, { w: ['mishnah'], tip: 'Name the Mishnah.' },
+            { w: ['amoraim', 'ashi', 'ravina'], tip: 'Who made the Gemara?' }, { w: ['gemara', 'talmud'], tip: 'Name the Gemara.' }],
+          traps: [{ w: ['amoraim wrote the mishnah', 'rebbi wrote the gemara', 'gemara came first', 'gemara was first'], tip: 'Check the chain: Rebbi and the Mishnah first, then the Amoraim and the Gemara.' }],
+          caps: false, min: 8, max: 40, model: 'Rebbi wrote the Mishnah. Later the Amoraim in Bavel explained it, and that is the Gemara.',
+          say: 'Write who made the Mishnah and who made the Gemara.',
+          how: ['Use the numbered chain on the card before.', 'Like this: "Moshe received the Torah. Then he taught Yehoshua."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze', q: 'Review: Benny\'s story starts right after the Churban.',
+        m: P('review', 'arch-of-titus-menorah.webp', 960, 1152, 'Stone carving on the Arch of Titus in Rome: Roman soldiers carrying the Menorah from the Beis Hamikdash'),
+        t: 'Rome destroyed the ___ Beis Hamikdash.', o: ['second', 'first'], a: 'second',
+        say: 'Pick which Beis Hamikdash Rome destroyed.',
+        how: ['Bavel destroyed one. Rome destroyed the other.', 'Like this: Bavel was the first kingdom; Rome was the last.'] },
+      { type: 'storymap', q: 'Benny makes a card about the two books. Put each name in its box.',
+        m: P('map', 'ner-israel-beis-medrash.webp', 960, 720, 'Bochurim learning Gemara in a bais medrash'),
+        slots: ['Wrote the Mishnah', 'Sages of the Mishnah', 'Explained the Mishnah', 'Where they learned'], cards: ['Rebbi', 'the Tannaim', 'the Amoraim', 'Sura and Pumbedisa, in Bavel'], extra: ['the Chashmonaim'],
+        say: 'Put each name in its box.',
+        how: ['The Tannaim are the sages of the Mishnah.', 'The Amoraim came after and explained it.'] },
+      { type: 'write', q: 'Jews were scattered, and teachers were killed. Write why Rebbi wrote down the Mishnah.', what: 'sentence',
+        m: P('write', 'talmud-printed-venice-1522.webp', 873, 633, 'An old printed Gemara lying open'),
+        keys: [{ w: ['forget', 'forgotten', 'lost', 'lose', 'disappear', 'remember', 'safe', 'protect', 'guard', 'guarded'], neg: false, tip: 'What was the danger to the Oral Torah?' },
+          { w: ['oral', 'torah', 'baal', 'teachings'], neg: false, tip: 'Name what he was guarding.' }],
+        caps: true, min: 6, max: 30, model: 'He wrote it so the Oral Torah would not be forgotten in galus.',
+        say: 'Write why Rebbi wrote down the Mishnah.',
+        how: ['Reread the start of page 2 of Benny\'s notebook.', 'Like this: "I wrote the list so I would not forget it."'] },
+      { type: 'timeline', q: 'Benny draws the chain from Har Sinai to today. Pin each link.',
+        start: 'Har Sinai: Moshe Rabbeinu receives the Torah', end: 'Today: a boy opens his Gemara', cards: ['By mouth', 'After the Churban', 'Rebbi', 'The Amoraim'],
+        say: 'Put each link on the time it belongs to.',
+        how: ['Tap a link, then its time.', 'The chain goes in order, from Har Sinai to today.'],
+        events: [['teacher to student, learned by heart', 0, 'Reread: before it was written, it was passed down by mouth.'], ['Torah learning goes on at Yavneh', 1, 'Reread: Yavneh kept learning going after the Churban.'],
+          ['the Mishnah is written down', 2, 'Reread: Rabbi Yehuda HaNasi, called Rebbi, wrote the Mishnah.'], ['the six sedarim', 2, 'Reread: the Mishnah has six sections, the six sedarim.'],
+          ['yeshivos in Sura and Pumbedisa', 3, 'Reread: the great Amoraim learned in Bavel.'], ['the Gemara is gathered together', 3, 'Reread: Rav Ashi and Ravina gathered the Gemara.']] }
+    ],
+    done: 'By mouth, then the Mishnah, then the Gemara: the chain was never broken.'
+  });
+
+  /* How to do it boxes for every check question: they show the way and never name the answer (src/AnswerGuard.html). */
+  HOW('SS.JHIST.L07.01', {
+    'Who were the sages who learned the Mishnah deeply in Bavel? The Amoraim, the Chashmonaim, or the Pharaohs?': 'Ask: which of these were Torah sages after the Mishnah was written?\nThe others lived in other times and did other things.\nLike this: the sages whose teachings fill the Mishnah are the Tannaim.',
+    'The Mishnah was written down to protect which part of the Torah? The Oral Torah, the Written Torah only, or the Constitution?': 'Ask: which part was passed down by mouth, not in a book?\nThat part was in danger of being forgotten.\nLike this: the Chumash was already written word for word.',
+    'Pumbedisa was a yeshiva city in which land? Bavel, Rome, or Greece?': 'Think of where the Amoraim made the Gemara.\nReread the last page of Benny\'s notebook.\nLike this: Yavneh was a town in Eretz Yisroel.' });
+})(window.ONE_BITE, window.TL_DO);
+</script>
