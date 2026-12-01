@@ -4,27 +4,28 @@ grade: 1
 kind: story
 topic: Read with Shmuli
 source: original
+pic: g1-snack-cover.webp
 ---
-[pic: 🧒🧒🏪]
+[pic: g1-snack-p1.webp]
 Shmuli and Dov set up a snack stand.
 ===
-[pic: 🟣🍞]
+[pic: g1-snack-p2.webp]
 Dov had a big plum. Shmuli had a hot bun.
 ===
-[pic: 🏃🏃🏃]
+[pic: g1-snack-p3.webp]
 Gad ran past. Tal ran past. Zev ran past.
 ===
-[pic: 🧒😢]
+[pic: g1-snack-p4.webp]
 Not a kid got a snack! Dov is sad.
 ===
-[pic: 🐰🏪]
+[pic: g1-snack-p5.webp]
 Then Hop sat on the stand.
 ===
-[pic: 🧒🧒🧒]
+[pic: g1-snack-p6.webp]
 Gad ran back. Tal ran back. Zev ran back!
 ===
-[pic: 🐰🤲]
+[pic: g1-snack-p7.webp]
 "Can I pet Hop?" said Zev. "Yes!"
 ===
-[pic: 🐰🟣]
+[pic: g1-snack-p8.webp]
 The stand is a hit! Hop got the big plum!
