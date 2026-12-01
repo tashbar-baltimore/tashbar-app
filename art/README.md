@@ -34,6 +34,7 @@ Open `art/CATALOG.md` and search (Ctrl+F) for the thing, the character, the less
 
 ## Ordering new pictures
 Pictures from the HoS's image account are ordered by email: a numbered order list with the file names, the screen, the size and the exact prompt. Example: `docs/core-growth/F-picture-orders.md` (job F). Check the inbox for replies, check each picture against its order, then add it as in step 3.
+Write each order line in `docs/art-orders/<row>.md` (one file per unit; QUEUE.md holds older lines), and mark its order line DONE wherever it is when the picture comes in. Two picture pull requests then never clash: each unit has its own order file, and `art/CATALOG.md` has no counts (run `node tools/art-catalog.js` to see them).
 
 ## Never
 - Delete, replace or rename a library item without the HoS.
