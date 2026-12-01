@@ -46,6 +46,9 @@ Stat boxes: `TLK.box(kind, label, value)`, in the color of what they count.
 
 **Key words** (HoS 2026-11-27: "the words that matter should be highlighted and pop"): inside lesson text, a word written `*like this*` shows with a warm marker behind it (`TLK.keys(text)`, `TLK.key(word)`, class `tlk-key`). It is part of the text, never a pill or a button. 1–3 per line.
 
+## Dark (HoS 2026-12-01, the solemn lessons)
+The kit has ONE theme hook: the class `tlk-dark` on `<body>` swaps the kit's color variables (`--tlk-*` in `src/UiKit.html`) for calm dark ones. Shapes, sizes, words and every rule above stay the same; the main button stays gold (a softer gold), quiet buttons turn dark slate with light words, information pills keep one color per meaning. It is used only by a lesson marked `solemn:true` (today the Holocaust lesson), turned on and off by the lesson player. Screens that draw the kit's colors themselves read the same variables (`--tlk-white`, `--tlk-off-bg`, `--tlk-off-fg`, `--tlk-key-bg`, `--tlk-key-fg`, each with the normal color as its fallback), so they follow the hook too.
+
 ## Words (`TLK.WORDS`)
 Start · Next · ‹ Back · Check · Buy it / Not now · Send / Not now · Keep learning / Leave · Try again.
 Money is **"My money"**. The canteen's balance is always **"canteen money"** (never just "money"). **"Tashbar Bank"** stays wherever it names the bank itself (paychecks, deposit slips, the no-interest note, the $1,000 Club, money lessons).
