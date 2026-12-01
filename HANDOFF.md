@@ -1,5 +1,5 @@
 # HANDOFF: G6-SCI.LAND (SCI.LAND.L07.01-.04), batch 1
 - Done: four lessons in src/U_G6_SCI_LAND.html (flow 'explicit', review Try it 1, I do / we do / you do, a big moment each); "How to do it" for all 12 check questions; plan docs/lesson-redesign/plans/G6-SCI.LAND.md; picture orders G6-SCI.LAND-1..5 in docs/art-orders/QUEUE.md (status NEW, order list handed over for email).
 - Checks: quality gate 0 failures (also with QUALITY_V5=1), untaught 0, audit at 1366x768 and 390x844: all four mastered, 0 page errors. Label, timeline, graph, balance and bar-model screens solved by the kit's own judge and looked at (pins on the right layers/parts/plate edges).
-- Next: a fresh independent reviewer (score table), then the pull request "New Lessons G6-SCI.LAND batch 1".
-- Problems / notes: the label kind puts its chips above the picture, so on a Chromebook the picture starts under the fold. The pack's check picture for "Order these from coolest to hottest" (a heat bar beside the layers) says 5,400 °C for the inner core; the book and these lessons say about 5,200 °C (both are accepted estimates).
+- Review round 1 fixed (2026-12-01): the three must-fixes and the depth items (see the plan). Next: the reviewer's one re-look of the changed screens (score table), then the pull request "New Lessons G6-SCI.LAND batch 1".
+- Problems / notes: the label kind puts its chips above the picture, so on a Chromebook the picture starts under the fold. The coolest-to-hottest check now shows lava-flow-glowing (TL_PIC_MAP, hide:true); the lessons say the inner core is over 5,000 °C.
