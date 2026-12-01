@@ -336,6 +336,12 @@ function dress(p){ const app=document.getElementById('app'), play=app&&app.query
   if(it.phase==='practice'){ const okN=p.results.filter((r,k)=>r&&r.ok&&r.first&&p.items[k]&&p.items[k].phase==='practice').length;
     if(okN>=2){ const card=play.querySelector('.qcard'); if(card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
       if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 Need the steps?</button>'); } } }
+  /* KIT-WISHLIST 32 (Show me: question first): on a phone, a Show me question opens with its question and answers in view; the
+     "How to do it" box waits behind its button instead of filling half the screen above them. */
+  if(it.phase==='check'){ let narrow=false; try{ narrow=window.matchMedia('(max-width: 700px)').matches; }catch(e){}
+    const card=play.querySelector('.qcard');
+    if(narrow&&card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
+      if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 How to do it</button>'); } }
   if(p.fb&&!p.fb.ok&&it.phase!=='check'&&p.tries>=2){ const card=play.querySelector('.qcard'); if(card&&!card.querySelector('.ob-rescue')){ const L=howLines(it.h||it.how).slice(0,4);
     if(L.length){ const k=Math.min(p.ob.rk||0,L.length-1);
       card.insertAdjacentHTML('beforeend','<div class="ob-rescue" role="status"><b>One small step at a time</b><ol>'+L.slice(0,k+1).map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(k<L.length-1?'<button type="button" class="'+LKC()+'" data-ob="rstep">Next small step</button>':'<p class="ob-meta">Now try it.</p>')+'</div>'); } } } }
@@ -400,6 +406,8 @@ document.addEventListener('keydown',e=>{ const p=P(); if(!p||p.ob.stage==='q') r
      flow:['hook','try:0','learn:0','try:1','learn:1','try:2','check']
    ('learn:N' is learn card N as its own screen; 'help:N' is learn card N kept as help inside the next Try it: a "Help card" button opens it
    and Next brings him back to his work, untouched; 'try:N' is play[N]), or a recipe name that builds that list from the lesson's own cards:
+     explicit  the proven order (master prompt 5, HoS 2026-12-01: "very clear skill building, one on top of the next"): Try it 1 is the REVIEW of
+               the skill it builds on (review:true), then the learn cards (I do), then the other Try its (we do, then you do)
      classic   the old order: every learn card, then every Try it
      discover, levels   Try it 1 first, then the learn cards, then the other Try its
      case      clue (Try it), learn card, clue, learn card ... the last Try it is the solve
@@ -409,13 +417,13 @@ document.addEventListener('keydown',e=>{ const p=P(); if(!p||p.ob.stage==='q') r
    Rules (OB.flowErr; the quality gate refuses a lesson that breaks them): 'hook' first and 'check' (Show me) last, each once; every learn
    card exactly once (learn or help) and every Try it exactly once, each in its own order; a help step comes right before a Try it.
    With no flow the lesson plays as it always did. */
-const FLOW_RECIPES=['classic','discover','levels','case','story','build','workshop','teachback','immersive','mission'];
+const FLOW_RECIPES=['explicit','classic','discover','levels','case','story','build','workshop','teachback','immersive','mission'];
 function chunks(a,k){ const out=[]; let at=0; for(let j=0;j<k;j++){ const n=Math.floor(a.length/k)+(j<a.length%k?1:0); out.push(a.slice(at,at+n)); at+=n; } return out; }
 function flowList(b){ const f=b&&b.flow; if(Array.isArray(f)) return f.map(String); if(typeof f!=='string') return null;
   const nL=(b.learn||[]).length, nT=(b.play||[]).length, L=[], T=[]; for(let i=0;i<nL;i++) L.push('learn:'+i); for(let i=0;i<nT;i++) T.push('try:'+i);
   const H=L.map(x=>x.replace('learn','help')); let mid=null;
   if(f==='classic') mid=L.concat(T);
-  else if(f==='discover') mid=T.slice(0,1).concat(L,T.slice(1));
+  else if(f==='discover'||f==='explicit') mid=T.slice(0,1).concat(L,T.slice(1));
   else if(f==='levels'){ if(nT<2) mid=L.concat(T); else { const g=chunks(L,nT-1); mid=[]; T.forEach((t,i)=>{ mid.push(t); if(i<g.length) mid=mid.concat(g[i]); }); } }
   else if(f==='case'){ if(nT<2) mid=L.concat(T); else { const g=chunks(L,nT-1); mid=[]; T.forEach((t,i)=>{ mid.push(t); if(i<g.length) mid=mid.concat(g[i]); }); } }
   else if(f==='build'||f==='workshop') mid=L.slice(0,1).concat(T.slice(0,1),L.slice(1),T.slice(1));
@@ -731,6 +739,8 @@ body.ob-on .play.ob-play .phero, body.ob-on .play.ob-play .trail, body.ob-on .pl
 body.ob-on .play.ob-play .tbnudge, body.ob-on .play.ob-play .lf-help, body.ob-on .play.ob-play .keys, body.ob-on .play.ob-play .bossname, body.ob-on .play.ob-play .bosshp{ display:none !important; }
 body.ob-on.lf-on .play.ob-play .qcard .how, body.ob-on .play.ob-play .qcard .how{ display:block !important; }
 body.ob-on .play.ob-play .qcard.ob-fold .how{ display:none !important; }
+/* KIT-WISHLIST 32: on a phone, a question with a reading passage shows the question and its answers first; the passage follows right under them. */
+@media (max-width:700px){ body.ob-on .play.ob-play .stage.withp > .qcard{ order:-1; } }
 .ob-hpeek{ display:none !important; }
 @media (max-width:700px){ body.ob-on .ob-hpeek{ display:block !important; } body.ob-on .obk-how.ob-hfold{ display:none !important; } }
 .ob-peek{ display:block; margin:0 0 10px; background:#EEF3FD; color:#2A55B0; border:2px solid #C9D7F5; border-radius:999px; padding:8px 16px; font-weight:800; font-size:16px; cursor:pointer; min-height:44px; font-family:inherit; }

@@ -7,7 +7,7 @@ Job T wrote this note (2026-11-24, prompt section 6). Every picture order from e
 - **Frum and modest:** kippah and tzitzis on boys, and a hat and jacket on men where it fits. Modest, warm, normal frum family life, a wide mix of families (Ashkenazi, Sefardi, Bukharian, Teimani, Persian …). Kosher food only.
 - **Never:** churches, crosses or other religions' symbols; alcohol; Halloween; fantasy creatures or magic; brand names or readable logos. No Divine Name readable anywhere, including on a sefer or a sign.
 - **Body topics** (science): drawings or models only.
-- **No text inside the picture.** The screen writes the words, so the picture never gives away an answer. A sign in a scene may only say a made-up shop name ("Gold's Bakery").
+- **No text inside the picture.** The screen writes the words, so the picture never gives away an answer. A sign in a scene may only say a made-up shop name ("Gold's Bakery"). Real maps, globes and historical documents may show their own printed names (HoS 2026-12-01; never ask about it).
 - **Every picture carries meaning on a work screen.** Big scenes go on unit openers, covers, chapter openers and win moments.
 - **Files** (`docs/HANDOFF-PICS.md`):
   - WebP, at most 1,100 px wide and 200 KB (aim for 150 KB);
