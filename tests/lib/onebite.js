@@ -251,7 +251,7 @@ async function oneBiteSetup(worker) {
       const foot = app.querySelectorAll('.ob-foot .ob-go').length; if (foot > 1) return tag + ': ' + foot + ' footer buttons (want at most 1)';
       const say = app.querySelector('.ob-say'); if (!say || !say.dataset.text) return tag + ': no read-aloud text';
       if (document.documentElement.scrollWidth > window.innerWidth + 1) return tag + ': the page scrolls sideways at ' + window.innerWidth + ' px (' + document.documentElement.scrollWidth + ')';
-      const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44 && !el.classList.contains('ob-link'); });
+      const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(el.offsetWidth, el.offsetHeight) < 44 && !el.classList.contains('ob-link'); });   /* layout size, not the size mid-animation (issue #946: 43.99 px while a word snaps in) */
       if (small.length) return tag + ': a tap target is smaller than 44 px (' + small[0].className + ' ' + Math.round(small[0].getBoundingClientRect().width) + 'x' + Math.round(small[0].getBoundingClientRect().height) + ')';
       return ''; };
     const worldOf = id => { const pre = id.split('.')[0], map = /^(LK|HEB)$/.test(pre) ? 'LK' : /^(READ|WRIT|LANG)$/.test(pre) ? 'READ' : /^(SS|SOC|FACT)$/.test(pre) ? 'SS' : /^(COMP|VOC)$/.test(pre) ? 'COMP' : pre;
