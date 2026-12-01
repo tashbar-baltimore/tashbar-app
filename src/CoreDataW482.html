@@ -378,5 +378,32 @@
     b.done = 'One piece of news, three readers. You pick words that fit: *formal*, *friendly* or *simple*.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L06.03']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U51 = Grade 5, Unit 1 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). Skills: the map's Unit 1 lessons in order,
+     with the older Three-Part Piece and Summary Paragraph lessons (docs/core-growth/W48-map.md, Grade 5 Unit 1). */
+  /* The unit's real task (map: Gr 5 piece 2, a three-part information piece): a Writing Workshop piece. It opens from "Unit cleared!";
+     his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). It is never marked right just for being typed. */
+  var PIECE = { id: 'W48.G5.P1', title: 'A Three-Part Piece for the Gazette', grade: 5, kind: 'information',
+    prompt: 'Write a three-part information piece for the Glen Avenue Gazette. Pick a topic you know well: how your family gets ready for Shabbos, how a sukkah goes up, or a place in Baltimore you love. Open with a hook. Write two body paragraphs, each with a point, proof and explain. End with a strong finish that ties back to your hook. Pick words that fit your reader: the boys of the yeshiva.',
+    strategy: { name: 'Three-Part Piece', steps: [['H', 'Hook the reader'], ['P', 'Point, proof, explain in each body paragraph'], ['F', 'Strong finish: restate, sum up, final thought']],
+      more: [['R', 'Who is reading? Pick words that fit him.']] },
+    plan: [ { k: 'hook', label: 'H · My hook', hint: 'A question, a true surprising fact, or a short scene' },
+            { k: 'main', label: 'My main idea', hint: 'Erev Shabbos in our house is a team job.' },
+            { k: 'p1', label: 'P · Body 1: point and proof', hint: 'Everyone has a job: Tatty polishes the candlesticks.' },
+            { k: 'p2', label: 'P · Body 2: point and proof', hint: 'The kitchen smells of challah by noon.' },
+            { k: 'finish', label: 'F · My strong finish', hint: 'Tie back to the hook, then a final thought' } ],
+    starters: ['Have you ever', 'One reason is', 'For example,', 'This shows that', 'So the next time', 'In the end,'],
+    min: 100,
+    checks: [
+      { t: 'I wrote at least 8 sentences.', sentences: 8 },
+      { t: 'My first sentence is my hook.', first: 'hook' },
+      { t: 'I explained my proof.', any: ['this shows', 'this means', 'because', 'that is why', 'which means'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'My words fit my reader, and my finish ties back to my hook.', self: true } ],
+    rubric: ['A hook that grabs the reader and fits the topic', 'Body paragraphs with a point, proof and explain', 'A strong finish that ties back to the hook', 'Words that fit the reader', 'Capitals, end marks and spelling'],
+    pics: ['📰', '🔍', '🏠', '⚓'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U51', pre: 'lessons', title: 'Plan the Whole Piece', c: 'WRIT', grade: 5,
+    skills: ['WRIT.ESSAY.L06.01', 'WRIT.ESSAY.L06.02', 'WRIT.ESSAY.L06.03', 'WRIT.ESSAY.L06.04', 'WRIT.PARA.L06.01', 'WRIT.PARA.L06.03'],
+    review: ['WRIT.PARA.L05.06', 'WRIT.PARA.L05.08', 'WRIT.PARA.L05.09'], n: 10, task: PIECE });
 })();
 </script>

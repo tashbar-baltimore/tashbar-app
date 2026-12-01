@@ -313,5 +313,31 @@
         say:'Does each detail fit the point? Sort them.', how:'Is the detail about the walls?'}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U54 = Grade 5, Unit 4 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). */
+  /* The unit's real task (map: Gr 5 piece 8, a compare-and-contrast essay from two texts): a Writing Workshop piece. The two texts are the
+     sukkah articles from Two Texts, One Piece. It opens from "Unit cleared!"; his teacher scores it in the writing inbox. */
+  var PIECE = { id: 'W48.G5.P4', title: 'Two Sukkahs', grade: 5, kind: 'information',
+    prompt: 'Read the two Gazette articles. TEXT 1, Avrumi’s “The Yeshiva Sukkah”: “The yeshiva sukkah stands in the parking lot and seats 120 boys. Mr. Halpern and the eighth graders built it on a Sunday, in six hours, with wooden walls and bamboo mats for s’chach. Every class hung a paper chain it made. Mr. Halpern said, ‘This sukkah is a dining room for the whole yeshiva.’” TEXT 2, Dovid’s “Our Sukkah at Home”: “Our sukkah is on our back porch and seats 10 people. My Abba and I built it in two hours, with canvas walls and bamboo mats for s’chach. My little brothers hung paper chains they made. My Zaidy says, ‘A small sukkah can hold a big simcha.’” Write a compare-and-contrast essay about the two sukkahs. Open by naming both. Compare three points, point by point, with a detail from each text. Use compare words, quote one person right, and end with a closing.',
+    strategy: { name: 'Same and Different', steps: [['O', 'Opening: name both things'], ['P', 'Points: alike or different?'], ['L', 'Link with compare words'], ['N', 'Name both texts'], ['C', 'Closing: what both show']],
+      more: [['Q', 'Quote it right: exact words, and who said it']] },
+    plan: [ { k: 'open', label: 'O · My opening', hint: 'The yeshiva sukkah and the Lerner sukkah are very different.' },
+            { k: 'pt1', label: 'P · Point 1', hint: 'size: 120 boys, 10 people' },
+            { k: 'pt2', label: 'P · Point 2', hint: 'walls: wooden, canvas' },
+            { k: 'pt3', label: 'P · Point 3', hint: 's’chach or paper chains: alike' },
+            { k: 'close', label: 'C · My closing', hint: 'Both texts show that…' } ],
+    starters: ['In Avrumi’s article,', 'Dovid writes that', 'In contrast,', 'Similarly,', 'Unlike', 'Both texts show that'],
+    min: 120,
+    checks: [
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'My first sentence names both sukkahs.', first: 'open' },
+      { t: 'I used compare words.', any: ['in contrast', 'similarly', 'however', 'on the other hand', 'unlike', 'both'] },
+      { t: 'I named the texts my details come from.', any: ['avrumi', 'dovid', 'article', 'text', 'writes'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true } ],
+    rubric: ['An opening that names both, and a closing', 'Three points, each about both sukkahs', 'Compare words that give the right signal', 'Details from both texts, each text named, a quote copied right', 'Capitals, quotation marks and spelling'],
+    pics: ['🛖', '🌿', '🍋', '📰'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U54', pre: 'lessons', title: 'Explain and Compare', c: 'WRIT', grade: 5,
+    skills: ['WRIT.ESSAY.L06.07', 'WRIT.PARA.L06.13', 'WRIT.PARA.L06.14', 'WRIT.ESSAY.L06.08'],
+    review: ['WRIT.PARA.L06.10', 'WRIT.PARA.L06.11', 'WRIT.PARA.L06.07'], n: 10, task: PIECE });
 })();
 </script>

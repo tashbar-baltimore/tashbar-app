@@ -385,5 +385,32 @@
         say:'Build a call to think.', how:'Start with the picture word. Then what to picture.'}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U53 = Grade 5, Unit 3 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). Skills: this file's lessons, with the
+     older Letter Writer lesson where the map puts it (docs/core-growth/W48-map.md, Grade 5 Unit 3). */
+  /* The unit's real task (map: Gr 5 piece 6, an opinion essay on a text question): a Writing Workshop piece. The text is Yehuda's Gazette
+     article from TREE, Level 2. It opens from "Unit cleared!"; his teacher scores it in the writing inbox. */
+  var PIECE = { id: 'W48.G5.P3', title: 'Should Our Yeshiva Grow a Garden?', grade: 5, kind: 'opinion',
+    prompt: 'Read Yehuda’s Gazette article: “The empty lot behind our yeshiva gets about 7 hours of sun a day. Mr. Halpern said, ‘A garden is a science lab that grows.’ Lettuce is ready to pick about 6 weeks after planting. The Tomchei Shabbos pantry nearby needs fresh vegetables every week. Rabbi Feldman said, ‘When a boy plants a seed, he learns patience.’ Dovid’s Abba offered to build six raised beds, one for each class.” Should our yeshiva start a vegetable garden? Write an opinion essay for the Gazette. Give three reasons from the article, in an order you can explain. Back each one with proof from the text and a source tag. End with a push that fits your reader.',
+    strategy: { name: 'POW + TREE, Level 2', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes'], ['W', 'Write and say more']],
+      more: [['T', 'Topic sentence that answers the question'], ['R', 'Reasons from the text: 3, in the best order'], ['E', 'Explain with proof and a source tag'], ['E', 'Ending that pushes']] },
+    plan: [ { k: 'topic', label: 'T · My opinion', hint: 'Our yeshiva should start a vegetable garden.' },
+            { k: 'r1', label: 'R · Reason 1 (from the text)', hint: 'Boys learn science outside.' },
+            { k: 'r2', label: 'R · Reason 2 (from the text)', hint: 'Boys learn patience.' },
+            { k: 'r3', label: 'R · Reason 3 (from the text)', hint: 'The pantry needs fresh vegetables.' },
+            { k: 'end', label: 'E · My ending and push', hint: 'Imagine… or one thing the reader can do' } ],
+    starters: ['Our yeshiva should', 'According to the article,', 'Mr. Halpern said,', 'Because of this,', 'Specifically,', 'Imagine'],
+    min: 120,
+    checks: [
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'My first sentence answers the question.', first: 'topic' },
+      { t: 'I said where my proof comes from.', any: ['according to', 'article', 'said', 'says', 'writes'] },
+      { t: 'I linked my reasons and results.', any: ['because', 'since', 'therefore', 'as a result', 'consequently', 'specifically'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true } ],
+    rubric: ['A topic sentence that answers the question', 'Three reasons from the text, in an order I can explain', 'Proof from the text with a source tag', 'Linking words, and an ending that pushes this reader', 'Capitals, quotation marks and spelling'],
+    pics: ['🥬', '🍅', '🌱', '📰'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U53', pre: 'lessons', title: 'Opinion, Level 2', c: 'WRIT', grade: 5,
+    skills: ['WRIT.ESSAY.L06.06', 'WRIT.PARA.L06.09', 'WRIT.PARA.L06.10', 'WRIT.PARA.L06.11', 'WRIT.PARA.L06.02', 'WRIT.PARA.L06.12'],
+    review: ['WRIT.ESSAY.L06.03', 'WRIT.ESSAY.L06.04', 'WRIT.PARA.L06.06'], n: 10, task: PIECE });
 })();
 </script>

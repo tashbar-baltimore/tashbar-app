@@ -455,5 +455,32 @@
         say:'Does the ending show he changed?', how:'Does he act in a new way at the end?'}] }
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U52 = Grade 5, Unit 2 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). */
+  /* The unit's real task (map: Gr 5 pieces 3-4, a story with the cast or a true chesed story): a Writing Workshop piece. It opens from
+     "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G5.P2', title: 'A Story That Pulls You In', grade: 5, kind: 'story',
+    prompt: 'Write a story for the Glen Avenue Gazette. Choose one: a true story about a chesed you saw or did, or a made-up story about the Glen Avenue Crew. Plan it on a story mountain: a problem, rising events that make it harder, a turning point, and an end that follows. Mix dialogue with action, slow down the big moment, and use time jumps and picture words.',
+    strategy: { name: 'Story Mountain', steps: [['P', 'The problem: what goes wrong'], ['R', 'Rising events: each one makes it harder'], ['T', 'The turning point: the top of the mountain'], ['E', 'The end: it follows from the story']],
+      more: [['D', 'Dialogue + action'], ['S', 'Slow down the big moment'], ['J', 'Time jumps move the clock']] },
+    plan: [ { k: 'who', label: 'Who and where', hint: 'Shmuel, at the shul on a snowy Sunday' },
+            { k: 'problem', label: 'P · The problem', hint: 'The shul’s heat is broken before the bris.' },
+            { k: 'rise1', label: 'R · Rising event 1', hint: 'The repairman cannot come until night.' },
+            { k: 'rise2', label: 'R · Rising event 2', hint: 'Fifty guests are on the way.' },
+            { k: 'turn', label: 'T · The turning point', hint: 'The big moment: slow it down.' },
+            { k: 'end', label: 'E · The end that follows', hint: 'How it works out, and how he changed' } ],
+    starters: ['That morning,', '“Wait!”', 'Meanwhile,', 'By the time', 'Slowly,', 'That evening,'],
+    min: 120,
+    checks: [
+      { t: 'I wrote at least 10 sentences.', sentences: 10 },
+      { t: 'I used time-jump words.', any: ['that morning', 'that evening', 'that night', 'the next', 'later', 'after', 'when', 'as soon as', 'meanwhile', 'by the time', 'then'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'My characters talk and move: dialogue + action.', self: true },
+      { t: 'I slowed down the big moment.', self: true } ],
+    rubric: ['A problem that climbs to a turning point', 'Dialogue mixed with action', 'The big moment slowed down, with time jumps that move the clock', 'Picture words, and an end that follows', 'Capitals, punctuation and spelling'],
+    pics: ['🏔️', '🤝', '🍞', '🚲'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U52', pre: 'lessons', title: 'Stories That Pull You In', c: 'WRIT', grade: 5,
+    skills: ['WRIT.ESSAY.L06.05', 'WRIT.PARA.L06.04', 'WRIT.PARA.L06.05', 'WRIT.PARA.L06.06', 'WRIT.PARA.L06.07', 'WRIT.PARA.L06.08'],
+    review: ['WRIT.ESSAY.L06.02', 'WRIT.PARA.L06.03', 'WRIT.PARA.L05.13'], n: 10, task: PIECE });
 })();
 </script>

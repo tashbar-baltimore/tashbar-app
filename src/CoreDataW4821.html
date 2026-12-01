@@ -392,5 +392,30 @@
         why:{q:'Why can Yehuda act on "Add your source list"?', o:['It names one exact thing to do','It is a praise','It is a question','It is long'], a:'It names one exact thing to do'}}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U55 = Grade 5, Unit 5 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). */
+  /* The unit's real task (map: Gr 5 piece 10, a research report of 3-4 paragraphs with a source list): a Writing Workshop piece. It opens
+     from "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G5.P5', title: 'My Research Report', grade: 5, kind: 'research',
+    prompt: 'Write a research report for the Glen Avenue Gazette, 3 or 4 paragraphs. Choose a question you can look up in at least two real sources, from your teacher or from home: How is matzah baked? How do bees make honey? How did people keep food cold before fridges? Check each fact in more than one source. Make note cards: one fact each, in your own words, with its source. Then write an opener with your question, paragraphs that answer it, and an ending. Last, add a source list: Title, by Author. Revise the whole thing before you send it.',
+    strategy: { name: 'Research and Revise', steps: [['Q', 'My question'], ['S', 'Sources: check each fact in two'], ['N', 'Note cards: one fact, my words, its source'], ['W', 'Write: opener, answer paragraphs, ending'], ['L', 'Source list: Title, by Author'], ['R', 'Revise the whole thing: order, missing parts, fit']] },
+    plan: [ { k: 'question', label: 'Q · My question', hint: 'How did people keep food cold before fridges?' },
+            { k: 'p1', label: 'Paragraph 1: facts', hint: 'Workers cut ice from frozen lakes.' },
+            { k: 'p2', label: 'Paragraph 2: facts', hint: 'The iceman brought ice to homes.' },
+            { k: 'p3', label: 'Paragraph 3: facts', hint: 'Root cellars stayed cool.' },
+            { k: 'end', label: 'My ending', hint: 'What the reader should remember' },
+            { k: 'sources', label: 'L · My sources', hint: 'Title, by Author (two or more)' } ],
+    starters: ['Have you ever wondered', 'First,', 'According to', 'Another way was', 'Today,', 'Sources:'],
+    min: 120,
+    checks: [
+      { t: 'I wrote at least 10 sentences.', sentences: 10 },
+      { t: 'I used every part of my plan, my sources too.', plan: true },
+      { t: 'I ended with a source list: Title, by Author.', any: ['by'] },
+      { t: 'Every fact is in my own words, and checked in more than one source.', self: true },
+      { t: 'I revised the whole thing: order, missing parts and fit.', self: true } ],
+    rubric: ['A clear question, answered paragraph by paragraph', 'Facts checked in more than one source, in my own words', 'A complete source list', 'Revised for order, missing parts and fit', 'Capitals, end marks and spelling'],
+    pics: ['🧊', '📚', '🔎', '📝'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U55', pre: 'lessons', title: 'Research and Revise', c: 'WRIT', grade: 5,
+    skills: ['WRIT.RES.L06.01', 'WRIT.RES.L06.02', 'WRIT.RES.L06.03', 'WRIT.ESSAY.L06.09', 'WRIT.ESSAY.L06.10'],
+    review: ['WRIT.ESSAY.L06.08', 'WRIT.PARA.L06.14', 'WRIT.PARA.L06.10'], n: 10, task: PIECE });
 })();
 </script>
