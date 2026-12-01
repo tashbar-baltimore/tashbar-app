@@ -1,0 +1,47 @@
+# Midbar Dash 3D
+
+> **The HoS, after playing the 3D test run (2026-12-01):** "the 3D game is a different world ... it's not normal how much better it is ... let's sink all of our focus into the 3D games ... be crazy ambitious."
+
+## What it is
+The Kriah running game as a real 3D game: real dunes, canyon walls and a rope bridge, long sun shadows, golden fog, glow, a swooping camera, with the painted Midbar Zoomers and props standing in it. It runs on **the same learning engine** as Midbar Dash: `data.js` and `learn.js` are copied unchanged from `web/games/midbar-dash/` at build time, and a test fails if they ever differ. Every door is a real reading act from the engine's gates (hear, look-alikes, name, build, rule, meaning, siddur order); every answer is saved and sent as a `KRI.DASH.*` evidence row exactly like Midbar Dash.
+
+**Not on the boys' menus yet** (the HoS chooses). It is published with the site at `/games/midbar-3d/`; the app's door (`src/MidbarDash.html`) can open it by changing its `SRC` (same messages: init, save, ev, pics, clips, say, ready, done, close).
+
+## What a boy sees
+- **Title:** the 3D oasis with his runner; kit buttons: **Play** (his current level), **🌍 Worlds** (a picture tile per world, then its levels with stars), Fix-It Tent, Daily Gate, Calm run; his light total; his runner (friends still lost are greyed).
+- **The story** (first time in a world) and **meet cards** for each new sound (big letter, its name, its hook; "Say it with me!"). The rebbe's recordings are not made yet: the sound's written name shows; no computer voice ever says a Hebrew sound.
+- **The run:** walls with three doors carrying the engine's choices (Hebrew in Frank Ruhl Libre); the prompt on the wall's sign and in the card at the top. The right door swings open in gold light onto a painted lit room; a wrong door opens on a dusty storeroom, throws him back, he falls and gets up, that door slams shut and dims, and only the right door lets him through (the answer is recorded once). Then the **How to do it** card (kit), which waits for **Try again**.
+- **Doors that switch** on harder gates; **2-choice walls** in Calm run (the middle is solid: "Pick a door!"); **builder walls** one piece at a time.
+- **The sandstorm** behind him (right doors push it back; if it catches him, up to 5 light of this run blows away); **the storm escape** halfway through a run (three walls back to back, faster; 2 of 3 right = "You outran the storm!").
+- **The bridge collapse (World 3's big moment, design doc `midbar-3d-design.md` section 4):** in World 3 the halfway moment is the bridge falling: planks and posts drop into the gorge just behind him, the camera pulls back so he sees it, creaks and shakes; three walls back to back; every right door holds the next span ("You crossed! The bridge held!"). The other big moments (canyon chase, dune slide, waterfall leap, night run) are still to do; the other worlds use the storm escape.
+- **Camel ride** after 4 in a row until a miss (the painted camel and his own riding picture): faster, smashes rocks, pulls light to him, double light.
+- **Chests to read** (run through the chest that says the sound: +5 light), **light orbs**, **rocks to jump** (each world its own 3D obstacle: boulder, red rock, crate on the bridge, rolling tumbleweed, mossy stone). Standing still never pays (a rock lands in his lane).
+- **Each world its own place:** W1 oasis with a pool and palms; W2 red canyon with tall layered rock walls; W3 a swaying plank rope bridge over a misty gorge with a river far below; W4 tall dunes in late-afternoon light; W5 spring pools in green ledges; W6 the camp at dusk with lanterns along the path.
+- **Gold Rush** (gilded walls) and on boss levels **the Great Gate** (W1-3: the painted Great Gate with the doors in its doorways; 7 seals); freeing a friend; freed friends run beside him.
+- **End:** he runs into the camp (tents, palms, lanterns); stars fly in; light earned and in all; friend freed; Next / Again / Worlds / Close (kit).
+- Sounds all made in code (footsteps in sand, planks, hooves, door creak and slam, thud, wind that rises with the storm, chimes, fanfares) and a music loop per world.
+
+## Rules kept
+Boys and men only; no Divine Name (test); no money anywhere (light is the game's own points); buttons only from the kit; no real student data; Reduce motion: no shake, no slow motion, no swoop, no screen animations. Every English line 12 words or fewer (test).
+
+## Speed (Chromebook)
+Pixel ratio capped at 1.25; one shadow light; props are instanced (one draw per kind); planks, posts and lanterns are instanced; ground refilled one chunk a frame. **Adaptive quality:** below 45 fps the resolution drops (to 0.75), then depth blur goes, then bloom and soft shadows; it climbs back when there is room. Measured only in a test browser without a graphics chip (SwiftShader), which is far slower than a real Chromebook: **a real Chromebook check is still to do.**
+
+## Where it lives
+| Part | File |
+|---|---|
+| Source | `tools/midbar-3d/src/`: `main.js` (messages, screens, the run's learning side), `play.js` (the 3D run: boy, doors, storm, camel, chests, camera), `scene.js` (renderer, light, post, ground, worlds, props), `audio.js`, `art.js`, `index.html` |
+| Build | `cd tools/midbar-3d && npm install` once, then `node tools/midbar-3d/build.js` (esbuild; three.js 0.160.0 is bundled into `game.js`). Commit `web/games/midbar-3d/`. |
+| Built game | `web/games/midbar-3d/` (served by `web/games/build-games.js` like Midbar Dash: `kit.js` made from the app's kit, `__V__` = version) |
+| Licences | `vendor/three-LICENSE.txt` (MIT), `vendor/frank-ruhl-libre-OFL.txt` |
+| Preview with no app | `node tools/midbar-3d/build.js --preview <dir>` writes `<dir>/index.html`: opens from a plain file, pictures packed in, a pretend app with a made-up boy (every level open; nothing saved) |
+| Tests | `tests/lib/midbar3d.js`: files and licences; data.js and learn.js identical to Midbar Dash; game.js built from the current source; nothing from outside, no storage, no money, kit buttons only, lines 12 words or fewer; then a made-up boy plays a level to the end in a sealed frame (right doors, one wrong door counted once with the How-to card and the shut door, evidence rows, saves, end screen, no console errors) |
+| Test hooks | `window.MD3` in the frame (made-up boys only): `auto(on, 'RW…')` self-playing (R right door, W a wrong door first), `fixed(on, steps)`, `startLevel(id)`, `ride()`, `escape()`, `log` |
+
+## What is left
+- The HoS chooses whether and where it goes on the menus (a door in the Game Pavilion, or Midbar Dash's own door switched to it).
+- A real Chromebook speed check (and tuning the adaptive steps from it).
+- The rebbe's recordings (the game already plays a clip when the app sends one).
+- Boy frames for turning and running toward us, and props seen from more sides (they are flat pictures that face the camera).
+- The Treasure Tent, Zeidy's scroll, trails of light and teach-it-back on the end screen are in Midbar Dash 2D only so far.
+- Placement runs in 3D but its first screen is plain; Worlds 4-6 have no painted Great Gate (gilded walls instead).

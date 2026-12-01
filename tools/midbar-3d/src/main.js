@@ -1,0 +1,392 @@
+// MIDBAR DASH 3D (HoS 2026-12-01: "the 3D game is a different world ... sink all of our focus into the 3D games").
+// The real Kriah learning engine (learn.js and data.js, copied unchanged from web/games/midbar-dash/) drives a real-time 3D runner.
+// Runs in the app's sealed frame (sandbox: scripts only): it talks to the app only by postMessage (init, save, ev, pics, clips, say, close).
+// Every button and piece of information on a screen is the app's button kit (kit.js = src/UiKit.html, window.TLK).
+// No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
+import * as THREE from 'three';
+import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
+import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
+import { AU } from './audio.js';
+import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl } from './art.js';
+
+const D = window.MD_DATA, LE = window.MD_LEARN, K = window.TLK;
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+
+/* ---------------- every line the boy reads or hears in English (12 words or fewer each) ---------------- */
+export const T = {
+  title: 'Run through the midbar. Read the sign. Pick the right door!',
+  titleCalm: 'Calm run is on. Press Play when you are ready.',
+  place: 'Let’s find your starting spot! Run through the right doors.', placed: 'Great! Here is where you start.',
+  meet: 'Meet a new sound before you run.', say: 'Say it with me!', again: 'Let’s look again.', reteach: 'Let’s meet this one again, nice and calm.',
+  hear: 'Listen. Run through the door you hear.', hearW: 'Read the sign. Run through the door that says it.', look: 'Careful! Look-alikes. Find the one on the sign.',
+  name: 'Read the sign. Run to its name or sound.', build: 'Build it piece by piece. One door at a time.', rule: 'Read the sign. Run to the group it belongs in.',
+  mean: 'Read the sign. Run to what it means.', order: 'Run through the pieces in siddur order.',
+  blocked: 'Bonk! Not this door.', pickOne: 'Pick a door! Run left or right.', findRight: 'Find the right door to get through!', gotThrough: 'That’s it! Now you know it.',
+  storm1: 'A sandstorm is behind you! Right doors push it back!', stormHit: 'The storm caught you! Shake it off!', stormBlew: 'The storm blew away {n} light!',
+  escape: 'The storm is surging! Read fast and RUN!', collapse: 'The bridge is falling! Read fast and RUN!', saved: 'You crossed! The bridge held!', escaped: 'You outran the storm! +3 light', escapeTry: 'Phew! Keep running!',
+  ride: 'Camel ride! Four right in a row!', rideMiss: 'The camel stops to rest. Read on!', chestRead: 'Grab the chest that says', chestRight: 'The right chest! +5 light', chestWrong: 'Empty! Look again next time.',
+  quick: 'Quick read! +1', gold: 'Gold Rush!', boss: 'The Great Gate!', warm: 'Warm-up!', run: 'Here we go!',
+  missionNew: 'Free {n} new sounds and reach the next camp!', missionGo: 'Run to the next camp! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
+  freedFriend: 'You freed {f}! He joins your caravan.', foundThing: 'You found {t}!', worldDone: 'World complete! The Great Gate is open.',
+  lantern: 'Zeidy’s lantern', water: 'water for the camp', home: 'everyone home',
+  fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
+  daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.',
+  focusGo: 'Pick a door, then press Go.', end: 'Great run! You reached the camp.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
+  soon: 'Coming soon', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
+};
+const WORDS = K.WORDS || {};
+const RUNNERS = ['yehuda', 'ari', 'mendel', 'tzvi'], NAMES = { yehuda: 'Yehuda', ari: 'Ari', mendel: 'Mendel', tzvi: 'Tzvi' };
+
+/* ---------------- talking to the app ---------------- */
+const parentOk = window.parent && window.parent !== window;
+function post(m) { m.dash = 1; try { if (parentOk) window.parent.postMessage(m, '*'); else if (window.MD3_FAKE) window.MD3_FAKE(m); } catch (e) { /* nothing */ } }
+const S = { p: LE.fresh(), test: true, sound: true, reduce: false, focus: false, staffFocus: false, mastered: [], grade: '', inited: false, stand: true, screen: 'boot', rn: 'ari', world: '' };
+window.addEventListener('message', (e) => {
+  if (parentOk ? e.source !== window.parent : e.source !== window) return; const d = e.data; if (!d || d.dash !== 1) return;
+  if (d.t === 'init' && !S.inited) { S.inited = true; S.stand = false; S.p = LE.load(d.p); S.test = !!d.test; S.sound = d.sound !== false; S.reduce = !!d.reduce; S.staffFocus = !!d.focus; S.focus = S.staffFocus || !!S.p.fm;
+    S.mastered = Array.isArray(d.mastered) ? d.mastered.filter((x) => /^LK\.KRI\./.test(x)) : []; S.grade = d.grade; boot(); }
+  else if (d.t === 'pic' && typeof d.name === 'string') gotPic(d.name, d.buf);
+  else if (d.t === 'clip' && typeof d.name === 'string') { if (d.buf) AU.decode(d.name, d.buf); }
+  else if (d.t === 'spoke' && VQ.wait[d.id]) { const f = VQ.wait[d.id]; delete VQ.wait[d.id]; f(); }
+  else if (d.t === 'sound') { S.sound = !!d.on; AU.mute(!S.sound); toolsDraw(); }
+});
+artInit(post, D);
+post({ t: 'hello' });
+setTimeout(() => { if (!S.inited) { S.inited = true; S.stand = true; boot(); } }, parentOk || window.MD3_FAKE ? 2500 : 60);   /* opened on its own: play silent, save nothing */
+function save() { if (S.stand) return; const p = LE.pack(S.p); if (JSON.stringify(p).length > LE.MAX_SAVE) { delete p.r; p.bs = {}; p.sw = ''; } post({ t: 'save', p }); }
+function ev(G, e) { const it = D.items[e.id]; post({ t: 'ev', skill: 'KRI.DASH.' + G.world + '.' + e.id, item: G.kind + ':' + (it.he || it.name), ok: !!e.ok, first: !!e.first }); }
+/* English only, through the app's voice, one line at a time (never a Hebrew sound: those are only the rebbe's recordings) */
+const VQ = { q: [], busy: false, wait: {}, id: 0,
+  add(text) { if (!S.sound || S.stand) return; if (this.q.length > 2) this.q.shift(); this.q.push(text); this.go(); },
+  go() { if (this.busy) return; const x = this.q.shift(); if (!x) return; this.busy = true; const id = ++this.id; let done = false; const end = () => { if (done) return; done = true; this.busy = false; this.go(); };
+    this.wait[id] = end; setTimeout(end, Math.min(9000, 1800 + x.length * 80)); post({ t: 'say', id, text: x }); },
+  clear() { this.q = []; } };
+const say = (t) => VQ.add(t);
+
+/* ---------------- screens (DOM over the 3D scene; kit buttons only) ---------------- */
+const UI = document.getElementById('ui'), STAGE = document.getElementById('stage');
+const E = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const he = (t, cls) => '<span class="he' + (cls ? ' ' + cls : '') + '" dir="rtl">' + E(t) + '</span>';
+function screen(html, name) { S.screen = name; UI.innerHTML = html; const m = UI.querySelector('.tlk-main'); if (m && S.acted && !S.touch) try { m.focus({ preventScroll: true }); } catch (e) { /* fine */ } }
+const starTxt = (n) => (n >= 3 ? '⭐⭐⭐' : n === 2 ? '⭐⭐' : n === 1 ? '⭐' : '☆');
+const worldOf = (lid) => { const l = D.level(lid); return l ? l.world : 'W1'; };
+const worldObj = (wid) => D.worlds.filter((w) => w.id === wid)[0];
+const playable = (lid) => S.test || !!D.clipsReady[worldOf(lid)];
+function toolsHtml(run) { return '<div id="tools">' + K.tool(S.sound ? '🔊' : '🔇', S.sound ? 'Sound off' : 'Sound on', 'data-m3="snd"') + '</div>'; }
+function toolsDraw() { const t = document.getElementById('tools'); if (t) t.outerHTML = toolsHtml(); }
+function friends() { const me = S.p.r0 || S.rn || 'ari'; return RUNNERS.filter((id) => id !== me); }
+const wDone = (wid) => (S.p.wc || '').indexOf(wid) >= 0;
+function freed() { return friends().filter((id, i) => wDone('W' + (i + 1))); }
+function rescueOf(wid) { const i = +String(wid).slice(1) - 1, f = friends(); return i < 3 ? { who: f[i], name: NAMES[f[i]] } : wid === 'W4' ? { thing: T.lantern } : wid === 'W5' ? { thing: T.water } : { thing: T.home }; }
+const CHEER = {};
+function cheerImg(id) { if (CHEER[id]) return CHEER[id]; const sh = D.sheets[id], c = sh && crop('dash-moves-' + id, [5 * sh.moves[0], 0, sh.moves[0], sh.moves[1]], 0); if (!c) return ''; try { return (CHEER[id] = c.toDataURL('image/png')); } catch (e) { return ''; } }
+const lightLeft = () => Math.max(0, (S.p.lt || 0) - (S.p.ls || 0));
+
+/* ---------------- boot ---------------- */
+function basicPics(rn) { return ['dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id)); }
+function worldPics(wid) { const th = THEMES[wid], keys = { dunes: ['oasis'], springs: ['bridge', 'oasis'], camp: ['camp', 'oasis'] }[th.props] || [th.props], out = [th.sky, th.far, th.mid, th.dunes, th.path, 'dash-open-' + wid.toLowerCase()];
+  keys.forEach((k) => (D.props[k] || []).forEach((p) => out.push(p.pic))); D.props.oasis.slice(0, 3).forEach((p) => out.push(p.pic)); D.props.camp.slice(0, 2).forEach((p) => out.push(p.pic)); if (+wid.slice(1) <= 3) out.push('dash-great-gate-' + wid.slice(1));
+  return out.filter((x, i, a) => x && a.indexOf(x) === i && D.art[x]); }
+async function boot() {
+  if (S.reduce) document.body.classList.add('m3-calm');
+  try { initScene(STAGE); } catch (e) { UI.innerHTML = '<div class="m3-scr"><div class="m3-card"><p class="m3-line">This computer cannot show the 3D game.</p>' + K.main(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>'; post({ t: 'fail', why: 'webgl' }); return; }
+  AU.mute(!S.sound); S.rn = S.p.rn || 'ari'; R.reduce = S.reduce;
+  const lid = LE.current(S.p), wid = worldOf(lid);
+  const fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MD3Heb', 'בָּ'), document.fonts.ready]).catch(() => {}) : Promise.resolve();
+  await Promise.all([fonts, S.stand ? null : whenAll(basicPics(S.rn).concat(worldPics(wid)), 6000)]);
+  await goWorld(wid); setRunner(S.rn, D); setFriends(freed());
+  resize(); document.body.classList.add('ready'); requestAnimationFrame(frame); title();
+  post({ t: 'ready', w: wid, lv: lid, stars: LE.stars(S.p, lid), soon: !playable(lid) });
+}
+async function goWorld(wid) { if (S.world === wid) return; if (!S.stand) await whenAll(worldPics(wid), 6000); setWorld(wid, D); S.world = wid; }
+
+/* ---------------- title, worlds, levels ---------------- */
+function title() {
+  stopRun(); titleMode(); const lid = LE.current(S.p), ok = playable(lid), lv = D.level(lid), w = worldObj(lv.world);
+  const lost = S.p.r0 ? friends().filter((id) => freed().indexOf(id) < 0) : [];
+  const tiles = RUNNERS.map((id) => { const on = id === S.rn, lk = lost.indexOf(id) >= 0, img = cheerImg(id);
+    return lk ? '<button type="button" class="tlk tlk-tile m3-lost" disabled aria-disabled="true">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + K.pill('lock', '🔒 Lost') + '</button>'
+      : '<button type="button" class="tlk tlk-tile' + (on ? ' m3-pick' : '') + '" data-m3="rn" data-id="' + id + '" aria-pressed="' + on + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + NAMES[id] + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
+  const fi = LE.fixInfo(S.p), di = LE.dayInfo(S.p, Date.now());
+  screen('<div class="m3-scr m3-title"><h1 class="m3-logo" data-t="Midbar Dash">Midbar Dash</h1><div class="m3-card">' +
+    '<p class="m3-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="m3-runners">' + tiles + '</div>' +
+    '<div class="m3-row">' + K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', starTxt(LE.stars(S.p, lid))) + K.pill('rank', '✨ ' + (S.p.lt || 0) + ' light') + (S.focus ? K.pill('now', 'Calm run is on') : '') + (ok ? '' : K.pill('lock', T.soon)) + '</div>' +
+    '<div class="m3-row">' + (ok ? K.main('Play', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') +
+    (fi.n && ok ? K.quiet('🛠️ ' + T.fix + ' · ' + fi.n, 'data-m3="fix"') : '') + (di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-m3="daily"') : '') +
+    (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-m3="calm"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
+  say(S.focus ? T.titleCalm : T.title);
+}
+function worlds(again) {
+  if (!again && !S.stand) { const ops = D.worlds.map((w) => 'dash-open-' + w.id.toLowerCase()).filter((b) => D.art[b]); if (!ops.every((b) => pics(b))) whenAll(ops, 8000).then(() => { if (S.screen === 'worlds') worlds(true); }); }
+  const tiles = D.worlds.map((w) => { const L = w.levels, done = L.filter((l) => LE.done(S.p, l.id)).length, open = LE.open(S.p, L[0].id), ok = playable(L[0].id), u = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]);
+    return '<button type="button" class="tlk tlk-tile m3-wt"' + (open && ok ? ' data-m3="world" data-id="' + w.id + '"' : ' disabled aria-disabled="true"') + '>' + (u ? '<i class="m3-wpic" style="background-image:url(' + u + ')"></i>' : '') + '<b>' + E(w.name) + '</b><span class="m3-row">' +
+      (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', '🔒 Locked') : wDone(w.id) ? K.pill('rank', '🏆 Complete') : K.pill('prog', done + ' of ' + L.length + ' done')) + '</span></button>'; }).join('');
+  screen('<div class="m3-scr m3-top">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line">' + E(T.worlds) + '</p><div class="m3-row">' + K.pill('rank', '✨ ' + (S.p.lt || 0) + ' light') + '</div><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'worlds');
+}
+function levels(wid) {
+  const w = worldObj(wid), tiles = w.levels.map((lv) => { const open = LE.open(S.p, lv.id) && playable(lv.id), st = LE.stars(S.p, lv.id);
+    return '<button type="button" class="tlk tlk-tile"' + (open ? ' data-m3="lv" data-id="' + lv.id + '"' : ' disabled aria-disabled="true"') + '><b>' + E(lv.title) + '</b><span class="m3-row">' + (open ? K.pill('rank', starTxt(st)) : K.pill('lock', T.locked)) + (lv.boss ? K.pill('now', '🏰 Great Gate') : '') + '</span></button>'; }).join('');
+  screen('<div class="m3-scr m3-top">' + K.back('data-m3="worlds"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line"><b>' + E(w.name) + '</b></p><p class="m3-line">' + E(T.levels) + '</p><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'levels');
+}
+
+/* ---------------- the story, and meeting new sounds ---------------- */
+function storyScreen(w, go) { const zu = cropUrl('dash-zeidy', [512, 0, 512, 512]), r = rescueOf(w.id), lines = w.story.map((l) => String(l).replace('{f}', r.name || '')), op = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]);
+  screen('<div class="m3-scr m3-veil"' + (op ? ' style="background-image:linear-gradient(rgba(40,16,0,.15),rgba(40,16,0,.45)),url(' + op + ')"' : '') + '><div class="m3-card">' + (zu ? '<img class="m3-zeidy" src="' + zu + '" alt="Zeidy Shlomo waves">' : '') + K.pill('subj', w.name) +
+    lines.map((l) => '<p class="m3-line">' + E(l) + '</p>').join('') + '<div class="m3-row">' + K.main('Let’s go!', 'data-m3="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
+  S.storyGo = go; lines.forEach(say); }
+function meet(list, done, why) {
+  if (!list.length) return done(); let i = 0, step = 0; R.paused = true;
+  const draw1 = () => { const it = D.items[list[i]], nm = it.kind === 'syl' || it.kind === 'word' ? it.sound : it.kind === 'rule' ? '“' + it.name + '”' : it.name, clip = it.kind === 'nek' ? it.vclip || it.clip : it.clip;
+    const big = it.kind === 'order' ? '<ol class="m3-order he" dir="rtl">' + it.tiles.map((x) => '<li>' + E(x) + '</li>').join('') + '</ol>' : '<p class="m3-big he' + (it.he.length > 8 ? ' m3-long' : '') + '" dir="rtl">' + E(it.he) + '</p>';
+    screen('<div class="m3-scr m3-veil"><div class="m3-card m3-tablet">' + K.pill('now', why || (list.length > 1 ? 'New ' + (i + 1) + ' of ' + list.length : 'New')) + big + '<p class="m3-name">' + E(nm) + '</p>' +
+      (step === 0 ? '<p class="m3-line">' + E(it.hook) + '</p>' : '<p class="m3-say">' + E(T.say) + '</p><p class="m3-line">' + E(it.hook) + '</p>') +
+      '<div class="m3-steps"><span class="on"></span><span class="' + (step ? 'on' : '') + '"></span></div><div class="m3-row">' + (clip && AU.BUF[clip] ? K.tool('▶', 'Hear it', 'data-m3="hearit" data-clip="' + clip + '"') : '') + K.main(WORDS.next || 'Next', 'data-m3="next"') + '</div></div>' + toolsHtml() + '</div>', 'meet');
+    if (step === 0 && i === 0 && !why) say(T.meet); if (step === 1) say(T.say); if (clip) AU.clip(clip); };
+  S.meetNext = () => { step++; if (step > 1) { LE.meet(S.p, list[i], Date.now()); save(); step = 0; i++; if (i >= list.length) { S.meetNext = null; R.paused = false; return done(); } } draw1(); };
+  draw1();
+}
+
+/* ---------------- a run ---------------- */
+let RC = null;   /* the run controller: the learning side of a run */
+function needClip(G) { const c = G.prompt && G.prompt.clip; return c && AU.BUF[c] && !AU.muted ? '' : (G.prompt && G.prompt.text) || ''; }
+function promptOf(G) { const p = G.prompt || {}; if (p.he) return { he: p.he }; if (p.always) return { text: p.text }; const t = needClip(G); return { text: t || '🔊' }; }
+async function startLevel(lid) {
+  if (!playable(lid)) return title(); stopRun(); const wl = worldObj(worldOf(lid));
+  if (wl && wl.story && (S.p.sw || '').indexOf(wl.id) < 0) return storyScreen(wl, () => { S.p.sw = (S.p.sw || '') + wl.id; save(); startLevel(lid); });
+  S.p.cur = lid; if (!S.p.r0) S.p.r0 = S.rn || 'ari';
+  const run = new LE.Run(S.p, lid, Date.now(), { focus: S.focus }); await runScene({ run, lid });
+}
+async function startFix() { const lid = LE.current(S.p); if (!playable(lid)) return title(); say(T.fixGo); const run = new LE.Run(S.p, lid, Date.now(), { focus: S.focus, fix: true }); if (!run.plan.queue.length) return title(); await runScene({ run, lid, fix: true }); }
+async function startDaily() { const lid = LE.current(S.p); if (!playable(lid)) return title(); say(T.dailyGo); const run = new LE.Run(S.p, lid, Date.now(), { focus: S.focus, daily: true }); await runScene({ run, lid, daily: true }); }
+async function startPlace() { const pl = new LE.Place(S.p, S.mastered, {}); await runScene({ place: pl, lid: 'W1.1' }); }
+async function runScene(o) {
+  const lid = o.lid, wid = worldOf(lid), lv = D.level(lid);
+  screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">Getting the path ready…</p></div></div>', 'loading');
+  const fr = o.place ? [] : freed(); if (!S.stand) await whenAll(['dash-ride-' + S.rn].concat(fr.map((id) => 'dash-run-' + id)), 4000);
+  await goWorld(wid); setRunner(S.rn, D); setFriends(fr);
+  const focus = S.focus && !o.place, stormOn = !focus && !o.place && !o.fix;
+  RC = { o, src: o.place || o.run, lid, wid, n: 0, total: o.run ? o.run.plan.queue.length : 14, pts: 0, combo: 0, best: 0, phase: '', learned: [], missed: [], seals: 0, okN: 0, esc: null, escDone: false, chestDue: false, ended: false,
+    place: !!o.place, fix: !!o.fix, daily: !!o.daily, focus, stormOn, boss: !!(lv && lv.boss), seenKind: {}, cur: null, lastLane: -1, quick: 0 };
+  begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? 9 : 13.5 }); R.paused = true; R.storm = stormOn ? 0.12 : 0;
+  AU.play(wid, focus); AU.gold = false;
+  const go = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
+  if (o.run && o.run.plan.meet.length) { RC.learned = o.fix ? [] : o.run.plan.meet.slice(); meet(o.run.plan.meet, go); } else go();
+}
+function mission() { const o = RC.o; if (o.place || o.daily || o.fix) return ''; const lv = D.level(RC.lid), r = rescueOf(RC.wid), n = o.run ? o.run.plan.meet.length : 0;
+  if (lv && lv.boss && !RC.focus) return r.who ? T.missionBoss.replace('{f}', r.name) : 'The Great Gate! Find ' + r.thing + '!'; return n ? T.missionNew.replace('{n}', n) : T.missionGo; }
+function stopRun() { if (RC) RC.ended = true; RC = null; AU.stop(); AU.windOff(); R.on = false; }
+/* the next gate: one wall (or a wall for each piece of a builder), set ahead of him on the path */
+function nextGate(gap) {
+  if (!RC || RC.ended) return; const x = RC.pend || RC.src.next(Date.now()); RC.pend = null;
+  if (!x) return finishRun();
+  if (x.reteach) { R.paused = true; say(T.reteach); return meet([x.reteach], () => { screen(hudHtml(), 'run'); hud(); R.paused = false; nextGate(40); }, 'Again'); }
+  const G = x.gate, ph = G.phase === 'warm' ? T.warm : G.phase === 'gold' ? T.gold : G.phase === 'boss' ? T.boss : G.phase === 'daily' ? T.daily : G.phase === 'fix' ? T.fix : RC.place ? '' : 'Run';
+  if (ph !== RC.phase) { RC.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { const r = rescueOf(RC.wid); banner(ph === T.boss ? (r.who ? 'Free ' + r.name + '!' : T.boss) : ph, 1); AU.goldRush(); AU.gold = true; R.gold = 0.6; RC.pend = x; return nextGate(70); } }
+  if (RC.stormOn && !RC.escDone && !RC.esc && ph === 'Run' && RC.total >= 8 && RC.n >= Math.floor(RC.total * 0.45) && !RC.daily) {   /* THE STORM ESCAPE: it surges; three doors back to back */
+    const br = !!theme.bridge; RC.esc = { done: 0, ok: 0, br }; R.boost = 0.22; shake(0.4); AU.rumble();
+    if (br) { COLLAPSE.on = true; COLLAPSE.z = P.z + 6; banner('🌉 ' + T.collapse, 1); say(T.collapse); } else { R.storm = Math.max(R.storm, 0.62); banner('🌪️ ' + T.escape, 1); say(T.escape); }
+    RC.pend = x; hud(); return nextGate(60); }
+  if (RC.n === 1 && RC.stormOn && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1); }
+  RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? 34 : 62)), gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
+  const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
+  const shuffle = !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
+  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * 26, choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 ? great : 0, shuffle });
+    w.G = G; w.part = k; w.magnet = !!G.magnet; return w; });
+  if (G.parts) G.walls.forEach((w, k) => { if (k) w.spec.prompt = promptOf(G); });
+  /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays */
+  if (!RC.focus && !RC.fix && !RC.place && RC.n >= 1 && P.lane === RC.lastLane && z0 + 24 < P.z - 8) rock(z0 + 24, P.lane);
+  RC.lastLane = P.lane; G.built = '';
+  const kk = D.items[G.item] && D.items[G.item].kind === 'order' ? 'order' : G.kind, first = !RC.seenKind[kk]; RC.seenKind[kk] = 1;
+  const line = (kk === 'hear' || kk === 'look') && needClip(G) ? T.hearW : T[kk]; tip(line); if (first || RC.focus) say(line);
+  if (G.prompt && G.prompt.clip) AU.clip(G.prompt.clip);
+  hud();
+}
+/* the HOOKS: what each door means (play.js calls these) */
+const LOG = [];   /* what happened, for the tests */
+const HOOKS = {
+  near(w) { if (w.part === 0) findShow(w.G); },
+  wait() { const d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-m3="go"'); if (!document.getElementById('go')) UI.appendChild(d); tip(T.focusGo); },
+  go() { const g = document.getElementById('go'); if (g) g.remove(); },
+  right(w, d) { const G = w.G; if (!RC) return; G.built = (G.built || '') + (G.parts ? (G.built && D.items[G.item].kind === 'order' ? ' ' : '') + String(d.c.he || '').replace('◌', '') : '');
+    if (G.parts) builtShow(G.built);
+    if (G.parts && w.part < G.walls.length - 1) { AU.chime(); return; }
+    if (G.answered) { LOG.push({ k: 'through', item: G.item }); AU.chime(); pop('✔️ ' + T.gotThrough); RC.lastMiss = true; tip(''); findHide(); afterGate(true, true); return; }
+    answer(G, true, w.helped, d.c.id, w); },
+  wrong(w, d) { const G = w.G; if (!RC) return; RC.combo = 0; if (R.ride) { R.ride = false; pop('🐪 ' + T.rideMiss); }
+    if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.3);
+    if (!G.answered) answer(G, false, false, d.c.id, w); else { pop('😖 ' + T.blocked); if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.08); }
+    tip(T.findRight); hud(); },
+  bump(w, d) { if (!d) { tip(T.pickOne); pop(T.pickOne); say(T.pickOne); } else pop('😖 ' + T.blocked); },
+  up(w) { if (w && w.tried) LOG.push({ k: 'shut', item: w.G && w.G.item, shut: !!w.tried.shut, cleared: w.cleared }); },
+  orb() { if (!RC) return; RC.pts++; hud(); },
+  rock(k) { if (!RC) return; if (k === 'jump' || k === 'smash') { RC.pts += k === 'smash' ? 1 : 2; hud(); } else if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.1); },
+  chest(c) { if (!RC) return; if (c.right) { RC.pts += 5; pop('🎁 ' + T.chestRight); } else pop('🎁 ' + T.chestWrong); tip(''); hud(); },
+  camp() { if (RC && !RC.ended && R.camp && !R.ended) { R.ended = true; endRun(); } },
+};
+/* record the answer ONCE per gate, then everything that follows from it */
+function answer(G, ok, helped, pick, w) {
+  G.answered = true; LOG.push({ k: 'answer', item: G.item, ok, helped: !!helped, n: RC.n }); const res = RC.src.answer(G, ok, Date.now(), !!helped && !RC.place, pick);
+  if (res && res.ev && !RC.place) ev(G, res.ev); else if (RC.place && !helped) ev(G, { id: G.item, ok, first: ok });
+  RC.n++; if (ok) RC.okN++;
+  if (G.phase === 'boss' && ok) RC.seals++;
+  if (ok) { RC.combo++; RC.best = Math.max(RC.best, RC.combo); R.streak = RC.combo; RC.pts += 1 + (R.ride ? 1 : 0); AU.hit(RC.combo); R.gold = Math.max(R.gold, 0.12);
+    if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.24 - Math.min(0.1, RC.combo * 0.01));
+    if (w && w.quick && !helped && !RC.place) { RC.pts++; pop('⚡ ' + T.quick); }
+    const it = D.items[G.item]; if (!RC.place && it.kind !== 'order') flyRead(it.he); if (it.clip && G.kind !== 'hear') AU.clip(it.clip);
+    if (!RC.place && G.isNew) { popHe(T.freedSound, it.kind === 'order' ? '' : it.he); if (RC.learned.indexOf(G.item) < 0) RC.learned.push(G.item); }
+    if (!R.ride && !RC.focus && !RC.fix && !RC.place && RC.combo >= 4 && RC.combo % 4 === 0) { R.ride = true; R.rideCheer = 1.2; pop('🐪 ' + T.ride); AU.fanfare(); if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.2); }
+    if (!RC.focus && !RC.fix && !RC.place && RC.combo >= 3 && !RC.esc && rnd() < 0.35) RC.chestDue = true;
+    praise(RC.combo); }
+  else { R.streak = 0; RC.combo = 0; if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
+    if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) howTo(res.card, G); }, 1150); }
+  save(); hud(); if (ok) { tip(''); findHide(); afterGate(ok, false); }
+}
+/* the way on after a gate is passed: the escape's count, then the next gate, with light, rocks or a chest between */
+function afterGate(ok, second) {
+  if (!RC) return; let gap = RC.esc ? 34 : 62;
+  if (RC.esc && !second) { RC.esc.done++; if (ok) RC.esc.ok++; }
+  else if (RC.esc && second) RC.esc.done++;
+  if (RC.esc && RC.esc.done >= 3) { const es = RC.esc; RC.esc = null; RC.escDone = true; R.boost = 0; COLLAPSE.on = false; if (es.ok >= 2) { R.storm = 0.05; RC.pts += 3; banner((es.br ? '🌉 ' + T.saved : '🌪️ ' + T.escaped), 1); AU.fanfare(); } else pop('💨 ' + T.escapeTry); gap = 70; }
+  if (RC.chestDue && !RC.esc) { RC.chestDue = false; if (chestRead(P.z - 30)) gap = 82; }
+  else if (!RC.focus && !RC.place && !RC.esc && rnd() < 0.7) orbRibbon(P.z - 16);
+  if (!RC.focus && !RC.place && !RC.fix && !RC.esc && !S.reduce && rnd() < 0.55 && gap < 80) rock(P.z - 36, Math.floor(rnd() * 3));
+  hud(); nextGate(gap);
+}
+function chestRead(z) { const lv = D.level(RC.lid), pool = (lv ? lv.items : []).concat(D.order).filter((i, k, a) => a.indexOf(i) === k && LE.met(S.p, i) && LE.reachable(RC.lid, i) && ['letter', 'syl', 'word'].indexOf(D.items[i].kind) >= 0);
+  if (!pool.length) return false; const id = pool[Math.floor(rnd() * Math.min(pool.length, 12))], G = LE.gate(S.p, RC.lid, id, 3, { kind: 'hear' }); if (!G.choices || G.choices.length < 3 || !LE.fair(G)) return false;
+  chests(z, LE.shuffle(G.choices, Math.random).map((c) => ({ he: D.items[c.id].he, right: !!c.right }))); const said = (G.prompt && G.prompt.text) || D.items[id].name; tip('🎁 ' + T.chestRead + ' ' + said + '!'); if (G.prompt && G.prompt.clip) AU.clip(G.prompt.clip); return true; }
+/* the storm catches him: the light he gathered on this run blows away (5 at most); the camel outruns it once; never game over */
+function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('🐪 The camel outran the storm!'); hud(); return; }
+  const lose = Math.min(RC.pts, 5); RC.pts -= lose; R.storm = 0.3; RC.combo = 0; R.streak = 0; P.stumble = 1.1; P.speed *= 0.3; shake(0.4); AU.rumble(); AU.whoosh();
+  pop('🌪️ ' + (lose ? T.stormBlew.replace('{n}', lose) : T.stormHit)); hud(); }
+function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip(''); arrive(P.z - 46, D); }
+function endRun() {
+  const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; AU.fanfare(); AU.windOff(); findHide(); tip('');
+  if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
+  const fin = rc.src.finish(Date.now()), lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + rc.pts); S.p.bs = S.p.bs || {};
+  const rec = !fin.daily && !fin.fix && rc.best >= 3 && rc.best > (S.p.bs[rc.lid] | 0); if (rec) S.p.bs[rc.lid] = rc.best;
+  const lvB = D.level(rc.lid), wc0 = S.p.wc || '', wdone = !!(lvB && lvB.boss && (rc.focus ? fin.stars >= 2 : rc.seals >= 1)); if (wdone && wc0.indexOf(lvB.world) < 0) S.p.wc = wc0 + lvB.world;
+  const newT = D.trails.filter((t) => t.at > lt0 && t.at <= S.p.lt).pop(); if (newT) S.p.tr = newT.id;
+  save(); post({ t: 'done', lv: rc.lid, stars: fin.stars, w: rc.wid }); RC = null;
+  const st = fin.stars || 0, learned = rc.learned.filter((i, k, a) => a.indexOf(i) === k).slice(0, 6), r = rescueOf(lvB.world), nextW = wdone ? D.worlds[D.worlds.map((w) => w.id).indexOf(lvB.world) + 1] : null;
+  if (wdone && r.who) setFriends(freed());
+  const sg = cropUrl('dash-stars', [0, 0, 512, 512]), so = sg && cropUrl('dash-stars', [512, 0, 512, 512]);
+  const stars = st ? '<div class="m3-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map((k) => '<i class="' + (k < st ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < st ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>').join('') + '</div>' : '';
+  const its = D.level(rc.lid).items, mt = its.filter((i) => LE.met(S.p, i)).length;
+  setTimeout(() => {
+    screen('<div class="m3-scr m3-end"><div class="m3-card">' + '<h2 class="m3-h">' + E(fin.daily ? T.daily + ' done!' : fin.fix ? T.fix : T.end) + '</h2>' + stars +
+      (fin.fix ? '<p class="m3-line">🛠️ ' + (fin.fixed.length ? E(T.fixDone) + ' ' + fin.fixed.map((i) => he(D.items[i].kind === 'order' ? D.items[i].tiles[0] : D.items[i].he)).join(' ') + '!' : E(T.fixMore)) + '</p>' : '') +
+      (!st && !fin.fix && !fin.daily ? '<p class="m3-line">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! ' + T.notYet : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>' : '') +
+      '<div class="m3-row">' + (st ? K.pill('rank', starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '✨ +' + rc.pts + ' light') + K.pill('prog', '✨ ' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
+      (wdone ? '<p class="m3-line m3-unlock">🏆 ' + E(T.worldDone) + '</p><p class="m3-line m3-unlock">' + (r.who ? '<img class="m3-friend" alt="" src="' + cheerImg(r.who) + '">' : '') + E(r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing)) + '</p>' + (nextW ? '<p class="m3-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
+      (freed().length && !wdone ? '<p class="m3-line">Your caravan: ' + freed().map((id) => E(NAMES[id])).join(', ') + '</p>' : '') +
+      (learned.length ? '<p class="m3-line">Today you freed:</p><div class="m3-row">' + learned.map((i) => K.pill('now', D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he)).join('') + '</div>' : '') +
+      (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? '<p class="m3-line">' + E(T.fixAsk) + '</p>' : '') +
+      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
+    UI.querySelectorAll('.m3-row .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
+    say(T.end); for (let k = 0; k < st; k++) setTimeout(() => { if (S.screen === 'end') AU.hit(k * 3); }, 380 + k * 420);
+  }, 2300);
+}
+
+/* ---------------- the run's screen: HUD, the sign's words, tips, pops, the How-to card ---------------- */
+function hudHtml() { return '<div id="hud"></div><div id="find" hidden></div><div id="tip" hidden></div><div id="praise"></div>' + toolsHtml(true); }
+function hud() { const h = document.getElementById('hud'); if (!h || !RC) return; const lv = D.level(RC.lid), sk = Math.round(R.storm * 5), cm = RC.combo % 4;
+  h.innerHTML = '<div class="m3-hl">' + K.pill('subj', RC.place ? 'Finding your spot' : RC.daily ? '🔥 ' + T.daily : RC.fix ? '🛠️ ' + T.fix : lv.title) + (RC.phase && RC.phase !== 'Run' && !RC.daily ? K.pill('now', RC.phase) : '') + (RC.phase === T.boss ? K.pill('prog', 'Seals ' + RC.seals + ' of 7') : '') +
+    (R.ride ? K.pill('now', '🐪 Riding!') : !RC.focus && !RC.fix && !RC.place ? '<span class="tlk-pill tlk-prog" aria-label="Camel: ' + cm + ' of 4">🐪 ' + '●'.repeat(cm) + '<span style="opacity:.35">' + '●'.repeat(4 - cm) + '</span></span>' : '') + '</div>' +
+    '<div class="m3-hr">' + (RC.stormOn && RC.n > 0 ? '<span class="tlk-pill tlk-prog" aria-label="The storm: ' + sk + ' of 5">🌪️ ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
+    (RC.place ? '' : RC.n >= RC.total ? K.pill('now', 'Bonus gate ' + (RC.n - RC.total + 1)) : K.pill('prog', (RC.n + 1) + ' of ' + Math.max(1, RC.total))) + '<span id="m3-light" class="tlk-pill tlk-rank">✨ ' + RC.pts + '</span></div>'; }
+function findShow(G) { const f = document.getElementById('find'); if (!f) return; const p = promptOf(G); f.innerHTML = '<small>' + E(G.kind === 'mean' ? 'What does it mean?' : G.kind === 'rule' ? 'Which group?' : G.kind === 'name' ? 'What does it say?' : G.kind === 'build' ? 'Build it' : 'Find the door') + '</small>' + (p.he ? '<b class="he" dir="rtl">' + E(p.he) + '</b>' : '<b>' + E(p.text) + '</b>'); f.hidden = false; }
+function findHide() { const f = document.getElementById('find'); if (f) f.hidden = true; }
+function tip(t) { const el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
+function pop(t) { const el = document.createElement('div'); el.className = 'm3-pop'; el.textContent = t; el.style.marginBottom = (UI.querySelectorAll('.m3-pop').length * 48) + 'px'; UI.appendChild(el); setTimeout(() => el.remove(), 1500); }
+function popHe(t, h) { const el = document.createElement('div'); el.className = 'm3-pop'; el.innerHTML = E(t) + (h ? ' ' + he(h) : '') + '!'; el.style.marginBottom = (UI.querySelectorAll('.m3-pop').length * 48) + 'px'; UI.appendChild(el); setTimeout(() => el.remove(), 1700); }
+function praise(n) { const el = document.getElementById('praise'); if (!el) return; el.textContent = ['', 'Yes!', 'Great!', 'On fire!', 'Amazing!', 'Unstoppable!'][Math.min(n, 5)]; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function banner(t, big) { const el = document.createElement('div'); el.className = 'm3-banner' + (big ? ' big' : ''); el.textContent = t; UI.appendChild(el); setTimeout(() => el.remove(), 2600); }
+function flyRead(h) { const el = document.createElement('div'); el.className = 'm3-fly he'; el.dir = 'rtl'; el.textContent = h; el.style.left = '50%'; el.style.top = '45%'; UI.appendChild(el);
+  const to = document.getElementById('m3-light'), r = to && to.getBoundingClientRect(); requestAnimationFrame(() => { el.style.transform = r ? 'translate(' + (r.left + r.width / 2 - innerWidth / 2) + 'px,' + (r.top - innerHeight * 0.45) + 'px) scale(.4)' : ''; el.style.opacity = '0.2'; }); setTimeout(() => el.remove(), 800); }
+function builtShow(t) { let b = document.getElementById('built'); if (!b) { b = document.createElement('div'); b.id = 'built'; b.className = 'he'; b.dir = 'rtl'; UI.appendChild(b); } b.textContent = t; setTimeout(() => { if (RC && RC.cur && RC.cur.answered) b.remove(); }, 1800); }
+/* "How to do it": the run waits; the sound big with what to notice glowing, one short line; Try again */
+function howTo(c, G) { LOG.push({ k: 'howto', item: c.item }); const old = document.getElementById('howto'); if (old) old.remove(); R.paused = true; const d = document.createElement('div'); d.id = 'howto'; d.className = 'm3-card m3-tablet'; d.setAttribute('role', 'dialog');
+  const bare = String(c.he || '').replace(/[֑-ׇ]/g, ''), ord = String(c.he || '').indexOf(' · ') > 0 ? c.he.split(' · ') : null, para = bare.replace(/[^א-ת]/g, '').length > 9;
+  d.innerHTML = K.pill('now', 'How to do it') + (ord ? '<ol class="m3-order he" dir="rtl">' + ord.map((x) => '<li>' + E(x) + '</li>').join('') + '</ol>' : para ? '<p class="m3-hhe he" dir="rtl">' + E(c.he) + '</p>' : '<canvas width="' + (bare.length > 3 ? 384 : 220) + '" height="200"></canvas>') +
+    '<small>' + E(T.again) + '</small><p class="m3-line"><b>' + E(c.line) + '</b></p>' + K.main(WORDS.tryAgain || 'Try again', 'data-m3="howto"');
+  UI.appendChild(d); const cvs = d.querySelector('canvas'); if (cvs) spotDraw(cvs, c); if (c.clip) AU.clip(c.clip); try { d.querySelector('.tlk-main').focus({ preventScroll: true }); } catch (e) { /* fine */ } }
+function spotDraw(c, card) { const x = c.getContext('2d'), W = c.width, H = c.height; let fs = Math.round(H * 0.62); x.textAlign = 'center'; x.direction = 'rtl'; x.font = '700 ' + fs + 'px MD3Heb, serif';
+  const w0 = x.measureText(card.he).width; if (w0 > W * 0.92) { fs = Math.max(12, Math.floor(fs * W * 0.92 / w0)); x.font = '700 ' + fs + 'px MD3Heb, serif'; }
+  const m = x.measureText(card.he), l = W / 2 - m.actualBoundingBoxLeft, r = W / 2 + m.actualBoundingBoxRight, base = H * 0.72, top = base - m.actualBoundingBoxAscent, bot = base + m.actualBoundingBoxDescent;
+  if (card.spot) { const px = r - card.spot[0] * (r - l), py = top + card.spot[1] * (bot - top), g = x.createRadialGradient(px, py, 2, px, py, W * 0.2); g.addColorStop(0, 'rgba(255,200,50,.95)'); g.addColorStop(1, 'rgba(255,200,50,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  x.fillStyle = '#3B1F0A'; x.fillText(card.he, W / 2, base); }
+
+/* ---------------- taps, keys, swipes ---------------- */
+document.addEventListener('pointerdown', () => { S.acted = true; }, true); document.addEventListener('keydown', () => { S.acted = true; }, true);
+UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-m3]'); if (!b || b.disabled) return; AU.init(); AU.resume(); AU.click(); const a = b.getAttribute('data-m3');
+  if (a === 'snd') { S.sound = !S.sound; AU.mute(!S.sound); toolsDraw(); post({ t: 'sound', on: S.sound }); return; }
+  if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; if (!S.p.r0) S.p.r0 = S.rn; save(); ask(['dash-ride-' + S.rn]); setRunner(S.rn, D); return title(); }
+  if (a === 'play') { VQ.clear(); return S.p.pl || S.stand ? startLevel(LE.current(S.p)) : placeIntro(); }
+  if (a === 'place') return startPlace();
+  if (a === 'worlds') return worlds();
+  if (a === 'world') return levels(b.getAttribute('data-id'));
+  if (a === 'lv' || a === 'again') { const id = b.getAttribute('data-id'); if (!LE.open(S.p, id) || !playable(id)) return; S.p.cur = id; save(); VQ.clear(); return startLevel(id); }
+  if (a === 'back') return title();
+  if (a === 'calm') { S.focus = !S.focus; S.p.fm = S.focus ? 1 : 0; save(); return title(); }
+  if (a === 'fix') { VQ.clear(); return startFix(); }
+  if (a === 'daily') { VQ.clear(); return startDaily(); }
+  if (a === 'story') { const g = S.storyGo; S.storyGo = null; if (g) g(); return; }
+  if (a === 'next') { if (S.meetNext) S.meetNext(); return; }
+  if (a === 'hearit') { AU.clip(b.getAttribute('data-clip')); return; }
+  if (a === 'howto') { const d = document.getElementById('howto'); if (d) d.remove(); R.paused = false; return; }
+  if (a === 'go') { steer(0); return; }
+  if (a === 'close') return post({ t: 'close' });
+});
+function placeIntro() { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.place) + '</p><div class="m3-row">' + K.main(WORDS.start || 'Start', 'data-m3="place"') + '</div></div>' + toolsHtml() + '</div>', 'placeintro'); say(T.place); }
+document.addEventListener('keydown', (e) => { AU.init(); AU.resume(); const k = e.key;
+  if (k === 'Escape') { e.preventDefault(); post({ t: 'close' }); return; }
+  if (S.screen !== 'run' || R.paused) return;
+  if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); steer(-1); } else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); steer(1); }
+  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); steer(0); } });
+let P0 = null;
+STAGE.addEventListener('pointerdown', (e) => { AU.init(); AU.resume(); S.touch = e.pointerType === 'touch'; P0 = { x: e.clientX, y: e.clientY, t: Date.now() }; });
+STAGE.addEventListener('pointerup', (e) => { if (!P0 || S.screen !== 'run' || R.paused) { P0 = null; return; } const dx = e.clientX - P0.x, dy = e.clientY - P0.y, dt = Date.now() - P0.t; P0 = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return steer(dx > 0 ? 1 : -1); if (dy < -40) return steer(0);
+  if (dt < 500 && Math.abs(dx) < 15 && Math.abs(dy) < 15) { const third = e.clientX < innerWidth / 3 ? -1 : e.clientX > innerWidth * 2 / 3 ? 1 : 0; steer(third); } });
+
+/* ---------------- the loop ---------------- */
+let last = performance.now(), fpsAcc = 0, fpsN = 0, lowT = 0, highT = 0; const TEST = { fixed: false, steps: 1, auto: null, autoPlan: '' };
+function frame(now) {
+  requestAnimationFrame(frame); let rdt = Math.min(0.05, (now - last) / 1000); last = now; if (TEST.fixed) rdt = 1 / 60;
+  fpsAcc += (now - (frame.p || now)) / 1000; frame.p = now; fpsN++;
+  if (fpsAcc > 1) { V.fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0;
+    if (!TEST.fixed) { if (V.fps < 45) { if (++lowT > 1) { lowT = 0; if (V.scale > 0.8) { V.scale = Math.max(0.75, V.scale - 0.15); resize(); } else if (V.q > 0) setQuality(V.q - 1); } } else lowT = 0;
+      if (V.fps > 58 && V.q < 2) { if (++highT > 6) { highT = 0; setQuality(V.q + 1); } } else highT = 0; } }
+  if (R.slowT > 0) { R.slowT -= rdt; R.timeScale = lerp(R.timeScale, 0.3, 1 - Math.exp(-rdt * 10)); } else R.timeScale = lerp(R.timeScale, 1, 1 - Math.exp(-rdt * 4));
+  const dt = rdt * R.timeScale, n = TEST.steps;
+  for (let k = 0; k < n; k++) { autopilot(); update(dt); runTick(dt); }
+  draw(dt * n, rdt * n); composer.render(rdt);
+}
+const lerp = (a, b, t) => a + (b - a) * t;
+/* the run's own clock: the storm, quick reads, slow motion on a big streak */
+function runTick(dt) {
+  if (!RC || RC.ended || R.paused || R.mode !== 'run') { if (R.mode !== 'run') AU.windOff(); return; }
+  if (RC.stormOn && RC.n > 0 && RC.phase !== T.gold && RC.phase !== T.boss && !R.ended) { R.storm = Math.min(1, R.storm + dt * (RC.esc ? 0.05 : 0.035)); if (R.storm >= 1) stormHit(); const sk = Math.round(R.storm * 5); if (sk !== RC.sk) { RC.sk = sk; hud(); } }
+  AU.wind(RC.stormOn ? R.storm : 0.1);
+  if (COLLAPSE.on) { const want = P.z + (P.fall > 0 ? 6 : 2.6); COLLAPSE.z = want > COLLAPSE.z ? want : Math.max(want, COLLAPSE.z - dt * 18); if (Math.random() < dt * 2.5) { AU.creak(); if (Math.random() < 0.4) AU.thud(); } if (!S.reduce && Math.random() < dt * 3) shake(0.12); }
+  const w = curWall(); if (w && w.G && !w.quick && !RC.focus) { const dist = P.z - (w.z + WT / 2), r = w.doors.find((d) => d.right); if (dist > 28 && dist < 34 && r && P.lane === r.lane && w.part === 0 && !w.spec.shuffle) w.quick = 1; }
+  if (RC.combo && RC.combo % 5 === 0 && RC.slowAt !== RC.combo && !S.reduce && !RC.focus) { RC.slowAt = RC.combo; R.slowT = 0.9; }
+}
+/* the self-playing boy (tests and the preview only): R = right door, W = a wrong door first */
+function autopilot() {
+  if (!TEST.auto || !R.on || R.paused || P.fall > 0) { if (TEST.auto && R.paused) { const h = document.getElementById('howto'); if (h) { h.remove(); R.paused = false; } } return; }
+  const w = curWall(); let want = null;
+  if (w && w.z > P.z - 40) { const G = w.G, idx = G ? RC && RC.n : 0, plan = TEST.autoPlan[idx] || 'R', r = w.doors.find((d) => d.right);
+    if (plan === 'W' && !G.answered) { const o = w.doors.find((d) => !d.right); want = o ? o.lane : r.lane; } else want = r ? r.lane : 1; if (R.wait) steer(0); }
+  else { const c = R.chests.find((q) => !q.done && q.z < P.z && q.z > P.z - 30 && q.c.right); if (c) want = c.lane; else { const o = R.orbs.find((q) => !q.got && q.z < P.z - 3 && q.z > P.z - 26); if (o) want = o.x < -LANE / 2 ? 0 : o.x > LANE / 2 ? 2 : 1; } }
+  const rk = R.rocks.find((q) => !q.hit && q.z < P.z - 1 && q.z > P.z - 6 && Math.abs(q.x - P.x) < 1.2); if (rk && !P.air && rk.z > P.z - 4.4) steer(0);
+  if (want != null && P.lock < 0) { if (want < P.lane) steer(-1); else if (want > P.lane) steer(1); }
+}
+addEventListener('resize', () => { if (renderer) resize(); });
+
+/* ---------------- for the tests and the preview (made-up boys only) ---------------- */
+window.MD3 = { S, R, P, T, V, get RC() { return RC; }, D, LE, title, worlds, levels, startLevel, startFix, startDaily, startPlace, meetNext: () => S.meetNext && S.meetNext(),
+  auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
+  ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
+  wall: () => curWall(), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };
