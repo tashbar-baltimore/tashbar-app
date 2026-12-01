@@ -1,0 +1,65 @@
+id: C23.B2.10
+title: A Perch for a Crow
+grade: 3
+kind: chapter
+book: The Shabbos Street Club and the Clock Tower Mystery
+chapter: 10
+topic: The Shabbos Street Club
+source: original
+pic: g3-clock-cover.webp
+---
+[pic: g3-clock-c10.webp]
+That evening, the whole club squeezed into Zeidy's workshop. It was the best room on Shabbos Street. Clocks covered every wall: cuckoo clocks, kitchen clocks, a grandfather clock taller than Zeidy, and a tiny gold watch under a glass dome. All of them ticked together, like a room full of quiet hearts.
+
+"Two problems," said Naftali, standing at the workbench with the case notebook. "Problem one. The old gear is worn. Problem two. The crow likes to sit on the long hand."
+
+"And we don't want to hurt the crow," said Avi.
+
+"And we don't want to hurt the crow," Naftali agreed, and he wrote that down too, and underlined it twice.
+
+Shimon cleared his throat. Everyone turned to look, because Shimon almost never cleared his throat.
+
+"In my notebook I wrote that you were both a little right," he said. "Naftali is right that the clock has to work. Avi is right that the crow did nothing wrong. So we do both. We fix the gear. And we give the crow a better place to sit."
+===
+"A perch," said Naftali. His eyes lit up. "Its own perch! Right next to the clock, in the same sun, so it likes the perch better than the hand."
+
+"A little higher than the hand," said Chaim, flipping open the bird book. "Listen. Crows like a perch where they can see far in every direction."
+
+"And it should feel like a real branch," added Avi. "Not a smooth stick. Something its toes can hold."
+
+Dovid had an idea too. "And it should have a little roof, in case it rains," he said. Then he thought about it. "Wait. It only comes when it's sunny. Never mind." Everybody laughed, and Dovid laughed hardest.
+
+Naftali drew while they talked. A short, thick oak branch, the kind that falls in the park after a storm. A strong metal bracket to hold it, fixed to the stone ledge beside the little round window. The branch sticking out into the late sun, just above where the long hand passes at a quarter past.
+
+Avi drew a crow sitting on it. This time he drew it big.
+===
+While the boys planned the perch, Zeidy sat at his own bench under a bright lamp. In his hand was a flat circle of shiny brass, the size of a cookie.
+
+"What is that, Zeidy?" asked Naftali.
+
+"This," said Zeidy, "will be the new gear." He held it up to the light. "Right now it is only a circle. I must cut sixty teeth around the edge. Each tooth must be exactly the same, or the clock will limp like a man with one long leg."
+
+He showed them how. He fixed the brass circle in a little vise. With a fine saw and a tiny file, he cut one tooth. Then he turned a wheel on the side of the vise, click, exactly one notch, and cut the next tooth. Click. File. Click. File.
+
+"Sixty times?" asked Dovid. "That will take all night."
+
+"It will take two nights," said Zeidy, smiling. "Good work is never quick. But it lasts."
+===
+The boys watched for a long time. The workshop clocks ticked. The brass shavings fell onto the bench like tiny golden snowflakes.
+
+"Zeidy," said Naftali quietly, "forty years ago, did you make the old gear too?"
+
+Zeidy stopped filing. He looked at Naftali over his glasses. "I did," he said. "That old gear rang the clock for forty years. Every Shabbos, every Yom Tov, every chasunah on this street. It worked very hard." He patted the new brass circle gently. "Now it can rest. And this one will take its place."
+
+On the way home, the boys walked past the dark shul. The tower stood tall against the stars, its clock still stopped at a quarter past four.
+
+"On Tuesday," said Naftali, "Reb Shloime will help us put up the perch. And Zeidy will put in the new gear."
+
+"And then we'll see," said Shimon, "if the crow likes its new home."
+
+Chanukah was only three days away.
+--- words
+bracket: a strong piece of metal that holds something up on a wall
+vise: a tool that holds something tightly while you work on it
+shavings: thin curly bits cut off from wood or metal
+chasunah: a wedding
