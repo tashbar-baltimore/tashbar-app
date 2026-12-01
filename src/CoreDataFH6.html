@@ -15,15 +15,15 @@
       practice:[
         {t:'sort', q:'Which team makes the aw sound in the word?', bins:[{id:'aw',label:'aw'},{id:'au',label:'au'},{id:'al',label:'al'}], items:[{label:'hawk',bin:'aw'},{label:'draw',bin:'aw'},{label:'Shaul',bin:'au'},{label:'August',bin:'au'},{label:'ball',bin:'al'},{label:'wall',bin:'al'}], h:'Look for the two letters that say aw.'},
         {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['hawk','a big bird with sharp eyes'],['chalk','a soft stick to draw with'],['August','a summer month']], h:'Think back to the book.'},
-        {t:'order', q:'Put the story in order.', tiles:['Dov kicks the ball over the wall.','Shmuli sees Shaul draw a hawk.','Shaul gives the ball back.','Shaul kicks the ball over the wall.'], h:'What happened first? What happened last?'},
+        {t:'order', q:'Put the story in order.', tiles:['Dov kicks the ball over the wall.','Shmuli looks through a crack in the wall.','Shaul gives the ball back.','Shaul kicks the ball over the wall.'], h:'What happened first? What happened last?'},
         {t:'spotall', q:'Tap every word that has aw, au or al.', cells:[{label:'lawn',ok:true},{label:'tall',ok:true},{label:'Shaul',ok:true},{label:'Hop',ok:false},{label:'big',ok:false},{label:'wall',ok:true}], h:'Look for the aw sound in each word.'},
         {t:'pairs', q:'Who said it in the book?', pairs:[['Shmuli','That was my best ball.'],['Dov','Let\'s call him.'],['Shaul','I am Shaul.']], h:'Think about who was talking.'},
         {t:'spotall', q:'Tap every word that rhymes with ball.', cells:[{label:'tall',ok:true},{label:'wall',ok:true},{label:'small',ok:true},{label:'hawk',ok:false},{label:'lawn',ok:false},{label:'chalk',ok:false}], h:'Say each word. Does it end like ball?'}
       ],
       check:[
-        {q:'Where did Dov\'s big kick send the ball?', o:['over the tall wall','into a pond','under a bench']},
+        {q:'Where did the ball land after Dov\'s big kick?', o:['in the yard next door','in a pond','under a bench']},
         {q:'What was Shaul drawing on the path?', o:['a hawk','a ball','a wall']},
-        {t:'order', q:'Put the book in order.', tiles:['Dov kicks the ball over the wall.','Shmuli sees Shaul draw a hawk.','Shaul gives the ball back.','Shaul kicks the ball over the wall.'], h:'What happened first? What happened last?'}
+        {t:'pairs', q:'Who did what in the book?', chk:true, pairs:[['Dov','asked who lives there'],['Shmuli','looked in a crack in the wall'],['Shaul','held up the ball and gave it back']], h:'Think about each boy.'}
       ],
       re:[
         {q:'Which word has the letters au?', o:['August','lawn','tall']},
@@ -47,7 +47,7 @@
       check:[
         {q:'What was under each plate?', o:['a blue card','a plum','a spoon']},
         {q:'What did Pita do to clue three?', o:['He chewed it.','He hid it.','He read it.']},
-        {t:'order', q:'Put the book in order.', tiles:['The boys find blue cards under the plates.','Pita chews clue three.','The boys look in the shed and the truck.','Pita leads them to the red barn.'], h:'What happened first? What happened last?'}
+        {t:'sort', q:'Where did the boys look for the chewed clue?', chk:true, bins:[{id:'y',label:'They looked here'},{id:'n',label:'They did not look here'}], items:[{label:'the shed',bin:'y'},{label:'the truck',bin:'y'},{label:'the hay',bin:'y'},{label:'Zeidy\'s boots',bin:'y'},{label:'the pond',bin:'n'},{label:'the roof',bin:'n'},{label:'the well',bin:'n'}], h:'Think of the page where they searched.'}
       ],
       re:[
         {q:'Which word has the letters ui?', o:['juice','blue','new']},
@@ -63,7 +63,7 @@
       practice:[
         {t:'sort', q:'Which team says air in the word?', bins:[{id:'air',label:'air'},{id:'are',label:'are'},{id:'ear',label:'ear'}], items:[{label:'chair',bin:'air'},{label:'stairs',bin:'air'},{label:'stared',bin:'are'},{label:'care',bin:'are'},{label:'bear',bin:'ear'},{label:'pear',bin:'ear'}], h:'Look for the letters that say air.'},
         {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['stairs','steps that go up from one floor to the next'],['giant','very, very big'],['slippers','soft shoes you wear in the house']], h:'Think back to the book.'},
-        {t:'order', q:'Put the story in order.', tiles:['Eli hears a creak on the stairs.','A big brown shape comes up.','Shmuli grabs the pear.','Abba clicks on the light.'], h:'What happened first? What happened last?'},
+        {t:'order', q:'Put the story in order.', tiles:['Eli hears a creak on the stairs.','A big brown shape comes up.','Shmuli grabs something for the bear.','Abba clicks on the light.'], h:'What happened first? What happened last?'},
         {t:'spotall', q:'Tap every word that has air, are or ear.', cells:[{label:'chair',ok:true},{label:'stared',ok:true},{label:'bear',ok:true},{label:'Hop',ok:false},{label:'door',ok:false},{label:'pear',ok:true}], h:'Look for the air sound in each word.'},
         {t:'pairs', q:'Who said it in the book?', pairs:[['Eli','A bear on our stairs!'],['Shmuli','Who is there?'],['Abba','This bear is a surprise.']], h:'Think about who was talking.'},
         {t:'spotall', q:'Tap every word that rhymes with chair.', cells:[{label:'pear',ok:true},{label:'bear',ok:true},{label:'there',ok:true},{label:'stared',ok:false},{label:'door',ok:false},{label:'bed',ok:false}], h:'Say each word. Does it end like chair?'}
@@ -71,7 +71,7 @@
       check:[
         {q:'Why could Eli not sleep?', o:['Tomorrow was his birthday.','He was cold.','He was hungry.']},
         {q:'What did Shmuli grab to give the bear?', o:['the pear','a chair','his glasses']},
-        {t:'order', q:'Put the book in order.', tiles:['Eli hears a creak on the stairs.','A big brown shape comes up.','Shmuli grabs the pear.','Abba clicks on the light.'], h:'What happened first? What happened last?'}
+        {t:'pairs', q:'Who said each line?', chk:true, pairs:[['Eli','A bear on our stairs!'],['Shmuli','Who is there?'],['Abba','This bear is a surprise.']], h:'Think about who was talking.'}
       ],
       re:[
         {q:'Which word has the letters are?', o:['stared','chair','bear']},
@@ -93,9 +93,9 @@
         {t:'spotall', q:'Tap every word that is two small words in one.', cells:[{label:'campout',ok:true},{label:'sunrise',ok:true},{label:'cupcake',ok:true},{label:'flashlight',ok:true},{label:'tent',ok:false},{label:'blanket',ok:false}], h:'Cut the word in two. Are both parts real words?'}
       ],
       check:[
-        {q:'What did Dov plan for the boys?', o:['a campout','a trip to the zoo','a bike race']},
-        {q:'What went wrong with the tent?', o:['The tent falls down, flop!','The tent flies away.','The tent stays up all night.']},
-        {t:'order', q:'Put the book in order.', tiles:['Dov asks the boys to a campout.','The tent falls down, flop!','Hop thumps to wake Shmuli.','The boys watch the sun come up.'], h:'What happened first? What happened last?'}
+        {q:'What was Dov\'s plan for the morning?', o:['to watch the sun come up','to go to the zoo','to ride bikes']},
+        {q:'What went wrong with the tent?', o:['It fell down more than once.','It flew away.','It got a big hole.']},
+        {t:'spotall', q:'Tap everyone who got stuck in the tent.', chk:true, cells:[{label:'Eli',ok:true},{label:'Hop',ok:true},{label:'Dov',ok:false},{label:'Shmuli',ok:false},{label:'Dov\'s Abba',ok:false}], h:'Think of the two times the tent fell.'}
       ],
       re:[
         {q:'Which long word has a silent e?', o:['inside','campout','sleeping']},
@@ -117,9 +117,9 @@
         {t:'spotall', q:'Tap every word with a double letter before -le.', cells:[{label:'puddle',ok:true},{label:'little',ok:true},{label:'giggle',ok:true},{label:'wiggle',ok:true},{label:'Pickle',ok:false},{label:'turtle',ok:false}], h:'Look for two of the same letter right before le.'}
       ],
       check:[
-        {q:'Where did Eli find the turtle?', o:['in a big puddle','in a pond','in a tub']},
-        {q:'Why did the boys call him Pickle?', o:['He is green and bumpy, like a pickle.','He loves to eat pickles.','He was found in a pickle jar.']},
-        {t:'order', q:'Put the book in order.', tiles:['Eli finds a turtle in a puddle.','The boys name the turtle Pickle.','Pickle is not in the tub!','Pickle paddles away in the pond.'], h:'What happened first? What happened last?'}
+        {q:'Why did Eli stand still?', o:['Something in the puddle began to wiggle.','He felt a raindrop.','He heard a bus.']},
+        {q:'Why did the boys call him Pickle?', o:['He looks like a pickle.','He loves to eat pickles.','He was found in a pickle jar.']},
+        {t:'pairs', q:'Who did what in the book?', chk:true, pairs:[['Eli','ran to the tub and called out'],['Abba','said a turtle needs a pond'],['Shmuli','saw Pickle at the back door']], h:'Think about each person.'}
       ],
       re:[
         {q:'Which word ends in consonant-le?', o:['wiggle','pond','boots']},
@@ -141,9 +141,9 @@
         {t:'spotall', q:'Tap every word that ends in dge.', cells:[{label:'bridge',ok:true},{label:'edge',ok:true},{label:'badge',ok:true},{label:'ledge',ok:true},{label:'catch',ok:false},{label:'sketch',ok:false}], h:'Look for d, g, e at the end.'}
       ],
       check:[
-        {q:'Why did Rabbi Gold give Shmuli a badge?', o:['He read ten books.','He won a race.','He drew a hawk.']},
-        {q:'Where did the badge land?', o:['on a ledge above the water','in the creek','on the road']},
-        {t:'order', q:'Put the book in order.', tiles:['Shmuli gets a gold star badge.','The badge slips onto a ledge.','Shaul sketches a plan.','Shmuli scoops the badge up.'], h:'What happened first? What happened last?'}
+        {q:'Why did Rabbi Gold give Shmuli a badge?', o:['For reading so much.','For winning a race.','For drawing a hawk.']},
+        {q:'Why could Dov not reach the badge?', o:['It was too far down.','It was in his pocket.','He did not look.']},
+        {t:'sort', q:'Was it before or after the badge fell?', chk:true, bins:[{id:'b',label:'Before it fell'},{id:'a',label:'After it fell'}], items:[{label:'Rabbi Gold gave Shmuli a star',bin:'b'},{label:'The class clapped',bin:'b'},{label:'The boys walked over the bridge',bin:'b'},{label:'Dov tried to reach it',bin:'a'},{label:'Shaul made a sketch',bin:'a'},{label:'A frog sat on the badge',bin:'a'}], h:'Find the page where the badge fell.'}
       ],
       re:[
         {q:'Which word has the letters tch?', o:['sketch','badge','bridge']},
@@ -153,7 +153,7 @@
     'READ.LIT.L03.08':{name:'Book: Shmuli\'s Story',
       teach:[
         {q:'In Pickle, which letters make the last part?', o:['kle','ick','pic'], how:'Say pic-kle. The last part is kle.'},
-        {q:'In badge, what do the letters dge say?', o:['j','g','d'], how:'Say ba-dge. The dge at the end says j.'},
+        {q:'In chalk, what do the letters al say?', o:['aw','al as in pal','ay'], how:'Say ch-alk. The al in chalk says aw.'},
         {q:'Good readers picture the page. What do you picture for chapter 1?', o:['a class at their desks with pencils','a sunny beach','a bus in the snow'], how:'Read a page, then close your eyes. What do you see?'}
       ],
       practice:[
@@ -166,11 +166,11 @@
       ],
       check:[
         {q:'What did Rabbi Gold ask the class to make?', o:['a class book','a big tent','a map']},
-        {q:'Why could Shmuli not write his page at first?', o:['He had too many best things.','He lost his pencil.','He was sick.']},
-        {t:'order', q:'Put the book in order.', tiles:['Rabbi Gold asks for a page for the class book.','Shmuli cannot pick one best thing.','Shmuli decides to write about all of it.','The class cheers for his page.'], h:'What happened first? What happened last?'}
+        {q:'Why could Shmuli not write his page at first?', o:['He could not choose one.','He lost his pencil.','He was sick.']},
+        {t:'pairs', q:'Who said each line?', chk:true, pairs:[['Rabbi Gold','What a wonderful year.'],['Shmuli','I know!'],['Eli','Will I have a year like that?']], h:'Think about who was talking.'}
       ],
       re:[
-        {q:'Which word has tch or dge?', o:['badge','chalk','stub']},
+        {q:'Which word ends in consonant-le?', o:['Pickle','chalk','stub']},
         {q:'Which word is two small words put together?', o:['campout','erased','wrinkly']},
         {q:'What did Shmuli tell Eli at the end?', o:['Next year, you are in Grade 2.','You must write a book.','Hop will be in Grade 2.']}
       ]}

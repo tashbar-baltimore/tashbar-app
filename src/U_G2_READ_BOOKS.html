@@ -2,9 +2,11 @@
 /* U_G2_READ_BOOKS.html: Grade 2 chapter books "Shmuli in Grade 2", READ.LIT.L03.02-.08 (Round 2). Built by https://claude.ai/code/session_011aBuQrM6B2ZgAZp9bEKYLB
    ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here. Plan: docs/core-growth/G2-CHAPTER-BOOKS.md.
    Each book lesson sits right after the phonics lesson whose pattern the book uses (src/CoreDataF.js rows), and follows master prompt 5:
-     review (Try it 1, the pattern from the phonics lesson, in real words from the book), I do (a model of reading a pattern word, and of
-     picturing the page), we do (chapters 1 and 2 opened in the Reader with help one tap away), you do (chapter 3 alone, then find the
-     sentence that proves it, then the big moment: put the story's events in order, and for book 3 who said what), check (Show me).
+     review (Try it 1, the pattern from the phonics lesson, in real words from the book), I do (a think-aloud on reading a pattern word,
+     a think-aloud on picturing a page), we do (chapter 1 opened in the Reader, a "picture the page" tap, chapter 2 opened in the Reader),
+     you do (a second "picture the page" tap, chapter 3 alone, find the sentence that proves it, then the big moment: put the story's
+     events in order), check (Show me: a different tap kind in the third question). Hooks: .02 riddle, .03 odd one out, .04 did you know,
+     .05 you pick, .06 puzzle, .07 challenge, .08 look closely. Captions and alts never name the answer to a check question.
    The engine copy (teach, practice, check) is in src/CoreDataFH6.html. The cover and page pictures g2-<slug>-*.webp are ordered
    (docs/art-orders/QUEUE.md, G2-BOOKS-1..); until they arrive in art/ the opening shows the emoji.
    Why chapter 2 is a "we do" card and not a Try it: a lesson may use each Try it kind once, so "read" is once in the Try its: it is chapter 3, alone.
@@ -15,30 +17,33 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
   function photo(slug, name, alt, cap) { return { type: 'photo', id: 'g2-' + slug + '-' + name, file: 'g2-' + slug + '-' + name + '.webp', w: 1100, h: 825, alt: alt, cap: cap }; }
 
-  /* one book lesson: c = the lesson's own words and facts */
+  /* one book lesson: c = the lesson's own words and facts. Order (master prompt 5): review (the dictation, Try it 1), I do (a think-aloud on a pattern
+     word, a think-aloud on picturing a page), we do (chapter 1 then a picture tap, chapter 2), you do (the chapter 2 picture tap, chapter 3 alone,
+     the proof, the timeline), check. */
+  function tap(page, t) { return { type: 'listen', hear: t.hear, story: 'Listen to the page. Picture it in your head. Then tap the picture that fits.', q: 'Which picture fits page ' + page + '?', o: t.o, a: t.o[0], say: 'Tap the picture that fits the page.', how: ['Hear the page again.', 'Picture it in your head. Which one is it?'] }; }
   function book(id, c) {
     var T = c.texts;
     var play = [
       { review: true, type: 'dictation', story: c.reviewStory, hear: c.dictHear, w: c.dictW, extra: c.dictExtra,
         say: 'Build the sentence you hear.', how: ['Say each word slowly.', 'Find the team of letters in it.', c.dictEx] },
+      tap(c.t2page, c.t2),
       { type: 'read', text: T[2], story: 'Chapter 3 is the end. Read it all by yourself.',
         say: 'Read the last chapter. Picture each page.', how: ['Read every page.', 'Tap a blue word to hear it.'] },
       { type: 'proof', text: T[2], q: c.proofQ, proof: c.proof, look: c.proofLook,
-        say: 'Find the sentence that proves it.', how: c.proofHow }
+        say: 'Find the sentence that proves it.', how: c.proofHow },
+      { type: 'timeline', m: photo(c.slug, c.tlPic, c.tlAlt, c.tlCap), q: c.tlQ,
+        start: c.tlStart, end: c.tlEnd, cards: ['First', 'Next', 'Then', 'Last'], show: [[c.tl[0][0], 0]], events: c.tl.slice(1),
+        say: 'Put each event in its place, in order.', how: ['Find the first event. It starts the book.', 'The last event is how the book ends.'] }
     ];
-    if (c.who) play.push({ type: 'storymap', pic: '🗣️', q: c.who.q, slots: c.who.slots, cards: c.who.cards, extra: c.who.extra,
-      say: 'Tap who said each line.', how: ['Think of the page. Who is talking?', c.who.ex || 'Like this: "Hello!" in Shaul Can Draw is said by Shmuli.'] });
-    play.push({ type: 'timeline', m: photo(c.slug, c.tlPic, c.tlAlt, c.tlCap), q: c.tlQ,
-      start: c.tlStart, end: c.tlEnd, cards: ['First', 'Next', 'Then', 'Last'], show: [[c.tl[0][0], 0]], events: c.tl.slice(1),
-      say: 'Put each event in its place, in order.', how: ['Find the first event. It starts the book.', 'The last event is how the book ends.'] });
     L(id, {
       band: 'B23', style: 'build', flow: 'explicit', pic: c.pic,
       today: c.today, bridge: c.bridge, why: c.why,
-      hook: { kind: c.hookKind || 'predict', pic: c.pic, m: photo(c.slug, 'cover', c.coverAlt, c.coverCap), t: c.hookT, q: c.hookQ, o: c.hookO, pay: c.hookPay },
+      hook: { kind: c.hookKind, pic: c.pic, m: photo(c.slug, c.hookPic || 'cover', c.coverAlt, c.coverCap), t: c.hookT, q: c.hookQ, o: c.hookO, pay: c.hookPay },
       learn: [
         { t: c.l0t, m: { type: 'tiles', w: c.l0w, hi: [c.l0hi] } },
-        { t: 'Good readers *picture* the page. ' + c.l1t, m: photo(c.slug, c.l1pic, c.l1alt, c.l1cap) },
+        { t: c.l1t, m: photo(c.slug, c.l1pic, c.l1alt, c.l1cap) },
         { t: 'Now read *chapter* 1. Tap a word for help.', act: { type: 'read', text: T[0], say: 'Read chapter 1. Picture each page.', how: ['Tap a blue word to hear it.', 'Stop after each page. Picture it.'] } },
+        { t: 'Now *picture* page ' + c.t1page + '.', act: tap(c.t1page, c.t1) },
         { t: 'Read *chapter* 2. ' + c.l3t, act: { type: 'read', text: T[1], say: 'Read chapter 2. Picture each page.', how: ['Tap a blue word to hear it.', 'Look for the pattern words.'] } }
       ],
       play: play,
@@ -46,104 +51,110 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     });
   }
 
-  /* .02 Shaul Can Draw: aw, au, al (builds on READ.LV.L03.03 Saw, Haul, Ball). Checked against F.G2.01.1-3. */
+
+  /* .02 Shaul Can Draw: aw, au, al (builds on READ.LV.L03.03 Saw, Haul, Ball). Checked against F.G2.01.1-3. Hook: riddle. */
   book('READ.LIT.L03.02', {
-    slug: 'draw', pic: '🖍️', texts: ['F.G2.01.1', 'F.G2.01.2', 'F.G2.01.3'],
+    slug: 'draw', pic: '🖍️', texts: ['F.G2.01.1', 'F.G2.01.2', 'F.G2.01.3'], hookKind: 'riddle',
     today: 'I can read a book with aw, au and al',
     bridge: 'READ.LV.L03.03',
     why: 'Now you can read a whole book yourself, with the words you just learned.',
-    coverAlt: 'Two boys with a ball on a lawn, a tall brick wall, and a boy with chalk peeking over it', coverCap: 'Shaul Can Draw',
-    hookT: 'A ball flies over a tall wall.', hookQ: 'Who is on the other side?', hookO: ['a boy with chalk', 'a big dog', 'a tall hawk'],
-    hookPay: 'A boy named *Shaul*! You read his book now.',
-    l0t: 'The team *aw* says aw. L-aw-n: lawn!', l0w: ['l', 'aw', 'n'], l0hi: 1,
-    l1t: 'See the lawn, the ball, and Hop.', l1pic: 'c1p1', l1alt: 'Two boys play ball on a lawn while a white bunny sits on the grass', l1cap: 'Picture page 1',
+    coverAlt: 'Two boys with a ball on a sunny lawn, a tall brick wall, and a boy with chalk looking through a gap', coverCap: 'Shaul Can Draw',
+    hookT: 'I am soft. I touch the grass. A bunny hops on four of me.', hookQ: 'What am I?', hookO: ['a paw', 'a wing', 'a tail'],
+    hookPay: 'A *paw*! It has the *aw* team. Watch for *aw* words.',
+    l0t: 'I see *aw* in lawn. Aw says aw. I blend: l, aw, n. Lawn!', l0w: ['l', 'aw', 'n'], l0hi: 1,
+    l1t: 'I read: "Hop sat on the grass." I stop. I *picture* a bunny on green grass.', l1pic: 'c1p1', l1alt: 'Two boys play ball on a lawn while a white bunny sits on the grass', l1cap: 'Picture page 1',
+    t1page: 4, t1: { hear: 'The boys stood by the wall. It was too tall to get over. Then a small sound came from the wall. Scrape, scrape, scrape.', o: ['Two boys listen close to a tall wall', 'Two boys climb a tall tree', 'Two boys swim in a pool'] },
+    t2page: 1, t2: { hear: 'Shmuli found a crack in the wall. He looked in. He saw a boy with a box of chalk.', o: ['A boy peeks through a crack in a wall', 'A boy digs a hole in the sand', 'A boy hangs from a roof'] },
     l3t: 'What does Shmuli see?',
     reviewStory: 'Remember the lawn and the wall? Build this sentence with aw and al words.',
     dictEx: 'Like this: "l-aw-n" is lawn.',
     dictHear: 'Dov saw the ball go over the tall wall.', dictW: ['Dov', 'saw', 'the', 'ball', 'go', 'over', 'the', 'tall', 'wall.'], dictExtra: ['sow', 'tal'],
     proofQ: 'Shaul can draw. What can he not do? Find the sentence.', proof: 'kick at all', proofLook: 'what Shaul cannot do',
     proofHow: 'Find the page where Shaul looks down. What does he say he can not do?',
-    tlPic: 'c3p3', tlAlt: 'A boy kicks a ball high over a tall wall', tlCap: 'Shaul kicks it!',
-    tlQ: 'Put the book in order. Start with the lawn.',
-    tlStart: 'The ball is on the lawn', tlEnd: 'Back to the lawn',
-    tl: [['Dov kicks the ball over the wall.'], ['Shmuli sees Shaul draw a hawk.', 1, 'Chapter 2. He looks in a crack in the wall.'], ['Shaul gives the ball back.', 2, 'Chapter 2, at the end. He is kind.'], ['Shaul kicks the ball over the wall.', 3, 'Chapter 3. Now Shaul kicks it.']],
+    tlPic: 'c1p4', tlAlt: 'Two boys press their ears to a tall brick wall while a bunny listens too', tlCap: 'Listening at the wall',
+    tlQ: 'Put the book in order. Start with the play.',
+    tlStart: 'The boys play ball', tlEnd: 'Shaul has his turn',
+    tl: [['Dov kicks the ball over the wall.'], ['Shmuli looks through a crack in the wall.', 1, 'He wants his ball back.'], ['Shaul gives the ball back.', 2, 'Shmuli says thank you.'], ['Shaul kicks the ball over the wall.', 3, 'Now it is his turn to play.']],
     done: 'You read a whole *chapter* book with aw, au and al! You pictured it and proved it.'
   });
   HOW('READ.LIT.L03.02', {
-    'Where did Dov\'s big kick send the ball?': 'Think of chapter 1. Where did it land?\nLike this: a ball that goes up and over a fence.',
-    'What was Shaul drawing on the path?': 'Think of chapter 2. What was on the path?\nLook at what had long wings.',
-    'Put the book in order.': 'Find the first event. Find the last.\nThen fill the middle.',
+    'Where did the ball land after Dov\'s big kick?': 'Think of chapter 1. Find where the ball went.\nLike this: a kite that hits a roof lands up on the roof.',
+    'What was Shaul drawing on the path?': 'Think of chapter 2. Find the page about drawing.\nLike this: "Moshe drew a big boat." Moshe drew a boat.',
+    'Who did what in the book?': 'Think of each boy. Match him to one thing he did.\nLike this: in The Blue Clues, Eli is the one who grabbed the card.',
     'Which word has the letters au?': 'Look at each word. Find a, then u next to it.\nLike this: "sauce" has au.',
-    'Why did Shaul say, "I know a boy who lives there"?': 'Where did the ball land? Who lives there?\nThink: he kicked it over the wall.',
+    'Why did Shaul say, "I know a boy who lives there"?': 'Think of where the ball went. Who lives there?\nLike this: if a ball goes to Dani\'s yard, Dani can say "I know where it is."',
     'In chalk, what do the letters al say?': 'Say chalk slowly. Listen to the middle.\nLike this: "talk" has the same sound.'
   });
 
-  /* .03 The Blue Clues: ew, ue, ui (builds on READ.LV.L03.04 Blue Moon Team). Checked against F.G2.02.1-3. */
+  /* .03 The Blue Clues: ew, ue, ui (builds on READ.LV.L03.04 Blue Moon Team). Checked against F.G2.02.1-3. Hook: odd one out. */
   book('READ.LIT.L03.03', {
-    slug: 'clue', pic: '🔵', texts: ['F.G2.02.1', 'F.G2.02.2', 'F.G2.02.3'],
+    slug: 'clue', pic: '🔵', texts: ['F.G2.02.1', 'F.G2.02.2', 'F.G2.02.3'], hookKind: 'oddone',
     today: 'I can read a book with ew, ue and ui',
     bridge: 'READ.LV.L03.04',
     why: 'You can read a whole book yourself now, with the oo words you know.',
-    coverAlt: 'Two boys run with blue cards on a farm while a gray donkey chews one', coverCap: 'The Blue Clues',
-    hookT: 'A blue card is under each plate. A hungry donkey is near.', hookQ: 'Who will chew a clue?', hookO: ['Pita the donkey', 'a cow', 'a goat'],
-    hookPay: '*Pita* does! A clue is a hint. Read the book!',
-    l0t: 'The team *ue* says oo. Bl-ue: blue!', l0w: ['bl', 'ue'], l0hi: 1,
-    l1t: 'See the plates and the blue cards.', l1pic: 'c1p1', l1alt: 'Two boys at a farm table with a blue card under each plate', l1cap: 'Picture page 1',
+    coverAlt: 'Two boys run across a sunny farm with cards in their hands, a gray donkey in the middle and a red barn behind', coverCap: 'The Blue Clues',
+    hookT: 'Say all three words. Listen to the end of each.', hookQ: 'Which word is the odd one out?', hookO: ['flew', 'grew', 'boat'],
+    hookPay: '*Boat* is the odd one. *Flew* and *grew* both say oo!',
+    l0t: 'I see *ue* in clue. Ue says oo. I blend: cl, ue. Clue!', l0w: ['cl', 'ue'], l0hi: 1,
+    l1t: 'I read: "A clue hunt!" I stop. I *picture* a boy bouncing with joy.', l1pic: 'c1p2', l1alt: 'A boy holds up a card at a farm table while another boy cheers', l1cap: 'Picture page 2',
+    t1page: 3, t1: { hear: 'They ran to the fruit trees. A blue card hung on a branch. Eli grabbed it.', o: ['A boy grabs a card from a tree branch', 'A boy picks up a rock from the road', 'A boy swims to a boat'] },
+    t2page: 4, t2: { hear: 'Eli sat on a hay bale. "We will never find it," he said.', o: ['A sad boy sits on a hay bale', 'A happy boy dances on a roof', 'A tired boy naps in a boat'] },
     l3t: 'What happens to the clue?',
     reviewStory: 'Remember the blue clues? Build this sentence with ew, ue and ui words.',
     dictEx: 'Like this: "bl-ue" is blue.',
     dictHear: 'Pita chewed a blue clue.', dictW: ['Pita', 'chewed', 'a', 'blue', 'clue.'], dictExtra: ['blew', 'cloo'],
     proofQ: 'What was in the new wagon? Find the sentence.', proof: 'full of fruit and juice', proofLook: 'what was in the wagon',
     proofHow: 'Find the page about the wagon. What was the wagon full of?',
-    tlPic: 'c3p2', tlAlt: 'A new blue wagon with a red tie, full of fruit and juice inside a barn', tlCap: 'The new blue wagon',
+    tlPic: 'c2p4', tlAlt: 'A sad boy sits on a hay bale with another boy beside him', tlCap: 'On the hay bale',
     tlQ: 'Put the book in order. Start with the plates.',
-    tlStart: 'Blue cards under the plates', tlEnd: 'The wagon is found',
-    tl: [['The boys find blue cards under the plates.'], ['Pita chews clue three.', 1, 'Chapter 1, at the end. Pita is at his pen.'], ['The boys look in the shed and the truck.', 2, 'Chapter 2. They search for the chewed clue.'], ['Pita leads them to the red barn.', 3, 'Chapter 3. Pita smells something sweet.']],
+    tlStart: 'The clue hunt starts', tlEnd: 'The hunt ends in the barn',
+    tl: [['The boys find blue cards under the plates.'], ['Pita chews clue three.', 1, 'He is at his pen.'], ['The boys look in the shed and the truck.', 2, 'They search for the chewed clue.'], ['Pita leads them to the red barn.', 3, 'He smells something sweet.']],
     done: 'You read a whole *chapter* book with ew, ue and ui! You put the clues in order.'
   });
   HOW('READ.LIT.L03.03', {
-    'What was under each plate?': 'Think of chapter 1. What did they find at the table?\nLook for the color in the title.',
-    'What did Pita do to clue three?': 'Think of the page at Pita\'s pen.\nWhat was in his mouth?',
-    'Put the book in order.': 'Find the first event. Find the last.\nThen fill the middle.',
+    'What was under each plate?': 'Read the first page. Find what was at the table.\nLike this: "A note was under the cup." The note was under the cup.',
+    'What did Pita do to clue three?': 'Think of the page at Pita\'s pen. What was Pita doing?\nLike this: "The dog licked a bone." The dog licked a bone.',
+    'Where did the boys look for the chewed clue?': 'Think of chapter 2. Which places did they look? Put each place in a box.\nLike this: if Dov looked in the box, put "box" under "looked".',
     'Which word has the letters ui?': 'Look at each word. Find u, then i next to it.\nLike this: "suit" has ui.',
     'What was inside the barn?': 'Think of chapter 3. Pita pushed the barn.\nWhat was inside?',
     'Who got the first ride in the wagon?': 'Think of the last page. Who sat in the wagon?\nZeidy said who goes first.'
   });
 
-  /* .04 The Bear on the Stairs: air, are, ear (builds on READ.LV.L03.06 Chair, Share, Bear). Checked against F.G2.03.1-3. */
+  /* .04 The Bear on the Stairs: air, are, ear (builds on READ.LV.L03.06 Chair, Share, Bear). Checked against F.G2.03.1-3. Hook: did you know? */
   book('READ.LIT.L03.04', {
-    slug: 'bear', pic: '🧸', texts: ['F.G2.03.1', 'F.G2.03.2', 'F.G2.03.3'],
+    slug: 'bear', pic: '🧸', texts: ['F.G2.03.1', 'F.G2.03.2', 'F.G2.03.3'], hookKind: 'fact',
     today: 'I can read a book with air, are and ear',
     bridge: 'READ.LV.L03.06',
     why: 'You can read a whole book yourself now, with the air words you know.',
     coverAlt: 'Two boys in pajamas peek around a door at a big furry brown shape on the dim stairs', coverCap: 'The Bear on the Stairs',
-    hookT: 'A big brown shape comes up the stairs.', hookQ: 'What could it be?', hookO: ['a bear', 'Abba', 'a dog'],
-    hookPay: 'Is it a *bear*? Read to find out!',
-    l0t: 'The letters *ear* say air. B-ear: bear!', l0w: ['b', 'ear'], l0hi: 1,
-    l1t: 'See the dark house and the stairs.', l1pic: 'c1p2', l1alt: 'A boy sits up in bed in the dark and stares at the door', l1cap: 'Picture page 2',
+    hookT: 'A real bear sleeps through the whole winter.', hookQ: 'Where does a real bear sleep?', hookO: ['in a cave', 'in a crib', 'on the stairs'],
+    hookPay: 'In a *cave*! But in this book, a bear is on the stairs.',
+    l0t: 'I see *ear* in bear. Ear says air. I blend: b, ear. Bear!', l0w: ['b', 'ear'], l0hi: 1,
+    l1t: 'I read: "Eli sat up in bed." I stop. I *picture* a boy, wide awake.', l1pic: 'c1p2', l1alt: 'A boy sits up in bed at night and stares at the bedroom door', l1cap: 'Picture page 2',
+    t1page: 3, t1: { hear: 'Eli tiptoed to Shmuli\'s bed. He gave him a shake. "Shmuli! Wake up! There is something on the stairs!"', o: ['A boy shakes his brother awake', 'A boy reads at a desk', 'A boy eats a big meal'] },
+    t2page: 4, t2: { hear: '"Who is there?" called Shmuli. The bear did not speak. It just came up, step by step. Eli hid behind a chair.', o: ['A boy hides behind a chair', 'A boy jumps on a bed', 'A boy bakes in a kitchen'] },
     l3t: 'Who is on the stairs?',
     reviewStory: 'Remember the stairs? Build this sentence with air, are and ear words.',
     dictEx: 'Like this: "p-ear" is pear.',
     dictHear: 'Eli stared at the bear on the stairs.', dictW: ['Eli', 'stared', 'at', 'the', 'bear', 'on', 'the', 'stairs.'], dictExtra: ['stard', 'bar'],
-    proofQ: 'Why did Abba hide the bear? Find the sentence.', proof: 'I had to hide it', proofLook: 'what Abba says about hiding',
-    proofHow: 'Find the page where the light goes on. What does Abba say about the bear?',
-    who: { q: 'Three people talk in the book. Who said each line?', slots: ['Eli', 'Shmuli', 'Abba'], cards: ['A bear on our stairs!', 'Who is there?', 'This bear is a surprise.'], extra: ['Woof!'] },
-    tlPic: 'c3p1', tlAlt: 'A dad in slippers holds a giant teddy bear in a lit hallway', tlCap: 'Abba and the giant bear',
+    proofQ: 'What did Abba say he had to do? Find the sentence.', proof: 'I had to hide it', proofLook: 'what Abba had to do',
+    proofHow: 'Find the page where the light goes on. What does Abba say he had to do?',
+    tlPic: 'c2p4', tlAlt: 'A boy hides behind an armchair on a dark landing while another boy stands very still', tlCap: 'On the landing',
     tlQ: 'Put the book in order. Start with the sound.',
     tlStart: 'A sound in the night', tlEnd: 'The light goes on',
-    tl: [['Eli hears a creak on the stairs.'], ['A big brown shape comes up.', 1, 'Chapter 1, at the end. The boys peek out.'], ['Shmuli grabs the pear.', 2, 'Chapter 2. He wants to give the bear a pear.'], ['Abba clicks on the light.', 3, 'Chapter 3. Now they see who it is.']],
+    tl: [['Eli hears a creak on the stairs.'], ['A big brown shape comes up.', 1, 'The boys peek out.'], ['Shmuli grabs something for the bear.', 2, 'He is scared but kind.'], ['Abba clicks on the light.', 3, 'Now they can see.']],
     done: 'You read a whole *chapter* book with air, are and ear! You know who said what.'
   });
   HOW('READ.LIT.L03.04', {
-    'Why could Eli not sleep?': 'Think of the first page. What was tomorrow?\nWhat day is a happy day to wait for?',
-    'What did Shmuli grab to give the bear?': 'Think of chapter 2. What sat by Eli\'s bed?\nIt was a snack.',
-    'Put the book in order.': 'Find the first event. Find the last.\nThen fill the middle.',
+    'Why could Eli not sleep?': 'Think of the first page. What was tomorrow?\nLike this: "Dani could not sleep. Tomorrow was a trip." The trip is the reason.',
+    'What did Shmuli grab to give the bear?': 'Think of chapter 2. What did Shmuli pick up?\nLike this: "Moshe grabbed his hat." He picked up a hat.',
+    'Who said each line?': 'Think of the page. Who is talking?\nLike this: "Hello!" in Shaul Can Draw is said by Shmuli.',
     'Which word has the letters are?': 'Look at each word. Find a, r, e in a row.\nLike this: "care" has are.',
     'Who was on the stairs with the giant bear?': 'Think of chapter 3. Who clicked on the light?\nHe wore slippers.',
-    'Where was Hop at the end?': 'Think of the picture on page 3. Where did Hop sit?\nHe was like a hat.'
+    'Where was Hop at the end?': 'Think of the picture on page 3. Where did Hop sit?\nLike this: "The cat sat on the box." The cat was on the box.'
   });
 
-  /* .05 The Backyard Campout: silent e in long words (builds on READ.PHON.L03.06 Silent E in Long Words). Checked against F.G2.07.1-3. */
+  /* .05 The Backyard Campout: silent e in long words (builds on READ.PHON.L03.06 Silent E in Long Words). Checked against F.G2.07.1-3. Hook: you pick. */
   book('READ.LIT.L03.05', {
     slug: 'camp', pic: '⛺', texts: ['F.G2.07.1', 'F.G2.07.2', 'F.G2.07.3'], hookKind: 'wouldyou',
     today: 'I can read a book with silent e words',
@@ -152,94 +163,100 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     coverAlt: 'Three boys and a white bunny hold cupcakes inside a glowing orange tent in a backyard at dusk', coverCap: 'The Backyard Campout',
     hookT: 'Dov asks you to camp in his yard. Bring one thing.', hookQ: 'Which would you bring?', hookO: ['a flashlight', 'a soft blanket', 'a box of cupcakes'],
     hookPay: 'In this book, the boys bring *all* of them. And a bunny!',
-    l0t: 'Silent *e* makes a say its name. Cup-cake: cupcake!', l0w: ['cup', 'cake'], l0hi: 1,
-    l1t: 'See Dov at the door with his pack.', l1pic: 'c1p1', l1alt: 'A boy with a backpack and a water bottle calls to a boy with round glasses at a front door while a bunny hides in a flower pot', l1cap: 'Picture page 1',
-    l3t: 'What goes wrong with the tent?',
+    l0t: 'I see a *silent e* in cake. It makes the a say its name. Cup-cake!', l0w: ['cup', 'cake'], l0hi: 1,
+    l1t: 'I read: "A campout in my backyard!" I stop. I *picture* a boy at a door.', l1pic: 'c1p1', l1alt: 'A boy with a backpack and a water bottle calls to a boy with round glasses at a front door while a bunny hides in a flower pot', l1cap: 'Picture page 1',
+    t1page: 3, t1: { hear: 'Shmuli ran inside to pack. He got his flashlight and his sleeping bag. Eli got his blanket.', o: ['A boy packs a flashlight and a sleeping bag', 'A boy rides a bike to school', 'A boy feeds a goat'] },
+    t2page: 3, t2: { hear: 'At last the tent stood up. The boys went inside. They ate cupcakes inside the tent. Hop ate the bits that fell.', o: ['Boys eat cupcakes in a tent', 'Boys swim in a lake', 'Boys paint a fence'] },
+    l3t: 'How does the night go?',
     reviewStory: 'Remember the tent? Build this sentence with silent e words.',
     dictEx: 'Like this: "bon-fire" is bonfire.',
     dictHear: 'They ate cupcakes inside the tent.', dictW: ['They', 'ate', 'cupcakes', 'inside', 'the', 'tent.'], dictExtra: ['cupcaks', 'insid'],
-    proofQ: 'What woke Shmuli up in the dark? Find the sentence.', proof: 'Hop was thumping his foot', proofLook: 'what made the sound',
-    proofHow: 'Find the page that says it is still dark. What is making a sound?',
-    tlPic: 'c3p3', tlAlt: 'Two boys sit on the grass and watch the sun come up over the rooftops', tlCap: 'The best sunrise',
+    proofQ: 'Who made the thumping sound? Find the sentence.', proof: 'Hop was thumping his foot', proofLook: 'who made the sound',
+    proofHow: 'Find the page that says it is still dark. Who is making a sound?',
+    tlPic: 'c1p4', tlAlt: 'A dad opens a box of cupcakes while three boys and a bunny smile', tlCap: 'The cupcake box',
     tlQ: 'Put the book in order. Start with the invite.',
-    tlStart: 'Dov asks about a campout', tlEnd: 'The sun comes up',
-    tl: [['Dov asks the boys to a campout.'], ['The tent falls down, flop!', 1, 'Chapter 2. Eli and Hop get stuck inside.'], ['Hop thumps to wake Shmuli.', 2, 'Chapter 3, at the start. It is still dark.'], ['The boys watch the sun come up.', 3, 'Chapter 3, at the end. The sky is pink and gold.']],
+    tlStart: 'Dov asks about a campout', tlEnd: 'Eli is still asleep',
+    tl: [['Dov asks the boys to a campout.'], ['The tent falls down, flop!', 1, 'Eli and Hop get stuck inside.'], ['Hop thumps to wake Shmuli.', 2, 'It is still dark.'], ['The boys watch the sun come up.', 3, 'The sky is pink and gold.']],
     done: 'You read a whole *chapter* book with silent e words! You told the story in order.'
   });
   HOW('READ.LIT.L03.05', {
-    'Put the book in order.': 'Find the first event. Find the last.\nThen fill the middle.',
-    'What did Dov plan for the boys?': 'Think of the very first page. What did Dov say?\nLike this: in The Blue Clues, the first page tells what the boys found under the plates.',
+    'What was Dov\'s plan for the morning?': 'Think of the first page. What did Dov say they will do?\nLike this: "We will get up for the parade." The plan is the parade.',
     'What went wrong with the tent?': 'Think of chapter 2. What did the tent do?\nLike this: read the page, then say what you saw in your head.',
+    'Tap everyone who got stuck in the tent.': 'Think of chapter 2. Who was stuck inside?\nLike this: "Dani was stuck in the door." Tap Dani.',
     'Which long word has a silent e?': 'Look at each word. Find an e at the end that you do not say.\nLike this: "bonfire" has a silent e.',
     'Why did the boys go outside in the dark?': 'Think of Dov\'s plan on page 2 of chapter 1.\nLike this: a plan on page 1 can be the reason on page 3.',
     'Who slept through the sunrise?': 'Think of the last page. Who was still in the tent?\nLike this: in The Bear on the Stairs, the last page tells who held the bear.'
   });
 
-  /* .06 The Turtle in the Puddle: consonant-le (builds on READ.PHON.L03.07 Table or Puddle?). Checked against F.G2.08.1-3. */
+  /* .06 The Turtle in the Puddle: consonant-le (builds on READ.PHON.L03.07 Table or Puddle?). Checked against F.G2.08.1-3. Hook: puzzle. */
   book('READ.LIT.L03.06', {
-    slug: 'turtle', pic: '🐢', texts: ['F.G2.08.1', 'F.G2.08.2', 'F.G2.08.3'], hookKind: 'mystery',
+    slug: 'turtle', pic: '🐢', texts: ['F.G2.08.1', 'F.G2.08.2', 'F.G2.08.3'], hookKind: 'puzzle',
     today: 'I can read a book with -le words',
     bridge: 'READ.PHON.L03.07',
     why: 'You can read a whole book yourself now, with the -le words you know.',
     coverAlt: 'Two boys in rain boots crouch beside a big puddle and a small green turtle swims in it', coverCap: 'The Turtle in the Puddle',
-    hookT: 'It rained all night. A boy jumps in a big puddle. Something wiggles.', hookQ: 'What could it be?', hookO: ['a little turtle', 'a big fish', 'a lost boot'],
-    hookPay: 'A *turtle*! Read what the boys do with him.',
-    l0t: 'The end *dle* says dul. Pud-dle: puddle!', l0w: ['pud', 'dle'], l0hi: 1,
-    l1t: 'See the big splash in the puddle.', l1pic: 'c1p2', l1alt: 'A boy in red rain boots jumps into a big puddle and the water splashes up', l1cap: 'Picture page 2',
-    l3t: 'What do the boys make for the turtle?',
+    hookT: 'Two parts make one word: bub and ble.', hookQ: 'Which word is it?', hookO: ['bubble', 'bundle', 'bumble'],
+    hookPay: 'A *bubble*! The *-le* part says ul. You will read lots of them.',
+    l0t: 'I see *dle* in puddle. Dle says dul. I blend: pud, dle. Puddle!', l0w: ['pud', 'dle'], l0hi: 1,
+    l1t: 'I read: "Eli put on his boots." I stop. I *picture* a boy in rain boots.', l1pic: 'c1p1', l1alt: 'A boy in red rain boots sits on a step beside wet puddles on the sidewalk', l1cap: 'Picture page 1',
+    t1page: 2, t1: { hear: 'Splash! Eli jumped in the biggest puddle. Then he stood still. Something in the puddle began to wiggle.', o: ['A boy jumps and makes a big splash', 'A boy sleeps under a blanket', 'A boy sails a paper boat'] },
+    t2page: 1, t2: { hear: 'The boys made a turtle home in a big tub. They put in pebbles and a bit of water. Shmuli put in a flat rock.', o: ['Boys fill a tub with stones and water', 'Boys paint a fence', 'Boys fly a kite'] },
+    l3t: 'What do the boys do next?',
     reviewStory: 'Remember the puddle? Build this sentence with -le words.',
     dictEx: 'Like this: "ta-ble" is table.',
     dictHear: 'Eli gave Pickle a bit of apple.', dictW: ['Eli', 'gave', 'Pickle', 'a', 'bit', 'of', 'apple.'], dictExtra: ['aple', 'bat'],
-    proofQ: 'What showed Pickle wanted to go home? Find the sentence.', proof: 'pointed right at the pond', proofLook: 'what Pickle did at the back door',
-    proofHow: 'Find the page at the back door. What was Pickle doing?',
-    tlPic: 'c3p4', tlAlt: 'A dad and two boys sit by a sunny pond and a small turtle swims away', tlCap: 'Pickle goes home',
+    proofQ: 'Where did Pickle\'s nose point? Find the sentence.', proof: 'pointed right at the pond', proofLook: 'where Pickle\'s nose pointed',
+    proofHow: 'Find the page at the back door. Where is Pickle\'s nose pointing?',
+    tlPic: 'c1p4', tlAlt: 'A dad with a beard holds a small turtle while two boys listen', tlCap: 'Abba talks',
     tlQ: 'Put the book in order. Start with the puddle.',
-    tlStart: 'A turtle in a puddle', tlEnd: 'Pickle swims home',
-    tl: [['Eli finds a turtle in a puddle.'], ['The boys name the turtle Pickle.', 1, 'Chapter 2. He is green and bumpy, like a pickle.'], ['Pickle is not in the tub!', 2, 'Chapter 3, at the start. Eli runs to look.'], ['Pickle paddles away in the pond.', 3, 'Chapter 3, at the end. The boys wave bye.']],
+    tlStart: 'A turtle in a puddle', tlEnd: 'Pickle swims away',
+    tl: [['Eli finds a turtle in a puddle.'], ['The boys name the turtle Pickle.', 1, 'Eli picks the name.'], ['Pickle is not in the tub!', 2, 'Eli runs to look.'], ['Pickle paddles away in the pond.', 3, 'The boys wave bye.']],
     done: 'You read a whole *chapter* book with -le words! You know where Pickle went.'
   });
   HOW('READ.LIT.L03.06', {
-    'Put the book in order.': 'Find the first event. Find the last.\nThen fill the middle.',
-    'Where did Eli find the turtle?': 'Think of chapter 1. Look at page 2.\nLike this: in The Bear on the Stairs, the first page tells where the boys were.',
-    'Why did the boys call him Pickle?': 'Think of what Eli said about the turtle. What was he like?\nLike this: a name can come from how something looks.',
+    'Why did Eli stand still?': 'Think of chapter 1. What happened just before he stood still?\nLike this: "Dov heard a bang and froze." The bang is the reason.',
+    'Why did the boys call him Pickle?': 'Read what Eli said when they named him. Which words tell why?\nLike this: "Dov called his dog Spot, for the spots on his fur." The words tell why.',
+    'Who did what in the book?': 'Think of each person. Match him to one thing he did.\nLike this: in The Blue Clues, Eli is the one who grabbed the card.',
     'Which word ends in consonant-le?': 'Look at the end of each word. Find a letter, then l, then e.\nLike this: "bubble" ends in -ble.',
     'Where did the boys look for Pickle?': 'Think of chapter 3. They looked in three places.\nLike this: read the page, then name each place.',
     'What did Pickle do when Hop came to sniff the tub?': 'Think of the last page of chapter 2. Hop came near the tub. What happened next?\nLike this: read the page, then say what you saw in your head.'
   });
 
-  /* .07 The Badge on the Ledge: tch and dge (builds on READ.PHON.L03.08 Catch the Bridge). Checked against F.G2.09.1-3. */
+  /* .07 The Badge on the Ledge: tch and dge (builds on READ.PHON.L03.08 Catch the Bridge). Checked against F.G2.09.1-3. Hook: challenge. */
   book('READ.LIT.L03.07', {
-    slug: 'badge', pic: '🌟', texts: ['F.G2.09.1', 'F.G2.09.2', 'F.G2.09.3'], hookKind: 'challenge',
+    slug: 'badge', pic: '🌟', texts: ['F.G2.09.1', 'F.G2.09.2', 'F.G2.09.3'], hookKind: 'challenge', hookPic: 'c1p3',
     today: 'I can read a book with tch and dge',
     bridge: 'READ.PHON.L03.08',
     why: 'You can read a whole book yourself now, with the tch and dge words you know.',
-    coverAlt: 'Three boys lean over a stone bridge and lower a net on a stick toward a gold star badge on a rock', coverCap: 'The Badge on the Ledge',
-    hookT: 'A gold badge falls off a bridge. It lands on a ledge.', hookQ: 'How could you get it back?', hookO: ['a long stick with a net', 'jump in the water', 'wait for rain'],
-    hookPay: 'The boys have a plan. Read how it works!',
-    l0t: 'The letters *dge* say j. Ba-dge: badge!', l0w: ['ba', 'dge'], l0hi: 1,
-    l1t: 'See Shmuli get his gold star. He read ten books.', l1pic: 'c1p1', l1alt: 'A rabbi pins a gold star badge on the shirt of a smiling boy while the class watches', l1cap: 'Picture page 1',
-    l3t: 'What happens to the badge?',
+    coverAlt: 'Three boys with backpacks walk over a stone bridge by a creek', coverCap: 'On the old bridge',
+    hookT: 'Your gold badge falls off a bridge. You cannot jump down.', hookQ: 'How could you get it back?', hookO: ['ask a grown-up', 'call a friend', 'give up'],
+    hookPay: 'The boys make a *plan* of their own. Read how it works!',
+    l0t: 'I see *dge* in badge. Dge says j. I blend: ba, dge. Badge!', l0w: ['ba', 'dge'], l0hi: 1,
+    l1t: 'I read: "The class began to clap." I stop. I *picture* happy boys clapping.', l1pic: 'c1p2', l1alt: 'A smiling boy with round glasses wears a gold star badge on his shirt while his rabbi and the class clap', l1cap: 'Picture page 2',
+    t1page: 3, t1: { hear: 'After school, Shmuli walked home with Dov and Shaul. They went over the old bridge by the creek.', o: ['Three boys walk over a stone bridge', 'Three boys ride a train', 'Three boys climb a hill'] },
+    t2page: 1, t2: { hear: 'Just then, Shmuli slipped on a stone. The badge flew out of his hand. It went over the edge of the bridge!', o: ['A boy slips and a badge flies away', 'A boy trips and drops his lunch', 'A boy jumps and lands in a boat'] },
+    l3t: 'What happens next?',
     reviewStory: 'Remember the bridge? Build this sentence with tch and dge words.',
     dictEx: 'Like this: "fu-dge" is fudge.',
     dictHear: 'It went over the edge of the bridge.', dictW: ['It', 'went', 'over', 'the', 'edge', 'of', 'the', 'bridge.'], dictExtra: ['ege', 'brij'],
-    proofQ: 'What did they get to make a net? Find the sentence.', proof: 'a stick, a string and a tea strainer', proofLook: 'what they got in the kitchen',
+    proofQ: 'What did they get in the kitchen? Find the sentence.', proof: 'a stick, a string and a tea strainer', proofLook: 'what they got in the kitchen',
     proofHow: 'Find the page about the kitchen. What did they get?',
-    tlPic: 'c3p3', tlAlt: 'A boy lowers a stick with a net toward a ledge by the creek while the others lean over the bridge', tlCap: 'Scoop!',
+    tlPic: 'c2p4', tlAlt: 'A boy hugs his knees on a stone bridge while another boy rests his chin on his hand and thinks', tlCap: 'Two boys on the bridge',
     tlQ: 'Put the book in order. Start with the star.',
-    tlStart: 'Shmuli gets a gold star', tlEnd: 'The badge is back',
-    tl: [['Shmuli gets a gold star badge.'], ['The badge slips onto a ledge.', 1, 'Chapter 2. It lands on a ledge above the water.'], ['Shaul sketches a plan.', 2, 'Chapter 3, at the start. He has a pad.'], ['Shmuli scoops the badge up.', 3, 'Chapter 3, near the end. The net goes down, down.']],
+    tlStart: 'Shmuli gets a gold star', tlEnd: 'The boys make a plan work',
+    tl: [['Shmuli gets a gold star badge.'], ['The badge slips onto a ledge.', 1, 'It is just above the water.'], ['Shaul sketches a plan.', 2, 'He has a pad.'], ['Shmuli scoops the badge up.', 3, 'The net goes down, down.']],
     done: 'You read a whole *chapter* book with tch and dge! You know how the boys solved it.'
   });
   HOW('READ.LIT.L03.07', {
-    'Put the book in order.': 'Find the first event. Find the last.\nThen fill the middle.',
     'Why did Rabbi Gold give Shmuli a badge?': 'Think of the first page. What did Shmuli do this month?\nLike this: in a book, the reason for a prize is on the page where it is given.',
-    'Where did the badge land?': 'Think of chapter 2. Where did it end up after it flew?\nLike this: in The Blue Clues, the page about the barn tells what was inside it.',
+    'Why could Dov not reach the badge?': 'Think of chapter 2. What did Dov say?\nLike this: "I can\'t jump it. It is too high!" says why.',
+    'Was it before or after the badge fell?': 'Find the page where the badge fell. Put each event before or after it.\nLike this: eating lunch before recess goes in the "before" box.',
     'Which word has the letters tch?': 'Look at each word. Find t, c, h in a row.\nLike this: "match" has tch.',
     'Who thought of the plan to get the badge?': 'Think of the first page of chapter 3. Whose idea was it?\nLike this: in The Blue Clues, one page tells who led the boys to the barn.',
-    'Who landed on Dov\'s head?': 'Think of the last page. What was sitting on the badge?\nLike this: in The Bear on the Stairs, Hop sat on top of something.'
+    'Who landed on Dov\'s head?': 'Think of the last page. What jumped?\nLike this: "A cat leaped on the bed." The cat landed on the bed.'
   });
 
-  /* .08 Shmuli's Story: every Grade 2 pattern (builds on READ.PHON.L03.18 Spell It Back). Checked against F.G2.10.1-3. */
+  /* .08 Shmuli's Story: every Grade 2 pattern (builds on READ.PHON.L03.18 Spell It Back). Checked against F.G2.10.1-3. Hook: look closely. */
   book('READ.LIT.L03.08', {
     slug: 'story', pic: '📖', texts: ['F.G2.10.1', 'F.G2.10.2', 'F.G2.10.3'], hookKind: 'notice',
     today: 'I can read a book with all my patterns',
@@ -248,27 +265,27 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     coverAlt: 'A boy with round glasses draws on a big page with a hawk, a donkey, a teddy bear, a sailboat, a turtle and a gold star while a friend looks on', coverCap: 'Shmuli\'s Story',
     hookT: 'Shmuli draws pictures on one big page. Look closely.', hookQ: 'What do you notice?', hookO: ['pictures from his whole year', 'only one animal', 'a plain empty page'],
     hookPay: 'Every picture is from a book *you* read this year!',
-    l0t: 'Read a long word in *parts*. Pud-dle, then puddle!', l0w: ['pud', 'dle'], l0hi: 1,
-    l1t: 'See Shmuli with an empty page. He had too many best things.', l1pic: 'c1p3', l1alt: 'A boy with round glasses rests his chin on his hand and looks at a blank page beside a crumpled paper', l1cap: 'Picture page 3',
+    l0t: 'I read a long word in *parts*. Pic, kle. Pickle!', l0w: ['Pic', 'kle'], l0hi: 1,
+    l1t: 'I read: "Pencils were scratching everywhere." I stop. I *picture* boys writing.', l1pic: 'c1p2', l1alt: 'Four boys write on paper at their desks with pencils', l1cap: 'Picture page 2',
+    t1page: 4, t1: { hear: 'He wrote one line. Then he erased it. He wrote another line. He erased that too. The page was getting wrinkly.', o: ['A boy rubs out his lines on crinkly paper', 'A boy kicks a ball in a park', 'A boy bakes a cake'] },
+    t2page: 1, t2: { hear: 'At home, Shmuli flopped on his bed. Hop hopped up next to him.', o: ['A boy lies on his bed beside a bunny', 'A boy cooks at a stove', 'A boy plays on a swing'] },
     l3t: 'What does Shmuli think about?',
     reviewStory: 'Remember Shmuli\'s year? Build this sentence with air and ear words.',
     dictEx: 'Like this: "p-ear" is pear.',
     dictHear: 'He thought about Pear Bear and the stairs.', dictW: ['He', 'thought', 'about', 'Pear', 'Bear', 'and', 'the', 'stairs.'], dictExtra: ['stars', 'Bar'],
     proofQ: 'What did Rabbi Gold say about Shmuli\'s page? Find the sentence.', proof: 'You wrote a whole book on one page', proofLook: 'what Rabbi Gold says to Shmuli',
     proofHow: 'Find the page where the class cheers. What does Rabbi Gold say?',
-    who: { q: 'Three people talk in the book. Who said each line?', slots: ['Rabbi Gold', 'Shmuli', 'Eli'], cards: ['What a wonderful year.', 'I know!', 'Will I have a year like that?'], extra: ['Woof!'],
-      ex: 'Like this: "Do not hide" in The Turtle in the Puddle is said by Eli.' },
-    tlPic: 'c3p2', tlAlt: 'A rabbi reads a class book aloud while the boys clap and cheer', tlCap: 'The class book',
+    tlPic: 'c3p1', tlAlt: 'Two boys color a big sheet of paper with a bus and little houses', tlCap: 'Drawing together',
     tlQ: 'Put the book in order. Start with the job.',
-    tlStart: 'The class book job', tlEnd: 'The class cheers',
-    tl: [['Rabbi Gold asks for a page for the class book.'], ['Shmuli cannot pick one best thing.', 1, 'Chapter 1, at the end. His page is wrinkly.'], ['Shmuli decides to write about all of it.', 2, 'Chapter 2, at the end. He sat up.'], ['The class cheers for his page.', 3, 'Chapter 3. It is the last day.']],
+    tlStart: 'A job for the class', tlEnd: 'The last day of school',
+    tl: [['Rabbi Gold asks for a page for the class book.'], ['Shmuli cannot pick one best thing.', 1, 'His page is wrinkly.'], ['Shmuli decides to write about all of it.', 2, 'He sat up.'], ['The class cheers for his page.', 3, 'It is the last day.']],
     done: 'You read the end-of-year *chapter* book! Every pattern you learned helped you read it.'
   });
   HOW('READ.LIT.L03.08', {
-    'Put the book in order.': 'Find the first event. Find the last.\nThen fill the middle.',
     'What did Rabbi Gold ask the class to make?': 'Think of chapter 1. What job did he give the class?\nLike this: in The Badge on the Ledge, the first page tells why Shmuli got a prize.',
     'Why could Shmuli not write his page at first?': 'Think of the page with the empty paper. What was the problem?\nLike this: the problem of a book is on its early pages.',
-    'Which word has tch or dge?': 'Look for t, c, h or d, g, e in a row.\nLike this: "fudge" ends in dge.',
+    'Who said each line?': 'Think of the page. Who is talking?\nLike this: "Do not hide" in The Turtle in the Puddle is said by Eli.',
+    'Which word ends in consonant-le?': 'Look at the end of each word. Find a letter, then l, then e.\nLike this: "bubble" ends in -ble.',
     'Which word is two small words put together?': 'Cut each word in two. Are both parts real words?\nLike this: "sailboat" is sail and boat.',
     'What did Shmuli tell Eli at the end?': 'Think of the last page. It is night, and Eli asks a question.\nLike this: the end of a book tells how it wraps up.'
   });
