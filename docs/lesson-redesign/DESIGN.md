@@ -145,6 +145,7 @@ B['MATH.OPS.L03.01'] = { band:'B23', pic:'🧱',
 - Grades 4–5 (E45): 2+ activities with "tap the reason" (`why:{...}`).
 - Grades 6–8 (M68): one card is teach-it-back ("Tell your chavrusa the 3 steps").
 - Lessons still in the old shape keep playing the old way until they are redone.
+- **Quiet mode (HoS 2026-12-01, issue #469):** a solemn lesson adds `quiet:true` (now: the Holocaust `SS.JHIST.L08.04`, the Crusades `SS.HIST.L08.01`). It plays with no coins, streak banners, confetti, FIRST TRY!, sky shows or music; the green check and the right sound stay, and the server still pays. A rebuild of such a lesson keeps `quiet:true` (`tests/lib/quietmode.js` fails without it).
 
 ## The new quality gate (`tests/lib/obquality.js`)
 For a new-shape lesson (has `hook`, `learn`, `play`), the build fails unless:
