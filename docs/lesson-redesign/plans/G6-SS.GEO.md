@@ -13,10 +13,10 @@
 
 ## Screens, in the order he plays them
 
-1. **Hook (mystery), the painted map of Eretz Yisroel.** "One river joins two lakes. One is fresh. One is so salty you float. Which lake is which?" Points him at the two waters the check asks about.
-2. **Try it 1, REVIEW (order, review:true), world map with the equator.** Stack the North Pole 90° N, Baltimore 39° N, Yerushalayim 32° N, the equator 0°. Pulls the latitude skill and places Eretz Yisroel on the globe: north of the equator, a little south of home.
+1. **Hook (mystery), the painted map of Eretz Yisroel.** "One river joins two waters. One is fresh. One is so salty you float. Which water is which?" Points him at the two waters the check asks about.
+2. **Try it 1, REVIEW (order, review:true), world map with the equator.** Stack the Kinneret 32.8° N, Yerushalayim 31.8° N, the Dead Sea 31.5° N, Eilat 29.5° N. Pulls the latitude skill onto today's places: a bigger latitude is farther north, so the Kinneret is north of the Dead Sea.
 3. **I do 1 (map act, the real compass map, base `eretz`).** Each line says the way and the name ("Northeast is between north and east: up, then right. Syria is northeast."), he taps it. Worked example of reading all four neighbors and the sea, with the compass rose and the "You are here" star.
-4. **I do 2 (picture: the Yarden).** The *Jordan River* starts at the *Kinneret* and flows south.
+4. **I do 2 (picture: the Yarden).** The *Jordan River* flows out of the *Kinneret* and on south (it rises at springs under Mount Hermon, flows into the Kinneret, then out of it).
 5. **I do 3 (picture: the Dead Sea shore).** It ends in the *Dead Sea*, so salty people float.
 6. **I do 4 (Who's right?, chavrusas teach it back).** Eli: north, because north is up the map. Ovadia: south, downhill. The one mistake at the heart of the skill: north is up the paper, not uphill. (The M68 teach-it-back card.)
 7. **Try it 2, WE DO (label on the real painted map).** Label the Mediterranean Sea, Kinneret, Jordan River and Dead Sea (decoy: Red Sea). Help showing: the panel says north is the top; How to do it gives the order; each right label teaches its line ("Where the river ends. So salty, people float!").
@@ -24,3 +24,5 @@
 9. **Show me (the 3 check questions), DONE** with his SKILL line.
 
 Pictures: the painted map (opening, and the we-do label), the world map with the equator (review), the Yarden (I do 2), the Dead Sea shore (I do 3); the two compass maps are drawn by the kit from real latitude and longitude. Ordered: a clear color picture of the salty Dead Sea shore for I do 3 (`docs/art-orders/QUEUE.md`, G6-SS.GEO-1); the black-and-white shore photo stands in until it comes.
+
+Check question 2 ("Which country is northeast?") showed the bank's old text map, which printed "Egypt (southwest)" and Syria at the top right and could not be read on a phone. It now shows the unlabeled painted map (src/RealPics.html, TL_PIC_MAP by question text, with hide:true so the text map is hidden).

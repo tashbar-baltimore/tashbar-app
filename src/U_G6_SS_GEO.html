@@ -23,8 +23,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     why: 'Every story in this unit happens on this map.',
     hook: { kind: 'mystery', pic: '🗺️',
       m: P('core-map-eretz-yisroel', 'core-map-eretz-yisroel.webp', 1100, 620, 'A painted map of Eretz Yisroel from above, with the sea on the left, a small lake in the north, a river running south into a long lake, and desert hills'),
-      t: 'One river joins two lakes. One lake is fresh. One is so salty you float.',
-      q: 'Which lake is which?',
+      t: 'One river joins two waters. One is fresh. One is so salty you float.',
+      q: 'Which water is which?',
       pay: 'The fresh *Kinneret* is in the north. The salty *Dead Sea* is in the south.' },
     learn: [
       /* I do 1: the directions, worked one by one on the real map (the line says the name and the way; he taps it) */
@@ -39,7 +39,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Tap each neighbor as you read its way.',
           how: ['Find the star: Eretz Yisroel. Then find the compass rose.', 'North is up, east is right.', '*Northeast* is between them: up, then right.'] } },
       /* I do 2: the river, with its real picture */
-      { t: 'The *Jordan River* starts at the *Kinneret*. It flows south.',
+      { t: 'The *Jordan River* flows out of the *Kinneret*. It flows south.',
         m: P('yarden-river', 'yarden-river.jpg', 983, 696, 'The Yarden (Jordan River), with trees on its banks') },
       /* I do 3: where it ends, and why that sea is salty */
       { t: 'It ends in the *Dead Sea*. That sea is so salty, people float.',
@@ -50,12 +50,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: 'Water flows *downhill*. The *Dead Sea* is far lower.' } }
     ],
     play: [
-      /* review of SS.GEO.L05.02: latitude tells how far north; Eretz Yisroel sits north of the equator, south of Baltimore */
-      { review: true, type: 'order', q: 'Review: a bigger latitude is farther north. Yerushalayim is about 32° north. Stack the places, farthest north on top.',
+      /* review of SS.GEO.L05.02: latitude tells how far north, used on today's places: the Kinneret is north of the Dead Sea */
+      { review: true, type: 'order', q: 'Review: a bigger latitude is farther north. Stack these places in Eretz Yisroel, farthest north on top.',
         m: P('world-map-equator', 'world-map-equator.webp', 960, 514, 'World map with the equator and other lines of latitude drawn across it'),
-        steps: ['the North Pole, 90° N', 'Baltimore, 39° N', 'Yerushalayim, 32° N', 'the equator, 0°'],
+        steps: ['the Kinneret, 32.8° N', 'Yerushalayim, 31.8° N', 'the Dead Sea, 31.5° N', 'Eilat, 29.5° N'],
         say: 'Put the places in order, farthest north first.',
-        how: ['A bigger latitude number is farther north.', 'Like this: 47° N is north of 26° N.', 'The equator is 0°: it goes at the bottom.'] },
+        how: ['A bigger latitude number is farther north.', 'Like this: 47° N is north of 26° N.', 'The smallest number is farthest south: it goes at the bottom.'] },
       /* we do: the waters on the real painted map, with the help showing */
       { type: 'label', photo: 'core-map-eretz-yisroel', q: 'North is the top of this painted map. Label the four waters of Eretz Yisroel.',
         spots: [
@@ -84,7 +84,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* "How to do it" for the three Show me questions: 2-3 steps for that question, and a worked example on different places */
   KEEP('SS.GEO.L07.01', { unit: 'U_G6_SS_GEO', s: 'Picture the map you built.\nNorth is up, east is right.\nTap your answer.', q: {
-    'The Jordan River ends in which sea? The Dead Sea, the Mediterranean Sea, or the Red Sea?': 'Picture your map. The Jordan starts at the Kinneret, in the north.\nFollow it south, downhill, to where it stops.\nLike this: the Potomac River flows to the Chesapeake Bay, so it ends in the bay.\nTap the sea at the river’s south end.',
+    'The Jordan River ends in which sea? The Dead Sea, the Mediterranean Sea, or the Red Sea?': 'The Jordan flows out of the Kinneret, in the north.\nFollow it south, downhill, to where it stops.\nLike this: the Potomac River flows to the Chesapeake Bay, so it ends in the bay.\nTap the sea at the river’s south end.',
     'Which country is northeast of Eretz Yisroel? Syria, Egypt, or Jordan?': 'Northeast is between north and east: up, then right.\nPicture your map. From the star, go up, then right.\nLike this: from Baltimore, New York is northeast: up and to the right.\nTap the country you find there.',
     'Which body of water is so salty that people float in it? The Dead Sea, the Kinneret, or the Jordan River?': 'The Kinneret and the Jordan River are fresh water.\nThe river ends in a low sea. The water dries up, and the salt stays.\nLike this: the ocean is salty, but rain water is fresh.\nTap the very salty sea.' } });
 })(window.ONE_BITE, window.TL_DO);

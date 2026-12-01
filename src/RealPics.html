@@ -4,7 +4,7 @@
    on the part the lesson talks about (e.g. the Gemara page with Rashi boxed).
    - TL_PICS:    the picture library. id -> {file, w, h, alt, source, licence, author}. Files live once in the shared art library art/pics (art/CATALOG.md) and are served by Firebase Hosting under /pics/.
    - TL_PIC_MAP: which screen shows which picture. Key 'LESSON.ID|question text' (one screen) or 'LESSON.ID|*' (every screen of
-                 that lesson that has no picture of its own). Value {id, mark:[{box:[x,y,w,h] in % of the picture, label, from}], cap, keep}. keep: true also keeps the old emoji picture.
+                 that lesson that has no picture of its own). Value {id, mark:[{box:[x,y,w,h] in % of the picture, label, from}], cap, keep, hide}. keep: true also keeps the old emoji picture; hide: true hides a long text picture too (a text map that gives the answer away).
                  from = the side the arrow comes from: 'left' | 'right' | 'top' | 'bottom' (default 'left');
                  at = where along that side the arrow points, 0..1 (default 0.5), so two labels do not sit on each other.
    Lanes ADD entries with TL_PIC_ADD({...library...}, {...map...}) in their own file; nothing in the lesson packs changes.
@@ -233,7 +233,7 @@ function rpZoom(fig) { const id = fig.getAttribute('data-rp'), P = window.TL_PIC
 function rpDecorate() { try { if (typeof A === 'undefined' || A.view !== 'play' || !A.play) return; const p = A.play, it = p.items[p.i]; const card = document.querySelector('.qcard'); if (!card || card.querySelector('.rp')) return;
   const use = rpFind(p.id, it); if (!use) return; const h = rpHTML(use); if (!h) return;
   const old = card.querySelector('.tlpic');   /* an emoji picture is replaced; Hebrew text the boy must read (a Rashi, a pasuk) always stays */
-  if (old) { old.insertAdjacentHTML('beforebegin', h); const t = old.textContent || ''; if (!use.keep && !/[\u0590-\u05FF]/.test(t) && t.length < 40) old.classList.add('rpfall'); }
+  if (old) { old.insertAdjacentHTML('beforebegin', h); const t = old.textContent || ''; if (!use.keep && !/[\u0590-\u05FF]/.test(t) && (t.length < 40 || use.hide)) old.classList.add('rpfall'); }
   else { const row = card.querySelector('.qrow') || card.firstElementChild; if (row) row.insertAdjacentHTML('afterend', h); }
   const fig = card.querySelector('.rp'); fig.querySelector('.rpz').onclick = () => rpZoom(fig); fig.querySelector('.rpbox').onclick = () => rpZoom(fig);
   rpFit(fig.querySelector('.rpbox')); requestAnimationFrame(() => rpFit(fig.querySelector('.rpbox')));
@@ -13230,6 +13230,12 @@ TL_PIC_ADD({
     "at": 0.6
    }
   ]
+ },
+ "SS.GEO.L07.01|Which country is northeast of Eretz Yisroel? Syria, Egypt, or Jordan?": {
+  "id": "core-map-eretz-yisroel",
+  "mark": [],
+  "hide": true,
+  "cap": "Eretz Yisroel from above. North is up."
  },
  "SS.GEO.L07.01|Follow the Jordan River. Put the stops in order.": {
   "id": "yarden-river",
