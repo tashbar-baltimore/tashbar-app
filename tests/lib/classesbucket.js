@@ -145,6 +145,10 @@ module.exports = function () {
   const subjLine = call('ycSaveBucket', 'yc-t2', ['TEST-YC05x', 'TEST-YC04'], [{ t: 'subj', k: 'MATH' }, { t: 'subj', k: 'NOPE' }], []).buckets['TEST-YC04'];
   chk(subjLine && subjLine.core.length === 1 && subjLine.core[0].k === 'MATH', 'subject lines are kept, unknown subjects dropped');
   /* MIDBAR DASH on his list (HoS 2026-11-30): a rebbe adds it; it opens the game (GAME.DASH); done once he finished a run today; never for K-1 */
+  { vm.runInContext('var __mdReady = mdDayReady_(); MD_DAY_READY = false;', rt.ctx);
+    const sv0 = call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'game', id: 'DASH' }], []).buckets['TEST-YC04'];
+    chk(!sv0 || !(sv0.core || []).some(x => x.t === 'game'), 'Midbar Dash cannot go on a list before World 1\'s recordings are in (got ' + JSON.stringify(sv0 && sv0.core) + ')');
+    vm.runInContext('MD_DAY_READY = true;', rt.ctx); }   /* from here: as if the recordings were in */
   { const sv = call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'game', id: 'DASH' }, { t: 'game', id: 'NOPE' }, { t: 'lesson', id: L[0] }], []).buckets['TEST-YC04'];
     chk(sv && sv.core.length === 2 && sv.core[0].t === 'game' && sv.core[0].id === 'DASH', 'Midbar Dash is kept on a bucket list, a made-up game dropped (got ' + JSON.stringify(sv && sv.core) + ')');
     at(0, 14, 40); let d = mine('TEST-YC04'), g = d && d.bucket && d.bucket.core.find(x => x.skill === 'GAME.DASH');

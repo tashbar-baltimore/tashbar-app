@@ -636,10 +636,12 @@
         if (!c.he && c.label && c.label.length > 14) { label.style.wordWrap = true; label.style.wordWrapWidth = 236; label.style.lineHeight = 42; }   /* a rule (World 4) wraps onto two lines */ label.y = c.he ? 6 : 0; var lw = label.width, lh2 = label.height; if (lw > 224 || lh2 > 176) label.scale.set(Math.min(224 / lw, 176 / lh2));   /* a long sound (av-raw-hawm) shrinks to fit its plaque */ t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
       g.rows.push(row); });
     g.rowsData = rows; return g; }
-  function needClipText(G1) { var it = D.items[G1.item]; if (G1.prompt && G1.prompt.clip && BUF[G1.prompt.clip] && !AU.muted) return ''; return S.test || S.stand ? (G1.prompt && G1.prompt.text || '') : ''; }
+  /* he can hear the rabbi's clip: the panel shows only 🔊. He cannot (sound off, muted, or the clip missing): the sound is written out, so the gate is still real reading, never a guess (audit 2026-12-01) */
+  function needClipText(G1) { if (G1.prompt && G1.prompt.clip && BUF[G1.prompt.clip] && !AU.muted) return ''; return G1.prompt && G1.prompt.text || ''; }
   function gateSpeak(G1, g) { var stale = function () { return !RUN || g.crossed; }, it = D.items[G1.item];
     var kk = D.items[G1.item] && D.items[G1.item].kind === 'order' ? 'order' : G1.kind, first = !RUN.seenKind[kk]; RUN.seenKind[kk] = 1; var line = T[kk];
     if (first || RUN.focus) { tip(line); say(line, { stale: stale, drop: 1 }); } else tip(line);
+    if (RUN.focus && G1.kind === 'mean') (G1.choices || []).forEach(function (c) { if (c.label && !/[\u0590-\u05FF]/.test(c.label)) say(c.label, { stale: stale }); });   /* Calm run reads each English meaning aloud (plain English words, never a sound spelling) */
     if (G1.kind === 'hear' || G1.kind === 'build' || G1.kind === 'look') hear(G1.prompt.clip, { stale: stale }); }
 
   /* ---- the frame loop ---- */
@@ -744,12 +746,12 @@
     var shx = 0, shy = 0; if (R.shake > 0 && !reduce) { R.shake -= dt; shx = (Math.random() - 0.5) * 6; shy = (Math.random() - 0.5) * 4; }
     G.root.pivot.set(px, py); G.root.position.set(px + shx, py + shy); G.root.scale.set(1 + zk); }
   function hex(c) { return parseInt(String(c).replace('#', ''), 16); }
-  function placeGate(g, dt) { var minW = Math.max(84, Math.min(170, V.w * (g.rows[0].tabs.length === 2 ? 0.26 : 0.2))), w = V.w;
+  function placeGate(g, dt) { var n2 = g.rows[0].tabs.length === 2, minW = V.w < 560 ? V.w * (n2 ? 0.36 : 0.28) : Math.max(84, Math.min(170, V.w * (n2 ? 0.26 : 0.2))), w = V.w, capW = (V.w - 28) / (n2 ? 2 : 3) / 1.04;   /* every plaque stays on the screen, side by side */   /* a phone: the plaques fill the width, so words and nekudos stay big enough to read (audit 2026-12-01) */
     var zF = g.rows[0].z, s = V.f / Math.max(0.6, zF), alpha = Math.max(0, Math.min(1, (30 - zF) / 5));
-    g.rows.forEach(function (row, k) { var z = Math.max(0.6, row.z), sc = V.f / z, tw = Math.max(0.95 * sc, k === g.row || z < 18 ? minW : minW * 0.6), sp = Math.max(V.lane * sc, tw * 1.08), cx = sx(0, z), y = sy(z) - Math.max(0.95 * sc, tw * 0.62);
+    g.rows.forEach(function (row, k) { var z = Math.max(0.6, row.z), sc = V.f / z, tw = Math.min(capW, Math.max(0.95 * sc, k === g.row || z < 18 ? minW : minW * 0.6)), sp = Math.min(Math.max(V.lane * sc, tw * 1.08), V.w / 2 - tw / 2 - 8), cx = sx(0, z), y = sy(z) - Math.max(0.95 * sc, tw * 0.62);
       row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done || k > g.row ? 0 : a; t.visible = t.alpha > 0.01; var pop = S.reduce ? 1 : easeBack((Math.min(1, Math.max(0, (33 - row.z) / 3.2)) - 0.45) / 0.55); t.position.set(cx + t.lane * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); t.scale.set(tw / 256 * (0.25 + 0.75 * pop));
         t.gl.visible = g.glow && t.c.right && !row.done; if (t.gl.visible) { t.gl.scale.set(1.25 + 0.08 * Math.sin(RUN.t * 6)); } }); });
-    var zg = Math.max(0.6, g.rows[Math.min(g.row, g.rows.length - 1)].z),   /* the gate stands over the beat he is building now */ sg = V.f / zg, tw0 = Math.max(0.95 * sg, minW), spg = Math.max(V.lane * sg, tw0 * 1.08), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
+    var zg = Math.max(0.6, g.rows[Math.min(g.row, g.rows.length - 1)].z),   /* the gate stands over the beat he is building now */ sg = V.f / zg, tw0 = Math.min(capW, Math.max(0.95 * sg, minW)), spg = Math.min(Math.max(V.lane * sg, tw0 * 1.08), V.w / 2 - tw0 / 2 - 8), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
     var tabTop = gb - Math.max(0.95 * sg, tw0 * 0.62) - tw0 * 0.39, lh = Math.max(0.5 * sg, Math.min(70, tw0 * 0.42)), gh = Math.max(2.2 * sg, gb - tabTop + lh * 0.25), pw = Math.max(0.3 * sg, Math.min(26, tw0 * 0.14));
     if (g.ns) { /* the painted gate: sized so the panel on its beam holds a big symbol; the beam sits just above the choices, the pillars outside them */
       var s = Math.max(0.08, Math.min(tw0 * 0.6, Math.max(60, tw0 * 0.42)) / 140), top = tabTop - 335 * s, GH = gb - top, GW = 2 * spg + tw0 * 1.1 + 2 * 250 * s;
@@ -809,7 +811,7 @@
     var bare = String(c.he || '').replace(/[\u0591-\u05C7]/g, ''), wide = bare.length > 3, para = bare.replace(/[^\u05D0-\u05EA]/g, '').length > 9;   /* a long phrase or a siddur order: real text that wraps, not a picture */
     var ord = String(c.he || '').indexOf(' · ') > 0 ? c.he.split(' · ') : null;   /* siddur order: the pieces as a numbered list, first on top */
     d.innerHTML = (ord ? '<ol class="md-hhe md-ord" dir="rtl">' + ord.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ol>' : para ? '<b class="md-hhe" dir="rtl">' + E(c.he) + '</b>' : '<canvas ' + (wide ? 'class="wide" width="384"' : 'width="192"') + ' height="192"></canvas>') + '<div><small>' + E(T.again) + '</small><p>' + E(c.line) + '</p></div>'; UI.appendChild(d);
-    if (!para) spotDraw(d.querySelector('canvas'), c); say(c.line, { drop: 1 }); hear(c.clip, { drop: 1 });
+    if (!para) spotDraw(d.querySelector('canvas'), c); hear(c.clip, { drop: 1 });   /* the line is shown, never spoken: lesson lines spell Hebrew sounds ("Kometz says aw") and no computer voice says a Hebrew sound (audit 2026-12-01) */
     setTimeout(function () { d.style.opacity = '0'; setTimeout(function () { d.remove(); }, 300); }, 5200); }
   /* the card is about one answer: it is gone before the next gate or a celebration comes */
   function howtoGone() { var d = document.getElementById('howto'); if (d) d.remove(); }
@@ -846,7 +848,8 @@
     var sg = cropUrl('dash-stars', [0, 0, 512, 512], 'star-gold'), so = sg && cropUrl('dash-stars', [512, 0, 512, 512], 'star-off');   /* the glossy gold star and the empty sandstone one (order 3); an emoji until the picture loads */
     var starRow = !st ? '' : '<div class="md-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map(function (k) { var on = k < st; return '<i class="' + (on ? '' : 'off') + (sg ? ' md-pic' : '') + '" style="animation-delay:' + (0.35 + k * 0.45) + 's' + (sg ? ';background-image:url(' + (on ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>'; }).join('') + '</div>';
     for (var sk = 0; sk < st; sk++) setTimeout(function (k) { return function () { if (S.screen === 'end') AU.hit(k * 3); }; }(sk), 380 + sk * 450);
-    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + '<div class="md-row">' + K.pill('rank', stars(fin.stars)) + K.pill('subj', D.level(lid2).title) + K.pill('rank', '✨ +' + R.pts + ' light') + '</div>' +
+    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + (st ? '' : (function () { var its = D.level(lid2).items, mt = its.filter(function (i) { return LE.met(S.p, i); }).length;   /* no star yet: how far he got, and what the first star needs (audit 2026-12-01) */
+        return '<p class="md-line md-unlock">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! Meet them all for your first star.' : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>'; })()) + '<div class="md-row">' + (st ? K.pill('rank', stars(fin.stars)) : '') + K.pill('subj', D.level(lid2).title) + K.pill('rank', '✨ +' + R.pts + ' light') + '</div>' +
       '<div class="md-row">' + (best >= 2 ? K.pill('subj', 'Best streak ' + best) : '') + (rec ? K.pill('now', T.record) : '') + (nextT ? K.pill('prog', (nextT.at - S.p.lt) + ' light to ' + nextT.name) : '') + '</div>' +
       (wdone ? '<p class="md-line md-unlock">🏆 ' + E(T.worldDone) + '</p>' + (nextW ? '<p class="md-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
       (newT ? '<p class="md-line md-unlock">✨ ' + E(T.trail) + ' ' + E(newT.name) + '</p>' : '') +

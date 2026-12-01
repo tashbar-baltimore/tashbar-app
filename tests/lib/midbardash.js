@@ -80,8 +80,19 @@ module.exports = function () {
     const Q = LE.fresh(); if (LE.open(Q, 'W1.2')) bad('W1.2 is open before W1.1 has 2 stars'); D.level('W1.1').items.forEach(i => { LE.meet(Q, i, t); LE.right(Q, i, t); LE.right(Q, i, t); LE.right(Q, i, t + DAY); });
     if (LE.stars(Q, 'W1.1') < 2 || !LE.open(Q, 'W1.2')) bad('W1.2 should open when W1.1 has 2 stars'); else oks.push('Midbar Dash: the next level stays locked until 2 stars (knowing, not speed)'); }
   { /* saving: under 4,000 characters, the struggling items kept */ const P = LE.fresh(); D.order.forEach((i, k) => { P.it[i] = [k % 3 === 0 ? 1 : 5, 99999 + k, 300 + k, k % 3 === 0 ? 4 : 0, 1]; }); for (let k = 0; k < 400; k++) P.it['x' + k] = [5, 1, 1, 0, 1];
-    D.order.forEach(i => { P.lv['L' + i] = 3; }); const s = LE.pack(P), j = JSON.stringify(s); const kept = D.order.filter((i, k) => k % 3 === 0).every(i => s.it[i]);
-    if (j.length > 4000 || !kept) bad('saved progress must stay under 4,000 characters and keep every struggling item (got ' + j.length + ', kept ' + kept + ')'); else oks.push('Midbar Dash: saved progress trimmed to ' + j.length + ' characters, strongest and oldest first, struggling items kept'); }
+    D.order.forEach(i => { P.lv['L' + i] = 3; }); const s = LE.pack(P), j = JSON.stringify(s), back = LE.load(JSON.parse(j)); const kept = D.order.filter((i, k) => k % 3 === 0).every(i => back.it[i] && back.it[i][0] === 1 && back.it[i][3] === 4) && D.order.every(i => LE.met(back, i));
+    if (j.length > 4000 || !kept) bad('saved progress must stay under 4,000 characters and keep every struggling item (got ' + j.length + ', kept ' + kept + ')'); else oks.push('Midbar Dash: saved progress packed to ' + j.length + ' characters (9 per sound; strong levels folded), every sound still met, struggling items kept whole'); }
+  { /* audit 2026-12-01: a strong boy whose save is packed after every run keeps his progress, walks forward through every level in order
+       (reviews included) and meets the Great Gates; packing never forgets a sound he has met */
+    const R = LE.rng(5); let P = LE.fresh(); P.pl = 1; let t = Date.UTC(2026, 11, 1, 15), boss = 0, back = 0, prev = -1, maxLen = 0, lost = 0; const order = LE.allLevels().map(l => l.id);
+    for (let d = 0; d < 70; d++) { for (let r = 0; r < 3; r++) { const lid = LE.current(P), ix = order.indexOf(lid); if (ix < prev) back++; prev = Math.max(prev, ix);
+      const run = new LE.Run(P, lid, t, { R }); run.plan.meet.forEach(i => LE.meet(P, i, t)); let x, n = 0;
+      while ((x = run.next(t)) && n < 80) { if (x.reteach) continue; const G = x.gate; n++; if (G.phase === 'boss') boss++; run.answer(G, G.glow ? true : R() < 0.95, t, false); t += 8000; }
+      run.finish(t); const metB = D.order.filter(i => LE.met(P, i)).length; const j = JSON.stringify(LE.pack(P)); maxLen = Math.max(maxLen, j.length); P = LE.load(JSON.parse(j));
+      if (D.order.filter(i => LE.met(P, i)).length < metB) lost++; t += 20 * 60000; } t += 86400000 - 60 * 60000; }
+    const far = order.indexOf(LE.current(P));
+    if (lost || back || !boss || far < order.indexOf('W5.1') || maxLen > 4000) bad('a strong boy with packed saves: lost ' + lost + ' times, sent back ' + back + ' times, ' + boss + ' Great Gate gates, reached ' + LE.current(P) + ', biggest save ' + maxLen);
+    else oks.push('Midbar Dash: a strong boy, save packed after every run for 70 days: never forgets a sound, never sent back, ' + boss + ' Great Gate gates, reached ' + LE.current(P) + ', save at most ' + maxLen + ' characters'); }
   /* ---- the bridge, the frame and the files ---- */
   const br = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
   if (/\/\//.test(br.replace(/<\/?script>/g, ''))) bad('src/MidbarDash.html must have no double slash (add-on rule)');
@@ -90,6 +101,13 @@ module.exports = function () {
   if (!/KRI\\\.DASH\\\.W\[1-6\]/.test(br) || !/'KRI\.DASH\.'/.test(g)) bad('evidence must use KRI.DASH.<world>.<item> ids');
   const cb = /TL_DASH_CLIPS=(\{[^}]*\})/.exec(br), clipsB = cb ? vm.runInNewContext('(' + cb[1] + ')') : null;
   if (!clipsB || JSON.stringify(clipsB) !== JSON.stringify(D.clipsReady)) bad('TL_DASH_CLIPS in src/MidbarDash.html must match CLIPS_READY in data.js');
+  { const sv = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDashServer.js'), 'utf8'), sc = fs.readFileSync(path.join(ROOT, 'src', 'StaffClasses.html'), 'utf8'), w1 = !!(clipsB && clipsB.W1);
+    const a = /var MD_DAY_READY = (true|false);/.exec(sv), b = /const DASH_DAY_READY=(true|false);/.exec(sc);
+    if (!a || !b || (a[1] === 'true') !== w1 || (b[1] === 'true') !== w1) bad('MD_DAY_READY (MidbarDashServer.js) and DASH_DAY_READY (StaffClasses.html) must both equal TL_DASH_CLIPS.W1: a rebbe can put Midbar Dash on a boy\'s day only when a real boy can play it');
+    else oks.push('Midbar Dash: a rebbe can add it to a boy\'s day only once World 1\'s recordings are in (now: ' + (w1 ? 'yes' : 'not yet') + ')');
+    const g = fs.readFileSync(path.join(ROOT, 'web', 'games', 'midbar-dash', 'game.js'), 'utf8'), ht = /function howTo\([\s\S]*?(?=\n  (?:function |\/\*))/.exec(g);
+    if (!ht || /say\(\s*c\.line/.test(ht[0])) bad('the How-to card must never speak its lesson line with the computer voice (it spells Hebrew sounds)');
+    else oks.push('Midbar Dash: lesson lines (they spell Hebrew sounds) are shown, never spoken by the computer voice'); }
   /* the fun layer: light, best streaks and the trail are kept on his record (bad values dropped); trails open at rising light, the first at 0;
      never money: no T$ or amounts anywhere in the game */
   { const P = LE.load({ v: 1, lt: 75, bs: { 'W1.1': 9, 'NOPE': 4 }, tr: 'stars' });

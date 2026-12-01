@@ -103,6 +103,18 @@ A reviewer who did not build it played every world at Chromebook and phone size.
 
 Still to do from the review: each of Worlds 4-6 gets its own picture set (order 4, sent), the level map as stone tiles (order 4), and the rebbe's spelling check ("shab-bos" next to kometz "aw"; "vo" and "oh").
 
+## Full audit (2026-12-01)
+An independent auditor played every world and simulated boys for 60-90 days. Fixed in this branch:
+- **Saving never forgets.** The save (4,000 characters) used to delete his strongest sounds when it got full, sending a strong boy from World 3 back to World 1. Now each sound takes 9 characters (a code made from its id), and if needed, whole levels of strength-4 sounds fold into the level's "mastered" flag. Nothing he met is ever forgotten (tested: 70 days, saved after every run).
+- **Play walks forward, Great Gates included.** A level is done once he has played it to 2 stars; Play goes on in order, review levels and Great Gates included, and never sends him back because one old sound slipped (it comes back as a review inside his runs). Simulated: Great Gate gates went from 0 to 20-41 in 60 days; a 65%-right boy now reaches World 2 instead of staying in World 1.
+- **Sound off is still real reading.** If he cannot hear the rabbi's clip (sound off or missing), a listening gate writes the sound out ("Vav", "zaw-hawv"); it never shows only 🔊.
+- **No computer voice says a Hebrew sound.** The How-to card's lesson line is shown, not spoken (lesson lines spell sounds, "Kometz says aw"); a test checks it. Calm run reads the English meaning choices aloud.
+- **A rebbe can add it to a boy's day only once World 1's recordings are in** (`MD_DAY_READY`, `DASH_DAY_READY`, tested to match `TL_DASH_CLIPS.W1`).
+- **Harder distractors.** Word and phrase choices alternate between his own level and the rest of his world; meaning choices are about the same length as the right one and never a part of it.
+- **End screen with no star yet** says how many he met and what the first star needs.
+- **Phone:** the answer plaques fill the width and always fit on the screen.
+- **The rebbe's view** reads the compact save with the game's own engine.
+
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).

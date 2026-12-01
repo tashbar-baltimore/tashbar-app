@@ -1,6 +1,6 @@
 /* MIDBAR DASH, the rebbe's view (HoS 2026-11-30; docs/games/midbar-dash.md). The game itself is web/games/midbar-dash/ (opened by src/MidbarDash.html).
    - dashClass(token): staff only. Every boy the staff member may see (TEST- boys left out): his world, level and stars (the summary the game saves),
-     his Midbar Dash progress (st.dash.it: per sound [strength, due, last right day, misses, met]) and whether Calm run (Focus Mode) is turned on for him.
+     his Midbar Dash progress (the game's compact save, read in the rebbe's view by learn.js; older saves: st.dash.it per sound [strength, due, last right day, misses, met]) and whether Calm run (Focus Mode) is turned on for him.
    - dashSetFocus(token, sid, on): staff only, a boy he may see. Turns Calm run on or off for that boy. The switch lives on the server (script property
      MD_FOCUS) and msSave copies it into the boy's state every time (state.dashFocus), so his own saves never undo it.
    No money on this screen and no amounts here. */
@@ -15,8 +15,10 @@ function dashClass(token) {
   msRows_('state').forEach(function (r) { var sid = String(r[0]); if (!see[sid] || by[sid]) return; var st = {}; try { st = JSON.parse(r[1]) || {}; } catch (e) { return; }
     var d = st.dash; if (!d || typeof d !== 'object') return;
     var sum = d.sum && typeof d.sum === 'object' ? { w: String(d.sum.w || '').slice(0, 40), lv: String(d.sum.lv || '').slice(0, 40), stars: Math.max(0, Math.min(3, +d.sum.stars || 0)) } : null;
-    by[sid] = { sum: sum, it: d.it && typeof d.it === 'object' ? d.it : {}, cur: String(d.cur || '').slice(0, 12), self: d.fm ? 1 : 0 }; });
-  return { ok: true, all: boys.length, boys: boys.map(function (b) { var x = by[b.id] || null; return { id: b.id, name: b.name, started: !!x, sum: x ? x.sum : null, it: x ? x.it : {}, cur: x ? x.cur : '', self: x ? x.self : 0, focus: !!F[b.id] }; }) };
+    /* his saved progress as the game keeps it (compact since 2026-12-01: z/r/zb strings and level flags; older saves: it); the rebbe's view reads it with the game's own learn.js */
+    var pr = { v: 1, it: d.it && typeof d.it === 'object' ? d.it : {}, z: String(d.z || '').slice(0, 4000), r: String(d.r || '').slice(0, 4000), zb: +d.zb || 0, fd: +d.fd || 0, lv: d.lv && typeof d.lv === 'object' ? d.lv : {} };
+    by[sid] = { sum: sum, it: pr.it, p: pr, cur: String(d.cur || '').slice(0, 12), self: d.fm ? 1 : 0 }; });
+  return { ok: true, all: boys.length, boys: boys.map(function (b) { var x = by[b.id] || null; return { id: b.id, name: b.name, started: !!x, sum: x ? x.sum : null, it: x ? x.it : {}, p: x ? x.p : null, cur: x ? x.cur : '', self: x ? x.self : 0, focus: !!F[b.id] }; }) };
 }
 function dashSetFocus(token, sid, on) {
   var sess = mdStaff_(token); sid = String(sid || ''); tlGuard_(token, sid);
@@ -31,3 +33,7 @@ function dashSetFocus(token, sid, on) {
     return { ok: true, focus: !!on };
   } finally { lock.releaseLock(); }
 }
+/* a rebbe may put Midbar Dash on a boy's day only once a real boy can play it: World 1's recordings are in (the same as TL_DASH_CLIPS.W1 in
+   src/MidbarDash.html; tests/lib/midbardash.js checks they match) (audit 2026-12-01) */
+var MD_DAY_READY = false;
+function mdDayReady_() { return MD_DAY_READY; }

@@ -264,7 +264,7 @@ function ycCleanItems_(list, max) {
     if (x.t === 'subj' && YC.SUBJ.some(function (y) { return y[0] === x.k; })) return { t: 'subj', k: x.k, name: ycSubjName_(x.k) + ' at his level' };
     var id = String(x.id || ''); if (x.t === 'lesson' && (names[id] || built[id])) return { t: 'lesson', id: id, name: names[id] || id };
     if (x.t === 'sheet') { var sh = ycSheetRow_(id); if (sh && sh.j.ready) return { t: 'sheet', id: sh.key, name: sh.j.title }; }
-    if (x.t === 'game' && id === 'DASH') return { t: 'game', id: 'DASH', name: 'Midbar Dash (Kriah run)' };   /* HoS 2026-11-30: a rebbe may assign Midbar Dash as part of the day */
+    if (x.t === 'game' && id === 'DASH' && typeof mdDayReady_ === 'function' && mdDayReady_()) return { t: 'game', id: 'DASH', name: 'Midbar Dash (Kriah run)' };   /* HoS 2026-11-30: a rebbe may assign Midbar Dash as part of the day */
     return null;
   }).filter(Boolean).slice(0, max);
 }
@@ -285,7 +285,7 @@ function ycMasteredToday_(sid, day) {
   return out;
 }
 /* Midbar Dash on his list: null for K-1 (no game), else { done: he finished a run today } (st.dash.ld, set when a run ends) */
-function ycDashToday_(sid, day) { var st = {}, g = ''; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {}
+function ycDashToday_(sid, day) { if (typeof mdDayReady_ !== 'function' || !mdDayReady_()) return null; var st = {}, g = ''; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {}
   try { msRows_('roster').forEach(function (r) { if (String(r[0]) === sid) g = String(r[8] || ''); }); } catch (e) {} var n = Number((/\d+/.exec(g) || [''])[0]); if (!(n >= 2)) return null;
   var ld = st.dash && Number(st.dash.ld) || 0; return { done: !!(ld && ycDayOf_(new Date(ld).toISOString()) === day) }; }
 function ycMasteredEver_(sid) { var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {} try { return sgMastered_(st) || {}; } catch (e) { return {}; } }
