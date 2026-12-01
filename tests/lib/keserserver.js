@@ -138,6 +138,25 @@ module.exports = async function keserServer() {
         const ed = await call('editGirl', [ST, su.result.me.id, { house: 'kehuna' }]); t(ed.ok && ed.result.house === 'kehuna' && (await call('myGems', [T])).result.houses.kehuna === 2, 'a teacher can change her house, and her points move with her');
         t(/Pick a house/.test(err(await call('editGirl', [ST, su.result.me.id, { house: 'not-a-house' }]))), 'only the three Keser houses');
         { const hb = await call('houses', []); t(hb.ok && hb.result.houses.kehuna === 2 && hb.result.perPoint === 1000 && Object.keys(hb.result).sort().join() === 'houses,perPoint' && Object.keys(hb.result.houses).sort().join() === 'kehuna,malchus,torah', 'the classroom board call gives only the three houses\' points, with no sign-in and no names'); }
+        /* the teachers' House Points app (M. Heinemann 2026-12-01): every teacher; +1, +5, +10; Undo; it adds onto the girls' boards */
+        { const base = (await call('houses', [])).result.houses;
+          let r = await call('addPoints', [T2, 'torah', 5]); t(r.ok && r.result.houses.torah === base.torah + 5 && r.result.list[0].n === 5 && r.result.list[0].name === 'Mrs. Made-up Teacher' && r.result.list[0].mine && r.result.list[0].canUndo, 'House Points app: a teacher adds +5 to a house; it shows in her list with her name');
+          t((await call('houses', [])).result.houses.torah === base.torah + 5 && (await call('myGems', [T])).result.houses.torah === base.torah + 5, 'House Points app: the points go straight onto the classroom board and the girls\' House Points');
+          await call('addPoints', [ST, 'kehuna', 10]); await call('addPoints', [T2, 'malchus', 1]);
+          const tp = await call('teacherPoints', [T2]); t(tp.ok && tp.result.houses.kehuna === base.kehuna + 10 && tp.result.houses.malchus === base.malchus + 1 && tp.result.list.length === 3 && tp.result.list[0].house === 'malchus' && tp.result.steps.join() === '1,5,10', 'House Points app: every teacher sees the three totals and the latest addings, newest first');
+          const leads = tp.result.list.find(x => x.house === 'kehuna'); t(leads && !leads.mine && !leads.canUndo, 'House Points app: a teacher cannot undo another teacher\'s points');
+          t(/Only the teacher who added it/.test(err(await call('undoPoints', [T2, leads.id]))), 'House Points app: the server refuses undoing someone else\'s points (not the lead)');
+          for (const [h, n] of [['torah', 3], ['torah', -5], ['torah', 1000], ['torah', '5x'], ['gryffin', 5], ['', 1]]) t(!(await call('addPoints', [T2, h, n])).ok, 'House Points app: refused: ' + JSON.stringify([h, n]));
+          const mine = tp.result.list.find(x => x.house === 'malchus'); r = await call('undoPoints', [T2, mine.id]);
+          t(r.ok && r.result.houses.malchus === base.malchus && r.result.list.find(x => x.id === mine.id).undone, 'House Points app: Undo takes her points back off the house');
+          t(/already undone/.test(err(await call('undoPoints', [T2, mine.id]))), 'House Points app: the same points cannot be undone twice');
+          const tid = tp.result.list.find(x => x.house === 'torah').id; t((await call('undoPoints', [ST, tid])).ok && (await call('houses', [])).result.houses.torah === base.torah, 'House Points app: the lead can undo any teacher\'s points');
+          for (const [fn, args] of [['teacherPoints', [T]], ['addPoints', [T, 'torah', 10]], ['undoPoints', [T, leads.id]]]) t(/staff only/.test(err(await call(fn, args))), 'House Points app: a girl\'s session is refused on ' + fn);
+          t(!(await call('addPoints', ['x'.repeat(43), 'torah', 10])).ok && !(await call('addPoints', [undefined, 'torah', 10])).ok, 'House Points app: no points without a staff sign-in');
+          db.docs.set('pointcount/' + st2.result.staff.id + '_' + new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }), { n: 300 });
+          t(/a lot of points/.test(err(await call('addPoints', [T2, 'torah', 1]))), 'House Points app: 300 addings a day per teacher at most');
+          t(!JSON.stringify(tp.result).match(/gems|code/i), 'House Points app: no girl\'s gems or any code on the teachers\' screen');
+          await call('undoPoints', [ST, leads.id]); }
         /* streaks and the treasure chest, by the day (Shabbos does not break a streak) */
         const P = K.payFor, st = (d, n, goal) => ({ [d]: { n: n || 1, goal: !!goal } });
         t(P({ days: Object.assign(st('2026-11-29'), st('2026-11-30')) }, [{ right: true }], '2026-12-01').gems === 1 + 10, 'a third school day in a row pays the 3-day streak');
