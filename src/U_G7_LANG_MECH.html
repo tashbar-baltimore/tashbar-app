@@ -26,23 +26,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       o: ['fresh, warm rugelach', 'fresh warm, rugelach'],
       pay: 'Between the two *equal describers*. Never before the thing they describe.' },
     learn: [
-      { t: 'Bubby knit a *soft warm hat*. Step 1: say *and* between the describers. "A soft and warm hat" sounds right.',
+      { t: 'Equal describers are called *coordinate adjectives*. Bubby knit a *soft warm hat*. Step 1: say *and* between the describers. "A soft and warm hat" sounds right.',
         m: { type: 'tiles', w: ['a soft', 'and', 'warm hat'], hi: [1] } },
       { t: 'Step 2: *switch* them: "a warm soft hat." Do both tests pass? Yes: "soft and warm" works, and they switch. Add a comma.',
         m: { type: 'tiles', w: ['a soft,', 'warm', 'hat'], hi: [0] } },
       { t: 'A *how-many word* (two, many, several) gets no comma. "Three and warm sweaters" sounds wrong.',
-        m: { type: 'tiles', w: ['three warm sweaters', 'many new pens', 'several old seforim'], hi: [0, 1, 2] },
+        m: { type: 'tiles', w: ['three warm sweaters', 'many new pens', 'several old sefarim'], hi: [0, 1, 2] },
         act: { type: 'cloze', q: 'Use the and test on Dovi\'s packing list.', t: 'Dovi packed ___ warm sweaters.', o: ['two', 'two,'], a: 'two',
           say: 'Pick the word that fits. Watch for the comma.',
           how: ['Say it with and: "two and warm sweaters." Does it sound right?', 'Like this: "four big boxes": four is how many, so no comma.'] } },
-      { who: { q: 'Moshe describes Abba\'s new tie. A *color shade* is one describer. Who is right?',
+      { who: { q: 'Abba\'s new tie: a *color shade* is one describer. Who is right?',
         o: [['Yosef', 'a dark, green tie'], ['Dovid', 'a dark green tie']], a: 1,
         why: '*Dark* tells which green. "Dark and green" sounds wrong.' } },
       { t: '*Teach it back*: your chavrusa needs the two tests.',
         act: { type: 'write', q: 'Your chavrusa wrote "a long boring wait." Teach him how to know if it needs a comma.', what: 'sentence', sentence: false,
-          keys: [{ w: ['between', 'middle', 'in between', 'say long', 'try long', 'read long', 'say boring', 'try boring'], neg: false, tip: 'Name the first test: say and between the two describers.' },
-            { w: ['switch', 'swap', 'flip', 'reverse', 'trade', 'boring long', 'other way', 'turn around', 'change the order', 'switched', 'swapped', 'flipped'], neg: false, tip: 'Name the second test: switch the two describers.' },
-            { w: ['work', 'works', 'worked', 'sounds right', 'sound right', 'sounds good', 'sound good', 'makes sense', 'make sense', 'fine', 'correct', 'pass', 'passes', 'still right'], neg: false, tip: 'Say what you check: does it still sound right?' }],
+          keys: [{ w: ['between', 'middle', 'in between', 'say long', 'try long', 'read long', 'if long', 'say boring', 'try boring', 'say it with', 'read it with', 'try it with', 'see if', 'fits'], neg: false, tip: 'Name the first test: say and between the two describers.' },
+            { w: ['switch', 'swap', 'flip', 'reverse', 'trade', 'boring long', 'other way', 'turn around', 'change the order', 'switched', 'swapped', 'flipped', 'backwards', 'backward'], neg: false, tip: 'Name the second test: switch the two describers.' },
+            { w: ['work', 'works', 'worked', 'sounds right', 'sound right', 'sounds good', 'sound good', 'makes sense', 'make sense', 'fine', 'correct', 'pass', 'passes', 'still right', 'pass both', 'both pass', 'both work', 'both are', 'yes to both', 'good', 'you can', 'can i'], neg: false, tip: 'Say what you check: does it still sound right?' }],
           caps: false, min: 6, max: 35, model: 'Say and between them, then switch them. If both work, add a comma: a long, boring wait.',
           say: 'Write the two tests for your chavrusa.',
           how: ['First: what word do you put between the describers?', 'Then: what do you do with their order? Like this: "big, red ball" becomes "red, big ball".'] } }
@@ -76,7 +76,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   });
 
   /* .02 Tricky endings (L.7.2b): -able on a whole word, -ible on a root that is not a word; -ance or -ence from a word in the family;
-     affect (a doing word) or effect (a thing). Proven order: review (keep the e for a soft c before -able, LANG.MECH.L07.02), I do (dependable,
+     affect (a doing word) or effect (a thing). Proven order: review (keep the e for a soft g before -able, LANG.MECH.L07.02), I do (dependable,
      audible, confidence, affect), we do (build Rabbi Katz's note from word tiles), you do (the Beacon's concert article: the big moment). */
   L('LANG.MECH.L08.02', {
     band: 'M68', style: 'workshop', flow: 'explicit', pic: '📰',
@@ -88,33 +88,37 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       t: 'Yisroel types "readible" in his Beacon article.',
       q: 'Which spelling is right?',
       o: ['readable', 'readible'],
-      pay: '*Read* is a whole word. A whole word takes *-able*.' },
+      pay: '*Read* is a whole word. A whole word usually takes *-able*.' },
     learn: [
-      { t: 'Step 1: is the start a *whole word*? Depend is a word, so depend*able*. Aud (hear) is not, so aud*ible*.',
+      { t: 'Step 1: is the start a *whole word*? Then usually *-able*: depend*able*. Aud (hear) is not a word, so aud*ible*. Not sure? Check a dictionary (flexible breaks it).',
         m: { type: 'tiles', w: ['depend + able = dependable', 'aud + ible = audible'], hi: [0, 1] },
         act: { type: 'parts', q: 'Build the word that means "able to be seen." Vis means see.', parts: ['vis', 'ible'], extra: ['able'], mean: 'able to be seen', roles: ['root', 'suffix'],
           say: 'Build the word. Check if vis is a whole word.',
           how: ['Vis is not a word by itself.', 'Like this: poss is not a word, so possible.'] } },
       { t: 'Step 2: -ance or -ence? Use the *word family*. Confid*ent* gives confid*ence*. Import*ant* gives import*ance*.',
-        m: { type: 'tiles', w: ['confident → confidence', 'important → importance'], hi: [0, 1] } },
+        m: { type: 'tiles', w: ['confident → confidence', 'important → importance'], hi: [0, 1] },
+        act: { type: 'dictation', q: 'Patient has -ent. Listen and build Yaakov\'s line.', hear: 'Yaakov waited in line with great patience.',
+          w: ['Yaakov', 'waited', 'in', 'line', 'with', 'great', 'patience.'], extra: ['patiance.'],
+          say: 'Listen. Build the line. Check the family word.',
+          how: ['Patient ends in -ent. So the new word ends in -ence.', 'Like this: silent becomes silence.'] } },
       { t: 'Step 3: *affect* is a doing word. An *effect* is a thing, a result.',
         m: { type: 'tiles', w: ['Noise can affect sleep.', 'Noise has an effect.'], hi: [0] } },
       { t: '*Teach it back*: affect or effect?',
         act: { type: 'write', q: 'Your chavrusa asks: "affect or effect?" Teach him how to choose.', what: 'sentence', sentence: false,
           start: 'Affect is',
-          keys: [{ w: ['affect is doing', 'affect is verb', 'affect is action', 'affect is something you do', 'affect means do', 'affect means change', 'affect is word for doing', 'affect is the doing', 'affect is the verb', 'affect is the action', 'affect is when'], neg: false, tip: 'Say what kind of word affect is: a doing word.' },
-            { w: ['effect is thing', 'effect is noun', 'effect is result', 'effect is outcome', 'effect is the thing', 'effect is the noun', 'effect is the result', 'effect means result', 'effect means thing', 'effect is what happens'], neg: false, tip: 'Say what kind of word effect is: a thing, a result.' }],
-          traps: [{ w: ['affect is thing', 'affect is noun', 'affect is result', 'affect is the thing', 'affect is the noun', 'affect is the result', 'effect is doing', 'effect is verb', 'effect is action', 'effect is the doing', 'effect is the verb', 'effect is the action'], tip: 'Switched! Which one starts with a, like action?' }],
+          keys: [{ w: ['affect is doing', 'affect is verb', 'affect is action', 'affect is something you do', 'affect means do', 'affect means change', 'affect is word for doing', 'affect is the doing', 'affect is the verb', 'affect is the action', 'affect is when', 'affect is used for doing', 'affect is used for action', 'affect is what you do', 'do something', 'affect is for doing', 'affect is for action'], neg: false, tip: 'Say what kind of word affect is: a doing word.' },
+            { w: ['effect is thing', 'effect is noun', 'effect is result', 'effect is outcome', 'effect is the thing', 'effect is the noun', 'effect is the result', 'effect means result', 'effect means thing', 'effect is what happens', 'effect is what you get', 'effect is word for thing', 'effect is a word for a thing', 'effect is for thing'], neg: false, tip: 'Say what kind of word effect is: a thing, a result.' }],
+          traps: [{ w: ['affect is thing', 'affect is noun', 'affect is result', 'affect is the thing', 'affect is the noun', 'affect is the result', 'effect is doing', 'effect is verb', 'effect is action', 'effect is the doing', 'effect is the verb', 'effect is the action', 'effect is when', 'effect is what you do', 'effect is used for doing'], tip: 'Switched! Which one starts with a, like action?' }],
           caps: false, min: 5, max: 35, model: 'Affect is a doing word. Effect is a thing, a result.',
           say: 'Write the test for your chavrusa.',
           how: ['First: which one is the doing word?', 'Then: which one is the thing? Like this: "The cold can ___ us. The cold had an ___."'] } }
     ],
     play: [
       { review: true, type: 'cloze',
-        m: { type: 'photo', id: 'g7mech-glasses', file: 'eyeglasses-wooden-frame.webp', w: 1100, h: 730, alt: 'A pair of eyeglasses lying on a wooden table', cap: 'Shlomo\'s new glasses' },
-        q: 'Shlomo has new glasses. Notice + able: which spelling is right?', t: 'His new glasses are very ___.', o: ['noticeable', 'noticable', 'noticible'], a: 'noticeable',
-        say: 'Pick the right spelling. Keep the c soft.',
-        how: ['A soft c says s. It needs its e before -able.', 'Like this: manage + able = manageable.'] },
+        m: { type: 'photo', id: 'g7mech-papers', file: 'w48-g6u1-opener.webp', w: 1100, h: 620, alt: 'Five boys around a newsroom table covered in papers and photos, talking over which story to run', cap: 'The Beacon desk' },
+        q: 'The Beacon desk is piled with papers. Manage + able: which spelling is right?', t: 'With a plan, the pile is ___.', o: ['manageable', 'managable', 'managible'], a: 'manageable',
+        say: 'Pick the right spelling. Keep the g soft.',
+        how: ['A soft g says j. It needs its e before -able.', 'Like this: change + able = changeable.'] },
       { type: 'dictation',
         m: { type: 'photo', id: 'g7mech-bus', file: 'city-bus-seats-inside.webp', w: 1100, h: 733, alt: 'Seats and yellow poles inside a city bus', cap: 'The class trip bus' },
         q: 'Rabbi Katz writes a note about the trip. Listen and build it.',
@@ -124,17 +128,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['May ___ our trip: is it a doing word or a thing?', 'Depend is a whole word. Like this: comfort + able = comfortable.'] },
       { type: 'edit',
         m: { type: 'photo', id: 'g7mech-proof', file: 'w48-g8u1-opener.webp', w: 1100, h: 620, alt: 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', cap: 'Checking the Beacon' },
-        story: 'Yisroel\'s Beacon article on the choir has five misspelled words.',
+        story: 'Yisroel\'s Beacon article on the choir has five wrong words.',
         t: 'The choir sang at the Chanukah concert. Every word was understandible. The speakers were hardly visable. Clapping did not effect the singers. They sang with confidance. Practice made a big differance.',
-        fix: [{ at: 'understandible', to: 'understandable', o: ['understandeble', 'understandibel'], why: 'Understand is a whole word: -able.' },
-          { at: 'visable', to: 'visible', o: ['visibel', 'vissable'], why: 'Vis is not a word: -ible.' },
+        fix: [{ at: 'understandible', to: 'understandable', o: ['understandeble', 'understandibel'], why: 'Understand is a whole word: usually -able.' },
+          { at: 'visable', to: 'visible', o: ['visibel', 'vissable'], why: 'Vis is not a word: usually -ible.' },
           { at: 'effect', to: 'affect', o: ['effects', 'afect'], why: 'Did not ___ the singers: a doing word.' },
           { at: 'confidance', to: 'confidence', o: ['confidense', 'confedence'], why: 'Confident has -ent. So confidence has -ence.' },
           { at: 'differance', to: 'difference', o: ['diference', 'differince'], why: 'Different has -ent. So difference has -ence.' }],
         say: 'Find the five misspelled words. Fix each one.',
-        how: ['Check each ending: whole word, root, or word family?', 'Then check affect or effect. Like this: "a strong effect" is a thing.'] }
+        how: ['Check each ending: a whole word usually takes -able, a root -ible.', 'Then check affect or effect. Like this: "a strong effect" is a thing.'] }
     ],
-    done: 'Whole word: -able. Root: -ible. Family: -ence or -ance. Doing word: affect.'
+    done: 'Whole word: usually -able. Root: usually -ible. Family: -ence or -ance. Doing word: affect.'
   });
 
   /* How to do it boxes for every check question: 2-3 steps and a worked example on other words; they never name the answer (src/AnswerGuard.html). */
@@ -143,7 +147,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Which phrase is punctuated correctly?': 'Look at each comma. Say "and" in its place.\nA how-many word or a color shade never gets the comma.\nLike this: "two, big dogs" is wrong: "two and big dogs" sounds wrong.',
     'Does "a soft warm blanket" need a comma?': 'Say it with "and" between the describers. Does it sound right?\nNow switch the two describers. Does it still work?\nLike this: "a cold windy day" passes both tests, so it gets a comma.' });
   HOW('LANG.MECH.L08.02', {
-    'Gavriel needs a word that means "able to be heard." Which spelling is right?': 'Find the start of the word. Is it a whole word by itself?\nA whole word takes -able. A root that is not a word takes -ible.\nLike this: vis (see) is not a word, so visible. Wash is a word, so washable.',
+    'Gavriel needs a word that means "able to be heard." Which spelling is right?': 'Find the start of the word. Is it a whole word by itself?\nA whole word usually takes -able. A root that is not a word usually takes -ible.\nLike this: vis (see) is not a word, so visible. Wash is a word, so washable.',
     '"Different" helps you spell which word?': 'Look at the end of the word you know: -ant or -ent?\nThe new word keeps that letter: -ant makes -ance, -ent makes -ence.\nLike this: important becomes importance.',
     '"The loud music will ___ Benny\'s sleep." Which word fits?': 'Look at the word before the gap. After will or can comes a doing word.\nRemember: A for Action. The doing word starts with a. The thing (a result) starts with e.\nLike this: "Cold can ___ the plants": an action, so the a word.' });
 
