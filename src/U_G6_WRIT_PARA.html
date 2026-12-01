@@ -195,7 +195,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         plan: ['Claim with force', 'Strongest reason', 'Call to action'],
         keys: [{ w: ['chesed club', 'club', 'chesed'], neg: false, tip: 'Job 1: say the claim again: the chesed club.' },
           { w: ['pack', 'food', 'boxes', 'box', 'families', 'week', 'weekly'], neg: false, tip: 'Job 2: give the strongest reason.' },
-          { w: ['join', 'sign', 'sign up', 'come', 'bring', 'ask', 'please', 'talk', 'vote', 'tell', 'let us', 'let\'s', 'register', 'meet', 'speak', 'send', 'support', 'approve', 'agree', 'start', 'help', 'give', 'write', 'volunteer', 'contact'], neg: false, tip: 'Job 3: tell the reader what to do.' }],
+          { w: ['join', 'sign', 'sign up', 'come', 'bring', 'ask', 'please', 'talk', 'vote', 'tell', 'let us', 'let\'s', 'register', 'meet', 'speak', 'send', 'support', 'approve', 'agree', 'give', 'write', 'volunteer', 'contact'], neg: false, tip: 'Job 3: tell the reader what to do.' }],
+        order: [0, 1, 2],   /* the action comes after the claim and the reason (the claim's own "start" must not count as the action) */
         traps: [{ w: ['maybe', 'perhaps', 'might', 'not sure', 'i guess', 'does not matter', 'doesn\'t matter', 'probably'], tip: 'Never doubt your claim at the end.' },
           { w: ['also'], soft: true, tip: 'Also brings a new argument. Close the case instead.' }],
         caps: true, min: 12, max: 40, model: 'For these reasons, our yeshiva should start a chesed club. Boys could pack food boxes for families every week. Please sign up with Rabbi Rosen today.',
