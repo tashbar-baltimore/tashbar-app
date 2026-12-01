@@ -29,7 +29,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'organizer', shape: 'compare', q: 'Eli ate 2 of 6 equal challah pieces. Gavriel ate 3 of 8.', cols: ['Bottom number', 'Top number'], rows: ['Eli', 'Gavriel'], cards: ['6', '2', '8', '3'],
         say: 'Fill in the fraction each boy ate.', how: ['All the pieces: the bottom number.', 'The pieces he ate: the top number.'] }],
     done: 'Fair pieces! The *bottom* counts the equal parts. The *top* counts the ones we mean.' });
-  L('MATH.FRAC.L04.01', { style: 'discover', today: 'Find fractions on a number line',
+  L('MATH.FRAC.L04.01', { style: 'discover', flow: 'discover', today: 'Find fractions on a number line',
     hook: { kind: 'predict', pic: '🕍', m: { type: 'scene', e: '🏠 · · · 🕍', t: 'Home is 0. Shul is 1.' }, t: 'Binyamin walks from home to shul. He stops at the middle.', q: 'What part of the way did he walk?', o: ['1/2 of the way', '1/4 of the way', 'all the way'],
       pay: '*1/2* of the way! The path is a *number line*.' },
     learn: [
@@ -60,7 +60,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'tiles', q: 'Dovid\'s tray has 2/3 left. He cuts each piece in 2.', pic: 'bar:1,1,1*2', w: ['4', '/', '6'], extra: ['5', '3'],
         say: 'Build the new name for 2/3.', how: ['Each piece becomes 2 pieces.', 'Top times 2, bottom times 2.'] }],
     done: 'Dovid was not cheated. Nachman and he had the *same amount*. 1/2 and 2/4 are *equivalent*.' });
-  L('MATH.FRAC.L04.04', { style: 'case', today: 'Spot whole numbers dressed as fractions',
+  L('MATH.FRAC.L04.04', { style: 'case', flow: ['hook', 'learn:0', 'try:0', 'learn:1', 'learn:2', 'try:1', 'learn:3', 'try:2', 'check'], today: 'Spot whole numbers dressed as fractions',
     hook: { kind: 'mystery', pic: '📝', t: 'Mrs. Toledano got an order: 8/4 challah.', q: 'How much challah is that?', o: ['less than 1', '1 whole', '2 wholes'],
       pay: '*2 wholes*! 8 fourths fill 2 challahs.' },
     learn: [
