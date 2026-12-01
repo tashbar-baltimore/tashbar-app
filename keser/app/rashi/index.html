@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1650">
+<title>Keser · רש״י</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../academy.css">
+<style>
+/* רש״י, THE RASHI LAB in the Keser Academy look (M. Heinemann 2026-12-01): her Rashi Script Lab in the academy hall, Keser purple and gold, white cards.
+   Her lab's own styles follow, with her colors turned into the Keser ones (gold for "looks the same", Keser purple for "looks different"). */
+@font-face{ font-family:"RashiScript"; src:url(noto-rashi-hebrew.woff2) format("woff2"); font-weight:400 700; font-display:block; }   /* Noto Rashi Hebrew, SIL Open Font License (OFL.txt) */
+:root{ color-scheme:light;
+  --paper:#F7F2FC; --card:#FFFFFF; --ink:#2A1650; --muted:#6B5A7E; --line:#DCCDEE;
+  --sun:#C9973E; --sun-soft:#FBF1D6; --on-sun:#3A2600;
+  --sky:#4B2A85; --sky-soft:#EFE6F8; --on-sky:#2A1650;
+  --good:#1d7a4e; --good-soft:#e1f3ea; --miss:#b23a3a; --miss-soft:#f8e4e4;
+  --g1:#6E1428; --g2:#155E3C; --g3:#1F3F9E; --g4:#4B2A85; --g5:#A87C2E; --g6:#38B07A; --g7:#7A44AA;
+  --f-ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-heb:"Frank Ruhl Libre","David","Times New Roman",serif;
+  --f-rashi:"RashiScript",serif;
+  --r:14px; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; min-height:100%; background:var(--keser); color:#fff; font-family:var(--f-ui); font-size:17px; line-height:1.5; }
+.ktop{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:10px 16px; background:#2A1650; border-bottom:2px solid #E9C46A; box-shadow:0 6px 24px rgba(60,20,100,.25); }
+.ktop h1{ margin:0; flex:1; text-align:center; font:700 clamp(26px,3.6vw,34px)/1 var(--f-heb); }
+.ktop img{ width:44px; height:34px; object-fit:contain; }
+.wrap{ position:relative; z-index:1; max-width:1040px; margin:0 auto; padding:clamp(90px,16vh,150px) 16px 40px; color:var(--ink); }
+.bench{ background:rgba(255,255,255,.95); border:1.5px solid var(--line); border-radius:20px; padding:18px clamp(14px,2.4vw,26px) 26px; box-shadow:0 10px 30px rgba(20,0,40,.25); }
+.head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; margin-bottom:18px; }
+.head p{ margin:0; color:var(--muted); font-size:.95rem; }
+*{box-sizing:border-box}
+.rs{font-family:var(--f-rashi);font-weight:500}
+.bl{font-family:var(--f-heb)}
+[dir=rtl]{unicode-bidi:isolate}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.tile:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;background:var(--card);padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.shape{font-size:1.05rem;line-height:1}
+.toggle{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600;min-height:44px}
+.toggle[aria-pressed=true]{border-color:var(--ink)}
+.toggle .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink)}
+.toggle[aria-pressed=true] .dot{background:var(--ink)}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:stretch;margin-bottom:28px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.intro{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:22px}
+.intro h2{font-size:1.35rem;margin-bottom:8px}
+.intro ul{margin:8px 0 0;padding-inline-start:20px}
+.intro li{margin:4px 0}
+.sample{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:20px 22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.sample .lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.sample .row{display:flex;flex-direction:column;gap:2px}
+.sample .rs{font-size:2.1rem;line-height:1.35}
+.sample .bl{font-size:1.6rem}
+.section-h{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px}
+.section-h h2{font-size:1.2rem}
+.section-h span{color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.station{display:flex;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:14px 16px;min-height:92px;transition:transform .12s,border-color .12s}
+.station:hover{border-color:var(--ink);transform:translateY(-2px)}
+.station .ic{flex:none;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;font-size:2rem;background:var(--paper);border:2px solid var(--line)}
+.station b{display:block;font-size:1.05rem}
+.station small{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
+.station .stars{color:var(--sun);font-size:.85rem;letter-spacing:1px;margin-top:2px;min-height:1em}
+.goals{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:8px}
+.goal{display:flex;gap:12px;align-items:center;font-size:1rem}
+.goal input{width:26px;height:26px;accent-color:var(--good);flex:none}
+
+/* activity shell */
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:16px}
+.back{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px}
+.bar h2{font-size:1.4rem}
+.bar .sub{color:var(--muted);width:100%;margin:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:600;min-height:42px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn{border:0;background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 20px;font-weight:700;min-height:48px}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.tile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:0;min-height:128px;justify-content:center}
+.tile .rs{font-size:3.4rem;line-height:1.1}
+.tile .bl{font-size:1.5rem;line-height:1.2;color:var(--muted)}
+.tile .nm{font-size:.8rem;color:var(--muted)}
+.chart.colors .tile.sim{background:var(--sun-soft);border-color:var(--sun)}
+.chart.colors .tile.dif{background:var(--sky-soft);border-color:var(--sky)}
+.chart.hideblock .tile:not(.open) .bl,.chart.hideblock .tile:not(.open) .nm{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0 0;color:var(--muted);font-size:.95rem}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-inline-end:6px;border:2px solid}
+.sw.s{background:var(--sun-soft);border-color:var(--sun)}
+.sw.d{background:var(--sky-soft);border-color:var(--sky)}
+
+/* lookalikes */
+.lgrp{display:flex;flex-direction:row-reverse;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px 0 14px}
+.lcard{border:3px solid var(--line);border-radius:16px;padding:10px 18px 8px;text-align:center;min-width:110px;background:var(--card)}
+.lcard .rs{font-size:6rem;line-height:1.15;display:block}
+.lcard .bl{font-size:1.7rem;color:var(--muted)}
+.lcard .nm{display:block;font-size:.85rem;color:var(--muted)}
+.clue{background:var(--paper);border-radius:12px;padding:14px 16px;margin:0 auto;max-width:640px}
+.clue p{margin:4px 0}
+.clue .k{font-weight:800}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block}
+.dots i.ok{background:var(--good)} .dots i.no{background:var(--miss)} .dots i.cur{outline:3px solid var(--ink);outline-offset:1px}
+.score{font-weight:800;color:var(--muted)}
+.prompt{text-align:center;margin:8px 0 18px}
+.prompt .ask{font-size:1.1rem;font-weight:600;margin-bottom:6px}
+.prompt .big{font-size:6.5rem;line-height:1.15}
+.prompt .word{font-size:3rem;line-height:1.3}
+.prompt .eng{font-size:2rem;font-weight:800}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:760px;margin:0 auto}
+.choice{border:3px solid var(--line);background:var(--card);border-radius:16px;min-height:96px;padding:8px 10px;display:grid;place-items:center;transition:transform .1s}
+.choice:hover{border-color:var(--ink)}
+.choice .rs{font-size:3rem;line-height:1.2}
+.choice .rs.l{font-size:4.4rem}
+.choice .bl{font-size:2.6rem}
+.choice.right{background:var(--good-soft);border-color:var(--good)}
+.choice.wrong{background:var(--miss-soft);border-color:var(--miss);animation:shake .35s}
+.choice:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{text-align:center;min-height:2em;font-weight:700;font-size:1.1rem;margin-top:14px}
+.fb.ok{color:var(--good)} .fb.no{color:var(--miss)}
+.done{text-align:center;padding:16px 0}
+.done .big{font-size:3.2rem;color:var(--sun);letter-spacing:4px}
+.done h3{font-size:1.6rem;margin:6px 0}
+
+/* flashcards */
+.flash{perspective:1000px;max-width:360px;margin:0 auto}
+.fcard{width:100%;aspect-ratio:4/5;max-width:100%;position:relative;transform-style:preserve-3d;transition:transform .45s;border:0;background:none;padding:0}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:3px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.face.back{transform:rotateY(180deg);background:var(--sun-soft);border-color:var(--sun)}
+.face .rs{font-size:9rem;line-height:1}
+.face .bl{font-size:7rem;line-height:1}
+.face .nm{font-size:1.3rem;font-weight:800}
+.face .hint{position:absolute;bottom:12px;color:var(--muted);font-size:.85rem}
+.counter{text-align:center;color:var(--muted);font-weight:700;margin-top:10px}
+
+/* memory */
+.mem{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));max-width:720px;margin:0 auto}
+.mc{aspect-ratio:1;max-width:100%;border-radius:14px;border:3px solid var(--line);background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:1.4rem;padding:0}
+.mc.up{background:var(--card);color:var(--ink)}
+.mc.got{background:var(--good-soft);border-color:var(--good);color:var(--ink)}
+.mc .rs{font-size:3.4rem;line-height:1}
+.mc .bl{font-size:2.8rem;line-height:1}
+
+/* finals match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;max-width:460px;margin:0 auto}
+.match .col{display:grid;gap:10px}
+.match .choice{min-height:84px}
+.match .choice.sel{border-color:var(--sky);background:var(--sky-soft)}
+.pairnote{text-align:center;color:var(--muted);margin-bottom:12px}
+
+@media (max-width:480px){
+  .prompt .big{font-size:5rem}.prompt .word{font-size:2.3rem}
+  .choices{grid-template-columns:1fr 1fr}
+  .lcard .rs{font-size:4.6rem}
+  .match{gap:10px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Keser touches on her lab */
+.sample{ background:linear-gradient(135deg,#4B2A85,#2A1650); box-shadow:inset 0 0 0 1.5px #D4AA50; }
+.sample .rs,.sample .bl{ color:#F6E3B0; }
+.btn{ background:var(--sky); color:#fff; border-radius:999px; box-shadow:0 4px 12px rgba(42,22,80,.25), 0 0 0 1px rgba(212,170,80,.8); }
+.btn.ghost{ background:#fff; color:var(--ink); box-shadow:none; }
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{ background:var(--sky); color:#fff; border-color:var(--sky); }
+.station .ic{ background:var(--sky-soft); color:var(--ink); }
+.station:hover{ border-color:#D4AA50; }
+/* Practice locked until the three Learn steps are done (M. Heinemann 2026-12-01) */
+.station{ position:relative; }
+.station .stepn,.station .tick,.station .lock{ position:absolute; top:-10px; inset-inline-end:12px; padding:2px 10px; border-radius:999px; font-size:.8rem; font-weight:800; line-height:1.6; }
+.station .stepn{ background:var(--sky); color:#fff; }
+.station .tick{ background:#2E7D4F; color:#fff; font-size:.95rem; }
+.station.learned{ border-color:#2E7D4F; }
+.station .lock{ background:var(--paper); border:2px solid var(--line); font-size:.9rem; }
+.station.locked{ opacity:.5; filter:grayscale(.6); cursor:not-allowed; }
+.station.locked:hover{ transform:none; border-color:var(--line); }
+.stepok{ margin:8px 0 0; font-weight:800; color:#2E7D4F; }
+.stepno{ margin:8px 0 0; font-weight:700; color:var(--sky); }
+.locknote{ min-height:1.4em; margin:10px 0 0; text-align:center; font-weight:700; color:var(--sky); }
+.locknote.shake{ animation:lockshake .4s; }
+@keyframes lockshake{ 25%{ transform:translateX(-6px) } 75%{ transform:translateX(6px) } }
+@media (prefers-reduced-motion: reduce){ .locknote.shake{ animation:none } }
+.mc{ background:linear-gradient(135deg,#4B2A85,#2A1650); color:#F6E3B0; }
+.dots i.cur{ outline-color:var(--sky); }
+.lcard{ border-width:3px; }
+.lgrp .lcard{ box-shadow:0 4px 14px rgba(42,22,80,.12); }
+button:focus-visible,.tile:focus-visible,input:focus-visible{ outline:3px solid #E9C46A; outline-offset:2px; }
+</style>
+</head>
+<body data-academy>
+<div class="ktop"><a class="k-icon small" id="kback" href="../world.html?place=rashi" aria-label="Back to my world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <h1 class="k-foil" lang="he" dir="rtl">רש״י</h1><img src="/pics/keser-logo-mark.webp" alt=""></div>
+<div class="wrap">
+ <div class="bench">
+  <div class="head">
+    <p>Learn the Rashi letters, then read Rashi words.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Choose your shape">
+        <button id="lv-c" data-lv="c" aria-pressed="true"><span class="shape">●</span></button>
+        <button id="lv-s" data-lv="s" aria-pressed="false"><span class="shape">■</span></button>
+        <button id="lv-t" data-lv="t" aria-pressed="false"><span class="shape">▲</span></button>
+      </div>
+      <button id="nik" class="toggle" aria-pressed="true"><span class="dot"></span>Nekudos</button>
+    </div>
+  </div>
+  <main id="app"></main>
+ </div>
+</div>
+<script src="../academy.js"></script>
+<script src="../girl.js"></script>
+<script src="../sparkle.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

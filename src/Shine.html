@@ -111,12 +111,14 @@ try{ new MutationObserver(()=>wrap()).observe(document.documentElement,{childLis
 @media print{#tlclock{display:none}}`;
  document.head.appendChild(css); document.body.appendChild(el);
  const F=[...el.querySelectorAll('.tlc-f')]; let k=0; F[0].classList.add('on');
- function tick(){ const d=new Date(), h=d.getHours(), m=d.getMinutes(), sec=d.getSeconds();
+ function tick(){ if(document.body.classList.contains('shk-on')) return;   /* Chromebook speed (2026-11-30): the new look hides this clock and shows its own */
+  const d=new Date(), h=d.getHours(), m=d.getMinutes(), sec=d.getSeconds();
   const rot=(id,deg)=>{ const n=document.getElementById(id); if(n) n.setAttribute('transform',`rotate(${deg} 50 50)`); };
   rot('tlc-h',(h%12)*30+m*0.5); rot('tlc-m',m*6+sec*0.1); rot('tlc-s',sec*6);
   const H=h%12||12, dt=`${H}:${String(m).padStart(2,'0')}`, w=words(h,m);
-  document.getElementById('tlc-dt').textContent=dt; document.getElementById('tlc-ap').textContent=h<12?'morning':h<17?'afternoon':'evening'; document.getElementById('tlc-wd').textContent=w;
-  el.setAttribute('aria-label',`The time is ${dt}, ${w}. Tap to make the clock bigger.`); }
+  const put=(id,t)=>{ const n=document.getElementById(id); if(n.textContent!==t) n.textContent=t; };   /* written only when it changes: every write wakes the page's watchers */
+  put('tlc-dt',dt); put('tlc-ap',h<12?'morning':h<17?'afternoon':'evening'); put('tlc-wd',w);
+  const al=`The time is ${dt}, ${w}. Tap to make the clock bigger.`; if(el.getAttribute('aria-label')!==al) el.setAttribute('aria-label',al); }
  tick(); setInterval(tick,1000);
  setInterval(()=>{ if(el.classList.contains('big')) return; F[k].classList.remove('on'); k=(k+1)%F.length; F[k].classList.add('on'); },6000);
  el.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); el.classList.toggle('big'); },true);

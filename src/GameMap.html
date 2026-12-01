@@ -1515,7 +1515,7 @@ body.gm-nav #pf-cf button.go{background:linear-gradient(180deg,#FFF06A,#FFC21A 5
  }catch(e){ console.error('GameMap welcome',e); return prevW.apply(this,arguments); } };
  /* HoS 2026-11-22: "the golden cloud should never cover the clock". When the clock and the Olam Haba cloud would overlap,
    the clock moves up so it sits just above the cloud, with a gap. Checked every 1.5 seconds and on resize; no change when they are apart. */
- function clockClear(){ try{ const c=document.getElementById('tlclock'), k=document.getElementById('ohsky'); if(!c||!k) return;
+ function clockClear(){ try{ if(document.body.classList.contains('shk-on')) return; /* the new look (body.shk-on) hides #tlclock and #ohsky: nothing to place (Chromebook speed, 2026-11-30) */ const c=document.getElementById('tlclock'), k=document.getElementById('ohsky'); if(!c||!k) return;
   c.style.removeProperty('bottom'); const cb=c.getBoundingClientRect(), kb=k.getBoundingClientRect(); if(!cb.width||!kb.width) return;
   const kt=kb.height<innerHeight*.6?kb.top:innerHeight; const over=cb.right>kb.left&&cb.left<kb.right&&cb.bottom>kt-12;
   if(over) c.style.setProperty('bottom',Math.round(innerHeight-kt+16)+'px','important'); }catch(e){} }
