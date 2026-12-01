@@ -1,5 +1,5 @@
 /* THE STAFF LOOK (Moshe 2026-11-30, cleared with the Head of School; rules docs/STAFF-LOOK-PLAN.md), on the real staff page + real server code,
-   MADE-UP boys only, at 1366x768 and 390x844, on Home, Today, Students, Reports and School:
+   MADE-UP boys only, at 1366x768 and 390x844, on Home, Today, Students, Teach, Reports, School and every staff panel moved so far:
    - no underlined words that do something (every action is a button);
    - every action button has the one staff button look (skx-btn);
    - every color tag is one of the seven in the key (and nothing else);
@@ -22,15 +22,17 @@ module.exports = async function staffLook(browser) {
       const look = async area => {
         if (area !== 'home') await pg.evaluate(a => { const b = document.querySelector('#sh-top [data-sh=area][data-v=' + a + ']'); if (b) b.click(); }, area);
         await pg.waitForTimeout(1500);
+        if (area === 'curriculum') { await pg.evaluate(() => { const b = document.querySelector('#wt [data-wt=sk]'); if (b && !document.querySelector('#wt .wt-det')) b.click(); }); await pg.waitForTimeout(400); }
         return pg.evaluate(KEYS => {
           const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('aside.drawer,#sh-dlg,#skx-key'); };
           const o = {};
           o.underlined = [...document.querySelectorAll('a,button,[role=button]')].filter(e => vis(e) && /underline/.test(getComputedStyle(e).textDecorationLine)).map(e => e.textContent.trim().slice(0, 30));
-          o.notKit = [...document.querySelectorAll('[data-sh=do],.go,[data-st=lv],.st-b .lvb,[data-sh=idle],.rp-row button:not(.nmb),.rp-bar button,.sc-stat,.td-go,.td-now [data-sh=do]')].filter(e => vis(e) && !e.closest('.sh-tlist') && !e.classList.contains('skx-btn')).map(e => e.textContent.trim().slice(0, 30));
+          o.notKit = [...document.querySelectorAll('[data-sh=do],.go,[data-st=lv],.st-b .lvb,[data-sh=idle],.rp-row button:not(.nmb),.rp-bar button,.sc-stat,.td-go,.td-now [data-sh=do],#wt .wt-det .go,#wt .wt-det .ql')].filter(e => vis(e) && !e.closest('.sh-tlist') && !e.classList.contains('skx-btn')).map(e => e.textContent.trim().slice(0, 30));
           o.badTags = [...document.querySelectorAll('.skx-tag')].filter(e => vis(e) && KEYS.filter(k => e.classList.contains(k)).length !== 1).map(e => e.className + ':' + e.textContent.trim().slice(0, 20));
           o.tabEmoji = !document.body.classList.contains('skx-noemoji') ? [] : [...document.querySelectorAll('#sh-top [data-sh=area]')].filter(e => /[☀-➿\u{1F300}-\u{1FAFF}]/u.test(e.textContent)).map(e => e.textContent.trim());
-          o.pills = [...document.querySelectorAll('.chip')].filter(e => vis(e) && (!e.classList.contains('skx-pill') || e.classList.contains('skx-btn') || (e.classList.contains('on') && getComputedStyle(e).backgroundColor !== 'rgb(31, 42, 68)'))).map(e => e.textContent.trim().slice(0, 20));
+          o.pills = [...document.querySelectorAll('.chip,#wt .wt-seg button')].filter(e => vis(e) && (!e.classList.contains('skx-pill') || e.classList.contains('skx-btn') || (e.classList.contains('on') && getComputedStyle(e).backgroundColor !== 'rgb(31, 42, 68)'))).map(e => e.textContent.trim().slice(0, 20));
           o.numTags = [...document.querySelectorAll('.rp-row .n')].filter(e => vis(e) && !e.classList.contains('skx-tag')).map(e => e.textContent.trim());
+          o.wtTags = [...document.querySelectorAll('#wt .wt-sk .st')].filter(e => vis(e) && !e.classList.contains('skx-tag')).length;
           o.hub = document.querySelectorAll('#sh-hub .hub-c[data-sh=area]').length;
           o.cards = document.querySelectorAll('#td-class .td-bc').length;
           o.keyBtn = !!document.querySelector('#sh-top #skx-keyb');
@@ -38,7 +40,7 @@ module.exports = async function staffLook(browser) {
           return o;
         }, KEY);
       };
-      for (const area of ['home', 'today', 'students', 'reports', 'school']) {
+      for (const area of ['home', 'today', 'students', 'curriculum', 'reports', 'school']) {
         const o = await look(area), tag = 'staff look (' + nm + ', ' + area + ')';
         if (o.underlined.length) fails.push(tag + ': underlined words that do something should be buttons: ' + o.underlined.join(' | '));
         if (o.notKit.length) fails.push(tag + ': action buttons without the staff button look: ' + o.notKit.join(' | '));
@@ -46,6 +48,7 @@ module.exports = async function staffLook(browser) {
         if (o.tabEmoji.length) fails.push(tag + ': top bar tabs should be plain words: ' + o.tabEmoji.join(' | '));
         if (o.pills.length) fails.push(tag + ': choices should be pills (the picked one dark navy), not action buttons: ' + o.pills.join(' | '));
         if (o.numTags.length) fails.push(tag + ': the number squares should be color key tags: ' + o.numTags.join(' | '));
+        if (o.wtTags) fails.push(tag + ': the Built / Check only / Coming labels should be color key tags');
         if (area === 'home' && o.hub < 4) fails.push(tag + ': Home should have its "At a glance" cards (one per tab), got ' + o.hub);
         if (area === 'today' && !o.cards) fails.push(tag + ': Today should show a card per boy');
         if (!o.keyBtn) fails.push(tag + ': no "Color key" button in the top bar');
@@ -69,6 +72,20 @@ module.exports = async function staffLook(browser) {
       await panel('#app aside.drawer [data-yc=bkt]', 'Bucket'); await panel('#app aside.drawer [data-yc=bgrp]', 'Bucket, a group picked'); await panel('#app aside.drawer [data-yc=cancel]', 'Your Classes & Bucket again');
       await panel('#app aside.drawer [data-yc=acc]', 'Who gets what'); await panel('#app aside.drawer [data-yc=newrule]', 'New opening time');
       await pg.evaluate(() => { const b = document.querySelector('#app aside.drawer [data-act=close]'); if (b) b.click(); }); await pg.waitForTimeout(600);
+      /* every other panel and pop-up (Moshe 2026-12-01): Staff accounts, Store orders, Grades and class lists, Families & access: only the action button, pills and circles */
+      for (const [k, name] of [['staff', 'Staff accounts'], ['store', 'Store orders'], ['classes', 'Grades and class lists'], ['famall', 'Families & access'], ['msg', 'Messages']]) {
+        const o = await pg.evaluate(async k => { const s = ms => new Promise(r => setTimeout(r, ms)); if (!window.SH) return null; window.SH.run(k); await s(1500);
+          const d = document.querySelector('#app aside.drawer.skx-gen,#giPg.skx-gen,#sh-dlg .box.skx-gen'); if (!d) return { none: 1 };
+          const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+          const odd = [...d.querySelectorAll('button')].filter(b => vis(b) && !b.closest('.sxpick,.ycpick') && !b.classList.contains('opt') && !['skx-btn', 'skx-pill', 'skx-circ'].some(c => b.classList.contains(c))).map(b => b.textContent.trim().slice(0, 30));
+          const under = [...d.querySelectorAll('button,a')].filter(b => vis(b) && /underline/.test(getComputedStyle(b).textDecorationLine)).map(b => b.textContent.trim().slice(0, 30));
+          ['#app aside.drawer [data-act=close]', '#app aside.drawer [data-sy=close]', '[data-gi=close]', '#sh-dlg [data-shfam=close]'].forEach(q => { const x = document.querySelector(q); if (x) x.click(); }); await s(500);
+          return { odd, under }; }, k);
+        const tag = 'staff look (' + nm + ', ' + name + ')';
+        if (!o || o.none) { fails.push(tag + ': the panel did not open on the staff look'); continue; }
+        if (o.odd.length) fails.push(tag + ': buttons that are not an action button, a pill or a circle: ' + o.odd.join(' | '));
+        if (o.under.length) fails.push(tag + ': underlined words that do something: ' + o.under.join(' | '));
+      }
       /* his page (the boy's card as a full page): plain buttons, circles, key tags only; the back circle closes it */
       const hp = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const id = (document.querySelector('[data-shb]') || {}).dataset; if (!id || !window.SH) return { none: 1 };
         window.SH.boy(id.shb); await s(500); const d = document.querySelector('#sh-dlg.boyp'); if (!d) return { open: false };
@@ -86,7 +103,7 @@ module.exports = async function staffLook(browser) {
       const key = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const b = document.getElementById('skx-keyb'); if (!b) return {}; b.click(); await s(400);
         const k = document.getElementById('skx-key'), rows = k ? k.querySelectorAll('.skx-tag').length : 0; document.body.click(); await s(300); return { open: !!k, rows, closed: !document.getElementById('skx-key') }; });
       if (!key.open || key.rows < 7 || !key.closed) fails.push('staff look (' + nm + '): the Color key should open with the seven colors and close with a tap outside (got ' + JSON.stringify(key) + ')');
-      if (!fails.length) oks.push('staff look (' + nm + '): Home, Today, Students, Reports, School and the pop-up panels: no underlined actions, one button look, pill choices, only the seven key colors, plain-word tabs, a Color key that opens and closes, the grade in its white box');
+      if (!fails.length) oks.push('staff look (' + nm + '): Home, Today, Students, Teach, Reports, School, the pop-up panels, Staff accounts, Store orders, Grades and class lists, Families & access, Messages: no underlined actions, one button look, pill choices, only the seven key colors, plain-word tabs, a Color key that opens and closes, the grade in its white box');
     } catch (e) { fails.push('staff look (' + nm + '): could not run: ' + String(e && e.message || e).slice(0, 200)); }
     try { ctx && await ctx.close(); } catch (e) {}
   }
