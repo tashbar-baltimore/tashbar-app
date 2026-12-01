@@ -1,0 +1,24 @@
+id: F.G2.02.2
+title: The Chewed Clue
+grade: 2
+kind: chapter
+book: The Blue Clues
+chapter: 2
+topic: Shmuli in Grade 2
+source: original
+pic: g2-clue-cover.webp
+---
+[pic: g2-clue-c2p1.webp]
+Shmuli pulled the card from Pita's mouth. It was wet. A big piece was gone. "Ew!" said Eli.
+===
+[pic: g2-clue-c2p2.webp]
+Only a few words were left. "Look in the ..." The rest was chewed. "In the what?" said Shmuli.
+===
+[pic: g2-clue-c2p3.webp]
+They looked in the shed. They looked in the truck. They looked in the hay. They even looked in Zeidy's boots. No clue.
+===
+[pic: g2-clue-c2p4.webp]
+Eli sat on a hay bale. "We will never find it," he said. Just then, Pita trotted out of his pen.
+--- words
+clue: a hint that helps you find something
+bale: a big tied block of hay

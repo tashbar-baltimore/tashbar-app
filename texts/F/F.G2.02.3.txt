@@ -1,0 +1,24 @@
+id: F.G2.02.3
+title: Follow Pita
+grade: 2
+kind: chapter
+book: The Blue Clues
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-clue-cover.webp
+---
+[pic: g2-clue-c3p1.webp]
+Sniff, sniff. Pita smelled something sweet. He went right to the old red barn. He pushed the door with his nose.
+===
+[pic: g2-clue-c3p2.webp]
+Inside was a new blue wagon. It had a big bow. And it was full of fruit and juice!
+===
+[pic: g2-clue-c3p3.webp]
+Zeidy stepped out with a smile. "Surprise! Did you find all the clues?" "Not all," said Eli. "Pita ate one!"
+===
+[pic: g2-clue-c3p4.webp]
+Zeidy laughed. "Then Pita gets the first ride!" So Pita sat in the new blue wagon. The boys pulled and pulled. Pita just munched an apple.
+--- words
+clues: hints that help you find something
+wagon: a cart with four wheels that you pull
