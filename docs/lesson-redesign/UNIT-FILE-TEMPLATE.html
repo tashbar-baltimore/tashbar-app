@@ -11,7 +11,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
   function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
 
-  /* L('MATH.GEO.L03.01', { style: 'discover', band: 'B23', today: '...', why: '...', pic: '...', hook: {...}, learn: [...], play: [...], done: '...' }); */
+  /* flow (DESIGN.md 5b): a recipe ('discover', 'case', 'story', 'immersive' ...) or a list ['hook','try:0','learn:0','try:1','learn:1','try:2','check']; at most 1 lesson in 4 of a unit without one */
+  /* L('MATH.GEO.L03.01', { style: 'discover', flow: 'discover', band: 'B23', today: '...', why: '...', pic: '...', hook: {...}, learn: [...], play: [...], done: '...' }); */
   /* HOW('MATH.GEO.L03.01', { 'How many sides does a hexagon have?': 'Count each side once. Touch each side as you count.' }); */
 
 })(window.ONE_BITE, window.TL_DO);
