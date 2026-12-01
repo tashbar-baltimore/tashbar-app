@@ -9,7 +9,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
   window.TL_PICS = window.TL_PICS || {};
   if (!window.TL_PICS['read-lit-c68-archive-plan']) window.TL_PICS['read-lit-c68-archive-plan'] = { file: 'read-lit-c68-archive-plan.webp', w: 1100, h: 780,
-    alt: 'The archive room from above: dust everywhere, a clean path from the door to a metal cabinet and on to a chair by the window, a candy wrapper by the chair' };
+    alt: 'The archive room from above: dust everywhere, a clean path from the door to a metal cabinet and on to a chair by the window, a candy wrapper by the table' };
   var PLAN = 'read-lit-c68-archive-plan';
 
   /* ===== Chapter 1: The Key on the Red String (style case: every screen adds a clue, the room is read at the end) ===== */
@@ -24,9 +24,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Three kinds of ideas: said, *inferred*, or not supported.', m: { type: 'tiles', w: ['Said outright: point to the words', 'Inferred: a clue plus what I know', 'Not supported: no words, no clue'], hi: [1] } },
       { t: 'A *clue* plus what you know makes an *inference*.', act: { type: 'dictation', hear: 'A clue plus what I know makes an inference.',
           w: ['A clue', 'plus what I know', 'makes', 'an inference.'], extra: ['a guess.'],
-          say: 'Build the rule. Then tell your chavrusa an example.', how: ['Listen to the whole sentence first.', 'Like this: clean seat plus "sitting wipes dust" = someone sat there.'] } }],
+          say: 'Build the rule. Then tell your chavrusa an example.', how: ['Listen to the whole sentence first.', 'Like this: muddy boots plus "rain makes mud" = he was outside.'] } }],
     play: [
-      { type: 'sort', story: 'Chapter 1. Can you point to the words? Is there a clue? Or nothing at all?',
+      { type: 'sort', story: 'From chapter 1: "The lock was stiff." "It was empty." Benny put the wrapper in his pocket and said nothing.',
         bins: ['Said outright', 'Inferred', 'Not supported'],
         cards: [['The top drawer was empty.', 0], ['Someone sat in the chair by the window.', 1], ['Mr. Gross hid the files.', 2],
           ['Benny does not feel he belongs yet.', 1], ['The lock was stiff.', 0], ['The custodian sweeps every week.', 2]],
@@ -34,24 +34,24 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Can you point to the exact words? Said outright.', 'A clue, but not the words? Inferred.', 'No words and no clue? Not supported.'] },
       { type: 'label', photo: PLAN, q: 'Gavriel holds the flashlight low. Every clue in the dust shows up.',
         spots: [
-          { x: 4, y: 55, lx: 13, ly: 72, name: 'whoever came had a key', tell: 'The door was locked. Someone opened it.', hint: 'Which clue is on the door?' },
+          { x: 4, y: 55, lx: 14, ly: 72, name: 'whoever came had a key', tell: 'The door was locked. Someone opened it.', hint: 'Which clue is on the door?' },
           { x: 30, y: 46, lx: 24, ly: 30, name: 'someone walks here often', tell: 'Only feet wear a strip clean like that.', hint: 'Look for the clean strip in the dust.' },
-          { x: 59, y: 21, lx: 41, ly: 14, name: 'papers taken on purpose', tell: 'One drawer is bare. The rest are full.', hint: 'Look at the cabinet.' },
-          { x: 88, y: 76, lx: 70, ly: 90, name: 'someone sat here', tell: 'A clean seat in a dusty room.', hint: 'Look by the window.' },
-          { x: 82, y: 68, lx: 64, ly: 56, name: 'someone ate a candy here', tell: 'Benny smelled peppermint on the wrapper.', hint: 'Look under the end of the table.' }],
+          { x: 59, y: 21, lx: 40, ly: 14, name: 'papers taken on purpose', tell: 'One drawer is bare. The rest are full.', hint: 'Look at the cabinet.' },
+          { x: 88, y: 76, lx: 86, ly: 93, name: 'someone sat here', tell: 'A clean seat in a dusty room.', hint: 'Look by the window.' },
+          { x: 76, y: 69, lx: 55, ly: 86, name: 'someone with peppermints came', tell: 'Benny smelled peppermint on the wrapper.', hint: 'Look just under the table.' }],
         extra: ['the custodian swept'],
         say: 'Put each inference on the clue that proves it.',
-        how: ['Pick a label. Ask: which clue in the room shows this?', 'Like this: a muddy mat means someone came in from rain.', 'One label is only Eli\'s guess. No clue shows it.'] },
+        how: ['Pick a label. Ask: which clue in the room shows this?', 'Like this: a wet umbrella by the door means someone came in from rain.'] },
       { type: 'write', q: 'Write one thing the room proves. Name the clue.', what: 'inference', sentence: true,
         p: ['The path ran from the door to the cabinet to the chair.', 'The top drawer was empty. The chair seat was clean.'],
         keys: [{ w: ['someone', 'somebody', 'person', 'man', 'visitor', 'he'], tip: 'Say who the clue points to: someone.' },
           { w: ['path', 'dust', 'drawer', 'chair', 'seat', 'wrapper', 'lock', 'footprints'], tip: 'Name the clue that proves it.' }],
-        traps: [{ w: ['custodian swept', 'nobody'], tip: 'That is a guess. The dust says otherwise.' }],
+        traps: [{ w: ['custodian swept'], tip: 'That is Eli\'s guess. The dust says otherwise.' }],
         min: 6, max: 30, model: 'Someone has walked here many times, because the path in the dust is clean.',
         say: 'Write your inference and the clue that proves it.', how: ['Start with what you infer.', 'Then say the clue: "because the path..."'] }],
     done: 'Clue plus what you know: an *inference*. Then prove it.' });
 
-  /* ===== Chapter 2: Proved and Guessed (style workshop: he builds Akiva's board) ===== */
+  /* ===== Chapter 2: Proved and Guessed (style workshop: he builds Akiva's board and fixes Eli's lines) ===== */
   L('READ.LIT.L07.31', { style: 'workshop', band: 'M68', pic: '📋', today: 'Read chapter 2 and sort the proved from the guessed',
     why: 'A fair reporter prints only what he can prove.',
     hook: { kind: 'wouldyou', t: 'Eli wants to write a man\'s name. Akiva takes the marker.',
@@ -63,25 +63,26 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Read every page.', 'Each time someone writes on the board, stop and look.'] } },
       { t: '*Proved*: someone we trust saw it. *Guessed*: only an idea.', m: { type: 'organizer', shape: 'compare', cols: ['PROVED', 'GUESSED'], rows: ['The room', 'The key'],
           cards: ['The drawer is empty.', 'Someone stole the files.', 'There were always two keys.', 'Someone has a second key.'] } },
-      { who: { q: '"The door was locked when we came." Proved or guessed?', o: [['Eli', 'Guessed'], ['Akiva', 'Proved']], a: 1,
+      { who: { q: '"The door was locked when we came." Proved or guessed?', o: [['Eli', 'Proved'], ['Akiva', 'Guessed']], a: 0,
           why: 'The boys saw it locked. Tell your *chavrusa*: proved.' } }],
     play: [
       { type: 'organizer', shape: 'compare', cols: ['PROVED', 'GUESSED'], rows: ['The dust', 'The keys'],
-        story: 'Chapter 2. Gavriel studies his photos. Yoni asks Rabbi Rosen about the keys.',
-        cards: ['A clean path runs door to cabinet to chair.', 'Someone walked there for weeks.', 'Mr. Gross\'s key is on its hook.', 'Mr. Dahan has the lost key.'],
-        extra: ['The files went to a library.'], tell: { 'The files went to a library.': 'No clue says so. It is not on the board at all.' },
+        story: 'Gavriel: "The dust on the path is thin, but not gone." Mr. Gross: "It is there, on its hook."',
+        cards: ['A clean path runs door to cabinet to chair.', 'Someone walked there for weeks.', 'Mr. Gross\'s key is in his desk.', 'Someone has a second key.'],
+        extra: ['Mr. Dahan has the lost key.'], tell: { 'Mr. Dahan has the lost key.': 'Akiva capped the marker. A name never goes up without proof.' },
         say: 'Put each line on Akiva\'s board.',
         how: ['Ask: did we, or someone we trust, see it?', 'Seen goes on PROVED. An idea goes on GUESSED.', 'No clue at all? Leave it off the board.'] },
       { type: 'dictation', q: 'Akiva\'s rule for the board. Listen, then build it.', hear: 'Nothing goes on PROVED unless someone we trust saw it.',
         w: ['Nothing goes', 'on PROVED', 'unless', 'someone we trust', 'saw it.'], extra: ['thinks so.'],
         say: 'Build Akiva\'s rule from the tiles.', how: ['Listen for the word after PROVED.', 'Who must see it? Someone we trust.'] },
-      { type: 'timeline', start: 'Before Shacharis', end: 'The end of the day', cards: ['Morning', 'Lunch', 'After school', 'At the very end'],
-        story: 'Chapter 2, mixed up. Rebuild the day of the board.',
-        events: [['Benny lays the wrapper on the table.', 3, 'Who speaks up last of all?'], ['Eli writes: the 1951 drawer is empty.', 0, 'What goes on the board first?'],
-          ['Mr. Gross finds his key on its hook.', 2, 'When does Mr. Gross stop by?'], ['Yoni learns there were always two keys.', 1, 'Where does Yoni go at lunch?']],
-        say: 'Put each moment on the day it happened.',
-        how: ['Find the times in the chapter: morning, lunch, after school.', 'Benny waits the longest. He speaks last.'] }],
-    done: '*Proved*: someone we trust saw it. Everything else waits.' });
+      { type: 'edit', q: 'Eli wrote fast on the GUESSED side. Akiva says some words judge a man too soon.',
+        t: 'Someone stole the files. The thief has a second key. He sneaks in again and again.',
+        fix: [{ at: 'stole', to: 'took', o: ['robbed', 'grabbed'], why: 'Nobody saw a theft. Took does not judge.', hint: 'Which word calls it a crime?' },
+          { at: 'thief', to: 'visitor', o: ['crook', 'robber'], why: 'We do not know he did wrong. Visitor is fair.', hint: 'Which word names him a criminal?' },
+          { at: 'sneaks', to: 'comes', o: ['creeps', 'breaks'], why: 'Sneaks says he hides. Comes only tells.', hint: 'Which word says he is hiding?' }],
+        say: 'Tap each word that judges, then swap in a fair word.',
+        how: ['Read each line. Ask: does a word blame someone?', 'Like this: "Avi grabbed my pen" judges; "Avi took my pen" only tells.', 'Three words judge.'] }],
+    done: '*Proved*: someone we trust saw it. Fair words wait for proof.' });
 
   /* ===== Chapter 3: The Light After Minchah (style teachback: he explains each inference) ===== */
   L('READ.LIT.L07.32', { style: 'teachback', band: 'M68', pic: '💡', today: 'Read chapter 3 and explain each inference, step by step',
@@ -98,24 +99,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { type: 'storymap', slots: ['The clue', 'What I know', 'The inference'],
         story: 'Mr. Dahan: "On Tuesdays and Thursdays, the light is on under that door."',
-        cards: ['The light shows on Tuesdays and Thursdays.', 'People with a habit come on the same days.', 'The visitor comes on those two days.'],
+        cards: ['The light shows on Tuesdays and Thursdays.', 'People with a habit come on the same days.', 'Someone comes at least on those two days.'],
         extra: ['The visitor is a thief.'],
         say: 'Put each part of the inference in its box.',
         how: ['The clue is in the chapter. Mr. Dahan said it.', 'What I know is true about people anywhere.', 'The inference joins them. One card jumps too far.'] },
       { type: 'write', q: 'Explain one inference from the old photo. Give the clue and what you know.',
-        story: 'Under the 1951 photo: "Rabbi Aharon Brandt and his son Feivel, age 12."',
+        story: 'In the 1951 photo, Rabbi Brandt holds up a key on a string. Under it: "Rabbi Aharon Brandt and his son Feivel, age 12."',
         what: 'explanation', sentence: true,
-        keys: [{ w: ['feivel', 'son', 'reb feivel'], tip: 'Name who the photo is about.' },
-          { w: ['key', 'keys', 'father', 'founder', 'brandt'], tip: 'Use the clue: the founder\'s key, or his father.' }],
-        min: 8, max: 35, model: 'The founder held the key, and sons get their father\'s things, so Reb Feivel may have the key.',
-        say: 'Write the clue, what you know, and the inference.', how: ['Clue: the founder holds a key. His son is Feivel.', 'What I know: sons keep their father\'s things.', 'Like this: "Zeidy\'s watch went to Abba, so Abba may have it."'] },
-      { type: 'edit', q: 'Eli\'s notes after chapter 3. Fix each line the chapter shows is wrong.',
-        t: 'Mr. Dahan can open the old lock. The light shows on Mondays. A thief works in there.',
-        fix: [{ at: 'can', to: 'cannot', o: ['will', 'might'], why: 'Clue: no key fits. A key opens only its lock.', hint: 'Did any of his keys fit?' },
-          { at: 'Mondays', to: 'Thursdays', o: ['Fridays', 'Sundays'], why: 'Mr. Dahan sees it Tuesdays and Thursdays.', hint: 'Which days did Mr. Dahan name?' },
-          { at: 'thief', to: 'visitor', o: ['robber', 'stranger'], why: 'Nobody saw a theft. Visitor does not blame.', hint: 'Which word blames someone with no proof?' }],
-        say: 'Tap each wrong word in Eli\'s notes and fix it.',
-        how: ['Read one line. Check it against chapter 3.', 'A word that is not proved is wrong too.', 'Three words need fixing.'] }],
+        keys: [{ w: ['key', 'keys'], tip: 'Use the clue in his hand: the key.' },
+          { w: ['feivel', 'son'], tip: 'Say who may have it now.' }],
+        min: 8, max: 35, model: 'The founder held the key, and sons keep their father\'s things, so Feivel may have the key.',
+        say: 'Write the clue, what you know, and the inference.', how: ['Clue: look at his hand, and at the white words.', 'What I know: what happens to a father\'s things?', 'Like this: "Zeidy\'s watch went to Abba, so Abba may have it."'] },
+      { type: 'timeline', start: 'After Minchah', end: 'The week is over', cards: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+        story: 'Mr. Dahan: "On Mondays and Wednesdays I have a second job, and I leave right after Minchah."',
+        events: [['A thin yellow line under the archive door.', 1, 'Which is the first light day he named?'], ['Mr. Dahan leaves for his second job.', 0, 'Which is the first of his job days?'],
+          ['The light again, then it goes off.', 3, 'Which is the second light day?'], ['Mr. Dahan is not there to look.', 2, 'His other job day.']],
+        say: 'Put what Mr. Dahan sees on each day of his week.',
+        how: ['Find the days he names for the light.', 'Find the days he leaves after Minchah.', 'Then ask: on his job days, could anyone see the light?'] }],
     done: 'Clue, plus what I know, *so* my inference. Say all three.' });
 
   /* ===== Chapter 4: A Stakeout with Gemaras (style story: the stakeout, then every clue read again) ===== */
@@ -123,7 +123,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     why: 'The best answer fits every clue from every chapter.',
     hook: { kind: 'predict', t: 'Thursday after Minchah. Five boys learn by a glass door.',
       m: { type: 'photo', id: 'w48-check-source', file: 'w48-check-source.webp', w: 800, h: 600, alt: 'A boy compares two open books and a printed page with a magnifying glass while a friend looks on' },
-      q: 'Who will come down the stairs?', pay: 'Tap, tap: a *cane*. It was Reb Feivel.' },
+      q: 'Who will come down the stairs?', pay: 'Listen for the *tap, tap* on the stairs. Read and see.' },
     learn: [
       { t: 'Read *chapter 4*, the stakeout.', act: { type: 'read', text: 'C68.W1.04', say: 'Read chapter 4 of The Beacon and the Locked Archive.',
           how: ['Read every page.', 'Listen with Gavriel: what sound comes between the steps?'] } },
@@ -131,56 +131,62 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           cards: ['a peppermint wrapper by the chair', 'a light on Tuesdays and Thursdays', 'his father\'s key on a red string'], extra: ['Mr. Dahan\'s big key ring'],
           tell: { 'Mr. Dahan\'s big key ring': 'His keys do not fit. It points away.' },
           say: 'Put each clue that points to Reb Feivel on the web.', how: ['Ask: does this clue fit Reb Feivel?', 'One clue points away from him.'] } },
-      { who: { q: '"Reb Feivel took the papers to hide them." Fair?', o: [['Eli', 'Proved'], ['Akiva', 'Not supported']], a: 1,
-          why: 'He has not told why yet. Tell your *chavrusa*.' } }],
+      { who: { q: '"Reb Feivel is a thief." Fair to say?', o: [['Eli', 'Not supported'], ['Akiva', 'Proved']], a: 0,
+          why: 'Nothing shows he stole. Tell your *chavrusa* why.' } }],
     play: [
-      { type: 'combine', q: 'Chapter 3 showed a key on a string. Chapter 4 shows a red string.',
-        a: 'Reb Feivel has his father\'s key.', b: 'He can open the old brass lock.', o: ['so', 'but', 'because'], j: 'so',
-        say: 'Join the two clues into one answer.', how: ['Does the second part follow from the first?', 'Like this: "He had the shul key, so he opened the door."'] },
-      { type: 'sort', story: 'Chapter 4. Reb Feivel opens the door and talks to the boys.',
+      { type: 'combine', q: 'Chapter 3 showed the founder\'s key on a string. Chapter 4 shows a red string.',
+        a: 'Reb Feivel opened the old brass lock.', b: 'He has his father\'s key.', o: ['so', 'but', 'because'], j: 'because',
+        say: 'Join the answer and the clue that proves it.', how: ['Which part is the answer? Which part is the proof?', 'Like this: "The floor is wet because it rained."'] },
+      { type: 'sort', story: 'Reb Feivel: "Every page. Some here. Most at my house." He smiles at Benny.',
         bins: ['Said outright', 'Inferred', 'Not supported'],
-        cards: [['Reb Feivel is eighty-eight.', 0], ['Reb Feivel has come down here many times.', 1], ['Reb Feivel wants to sell the ledger.', 2],
+        cards: [['Reb Feivel is eighty-eight.', 0], ['Reb Feivel has come down here many times.', 1], ['Reb Feivel will print the ledger in The Beacon.', 2],
           ['Most papers are at his house.', 0], ['Reb Feivel is glad the boys came.', 1], ['Mr. Gross knew all along.', 2]],
         say: 'Sort each idea about chapter 4.',
         how: ['Point to the words? Said outright.', 'Only clues, like his smile? Inferred.', 'No words and no clues? Not supported.'] },
-      { type: 'label', photo: PLAN, q: 'Back to the room from chapter 1. Now you know the answer.',
+      { type: 'label', photo: PLAN, q: 'Back to the room from chapter 1. Each line from chapter 4 explains one clue.',
         spots: [
-          { x: 4, y: 55, lx: 13, ly: 72, name: 'his father\'s key', tell: 'The founder\'s lost key opened this lock.', hint: 'Which clue is on the door?' },
-          { x: 30, y: 46, lx: 24, ly: 30, name: 'his walks to the cabinet', tell: 'He came again and again for the papers.', hint: 'Look for the clean strip.' },
-          { x: 59, y: 21, lx: 41, ly: 14, name: 'papers now at his house', tell: 'Most of the pages are on his table.', hint: 'Look at the cabinet.' },
-          { x: 88, y: 76, lx: 70, ly: 90, name: 'where he sat and read', tell: 'He sat in the only chair.', hint: 'Look by the window.' },
-          { x: 82, y: 68, lx: 64, ly: 56, name: 'his dropped peppermint', tell: '"You found my wrapper, didn\'t you?"', hint: 'Look under the end of the table.' }],
-        extra: ['a thief\'s hiding place'],
-        say: 'Put what each clue really meant on its spot.',
-        how: ['Pick a label. Ask: which clue does chapter 4 explain?', 'Go back: the wrapper, the path, the lock.', 'One label was never true.'] }],
+          { x: 4, y: 55, lx: 14, ly: 72, name: 'a faded red string from his pocket', tell: 'His father\'s key opened this lock.', hint: 'What did the key on the string open?' },
+          { x: 30, y: 46, lx: 24, ly: 30, name: '"I leave a trail."', tell: 'He walked the same way, again and again.', hint: 'Where did he leave a trail?' },
+          { x: 59, y: 21, lx: 40, ly: 14, name: '"Every page. Most at my house."', tell: 'That is why the drawer is bare.', hint: 'Where were the pages kept?' },
+          { x: 88, y: 76, lx: 86, ly: 93, name: 'He sat down slowly.', tell: 'There is only one seat in the room.', hint: 'Where does an old man rest here?' },
+          { x: 76, y: 69, lx: 55, ly: 86, name: '"I dropped it the last time."', tell: 'Benny\'s clue, solved.', hint: 'What did Benny find on the floor?' }],
+        extra: ['A cane taps down the stairs.'],
+        say: 'Put each chapter 4 line on the clue it explains.',
+        how: ['Read a line. Ask: which clue from chapter 1 does it explain?', 'Go back in your mind: the lock, the path, the drawer.'] }],
     done: 'Every clue fit *one answer*. And they asked with respect.' });
 
-  /* ===== "How to do it" boxes for the check questions (Show me) ===== */
-  var SOI = ['Ask: can I point to the exact words in the chapter? Then it is said outright.',
-    'No exact words, but clues point to it? Then it is inferred.',
-    'No words and no clues? Not supported. Like this: "Avi smiled" lets you infer he is happy.'];
+  /* ===== "How to do it" boxes for the check questions (Show me): each walks its own question, and none names the answer (AnswerGuard) ===== */
+  var K3 = 'Then pick: words on the page, a clue only, or nothing at all.';
   HOW('READ.LIT.L07.30', {
-    'Chapter 1: "Eli is quick to explain things away." Is this said outright, inferred, or not supported?': SOI.join('\n'),
-    'Chapter 1: "Reb Feivel gave the new boy a peppermint." Is this said outright, inferred, or not supported?': SOI.join('\n'),
-    'Chapter 1: "Mr. Gross goes into the archive at night." Is this said outright, inferred, or not supported?': SOI.join('\n') });
-  var BOARD = ['Ask: did the boys, or someone they trust, see it or check it? Then it goes on PROVED.',
-    'Is it an idea with a clue behind it, but nobody saw it? It goes on GUESSED.',
-    'No clue at all? It is not on the board. Like this: "the path is clean" is proved; "someone walks there often" is guessed.'];
+    'Chapter 1: "Eli is quick to explain things away." Is this said outright, inferred, or not supported?':
+      'Look for the words "quick to explain" in chapter 1. Are they there?\nLook at what Eli says about the clean path. Is that a clue about him?\n' + K3,
+    'Chapter 1: "Reb Feivel gave the new boy a peppermint." Is this said outright, inferred, or not supported?':
+      'Find Reb Feivel on the stairs in chapter 1.\nRead what his hand does. Can you put your finger on those words?\n' + K3,
+    'Chapter 1: "Mr. Gross goes into the archive at night." Is this said outright, inferred, or not supported?':
+      'Look for Mr. Gross in chapter 1. What does he do and say?\nIs there any word or clue about the night?\n' + K3 });
+  var KB = 'Then pick: seen by someone we trust, an idea with a clue, or no clue at all.';
   HOW('READ.LIT.L07.31', {
-    'Chapter 2: "Mr. Gross\'s office key is on its hook." On Akiva\'s board, where does it go?': BOARD.join('\n'),
-    'Chapter 2: "The visitor cares about the yeshiva\'s first years." On Akiva\'s board, where does it go?': BOARD.join('\n'),
-    'Chapter 2: "The files were sent to a library in New York." On Akiva\'s board, where does it go?': BOARD.join('\n') });
-  var PARTS = ['The clue is written in the chapter: a fact someone saw or said.',
-    'What I know is true about people anywhere, not only in this book.',
-    'The inference is what the two together mean. Like this: clue "his coat is wet", I know "rain makes coats wet", inference "it is raining".'];
+    'Chapter 2: "Mr. Gross\'s office key is on its hook." On Akiva\'s board, where does it go?':
+      'Find Mr. Gross after school in chapter 2.\nAsk: who checked the key? Did he look with his own eyes?\n' + KB,
+    'Chapter 2: "The visitor cares about the yeshiva\'s first years." On Akiva\'s board, where does it go?':
+      'Find what Mr. Gross says about which drawer was opened.\nAsk: did anyone see the visitor, or did the boys work it out?\n' + KB,
+    'Chapter 2: "The files were sent to a library in New York." On Akiva\'s board, where does it go?':
+      'Look through chapter 2 for anything about where the files went.\nAsk: is a library, or New York, ever named?\n' + KB });
+  var KP = 'Then pick: written in the story, true about life anywhere, or what the two together mean.';
   HOW('READ.LIT.L07.32', {
-    'Chapter 3: "The visitor may come on Mondays and Wednesdays too." In the boys\' thinking, which part is it?': PARTS.join('\n'),
-    'Chapter 3: "Rabbi Brandt\'s son was twelve in 1951." In the boys\' thinking, which part is it?': PARTS.join('\n'),
-    'Chapter 3: "A light left on means someone is using the room." In the boys\' thinking, which part is it?': PARTS.join('\n') });
+    'Chapter 3: "The visitor may come on Mondays and Wednesdays too." In the boys\' thinking, which part is it?':
+      'Ask: does chapter 3 say this? Mr. Dahan names only two days.\nThink: on his job days, was anyone there to see the light?\n' + KP,
+    'Chapter 3: "Rabbi Brandt\'s son was twelve in 1951." In the boys\' thinking, which part is it?':
+      'Find the old photo in chapter 3 and the white words under it.\nAsk: is this fact written there?\n' + KP,
+    'Chapter 3: "A light left on means someone is using the room." In the boys\' thinking, which part is it?':
+      'Ask: is this about this story only, or about any room anywhere?\nLike this: "smoke means fire" is true in every town.\n' + KP });
   HOW('READ.LIT.L07.33', {
-    'Chapter 4: "Reb Feivel is willing to tell the boys his reason." Is this said outright, inferred, or not supported?': SOI.join('\n'),
-    'Chapter 4: "Reb Feivel\'s father kept the yeshiva\'s money in the book." Is this said outright, inferred, or not supported?': SOI.join('\n'),
-    'Chapter 4: "Reb Feivel wants to sell the old papers." Is this said outright, inferred, or not supported?': SOI.join('\n') });
+    'Chapter 4: "Reb Feivel is willing to tell the boys his reason." Is this said outright, inferred, or not supported?':
+      'Does Reb Feivel say "I will tell you" in those words?\nLook at what he does: "Come in. Sit." He opens the folder.\n' + K3,
+    'Chapter 4: "Reb Feivel\'s father kept the yeshiva\'s money in the book." Is this said outright, inferred, or not supported?':
+      'Find the end of chapter 4, when the book is opened.\nRead what Reb Feivel says about his father. Can you point to it?\n' + K3,
+    'Chapter 4: "Reb Feivel wants to sell the old papers." Is this said outright, inferred, or not supported?':
+      'Look for any word about selling in chapter 4.\nLook for a clue too: does he act like a man selling them?\n' + K3 });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
