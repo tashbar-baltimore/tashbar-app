@@ -17,10 +17,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     bridge: 'SS.HIST.L07.04',
     why: 'The empires are gone. The Gemara is still on our tables.',
     hook: { kind: 'wouldyou', pic: '📜', m: P('hook', 'talmud-printed-venice-1522.webp', 873, 633, 'An old printed Gemara lying open'),
-      t: 'Picture Torah taught only by mouth. Nothing is written down.',
+      t: 'Picture the Oral Torah taught only by mouth. None of it is written.',
       q: 'How would you keep it safe?',
-      o: ['Write it down', 'Say it louder'],
-      pay: 'In hard times, the sages *allowed* it: Rebbi wrote the *Mishnah*.' },
+      o: ['Write it down', 'Review it again and again'],
+      pay: 'In hard times, Rebbi wrote down the *Mishnah*, so it would never be *lost*.' },
     learn: [
       { t: 'Read Benny\'s notebook about the *Oral Torah*.',
         act: { type: 'read', text: 'S.ANCI6.03', page: 0, say: 'Open the book. Read Benny\'s notebook.',
@@ -33,34 +33,34 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: '*Teach it back*: who did what?',
         act: { type: 'write', q: 'Your chavrusa mixes up the Mishnah and the Gemara. Teach him who made each one.', what: 'sentence', sentence: false,
           keys: [{ w: ['rebbi', 'yehuda', 'hanasi', 'tannaim'], tip: 'Who wrote the Mishnah?' }, { w: ['mishnah'], tip: 'Name the Mishnah.' },
-            { w: ['amoraim', 'ashi', 'ravina'], tip: 'Who made the Gemara?' }, { w: ['gemara', 'talmud'], tip: 'Name the Gemara.' }],
-          traps: [{ w: ['amoraim wrote the mishnah', 'rebbi wrote the gemara', 'gemara came first', 'gemara was first'], tip: 'Check the chain: Rebbi and the Mishnah first, then the Amoraim and the Gemara.' }],
+            { w: ['amoraim', 'ashi', 'ravina', 'bavel'], tip: 'Who made the Gemara?' }, { w: ['gemara', 'talmud'], tip: 'Name the Gemara.' }],
+          traps: [{ w: ['amoraim wrote the mishnah', 'amoraim made the mishnah', 'amoraim wrote', 'rebbi wrote the gemara', 'rebbi made the gemara', 'gemara came first', 'gemara was first', 'gemara came before', 'gemara before'], tip: 'Check the chain: Rebbi and the Mishnah first, then the Amoraim and the Gemara.' }],
           caps: false, min: 8, max: 40, model: 'Rebbi wrote the Mishnah. Later the Amoraim in Bavel explained it, and that is the Gemara.',
           say: 'Write who made the Mishnah and who made the Gemara.',
-          how: ['Use the numbered chain on the card before.', 'Like this: "Moshe received the Torah. Then he taught Yehoshua."'] } }
+          how: ['Use the numbered chain card.', 'Like this: "Moshe received the Torah. Then he taught Yehoshua."'] } }
     ],
     play: [
-      { review: true, type: 'cloze', q: 'Review: Benny\'s story starts right after the Churban.',
+      { review: true, type: 'cloze', q: 'Review: Rome and the Churban. Look at the arch.',
         m: P('review', 'arch-of-titus-menorah.webp', 960, 1152, 'Stone carving on the Arch of Titus in Rome: Roman soldiers carrying the Menorah from the Beis Hamikdash'),
-        t: 'Rome destroyed the ___ Beis Hamikdash.', o: ['second', 'first'], a: 'second',
-        say: 'Pick which Beis Hamikdash Rome destroyed.',
-        how: ['Bavel destroyed one. Rome destroyed the other.', 'Like this: Bavel was the first kingdom; Rome was the last.'] },
+        t: '___ destroyed the second Beis Hamikdash.', o: ['Rome', 'Bavel', 'Persia'], a: 'Rome',
+        say: 'Pick the kingdom that destroyed the second Beis Hamikdash.',
+        how: ['Look at the arch in the picture. Whose soldiers carry the Menorah?', 'Like this: Titus led that army.'] },
       { type: 'storymap', q: 'Benny makes a card about the two books. Put each name in its box.',
         m: P('map', 'ner-israel-beis-medrash.webp', 960, 720, 'Bochurim learning Gemara in a bais medrash'),
         slots: ['Wrote the Mishnah', 'Sages of the Mishnah', 'Explained the Mishnah', 'Where they learned'], cards: ['Rebbi', 'the Tannaim', 'the Amoraim', 'Sura and Pumbedisa, in Bavel'], extra: ['the Chashmonaim'],
         say: 'Put each name in its box.',
-        how: ['The Tannaim are the sages of the Mishnah.', 'The Amoraim came after and explained it.'] },
-      { type: 'write', q: 'Jews were scattered, and teachers were killed. Write why Rebbi wrote down the Mishnah.', what: 'sentence',
+        how: ['Reread pages 2 and 3 of Benny\'s notebook.', 'Find who wrote it, whose teachings fill it, who explained it, and where.'] },
+      { type: 'write', q: 'Jews were scattered, and teachers were killed. Why did Rebbi write down the Mishnah? What was he afraid of?', what: 'sentence',
         m: P('write', 'talmud-printed-venice-1522.webp', 873, 633, 'An old printed Gemara lying open'),
-        keys: [{ w: ['forget', 'forgotten', 'lost', 'lose', 'disappear', 'remember', 'safe', 'protect', 'guard', 'guarded'], neg: false, tip: 'What was the danger to the Oral Torah?' },
-          { w: ['oral', 'torah', 'baal', 'teachings'], neg: false, tip: 'Name what he was guarding.' }],
+        keys: [{ w: ['forget', 'forgotten', 'lost', 'lose', 'disappear', 'remember', 'safe', 'protect', 'guard', 'guarded', 'scattered', 'killed'], neg: false, tip: 'What was the danger to the Oral Torah?' }],
+        traps: [{ w: ['written torah', 'himself', 'forever', 'wanted the torah to be lost', 'nice book'], tip: 'Reread page 2: what were the sages afraid would happen to the Oral Torah?' }],
         caps: true, min: 6, max: 30, model: 'He wrote it so the Oral Torah would not be forgotten in galus.',
         say: 'Write why Rebbi wrote down the Mishnah.',
         how: ['Reread the start of page 2 of Benny\'s notebook.', 'Like this: "I wrote the list so I would not forget it."'] },
       { type: 'timeline', q: 'Benny draws the chain from Har Sinai to today. Pin each link.',
-        start: 'Har Sinai: Moshe Rabbeinu receives the Torah', end: 'Today: a boy opens his Gemara', cards: ['By mouth', 'After the Churban', 'Rebbi', 'The Amoraim'],
+        start: 'Har Sinai: Moshe Rabbeinu receives the Torah', end: 'Today: a boy opens his Gemara', cards: ['Moshe Rabbeinu\'s students', 'Rabban Yochanan ben Zakkai', 'Rabbi Yehuda HaNasi', 'Rav Ashi and Ravina'],
         say: 'Put each link on the time it belongs to.',
-        how: ['Tap a link, then its time.', 'The chain goes in order, from Har Sinai to today.'],
+        how: ['Tap a link, then the person of its time.', 'The chain goes in order, from Har Sinai to today.'],
         events: [['teacher to student, learned by heart', 0, 'Reread: before it was written, it was passed down by mouth.'], ['Torah learning goes on at Yavneh', 1, 'Reread: Yavneh kept learning going after the Churban.'],
           ['the Mishnah is written down', 2, 'Reread: Rabbi Yehuda HaNasi, called Rebbi, wrote the Mishnah.'], ['the six sedarim', 2, 'Reread: the Mishnah has six sections, the six sedarim.'],
           ['yeshivos in Sura and Pumbedisa', 3, 'Reread: the great Amoraim learned in Bavel.'], ['the Gemara is gathered together', 3, 'Reread: Rav Ashi and Ravina gathered the Gemara.']] }
@@ -70,8 +70,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* How to do it boxes for every check question: they show the way and never name the answer (src/AnswerGuard.html). */
   HOW('SS.JHIST.L07.01', {
-    'Who were the sages who learned the Mishnah deeply in Bavel? The Amoraim, the Chashmonaim, or the Pharaohs?': 'Ask: which of these were Torah sages after the Mishnah was written?\nThe others lived in other times and did other things.\nLike this: the sages whose teachings fill the Mishnah are the Tannaim.',
-    'The Mishnah was written down to protect which part of the Torah? The Oral Torah, the Written Torah only, or the Constitution?': 'Ask: which part was passed down by mouth, not in a book?\nThat part was in danger of being forgotten.\nLike this: the Chumash was already written word for word.',
+    'Who were the sages who learned the Mishnah deeply in Bavel? The Amoraim, the Chashmonaim, or the Pharaohs?': 'Reread the first line of page 3 of Benny\'s notebook.\nAsk: what does the book call the sages who came after Rebbi?\nLike this: the sages whose teachings fill the Mishnah are the Tannaim.',
+    'The Mishnah was written down to protect which part of the Torah? The Oral Torah, the Written Torah only, or the Constitution?': 'Reread page 2 of Benny\'s notebook.\nAsk: what were the sages afraid would be forgotten?\nLike this: a list you only say out loud is easy to forget.',
     'Pumbedisa was a yeshiva city in which land? Bavel, Rome, or Greece?': 'Think of where the Amoraim made the Gemara.\nReread the last page of Benny\'s notebook.\nLike this: Yavneh was a town in Eretz Yisroel.' });
 })(window.ONE_BITE, window.TL_DO);
 </script>
