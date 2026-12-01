@@ -878,7 +878,7 @@ function winMoment(newIds,ws,rankBefore){ const id=newIds[newIds.length-1], w=ws
  const nx=w.now||(pick(ws)||{}).now;
  const paid=earnedFor(id); if(paid>0) loot.splice(1,0,['💵 You earned','+'+usd(paid)]); else watchPay(id);
  celebrate({kicker:n[0],title:isBoss?'Boss<br>beaten!':up?'Rank<br>up!':'Level<br>clear!',icon:isBoss?GM_CASTLE():up?R.r[1]:'🏆',stars:true,loot,
-  go:nx?['▶ Next level',()=>play(nx)]:['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; sync(); }],alt:nx?['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; GM.rescroll=true; sync(); }]:null});
+  go:nx?['▶ Next level',()=>play(nx)]:['🗺️ Map',toMap],alt:nx?['🗺️ Map',toMap]:null});
  return true; }
 /* ===== MY MONEY (HoS 2026-11-20: "the money is very important ... buy things in the store ... in the canteen. That should be a big deal";
    "show money tied to steps"). Display only: every amount here is the SERVER's (his balance and ledger from msLoad/msSave). Nothing here
@@ -1030,6 +1030,10 @@ function shCelebrate(o,d){ const K=window.TLK; shCss(); d.className='shw-cel';
   <div class="shk-card"><div class="shw-ic" aria-hidden="true">${o.icon||'🏆'}</div>${o.stars?'<div aria-hidden="true">⭐⭐⭐</div>':''}
   ${o.loot&&o.loot.length?`<div class="shw-loot">${o.loot.map(l=>K.box('rank',noIc(l[0])||l[0],l[1])).join('')}</div>`:''}
   <div class="shw-row">${o.alt?K.quiet(noIc(o.alt[0])||'Not now','data-cel="alt"'):''}${K.main(noIc(o.go?o.go[0]:'')||'Let\'s go','data-cel="go"')}</div></div></div>`; }
+/* ONE DOOR (docs/ONE-DOOR.md): with the new shell, Map goes to My learning and Arcade to the Golden City (Free time), never the old pages */
+function shellOn(){ try{ return !!(window.SHK&&SHK.on()&&document.body.classList.contains('gm-on')); }catch(e){ return false; } }
+function toMap(){ if(shellOn()&&SHK.go('map')) return; GM.tab='map'; GM.sig=''; GM.rescroll=true; sync(); }
+function toArcade(){ if(shellOn()&&SHK.go('city')) return; GM.tab='games'; GM.sig=''; sync(); }
 function celebrate(o){ try{ const old=document.getElementById('gm-cel'); if(old) old.remove(); const d=document.createElement('div'); d.id='gm-cel'; d.setAttribute('role','dialog'); d.setAttribute('aria-label',String(o.title||'').replace(/<[^>]*>/g,' '));
   const col=['#39FF88','#00E5FF','#FFE259','#FF9AB5','#fff','#B388FF']; let cf=''; for(let i=0;i<26;i++) cf+=`<i class="cf" style="left:${(i*37)%100}%;background:${col[i%col.length]};animation-delay:${(i%9)*0.06}s"></i>`;
   d.innerHTML=`<div class="rays"></div>${cf}<div class="bx"><div class="s">${esc(o.kicker||'')}</div><h1>${o.title}</h1><div class="ic" aria-hidden="true">${o.icon||'🏆'}</div>${o.stars?'<div class="stars" aria-hidden="true">⭐⭐⭐</div>':''}
@@ -1047,7 +1051,7 @@ function seen(k){ try{ return localStorage.getItem(k)==='1'; }catch(e){ return !
 function mark(k){ try{ localStorage.setItem(k,'1'); }catch(e){} GM['_'+k]=1; }
 function checkDaily(ws){ const P=plan(ws), PD=P.list&&!P.open?Math.min(P.done,(P.total||ROUNDS)-1):P.done; /* today's list: the party waits for the server */ if(GM.prevDone===undefined||GM.prevSid!==A.st.id){ GM.prevDone=PD; GM.prevSid=A.st.id; return false; }
  const TOT=P.total||ROUNDS; if(P.rounds.length&&GM.prevDone<TOT&&PD>=TOT&&!seen(dayKey())){ mark(dayKey()); GM.prevDone=PD; const wk=weekCounts();
-  setTimeout(()=>celebrate({kicker:P.list?"TODAY'S LIST":'THE TASHBAR CHALLENGE',title:P.list?'All done<br>today!':'Challenge<br>complete!',icon:'🏆',stars:true,loot:dailyLoot(ws,wk),go:['🎮 Arcade',()=>{ GM.tab='games'; GM.sig=''; sync(); }],alt:['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; sync(); }]}),250); return true; }
+  setTimeout(()=>celebrate({kicker:P.list?"TODAY'S LIST":'THE TASHBAR CHALLENGE',title:P.list?'All done<br>today!':'Challenge<br>complete!',icon:'🏆',stars:true,loot:dailyLoot(ws,wk),go:['🎮 Arcade',toArcade],alt:['🗺️ Map',toMap]}),250); return true; }
  GM.prevDone=PD; return false; }
 function mastSet(){ const sk=(A.st&&A.st.skills)||{}, o={}; Object.keys(sk).forEach(id=>{ if(sk[id]&&sk[id].m) o[id]=Number(sk[id].at)||0; }); return o; }
 function checkWin(ws,daily){ const now=mastSet(); if(!GM.snap||GM.snapSid!==A.st.id){ GM.snap=now; GM.snapSid=A.st.id; GM.snapRank=rankOf(steps()); return; }

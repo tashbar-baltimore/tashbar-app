@@ -22,30 +22,8 @@ function today(){ const S=state(); if(!S) return {line:'',next:'',open:false}; c
  const lv=rounds.find(r=>!r.won&&r.w), w=lv?lv.w:S.pick, nm=id=>{ try{ return (S.name&&S.name(id))||''; }catch(e){ return ''; } };
  const line=!S.ws.length?'Your map is almost ready.':rounds.length?(P.open?'All your work is done today!':`${P.done||0} of ${P.total||rounds.length} done today`):'Every world is cleared!';
  return {line, next:w&&w.now?[w.name,nm(w.now)].filter(Boolean).join(' · '):'', open:!!P.open, id:w&&w.now||''}; }
-/* STAND-INS: each opens today's screen for that place (a workstream's own place replaces it). The door is the class-lock door (TL_DOORS). */
-function nav(t){ const b=document.createElement('button'); b.type='button'; b.setAttribute('data-gmnav',t); b.style.display='none'; document.body.appendChild(b); b.click(); b.remove(); }
-function door(k){ try{ const d=window.TL_DOORS&&TL_DOORS[k]; if(d&&d.go){ d.go(); return true; } }catch(e){ console.error('SH door',k,e); } return false; }
-function tap(sel){ const el=document.querySelector(sel); if(el){ el.click(); return true; } return false; }
-function workshop(){ const bb=!!(window.BBX&&BBX.openBook)&&!!document.querySelector('#bbx-door'), cl=!!(window.CLAB&&CLAB.openLab)&&!!document.querySelector('#clab-door');
- SHK.pop({id:'workshop',world:'c',title:'The Workshop',icon:'ycw-ic-blocks',body:`<div class="shk-tiles">${bb?`<button type="button" class="tlk tlk-tile shk-tile" data-shx="bb" data-shdoor="blockbuilders">${SHK.ic('ycw-ic-blocks')}<b>Block Builders</b><small>Your math workbook</small></button>`:''}${cl?`<button type="button" class="tlk tlk-tile shk-tile" data-shx="lab" data-shdoor="chumashlab">${SHK.ic('ycw-ic-lab')}<b>Chumash Lab</b><small>Explore the pesukim</small></button>`:''}</div>`}); }
-const STAND=[
- {id:'work',emoji:'✏️',name:'My work',world:'k',icon:'ycw-ic-work',scene:'ycw-k-study',order:1,open:()=>nav('missions')},
- {id:'map',emoji:'🗺️',name:'My map',world:'k',icon:'ycw-ic-trail',scene:'ycw-k-trail',order:2,sub:()=>{ const S=state(), p=S&&S.pick; return p?`${p.name} · Level ${p.level}`:'Your levels'; },open:()=>nav('map')},
- {id:'bank',emoji:'🏦',name:'My money',world:'k',icon:'ycw-ic-bank',scene:'ycw-k-vault',door:'store',order:10,pill:()=>K()?K().pill('money',SHK.money()):'',open:()=>nav('money')},
- {id:'trophies',emoji:'🏆',name:'My trophies',world:'k',icon:'ycw-ic-trophy',scene:'ycw-k-trophies',door:'profile',order:12,sub:'Ranks, badges and streaks',open:()=>nav('me')},
- {id:'profile',emoji:'🎒',name:'My profile',world:'k',icon:'ycw-ic-profile',scene:'ycw-k-room',door:'profile',order:13,sub:'My picture, my lessons, my week',open:()=>nav('more')},
- {id:'passport',emoji:'📜',name:'Torah Tracks',world:'k',icon:'ycw-ic-tracks',scene:'ycw-k-library',door:'torah',order:14,sub:'My passport',show:()=>!!document.querySelector('[data-tj]'),open:()=>tap('[data-tj="pass"]')||tap('[data-tj]')},
- {id:'library',emoji:'📚',name:'My Library',world:'k',icon:'ycw-ic-library',scene:'ycw-k-library',door:'library',order:15,sub:'Books to read',open:()=>door('library')},
- {id:'talk',emoji:'✉️',name:'Talk to my Rebbe',world:'k',icon:'ycw-ic-talk',scene:'ycw-k-post',door:'talk',order:16,sub:'Send a note',show:()=>!!document.querySelector('[data-tr="open"]'),open:()=>tap('[data-tr="open"]')},
- {id:'store',emoji:'🛍️',name:'Store',world:'c',icon:'ycb-ic-store',scene:'ycw-c-market',door:'store',order:30,pill:()=>K()?K().pill('money',SHK.money()):'',open:()=>door('store')},
- {id:'canteen',emoji:'🥪',name:'Canteen',world:'c',icon:'ycb-ic-canteen',scene:'ycw-c-canteen',door:'canteen',order:31,sub:'Buy food with your money',open:()=>door('canteen')},
- {id:'games',emoji:'🎮',name:'Game Pavilion',world:'c',icon:'ycw-ic-games',scene:'ycw-c-pavilion',door:'games',order:32,pill:()=>K()?(today().open?K().pill('now','Open! Go play.'):K().pill('lock','After your work')):'',open:()=>nav('games')},
- {id:'arena',emoji:'⚔️',name:'Chavrusa Arena',world:'c',icon:'ycw-ic-arena',scene:'ycw-c-arena',door:'arena',order:33,sub:'Learning duels',open:()=>door('arena')},
- {id:'workshop',emoji:'🧱',name:'The Workshop',world:'c',icon:'ycw-ic-blocks',scene:'ycw-c-workshop',order:34,sub:'Block Builders and Chumash Lab',show:()=>!!(document.querySelector('#bbx-door')||document.querySelector('#clab-door')),open:workshop},
- {id:'music',emoji:'🎵',name:'Music',world:'c',icon:'ycw-ic-music',scene:'ycw-c-music',door:'music',order:35,sub:'Songs to learn with',show:()=>!!document.querySelector('[data-act="mubtn"]'),open:()=>tap('[data-act="mubtn"]')},
- {id:'olamhaba',emoji:'☁️',name:'Olam Haba',world:'c',icon:'ycw-ic-calm',scene:'ycw-c-calm',door:'olamhaba',order:36,sub:'Your light keeps growing',show:()=>!!document.querySelector('#ohsky,#ohb'),open:()=>tap('#ohb')||tap('#ohsky')}
-];
-STAND.forEach(d=>{ d.stand=true; SHK.place(d); });
+/* ONE DOOR (docs/ONE-DOOR.md): no stand-ins any more. Every place on the home is the new shell's own (ShWork, ShMoney, ShProfile, ShCity,
+   ShPlaces); a place that did not load shows no door at all, never an old screen. */
 /* THE GOLDEN CITY: Free time on the home flies him here (ONE DOOR, docs/ONE-DOOR.md: the Game Pavilion, the Store and the Canteen live here and nowhere else) */
 SHK.place({id:'city',emoji:'🏰',name:'The Golden City',world:'c',icon:'ycw-ic-calm',scene:'ycw-c-square',order:90,home:true,open:()=>{
  const T=today(), Q=K(), tiles=SHK.places('c').filter(d=>!d.home).map(d=>SHK.tile(d.id)).join('');
@@ -98,9 +76,6 @@ window.SH_SYNC=function(){ let el=document.getElementById('sh-home');
 /* ONE START (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the home's Start opens today's lesson at once (the same one My work shows under
    "Do this now"), through the shell's one way into a lesson. The tile itself still opens My work. */
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#sh-home [data-shnow]'); if(!b) return; e.preventDefault(); SHK.openLesson(b.getAttribute('data-shnow')); });
-/* the Workshop stand-in's two tiles open today's Block Builders and Chumash Lab */
-document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-shx]'); if(!b) return; const k=b.getAttribute('data-shx'); SHK.closeAll();
- if(k==='bb') door('blockbuilders'); else if(k==='lab') door('chumashlab'); });
 try{ window.SH_SYNC(); }catch(e){}
 })();
 </script>
