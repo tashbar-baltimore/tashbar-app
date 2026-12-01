@@ -157,6 +157,7 @@ function kick(cls){ const m=meter(); if(RM&&cls!=='whirl') return; m.classList.r
    back up. Everywhere else (game windows, Kodesh Quest, Chumash, Block Builders, Arena, Review): always "peek", in front of that window.
    Taps always pass through it. */
 function slot(){ return document.querySelector('#app .ob-head .tlms-slot'); }
+function headBottom(){ const h=playing()&&document.querySelector('#app .ob-head'), r=h&&h.getBoundingClientRect(); return r&&r.height?r.bottom:0; }   /* in a lesson the show stays inside the top bar (KIT-WISHLIST 33) */
 function skyW(){ return document.body.classList.contains('oh-sky')?(parseFloat(getComputedStyle(document.body).getPropertyValue('--skyw'))||0):0; }
 function midX(w){ if(!playing()) return (innerWidth-w)/2; const a=(document.getElementById('app')||document.body).getBoundingClientRect(), l=Math.max(0,a.left), r=Math.min(innerWidth-skyW(),a.right>l?a.right:innerWidth); return (l+r-w)/2; }
 function colRect(){ const sel=['#app .ob-play','#app .ob','#app .lf-card','#app .qcard','#app .stage','#app .play'];
@@ -221,7 +222,7 @@ function sparks(x,y,n,col,far){ if(RM||full()) return; const L=fx(); for(let k=0
 function ring(x,y,size,ms){ if(RM||full()) return; const L=fx(), r=document.createElement('div'); r.className='tlms-ring'; L.appendChild(r);
   r.animate([{transform:'translate('+(x-10)+'px,'+(y-10)+'px) scale(.4)',opacity:1},{transform:'translate('+(x-10)+'px,'+(y-10)+'px) scale('+(size||7)+')',opacity:0}],{duration:ms||620,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'}).onfinish=()=>r.remove(); }
 function plus(x,y,txt,cls){ if(RM||full()) return; const L=fx(), p=document.createElement('div'); p.className='tlms-plus'+(cls?' '+cls:''); p.textContent=txt; L.appendChild(p); const w=p.offsetWidth||40, px=Math.max(6,Math.min(innerWidth-w-6,x-w/2));
-  if(playing()){ p.classList.add('calm'); const cy=Math.max(4,Math.round(y-(p.offsetHeight||20)/2));   /* centred on the meter's coin, so it never hangs below the top bar (it had its top edge on the coin: 2 px of font made it 122 px) */
+  if(playing()){ p.classList.add('calm'); const ph=p.offsetHeight||20, hb=headBottom(); let cy=Math.max(4,Math.round(y-ph/2)); if(hb) cy=Math.max(4,Math.min(cy,Math.round(hb-ph-4)));   /* centred on the meter's coin, so it never hangs below the top bar (it had its top edge on the coin: 2 px of font made it 122 px) */
     p.animate([{transform:'translate('+px+'px,'+cy+'px) scale(.6)',opacity:0},{transform:'translate('+px+'px,'+cy+'px) scale(1)',opacity:1,offset:.25},{transform:'translate('+px+'px,'+cy+'px) scale(1)',opacity:0}],{duration:600,easing:'ease-out',fill:'both'}).onfinish=()=>p.remove(); return; }   /* 600 ms: done well inside a second even on a slow Chromebook (KIT-WISHLIST 33) */
   p.animate([{transform:'translate('+px+'px,'+(y-10)+'px) scale(.5)',opacity:0},{transform:'translate('+px+'px,'+(y-50)+'px) scale(1.2)',opacity:1,offset:.3},{transform:'translate('+px+'px,'+(y-92)+'px) scale(1)',opacity:0}],{duration:1200,easing:'ease-out',fill:'both'}).onfinish=()=>p.remove(); }
 /* a big banner sweeping across the top third (never takes a tap) */
@@ -242,7 +243,7 @@ function streakShow(n,unit){ let b=BANNERS[n]; if(!b&&n>10&&n%5===0) b=['🏆 '+
   peek(2600); banner(b[0],b[1]); fanfare(n>=8); setTimeout(()=>{ kick('jump'); },300); rain(Math.min(24,6+n),unit,()=>kick('whirl')); }
 
 /* a coin (or star) reached the meter */
-function land(unit){ const t=target(); if(unit==='star') S.stars++; else S.coins++; setPile(true,unit); clink(S.streak); kick('whirl'); kick('bump'); if(playing()){ if(t) ring(t.x,t.y,1.25,450); return; }   /* in a lesson: a small quick ring that stays by the meter in the top bar (KIT-WISHLIST 33) */ if(t){ sparks(t.x,t.y,8); ring(t.x,t.y,3); }
+function land(unit){ const t=target(); if(unit==='star') S.stars++; else S.coins++; setPile(true,unit); clink(S.streak); kick('whirl'); kick('bump'); if(playing()){ if(t){ const hb=headBottom(); ring(t.x,hb?Math.min(t.y,hb-21):t.y,1.25,450); } return; }   /* in a lesson: a small quick ring that stays by the meter in the top bar (KIT-WISHLIST 33) */ if(t){ sparks(t.x,t.y,8); ring(t.x,t.y,3); }
   const tot=S.coins+S.stars; if(tot%5===0){ setTimeout(()=>{ kick('jump'); const t2=target(); if(t2){ sparks(t2.x,t2.y,16,'#FB923C',40); ring(t2.x,t2.y,5); } chaChing(); },120); } }
 
 /* ---------- A RIGHT ANSWER, anywhere ----------
