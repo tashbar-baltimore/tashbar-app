@@ -4,6 +4,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 
 
 **Done since this list was made (newest first; a row listed here has a home in the portal now):**
+- 2026-12-01, Writing inbox (`src/PortalWriting.html`, rows 220-223) and Bechina (`src/PortalBechina.html`, rows 45-46) are portal pages (PR #1145). **Still only behind the Classic button:** the bechina sheet to print (47) and bechina day (48).
 - 2026-12-01, quick praise chips and a goal tied to a Kodesh track and level on a boy's page (rows 83, 84); the Pathfinder status under each name in Progress › General Studies (row 26); the curriculum tree is the portal's own curriculum ladders (row 115). **Still only behind the Classic button:** row 21 (peek at another level's skills in a square) and row 112 (each skill's colour tags for my boys on the Teach tab).
 - 2026-12-01, Progress: show only stuck / no level / not working today, sort (A–Z, most stuck, most active, quietest), print the table, and a Kodesh square lists the bechinos he passed with Undo (rows 28, 29, 32, 41, 44). Today: "mastered something new since you last looked" with Mark as seen, and boys who went quiet with See everyone (rows 36, 37).
 - 2026-12-01, My profile (`src/PortalMe.html`, the top bar button): my classes with their times and boys, what is assigned this week, classes running now (row 234).
@@ -63,10 +64,10 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 42 | Tap a Kodesh square: his lessons by level | StaffPlus `lksq`/`lklv` | sgKodeshBoy | All staff | LK grid | k:lkt → #1132: page:progress (panel from grid data only) |
 | 43 | Mark a Kodesh lesson passed (bechina), tap twice to confirm | StaffPlus `mark` | sgKodeshMark | All staff | LK grid | k:lkt → #1132: page:progress (built) |
 | 44 | Undo a Kodesh pass | StaffPlus `unmark` | sgKodeshMark (undo) | All staff | LK grid | k:lkt → #1132: MISSING |
-| 45 | Ready for a level bechina list | StaffDesk `.sd-ready` (`rdy`); A.ready | sgBechinaReady | All staff | Teachers › Check work › Bechina | k:ready |
-| 46 | Record a whole-level bechina passed | StaffDesk `lvb` | sgLevelBechina | All staff | Bechina | k:ready |
-| 47 | Print a bechina sheet for a level | StaffDesk `bsheet` | (sgKodeshBoy data) | All staff | Bechina | k:ready |
-| 48 | Bechina day: one boy at a time, tick lessons, pass / not yet / skip, print | StaffLive `bday`/`tk`/`bdpass`/`bdno`/`bdskip`/`bdprint` | sgBechinaReady, sgKodeshBoy, sgLevelBechina, sgNote | All staff | Bechina ("one boy at a time") | k:ready (bechina day itself is inside k:now / k:wk) |
+| 45 | Ready for a level bechina list | StaffDesk `.sd-ready` (`rdy`); A.ready | sgBechinaReady | All staff | Teachers › Check work › Bechina | page:bechina (built: who is ready, class filter) |
+| 46 | Record a whole-level bechina passed | StaffDesk `lvb` | sgLevelBechina | All staff | Bechina | page:bechina (built: He passed per level, with Undo) |
+| 47 | Print a bechina sheet for a level | StaffDesk `bsheet` | (sgKodeshBoy data) | All staff | Bechina | MISSING (page:bechina has no print sheet yet; Classic button only) |
+| 48 | Bechina day: one boy at a time, tick lessons, pass / not yet / skip, print | StaffLive `bday`/`tk`/`bdpass`/`bdno`/`bdskip`/`bdprint` | sgBechinaReady, sgKodeshBoy, sgLevelBechina, sgNote | All staff | Bechina ("one boy at a time") | MISSING (bechina day lives in k:now / k:wk; page:bechina is one boy at a time without the tick list) |
 | | **Levels** | | | | | |
 | 49 | Levels overview: every boy's level in each subject, missing first | StaffPlus tab `lv` | sgLevels | All staff | Administration › Boys › Set levels | k:levels |
 | 50 | Set or change one boy's level in one subject | StaffPlus `setlv`; StaffScreen `lvl` | sgLevel | All staff | Set levels; #1132 boy page | k:levels → #1132: page:boys (Levels card) |
@@ -251,10 +252,10 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 | 218 | New school year: show who moves up, move everyone up, undo | GradeIntakeUI `uppreview`/`up`/`undo` | lblGradeUpPreview, lblGradeUp, lblGradeUpUndo | School admin | Grades and class lists | k:classes |
 | 219 | Learn by level: open it per grade | GradeIntakeUI | lblPlanStaff, lblSetOpen | School admin | Grades and class lists | k:classes |
 | | **Check work, store, school life** | | | | | |
-| 220 | Writing inbox: pieces the boys sent | CoreWriteStaff `#cws-btn` | cwInbox | All staff | Teachers › Check work › Writing inbox | k:cw |
-| 221 | Score a writing piece | CoreWriteStaff `sc` | cwScore | All staff | Writing inbox | k:cw |
-| 222 | Send writing back to fix | CoreWriteStaff `return` | cwScore | All staff | Writing inbox | k:cw |
-| 223 | Publish writing to his book | CoreWriteStaff `publish` | cwScore | All staff | Writing inbox | k:cw |
+| 220 | Writing inbox: pieces the boys sent | CoreWriteStaff `#cws-btn` | cwInbox | All staff | Teachers › Check work › Writing inbox | page:writing (built: Waiting / Sent back / Published) |
+| 221 | Score a writing piece | CoreWriteStaff `sc` | cwScore | All staff | Writing inbox | page:writing (built: score each row 1-4) |
+| 222 | Send writing back to fix | CoreWriteStaff `return` | cwScore | All staff | Writing inbox | page:writing (built: note required) |
+| 223 | Publish writing to his book | CoreWriteStaff `publish` | cwScore | All staff | Writing inbox | page:writing (built: every row scored first) |
 | 224 | Block Builders workbook board by section | BlockBuildersStaff `#bbs-btn`/`sec` | bbClass | All staff | Teachers › Check work › Workbook pages | k:bb |
 | 225 | Look at one boy's workbook page / pen work | BlockBuildersStaff `pg`/`back` | bbBoyPage | All staff | Workbook pages | k:bb |
 | 226 | Store orders waiting (badge) | StoreStaff `data-sy=open` | stStaffOrders | All staff | Administration › Store and canteen › Store orders | k:store |
