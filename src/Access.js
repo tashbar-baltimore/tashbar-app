@@ -333,7 +333,7 @@ function acSelfTest() { return { schools: acSchools_().length, parents: acParent
    server call (save, money, progress) is answered on the page itself and never sent. Staff only (cpLoad checks the session). ---------- */
 function cpPrelude_() {
   return '<script>(function(){ try{ var g=window.google&&google.script; if(!g) return; var real=g.run;' +
-    ' var ALLOW={msQuestTools:1,msQuestToolsGet:1,msQuestToolsParts:1,msAppUrl:1,cpLoad:1,hubData:1,cgSync:1,cgReview:1};' +
+    ' var ALLOW={msQuestTools:1,msQuestToolsGet:1,msQuestToolsParts:1,msAppUrl:1,cpLoad:1,hubData:1,hubSaveCatalog:1,cgSync:1,cgReview:1};' +
     ' function mk(){ var s=null,f=null,u=null,p=new Proxy({}, {get:function(t,k){' +
     '  if(k==="withSuccessHandler") return function(fn){ s=fn; return p; }; if(k==="withFailureHandler") return function(fn){ f=fn; return p; }; if(k==="withUserObject") return function(o){ u=o; return p; };' +
     '  if(ALLOW[k]) return function(){ var r=real; if(s) r=r.withSuccessHandler(s); if(f) r=r.withFailureHandler(f); if(u!==null) r=r.withUserObject(u); return r[k].apply(r,arguments); };' +
@@ -360,7 +360,40 @@ function cpPage_() {
 function hubData(token) { var s = sgStaff_(token); try { if (typeof coreMerge_ === 'function') coreMerge_(); } catch (e) {}
   var lad = {}; try { Object.keys(CI_INDEX.lad || {}).forEach(function (k) { lad[k] = CI_INDEX.lad[k].map(function (x) { return [x[0], x[1], x[2] || '']; });   /* id, lesson name, the skill in plain words */ }); } catch (e) {}
   var lk = {}; try { lk = CI_INDEX.lk || {}; } catch (e) {}
-  return { ok: true, name: (s.who && s.who.name) || 'Staff', head: sgIsHead_(s), url: ScriptApp.getService().getUrl(), lad: lad, lk: lk, sf: hubSkillFlow_(), built: (typeof CI_INDEX !== 'undefined' && CI_INDEX.built) || '' }; }
+  return { ok: true, name: (s.who && s.who.name) || 'Staff', head: sgIsHead_(s), url: ScriptApp.getService().getUrl(), lad: lad, lk: lk, sf: hubSkillFlow_(), built: (typeof CI_INDEX !== 'undefined' && CI_INDEX.built) || '', v: hubVer_(), catV: hubCatRead_().v }; }
+/* THE SAVED CURRICULUM LIST (audit 2026-12-01: opening the curriculum loaded ~50 MB of lessons just to list skills).
+   The staff portal draws every ladder from this small list (about 300 KB) without loading a single lesson. The list is made by
+   the curriculum page (StaffHub.html, which has every lesson loaded) and saved here whenever the lessons changed: hubVer_ is a
+   fingerprint of the lesson pieces (Speed.js) and the ladders, so a new deploy makes the list stale and the next full page refreshes it.
+   Sheet HUB_Catalog: row 1 = [version, parts], then one row per piece of the list (each under 30,000 characters). */
+var HUB_V_ = null;
+function hubVer_() {
+  if (HUB_V_) return HUB_V_;
+  var key = '';
+  try { key = tlToolParts_().map(function (p) { return p.h; }).join(','); } catch (e) { key = String(new Date().toDateString()); }
+  try { key += '|' + JSON.stringify(hubSkillFlow_()).length + '|' + ((typeof CI_INDEX !== 'undefined' && CI_INDEX.built) || ''); } catch (e) {}
+  HUB_V_ = tlMd5_(key); return HUB_V_;
+}
+function hubCatRead_() {
+  var sh = msBook_().getSheetByName('HUB_Catalog'), n = sh ? sh.getLastRow() : 0;
+  if (n < 1) return { v: '', text: '' };
+  var rows = sh.getRange(1, 1, n, 2).getValues(), v = String(rows[0][0] || ''), k = Number(rows[0][1]) || 0, out = [];
+  for (var i = 1; i <= k && i < rows.length; i++) out.push(String(rows[i][1] || ''));
+  return { v: v, text: out.length === k ? out.join('') : '' };
+}
+function hubCatalog(token) { sgStaff_(token); var v = hubVer_(), c = hubCatRead_(); return { v: v, cat: c.v === v && c.text ? c.text : null }; }
+function hubSaveCatalog(token, v, text) {
+  sgStaff_(token); v = String(v || ''); text = String(text || '');
+  if (v !== hubVer_()) return { ok: false, why: 'old' };
+  if (!text || text.length > 3000000) throw new Error('That list is not right.');
+  try { var a = JSON.parse(text); if (!a || !Array.isArray(a.all)) throw new Error('x'); } catch (e) { throw new Error('That list is not right.'); }
+  if (hubCatRead_().v === v) return { ok: true, same: true };
+  var parts = []; for (var i = 0; i < text.length; i += 30000) parts.push(text.slice(i, i + 30000));
+  sgLock_(function () { var ss = msBook_(), sh = ss.getSheetByName('HUB_Catalog'); if (!sh) sh = ss.insertSheet('HUB_Catalog');
+    var n = sh.getLastRow(); if (n > 0) sh.deleteRows(1, n);
+    sh.getRange(1, 1, parts.length + 1, 2).setValues([[v, parts.length]].concat(parts.map(function (p, j) { return [j + 1, p]; }))); });
+  return { ok: true };
+}
 /* THE LADDERS (SkillFlowData.js, the staff Curriculum tree: Kodesh from Aleph-Beis, English, Math, Science), compact for the hub:
    [id, strand name, strand order, flow order, grade, the skill in words (Kodesh: its name; others: its objective), builds-on ids, lesson name].
    Planned skills (PLAN.*) are included, so the hub shows them as "not built yet". Built once per server start. */

@@ -41,7 +41,8 @@
 #tp .p-bx span{font-size:12.5px;color:var(--mut);line-height:1.35}
 #tp .p-bx em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--pri)}
 #tp .p-main{flex:1;overflow:auto;display:block}
-#tp .p-cur{flex:1;display:block;width:100%;border:0}
+#tp .p-cur{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;width:100%}
+#tp .p-pf{flex:1 1 auto;display:block;width:100%;border:0;min-height:0}
 #tp .p-playing{background:#fff7e3;border-bottom:1px solid #f1dfae;flex:0 0 auto}
 #tp .p-playing .p-w{display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px;font-size:14px;color:#5c4300}
 #tp .p-playing button{background:var(--navy);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
@@ -149,8 +150,9 @@
   <div class="p-right"><input class="p-find" id="tpQ" type="search" placeholder="Find a skill…" aria-label="Find a skill"><button class="p-out" data-out="1">Sign out</button></div></div>
   <div class="p-w"><nav class="p-nav" id="tpNav" aria-label="Main"></nav></div><div class="p-mm" id="tpMM" hidden><div class="p-w p-mmin" id="tpMMin"></div></div></header>
  <main class="p-main" id="tpM"></main>
- <div class="p-playing" id="tpPlay" hidden><div class="p-w"><button data-unplay="1">← Back to the curriculum</button><span>Playing as a made-up boy. Nothing is saved.</span></div></div>
- <iframe class="p-cur" id="tpCur" title="Curriculum" hidden></iframe>
+ <div class="p-playing" id="tpPlay" hidden><div class="p-w"><button data-unplay="1">← Back</button><span id="tpPlayT">Playing as a made-up boy. Nothing is saved.</span></div></div>
+ <div class="p-cur" id="tpCur" hidden></div>
+ <iframe class="p-pf" id="tpPF" title="Playing as a made-up boy" hidden></iframe>
  <div class="p-shade" id="tpDr" hidden><div class="p-panel" id="tpPn" role="dialog" aria-modal="true" aria-label="Calendar block"></div></div>
 </div>
 <button id="tpBack" type="button">← Tashbar Learning</button>
@@ -167,102 +169,80 @@
 
  /* ---------- every tool in the app, each in ONE place: [section, group, name, what it does, who, how it opens]
     how: 'k:<StaffHome tool>' (optionally '>selector' clicked once it is open, '|hint' shown), 'page:<portal page>', 'info' (a page that explains it) ---------- */
- var FIND='k:find|';
  var TOOLS=[
- ['students','Signing in','Sign-in code','He types his 4-digit code on the sign-in pad. The same pad sends staff and parents to their own pages.','Every boy','info'],
- ['students','Signing in','What would help you today?','One tap after sign-in: chizuk, a vort, “let’s go”, or Talk to my Rebbe.','Every boy','info'],
- ['students','Signing in','Sign out','Saves his work and signs him out. It also signs him out by itself after 5 quiet minutes.','Every boy','info'],
- ['students','His day','Do this now','Opens today’s next lesson right away.','Grade 2 and up','info'],
- ['students','His day','My work','Today’s list, the bonus round, the treasure chest, lessons picked for him, and the school goal.','Grade 2 and up','info'],
- ['students','His day','My map','His path up the mountain, his subjects, his skill tree and his levels.','Grade 2 and up','info'],
- ['students','His day','The K–1 game path','One full-screen path of real games for his grade, in skill order. No map, store, money or pop-ups.','Kindergarten and Grade 1','info'],
- ['students','His day','Level check','A short check before his first lesson in a new Math or Reading level.','Every boy','info'],
- ['students','His day','Lessons picked for him','Lessons his rebbe or his parents chose for him, each with Start.','Every boy','info'],
- ['students','His day','My Library','His bookshelf: done, now and next.','Every boy','info'],
- ['students','In class','Teacher Time','The teacher teaches; his screen shows only what the teacher opened.','Boys in a class','info'],
- ['students','In class','Independent Study','His must-do tasks in any order, then the extras.','Boys in a class','info'],
- ['students','In class','Free Play','The teacher opens free time; the app is open as usual.','Boys in a class','info'],
- ['students','In class','Class lesson','His screen shows only one lesson until class ends.','Boys in a class','info'],
- ['students','Doing and making','Writing workshop','Plan, write, fix, and send his piece to his teacher. Published pieces go in My book.','Boys in Core units','info'],
- ['students','Doing and making','Torah Tracks passport','Lands and stations with stamps, Torah Plus and the Chumash page.','Grade 2 and up','info'],
- ['students','Messages','Talk to my Rebbe','He picks a staff member and sends a note. The staff member can answer once (Teachers › Messages).','Grade 2 and up','info'],
- ['students','Messages','Shout-outs, answers and Star of the week','A big pop-up once, then a card he can thank for.','Every boy','info'],
- ['students','Messages','Reminders from home','A full-screen note from Abba or Ima with “Got it!”. Never on Shabbos.','Every boy (not K–1)','info'],
- ['students','Rewards','My money','Balance, payday, bank statement, Spend, Save, Give, the $1,000 Club.','Grade 2 and up','info'],
- ['students','Rewards','Store','Fun things, real prizes, canteen cards, a savings goal, a gift to a friend.','Grade 2 and up','info'],
- ['students','Rewards','Paycheck after each lesson','A receipt of what he earned; coins fly on every right answer.','Every boy','info'],
- ['students','Rewards','Canteen','Buy food with Canteen Cash; the Canteen Crew course for boys on the crew.','Grade 2 and up','info'],
- ['students','Rewards','Trophy Hall','Rank, points, badges, streaks, bosses and Arena trophies.','Grade 2 and up','info'],
- ['students','Rewards','Olam Haba sky','A cloud of light that grows with his learning; Kodesh counts more.','Every boy','info'],
- ['students','Free time','The Golden City','His free-time home: store, canteen, arena, games. Games open after his work.','Grade 2 and up','info'],
- ['students','His profile','My profile','His picture, settings, sound, music, levels, badges and purchases.','Grade 2 and up','info'],
- ['students','His profile','My week and all my lessons','What he learned this week, every lesson he has, and his skill tree.','Grade 2 and up','info'],
- ['students','His profile','Button tour','Shows him how the buttons work.','Grade 2 and up','info'],
- ['teachers','Class now','Class now','Pick a class (or make one), pick the one thing they do, how long and what you expect, then Start. Their screens show only that; you see who is done.','All staff','page:class'],
- ['teachers','Plan','Calendar and lesson planner','Block out time; each block holds the class, the subject, the lessons, a worksheet or playlist, how you will teach it, and your notes. Start it at class time.','All staff','page:calendar'],
- ['teachers','Plan','Class schedule','Your class’s Teacher Time slot, today or as usual.','All staff','k:yc>[data-yc=times]'],
- ['teachers','Plan','Who gets what, when','Which parts of the app open when; take something away from one boy until a time.','All staff','k:yc>[data-yc=acc]'],
- ['teachers','Prepare','See it as a boy','Play any lesson exactly as a boy sees it. Nothing is saved.','All staff','k:see'],
- ['teachers','Prepare','Lesson plans','Any lesson as a plan to print: teach, practice, check, the questions.','All staff','k:cmap'],
- ['teachers','Prepare','Write my own lesson','Write your own quiz lesson for your boys.','All staff','k:myles'],
- ['teachers','Prepare','Worksheets','Write a worksheet or upload a PDF; see each boy’s work and let him fix it.','All staff','k:yc|Tap Worksheets in Your Classes.'],
- ['teachers','Prepare','Playlists','Save a set of lessons to give again.','All staff','k:lib|Playlists are in the Library.'],
- ['teachers','Prepare','Ask for a lesson','Ask the builders for a lesson that is missing.','All staff','k:cmap|Open the lesson, then tap “Ask for this lesson”.'],
- ['teachers','Teach','Independent Study or Free Play now','Switch your class to Independent Study, Free Play or different work right now.','All staff','k:yc|Use “Right now” in Your Classes.'],
- ['teachers','Teach','Walk-around','A phone view for walking the room: who needs you right now.','All staff','k:now'],
- ['teachers','Teach','Same-step groups','Boys on the same step right now, to teach together.','All staff','k:groups'],
- ['teachers','Give work','Assign work','Find any lesson and give it to a boy, a group or the class, with a due date.','All staff','k:lib'],
- ['teachers','Give work','Work for a day','Give your class, or picked boys, their work for one day.','All staff','k:yc>[data-yc=assign]'],
- ['teachers','Give work','Independent Study buckets','Each boy’s or group’s must-do and extra tasks.','All staff','k:yc>[data-yc=bkt]'],
- ['teachers','Give work','Pin his next lesson','Put one lesson on a boy’s home screen.','All staff',FIND+'Pick the boy, then tap “Pick his next lesson”.'],
- ['teachers','Give work','This week (Parsha, teach it together)','The Parsha and its lesson, boys stuck on the same lesson, and the week’s summary.','All staff','k:wk'],
+ ['students','Signing in','Sign-in','His 4-digit code on the sign-in pad; signs out by itself after 5 quiet minutes.','Every boy','info'],
+ ['students','Signing in','What would help you today?','One tap after sign-in: chizuk, a vort, let’s go, or Talk to my Rebbe.','Every boy','info'],
+ ['students','His day','My work','Today’s list, bonus round, picked lessons.','Grade 2 and up','play:place:work'],
+ ['students','His day','My map','His path, subjects and levels.','Grade 2 and up','play:place:map'],
+ ['students','His day','My Library','Done, now and next.','Grade 2 and up','play:place:library'],
+ ['students','His day','The K–1 game path','Real games for his grade, in order.','Kindergarten and Grade 1','info'],
+ ['students','His day','Level check','A short check before a new level.','Every boy','info'],
+ ['students','In class','Teacher Time and class lessons','His screen shows only what his teacher opened.','Boys in a class','info'],
+ ['students','In class','Independent Study and Free Play','His must-do list, then extras; or free time.','Boys in a class','info'],
+ ['students','Doing and making','Writing workshop','Plan, write, fix, send to his teacher.','Boys in Core units','info'],
+ ['students','Doing and making','Torah Tracks passport','Lands, stations and stamps.','Grade 2 and up','play:place:passport'],
+ ['students','Messages','Talk to my Rebbe','A note to any staff member.','Grade 2 and up','play:place:talk'],
+ ['students','Messages','Shout-outs and answers','From his rebbe, once, big, then a card.','Every boy','info'],
+ ['students','Messages','Reminders from home','A note from Abba or Ima; never on Shabbos.','Every boy (not K–1)','info'],
+ ['students','Rewards','My money','Balance, payday, Spend, Save, Give.','Grade 2 and up','play:place:bank'],
+ ['students','Rewards','Store','Prizes, canteen cards, savings goal.','Grade 2 and up','play:place:store'],
+ ['students','Rewards','Canteen','Food with Canteen Cash.','Grade 2 and up','play:place:canteen'],
+ ['students','Rewards','Trophy Hall','Rank, badges, streaks.','Grade 2 and up','play:place:trophies'],
+ ['students','Rewards','Olam Haba sky','A cloud of light that grows with his learning.','Every boy','play:place:olamhaba'],
+ ['students','Free time','The Golden City','Store, canteen, arena, games.','Grade 2 and up','play:place:city'],
+ ['students','His profile','My profile','Picture, settings, levels, his week.','Grade 2 and up','play:place:profile'],
+ ['teachers','Class now','Class now','One class, one thing, everything else locked. See who is done.','All staff','page:class'],
+ ['teachers','Plan','Calendar and lesson planner','Block out time; each block is your plan.','All staff','page:calendar'],
+ ['teachers','Plan','Class schedule','Your Teacher Time slot.','All staff','k:yc>[data-yc=times]'],
+ ['teachers','Plan','Who gets what, when','What opens when; take something away.','All staff','k:yc>[data-yc=acc]'],
+ ['teachers','Prepare','Lesson plans','Print any lesson as a plan; ask for a missing one.','All staff','k:cmap'],
+ ['teachers','Prepare','Write my own lesson','Your own quiz for your boys.','All staff','k:myles'],
+ ['teachers','Prepare','Worksheets','Write one or upload a PDF; see their work.','All staff','k:yc|Tap Worksheets in Your Classes.'],
+ ['teachers','Prepare','Playlists','A set of lessons to give again.','All staff','k:lib|Playlists are in the Library.'],
+ ['teachers','Teach','Independent Study or Free Play now','Switch your class right now.','All staff','k:yc|Use “Right now” in Your Classes.'],
+ ['teachers','Teach','Walk-around','Phone view: who needs you now.','All staff','k:now'],
+ ['teachers','Teach','Same-step groups','Boys on the same step, to teach together.','All staff','k:groups'],
+ ['teachers','Give work','Assign work','Any lesson to a boy, group or class, with a due date.','All staff','k:lib'],
+ ['teachers','Give work','Work for a day','A day’s work for your class.','All staff','k:yc>[data-yc=assign]'],
+ ['teachers','Give work','Independent Study buckets','Must-do and extra tasks.','All staff','k:yc>[data-yc=bkt]'],
+ ['teachers','Give work','This week','Parsha, teach it together, the week’s summary.','All staff','k:wk'],
  ['teachers','Check work','Today in detail','Every boy, every subject, today.','All staff','k:today'],
- ['teachers','Check work','Picked lessons','The lessons you picked for boys, and which are done.','All staff','k:picks'],
- ['teachers','Check work','Writing inbox','Read, score, send back to fix, or publish to his book.','All staff','k:cw'],
- ['teachers','Check work','Written work','Check written or photographed work.','All staff',FIND+'Pick the boy, then tap “Written work”.'],
- ['teachers','Check work','Workbook pages','Each boy’s Block Builders pages and pen work.','All staff','k:bb'],
- ['teachers','Check work','Bechina','Who is ready for a level bechina; one boy at a time, passed or not yet.','All staff','k:ready'],
- ['teachers','Track progress','General Studies grid','Every boy across the general studies subjects. Export or print.','All staff','k:gs'],
- ['teachers','Track progress','Limudei Kodesh grid','Every boy across the Kodesh tracks.','All staff','k:lkt'],
- ['teachers','Track progress','Forgot a skill','Skills a boy mastered, then missed in review.','All staff','k:slip'],
- ['teachers','Track progress','Where boys get stuck','The questions and lessons boys get stuck on most.','All staff','k:stuck'],
- ['teachers','Track progress','Lesson problem reports','Problems boys and staff reported in lessons; mark fixed.','All staff','k:rep'],
- ['teachers','Track progress','One boy’s day and his checks','His day minute by minute, and his Pathfinder level checks.','All staff',FIND+'Pick the boy, then tap “His day” or “Pathfinder”.'],
- ['teachers','Encourage','Shout-out or Star of the week','A confetti message for one boy, or a 7-day star banner.','All staff',FIND+'Pick the boy, then tap “Shout-out”.'],
- ['teachers','Encourage','Stars and certificates','The month’s stars and most improved; print certificates.','All staff','k:month'],
- ['teachers','Encourage','Tashbar Points','Daily sign-off: attendance, on time, work and middos.','All staff','k:points'],
- ['teachers','Messages and notes','Messages','Notes from boys and parents. Answer a boy once, in a few words; every answer is kept and the Head of School can read it.','All staff','k:msg'],
- ['teachers','Messages and notes','Notes on a boy','A note, praise, concern, parent contact or goal.','All staff',FIND+'Pick the boy, then tap “Write a note”.'],
- ['parents','How parents sign in','Parent code and parent page','A parent types his own code on the sign-in pad and sees only his own children, a tab for each.','Parents','info'],
- ['parents','What parents see','His week, subjects and levels','Skills mastered this week and month, his streak, each subject with its level, what he is working on, and his savings.','Parents','info'],
- ['parents','What parents do','Reminders on his screen','A note on his screen: every day, school days, once, or at his next sign-in. Shows when he saw it.','Parents','info'],
- ['parents','What parents do','Practice at home','Give him lessons at his own level; they show in his Library, marked Practice at home.','Parents','info'],
- ['parents','What parents do','Message a teacher','Write to any teacher at his school. It arrives in that teacher’s Messages.','Parents','info'],
- ['parents','What the school sends','Friday family message','A short message about his week for each family, to print or email.','All staff','k:fam'],
- ['parents','What the school sends','Parent report','A printable weekly report for one boy, or for every family.','All staff',FIND+'Pick the boy, then tap More › Parent report.'],
- ['admin','Boys','Find a boy','One page with everything about a boy: name, grade, parents, school, code, levels.','All staff','k:find'],
- ['admin','Boys','Add a boy','Add a new boy and give him his sign-in code.','All staff','k:add'],
- ['admin','Boys','Reset his code','Give a boy a new 4-digit sign-in code.','All staff',FIND+'Pick the boy, then tap “Give a new code”.'],
- ['admin','Boys','Change name or grade','Fix a boy’s name or grade.','All staff',FIND+'Pick the boy, then change Name and grade.'],
- ['admin','Boys','Set his level','Set a boy’s level in each subject, one boy or several at once, with Undo.','All staff','k:levels'],
- ['admin','Boys','Boys with no level','Boys who still need a starting level.','All staff','k:nolevel'],
- ['admin','Boys','Open or close a subject','Open or close one subject for one boy.','School admin',FIND+'Pick the boy, then use “Learn by level”.'],
- ['admin','Boys','Remove a boy','Take him off the list; his work is kept.','All staff',FIND+'Pick the boy, then tap “Remove student”.'],
- ['admin','Boys','Fix points','Add or take away money with a reason, with Undo.','Head of School',FIND+'Pick the boy, then tap “Fix points”.'],
- ['admin','Grades and classes','Grades and class lists','Paste class lists, confirm grades, and move everyone up a grade, with preview and Undo.','School admin','k:classes'],
- ['admin','Parents and families','Parents','Add or change a parent, link him to his children, and give him a new code.','School admin','k:access|Open the Parents tab.'],
- ['admin','Parents and families','Family contacts','Parents’ phone and email, one by one or pasted in.','Head of School','k:fam|Tap Contacts.'],
- ['admin','Schools','Schools, families and pods','Make a school, family or homeschool pod with its boys and parents; print welcome cards with their codes.','Head of School','k:schools'],
- ['admin','Schools','Move boys between schools','Move one boy or several to another school or family group.','School admin','k:access|Open the Students tab.'],
- ['admin','Staff','Staff accounts','Add staff and set their codes.','Head of School','k:staff'],
- ['admin','Staff','Who sees which boys','Each staff member’s boys and schools.','School admin','k:access|Open the Staff tab.'],
- ['admin','Staff','Every answer to a boy','Every answer any staff member sent to a boy, with the note it answers.','Head of School','page:replies'],
- ['admin','School settings','Teacher Time for the school','The school’s Teacher Time periods, and the switch for who has it.','Head of School','k:yc>[data-yc=settings]'],
- ['admin','School settings','Music for everyone','Turn music on or off for the whole school.','All staff','k:music'],
- ['admin','School settings','Departments','Each department’s course map, boys, people, to-do list and lesson review.','Department heads; the Head sets them up','k:dept'],
- ['admin','Store and canteen','Store orders','Prizes to hand out, or cancel and refund.','All staff','k:store'],
- ['admin','Store and canteen','Canteen and menu','The canteen kiosk and its menu.','All staff','k:canteen'],
- ['admin','Store and canteen','Monthly prizes','Pay out most improved and the school goal.','Head of School','k:month|Prizes are under Stars & certificates.']];
+ ['teachers','Check work','Picked lessons','Your picks, and which are done.','All staff','k:picks'],
+ ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','k:cw'],
+ ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','k:bb'],
+ ['teachers','Check work','Bechina','Who is ready; one boy at a time.','All staff','k:ready'],
+ ['teachers','Track progress','General Studies grid','Every boy, every subject.','All staff','k:gs'],
+ ['teachers','Track progress','Limudei Kodesh grid','Every boy, every Kodesh track.','All staff','k:lkt'],
+ ['teachers','Track progress','Forgot a skill','Mastered, then missed in review.','All staff','k:slip'],
+ ['teachers','Track progress','Where boys get stuck','The questions boys miss most.','All staff','k:stuck'],
+ ['teachers','Track progress','Lesson problem reports','Problems reported in lessons.','All staff','k:rep'],
+ ['teachers','Encourage','Stars and certificates','The month’s stars; print certificates.','All staff','k:month'],
+ ['teachers','Encourage','Tashbar Points','Daily sign-off: attendance, work, middos.','All staff','k:points'],
+ ['teachers','Messages','Messages','Notes from boys and parents. Answer a boy once.','All staff','k:msg'],
+ ['parents','Parents sign in','Parent code and page','His own code; only his own children.','Parents','info'],
+ ['parents','Parents see','His week, subjects and levels','Mastered this week, streak, levels, savings.','Parents','info'],
+ ['parents','Parents do','Reminders on his screen','Every day, school days, once, or next sign-in.','Parents','info'],
+ ['parents','Parents do','Practice at home','Lessons at his level, in his Library.','Parents','info'],
+ ['parents','Parents do','Message a teacher','Arrives in that teacher’s Messages.','Parents','info'],
+ ['parents','The school sends','Friday family message','His week, to print or email.','All staff','k:fam'],
+ ['admin','Boys','Find a boy','His page: code, name and grade, levels, notes, shout-outs, his day, written work, picks, parent report, remove.','All staff','k:find'],
+ ['admin','Boys','Add a boy','A new boy and his sign-in code.','All staff','k:add'],
+ ['admin','Boys','Set levels','One boy or several, with Undo.','All staff','k:levels'],
+ ['admin','Boys','Boys with no level','Who still needs a starting level.','All staff','k:nolevel'],
+ ['admin','Grades and classes','Grades and class lists','Class lists, grades, move everyone up.','School admin','k:classes'],
+ ['admin','Parents and families','Parents','Add a parent, link his children, new code.','School admin','k:access|Open the Parents tab.'],
+ ['admin','Parents and families','Family contacts','Phone and email.','Head of School','k:fam|Tap Contacts.'],
+ ['admin','Schools','Schools, families and pods','Make one; print welcome cards.','Head of School','k:schools'],
+ ['admin','Schools','Move boys between schools','One boy or several.','School admin','k:access|Open the Students tab.'],
+ ['admin','Staff','Staff accounts','Add staff; set codes.','Head of School','k:staff'],
+ ['admin','Staff','Who sees which boys','Each staff member’s boys.','School admin','k:access|Open the Staff tab.'],
+ ['admin','Staff','Every answer to a boy','Every answer staff sent, with his note.','Head of School','page:replies'],
+ ['admin','School settings','Teacher Time for the school','Periods, and who has it.','Head of School','k:yc>[data-yc=settings]'],
+ ['admin','School settings','Music for everyone','On or off for the school.','All staff','k:music'],
+ ['admin','School settings','Departments','Course map, people, to-do, lesson review.','Department heads','k:dept'],
+ ['admin','Store and canteen','Store orders','Hand out, or cancel and refund.','All staff','k:store'],
+ ['admin','Store and canteen','Canteen and menu','The kiosk and its menu.','All staff','k:canteen'],
+ ['admin','Store and canteen','Monthly prizes','Most improved and the school goal.','Head of School','k:month|Prizes are under Stars & certificates.']];
  var SECT={students:['Students','Everything a boy sees and does, from signing in to free time.'],teachers:['Teachers','Plan, prepare, teach, give work, check it, and encourage.'],parents:['Parents','What parents see and do, and what the school sends them.'],admin:['Administration','Boys’ records, codes, grades, parents, schools, staff and settings.']};
  /* the curriculum menus (the pages themselves are StaffHub.html, inside the frame) */
  var KODESH=[['KRI','Kriyah','K–3'],['HEB','Lashon Hakodesh',''],['CHU','Chumash','Grade 1–8'],['RAS','Rashi','Grade 2–8'],['MSH','Mishnayos','Grade 3–8'],['GEM','Gemara','Grade 5–8'],['NAV','Navi',''],['TEF','Tefillah',''],['HAL','Halacha',''],['YT','Yomim Tovim',''],['PAR','Parsha',''],['MID','Middos',''],['CHEM','Chemdas',''],['TRY','Taryag Mitzvos','']];
@@ -287,7 +267,7 @@
   $('tpMM').hidden=!P.menu; $('tpMMin').innerHTML=P.menu?drop(P.menu):''; }
 
  /* ---------- pages ---------- */
- function show(main){ $('tpCur').hidden=!!main; $('tpM').hidden=!main; if(main) $('tpPlay').hidden=true; }
+ function show(main){ $('tpCur').hidden=!!main; $('tpM').hidden=!main; }
  function home(){ var d=me(), first=String(d.staffName||'').split(' ')[0];
   var secs=[['Limudei Kodesh','The Kodesh ladder, step by step, from Aleph-Beis to Gemara.',['Kriyah','Lashon Hakodesh','Chumash','Rashi','Mishnayos','Gemara','and 8 more']],['General Studies','One page per subject: its whole skill ladder, K to 8.',GSUB.map(function(s){ return s[1]; })],['Skills','Life & Money, Trades, B’Simcha, and each elective on its own page.',['Life & Money','Trades',"B'Simcha",'19 electives']],['Games','Stand-alone games that cover many skills.',['Kodesh Quest','Torah Tracks','Chavrusa Arena','Mistake Detective']]]
    .concat(['students','teachers','parents','admin'].map(function(k){ var g=[]; TOOLS.forEach(function(t){ if(t[0]===k&&g.indexOf(t[1])<0) g.push(t[1]); }); return [SECT[k][0],SECT[k][1],g]; }))
@@ -299,6 +279,7 @@
  function toolPage(i){ var t=TOOLS[i]; return head(SECT[t[0]][0]+' › '+t[1],t[2],t[3])+'<div class="p-w p-band"><dl class="p-dl"><dt>Who</dt><dd>'+esc(t[4])+'</dd></dl>'+(t[0]==='students'?'<p class="p-lead" style="margin-top:16px">This is what a boy sees on his own screen. To see it yourself, open any lesson in the curriculum and tap “Try it as a boy”.</p>':'<p class="p-lead" style="margin-top:16px">This is on the parent’s own page, which parents reach with their own code.</p>')+'</div>'+foot(); }
  function render(){ var v=P.view, h='';
   if(v==='cur'){ show(false); nav(); return; }
+  $('tpPF').hidden=true; $('tpPlay').hidden=true;
   show(true);
   if(v==='class') h=classPage();
   else if(v==='calendar') h=calPage();
@@ -308,20 +289,29 @@
   $('tpM').innerHTML=h; $('tpM').scrollTop=0; nav(); }
  function go(v){ P.view=v; P.menu=null; render(); }
 
- /* ---------- the curriculum (StaffHub.html in the Curriculum Preview, in a frame: lessons play there for real) ---------- */
- function curWin(){ try{ return $('tpCur').contentWindow; }catch(e){ return null; } }
- function playing(){ try{ var w=curWin(), h=w&&w.document.getElementById('hub'); return !!(h&&w.TL_CP&&h.style.display==='none'&&P.view==='cur'); }catch(e){ return false; } }
- function unplay(){ try{ var w=curWin(); if(w&&w.TL_CP){ var F=w.document.getElementById('cpF'); if(F) F.style.display='none'; w.TL_CP.staff(); } }catch(e){} }
- setInterval(function(){ var on=playing(); if($('tpPlay').hidden===on) $('tpPlay').hidden=!on; },600);
- function openCur(hash,sec){ var f=$('tpCur'); if(playing()) unplay(); P.curSec=sec; P.view='cur'; P.menu=null;
-  var base=location.origin+'/?cp=1&hub=1&embed=1';
-  if(!f.getAttribute('src')){ f.setAttribute('src',base+'#'+hash); }
-  else { try{ f.contentWindow.location.hash=hash; }catch(e){ f.setAttribute('src',base+'#'+hash); } }
+ /* ---------- the curriculum: drawn right here from the server's saved list (StaffHub.html, light mode), no lessons loaded.
+    Only to PLAY something (a lesson, its screens, a game, a boy's screen) does one full page load, in a frame, once; then it is reused. ---------- */
+ function hubIn(){ var h=$('hub'); if(h&&h.parentNode!==$('tpCur')){ $('tpCur').appendChild(h); } return h; }
+ function openCur(view,sec,find){ closePlay(); P.curSec=sec; P.view='cur'; P.menu=null; var h=hubIn();
+  if(!window.TL_HUB){ toast('The curriculum is not ready yet.'); return; }
+  TL_HUB.open(); if(find) TL_HUB.find(find); else TL_HUB.go(view); render(); }
+ function pfBase(){ return location.origin+'/?cp=1&hub=1&embed=1'; }
+ function pfWin(){ try{ return $('tpPF').contentWindow; }catch(e){ return null; } }
+ function play(spec){ var f=$('tpPF'), w=pfWin(), ready=false;
+  try{ ready=!!(f.getAttribute('src')&&w&&w.TL_HUB&&w.TL_HUB.play&&w.TL_HUB.index().all.length); }catch(e){}
+  P.playFrom=P.view; $('tpPlayT').textContent=/^place:/.test(spec)?'His screen, as a made-up boy. Nothing is saved.':'Playing as a made-up boy. Nothing is saved.';
+  $('tpCur').hidden=true; $('tpM').hidden=true; f.hidden=false; $('tpPlay').hidden=false;
+  if(ready) w.TL_HUB.play(spec); else f.setAttribute('src',pfBase()+'&play='+encodeURIComponent(spec)); }
+ function closePlay(){ var f=$('tpPF'); if(f.hidden) return; f.hidden=true; $('tpPlay').hidden=true;
+  try{ var w=pfWin(); if(w&&w.TL_CP){ var F=w.document.getElementById('cpF'); if(F) F.style.display='none'; w.TL_CP.staff(); } }catch(e){}
   render(); }
+ /* first open after an update: the saved list is old, so the full page loads once (out of sight) and saves a fresh one */
+ function warm(){ var f=$('tpPF'); if(!f.getAttribute('src')) f.setAttribute('src',pfBase()); }
 
  /* ---------- opening a real tool of the classic staff screen ---------- */
  function openTool(i){ var t=TOOLS[i], how=t[5];
   if(how==='info'){ P.tool=i; P.toolSec=t[0]; go('tool'); return; }
+  if(how.indexOf('play:')===0){ P.menu=null; nav(); play(how.slice(5)); return; }
   if(how.indexOf('page:')===0){ go(how.slice(5)); if(how==='page:calendar') loadCal(); if(how==='page:class') loadClass(); if(how==='page:replies') loadReplies(); return; }
   var m=/^k:([a-z]+)(?:>([^|]+))?(?:\|(.*))?$/.exec(how); if(!m) return;
   if(!window.SH||!SH.run){ toast('This tool is not ready yet. Try again in a moment.'); return; }
@@ -421,7 +411,7 @@
   var b=e.target.closest('[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
   if(!b){ if(P.menu&&!e.target.closest('#tpMM')){ P.menu=null; nav(); } return; }
   e.preventDefault(); var d=b.dataset;
-  if(d.unplay){ unplay(); return; }
+  if(d.unplay){ closePlay(); return; }
   if(d.m){ if(d.m==='review'){ openCur('review','review'); return; } P.menu=P.menu===d.m?null:d.m; nav(); return; }
   if(d.go!=null){ go(d.go||'home'); return; }
   if(d.cur){ var sec=/^ks-/.test(d.cur)?'ks':/^gs-/.test(d.cur)?'gs':/^ls-/.test(d.cur)?'ls':/^game/.test(d.cur)?'games':''; openCur(d.cur,sec); return; }
@@ -455,12 +445,12 @@
  document.addEventListener('input',function(e){ var id=e.target&&e.target.id; if(id==='tpLq') pick(e.target.value.trim()); if(id==='tpCq') cpick(e.target.value.trim());
   if(id==='tpCb'){ var f=P.C.form; f.q=e.target.value; f.name=$('tpCnm').value; f.subject=$('tpCsu').value; clearTimeout(P.cbt); P.cbt=setTimeout(function(){ render(); var x=$('tpCb'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },250); } });
  document.addEventListener('keydown',function(e){ if(e.key!=='Escape'||$('tp').style.display==='none') return; if(!$('tpDr').hidden) closeEd(); else if(P.menu){ P.menu=null; nav(); } });
- var qt=null; $('tpQ').addEventListener('input',function(){ clearTimeout(qt); var v=this.value.trim(); qt=setTimeout(function(){ if(v) openCur('find-'+encodeURIComponent(v),''); },450); });
+ var qt=null; $('tpQ').addEventListener('input',function(){ clearTimeout(qt); var v=this.value.trim(); qt=setTimeout(function(){ if(v) openCur('','',v); },350); });
  $('tpBack').onclick=back;
 
  /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */
  function hide(){ $('tp').style.display='none'; $('tpBack').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
- window.TL_PORTAL={ show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
+ window.TL_PORTAL={ play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
  setInterval(function(){ var d=me(), on=!!(tok()&&d&&d.boys);
   if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ classic=sessionStorage.getItem('tl-portal')==='classic'; }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }
   if(!on&&P.shown) hide(); },700);
