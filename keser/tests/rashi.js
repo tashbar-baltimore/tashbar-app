@@ -53,16 +53,33 @@ module.exports = async (browser) => {
       await pg.screenshot({ path: path.join(shots, 'keser-rashi-' + tag + '-0-locked.png'), fullPage: true });
       await pg.evaluate(() => KRASHI.go('chart')); await pg.waitForTimeout(150); await pg.evaluate(() => KRASHI.go('')); await pg.waitForTimeout(150);
       if ((await lockedN()) !== 6 || !(await pg.$('.station.learned[data-go="chart"]'))) say('after step 1 (Letter chart) it is not marked done, or Practice opened too soon');
-      await pg.evaluate(() => KRASHI.go('look')); await pg.click('#chk');
-      for (let i = 0; i < 6; i++) { await pg.waitForSelector('#act .choice:not([disabled])');
-        const want = (await pg.textContent('#act .ask .bl')).trim();
-        const i2 = await pg.evaluate(w => [...document.querySelectorAll('#act .choice')].findIndex(b => b.textContent.trim() === w), want);
-        if (i2 < 0) { say('Lookalikes quick check: no choice matches the letter asked'); break; }
-        await pg.click('#act .choice[data-i="' + i2 + '"]'); await pg.waitForTimeout(950); }
+      /* a quick check with 2 wrong (4 of 6) does not finish Step 2; 6 of 6 does (M. Heinemann: "should know it well") */
+      const quick = async wrong => { for (let i = 0; i < 6; i++) { await pg.waitForSelector('#act .choice:not([disabled])');
+          const want = (await pg.textContent('#act .ask .bl')).trim();
+          const i2 = await pg.evaluate(([w, bad]) => [...document.querySelectorAll('#act .choice')].findIndex(b => bad ? b.textContent.trim() !== w : b.textContent.trim() === w), [want, i < wrong]);
+          if (i2 < 0) { say('Lookalikes quick check: no choice matches the letter asked'); break; }
+          await pg.click('#act .choice[data-i="' + i2 + '"]'); if (i < wrong) await pg.click('#nb'); else await pg.waitForTimeout(950); }
+        await pg.waitForSelector('#act .done'); };
+      await pg.evaluate(() => KRASHI.go('look')); await pg.click('#chk'); await quick(2);
+      if (!/Get 5 out of 6 right to finish Step 2/.test(await pg.textContent('#act .done'))) say('4 of 6 in the quick check does not say she needs 5 of 6');
+      await pg.screenshot({ path: path.join(shots, 'keser-rashi-' + tag + '-0-notyet.png') });
+      await pg.evaluate(() => KRASHI.go('')); await pg.waitForTimeout(150);
+      if (await pg.$('.station.learned[data-go="look"]')) say('4 of 6 in the quick check checked off Step 2');
+      await pg.evaluate(() => KRASHI.go('look')); await pg.click('#chk'); await quick(0);
+      if (!/Step 2 done/.test(await pg.textContent('#act .done'))) say('6 of 6 in the quick check does not say Step 2 is done');
       await pg.evaluate(() => KRASHI.go('')); await pg.waitForTimeout(150);
       if ((await lockedN()) !== 6 || !(await pg.$('.station.learned[data-go="look"]'))) say('after step 2 (a Lookalikes quick check) it is not marked done, or Practice opened too soon');
+      /* final letters with 2 mistakes do not finish Step 3; Mix them up and match them with none does */
+      await pg.evaluate(() => KRASHI.go('finals')); await pg.waitForSelector('[data-l]');
+      for (let i = 0; i < 5; i++) { const c = await pg.evaluate(() => document.querySelector('[data-l]:not([disabled])').dataset.l); await pg.click('[data-l="' + c + '"]');
+        if (i < 2) { const o = await pg.evaluate(c => document.querySelector('[data-r]:not([disabled]):not([data-r="' + c + '"])').dataset.r, c); await pg.click('[data-r="' + o + '"]'); await pg.waitForTimeout(450); }
+        await pg.click('[data-r="' + c + '"]'); }
+      if (!/To finish Step 3/.test(await pg.textContent('#fb'))) say('2 mistakes in Final letters does not say how to finish Step 3');
+      await pg.evaluate(() => KRASHI.go('')); await pg.waitForTimeout(150);
+      if ((await lockedN()) !== 6 || await pg.$('.station.learned[data-go="finals"]')) say('2 mistakes in Final letters checked off Step 3');
       await pg.evaluate(() => KRASHI.go('finals')); await pg.waitForSelector('[data-l]');
       for (let i = 0; i < 5; i++) { const c = await pg.evaluate(() => document.querySelector('[data-l]:not([disabled])').dataset.l); await pg.click('[data-l="' + c + '"]'); await pg.click('[data-r="' + c + '"]'); }
+      if (!/Step 3 done/.test(await pg.textContent('#fb'))) say('Final letters with no mistakes does not say Step 3 is done');
       await pg.evaluate(() => KRASHI.go('')); await pg.waitForTimeout(150);
       if ((await lockedN()) !== 0) say('Practice did not open after the three Learn steps');
       await fits('The Rashi Lab, Practice open'); await pg.screenshot({ path: path.join(shots, 'keser-rashi-' + tag + '-0-open.png'), fullPage: true });

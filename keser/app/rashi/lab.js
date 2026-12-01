@@ -70,14 +70,16 @@ const LESSON={look:"Rashi Lookalikes",finals:"Rashi Final letters",letters:"Rash
 const plainQ=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
 function gem(k,q,ok){try{if(window.KGIRL&&KGIRL.on)KGIRL.step(LESSON[k]||"Rashi Lab",q,ok)}catch(e){}}
 /* Practice stays locked until she has done the three Learn steps (M. Heinemann 2026-12-01: "make the practice locked until the student does
-   the three steps for learn"): she opens the Letter chart, finishes a Lookalikes quick check, and matches all the final letters.
+   the three steps for learn"): she opens the Letter chart, gets at least 5 of 6 right in a Lookalikes quick check, and matches all the final
+   letters with at most 1 mistake ("don't check it off until she knows it well enough. doesn't need to be 100% but should know it well").
    Kept on this device for each girl who signs in (a girl who is not signed in shares one list on the device). */
 const LEARN=["chart","look","finals"];
 const who=()=>{try{const m=window.KGIRL&&KGIRL.me();return m&&m.id?m.id:"guest"}catch(e){return "guest"}};
 const learned=()=>store.get("learned:"+who(),[]).filter(x=>LEARN.includes(x));
 const unlocked=()=>learned().length===LEARN.length;
 function learnDone(k){const l=learned();if(!l.includes(k)){l.push(k);store.set("learned:"+who(),l)}}
-function finished(k){if(k==="look"||k==="finals")learnDone(k);try{if(window.KGIRL&&KGIRL.on)KGIRL.done(LESSON[k]||"Rashi Lab")}catch(e){}}
+const LOOK_PASS=5, FINALS_MISSES=1;
+function finished(k){try{if(window.KGIRL&&KGIRL.on)KGIRL.done(LESSON[k]||"Rashi Lab")}catch(e){}}
 
 /* ---------- header controls ---------- */
 function syncControls(){document.querySelectorAll("[data-lv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lv===level));$("#nik").setAttribute("aria-pressed",nik)}
@@ -197,7 +199,8 @@ function vFinals(){
      <div class="fb" id="fb" aria-live="polite"></div>
      ${done.size===fins.length?`<div class="btnrow"><button class="btn" id="again">Mix them up again</button></div>`:""}</div>`;
     const fb=$("#fb");
-    if(done.size===fins.length){fb.className="fb ok";fb.textContent=misses?`All matched! (${misses} tries to fix)`:"All matched on the first try!";$("#again").onclick=()=>{left=shuf(fins);right=shuf(fins);done.clear();misses=0;sel=null;draw()}}
+    if(done.size===fins.length){const was=learned().includes("finals"),pass=misses<=FINALS_MISSES;if(pass)learnDone("finals");
+      fb.className="fb "+(pass||was?"ok":"no");fb.textContent=(misses?`All matched! (${misses} tries to fix)`:"All matched on the first try!")+(was?"":pass?" ✓ Step 3 done!":` To finish Step 3, match them with no more than ${FINALS_MISSES} mistake. Mix them up and try again!`);$("#again").onclick=()=>{left=shuf(fins);right=shuf(fins);done.clear();misses=0;sel=null;draw()}}
     a.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{sel=b.dataset.l;draw()});
     a.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
       if(!sel){fb.className="fb";fb.textContent="Tap a Rashi letter first.";return}
@@ -250,7 +253,10 @@ function runQuiz(root,make,total,key,onExit,rec){
     const s=score/total>=.9?3:score/total>=.7?2:score/total>=.4?1:0;
     if(key)saveStars(key,s);
     finished(rec);
-    root.innerHTML=`<div class="panel done"><div class="big" aria-label="${s} of 3 stars">${starStr(s)}</div><h3>${score} out of ${total}</h3><p>${s===3?"Excellent! You are a Rashi reader.":s===2?"Very good! Try once more for 3 stars.":"Good work. Practice makes it easier!"}</p>
+    let stepNote="";
+    if(rec==="look"){const was=learned().includes("look");if(score>=LOOK_PASS){learnDone("look");stepNote=was?"":`<p class="stepok">✓ Step 2 done! You know your lookalikes.</p>`}
+      else if(!was)stepNote=`<p class="stepno">Get ${LOOK_PASS} out of ${total} right to finish Step 2. Look at the letters again, then try once more!</p>`}
+    root.innerHTML=`<div class="panel done"><div class="big" aria-label="${s} of 3 stars">${starStr(s)}</div><h3>${score} out of ${total}</h3><p>${s===3?"Excellent! You are a Rashi reader.":s===2?"Very good! Try once more for 3 stars.":"Good work. Practice makes it easier!"}</p>${stepNote}
       <div class="btnrow"><button class="btn" id="ag">Play again</button>${onExit?`<button class="btn ghost" id="bk">Back</button>`:""}</div></div>`;
     $("#ag",root).onclick=()=>{n=0;score=0;res=[];next()};
     if(onExit)$("#bk",root).onclick=onExit;
