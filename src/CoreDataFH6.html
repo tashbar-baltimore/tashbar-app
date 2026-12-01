@@ -23,7 +23,7 @@
       check:[
         {q:'Where did the ball land after Dov\'s big kick?', o:['in the yard next door','in a pond','under a bench']},
         {q:'What was Shaul drawing on the path?', o:['a hawk','a ball','a wall']},
-        {t:'pairs', q:'Who did what in the book?', chk:true, pairs:[['Dov','asked who lives there'],['Shmuli','looked in a crack in the wall'],['Shaul','held up the ball and gave it back']], h:'Think about each boy.'}
+        {t:'pairs', q:'Who did what in the book?', chk:true, pairs:[['Dov','gave a big yawn'],['Shmuli','said "You can draw so well!"'],['Hop','lifted a paw and looked']], h:'Think about each one.'}
       ],
       re:[
         {q:'Which word has the letters au?', o:['August','lawn','tall']},
@@ -45,9 +45,9 @@
         {t:'spotall', q:'Tap every word that rhymes with new.', cells:[{label:'blue',ok:true},{label:'clue',ok:true},{label:'few',ok:true},{label:'fruit',ok:false},{label:'chew',ok:true},{label:'hay',ok:false}], h:'Say each word. Does it end like new?'}
       ],
       check:[
-        {q:'What was under each plate?', o:['a blue card','a plum','a spoon']},
-        {q:'What did Pita do to clue three?', o:['He chewed it.','He hid it.','He read it.']},
-        {t:'sort', q:'Where did the boys look for the chewed clue?', chk:true, bins:[{id:'y',label:'They looked here'},{id:'n',label:'They did not look here'}], items:[{label:'the shed',bin:'y'},{label:'the truck',bin:'y'},{label:'the hay',bin:'y'},{label:'Zeidy\'s boots',bin:'y'},{label:'the pond',bin:'n'},{label:'the roof',bin:'n'},{label:'the well',bin:'n'}], h:'Think of the page where they searched.'}
+        {q:'What did the first clue say?', o:['Look where fruit grows.','Look in the red barn.','Look by the hay bales.']},
+        {q:'Who waited with the surprise?', o:['Zeidy','Eli','Abba']},
+        {t:'sort', q:'Who did this: Pita or Eli?', chk:true, bins:[{id:'p',label:'Pita did this'},{id:'e',label:'Eli did this'}], items:[{label:'trotted out of his pen',bin:'p'},{label:'pushed the barn with his nose',bin:'p'},{label:'sat in the new wagon',bin:'p'},{label:'said "Ew!"',bin:'e'},{label:'sat on a hay bale',bin:'e'},{label:'said "Pita ate one!"',bin:'e'}], h:'Think of each page.'}
       ],
       re:[
         {q:'Which word has the letters ui?', o:['juice','blue','new']},
@@ -70,8 +70,8 @@
       ],
       check:[
         {q:'Why could Eli not sleep?', o:['Tomorrow was his birthday.','He was cold.','He was hungry.']},
-        {q:'What did Shmuli grab to give the bear?', o:['the pear','a chair','his glasses']},
-        {t:'pairs', q:'Who said each line?', chk:true, pairs:[['Eli','A bear on our stairs!'],['Shmuli','Who is there?'],['Abba','This bear is a surprise.']], h:'Think about who was talking.'}
+        {q:'What did Abba have on his feet?', o:['slippers','boots','sandals']},
+        {t:'sort', q:'Who did this: Eli or Shmuli?', chk:true, bins:[{id:'e',label:'Eli did this'},{id:'s',label:'Shmuli did this'}], items:[{label:'hid behind a chair',bin:'e'},{label:'hugged the bear',bin:'e'},{label:'grabbed Shmuli\'s arm',bin:'e'},{label:'put on his glasses',bin:'s'},{label:'called "Who is there?"',bin:'s'},{label:'gave the pear to the bear',bin:'s'}], h:'Think of each page.'}
       ],
       re:[
         {q:'Which word has the letters are?', o:['stared','chair','bear']},
@@ -93,9 +93,9 @@
         {t:'spotall', q:'Tap every word that is two small words in one.', cells:[{label:'campout',ok:true},{label:'sunrise',ok:true},{label:'cupcake',ok:true},{label:'flashlight',ok:true},{label:'tent',ok:false},{label:'blanket',ok:false}], h:'Cut the word in two. Are both parts real words?'}
       ],
       check:[
-        {q:'What was Dov\'s plan for the morning?', o:['to watch the sun come up','to go to the zoo','to ride bikes']},
+        {q:'Who came out to help with the tent?', o:['Dov\'s Abba','Zeidy','Rabbi Gold']},
         {q:'What went wrong with the tent?', o:['It fell down more than once.','It flew away.','It got a big hole.']},
-        {t:'spotall', q:'Tap everyone who got stuck in the tent.', chk:true, cells:[{label:'Eli',ok:true},{label:'Hop',ok:true},{label:'Dov',ok:false},{label:'Shmuli',ok:false},{label:'Dov\'s Abba',ok:false}], h:'Think of the two times the tent fell.'}
+        {t:'sort', q:'Did it happen at night or at sunrise?', chk:true, bins:[{id:'n',label:'At night'},{id:'s',label:'At sunrise'}], items:[{label:'Dov said "No matter what!"',bin:'n'},{label:'Eli fell fast asleep',bin:'n'},{label:'Hop ate the bits that fell',bin:'n'},{label:'The sky was pink and gold',bin:'s'},{label:'They sat and did not say a thing',bin:'s'},{label:'They saw the tent shake',bin:'s'}], h:'Think of when each thing happened.'}
       ],
       re:[
         {q:'Which long word has a silent e?', o:['inside','campout','sleeping']},
@@ -118,8 +118,8 @@
       ],
       check:[
         {q:'Why did Eli stand still?', o:['Something in the puddle began to wiggle.','He felt a raindrop.','He heard a bus.']},
-        {q:'Why did the boys call him Pickle?', o:['He looks like a pickle.','He loves to eat pickles.','He was found in a pickle jar.']},
-        {t:'pairs', q:'Who did what in the book?', chk:true, pairs:[['Eli','ran to the tub and called out'],['Abba','said a turtle needs a pond'],['Shmuli','saw Pickle at the back door']], h:'Think about each person.'}
+        {q:'Why did the boys call him Pickle?', o:['He is green and bumpy, like a pickle.','He loves to eat pickles.','He was found in a pickle jar.']},
+        {t:'sort', q:'Who did this: Pickle or the boys?', chk:true, bins:[{id:'p',label:'Pickle did this'},{id:'b',label:'The boys did this'}], items:[{label:'hid in his shell',bin:'p'},{label:'took a big bite',bin:'p'},{label:'went to the back door',bin:'p'},{label:'looked in Hop\'s box',bin:'b'},{label:'looked under the table',bin:'b'},{label:'began to giggle',bin:'b'}], h:'Think of each page.'}
       ],
       re:[
         {q:'Which word ends in consonant-le?', o:['wiggle','pond','boots']},
@@ -143,7 +143,7 @@
       check:[
         {q:'Why did Rabbi Gold give Shmuli a badge?', o:['For reading so much.','For winning a race.','For drawing a hawk.']},
         {q:'Why could Dov not reach the badge?', o:['It was too far down.','It was in his pocket.','He did not look.']},
-        {t:'sort', q:'Was it before or after the badge fell?', chk:true, bins:[{id:'b',label:'Before it fell'},{id:'a',label:'After it fell'}], items:[{label:'Rabbi Gold gave Shmuli a star',bin:'b'},{label:'The class clapped',bin:'b'},{label:'The boys walked over the bridge',bin:'b'},{label:'Dov tried to reach it',bin:'a'},{label:'Shaul made a sketch',bin:'a'},{label:'A frog sat on the badge',bin:'a'}], h:'Find the page where the badge fell.'}
+        {t:'sort', q:'Who did this: Dov or Shaul?', chk:true, bins:[{id:'d',label:'Dov did this'},{id:'s',label:'Shaul did this'}], items:[{label:'lay on the bridge',bin:'d'},{label:'tied the net up tight',bin:'d'},{label:'stretched his arm',bin:'d'},{label:'looked at the ledge',bin:'s'},{label:'took out a pad',bin:'s'},{label:'said "Dov has a frog hat!"',bin:'s'}], h:'Think of each page.'}
       ],
       re:[
         {q:'Which word has the letters tch?', o:['sketch','badge','bridge']},
@@ -165,9 +165,9 @@
         {t:'spotall', q:'Tap every word that is two small words in one.', cells:[{label:'campout',ok:true},{label:'sunrise',ok:true},{label:'rainbow',ok:true},{label:'cupcake',ok:true},{label:'Pickle',ok:false},{label:'class',ok:false}], h:'Cut the word in two. Are both parts real words?'}
       ],
       check:[
-        {q:'What did Rabbi Gold ask the class to make?', o:['a class book','a big tent','a map']},
-        {q:'Why could Shmuli not write his page at first?', o:['He could not choose one.','He lost his pencil.','He was sick.']},
-        {t:'pairs', q:'Who said each line?', chk:true, pairs:[['Rabbi Gold','What a wonderful year.'],['Shmuli','I know!'],['Eli','Will I have a year like that?']], h:'Think about who was talking.'}
+        {q:'Who helped Shmuli draw the pictures?', o:['Shaul','Dov','Rabbi Gold']},
+        {q:'What did Rabbi Gold do with the class book?', o:['He read it out loud.','He threw it away.','He gave it to Eli.']},
+        {t:'sort', q:'Did Shmuli think about it?', chk:true, bins:[{id:'y',label:'He thought about it'},{id:'n',label:'He did not'}], items:[{label:'the chewed clue',bin:'y'},{label:'the lemonade that was too sour',bin:'y'},{label:'Pickle',bin:'y'},{label:'a lost kite',bin:'n'},{label:'a snowman',bin:'n'},{label:'a school trip',bin:'n'}], h:'Think of the page about his year.'}
       ],
       re:[
         {q:'Which word ends in consonant-le?', o:['Pickle','chalk','stub']},
