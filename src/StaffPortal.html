@@ -227,7 +227,7 @@
  ['teachers','Teach','Same-step groups','Boys on the same step, to teach together.','All staff','k:groups'],
  ['teachers','Give work','Assign work','Any lesson to a boy, group or class, with a due date; see who finished.','All staff','page:assign'],
  ['teachers','Give work','Work for a day','A day’s work for your class.','All staff','k:yc>[data-yc=assign]'],
- ['teachers','Give work','Independent Study buckets','Must-do and extra tasks.','All staff','k:yc>[data-yc=bkt]'],
+ ['teachers','Give work','Independent Study','Each boy’s levels and his afternoon list, in one place.','All staff','page:study'],
  ['teachers','Give work','This week','Parsha, teach it together, the week’s summary.','All staff','k:wk'],
  ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','k:cw'],
  ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','k:bb'],
@@ -459,8 +459,8 @@
     picker's own marker (data-awadd, data-addl, data-cwadd, data-bpin), so the picker's own code adds the lesson. Browsing redraws only the
     shelf's box, never the page, so a half-filled form keeps what was typed. ---------- */
  function shGrade(lv){ return lv<=1?'Kindergarten':lv<=9?'Grade '+(lv-1):'Level '+lv; }
- function shSids(m){ if(m==='awadd') return (P.A&&P.A.sids)||[]; if(m==='bpin') return P.boy&&P.boy.sid?[P.boy.sid]:[]; return []; }
- function shPicked(m){ if(m==='awadd') return ((P.A&&P.A.what)||[]).map(function(l){ return l.id; }); if(m==='addl') return ((P.edit&&P.edit.lessons)||[]).map(function(l){ return l.id; }); return []; }
+ function shSids(m){ var hk=P.SH&&P.SH.hook&&P.SH.hook[m]; if(hk) return hk.sids(); if(m==='awadd') return (P.A&&P.A.sids)||[]; if(m==='bpin') return P.boy&&P.boy.sid?[P.boy.sid]:[]; return []; }
+ function shPicked(m){ var hk=P.SH&&P.SH.hook&&P.SH.hook[m]; if(hk) return hk.picked(); if(m==='awadd') return ((P.A&&P.A.what)||[]).map(function(l){ return l.id; }); if(m==='addl') return ((P.edit&&P.edit.lessons)||[]).map(function(l){ return l.id; }); return []; }
  function shLoad(m){ var H=P.SH; if(!H.data&&!H.loading){ H.loading=1; call('sgShelf',tok()).then(function(r){ H.data=(r&&r.subjects)||[]; H.loading=0; shDraw(m); }).catch(function(e){ H.loading=0; H.err=String(e); shDraw(m); }); }
   var ids=shSids(m), key=m+':'+ids.slice().sort().join(','); if(key!==H.nkey){ H.nkey=key; H.next=null; if(ids.length) call('sgShelfNext',tok(),ids).then(function(r){ if(H.nkey!==key) return; H.next=r||null; if(!H.chose) H.k=''; shDraw(m); }).catch(function(){}); } }
  function shBox(m,open){ P.SH=P.SH||{}; if(open&&P.SH.open==null) P.SH.open=m; var on=P.SH.open===m; if(on) setTimeout(function(){ shLoad(m); },0);
@@ -682,7 +682,7 @@
 
  /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */
  function hide(){ $('tp').style.display='none'; $('tpBack').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
- window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
+ window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ shBox:shBox, shDraw:shDraw, card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
  setInterval(function(){ var d=me(), on=false; try{ on=!!(typeof S!=='undefined'&&S.token); }catch(e){}   /* signed in (StaffScreen sets S.token at once): show at once, no flash of the classic screen */
   if(on&&P.shown&&P.view==='home'&&P.named!==(d.staffName||'')){ P.named=d.staffName||''; $('tpWho').textContent='Staff · '+P.named; render(); }
   if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ classic=sessionStorage.getItem('tl-portal')==='classic'; }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }
