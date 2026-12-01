@@ -73,12 +73,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Join the two views with the word that shows contrast.',
         how: ['Each view is given. Read both.', 'Two different views need a word that turns the other way.'] },
       { type: 'label', photo: 'w48-bakery-friday-wide',
-        story: 'TZVI HIRSCH: My first challah! They must be impatient. REB CHAIM: Crooked, like my first!',
+        story: 'TZVI HIRSCH: My first challah! All eyes are on me. The men in line must be impatient. REB CHAIM: Crooked, like my braid long ago!',
         spots: [
-          { x: 55, y: 42, lx: 74, ly: 10, name: 'men in a hurry', hint: 'Tzvi Hirsch is the boy braiding. What does he think the men feel?' },
-          { x: 50, y: 62, lx: 80, ly: 52, name: 'first challah', hint: 'Why is the boy nervous? It is his first time.' },
-          { x: 20, y: 8, lx: 40, ly: 8, name: 'a sweet memory', hint: 'Reb Chaim is the old man with the white beard. He smiles.' },
-          { x: 19, y: 19, lx: 8, ly: 42, name: 'his first braid', hint: 'What does Reb Chaim remember from long ago?' }],
+          { x: 55, y: 42, lx: 74, ly: 10, name: 'impatient men', hint: 'Tzvi Hirsch is the boy braiding. What does he think the men feel?' },
+          { x: 47, y: 52, lx: 82, ly: 40, name: 'all eyes on him', hint: 'Why is the boy nervous? Who is looking at his hands?' },
+          { x: 20, y: 8, lx: 40, ly: 8, name: 'sweet memory', hint: 'Reb Chaim is the old man with the white beard. He smiles.' },
+          { x: 22, y: 13, lx: 8, ly: 36, name: 'a braid long ago', hint: 'What does Reb Chaim remember from long ago?' }],
         say: 'Put each view on a face. Put each reason below it.',
         how: ['A face pin: how he sees the moment.', 'The pin below the face: his reason.'] }
     ],
@@ -101,19 +101,21 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       o: ['The story', 'The history', 'Neither one'],
       pay: 'The *story*! A *history* gives facts. A story adds feelings.' },
     learn: [
-      { t: 'A *history* gives facts: dates, numbers, real names. A story adds *feelings and daily life*.',
+      { t: 'Step 1: a *history* gives facts: dates, numbers, real names. A story adds *feelings and daily life*.',
         m: { type: 'table', head: ['The history gives', 'The story adds'], rows: [['a date and a number: "In 1952, about 58,000 Americans caught polio."', 'feelings: "I cried all the way home."'], ['real names: "Dr. Jonas Salk made the vaccine."', 'daily life: "Camp sent everyone home early."']] } },
       { t: 'Step 2: line up the times. Spring is March, April and May. Then ask: *kept* or *changed*?',
         m: { type: 'table', head: ['The history says', 'A story says', 'Kept or changed?'], rows: [['First shots: April 1954', 'Dovi\'s story: "That spring, Dovi got his first shot."', 'April is spring: kept'], ['Three shots each', 'Eli\'s story: "Eli got one shot."', 'One is not three: changed']], hi: [[0, 2], [1, 2]] } },
       { t: 'Why write *fiction* about a real event? A history counts the sick. A story lets you live one boy\'s summer.',
         m: { type: 'photo', id: 'outdoor-swimming-pool', file: 'outdoor-swimming-pool.webp', w: 1100, h: 733, alt: 'An empty outdoor swimming pool with clear blue water', cap: 'One boy\'s polio summer' },
-        act: { type: 'cloze', t: 'An author writes fiction about a real event to make readers ___.', o: ['feel what it was like', 'skip the hard facts', 'forget the history'], a: 'feel what it was like',
-          say: 'Pick why an author writes fiction about real events.',
-          how: ['A history already gives the facts.', 'Ask: what can a story give that a history cannot?'] } },
+        act: { type: 'evidence', q: 'Which line lets you feel what that polio summer was like?',
+          p: ['In 1952, about 58,000 Americans caught polio.', 'Many towns closed their pools that summer.', 'Gedalya pressed his face to the locked pool gate. He missed his friends.'],
+          a: 2, look: 'what it felt like to live then',
+          say: 'Tap the line that lets you *feel* it.',
+          how: ['A fact tells what happened, even a sad fact.', 'Fiction puts you inside one boy. Find his feelings.'] } },
       { t: '*Teach it back*: teach your chavrusa to check a story.',
         act: { type: 'write', q: 'Your chavrusa read a story about a real event. Teach him to check it against the history.', what: 'sentence', sentence: false,
-          keys: [{ w: ['history', 'facts', 'fact', 'date', 'dates', 'number', 'numbers', 'time', 'month', 'season'], neg: false, tip: 'First: say what to find in the history.' },
-            { w: ['kept', 'changed', 'same', 'different', 'match', 'matches', 'compare', 'check', 'line up'], neg: false, tip: 'Then: say how to check the story against it.' }],
+          keys: [{ w: ['date', 'dates', 'number', 'numbers', 'fact', 'facts', 'month', 'season', 'time'], neg: false, tip: 'First: say what to find in the history.' },
+            { w: ['kept', 'changed', 'same', 'different', 'match', 'line up'], neg: false, tip: 'Then: say how to check the story against it.' }],
           caps: false, min: 6, max: 40, model: 'Find the dates and numbers in the history. Line up the story\'s times. Ask: kept or changed?',
           say: 'Write the steps for your chavrusa.',
           how: ['First: what does the history give?', 'Then: how do you check each fact in the story?'] } }
@@ -128,11 +130,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Read what each parent asks.', 'Two different views need a word that shows contrast.'] },
       { type: 'write',
         m: { type: 'photo', id: 'calendar-page-dates', file: 'calendar-page-dates.webp', w: 1100, h: 825, alt: 'A calendar page with the dates of the month in big black numbers', cap: 'Check each fact' },
-        q: 'Another author wrote Yehuda\'s story about the same test.', what: 'sentence',
+        q: 'Another author wrote Yehuda\'s story about the polio test.', what: 'sentence',
         p: ['History: each child got a lollipop and a button.', 'Yehuda\'s story: "After the shot, a nurse gave Yehuda a lollipop and a Polio Pioneer button."'],
-        keys: [{ w: ['kept', 'keep', 'keeps', 'same', 'match', 'matches', 'matched', 'true', 'did not change', 'didnt change'], neg: false, tip: 'Say what the author did with this fact.' },
-          { w: ['lollipop', 'button', 'fact'], neg: false, tip: 'Name the fact you checked.' }],
-        caps: true, min: 4, max: 25, model: 'He kept the fact: both give a lollipop and a button.',
+        keys: [{ w: ['kept', 'keep', 'keeps', 'match', 'matches', 'matched', 'true', 'used', 'real', 'correct', 'accurate', 'did not change', 'didnt change', 'no change', 'nothing changed', 'changed nothing'], neg: false, tip: 'Say what the author did with this fact.' },
+          { w: ['lollipop', 'button', 'fact', 'nothing'], neg: false, tip: 'Name the fact you checked.' }],
+        traps: [{ w: ['changed it', 'not the same'], tip: 'Check again: do the history and the story give the same things?' }],
+        caps: true, min: 3, max: 25, model: 'He kept the fact: both give a lollipop and a button.',
         say: 'Write what the author did with the lollipop fact.',
         how: ['Find the fact in the history.', 'Does the story say the same thing? Write what the author did.'] },
       { type: 'organizer', shape: 'compare',
@@ -160,22 +163,29 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       m: { type: 'photo', id: 'core-w13-g3u4-opener', file: 'core-w13-g3u4-opener.webp', w: 1100, h: 619, alt: 'Four boys watch their grandfather open an old clock full of brass gears in his workshop', cap: 'Gears turn each other' },
       t: 'Turn one gear, and the others turn too.',
       q: 'Which parts of a story turn each other?',
-      o: ['The setting, the choices and the plot', 'The title and the page numbers'],
+      o: ['The setting, the choices and the plot', 'The title and the author'],
       pay: 'The *setting*, the choices and the *plot* turn each other. Each link has a test.' },
     learn: [
       { t: 'Link 1: the *setting* shapes the problem. Test it: move the story.',
-        m: { type: 'organizer', shape: 'chain', join: 'so', slots: ['The setting', 'The problem'],
-          cards: ['Ben Gurion Airport, packed on Erev Pesach', 'Moshe Chaim loses his family in the crowd'] } },
-      { t: 'Link 2: a *choice* changes the plot. Link 3: the *plot* changes the character.',
-        m: { type: 'table', head: ['Moshe Chaim\'s story', 'The test'], rows: [['He chooses the help desk. They call Abba.', 'What if he ran around? Still lost.'], ['He ran ahead. Now he holds his brother\'s hand.', 'Start and end: he changed.']] } },
+        m: { type: 'organizer', shape: 'chain', join: 'so', slots: ['The setting', 'The problem', 'The move test'],
+          cards: ['Ben Gurion Airport, packed on Erev Pesach', 'Moshe Chaim loses his family in the crowd', 'Move it home: he would not get lost. So the setting made the problem.'] } },
+      { t: 'Link 2: a *choice* changes the plot. Test it: what if he chose the other way?',
+        m: { type: 'table', head: ['Moshe Chaim\'s choice', 'The what-if test'], rows: [['He goes to the help desk. They call Abba.', 'What if he ran around looking? He stays lost.']] } },
+      { t: 'Link 3: the *plot* changes the character. Test it: compare the start and the end.',
+        m: { type: 'table', head: ['At the start', 'At the end'], rows: [['He ran ahead of everyone.', 'He holds his brother\'s hand.']] },
+        act: { type: 'evidence', q: 'Which two lines show that the plot changed Moshe Chaim?',
+          p: ['At the start he ran ahead of everyone.', 'The airport was packed on Erev Pesach.', 'At the end he holds his brother\'s hand.', 'Abba came to the help desk.'],
+          a: [0, 2], look: 'who he was at the start and at the end',
+          say: 'Tap the start and the end of his *change*.',
+          how: ['Find who he was at the start.', 'Then find who he is at the end.'] } },
       { who: { q: 'Yehoshua\'s cousins arrive. Shy Yehoshua shows them the city. By Sukkos, he talks to everyone. Which *link* is it?',
         o: [['Pinchas', 'the plot changes the character'], ['Ezra', 'the setting shapes the problem']], a: 0,
         why: 'Shy at the start, friendly at the end. The *plot* changed him.' } },
       { t: '*Teach it back*: give your chavrusa each test.',
         act: { type: 'write', q: 'Your chavrusa mixes up the three links. Teach him a test for each one.', what: 'sentence', sentence: false,
-          keys: [{ w: ['move', 'moved', 'place', 'setting', 'somewhere', 'where'], neg: false, tip: 'Give the test for the setting.' },
-            { w: ['what if', 'choice', 'chose', 'choose', 'decides', 'decide', 'other way', 'differently'], neg: false, tip: 'Give the test for a choice.' },
-            { w: ['start', 'end', 'beginning', 'before', 'after', 'changed', 'change'], neg: false, tip: 'Give the test for a change in the character.' }],
+          keys: [{ w: ['move', 'moved', 'somewhere else'], neg: false, tip: 'Give the test for the setting.' },
+            { w: ['what if', 'other way', 'differently'], neg: false, tip: 'Give the test for a choice.' },
+            { w: ['start', 'end', 'beginning', 'before', 'after'], neg: false, tip: 'Give the test for a change in the character.' }],
           caps: false, min: 10, max: 40, model: 'Move the story: is the problem gone? Ask what if he chose differently. Compare him at the start and the end.',
           say: 'Write one test for each link.',
           how: ['Setting: move the story. Choice: ask what if.', 'Character: compare him at the start and the end.'] } }
@@ -184,16 +194,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { review: true, type: 'write',
         m: { type: 'photo', id: 'outdoor-swimming-pool', file: 'outdoor-swimming-pool.webp', w: 1100, h: 733, alt: 'An empty outdoor swimming pool with clear blue water', cap: 'The pool in a polio summer' },
         q: 'Two texts tell about the polio summer of 1952.', what: 'sentence',
-        p: ['History: "In 1952, about 58,000 Americans caught polio."', 'Story: "Yehuda pressed his face to the pool fence. He missed his friends."'],
+        p: ['History: "In 1952, about 58,000 Americans caught polio."', 'Story: "Gedalya pressed his face to the locked pool gate. He missed his friends."'],
         keys: [{ w: ['feel', 'feels', 'feeling', 'feelings', 'felt', 'sad', 'lonely', 'emotion', 'emotions', 'heart'], neg: false, tip: 'Name the first thing a story adds: how people felt.' },
-          { w: ['daily life', 'daily', 'life', 'every day', 'each day', 'what it was like', 'what he did', 'how he lived'], neg: false, tip: 'Name the second thing: what each day was like.' }],
-        traps: [{ w: ['58,000', '58000', '1952'], tip: 'That is a fact from the history. What does only the story give?' }],
-        caps: true, min: 4, max: 25, model: 'The story adds feelings and daily life: Yehuda missed his friends.',
+          { w: ['daily life', 'daily', 'life', 'every day', 'each day', 'what it was like', 'what he did', 'how he lived', 'pool', 'swim', 'fence', 'gate', 'friends', 'closed'], neg: false, tip: 'Name the second thing: what each day was like.' }],
+        caps: true, min: 4, max: 25, model: 'The story adds feelings and daily life: Gedalya missed his friends.',
         say: 'Write what the story adds to the history.',
         how: ['The history gives a number and a date.', 'What does the story show that a number cannot?'] },
       { type: 'combine',
         m: { type: 'photo', id: 'school-bus-drawing-side', file: 'school-bus-drawing-side.webp', w: 1100, h: 550, alt: 'A drawing of a yellow bus from the side, with many windows and a green door', cap: 'Binyamin\'s bus' },
-        story: 'Binyamin gave his bus seat to an old man. So he stood by the driver. There he saw a lost wallet on the steps.',
+        story: 'Binyamin gave his bus seat to an old man. He stood by the driver. There he saw a lost wallet on the steps.',
         a: 'Binyamin gave his seat to an old man.', b: 'He stood by the driver and found the wallet.', o: ['so', 'but', 'because', 'although'], j: 'so',
         r: 'Binyamin gave his seat to an old man, so he stood by the driver and found the wallet.',
         say: 'Join the choice to what it led to.',
@@ -202,17 +211,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         m: { type: 'photo', id: 'neighborhood-rowhouses', file: 'neighborhood-rowhouses.webp', w: 960, h: 590, alt: 'A row of brick houses joined together along a city street in Baltimore, with cars parked in front', cap: 'Rowhouses share their walls' },
         story: 'Shimmy\'s rowhouse shares a thin wall with the Levys. His bar mitzvah practice woke their baby. So Shimmy chose to practice in the shul basement. There Reb Sender taught him the tune. Shimmy, who hated practice, now loved it.',
         slots: ['The setting shapes the problem', 'A choice changes the plot', 'The plot changes the character'],
-        cards: ['The thin wall: his practice wakes the baby.', 'He practices in the shul, so he meets Reb Sender.', 'Shimmy hated practice. Now he loves it.'],
-        extra: ['The Levys have a new baby.'],
+        cards: ['Thin wall: the baby wakes.', 'He picks the shul: meets Reb Sender.', 'Hated practice, now loves it.'],
+        extra: ['Reb Sender teaches the tune.'],
         say: 'Put each part of Shimmy\'s story on its link.',
-        how: ['Setting: would the problem be there in a big house?', 'Choice: what if he stayed home? Character: start and end.'] }
+        how: ['Setting: would the problem be there in a big house?', 'Choice: find what Shimmy decides, not what others do. Character: start and end.'] }
     ],
     done: 'The *setting* shapes the problem. A *choice* changes the plot. The *plot* changes the character.'
   });
 
   HOWP('READ.LIT.L08.02', {
     'Why does Yanky understand how Avromi feels?': ['The Last Out\nAVROMI\nLast inning, and Yanky hit a high ball right to me. I reached up, and it bounced off my glove.',
-      'Read the part of the boy who understands.\nFind what he remembers from his own past.\nLike this: Dani is not scared of thunder. He remembers Abba\'s counting game.'],
+      'Read the part of the boy who understands.\nFind a line where he thinks, not speaks. What is it about?\nLike this: Dani is not scared of thunder. He remembers Abba\'s counting game.'],
     'What does the reader know that Avromi does not know?': ['The Last Out\nAVROMI\nLast inning, and Yanky hit a high ball right to me. I reached up, and it bounced off my glove.',
       'Avromi only knows what he sees and hears.\nRead the other boy\'s part. Find a thought he never says out loud.\nLike this: Yossi thinks, "Dani must not see me shake." Dani never hears it. The reader does.'],
     'Which sentence best contrasts the two boys\' views of the rain at the START?': ['The Rainy Sunday\nYAAKOV\nFor two weeks I had waited for Sunday. Abba promised to take me',
@@ -221,7 +230,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   HOW('READ.LIT.L08.09', {
     'History: "In 1916, about 27,000 Americans caught polio." Story: "That summer Shloimy\'s street was silent; no one went to the pool." What does the story add?':
       'The history line gives a date and a number.\nRead the story line. What does it show that a number cannot?\nLike this: "Camp sent everyone home. I cried on the bus." It shows what people felt and did each day.',
-    'History: "The results were announced on April 12, 1955." Story: "That winter, the radio said the vaccine worked." What did the story author do?':
+    'History: "The results were announced on April 12, 1955." Story: "That winter, the radio said the vaccine worked." What did the story author do with the date?':
       'Find the month in the history.\nFind the story\'s time word. Is that month in that season?\nLike this: History says July. Story says "that summer." July is a summer month, so they match.',
     'Why might an author write fiction about a real event?':
       'Ask: what does a history give? Facts, dates and numbers.\nAsk: what can a story give that a history cannot?\nLike this: a history counts 58,000 sick. A story lets you live one boy\'s summer.'
@@ -234,6 +243,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'At the start Ari laughs at the new boy. After a week of helping him, Ari defends him. What is this?':
       'Look at the character at the start. Then at the end.\nAsk: did what happened make him different?\nLike this: Shimmy hated practice. After his weeks in the shul, he loved it.'
   });
+
+  /* .09 Show me, check 2 (shared file src/CoreDataC68H1.html): "What did the story author do?" let a boy defend "he kept the fact"
+     (the vaccine working is kept; only the date moved). The check list is the same object in BANK_ALL, and this file loads after it:
+     the question now asks what the author did with the date. The shared file is unchanged. */
+  try {
+    var BA = typeof BANK_ALL !== 'undefined' ? BANK_ALL : null, C09 = BA && BA['READ.LIT.L08.09'] && BA['READ.LIT.L08.09'].check;
+    (C09 || []).forEach(function (c) { if (c && c.q === 'History: "The results were announced on April 12, 1955." Story: "That winter, the radio said the vaccine worked." What did the story author do?') c.q = 'History: "The results were announced on April 12, 1955." Story: "That winter, the radio said the vaccine worked." What did the story author do with the date?'; });
+  } catch (e) {}
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
