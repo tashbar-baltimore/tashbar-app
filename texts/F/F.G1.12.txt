@@ -1,0 +1,31 @@
+id: F.G1.12
+title: Shmuli Reads to Eli
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+pic: g1-reads-cover.webp
+---
+[pic: g1-reads-p1.webp]
+It was bedtime. But Eli was not sleepy!
+===
+[pic: g1-reads-p2.webp]
+"Shmuli, will you read to me?" said Eli.
+===
+[pic: g1-reads-p3.webp]
+Shmuli found his very first book. It was "Hop!"
+===
+[pic: g1-reads-p4.webp]
+"Shmuli got a pet. It is Hop," said Shmuli.
+===
+[pic: g1-reads-p5.webp]
+Eli sat up. "Let me try!"
+===
+[pic: g1-reads-p6.webp]
+Eli looked hard. "Hop... can... hop!"
+===
+[pic: g1-reads-p7.webp]
+"You can read!" said Shmuli. "Like me!"
+===
+[pic: g1-reads-p8.webp]
+Hop hopped up on the bed. Eli read to Hop!
