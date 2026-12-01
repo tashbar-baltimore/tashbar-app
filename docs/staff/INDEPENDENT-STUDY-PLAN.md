@@ -14,18 +14,22 @@ There are three problems. Each has its own fix below. Build them in this order: 
 
 **Fix:** every boy in Grades 2-8 has a bucket by default, without anyone building it. A teacher's own bucket for a boy always wins over the default.
 
-**The default bucket (HoS decides the exact list; this is the proposal):**
+**The default bucket (decided by the HoS, 2026-12-01: "the core subjects, then the add-ons. Kodesh should be separate."):**
 | Must do first | If he finishes |
 |---|---|
-| Math at his level | Chumash (or his Kodesh subject) at his level |
-| Reading at his level | Science at his level |
+| Math at his level | Science at his level |
+| Reading at his level | Social Studies at his level |
 | Writing at his level | Typing / Computing at his level |
 | One review lesson (see below) | |
 
+- **Kodesh is not in the default bucket.** It "really needs an overhaul and should be treated separately from the rest" (HoS 2026-12-01). A teacher may still add a Kodesh line to a boy's own bucket by hand.
+- **Electives and Trades (vocational) are not in the default bucket** either: they "need a real new focus and overhaul and direction in all its aspects" (HoS 2026-12-01). Hand-added lines still work.
+- **On for every boy** in Grades 2-8 that the afternoon covers, from the start (HoS: "yes").
+
 **How the app knows what he gets (it already works this way today):** a line like "Math at his level" opens his **next lesson** in that subject, found by the rule the boy's own map and the staff grid already use (`sgCell_` in `src/StaffGrid.js`, read through `kmMapFor_` in `src/KidMap.js` and `ycNowIds_` in `src/ClassesBucket.js`):
-1. **His level in that subject.** That is the level a teacher set for him. If nobody set one, it is the level from his level check (placement). If neither, it is his grade's level (Math, Reading, Writing only).
+1. **His level in that subject.** That is the level a teacher set for him. If nobody set one, it is his grade's level (Math, Reading, Writing only). The level check is not part of this plan (HoS 2026-12-01: "I thought we were taking out the levels check for now").
 2. **The lessons of that subject in teaching order** (the curriculum's own order), starting at his level.
-3. **The first lesson in that order that is built and that he has not mastered.** Mastered = he passed the lesson's check questions (Show me). Lessons he already showed he knows on a level check are skipped.
+3. **The first lesson in that order that is built and that he has not mastered.** Mastered = he passed the lesson's check questions (Show me).
 
 So if Moshe is at Math Level 3 and has mastered the first four Level 3 lessons, "Math at his level" opens the fifth. Tomorrow, after he masters it, it opens the sixth. Nobody picks anything.
 
@@ -74,9 +78,10 @@ So if Moshe is at Math Level 3 and has mastered the first four Level 3 lessons, 
 
 ---
 
-## For the Head of School to decide (before part 1 is built)
-1. The default Independent Study list for Grades 2-8 (the table in part 1): which subjects are "Must do first", which are "If he finishes".
-2. Whether autopilot is on for every boy from the start, or for one class first as a trial.
+## Decided by the Head of School (2026-12-01)
+1. The default list is the table in part 1: Math, Reading, Writing and a review first; Science, Social Studies and Typing after. Kodesh, Electives and Trades stay out (each gets its own overhaul).
+2. Autopilot is on for every boy the afternoon covers, from the start.
+3. Build all three parts now.
 
 ## Done means
 - A boy no teacher touched opens Independent Study on Monday and sees his right list.
