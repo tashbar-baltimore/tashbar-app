@@ -4,6 +4,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 
 
 **Done since this list was made (newest first; a row listed here has a home in the portal now):**
+- 2026-12-01, Progress: show only stuck / no level / not working today, sort (A–Z, most stuck, most active, quietest), print the table, and a Kodesh square lists the bechinos he passed with Undo (rows 28, 29, 32, 41, 44). Today: "mastered something new since you last looked" with Mark as seen, and boys who went quiet with See everyone (rows 36, 37).
 - 2026-12-01, My profile (`src/PortalMe.html`, the top bar button): my classes with their times and boys, what is assigned this week, classes running now (row 234).
 - 2026-12-01, Administration › Grades and classes › Classes (`src/PortalClasses.html`): every class with its teacher, time and boys; boys in no class for the Head (rows 56, 57).
 - 2026-12-01, Teachers › Track progress › Steps climbed (`src/PortalReports.html`): steps climbed this week or month by subject, who is moving and who is not, where boys get stuck, most-climbed steps (rows 101, 102, 103). On a boy's page, for the Head of School: his money and the points fixes, with Undo (rows 75, 77).

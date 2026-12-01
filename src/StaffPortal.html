@@ -282,9 +282,10 @@
     one page (the same tool the top bar opens, never a copy); every boy's name opens his page. Nothing about the app itself. ---------- */
  var TD={at:0,busy:false,d:{}};
  function loadToday(force){ var t=tok(); if(!t||TD.busy||(!force&&TD.at&&Date.now()-TD.at<120000)) return; TD.busy=true;
-  var F=[['now','sgNow'],['ready','sgBechinaReady'],['desk','sgDesk'],['rv','sgReviewAll'],['msg','crInbox'],['store','stStaffOrders'],['rep','sgReports']];
-  Promise.all(F.map(function(f){ return call(f[1],t).then(function(r){ return [f[0],r]; }).catch(function(){ return [f[0],null]; }); }))
+  var F=[['now','sgNow'],['ready','sgBechinaReady'],['desk','sgDesk'],['rv','sgReviewAll'],['msg','crInbox'],['store','stStaffOrders'],['rep','sgReports'],['since','sgSince',sinceT()]];
+  Promise.all(F.map(function(f){ return (f.length>2?call(f[1],t,f[2]):call(f[1],t)).then(function(r){ return [f[0],r]; }).catch(function(){ return [f[0],null]; }); }))
    .then(function(R){ R.forEach(function(x){ TD.d[x[0]]=x[1]; }); TD.at=Date.now(); TD.busy=false; if(P.view==='home') render(); }); }
+ function sinceT(){ try{ return Number(localStorage.getItem('sd-since'))||0; }catch(e){ return 0; } }   /* the same "last looked" the classic desk kept */
  function toolIx(how){ for(var i=0;i<TOOLS.length;i++){ if(String(TOOLS[i][5]).indexOf(how)===0) return i; } return -1; }
  function tGo(how,label){ var i=toolIx(how); return i<0?'':'<button type="button" class="p-td" data-tool="'+i+'">'+esc(label)+' →</button>'; }
  function boyB(sid,nm){ return '<button type="button" class="p-nm" data-boy="'+esc(sid)+'">'+esc(nm||sid)+'</button>'; }
@@ -293,6 +294,9 @@
  function todayRows(){ var D=TD.d, r=[];
   ((D.now&&D.now.list)||[]).filter(function(x){ return NOWW[x.kind]; }).slice(0,6).forEach(function(x){ var w=NOWW[x.kind];
    r.push({hot:1,ic:w[0],t:boyB(x.sid,x.name)+' '+esc(w[1]),s:x.kind==='stuck'?x.n+' wrong in a row':'',go:''}); });
+  var QT=((D.now&&D.now.list)||[]).filter(function(x){ return x.kind==='idle'; }); if(QT.length) r.push({ic:'💤',t:QT.length+(QT.length===1?' boy went':' boys went')+' quiet in the last half hour',s:boysB(QT),go:tGo('page:progress','See everyone')});
+  var NW=((D.since&&D.since.boys)||[]).filter(function(x){ return (x.mastered||[]).length||x.bechina; });
+  if(NW.length) r.push({ic:'🎉',t:NW.length+(NW.length===1?' boy':' boys')+' mastered something new since you last looked',s:boysB(NW),go:'<button type="button" class="p-td" data-tdseen="1">Mark as seen</button>'});
   var by={}; ((D.ready&&D.ready.ready)||[]).forEach(function(x){ by[x.sid]=by[x.sid]||{sid:x.sid,name:x.name}; }); var RL=Object.keys(by).map(function(k){ return by[k]; });
   if(RL.length) r.push({ic:'🎓',t:RL.length+(RL.length===1?' boy is':' boys are')+' ready for a level bechina',s:boysB(RL),go:tGo('k:ready','Give the bechina')});
   var PK=((D.desk&&D.desk.picks)||[]).filter(function(p){ return !p.done; }); if(PK.length){ var pb={}; PK.forEach(function(p){ pb[p.sid]={sid:p.sid,name:p.name||p.sid}; });
@@ -548,7 +552,7 @@
  document.addEventListener('click',function(e){ var tp=$('tp'); if(!tp||tp.style.display==='none'||!tp.contains(e.target)) return;
   if(e.target.id==='tpDr'){ closeEd(); return; }
   var pb=e.target.closest('[data-pp]'); if(pb&&PAGES[P.view]&&PAGES[P.view].click){ e.preventDefault(); PAGES[P.view].click(pb.dataset,pb,e); return; }
-  var b=e.target.closest('[data-pb],[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
+  var b=e.target.closest('[data-tdseen],[data-pb],[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
   if(!b){ if(P.menu&&!e.target.closest('#tpMM')){ P.menu=null; nav(); } return; }
   e.preventDefault(); var d=b.dataset;
   if(d.unplay){ closePlay(); return; }
@@ -576,6 +580,7 @@
    call('sgNote',tok(),P.boy.sid,k2,tx,!!tb).then(function(r){ P.boy.notes=r; render(); toast(tb?'Saved. He will see it on his screen.':'Saved.'); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
   if(d.bday){ b.disabled=true; call('sgBoyDay',tok(),P.boy.sid).then(function(r){ P.boy.day=r; render(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
   if(d.bfix){ var amt=Math.round(Number(String($('tpFa').value).replace(/[$,\s]/g,''))*100); b.disabled=true; call('sgFixPoints',tok(),P.boy.sid,amt,$('tpFr').value).then(function(){ toast('Points fixed.'); $('tpFa').value=''; $('tpFr').value=''; b.disabled=false; }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.tdseen){ try{ localStorage.setItem('sd-since',String(Date.now())); }catch(x){} TD.d.since={boys:[]}; render(); return; }
   if(P.view==='boy'){ for(var bx2=0;bx2<BOYX.length;bx2++){ try{ if(BOYX[bx2].click&&BOYX[bx2].click(b,d)) return; }catch(e){ toast(String(e)); return; } } }
   if(d.brm){ P.boy.rm=true; render(); return; }
   if(d.brm0){ P.boy.rm=false; render(); return; }
