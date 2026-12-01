@@ -1,0 +1,298 @@
+<script>
+/* U_G6_WRIT_PARA.html: Grade 6 paragraph writing, WRIT.PARA.L07 (Round 2, master prompt 5). Batch 1: glue words (.01), a formal voice (.02),
+   closing the case (.03), a flashback and the return to now (.04). Built by https://claude.ai/code/session_013qbMrdtrvzJNv18gxoJ9W3.
+   Plan: docs/lesson-redesign/plans/G6-WRIT.PARA.md. The Round 1 versions (src/CoreDataW483.html, src/CoreDataW488.html) stay and are replaced here.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .01 Glue words (W.6.1c): link claim, reasons and proof with glue that matches the connection. Proven order: review (so / because,
+     WRIT.PARA.L06.11), I do (Akiva's late paper: decide the connection, then pick the glue), we do (Eli's claim and proof, tiles),
+     you do (Yoni's second reason, write; Eli's editorial with three wrong glue words: the big moment). */
+  L('WRIT.PARA.L07.01', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🔗',
+    today: 'I can join my ideas with glue words that fit',
+    bridge: 'WRIT.PARA.L06.11', bridgeName: 'Because, So, Therefore',
+    why: 'Glue words turn a pile of sentences into an argument the reader can follow.',
+    hook: { kind: 'puzzle', pic: '🧩',
+      m: { type: 'photo', id: 'w48-glue-words', file: 'w48-glue-words.webp', w: 800, h: 600, alt: 'A boy links paper notes on a corkboard with red string while a friend points to one link', cap: 'Linking the ideas' },
+      t: '"We collected 200 cans. ___, ten families ate." One glue word is missing.',
+      q: 'Which glue word fits the gap?',
+      o: ['As a result,', 'However,', 'For example,'],
+      pay: '*As a result*! The families ate *because of* the cans.' },
+    learn: [
+      { t: 'Akiva joins two ideas. Step 1: how do they *connect*? The old news came from the late paper: a result.',
+        m: { type: 'tiles', w: ['The paper came late.', 'As a result,', 'boys read old news.'], hi: [1] } },
+      { t: 'Step 2: pick *glue* for that *job*. Each job has its own glue.',
+        m: { type: 'table', head: ['Job', 'Glue words'], rows: [['Add one more reason', 'In addition, / Furthermore,'], ['Show a result', 'As a result, / Consequently,'], ['Point to proof', 'For example, / For instance,']], hi: [[1, 1]] } },
+      { who: { q: '"The bell rang. ___, the boys lined up." Who picked the right *glue*?',
+        o: [['Dovid', 'However,'], ['Shimon', 'As a result,']], a: 1,
+        why: '*However* turns the other way. Lining up is a *result*.' } },
+      { t: '*Teach it back*: show your chavrusa how to pick glue.',
+        act: { type: 'write', q: 'Your chavrusa wrote "It rained. However, the trip was cancelled." Teach him the fix.', what: 'sentence', sentence: false,
+          keys: [{ w: ['connect', 'connection', 'connects', 'job', 'result', 'reason', 'proof', 'decide', 'because', 'caused', 'cause', 'contrast'], neg: false, tip: 'First: say how the two ideas connect.' },
+            { w: ['as a result', 'consequently', 'because of this', 'therefore', 'so', 'glue', 'swap', 'change', 'replace', 'use', 'pick', 'instead'], neg: false, tip: 'Then: say which glue goes in its place.' }],
+          caps: false, min: 5, max: 35, model: 'The rain caused it, so it is a result. Swap However for As a result.',
+          say: 'Write the two steps for your chavrusa.',
+          how: ['First: how do the two ideas connect?', 'Then: which glue does that job? Like this: "Late bus, missed davening: a result."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze',
+        m: { type: 'photo', id: 'coats-on-hangers-rail', file: 'coats-on-hangers-rail.webp', w: 1100, h: 734, alt: 'Dark winter coats hanging on wooden hangers along a metal rail', cap: 'A cold shul' },
+        q: 'The shul\'s heater broke on a cold Shabbos morning.', t: 'The heater broke, ___ the men wore their coats.', o: ['so', 'because', 'but'], a: 'so',
+        say: 'Pick the word that links the cause to its result.',
+        how: ['Find the cause: what happened first?', 'Like this: "It rained, so the game moved inside."'] },
+      { type: 'tiles',
+        m: { type: 'photo', id: 'w48-g8u1-opener', file: 'w48-g8u1-opener.webp', w: 1100, h: 620, alt: 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', cap: 'The Beacon comes out' },
+        q: 'Eli wants a weekly Beacon. He needs proof for his claim.',
+        w: ['The Beacon helps boys.', 'For example,', 'fifty boys read', 'every issue.'], extra: ['However,', 'As a result,'],
+        say: 'Build Eli\'s claim, then the glue, then the proof.',
+        how: ['Claim first. Then glue that points to proof.', 'Like this: "Recess helps. For instance, boys focus better."'] },
+      { type: 'write',
+        m: { type: 'photo', id: 'garden-with-wooden-fence', file: 'garden-with-wooden-fence.webp', w: 1100, h: 733, alt: 'A green garden with a wooden fence around it', cap: 'A school garden' },
+        q: 'Yoni has two reasons for a school garden.', what: 'sentence',
+        p: ['Reason 1: A garden teaches science.', 'Reason 2: Its vegetables can help Tomchei Shabbos.'],
+        keys: [{ w: ['in addition', 'furthermore', 'another reason', 'also', 'moreover', 'besides', 'second', 'secondly', 'plus', 'what is more', 'on top of that'], neg: false, tip: 'Start reason 2 with glue that adds one more reason.' },
+          { w: ['vegetables', 'vegetable', 'food', 'tomchei', 'families', 'family', 'feed', 'help', 'helps', 'give', 'given', 'donate', 'donated', 'needy', 'poor'], neg: false, tip: 'Tell reason 2: what can the vegetables do?' }],
+        traps: [{ w: ['as a result', 'consequently', 'because of this', 'however', 'for example', 'for instance', 'therefore'], tip: 'Reason 2 is one more reason. Use glue that adds.' }],
+        caps: true, min: 5, max: 20, model: 'In addition, its vegetables can help Tomchei Shabbos.',
+        say: 'Write reason 2 with glue that adds a reason.',
+        how: ['Ask: is reason 2 one more reason, a result, or proof?', 'Like this: "Swimming is healthy. Furthermore, it is fun."'] },
+      { type: 'edit',
+        story: 'Eli wrote a Beacon editorial for a weekly paper. Three glue words do the wrong job.',
+        t: 'The Beacon should be weekly. Its news would be timely. Therefore, issues would be short. However, more boys would finish them. Consequently, Lakewood\'s weekly paper doubled its readers.',
+        fix: [{ at: 'Therefore,', to: 'In addition,', o: ['As a result,', 'For example,'], why: 'Short is one more reason. Timely news did not cause it.' },
+          { at: 'However,', to: 'As a result,', o: ['For example,', 'Meanwhile,'], why: 'Short issues cause it. That is a result.' },
+          { at: 'Consequently,', to: 'For example,', o: ['As a result,', 'However,'], why: 'Lakewood\'s paper is proof, not a result.' }],
+        say: 'Find the three glue words that do the wrong job. Fix them.',
+        how: ['Read the sentence before each glue word. How do they connect?', 'Then pick glue for that job: add, result, or proof.'] }
+    ],
+    done: 'First ask how the ideas *connect*. Then pick the *glue* for that job.'
+  });
+
+  /* .02 Formal voice (W.6.1d): an argument for adults is serious, exact and respectful: no slang, no "you guys", no vague words, no shouting.
+     Proven order: review (result glue, WRIT.PARA.L07.01), I do (Gavriel's gym line fixed in two steps), we do (Benny's formal request, tiles),
+     you do (Dovid's bus line, write; Benny's letter to the shul's rav: the big moment). */
+  L('WRIT.PARA.L07.02', {
+    band: 'M68', style: 'workshop', flow: 'explicit', pic: '🎩',
+    today: 'I can write my argument in a formal voice',
+    bridge: 'WRIT.PARA.L07.01', bridgeName: 'Glue Words',
+    why: 'Adults take an argument seriously when it sounds serious, exact and respectful.',
+    hook: { kind: 'wouldyou', pic: '📨',
+      m: { type: 'photo', id: 'w48-formal-voice', file: 'w48-formal-voice.webp', w: 800, h: 600, alt: 'A boy writes a careful letter and pictures himself handing it respectfully to the menahel', cap: 'A letter to Rabbi Rosen' },
+      t: 'Two letters reach Rabbi Rosen about the small gym.',
+      q: 'Which one would you take seriously?',
+      o: ['"The gym is too small for two classes."', '"The gym is, like, SO tiny, you guys!!!"'],
+      pay: 'The *formal* one! Exact, *respectful* words get heard.' },
+    learn: [
+      { t: 'Gavriel\'s first draft is not formal. Step 1: find the *slang* and the shouting.',
+        m: { type: 'tiles', w: ['The gym is,', 'like, way', 'too small,', 'you guys!!!'], hi: [1, 3] } },
+      { t: 'Step 2: cut them. Swap in an *exact fact*. End with one period.',
+        m: { type: 'tiles', w: ['The gym is', 'too small', 'for two classes.'], hi: [2] } },
+      { t: 'Vague words like *stuff* and *things* are not formal either.',
+        act: { type: 'findall', grid: ['many students', 'stuff', 'therefore', 'you guys', 'totally', 'evidence shows', 'things', 'I respectfully ask'],
+          find: ['stuff', 'you guys', 'totally', 'things'], findSay: 'informal word',
+          say: 'Tap every informal word or phrase.',
+          how: ['Ask: would I say this at recess?', 'A vague word like *stuff* needs an exact name.'] } },
+      { t: '*Teach it back*: show your chavrusa the formal fix.',
+        act: { type: 'write', q: 'Your chavrusa wrote "The shul is, like, freezing, you guys!!!" Teach him to make it formal.', what: 'sentence', sentence: false,
+          keys: [{ w: ['cut', 'drop', 'remove', 'take out', 'delete', 'slang', 'like', 'you guys', 'shouting', 'freezing', 'erase', 'leave out'], neg: false, tip: 'First: say what to cut.' },
+            { w: ['fact', 'exact', 'degrees', 'cold', 'period', 'calm', 'swap', 'replace', 'number', 'temperature', 'instead'], neg: false, tip: 'Then: say what goes in its place.' }],
+          caps: false, min: 5, max: 35, model: 'Cut the slang and you guys. Write an exact fact, like the shul was 55 degrees, with one period.',
+          say: 'Write the steps for your chavrusa.',
+          how: ['First: what do you cut?', 'Then: what do you put in? Like this: "Swap forever for twenty minutes."'] } }
+    ],
+    play: [
+      { review: true, type: 'combine',
+        m: { type: 'photo', id: 'simple-sandwich-lunch', file: 'simple-sandwich-lunch.webp', w: 960, h: 543, alt: 'A plain peanut butter and jelly sandwich on white bread', cap: 'Lunch at school' },
+        q: 'Benny writes to Rabbi Rosen about the lunch line.',
+        a: 'The lunch line takes twenty minutes.', b: 'Many boys cannot finish eating.', o: ['As a result,', 'However,', 'For example,'], j: 'As a result,',
+        r: 'The lunch line takes twenty minutes. As a result, many boys cannot finish eating.',
+        say: 'Join Benny\'s two lines with the glue that fits.',
+        how: ['Ask: does line 2 happen because of line 1?', 'Then pick the glue for that job.'] },
+      { type: 'tiles',
+        m: { type: 'photo', id: 'core-t-workshop', file: 'core-t-workshop.webp', w: 870, h: 620, alt: 'A boy with a kippah and tzitzis writes in a notebook at a wooden desk', cap: 'Benny writes the last line' },
+        q: 'Benny ends his letter with a polite request.',
+        w: ['For these reasons,', 'our class', 'respectfully requests', 'a longer lunch.'], extra: ['you guys', 'totally'],
+        say: 'Build Benny\'s formal request from the tiles.',
+        how: ['Start with the glue that sums up.', 'Then who asks. Then what he asks for.'] },
+      { type: 'write',
+        m: { type: 'photo', id: 'core-math-frac0401-today', file: 'core-math-frac0401-today.webp', w: 1100, h: 620, alt: 'Two boys at a bus stop point down a long road', cap: 'Waiting for the bus' },
+        q: 'Dovid wrote to Rabbi Rosen. His line is friend talk.', what: 'sentence',
+        p: ['Dovid\'s line: "The bus is super late, you guys!!!"', 'The fact: the bus comes ten minutes late most days.'],
+        keys: [{ w: ['bus'], neg: false, tip: 'Keep the bus in your sentence.' },
+          { w: ['ten', '10'], neg: false, tip: 'Use the exact fact: how late is it?' }],
+        traps: [{ w: ['super', 'like', 'you guys', 'totally', 'way', 'forever', 'ugh', 'crazy'], tip: 'That is friend talk. Cut it.' }],
+        caps: true, min: 5, max: 16, model: 'The bus arrives ten minutes late most days.',
+        say: 'Write Dovid\'s line again in a formal voice.',
+        how: ['Cut the slang, "you guys" and the shouting.', 'Like this: "Recess is way short!!!" becomes "Recess lasts fifteen minutes."'] },
+      { type: 'edit',
+        story: 'Benny writes to the shul\'s rav about the shul library. Four spots are not formal.',
+        t: 'Dear Rav Abergel, The shul library has many great things. Boys wait forever for a seat. The tables are totally full. Please add more chairs!!! Respectfully, Benny Weiss',
+        fix: [{ at: 'things.', to: 'sefarim.', o: ['stuff.', 'junk.'], why: 'Things is vague. Name exactly what it has.' },
+          { at: 'forever', to: 'twenty minutes', o: ['ages', 'so long'], why: 'Forever is not a fact. Give the exact time.' },
+          { at: 'totally', to: 'often', o: ['super', 'really'], why: 'Totally is slang. Often is calm and exact.' },
+          { at: 'chairs!!!', to: 'chairs.', o: ['chairs!!!!', 'chairs, okay?'], why: 'Shouting is not formal. One period is respectful.' }],
+        say: 'Find the four spots that are not formal. Fix each one.',
+        how: ['Read it in the rav\'s voice. What sounds like recess?', 'Look for vague words, slang, made-up times and shouting.'] }
+    ],
+    done: 'Writing to an adult? Cut the *slang* and shouting. Use *exact* facts.'
+  });
+
+  /* .03 Close the case (W.6.1e): a conclusion that follows from the argument: claim with force, strongest reason, call to action;
+     never a new argument, never doubt. Proven order: review (end with the opinion, WRIT.PARA.L06.12), I do (Yoni's close, three jobs;
+     the two mistakes), we do (the old-age home close, order), you do (Akiva's chesed club close, write; Benny's close: the big moment). */
+  L('WRIT.PARA.L07.03', {
+    band: 'M68', style: 'teachback', flow: 'explicit', pic: '⚖️',
+    today: 'I can close my argument: claim, strongest reason, action',
+    bridge: 'WRIT.PARA.L06.12', bridgeName: 'Ending That Pushes',
+    why: 'The last words are the ones the reader remembers when he decides.',
+    hook: { kind: 'story', pic: '📚',
+      m: { type: 'photo', id: 'w48-close-case', file: 'w48-close-case.webp', w: 800, h: 600, alt: 'A boy finishes a short speech to his class, one hand open, while classmates listen', cap: 'Yoni\'s last words' },
+      t: 'Yoni argued well for longer library hours. Then he ended: "But maybe it does not matter."',
+      q: 'What happens to his argument?',
+      o: ['It gets stronger', 'It falls apart', 'Nothing changes'],
+      pay: 'It *falls apart*. The *last words* stay with the reader.' },
+    learn: [
+      { t: 'A strong close has *three jobs*. Here is Yoni\'s fixed close.',
+        m: { type: 'table', head: ['Job', 'Yoni\'s close'], rows: [['1. Claim with force', 'For these reasons, the library must stay open.'], ['2. Strongest reason', 'Every boy would gain an hour of learning.'], ['3. Call to action', 'Sign the request at the office today.']] } },
+      { t: 'Two mistakes undo a close: a *new argument*, or *doubt*.',
+        m: { type: 'tiles', w: ['Also, the carpet is old.', 'But maybe it does not matter.'], hi: [0, 1] } },
+      { who: { q: 'Argument: our school should recycle. Which last line closes the *case*?',
+        o: [['Benny', '"Also, the bins should be green."'], ['Shlomo', '"For these reasons, start recycling today."']], a: 1,
+        why: 'Benny adds a *new argument*. Shlomo closes the case.' } },
+      { t: '*Teach it back*: tell your chavrusa the three jobs.',
+        act: { type: 'write', q: 'Your chavrusa asks how to end his argument. Teach him the three jobs.', what: 'sentence', sentence: false,
+          keys: [{ w: ['claim', 'opinion', 'point'], neg: false, tip: 'Job 1: what do you say again, with force?' },
+            { w: ['reason', 'proof', 'evidence'], neg: false, tip: 'Job 2: what do you remind the reader of?' },
+            { w: ['action', 'do', 'ask', 'tell', 'sign', 'call'], neg: false, tip: 'Job 3: what does the reader do next?' }],
+          caps: false, min: 6, max: 35, model: 'Say the claim again with force. Give the strongest reason. Tell the reader what to do.',
+          say: 'Write the three jobs for your chavrusa.',
+          how: ['Look back at Yoni\'s close: three rows.', 'Name each job in order. Like this: "First the claim."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze',
+        m: { type: 'photo', id: 'bicycle-at-rack', file: 'bicycle-at-rack.webp', w: 1100, h: 618, alt: 'A bicycle with orange wheels parked at a metal bike rack', cap: 'A bike rack' },
+        q: 'Ari\'s opinion: our shul needs a bike rack.', t: 'For these reasons, ___', o: ['our shul needs a bike rack.', 'bikes come in many colors.', 'maybe it does not matter.'], a: 'our shul needs a bike rack.',
+        say: 'Pick the last line that says Ari\'s opinion again.',
+        how: ['A strong ending says the opinion again.', 'Like this: "For these reasons, our class needs a library."'] },
+      { type: 'order',
+        m: { type: 'photo', id: 'core-w13-letter-today', file: 'core-w13-letter-today.webp', w: 1100, h: 619, alt: 'A boy puts a thank-you letter into an envelope as his grandfather smiles', cap: 'A visit before Pesach' },
+        q: 'Argument: our class should visit the old-age home before Pesach.',
+        steps: ['Therefore, our class should visit the old-age home.', 'The residents said our last visit was their happiest day.', 'Sign up with Mr. Gross by Friday.'],
+        extra: ['Also, the home has a garden.', 'But maybe it is too far.'],
+        say: 'Put the close in order. Leave out the two extras.',
+        how: ['Claim first, then the strongest reason, then the action.', 'Also brings a new argument. But maybe brings doubt.'] },
+      { type: 'write',
+        m: { type: 'photo', id: 'core-math-ops0502-today', file: 'core-math-ops0502-today.webp', w: 1100, h: 620, alt: 'A grandfather puts rugelach from a tray into small boxes while boys help', cap: 'A chesed club' },
+        q: 'Akiva argues for a chesed club. Write his close.', what: 'close', sentence: true, lines: 3,
+        p: ['Argument: our yeshiva should start a chesed club.', 'Strongest reason: boys could visit sick children every week.'],
+        plan: ['Claim with force', 'Strongest reason', 'Call to action'],
+        keys: [{ w: ['chesed club', 'club', 'chesed'], neg: false, tip: 'Job 1: say the claim again: the chesed club.' },
+          { w: ['visit', 'sick', 'children', 'hospital', 'week', 'weekly'], neg: false, tip: 'Job 2: give the strongest reason.' },
+          { w: ['join', 'sign', 'sign up', 'come', 'bring', 'ask', 'please', 'talk', 'vote', 'tell', 'let us', 'let\'s', 'register', 'meet', 'speak', 'send', 'support', 'approve', 'agree'], neg: false, tip: 'Job 3: tell the reader what to do.' }],
+        traps: [{ w: ['maybe', 'not sure', 'i guess', 'does not matter', 'doesn\'t matter', 'might not', 'probably'], tip: 'Never doubt your claim at the end.' },
+          { w: ['also'], soft: true, tip: 'Also brings a new argument. Close the case instead.' }],
+        caps: true, min: 12, max: 40, model: 'For these reasons, our yeshiva should start a chesed club. Boys could visit sick children every week. Please sign up with Rabbi Rosen today.',
+        say: 'Write Akiva\'s close: claim, strongest reason, action.',
+        how: ['Start with For these reasons, and say the claim.', 'Like this, for a library: "Sign the request today."'] },
+      { type: 'edit',
+        story: 'Benny ends his Beacon editorial about the gym. Each of his three lines has one weak spot.',
+        t: 'Anyway, the gym might open on Sunday mornings. Boys would get two more hours of exercise. Maybe ask Rabbi Rosen tomorrow.',
+        fix: [{ at: 'Anyway,', to: 'For these reasons,', o: ['Also,', 'Whatever,'], why: 'Start strong. Sum up your reasons.' },
+          { at: 'might', to: 'must', o: ['could', 'may'], why: 'Might sounds unsure. Say the claim with force.' },
+          { at: 'Maybe', to: 'Please', o: ['Perhaps', 'Or'], why: 'Maybe doubts it. Ask the reader clearly.' }],
+        say: 'Find the weak spot in each line. Fix all three.',
+        how: ['Check each job: claim, reason, action.', 'Look for a weak start and words that sound unsure.'] }
+    ],
+    done: 'Close the case: *claim*, strongest *reason*, *action*. No new argument, no doubt.'
+  });
+
+  /* .04 Flashback and back (W.6.3c): signal a jump back in time (an earlier time plus had) and the return to now (Now, no had).
+     Proven order: review (a time jump forward, WRIT.PARA.L06.06), I do (Gavriel's cracked camera: go back, come back, the timeline),
+     we do (Eli's debate, tiles), you do (Benny's folder, combine; Gavriel's story with three shift mistakes: the big moment). */
+  L('WRIT.PARA.L07.04', {
+    band: 'M68', style: 'story', flow: 'explicit', pic: '🎬',
+    today: 'I can signal a flashback and the return to now',
+    bridge: 'WRIT.PARA.L06.06', bridgeName: 'Time Jumps',
+    why: 'A reader who cannot tell when he is stops reading.',
+    hook: { kind: 'mystery', pic: '🎬',
+      m: { type: 'photo', id: 'w48-beacon-cast', file: 'w48-beacon-cast.webp', w: 800, h: 600, alt: 'Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book', cap: 'The Beacon team on printing day' },
+      t: 'Printing day. Gavriel\'s camera is cracked. Nobody saw it happen.',
+      q: 'How can his story show what happened?',
+      o: ['Jump back in time', 'Skip that part', 'Start a new story'],
+      pay: 'Jump *back*! A *flashback* shows the past. Then it *returns* to now.' },
+    learn: [
+      { t: 'Gavriel holds the cracked camera. Step 1: go *back* with a signal and *had*.',
+        m: { type: 'tiles', w: ['The day before,', 'he had left it', 'on the bleachers.'], hi: [0, 1] } },
+      { t: 'Step 2: come back to *now*. Start with Now, and drop had.',
+        m: { type: 'tiles', w: ['Now', 'he needed', 'a cover photo by noon.'], hi: [0] } },
+      { t: 'Story order is not clock order. See it on a *timeline*.',
+        act: { type: 'timeline', start: 'earliest', end: 'now', cards: ['The day before', 'That night', 'Printing day (now)'],
+          events: [['Gavriel stares at the cracked camera.', 2], ['He had left it on the bleachers.', 0], ['Rain had soaked it.', 1]],
+          say: 'Put each part of Gavriel\'s story on its time.',
+          how: ['Look for the signal and *had* in each line.', 'Had means it happened before now.'] } },
+      { t: '*Teach it back*: show your chavrusa how to go back.',
+        act: { type: 'write', q: 'Your chavrusa\'s story jumps to the past. Teach him to go back and come back.', what: 'sentence', sentence: false,
+          keys: [{ w: ['had', 'earlier', 'before', 'ago', 'past'], neg: false, tip: 'First: say how you go back in time.' },
+            { w: ['now', 'present'], neg: false, tip: 'Then: say how you come back to now.' }],
+          caps: false, min: 6, max: 35, model: 'Go back with a signal like The day before, and use had. Come back with Now, and drop had.',
+          say: 'Write the two steps for your chavrusa.',
+          how: ['First: what signal and verb take you back?', 'Then: what word brings you home? Like this: "Go back with A week earlier."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze',
+        m: { type: 'photo', id: 'w48-g8u1-opener', file: 'w48-g8u1-opener.webp', w: 1100, h: 620, alt: 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', cap: 'The finished papers' },
+        q: 'Akiva locked the newsroom on Thursday night.', t: 'Akiva locked the newsroom. ___ the papers were gone.', o: ['The next morning,', 'Across the hall,', 'Because'], a: 'The next morning,',
+        say: 'Pick the time jump that moves the clock ahead.',
+        how: ['Ask: which words tell when?', 'Like this: "By noon," moves the clock ahead.'] },
+      { type: 'tiles',
+        m: { type: 'photo', id: 'w48-g7u1-opener', file: 'w48-g7u1-opener.webp', w: 1100, h: 620, alt: 'A friendly school debate: two boys at small podiums while a teacher judges and classmates watch', cap: 'Eli at the podium' },
+        q: 'Eli steps up to the podium. Show his loss last year.',
+        w: ['A year earlier,', 'Eli', 'had lost', 'his first debate.'], extra: ['Now,', 'loses'],
+        say: 'Build the sentence that goes back in time.',
+        how: ['The signal goes first. Then who.', 'Then had, and what happened.'] },
+      { type: 'combine',
+        m: { type: 'photo', id: 'core-math-frac0401-today', file: 'core-math-frac0401-today.webp', w: 1100, h: 620, alt: 'Two boys at a bus stop point down a long road', cap: 'Benny\'s bus ride' },
+        q: 'Benny opens his folder at the debate. His notes are not there.',
+        a: 'Benny stared at his empty folder.', b: 'He had left his notes on the bus.', o: ['That morning,', 'Meanwhile,', 'Two hours later,'], j: 'That morning,',
+        r: 'Benny stared at his empty folder. That morning, he had left his notes on the bus.',
+        say: 'Join Benny\'s lines with the signal that goes back.',
+        how: ['Had means it happened before.', 'Which signal names a time before now?'] },
+      { type: 'edit',
+        story: 'Gavriel wrote the camera story for the Beacon. Three shifts in time lose the reader.',
+        t: 'Gavriel stared at the cracked camera. Meanwhile, he had left it on the bleachers. That night, rain soaked it. Then he needed a cover photo by noon.',
+        fix: [{ at: 'Meanwhile,', to: 'The day before,', o: ['Two hours later,', 'Now,'], why: 'Meanwhile means the same time. This was earlier.' },
+          { at: 'soaked', to: 'had soaked', o: ['soaks', 'will soak'], why: 'Still in the past: use had.' },
+          { at: 'Then', to: 'Now', o: ['Earlier', 'Meanwhile'], why: 'Now brings the reader back to the present.' }],
+        say: 'Find the three shift mistakes. Fix each one.',
+        how: ['At each new part, ask: when is it?', 'Going back needs an earlier time and had. Coming back needs Now.'] }
+    ],
+    done: 'Go *back* with a signal and *had*. Come home with *Now*.'
+  });
+
+  /* How to do it boxes for every check question: 2-3 steps and a worked example on other words; they never name the answer (src/AnswerGuard.html). */
+  HOW('WRIT.PARA.L07.01', {
+    '“The school bought new chairs. ___, the boys sit up straighter.” What should the glue show?': 'Read the first idea, then the second.\nAsk: is the second one more reason, proof, or something that happened because of the first?\nLike this: "The oven broke. ___, we ate cold kugel." Cold kugel came because of the oven.',
+    '“Chess teaches patience. ___, it teaches planning.” What should the glue do?': 'Read both ideas. Did the first one cause the second?\nIf not, is the second proof, or just one more good thing?\nLike this: "Swimming is healthy. ___, it is fun." Fun is one more good thing about swimming.',
+    'Build two sentences: a claim, then glue that points to proof. Tap the tiles in order.': 'Find the claim: the short sentence that says what you think.\nNext comes the glue that brings in proof.\nThen the fact that proves it. Like this: "Recess helps. For example, boys focus better."' });
+  HOW('WRIT.PARA.L07.02', {
+    'Yoni writes to the shul’s rav: “The new library has a lot of good stuff in it.” Which word makes it informal?': 'Read each choice. Would a careful writer use it in a letter to a rav?\nLook for a vague word that names nothing exact.\nLike this: "We bought many things for the trip": things is vague.',
+    'Benny writes in an editorial: “The evidence shows that students need more time to eat.” Is it formal or informal?': 'Check for slang, "you guys", vague words and shouting.\nIs every word serious, exact and respectful?\nLike this: "The gym is SO tiny!!!" shouts. A serious writer would fix it.',
+    'Build a formal sentence. Tap the tiles in order.': 'Start with the glue word that sums up.\nThen who asks. Then what they ask for.\nLike this: "For these reasons, our class requests a later bus."' });
+  HOW('WRIT.PARA.L07.03', {
+    'Argument: Our grade should learn typing. Closing: “But maybe typing is not that important after all.” Does it follow from the argument, add a new argument, or weaken the claim?': 'Read the closing line. Does it say the claim again?\nDoes it bring up something new, or does it doubt the claim?\nLike this: "But maybe recess is long enough" doubts its own claim.',
+    'Argument: The shul should add a boys’ shiur on Shabbos afternoon. Closing: “For these reasons, a Shabbos shiur would give boys a place to learn during long Shabbos afternoons.” Does it follow from the argument, add a new argument, or weaken the claim?': 'Read the argument, then the closing line.\nAsk: does it say the same claim again, with its reason? Or something new, or a doubt?\nLike this: "For these reasons, our school needs a garden" says its claim again.',
+    'Put the conclusion in order: claim, strongest reason, action. Tap the sentences in order.': 'First the claim with force: it often starts with Therefore.\nThen the strongest reason. Last, what the reader should do.\nLeave out a line that starts with Also: it is a new argument.' });
+  HOW('WRIT.PARA.L07.04', {
+    'A flashback about Eli’s first debate is over. Which sentence brings the reader back to the present?': 'A flashback uses had and an earlier time.\nLook for the line that starts with the return signal and has no had.\nLike this: "Now Moshe opened the door" is back in the present.',
+    '“The week before, Akiva had argued with the printer.” This signal moves the story…': 'Read the signal at the start. Is it a time or a place?\nThen look at the verb. Had means it happened earlier.\nLike this: "Two days later," moves the clock ahead. "Across town," moves the place.',
+    'Build a sentence that shifts back in time. Tap the tiles in order.': 'The signal of an earlier time goes first.\nThen who. Then had and what happened.\nLike this: "The night before, Moshe had lost his key."' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
