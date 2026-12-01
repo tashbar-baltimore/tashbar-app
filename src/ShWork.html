@@ -183,6 +183,8 @@ const subjOfId=id=>{ const p=String(id).split('.'); if(p[0]==='LK') return 'K:'+
 const wordOf=id=>(WORLDS[subjOfId(id)]||['⭐',''])[1];
 
 /* ========== MY WORK ========== */
+/* "Do this now" (the one next lesson), shared with the home's Start so both open the same lesson (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md) */
+K.workNow=function(){ try{ const ws=worlds(), P=plan(ws), r=P.rounds.find(x=>!x.won&&x.w); if(r) return r.w.now||''; const pk=pick(ws); return (pk&&pk.now)||''; }catch(e){ return ''; } };
 function workHTML(){ const ws=worlds(), P=plan(ws), pk=pick(ws), T=P.total||ROUNDS;
  let live=null, rows='';
  P.rounds.forEach((r,i)=>{ const num=i+1;
@@ -264,14 +266,16 @@ function climb(list){ const m=(list||[])[0]; if(!m||!K.on()) return; const up=m.
 
 /* ========== THE TRAIL (his map) ========== */
 function curWorld(ws){ const p=pick(ws); return ws.find(w=>w.k===W.world)||p; }
+/* ONE GOLD START (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the only gold Start is today's lesson (My work and the home); on My map the
+   subject's next level has a quiet Start and no "Today's pick", so two screens never offer two different-looking "do this" lessons. */
 function goalHTML(w,isPick){ const lc=lcOf(w), n=w.now?nm(w.now):null;
  const say=t=>`<span class="shw-say">${L().tool('🔊','Read it to me','data-shw="say" data-text="'+E(t)+'"')}</span>`;
  if(lc){ const t=`Level check first. ${w.name} Level ${lc.L}. About ${lc.min} minutes. Questions you get right are skills you skip, and taking it unlocks full pay at this level. Tap Start!`;
-  return `<section class="shk-card shw-card shw-goal shw-lcg"><div class="shw-k">${pill('subj','Level check · '+w.name+' Level '+lc.L)}${isPick?pill('now',"Today's pick"):''}</div><h2>🎫 Level Check</h2><div class="shw-learn">⏭ <b>Skip what you know</b> · <b>unlock full pay</b> at Level ${E(lc.L)}</div><p class="m">About ${E(lc.min)} minutes · then: ${E(n[0])}</p><div class="shw-act">${L().main('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
+  return `<section class="shk-card shw-card shw-goal shw-lcg"><div class="shw-k">${pill('subj','Level check · '+w.name+' Level '+lc.L)}</div><h2>🎫 Level Check</h2><div class="shw-learn">⏭ <b>Skip what you know</b> · <b>unlock full pay</b> at Level ${E(lc.L)}</div><p class="m">About ${E(lc.min)} minutes · then: ${E(n[0])}</p><div class="shw-act">${L().quiet('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
  if(!w.now) return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('prog','Cleared')}</div><h2>🏆 ${E(w.name)} unit cleared!</h2><p>Your rebbe or teacher opens your next unit. Pick another subject in My subjects.</p></section>`;
  const left=toBoss(w), meta=left===0?pill('now','Boss level')+pill('subj','Beat it to finish '+w.unitName):pill('subj',w.name+' · Level '+w.level)+pill('prog',left+' level'+(left===1?'':'s')+' to the boss');
  const t=`Your next level: ${n[0]}.${n[1]?(realLevel(n)?' A real '+n[1]+' skill.':' You will learn: '+n[1]+'.'):''} Tap Start!`;
- return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('now','Your next level')}${isPick?pill('now',"Today's pick"):''}</div><h2>${E(n[0])}</h2>${learnLine(n)}<div class="shw-k">${meta}</div><div class="shw-act">${L().main('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
+ return `<section class="shk-card shw-card shw-goal"><div class="shw-k">${pill('now','Your next level')}</div><h2>${E(n[0])}</h2>${learnLine(n)}<div class="shw-k">${meta}</div><div class="shw-act">${L().quiet('Start','data-shw="play" data-id="'+E(w.now)+'"')}${say(t)}</div></section>`; }
 function trailHTML(w){
  const all=w.ids, ni=w.now?all.indexOf(w.now):all.length-1, from=ni>12?ni-12:0, ids=all.slice(from), N=ids.length, gap=124, top=70, H=top+(N-1)*gap+110+(from?40:0), lc=lcOf(w);
  const X=[50,76,50,24], pos=i=>{ const j=N-1-i; return [X[j%4],top+i*gap]; };   /* the boss at the top, his first stop at the bottom: he climbs up */
@@ -288,7 +292,7 @@ function noMapHTML(){ const lv=findLevels();
  return `<div class="shw-wrap"><section class="shk-card shw-card"><h2>🗺️ Your map is almost ready!</h2><p>Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.</p><div class="shw-act">${lv?L().quiet('Find my levels','data-shw="levels"'):''}${L().quiet('My subjects','data-shw="subjects"')}</div></section></div>`; }
 function mapHTML(){ const ws=worlds(); if(!ws.length) return noMapHTML();
  const p=pick(ws), w=curWorld(ws); W.world=w.k; const left=toBoss(w), K2=k2(ws);
- const unit=`<section class="shk-card shw-card shw-unit"><b>${badge(w.k,'shw-badge')||w.icon+' '}${E(w.unitName)}</b><div class="shw-k" style="margin-top:6px">${pill('subj',w.name+' · Level '+w.level)}${w.now?(left?pill('prog',left+' to the boss'):pill('now','Boss now!')):pill('prog','Cleared')}</div><div class="shw-act" style="margin-top:8px">${L().quiet(ws.length>1?'Change subject':'My subjects','data-shw="subjects"','tlk-small')}${K2?'':L().quiet('Skill tree','data-shw="tree"','tlk-small')}</div></section>`;
+ const unit=`<section class="shk-card shw-card shw-unit"><b>${badge(w.k,'shw-badge')||w.icon+' '}${E(w.unitName)}</b><div class="shw-k" style="margin-top:6px">${pill('subj',w.name+' · Level '+w.level)}${w.now?(left?pill('prog',left+' to the boss'):pill('now','Boss now!')):pill('prog','Cleared')}</div><div class="shw-act" style="margin-top:8px">${L().quiet(ws.length>1?'Change subject':'My subjects','data-shw="subjects"','tlk-small')}${K2?'':L().quiet('Skill tree','data-shw="tree"','tlk-small')}${L().quiet('All my lessons','data-shp="lessons"','tlk-small')}</div></section>`;
  return `<div class="shw-map"><aside class="shw-side">${goalHTML(w,p&&w.k===p.k)}${unit}</aside>${trailHTML(w)}</div>`; }
 function intro(){ try{ const s=sid(), key='shw-zoom:'+s+':'+new Date().toDateString(); if(!s||W.zoom===key) return; W.zoom=key; try{ if(localStorage.getItem(key)) return; localStorage.setItem(key,'1'); }catch(e){}
  const t=document.querySelector('#shk-map .shw-trail'); if(t) t.classList.add('shw-intro'); }catch(e){} }
