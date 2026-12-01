@@ -16,7 +16,9 @@ module.exports.page = async function (pg) {
     const G = window.google.script.run, D0 = Object.getOwnPropertyDescriptor(window.google.script, 'run');
     const calls = [], lessons = [];
     const R = {
-      cnKidInfo: () => ({ ok: true, cash: 2.5, pf: 1, order: null, menuN: 3, crew: { assigned: false, isCrew: false, done: [], all: [] } }),
+      cnKidInfo: () => ({ ok: true, cash: 2.5, pf: 1, order: null, menuN: 3, hours: 'Mon, Tue 12:00–12:45', openNow: !!window.__shpOpen, crew: { assigned: !!window.__shpCrew, isCrew: !!window.__shpCrew, done: [], all: [] } }),
+      cnCrewOrders: () => ({ ok: true, open: true, text: 'Mon, Tue 12:00–12:45', orders: window.__shpCrewDone ? [] : [{ id: 'Oc1', name: 'Made-up Avi', items: 'Pretzels', status: 'pending', paid: true }], done: window.__shpCrewDone ? [{ id: 'Oc1', name: 'Made-up Avi', items: 'Pretzels', status: 'picked', paid: true }] : [] }),
+      cnCrewOrderSet: (t, id, st) => { if (st === 'ready') return { ok: true, open: true, orders: [{ id: 'Oc1', name: 'Made-up Avi', items: 'Pretzels', status: 'ready', paid: true }], done: [] }; window.__shpCrewDone = 1; return { ok: true, open: true, orders: [], done: [{ id: 'Oc1', name: 'Made-up Avi', items: 'Pretzels', status: 'picked', paid: true }] }; },
       cnOrderMenu: () => ({ ok: true, cash: 2.5, pf: 0.5, story: [{ note: 'Sign-off: on time', cents: 20 }, { note: 'Bought pretzels', cents: -75 }],
         menu: [{ id: 'm1', name: 'Pretzels', price: 0.75, emoji: '🥨', out: false, left: null }, { id: 'm2', name: 'Water', price: 0.5, emoji: '💧', out: false, left: 4 }, { id: 'm3', name: 'Pizza', price: 3, emoji: '🍕', out: false, left: null }, { id: 'm4', name: 'Apple juice', price: 1, emoji: '🧃', out: true, left: 0 }],
         open: window.__shpOrder ? [window.__shpOrder] : [], recent: [] }),
@@ -121,6 +123,18 @@ module.exports.page = async function (pg) {
       /* the house closes a page */
       const hs = q('talk', '.tlk-home'); hs && hs.click(); await sleep(80); flyOff(); await sleep(450); o.houseCloses = !document.getElementById('shk-talk');
       /* K-1: none of this */
+      /* THE CANTEEN CREW AT WORK (HoS approval 2026-12-01): only a crew boy sees it in My work; the orders open in canteen hours */
+      { const card = () => { const h = K.crewCard ? K.crewCard() : ''; const d = document.createElement('div'); d.innerHTML = h; return d; };
+        window.__shpCrew = 0; window.__shpOpen = 0; window.__shpCrewDone = 0; K.closeAll(); K.go('canteen'); flyOff(); await sleep(80); K.closeAll();
+        o.crewNone = !card().querySelector('section') && !K.places().some(d => d.id === 'crew');
+        window.__shpCrew = 1; K.go('canteen'); flyOff(); await sleep(80); K.closeAll();
+        const shut = card(); o.crewShut = /Canteen hours: Mon, Tue 12:00–12:45/.test(shut.textContent) && !shut.querySelector('[data-shgo="crew"]');
+        window.__shpOpen = 1; K.go('canteen'); flyOff(); await sleep(80); K.closeAll();
+        const opn = card(); o.crewOpen = !!opn.querySelector('.tlk-quiet[data-shgo="crew"]') && !opn.querySelector('.tlk-main') && !K.places().some(d => d.id === 'crew');
+        K.go('crew'); flyOff(); await sleep(120); const cs = shape('crew'); o.crewPage = cs.open && cs.houses === 1 && cs.kit && /Made-up Avi/.test(cs.text) && called('cnCrewOrders').length > 0;
+        const rd = q('crew', '[data-crew="ready"]'); if (rd) { rd.click(); await sleep(80); } o.crewReady = called('cnCrewOrderSet', c => c[2] === 'Oc1' && c[3] === 'ready').length === 1 && !!q('crew', '[data-crew="done"]');
+        const dn = q('crew', '[data-crew="done"]'); if (dn) { dn.click(); await sleep(80); } o.crewDone = called('cnCrewOrderSet', c => c[3] === 'done').length === 1 && /Handed over today/.test((document.getElementById('shk-crew') || {}).textContent || '');
+        K.closeAll(); window.__shpCrew = 0; window.__shpOpen = 0; }
       window.TL_MAP = Object.assign({}, window.TL_MAP, { grade: 1 }); K.go('talk'); flyOff(); await sleep(60); o.k1 = !document.getElementById('shk-talk') && !Object.keys(want).some(id => K.shown(id));
     } catch (e) { o.err = String(e && e.stack || e).slice(0, 400); }
     try { K.closeAll(); } catch (e) {} flyOff();
@@ -173,6 +187,8 @@ module.exports.page = async function (pg) {
   chk(o.trSend, 'Send calls crSend(token, staffId, text) and says who it went to');
   chk(o.trPrefill, 'another part of the app can open it with a note already written (SHP.talk)');
   chk(o.houseCloses, 'the house closes the page');
+  chk(o.crewNone && o.crewShut && o.crewOpen, 'Canteen Crew: a boy not on the crew sees nothing; a crew boy sees it in My work (never on the home), with the canteen hours when it is closed and a quiet Canteen orders in canteen hours', { none: o.crewNone, shut: o.crewShut, open: o.crewOpen });
+  chk(o.crewPage && o.crewReady && o.crewDone, 'Canteen orders: a full page (house, kit buttons) from cnCrewOrders; Ready then Handed over go to the server (cnCrewOrderSet)', { page: o.crewPage, ready: o.crewReady, done: o.crewDone });
   chk(o.k1, 'a Grade 1 boy gets none of these places');
   chk(o.left === 0, 'no page is left open');
   if (!fails.length) oks.push('new shell E: Canteen (doors in order: Buy food, Get canteen money, Canteen story; buy, cancel, story, shut in class), My Library (picks, shelves, books open lessons), Olam Haba sky (pearls, stars, Keep going!), Music (moods, No music, volume, songs from the server), Talk to my Rebbe (staff list, Send? asked first, crSend): full pages, one house top left, kit buttons only, right server calls, lessons through SHK.openLesson');

@@ -76,6 +76,7 @@ function css(){ if(document.getElementById('shp-css')) return; const s=document.
 .shp-pearls{display:grid;gap:8px;text-align:right}.shp-pearl{border-radius:14px;padding:10px 12px;background:#FFF7D6;border:1px solid #F5D77A}
 .shp-pearl b{display:block;font:700 20px 'Frank Ruhl Libre','David',serif;color:#7A5200}.shp-pearl span{display:block;text-align:left;font-size:16px}.shp-pearl em{display:block;text-align:left;font-size:16px;font-style:normal;color:#A07A1A}
 .shp-pearl.no{background:rgba(30,27,75,.05);border-color:transparent;text-align:center}
+.shp-crew{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid rgba(30,27,75,.12)}.shp-crew>div{flex:1 1 200px;display:flex;flex-direction:column}.shp-crew span{font-size:16px}.shp-crew.dn{opacity:.7}
 .shp-q{display:block;font-weight:800;color:#7A5200;margin:10px 0 2px}
 @keyframes shp-float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 @keyframes shp-breathe{from{opacity:.5;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
@@ -107,7 +108,7 @@ const CN_DOORS=[['buy','🍕','Buy food','Pick, pay, get it'],['cash','💳','Ge
 const crewOn=()=>!!(CN.info&&CN.info.crew&&CN.info.crew.assigned);
 function inClass(){ try{ return !!(window.TM_CLASS&&TM_CLASS()); }catch(e){ return false; } }
 function cnInfo(force){ if(!S.on()||CN.infoBusy) return; if(!force&&CN.infoSid===sid()&&Date.now()-CN.infoAt<60000) return; CN.infoBusy=true; CN.infoSid=sid();
- S.call('cnKidInfo').then(r=>{ CN.infoBusy=false; CN.infoAt=Date.now(); CN.info=r&&r.ok?r:null; if(isOpen('canteen')) cnDraw(); }).catch(()=>{ CN.infoBusy=false; CN.infoAt=Date.now(); }); }
+ S.call('cnKidInfo').then(r=>{ CN.infoBusy=false; CN.infoAt=Date.now(); CN.info=r&&r.ok?r:null; if(isOpen('canteen')) cnDraw(); if(CN.info&&CN.info.crew&&CN.info.crew.isCrew&&typeof S.redrawWork==='function') S.redrawWork(); }).catch(()=>{ CN.infoBusy=false; CN.infoAt=Date.now(); }); }
 function cnLoad(){ return S.call('cnOrderMenu').then(r=>{ r=r||{}; CN.menu=r.menu||[]; CN.cash=r.cash==null?null:r.cash; CN.pf=r.pf==null?1:r.pf; CN.story=r.story||[]; CN.order=(r.open||[])[0]||null; CN.recent=r.recent||[]; cnStatus(); cnDraw(); })
  .catch(e=>{ CN.msg=(e&&e.message)||'Could not load the menu.'; cnDraw(); }); }
 /* the canteen tells him when his food is ready: while he waits for an order, ask again every 15 s (only on that screen) */
@@ -185,7 +186,7 @@ function cnOpen(){ css(); CN.cls=inClass(); CN.panel='buy'; CN.step='shop'; CN.t
  if(CN.cls) return; cnLoad(); cnInfo(true); }
 function cnSay(){ if(CN.cls) return say('The canteen opens after class.'); const o=CN.panel==='buy'?CN.order:null; let t='You have '+coinWords(cents(CN.cash))+' of canteen money. ';
  if(CN.pf<1) t+='Take the quick level check to unlock full pay at your level. ';
- if(o) t+=o.status==='picked'?'You got your food.':o.seen?'The canteen saw your order. It is still being made.':'You paid. Go to the canteen and say your name.';
+ if(o) t+=o.status==='picked'?'You got your food.':o.seen?'The canteen saw your order. It is still being made.':'You paid. Go to the canteen and say your name'+(CN.info&&CN.info.hours&&!/^No canteen/.test(CN.info.hours)?', in canteen hours: '+CN.info.hours+'.':'.');
  else if(CN.panel==='cash') t+='Canteen money comes from your teachers, 20 cents for each goal, and from Canteen Cards in the Store.';
  else if(CN.panel==='story') t+='This is your money story: money in, and money out.';
  else if(CN.panel==='learn') t+='Finish the Canteen Crew lessons to be the cashier.';
@@ -217,6 +218,32 @@ S.place({id:'canteen',name:'Canteen',world:'c',icon:'ycb-ic-canteen',scene:'ycw-
  sub:()=>{ cnInfo(); const o=CN.info&&CN.info.order; return o?(o.status==='picked'?'You got your food':o.seen?'Your food is being made':'Get your food at the canteen'):'Buy food with canteen money'; },
  pill:()=>CN.info&&CN.info.cash!=null?K().pill('money',money(CN.info.cash)):'',
  open:()=>{ if(S.on()) cnOpen(); }});
+
+/* ================= THE CANTEEN CREW AT WORK (HoS approval 2026-12-01: "these boys ... can access the canteen orders and working there ...
+   as part of their curriculum, learning how to run the canteen ... orders can only be delivered during this time").
+   Only a boy on the Canteen Crew sees it, in My work (SHK.crewCard). The orders open only during canteen hours (the server checks):
+   he moves each one along, Ready, then Handed over. No money here: orders were paid when placed; cancelling stays with staff. */
+const CR={d:null,busy:false,msg:''};
+function crewOn2(){ const i=CN.info; return !!(i&&i.crew&&i.crew.isCrew); }
+S.crewCard=function(){ cnInfo(); if(!crewOn2()) return ''; const i=CN.info, Q=K(); if(!Q) return '';
+ return `<section class="shk-card shw-card"><h3>🧑‍🍳 Canteen Crew</h3><p>${i.openNow?'The canteen is open. The orders are waiting for you.':'Canteen hours: '+E(i.hours||'')}</p>${i.openNow?Q.quiet('Canteen orders','data-shgo="crew"'):Q.pill('lock','Opens in canteen hours')}</section>`; };
+function crewLoad(){ CR.busy=true; S.call('cnCrewOrders').then(r=>{ CR.busy=false; CR.d=r||null; CR.msg=''; crewDraw(); }).catch(e=>{ CR.busy=false; CR.msg=(e&&e.message)||'Could not open the orders.'; crewDraw(); }); }
+function crewHTML(){ const d=CR.d, Q=K();
+ if(CR.msg) return card(`<p>${E(CR.msg)}</p>`);
+ if(!d) return card('<p>Opening the orders…</p>');
+ if(!d.open) return card(`<h3>The canteen is closed now</h3><p>Canteen hours: ${E(d.text||'')}</p>`);
+ const row=o=>`<div class="shp-crew${o.status==='ready'?' rd':''}"><div><b>${E(o.name)}</b><span>${E(o.items)}</span></div>${Q.pill(o.status==='ready'?'now':'prog',o.status==='ready'?'Ready':'Making it')}${o.status==='ready'?(o.paid?Q.quiet('Handed over','data-crew="done" data-id="'+E(o.id)+'"','tlk-small'):Q.pill('lock','Staff hands this one out')):Q.quiet('Ready','data-crew="ready" data-id="'+E(o.id)+'"','tlk-small')}</div>`;
+ const L=d.orders||[];
+ return card(`<h3>Orders now ${Q.pill('prog',L.length+' open')}</h3>${L.length?L.map(row).join(''):'<p>No orders right now.</p>'}<div style="margin-top:10px">${Q.quiet('Check for new orders','data-crew="refresh"','tlk-small')}</div>`)
+  +((d.done||[]).length?card(`<h3>Handed over today</h3>${d.done.map(o=>`<div class="shp-crew dn"><div><b>${E(o.name)}</b><span>${E(o.items)}</span></div>${Q.pill('prog','Handed over')}</div>`).join('')}`):''); }
+function crewDraw(){ if(isOpen('crew')) S.body('crew',crewHTML()); if(typeof S.redrawWork==='function') S.redrawWork(); }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-crew]'); if(!b) return; e.preventDefault(); const a=b.dataset.crew;
+ if(a==='refresh'){ tap(); crewLoad(); return; }
+ if(CR.busy) return; CR.busy=true; b.disabled=true; tap();
+ S.call('cnCrewOrderSet',b.dataset.id,a).then(r=>{ CR.busy=false; CR.d=r||CR.d; CR.msg=''; crewDraw(); }).catch(er=>{ CR.busy=false; CR.msg=(er&&er.message)||'That did not work.'; crewDraw(); setTimeout(()=>{ CR.msg=''; crewLoad(); },2500); }); });
+S.place({id:'crew',name:'Canteen orders',world:'k',icon:'ycb-ic-canteen',emoji:'🧑‍🍳',scene:'ycw-c-canteen',order:95,
+ show:()=>S.on()&&crewOn2(),
+ open:()=>{ if(!S.on()) return; css(); CR.d=null; S.page({id:'crew',world:'c',scene:'ycw-c-canteen',title:'Canteen orders',icon:'ycb-ic-canteen',body:crewHTML()}); crewLoad(); }});
 
 /* ======================= THE LIBRARY TOWER: My Library (kingdom; door library) ======================= */
 const LB={d:null,sid:null,busy:false,tab:0};

@@ -83,6 +83,7 @@ function lockText(P){ return P.list?`Finish ${P.left} more thing${P.left===1?'':
 K.today=function(){ const ws=worlds(), P=plan(ws); return {done:P.done,total:P.total||ROUNDS,left:P.left,open:!!P.open,list:!!P.list,line:P.rounds.length?(P.open?'All your work is done today!':P.done+' of '+(P.total||ROUNDS)+' done today'):'',lock:P.open?'':lockText(P)}; };
 
 /* ---------- server calls this place needs (the old hidden home used to make them) ---------- */
+K.redrawWork=()=>redraw();
 function redraw(){ try{ if(K.open.indexOf('work')>=0) K.body('work',workHTML()); if(K.open.indexOf('map')>=0) K.body('map',mapHTML()); }catch(e){ console.error('ShWork redraw',e); } }
 function askList(){ const s=sid(); if(!s) return Promise.resolve(); return K.call('tdlToday').then(d=>{ if(sid()===s) W.tdl[s]={d:d&&d.on?d:null,at:Date.now()}; }).catch(()=>{}); }
 function askDesk(force){ const s=st(); if(!s) return Promise.resolve(); if(!force&&W.desk&&W.desk.sid===s.id&&Date.now()-W.deskAt<180000) return Promise.resolve();
@@ -208,7 +209,9 @@ function workHTML(){ const ws=worlds(), P=plan(ws), pk=pick(ws), T=P.total||ROUN
  else if(pk&&pk.now) now=nowCard(pk,pk.now,pk.name,'Start',P.open?'Your work is done. Keep climbing!':'');
  else now=`<section class="shk-card shw-card shw-now" aria-label="Do this now"><div class="shw-k">${pill('prog','All clear')}</div><h2>${M()?'Every subject is cleared!':'Your map is almost ready!'}</h2><p>${M()?'Your rebbe or teacher opens your next unit.':'Your rebbe or teacher sets your level. Until then, find your level or pick any lesson.'}</p></section>`;
  const todayCard=`<section class="shk-card shw-card shw-today"><div class="shw-head"><div>${head}</div>${pill('prog',P.rounds.length?P.done+' of '+T+' done':'All clear')}</div><p>${E(why)}</p><div class="shw-rows">${rows}</div>${chest}</section>`;
- return `<div class="shw-wrap">${now}${todayCard}${pathHTML()}${rebbeHTML()}${moreWorkHTML()}</div>`; }
+ /* the Canteen Crew's work (src/ShPlaces.html SHK.crewCard): only for a boy on the crew; the orders open only in canteen hours */
+ const crew=(typeof K.crewCard==='function'&&K.crewCard())||'';
+ return `<div class="shw-wrap">${now}${todayCard}${crew}${pathHTML()}${rebbeHTML()}${moreWorkHTML()}</div>`; }
 /* TODAY'S PATH (Pathfinder D): only boys the server sends a path to (TEST- boys today). Kodesh first, one stop per subject, a booster stop last. */
 function pathHTML(){ const d=pfdData(), s=st(); if(!d||!Array.isArray(d.stops)||!d.stops.length||!s) return '';
  const playable=id=>{ try{ return !!((typeof GEN!=='undefined'&&GEN[id])||(typeof BANK_ALL!=='undefined'&&BANK_ALL[id])); }catch(e){ return false; } };

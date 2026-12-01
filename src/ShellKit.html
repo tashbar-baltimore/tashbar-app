@@ -360,7 +360,7 @@ function unplace(id){ const i=PL.findIndex(x=>x.id===id); if(i>=0) PL.splice(i,1
    ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): the home has ONE Start and four doors (My learning, My money, Me, Free time);
    everything else lives inside one of them: Torah Tracks, My Library, the Workshop and the Arena in My learning ('map'); Talk to my Rebbe and
    Olam Haba in Me ('profile'). Free time flies him to the Golden City, where the Game Pavilion, the Store and the Canteen live. The parent page draws them with SHK.inside(parent). */
-const INSIDE={trophies:'profile',music:'profile',passport:'map',library:'map',workshop:'map',arena:'map',talk:'profile',olamhaba:'profile'};
+const INSIDE={trophies:'profile',music:'profile',passport:'map',library:'map',workshop:'map',arena:'map',talk:'profile',olamhaba:'profile',crew:'work'};
 function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&!INSIDE[d.id]&&val(d.show,true)!==false); }
 /* is this place there for this boy (wherever it lives: on the home or inside another place) */
 function shown(id){ const d=PL.find(x=>x.id===id); return !!d&&val(d.show,true)!==false; }
