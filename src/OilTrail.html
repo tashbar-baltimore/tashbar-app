@@ -926,7 +926,8 @@ let h2c = null, snap = null, snapSig = '', snapTimer = 0, snapping = false, last
 addEventListener('scroll', () => { scrolls++; }, { capture: true, passive: true });
 try { if (typeof render === 'function') { const _r = render; render = function () { redraws++; const r = _r.apply(this, arguments); setTimeout(watch, 0); return r; }; } } catch (e) {}
 const gmObs = typeof MutationObserver === 'function' ? new MutationObserver(() => { gmChanges++; }) : null;
-function onHome() { try { const gm = document.getElementById('gm'); return A.view === 'hub' && !!gm && document.body.classList.contains('gm-on') && getComputedStyle(gm).display !== 'none' && !A.overlay && !document.querySelector('.tt-ov,#tlstore,.overlay,#pl-ov'); } catch (e) { return false; } }
+/* the new look (body.shk-on) covers #gm with its own home: no snapshot of the hidden old map (Chromebook speed, 2026-11-30) */
+function onHome() { try { const gm = document.getElementById('gm'); return A.view === 'hub' && !!gm && document.body.classList.contains('gm-on') && !document.body.classList.contains('shk-on') && getComputedStyle(gm).display !== 'none' && !A.overlay && !document.querySelector('.tt-ov,#tlstore,.overlay,#pl-ov'); } catch (e) { return false; } }
 function loadH2c() {
   if (window.html2canvas) return Promise.resolve(window.html2canvas);
   if (!h2c) h2c = new Promise((ok, no) => { const s = document.createElement('script'); s.src = VENDOR; s.async = true; s.onload = () => window.html2canvas ? ok(window.html2canvas) : no(new Error('no html2canvas')); s.onerror = no; document.head.appendChild(s); });
