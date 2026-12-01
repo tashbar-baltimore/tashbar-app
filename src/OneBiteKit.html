@@ -373,7 +373,7 @@ function zoneAt(x,y){ const t=document.elementFromPoint(x,y); return t&&t.closes
 document.addEventListener('pointerdown',e=>{ const el=e.target&&e.target.closest?e.target.closest('[data-obk-drag]'):null; if(!el||el.disabled) return; drag={el,x:e.clientX,y:e.clientY,g:null,hot:null}; },true);
 document.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
   if(!drag.g){ if(dx*dx+dy*dy<144) return; const r=drag.el.getBoundingClientRect(), g=drag.el.cloneNode(true); g.removeAttribute('data-obk'); g.removeAttribute('data-obk-drag');
-    g.classList.add('obk-ghost'); g.style.width=r.width+'px'; g.style.height=r.height+'px'; document.body.appendChild(g); drag.g=g; drag.el.classList.add('obk-lift'); }
+    g.classList.add('obk-ghost'); g.style.width=r.width+'px'; g.style.height=r.height+'px'; document.body.appendChild(g); drag.g=g; drag.el.classList.add('obk-lift'); try{ if(window.TLK&&TLK.sfx) TLK.sfx('pick'); }catch(x){} }
   drag.g.style.left=(e.clientX-drag.g.offsetWidth/2)+'px'; drag.g.style.top=(e.clientY-drag.g.offsetHeight/2)+'px';
   const z=zoneAt(e.clientX,e.clientY); if(drag.hot&&drag.hot!==z) drag.hot.classList.remove('obk-hot'); if(z) z.classList.add('obk-hot'); drag.hot=z; },true);
 function endDrag(e,cancel){ if(!drag) return; const d=drag; drag=null; if(!d.g) return; d.g.remove(); d.el.classList.remove('obk-lift'); if(d.hot) d.hot.classList.remove('obk-hot');

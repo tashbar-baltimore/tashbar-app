@@ -1158,11 +1158,12 @@ const Store = {
 };
 
 /* ---------- sound + speech ---------- */
+/* 2026-12-01 sound everywhere: right, not yet, done and the coin try the shared library (TLK.sfx, when the page has it) first; the made-here tones are the fallback */
 const FX={ctx:null, on:true,
  tone(f,d,type,when){ if(!this.on) return; try{ this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)(); const c=this.ctx, o=c.createOscillator(), g=c.createGain(); o.type=type||'sine'; o.frequency.value=f; const t=c.currentTime+(when||0); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.18,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.05);}catch(e){} },
- right(){ this.tone(660,.12,'triangle'); this.tone(990,.18,'triangle',.1); },
- wrong(){ this.tone(220,.18,'sine'); },
- win(){ [523,659,784,1047].forEach((f,i)=>this.tone(f,.22,'triangle',i*.12)); },
+ right(){ if(this.on&&window.TLK&&TLK.sfx&&TLK.sfx('right')) return; this.tone(660,.12,'triangle'); this.tone(990,.18,'triangle',.1); },
+ wrong(){ if(this.on&&window.TLK&&TLK.sfx&&TLK.sfx('wrong')) return; this.tone(220,.18,'sine'); },
+ win(){ if(this.on&&window.TLK&&TLK.sfx&&TLK.sfx('done')) return; [523,659,784,1047].forEach((f,i)=>this.tone(f,.22,'triangle',i*.12)); },
 };
 function speak(text){ try{ if(!('speechSynthesis' in window)) return App.toast('Read-aloud isn’t available on this device.'); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.rate=.95; speechSynthesis.speak(u);}catch(e){ App.toast('Read-aloud isn’t available here.'); } }
 
@@ -1479,7 +1480,7 @@ App.start();
  try{if(window.speechSynthesis&&!window.speechSynthesis.__nl){const ss=window.speechSynthesis,orig=ss.speak.bind(ss);
   ss.speak=function(u){try{if(u&&!u.voice){const v=nlVoice();if(v){u.voice=v;u.lang=v.lang;}else if(!ss.getVoices().length){let done=false;const go=()=>{if(done)return;done=true;try{const w=nlVoice();if(w){u.voice=w;u.lang=w.lang;}}catch(e){}orig(u);};try{ss.addEventListener('voiceschanged',go,{once:true});}catch(e){}setTimeout(go,1200);return;}}}catch(e){}return orig(u);};ss.__nl=true;window.nlVoice=nlVoice;}}catch(e){}
  let shown=null,who='',actx=null;
- function coin(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=actx||new AC();const t=actx.currentTime;[[1319,0,.09],[1760,.08,.18]].forEach(([f,s,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+s);g.gain.exponentialRampToValueAtTime(.16,t+s+.012);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g);g.connect(actx.destination);o.start(t+s);o.stop(t+s+d+.03);});}catch(e){}}
+ function coin(){try{if(window.TLK&&TLK.sfx&&TLK.sfx('coin'))return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=actx||new AC();const t=actx.currentTime;[[1319,0,.09],[1760,.08,.18]].forEach(([f,s,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+s);g.gain.exponentialRampToValueAtTime(.16,t+s+.012);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g);g.connect(actx.destination);o.start(t+s);o.stop(t+s+d+.03);});}catch(e){}}
  function paint(){try{
   const s=App.session,b=document.getElementById('td-corner')||(()=>{const x=document.createElement('button');x.id='td-corner';x.type='button';x.onclick=()=>{const k=document.querySelector('.ledger');if(k)k.scrollIntoView({behavior:'smooth',block:'center'});};document.body.append(x);return x;})();
   if(!s||s.role!=='kid'||!s.sid){b.hidden=true;shown=null;return;}
