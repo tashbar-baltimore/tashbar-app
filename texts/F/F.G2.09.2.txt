@@ -1,0 +1,24 @@
+id: F.G2.09.2
+title: Over the Edge
+grade: 2
+kind: chapter
+book: The Badge on the Ledge
+chapter: 2
+topic: Shmuli in Grade 2
+source: original
+pic: g2-badge-cover.webp
+---
+[pic: g2-badge-c2p1.webp]
+Just then, Shmuli slipped on a stone. The badge flew out of his hand. It went over the edge of the bridge!
+===
+[pic: g2-badge-c2p2.webp]
+The boys ran to look. The badge was on a little ledge, just above the water. It was too far down to catch.
+===
+[pic: g2-badge-c2p3.webp]
+Dov lay on the bridge and stretched his arm. "I can't reach it," he said. "It is too far!"
+===
+[pic: g2-badge-c2p4.webp]
+Shmuli sat down. He felt like he could cry. "My best badge," he said. "Gone." But Shaul was looking at the ledge.
+--- words
+badge: a pin you wear when you did something great
+ledge: a thin flat shelf on the side of a wall or rock
