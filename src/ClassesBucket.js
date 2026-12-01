@@ -168,6 +168,21 @@ function ycMine(token) {
     .map(function (x) { return { id: x.key, mode: x.j.mode, sids: x.j.sids, until: Number(x.j.until), by: x.by, cls: x.j.clsName || '' }; });
   return { me: me, settings: S, today: clk.date, dow: clk.dow, days: days, classes: classes, overrides: ovs };
 }
+/* Students → Classes (Moshe 2026-12-01, mock-ups): read only. A teacher: his own classes; the Head of School: every class with its
+   teacher, and every boy (so "Boys in no class" can be found). Each class: name, subject, teacher, its afternoon time, its boys. */
+function sgClasses(token) {
+  var s = sgStaff_(token), me = crMe_(token), head = sgIsHead_(s);
+  var rows = ycRows_(), S = ycSettings_(), per = {}; rows.forEach(function (x) { if (x.kind === 'cls') per[x.key] = x.j; });
+  var ros = {}; msRoster_().forEach(function (r) { if (r.id && !/^TEST-/.test(r.id)) ros[r.id] = r.name; });
+  var grade = {}; msRows_('roster').forEach(function (r) { var m = /(\d+|k)/i.exec(String(r[8] || '')); if (r[0]) grade[String(r[0])] = m ? m[1].toUpperCase() : ''; });
+  var classes = crRows_(CR.CLS).map(crClassRow_).filter(function (c) { return c.active && (head || c.staffId === me.id); }).map(function (c) {
+    var p = per[c.id] || {};
+    return { id: c.id, name: c.name, subject: c.subject, staff: c.staff, mine: c.staffId === me.id, sids: c.sids.filter(function (x) { return ros[x]; }), period: p.period || '', from: p.from || '', to: p.to || '' };
+  }).sort(function (a, b) { return (b.mine - a.mine) || a.staff.localeCompare(b.staff) || a.name.localeCompare(b.name); });
+  var boys = {}, put = function (id) { boys[id] = [ros[id], grade[id] || '']; };
+  if (head) Object.keys(ros).forEach(put); else classes.forEach(function (c) { c.sids.forEach(put); });
+  return { head: head, periods: S.periods, classes: classes, boys: boys };
+}
 function ycMyClass_(me, classId) {
   var c = crMyClasses_(me).filter(function (x) { return x.id === String(classId || ''); })[0];
   if (!c) throw new Error('Pick one of your classes.');
