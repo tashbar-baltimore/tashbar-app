@@ -4,6 +4,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 
 
 **Done since this list was made (newest first; a row listed here has a home in the portal now):**
+- 2026-12-01, Teachers › Track progress › Report cards (`src/PortalReportCard.html`, `src/ReportCard.js`, HoS): any boy, any period, built live from the data: attendance and lateness, level and score per subject (weekly-averaged), marks only with enough data, work patterns, his rebbe's notes, how it was graded; print. It is the one home for the parent report (row 89) and replaces the Library's one-tap report cards.
 - 2026-12-01, quick praise chips and a goal tied to a Kodesh track and level on a boy's page (rows 83, 84); the Pathfinder status under each name in Progress › General Studies (row 26); the curriculum tree is the portal's own curriculum ladders (row 115). **Still only behind the Classic button:** row 21 (peek at another level's skills in a square) and row 112 (each skill's colour tags for my boys on the Teach tab).
 - 2026-12-01, Progress: show only stuck / no level / not working today, sort (A–Z, most stuck, most active, quietest), print the table, and a Kodesh square lists the bechinos he passed with Undo (rows 28, 29, 32, 41, 44). Today: "mastered something new since you last looked" with Mark as seen, and boys who went quiet with See everyone (rows 36, 37).
 - 2026-12-01, My profile (`src/PortalMe.html`, the top bar button): my classes with their times and boys, what is assigned this week, classes running now (row 234).

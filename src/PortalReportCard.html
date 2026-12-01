@@ -1,0 +1,85 @@
+<!-- PortalReportCard.html (HoS 2026-12-01: "click report cards, and then just click ... constantly daily being updated ... reflected over the
+     whole last many months ... say it's being graded from this month to that month, and what the basis is ... a real data-based report card,
+     and an analysis also of the work patterns"). ONE page in the staff portal: Teachers › Track progress › Report cards.
+     Find a boy, pick the period (this week, this month, the school year so far, or two dates), and his report card is built fresh from the
+     data (rcCard, src/ReportCard.js): attendance and lateness, each subject's level, score and mark, the work patterns, his rebbe's notes,
+     and how it was graded. Print it for a new school or for his parents. It replaces the classic weekly parent report (STAFF-FEATURES row 89)
+     and the Library's one-tap report cards. Read only: nothing is saved. -->
+<style>
+#tp .rc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 14px}
+#tp .rc-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 16px}
+#tp .rc-paper{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px;color:#111827;max-width:900px}
+#tp .rc-paper .hd{display:flex;justify-content:space-between;gap:14px;border-bottom:3px solid #1e3a8a;padding-bottom:10px;margin-bottom:12px}
+#tp .rc-paper .hd small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1e3a8a;font-size:12px}
+#tp .rc-paper h2{margin:4px 0;font-size:26px;font-weight:800}#tp .rc-paper h3{margin:18px 0 6px;font-size:17px;font-weight:800;color:#1e3a8a}
+#tp .rc-paper table{width:100%;border-collapse:collapse;font-size:14.5px}#tp .rc-paper th,#tp .rc-paper td{border-bottom:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}
+#tp .rc-paper th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#4b5563}
+#tp .rc-boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#tp .rc-boxes div{border:1px solid #e5e7eb;border-radius:12px;padding:8px;text-align:center}
+#tp .rc-boxes b{display:block;font-size:20px}#tp .rc-boxes small{color:#4b5563;font-size:12px}
+#tp .rc-mark{font-weight:800}#tp .rc-early{color:#6b7280;font-style:italic}
+#tp .rc-basis{font-size:12.5px;color:#4b5563;margin-top:14px;border-top:1px solid #e5e7eb;padding-top:8px}
+#tp .rc-paper ul{margin:0 0 0 20px;list-style:disc}
+@media (max-width:700px){ #tp .rc-boxes{grid-template-columns:repeat(2,minmax(0,1fr))} #tp .rc-paper{padding:14px} }
+@media print{body.rc-printing *{visibility:hidden!important}body.rc-printing #rcPaper,body.rc-printing #rcPaper *{visibility:visible!important}body.rc-printing #rcPaper{position:absolute;left:0;top:0;width:100%;border:0}body.rc-printing .rc-noprint{display:none!important}body.rc-printing .rc-msg{display:block!important}}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok, me=K.me;
+ var R=P.RC={sid:'',q:'',per:'year',from:'',to:'',d:null,err:'',busy:false,msg:''};
+ function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+ function range(){ var t=new Date(), to=ymd(t), f;
+  if(R.per==='week'){ var s=new Date(t); s.setDate(t.getDate()-t.getDay()); f=ymd(s); }
+  else if(R.per==='month'){ f=ymd(new Date(t.getFullYear(),t.getMonth(),1)); }
+  else if(R.per==='custom'){ return [R.from||'',R.to||to]; }
+  else { var y=t.getMonth()>=7?t.getFullYear():t.getFullYear()-1; f=y+'-09-01'; }
+  return [f,to]; }
+ function make(){ if(!R.sid) return; var r=range(); R.d=null; R.err=''; R.busy=true; K.render();
+  call('rcCard',tok(),R.sid,r[0],r[1]).then(function(d){ R.busy=false; R.d=d; if(P.view==='reportcards') K.render(); }).catch(function(e){ R.busy=false; R.err=String(e&&e.message||e); if(P.view==='reportcards') K.render(); }); }
+ function load(){ R.d=null; R.err=''; K.render(); }
+ function day(s){ var p=String(s||'').split('-'); var d=new Date(+p[0],(+p[1]||1)-1,+p[2]||1); return isNaN(d)?s:d.toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'}); }
+ function pct(x){ return x==null?'—':x+'%'; }
+ function vs(n){ return n==null?'':n>0?n+' above grade':n===0?'On grade':(-n)+' below grade'; }
+ var KIND={praise:'🌟',goal:'🎯',star:'⭐',torah:'📜'};
+ function paper(d){ var A=d.attendance, W=d.patterns, B=d.basis;
+  var h='<div class="rc-paper" id="rcPaper"><div class="hd"><div><small>Tashbar · Report card</small><h2>'+esc(d.name)+'</h2><div>'+(d.grade?(d.grade==='K'?'Kindergarten':'Grade '+esc(d.grade)):'')+'</div></div><div style="text-align:right"><b>'+esc(day(d.from))+' – '+esc(day(d.to))+'</b><div style="color:#4b5563;font-size:13px">'+B.weeks+' weeks · '+B.schoolDays+' school days</div></div></div>';
+  if(B.early) h+='<p class="rc-early">Early report: there is not much data for this period yet, so some subjects show no mark. It grows more accurate each week.</p>';
+  h+='<h3>Attendance</h3>'+(A?'<div class="rc-boxes"><div><b>'+pct(A.attendPct)+'</b><small>present ('+A.present+' on time, '+A.late+' late of '+A.sessions+' sessions)</small></div><div><b>'+A.absent+'</b><small>absent</small></div><div><b>'+pct(A.onTimePct)+'</b><small>on time when present</small></div><div><b>'+(A.goals?A.goals.work:'—')+'</b><small>work goal per session</small></div></div>'+(A.goals?'<p style="font-size:13.5px;color:#4b5563;margin:6px 0 0">Daily goals from his teachers, averaged per session: on time '+A.goals.onTime+', work '+A.goals.work+', middos '+A.goals.middos+'.</p>':''):'<p class="rc-early">No attendance sign-offs in this period yet.</p>');
+  h+='<h3>Subjects</h3><table><tr><th>Subject</th><th>Level now</th><th>Score</th><th>Mark</th><th>Check questions</th><th>Mastered in this period</th></tr>'
+   +d.subjects.map(function(s){ return '<tr><td><b>'+esc(s.name)+'</b>'+(s.now?'<div style="font-size:12.5px;color:#4b5563">Working on: '+esc(s.now)+'</div>':'')+'</td><td>'+(s.level?'Level '+s.level:'—')+(s.vsGrade!=null?'<div style="font-size:12.5px;color:#4b5563">'+esc(vs(s.vsGrade))+'</div>':'')+'</td><td>'+pct(s.pct)+(s.weeks?'<div style="font-size:12.5px;color:#4b5563">'+s.weeks+' week'+(s.weeks===1?'':'s')+', '+s.answers+' answers</div>':'')+'</td><td class="rc-mark">'+(s.mark?esc(s.mark):'<span class="rc-early">Not enough data yet</span>')+'</td><td>'+pct(s.checkPct)+(s.checks?'<div style="font-size:12.5px;color:#4b5563">'+s.checks+' asked</div>':'')+'</td><td>'+s.mastered+' step'+(s.mastered===1?'':'s')+'</td></tr>'; }).join('')+'</table>';
+  h+='<h3>How he works</h3><ul>'
+   +'<li>Worked on <b>'+W.activeDays+' of '+W.schoolDays+'</b> school days; <b>'+W.steadyWeeks+' of '+W.weeks+'</b> weeks with steady work; about <b>'+W.minutesPerDay+' minutes</b> on a day he worked.</li>'
+   +(W.firstTryPct!=null?'<li>Right on the first try: <b>'+W.firstTryPct+'%</b> of answers. Used a hint on <b>'+W.hintPct+'%</b>.</li>':'')
+   +(W.retryOkPct!=null?'<li>After a mistake, he got the next one right <b>'+W.retryOkPct+'%</b> of the time.</li>':'')
+   +(W.rushPct!=null&&W.rushPct>=5?'<li>Rushing: <b>'+W.rushPct+'%</b> of answers were wrong in under 2 seconds.</li>':'')
+   +(W.trend!=null?'<li>'+(W.trend>=3?'Improving: the second half of this period is '+W.trend+' points higher than the first.':W.trend<=-3?'Slipping: the second half of this period is '+(-W.trend)+' points lower than the first.':'Steady from the first half of the period to the second.')+'</li>':'')
+   +'</ul>';
+  if(d.notes.length) h+='<h3>From his rebbe and teachers</h3><ul>'+d.notes.map(function(n){ return '<li>'+(KIND[n.kind]||'')+' “'+esc(n.text)+'” <span style="color:#6b7280">— '+esc(n.by)+'</span></li>'; }).join('')+'</ul>';
+  h+='<h3 class="rc-msg" style="'+(R.msg?'':'display:none')+'">A note from his teacher</h3><p class="rc-msg" style="'+(R.msg?'':'display:none')+'">'+esc(R.msg)+'</p>';
+  h+='<div class="rc-basis"><b>How this was graded.</b> Period '+esc(day(d.from))+' to '+esc(day(d.to))+': '+B.answers+' answers and '+B.sessions+' attendance sign-offs. '+esc(B.rule)+' Made '+esc(new Date(d.made).toLocaleString())+' from the live data.</div></div>';
+  return h; }
+ function html(){ var h=K.head('Teachers › Track progress','Report cards','');
+  h+='<div class="p-w p-band">';
+  var boys=(me().boys||[]).filter(function(b){ return !b.test; }), q=R.q.toLowerCase(), cur=boys.filter(function(b){ return b.id===R.sid; })[0];
+  h+='<div class="rc-bar rc-noprint"><label class="p-f"><span>Boy</span><input class="p-in" id="rcQ" value="'+esc(R.q||(cur?cur.name:''))+'" placeholder="Find a boy…" autocomplete="off"></label>'
+   +'<label class="p-f"><span>Period</span><select class="p-in" id="rcP">'+[['week','This week'],['month','This month'],['year','This school year'],['custom','From … to …']].map(function(o){ return '<option value="'+o[0]+'"'+(R.per===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></label>'
+   +(R.per==='custom'?'<label class="p-f"><span>From</span><input class="p-in" type="date" id="rcF" value="'+esc(R.from)+'"></label><label class="p-f"><span>To</span><input class="p-in" type="date" id="rcT" value="'+esc(R.to)+'"></label>':'')
+   +(R.sid?'<button class="p-btn" data-pp="make">Show report card</button>':'')+'</div>';
+  if(q&&(!cur||q!==cur.name.toLowerCase())){ var L=boys.filter(function(b){ return b.name.toLowerCase().indexOf(q)>=0; }).slice(0,30);
+   h+='<div class="rc-list rc-noprint">'+(L.length?L.map(function(b){ return '<button type="button" class="p-nm" data-pp="pick" data-id="'+esc(b.id)+'">'+esc(b.name)+'</button>'; }).join(''):'<span class="p-small2">No boy matches.</span>')+'</div>'; }
+  if(R.err) h+='<div class="p-note">'+esc(R.err)+'</div>';
+  if(R.busy) h+='<p class="p-lead">Building his report card from the data…</p>';
+  if(R.d){ h+=paper(R.d)+'<div class="p-acts rc-noprint" style="max-width:900px;margin-top:12px"><label class="p-f" style="flex:1 1 100%"><span>A note from you (optional, printed at the end)</span><textarea class="p-in" id="rcMsg" rows="2">'+esc(R.msg)+'</textarea></label><button class="p-btn" data-pp="print">Print</button></div>'; }
+  else if(!R.sid&&!R.busy) h+='<p class="p-lead">Find a boy to see his report card.</p>';
+  return h+'</div>'+K.foot(); }
+ function click(d){
+  if(d.pp==='pick'){ R.sid=d.id; R.q=''; make(); return; }
+  if(d.pp==='make'){ if(R.per==='custom'){ R.from=($('rcF')||{}).value||''; R.to=($('rcT')||{}).value||''; if(!R.from){ K.toast('Pick a start date.'); return; } } make(); return; }
+  if(d.pp==='print'){ var m=$('rcMsg'); R.msg=m?m.value:''; K.render(); setTimeout(function(){ document.body.classList.add('rc-printing'); window.print(); setTimeout(function(){ document.body.classList.remove('rc-printing'); },500); },60); return; }
+ }
+ function input(e){ if(e.target.id==='rcQ'){ R.q=e.target.value; R.sid=''; R.d=null; clearTimeout(R.qt); R.qt=setTimeout(function(){ K.render(); var x=$('rcQ'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },150); }
+  if(e.target.id==='rcMsg') R.msg=e.target.value; }
+ document.addEventListener('change',function(e){ var t=e.target; if(!t||t.id!=='rcP') return; R.per=t.value; if(R.per!=='custom'&&R.sid) make(); else K.render(); });
+ TL_PORTAL.add('reportcards',{ load:load, html:html, click:click, input:input });
+})();
+</script>
