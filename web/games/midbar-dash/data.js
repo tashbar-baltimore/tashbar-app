@@ -314,7 +314,11 @@
     /* order 4 (2026-12-01): Worlds 4-6 their own places, the finale, the level stones */
     'dash-w4-sky': 2, 'dash-w4-far': 2, 'dash-w4-mid': 2, 'dash-w4-near': 2, 'dash-w5-sky': 2, 'dash-w5-far': 2, 'dash-w5-mid': 2, 'dash-w5-near': 2, 'dash-w6-sky': 2, 'dash-w6-far': 2, 'dash-w6-mid': 2, 'dash-w6-near': 2, 'dash-finale': 2, 'dash-level-stones': 2,
     /* order 5 (second areas) and order 6 (the camel ride) */
-    'dash-w1b-far': 2, 'dash-w1b-mid': 2, 'dash-w1b-near': 2, 'dash-w2b-far': 2, 'dash-w2b-mid': 2, 'dash-w2b-near': 2, 'dash-w3b-far': 2, 'dash-w3b-mid': 2, 'dash-w3b-near': 2, 'dash-w4b-far': 2, 'dash-w4b-mid': 2, 'dash-w4b-near': 2, 'dash-w5b-far': 2, 'dash-w5b-mid': 2, 'dash-w5b-near': 2, 'dash-w6b-far': 2, 'dash-w6b-mid': 2, 'dash-w6b-near': 2, 'dash-w4b-sky': 2, 'dash-sky-noon': 2, 'dash-camel-run': 2, 'dash-ride-yehuda': 2, 'dash-ride-ari': 2, 'dash-ride-mendel': 2, 'dash-ride-tzvi': 2 };
+    'dash-w1b-far': 2, 'dash-w1b-mid': 2, 'dash-w1b-near': 2, 'dash-w2b-far': 2, 'dash-w2b-mid': 2, 'dash-w2b-near': 2, 'dash-w3b-far': 2, 'dash-w3b-mid': 2, 'dash-w3b-near': 2, 'dash-w4b-far': 2, 'dash-w4b-mid': 2, 'dash-w4b-near': 2, 'dash-w5b-far': 2, 'dash-w5b-mid': 2, 'dash-w5b-near': 2, 'dash-w6b-far': 2, 'dash-w6b-mid': 2, 'dash-w6b-near': 2, 'dash-w4b-sky': 2, 'dash-sky-noon': 2, 'dash-camel-run': 2, 'dash-ride-yehuda': 2, 'dash-ride-ari': 2, 'dash-ride-mendel': 2, 'dash-ride-tzvi': 2,
+    /* order 7: walls, the rooms behind the doors, animals, treasure, the Great Gates, world openings, the storm (slices joined = the ordered size) */
+    'dash-wall-stone': 2, 'dash-wall-red': 2, 'dash-wall-wood': 2, 'dash-door-rooms': 2, 'dash-gazelle-run': 3, 'dash-hawk-fly': 3, 'dash-critters': 3, 'dash-birds': 2, 'dash-treasure': 3,
+    'dash-great-gate-1': 2, 'dash-great-gate-2': 2, 'dash-great-gate-3': 2, 'dash-open-w1': 2, 'dash-open-w2': 2, 'dash-open-w3': 2, 'dash-open-w4': 2, 'dash-open-w5': 2, 'dash-open-w6': 2,
+    'dash-sandstorm': 2, 'dash-storm-near': 2 };
   /* each runner's sheets (order 2): run = 10 frames of one stride in a row (both slices joined), moves = 6 frames (lean left, lean right, take-off,
      in the air, landing, cheering to us); [frame width, frame height, the boy's usual height in it] in app-ready pixels; every frame stands on its bottom edge */
   /* order 6: the camel (6 frames) and each boy riding (2 frames: holding on, cheering); [frame width, frame height, usual height] */

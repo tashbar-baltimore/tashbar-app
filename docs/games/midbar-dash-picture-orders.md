@@ -145,5 +145,26 @@ Checked against the order and the picture rules: the four boys are the same cast
 
 Next: add them to `ART` in data.js (`'dash-camel-run': 2`, `'dash-ride-<runner>': 2`) and use them in place of `camelTex`.
 
-## Order 7 (sent 2026-12-01 night, "as much graphics and pictures as you can, as much movement, as much variety") · status: SENT, waiting
+## Order 7 (sent 2026-12-01 night, "as much graphics and pictures as you can, as much movement, as much variety") · status: ARRIVED 2026-12-01, in the library
 20 pictures, sent the same way: the walls the doors stand in (`dash-wall-stone`, `dash-wall-red`, `dash-wall-wood`, seamless tiles), what is behind the doors (`dash-door-rooms`: a treasure room and a spring garden for the right door, a dusty storeroom and an empty room for a wrong one), animals for movement (`dash-gazelle-run` 6 frames, `dash-hawk-fly` 6 frames, `dash-critters` 6 small desert animals, `dash-birds` 4 flocks), `dash-treasure` (chest closed and open, lantern, water skin, scroll, golden key), the Great Gates of Worlds 1–3 (`dash-great-gate-1/2/3`), a big opening picture for every world (`dash-open-w1` … `w6`, 1920×1080), and the storm (`dash-sandstorm`, `dash-storm-near`). No people in any of them; no writing; no religious symbols. Until they arrive the game draws walls, rooms and birds in code; each picture is used as soon as it is in the art library.
+
+### What arrived (2026-12-01: all 20)
+Checked each against the order and the picture rules, zoomed on a coloured background: no people, no writing (the plates above the doors of the three Great Gates are blank), no religious symbols, crosses, statues or carved faces (round arches and plain banners and flags only). Every file came at the ordered size. Converted with nothing cropped or scaled: the slices joined are exactly the ordered size, so the game can cut them on its grid. Transparent pictures had the colour fringe and the faint haze cleaned; the two storm pictures kept their soft see-through edges.
+
+| # | File | Status | Notes |
+|---|---|---|---|
+| 1 | dash-wall-stone | in the library | 2048 × 512, 2 slices of 1024. The faint white haze in the sky area removed. The left and right edges join with no break, but the artist blended the join: two copies side by side show a smudged block about 100 px wide at the join. |
+| 2 | dash-wall-red | in the library | 2048 × 512, 2 slices. Joins with no break; the join is a mirrored, slightly smudged stretch of rock. |
+| 3 | dash-wall-wood | in the library | 2048 × 512, 2 slices. Joins with no break, but the pointed log tops are doubled and ghosted for about 150 px at the join (easy to see). A redo with a true repeating log pattern would fix it. |
+| 4 | dash-door-rooms | in the library | 2048 × 768, opaque, 2 slices of 1024 (cells 1–2, 3–4). Treasure room, spring garden, dusty storeroom with sand pouring in, empty stone room with a tumbleweed; nothing frightening. |
+| 5 | dash-gazelle-run | in the library | 3072 × 512, 3 slices of 1024 (2 frames each). |
+| 6 | dash-hawk-fly | in the library | 3072 × 512, 3 slices of 1024. |
+| 7 | dash-critters | in the library | 3072 × 512, 3 slices. A small stray patch of sand under the lizard cell removed. |
+| 8 | dash-birds | in the library | 2048 × 512, 2 slices of 1024 (2 cells each). Tiny far birds in each flock. |
+| 9 | dash-treasure | in the library | 3072 × 512, 3 slices. A pale square glow behind some objects removed. The scroll has no writing. |
+| 10–12 | dash-great-gate-1/2/3 | in the library | Full 2048 × 1024 (not scaled down), 2 slices of 1024 × 1024 each. Plates blank. Gate 3 has a short plank bridge with rope rails in front of it. |
+| 13–18 | dash-open-w1 … w6 | in the library | 1920 × 1080, opaque, 2 slices of 960. They look upscaled: soft, with little fine detail when seen full screen. No people. The fort in w3 is stone, not wood. |
+| 19 | dash-sandstorm | in the library | 2048 × 1024, 2 slices. Soft edges kept. |
+| 20 | dash-storm-near | in the library | 2048 × 512, 2 slices. Soft and see-through (greyish on a dark background). The band thins to almost nothing at the left and right ends, so a gap shows at the join when it repeats. |
+
+Also added to `ART` in data.js; the game uses each picture when its code draws it.
