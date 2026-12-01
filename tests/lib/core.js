@@ -190,7 +190,9 @@ async function page(pg, rep) {
     if (!u.bad.length) oks.push('TLCORE.upgrade: an existing skill gets a One Bite lesson with its questions untouched; a skill with no lesson, and a second upgrade, are refused and named');
   }
   try { const rk = await require('./corereadkinds.js')(pg); rk.fails.forEach(f => fails.push(f)); rk.oks.forEach(o => oks.push(o)); } catch (e) { fail('read and proof kinds crashed: ' + String(e).slice(0, 200)); }
+  try { const sm = await require('./showmefirst.js')(pg); sm.fails.forEach(f => fails.push(f)); sm.oks.forEach(o => oks.push(o)); } catch (e) { fail('Show me first crashed: ' + String(e).slice(0, 200)); }
   try { const cs = await require('./calmshow.js')(pg); cs.fails.forEach(f => fails.push(f)); cs.oks.forEach(o => oks.push(o)); } catch (e) { fail('Calm celebrations crashed: ' + String(e).slice(0, 200)); }
+  try { const hf = await require('./howfold.js')(pg); hf.fails.forEach(f => fails.push(f)); hf.oks.forEach(o => oks.push(o)); } catch (e) { fail('Phone How to do it fold crashed: ' + String(e).slice(0, 200)); }
   if (!fails.length) oks.push('core skills (page): ' + got.mine.length + ' core lesson(s) loaded, no clash' + (notYet.length ? '; listed, no lesson yet (hidden from boys): ' + notYet.length : ''));
   return { fails, oks };
 }
