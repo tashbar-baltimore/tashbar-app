@@ -58,7 +58,8 @@
   else if(G.sort==='active') L.sort(function(a,b){ return activeN(b)-activeN(a)||a.name.localeCompare(b.name); });
   else if(G.sort==='quiet') L.sort(function(a,b){ return activeN(a)-activeN(b)||a.name.localeCompare(b.name); });
   L.sorted=!!G.sort; return L; }
- function nameBtn(b){ return '<th class="pg-nm"><button data-pp="boy" data-id="'+esc(b.id)+'">'+esc(b.name)+'</button></th>'; }
+ var PFT={going:'Pathfinder: in progress',core:'Pathfinder: core done',complete:'Pathfinder: complete'};   /* the classic grid's Pathfinder column (STAFF-FEATURES row 26), as a small line under his name */
+ function nameBtn(b){ var p=G.tab==='gs'&&b.pf&&PFT[b.pf.dot]; return '<th class="pg-nm"><button data-pp="boy" data-id="'+esc(b.id)+'">'+esc(b.name)+'</button>'+(p?'<small style="display:block;font-weight:600;color:var(--mut);font-size:12px">'+esc(p)+(b.pf.alert?' · needs a look':'')+'</small>':'')+'</th>'; }
  function ago(t){ if(!t) return '—'; var m=Math.round((Date.now()-t)/60000); return m<2?'now':m<60?m+' min ago':new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
  function pct(a,b){ return b?Math.round(a/b*100)+'%':'—'; }
 
