@@ -24,6 +24,7 @@ const isK=p=>!!p&&(p.c==='LK'||/^(LK|HEB)\./.test(String(p.id||'')));
 const inK=()=>(A.view==='play'&&isK(A.play))||Date.now()-(OH.kAt||0)<20000;
 const HEB='אבגדהוזחטיכלמנסעפצקרשת';
 const wide=()=>innerWidth>=900;
+const LZ=()=>{ try{ return !!(window.tlCalm&&window.tlCalm()); }catch(e){ return false; } };   /* COINS OFF THE LESSON (OneBite.html): in a lesson the light stays in the Olam Haba column; nothing crosses the lesson */
 const QZ=()=>{ try{ return !!(window.tlQuiet&&window.tlQuiet()); }catch(e){ return false; } };   /* QUIET MODE (issue #469, OneBite.html): the effort still counts; no light show, surge or chime */
 function ohb(){ const st=A.st; if(!st) return null; const o=st.ohb=st.ohb||{d:'',t:0,k:0,L:0}; if(o.d!==today()){ o.d=today(); o.t=0; o.k=0; } return o; }
 function glow(){ const o=ohb(); if(!o) return .15; return Math.min(1,.15+Math.sqrt(o.t+o.k*5)/14); }
@@ -130,14 +131,15 @@ const SAY={retry:[['לְפוּם צַעֲרָא אַגְרָא','According to th
  steady:[[null,'Steady work. Your Olam Haba keeps growing! ☁️'],[null,'Every try adds light ✨']],
  ksteady:[['תַּלְמוּד תּוֹרָה כְּנֶגֶד כֻּלָּם','Learning Torah is the greatest of all!'],['לְפוּם צַעֲרָא אַגְרָא','According to the effort is the reward!']],
  done:[[null,'Lesson finished! Your Olam Haba is shining ✨']], kdone:[['אַשְׁרֶיךָ','Torah lesson finished! Your Olam Haba is shining ✨']]};
-function say(kind,custom){ if(QZ()) return; if(!custom&&Date.now()-OH.surgeAt<2600) return; OH.surgeAt=Date.now(); const L=SAY[kind]||SAY.steady, x=custom||L[Math.floor(Math.random()*L.length)];
+function say(kind,custom){ if(QZ()||LZ()) return; if(!custom&&Date.now()-OH.surgeAt<2600) return; OH.surgeAt=Date.now(); const L=SAY[kind]||SAY.steady, x=custom||L[Math.floor(Math.random()*L.length)];
  document.querySelectorAll('.ohsay').forEach(e=>e.remove()); const s=document.createElement('div'); s.className='ohsay'; s.setAttribute('role','status'); s.innerHTML=(x[0]?`<b>${x[0]}</b>`:'')+x[1];
  if(!wide()){ s.style.right='54px'; s.style.top='70px'; } document.body.appendChild(s);
  if(!RM()) s.animate([{opacity:0,transform:'translateX(12px) scale(.9)'},{opacity:1,transform:'none',offset:.12},{opacity:1,offset:.85},{opacity:0}],{duration:3400,fill:'both'}).onfinish=()=>s.remove(); else setTimeout(()=>s.remove(),3400); }
-function surge(kind,k){ if(QZ()) return; pulse('surge'); beam(); if(k) setTimeout(beam,250); fly(k?28:6,k,true,k?600:1000); if(k) niggun(); else chime(true); say(kind); shower(k);
+function surge(kind,k){ if(QZ()) return; if(LZ()){ pulse('surge'); return; } pulse('surge'); beam(); if(k) setTimeout(beam,250); fly(k?28:6,k,true,k?600:1000); if(k) niggun(); else chime(true); say(kind); shower(k);
  const S=OH.sky; if(S&&!RM()){ S.classList.remove('flash'); void S.offsetWidth; S.classList.add('flash'); setTimeout(()=>S.classList.remove('flash'),1000); } }
 /* one effort. Kodesh is DRAMATICALLY more: 5x the weight, ~5x the light, surges twice as often. */
 function effort(k,ok,src,counter){ const o=ohb(); if(!o) return; o.t+=1; if(k){ o.k+=1; OH.kAt=Date.now(); } o.L=(o.L||0)+(k?6:1); OH.hits.push(Date.now()); if(k) OH.hits.push(Date.now(),Date.now()); paint(); if(QZ()) return;
+ if(LZ()){ rise(k?12:2,k); if(k) pulse('surge'); if(milestone(o.t)) setTimeout(()=>{ try{ sunrise(k,'Your effort today'); }catch(e){} },1300); OH.miss=!ok; return; }
  fly(k?(ok?6:4):1,k,ok,k?650:1300,src); try{ comet(k,ok,src); }catch(e){} rise(k?12:2,k); if(k) pulse('surge');
  if(milestone(o.t)) setTimeout(()=>{ try{ sunrise(k,'Your effort today'); }catch(e){} },1300);
  const n=counter;
@@ -159,7 +161,7 @@ setInterval(watchEv,500);
 /* v197: a small door for the other boy add-ons (TorahPlus: davening; RebbePick: Torah moments) */
 window.tlOH={
  effort:(k,ok,src)=>{ try{ effort(!!k,ok!==false,src||null,++evN); }catch(e){} },
- surge:(k,heb,en)=>{ try{ if(QZ()) return; pulse('surge'); beam(); if(k) setTimeout(beam,250); fly(k?28:6,!!k,true,k?600:1000); if(k) niggun(); else chime(true); shower(!!k); if(en) say('x',[heb||null,en]); const S=OH.sky; if(S&&!RM()){ S.classList.remove('flash'); void S.offsetWidth; S.classList.add('flash'); } }catch(e){} },
+ surge:(k,heb,en)=>{ try{ if(QZ()) return; if(LZ()){ pulse('surge'); return; } pulse('surge'); beam(); if(k) setTimeout(beam,250); fly(k?28:6,!!k,true,k?600:1000); if(k) niggun(); else chime(true); shower(!!k); if(en) say('x',[heb||null,en]); const S=OH.sky; if(S&&!RM()){ S.classList.remove('flash'); void S.offsetWidth; S.classList.add('flash'); } }catch(e){} },
  torah:(by)=>{ try{ const o=ohb(); if(o){ o.L+=20; o.k+=3; OH.kAt=Date.now(); } paint(); window.tlOH.surge(true,'רֶגַע שֶׁל תּוֹרָה','A Torah moment from '+(by||'your rebbe')+'! ✨'); setTimeout(()=>{ shower(true); beam(); },900); }catch(e){} }
 };
 /* level checks run in their own embedded window: each answer there sends {tlCheck:1, effort:1, ok} (PlacementPage.html). Accept it only
@@ -267,7 +269,7 @@ function link(a,b){ const T=target(); if(!T) return; const L=document.createElem
 let sunAt=0;
 function nextPearl(){ const o=ohb(); if(!o) return 0; o.P=Array.isArray(o.P)?o.P:[]; const i=PEARLS.findIndex((_,j)=>o.P.indexOf(j)<0); const pick=i>=0?i:(o.pn=((o.pn||0)+1)%PEARLS.length); if(i>=0) o.P.push(i); return pick; }
 function busyScreen(){ return !!(document.getElementById('tchb')||document.querySelector('.strec')||document.querySelector('.ohsheet')||document.getElementById('kkov')||(typeof A!=='undefined'&&A.overlay)); }
-function sunrise(k,why,tries,force){ tries=tries||0; if(!shown()||QZ()) return; if(busyScreen()&&tries<40){ setTimeout(()=>sunrise(k,why,tries+1,force),800); return; }
+function sunrise(k,why,tries,force){ tries=tries||0; if(!shown()||QZ()) return; if(LZ()){ setTimeout(()=>sunrise(k,why,tries,force),1500); return; }   /* waits for the end of the lesson */ if(busyScreen()&&tries<40){ setTimeout(()=>sunrise(k,why,tries+1,force),800); return; }
  if(Date.now()-sunAt<(force?8000:20000)) return; sunAt=Date.now(); css2(); const T=target(); const pi=nextPearl(), P=PEARLS[pi]; const o=ohb(); const newOne=o&&o.P.length&&o.P[o.P.length-1]===pi;
  if(!RM()){ const sun=document.createElement('div'); sun.className='oh2sun'; document.body.appendChild(sun); sun.animate([{opacity:0,transform:'translateY(30%)'},{opacity:1,transform:'translateY(0)',offset:.3},{opacity:1,offset:.7},{opacity:0}],{duration:4200,easing:'ease-out'}).onfinish=()=>sun.remove();
   const W=innerWidth, H=innerHeight, N=k?70:46;

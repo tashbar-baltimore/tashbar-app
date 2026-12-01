@@ -28,6 +28,9 @@
    PLACEMENT: never stays on the work. Lessons: in the One Bite header / the top strip / the side margin (see place()). Anywhere else,
    and on a scrolled phone: the meter drops down to catch the money for a moment, then slides away. Taps always pass through everything
    here (pointer-events none). Pop-ups stay above the meter in lessons. Not on staff screens (this add-on is the boy's page only).
+   COINS OFF THE LESSON (HoS 2026-12-01, OneBite.html window.tlCalm): while a lesson is on the screen, 2-4 do NOT play on the screen. A right
+   answer plays the ching and the meter's pile goes up with a short glow on the meter only; the meter never drops down over the work. The
+   coins he earned rain into the meter on the Done screen (doneShow), and the cash in shows YOU EARNED IT! there. tests/lib/calmcoins.js.
    Reduced motion: no flying, spinning, sweeping or rain; the numbers and the pile still change.
    Loaded after OneBiteMoney (registered in Photos.js AND Speed.js). No double slash in this file. */
 (function(){
@@ -48,6 +51,7 @@ body.ob-on > #tlms-fx{ display:block !important; }
   color:#5B3A00; font:900 21px/1 var(--display,system-ui),system-ui,sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap;
   opacity:0; visibility:hidden; transition:opacity .25s, box-shadow .3s, border-color .3s, scale .4s cubic-bezier(.3,1.5,.5,1); will-change:transform; transform-origin:50% 0; }
 #tlms.on{ opacity:1; visibility:visible; }
+#tlms.on.off{ visibility:hidden; transition:none; }   /* in a lesson with no room for it: out of sight at once (it never slides over the work) */
 #tlms.up{ z-index:${HI}; }
 #tlms.peek{ transition:opacity .25s, box-shadow .3s, border-color .3s, scale .4s, transform .38s cubic-bezier(.3,1.35,.5,1); }
 #tlms .tc{ width:32px; height:32px; perspective:120px; flex:none; }
@@ -75,6 +79,8 @@ body.ob-on > #tlms-fx{ display:block !important; }
 #tlms.jump{ animation:tlmsJump .8s cubic-bezier(.3,1.5,.5,1); }
 @keyframes tlmsBump{ 0%{ translate:0 0; } 35%{ translate:0 4px; filter:brightness(1.25); } 100%{ translate:0 0; } }
 @keyframes tlmsJump{ 0%{ translate:0 0; rotate:0deg; } 25%{ translate:0 10px; rotate:-4deg; filter:brightness(1.35); } 55%{ translate:0 -2px; rotate:3deg; } 100%{ translate:0 0; rotate:0deg; } }
+#tlms.glow{ animation:tlmsGlow .6s ease-out; }
+@keyframes tlmsGlow{ 0%{ box-shadow:0 4px 0 #C9961C,0 0 0 0 rgba(253,224,71,.9); filter:brightness(1.18); } 100%{ box-shadow:0 4px 0 #C9961C,0 0 0 9px rgba(253,224,71,0); filter:none; } }
 #tlms.h1{ border-color:#F59E0B; box-shadow:0 4px 0 #C9961C,0 0 0 4px rgba(253,224,71,.55),0 8px 22px rgba(245,158,11,.45); }
 #tlms.h2{ border-color:#F97316; box-shadow:0 4px 0 #C2410C,0 0 0 5px rgba(251,146,60,.6),0 0 26px rgba(249,115,22,.65); }
 #tlms.h3{ border-color:#EF4444; box-shadow:0 4px 0 #B91C1C,0 0 0 6px rgba(248,113,113,.6),0 0 34px rgba(239,68,68,.7); }
@@ -105,7 +111,7 @@ body.tlms-onbite #app .obm-chip{ display:none !important; }
 .tlms-ban.cash{ background:linear-gradient(135deg,#86EFAC,#22C55E 55%,#15803D); box-shadow:0 10px 0 #14532D,0 18px 40px rgba(21,128,61,.5),0 0 60px rgba(134,239,172,.8); -webkit-text-stroke:2px #14532D; text-shadow:0 4px 0 #14532D; }
 .tlms-ban.cash small{ color:#F0FDF4; }
 @media (max-width:480px){ #tlms{ height:36px; font-size:18px; gap:6px; padding:0 10px 0 4px; } #tlms .tc{ width:28px; height:28px; } #tlms .n{ font-size:15px; } .tlms-slot{ height:36px; } .tlms-ban{ padding:10px 18px; } }
-@media (prefers-reduced-motion:reduce){ #tlms .tc i,#tlms.whirl .tc i,.tlms-fly i{ animation:none; } #tlms .od .d s{ transition:none; } #tlms.bump,#tlms.jump,#tlms .n.pop,#tlms .pile i.new,#tlms.h2::after,#tlms.h3::after{ animation:none; } }
+@media (prefers-reduced-motion:reduce){ #tlms.glow{ animation:none; } #tlms .tc i,#tlms.whirl .tc i,.tlms-fly i{ animation:none; } #tlms .od .d s{ transition:none; } #tlms.bump,#tlms.jump,#tlms .n.pop,#tlms .pile i.new,#tlms.h2::after,#tlms.h3::after{ animation:none; } }
 `; document.head.appendChild(s); }
 
 const money=v=>{ try{ if(typeof fmt==='function') return fmt(v); }catch(e){} return '$'+(Math.round((Number(v)||0)*100)/100).toFixed(2); };
@@ -147,7 +153,7 @@ function setPile(added,unit){ const m=meter(), p=m.querySelector('.pile'), n=m.q
   if(added&&!RM){ const t=unit==='star'?sn:n; t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); } }
 function resetPile(){ S.coins=0; S.stars=0; S.streak=0; setPile(false); setHeat(); }
 
-function setHeat(){ const m=meter(), h=S.streak>=8?3:S.streak>=5?2:S.streak>=3?1:0; if(h===S.heat) return; S.heat=h; m.classList.remove('h1','h2','h3'); if(h) m.classList.add('h'+h); }
+function setHeat(){ const m=meter(), h=playing()&&calm()?0:S.streak>=8?3:S.streak>=5?2:S.streak>=3?1:0; if(h===S.heat) return; S.heat=h; m.classList.remove('h1','h2','h3'); if(h) m.classList.add('h'+h); }
 function kick(cls){ const m=meter(); if(RM&&cls!=='whirl') return; m.classList.remove(cls); void m.offsetWidth; m.classList.add(cls); }
 
 /* where the meter sits, so it never stays on the work:
@@ -174,7 +180,9 @@ function place(){ const m=document.getElementById('tlms'); if(!m) return; const 
     else if(innerWidth-skyW()-c.right>=w+24){ mode='side'; x=c.right+12; y=10; }
     else mode='peek'; }
   else mode='peek';
-  if(mode==='peek'){ x=midX(w); if(!pl) x=Math.max(8,Math.min(x,innerWidth-w-112)); y=now<S.peek?8:-h-24; }   /* off the top-right Done / menu buttons of a game window */
+  const off=(mode==='peek'||mode==='top')&&pl&&calm();   /* 'top' floats over a page that scrolls under it */ if(m.classList.contains('off')!==off) m.classList.toggle('off',off);
+  if(off){ mode='peek'; x=midX(w); y=-h-24; }   /* in a lesson the counter never drops down over the work */
+  else if(mode==='peek'){ x=midX(w); if(!pl) x=Math.max(8,Math.min(x,innerWidth-w-112)); y=now<S.peek?8:-h-24; }   /* off the top-right Done / menu buttons of a game window */
   m.classList.toggle('peek',mode==='peek'); m.classList.toggle('up',now<S.peek||!pl);
   S.pos={x:Math.round(x),y:Math.round(mode==='peek'?8:y),mode};
   const tf='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'; if(m.dataset.tf!==tf){ m.dataset.tf=tf; m.style.transform=tf; } }   /* write only on a change: the page stays quiet (K-1 rule) */
@@ -183,13 +191,14 @@ function peek(ms){ S.peek=Math.max(S.peek||0,Date.now()+ms); place(); setTimeout
 function target(){ const m=document.getElementById('tlms'); if(!m||!m.classList.contains('on')||!S.pos) return null; const c=m.querySelector('.tc'); return {x:S.pos.x+c.offsetLeft+c.offsetWidth/2,y:S.pos.y+c.offsetTop+c.offsetHeight/2}; }
 MS.target=target;
 /* the Sky Vault (HomePlus) asks where the bank is: the meter drops into view for the whole show and the money lands in it */
-MS.bank=function(){ if(!playing()) return null; meter(); const c=(A.play&&A.play.combo)||1; peek(c>=8?3000:c>=5?2300:1900); const t=target(); return t?[t.x,t.y,document.getElementById('tlms')]:null; };
+MS.bank=function(){ if(!playing()||calm()) return null; meter(); const c=(A.play&&A.play.combo)||1; peek(c>=8?3000:c>=5?2300:1900); const t=target(); return t?[t.x,t.y,document.getElementById('tlms')]:null; };
 
 /* after every draw: One Bite gets the reserved slot (in place of the small money chip); a new lesson starts a new pile */
 function dress(){ if(!A.st) return; meter(); fx();
   if(S.sid!==A.st.id){ S.sid=A.st.id; S.shown=bal(); setOd(S.shown,true); resetPile(); }
-  if(A.view==='play'&&A.play!==S.playRef){ S.playRef=A.play; resetPile(); S.misses=A.play?A.play.misses||0:0; }
+  if(A.view==='play'&&A.play!==S.playRef){ S.playRef=A.play; resetPile(); S.misses=A.play?A.play.misses||0:0; S.doneShow=false; }
   if(A.view==='result'&&S.playRef&&!S.linger){ S.linger=Date.now()+10000; }   /* the end screen: stay for the cash in */
+  if(A.view==='result'&&S.playRef&&!S.doneShow){ S.doneShow=true; setTimeout(doneShow,350); }
   if(A.view==='play') S.linger=0;
   document.body.classList.toggle('tlms-onbite',onBite());
   if(onBite()) document.querySelectorAll('#app .ob-head .ob-mid').forEach(mid=>{ if(mid.querySelector('.tlms-slot')) return;
@@ -250,11 +259,13 @@ function land(unit){ const t=target(); if(unit==='star') S.stars++; else S.coins
    o = { unit:'coin'|'star', x, y (where he tapped), first:true/false (right on the first try), miss: the streak broke before this one,
          quiet: one coin only (the Sky Vault is already raining money in the lesson player) } */
 let lastTap=null, tapAt=0, tapXY=null;
+function calm(){ try{ return !!(window.tlCalm&&window.tlCalm()); }catch(e){ return false; } }   /* COINS OFF THE LESSON (OneBite.html): in a lesson only the ching and the counter */
 function quiet(){ try{ return !!(window.tlQuiet&&window.tlQuiet()); }catch(e){ return false; } }   /* QUIET MODE (issue #469, OneBite.html): no show at all; the server still pays */
 function win(o){ o=o||{}; const now=Date.now(); if(quiet()){ S.last=now; S.lastWin=now; return; } if(now-S.last<150) return; const quick=now-S.last<600; S.last=now; S.lastWin=now; meter(); fx();   /* quick: answers faster than a boy taps (one coin, no banner) */
   const unit=o.unit==='star'?'star':'coin';
   if(o.miss) S.streak=0; S.streak++; setHeat();
   let x0=o.x, y0=o.y; if(x0==null){ x0=innerWidth/2; y0=innerHeight*.55; } y0=Math.max(70,Math.min(innerHeight-40,y0));
+  if(playing()&&calm()){ if(unit==='star') S.stars++; else S.coins++; setPile(true,unit); clink(S.streak); kick('glow'); return; }   /* the ching, the counter ticks up and glows; nothing on the lesson */
   const n=(o.quiet||quick)?1:3+Math.min(5,Math.floor(S.streak/2));
   peek(1700+n*110+(o.quiet?0:400));
   if(RM||!target()){ if(unit==='star') S.stars++; else S.coins++; setPile(true,unit); clink(S.streak); return; }
@@ -285,7 +296,7 @@ function onRight(){ if(!playing()) return;
 MS.right=onRight;
 
 /* ---------- EVERY TAP: a sparkle under his finger ---------- */
-function tapFx(x,y){ if(RM||full()||quiet()) return; const L=fx(), r=document.createElement('div'); r.className='tlms-tap'; L.appendChild(r);
+function tapFx(x,y){ if(RM||full()||quiet()||calm()) return; const L=fx(), r=document.createElement('div'); r.className='tlms-tap'; L.appendChild(r);
   r.animate([{transform:'translate('+(x-7)+'px,'+(y-7)+'px) scale(.5)',opacity:1},{transform:'translate('+(x-7)+'px,'+(y-7)+'px) scale(3.2)',opacity:0}],{duration:450,easing:'ease-out',fill:'both'}).onfinish=()=>r.remove();
   sparks(x,y,5,null,14); }
 document.addEventListener('pointerdown',e=>{ lastTap=e.target; tapAt=Date.now(); tapXY={x:e.clientX,y:e.clientY}; try{ if(A.st&&document.body.contains(fx())) tapFx(e.clientX,e.clientY); }catch(x){} },true);
@@ -330,11 +341,19 @@ function watchBB(){ const X=window.BBX; if(!X||!X.open){ S.bbOk=-1; S.bbMiss=-1;
   S.bbOk=ok; S.bbMiss=ms; }
 
 /* ---------- CASH IN: the saved balance came back higher ---------- */
-function cashIn(from,to){ if(quiet()){ S.coins=0; S.stars=0; S.streak=0; setHeat(); setPile(false); S.shown=to; setOd(to,true); return; } const d=Math.round((to-from)*100)/100; S.cashUntil=Date.now()+5200; peek(5000);
+function cashIn(from,to){ if(quiet()){ S.coins=0; S.stars=0; S.streak=0; setHeat(); setPile(false); S.shown=to; setOd(to,true); return; } if(playing()&&calm()){ S.shown=to; setOd(to,false); kick('glow'); chaChing(); return; }   /* paid in the middle of a lesson: the digits roll up, the ching, no show on the lesson */
+  const d=Math.round((to-from)*100)/100; S.cashUntil=Date.now()+5200; peek(5000);
   const pile=S.coins, t=target();
   if(t&&!RM){ for(let k=0;k<Math.min(10,Math.max(4,pile));k++){ setTimeout(()=>{ const t2=target(); if(!t2) return; sparks(t2.x,t2.y,5,k%2?'#4ADE80':'#FDE047'); clink(k); if(S.coins>0){ S.coins--; setPile(false); } },k*110); }
     banner('+'+money(d),'YOU EARNED IT!','cash'); rain(Math.min(30,10+Math.round(d)),'coin'); fanfare(true); }
   setTimeout(()=>{ S.coins=0; S.stars=0; S.streak=0; setHeat(); setPile(false); S.shown=to; setOd(to,false); kick('jump'); kick('whirl'); chaChing(); const t3=target(); if(t3){ sparks(t3.x,t3.y,22,'#4ADE80',50); ring(t3.x,t3.y,8); } },RM?0:Math.min(10,Math.max(4,pile))*110+500); }
+
+/* ---------- DONE: the big celebration moved here from the lesson (HoS 2026-12-01). The coins he earned in the lesson rain into the counter,
+   a fanfare, and the counter jumps; the cash in (above) shows YOU EARNED IT! with the real amount when the server's balance arrives. ---------- */
+function doneShow(){ try{ if(A.view!=='result'||quiet()||!A.st) return; const r=A.res, ok=r&&(r.outcome==='mastered'||r.outcome==='replayok'||r.outcome==='bosswin'); if(!ok) return;
+  const n=S.coins+S.stars; if(!n) return; const unit=S.coins?'coin':'star'; S.linger=Math.max(S.linger,Date.now()+6000); peek(3200);
+  setTimeout(()=>{ if(A.view!=='result') return; fanfare(n>=5); kick('jump'); rain(Math.min(24,6+n*2),unit,()=>kick('whirl')); },250); }catch(e){} }
+MS.doneShow=doneShow;
 
 /* hooks: draw */
 const _r=render; render=function(){ const out=_r.apply(this,arguments); try{ dress(); }catch(e){ console.warn('MoneyShow',e); } return out; }; window.render=render;

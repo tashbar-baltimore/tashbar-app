@@ -269,6 +269,7 @@ function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='m
 /* ---------- take over the start ---------- */
 const _sm=startMission;
 startMission=function(c,id,kind){
+  try{ calmHooks(); }catch(e){}
   const want=live(id,kind)&&!(A.st&&A.st.obOff);
   const out=_sm.apply(this,arguments);
   try{ const p=A.play;
@@ -292,6 +293,26 @@ const _ov=overlay; overlay=function(inner){ const p=P(); if(p&&!/quit-yes/.test(
 /* calm: no confetti flying across the work during a bite (the right-answer sound and the green check stay) */
 if(typeof burst==='function'){ const _bu=burst; burst=function(){ if(P()||(A.view==='result'&&OB.res&&OB.res.live)) return; return _bu.apply(this,arguments); }; window.burst=burst; }
 
+/* ---------- COINS OFF THE LESSON (HoS 2026-12-01: "there's a certain sense of like, I just did something and there's a ching. I'm happy if you
+   want to move it off the screen in whatever way you want to do it") ----------
+   While a lesson is on the screen (the lesson player and One Bite, every subject, its activities and its Show me questions): a right answer plays
+   the "ching" and the money counter in the top bar ticks up with a short glow ON THE COUNTER ONLY. Nothing flies, pops or sweeps over the
+   lesson: no flying coins, FIRST TRY!, streak banners, KEEP IT GOING, coin jar, sky vault, combo bonus, confetti, bursts, Olam Haba beams,
+   comets or words, store pets or fireworks, finger trails or tap blasts. The big celebration (coins raining into the counter, LEVEL CLEAR,
+   stars, the earned total, YOU EARNED IT!) plays on the Done screen, where nothing else is happening. Outside lessons (canteen, store, map,
+   home, the game windows) nothing changes. window.tlCalm() says whether a lesson is on the screen; MoneyShow, OlamHaba, HomePlus, StoreKid,
+   ShMoney and OneBiteMoney ask it. Quiet lessons stay fully quiet (no ching either); solemn ones show no money at all. DISPLAY ONLY.
+   tests/lib/calmcoins.js checks it at 1366 x 768 and 390 x 844. */
+function tlCalm(){ try{ return A.view==='play'&&!!A.play&&!document.body.classList.contains('k1-mode'); }catch(e){ return false; } }
+window.tlCalm=tlCalm;
+let calmHooked=false;
+function calmHooks(){ if(calmHooked) return; calmHooked=true;   /* on the first lesson, so the wrappers sit outside the add-ons that made them */
+  const hush=n=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(){ if(tlCalm()) return; return f.apply(this,arguments); }; };
+  ['confetti','tlComboBonus','tlSplash'].forEach(hush);
+  if(typeof burst==='function'){ const _b3=burst; burst=function(){ if(tlCalm()) return; return _b3.apply(this,arguments); }; window.burst=burst; }
+  const fo=window.tlFxOff; window.tlFxOff=function(){ if(tlCalm()) return true; try{ return typeof fo==='function'?fo.apply(this,arguments):false; }catch(e){ return false; } };   /* finger trails and tap blasts rest during a lesson */
+}
+
 /* ---------- QUIET MODE (HoS 2026-12-01, issue #469: "That's very sensitive, and it should be on quiet mode") ----------
    A lesson turns it on with quiet:true in its ONE_BITE entry (the Holocaust; the Crusades and the Rhineland in 1096). While a quiet lesson
    is on the screen (its activities, its questions, its Done screen, and 15 s after he leaves it, while the money arrives): no flying coins,
@@ -303,7 +324,7 @@ const QZ={until:0,on:false,hp:null,hooked:false};
 function quietId(id){ const b=window.ONE_BITE[String(id||'')]; return !!(b&&(b.quiet===true||b.solemn===true)); }   /* a solemn lesson is always quiet too */
 function quietLive(){ try{ const p=A.play; if(A.view==='play'&&p&&(quietId(p.id)||(p.ob&&p.ob.bite&&(p.ob.bite.quiet===true||p.ob.bite.solemn===true)))) return true;
   if(A.view==='result'&&A.res&&quietId(A.res.id)) return true; }catch(e){} return false; }
-function tlQuiet(){ if(quietLive()){ QZ.until=Date.now()+15000; return true; } return A.view!=='play'&&Date.now()<QZ.until; }
+function tlQuiet(){ if(quietLive()){ QZ.until=Date.now()+15000; return true; } return A.view!=='play'&&!(A.view==='result'&&A.res&&!quietId(A.res.id))&&Date.now()<QZ.until; }   /* the Done screen of a lesson that is not quiet gets its show */
 window.tlQuiet=tlQuiet; OB.quietId=quietId;
 const QZ_CSS='body.tl-quiet #tlms,body.tl-quiet #tlms-fx,body.tl-quiet #fx>*,body.tl-quiet .floater,body.tl-quiet .svx,body.tl-quiet .hpcoin,body.tl-quiet .hpcash,'+
   'body.tl-quiet .hpbanner,body.tl-quiet .hpflash,body.tl-quiet #hpjar,body.tl-quiet .obm-coin,body.tl-quiet .ohp,body.tl-quiet .ohbeam,body.tl-quiet .ohsay,'+

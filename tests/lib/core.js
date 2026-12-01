@@ -214,6 +214,7 @@ async function page(pg, rep) {
   try { const rk = await require('./corereadkinds.js')(pg); rk.fails.forEach(f => fails.push(f)); rk.oks.forEach(o => oks.push(o)); } catch (e) { fail('read and proof kinds crashed: ' + String(e).slice(0, 200)); }
   try { const sm = await require('./showmefirst.js')(pg); sm.fails.forEach(f => fails.push(f)); sm.oks.forEach(o => oks.push(o)); } catch (e) { fail('Show me first crashed: ' + String(e).slice(0, 200)); }
   try { const cs = await require('./calmshow.js')(pg); cs.fails.forEach(f => fails.push(f)); cs.oks.forEach(o => oks.push(o)); } catch (e) { fail('Calm celebrations crashed: ' + String(e).slice(0, 200)); }
+  try { const cc = await require('./calmcoins.js')(pg); cc.fails.forEach(f => fails.push(f)); cc.oks.forEach(o => oks.push(o)); } catch (e) { fail('Coins off the lesson crashed: ' + String(e).slice(0, 200)); }   /* HoS 2026-12-01 */
   try { const qm = await require('./quietmode.js')(pg); qm.fails.forEach(f => fails.push(f)); qm.oks.forEach(o => oks.push(o)); } catch (e) { fail('Quiet mode crashed: ' + String(e).slice(0, 200)); }   /* issue #469 */
   try { const hf = await require('./howfold.js')(pg); hf.fails.forEach(f => fails.push(f)); hf.oks.forEach(o => oks.push(o)); } catch (e) { fail('Phone How to do it fold crashed: ' + String(e).slice(0, 200)); }
   if (!fails.length) oks.push('core skills (page): ' + got.mine.length + ' core lesson(s) loaded, no clash' + (notYet.length ? '; listed, no lesson yet (hidden from boys): ' + notYet.length : ''));
