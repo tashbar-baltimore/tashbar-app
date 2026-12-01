@@ -260,7 +260,7 @@
   if(m==='gs') return '<p class="p-mmh">Each subject is one page: its whole skill ladder, Kindergarten to Grade 8. Pick a grade to jump to it.</p>'+GSUB.map(function(s){ return grp(s[1],[1,2,3,4,5,6,7,8,9].map(function(L){ return bx(L===1?'Kindergarten':'Grade '+(L-1),'',cur('gs-'+s[0]+'~'+L)); })); }).join('');
   if(m==='ls') return grp('Life skills',[bx('Life & Money','',cur('ls-LIFE')),bx('Trades','',cur('ls-VOC')),bx("B'Simcha",'',cur('ls-SIM'))])+grp('Electives',ELEC.map(function(e){ return bx(e[1],'',cur('ls-ELEC-'+e[0])); }));
   if(m==='games') return '<p class="p-mmh">Stand-alone games that cover many skills. A game that teaches one skill lives on that skill’s ladder.</p>'+GAMES.map(function(g){ return grp(g[0],g[1].map(function(x){ return bx(x[1],'',cur('game-'+x[0])); })); }).join('');
-  if(SECT[m]){ var g={}; TOOLS.forEach(function(t,i){ if(t[0]!==m) return; if(t[5]==='page:replies'&&!me().head) return; (g[t[1]]=g[t[1]]||[]).push(bx(t[2],t[3],'data-tool="'+i+'"')); }); return '<p class="p-mmh">'+esc(SECT[m][1])+'</p>'+Object.keys(g).map(function(k){ return grp(k,g[k]); }).join(''); }
+  if(SECT[m]){ var g={}; TOOLS.forEach(function(t,i){ if(t[0]!==m) return; if(t[4]==='Head of School'&&!me().head) return;   /* only what this person can open */ (g[t[1]]=g[t[1]]||[]).push(bx(t[2],t[3],'data-tool="'+i+'"')); }); return '<p class="p-mmh">'+esc(SECT[m][1])+'</p>'+Object.keys(g).map(function(k){ return grp(k,g[k]); }).join(''); }
   return ''; }
  function nav(){ var v=P.view; $('tpNav').innerHTML=MENUS.map(function(m){ var on=v===m[0]||(m[0]==='teachers'&&(v==='calendar'||v==='class'))||(m[0]==='admin'&&v==='replies')||(P.curSec===m[0]&&v==='cur')||(P.toolSec===m[0]&&v==='tool');
    return '<button data-m="'+m[0]+'" class="'+(on?'p-on ':'')+(P.menu===m[0]?'p-open':'')+'" aria-expanded="'+(P.menu===m[0])+'">'+esc(m[1])+(m[0]==='review'?'':'<span class="p-v">▼</span>')+'</button>'; }).join('');
@@ -451,7 +451,8 @@
  /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */
  function hide(){ $('tp').style.display='none'; $('tpBack').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
  window.TL_PORTAL={ play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
- setInterval(function(){ var d=me(), on=!!(tok()&&d&&d.boys);
+ setInterval(function(){ var d=me(), on=false; try{ on=!!(typeof S!=='undefined'&&S.token); }catch(e){}   /* signed in (StaffScreen sets S.token at once): show at once, no flash of the classic screen */
+  if(on&&P.shown&&P.view==='home'&&P.named!==(d.staffName||'')){ P.named=d.staffName||''; $('tpWho').textContent='Staff · '+P.named; render(); }
   if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ classic=sessionStorage.getItem('tl-portal')==='classic'; }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }
   if(!on&&P.shown) hide(); },700);
 })();
