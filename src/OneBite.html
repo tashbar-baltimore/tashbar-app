@@ -345,7 +345,7 @@ function quietSync(){ solemnSync(); const q=tlQuiet(); if(q===QZ.on) return; QZ.
 OB.quietSync=quietSync; setInterval(()=>{ try{ quietSync(); }catch(e){} },250);
 
 /* ---------- SOLEMN (HoS 2026-12-01: "The Holocaust lesson should move everything off the screen and should go into like a darker mode, and a quiet mode") ----------
-   A lesson turns it on with solemn:true in its ONE_BITE entry (today only SS.JHIST.L08.04, the Holocaust; the Crusades lesson stays quiet only).
+   A lesson turns it on with solemn:true in its ONE_BITE entry (today the two Holocaust lessons, SS.JHIST.L08.04 in Grade 7 and SS.JHIST.L09.01 in Grade 8; the Crusades lesson stays quiet only).
    A solemn lesson is a quiet lesson (everything above) AND, while it or its Done screen is on the screen:
    1. A calm dark look: a dark slate page, soft light words, muted colors. The buttons keep the button kit and change color only through its
       one theme hook (body.tlk-dark, src/UiKit.html). Everything else in the lesson (panels, cards, tiles, the check questions) is darkened by

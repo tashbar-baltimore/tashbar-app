@@ -8310,7 +8310,7 @@ const SSB9={
    },
    {
     "q": "Who founded the yeshiva in Lakewood? Rav Aharon Kotler, the Vilna Gaon, or Rashi?",
-    "how": "After the war, survivors rebuilt Torah. Rav Aharon Kotler founded the yeshiva in Lakewood in 1943. The Ponevezher Rav rebuilt Ponevezh Yeshiva in Bnei Brak. Today there is more Torah learning than before the war.",
+    "how": "Rebuilding began even during the war. Rav Aharon Kotler founded his yeshiva in 1943; a year later it moved to Lakewood. The Ponevezher Rav rebuilt Ponevezh Yeshiva in Bnei Brak in 1944. After the war, survivors rebuilt Torah and families. Today there is more Torah learning than before the war.",
     "o": [
      "Rav Aharon Kotler",
      "the Vilna Gaon",
@@ -13226,7 +13226,7 @@ const S=window.TL_SS||{};
 /* HOLD (CHANGE 2320 / install list 2325): the two Holocaust lessons stay in the file but are NOT shown to boys until staff approve.
    Held skills are skipped in the panel, the unlock order, coreList and any SS path, so a level finishes without them.
    To release one, delete its ID from this list (one line). Placement / StaffGrid still count them as built. */
-window.TL_SS_HOLD=['SS.JHIST.L09.01'];   /* SS.JHIST.L08.04 released 2026-12-01 in quiet mode (HoS, issue #469) */
+window.TL_SS_HOLD=[];   /* SS.JHIST.L08.04 released 2026-12-01 in quiet mode (HoS, issue #469); SS.JHIST.L09.01 released 2026-12-01, quiet and solemn (HoS) */
 const HOLD=id=>(window.TL_SS_HOLD||[]).indexOf(id)>=0;
 const ORDER=Object.keys(S).filter(id=>!HOLD(id));
 try{ Object.keys(S).forEach(k=>{ const sk=S[k]; if(!sk||!Array.isArray(sk.re)||!sk.re.length) return; const txt=sk.re.map(r=>typeof r==='string'?r:(r&&r.how)||'').filter(Boolean); if(!txt.length) return; ['teach','practice','check'].forEach(ph=>(sk[ph]||[]).forEach(it=>{ if(it&&typeof it==='object'&&!it.re) it.re=txt; })); }); }catch(e){ console.error('social re-teach hook',e); }
