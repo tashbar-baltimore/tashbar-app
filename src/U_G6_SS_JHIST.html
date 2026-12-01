@@ -34,8 +34,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'write', q: 'Your chavrusa mixes up the Mishnah and the Gemara. Teach him who made each one.', what: 'sentence', sentence: false,
           keys: [{ w: ['rebbi', 'yehuda', 'hanasi', 'tannaim'], tip: 'Who wrote the Mishnah?' }, { w: ['mishnah'], tip: 'Name the Mishnah.' },
             { w: ['amoraim', 'ashi', 'ravina', 'bavel'], tip: 'Who made the Gemara?' }, { w: ['gemara', 'talmud'], tip: 'Name the Gemara.' }],
-          traps: [{ w: ['amoraim wrote the mishnah', 'amoraim made the mishnah', 'amoraim wrote', 'rebbi wrote the gemara', 'rebbi made the gemara', 'gemara came first', 'gemara was first', 'gemara came before', 'gemara before'], tip: 'Check the chain: Rebbi and the Mishnah first, then the Amoraim and the Gemara.' }],
-          caps: false, min: 8, max: 40, model: 'Rebbi wrote the Mishnah. Later the Amoraim in Bavel explained it, and that is the Gemara.',
+          traps: [{ w: ['amoraim wrote the mishnah', 'amoraim made the mishnah', 'rebbi wrote the gemara', 'gemara was made by rebbi', 'gemara by rebbi', 'mishnah by the amoraim', 'tannaim made the gemara', 'tannaim wrote the gemara', 'gemara first', 'rebbi made the gemara', 'gemara came first', 'gemara was first', 'gemara came before', 'gemara before'], tip: 'Check the chain: Rebbi and the Mishnah first, then the Amoraim and the Gemara.' }],
+          caps: false, sentence: true, min: 8, max: 40, model: 'Rebbi wrote the Mishnah. Later the Amoraim in Bavel explained it, and that is the Gemara.',
           say: 'Write who made the Mishnah and who made the Gemara.',
           how: ['Use the numbered chain card.', 'Like this: "Moshe received the Torah. Then he taught Yehoshua."'] } }
     ],
@@ -52,8 +52,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['Reread pages 2 and 3 of Benny\'s notebook.', 'Find who wrote it, whose teachings fill it, who explained it, and where.'] },
       { type: 'write', q: 'Jews were scattered, and teachers were killed. Why did Rebbi write down the Mishnah? What was he afraid of?', what: 'sentence',
         m: P('write', 'talmud-printed-venice-1522.webp', 873, 633, 'An old printed Gemara lying open'),
-        keys: [{ w: ['forget', 'forgotten', 'lost', 'lose', 'disappear', 'remember', 'safe', 'protect', 'guard', 'guarded', 'scattered', 'killed'], neg: false, tip: 'What was the danger to the Oral Torah?' }],
-        traps: [{ w: ['written torah', 'himself', 'forever', 'wanted the torah to be lost', 'nice book'], tip: 'Reread page 2: what were the sages afraid would happen to the Oral Torah?' }],
+        keys: [{ w: ['forget', 'forgotten', 'lost', 'lose', 'disappear', 'gone', 'safe', 'protect', 'guard', 'guarded'], neg: false, tip: 'What was the danger to the Oral Torah?' },
+          { w: ['oral', 'baal', 'teachings', 'torah', 'learning', 'mishnah'], neg: false, tip: 'Name what was in danger.' }],
+        traps: [{ w: ['written torah', 'wanted the written torah', 'himself', 'forever', 'wanted the torah to be lost', 'nice book', 'beis hamikdash', 'chumash', 'would forget the torah', 'people would forget', 'romans'], tip: 'Reread page 2: what were the sages afraid would happen to the Oral Torah?' }],
         caps: true, min: 6, max: 30, model: 'He wrote it so the Oral Torah would not be forgotten in galus.',
         say: 'Write why Rebbi wrote down the Mishnah.',
         how: ['Reread the start of page 2 of Benny\'s notebook.', 'Like this: "I wrote the list so I would not forget it."'] },
@@ -62,8 +63,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put each link on the time it belongs to.',
         how: ['Tap a link, then the person of its time.', 'The chain goes in order, from Har Sinai to today.'],
         events: [['teacher to student, learned by heart', 0, 'Reread: before it was written, it was passed down by mouth.'], ['Torah learning goes on at Yavneh', 1, 'Reread: Yavneh kept learning going after the Churban.'],
-          ['the Mishnah is written down', 2, 'Reread: Rabbi Yehuda HaNasi, called Rebbi, wrote the Mishnah.'], ['the six sedarim', 2, 'Reread: the Mishnah has six sections, the six sedarim.'],
-          ['yeshivos in Sura and Pumbedisa', 3, 'Reread: the great Amoraim learned in Bavel.'], ['the Gemara is gathered together', 3, 'Reread: Rav Ashi and Ravina gathered the Gemara.']] }
+          ['the Mishnah is written down', 2, 'Reread page 2 of the notebook.'], ['the six sedarim', 2, 'Reread page 2: who arranged the six sections?'],
+          ['yeshivos in Sura and Pumbedisa', 3, 'Reread: the great Amoraim learned in Bavel.'], ['the Gemara is gathered together', 3, 'Reread the middle of page 3.']] }
     ],
     done: 'By mouth, then the Mishnah, then the Gemara: the chain was never broken.'
   });
