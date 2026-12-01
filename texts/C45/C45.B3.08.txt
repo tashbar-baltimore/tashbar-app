@@ -8,7 +8,7 @@ topic: The Glen Avenue Crew
 source: original
 pic: g4-bridge-cover.webp
 ---
-[pic: g4-bridge-c8.webp]
+[pic: g4-bridge-c8b.webp]
 The second bridge was half finished when the Glen Avenue Bridge Company had its first real disagreement about engineering.
 
 It started with Yehuda, who had gone back to the library and found a second book about bridges. This one was thin and green, and it was called Build It Strong. He brought it to the basement and opened it on the workbench.

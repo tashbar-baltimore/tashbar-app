@@ -8,7 +8,7 @@ topic: The Glen Avenue Crew
 source: original
 pic: g4-bridge-cover.webp
 ---
-[pic: g4-bridge-c7.webp]
+[pic: g4-bridge-c7b.webp]
 Zeidy Yusupov's apartment always smelled like tea with mint and something baking. On the low table by the window, the chessboard was already set up, the white pieces facing Binyamin, the way they always were.
 
 "You are quiet today," said Zeidy, moving his first pawn. "Quieter than usual. And you are usually very quiet."
