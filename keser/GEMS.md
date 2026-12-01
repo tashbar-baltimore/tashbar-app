@@ -28,3 +28,27 @@ Rules for whoever builds it (with the girls' records, `keser/STAFF-PROMPT.md`):
 | A badge | 5 / 10 / 20 | msBadge50 / 100 / 200 |
 
 Not carried over: interest (the school has none) and the monthly money prizes (the HoS's own button in 1.0); house points take their place for the girls.
+
+## The Crown & Trophy Room (M. Heinemann 2026-12-01)
+
+The server decides all of it (`myRoom` in `server/keser.js`); the girl's room (`app/room/`) only shows it.
+
+- **Jewel levels, by her gems:** Pearl 0 · Amethyst 100 · Sapphire 300 · Emerald 700 · Ruby 1,500 · Diamond 3,000 · Crown 6,000.
+- **Badges** (each sets a jewel in her crown and pays its gems once, the "A badge" row above):
+
+| Badge | What she does | Gems |
+|---|---|---|
+| First Step | Finish her first lesson | 5 |
+| Busy Bee | Finish 10 lessons | 5 |
+| Bookworm | Finish 50 lessons | 10 |
+| Scholar | Finish 100 lessons | 20 |
+| Sharp Eyes | 100 right answers | 5 |
+| Bright Mind | 500 right answers | 10 |
+| Shining Star | 1,000 right answers | 20 |
+| On a Roll | 3 school days in a row | 5 |
+| Steady | 5 school days in a row | 10 |
+| Unstoppable | 10 school days in a row | 20 |
+| Goal Getter | 3 lessons in one day (the daily goal) | 5 |
+| Treasure Hunter | A treasure chest | 10 |
+
+- **Trophies:** one for each jewel level she reaches (Amethyst to Crown), and one for finishing a whole lab (Rashi Reader: every Rashi Lab game).

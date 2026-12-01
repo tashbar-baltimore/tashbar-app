@@ -16,6 +16,7 @@ html,body{ margin:0; min-height:100%; color:#fff; font-family:system-ui,-apple-s
 .top,h1,.sub,.rule,.choices{ position:relative; z-index:1; }
 .top{ display:flex; align-items:center; justify-content:center; gap:14px; padding:22px 16px 6px; }
 .top img{ height:46px; }
+.roomrow{ position:relative; z-index:1; display:flex; justify-content:center; margin:6px 0 0; } .roomrow svg{ width:22px; height:18px; } .roomrow a{ text-decoration:none; } /* her Crown & Trophy Room (M. Heinemann 2026-12-01) */
 .top .k-word{ font-family:var(--serif); letter-spacing:.32em; font-size:20px; color:var(--gold1); }
 h1{ margin:10px 16px 4px; text-align:center; font-family:var(--serif); font-weight:600; font-size:clamp(26px,3.4vw,38px); }
 .sub{ margin:0 16px 22px; text-align:center; color:rgba(255,255,255,.72); font-size:15px; }
@@ -42,6 +43,7 @@ h1{ margin:10px 16px 4px; text-align:center; font-family:var(--serif); font-weig
 </head>
 <body data-academy>
 <div class="top"><img src="/pics/keser-logo-mark.webp" alt=""><span class="k-word">KESER</span></div>
+<div class="roomrow"><a class="k-chip" id="roombtn" href="room/" hidden><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 16L4 5l5 5 3-8 3 8 5-5 2 11z" fill="#E9C46A" stroke="#9C7224" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#C8213F"/><circle cx="7" cy="13" r="1.5" fill="#2E5BD8"/><circle cx="17" cy="13" r="1.5" fill="#1E9E6A"/></svg>My Crown &amp; Trophy Room</a></div>
 <h1>What are we learning today?</h1>
 <p class="sub">Choose one.</p>
 <div class="rule" aria-hidden="true"></div>
@@ -59,6 +61,7 @@ h1{ margin:10px 16px 4px; text-align:center; font-family:var(--serif); font-weig
 </div>
 <script src="academy.js"></script>
 <script src="girl.js"></script>
+<script>try { if (window.KGIRL && KGIRL.on) document.getElementById('roombtn').hidden = false; } catch (e) {}</script>
 <script src="sparkle.js"></script>
 <script type="module" src="home.js"></script>
 </body>
