@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Midbar Dash 3D</title>
+<style>
+:root{--gold:#ffcf5a;--ink:#3a1f06}
+html,body{margin:0;height:100%;overflow:hidden;background:#f4bd78;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#stage canvas{display:block;width:100vw;height:100vh}
+.hud{position:fixed;inset:0;pointer-events:none}
+.pill{position:absolute;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:999px;background:linear-gradient(#fff7e6,#ffe2a8);color:var(--ink);font-weight:900;font-size:30px;box-shadow:0 4px 0 #b57a2a,0 10px 24px rgba(80,40,0,.35);border:3px solid #fff3d0}
+#orbs{left:18px;top:16px;opacity:0;transition:opacity .4s}
+#orbs i{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe8,#ffd25c 45%,#e98a12 75%);box-shadow:0 0 16px #ffc640}
+body.playing #orbs{opacity:1}body.over #orbs,body.over #streak,body.over #find{opacity:0!important}
+#find{left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.3,1.6,.5,1);flex-direction:column;gap:0;padding:6px 34px 10px;border-radius:22px}
+#find{opacity:0}#find.on{transform:translate(-50%,0);opacity:1}
+#find small{font-size:17px;letter-spacing:.12em;text-transform:uppercase;color:#8a5a20}
+#find b{font-size:46px;line-height:1}
+#streak{right:18px;top:16px;opacity:0;transition:opacity .3s;padding:8px 18px;background:linear-gradient(#fff3c4,#ffc84a)}
+#streak.on{opacity:1}
+#praise{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) scale(.2);font-size:72px;font-weight:900;color:#fff8e0;opacity:0;-webkit-text-stroke:3px #a2580b;text-shadow:0 6px 0 #a2580b,0 0 40px #ffcf5a}
+#praise.pop{animation:pop 1.1s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+.card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff8e6;transition:opacity .5s;pointer-events:auto;width:min(92vw,760px)}
+.card h1{margin:0;font-size:clamp(44px,8vw,92px);font-weight:900;-webkit-text-stroke:3px #9b4f08;text-shadow:0 7px 0 #9b4f08,0 0 50px rgba(255,200,90,.9);letter-spacing:.01em}
+.card p{font-size:clamp(18px,2.6vw,26px);font-weight:800;margin:10px 0 22px;text-shadow:0 2px 0 #9b4f08,0 0 18px rgba(120,50,0,.6)}
+button{font:inherit;font-size:32px;font-weight:900;color:var(--ink);padding:14px 46px;border-radius:999px;border:3px solid #fff3d0;background:linear-gradient(#fff6d8,#ffc645);box-shadow:0 6px 0 #a8630f,0 14px 30px rgba(80,40,0,.4);cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #a8630f}
+#title{opacity:0}body.ready #title{opacity:1}body.playing #title{opacity:0;pointer-events:none}
+#end{opacity:0;pointer-events:none;top:30%}body.ended #end{opacity:1;pointer-events:auto}
+#end .got{display:inline-flex;align-items:center;gap:12px;font-size:36px;font-weight:900;color:var(--ink);background:linear-gradient(#fff7e6,#ffe2a8);border-radius:999px;padding:6px 26px;margin:6px 0 22px;box-shadow:0 4px 0 #b57a2a}
+#end .got i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe8,#ffd25c 45%,#e98a12 75%);box-shadow:0 0 16px #ffc640}
+.keys{font-size:16px!important;opacity:.9}
+#loading{position:fixed;inset:0;display:grid;place-items:center;color:#7a3e08;font-weight:900;font-size:26px}body.ready #loading{display:none}
+@media (max-width:560px){#find{top:78px}#find small{font-size:13px}#streak{top:auto;bottom:16px;right:50%;transform:translateX(50%)}}
+@media (max-width:700px){.pill{font-size:22px}#find b{font-size:34px}#praise{font-size:48px}}
+</style></head>
+<body>
+<div id="stage"></div>
+<div id="loading">Loading…</div>
+<div class="hud">
+  <div class="pill" id="orbs"><i></i><span id="orbN">0</span></div>
+  <div class="pill" id="find"><small>Find the door</small><b id="findName">Beis</b></div>
+  <div class="pill" id="streak"></div>
+  <div id="praise"></div>
+</div>
+<div class="card" id="title"><h1>Midbar Dash</h1><p>Run to camp! Read the sign. Run through the right door.</p><button id="go">Run!</button><p class="keys">← → change lanes · Space or ↑ jump · on a tablet: swipe and tap</p></div>
+<div class="card" id="end"><h1>You reached camp!</h1><div class="got"><i></i><span id="endOrbs">0</span></div><br><button id="again">Run again</button></div>
+<script src="assets.js"></script>
+<script src="game.js"></script>
+</body></html>

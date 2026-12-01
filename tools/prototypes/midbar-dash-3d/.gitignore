@@ -1,0 +1,4 @@
+node_modules/
+assets.js
+game.js
+package-lock.json
