@@ -46,9 +46,9 @@ The place that broke was in between,
 The place that held the glue.
 
 So now we know where bridges break:
-Not in the parts, but where they meet.
-A bridge is only just as strong
-As every joint that holds its feet.
+Not in the sticks, but in the seams.
+A bridge can only be as strong
+As every joint that holds its beams.
 ===
 Nobody said anything for a moment.
 
@@ -67,8 +67,12 @@ Yehuda took the notebook and looked at the poem more closely. "It has four parts
 "Not every line," said Avrumi. "Just the second and the fourth line of every stanza. And it has a beat, too. Listen." He tapped the step with his pencil as he read. "We BUILT a BRIDGE of STICKS and GLUE."
 
 "Like a drum," said Binyamin, and he tapped along on the workbench. Da-DUM, da-DUM, da-DUM, da-DUM.
+
+"And the rhymes go no, yes, no, yes," said Yehuda. "Line two and line four. Mr. Halpern called that the rhyme scheme."
+
+"And the beat is called the rhythm," said Avrumi.
 ===
-Dovid read the last stanza again, out loud and slowly. "A bridge is only just as strong as every joint that holds its feet."
+Dovid read the last stanza again, out loud and slowly. "A bridge can only be as strong as every joint that holds its beams."
 
 He looked at the half-built bridge on the workbench, at the new corners, every one pressed tight and glued even. "That's not just a poem," he said. "That's what my Abba said. That's engineering."
 
@@ -84,3 +88,4 @@ stanzas: groups of lines in a poem, like paragraphs
 rhymes: has words that end with the same sound, like bright and night
 sudden: very quick and not expected
 boiler: the big tank that heats a building
+rhythm: the beat of a poem

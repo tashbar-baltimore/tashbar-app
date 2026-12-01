@@ -41,18 +41,18 @@ Yehuda held up both hands. "Wait. Both of them give reasons. The book says small
 
 Yehuda grinned. This was his favorite question. "Evidence," he said. "We test it."
 
-So they did. They used twenty of their extra sticks to build two small test pieces, each one just a little bigger than a ruler. Test piece A had lots of tiny triangles, the way the green book said. Test piece B had only a few big triangles, but its bottom was made of doubled sticks, glued side by side, the way Mr. Lerner said. Binyamin glued every joint on both, counting to sixty each time, so that the test would be fair.
+So they did. They used twenty sticks from the pile of the broken bridge, with the old glue scraped off, to build two small test pieces, each one just a little bigger than a ruler. Test piece A had lots of tiny triangles, the way the green book said. Test piece B had only a few big triangles, but its bottom was made of doubled sticks, glued side by side, the way Mr. Lerner said. Binyamin glued every joint on both, counting to sixty each time, so that the test would be fair. Each piece got exactly ten sticks, so neither had extra wood. Tzvi Hirsch wanted to test just once. "One test can be unlucky," said Yehuda. "So we test each one twice."
 ===
 The next afternoon, when the glue was dry, they set up the two tables, a little closer together this time, to fit the small pieces. Yehuda wrote a chart in Avrumi's notebook:
 
 Test piece A, many small triangles: ___ scoops.
 Test piece B, doubled bottom: ___ scoops.
 
-They tested piece A first. One scoop, two, three. At eleven scoops, a joint near the middle cracked, and the bucket dropped. Yehuda wrote 11.
+They tested piece A first. One scoop, two, three. At eleven scoops, a joint near the middle cracked, and the bucket dropped. They glued it and tested again. Eleven again. Yehuda wrote 11.
 
-They tested piece B. One scoop, two, three. Ten. Eleven. Twelve. The middle bent and bent. At sixteen scoops, a single stick in the top snapped, and the bucket dropped. Yehuda wrote 16.
+They tested piece B. One scoop, two, three. Ten. Eleven. Twelve. The middle bent and bent. At sixteen scoops, a single stick in the top snapped, and the bucket dropped. They fixed it and tested again: fifteen. Yehuda wrote 16, then 15.
 
-"Sixteen," said Tzvi Hirsch. "Sixteen beats eleven!"
+"Sixteen and fifteen," said Tzvi Hirsch. "Both beat eleven!"
 
 "But look how it broke," said Nosson quietly. He held up piece B. "The bottom did not break at all. The top broke. The top got squeezed too hard."
 
@@ -70,7 +70,7 @@ They sat around the workbench and looked at the chart.
 
 "Do we have enough sticks?" asked Binyamin.
 
-Yehuda counted. Then he counted again. "We have exactly enough," he said. "If nobody breaks a single one."
+Yehuda counted. Then he counted again. "We have exactly enough," he said, "counting the old sticks and our fourteen. If nobody breaks a single one."
 
 Everybody looked at Tzvi Hirsch.
 
@@ -80,3 +80,4 @@ disagreement: when people think different things are true
 evidence: facts or tests that show what is true
 fair: done the same way for each, so no one has an extra chance
 bolted: held together with strong metal pins
+reason: words that explain why something is true
