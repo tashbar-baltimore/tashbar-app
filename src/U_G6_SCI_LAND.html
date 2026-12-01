@@ -54,10 +54,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Turn the earth. Tap each layer to read about it.',
           how: ['Tap Cut it open first.', 'Start at the outside: the crust.', 'Then go one layer deeper each time.'] } },
       /* I do 2: the worked example of a depth, on the cutaway */
-      { t: 'A layer’s *depth*: add every layer above it.',
+      { t: 'A layer’s *depth*: add every layer above it. Crust 40 km + mantle 2,900 km = 2,940 km.',
         m: M('earth-layers-cutaway', 'Crust 40 km + mantle 2,900 km: the core starts 2,940 km down') },
       /* I do 3: heat, with real lava */
-      { t: 'The deeper you go, the *hotter* it gets.',
+      { t: 'The deeper you go, the *hotter* it gets. Lava is about 1,100 °C. The inner core is about 5,200 °C.',
         m: M('lava-flow-glowing', 'Lava: about 1,100 °C. The inner core: about 5,200 °C.') },
       /* I do 4: the mistake at the heart of the skill (forgetting the crust), taught back as chavrusas */
       { who: { q: 'Akiva and Gavriel teach it back, chavrusa style. The ocean crust is 10 km. How deep is the core’s top?',
@@ -78,13 +78,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Build the bar model. Add the layers above the core.',
         how: ['One part is the crust. One part is the mantle.', 'The whole bar is the depth of the core’s top.', 'Add the two parts.'] },
       /* you do, the BIG MOMENT: label the real cutaway with what a probe would find in each layer; wrong labels are the real mix-ups */
-      { type: 'label', photo: 'earth-layers-cutaway', q: 'Gavriel’s map for The Beacon has no labels yet. Label each layer with what a probe would find there.',
+      { type: 'label', photo: 'earth-layers-cutaway', q: 'Gavriel’s map has no labels yet. Label what a probe finds in each layer.',
         spots: [
-          { x: 17, y: 35, lx: 20, ly: 8, name: 'Crust: thin rock we live on', hint: 'The crust is the whole outside, under every land and sea.', tell: 'The thinnest layer. Even the deepest hole stays in it.' },
-          { x: 75.7, y: 24.3, lx: 80, ly: 8, name: 'Mantle: hot rock, the thickest', hint: 'The mantle is the thick red layer just under the crust.', tell: 'About 2,900 km of hot rock that flows very slowly.' },
-          { x: 64.5, y: 35.5, lx: 82, ly: 70, name: 'Outer core: liquid metal', hint: 'The outer core is the orange layer around the center.', tell: 'Melted iron and nickel that flows.' },
-          { x: 54.5, y: 45.5, lx: 22, ly: 88, name: 'Inner core: solid, the hottest', hint: 'The inner core is the ball at the very center.', tell: 'About 5,200 °C, yet squeezed solid by the weight above.' }],
-        extra: ['Crust: the thickest layer', 'Inner core: cool rock'],
+          { x: 17, y: 35, lx: 28, ly: 9, name: 'Crust: thin rock', hint: 'The crust is the whole outside, under every land and sea.', tell: 'The thinnest layer. Even the deepest hole stays in it.' },
+          { x: 75.7, y: 24.3, lx: 72, ly: 9, name: 'Mantle: thickest', hint: 'The mantle is the thick red layer just under the crust.', tell: 'About 2,900 km of hot rock that flows very slowly.' },
+          { x: 64.5, y: 35.5, lx: 72, ly: 91, name: 'Outer core: liquid', hint: 'The outer core is the orange layer around the center.', tell: 'Melted iron and nickel that flows.' },
+          { x: 54.5, y: 45.5, lx: 28, ly: 91, name: 'Inner core: hottest', hint: 'The inner core is the ball at the very center.', tell: 'About 5,200 °C, yet squeezed solid by the weight above.' }],
+        extra: ['Crust: thickest', 'Inner core: coolest'],
         say: 'Put each label on its layer.',
         how: ['Start at the outside and go in.', 'Think: which layer is thin? Which flows? Which is hottest?'],
         why: { q: 'Why is the inner core solid, though it is the hottest?', o: ['The weight above squeezes it solid', 'It is the coolest layer', 'It is made of rock, not metal'], a: 'The weight above squeezes it solid' } },
@@ -146,11 +146,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       /* you do, the BIG MOMENT: label the cutaway volcano, deepest part to highest */
       { type: 'label', photo: 'volcano-inside-drawing', q: 'Eli draws a volcano cut open for The Beacon. Label every part, from deep down to the sky.',
         spots: [
-          { x: 50.3, y: 76.6, lx: 80, ly: 84, name: 'magma chamber', hint: 'Find the big pocket deep under the ground.', tell: 'Magma waits here. Gas pressure builds.' },
-          { x: 50, y: 58, lx: 82, ly: 62, name: 'vent', hint: 'Find the tube that leads up from the pocket.', tell: 'The tube the magma rises through.' },
+          { x: 50.3, y: 76.6, lx: 70, ly: 90, name: 'magma chamber', hint: 'Find the big pocket deep under the ground.', tell: 'Magma waits here. Gas pressure builds.' },
+          { x: 50, y: 58, lx: 80, ly: 64, name: 'vent', hint: 'Find the tube that leads up from the pocket.', tell: 'The tube the magma rises through.' },
           { x: 50.3, y: 32.4, lx: 18, ly: 28, name: 'crater', hint: 'Find the opening at the very top of the mountain.', tell: 'The opening where lava comes out.' },
           { x: 50.3, y: 11.7, lx: 18, ly: 8, name: 'ash cloud', hint: 'Look high above the mountain.', tell: 'Ash can rise more than 20 km.' },
-          { x: 22, y: 51, lx: 12, ly: 60, name: 'layers of cooled lava and ash', hint: 'Look at the stripes on the mountain’s sides.', tell: 'Each eruption adds a new layer of rock.' }],
+          { x: 22, y: 51, lx: 20, ly: 64, name: 'cooled lava layers', hint: 'Look at the stripes on the mountain’s sides.', tell: 'Each eruption adds a new layer of rock.' }],
         extra: ['outer core'],
         say: 'Put each label on its part.',
         how: ['Start deep down, where the magma waits.', 'Follow the magma up and out.'],
