@@ -36,3 +36,27 @@ READ.LIT.L05.32 note for its builder: give the label picture the whole screen, b
   - One-line reading panels fell from 3 of 5 to 0.
   - Show me boxes with a worked example rose to about 3.5 of 5, and none names its answer.
 - **Worse:** real opening pictures fell from 4 of 5 to 3 (two ordered pictures have not arrived).
+
+# Quality lead look 4, 2026-12-01 03:30 UTC (master prompt 4.7)
+
+**Played:** five lessons that went live since look 3, at 1366x768 and 390x844 (sheets in this folder; the LANG.SENT.L05.02 sheets now show the fixed lesson). All five reach the end, 0 page errors.
+
+**For the HoS:**
+- **Better:** the two send-backs that went live work. The who/which/that lesson now has the boy fix a real shul notice (4 fixes), and the Grade 5 history lesson builds the 1803 map and the Civil War timeline.
+- **Better:** the new Grade 6 spelling and play-reading lessons are rich: he builds sentences by ear, fixes a whole newsletter or script, and reads it aloud with the voice tool.
+- **Not better:** the new Grade 6 inference lesson is thin (one line per screen, a 1-fix "big moment"). Sent back as #1046.
+- **Still the same:** every lesson keeps the same shape. The lesson-flows kit piece is in review (#1029).
+
+## The five lessons
+| Lesson | Big moment | Deep enough? | Send-back |
+|---|---|---|---|
+| SS.HIST.L06.03 (G5, a growing nation, after #1002) | Real: label the 1803 map | Yes, for Grade 5 | note only: the Show me question "The Confederacy was which side?" shows Lincoln's photo, which may make a boy think Lincoln led the South |
+| LANG.SENT.L05.02 (G4, who/which/that, after #972) | Real: fix a 2-sentence shul notice (joining words and commas, 4 fixes) | Yes | none |
+| LANG.MECH.L07.01 (G6, extra info: commas, dashes, parentheses) | Real: fix Doniel's newsletter (4 fixes), then read it aloud | Yes | none; opening is still an emoji until its picture comes |
+| READ.COMP.L07.06 (G6, inference) | Weak: a 1-fix edit | No | #1046 |
+| READ.FLU.L07.02 (G6, voices in a play) | Real: read two voices back to back (voice tool), fix 3 stage directions | Yes | none |
+
+## Routines across builders
+- **The same skeleton:** 5 of 5. This waits for lesson flows.
+- **A fix-the-text screen as the big moment:** 3 of 5 again (LANG.SENT, LANG.MECH, READ.COMP). In writing and language units that is the skill, so it is fair there. READ.COMP has no such reason.
+- **Better:** no lesson repeats a hook kind from the one before it, and every Try it reading panel holds real text.
