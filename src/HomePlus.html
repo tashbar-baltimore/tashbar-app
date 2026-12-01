@@ -478,7 +478,7 @@ function chaChing(from,to){ const w=hpBankEl(), d=Math.round((to-from)*100)/100,
  setTimeout(()=>{ try{ const nb=document.getElementById('bal'); if(nb&&A.st&&A.view==='hub') nb.textContent=money(Number(A.st.balance)); }catch(e){} },tier===3?3800:2600); }
 function todayEarned(st){ try{ const d=new Date().toDateString(); const t=(st.ledger||[]).filter(x=>x&&x.at&&new Date(x.at).toDateString()===d).reduce((a,x)=>a+Math.max(0,Number(x.amt)||0),0); return t>0?'+'+money(t)+' today':'Earn your first dollars today!'; }catch(e){ return ''; } }
 /* coin jar (honey jar) on the lesson screen: every right answer drops a coin in; streaks drop more. The jar is emptied into the bank when the lesson is saved. */
-function jar(){ let j=document.getElementById('hpjar'); const on=window.HP_FX&&A.view==='play'&&A.play;
+function jar(){ let j=document.getElementById('hpjar'); const on=window.HP_FX&&A.view==='play'&&A.play&&!(window.tlCalm&&window.tlCalm());
  if(!on){ if(j) j.remove(); return null; }
  if(!j){ j=document.createElement('div'); j.id='hpjar'; j.innerHTML='<span class="jj" aria-hidden="true">🍯</span><b id="hpjarn">0</b><small>coins</small>'; document.body.appendChild(j); }
  const n=(A.play.results||[]).filter(r=>r&&r.ok).length; const nb=document.getElementById('hpjarn'); if(nb&&nb.textContent!==String(n)) nb.textContent=n; return j; }
@@ -486,10 +486,10 @@ function jar(){ let j=document.getElementById('hpjar'); const on=window.HP_FX&&A
 let lastBal=null, lastId=null;
 setInterval(()=>{ try{ if(!window.HP_FX||!A.st){ lastBal=null; return; } const id=A.st.id, bal=Number(A.st.balance)||0;
  if(id!==lastId){ lastId=id; lastBal=bal; return; }
- if(lastBal!==null&&bal>lastBal+.004&&isFinite(bal)) chaChing(lastBal,bal); lastBal=bal; }catch(e){} },600);
+ if(lastBal!==null&&bal>lastBal+.004&&isFinite(bal)&&!(window.tlCalm&&window.tlCalm())) chaChing(lastBal,bal); lastBal=bal;   /* in a lesson the money counter does it (MoneyShow) */ }catch(e){} },600);
 /* every right answer: the SKY VAULT show (v198, below); the honey jar still counts the coins */
 const _p3=window.p3Ans;
-window.p3Ans=function(p,it,ok){ try{ if(window.HP_FX&&ok){ jar(); skyVault(p,!!(p&&p.tries===1)); } }catch(e){}
+window.p3Ans=function(p,it,ok){ try{ if(window.HP_FX&&ok&&!(window.tlCalm&&window.tlCalm())){ jar(); skyVault(p,!!(p&&p.tries===1)); } }catch(e){}   /* COINS OFF THE LESSON (OneBite.html): no vault or jar on a lesson */
  return _p3?_p3.apply(this,arguments):undefined; };
 /* v198 SKY VAULT (HoS 2026-11-15: "money coming from the top of the page, falling down into the bank ... quick, fun, dramatic ... a whole show").
    Every right answer: a golden vault door at the top of the screen bursts open, drawn dollar bills flutter down and gold coins rain,
