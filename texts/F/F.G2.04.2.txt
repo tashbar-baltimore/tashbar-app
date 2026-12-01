@@ -1,5 +1,5 @@
 id: F.G2.04.2
-title: The Little Sailboat
+title: The Rainbow
 grade: 2
 kind: chapter
 book: The Rainbow Sailboat
@@ -9,7 +9,7 @@ source: original
 pic: g2-sail-cover.webp
 ---
 [pic: g2-sail-c2p1.webp]
-Zeidy cut a block of soft wood. Shmuli stuck the stick in the middle. The dish towel was the sail.
+Zeidy cut a block of soft wood. Shmuli stuck the stick in the block. The beach sheet was the sail. Hop put his peanut on deck.
 ===
 [pic: g2-sail-c2p2.webp]
 Eli painted the sail with stripes. Red, yellow, green and blue! "It is a rainbow," he said. "Let's call it Rainbow."

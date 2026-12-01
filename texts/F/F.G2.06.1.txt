@@ -9,16 +9,17 @@ source: original
 pic: g2-lemon-cover.webp
 ---
 [pic: g2-lemon-c1p1.webp]
-It was a hot day at Zeidy's farm. Lots of people came to visit. They came to see the camels at the next farm.
+It was a hot day at Zeidy's farm. Lots of visitors came to the farm. They came to see Zeidy's camel.
 ===
 [pic: g2-lemon-c1p2.webp]
-"The visitors look hot," said Shmuli. "Let's sell lemonade!" Eli clapped. "We can use the blue wagon!"
+"The visitors look hot," said Shmuli. "Let's sell lemonade!" Eli clapped. "We can use the red wagon!"
 ===
 [pic: g2-lemon-c1p3.webp]
-Zeidy gave them seven lemons, a big jug and a stack of cups. "Do not forget the sugar," he said.
+Zeidy gave them seven lemons and a big jug. He gave them a stack of cups. "Do not forget the sugar," he said.
 ===
 [pic: g2-lemon-c1p4.webp]
-The boys made a sign with a big yellow lemon on it. They set the jug in the wagon. Pita came to help, of course.
+The boys made a sign. It had a big yellow lemon on it. They set the jug in the wagon. Pita came to help, too.
 --- words
 lemonade: a cold drink made of lemons, water and sugar
 visitors: people who come to see a place
+sugar: sweet white stuff you put in food

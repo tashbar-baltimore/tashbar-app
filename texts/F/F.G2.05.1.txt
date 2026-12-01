@@ -9,15 +9,16 @@ source: original
 pic: g2-robot-cover.webp
 ---
 [pic: g2-robot-c1p1.webp]
-On Sunday, Rabbi Gold had big news. "Bring something fun for show and tell!" Shmuli knew just what to bring. Hop!
+At school, Rabbi Gold had big news. "Bring something fun for show and tell!" Shmuli had just the thing to bring. Hop!
 ===
 [pic: g2-robot-c1p2.webp]
-"Sorry," said Abba. "No pets in class. Hop has to stay home." Shmuli's smile went away. Hop's ears went down too.
+"Oh, no," said Abba. "No pets in class. Hop has to stay home." Shmuli's smile went away. Hop looked sad too.
 ===
 [pic: g2-robot-c1p3.webp]
-He went to see Shaul. Shaul was drawing, as always. "I can't bring Hop," said Shmuli. "What can I do?"
+Shmuli went to see Dov. Dov was making a rocket from a box. "I can't bring Hop," said Shmuli. "What can I do?"
 ===
 [pic: g2-robot-c1p4.webp]
-Shaul looked at his drawing. Then he looked at Shmuli. "Let's make a robot," he said. "A robot rabbit!"
+Dov looked at his rocket. Then he looked at Shmuli. "Let's make a robot," he said. "A robot rabbit!"
 --- words
 robot: a machine that can move by itself
+rocket: a ship that shoots up into space

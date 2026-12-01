@@ -30,18 +30,22 @@ The Peretz family on Maple Street, as in Grade 1, one year older:
 Each book is the **book lesson** right after the phonics lesson whose pattern it uses, on the Grade 2 Reading path. It follows master prompt 5: review (the pattern), I do (a short model: how to read a word with the pattern, and how good readers stop to picture the page), we do (chapter 1, his turn with help one tap away), you do (chapters 2 and 3 himself), check (comprehension and the pattern words). The lesson design and its unit live in their own unit file when they are built (next step); the texts and pictures come first.
 
 ## The series, in path order
-| # | Book | Texts | Right after | Pattern | Status |
+The Grade 2 path runs: syllables (READ.PHON.L03.04-.06), then vowel teams (READ.LV.L03.03-.06), then -le, tch/dge and the later patterns. Each book goes right after its pattern's lesson, so the boy meets them in this order. Text ids are fixed when a book is written; the path order is this table.
+
+| Path | Book | Texts | Right after | Pattern | Status |
 |---|---|---|---|---|---|
-| 1 | Shaul Can Draw | F.G2.01.1-3 | READ.LV.L03.03 Saw, Haul, Ball | aw, au, al | written, pictures ordered |
-| 2 | The Blue Clues | F.G2.02.1-3 | READ.LV.L03.04 Blue Moon Team | ew, ue, ui | written, pictures ordered |
-| 3 | The Bear on the Stairs | F.G2.03.1-3 | READ.LV.L03.06 Chair, Share, Bear | air, are, ear | written, pictures ordered |
-| 4 | (planned) a weekend at the beach | F.G2.04 | READ.LV.L03.05 Teams in Long Words | rainbow, sailboat, seashell | planned |
-| 5 | (planned) the rabbit robot | F.G2.05 | READ.PHON.L03.04 Open Door, Closed Door | ro-bot, rab-bit, ti-ger | planned |
-| 6 | (planned) the lemonade wagon | F.G2.06 | READ.PHON.L03.05 Slide the Line | lem-on, wag-on, sev-en | planned |
-| 7 | (planned) the backyard campout | F.G2.07 | READ.PHON.L03.06 Silent E in Long Words | campsite, sunrise, inside | planned |
+| 1 | The Robot Rabbit | F.G2.05.1-3 | READ.PHON.L03.04 Open Door, Closed Door | ro-bot, rab-bit, bas-ket, si-lent | written, reviewed |
+| 2 | The Lemon Wagon | F.G2.06.1-3 | READ.PHON.L03.05 Slide the Line | lem-on, wag-on, sev-en, mel-on, vis-it | written, reviewed |
+| 3 | (planned) the backyard campout | F.G2.07 | READ.PHON.L03.06 Silent E in Long Words | campsite, sunrise, inside | planned |
+| 4 | Shaul Can Draw | F.G2.01.1-3 | READ.LV.L03.03 Saw, Haul, Ball | aw, au, al | written, pictures ordered |
+| 5 | The Blue Clues | F.G2.02.1-3 | READ.LV.L03.04 Blue Moon Team | ew, ue, ui | written, pictures ordered |
+| 6 | The Rainbow Sailboat | F.G2.04.1-3 | READ.LV.L03.05 Teams in Long Words | rainbow, sailboat, seashell, weekend | written, reviewed |
+| 7 | The Bear on the Stairs | F.G2.03.1-3 | READ.LV.L03.06 Chair, Share, Bear | air, are, ear | written, pictures ordered |
 | 8 | (planned) the turtle in the puddle | F.G2.08 | READ.PHON.L03.07 Table or Puddle? | turtle, puddle, giggle | planned |
 | 9 | (planned) the lost badge on the bridge | F.G2.09 | READ.PHON.L03.08 Catch the Bridge | bridge, badge, catch | planned |
 | 10 | (planned) the end-of-year book | F.G2.10 | READ.PHON.L03.18 Spell It Back | every Grade 2 pattern | planned |
+
+Shaul first appears in "Shaul Can Draw" (path 4), so the books before it use Dov; the red wagon of "The Lemon Wagon" becomes Zeidy's new blue wagon in "The Blue Clues".
 
 READ.PHON.L03.09-.17 already have a story each: the Shabbos Street Club little readers (`texts/F/F.WR.15`-`.25`, in the Grade 2 fluency lessons). They stay; this series fills the patterns that had no book and closes the year.
 

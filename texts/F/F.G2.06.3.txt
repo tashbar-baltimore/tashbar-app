@@ -9,7 +9,7 @@ source: original
 pic: g2-lemon-cover.webp
 ---
 [pic: g2-lemon-c3p1.webp]
-Zeidy came out with a big green melon. "Try this," he said. "It is sweet as candy." He cut it open.
+Zeidy came out with a big green melon. "Try this," he said. "It is as sweet as candy." He cut it open.
 ===
 [pic: g2-lemon-c3p2.webp]
 They put melon in the lemonade. They mixed and mixed. Shmuli took a sip. "Yum!" he said. "It is so sweet!"
