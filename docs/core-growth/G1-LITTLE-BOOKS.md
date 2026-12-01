@@ -51,6 +51,6 @@ Pages: at most 8 words in books 1-2 and at most 10 in book 3 (the HoS: "1, 2, 3,
 Names (Shmuli, Eli, Abba, Pita, Zeidy, Hop) are taught by the cover and the first picture.
 
 ## Word lists (batch 2)
-- **Where Is Pita?** Zeidy, got, up, Pita, is, not, in, the, pen, where, said, Shmuli, at, brick, shed, no, truck, it, Hop, Eli, sad, then, had, a, plan, fig, trot, was, back. Heart words: where, said, the, a, is, no, was.
-- **The Snack Stand:** Shmuli, and, Dov, set, up, a, snack, stand, got, big, plum, bun, it, is, hot, Gad, ran, past, Tal, sad, then, Hop, sat, on, the, did, stop, Zev, can, I, pet, yes, hit, last. Heart words: the, a, is, I, yes.
-- **Ding, Ding!** Zeidy, got, a, big, bell, it, can, ring, ding, lunch, Shmuli, and, Eli, ran, up, the, hill, back, not, did, said, no, this, is, trick, then, spun, Pita, had, string. Heart words: the, a, is, said, no.
+- **Where Is Pita?** Zeidy, got, up, Pita, is, not, in, the, pen, where, said, Shmuli, at, brick, shed, no, truck, it, Hop, Eli, sad, then, had, a, plan, fig, trot, was, back, so, yum. Heart words: where, said, the, a, is, no, was, so.
+- **The Snack Stand:** Shmuli, and, Dov, set, up, a, snack, stand, had, big, plum, hot, bun, Gad, ran, past, Tal, Zev, not, kid, got, is, sad, then, Hop, sat, on, the, back, can, I, pet, said, yes, it, hit. Heart words: the, a, is, I, said.
+- **Ding, Ding!** Zeidy, hung, a, big, bell, it, can, ring, ding, lunch, Shmuli, and, Eli, ran, to, the, no, did, said, this, is, trick, then, spun, Pita, had, tug. Heart words: the, a, is, to, said, no.
