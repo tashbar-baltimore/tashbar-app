@@ -350,7 +350,10 @@ const PL=[];
 function place(d){ if(!d||!d.id) return; const i=PL.findIndex(x=>x.id===d.id); if(i>=0) PL.splice(i,1); PL.push(d); PL.sort((a,b)=>(a.order||50)-(b.order||50)); }
 const val=(f,d)=>{ try{ return typeof f==='function'?f():f; }catch(e){ return d; } };
 function unplace(id){ const i=PL.findIndex(x=>x.id===id); if(i>=0) PL.splice(i,1); }
-function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&val(d.show,true)!==false); }
+/* ONE ROUTE TO EACH THING (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): these places open only from inside another place, never as their own
+   tile on the home or the Golden City (Trophy Hall and Music live in My profile). SHK.go(id) still opens them. */
+const INSIDE={trophies:'profile',music:'profile'};
+function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&!INSIDE[d.id]&&val(d.show,true)!==false); }
 function tile(id,extra){ const d=PL.find(x=>x.id===id); if(!d) return ''; const sub=val(d.sub,''), pl=val(d.pill,'');
  return `<button type="button" class="tlk tlk-tile shk-tile${extra?' '+extra:''}" data-shgo="${esc(d.id)}"${d.door?` data-shdoor="${esc(d.door)}"`:''}>${ic(d.icon||'⭐',d.emoji)}<b>${esc(d.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}${pl||''}</button>`; }
 function go(id){ const d=PL.find(x=>x.id===id); if(!d) return false; landed=null; const from=stack.length?(document.getElementById(stack[stack.length-1].id)||{}).className||'':'';

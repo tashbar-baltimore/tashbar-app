@@ -204,7 +204,14 @@ async function showWork(a2){ const box=document.getElementById('yc-view'); if(!b
     g.fillStyle='#1E3A8A'; g.font='600 '+Math.round(18*c.width/900)+'px Barlow,Arial,sans-serif'; (p.t||[]).forEach(t=>{ String(t.v||'').split('\n').forEach((l,k)=>g.fillText(l,t.x*f+6,t.y*f+Math.round(22*c.width/900)*(k+1))); });
     box.appendChild(c); } }
 /* ---------- load and act ---------- */
-function load(){ Promise.all([run('ycMine',S.token),run('crLessons',S.token).catch(()=>[]),run('crClasses',S.token).catch(()=>null),run('ycSheets',S.token).catch(()=>[])]).then(([d,l,c,w])=>{ Y.d=d; Y.les=l||[]; Y.sheets=w||[]; Y.boys={}; ((c&&c.boys)||[]).forEach(b=>Y.boys[b.id]=b.name); render(); }).catch(e=>{ Y.err=msg(e); Y.d={settings:{periods:{T1:{},T2:{},IS:{}},days:[],live:'off'},me:{},classes:[],overrides:[],days:[]}; render(); });
+/* The Teach tab's Assign (Moshe 2026-12-01): open Assign work for one class with a skill already picked. If that day already has work,
+   it keeps its boys and adds the skill; if not, it picks the boys who have not mastered it. Nothing is saved until the teacher taps Save. */
+window.YCA=function(cid,skills,sids){ Y.pend={cid:String(cid||''),skills:(skills||[]).map(String),sids:(sids||[]).map(String)}; const x=document.createElement('button'); x.type='button'; x.hidden=true; x.setAttribute('data-yc','open'); document.body.appendChild(x); try{ x.click(); }finally{ setTimeout(()=>x.remove(),0); } };
+function pend(){ const P=Y.pend; Y.pend=null; if(!P||!Y.d) return; const c=Y.d.classes.find(x=>x.id===P.cid); if(!c) return;
+  const d=Y.d.days.find(x=>Y.d.settings.days.includes(dow(x)))||Y.d.today, w=c.assigned.find(x=>x.date===d), sk=w?w.skills.slice():[];
+  P.skills.forEach(k=>{ if(sk.indexOf(k)<0&&sk.length<12) sk.push(k); });
+  Y.edit={kind:'assign',id:c.id,title:'Assign work: '+c.name,date:d,skills:sk,sids:w?w.sids.slice():(P.sids.length===c.sids.length?[]:P.sids.slice())}; Y.q=''; }
+function load(){ Promise.all([run('ycMine',S.token),run('crLessons',S.token).catch(()=>[]),run('crClasses',S.token).catch(()=>null),run('ycSheets',S.token).catch(()=>[])]).then(([d,l,c,w])=>{ Y.d=d; Y.les=l||[]; Y.sheets=w||[]; Y.boys={}; ((c&&c.boys)||[]).forEach(b=>Y.boys[b.id]=b.name); pend(); render(); }).catch(e=>{ Y.err=msg(e); Y.d={settings:{periods:{T1:{},T2:{},IS:{}},days:[],live:'off'},me:{},classes:[],overrides:[],days:[]}; render(); });
   if(!Y.cat) run('crCatalog',S.token).then(c=>{ Y.cat=c||[]; Y.catMap={}; Y.cat.forEach(x=>Y.catMap[x[0]]=x[1]); if(S.page==='ycp') render(); }).catch(()=>{}); }
 function press(v){ const x=document.createElement('button'); x.type='button'; x.hidden=true; x.setAttribute('data-sx',v); document.body.appendChild(x); try{ x.click(); }finally{ setTimeout(()=>x.remove(),0); } }
 function act(fn,args,done){ Y.busy=true; Y.err=''; render(); return run(fn,S.token,...args).then(r=>{ Y.busy=false; done(r); render(); }).catch(e=>{ Y.busy=false; Y.err=msg(e); render(); }); }

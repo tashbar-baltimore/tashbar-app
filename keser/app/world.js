@@ -70,6 +70,7 @@ function go(i, quiet) {
 function enter() {
   if (S.entered) return; S.entered = true; const p = PLACES[S.focus]; chime(p.note); chime(p.note + 7, true);
   /* a place with no lessons yet (Yedios Klalios, M. Heinemann 2026-11-30) opens its own card: its name and "Lessons coming soon", and Back */
+  if (p.lab === 'gematria') { location.href = 'gematria/'; return; }   /* her Gematria Lab, its own page (M. Heinemann 2026-11-30) */
   if (!p.lab) { setName($('roomName'), p); $('roomSoon').hidden = false; $('openLab').hidden = true; $('openLab').style.display = 'none'; $('room').style.setProperty('--c', p.color);
     body.classList.add('inside', 'in'); $('room').setAttribute('aria-hidden', 'false'); world && world.enter(); $('back').focus({ preventScroll: true }); return; }
   loadLab().then(() => { window.CLAB.openLab(p.lab === 'tl' ? 'tl' : undefined); }).catch(err => console.warn('Kodesh lab: ' + err.message)).finally(() => { S.entered = false; });
