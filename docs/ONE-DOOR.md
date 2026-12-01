@@ -1,0 +1,53 @@
+# One door: no busyness, no old screens (2026-12-01)
+
+**Asked for (staff, with the Head of School's approval, 2026-12-01):** "We don't want the busyness. And we don't want ending up in the old places ... let's start getting rid of all the other doors ... nothing lives in two places ... we shouldn't be saying all the stuff that are in it if it's not clickable. Like if you're writing something, it should be clickable and lookable ... a permanent fix and a real fix." And: "Let's make sure that every feature is accounted for and not lost in the deletion process."
+
+## The rules (binding on every builder, boys' side and staff side)
+1. **One thing, one door.** Every place and tool has ONE home and is reached from that home only. No second button, tile, link or menu item to the same thing.
+2. **Nothing opens an old screen.** A new screen never sends a boy or a teacher into the old pages (the classic staff screen, the old map, the old Store, the old pop-ups). Rebuild what you need inside the new screen.
+3. **If a page names it, it opens it.** No lists of things you cannot tap. If a word names a place or a tool, it is the button to it.
+4. **No words about the app.** No "Everything in one place", "Nothing lives in two places", "Where everything is", "This is what a boy sees". The page shows the real work.
+5. **One gold button per screen.** On the boys' side, only today's lesson has a gold **Start**; every other way to practice is a quiet button.
+6. **No feature is lost.** Before an old file is deleted, every row for it in the feature lists below has a home in the new screens (or a written HoS decision to drop it).
+
+## How the tests hold it (`tests/lib/onedoor.js`)
+- They count what is left of the old screens: every use of an old screen in the boys' shell (`src/Sh*.html`, `src/ShellKit.html`), and on the staff portal (`src/StaffPortal.html`) every tool that opens the classic staff screen, two doors to the same classic tool, tools that are only a description, the "Classic staff screen" button, and words about the app.
+- Each count must be at or below its number in `tests/onedoor-baseline.json`. **The numbers may only go down.** When you remove a door, lower the number in the same pull request. Never raise a number; never add a new kind of old door.
+- Starting numbers (2026-12-01): boys' shell 60 uses of old screens; staff portal 44 tools that open the classic screen, 11 doubled doors, 14 description-only tools, 1 Classic button, 4 lines about the app.
+
+## Where everything goes (decided 2026-12-01)
+
+### Boys (grade 2 and up; Kindergarten and Grade 1 keep their own games path)
+```
+HOME:  ★ Start  (today's lesson: the ONLY gold Start)
+       My learning · My money · Me · Free time
+ My learning: my map and levels, all my lessons, level checks, skill tree, Torah Tracks and Taryag Quest,
+              Chumash by Parsha, the Workshop (Block Builders, Chumash & Timeline Lab), Chavrusa Arena, Daily Mix
+ My money:    my money, ONE history (this week + story + bank statement in one list), Save, Give, $1,000 Club,
+              money lessons, the Store, the Canteen (canteen money, buy food)
+ Me:          my picture, ONE scoreboard (money and my rank: badges live inside the rank), My week, My stuff,
+              settings (sound, finger effects, music), Talk to my Rebbe, notes from home, Olam Haba (no counter)
+ Free time:   Game Pavilion (Mistake Detective, Kodesh Quest, Joke Book), opens after his work
+```
+- Scoreboards: **money and one rank**. XP, the bosses-beaten count, the stamps and mitzvos counters and the Olam Haba pearls stop being shown as scores (the learning and the progress behind them stay).
+- Old layers that appear on their own are switched off or move into their one home: the corner menu (its copies of Sign out, Message my rebbe, Sound and Music), the welcome pop-up, the theme tune, the win moment and daily party (the lesson's own DONE screen stays), payday opening the old Store, the treasure chest pop-up, notes from home (into Me), the floating Workbook and picture buttons.
+
+### Staff
+```
+TOP BAR (the only menu): Today · Limudei Kodesh · General Studies · Skills · Games · Students · Teachers · Parents · Administration · Review
+TODAY (the front page): my class now, boys who need me, work waiting to be checked, messages, my calendar today. Every line opens it.
+```
+- The classic staff screen goes away. Every tool it has is rebuilt inside the portal, one section at a time (Teachers: Check work, Give work, Teach and Plan, Track and Encourage; Students and Administration; Messages and Parents). "Your Classes" (7 doors today) and "Access" (3 doors) are split into their own pages, one door each.
+- Description-only tools ("This is what a boy sees") become a live look at that screen as a made-up boy, or are removed.
+
+## The feature lists (nothing may be lost)
+- Boys: [`docs/one-door/STUDENT-FEATURES.md`](one-door/STUDENT-FEATURES.md): every boy-facing feature, where it is today, its server calls, and whether it is rebuilt, still opens an old screen, appears on its own, or has no home yet.
+- Staff: [`docs/one-door/STAFF-FEATURES.md`](one-door/STAFF-FEATURES.md): every classic staff feature and its portal home.
+- A pull request that rebuilds or removes something updates its rows in the same pull request. An old file is deleted only when none of its rows still say OPENS OLD SCREEN, OLD LAYER, MISSING or ENGINE KEPT.
+
+## Order of work
+1. This page, the feature lists and the counting test.
+2. Staff: the Today front page; the Classic button and the words about the app removed.
+3. Boys: the home with one Start and four doors; one money history; one scoreboard.
+4. Staff sections rebuilt one by one, until 0 tools open the classic screen; then the classic staff screen is deleted.
+5. Boys: the inner doors rebuilt (level checks, Chumash page, Daily Mix, Kinder Kriyah, Block Builders, Chumash Lab, the tour), the old layers switched off, then the old files deleted.
