@@ -6,6 +6,9 @@
    - the top bar tabs are plain words (only while the NOEMOJI switch is on: the HoS may want emojis back), and "Color key" sits next to Sign out and opens the key (7 rows), which closes again;
    - choices (This week / This month ...) are pills, the picked one filled dark navy, never the action button look;
    - on Reports the number squares are key tags (no other colors);
+   - Today shows a card per boy (Cards view by default; List keeps the old rows);
+   - his page (a boy's card as a full page) uses only the staff look and keeps every action of the old card;
+   - Home is a hub: "At a glance" cards that open each tab (Moshe 2026-11-30);
    - on Students the grade keeps its white box with a thin gray border (no key color).
    Returns { fails: [...], oks: [...] }. */
 const H = require('./staffscreens.js');
@@ -23,11 +26,13 @@ module.exports = async function staffLook(browser) {
           const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('aside.drawer,#sh-dlg,#skx-key'); };
           const o = {};
           o.underlined = [...document.querySelectorAll('a,button,[role=button]')].filter(e => vis(e) && /underline/.test(getComputedStyle(e).textDecorationLine)).map(e => e.textContent.trim().slice(0, 30));
-          o.notKit = [...document.querySelectorAll('[data-sh=do],.go,[data-st=lv],.st-b .lvb,[data-sh=idle],.rp-row button:not(.nmb),.rp-bar button,.sc-stat')].filter(e => vis(e) && !e.closest('.sh-tlist') && !e.classList.contains('skx-btn')).map(e => e.textContent.trim().slice(0, 30));
+          o.notKit = [...document.querySelectorAll('[data-sh=do],.go,[data-st=lv],.st-b .lvb,[data-sh=idle],.rp-row button:not(.nmb),.rp-bar button,.sc-stat,.td-go,.td-now [data-sh=do]')].filter(e => vis(e) && !e.closest('.sh-tlist') && !e.classList.contains('skx-btn')).map(e => e.textContent.trim().slice(0, 30));
           o.badTags = [...document.querySelectorAll('.skx-tag')].filter(e => vis(e) && KEYS.filter(k => e.classList.contains(k)).length !== 1).map(e => e.className + ':' + e.textContent.trim().slice(0, 20));
           o.tabEmoji = !document.body.classList.contains('skx-noemoji') ? [] : [...document.querySelectorAll('#sh-top [data-sh=area]')].filter(e => /[☀-➿\u{1F300}-\u{1FAFF}]/u.test(e.textContent)).map(e => e.textContent.trim());
           o.pills = [...document.querySelectorAll('.chip')].filter(e => vis(e) && (!e.classList.contains('skx-pill') || e.classList.contains('skx-btn') || (e.classList.contains('on') && getComputedStyle(e).backgroundColor !== 'rgb(31, 42, 68)'))).map(e => e.textContent.trim().slice(0, 20));
           o.numTags = [...document.querySelectorAll('.rp-row .n')].filter(e => vis(e) && !e.classList.contains('skx-tag')).map(e => e.textContent.trim());
+          o.hub = document.querySelectorAll('#sh-hub .hub-c[data-sh=area]').length;
+          o.cards = document.querySelectorAll('#td-class .td-bc').length;
           o.keyBtn = !!document.querySelector('#sh-top #skx-keyb');
           const g = document.querySelector('.st-gr'); if (g && vis(g)) { const c = getComputedStyle(g); o.grade = c.backgroundColor === 'rgb(255, 255, 255)' && parseFloat(c.borderTopWidth) >= 1; }
           return o;
@@ -41,6 +46,8 @@ module.exports = async function staffLook(browser) {
         if (o.tabEmoji.length) fails.push(tag + ': top bar tabs should be plain words: ' + o.tabEmoji.join(' | '));
         if (o.pills.length) fails.push(tag + ': choices should be pills (the picked one dark navy), not action buttons: ' + o.pills.join(' | '));
         if (o.numTags.length) fails.push(tag + ': the number squares should be color key tags: ' + o.numTags.join(' | '));
+        if (area === 'home' && o.hub < 4) fails.push(tag + ': Home should have its "At a glance" cards (one per tab), got ' + o.hub);
+        if (area === 'today' && !o.cards) fails.push(tag + ': Today should show a card per boy');
         if (!o.keyBtn) fails.push(tag + ': no "Color key" button in the top bar');
         if (area === 'students' && o.grade === false) fails.push(tag + ': the grade should keep its white box with a thin gray border');
       }
@@ -62,6 +69,20 @@ module.exports = async function staffLook(browser) {
       await panel('#app aside.drawer [data-yc=bkt]', 'Bucket'); await panel('#app aside.drawer [data-yc=bgrp]', 'Bucket, a group picked'); await panel('#app aside.drawer [data-yc=cancel]', 'Your Classes & Bucket again');
       await panel('#app aside.drawer [data-yc=acc]', 'Who gets what'); await panel('#app aside.drawer [data-yc=newrule]', 'New opening time');
       await pg.evaluate(() => { const b = document.querySelector('#app aside.drawer [data-act=close]'); if (b) b.click(); }); await pg.waitForTimeout(600);
+      /* his page (the boy's card as a full page): plain buttons, circles, key tags only; the back circle closes it */
+      const hp = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const id = (document.querySelector('[data-shb]') || {}).dataset; if (!id || !window.SH) return { none: 1 };
+        window.SH.boy(id.shb); await s(500); const d = document.querySelector('#sh-dlg.boyp'); if (!d) return { open: false };
+        const m = d.querySelector('[data-hp=more]'); if (m) { m.click(); await s(200); } const u = d.querySelector('[data-hp=sub]'); if (u) { u.click(); await s(200); }
+        const dd = document.querySelector('#sh-dlg.boyp'), bs = [...dd.querySelectorAll('button')];
+        const odd = bs.filter(b => !['skx-btn', 'skx-circ', 'hp-row'].some(c => b.classList.contains(c))).map(b => b.textContent.trim().slice(0, 30));
+        const tags = [...dd.querySelectorAll('.skx-tag')].filter(t => !/skx-(red|yellow|green|blue|gray|pink|violet)\b/.test(t.className)).length;
+        const more = !!dd.querySelector('[data-bc=shout]') && !!dd.querySelector('[data-bc=rep]'), about = dd.querySelectorAll('.hp-row').length;
+        dd.querySelector('[data-st=close]').click(); await s(300); return { open: true, odd, tags, more, about, closed: !document.querySelector('#sh-dlg') }; });
+      if (!hp.none) { const tag = 'staff look (' + nm + ', his page)';
+        if (!hp.open) fails.push(tag + ': tapping a boy should open his page');
+        else { if (hp.odd.length) fails.push(tag + ': buttons not on the staff look: ' + hp.odd.join(' | ')); if (hp.tags) fails.push(tag + ': a tag that is not a Color key color');
+          if (!hp.more) fails.push(tag + ': More should hold Send a shout-out and Parent report'); if (hp.about < 8) fails.push(tag + ': About him should list every row of the old "More about him" (got ' + hp.about + ')');
+          if (!hp.closed) fails.push(tag + ': the back circle should close his page'); } }
       const key = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const b = document.getElementById('skx-keyb'); if (!b) return {}; b.click(); await s(400);
         const k = document.getElementById('skx-key'), rows = k ? k.querySelectorAll('.skx-tag').length : 0; document.body.click(); await s(300); return { open: !!k, rows, closed: !document.getElementById('skx-key') }; });
       if (!key.open || key.rows < 7 || !key.closed) fails.push('staff look (' + nm + '): the Color key should open with the seven colors and close with a tap outside (got ' + JSON.stringify(key) + ')');

@@ -64,11 +64,18 @@ module.exports = async (browser) => {
         { sid: 'a1', lesson: 'KDS.SHORESH.1', step: 'q1', q: 'Find the shoresh of הָלַךְ', right: false }, { sid: 'a2', lesson: 'KDS.SHORESH.1', step: 'q1', q: 'Find the shoresh of הָלַךְ', right: false },
         { sid: 'a3', lesson: 'KDS.SHORESH.1', step: 'q1', q: 'Find the shoresh of הָלַךְ', right: true }, { sid: 'a4', lesson: 'KDS.SHORESH.1', step: 'end', done: true },
         { sid: 'a5', lesson: 'TL.ORDER.1', step: 'q1', q: 'Which came first?', right: true }]] }, '10.5.0.1', () => db, '');
+      /* a made-up girl signs up herself (M. Heinemann 2026-11-30): she shows under New girls until a teacher OKs her */
+      await K.route({ api: 1, keser: 'signUp', args: [{ first: 'Chana', last: 'Made-up', grade: '5', code: '1357' }] }, '10.5.0.9', () => db, '');
       /* my girls and her card */
       await pg.click('#home [data-go=girls]'); await pg.waitForSelector('#girlList .row');
       const listText = await tidy('my girls'); await snap('7-my-girls');
       if (!/Tova/.test(listText) || !/Esther Malka/.test(listText) || !/Room 3A/i.test(listText)) say('My girls does not list both girls by class');
       if (Object.values(codes).some(c => listText.includes(c))) say('My girls shows a girl\'s code');
+      { const nw = await pg.evaluate(() => [...document.querySelectorAll('#girlList .newgirl')].map(li => li.innerText));
+        if (nw.length !== 1 || !/Chana Made-up/.test(nw[0]) || !/OK/.test(nw[0]) || !/Remove/.test(nw[0])) say('a girl who signed up herself does not show under New girls with OK and Remove (' + JSON.stringify(nw) + ')');
+        await snap('7b-new-girls');
+        await pg.click('#girlList [data-ok]'); await pg.waitForFunction(() => !document.querySelector('#girlList .newgirl') && /Chana Made-up/.test(document.getElementById('girlList').innerText), null, { timeout: 8000 }).catch(() => say('OK does not move her into the list'));
+      }
       await pg.click('#girlList .row >> text=Tova'); await pg.waitForFunction(() => document.getElementById('h-card').textContent === 'Tova');
       const cardText = await tidy('her card'); await snap('8-card');
       if (!/Up to\s*(In the middle of|Just finished) (KDS|TL)[\s\S]*Finished/.test(cardText)) say('her card does not show what she is up to first (M. Heinemann 2026-11-30)');

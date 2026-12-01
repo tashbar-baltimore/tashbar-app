@@ -50,3 +50,11 @@
 .k-burst{ position:fixed; width:10px; height:10px; margin:-5px 0 0 -5px; pointer-events:none; z-index:50; animation:k-burst .6s ease-out forwards; }
 @keyframes k-burst{ from{ opacity:1; transform:translate(0,0) scale(1) } to{ opacity:0; transform:translate(var(--x),var(--y)) scale(.4) } }
 @media (prefers-reduced-motion: reduce){ .k-twinkles i{ animation:none; opacity:.3 } }
+/* a quiet text button ("New here? Make my sign-in") and a name box (M. Heinemann 2026-11-30: her own sign-in) */
+.k-link{ appearance:none; background:none; border:0; cursor:pointer; padding:8px 6px; min-height:40px; font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--gold1); text-decoration:underline; text-underline-offset:3px; -webkit-tap-highlight-color:transparent; }
+.k-link:hover{ color:#fff; }
+.k-link:focus-visible{ outline:2px solid var(--gold1); outline-offset:3px; border-radius:6px; }
+.k-field{ width:100%; height:48px; padding:0 16px; border-radius:14px; border:0; font:600 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#fff;
+  background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(246,227,176,.5); }
+.k-field::placeholder{ color:rgba(255,255,255,.6); font-weight:500; }
+.k-field:focus{ outline:none; box-shadow:inset 0 0 0 2px var(--gold1), 0 0 14px rgba(246,227,176,.35); }

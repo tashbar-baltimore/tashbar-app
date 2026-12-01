@@ -12,13 +12,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
 
   /* ---------- SS.CIV.L06.01 Who Holds the Power? (case: Avrumi's class and Shimmy's poster) ---------- */
-  var CHECKS = 'Each branch has a job. Each can also check another. The President can veto. Congress can vote again. The Court can say a law breaks the Constitution.';
   L('SS.CIV.L06.01', { style: 'case', band: 'E45', pic: '🏛️', today: 'The Constitution and the three branches',
     why: 'The Constitution splits power three ways, so no one rules alone.',
     hook: { kind: 'predict', pic: '📜',
       m: { type: 'photo', id: 'constitution-we-the-people', file: 'constitution-we-the-people.webp', w: 960, h: 185, alt: 'The top of the original United States Constitution, starting with the big words We the People', cap: 'The Constitution, 1787' },
       t: 'In 1787, leaders met in Philadelphia. America had just escaped a king.',
-      q: 'What would their new plan guard against most?', o: ['One person with too much power', 'Too many holidays', 'Too many big cities'],
+      q: 'What would their new plan guard against most?', o: ['One person with too much power', 'A war with France', 'Too few people voting'],
       pay: 'Too much *power* in one hand. So they split it three ways.' },
     learn: [
       { t: 'Avrumi draws a tree with three thick *branches*. The *Constitution* is the plan for America\'s government.',
@@ -42,21 +41,22 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'sequence', story: 'Follow one new law on its trip through all three branches.',
         steps: [{ pic: 'us-capitol', cap: 'Congress passes the law', why: 'A law starts in Congress. It makes the laws.' },
           { pic: 'white-house', cap: 'The President signs it', why: 'The President signs a law Congress passed, or vetoes it.' },
-          { pic: 'supreme-court-building', cap: 'A court decides its meaning', why: 'The Court explains a law that already exists.' }],
+          { pic: 'supreme-court-building', cap: 'If challenged, a court rules', why: 'A court rules only when someone challenges the law.' }],
         words: ['First', 'Next', 'Later'],
-        say: 'Put the law\'s trip in order.', how: ['Who makes a law before anyone can use it?', 'The Court explains a law that is finished.'],
+        say: 'Put the law\'s trip in order.', how: ['Who makes a law before anyone can use it?', 'A court rules only on a finished law.'],
         why: { q: 'Why does the Court come last?', o: ['It explains a law that already exists', 'It writes every law first', 'It picks the President'], a: 'It explains a law that already exists' } },
-      { type: 'organizer', shape: 'compare', story: CHECKS, cols: ['Congress', 'the President', 'the Supreme Court'], rows: ['Its job', 'Its check'],
-        cards: ['makes the laws', 'carries out the laws', 'says what laws mean', 'votes again after a veto', 'says no with a veto', 'says a law breaks the Constitution'],
-        show: [0, 1, 2], extra: ['crowns a king'], tell: { 'crowns a king': 'America has no king. No branch crowns one.' },
-        say: 'Put each check under its branch.', how: ['Read the jobs row first.', 'Find each branch\'s check in the text.'],
-        why: { q: 'Why give each branch a check?', o: ['So no branch gets too much power', 'So laws take longer to read', 'So the President can make laws'], a: 'So no branch gets too much power' } }],
+      { type: 'organizer', shape: 'compare', story: 'Three news items. 1: Congress passes a new law. 2: The President vetoes it. 3: A court rules a law breaks the Constitution.',
+        cols: ['Who acted', 'What can happen next'], rows: ['News 1', 'News 2', 'News 3'],
+        cards: ['Congress (legislative)', 'The President signs or vetoes it', 'The President (executive)', 'Congress can vote again', 'A court (judicial)', 'The law can no longer be used'],
+        extra: ['A king decides'], tell: { 'A king decides': 'America has no king. Each branch checks the others.' },
+        say: 'Find who acted in each news item, and what comes next.', how: ['Read one news item at a time.', 'Who acted? Which branch can answer it?'],
+        why: { q: 'What does news item 2 show?', o: ['A check: one branch stops another', 'The President makes the laws', 'Congress must obey the President'], a: 'A check: one branch stops another' } }],
     done: 'One plan, three *branches*. Each one checks the others.' });
 
   KEEP('SS.CIV.L06.01', { q: {
-    'How many branches does the government have? Three, two, or five?': 'Picture Avrumi\'s tree.\nCount its thick branches.\nTap that number.',
-    'The President leads which branch? Executive, legislative, or judicial?': 'Think: does he make, carry out, or explain laws?\nFind the big word for that job.\nTap it.',
-    'What is the Constitution? The plan for America\'s government, a ship, or a famous song?': 'Think of what leaders wrote in 1787.\nWhat did it plan?\nTap the match.' } });
+    'How many branches does the government have? Three, two, or five?': 'Picture Avrumi\'s tree.\nLike this: a stool with three legs has three parts holding it up.\nCount the tree\'s thick branches.',
+    'The President leads which branch? Executive, legislative, or judicial?': 'Ask: does he make, carry out, or explain laws?\nLike this: Congress makes laws, so it is legislative.\nFind the big word for the President\'s job.',
+    'What is the Constitution? The plan for America\'s government, the Declaration of Independence, or the Bill of Rights?': 'Think of what leaders wrote in 1787.\nLike this: a blueprint is the plan for a house.\nWhich one is the plan for a government?' } });
 
   /* ---------- SS.CIV.L06.02 A Letter to Newport (story: Zeidy Benaim shows Yehuda an old letter) ---------- */
   L('SS.CIV.L06.02', { style: 'story', band: 'E45', pic: '🗽', today: 'The Bill of Rights and freedom of religion',

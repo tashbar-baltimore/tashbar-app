@@ -64,4 +64,66 @@ Every answer key right. Fixed after round 3: .15 timeline "why" asks about "slow
 Bored-boy fixes: the "copied two lines ... tap each wrong mark" edit now only in .11 (.13 has a findall of lines that rise; .15's edit is about line-end marks, in its own words); help-box lines in .11, .13 and .14 rewritten with their own examples; joke "why" choices replaced by tempting near-misses; silly extras replaced (the schoolyard, scared and whispering, real near-miss scoops); pay-off lines no longer all "*X and Y!*"; .14/.15 hook captions differ (Sheba at the zoo; a hawk on the lookout).
 What stays at 3, and why: thinking and correct-and-clear (the fixed check questions in src/CoreDataC45H1.html are label choices; the lessons teach what they ask); visuals (real photos and the kit's own models, no drawn models for voice); simple (on a phone the work sits under the reading panel and scrolls); .12 two checks in a row start with "Calm and slow" (shared check file, not this unit's).
 
-Batch 3 (.16-.20) is built (with the .16 and .19 check fixes) but not yet reviewed; it waits on branch `claude/work-G4-READ.FLU-b3` and is not in the batch 2 pull request.
+## Batch 3 (.16-.20): review round 1 and the bored-boy test
+| Point | .16 | .17 | .18 | .19 | .20 |
+|---|---|---|---|---|---|
+| Goal | 4 | 4 | 4 | 4 | 4 |
+| Method | 3 | 4 | 4 | 4 | 3 |
+| Progression | 4 | 4 | 4 | 4 | 3 |
+| Thinking | 3 | 3 | 4 | 4 | 3 |
+| Mistakes | 3 | 3 | 4 | 5 | 2 → fixed |
+| Age | 4 | 4 | 4 | 4 | 3 |
+| Taught | 4 | 4 | 4 | 5 | 4 |
+| Correct | 3 | 4 | 4 | 2 → fixed | 2 → fixed |
+| Warm | 5 | 5 | 5 | 5 | 5 |
+| Variety | 3 | 4 | 4 | 5 | 3 |
+| Visuals | 4 | 4 | 3 | 4 | 4 |
+| Fun | 3 | 4 | 4 | 4 | 4 |
+Every answer key right. Must-fixes done: .20 timeline cards First / Second / Now (example "First, wash. Now, dry."); .20 check help for the question points to its first word ("Is"); .20 combine gone (its long sentence now sits, split, in the timeline panel); .19 voice quotes the poem exactly ("WHOOSH!" ... "It banged against the sukkah door."); .16 learn match replaced by a Who's right on stress (Avrumi: "NEVER cross moving water"); .20 now has a mistake activity (edit: Yitzy left out the commas after First and Second) and its Try it is timeline → edit → voice.
+Should and bored-boy fixes: every why list in .16-.20 has believable wrong choices, every leftover card a real near-miss (.17 "That's not fair!" he shouted; .19 Abba fixed the schach; .19 dictation "as slowly as it came," / "it stayed."); storymap and timeline cards shuffled, timeline questions no longer give the order away; every Try it panel holds the passage (8+ words); .16 is dictation (rule two in scoops, train or truck) → voice → combine (calm news, then "but"), the web is gone; .17 dictation is a new pair with 4 tiles (face hot / hands cold, and the swapped pair), the organizer how names "happy and proud", "quiet and tense" and "calm and curious", and the voice reads the calm, curious part after checkmate; .17, .19, .20 learn 2 now has a tap (tap where to stop; tap the lines that run on; a dictation of the first step); .18 case file comes first with the "packed" why, the timeline has six, seven, eight and now with the "Oh. Oh, no." why, its Who's right is about a pause with new readers (Eli, Moshe); .19 "Shimmy and I held the walls tight."; .20 hook is a notice (not a Yes/No coin flip, not .19's puzzle); voice pictures differ from the openings (storm cloud, chess pieces, bakery shelves, flag in the wind, steaming kettle); help-box openings, pay-offs and done lines varied; .16 check 1 help now says a safety rule is a warning.
+Kit note: the Try it reading panel does not show line breaks, so the .18 case-file panel separates speakers with " · " (as .12 does).
+Checks after the fixes: quality gate 0 failures; every check answer taught; played as a TEST boy at 1366x768 and 390x844: all mastered, 0 page errors.
+
+### Batch 3 review round 2
+| Point | .16 | .17 | .18 | .19 | .20 |
+|---|---|---|---|---|---|
+| Goal | 4 | 4 | 4 | 4 | 4 |
+| Method | 3 | 3 | 2 → fixed | 4 | 4 |
+| Progression | 4 | 3 | 3 | 4 | 4 |
+| Thinking | 3 | 3 | 3 | 4 | 3 |
+| Mistakes | 3 | 2 → fixed | 3 | 5 | 4 |
+| Age | 4 | 4 | 4 | 4 | 4 |
+| Taught | 4 | 4 | 3 | 4 | 5 |
+| Correct | 4 | 1 → fixed | 1 → fixed | 1 → fixed | 4 |
+| Warm | 5 | 5 | 5 | 5 | 5 |
+| Variety | 4 | 4 | 3 | 4 | 4 |
+| Visuals | 4 | 4 | 4 | 3 | 3 |
+| Fun | 3 | 3 | 4 | 4 | 4 |
+The 1s: organizer and storymap judge by position (card 0 goes in box 0), so the round 1 shuffle of `cards` made .17's organizer and the .18 and .19 storymaps impossible. Cards are back in box order; the kit already shuffles what the boy sees (`shufNot` in `init` of both kinds in src/CoreKitActs.html), and a timeline shuffles its events too. Each of the three was played by hand with Playwright (the right card tapped into each box, then Check, not the solver): all three judged right.
+Fixed: .17 cards in order with "again" back, plus a `tell` for the "Check" card (still the climb); .17 Try it 1 is now an edit (Shloimy rushed past two stops: "stared He", "hot His"), and the dictation has 4 scoops (Binyamin's face / grew hot. / His hands / felt cold.); .18 timeline replaced by a fluency task, a dictation of Abba's line in scoops ("At six o'clock, / I packed / Mrs. Stern's order / myself."), holding the "Oh. Oh, no." why; .18 voice is one continuous run (Abba's line and Tzvi Hirsch's answer) and its help names a new place to look ("the coat pocket?") for check Q3; .19 learn example line is no longer in the tap grid ("leaves everywhere, a branch, a pail, (no stop) and yet our sukkah did not fail!"); .19 voice picture is boys holding a sukkah wall; .20 voice is one continuous run ("Now, here is the secret ingredient ... Cover it again."); .20 voice picture stays the steaming kettle until G4-READ.FLU-5 (a cloud in a jar under an ice plate) arrives from the queue; .16 Who's right quotes the real line ("never, ever try to cross moving water").
+
+## Batch 3 (.16-.20), as built
+| Id | Piece | Hook | Learn | Try it (first → last) | Real making |
+|---|---|---|---|---|---|
+| .16 | Flash Flood Warning (news): slow warnings, the key word stressed | fact (flood photo) | read · Who's right: "NEVER, EVER try to cross" | dictation (rule two in scoops) → voice (the rules) → combine (calm news, then "but") | dictation, combine |
+| .17 | Binyamin's Hardest Game (story): the voice follows the feelings | story (chess photo) | read · findall (where to stop) | edit (Shloimy rushed past two stops) → organizer (story mountain) → dictation ("He counted to five / in his head, / the way his rebbe / had taught him.") → voice (after checkmate) | organizer, dictation |
+| .18 | Who Ate the Rugelach? (play): stress the clue word | mystery (bakery photo) | read · Who's right: "Oh." Stop. "Oh, no." | storymap (case file) → dictation (Abba's six o'clock line) → voice (Abba, then Tzvi Hirsch) | storymap, dictation |
+| .19 | The Sukkah in the Wind (poem): sense, not sing-song; fix slips | puzzle (sukkah photo) | read · findall (lines that run on) | edit (sheet → street, snack → schach) → storymap → dictation → voice ("WHOOSH!" ... sukkah door) | storymap, dictation |
+| .20 | A Cloud in a Jar (demonstration): every step clear | notice (cloud photo) | read · dictation (the first step) | timeline (First, Second, Now) → edit (commas after the signal words) → voice (the secret ingredient ... "Do you see it?") | dictation, timeline |
+
+### Batch 3 review round 3 (the last)
+| Point | .16 | .17 | .18 | .19 | .20 |
+|---|---|---|---|---|---|
+| Goal | 5 | 4 | 4 | 4 | 4 |
+| Method | 4 | 4 | 4 | 4 | 4 |
+| Progression | 4 | 3 | 4 | 4 | 4 |
+| Thinking | 4 | 3 | 3 | 4 | 3 |
+| Mistakes | 3 | 4 | 3 | 4 | 4 |
+| Age | 4 | 4 | 4 | 4 | 4 |
+| Taught | 4 | 4 | 3 | 4 | 3 |
+| Correct | 3 | 4 | 4 | 4 | 4 |
+| Warm | 4 | 5 | 5 | 5 | 4 |
+| Variety | 4 | 4 | 3 | 4 | 4 |
+| Visuals | 4 | 4 | 4 | 3 | 4 |
+| Fun | 4 | 4 | 4 | 4 | 4 |
+Fit to ship: no wrong answer, nothing below 3. Fixed after round 3: the .18 voice help no longer names check Q3's answer (its example is "under the BED?"); .17 dictation is a new phrasing line, not the edit's sentences; .18 voice question names the speaker change (the voice kind has no speaker marks); .19 voice shows the sukkah photo, the hook asks "Which words make the wind's sound?", the edit's decoy is "snap." and its why choice "Snack is a shorter word"; .20 voice now ends "Look! / Do you see it?" (a question to practise, the next words in the passage). Checked again: gate 0, all taught, all five mastered at both sizes with 0 page errors, and the three card-in-box screens played by hand were judged right.

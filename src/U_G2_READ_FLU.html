@@ -501,10 +501,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       pay: 'He says only his *line*. Not his name, not the ( ) word.' },
     learn: [
       { t: 'First the *name*. Then the ( ) word. Then the line.', m: { type: 'tiles', w: ['NISSIM:', '(happily)', 'Here it is!'], hi: [2] } },
-      { t: 'You read Mendy. Chaim\'s line is your *cue*.', m: { type: 'scene', e: '🎭 👉 🙋', t: 'CHAIM: Is it here? / MENDY: Not yet!' } },
+      { t: 'You read Mendy. Chaim\'s line is your *cue*.', m: { type: 'tiles', w: ['CHAIM: Is it here?', '→', 'MENDY: Not yet!'], hi: [0] } },
       { who: { q: 'You read Yosef. SHIMON: Who will help? / MENDY: I will! / YOSEF: Me too! Which line is Yosef\'s *cue*?', o: [['Moshe', 'Shimon\'s line'], ['Ezra', 'Mendy\'s line']], a: 1,
         why: 'Your *cue* is the line just before yours.' } },
-      { t: 'The ( ) word tells *how* it sounds.', act: { type: 'listen', hear: 'I ran up all the steps!', q: 'REFAEL: (out of air) I ran up all the steps!', o: ['puffing and tired', 'slow and sad', 'happy and giggly'], a: 'puffing and tired',
+      { t: 'The ( ) word tells *how* it sounds.', act: { type: 'listen', hear: 'I ran up all the steps!', q: 'REFAEL: (out of air) I ran up all the steps!', o: ['out of breath', 'slow and sad', 'happy and giggly'], a: 'out of breath',
         say: 'Pick how Refael should sound.', how: ['Find the word in ( ).', 'Act it out. How does your voice sound?'] } }],
     play: [
       { type: 'organizer', shape: 'chain', story: 'AVI: (upset) My book is gone! / MEIR: Did you look on the shelf? / AVI: (sadly) Yes. It is not there.', q: 'You read Meir. Find your cue and line.',
@@ -513,10 +513,16 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'voice', story: 'You are Avi. You lost your book. Then Nissim finds it!', text: 'My book is gone! / Yes. It is not there. / Thank you, Nissim!', focus: 'feel',
         q: 'Read only Avi\'s lines, with feeling.', say: 'Say each of your lines the way Avi feels.',
         how: ['Upset first, then sad.', 'Last, sound glad and thankful.'], tell: 'You read only your part, with feeling!' },
-      { type: 'storymap', story: 'NAFTALI: The rain stopped! / MENDY: (happily) Can we go out? / YOSEF: Yes, let us go!', q: 'Which line does each boy wait for?',
-        slots: ['Mendy waits for', 'Yosef waits for'], cards: ['Naftali\'s line', 'Mendy\'s line'], extra: ['Yosef\'s line'],
-        say: 'Put each cue line in the box of the boy who waits.', how: ['Find each boy\'s name.', 'Look at the line just before his.'] }],
+      { type: 'dictation', story: 'You read DOVID in the class play. DOVID: (softly) Is anyone here? AVI: I am here! DOVID: (loudly) Look at the snow!', q: 'Build only what Dovid says.',
+        hear: 'Look at the snow!', w: ['Look', 'at', 'the', 'snow!'], extra: ['DOVID:', '(loudly)'],
+        say: 'Build Dovid\'s second line, only the words he says.', how: ['Skip the name before the dots.', 'Skip the ( ) word: it tells how, not what.'] }],
     done: 'Know your *cue*. Say just your line, with its feeling.' });
+
+  HOW('READ.FLU.L03.18', {
+    'You read Dovid. AVI: Is it under the bench? / NAFTALI: No, just a sock. / DOVID: Look over here! Whose line is your cue?': 'Find your name in the play.\nYour cue is the line just before yours.\nLike this: AVI: Hi! / BEN: Hello! You read Ben. Avi\'s line comes just before, so Avi\'s line is your cue.',
+    'MENDY: (out of breath) I ran all the way here! How should Mendy\'s line sound?': 'Find the word in ( ).\nAct it out: how does your body feel?\nLike this: (yawning) means slow and sleepy.',
+    'In a play: "SHIMON: (proudly) I built it myself." What does Shimon leave out when he reads?': 'Find the parts a reader skips.\nThe name before the dots and the ( ) word tell, but are not said.\nLike this: AVI: (softly) Hi. Avi says only: Hi.'
+  });
 
   L('READ.FLU.L03.19', {
     style: 'workshop', band: 'B23',
