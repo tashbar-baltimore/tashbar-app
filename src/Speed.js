@@ -127,7 +127,7 @@ function tlLoader2Src_(OLD) {
      Now a repeating timer that a piece started while loading skips its turns while body.k1-home is on (a function marked __k1keep,
      such as K1Only's own, always runs). Everything starts again as soon as he leaves the game path (sign out). */
   function k1Quiet() { try { return !!(document.body && document.body.classList.contains('k1-home')); } catch (e) { return false; } }
-  function quietly(f) { if (typeof f !== 'function' || f.__k1keep) return f; return function () { if (k1Quiet()) return; return f.apply(this, arguments); }; }
+  function quietly(f) { if (typeof f !== 'function' || f.__k1keep) return f; var w = function () { if (k1Quiet()) return; return f.apply(this, arguments); }; w.__src = f; return w; }   /* __src: tools/screens/chromebook-speed.js names the timer by its own code */
   function release() { var list = held; held = []; W.setTimeout = nST; W.setInterval = nSI;
     list.forEach(function (r) { if (!r.x) r.id = (r.tl === 'i' ? nSI : nST).apply(W, [r.tl === 'i' ? quietly(r.f) : r.f, r.ms].concat(r.a)); }); }
   function run1(js) { holding = true; try { (0, eval)(js); } catch (e) { console.error('QuestTools', e); } holding = false; }

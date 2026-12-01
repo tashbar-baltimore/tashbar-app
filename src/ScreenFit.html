@@ -74,7 +74,10 @@
   function soon() { if (queued) return; queued = true; var wait = Math.max(60, 350 - (Date.now() - last));
     setTimeout(function () { queued = false; last = Date.now(); requestAnimationFrame(scan); }, wait); }
   function start() {
-    try { new MutationObserver(soon).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] }); } catch (e) {}
+    /* Chromebook speed (2026-11-30): a class or style written again with the same value (classList.add of a class it already has)
+       changes nothing on screen, so it does not start a check. Hidden old screens did that every half second. */
+    function real(ms) { for (var i = 0; i < ms.length; i++) { var m = ms[i]; if (m.type !== 'attributes' || m.oldValue !== m.target.getAttribute(m.attributeName)) return true; } return false; }
+    try { new MutationObserver(function (ms) { if (real(ms)) soon(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'style', 'hidden', 'open'] }); } catch (e) {}
     window.addEventListener('resize', function () { var f = document.querySelectorAll('[data-sf]'); for (var i = 0; i < f.length; i++) f[i].removeAttribute('data-sf'); soon(); });
     soon(); setInterval(soon, 3000);
   }
