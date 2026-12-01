@@ -603,11 +603,11 @@
 
   /* ---------------- a run ---------------- */
   /* THE STORY: the first time he enters a world, Zeidy Shlomo tells him what this part of the journey is (2 short lines) */
-  function storyScreen(w, go) { var zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave');
-    screen('<div class="md-scr" style="background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv(w.id === 'W2' ? 'dash-w2-sky' : 'dash-title', 'radial-gradient(ellipse at 50% 60%,rgba(255,230,180,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:40%" aria-hidden="true"></div>' + motes(10) +
+  function storyScreen(w, go, again) { var zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave'), sb = ({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W6: 'dash-end' })[w.id]; if (sb && !pics(sb)) { askPics([sb]); whenReady(sb, function () { if (S.screen === 'story' && S.storyGo === go) storyScreen(w, go, true); }); }
+    screen('<div class="md-scr" style="background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv(({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W6: 'dash-end' })[w.id] || 'dash-title', 'radial-gradient(ellipse at 50% 60%,rgba(255,230,180,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:40%" aria-hidden="true"></div>' + motes(10) +
       '<div class="md-card' + tabletStyle() + '">' + (zu ? '<img src="' + zu + '" alt="Zeidy Shlomo waves" style="width:min(170px,30vw);margin:-8px auto 0">' : '') + K.pill('subj', w.name) +
       w.story.map(function (l) { return '<p class="md-line">' + E(storyLine(l, w)) + '</p>'; }).join('') + '<div class="md-row">' + K.main(T.letsGo, 'data-md="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
-    S.storyGo = go; w.story.forEach(function (l) { say(storyLine(l, w), { drop: 1 }); }); }
+    S.storyGo = go; if (!again) w.story.forEach(function (l) { say(storyLine(l, w), { drop: 1 }); }); }
   function startLevel(lid) { if (!playable(lid)) return title(); if (RUN) stopRun(); var wl = D.worlds.filter(function (x) { return x.id === worldOf(lid); })[0];
     if (wl && wl.story && (S.p.sw || '').indexOf(wl.id) < 0) { return storyScreen(wl, function () { S.p.sw = (S.p.sw || '') + wl.id; save(); startLevel(lid); }); }
     S.p.cur = lid; var now = Date.now(); if (!S.p.r0) S.p.r0 = S.rn || 'ari';
