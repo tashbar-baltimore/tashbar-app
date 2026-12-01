@@ -11,7 +11,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- batch 1: .01 .02 .03 .04 .05 ---------- */
 
   L('READ.FLU.L03.01', {
-    style: 'story', band: 'B23',
+    style: 'story', flow: 'story', band: 'B23',
     today: 'Let the marks tell your voice what to do',
     hook: { kind: 'predict', pic: '🫘', m: { type: 'photo', id: 'bean-sprout-pushing-up-from-soil', file: 'bean-sprout-pushing-up-from-soil.webp', w: 1100, h: 825, alt: 'A young bean sprout pushing up out of dark soil' },
       t: 'Eli and Avi plant *bean seeds*. A green shoot pops up!', q: 'How will Avi sound?', o: ['excited', 'sleepy', 'sad'],
@@ -39,7 +39,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   });
 
   L('READ.FLU.L03.02', {
-    style: 'build', band: 'B23',
+    style: 'build', flow: 'build', band: 'B23',
     today: 'Read in scoops: words that go together',
     hook: { kind: 'notice', pic: '🍂', m: { type: 'photo', id: 'core-c45-p-sukkah', file: 'core-c45-p-sukkah.webp', w: 1100, h: 620, alt: 'A father and son build a sukkah at night' },
       t: 'Abba and Yehuda build the sukkah at night.', q: 'Which words go together?',
@@ -62,7 +62,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Read in *scoops*: words that go together, then a tiny pause.' });
 
   L('READ.FLU.L03.03', {
-    style: 'case', band: 'B23',
+    style: 'case', flow: ['hook', 'learn:0', 'learn:1', 'help:2', 'try:0', 'try:1', 'try:2', 'try:3', 'check'], band: 'B23',
     today: 'Find who is talking and read it with feeling',
     hook: { kind: 'mystery', pic: '🚗', m: { type: 'photo', id: 'm2-blue-car-drawing', file: 'm2-blue-car-drawing.webp', w: 1076, h: 628, alt: 'A drawing of a small blue car' },
       t: 'Four people ride to Bubby. "Are we there yet?" asked Ezra.', q: 'How can you tell who asked?',
@@ -88,7 +88,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Quotation marks hug the *talking words*. The *tag* tells who, and how.' });
 
   L('READ.FLU.L03.04', {
-    style: 'discover', band: 'B23',
+    style: 'discover', flow: 'discover', band: 'B23',
     today: 'Read at just-right speed: not too fast, not too slow',
     hook: { kind: 'fact', pic: '🐢', m: { type: 'photo', id: 'core-w13-readaloud-today', file: 'core-w13-readaloud-today.webp', w: 1100, h: 619, alt: 'A small boy reads his page out loud while his friend listens' },
       t: 'Did you know? Good readers read like they *talk*.', q: 'Does your reading sound like talking?',
@@ -112,7 +112,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Reading it again makes it *smoother*. Read like you *talk*, not a race!' });
 
   L('READ.FLU.L03.05', {
-    style: 'workshop', band: 'B23',
+    style: 'workshop', flow: 'workshop', band: 'B23',
     today: 'Read a poem with its beat and rhymes',
     hook: { kind: 'riddle', pic: '❓', m: { type: 'photo', id: 'core-t-mybook', file: 'core-t-mybook.webp', w: 980, h: 620, alt: 'A wooden bookshelf of handmade books with colorful covers' },
       t: 'I have lines. I am not a road. My line ends sound alike.', q: 'What am I?',
