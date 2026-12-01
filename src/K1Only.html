@@ -52,6 +52,7 @@ function nameOf(p,id){ try{ const l=window[p.g].list().find(x=>x[0]===id); const
 function shelf(){ const S=subjects(); if(!S.find(s=>s.k===K1O.subj)) K1O.subj=S.length?S[0].k:'MATH';
   const p=S.find(s=>s.k===K1O.subj), ids=p?list(p):[];
   let nx=ids.findIndex(id=>!passed(p,id)); if(nx<0) nx=ids.length?0:-1;
+  try{ const sn=K1O.nxSeen||(K1O.nxSeen={}), was=sn[K1O.subj]; sn[K1O.subj]=nx; if(was!=null&&nx>was&&window.TLK&&TLK.sfx) setTimeout(()=>{ try{ TLK.sfx('unlock'); }catch(e){} },400); }catch(e){}   /* a new game just opened on his path */
   const name=E((st()||{}).name||''), first=name.split(' ')[0];
   let h='<div class="k1-top"><button class="k1-say" data-k1="say" aria-label="Hear it">🔊</button><div class="k1-hi">'+(first?'Hi, '+first+'!':'Let\'s play!')+'</div>'+
     '<button class="k1-out" data-act="signout" aria-label="Sign out">👋 Bye</button></div>';

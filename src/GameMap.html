@@ -879,6 +879,7 @@ function winMoment(newIds,ws,rankBefore){ const id=newIds[newIds.length-1], w=ws
  const paid=earnedFor(id); if(paid>0) loot.splice(1,0,['💵 You earned','+'+usd(paid)]); else watchPay(id);
  celebrate({kicker:n[0],title:isBoss?'Boss<br>beaten!':up?'Rank<br>up!':'Level<br>clear!',icon:isBoss?GM_CASTLE():up?R.r[1]:'🏆',stars:true,loot,
   go:nx?['▶ Next level',()=>play(nx)]:['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; sync(); }],alt:nx?['🗺️ Map',()=>{ GM.tab='map'; GM.sig=''; GM.rescroll=true; sync(); }]:null});
+ if(!isBoss&&w.now) setTimeout(()=>{ try{ if(document.getElementById('gm-cel')&&window.TLK&&TLK.sfx) TLK.sfx('unlock'); }catch(e){} },900);
  return true; }
 /* ===== MY MONEY (HoS 2026-11-20: "the money is very important ... buy things in the store ... in the canteen. That should be a big deal";
    "show money tied to steps"). Display only: every amount here is the SERVER's (his balance and ledger from msLoad/msSave). Nothing here

@@ -308,7 +308,7 @@ function buy(id){ const x=item(id); if(!x||T.busy) return; T.busy=true; T.err=''
     const done={wear:['It’s yours!','Your new '+x.name.toLowerCase()+' is on. Look at your home page!'],keep:['It’s yours!','Look up! Your star is in the Tashbar sky (My stuff tab).'],
       prize:['Your prize is on its way!','A rebbe or teacher will hand it to you. You can see it in My stuff.'],card:['Canteen Cash added!',$(x.card/100)+' is now in your Canteen Cash'+(r.cash!=null?' (now '+$(r.cash)+')':'')+'. Buy food at the canteen!'],
       donate:['Thank you for giving!','You gave '+$(x.cents/100)+' back to Tashbar. That is real tzedakah.'],gift:['Gift sent!','Your friend got '+$(T.gift.amt)+' from you. What a good friend!']}[x.kind]||['Done!',''];
-    T.confirm={id:x.id,done:true,emoji:x.emoji,title:done[0],text:done[1]}; draw(); spendShow(x,from-r.balance);
+    T.confirm={id:x.id,done:true,emoji:x.emoji,title:done[0],text:done[1]}; draw(); spendShow(x,from-r.balance); if(x.kind==='wear'||x.kind==='keep') setTimeout(()=>LX('unlock'),600);
   }).catch(e=>{ T.busy=false; T.confirm=null; T.err=msg(e); draw(); }); }
 function spendShow(x,amt){ const box=document.querySelector('.stconf .cb'), [tx,ty]=center(box), bal=document.querySelector('.stbal b'), [fx,fy]=center(bal);
   fly(fx,fy,tx,ty,Math.min(24,4+Math.round(amt/50)), x.kind==='donate'?['💝','💵','💖']:x.kind==='gift'?['🎁','💵']:x.kind==='card'?['💳','💵']:bills()); register(); setTimeout(hooray,500);

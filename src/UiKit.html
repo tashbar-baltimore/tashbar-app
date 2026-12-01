@@ -206,7 +206,7 @@ function preload(){ ['tap','quiet','tool','tile','tab','open','close','back','pa
 function arm(){ if(armed) return; armed=true; if(!init()) return; try{ if(ctx.state==='suspended') ctx.resume(); }catch(e){} preload(); }
 /* plays one moment; returns true when a library sound played (false: muted, or not loaded yet, so the caller may use its old beep) */
 function sfx(name,o){ o=o||{}; var e=EV[name]; if(!e||!armed||!on(name)) return false;
-  var rm=reduced(); if(e.g!=='fb'&&vquiet()) return false; if(e.g==='type'&&rm) return false;
+  var rm=reduced(); if(e.g!=='fb'&&vquiet()) return false; if(e.g==='type'&&rm) return false; if(e.g==='voice'&&talking()) return false;   /* the voice never talks over read-aloud */
   var now=Date.now(), ch=e.g==='fb'?name:e.g; if(last[ch]&&now-last[ch]<(e.g==='type'?35:70)) return true; last[ch]=now;
   var id=o.i!=null?e.f[Math.min(e.f.length-1,Math.max(0,o.i))]:e.f[Math.floor(Math.random()*e.f.length)], b=buf[id];
   if(!b){ load(id); return false; }

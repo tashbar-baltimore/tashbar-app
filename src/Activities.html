@@ -924,7 +924,7 @@ function speedScene(s,W){ let j=0, got=0;
   const it=s.items[j]; W.innerHTML=''; const list=[{html:`<span class="lab big2">⚡ LIGHTNING ROUND ${j+1}/${s.items.length}</span>`,say:j?PICK(['Next!','Go!','Quick!','Another!']):PICK(['Lightning round! Answer fast!','Speed round! Three quick ones. Go!','Lightning round! How fast are you?'])},L(it.q,'q')];
   if(it.pic) list.push({html:`<div class="pic ln">${E(it.pic)}</div>`,say:''});
   write(list,()=>{ if(!TB.el||TB.S[TB.i]!==s) return; W.insertAdjacentHTML('beforeend',`<div class="spbar"><i></i></div><div class="opts speed">${it.o.map(x=>`<button type="button" data-tbq="${E(x)}">${E(x)}</button>`).join('')}</div>`);
-   let done=false; const fin=v=>{ if(done) return; done=true; clearTimeout(TB.mt); const ok=v===it.a; if(ok){ got++; fx('ding'); } else fx('boing');
+   let done=false; const fin=v=>{ if(done) return; done=true; clearTimeout(TB.mt); const ok=v===it.a; if(v==null) try{ if(window.TLK&&TLK.sfx) TLK.sfx('bell'); }catch(e){} if(ok){ got++; fx('ding'); } else fx('boing');
     W.querySelectorAll('[data-tbq]').forEach(b=>{ b.disabled=true; if(b.dataset.tbq===it.a) b.classList.add('ok'); else if(b.dataset.tbq===v) b.classList.add('no'); });
     W.insertAdjacentHTML('beforeend',`<div class="ln on ${ok?'good':'warm'}">${ok?E(say1('yes')):(v==null?'⏰ Time! ':'')+'The answer: '+E(it.a)}</div>`); j++; TB.mt=setTimeout(one,ok?900:1700); };
    TB.spd=fin; TB.mt=setTimeout(()=>fin(null),9000); }); };
@@ -1239,8 +1239,9 @@ const GAME={
  light(){ const P=SHUF(Q.d.pool).slice(0,5), s=stage(); let r=0, got=0, fire=0;
   const R=P.map(it=>{ const OO=OPT(it), right=OO.right, wrongs=OO.o.filter(x=>x!==right); const show=Math.random()<.5||!wrongs.length; return {it,cand:show?right:rnd(wrongs),truth:show}; });
   const draw=()=>{ const x=R[r]; s.innerHTML=gameHead('light',`Round ${r+1} of ${R.length}. Is this the right answer? Be quick!`)+`<div class="tq-clock" style="--t:6s"><b></b></div>${picHTML(x.it)}<div class="tq-q" style="font-size:23px">${T(x.it.q)}</div><div class="tq-rule" style="font-size:24px">${D(x.cand)}</div><div class="tq-big2"><button type="button" class="tq-yes" data-ql="1">✔ YES</button><button type="button" class="tq-nope" data-ql="0">✘ NO</button></div><div class="tq-row"><span class="tq-fire">${fire>1?'🔥 x'+fire:''}</span><span class="tq-score">⭐ ${got}</span></div>`;
+   try{ if(window.TLK&&!(window.speechSynthesis&&speechSynthesis.speaking)){ if(r===0&&TLK.readyGo) TLK.readyGo(); else if(r===R.length-1&&TLK.sfx) TLK.sfx('finalRound'); } }catch(e){}
    const my=Q.tok; Q.tm=setTimeout(()=>{ if(Q.tok===my&&Q.el) Q.lt(null); },6000); };
-  Q.lt=(v)=>{ clearTimeout(Q.tm); const x=R[r]; const ok=v!=null&&((v==='1')===x.truth); if(ok){ got++; fire++; sfx('ding'); } else { fire=0; sfx('boing'); }
+  Q.lt=(v)=>{ clearTimeout(Q.tm); const x=R[r]; const ok=v!=null&&((v==='1')===x.truth); if(v==null) try{ if(window.TLK&&TLK.sfx) TLK.sfx('bell'); }catch(e){} if(ok){ got++; fire++; sfx('ding'); } else { fire=0; sfx('boing'); }
    const fb=document.createElement('div'); fb.className=ok?'tq-boom':'tq-miss'; fb.style.fontSize='26px'; fb.innerHTML=ok?'✔ Right!':(v==null?'⏰ Too slow! ':'✘ Oops! ')+`Answer: ${D(OPT(x.it).right)}`; s.querySelectorAll('[data-ql]').forEach(b=>b.disabled=true); const cl=s.querySelector('.tq-clock'); if(cl) cl.remove(); s.querySelector('.tq-big2').after(fb);
    const my=++Q.tok; setTimeout(()=>{ if(Q.tok!==my||!Q.el) return; r++; if(r<R.length) draw(); else { Q.score+=got; s.innerHTML=gameHead('light')+`<div class="tq-boom">${got}/${R.length} ${got===R.length?'PERFECT! 🔥':got>=3?'Sharp! ⚡':'Good warm-up!'}</div>`+doneRow(''); sfx('tada'); s.querySelector('[data-qh="next"]').focus(); } },ok?900:1800); };
   draw(); },
@@ -1261,7 +1262,8 @@ const GAME={
    else { sfx('boing'); b.classList.add('tq-no'); b.disabled=true; } }; },
  clock(){ const P=SHUF(Q.d.pool).slice(0,3), s=stage(); let r=0, got=0;
   const draw=()=>{ const it=P[r], OO=OPT(it), right=OO.right, o=OO.o; s.innerHTML=gameHead('clock',`Question ${r+1} of ${P.length}. Answer before the bar runs out!`)+`<div class="tq-clock" style="--t:12s"><b></b></div>${picHTML(it)}<div class="tq-q" style="font-size:23px">${T(it.q)}</div>${opsHTML(o,'data-qk')}<div class="tq-row"><span class="tq-score">⭐ ${got}</span></div>`;
-   Q.ck=(i,b)=>{ clearTimeout(Q.tm); const ok=i!=null&&o[i]===right; if(ok){ got++; sfx('ding'); } else sfx('boing'); s.querySelectorAll('[data-qk]').forEach((x,k)=>{ x.disabled=true; if(o[k]===right) x.classList.add('tq-ok'); else if(x===b) x.classList.add('tq-no'); else x.classList.add('tq-dim'); }); const cl=s.querySelector('.tq-clock'); if(cl) cl.remove();
+   try{ if(window.TLK&&!(window.speechSynthesis&&speechSynthesis.speaking)){ if(r===0&&TLK.readyGo) TLK.readyGo(); else if(r===P.length-1&&TLK.sfx) TLK.sfx('finalRound'); } }catch(e){}
+   Q.ck=(i,b)=>{ clearTimeout(Q.tm); const ok=i!=null&&o[i]===right; if(i==null) try{ if(window.TLK&&TLK.sfx){ TLK.sfx('bell'); setTimeout(()=>{ try{ TLK.sfx('timeOver'); }catch(e){} },450); } }catch(e){} if(ok){ got++; sfx('ding'); } else sfx('boing'); s.querySelectorAll('[data-qk]').forEach((x,k)=>{ x.disabled=true; if(o[k]===right) x.classList.add('tq-ok'); else if(x===b) x.classList.add('tq-no'); else x.classList.add('tq-dim'); }); const cl=s.querySelector('.tq-clock'); if(cl) cl.remove();
     const my=++Q.tok; setTimeout(()=>{ if(Q.tok!==my||!Q.el) return; r++; if(r<P.length) draw(); else { Q.score+=got; s.innerHTML=gameHead('clock')+`<div class="tq-boom">${got}/${P.length} ${got===P.length?'Lightning fast! ⚡':'Nice work!'}</div>`+doneRow(''); sfx('tada'); s.querySelector('[data-qh="next"]').focus(); } },ok?900:1700); };
    const my=Q.tok; Q.tm=setTimeout(()=>{ if(Q.tok===my&&Q.el) Q.ck(null,null); },12000); };
   draw(); },
