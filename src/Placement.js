@@ -526,17 +526,50 @@ function plCore_() { try { if (typeof coreMerge_ === 'function') coreMerge_(); }
 /* A LESSON NAME THAT SAYS WHAT IT TEACHES (HoS 2026-12-01, D7 item 2: "the name, then the skill in plain words ('Round Up: rounding to 10
    and 100'), in Assign work, Start a class lesson and every lesson list"). The skill words are the ladders' own third column (plList_:
    Math, Reading, Writing and Language; for Science the unit's topic, the part before the dash). A lesson with no such words keeps its name
-   alone. Staff pickers only (crCatalog, tmCatalog, sgPickCatalog): what a boy sees is not changed. */
+   alone. Staff pickers only (crCatalog, tmCatalog, sgPickCatalog): what a boy sees is not changed. With no ladder words, the lesson's own
+   plain line (plLessonLines_ below). */
 var PL_SKILLTXT_ = null;
 function plSkillText_(id) {
   if (!PL_SKILLTXT_) { PL_SKILLTXT_ = {};
     ['MATH', 'READ', 'LANG', 'SCI', 'SOC'].forEach(function (k) { (plList_(k) || []).forEach(function (x) { var t = String(x[2] || ''); if (k === 'SCI') t = t.split(/\s+[\u2014-]\s+/)[0]; if (t && !PL_SKILLTXT_[x[0]]) PL_SKILLTXT_[x[0]] = t; }); }); }
-  id = String(id || ''); return PL_SKILLTXT_[id] || PL_SKILLTXT_[id.replace(/\.[a-z]$/, '')] || '';
+  id = String(id || ''); var base = id.replace(/\.[a-z]$/, ''), L = plLessonLines_();
+  return [PL_SKILLTXT_[id] || PL_SKILLTXT_[base] || '', L[id] || L[base] || ''];   /* in order: the ladder's words, then the lesson's own line */
+}
+/* No ladder words: the lesson's own plain line, from the files a boy's page already loads (Speed.js TL_PART_FILES, unit and core files),
+   first that reads as a plain skill: its "today" line (Round 2 and old lessons), its "big" idea (one short sentence), its "done" line
+   ("You can ..." without the "You can"). Nothing is written by hand here. Cached for 6 hours. */
+var PL_LINES_ = null;
+function plPlainLine_(f, t) {
+  t = String(t || '').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
+  if (f === 'done') { var m = /^You (?:can|know|are able to) (.+)$/i.exec(t); if (!m) return ''; t = m[1]; }
+  t = t.replace(/^(?:Today,? )?(?:you will|you'll|we will) /i, '').replace(/[.!]+$/, '').trim();
+  if (f === 'big') t = t.split(/(?<=[.!?]) /)[0].replace(/[.!]+$/, '');
+  if (t.length < 8 || t.length > 90 || /[!?]|\byou\b|\byour\b/i.test(t)) return '';
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function plLessonLines_() {
+  if (PL_LINES_) return PL_LINES_;
+  var c = null, key = 'pl_lines_v1_' + (typeof TL_PACK_STAMP !== 'undefined' ? TL_PACK_STAMP : '') + '_' + (typeof TL_UNIT_FILES !== 'undefined' ? TL_UNIT_FILES.length : 0);
+  try { c = CacheService.getScriptCache(); var hit = c.get(key); if (hit) return (PL_LINES_ = JSON.parse(hit)); } catch (e) {}
+  var files = [], found = {}, F = ['today', 'big', 'done'];
+  try { (typeof TL_PART_FILES !== 'undefined' ? TL_PART_FILES : []).forEach(function (f) { (typeof f === 'string' ? [f] : f).forEach(function (n) {
+    if (n === '@units') files = files.concat(typeof unitFiles_ === 'function' ? unitFiles_() : []); else if (n === '@core') files = files.concat(typeof coreFiles_ === 'function' ? coreFiles_() : []); else files.push(n); }); }); } catch (e) {}
+  var ID = /(?:\[\s*|L\(\s*|^|[{,\s])(['"])((?:MATH|READ|WRIT|LANG|VOC|SCI|ELEC|COMP|LIFE|SS|LK|HEB|SIM)(?:\.[A-Z]+)*\.L\d\d\.\d\d(?:\.[a-z])?)\1\s*(?:\]\s*=|:|,)\s*\{/gm;
+  var RX = F.map(function (f) { return new RegExp('\\b' + f + '\\s*:\\s*([\'"`])((?:\\\\.|(?!\\1)[^\\\\])*)\\1'); });
+  files.forEach(function (n) { var t = ''; try { t = tlFileText_(n); } catch (e) { return; } var hits = [], m; ID.lastIndex = 0;
+    while ((m = ID.exec(t))) hits.push([m.index + m[0].length, m[2]]);
+    hits.forEach(function (h, i) { var seg = t.slice(h[0], Math.min(h[0] + 6000, i + 1 < hits.length ? hits[i + 1][0] : t.length)), o = found[h[1]] = found[h[1]] || {};
+      F.forEach(function (f, j) { if (o[f]) return; var x = RX[j].exec(seg); if (x) { var v = plPlainLine_(f, x[2].replace(/\\(.)/g, '$1')); if (v) o[f] = v; } }); }); });
+  var out = {}; Object.keys(found).forEach(function (id) { var o = found[id], v = o.today || o.big || o.done; if (v) out[id] = v; });
+  try { if (c) c.put(key, JSON.stringify(out), 21600); } catch (e) {}
+  return (PL_LINES_ = out);
 }
 function plLessonLabel_(id, name) {
   var clean = function (t) { return String(t || '').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').replace(/\s+/g, ' ').trim(); };
-  var nm = clean(name), sk = clean(plSkillText_(id)); if (!nm) nm = String(id || '');
-  if (!sk || nm.toLowerCase().indexOf(sk.toLowerCase()) >= 0 || sk.toLowerCase().indexOf(nm.toLowerCase()) >= 0) return nm;
+  var nm = clean(name), low = nm.toLowerCase(), sk = ''; if (!nm) nm = String(id || '');
+  plSkillText_(id).some(function (t) { t = clean(t); if (low && t.toLowerCase().indexOf(low) === 0 && /^[\s:,-]/.test(t.slice(nm.length))) t = t.slice(nm.length).replace(/^[\s:,-]+/, ''); t = t.charAt(0).toUpperCase() + t.slice(1);   /* "Read to learn: preview ..." on "Read to Learn" */
+    if (!t || low.indexOf(t.toLowerCase()) >= 0) return false; sk = t; return true; });   /* words that only repeat the name add nothing: try the next source */
+  if (!sk) return nm;
   var out = nm + ': ' + sk, MAX = 72;
   if (out.length > MAX) { out = out.slice(0, MAX - 1); var cut = out.lastIndexOf(' '); if (cut > nm.length + 8) out = out.slice(0, cut); out = out.replace(/[\s,;:.\u2014-]+$/, '') + '\u2026'; }
   return out;
