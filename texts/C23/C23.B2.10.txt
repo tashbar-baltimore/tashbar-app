@@ -63,3 +63,4 @@ bracket: a strong piece of metal that holds something up on a wall
 vise: a tool that holds something tightly while you work on it
 shavings: thin curly bits cut off from wood or metal
 chasunah: a wedding
+perch: a place where a bird sits, like a branch
