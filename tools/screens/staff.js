@@ -66,6 +66,7 @@ function school() {
     const click = async sel => { const ok = await pg.evaluate(s => { const b = document.querySelector(s); if (!b) return false; b.click(); return true; }, sel); if (!ok) console.log('  (not found: ' + sel + ')'); await pg.waitForTimeout(900); return ok; };
     const steps = STEPS.split(',');
     if (steps.includes('home')) await shot('home');
+    if (steps.includes('preports')) { await pg.evaluate(() => { const i = TL_PORTAL.kit.toolIx('page:reports'); document.querySelector('#tp') && TL_PORTAL.kit.go('reports'); }); await pg.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-tool', String(TL_PORTAL.kit.toolIx('page:reports'))); b.hidden = true; document.getElementById('tp').appendChild(b); b.click(); b.remove(); }); await pg.waitForTimeout(3500); await shot('preports'); }
     /* pboy: the staff portal's page for one made-up boy (src/PortalBoy.html adds his map, picks, work, parent report, parents), shot at 3 scroll spots */
     if (steps.includes('pboy')) { await pg.evaluate(() => { const b = ((S.d && S.d.boys) || []).find(x => !x.test); if (b && window.TL_PORTAL) TL_PORTAL.kit.openBoy(b.id); }); await pg.waitForTimeout(4000);
       for (const [i, y] of [[1, 0], [2, 700], [3, 1400]]) { await pg.evaluate(y => { const m = document.getElementById('tpM') || document.getElementById('tp'); if (m) m.scrollTop = y; const t = document.getElementById('tp'); if (t) t.scrollTop = y; }, y); await shot('pboy' + i); }

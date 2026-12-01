@@ -4,6 +4,7 @@ Read from `origin/main` (2026-12-01) and the open PR #1132 branch `claude/exciti
 
 
 **Done since this list was made (newest first; a row listed here has a home in the portal now):**
+- 2026-12-01, Teachers › Track progress › Steps climbed (`src/PortalReports.html`): steps climbed this week or month by subject, who is moving and who is not, where boys get stuck, most-climbed steps (rows 101, 102, 103). On a boy's page, for the Head of School: his money and the points fixes, with Undo (rows 75, 77).
 - 2026-12-01, a boy's page in the portal (`src/PortalBoy.html`): his map for every subject and Kodesh track (rows 58, 71), picked lessons and Un-pick (81), his written work and his Pathfinder report (27, 73, 74), the parent report to print (89), link and remove a parent (64, 65), delete a note (85), type a code of your own (69).
 - 2026-12-01, Today is the portal's front page: the "Needs me today" list (row 4): boys stuck or guessing, bechina ready, picks not done, skills slipping, messages, prizes, problem reports; every line opens its one page.
 

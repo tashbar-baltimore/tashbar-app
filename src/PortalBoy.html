@@ -9,14 +9,16 @@
    - Parent report: this week, printable, with the notes to include and a few words from you (sgWeek, sgNotes).
    - Parents: link a parent who is already in the school, or remove one from him (slLinkParent, slUnlinkParent).
    - Notes: delete a note (tap twice) (sgNoteDelete). Sign-in code: type a code of your own (sgSetCode).
+   - Head of School: his money and the points fixes, with Undo (sgMoney, sgUndoFix; rows 75, 77).
    Nothing here pays money. No double slash in this file. */
-(function(){
-if(!window.TL_PORTAL||!TL_PORTAL.boy) return;
+(function wait(){
+if(!window.TL_PORTAL||!TL_PORTAL.boy) return setTimeout(wait,60);
 var K=TL_PORTAL.kit, esc=K.esc, call=K.call, tok=K.tok, me=K.me, toast=K.toast, render=K.render, card=K.card, P=K.P;
-var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null};
+var X={sid:null,km:null,desk:null,wk:null,rep:null,del:null,money:null};
 var TRK=[['KRI','Kriyah'],['CHU','Chumash'],['RAS','Rashi'],['MSH','Mishnayos'],['GEM','Gemara']];
 function lname(id){ var L=(P.pc||[]).filter(function(x){ return x[0]===id; })[0]; return L?L[1]:((X.km&&X.km.names&&X.km.names[id])||id); }
-function load(sid){ X.sid=sid; X.desk=null; X.rep=null; X.del=null; var t=tok();
+function load(sid){ X.sid=sid; X.desk=null; X.rep=null; X.del=null; X.money=null; var t=tok();
+ if(me().head) call('sgMoney',t,sid).then(function(r){ X.money=r||{}; if(P.view==='boy') render(); }).catch(function(){ X.money={err:1}; });
  if(!X.km) call('sgKodeshMap',t).then(function(r){ X.km=r||{boys:{}}; if(P.view==='boy') render(); }).catch(function(){ X.km={boys:{}}; });
  call('sgDesk',t).then(function(r){ X.desk=r||{picks:[]}; if(P.view==='boy') render(); }).catch(function(){ X.desk={picks:[]}; });
  K.pickCat&&K.pickCat().then(function(){ if(P.view==='boy') render(); }); }
@@ -60,6 +62,11 @@ function reportCard(b){ if(!X.rep) return card('Parent report','<p class="p-smal
 function parentsCard(b){ var i=b.info||{}, can=i.can&&i.can.parents, L=i.parents||[], O=i.otherParents||[];
  return card('Parents',(L.length?L.map(function(p){ return '<div class="p-li"><b>'+esc(p.title||p.name)+'</b><small>'+esc([p.phone,p.email].filter(Boolean).join(' · '))+'</small>'+(can?'<div class="p-acts"><button class="p-btn p-light" data-pb="unlink" data-id="'+esc(p.id)+'">Remove from him</button></div>':'')+'</div>'; }).join(''):'<p class="p-small2">No parent linked yet.</p>')
   +(can&&O.length?'<label class="p-f" style="margin-top:10px"><span>Link a parent who is already in the school</span><select class="p-in" id="tpLinkP"><option value="">Pick a parent…</option>'+O.map(function(p){ return '<option value="'+esc(p.id)+'">'+esc(p.name)+(p.kids?' ('+p.kids+' child'+(p.kids===1?'':'ren')+')':'')+'</option>'; }).join('')+'</select></label><div class="p-acts"><button class="p-btn" data-pb="link">Link</button></div>':'')); }
+/* ---- his money and the fixes (Head of School only; the server sets every amount and only shows it) ---- */
+function usd(c){ c=Number(c)||0; return (c<0?'−':'')+'$'+(Math.abs(c)/100).toFixed(2); }
+function moneyRows(){ var M=X.money; if(!M) return '<p class="p-small2">Loading his money…</p>'; if(M.err) return '';
+ var F=(M.fixes||[]).slice().reverse().slice(0,10);
+ return '<p style="margin-top:10px"><b>His money: '+usd(M.balanceCents)+'</b></p>'+(F.length?'<div class="p-list">'+F.map(function(f){ return '<div class="p-li"><small>'+esc(new Date(f.at).toLocaleDateString())+' · '+esc(f.by)+'</small><span>'+usd(f.cents)+' · '+esc(f.reason)+(f.undoOf?' (undo)':'')+(f.undone?' · undone':'')+'</span>'+(!f.undoOf&&!f.undone?'<div class="p-acts"><button class="p-btn p-light" data-pb="undofix" data-id="'+esc(f.txn)+'">Undo this fix</button></div>':'')+'</div>'; }).join('')+'</div>':''); }
 /* ---- notes: delete (tap twice) ---- */
 function delRow(b){ var N=((b.notes&&b.notes.notes)||[]).slice(0,12); if(!N.length) return '';
  return '<details class="p-del"><summary>Delete a note</summary><div class="p-list">'+N.map(function(n){ return '<div class="p-li"><small>'+esc(new Date(n.at).toLocaleDateString())+' · '+esc(n.by)+'</small><span>'+esc(String(n.text||'').slice(0,90))+'</span><div class="p-acts"><button class="p-btn '+(X.del===n.id?'p-red':'p-light')+'" data-pb="del" data-id="'+esc(n.id)+'">'+(X.del===n.id?'Tap again to delete':'Delete')+'</button></div></div>'; }).join('')+'</div></details>'; }
@@ -73,6 +80,7 @@ TL_PORTAL.boy({
  cards:function(b,C){ if(!b.info) return null; var o={map:mapCard(b),picks:picksCard(b),work:workCard(b),report:reportCard(b),parents:parentsCard(b)};
   if(C.notes) o.notes=C.notes.replace(/<\/section>$/,delRow(b)+'</section>');
   if(C.code) o.code=C.code.replace(/<\/section>$/,codeRow()+'</section>');
+  if(C.fix) o.fix=C.fix.replace(/<\/section>$/,moneyRows()+'</section>');
   return o; },
  click:function(btn,d){ if(!d.pb) return false; var b=P.boy, t=tok(), a=d.pb;
   if(a==='unpick'){ btn.disabled=true; call('sgPick',t,[b.sid],d.id,'',true).then(function(){ toast('Un-picked.'); load(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
@@ -85,6 +93,7 @@ TL_PORTAL.boy({
   if(a==='unlink'){ btn.disabled=true; call('slUnlinkParent',t,b.sid,d.id).then(function(){ toast('Removed from him.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   if(a==='link'){ var pid=(document.getElementById('tpLinkP')||{}).value; if(!pid){ toast('Pick a parent first.'); return true; } btn.disabled=true; call('slLinkParent',t,b.sid,pid).then(function(){ toast('Linked.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   if(a==='del'){ if(X.del!==d.id){ X.del=d.id; render(); return true; } btn.disabled=true; call('sgNoteDelete',t,d.id).then(function(){ X.del=null; toast('Deleted.'); K.openBoy(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
+  if(a==='undofix'){ btn.disabled=true; call('sgUndoFix',t,b.sid,d.id).then(function(){ toast('Fix undone.'); load(b.sid); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   if(a==='owncode'){ var c=String((document.getElementById('tpOwnCode')||{}).value||'').trim(); if(!/^\d{4}$/.test(c)){ toast('A code is 4 digits.'); return true; } btn.disabled=true; call('sgSetCode',t,b.sid,c).then(function(){ b.code=c; toast('New code saved.'); render(); }).catch(function(e){ toast(String(e)); btn.disabled=false; }); return true; }
   return false; }
 });
