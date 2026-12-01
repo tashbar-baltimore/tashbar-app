@@ -51,6 +51,7 @@
     trail: 'New trail of light!',
     boss: 'The Great Gate!',
     worldDone: 'World complete! The great gate is open.',
+    finale: 'You reached the camp!', finale2: 'Zeidy Shlomo is so proud. You read across the whole midbar!', finaleGo: 'See my stars',
     letsGo: 'Let’s go!', pickOne: 'Pick a door! Run left or right.'
   };
   var WORDS = K.WORDS || {};
@@ -492,6 +493,7 @@
     if (a === 'replay') { var g0 = RUN && RUN.gates[0]; if (g0 && !g0.crossed && g0.G.prompt && g0.G.prompt.clip) { g0.glowT = 2.2; hear(g0.G.prompt.clip, { drop: 1 }); } return; }
     if (a === 'go') return goNow();
     if (a === 'story') { VQ.clear(); var sg = S.storyGo; S.storyGo = null; if (sg) sg(); return; }
+    if (a === 'fin') { var fg = S.finGo; S.finGo = null; if (fg) fg(); return; }
     if (a === 'again') { VQ.clear(); return startLevel(S.p.cur || LE.current(S.p)); }
     if (a === 'close') return post({ t: 'close' });
     if (a === 'keep') { RUN && (RUN.paused = false); UI.querySelector('#brk') && UI.querySelector('#brk').remove(); return; }
@@ -826,6 +828,7 @@
     var fin = R.o.run.finish(now);
     /* the fun layer: his light adds up, his best streak on this level, and a new trail when his light reaches it */
     var lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + (R.pts || 0)); S.p.bs = S.p.bs || {}; var best = R.best || 0, rec = best >= 3 && best > (S.p.bs[R.lid] | 0); if (rec) S.p.bs[R.lid] = best;
+    var wc0 = S.p.wc || '';
     var lvB = D.level(R.lid), wdone = !!(lvB && lvB.boss && (R.focus ? fin.stars >= 2 : (R.seals || 0) >= 1));   /* Calm run has no Great Gate: 2 stars on the last level finish the world */ if (wdone && (S.p.wc || '').indexOf(lvB.world) < 0) S.p.wc = (S.p.wc || '') + lvB.world;
     var nextW = wdone ? D.worlds[D.worlds.map(function (w) { return w.id; }).indexOf(lvB.world) + 1] || (D.coming || [])[0] : null;
     var newT = D.trails.filter(function (t) { return t.at > lt0 && t.at <= S.p.lt; }).pop(), nextT = D.trails.filter(function (t) { return t.at > S.p.lt; })[0]; if (newT) S.p.tr = newT.id; save(); var lid2 = R.lid, missed = R.missed.slice(0, 4), learned = R.learned.slice(0, 6), pairs = (R.pairs || []).slice(0, 2); stopRun();
@@ -834,6 +837,10 @@
       '</div><div class="md-learned">' + pairs.map(function (p) { return '<span class="md-line" style="flex-basis:100%">the difference between ' + heSpan(D.items[p[0]].he) + ' and ' + heSpan(D.items[p[1]].he) + '</span>'; }).join('');
     var reviewed = !learned.length ? '<p class="md-line">You made your sounds stronger today.</p>' : '';
     var tb = missed.length ? '<p class="md-line">' + E(T.teach) + '</p>' + teachHtml(missed) : '';
+    post({ t: 'done', lv: lid2, stars: fin.stars, w: worldOf(lid2) });
+    var lastW = D.worlds[D.worlds.length - 1], finale = wdone && lvB.world === lastW.id && wc0.indexOf(lastW.id) < 0;   /* the first time he reaches the camp: the finale, then his end card */
+    if (finale) return finaleScreen(showEnd); showEnd();
+    function showEnd() {
     var eb = pics('dash-end') ? bgDiv('dash-end').replace('class="md-bg"', 'class="md-bg md-endbg"') : '', zu = cropUrl('dash-zeidy'), st = fin.stars || 0;
     /* the stars fly in one by one (a chime each); Zeidy Shlomo waves from the camp */
     var sg = cropUrl('dash-stars', [0, 0, 512, 512], 'star-gold'), so = sg && cropUrl('dash-stars', [512, 0, 512, 512], 'star-off');   /* the glossy gold star and the empty sandstone one (order 3); an emoji until the picture loads */
@@ -845,8 +852,18 @@
       (newT ? '<p class="md-line md-unlock">✨ ' + E(T.trail) + ' ' + E(newT.name) + '</p>' : '') +
       (learned.length ? '<p class="md-line">' + E(sentence) + '</p><div class="md-learned">' + chips + '</div>' : reviewed) + tb +
       '<div class="md-row">' + K.main('Play again', 'data-md="again"') + K.quiet('Pick a level', 'data-md="map"') + K.quiet(WORDS.close || 'Close', 'data-md="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
-    say(T.end, { drop: 1 }); if (missed.length) teachWire(missed); if (newT || rec || wdone) setTimeout(function () { if (S.screen === 'end') AU.goldRush(); }, 1900);
-    post({ t: 'done', lv: lid2, stars: fin.stars, w: worldOf(lid2) }); }
+    say(T.end, { drop: 1 }); if (missed.length) teachWire(missed); if (newT || rec || wdone) setTimeout(function () { if (S.screen === 'end') AU.goldRush(); }, 1900); } }
+  /* THE FINALE (fresh review 2026-11-30): the first time he finishes the last world. Zeidy Shlomo waits at the camp, the four runners cheer,
+     every world he crossed is lit. The finale picture (order 4) goes behind it when it arrives; until then the camp at sunset. */
+  function finaleScreen(go) { var fb = pics('dash-finale') ? bgDiv('dash-finale') : '', eb = !fb && pics('dash-end') ? bgDiv('dash-end').replace('class="md-bg"', 'class="md-bg md-endbg"') : '', zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave'), tot = S.p.lt || 0;
+    var who = fb || eb ? '' : '<div class="md-fin-boys">' + RUNNERS.map(function (id, k) { return '<img alt="" src="' + cheerImg(id) + '" style="animation-delay:' + (k * 0.18).toFixed(2) + 's">'; }).join('') + '</div>';
+    screen('<div class="md-scr md-fin" style="' + (fb || eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + fb + eb + '<div class="md-rays" aria-hidden="true"></div>' + motes(26) + who +
+      '<div class="md-card' + tabletStyle() + '">' + (zu && !fb ? '<img src="' + zu + '" alt="Zeidy Shlomo waves" style="width:min(150px,26vw);margin:-8px auto 0">' : '') +
+      '<p class="md-title md-fin-t" data-t="' + E(T.finale) + '">' + E(T.finale) + '</p><p class="md-line">' + E(T.finale2) + '</p>' +
+      '<div class="md-row">' + D.worlds.map(function (w) { return K.pill('rank', '✨ ' + w.name); }).join('') + '</div>' +
+      '<div class="md-row">' + K.pill('now', '✨ ' + tot + ' light in all') + '</div>' +
+      '<div class="md-row">' + K.main(T.finaleGo, 'data-md="fin"') + '</div></div>' + toolsHtml() + '</div>', 'finale');
+    S.finGo = go; AU.fanfare(); setTimeout(function () { if (S.screen === 'finale') AU.goldRush(); }, 1200); say(T.finale, { drop: 1 }); say(T.finale2, { drop: 1 }); }
   /* TEACH IT BACK: drag (or tap, then tap) each item he missed to its match */
   function teachHtml(ids) { var R2 = LE.shuffle(ids, Math.random); return '<div class="md-tb"><div class="md-col">' + ids.map(function (i) { return '<div class="md-chip he" data-tb="' + i + '" tabindex="0" role="button" aria-label="' + E(D.items[i].name) + '">' + E(D.items[i].he) + '</div>'; }).join('') + '</div><div class="md-col">' +
     R2.map(function (i) { var it = D.items[i]; return '<div class="md-chip md-t" data-tt="' + i + '">' + E(it.kind === 'syl' ? it.sound : it.name) + '</div>'; }).join('') + '</div></div>'; }
@@ -865,5 +882,5 @@
   window.MD_GAME = { app: function () { return app; }, S: S, T: T, run: function () { return RUN; }, V: V, VQ: VQ, AU: AU,
     steer: steer, jump: jump, go: goNow, trace: function () { var c = document.getElementById('trace'); return c; },
     laneOfRight: function () { var g = RUN && RUN.gates[0]; if (!g) return null; var t = g.rows[g.row].tabs.filter(function (x) { return x.c.right; })[0]; return t ? t.lane : null; },
-    meetNext: function () { if (MEET) MEET.next(); }, celebrate: function (t) { celebrate(t); }, traceFill: function () { var p = MEET && MEET.pad(); if (p) p.fill(); }, fast: function (k) { SPEED = k || 1; }, start: function (lid) { startLevel(lid); } };
+    meetNext: function () { if (MEET) MEET.next(); }, celebrate: function (t) { celebrate(t); }, traceFill: function () { var p = MEET && MEET.pad(); if (p) p.fill(); }, fast: function (k) { SPEED = k || 1; }, start: function (lid) { startLevel(lid); }, finale: function () { finaleScreen(function () { title(); }); } };
 })();

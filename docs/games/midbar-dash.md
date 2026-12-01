@@ -99,7 +99,9 @@ A reviewer who did not build it played every world at Chromebook and phone size.
 - **The miss.** A crossed gate fades where it stands instead of flying up off the screen. The siddur pieces he built keep their spaces.
 - **Worlds 5 and 6** have no Hebrew recordings (reading and English meanings only), so they no longer wait on recordings.
 - The end screen has the glossy gold stars (picture order 3).
-Still to do from the review: each of Worlds 4-6 gets its own picture set (an order), a finale when the camp is reached, the level map as stone tiles, smoother bridge edges in the canvas fallback, and the rebbe's spelling check ("shab-bos" next to kometz "aw"; "vo" and "oh").
+**The finale (2026-12-01):** the first time he finishes World 6 (its Great Gate, or 2 stars in Calm run) he sees "You reached the camp!": Zeidy Shlomo waves, all six worlds are lit, his light in all, then his usual end card. It uses the camp-at-sunset end picture until `dash-finale` (order 4) arrives; add `'dash-finale': 2` to `ART` in data.js then.
+
+Still to do from the review: each of Worlds 4-6 gets its own picture set (order 4, sent), the level map as stone tiles (order 4), and the rebbe's spelling check ("shab-bos" next to kometz "aw"; "vo" and "oh").
 
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
