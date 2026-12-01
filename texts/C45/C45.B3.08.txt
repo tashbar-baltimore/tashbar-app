@@ -1,0 +1,82 @@
+id: C45.B3.08
+title: Two Answers
+grade: 4
+kind: chapter
+book: The Bridge Builders
+chapter: 8
+topic: The Glen Avenue Crew
+source: original
+pic: g4-bridge-cover.webp
+---
+[pic: g4-bridge-c8.webp]
+The second bridge was half finished when the Glen Avenue Bridge Company had its first real disagreement about engineering.
+
+It started with Yehuda, who had gone back to the library and found a second book about bridges. This one was thin and green, and it was called Build It Strong. He brought it to the basement and opened it on the workbench.
+
+"Listen to this," he read. "The more triangles a truss has, the stronger it will be. Small triangles share the load among many pieces. If you want a stronger bridge, add more triangles."
+
+Tzvi Hirsch was already reaching for the sticks. "So we add more! Lots of little triangles, all over the sides!"
+
+"Wait," said Dovid. "My Abba said something different."
+
+Everyone turned to look at him.
+===
+"Last night I asked him how to make our bridge stronger," said Dovid. "He said triangles help. But every triangle has corners, and every corner is a joint, and joints are where a bridge like ours breaks. Remember the poem? So more triangles means more joints. He said with only two hundred sticks, it's better to use them where the bridge pulls hardest."
+
+"Where does it pull hardest?" asked Nosson.
+
+Avrumi flipped back in his notebook to the page from the library, the one with the arrows. "The bottom," he said. "When you push down on the middle, the top gets squeezed and the bottom gets stretched. Remember? Like Binyamin's stick. It snapped on the bottom first."
+
+"So my Abba says to make the bottom stronger," said Dovid. "Glue two sticks together, side by side, all along the bottom. Instead of adding extra little triangles."
+===
+"So which one is right?" asked Tzvi Hirsch. "The book or your Abba?"
+
+"The book is a book," said Binyamin. "Books are right more often than people think. Your Abba said that."
+
+"And my Abba builds real bridges," said Dovid.
+
+Yehuda held up both hands. "Wait. Both of them give reasons. The book says small triangles share the load. Mr. Lerner says more triangles means more joints, and joints break. Those are both reasons. But a reason isn't proof."
+
+"Then what's proof?" asked Tzvi Hirsch.
+
+Yehuda grinned. This was his favorite question. "Evidence," he said. "We test it."
+
+So they did. They used twenty of their extra sticks to build two small test pieces, each one just a little bigger than a ruler. Test piece A had lots of tiny triangles, the way the green book said. Test piece B had only a few big triangles, but its bottom was made of doubled sticks, glued side by side, the way Mr. Lerner said. Binyamin glued every joint on both, counting to sixty each time, so that the test would be fair.
+===
+The next afternoon, when the glue was dry, they set up the two tables, a little closer together this time, to fit the small pieces. Yehuda wrote a chart in Avrumi's notebook:
+
+Test piece A, many small triangles: ___ scoops.
+Test piece B, doubled bottom: ___ scoops.
+
+They tested piece A first. One scoop, two, three. At eleven scoops, a joint near the middle cracked, and the bucket dropped. Yehuda wrote 11.
+
+They tested piece B. One scoop, two, three. Ten. Eleven. Twelve. The middle bent and bent. At sixteen scoops, a single stick in the top snapped, and the bucket dropped. Yehuda wrote 16.
+
+"Sixteen," said Tzvi Hirsch. "Sixteen beats eleven!"
+
+"But look how it broke," said Nosson quietly. He held up piece B. "The bottom did not break at all. The top broke. The top got squeezed too hard."
+
+Avrumi was already drawing. "So the doubled bottom worked," he said. "And now the top is the weakest part."
+===
+They sat around the workbench and looked at the chart.
+
+"So the book was wrong?" asked Binyamin.
+
+"Not wrong," said Yehuda slowly. "The book was talking about real bridges, made of steel, where the joints are bolted and super strong. For steel, more triangles might really be better. But our joints are glue. For glue, Mr. Lerner was right. You have to think about what you're building."
+
+"Two answers," said Dovid. "And each one was right about something."
+
+"So for the real bridge," said Avrumi, "we double the bottom. And we use our last sticks to double the top in the middle, where it squeezes."
+
+"Do we have enough sticks?" asked Binyamin.
+
+Yehuda counted. Then he counted again. "We have exactly enough," he said. "If nobody breaks a single one."
+
+Everybody looked at Tzvi Hirsch.
+
+"What?" he said. "I'll be careful." And for the rest of the week, he was.
+--- words
+disagreement: when people think different things are true
+evidence: facts or tests that show what is true
+fair: done the same way for each, so no one has an extra chance
+bolted: held together with strong metal pins

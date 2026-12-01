@@ -11,7 +11,7 @@ pic: g4-bridge-cover.webp
 [pic: g4-bridge-c3.webp]
 On Sunday morning, Mr. Lerner pulled up on Glen Avenue in his big gray van. He wore a hard hat for fun, and he handed one to each boy as they climbed in. Tzvi Hirsch put his on backwards and refused to fix it.
 
-"Six bridges," said Mr. Lerner, holding up six fingers. "Two of them are older than any building on your street. Avrumi, I hear you draw maps."
+"Three bridges," said Mr. Lerner, holding up three fingers. "Two of them are older than any building on your street. Avrumi, I hear you draw maps."
 
 Avrumi nodded.
 
@@ -47,7 +47,7 @@ Mr. Lerner pointed to where the bridge met the hillsides. "The whole hill," he s
 
 Avrumi drew it fast: a curve of little arches, the river under them, and a tiny train on top.
 ===
-The second big stop was farther southwest, in a town called Savage. This bridge was small and painted white, and it stood by itself in a little park, next to an old mill. It was made of iron, and the whole side of it was a crisscross of rods and bars.
+The second big stop was farther southwest, in a town called Savage. This bridge was small and dark, and it stood by itself in a little park, next to an old mill. It was made of iron, and on its sides a crisscross of thin rods fanned out from tall posts.
 
 "Triangles!" said Tzvi Hirsch, so loudly that a man walking his dog turned around.
 
@@ -55,13 +55,13 @@ The second big stop was farther southwest, in a town called Savage. This bridge 
 
 The boys walked all around it. Up close, they could see how every bar was part of a triangle, and how the triangles shared their sides with each other, so that a push on one part spread out through all of them.
 
-Binyamin put his hand flat on the cold white iron. "The book was right," he said softly.
+Binyamin put his hand flat on the cold iron. "The book was right," he said softly.
 
 "Books are right more often than people think," said Mr. Lerner. "But you were right to check."
 ===
 On the drive home, Avrumi finished his map. He showed it to everyone.
 
-At the top was Glen Avenue, with a little star. Below it, the city and the Inner Harbor, with tiny boats. Down at the bottom left, the Patapsco River snaked across the page. On the river he had drawn the stone bridge with its row of arches, and next to it he wrote Thomas Viaduct, 1835. Farther along, in a small green square, was a white bridge full of triangles, and the word Savage. In the top right corner he had drawn an arrow pointing up, with the letter N for north.
+At the top was Glen Avenue, with a little star. Below it, the city and the Inner Harbor, with tiny boats. Down at the bottom left, the Patapsco River snaked across the page. On the river he had drawn the stone bridge with its row of arches, and next to it he wrote Thomas Viaduct, 1835. Farther along, in a small green square, was a little iron bridge full of crossing rods, and the word Savage. In the top right corner he had drawn an arrow pointing up, with the letter N for north.
 
 "So the trip went south, then southwest," said Nosson, tracing it with his finger. "And the truss bridge is past the stone one."
 
@@ -79,3 +79,4 @@ navigator: the person who finds the way on a trip
 span: the distance a bridge crosses between two supports
 viaduct: a long bridge with many arches, often for trains
 piers: strong posts that hold up a bridge in the middle
+joints: the places where two pieces are joined together

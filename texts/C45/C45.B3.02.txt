@@ -51,7 +51,7 @@ The picture showed a bridge that looked like a long fence made of triangles. The
 
 "Why triangles?" asked Tzvi Hirsch. "Why not squares? Squares are easier."
 
-Dovid read the next part slowly. "A square can be pushed out of shape. Press on one corner, and it leans over into a diamond. But a triangle cannot change its shape unless one of its sides breaks. That is why engineers call the triangle the strongest shape."
+Dovid read the next part slowly. "A square can be pushed out of shape. Press on one corner, and it leans over into a diamond. But a triangle cannot change its shape unless one of its sides breaks. That is why engineers call the triangle the stiffest shape."
 
 Binyamin looked doubtful. "That sounds like something a book says," he said. "How do we know it's true?"
 
@@ -87,3 +87,4 @@ beam: a long, straight piece that holds something up
 squeezed: pressed together hard
 truss: a frame made of triangles that makes a bridge strong
 doubtful: not sure something is true
+stretched: pulled longer

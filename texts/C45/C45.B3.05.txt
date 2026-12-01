@@ -46,6 +46,8 @@ NOSSON: The gap in the corner. When Tzvi Hirsch held it up. I saw that the stick
 TZVI HIRSCH: (surprised) You saw it?
 
 NOSSON: Yes. I am sorry.
+
+BINYAMIN: (quietly) I saw it too. I said it once. Then I went back to counting.
 ===
 (Tzvi Hirsch picks up the broken corner. He turns it over slowly.)
 
@@ -57,7 +59,7 @@ TZVI HIRSCH: (after a long pause) Okay. It was my corner. I went too fast. I wan
 
 BINYAMIN: (still upset) We could have won.
 
-TZVI HIRSCH: We still can. The fair is in two weeks.
+TZVI HIRSCH: We still can. The fair is in eleven days.
 
 BINYAMIN: With what? We used one hundred and eighty-six sticks!
 
@@ -75,7 +77,7 @@ MR. LERNER: (smiling) Good. The crash is the best thing that could have happened
 
 BINYAMIN: How is that good?
 
-MR. LERNER: Because now you know where your bridge is weak. Every engineer I know has broken things. The ones who become great engineers are the ones who ask why, and then fix it. Not the ones who look for someone to blame.
+MR. LERNER: Because now you know where your bridge is weak. Every engineer I know has broken things. The ones who become great engineers are the ones who ask why, and then fix it.
 
 (Binyamin looks down. Then he looks at Tzvi Hirsch.)
 
@@ -89,7 +91,7 @@ YEHUDA: A rule. Every corner has to touch before it gets glue. No gaps.
 
 AVRUMI: And everyone checks someone else's corners. Not just their own.
 
-NOSSON: And if you see a problem, you say it. Even if it is not polite.
+NOSSON: And if you see a problem, you say it. Even if it feels rude.
 
 TZVI HIRSCH: And Binyamin counts to sixty on every joint. Even mine.
 
@@ -97,8 +99,10 @@ TZVI HIRSCH: And Binyamin counts to sixty on every joint. Even mine.
 
 MR. LERNER: Then pick up the sand. Tomorrow you build it again.
 
+(Mr. Lerner starts up the stairs, then stops.)
+
+MR. LERNER: One more thing. Your library book is not quite right about triangles. But first, sweep.
+
 (The boys kneel and start scooping sand back into the bag. The light bulb swings gently over the workbench. Curtain.)
 --- words
-blame: say that something is someone's fault
 curtain: the end of a play, when the curtain closes
-pause: a short stop before going on
