@@ -576,7 +576,8 @@
       fill: function () { px.fillStyle = '#F59E0B'; px.fillRect(0, 0, W, H); for (var i = 0; i < pts.length; i++) hit[i] = 1; n = pts.length; moves = 99; paint(); if (!done) { done = true; onDone(); } } }; }
 
   /* ---------------- placement (first visit) ---------------- */
-  function placeIntro() { screen('<div class="md-scr" style="background:rgba(40,20,0,.25)"><div class="md-card"><p class="md-line">' + E(T.place) + '</p><div class="md-row">' + K.main(WORDS.start || 'Start', 'data-md="place"') + '</div></div>' + toolsHtml() + '</div>', 'placeintro'); say(T.place, { drop: 1 }); }
+  function placeIntro() { var tb = bgDiv('dash-title');   /* the desert sunrise behind it, as on the title (it stood on bare sand before) */
+    screen('<div class="md-scr" style="' + (tb ? '' : 'background:url(' + titleBg() + ') center/cover no-repeat') + '">' + tb + '<div class="md-rays" aria-hidden="true"></div>' + motes(12) + '<div class="md-card' + tabletStyle() + '"><p class="md-line">' + E(T.place) + '</p><div class="md-row">' + K.main(WORDS.start || 'Start', 'data-md="place"') + '</div></div>' + toolsHtml() + '</div>', 'placeintro'); say(T.place, { drop: 1 }); }
   function startPlace() { var pl = new LE.Place(S.p, S.mastered, {}); runScene({ place: pl, lid: 'W1.1' }); }
 
   /* ---------------- a run ---------------- */
