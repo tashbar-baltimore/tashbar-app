@@ -83,7 +83,8 @@
                   an activity kind that is already in more than a third of all Round 2 lessons (write is free in WRIT. and LANG. units,
                   where writing is the skill), a guess-button opening while more than a third of all openings have buttons, or a
                   "Who's right?" card while more than a quarter of all lessons have one. The shares are counted every run, so a kind comes
-                  back once it is used less. Lessons already live are excused (they are counted, never blamed).
+                  back once it is used less. Lessons already live are excused (they are counted, never blamed): a lesson whose data is the
+                  same as on main is never blamed for it, even when main's shares moved while the test ran.
    These rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
    a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
    Lessons keep going live while a test runs, so the gate ALSO loads what is live on main right now (liveV43) and excuses a lesson from a 4.3
@@ -114,7 +115,8 @@ async function liveV43(scan) {
     await p.goto('http://app.test/');
     await p.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 });
     await p.waitForTimeout(8000);
-    return (await p.evaluate(scan)).res;
+    const res = (await p.evaluate(scan)).res; res.__sig = await p.evaluate(() => { const o = {}; Object.keys(window.ONE_BITE || {}).forEach(id => { try { o[id] = JSON.stringify(ONE_BITE[id]); } catch (e) {} }); return o; });   /* each lesson's data on main, so an unchanged lesson is never blamed for 'overused' */
+    return res;
   } catch (e) { return null; }
   finally { try { if (br) await br.close(); } catch (e) {} try { cp.execSync('git worktree remove --force ' + JSON.stringify(wt), { cwd: R, stdio: 'ignore' }); } catch (e) {} }
 }
@@ -266,6 +268,10 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   Object.keys(now).forEach(id => { if (queue.indexOf(id) >= 0) now[id] = now[id].filter(c => c !== 'realpic'); if (!now[id].length) delete now[id]; });
   if (b43 && Object.keys(ex43).length > (Number(b43.frozen) || 0)) bad.push('tests/quality-v43-before.json lists more lessons than its frozen ' + b43.frozen + ': lessons may only come OFF that list');
   const live = Object.keys(now).some(id => now[id].some(c => V43.indexOf(c) >= 0)) ? await liveV43(SCAN) : null;   /* only when there is something to excuse */
+  /* 'overused' counts shares over the whole program, and main keeps moving while a test runs: a share that drops on main between this branch's
+     merge and the test would blame lessons this pull request never touched. A lesson whose data is the same as on main is never blamed for it. */
+  if (live && live.__sig) { const mine = await pg.evaluate(() => { const o = {}; Object.keys(window.ONE_BITE || {}).forEach(id => { try { o[id] = JSON.stringify(ONE_BITE[id]); } catch (e) {} }); return o; });
+    Object.keys(now).forEach(id => { if (live.__sig[id] != null && live.__sig[id] === mine[id]) now[id] = now[id].filter(c => c !== 'overused'); if (!now[id].length) delete now[id]; }); }
   Object.keys(now).forEach(id => { now[id] = now[id].filter(c => !(V43.indexOf(c) >= 0 && ((ex43[id] && ex43[id].indexOf(c) >= 0) || (live && live[id] && live[id].indexOf(c) >= 0)))); if (!now[id].length) delete now[id]; });
   if (!live) Object.keys(now).forEach(id => { now[id] = now[id].filter(c => V47.indexOf(c) < 0); if (!now[id].length) delete now[id]; });   /* 4.7 rules only when main can be read (they excuse what is live) */
   if (live) out.oks.push('version 4.3 rules: lessons already live on main are excused from the 4.3 rules they already break there (only new or changed lessons are held to them)');
