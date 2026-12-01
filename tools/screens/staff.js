@@ -32,6 +32,10 @@ function school() {
   tok('st-head', 'STH', 'Made-up Head', 'head'); tok('st-t1', 'STT1', 'Made-up Teacher', 'teacher');
   /* levels: Math 3/4/5 and Reading 3/4 so the level groups and "lessons at their level" have something to show */
   boys.forEach((b, i) => { try { call('sgLevel', 'st-head', b[0], 'MATH', 3 + (i % 3)); call('sgLevel', 'st-head', b[0], 'READ', 3 + (i % 2)); } catch (e) {} });
+  /* Students (2026-12-01): some made-up boys take more subjects, and one has missed his Math step 5 times in a row (needs help) */
+  [[0, ['LANG', 'SCI', 'SOC', 'COMP', 'LIFE']], [2, ['LANG', 'SCI']], [3, ['LANG', 'SCI', 'SOC', 'ELEC']]].forEach(([i, ks]) => ks.forEach(k => { try { call('sgLevel', 'st-head', boys[i][0], k, 3 + (i % 2)); } catch (e) {} }));
+  const ev = bk.tabs.MS_Evidence || (bk.tabs.MS_Evidence = { rows: [['timestamp', 'student_id', 'skill_id', 'phase', 'item', 'correct']] });
+  for (let k = 0; k < 5; k++) ev.rows.push([new Date(Date.now() - (k + 1) * 6e4), boys[0][0], 'MATH.OPS.L03.03', 'do', 'q' + k, 0]);
   const A = call('crSaveClass', 'st-t1', { name: 'Made-up Math 4', subject: 'Math', sids: boys.slice(0, 6).map(b => b[0]) })[0];
   call('crSaveClass', 'st-t1', { name: 'Made-up Reading', subject: 'Reading', sids: boys.slice(6, 8).map(b => b[0]) });
   try { call('ycSetPeriod', 'st-t1', A.id, 'T1'); } catch (e) {}

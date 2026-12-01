@@ -18,6 +18,7 @@ function seed() {
   vm.runInContext("CacheService.getScriptCache().put('ms_tok_ss-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'SST',name:'Made-up Rebbe',role:'head'}}), 3600)", rt.ctx);
   const place = (sid, key, level) => { try { call('libApply', 'ss-staff', { action: 'place', boys: [sid], key, level }); } catch (e) {} };
   place('TESTSS01', 'MATH', 5); place('TESTSS01', 'READ', 5); place('TESTSS02', 'MATH', 3); place('TESTSS02', 'READ', 3); place('TESTSS03', 'MATH', 1); place('TESTSS04', 'MATH', 7); place('TESTSS05', 'READ', 4);
+  place('TESTSS01', 'LANG', 5); place('TESTSS01', 'SCI', 5); place('TESTSS01', 'SOC', 5);   /* Students (2026-12-01): one boy with more subjects than fit on his row */
   const now = Date.now(), day = 864e5, m = at => ({ m: true, at, first: true, stars: 3 });
   bk.tabs.MS_State.rows.push(['TESTSS01', JSON.stringify({ id: 'TESTSS01', skills: { 'MATH.OPS.L05.03': m(now - 2 * day), 'MATH.OPS.L05.04': m(now - day) } }), new Date(), 1]);
   return { rt, call };
