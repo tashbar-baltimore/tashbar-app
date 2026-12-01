@@ -215,11 +215,10 @@
  ['teachers','Teach','Independent Study or Free Play now','Switch your class right now.','All staff','k:yc|Use “Right now” in Your Classes.'],
  ['teachers','Teach','Walk-around','Phone view: who needs you now.','All staff','k:now'],
  ['teachers','Teach','Same-step groups','Boys on the same step, to teach together.','All staff','k:groups'],
- ['teachers','Give work','Assign work','Any lesson to a boy, group or class, with a due date.','All staff','page:assign'],
+ ['teachers','Give work','Assign work','Any lesson to a boy, group or class, with a due date; see who finished.','All staff','page:assign'],
  ['teachers','Give work','Work for a day','A day’s work for your class.','All staff','k:yc>[data-yc=assign]'],
  ['teachers','Give work','Independent Study buckets','Must-do and extra tasks.','All staff','k:yc>[data-yc=bkt]'],
  ['teachers','Give work','This week','Parsha, teach it together, the week’s summary.','All staff','k:wk'],
- ['teachers','Check work','Picked lessons','Your picks, and which are done.','All staff','k:picks'],
  ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','k:cw'],
  ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','k:bb'],
  ['teachers','Check work','Bechina','Who is ready; one boy at a time.','All staff','k:ready'],
@@ -420,8 +419,20 @@
  function pickCat(){ if(P.pc) return Promise.resolve(P.pc); return call('sgPickCatalog',tok()).then(function(r){ P.pc=(r&&r.lessons)||[]; return P.pc; }).catch(function(){ P.pc=[]; return P.pc; }); }
  function findL(w,n){ return (P.pc||[]).filter(function(x){ return (x[1]+' '+x[0]+' '+(x[2]||'')).toLowerCase().indexOf(w)>=0; }).slice(0,n); }
  function loadAssign(){ P.A=P.A||{sids:[],what:[],due:'',note:'',q:'',grp:''}; P.A.ready=false; P.A.done=null; render();
-  Promise.all([call('libRoster',tok()),pickCat()]).then(function(r){ P.A.boys=(r[0].boys||[]).filter(function(b){ return !b.test; }).sort(function(a,b){ return a.name.localeCompare(b.name); }); P.A.groups=r[0].groups||[]; P.A.ready=true; render(); })
+  loadGiven();
+  Promise.all([call('libRoster',tok()),pickCat()]).then(function(r){ P.A.me=r[0].me||{}; P.A.boys=(r[0].boys||[]).filter(function(b){ return !b.test; }).sort(function(a,b){ return a.name.localeCompare(b.name); }); P.A.groups=r[0].groups||[]; P.A.ready=true; render(); })
    .catch(function(e){ P.err=String(e); P.A.ready=true; render(); }); }
+ /* what you gave: one line per lesson, how many are done, who is not; Take back for those not done (was the classic "Picked lessons") */
+ function loadGiven(){ call('sgDesk',tok()).then(function(d){ P.A.given=(d&&d.picks)||[]; if(P.view==='assign') render(); }).catch(function(){ P.A.given=[]; }); }
+ function givenHTML(){ var A=P.A, my=(A.me||{}).id, L=(A.given||[]).filter(function(p){ return !my||p.byId===my; }), by={}, nm={};
+  (A.boys||[]).forEach(function(b){ nm[b.id]=b.name; });
+  L.forEach(function(p){ var g=by[p.id]=by[p.id]||{id:p.id,name:p.name,at:0,done:[],open:[]}; (p.done?g.done:g.open).push(p.sid); g.at=Math.max(g.at,p.at||0); });
+  var G=Object.keys(by).map(function(k){ return by[k]; }).sort(function(a,b){ return b.at-a.at; });
+  if(!A.given) return '';
+  return '<h2 style="margin:34px 0 4px">What you gave</h2><p class="p-small2" style="margin:0 0 10px">Newest first. Finished work stays here for two weeks.</p>'
+   +(G.length?'<div class="p-blist" style="grid-template-columns:1fr">'+G.map(function(g){ var n=g.done.length+g.open.length;
+    return '<div class="p-stp" style="padding:12px 16px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="flex:1 1 220px;font-weight:700">'+esc(g.name)+'</b><span class="p-small2" style="margin:0">'+g.done.length+' of '+n+' done</span>'+(g.open.length?'<button class="p-btn p-light" data-atake="'+esc(g.id)+'">Take back from '+g.open.length+'</button>':'')+'</div>'
+     +(g.open.length?'<p class="p-small2" style="margin:6px 0 0">Not done yet: '+esc(g.open.map(function(id){ return nm[id]||'a boy'; }).join(', '))+'</p>':'')+'</div>'; }).join('')+'</div>':'<div class="p-empty">Nothing given yet.</div>'); }
  function dueDays(){ var out=[], d=new Date(); d.setHours(12,0,0,0);
   out.push(['Today',ymd(d)]); d.setDate(d.getDate()+1); if(d.getDay()===6) d.setDate(d.getDate()+1); out.push(['Tomorrow',ymd(d)]);
   var f=new Date(); f.setHours(12,0,0,0); f.setDate(f.getDate()+((5-f.getDay()+7)%7||7)); out.push(['Friday',ymd(f)]);
@@ -429,7 +440,7 @@
  function assignPage(){ var A=P.A||{}, h=head('Teachers › Give work','Assign work','Pick who, pick the lesson, and when it is due. It shows up on his screen.');
   h+='<div class="p-w p-band">'+(P.err?'<div class="p-note">'+esc(P.err)+'</div>':'');
   if(!A.ready) return h+'<div class="p-empty">Loading your boys…</div></div>';
-  if(A.done) return h+'<section class="p-stp"><h3>✓ '+esc(String(A.done.msg).replace(/due (\d{4}-\d{2}-\d{2})/,function(m,x){ return 'due '+new Date(x+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}); }))+'</h3><p class="p-small2">It is on their screens now.</p><div class="p-acts"><button class="p-btn" data-anew="1">Assign something else</button>'+(A.done.undo?'<button class="p-btn p-light" data-aundo="1">Undo</button>':'')+'</div></section></div>'+foot();
+  if(A.done) return h+'<section class="p-stp"><h3>✓ '+esc(String(A.done.msg).replace(/due (\d{4}-\d{2}-\d{2})/,function(m,x){ return 'due '+new Date(x+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}); }))+'</h3><p class="p-small2">It is on their screens now.</p><div class="p-acts"><button class="p-btn" data-anew="1">Assign something else</button>'+(A.done.undo?'<button class="p-btn p-light" data-aundo="1">Undo</button>':'')+'</div></section>'+givenHTML()+'</div>'+foot();
   var w=(A.q||'').toLowerCase(), list=(A.boys||[]).filter(function(b){ return w?b.name.toLowerCase().indexOf(w)>=0:A.sids.indexOf(b.id)>=0; });
   h+='<div class="p-steps">'
    +'<section class="p-stp"><h3><em>1</em> Who <small class="p-cnt">'+A.sids.length+' picked</small></h3>'
@@ -442,7 +453,7 @@
    +'<section class="p-stp"><h3><em>3</em> Due</h3><div class="p-pills"><button class="p-pill'+(!A.due?' p-sel':'')+'" data-adue="">No due date</button>'+dueDays().map(function(x){ return '<button class="p-pill'+(A.due===x[1]?' p-sel':'')+'" data-adue="'+x[1]+'">'+x[0]+'</button>'; }).join('')+'</div>'
    +'<input class="p-in" id="tpAn2" maxlength="160" value="'+esc(A.note||'')+'" placeholder="Optional: a word to them, e.g. “Do this before Shabbos.”"></section>'
    +'</div><button class="p-go" data-ago="1"'+(A.sids.length&&A.what.length?'':' disabled')+'>Assign'+(A.sids.length?' to '+A.sids.length+(A.sids.length===1?' boy':' boys'):'')+'</button>'+(A.sids.length&&A.what.length?'':'<p class="p-small2" style="text-align:center">Pick who and what first.</p>');
-  return h+'</div>'+foot(); }
+  return h+givenHTML()+'</div>'+foot(); }
  function apick(q){ var p=$('tpAp'), w=q.toLowerCase(); if(!p) return; if(!w){ p.hidden=true; return; } var L=findL(w,30);
   p.innerHTML=L.length?L.map(function(x){ return '<button data-awadd="'+esc(x[0])+'" data-n="'+esc(x[1])+'">'+esc(x[1])+' <small>'+esc(x[2]||'')+' · '+esc(x[0])+'</small></button>'; }).join(''):'<div style="padding:8px 10px;color:var(--mut);font-size:14px">No lesson matches.</div>'; p.hidden=false; }
  function anote(){ var n=$('tpAn2'); if(n) P.A.note=n.value; }
@@ -509,7 +520,7 @@
  document.addEventListener('click',function(e){ var tp=$('tp'); if(!tp||tp.style.display==='none'||!tp.contains(e.target)) return;
   if(e.target.id==='tpDr'){ closeEd(); return; }
   var pb=e.target.closest('[data-pp]'); if(pb&&PAGES[P.view]&&PAGES[P.view].click){ e.preventDefault(); PAGES[P.view].click(pb.dataset,pb,e); return; }
-  var b=e.target.closest('[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
+  var b=e.target.closest('[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
   if(!b){ if(P.menu&&!e.target.closest('#tpMM')){ P.menu=null; nav(); } return; }
   e.preventDefault(); var d=b.dataset;
   if(d.unplay){ closePlay(); return; }
@@ -524,8 +535,10 @@
    if(keep!=null){ var x=$('tpAq'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } }
    if(d.awadd!=null){ var y=$('tpAl'); if(y) y.focus(); } return; }
   if(d.ago){ anote(); var A2=P.A; b.disabled=true;
-   call('libApply',tok(),{action:'assign',boys:A2.sids,cards:A2.what.map(function(l){ return l.id; }),due:A2.due,note:A2.note}).then(function(r){ A2.done=r; render(); }).catch(function(x){ b.disabled=false; toast(String(x).replace(/^Error:\s*/,'')); }); return; }
-  if(d.aundo){ var u=P.A.done&&P.A.done.undo; b.disabled=true; call('libApply',tok(),u).then(function(r){ toast(r.msg||'Taken back.'); P.A.done=null; render(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+   call('libApply',tok(),{action:'assign',boys:A2.sids,cards:A2.what.map(function(l){ return l.id; }),due:A2.due,note:A2.note}).then(function(r){ A2.done=r; render(); loadGiven(); }).catch(function(x){ b.disabled=false; toast(String(x).replace(/^Error:\s*/,'')); }); return; }
+  if(d.atake){ var g0=(P.A.given||[]).filter(function(p){ return p.id===d.atake&&!p.done&&(!P.A.me||!P.A.me.id||p.byId===P.A.me.id); }).map(function(p){ return p.sid; }); if(!g0.length) return; b.disabled=true;
+   call('libApply',tok(),{action:'unassign',boys:g0,cards:[d.atake]}).then(function(r){ toast(r.msg||'Taken back.'); loadGiven(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(d.aundo){ var u=P.A.done&&P.A.done.undo; b.disabled=true; call('libApply',tok(),u).then(function(r){ toast(r.msg||'Taken back.'); P.A.done=null; render(); loadGiven(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
   if(d.anew){ P.A.done=null; P.A.what=[]; P.A.note=''; P.A.due=''; render(); return; }
   if(d.boy!=null){ if(!d.boy){ go('boys'); return; } P.err=''; openBoy(d.boy); pickCat(); return; }
   if(d.bcode){ var sid=P.boy.sid; b.disabled=true; call('sgFreeCode',tok()).then(function(r){ return call('sgSetCode',tok(),sid,r.code).then(function(){ return r.code; }); }).then(function(c){ P.boy.code=c; render(); toast('New code saved.'); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
