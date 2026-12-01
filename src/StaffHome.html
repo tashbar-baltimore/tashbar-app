@@ -311,7 +311,7 @@ function body(){ return document.body; }
 function setMode(page,feat){ body().classList.toggle('sh-page',!!page); body().classList.toggle('sh-feat',!!feat); }
 function slot(){ var bar=q('#slBar'), f=q('#sh-find'); if(bar&&f&&bar.parentNode!==f) f.appendChild(bar); }
 function top(){ var t=q('#sh-top'); if(!t){ t=document.createElement('div'); t.id='sh-top'; body().insertBefore(t,body().firstChild); var b=document.createElement('div'); b.id='sh-back'; t.parentNode.insertBefore(b,t.nextSibling); var p=document.createElement('div'); p.id='sh-page'; b.parentNode.insertBefore(p,b.nextSibling); }
-  t.style.display=''; t.innerHTML='<div class="brand">Tashbar · Staff</div><nav aria-label="Staff areas">'+AREAS.map(function(a){ return '<button type="button" data-sh="area" data-v="'+a[0]+'"'+(S.area===a[0]?' class="on" aria-current="page"':'')+'><i aria-hidden="true">'+a[1]+'</i> <span>'+a[2]+'</span></button>'; }).join('')+'</nav><button type="button" class="out" data-sh="out">Sign out</button>'; }
+  t.style.display=''; t.innerHTML='<div class="brand">Tashbar · Staff</div><nav aria-label="Staff areas">'+AREAS.map(function(a){ return '<button type="button" data-sh="area" data-v="'+a[0]+'"'+(S.area===a[0]?' class="on" aria-current="page"':'')+'><i aria-hidden="true">'+a[1]+'</i> <span>'+a[2]+'</span></button>'; }).join('')+'</nav><button type="button" class="out" data-sh="out">Sign out</button><button type="button" class="sh-av'+(S.area==='me'?' on':'')+'" data-sh="me" aria-label="My profile" title="My profile"'+(S.area==='me'?' aria-current="page"':'')+'>'+E(initials())+'</button>'; }
 /* a tool this staff member cannot use (head only, admins only ...) is not shown at all; it appears by itself once its own button exists */
 function avail(k){ var a=A[k]; if(!a) return false; var how=a[3]; if(how==='dlg:fam') return ['fam','access','schools'].some(avail); if(/^(sf|area|st|dlg|rv):/.test(how)||how==='ready') return true;
   if(/^tab:/.test(how)) return !!q('#app [data-sp=tab][data-t="'+how.slice(4)+'"]'); return !!q(how); }
@@ -338,6 +338,7 @@ function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar');
   } else if(S.area==='today'){ h=todayHTML();
   } else if(S.area==='reports'){ h=reportHTML();
   } else if(S.area==='school'){ h=schoolHTML();
+  } else if(S.area==='me'){ h=meHTML();
   } else if(S.area==='curriculum'&&window.TEACH){ var P0=PAGE.curriculum;   /* HoS 2026-11-21 simplify step 5: ONE view (StaffTeach.html) + See what the kids see; the other tools are a plain list under it */
     /* Moshe 2026-12-01 (Teach redo, mock-up v1): Assign work, Library and "Play any lesson as a boy" on top; the old tool list becomes three side boxes (Lessons, Maps, Departments), every tool kept */
     var tb=function(k,t){ return A[k]?'<button type="button" class="shb" data-sh="do" data-k="'+k+'"'+hid(k)+'>'+E(t)+'</button>':''; };
@@ -345,7 +346,7 @@ function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar');
     h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+tb('yc','Assign work')+tb('lib','Library')+tb('see','Play any lesson as a boy')+'</div></div>'
       +window.TEACH.html(box('Lessons','Find, write and give out lessons.',['lib','myles'])+box('Maps','The whole curriculum at a glance.',['map','cmap','lk'])+box('Departments','For department heads.',['dept']));
   } else { var P=PAGE.curriculum; h+='<h1>'+E(P.t)+'</h1><p class="lead">'+E(P.lead)+'</p>'+toolList('Curriculum tools',['see','tree'].concat(P.more)); }   /* only if StaffTeach.html did not load */
-  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='today'){ loadNeeds(false); loadHub(false); } if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
+  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='today'){ loadNeeds(false); loadHub(false); } if(S.area==='me') loadHub(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
 function num(sel){ var e=q(sel); if(!e) return 0; var m=String(e.textContent||'').match(/(\d+)/g); return m?Number(m[m.length-1]):0; }
 
 /* ================= MY CLASS: one "Show" choice for Students, Today and Reports. It is the staff screen's own class/group choice
@@ -434,10 +435,27 @@ function hubHTML(){
   side+='<h3 class="hub-k">Wins this week</h3>'+(R?(wins.length?wins.map(function(b){ return hRow('',hTag('green','Done')+' <button type="button" class="hub-nm" data-shb="'+E(b.id)+'">'+E(b.name)+'</button> <span class="hub-s">climbed '+b.steps.length+' step'+(b.steps.length===1?'':'s')+'</span>'); }).join(''):'<p class="hub-e">No steps climbed yet this week.</p>'):'<p class="hub-e">Loading…</p>');
   side+='<h3 class="hub-k">Coming up</h3>'+hRow('','This week: the Parsha, the Chumash page and each boy’s week',hBtn('wk','Open'));
   return '<div class="hub-g"><div class="hub-b"><h3 class="hub-k">My day</h3>'+md+'</div><div class="hub-b">'+side+'</div></div>'; }
-function redrawHub(){ if(S.area==='today'&&q('#td-body')&&!q('.td-now')&&HUB.yc) drawToday(); var x=q('#sh-hub'); if(!x||S.area!=='today') return; var html=hubHTML(); if(x.innerHTML!==html) x.innerHTML=html; }
+function redrawHub(){ if(S.area==='me'){ var mp=q('#sh-me'); if(mp){ var mh=meBody(); if(mp.innerHTML!==mh) mp.innerHTML=mh; } return; } if(S.area==='today'&&q('#td-body')&&!q('.td-now')&&HUB.yc) drawToday(); var x=q('#sh-hub'); if(!x||S.area!=='today') return; var html=hubHTML(); if(x.innerHTML!==html) x.innerHTML=html; }
 setInterval(function(){ if(S.area==='today'&&!document.hidden){ loadHub(false); redrawHub(); } },60000);
 function redrawNeeds(){ redrawHub(); var n=q('#sh-needs'); if(!n) return; var t=document.createElement('div'); t.innerHTML=needsHTML(ND.all?0:3); if(t.firstChild.innerHTML!==n.innerHTML) n.replaceWith(t.firstChild); }
 setInterval(function(){ if(S.area==='today'&&body().classList.contains('sh-page')) redrawNeeds(); },3000);
+/* ================= MY PROFILE (Moshe 2026-12-01, basic mock-up: "a basic profile page to do the basics"). Opened by the round
+   initials button in the top bar. Only what the app already has: his name as the school wrote it, Head of School or staff, his classes
+   (ycMine, the same as Today "My day"), My lessons, Messages, and the boys he can see. Nothing new is saved; every button here also
+   stays where it was. ================= */
+function initials(){ var w=String(S0().staffName||'').trim().split(/\s+/).filter(Boolean); if(!w.length) return 'Me'; return ((w[0][0]||'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase(); }
+function meBody(){ var Y=HUB.yc, cls=(Y&&Y.classes)||[], P=(Y&&Y.settings&&Y.settings.periods)||{};
+  var c1=!Y?'<p class="hub-e">Loading your classes…</p>':!cls.length?'<p class="hub-e">You have no classes yet.</p>'+hBtn('mycls','Make a class'):cls.map(function(c){ var p=P[c.period]||{}, from=c.from||p.from, to=c.to||p.to;
+      return hRow('','<b>'+E(c.name)+'</b><br><span class="hub-s">'+(c.period&&from?E(h12(from)+'–'+h12(to))+' · ':'')+c.sids.length+' boy'+(c.sids.length===1?'':'s')+'</span>',hBtn('yc','Edit class')); }).join('');
+  var msgs=num('#app [data-sx=msg] .n'), boys=realBoys(), gs={}; boys.forEach(function(b){ var g=String(b.grade==null?'':b.grade).trim(); if(g) gs[g]=1; });
+  var gl=Object.keys(gs).sort(function(a,b){ var x=a==='K'?0:Number(a)||99, y=b==='K'?0:Number(b)||99; return x-y; }), gt=gl.length?(gl.length===1?'Grade ':'Grades ')+(gl.length>1?gl.slice(0,-1).join(', ')+' and '+gl[gl.length-1]:gl[0]):'';
+  var c2=hRow('','<b>My lessons</b><br><span class="hub-s">Lessons you wrote</span>',hBtn('myles','Open'))
+    +hRow('','<b>Messages</b>'+(msgs?' '+hTag('yellow',msgs+' new'):'')+'<br><span class="hub-s">From boys and staff</span>',hBtn('msg','Read'));
+  var c3=hRow('','<b>'+boys.length+' boy'+(boys.length===1?'':'s')+(gt?' · '+E(gt):'')+'</b><br><span class="hub-s">The Head of School sets which boys you see. If a boy is missing, ask him.</span>','');
+  return '<div class="hub-g"><div class="hub-b"><h3 class="hub-k">My classes</h3>'+c1+'</div><div class="hub-b"><h3 class="hub-k">My work</h3>'+c2+'<h3 class="hub-k">What I can see</h3>'+c3+'</div></div>'; }
+function meHTML(){ var nm=String(S0().staffName||'').trim()||'My profile';
+  return '<div class="st-head"><div class="me-top"><span class="sh-av big" aria-hidden="true">'+E(initials())+'</span><div><h1>'+E(nm)+'</h1><p class="lead" style="margin:0">'+(S0().head?'Head of School':'Staff')+'</p></div></div><div class="st-acts" style="align-self:center"><button type="button" class="skx-btn" data-sh="out">Sign out</button></div></div>'
+    +'<div id="sh-hub" data-me="1"><div id="sh-me">'+meBody()+'</div></div>'; }   /* inside #sh-hub so it uses Today's box and row look; redrawHub leaves it to meBody */
 function hello(){ var h=new Date().getHours(), nm=''; try{ nm=String(S0().staffName||'').split(' ')[0]; }catch(e){} return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:''); }
 function S0(){ try{ return (typeof window.S==='object'&&window.S&&window.S.d)||(new Function('try{ return S&&S.d; }catch(e){ return null; }'))()||{}; }catch(e){ return {}; } }
 
@@ -744,7 +762,7 @@ function famOpen(){ var d=q('#sh-dlg'); if(!d){ d=document.createElement('div');
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-shfam]'); if(!b) return; e.preventDefault(); var d=q('#sh-dlg'); if(d) d.remove(); if(b.dataset.shfam!=='close') run(b.dataset.shfam); });
 function toast(m){ var t=document.createElement('div'); t.textContent=m; t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16202C;color:#fff;padding:10px 16px;border-radius:12px;font:700 14px system-ui,sans-serif;z-index:2147483600'; body().appendChild(t); setTimeout(function(){ t.remove(); },2600); }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-sh]'); if(!b) return; var a=b.dataset.sh; e.preventDefault();
-  if(a==='area'){ if(b.closest('#sh-top')){ ST.f='all'; TD.f='all'; } return area(b.dataset.v); } if(a==='do') return run(b.dataset.k); if(a==='back') return area(S.from||'today');
+  if(a==='area'){ if(b.closest('#sh-top')){ ST.f='all'; TD.f='all'; } return area(b.dataset.v); } if(a==='do') return run(b.dataset.k); if(a==='me') return area('me'); if(a==='back') return area(S.from||'today');
   if(a==='idle'||a==='needf'){ TD.f=a==='idle'?'none':'need'; TD.q=''; area('today'); after('#td-class',function(c){ c.scrollIntoView({block:'start'}); }); return; }
   if(a==='ndall'){ ND.all=true; return redrawNeeds(); }
   if(a==='tree'){ if(window.SF) window.SF.open(b.dataset.s,b.dataset.id); return; }
@@ -967,6 +985,13 @@ html body #app aside.skx-dr .sxpick button.on{background:#F3F4F6!important}
 #sh-hub .hub-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF0F3;font:500 14px/1.45 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}#sh-hub .hub-k+.hub-r{border-top:0}
 #sh-hub .hub-l{flex:none;width:86px;font-weight:700}#sh-hub .hub-m{flex:1;min-width:0}#sh-hub .hub-s{color:#4B5563}#sh-hub .hub-e{color:#4B5563;margin:4px 0 8px}
 #sh-hub .hub-nm{all:unset;cursor:pointer;font-weight:700;color:var(--sk-ink)}#sh-hub .hub-nm:hover{color:#1D4ED8}
+#sh-top .sh-av{order:3;flex:none;box-sizing:border-box;width:36px;height:36px;min-height:0;margin-left:8px;padding:0;border-radius:50%;border:1px solid var(--sk-line);background:#fff;color:var(--sk-ink);display:inline-flex;align-items:center;justify-content:center;font:700 13px/1 system-ui,'Segoe UI',sans-serif;cursor:pointer}
+#sh-top .sh-av:hover{background:#F3F4F6}
+#sh-top .sh-av.on{background:var(--sk-navy);border-color:var(--sk-navy);color:#fff}
+#sh-page .me-top{display:flex;align-items:center;gap:14px}
+#sh-page .sh-av.big{box-sizing:border-box;flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--sk-line);background:#fff;color:var(--sk-ink);display:inline-flex;align-items:center;justify-content:center;font:700 20px/1 system-ui,'Segoe UI',sans-serif}
+#sh-hub[data-me] .hub-g{margin-top:16px}
+@media (max-width:700px){html body #sh-top{flex-wrap:nowrap!important} html body #sh-top .brand{min-width:0;overflow:hidden;text-overflow:ellipsis} html body #sh-top .sh-av{order:2;margin-left:0} html body #sh-top #skx-keyb,html body #sh-top [data-sh=out]{padding:6px 10px!important;margin-right:0!important}}
 /* Today: the live class */
 html body #sh-page .td-now{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:10px 14px;margin:0 0 12px;font:500 14px/1.6 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 html body #sh-page .td-now .hub-s{color:#4B5563}html body #sh-page .td-now .skx-btn{margin-left:6px}
