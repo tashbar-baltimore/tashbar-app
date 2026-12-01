@@ -19,7 +19,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
      to the dark deep, then Everest dropped into the trench as a bar model. */
   L('SCI.LAND.L06.01', {
     band: 'E45', style: 'case', today: 'How big, how deep and how salty the ocean is',
-    hook: { kind: 'notice', pic: '🌊', m: { type: 'photo', id: 'open-sea-waves', file: 'open-sea-waves.webp', w: 1100, h: 726, alt: 'The open sea with waves, stretching far away' },
+    hook: { kind: 'notice', pic: '🌊', m: { type: 'photo', id: 'sci-land-plane-window-ocean', file: 'sci-land-plane-window-ocean.webp', w: 1100, h: 620, alt: 'A boy at an airplane window looks down at the endless blue ocean while his father smiles and points', cap: 'Nosson’s flight over the sea' },
       t: 'Nosson flies to Eretz Yisroel. For hours, he sees only blue.',
       q: 'Is the whole world water?',
       pay: 'Not all, but most: about *7 of every 10* parts are ocean.' },
@@ -32,7 +32,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Sea water is *salty*: two big spoonfuls in a liter.', m: { type: 'photo', id: 'salt-crystals', cap: 'Salt crystals, very close up' } }
     ],
     play: [
-      { type: 'sequence', q: 'Abba tells Nosson what lies under the plane. The sea gets deeper and darker.',
+      { type: 'sequence', m: { type: 'photo', id: 'sci-land-ocean-depth-cutaway', file: 'sci-land-ocean-depth-cutaway.webp', w: 1100, h: 620, alt: 'A side view of the ocean from a sandy shore down to a deep dark trench, with a snowy mountain on the land', cap: 'The sea from the shore down' }, q: 'Abba tells Nosson what lies under the plane. The sea gets deeper and darker.',
         steps: [
           { pic: 'sandy-beach-and-sea', cap: 'The beach: wade right in', why: 'Near the shore, the water is shallow.' },
           { pic: 'coral-reef-with-fish', cap: 'A bright coral reef', why: 'Reefs grow where light reaches the sea floor.' },
@@ -104,7 +104,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* .03 Groundwater: story, Yaakov at Saba's old well on the moshav. Big moment: the dry summer on the balance (how much deeper to dig). */
   L('SCI.LAND.L06.03', {
     band: 'E45', style: 'story', today: 'Find the water hidden under the ground',
-    hook: { kind: 'mystery', pic: '🪣', m: { type: 'photo', id: 'round-stone-well', file: 'round-stone-well.webp', w: 1100, h: 732, alt: 'An old round well built of stones, in the grass' },
+    hook: { kind: 'mystery', pic: '🪣', m: { type: 'photo', id: 'sci-land-saba-moshav-well', file: 'sci-land-saba-moshav-well.webp', w: 1100, h: 620, alt: 'A boy and his Saba pull a full bucket of water up from an old stone well on a dry golden hillside', cap: 'Saba’s old well' },
       t: 'Saba’s old well stands far from any river. Yet it is full.',
       q: 'Where does its water come from?',
       pay: 'From *under the ground*. Rain soaks down and waits there.' },
@@ -165,7 +165,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'A *dripping tap* wastes many buckets a week.', m: { type: 'photo', id: 'dripping-tap', cap: 'One small drip, every few seconds' } }
     ],
     play: [
-      { type: 'graph', kind: 'bar', title: 'Buckets saved in 4 days', cats: ['Fixed drip', 'Tap off', 'Short showers'], data: [8, 4, 6], scale: 2, max: 8, label: 'buckets', source: 'none',
+      { type: 'graph', m: { type: 'photo', id: 'sci-land-family-water-week', file: 'sci-land-family-water-week.webp', w: 1100, h: 620, alt: 'A busy family kitchen: Abba fixes a dripping pipe over a bucket, boys turn off the tap and fill the dishwasher, and blue buckets stand ready', cap: 'The family’s water week' }, kind: 'bar', title: 'Buckets saved in 4 days', cats: ['Fixed drip', 'Tap off', 'Short showers'], data: [8, 4, 6], scale: 2, max: 8, label: 'buckets', source: 'none',
         q: 'Refael checks 4 days. The fixed drip saved 2 buckets each day. Tap off saved 1 bucket each day. In all, three brothers each saved 2 by short showers.',
         say: 'Work out each total. Then build the bar graph.',
         how: ['A day number times 4 days gives the total.', 'For the showers, add one amount for each brother.'],
