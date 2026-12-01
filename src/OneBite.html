@@ -336,6 +336,12 @@ function dress(p){ const app=document.getElementById('app'), play=app&&app.query
   if(it.phase==='practice'){ const okN=p.results.filter((r,k)=>r&&r.ok&&r.first&&p.items[k]&&p.items[k].phase==='practice').length;
     if(okN>=2){ const card=play.querySelector('.qcard'); if(card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
       if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 Need the steps?</button>'); } } }
+  /* KIT-WISHLIST 32 (Show me: question first): on a phone, a Show me question opens with its question and answers in view; the
+     "How to do it" box waits behind its button instead of filling half the screen above them. */
+  if(it.phase==='check'){ let narrow=false; try{ narrow=window.matchMedia('(max-width: 700px)').matches; }catch(e){}
+    const card=play.querySelector('.qcard');
+    if(narrow&&card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
+      if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 How to do it</button>'); } }
   if(p.fb&&!p.fb.ok&&it.phase!=='check'&&p.tries>=2){ const card=play.querySelector('.qcard'); if(card&&!card.querySelector('.ob-rescue')){ const L=howLines(it.h||it.how).slice(0,4);
     if(L.length){ const k=Math.min(p.ob.rk||0,L.length-1);
       card.insertAdjacentHTML('beforeend','<div class="ob-rescue" role="status"><b>One small step at a time</b><ol>'+L.slice(0,k+1).map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(k<L.length-1?'<button type="button" class="'+LKC()+'" data-ob="rstep">Next small step</button>':'<p class="ob-meta">Now try it.</p>')+'</div>'); } } } }
@@ -646,6 +652,8 @@ body.ob-on .play.ob-play .phero, body.ob-on .play.ob-play .trail, body.ob-on .pl
 body.ob-on .play.ob-play .tbnudge, body.ob-on .play.ob-play .lf-help, body.ob-on .play.ob-play .keys, body.ob-on .play.ob-play .bossname, body.ob-on .play.ob-play .bosshp{ display:none !important; }
 body.ob-on.lf-on .play.ob-play .qcard .how, body.ob-on .play.ob-play .qcard .how{ display:block !important; }
 body.ob-on .play.ob-play .qcard.ob-fold .how{ display:none !important; }
+/* KIT-WISHLIST 32: on a phone, a question with a reading passage shows the question and its answers first; the passage follows right under them. */
+@media (max-width:700px){ body.ob-on .play.ob-play .stage.withp > .qcard{ order:-1; } }
 .ob-peek{ display:block; margin:0 0 10px; background:#EEF3FD; color:#2A55B0; border:2px solid #C9D7F5; border-radius:999px; padding:8px 16px; font-weight:800; font-size:16px; cursor:pointer; min-height:44px; font-family:inherit; }
 .ob-rescue{ margin-top:12px; background:#FFF8E6; border:2px solid #F2D58A; border-radius:16px; padding:12px 14px; font-size:17px; line-height:1.45; } .ob-rescue ol{ margin:6px 0 0 20px; padding:0; }
 body.ob-on.ob-b-K1 .play.ob-play .qtext{ font-size:26px !important; } body.ob-on.ob-b-B23 .play.ob-play .qtext{ font-size:22px !important; } body.ob-on.ob-b-E45 .play.ob-play .qtext, body.ob-on.ob-b-M68 .play.ob-play .qtext{ font-size:22px !important; line-height:1.35; }   /* master prompt 4.4: a Grade 4-8 check question no longer pushes its How to do it box off a Chromebook screen */
