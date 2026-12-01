@@ -44,6 +44,8 @@ fs.mkdirSync(OUT, { recursive: true });
       if (st.key !== last) { last = st.key; n++; await pg.waitForTimeout(450); await pg.screenshot({ path: path.join(OUT, id + '-' + String(n).padStart(2, '0') + '-' + st.stg + '.png') }); }
       const res = await pg.evaluate(async () => {
         const sleep = ms => new Promise(r => setTimeout(r, ms)); const a = window.__aud, p = A.play, st = p.ob.stage;
+        if (st === 'your' && p.ob.kit && p.ob.kit.help && p.ob.kit.help.length && !p.ob.kit.helped && !p.ob.kit.s.over) { const hb = document.querySelector('#app [data-ob=khelp]');   /* a flow's help card (KIT-WISHLIST 31): open it once so the pictures show it */
+          if (hb) { p.ob.kit.helped = 1; hb.click(); a.taps++; a.next++; await sleep(5); return 'help'; } }
         if (st === 'do' || st === 'your' || (st === 'learn' && p.ob.kit)) { const x = window.__obkStep(false); if (/^(book opening)$/.test(x)) { await sleep(60); return x; } a.taps++; if (x === 'next') a.next++; else a.think++; await sleep(5); return x; }
         if (st !== 'q') { const opt = document.querySelector('#app [data-ob=rpick]:not([disabled]), #app [data-ob=hpick]:not([disabled]), #app [data-ob=wpick]:not([disabled])');
           if (opt) { const q = (p.ob.bite.ready || [])[p.ob.ri]; let el = opt; if (opt.dataset.ob === 'rpick' && q) el = document.querySelector('#app [data-ob=rpick][data-k="' + q.o.indexOf(q.a) + '"]') || opt;
