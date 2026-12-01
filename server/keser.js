@@ -67,6 +67,7 @@ const HOUSES = ['torah', 'malchus', 'kehuna'];   /* Keser Torah, Keser Malchus, 
 const GEMS = { right: 1, lesson: 10, dailyGoal: 10, chest: 50, streak3: 10, streak5: 25 }, GEMS_PER_POINT = 1000, GOAL_LESSONS = 3, CHEST_DAYS = 4;
 const CROWNS = ['gold', 'rose', 'pearl', 'sapphire', 'emerald', 'amethyst', 'ruby'];
 const START = 'start';
+let pointSeq = 0;   /* orders addings made in the same millisecond */
 const POINT_STEPS = [1, 5, 10], POINT_TAPS_A_DAY = 300, POINT_LIST = 20, POINT_LIST_DAYS = 14;   /* the House Points app */
 const MAX_STEPS = 60;
 
@@ -245,7 +246,7 @@ async function housePoints(db) { const houses = { torah: 0, malchus: 0, kehuna: 
 /* the House Points app's list: the latest addings (two weeks), newest first; who added them is shown only to staff */
 async function pointList(db, s) {
   const rows = []; (await db.collection('pointlog').where('at', '>=', now() - POINT_LIST_DAYS * 864e5).get()).forEach(d => rows.push(Object.assign({ id: d.id }, d.data())));
-  return rows.sort((a, b) => b.at - a.at).slice(0, POINT_LIST).map(r => ({ id: r.id, house: r.house, n: r.n, name: r.byName || '', at: r.at, undone: r.undone === true,
+  const ord = r => r.ord || r.at * 1000; return rows.sort((a, b) => ord(b) - ord(a)).slice(0, POINT_LIST).map(r => ({ id: r.id, house: r.house, n: r.n, name: r.byName || '', at: r.at, undone: r.undone === true,
     mine: r.by === s.id, canUndo: r.undone !== true && (r.by === s.id || s.role === 'lead') })); }
 
 /* ---------- the calls ---------- */
@@ -331,7 +332,7 @@ const STAFF = {
     const v = await db.runTransaction(async tx => { const [t, c] = await tx.getAll(tref, cref); const td = t.exists ? t.data() : {}, cn = c.exists ? c.data().n || 0 : 0;
       if (cn >= POINT_TAPS_A_DAY) return { many: true };
       tx.set(cref, { n: cn + 1 }); tx.set(tref, { [house]: Math.max(0, Math.floor(Number(td[house]) || 0)) + n }, { merge: true });
-      tx.set(lref, { house, n, by: s.id, byName: s.who.name || '', at: now(), undone: false }); return { ok: true }; });
+      const at = now(); tx.set(lref, { house, n, by: s.id, byName: s.who.name || '', at, ord: at * 1000 + (pointSeq++ % 1000), undone: false }); return { ok: true }; });
     if (v.many) no('That is a lot of points for one day. Try again tomorrow.');
     return { added: { id, house, n }, houses: await housePoints(db), list: await pointList(db, s) }; },
   async undoPoints(db, ip, token, id) { const s = await session(db, token, 'staff');
