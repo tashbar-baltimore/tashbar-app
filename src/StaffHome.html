@@ -303,7 +303,7 @@ var A={
 };
 var AREAS=[['home','🏠','Home'],['students','🧑‍🎓','Students'],['today','📅','Today'],['curriculum','🌳','Teach'],['reports','📊','Reports'],['school','🏫','School']];
 var PAGE={
- curriculum:{t:'What we teach',lead:'Every skill we teach, by subject and grade, and where your boys are.',more:['lib','dept','myles','cmap','lk','map']}
+ curriculum:{t:'Teach',lead:'Find what to teach, see where your boys are, and give it to them.',more:['lib','dept','myles','cmap','lk','map']}
 };
 var S={area:'home', from:'home'};
 function body(){ return document.body; }
@@ -331,15 +331,19 @@ function whereHTML(){ return '<h3 class="sh-wh">Where everything is</h3><div cla
 function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar'); if(bar&&p.contains(bar)) body().appendChild(bar);   /* keep the search bar: a redraw must not throw it away */
   setMode(true,false); var h='';
   if(S.area==='home'){
-    h+='<div class="hello">'+E(hello())+'</div><h1>Today’s to-do</h1><div id="sh-find"></div>'+bigHTML()+needsHTML(3);
+    h+='<div class="hello">'+E(hello())+'</div><h1>Today’s to-do</h1><div id="sh-find"></div>'+bigHTML()+'<div id="sh-hub">'+hubHTML()+'</div>'+needsHTML(3);   /* Moshe 2026-11-30: Home as a hub (docs/STAFF-LOOK-PLAN.md); everything that was here stays */
   } else if(S.area==='students'){ h=studentsHTML();
   } else if(S.area==='today'){ h=todayHTML();
   } else if(S.area==='reports'){ h=reportHTML();
   } else if(S.area==='school'){ h=schoolHTML();
   } else if(S.area==='curriculum'&&window.TEACH){ var P0=PAGE.curriculum;   /* HoS 2026-11-21 simplify step 5: ONE view (StaffTeach.html) + See what the kids see; the other tools are a plain list under it */
-    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+btn('see','shb')+'</div></div>'+window.TEACH.html()+toolList('Other curriculum tools',P0.more);
+    /* Moshe 2026-12-01 (Teach redo, mock-up v1): Assign work, Library and "Play any lesson as a boy" on top; the old tool list becomes three side boxes (Lessons, Maps, Departments), every tool kept */
+    var tb=function(k,t){ return A[k]?'<button type="button" class="shb" data-sh="do" data-k="'+k+'"'+hid(k)+'>'+E(t)+'</button>':''; };
+    var box=function(t,p,ks){ var l=toolList('',ks); return l?'<div class="wt-card"><h3>'+E(t)+'</h3><p>'+E(p)+'</p>'+l.replace(/^<h3 class="sh-tl"><\/h3>/,'')+'</div>':''; };
+    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+tb('yc','Assign work')+tb('lib','Library')+tb('see','Play any lesson as a boy')+'</div></div>'
+      +window.TEACH.html(box('Lessons','Find, write and give out lessons.',['lib','myles'])+box('Maps','The whole curriculum at a glance.',['map','cmap','lk'])+box('Departments','For department heads.',['dept']));
   } else { var P=PAGE.curriculum; h+='<h1>'+E(P.t)+'</h1><p class="lead">'+E(P.lead)+'</p>'+toolList('Curriculum tools',['see','tree'].concat(P.more)); }   /* only if StaffTeach.html did not load */
-  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='home'||S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='home'||S.area==='today') loadNeeds(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
+  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='home'||S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='home'||S.area==='today') loadNeeds(false); if(S.area==='home'||S.area==='today') loadHub(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
 function num(sel){ var e=q(sel); if(!e) return 0; var m=String(e.textContent||'').match(/(\d+)/g); return m?Number(m[m.length-1]):0; }
 
 /* ================= MY CLASS: one "Show" choice for Students, Today and Reports. It is the staff screen's own class/group choice
@@ -397,7 +401,54 @@ function needRows(){ var r=[], boys=realBoys().filter(function(b){ return inG(b.
 function needsHTML(max){ var r=needRows(), known=!!S0().boys, g=grpLabel(), more=max&&r.length>max?r.length-max:0; if(max) r=r.slice(0,max);
   return '<div id="sh-needs"><h2>👉 Needs me today'+(g?' <small>· '+E(g)+'</small>':'')+'</h2>'+(r.length?r.map(function(x){ return '<div class="nd'+(x.hot?' hot':'')+'"><i>'+x.ic+'</i><span><b>'+x.t+'</b><small>'+x.s+'</small>'+(x.q?'<small class="sh-q"><b>?</b> '+E(x.q)+'</small>':'')+'</span><button type="button" class="go" '+x.act+'>'+E(x.go)+' →</button></div>'; }).join('')+(more?'<div class="nd-more"><button type="button" data-sh="area" data-v="today">'+more+' more on Today →</button></div>':'')
     :(known?'<div class="okk">✅ All caught up. Nothing needs you right now.</div>':'<div class="nd"><i>⏳</i><span><b>Loading the boys…</b><small>This takes a few seconds.</small></span></div>'))+'</div>'; }
-function redrawNeeds(){ var n=q('#sh-needs'); if(!n) return; var t=document.createElement('div'); t.innerHTML=needsHTML(S.area==='home'?3:0); if(t.firstChild.innerHTML!==n.innerHTML) n.replaceWith(t.firstChild); }
+/* ================= HOME AS A HUB (Moshe 2026-11-30, mock-up approved): "At a glance" (a card per tab with a live number), "My day"
+   (his classes, their times, what is assigned), and Messages / To check / Wins this week / Coming up. Only adds; every button that
+   was on Home stays. Each card opens its tab; each row opens the feature it names. Tags are the Color key's. ================= */
+var HUB={yc:null,rp:null,at:0,busy:false};
+function loadHub(force){ var t=tok(); if(!t||HUB.busy||(!force&&HUB.at&&Date.now()-HUB.at<300000)) return; HUB.busy=true;
+  Promise.all([srv('ycMine',[t]).catch(function(){ return null; }),srv('sgMapReport',[t,7]).catch(function(){ return null; })])
+   .then(function(r){ HUB.yc=r[0]; HUB.rp=r[1]; HUB.at=Date.now(); HUB.busy=false; redrawHub(); }); }
+function hTag(c,t){ return '<span class="skx-tag skx-'+c+'">'+E(t)+'</span>'; }
+function hCard(area,title,n,small,tags){ return '<button type="button" class="hub-c" data-sh="area" data-v="'+area+'"><span class="hub-h">'+E(title)+'<i>›</i></span><span class="hub-n">'+n+'</span>'+(small?'<small>'+small+'</small>':'')+'<span class="hub-t">'+(tags||'')+'</span></button>'; }
+function hRow(left,mid,btn){ return '<div class="hub-r">'+(left!==''?'<span class="hub-l">'+(left||'')+'</span>':'')+'<span class="hub-m">'+mid+'</span>'+(btn||'')+'</div>'; }
+function hBtn(k,t){ return A[k]&&avail(k)?'<button type="button" data-sh="do" data-k="'+k+'">'+E(t)+'</button>':''; }
+function h12(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); if(!m) return ''; return (((+m[1]+11)%12)+1)+':'+m[2]; }
+function hubHTML(){ var boys=realBoys().filter(function(b){ return inG(b.id); }), n=boys.length, now=Date.now();
+  var T={}, X=todayData(); ((X&&X.boys)||[]).forEach(function(x){ T[x.id]=x; });
+  var N=nowData(), stuck=((N&&N.list)||[]).filter(function(x){ return x.kind!=='idle'&&inG(x.sid); }).length;
+  var working=boys.filter(function(b){ var t=T[b.id]; return t&&t.last&&now-t.last<10*60000; }).length;
+  var nl=boys.filter(function(b){ var C=cellsOf(b.id); return !(C.MATH&&C.MATH.level)&&!(C.READ&&C.READ.level); }).length;
+  var Y=HUB.yc, cls=(Y&&Y.classes)||[], aft=cls.filter(function(c){ return c.period; }), dayOn=Y&&Y.settings&&(Y.settings.days||[]).indexOf(Y.dow)>=0;
+  var asgToday=function(c){ return (c.assigned||[]).filter(function(a){ return a.date===Y.today; }); };
+  var withWork=aft.filter(function(c){ return asgToday(c).length; }).length;
+  var R=HUB.rp, rb=((R&&R.boys)||[]).filter(function(b){ return inG(b.id); }), steps=0, still=0; rb.forEach(function(b){ steps+=b.steps.length; if(!b.steps.length) still++; });
+  var store=num('#app [data-sy=open] .n')||(ND.store&&ND.store.waiting?ND.store.waiting.length:0), gr=num('#giBtn b');
+  var h='<h3 class="hub-k">At a glance</h3><div class="hub-cards">'
+   +hCard('today','Today',X?working+' <small>of '+n+' working</small>':'…','',(X?hTag('blue',working+' working now'):'')+(stuck?hTag('red',stuck+' need help'):''))
+   +hCard('students','Students',S0().boys?nl:'…','boys with no level yet',nl?hTag('yellow','Waiting on you'):hTag('green','Every boy has a level'))
+   +hCard('curriculum','Teach',Y?withWork+' <small>of '+aft.length+'</small>':'…','afternoon classes with work today',Y&&aft.length>withWork&&dayOn?hTag('yellow',(aft.length-withWork)+' nothing assigned'):'')
+   +hCard('reports','Reports',R?steps:'…','steps climbed this week',R&&still?hTag('gray',still+' not moving'):'')
+   +(avail('store')||avail('staff')?hCard('school','School',store+gr,'store orders and grades to confirm',store+gr?hTag('yellow','Waiting on you'):''):'')+'</div>';
+  /* My day */
+  var md=''; if(!Y) md='<p class="hub-e">Loading your classes…</p>'; else if(!cls.length) md='<p class="hub-e">You have no classes yet.</p>'+hBtn('mycls','Make a class');
+  else { var P=(Y.settings&&Y.settings.periods)||{}, order={T1:1,T2:2,'':3};
+    md=cls.slice().sort(function(a,b){ return order[a.period||'']-order[b.period||'']; }).map(function(c){ var p=P[c.period]||{}, tt=c.today||{}, from=tt.from||c.from||p.from, to=tt.to||c.to||p.to, a=asgToday(c), nm=[];
+      a.forEach(function(x){ (x.skills||[]).forEach(function(k){ nm.push((x.names&&x.names[k])||skName(k)); }); });
+      var st=!c.period?'<span class="hub-s">Not in the afternoon</span>':!dayOn?'<span class="hub-s">No Teacher Time today</span>':a.length?hTag('green','Assigned')+' <span class="hub-s">'+E(nm.slice(0,3).join(', '))+(nm.length>3?' +'+(nm.length-3):'')+'</span>':hTag('yellow','Nothing assigned');
+      return hRow(c.period&&from?E(h12(from)+'–'+h12(to)):null,' <b>'+E(c.name)+'</b> <span class="hub-s">· '+c.sids.length+' boy'+(c.sids.length===1?'':'s')+'</span><br>'+st,c.period&&dayOn&&!a.length?hBtn('yc','Assign work'):''); }).join('');
+    var is=P.IS; if(is&&dayOn) md+=hRow(E(h12(is.from)+'–'+h12(is.to)),'<b>Independent Study</b><br><span class="hub-s">Each boy’s own list</span>',hBtn('yc','The lists')); }
+  /* Messages, To check, Wins, Coming up */
+  var msgs=num('#app [data-sx=msg] .n'), rp=ND.rep&&ND.rep.reports?ND.rep.reports.length:0, DK=spd('desk'), picks=DK&&DK.picks?DK.picks.filter(function(p){ return !p.done&&inG(p.sid); }).length:0;
+  var side='<h3 class="hub-k">Messages</h3>'+hRow('',msgs?hTag('yellow',msgs+' new')+' <span class="hub-s">from boys or staff</span>':'<span class="hub-s">No new messages.</span>',hBtn('msg','Read'));
+  side+='<h3 class="hub-k">To check</h3>'+hRow('','Writing pieces the boys sent',hBtn('cw','Open'))+(picks?hRow('',hTag('yellow',String(picks))+' picked lessons not done yet',hBtn('picks','See')):'')+(rp?hRow('',hTag('yellow',String(rp))+' problem reports about a lesson',hBtn('rep','See')):'');
+  var wins=rb.filter(function(b){ return b.steps.length; }).sort(function(a,b){ return b.steps.length-a.steps.length; }).slice(0,3);
+  side+='<h3 class="hub-k">Wins this week</h3>'+(R?(wins.length?wins.map(function(b){ return hRow('',hTag('green','Done')+' <button type="button" class="hub-nm" data-shb="'+E(b.id)+'">'+E(b.name)+'</button> <span class="hub-s">climbed '+b.steps.length+' step'+(b.steps.length===1?'':'s')+'</span>'); }).join(''):'<p class="hub-e">No steps climbed yet this week.</p>'):'<p class="hub-e">Loading…</p>');
+  var RD=spd('ready'), ready=RD&&RD.ready?Object.keys(RD.ready.filter(function(x){ return inG(x.sid); }).reduce(function(o,x){ o[x.sid]=1; return o; },{})).length:0;
+  side+='<h3 class="hub-k">Coming up</h3>'+hRow('','This week: the Parsha, the Chumash page and each boy’s week',hBtn('wk','Open'))+(ready?hRow('',hTag('yellow',String(ready))+' ready for a level bechina',hBtn('ready','See')):'');
+  return h+'<div class="hub-g"><div class="hub-b"><h3 class="hub-k">My day</h3>'+md+'</div><div class="hub-b">'+side+'</div></div>'; }
+function redrawHub(){ if(S.area==='today'&&q('#td-body')&&!q('.td-now')&&HUB.yc) drawToday(); var x=q('#sh-hub'); if(!x||S.area!=='home') return; var html=hubHTML(); if(x.innerHTML!==html) x.innerHTML=html; }
+setInterval(function(){ if(S.area==='home'&&!document.hidden){ loadHub(false); redrawHub(); } },60000);
+function redrawNeeds(){ redrawHub(); var n=q('#sh-needs'); if(!n) return; var t=document.createElement('div'); t.innerHTML=needsHTML(S.area==='home'?3:0); if(t.firstChild.innerHTML!==n.innerHTML) n.replaceWith(t.firstChild); }
 setInterval(function(){ if((S.area==='home'||S.area==='today')&&body().classList.contains('sh-page')) redrawNeeds(); },3000);
 function hello(){ var h=new Date().getHours(), nm=''; try{ nm=String(S0().staffName||'').split(' ')[0]; }catch(e){} return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:''); }
 function S0(){ try{ return (typeof window.S==='object'&&window.S&&window.S.d)||(new Function('try{ return S&&S.d; }catch(e){ return null; }'))()||{}; }catch(e){ return {}; } }
@@ -469,7 +520,7 @@ document.addEventListener('input',function(e){ if(e.target&&e.target.id==='st-q'
 document.addEventListener('change',function(e){ if(e.target&&e.target.id==='st-g'){ ST.g=e.target.value; drawStudents(); } });
 
 /* ================= TODAY: what is happening right now (sgToday + sgNow, refreshed every minute while open) ================= */
-var TD={today:null,now:null,f:'all',q:'',at:0,timer:0};
+var TD={today:null,now:null,f:'all',q:'',at:0,timer:0,v:'cards'};
 var NOWW={stuck:['🆘','Stuck',function(n){ return n+' misses in a row'; }],checkin:['🧱','Failed the check again',function(n){ return n+' check misses today'; }],guess:['⚡','Guessing',function(n){ return n+' of his last 6 answers in under 2 seconds'; }],idle:['💤','Stopped working',function(n){ return 'no answer for '+n+' minutes'; }]};
 function skName(id){ var d=S0(); var x=d&&d.names&&d.names[id]; return x?x[0]:(KM.names&&KM.names[id])||(id||''); }
 function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'; }
@@ -480,22 +531,38 @@ function todayHTML(){ var d=new Date(), day=d.toLocaleDateString(undefined,{week
   return '<div class="st-head"><div><h1>Today</h1><p class="why">Who is working now and who is stuck, and start a class lesson.</p><p class="lead" style="margin:0">'+E(day)+' · <span id="td-at">loading…</span></p></div><div class="st-acts">'+btn('start','shb')+btn('yc','shb alt')+btn('msg','shb alt')+btn('points','shb alt')+grpSlot()+'</div></div>'
    +'<div id="td-body"><div class="st-empty">Loading today…</div></div>'
    +toolList('More for today',['yc','groups','wk','now','picks']); }
+/* Today as the live class screen (Moshe 2026-11-30, mock-up approved): the class happening now on top, a card per boy
+   (status tag, what he is doing, Help him for a stuck boy), filters with counts. The old list is one tap away (List). */
+var TDK=['red','blue','green','gray'], TDL=['Needs help','Working now','Done today','Not started'];
+function boyCardHTML(x,nd){ var m=(x.t.mastered||0)+(x.t.kMastered||0), w=nd&&NOWW[nd.kind];
+  var line=w?E(w[1])+': '+E(w[2](nd.n))+(nd.skill?' on “'+E(skName(nd.skill))+'”':''):x.a?x.a+' answers · '+Math.round(100*x.r/x.a)+'% right':'No answers yet today';
+  return '<div class="td-bc'+(x.st===0?' hot':'')+'"><button type="button" class="nmb" data-shb="'+E(x.b.id)+'">'+E(x.b.name)+'</button><small>'+line+(x.t.last?' · '+E(ago(x.t.last)):'')+'</small>'
+   +'<span class="td-bt"><span class="skx-tag skx-'+TDK[x.st]+'">'+TDL[x.st]+'</span>'+(m?'<span class="skx-tag skx-green">'+m+' mastered</span>':'')+'</span>'
+   +'<button type="button" class="td-go" data-shb="'+E(x.b.id)+'">'+(x.st===0?'Help him':'Open')+'</button></div>'; }
+function nowClassHTML(){ var Y=HUB.yc; if(!Y||!Y.classes) return ''; var P=(Y.settings&&Y.settings.periods)||{}, d=new Date(), mins=d.getHours()*60+d.getMinutes(), dayOn=(Y.settings.days||[]).indexOf(Y.dow)>=0;
+  var mm=function(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); return m?+m[1]*60+(+m[2]):-1; };
+  var c=dayOn?Y.classes.filter(function(c){ var p=P[c.period]||{}, tt=c.today||{}, f=mm(tt.from||c.from||p.from), t=mm(tt.to||c.to||p.to); return c.period&&f>=0&&mins>=f&&mins<t; })[0]:null;
+  if(!c) return '<div class="td-now"><b>No class right now.</b> <span class="hub-s">Your classes and their times are on Home, under My day.</span></div>';
+  var p=P[c.period]||{}, tt=c.today||{}, nm=[]; (c.assigned||[]).filter(function(a){ return a.date===Y.today; }).forEach(function(a){ (a.skills||[]).forEach(function(k){ nm.push((a.names&&a.names[k])||skName(k)); }); });
+  return '<div class="td-now"><span class="skx-tag skx-blue">Now · '+E(h12(tt.from||c.from||p.from)+'–'+h12(tt.to||c.to||p.to))+'</span> <b>'+E(c.name)+'</b> <span class="hub-s">· '+c.sids.length+' boys · '+(nm.length?'Assigned today: '+E(nm.join(', ')):'Nothing assigned today')+'</span>'+(nm.length?'':' <button type="button" data-sh="do" data-k="yc">Assign work</button>')+'</div>'; }
 function drawToday(){ var B=q('#td-body'); if(!B) return; var at=q('#td-at'); if(at) at.textContent=TD.at?'updated '+new Date(TD.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'loading…';
   var d=S0(), boys=(d.boys||[]).filter(function(b){ return !b.test&&inG(b.id); }), T={}; ((TD.today&&TD.today.boys)||[]).forEach(function(x){ T[x.id]=x; });
   var need=((TD.now&&TD.now.list)||[]).filter(function(x){ return x.kind!=='idle'; }), idle=((TD.now&&TD.now.list)||[]).filter(function(x){ return x.kind==='idle'; }), needIx={}; need.forEach(function(x){ needIx[x.sid]=x; });
   var now=Date.now(), working=0, worked=0, ms=0, ans=0, ok=0; boys.forEach(function(b){ var t=T[b.id]; if(!t) return; var a=(t.answers||0)+(t.kAnswers||0); if(a) worked++; if(t.last&&now-t.last<10*60000) working++; ms+=(t.mastered||0)+(t.kMastered||0); ans+=a; ok+=(t.right||0)+(t.kRight||0); });
   var h='<div class="td-nums"><div class="td-num"><b>'+working+'</b><span>working right now</span></div><div class="td-num"><b>'+worked+' <small style="font-size:16px;color:#5B6676">of '+boys.length+'</small></b><span>worked today</span></div><div class="td-num"><b>'+(boys.length-worked)+'</b><span>not started yet</span></div><div class="td-num"><b>'+ms+'</b><span>skills mastered today</span></div><div class="td-num"><b>'+(ans?Math.round(100*ok/ans)+'%':'–')+'</b><span>answers right</span></div></div>';
+  var CNT=[0,0,0,0]; h=nowClassHTML()+h;   /* Moshe 2026-11-30: Today as the live class screen (only adds) */
   var rows=boys.map(function(b){ var t=T[b.id]||{}, a=(t.answers||0)+(t.kAnswers||0), r=(t.right||0)+(t.kRight||0), live=t.last&&now-t.last<10*60000, st=needIx[b.id]?0:live?1:a?2:3;
       return {b:b,t:t,a:a,r:r,st:st}; })
-    .filter(function(x){ var qq=TD.q.trim().toLowerCase(); if(qq&&String(x.b.name).toLowerCase().indexOf(qq)<0) return false; return TD.f==='all'||(TD.f==='live'&&x.st<=1)||(TD.f==='none'&&x.st===3); })
+    .filter(function(x){ CNT[x.st]++; var qq=TD.q.trim().toLowerCase(); if(qq&&String(x.b.name).toLowerCase().indexOf(qq)<0) return false; return TD.f==='all'||(TD.f==='live'&&x.st<=1)||(TD.f==='none'&&x.st===3)||(TD.f==='need'&&x.st===0)||(TD.f==='done'&&x.st===2); })
     .sort(function(x,y){ return x.st-y.st||String(x.b.name).localeCompare(y.b.name); });
   var COL=['#C8402F','#178A5E','#2F5BD3','#A7B0BF'], LBL=['needs you','working now','worked today','not started'];
-  h+='<div class="td-card" id="td-class"><h2>👦 The class today</h2><div class="st-tools"><input id="td-q" type="search" placeholder="Search by name…" value="'+E(TD.q)+'"><button type="button" class="chip'+(TD.f==='all'?' on':'')+'" data-td="f" data-v="all">Everyone</button><button type="button" class="chip'+(TD.f==='live'?' on':'')+'" data-td="f" data-v="live">Working now</button><button type="button" class="chip'+(TD.f==='none'?' on':'')+'" data-td="f" data-v="none">Not started</button></div>'
-    +(rows.length?rows.map(function(x){ return '<div class="td-row"><span class="td-dot" style="background:'+COL[x.st]+'" title="'+LBL[x.st]+'"></span><span><button type="button" class="nmb" data-shb="'+E(x.b.id)+'">'+E(x.b.name)+'</button><small>'+LBL[x.st]+(x.t.last?' · '+E(ago(x.t.last)):'')+'</small></span><span class="td-stat">'+(x.a?x.a+' answers · '+Math.round(100*x.r/x.a)+'% right':'No answers yet')+'</span><span class="td-stat">'+(((x.t.mastered||0)+(x.t.kMastered||0))?'⭐ '+((x.t.mastered||0)+(x.t.kMastered||0))+' mastered today':'')+'</span><button type="button" data-shb="'+E(x.b.id)+'">Open ›</button></div>'; }).join(''):'<div class="st-empty">'+(boys.length?'No boy matches.':'No students yet.')+'</div>')+'</div>';
+  h+='<div class="td-card" id="td-class"><h2>👦 The class today</h2><div class="st-tools"><input id="td-q" type="search" placeholder="Search by name…" value="'+E(TD.q)+'">'+[['all','Everyone',CNT[0]+CNT[1]+CNT[2]+CNT[3]],['need','Needs help',CNT[0]],['live','Working now',CNT[0]+CNT[1]],['done','Done today',CNT[2]],['none','Not started',CNT[3]]].map(function(c){ return '<button type="button" class="chip'+(TD.f===c[0]?' on':'')+'" data-td="f" data-v="'+c[0]+'">'+c[1]+' <em>'+c[2]+'</em></button>'; }).join('')+'<span class="td-vw">'+[['cards','Cards'],['list','List']].map(function(v){ return '<button type="button" class="chip'+(TD.v===v[0]?' on':'')+'" data-td="v" data-v="'+v[0]+'">'+v[1]+'</button>'; }).join('')+'</span></div>'
+    +(rows.length&&TD.v==='cards'?'<div class="td-cards">'+rows.map(function(x){ return boyCardHTML(x,needIx[x.b.id]); }).join('')+'</div>':rows.length?rows.map(function(x){ return '<div class="td-row"><span class="td-dot" style="background:'+COL[x.st]+'" title="'+LBL[x.st]+'"></span><span><button type="button" class="nmb" data-shb="'+E(x.b.id)+'">'+E(x.b.name)+'</button><small>'+LBL[x.st]+(x.t.last?' · '+E(ago(x.t.last)):'')+'</small></span><span class="td-stat">'+(x.a?x.a+' answers · '+Math.round(100*x.r/x.a)+'% right':'No answers yet')+'</span><span class="td-stat">'+(((x.t.mastered||0)+(x.t.kMastered||0))?'⭐ '+((x.t.mastered||0)+(x.t.kMastered||0))+' mastered today':'')+'</span><button type="button" data-shb="'+E(x.b.id)+'">Open ›</button></div>'; }).join(''):'<div class="st-empty">'+(boys.length?'No boy matches.':'No students yet.')+'</div>')+'</div>';
   B.innerHTML=h; }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-td]'); if(!b) return; e.preventDefault(); var a=b.dataset.td;
   if(a==='open') return boyOpen(b.dataset.id);
-  if(a==='f'){ TD.f=b.dataset.v; return drawToday(); } });
+  if(a==='f'){ TD.f=b.dataset.v; return drawToday(); }
+  if(a==='v'){ TD.v=b.dataset.v; return drawToday(); } });
 document.addEventListener('input',function(e){ if(e.target&&e.target.id==='td-q'){ TD.q=e.target.value; var pos=e.target.selectionStart; drawToday(); var i=q('#td-q'); if(i){ i.focus(); try{ i.setSelectionRange(pos,pos); }catch(x){} } } });
 setInterval(function(){ if(S.area==='today'&&body().classList.contains('sh-page')&&!document.hidden) loadToday(); },60000);
 
@@ -527,20 +594,48 @@ function boyNow(id){ var out=[], N=nowData(), T=todayData(), x=((N&&N.list)||[])
   var DK=spd('desk'); if(DK&&DK.picks){ var p=DK.picks.filter(function(y){ return y.sid===id&&!y.done; }).length; if(p) out.push('<span>📌 '+p+' picked lesson'+(p===1?'':'s')+' waiting</span>'); }
   var g=groups().filter(function(y){ return (y.kind==='mine'||y.kind==='class')&&(y.sids||[]).indexOf(id)>=0; }).map(function(y){ return y.name; }); if(g.length) out.push('<span>🏫 '+E(g.slice(0,2).join(', '))+'</span>');
   return out.length?'<div class="bnow">'+out.join('')+'</div>':''; }
-function mapDraw(){ var D=ST.dlg; if(!D||!D.map) return; var d=dlgEl(); d.className='boy'; d.setAttribute('aria-label','Boy card');
+/* HIS PAGE (Moshe 2026-11-30, mock-up approved): the boy's card is now a full page below the top bar, built around
+   "How is this boy doing, and what should I do for him next?". Every piece of the old card has a home here:
+   header (name, grade, class, status) + one row of actions (More holds Shout-out and Parent report); Today; one row per
+   subject (goal now, progress, Play it; the step chain, the whole level and See on the map open with the arrow); This week;
+   Notes; About him (every row of "More about him"). The "what is a unit" words are behind the round ?. */
+var HP={open:{},more:false,help:false};
+function hpTags(id){ var N=nowData(), T=todayData(), x=((N&&N.list)||[]).filter(function(y){ return y.sid===id&&y.kind!=='idle'; })[0], t=T&&T.boys&&T.boys.filter(function(y){ return y.id===id; })[0], live=t&&t.last&&Date.now()-t.last<10*60000, a=t?(t.answers||0)+(t.kAnswers||0):0;
+  return x?'<span class="skx-tag skx-red">Needs help</span>':live?'<span class="skx-tag skx-blue">Working now</span>':a?'<span class="skx-tag skx-green">Worked today</span>':'<span class="skx-tag skx-gray">Not started today</span>'; }
+function hpToday(id){ var N=nowData(), T=todayData(), x=((N&&N.list)||[]).filter(function(y){ return y.sid===id; })[0], t=T&&T.boys&&T.boys.filter(function(y){ return y.id===id; })[0], bits=[];
+  if(x){ var w=NOWW[x.kind]||['',x.kind,function(){ return ''; }]; bits.push('<b>'+E(w[1])+'</b>'+(x.skill?' on '+E(skName(x.skill)):'')+' · '+E(w[2](x.n))); }
+  if(t){ var a=(t.answers||0)+(t.kAnswers||0), r=(t.right||0)+(t.kRight||0), m=(t.mastered||0)+(t.kMastered||0); if(a) bits.push(a+' answers · '+Math.round(100*r/a)+'% right'+(m?' · '+m+' mastered':'')); if(t.last) bits.push(E(ago(t.last))); }
+  var DK=spd('desk'); if(DK&&DK.picks){ var p=DK.picks.filter(function(y){ return y.sid===id&&!y.done; }).length; if(p) bits.push(p+' picked lesson'+(p===1?'':'s')+' waiting'); }
+  return bits.length?bits.join(' · '):'No answers yet today.'; }
+function mapDraw(){ var D=ST.dlg; if(!D||!D.map) return; var d=dlgEl(); d.className='boy boyp'; d.setAttribute('aria-label','His page'); try{ var tb=q('#sh-top'); d.style.top=(tb?Math.round(tb.getBoundingClientRect().bottom):0)+'px'; }catch(x){}
   var id=D.map, b=byId(id)||(S0().boys||[]).filter(function(x){ return x.id===id; })[0]||{name:bName(id)}, C=cellsOf(id);
-  var h='<div class="box"><div class="bhd"><div><h2>'+E(b.name)+'</h2><p class="sub">'+(gName(b.grade)?E(gName(b.grade).replace('Gr','Grade'))+' · ':'')+'His map: in each subject, the unit he is in, its steps, and his goal now (the next skill to master).</p><p class="sh-q"><b>?</b> A <b>unit</b> is a short run of skills of one kind; it ends at 🏁. The boys see that last step as a “boss” to beat.</p></div><button type="button" class="x" data-st="close" aria-label="Close">✕</button></div>'+boyNow(id);
+  var cls=groups().filter(function(y){ return (y.kind==='mine'||y.kind==='class')&&(y.sids||[]).indexOf(id)>=0; }).map(function(y){ return y.name; }).slice(0,2);
+  var bt=function(a,t,x){ return '<button type="button" class="skx-btn" data-bc="'+a+'" data-id="'+E(id)+'"'+(x||'')+'>'+E(t)+'</button>'; };
+  var h='<div class="hp"><div class="hp-hd"><button type="button" class="skx-circ" data-st="close" aria-label="Back">←</button><h2>'+E(b.name)+'</h2>'+(gName(b.grade)?'<span class="hp-box">'+E(gName(b.grade).replace('Gr','Grade').replace(/^K$/,'Kindergarten'))+'</span>':'')+cls.map(function(c){ return '<span class="hp-box">'+E(c)+'</span>'; }).join('')+hpTags(id)+'</div>';
+  h+='<div class="hp-acts">'+bt('pick','Pick his next lesson')+bt('lv','Set his level')+bt('note','Write a note')+'<button type="button" class="skx-btn" data-hp="more" aria-expanded="'+HP.more+'">More '+(HP.more?'▴':'▾')+'</button>'+(HP.more?bt('shout','Send a shout-out')+bt('rep','Parent report'):'')+'</div>';
+  h+='<div class="hp-g"><div><div class="hp-b"><h3>Today</h3><div class="hp-r"><span class="hp-m">'+hpToday(id)+'</span>'+bt('day','See his day')+'</div></div>';
+  h+='<div class="hp-b"><h3>His subjects <button type="button" class="skx-circ hp-sm" data-hp="help" aria-label="What is a unit?" aria-expanded="'+HP.help+'">?</button></h3>'+(HP.help?'<p class="hp-help">His map: in each subject, the unit he is in, its steps, and his goal now (the next skill to master). A <b>unit</b> is a short run of skills of one kind; its last step is the end of the unit. The boys see that last step as a “boss” to beat.</p>':'');
   var any=false;
-  SUBJ.forEach(function(x){ var c=C[x[0]]; if(!c||!c.level) return; any=true; var u=unitNow(c), pct=u.total?Math.round(100*u.done/u.total):0, left=u.total-u.done, L=u.level;
-    h+='<div class="msub"><h4>'+x[1]+' '+E(x[2])+' · Level '+c.level+(hint(x[0],c.level)?' <small style="color:#5B6676;font-weight:700">('+E(hint(x[0],c.level))+')</small>':'')+(c.status==='red'?' <small style="color:#C8402F;font-weight:800">· stuck</small>':'')+'</h4><div class="meta">'+(u.name?'<b style="color:#16202C">Unit: '+E(u.name)+'</b> · ':'')+u.done+' of '+u.total+' steps mastered'+(left?' · <b style="color:#16202C">'+left+' to the end of the unit 🏁</b>':' · unit finished')+'</div><div class="mbar"><i style="width:'+pct+'%"></i></div>';
-    h+='<div class="path">'+u.sk.map(function(s,i){ var cls=s[2]?'ok':s[0]===c.now?'goal':''; return '<span class="'+cls+(i===u.sk.length-1?' end':'')+'">'+(s[2]?'✓ ':s[0]===c.now?'🎯 ':'')+E(skName(s[0]))+(i===u.sk.length-1?' 🏁':'')+'</span>'+(i<u.sk.length-1?'<em>→</em>':''); }).join('')+'</div>';
-    if(c.now) h+='<div class="goalbox">🎯 Goal now: '+E(skName(c.now))+(c.next?' <span style="color:#5B6676">→ then '+E(skName(c.next))+'</span>':'')+'<button type="button" class="pri" data-mp="play" data-id="'+E(c.now)+'">▶ Play it</button>'+(x[3]?'<button type="button" data-mp="tree" data-s="'+x[3]+'" data-id="'+E(c.now)+'">🌳 See on the map</button>':'')+'</div>';
-    else h+='<div class="goalbox">✅ This level is done. Move him up to Level '+(c.level+1)+'? <button type="button" class="pri" data-bc="lv" data-id="'+E(id)+'">🎯 Set level</button></div>';
-    if(u.name&&L.total) h+='<div class="meta" style="margin:10px 0 0">The whole Level '+c.level+': '+L.done+' of '+L.total+' skills mastered.</div>';
-    h+='</div>'; });
-  if(!any) h+='<div class="msub"><h4>No level yet</h4><div class="meta">Until he has a level in a subject, the app cannot pick his steps. Set his Math and Reading levels first.</div><div class="goalbox"><button type="button" class="pri" data-bc="lv" data-id="'+E(id)+'">🎯 Set level</button></div></div>';
-  h+='<div class="acts" role="toolbar" aria-label="What to do for '+E(b.name)+'">'+BACT.map(function(a,i){ return '<button type="button"'+(i<2?' class="pri"':'')+' data-bc="'+a[0]+'" data-id="'+E(id)+'">'+a[1]+' '+E(a[2])+'</button>'; }).join('')+'<button type="button" class="more" data-bc="more" data-id="'+E(id)+'">More about him ›</button></div></div>';
-  d.innerHTML=h; }
+  SUBJ.forEach(function(x){ var c=C[x[0]]; if(!c||!c.level) return; any=true; var u=unitNow(c), pct=u.total?Math.round(100*u.done/u.total):0, L=u.level, k=x[0], op=!!HP.open[id+'|'+k], hn=hint(x[0],c.level);
+    h+='<div class="hp-sub"><span class="hp-st"><span class="skx-tag skx-pink">'+E(x[2])+'</span><span class="skx-tag skx-violet">Level '+c.level+'</span>'+(c.status==='red'?'<span class="skx-tag skx-red">Stuck</span>':'')+'</span>'
+     +'<span class="hp-goal">'+(c.now?'Goal now: <b>'+E(skName(c.now))+'</b>'+(c.next?' <span class="hp-s">then '+E(skName(c.next))+'</span>':''):'<b>This level is done.</b> <span class="hp-s">Move him up to Level '+(c.level+1)+'?</span>')+'</span>'
+     +'<span class="hp-pr"><small>'+u.done+' of '+u.total+' steps done in this unit</small><span class="hp-bar"><i style="width:'+pct+'%"></i></span></span>'
+     +(c.now?'<button type="button" class="skx-btn" data-mp="play" data-id="'+E(c.now)+'">Play it</button>':bt('lv','Set his level'))
+     +'<button type="button" class="skx-circ hp-sm" data-hp="sub" data-k="'+E(k)+'" data-id="'+E(id)+'" aria-expanded="'+op+'" aria-label="'+(op?'Hide':'Show')+' the steps">'+(op?'⌃':'⌄')+'</button></div>';
+    if(op) h+='<div class="hp-open">'+(u.name?'Unit: <b>'+E(u.name)+'</b>'+(hn?' <span class="hp-s">('+E(hn)+')</span>':'')+' ':'')+'<span class="hp-path">'+u.sk.map(function(sk,i){ return '<span class="skx-tag skx-'+(sk[2]?'green':sk[0]===c.now?'blue':'gray')+'">'+E(skName(sk[0]))+(i===u.sk.length-1?' (end)':'')+'</span>'; }).join('<em>→</em>')+'</span>'
+      +'<div class="hp-r">'+(L.total?'<span class="hp-m">Whole Level '+c.level+': '+L.done+' of '+L.total+' skills mastered</span>':'<span class="hp-m"></span>')+(x[3]&&c.now?'<button type="button" class="skx-btn" data-mp="tree" data-s="'+x[3]+'" data-id="'+E(c.now)+'">See on the map</button>':'')+'</div></div>'; });
+  if(!any) h+='<div class="hp-r"><span class="hp-m"><span class="skx-tag skx-yellow">No level yet</span> Until he has a level in a subject, the app cannot pick his steps. Set his Math and Reading levels first.</span>'+bt('lv','Set his level')+'</div>';
+  h+='</div></div><div>';
+  var R=HUB.rp, me=R&&R.boys&&R.boys.filter(function(y){ return y.id===id; })[0];
+  h+='<div class="hp-b"><h3>This week</h3>'+(me?'<div class="hp-r"><span class="hp-m">Steps climbed</span><b>'+me.steps.length+'</b></div>'+me.steps.slice(0,4).map(function(st){ return '<div class="hp-r"><span class="hp-m"><span class="skx-tag skx-green">Done</span> '+E((R.names&&R.names[st[0]])||skName(st[0]))+'</span></div>'; }).join(''):'<p class="hp-s">Loading…</p>')+'</div>';
+  h+='<div class="hp-b"><h3>Notes '+bt('note','Add a note')+'</h3><p class="hp-s">Teachers’ notes about him open with Add a note.</p></div>';
+  h+='<div class="hp-b"><h3>About him</h3>'+BMORE.map(function(g){ return g[1].map(function(a){ return '<button type="button" class="hp-row" data-bc="'+a[0]+'" data-id="'+E(id)+'"><span><b>'+E(a[2])+'</b><small>'+E(a[3])+'</small></span><em>›</em></button>'; }).join(''); }).join('')+'</div>';
+  h+='</div></div></div>';
+  d.innerHTML=h; if(!HUB.rp) loadHub(false); }
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-hp]'); if(!b) return; e.preventDefault(); var a=b.dataset.hp;
+  if(a==='more') HP.more=!HP.more; if(a==='help') HP.help=!HP.help; if(a==='sub'){ var k=b.dataset.id+'|'+b.dataset.k; HP.open[k]=!HP.open[k]; }
+  var d=q('#sh-dlg'), y=d?d.scrollTop:0; mapDraw(); if(d) d.scrollTop=y; });
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#sh-top [data-sh=area]'); if(b&&q('#sh-dlg.boyp')) dlgClose(); },true);   /* a top-bar tab leaves his page */
 /* MORE ABOUT HIM: a plain list, one row per job, grouped; each row opens only that tool (or only its part of the old card) */
 function moreDraw(id){ var d=dlgEl(); ST.dlg={more:id}; d.className='boy'; d.setAttribute('aria-label','More about him'); var b=byId(id)||(S0().boys||[]).filter(function(x){ return x.id===id; })[0]||{name:bName(id)};
   var h='<div class="box"><div class="bhd"><div><h2>More about '+E(b.name)+'</h2><p class="sub">Everything else for this boy. Tap a row to open just that.</p></div><button type="button" class="x" data-st="close" aria-label="Close">✕</button></div>';
@@ -593,7 +688,7 @@ function schoolHTML(){ var d=S0(), boys=(d.boys||[]).filter(function(b){ return 
   h+=toolList('People',['famall','staff','classes']);
   return h; }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-sc]'); if(!b) return; e.preventDefault();
-  if(b.dataset.sc==='music'){ var off=!!S0().musicOff; if(!confirm('Turn music '+(off?'ON':'OFF')+' for every boy in the school?')) return; var m=q('#app [data-act=music]'); if(m) m.click(); setTimeout(function(){ if(S.area==='school') draw(); },900); } });
+  if(b.dataset.sc==='music'){ var m=q('#app [data-act=music]'); if(m) m.click(); setTimeout(function(){ if(S.area==='school') draw(); },900); } });
 function area(v){ S.area=v; S.from=v; draw(); }
 /* open a feature by pressing its own button */
 function after(sel,fn,tries){ var n=0; (function w(){ var el=q(sel); if(el) return fn(el); if(++n<(tries||25)) setTimeout(w,120); })(); }
@@ -799,10 +894,84 @@ html body .chip em{color:inherit!important;font-style:normal;font-weight:700;mar
 /* the home's three start buttons: the same action button, a little larger */
 html body #sh-page .skx-btn.skx-big,.skx-big{min-height:52px!important;font-size:15px!important;justify-content:flex-start!important;padding:10px 16px!important}
 .skx-big *{background:none!important;color:inherit!important;box-shadow:none!important}
+/* Reports: number tags, one bar color, report tiles as even cards */
+html body #sh-page .rp-row .skx-n{min-width:34px;height:28px;border-radius:4px!important;display:inline-grid;place-items:center;padding:0 8px;font:700 14px/1 system-ui,'Segoe UI',sans-serif!important}
+html body #sh-page .rp-row .skx-red.skx-n::before{display:none}
+html body #sh-page .rp-bar .t i{background:#1D4ED8!important}
+html body #sh-page .td-card.need{border-color:var(--sk-line2)!important}
+html body #sh-page .tile.skx-btn{display:flex!important;flex-direction:row;align-items:flex-start!important;justify-content:flex-start;text-align:left;padding:14px 16px!important;min-height:92px!important;height:100%!important;width:100%;box-sizing:border-box}
+html body #sh-page .tile.skx-btn b{font:700 15px/1.25 system-ui,'Segoe UI',sans-serif!important;color:var(--sk-ink)!important}
+html body #sh-page .tile.skx-btn small{font:500 13px/1.4 system-ui,'Segoe UI',sans-serif!important;color:#4B5563!important}
+/* School: the three cards */
+html body #sh-page .sc-stat.skx-card{display:flex!important;align-items:flex-start!important;justify-content:flex-start;text-align:left;padding:14px 16px!important;min-height:84px!important;border-radius:10px!important;width:100%;box-sizing:border-box;border:1px solid var(--sk-line2)!important}
+html body #sh-page .sc-stat.skx-card:hover{background:#F9FAFB!important;border-color:var(--sk-line)!important}
+html body #sh-page .sc-stat.skx-card b{font:700 16px/1.3 system-ui,'Segoe UI',sans-serif!important;color:var(--sk-ink)!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}
+html body #sh-page .sc-stat.skx-card small{font:500 13px/1.4 system-ui,'Segoe UI',sans-serif!important;color:#4B5563!important;margin-top:4px}
+/* the staff pop-up panels */
+html body #app aside.skx-dr{color:var(--sk-ink)}
+html body #app aside.skx-dr .soft,html body #app aside.skx-dr p{color:#4B5563!important}
+html body #app aside.skx-dr h2,html body #app aside.skx-dr h4,html body #app aside.skx-dr label{color:var(--sk-ink)!important}
+html body #app aside.skx-dr .ycs,html body #app aside.skx-dr .sxc{border:1px solid var(--sk-line2)!important;border-radius:10px!important;box-shadow:none!important}
+html body #app aside.skx-dr .sxchips span{background:var(--sk-bg)!important;color:#4B5563!important;border:1px solid var(--sk-line2)!important;border-radius:4px!important}
+html body #app aside.skx-dr hr,html body #app aside.skx-dr .sep,html body #app aside.skx-dr .sec{border-color:var(--sk-line2)!important}
+html body #app aside.skx-dr .ycwork,html body #app aside.skx-dr .ycwork.none,html body #app aside.skx-dr .ycsum div{background:var(--sk-bg)!important;border:1px solid var(--sk-line2)!important}
+html body #app aside.skx-dr button.skx-btn{width:auto!important;margin:4px 6px 4px 0!important;display:inline-flex!important}
+html body #app aside.skx-dr button.skx-pill{margin:3px 4px 3px 0!important;font-weight:600!important}
+html body #app aside.skx-dr button.skx-pill.on{background:var(--sk-navy)!important;border-color:var(--sk-navy)!important;color:#fff!important}
+html body #app aside.skx-dr button.skx-pill.on *{color:#fff!important}
+html body #app aside.skx-dr .dh .skx-circ{font-size:16px!important;flex:none}
+html body #app aside.skx-dr select,html body #app aside.skx-dr input:not([type=checkbox]):not([type=radio]),html body #app aside.skx-dr textarea{border:1px solid var(--sk-line)!important;border-radius:8px!important;background:#fff!important;color:var(--sk-ink)!important;min-height:36px;box-shadow:none!important}
+html body #app aside.skx-dr .sxpick,html body #app aside.skx-dr .ycpick{border-color:var(--sk-line2)!important}
+html body #app aside.skx-dr .sxpick button.on{background:#F3F4F6!important}
+/* Home as a hub */
+#sh-hub{margin:14px 0 6px}#sh-hub .hub-k{font:700 12px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4B5563;margin:14px 0 8px}
+#sh-hub .hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#sh-hub .hub-c{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:112px}
+#sh-hub .hub-c:hover{border-color:var(--sk-line);background:#F9FAFB}#sh-hub .hub-c:focus-visible{outline:2px solid var(--sk-navy);outline-offset:2px}
+#sh-hub .hub-h{display:flex;justify-content:space-between;font:700 15px system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}#sh-hub .hub-h i{font-style:normal;color:#9CA3AF}
+#sh-hub .hub-n{font:800 24px/1.2 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}#sh-hub .hub-n small{font-size:13px;font-weight:600;color:#4B5563}
+#sh-hub .hub-c>small{color:#4B5563;font:500 13px/1.35 system-ui,'Segoe UI',sans-serif}#sh-hub .hub-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+#sh-hub .hub-g{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:12px}@media (max-width:760px){#sh-hub .hub-g{grid-template-columns:1fr}}
+#sh-hub .hub-b{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:2px 14px 10px}
+#sh-hub .hub-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF0F3;font:500 14px/1.45 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}#sh-hub .hub-k+.hub-r{border-top:0}
+#sh-hub .hub-l{flex:none;width:86px;font-weight:700}#sh-hub .hub-m{flex:1;min-width:0}#sh-hub .hub-s{color:#4B5563}#sh-hub .hub-e{color:#4B5563;margin:4px 0 8px}
+#sh-hub .hub-nm{all:unset;cursor:pointer;font-weight:700;color:var(--sk-ink)}#sh-hub .hub-nm:hover{color:#1D4ED8}
+/* Today: the live class */
+html body #sh-page .td-now{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:10px 14px;margin:0 0 12px;font:500 14px/1.6 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
+html body #sh-page .td-now .hub-s{color:#4B5563}html body #sh-page .td-now .skx-btn{margin-left:6px}
+html body #sh-page .td-vw{margin-left:auto;display:inline-flex;gap:6px}
+html body #sh-page .td-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+html body #sh-page .td-bc{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-height:118px}
+html body #sh-page .td-bc.hot{border:2px solid #D92D20}
+html body #sh-page .td-bc .nmb{all:unset;cursor:pointer;font:700 15px system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
+html body #sh-page .td-bc small{color:#4B5563;font:500 13px/1.35 system-ui,'Segoe UI',sans-serif;flex:1}
+html body #sh-page .td-bt{display:flex;flex-wrap:wrap;gap:4px}html body #sh-page .td-bc .skx-btn{align-self:flex-start;margin-top:4px}
+/* His page */
+#sh-dlg.boyp{top:64px;background:var(--sk-bg)!important;padding:0!important;display:block!important;z-index:2147483000!important}
+#sh-dlg.boyp .hp{max-width:1180px;margin:0 auto;padding:16px 16px 40px;color:var(--sk-ink);font:500 14px/1.45 system-ui,'Segoe UI',sans-serif}
+#sh-dlg.boyp .hp-hd{display:flex;flex-wrap:wrap;align-items:center;gap:10px}#sh-dlg.boyp .hp-hd h2{margin:0;font:800 26px/1.2 system-ui,'Segoe UI',sans-serif}
+#sh-dlg.boyp .hp-box{background:#fff;border:1px solid #C9CED6;border-radius:4px;padding:1px 8px;font:600 12px/1.5 system-ui,'Segoe UI',sans-serif;color:#374151}
+#sh-dlg.boyp .hp-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+#sh-dlg.boyp .hp-g{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}@media (max-width:860px){#sh-dlg.boyp .hp-g{grid-template-columns:1fr}}
+#sh-dlg.boyp .hp-b{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:4px 14px 10px;margin-bottom:12px}
+#sh-dlg.boyp h3{display:flex;align-items:center;gap:8px;font:700 12px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4B5563;margin:12px 0 6px;min-height:30px}
+#sh-dlg.boyp h3 .skx-btn,#sh-dlg.boyp h3 .skx-circ{margin-left:auto;text-transform:none;letter-spacing:0}
+#sh-dlg.boyp .hp-r{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #EEF0F3}#sh-dlg.boyp h3+.hp-r{border-top:0}
+#sh-dlg.boyp .hp-m{flex:1;min-width:0}#sh-dlg.boyp .hp-s{color:#4B5563}#sh-dlg.boyp .hp-help{color:#4B5563;background:var(--sk-bg);border-radius:8px;padding:8px 10px;margin:0 0 6px}
+#sh-dlg.boyp .hp-sub{display:grid;grid-template-columns:190px minmax(0,1fr) 180px auto 32px;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF0F3}
+@media (max-width:760px){#sh-dlg.boyp .hp-sub{grid-template-columns:1fr auto 32px}#sh-dlg.boyp .hp-goal,#sh-dlg.boyp .hp-pr{grid-column:1/-1}#sh-dlg.boyp .hp-sub>.skx-btn{grid-row:1;grid-column:2}#sh-dlg.boyp .hp-sub>.skx-circ{grid-row:1;grid-column:3}}
+#sh-dlg.boyp .hp-st{display:flex;flex-wrap:wrap;gap:4px}#sh-dlg.boyp .hp-pr small{display:block;color:#4B5563;font-size:12px;white-space:nowrap}
+#sh-dlg.boyp .hp-bar{display:block;height:6px;border-radius:9px;background:#EEF0F3;overflow:hidden;margin-top:4px}#sh-dlg.boyp .hp-bar i{display:block;height:100%;background:#1D4ED8}
+#sh-dlg.boyp .skx-circ.hp-sm{width:30px!important;height:30px!important;min-width:30px!important;font-size:13px}
+#sh-dlg.boyp .hp-open{background:#F9FAFB;border:1px solid var(--sk-line2);border-radius:8px;padding:8px 10px;margin:0 0 8px;line-height:2}
+#sh-dlg.boyp .hp-path em{font-style:normal;color:#9CA3AF;margin:0 4px}#sh-dlg.boyp .hp-open .hp-r{border-top:0;padding:2px 0 0}
+#sh-dlg.boyp .hp-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;border-top:1px solid #EEF0F3}#sh-dlg.boyp h3+.hp-row{border-top:0}
+#sh-dlg.boyp .hp-row:hover b{color:#1D4ED8}#sh-dlg.boyp .hp-row span{flex:1}#sh-dlg.boyp .hp-row b{display:block;font-weight:600}#sh-dlg.boyp .hp-row small{display:block;color:#4B5563;font-size:12.5px}#sh-dlg.boyp .hp-row em{font-style:normal;color:#9CA3AF}
 /* color key */
 #skx-key{position:fixed;top:56px;right:16px;z-index:99999;width:340px;background:#fff;border:1px solid var(--sk-line);border-radius:10px;box-shadow:0 12px 30px rgba(17,24,39,.14);padding:14px 16px;font:14px/1.4 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 #skx-key h4{margin:0 0 10px;font-size:15px}#skx-key div{display:flex;align-items:center;gap:10px;margin:6px 0}#skx-key .skx-tag{min-width:112px;text-align:center}#skx-key .skx-ex .skx-tag{min-width:0}#skx-key .skx-ex .skx-tag{min-width:0}
 `; document.head.appendChild(s); }
+const SKXPILL='[data-yc=allboys],[data-yc=bboy],[data-yc=bgrp],[data-yc=boy],[data-yc=day],[data-yc=live],[data-yc=min],[data-yc=nboy],[data-yc=ndays],[data-yc=ndoor],[data-yc=rboy],[data-yc=rcls],[data-yc=rday],[data-yc=rdoor],[data-yc=rwhen],[data-sx=cboy]';   /* the panels' choices: pills */
 const NOEMOJI=true;   /* Moshe 2026-11-30: the Head of School may want the emojis back. Set this to false and the staff pages keep every emoji (top bar, buttons, headings). */
 const strip=t=>!NOEMOJI?String(t).trim():String(t).replace(/^[\s←-⯿☀-➿️‍\u{1F000}-\u{1FAFF}▶]+/u,'').replace(/[\s→›]+$/u,'').trim();
 const words=b=>{ if(b.dataset.skx) return; b.dataset.skx=1; [...b.childNodes].forEach(n=>{ if(n.nodeType===3) n.textContent=strip(n.textContent)?' '+strip(n.textContent):''; else if(n.tagName==='I'&&/^[^A-Za-z]*$/.test(n.textContent)) n.remove(); }); };
@@ -811,15 +980,17 @@ const words=b=>{ if(b.dataset.skx) return; b.dataset.skx=1; [...b.childNodes].fo
 document.querySelectorAll('#sh-top [data-sh=area]').forEach(b=>{ if(!b.dataset.skx){ b.dataset.skx=1; b.textContent=strip(b.textContent); } });
 const out=document.querySelector('#sh-top [data-sh=out]'); if(out){ out.classList.add('skx-btn'); if(!document.getElementById('skx-keyb')){ const k=document.createElement('button'); k.id='skx-keyb'; k.type='button'; k.className='skx-btn'; k.textContent='Color key'; k.style.marginRight='8px'; out.parentNode.insertBefore(k,out); } }
 /* action buttons */
-document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle]').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
-document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib]').forEach(b=>{ if(!b.closest('.st-acts')) b.classList.add('skx-big'); });
+document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle],#sh-needs .nd-more button').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib]').forEach(b=>{ if(!b.closest('.st-acts,#sh-hub')) b.classList.add('skx-big'); });
 document.querySelectorAll('#td-class .td-row button:not(.nmb)').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
+document.querySelectorAll('#td-class .td-bc .td-go,.td-now [data-sh=do]').forEach(b=>b.classList.add('skx-btn'));
 /* names in "Needs me today" become small buttons */
 document.querySelectorAll('#sh-needs .nm').forEach(b=>{ b.classList.add('skx-btn'); b.style.cssText='min-height:28px!important;padding:3px 10px!important;margin:4px 6px 0 0'; });
 document.querySelectorAll('#sh-needs small').forEach(s=>{ [...s.childNodes].forEach(n=>{ if(n.nodeType===3&&/^,\s*$/.test(n.textContent)) n.textContent=''; }); });
 document.querySelectorAll('#sh-needs .nd').forEach(n=>{ const b=n.querySelector('span>b'); if(b&&!b.dataset.skx&&/not worked today/.test(b.textContent)){ b.dataset.skx=1; b.insertAdjacentHTML('beforebegin','<span class="skx-tag skx-gray" style="margin-right:8px">Not started</span>'); } });
 document.body.classList.toggle('skx-noemoji',NOEMOJI);
-document.querySelectorAll('.st-b button,.st-head button,[data-st=add]').forEach(b=>{ b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('.st-b button,.st-head button:not(.chip),[data-st=add]').forEach(b=>{ b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('.chip.skx-btn').forEach(b=>b.classList.remove('skx-btn'));
 document.querySelectorAll('.st-b .lvb').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
 /* pills */
 document.querySelectorAll('.chip').forEach(b=>{ b.classList.add('skx-pill'); words(b); });
@@ -832,6 +1003,27 @@ document.querySelectorAll('.td-row .td-stat').forEach(s=>{ if(/No answers yet/.t
 const NB=['blue','green','gray','green','blue']; document.querySelectorAll('.td-nums .td-num').forEach((n,i)=>n.classList.add('skx-n-'+NB[i]));
 /* the tool list rows: words only, the whole row is the button */
 document.querySelectorAll('.sh-tlist>button').forEach(b=>{ const em=b.querySelector('em'); if(em) em.style.cssText='color:#9CA3AF;font-style:normal;font-size:18px'; });
+/* Reports (Moshe 2026-11-30): Open / See the tree / On the tree are plain buttons; the number squares are key tags
+   (moved = Done green, stuck = Needs help red, not moved = Not started gray, most-climbed = Done green); emojis in the small lines go with NOEMOJI */
+document.querySelectorAll('.rp-row button:not(.nmb),.rp-bar button').forEach(b=>{ b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('.rp-row .n').forEach(n=>{ if(n.dataset.skx) return; n.dataset.skx=1; const bg=n.style.background||'', card=n.closest('.td-card'), h=card&&card.querySelector('h2'), stuck=/C8402F|200, 64, 47/i.test(bg)||/stuck/i.test(h?h.textContent:''), still=/not moving/i.test(h?h.textContent:'');
+ n.style.background=''; n.classList.add('skx-tag','skx-'+(stuck?'red':still?'gray':'green'),'skx-n'); });
+if(NOEMOJI) document.querySelectorAll('.rp-row small,.rp-bar b,#rp-body .td-ok').forEach(x=>{ if(x.dataset.skx) return; x.dataset.skx=1; [...x.childNodes].forEach(n=>{ if(n.nodeType===3) n.textContent=n.textContent.replace(/[☀-➿\u{1F300}-\u{1FAFF}️]\s?/gu,'').replace(/\s+$/,''); }); });
+/* School (Moshe 2026-11-30): the three cards are the same white card (no icons); Music shows an On (Done green) / Off (Not started gray) tag,
+   store orders to hand out a Waiting on you tag; the card words stay */
+document.querySelectorAll('#sh-page .sc-stat').forEach(c=>{ c.classList.add('skx-btn','skx-card'); words(c); const i=c.querySelector('i'); if(i&&NOEMOJI) i.remove();
+ const b=c.querySelector('b'); if(!b||b.dataset.skx) return; b.dataset.skx=1;
+ if(c.dataset.sc==='music'){ const on=!/is off/.test(b.textContent); b.innerHTML='Music <span class="skx-tag skx-'+(on?'green':'gray')+'">'+(on?'On':'Off')+'</span>'; }
+ else if(c.classList.contains('warn')) b.insertAdjacentHTML('beforeend',' <span class="skx-tag skx-yellow">Waiting on you</span>'); });
+/* The staff pop-up panels (Moshe 2026-11-30): Your Classes & Bucket, Assign work, Bucket, Who gets what, Edit class.
+   Choices (days, boys, groups, doors, minutes ...) are pills (picked = dark navy); ✕ is a circle; every other button is the one plain
+   action button (Save too: no dark main button); lesson lists stay plain rows. Sections get a thin gray frame, notes no key color. */
+document.querySelectorAll('#app aside.drawer').forEach(d=>{ if(!(d.classList.contains('ycp')||d.querySelector('[data-sx=cboy]'))) return; d.classList.add('skx-dr');
+ d.querySelectorAll('button').forEach(b=>{ if(b.closest('.sxpick')||b.dataset.yc==='pick'||b.dataset.sx==='pick') return;
+  if(b.matches('.dh .x,[data-act=close]')){ b.classList.add('skx-circ'); b.textContent='✕'; return; }
+  if(b.matches(SKXPILL)){ b.classList.add('skx-pill'); b.classList.remove('skx-btn'); const f=b.firstChild; if(NOEMOJI&&f&&f.nodeType===3) f.textContent=f.textContent.replace(/^[\s☀-➿️‍\u{1F000}-\u{1FAFF}]+/u,''); return; }
+  b.classList.remove('big','a','b','c','q'); b.classList.add('skx-btn'); words(b); });
+ d.querySelectorAll('h2,h4,label,.soft,p').forEach(h=>{ if(h.dataset.skx||!NOEMOJI) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); }); });
 /* headings without emojis */
 document.querySelectorAll('h1,h2,h3').forEach(h=>{ if(h.dataset.skx) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); });
 /* color key panel (shown in the picture when SKX_KEY is set) */

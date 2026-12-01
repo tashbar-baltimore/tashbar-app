@@ -109,3 +109,17 @@ Still 2 after round 3: visuals. The opening pictures are ordered; no lesson has 
   - tap the reason: q "Why does it belong somewhere else?" o It is a detail of the weekly check | It is too long | It has no number (right: It is a detail of the weekly check)
 - done: "Your next report: find the big ideas first, then the details."
 
+
+## Batch 2 (.04-.07) and the .01 rework (master prompt 4.4, quality issue #931)
+| | **.01** POW + W-W-W (reworked) | **.04** Group it | **.05** Headings help | **.06** Revise with ARMS | **.07** Edit with COPS |
+|---|---|---|---|---|---|
+| **Style** | `workshop` | `case` | `mission` | `story` | `levels` |
+| **Setting** | Shmuel's siddur; Binyamin's sukkah; his own lost-something story; Tzvi's kite | Akiva's report: a letter's trip | Yaakov's page about the shul Chanukah party; Avi's Purim page | Reuven's report: how a guide dog is trained | Yitzy's report about Hatzalah |
+| **Hook** | `predict` | `oddone` (3 buttons) | `challenge` | `whatswrong` (2 buttons) | `story` |
+| **Learn** | match POW · storymap W-W-W | group model · Who's right (a name too big) | match paragraph to heading · page model | ARMS model · Who's right (revise or edit) | revise-then-edit chain + match mistake to COPS letter · tiles (word order) |
+| **Try it** | **timeline** of Binyamin's notes (big) · write his own first line · edit weak feeling words | **timeline** of 8 facts on 3 groups in trip order (big) · write a group name · storymap At the Door paragraph | write a heading · page organizer · **edit** a page: 2 wrong headings and a "Wow!" caption (big) | storymap: which ARMS move fixes each problem · **edit** 4 weak words (big) · write Add a detail · order (Move) | dictation (end mark) · **edit** 5 COPS mistakes (big) · write a line, checked with COPS |
+| **Slot screens** | 2 | 2 | 2 | 2 | 2 |
+
+Every check question has its own How to do it box (unit file HOW()) that walks the question with a worked example and never names the answer (src/AnswerGuard.html hides a box that does). Opening pictures ordered: QUEUE.md G4-WRIT.ESSAY-4..7 (emailed with 1-3 to the image account).
+
+**Reviews (2 lesson rounds, a fresh reviewer each time):** round 1 found no wrong key but 2s (help boxes that gave answers, small big moments, the same setting two lessons in a row, a too-easy COPS line, unfair write checks). Fixed: new settings for .05 and .07, bigger edits, a choose-the-move screen in .06, help boxes rewritten. Round 2: every key right, no score below 3 (table in the pull request); its concrete points were fixed (an answer-printing help box, two traps that refused fair names, an odd-one-out with two defensible answers, an order screen solved by time words alone, a write that took "walk" as a how).

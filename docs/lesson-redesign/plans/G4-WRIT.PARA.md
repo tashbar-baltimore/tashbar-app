@@ -470,3 +470,20 @@ Edges that remain (all acceptable, and he still compares with one good way befor
   - .15's draft needs one swap per sentence.
   - .17's draft has three linking words that are really wrong.
   - The check Q3 How boxes no longer list the tiles in order.
+
+## Batch 4 (.18-.21), master prompt 4.4 (2026-11-30)
+- **Changed from the plan for 4.4:**
+  - Big moments: .18 an edit of an unsure, bossy ending; .19 an edit that adds the missing quotation marks; .20 labels on the real bike photo; .21 a timeline of how the trash moves.
+  - No more reading organizers (the unit is at the half cap), except .19's fact/quote/feeling chart.
+  - .20's hook is a puzzle, because the unit's one "What's wrong?" opening is .15.
+  - .21 teaches back by putting the 4 steps in order, starting from a boy's guess.
+  - Check-question fixes for .18 Q3 and .21 Q2-Q3 went in on their own (#927).
+- **Strict 4.4 reviews (3 rounds):** no wrong answer keys.
+  - **.18:** the write is the whole ending (the opinion again, then a polite push). It refuses switching sides, ordering him, asking for something else, the opposite opinion and a new reason. The ending is built in a storymap before he writes it.
+  - **.19:** the write is a fact with a number plus a quote from Gedalia's notebook. It needs the right speaker and his exact words, and it refuses "said bees…" and feelings.
+  - **.20:** the edit is a squeaky-chain note, and none of its answers are printed earlier. The repair write refuses wrong steps.
+  - **.21:**
+    - The texts are short.
+    - The fact is fixed: rakes lift the trash, not the wheel itself.
+    - The write needs the rain sentence and the word trash.
+- **Pictures:** .18 envelopes, .19 honey and honeycomb, .20 two bike photos. The .21 Mr. Trash Wheel picture is ordered (G4-WRIT.PARA-2); an emoji stands in.
