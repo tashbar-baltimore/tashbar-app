@@ -357,6 +357,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   if(a==='font'){ dysOn=!dysOn; LS.set('ob-dys',dysOn?'1':'0'); document.body.classList.toggle('ob-dys',dysOn); return; }
   if(a==='quit'){ return _ov(`<div class="oe">🚪</div><h2>Leave this lesson?</h2><p>You can come back to it any time.</p>${window.TLK?'<div class="tlk-actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+TLK.main('Keep learning','data-act="closeov"','btn')+TLK.quiet('Leave','data-act="quit-yes"')+'</div>':'<button class="btn go big" data-act="closeov">Keep learning</button> <button class="btn big" data-act="quit-yes">Leave</button>'}`); }
   if(a==='peek'){ const c=b.closest('.qcard'); if(c){ c.classList.remove('ob-fold'); c.classList.add('ob-open'); b.remove(); } return; }
+  if(a==='hpeek'){ const k=p&&p.ob&&p.ob.kit; if(k&&k.s) k.s.hopen=true; const box=b.nextElementSibling; if(box) box.classList.remove('ob-hfold'); b.remove(); return; }
   if(a==='back'){ OB.ret=null; return startMission(b.dataset.c,b.dataset.id,'skill'); }
   if(a==='qwno'||a==='qw'){ if(A.res) A.res.qwSeen=1; if(a==='qwno') return render();
     return TLCORE.write.quick.pick(b.dataset.k,{exit:'x'}).then(()=>render(),()=>render()); }
@@ -549,7 +550,10 @@ function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!
   const guided=kctx(p).guided, nf=ob.bite.nf; let n;
   if(guided) n=L.length; else if(nf) n=kit.i===0?L.length:kit.i===1?1:0; else n=0;
   n=Math.max(n,(s.hn||0)+(s.help&&!s.hn?1:0),s.misses>0?Math.min(L.length,(s.misses||0)):0); return {L,n:Math.min(n,L.length)}; }
-function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfade"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
+/* KIT-WISHLIST 34 (phone: nothing under Check): on a phone the How to do it box waits behind its button until he opens it or slips, so the
+   work and its cards rise above the Check bar; a Chromebook shows it as before. */
+function howBox(f,K2,s){ if(!f.n) return ''; const open=!!(s&&(s.hopen||s.misses>0));
+  return (open?'':'<button type="button" class="ob-peek ob-hpeek" data-ob="hpeek">👀 How to do it</button>')+'<div class="obk-how ob-howfade'+(open?'':' ob-hfold')+'"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
 /* a long top line (4+ words) is the story: it is read, so it goes in READ; a short one ("368 + 254") stays with the work */
 function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
 function findQ(d){ return d&&d.type!=='findall'&&typeof d.find==='string'?d.find:''; }   /* the question to find; a findall's find is its answer list, never shown */
@@ -573,7 +577,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
     whyOrder(s,d.why.o.length).map(j=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(d.why.o[j])+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
-  const rd=readPanel(d,stars,howBox(f,nf?K:E));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
+  const rd=readPanel(d,stars,howBox(f,nf?K:E,s));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
   const big=nf&&ob.bite.style!=null&&OB_BIG.indexOf(d.type)>=0;   /* bright look: the big moment gets the whole width; what he reads is a band on top */
   const inner='<div class="ob-zones'+(rd?'':' ob-solo')+(big?' ob-big':'')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
@@ -629,7 +633,7 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
     const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'');
     const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'');
-    const lhow=howBox(lf,K);
+    const lhow=howBox(lf,K,s);
     body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+
       '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div></div>';
     if(s.msg&&!s.over) slipSay(p,'L'+ob.li+':'+s.msg,s.msg);
@@ -727,6 +731,8 @@ body.ob-on .play.ob-play .phero, body.ob-on .play.ob-play .trail, body.ob-on .pl
 body.ob-on .play.ob-play .tbnudge, body.ob-on .play.ob-play .lf-help, body.ob-on .play.ob-play .keys, body.ob-on .play.ob-play .bossname, body.ob-on .play.ob-play .bosshp{ display:none !important; }
 body.ob-on.lf-on .play.ob-play .qcard .how, body.ob-on .play.ob-play .qcard .how{ display:block !important; }
 body.ob-on .play.ob-play .qcard.ob-fold .how{ display:none !important; }
+.ob-hpeek{ display:none !important; }
+@media (max-width:700px){ body.ob-on .ob-hpeek{ display:block !important; } body.ob-on .obk-how.ob-hfold{ display:none !important; } }
 .ob-peek{ display:block; margin:0 0 10px; background:#EEF3FD; color:#2A55B0; border:2px solid #C9D7F5; border-radius:999px; padding:8px 16px; font-weight:800; font-size:16px; cursor:pointer; min-height:44px; font-family:inherit; }
 .ob-rescue{ margin-top:12px; background:#FFF8E6; border:2px solid #F2D58A; border-radius:16px; padding:12px 14px; font-size:17px; line-height:1.45; } .ob-rescue ol{ margin:6px 0 0 20px; padding:0; }
 body.ob-on.ob-b-K1 .play.ob-play .qtext{ font-size:26px !important; } body.ob-on.ob-b-B23 .play.ob-play .qtext{ font-size:22px !important; } body.ob-on.ob-b-E45 .play.ob-play .qtext, body.ob-on.ob-b-M68 .play.ob-play .qtext{ font-size:22px !important; line-height:1.35; }   /* master prompt 4.4: a Grade 4-8 check question no longer pushes its How to do it box off a Chromebook screen */
@@ -781,7 +787,7 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-now .ob-nowsp{ flex:none; } .ob-nowtag{ flex:none; font-size:15px; font-weight:900; background:rgba(255,255,255,.22); padding:5px 11px; border-radius:999px; white-space:nowrap; }
 .ob-now.slip{ background:#FFF3D9; color:#14203A; border-bottom:2px solid #F0CD7A; } .ob-now.slip .ob-nowtag{ background:#F7E2B0; }
 .ob-now.ok{ background:#178553; } .ob-now .ob-noww.ob-soft,.ob-now .ob-noww.ob-good{ color:inherit; margin:0; }
-.ob-read .ob-story.obk-q{ font-size:calc(var(--fs) * 1.2); font-weight:600; text-align:left; letter-spacing:0; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
+.ob-read .ob-story.obk-q{ font-size:calc(var(--fs) * 1.2); font-weight:600; text-align:left; letter-spacing:0; overflow-wrap:anywhere; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
 .ob-work{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:18px; min-height:160px; }
 .ob-work > .obk{ margin:0; } .ob-work > .obk-q{ margin:0; }
 .ob-work{ position:relative; }
