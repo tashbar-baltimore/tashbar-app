@@ -45,6 +45,10 @@ Building each game from scratch would take years. Instead, three layers, each bu
 | **Racer / sports** | Races or plays a sport where right answers give speed | Facts at speed (math facts, word meanings) | Phase 3 |
 | **Sort station** | Sorts things on a moving belt or into bins | Categories (brachos on foods, kosher signs, parts of speech) | Phase 2 |
 
+**Not only runners (HoS 2026-12-01: "I don't only want running games. I don't want AI to fall into the repetition problem").** Every new game is made with `docs/games/GAME-BUILDER-PROMPT.md` and must be a different kind of game from the ones in `docs/games/GAMES-REGISTER.md` (genre, verb, place, view, colors, music, big moment, reward). The register lists 16 free genres, each matched to the skills it teaches best.
+
+**Pictures (HoS: "over the top"):** every game has its own style line at the level of AAA game key art and large picture orders from the HoS's image account (ChatGPT); real 3D models wait for the 3D account the HoS will open for a month or two, so each game keeps a ready list of the models it wants.
+
 ## 3. The library, in order (Kodesh first)
 
 Each strand is a skill pack. A strand goes to the next only after real boys have proved the one before (section 5).

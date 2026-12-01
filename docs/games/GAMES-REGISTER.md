@@ -1,0 +1,30 @@
+# The 3D Skills Library: games register
+
+The library's memory against repetition (HoS 2026-12-01: "I don't want AI to fall into the repetition problem"). Every game gets a row **before** it is built (`docs/games/GAME-BUILDER-PROMPT.md`, step 2). A new game must differ from **every** row in its core verb, and from the **last three** rows in every column.
+
+| # | Game | Skill | Genre | Core verb | Place | Camera | Palette | Music mood | Big moment | His reward | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Midbar Dash 3D | Kriah: letters, nekudos, blending, look-alikes, siddur words | Runner | Run through the right door | Desert midbar: oasis, canyon, rope bridge, dunes, springs, camp | Behind him, low | Gold, sand, sunset orange | Upbeat desert drums | Boulder chase, bridge collapse, dune slide, waterfall leap, night lantern run | His camp, camel treasures, trails of light, freed friends | Built, not live (recordings) |
+
+## Genres still free (pick one, or invent a new one)
+
+Each is matched to the kind of skill it teaches best. Running is taken.
+
+| Genre | Core verb | Best for |
+|---|---|---|
+| Kitchen / bakery sim | Prepare, sort, serve | Brachos on foods, kosher signs, fractions in recipes |
+| Train conductor | Switch the tracks, couple the cars in order | Sequence: siddur order, steps of a mitzvah, number order |
+| Sky delivery (glider or balloon) | Fly to the right landing place | Meaning and vocabulary, map skills |
+| Marble / physics run | Build the track so the marble reaches the goal | Building words from parts, place value, cause and effect |
+| Quest town | Walk, talk to people, bring the right thing | Chumash words, halacha cases, middos scenes |
+| Rhythm stage | Tap or chant on the beat | Reading fluency, trop, times tables |
+| Detective / hidden picture | Search a 3D scene for the clue that fits | Reading comprehension, details in a story |
+| Construction / Mishkan builder | Place the parts in the right place | Parsha knowledge, shapes, measuring |
+| Boat or river navigation | Steer through the channel with the right buoy | Look-alike words, spelling |
+| Garden / farm | Plant, water, harvest in the right order and season | Yomim Tovim, science cycles, counting |
+| Sports (basketball, soccer shoot-out) | Aim and shoot at the right target | Fast facts: math facts, word meanings |
+| Space station | Repair, connect, power up | Grammar parts, math operations |
+| Museum time travel | Visit a time, fix what is out of place | History, parsha events, timelines |
+| Fishing / pond | Catch only the matching fish | Rhymes, prefixes and suffixes, categories |
+| Escape room | Solve linked puzzles to open the door | Multi-step thinking, word problems |
+| Lantern lighters (light up the dark town) | Light the right lamp to spread light | Review of everything (a mixed review game) |
