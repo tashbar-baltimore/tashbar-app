@@ -10,7 +10,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- Batch 1: the four skill lessons (.02 long words, .03 scoops, .04 marks, .05 does it make sense) ---------- */
 
-  L('READ.FLU.L05.02', { style:'workshop', band:'E45', pic:'🔭', today:'Read a long word by breaking it into beats',
+  L('READ.FLU.L05.02', { style:'workshop', flow: 'workshop', band:'E45', pic:'🔭', today:'Read a long word by breaking it into beats',
     why:'Long words stop many readers. Beats make them easy.',
     hook:{ kind:'puzzle', pic:'🔭', m:{type:'photo', id:'brass-telescope-on-stand', file:'brass-telescope-on-stand.webp', w:1100, h:977, alt:'An old brass telescope on a three-legged stand', cap:'Abba\'s new telescope'},
       t:'The booklet says "adjustable." Yonah freezes.',
@@ -40,7 +40,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why:{q:'Why is "adjustable" the tallest bar?', o:['It has the most vowel sounds','It is the most important word','It comes first in the booklet'], a:'It has the most vowel sounds'}} ],
     done:'Long word? Find the parts you know, count the *beats*, then say it whole.' });
 
-  L('READ.FLU.L05.03', { style:'discover', band:'E45', pic:'🎙️', today:'Read in scoops and pause at commas',
+  L('READ.FLU.L05.03', { style:'discover', flow: 'discover', band:'E45', pic:'🎙️', today:'Read in scoops and pause at commas',
     why:'Listeners follow you when you read in scoops.',
     hook:{ kind:'story', pic:'🎙️', m:{type:'photo', id:'microphone-on-stand-warm-light', file:'microphone-on-stand-warm-light.webp', w:1100, h:733, alt:'A microphone on a stand, with soft warm lights behind it', cap:'The school speaker'},
       t:'Mordechai reads the morning news to the school. "The. Fourth. Grade. Will."',
@@ -72,7 +72,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why:{q:'Why does "On Thursday," end the first scoop?', o:['The comma says pause there','Scoops always start with On','The zoo is far away'], a:'The comma says pause there'}} ],
     done:'Read in *scoops*. Pause a little at a comma; stop at a period.' });
 
-  L('READ.FLU.L05.04', { style:'teachback', band:'E45', pic:'🛏️', today:'Let each punctuation mark tell your voice what to do',
+  L('READ.FLU.L05.04', { style:'teachback', flow: ['hook', 'learn:0', 'try:0', 'learn:1', 'try:1', 'try:2', 'try:3', 'check'], band:'E45', pic:'🛏️', today:'Let each punctuation mark tell your voice what to do',
     why:'Marks show how the words should sound.',
     hook:{ kind:'riddle', pic:'🛏️', m:{type:'photo', id:'wooden-bunk-beds-dorm-room', file:'wooden-bunk-beds-dorm-room.webp', w:1100, h:733, alt:'A room with wooden bunk beds, made up neatly', cap:'Bedtime story for Shloimy'},
       t:'Every night, Pinchas reads Shloimy a story.',
@@ -102,7 +102,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say:'Listen first. Then read it out loud yourself.', how:['! means strong.','? from a yes-or-no question goes up.','A comma: a little pause.']} ],
     done:'Let the marks steer: *?* goes up, *!* is strong, *,* pauses, *.* stops.' });
 
-  L('READ.FLU.L05.05', { style:'case', band:'E45', pic:'🧁', today:'Notice a misread word, fix it and reread',
+  L('READ.FLU.L05.05', { style:'case', flow: 'case', band:'E45', pic:'🧁', today:'Notice a misread word, fix it and reread',
     why:'One wrong word can change the whole meaning.',
     hook:{ kind:'whatswrong', pic:'🧁', m:{type:'photo', id:'muffins-in-tin', file:'muffins-in-tin.webp', w:1100, h:814, alt:'Twelve baked muffins in a muffin tin', cap:'Baking with Bubby'},
       t:'Elchonon reads Bubby\'s recipe card: "Add two cups of salt."',
@@ -115,7 +115,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           o:[['Shimon','Stop! Fix it and reread.'],['Chaim','It still makes sense. Keep reading.']], a:1,
           why:'*Large* means the same as big. The meaning did not change.' } },
       { t:'After a fix, *reread* the whole line the right way.',
-        act:{type:'dictation', q:'Bubby reads the last line the right way. Build it.', hear:'Let the muffins cool before you eat them.',
+        act:{type:'dictation', q:'Bubby reads one line the right way. Build it.', hear:'Let the muffins cool before you eat them.',
         w:['Let the muffins','cool','before you eat them.'], extra:['Let the mittens','coal'],
         say:'Listen. Build Bubby\'s line from its scoops.', how:['Listen to the whole line.','Does each scoop make sense?','Pick the words Bubby really said.']} } ],
     play:[
@@ -134,7 +134,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- Batch 2: Read It 3 Times, pieces 1-5 (.11 story, .12 play, .13 letter, .14 talk, .15 poem) ---------- */
 
-  L('READ.FLU.L05.11', { style:'story', band:'E45', pic:'📦', today:'Read a story for events, then for voices',
+  L('READ.FLU.L05.11', { style:'story', flow: 'story', band:'E45', pic:'📦', today:'Read a story for events, then for voices',
     why:'A story comes alive when the end marks steer your voice.',
     hook:{ kind:'predict', pic:'📦', m:{type:'photo', id:'core-c45-b1-ch1-silverbox', file:'core-c45-b1-ch1-silverbox.webp', w:1100, h:825, alt:'The rebbe shows the class an esrog in a silver box', cap:'Rabbi Feldman\'s silver box'},
       t:'Rabbi Feldman carries a silver box with both hands. Slowly. Carefully.',
