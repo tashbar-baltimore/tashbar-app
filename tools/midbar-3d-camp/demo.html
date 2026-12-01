@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>His Camp</title>
+<style>
+:root{color-scheme:light}
+html,body{margin:0;height:100%;overflow:hidden;background:#f4bd78;user-select:none;-webkit-user-select:none;touch-action:none}
+#camp{position:fixed;inset:0}
+#loading{position:fixed;inset:0;display:grid;place-items:center;color:#7a3e08;font:900 26px 'Trebuchet MS',system-ui,sans-serif}
+body.ready #loading{display:none}
+#left{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font:900 40px 'Trebuchet MS',system-ui,sans-serif;color:#fff8e6;text-shadow:0 4px 0 #9b4f08;opacity:0;transition:opacity .3s;pointer-events:none}
+body.left #left{opacity:1}
+</style></head>
+<body>
+<div id="camp"></div>
+<div id="loading">Loading…</div>
+<div id="left">(the game would start a run here)</div>
+<script src="camp-art.js"></script>
+<script src="camp-demo.js"></script>
+</body></html>
