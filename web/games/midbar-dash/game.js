@@ -447,8 +447,10 @@
   }
   function toolsHtml(run) { return '<div id="tools">' + (run ? K.tool('\u25B6', 'Hear it again', 'data-md="replay"') : '') + K.tool(S.sound ? '🔊' : '🔇', S.sound ? 'Sound off' : 'Sound on', 'data-md="snd"') + '</div>'; }
   function toolsDraw() { var t = document.getElementById('tools'); if (t) t.outerHTML = toolsHtml(S.screen === 'run'); }
+  /* the trails his light has opened; he picks which one he runs with (audit 2026-12-01: "trails he chooses himself") */
+  function openTrails() { return D.trails.filter(function (t) { return t.at <= (S.p.lt || 0); }); }
   function levelPills(lid) { var lv = D.level(lid), w = D.worlds.filter(function (x) { return x.id === lv.world; })[0], tr = D.trails.filter(function (t) { return t.id === (S.p.tr || 'gold'); })[0];
-    return K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', stars(LE.stars(S.p, lid))) + (S.p.lt ? K.pill('rank', '✨ ' + S.p.lt) : '') + (tr && S.p.lt ? K.pill('now', tr.name) : '') + (playable(lid) ? '' : K.pill('lock', T.soon)); }
+    return K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', stars(LE.stars(S.p, lid))) + (S.p.lt ? K.pill('rank', '✨ ' + S.p.lt) : '') + (tr && S.p.lt ? (openTrails().length > 1 ? K.quiet('✨ ' + tr.name + ' ▸', 'data-md="trail" aria-label="Change your trail of light"') : K.pill('now', tr.name)) : '') + (playable(lid) ? '' : K.pill('lock', T.soon)); }
   function title() { stopRun(); G.root.visible = false; titleBg(); var lid = LE.current(S.p), first = !S.p.pl;
     var tiles = RUNNERS.map(function (id) { var on = id === S.rn; return '<button type="button" class="tlk tlk-tile' + (on ? ' md-pick' : '') + '" data-md="rn" data-id="' + id + '" aria-pressed="' + on + '"><img alt="" src="' + (pics('dash-moves-' + id) || pics('dash-' + id + '-sheet') ? cheerImg(id) : (G.img && G.img[id] || '')) + '"><b>' + CAST[id].name + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
     var ok = playable(lid);
@@ -483,6 +485,7 @@
   UI.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-md]'); if (!b || b.disabled) return; AU.init(); AU.resume(); var a = b.getAttribute('data-md');
     if (a === 'snd') { S.sound = !S.sound; AU.mute(!S.sound); toolsDraw(); post({ t: 'sound', on: S.sound }); return; }
     if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; save(); return title(); }
+    if (a === 'trail') { var ot = openTrails(), ix = ot.map(function (t) { return t.id; }).indexOf(S.p.tr || 'gold'); S.p.tr = ot[(ix + 1) % ot.length].id; save(); AU.chime && AU.chime(); return title(); }
     if (a === 'calm') { S.focus = !S.focus; S.p.fm = S.focus ? 1 : 0; save(); return title(); }
     if (a === 'map') return map();
     if (a === 'back') return title();
