@@ -321,8 +321,9 @@
   var LSET = { oasis: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', mid: 'dash-w1-mid', near: 'dash-w1-near', path: 'dash-path', props: 'oasis' },
     canyon: { sky: 'dash-w2-sky', far: 'dash-w2-far', dunes: 'dash-w2-dunes', mid: 'dash-w2-mid', near: 'dash-w2-near', path: 'dash-path', props: 'canyon' },
     bridge: { sky: 'dash-w3-sky', far: 'dash-w3-far', mid: 'dash-w3-mid', near: 'dash-w3-near', path: 'dash-bridge-path', pw: 5, props: 'bridge', water: 1 },
-    dunes: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', near: 'dash-w1-near', path: 'dash-path', props: 'oasis' },
-    camp: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', mid: 'dash-w1-mid', near: 'dash-w1-near', path: 'dash-path', props: 'camp' },
+    dunes: { sky: 'dash-w4-sky', far: 'dash-w4-far', mid: 'dash-w4-mid', near: 'dash-w4-near', path: 'dash-path', props: 'oasis' },   /* World 4's own (order 4) */
+    springs: { sky: 'dash-w5-sky', far: 'dash-w5-far', mid: 'dash-w5-mid', near: 'dash-w5-near', path: 'dash-path', props: 'oasis' },   /* World 5's own (order 4) */
+    camp: { sky: 'dash-w6-sky', far: 'dash-w6-far', mid: 'dash-w6-mid', near: 'dash-w6-near', path: 'dash-path', props: 'camp' },   /* World 6's own (order 4) */
     /* the second areas (picture order 5): each is used only once all its pictures are in the art library */
     grove: { sky: 'dash-sky-noon', far: 'dash-w1b-far', mid: 'dash-w1b-mid', near: 'dash-w1b-near', path: 'dash-path', props: 'oasis' },
     narrows: { sky: 'dash-w2-sky', far: 'dash-w2b-far', mid: 'dash-w2b-mid', near: 'dash-w2b-near', path: 'dash-path', props: 'canyon' },
@@ -330,9 +331,9 @@
     ridge: { sky: 'dash-w4b-sky', far: 'dash-w4b-far', mid: 'dash-w4b-mid', near: 'dash-w4b-near', path: 'dash-path', props: 'oasis' },
     reeds: { sky: 'dash-sky-noon', far: 'dash-w5b-far', mid: 'dash-w5b-mid', near: 'dash-w5b-near', path: 'dash-path', props: 'oasis' },
     tentroad: { sky: 'dash-w1-sky', far: 'dash-w6b-far', mid: 'dash-w6b-mid', near: 'dash-w6b-near', path: 'dash-path', props: 'camp' } };
-  var WART = { oasis: 1, canyon: 1, bridge: 1, dunes: 1, camp: 1 };
+  var WART = { oasis: 1, canyon: 1, bridge: 1, dunes: 1, springs: 1, camp: 1 };
   /* the AREAS of each world: a run passes from one to the next behind a gust of blowing sand (HoS 2026-12-01: "we're going to need a lot more scenery"). New areas (picture order 5) are added here as their pictures arrive; only areas on the same ground are mixed, so the bridge never turns into sand */
-  var AREAS = { W1: ['oasis', 'grove', 'dunes'], W2: ['canyon', 'narrows'], W3: ['bridge', 'falls'], W4: ['dunes', 'ridge', 'oasis'], W5: ['oasis', 'reeds', 'dunes'], W6: ['camp', 'tentroad', 'dunes'] };
+  var AREAS = { W1: ['oasis', 'grove', 'dunes'], W2: ['canyon', 'narrows'], W3: ['bridge', 'falls'], W4: ['dunes', 'ridge', 'oasis'], W5: ['springs', 'reeds', 'oasis'], W6: ['camp', 'tentroad', 'dunes'] };
   function areaReady(a) { return lsetPics(a).every(function (b) { return D.art && D.art[b]; }) && !!realLook(a); }
   function nextArea(R) { for (var j = 1; j < R.areas.length; j++) { var k = (R.ai + j) % R.areas.length; if (areaReady(R.areas[k])) return k; } return -1; }
   var LKEYS = ['sky', 'far', 'dunes', 'mid', 'near'];
@@ -373,8 +374,9 @@
   /* ---- the look of each world (part 2): where the sun is in its sky picture, its colour grade and haze, the path's tint, what drifts in the air ---- */
   var LOOK2 = { oasis: { sun: [0.47, 0.78], rays: 0.34, grade: ['rgba(255,196,110,.42)', 'rgba(255,190,110,.05)', 'rgba(255,170,90,.2)'], haze: 'rgba(255,226,184,.55)', path: null, air: 'pond', clouds: 0.5, dust: 'dust' },
     bridge: { sun: [0.53, 0.92], rays: 0.3, grade: ['rgba(255,226,170,.3)', 'rgba(200,230,255,.04)', 'rgba(120,200,220,.14)'], haze: 'rgba(225,240,245,.5)', path: null, air: 'sand', clouds: 0.3, dust: 'dust' },
-    dunes: { sun: [0.47, 0.78], rays: 0.34, grade: ['rgba(255,196,110,.42)', 'rgba(255,190,110,.05)', 'rgba(255,170,90,.2)'], haze: 'rgba(255,226,184,.55)', path: null, air: 'sand', clouds: 0.45, dust: 'dust' },
-    camp: { sun: [0.47, 0.78], rays: 0.34, grade: ['rgba(255,196,110,.42)', 'rgba(255,190,110,.05)', 'rgba(255,170,90,.2)'], haze: 'rgba(255,226,184,.55)', path: null, air: 'pond', clouds: 0.5, dust: 'dust' },
+    dunes: { sun: [0.62, 0.9], rays: 0.36, grade: ['rgba(255,170,90,.42)', 'rgba(255,190,110,.05)', 'rgba(240,140,70,.22)'], haze: 'rgba(255,214,170,.55)', path: null, air: 'sand', clouds: 0.3, dust: 'dust' },   /* World 4: late afternoon */
+    springs: { sun: [0.5, 0.95], rays: 0.22, grade: ['rgba(255,236,190,.3)', 'rgba(190,240,240,.05)', 'rgba(120,210,210,.14)'], haze: 'rgba(230,248,240,.5)', path: null, air: 'sand', clouds: 0.35, dust: 'dust' },   /* World 5: a fresh morning */
+    camp: { sun: [0.5, 0.95], rays: 0.3, grade: ['rgba(255,150,120,.4)', 'rgba(200,120,200,.06)', 'rgba(170,90,160,.22)'], haze: 'rgba(240,190,200,.5)', path: null, air: 'sand', clouds: 0.3, dust: 'dust' },   /* World 6: dusk */
     canyon: { sun: [0.55, 0.0], rays: 0.4, grade: ['rgba(255,190,120,.4)', 'rgba(255,150,90,.05)', 'rgba(230,120,70,.2)'], haze: 'rgba(252,206,164,.55)', path: 'rgba(222,120,80,.32)', air: 'sand', clouds: 0.36, dust: 'dustRed' } };
   var PATHW = 3.47;   /* how wide the path picture is, in world units: its two pebble lines sit one lane apart */
   /* order 2 pictures for the scene, cut once when they are here: carved plaques (stone, gold, glowing), light (burst, ring, orb) and clouds */
@@ -474,7 +476,7 @@
     var go = function () { try { makeApp(); } catch (e) { return fail(e && e.message || e); }
       AU.mute(!S.sound); var lid = LE.current(S.p); setLook(D.worlds.filter(function (w) { return w.id === worldOf(lid); })[0].look);
       S.rn = S.p.rn || 'ari'; if (!S.p.pl && !S.stand) { /* first visit: find his starting spot */ }
-      askPics(['dash-title', 'dash-card', 'dash-gate', 'dash-gate-gold', 'dash-' + S.rn + '-sheet']); askPics(RUNNERS.map(function (id) { return 'dash-moves-' + id; })); askPics(['dash-plaques', 'dash-fx', 'dash-sky-fx', 'dash-zeidy', 'dash-tablet', 'dash-markers', 'dash-end', 'dash-map', 'dash-w1-sky', 'dash-stars', 'dash-banner']);
+      askPics(['dash-title', 'dash-card', 'dash-gate', 'dash-gate-gold', 'dash-' + S.rn + '-sheet']); askPics(RUNNERS.map(function (id) { return 'dash-moves-' + id; })); askPics(['dash-plaques', 'dash-fx', 'dash-sky-fx', 'dash-zeidy', 'dash-tablet', 'dash-markers', 'dash-end', 'dash-map', 'dash-w1-sky', 'dash-stars', 'dash-banner', 'dash-finale']);
       title(); post({ t: 'ready', w: worldOf(lid), lv: lid, stars: LE.stars(S.p, lid), soon: !playable(lid) }); };
     var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 64px MDHeb', 'בָּ'), document.fonts.ready]) : Promise.resolve();
     var timeout = new Promise(function (r) { setTimeout(r, 3000); });
@@ -633,8 +635,8 @@
 
   /* ---------------- a run ---------------- */
   /* THE STORY: the first time he enters a world, Zeidy Shlomo tells him what this part of the journey is (2 short lines) */
-  function storyScreen(w, go, again) { var zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave'), sb = ({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W6: 'dash-end' })[w.id]; if (sb && !pics(sb)) { askPics([sb]); whenReady(sb, function () { if (S.screen === 'story' && S.storyGo === go) storyScreen(w, go, true); }); }
-    screen('<div class="md-scr" style="background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv(({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W6: 'dash-end' })[w.id] || 'dash-title', 'radial-gradient(ellipse at 50% 60%,rgba(255,230,180,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:40%" aria-hidden="true"></div>' + motes(10) +
+  function storyScreen(w, go, again) { var zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave'), sb = ({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W4: 'dash-w4-sky', W5: 'dash-w5-sky', W6: 'dash-w6-sky' })[w.id]; if (sb && !pics(sb)) { askPics([sb]); whenReady(sb, function () { if (S.screen === 'story' && S.storyGo === go) storyScreen(w, go, true); }); }
+    screen('<div class="md-scr" style="background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv(({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W4: 'dash-w4-sky', W5: 'dash-w5-sky', W6: 'dash-w6-sky' })[w.id] || 'dash-title', 'radial-gradient(ellipse at 50% 60%,rgba(255,230,180,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:40%" aria-hidden="true"></div>' + motes(10) +
       '<div class="md-card' + tabletStyle() + '">' + (zu ? '<img src="' + zu + '" alt="Zeidy Shlomo waves" style="width:min(170px,30vw);margin:-8px auto 0">' : '') + K.pill('subj', w.name) +
       w.story.map(function (l) { return '<p class="md-line">' + E(storyLine(l, w)) + '</p>'; }).join('') + '<div class="md-row">' + K.main(T.letsGo, 'data-md="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
     S.storyGo = go; if (!again) w.story.forEach(function (l) { say(storyLine(l, w), { drop: 1 }); }); }
@@ -986,7 +988,8 @@
     say(T.end, { drop: 1 }); if (missed.length) teachWire(missed); if (newT || rec || wdone) setTimeout(function () { if (S.screen === 'end') AU.goldRush(); }, 1900); } }
   /* THE FINALE (fresh review 2026-11-30): the first time he finishes the last world. Zeidy Shlomo waits at the camp, the four runners cheer,
      every world he crossed is lit. The finale picture (order 4) goes behind it when it arrives; until then the camp at sunset. */
-  function finaleScreen(go) { var fb = pics('dash-finale') ? bgDiv('dash-finale') : '', eb = !fb && pics('dash-end') ? bgDiv('dash-end').replace('class="md-bg"', 'class="md-bg md-endbg"') : '', zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave'), tot = S.p.lt || 0;
+  function finaleScreen(go, again) { if (!again && !pics('dash-finale')) { askPics(['dash-finale']); whenReady('dash-finale', function () { if (S.screen === 'finale' && S.finGo === go) finaleScreen(go, true); }); }
+    var fb = pics('dash-finale') ? bgDiv('dash-finale') : '', eb = !fb && pics('dash-end') ? bgDiv('dash-end').replace('class="md-bg"', 'class="md-bg md-endbg"') : '', zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave'), tot = S.p.lt || 0;
     var who = fb || eb ? '' : '<div class="md-fin-boys">' + RUNNERS.map(function (id, k) { return '<img alt="" src="' + cheerImg(id) + '" style="animation-delay:' + (k * 0.18).toFixed(2) + 's">'; }).join('') + '</div>';
     screen('<div class="md-scr md-fin" style="' + (fb || eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + fb + eb + '<div class="md-rays" aria-hidden="true"></div>' + motes(26) + who +
       '<div class="md-card' + tabletStyle() + '">' + (zu && !fb ? '<img src="' + zu + '" alt="Zeidy Shlomo waves" style="width:min(150px,26vw);margin:-8px auto 0">' : '') +
@@ -994,7 +997,7 @@
       '<div class="md-row">' + D.worlds.map(function (w) { return K.pill('rank', '✨ ' + w.name); }).join('') + '</div>' +
       '<div class="md-row">' + K.pill('now', '✨ ' + tot + ' light in all') + '</div>' +
       '<div class="md-row">' + K.main(T.finaleGo, 'data-md="fin"') + '</div></div>' + toolsHtml() + '</div>', 'finale');
-    S.finGo = go; AU.fanfare(); setTimeout(function () { if (S.screen === 'finale') AU.goldRush(); }, 1200); say(T.finale, { drop: 1 }); say(T.finale2, { drop: 1 }); }
+    S.finGo = go; if (again) return; AU.fanfare(); setTimeout(function () { if (S.screen === 'finale') AU.goldRush(); }, 1200); say(T.finale, { drop: 1 }); say(T.finale2, { drop: 1 }); }
   /* TEACH IT BACK: drag (or tap, then tap) each item he missed to its match */
   function teachHtml(ids) { var R2 = LE.shuffle(ids, Math.random); return '<div class="md-tb"><div class="md-col">' + ids.map(function (i) { return '<div class="md-chip he" data-tb="' + i + '" tabindex="0" role="button" aria-label="' + E(D.items[i].name) + '">' + E(D.items[i].he) + '</div>'; }).join('') + '</div><div class="md-col">' +
     R2.map(function (i) { var it = D.items[i]; return '<div class="md-chip md-t" data-tt="' + i + '">' + E(it.kind === 'syl' ? it.sound : it.name) + '</div>'; }).join('') + '</div></div>'; }

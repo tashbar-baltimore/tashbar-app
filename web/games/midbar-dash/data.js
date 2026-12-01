@@ -266,7 +266,7 @@
         { id: 'W4.R2', review: true, boss: true, title: 'Review: Tricky Dunes', from: ['W4.3', 'W4.4', 'W4.5'] }
       ] }
     ,
-    { id: 'W5', name: 'Siddur Springs', look: 'oasis', art: 'springs', story: ['The camp is thirsty! Bring water from the springs.', 'The springs flow with the words of davening.', 'Read each phrase and know what it means!'], goal: 'Read tefillah phrases smoothly and know what they mean.', kinds: ['rule', 'mean', 'build'],
+    { id: 'W5', name: 'Siddur Springs', look: 'springs', art: 'springs', story: ['The camp is thirsty! Bring water from the springs.', 'The springs flow with the words of davening.', 'Read each phrase and know what it means!'], goal: 'Read tefillah phrases smoothly and know what they mean.', kinds: ['rule', 'mean', 'build'],
       levels: [
         { id: 'W5.1', step: 'LK.KRI.L03.07.a', title: 'Birchos Hashachar', items: W5['0307'] },
         { id: 'W5.2', step: 'LK.KRI.L03.08.a', title: 'Shema', items: W5['0308'] },
@@ -310,7 +310,9 @@
     'dash-run-yehuda': 2, 'dash-run-ari': 2, 'dash-run-mendel': 2, 'dash-run-tzvi': 2, 'dash-moves-yehuda': 2, 'dash-moves-ari': 2, 'dash-moves-mendel': 2, 'dash-moves-tzvi': 2,
     'dash-plaques': 2, 'dash-markers': 2, 'dash-fx': 2, 'dash-sky-fx': 2, 'dash-zeidy': 2, 'dash-props-oasis': 2, 'dash-props-canyon': 2, 'dash-tablet': 1,
     /* order 3 (2026-11-30): dunes, World 3's gorge and plank bridge, bridge and camp props, the stars, light streaks (the banner waits: see the picture orders) */
-    'dash-w1-dunes': 2, 'dash-w2-dunes': 2, 'dash-w3-sky': 2, 'dash-w3-far': 2, 'dash-w3-mid': 2, 'dash-w3-near': 2, 'dash-bridge-path': 1, 'dash-props-bridge': 2, 'dash-props-camp': 2, 'dash-stars': 1, 'dash-run-dust': 2, 'dash-banner': 2 };
+    'dash-w1-dunes': 2, 'dash-w2-dunes': 2, 'dash-w3-sky': 2, 'dash-w3-far': 2, 'dash-w3-mid': 2, 'dash-w3-near': 2, 'dash-bridge-path': 1, 'dash-props-bridge': 2, 'dash-props-camp': 2, 'dash-stars': 1, 'dash-run-dust': 2, 'dash-banner': 2,
+    /* order 4 (2026-12-01): Worlds 4-6 their own places, the finale, the level stones */
+    'dash-w4-sky': 2, 'dash-w4-far': 2, 'dash-w4-mid': 2, 'dash-w4-near': 2, 'dash-w5-sky': 2, 'dash-w5-far': 2, 'dash-w5-mid': 2, 'dash-w5-near': 2, 'dash-w6-sky': 2, 'dash-w6-far': 2, 'dash-w6-mid': 2, 'dash-w6-near': 2, 'dash-finale': 2, 'dash-level-stones': 2 };
   /* each runner's sheets (order 2): run = 10 frames of one stride in a row (both slices joined), moves = 6 frames (lean left, lean right, take-off,
      in the air, landing, cheering to us); [frame width, frame height, the boy's usual height in it] in app-ready pixels; every frame stands on its bottom edge */
   var SHEETS = { yehuda: { run: [141, 301, 296], moves: [180, 301, 262] }, ari: { run: [148, 301, 293], moves: [203, 301, 277] },
