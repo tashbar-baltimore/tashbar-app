@@ -9,7 +9,7 @@ source: original
 pic: g2-draw-cover.webp
 ---
 [pic: g2-draw-c3p1.webp]
-"Come play ball with us," said Shmuli. Shaul looked down. "I can draw," he said. "But I can't kick at all."
+"Come play ball with us," said Shmuli. Shaul looked down. "I can draw," he said. "But I can't kick at all. I always fall."
 ===
 [pic: g2-draw-c3p2.webp]
 "We will help you," said Dov. "Look at the ball. Then kick it hard!" Shaul came around to Shmuli's lawn. He walked up to the ball.
@@ -18,6 +18,4 @@ pic: g2-draw-cover.webp
 Shaul gave the ball a big kick. Up, up, up! It sailed over the wall. Thump!
 ===
 [pic: g2-draw-c3p4.webp]
-Shmuli and Dov fell on the lawn, grinning. "Don't worry," said Shaul. "I know a boy who lives there!"
---- words
-lawn: a yard of short green grass
+Shmuli and Dov fell on the lawn, smiling. "Don't worry," said Shaul. "I know a boy who lives there!"

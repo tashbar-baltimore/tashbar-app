@@ -9,16 +9,15 @@ source: original
 pic: g2-bear-cover.webp
 ---
 [pic: g2-bear-c2p1.webp]
-The shape had brown fur. It had two round ears. It was so big! "It's a bear!" said Eli. "A bear on our stairs!"
+The shape had brown fur. It had a big round head. It was so big! "It's a bear!" said Eli. "A bear on our stairs!"
 ===
 [pic: g2-bear-c2p2.webp]
-"Bears do not live on Maple Street," said Shmuli. But his voice was very small.
+"Bears do not live on Maple Street," said Shmuli. But his voice was very, very small.
 ===
 [pic: g2-bear-c2p3.webp]
-Shmuli grabbed a pear from his snack plate. "If it is a bear," he said, "I will give it a pear."
+Shmuli grabbed the pear. "If it is a bear," he said, "I will give it a pear."
 ===
 [pic: g2-bear-c2p4.webp]
-"Who is there?" called Shmuli. The bear did not answer. It just came up, step by step. Eli hid behind a chair.
+"Who is there?" called Shmuli. The bear did not speak. It just came up, step by step. Eli hid behind a chair.
 --- words
 stairs: steps that go up from one floor to the next
-shape: the outline of something you cannot see well

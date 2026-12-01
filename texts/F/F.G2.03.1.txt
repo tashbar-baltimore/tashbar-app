@@ -9,16 +9,15 @@ source: original
 pic: g2-bear-cover.webp
 ---
 [pic: g2-bear-c1p1.webp]
-It was late. Eli was in bed. But he could not sleep. Tomorrow was his birthday! He hoped for a big surprise.
+It was late. Eli was in bed. But he could not sleep. Tomorrow was his birthday! A pear sat by his bed for a snack.
 ===
 [pic: g2-bear-c1p2.webp]
-Creak. Creak. Something was on the stairs. Eli sat up in bed. He stared at the door.
+Creak. Creak. Something was on the stairs. Eli sat up in bed. He stared at the door. He was scared.
 ===
 [pic: g2-bear-c1p3.webp]
 Eli tiptoed to Shmuli's bed. He gave him a shake. "Shmuli! Wake up! There is something on the stairs!"
 ===
 [pic: g2-bear-c1p4.webp]
-Shmuli put on his glasses. The boys peeked out the door. A big brown shape was coming up the stairs! Eli grabbed Shmuli's arm.
+Shmuli put on his glasses. The boys peeked out the door. A big brown shape came up the stairs! Eli grabbed Shmuli's arm.
 --- words
 stairs: steps that go up from one floor to the next
-shape: the outline of something you cannot see well
