@@ -360,5 +360,21 @@ function cpPage_() {
 function hubData(token) { var s = sgStaff_(token); try { if (typeof coreMerge_ === 'function') coreMerge_(); } catch (e) {}
   var lad = {}; try { Object.keys(CI_INDEX.lad || {}).forEach(function (k) { lad[k] = CI_INDEX.lad[k].map(function (x) { return [x[0], x[1], x[2] || '']; });   /* id, lesson name, the skill in plain words */ }); } catch (e) {}
   var lk = {}; try { lk = CI_INDEX.lk || {}; } catch (e) {}
-  return { ok: true, name: (s.who && s.who.name) || 'Staff', url: ScriptApp.getService().getUrl(), lad: lad, lk: lk, built: (typeof CI_INDEX !== 'undefined' && CI_INDEX.built) || '' }; }
+  return { ok: true, name: (s.who && s.who.name) || 'Staff', head: sgIsHead_(s), url: ScriptApp.getService().getUrl(), lad: lad, lk: lk, sf: hubSkillFlow_(), built: (typeof CI_INDEX !== 'undefined' && CI_INDEX.built) || '' }; }
+/* THE LADDERS (SkillFlowData.js, the staff Curriculum tree: Kodesh from Aleph-Beis, English, Math, Science), compact for the hub:
+   [id, strand name, strand order, flow order, grade, the skill in words (Kodesh: its name; others: its objective), builds-on ids, lesson name].
+   Planned skills (PLAN.*) are included, so the hub shows them as "not built yet". Built once per server start. */
+var HUB_SF_ = null;
+function hubSkillFlow_() {
+  if (HUB_SF_) return HUB_SF_;
+  var out = [], ord = 0;
+  try { var D = JSON.parse(SF_DATA_JSON);
+    ['KODESH', 'ENGLISH', 'MATH', 'SCIENCE'].forEach(function (k) { var S = D[k]; if (!S) return; var ln = {}, pre = {};
+      (S.lanes || []).forEach(function (l, i) { ln[l.id] = [l.name, i]; });
+      (S.edges || []).forEach(function (e) { (pre[e[1]] = pre[e[1]] || []).push(e[0]); });
+      (S.nodes || []).forEach(function (n) { var L = ln[n.lane] || [n.lane, 99];
+        out.push([n.id, L[0], L[1], ord++, String(n.g || ''), k === 'KODESH' ? String(n.name || '') : String(n.obj || n.name || ''), pre[n.id] || [], String(n.name || ''), k, String(n.lane || '')]); }); });
+  } catch (e) {}
+  HUB_SF_ = out; return out;
+}
 function cpLoad(token) { var s = sgStaff_(token); return { ok: true, name: (s.who && s.who.name) || 'Staff', url: ScriptApp.getService().getUrl() }; }

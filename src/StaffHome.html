@@ -277,7 +277,7 @@ var A={
  points:['⭐','Tashbar Points','Daily sign-off: attendance, on time, work and middos for your class.','a.tb[href*="so=1"]'],
  tree:['🌳','Curriculum tree','Every skill from Kindergarten to 8th grade, step by step.','sf:ENGLISH'],
  see:['👀','See what the kids see','Play any lesson exactly the way a boy sees it.','[data-sb=see]'],
- hub:['🧭','Tashbar Hub','Everything in the app in one place: every subject, grade, lesson, game and feature, and where we are thin.','hub'],   /* HoS 2026-12-01: StaffHub.html */
+ hub:['🧭','Tashbar Learning','The new staff portal: everything in the app, each in one place.','hub'],   /* HoS 2026-12-01: StaffPortal.html (falls back to the curriculum pages, StaffHub.html) */
  lib:['📚','Library & Assign','Find any lesson and assign it to boys or groups.','#lbx-btn'],
  dept:['🏫','Departments','Each department: its lessons, to-do list and boys.','#dp-btn'],
  cmap:['🗺️','Whole-school course map','Every subject, level and lesson, and the gaps.','[data-dmap=school]'],
@@ -344,7 +344,7 @@ function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar');
     /* Moshe 2026-12-01 (Teach redo, mock-up v1): Assign work, Library and "Play any lesson as a boy" on top; the old tool list becomes three side boxes (Lessons, Maps, Departments), every tool kept */
     var tb=function(k,t){ return A[k]?'<button type="button" class="shb" data-sh="do" data-k="'+k+'"'+hid(k)+'>'+E(t)+'</button>':''; };
     var box=function(t,p,ks){ var l=toolList('',ks); return l?'<div class="wt-card"><h3>'+E(t)+'</h3><p>'+E(p)+'</p>'+l.replace(/^<h3 class="sh-tl"><\/h3>/,'')+'</div>':''; };
-    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+tb('yc','Assign work')+tb('lib','Library')+tb('see','Play any lesson as a boy')+tb('hub','🧭 Tashbar Hub')+'</div></div>'
+    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+tb('yc','Assign work')+tb('lib','Library')+tb('see','Play any lesson as a boy')+tb('hub','🧭 Tashbar Learning')+'</div></div>'
       +window.TEACH.html(box('Lessons','Find, write and give out lessons.',['lib','myles'])+box('Maps','The whole curriculum at a glance.',['hub','map','cmap','lk'])+box('Departments','For department heads.',['dept']));
   } else { var P=PAGE.curriculum; h+='<h1>'+E(P.t)+'</h1><p class="lead">'+E(P.lead)+'</p>'+toolList('Curriculum tools',['see','tree'].concat(P.more)); }   /* only if StaffTeach.html did not load */
   p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='today'){ loadNeeds(false); loadHub(false); } if(S.area==='me') loadHub(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students'&&ST.view==='cls') loadSC(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
@@ -796,7 +796,7 @@ function run(k){ var a=A[k]; if(!a) return; var how=a[3];
   if(/^sf:/.test(how)){ if(window.SF) window.SF.open(how.slice(3)); return; }
   if(/^area:/.test(how)) return area(how.slice(5));
   if(/^st:/.test(how)){ ST.f=how.slice(3); ST.q=''; ST.g='all'; area('students'); return; }
-  if(how==='hub') return frame(location.origin+'/?cp=1&hub=1','🧭 Tashbar Hub');
+  if(how==='hub'){ if(window.TL_PORTAL) return window.TL_PORTAL.show(); return frame(location.origin+'/?cp=1&hub=1','🧭 Tashbar Learning'); }
   if(how==='dlg:start') return startOpen();
   if(how==='dlg:fam') return famOpen();
   if(how==='rv:all') return press('data-rv','all');
@@ -900,7 +900,7 @@ window.addEventListener('click',function(e){ if(!body().classList.contains('sh-o
    rewriting FireLinks.html does: window.open with this frame as the target), with a clear Back bar ================= */
 function leaves(u){ try{ var x=new URL(String(u),location.href); if(x.protocol!=='http:'&&x.protocol!=='https:') return false;
   return /[?&](so|canteen|pf|cp|pp|check)=1(&|$)/.test(x.search)||(/[?&]ms=1(&|$)/.test(x.search)&&/[?&]old=1(&|$)/.test(x.search)); }catch(e){ return false; } }
-function frTitle(u){ var s=String(u); return /[?&]so=1/.test(s)?'⭐ Tashbar Points (daily sign-off)':/[?&]canteen=1/.test(s)?'🍎 Canteen & menu':/[?&]pf=1/.test(s)?'🧭 Pathfinder report':/[?&]old=1/.test(s)?'✍️ Written work':/[?&]hub=1/.test(s)?'🧭 Tashbar Hub':/[?&]cp=1/.test(s)?'👀 See what the kids see':/[?&]pp=1/.test(s)?'👪 Parent page':'Page'; }
+function frTitle(u){ var s=String(u); return /[?&]so=1/.test(s)?'⭐ Tashbar Points (daily sign-off)':/[?&]canteen=1/.test(s)?'🍎 Canteen & menu':/[?&]pf=1/.test(s)?'🧭 Pathfinder report':/[?&]old=1/.test(s)?'✍️ Written work':/[?&]hub=1/.test(s)?'🧭 Tashbar Learning':/[?&]cp=1/.test(s)?'👀 See what the kids see':/[?&]pp=1/.test(s)?'👪 Parent page':'Page'; }
 var prevOpen=window.open;
 function frame(u,title){ var w=q('#sh-fr'); if(!w){ w=document.createElement('div'); w.id='sh-fr'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); body().appendChild(w); }
   title=title||frTitle(u); w.innerHTML='<div class="frb"><button type="button" data-shfr="x">← Back to the staff portal</button><span>'+E(title)+'</span></div><iframe name="sh-frame" title="'+E(title)+'"></iframe>';
