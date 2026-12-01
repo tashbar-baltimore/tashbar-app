@@ -151,7 +151,7 @@ module.exports = async function (pg) {
     const MIS = /mistake|wrong|flipped|forgot|dropped|oops|mixed up|look-?alike|sneaky|tricky|trap|not right|is it right|which (one )?is right|right or|fix it|find the error|silly|❌|✗|✘/i;
     const res = {}, sent = t => S(t).replace(/\*/g, '').split(/(?<=[.!?]["”']?)\s+/).filter(x => x.trim()), maxW = t => Math.max(0, ...sent(t).map(words));
     const KINDS = (window.OB && OB.HOOKS) || {}, nfSets = {}, r2Sets = {}, r2Info = {};
-    const R2_REAL = ['blocks', 'tenframe', 'trace', 'combine', 'dictation', 'map', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'write', 'balance', 'lines', 'numberline', 'longdiv'];
+    const R2_REAL = ['blocks', 'tenframe', 'trace', 'combine', 'dictation', 'map', 'parts', 'storymap', 'timeline', 'label', 'organizer', 'graph', 'fbar', 'barmodel', 'scene3d', 'write', 'balance', 'lines', 'numberline', 'longdiv', 'scoop'];
     const R2_CAPPED = ['hop', 'order', 'tiles'], GIMMICK = /\b(codes?|secrets?|missions?|detectives?|experts?)\b/gi;
     const KIDWORDS = /\b(tri|quad|quadri|penta|hexa|hepta|octa|gon|gons|identify|determine|categori[sz]e|classify|analy[sz]e|evaluate|interpret|demonstrate)\b/i;
     const seenText = o => JSON.stringify(o, (k, v) => /^(type|kind|style|band|id|src|img|pic|art|a|ans|key|land)$/.test(k) ? undefined : v);
@@ -198,7 +198,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         if (blocks.some(x => maxW(x) > capS)) v.push('short');
         const pm = (typeof TL_PIC_MAP !== 'undefined' && TL_PIC_MAP) || window.TL_PIC_MAP || {}, hasFile = o => /"file":"[^"]+\.(webp|png|jpe?g|svg)"/.test(JSON.stringify(o));
         if (!hasFile(h) && !pm[id + '|*']) v.push('realpic');   /* version 4.4: on the opening itself (a picture on another screen does not count) */
-        const R2_BIG = ['blocks', 'tenframe', 'map', 'timeline', 'label', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'partition', 'ruler', 'numberline', 'protractor', 'voice', 'edit', 'trace', 'combine'];
+        const R2_BIG = ['blocks', 'tenframe', 'map', 'timeline', 'label', 'graph', 'fbar', 'barmodel', 'scene3d', 'area', 'sequence', 'coins', 'clock', 'balance', 'lines', 'polygon', 'partition', 'ruler', 'numberline', 'protractor', 'voice', 'edit', 'trace', 'combine', 'scoop'];
         const R2_SLOT = ['organizer', 'storymap', 'sort', 'match', 'tiles', 'order', 'cloze', 'evidence', 'findall', 'parts'];
         if (!Y.some(a => a && R2_BIG.indexOf(a.type) >= 0)) v.push('bigmoment');
         { const bigs = Y.filter(a => a && R2_BIG.indexOf(a.type) >= 0); if (bigs.length && bigs.every(a => a.type === 'edit' && (a.fix || []).length < 3)) v.push('shortedit'); }   /* version 4.7 */
