@@ -52,7 +52,7 @@ module.exports.page = async function (pg) {
       /* registered, kit tiles with the Store door, grade 2 and up only */
       const tl = id => { const d = document.createElement('div'); d.innerHTML = K.tile(id); return d.firstElementChild; };
       o.tiles = ['bank', 'store'].every(id => { const b = tl(id); return b && b.classList.contains('tlk-tile') && b.getAttribute('data-shdoor') === 'store' && b.getAttribute('data-shgo') === id; });
-      window.TL_MAP = { sid: A.st.id, grade: 5 }; o.g5 = K.places('k').some(d => d.id === 'bank') && K.shown('store') && !K.places().some(d => d.id === 'store');   /* one door: the Store lives inside My money */
+      window.TL_MAP = { sid: A.st.id, grade: 5 }; o.g5 = K.places('k').some(d => d.id === 'bank') && K.places('c').some(d => d.id === 'store');   /* one door: the Store lives in the Golden City */
       window.TL_MAP = { sid: A.st.id, grade: 1 }; o.g1 = K.shown('bank') || K.shown('store');
       window.TL_MAP = keep.map;
       /* MY MONEY */
@@ -63,7 +63,7 @@ module.exports.page = async function (pg) {
         o.bankWords = /What can I do with my money\?/.test(bk.textContent) && /\$742\.50/.test(bk.textContent) && /\+\$6\.50 today/.test(bk.textContent);
         o.bankAsked = calls.some(c => c.fn === 'stInfo' && c.args[0] === SRV.token);
         /* one route to each thing (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): Spend, Give and his money week here; no Canteen tag, one name */
-        o.four = !!q('#shk-bank [data-shm="store"][data-t="fun"]') && !!q('#shk-bank [data-shm="view"][data-v="give"]') && !!q('#shk-bank [data-shm="view"][data-v="history"]') && !q('#shk-bank [data-shm="view"][data-v="week"],#shk-bank [data-shm="view"][data-v="story"],#shk-bank [data-shm="view"][data-v="statement"]') && !q('#shk-bank [data-t="canteen"],#shk-bank [data-t="give"],#shk-bank [data-t="mine"]') && !/Tashbar Bank|Things I bought/.test(bk.textContent);
+        o.four = !q('#shk-bank [data-shgo="store"],#shk-bank [data-shgo="canteen"]') && !!q('#shk-bank [data-shm="view"][data-v="give"]') && !!q('#shk-bank [data-shm="view"][data-v="history"]') && !q('#shk-bank [data-shm="view"][data-v="week"],#shk-bank [data-shm="view"][data-v="story"],#shk-bank [data-shm="view"][data-v="statement"]') && !q('#shk-bank [data-t="canteen"],#shk-bank [data-t="give"],#shk-bank [data-t="mine"]') && !/Tashbar Bank|Things I bought/.test(bk.textContent);
         shmTap('#shk-bank [data-shm="view"][data-v="history"]'); await sleep(60);
         o.storyTitle = title('bank'); o.storyBack = backFirst(q('#shk-bank')); o.storyRows = qa('#shk-bank .shm-rows .r:not(.none)').length;
         o.storyFirst = ((q('#shk-bank .shm-rows .r em') || {}).textContent || '');
@@ -163,7 +163,7 @@ module.exports.page = async function (pg) {
     chk(o.g5 && !o.g1, 'My money and the Store are for grade 2 and up, never for a K-1 boy (got g5 ' + o.g5 + ', g1 ' + o.g1 + ')');
     chk(o.goBank && o.bank && o.bankTitle === 'My money', 'SHK.go("bank") opens My money');
     chk(o.bankHouse && o.bankKit && o.bankMains <= 1 && o.bankX === 0, 'My money has one house top left, only kit buttons, at most one main, no x');
-    chk(o.bankWords && o.four, 'My money shows his money, today, Spend, Give and ONE My money history (no separate week, story or statement), and no Canteen Cards tag, Tashbar Bank or Things I bought (one route to each thing)');
+    chk(o.bankWords && o.four, 'My money shows his money, today, Save, Give and ONE My money history (the Store and the Canteen live only in the Golden City) (no separate week, story or statement), and no Canteen Cards tag, Tashbar Bank or Things I bought (one route to each thing)');
     chk(o.bankAsked, 'My money asks the server (stInfo with his token)');
     chk(o.storyTitle === 'My money history' && o.storyBack && o.storyRows === 3 && o.storyFirst === '$742.50' && o.storyAll === 4, 'My money history (one door: the week, the statement and the story in one): Back before the house, this week (3) and everything (4), the balance after each line (got ' + JSON.stringify([o.storyTitle, o.storyBack, o.storyRows, o.storyFirst, o.storyAll]) + ')');
     chk(o.backMain, 'Back returns to My money');

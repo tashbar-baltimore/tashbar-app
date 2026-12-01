@@ -50,7 +50,7 @@ module.exports.page = async function (pg) {
       /* the five tiles: kit tiles with their class-lock doors */
       const want = { canteen: 'canteen', library: 'library', olamhaba: 'olamhaba', music: 'music', talk: 'talk' };
       o.tiles = Object.keys(want).map(id => { const t = document.createElement('div'); t.innerHTML = K.tile(id); const b = t.firstElementChild; return !!(b && b.classList.contains('tlk-tile') && b.getAttribute('data-shdoor') === want[id] && b.getAttribute('data-shgo') === id); });
-      o.listed = Object.keys(want).every(id => K.shown(id)) && !K.places().some(d => Object.keys(want).indexOf(d.id) >= 0);   /* one door (docs/ONE-DOOR.md): each lives inside one place (Canteen in My money; Library in My learning; Talk, Olam Haba, Music in Me), never on the home row */   /* Music is a setting in My profile, not a Golden City tile (HoS 2026-12-01) */
+      o.listed = Object.keys(want).every(id => K.shown(id)) && K.places('c').some(d => d.id === 'canteen') && !K.places().some(d => d.id !== 'canteen' && Object.keys(want).indexOf(d.id) >= 0);   /* one door (docs/ONE-DOOR.md): the Canteen in the Golden City; Library in My learning; Talk, Olam Haba, Music in Me */   /* Music is a setting in My profile, not a Golden City tile (HoS 2026-12-01) */
       await sleep(300); calls.length = 0;
 
       /* ---------- THE CANTEEN ---------- */

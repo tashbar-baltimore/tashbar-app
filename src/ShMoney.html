@@ -374,10 +374,9 @@ function bankMain(){ const s=sums(), b=bal(), ch=A.st&&A.st.chest, gi=goalItem()
  const T=(attrs,icon,emoji,label,badge)=>({attrs,icon,emoji,label,badge});
  const tags=[gi?T(`data-shdoor="store" data-shm="store" data-t="${gi.cat==='real'?'real':'fun'}"`,'','🎯','Save',b>=price?P('now','Ready!'):''):T('data-shdoor="store" data-shm="store" data-t="fun"','','🎯','Save',''),
   T('data-shm="view" data-v="give"','','💝','Give',''), T('data-shm="view" data-v="history"','ycw-ic-bank','📜','My money history',''),
-  T('data-shm="view" data-v="club"','','🏅','$1,000 Club',''), T('data-shm="view" data-v="learn"','','📚','Money lessons',learnPill())]
-  .concat((K.inside?K.inside('bank',['store']):[]).map(d=>K.placeTag(d.id)));   /* ONE DOOR (docs/ONE-DOOR.md): the Canteen lives here, in My money */
+  T('data-shm="view" data-v="club"','','🏅','$1,000 Club',''), T('data-shm="view" data-v="learn"','','📚','Money lessons',learnPill())];
  const goal=gi?`<div class="shm-line shm-goalrow">${E(gi.emoji||'🎯')} ${E(gi.name)} <span class="shm-bar"><i style="width:${pct(b,price)}%"></i></span>${P(b>=price?'now':'money',b>=price?'You can buy it!':$(Math.min(b,price))+' of '+$(price))}</div>`:'';
- return `${hero.replace('</section>',goal+'</section>')}${K.ledge({note:'What can I do with my money?',main:{icon:'ycb-ic-store',emoji:'🛍️',attrs:'data-shdoor="store" data-shm="store" data-t="fun"',sub:'Spend',name:'The Grand Market',pill:P('prog','Fun upgrades and real prizes')},tags})}`; }
+ return `${hero.replace('</section>',goal+'</section>')}${K.ledge({note:'What can I do with my money?',tags})}`; }
 function storyHTML(){ const L=ledger(), all=M.story==='all', s=sums(); let run=bal();
  const rows=L.map(x=>{ const r={x,after:run}; run-=Number(x.amt)||0; return r; }).filter(r=>all||r.x.at>=s.wk0).slice(0,all?60:30);
  const list=rows.map(r=>`<div class="r"><small>${E(dayWord(r.x.at))}</small><span>${E(why(r.x.why))}</span>${P('money',(r.x.amt<0?'−':'+')+usd(r.x.amt))}<em>${$(r.after)}</em></div>`).join('')

@@ -22,13 +22,14 @@
 HOME:  ★ Start  (today's lesson: the ONLY gold Start)
        My learning · My money · Me · Free time
  My learning: my map and levels, all my lessons, level checks, skill tree, Torah Tracks and Taryag Quest,
-              Chumash by Parsha, the Workshop (Block Builders, Chumash & Timeline Lab), Chavrusa Arena, Daily Mix
- My money:    my money, ONE history (this week + story + bank statement in one list), Save, Give, $1,000 Club,
-              money lessons, the Store, the Canteen (canteen money, buy food)
+              Chumash by Parsha, My Library, the Workshop (Block Builders, Chumash & Timeline Lab), Chavrusa Arena, Daily Mix
+ My money:    my money, ONE history (this week + story + bank statement in one list), Save, Give, $1,000 Club, money lessons
  Me:          my picture, ONE scoreboard (money and my rank: badges live inside the rank), My week, My stuff,
               settings (sound, finger effects, music), Talk to my Rebbe, notes from home, Olam Haba (no counter)
- Free time:   Game Pavilion (Mistake Detective, Kodesh Quest, Joke Book), opens after his work
+ Free time:   flies him up to THE GOLDEN CITY (HoS approval 2026-12-01: "don't make the student experience boring"):
+              the Game Pavilion (Mistake Detective, Kodesh Quest, Joke Book; opens after his work), the Store, the Canteen
 ```
+- Clean and easy, never boring: the pictures, the flights, the petals behind the cards and the Golden City stay; what goes is the second and third door to the same thing.
 - Scoreboards: **money and one rank**. XP, the bosses-beaten count, the stamps and mitzvos counters and the Olam Haba pearls stop being shown as scores (the learning and the progress behind them stay).
 - Old layers that appear on their own are switched off or move into their one home: the corner menu (its copies of Sign out, Message my rebbe, Sound and Music), the welcome pop-up, the theme tune, the win moment and daily party (the lesson's own DONE screen stays), payday opening the old Store, the treasure chest pop-up, notes from home (into Me), the floating Workbook and picture buttons.
 
