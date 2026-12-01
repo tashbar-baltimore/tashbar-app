@@ -14,7 +14,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   function P(id, w, h, alt, cap) { return { type: 'photo', id: id, file: id + '.webp', w: w, h: h, alt: alt, cap: cap }; }
 
   /* .01 Compound-complex (L.7.1b): two clauses that stand plus at least one that leans; the joining word shows the link (and adds, but
-     shows a contrast, so a result, although a surprise); a comma where the leaning clause ends and a comma BEFORE the joining word.
+     shows a contrast, so a result, although despite this); a comma before a joining word, and only after an opening leaning clause.
      Proven order: review (join two sentences so one clause leans, LANG.GRAM.L08.01), I do (simple, compound, complex, compound-complex
      side by side; a phrase is not a clause; the link words and the comma), we do (Shmuel's three debate notes built into one sentence),
      you do (the Beacon's debate report: five link and comma mistakes, the big moment). */
@@ -57,7 +57,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         act: { type: 'write', q: 'Your chavrusa asks: "How do I know a sentence is compound-complex?" Teach him how to check.', what: 'sentence', sentence: false,
           keys: [{ w: ['two stand', 'two that stand', 'two can stand', 'two independent', 'two full', 'two main', 'two complete', 'two whole', 'two sentences', 'two of them stand', 'two stand alone', 'two can be sentences', 'two are independent', 'two clauses can stand', 'two clauses that can stand', 'two make sense', 'two standing', 'two that can', 'two clauses are complete', 'two are complete', 'two complete thoughts', 'two are sentences'], neg: false, tip: 'Say how many clauses stand alone: two.' },
             { w: ['lean', 'leans', 'leaning', 'dependent', 'depends', 'cannot stand', 'can\'t stand', 'does not stand', 'doesn\'t stand', 'not stand', 'needs another', 'needs the other', 'cannot be a sentence', 'can\'t be a sentence', 'subordinate', 'not a complete thought', 'not complete', 'incomplete'], neg: false, tip: 'Say what the other clause does: it leans.' }],
-          traps: [{ w: ['two dependent', 'two lean', 'two leaning', 'two that lean', 'two leans', 'one independent', 'one stands', 'one that stands', 'one can stand', 'only one stand', 'three independent', 'three stand', 'no dependent', 'zero dependent', 'no leaning', 'none lean', 'none leans', 'nothing leans', 'without a dependent', 'no subordinate', 'zero leaning', 'without any dependent'], tip: 'Count again. How many stand alone? How many lean?' }],
+          traps: [{ w: ['two dependent', 'two lean', 'two leaning', 'two that lean', 'two leans', 'one independent', 'one stands', 'one that stands', 'one can stand', 'only one stand', 'three independent', 'three stand', 'no dependent', 'zero dependent', 'no leaning', 'none lean', 'none leans', 'nothing leans', 'without a dependent', 'no subordinate', 'zero leaning', 'without any dependent', 'no clause that leans', 'no clause leans', 'no clause that depends', 'no leaning clause', 'a phrase', 'and phrase'], tip: 'Count again. How many stand alone? How many lean?' }],
           caps: false, min: 6, max: 35, model: 'Count the clauses. Two stand alone, and at least one leans.',
           say: 'Write the test for your chavrusa.',
           how: ['How many clauses stand alone?', 'How many lean? Like this: "When it rained, we sang, and Avi danced."'] } }
@@ -80,12 +80,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         story: 'Yaakov wrote up the debate for the school paper. It has five mistakes in links and commas.',
         t: 'When the bell rang the debate began, and Eli spoke. Because Eli was sick, he spoke well, and we clapped. Akiva had proof, but he won when the judges voted. After Akiva won, Eli smiled and, the boys shook hands.',
         fix: [{ at: 'rang', to: 'rang,', o: ['rang.', 'rung'], why: '"When the bell rang" leans. A comma ends it.', hint: 'Where does the leaning clause end?' },
-          { at: 'Because', to: 'Although', o: ['So', 'And'], why: 'Sick, yet he spoke well: a surprise.', hint: 'Is being sick a reason to speak well?' },
+          { at: 'Because', to: 'Although', o: ['So', 'And'], why: 'He spoke well despite this: although.', hint: 'Is being sick a reason to speak well?' },
           { at: 'but', to: 'so', o: ['although', 'because'], why: 'He had proof. Winning is the result.', hint: 'Is winning a contrast, or a result?' },
           { at: 'smiled', to: 'smiled,', o: ['smiled.', 'smiles'], why: 'Two clauses stand. A comma goes before and.', hint: 'Two clauses stand here. What goes before and?' },
           { at: 'and,', to: 'and', o: ['and.', 'but,'], why: 'No comma after the joining word.', hint: 'Does a comma go after a joining word?' }],
         say: 'Find the five mistakes. Fix each link and comma.',
-        how: ['Read each link: more, contrast, result or surprise?', 'Then check commas: after the leaning clause, and before the joining word.'] }
+        how: ['Read each link: more, contrast, result, reason or despite this?', 'Then check commas: after the leaning clause, and before the joining word.'] }
     ],
     done: 'Two clauses stand, one leans. The joining word shows the link, with a comma before it.'
   });
@@ -130,7 +130,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           keys: [{ w: ['strong verb', 'stronger verb', 'better verb', 'one verb', 'strong word', 'stronger word', 'better word', 'action word', 'verb', 'raced', 'sprinted', 'dashed', 'rushed', 'zoomed', 'bolted', 'ran', 'swap went', 'change went', 'replace went', 'instead of went'], neg: false, tip: 'Move 1: swap the weak verb for a strong one.' },
             { w: ['really', 'empty', 'extra word', 'extra words', 'fluff', 'useless', 'not needed', 'unneeded', 'unnecessary', 'filler'], neg: false, tip: 'Move 2: cut the empty word.' },
             { w: ['there was', 'start with', 'dont start', 'never start', 'doer', 'subject', 'begin with', 'cut there', 'take out there', 'remove there', 'drop there', 'get rid of there', 'who did', 'a boy raced', 'the boy raced', 'a boy ran', 'a boy sprinted', 'a boy dashed', 'a boy rushed', 'a boy zoomed'], neg: false, tip: 'Move 3: cut "There was". Start with the doer.' }],
-          traps: [{ w: ['add really', 'add very', 'keep really', 'use really', 'say very', 'add more words', 'add words', 'keep there was', 'should start with there', 'always start with there', 'start it with there', 'really very', 'keep went', 'went fast the same', 'same verb', 'say a boy went', 'write a boy went', 'say the boy went', 'to a boy went', 'ran fast', 'really is fine', 'really is ok', 'keep it', 'very fast', 'ran really', 'raced really', 'who ran', 'who raced', 'who sprinted', 'who dashed', 'who rushed', 'who zoomed'], tip: 'Sharper means fewer words. Which words come out?' }],
+          traps: [{ w: ['add really', 'add very', 'keep really', 'use really', 'say very', 'add more words', 'add words', 'keep there was', 'should start with there', 'always start with there', 'start it with there', 'really very', 'keep went', 'went fast the same', 'same verb', 'say a boy went', 'write a boy went', 'say the boy went', 'to a boy went', 'ran fast', 'really is fine', 'really is ok', 'keep it the same', 'keep it in', 'keep it there', 'very fast', 'ran really', 'raced really', 'who ran', 'who raced', 'who sprinted', 'who dashed', 'who rushed', 'who zoomed'], tip: 'Sharper means fewer words. Which words come out?' }],
           caps: false, min: 8, max: 40, model: 'Cut There was and start with the doer. Cut really. Use one strong verb: A boy raced.',
           say: 'Write the three moves for your chavrusa.',
           how: ['Which words say nothing? Which verb is weak?', 'Like this: "There was a man who talked loudly" becomes "A man shouted."'] } }
