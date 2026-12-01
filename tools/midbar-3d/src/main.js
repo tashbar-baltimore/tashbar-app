@@ -8,7 +8,8 @@ import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES,
 import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart } from './moments.js';
-import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl } from './art.js';
+import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl, pic } from './art.js';
+import { mountCamp, CAMP_ART, CAMP_ITEMS, CAMP_MAX_LEVEL } from './camp.js';
 
 const D = window.MD_DATA, LE = window.MD_LEARN, K = window.TLK;
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
@@ -38,6 +39,7 @@ export const T = {
   fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
   daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.',
   focusGo: 'Pick a door, then press Go.', end: 'Great run! You reached the camp.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
+  camp: 'Your camp! Spend your light to build it.', campBtn: '⛺ My camp', campCan: 'You have light to build your camp!',
   soon: 'Coming soon', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
 };
 const WORDS = K.WORDS || {};
@@ -119,7 +121,7 @@ function title() {
     '<div class="m3-row">' + K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', starTxt(LE.stars(S.p, lid))) + K.pill('rank', '✨ ' + (S.p.lt || 0) + ' light') + (S.focus ? K.pill('now', 'Calm run is on') : '') + (ok ? '' : K.pill('lock', T.soon)) + '</div>' +
     '<div class="m3-row">' + (ok ? K.main('Play', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') +
     (fi.n && ok ? K.quiet('🛠️ ' + T.fix + ' · ' + fi.n, 'data-m3="fix"') : '') + (di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-m3="daily"') : '') +
-    (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-m3="calm"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
+    K.quiet(T.campBtn, 'data-m3="camp"') + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-m3="calm"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
   say(S.focus ? T.titleCalm : T.title);
 }
 function worlds(again) {
@@ -316,7 +318,8 @@ function endRun() {
       (freed().length && !wdone ? '<p class="m3-line">Your caravan: ' + freed().map((id) => E(NAMES[id])).join(', ') + '</p>' : '') +
       (learned.length ? '<p class="m3-line">Today you freed:</p><div class="m3-row">' + learned.map((i) => K.pill('now', D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he)).join('') + '</div>' : '') +
       (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? '<p class="m3-line">' + E(T.fixAsk) + '</p>' : '') +
-      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
+      (campCan() ? '<p class="m3-line">⛺ ' + E(T.campCan) + '</p>' : '') +
+      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet(T.campBtn, 'data-m3="camp"') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
     UI.querySelectorAll('.m3-row .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
     say(T.end); for (let k = 0; k < st; k++) setTimeout(() => { if (S.screen === 'end') AU.hit(k * 3); }, 380 + k * 420);
   }, 2300);
@@ -354,7 +357,7 @@ function spotDraw(c, card) { const x = c.getContext('2d'), W = c.width, H = c.he
 /* ---------------- taps, keys, swipes ---------------- */
 document.addEventListener('pointerdown', () => { S.acted = true; }, true); document.addEventListener('keydown', () => { S.acted = true; }, true);
 UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-m3]'); if (!b || b.disabled) return; AU.init(); AU.resume(); AU.click(); const a = b.getAttribute('data-m3');
-  if (a === 'snd') { S.sound = !S.sound; AU.mute(!S.sound); toolsDraw(); post({ t: 'sound', on: S.sound }); return; }
+  if (a === 'snd') { S.sound = !S.sound; AU.mute(!S.sound); if (CAMP && CAMP.c) CAMP.c.debug.audio.muted = !S.sound; toolsDraw(); post({ t: 'sound', on: S.sound }); return; }
   if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; if (!S.p.r0) S.p.r0 = S.rn; save(); ask(['dash-ride-' + S.rn]); setRunner(S.rn, D); return title(); }
   if (a === 'play') { VQ.clear(); return S.p.pl || S.stand ? startLevel(LE.current(S.p)) : placeIntro(); }
   if (a === 'place') return startPlace();
@@ -370,11 +373,13 @@ UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.clo
   if (a === 'hearit') { AU.clip(b.getAttribute('data-clip')); return; }
   if (a === 'howto') { const d = document.getElementById('howto'); if (d) d.remove(); R.paused = false; return; }
   if (a === 'go') { steer(0); return; }
+  if (a === 'camp') { VQ.clear(); return openCamp(); }
+  if (a === 'campback') { closeCamp(); return title(); }
   if (a === 'close') return post({ t: 'close' });
 });
 function placeIntro() { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.place) + '</p><div class="m3-row">' + K.main(WORDS.start || 'Start', 'data-m3="place"') + '</div></div>' + toolsHtml() + '</div>', 'placeintro'); say(T.place); }
 document.addEventListener('keydown', (e) => { AU.init(); AU.resume(); const k = e.key;
-  if (k === 'Escape') { e.preventDefault(); post({ t: 'close' }); return; }
+  if (k === 'Escape') { e.preventDefault(); if (S.screen !== 'camp') post({ t: 'close' }); return; }
   if (S.screen !== 'run' || R.paused) return;
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); steer(-1); } else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); steer(1); }
   else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') { e.preventDefault(); steer(0); } });
@@ -384,10 +389,32 @@ STAGE.addEventListener('pointerup', (e) => { if (!P0 || S.screen !== 'run' || R.
   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) return steer(dx > 0 ? 1 : -1); if (dy < -40) return steer(0);
   if (dt < 500 && Math.abs(dx) < 15 && Math.abs(dy) < 15) { const third = e.clientX < innerWidth / 3 ? -1 : e.clientX > innerWidth * 2 / 3 ? 1 : 0; steer(third); } });
 
+/* ---------------- HIS CAMP (design doc section 5): between runs he spends the light he earned on his own camp ----------------
+   Light left = light earned (lt) minus light spent (ls, shared with Midbar Dash's Treasure Tent). What he built is saved as cb: one digit (0-3) per camp item, in CAMP_ITEMS order.
+   No money, nothing for sale, no other boys. The camp shares the game's renderer; the run is not drawn while it is open. */
+let CAMP = null;
+const campBuilt = () => { const o = {}, cb = String(S.p.cb || ''); CAMP_ITEMS.forEach((it, i) => { const n = +cb[i] || 0; if (n) o[it.id] = Math.min(CAMP_MAX_LEVEL, n); }); return o; };
+const campCode = (b) => CAMP_ITEMS.map((it) => Math.min(CAMP_MAX_LEVEL, b[it.id] | 0)).join('').replace(/0+$/, '');
+function campCan() { const b = campBuilt(), L = lightLeft(); return CAMP_ITEMS.some((it) => (b[it.id] | 0) < CAMP_MAX_LEVEL && L >= it.cost[b[it.id] | 0]); }
+async function openCamp() {
+  stopRun(); closeCamp(); S.screen = 'camp'; const me = {};
+  screen('<div id="campui"></div><div id="campback">' + K.back('data-m3="campback"', '', K.young(S.grade)) + '</div>' + toolsHtml(), 'camp'); say(T.camp);
+  const bases = CAMP_ART.map((n) => n.replace(/-\d+$/, '')).filter((b, i, a) => a.indexOf(b) === i);
+  if (!S.stand) await whenAll(bases, 6000); if (S.screen !== 'camp') return;
+  const art = {}; CAMP_ART.forEach((n) => { const im = pic(n); if (im) art[n] = im; });
+  const c = mountCamp({ THREE, renderer, container: document.getElementById('campui'), art, kit: K, state: { light: lightLeft(), built: campBuilt(), runner: S.rn },
+    options: { muted: !S.sound, night: null, fixedQuality: TEST.fixed },
+    onBuild: (id, lv, cost) => { if (lightLeft() < cost) return false; S.p.ls = Math.min(99999, (S.p.ls || 0) + cost); const b = campBuilt(); b[id] = lv; S.p.cb = campCode(b); save(); LOG.push({ k: 'build', id, lv, cost }); return true; },
+    onLeave: () => { closeCamp(); VQ.clear(); if (S.p.pl || S.stand) startLevel(LE.current(S.p)); else placeIntro(); } });
+  CAMP = me; me.c = c; c.ready.then(() => { if (CAMP === me) me.ok = true; });
+}
+function closeCamp() { if (!CAMP) return; const c = CAMP.c; CAMP = null; try { c.dispose(); } catch (e) { /* fine */ } resize(); setQuality(V.q); }
+
 /* ---------------- the loop ---------------- */
 let last = performance.now(), fpsAcc = 0, fpsN = 0, lowT = 0, highT = 0; const TEST = { fixed: false, steps: 1, auto: null, autoPlan: '', moment: '', finale: false };
 function frame(now) {
   requestAnimationFrame(frame); let rdt = Math.min(0.05, (now - last) / 1000); last = now; if (TEST.fixed) rdt = 1 / 60;
+  if (CAMP) { if (CAMP.ok) for (let k = 0; k < (TEST.fixed ? TEST.steps : 1); k++) CAMP.c.update(rdt, k < (TEST.fixed ? TEST.steps : 1) - 1); return; }   /* his camp draws itself */
   fpsAcc += (now - (frame.p || now)) / 1000; frame.p = now; fpsN++;
   if (fpsAcc > 1) { V.fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0;
     if (!TEST.fixed) { if (V.fps < 45) { if (++lowT > 1) { lowT = 0; if (V.scale > 0.8) { V.scale = Math.max(0.75, V.scale - 0.15); resize(); } else if (V.q > 0) setQuality(V.q - 1); } } else lowT = 0;
@@ -425,4 +452,5 @@ window.MD3 = { S, R, P, T, V, get RC() { return RC; }, D, LE, title, worlds, lev
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },
+  camp: () => openCamp(), get CAMP() { return CAMP && CAMP.ok ? CAMP.c : null; }, campCode: () => S.p.cb || '', lightLeft,
   wall: () => curWall(), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };

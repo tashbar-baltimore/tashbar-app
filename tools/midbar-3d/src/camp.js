@@ -1,12 +1,12 @@
 // Midbar 3D: his camp. A self-contained 3D home base where the light a boy earns by reading builds and decorates his own camp.
-// mountCamp({ THREE, renderer, container, art, state, onBuild, onLeave, options }) -> { update(dt), dispose(), ready, setLight(n), getState(), debug }
-// No money, no T$, nothing for sale, no other boys. Light is earned only by reading in the game; here it is only spent on his own camp.
+// mountCamp({ THREE, renderer, container, art, state, kit, onBuild, onLeave, options }) -> { update(dt), dispose(), ready, setLight(n), getState(), debug }
+// No money, no school dollars, nothing for sale, no other boys. Light is earned only by reading in the game; here it is only spent on his own camp.
 import * as THREE0 from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { ITEMS, MAX_LEVEL, lanternSpots } from './items.js';
+import { ITEMS, MAX_LEVEL, lanternSpots } from './campitems.js';
 
 export { ITEMS as CAMP_ITEMS, MAX_LEVEL as CAMP_MAX_LEVEL };
 export const RUNNERS = ['ari', 'yehuda', 'mendel', 'tzvi'];
@@ -29,6 +29,8 @@ export function mountCamp(opts) {
   const state = opts.state || { light: 0, built: {}, runner: 'ari' };
   state.built = state.built || {};
   const onBuild = opts.onBuild || (() => true), onLeave = opts.onLeave || (() => {});
+  const KIT = opts.kit;   // the app's button kit (window.TLK): every button here comes from it
+  let overview = false;   // "Whole camp": the camera rises to show all of it (handy on a phone)
   const runner = RUNNERS.includes(state.runner) ? state.runner : 'ari';
   let rnd = (() => { let s = 2468; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
 
@@ -572,11 +574,8 @@ export function mountCamp(opts) {
 .mc-camp{left:50%;top:14px;transform:translateX(-50%);flex-direction:column;gap:4px;padding:8px 20px 10px;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:#8a5a20;border-radius:20px}
 .mc-bar{width:180px;height:14px;border-radius:9px;background:#e9c98e;box-shadow:inset 0 2px 3px rgba(90,50,0,.35);overflow:hidden}
 .mc-bar i{display:block;height:100%;background:linear-gradient(#ffe38a,#f0a020);border-radius:9px;transition:width .8s}
-.mc-btn{font:inherit;font-weight:900;color:#3a1f06;border-radius:999px;border:3px solid #fff3d0;background:linear-gradient(#fff6d8,#ffc645);box-shadow:0 6px 0 #a8630f,0 12px 26px rgba(80,40,0,.35);cursor:pointer;pointer-events:auto;padding:12px 30px;font-size:26px}
-.mc-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a8630f}
-.mc-btn[disabled]{filter:grayscale(.6);opacity:.65;cursor:default}
-.mc-btn.mc-quiet{background:linear-gradient(#fffaf0,#f3e2c2);box-shadow:0 6px 0 #b8a07a,0 12px 26px rgba(80,40,0,.25)}
-.mc-leave{position:absolute;right:16px;top:14px}
+.mc-hud .tlk{pointer-events:auto}.mc-hud .mc-card:not(.on) .tlk{pointer-events:none;visibility:hidden}
+.mc-top{position:absolute;right:16px;top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
 .mc-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;font-size:24px;font-weight:900;padding:10px 24px;border-radius:999px;background:rgba(255,247,230,.92);box-shadow:0 4px 0 #b57a2a,0 10px 24px rgba(80,40,0,.3);transition:opacity .4s}
 .mc-hint.off{opacity:0}
 .mc-card{position:absolute;left:50%;top:50%;width:min(440px,92%);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s;text-align:center;
@@ -593,20 +592,21 @@ export function mountCamp(opts) {
 .mc-need{font-size:22px;font-weight:800;color:#8a4a06;margin:0 0 14px}
 .mc-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 @media (max-width:560px){.mc-pill{font-size:24px;padding:6px 14px 6px 8px}.mc-orb{width:30px;height:30px}.mc-camp{top:74px;font-size:14px}.mc-bar{width:150px}
-  .mc-card{top:auto;bottom:16px;transform:translate(-50%,40px) scale(.9)}.mc-card.on{transform:translate(-50%,0) scale(1)}.mc-card h2{font-size:34px}.mc-says{font-size:23px}
-  .mc-hint{font-size:20px;bottom:18px}.mc-btn{font-size:22px;padding:11px 22px}}
+  .mc-card{top:auto;bottom:80px;transform:translate(-50%,40px) scale(.9)}.mc-card.on{transform:translate(-50%,0) scale(1)}.mc-card h2{font-size:34px}.mc-says{font-size:23px}
+  .mc-hint{font-size:20px;bottom:auto;top:136px}.mc-top{top:auto;bottom:84px;left:0;right:0;justify-content:center;max-width:none}}
 `;
   const hud = document.createElement('div'); hud.className = 'mc-hud';
   hud.innerHTML = `<style>${css}</style>
     <div class="mc-pill mc-light"><i class="mc-orb"></i><span class="mc-n">0</span></div>
     <div class="mc-pill mc-camp"><span>My camp</span><div class="mc-bar"><i></i></div></div>
-    <button class="mc-btn tlk-btn tlk-main mc-leave">Go run!</button>
+    <div class="mc-top">${KIT.quiet('🔭 Whole camp', '', 'mc-view')}${KIT.main('Go run!', '', 'mc-leave')}</div>
     <div class="mc-hint">Tap a glowing spot to build!</div>
     <div class="mc-card" role="dialog" aria-live="polite"></div>`;
   if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
   container.appendChild(hud);
   const $ = (s) => hud.querySelector(s), elN = $('.mc-n'), elLight = $('.mc-light'), elBar = $('.mc-bar i'), elHint = $('.mc-hint'), elCard = $('.mc-card');
   $('.mc-leave').addEventListener('click', () => { AU.tap(); onLeave(); });
+  const elView = $('.mc-view'); elView.addEventListener('click', () => { AU.tap(); overview = !overview; pan.set(0, 0); elView.textContent = overview ? '🏃 Back to me' : '🔭 Whole camp'; });
   let shownLight = state.light | 0, cardId = null;
   const totalLevels = () => [...slots.values()].reduce((a, s) => a + s.level, 0), maxLevels = ITEMS.length * MAX_LEVEL;
   function refreshHud() { elBar.style.width = Math.round(totalLevels() / maxLevels * 100) + '%';
@@ -616,11 +616,11 @@ export function mountCamp(opts) {
   function openCard(id) {
     const s = slots.get(id); if (!s) return; cardId = id; const it = s.it, lv = s.level, max = lv >= MAX_LEVEL;
     const pips = Array.from({ length: MAX_LEVEL }, (_, i) => `<b class="${i < lv ? 'on' : i === lv ? 'next' : ''}"></b>`).join('');
-    if (max) elCard.innerHTML = `<h2>${it.name}</h2><div class="mc-pips">${pips}</div><div class="mc-says">Your ${it.name.toLowerCase()} is all done!</div><div class="mc-row"><button class="mc-btn tlk-btn tlk-main mc-ok">OK</button></div>`;
+    if (max) elCard.innerHTML = `<h2>${it.name}</h2><div class="mc-pips">${pips}</div><div class="mc-says">Your ${it.name.toLowerCase()} is all done!</div><div class="mc-row">${KIT.main('OK', '', 'mc-ok')}</div>`;
     else { const cost = it.cost[lv], can = state.light >= cost;
       elCard.innerHTML = `<h2>${it.name}</h2><div class="mc-pips">${pips}</div><div class="mc-says">${it.says[lv]}</div>
         <div class="mc-cost"><i class="mc-orb"></i>${cost}</div>${can ? '' : `<div class="mc-need">You need ${cost - state.light} more light.<br>Read in a run to earn it!</div>`}
-        <div class="mc-row"><button class="mc-btn tlk-btn mc-quiet tlk-quiet mc-no">Not now</button>${can ? `<button class="mc-btn tlk-btn tlk-main mc-yes">${lv ? 'Make it better!' : 'Build it!'}</button>` : '<button class="mc-btn tlk-btn tlk-main mc-go">Go run!</button>'}</div>`; }
+        <div class="mc-row">${KIT.quiet('Not now', '', 'mc-no')}${can ? KIT.main(lv ? 'Make it better!' : 'Build it!', '', 'mc-yes') : KIT.main('Go run!', '', 'mc-go')}</div>`; }
     const on = (c, f) => { const b = elCard.querySelector(c); if (b) b.addEventListener('click', (e) => { e.stopPropagation(); f(); }); };
     on('.mc-ok', closeCard); on('.mc-no', () => { AU.tap(); closeCard(); }); on('.mc-go', () => { AU.tap(); closeCard(); onLeave(); }); on('.mc-yes', () => { closeCard(); build(id); });
     elCard.classList.add('on'); refreshHud();
@@ -689,15 +689,16 @@ export function mountCamp(opts) {
   }
 
   /* ---------------- camera: a diorama view from the front, following him a little; drag to look around ---------------- */
-  const camT = new THREE.Vector3(0, 0, -1), camP = new THREE.Vector3();
+  const camT = new THREE.Vector3(0, 0, -1), camP = new THREE.Vector3(); let ov = 0;
   function placeCamera(dt, snap) {
     const portrait = VW < VH, aspect = VW / VH;
     // landscape: a low, wide diorama view with the sky above the dunes; portrait: higher, so the camp's depth fills the tall screen
-    const fov = portrait ? 58 : 40, hgt = portrait ? 11 : 8.2, back = portrait ? 19 : 17.5, ahead = portrait ? 12 : 12, lookY = portrait ? 0 : 0.6;
+    ov = snap ? (overview ? 1 : 0) : lerp(ov, overview ? 1 : 0, 1 - Math.exp(-dt * 2.5));   // "Whole camp": rise smoothly to see everything
+    const fov = lerp(portrait ? 58 : 40, portrait ? 64 : 46, ov), hgt = lerp(portrait ? 11 : 8.2, portrait ? 34 : 19, ov), back = lerp(portrait ? 19 : 17.5, portrait ? 26 : 24, ov), ahead = 12, lookY = portrait ? 0 : 0.6;
     camera.fov = fov; camera.aspect = aspect;
-    const follow = portrait ? 0.8 : 0.25;
+    const follow = (portrait ? 0.8 : 0.25) * (1 - ov);
     const want = new THREE.Vector3(lerp(0, boy.x, follow) + pan.x, 0, lerp(0, boy.z, portrait ? 0.45 : 0.15) + pan.y);
-    if (focus && focusT > 0) { const k = portrait ? 0.8 : 0.45; want.x = lerp(want.x, focus.x, k); want.z = lerp(want.z, focus.z + (portrait ? 2 : 1), k); }
+    if (focus && focusT > 0 && !overview) { const k = portrait ? 0.8 : 0.45; want.x = lerp(want.x, focus.x, k); want.z = lerp(want.z, focus.z + (portrait ? 2 : 1), k); }
     want.x = clamp(want.x, portrait ? -10 : -6, portrait ? 10 : 6); want.z = clamp(want.z, -7, 5);
     camT.lerp(want, snap ? 1 : 1 - Math.exp(-dt * 2.2));
     camP.set(camT.x, hgt, camT.z + back);

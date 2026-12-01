@@ -16,6 +16,7 @@ export function gotPic(name, buf) {
 }
 /* every slice here (or known missing) */
 export function settled(base) { const n = slices(base); return n.length && n.every((x) => PIC[x] !== undefined); }
+export function pic(name) { return PIC[name] || null; }
 export function pics(base) { const n = slices(base); if (!n.length) return null; const o = n.map((x) => PIC[x]); return o.every(Boolean) ? o : null; }
 /* wait until all these pictures are here or known missing, at most ms */
 export function whenAll(bases, ms) {

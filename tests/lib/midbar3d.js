@@ -101,6 +101,23 @@ async function play(browserIn) {
     if (got.done.length !== 1 || !o.next || !o.again || o.end !== 'end') bad('the end screen (kit Next and Again) and one done message must come (' + JSON.stringify({ done: got.done.length, end: o.end }) + ')');
     if (!got.pics) bad('the game must ask the app for its library pictures');
     const realErrs = errs.filter((e) => !/GL Driver Message|GPU stall|WebGL-/.test(e)); realErrs.slice(0, 5).forEach((e) => bad('console error: ' + e.slice(0, 200)));
+    /* HIS CAMP between runs (round 3): from the end screen he opens his camp, spends light he earned on the campfire (saved), and Go run! starts a run */
+    let campOk = '';
+    try {
+      const saves0 = (await pg.evaluate(() => window.got.saves.length));
+      await fr.evaluate(() => { MD3.S.p.lt = (MD3.S.p.lt || 0) + 100; MD3.auto(false); MD3.fixed(true, 1); });
+      await fr.click('[data-m3="camp"]');
+      await fr.waitForFunction(() => MD3.CAMP, null, { timeout: 90000, polling: 300 });
+      const left0 = await fr.evaluate(() => MD3.lightLeft()), kitOnly = await fr.evaluate(() => [].slice.call(document.querySelectorAll('#campui button')).every((b) => /\btlk\b/.test(b.className)));
+      if (!kitOnly) bad('every button in his camp must come from the kit');
+      await fr.evaluate(() => MD3.CAMP.debug.openCard('campfire')); await fr.click('.mc-yes');
+      const c = await fr.evaluate(() => ({ code: MD3.campCode(), left: MD3.lightLeft(), built: MD3.CAMP.getState().built, log: MD3.log.filter((x) => x.k === 'build') }));
+      const saves1 = await pg.evaluate(() => window.got.saves.length);
+      if (c.code[0] !== '1' || c.built.campfire !== 1 || !c.log.length || left0 - c.left !== c.log[0].cost || saves1 <= saves0) bad('building the campfire must spend his light once and save it (' + JSON.stringify({ left0, c, saves0, saves1 }) + ')');
+      await fr.click('.mc-leave');
+      const s = await fr.waitForFunction(() => !MD3.CAMP && ['story', 'meet', 'run'].indexOf(MD3.screen()) >= 0 && MD3.screen(), null, { timeout: 30000, polling: 300 }).then((h) => h.jsonValue(), () => '');
+      if (!s) bad('Go run! in his camp must start a run'); else campOk = 'built the campfire for ' + c.log[0].cost + ' light, saved, then Go run! went to ' + s;
+    } catch (e) { bad('his camp: ' + String(e && e.message || e).slice(0, 200)); }
     /* THE BIG MOMENTS: each one starts and finishes; inside it the one wrong pick is counted once and only the right pick lets him on */
     const toRun = async (lid) => { await fr.evaluate((l) => MD3.startLevel(l), lid); for (let i = 0; i < 80; i++) { const s = await fr.evaluate(() => MD3.screen()); if (s === 'run') return true; if (s === 'story') await fr.click('[data-m3="story"]'); else if (s === 'meet') await fr.evaluate(() => MD3.meetNext()); await pg.waitForTimeout(150); } return false; };
     const MOMENTS = [['W1.1', 'storm'], ['W2.1', 'chase'], ['W3.1', 'collapse'], ['W4.1', 'slide'], ['W5.1', 'leap'], ['W6.1', 'night']], seen = [];
@@ -132,6 +149,7 @@ async function play(browserIn) {
       if (!a || a.kind !== kind || !b || !ok) bad('the ' + kind + ' finale in ' + lid + ' did not play to the end screen (' + JSON.stringify(L.filter((x) => x.k === 'finale')) + ')'); else fins.push(lid + ' ' + kind);
     }
     const realErrs2 = errs.filter((e) => !/GL Driver Message|GPU stall|WebGL-/.test(e)); if (realErrs2.length > realErrs.length) realErrs2.slice(realErrs.length, realErrs.length + 5).forEach((e) => bad('console error: ' + e.slice(0, 200)));
+    if (!fails.length && campOk) oks.push('Midbar Dash 3D: his camp opened from the end screen (kit buttons only); ' + campOk);
     if (!fails.length) oks.push('Midbar Dash 3D: every big moment started and finished with one wrong pick counted once (' + seen.join(', ') + '); every finale played to the end screen (' + fins.join(', ') + ')');
     if (!fails.length) oks.push('Midbar Dash 3D: a made-up boy played W1 to the end in the sealed frame (' + answers.length + ' gates): right doors open, the one wrong door counted once with the How-to card, the door shut and only the right door let him through; ' + evN + ' KRI.DASH rows, ' + got.saves.length + ' saves, no console errors');
   } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
