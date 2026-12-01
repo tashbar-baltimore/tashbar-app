@@ -4,29 +4,30 @@ grade: 1
 kind: story
 topic: Read with Shmuli
 source: original
+pic: g1-sukkah-cover.webp
 ---
-[pic: 🧒🧒⛓️]
+[pic: g1-sukkah-p1.webp]
 It is Sukkos. Shmuli and Eli made a chain.
 ===
-[pic: 🟢🔴]
+[pic: g1-sukkah-p2.webp]
 The chain is green and red. They hang it up.
 ===
-[pic: 🌧️]
+[pic: g1-sukkah-p3.webp]
 Then the rain came. Drip, drip, drip!
 ===
-[pic: 🧔☔]
+[pic: g1-sukkah-p4.webp]
 "We must wait," said Abba. Eli did not like it.
 ===
-[pic: 🧒🧒🪟]
+[pic: g1-sukkah-p5.webp]
 Shmuli and Eli wait and wait.
 ===
-[pic: 🌈]
+[pic: g1-sukkah-p6.webp]
 At last, no rain! A rainbow!
 ===
-[pic: 🍲]
+[pic: g1-sukkah-p7.webp]
 They sat in the sukkah. They had a big meal.
 ===
-[pic: 💧🧒]
+[pic: g1-sukkah-p8.webp]
 Drip! Rain fell on Eli. "I like rain!" he said.
 --- words
 sukkah: a little hut with a roof of branches, where we eat on Sukkos

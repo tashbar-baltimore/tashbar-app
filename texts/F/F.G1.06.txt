@@ -4,27 +4,28 @@ grade: 1
 kind: story
 topic: Read with Shmuli
 source: original
+pic: g1-ding-cover.webp
 ---
-[pic: 👴🔔]
+[pic: g1-ding-p1.webp]
 Zeidy hung a big bell. It can ring!
 ===
-[pic: 🔔🏃]
+[pic: g1-ding-p2.webp]
 Ding, ding! "Lunch?" Shmuli and Eli ran to the bell.
 ===
-[pic: 🔔❓]
+[pic: g1-ding-p3.webp]
 No lunch! And no Zeidy!
 ===
-[pic: 🧒❓]
+[pic: g1-ding-p4.webp]
 "Did Zeidy ring it?" said Eli. Zeidy said, "No!"
 ===
-[pic: 🔔🏃🏃]
+[pic: g1-ding-p5.webp]
 Ding, ding, ding! Shmuli and Eli ran and ran.
 ===
-[pic: 🧒🤔]
+[pic: g1-ding-p6.webp]
 "This is a trick!" said Shmuli.
 ===
-[pic: 🫏🔔]
+[pic: g1-ding-p7.webp]
 Then Eli spun. Pita had it! Tug, tug!
 ===
-[pic: 🫏🥕]
+[pic: g1-ding-p8.webp]
 Pita had a big lunch. Ding!

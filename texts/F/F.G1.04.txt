@@ -4,27 +4,28 @@ grade: 1
 kind: story
 topic: Read with Shmuli
 source: original
+pic: g1-pita2-cover.webp
 ---
-[pic: 👴🫏]
+[pic: g1-pita2-p1.webp]
 Zeidy got up. Pita is not in the pen!
 ===
-[pic: 🧒❓]
+[pic: g1-pita2-p2.webp]
 "Where is Pita?" said Shmuli.
 ===
-[pic: 🧱]
+[pic: g1-pita2-p3.webp]
 Is Pita at the brick shed? No!
 ===
-[pic: 🛻🐰]
+[pic: g1-pita2-p4.webp]
 Is Pita in the truck? No! It is Hop!
 ===
-[pic: 🧒😢]
+[pic: g1-pita2-p5.webp]
 "Pita! Pita!" No Pita. Eli is so sad.
 ===
-[pic: 🧒💡]
+[pic: g1-pita2-p6.webp]
 Then Eli had a plan. A fig!
 ===
-[pic: 🫏💨]
+[pic: g1-pita2-p7.webp]
 "Pita! A fig!" Trot, trot, trot!
 ===
-[pic: 🫏😄]
+[pic: g1-pita2-p8.webp]
 Pita was at the back! Yum, a fig!
