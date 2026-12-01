@@ -4,27 +4,28 @@ grade: 1
 kind: story
 topic: Read with Shmuli
 source: original
+pic: g1-hop-cover.webp
 ---
-[pic: 🧒🐰]
+[pic: g1-hop-p1.webp]
 Shmuli got a pet. It is Hop.
 ===
-[pic: 🐰🟫]
+[pic: g1-hop-p2.webp]
 Hop can hop. Hop, hop, hop!
 ===
-[pic: 🐰❓]
+[pic: g1-hop-p3.webp]
 Hop hid. Hop is not on the mat.
 ===
-[pic: 🛍️]
+[pic: g1-hop-p4.webp]
 Is Hop in the bag? No!
 ===
-[pic: 📦]
+[pic: g1-hop-p5.webp]
 Is Hop in the box? No!
 ===
-[pic: 🥯]
+[pic: g1-hop-p6.webp]
 Is Hop in the pan? No, no, no!
 ===
-[pic: 🧔🎩]
+[pic: g1-hop-p7.webp]
 The hat did a hop! Up, up, up!
 ===
-[pic: 🎩🐰]
+[pic: g1-hop-p8.webp]
 Hop is in the hat!

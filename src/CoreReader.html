@@ -32,11 +32,12 @@
    fills the page, the words sit big and centered under it, with room between them, as in the best early readers */
 #crd.lb .crd-page{max-width:1080px;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:18px;padding-bottom:18px}
 #crd.lb .crd-pp{width:100%;max-width:min(900px,94vw);min-height:0;margin:0 auto 22px;border-radius:26px;box-shadow:0 14px 36px rgba(31,38,51,.16)}
-#crd.lb .crd-pp img{height:min(50vh,500px)}
+#crd.lb .crd-pp:has(img){width:auto;background:none}
+#crd.lb .crd-pp img{height:min(50vh,500px);width:auto;max-width:100%}
 #crd.lb .crd-pp span{font-size:min(16vh,140px);letter-spacing:14px;padding:16px 24px}
 #crd.lb .crd-page p{margin:0 0 .25em;font:600 clamp(30px,4.4vw,50px)/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;word-spacing:.2em;color:#1F2633}
 #crd.lb .crd-s.on{box-shadow:0 0 0 6px #FFF0B8}
-@media (max-width:480px){#crd.lb .crd-pp img{height:min(36vh,300px)}#crd.lb .crd-page p{font-size:30px}}
+@media (max-width:480px){#crd.lb .crd-pp:has(img){width:100%}#crd.lb .crd-pp img{width:100%;height:auto;aspect-ratio:4/3;max-height:min(40vh,320px);object-fit:cover}#crd.lb .crd-page p{font-size:30px}}
 #crd .crd-page p:last-child{margin-bottom:0}
 #crd p{margin:0 0 1em;line-height:1.7}
 #crd.b-K1 .crd-page{font-size:30px}#crd.b-K1 p{line-height:1.6}
