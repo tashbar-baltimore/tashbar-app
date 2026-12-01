@@ -32,6 +32,7 @@
     stormBlew: 'The storm blew away {n} light!', water0: 'Water spilled!', waterOut: 'Out of water! The caravan rests. Try again!', waterSave: 'Your camel outran the storm!', waterCamp: 'You reached camp with water left!', shuffle: 'Watch out! The doors switch!',
     refill: 'Water refilled!', camelWait: 'Your camel waited for you!', riding: 'Riding! Don\u2019t miss!', chestRead: 'Grab the chest that says', chestRight: 'The right chest! +5 light', chestWrong: 'Empty! Look again next time.',
     sandFace: 'Pfff! A face full of sand!',
+    escape: 'The storm is surging! Read fast and RUN!', escaped: 'You outran the storm! +3', escapeTry: 'Phew! Keep running!',
     rulesH: 'How to get home', rule1h: 'Read the sign', rule1: 'The right door opens. A wrong door holds you back.', rule2h: 'The storm', rule2: 'It is right behind you. Right doors push it back.', rule3h: 'Your light', rule3: 'Gather light. If the storm catches you, it blows away.', rulesGo: 'Run!',
     blocked: 'Bonk! Not this door.',
     findRight: 'Find the right door to get through!',
@@ -853,7 +854,7 @@
   function tick() { if (!RUN || !ticking) return; var dt = Math.min(0.05, app.ticker.deltaMS / 1000) * SPEED; if (RUN && RUN.slowmo > 0) { RUN.slowmo -= dt; dt *= 0.32; } RUN.t += dt; var R = RUN, reduce = S.reduce;
     /* speed: run, walk in Focus Mode, a little faster in the Gold Rush, slower for 2 s after a miss, stopped while waiting */
     var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold || R.phase === T.boss ? 8.2 : 6.6 * (1 + 0.03 * Math.min(8, R.combo || 0));   /* fluency: the more he reads right in a row, the faster the gates come (up to a quarter faster); a miss resets it */ if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
-    if (R.daily) vT *= 1.12; if (R.fix) vT = Math.min(vT, 4); if (R.ride > 0 && !R.paused && !R.ended) { vT *= 1.25; if (R.stormOn) R.storm = Math.max(0, R.storm - dt * 0.06); }   /* the Fix-It Tent: walking pace, time to look */ var gq = R.gates[0]; if (gq && !gq.crossed && gq.G.quick && !R.paused) vT *= 1.45;   /* a Quick Gate rushes in */
+    if (R.esc) { vT *= 1.22; if (R.stormOn && !R.paused) R.storm = Math.min(0.92, R.storm + dt * 0.05); } if (R.daily) vT *= 1.12; if (R.fix) vT = Math.min(vT, 4); if (R.ride > 0 && !R.paused && !R.ended) { vT *= 1.25; if (R.stormOn) R.storm = Math.max(0, R.storm - dt * 0.06); }   /* the Fix-It Tent: walking pace, time to look */ var gq = R.gates[0]; if (gq && !gq.crossed && gq.G.quick && !R.paused) vT *= 1.45;   /* a Quick Gate rushes in */
     /* the storm creeps up while he runs; right answers push it back (cross) */
     var hcUp = document.getElementById('howto'); if (R.stormOn && !R.paused && !R.ended && R.n > 0 && R.phase !== T.gold && R.phase !== T.boss && !(hcUp && hcUp.style.opacity !== '0')) { R.storm = Math.min(1, (R.storm || 0) + dt * 0.04); if (R.storm >= 1) stormHit(); var sk = Math.round(R.storm * 5); if (sk !== R.sk) { R.sk = sk; hud(); } }
     var gb0 = R.gates[0]; if (gb0 && gb0.miss1 && !gb0.crossed) vT = gb0.back > 0 || R.fallT > 0 ? 0 : Math.min(vT, 3.4);   /* blocked: he picks himself up and walks back to the wall to find the right door */
@@ -1031,6 +1032,8 @@
     G1.quick = !R.focus && !R.place && !R.fix && (G1.phase === 'run' || G1.phase === 'daily') && !G1.glow && G1.step >= 2 && R.n >= 2 && Math.random() < 0.22;
     if (R.stormOn && R.n === 1 && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1, { drop: 1 }); }
     if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); var wB = D.worlds.filter(function (w) { return w.id === R.wid; })[0]; celebrate(ph === T.boss ? (rescueOf(R.wid).who ? 'Free ' + rescueOf(R.wid).name + '!' : wB && wB.bossName ? wB.bossName : ph) : ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
+    if (R.stormOn && !R.escDone && !R.esc && ph === 'Run' && R.total >= 8 && R.n >= Math.floor(R.total * 0.45) && !R.daily) {   /* THE STORM ESCAPE (a big moment in every run): it surges; three doors back to back at full speed */
+      R.esc = { done: 0, ok: 0 }; R.storm = Math.max(R.storm || 0, 0.62); R.shake = 0.4; howtoGone(); celebrate('🌪️ ' + T.escape); say(T.escape, { drop: 1 }); if (AU.rumble) AU.rumble(); if (AU.goldRush) AU.goldRush(); R.pend = x; R.gateT = 1.2; hud(); return; }
     if (!R.focus && !R.fix && !R.place && R.n >= 1 && R.target === R.lastTarget) rock(null, R.target);   /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays (the right door itself is a fair 1 in 3) */
     R.lastTarget = R.target; howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.quick) { AU.whoosh(); pop('⚡ ' + T.quick); hud(); } if (G1.kind === 'build') builtShow('');
     R.go = false; }
@@ -1053,12 +1056,13 @@
     if (res && res.ev && !R.place) ev(g.G, res.ev);
     else if (R.place && !helped) ev(g.G, { id: g.G.item, ok: ok, first: ok });
     R.n++; R.okN = (R.okN || 0) + (ok ? 1 : 0);
+    if (R.esc) { R.esc.done++; if (ok) R.esc.ok++; if (R.esc.done >= 3) { var es = R.esc; R.esc = null; R.escDone = 1; R.escJust = 1; setTimeout(function () { R.escJust = 0; }, 4000); setTimeout(function () { if (RUN !== R || R.ended) return; if (es.ok >= 2) { R.storm = 0.05; R.pts += 3; celebrate('🌪️ ' + T.escaped); if (AU.fanfare) AU.fanfare(); goldBurst(V.w / 2, V.h * 0.45, 1.4, true); } else pop('💨 ' + T.escapeTry); hud(); }, 500); } }
     if (R.ride > 0) { if (ok) { R.pts++; } else { R.ride = 0; pop('🐪 ' + T.rideMiss); } }   /* he rides until a miss; light doubled */
 
     else if (ok && !R.focus && !R.fix && !R.place && R.combo + 1 >= 4 && (R.combo + 1) % 4 === 0) { R.ride = 99; pop('🐪 ' + T.ride); AU.fanfare(); if (AU.goldRush) setTimeout(function () { if (RUN === R) AU.goldRush(); }, 300); } if (R.stormOn) R.storm = ok ? Math.max(0, R.storm - 0.24 - Math.min(0.1, R.combo * 0.01)) : Math.min(0.97, R.storm + 0.3);
     if (ok && !helped && !R.place) { var qr = g.rz != null && g.rz > V.zR + 8 && !R.focus, qg = !!g.G.quick; if (qr) { R.pts++; R.rush = 1.8; R.kick = 1.4; if (R.stormOn) R.storm = Math.max(0, R.storm - 0.08); } if (qg) R.pts++; if (qr || qg) pop(qg ? '⚡ Quick Gate! +2' : '⚡ Quick read! +1'); }
     if (ok && pick && !R.place) { var itF = D.items[g.G.item]; flyRead(itF.kind === 'order' ? '' : itF.he, pick.x, pick.y); if (g.G.kind !== 'hear' && g.G.kind !== 'build') hear(itF.clip, { drop: 1 }); }   /* see it, hear it again, collect it */
-    if (ok && !R.focus && !R.fix && !R.place && R.combo + 1 >= 3 && Math.random() < 0.35) R.chestDue = 1;   /* reading right in a row: a chest read comes when the way is clear */
+    if (ok && !R.focus && !R.fix && !R.place && R.combo + 1 >= 3 && !R.esc && !R.escJust && Math.random() < 0.35) R.chestDue = 1;   /* reading right in a row: a chest read comes when the way is clear */
     if (ok && R.water != null && R.water < 3 && R.combo + 1 >= 4 && (R.combo + 1) % 4 === 0) { R.water++; pop('💧 ' + T.refill); }   /* 4 right in a row fills a skin again */
     if (ok && g.G.phase === 'boss') R.seals = (R.seals || 0) + 1; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
     else { R.combo = 0; if (g.G.kind !== 'build') thud(pick); R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
@@ -1066,7 +1070,7 @@
     if (!R.place && ok && g.G.isNew) popHe(T.freedSound, D.items[g.G.item].kind === 'order' ? '' : D.items[g.G.item].he);   /* a sound set free from its gate goes into Zeidy's scroll */
     if (g.G.kind === 'look' && !ok) { var pk = pick && pick.c.id; if (pk && LE.looksOf(g.G.item).indexOf(pk) >= 0 && !(R.pairs || []).some(function (q) { return q[0] === g.G.item && q[1] === pk; })) R.pairs = (R.pairs || []).concat([[g.G.item, pk]]); }
     if (!R.focus && !R.place && !S.reduce && R.phase !== T.gold && Math.random() < 0.6) rock();
-    hud(); save(); R.lastMiss = !ok; R.gateT = ok ? 0.2 : 2.5;   /* on a streak, gates sometimes come back to back */
+    hud(); save(); R.lastMiss = !ok; R.gateT = ok ? 0.2 : 2.5; if (R.esc) R.gateT = Math.min(R.gateT, 0.5);   /* on a streak, gates sometimes come back to back */
     if (R.focus && R.n % 5 === 0 && R.n > 0) { R.paused = true; setTimeout(function () { if (RUN === R) brk(); }, 900); }
     setTimeout(function () { var b = document.getElementById('built'); if (b) b.remove(); }, 1500);
     if (!ok && g.G.kind !== 'build' && pick && !R.ended) { g.miss1 = 1; row.done = false; g.crossed = false; if (g.pt) g.pt.visible = true; if (g.pg) g.pg.visible = true; bang(g, pick, true); } }
