@@ -1,0 +1,68 @@
+id: C23.B2.05
+title: Chaim's Bird Book
+grade: 3
+kind: chapter
+book: The Shabbos Street Club and the Clock Tower Mystery
+chapter: 5
+topic: The Shabbos Street Club
+source: original
+pic: g3-clock-cover.webp
+---
+[pic: g3-clock-c5.webp]
+On Wednesday it rained. It rained so hard that the gutters on Shabbos Street turned into little rivers, and the boys had to run from the school bus to the shul with their coats over their heads.
+
+"No stopping today," said Dovid, shaking water off his kippah. "The clock will be fine."
+
+"That's not good enough," said Naftali. "We need to know why."
+
+So the club spent the afternoon in the shul library, where it was warm and dry and smelled like old books and furniture polish. Rabbi Feld was there too, learning at the long table by the window. He looked up and smiled. "The detectives are back," he said. "What are we looking for today?"
+
+"Birds," said Chaim.
+
+Rabbi Feld raised his eyebrows. "Birds? In a shul library?"
+
+"Our library has everything," said Chaim. He went straight to the bottom shelf in the corner, where the English books were kept, and came back with a heavy green book. On the cover was a picture of an owl. It was called A Field Guide to the Birds of Our Neighborhood.
+===
+"Shimon said a big dark bird flew off the tower," Chaim explained, turning the pages. "So first we find out which birds are big and dark and live here in the winter."
+
+He read the list out loud. "Pigeons. Starlings. Grackles. Crows."
+
+"Pigeons," said Dovid at once. "It's pigeons. Pigeons sit on everything. There are about a hundred of them on the shul roof."
+
+"Pigeons are gray," said Shimon. "This was black. All black. And it was big. Bigger than a pigeon."
+
+"Like the feather," said Naftali. He took the black feather out of the notebook, where he had been keeping it pressed flat between two pages. It was long and shiny, black with a blue shine when it caught the light.
+
+Chaim held it next to the pictures in the book. A starling's feathers were spotted. A grackle was too small. Then he turned to the page about crows, and the boys leaned in so close that their heads bumped.
+===
+Chaim read slowly, the way he always did when something mattered.
+
+"The American crow is a large, all-black bird. It is one of the smartest birds in the world. Crows can learn and remember faces. They like to sit up high, where they can see far. In cold weather, a crow will often choose a sunny perch where it can warm itself. Crows are creatures of habit. A crow may come back to the same perch at the same time every day."
+
+Nobody said anything. The rain drummed on the window.
+
+"The same perch," whispered Avi. "At the same time every day."
+
+"A sunny perch," said Naftali. "In cold weather."
+
+"And it never stops when it rains," said Shimon quietly.
+
+Dovid looked from one face to the next. "Wait," he said. "Are you saying a bird stopped the clock? A bird? That's even sillier than my moth."
+===
+Rabbi Feld had been listening the whole time. Now he closed his Gemara and came over to the table.
+
+"Silly is not the same as wrong," he said. "Chazal tell us we can learn from the animals. They notice things. A good detective learns to notice like an animal." He looked at the feather. "But a good detective also does not decide too fast. What do you know, and what do you only think?"
+
+Naftali opened the notebook to the two lists. Under What we think, he wrote: A crow sits on the clock?
+
+"We think it," said Naftali. "We don't know it. Nobody has seen it."
+
+"Then you need to see it," said Rabbi Feld. "With your own eyes. That is the only way to be sure."
+
+Outside, the rain went on and on. Dovid sighed and looked at the gray sky. "Then we need the sun to come back," he said. "And no more moving trucks."
+--- words
+gutters: the channels along the edge of a roof or street that carry rainwater away
+guide: a book that helps you name birds, plants or animals you see outside
+perch: a place where a bird sits, like a branch
+habit: something you do the same way again and again
+Chazal: our Sages, the great teachers of the Mishnah and Gemara
