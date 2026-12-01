@@ -35,6 +35,7 @@ module.exports = async (browser) => {
       const v = await pg.evaluate(() => ({ keys: document.querySelectorAll('.key').length, logo: [...document.querySelectorAll('.pad img, .girls img')].every(i => i.complete && i.naturalWidth > 0) }));
       { const tw = await pg.evaluate(() => document.querySelectorAll('.k-twinkles i').length); if (tw < 20) fails.push('Keser sign-in (' + tag + '): it should be a little more sparkly (got ' + tw + ' twinkles)'); }
       if (v.keys !== 12) fails.push('Keser sign-in (' + tag + '): expected 12 keys, got ' + v.keys);
+      { const n = await pg.evaluate(() => Object.keys(KSIGN.notes || {}).length === 10 && new Set(Object.values(KSIGN.notes)).size === 10); if (!n) fails.push('Keser sign-in (' + tag + '): each number should ring its own chime (M. Heinemann 2026-11-30)'); }
       if (!v.logo) fails.push('Keser sign-in (' + tag + '): the Keser logo or the framed sisters did not load');
       { const f = await fits(pg); f.bad.forEach(b => fails.push('Keser sign-in (' + tag + '): ' + b)); if (f.wide) fails.push('Keser sign-in (' + tag + '): the page is wider than the screen'); }
       if (tag !== 'reduce motion') await pg.screenshot({ path: path.join(shots, 'keser-signin-' + tag + '.png') });

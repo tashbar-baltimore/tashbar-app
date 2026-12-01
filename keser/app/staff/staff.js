@@ -63,12 +63,21 @@ async function myGirls() {
   show('girls'); $('girlList').innerHTML = '<p class="none">Loading…</p>';
   try { S.girls = await call('girls', S.token); } catch (e) { $('girlList').innerHTML = '<p class="msg">' + esc(e.message) + '</p>'; return; }
   if (!S.girls.length) { $('girlList').innerHTML = '<p class="none">No girls yet. Go back and tap Add a girl.</p>'; return; }
-  let html = '', cls = null;
-  for (const g of S.girls) { if (g.cls !== cls) { if (cls !== null) html += '</ul>'; cls = g.cls; html += '<p class="cls">' + esc(cls || 'No class yet') + '</p><ul class="list">'; }
-    html += '<li><button class="row" data-id="' + esc(g.id) + '"><span class="gem" style="background:' + CROWNS[g.crown] + '"></span><span>' + esc(g.first) + '<small>' + esc(gradeName(g.grade)) + '</small></span></button></li>'; }
-  $('girlList').innerHTML = html + '</ul>';
+  /* NEW GIRLS (M. Heinemann 2026-11-30): a girl who made her own sign-in shows here first, until a teacher OKs her (she stays; give her a class with Change)
+     or removes her (her sign-in stops). */
+  const fresh = S.girls.filter(g => g.isNew), full = g => esc(g.first) + (g.last ? ' ' + esc(g.last) : '');
+  let html = fresh.length ? '<p class="cls new">New girls · signed up themselves</p><ul class="list">' + fresh.map(g => '<li class="newgirl"><button class="row" data-id="' + esc(g.id) + '"><span class="gem" style="background:' + CROWNS[g.crown] + '"></span><span>' + full(g) + '<small>' + esc(gradeName(g.grade)) + ' · new</small></span></button>'
+    + '<span class="two"><button class="big" data-ok="' + esc(g.id) + '">OK</button><button class="big quiet" data-rm="' + esc(g.id) + '">Remove</button></span></li>').join('') + '</ul>' : '', cls = null;
+  for (const g of S.girls.filter(x => !x.isNew)) { if (g.cls !== cls) { if (cls !== null) html += '</ul>'; cls = g.cls; html += '<p class="cls">' + esc(cls || 'No class yet') + '</p><ul class="list">'; }
+    html += '<li><button class="row" data-id="' + esc(g.id) + '"><span class="gem" style="background:' + CROWNS[g.crown] + '"></span><span>' + full(g) + '<small>' + esc(gradeName(g.grade)) + '</small></span></button></li>'; }
+  $('girlList').innerHTML = html + (cls !== null ? '</ul>' : '');
 }
-$('girlList').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openCard(b.dataset.id); });
+$('girlList').addEventListener('click', async e => {
+  const ok = e.target.closest('[data-ok]'), rm = e.target.closest('[data-rm]');
+  if (ok || rm) { const id = (ok || rm).dataset[ok ? 'ok' : 'rm'], g = S.girls.find(x => x.id === id) || {};
+    if (rm && !confirm('Remove ' + (g.first || 'this girl') + (g.last ? ' ' + g.last : '') + '? Her sign-in will stop working.')) return;
+    (ok || rm).disabled = true; try { await call(ok ? 'okGirl' : 'removeGirl', S.token, id); } catch (er) { alert(er.message); } return myGirls(); }
+  const b = e.target.closest('[data-id]'); if (b) openCard(b.dataset.id); });
 
 /* ---------- add a girl / change her profile ---------- */
 $('aGrade').innerHTML = GRADES.map(g => '<button data-g="' + g + '" aria-pressed="false" aria-label="' + gradeName(g) + '">' + g + '</button>').join('');
@@ -95,12 +104,18 @@ $('aSave').addEventListener('click', async () => {
 
 /* ---------- her card ---------- */
 async function openCard(id) {
-  show('card'); ['cDone', 'cTodo', 'cHard'].forEach(k => { $(k).innerHTML = ''; }); $('h-card').textContent = 'Loading…'; $('cSub').textContent = '';
+  show('card'); ['cNow', 'cDone', 'cTodo', 'cHard'].forEach(k => { $(k).innerHTML = ''; }); $('h-card').textContent = 'Loading…'; $('cSub').textContent = '';
   let c; try { c = await call('girlCard', S.token, id); } catch (e) { $('h-card').textContent = e.message; return; }
   S.girl = c.girl; const g = c.girl;
-  $('h-card').textContent = g.first; $('cGem').style.background = CROWNS[g.crown];
+  $('h-card').textContent = g.first + (g.last ? ' ' + g.last : ''); $('cGem').style.background = CROWNS[g.crown];
   $('cSub').textContent = gradeName(g.grade) + (g.cls ? ' · ' + g.cls : '') + ' · ' + (c.last ? 'last here ' + when(c.last) : 'not started yet');
   const list = (el, items, row, empty) => { $(el).innerHTML = items.length ? items.map(row).join('') : '<li class="none">' + empty + '</li>'; };
+  /* UP TO (M. Heinemann 2026-11-30: "what she is up to"): the lesson she worked on last. Not finished: she is in the middle of it; finished: she just finished it
+     (lessons go in order by unit, so the next one in her unit comes after it). */
+  { const all = c.finished.map(x => ({ ...x, done: true })).concat(c.notDone.map(x => ({ ...x, done: false }))).sort((a, b) => (b.at || 0) - (a.at || 0)), now = all[0];
+    $('cNow').innerHTML = !now ? 'Not started yet' + '<small>She has not done any lessons yet.</small>'
+      : now.done ? 'Just finished ' + esc(lessonName(now.lesson)) + '<small>' + esc(when(now.at)) + ' · next comes the next lesson in her unit</small>'
+      : 'In the middle of ' + esc(lessonName(now.lesson)) + '<small>last worked on it ' + esc(when(now.at)) + '</small>'; }
   list('cDone', c.finished, x => '<li>' + esc(lessonName(x.lesson)) + '<small>' + esc(when(x.at)) + '</small></li>', 'Nothing finished yet.');
   list('cTodo', c.notDone, x => '<li>' + esc(lessonName(x.lesson)) + '<small>started ' + esc(when(x.at)) + '</small></li>', 'Nothing half done.');
   list('cHard', c.hard, x => '<li>' + esc(x.q) + '<small>' + esc(lessonName(x.lesson)) + ' · missed ' + (x.wrong === 1 ? 'once' : x.wrong === 2 ? 'twice' : x.wrong + ' times') + (x.right ? ', then got it' : '') + '</small></li>', 'Nothing yet.');
