@@ -9,13 +9,13 @@ source: original
 pic: g3-clock-cover.webp
 ---
 [pic: g3-clock-c4.webp]
-On Tuesday, the sun came up bright and clear. All day in school, the boys kept looking out the classroom window at the sky. Not one cloud.
+On Tuesday, the sun came up bright and clear. All day in school, the boys kept looking out the classroom window at the sky. Not one cloud. Reb Shloime had pushed the hand that morning, and the clock was ticking again.
 
 "Today it will stop," Shimon whispered to Naftali during Chumash. "I am sure."
 
 Rabbi Feld cleared his throat and looked right at them over his glasses. Shimon looked down at his Chumash very quickly.
 
-At a quarter to four, the club was on the park bench across the street from the shul, under the big oak tree. Avi had his Saba's binoculars on a strap around his neck. They were old and heavy, wrapped in brown leather that was cracked at the corners.
+At a quarter to four, the club began its stakeout on the park bench across the street from the shul, under the big oak tree. Avi had his Saba's binoculars on a strap around his neck. They were old and heavy, wrapped in brown leather that was cracked at the corners.
 
 "My Saba used them to watch ships come into the port in Casablanca," Avi said proudly. "He said with these, you could read the name of a ship before it reached the harbor."
 
@@ -41,11 +41,11 @@ Naftali held the notebook open on his knees, his pencil ready. Shimon did not bl
 ===
 "Four fourteen," said Chaim.
 
-Then, with a great rumble, a huge yellow moving truck turned the corner. It was as long as three houses. It stopped right in front of the shul, its brakes hissing, and two men climbed out and opened the back. It was so tall that it blocked the whole bottom half of the tower.
+Then, with a great rumble, a huge yellow moving truck turned the corner. It was as long as three houses. It stopped right beside the park bench, its brakes hissing, so tall that the shul roof and the clock vanished behind it. Two men climbed out and opened the back.
 
 "No!" cried Avi. He jumped up on the bench. "I can't see! I can't see the clock!"
 
-All five boys jumped up and ran along the edge of the park, trying to see around the truck. Dovid dropped his clementine. Chaim's watch said four fifteen. Then four sixteen. By the time they reached the corner, the men had carried a couch into the house next door, and the truck rumbled away.
+All five boys jumped up and ran along the edge of the park, trying to see around the truck. Dovid dropped his clementine. Chaim's watch said four fifteen. Then four sixteen. Four seventeen. At last the truck's engine roared, and it rumbled away.
 
 The boys looked up at the tower.
 
@@ -78,3 +78,5 @@ Naftali wrote it down. Then he looked at the clock again, at the long hand lying
 harbor: a calm place by the shore where ships stop
 squinting: closing your eyes partway because the light is too bright
 disappointed: sad because something did not happen the way you hoped
+stakeout: watching a place for a long time to see what happens
+Casablanca: a big port city in Morocco

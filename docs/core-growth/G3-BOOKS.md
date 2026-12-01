@@ -31,8 +31,8 @@ Grade 1 got little books (one line a page). Grade 2 got first chapter books (thr
 | 2 | Up the Tower Stairs | Zeidy takes them up into the clock room; nothing wrong inside; Shimon finds a black feather and scratches on the hand | third person | 3.1 |
 | 3 | The Case Notebook | What we know and what we guess; Thursday's rain (no stop); suspects, some silly; a plan to watch from the park | third person | 3.1 |
 | 4 | The Stakeout | Watching from the park bench with Saba's binoculars; it stops, but a truck blocks the view | third person | 3.3 |
-| 5 | Chaim's Bird Book | The shul library; how crows live; Dovid's wrong theory | third person | 3.3 |
-| 6 | The Argument | The club splits over what to do; Avi and Naftali quarrel and make up | third person | 3.3 |
+| 5 | Chaim's Bird Book | The shul library on a rainy day; crow or grackle? one feather can't tell; Dovid's pigeon theory; Rabbi Feld: know, or only think? | third person | 3.3 |
+| 6 | The Argument | Naftali wants spikes, Avi says that is cruel; they quarrel; Naftali tears up the spikes and apologizes (the perch idea waits for ch. 10) | third person | 3.3 |
 | 7 | Shimon's Notebook | Shimon writes what he has noticed and does not say out loud | first person (notebook) | 3.7 |
 | 8 | A Letter from Montreal | Shimon's Zeidy writes back about the crows on his own shul | letter | 3.7 |
 | 9 | A Quarter Past Four | The second stakeout: the crow lands; the reveal | third person | 3.7 |
@@ -49,4 +49,6 @@ Grade 1 got little books (one line a page). Grade 2 got first chapter books (thr
 | Bridges of Baltimore | 3.7 | | planned |
 
 ## Status
-- Batch 1: this plan; Book C2 chapters 1-3 (`texts/C23/C23.B2.01-03`); *Animals That Build*.
+- Batch 1: this plan; Book C2 chapters 1-3 (`texts/C23/C23.B2.01-03`), reviewed, pictures ordered (G3-BOOKS-1..4).
+- Batch 2: chapters 4-6, reviewed (pictures next).
+- The information books wait for headings and captions in the Reader (issue #1130).
