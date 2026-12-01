@@ -50,5 +50,6 @@ Grade 1 got little books (one line a page). Grade 2 got first chapter books (thr
 
 ## Status
 - Batch 1: this plan; Book C2 chapters 1-3 (`texts/C23/C23.B2.01-03`), reviewed, pictures ordered (G3-BOOKS-1..4).
-- Batch 2: chapters 4-6, reviewed (pictures next).
+- Batch 2: chapters 4-12 written and reviewed (three fresh reviews), pictures ordered (G3-BOOKS-5..13). The whole book is written: about 7,700 words.
+- Next: the lessons that read it (Grade 3 units 3.1, 3.3, 3.7, 3.8), then the information books.
 - The information books wait for headings and captions in the Reader (issue #1130).
