@@ -173,5 +173,8 @@ CORE_SKILLS.F = [
   ["READ.LIT.L02.07", "Book: Ding, Ding!", "Read a book with ng, nk and ll by himself and solve its mystery", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.08", "Book: The Cake Mistake", "Read a magic-e book by himself and tell how the mistake turned out", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.09", "Book: Rain on the Sukkah", "Read a vowel-team book by himself and tell the problem and the end", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
-  ["READ.LIT.L02.10", "Book: The Party in the Barn", "Read a bossy-r book by himself and find the best part", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }]
+  ["READ.LIT.L02.10", "Book: The Party in the Barn", "Read a bossy-r book by himself and find the best part", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.11", "Book: Snow Day", "Read a book with -s and -ed endings by himself and solve its mystery", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.12", "Book: The Loose Tooth", "Read a book with oo, ou and ow by himself and tell where the tooth was", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.13", "Book: Shmuli Reads to Eli", "Read the last book of the year by himself and tell how it connects to the first", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }]
 ];
