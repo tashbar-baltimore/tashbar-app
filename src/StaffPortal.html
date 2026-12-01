@@ -177,6 +177,7 @@
  function call(fn){ var a=[].slice.call(arguments,1); return new Promise(function(res,rej){ google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ rej(e&&e.message?e.message:String(e)); })[fn].apply(null,a); }); }
  function tok(){ try{ if(typeof S!=='undefined'&&S.token) return S.token; }catch(e){} try{ return (JSON.parse(sessionStorage.getItem('tl-session')||'null')||{}).token||null; }catch(e){ return null; } }
  function me(){ try{ return (typeof S!=='undefined'&&S.d)||{}; }catch(e){ return {}; } }
+ var PAGES={};   /* pages that live in their own files (PortalProgress.html, ...): TL_PORTAL.add(key,{load,html,click,input}) */
  function toast(m){ var t=$('tpToast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(function(){ t.style.display='none'; },4200); }
 
  /* ---------- every tool in the app, each in ONE place: [section, group, name, what it does, who, how it opens]
@@ -218,13 +219,11 @@
  ['teachers','Give work','Work for a day','A day’s work for your class.','All staff','k:yc>[data-yc=assign]'],
  ['teachers','Give work','Independent Study buckets','Must-do and extra tasks.','All staff','k:yc>[data-yc=bkt]'],
  ['teachers','Give work','This week','Parsha, teach it together, the week’s summary.','All staff','k:wk'],
- ['teachers','Check work','Today in detail','Every boy, every subject, today.','All staff','k:today'],
  ['teachers','Check work','Picked lessons','Your picks, and which are done.','All staff','k:picks'],
  ['teachers','Check work','Writing inbox','Read, score, send back, publish.','All staff','k:cw'],
  ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','k:bb'],
  ['teachers','Check work','Bechina','Who is ready; one boy at a time.','All staff','k:ready'],
- ['teachers','Track progress','General Studies grid','Every boy, every subject.','All staff','k:gs'],
- ['teachers','Track progress','Limudei Kodesh grid','Every boy, every Kodesh track.','All staff','k:lkt'],
+ ['teachers','Track progress','Progress','Every boy, every subject: today, General Studies, Limudei Kodesh.','All staff','page:progress'],
  ['teachers','Track progress','Forgot a skill','Mastered, then missed in review.','All staff','k:slip'],
  ['teachers','Track progress','Where boys get stuck','The questions boys miss most.','All staff','k:stuck'],
  ['teachers','Track progress','Lesson problem reports','Problems reported in lessons.','All staff','k:rep'],
@@ -300,10 +299,12 @@
   else if(v==='assign') h=assignPage();
   else if(v==='calendar') h=calPage();
   else if(v==='replies') h=repliesPage();
+  else if(PAGES[v]) h=PAGES[v].html();
   else if(v==='tool') h=toolPage(P.tool);
   else h=home();
-  $('tpM').innerHTML=h; $('tpM').scrollTop=0; nav(); }
- function go(v){ P.view=v; P.menu=null; render(); }
+  var M=$('tpM'), same=P.rv===v, top=same?M.scrollTop:0, ks=same?[].map.call(M.querySelectorAll('[data-keep]'),function(x){ return [x.scrollTop,x.scrollLeft]; }):[];
+  M.innerHTML=h; M.scrollTop=top; [].forEach.call(M.querySelectorAll('[data-keep]'),function(x,i){ if(ks[i]){ x.scrollTop=ks[i][0]; x.scrollLeft=ks[i][1]; } }); P.rv=v; nav(); }
+ function go(v){ P.view=v; P.menu=null; P.rv=null; render(); }
 
  /* ---------- the curriculum: drawn right here from the server's saved list (StaffHub.html, light mode), no lessons loaded.
     Only to PLAY something (a lesson, its screens, a game, a boy's screen) does one full page load, in a frame, once; then it is reused. ---------- */
@@ -328,7 +329,7 @@
  function openTool(i){ var t=TOOLS[i], how=t[5];
   if(how==='info'){ P.tool=i; P.toolSec=t[0]; go('tool'); return; }
   if(how.indexOf('play:')===0){ P.menu=null; nav(); play(how.slice(5)); return; }
-  if(how.indexOf('page:')===0){ go(how.slice(5)); if(how==='page:calendar') loadCal(); if(how==='page:boys') loadBoys(); if(how==='page:addboy'){ P.add={name:'',grade:'',code:''}; render(); } if(how==='page:class') loadClass(); if(how==='page:replies') loadReplies(); if(how==='page:assign') loadAssign(); return; }
+  if(how.indexOf('page:')===0){ go(how.slice(5)); if(how==='page:calendar') loadCal(); if(how==='page:boys') loadBoys(); if(how==='page:addboy'){ P.add={name:'',grade:'',code:''}; render(); } if(how==='page:class') loadClass(); if(how==='page:replies') loadReplies(); if(how==='page:assign') loadAssign(); var pg=PAGES[how.slice(5)]; if(pg&&pg.load) pg.load(); return; }
   var m=/^k:([a-z]+)(?:>([^|]+))?(?:\|(.*))?$/.exec(how); if(!m) return;
   if(!window.SH||!SH.run){ toast('This tool is not ready yet. Try again in a moment.'); return; }
   away(); try{ SH.run(m[1]); }catch(e){ toast('Could not open it: '+e.message); }
@@ -459,7 +460,7 @@
   var w=(B.q||'').toLowerCase(), L=B.list.filter(function(b){ return !w||b.name.toLowerCase().indexOf(w)>=0; });
   h+='<p class="p-small2" style="margin:10px 0">'+L.length+' of '+B.list.length+' boys</p><div class="p-blist">'+L.slice(0,150).map(function(b){ return '<button class="p-brow" data-boy="'+esc(b.id)+'"><b>'+esc(b.name)+'</b><span>'+esc([b.grade?(b.grade==='K'?'Kindergarten':'Grade '+b.grade):'No grade yet',b.school].filter(Boolean).join(' · '))+'</span></button>'; }).join('')+'</div>';
   return h+'</div>'+foot(); }
- function openBoy(sid){ P.view='boy'; P.boy={sid:sid}; render(); var t=tok();
+ function openBoy(sid){ P.view='boy'; P.rv=null; P.boy={sid:sid}; render(); var t=tok();
   Promise.all([call('slInfo',t,sid),call('sgBoy',t,sid),call('sgNotes',t,sid)]).then(function(r){ if(!P.boy||P.boy.sid!==sid) return; P.boy.info=r[0]; P.boy.row=r[1]; P.boy.notes=r[2]; render(); })
    .catch(function(e){ P.err=String(e); render(); }); }
  function card(title,body,wide){ return '<section class="p-stp'+(wide?' p-wide':'')+'"><h3>'+esc(title)+'</h3>'+body+'</section>'; }
@@ -507,6 +508,7 @@
  /* ---------- clicks ---------- */
  document.addEventListener('click',function(e){ var tp=$('tp'); if(!tp||tp.style.display==='none'||!tp.contains(e.target)) return;
   if(e.target.id==='tpDr'){ closeEd(); return; }
+  var pb=e.target.closest('[data-pp]'); if(pb&&PAGES[P.view]&&PAGES[P.view].click){ e.preventDefault(); PAGES[P.view].click(pb.dataset,pb,e); return; }
   var b=e.target.closest('[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
   if(!b){ if(P.menu&&!e.target.closest('#tpMM')){ P.menu=null; nav(); } return; }
   e.preventDefault(); var d=b.dataset;
@@ -574,6 +576,7 @@
  document.addEventListener('change',function(e){ var t=e.target; if(!t||!t.dataset||!t.dataset.blv||!$('tp').contains(t)) return; var subj=t.dataset.blv, lv=Number(t.value);
   call('sgLevel',tok(),P.boy.sid,subj,lv).then(function(r){ P.boy.row=r; toast('Level saved.'); }).catch(function(x){ toast(String(x)); }); });
  document.addEventListener('input',function(e){ var id=e.target&&e.target.id;
+  if(PAGES[P.view]&&PAGES[P.view].input&&$('tp').contains(e.target)) PAGES[P.view].input(e);
   if(id==='tpAq'){ P.A.q=e.target.value; anote(); clearTimeout(P.aqt); P.aqt=setTimeout(function(){ render(); var x=$('tpAq'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },150); }
   if(id==='tpAl') apick(e.target.value.trim());
   if(id==='tpBq'){ P.B.q=e.target.value; clearTimeout(P.bqt); P.bqt=setTimeout(function(){ render(); var x=$('tpBq'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },120); }
@@ -586,7 +589,7 @@
 
  /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */
  function hide(){ $('tp').style.display='none'; $('tpBack').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
- window.TL_PORTAL={ play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
+ window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, kit:{ P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
  setInterval(function(){ var d=me(), on=false; try{ on=!!(typeof S!=='undefined'&&S.token); }catch(e){}   /* signed in (StaffScreen sets S.token at once): show at once, no flash of the classic screen */
   if(on&&P.shown&&P.view==='home'&&P.named!==(d.staffName||'')){ P.named=d.staffName||''; $('tpWho').textContent='Staff · '+P.named; render(); }
   if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ classic=sessionStorage.getItem('tl-portal')==='classic'; }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }
