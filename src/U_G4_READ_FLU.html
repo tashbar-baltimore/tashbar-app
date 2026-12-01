@@ -441,7 +441,277 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         tell:'Clear steps, strong orders, a rising question.'} ],
     done:'Pause after each *signal word*. Orders strong, questions up: every step is clear.' });
 
-  /* ---------- How to do it: the check questions of .02-.20 (fixed lists in src/CoreDataC45*.html) ---------- */
+  /* ---------- Batch 4: Read It 3 Times, pieces 11-15 (.21 poem, .22 play, .23 talk, .24 poem, .25 letter) ---------- */
+
+  L('READ.FLU.L05.21', { style:'discover', band:'E45', pic:'⚡', today:'Count evenly in a poem, and wait at the dots',
+    why:'Even counting makes the storm sound real.',
+    hook:{ kind:'puzzle', pic:'⚡', m:{type:'photo', id:'lightning', file:'lightning.webp', w:960, h:646, alt:'Bright lightning bolts flashing from a dark cloud at night', cap:'Friday night lightning'},
+      t:'A flash! You count slowly to five. Then comes the thunder.',
+      q:'How far away is the storm?',
+      pay:'About one mile. Five even *seconds* make one mile.' },
+    learn:[
+      { t:'A storm *poem* with a clock inside. Hear it first.',
+        m:{type:'scene', e:'⚡🕯️⏱️', t:'Counting the Thunder'},
+        act:{type:'read', text:'C45.FL4.11', say:'Read the poem "Counting the Thunder".', how:['Let the Reader read it to you first.','Then read along to the very last line.']} },
+      { t:'Each number takes *one second*. Dots mean a little *wait*.',
+        act:{type:'dictation', hear:'"Now count!" said Abba. "One, two, three, four, five..."', w:['"Now count!"','said Abba.','"One, two, three,','four, five..."'], extra:['said Zeidy.','"Now come!"'],
+          say:'Listen. Build Abba\'s line, scoop by scoop.', how:['Quotation marks hold Abba\'s own words.','Listen closely: count or come? Abba or Zeidy?','Like this: "Ready?" asked Moshe. "Set... go!"']} } ],
+    play:[
+      {type:'graph', kind:'bar', title:'Seconds from flash to thunder', story:'"Five seconds," Abba said. · We counted: four seconds, three, then two. "Hold tight!" · Then one. Then CRASH! · The next flash: three. Then five, then seven.', cats:['First count','Hold tight!','CRASH!','Next flash'], data:[5,2,1,3], max:5, scale:1, source:'none',
+        q:'Find each count in the poem.',
+        tell:{'First count':'"Five seconds," Abba said. Count again.','Hold tight!':'Which count comes just before "Hold tight!"?','CRASH!':'"Then one. Then CRASH!" How many seconds?','Next flash':'The numbers grew. Which count comes first?'},
+        say:'Build a bar for each count.', how:['Find the count in the poem.','Tap where that bar should end.','Like this: six seconds makes a bar six high.'],
+        why:{q:'Where should your voice be strongest?', o:['At CRASH!, the shortest bar','At the first count, the tallest bar','At the next flash, as the storm goes'], a:'At CRASH!, the shortest bar'}},
+      {type:'findall', story:'Gedalya records the end for Zeidy\'s phone. He rushes: "threefive then seven, nineand through to ten!"', q:'Tap each spot where Gedalya ran two words together.',
+        grid:['"threefive"','"then seven,"','"nineand"','"through to ten!"'], find:['"threefive"','"nineand"'], findSay:'spot he ran together',
+        say:'Tap each spot where two words ran together.', how:['Read the counts out loud, slowly.','Each count gets the same small pause.','Like this: "sixseven" should be "six, seven".'],
+        why:{q:'Why a comma between the counts?', o:['Commas show the storm is coming closer','Each count gets the same small pause','A comma means read the next word louder'], a:'Each count gets the same small pause'}},
+      {type:'voice', story:'The storm comes closer, flash by flash. The counts get smaller, until CRASH!', q:'Read the part where the storm comes closest.',
+        text:'We counted, flash by flash, / all night: / four seconds, three, / then two. / "Hold tight!" / Then one. / Then CRASH! / The windows shook! / My little brother / dropped his book.', focus:'pace',
+        say:'Listen first. Then read it, counting like a clock.', how:['Four, three, two: one even beat each.','"Hold tight!" is someone\'s own words: give them a new voice.','CRASH! and each ! line: strong and excited.'],
+        tell:'Even counts, then a strong CRASH!'} ],
+    done:'Count *evenly*, like a clock. Wait at the dots. Give Abba his own voice.' });
+
+  L('READ.FLU.L05.22', { style:'immersive', band:'E45', pic:'❄️', today:'Pass a message slowly, one point at a time',
+    why:'A message passed slowly reaches every family whole.',
+    hook:{ kind:'story', pic:'❄️', m:{type:'photo', id:'snow-covered-cars-street', file:'snow-covered-cars-street.webp', w:1100, h:733, alt:'A snowy street with a row of parked cars covered in deep snow', cap:'Six o\'clock, after a big snow'},
+      t:'Six o\'clock. It is still dark. The phone rings.',
+      q:'Who would call so early?',
+      pay:'The rebbe! He has a *message* to pass on.' },
+    learn:[
+      { t:'Meet the Katz family in a *play*. Read every part.',
+        m:{type:'scene', e:'❄️📞🏠', t:'The Snow Day Phone Call (a play)'},
+        act:{type:'read', text:'C45.FL4.12', say:'Read the play "The Snow Day Phone Call".', how:['The name in capitals tells who talks.','Do not read the names out loud.']} },
+      { t:'Two *voices* on one call: one excited, one calm.',
+        act:{type:'match', pairs:[['How Avrumi feels','Surprised and happy'],['How Avrumi sounds','Fast, going up at each question'],['How Rabbi Feldman feels','Calm and sure'],['How Rabbi Feldman sounds','Slow, a stop after each point']],
+          say:'Match each part to the right feeling or voice.', how:['Who hears the news? Who gives it?','Find a line of each one in the play.','Like this: a coach is calm. A boy who scored is excited.']} } ],
+    play:[
+      {type:'timeline', story:'Tzvi Hirsch called the next family and rushed it. The Golds wrote: "No yeshiva todaystay off the roads. Phone learning." Rebuild the rebbe\'s three points.', q:'Put each point of the message in its place.',
+        start:'The phone rings', end:'Every family knows', cards:['Point one','Point two','Point three'],
+        events:[['Yeshiva is closed today',0,'Read the play: what does the rebbe say first?'],['Keep off the roads',1,'Read the play: the second point is about safety.'],['Learning on the phone at ten',2,'Read the play: the last point has a time.']],
+        say:'Put each point on its number.', how:['Find the rebbe\'s message in the play.','He gives a number before each point.','Like this: "One: wash. Two: dry." Wash is point one.'],
+        why:{q:'What did the rush lose from point three?', o:['The time: ten o\'clock','The word yeshiva','The roads'], a:'The time: ten o\'clock'}},
+      {type:'dictation', story:'Rabbi Feldman says the yeshiva will be closed today. Avrumi cannot believe his ears.', q:'Build Avrumi\'s line, the way he says it.',
+        hear:'Closed? A snow day? A real snow day?', w:['Closed?','A snow day?','A real snow day?'], extra:['A snow day.','A real snow day!'],
+        say:'Listen to how each part ends.', how:['Listen to the end of each part.','Pick the mark that matches his voice.','Like this: "We won!" ends strong. "We won." ends flat.'],
+        why:{q:'How does Avrumi sound here?', o:['Calm, like the rebbe\'s plan','Let down, slow and low','Surprised, and up at each question'], a:'Surprised, and up at each question'}},
+      {type:'voice', story:'Rabbi Feldman tells Avrumi the message. Every family must hear all three points.', q:'Read Rabbi Feldman\'s message, one point at a time.',
+        text:'Tell them three things. / One: / no yeshiva today. / Two: / stay off the roads. / Three: / we will learn on the phone / at ten o\'clock.', focus:'scoops',
+        say:'Hear the rebbe first. Then pass the message on, slowly.', how:['Stop a moment after each number.','Calm and steady, like the rebbe.','Every family must catch every point.'],
+        tell:'Slow and clear: every point gets through.'} ],
+    done:'Pass a message *slow and clear*, with a stop after each point.' });
+
+  L('READ.FLU.L05.23', { style:'mission', band:'E45', pic:'🥾', today:'Read a safety talk so every rule is heard',
+    why:'A rule that is heard keeps a camper safe.',
+    hook:{ kind:'wouldyou', pic:'🥾', m:{type:'photo', id:'forest-hiking-path-leaves', file:'forest-hiking-path-leaves.webp', w:880, h:586, alt:'A hiking path covered in fallen leaves, winding through a forest', cap:'Ridge Trail, near Camp Pine Lake'},
+      t:'Tomorrow the campers climb Ridge Trail.',
+      q:'What would you bring first?',
+      pay:'Each one helps. But first, every boy must hear the *rules*.' },
+    learn:[
+      { t:'Sit with the campers. Read the hike leader\'s *talk*.',
+        m:{type:'scene', e:'🥾🌲📣', t:'Rules of the Trail: a talk at Camp Pine Lake'},
+        act:{type:'read', text:'C45.FL4.13', say:'Read the talk "Rules of the Trail".', how:['Read every page to the end.','Count the rules on your fingers as you read.']} },
+      { t:'One new word, *BEFORE*. *Stress* it.',
+        m:{type:'tiles', w:['Not when you are thirsty.','BEFORE you are thirsty!'], hi:[1]} } ],
+    play:[
+      {type:'findall', story:'Shaul read rules one and two in one breath. Nobody could follow him.', q:'"Rule one: stay together. Rule two: stay on the trail." Tap every place to pause.',
+        grid:['after "Rule one:"','after "stay"','after "together."','after "Rule two:"','after "on the"'], find:['after "Rule one:"','after "together."','after "Rule two:"'], findSay:'place to pause',
+        say:'Tap every place Shaul should pause.', how:['A rule\'s number gets a little pause.','A period gets a full stop.','Like this: "Step one: (pause) wash. (stop)"'],
+        why:{q:'Why pause after "Rule one:"?', o:['Rule is the most important word','The number tells which rule comes next','Shaul needs a breath every two words'], a:'The number tells which rule comes next'}},
+      {type:'combine', story:'Rule three is long. A good reader splits it in two. First the rule, a breath, then its reason.', q:'Join rule three and its reason.', a:'Drink water before you are thirsty.', b:'A hiker can lose water without noticing.', o:['so','because','but'], j:'because',
+        say:'Pick the word that joins the rule and its reason.', how:['The first part is the rule.','The second part tells why.','Like this: "Wear a hat because the sun is hot."'],
+        why:{q:'Where do you take a little breath in the long rule?', o:['After "Drink"','Just before "because"','After "hiker"'], a:'Just before "because"'}},
+      {type:'voice', story:'Rule four is the most important rule of the talk. It tells a lost boy what to do.', q:'Read rule four the way a hike leader would.',
+        text:'Rule four, / and listen carefully, / because this one / is the most important: / if you are lost, / stop. / Do not run. / Do not wander.', focus:'pace',
+        say:'Follow the reader first. Then read rule four, slow and firm.', how:['Pause after "Rule four".','Short rules: slow and firm, with a stop after each.','A lost boy must act right away. Stress stop.'],
+        tell:'Slow, firm and clear: every camper hears it.'},
+      {type:'dictation', story:'The rules are done. Now the hike leader sends the boys off, bright and cheerful.', q:'Build the goodbye line, the way he says it.',
+        hear:'Excellent! Everyone, take your whistle, and let\'s go see the mountain.', w:['Excellent!','Everyone,','take your whistle,','and let\'s go','see the mountain.'], extra:['Excellent.','Everyone?'],
+        say:'Listen. Build the goodbye line, mark by mark.', how:['Listen to how each part ends.','A happy shout ends with !.','Like this: "Great job!" is bright. "Great job." is flat.'],
+        why:{q:'How should "Everyone, take your whistle" sound?', o:['Slow and firm, like a rule','Bright and friendly, the talk is done','Soft, almost a whisper'], a:'Bright and friendly, the talk is done'}} ],
+    done:'Pause after each rule\'s *number*. Read short rules *slow and firm*.' });
+
+  L('READ.FLU.L05.24', { style:'story', band:'E45', pic:'🔥', today:'Read a quiet poem softly, with a few bright sparks',
+    why:'Your voice can make a quiet night feel quiet.',
+    hook:{ kind:'oddone', pic:'🔥', m:{type:'photo', id:'bonfire-by-lake', file:'bonfire-by-lake.webp', w:1100, h:744, alt:'A big bonfire burning at night beside a lake', cap:'Campfire night at the lake'},
+      t:'Crackle. Pop. Snap. Shhh.',
+      q:'Which one is not a fire sound?',
+      pay:'*Shhh!* This poem is a quiet night, with a few sparks.' },
+    learn:[
+      { t:'Read the *poem* by the fire, slowly.',
+        m:{type:'scene', e:'🔥🌙🏕️', t:'Campfire Night'},
+        act:{type:'read', text:'C45.FL4.14', say:'Read the poem "Campfire Night".', how:['Read it slowly, the way the night goes.','Picture the fire and the lake as you read.']} },
+      { t:'Each part of the night has its own *voice*.',
+        act:{type:'label', photo:'bonfire-by-lake', spots:[
+            {x:62, y:35, lx:84, ly:16, name:'quick and bright', tell:'Sparks: quick and sudden, then still again.'},
+            {x:25, y:72, lx:12, ly:90, name:'soft and still', tell:'Softly, almost a whisper, like the still lake.'}], extra:['loud all the way','fast and bouncy'],
+          say:'Label each part of the picture with its voice.', how:['Find the part in the poem first.','Is it a sudden spark, or the quiet night?','Like this: a slammed door is quick; a sleeping baby is soft.']} } ],
+    play:[
+      {type:'voice', story:'The boys sing a quiet niggun by the fire. The song drifts across the lake.', q:'Read the niggun part of the poem, soft and low.',
+        text:'We sing a niggun, / soft and low, / that rises / with the embers\' glow. / It floats / above the sleepy trees, / and drifts across the lake / with ease.', focus:'feel',
+        say:'Listen first. Then read it softly, almost a whisper.', how:['The poem tells you: soft and low.','Glide past the line ends. Do not bounce.','Slow down a little at "with ease."'],
+        tell:'Soft and smooth, like a niggun by the fire.'},
+      {type:'findall', story:'Yoel read the whole poem aloud. The end did not sound like a quiet night.', q:'Yoel read it like this. Tap what went wrong.',
+        grid:['raced the last lines','loud at "ash and gray"','rushed past the period after "gray."','soft at the niggun','quick at the crackle'], find:['raced the last lines','loud at "ash and gray"','rushed past the period after "gray."'], findSay:'thing that went wrong',
+        say:'Tap every thing Yoel did wrong.', how:['Picture the end of the night. Is it busy or sleepy?','Two of these are right reading moves.','Like this: shouting "good night" to a sleeping baby is wrong.'],
+        why:{q:'How should the end of the poem sound?', o:['Quick and bright, like the sparks','Softly and slowly, all is still','Louder, to finish strong'], a:'Softly and slowly, all is still'}},
+      {type:'timeline', story:'The night rises, then falls. Read each line out loud first.', q:'Put each line on its part of the night.',
+        start:'The lake is dark', end:'All is still', cards:['Calm','Climbing','Quick, bright','Gentle','Sleepy'],
+        events:[['The lake is dark, the air is still.',0,'The poem starts quiet.'],['and build our fire. Then we begin.',1,'Things start to happen.'],['A crackle, then a pop, a spark!',2,'The sudden, loud moment.'],['We sing a niggun, soft and low,',3,'The song is soft.'],['At last the fire is ash and gray.',4,'The very end.']],
+        say:'Put each line on its part of the night.', how:['Find each line in the poem.','Quick, bright is the loudest moment.','Like this: a game starts calm, gets loud at the goal, ends calm.'],
+        why:{q:'Why read the spark line quick and bright?', o:['It is the middle of the poem','It is the sudden fire, the loudest moment','It has the most words'], a:'It is the sudden fire, the loudest moment'}} ],
+    done:'Sparks: *quick*, then still. The quiet night: *soft* and slow.' });
+
+  L('READ.FLU.L05.25', { style:'workshop', band:'E45', pic:'🔦', today:'Read a letter so each feeling comes through',
+    why:'A letter sounds like its writer when the feelings show.',
+    hook:{ kind:'predict', pic:'🔦', m:{type:'photo', id:'black-flashlight', file:'black-flashlight.webp', w:1100, h:550, alt:'A black flashlight lying on a wooden table', cap:'A flashlight for writing in the dark'},
+      t:'A boy writes to his Zeidy by flashlight.',
+      q:'What news would he send home?',
+      pay:'One letter can hold many *feelings*.' },
+    learn:[
+      { t:'Open Avrumi\'s *letter*. Hear how he feels.',
+        m:{type:'scene', e:'✉️🏕️👴', t:'Dear Zeidy, from Camp'},
+        act:{type:'read', text:'C45.FL4.15', say:'Read the letter "Dear Zeidy, from Camp".', how:['Read every page to the end.','Smile where Avrumi jokes. Slow down where he misses home.']} },
+      { t:'Before a turn like *but*, take a tiny pause.',
+        act:{type:'combine', a:'The water was freezing.', b:'I did not complain.', o:['so','but','because'], j:'but',
+          say:'Pick the word that joins them. Read it with a pause.', how:['The first part is a problem.','The second part is a surprise.','Like this: "The bus was late, but we smiled."']} } ],
+    play:[
+      {type:'findall', story:'Tuvia reads the letter aloud to the bunk. His voice goes the wrong way twice.', q:'Tap each line Tuvia read the wrong way.',
+        grid:['"A camp record for what?" read flat, like telling','"He said he will decide tomorrow?" read going up','"I passed my swimming test!" read proud','"I miss you." read slow and soft'],
+        find:['"A camp record for what?" read flat, like telling','"He said he will decide tomorrow?" read going up'], findSay:'line read the wrong way',
+        say:'Tap each line Tuvia read the wrong way.', how:['Read each line. Is it asking or telling?','A question goes up. Telling goes down.','Like this: "You ate it all?" asks. "I ate it all." tells.'],
+        why:{q:'How should "He said he will decide tomorrow." sound?', o:['Going up, like a question','Plain, with a little pause before it','Loud, like big news'], a:'Plain, with a little pause before it'}},
+      {type:'dictation', story:'Avrumi\'s proudest line. Listen to how it ends.', q:'Build Avrumi\'s proud line, scoop by scoop.',
+        hear:'I passed my swimming test on the first try!', w:['I passed','my swimming test','on the first try!'], extra:['on the first try.','I failed'],
+        say:'Listen. Build the line the way Avrumi says it.', how:['Listen to the end of the line.','Proud news ends strong.','Like this: "We won!" ends strong. "We won." ends flat.'],
+        why:{q:'Why does the line end with !?', o:['Avrumi is proud and excited','It is a question','It is the last line'], a:'Avrumi is proud and excited'}},
+      {type:'voice', story:'Avrumi misses learning with Zeidy. Then he tells something he is proud of.', q:'Read the part where Avrumi\'s feelings change.',
+        text:'I miss learning with you / on Sunday mornings. / I am trying to learn / a little every night / with my chavrusa, Binyamin. / We are learning the same mishna / you taught me, / and I am the one / who explains it!', focus:'feel',
+        say:'Start soft, end proud. Hear the reader first.', how:['Start a little homesick, slower and softer.','At the chavrusa part, grow warmer.','The last line has a !. Proud and excited.'],
+        tell:'Soft for missing, proud for explaining.'} ],
+    done:'Proud, eager, homesick: let each *feeling* change your voice.' });
+
+  /* ---------- Batch 5: Read It 3 Times, pieces 16-19 (.26 play, .27 poem, .28 talk, .29 poem) ---------- */
+
+  L('READ.FLU.L05.26', { style:'levels', band:'E45', pic:'✈️', today:'Read a play so the excitement rises with the flight',
+    why:'Your voice can make an audience feel the plane lift.',
+    hook:{ kind:'fact', pic:'✈️', m:{type:'photo', id:'first-airplane-flight-1903', file:'first-airplane-flight-1903.webp', w:1100, h:685, alt:'An old black and white photo of the first airplane in the air over sand, with a man running beside it', cap:'Kitty Hawk, December 17, 1903'},
+      t:'Kitty Hawk, 1903. A machine of wood and cloth leaves the sand.',
+      q:'How long do you think it stayed up?',
+      pay:'Just *twelve seconds*! Your voice can make the audience feel each one.' },
+    learn:[
+      { t:'Stand on the cold sand at *Kitty Hawk*. Read the play.',
+        m:{type:'scene', e:'✈️🌬️🏖️', t:'Twelve Seconds (a play)'},
+        act:{type:'read', text:'C45.FL4.16', say:'Read the play "Twelve Seconds".', how:['The name in capitals tells who talks.','Read on to the very last line.']} },
+      { t:'In a play, each speaker gets his own *voice*.',
+        act:{type:'timeline', q:'Each moment of the flight gets its own voice.', start:'On the cold sand', end:'Twelve seconds later',
+          cards:['Before the flight','The lift-off','After the flight'],
+          events:[['Orville, calm: "Squeeze the bulb. Just once."',0,'He gives advice before they fly.'],['John Daniels, amazed: "It\'s flying! It\'s really flying!"',1,'The machine is in the air.'],['Orville, modest: "A boy could throw a ball farther."',2,'He is back on the sand.']],
+          say:'Put each speaker\'s line on its moment.', how:['Read each line. When does he say it?','Is he helping, cheering, or keeping it small?','Like this: a big brother showing a game speaks slowly and clearly.']} } ],
+    play:[
+      {type:'dictation', story:'The narrator tells the climb. Each height is its own little scoop.', q:'Build the narrator\'s climb, the way he reads it.',
+        hear:'And then, it lifts. One foot. Five feet. Ten feet into the air.', w:['And then,','it lifts.','One foot.','Five feet.','Ten feet','into the air.'], extra:['it lands.','Ten feet?'],
+        say:'Listen. Build the climb, scoop by scoop.', how:['Listen for each height.','Leave a tiny pause after each one.','Like this: "One step. Two steps. Up the stairs."'],
+        why:{q:'How should "One foot. Five feet. Ten feet" sound?', o:['All the same, flat','Each one a little bigger, building up','Each one softer, like a landing'], a:'Each one a little bigger, building up'}},
+      {type:'findall', story:'Meir read the play for his class. He shouted every line, like a fan at a game. Who says each line?', q:'Tap each line that should not be shouted.',
+        grid:['NARRATOR: "The engine coughs, then roars."','WILBUR: "Go, go, go!"','NARRATOR: "The propellers spin."','JOHN DANIELS: "It\'s really flying!"','ORVILLE: "A boy could throw a ball farther."'],
+        find:['NARRATOR: "The engine coughs, then roars."','NARRATOR: "The propellers spin."','ORVILLE: "A boy could throw a ball farther."'], findSay:'line not to shout',
+        say:'Tap every line Meir should not shout.', how:['Look at the name before each line.','The narrator tells. Excited characters may cheer.','Like this: "We won!" can be loud. "The bus came." is plain.'],
+        why:{q:'Why stay plain on "The propellers spin."?', o:['It is the shortest line','The narrator tells; the characters cheer','The engine makes no sound'], a:'The narrator tells; the characters cheer'}},
+      {type:'voice', story:'Wilbur cheers. The narrator tells the climb. Then John Daniels cannot believe it.', q:'Read the lift-off, from Wilbur to John Daniels.',
+        text:'Go, go, go! / And then, / it lifts. / One foot. / Five feet. / Ten feet / into the air. / It\'s flying! / It\'s really flying!', focus:'feel',
+        say:'Listen first. Then read it, and let the excitement rise.', how:['"Go, go, go!" is Wilbur, cheering.','The narrator: steady, each height a little bigger.','"It\'s flying!" is John Daniels: amazed!'],
+        tell:'Steady telling, a climbing voice, then real excitement.'} ],
+    done:'Read *the narrator, plain and steady*. Let the climb build. Let the characters cheer.' });
+
+  L('READ.FLU.L05.27', { style:'build', band:'E45', pic:'🌠', today:'Read a poem that speeds up, then lands gently',
+    why:'Your speed can fly with the poem, then land it.',
+    hook:{ kind:'riddle', pic:'🌠', m:{type:'photo', id:'crescent-moon-twilight-trees', file:'crescent-moon-twilight-trees.webp', w:1100, h:733, alt:'The moon and a few stars in the evening sky above dark trees', cap:'Dusk: the first star comes out'},
+      t:'I am the first tiny light in the dusk sky. A boy in a poem almost touches me.',
+      q:'What am I?',
+      pay:'The *evening star*! He flies that high. Then he must land.' },
+    learn:[
+      { t:'Fly over your own street in this *poem*. Read it all.',
+        m:{type:'scene', e:'🌠🏠🛬', t:'If I Could Fly'},
+        act:{type:'read', text:'C45.FL4.17', say:'Read the poem "If I Could Fly".', how:['Let the Reader read it to you first.','Notice where the flight goes wrong.']} },
+      { t:'A *landing* is slow and soft. Hear its pauses.',
+        act:{type:'dictation', hear:'I\'d better land, and land with care, like Orville, gently, through the air.', w:['I\'d better land,','and land with care,','like Orville,','gently,','through the air.'], extra:['and land with speed,','quickly,'],
+          say:'Listen. Build the landing, scoop by scoop.', how:['Listen to how the reader slows down.','Each comma is a soft little pause.','Like this: "step by step" sounds calm and even, one step at a time.']} } ],
+    play:[
+      {type:'timeline', story:'The poem flies, wobbles, then lands. Your speed does the same.', q:'Put each line on its part of the flight.',
+        start:'On the ground', end:'Feet on the ground', cards:['Take-off: dreamy','In the wind: quick, strong','Landing: slow, soft'],
+        events:[['If I could fly like Orville flew,',0,'The dream is just starting.'],['But wait! The wind is pushing hard.',1,'Trouble starts.'],['Too fast! Too low! Look out! Watch out!',1,'The plane is in danger.'],['I\'d better land, and land with care,',2,'He is coming down.']],
+        say:'Put each line on its part of the flight.', how:['Find each line in the poem.','Ask: dreaming, in trouble, or coming down?','Like this: a race starts easy, speeds up, then slows to a stop.'],
+        why:{q:'Why read the wind lines quick and strong?', o:['They have the most words','The plane is in danger','They rhyme with "shout"'], a:'The plane is in danger'}},
+      {type:'match', story:'Shimon wrote reading notes for the poem. Match each line to the note that fits it.', pairs:[['"If I could fly like Orville flew,"','Soft and dreamy'],['"Too fast! Too low! Look out!"','Faster and louder'],['"like Orville, gently, through the air."','Slow down and soften']],
+        say:'Match each line to the note that fits it.', how:['Read the line. What is happening to the flyer?','Words like gently tell you how to read.','Like this: "Hurry, hurry!" gets a fast note.'],
+        why:{q:'Which word tells you how to land?', o:['"Look out!"','"gently"','"evening"'], a:'"gently"'}},
+      {type:'voice', story:'The wind pushes the dream flight too low. Now he must come down.', q:'Read the trouble in the wind, then the landing.',
+        text:'Too fast! / Too low! / Look out! / Watch out! / I hear the neighbors / start to shout! / I\'d better land, / and land with care, / like Orville, gently, / through the air.', focus:'pace',
+        say:'Listen first. Then speed up in the wind, and slow to land.', how:['Short warnings with !: quick and strong.','At "I\'d better land," start to slow.','At "gently," go soft, like wheels on grass.'],
+        tell:'Faster and louder in the wind. Soft and slow to land.'} ],
+    done:'Dreamy, then *faster and louder* in the wind. Then slow down and soften, like a gentle landing.' });
+
+  L('READ.FLU.L05.28', { style:'teachback', band:'E45', pic:'🌉', today:'Read a history talk with every date and name clear',
+    why:'A guide who says dates clearly helps the crowd remember.',
+    hook:{ kind:'mystery', pic:'🌉', m:{type:'photo', id:'brooklyn-bridge-stone-tower', file:'brooklyn-bridge-stone-tower.webp', w:1100, h:733, alt:'A tall stone tower of the Brooklyn Bridge with its steel cables', cap:'The Brooklyn Bridge, New York'},
+      t:'Washington Roebling was in charge of building this bridge. He could not walk to it.',
+      q:'How could he run the work?',
+      pay:'From his window, with a *telescope*! Now tell his story clearly.' },
+    learn:[
+      { t:'Walk onto the *Brooklyn Bridge*. Read the guide\'s talk.',
+        m:{type:'scene', e:'🌉🐘🔭', t:'Fourteen Years: a talk on the bridge'},
+        act:{type:'read', text:'C45.FL4.18', say:'Read the talk "Fourteen Years".', how:['Read every page to the end.','Say each year out loud as you meet it.']} },
+      { t:'A long word stops a guide. Read it by its *parts*.',
+        act:{type:'parts', parts:['in','struct','ion'], extra:['re','ment'], mean:'a step that tells you how to do something', roles:['prefix','root','suffix'],
+          say:'Build the long word from the talk.', how:['Emily carried many of these to the builders.','Find the root in the middle.','Like this: con + tract + ed = contracted.']} } ],
+    play:[
+      {type:'match', story:'From the talk: "The man who planned this bridge was John Roebling." · "It opened on May 24, 1883." · Nachum practiced it aloud and slipped.', pairs:[['Nachum said "John Robbing"','John Roebling'],['Nachum said "May two-four"','May twenty-fourth'],['Nachum said "one-eight-eight-three"','eighteen eighty-three']],
+        say:'Match each slip to the clear way to say it.', how:['Compare his words with the talk.','A year splits into two parts.','Like this: 1776 is "seventeen seventy-six".'],
+        why:{q:'Why say 1883 in two parts?', o:['It is shorter to write','The crowd can follow it','The guide is in a hurry'], a:'The crowd can follow it'}},
+      {type:'voice', story:'People feared the new bridge was weak. In 1884, a showman had an idea.', q:'Read the elephant part, up to the big moment.',
+        text:'He led twenty-one elephants / across the bridge, / one after another, / trunk to tail. / The bridge did not shake. / It did not crack. / It held.', focus:'pace',
+        say:'Listen first. Then tell it like a guide on the bridge.', how:['Say "twenty-one elephants" clearly: the crowd must hear it.','Each short sentence gets its own stop.','Slow down for "It held." Let it land.'],
+        tell:'Clear numbers, short stops, and a strong "It held."'},
+      {type:'dictation', story:'First the guide asks the crowd a question. Then, at the big moment, the answer.', q:'Build the guide\'s two lines, the way he says them.',
+        hear:'Was it really strong enough? It held.', w:['Was it really','strong enough?','It held.'], extra:['strong enough.','It held?'],
+        say:'Listen. Build the two lines, mark by mark.', how:['Listen to how each line ends.','A question goes up. A big answer stops short.','Like this: "Are you ready?" rises. "We won." stops.'],
+        why:{q:'Why does "It held." get a full stop?', o:['It is the last line of the talk','It is the big moment: the bridge was strong','The guide is out of breath'], a:'It is the big moment: the bridge was strong'}} ],
+    done:'Years in *two parts*, names clear, and a strong stop at the big moment.' });
+
+  L('READ.FLU.L05.29', { style:'discover', band:'E45', pic:'🌁', today:'Read a poem with a soft beat and bright pictures',
+    why:'A poem reader paints pictures; the beat stays soft.',
+    hook:{ kind:'notice', pic:'🌁', m:{type:'photo', id:'s-u08-roman-stone-road', file:'s-u08-roman-stone-road.webp', w:1100, h:619, alt:'An old stone road over green hills, crossing a stream on a stone arch bridge', cap:'An old stone bridge over a stream'},
+      t:'This old stone road crosses a stream. Look under it.',
+      q:'What holds the heavy road up?',
+      pay:'One *round arch* of stones! Each bridge in the poem gets its own voice.' },
+    learn:[
+      { t:'Cross every bridge in this *poem*, from stream to bay.',
+        m:{type:'scene', e:'🪵🌉🌊', t:'Bridges'},
+        act:{type:'read', text:'C45.FL4.19', say:'Read the poem "Bridges".', how:['Let the Reader read it first.','Picture each bridge as you read.']} },
+      { t:'A poem reader *pictures* first. Then his voice fits the picture.',
+        act:{type:'label', photo:'s-u08-roman-stone-road', q:'"A stone bridge bends in one round arch. The heavy stones press in and march." Find them.',
+          spots:[{x:27, y:47, lx:46, ly:12, name:'one round arch', tell:'Each stone leans on its friend. A slow, strong voice.'},
+                 {x:36, y:44, lx:62, ly:28, name:'heavy stones', tell:'Big stones press down. Read them heavy and slow.'}], extra:['cables, long and fine','a simple beam'],
+          say:'Label the photo with the poem\'s picture words.', how:['Find each picture word in the poem.','Then find that thing in the photo.','Like this: "a tall pine" would go on a tree.']} } ],
+    play:[
+      {type:'findall', story:'Kalman read the whole poem for his class. Some bridges lost their picture. Here is what he did.', q:'Tap each spot where the picture got lost.',
+        grid:['banged every beat like a drum','read "heavy stones" light and quick','read "Four miles of bridge" flat and bored','read "helps someone get across" light and friendly','read "in whispers" softly, amazed'],
+        find:['banged every beat like a drum','read "heavy stones" light and quick','read "Four miles of bridge" flat and bored'], findSay:'spot where the picture got lost',
+        say:'Tap every spot where Kalman lost the picture.', how:['Picture each bridge as you read the poem.','Did his voice match that picture?','Like this: "a feather floats down" read heavy loses the picture.'],
+        why:{q:'What is the sing-song mistake?', o:['Pausing at a comma','Banging every beat so the pictures get lost','Reading the rhymes clearly'], a:'Banging every beat so the pictures get lost'}},
+      {type:'timeline', story:'The poem crosses three bridges, from a stream to a wide bay. Each one gets its own voice.', q:'Put each picture and voice on its bridge.',
+        start:'A little stream', end:'The wide bay', cards:['The log','The stone arch','The long bridge'],
+        events:[['"arms out wide"',0,'Who walks with arms out wide?'],['Light and quick, like a hop',0,'Which bridge does Dovid hop off?'],['"heavy stones press in"',1,'Which bridge is made of stone?'],['Slow and weighty',1,'Heavy stones, heavy voice.'],['"in whispers"',2,'Which bridge makes you whisper?'],['Hushed and amazed',2,'A bridge so long it amazes you.']],
+        say:'Put each picture and voice on its bridge.', how:['Find each bridge\'s words in the poem.','Picture it. Then pick the voice that fits.','Like this: "a kitten tiptoes" gets a soft, light voice.'],
+        why:{q:'Which words make your voice heavy?', o:['"arms out wide"','"heavy stones press in"','"long and fine"'], a:'"heavy stones press in"'}},
+      {type:'voice', story:'Now cross the stone bridge yourself. Picture each heavy stone.', q:'Read the stone arch, slow and strong.',
+        text:'A stone bridge bends / in one round arch. / The heavy stones / press in and march. / Each stone leans hard / against its friend, / so none can fall / from end to end.', focus:'feel',
+        say:'Listen first. Then read it heavy and slow, like stone.', how:['Picture the stones leaning on each other.','Slow down on "heavy stones" and "leans hard".','Keep the beat soft. Do not bang each word.'],
+        tell:'Slow and strong, but never banging the beat.'} ],
+    done:'Keep the beat *soft*. Let each *picture* steer your voice.' });
+
+  /* ---------- How to do it: the check questions of .02-.29 (fixed lists in src/CoreDataC45*.html) ---------- */
   HOW('READ.FLU.L05.02', {
     '"uncomfortable" broken as un-com-fort-a-ble. Right, or a mistake?': 'Look at each part of the split.\nDoes each part have one vowel sound?\nLike this: wash-a-ble: wash, a, ble. Each has one.',
     '"Information": what part do you know at the end?': 'Look at the last few letters of the word.\nWhich choice is a whole ending you know?\nLike this: in "agreement", the ending is -ment.',
@@ -500,6 +770,44 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Find the step with the salt. Which signal word starts it? Pause a little after it.': 'Where is the salt in the demo?\nLook at the first word of that sentence.\nLike this: "Next, add the eggs." The step starts with Next.',
     'Find the only question in the demo. Which word starts it? Your voice goes up there.': 'Find the question mark.\nGo back to the first word of that question.\nLike this: in "Is it ready?" the question starts with Is.',
     'Which order with a ! is really in the demo? Read it strong and quick.': 'Each ! ends an order.\nRead the words just before each one.\nLike this: "Hold on!" is an order with a !' });
+
+  HOW('READ.FLU.L05.21', {
+    'Find the words right after "We grabbed the challah." How should they sound?': 'Find "We grabbed the challah." Read the words after it.\nLook at the mark after each word.\nLike this: "Run! Run! Run!" How would you say it?',
+    'Find the first line. Which mark sits between each tap? Read them evenly.': 'Read the first line slowly.\nLook right after each sound word.\nLike this: in "Ding... ding... ding" three dots sit between each ding.',
+    'Find who calls "Inside!". Whose voice do you use for it?': 'Find "Inside!" in the poem.\nRead the words right after the quotation marks.\nLike this: "Sit!" called Moshe. Those words get Moshe\'s voice.' });
+  HOW('READ.FLU.L05.22', {
+    'Find Rabbi Roth\'s plan. How many points must you read slowly, one at a time?': 'Find "Here is the plan."\nCount each number word: One, Two, and on.\nLike this: "One: wash. Two: dry." has two points.',
+    'Find Shimmy\'s first line. How does it sound?': 'Find SHIMMY and read his first line.\nLook at the mark at the end of each part.\nLike this: say "Today? Right now?" out loud. Listen to the ends.',
+    'Find Shimmy\'s last line. How does it sound?': 'Read Shimmy\'s last line.\nHow does he feel about his idea? Look at the last mark.\nLike this: "My cousin is coming! He has a dog!" How would you say it?' });
+  HOW('READ.FLU.L05.23', {
+    'Find "Not in a minute." Which words come right after it, and get the stress?': 'Find "Not in a minute." in the talk.\nRead the words right after it. They say the idea a new way.\nLike this: "Not later. NOW!" The new word gets the push.',
+    'Find the rule about where to swim. Where is the little pause?': 'Read each rule. Which one tells where to swim?\nFind its number at the start.\nLike this: "Step three: (pause) dry off." The pause comes after the number.',
+    'Find the speaker\'s very last words. How should he say them?': 'Read the very last line.\nAre the rules still going, or is it time to swim?\nLike this: a rebbe says "Have a good Shabbos!" when the day is done.' });
+  HOW('READ.FLU.L05.24', {
+    'Find the line where a fish jumps. How do you read it?': 'Find the fish in the poem.\nRead that line, then the line right after it.\nLike this: think of a ball that bounces once, then rolls to a stop.',
+    'Find the line where the boys speak. How do you read it?': 'Find the word that tells how they speak.\nSay the line that way.\nLike this: "We shouted, Goal!" How loud is a shout?',
+    'Find the line where the stars leave. How do you read it?': 'Find the stars in the poem.\nWhat is happening on the lake? Busy, or calm?\nLike this: say "Good night, everyone" the way you would at bedtime.' });
+  HOW('READ.FLU.L05.25', {
+    'Find the sentence where Shmuel tells how he felt before he jumped. How should it sound?': 'Find the word jump in the letter.\nWhich word tells how Shmuel felt?\nLike this: "I was nervous before my test." How does nervous sound?',
+    'Find the sentence about the towel. How do you read the one word right after it?': 'Find towel. Read the next word by itself.\nIs it big news, a question, or Shmuel smiling at himself?\nLike this: "My shoe came off. Twice." How would you say "Twice."?',
+    'Find the sentence where Shmuel tells what he learned. How should it sound?': 'Find learned in the letter.\nWhat new thing can he do? Look at its mark.\nLike this: "I can ride a bike now!" How would you say it?' });
+
+  HOW('READ.FLU.L05.26', {
+    'Find the line "The kite dips. It drags." Who reads it, and how?': 'Look at the name in capitals before the line.\nIs he telling what happens, or feeling it?\nLike this: in "MOSHE: Look out!", the name says Moshe talks.',
+    'Find Zeidy\'s line about the string. How should Zeidy sound?': 'Find ZEIDY and the word string.\nIs he cheering, or helping Eli do it right?\nLike this: Abba says "Hold the ladder. Not too hard." How does that sound?',
+    'Find the narrator\'s line where the kite climbs. Which words should build up?': 'Find the NARRATOR lines.\nWhich one goes higher and higher?\nLike this: "up the steps, up the hill" climbs, so each part grows.' });
+  HOW('READ.FLU.L05.27', {
+    'Find the second line of the sled poem. How should it sound?': 'Read the second line slowly.\nSome words in it tell you how fast to go.\nLike this: "quick as a flash" tells you to read it quick.',
+    'Find the last two lines. How should they be read?': 'Read the last two lines.\nWhat is the sled doing now: racing, or stopping?\nLike this: a ball rolling to a stop gets slower and quieter.',
+    'Find the line right after "We sit. We push. We start to slide." How should it sound?': 'Find "We start to slide." Read the next line.\nLook at its words and its ! marks.\nLike this: "Run! Run! The bus!" How would you say it?' });
+  HOW('READ.FLU.L05.28', {
+    'Find the year the tunnel opened. How do you say it?': 'Find the year in the tunnel talk.\nSplit it into two pairs of numbers.\nLike this: 1492 is "fourteen ninety-two".',
+    'Find the sentence right before "Don\'t be." How should it sound?': 'Find "Don\'t be." Read the sentence just before it.\nLook at its end mark.\nLike this: say "Are you hungry?" out loud. Listen to the end.',
+    'Find the two-word sentence near the end. How should it sound?': 'Count the words in each short sentence near the end.\nWhich has just two words? Look at its mark.\nLike this: "Stop. Look both ways." How does "Stop." land?' });
+  HOW('READ.FLU.L05.29', {
+    'Find the line with the engineer. How should it sound?': 'Find the word engineer.\nWhat does he do? Is it heavy, or kind and easy?\nLike this: a neighbor waves hello. How does that sound?',
+    'Find the line about the trains. Which two words make your voice heavy?': 'Find the word trains.\nWhich words feel big and slow, like something heavy?\nLike this: in "the elephant stomped by", stomped feels heavy.',
+    'Find the first two lines. Which words paint the bridge as heavy and strong?': 'Read the first two lines.\nWhich words sound like a big, strong thing?\nLike this: "a tower of solid rock" feels strong.' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
