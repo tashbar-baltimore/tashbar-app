@@ -28,6 +28,15 @@
 @keyframes crdLeafIn{from{transform:rotateY(-98deg)}to{transform:rotateY(0)}}
 @keyframes crdShade{from{opacity:0}to{opacity:1}}
 #crd .crd-page p.crd-cont{margin-top:0}
+/* a LITTLE BOOK he reads himself (opts.self, Grade 1 "Read with Shmuli", HoS 2026-12-01: "compare to the best books on the market"): the picture
+   fills the page, the words sit big and centered under it, with room between them, as in the best early readers */
+#crd.lb .crd-page{max-width:1080px;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:18px;padding-bottom:18px}
+#crd.lb .crd-pp{width:100%;max-width:min(900px,94vw);min-height:0;margin:0 auto 22px;border-radius:26px;box-shadow:0 14px 36px rgba(31,38,51,.16)}
+#crd.lb .crd-pp img{height:min(50vh,500px)}
+#crd.lb .crd-pp span{font-size:min(16vh,140px);letter-spacing:14px;padding:16px 24px}
+#crd.lb .crd-page p{margin:0 0 .25em;font:600 clamp(30px,4.4vw,50px)/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;word-spacing:.2em;color:#1F2633}
+#crd.lb .crd-s.on{box-shadow:0 0 0 6px #FFF0B8}
+@media (max-width:480px){#crd.lb .crd-pp img{height:min(36vh,300px)}#crd.lb .crd-page p{font-size:30px}}
 #crd .crd-page p:last-child{margin-bottom:0}
 #crd p{margin:0 0 1em;line-height:1.7}
 #crd.b-K1 .crd-page{font-size:30px}#crd.b-K1 p{line-height:1.6}
@@ -159,7 +168,7 @@
       '<div>' + pill('prog', t.words + ' words read') + (S.tapped ? pill('prog', S.tapped + (S.tapped === 1 ? ' new word' : ' new words')) : '') + '</div><p style="font-size:18px;margin:14px 0 18px">' + esc(t.title) + '</p>' + btn('main', 'Next', 'data-crd="finish"') + '</div></div>';
   }
   /* ---------- screen pages: each page of the book is cut, between sentences, into pages that fit the screen, so he never scrolls to finish a page ---------- */
-  function cls() { return 'b-' + S.band + ' k-' + S.t.kind + (S.ask && !S.ask.over && S.view === 'page' ? ' pick' : ''); }
+  function cls() { return 'b-' + S.band + ' k-' + S.t.kind + (S.o.self ? ' lb' : '') + (S.ask && !S.ask.over && S.view === 'page' ? ' pick' : ''); }
   function layout() {
     var el = S.el, view = S.view, sheets = [], keepQ = S.sheets && S.sheets[S.q] ? S.sheets[S.q].from : null; S.view = 'page'; S.sheets = [{ p: 0, from: 0, to: 1e9 }]; S.q = 0;
     for (var p = 0; p < S.t.pages.length; p++) {
