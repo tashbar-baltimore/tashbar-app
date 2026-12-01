@@ -123,6 +123,7 @@
     var n = play.filter(function (i) { return G.firsts[i]; }).length, r = play.length ? n / play.length : 1;
     G.stars = r >= .9 ? 3 : r >= .7 ? 2 : r >= .5 ? 1 : 0; G.view = 'end';
     try { var st = A.st, key = packOf(G.g).st; if (st) { if (!st[key] || typeof st[key] !== 'object') st[key] = {}; st[key][G.g.id] = Math.max(Number(st[key][G.g.id]) || 0, G.stars); if (typeof saveStudent === 'function') saveStudent(st); } } catch (e) {}
+    try { if (G.stars >= 2 && W.TLK && W.TLK.sfx) W.TLK.sfx(G.stars >= 3 ? 'mastered' : 'done'); } catch (e) {}   /* the big win sound (library), then his line */
     say(G.stars >= 2 ? 'You did it! ' + G.stars + ' stars!' : 'Good trying! Let us play it again.');
     try { if (G.stars >= 2 && !RM && typeof confetti === 'function') confetti(); } catch (e) {}
     draw();

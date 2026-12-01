@@ -624,6 +624,8 @@ function pfAvOf(){ const a=A.st&&A.st.av; return PF_AVS.indexOf(a)>=0?a:''; }
 function pfAv(cls){ const a=pfAvOf(), n=String((A.st&&A.st.name)||'').trim();
  return a?`<span class="${cls}" aria-hidden="true">${a}</span>`:`<span class="${cls} ltr" aria-hidden="true">${esc((n[0]||'?').toUpperCase())}</span>`; }
 function pfGrade(){ const g=M()&&M().grade; return g==null||g===''?'':Number(g)===0?'Kindergarten':'Grade '+Number(g); }
+/* one sound per tap: the shared library moment that fits (TLK.sfx), else the old SND.tap */
+function gmS(n){ try{ if(window.TLK&&TLK.sfx&&TLK.sfx(n)) return; SND.tap(); }catch(x){} }
 function pfSoundOn(){ try{ return typeof SND==='undefined'||SND.on!==false; }catch(e){ return true; } }
 const PF_SHELF=[['trail','🌈 Trails'],['tap','💥 Tap blasts'],['color','🎨 App colors'],['bonus','🎁 Bonuses'],['home','🏠 Home upgrades'],['other','✨ Other things']];
 const PF_LINE={bank:'Your money and paychecks',badges:'Every badge and what it pays',map:'See how far you have come',pass:'Stamps for what you learned',p3replay:'Watch your week, step by step',p3shab:'Share your learning at the Shabbos table'};
@@ -693,7 +695,7 @@ function moreHTML(ws,P){ const k2=document.body.classList.contains('gm-k2'), st=
 function pfPick(){ const Q=window.TLK; let d=document.getElementById('pr-pick'); if(!d){ d=document.createElement('div'); d.id='pr-pick'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Pick your picture'); document.body.appendChild(d); }
  const cur=pfAvOf(); d.innerHTML=`<div class="pr-pk">${Q.x('data-gm="pfavx"','tr')}<h2>Pick your picture</h2><div class="pr-avs">${(()=>{ const L=esc((String((A.st&&A.st.name)||'').trim()[0]||'?').toUpperCase()); return `<button type="button" class="pr-avb pr-avl ltr${cur?'':' on'}" data-gm="pfavk" data-k="" aria-label="My first letter, ${L}" aria-pressed="${!cur}">${L}</button>`; })()}${PF_AVS.map(a=>`<button type="button" class="pr-avb${a===cur?' on':''}" data-gm="pfavk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div></div>`; }
 function pfClick(a,b){
- if(a==='pfav'){ try{ SND.tap(); }catch(x){} pfPick(); return true; }
+ if(a==='pfav'){ gmS('select'); pfPick(); return true; }
  if(a==='pfavx'){ const d=document.getElementById('pr-pick'); if(d) d.remove(); return true; }
  if(a==='pfavk'){ const k=b.dataset.k||''; if((k&&PF_AVS.indexOf(k)<0)||!A.st) return true;   /* Moshe 2026-11-30: "" = back to his first letter (the start look); nothing is typed */
   if(k){ A.st.av=k; try{ localStorage.setItem('arAv',k); }catch(x){} } else { delete A.st.av; try{ localStorage.removeItem('arAv'); }catch(x){} } try{ saveStudent(A.st); }catch(x){}
@@ -701,8 +703,8 @@ function pfClick(a,b){
  if(a==='pfsnd'){ const on=pfSoundOn(); try{ if(window.TL_MENU) TL_MENU.actions.setSound(!on); else { const s=document.createElement('button'); s.dataset.act='sound'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); } }catch(x){} setTimeout(()=>{ GM.sig=''; sync(); },60); return true; }
  if(a==='pfmus'){ try{ if(window.TL_MENU) TL_MENU.actions.openMusicPanel(); }catch(x){} return true; }
  if(a==='pfout'){ try{ if(window.TL_MENU) TL_MENU.actions.signOut(); else { const s=document.createElement('button'); s.dataset.act='signout'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); } }catch(x){} return true; }
- if(a==='pftour'){ try{ SND.tap(); }catch(x){} GM.from=null; GM.tab='home'; GM.sig=''; try{ root().scrollTop=0; }catch(x){} sync(); const pick=!b.closest('.pr-tour'); setTimeout(()=>{ try{ if(pick&&window.TLAPP) TLAPP.choose(); else window.TLTOUR&&TLTOUR.open(); }catch(x){ console.error('tour',x); } },250); return true; }   /* Moshe 2026-11-30: the lightbulb asks "What do you want to learn?" (the buttons or the app) */   /* the button tour (HoS 2026-11-26) always plays on the real home */
- if(a==='pfshop'){ try{ SND.tap(); }catch(x){} try{ if(window.TLSTORE) TLSTORE.tab=b.dataset.t||'fun'; if(window.tlStore) tlStore(true); }catch(x){} return true; }
+ if(a==='pftour'){ gmS('open'); GM.from=null; GM.tab='home'; GM.sig=''; try{ root().scrollTop=0; }catch(x){} sync(); const pick=!b.closest('.pr-tour'); setTimeout(()=>{ try{ if(pick&&window.TLAPP) TLAPP.choose(); else window.TLTOUR&&TLTOUR.open(); }catch(x){ console.error('tour',x); } },250); return true; }   /* Moshe 2026-11-30: the lightbulb asks "What do you want to learn?" (the buttons or the app) */   /* the button tour (HoS 2026-11-26) always plays on the real home */
+ if(a==='pfshop'){ gmS('open'); try{ if(window.TLSTORE) TLSTORE.tab=b.dataset.t||'fun'; if(window.tlStore) tlStore(true); }catch(x){} return true; }
  return false; }
 /* the small round picture next to Workbook on the home, in front of the corner menu: opens My profile (the tile is the other way in) */
 function pfDot(on){ let d=document.getElementById('pr-av'); on=!!on&&typeof A!=='undefined'&&A&&A.view==='hub'&&!!A.st;
@@ -975,7 +977,7 @@ function stuffHTML(){ const M=document.querySelector('.hlx-mine'); if(!M) return
  const news=[...M.querySelectorAll('.calmin [data-hp=open],.calmin [data-hp=jokes]')].filter(b=>!b.closest('#hlx-mrow'));
  let nH=''; if(news.length) nH='<div class="gm-grp">✨ What\'s new</div><div class="gm-tiles">'+news.map(b=>`<button type="button" class="gm-tile"${px(b)} style="--bg:linear-gradient(135deg,#3B1E8F,#7C4DFF)"><span class="new">NEW</span><span class="i" aria-hidden="true">${esc(txt(b,'.ni')||'✨')}</span><span><b>${esc(txt(b,'b')||txt(b).replace('NEW','').slice(0,40))}</b><small>${esc(txt(b,'small'))}</small></span><span class="go">OPEN ▶</span></button>`).join('')+'</div>';
  return `<div class="gm-room-h" style="--a:#00C46A;--b:#00B3FF"><div class="s">🎒 MY STUFF</div><h1>My Stuff</h1><small>Your bank, trophies, Torah passport, Shabbos page and more.</small></div><div class="gm-tiles">${tiles}</div>${mixH}${qH}${nH}`; }
-function room(t){ try{ SND.tap(); }catch(e){} const map={bank:['.bank','🏦 My bank'],badges:['.badgepanel','🏅 My badges'],map:['.journey','🗺️ My journey map'],week:['.p3week','🚀 Look how far you\'ve come']}, m=map[t]; if(!m) return;
+function room(t){ gmS('open'); const map={bank:['.bank','🏦 My bank'],badges:['.badgepanel','🏅 My badges'],map:['.journey','🗺️ My journey map'],week:['.p3week','🚀 Look how far you\'ve come']}, m=map[t]; if(!m) return;
  let html=''; try{ const tpl=document.createElement('div'); tpl.innerHTML=(window.HP&&HP._vHub?HP._vHub():vHub()); const e=tpl.querySelector(m[0]); html=e?e.outerHTML:''; }catch(e){ html=''; }
  /* button system (HoS 2026-11-23): in these old rooms the information is kit labels (one color per meaning) and the buttons are kit buttons, words only */
  if(window.TLK&&html){ html=html.replace(/class="bpc"/g,'class="bpc tlk-pill tlk-prog"').replace(/class="rew"/g,'class="rew tlk-pill tlk-money"').replace(/class="earned"/g,'class="earned tlk-pill tlk-prog"').replace(/class="tier"/g,'class="tier tlk-pill tlk-rank"')
@@ -1156,35 +1158,35 @@ function door(k){ const b=document.createElement('button'); b.type='button'; b.d
 document.addEventListener('pointerdown',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#gm-nav button[data-gmnav]'); if(!b) return;
  GM.tap=b.dataset.gmnav; GM.tapAt=Date.now(); clearTimeout(GM.tapT); GM.tapT=setTimeout(()=>{ GM.tap=''; const n=document.querySelector('#gm-nav button.tap'); if(n) n.classList.remove('tap'); },460); },true);
 document.addEventListener('pointerup',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#gm-nav button[data-gmnav]'); if(b&&GM.tap===b.dataset.gmnav) b.classList.add('tap'); },true);
-document.addEventListener('click',e=>{ const p=e.target&&e.target.closest&&e.target.closest('#gm [data-gmpx]'); if(!p) return; e.preventDefault(); e.stopPropagation(); try{ SND.tap(); }catch(x){} firePx(Number(p.dataset.gmpx)); },true);
+document.addEventListener('click',e=>{ const p=e.target&&e.target.closest&&e.target.closest('#gm [data-gmpx]'); if(!p) return; e.preventDefault(); e.stopPropagation(); gmS('tap'); firePx(Number(p.dataset.gmpx)); },true);
 document.addEventListener('input',e=>{ if(e.target&&e.target.id==='gm-q'){ GM.q=e.target.value; clearTimeout(GM.qt); GM.qt=setTimeout(()=>{ const pos=e.target.selectionStart; GM.sig=''; sync(); const q=document.getElementById('gm-q'); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(x){} } },250); } });
 document.addEventListener('click',e=>{
  const b=e.target&&e.target.closest&&e.target.closest('[data-gm],[data-gmnav]'); if(!b) return;
  const a=b.dataset.gm, t=b.dataset.gmnav;
- if(t){ e.preventDefault(); try{ SND.tap(); }catch(x){}
+ if(t){ e.preventDefault(); gmS('tab');
   if(t==='store'){ const s=document.createElement('button'); s.dataset.st='open'; s.style.display='none'; document.body.appendChild(s); s.click(); s.remove(); return; }
   GM.from=t!=='home'&&GM.tab!=='home'&&GM.tab!==t?{tab:GM.tab,view:GM.view}:t==='subjects'?{tab:'map',view:'path'}:null;
   GM.tab=t; GM.sig=''; GM.rescroll=true; sync(); return; }
- if(a==='world'){ GM.world=b.dataset.k; GM.from=null; GM.tab='map'; GM.sig=''; try{ SND.tap(); }catch(x){} root().scrollTop=0; GM.rescroll=true; sync(); return; }
- if(a==='gmback'){ try{ SND.tap(); }catch(x){} const f=GM.from||{tab:'home'}; GM.from=null; GM.tab=f.tab; GM.view=f.view||'path'; GM.sig=''; root().scrollTop=0; GM.rescroll=true; sync(); return; }
- if(a==='treeview'){ try{ SND.tap(); }catch(x){} GM.from=GM.tab!=='map'&&GM.tab!=='home'?{tab:GM.tab,view:GM.view}:null; GM.tab='map'; GM.view='tree'; GM.sig=''; root().scrollTop=0; sync(); return; }
+ if(a==='world'){ GM.world=b.dataset.k; GM.from=null; GM.tab='map'; GM.sig=''; gmS('enter'); root().scrollTop=0; GM.rescroll=true; sync(); return; }
+ if(a==='gmback'){ gmS('back'); const f=GM.from||{tab:'home'}; GM.from=null; GM.tab=f.tab; GM.view=f.view||'path'; GM.sig=''; root().scrollTop=0; GM.rescroll=true; sync(); return; }
+ if(a==='treeview'){ gmS('page'); GM.from=GM.tab!=='map'&&GM.tab!=='home'?{tab:GM.tab,view:GM.view}:null; GM.tab='map'; GM.view='tree'; GM.sig=''; root().scrollTop=0; sync(); return; }
  if(a==='play') return play(b.dataset.id);
- if(a==='stuff'){ try{ SND.tap(); }catch(x){} GM.tab='mine'; GM.sig=''; root().scrollTop=0; sync(); return; }
+ if(a==='stuff'){ gmS('open'); GM.tab='mine'; GM.sig=''; root().scrollTop=0; sync(); return; }
  if(a==='room'){ room(b.dataset.t); return; }
- if(a==='mstory'){ try{ SND.tap(); }catch(x){} GM.mstory=b.dataset.v; GM.sig=''; sync(); return; }
- if(a==='roomx'){ const r=document.getElementById('gm-room'); if(r) r.remove(); return; }
+ if(a==='mstory'){ gmS('tab'); GM.mstory=b.dataset.v; GM.sig=''; sync(); return; }
+ if(a==='roomx'){ gmS('close'); const r=document.getElementById('gm-room'); if(r) r.remove(); return; }
  if(a&&a.indexOf('pf')===0&&pfClick(a,b)) return;
  if(a==='lf'){ GM.lf=b.dataset.f; GM.sig=''; sync(); return; }
- if(a==='tree'){ try{ SND.tap(); }catch(x){} GM.view=GM.view==='tree'?'path':'tree'; root().scrollTop=0; GM.rescroll=GM.view!=='tree'; sync(); return; }
- if(a==='tn'){ try{ SND.tap(); }catch(x){} sheet(b.dataset.id,b.dataset.st); return; }
- if(a==='sheetx'){ const s=root().querySelector('.gm-sheet'); if(s) s.remove(); return; }
- if(a==='lib'){ try{ SND.tap(); }catch(x){} GM.from=GM.tab!=='lib'&&GM.tab!=='home'?{tab:GM.tab,view:GM.view}:null; GM.tab='lib'; GM.sig=''; root().scrollTop=0; sync(); return; }
+ if(a==='tree'){ gmS('page'); GM.view=GM.view==='tree'?'path':'tree'; root().scrollTop=0; GM.rescroll=GM.view!=='tree'; sync(); return; }
+ if(a==='tn'){ gmS('open'); sheet(b.dataset.id,b.dataset.st); return; }
+ if(a==='sheetx'){ gmS('close'); const s=root().querySelector('.gm-sheet'); if(s) s.remove(); return; }
+ if(a==='lib'){ gmS('page'); GM.from=GM.tab!=='lib'&&GM.tab!=='home'?{tab:GM.tab,view:GM.view}:null; GM.tab='lib'; GM.sig=''; root().scrollTop=0; sync(); return; }
  if(a==='pf'){ const c=document.querySelector('.pf-card button'); if(c) c.click(); return; }
  if(a==='say'){ readAloud(b.dataset.text); return; }
  if(a==='node'){ const id=b.dataset.id, m=M(); if(!m) return; const ws=worldsOf(m), w=ws.find(x=>x.k===GM.world);
   if(mast(id)||known(id)) return play(id);
   if(w&&id===w.now) return play(id);
-  lockPop(b,id); }
+  gmS('locked'); lockPop(b,id); }
  if(a==='info'){ infoToggle(b); return; }
 });
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-hf="home"]'); if(b&&b.classList.contains('hf-back')&&GM.tab!=='home'&&document.body.classList.contains('gm-nav')){ setTimeout(()=>{ GM.tab='home'; GM.sig=''; GM.rescroll=true; sync(); },0); } },true);
@@ -1617,6 +1619,7 @@ window.TLTOUR={open,close,cards,hint,css};
    Every button and label comes from the kit (window.TLK). No money, no rewards. It reuses the button tour's look (#tl-tour). */
 (function(){
 if(window.TLAPP) return;
+function gmS(n){ try{ if(window.TLK&&TLK.sfx&&TLK.sfx(n)) return; SND.tap(); }catch(x){} }
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const grade=()=>{ try{ return window.TL_MAP&&TL_MAP.grade; }catch(e){ return null; } };
 const young=()=>window.TLK.young(grade());
@@ -1673,10 +1676,10 @@ function open(){ if(!window.TLK) return; const g=grade(); if(g!=null&&g!==''&&Nu
  S.list=list(); S.i=0; S.el=document.createElement('div'); S.el.id='tl-tour'; document.body.appendChild(S.el);
  S.el.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('[data-tla]');
   if(b){ const a=b.dataset.tla; if(a==='x') return close(); if(a==='say') return say(words(S.list[S.i])); if(a==='next') return next(); return; }
-  if(!e.target.closest('.tlt-bub')&&S.list[S.i].tap&&hit(e)){ const ring=S.el.querySelector('.tla-ring'); if(ring) ring.classList.add('tla-yes'); try{ SND.tap(); }catch(x){} setTimeout(next,350); } });
+  if(!e.target.closest('.tlt-bub')&&S.list[S.i].tap&&hit(e)){ const ring=S.el.querySelector('.tla-ring'); if(ring) ring.classList.add('tla-yes'); gmS('pop'); setTimeout(next,350); } });
  addEventListener('resize',draw); draw(); }
 function goHome(){ try{ if(GM.tab!=='home'||GM.from){ const b=document.createElement('button'); b.type='button'; b.dataset.gmnav='home'; b.style.display='none'; document.body.appendChild(b); b.click(); b.remove(); } }catch(e){} }
-document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-tlapp="open"]'); if(!b) return; e.preventDefault(); e.stopPropagation(); try{ SND.tap(); }catch(x){}
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-tlapp="open"]'); if(!b) return; e.preventDefault(); e.stopPropagation(); gmS('open');
  goHome(); setTimeout(()=>{ try{ root().scrollTop=0; }catch(x){} try{ open(); }catch(x){ console.error('app tour',x); } },350); },true);
 document.addEventListener('keydown',e=>{ if(S.el&&e.key==='Escape') close(); },true);
 /* THE CHOOSER (Moshe 2026-11-30): the lightbulb on the home opens "What do you want to learn?" with two big tiles, the buttons or the app.
