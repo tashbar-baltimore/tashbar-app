@@ -241,12 +241,14 @@ function jcss(){ if (document.getElementById('jj-css')) return; const s = docume
 `; document.head.appendChild(s); }
 
 /* ---------- sound: drumroll + ba-dum-tss (quiet; off when the boy turned sound off) ---------- */
+/* 2026-12-01 sound everywhere: the card spin, the jar opening, a guess and a mini-card flip try the shared library (TLK.sfx) first; the ba-dum-tss punchline stays its own */
+const LX = (n, o) => { try { return !!(window.TLK && TLK.sfx && TLK.sfx(n, o)); } catch (e) { return false; } };
 let AC = null;
 function ac(){ try { if (window.SND && SND.on === false) return null; AC = AC || (window.SND && SND.ctx) || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; } }
 function noise(c, t, dur, vol, hp){ const n = c.createBufferSource(), b = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   n.buffer = b; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp || 1000; const g = c.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); n.stop(t + dur + .02); }
 function tom(c, t, f0, vol){ const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * .55, t + .18); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + .22); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .25); }
-function drumroll(sec){ const c = ac(); if (!c) return; const t0 = c.currentTime; for (let x = 0; x < sec; x += .045) noise(c, t0 + x, .05, .025 + .07 * (x / sec), 1800); }
+function drumroll(sec){ if (LX('flip')) return; const c = ac(); if (!c) return; const t0 = c.currentTime; for (let x = 0; x < sec; x += .045) noise(c, t0 + x, .05, .025 + .07 * (x / sec), 1800); }
 function badumtss(){ const c = ac(); if (!c) return; const t = c.currentTime + .02; tom(c, t, 210, .32); tom(c, t + .16, 150, .34); noise(c, t + .34, .7, .22, 5000); }
 
 /* ---------- the joke card ---------- */
@@ -286,9 +288,9 @@ function show(p){
   const same = J.filter(x => x && x.id !== j.id && x.a !== j.a && x.band === j.band), other = shuffle((same.length >= 2 ? same : J.filter(x => x && x.id !== j.id && x.a !== j.a)).slice()).slice(0, 2).map(x => x.a);
   JS = { id: j.id, q: j.q, a: j.a, opts: shuffle([j.a].concat(other)), pick: null, stage: 1 };
   overlay(inner(JS)); if (A.overlay) A.overlay.jj = 1;
-  try { if (window.SND && SND.coin) SND.coin(1); } catch (er) {}
+  try { if (!LX('pop') && window.SND && SND.coin) SND.coin(1); } catch (er) {}
 }
-function guess(i){ if (!JS || JS.stage !== 1) return; JS.pick = i; JS.stage = 2; paint(); try { if (window.SND && SND.tap) SND.tap(); } catch (e) {} const f = document.querySelector('#jj-ctl .btn.go'); f && f.focus(); }
+function guess(i){ if (!JS || JS.stage !== 1) return; JS.pick = i; JS.stage = 2; paint(); try { if (!LX('select') && window.SND && SND.tap) SND.tap(); } catch (e) {} const f = document.querySelector('#jj-ctl .btn.go'); f && f.focus(); }
 function finish(card){ if (!JS || JS.stage === 3) return; JS.stage = 3;
   const ok = JS.pick >= 0 && JS.opts[JS.pick] === JS.a; const b = book(); b.cracked = b.cracked || []; if (ok && b.cracked.indexOf(JS.id) < 0) b.cracked.push(JS.id); save(b);
   if (card) { card.classList.remove('spin'); card.style.transform = ''; card.style.transition = ''; card.classList.add('flipped', 'done'); }
@@ -325,7 +327,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
   if (a === 'jj-guess') { guess(+b.dataset.i); return; }
   if (a === 'jj-flip') { flip(); return; }
-  if (a === 'jj-bflip') { b.classList.toggle('flipped'); try { if (window.SND && SND.tap) SND.tap(); } catch (er) {} return; }
+  if (a === 'jj-bflip') { b.classList.toggle('flipped'); try { if (!LX('flip') && window.SND && SND.tap) SND.tap(); } catch (er) {} return; }
   if (a === 'jj-vote') { const bk = book(); bk.votes = bk.votes || {}; bk.votes[b.dataset.id] = b.dataset.v; save(bk); JS = null; A.overlay = null; render(); return; }
   if (a === 'jj-book') { showBook(); return; }
 });
