@@ -110,7 +110,7 @@
     hit: function (k) { var b = Math.pow(2, Math.min(k || 0, 8) / 24); this.tone(110, 0, 0.18, 0.22, 'sine'); this.tone(880 * b, 0, 0.3, 0.2); this.tone(1320 * b, 0.05, 0.4, 0.16); this.tone(1760 * b, 0.1, 0.5, 0.09); this.noise(0.5, 'highpass', 6000, 9000, 0.05, 0.04); },
     /* a miss: sand softly falling (never a buzzer) */
     /* the world's sounds (HoS 2026-12-01: "sound effects literally everywhere"); made in code until the recorded library arrives */
-    step: function (k) { this.noise(0.07, 'bandpass', 900 + (k % 2) * 250, 500, 0.05); },   /* a footstep in the sand */
+    footstep: function (k) { this.noise(0.07, 'bandpass', 900 + (k % 2) * 250, 500, 0.05); },   /* a footstep in the sand */
     hoof: function (k) { this.tone(95 + (k % 2) * 15, 0, 0.09, 0.12, 'sine'); this.noise(0.05, 'bandpass', 1600, 900, 0.04); },
     creak: function () { if (!this.ctx) return; var c = this.ctx, t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(140, t); o.frequency.linearRampToValueAtTime(260, t + 0.25); o.frequency.linearRampToValueAtTime(190, t + 0.5);
       f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 6; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.55); o.connect(f); f.connect(g); g.connect(this.fx); o.start(t); o.stop(t + 0.6); },   /* an old door swinging */
@@ -983,7 +983,7 @@
     if (cam.visible) { R.rideIn = Math.min(1, (R.rideIn || 0) + dt * 3); var cph = Math.floor((R.t || 0) * 7) % 2, ck = Math.min(h * 0.36, w * 0.46) / 280 * (0.6 + 0.4 * R.rideIn); cam.texture = camelTex(cph); cam.scale.set(ck); cam.position.set(rx, sy(V.zR) - (cph ? h * 0.006 : 0)); ry -= 158 * ck; rs *= 0.72; }   /* he sits up on the hump, a little smaller than on foot */
     else R.rideIn = 0;
     G.runner.scale.set(rs * sqx * (2 - land) * flip, rs * sqy * land); G.runner.rotation = rot; G.runner.position.set(rx, ry);
-    var sp2 = Math.floor((R.stride || 0) * (R.ride > 0 ? 3 : 2)); if (sp2 !== R.sp2) { R.sp2 = sp2; if (R.v > 1 && !R.jy) { if (R.ride > 0) AU.hoof(sp2); else AU.step(sp2); } }   /* footsteps in the sand; hooves on the camel */
+    var sp2 = Math.floor((R.stride || 0) * (R.ride > 0 ? 3 : 2)); if (sp2 !== R.sp2) { R.sp2 = sp2; if (R.v > 1 && !R.jy) { if (R.ride > 0) AU.hoof(sp2); else AU.footstep(sp2); } }   /* footsteps in the sand; hooves on the camel */
     var RA = R.ride > 0 ? rideArt(S.rn || 'ari') : null; if (RA) {   /* the painted camel and the boy riding it (order 6) */
       var chh = Math.min(h * 0.44, w * 0.52) * (0.6 + 0.4 * R.rideIn), cf = Math.floor((R.t || 0) * 11) % 6, ckk = chh / D.ride.camel[2]; cam.texture = RA.camel[cf]; cam.anchor.set(0.5, 1); cam.scale.set(ckk); cam.position.set(rx, sy(V.zR) + 4 - (cf % 3 === 1 ? h * 0.008 : 0));
       var rd = D.ride[S.rn || 'ari'] || D.ride.ari, rk = chh * 0.62 / rd[2], seatY = cam.y - chh * 0.70; G.runner.texture = RA.rider[R.cheerT > 0 ? 1 : 0]; G.runner.scale.set(rk); G.runner.rotation = Math.sin((R.t || 0) * 11) * 0.015; G.runner.position.set(rx, seatY + (1 - 0.58) * rd[2] * rk); }
