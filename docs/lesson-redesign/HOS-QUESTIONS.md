@@ -4,3 +4,4 @@ One plain line each: date, the row or seat, the question or the thing to look at
 
 | Date | From (row or seat) | Question / look at this | Link |
 |---|---|---|---|
+| 2026-12-01 | G5-READ.FLU (builder) | Picture orders G5-READ.FLU-14 to -17 (Franklin and Folger's map, the deep-sea robot, the moon pulling the tide, the trench beside Everest) are in `docs/art-orders/QUEUE.md` but could not be emailed: the image account's address is not in that session. Please send them, or give a session the address. The lessons use library pictures meanwhile. | PR #1091 |
