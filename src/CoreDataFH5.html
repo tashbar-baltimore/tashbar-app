@@ -86,26 +86,26 @@
 
     { id:'READ.LIT.L02.11', grade:1, name:'Book: Snow Day', pic:'⛄', after:'READ.PHON.L02.18', acts:[
       {type:'story', text:'F.G1.10', self:true, say:'Read the book yourself. Tap a word to hear it.'},
-      {type:'listen', hear:'Who took the plum nose?', o:['Eli','Hop','the snow'], a:'Hop', say:'Who took the nose? Read and tap.', how:'Read the last page again in your head.'},
-      {type:'listen', hear:'Why did they go in?', o:['to get coats','to get a plum','to get Hop'], a:'to get coats', mis:true, say:'Why did they go in? Read and tap.', how:'Read the page where they ran in.'},
-      {type:'order', steps:['jumped','snowman','nose','coats','Hop'], say:'Put the story in order.', how:'Tell it to yourself: first, next, then, last.'},
-      {type:'sort', bins:['ends in s','ends in ed'], cards:[['needs',0],['jumped',1],['coats',0],['rolled',1],['hats',0]], say:'Read each word. How does it end?', how:'Look at the very end of the word.'},
+      {type:'listen', hear:'Who was the new nose?', o:['Eli','Hop','the plum'], a:'Hop', say:'Who was the new nose? Read and tap.', how:'Read the last page again in your head.'},
+      {type:'listen', hear:'Why did they go in?', o:['to get a coat','to get a plum','to get Hop'], a:'to get a coat', mis:true, say:'Why did they go in? Read and tap.', how:'Read the page where they ran in.'},
+      {type:'order', steps:['jumped','snowman','nose','coat','Hop'], say:'Put the story in order.', how:'Tell it to yourself: first, next, then, last.'},
+      {type:'sort', bins:['ends in s','ends in ed'], cards:[['needs',0],['jumped',1],['coats',0],['sniffed',1],['hats',0]], say:'Read each word. How does it end?', how:'Look at the very end of the word.'},
       {type:'tiles', w:['j','u','m','p','ed'], extra:['s'], hear:'jumped', say:'Build jumped. One tile is an ending.', how:'Build jump first. Then add the ending.'}]},
 
-    { id:'READ.LIT.L02.12', grade:1, name:'Book: The Loose Tooth', pic:'🦷', after:'READ.LV.L02.28', acts:[
+    { id:'READ.LIT.L02.12', grade:1, name:'Book: Where Is the Tooth?', pic:'🦷', after:'READ.LV.L02.28', acts:[
       {type:'story', text:'F.G1.11', self:true, say:'Read the book yourself. Tap a word to hear it.'},
-      {type:'listen', hear:'Where was the tooth?', o:['in the cup','in the boot','in the toast'], a:'in the toast', say:'Where was the tooth? Read and tap.', how:'Who found it? What did he hold up?'},
+      {type:'listen', hear:'Where was the tooth?', o:['in the jam','on Hop','in the toast'], a:'in the toast', say:'Where was the tooth? Read and tap.', how:'Who found it? What did he hold up?'},
       {type:'listen', hear:'What made the tooth come out?', o:['Shmuli bit the toast.','Eli held the toast.','Shmuli looked down.'], a:'Shmuli bit the toast.', mis:true, say:'What made it come out? Read and tap.', how:'Read the page that ends with Pop.'},
-      {type:'order', steps:['loose','toast','plate','cup','found'], say:'Put the story in order.', how:'Where did they look first? Where was it at the end?'},
+      {type:'order', steps:['wig, wag','bit the toast','not on the plate','not in the jam','held up the toast'], say:'Put the story in order.', how:'Where did they look first? Where was it at the end?'},
       {type:'findall', grid:['tooth','boot','look','toast','out','down'], find:['tooth','boot','look'], findSay:'word with oo', say:'Tap every word with oo.', how:'Look for two o letters side by side.'},
       {type:'tiles', w:['t','oo','th'], extra:['ou'], hear:'tooth', say:'Build tooth. Two tiles have two letters.', how:'Say it slowly: three sounds.'}]},
 
     { id:'READ.LIT.L02.13', grade:1, name:'Book: Shmuli Reads to Eli', pic:'📖', after:'READ.MIX.L02.01', acts:[
       {type:'story', text:'F.G1.12', self:true, say:'Read the book yourself. Tap a word to hear it.'},
-      {type:'listen', hear:'What book did Shmuli read to Eli?', o:['Snow Day','Hop!','The Loose Tooth'], a:'Hop!', say:'Which book did Shmuli read? Read and tap.', how:'Read the page where Shmuli found the book.'},
+      {type:'listen', hear:'What book did Shmuli read to Eli?', o:['Snow Day','Hop!','Where Is the Tooth?'], a:'Hop!', say:'Which book did Shmuli read? Read and tap.', how:'Read the page where Shmuli found the book.'},
       {type:'listen', hear:'Who read the last words, Hop can hop?', o:['Shmuli','Eli','Abba'], a:'Eli', mis:true, say:'Who read Hop can hop? Read and tap.', how:'Read the page where someone looked hard.'},
-      {type:'listen', hear:'How did Eli feel at the end?', o:['sad','proud','sleepy'], a:'proud', say:'How did Eli feel? Read and tap.', how:'Eli just read by himself. What did his face do?'},
-      {type:'order', steps:['bed','book','try','grin','Hop'], say:'Put the story in order.', how:'Tell it to yourself: first, next, then, last.'},
+      {type:'listen', hear:'How did Eli feel at the end?', o:['sad','proud','mad'], a:'proud', say:'How did Eli feel? Read and tap.', how:'Eli just read by himself. What did his face do?'},
+      {type:'order', steps:['not sleepy','his first book','Let me try','Like me','read to Hop'], say:'Put the story in order.', how:'Tell it to yourself: first, next, then, last.'},
       {type:'tiles', w:['r','ea','d'], extra:['ee'], hear:'read', say:'Build read. One tile has two letters.', how:'Say it slowly: three sounds. The middle is a team.'}]}
   ];
   if (window.TLCORE) TLCORE.add('F', LESSONS, {});
