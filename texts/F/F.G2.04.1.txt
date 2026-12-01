@@ -1,0 +1,24 @@
+id: F.G2.04.1
+title: Rain, Rain
+grade: 2
+kind: chapter
+book: The Rainbow Sailboat
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-sail-cover.webp
+---
+[pic: g2-sail-c1p1.webp]
+It was the weekend. Shmuli and Eli went to the seashore with Zeidy. But it rained and rained.
+===
+[pic: g2-sail-c1p2.webp]
+The boys sat by the window in their raincoats. "I want to go outside," said Eli. "I want to sail a boat."
+===
+[pic: g2-sail-c1p3.webp]
+Zeidy put down his teacup. "Then let's make a sailboat," he said. "A real one!" The boys jumped up.
+===
+[pic: g2-sail-c1p4.webp]
+Zeidy got a box of old things. Eli found a cork and a stick. Shmuli found an old dish towel. Hop found a peanut.
+--- words
+seashore: the land right next to the sea
+cork: a light plug that floats on water

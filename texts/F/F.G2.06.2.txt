@@ -1,0 +1,23 @@
+id: F.G2.06.2
+title: Too Sour!
+grade: 2
+kind: chapter
+book: The Lemon Wagon
+chapter: 2
+topic: Shmuli in Grade 2
+source: original
+pic: g2-lemon-cover.webp
+---
+[pic: g2-lemon-c2p1.webp]
+A man came by. "One cup, please," he said. He took a big sip. His face got all puckered. "Too sour!"
+===
+[pic: g2-lemon-c2p2.webp]
+Shmuli took a sip. Eli took a sip. Their faces got puckered too. "We forgot the sugar!" said Eli.
+===
+[pic: g2-lemon-c2p3.webp]
+"I will get some," said Shmuli. He ran to the house. But the sugar jar was empty! Not one bit was left.
+===
+[pic: g2-lemon-c2p4.webp]
+Shmuli ran back. Eli was sitting in the wagon. "Now what?" said Eli. "No one will visit us."
+--- words
+puckered: pulled tight, the way your face gets from something sour

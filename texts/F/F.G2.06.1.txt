@@ -1,0 +1,24 @@
+id: F.G2.06.1
+title: A Hot Day
+grade: 2
+kind: chapter
+book: The Lemon Wagon
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-lemon-cover.webp
+---
+[pic: g2-lemon-c1p1.webp]
+It was a hot day at Zeidy's farm. Lots of people came to visit. They came to see the camels at the next farm.
+===
+[pic: g2-lemon-c1p2.webp]
+"The visitors look hot," said Shmuli. "Let's sell lemonade!" Eli clapped. "We can use the blue wagon!"
+===
+[pic: g2-lemon-c1p3.webp]
+Zeidy gave them seven lemons, a big jug and a stack of cups. "Do not forget the sugar," he said.
+===
+[pic: g2-lemon-c1p4.webp]
+The boys made a sign with a big yellow lemon on it. They set the jug in the wagon. Pita came to help, of course.
+--- words
+lemonade: a cold drink made of lemons, water and sugar
+visitors: people who come to see a place

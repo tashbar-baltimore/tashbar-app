@@ -1,0 +1,21 @@
+id: F.G2.04.3
+title: Where Is Rainbow?
+grade: 2
+kind: chapter
+book: The Rainbow Sailboat
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-sail-cover.webp
+---
+[pic: g2-sail-c3p1.webp]
+Eli set the Rainbow in the water. A wind came. The little sail filled up. Away it went!
+===
+[pic: g2-sail-c3p2.webp]
+"Come back!" called Eli. But the Rainbow sailed out, far from the beach. It got smaller and smaller.
+===
+[pic: g2-sail-c3p3.webp]
+Eli sat on the sand. A tear ran down his cheek. Zeidy sat next to him. "Let's wait," he said. "The sea likes to give things back."
+===
+[pic: g2-sail-c3p4.webp]
+A big wave came in. And there was the Rainbow! A tiny crab sat on top. "Look," said Eli. "It came back with a sailor!"

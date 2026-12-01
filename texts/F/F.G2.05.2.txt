@@ -1,0 +1,23 @@
+id: F.G2.05.2
+title: Making Robo-Hop
+grade: 2
+kind: chapter
+book: The Robot Rabbit
+chapter: 2
+topic: Shmuli in Grade 2
+source: original
+pic: g2-robot-cover.webp
+---
+[pic: g2-robot-c2p1.webp]
+They got a basket, two paper cups and a tin can. Shaul drew a plan. Shmuli got the tape.
+===
+[pic: g2-robot-c2p2.webp]
+The tin can was the body. The cups were the ears. One ear was brown, just like Hop's. They made a tiny button nose.
+===
+[pic: g2-robot-c2p3.webp]
+Shaul put a magnet in the basket. "Now he can stick to the fridge," he said. The boys began to giggle.
+===
+[pic: g2-robot-c2p4.webp]
+"He needs a name," said Shmuli. "Robo-Hop!" said Shaul. They set him in the basket. Then they went home for supper.
+--- words
+magnet: a piece of metal that sticks to iron things
