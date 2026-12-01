@@ -86,6 +86,20 @@ module.exports = async function staffLook(browser) {
         if (o.odd.length) fails.push(tag + ': buttons that are not an action button, a pill or a circle: ' + o.odd.join(' | '));
         if (o.under.length) fails.push(tag + ': underlined words that do something: ' + o.under.join(' | '));
       }
+      /* Walk-around, This week and the two grids (Moshe 2026-12-01): only the action button, pills and circles; grid squares only in the key colors */
+      const KEYBG = ['rgb(231, 246, 238)', 'rgb(232, 240, 254)', 'rgb(253, 236, 236)', 'rgb(241, 243, 246)'];
+      for (const [k, name] of [['now', 'Walk-around'], ['wk', 'This week'], ['gs', 'General Studies grid'], ['lkt', 'Limudei Kodesh grid']]) {
+        const o = await pg.evaluate(async ([k, KEYBG]) => { const s = ms => new Promise(r => setTimeout(r, ms)); if (!window.SH) return null; window.SH.run(k); await s(1800);
+          const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('aside.drawer,#sh-dlg,#sh-top'); };
+          const odd = [...document.querySelectorAll('#app button,#sh-back button')].filter(b => vis(b) && !b.closest('table') && !['skx-btn', 'skx-pill', 'skx-circ'].some(c => b.classList.contains(c)) && !(b.matches('.sl-b .nm'))).map(b => b.textContent.trim().slice(0, 30));
+          const sq = [...document.querySelectorAll('#app .sq,#app .sp-sq')].filter(e => vis(e) && !KEYBG.includes(getComputedStyle(e).backgroundColor)).length;
+          const bk = document.querySelector('#sh-back [data-sh=back]'); if (bk) bk.click(); await s(500);
+          return { odd: [...new Set(odd)], sq }; }, [k, KEYBG]);
+        const tag = 'staff look (' + nm + ', ' + name + ')';
+        if (!o) { fails.push(tag + ': could not open'); continue; }
+        if (o.odd.length) fails.push(tag + ': buttons that are not an action button, a pill or a circle: ' + o.odd.join(' | '));
+        if (o.sq) fails.push(tag + ': ' + o.sq + ' grid squares not in the Color key colors');
+      }
       /* his page (the boy's card as a full page): plain buttons, circles, key tags only; the back circle closes it */
       const hp = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const id = (document.querySelector('[data-shb]') || {}).dataset; if (!id || !window.SH) return { none: 1 };
         window.SH.boy(id.shb); await s(500); const d = document.querySelector('#sh-dlg.boyp'); if (!d) return { open: false };
@@ -103,7 +117,7 @@ module.exports = async function staffLook(browser) {
       const key = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const b = document.getElementById('skx-keyb'); if (!b) return {}; b.click(); await s(400);
         const k = document.getElementById('skx-key'), rows = k ? k.querySelectorAll('.skx-tag').length : 0; document.body.click(); await s(300); return { open: !!k, rows, closed: !document.getElementById('skx-key') }; });
       if (!key.open || key.rows < 7 || !key.closed) fails.push('staff look (' + nm + '): the Color key should open with the seven colors and close with a tap outside (got ' + JSON.stringify(key) + ')');
-      if (!fails.length) oks.push('staff look (' + nm + '): Home, Today, Students, Teach, Reports, School, the pop-up panels, Staff accounts, Store orders, Grades and class lists, Families & access, Messages: no underlined actions, one button look, pill choices, only the seven key colors, plain-word tabs, a Color key that opens and closes, the grade in its white box');
+      if (!fails.length) oks.push('staff look (' + nm + '): Home, Today, Students, Teach, Reports, School, the pop-up panels, Staff accounts, Store orders, Grades and class lists, Families & access, Messages, Walk-around, This week, the two grids: no underlined actions, one button look, pill choices, only the seven key colors, plain-word tabs, a Color key that opens and closes, the grade in its white box');
     } catch (e) { fails.push('staff look (' + nm + '): could not run: ' + String(e && e.message || e).slice(0, 200)); }
     try { ctx && await ctx.close(); } catch (e) {}
   }
