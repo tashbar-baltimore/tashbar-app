@@ -1,0 +1,31 @@
+id: F.G1.10
+title: Snow Day
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+pic: g1-snow-cover.webp
+---
+[pic: g1-snow-p1.webp]
+Snow fell and fell. It was a snow day!
+===
+[pic: g1-snow-p2.webp]
+Shmuli and Eli jumped in the snow.
+===
+[pic: g1-snow-p3.webp]
+They made a snowman with a hat.
+===
+[pic: g1-snow-p4.webp]
+"It needs a nose!" said Eli.
+===
+[pic: g1-snow-p5.webp]
+Shmuli set a plum on the snowman. A plum nose!
+===
+[pic: g1-snow-p6.webp]
+"Get a coat!" said Abba. They ran in.
+===
+[pic: g1-snow-p7.webp]
+They came back. The plum nose was gone!
+===
+[pic: g1-snow-p8.webp]
+Sniff, sniff! Hop ate the plum. Hop is the nose!

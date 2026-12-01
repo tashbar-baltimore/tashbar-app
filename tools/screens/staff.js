@@ -1,6 +1,6 @@
 /* Staff screens on the REAL server code over a MADE-UP school (made-up teacher, made-up boys named "Made-up ...").
    Run: node tools/screens/staff.js OUT TAG [head|teacher] [steps]
-   Steps (comma list, default all): home, today, yc, assign, pick, bkt, acc, settings.
+   Steps (comma list, default all): home (the page as it opens: Today, since D7 item 1), today, startpick (not in the default), yc, assign, pick, bkt, acc, settings.
    Saves OUT/TAG-<step>-cb.png (1366x768) and -ph.png (390x844). Nothing here is part of the app.
    Same made-up school as tests/lib/classesbucket.js: the server runs in node (server/runtime.js); the page's google.script.run calls it. */
 const path = require('path'), fs = require('fs'), vm = require('vm');
@@ -32,6 +32,10 @@ function school() {
   tok('st-head', 'STH', 'Made-up Head', 'head'); tok('st-t1', 'STT1', 'Made-up Teacher', 'teacher');
   /* levels: Math 3/4/5 and Reading 3/4 so the level groups and "lessons at their level" have something to show */
   boys.forEach((b, i) => { try { call('sgLevel', 'st-head', b[0], 'MATH', 3 + (i % 3)); call('sgLevel', 'st-head', b[0], 'READ', 3 + (i % 2)); } catch (e) {} });
+  /* Students (2026-12-01): some made-up boys take more subjects, and one has missed his Math step 5 times in a row (needs help) */
+  [[0, ['LANG', 'SCI', 'SOC', 'COMP', 'LIFE']], [2, ['LANG', 'SCI']], [3, ['LANG', 'SCI', 'SOC', 'ELEC']]].forEach(([i, ks]) => ks.forEach(k => { try { call('sgLevel', 'st-head', boys[i][0], k, 3 + (i % 2)); } catch (e) {} }));
+  const ev = bk.tabs.MS_Evidence || (bk.tabs.MS_Evidence = { rows: [['timestamp', 'student_id', 'skill_id', 'phase', 'item', 'correct']] });
+  for (let k = 0; k < 5; k++) ev.rows.push([new Date(Date.now() - (k + 1) * 6e4), boys[0][0], 'MATH.OPS.L03.03', 'do', 'q' + k, 0]);
   const A = call('crSaveClass', 'st-t1', { name: 'Made-up Math 4', subject: 'Math', sids: boys.slice(0, 6).map(b => b[0]) })[0];
   call('crSaveClass', 'st-t1', { name: 'Made-up Reading', subject: 'Reading', sids: boys.slice(6, 8).map(b => b[0]) });
   try { call('ycSetPeriod', 'st-t1', A.id, 'T1'); } catch (e) {}
@@ -56,13 +60,25 @@ function school() {
     await pg.goto('http://app.test/'); await pg.waitForTimeout(5000);
     /* STAFFKIT=file.js: a look to try, run in the page after it opens (pictures only; nothing in the app changes) */
     if (process.env.STAFFKIT) { await pg.evaluate(fs.readFileSync(process.env.STAFFKIT, 'utf8')); await pg.waitForTimeout(600); }
-    const dump = async () => { if (process.env.DUMP) console.log(await pg.evaluate(() => [...document.querySelectorAll('button,a,[role=button],select,input')].filter(e => e.offsetParent).map(e => e.tagName + '.' + String(e.className).slice(0, 40) + ' [' + [...e.attributes].filter(a => /^data-/.test(a.name)).map(a => a.name + '=' + a.value).join(' ') + '] ' + (e.textContent || e.value || e.placeholder || '').trim().slice(0, 30)).join('\n'))); };
+    const dump = async () => { if (process.env.PROBE) console.log(await pg.evaluate(s => [...document.querySelectorAll(s)].slice(0, 2).map(e => e.outerHTML.slice(0, 1500)).join('\n'), process.env.PROBE));   /* PROBE=css: print the first matches' HTML */
+      if (process.env.DUMP) console.log(await pg.evaluate(() => [...document.querySelectorAll('button,a,[role=button],select,input')].filter(e => e.offsetParent).map(e => e.tagName + '.' + String(e.className).slice(0, 40) + ' [' + [...e.attributes].filter(a => /^data-/.test(a.name)).map(a => a.name + '=' + a.value).join(' ') + '] ' + (e.textContent || e.value || e.placeholder || '').trim().slice(0, 30)).join('\n'))); };
     const shot = async n => { await pg.waitForTimeout(700); if (process.env.STAFFKIT) { await pg.evaluate(fs.readFileSync(process.env.STAFFKIT, 'utf8')); await pg.waitForTimeout(300); } await dump(); await pg.screenshot({ path: path.join(OUT, TAG + '-' + n + '-' + sfx + '.png'), fullPage: false }); console.log('saved', n, sfx); };
     const click = async sel => { const ok = await pg.evaluate(s => { const b = document.querySelector(s); if (!b) return false; b.click(); return true; }, sel); if (!ok) console.log('  (not found: ' + sel + ')'); await pg.waitForTimeout(900); return ok; };
     const steps = STEPS.split(',');
     if (steps.includes('home')) await shot('home');
-    for (const a of ['students','today','curriculum','reports','school']) if (steps.includes(a)) { await click('#sh-top [data-sh=area][data-v=' + a + ']'); await pg.waitForTimeout(1500); await shot(a); await pg.evaluate(() => window.scrollTo(0, 900)); await shot(a + '-2'); await pg.evaluate(() => window.scrollTo(0, 0)); }
+    for (const a of ['students','today','curriculum','reports','school']) if (steps.includes(a)) { await click('#sh-top [data-sh=area][data-v=' + a + ']'); await pg.waitForTimeout(1500); await shot(a); if (a === 'curriculum') { await click('#wt [data-wt=sk]'); await pg.evaluate(() => { const d = document.querySelector('#wt .wt-det'); if (d) d.scrollIntoView({ block: 'center' }); }); await shot(a + '-skill'); } await pg.evaluate(() => window.scrollTo(0, 900)); await shot(a + '-2'); await pg.evaluate(() => window.scrollTo(0, 0)); }
+    if (steps.includes('cls')) { await click('#sh-top [data-sh=area][data-v=students]'); await pg.waitForTimeout(1200); await click('[data-scv=cls]'); await pg.waitForTimeout(2500); await shot('cls'); await click('[data-scv=boys]'); }   /* Students → Classes (Moshe 2026-12-01) */
+    if (steps.includes('me')) { await click('#sh-top [data-sh=me]'); await pg.waitForTimeout(1500); await shot('me'); await click('#sh-top [data-sh=area][data-v=today]'); }   /* My profile (Moshe 2026-12-01) */
     if (steps.includes('famall')) { await click('#sh-top [data-sh=area][data-v=school]'); await pg.waitForTimeout(800); await click('[data-sh=do][data-k=famall]'); await shot('famall'); await pg.evaluate(() => { const d = document.getElementById('sh-dlg'); if (d) d.remove(); }); }
+    /* run:<key> opens one staff tool (a key of the A list in src/StaffHome.html: msg, staff, famall, store, canteen, classes, now, wk, gs, lkt ...) the way its card does, pictures it, then closes it */
+    for (const s of steps.filter(x => /^run:/.test(x))) { const k = s.slice(4); await click('#sh-top [data-sh=area][data-v=today]'); await pg.evaluate(k => window.SH && window.SH.run(k), k); await pg.waitForTimeout(1800); await shot('run-' + k);
+      await pg.evaluate(() => { const d = document.querySelector('#app aside.drawer,#app .drawer'); if (d) d.scrollTop = 700; }); await shot('run-' + k + '-2');
+      await pg.evaluate(() => { ['#app aside.drawer [data-act=close],#app aside.drawer [data-sy=close],#app aside.drawer .x', '#sh-dlg [data-st=close]', '[data-shfr]', '[data-gi=close]', '#acPanel .x,#acPanel [aria-label=Close]', '#sb .x,#sb [aria-label=Close]'].forEach(s => { const x = document.querySelector(s); if (x) x.click(); }); const d = document.getElementById('sh-dlg'); if (d) d.remove(); }); await pg.waitForTimeout(600); }
+    /* startpick: Start a class lesson with Math, Level 4 picked; the Lesson list is drawn open (size=10) so the picture shows its names (pictures only) */
+    if (steps.includes('startpick')) { await click('#sh-top [data-sh=area][data-v=today]'); await pg.evaluate(() => window.SH && window.SH.run('start')); await pg.waitForTimeout(2000);
+      for (const [id, v] of [['tm-subj', 'MATH'], ['tm-lvl', '4']]) { await pg.evaluate(([id, v]) => { const e = document.getElementById(id); if (e) { e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); } }, [id, v]); await pg.waitForTimeout(700); }
+      await pg.evaluate(() => { const e = document.getElementById('tm-skill'); if (e) { e.size = 10; e.style.height = 'auto'; e.scrollIntoView({ block: 'center' }); } }); await shot('startpick');
+      await pg.evaluate(() => { const x = document.querySelector('#app aside.drawer button.x'); if (x) x.click(); }); await pg.waitForTimeout(600); }
     if (steps.some(s => ['yc', 'assign', 'pick', 'bkt', 'acc', 'settings'].includes(s))) await click('#sh-top [data-sh=area][data-v=today]');
     if (steps.some(s => ['yc', 'assign', 'pick', 'bkt', 'acc', 'settings'].includes(s))) {
       await click('[data-sh=do][data-k=yc]') || await click('[data-yc=open]'); await pg.waitForTimeout(1500);

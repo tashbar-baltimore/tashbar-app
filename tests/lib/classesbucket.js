@@ -39,6 +39,14 @@ module.exports = function () {
   /* classes: Teacher One has class A (boys 01, 02, REAL, 04) = Teacher Time 1; Teacher Two has class B (boy 01) = Teacher Time 2 */
   const A = call('crSaveClass', 'yc-t1', { name: 'Made-up Math class', subject: 'Math', sids: ['TEST-YC01', 'TEST-YC02', 'YCREAL01', 'TEST-YC04'] })[0];
   const B = call('crSaveClass', 'yc-t2', { name: 'Made-up Chumash class', subject: 'Limudei Kodesh', sids: ['TEST-YC01'] })[0];
+  /* D7 item 2 (HoS 2026-12-01): every lesson a teacher picks from says what it teaches: "the name, then the skill in plain words", in Assign work,
+     Start a class lesson and Pick his next lesson; a lesson with no skill words keeps its name; labels stay short and free of emoji */
+  try { const RU = 'Round Up: Round to the nearest 10 or 100', cr = call('crCatalog', 'yc-t1'), tm = call('tmCatalog', 'yc-t1').lessons, pk = call('sgPickCatalog', 'yc-t1').lessons;
+    const got = { assign: (cr.find(x => x[0] === 'MATH.PV.L04.01') || [])[1], start: (tm.find(x => x.id === 'MATH.PV.L04.01') || {}).name, pick: (pk.find(x => x[0] === 'MATH.PV.L04.01') || [])[1] };
+    const all = cr.map(x => x[1]).concat(tm.map(x => x.name), pk.map(x => x[1])), bad = all.filter(t => !t || t.length > 72 || /[\u{1F300}-\u{1FAFF}]|T\$/u.test(t));
+    if (got.assign !== RU || got.start !== RU || got.pick !== RU || bad.length) fails.push('lesson names should say what they teach ("' + RU + '") in Assign work, Start a class lesson and Pick his next lesson, short and without emoji (got ' + JSON.stringify(got) + ', ' + bad.length + ' bad: ' + bad.slice(0, 3).join(' | ') + ')');
+    else oks.push('lesson pickers: the name, then the skill in plain words (' + RU + '), in Assign work, Start a class lesson and Pick his next lesson'); }
+  catch (e) { fails.push('lesson pickers: ' + String(e && e.message || e).slice(0, 200)); }
   chk(A && B, 'classes saved');
   chk(/which Teacher Time/.test(tryErr(() => call('ycAssign', 'yc-t1', A.id, '2026-11-30', [built[0]], []))), 'assigning before picking the period is refused');
   call('ycSetPeriod', 'yc-t1', A.id, 'T1'); call('ycSetPeriod', 'yc-t2', B.id, 'T2');

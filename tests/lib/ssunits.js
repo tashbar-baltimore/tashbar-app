@@ -14,7 +14,7 @@ async function page(pg) {
     const r = await pg.evaluate(async (UNITS) => {
       const out = { bad: [], looks: [], plays: [] }, sleep = ms => new Promise(x => setTimeout(x, ms)), Q = s => document.querySelector(s);
       const U = TLCORE.units, SS = window.TL_SS || {}, HOLD = window.TL_SS_HOLD || [], lvl = id => +((/\.L(\d\d)\./.exec(id) || [])[1] || 0);
-      const trail = Object.keys(SS).filter(id => HOLD.indexOf(id) < 0);
+      const trail = Object.keys(SS).filter(id => HOLD.indexOf(id) < 0 && !(id === 'SS.JHIST.L08.04' && window.OB && OB.quietId && OB.quietId(id)));   /* the Holocaust lesson is live in quiet mode (issue #469) and stays out of the unit checks (src/CoreDataS11.html) */
       const units = UNITS.map(id => U.byId[id]);
       if (units.some(u => !u)) { out.bad.push('missing unit(s): ' + UNITS.filter((id, i) => !units[i]).join(', ')); return out; }
       const ssList = U.list.filter(u => u.c === 'SS').map(u => u.id);
