@@ -303,7 +303,7 @@ var A={
 };
 var AREAS=[['home','🏠','Home'],['students','🧑‍🎓','Students'],['today','📅','Today'],['curriculum','🌳','Teach'],['reports','📊','Reports'],['school','🏫','School']];
 var PAGE={
- curriculum:{t:'What we teach',lead:'Every skill we teach, by subject and grade, and where your boys are.',more:['lib','dept','myles','cmap','lk','map']}
+ curriculum:{t:'Teach',lead:'Find what to teach, see where your boys are, and give it to them.',more:['lib','dept','myles','cmap','lk','map']}
 };
 var S={area:'home', from:'home'};
 function body(){ return document.body; }
@@ -337,7 +337,11 @@ function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar');
   } else if(S.area==='reports'){ h=reportHTML();
   } else if(S.area==='school'){ h=schoolHTML();
   } else if(S.area==='curriculum'&&window.TEACH){ var P0=PAGE.curriculum;   /* HoS 2026-11-21 simplify step 5: ONE view (StaffTeach.html) + See what the kids see; the other tools are a plain list under it */
-    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+btn('see','shb')+'</div></div>'+window.TEACH.html()+toolList('Other curriculum tools',P0.more);
+    /* Moshe 2026-12-01 (Teach redo, mock-up v1): Assign work, Library and "Play any lesson as a boy" on top; the old tool list becomes three side boxes (Lessons, Maps, Departments), every tool kept */
+    var tb=function(k,t){ return A[k]?'<button type="button" class="shb" data-sh="do" data-k="'+k+'"'+hid(k)+'>'+E(t)+'</button>':''; };
+    var box=function(t,p,ks){ var l=toolList('',ks); return l?'<div class="wt-card"><h3>'+E(t)+'</h3><p>'+E(p)+'</p>'+l.replace(/^<h3 class="sh-tl"><\/h3>/,'')+'</div>':''; };
+    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+tb('yc','Assign work')+tb('lib','Library')+tb('see','Play any lesson as a boy')+'</div></div>'
+      +window.TEACH.html(box('Lessons','Find, write and give out lessons.',['lib','myles'])+box('Maps','The whole curriculum at a glance.',['map','cmap','lk'])+box('Departments','For department heads.',['dept']));
   } else { var P=PAGE.curriculum; h+='<h1>'+E(P.t)+'</h1><p class="lead">'+E(P.lead)+'</p>'+toolList('Curriculum tools',['see','tree'].concat(P.more)); }   /* only if StaffTeach.html did not load */
   p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='home'||S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='home'||S.area==='today') loadNeeds(false); if(S.area==='home'||S.area==='today') loadHub(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
 function num(sel){ var e=q(sel); if(!e) return 0; var m=String(e.textContent||'').match(/(\d+)/g); return m?Number(m[m.length-1]):0; }
@@ -1037,7 +1041,7 @@ const words=b=>{ if(b.dataset.skx) return; b.dataset.skx=1; [...b.childNodes].fo
 document.querySelectorAll('#sh-top [data-sh=area]').forEach(b=>{ if(!b.dataset.skx){ b.dataset.skx=1; b.textContent=strip(b.textContent); } });
 const out=document.querySelector('#sh-top [data-sh=out]'); if(out){ out.classList.add('skx-btn'); if(!document.getElementById('skx-keyb')){ const k=document.createElement('button'); k.id='skx-keyb'; k.type='button'; k.className='skx-btn'; k.textContent='Color key'; k.style.marginRight='8px'; out.parentNode.insertBefore(k,out); } }
 /* action buttons */
-document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle]').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle],#sh-needs .nd-more button').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
 document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib]').forEach(b=>{ if(!b.closest('.st-acts,#sh-hub')) b.classList.add('skx-big'); });
 document.querySelectorAll('#td-class .td-row button:not(.nmb)').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
 document.querySelectorAll('#td-class .td-bc .td-go,.td-now [data-sh=do]').forEach(b=>b.classList.add('skx-btn'));
