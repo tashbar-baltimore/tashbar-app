@@ -173,6 +173,7 @@ let shownBal=null;
 function pill(){ try{
   let p=document.getElementById('tlcash');
   if(!A.st||A.view==='login'||(!A.view)){ if(p) p.remove(); return; }
+  if(p&&document.body.classList.contains('shk-on')) return;   /* the new look hides #tlcash and shows its own money: no updates while hidden (Chromebook speed, 2026-11-30) */
   if(!p){ p=document.createElement('div'); p.id='tlcash'; p.setAttribute('role','status'); p.setAttribute('aria-label','My money');
     p.innerHTML='<span class="tw"><small class="tl">My money</small><b id="tlcashv"></b><small class="td" id="tlcasht"></small></span><i id="tlcashp"></i>'; document.body.appendChild(p); }
   { const t=document.getElementById('tlcasht'), tx=todayTxt(); if(t&&t.textContent!==tx) t.textContent=tx; }
