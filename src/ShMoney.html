@@ -153,15 +153,17 @@ body.st-theme-gold{background:linear-gradient(160deg,#FEF3C7,#E9C46A 50%,#B08968
 @media (prefers-reduced-motion:reduce){.shm-coin img,.shm-coin span,.shm-shine,.shm-item,.shm-item .em,.shm-sky span,.shm-week i,.shm-rain i,.stpet,.st-frame-fire,.st-frame-rainbow{animation:none!important}.shm-paper .ln,.shm-stamp{animation-duration:.01s!important;animation-delay:0s!important}}`; document.head.appendChild(s); })();
 
 /* ---------- sounds (made here, no files; off when his sound is off) ---------- */
+/* 2026-12-01 sound everywhere: register, printer, stamp and hooray try the shared library (TLK.sfx) first; the made-here sound is the fallback. The bought duck and drum sounds stay as they are. */
+const LX=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
 let AC=null; function ac(){ try{ if(typeof SND!=='undefined'&&SND&&SND.on===false) return null; AC=AC||new (window.AudioContext||window.webkitAudioContext)(); return AC; }catch(e){ return null; } }
 function tone(f,w,d,v,type){ const c=ac(); if(!c) return; const t=c.currentTime+w, o=c.createOscillator(), g=c.createGain(); o.type=type||'triangle'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||.12,t+.01); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.05); }
 function noise(w,d,v,hz){ const c=ac(); if(!c) return; const t=c.currentTime+w, len=Math.floor(c.sampleRate*d), b=c.createBuffer(1,len,c.sampleRate), x=b.getChannelData(0); for(let k=0;k<len;k++) x[k]=(Math.random()*2-1)*Math.pow(1-k/len,2); const n=c.createBufferSource(); n.buffer=b; const f=c.createBiquadFilter(); f.type='highpass'; f.frequency.value=hz||2000; const g=c.createGain(); g.gain.value=v||.3; n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); }
 function quack(){ const c=ac(); if(!c) return; const t=c.currentTime, o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter(); o.type='sawtooth'; o.frequency.setValueAtTime(620,t); o.frequency.exponentialRampToValueAtTime(330,t+.18); f.type='bandpass'; f.frequency.value=1100; f.Q.value=3; g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.3,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.22); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.25); }
 function drum(){ tone(110,0,.18,.35,'sine'); tone(160,.12,.16,.3,'sine'); noise(.24,.35,.25,4000); }
-function register(){ noise(0,.06,.35,1500); tone(1760,.06,.5,.12,'sine'); tone(2637,.12,.6,.1,'sine'); tone(3520,.2,.7,.08,'sine'); }
-function printer(n){ for(let k=0;k<n;k++) noise(k*.06,.04,.12,3000); }
-function thunk(){ tone(90,0,.25,.4,'sine'); noise(0,.08,.25,600); }
-function hooray(){ [[523,0],[659,.1],[784,.2],[1047,.32],[1319,.46],[1568,.6]].forEach(([f,w])=>{ tone(f,w,.45,.12,'triangle'); }); }
+function register(){ if(LX('coin')) return; noise(0,.06,.35,1500); tone(1760,.06,.5,.12,'sine'); tone(2637,.12,.6,.1,'sine'); tone(3520,.2,.7,.08,'sine'); }
+function printer(n){ if(LX('tick',{v:.7})) return; for(let k=0;k<n;k++) noise(k*.06,.04,.12,3000); }
+function thunk(){ if(LX('thunk')) return; tone(90,0,.25,.4,'sine'); noise(0,.08,.25,600); }
+function hooray(){ if(LX('done')) return; [[523,0],[659,.1],[784,.2],[1047,.32],[1319,.46],[1568,.6]].forEach(([f,w])=>{ tone(f,w,.45,.12,'triangle'); }); }
 function confettiBurst(){ try{ if(typeof confetti==='function') confetti(); }catch(e){} }
 function bills(){ return ST().wear&&ST().wear.coins==='gold-coins'?['🪙','🪙','💰','🥇']:['💵','💵','💵','💰']; }
 
@@ -347,16 +349,16 @@ const pct=(a,b)=>Math.max(0,Math.min(100,Math.round(b>0?a/b*100:0)));
 /* ================= MY MONEY (the Treasury) ================= */
 /* ONE ROUTE TO EACH THING (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): one name, "My money"; Give and his money week live here (not in the
    Store); the Canteen is in the Golden City (no Canteen tag here); what he bought is in the Store's My stuff and My profile. */
-const TITLE={main:'My money',story:'My money story',statement:'Bank statement',club:'$1,000 Club',learn:'Money lessons',give:'Give',week:'My money this week'};
+const TITLE={main:'My money',history:'My money history',story:'My money history',statement:'My money history',club:'$1,000 Club',learn:'Money lessons',give:'Give',week:'My money history'};
 function openBank(view){ M.bview=view||'main'; if(M.bview!=='week') M.payday=false; mountBank(); load().then(()=>{ if(isOpen('bank')) K.body('bank',bankBody()); }); }
 function remount(id,draw){ if(isOpen(id)){ M.quiet=id; try{ K.close(id); }finally{ M.quiet=''; } } draw(); }
 function mountBank(){ const v=M.bview;
  remount('bank',()=>K.page({ id:'bank', world:'k', scene:'ycw-k-vault', cls:'shm shm-bank', title:TITLE[v]||'My money', icon:BANK.icon, back:v!=='main', onBack:()=>openBank('main'),
   right:v==='main'?'':K.cash(), body:bankBody(), onClose:()=>{ if(M.quiet==='bank') return; M.bview='main'; } })); }
 function tile(attrs,icon,name,sub,pill){ return `<button type="button" class="tlk tlk-tile shk-tile" ${attrs}>${icon}<b>${E(name)}</b>${sub?`<small>${sub}</small>`:''}${pill||''}</button>`; }
-function bankBody(){ const v=M.bview; if(v==='story') return storyHTML(); if(v==='statement') return statementHTML(); if(v==='club') return clubHTML(); if(v==='learn') return learnHTML();
- if(v==='give'||v==='week'){ const I=M.info, b=bal(); if(!I) return note(M.err?'This could not open right now. Try again in a moment.':'Opening…');
-  return (v==='give'?giveHTML(I,b):(M.payday?paydayHTML():'')+weekHTML(I))+`<p class="shm-err" role="alert">${E(M.err)}</p>${M.ask?askHTML(M.ask,b):''}`; }
+function bankBody(){ const v=M.bview; if(v==='club') return clubHTML(); if(v==='learn') return learnHTML();
+ if(v==='give'||v==='week'||v==='story'||v==='statement'||v==='history'){ const I=M.info, b=bal(); if(!I) return note(M.err?'This could not open right now. Try again in a moment.':'Opening…');
+  return (v==='give'?giveHTML(I,b):historyHTML(I))+`<p class="shm-err" role="alert">${E(M.err)}</p>${M.ask?askHTML(M.ask,b):''}`; }
  return bankMain(); }
 function bankMain(){ const s=sums(), b=bal(), ch=A.st&&A.st.chest, gi=goalItem(), I=M.info, S=ST();
  const coin='<span class="shm-dollar" aria-hidden="true">$</span>';   /* Esti 2026-11-29: a dollar sign, not a coin */
@@ -371,27 +373,24 @@ function bankMain(){ const s=sums(), b=bal(), ch=A.st&&A.st.chest, gi=goalItem()
  /* THE GLASS LEDGE (Esti 2026-11-29): his money big on glass at the top, the Treasury open behind it, everything to do on the ledge */
  const T=(attrs,icon,emoji,label,badge)=>({attrs,icon,emoji,label,badge});
  const tags=[gi?T(`data-shdoor="store" data-shm="store" data-t="${gi.cat==='real'?'real':'fun'}"`,'','🎯','Save',b>=price?P('now','Ready!'):''):T('data-shdoor="store" data-shm="store" data-t="fun"','','🎯','Save',''),
-  T('data-shm="view" data-v="give"','','💝','Give',''), T('data-shm="view" data-v="week"','','📊','My money this week',''),
-  T('data-shm="view" data-v="story"','','📜','My money story',''), T('data-shm="view" data-v="statement"','ycw-ic-bank','🏦','Bank statement',''),
+  T('data-shm="view" data-v="give"','','💝','Give',''), T('data-shm="view" data-v="history"','ycw-ic-bank','📜','My money history',''),
   T('data-shm="view" data-v="club"','','🏅','$1,000 Club',''), T('data-shm="view" data-v="learn"','','📚','Money lessons',learnPill())];
  const goal=gi?`<div class="shm-line shm-goalrow">${E(gi.emoji||'🎯')} ${E(gi.name)} <span class="shm-bar"><i style="width:${pct(b,price)}%"></i></span>${P(b>=price?'now':'money',b>=price?'You can buy it!':$(Math.min(b,price))+' of '+$(price))}</div>`:'';
- return `${hero.replace('</section>',goal+'</section>')}${K.ledge({note:'What can I do with my money?',main:{icon:'ycb-ic-store',emoji:'🛍️',attrs:'data-shdoor="store" data-shm="store" data-t="fun"',sub:'Spend',name:'The Grand Market',pill:P('prog','Fun upgrades and real prizes')},tags})}`; }
+ return `${hero.replace('</section>',goal+'</section>')}${K.ledge({note:'What can I do with my money?',tags})}`; }
 function storyHTML(){ const L=ledger(), all=M.story==='all', s=sums(); let run=bal();
  const rows=L.map(x=>{ const r={x,after:run}; run-=Number(x.amt)||0; return r; }).filter(r=>all||r.x.at>=s.wk0).slice(0,all?60:30);
  const list=rows.map(r=>`<div class="r"><small>${E(dayWord(r.x.at))}</small><span>${E(why(r.x.why))}</span>${P('money',(r.x.amt<0?'−':'+')+usd(r.x.amt))}<em>${$(r.after)}</em></div>`).join('')
   ||`<div class="r none">${all?'💵 Nothing yet. Clear a level to earn your first money!':'Nothing this week yet. Clear a level to earn money!'}</div>`;
  const seg=[['week','This week'],['all','Everything']].map(([k,t])=>(all?'all':'week')===k?P('now',t):Q(t,`data-shm="story" data-v="${k}"`,'tlk-small')).join('');
  return `<section class="shk-card"><div class="shm-seg" role="tablist" aria-label="Which money">${seg}</div><div class="shm-rows">${list}</div><p class="shm-note" style="margin-top:8px">The last column is how much you had after each line.</p></section>`; }
+/* ONE DOOR (docs/ONE-DOOR.md): ONE money history instead of three ("My money this week", "My money story", "Bank statement"):
+   payday first (on payday), this week's chart, his latest deposit slip, then every line with what he had after it. */
+function historyHTML(I){ const dep=lastDeposit(), id=String(A.st&&A.st.id||'');
+ const acct=`<section class="shk-card shm-acct"><div><h3>Tashbar Bank</h3><small>SAVINGS ACCOUNT ····${E(id.slice(-3))}</small></div>${BX('money','Available balance',$(bal()))}</section>`;
+ const slip=dep?`<h2 class="shm-h">My latest deposit</h2><div class="shm-slip"><div class="hd"><span>Tashbar Bank · Deposit</span><span>${E(dayWord(dep[0].at))}</span></div>${dep.map(x=>`<div class="ln"><span>${E(why(x.why))}</span><b>${$(x.amt)}</b></div>`).join('')}<div class="ln tot"><span>Total deposit</span><b>${$(dep.reduce((a,x)=>a+Number(x.amt),0))}</b></div></div>`:'';
+ return (M.payday?paydayHTML():'')+acct+weekHTML(I)+slip+`<h2 class="shm-h">Every line</h2>`+storyHTML(); }
 /* his latest deposit: the money rows that came in together with the newest one (one lesson's paycheck) */
 function lastDeposit(){ const L=ledger().filter(x=>Number(x.amt)>0); if(!L.length) return null; const t0=L[0].at; return L.filter(x=>Math.abs(t0-x.at)<120000); }
-function statementHTML(){ const L=ledger(), id=String(A.st&&A.st.id||''), dep=lastDeposit(); let run=bal();
- const rows=L.slice(0,10).map(x=>{ const h=`<div class="r"><small>${E(dayWord(x.at))}</small><span>${E(why(x.why))}</span>${P('money',(x.amt<0?'−':'+')+usd(x.amt))}<em>${$(run)}</em></div>`; run-=Number(x.amt)||0; return h; }).join('')
-  ||'<div class="r none">No deposits yet. Master a skill to earn your first money.</div>';
- const slip=dep?`<div class="shm-slip"><div class="hd"><span>Tashbar Bank · Deposit</span><span>${E(dayWord(dep[0].at))}</span></div>${dep.map(x=>`<div class="ln"><span>${E(why(x.why))}</span><b>${$(x.amt)}</b></div>`).join('')}<div class="ln tot"><span>Total deposit</span><b>${$(dep.reduce((a,x)=>a+Number(x.amt),0))}</b></div></div>`:'';
- return `<section class="shk-card shm-acct"><div><h3>Tashbar Bank</h3><small>SAVINGS ACCOUNT ····${E(id.slice(-3))}</small></div>${BX('money','Available balance',$(bal()))}</section>
-  ${slip?`<h2 class="shm-h">My latest deposit</h2>${slip}`:''}
-  <h2 class="shm-h">Statement</h2><section class="shk-card shm-rows">${rows}</section>
-  <section class="shk-card"><p class="shm-note">🏦 The Tashbar Bank pays no interest: Jews do not lend or borrow with interest (ribbis). Saving is still smart! Money you keep today can buy something bigger later.</p></section>`; }
 function clubBadge(){ try{ return (typeof BADGES!=='undefined'&&BADGES.find(b=>b[0]==='saver'))||null; }catch(e){ return null; } }
 const inClub=()=>!!(A.st&&(A.st.badges||[]).indexOf('saver')>=0);
 function clubLine(){ const b=bal(); return inClub()?'You are in the club!':$(Math.min(1000,Math.floor(b)))+' of $1,000 saved'; }
@@ -419,7 +418,7 @@ function openStore(tab,from){ if(tab) M.tab=tab; if(!M.tab) M.tab='fun'; M.from=
   right:K.cash(), body:storeBody(), onClose:how=>{ if(M.quiet==='store') return; M.ask=null; M.payday=false; if(how==='home'&&M.from==='bank'&&isOpen('bank')) K.close('bank'); else if(isOpen('bank')){ K.body('bank',bankBody()); pillSync(); } } }));
  load(true).then(drawStore); }
 function pillSync(){ document.querySelectorAll('#shk-bank .shk-top .tlk-money,#shk-store .shk-top .tlk-money').forEach(p=>{ p.textContent=$(bal()); }); }
-function drawStore(){ if(isOpen('bank')&&(M.bview==='give'||M.bview==='week')){ const eb=document.getElementById('shk-bank'), sb=eb?eb.scrollTop:0; K.body('bank',bankBody()); pillSync(); if(eb) eb.scrollTop=sb; const fb=eb&&eb.querySelector('.shm-askov .tlk-main'); if(fb) fb.focus(); }
+function drawStore(){ if(isOpen('bank')&&/^(give|week|story|statement|history)$/.test(M.bview)){ const eb=document.getElementById('shk-bank'), sb=eb?eb.scrollTop:0; K.body('bank',bankBody()); pillSync(); if(eb) eb.scrollTop=sb; const fb=eb&&eb.querySelector('.shm-askov .tlk-main'); if(fb) fb.focus(); }
  if(!isOpen('store')) return; const el=document.getElementById('shk-store'), sc=el?el.scrollTop:0;
  K.body('store',storeBody()); pillSync(); if(el) el.scrollTop=sc;
  const f=el&&el.querySelector('.shm-askov .tlk-main'); if(f) f.focus(); }

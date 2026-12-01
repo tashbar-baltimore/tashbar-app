@@ -147,7 +147,7 @@ const SHELF=[['trail','🌈 Trails'],['tap','💥 Tap blasts'],['color','🎨 Ap
 function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worlds(), B=badges(), earned=B.filter(earnedB).length, g=M()&&M().growth, lessons=g&&g.total!=null?g.total:steps(), snd=soundOn(), fxOn=s.fx!=='off', S=srvMast();
  const me=card(`<div class="shp-big">${avHTML('shp-av shp-bav'+(av()?'':' ltr'))}</div>${Q().quiet('Change','data-shp="pick" aria-label="Change my picture"','tlk-small')}
   <h1>${esc(nm0||'Me')}</h1>${gradeWord()?pill('subj',gradeWord()):''}${schoolHTML()}
-  <div class="shp-boxes">${box('rank','Days in a row',(s.streak&&s.streak.n)||0)}${box('rank','Badges',earned)}${box('prog','Lessons done',lessons)}</div>
+  <div class="shp-boxes">${box('rank','My rank',rankOf(steps()).r[2])}</div>
   <h2 class="shp-h">My settings</h2>
   <div class="shp-set"><span>Sound</span>${pill(snd?'prog':'lock',snd?'On':'Off')}${Q().quiet(snd?'Turn off':'Turn on','data-shp="sound"','tlk-small')}</div>
   <div class="shp-set"><span>Finger effects</span>${pill(fxOn?'prog':'lock',fxOn?'On':'Off')}${Q().quiet(fxOn?'Turn off':'Turn on','data-shp="fx"','tlk-small')}</div>
@@ -173,7 +173,9 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
     home of its own: All my lessons, Skill tree and Find my levels on My map; Torah Tracks and the button tour on the home; the bank in
     My money; the Store in the Golden City; Sign out on the home. */
  let doors=tileB(IC('ycw-ic-trophy'),'Trophy Hall','Rank, badges and trophies','data-shp="go" data-k="trophies"');
- if(!k2) doors+=tileB(IC('ycw-ic-week'),'My week','Your rank and what you learned','data-shp="week"');
+ if(!k2) doors+=tileB(IC('ycw-ic-week'),'My week','What you learned this week','data-shp="week"');
+ /* ONE DOOR (docs/ONE-DOOR.md): Talk to my Rebbe and Olam Haba live here, in Me, and nowhere else */
+ (K.inside?K.inside('profile'):[]).forEach(d=>{ doors+=K.tile(d.id,'shp-tile'); });
  const more=sec('My trophies and my week')+`<div class="shp-tiles">${doors}</div>`;
  return `<div class="shp-cols">${me}<div class="shp-main">${more}${levels}${stuff}${bought}</div></div>`; }
 /* his school band (a family, homeschool pod, group or another school sees its own name; sbMySchool, as the old home asked) */
@@ -182,7 +184,7 @@ function schoolHTML(){ const s=st(); if(!s) return ''; if(SCH.sid!==s.id&&window
  const m=window.TL_MYSCHOOL; if(!m||m.def) return ''; const k={family:'family',homeschool:'homeschool pod',group:'group',school:'school'}[m.kind]||'school';
  return `<p class="shp-none" style="margin:0">${esc(String(m.emoji||'🏫'))} <b>${esc(m.name||'')}</b></p>${pill('subj','My '+k)}`; }
 function redrawProfile(){ if(document.getElementById('shk-profile')) K.body('profile',profileHTML()); }
-function openProfile(){ if(!K.on()) return; css(); K.page({id:'profile',world:'k',scene:'ycw-k-room',title:'My profile',icon:IC('ycw-ic-profile'),body:profileHTML()}); }
+function openProfile(){ if(!K.on()) return; css(); K.page({id:'profile',world:'k',scene:'ycw-k-room',title:'Me',icon:IC('ycw-ic-profile'),body:profileHTML()}); }
 function openPick(){ const cur=av(); K.pop({id:'profile-pick',world:'k',title:'Pick your picture',icon:IC('ycw-ic-profile'),
  body:`<div class="shp-pick">${AVS.map(a=>`<button type="button" class="tlk tlk-tile shp-avb" data-shp="avk" data-k="${a}" aria-label="${a}" aria-pressed="${a===cur}">${a}</button>`).join('')}</div>`}); }
 function pickAv(k){ const s=st(); if(AVS.indexOf(k)<0||!s) return; s.av=k; try{ localStorage.setItem('arAv',k); }catch(e){} try{ saveStudent(s); }catch(e){ console.error('ShProfile save',e); }
@@ -193,10 +195,9 @@ function inner(id,title,icon,body,scene){ css(); return K.page({id,world:'k',sce
 function weekHTML(){ const ws=worlds(), n=steps(), R=rankOf(n), wk=weekCounts(), s=(st()&&st().streak&&st().streak.n)||0, bb=bossesBeaten(ws);
  const cheer=wk.w>wk.p?`You're stronger than last week! ${wk.w} steps vs ${wk.p}.`:wk.w&&wk.w===wk.p?`Same as last week (${wk.w}). One more step beats it!`:wk.p?`Last week: ${wk.p} steps. Let's beat it. You're ${wk.p-wk.w+1} away!`:`Every step you clear shows up here. Let's climb!`;
  const L=learned();
- return card(`<div class="shp-hero"><span class="shp-medal" aria-hidden="true">${R.r[1]}</span><div><h2>${R.r[2]}</h2><div class="shp-pills">${pill('rank','⚡ '+(n*100).toLocaleString()+' XP')}${pill('prog',n+' step'+(n===1?'':'s')+' mastered')}${R.nx?pill('prog',(R.nx[0]-n)+' to '+R.nx[2]):pill('rank','Top rank!')}</div><div class="shp-ladder">${RANKS.map(r=>`<span class="${n>=r[0]?'got':''}${r===R.r?' cur':''}" title="${r[2]}: ${r[0]} steps">${r[1]}</span>`).join('')}</div></div></div>`)
- +card(`<p class="shp-cheer">${esc(cheer)}</p><div class="shp-four" style="margin-top:10px">${box('prog','This week',wk.w)}${box('prog','Last week',wk.p)}${box('rank','Days in a row',s)}${box('rank','Bosses beaten',bb)}</div>`)
- +card(sec('What I learned this week')+`<div class="shp-learned">${L.length?L.map(id=>{ const x=nm(id), W=WORLDS[subjOf(id)]; return `<div class="shp-li">${W?pill('subj',W[1]):''}<b>${esc(x[0])}${x[1]?`<small>${/ Level \d+$/.test(x[1])?esc(x[1]):'I learned: '+esc(x[1])}</small>`:''}</b></div>`; }).join(''):'<p class="shp-none">Nothing yet this week. Clear a level and it shows up here!</p>'}</div>`)
- +card(sec('My badges')+`<div class="shp-badges">${badges().map(b=>`<div class="shp-b${earnedB(b)?' on':''}" title="${esc(b[3])}"><span class="e" aria-hidden="true">${b[1]}</span><b>${esc(b[2])}</b></div>`).join('')}</div>`); }
+ /* ONE DOOR (docs/ONE-DOOR.md): his rank, badges and days in a row live in the Trophy Hall only; My week is what he learned this week */
+ return card(`<p class="shp-cheer">${esc(cheer)}</p><div class="shp-four" style="margin-top:10px">${box('prog','This week',wk.w)}${box('prog','Last week',wk.p)}</div>`)
+ +card(sec('What I learned this week')+`<div class="shp-learned">${L.length?L.map(id=>{ const x=nm(id), W=WORLDS[subjOf(id)]; return `<div class="shp-li">${W?pill('subj',W[1]):''}<b>${esc(x[0])}${x[1]?`<small>${/ Level \d+$/.test(x[1])?esc(x[1]):'I learned: '+esc(x[1])}</small>`:''}</b></div>`; }).join(''):'<p class="shp-none">Nothing yet this week. Clear a level and it shows up here!</p>'}</div>`); }
 /* ---- Skill tree ---- */
 const TR={k:''};
 function treeHTML(){ const ws=worlds(); if(!ws.length) return card('<p class="shp-none">Your map is almost ready. Your rebbe or teacher sets your levels.</p>');
@@ -239,8 +240,8 @@ function lessonsHTML(){ const ws=worlds(), S=srvMast(), sk=(st()&&st().skills)||
  return h; }
 /* ===================================================================== THE TROPHY HALL */
 function trophiesHTML(){ const ws=worlds(), s=st()||{}, n=steps(), R=rankOf(n), wk=weekCounts(), B=badges(), earned=B.filter(earnedB).length;
- const hero=card(`<div class="shp-hero"><span class="shp-medal" aria-hidden="true">${R.r[1]}</span><div><h2>${R.r[2]}</h2><div class="shp-pills">${pill('rank','⚡ '+(n*100).toLocaleString()+' XP')}${pill('prog',n+' step'+(n===1?'':'s')+' mastered')}${R.nx?pill('prog',(R.nx[0]-n)+' steps to '+R.nx[2]):pill('rank','Top rank!')}</div><div class="shp-ladder">${RANKS.map(r=>`<span class="${n>=r[0]?'got':''}${r===R.r?' cur':''}" title="${r[2]}: ${r[0]} steps">${r[1]}</span>`).join('')}</div></div></div>`);
- const four=card(`<div class="shp-four">${box('prog','This week',wk.w)}${box('prog','Last week',wk.p)}${box('rank','Days in a row',(s.streak&&s.streak.n)||0)}${box('rank','Bosses beaten',bossesBeaten(ws))}</div>`);
+ const hero=card(`<div class="shp-hero"><span class="shp-medal" aria-hidden="true">${R.r[1]}</span><div><h2>${R.r[2]}</h2><div class="shp-pills">${pill('prog',n+' step'+(n===1?'':'s')+' mastered')}${pill('rank',((s.streak&&s.streak.n)||0)+' days in a row')}${R.nx?pill('prog',(R.nx[0]-n)+' steps to '+R.nx[2]):pill('rank','Top rank!')}</div><div class="shp-ladder">${RANKS.map(r=>`<span class="${n>=r[0]?'got':''}${r===R.r?' cur':''}" title="${r[2]}: ${r[0]} steps">${r[1]}</span>`).join('')}</div></div></div>`);
+ const four='';   /* ONE DOOR: no XP or bosses count (one rank); this week vs last week is in My week; days in a row is a pill on the rank */
  const TIERS={bronze:'Bronze',silver:'Silver',gold:'Gold',legend:'Legendary'};
  const bd=card(sec('My badges',pill('prog',earned+' of '+B.length+' earned'))+`<div class="shp-badges shp-bd8">${B.map(b=>{ const on=earnedB(b); let pr=null; try{ pr=typeof b[7]==='function'?b[7](s):null; }catch(e){ pr=null; }
   return `<div class="shp-b${on?' on':''}"><span class="e" aria-hidden="true">${b[1]}</span><b>${esc(b[2])}</b><small>${esc(on&&b[8]?b[8]:b[3])}</small>${TIERS[b[4]]?pill('rank',TIERS[b[4]]):''}${pill('money',b[5])}${on?pill('rank','Earned'):pr&&pr[1]?pill('prog',Math.min(pr[0],pr[1])+' of '+pr[1]):''}</div>`; }).join('')}</div>`);
@@ -314,10 +315,10 @@ function plusHTML(){ const s=st()||{}, got=(s.dav&&s.dav[ymd(today())])||[], rp=
  return dav+par+scr; }
 function passportHTML(){ const all=allStations(), sn=all.filter(id=>done(id)).length, T=TRY(), met=tqMet();
  const lastK=(st()&&st().ttLast)||'HAL', nx=(LANDS[lastK]&&nextIn(lastK))||Object.keys(LANDS).map(nextIn).find(Boolean);
- const top=card(`<div class="shp-hero"><span class="shp-medal" aria-hidden="true">🛂</span><div><h2>My Torah passport</h2><div class="shp-pills">${pill('prog',sn+' of '+all.length+' stamps')}${T?pill('prog',met+' of 613 mitzvos'):''}</div></div></div>${nx?`<div class="shp-row">${Q().main('Start','data-shp="play" data-id="'+esc(nx)+'"')}${pill('now','Next stop: '+short(nm(nx)[0]))}</div>`:''}`);
+ const top=card(`<div class="shp-hero"><span class="shp-medal" aria-hidden="true">🛂</span><div><h2>My Torah passport</h2></div></div>${nx?`<div class="shp-row">${Q().quiet('Start','data-shp="play" data-id="'+esc(nx)+'"')}${pill('now','Next stop: '+short(nm(nx)[0]))}</div>`:''}`);
  const lands=sec('Torah Tracks',pill('subj','Seven lands'))+`<div class="shp-tiles">${Object.keys(LANDS).map(k=>{ const R=LANDS[k], L=stations(k), d=L.filter(id=>done(id)).length, x=nextIn(k);
   return tileB(R[1],R[2],x?'Next: '+short(nm(x)[0]):'Land complete!',`data-shp="land" data-k="${k}"`,pill('prog',d+' of '+L.length)); }).join('')}</div>`;
- const more=sec('More Torah')+`<div class="shp-tiles">${tileB(IC('ycw-ic-passport'),'My stamps','Every station you master gets a stamp','data-shp="stamps"',pill('prog',sn+' of '+all.length))}${T?tileB('✋','Taryag Quest','All 613 mitzvos, World by World','data-shp="taryag"',pill('prog',met+' of 613')):''}${window.tlChm?tileB(IC('ycw-ic-kodesh'),'Chumash page','Every parsha, every pasuk, every word','data-shp="chm"'):''}</div>`;
+ const more=sec('More Torah')+`<div class="shp-tiles">${tileB(IC('ycw-ic-passport'),'My stamps','Every station you master gets a stamp','data-shp="stamps"')}${T?tileB('✋','Taryag Quest','All 613 mitzvos, World by World','data-shp="taryag"',pill('prog',met+' of 613')):''}${window.tlChm?tileB(IC('ycw-ic-kodesh'),'Chumash page','Every parsha, every pasuk, every word','data-shp="chm"'):''}</div>`;
  return occHTML()+top+lands+more+sec('Torah Plus')+plusHTML(); }
 function redrawPassport(){ if(document.getElementById('shk-passport')) K.body('passport',passportHTML()); if(document.getElementById('shk-passport-scroll')) K.body('passport-scroll',scrollHTML()); }
 function openPassport(back){ if(!K.on()) return; css(); const o={id:'passport',world:'k',scene:'ycw-k-library',title:'Torah Tracks',icon:IC('ycw-ic-passport'),body:passportHTML()};
@@ -333,7 +334,7 @@ function stampsHTML(){ const all=allStations(), n=all.filter(id=>done(id)).lengt
  +Object.keys(LANDS).map(k=>{ const R=LANDS[k]; return sec(R[1]+' '+esc(R[2]))+`<div class="shp-stamps">${stations(k).map(id=>`<div class="shp-stamp${done(id)?' on':''}" style="--sc:${R[0]}"><span class="e" aria-hidden="true">${R[1]}</span>${esc(short(nm(id)[0]))}</div>`).join('')}</div>`; }).join(''); }
 const TQS={w:1};
 function taryagHTML(){ const T=TRY(); if(!T) return card('<p class="shp-none">Taryag Quest is on its way.</p>'); const C=T.cards, O=T.order, met=tqMet(), nx=O.find(id=>!done(id)), op=O.find(id=>C[id]&&C[id].kind==='open');
- const hero=card(`<p style="margin:0"><b>248 Do mitzvos, like the parts of the body. 365 Don't mitzvos, like the days of the year.</b> One mitzvah at a time: know it, feel it, live it.</p><div class="shp-pills">${pill('prog',met+' of 613 mitzvos mastered')}</div><span class="shp-bar" style="margin-top:8px" role="img" aria-label="${met} of 613"><i style="width:${Math.max(1,Math.round(100*met/613))}%"></i></span>${nx?`<div class="shp-row">${Q().main(op&&done(op)?'Next mitzvah':'Start the Quest','data-shp="tqpv" data-id="'+esc(nx)+'"')}${pill('now',short(nm(nx)[0]))}</div>`:pill('prog','World 1 so far is complete. Mazel tov!')}<div class="shp-pills" style="margin-top:10px">${TQP.map(p=>pill('rank',p[0]+' '+p[1])).join('')}</div>`);
+ const hero=card(`<p style="margin:0"><b>248 Do mitzvos, like the parts of the body. 365 Don't mitzvos, like the days of the year.</b> One mitzvah at a time: know it, feel it, live it.</p>${nx?`<div class="shp-row">${Q().main(op&&done(op)?'Next mitzvah':'Start the Quest','data-shp="tqpv" data-id="'+esc(nx)+'"')}${pill('now',short(nm(nx)[0]))}</div>`:pill('prog','World 1 so far is complete. Mazel tov!')}<div class="shp-pills" style="margin-top:10px">${TQP.map(p=>pill('rank',p[0]+' '+p[1])).join('')}</div>`);
  const worldsH=sec('The 14 Worlds on your hand',pill('subj','The Rambam\'s 14 books'))+`<div class="shp-hand">${TQW.map((w,i)=>{ const L=O.filter(id=>C[id]&&C[id].world===i+1), d=L.filter(id=>done(id)).length;
   return `<button type="button" class="tlk tlk-tile shk-tile shp-node" data-shp="tqw" data-w="${i+1}" aria-pressed="${TQS.w===i+1}"><span class="shp-in">${K.ic(w[2])}<b>World ${i+1}: ${esc(w[1])}</b>${L.length?pill('prog',d+' of '+L.length):pill('lock','Coming soon')}</span></button>`; }).join('')}</div>`;
  const w=TQS.w, W=TQW[w-1], L=O.filter(id=>C[id]&&C[id].world===w&&C[id].kind!=='open');
@@ -390,12 +391,12 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='chm') return openChumash(b.getAttribute('data-p')); });
 document.addEventListener('input',e=>{ const t=e.target; if(!t||t.id!=='shp-q') return; LB.q=String(t.value||''); const pos=t.selectionStart; K.body('profile-lessons',lessonsHTML()); const n=document.getElementById('shp-q'); if(n){ n.focus(); try{ n.setSelectionRange(pos,pos); }catch(x){} } });
 /* ===================================================================== THE PLACES */
-K.place({id:'profile',name:'My profile',world:'k',get icon(){ return av()||IC('ycw-ic-profile'); },scene:'ycw-k-room',door:'profile',order:60,
+K.place({id:'profile',name:'Me',world:'k',get icon(){ return av()||IC('ycw-ic-profile'); },scene:'ycw-k-room',door:'profile',order:60,
  sub:()=>'Badges, levels, my stuff',pill:()=>pill('rank','Rank: '+rankOf(steps()).r[2]),show:()=>K.on(),open:()=>openProfile()});
 K.place({id:'trophies',name:'Trophy Hall',world:'k',get icon(){ return IC('ycw-ic-trophy'); },scene:'ycw-k-trophies',door:'profile',order:62,
  sub:()=>'Rank, badges and trophies',pill:()=>{ const B=badges(); return pill('prog',B.filter(earnedB).length+' of '+B.length+' badges'); },show:()=>K.on(),open:()=>openTrophies(false)});
 K.place({id:'passport',name:'Torah Tracks',world:'k',get icon(){ return IC('ycw-ic-passport'); },scene:'ycw-k-library',door:'torah',order:64,
- sub:()=>'My passport, Taryag Quest, Torah Plus',pill:()=>{ const a=allStations(); return pill('prog',a.filter(id=>done(id)).length+' of '+a.length+' stamps'); },show:()=>K.on(),open:()=>openPassport(false)});
+ sub:()=>'My passport, Taryag Quest, Torah Plus',show:()=>K.on(),open:()=>openPassport(false)});
 /* for the home and others: his picture (the same one on the page, the home tile and the Arena) */
 window.SHPR={av,avHTML,AVS,profile:openProfile,trophies:openTrophies,passport:openPassport};
 })();

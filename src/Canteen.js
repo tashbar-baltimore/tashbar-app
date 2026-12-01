@@ -453,7 +453,8 @@ function cnKidInfo(token) {
   var isCrew = !!b && (b.crew === 'crew' || done.length === CN.CREW.length);
   if (isCrew && b.crew !== 'crew') msTab_('roster').getRange(b.row, 12).setValue('crew');
   var open = null, menuN = 0; try { open = cnOrders_().filter(function (o) { return o.sid === sid && cnOrdOpen_(o); }).map(cnOrdOut_)[0] || null; menuN = cnMenu_(true).length; } catch (e) {}   /* v61 app orders */
-  return { ok: true, cash: cnBalance_(sid), pf: cnPfRate_(sid), order: open, menuN: menuN, crew: { assigned: !!b && (b.crew === 'assigned' || b.crew === 'crew'), isCrew: isCrew, done: done, all: CN.CREW } };
+  var H = cnHoursGet_();   /* canteen hours: his order is handed out then; a crew boy works the orders then */
+  return { ok: true, cash: cnBalance_(sid), pf: cnPfRate_(sid), order: open, menuN: menuN, hours: cnHoursText_(H), openNow: cnOpenNow_(H), crew: { assigned: !!b && (b.crew === 'assigned' || b.crew === 'crew'), isCrew: isCrew, done: done, all: CN.CREW } };
 }
 
 /* ---------- Canteen Crew (staff assign) ---------- */
@@ -792,4 +793,72 @@ function cnKioskOrderPickup(token, orderId, cashier) {
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try { var o2 = cnOrders_().filter(function (x) { return x.id === o.id; })[0]; if (o2) cnOrdSet_(o2, 'picked', k.name, o.id, 'Paid ' + r.total.toFixed(2)); } finally { lock.releaseLock(); }
   return { ok: true, total: r.total, after: r.after, items: r.items, name: o.name, orders: cnKioskOrders(token) };
+}
+
+/* ===== THE CANTEEN CREW AT WORK (HoS approval 2026-12-01: "some students are assigned to canteen work ... in their student sign-in
+   they can access the canteen orders and working there ... as part of their curriculum, learning how to run the canteen ... there should
+   be some sort of time that it's going to be run ... orders can only be delivered during this time").
+   - Canteen hours: a few windows (school days and times). Staff who run the menu set them (cnHoursSave); everyone signed in can read them.
+   - A boy on the Canteen Crew (his school put him on it and he finished the Canteen Crew lessons) sees the open orders on his own
+     Chromebook ONLY during canteen hours, and moves each one along: making it, ready, handed over.
+   - The crew never touches money: an order was paid when it was placed; an older unpaid order and cancelling (money back) stay at the
+     kiosk with staff. A boy never hands himself his own order. Every check is here, on the server. ===== */
+function cnHoursGet_() {
+  try { var v = PropertiesService.getScriptProperties().getProperty('CN_HOURS'), h = v ? JSON.parse(v) : []; return Array.isArray(h) ? h : []; } catch (e) { return []; }
+}
+function cnHM_(s) { var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || '').trim()); if (!m) return null; var h = +m[1], mi = +m[2]; if (h > 23 || mi > 59) return null; return (h < 10 ? '0' : '') + h + ':' + m[2]; }
+function cnOpenNow_(H, at) {
+  var d = at || new Date(), dow = cnDow_(cnDay_(d)), hm = Utilities.formatDate(d, cnTz_(), 'HH:mm');
+  return (H || []).some(function (w) { return (w.days || []).indexOf(dow) >= 0 && hm >= w.from && hm < w.to; });
+}
+var CN_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+function cnHoursText_(H) {
+  if (!H || !H.length) return 'No canteen hours yet.';
+  return H.map(function (w) { return (w.days || []).map(function (x) { return CN_DAYS[x]; }).join(', ') + ' ' + w.from + '–' + w.to; }).join(' · ');
+}
+function cnHours(token) { msSession_(token); var H = cnHoursGet_(); return { hours: H, open: cnOpenNow_(H), text: cnHoursText_(H) }; }
+function cnHoursSave(token, hours) {
+  cnMenuAuth_(token); var out = [];
+  (Array.isArray(hours) ? hours : []).slice(0, 6).forEach(function (w) {
+    var days = (Array.isArray(w && w.days) ? w.days : []).map(Number).filter(function (x, i, a) { return x >= 0 && x <= 5 && Math.floor(x) === x && a.indexOf(x) === i; }).sort();
+    var from = cnHM_(w && w.from), to = cnHM_(w && w.to);
+    if (!days.length || !from || !to) throw new Error('Each time needs its days, a start and an end (like 12:00).');
+    if (to <= from) throw new Error('The end must be after the start (' + from + ').');
+    out.push({ days: days, from: from, to: to });
+  });
+  PropertiesService.getScriptProperties().setProperty('CN_HOURS', JSON.stringify(out));
+  return { ok: true, hours: out, text: cnHoursText_(out), open: cnOpenNow_(out) };
+}
+function cnCrewBoy_(sid) {
+  var b = cnBoys_().filter(function (x) { return x.id === sid; })[0];
+  var ok = !!b && (b.crew === 'crew' || (b.crew === 'assigned' && cnCrewDone_(sid).length === CN.CREW.length));
+  if (!ok) throw new Error('Only the Canteen Crew can see the orders.');
+  return b;
+}
+function cnCrewOut_(o) { return { id: o.id, name: o.name, items: cnOrdText_(o), status: o.status, at: o.at, paid: o.saleId === 'paid' }; }
+function cnCrewOrders(token) {
+  var sid = cnKidSid_(token); cnCrewBoy_(sid);
+  var H = cnHoursGet_(), text = cnHoursText_(H);
+  if (!cnOpenNow_(H)) return { ok: true, open: false, text: text, me: sid };
+  var today = cnDay_(), all = cnOrders_();
+  return { ok: true, open: true, text: text, me: sid, orders: all.filter(cnOrdOpen_).map(cnCrewOut_),
+    done: all.filter(function (o) { return o.status === 'picked' && cnDay_(new Date(o.upd || o.at)) === today; }).slice(-10).reverse().map(cnCrewOut_) };
+}
+function cnCrewOrderSet(token, orderId, status) {
+  var sid = cnKidSid_(token), b = cnCrewBoy_(sid);
+  if (!cnOpenNow_(cnHoursGet_())) throw new Error('The canteen is closed now. Orders go out during canteen hours.');
+  if (['waiting', 'ready', 'done'].indexOf(status) < 0) throw new Error('Bad status.');
+  var by = String(b.name || sid).slice(0, 40) + ' (crew)';
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var o = cnOrders_().filter(function (x) { return x.id === String(orderId); })[0]; if (!o) throw new Error('Order not found.');
+    if (!cnOrdOpen_(o)) throw new Error('This order is already ' + (o.status === 'picked' ? 'handed over' : o.status) + '.');
+    if (status === 'done') {
+      if (o.saleId !== 'paid') throw new Error('This order is not paid yet. A staff member hands it out at the kiosk.');
+      if (o.sid === sid) throw new Error('Someone else on the crew hands you your own food.');
+      cnOrdSet_(o, 'picked', by, 'paid', 'Given by ' + by);
+    } else if (status === 'ready') cnOrdSet_(o, 'ready', by, '', 'Ready');
+    else cnOrdSet_(o, 'pending', by, '', 'Still waiting · the canteen is making it');
+  } finally { lock.releaseLock(); }
+  return cnCrewOrders(token);
 }
