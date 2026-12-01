@@ -15,19 +15,20 @@
 #crd .crd-page.turnb{animation:crdTurnB .32s cubic-bezier(.2,.8,.3,1)}
 @keyframes crdTurn{from{opacity:0;transform:rotateY(-9deg) translateX(40px)}to{opacity:1;transform:none}}
 @keyframes crdTurnB{from{opacity:0;transform:rotateY(9deg) translateX(-40px)}to{opacity:1;transform:none}}
-/* a real page turn (HoS 2026-12-01: "as close to real reading as can get"): the old page lifts from the spine and turns over, under half a second; a tap skips it */
-#crd .crd-flip{position:absolute;inset:0;z-index:3;overflow:hidden;perspective:1800px;cursor:pointer}
+/* a real page turn (HoS 2026-12-01: "as close to real reading as can get"): the old page lifts from the spine and turns over, half a second; a tap skips it */
+#crd .crd-flip{position:absolute;inset:0;z-index:3;overflow:hidden;perspective:3200px;cursor:pointer}
 #crd .crd-flip>.crd-under,#crd .crd-leaf{position:absolute;inset:0;overflow:hidden;background:#FBF6EA}
 #crd .crd-leaf{transform-origin:left center;backface-visibility:hidden;box-shadow:6px 0 24px rgba(31,38,51,.18);will-change:transform}
 #crd .crd-leaf::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(60,45,20,.22),rgba(60,45,20,0) 45%);opacity:0}
-#crd .crd-leaf.out{animation:crdLeafOut .42s cubic-bezier(.45,.05,.3,1) forwards}
-#crd .crd-leaf.out::after{animation:crdShade .42s ease-in forwards}
-#crd .crd-leaf.in{animation:crdLeafIn .42s cubic-bezier(.45,.05,.3,1) forwards}
-#crd .crd-leaf.in::after{animation:crdShade .42s ease-out reverse forwards}
+#crd .crd-leaf.out{animation:crdLeafOut .5s cubic-bezier(.35,.1,.35,1) forwards}
+#crd .crd-leaf.out::after{animation:crdShade .5s ease-in forwards}
+#crd .crd-leaf.in{animation:crdLeafIn .5s cubic-bezier(.35,.1,.35,1) forwards}
+#crd .crd-leaf.in::after{animation:crdShade .5s ease-out reverse forwards}
 @keyframes crdLeafOut{from{transform:rotateY(0)}to{transform:rotateY(-98deg)}}
 @keyframes crdLeafIn{from{transform:rotateY(-98deg)}to{transform:rotateY(0)}}
 @keyframes crdShade{from{opacity:0}to{opacity:1}}
 #crd .crd-page p.crd-cont{margin-top:0}
+#crd .crd-page p:last-child{margin-bottom:0}
 #crd p{margin:0 0 1em;line-height:1.7}
 #crd.b-K1 .crd-page{font-size:30px}#crd.b-K1 p{line-height:1.6}
 #crd.b-B23 .crd-page{font-size:25px}
@@ -164,7 +165,7 @@
       el.className = cls(); el.innerHTML = top() + '<div class="crd-main"><div class="crd-page" lang="en">' + pageHtml(all) + '</div></div>' + askHtml() + foot();
       var m = el.querySelector('.crd-main'), pe = el.querySelector('.crd-page'), mr = m.getBoundingClientRect(), pr = pe.getBoundingClientRect();
       var zf = pe.offsetWidth ? pr.width / pe.offsetWidth : 1, cs = getComputedStyle(pe), padT = parseFloat(cs.paddingTop) * zf, padB = parseFloat(cs.paddingBottom) * zf;
-      var avail = mr.height - padT - padB, list = [].slice.call(pe.querySelectorAll('.crd-s')), start = 0, base = pr.top + padT;
+      var avail = mr.height - padT - padB - parseFloat(cs.fontSize) * zf * .7, list = [].slice.call(pe.querySelectorAll('.crd-s')), start = 0, base = pr.top + padT;
       if (!list.length || !(avail > 40)) { sheets.push({ p: p, from: S.first[p], to: 1e9 }); continue; }
       for (var i = 0; i < list.length; i++) { var r = list[i].getBoundingClientRect();
         if (i > start && r.bottom - base > avail) { sheets.push({ p: p, from: +list[start].getAttribute('data-crds'), to: +list[i].getAttribute('data-crds') }); start = i; base = r.top; } }
@@ -177,16 +178,17 @@
   function turn(d) { S.q += d; S.p = S.sheets[S.q].p; draw(d); }
   function draw(dir) {
     stopRead();
-    var el = S.el, old = dir && !RM ? el.querySelector('.crd-main') : null, strip = function (h) { return h.replace(/ (data-crd[a-z]*|role|tabindex)="[^"]*"/g, ''); }, oldHtml = old ? strip(old.innerHTML) : '';
+    var el = S.el, old = dir && !RM ? el.querySelector('.crd-main') : null, strip = function (h) { return h.replace(/ (data-crd[a-z]*|role|tabindex)="[^"]*"/g, ''); }, oldHtml = '';
+    if (old) { var oc = old.cloneNode(true); [].forEach.call(oc.querySelectorAll('.crd-flip,button'), function (x) { x.remove(); }); oldHtml = strip(oc.innerHTML); }
     if (!S.sheets || S.size !== innerWidth + 'x' + innerHeight) layout();
     el.className = cls();
     var body = S.view === 'cover' ? coverHtml() : S.view === 'end' ? endHtml() : '<div class="crd-page" lang="en">' + pageHtml() + '</div>';
     el.innerHTML = top() + '<div class="crd-main" data-crd-scroll="1">' + body + '</div>' + (S.view === 'page' ? askHtml() + foot() : '');
     var m = el.querySelector('.crd-main'); if (m) m.scrollTop = 0;
     if (m && oldHtml) {   /* forward: the old page turns over onto the left; back: the page before turns back over onto this one */
-      var f = document.createElement('div'); f.className = 'crd-flip'; f.setAttribute('aria-hidden', 'true');
-      f.innerHTML = dir > 0 ? '<div class="crd-leaf out">' + oldHtml + '</div>' : '<div class="crd-under">' + oldHtml + '</div><div class="crd-leaf in">' + strip(m.innerHTML) + '</div>';
-      m.appendChild(f); var gone = function () { if (f.parentNode) f.remove(); }; f.addEventListener('click', function (e) { e.stopPropagation(); gone(); }); f.querySelector('.crd-leaf').addEventListener('animationend', gone); setTimeout(gone, 900);
+      var fl = document.createElement('div'); fl.className = 'crd-flip'; fl.setAttribute('aria-hidden', 'true');
+      fl.innerHTML = dir > 0 ? '<div class="crd-leaf out">' + oldHtml + '</div>' : '<div class="crd-under">' + oldHtml + '</div><div class="crd-leaf in">' + strip(m.innerHTML) + '</div>';
+      m.appendChild(fl); var gone = function () { if (fl.parentNode) fl.remove(); }; fl.addEventListener('click', function (e) { e.stopPropagation(); gone(); }); fl.querySelector('.crd-leaf').addEventListener('animationend', gone); setTimeout(gone, 900);
     }
     if (S.view === 'page') { if (!S.ask) keep(S.t.id, S.p); if (S.ask && S.ask.marks) S.ask.marks.forEach(function (x) { var s = el.querySelector('[data-crds="' + x[0] + '"]'); if (s) s.classList.add(x[1]); });
       if (S.ask && S.ask.shake != null) { var sh = el.querySelector('[data-crds="' + S.ask.shake + '"]'); if (sh) { if (!RM) sh.classList.add('no'); if (!S.ask.over) try { sh.focus({ preventScroll: true }); } catch (e) {} } S.ask.shake = null; } if (S.band === 'K1' && !S.ask) { var me = S, pg0 = S.p; setTimeout(function () { if (S === me && S.view === 'page' && S.p === pg0) readPage(); }, 400); } }
