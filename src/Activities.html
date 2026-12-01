@@ -547,7 +547,7 @@ function themeCss(){ if(document.getElementById('tb-th-css')) return; const s=do
 @keyframes tbwob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.5deg)}}
 @media (prefers-reduced-motion:reduce){#tchb .pick button{animation:none}}`; document.head.appendChild(s); }
 /* sounds (small, made here; respect the sound switch) */
-let ACX=null; function fx(k){ try{ if(!soundOn()) return; ACX=ACX||new (window.AudioContext||window.webkitAudioContext)(); const c=ACX, t=c.currentTime;
+let ACX=null; function fx(k){ try{ if(!soundOn()) return; if(window.TLK&&TLK.sfx&&TLK.sfx({pop:'pop',ding:'right',boing:'wrong',tada:'done',drum:'thunk',flip:'flip'}[k]||k)) return; if(k==='flip') k='pop'; ACX=ACX||new (window.AudioContext||window.webkitAudioContext)(); const c=ACX, t=c.currentTime;
  const T=(f,w,d,v,ty)=>{ const o=c.createOscillator(), g=c.createGain(); o.type=ty||'sine'; o.frequency.setValueAtTime(f,t+w); g.gain.setValueAtTime(0,t+w); g.gain.linearRampToValueAtTime(v,t+w+.01); g.gain.exponentialRampToValueAtTime(.0008,t+w+d); o.connect(g); g.connect(c.destination); o.start(t+w); o.stop(t+w+d+.05); return o; };
  if(k==='pop') T(900,0,.08,.04,'triangle'); else if(k==='ding'){ T(1047,0,.3,.08); T(1568,.09,.4,.07); } else if(k==='boing'){ const o=T(300,0,.35,.08,'square'); o.frequency.exponentialRampToValueAtTime(120,t+.3); } else if(k==='tada'){ [523,659,784,1047].forEach((f,i)=>T(f,i*.08,.35,.07,'triangle')); } else if(k==='drum'){ T(110,0,.15,.2,'sine'); T(90,.12,.15,.2,'sine'); T(2400,.28,.25,.04,'square'); } }catch(e){} }
 /* the teacher: a friendly drawn rebbe-teacher (kippah, glasses, white shirt, dark vest); no real person */
@@ -1219,7 +1219,7 @@ function trickS(){ const d=Q.d, s=stage(), ex=d.ex; const st=(ex&&ex.steps||[]).
  (ex?`<div class="tq-sub" style="margin-top:4px">👀 Watch it work. Tap each card:</div>${picHTML(ex)}<div class="tq-q" style="font-size:23px">${T(ex.q)}</div><div class="tq-steps">${st.map((t,i)=>`<button type="button" class="tq-card tq-shut" data-qf="${i}" ${i?'disabled':''}><span class="tq-n">${i+1}</span><span>${i?'🔒 Tap the card above first':'👆 Tap to see step 1'}</span></button>`).join('')}</div><div class="tq-fa"></div>`:'')+
  `<div class="tq-row"><button type="button" class="tq-go" data-qh="next" ${ex&&st.length?'style="visibility:hidden"':''}>${Q.S.length>3?'Game time! ▶':'Next ▶'}</button></div>`;
  Q.say=d.rule; qsay(d.rule);
- Q.flip=(i,b)=>{ b.classList.remove('tq-shut'); b.classList.add('tq-open'); b.disabled=true; b.innerHTML=`<span class="tq-n">${i+1}</span><span>${T(st[i])}</span>`; sfx('pop'); qsay(st[i]);
+ Q.flip=(i,b)=>{ b.classList.remove('tq-shut'); b.classList.add('tq-open'); b.disabled=true; b.innerHTML=`<span class="tq-n">${i+1}</span><span>${T(st[i])}</span>`; sfx('flip'); qsay(st[i]);
   const nx=s.querySelector(`[data-qf="${i+1}"]`); if(nx){ nx.disabled=false; nx.querySelector('span:last-child').textContent='👆 Tap to see step '+(i+2); nx.focus(); }
   else { const fa=s.querySelector('.tq-fa'); if(ex.a) fa.innerHTML=`<div class="tq-ans">✅ ${D(ex.a)}</div>`; const g=s.querySelector('[data-qh="next"]'); g.style.visibility='visible'; g.focus(); } };
  if(!ex||!st.length){ const g=s.querySelector('[data-qh="next"]'); if(g) g.focus(); } }
