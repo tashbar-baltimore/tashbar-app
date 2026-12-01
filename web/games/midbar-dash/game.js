@@ -25,6 +25,7 @@
     trace: 'Trace it with your finger.',
     traced: 'Beautiful! Press Next.',
     lantern: 'Zeidy\u2019s lantern', water: 'water for the camp', home: 'everyone home', freedFriend: 'You freed {f}! He joins your caravan.', foundThing: 'You found {t}!', freedSound: 'You freed', scroll: 'Zeidy\u2019s scroll', missionNew: 'Free {n} new sounds and reach the next camp!', missionGo: 'Run to the next camp! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
+    obGap: 'A gap in the planks! Jump it!', obTumble: 'A tumbleweed! Jump it or dodge it!', obPool: 'A water pool! Jump over it!', windT: 'A wind gust! Hold on!',
     daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.', stormHit: 'The storm caught you! Shake it off!', storm1: 'A sandstorm is behind you! Read right to stay ahead!', quick: 'Quick Gate! Double light!',
     hear: 'Listen. Run through the one you hear.', hearW: 'Read it. Run through the one that says it.',
     look: 'Listen. Find it. Watch out for its look-alikes!',
@@ -261,8 +262,8 @@
     G.far = strip(); G.dunes = strip(); G.mid = strip(); G.sky2 = new PX.Container(); G.gbg = new PX.Sprite(); G.groundL = new PX.Container(); G.ground = new PX.Graphics(); G.haze = new PX.Sprite();
     G.props = new PX.Container(); G.gates = new PX.Container(); G.shadow = sp(TX.shadow); G.behind = new PX.Container(); G.aura = sp(TX.glow); G.aura.blendMode = ADD; G.ring = sp(TX.ring); G.ring.blendMode = ADD;
     G.runner = sp(null, 0.5, 1); G.near = strip(); G.tabs = new PX.Container(); G.fxl = new PX.Container(); G.grade = new PX.Sprite(); G.grade.blendMode = ADD; G.goldG = new PX.Sprite(); G.goldG.blendMode = ADD; G.goldG.alpha = 0;
-    G.vig = new PX.Sprite(TX.vig); G.storm = new PX.Sprite(PX.Texture.from(stormTex())); G.storm.alpha = 0; G.edge = new PX.Sprite(TX.vigGold); G.edge.blendMode = ADD; G.edge.alpha = 0; G.cele = new PX.Container();
-    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.friends = new PX.Container(), G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.storm, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
+    G.vig = new PX.Sprite(TX.vig); G.storm = new PX.Sprite(PX.Texture.from(stormTex())); G.storm.alpha = 0; G.gust = new PX.Sprite(PX.Texture.WHITE); G.gust.tint = 0xE9C995; G.gust.alpha = 0; G.edge = new PX.Sprite(TX.vigGold); G.edge.blendMode = ADD; G.edge.alpha = 0; G.cele = new PX.Container();
+    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.friends = new PX.Container(), G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.storm, G.gust, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
     G.path = new LOOKS.Ground(PX, G.groundL, soft ? 96 : 64, !soft);   /* canvas: 96 thin bands, so the bridge's edges do not stair-step (fresh review 2026-11-30) */ G.P = new LOOKS.Particles(PX, G.fxl, soft ? 70 : 240); G.PB = new LOOKS.Particles(PX, G.behind, soft ? 24 : 90); G.PS = new LOOKS.Particles(PX, G.sky2, 40);
     [TX.cloud1, TX.cloud2, TX.cloud3].forEach(function (t, i) { var c = sp(t); c.k = i; G.clouds.addChild(c); }); G.pl = [];
     /* heat shimmer over the mountains (graphics chip only; never with Reduce motion) */
@@ -306,8 +307,19 @@
     canyon: { sky: 'dash-w2-sky', far: 'dash-w2-far', dunes: 'dash-w2-dunes', mid: 'dash-w2-mid', near: 'dash-w2-near', path: 'dash-path', props: 'canyon' },
     bridge: { sky: 'dash-w3-sky', far: 'dash-w3-far', mid: 'dash-w3-mid', near: 'dash-w3-near', path: 'dash-bridge-path', pw: 5, props: 'bridge', water: 1 },
     dunes: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', near: 'dash-w1-near', path: 'dash-path', props: 'oasis' },
-    camp: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', mid: 'dash-w1-mid', near: 'dash-w1-near', path: 'dash-path', props: 'camp' } };
+    camp: { sky: 'dash-w1-sky', far: 'dash-w1-far', dunes: 'dash-w1-dunes', mid: 'dash-w1-mid', near: 'dash-w1-near', path: 'dash-path', props: 'camp' },
+    /* the second areas (picture order 5): each is used only once all its pictures are in the art library */
+    grove: { sky: 'dash-sky-noon', far: 'dash-w1b-far', mid: 'dash-w1b-mid', near: 'dash-w1b-near', path: 'dash-path', props: 'oasis' },
+    narrows: { sky: 'dash-w2-sky', far: 'dash-w2b-far', mid: 'dash-w2b-mid', near: 'dash-w2b-near', path: 'dash-path', props: 'canyon' },
+    falls: { sky: 'dash-w3-sky', far: 'dash-w3b-far', mid: 'dash-w3b-mid', near: 'dash-w3b-near', path: 'dash-bridge-path', pw: 5, props: 'bridge', water: 1 },
+    ridge: { sky: 'dash-w4b-sky', far: 'dash-w4b-far', mid: 'dash-w4b-mid', near: 'dash-w4b-near', path: 'dash-path', props: 'oasis' },
+    reeds: { sky: 'dash-sky-noon', far: 'dash-w5b-far', mid: 'dash-w5b-mid', near: 'dash-w5b-near', path: 'dash-path', props: 'oasis' },
+    tentroad: { sky: 'dash-w1-sky', far: 'dash-w6b-far', mid: 'dash-w6b-mid', near: 'dash-w6b-near', path: 'dash-path', props: 'camp' } };
   var WART = { oasis: 1, canyon: 1, bridge: 1, dunes: 1, camp: 1 };
+  /* the AREAS of each world: a run passes from one to the next behind a gust of blowing sand (HoS 2026-12-01: "we're going to need a lot more scenery"). New areas (picture order 5) are added here as their pictures arrive; only areas on the same ground are mixed, so the bridge never turns into sand */
+  var AREAS = { W1: ['oasis', 'grove', 'dunes'], W2: ['canyon', 'narrows'], W3: ['bridge', 'falls'], W4: ['dunes', 'ridge', 'oasis'], W5: ['oasis', 'reeds', 'dunes'], W6: ['camp', 'tentroad', 'dunes'] };
+  function areaReady(a) { return lsetPics(a).every(function (b) { return D.art && D.art[b]; }) && !!realLook(a); }
+  function nextArea(R) { for (var j = 1; j < R.areas.length; j++) { var k = (R.ai + j) % R.areas.length; if (areaReady(R.areas[k])) return k; } return -1; }
   var LKEYS = ['sky', 'far', 'dunes', 'mid', 'near'];
   function lsetPics(look) { var L = LSET[look] || LSET.oasis; return LKEYS.map(function (k) { return L[k]; }).filter(Boolean); }
   function realLook(look) { var L = LSET[look]; if (!L) return null; if (G.real && G.real[look]) return G.real[look];
@@ -325,7 +337,7 @@
     V.f = Math.min(0.85 * w * V.zR / (3 * V.lane), h * 1.25); V.camH = (h * 0.86 - V.hz) * V.zR / V.f;
     G.sun.width = G.sun.height = Math.min(w, h) * 0.5; G.sun.position.set(w * 0.62, V.hz * 0.72);
     G.gbg.position.set(-w * 0.03, V.hz - 2); G.gbg.width = w * 1.06; G.gbg.height = h - V.hz + 4;
-    G.haze.position.set(-w * 0.03, V.hz - h * 0.06); G.haze.width = w * 1.06; G.haze.height = (h - V.hz) * 0.42 + h * 0.035; [G.grade, G.goldG, G.vig, G.edge].forEach(function (o) { o.position.set(-w * 0.03, -h * 0.03); o.width = w * 1.06; o.height = h * 1.06; }); G.grade.alpha = 0.6; G.vig.alpha = 0.55; G.grade.visible = G.vig.visible = !S.lite;
+    G.haze.position.set(-w * 0.03, V.hz - h * 0.06); G.haze.width = w * 1.06; G.haze.height = (h - V.hz) * 0.42 + h * 0.035; [G.grade, G.goldG, G.vig, G.edge, G.gust].filter(Boolean).forEach(function (o) { o.position.set(-w * 0.03, -h * 0.03); o.width = w * 1.06; o.height = h * 1.06; }); G.grade.alpha = 0.6; G.vig.alpha = 0.55; G.grade.visible = G.vig.visible = !S.lite;
     var R = G.R;
     if (R) { /* the painted layers: sky covers above the horizon; far and mid stand on the horizon; near rocks at the bottom edge */
       var sh = Math.max(V.hz + 30, w / R.skyAR); G.sky.width = w; G.sky.height = sh; G.sky.tileScale.set(sh / R.skyH); G.sky.x = 0; G.sky.y = Math.min(0, V.hz + 30 - sh);
@@ -339,7 +351,9 @@
     G.mid.width = w; G.mid.height = h * 0.17; G.mid.y = V.hz - h * 0.14; G.mid.tileScale.set(h * 0.17 / 256);
     G.near.width = w; G.near.height = h * 0.08; G.near.y = h - h * 0.08; G.near.tileScale.set(h * 0.08 / 128); G.near.alpha = 0.95; }
   function sy(z) { return V.hz + V.f * V.camH / z; }
-  function sx(x, z) { return V.w / 2 + (x - V.camX) * V.f / z; }
+  /* the road BENDS (HoS 2026-12-01: "is it the same running every time?"): far away the path swings left or right; at his feet it is straight, so the lanes never move */
+  function bendAt(z) { var d = Math.max(0, z - V.zR); return (V.bend || 0) * d * d; }
+  function sx(x, z) { return V.w / 2 + (x - V.camX + bendAt(z)) * V.f / z; }
   V.camX = 0;
   /* ---- the look of each world (part 2): where the sun is in its sky picture, its colour grade and haze, the path's tint, what drifts in the air ---- */
   var LOOK2 = { oasis: { sun: [0.47, 0.78], rays: 0.34, grade: ['rgba(255,196,110,.42)', 'rgba(255,190,110,.05)', 'rgba(255,170,90,.2)'], haze: 'rgba(255,226,184,.55)', path: null, air: 'pond', clouds: 0.5, dust: 'dust' },
@@ -376,7 +390,7 @@
     if (!G.pl.length) { for (var z = 2.5; z < far; z += 1.7) propAdd(z); for (var zb = 6; zb < far; zb += 2.6) propAdd(zb, true); }
     for (i = G.pl.length - 1; i >= 0; i--) { var p = G.pl[i]; p.z -= dz; if (p.z < 0.9) { p.sp.destroy(); G.pl.splice(i, 1); } }
     var near = G.pl.filter(function (p) { return !p.back; }), back = G.pl.filter(function (p) { return p.back; });
-    var last = near.length ? near[near.length - 1].z : 0; if (last < far - 1.7) propAdd(far + Math.random() * 0.6);
+    var last = near.length ? near[near.length - 1].z : 0; if (last < far - (RUN && G.pgap || 1.7)) propAdd(far + Math.random() * 0.6);
     var lastB = back.length ? back[back.length - 1].z : 0; if (lastB < far - 2.6) propAdd(far + 1 + Math.random(), true);
     /* the far props stand behind the near ones */
     if (G.sortT === undefined || (G.sortT -= 1) <= 0) { G.sortT = 20; G.pl.slice().sort(function (a, b) { return b.z - a.z; }).forEach(function (p, i) { G.props.setChildIndex(p.sp, i); }); }
@@ -617,8 +631,9 @@
   function runScene(o) {
     var lid = o.lid, wid = worldOf(lid), w = D.worlds.filter(function (x) { return x.id === wid; })[0];
     askPics(lsetPics(w.look).concat([(LSET[w.look] || LSET.oasis).path]).concat([ 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-run-' + (S.rn || 'ari'), 'dash-moves-' + (S.rn || 'ari'), 'dash-end', 'dash-map', 'dash-plaques', 'dash-fx', 'dash-sky-fx']).concat([].concat.apply([], freed().map(function (id) { return ['dash-run-' + id, 'dash-moves-' + id]; }))));
+    var areas = (AREAS[wid] || [w.look]).filter(function (a) { return LSET[a]; }); if (areas.indexOf(w.look) < 0) areas.unshift(w.look); areas.slice(1).forEach(function (a) { askPics(lsetPics(a).filter(function (b) { return D.art && D.art[b]; })); });
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
-    RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, storm: 0, stormOn: !(S.focus && !o.place) && !o.place };
+    RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, areas: areas, ai: 0, gustT: 0, storm: 0, stormOn: !(S.focus && !o.place) && !o.place };
     if (o.run) RUN.total = o.run.plan.queue.length;
     if (clipsReady(wid)) want(D.clipsFor(wid));
     var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker();
@@ -662,7 +677,7 @@
   var ticking = false;
   function startTicker() { ticking = true; if (app) app.ticker.start(); }
   function stopTicker(hide) { ticking = false; if (app) app.ticker.stop(); if (hide && G.root) G.root.visible = false; }
-  function stopRun() { AU.stop(); stopTicker(true); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
+  function stopRun() { V.bend = 0; G.pgap = 1.7; if (G.gust) G.gust.alpha = 0; AU.stop(); stopTicker(true); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
   function clearGates() { if (!G.gates) return; G.gates.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); G.tabs.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } G.P.clear(); G.PB.clear(); if (G.cA) { G.cA.c.destroy({ children: true }); G.cA = null; } G.edge.alpha = 0; G.goldG.alpha = 0; }
 
   /* ---- making a gate in the scene ---- */
@@ -709,6 +724,15 @@
     if (R.stormOn && !R.paused && !R.ended && R.n > 0 && R.phase !== T.gold && R.phase !== T.boss) { R.storm = Math.min(1, (R.storm || 0) + dt * 0.04); if (R.storm >= 1) stormHit(); var sk = Math.round(R.storm * 5); if (sk !== R.sk) { R.sk = sk; hud(); } }
     var g0 = R.gates[0]; if (R.focus && g0 && !g0.crossed && g0.rows[g0.row].z <= 8.5 && !R.go) { vT = 0; if (!R.waiting) { R.waiting = true; waitUi(true); } }
     R.v += (vT - R.v) * Math.min(1, dt * 4); var dz = R.v * dt; R.z += dz; R.dz = dz;
+    /* STRETCHES of the way: every 20-50 steps the road bends a new way and the land changes: a thick grove, open desert, or a gust of wind */
+    if (!R.place) { R.segT = (R.segT == null ? 16 : R.segT) - dz; if (R.segT <= 0) { R.segT = 20 + Math.random() * 30; R.bendT = [-1, -0.6, 0, 0.6, 1][Math.floor(Math.random() * 5)] * (S.reduce || R.focus ? 0.006 : 0.015);
+        var zs = ['grove', 'open', 'normal', 'wind'].filter(function (q) { return q !== R.zone; }); R.zone = zs[Math.floor(Math.random() * zs.length)]; G.pgap = R.zone === 'grove' ? 0.75 : R.zone === 'open' ? 3.6 : 1.7; if (R.zone === 'wind' && !S.reduce) AU.whoosh();
+        if (R.zone === 'wind' && R.areas && R.areas.length > 1 && R.n > 0 && R.gates.every(function (g) { return g.crossed; }) && nextArea(R) >= 0) { R.gustT = 1.6; R.swapped = false; } }
+      V.bend += ((R.bendT || 0) - V.bend) * Math.min(1, dt * 0.45);
+      /* a gust of sand: the world fades to sand, the next area appears behind it; the next gate waits until it has passed */
+      if (R.gustT > 0) { R.gustT -= dt; R.gateT = Math.max(R.gateT, 0.5); if (!R.swapped && R.gustT <= 0.8) { R.swapped = true; var na = nextArea(R); if (na >= 0) { R.ai = na; setLook(R.areas[R.ai]); layout(); } } G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = Math.max(0, 0.85 * Math.sin(Math.max(0, Math.min(1, (1.6 - R.gustT) / 1.6)) * Math.PI)); } else G.gust.alpha = 0;
+      if (R.zone === 'wind' && !reduce && Math.random() < dt * 40) G.P.add({ tex: TX.dust || TX.spark, x: -0.1 * V.w, y: V.hz + Math.random() * (V.h - V.hz), vx: 900 + Math.random() * 500, vy: -30 + Math.random() * 60, s0: 0.6, s1: 2.2, a: 0.28, life: 1.4 });
+      var near0 = R.gates.some(function (g) { return !g.crossed && g.rows[g.row].z < 22; }); if (!R.focus && !near0 && R.n > 0 && !R.paused && !R.ended && Math.random() < dt * 0.22) rock(); }   /* something to jump between gates too */
     /* lane changes: about 120 ms with easing; buffered input */
     if (!R.paused && IN.buf.length && R.lt >= 0.7) { var a = IN.buf.shift(); if (a === 0) { if (R.jt < 0) { R.jt = 0; AU.whoosh(); } } else { var nt = Math.max(-1, Math.min(1, R.target + a)); if (nt !== R.target) { R.lx0 = R.x; R.target = nt; R.lt = 0; AU.whoosh(); } } }
     if (R.lt < 1) { R.lt = Math.min(1, R.lt + dt / 0.12); var e = 1 - Math.pow(1 - R.lt, 3); R.x = R.lx0 + (R.target * V.lane - R.lx0) * e; }
@@ -734,13 +758,27 @@
       hl.anchor.set(0.5); o.anchor.set(0.5); hl.blendMode = PX.BLEND_MODES.ADD; hl.scale.set(0.75); c.addChild(hl, o); c.o = o; c.hl = hl; G.tabs.addChild(c);
       RUN.orbs.push({ z: 11 + k * 1.6, x: dir * Math.sin(ph + k * 0.55) * V.lane * 1.05, sp: c }); } }
   /* ROCKS between gates: jump over one for 1 light; bumping one is only a little stumble (nothing is taken away). Never in Calm run. */
-  function rock() { var T = G.propT && G.propT.filter(function (p) { return p.rock; }); if (!T || !T.length) return; var t = T[Math.floor(Math.random() * T.length)], sp = new PX.Container(), sh = new PX.Sprite(TX.shadow), gl = new PX.Sprite(TX.glow), rk = new PX.Sprite(t.tex);
+  /* each world's own obstacle, drawn in code: a gap in the bridge planks (World 3), a rolling tumbleweed (World 4), a pool at the springs (World 5) */
+  function obTex(kind) { G.obT = G.obT || {}; if (G.obT[kind]) return G.obT[kind]; var c = cv(256, 160), x = c.getContext('2d');
+    if (kind === 'gap') { x.fillStyle = '#2A1606'; x.beginPath(); x.ellipse(128, 100, 118, 46, 0, 0, Math.PI * 2); x.fill(); var g = x.createLinearGradient(0, 60, 0, 146); g.addColorStop(0, 'rgba(40,120,170,.9)'); g.addColorStop(1, 'rgba(10,50,80,1)'); x.fillStyle = g; x.beginPath(); x.ellipse(128, 104, 100, 36, 0, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = '#8A5A2B'; x.lineWidth = 10; x.beginPath(); x.moveTo(20, 70); x.lineTo(70, 64); x.moveTo(186, 64); x.lineTo(236, 72); x.stroke(); }
+    else if (kind === 'tumble') { x.strokeStyle = '#8B6A3A'; x.lineWidth = 5; for (var i = 0; i < 26; i++) { x.beginPath(); var a = i * 0.9; x.arc(128 + Math.cos(a) * 8, 82 + Math.sin(a * 1.3) * 6, 34 + (i % 5) * 7, a, a + 2.2); x.stroke(); } x.strokeStyle = '#C9A266'; x.lineWidth = 3; for (var j = 0; j < 14; j++) { x.beginPath(); x.arc(128, 82, 20 + j * 3, j, j + 1.6); x.stroke(); } }
+    else { var gp = x.createRadialGradient(128, 104, 10, 128, 104, 120); gp.addColorStop(0, 'rgba(120,220,240,.95)'); gp.addColorStop(0.7, 'rgba(40,150,200,.9)'); gp.addColorStop(1, 'rgba(40,150,200,0)'); x.fillStyle = gp; x.beginPath(); x.ellipse(128, 104, 124, 44, 0, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 3; x.beginPath(); x.ellipse(110, 98, 40, 10, 0, 0, Math.PI * 2); x.stroke(); }
+    return (G.obT[kind] = PX.Texture.from(c)); }
+  function rock() { var wk = ({ W3: 'gap', W4: 'tumble', W5: 'pool' })[RUN.wid];
+    if (wk && Math.random() < 0.7) { var tx = obTex(wk), sp1 = new PX.Container(), body = new PX.Sprite(tx); body.anchor.set(0.5, wk === 'tumble' ? 0.95 : 0.7); var gl1 = new PX.Sprite(TX.glow); gl1.anchor.set(0.5, 0.75); gl1.blendMode = PX.BLEND_MODES.ADD; gl1.width = 300; gl1.height = 200; gl1.alpha = 0.3;
+      var ob1 = new PX.Sprite(G.FXA ? G.FXA.orb : G.tx.orb); ob1.anchor.set(0.5); if (G.FXA) ob1.blendMode = PX.BLEND_MODES.ADD; ob1.width = ob1.height = G.FXA ? 190 : 100; ob1.y = -170; sp1.addChild(gl1, body, ob1); sp1.gl = gl1; sp1.ob = ob1; sp1.body = body;
+      G.props.addChild(sp1); RUN.rocks = RUN.rocks || []; var lane0 = [-1, 0, 1][Math.floor(Math.random() * 3)];
+      RUN.rocks.push({ z: 13 + Math.random() * 2, x: lane0 * V.lane, sp: sp1, th: 136, kind: wk, vx: wk === 'tumble' ? (lane0 > 0 ? -1 : lane0 < 0 ? 1 : (Math.random() < 0.5 ? -1 : 1)) * 0.9 : 0 });
+      if (!RUN.toldOb) { RUN.toldOb = 1; var tl = ({ gap: T.obGap, tumble: T.obTumble, pool: T.obPool })[wk]; tip(tl); setTimeout(function () { var el = document.getElementById('tip'); if (el && el.textContent === tl) tip(''); }, 2000); } return; }
+    var T0 = G.propT && G.propT.filter(function (p) { return p.rock; }); if (!T0 || !T0.length) return; var t = T0[Math.floor(Math.random() * T0.length)], sp = new PX.Container(), sh = new PX.Sprite(TX.shadow), gl = new PX.Sprite(TX.glow), rk = new PX.Sprite(t.tex);
     sh.anchor.set(0.5); gl.anchor.set(0.5, 0.75); gl.blendMode = PX.BLEND_MODES.ADD; rk.anchor.set(0.5, 0.95); sh.width = t.tex.width * 1.2; sh.height = t.tex.height * 0.35; gl.width = t.tex.width * 1.8; gl.height = t.tex.height * 1.6; gl.alpha = 0.45; var ob = new PX.Sprite(G.FXA ? G.FXA.orb : G.tx.orb); ob.anchor.set(0.5); if (G.FXA) ob.blendMode = PX.BLEND_MODES.ADD; ob.width = ob.height = t.tex.height * (G.FXA ? 1.4 : 0.7); ob.y = -t.tex.height * 1.25; sp.addChild(sh, gl, rk, ob); sp.gl = gl; sp.ob = ob;   /* a light orb floats over it: jump to catch it */   /* a shadow under it and a soft glow: "jump me" */
     G.props.addChild(sp); RUN.rocks = RUN.rocks || []; RUN.rocks.push({ z: 13 + Math.random() * 2, x: [-1, 0, 1][Math.floor(Math.random() * 3)] * V.lane, sp: sp, th: t.tex.height });
     if (!RUN.toldRocks) { RUN.toldRocks = 1; tip(T.rocks); setTimeout(function () { var el = document.getElementById('tip'); if (el && el.textContent === T.rocks) tip(''); }, 1800); } }
   function rocksTick(dt, dz) { var R = RUN; if (!R.rocks) return;
-    for (var i = R.rocks.length - 1; i >= 0; i--) { var k = R.rocks[i]; k.z -= dz; var s = V.f / Math.max(0.6, k.z), sc = 0.55 * s / k.th; k.sp.position.set(sx(k.x, k.z), sy(k.z)); k.sp.scale.set(sc); k.sp.gl.alpha = k.done ? 0 : 0.35 + 0.25 * Math.sin(R.t * 8); k.sp.ob.visible = !k.got; k.sp.ob.y = -k.th * (1.25 + 0.08 * Math.sin(R.t * 5)); k.sp.alpha = Math.min(1, (16 - k.z) / 2);
-      if (!k.done && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < 0.55) { k.done = 1;
+    for (var i = R.rocks.length - 1; i >= 0; i--) { var k = R.rocks[i]; k.z -= dz; if (k.vx) { k.x += k.vx * dt; if (Math.abs(k.x) > V.lane * 1.2) k.vx = -k.vx; if (k.sp.body) k.sp.body.rotation += k.vx * dt * 3; } var s = V.f / Math.max(0.6, k.z), sc = 0.55 * s / k.th; k.sp.position.set(sx(k.x, k.z), sy(k.z)); k.sp.scale.set(sc); k.sp.gl.alpha = k.done ? 0 : 0.35 + 0.25 * Math.sin(R.t * 8); k.sp.ob.visible = !k.got; k.sp.ob.y = -k.th * (1.25 + 0.08 * Math.sin(R.t * 5)); k.sp.alpha = Math.min(1, (16 - k.z) / 2);
+      if (!k.done && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < (k.kind === 'gap' || k.kind === 'pool' ? 0.6 : 0.55)) { k.done = 1;
         if (R.jy > 0.3) { k.got = 1; R.pts++; hud(); AU.orb(3); goldBurst(k.sp.x, k.sp.y - k.th * k.sp.scale.y * 1.2, 0.6, false); }
         else { R.stumbleT = 0.35; R.slowT = Math.max(R.slowT, 0.5); AU.crumble(); puff(k.sp.x, k.sp.y, 6); } }
       if (k.z < 1) { k.sp.destroy(); R.rocks.splice(i, 1); } } }
@@ -754,7 +792,7 @@
       else G.PB.add({ tex: TX.gold, add: 1, x: x, y: y, vx: (Math.random() - 0.5) * 50, vy: 120 + Math.random() * 60, s0: 0.7, s1: 0.1, a: 0.8, life: 0.45 }); } }
   function draw(dt, reduce) { var R = RUN, w = V.w, h = V.h, t = R.t, dz = R.dz || 0;
     /* parallax: far layers move a little as he changes lanes */
-    G.far.tilePosition.x = -V.camX * 18; G.dunes.tilePosition.x = -V.camX * 28; G.mid.tilePosition.x = -V.camX * 40; G.near.tilePosition.x = -V.camX * 160 - (reduce ? 0 : R.z * 4);
+    var bp = (V.bend || 0) * w * 22; G.far.tilePosition.x = -V.camX * 18 - bp * 0.5; G.dunes.tilePosition.x = -V.camX * 28 - bp * 0.75; G.mid.tilePosition.x = -V.camX * 40 - bp;   /* the horizon swings with the bend */ G.near.tilePosition.x = -V.camX * 160 - (reduce ? 0 : R.z * 4);
     skyTick(dt, t, reduce);
     /* the path: the painted sand path in perspective, streaming toward him (drawn bands; the plain sand stand-in until the picture is here) */
     var gr = G.ground; gr.clear();

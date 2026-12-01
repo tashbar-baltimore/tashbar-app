@@ -142,6 +142,12 @@ A second fresh reviewer re-ran everything: fun 4, teaches 4, special ed 4, beaut
 - **Collecting:** every sound he frees pops up ("You freed ב!") and goes into **Zeidy's scroll** (title screen): every sound of the game, world by world, faint while still locked in a gate, bright once freed, gold once strong.
 - **The gates stand on the path.** He sees them far off in the haze and runs to them; they no longer rise out of the sand or pop in.
 
+## Not the same run twice (HoS 2026-12-01: "is it the same running every time? We're going to need a lot more scenery")
+- **The road bends.** Every 20-50 steps the path swings a new way, far ahead (at his feet it stays straight, so the lanes never move); the horizon swings with it. Gentler in Calm run and with reduced motion.
+- **Stretches:** a thick grove (props close together), open desert (wide and empty), or a gust of wind with blowing sand.
+- **Areas:** each world has more than one place. In a gust the screen fills with blowing sand and the next area appears behind it (only between gates; the next gate waits). Today: World 1 oasis and open dunes, World 4 dunes and oasis, World 5 springs and dunes, World 6 camp and dunes. Picture order 5 (sent) adds a second real area to every world: the date grove, the canyon narrows, the waterfall gorge, the twilight ridge, the palm stream, the road of tents; they are already in `LSET`/`AREAS` and switch on by themselves once their pictures are in `ART`.
+- **Each world's own obstacle**, drawn in code: a gap in the bridge planks (World 3), a tumbleweed rolling across the lanes (World 4), a water pool (World 5); rocks elsewhere. Obstacles now come between gates too.
+
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).
