@@ -22,7 +22,8 @@ LF.seen=LF.seen||{}; LF.last=LF.last||null;
 const LET={'א':['Aleph','no sound by itself'],'ב':['Beis','b (with a dot) or v'],'ג':['Gimmel','g'],'ד':['Daled','d'],'ה':['Hei','h'],'ו':['Vav','v'],'ז':['Zayin','z'],'ח':['Ches','ch'],'ט':['Tes','t'],'י':['Yud','y'],'כ':['Kaf','k (with a dot) or ch'],'ך':['Final Kaf','ch'],'ל':['Lamed','l'],'מ':['Mem','m'],'ם':['Final Mem','m'],'נ':['Nun','n'],'ן':['Final Nun','n'],'ס':['Samech','s'],'ע':['Ayin','no sound by itself'],'פ':['Pei','p (with a dot) or f'],'ף':['Final Fei','f'],'צ':['Tzadi','tz'],'ץ':['Final Tzadi','tz'],'ק':['Kuf','k'],'ר':['Reish','r'],'ש':['Shin','sh (dot on the right) or s (dot on the left)'],'ת':['Tav','t (with a dot) or s']};
 function why(sel){ const t=String(sel==null?'':sel).replace(/[\u0591-\u05C7]/g,'').replace(/[^\u05D0-\u05EA]/g,''); if(t.length!==1||!LET[t]) return '';
  const L=LET[t]; return `You picked <span class="lf-he">${t}</span>: that is <b>${L[0]}</b>. It says <b>${L[1]}</b>. Look again!`; }
-function css(){ if(document.getElementById('lf-css')) return; const s=document.createElement('style'); s.id='lf-css'; s.textContent=`
+function css(){ if(document.getElementById('lf-css')) return; const s=document.createElement('style'); s.id='lf-css'; s.textContent=`@media (max-width:640px){.qcard.lf-fold>.how{display:none!important}}   /* KIT-WISHLIST 32: on a phone, Show me shows the question and its answers first; How to do it waits behind Help me (open again after a second miss) */
+
 body.lf-on .qcard .how{display:none!important}
 body:has(#tqh) .lf-card{display:none!important}
 .lf-help:not(.tlk){display:inline-flex;width:auto!important;align-self:flex-start;align-items:center;gap:10px;margin:6px 0 12px;border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(180deg,#FEF08A,#FACC15);color:#1E1B4B;font:900 20px var(--display,'Barlow'),sans-serif;cursor:pointer;box-shadow:0 5px 0 #CA8A04,0 10px 18px rgba(202,138,4,.25)}
@@ -75,6 +76,8 @@ function decorate(){
  if(how){ const txt=(how.textContent||'').trim(); const html=how.innerHTML; LF.how={html,txt};
   let ph=''; try{ const p=A.play; ph=p&&p.items&&p.items[p.i]&&p.items[p.i].phase; }catch(e){}
   if(ph==='teach'&&!LF.seen[key+'|'+txt.slice(0,80)]&&!document.getElementById('tqh')&&!A.overlay){ LF.seen[key+'|'+txt.slice(0,80)]=1; open(html,txt); } }
+ try{ const p=A.play, it=p&&p.items&&p.items[p.i]; let miss=0; if(p&&p.items) p.items.forEach((x,k)=>{ if(x&&x.phase==='check'&&p.results&&p.results[k]&&p.results[k].ok===false) miss++; });
+  card.classList.toggle('lf-fold',!!(how&&it&&it.phase==='check'&&miss<2)); }catch(e){}   /* KIT-WISHLIST 32 (Show me: question first) */
  if(LF.how&&!card.querySelector('.lf-help')){ const b=document.createElement('button'); b.type='button'; b.className=window.TLK?'tlk tlk-quiet lf-help':'lf-help'; b.dataset.lf='help'; b.textContent='Help me';   /* button system: a quiet kit button, words only */
   const opts=card.querySelector('.opts'); if(opts) opts.insertAdjacentElement('beforebegin',b); else card.appendChild(b); }
  try{ card.querySelectorAll('div,p,span').forEach(x=>{ if(x.children.length<=2&&/^\W*Stuck\? Tap Teach me how/.test((x.textContent||'').trim())&&!x.dataset.lfd){ x.dataset.lfd=1; x.innerHTML='💡 Stuck? Tap <b>Help me</b> to see how it works again.'; } }); }catch(e){}
