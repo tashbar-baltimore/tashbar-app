@@ -34,12 +34,12 @@ The Peretz family on Maple Street (`docs/core-growth/F-map.md` section 8):
 | 4 | Where Is Pita? | F.G1.04 | READ.LIT.L02.05 | READ.PHON.L02.11 Drum and Frog | l- and r-blends; where | batch 2 |
 | 5 | The Snack Stand | F.G1.05 | READ.LIT.L02.06 | READ.PHON.L02.13 Hand and Tent | s-blends, end blends (st, sn, nd) | batch 2 |
 | 6 | Ding, Ding! | F.G1.06 | READ.LIT.L02.07 | READ.PHON.L02.15 Ring and Bank | ll, ng, nk | batch 2 |
-| 7 | The Cake Mistake | | | READ.LV.L02.05 Spell It: Silent E | magic e | planned |
-| 8 | Rain on the Sukkah | | | READ.LV.L02.23 Which Team? | ai, ay, ee, ea, oa, ow | planned |
-| 9 | The Farm Party | | | the last bossy-r game | ar, or, er | planned |
-| 10 | Snow Day | | | READ.PHON.L02.18 (-ed, -s) | -ed and -s endings | planned |
-| 11 | The Moon and the Tooth | | | the last ou/oi/oo game | ou, ow, oi, oy, oo | planned |
-| 12 | Shmuli Reads to Eli | | | READ.MIX.L02.01 (last) | all of Grade 1 | planned |
+| 7 | The Cake Mistake | F.G1.07 | READ.LIT.L02.08 | READ.LV.L02.05 Spell It: Silent E | magic e | batch 3 |
+| 8 | Rain on the Sukkah | F.G1.08 | READ.LIT.L02.09 | READ.LV.L02.23 Which Team? | ai, ee, ea, ow | batch 3 |
+| 9 | The Party in the Barn | F.G1.09 | READ.LIT.L02.10 | READ.PHON.L02.44 Spell Bossy R | ar, or, er, y | batch 3 |
+| 10 | Snow Day | F.G1.10 | READ.LIT.L02.11 | READ.PHON.L02.18 Cats and Boxes | -s and -ed endings | batch 4 |
+| 11 | The Loose Tooth | F.G1.11 | READ.LIT.L02.12 | READ.LV.L02.28 Moon and Book | oo, ou, ow | batch 4 |
+| 12 | Shmuli Reads to Eli | F.G1.12 | READ.LIT.L02.13 | READ.MIX.L02.01 (last) | all of Grade 1 | batch 4 |
 
 Book 12 closes the year: Shmuli, who started with "Hop can hop", now reads a whole book to his little brother.
 
@@ -54,3 +54,8 @@ Names (Shmuli, Eli, Abba, Pita, Zeidy, Hop) are taught by the cover and the firs
 - **Where Is Pita?** Zeidy, got, up, Pita, is, not, in, the, pen, where, said, Shmuli, at, brick, shed, no, truck, it, Hop, Eli, sad, then, had, a, plan, fig, trot, was, back, so, yum. Heart words: where, said, the, a, is, no, was, so.
 - **The Snack Stand:** Shmuli, and, Dov, set, up, a, snack, stand, had, big, plum, hot, bun, Gad, ran, past, Tal, Zev, not, kid, got, is, sad, then, Hop, sat, on, the, back, can, I, pet, said, yes, it, hit. Heart words: the, a, is, I, said.
 - **Ding, Ding!** Zeidy, hung, a, big, bell, it, can, ring, ding, lunch, Shmuli, and, Eli, ran, to, the, no, did, said, this, is, trick, then, spun, Pita, had, tug. Heart words: the, a, is, to, said, no.
+
+## Word lists (batch 3)
+- **The Cake Mistake:** Shmuli, and, Abba, bake, a, cake, can, mix, Hop, sniff, it, is, big, Zeidy, will, like, then, made, jump, at, the, bam, fell, flat, no, said, mess, came, in, with, smile, I, pancake. Heart words: a, the, is, said, no, I.
+- **Rain on the Sukkah:** it, is, Sukkos, Shmuli, and, Eli, made, a, chain, the, green, red, they, hang, up, then, rain, came, drip, we, must, wait, said, Abba, did, not, like, at, last, no, rainbow, sat, in, sukkah (a story word, tap for its meaning), had, big, meal, fell, on, I, he. Heart words: the, a, is, they, we, said, no, I, he.
+- **The Party in the Barn:** Zeidy, had, a, party, at, the, farm, Shmuli, Eli, and, Dov, ran, to, corn, jam, for, all, go, in, barn, said, with, wink, was, dark, held, then, corner, goat, baby, can, pet, it, is, so, soft, this, best. Heart words: the, a, to, go, said, was, is, so.
