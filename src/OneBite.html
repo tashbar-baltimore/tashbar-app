@@ -340,7 +340,7 @@ function perchBoxes(){ const out=[], seen=new Set(), push=el=>{ if(seen.has(el)|
   return out; }
 function perchSpot(sz){ try{ const W=document.documentElement.clientWidth, H=innerHeight, pad=6, B=perchBoxes(), free=(x,y)=>!B.some(r=>x<r.right+pad&&r.left-pad<x+sz&&y<r.bottom+pad&&r.top-pad<y+sz);
     const hd=document.querySelector('#app .ob-head, #app .phero'), hb=hd?Math.min(H,hd.getBoundingClientRect().bottom):0;
-    for(let y=8;y+sz<=Math.max(hb,sz+8);y+=4) for(let x=W-sz-8;x>=8;x-=6) if(free(x,y)) return {x,y};   /* the top bar first, from the right */
+    for(let y=8;y+sz<=hb;y+=4) for(let x=W-sz-8;x>=8;x-=6) if(free(x,y)) return {x,y};   /* the top bar first, from the right; only where the whole box fits INSIDE the bar (a box that hangs below it lands on the lesson as soon as the lesson scrolls under the bar) */
     for(let y=hb+8;y+sz<=H-8;y+=8){ for(let x=8;x+sz<=W-8;x+=8) if(free(x,y)) return {x,y}; }   /* then the empty sides and corners */
   }catch(e){} return null; }
 function perchGuard(els){ const t0=Date.now(), pad=2; const tick=()=>{ els=els.filter(e=>e.isConnected); if(!els.length||Date.now()-t0>2500) return;   /* the screen moved under it (a scroll, the next screen): it goes at once */
