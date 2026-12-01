@@ -1,0 +1,543 @@
+<style>
+/* TASHBAR HUB (HoS 2026-12-01): the Tashbar Learning catalog, a clean learning-website look, for STAFF ONLY for now.
+   HoS: "I want it to look like a website, a learning website, an online school ... a whole nother look. Much cleaner, much more
+   organized. Everything is in drop down boxes." Every subject, grade, lesson, game and feature, with how far along each one is.
+   It is built from the lessons loaded on this page, so it is never out of date, and every lesson opens for real in the
+   Curriculum Preview sandbox (nothing is saved, no money moves). Opens on ?cp=1&hub=1 (the staff screen's Tashbar Hub button)
+   or the Hub button in the Curriculum Preview. Not public: hubData checks the staff session. */
+body.hb-on #pkBar,body.hb-on #tlcash{display:none!important}
+body.hb-on #cpF{z-index:2147483646!important}
+#cpBack{left:16px!important;top:12px!important;transform:none!important;z-index:2147483644!important}   /* Back to the hub stays on top-left, clear of the preview banner and any game */   /* the screen-by-screen preview opens over the hub */
+#hub{--ink:#16203A;--mut:#5B6478;--line:#E6E9F2;--soft:#F6F7FB;--navy:#0F1E45;--pri:#2F55D4;--pri2:#EAF0FF;--gold:#F2B84B;
+ position:fixed;inset:0;z-index:2147483645;display:none;flex-direction:column;background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#hub *,#hub *:before,#hub *:after{box-sizing:border-box;box-shadow:none;text-shadow:none;animation:none;transform:none;outline:0;border:0 solid var(--line);float:none;position:static;width:auto;height:auto;min-width:0;min-height:0;max-width:none;max-height:none;filter:none;letter-spacing:normal;text-transform:none;opacity:1}   /* the app page around the hub styles .x-hero, .x-card, .x-btn, .x-tile ... : the hub keeps only its own look */
+#hub :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+#hub button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+#hub a{color:var(--pri);cursor:pointer;text-decoration:none}
+#hub a:hover{text-decoration:underline}
+#hub .x-w{max-width:1160px;margin:0 auto;padding:0 24px}
+/* header */
+#hub .x-hd{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:6}
+#hub .x-hd>.x-w{display:flex;align-items:center;gap:14px;height:68px}
+#hub .x-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+#hub .x-logo i{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0F1E45,#2F55D4);color:#fff;display:grid;place-items:center;font:800 19px Georgia,"Times New Roman",serif;font-style:normal}
+#hub .x-logo small{display:block;font:600 11px system-ui,sans-serif;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+#hub .x-nav{display:flex;gap:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+#hub .x-nav::-webkit-scrollbar{display:none}
+#hub .x-nav button{flex:0 0 auto}
+#hub .x-nav button{padding:8px 11px;border-radius:8px;font-weight:600;font-size:15px;color:#2B3552;white-space:nowrap}
+#hub .x-nav button:hover,#hub .x-nav button.x-open{background:var(--soft);color:var(--ink)}
+#hub .x-nav button.x-on{color:var(--pri)}
+#hub .x-nav button .x-chev{font-size:10px;margin-left:4px;opacity:.6}
+#hub .x-srch{position:relative;flex:0 1 200px}
+#hub .x-srch input{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px 8px 34px;font:inherit;font-size:14px;color:var(--ink)}
+#hub .x-srch:before{content:'⌕';position:absolute;left:13px;top:50%;transform:translateY(-52%);color:var(--mut);font-size:17px}
+#hub .x-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;white-space:nowrap}
+#hub .x-btn.x-p{background:var(--pri);color:#fff}
+#hub .x-btn.x-p:hover{background:#2347BE}
+#hub .x-btn.x-o{border:1px solid var(--line);color:var(--ink);background:#fff}
+#hub .x-btn.x-o:hover{border-color:#C9D0E3}
+#hub .x-btn.x-g{background:var(--gold);color:#1B1A12}
+#hub .x-btn.x-wh{background:#fff;color:var(--navy)}
+#hub .x-btn.x-gh{border:1px solid rgba(255,255,255,.45);color:#fff}
+/* drop-down (mega menu) */
+#hub .x-mm{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 48px rgba(15,30,69,.12);display:none;max-height:calc(100vh - 140px);overflow:auto}
+#hub .x-mm.x-on{display:block}
+#hub .x-mm .x-w{padding-top:22px;padding-bottom:26px}
+#hub .x-mmh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+#hub .x-mmh b{font-size:18px}
+#hub .x-mmh span{color:var(--mut);font-size:14px}
+#hub .x-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 26px}
+#hub .x-col h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+#hub .x-col h5 a{color:var(--ink)}
+#hub .x-lk{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:5px 0;font-size:14.5px;color:#25304D;border-radius:6px}
+#hub .x-lk:hover{color:var(--pri)}
+#hub .x-lk em{font-style:normal;color:#9AA3B8;font-size:12.5px;white-space:nowrap}
+/* page */
+#hub main{flex:1;overflow:auto}
+#hub .x-hero{background:radial-gradient(circle at 85% 10%,rgba(242,184,75,.28),transparent 40%),linear-gradient(135deg,#0F1E45 0%,#1E3A8A 60%,#2F55D4 100%);color:#fff}
+#hub .x-hero .x-w{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+#hub .x-eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+#hub .x-hero h1{font:800 46px/1.08 Georgia,"Times New Roman",serif;margin:10px 0 16px;letter-spacing:-.01em}
+#hub .x-hero p{font-size:18px;color:#D7DEF5;margin:0 0 26px;max-width:560px}
+#hub .x-hero .x-acts{display:flex;gap:10px;flex-wrap:wrap}
+#hub .x-glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#hub .x-glass b{display:block;font:800 32px/1.1 Georgia,serif}
+#hub .x-glass span{color:#C9D3F0;font-size:13.5px}
+#hub .x-sec{padding:56px 0}
+#hub .x-sec.x-alt{background:var(--soft)}
+#hub .x-sh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+#hub .x-sh h2{font:800 30px/1.15 Georgia,"Times New Roman",serif;margin:4px 0 0;letter-spacing:-.01em}
+#hub .x-sh p{margin:6px 0 0;color:var(--mut);max-width:620px}
+#hub .x-tiles{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+#hub .x-tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center;transition:transform .12s,box-shadow .12s}
+#hub .x-tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,30,69,.08);border-color:#CBD4EC}
+#hub .x-tile b{display:block;font:800 30px/1 Georgia,serif;color:var(--navy)}
+#hub .x-tile span{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+#hub .x-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+#hub .x-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;text-align:left;transition:box-shadow .12s,border-color .12s}
+#hub .x-card:hover{box-shadow:0 14px 30px rgba(15,30,69,.08);border-color:#CBD4EC}
+#hub .x-card h3{margin:2px 0 0;font-size:18px;line-height:1.3}
+#hub .x-card p{margin:0;color:var(--mut);font-size:14.5px}
+#hub .x-card .x-meta{font-size:13px;color:#8790A6}
+#hub .x-card .x-more{margin-top:auto;padding-top:6px;font-weight:700;color:var(--pri);font-size:14.5px}
+#hub .x-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+#hub .x-aud{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+/* catalog pages */
+#hub .x-ph{background:var(--soft);border-bottom:1px solid var(--line)}
+#hub .x-ph .x-w{padding-top:26px;padding-bottom:0}
+#hub .x-crumb{font-size:13.5px;color:var(--mut)}
+#hub .x-crumb a{color:var(--mut)}
+#hub .x-ph h1{font:800 36px/1.15 Georgia,"Times New Roman",serif;margin:8px 0 6px;display:flex;align-items:center;gap:14px}
+#hub .x-ph .x-lead{color:var(--mut);margin:0 0 16px;max-width:720px}
+#hub .x-facts{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 18px;font-size:14px;color:var(--mut)}
+#hub .x-facts b{display:block;font-size:22px;color:var(--ink)}
+#hub .x-tabs{display:flex;gap:4px;overflow-x:auto}
+#hub .x-tabs button{flex:0 0 auto;padding:11px 16px;font-weight:700;font-size:14.5px;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+#hub .x-tabs button:hover{color:var(--ink)}
+#hub .x-tabs button.x-on{color:var(--pri);border-bottom-color:var(--pri)}
+#hub .x-body{padding:28px 0 60px}
+#hub .x-unit{border:1px solid var(--line);border-radius:16px;margin:0 0 14px;background:#fff;overflow:hidden}
+#hub .x-unit>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 20px}
+#hub .x-unit>summary::-webkit-details-marker{display:none}
+#hub .x-unit>summary h3{margin:0;font-size:17px;flex:1}
+#hub .x-unit>summary small{color:var(--mut);font-size:13.5px;white-space:nowrap}
+#hub .x-unit>summary:after{content:'+';font-size:22px;color:var(--mut);width:20px;text-align:center}
+#hub .x-unit[open]>summary:after{content:'–'}
+#hub .x-unit[open]>summary{border-bottom:1px solid var(--line)}
+#hub .x-meter{width:110px;height:6px;border-radius:999px;background:#EEF1F7;overflow:hidden;display:flex;flex:0 0 auto}
+#hub .x-meter i{display:block;height:100%}
+#hub .x-ls{list-style:none;margin:0;padding:4px 0}
+#hub .x-ls li{display:flex;align-items:center;gap:14px;padding:11px 20px;border-top:1px solid #F1F3F8}
+#hub .x-ls li:first-child{border-top:0}
+#hub .x-ls .x-n{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--mut);display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:0 0 auto}
+#hub .x-ls .x-t{flex:1;min-width:0}
+#hub .x-ls .x-t b{font-weight:600}
+#hub .x-ls .x-t small{display:block;color:#98A0B5;font-size:12.5px}
+#hub .x-st{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);white-space:nowrap}
+#hub .x-st i{width:8px;height:8px;border-radius:50%;display:inline-block}
+#hub .x-ac{display:flex;gap:6px;align-items:center}
+#hub .x-ac .x-tx{font-size:13.5px;font-weight:700;color:var(--pri);padding:6px 8px;border-radius:8px}
+#hub .x-ac .x-tx:hover{background:var(--pri2)}
+#hub .x-ac .x-try{font-size:13.5px;font-weight:700;background:var(--pri);color:#fff;padding:6px 14px;border-radius:999px}
+#hub .x-ac .x-try:hover{background:#2347BE}
+#hub .x-grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+#hub .x-chips{display:flex;flex-wrap:wrap;gap:6px}
+#hub .x-chip{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;color:#33405F;background:#fff}
+#hub .x-chip:hover{border-color:var(--pri);color:var(--pri)}
+#hub .x-pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+#hub .x-pills button{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:#33405F}
+#hub .x-pills button.x-on{background:var(--navy);border-color:var(--navy);color:#fff}
+/* review */
+#hub .x-key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 12px}
+#hub .x-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#hub .x-tw{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+#hub table.x-cv{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+#hub .x-cv th,#hub .x-cv td{padding:10px 8px;border-bottom:1px solid #F1F3F8;text-align:center}
+#hub .x-cv th:first-child,#hub .x-cv td:first-child{text-align:left;padding-left:18px;white-space:nowrap}
+#hub .x-cv thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;background:#FBFCFE}
+#hub .x-cv tr:last-child td{border-bottom:0}
+#hub .x-cell{display:inline-flex;flex-direction:column;align-items:center;min-width:52px;padding:5px 6px;border-radius:10px;font-weight:800;line-height:1.1}
+#hub .x-cell small{font-weight:600;font-size:11px;opacity:.8;margin-top:2px}
+#hub .x-c0{background:#FDECEC;color:#A61B1B}
+#hub .x-c1{background:#FFF4DB;color:#8A5A00}
+#hub .x-c2{background:#E6F6EC;color:#18693A}
+#hub .x-c3{background:#1F8A4C;color:#fff}
+#hub .x-cn{color:#CDD3E0}
+#hub .x-thin{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 10px;background:#fff;flex-wrap:wrap}
+#hub .x-thin h4{margin:0;font-size:15.5px;min-width:230px}
+#hub .x-thin p{margin:0;flex:1;color:var(--mut);font-size:14px}
+#hub .x-note{background:#FFF8E6;border:1px solid #F6E2B0;color:#6B4E00;border-radius:12px;padding:12px 16px;font-size:14px;margin:0 0 18px}
+#hub .x-dr{position:fixed;inset:0;z-index:7;display:none;background:rgba(15,30,69,.35)}
+#hub .x-dr.x-on{display:block}
+#hub .x-drp{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;padding:26px 26px 30px;overflow:auto;display:flex;flex-direction:column;gap:14px;box-shadow:-20px 0 50px rgba(15,30,69,.18)}
+#hub .x-drp h2{font:800 26px/1.2 Georgia,"Times New Roman",serif;margin:0}
+#hub .x-drx{align-self:flex-end;font-size:14px;font-weight:700;color:var(--mut);padding:6px 10px;border-radius:8px}
+#hub .x-drx:hover{background:var(--soft)}
+#hub .x-dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:14.5px;margin:0}
+#hub .x-dl dt{color:var(--mut)}
+#hub .x-dl dd{margin:0;font-weight:600}
+#hub .x-ch{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+#hub .x-chb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#hub .x-chb:hover{border-color:var(--pri);background:var(--pri2)}
+#hub .x-chb i{font-style:normal;font-size:22px;width:28px;text-align:center}
+#hub .x-chb b{display:block;font-size:15.5px}
+#hub .x-chb small{display:block;color:var(--mut);font-size:13px}
+#hub .x-nos{font-size:11.5px;font-weight:700;color:#A15C00;background:#FFF4DB;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+#hub .x-lad-p{color:var(--mut);margin:0 0 12px;font-size:14.5px;max-width:820px}
+#hub .x-ladh{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);background:#FBFCFE}
+#hub .x-ladh h3{margin:0;font-size:16px;flex:1}
+#hub .x-ladh small{color:var(--mut);font-size:13px}
+#hub .x-ls .x-n{width:34px;border-radius:9px;font-size:12px}
+#hub .x-empty{color:var(--mut);padding:60px 10px;text-align:center}
+#hub .x-ft{background:var(--navy);color:#C9D3F0;padding:44px 0 26px;font-size:14px}
+#hub .x-ft .x-cols{grid-template-columns:2fr repeat(4,1fr)}
+#hub .x-ft h5{color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+#hub .x-ft .x-lk{color:#C9D3F0;padding:3px 0;font-size:14px}
+#hub .x-ft .x-lk:hover{color:#fff}
+#hub .x-ft .x-bot{border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:16px;font-size:12.5px;color:#93A0C6}
+@media(max-width:1100px){#hub .x-nav button{padding:8px 8px;font-size:14px}#hub .x-srch{flex-basis:170px}}
+@media(max-width:900px){#hub .x-hd>.x-w{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:0;gap:10px}#hub .x-srch{flex:1 1 160px}#hub .x-nav{order:5;flex:1 1 100%;overflow-x:auto;padding-bottom:6px}
+ #hub .x-hero .x-w{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px}#hub .x-hero h1{font-size:34px}#hub .x-tiles{grid-template-columns:repeat(3,1fr)}#hub .x-aud{grid-template-columns:1fr}#hub .x-ft .x-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#hub .x-w{padding:0 16px}#hub .x-hd .x-btn.x-o{display:none}#hub .x-ph h1{font-size:28px}#hub .x-sh h2{font-size:24px}#hub .x-ls li{flex-wrap:wrap;padding:12px 16px}#hub .x-ls .x-t{flex-basis:calc(100% - 42px)}#hub .x-ls .x-ac{margin-left:42px}#hub .x-unit>summary{flex-wrap:wrap;padding:14px 16px}#hub .x-unit>summary h3{flex-basis:calc(100% - 40px)}#hub .x-grid2{grid-template-columns:1fr}#hub .x-glass b{font-size:26px}}
+@media print{#hub{position:static}#hub .x-hd,#hub .x-ft,#hub .x-ac{display:none!important}#hub main{overflow:visible}}
+</style>
+<div id="hub" role="dialog" aria-label="Tashbar Learning">
+ <header class="x-hd"><div class="x-w">
+  <button class="x-logo" data-go="home" aria-label="Home"><i>T</i><span>Tashbar Learning<small>Staff preview · not public</small></span></button>
+  <nav class="x-nav" id="hbNav" aria-label="Main"></nav>
+  <label class="x-srch"><input id="hbQ" type="search" placeholder="Search lessons, games…" aria-label="Search"></label>
+ </div><div class="x-mm" id="hbMM"></div></header>
+ <div class="x-dr" id="hbDr" role="dialog" aria-modal="true" aria-label="Lesson"></div>
+ <main id="hbM"><div class="x-empty">Loading every lesson… this takes a few seconds the first time.</div></main>
+</div>
+<script>
+(function(){
+ if(window.TL_HUB) return;
+ var SUBJ=[
+  {k:'MATH',n:'Math',ic:'➗',m:'gs',g:1},{k:'READ',n:'Reading',ic:'📖',m:'gs',g:1},{k:'LANG',n:'Writing & Language',ic:'✍️',m:'gs',g:1},
+  {k:'SCI',n:'Science',ic:'🔬',m:'gs',g:1},{k:'SS',n:'Social Studies',ic:'🌎',m:'gs',g:1},{k:'COMP',n:'Computing & Code',ic:'💻',m:'gs',g:1},
+  {k:'LK',n:'Limudei Kodesh',ic:'📜',m:'ks'},{k:'HEB',n:'Lashon Hakodesh',ic:'🔤',m:'ks'},
+  {k:'LIFE',n:'Life & Money',ic:'💵',m:'ls'},{k:'ELEC',n:'Electives',ic:'🎨',m:'ls'},{k:'VOC',n:'Trades',ic:'🔧',m:'ls'},{k:'SIM',n:"B'Simcha",ic:'😊',m:'ls'}];
+ var TOPIC={'MATH.NUM':'Numbers and counting','MATH.OPS':'Add, subtract, multiply, divide','MATH.PV':'Place value','MATH.FRAC':'Fractions and decimals','MATH.GEO':'Shapes and geometry','MATH.MEAS':'Measurement, time and money','MATH.STAT':'Data and graphs','MATH.ALG':'Patterns and algebra','MATH.FUNC':'Functions',
+  'READ.PA':'Hearing sounds','READ.PHON':'Phonics','READ.FLU':'Fluency','READ.VOC':'Vocabulary','READ.COMP':'Understanding what he reads','READ.LIT':'Stories and literature','READ.LV':'Reading levels',
+  'LANG.GRAM':'Grammar','LANG.MECH':'Capitals, punctuation, spelling','LANG.SENT':'Sentences','LANG.USE':'Word use','WRIT.SENT':'Writing sentences','WRIT.PARA':'Paragraphs','WRIT.ESSAY':'Essays','WRIT.RES':'Research','WRIT.HAND':'Handwriting',
+  'SCI.ANIM':'Animals','SCI.BODY':'The human body','SCI.EARTH':'Earth','SCI.INQ':'How scientists work','SCI.LAND':'Land and water','SCI.LIFE':'Living things','SCI.MATT':'Matter','SCI.PHYS':'Forces and energy','SCI.PLANT':'Plants','SCI.SKY':'Sky and space',
+  'SS.CIV':'Government and citizenship','SS.COMM':'Community','SS.ECON':'Money and work','SS.GEO':'Maps and geography','SS.HIST':'History','SS.JHIST':'Jewish history',
+  'COMP.DIG':'Using a computer','COMP.PROG':'Coding','COMP.TYPE':'Typing',
+  'LK.KRI':'Kriyah','LK.MIN':'Minhagim','LK.LSH':'Lashon','LK.CHU':'Chumash','LK.RAS':'Rashi','LK.MSH':'Mishnayos','LK.GEM':'Gemara','LK.HAL':'Halacha','LK.TEF':'Tefillah','LK.YT':'Yomim Tovim','LK.MID':'Middos','LK.PAR':'Parsha','LK.NAV':"Navi",'LK.CHEM':'Chumash words and skills','LK.TRY':'Taryag mitzvos',
+  'HEB.GRAM':'Dikduk','HEB.READ':'Reading Hebrew','HEB.VOC':'Words',
+  'LIFE.BUD':'Budgeting','LIFE.FIN':'Money smarts','LIFE.STUDY':'How to study',
+  'ELEC.ART':'Art','ELEC.BEAT':'Rhythm','ELEC.FIX':'Fixing things','ELEC.FNATURE':'Fun facts: nature','ELEC.FNUM':'Fun facts: numbers','ELEC.FPAST':'Fun facts: the past','ELEC.FTECH':'Fun facts: technology','ELEC.FUSA':'Fun facts: the USA','ELEC.FWORLD':'Fun facts: the world','ELEC.KITCH':'Kitchen skills','ELEC.KNOT':'Knots','ELEC.LOGIC':'Logic puzzles','ELEC.MUS':'Music','ELEC.NUC':'Nuclear science','ELEC.PHOTO':'Photography','ELEC.PIANO':'Piano','ELEC.SEW':'Sewing','ELEC.SPEAK':'Public speaking','ELEC.WOOD':'Woodworking',
+  'VOC.CREW':'Working on a crew','VOC.MEAS':'Measuring on the job','VOC.SAFE':'Safety','SIM':"B'Simcha"};
+ /* Games and features. open: how it opens on this page (a function name on window, tried in order), or none (described only). */
+ var ALLG=[1,2,3,4,5,6,7,8,9];
+ var GAMES=[
+  {ic:'🕍',n:'Kodesh Quest',d:'51 Kodesh games and the Island Lessons: Kriyah, Chumash, Parsha and more.',gr:'K–8',L:ALLG,topic:'Kodesh games',open:['tlKinderKriyah']},
+  {ic:'🛤️',n:'Torah Tracks',d:'36 Kodesh lessons on three tracks, with a passport he stamps.',gr:'K–8 (three bands)',L:ALLG,topic:'Kodesh games',open:['tlTT.passport']},
+  {ic:'📜',n:'Taryag Quest',d:'The 613 mitzvos across 14 worlds.',gr:'All grades',L:ALLG,topic:'Kodesh games',open:['TL_TRY_OPEN']},
+  {ic:'🧪',n:'Chumash & Timeline Lab',d:'Six hands-on labs: build the pasuk, the timeline, the map.',gr:'Grade 3+',L:[4,5,6,7,8,9],topic:'Kodesh games',open:['CLAB.openLab']},
+  {ic:'📖',n:'Chumash by Parsha',d:'The Chumash page of the week, pasuk by pasuk.',gr:'All grades',L:ALLG,topic:'Kodesh games',open:['tlChm.open']},
+  {ic:'⚔️',n:'Chavrusa Arena',d:'Duels with a friend by code, or pass-and-play on one screen.',gr:'All grades',L:ALLG,topic:'Play with a friend',open:['tlArena.open'],note:'Live duels need two real boys; here you see the screens only.'},
+  {ic:'🕵️',n:'Mistake Detective',d:'Six cases: find the mistake and fix it.',gr:'All grades',L:ALLG,topic:'Review games',open:['TL_MD.open']},
+  {ic:'🔀',n:'Daily Mix',d:'A mixed review of skills he already knows.',gr:'All grades',L:ALLG,topic:'Review games',open:['TLREVIEW.startMix'],note:'The made-up boy here knows no skills yet, so the mix may be empty.'},
+  {ic:'📘',n:'Block Builders workbook',d:'The family workbook for carrying and borrowing: Watch me, then the real page with a pen.',gr:'Math levels 2–4',L:[3,4,5],topic:'Math games',open:['BBX.openBook']},
+  {ic:'🎪',n:'Game Pavilion',d:'The free-time games place in the Golden City.',gr:'All grades',L:ALLG,topic:'Free time',open:['SHK.go'],args:['games']},
+  {ic:'🏙️',n:'The Golden City',d:'Free Play: the city in the clouds with the store, canteen, arena and games.',gr:'Grade 2+',L:[3,4,5,6,7,8,9],topic:'Free time',open:['SHK.go'],args:['city']},
+  {ic:'😂',n:'Joke Jar',d:'Clean jokes to crack between lessons.',gr:'All grades',L:ALLG,topic:'Free time',open:['tlJokeJarShow']},
+  {ic:'🎵',n:'Music player',d:'Learning songs and calm music.',gr:'All grades',L:ALLG,topic:'Free time',open:['TL_EM.player','TashbarMusic.play']}];
+ /* game lessons in the lesson packs: each has its own list of games, keyed by the skill it teaches */
+ var PACKS=[['KL','Kindergarten Math games',1,'Math games'],['KR','Kindergarten ABC games',1,'Reading games'],['KK','Kriyah games',1,'Kodesh games'],['KSC','Kindergarten Science games',1,'Science games'],['KWR','Kindergarten Writing games',1,'Writing games'],['KEL','Kindergarten Electives games',1,'Electives games'],
+  ['G1M','Grade 1 Math games',2,'Math games'],['G1R','Grade 1 Reading games',2,'Reading games'],['G1S','Grade 1 Science games',2,'Science games'],['G1W','Grade 1 Writing games',2,'Writing games'],
+  ['G2M','Grade 2 Math games',3,'Math games'],['G2R','Grade 2 Reading games',3,'Reading games'],['G2S','Grade 2 Science games',3,'Science games'],['G2W','Grade 2 Writing games',3,'Writing games'],
+  ['G3M','Grade 3 Math games',4,'Math games'],['G3R','Grade 3 Reading games',4,'Reading games'],['G3S','Grade 3 Science games',4,'Science games'],['G3W','Grade 3 Writing games',4,'Writing games'],
+  ['G4M','Grade 4 Math games',5,'Math games'],['G5M','Grade 5 Math games',6,'Math games'],['G6M','Grade 6 Math games',7,'Math games'],['ALGA','Algebra Ascent',8,'Math games']];
+ function packList(k){ try{ var P=window[k]; return P&&typeof P.list==='function'?P.list()||[]:[]; }catch(e){ return []; } }
+ function packOf(id){ for(var i=0;i<PACKS.length;i++){ try{ var P=window[PACKS[i][0]]; if(P&&P.has&&P.has(id)) return PACKS[i][0]; }catch(e){} } return ''; }
+ function addPacks(){ PACKS.forEach(function(p){ var n=packList(p[0]).length; if(!n) return;
+   GAMES.push({ic:'🎮',n:p[1],d:n+' game lessons, each one teaching a single skill.',gr:p[2]===1?'Kindergarten':p[2]===8?'Grades 7–8':'Grade '+(p[2]-1),L:p[2]===8?[8,9]:[p[2]],topic:p[3],pack:p[0]}); }); }
+ var FEATS=[
+  {ic:'🗺️',n:'His map home',d:'Each boy’s map: his subjects, his next step, his levels.',grp:'For boys',open:['SHK.go'],args:['map']},
+  {ic:'🍰',n:'One Bite lessons',d:'The lesson player: THINK, LEARN, TRY IT, SHOW ME, DONE. Every lesson in this hub opens in it.',grp:'For boys',where:'Open any lesson in Subjects'},
+  {ic:'🧑‍🏫',n:'Teacher Time',d:'A board that teaches the lesson step by step before the questions.',grp:'For boys',where:'Shown in each lesson’s 🔍 Screens'},
+  {ic:'🏪',n:'Store',d:'Prizes he buys with Tashbar dollars he earned.',grp:'For boys',open:['tlStore'],note:'Here the shelf and his money are made up.'},
+  {ic:'🍎',n:'Canteen',d:'Canteen Cash and the Canteen Crew course.',grp:'For boys',open:['TL_DOORS.canteen.go']},
+  {ic:'📚',n:'My Library',d:'His own shelf of books and lessons.',grp:'For boys',open:['TL_DOORS.library.go']},
+  {ic:'🏦',n:'Bank and trophies',d:'His savings, his trophies and his passport.',grp:'For boys',open:['SHK.go'],args:['bank']},
+  {ic:'🛠️',n:'Workshop',d:'Block Builders and the Chumash Lab in the Golden City.',grp:'For boys',open:['SHK.go'],args:['workshop']},
+  {ic:'☁️',n:'Olam Haba sky',d:'A calm cloud of light that grows with his mitzvos and learning.',grp:'For boys',open:['SHK.go'],args:['olamhaba']},
+  {ic:'🌅',n:'Simcha Life',d:'Morning start, Hashem moments, Gam Zu L’Tova.',grp:'For boys',open:['tlSimMorning']},
+  {ic:'✉️',n:'Talk to my Rebbe',d:'He writes a short note to his rebbe.',grp:'For boys',open:['tlTalkRebbe']},
+  {ic:'🧭',n:'Pathfinder',d:'Finds where a boy really is in each subject, then plans his days.',grp:'Finding his level',where:'Staff screen › Pathfinder report'},
+  {ic:'🎯',n:'Levels and placement',d:'Staff set each boy’s level; he sees nothing above it.',grp:'Finding his level',where:'Staff screen › Levels overview'},
+  {ic:'🕐',n:'Your Classes & Bucket',d:'Teacher Time, assigned work, worksheets and Independent Study buckets.',grp:'For staff',where:'Staff screen › Today'},
+  {ic:'🔒',n:'Teacher mode',d:'Pick boys and one lesson; their screens show only that lesson.',grp:'For staff',where:'Staff screen › Teacher mode'},
+  {ic:'📚',n:'Library & Assign',d:'Find any lesson and assign it to boys or groups.',grp:'For staff',where:'Staff screen › Curriculum'},
+  {ic:'🧩',n:'Where kids get stuck',d:'The questions and lessons boys get stuck on most.',grp:'For staff',where:'Staff screen › Reports'},
+  {ic:'✍️',n:'Writing inbox',d:'Writing pieces boys sent: read, score, send back or publish.',grp:'For staff',where:'Staff screen › Reports'},
+  {ic:'⭐',n:'Tashbar Points',d:'Daily sign-off: attendance, on time, work and middos.',grp:'For staff',where:'Staff screen › Today'},
+  {ic:'🏫',n:'Departments',d:'Each department’s lessons, to-do list and boys.',grp:'For staff',where:'Staff screen › Curriculum › Departments'},
+  {ic:'🎨',n:'Art Studio',d:'Hand-drawn picture lessons: Mishnayos, Rashi, Gemara comics, the Shas map.',grp:'For staff',where:'📚 Question list › Art Studio'},
+  {ic:'👪',n:'Parent page',d:'Parents see their son’s week, send reminders, and assign from the parent library.',grp:'For parents',where:'Parents sign in with their own code'},
+  {ic:'🏫',n:'Schools & Families',d:'Other schools, homeschool pods and families can join with their own codes.',grp:'For parents',where:'Staff screen › Families & access'}];
+ var ST={r2:['s-r2','New lesson ✓','Finished in the new shape, Round 2 (THINK, LEARN, TRY IT, SHOW ME, DONE)'],nf:['s-nf','New shape','New shape (Round 1): to be redone by the Round 2 rules'],ob:['s-ob','Older lesson','One Bite lesson in the old shape'],pr:['s-pr','Practice only','Questions and Teacher Time, no full lesson yet'],pl:['s-pl','Not built','Planned, no lesson yet'],gm:['s-gm','Game lesson ✓','A full game lesson (the K–1 games and the grade game packs)']};
+
+ var H={ready:false,data:null,ix:null,view:{v:'home'},menu:null,q:'',by:'grade',hist:[]};
+ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+ function $(id){ return document.getElementById(id); }
+ function call(fn){ var a=[].slice.call(arguments,1); return new Promise(function(res,rej){ google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ rej(e&&e.message?e.message:String(e)); })[fn].apply(null,a); }); }
+ function sess(){ try{ return JSON.parse(sessionStorage.getItem('tl-session')||'null'); }catch(e){ return null; } }
+ function bank(){ try{ return typeof BANK_ALL!=='undefined'?BANK_ALL:null; }catch(e){ return null; } }
+ function subjOf(id){ var p=String(id).split('.')[0]; return p==='WRIT'?'LANG':p==='SOC'?'SS':p; }
+ function S(k){ return SUBJ.filter(function(x){ return x.k===k; })[0]; }
+ function lvl(id){ var m=/\.L(\d+)/.exec(id); return m?Number(m[1]):0; }
+ function topicOf(id){ var p=String(id).split('.'); return p[0]==='SIM'?'SIM':p[0]+'.'+p[1]; }
+ function topicName(t){ return TOPIC[t]||t; }
+ /* level 1 = Kindergarten, level 3 = Grade 2 (OneBite.html band()); Kodesh, skills and electives use their own levels */
+ function colName(s,L){ if(!L) return 'Not on a level yet'; if(s&&s.g) return L===1?'Kindergarten':'Grade '+(L-1); return 'Level '+L; }
+ function colShort(s,L){ if(s&&s.g) return L===1?'K':String(L-1); return 'L'+L; }
+
+ /* ---------- the index: every skill on this page and on the planned ladders ---------- */
+ function build(){ if(!H.packs){ H.packs=1; addPacks(); }
+  var B=bank()||{}, T=window.TL_TEACH||{}, OB=window.ONE_BITE||{}, MK=(typeof MK8!=='undefined'?MK8:{}), names={}, ids={};
+  Object.keys(B).forEach(function(k){ ids[k]=1; });
+  [MK,T,window.TL_DO||{},OB].forEach(function(src){ Object.keys(src).forEach(function(k){ if(!ids[k]&&/^[A-Z]+\.[A-Z0-9]*\.?L\d+/.test(k)) ids[k]=2; }); });
+  /* THE SKILL LADDER (HoS 2026-12-01): each skill in plain words, in the order skills build on each other.
+     General studies: the ladders (CI_INDEX.lad: id, lesson name, skill). Kodesh: its ladder order (CI_INDEX.lk). Others: id order. */
+  var lad=(H.data&&H.data.lad)||{}, sk={}, ord={};
+  Object.keys(lad).forEach(function(k){ (lad[k]||[]).forEach(function(x,i){ names[x[0]]=x[1]; if(x[2]) sk[x[0]]=String(x[2]); ord[x[0]]=i; if(!ids[x[0]]) ids[x[0]]=3; }); });
+  var lk=(H.data&&H.data.lk)||{}; Object.keys(lk).forEach(function(k,j){ (lk[k]||[]).forEach(function(id,i){ if(ord[id]==null) ord[id]=j*1000+i; }); });
+  var all=[];
+  Object.keys(ids).forEach(function(id){ var s=subjOf(id); if(!S(s)) return;
+   var ob=OB[id], nf=!!(ob&&ob.hook&&typeof ob.hook==='object'&&Array.isArray(ob.learn)&&ob.learn.length&&Array.isArray(ob.play)&&ob.play.length);
+   var playable=ids[id]===1||!!MK[id]||!!T[id]||!!ob, pk=packOf(id), st=!playable&&!pk?'pl':nf?(ob.style!=null?'r2':'nf'):pk?'gm':ob?'ob':'pr';   /* a full game lesson counts ahead of an older One Bite (K-1 boys get the games) */
+   var nm=''; try{ nm=skillName(id); }catch(e){} if(!nm||nm===id) nm=names[id]||(ob&&ob.today)||((B[id]||{}).name)||id;
+   all.push({id:id,s:s,L:lvl(id),t:topicOf(id),n:String(nm),sk:sk[id]||'',o:ord[id]!=null?ord[id]:1e7,st:st,tt:!!T[id],pk:pk}); });
+  all.sort(function(a,b){ return a.s.localeCompare(b.s)||((a.L||99)-(b.L||99))||(a.o-b.o)||a.id.localeCompare(b.id,'en',{numeric:true}); });
+  var stepN={}; all.forEach(function(x){ x.step=stepN[x.s]=(stepN[x.s]||0)+1; });   /* step number on his subject's ladder */
+  var ix={all:all,by:{}}; all.forEach(function(x){ var k=x.s+'|'+x.L; (ix.by[k]=ix.by[k]||[]).push(x); });
+  H.ix=ix; }
+ function tally(list){ var c={n:list.length,r2:0,nf:0,gm:0,ob:0,pr:0,pl:0,tt:0}; list.forEach(function(x){ c[x.st]++; if(x.tt) c.tt++; }); c.built=c.n-c.pl; c.good=c.r2+c.nf+c.gm; return c; }
+ function lessons(s,L){ var o=[]; H.ix.all.forEach(function(x){ if((!s||x.s===s)&&(!L||x.L===L)) o.push(x); }); return o; }
+ function levels(s){ var o={}; H.ix.all.forEach(function(x){ if(x.s===s&&x.L) o[x.L]=1; }); return Object.keys(o).map(Number).sort(function(a,b){ return a-b; }); }
+ function topics(s){ var o={}; H.ix.all.forEach(function(x){ if(x.s===s) o[x.t]=(o[x.t]||0)+1; }); return Object.keys(o).sort(function(a,b){ return topicName(a).localeCompare(topicName(b)); }); }
+ /* colour of one square: red = nothing he can play; yellow = only practice or old lessons; light green = some new lessons; green = mostly new */
+ function shade(c){ if(!c.n) return 'cn'; if(!c.built) return 'c0'; var p=c.good/c.n; return p>=0.7?'c3':p>=0.25?'c2':'c1'; }
+ function bar2(c){ var w=function(n){ return c.n?(100*n/c.n).toFixed(1)+'%':'0'; }; return '<span class="hb-bar2" title="'+c.r2+' new ✓ · '+c.nf+' new shape · '+c.gm+' game lessons · '+c.ob+' older · '+c.pr+' practice only · '+c.pl+' not built"><i style="width:'+w(c.r2)+';background:#16A34A"></i><i style="width:'+w(c.nf)+';background:#2DD4BF"></i><i style="width:'+w(c.gm)+';background:#818CF8"></i><i style="width:'+w(c.ob)+';background:#F59E0B"></i><i style="width:'+w(c.pr)+';background:#94A3B8"></i><i style="width:'+w(c.pl)+';background:#FCA5A5"></i></span>'; }
+ function sumTxt(c){ return c.built+' of '+c.n+' built · '+c.r2+' new ✓'+(c.nf?' · '+c.nf+' new shape':'')+(c.gm?' · '+c.gm+' game lessons':'')+(c.pl?' · '+c.pl+' not built':''); }
+
+ /* ---------- how each subject looks on the site ---------- */
+ var LOOK={MATH:['#E8EEFF','Counting to algebra, one clear step at a time.'],READ:['#E5F6EC','Phonics, fluency, words, and understanding what he reads.'],LANG:['#F1E9FF','Grammar, sentences, paragraphs and essays.'],
+  SCI:['#E0F5F4','Animals, plants, the body, the sky, and how things work.'],SS:['#FFF0E0','Maps, community, history and Jewish history.'],COMP:['#ECEFF5','Using a computer, typing, and real coding.'],
+  LK:['#FFF5DB','Kriyah, Chumash, Rashi, Mishnayos, Gemara, Parsha and more.'],HEB:['#F7EDE4','Reading Hebrew, words, and dikduk.'],
+  LIFE:['#E6F6EC','Money smarts, budgeting, and how to study.'],ELEC:['#FDE9F1','Art, music, logic, public speaking and hands-on skills.'],VOC:['#ECEFF5','Real job skills: crews, measuring, safety.'],SIM:['#FFF5DB','Joy, middos, and a happy heart.']};
+ var DOT={r2:'#1F8A4C',nf:'#2BB3A3',gm:'#6C7CF0',ob:'#E0A100',pr:'#A3AABB',pl:'#E35D5D'};
+ var STX={r2:'New lesson',nf:'New shape (Round 1)',gm:'Game lesson',ob:'Older lesson',pr:'Practice only',pl:'Not built yet'};
+ function gName(L){ return L===1?'Kindergarten':'Grade '+(L-1); }
+ function gShort(L){ return L===1?'K':String(L-1); }
+ function ico(s){ return '<span class="x-ico" style="background:'+LOOK[s.k][0]+'">'+s.ic+'</span>'; }
+ function groups(list,key){ var o={}; list.forEach(function(x){ (o[x[key]]=o[x[key]]||[]).push(x); }); return o; }
+ function meter(c){ var w=function(n){ return c.n?(100*n/c.n).toFixed(1)+'%':'0'; }; return '<span class="x-meter" title="'+esc(sumTxt(c))+'">'+['r2','nf','gm','ob','pr','pl'].map(function(k){ return '<i style="width:'+w(c[k])+';background:'+DOT[k]+'"></i>'; }).join('')+'</span>'; }
+ function fmt(n){ return Number(n).toLocaleString('en-US'); }
+ function range(s){ var L=levels(s.k); if(!L.length) return ''; var a=L[0], b=L[L.length-1]; return s.g?(gShort(a)+'–'+(b>9?'8+':gShort(b))):'Levels '+a+'–'+b; }
+
+ /* ---------- header and drop-downs ---------- */
+ var MENUS=[['grades','Grades'],['gs','Subjects'],['ks','Kodesh'],['ls','Skills'],['games','Games'],['feats','Parents & Staff'],['review','Review']];
+ function nav(){ var v=H.view;
+  $('hbNav').innerHTML=MENUS.map(function(m){ var on=m[0]===v.v||(v.v==='subj'&&S(v.s)&&S(v.s).m===m[0])||(v.v==='grade'&&m[0]==='grades')||((v.v==='pack'||v.v==='gamesall')&&m[0]==='games')||(v.v==='featsall'&&m[0]==='feats');
+   return '<button data-hm="'+m[0]+'" class="'+(on?'x-on ':'')+(H.menu===m[0]?'x-open':'')+'" aria-expanded="'+(H.menu===m[0])+'">'+esc(m[1])+(m[0]==='review'?'':'<span class="x-chev">▼</span>')+'</button>'; }).join('');
+  var mm=$('hbMM'); mm.className='x-mm'+(H.menu?' x-on':''); mm.innerHTML=H.menu?'<div class="x-w">'+dd(H.menu)+'</div>':''; }
+ function lk(label,attrs,count){ return '<button class="x-lk" '+attrs+'><span>'+esc(label)+'</span>'+(count!=null?'<em>'+count+'</em>':'')+'</button>'; }
+ function dd(m){
+  if(m==='grades') return '<div class="x-mmh"><b>Browse by grade</b><span>Everything for a boy in that grade</span></div><div class="x-cols">'+[['Early years',[1,2,3]],['Elementary',[4,5,6]],['Middle school',[7,8,9]]].map(function(b){
+    return '<div class="x-col"><h5>'+b[0]+'</h5>'+b[1].map(function(L){ var c=tally(H.ix.all.filter(function(x){ return x.L===L&&S(x.s).g; })); return lk(gName(L),'data-go="grade" data-l="'+L+'"',c.built+' lessons'); }).join('')+'</div>'; }).join('')+'</div>';
+  if(m==='gs'||m==='ks'||m==='ls'){ var subs=SUBJ.filter(function(s){ return s.m===m; });
+   var head={gs:['General studies','Pick a subject, or jump straight to a grade'],ks:['Limudei Kodesh','Pick a subject or a topic'],ls:['Skills & electives','Life skills, trades, electives and more']}[m];
+   var h='<div class="x-mmh"><b>'+head[0]+'</b><span>'+head[1]+'</span></div><div class="x-cols">';
+   if(m==='gs') h+=subs.map(function(s){ return '<div class="x-col"><h5><a data-go="subj" data-s="'+s.k+'">'+s.ic+' '+esc(s.n)+'</a></h5>'+levels(s.k).filter(function(L){ return L<=9; }).map(function(L){ return lk(gName(L),'data-go="subj" data-s="'+s.k+'" data-l="'+L+'"',tally(lessons(s.k,L)).built); }).join('')+'</div>'; }).join('');
+   else if(m==='ks'){ var T=topics('LK'), per=Math.ceil(T.length/3);
+    h+='<div class="x-col"><h5><a data-go="subj" data-s="LK">📜 Limudei Kodesh</a></h5>'+T.slice(0,per).map(function(t){ return lk(topicName(t),'data-go="subj" data-s="LK" data-t="'+t+'"',lessons('LK').filter(function(x){ return x.t===t; }).length); }).join('')+'</div>';
+    h+='<div class="x-col"><h5>&nbsp;</h5>'+T.slice(per,2*per).map(function(t){ return lk(topicName(t),'data-go="subj" data-s="LK" data-t="'+t+'"',lessons('LK').filter(function(x){ return x.t===t; }).length); }).join('')+'</div>';
+    h+='<div class="x-col"><h5>&nbsp;</h5>'+T.slice(2*per).map(function(t){ return lk(topicName(t),'data-go="subj" data-s="LK" data-t="'+t+'"',lessons('LK').filter(function(x){ return x.t===t; }).length); }).join('')+'</div>';
+    h+='<div class="x-col"><h5><a data-go="subj" data-s="HEB">🔤 Lashon Hakodesh</a></h5>'+topics('HEB').map(function(t){ return lk(topicName(t),'data-go="subj" data-s="HEB" data-t="'+t+'"',lessons('HEB').filter(function(x){ return x.t===t; }).length); }).join('')+'<h5 style="margin-top:14px">Kodesh games</h5>'+GAMES.filter(function(g){ return g.topic==='Kodesh games'&&!g.pack; }).map(function(g){ return lk(g.n,'data-go="game" data-i="'+GAMES.indexOf(g)+'"'); }).join('')+'</div>'; }
+   else h+=subs.map(function(s){ var T=topics(s.k); return '<div class="x-col"><h5><a data-go="subj" data-s="'+s.k+'">'+s.ic+' '+esc(s.n)+'</a></h5>'+(T.length>1?T.slice(0,10).map(function(t){ return lk(topicName(t),'data-go="subj" data-s="'+s.k+'" data-t="'+t+'"',lessons(s.k).filter(function(x){ return x.t===t; }).length); }).join('')+(T.length>10?lk('All '+T.length+' topics →','data-go="subj" data-s="'+s.k+'"'):''):lk('All lessons','data-go="subj" data-s="'+s.k+'"',lessons(s.k).length))+'</div>'; }).join('');
+   return h+'</div>'; }
+  if(m==='games'){ var g=groups(GAMES,'topic'); return '<div class="x-mmh"><b>Games</b><span><a data-go="gamesall">See every game →</a></span></div><div class="x-cols">'+Object.keys(g).map(function(k){ return '<div class="x-col"><h5>'+esc(k)+'</h5>'+g[k].map(function(x){ return lk(x.n,x.pack?'data-go="pack" data-p="'+x.pack+'"':'data-go="game" data-i="'+GAMES.indexOf(x)+'"'); }).join('')+'</div>'; }).join('')+'</div>'; }
+  if(m==='feats'){ var f=groups(FEATS,'grp'); return '<div class="x-mmh"><b>Parents, teachers and schools</b><span><a data-go="featsall">Everything the app does →</a></span></div><div class="x-cols">'+Object.keys(f).map(function(k){ return '<div class="x-col"><h5>'+esc(k)+'</h5>'+f[k].map(function(x){ return lk(x.n,'data-go="feat" data-i="'+FEATS.indexOf(x)+'"'); }).join('')+'</div>'; }).join('')+'</div>'; }
+  return ''; }
+
+ /* ---------- home ---------- */
+ function home(){ var A=H.ix.all, c=tally(A);
+  var h='<section class="x-hero"><div class="x-w"><div><div class="x-eyebrow">Kindergarten to Grade 8 · General studies · Limudei Kodesh</div><h1>Learning that meets every boy where he is.</h1><p>Clear lessons, real games and hands-on practice in every subject, built for boys who learn best a different way. Start anywhere: a grade, a subject, or a single skill.</p><div class="x-acts"><button class="x-btn x-g" data-go="grades">Find a grade</button></div></div>'
+   +'<div class="x-glass">'+[[fmt(c.n),'skills in the curriculum'],[fmt(c.built),'ready to play today'],[fmt(c.r2),'lessons in the new shape'],[GAMES.length,'games and game shelves']].map(function(x){ return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join('')+'</div></div></section>';
+  h+='<section class="x-sec" id="hbGrades"><div class="x-w"><div class="x-sh"><div><div class="x-eyebrow" style="color:var(--pri)">Start here</div><h2>Choose a grade</h2><p>Every subject and game for a boy in that grade, in one place.</p></div></div><div class="x-tiles">'+[1,2,3,4,5,6,7,8,9].map(function(L){ var n=tally(H.ix.all.filter(function(x){ return x.L===L&&S(x.s).g; })).built;
+    return '<button class="x-tile" data-go="grade" data-l="'+L+'"><b>'+gShort(L)+'</b><span>'+(L===1?'Kindergarten':'Grade '+(L-1))+'</span><span>'+n+' lessons</span></button>'; }).join('')+'</div></div></section>';
+  h+=subjSection('gs','Subjects','General studies','Every core subject from the first steps to Grade 8.',true);
+  h+=subjSection('ks','Limudei Kodesh','Torah learning','From Kriyah to Gemara, with games for every level.',false);
+  h+=subjSection('ls','Skills & electives','Beyond the classroom','Life skills, trades, electives and simcha.',true);
+  h+='<section class="x-sec"><div class="x-w"><div class="x-sh"><div><div class="x-eyebrow" style="color:var(--pri)">Play to learn</div><h2>Games</h2><p>Real learning games, from the first counting games to Chavrusa duels.</p></div><button class="x-btn x-o" data-go="gamesall">All games</button></div>'+gameCards(GAMES.filter(function(g){ return !g.pack; }).slice(0,8))+'</div></section>';
+  h+='<section class="x-sec x-alt"><div class="x-w"><div class="x-sh"><div><div class="x-eyebrow" style="color:var(--pri)">For the grown-ups</div><h2>Parents, teachers and schools</h2></div></div><div class="x-aud">'+[['👪','For parents','Follow his week, send reminders, and give him lessons from home.','For parents'],['🧑‍🏫','For teachers','Assign work, teach the class together, and see where each boy is stuck.','For staff'],['🧭','Finding his level','Pathfinder and placement find where he really is, then plan his days.','Finding his level']].map(function(a){
+    return '<button class="x-card" data-go="featsall"><span class="x-ico" style="background:#fff;border:1px solid var(--line)">'+a[0]+'</span><h3>'+a[1]+'</h3><p>'+a[2]+'</p><span class="x-more">Learn more →</span></button>'; }).join('')+'</div></div></section>';
+  h+='<section class="x-sec"><div class="x-w"><div class="x-sh"><div><div class="x-eyebrow" style="color:#B45309">Staff only</div><h2>Curriculum review</h2><p>Where we are strong, and where we are thin. Tap any square to see its lessons.</p></div><button class="x-btn x-p" data-go="review">Open the full review</button></div>'+key()+cover(SUBJ.filter(function(s){ return s.g; }),[1,2,3,4,5,6,7,8,9])+'</div></section>';
+  return h; }
+ function subjSection(m,title,eye,lead,alt){ var subs=SUBJ.filter(function(s){ return s.m===m&&lessons(s.k).length; });
+  return '<section class="x-sec'+(alt?' x-alt':'')+'"><div class="x-w"><div class="x-sh"><div><div class="x-eyebrow" style="color:var(--pri)">'+eye+'</div><h2>'+title+'</h2><p>'+lead+'</p></div></div><div class="x-cards">'+subs.map(function(s){ var c=tally(lessons(s.k));
+   return '<button class="x-card" data-go="subj" data-s="'+s.k+'">'+ico(s)+'<h3>'+esc(s.n)+'</h3><p>'+esc(LOOK[s.k][1])+'</p><span class="x-meta">'+esc(range(s))+' · '+fmt(c.built)+' lessons</span><span class="x-more">Explore '+esc(s.n)+' →</span></button>'; }).join('')+'</div></div></section>'; }
+ function gameCards(list){ return '<div class="x-cards">'+list.map(function(g){ var i=GAMES.indexOf(g);
+   return '<div class="x-card"><span class="x-ico" style="background:var(--soft)">'+g.ic+'</span><h3>'+esc(g.n)+'</h3><p>'+esc(g.d)+'</p><span class="x-meta">'+esc(g.gr)+'</span>'+(g.note?'<span class="x-meta">'+esc(g.note)+'</span>':'')+'<span class="x-more">'+(g.pack?'<button class="x-btn x-p" data-go="pack" data-p="'+g.pack+'">See the games</button>':canOpen(g)?'<button class="x-btn x-p" data-open="game" data-i="'+i+'">Play it ▶</button>':'')+'</span></div>'; }).join('')+'</div>'; }
+ function featCards(list){ return '<div class="x-cards">'+list.map(function(f){ var i=FEATS.indexOf(f);
+   return '<div class="x-card"><span class="x-ico" style="background:var(--soft)">'+f.ic+'</span><h3>'+esc(f.n)+'</h3><p>'+esc(f.d)+'</p>'+(f.note?'<span class="x-meta">'+esc(f.note)+'</span>':'')+'<span class="x-more">'+(canOpen(f)?'<button class="x-btn x-p" data-open="feat" data-i="'+i+'">Open it ▶</button>':'<span class="x-meta">Where: '+esc(f.where||'the staff screen')+'</span>')+'</span></div>'; }).join('')+'</div>'; }
+
+ /* ---------- a subject (the course catalog) ---------- */
+ function pageHead(crumbs,title,lead,facts,tabs){ return '<div class="x-ph"><div class="x-w"><div class="x-crumb">'+crumbs.map(function(c){ return c[1]?'<a '+c[1]+'>'+esc(c[0])+'</a>':esc(c[0]); }).join(' &nbsp;›&nbsp; ')+'</div><h1>'+title+'</h1>'+(lead?'<p class="x-lead">'+lead+'</p>':'')+(facts?'<div class="x-facts">'+facts+'</div>':'')+(tabs||'<div style="height:18px"></div>')+'</div></div>'; }
+ function factsOf(c){ return [[fmt(c.built),'lessons ready'],[fmt(c.r2),'new lessons'],[fmt(c.gm),'game lessons'],[fmt(c.ob+c.pr),'older or practice'],[fmt(c.pl),'not built yet']].filter(function(x,i){ return i<2||x[0]!=='0'; }).map(function(x){ return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'; }).join(''); }
+ function lessonRow(x,i,showWhere){ var s=S(x.s);
+  return '<li><span class="x-n" title="Step '+x.step+' on the '+esc(s.n)+' ladder">'+x.step+'</span><span class="x-t">'+skillTitle(x)+'<small>'+(showWhere===2?esc(topicName(x.t))+' · ':showWhere?esc(colName(s,x.L))+' · '+esc(topicName(x.t))+' · ':'')+'Lesson: “'+esc(x.n)+'” · '+esc(x.id)+'</small></span><span class="x-st"><i style="background:'+DOT[x.st]+'"></i>'+STX[x.st]+'</span><span class="x-ac"><button class="x-try" data-les="'+esc(x.id)+'">Open</button></span></li>'; }
+ function skillTitle(x){ return x.sk?'<b>'+esc(x.sk)+'</b>':'<b>'+esc(x.n)+'</b> <span class="x-nos">skill not written yet</span>'; }
+ /* the ladder: one list in climbing order, a heading at each new grade or level */
+ function ladder(list,showGrade){ var h='', lastL=null, s=list[0]&&S(list[0].s);
+  list.forEach(function(x){ if(showGrade&&x.L!==lastL){ if(lastL!==null) h+='</ul></div>'; var c=tally(list.filter(function(y){ return y.L===x.L; }));
+     h+='<div class="x-unit x-lad"><div class="x-ladh"><h3>'+esc(colName(s,x.L))+'</h3>'+meter(c)+'<small>'+c.n+' skills'+(c.pl?' · '+c.pl+' not built':'')+'</small></div><ul class="x-ls">'; lastL=x.L; }
+   h+=lessonRow(x,0,2); });
+  if(showGrade&&lastL!==null) h+='</ul></div>'; return showGrade?h:'<div class="x-unit"><ul class="x-ls">'+h+'</ul></div>'; }
+ function units(list,openAll){ var g=groups(list,'t'); return Object.keys(g).sort(function(a,b){ return (g[a][0].L-g[b][0].L)||topicName(a).localeCompare(topicName(b)); }).map(function(t){ var c=tally(g[t]);
+   return '<details class="x-unit"'+(openAll?' open':'')+'><summary><h3>'+esc(topicName(t))+'</h3>'+meter(c)+'<small>'+c.n+' lesson'+(c.n===1?'':'s')+(c.r2?' · '+c.r2+' new':'')+'</small></summary><ul class="x-ls">'+g[t].map(function(x,i){ return lessonRow(x,i); }).join('')+'</ul></details>'; }).join(''); }
+ function subjPage(k,L,t){ var s=S(k); if(!s) return home(); var all=lessons(k), list=all.filter(function(x){ return (!L||x.L===L)&&(!t||x.t===t); }), c=tally(list), Ls=levels(k);
+  var by=H.view.by||'';
+  var tabs='<div class="x-tabs">'+(t?'':'<button data-go="subj" data-s="'+k+'" class="'+(!L&&!by?'x-on':'')+'">Skill ladder</button><button data-go="subj" data-s="'+k+'" data-by="strand" class="'+(!L&&by==='strand'?'x-on':'')+'">By strand</button>'+Ls.map(function(l){ return '<button data-go="subj" data-s="'+k+'" data-l="'+l+'" class="'+(l===L?'x-on':'')+'">'+esc(s.g?(l===1?'Kindergarten':'Grade '+(l-1)):'Level '+l)+'</button>'; }).join(''))+'</div>';
+  if(t) tabs='<div class="x-tabs"><button data-go="subj" data-s="'+k+'">← All of '+esc(s.n)+'</button>'+topics(k).map(function(x){ return '<button data-go="subj" data-s="'+k+'" data-t="'+x+'" class="'+(x===t?'x-on':'')+'">'+esc(topicName(x))+'</button>'; }).join('')+'</div>';
+  var crumbs=[['Home','data-go="home"'],[s.n,L||t?'data-go="subj" data-s="'+k+'"':'']].concat(L?[[colName(s,L),'']]:[]).concat(t?[[topicName(t),'']]:[]);
+  var h=pageHead(crumbs,ico(s)+' '+esc(s.n)+(L?' <span style="color:var(--mut);font-weight:400">· '+esc(colName(s,L))+'</span>':'')+(t?' <span style="color:var(--mut);font-weight:400">· '+esc(topicName(t))+'</span>':''),esc(LOOK[k][1]),factsOf(c),tabs);
+  h+='<div class="x-w x-body">';
+  if(t) { h+=ladderNote(list)+legend()+(list.length?ladder(list,true):'<div class="x-empty">Nothing here yet.</div>'); return h+'</div>'; }
+  if(L){ h+=ladderNote(list)+legend()+(list.length?ladder(list,false):'<div class="x-empty">Nothing here yet.</div>'); return h+'</div>'; }
+  if(by==='strand'){ h+='<p class="x-lad-p">Each strand is one skill climbing through the grades. Open a strand to see every step in order.</p>'+legend()+strands(all); return h+'</div>'; }
+  h+=ladderNote(all)+legend()+ladder(all,true); return h+'</div>';
+  /* (older overview: one card per grade, with its topics) */
+  h+='<div class="x-grid2">'+Ls.map(function(l){ var a=all.filter(function(x){ return x.L===l; }), cc=tally(a), T=groups(a,'t');
+   return '<button class="x-card" data-go="subj" data-s="'+k+'" data-l="'+l+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%"><h3>'+esc(s.g?gName(l):'Level '+l)+'</h3>'+meter(cc)+'</div><span class="x-meta">'+cc.built+' lessons ready'+(cc.r2?' · '+cc.r2+' new':'')+(cc.pl?' · '+cc.pl+' not built':'')+'</span><p>'+Object.keys(T).map(function(x){ return esc(topicName(x)); }).join(' · ')+'</p><span class="x-more">See the '+a.length+' lessons →</span></button>'; }).join('')+'</div>';
+  return h+'</div>'; }
+ function ladderNote(list){ var miss=list.filter(function(x){ return !x.sk; }).length;
+  return '<p class="x-lad-p">Every skill in climbing order: each step builds on the one before it. The number is the step on the ladder.'+(miss?' <b>'+miss+' of '+list.length+'</b> skills have no plain-words skill written yet.':'')+'</p>'; }
+ function strands(all){ var g=groups(all,'t'); return Object.keys(g).sort(function(a,b){ return topicName(a).localeCompare(topicName(b)); }).map(function(t){ var c=tally(g[t]), Ls=g[t].map(function(x){ return x.L; });
+   return '<details class="x-unit"><summary><h3>'+esc(topicName(t))+'</h3>'+meter(c)+'<small>'+c.n+' steps · '+esc(colName(S(g[t][0].s),Math.min.apply(null,Ls)))+' to '+esc(colName(S(g[t][0].s),Math.max.apply(null,Ls)))+'</small></summary><ul class="x-ls">'+g[t].map(function(x){ return lessonRow(x,0,true); }).join('')+'</ul></details>'; }).join(''); }
+ function legend(){ return '<div class="x-key">'+['r2','nf','gm','ob','pr','pl'].map(function(k){ return '<span><i style="background:'+DOT[k]+'"></i>'+STX[k]+'</span>'; }).join('')+'</div>'; }
+
+ /* ---------- a grade ---------- */
+ function gradePage(L){ var nm=gName(L), gl=H.ix.all.filter(function(x){ return x.L===L&&S(x.s).g; }), c=tally(gl);
+  var tabs='<div class="x-tabs">'+[1,2,3,4,5,6,7,8,9].map(function(l){ return '<button data-go="grade" data-l="'+l+'" class="'+(l===L?'x-on':'')+'">'+gName(l)+'</button>'; }).join('')+'</div>';
+  var h=pageHead([['Home','data-go="home"'],['Grades','data-go="grades"'],[nm,'']],esc(nm),'Everything a boy in '+esc(nm)+' can learn here, subject by subject, and the games for his grade.',factsOf(c),tabs)+'<div class="x-w x-body">';
+  h+='<div class="x-grid2">'+SUBJ.filter(function(s){ return s.g; }).map(function(s){ var a=lessons(s.k,L); if(!a.length) return ''; var cc=tally(a), T=groups(a,'t');
+   return '<button class="x-card" data-go="subj" data-s="'+s.k+'" data-l="'+L+'"><div style="display:flex;align-items:center;gap:12px;width:100%">'+ico(s)+'<div style="flex:1"><h3>'+esc(s.n)+'</h3><span class="x-meta">'+cc.built+' lessons'+(cc.r2?' · '+cc.r2+' new':'')+'</span></div>'+meter(cc)+'</div><p>'+Object.keys(T).map(function(x){ return esc(topicName(x)); }).join(' · ')+'</p><span class="x-more">See the lessons →</span></button>'; }).join('')+'</div>';
+  var ks=SUBJ.filter(function(s){ return !s.g&&lessons(s.k,L).length; });
+  if(ks.length) h+='<h2 style="font:800 24px Georgia,serif;margin:36px 0 6px">Limudei Kodesh, skills and electives</h2><p style="color:var(--mut);margin:0 0 16px">These go by level, not grade. Level '+L+' is shown here.</p><div class="x-grid2">'+ks.map(function(s){ var a=lessons(s.k,L), cc=tally(a); return '<button class="x-card" data-go="subj" data-s="'+s.k+'" data-l="'+L+'"><div style="display:flex;align-items:center;gap:12px">'+ico(s)+'<div style="flex:1"><h3>'+esc(s.n)+'</h3><span class="x-meta">Level '+L+' · '+cc.built+' lessons</span></div>'+meter(cc)+'</div></button>'; }).join('')+'</div>';
+  var gg=GAMES.filter(function(g){ return !g.L||g.L.indexOf(L)>=0; }); if(gg.length) h+='<h2 style="font:800 24px Georgia,serif;margin:36px 0 16px">Games for '+esc(nm)+'</h2>'+gameCards(gg);
+  return h+'</div>'; }
+ function gradesPage(){ return pageHead([['Home','data-go="home"'],['Grades','']],'Grades','Pick a grade to see every subject and game for a boy in that grade.')+'<div class="x-w x-body"><div class="x-tiles">'+[1,2,3,4,5,6,7,8,9].map(function(L){ var n=tally(H.ix.all.filter(function(x){ return x.L===L&&S(x.s).g; })).built; return '<button class="x-tile" data-go="grade" data-l="'+L+'"><b>'+gShort(L)+'</b><span>'+gName(L)+'</span><span>'+n+' lessons</span></button>'; }).join('')+'</div></div>'; }
+
+ /* ---------- games, game shelves, features ---------- */
+ function gamesAll(f){ var cats=Object.keys(groups(GAMES,'topic')), list=GAMES.filter(function(g){ return !f||g.topic===f; });
+  return pageHead([['Home','data-go="home"'],['Games','']],'🎮 Games','Every game in the app. Play any of them as a made-up boy: nothing is saved.')+'<div class="x-w x-body"><div class="x-pills"><button data-go="gamesall" class="'+(!f?'x-on':'')+'">All</button>'+cats.map(function(k){ return '<button data-go="gamesall" data-f="'+esc(k)+'" class="'+(f===k?'x-on':'')+'">'+esc(k)+'</button>'; }).join('')+'</div>'+gameCards(list)+'</div>'; }
+ function packPage(k){ var p=PACKS.filter(function(x){ return x[0]===k; })[0]||[k,k]; var L=packList(k);
+  return pageHead([['Home','data-go="home"'],['Games','data-go="gamesall"'],[p[1],'']],'🎮 '+esc(p[1]),L.length+' game lessons. Each one teaches a single skill.')+'<div class="x-w x-body"><div class="x-unit"><ul class="x-ls">'+L.map(function(x,i){ return '<li><span class="x-n">'+(i+1)+'</span><span class="x-t"><b>'+esc(x[1])+'</b><small>'+esc(x[0])+'</small></span><span class="x-ac"><button class="x-try" data-pk="'+esc(k)+'" data-id="'+esc(x[0])+'">Play ▶</button></span></li>'; }).join('')+'</ul></div></div>'; }
+ function gamePage(i){ var g=GAMES[i]; return pageHead([['Home','data-go="home"'],['Games','data-go="gamesall"'],[g.n,'']],g.ic+' '+esc(g.n),esc(g.d))+'<div class="x-w x-body">'+gameCards([g])+'<h2 style="font:800 22px Georgia,serif;margin:32px 0 14px">More '+esc(g.topic.toLowerCase())+'</h2>'+gameCards(GAMES.filter(function(x,j){ return j!==i&&x.topic===g.topic; }))+'</div>'; }
+ function featsAll(){ var g=groups(FEATS,'grp'); return pageHead([['Home','data-go="home"'],['Parents & Teachers','']],'Parents, teachers and schools','Everything else the app does, for boys, staff and families.')+'<div class="x-w x-body">'+Object.keys(g).map(function(k){ return '<h2 style="font:800 22px Georgia,serif;margin:8px 0 14px">'+esc(k)+'</h2>'+featCards(g[k])+'<div style="height:28px"></div>'; }).join('')+'</div>'; }
+ function featPage(i){ var f=FEATS[i]; return pageHead([['Home','data-go="home"'],['Parents & Teachers','data-go="featsall"'],[f.n,'']],f.ic+' '+esc(f.n),esc(f.d))+'<div class="x-w x-body">'+featCards([f])+'</div>'; }
+
+ /* ---------- curriculum review (staff) ---------- */
+ function key(){ return '<div class="x-key"><span><i style="background:#1F8A4C"></i>Mostly ready</span><span><i style="background:#9FD8B3"></i>Some ready</span><span><i style="background:#F4CF7A"></i>Only older lessons or practice</span><span><i style="background:#F2A3A3"></i>Nothing a boy can play</span></div>'; }
+ function cover(subs,cols){ var g=subs[0]&&subs[0].g; if(!cols){ var mx=0; subs.forEach(function(s){ levels(s.k).forEach(function(l){ if(l>mx) mx=l; }); }); cols=[]; for(var i=1;i<=Math.min(mx,13);i++) cols.push(i); }
+  return '<div class="x-tw"><table class="x-cv"><thead><tr><th>Subject</th>'+cols.map(function(L){ return '<th>'+(g?gShort(L):'L'+L)+'</th>'; }).join('')+'<th>Total</th></tr></thead><tbody>'+subs.map(function(s){ var all=tally(lessons(s.k));
+   return '<tr><td><a data-go="subj" data-s="'+s.k+'" style="color:var(--ink);font-weight:700">'+s.ic+'&nbsp; '+esc(s.n)+'</a></td>'+cols.map(function(L){ var c=tally(lessons(s.k,L)); if(!c.n) return '<td><span class="x-cn">·</span></td>';
+    return '<td><button class="x-cell '+'x-'+shade(c)+'" data-go="subj" data-s="'+s.k+'" data-l="'+L+'" title="'+esc(s.n+', '+colName(s,L)+': '+sumTxt(c))+'">'+c.built+'<small>'+c.good+' ready</small></button></td>'; }).join('')+'<td><b>'+all.built+'</b> / '+all.n+'</td></tr>'; }).join('')+'</tbody></table></div>'; }
+ function reviewPage(){ var out=[];
+  SUBJ.forEach(function(s){ levels(s.k).forEach(function(L){ var c=tally(lessons(s.k,L)); if(!c.n) return; var need=c.n-c.r2-c.gm; if(need<=0) return; out.push({s:s,L:L,c:c,need:need,sh:shade(c)}); }); });
+  var rank={c0:0,c1:1,c2:2,c3:3}; out.sort(function(a,b){ return (rank[a.sh]-rank[b.sh])||((a.s.g?0:1)-(b.s.g?0:1))||(b.need-a.need); });
+  var A=tally(H.ix.all);
+  var h=pageHead([['Home','data-go="home"'],['Curriculum review','']],'Curriculum review','What we have, what we do not have yet, and where to work next. Every square opens its lessons.',factsOf(A));
+  h+='<div class="x-w x-body"><div class="x-note"><b>For the team.</b> To take a unit, claim its row on docs/lesson-redesign/BOARD.md (one row = one unit). "Ready" means a new-shape lesson or a full game lesson.</div>';
+  h+='<h2 style="font:800 24px Georgia,serif;margin:6px 0 12px">General studies, by grade</h2>'+key()+cover(SUBJ.filter(function(s){ return s.g; }),[1,2,3,4,5,6,7,8,9]);
+  h+='<h2 style="font:800 24px Georgia,serif;margin:36px 0 12px">Limudei Kodesh, skills and electives, by level</h2>'+cover(SUBJ.filter(function(s){ return !s.g; }),null);
+  h+='<h2 style="font:800 24px Georgia,serif;margin:36px 0 6px">What is thin, thinnest first</h2><p style="color:var(--mut);margin:0 0 16px">'+out.length+' subject-and-grade spots still need work.</p>'+out.map(function(x){ var c=x.c;
+   return '<div class="x-thin"><span class="x-cell '+'x-'+x.sh+'">'+c.built+'<small>of '+c.n+'</small></span><h4>'+x.s.ic+' '+esc(x.s.n)+' · '+esc(colName(x.s,x.L))+'</h4><p>'+[c.pl?c.pl+' not built':'',c.pr?c.pr+' practice only':'',c.ob?c.ob+' older lessons':'',c.nf?c.nf+' Round 1 to redo':''].filter(Boolean).join(' · ')+'</p><a data-go="subj" data-s="'+x.s.k+'" data-l="'+x.L+'">See them →</a></div>'; }).join('')+'</div>';
+  return h; }
+
+ /* ---------- search ---------- */
+ function searchPage(q){ var w=q.toLowerCase(), A=H.ix.all.filter(function(x){ return (x.n+' '+x.id+' '+topicName(x.t)+' '+S(x.s).n).toLowerCase().indexOf(w)>=0; });
+  var G=GAMES.filter(function(g){ return (g.n+' '+g.d+' '+g.topic).toLowerCase().indexOf(w)>=0; }), F=FEATS.filter(function(g){ return (g.n+' '+g.d+' '+g.grp).toLowerCase().indexOf(w)>=0; });
+  var h=pageHead([['Home','data-go="home"'],['Search','']],'Results for “'+esc(q)+'”',A.length+' lessons · '+G.length+' games · '+F.length+' features')+'<div class="x-w x-body">';
+  if(G.length) h+='<h2 style="font:800 22px Georgia,serif;margin:0 0 14px">Games</h2>'+gameCards(G)+'<div style="height:26px"></div>';
+  if(F.length) h+='<h2 style="font:800 22px Georgia,serif;margin:0 0 14px">Features</h2>'+featCards(F)+'<div style="height:26px"></div>';
+  if(A.length){ var g=groups(A.slice(0,300),'s'); h+=Object.keys(g).map(function(k){ var s=S(k); return '<details class="x-unit" open><summary><h3>'+s.ic+' '+esc(s.n)+'</h3><small>'+g[k].length+'</small></summary><ul class="x-ls">'+g[k].map(function(x,i){ return lessonRow(x,i,true); }).join('')+'</ul></details>'; }).join('')+(A.length>300?'<p style="color:var(--mut)">Showing the first 300. Type more to narrow it.</p>':''); }
+  if(!A.length&&!G.length&&!F.length) h+='<div class="x-empty">Nothing matches.</div>';
+  return h+'</div>'; }
+
+ function footer(){ return '<footer class="x-ft"><div class="x-w"><div class="x-cols"><div><div class="x-logo" style="color:#fff"><i>T</i><span>Tashbar Learning</span></div><p style="margin:12px 0 0;max-width:300px">Learning that meets every boy where he is. A staff preview of everything in the app.</p></div>'
+  +'<div class="x-col"><h5>Grades</h5>'+[1,2,3,4,5,6,7,8,9].map(function(L){ return lk(gName(L),'data-go="grade" data-l="'+L+'"'); }).join('')+'</div>'
+  +'<div class="x-col"><h5>Subjects</h5>'+SUBJ.filter(function(s){ return s.m==='gs'; }).map(function(s){ return lk(s.n,'data-go="subj" data-s="'+s.k+'"'); }).join('')+'</div>'
+  +'<div class="x-col"><h5>Kodesh & more</h5>'+SUBJ.filter(function(s){ return s.m!=='gs'; }).map(function(s){ return lk(s.n,'data-go="subj" data-s="'+s.k+'"'); }).join('')+'</div>'
+  +'<div class="x-col"><h5>Explore</h5>'+lk('Games','data-go="gamesall"')+lk('Parents & teachers','data-go="featsall"')+lk('Curriculum review','data-go="review"')+lk('Question list (old view)','data-list="1"')+lk('Back to the staff screen','data-staff="1"')+'</div></div>'
+  +'<div class="x-bot">Tashbar Learning · Staff preview, not public · Everything here plays in a safe preview: nothing is saved and no money moves.</div></div></footer>'; }
+
+ function render(){ if(!H.ix) return; var v=H.view, h='';
+  if(H.q) h=searchPage(H.q);
+  else if(v.v==='subj') h=subjPage(v.s,v.l,v.t);
+  else if(v.v==='grade') h=gradePage(v.l);
+  else if(v.v==='grades') h=gradesPage();
+  else if(v.v==='gamesall') h=gamesAll(v.f);
+  else if(v.v==='game') h=gamePage(v.i);
+  else if(v.v==='pack') h=packPage(v.p);
+  else if(v.v==='featsall') h=featsAll();
+  else if(v.v==='feat') h=featPage(v.i);
+  else if(v.v==='review') h=reviewPage();
+  else h=home();
+  $('hbM').innerHTML=h+footer(); $('hbM').scrollTop=0; nav(); }
+ function go(v){ panelClose(); H.view=v; H.menu=null; H.q=''; $('hbQ').value=''; render(); }
+
+ /* ---------- one lesson: a side panel with what it is and every way to open it ---------- */
+ function lessonPanel(id){ var x=H.ix.all.filter(function(y){ return y.id===id; })[0]; if(!x) return; var s=S(x.s);
+  var ch=[]; if(x.st!=='pl'){ ch.push(['▶','Try it as a boy','The whole lesson, exactly as he sees it. Nothing is saved.','data-kid']); ch.push(['🔍','See every screen','Screen by screen, with the answers.','data-fb']); }
+  if(x.pk) ch.push(['🎮','Play the game','The game lesson for this skill.','data-pk="'+x.pk+'" data-id']);
+  $('hbDr').innerHTML='<div class="x-drp"><button class="x-drx" data-drx="1">Close ✕</button><div class="x-eyebrow" style="color:var(--pri)">'+esc(s.n)+' · '+esc(colName(s,x.L))+' · Step '+x.step+'</div><h2>'+esc(x.sk||x.n)+'</h2>'
+   +'<dl class="x-dl"><dt>Lesson name</dt><dd>“'+esc(x.n)+'”</dd><dt>Strand</dt><dd>'+esc(topicName(x.t))+'</dd>'+nb(x,-1,'Builds on')+nb(x,1,'Leads to')+'<dt>Status</dt><dd><span class="x-st"><i style="background:'+DOT[x.st]+'"></i>'+STX[x.st]+'</span></dd><dt>Teacher Time</dt><dd>'+(x.tt?'Yes':'No')+'</dd><dt>Skill id</dt><dd style="font-weight:400;color:var(--mut)">'+esc(x.id)+'</dd></dl>'
+   +(ch.length?'<div class="x-ch">'+ch.map(function(c){ return '<button class="x-chb" '+c[3]+'="'+esc(x.id)+'"><i>'+c[0]+'</i><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></button>'; }).join('')+'</div>':'<p style="color:var(--mut)">This skill is planned. Its lesson is not built yet.</p>')+'</div>';
+  $('hbDr').className='x-dr x-on'; }
+ /* the step before and after this one: first on the same strand, else on the subject ladder */
+ function nb(x,d,lab){ var sub=H.ix.all.filter(function(y){ return y.s===x.s; }), str=sub.filter(function(y){ return y.t===x.t; }), i=str.indexOf(x), y=str[i+d];
+  if(!y){ var j=sub.indexOf(x); y=sub[j+d]; } if(!y) return '';
+  return '<dt>'+lab+'</dt><dd><a data-les="'+esc(y.id)+'">'+esc(y.sk||y.n)+'</a> <span style="color:var(--mut);font-weight:400">('+esc(colName(S(y.s),y.L))+')</span></dd>'; }
+ function panelClose(){ $('hbDr').className='x-dr'; }
+ /* ---------- opening things ---------- */
+ function resolve(path){ try{ return String(path).split('.').reduce(function(o,k){ return o==null?undefined:o[k]; },window); }catch(e){ return undefined; } }
+ function canOpen(g){ return !!(g&&g.open&&g.open.some(function(f){ return typeof resolve(f)==='function'; })); }
+ function openThing(g){ var name=null; (g.open||[]).some(function(f){ if(typeof resolve(f)==='function'){ name=f; return true; } return false; }); if(!name){ alert('This one opens from its own place in the app.'); return; }
+  try{ window.TL_CP.asKid(); var before=lastKids(); var ctx=name.split('.').slice(0,-1).join('.'); resolve(name).apply(ctx?resolve(ctx):window,g.args||[]); watch(before); }
+  catch(e){ alert('Could not open it here: '+e.message); try{ window.TL_CP.staff(); }catch(x){} } }
+
+ /* a game or place opens as its own layer on the page. Before the next one opens, the last one's layers are closed; when a layer
+    closes itself (its own Done or X), the hub comes back. */
+ function layers(){ var out=[]; [].forEach.call(document.body.querySelectorAll('body > *, body > * > *'),function(e){ if(/^(hub|cp|cpBack|cpF|pkBar|tlcash|tlms-fx)$/.test(e.id)) return; try{ var cs=getComputedStyle(e); if(cs.position==='fixed'&&cs.display!=='none'&&cs.visibility!=='hidden'&&e.offsetWidth>200&&(parseInt(cs.zIndex)||0)>=100) out.push(e); }catch(x){} }); return out; }
+ function lastKids(){ (H.left||[]).forEach(function(e){ try{ if(document.body.contains(e)) e.style.display='none'; }catch(x){} }); H.left=[]; return layers(); }
+ function backOn(){ var k=$('cpBack'), hub=$('hub'); if(k&&hub&&hub.style.display==='none'){ k.style.display='block'; k.textContent='← Back to Tashbar Learning'; } }
+ function watch(before){ setTimeout(backOn,300); setTimeout(backOn,1200); setTimeout(function(){ var added=layers().filter(function(e){ return before.indexOf(e)<0; }); H.left=added; if(!added.length) return;
+   var t=setInterval(function(){ var hub=$('hub'); if(hub&&hub.style.display!=='none'){ clearInterval(t); return; }
+    if(added.every(function(e){ try{ return !document.body.contains(e)||getComputedStyle(e).display==='none'||getComputedStyle(e).visibility==='hidden'; }catch(x){ return true; } })){ clearInterval(t); try{ window.TL_CP.staff(); }catch(x){} } },400); },500); }
+ /* ---------- clicks ---------- */
+ document.addEventListener('click',function(e){ var hub=$('hub'); if(!hub||hub.style.display==='none'||!hub.contains(e.target)) return;
+  if(e.target.id==='hbDr'){ panelClose(); return; }
+  var b=e.target.closest('[data-hm],[data-go],[data-kid],[data-fb],[data-open],[data-pk],[data-list],[data-staff],[data-les],[data-drx]');
+  if(!b){ if(H.menu&&!e.target.closest('#hbMM')){ H.menu=null; nav(); } return; }
+  e.preventDefault();
+  if(b.hasAttribute('data-hm')){ var m=b.getAttribute('data-hm'); if(m==='review'){ go({v:'review'}); return; } H.menu=H.menu===m?null:m; nav(); return; }
+  if(b.hasAttribute('data-les')){ lessonPanel(b.getAttribute('data-les')); return; }
+  if(b.hasAttribute('data-drx')){ panelClose(); return; }
+  if(b.closest('#hbDr')) panelClose();
+  if(b.hasAttribute('data-staff')){ toStaff(); return; }
+  if(b.hasAttribute('data-list')){ $('hub').style.display='none'; return; }
+  if(b.hasAttribute('data-kid')){ H.menu=null; nav(); lastKids(); window.TL_CP.kid(b.getAttribute('data-kid')); setTimeout(backOn,300); return; }
+  if(b.hasAttribute('data-fb')){ window.TL_CP.flip(b.getAttribute('data-fb')); return; }
+  if(b.hasAttribute('data-pk')){ var P=window[b.getAttribute('data-pk')]; if(!P||!P.open){ alert('This game is not loaded here.'); return; } try{ window.TL_CP.asKid(); var before=lastKids(); P.open(b.getAttribute('data-id')); watch(before); }catch(x){ alert('Could not open it here: '+x.message); try{ window.TL_CP.staff(); }catch(y){} } return; }
+  if(b.hasAttribute('data-open')){ var src=b.getAttribute('data-open')==='game'?GAMES:FEATS; openThing(src[Number(b.getAttribute('data-i'))]); return; }
+  var v={v:b.getAttribute('data-go')}; if(b.dataset.s) v.s=b.dataset.s; if(b.dataset.l) v.l=Number(b.dataset.l); if(b.dataset.t) v.t=b.dataset.t; if(b.dataset.i) v.i=Number(b.dataset.i); if(b.dataset.p) v.p=b.dataset.p; if(b.dataset.f) v.f=b.dataset.f; if(b.dataset.by) v.by=b.dataset.by;
+  go(v); });
+ document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if($('hbDr').className.indexOf('x-on')>=0) return panelClose(); if(H.menu){ H.menu=null; nav(); } });
+ var qt=null; $('hbQ').addEventListener('input',function(){ clearTimeout(qt); qt=setTimeout(function(){ H.q=$('hbQ').value.trim(); H.menu=null; render(); },300); });
+ function toStaff(){ var u=H.data&&H.data.url; var to=function(x){ window.open(x+'?sg=1','_top'); }; if(u) to(u); else call('msAppUrl').then(to); };
+
+ /* ---------- start ---------- */
+ function denied(msg){ $('hbM').innerHTML='<div class="x-empty"><h2>Staff only</h2><p>'+esc(msg||'Please sign in with your staff code first, then open the Tashbar Hub from the staff screen.')+'</p></div>'; }
+ /* the lessons arrive in pieces after the page opens (Speed.js); wait until the last piece (K1Only) ran, or the lesson count stops growing */
+ function obN(){ try{ return Object.keys(window.ONE_BITE||{}).length; }catch(e){ return 0; } }
+ function boot(n,last,same){ var B=bank(), k=obN(), ok=B&&Object.keys(B).length>200&&window.TL_TB&&window.TL_CP;
+  same=(k===last)?(same||0)+1:0;
+  if(ok&&(window.K1O||(k>0&&same>=10))){ build(); render(); H.ready=true; return; }
+  if(n>240){ if(B){ build(); render(); H.ready=true; } return; } setTimeout(function(){ boot(n+1,k,same); },500); }
+ function syncBody(){ try{ var on=$('hub').style.display!=='none'; document.body.classList.toggle('hb-on',on); if(on&&$('cpBack')) $('cpBack').textContent='← Back to staff view'; }catch(e){} }
+ try{ new MutationObserver(syncBody).observe($('hub'),{attributes:true,attributeFilter:['style']}); }catch(e){}
+ function open(){ $('hub').style.display='flex'; if(H.data) return; var s=sess(); if(!s||s.role!=='staff'||!s.token) return denied();
+  call('hubData',s.token).then(function(r){ H.data=r||{}; boot(0); }).catch(function(e){ denied(e); }); }
+ window.TL_HUB={ open:open, index:function(){ return H.ix; }, layers:function(){ return (H.left||[]).map(function(e){ return e.tagName+'#'+e.id+'.'+String(e.className).slice(0,30); }); } };
+ function auto(){ try{ if(/[?&]hub=1(&|$)/.test(location.search)) return open(); google.script.url.getLocation(function(l){ if(l&&l.parameter&&l.parameter.hub==='1') open(); }); }catch(e){} }
+ auto();
+})();
+</script>

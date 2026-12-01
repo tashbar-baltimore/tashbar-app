@@ -333,7 +333,7 @@ function acSelfTest() { return { schools: acSchools_().length, parents: acParent
    server call (save, money, progress) is answered on the page itself and never sent. Staff only (cpLoad checks the session). ---------- */
 function cpPrelude_() {
   return '<script>(function(){ try{ var g=window.google&&google.script; if(!g) return; var real=g.run;' +
-    ' var ALLOW={msQuestTools:1,msQuestToolsGet:1,msQuestToolsParts:1,msAppUrl:1,cpLoad:1,cgSync:1,cgReview:1};' +
+    ' var ALLOW={msQuestTools:1,msQuestToolsGet:1,msQuestToolsParts:1,msAppUrl:1,cpLoad:1,hubData:1,cgSync:1,cgReview:1};' +
     ' function mk(){ var s=null,f=null,u=null,p=new Proxy({}, {get:function(t,k){' +
     '  if(k==="withSuccessHandler") return function(fn){ s=fn; return p; }; if(k==="withFailureHandler") return function(fn){ f=fn; return p; }; if(k==="withUserObject") return function(o){ u=o; return p; };' +
     '  if(ALLOW[k]) return function(){ var r=real; if(s) r=r.withSuccessHandler(s); if(f) r=r.withFailureHandler(f); if(u!==null) r=r.withUserObject(u); return r[k].apply(r,arguments); };' +
@@ -346,11 +346,19 @@ function cpPage_() {
   try { add = HtmlService.createHtmlOutputFromFile('CurriculumPreview').getContent(); } catch (e) {}
   try { add += HtmlService.createHtmlOutputFromFile('CurriculumGuide').getContent(); } catch (e) {}   /* v243 takeover2: Curriculum Guide overview, coverage, What's new, review status (server: CurriculumReview.js) */
   try { add += HtmlService.createHtmlOutputFromFile('CgIntent').getContent(); } catch (e) {}   /* v349 cloud builder 1: esti1@ TL_CG_INTENT1+2, staff-only TL_INTENT + TL_METHOD data for the Curriculum Guide */
-  try { add += HtmlService.createHtmlOutputFromFile('PreviewKid').getContent(); } catch (e) {}   /* v266 takeover3: split screen, click a lesson and see the real kid screen */
+  try { add += HtmlService.createHtmlOutputFromFile('PreviewKid').getContent(); } catch (e) {}
+  try { add += HtmlService.createHtmlOutputFromFile('StaffHub').getContent(); } catch (e) {}   /* HoS 2026-12-01: the Tashbar Hub, staff review panel (opens on ?cp=1&hub=1, or the Hub button in the preview) */   /* v266 takeover3: split screen, click a lesson and see the real kid screen */
   try { add += '<script>window.TL_PREVIEW_MAP=' + JSON.stringify(kmDemoMap_()).replace(/</g, '\\u003c') + ';</script>'; } catch (e) {}   /* the made-up preview boy's map (KidMap.js), so the preview shows the new map home */
   var h = page.indexOf('<head>'); page = h < 0 ? cpPrelude_() + page : page.slice(0, h + 6) + cpPrelude_() + page.slice(h + 6);
   var i = page.lastIndexOf('</body>'); page = i < 0 ? page + add : page.slice(0, i) + add + page.slice(i);
   return HtmlService.createHtmlOutput(tlSound_(tlTheme_(page, 'boy'))).setTitle('Tashbar Learning · Curriculum Preview')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.DEFAULT);
 }
+/* TASHBAR HUB (HoS 2026-12-01): a staff-only review panel over the Curriculum Preview (StaffHub.html, ?cp=1&hub=1).
+   hubData gives the PLANNED skill list (the ladders, with the Core Growth skills merged in), so the hub can show what is planned
+   but not built yet. Read-only; staff session required. */
+function hubData(token) { var s = sgStaff_(token); try { if (typeof coreMerge_ === 'function') coreMerge_(); } catch (e) {}
+  var lad = {}; try { Object.keys(CI_INDEX.lad || {}).forEach(function (k) { lad[k] = CI_INDEX.lad[k].map(function (x) { return [x[0], x[1], x[2] || '']; });   /* id, lesson name, the skill in plain words */ }); } catch (e) {}
+  var lk = {}; try { lk = CI_INDEX.lk || {}; } catch (e) {}
+  return { ok: true, name: (s.who && s.who.name) || 'Staff', url: ScriptApp.getService().getUrl(), lad: lad, lk: lk, built: (typeof CI_INDEX !== 'undefined' && CI_INDEX.built) || '' }; }
 function cpLoad(token) { var s = sgStaff_(token); return { ok: true, name: (s.who && s.who.name) || 'Staff', url: ScriptApp.getService().getUrl() }; }
