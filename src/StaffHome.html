@@ -964,6 +964,9 @@ html body.skx-noemoji .skx-gen .syo .em{display:none}
 html body #sh-dlg .box .opt{background:#fff!important;border:1px solid var(--sk-line2)!important;border-radius:10px!important;box-shadow:none!important}
 html body #sh-dlg .box .opt:hover{background:#F9FAFB!important;border-color:var(--sk-line)!important}
 html body.skx-noemoji #sh-dlg .box .opt>i{display:none!important}
+html body #wt .wt-sk:focus{box-shadow:none!important;outline:0!important}html body #wt .wt-sk:focus-visible{outline:2px solid var(--sk-navy)!important;outline-offset:-2px}
+html body #sb .hd{background:#fff!important;color:var(--sk-ink)!important;border-bottom:1px solid var(--sk-line2)!important}html body #sb .hd *{color:var(--sk-ink)!important}
+html body #sb{background:var(--sk-bg)!important}html body #sb .new{border:2px dashed var(--sk-line)!important;background:#fff!important}html body #sb .new *{color:var(--sk-ink)!important}
 html body #giPg,html body #acPanel,html body #sb,html body #sh-dlg .box{border-radius:12px!important}
 /* His page */
 #sh-dlg.boyp{top:64px;background:var(--sk-bg)!important;padding:0!important;display:block!important;z-index:2147483000!important}
@@ -1053,7 +1056,7 @@ document.querySelectorAll('#app aside.drawer:not(.skx-dr),#giPg,#acPanel,#sb,#sh
  d.querySelectorAll('button,a.btn,a.go').forEach(b=>{ if(b.closest('.sxpick,.ycpick,.opt')||b.classList.contains('opt')||b.classList.contains('skx-btn')&&b.dataset.skx||b.classList.contains('skx-circ')||b.classList.contains('skx-pill')&&b.dataset.skx) return;
   const t=b.textContent.trim();
   if(b.matches('.x,[data-act=close],[aria-label=Close],[aria-label=close]')||/^[✕×✖]$/.test(t)){ b.classList.add('skx-circ'); b.textContent='✕'; return; }
-  if(b.matches('.chip,[role=tab],[aria-pressed]')){ b.classList.add('skx-pill'); if(b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true') b.classList.add('on'); words(b); return; }
+  if(b.matches('.chip,.acTab,[role=tab],[aria-pressed]')){ b.classList.add('skx-pill'); if(b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true') b.classList.add('on'); words(b); return; }
   b.classList.remove('big','a','b','c','q','ok','no','pri','primary','ghost'); b.classList.add('skx-btn'); words(b); }); });
 /* headings without emojis */
 document.querySelectorAll('h1,h2,h3').forEach(h=>{ if(h.dataset.skx) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); });
