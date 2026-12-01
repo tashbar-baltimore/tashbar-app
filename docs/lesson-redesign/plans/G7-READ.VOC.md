@@ -44,3 +44,36 @@ This unit's "How to do it" boxes (HOW in the unit file) are LOCKED: a later pack
 - Review round 1 (independent reviewer): .03 and .04 edits were rebuilt as real decisions; every review Try it now only sets the task (the rule is in its help); .02 loquacious write lost its traps (they refused "the opposite of silent"); the STOCK help no longer gives the DRAFT answer.
 - Quality gate (`tests/lib/obquality.js`, QUALITY_V5=1, on the kid page): 0 fails for the four lessons. OBK.err: no errors.
 - As a boy (`tools/lesson-redesign/audit.js`, 1366x768 and 390x844): all four mastered, 0 page errors.
+
+## Batch 2 (.05, .06, .07, .08)
+
+Unit-wide counts after batch 2: "Who's right?" in .01, .03, .05, .07 (4 of 8, never two in a row); the organizer in .01, .05, .06, .07 (4 of 8); one "What's wrong?" opening (.08); one lesson with a flow other than `explicit` (.08, `case`). No Show me question needed a fix: all 24 check and re-teach questions are tap questions whose right answer is taught, and each has its own HOW box keyed to its exact text.
+
+### READ.VOC.L08.05 Allusions
+- SKILL: I can explain an allusion to a famous story.
+- BUILDS ON: figurative language, READ.VOC.L08.01 (an allusion is another line that does not mean what it says).
+- READY WHEN: he spots the famous name, remembers the story and says what it is known for: Dovid and Golyas (a small side facing a huge one), the patience of Hillel, an ark-sized project (a huge job that takes years), a coat of many colors. The checks: the tiny Beacon against the biggest paper (Dovid and Golyas), Akiva answering twenty times calmly (Hillel), a summer-long model of the Beis Hamikdash (ark-sized). Re-teach: what an allusion is; Eli's scarf (very colorful); who beat Golyas with a sling and a stone (Dovid).
+- Screens: opening (Coach Gold: "A Dovid and Golyas match!", a baseball glove) · REVIEW write: "The sun smiled down on our picnic." Name the kind (the rule is in the help) · I DO: the three steps on "a Dovid and Golyas match" (sheep: Dovid was a shepherd boy; his sling and stone beat the giant) · WE DO storymap: the three other stories, each meaning under its allusion (the cards never name their slot; "a quick, easy job" is a trap card) · Who's right? "Rabbi Rosen has the patience of Hillel": his name is Hillel, or he is very patient? · teach it back · WE DO organizer chain: Shmuel's "My pencils are a coat of many colors" in four steps (the name is shown; a literal "keeps him warm" card is a trap) · YOU DO combine (the big moment): Gavriel's Beacon line, the town rebuilt the old shul in three years; he picks the allusion that fits and taps why (Noach's ark was a huge job that took years).
+- REBBE: review after live (Tanach stories, Hillel).
+
+### READ.VOC.L08.06 Refined, Polite, Respectful (denotation and connotation)
+- SKILL: I can choose words by their meaning and feeling.
+- BUILDS ON: connotation, positive, neutral and negative, READ.VOC.L07.05 ("Thrifty or Stingy?").
+- READY WHEN: he names the denotation (the dictionary meaning twin words share) and the connotation (the feeling), and picks a word for its job: praise for a tribute, a neutral word for a fair news report. The checks: crowd and mob share the denotation; determined for Zeidy's tribute; "said" in a neutral report. Re-teach: what connotation is; stuffy is negative; crowd and mob share the denotation.
+- Screens: opening (the siyum crowd: "A crowd filled the stadium" or "A mob filled the stadium": which sounds scarier?) · REVIEW storymap: aroma, smell, stench under positive, neutral, negative (Grade 6 words) · I DO: crowd and mob, step 1 the denotation, step 2 the connotation · WE DO organizer: twin words in a chart, each row one shared meaning (refined/stuffy, determined/stubborn, thrifty/stingy), praises or complains · WE DO write: "The mob swarmed the gym" again with neutral words · teach it back · YOU DO write: a birthday-card line that praises thrifty Zeidy (a word that complains is refused, "not stingy" is fine) · YOU DO edit (the big moment): Eli's Chanukah concert report; he fixes three loaded words (mob, bragged, screeched) and leaves the neutral ones (filled, walked).
+
+### READ.VOC.L08.07 Analogy Ladder
+- SKILL: I can solve synonym and antonym analogies.
+- BUILDS ON: part and whole analogies, READ.VOC.L07.07 (say the first pair as a sentence, then test the second).
+- READY WHEN: he says the first pair, names it (synonyms or antonyms), matches it in the second pair without falling for the opposite, and uses a known pair to unlock a new word. The checks: fragile/delicate, furious/angry; accept/refuse, arrive/leave; candid from "candid is to sneaky as generous is to stingy" (honest). Re-teach: what synonyms are; noisy/quiet, ancient/modern; huge/enormous, rapid/fast.
+- Screens: opening (Abba's Shabbos table riddle: hot is to cold as up is to ___) · REVIEW write: rung is to ladder as wheel is to ___ (any whole with wheels is right) · I DO: timid is to shy as brave is to ___ (courageous, not cowardly) · WE DO storymap: "Lethargic is to energetic as gloomy is to cheerful": the pair he knows, how they are related, so lethargic means tired and slow ("full of energy" is the trap) · Who's right? generous is to stingy as early is to soon or late · teach it back · WE DO organizer: Mendy's chart, relationship and answer for three rows (synonyms, antonyms, part and whole; "big" and "shove" are the traps) · YOU DO edit (the big moment): Mendy's homework, four analogies; he fixes the three where he picked the wrong relationship (foolish to clever, cruel to gentle, remain to go) and leaves "begin is to end as early is to late".
+
+### READ.VOC.L08.08 Academic Words 7 (the parts of an argument)
+- SKILL: I can name the four parts of an argument.
+- BUILDS ON: evidence and other academic words, READ.VOC.L07.08.
+- READY WHEN: he names a claim, evidence (relevant facts), reasoning ("This shows that...") and a counterclaim (the other side, named and answered). The checks: Mr. Gross's point is a counterclaim; "This shows that..." is reasoning; a blue carpet is not relevant to a longer kiddush. Re-teach: what evidence is; "This shows that..." starts reasoning; evidence that connects is relevant.
+- Flow `case` (Grades 6-8 may open with a real case): opening ("What's wrong?" Moshe's whole essay: "Our class should recycle." The end.) · REVIEW write: Eli's evidence that it rained (wet grass, puddles) · I DO: Moshe's essay fixed, part by part · WE DO sort: relevant or not relevant for "our class should recycle" · WE DO storymap: Shlomo's argument for a weekly Beacon, each line in its part (the lighthouse logo fits no part) · WE DO combine: answer the counterclaim with *but* · teach it back · YOU DO timeline (the big moment): Dovi's garden essay, six sentences in order on Claim, Evidence, Reasoning, Counterclaim and answer.
+
+## Batch 2 checks
+- Quality gate (`tests/lib/obquality.js`, QUALITY_V5=1, on the kid page): 0 fails for all eight lessons of the unit. OBK.err: no errors. Flows valid (OB.flowErr empty); today lines 7 to 9 words.
+- As a boy (`tools/lesson-redesign/audit.js`, 1366x768 and 390x844): all four mastered, 0 page errors.
