@@ -205,8 +205,7 @@ body.greeting .hud{ opacity:0; }
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
         o.type = 'sine'; o.frequency.value = f; o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.65); }); } catch (e) {} }
   window.KSPARKLE = sparkle;
-  addEventListener('keser-gems', function (e) { sparkle(); var p = document.getElementById('gemPop'); p.textContent = '+' + e.detail.gems; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
-    setTimeout(function () { p.classList.remove('on'); }, 1400); load(); });
+  addEventListener('keser-gems', function () { load(); });   /* the pop-up and its sound come from girl.js on every screen (M. Heinemann 2026-11-30) */
   load(); })();
 </script>
 <script type="module" src="world.js"></script>

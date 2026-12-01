@@ -54,7 +54,12 @@ module.exports = async (browser) => {
       if (girls.length !== 1 || girls[0].pending !== true || girls[0].last !== 'Made-up' || girls[0].house !== 'malchus') say('her records were not made as a new girl in her house');
       /* her work reaches her records */
       await pg.evaluate(() => { KGIRL.step('Shorashim · Group 1 practice', 'Find the shoresh', true); KGIRL.done('Shorashim · Group 1 practice'); });
-      await pg.waitForTimeout(3500);
+      await pg.waitForTimeout(150);
+      { const p = await pg.evaluate(() => { const e = document.querySelector('.k-gempop.on'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }); if (!/\+1 gem/.test(p)) say('a right answer does not pop up "+1 gem" at once (' + p + ')'); }
+      await snap('2b-gem-pop');
+      await pg.waitForTimeout(3350);
+      { const p = await pg.evaluate(() => { const e = document.querySelector('.k-gempop.on'); return e ? e.innerText.replace(/\s+/g, ' ') : ''; }); if (!/Lesson finished!.*\+10/.test(p)) say('a finished lesson does not pop up "Lesson finished! +10" (' + p + ')'); }
+      await snap('2c-lesson-pop');
       const steps = [...db.docs.entries()].filter(([k]) => k.indexOf('steps/') === 0).map(([, v]) => v);
       if (steps.length !== 2 || !steps.some(x => x.done) || steps[0].lesson !== 'Shorashim.Group-1-practice') say('her lab work did not reach her records (' + JSON.stringify(steps) + ')');
       if (!/^1[01]$/.test((await pg.textContent('#gemN')).trim())) say('her gem counter does not show the gems she just earned (' + (await pg.textContent('#gemN')) + ')');
