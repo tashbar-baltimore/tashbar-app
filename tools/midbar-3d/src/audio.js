@@ -41,6 +41,31 @@ export const AU = {
   wind(lvl) { if (!this.ctx) return; const c = this.ctx; if (!this.wn) { const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nz(2); s.loop = true; f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = 0.7; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(this.fx); s.start(); this.wn = { f, g }; }
     const t = c.currentTime; this.wn.g.gain.setTargetAtTime(0.01 + 0.14 * lvl * lvl, t, 0.3); this.wn.f.frequency.setTargetAtTime(380 + 900 * lvl + 120 * Math.sin(t * 0.7), t, 0.3); },
   windOff() { if (this.wn && this.ctx) this.wn.g.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2); },
+  /* the big moments' running sounds: the boulder's rumble, sand hissing under his feet on the dune slide, the waterfall's roar */
+  LOOPS: { rumble: ['lowpass', 150, 1.2], hiss: ['bandpass', 2800, 0.7], roar: ['bandpass', 650, 0.45] },
+  loop(name, vol) { if (!this.ctx) { if (!vol) return; this.init(); if (!this.ctx) return; } const c = this.ctx; this.lp = this.lp || {}; let L = this.lp[name];
+    if (!L) { if (!vol) return; const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), d = this.LOOPS[name]; s.buffer = this.nz(2); s.loop = true; f.type = d[0]; f.frequency.value = d[1]; f.Q.value = d[2]; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(this.fx); s.start(); L = this.lp[name] = { g }; }
+    L.g.gain.setTargetAtTime(vol || 0, c.currentTime, 0.25); },
+  loopsOff() { Object.keys(this.lp || {}).forEach((k) => this.loop(k, 0)); },
+  /* the boulder smashes at the end of the canyon */
+  crash() { this.noise(1.6, 'lowpass', 900, 60, 0.6); this.tone(55, 0, 0.9, 0.4); this.tone(38, 0.05, 1.2, 0.35); this.noise(0.5, 'bandpass', 2200, 600, 0.2, 0.08); },
+  /* into the pool */
+  splash() { this.noise(0.6, 'highpass', 1800, 5000, 0.3); this.noise(0.9, 'bandpass', 900, 300, 0.2, 0.05); [0, 1, 2, 3].forEach((i) => this.tone(500 + i * 170 + Math.random() * 80, 0.15 + i * 0.07, 0.12, 0.05, 'sine')); },
+  leap() { this.noise(0.5, 'bandpass', 600, 2400, 0.12); this.tone(330, 0, 0.3, 0.07, 'triangle'); this.tone(494, 0.08, 0.4, 0.06, 'triangle'); },
+  /* the right door on the night run blazes up */
+  blaze() { this.noise(0.9, 'highpass', 3000, 9000, 0.08); [523, 784, 1047, 1568, 2093].forEach((f, i) => this.tone(f, i * 0.05, 0.6, 0.1)); this.tone(98, 0, 0.6, 0.2); },
+  /* the Great Gate swings open: a deep groan of old wood and a low boom */
+  gateOpen() { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(60, t); o.frequency.linearRampToValueAtTime(95, t + 0.9); o.frequency.linearRampToValueAtTime(70, t + 1.4);
+    f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = 5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.09, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0005, t + 1.5); o.connect(f); f.connect(g); g.connect(this.fx); o.start(t); o.stop(t + 1.6);
+    this.tone(49, 0, 1.4, 0.3); this.noise(1.4, 'lowpass', 400, 80, 0.2); this.goldRush(); },
+  /* friends cheering: bright rising shouts and claps (no words) */
+  cheer() { for (let i = 0; i < 14; i++) this.noise(0.04, 'bandpass', 1500 + Math.random() * 900, 1200, 0.1, i * 0.09 + Math.random() * 0.04);
+    [0, 0.3].forEach((d) => { [392, 494, 587].forEach((f, i) => { if (!this.ctx) return; const c = this.ctx, t = c.currentTime + d + i * 0.02, o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * 1.5, t + 0.35);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.5); o.connect(g); g.connect(this.fx); o.start(t); o.stop(t + 0.55); }); }); },
+  /* water pouring into a jar: bubbles rising in pitch as it fills */
+  fill(k) { for (let i = 0; i < 9; i++) this.tone(260 + k * 60 + i * 45 + Math.random() * 30, i * 0.09, 0.08, 0.05, 'sine'); this.noise(0.9, 'bandpass', 900, 1400, 0.06); },
+  lantern() { [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, i * 0.09, 0.8, 0.1)); this.noise(0.8, 'highpass', 5000, 10000, 0.04, 0.1); },
+  cricket() { for (let i = 0; i < 3; i++) this.tone(4200 + Math.random() * 300, i * 0.06, 0.04, 0.012, 'sine'); },
   /* a recorded clip (the rebbe's voice), if it is here */
   clip(name) { const b = this.BUF[name]; if (!b || !this.ctx || this.muted) return false; try { const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.master); s.start(); return true; } catch (e) { return false; } },
   decode(name, buf) { this.init(); if (!this.ctx) return; try { const p = this.ctx.decodeAudioData(buf, (b) => { this.BUF[name] = b; }, () => {}); if (p && p.catch) p.catch(() => {}); } catch (e) { /* missing */ } },

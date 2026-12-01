@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
 import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
+import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl } from './art.js';
 
 const D = window.MD_DATA, LE = window.MD_LEARN, K = window.TLK;
@@ -24,6 +25,11 @@ export const T = {
   blocked: 'Bonk! Not this door.', pickOne: 'Pick a door! Run left or right.', findRight: 'Find the right door to get through!', gotThrough: 'That’s it! Now you know it.',
   storm1: 'A sandstorm is behind you! Right doors push it back!', stormHit: 'The storm caught you! Shake it off!', stormBlew: 'The storm blew away {n} light!',
   escape: 'The storm is surging! Read fast and RUN!', collapse: 'The bridge is falling! Read fast and RUN!', saved: 'You crossed! The bridge held!', escaped: 'You outran the storm! +3 light', escapeTry: 'Phew! Keep running!',
+  chase: 'A boulder! Read fast and reach the cave!', chaseDone: 'Into the cave! The boulder crashed past!',
+  slide: 'Dune slide! Read the flag. Pick the right slope!', slideDone: 'What a slide! You reached the bottom!', sandSlow: 'Soft sand! Climb back up.',
+  leap: 'Waterfall leap! Land on the ledge that matches the sign!', leapDone: 'You crossed the falls!', splash: 'Splash! Swim out and climb back.',
+  night: 'Night falls! Read by your lantern light.', nightDone: 'You made it through the dark!',
+  gateOpen: 'The Great Gate opens!', lanternGot: 'You found Zeidy’s lantern!', jarsFull: 'The water jars are full!', allHome: 'Everyone is home! Zeidy is so proud.',
   ride: 'Camel ride! Four right in a row!', rideMiss: 'The camel stops to rest. Read on!', chestRead: 'Grab the chest that says', chestRight: 'The right chest! +5 light', chestWrong: 'Empty! Look again next time.',
   quick: 'Quick read! +1', gold: 'Gold Rush!', boss: 'The Great Gate!', warm: 'Warm-up!', run: 'Here we go!',
   missionNew: 'Free {n} new sounds and reach the next camp!', missionGo: 'Run to the next camp! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
@@ -172,9 +178,27 @@ async function runScene(o) {
   const go = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
   if (o.run && o.run.plan.meet.length) { RC.learned = o.fix ? [] : o.run.plan.meet.slice(); meet(o.run.plan.meet, go); } else go();
 }
+/* THE BIG MOMENT of a level: each world its own, rotating with the storm escape (design doc section 4) */
+const MOMENT = { W1: 'storm', W2: 'chase', W3: 'collapse', W4: 'slide', W5: 'leap', W6: 'night' }, NEED = { chase: 4 }, STYLE = { slide: 'flags', leap: 'ledges' };
+const GAPS = { leap: 46, slide: 40 }, BANNER = { storm: ['🌪️', 'escape', 'escaped'], collapse: ['🌉', 'collapse', 'saved'], chase: ['🪨', 'chase', 'chaseDone'], slide: ['🏜️', 'slide', 'slideDone'], leap: ['💦', 'leap', 'leapDone'], night: ['🏮', 'night', 'nightDone'] };
+function momentKind() { if (TEST.moment) return TEST.moment; const w = worldObj(RC.wid), i = w ? w.levels.findIndex((l) => l.id === RC.lid) : 0, sig = MOMENT[RC.wid] || 'storm';
+  return sig === 'collapse' && !theme.bridge ? 'storm' : sig !== 'storm' && i % 3 === 2 ? 'storm' : sig; }
+function momentStart(x) {
+  const kind = momentKind(), b = BANNER[kind]; RC.esc = { kind, done: 0, ok: 0, need: NEED[kind] || 3, br: kind === 'collapse' }; RC.pend = x; LOG.push({ k: 'moment', kind, ev: 'start' });
+  if (kind === 'storm' || kind === 'collapse' || kind === 'chase') { R.boost = 0.22; shake(0.4); AU.rumble(); }
+  if (kind === 'collapse') { COLLAPSE.on = true; COLLAPSE.z = P.z + 6; } else if (kind === 'storm') R.storm = Math.max(R.storm, 0.62);
+  else if (kind === 'chase') chaseStart(); else if (kind === 'slide') slideStart(); else if (kind === 'night') nightStart(); else if (kind === 'leap') R.boost = 0;
+  banner(b[0] + ' ' + T[b[1]], 1); say(T[b[1]]); hud(); return nextGate(kind === 'leap' ? 52 : 60);
+}
+function momentEnd(es) {
+  const b = BANNER[es.kind], good = es.ok >= es.need - 1, fin = () => { LOG.push({ k: 'moment', kind: es.kind, ev: 'end', ok: es.ok }); if (!RC) return; if (good) { RC.pts += 3; hud(); banner(b[0] + ' ' + T[b[2]], 1); AU.fanfare(); } else pop('💨 ' + T.escapeTry); };
+  R.boost = 0; COLLAPSE.on = false; if (es.kind === 'storm' && good) R.storm = 0.05;
+  if (es.kind === 'slide') slideEnd(); if (es.kind === 'night') nightEnd();
+  if (es.kind === 'chase') chaseEnd(fin); else fin();
+}
 function mission() { const o = RC.o; if (o.place || o.daily || o.fix) return ''; const lv = D.level(RC.lid), r = rescueOf(RC.wid), n = o.run ? o.run.plan.meet.length : 0;
   if (lv && lv.boss && !RC.focus) return r.who ? T.missionBoss.replace('{f}', r.name) : 'The Great Gate! Find ' + r.thing + '!'; return n ? T.missionNew.replace('{n}', n) : T.missionGo; }
-function stopRun() { if (RC) RC.ended = true; RC = null; AU.stop(); AU.windOff(); R.on = false; }
+function stopRun() { if (RC) RC.ended = true; RC = null; AU.stop(); AU.windOff(); AU.loopsOff(); R.on = false; }
 /* the next gate: one wall (or a wall for each piece of a builder), set ahead of him on the path */
 function nextGate(gap) {
   if (!RC || RC.ended) return; const x = RC.pend || RC.src.next(Date.now()); RC.pend = null;
@@ -182,15 +206,13 @@ function nextGate(gap) {
   if (x.reteach) { R.paused = true; say(T.reteach); return meet([x.reteach], () => { screen(hudHtml(), 'run'); hud(); R.paused = false; nextGate(40); }, 'Again'); }
   const G = x.gate, ph = G.phase === 'warm' ? T.warm : G.phase === 'gold' ? T.gold : G.phase === 'boss' ? T.boss : G.phase === 'daily' ? T.daily : G.phase === 'fix' ? T.fix : RC.place ? '' : 'Run';
   if (ph !== RC.phase) { RC.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { const r = rescueOf(RC.wid); banner(ph === T.boss ? (r.who ? 'Free ' + r.name + '!' : T.boss) : ph, 1); AU.goldRush(); AU.gold = true; R.gold = 0.6; RC.pend = x; return nextGate(70); } }
-  if (RC.stormOn && !RC.escDone && !RC.esc && ph === 'Run' && RC.total >= 8 && RC.n >= Math.floor(RC.total * 0.45) && !RC.daily) {   /* THE STORM ESCAPE: it surges; three doors back to back */
-    const br = !!theme.bridge; RC.esc = { done: 0, ok: 0, br }; R.boost = 0.22; shake(0.4); AU.rumble();
-    if (br) { COLLAPSE.on = true; COLLAPSE.z = P.z + 6; banner('🌉 ' + T.collapse, 1); say(T.collapse); } else { R.storm = Math.max(R.storm, 0.62); banner('🌪️ ' + T.escape, 1); say(T.escape); }
-    RC.pend = x; hud(); return nextGate(60); }
+  if (!RC.escDone && !RC.esc && ((RC.stormOn && ph === 'Run' && RC.total >= 8 && RC.n >= Math.floor(RC.total * 0.45) && !RC.daily) || (TEST.moment && RC.n >= 1 && !RC.place))) return momentStart(x);   /* THE BIG MOMENT */
   if (RC.n === 1 && RC.stormOn && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1); }
-  RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? 34 : 62)), gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
+  RC.cur = G; const parts = G.parts || [{ choices: G.choices }], z0 = P.z - (gap || (RC.esc ? GAPS[RC.esc.kind] || 34 : 62)), gold = G.phase === 'gold' || G.phase === 'boss', boss = G.phase === 'boss';
   const great = boss && +RC.wid.slice(1) <= 3 ? +RC.wid.slice(1) : 0;
-  const shuffle = !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
-  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * 26, choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 ? great : 0, shuffle });
+  const shuffle = !RC.esc && !RC.place && !RC.focus && !RC.fix && !G.glow && G.step >= 3 && !G.parts && G.choices.length === 3 && rnd() < 0.4;
+  G.walls = parts.map((pt, k) => { const w = makeWall({ z: z0 - k * (RC.esc && RC.esc.kind === 'leap' ? 34 : 26), choices: pt.choices.map((c) => ({ id: c.id, he: c.he, label: c.label, right: c.right })), prompt: k === 0 ? promptOf(G) : { text: 'Piece ' + (k + 1) }, glow: G.glow, gold, boss, great: k === 0 && !(RC.esc && STYLE[RC.esc.kind]) ? great : 0, shuffle,
+    style: RC.esc ? STYLE[RC.esc.kind] : undefined, night: !!(RC.esc && RC.esc.kind === 'night') });
     w.G = G; w.part = k; w.magnet = !!G.magnet; return w; });
   if (G.parts) G.walls.forEach((w, k) => { if (k) w.spec.prompt = promptOf(G); });
   /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays */
@@ -215,8 +237,9 @@ const HOOKS = {
   wrong(w, d) { const G = w.G; if (!RC) return; RC.combo = 0; if (R.ride) { R.ride = false; pop('🐪 ' + T.rideMiss); }
     if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.3);
     if (!G.answered) answer(G, false, false, d.c.id, w); else { pop('😖 ' + T.blocked); if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.08); }
+    if (w.style === 'ledges') pop('💦 ' + T.splash); else if (w.style === 'flags') pop('🏜️ ' + T.sandSlow);
     tip(T.findRight); hud(); },
-  bump(w, d) { if (!d) { tip(T.pickOne); pop(T.pickOne); say(T.pickOne); } else pop('😖 ' + T.blocked); },
+  bump(w, d) { if (w.style === 'ledges') { pop('💦 ' + T.splash); return; } if (!d) { tip(T.pickOne); pop(T.pickOne); say(T.pickOne); } else pop('😖 ' + T.blocked); },
   up(w) { if (w && w.tried) LOG.push({ k: 'shut', item: w.G && w.G.item, shut: !!w.tried.shut, cleared: w.cleared }); },
   orb() { if (!RC) return; RC.pts++; hud(); },
   rock(k) { if (!RC) return; if (k === 'jump' || k === 'smash') { RC.pts += k === 'smash' ? 1 : 2; hud(); } else if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.1); },
@@ -243,10 +266,11 @@ function answer(G, ok, helped, pick, w) {
 }
 /* the way on after a gate is passed: the escape's count, then the next gate, with light, rocks or a chest between */
 function afterGate(ok, second) {
-  if (!RC) return; let gap = RC.esc ? 34 : 62;
+  if (!RC) return; let gap = RC.esc ? GAPS[RC.esc.kind] || 34 : 62;
   if (RC.esc && !second) { RC.esc.done++; if (ok) RC.esc.ok++; }
   else if (RC.esc && second) RC.esc.done++;
-  if (RC.esc && RC.esc.done >= 3) { const es = RC.esc; RC.esc = null; RC.escDone = true; R.boost = 0; COLLAPSE.on = false; if (es.ok >= 2) { R.storm = 0.05; RC.pts += 3; banner((es.br ? '🌉 ' + T.saved : '🌪️ ' + T.escaped), 1); AU.fanfare(); } else pop('💨 ' + T.escapeTry); gap = 70; }
+  if (RC.esc && RC.esc.kind === 'chase') chaseGate(true);
+  if (RC.esc && RC.esc.done >= RC.esc.need) { const es = RC.esc; RC.esc = null; RC.escDone = true; momentEnd(es); gap = es.kind === 'chase' ? 84 : 70; }
   if (RC.chestDue && !RC.esc) { RC.chestDue = false; if (chestRead(P.z - 30)) gap = 82; }
   else if (!RC.focus && !RC.place && !RC.esc && rnd() < 0.7) orbRibbon(P.z - 16);
   if (!RC.focus && !RC.place && !RC.fix && !RC.esc && !S.reduce && rnd() < 0.55 && gap < 80) rock(P.z - 36, Math.floor(rnd() * 3));
@@ -259,7 +283,17 @@ function chestRead(z) { const lv = D.level(RC.lid), pool = (lv ? lv.items : []).
 function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('🐪 The camel outran the storm!'); hud(); return; }
   const lose = Math.min(RC.pts, 5); RC.pts -= lose; R.storm = 0.3; RC.combo = 0; R.streak = 0; P.stumble = 1.1; P.speed *= 0.3; shake(0.4); AU.rumble(); AU.whoosh();
   pop('🌪️ ' + (lose ? T.stormBlew.replace('{n}', lose) : T.stormHit)); hud(); }
-function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip(''); arrive(P.z - 46, D); }
+/* the end of the path: the camp; at the end of a world first THE FINALE (the Great Gate opens and the friend runs out; the lantern; the water; everyone home) */
+const FINALE = { W1: 'gate', W2: 'gate', W3: 'gate', W4: 'lantern', W5: 'water', W6: 'camp' };
+function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip('');
+  const lv = D.level(RC.lid), won = lv && lv.boss && !RC.focus && RC.seals >= 1, kind = (won || TEST.finale) && !RC.place && !RC.fix && !RC.daily ? FINALE[RC.wid] : '';
+  if (!kind) return arrive(P.z - 46, D);
+  TEST.finale = false; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } });
+  const r = rescueOf(RC.wid), rc = RC; LOG.push({ k: 'finale', kind, ev: 'start' }); AU.windOff(); R.storm = 0;
+  finaleStart(kind, { great: +RC.wid.slice(1), friend: r.who, D, crowd: freed(), reduce: S.reduce,
+    say: (k) => { const t = k === 'friend' ? T.freedFriend.replace('{f}', r.name || '') : T[k]; if (t) { banner(t, 1); say(t); } },
+    join: () => { if (r.who) setFriends(freed().filter((id) => id !== r.who).concat(r.who)); } },
+  () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D); }); }
 function endRun() {
   const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; AU.fanfare(); AU.windOff(); findHide(); tip('');
   if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
@@ -351,7 +385,7 @@ STAGE.addEventListener('pointerup', (e) => { if (!P0 || S.screen !== 'run' || R.
   if (dt < 500 && Math.abs(dx) < 15 && Math.abs(dy) < 15) { const third = e.clientX < innerWidth / 3 ? -1 : e.clientX > innerWidth * 2 / 3 ? 1 : 0; steer(third); } });
 
 /* ---------------- the loop ---------------- */
-let last = performance.now(), fpsAcc = 0, fpsN = 0, lowT = 0, highT = 0; const TEST = { fixed: false, steps: 1, auto: null, autoPlan: '' };
+let last = performance.now(), fpsAcc = 0, fpsN = 0, lowT = 0, highT = 0; const TEST = { fixed: false, steps: 1, auto: null, autoPlan: '', moment: '', finale: false };
 function frame(now) {
   requestAnimationFrame(frame); let rdt = Math.min(0.05, (now - last) / 1000); last = now; if (TEST.fixed) rdt = 1 / 60;
   fpsAcc += (now - (frame.p || now)) / 1000; frame.p = now; fpsN++;
@@ -367,7 +401,8 @@ const lerp = (a, b, t) => a + (b - a) * t;
 /* the run's own clock: the storm, quick reads, slow motion on a big streak */
 function runTick(dt) {
   if (!RC || RC.ended || R.paused || R.mode !== 'run') { if (R.mode !== 'run') AU.windOff(); return; }
-  if (RC.stormOn && RC.n > 0 && RC.phase !== T.gold && RC.phase !== T.boss && !R.ended) { R.storm = Math.min(1, R.storm + dt * (RC.esc ? 0.05 : 0.035)); if (R.storm >= 1) stormHit(); const sk = Math.round(R.storm * 5); if (sk !== RC.sk) { RC.sk = sk; hud(); } }
+  if (R.night > 0.5 && Math.random() < dt * 0.8) AU.cricket();
+  if (RC.stormOn && RC.n > 0 && RC.phase !== T.gold && RC.phase !== T.boss && !R.ended && !RC.arriving && !(RC.esc && RC.esc.kind !== 'storm')) { R.storm = Math.min(1, R.storm + dt * (RC.esc ? 0.05 : 0.035)); if (R.storm >= 1) stormHit(); const sk = Math.round(R.storm * 5); if (sk !== RC.sk) { RC.sk = sk; hud(); } }
   AU.wind(RC.stormOn ? R.storm : 0.1);
   if (COLLAPSE.on) { const want = P.z + (P.fall > 0 ? 6 : 2.6); COLLAPSE.z = want > COLLAPSE.z ? want : Math.max(want, COLLAPSE.z - dt * 18); if (Math.random() < dt * 2.5) { AU.creak(); if (Math.random() < 0.4) AU.thud(); } if (!S.reduce && Math.random() < dt * 3) shake(0.12); }
   const w = curWall(); if (w && w.G && !w.quick && !RC.focus) { const dist = P.z - (w.z + WT / 2), r = w.doors.find((d) => d.right); if (dist > 28 && dist < 34 && r && P.lane === r.lane && w.part === 0 && !w.spec.shuffle) w.quick = 1; }
@@ -389,4 +424,5 @@ addEventListener('resize', () => { if (renderer) resize(); });
 window.MD3 = { S, R, P, T, V, get RC() { return RC; }, D, LE, title, worlds, levels, startLevel, startFix, startDaily, startPlace, meetNext: () => S.meetNext && S.meetNext(),
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
+  moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },
   wall: () => curWall(), log: LOG, lowres(on) { V.scale = on ? 0.3 : Math.min(window.devicePixelRatio || 1, 1.25); resize(); }, screen: () => S.screen, info: () => JSON.stringify(renderer.info.render) };

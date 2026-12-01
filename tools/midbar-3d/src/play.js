@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { LANE, LANES, clamp, lerp, smooth, rnd, cv, tex, T, V, scene, camera, sun, doorLight, finalPass, bloom, billboard, faceCam, spawn, goldBurst, sandPuff, partsTick, partsClear,
-  envTick, propsTick, groundY, buildCamp, addExtra, theme, sunScreen, COLLAPSE } from './scene.js';
+  envTick, propsTick, groundY, buildCamp, addExtra, theme, sunScreen, COLLAPSE, dropAt, leapAt, nightApply } from './scene.js';
+import { momentsReset, momentsTick, owns, lampDraw, finCam, buildFlags, buildRidges, buildLedges, buildGap, onSlope, waterY } from './moments.js';
 import { joined } from './art.js';
 import { AU } from './audio.js';
 
@@ -41,6 +42,10 @@ export function setFriends(ids) {
   ids.forEach((id, i) => { const s = sheet('dash-run-' + id, 10); if (!s) return; const m = billboard(s.t, 1, 1, { color: 0xffffff }); R.friends.push({ id, m, s, side: i % 2 ? 1 : -1, row: Math.floor(i / 2), ph: 0.31 * (i + 1) }); });
 }
 
+/* a friend (or anyone in the caravan) cheering toward us: the last of his six moves */
+export function cheerSprite(id, D) { const s = sheet('dash-moves-' + id, 6), hh = D.sheets[id] && D.sheets[id].moves; if (!s || !hh) return null; s.t.offset.x = 5 / 6;
+  const bh = BOY_H * hh[1] / hh[2], m = billboard(s.t, bh, hh[0] / hh[1], { color: 0xffffff }); return m; }
+
 /* ---------------- walls with doors ---------------- */
 function boxUV(g, ox, oy, oz, scale) { const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i) + ox, y = p.getY(i) + oy, z = p.getZ(i) + oz, ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)); uv.setXY(i, (ax > 0.5 ? z : x) / scale, (ay > 0.5 ? z : y) / scale); } }
@@ -62,7 +67,7 @@ export function fitText(x, s, cx, cy, maxW, maxH, he, col) {
     const tw = Math.max(...lines.map((l) => x.measureText(l).width)); if ((lines.length * fs * 1.1 <= maxH && tw <= maxW && lines.length <= 3) || fs < 18) break; fs *= 0.9; }
   lines.forEach((l, i) => { const y = cy + (i - (lines.length - 1) / 2) * fs * 1.1; x.fillStyle = 'rgba(255,245,210,.85)'; x.fillText(l, cx + 3, y + 4); x.fillStyle = col || '#3a1f06'; x.fillText(l, cx, y); });
 }
-function doorCanvas(c, gold, glow) { const W = 384, Hh = 576, k = cv(W, Hh), x = k.getContext('2d'); plaque(x, W, Hh, gold ? 1 : glow ? 2 : 0, 110, 96);
+export function doorCanvas(c, gold, glow) { const W = 384, Hh = 576, k = cv(W, Hh), x = k.getContext('2d'); plaque(x, W, Hh, gold ? 1 : glow ? 2 : 0, 110, 96);
   const gr = x.createRadialGradient(W / 2, Hh * 0.48, 20, W / 2, Hh * 0.48, 220); gr.addColorStop(0, 'rgba(255,240,205,.5)'); gr.addColorStop(1, 'rgba(255,240,205,0)'); x.fillStyle = gr; x.fillRect(0, 0, W, Hh);
   if (c.he) fitText(x, c.he, W / 2, Hh * 0.47, W * 0.76, Hh * 0.46, true, gold ? '#5b2c00' : '#3d2208'); else fitText(x, c.label || '', W / 2, Hh * 0.5, W * 0.76, Hh * 0.62, false, gold ? '#5b2c00' : '#3a1f06');
   return k; }
@@ -75,8 +80,9 @@ function roomTex(ok) { if (!roomT) { const j = joined('dash-door-rooms'); roomT 
 const GGK = { 1: { span: 0.52, base: 0.87, plate: 0.35, pw: 0.30 }, 2: { span: 0.66, base: 0.90, plate: 0.16, pw: 0.45 }, 3: { span: 0.47, base: 0.80, plate: 0.35, pw: 0.40 } };
 /* spec: { z, choices:[{id,he,label,right}], prompt:{he,text}, glow, gold, great (1-3 or 0), boss, shuffle } */
 export function makeWall(spec) {
-  const n = spec.choices.length, lanes = n === 2 ? [0, 2] : [0, 1, 2], half = theme.bridge ? 6.4 : 60, bot = theme.bridge ? -36 : -7;
-  const grp = new THREE.Group(); grp.position.z = spec.z; scene.add(grp);
+  const n = spec.choices.length, lanes = n === 2 ? [0, 2] : [0, 1, 2], half = theme.bridge ? 6.4 : 60, bot = theme.bridge ? -36 : -7, style = spec.style || 'door';
+  const grp = new THREE.Group(); grp.position.z = spec.z; grp.position.y = dropAt(spec.z); scene.add(grp);
+  if (style !== 'door') return openWall(spec, grp, lanes, style);
   const gs = [], gaps = lanes.map((l) => [LANES[l] - DW / 2, LANES[l] + DW / 2]), edges = [-half]; gaps.forEach((g) => edges.push(g[0], g[1])); edges.push(half);
   for (let k = 0; k < edges.length; k += 2) { const a = edges[k], b2 = edges[k + 1]; piece(gs, b2 - a, WH - bot, WT, (a + b2) / 2, (WH + bot) / 2, 0); }
   lanes.forEach((l) => { const lx = LANES[l]; piece(gs, DW, WH - DH, WT, lx, (WH + DH) / 2, 0); piece(gs, DW + 0.9, 0.32, WT + 0.4, lx, DH + 0.16, 0); [-1, 1].forEach((s) => piece(gs, 0.42, DH + 0.1, WT + 0.3, lx + s * (DW / 2 + 0.2), (DH + 0.1) / 2, 0)); });
@@ -109,11 +115,25 @@ export function makeWall(spec) {
     if (c.right) { const shaft = new THREE.Mesh(new THREE.PlaneGeometry(DW * 1.25, 7).rotateX(-Math.PI / 2).translate(0, 0.04, 3.5), new THREE.MeshBasicMaterial({ map: T.shaft, color: new THREE.Color(1.3, 0.95, 0.5), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
       shaft.position.set(0, 0, WT / 2); slot.add(shaft); const beam = new THREE.Mesh(new THREE.PlaneGeometry(DW * 1.1, DH * 1.4).translate(0, DH * 0.7, 0), new THREE.MeshBasicMaterial({ map: T.shaft, color: new THREE.Color(1.0, 0.75, 0.4), transparent: true, opacity: spec.glow ? 0.35 : 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
       beam.position.set(0, 0, WT / 2 + 0.6); slot.add(beam); d.shaft = shaft; d.beam = beam; d.disp.push(shaft.geometry, beam.geometry); }
+    if (spec.night) { faceMat.emissiveMap = ft; faceMat.emissive.setRGB(0.62, 0.52, 0.38); const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(1.1, 0.75, 0.35), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); gl.scale.set(2.2, 2.2, 1); gl.position.set(0, DH + 0.75, WT / 2 + 0.5); slot.add(gl); d.nglow = gl; }
     w.doors.push(d); });
   R.walls.push(w); return w;
 }
-function dropWall(w) { scene.remove(w.grp); w.grp.traverse((m) => { if (m.material) { (Array.isArray(m.material) ? m.material : [m.material]).forEach((mt) => { if (mt !== T.wallMat && mt !== T.gildMat && mt !== T.darkWood) mt.dispose(); }); } });
+const SHARED = () => new Set(Object.values(T).filter((v) => v && v.isMaterial));
+function dropWall(w) { scene.remove(w.grp); w.grp.traverse((m) => { if (m.material) { (Array.isArray(m.material) ? m.material : [m.material]).forEach((mt) => { if (!SHARED().has(mt)) mt.dispose(); }); } });
   w.disp.concat(...w.doors.map((d) => d.disp)).forEach((x) => { if (x && x.dispose) x.dispose(); }); }
+/* the moments' gates with no wall: word flags on the dune slopes, word plaques over the landing ledges (an unseen line still holds him) */
+function openWall(spec, grp, lanes, style) {
+  const w = { spec, z: spec.z, grp, doors: [], lanes, cleared: false, passX: null, tried: 0, shown: false, disp: [], style };
+  const st = tex(signCanvas(spec.prompt)), sign = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.8), new THREE.MeshBasicMaterial({ map: st, transparent: true, alphaTest: 0.2, color: 0xe6d6bc }));
+  const sy = style === 'ledges' ? 6.6 : 6.0, sz = style === 'ledges' ? -3.2 : 0; sign.position.set(0, sy, sz); grp.add(sign); w.sign = sign; w.disp.push(st, sign.geometry);
+  [-1, 1].forEach((s) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, sy + 0.9, 6).translate(0, (sy + 0.9) / 2 - (style === 'ledges' ? 10 : 0.3), 0), T.darkWood); p.position.set(s * 2.45, 0, sz - 0.1); p.castShadow = true; grp.add(p); w.disp.push(p.geometry); });
+  spec.choices.forEach((c, i) => { const l = lanes[i], slot = new THREE.Group(); slot.position.x = LANES[l]; grp.add(slot); const hinge = new THREE.Group(); slot.add(hinge);
+    const d = { c, slot, hinge, door: null, faceMat: null, lane: l, home: l, right: !!c.right, open: 0, target: 0, shut: false, inside: null, disp: [], flag: style === 'flags' };
+    if (style === 'flags') buildFlags(w, d, c); else buildLedges(w, d, c, i); w.doors.push(d); });
+  if (style === 'flags') buildRidges(w); else buildGap(w);
+  R.walls.push(w); return w;
+}
 export function doorAt(w, lane) { return w.doors.find((d) => d.lane === lane) || null; }
 /* two doors switch places as he comes (the right one always moves) */
 export function shuffleDoors(w) { const r = w.doors.find((d) => d.right), o = w.doors.filter((d) => d !== r), x = o[Math.floor(rnd() * o.length)]; if (!r || !x) return; const l = r.lane; r.lane = x.lane; x.lane = l; w.shuffled = 1; AU.whoosh(); }
@@ -154,9 +174,9 @@ export function begin(o) {
   R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); partsClear();
   Object.assign(P, { x: 0, z: 0, y: 0, vy: 0, lane: 1, speed: 0, lean: 0, fall: 0, fallWall: null, knock: 0, land: 0, takeoff: 0, air: false, lock: -1, stumble: 0, dist: 0 });
   Object.assign(R, { on: true, storm: 0, gold: 0, shake: 0, swoop: 0, slowT: 0, timeScale: 1, ride: false, streak: 0, boost: 0, paused: false, wait: false, go: false, camp: null, ended: false, endT: 0, t: 0, dip: 0, mode: 'run', dark: 0 }, o || {});
-  camPos.set(0, 3.5, 7.6); roomT = null;
+  camPos.set(0, 3.5, 7.6); roomT = null; momentsReset();
 }
-export function titleMode() { R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
+export function titleMode() { momentsReset(); R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
 export function arrive(z, D) { R.camp = { z }; buildCamp(z, D); }
 
 /* ---------------- the frame ---------------- */
@@ -164,36 +184,54 @@ const laneOf = (x) => (x < -LANE / 2 ? 0 : x > LANE / 2 ? 2 : 1);
 export function curWall() { return R.walls.find((w) => !w.cleared && w.z < P.z + 1); }
 export function update(dt) {
   R.t += dt; const H0 = R.hooks;
-  if (R.on && !R.paused) {
+  if (R.on && !R.paused && owns(dt)) { input.left = input.right = input.jump = 0; }
+  else if (R.on && !R.paused) {
     if (P.fall <= 0 && P.lock < 0) { if (input.left && P.lane > 0) { P.lane--; AU.whoosh(); } if (input.right && P.lane < 2) { P.lane++; AU.whoosh(); } }
     if (input.jump && R.wait) { R.wait = false; R.go = true; if (H0.go) H0.go(); }
-    else if (input.jump && !P.air && P.fall <= 0 && !R.ride) { P.vy = 9.2; P.air = true; P.takeoff = 0.1; AU.jump(); sandPuff(new THREE.Vector3(P.x, 0.1, P.z), 5, 0.6); }
+    else if (input.jump && !P.air && P.fall <= 0 && !R.ride && !(curWall() && curWall().style === 'ledges' && P.z < curWall().leap.edge + 6)) { P.vy = 9.2; P.air = true; P.takeoff = 0.1; AU.jump(); sandPuff(new THREE.Vector3(P.x, 0.1, P.z), 5, 0.6); }
     const w = curWall(), front = w ? w.z + WT / 2 : -1e9, dist = w ? P.z - front : 1e9;
     /* Calm run: he walks, and stops before each wall until he presses Go */
     if (R.focus && w && !w.cleared && dist < 12 && dist > 4 && !R.go && !w.goDone) { if (!R.wait) { R.wait = true; if (H0.wait) H0.wait(); } } else if (R.wait && (!w || dist <= 4)) R.wait = false;
     if (w && R.go && dist <= 4) { w.goDone = 1; R.go = false; }
-    let want = P.fall > 0 || R.ended || R.wait ? 0 : (R.focus ? 6.2 : R.base + Math.min(3.5, R.streak * 0.45)) * (R.ride ? 1.25 : 1) * (1 + R.boost);
+    let want = (P.fall > 0 && !P.fallKind) || R.ended || R.wait ? 0 : (R.focus ? 6.2 : R.base + Math.min(3.5, R.streak * 0.45)) * (R.ride ? 1.25 : 1) * (1 + R.boost);
     P.speed = lerp(P.speed, want, 1 - Math.exp(-dt * (P.speed < want ? 1.2 : 6)));
     if (P.knock > 0) { P.z += P.knock * dt; P.knock = Math.max(0, P.knock - dt * 14); }
+    if (P.fallKind) P.speed = 0;
     P.z -= P.speed * dt; P.dist += P.speed * dt;
     const tx = LANES[P.lane], dx = tx - P.x; P.x += dx * (1 - Math.exp(-dt * 11)); P.lean = clamp(dx / LANE, -1, 1);
     const gy = groundY(P.x, P.z, R.t);
-    if (P.air) { P.y += P.vy * dt; P.vy -= 24 * dt; if (P.y <= gy) { P.y = gy; P.air = false; P.land = 0.12; AU.land(); sandPuff(new THREE.Vector3(P.x, 0.1, P.z), 6, 0.7); } } else P.y = gy;
+    if (P.fallKind === 'sand') { P.z -= P.sv * dt; P.sv = Math.max(0, P.sv - dt * 10); P.sink = Math.min(0.6, (P.sink || 0) + dt * 0.9); P.y = gy - P.sink; if (rnd() < dt * 25) sandPuff(new THREE.Vector3(P.x, P.y + 0.3, P.z), 2, 0.9); }
+    else if (P.fallKind === 'splash') { const wy = waterY(P.z); P.z -= P.sv * dt; P.sv = Math.max(0, P.sv - dt * 3);
+      if (!P.wet) { P.vy -= 18 * dt; P.y += P.vy * dt; if (P.y <= wy) { P.y = wy; P.wet = true; P.sv = 0; AU.splash(); const at = new THREE.Vector3(P.x, wy + 0.2, P.z); sandPuff(at, 22, 1.6, new THREE.Color(0.85, 0.97, 1.1)); spawn(T.ring, at, { add: 1, life: 0.9, s0: 0.5, s1: 5, color: new THREE.Color(0.8, 1, 1.2) }); } }
+      else { P.y = wy - 0.55 + Math.sin(R.t * 5) * 0.09; P.z += dt * 0.8; } }
+    else if (P.air) { P.y += P.vy * dt; P.vy -= (P.g || 24) * dt; if (P.y <= gy) { P.y = gy; P.air = false; P.g = 0; P.land = 0.12; AU.land(); sandPuff(new THREE.Vector3(P.x, P.y + 0.1, P.z), 6, 0.7); } } else P.y = gy;
+    /* the waterfall leap: off the edge he flies (slow motion), steering in the air to a ledge */
+    { const lw = curWall(); if (lw && lw.style === 'ledges' && !P.air && P.fall <= 0 && !P.fallKind && P.z < lw.leap.edge + 0.3 && P.z > lw.leap.front) {
+      if (P.y < gy + 0.5 && P.z < lw.leap.edge - 1) { P.z = lw.leap.edge + 6; P.y = groundY(P.x, P.z, R.t); R.fade = 1; }
+      else { const tt = (P.z - (lw.leap.front - 2)) / Math.max(8, P.speed); P.air = true; P.g = 14; P.vy = (P.g * tt) / 2; P.takeoff = 0.15; AU.leap(); if (!R.reduce) { R.slowT = 0.85; R.leapCam = 1; } sandPuff(new THREE.Vector3(P.x, P.y + 0.1, P.z), 6, 0.8); } } }
     P.land = Math.max(0, P.land - dt); P.takeoff = Math.max(0, P.takeoff - dt); P.stumble = Math.max(0, P.stumble - dt);
-    if (!P.air && P.speed > 2 && P.fall <= 0) { const st = Math.floor(P.dist / 1.1); if (st !== P.step) { P.step = st; if (R.ride) { if (st % 2) AU.hoof(st); } else if (theme.bridge) AU.plank(st); else AU.footstep(st); } }
-    if (P.fall > 0) { P.fall -= dt; if (P.fall <= 0) { const fw = P.fallWall; if (fw && fw.tried) { fw.tried.target = 0; fw.tried.shut = true; AU.slam(); } P.lock = -1; P.fallWall = null; if (H0.up) H0.up(fw); } }
+    if (!P.air && P.speed > 2 && P.fall <= 0 && !onSlope()) { const st = Math.floor(P.dist / 1.1); if (st !== P.step) { P.step = st; if (R.ride) { if (st % 2) AU.hoof(st); } else if (theme.bridge) AU.plank(st); else AU.footstep(st); } }
+    if (P.fall > 0) { P.fall -= dt; if (P.fall <= 0) { const fw = P.fallWall; if (fw && fw.tried) { fw.tried.target = 0; fw.tried.shut = true; if (!P.fallKind) AU.slam(); }
+      if (P.fallKind && fw) { P.z = P.fallKind === 'splash' ? fw.leap.edge + 7 : fw.z + WT / 2 + 5; P.y = groundY(P.x, P.z, R.t); P.air = false; P.vy = 0; P.g = 0; P.sink = 0; P.wet = false; P.sv = 0; R.fade = 1; }
+      P.fallKind = null; P.lock = -1; P.fallWall = null; if (H0.up) H0.up(fw); } }
     /* the wall: he reaches it in a lane, and the door there decides */
     if (w) {
       if (!w.shown && dist < 56) { w.shown = true; if (H0.near) H0.near(w); }
       if (w.spec.shuffle && !w.shuffled && dist < 26 && dist > 10) shuffleDoors(w);
       if (w.magnet && dist < 9 && P.fall <= 0) { const r = w.doors.find((d) => d.right); if (r && P.lane !== r.lane) { P.lane = r.lane; w.helped = true; } }
-      if (P.lock < 0 && dist < Math.max(3.2, P.speed * 0.42) && P.fall <= 0) {
+      const thr = w.style === 'ledges' ? 0.7 : Math.max(3.2, P.speed * 0.42), wy = w.grp.position.y;
+      if (P.lock < 0 && dist < thr && P.fall <= 0) {
         const lane = laneOf(P.x), d = doorAt(w, lane); P.lock = lane; P.lane = lane;
-        if (d && d.right) { d.target = 1.75; w.cleared = true; w.passX = LANES[lane]; AU.creak(); doorLight.position.set(LANES[lane], 2.0, w.z + WT / 2 + 1.2); doorLight.intensity = 14; goldBurst(new THREE.Vector3(LANES[lane], 1.6, w.z + WT / 2 + 0.3), R.streak >= 4 ? 1.25 : 1); if (H0.right) H0.right(w, d); }
+        if (d && d.right) { d.target = 1.75; w.cleared = true; w.passX = w.style ? null : LANES[lane]; AU.creak(); doorLight.position.set(LANES[lane], wy + 2.0, w.z + WT / 2 + 1.2); doorLight.intensity = w.spec.night ? 40 : 14;
+          goldBurst(new THREE.Vector3(LANES[lane], wy + (w.style === 'ledges' ? 3.4 : w.style === 'flags' ? 3.2 : 1.6), w.z + WT / 2 + 0.3), w.spec.night ? 1.8 : R.streak >= 4 ? 1.25 : 1);
+          if (w.spec.night) { d.blaze = 1; AU.blaze(); } if (w.style === 'flags') { d.wave = 1; AU.chime(); } if (H0.right) H0.right(w, d); }
+        else if (w.style === 'ledges') { P.fallKind = 'splash'; P.fall = 2.6; P.fallWall = w; P.sv = P.speed * 0.45; P.vy = Math.min(P.vy, 1.5); P.wet = false; AU.creak();
+          if (d && !d.shut) { w.tried = d; d.sink = 1; if (H0.wrong) H0.wrong(w, d); } else if (H0.bump) H0.bump(w, d); }
         else if (!d || d.shut) { bump(w, d); if (H0.bump) H0.bump(w, d); }
+        else if (w.style === 'flags') { P.fallKind = 'sand'; P.fall = 1.7; P.fallWall = w; w.tried = d; P.sv = P.speed * 0.8; P.sink = 0; AU.sand(); d.droop = 1; if (H0.wrong) H0.wrong(w, d); }
         else { d.target = 1.1; AU.creak(); P.wrongPending = { w, d }; P.wrongT = 0.2; if (H0.wrong) H0.wrong(w, d); }
       }
-      if (!w.cleared && P.z < front + 0.55) P.z = front + 0.55;
+      if (!w.cleared && P.z < front + 0.55 && !P.fallKind) P.z = front + 0.55;
     }
     if (P.lock >= 0) { const lw = R.walls.find((q) => Math.abs(q.z - P.z) < 14); if (!lw || P.z < lw.z - WT) P.lock = -1; }
     if (P.wrongPending) { P.wrongT -= dt; if (P.wrongT <= 0) { const { w: ww, d } = P.wrongPending; P.wrongPending = null; ww.tried = d; P.fall = 1.5; P.fallWall = ww; P.knock = 12; P.speed = 0; P.hitGround = false; shake(0.6); AU.thud(); AU.sand();
@@ -214,7 +252,7 @@ export function update(dt) {
   } else if (R.mode === 'end') { R.endT += dt; P.speed = lerp(P.speed, 0, 1 - Math.exp(-dt * 2.5)); P.z -= P.speed * dt; P.x += (0 - P.x) * (1 - Math.exp(-dt * 3)); }
   input.left = input.right = input.jump = 0;
   R.gold = Math.max(0, R.gold - dt * 1.2); R.shake = Math.max(0, R.shake - dt); doorLight.intensity *= Math.exp(-dt * 1.2);
-  doorsTick(dt); partsTick(dt);
+  doorsTick(dt); partsTick(dt); momentsTick(dt);
   /* drop what is behind him */
   for (let i = R.walls.length - 1; i >= 0; i--) if (R.walls[i].z > P.z + 30) { dropWall(R.walls[i]); R.walls.splice(i, 1); }
   for (const L of [R.orbs, R.rocks, R.chests]) for (let i = L.length - 1; i >= 0; i--) { const o = L[i]; if (o.z > P.z + 12) { const m = o.s || o.grp || o.g; scene.remove(m); if (o.lt) o.lt.dispose(); L.splice(i, 1); } }
@@ -224,7 +262,11 @@ export function shake(k) { if (!R.reduce) R.shake = Math.max(R.shake, k); }
 function bump(w, d) { P.fall = 0.7; P.fallWall = null; P.knock = 8; shake(0.45); AU.thud(); sandPuff(new THREE.Vector3(P.x, 0.4, w.z + WT / 2 + 0.6), 12); if (d) d.thud = 0.4; }
 function doorsTick(dt) {
   R.walls.forEach((w) => { w.doors.forEach((d) => {
+    if (w.style) { const lx = LANES[d.lane]; d.slot.position.x = lx; if (d.sink) d.slot.position.y = lerp(d.slot.position.y, -10.5, 1 - Math.exp(-dt * 2.2));
+      if (d.droop && d.door) d.door.rotation.x = lerp(d.door.rotation.x, 0.9, dt * 4); if (d.wave && d.door) { d.wave += dt; d.door.rotation.y = Math.sin(d.wave * 9) * 0.35 * Math.max(0, 1.5 - d.wave); d.faceMat.emissive.setRGB(0.5 * Math.max(0, 1 - d.wave), 0.35 * Math.max(0, 1 - d.wave), 0.1 * Math.max(0, 1 - d.wave)); }
+      if (d.shut && !d.dim) { d.dim = true; d.faceMat.color.set(0x7a6656); } return; }
     d.open += (d.target - d.open) * (1 - Math.exp(-dt * (d.target < d.open ? 7 : 3.6))); d.hinge.rotation.y = d.open;
+    if (d.nglow) { if (d.blaze) { d.blaze += dt; d.faceMat.emissive.setRGB(1.4, 1.0, 0.5); d.nglow.material.color.setRGB(3, 2, 0.9); d.nglow.position.y = DH / 2; d.nglow.scale.setScalar(4 + Math.min(1, d.blaze * 3) * 5); } else d.nglow.material.opacity = (d.shut ? 0.3 : 1) * (0.75 + 0.1 * Math.sin(R.t * 3)) * (0.3 + 0.7 * (R.night || 0)); }
     const lx = LANES[d.lane]; d.slot.position.x += (lx - d.slot.position.x) * (1 - Math.exp(-dt * 6));
     if (d.thud > 0) { d.thud -= dt; d.hinge.position.x = -DW / 2 + Math.sin(R.t * 70) * 0.05 * d.thud; }
     if (d.shut && !d.dim) { d.dim = true; d.faceMat.color.set(0x7a6656); }
@@ -242,20 +284,25 @@ export function draw(dt, rdt) {
   if (BT.run) {
     let s = BT.run, frame = 0, hh = BT.runH, rot = 0, sy = 1, sx = 1, fallY = 0;
     if (R.mode === 'end' && R.endT > 0.5 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 5; sy = 1 + Math.abs(Math.sin(R.endT * 6)) * 0.03; }
+    else if (R.finPose === 'cheer' && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 5; fallY = reduce ? 0 : Math.abs(Math.sin(t * 7)) * 0.16; }
+    else if (P.fallKind === 'sand' && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 4; sy = 0.92; rot = 0.12 * Math.sin(t * 6); }
+    else if (P.fallKind === 'splash' && BT.moves && !P.wet) { s = BT.moves; hh = BT.movesH; frame = 3; rot = 0.5; }
+    else if (P.fallKind === 'splash') { frame = Math.floor(t * 6) % 10; rot = 0.1 * Math.sin(t * 3); }
     else if (P.fall > 0 && P.fallWall && BT.moves) { const tf = 1.5 - P.fall; s = BT.moves; hh = BT.movesH; frame = tf < 0.42 ? 3 : 4;
       rot = tf < 0.42 ? smooth(0, 0.42, tf) * 1.3 : tf < 1.05 ? 1.3 : 1.3 * (1 - smooth(1.05, 1.4, tf)); fallY = tf < 0.42 ? Math.sin(Math.PI * tf / 0.42) * 0.75 : 0;
       if (tf >= 0.42 && !P.hitGround) { P.hitGround = true; shake(0.35); sandPuff(new THREE.Vector3(P.x - 0.6, 0.15, P.z), 14, 1); AU.thud(); } }
     else if (P.fall > 0 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 4; rot = 0.35 * Math.sin(Math.PI * clamp(P.fall / 0.7, 0, 1)); sy = 0.95; }
     else if (P.air && BT.moves) { s = BT.moves; hh = BT.movesH; frame = P.takeoff > 0 ? 2 : 3; }
+    else if (onSlope() && BT.moves) { s = BT.moves; hh = BT.movesH; frame = Math.abs(P.lean) > 0.28 ? (P.lean < 0 ? 0 : 1) : 4; sy = 0.97; rot = -P.lean * 0.15; }
     else if (P.land > 0 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 4; sy = 0.94; sx = 1.04; }
     else if (Math.abs(P.lean) > 0.28 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = P.lean < 0 ? 0 : 1; }
     else if (R.mode === 'title' && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 5; sy = 1 + (R.reduce ? 0 : Math.abs(Math.sin(t * 3)) * 0.02); }
-    else if (P.speed < 0.5) frame = 0;
+    else if (P.speed < 0.5) frame = R.fin ? 0 : 0;
     else { frame = Math.floor(P.dist / 0.55) % 10; if (P.stumble > 0) rot = Math.sin(P.stumble * 20) * 0.15; }
     if (boy.material.map !== s.t) { boy.material.map = s.t; boy.customDepthMaterial.map = s.t; boy.material.needsUpdate = boy.customDepthMaterial.needsUpdate = true; }
     frameOf(s, frame); const bh = BOY_H * hh[1] / hh[2]; boy.scale.set(bh * hh[0] / hh[1] * sx, bh * sy, 1);
     boy.position.set(P.x, P.y + fallY + (R.on && !P.air && P.fall <= 0 && !reduce ? Math.abs(Math.sin(t * 15)) * 0.04 : 0), P.z);
-    boy.rotation.set(0, 0, 0); boy.rotation.y = Math.atan2(camera.position.x - P.x, camera.position.z - P.z) * 0.6; boy.rotateZ(rot); boy.visible = !R.ride;
+    boy.rotation.set(0, 0, 0); boy.rotation.y = Math.atan2(camera.position.x - P.x, camera.position.z - P.z) * (R.finPose ? 1 : 0.6); boy.rotateZ(rot); boy.visible = !R.ride;
   } else if (fallback) { fallback.position.set(P.x, P.y, P.z); fallback.rotation.y = Math.PI; const k = P.speed > 0.5 ? Math.sin(P.dist * 2.8) : 0; fallback.legs[0].rotation.x = k * 0.8; fallback.legs[1].rotation.x = -k * 0.8; fallback.arms[0].rotation.x = -k * 0.7; fallback.arms[1].rotation.x = k * 0.7;
     fallback.rotation.z = P.fall > 0 && P.fallWall ? 1.2 * Math.sin(Math.PI * clamp((1.5 - P.fall) / 1.5, 0, 1)) : 0; fallback.visible = !R.ride; }
   /* the camel ride: the camel runs, he rides on top */
@@ -266,7 +313,7 @@ export function draw(dt, rdt) {
   if (R.rideCheer > 0) R.rideCheer -= dt;
   boyShadow.position.set(P.x, groundY(P.x, P.z, t) + 0.03, P.z); const ss = Math.max(0.3, 1.0 - (P.y - groundY(P.x, P.z, t)) * 0.25) * (riding ? 1.6 : 1); boyShadow.scale.set(1.1 * ss, 1, 0.6 * ss * (riding ? 1.5 : 1));
   /* his freed friends run beside him, outside the lanes */
-  R.friends.forEach((f) => { const z = P.z - 2.2 - f.row * 2.4, x = f.side * 4.5, sh = BOY_H * 1.03, fr = Math.floor((P.dist / 0.55) + f.ph * 10) % 10; f.m.material.map.offset.x = (R.mode === 'title' ? 0 : fr) / 10;
+  R.friends.forEach((f) => { const z = P.z - 2.2 - f.row * 2.4, x = f.side * (R.friendsClose ? 1.3 + f.row * 0.4 : 4.5), sh = BOY_H * 1.03, fr = Math.floor((P.dist / 0.55) + f.ph * 10) % 10; f.m.material.map.offset.x = (R.mode === 'title' ? 0 : fr) / 10;
     f.m.scale.set(sh * f.s.fw / f.s.fh, sh, 1); f.m.position.set(x, groundY(x, z, t), z); faceCam(f.m, 0.6); });
   R.orbs.forEach((o) => { if (o.got) return; o.s.position.y = o.y + groundY(o.x, o.z, t) + Math.sin(t * 3 + o.ph) * 0.12; });
   R.chests.forEach((c) => { c.g.children[3].material.opacity = 0.5 + 0.3 * Math.sin(t * 5); c.g.position.y = groundY(c.g.position.x, c.z, t); });
@@ -276,8 +323,13 @@ export function draw(dt, rdt) {
   const port = camera.aspect < 0.9; let want;
   if (R.mode === 'end') { const k = smooth(0, 3, R.endT); want = tmp.set(P.x + lerp(0, 2.2, k), lerp(3.4, 1.9, k) + P.y, P.z + lerp(7.5, 5.4, k)); camLook.set(P.x - k * 0.4, lerp(1.3, 1.6, k) + P.y, P.z - 10); }
   else if (R.mode === 'title') { const a = reduce ? 0.4 : 0.4 + Math.sin(t * 0.15) * 0.35; want = tmp.set(P.x + Math.sin(a) * 4.6, 1.15 + (port ? 0.5 : 0), P.z + Math.cos(a) * 4.6); camLook.set(P.x - 0.3, port ? -1.3 : -0.55, P.z - 2); }
-  else { want = tmp.set(P.x * 0.82 + P.lean * -0.25, lerp(3.5, 1.85, R.swoop) + (riding ? 1.3 : 0) + (P.y - groundY(P.x, P.z, t)) * 0.25 + P.y * 0.6 + (port ? 0.9 : 0), P.z + lerp(7.6, 5.6, R.swoop) + (riding ? 1.5 : 0) + (port ? -2.1 : 0) + (COLLAPSE.on ? 2.4 : 0)); if (COLLAPSE.on) want.y += 0.8;
-    camLook.set(P.x * 0.9, lerp(1.25, 1.55, R.swoop) + P.y * 0.8 + (riding ? 1 : 0) + (port ? -0.7 : 0), P.z - (port ? 7 : 10)); }
+  else { const base = dropAt(P.z), ry = Math.max(-6, P.y - base), slope = onSlope() ? 1 : 0; R.leapCam = lerp(R.leapCam || 0, P.air && R.leapCam > 0.05 && !reduce ? 1 : 0, 1 - Math.exp(-rdt * (P.air ? 3 : 1.5)));
+    want = tmp.set(P.x * 0.82 + P.lean * -0.25 + R.leapCam * 4.2, lerp(3.5, 1.85, R.swoop) + (riding ? 1.3 : 0) + (P.y - groundY(P.x, P.z, t)) * 0.25 * (1 - R.leapCam) + base + ry * 0.6 + (port ? 0.9 : 0) + slope * 1.6 + R.leapCam * 0.4, P.z + lerp(7.6, 5.6, R.swoop) + (riding ? 1.5 : 0) + (port ? -2.1 : 0) + (COLLAPSE.on ? 2.4 : 0) + slope * 1.4 - R.leapCam * 3.5); if (COLLAPSE.on) want.y += 0.8;
+    camLook.set(P.x * 0.9 - R.leapCam * 0.6, lerp(1.25, 1.55, R.swoop) + base + ry * 0.8 + (riding ? 1 : 0) + (port ? -0.7 : 0) - slope * 2.2, P.z - (port ? 7 : 10));
+    if (R.look > 0 && !reduce) { const k = smooth(0, 0.5, R.look); want.set(lerp(want.x, P.x + 3.4, k), lerp(want.y, base + 7.5, k), lerp(want.z, P.z + 33, k)); camLook.set(lerp(camLook.x, P.x, k), lerp(camLook.y, base + 1.2, k), lerp(camLook.z, P.z - 3, k)); }
+    if (P.fallKind === 'splash') { want.set(P.x * 0.6, base + 5.2, P.z + 7.5); camLook.set(P.x, Math.max(P.y, base - 9) + 0.8, P.z - 3); }
+    if (R.cut && R.cut.k === 'cave') { want.set(P.x + 4.2, base + 2.8, P.z + 7); camLook.set(P.x + 2.5, base + 1.6, P.z - 6); }
+    if (finCam(want, camLook, base)) { if (reduce) camPos.copy(want); } }
   let dip = 0, dipX = P.x; R.walls.forEach((w) => { if (w.passX != null) { const k = 1 - smooth(2.2, 6, Math.abs(want.z - w.z)); if (k > dip) { dip = k; dipX = w.passX; } } });
   if (dip > 0) { want.y = lerp(want.y, 2.25 + P.y, dip); want.x = lerp(want.x, dipX, dip); }
   camPos.lerp(want, 1 - Math.exp(-rdt * (R.mode === 'end' ? 2 : R.mode === 'title' ? 1.5 : 7)));
@@ -286,9 +338,10 @@ export function draw(dt, rdt) {
   camera.lookAt(camLook); R.camRoll = lerp(R.camRoll, reduce ? 0 : -P.lean * 0.06, 1 - Math.exp(-rdt * 6)); camera.rotateZ(R.camRoll);
   const baseFov = Math.max(52, 2 * Math.atan(0.62 / camera.aspect) * 180 / Math.PI); const fovW = Math.min(100, baseFov + R.swoop * 8 + (R.slowT > 0 ? -6 : 0) + Math.min(5, (P.speed - 13) * 0.6)); camera.fov = lerp(camera.fov, fovW, 1 - Math.exp(-rdt * 3)); camera.updateProjectionMatrix();
   propsTick(t);
-  sun.target.position.set(P.x, 0, P.z - 18); sun.position.copy(sun.target.position).addScaledVector(T.lightDir, 80);
+  lampDraw(); nightApply(R.night || 0, P.x, P.y, P.z); if (R.night > 0.001) { const lp = new THREE.Vector3(P.x, P.y + 1.0, P.z).project(camera); finalPass.uniforms.uLamp.value.set(lp.x * 0.5 + 0.5, lp.y * 0.5 + 0.5); }
+  sun.target.position.set(P.x, P.y, P.z - 18); sun.position.copy(sun.target.position).addScaledVector(T.lightDir, 80);
   const sc = sunScreen(), u = finalPass.uniforms; u.uSun.value.set(sc.x * 0.5 + 0.5, sc.y * 0.5 + 0.5, sc.z < 1 ? 1 - R.dip * 0.9 : 0); u.uTime.value = t;
-  u.uStorm.value = R.mode === 'run' ? smooth(0.1, 0.9, R.storm) : 0; u.uGold.value = R.gold * 0.3; u.uDark.value = R.dark; u.uFocus.value = port ? 0.36 : 0.40;
+  u.uStorm.value = R.mode === 'run' ? smooth(0.1, 0.9, R.storm) : 0; u.uGold.value = R.gold * 0.3; u.uDark.value = Math.max(R.dark, (R.fade || 0) * 0.95); u.uFocus.value = port ? 0.36 : 0.40;
   bloom.strength = 0.55 + R.gold * 0.8 + (R.mode === 'end' ? 0.3 : 0);
 }
 export { laneOf, input };

@@ -9,8 +9,8 @@ Start a new Claude Code session on this repository, branch `claude/exciting-maye
 - **His camp:** module `tools/midbar-3d-camp/` (API in its README), not wired in yet.
 - **Look links for the HoS:** the 3D game https://claude.ai/artifact/4PfRfdYEVJtrVMxvXMizga · his camp https://claude.ai/artifact/XNmQpLXaX5yWRsjPT3kXPA · the painted game https://claude.ai/artifact/LTF7UQcTzrzdjEZTwhX9me
 
-## In progress when this was written
-- Round 2 (big moments: Great Gate finale with the friend running out, real W3 gorge, W2 canyon chase, W4 dune slide, W5 waterfall leap, W6 night lantern run) was being built in `tools/midbar-3d/src/` (`moments.js`, `scene.js`, `play.js`, `audio.js`). If those files are uncommitted when you start: run the build and the tests; if they pass, look at screenshots as a boy, commit and push; if not, finish or fix them.
+## Done
+- Round 2 (2026-12-01): big moments, each opened only by reading: W2 canyon chase (boulder, side cave), real W3 gorge walls with waterfalls (bridge collapse kept), W4 dune slide, W5 waterfall leap, W6 night lantern run; finales: the friend runs out of the Great Gate (W1-3), Zeidy's lantern (W4), the jars fill (W5), the camp cheers (W6). Tests check every moment and finale. Left: a real Chromebook check (possible hitch when the slide/leap ground is rebuilt), the night is deep dusk, simple code-made cave/jars/lantern, a fade instead of a climb after a wrong ledge, tight gate camera on phones.
 
 ## Next (round 3)
 1. Wire his camp into the game between runs (light earned → build), with a "look at my whole camp" button on phones.

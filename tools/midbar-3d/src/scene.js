@@ -33,14 +33,14 @@ export const THEMES = {
 
 /* ---------------- renderer, light, post ---------------- */
 export const V = { q: 2, scale: 1, t: 0 };
-export let renderer, scene, camera, composer, bloom, finalPass, sun, hemi, doorLight, theme = THEMES.W1, wid = 'W1';
+export let renderer, scene, camera, composer, bloom, finalPass, sun, hemi, doorLight, lampLight, theme = THEMES.W1, wid = 'W1';
 export const T = {};   // shared textures and materials
 const FinalShader = {
   uniforms: { tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uStorm: { value: 0 }, uSun: { value: new THREE.Vector3(0.3, 0.6, 1) }, uFocus: { value: 0.42 },
-    uExposure: { value: 1.0 }, uGold: { value: 0 }, uDark: { value: 0 }, uDof: { value: 1 }, uTint: { value: new THREE.Vector3(1.03, 1, 0.95) }, uRay: { value: 0.45 } },
+    uExposure: { value: 1.0 }, uGold: { value: 0 }, uDark: { value: 0 }, uNight: { value: 0 }, uLamp: { value: new THREE.Vector2(0.5, 0.35) }, uDof: { value: 1 }, uTint: { value: new THREE.Vector3(1.03, 1, 0.95) }, uRay: { value: 0.45 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform vec2 uRes; uniform float uTime, uStorm, uFocus, uExposure, uGold, uDark, uDof, uRay; uniform vec3 uSun, uTint; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform vec2 uRes, uLamp; uniform float uTime, uStorm, uFocus, uExposure, uGold, uDark, uDof, uRay, uNight; uniform vec3 uSun, uTint; varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
     float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
     float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ v += a*noise(p); p = p*2.03 + 7.1; a *= 0.5; } return v; }
@@ -67,6 +67,8 @@ const FinalShader = {
         float grains = step(0.992, hash(floor(sp * vec2(90.0, 300.0) + vec2(uTime * 160.0, uTime * 25.0)))) * smoothstep(0.1, 0.6, m);
         sand *= 0.75 + fbm(sp * 1.6 + vec2(uTime * 0.5, -uTime * 0.2)) * 0.5;
         col = mix(col, sand, m * 0.96) + vec3(0.5, 0.35, 0.18) * grains; }
+      if (uNight > 0.001) { vec2 lp = (uv - uLamp) * vec2(uRes.x / uRes.y, 1.0); float pool = 1.0 - smoothstep(0.12, 0.8, length(lp));
+        col *= mix(1.0, 0.3 + 0.7 * pool, uNight); col += vec3(0.015, 0.02, 0.05) * uNight * (1.0 - pool); }
       vec2 q = uv - 0.5; col *= 1.0 - dot(q, q) * 0.55; col = mix(col, vec3(0.03, 0.02, 0.02), uDark);
       col = toSRGB(col); col += (hash(uv * uRes + uTime) - 0.5) / 255.0; gl_FragColor = vec4(col, 1.0);
     }`,
@@ -85,6 +87,7 @@ export function initScene(stage) {
   scene.add(sun, sun.target);
   hemi = new THREE.HemisphereLight(0xa8c8ff, 0xe09a55, 1.25); scene.add(hemi);
   doorLight = new THREE.PointLight(0xffc860, 0, 18, 1.6); scene.add(doorLight);   // always present (no shader recompiles); lit when a right door opens
+  lampLight = new THREE.PointLight(0xffb560, 0, 15, 1.4); scene.add(lampLight);   // his lantern on the night run (no shadow)
   rt = new THREE.WebGLRenderTarget(innerWidth * V.scale, innerHeight * V.scale, { type: THREE.HalfFloatType, samples: 4 });
   composer = new EffectComposer(renderer, rt); composer.setPixelRatio(V.scale);
   composer.addPass(new RenderPass(scene, camera));
@@ -133,6 +136,14 @@ function woodCanvas() { const c = cv(256, 64), x = c.getContext('2d'); x.fillSty
 function rippleCanvas() { const c = cv(256, 256), x = c.getContext('2d'); x.fillStyle = '#4fb4d8'; x.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(255,255,255,${0.12 + rnd() * 0.3})`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); const cx = rnd() * 256, cy = rnd() * 256; x.ellipse(cx, cy, 8 + rnd() * 26, 2 + rnd() * 4, 0, 0, Math.PI); x.stroke(); }
   return c; }
+/* falling water: streaks of white over clear blue (it scrolls down) */
+function fallCanvas() { const c = cv(128, 512), x = c.getContext('2d'); x.fillStyle = 'rgba(170,220,245,.55)'; x.fillRect(0, 0, 128, 512);
+  for (let i = 0; i < 140; i++) { const sx = rnd() * 128, w = 1 + rnd() * 4, y = rnd() * 512, l = 40 + rnd() * 200, g = x.createLinearGradient(0, y, 0, y + l); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, `rgba(255,255,255,${0.35 + rnd() * 0.6})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(sx, y, w, l); x.fillRect(sx, y - 512, w, l); }
+  const e = x.createLinearGradient(0, 0, 128, 0); e.addColorStop(0, 'rgba(0,0,0,1)'); e.addColorStop(0.14, 'rgba(0,0,0,0)'); e.addColorStop(0.86, 'rgba(0,0,0,0)'); e.addColorStop(1, 'rgba(0,0,0,1)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = e; x.fillRect(0, 0, 128, 512); return c; }
+/* rock grain for the gorge walls (light, so the layer colours show through) */
+function rockCanvas() { const c = cv(256, 256), x = c.getContext('2d'); x.fillStyle = '#e8e0d8'; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(${rnd() < 0.5 ? '90,60,40' : '255,250,240'},${0.12 + rnd() * 0.2})`; x.lineWidth = 1 + rnd() * 3; x.beginPath(); const y = rnd() * 256; x.moveTo(0, y); x.bezierCurveTo(85, y + (rnd() - 0.5) * 14, 170, y + (rnd() - 0.5) * 14, 256, y + (rnd() - 0.5) * 6); x.stroke(); }
+  for (let i = 0; i < 500; i++) { x.fillStyle = `rgba(${rnd() < 0.5 ? '70,45,30' : '255,245,230'},${0.1 + rnd() * 0.2})`; x.fillRect(rnd() * 256, rnd() * 256, 1 + rnd() * 3, 1 + rnd() * 2); } return c; }
 function makeTextures() {
   T.spark = tex((() => { const c = radial([[0, '#fff'], [0.25, 'rgba(255,210,120,.9)'], [1, 'rgba(0,0,0,0)']], 64), x = c.getContext('2d'); x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgba(255,230,160,.8)'; x.fillRect(30, 4, 4, 56); x.fillRect(4, 30, 56, 4); return c; })());
   T.glow = tex(radial([[0, 'rgba(255,255,255,1)'], [0.3, 'rgba(255,220,150,.55)'], [1, 'rgba(255,180,80,0)']]));
@@ -154,6 +165,10 @@ function makeTextures() {
   const rp = tex(rippleCanvas()); rp.wrapS = rp.wrapT = THREE.RepeatWrapping; rp.repeat.set(6, 6); T.ripple = rp;
   T.waterMat = new THREE.MeshPhongMaterial({ map: rp, color: 0x9fe4ff, specular: 0xffffff, shininess: 90, transparent: true, opacity: 0.88, emissive: 0x0a3a50 });
   T.rope = new THREE.MeshStandardMaterial({ color: 0xb08850, roughness: 1 });
+  const ft = tex(fallCanvas()); ft.wrapS = ft.wrapT = THREE.RepeatWrapping; T.fallTex = ft;
+  T.fallMat = new THREE.MeshBasicMaterial({ map: ft, transparent: true, depthWrite: false, color: new THREE.Color(1.2, 1.3, 1.4), side: THREE.DoubleSide });
+  const rk = tex(rockCanvas()); rk.wrapS = rk.wrapT = THREE.RepeatWrapping; T.rockTex = rk;
+  T.cliffMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: rk, roughness: 0.95, flatShading: true, side: THREE.DoubleSide });
   T.planeGeo = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0);
 }
 
@@ -196,11 +211,23 @@ export function partsTick(dt) {
 export function partsClear() { parts.forEach((p) => { p.alive = false; p.s.visible = false; }); }
 
 /* ---------------- the ground of each world ---------------- */
+/* THE BIG MOMENTS' GROUND: the dune slide's long drop (World 4) and the gaps of the waterfall leap (World 5) */
+export const FX = { slide: null, leaps: [] };
+const ramp = (u, b) => (u <= 0 ? 0 : u < b ? (u * u) / (2 * b) : u - b / 2);
+export function dropAt(z) { const s = FX.slide; if (!s) return 0; const u = s.zs - z; return -s.k * (ramp(u, 10) - ramp(u - (s.zs - s.ze), 10)); }
+export function leapAt(z, m = 0) { for (const L of FX.leaps) if (z < L.edge + m && z > L.back - m) return L; return null; }
 export function H(x, z) {
+  let h = H0(x, z); const L = leapAt(z, 4);
+  if (L) { const ax = Math.abs(x), mz = smooth(L.edge + 0.6, L.edge - 0.6, z) * smooth(L.back - 0.6, L.back + 0.6, z), mc = smooth(L.edge + 4, L.edge, z) * smooth(L.back - 4, L.back, z);
+    const cliff = lerp(-9.6, 9 + 1.4 * Math.sin(z * 0.7 + x * 0.3) + 0.8 * Math.sin(z * 1.9 - x), smooth(9.2, 11.5, ax));
+    h = ax < 9.2 ? lerp(h, cliff, mz) : lerp(h, Math.max(h, cliff), mc); }
+  return h + dropAt(z);
+}
+function H0(x, z) {
   const ax = Math.abs(x), s = Math.sign(x) || 1, g = theme.ground;
-  if (g === 'gorge') {   /* the rope bridge: a deep gorge, cliffs far off on both sides */
-    const c = smooth(17, 27, ax + 3 * Math.sin(z * 0.05 + s)) * (40 + 6 * Math.sin(z * 0.04 + s) + 3 * Math.sin(z * 0.11 - x * 0.07));
-    return -34 + c - 0.8 * Math.sin(c * 1.4) + 1.2 * Math.sin(z * 0.07 + x * 0.1);
+  if (g === 'gorge') {   /* the rope bridge: the river far down; the rock walls are their own mesh (gorgeWalls); flat land behind their rims */
+    const c = smooth(23.5, 28, ax) * (44 + 2 * Math.sin(z * 0.05 + s) + 1.5 * Math.sin(z * 0.11 - x * 0.07));
+    return -34 + c + 0.6 * Math.sin(z * 0.07 + x * 0.1);
   }
   if (g === 'canyon') {   /* red rock walls rising close beside the path, in layers */
     const wallH = 15 + 6 * Math.sin(z * 0.045 + s * 1.3) + 3 * Math.sin(z * 0.13 + s), c = smooth(7.8, 11.5, ax + 0.9 * Math.sin(z * 0.21 + s * 2)) * wallH;
@@ -219,10 +246,11 @@ export function H(x, z) {
   if (theme.water === 'pool') { const pz = ((z % 90) + 90) % 90; if (s < 0 && pz < 30) h -= smooth(1.0, 0.0, Math.hypot((ax - 13) / 5.5, (pz - 15) / 11)) * 2.6; }   /* the oasis pool beside the path */
   return h;
 }
-function groundColor(x, h, out) {
+function groundColor(x, h, out, z) {
   const g = theme.ground, ax = Math.abs(x);
   if (g === 'canyon') { const red = smooth(0.4, 3, h), band = 0.5 + 0.5 * Math.sin(h * 1.7); out[0] = lerp(1.0, 0.95 + band * 0.08, red); out[1] = lerp(0.97, 0.55 + band * 0.12, red); out[2] = lerp(0.93, 0.42 + band * 0.08, red); return; }
-  if (g === 'gorge') { const band = 0.5 + 0.5 * Math.sin(h * 0.9), top = smooth(3, 7, h); out[0] = lerp(0.98 + band * 0.06, 0.78, top); out[1] = lerp(0.72 + band * 0.08, 0.86, top); out[2] = lerp(0.55 + band * 0.06, 0.56, top); if (h < -30) { out[0] = 0.7; out[1] = 0.85; out[2] = 0.75; } return; }
+  if (g === 'gorge') { const band = 0.5 + 0.5 * Math.sin(h * 0.9), top = smooth(6, 9, h); out[0] = lerp(0.95 + band * 0.08, 0.86, top); out[1] = lerp(0.6 + band * 0.08, 0.84, top); out[2] = lerp(0.45 + band * 0.06, 0.55, top); if (h < -30) { out[0] = 0.62; out[1] = 0.72; out[2] = 0.62; } return; }
+  if (h > 2.5 && ax > 9 && ax < 16 && leapAt(z, 4)) { const band = 0.5 + 0.5 * Math.sin(h * 1.3); out[0] = 0.86 + band * 0.08; out[1] = 0.74 + band * 0.06; out[2] = 0.6; return; }
   if (g === 'springs') { const grass = smooth(0.6, 1.2, h) * (0.5 + 0.5 * Math.sin(x * 0.7 + h * 3)); out[0] = lerp(1.0, 0.7, grass); out[1] = lerp(0.97, 1.08, grass); out[2] = lerp(0.93, 0.62, grass); if (h < 0.1) { out[0] *= 0.8; out[1] *= 0.85; } return; }
   const crest = clamp(h * 0.06, 0, 0.25), side = smooth(4, 7, ax); out[0] = 1.0 + crest * 0.2; out[1] = 0.97 + crest * 0.1 - side * 0.03; out[2] = 0.93 - side * 0.05;
 }
@@ -240,7 +268,7 @@ function fillChunk(m, z0) {
   for (let j = 0; j <= ZN; j++) for (let i = 0; i < nx; i++) {
     const k = j * nx + i, x = XS[i], z = z0 - (j / ZN) * CH_LEN, h = H(x, z); p[k * 3] = x; p[k * 3 + 1] = h; p[k * 3 + 2] = z;
     v.set(H(x - e, z) - H(x + e, z), 2 * e, H(x, z - e) - H(x, z + e)).normalize(); n[k * 3] = v.x; n[k * 3 + 1] = v.y; n[k * 3 + 2] = v.z;
-    uv[k * 2] = x / 7; uv[k * 2 + 1] = z / 7; groundColor(x, h, tmpC); col[k * 3] = tmpC[0]; col[k * 3 + 1] = tmpC[1]; col[k * 3 + 2] = tmpC[2];
+    uv[k * 2] = x / 7; uv[k * 2 + 1] = z / 7; groundColor(x, h - dropAt(z), tmpC, z); col[k * 3] = tmpC[0]; col[k * 3 + 1] = tmpC[1]; col[k * 3 + 2] = tmpC[2];
   }
   ['position', 'normal', 'uv', 'color'].forEach((k) => { g.attributes[k].needsUpdate = true; }); g.computeBoundingSphere();
 }
@@ -281,6 +309,7 @@ function propKinds(D) {
 }
 function pickKind() { const tot = kinds.reduce((a, k) => a + k.w, 0); let r = rnd() * tot; for (const k of kinds) { if ((r -= k.w) <= 0) return k; } return kinds[0]; }
 function placeItem(it, z) {
+  if (leapAt(z, 5)) z = leapAt(z, 5).back - 6;   /* nothing stands in a waterfall's gap */
   const k = pickKind(); if (!k) return; let s = rnd() < 0.5 ? -1 : 1, ax = lerp(k.side[0], k.side[1], Math.pow(rnd(), 1.4));
   if (theme.ground === 'gorge') ax = 5.6 + rnd() * 1.2;          /* on the bridge: things stand on its edge platforms only */
   if (theme.ground === 'canyon') ax = Math.min(ax, 7.4);          /* in the canyon: between the path and the rock walls */
@@ -290,9 +319,9 @@ function placeItem(it, z) {
 export function propRocks() { return kinds.filter((k) => k.rock); }
 
 /* ---------------- each world's extras: the bridge, water, lanterns, mist, the canyon's sky glow ---------------- */
-let extra = [], planks = null, posts = null, ropes = [], water = [], lanterns = null, lglow = [], mist = [], pathMesh = null;
+let extra = [], planks = null, posts = null, ropes = [], water = [], lanterns = null, lglow = [], mist = [], pathMesh = null, cliffs = [];
 const NPL = 96, PLK = 0.72;
-function clearWorld() { COLLAPSE.on = false; COLLAPSE.z = 1e9;
+function clearWorld() { COLLAPSE.on = false; COLLAPSE.z = 1e9; FX.slide = null; FX.leaps.length = 0; cliffs.forEach((m) => scene.remove(m)); cliffs = [];
   [...chunks, ...layers, ...extra, ...kinds.map((k) => k.mesh), ...water, ...ropes, ...lglow, ...mist].forEach((m) => { scene.remove(m); if (m.geometry && m.geometry !== T.planeGeo) m.geometry.dispose(); });
   kinds.forEach((k) => k.tex.dispose()); chunks.length = layers.length = 0; extra = []; kinds = []; items = []; planks = posts = lanterns = null; ropes = []; water = []; lglow = []; mist = []; if (pathMesh) { scene.remove(pathMesh); pathMesh = null; }
 }
@@ -312,7 +341,7 @@ export function setWorld(w, D) {
   band(pic(theme.sky) || tex(skyCanvas()), 560, az - 0.47 * L, az + 0.53 * L, -36, 560 * L / 2, 1, { plain: true, order: -20 });
   const far = pic(theme.far); if (far) band(far, 470, -1.9, 1.9, theme.ground === 'gorge' ? -40 : -24, 150, 2, { haze: 0.42, bottom: 0.45, tint: 0xffe0d0, order: -19 });
   const dn = pic(theme.dunes); if (dn) band(dn, 380, -1.9, 1.9, -22, 95, 3, { haze: 0.18, bottom: 0.3, order: -18 });
-  const mid = pic(theme.mid); if (mid) { const a = theme.midArc || [-1.9, 1.9]; band(mid, 300, a[0], a[1], theme.ground === 'gorge' ? -44 : theme.ground === 'canyon' ? -6 : -12, 60, theme.midArc ? 1 : 2, { haze: 0.28, bottom: 0.32, order: -17 }); }
+  const mid = theme.ground === 'gorge' ? null : pic(theme.mid); if (mid) { const a = theme.midArc || [-1.9, 1.9]; band(mid, 300, a[0], a[1], theme.ground === 'gorge' ? -44 : theme.ground === 'canyon' ? -6 : -12, 60, theme.midArc ? 1 : 2, { haze: 0.28, bottom: 0.32, order: -17 }); }
   /* the sun: a flare that the bloom turns into real glare */
   const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(2.6, 1.9, 1.1).multiplyScalar(w === 'W6' ? 0.6 : 1), blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true }));
   sunGlow.renderOrder = -15; scene.add(sunGlow); extra.push(sunGlow); T.sunGlow = sunGlow;
@@ -322,7 +351,7 @@ export function setWorld(w, D) {
     let pt; if (pathI) { pt = tex(pathI); } else { const c = cv(256, 256), x = c.getContext('2d'); x.fillStyle = '#e9a85e'; x.fillRect(0, 0, 256, 256); x.fillStyle = 'rgba(140,80,30,.35)'; for (let i = 0; i < 60; i++) { x.beginPath(); x.ellipse(i % 2 ? 85 : 171, i * 4.3, 5, 3, 0, 0, 7); x.fill(); } pt = tex(c); }
     pt.wrapT = THREE.RepeatWrapping;
     const am = cv(256, 4), ax = am.getContext('2d'), ag = ax.createLinearGradient(0, 0, 256, 0); ag.addColorStop(0, '#000'); ag.addColorStop(0.08, '#fff'); ag.addColorStop(0.92, '#fff'); ag.addColorStop(1, '#000'); ax.fillStyle = ag; ax.fillRect(0, 0, 256, 4);
-    const PW = (LANE * 2) / 0.67, PL = 320; pathMesh = new THREE.Mesh(new THREE.PlaneGeometry(PW, PL).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: pt, alphaMap: tex(am, false), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, color: w === 'W6' ? 0xd8b8b8 : 0xfff0e0 }));
+    const PW = (LANE * 2) / 0.67, PL = 320; pathMesh = new THREE.Mesh(new THREE.PlaneGeometry(PW, PL, 1, 320).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: pt, alphaMap: tex(am, false), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, color: w === 'W6' ? 0xd8b8b8 : 0xfff0e0 }));
     pt.repeat.set(1, PL / PW); pathMesh.receiveShadow = true; pathMesh.renderOrder = -1; pathMesh.position.y = 0.01; pathMesh.tileLen = PW; scene.add(pathMesh);
   }
   /* props */
@@ -333,10 +362,11 @@ export function setWorld(w, D) {
     posts = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.13, 0.16, 1.7, 7).translate(0, 0.6, 0), T.darkWood, 48); posts.castShadow = true; posts.frustumCulled = false; scene.add(posts); extra.push(posts);
     [-1, 1].forEach((s) => [1.15, 0.55].forEach((y) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 260, 5).rotateX(Math.PI / 2), T.rope); r.s = s; r.y0 = y; scene.add(r); ropes.push(r); }));
     const river = new THREE.Mesh(new THREE.PlaneGeometry(90, 600).rotateX(-Math.PI / 2), T.waterMat.clone()); river.material.color.set(0x7fd6ff); river.material.opacity = 1; river.position.y = -32.5; river.follow = 1; scene.add(river); water.push(river);
-    for (let i = 0; i < 14; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.mist, transparent: true, depthWrite: false, opacity: 0.55, fog: false })); m.scale.set(30, 12, 1); m.ox = (rnd() - 0.5) * 60; m.oz = -rnd() * 160; m.oy = -6 - rnd() * 20; scene.add(m); mist.push(m); }
+    for (let i = 0; i < 14; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.mist, transparent: true, depthWrite: false, opacity: 0.55, fog: false })); m.scale.set(30, 12, 1); m.ox = (rnd() - 0.5) * 22; m.oz = -rnd() * 160; m.oy = -14 - rnd() * 16; scene.add(m); mist.push(m); }
+    gorgeWalls();
   }
   /* World 1's pool and World 5's springs: one water sheet that shows wherever the ground dips under it */
-  if (theme.water) { [-1, 1].forEach((s) => { if (theme.water === 'pool' && s > 0) return; const wm = new THREE.Mesh(new THREE.PlaneGeometry(40, 400).rotateX(-Math.PI / 2), T.waterMat); wm.position.set(s * 25.4, theme.water === 'pool' ? -0.25 : -0.05, 0); wm.follow = 1; wm.receiveShadow = true; scene.add(wm); water.push(wm); }); }
+  if (theme.water) { [-1, 1].forEach((s) => { if (theme.water === 'pool' && s > 0) return; const wm = new THREE.Mesh(new THREE.PlaneGeometry(40, 400).rotateX(-Math.PI / 2), T.waterMat); wm.springs = theme.water === 'springs'; wm.position.set(s * 25.4, theme.water === 'pool' ? -0.25 : -0.05, 0); wm.follow = 1; wm.receiveShadow = true; scene.add(wm); water.push(wm); }); }
   /* World 6: lanterns along the path in the dusk */
   if (theme.lanterns) {
     lanterns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.045, 0.06, 2.0, 6).translate(0, 1.0, 0), T.woodMat, 24); lanterns.castShadow = true; lanterns.frustumCulled = false; scene.add(lanterns); extra.push(lanterns);
@@ -345,6 +375,43 @@ export function setWorld(w, D) {
   }
 }
 
+/* World 3's gorge: real rock walls in layers of red and sandstone, ledges (some mossy), waterfalls pouring from the rims into the river.
+   Built once per side (periodic along the path) and shared by three copies that leapfrog as he runs. */
+const LZC = 240;
+function cliffX(sd, y, z) { const ph = sd > 0 ? 1.7 : 0.4, w = (k) => Math.sin(z * 6.2832 * k / LZC + ph * k), b = Math.floor((y + 37) / 5.6), f = (y + 37) / 5.6 - b;
+  return 15.2 + 1.3 * w(3) + 0.7 * w(7) + 0.35 * w(17) + b * 0.9 + smooth(0.8, 0.95, f) * 1.1 + 0.25 * f + 0.35 * Math.sin(z * 0.9 + b * 2.1) * (1 - f) + 0.12 * Math.sin(z * 3.1 + y * 1.7); }
+const PAL = [[0.78, 0.36, 0.22], [0.94, 0.62, 0.4], [0.68, 0.3, 0.2], [0.97, 0.74, 0.52], [0.82, 0.42, 0.26], [0.9, 0.55, 0.34], [0.64, 0.28, 0.2], [0.95, 0.68, 0.46]];
+function cliffGeo(sd) {
+  const NZ = 120, NY = 54, pos = [], col = [], uv = [], idx = [];
+  for (let j = 0; j <= NZ; j++) { const z = -j * LZC / NZ;
+    for (let i = 0; i <= NY; i++) { const y = -37 + i * (49 / NY), b = Math.floor((y + 37) / 5.6), f = (y + 37) / 5.6 - b; let x = cliffX(sd, y, z); if (i === NY) x += 20;
+      pos.push(sd * x, y, z); uv.push(z / 9, y / 9); const c = PAL[b % PAL.length], ledge = f > 0.84, moss = ledge && Math.sin(z * 0.21 + b * 1.7) > 0.35, sp = 0.92 + 0.08 * Math.sin(z * 2.3 + y * 5.1);
+      if (moss) col.push(0.62 * sp, 0.74 * sp, 0.4 * sp); else col.push(c[0] * sp * (ledge ? 1.06 : 1), c[1] * sp * (ledge ? 1.06 : 1), c[2] * sp * (ledge ? 0.9 : 1)); } }
+  for (let j = 0; j < NZ; j++) for (let i = 0; i < NY; i++) { const a = j * (NY + 1) + i, b = a + 1, c = a + NY + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+/* a ribbon of falling water hugging a cliff face from the rim to the river */
+function fallGeo(sd, zf, w) { const pos = [], uv = [], idx = [], N = 30;
+  for (let i = 0; i <= N; i++) { const y = 11 - i * (44 / N); [-1, 1].forEach((e) => { const z = zf + e * w / 2; pos.push(sd * (cliffX(sd, y, z) - 0.45), y, z); uv.push((e + 1) / 2, y / 14); }); if (i < N) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g; }
+function gorgeWalls() {
+  [-1, 1].forEach((sd) => { const g = cliffGeo(sd), falls = (sd > 0 ? [-55, -170] : [-110, -215]).map((zf) => fallGeo(sd, zf, 3.4 + rnd() * 2));
+    for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(g, T.cliffMat); m.receiveShadow = true; m.frustumCulled = false; scene.add(m); cliffs.push(m);
+      falls.forEach((fg, q) => { const f = new THREE.Mesh(fg, T.fallMat); f.renderOrder = 1; m.add(f); const zf = sd > 0 ? [-55, -170][q] : [-110, -215][q];
+        [0, 1].forEach((e) => { const ms = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.mist, transparent: true, depthWrite: false, opacity: 0.8 })); ms.scale.set(10, 6, 1); ms.position.set(sd * 14.5, -31 + e * 3, zf + (e - 0.5) * 2); m.add(ms); }); }); } });
+}
+/* THE NIGHT RUN (World 6): the light goes; only his lantern's pool of light stays (n = 0 day ... 1 night) */
+const NIGHT_FOG = new THREE.Color(0x141030), NIGHT_BG = new THREE.Color(0x070818), tc = new THREE.Color();
+let nightWas = 0;
+export function nightApply(n, x, y, z) {
+  if (n < 0.001 && nightWas < 0.001) return; nightWas = n;
+  sun.intensity = theme.sunI * (1 - 0.9 * n); hemi.intensity = theme.hemi[2] * (1 - 0.82 * n);
+  scene.fog.color.set(theme.fog).lerp(NIGHT_FOG, n); scene.fog.far = lerp(theme.fogF, 70, n); scene.fog.near = lerp(theme.fogN, 6, n); scene.background.set(theme.bg).lerp(NIGHT_BG, n);
+  layers.forEach((m) => { if (m.material.uniforms) { m.material.uniforms.tint.value.setScalar(1 - 0.85 * n); m.material.uniforms.haze.value.copy(scene.fog.color); } else m.material.color.setScalar(1 - 0.8 * n); });
+  if (T.sunGlow) T.sunGlow.material.opacity = 1 - n;
+  lglow.forEach((g) => { g.material.opacity = 1 - 0.85 * n; });
+  lampLight.intensity = 14 * n; lampLight.position.set(x + 0.4, y + 2.2, z - 0.8); finalPass.uniforms.uNight.value = n * 0.92;
+}
 /* ---------------- every frame: the world follows him ---------------- */
 let lastFill = 0;
 export function envTick(pz, t) {
@@ -352,8 +419,12 @@ export function envTick(pz, t) {
   let filled = 0;   /* at most one ground chunk refilled a frame (no stall) */
   chunks.forEach((m) => { if (!filled && m.z0 - CH_LEN > pz + 25) { const minZ = Math.min(...chunks.map((c) => c.z0)); fillChunk(m, minZ - CH_LEN); filled = 1; } }); lastFill = filled;
   items.forEach((it) => { if (it.z > pz + 14) placeItem(it, pz - 200 - rnd() * 30); });
-  if (pathMesh) pathMesh.position.z = Math.floor(pz / pathMesh.tileLen) * pathMesh.tileLen - 120;
-  water.forEach((w) => { if (w.follow) w.position.z = pz - 100; });
+  if (pathMesh) { pathMesh.position.z = Math.floor(pz / pathMesh.tileLen) * pathMesh.tileLen - 120;
+    const bent = !!(FX.slide || FX.leaps.length); if (bent || pathMesh.bent) { const pa = pathMesh.geometry.attributes.position, zo = pathMesh.position.z; for (let i = 0; i < pa.count; i++) pa.setY(i, bent ? pathY(pa.getZ(i) + zo) : 0); pa.needsUpdate = true; pathMesh.bent = bent; } }
+  if (cliffs.length) { const base = Math.ceil((pz + 40) / LZC) * LZC; cliffs.forEach((m, i) => { m.position.z = base - (i % 3) * LZC; }); }
+  T.fallTex.offset.y = t * 1.6;
+  const gapNear = FX.leaps.some((L) => L.back > pz - 260 && L.edge < pz + 40);
+  water.forEach((w) => { if (w.follow) w.position.z = pz - 100; if (w.springs) w.visible = !gapNear; });
   T.ripple.offset.set(t * 0.02, -t * 0.05);
   if (planks) { const base = Math.floor(pz / PLK) + 14; for (let i = 0; i < NPL; i++) { const z = (base - i) * PLK; const dz = drop(z); dummy.position.set(Math.sin(z * 3.1) * dz * 0.08, bridgeY(z, t) - 0.08 - dz, z); dummy.rotation.set(dz * 0.05 * Math.sin(z * 1.7), 0, Math.sin(z * 0.7) * 0.012 + Math.sin(t * 1.3 + z * 0.05) * 0.015 + dz * 0.04 * Math.sin(z * 2.3)); dummy.scale.set(1, 1, 1); dummy.updateMatrix(); planks.setMatrixAt(i, dummy.matrix); } planks.instanceMatrix.needsUpdate = true;
     const pb = Math.floor(pz / 6) + 2; for (let i = 0; i < 24; i++) { const z = (pb - i) * 6; [-1, 1].forEach((s, k) => { const dz = drop(z); dummy.position.set(s * 5.1, bridgeY(z, t) - dz, z); dummy.rotation.set(0, 0, s * dz * 0.03); dummy.updateMatrix(); posts.setMatrixAt(i * 2 + k, dummy.matrix); }); } posts.instanceMatrix.needsUpdate = true;
@@ -367,7 +438,13 @@ export const COLLAPSE = { on: false, z: 1e9 };
 const drop = (z) => (z > COLLAPSE.z ? Math.pow((z - COLLAPSE.z) * 1.3, 1.6) : 0);
 /* the bridge's planks sway a little under him */
 export function bridgeY(z, t) { return theme.bridge ? Math.sin(t * 1.6 + z * 0.09) * 0.07 : 0; }
-export function groundY(x, z, t) { return theme.bridge ? bridgeY(z, t) : Math.max(0, Math.abs(x) < 4.3 ? 0 : H(x, z)); }
+export function groundY(x, z, t) { if (theme.bridge) return bridgeY(z, t); const L = leapAt(z);
+  if (L && Math.abs(x) < 4.3 && z > L.front && z < L.edge) return -9.6 + dropAt(z);
+  return (Math.abs(x) < 4.3 ? 0 : Math.max(0, H0(x, z))) + dropAt(z); }
+/* where the path's surface is (hidden under the water in a leap's gap and its ledges) */
+export function pathY(z) { const L = leapAt(z); return (L && z > L.back - 0.2 ? -40 : 0) + dropAt(z); }
+/* the moments changed the ground ahead: refill those ground chunks and stand the props there again */
+export function groundRefresh(z0, z1) { chunks.forEach((m) => { if (m.z0 >= z1 - 2 && m.z0 - CH_LEN <= z0 + 2) fillChunk(m, m.z0); }); items.forEach((it) => { if (it.k && it.z <= z0 + 4 && it.z >= z1 - 4) placeItem(it, it.z); }); }
 /* the props face the camera (instance matrices), then draw */
 export function propsTick(t) {
   const cx = camera.position.x, cz = camera.position.z;
@@ -375,7 +452,7 @@ export function propsTick(t) {
   items.forEach((it) => { const k = it.k; if (!k || k.n >= 90) return; const rot = Math.atan2(cx - it.x, cz - it.z); dummy.position.set(it.x, it.y, it.z); dummy.rotation.set(0, rot, k.sway ? Math.sin(t * 1.1 + it.ph) * 0.025 : 0);
     dummy.scale.set(it.h * k.aspect * it.flip, it.h, 1); dummy.updateMatrix(); k.mesh.setMatrixAt(k.n++, dummy.matrix); });
   kinds.forEach((k) => { k.mesh.count = k.n; k.mesh.instanceMatrix.needsUpdate = true; });
-  layers.forEach((m) => { m.position.set(camera.position.x * 0.97, 0, camera.position.z); });
+  const dy = dropAt(camera.position.z - 260); layers.forEach((m) => { m.position.set(camera.position.x * 0.97, dy, camera.position.z); });
   if (T.sunGlow) { const sp = camera.position.clone().addScaledVector(T.sunDir, 520); T.sunGlow.position.copy(sp); T.sunGlow.scale.set(150, 150, 1); }
 }
 /* the camp at the end of a run: tents and palms around a ring of lanterns */

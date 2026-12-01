@@ -101,6 +101,38 @@ async function play(browserIn) {
     if (got.done.length !== 1 || !o.next || !o.again || o.end !== 'end') bad('the end screen (kit Next and Again) and one done message must come (' + JSON.stringify({ done: got.done.length, end: o.end }) + ')');
     if (!got.pics) bad('the game must ask the app for its library pictures');
     const realErrs = errs.filter((e) => !/GL Driver Message|GPU stall|WebGL-/.test(e)); realErrs.slice(0, 5).forEach((e) => bad('console error: ' + e.slice(0, 200)));
+    /* THE BIG MOMENTS: each one starts and finishes; inside it the one wrong pick is counted once and only the right pick lets him on */
+    const toRun = async (lid) => { await fr.evaluate((l) => MD3.startLevel(l), lid); for (let i = 0; i < 80; i++) { const s = await fr.evaluate(() => MD3.screen()); if (s === 'run') return true; if (s === 'story') await fr.click('[data-m3="story"]'); else if (s === 'meet') await fr.evaluate(() => MD3.meetNext()); await pg.waitForTimeout(150); } return false; };
+    const MOMENTS = [['W1.1', 'storm'], ['W2.1', 'chase'], ['W3.1', 'collapse'], ['W4.1', 'slide'], ['W5.1', 'leap'], ['W6.1', 'night']], seen = [];
+    for (const [lid, kind] of MOMENTS) {
+      await fr.evaluate((k) => { MD3.log.length = 0; MD3.moment(k); MD3.auto(false); }, kind);
+      if (!(await toRun(lid))) { bad('the ' + kind + ' level ' + lid + ' did not start'); continue; }
+      await fr.evaluate(() => { MD3.auto(true, 'RWRRRRRRRRRRRRRRRRRRRRRR'); MD3.fixed(true, 12); });
+      const ok = await fr.waitForFunction((k) => MD3.log.some((x) => x.k === 'moment' && x.kind === k && x.ev === 'end'), kind, { timeout: 240000, polling: 400 }).then(() => true, () => false);
+      const L = await fr.evaluate(() => MD3.log.slice()), st = L.find((x) => x.k === 'moment' && x.ev === 'start');
+      if (!st || st.kind !== kind) { bad('the ' + kind + ' moment did not start in ' + lid); continue; }
+      if (!ok) { bad('the ' + kind + ' moment did not finish in ' + lid + ' (' + JSON.stringify(L.slice(-4)) + ')'); continue; }
+      const ans = L.filter((x) => x.k === 'answer'), wr = ans.filter((x) => !x.ok);
+      if (wr.length !== 1) bad('in the ' + kind + ' moment the one wrong pick must be recorded once (got ' + wr.length + ')');
+      else { const after = L.slice(L.indexOf(wr[0]) + 1), thr = after.find((x) => x.k === 'through'), how = after.find((x) => x.k === 'howto');
+        if (!thr || thr.item !== wr[0].item) bad('in the ' + kind + ' moment he must get on only by the right pick after a miss');
+        if (!how) bad('in the ' + kind + ' moment the How-to card must show after a miss'); }
+      seen.push(kind);
+    }
+    /* THE FINALES at the end of a world: the Great Gate (W1-3), the lantern (W4), the water jars (W5), everyone home (W6) */
+    const FIN = [['W1.1', 'gate'], ['W2.1', 'gate'], ['W3.1', 'gate'], ['W4.1', 'lantern'], ['W5.1', 'water'], ['W6.1', 'camp']], fins = [];
+    for (const [lid, kind] of FIN) {
+      await fr.evaluate(() => { MD3.log.length = 0; MD3.moment(''); MD3.auto(false); });
+      if (!(await toRun(lid))) { bad('the finale level ' + lid + ' did not start'); continue; }
+      await fr.evaluate(() => { MD3.auto(true, 'RRRRRRRRRRRR'); MD3.fixed(true, 12); });
+      await fr.waitForFunction(() => MD3.RC && MD3.RC.n >= 1, null, { timeout: 120000, polling: 300 }).catch(() => {});
+      await fr.evaluate(() => MD3.finale());
+      const ok = await fr.waitForFunction(() => MD3.screen() === 'end', null, { timeout: 120000, polling: 400 }).then(() => true, () => false);
+      const L = await fr.evaluate(() => MD3.log.slice()), a = L.find((x) => x.k === 'finale' && x.ev === 'start'), b = L.find((x) => x.k === 'finale' && x.ev === 'end');
+      if (!a || a.kind !== kind || !b || !ok) bad('the ' + kind + ' finale in ' + lid + ' did not play to the end screen (' + JSON.stringify(L.filter((x) => x.k === 'finale')) + ')'); else fins.push(lid + ' ' + kind);
+    }
+    const realErrs2 = errs.filter((e) => !/GL Driver Message|GPU stall|WebGL-/.test(e)); if (realErrs2.length > realErrs.length) realErrs2.slice(realErrs.length, realErrs.length + 5).forEach((e) => bad('console error: ' + e.slice(0, 200)));
+    if (!fails.length) oks.push('Midbar Dash 3D: every big moment started and finished with one wrong pick counted once (' + seen.join(', ') + '); every finale played to the end screen (' + fins.join(', ') + ')');
     if (!fails.length) oks.push('Midbar Dash 3D: a made-up boy played W1 to the end in the sealed frame (' + answers.length + ' gates): right doors open, the one wrong door counted once with the How-to card, the door shut and only the right door let him through; ' + evN + ' KRI.DASH rows, ' + got.saves.length + ' saves, no console errors');
   } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   await ctx.close(); if (!browserIn) await browser.close();
