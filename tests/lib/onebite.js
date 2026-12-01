@@ -33,6 +33,10 @@ function obkStep(wrong) {
       let best = null; for (let m = 1; m < 1 << d.pool.length; m++) { let t = 0; const js = []; d.pool.forEach((x, i) => { if (m & 1 << i) { t += x; js.push(i); } }); if (t === need && (!best || js.length < best.length)) best = js; }
       if (!best) return 'balance: no way to balance'; const out = s.cup.find(j => best.indexOf(j) < 0); if (out != null) return tap('out', out);
       return tap('blk', best.find(j => s.cup.indexOf(j) < 0)); }
+    case 'lines': { const P0 = OBK.types.lines.plan(d), cut = !w ? -1 : P0[0].k === 'in' ? 0 : P0.findIndex(o => o.k === 'sp'), P = P0.filter((o, j) => j !== cut), same = (a, b) => a.k === b.k && a.i === b.i;   /* a wrong try: no indent (or, with no indent, two words squeezed), then Check */
+      let n = 0; while (n < s.ops.length && n < P.length && same(s.ops[n], P[n])) n++;
+      if (n < s.ops.length) return tap('lun'); if (n === P.length) return check();
+      return P[n].k === 'w' ? tap('lw', P[n].i) : tap({ in: 'lin', sp: 'lsp', nl: 'lnl' }[P[n].k]); }
     case 'blocks': { const T = Math.floor(d.n / 10), O = d.n % 10; if (s.t < T) return tap('ten'); if (s.t > T) return tap('rmt', 0); if (s.o < O) return tap('one'); if (s.o > O) return tap('rmo', 0); return check(); }
     case 'tiles': { for (let i = 0; i < d.w.length; i++) { const j = s.slots[i]; if (j >= 0 && s.pool[j] !== S(d.w[i])) return tap('slot', i);
         if (j < 0) { const k = s.pool.findIndex((t, kk) => t === S(d.w[i]) && !s.used[kk]); return tap('tile', k); } } return check(); }
@@ -73,14 +77,40 @@ function obkStep(wrong) {
       const i = d.fix.findIndex((x, ii) => !s.done[ii]); if (i < 0) return 'edit has no mistake left';
       if (s.sel !== i) { if (w) { const o = tk.findIndex((t, ii) => !d.fix.some(x => wi(x) === ii)); if (o >= 0) return tap('w', o); } return tap('w', wi(d.fix[i])); }
       return tap('fx', w ? s.ch[i].findIndex((o, j) => o !== String(d.fix[i].to) && !(s.off[i] || {})[j]) : s.ch[i].indexOf(String(d.fix[i].to))); }
+    case 'longdiv': { const FL = OBK.types.longdiv.fields(d); if (s.at >= FL.length) return check(); const fl = FL[s.at]; if (fl.k === 'b') return tap('down');
+      const want = w && s.at === 0 ? String(+fl.want < 9 ? +fl.want + 1 : +fl.want - 1) : fl.want, ty = s.typing || '';   /* a wrong try: the first top digit one off, the rest right */
+      if (ty !== want) { if (ty && want.indexOf(ty) !== 0) return tap('key', 'del'); return tap('key', want[ty.length]); } return tap('key', 'next'); }
+    case 'protractor': { const want = w ? 180 - d.angle : d.angle;
+      if (d.mode === 'draw') { if (s.ray !== want) return tap('turn', s.ray < want ? (want - s.ray >= 10 ? 10 : 5) : (s.ray - want >= 10 ? -10 : -5)); return check(); }
+      const w2 = String(want); if (s.typed !== w2) { if (s.typed && w2.indexOf(s.typed) !== 0) return tap('key', 'del'); return tap('key', w2[s.typed.length]); } return check(); }
+    case 'polygon': { if (s.closed) return check(); const x = OBK.init(d); OBK.types.polygon.solve(d, x); const path = w && x.v.length > 3 ? x.v.slice(0, -1) : x.v;   /* a wrong try: one corner short */
+      if (s.v.length && (s.v.length > path.length || s.v.some((p, i) => !path[i] || p[0] !== path[i][0] || p[1] !== path[i][1]))) return tap('clear');
+      const nx = s.v.length < path.length ? path[s.v.length] : path[0]; return tap('dot', nx.join(',')); }
+    case 'ruler': { if (d.slide !== false && s.pos > 0 && !w) return tap('mv', -1); const want = w ? String(s.pos > 0 ? s.pos + d.len : d.len + 1) : String(d.len);
+      if (s.typed !== want) { if (s.typed && want.indexOf(s.typed) !== 0) return tap('key', 'del'); return tap('key', want[s.typed.length]); } return check(); }
     case 'sequence': { const j = d.steps.findIndex((x, jj) => !s.at[jj]); if (j < 0) return 'sequence has no picture left'; if (s.sel !== j) return tap('pic', j);
       return tap('box', w ? d.steps.findIndex((x, ii) => ii !== j && !s.at[ii]) : j); }
+    case 'partition': { if (s.phase === 'ask') { const A = (d.ask === 'multiply') ? d.rows + ' × ' + d.cols + ' = ' + d.rows * d.cols : String(d.rows * d.cols), want = d.a != null ? String(d.a) : A; return tap('pick', w && !s.off[s.order.findIndex(o => o !== want)] ? s.order.findIndex(o => o !== want) : s.order.indexOf(want)); }
+      if (w && !Object.keys(s.c).length && !Object.keys(s.r).length && d.cols > 1) return tap('cut', 'c1');   /* one line in the wrong place first */
+      for (const k of Object.keys(s.c)) if (+k % 2) return tap('cut', 'c' + k);
+      for (const k of Object.keys(s.r)) if (+k % 2) return tap('cut', 'r' + k);
+      for (let i = 1; i < d.cols; i++) if (!s.c[i * 2]) return tap('cut', 'c' + i * 2);
+      for (let i = 1; i < d.rows; i++) if (!s.r[i * 2]) return tap('cut', 'r' + i * 2);
+      return 'partition has nothing left to tap'; }
     case 'voice': {   /* read out loud: the bot cannot listen or read, so it marks the readers heard and moves the timer back past a quarter second a word */
       if (s.step === 0) { if (!s.heard) { s.heard = true; return tap('model'); } return tap('go'); }
       if (s.step === 1) { if (!(s.h[0] && s.h[1])) { s.h = { 0: 1, 1: 1 }; return tap('ab', 0); } return tap('pick', w && !s.off[1 - s.good] ? 1 - s.good : s.good); }
       if (s.step === 2 || s.step === 4) { if (!s.rec) return tap('go'); s.t0 = Date.now() - 20000; return tap('stop'); }
       if (s.step === 3) { if (!Object.keys(s.hard).length) return tap('word', 0); const k = Object.keys(s.hard).find(x => s.hard[x] && !s.prac[x]); return k != null ? tap('vsay', k) : tap('next'); }
       return 'voice is finished'; }
+    /* scoop (src/CoreKitActs.html, KIT-WISHLIST line 36): each tap place to the model's mark (a "(/)" place left as he has it, never a long stop), then each
+       strong word, then Check. A wrong try: one short pause that splits a scoop (or, with no such place, the first long stop left out), then Check */
+    case 'scoop': { const M = OBK.types.scoop.model(d), G = M.g, comma = i => /[,;:]["'\u201D\u2019)]*$/.test(M.w[i]);
+      if (w) { const sp = G.findIndex((m, i) => m === 0 && !comma(i)), at = sp >= 0 ? sp : G.indexOf(2);
+        if (at >= 0) { if (s.g[at] === 1) return check(); if (!s.g.some(x => x > 0)) return tap('gap', at); } }
+      for (let i = 0; i < G.length; i++) { const want = G[i] === 3 ? (s.g[i] === 1 ? 1 : 0) : G[i]; if (s.g[i] !== want && !(G[i] === 0 && s.g[i] === 1 && comma(i))) return tap('gap', i); }
+      for (let i = 0; i < M.w.length; i++) if (!!s.st[i] !== !!M.st[i]) return tap('word', i);
+      return check(); }
     case 'fbar': { const B = d.x ? [d.x, d.y] : d.eq ? [[d.eq[0] * d.d / d.eq[1], d.d]] : [[d.a, d.d || d.cut]], rel = () => { const v = d.x[0] * d.y[1] - d.y[0] * d.x[1]; return v > 0 ? 'gt' : v < 0 ? 'lt' : 'eq'; };
       if (d.cut && s.n[0] !== d.cut) return tap('cut', s.n[0] < d.cut ? 1 : -1);
       for (let b = 0; b < B.length; b++) { const c = Object.keys(s.sh[b]).length; if (B[b][0] && c < B[b][0]) return tap('part', d.shape === 'pie' ? c : b + ':' + c); }
@@ -119,6 +149,11 @@ function obkStep(wrong) {
         if (d.task === 'explore') { const pt = Object.keys(d.parts).find(x => !s.seen[x]); return click(q('[data-part="' + pt + '"]')) ? 'part' : 'no part ' + pt; }
         if (w && q('.s3-sf[data-k=side]')) return tap('face', 'side');
         const fk = [...app.querySelectorAll('.s3-sf[data-part=face], .s3-sf[data-part=base]')].map(e => e.dataset.k).find(x => !s.lit[x]); return tap('face', fk); }
+      if (OBK.types.scene3d.inside && OBK.types.scene3d.inside(d)) {   /* see inside (KIT-WISHLIST line 4b): the outside first, Cut it open, then the layers inward (a wrong try: one too deep) */
+        const O = OBK.types.scene3d.inside(d).order, nx = d.task === 'explore' ? O.find(x => d.parts[x] && !s.seen[x]) : O[s.found.length];
+        if (nx !== O[0] && !s.cut) return tap('open');
+        if (w && d.task === 'layers' && O[s.found.length + 1]) { if (!s.cut) return tap('open'); return tap('face', O[s.found.length + 1]); }
+        return tap('face', nx); }
       return 'unknown scene3d model ' + d.model; }
     /* write (src/CoreKitActs.html): he types into the box (an input event, as a keyboard sends); a wrong first try leaves a key idea out */
     case 'write': { const box = app.querySelector('.cka-wrin'); if (!box) return 'no writing box';
@@ -144,6 +179,24 @@ function obkStep(wrong) {
     case 'coins': { const V = { p: 1, n: 5, d: 10, q: 25, D: 100 }, sum = s.bag.reduce((a, k) => a + V[k], 0), K = (d.coins || (d.total >= 100 ? ['D', 'q', 'd', 'n', 'p'] : ['q', 'd', 'n', 'p'])).slice().sort((a, b) => V[b] - V[a]);
       if (w && s.bag.length && sum !== d.total) return check();
       if (sum > d.total) return tap('rm', s.bag.length - 1); if (sum === d.total) return check(); const k = K.find(x => V[x] <= d.total - sum); if (!k) return 'no coin fits the amount left'; return tap('add', k); }
+    /* share (src/CoreKitActs.html, KIT-WISHLIST line 25): One to each for a place that goes around, Trade one that cannot, Check; then type each share
+       and what is left. The wrong try: one piece to the first box only, then Check (the shares are not equal); then Start over */
+    case 'share': { const both = (d.ask || 'both') === 'both';
+      if (s.phase === 'ask') { const q = String(Math.floor(d.n / d.groups)), r = String(d.n % d.groups), typeIn = (f, want) => { if (s.cur !== f) return tap('fld', f); const v = s.ty[f]; if (v && want.indexOf(v) !== 0) return tap('key', 'del'); return tap('key', want.charAt(v.length)); };
+        if (s.ty.e !== q) return typeIn('e', q); if (both && s.ty.l !== r) return typeIn('l', r); return check(); }
+      const given = s.g.some(x => x.h + x.t + x.o > 0), top = ['h', 't', 'o'].find(p => s.tb[p] > 0);
+      if (w && top) { if (!given) { if (s.sel !== top) return tap('pile', top); return tap('grp', 0); } return check(); }
+      const val = x => x.h * 100 + x.t * 10 + x.o; if (!s.g.every(x => val(x) === val(s.g[0]))) return tap('clear');
+      s.dt = 0;   /* the kind takes a second tap on the same button within 300 ms as a double tap; a boy pauses between rounds, this bot does not */
+      for (const p of ['h', 't', 'o']) { if (!s.tb[p]) continue; if (s.tb[p] >= d.groups) return tap('deal', p); if (p !== 'o') return tap('trade', p); }
+      return check(); }
+    /* numberline (src/CoreKitActs.html, KIT-WISHLIST line 21): cut with − and +, move each point with the arrows, Check; then the sign or the nearer end. A wrong try is one mark off */
+    case 'numberline': { const N = OBK.types.numberline, g = N.goal(d), n = N.n(d);
+      if (s.phase === 'cut') { const want = N.parts(d); if (s.parts !== want) return tap('cut', s.parts < want ? 1 : -1); return check(); }
+      if (s.phase === 'place') { const want = g.map((x, ii) => w && ii === 0 ? (x + 1 < n ? x + 1 : x - 1) : x), i = s.at.findIndex((x, ii) => x !== want[ii]); if (i < 0) return check();
+        if (s.sel !== i) return tap('pt', i); return tap('mv', s.at[i] == null || s.at[i] < want[i] ? 1 : -1); }
+      if (s.phase === 'then') { if (d.then === 'compare') { const c = N.cmp(d); return tap('cmp', w ? (c === 'lt' ? 'gt' : 'lt') : c); } const r = N.rnd(d); return tap('rnd', w ? 1 - r : r); }
+      return 'numberline: no step to take (phase ' + s.phase + ')'; }
     /* the two Reader kinds (src/CoreKitActs.html): the book opens over the lesson; read every page to the end, or tap the proof sentence */
     case 'read': case 'proof': { const R = window.TLCORE && TLCORE.reader, cr = document.getElementById('crd'), cq = sel => cr && cr.querySelector(sel);
       if (R && R.isOpen() && cr) { const st = R.state();
@@ -168,6 +221,7 @@ async function oneBiteSetup(worker) {
     if (!worker) ids.forEach(id => { const b = ONE_BITE[id], m = s => o.bad.push(id + ': ' + s);
       if (!has(id)) m('is not a real lesson id');
       (function walk(x, k) { if (!x || typeof x !== 'object') return; if (k === 'm' && x.type === 'organizer') { const e = window.TLCORE && TLCORE.orgErr ? TLCORE.orgErr(x) : 'the organizer picture kit did not load'; if (e) m('organizer picture: ' + e); return; }
+        if (k === 'm' && x.type === 'numberline') { const e = window.TLCORE && TLCORE.nlErr ? TLCORE.nlErr(x) : 'the number line picture kit did not load'; if (e) m('number line picture: ' + e); return; }
         if (k === 'm' && x.type === 'area') { const e = window.TLCORE && TLCORE.areaErr ? TLCORE.areaErr(x) : 'the area picture kit did not load'; if (e) m('area picture: ' + e); return; }
         if (k === 'm' && x.type === 'graph') { const e = window.TLCORE && TLCORE.graphErr ? TLCORE.graphErr(x) : 'the graph picture kit did not load'; if (e) m('graph picture: ' + e); return; }
         if (k === 'm' && x.type === 'sequence') { const e = window.TLCORE && TLCORE.sequenceErr ? TLCORE.sequenceErr(x) : 'the sequence picture kit did not load'; if (e) m('sequence picture: ' + e); return; }
@@ -181,6 +235,7 @@ async function oneBiteSetup(worker) {
         b.learn.forEach((c, k) => { if (c && c.act) { const e = OBK.err(c.act, b.band); if (e) m('learn ' + (k + 1) + ': ' + e); } if (c && c.m && !OB.model(c.m)) m('learn ' + (k + 1) + ': the picture model does not draw'); });
         b.play.forEach((d, k) => { const e = OBK.err(d, b.band); if (e) m('play ' + (k + 1) + ': ' + e); });
         if (b.bridge && !has(b.bridge)) m('bridge ' + b.bridge + ' is not a real lesson');
+        if (b.flow != null) { const e = OB.flowErr ? OB.flowErr(b) : 'the player does not know flow'; if (e) m(e); }   /* KIT-WISHLIST 31: lesson flows */
         o.kitBites++; return; }
       if (!b.today || String(b.today).split(/\s+/).length > 10) m('needs a short today line (10 words or fewer)');
       if (!b.why) m('needs a why line');
@@ -205,14 +260,14 @@ async function oneBiteSetup(worker) {
       const foot = app.querySelectorAll('.ob-foot .ob-go').length; if (foot > 1) return tag + ': ' + foot + ' footer buttons (want at most 1)';
       const say = app.querySelector('.ob-say'); if (!say || !say.dataset.text) return tag + ': no read-aloud text';
       if (document.documentElement.scrollWidth > window.innerWidth + 1) return tag + ': the page scrolls sideways at ' + window.innerWidth + ' px (' + document.documentElement.scrollWidth + ')';
-      const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(r.width, r.height) < 44 && !el.classList.contains('ob-link'); });
+      const small = [...app.querySelectorAll('.obk [data-obk]')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && Math.min(el.offsetWidth, el.offsetHeight) < 44 && !el.classList.contains('ob-link'); });   /* layout size, not the size mid-animation (issue #946: 43.99 px while a word snaps in) */
       if (small.length) return tag + ': a tap target is smaller than 44 px (' + small[0].className + ' ' + Math.round(small[0].getBoundingClientRect().width) + 'x' + Math.round(small[0].getBoundingClientRect().height) + ')';
       return ''; };
     const worldOf = id => { const pre = id.split('.')[0], map = /^(LK|HEB)$/.test(pre) ? 'LK' : /^(READ|WRIT|LANG)$/.test(pre) ? 'READ' : /^(SS|SOC|FACT)$/.test(pre) ? 'SS' : /^(COMP|VOC)$/.test(pre) ? 'COMP' : pre;
       return WORLD[pre] ? pre : WORLD[map] ? map : Object.keys(WORLD)[0]; };
     const fresh = () => { A.overlay = null; A.play = null; A.res = null; SRV.token = 't'; SRV.states = {}; A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' }); A.view = 'hub'; render(); };
     /* plays one bite to the end; wrongAt: index of the "your" activity that gets one wrong tap first */
-    async function play(id, opt) { opt = opt || {}; const s = { id, screens: 0, err: '', kit: 0, your: 0, items: null };
+    async function play(id, opt) { opt = opt || {}; const s = { id, screens: 0, err: '', kit: 0, your: 0, items: null, trail: [] };
       fresh(); await sleep(15); startMission(worldOf(id), id, 'skill'); await sleep(15);
       const p = A.play; if (!p || !p.ob) { s.err = 'did not open as a bite'; return s; }
       if (!p.ob.kitOn) { const t = p.items.filter(x => x.phase === 'teach').length, pr = p.items.filter(x => x.phase === 'practice').length; if (t > 2 || pr > 5) { s.err = 'no-kit bite plays ' + t + ' guided + ' + pr + ' practice (want at most 2 + 5)'; return s; } }
@@ -220,6 +275,10 @@ async function oneBiteSetup(worker) {
       while (A.view === 'play' && A.play === p && s.screens < 260) { s.screens++;
         if (A.overlay) { s.err = 'a pop-up opened during the bite'; break; }
         const st = p.ob.stage;
+        { const tk = st === 'learn' ? 'L' + p.ob.li : st === 'your' ? 'T' + (p.ob.kit ? p.ob.kit.i : '?') : st; if (s.trail[s.trail.length - 1] !== tk) s.trail.push(tk); }   /* the order he walks (lesson flows) */
+        if (st === 'your' && p.ob.kit && p.ob.kit.help && p.ob.kit.help.length && !p.ob.kit.helped && !p.ob.kit.s.over) { p.ob.kit.helped = 1;   /* a flow's help card: open it once, then back to the work */
+          const hb = document.querySelector('#app [data-ob=khelp]'); if (!hb) { s.err = 'Try it ' + (p.ob.kit.i + 1) + ' has help cards but no Help card button'; break; } hb.click(); await sleep(3);
+          if (p.ob.stage !== 'learn') { s.err = 'the Help card button did not open the learn card'; break; } continue; }
         if (st === 'learn' && !p.ob.kit) { seen.learn = 1;
           if (document.querySelectorAll('#app .ob-dots li').length !== 5) { s.err = 'learn screen has no 5-dot strip'; break; }
           const w = p.ob.who, wp = document.querySelector('#app [data-ob=wpick]:not([disabled])');
@@ -285,6 +344,24 @@ async function oneBiteSetup(worker) {
         else if (s.first !== s.kit - (f.opt && f.opt.wrongAt != null ? 1 : 0)) o.bad.push('Activity Kit (' + f.name + '): only ' + s.first + ' of ' + s.kit + ' activities were right on the first try by tap (an activity cannot be solved by tap)');
         else if (s.kit !== f.want.kit || s.your !== f.want.your) o.bad.push('Activity Kit (' + f.name + '): played ' + s.kit + ' activities (' + s.your + ' in Your turn), want ' + f.want.kit + ' (' + f.want.your + ')'); }
       catch (e) { o.bad.push('Activity Kit (' + f.name + '): ' + String(e && e.stack || e).slice(0, 200)); } }
+    /* lesson flows (KIT-WISHLIST 31): a case lesson plays clue, learn card, clue, then the solve with two learn cards kept as help inside it;
+       the help card opens on top of his work and Next brings him back to it as he left it; a help card he never opened plays after the Try it; Show me comes last */
+    try { const fl = { band: 'B23', style: 'case', today: 'Flow test', hook: { kind: 'puzzle', t: 'A *puzzle*.', q: 'What is it?', pay: 'It was 13.' },
+        learn: [{ t: '*Tens* first.', m: { type: 'blocks', tens: 1, ones: 3 } }, { t: '*Build* 13.', act: { type: 'blocks', n: 13, say: 'Build 13.', how: '1 ten, then 3 ones.' } }, { t: 'Count the *ones*.', m: { type: 'blocks', tens: 0, ones: 3 } }],
+        play: [{ type: 'tenframe', n: 4, say: 'Make 4.', how: 'Tap 4 boxes.' }, { type: 'count', n: 5, pic: '🍎', say: 'Count the apples.', how: 'Tap each one.' }, { type: 'blocks', n: 21, say: 'Build 21.', how: '2 tens, then 1 one.' }],
+        flow: ['hook', 'try:0', 'learn:0', 'try:1', 'help:1', 'help:2', 'try:2', 'check'] };
+      const bad = [OB.flowErr(fl), OB.flowErr(Object.assign({}, fl, { flow: ['hook', 'try:0', 'learn:0', 'try:1', 'try:2', 'check'] })) ? '' : 'a flow that leaves out a learn card was not refused',
+        OB.flowErr(Object.assign({}, fl, { flow: ['hook', 'learn:0', 'learn:1', 'learn:2', 'try:0', 'check', 'try:1', 'try:2'] })) ? '' : 'a flow where Show me is not last was not refused',
+        OB.flowErr(Object.assign({}, fl, { flow: 'zigzag' })) ? '' : 'an unknown recipe was not refused',
+        JSON.stringify(OB.flowSteps(Object.assign({}, fl, { flow: 'case' })).map(x => x.k + (x.i != null ? x.i : ''))) === JSON.stringify(['hook', 'try0', 'learn0', 'learn1', 'try1', 'learn2', 'try2', 'check']) ? '' : 'the case recipe does not give clue, learn, clue, learn, solve',
+        OB.flowShape(Object.assign({}, fl, { flow: 'classic' })) === 'classic' ? '' : 'flow classic is not the old order'].filter(Boolean);
+      bad.forEach(x => o.bad.push('Lesson flow: ' + x));
+      ONE_BITE[FIX] = fl; const s = await play(FIX);
+      if (s.err) o.bad.push('Lesson flow (case with help cards): ' + s.err);
+      else if (s.trail.join(' ') !== 'hook T0 L0 T1 T2 L1 T2 L2 q') o.bad.push('Lesson flow (case with help cards): played ' + s.trail.join(' ') + ', want hook T0 L0 T1 T2 L1 T2 L2 q (the help card he did not open comes after the Try it)');
+      ONE_BITE[FIX] = Object.assign({}, fl, { style: 'discover', flow: 'discover' }); const s2 = await play(FIX);
+      if (s2.err) o.bad.push('Lesson flow (discover): ' + s2.err); else if (s2.trail.join(' ') !== 'hook T0 L0 L1 L2 T1 T2 q') o.bad.push('Lesson flow (discover): played ' + s2.trail.join(' ') + ', want hook T0 L0 L1 L2 T1 T2 q'); }
+    catch (e) { o.bad.push('Lesson flow: ' + String(e && e.stack || e).slice(0, 200)); }
     /* fit-text and line breaks (Lane A2): long match words shrink to 2 lines and stay inside; a \n card stacks its rows */
     try { ONE_BITE[FIX] = Object.assign({}, base, fixtures[3].bite); fresh(); await sleep(10); startMission(worldOf(FIX), FIX, 'skill'); await sleep(10);
       const p = A.play, show = (list, i) => { p.ob.stage = list; const acts = list === 'do' ? p.ob.kitDo : p.ob.kitYour; p.ob.kit = { list, acts, i, streak: 0, n: 0, s: OBK.init(acts[i], {}) }; render(); };
@@ -298,6 +375,10 @@ async function oneBiteSetup(worker) {
       p.ob.kitDo[si] = { type: 'sort', bins: ['Beginning', 'Middle', 'End'], cards: [['First', 0], ['Next', 1], ['Last', 2]] }; show('do', si); await sleep(5);
       [...document.querySelectorAll('#app .obk-bin')].forEach(el => { const r = el.getBoundingClientRect(); if (r.right > innerWidth + 1 || r.left < -1) o.bad.push('Activity Kit: sort bin "' + el.textContent.trim() + '" is cut off at the edge at 390 px');
         const t = el.querySelector('.obk-bin-t'), rg = document.createRange(); rg.selectNodeContents(t); const tr = rg.getBoundingClientRect(); if (tr.right > r.right + 1 || tr.left < r.left - 1) o.bad.push('Activity Kit: sort bin name "' + t.textContent + '" sticks out of its box'); });
+      /* issue #1015: a long problem in the reading panel keeps its reading size on a phone (fit-text shrank it to about 10 px) */
+      p.ob.kitDo[si] = { type: 'sort', q: "Saba's water table was 11 m down. This dry summer it sank 3 m more. His well is 13 m deep. Sort each card.", bins: ['Wet', 'Dry'], cards: [['Rain', 0], ['Sun', 1]] }; show('do', si); await sleep(5);
+      { const st = document.querySelector('#app .ob-read .ob-story'), fs = st && parseFloat(getComputedStyle(st).fontSize), hw = document.querySelector('#app .ob-read .obk-how li, #app .obk-how li'), hs = hw ? parseFloat(getComputedStyle(hw).fontSize) : 0;
+        if (!st) o.bad.push('Activity Kit: a long problem (4+ words) must show in the reading panel'); else if (fs < 16 || fs < hs) o.bad.push('Activity Kit: the problem in the reading panel prints at ' + fs + ' px on a 390 px phone (want 16 px or more, never smaller than the How to do it text ' + hs + ' px; issue #1015)'); }
       const ti = p.ob.kitDo.findIndex(d => d.type === 'tenframe'); show('do', ti); await sleep(5);
       if (document.querySelectorAll('#app .obk-cell.on').length !== 9 || document.querySelector('#app .obk-tray')) o.bad.push('Activity Kit: take-away ten-frame must start with 9 dots he can tap off (and no dot tray)');
       const s = p.ob.kit.s, d = p.ob.kit.acts[ti]; document.querySelector('#app .obk-cell.on').click(); await sleep(2); if (!document.querySelector('#app .obk-cell.gone')) o.bad.push('Activity Kit: tapping a dot in a take-away ten-frame must take it away');

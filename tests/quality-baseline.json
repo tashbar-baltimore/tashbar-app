@@ -1,6 +1,6 @@
 {
  "note": "One Bite lessons that do not yet meet the HoS quality standard (tests/lib/obquality.js). This list may only shrink. Fix a lesson, then take it off.",
- "frozen": 76,
+ "frozen": 55,
  "lessons": {
   "MATH.MEAS.L01.01": [
    "mistake"
@@ -65,64 +65,9 @@
   "MATH.GEO.L02.01": [
    "mistake"
   ],
-  "MATH.OPS.L04.01": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.02": [
-   "mistake"
-  ],
-  "MATH.OPS.L04.04": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.05": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.06": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.07": [
-   "mistake"
-  ],
-  "MATH.OPS.L04.08": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.03": [
-   "mistake",
-   "typing"
-  ],
-  "MATH.OPS.L04.09": [
-   "mistake",
-   "typing"
-  ],
   "MATH.PV.L04.01": [
    "mistake",
    "typing"
-  ],
-  "MATH.ALG.L04.01": [
-   "mistake"
-  ],
-  "MATH.FRAC.L04.02": [
-   "mistake"
-  ],
-  "MATH.FRAC.L04.01": [
-   "mistake"
-  ],
-  "MATH.FRAC.L04.03": [
-   "mistake"
-  ],
-  "MATH.FRAC.L04.04": [
-   "mistake"
-  ],
-  "MATH.FRAC.L04.05": [
-   "mistake"
-  ],
-  "MATH.GEO.L04.01": [
-   "mistake"
   ],
   "READ.PHON.L01.01.a": [
    "bite"
@@ -212,22 +157,6 @@
   ],
   "READ.COMP.L03.03": [
    "mistake",
-   "song"
-  ],
-  "READ.FLU.L03.01": [
-   "song"
-  ],
-  "READ.PHON.L03.03": [
-   "song"
-  ],
-  "READ.COMP.L04.01": [
-   "mistake",
-   "song"
-  ],
-  "READ.FLU.L04.01": [
-   "song"
-  ],
-  "READ.FLU.L04.02": [
    "song"
   ],
   "READ.LIT.L04.01": [

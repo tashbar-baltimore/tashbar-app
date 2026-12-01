@@ -1,125 +1,101 @@
-/* HER SIGN-IN (signin.html): she taps her code on the gem keys; with each digit the crown dial turns a notch. The right code spins the dial,
-   swings the vault door open onto golden light, flies her through the vault into her treasure house in the heavens, where a crystal globe for
-   each subject turns on a glowing ring and glows with what she has learned (dim until she starts). A globe spins to the front and takes her to
-   that place in her spinning 3D world; "My world" takes her in.
-   Until the girls' records are built (keser/STAFF-PROMPT.md: a separate girls' database, M. Heinemann 2026-11-26), the only code is the
-   practice code 1234 and nothing is sent anywhere. The tests read the KSIGN object at the end of this file. */
-import { PLACES, readProgress } from './places.js';
+/* HER SIGN-IN (M. Heinemann 2026-11-30: "Can the girls create their own sign-in codes? ... first name and their last name and what sign-in code
+   ... so they could each choose their own." She chose: the girl starts right away and a teacher OKs her; a code of 4 numbers).
+   Three ways in, one screen:
+   - SIGN IN: her first name, her last name and her 4-number code (the code alone opens nothing);
+   - NEW HERE: her first name, last name and grade, then 4 numbers she chooses, then the same 4 again; she is in at once and shows on the
+     staff page under "New girls" until a teacher OKs her;
+   - A CODE FROM MY TEACHER: the 6-number code the staff page makes.
+   The practice code 1234 (names left empty) works only on a look link or a test page, and saves nothing. The tests read the KSIGN object. */
+const $ = id => document.getElementById(id);
+const PRACTICE = '1234', OWN = 4, TEACHER = 6, GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8'];
+const S = { mode: 'in', code: '', first: '', grade: '', house: '', tries: 0, open: false, busy: false };
+/* the house names in Hebrew with nekudos (M. Heinemann 2026-11-30) */
+const HOUSES = [['torah', 'Keser Torah', '#6E1428', 'כֶּתֶר תּוֹרָה'], ['malchus', 'Keser Malchus', '#1E3F8F', 'כֶּתֶר מַלְכוּת'], ['kehuna', 'Keser Kehuna', '#155E3C', 'כֶּתֶר כְּהֻנָּה']];
+const keys = $('keys');
 
-const $ = id => document.getElementById(id), body = document.body, q = location.search;
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let store = null; try { store = localStorage; store.getItem('x'); } catch (e) { store = null; }
-const PRACTICE = '1234', S = { code: '', tries: 0, open: false, stage: 'vault' };
-/* one globe for each place in her world (M. Heinemann 2026-11-26: קודש, General Studies, Timeline); Timeline's clear globe holds its timeline picture */
-const GLOBES = { kodesh: '/pics/keser-globe-kodesh.webp', general: '/pics/keser-globe-reading.webp', timeline: '/pics/keser-globe-empty.webp' };
-const INSIDE = { timeline: '/pics/keser-place-timeline.webp' };
-
-/* ---------- sparkles and soft chimes ---------- */
-const fx = $('fx'), fc = fx.getContext('2d'); let parts = [], run = false;
-const fitFx = () => { const r = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * r; fx.height = innerHeight * r; fc.setTransform(r, 0, 0, r, 0, 0); }; fitFx(); addEventListener('resize', fitFx);
-function burst(x, y, n, color) {
-  for (let i = 0; i < (calm ? Math.min(n, 5) : n); i++) { const a = Math.random() * Math.PI * 2, v = calm ? 0 : 80 + Math.random() * 220;
-    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 1, s: 3 + Math.random() * 7, r: Math.random() * 3, c: i % 3 ? (color || '#FF8FBF') : '#FFF1B8' }); }
-  if (run) return; run = true; let last = performance.now();
-  const tick = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; fc.clearRect(0, 0, innerWidth, innerHeight);
-    parts = parts.filter(p => (p.life -= dt * 1.3) > 0);
-    for (const p of parts) { p.vy += 240 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 4; fc.globalAlpha = Math.min(1, p.life * 1.5); fc.fillStyle = p.c; fc.shadowColor = p.c; fc.shadowBlur = 10;
-      fc.save(); fc.translate(p.x, p.y); fc.rotate(p.r); fc.beginPath(); for (let k = 0; k < 8; k++) { const rr = k % 2 ? p.s * .28 : p.s, t = k * Math.PI / 4; fc.lineTo(Math.cos(t) * rr, Math.sin(t) * rr); } fc.closePath(); fc.fill(); fc.restore(); }
-    if (parts.length) requestAnimationFrame(tick); else { run = false; fc.clearRect(0, 0, innerWidth, innerHeight); } };
-  requestAnimationFrame(tick);
-}
+/* A CHIME FOR EVERY NUMBER (M. Heinemann 2026-11-30: "put sound in for when I put in my code ... for each different number to be like a different chime").
+   Each key rings its own soft bell note, climbing a gentle scale from 1 to 9 and 0; Delete and Clear ring softly downward; the right code plays
+   a happy little run of notes before she goes in; a wrong code plays a gentle low "try again". The sound button in her world turns it off for here too. */
 let ac = null;
-function chime(semi, soft, len) {
+const soundOn = () => { try { return localStorage.getItem('keser.sound') !== '0'; } catch (e) { return true; } };
+const NOTE = { '1': 0, '2': 2, '3': 4, '4': 7, '5': 9, '6': 12, '7': 14, '8': 16, '9': 19, '0': 21 };
+function bell(semi, when, vol) {
+  if (!soundOn()) return;
   try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
-    const t = ac.currentTime, f = 880 * Math.pow(2, (semi || 0) / 12), g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(soft ? .04 : .07, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + (len || 1.2)); g.connect(ac.destination);
-    [[1, 1], [2.003, .3], [3.01, .1]].forEach(([m, a]) => { const o = ac.createOscillator(), og = ac.createGain(); o.frequency.value = f * m; og.gain.value = a; o.connect(og).connect(g); o.start(t); o.stop(t + (len || 1.2) + .1); });
+    const t = ac.currentTime + (when || 0), f = 659.25 * Math.pow(2, semi / 12), out = ac.createGain();
+    out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(vol || 0.08, t + 0.006); out.gain.exponentialRampToValueAtTime(0.0001, t + 1.2); out.connect(ac.destination);
+    [[1, 1], [2.003, 0.3], [3.01, 0.1], [4.2, 0.04]].forEach(([m, g]) => { const o = ac.createOscillator(), og = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m; og.gain.value = g; o.connect(og).connect(out); o.start(t); o.stop(t + 1.25); });
   } catch (e) {}
 }
+const sound = {
+  key: k => bell(NOTE[k]),
+  back: () => bell(-5, 0, 0.05),
+  clear: () => { bell(-3, 0, 0.05); bell(-8, 0.09, 0.04); },
+  right: () => [0, 4, 7, 12, 16, 19].forEach((n, i) => bell(n, i * 0.085, 0.07)),
+  wrong: () => { bell(-10, 0, 0.06); bell(-14, 0.16, 0.05); },
+};
 
-/* ---------- the gem keys ---------- */
-const keys = $('keys'), slots = [...document.querySelectorAll('.slot')];
 ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'back'].forEach(k => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'key' + (k.length > 1 ? ' small' : ''); b.dataset.k = k;
-  b.textContent = k === 'clear' ? 'Clear' : k === 'back' ? '⌫' : k; b.setAttribute('aria-label', k === 'clear' ? 'Clear' : k === 'back' ? 'Delete' : k);
-  b.onclick = e => press(k, e); keys.appendChild(b); });
-addEventListener('keydown', e => { if (S.stage !== 'vault') return; if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('back'); else if (e.key === 'Escape') press('clear'); });
-let turn = 0;
-function show() { slots.forEach((s, i) => s.classList.toggle('on', i < S.code.length)); }
-function press(k, e) {
-  if (S.open) return; $('slots').classList.remove('bad');
-  const r = e && e.currentTarget ? e.currentTarget.getBoundingClientRect() : null; if (r) burst(r.left + r.width / 2, r.top + r.height / 2, 10);
-  if (k === 'clear') { S.code = ''; turn -= 90; chime(-5, true, .5); }
-  else if (k === 'back') { S.code = S.code.slice(0, -1); turn -= 36; chime(-3, true, .5); }
-  else if (S.code.length < 4) { S.code += k; turn += 36 + Number(k) * 9; chime(Number(k), true, .6); }
-  $('dial').style.rotate = turn + 'deg'; show();
-  if (S.code.length === 4) setTimeout(check, 250);
-}
-function check() {
-  if (S.code === PRACTICE) return openVault();
-  S.tries++; S.code = ''; $('slots').classList.add('bad'); $('doorBox').classList.remove('shake'); void $('doorBox').offsetWidth; $('doorBox').classList.add('shake');
-  chime(-12, false, .7); turn -= 120; $('dial').style.rotate = turn + 'deg';
-  setTimeout(() => { $('slots').classList.remove('bad'); show(); }, 650);
-}
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'key' + (k.length > 1 ? ' fn' : ''); b.dataset.k = k;
+  b.textContent = k === 'clear' ? 'Clear' : k === 'back' ? '⌫' : k; if (k === 'back') b.setAttribute('aria-label', 'Delete');
+  b.onclick = () => press(k); keys.appendChild(b); });
+GRADES.forEach(g => { const b = document.createElement('button'); b.type = 'button'; b.textContent = g; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', g === 'K' ? 'Kindergarten' : 'Grade ' + g);
+  b.onclick = () => { S.grade = g; [...$('grades').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); bell(NOTE[g === 'K' ? '1' : g] || 0, 0, 0.05); }; $('grades').appendChild(b); });
 
-/* ---------- the vault opens and she flies in ---------- */
-function openVault() {
-  S.open = true; S.stage = 'opening'; turn += 720; $('dial').style.rotate = turn + 'deg';
-  [0, 4, 7, 12].forEach((s, i) => setTimeout(() => chime(s), i * 120));
-  const r = $('doorBox').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 40, '#FFD27A');
-  setTimeout(() => $('doorBox').classList.add('open'), calm ? 50 : 650);
-  /* the camera pushes into the open door, then the flight: through the vault, out through the clouds, into her treasure house */
-  setTimeout(() => { const d = $('doorBox').getBoundingClientRect(); body.style.setProperty('--ox', (d.left + d.width / 2) + 'px'); body.style.setProperty('--oy', (d.top + d.height / 2) + 'px'); body.classList.add('pushing'); whoosh(1.6, .5); }, calm ? 100 : 1900);
-  setTimeout(() => { S.stage = 'flying'; body.classList.add('flying'); whoosh(4.4, .9); chime(16, true, 1.6); }, calm ? 200 : 2900);
-  setTimeout(arrive, calm ? 600 : 7300);
+HOUSES.forEach(([k, n, c, he], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.h = k; b.style.setProperty('--c', c); b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<span lang="he" dir="rtl">' + he + '</span>'; b.setAttribute('aria-label', n);
+  b.onclick = () => { S.house = k; [...$('houses').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); bell([0, 4, 7][i] + 12, 0, 0.06); }; $('houses').appendChild(b); });
+const need = () => S.mode === 'teacher' ? TEACHER : OWN;
+const say = (m, bad) => { $('msg').textContent = m || ''; $('msg').classList.toggle('bad', !!bad); };
+function show() {
+  const d = $('dots'); if (d.children.length !== need()) d.innerHTML = '<i></i>'.repeat(need());
+  [...d.children].forEach((x, i) => x.classList.toggle('on', i < S.code.length));
 }
-/* a soft whoosh: rushing air, made from filtered noise that rises and falls (no recording needed) */
-function whoosh(len, vol) {
-  if (calm) return; try {
-    const ac = whoosh.ac || (whoosh.ac = new (window.AudioContext || window.webkitAudioContext)()); if (ac.state === 'suspended') ac.resume();
-    const n = Math.floor(ac.sampleRate * len), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime; src.buffer = buf;
-    bp.type = 'bandpass'; bp.Q.value = 0.9; bp.frequency.setValueAtTime(250, t); bp.frequency.exponentialRampToValueAtTime(1800, t + len * .55); bp.frequency.exponentialRampToValueAtTime(400, t + len);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09 * vol, t + len * .45); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start(t); src.stop(t + len);
-  } catch (e) {}
+function setMode(m) {
+  S.mode = m; S.code = ''; S.first = ''; S.busy = false;
+  $('title').textContent = m === 'in' ? 'Sign in' : m === 'teacher' ? 'Code from my teacher' : 'Make my sign-in';
+  $('names').hidden = m === 'teacher'; $('grades').hidden = m !== 'new'; $('houses').hidden = m !== 'new';
+  $('pad').classList.toggle('small', m !== 'in');
+  $('ask').textContent = m === 'in' ? 'My code' : m === 'teacher' ? 'The 6 numbers my teacher gave me' : 'Choose 4 numbers for my code';
+  $('toNew').hidden = m === 'new'; $('toIn').hidden = m === 'in'; $('toTeacher').hidden = m === 'teacher';
+  say(m === 'in' && window.KGIRL && KGIRL.practice() ? 'Practice code: 1234' : m === 'new' ? 'Remember your 4 numbers!' : '');
+  show();
 }
-function arrive() {
-  S.stage = 'home'; body.classList.add('home'); $('house').setAttribute('aria-hidden', 'false'); $('vault').setAttribute('aria-hidden', 'true');
-  chime(12, false, 2); burst(innerWidth / 2, innerHeight * .4, 30, '#FFF1B8'); $('toWorld').focus({ preventScroll: true });
-}
+$('toNew').onclick = () => setMode('new'); $('toIn').onclick = () => setMode('in'); $('toTeacher').onclick = () => setMode('teacher');
 
-/* ---------- her treasures, turning on a glowing ring (swipe, the arrows, or tap one: it spins to the front and takes her there) ---------- */
-const progress = readProgress(q, store), order = PLACES.map(p => p.id), N = order.length, globes = [];
-let ang = 0, aim = 0, vel = 0, drag = null, moved = false, tilt = 0, tiltAim = 0, idle = 0;
-const STEP = Math.PI * 2 / N, front = () => ((Math.round(-ang / STEP) % N) + N) % N;
-function turnTo(i) { let d = (-i * STEP - aim) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; aim += d; idle = 0; }
-order.forEach((id, i) => { const p = PLACES.find(x => x.id === id), v = progress[id] || 0, b = document.createElement('button');
-  b.type = 'button'; b.className = 'globe' + (v > 0 ? '' : ' waiting'); b.style.setProperty('--c', p.color); b.dataset.place = id;
-  b.innerHTML = '<img class="orb" src="' + GLOBES[id] + '" alt="">' + (INSIDE[id] ? '<img class="inside" src="' + INSIDE[id] + '" alt="">' : '') + '<span' + (p.lang ? ' lang="he" dir="rtl"' : '') + '>' + p.name + '</span>';   /* no crowns floating over the globes (HoS 2026-11-26: "those crowns are like awkward") */ b.setAttribute('aria-label', (p.label || p.name) + (v > 0 ? '' : ', waiting for her first treasure'));
-  b.onclick = () => { if (moved) return; const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 3, 18, p.color); chime(p.note);
-    turnTo(i); setTimeout(() => { location.href = 'world.html?place=' + id; }, calm ? 0 : 750); };
-  $('globes').appendChild(b); globes.push(b); });
-$('spinL').onclick = e => { aim += STEP; idle = 0; chime(2, true, .5); burst(e.clientX, e.clientY, 8); };
-$('spinR').onclick = e => { aim -= STEP; idle = 0; chime(4, true, .5); burst(e.clientX, e.clientY, 8); };
-const ringEl = $('globes');
-ringEl.addEventListener('pointerdown', e => { drag = { x: e.clientX, a: aim }; moved = false; idle = 0; });
-addEventListener('pointermove', e => { tiltAim = e.clientX / innerWidth - .5; if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 8) moved = true; aim = drag.a + dx / Math.max(260, innerWidth * .45) * Math.PI; });
-addEventListener('pointerup', () => { if (!drag) return; drag = null; if (moved) { aim = Math.round(aim / STEP) * STEP; chime(5, true, .5); setTimeout(() => { moved = false; }, 0); } });
-let lastT = performance.now();
-function ring(now) {
-  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
-  if (S.stage === 'home') {
-    if (!drag && !calm) { idle += dt; if (idle > 3.5) aim -= dt * .18; }   /* when she is not touching it, the ring keeps turning slowly */
-    if (calm) ang = aim; else { vel += (aim - ang) * 70 * dt; vel *= Math.exp(-11 * dt); ang += vel * dt; }
-    tilt += (tiltAim - tilt) * .06;
-    const W = ringEl.clientWidth, R = Math.min(W * .36, 430), f = front();
-    globes.forEach((g, i) => { const a = ang + i * STEP, x = Math.sin(a) * R, z = Math.cos(a), sc = .48 + Math.pow((z + 1) / 2, 2.2) * .78;   /* the front globe comes right up close */
-      g.style.transform = 'translateX(calc(-50% + ' + (x + tilt * 30 * z).toFixed(1) + 'px)) translateY(' + (-(1 - z) * 34 + (z > .9 ? 18 : 0)).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
-      g.style.zIndex = String(Math.round(z * 100) + 100); g.style.setProperty('--o', (.45 + (z + 1) * .275).toFixed(2)); g.style.setProperty('--lbl', z > .3 ? '1' : '0');
-      g.classList.toggle('front', i === f); });
+function nope(m) {
+  S.tries++; S.busy = false; setTimeout(sound.wrong, 120); const p = $('pad'); p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); say(m, true);
+  setTimeout(() => { S.code = ''; show(); }, 400);
+}
+function goIn(me) {
+  S.open = true; say(me && me.first ? 'Welcome, ' + me.first + '!' : 'Welcome!'); setTimeout(sound.right, 120);
+  setTimeout(() => { location.href = 'world.html'; }, 900);   /* time for the happy notes to ring */
+}
+const names = () => ({ first: $('first').value.trim(), last: $('last').value.trim() });
+function whole() {
+  const code = S.code, K = window.KGIRL;
+  if (S.mode === 'teacher') { S.busy = true; return K.codeSignIn(code).then(goIn, e => nope(e.message)); }
+  const n = names();
+  if (S.mode === 'in') {
+    if (!n.first && !n.last && code === PRACTICE && K && K.practice()) return goIn(null);   /* look links and tests only */
+    if (!n.first || !n.last) return nope('Type your first name and your last name.');
+    S.busy = true; return K.nameSignIn(n.first, n.last, code).then(goIn, e => nope(e.message));
   }
-  requestAnimationFrame(ring);
+  /* new here: choose 4 numbers, then the same 4 again */
+  if (!n.first || !n.last) return nope('Type your first name and your last name.');
+  if (!S.grade) return nope('Tap your grade.');
+  if (!S.house) return nope('Tap your house.');
+  if (!S.first) { S.first = code; S.code = ''; show(); $('ask').textContent = 'Type the same 4 numbers again'; say('One more time, to be sure.'); return; }
+  if (S.first !== code) { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; return nope('Those were not the same. Choose your 4 numbers again.'); }
+  S.busy = true; return K.signUp({ first: n.first, last: n.last, grade: S.grade, house: S.house, code }).then(goIn, e => { S.first = ''; $('ask').textContent = 'Choose 4 numbers for my code'; nope(e.message); });
 }
-requestAnimationFrame(ring);
-
-window.KSIGN = { state: S, press, practice: PRACTICE };
+function press(k) {
+  if (S.open || S.busy) return;
+  if (k === 'clear') { S.code = ''; sound.clear(); } else if (k === 'back') { S.code = S.code.slice(0, -1); sound.back(); } else if (S.code.length < need()) { S.code += k; sound.key(k); }
+  show();
+  if (S.code.length === need()) whole();
+}
+addEventListener('keydown', e => { if (e.target && e.target.tagName === 'INPUT') { if (e.key === 'Enter') { e.preventDefault(); const nx = e.target.id === 'first' ? $('last') : null; nx ? nx.focus() : e.target.blur(); } return; }
+  if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('back'); });
+setMode('in');
+window.KSIGN = { state: S, press, practice: PRACTICE, notes: NOTE, setMode };

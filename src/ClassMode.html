@@ -329,7 +329,7 @@ function ycHTML(){ if(TMC.s.bucket) return ycISHTML(); const s=TMC.s, y=s.yc, sk
  return `<section class="ycw ycn shk-w-k">${ycScene('ycw-k-hall')}${ycTop(s,y.label,y.cls||s.clsName||s.name)}${ycBar(s)}${window.SHK&&SHK.ledge?SHK.ledge({note,main,tags}):''}</section>`; }
 function lockHTML(){ const s=TMC.s, sk=SKILLS(); if(s.yc) return ycHTML(); if(sk.length>1) return lockManyHTML(); const sj=SUBJ[subjOf(s.skill)]||['📘',s.subj], did=TMC.done>0||(typeof mastered==='function'&&A.st&&mastered(A.st,s.skill));
  return `<section class="tmw"><div class="tmc"><div class="top"><small>🧑‍🏫 Class lesson</small><h2>${E(s.name)}</h2><p>${E(sj[1])} · with ${E(s.by)}</p></div>
- <div class="ic" aria-hidden="true">${sj[0]}</div><p class="sub">Your class is learning this lesson together. Look at the board and follow your teacher.</p>
+ <div class="ic" aria-hidden="true">${sj[0]}</div><p class="sub">${s.note?'📝 '+E(s.note):'Your class is learning this lesson together. Look at the board and follow your teacher.'}</p>
  ${did?`<div class="done">⭐ Great job! You can do it again for practice, or wait for your teacher.</div>`:''}
  <button class="go" data-tm="go">${did?'Practice again':'Start the lesson'} 🚀</button>
  <p class="foot">The rest of the app opens again when class ends${s.until?` (at ${E(tm(s.until))})`:''}.</p></div></section>`; }
@@ -337,7 +337,7 @@ function nameOf(id){ try{ if(TMC.s&&TMC.s.names&&TMC.s.names[id]) return TMC.s.n
 function lockManyHTML(){ const s=TMC.s, sk=SKILLS();
  const rows=sk.map(id=>{ const sj=SUBJ[subjOf(id)]||['📘',''], did=typeof mastered==='function'&&A.st&&mastered(A.st,id); return `<button class="tml" data-tm="go" data-id="${E(id)}"><span class="ic2">${sj[0]}</span><span class="tx"><b>${E(nameOf(id))}</b><small>${E(sj[1])}${did?' · ⭐ done':''}</small></span><span class="ar">▶</span></button>`; }).join('');
  return `<section class="tmw"><div class="tmc"><div class="top"><small>🧑‍🏫 Class lessons</small><h2>${E(s.clsName||s.name)}</h2><p>with ${E(s.by)}</p></div>
- <p class="sub" style="margin-top:18px">Your teacher picked these lessons for now. Tap one to start.</p><div class="tmlist">${rows}</div>
+ <p class="sub" style="margin-top:18px">${s.note?'📝 '+E(s.note):'Your teacher picked these lessons for now. Tap one to start.'}</p><div class="tmlist">${rows}</div>
  <p class="foot">The rest of the app opens again when class ends${s.until?` (at ${E(tm(s.until))})`:''}.</p></div></section>`; }
 function startClass(pick){ const s=TMC.s; if(!s) return; const sk=SKILLS(); const id=pick&&sk.indexOf(pick)>=0?pick:sk[0]; const subj=subjOf(id);
  if(/^SHEET\./.test(id)){ const ln=s.bucket&&s.bucket.core.concat(s.bucket.addons).find(x=>x.skill===id); if(window.TL_SHEET) window.TL_SHEET.open(id.slice(6),ln?ln.name:nameOf(id)); return; }   /* an active sheet: the worksheet screen */
@@ -372,7 +372,7 @@ const DOORS={
  canteen:{n:'Canteen',i:'🥪',sel:'[data-cno]',ov:'#cn-shop',go:()=>hidden({'data-cno':'open'})},
  store:{n:'Store',i:'🛍️',sel:'[data-st],[data-gmnav="money"],[data-gmnav="store"],[data-gm="pfshop"],[data-gm="mstory"],.mm-c',ov:'#tlstore',go:()=>{ if(typeof window.tlStore==='function') window.tlStore(); else hidden({'data-st':'open','data-t':'fun'}); }},
  arena:{n:'Chavrusa duels',i:'⚔️',sel:'[data-aropen],[data-ar]',ov:'#ar-ov',go:()=>hidden({'data-aropen':'1'})},
- games:{n:'Mistake Detective',i:'🕵️',sel:'[data-mdopen],[data-md],[data-kk],[data-hp="jokes"],[data-gmnav="games"]',ov:'#mdx,#kkov',go:()=>hidden({'data-mdopen':'1'})},
+ games:{n:'Mistake Detective',i:'🕵️',sel:'[data-mdopen],[data-md],[data-kk],[data-hp="jokes"],[data-gmnav="games"]',ov:'#mdx,#kkov,#tgov',go:()=>hidden({'data-mdopen':'1'})},
  blockbuilders:{n:'Block Builders',i:'🧱',sel:'#bbx-door',hide:'#bbx-door',ov:'#bbx',go:()=>{ if(window.BBX&&BBX.openBook) BBX.openBook(); }},
  chumashlab:{n:'Chumash Lab',i:'🧪',sel:'#clab-door',hide:'#clab-door',ov:'#clab',go:()=>{ if(window.CLAB&&CLAB.openLab) CLAB.openLab(); }},
  library:{n:'My Library',i:'📚',sel:'[data-bl-open]',ov:'#bl-ov',go:()=>hidden({'data-bl-open':'1'})},

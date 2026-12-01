@@ -602,6 +602,7 @@ N('MATH.GEO.L03.01',{ style:'discover', today:'Name shapes by counting their sid
       act:{type:'cloze', t:'This window has 3 rows and ___ columns.', o:['3','4','12'], a:'4', say:'Count the columns: up and down.', how:'A column is one line of squares going up and down.'} } ],
   play:[
     {type:'label', pic:'decor', q:'Avraham hangs his shapes on a string.', spots:[{at:'pentagon'},{at:'quadrilateral'},{at:'triangle'},{at:'hexagon'}], say:'Count each shape\'s sides. Put on its name.', how:'Count the sides first. Then find the name for that many.'},
+    {type:'polygon', want:'pentagon', rows:4, q:'Avraham wants one more shape: a pentagon.', say:'Draw a *pentagon* on the dots.', how:'Count a pentagon\'s sides first. Put one dot at each corner. Tap your first dot to end the shape.'},
     {type:'tenframe', n:10, q:'The small sukkah window: 2 rows, 5 panes in each.', say:'Fill every pane of the window.', how:'Fill the top row: 5 panes. Then the bottom row: 5 more.'},
     {type:'tiles', pic:'grid:4x5', q:'The big sukkah window. Count its rows first.', w:['5','+ 5','+ 5','+ 5','= 20'], extra:['= 9','= 25'], say:'Add *one row* at a time. Count all the squares.', how:'Count the squares in one row. Add that once for every row.'} ],
   done:'You name shapes by their *sides* and count *rows* of squares.' });
@@ -656,13 +657,13 @@ N('MATH.MEAS.L03.01',{ style:'workshop', today:'Measure from 0 in inches and cen
       act:{type:'blocks', n:13, q:'How long is the crayon? Build it with cm rods and cubes.', say:'Read the ruler. Build the crayon with *cm* blocks.', how:'A rod is 10 cm. A cube is 1 cm. Count the small spaces after 10, one by one.'} },
     { t:'Show *1 inch* and *1 centimeter* with your fingers.', m:{type:'move', t:'1 inch: the top of your thumb. 1 centimeter: your pinky nail!'} } ],
   play:[
+    {type:'ruler', unit:'in', to:8, from:3, len:4, name:'crayon', q:'Yaakov finds a crayon in his new pencil case.',
+      say:'Slide the *crayon* to *0*.', how:'Tap ◀ until it starts at 0. Read the number at its end. Type it, then Check.'},
     {type:'organizer', shape:'compare', q:'Yaakov measured his pencil with two rulers.', m:[{type:'ruler', unit:'in', to:8, objs:[[1,7,'pencil']], label:'a pencil on an inch ruler'},{type:'ruler', unit:'cm', to:20, objs:[[2,17,'pencil']], label:'the same pencil on a cm ruler'}],
       cols:['Inches','Centimeters'], rows:['Size of one','The pencil is'], cards:['big','tiny','6','15'], extra:['the same'],
       say:'Count the spaces on both rulers. Fill in the chart.', how:'Big inches: fewer fit. Tiny cm: more fit.'},
     {type:'graph', kind:'line', title:'Our family\'s pencils (inches)', cats:['4','5','6','7'], raw:['6','5','7','6','4','6','5','7','6'], q:'Shimshon\'s family measured 9 pencils from 0.',
       say:'Show the pencils: one X for each one.', how:'One X for each pencil. Find its inches on the line. Put the X above it.'},
-    {type:'findall', q:'Where does each crayon start and end?', m:{type:'ruler', unit:'in', to:8, objs:[[1,3,'crayon']], label:'a crayon from 1 to 3: 2 inches'}, grid:['0 to 4','2 to 6','1 to 4','3 to 7','2 to 5','1 to 5'], find:['0 to 4','2 to 6','3 to 7','1 to 5'], findSay:'crayon that is 4 inches long',
-      say:'Tap every crayon that is *4 inches* long.', how:'Count the spaces from start to end. 1 to 3 is 2 spaces.'},
     {type:'storymap', q:'Give each thing a length that makes sense.', slots:['A paper clip','Yaakov\'s Chumash','A long drive'], cards:['3 centimeters','11 inches','190 miles'], extra:['3 miles'],
       say:'Put a length that *makes sense* on each thing.', how:'Small things: centimeters or inches. A *mile* is very long: a long drive.'} ],
   done:'Zero first, then read the *end*: *inches* or *centimeters*.' });

@@ -1142,7 +1142,8 @@ const TAGS=['⚡ QUICK HIT','🎯 FAST LESSON','🚀 SPEED ROUND','🔥 QUICK HI
 const Q={el:null,p:null,S:[],i:0,score:0,quick:false,cold:null};
 function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
 function voiceOn(){ try{ return soundOn()&&vmode()!=='quiet'&&!!window.speechSynthesis; }catch(e){ return false; } }
-function qsay(t){ if(!voiceOn()) return; try{ const x=String(t||'').replace(/[֐-׿]+/g,' ').replace(/[_]{2,}/g,' blank ').replace(/\s+/g,' ').trim(); if(!x) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(x); try{ const v=maleVoice(); if(v) u.voice=v; }catch(e){} u.rate=1.04; speechSynthesis.speak(u); }catch(e){} }
+/* HoS 2026-11-30: a question that asks him to read a word never says that word out loud (he would hear the answer before he sounds it out) */
+function qsay(t){ if(!voiceOn()) return; try{ t=String(t==null?'':t).replace(/\bRead (the word )?["“*][A-Za-z'’-]{1,20}["”*]/g,'Read this word'); const x=String(t||'').replace(/[֐-׿]+/g,' ').replace(/[_]{2,}/g,' blank ').replace(/\s+/g,' ').trim(); if(!x) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(x); try{ const v=maleVoice(); if(v) u.voice=v; }catch(e){} u.rate=1.04; speechSynthesis.speak(u); }catch(e){} }
 function sfx(k){ try{ fx(k); }catch(e){} }
 function isNum(x){ return x&&!Array.isArray(x.o)&&x.a!=null&&/^-?\d+(\.\d+)?$/.test(String(x.a).trim()); }
 function near(n){ const v=+n, d=Math.abs(v)>=20?10:1, c=[v+d,v-d,v+1,v-1,v+2,v*2,v+10].filter(x=>x!==v&&x>=0&&String(x).length<12); const out=[]; c.forEach(x=>{ const t=String(+x.toFixed(2)); if(out.indexOf(t)<0) out.push(t); }); return out; }

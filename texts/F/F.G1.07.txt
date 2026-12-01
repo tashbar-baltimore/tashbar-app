@@ -1,0 +1,31 @@
+id: F.G1.07
+title: The Cake Mistake
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+pic: g1-cake-cover.webp
+---
+[pic: g1-cake-p1.webp]
+Shmuli and Abba bake a cake.
+===
+[pic: g1-cake-p2.webp]
+Shmuli can mix. Abba can bake. Hop can sniff!
+===
+[pic: g1-cake-p3.webp]
+It is a big cake. Zeidy will like it!
+===
+[pic: g1-cake-p4.webp]
+Then Hop made a jump at the cake.
+===
+[pic: g1-cake-p5.webp]
+Bam! The cake fell. It is flat!
+===
+[pic: g1-cake-p6.webp]
+"No!" said Shmuli. "It is a mess!"
+===
+[pic: g1-cake-p7.webp]
+Zeidy came in with a smile.
+===
+[pic: g1-cake-p8.webp]
+"I like flat cake!" said Zeidy. "A pancake!"

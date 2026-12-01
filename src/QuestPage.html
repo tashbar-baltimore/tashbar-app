@@ -1503,7 +1503,7 @@ pool.forEach(x=>{ const it=prepItem(x,'check'); it.skill=id; out.push(it); }); }
 return shuffle(out);
 }
 function parseNum(s){
-s=String(s).trim().replace(/[$¢,]/g,'').replace(/\b(in|inches|dollars|cents|mph)\b/gi,'').replace(/[−–]/g,'-').trim();
+s=String(s).trim().replace(/[$¢,]/g,'').replace(/\b(in|inch|inches|dollars|cents|mph)\b/gi,'').replace(/[−–]/g,'-').trim().replace(/\s*\/\s*/g,'/');
 if(!s) return NaN;
 let m=s.match(/^(-?)(\d+)\s+(\d+)\/(\d+)$/); if(m){ const v=+m[2]+ (+m[3])/(+m[4]); return m[1]?-v:v; }
 m=s.match(/^(-?\d+)\/(-?\d+)$/); if(m){ return (+m[1])/(+m[2]); }
@@ -1736,7 +1736,7 @@ gen(){ const [x]=two(), a=RI(30,90), b=RI(12,a-5); if(Math.random()<.5) return N
 'MATH.MEAS.L03.03':{name:'Time to 5 minutes',
 how:['The long hand counts by 5s: on the 1 it is 5 minutes, on the 4 it is 20.','The short hand shows the hour it just passed.','a.m. is morning, p.m. is afternoon and evening.'],
 gen(){ const k=RI(0,2); if(k===0){ const n=RI(1,11); return N(`The long hand points to ${n}. How many minutes after the hour is it?`, n*5, `Count by 5s up to ${n}.`); }
-if(k===1){ const h=RI(1,12), n=RI(1,11), mm=String(n*5).padStart(2,'0'); return MX(`The short hand is ${n<=5?'just past '+h:'between '+h+' and '+(h%12+1)}. The long hand points to ${n}. What time is it?`, three(`${h}:${mm}`,[`${n}:${String(h*5%60).padStart(2,'0')}`,`${h%12+1}:${mm}`,`${h}:${String(n).padStart(2,'0')}`]), 'Hour from the short hand. Minutes: long hand number times 5.'); }
+if(k===1){ const h=RI(1,12), n=RI(1,11), mm=String(n*5).padStart(2,'0'); return MX(`The short hand is ${n<=5?'just past '+h:'between '+h+' and '+(h%12+1)}. The long hand points to ${n}. What time is it?`, three(`${h}:${mm}`,[`${h}:${String(n).padStart(2,'0')}`,`${h%12+1}:${mm}`,`${n}:${String(h*5%60).padStart(2,'0')}`]), 'Hour from the short hand. Minutes: count by 5s to the long hand.'); }
 const E=[['Shacharis at 8:00 in the morning','a.m.'],['Supper at 6:00 in the evening','p.m.'],['Mincha at 1:30 in the afternoon','p.m.'],['Waking up at 7:00 in the morning','a.m.']], [q,r]=PICK(E); return MX(`${q} is…`,[r, r==='a.m.'?'p.m.':'a.m.'],'Morning is a.m. After 12 noon is p.m.'); }},
 'MATH.STAT.L03.01':{name:'Bar graphs',
 how:['Each square in the bar stands for one.','Read each bar by counting its squares.','Compare bars by subtracting.'],
@@ -1865,6 +1865,8 @@ level(){ [392,523,659,784,1047,1319,1568].forEach((f,i)=>this.t(f,.22,'square',i
 thunk(){ this.t(110,.25,'sine',0,.25); this.t(1568,.3,'triangle',.12,.08); },
 boss(){ this.t(150,.18,'sawtooth',0,.08); this.t(90,.3,'sine',.05,.2); }
 };
+/* HoS 2026-11-30: a question that asks him to read a word never says that word out loud (he would hear the answer before he sounds it out) */
+function hideReadWord(t){ return String(t==null?'':t).replace(/\bRead (the word )?["“*][A-Za-z'’-]{1,20}["”*]/g,'Read this word'); }
 function speak(text){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.rate=.95; speechSynthesis.speak(u);}catch(e){ toast('Read-aloud isn’t available on this device.'); } }
 const FXL=()=>document.getElementById('fx');
 function burst(el,colors,n){ if(RM||!el) return; const r=el.getBoundingClientRect(); const x=r.left+r.width/2, y=r.top+r.height/2;
@@ -2054,7 +2056,8 @@ let passage='';
 if(it.p){ const P=PASS[it.p]; const T=P?P.title:'Read', X=P?P.text:it.p; passage=`<aside class="passage"><h3>${esc(T)}<button class="say" data-act="say" data-text="${esc(X)}" aria-label="Read the passage aloud">🔊</button></h3><div class="pt">${esc(X).replace(/\n/g,'<br>')}</div></aside>`; }
 const how= it.phase==='teach'&&it.how?`<div class="how"><b>How to do it</b><p>${esc(it.how)}</p></div>`:'';
 let body='';
-if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic) body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+'" aria-hidden="true">'+esc(it.pic)+'</div>';
+if(it.tape!==undefined) body+=tapeSVG(it.tape); if(it.pic){ const rows=String(it.pic).split('\n'), cols=rows.length>1&&!it.picw?Math.max.apply(null,rows.map(r=>Array.from(r.replace(/[\uFE0F\u200D\s]/g,'')).length)):0;   /* issue #670, KIT-WISHLIST 34: an array picture keeps its rows on a phone */
+ body+='<div class="tlpic'+(it.picw?' tlpic-long tlpic-rows':'')+(cols?' tlpic-grid':'')+'"'+(cols?' style="--cols:'+cols+'"':'')+' aria-hidden="true">'+esc(it.pic)+'</div>'; }
 if(it.t==='mc') body+=`<div class="opts">${it.shown.map((o,k)=>{ let cls=''; if(locked&&o===it.correct) cls=p.fb.ok?'right':'reveal'; if(locked&&!p.fb.ok&&o===p.sel) cls='miss';
 return `<button class="opt ${cls}" data-act="pick" data-k="${k}" ${locked||cooling?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>`;
 if(it.t==='num') body+=`<form class="numrow" data-act="numform"><label for="numin" class="vh">Your answer</label><input id="numin" class="numin ${locked&&p.fb.ok?'ok':''}" inputmode="decimal" autocomplete="off" placeholder="${it.unit==='$'?'$':it.unit==='¢'?'¢':'Your answer'}" ${locked||cooling?'disabled':''} value="${locked?esc(p.sel||''):''}"><button class="btn go" ${locked?'disabled':''}>Check</button></form>${locked||cooling?'':tlPhotoTools()}`;
@@ -2072,7 +2075,7 @@ const next= locked?`<button class="btn go big nextbtn" data-act="next" id="nextb
 const ic=p.kind==='boss'?WORLD[c].bf:WORLD[c].icon;
 return `<div class="play" style="--wc:${WCOL[c]};--wg:${p.kind==='boss'?WG.BOSS:WG[c]}"><div class="phero" data-icon="${ic}"><button class="icon-btn" data-act="quit" aria-label="Leave the mission">✕</button><span class="pi" aria-hidden="true">${ic}</span><div class="t"><small>${WORLD[c].name}${p.kind==='retry'?' · Practice round':p.kind==='boss'?' · Boss':''}</small><b>${esc(p.title)}</b></div>
 <span class="combo ${p.bump?'bump':''}" id="combo">${p.combo>=2?'🔥 '+p.combo+' in a row':''}</span><span class="qn">${p.i+1} / ${p.items.length}</span></div>${trail}${boss}
-<div class="stage ${passage?'withp':''}">${passage}<div class="qcard">${how}<div class="qrow"><p class="qtext ${it.pre?'pre':''} ${!it.pre&&!it.how&&!it.p&&it.q.length<34?'short':''}">${esc(it.q).replace(/\n/g,'<br>')}</p><button class="say" data-act="say" data-text="${esc(it.q)}" aria-label="Read the question aloud">🔊</button></div>${body}${fb}${next}</div></div></div>`;
+<div class="stage ${passage?'withp':''}">${passage}<div class="qcard">${how}<div class="qrow"><p class="qtext ${it.pre?'pre':''} ${!it.pre&&!it.how&&!it.p&&it.q.length<34?'short':''}">${esc(it.q).replace(/\n/g,'<br>')}</p><button class="say" data-act="say" data-text="${esc(hideReadWord(it.q))}" aria-label="Read the question aloud">🔊</button></div>${body}${fb}${next}</div></div></div>`;
 }
 const CHEERS=['Yes!','Nailed it!','Right on!','That’s it!','Sharp!','Solid!','Exactly!'];
 function answer(ans,el){

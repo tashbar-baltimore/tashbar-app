@@ -20,7 +20,7 @@ function state(){ try{ return window.GM_STATE?GM_STATE():null; }catch(e){ return
 function today(){ const S=state(); if(!S) return {line:'',next:'',open:false}; const P=S.P||{}, rounds=P.rounds||[];
  const lv=rounds.find(r=>!r.won&&r.w), w=lv?lv.w:S.pick, nm=id=>{ try{ return (S.name&&S.name(id))||''; }catch(e){ return ''; } };
  const line=!S.ws.length?'Your map is almost ready.':rounds.length?(P.open?'All your work is done today!':`${P.done||0} of ${P.total||rounds.length} done today`):'Every world is cleared!';
- return {line, next:w&&w.now?[w.name,nm(w.now)].filter(Boolean).join(' · '):'', open:!!P.open}; }
+ return {line, next:w&&w.now?[w.name,nm(w.now)].filter(Boolean).join(' · '):'', open:!!P.open, id:w&&w.now||''}; }
 /* STAND-INS: each opens today's screen for that place (a workstream's own place replaces it). The door is the class-lock door (TL_DOORS). */
 function nav(t){ const b=document.createElement('button'); b.type='button'; b.setAttribute('data-gmnav',t); b.style.display='none'; document.body.appendChild(b); b.click(); b.remove(); }
 function door(k){ try{ const d=window.TL_DOORS&&TL_DOORS[k]; if(d&&d.go){ d.go(); return true; } }catch(e){ console.error('SH door',k,e); } return false; }
@@ -55,7 +55,7 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home .sh-ui{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:16px 16px 40px;box-sizing:border-box}
 #sh-home .sh-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding-right:56px}
 #sh-home .sh-top .shk-plaque{flex:1 1 auto;max-width:640px;padding:6px 44px}
-#sh-home .sh-top .shk-plaque p{margin:4px 0 0;font-size:15px}
+#sh-home .sh-top .shk-plaque p{margin:4px 0 0;font-size:16px}
 #sh-home .sh-me{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #sh-home .sh-now{min-height:150px;width:100%;flex-direction:row;align-items:center;gap:18px;margin:0 0 6px}
 #sh-home .sh-now .shk-ic{width:96px;height:96px;flex:0 0 96px}
@@ -65,7 +65,7 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home .sh-city{width:100%;min-height:120px;flex-direction:row;align-items:center;gap:16px;margin-top:18px}
 #sh-home .sh-city .shk-ic{width:80px;height:80px;flex:0 0 80px}
 .sh-line{margin:0 0 14px}
-#sh-home .sh-name{white-space:nowrap}#sh-home .sh-goal{margin:6px 0 0;font-size:15px;font-weight:700}
+#sh-home .sh-name{white-space:nowrap}#sh-home .sh-goal{margin:6px 0 0;font-size:16px;font-weight:700}
 #sh-home .sh-goal .shm-goal{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
 #sh-home.sh-st-theme-space .sh-top .shk-plaque{box-shadow:0 0 0 3px rgba(129,140,248,.85),0 10px 30px rgba(79,70,229,.35)}
 #sh-home.sh-st-theme-ocean .sh-top .shk-plaque{box-shadow:0 0 0 3px rgba(56,189,248,.85),0 10px 30px rgba(3,105,161,.3)}
@@ -80,7 +80,7 @@ function helloHTML(){ const nm0=String((A.st&&A.st.name)||'').trim().split(/\s+/
  const dressed=nm0&&typeof SM().nameHTML==='function'?fnOf(()=>SM().nameHTML(nm0)):''; return dressed?`${esc(g)}, <span class="sh-name">${dressed}</span>!`:esc(hello()); }
 function homeHTML(){ const Q=K(), T=today(), kp=SHK.places('k').filter(d=>d.id!=='work'), work=SHK.places('k').find(d=>d.id==='work');
  /* THE GLASS LEDGE (Esti 2026-11-29): the Great Terrace stays open; his work glows on the ledge, every place is a stone tag, the Golden City last */
- const led=SHK.ledge({main:work?{icon:work.icon,emoji:work.emoji,cls:'sh-now',attrs:'data-shgo="work"',sub:work.name,name:T.next||"Today's work",pill:T.open?Q.pill('prog','Done for today'):Q.pill('now','Do this now'),go:T.open?'':'Start',goAttrs:'data-shgo="work"'}:null,
+ const led=SHK.ledge({main:work?{icon:work.icon,emoji:work.emoji,cls:'sh-now',attrs:'data-shgo="work"',sub:work.name,name:T.next||"Today's work",pill:T.open?Q.pill('prog','Done for today'):Q.pill('now','Do this now'),go:T.open?'':'Start',goAttrs:(id=>id?`data-shnow="${esc(id)}"`:'data-shgo="work"')((SHK.workNow&&SHK.workNow())||T.id)}:null,
   tags:kp.map(d=>SHK.placeTag(d.id)).concat([{icon:'ycw-ic-calm',emoji:'🏰',label:'Golden City',attrs:'data-shgo="city"',cls:'sh-city',badge:T.open?Q.pill('now','Open!'):''}])});
  const L=SHK.landed, ln=L&&L.id?(()=>{ try{ const S=state(); return (S&&S.name&&S.name(L.id))||(typeof BANK_ALL!=='undefined'&&BANK_ALL[L.id]&&BANK_ALL[L.id].name)||''; }catch(e){ return ''; } })():'';
  return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1><p>${ln?Q.pill('rank','Just finished: '+ln+' ✓')+' ':''}${T.line?Q.pill('prog',T.line):''}</p>${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}</div></div><div class="sh-me">${SHK.clock()}${SHK.cash()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}${Q.tool('💡','How the buttons work','data-gm="pftour"')}</div></div>
@@ -94,6 +94,9 @@ window.SH_SYNC=function(){ let el=document.getElementById('sh-home');
   el.innerHTML=SHK.scene('ycw-k-terrace','k')+'<div class="sh-ui"></div>'; document.body.appendChild(el); sig=''; SHK.mark&&SHK.mark(); }
  const th=fnOf(SM().themeClass); ['st-theme-space','st-theme-ocean','st-theme-gold'].forEach(c=>el.classList.toggle('sh-'+c,th===c));
  if(html!==sig){ sig=html; el.querySelector('.sh-ui').innerHTML=html; } };
+/* ONE START (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): the home's Start opens today's lesson at once (the same one My work shows under
+   "Do this now"), through the shell's one way into a lesson. The tile itself still opens My work. */
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('#sh-home [data-shnow]'); if(!b) return; e.preventDefault(); SHK.openLesson(b.getAttribute('data-shnow')); });
 /* the Workshop stand-in's two tiles open today's Block Builders and Chumash Lab */
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-shx]'); if(!b) return; const k=b.getAttribute('data-shx'); SHK.closeAll();
  if(k==='bb') door('blockbuilders'); else if(k==='lab') door('chumashlab'); });

@@ -119,6 +119,7 @@ function model(m){ if(!m||typeof m!=='object') return '';
   if(m.type==='tally'&&window.TLCORE&&TLCORE.tallyModel) return TLCORE.tallyModel(m);   /* tally marks to read (src/CoreKitActs.html) */
   if(m.type==='sequence'&&window.TLCORE&&TLCORE.sequenceModel) return TLCORE.sequenceModel(m);   /* real pictures of a process, in order (src/CoreKitActs.html) */
   if(m.type==='clock'&&window.TLCORE&&TLCORE.clockModel) return TLCORE.clockModel(m);   /* a still clock to look at (src/CoreKitActs.html) */
+  if(m.type==='numberline'&&window.TLCORE&&TLCORE.nlModel) return TLCORE.nlModel(m);   /* a number line with its points on it (src/CoreKitActs.html) */
   if(MODELS2[m.type]) return MODELS2[m.type](m);
   }catch(e){} return ''; }
 /* MORE PICTURE MODELS for grades 4-8 (row M2, HoS 2026-11-27 "much better informative graphics"): information only, never buttons.
@@ -237,6 +238,7 @@ function vWatch(p){ const ob=p.ob, w=ob.bite.watch||{}, steps=w.steps||[], k=ob.
     (last&&w.a?'<p class="ob-ans">✓ '+E(w.a)+'</p>':'')+'<p class="ob-meta">Step '+Math.min(k+1,steps.length||1)+' of '+(steps.length||1)+'</p>';
   const btn=last?'<button type="button" class="'+GOC()+'" data-ob="wnext">'+(ob.bite.oops&&!ob.oopsDone?'One more thing':'Now we do it together')+'</button>':'<button type="button" class="'+GOC()+'" data-ob="wstep">Next step</button>';
   const cur=shown[shown.length-1]; return shell(1,inner,btn,(k===0&&w.q?w.q+'. ':'')+(cur?cur.t:'')); }
+function stampWords(b){ const s=noStar(String(b.title||b.today||'Well done')).replace(/[:;,.!?].*$/,'').trim(); if(s.length<=22) return s; const w=s.split(/\s+/); let o=''; for(const x of w){ if((o+' '+x).trim().length>20) break; o=(o+' '+x).trim(); } return o||s.slice(0,20); }   /* a few whole words, never cut mid-word */
 function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='mastered'||r.outcome==='replayok'||r.outcome==='bosswin';
   let earned=0; try{ earned=(r.payout||[]).reduce((a,x)=>a+(+x[1]||0),0); }catch(e){}
   let nx=null; try{ nx=suggestion(A.st); }catch(e){}
@@ -251,12 +253,14 @@ function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='m
   else if(r.outcome==='retry'){ icon='💪'; title='Almost there!'; line=r.right+' of 3 on your own. A short practice round, then try the last 3 again.'; btn='<button type="button" class="'+GOC()+'" data-act="retry">Practice round</button>'; }
   else if(r.outcome==='checkin'){ icon='🤝'; title='Let\'s team up'; line='This one is tricky. Your rebbe or teacher will sit with you on it. Pick another bite for now.'; btn='<button type="button" class="'+GOC()+'" data-act="tohub">Back to my map</button>'; }
   else { icon='👍'; title='Good practice'; line='Practice keeps it strong.'; btn='<button type="button" class="'+GOC()+'" data-act="tohub">Back to my map</button>'; }
-  const party=ok&&b.band==='K1'?'<div class="ob-party" aria-hidden="true">'+['⭐','🎉','🌟','✨','🎈','⭐','🌟','🎉'].map((x,i)=>'<i style="--i:'+i+'">'+x+'</i>').join('')+'</div>':'';
-  const stars=ok&&r.stars?'<div class="ob-stars" aria-label="'+r.stars+' stars">'+'⭐'.repeat(r.stars)+'</div>':'';
+  const qz=ok&&(b.quiet===true||b.solemn===true), sol=ok&&b.solemn===true; if(qz){ icon=b.pic||'🕯️'; title='Lesson complete'; }   /* quiet mode: a calm end, no LEVEL CLEAR!, no stars, no party */
+  const party=ok&&b.band==='K1'&&!qz?'<div class="ob-party" aria-hidden="true">'+['⭐','🎉','🌟','✨','🎈','⭐','🌟','🎉'].map((x,i)=>'<i style="--i:'+i+'">'+x+'</i>').join('')+'</div>':'';
+  const stars=ok&&r.stars&&!qz?'<div class="ob-stars" aria-label="'+r.stars+' stars">'+'⭐'.repeat(r.stars)+'</div>':'';
   if(ok&&b.nf&&b.done) line=K(b.done);
   const pay=ok&&b.nf&&b.hook&&b.hook.pay?'<div class="ob-pay"><span aria-hidden="true">'+(HOOKS[b.hook.kind]||['🤔'])[0]+'</span><div><b>Remember?</b>'+(ob.guess!=null?' You guessed <i>'+E(noStar(ob.guess))+'</i>.':'')+'<p>'+K(b.hook.pay)+'</p></div></div>':'';
-  const inner=party+'<div class="ob-burst'+(party?' big':'')+'" aria-hidden="true">'+icon+'</div><h1 class="ob-done">'+title+'</h1>'+stars+pay+'<p class="ob-why">'+line+'</p>'+
-    (qw?'<p class="ob-qw">'+TLK.pill('now','✍️ Next: a quick write for your teacher')+'</p>':'')+(ok&&earned>0?'<p class="ob-earn"><span class="tlk-pill tlk-money">+ $'+earned.toFixed(2)+' earned</span></p>':'')+(ok?'<p class="ob-meta">It will come back for a quick review in a few days.</p>':'');
+  const stamp=ok&&b.style!=null?'<div class="ob-stamp" aria-label="Stamp: '+E(noStar(b.today||b.title||'Done'))+'"><span aria-hidden="true">'+(HOOKS[(b.hook||{}).kind]||['⭐'])[0]+'</span><b>'+E(stampWords(b))+'</b><i>DONE</i></div>':'';   /* the lesson book: a stamp on the last page */
+  const inner=party+(stamp||'<div class="ob-burst'+(party?' big':'')+'" aria-hidden="true">'+icon+'</div>')+'<h1 class="ob-done">'+title+'</h1>'+stars+pay+'<p class="ob-why">'+line+'</p>'+
+    (qw?'<p class="ob-qw">'+TLK.pill('now','✍️ Next: a quick write for your teacher')+'</p>':'')+(ok&&earned>0&&!sol?'<p class="ob-earn"><span class="tlk-pill tlk-money">+ $'+earned.toFixed(2)+' earned</span></p>':'')+(ok?'<p class="ob-meta">It will come back for a quick review in a few days.</p>':'');
   const dd=b.nf?4:5;
   return '<div class="ob ob-'+(b.band||'B23')+(b.nf?' ob-nf':'')+'" data-dot="'+dd+'">'+head(dd,b.title||'',strip(title+'. '+(pay?noStar(b.hook.pay)+' ':'')+line))+'<main class="ob-main ob-center">'+inner+'</main><footer class="ob-foot">'+
     (qw?'<button type="button" class="'+LKC()+'" data-ob="qwno">Not now</button><button type="button" class="'+GOC()+'" data-ob="qw" data-k="'+E(qw.text)+'">Quick write</button>':
@@ -265,6 +269,7 @@ function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='m
 /* ---------- take over the start ---------- */
 const _sm=startMission;
 startMission=function(c,id,kind){
+  try{ calmHooks(); }catch(e){}
   const want=live(id,kind)&&!(A.st&&A.st.obOff);
   const out=_sm.apply(this,arguments);
   try{ const p=A.play;
@@ -288,19 +293,148 @@ const _ov=overlay; overlay=function(inner){ const p=P(); if(p&&!/quit-yes/.test(
 /* calm: no confetti flying across the work during a bite (the right-answer sound and the green check stay) */
 if(typeof burst==='function'){ const _bu=burst; burst=function(){ if(P()||(A.view==='result'&&OB.res&&OB.res.live)) return; return _bu.apply(this,arguments); }; window.burst=burst; }
 
+/* ---------- COINS OFF THE LESSON (HoS 2026-12-01: "there's a certain sense of like, I just did something and there's a ching. I'm happy if you
+   want to move it off the screen in whatever way you want to do it") ----------
+   While a lesson is on the screen (the lesson player and One Bite, every subject, its activities and its Show me questions): a right answer plays
+   the "ching" and the money counter in the top bar ticks up with a short glow ON THE COUNTER ONLY. Nothing flies, pops or sweeps over the
+   lesson: no flying coins, FIRST TRY!, streak banners, KEEP IT GOING, coin jar, sky vault, combo bonus, confetti, bursts, Olam Haba beams,
+   comets or words, store pets or fireworks, finger trails or tap blasts. The big celebration (coins raining into the counter, LEVEL CLEAR,
+   stars, the earned total, YOU EARNED IT!) plays on the Done screen, where nothing else is happening. Outside lessons (canteen, store, map,
+   home, the game windows) nothing changes. window.tlCalm() says whether a lesson is on the screen; MoneyShow, OlamHaba, HomePlus, StoreKid,
+   ShMoney and OneBiteMoney ask it. Quiet lessons stay fully quiet (no ching either); solemn ones show no money at all. DISPLAY ONLY.
+   tests/lib/calmcoins.js checks it at 1366 x 768 and 390 x 844. */
+function tlCalm(){ try{ return A.view==='play'&&!!A.play&&!document.body.classList.contains('k1-mode'); }catch(e){ return false; } }
+window.tlCalm=tlCalm;
+let calmHooked=false;
+function calmHooks(){ if(calmHooked) return; calmHooked=true;   /* on the first lesson, so the wrappers sit outside the add-ons that made them */
+  const hush=n=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(){ if(tlCalm()) return; return f.apply(this,arguments); }; };
+  ['confetti','tlComboBonus','tlSplash'].forEach(hush);
+  if(typeof burst==='function'){ const _b3=burst; burst=function(){ if(tlCalm()) return; return _b3.apply(this,arguments); }; window.burst=burst; }
+  const fo=window.tlFxOff; window.tlFxOff=function(){ if(tlCalm()) return true; try{ return typeof fo==='function'?fo.apply(this,arguments):false; }catch(e){ return false; } };   /* finger trails and tap blasts rest during a lesson */
+}
+
+/* ---------- QUIET MODE (HoS 2026-12-01, issue #469: "That's very sensitive, and it should be on quiet mode") ----------
+   A lesson turns it on with quiet:true in its ONE_BITE entry (the Holocaust; the Crusades and the Rhineland in 1096). While a quiet lesson
+   is on the screen (its activities, its questions, its Done screen, and 15 s after he leaves it, while the money arrives): no flying coins,
+   streak banners, confetti, FIRST TRY!, 3 in a row!, sky vault, paycheck, Olam Haba surges, finger trails, store fireworks, music or any other
+   celebration. The green check and the "right" sound stay. DISPLAY ONLY: the server still sets and pays every amount.
+   Other add-ons ask window.tlQuiet() (MoneyShow, OlamHaba, Music, StoreKid, ShMoney); the body gets the class tl-quiet, and the CSS below
+   hides every effect layer as a safety net. The wrappers go on when the first quiet lesson opens, so they sit outside every other add-on. */
+const QZ={until:0,on:false,hp:null,hooked:false};
+function quietId(id){ const b=window.ONE_BITE[String(id||'')]; return !!(b&&(b.quiet===true||b.solemn===true)); }   /* a solemn lesson is always quiet too */
+function quietLive(){ try{ const p=A.play; if(A.view==='play'&&p&&(quietId(p.id)||(p.ob&&p.ob.bite&&(p.ob.bite.quiet===true||p.ob.bite.solemn===true)))) return true;
+  if(A.view==='result'&&A.res&&quietId(A.res.id)) return true; }catch(e){} return false; }
+function tlQuiet(){ if(quietLive()){ QZ.until=Date.now()+15000; return true; } return A.view!=='play'&&!(A.view==='result'&&A.res&&!quietId(A.res.id))&&Date.now()<QZ.until; }   /* the Done screen of a lesson that is not quiet gets its show */
+window.tlQuiet=tlQuiet; OB.quietId=quietId;
+const QZ_CSS='body.tl-quiet #tlms,body.tl-quiet #tlms-fx,body.tl-quiet #fx>*,body.tl-quiet .floater,body.tl-quiet .svx,body.tl-quiet .hpcoin,body.tl-quiet .hpcash,'+
+  'body.tl-quiet .hpbanner,body.tl-quiet .hpflash,body.tl-quiet #hpjar,body.tl-quiet .obm-coin,body.tl-quiet .ohp,body.tl-quiet .ohbeam,body.tl-quiet .ohsay,'+
+  'body.tl-quiet .oh2c,body.tl-quiet .oh2t,body.tl-quiet .oh2link,body.tl-quiet .oh2ring,body.tl-quiet .oh2sun,body.tl-quiet .oh2mote,body.tl-quiet .oh2pearl,'+
+  'body.tl-quiet .rise,body.tl-quiet .stpop,body.tl-quiet .tlflame,body.tl-quiet .play .combo,body.tl-quiet .ob-party{display:none!important}';
+function quietHooks(){ if(QZ.hooked) return; QZ.hooked=true;
+  try{ const s=document.createElement('style'); s.id='tl-quiet-css'; s.textContent=QZ_CSS; document.head.appendChild(s); }catch(e){}
+  const hush=n=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(){ if(tlQuiet()) return; return f.apply(this,arguments); }; };
+  ['confetti','tlComboBonus','p3RunResult','tlSplash','p3Fanfare'].forEach(hush);   /* confetti, the combo bonus, level-up / quest / joke jar after the lesson, store taps and fireworks */
+  if(typeof burst==='function'){ const _b2=burst; burst=function(){ if(tlQuiet()) return; return _b2.apply(this,arguments); }; window.burst=burst; }
+  const fo=window.tlFxOff; window.tlFxOff=function(){ if(tlQuiet()) return true; try{ return typeof fo==='function'?fo.apply(this,arguments):false; }catch(e){ return false; } };   /* finger trails */
+  const pa=window.p3Ans; if(typeof pa==='function') window.p3Ans=function(p,it,ok){ const out=pa.apply(this,arguments);
+    try{ if(ok&&tlQuiet()&&p&&p.fb&&p.fb.ok&&p.tries===1) p.fb.cheer=CHEER.M68[(p.combo||0)%CHEER.M68.length]; }catch(e){} return out; };   /* never "On fire!" or a joke */
+  try{ if(typeof SND!=='undefined'&&SND) ['coin','win','level','boss','thunk'].forEach(n=>{ const f=SND[n]; if(typeof f==='function') SND[n]=function(){ if(tlQuiet()) return; return f.apply(this,arguments); }; }); }catch(e){}   /* right and wrong stay */
+}
+function quietSync(){ solemnSync(); const q=tlQuiet(); if(q===QZ.on) return; QZ.on=q; document.body.classList.toggle('tl-quiet',q);
+  if(q){ quietHooks(); if('HP_FX' in window){ QZ.hp=[window.HP_FX]; window.HP_FX=false; } } else if(QZ.hp){ window.HP_FX=QZ.hp[0]; QZ.hp=null; } }   /* HomePlus: no sky vault, coin jar or payday show */
+OB.quietSync=quietSync; setInterval(()=>{ try{ quietSync(); }catch(e){} },250);
+
+/* ---------- SOLEMN (HoS 2026-12-01: "The Holocaust lesson should move everything off the screen and should go into like a darker mode, and a quiet mode") ----------
+   A lesson turns it on with solemn:true in its ONE_BITE entry (today only SS.JHIST.L08.04, the Holocaust; the Crusades lesson stays quiet only).
+   A solemn lesson is a quiet lesson (everything above) AND, while it or its Done screen is on the screen:
+   1. A calm dark look: a dark slate page, soft light words, muted colors. The buttons keep the button kit and change color only through its
+      one theme hook (body.tlk-dark, src/UiKit.html). Everything else in the lesson (panels, cards, tiles, the check questions) is darkened by
+      solemnPaint() below: every light surface becomes a dark one of the same color family, every dark word becomes a light one, and each word
+      is checked against what is behind it (at least WCAG AA, 4.5 : 1), so a lesson kind added later is dark and readable without new CSS.
+      Pictures (img, svg, the real pictures) are left as they are.
+   2. No money on the screen at all: no money meter, no money chip, no "YOU EARNED" box on Done. DISPLAY ONLY: the server still pays as always.
+   window.tlSolemn() says whether it is on; tests/lib/quietmode.js checks it. */
+const SL={on:false,mo:null,busy:false,orig:new Map()};
+function solemnId(id){ const b=window.ONE_BITE[String(id||'')]; return !!(b&&b.solemn===true); }
+function tlSolemn(){ try{ const p=A.play; if(A.view==='play'&&p&&(solemnId(p.id)||(p.ob&&p.ob.bite&&p.ob.bite.solemn===true))) return true;
+  if(A.view==='result'&&A.res&&solemnId(A.res.id)) return true; }catch(e){} return false; }
+window.tlSolemn=tlSolemn; OB.solemnId=solemnId;
+const SL_CSS='html body.tl-solemn,html body.tl-solemn.ob-on,html body.tl-solemn.ob-on.ob-r2{ background:#12161D !important; color:#E5E7EB; }'+
+  'body.tl-solemn #tlms,body.tl-solemn .obm-chip,body.tl-solemn .tlms-slot,body.tl-solemn .ob-earn,body.tl-solemn .obm-coin,body.tl-solemn .ob-party,body.tl-solemn .ob-stars{ display:none !important; }'+
+  'body.tl-solemn .ob-dots::before{ background:#3A4252; } body.tl-solemn .ob-find::before{ background:#3A4252; color:#E5E7EB; }'+
+  'body.tl-solemn .ob-dots li.done i{ background:#5E9C80 !important; box-shadow:0 0 0 1px #5E9C80 !important; } body.tl-solemn .ob-dots li.now i{ background:#B9845F !important; box-shadow:0 0 0 3px rgba(185,132,95,.3) !important; }'+
+  'body.tl-solemn #app *{ transition:none !important; -webkit-text-fill-color:currentcolor !important; }';
+function slRGB(t){ const m=/rgba?\(([^)]+)\)/.exec(t||''); if(!m) return null; const v=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return {r:v[0],g:v[1],b:v[2],a:v.length>3?v[3]:1}; }
+function slHSL(c){ const r=c.r/255,g=c.g/255,b=c.b/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2; let h=0,s=0;
+  if(mx!==mn){ const d=mx-mn; s=l>.5?d/(2-mx-mn):d/(mx+mn); h=(mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4)*60; } return [h,s,l]; }
+function slFromHSL(h,s,l,a){ const k=n=>(n+h/30)%12, q=s*Math.min(l,1-l), f=n=>l-q*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
+  return {r:Math.round(f(0)*255),g:Math.round(f(8)*255),b:Math.round(f(4)*255),a:a==null?1:a}; }
+function slStr(c){ return 'rgba('+c.r+','+c.g+','+c.b+','+(Math.round(c.a*100)/100)+')'; }
+function slLum(c){ const f=x=>{ x/=255; return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4); }; return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b); }
+function slContrast(a,b){ const x=slLum(a),y=slLum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+function slOver(top,under){ const a=top.a; return {r:Math.round(top.r*a+under.r*(1-a)),g:Math.round(top.g*a+under.g*(1-a)),b:Math.round(top.b*a+under.b*(1-a)),a:1}; }
+function slChroma(c){ return (Math.max(c.r,c.g,c.b)-Math.min(c.r,c.g,c.b))/255; }   /* near-grey and cream surfaces become slate, never olive */
+function slBg(c,big){ let [h,s,l]=slHSL(c); if(s<.08||slChroma(c)<.1||big){ h=big&&s>=.08?h:220; s=big?Math.min(s,.1):.14; } if(l>.5){ l=.14+(1-l)*.3; s=Math.min(s,.32); } else { l=Math.min(l,.3); s=Math.min(s,.42); } return slFromHSL(h,s,l,c.a); }   /* big: a frame wider than most of the screen stays near-slate */
+function slLine(c){ let [h,s,l]=slHSL(c); if(s<.08||slChroma(c)<.1){ h=220; s=.12; } if(l>.5){ l=.3+(1-l)*.15; } else if(l<.36){ l=.62; } s=Math.min(s,.32); return slFromHSL(h,s,l,c.a); }
+function slInk(c,under){ let [h,s,l]=slHSL(c); if(l<.62){ l=.9-l*.15; } s=Math.min(s,.35); let o=slFromHSL(h,s,l,1); if(under&&slContrast(o,under)<4.6) o=slFromHSL(h,Math.min(s,.12),.95,1); return o; }
+const SL_SKIP='svg,img,picture,video,canvas,iframe,.rp,.tlk,.tlk-pill,.tlk-box,.tlk-key';
+function solemnPaint(){ const root=document.getElementById('app'); if(!root||SL.busy) return; SL.busy=true;
+  try{ SL.orig.forEach((v,el)=>{ if(v==null) el.removeAttribute('style'); else el.setAttribute('style',v); }); SL.orig.clear();
+    const page={r:18,g:22,b:29,a:1}, bgOf=new Map(); bgOf.set(root,page);
+    const all=root.querySelectorAll('*');
+    for(const el of all){ const up=el.parentElement, under=bgOf.get(up)||page;
+      if(el.closest(SL_SKIP)){ bgOf.set(el,under); continue; }
+      const cs=getComputedStyle(el); if(cs.display==='none'){ bgOf.set(el,under); continue; }
+      const set=[]; let mine=under; const big=el.getBoundingClientRect().width>innerWidth*.6&&!/\b(right|ok|good|miss|wrong|slip|now)\b/.test(String(el.className));
+      const bi=cs.backgroundImage, bc=slRGB(cs.backgroundColor);
+      if(bi&&bi!=='none'&&bi.indexOf('url(')<0){ const cols=(bi.match(/rgba?\([^)]+\)/g)||[]).map(slRGB).filter(Boolean);
+        if(cols.length){ const av=cols.reduce((a,c)=>({r:a.r+c.r/cols.length,g:a.g+c.g/cols.length,b:a.b+c.b/cols.length,a:a.a+c.a/cols.length}),{r:0,g:0,b:0,a:0});
+          const m=slBg({r:Math.round(av.r),g:Math.round(av.g),b:Math.round(av.b),a:Math.max(av.a,bc&&bc.a||0)},big); set.push(['background-image','none'],['background-color',slStr(m)]); mine=slOver(m,under); } }
+      else if(bc&&bc.a>.04){ const m=slBg(bc,big); set.push(['background-color',slStr(m)]); mine=slOver(m,under); }
+      ['top','right','bottom','left'].forEach(sd=>{ if(parseFloat(cs['border-'+sd+'-width'])>0){ const c=slRGB(cs['border-'+sd+'-color']); if(c&&c.a>.04) set.push(['border-'+sd+'-color',slStr(slLine(c))]); } });
+      const tc=slRGB(cs.color); if(tc){ const o=slInk(tc,mine); set.push(['color',slStr(o)]); }
+      if(cs.boxShadow&&cs.boxShadow!=='none') set.push(['box-shadow','none']);
+      bgOf.set(el,mine);
+      if(set.length){ SL.orig.set(el,el.getAttribute('style')); set.forEach(([k,v])=>el.style.setProperty(k,v,'important')); } } }
+  catch(e){ console.warn('solemn',e); }
+  finally{ SL.busy=false; } }
+function solemnSync(){ const on=tlSolemn(); if(on===SL.on){ return; } SL.on=on; const bd=document.body; bd.classList.toggle('tl-solemn',on); bd.classList.toggle('tlk-dark',on);
+  if(on){ if(!document.getElementById('tl-solemn-css')){ const st=document.createElement('style'); st.id='tl-solemn-css'; st.textContent=SL_CSS; document.head.appendChild(st); }
+    const app=document.getElementById('app'); let q=false;
+    SL.mo=new MutationObserver(()=>{ if(SL.busy||q) return; q=true; Promise.resolve().then(()=>{ q=false; if(SL.on) solemnPaint(); }); });
+    if(app) SL.mo.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['class','disabled']});
+    solemnPaint(); }
+  else { if(SL.mo){ SL.mo.disconnect(); SL.mo=null; } SL.orig.forEach((v,el)=>{ if(v==null) el.removeAttribute('style'); else el.setAttribute('style',v); }); SL.orig.clear(); } }
+OB.solemnSync=solemnSync; OB.solemnPaint=solemnPaint;
+
 /* ---------- drawing ---------- */
 let dysOn=LS.get('ob-dys')==='1';
 function bodyCls(on,p){ const bd=document.body; bd.classList.toggle('ob-on',!!on); bd.classList.toggle('ob-dys',!!on&&dysOn);
-  ['K1','B23','E45','M68'].forEach(k=>bd.classList.toggle('ob-b-'+k,!!on&&p&&p.ob&&p.ob.bite.band===k)); }
+  ['K1','B23','E45','M68'].forEach(k=>bd.classList.toggle('ob-b-'+k,!!on&&p&&p.ob&&p.ob.bite.band===k));
+  bd.classList.toggle('ob-r2',!!on&&!!(p&&p.ob&&p.ob.bite&&p.ob.bite.style!=null)); }   /* the bright look (HoS 2026-11-30, "build this into the lesson player"): Round 2 lessons only */
+/* ---------- THE LESSON BOOK (HoS 2026-11-30: "maybe the pages can turn like a book" ... "exactly. lets get this off the ground asap"). Round 2 lessons only ---------- */
+const BOOK_CH={1:['Chapter 1','Learn'],2:['Chapter 2','Try it'],3:['Chapter 3','Show me']};
+let bookKey='', bookDot=-1, bookId='';
+function bookHost(){ return document.querySelector('body > .wrap')||document.getElementById('app')||document.body; }   /* body.ob-on hides other body children */
+function bookCalm(){ try{ if(navigator.webdriver&&!window.TL_BOOK_FORCE) return true; return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }   /* still for test robots (steady pictures) unless a test sets TL_BOOK_FORCE, and for a boy whose device asks for less motion */
+function bookTurn(p,key,dot,host){ if(!p||!p.ob||p.ob.bite.style==null) return; if(p.id!==bookId){ bookId=p.id; bookKey=key; bookDot=dot; return; }   /* the first page of a lesson opens without a turn */
+  if(key===bookKey) return; bookKey=key; if(bookCalm()) { bookDot=dot; return; }
+  const lf=document.createElement('div'); lf.className='ob-leaf'; lf.setAttribute('aria-hidden','true'); bookHost().appendChild(lf); setTimeout(()=>lf.remove(),900);
+  if(host) host.classList.add('ob-turnin');
+  if(dot>bookDot&&BOOK_CH[dot]&&!(p.ob.ret)){ const c=document.createElement('div'); c.className='ob-chapter'; c.setAttribute('aria-hidden','true'); c.innerHTML='<small>'+BOOK_CH[dot][0]+'</small><b>'+BOOK_CH[dot][1]+'</b>'; bookHost().appendChild(c); setTimeout(()=>c.remove(),1900); }
+  bookDot=Math.max(bookDot,dot); }   /* a flow goes Learn, Try it, Learn ...: the chapter page shows only when he reaches a NEW chapter, never for a help card */
 const _r=render;
 render=function(){
-  const p=P();
+  const p=P(); try{ quietSync(); }catch(e){}
   if(p&&p.ob.stage!=='q'){ css(); const el=document.getElementById('app'); bodyCls(true,p);
-    const st=p.ob.stage; el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
+    const st=p.ob.stage; if(st==='hook') document.querySelectorAll('.tlms-ban').forEach(b=>b.remove());   /* master prompt 4.3: no reward banner left over on the opening screen */
+    el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
     if((st==='do'||st==='your'||st==='learn')&&p.ob.kit&&window.OBK){ const k=p.ob.kit; OBK.mount(el,k.acts[k.i],k.s,kctx(p)); if(kctx(p).hint) setTimeout(()=>pointHand(el),60); }
-    if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html); return; }
+    if(A.overlay) el.insertAdjacentHTML('beforeend',A.overlay.html);
+    try{ const ob=p.ob; bookTurn(p,st+':'+(ob.li||0)+':'+(ob.kit?ob.kit.list+ob.kit.i:''),curDot(p),el.querySelector('.ob-main')); }catch(e){}
+    return; }
   if(A.view==='result'&&A.res&&OB.res&&OB.res.id===A.res.id&&A.res.kind!=='boss'&&OB.res.live){ css(); bodyCls(true,{ob:OB.res}); A.res.shown=true; A.overlay=null;
-    document.getElementById('app').innerHTML=vDone(); return; }
+    document.getElementById('app').innerHTML=vDone(); try{ if(OB.res.bite&&OB.res.bite.style!=null&&bookId===A.res.id&&bookKey!=='done'){ bookKey='done'; if(!bookCalm()){ const lf=document.createElement('div'); lf.className='ob-leaf'; lf.setAttribute('aria-hidden','true'); bookHost().appendChild(lf); setTimeout(()=>lf.remove(),900); } } }catch(e){} return; }
   const out=_r.apply(this,arguments);
   try{ if(p){ css(); bodyCls(true,p); dress(p); } else bodyCls(false); }catch(e){ console.warn('OneBite render',e); }
   return out; };
@@ -314,9 +448,16 @@ function dress(p){ const app=document.getElementById('app'), play=app&&app.query
   const nf=p.ob.bite.nf, tag=(nf?{2:'🎮 TRY IT',3:'⭐ SHOW ME'}:{0:'READY CHECK',2:'🤝 DO IT WITH ME',3:'✋ YOUR TURN',4:'⭐ SHOW ME'})[d]||'', showMe=nf?d===3:d===4;
   play.insertAdjacentHTML('afterbegin',head(d,p.ob.bite.title,strip(it.q))+'<div class="ob-tag ob-qtag">'+tag+(showMe?' · one try each':'')+'</div>');
   play.classList.add('ob-play','ob-'+p.ob.bite.band);
+  try{ bookTurn(p,'q:'+p.i,d,play.querySelector('.stage')); }catch(e){}
   if(it.phase==='practice'){ const okN=p.results.filter((r,k)=>r&&r.ok&&r.first&&p.items[k]&&p.items[k].phase==='practice').length;
     if(okN>=2){ const card=play.querySelector('.qcard'); if(card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
       if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 Need the steps?</button>'); } } }
+  /* KIT-WISHLIST 32 (Show me: question first): on a phone, a Show me question opens with its question and answers in view; the
+     "How to do it" box waits behind its button instead of filling half the screen above them. */
+  if(it.phase==='check'){ let narrow=false; try{ narrow=window.matchMedia('(max-width: 700px)').matches; }catch(e){}
+    const card=play.querySelector('.qcard');
+    if(narrow&&card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
+      if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 How to do it</button>'); } }
   if(p.fb&&!p.fb.ok&&it.phase!=='check'&&p.tries>=2){ const card=play.querySelector('.qcard'); if(card&&!card.querySelector('.ob-rescue')){ const L=howLines(it.h||it.how).slice(0,4);
     if(L.length){ const k=Math.min(p.ob.rk||0,L.length-1);
       card.insertAdjacentHTML('beforeend','<div class="ob-rescue" role="status"><b>One small step at a time</b><ol>'+L.slice(0,k+1).map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(k<L.length-1?'<button type="button" class="'+LKC()+'" data-ob="rstep">Next small step</button>':'<p class="ob-meta">Now try it.</p>')+'</div>'); } } } }
@@ -338,13 +479,16 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   if(a==='font'){ dysOn=!dysOn; LS.set('ob-dys',dysOn?'1':'0'); document.body.classList.toggle('ob-dys',dysOn); return; }
   if(a==='quit'){ return _ov(`<div class="oe">🚪</div><h2>Leave this lesson?</h2><p>You can come back to it any time.</p>${window.TLK?'<div class="tlk-actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+TLK.main('Keep learning','data-act="closeov"','btn')+TLK.quiet('Leave','data-act="quit-yes"')+'</div>':'<button class="btn go big" data-act="closeov">Keep learning</button> <button class="btn big" data-act="quit-yes">Leave</button>'}`); }
   if(a==='peek'){ const c=b.closest('.qcard'); if(c){ c.classList.remove('ob-fold'); c.classList.add('ob-open'); b.remove(); } return; }
+  if(a==='hpeek'){ const k=p&&p.ob&&p.ob.kit; if(k&&k.s) k.s.hopen=true; const box=b.nextElementSibling; if(box) box.classList.remove('ob-hfold'); b.remove(); return; }
   if(a==='back'){ OB.ret=null; return startMission(b.dataset.c,b.dataset.id,'skill'); }
   if(a==='qwno'||a==='qw'){ if(A.res) A.res.qwSeen=1; if(a==='qwno') return render();
     return TLCORE.write.quick.pick(b.dataset.k,{exit:'x'}).then(()=>render(),()=>render()); }
   if(!p) return;
   const ob=p.ob;
   if(a==='hpick'){ ob.hsel=+b.dataset.k; if(OB.res&&OB.res.id===p.id) OB.res.guess=(ob.bite.hook.o||[])[ob.hsel]; render(); return; }
-  else if(a==='hgo'){ ob.stage='learn'; ob.li=0; learnCard(p); }
+  else if(a==='hgo'){ if(ob.flow&&!ob.retry){ ob.fi=1; flowGo(p); } else { ob.stage='learn'; ob.li=0; learnCard(p); } }
+  else if(a==='kback'){ if(ob.ret){ ob.kit=ob.ret.kit; ob.ret=null; ob.who=null; ob.stage='your'; } }
+  else if(a==='khelp'){ const k=ob.kit; if(!k||!k.help||!k.help.length||ob.stage!=='your') return; ob.ret={kit:k}; ob.stage='learn'; ob.li=k.help[k.hk%k.help.length]; k.hk++; learnCard(p); }
   else if(a==='wpick'){ if(ob.wsel==null){ ob.wsel=+b.dataset.k; const c=(ob.bite.learn||[])[ob.li]||{}; try{ if(typeof SND!=='undefined'&&c.who&&ob.wsel===+c.who.a) SND.right(1); }catch(x){} } render(); return; }
   else if(a==='lnext'){ learnNext(p); }
   else if(a==='go'){ ob.stage=(ob.bite.ready&&ob.bite.ready.length)?'ready':ob.bite.watch?'watch':postWatch(p); }
@@ -355,10 +499,10 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ob],[data
   else if(a==='wstep'){ ob.ws++; }
   else if(a==='wnext'){ const steps=(ob.bite.watch&&ob.bite.watch.steps)||[]; if(ob.ws<steps.length-1){ ob.ws++; } else if(!ob.oopsDone&&ob.ws<steps.length){ ob.ws=steps.length; } else { ob.oopsDone=true; ob.stage=postWatch(p); } }
   else if(a==='rstep'){ ob.rk=(ob.rk||0)+1; render(); return; }
-  else if(a==='wiggled'){ ob.wiggled=true; ob.stage=ob.kitOn?startYour(p):'q'; }
+  else if(a==='wiggled'){ ob.wiggled=true; if(flowOn(ob)) flowGo(p); else ob.stage=ob.kitOn?startYour(p):'q'; }
   else if(a==='knext'){ kitNext(p); }
   if(ob.stage==='q'){ A.overlay=null; }
-  render(); if(ob.stage==='learn'&&/^(hgo|lnext|knext)$/.test(a)){ toCard(); autoSay(); return; }
+  render(); if(ob.stage==='learn'&&/^(hgo|lnext|knext|khelp|wiggled)$/.test(a)){ toCard(); autoSay(); return; }
   if(a==='wstep'||(a==='wnext'&&ob.stage==='watch')){ const n=document.querySelector('.ob-steps li.new'); if(n&&n.scrollIntoView) n.scrollIntoView({block:'center',behavior:'auto'}); else scrollTo({top:0,behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); autoSay(); },true);
 function has(id){ return !!((typeof BANK_ALL!=='undefined'&&BANK_ALL[id])||(typeof GEN!=='undefined'&&GEN[id])); }
 function worldFor(id){ const pre=String(id).split('.')[0], map=/^(LK|HEB)$/.test(pre)?'LK':/^(READ|WRIT|LANG)$/.test(pre)?'READ':/^(SS|SOC|FACT)$/.test(pre)?'SS':/^(COMP|VOC)$/.test(pre)?'COMP':pre;
@@ -373,11 +517,84 @@ const _fin=finish; finish=function(){ const p=P(); if(p&&OB.res&&OB.res.id===p.i
 document.addEventListener('keydown',e=>{ const p=P(); if(!p||p.ob.stage==='q') return; if(e.key==='Enter'||e.key===' '){ const g=document.querySelector('.ob-foot .ob-go'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } } });
 
 
+/* ---------- LESSON FLOWS (KIT-WISHLIST 31, master prompt A4c; HoS 2026-12-01: "most styles should break that order") ----------
+   A Round 2 lesson may set flow: the order of its steps. Either a list of steps
+     flow:['hook','try:0','learn:0','try:1','learn:1','try:2','check']
+   ('learn:N' is learn card N as its own screen; 'help:N' is learn card N kept as help inside the next Try it: a "Help card" button opens it
+   and Next brings him back to his work, untouched; 'try:N' is play[N]), or a recipe name that builds that list from the lesson's own cards:
+     explicit  the proven order (master prompt 5, HoS 2026-12-01: "very clear skill building, one on top of the next"): Try it 1 is the REVIEW of
+               the skill it builds on (review:true), then the learn cards (I do), then the other Try its (we do, then you do)
+     classic   the old order: every learn card, then every Try it
+     discover, levels   Try it 1 first, then the learn cards, then the other Try its
+     case      clue (Try it), learn card, clue, learn card ... the last Try it is the solve
+     story, build, workshop   beats: a learn card, then its Try it at once
+     teachback a learn card and a Try it, then the other learn cards, then the other Try its
+     immersive, mission   the big moment first, the learn cards as help inside it, then the other Try its
+   Rules (OB.flowErr; the quality gate refuses a lesson that breaks them): 'hook' first and 'check' (Show me) last, each once; every learn
+   card exactly once (learn or help) and every Try it exactly once, each in its own order; a help step comes right before a Try it.
+   With no flow the lesson plays as it always did. */
+const FLOW_RECIPES=['explicit','classic','discover','levels','case','story','build','workshop','teachback','immersive','mission'];
+function chunks(a,k){ const out=[]; let at=0; for(let j=0;j<k;j++){ const n=Math.floor(a.length/k)+(j<a.length%k?1:0); out.push(a.slice(at,at+n)); at+=n; } return out; }
+function flowList(b){ const f=b&&b.flow; if(Array.isArray(f)) return f.map(String); if(typeof f!=='string') return null;
+  const nL=(b.learn||[]).length, nT=(b.play||[]).length, L=[], T=[]; for(let i=0;i<nL;i++) L.push('learn:'+i); for(let i=0;i<nT;i++) T.push('try:'+i);
+  const H=L.map(x=>x.replace('learn','help')); let mid=null;
+  if(f==='classic') mid=L.concat(T);
+  else if(f==='discover'||f==='explicit') mid=T.slice(0,1).concat(L,T.slice(1));
+  else if(f==='levels'){ if(nT<2) mid=L.concat(T); else { const g=chunks(L,nT-1); mid=[]; T.forEach((t,i)=>{ mid.push(t); if(i<g.length) mid=mid.concat(g[i]); }); } }
+  else if(f==='case'){ if(nT<2) mid=L.concat(T); else { const g=chunks(L,nT-1); mid=[]; T.forEach((t,i)=>{ mid.push(t); if(i<g.length) mid=mid.concat(g[i]); }); } }
+  else if(f==='build'||f==='workshop') mid=L.slice(0,1).concat(T.slice(0,1),L.slice(1),T.slice(1));
+  else if(f==='story'){ const k=Math.min(nL,nT)||1, g=chunks(L,k); mid=[]; for(let i=0;i<k;i++) mid=mid.concat(g[i]||[],T.slice(i,i+1)); mid=mid.concat(T.slice(k)); }
+  else if(f==='teachback') mid=L.slice(0,1).concat(T.slice(0,1),L.slice(1),T.slice(1));
+  else if(f==='immersive') mid=L.slice(0,1).concat(H.slice(1),T);
+  else if(f==='mission') mid=H.concat(T);
+  return mid?['hook'].concat(mid,['check']):null; }
+function flowErr(b){ if(!b||b.flow==null) return ''; const f=b.flow;
+  if(typeof f==='string'&&FLOW_RECIPES.indexOf(f)<0) return 'flow "'+f+'" is not a recipe ('+FLOW_RECIPES.join(', ')+')';
+  if(typeof f!=='string'&&!Array.isArray(f)) return 'flow must be a list of steps or a recipe name';
+  const F=flowList(b), nL=(b.learn||[]).length, nT=(b.play||[]).length; if(!F||!F.length) return 'flow is empty';
+  if(F[0]!=='hook') return 'flow must start with "hook"'; if(F[F.length-1]!=='check') return 'flow must end with "check" (Show me comes last)';
+  const seenL={}, seenT={}; let lastL=-1, lastT=-1;
+  for(let j=1;j<F.length-1;j++){ const m=/^(learn|help|try):(0|[1-9]\d*)$/.exec(F[j]); if(!m) return 'flow step "'+F[j]+'" is not hook, learn:N, help:N, try:N or check (each of hook and check once)';
+    const n=+m[2];
+    if(m[1]==='try'){ if(n>=nT) return 'flow step "'+F[j]+'": there is no Try it '+n; if(seenT[n]) return 'flow has "'+F[j]+'" twice'; if(n<lastT) return 'flow plays the Try its out of order ("'+F[j]+'")'; seenT[n]=1; lastT=n; }
+    else { if(n>=nL) return 'flow step "'+F[j]+'": there is no learn card '+n; if(seenL[n]) return 'flow has learn card '+n+' twice'; if(n<lastL) return 'flow plays the learn cards out of order ("'+F[j]+'")'; seenL[n]=1; lastL=n;
+      if(m[1]==='help'&&!/^(help|try):/.test(F[j+1]||'')) return 'flow step "'+F[j]+'" must come right before a Try it (it is help inside it)'; } }
+  for(let i=0;i<nL;i++) if(!seenL[i]) return 'flow leaves out learn card '+i;
+  for(let i=0;i<nT;i++) if(!seenT[i]) return 'flow leaves out Try it '+i;
+  return ''; }
+/* the steps the player walks: [{k:'hook'|'learn'|'try'|'check', i, help:[learn card numbers]}]; null = the old order */
+function flowSteps(b){ if(!b||b.flow==null||flowErr(b)) return null; const F=flowList(b), out=[]; let help=[];
+  F.forEach(x=>{ const m=/^(learn|help|try):(\d+)$/.exec(x); if(!m){ out.push({k:x}); return; }
+    if(m[1]==='help'){ help.push(+m[2]); return; } if(m[1]==='try'){ out.push({k:'try',i:+m[2],help}); help=[]; return; } out.push({k:'learn',i:+m[2]}); });
+  return out; }
+/* the shape the gate compares between lessons of a unit ('classic' = the old order) */
+function flowShape(b){ const S=flowSteps(b); if(!S) return 'classic'; const s=S.map(x=>x.k==='try'?(x.help.length?'T+'+x.help.length:'T'):x.k==='learn'?'L':x.k==='hook'?'H':'C').join(' ');
+  const nL=(b.learn||[]).length, nT=(b.play||[]).length, cl=['H'].concat(Array(nL).fill('L'),Array(nT).fill('T'),['C']).join(' '); return s===cl?'classic':s; }
+/* the shape with runs folded (L L L = L, T+2 = T+), so the same recipe with other card counts still counts as the same flow */
+function flowKind(b){ const s=flowShape(b); return s==='classic'?s:s.replace(/T\+\d+/g,'T+').split(' ').filter((x,i,a)=>!i||x!==a[i-1]).join(' '); }
+OB.flowKind=flowKind; OB.flowErr=flowErr; OB.flowSteps=flowSteps; OB.flowShape=flowShape; OB.FLOW_RECIPES=FLOW_RECIPES;
+/* walk the flow: ob.fi is the step he is on */
+function flowGo(p){ const ob=p.ob, F=ob.flow; ob.ret=null;
+  while(ob.fi<F.length){ const st=F[ob.fi];
+    if(st.k==='learn'){ ob.stage='learn'; ob.li=st.i; learnCard(p); return; }
+    if(st.k==='try'){ const j=ob.kitYour.indexOf((ob.bite.play||[])[st.i]); if(j<0||!window.OBK){ ob.fi++; continue; }
+      if(needWiggle(ob)&&F.slice(0,ob.fi).some(x=>x.k==='learn')){ ob.stage='wiggle'; return; }   /* K1: the wiggle break after some learning, not right after the opening */
+      const n=ob.kit&&ob.kit.list==='your'?ob.kit.n:0; ob.kit={list:'your',acts:ob.kitYour,i:j,streak:0,n,s:null,help:st.help||[],hk:0}; ob.kit.s=OBK.init(ob.kitYour[j],kctx(p)); ob.stage='your'; return; }
+    if(st.k==='check'){ toChecks(p); return; }
+    ob.fi++; }
+  toChecks(p); }
+function flowNext(p){ const ob=p.ob, st=ob.flow[ob.fi]||{}, seen=ob.lseen||[];
+  if(st.k==='try'&&!ob.after){ const miss=(st.help||[]).filter(i=>seen.indexOf(i)<0); if(miss.length) ob.after=miss; }   /* a help card he never opened is shown once after the Try it: the teaching is never skipped */
+  if(ob.after&&ob.after.length){ ob.kit=null; ob.stage='learn'; ob.li=ob.after.shift(); learnCard(p); return; }
+  ob.after=null; ob.fi++; flowGo(p); }
+function flowOn(ob){ return !!(ob.flow&&ob.fi!=null&&!ob.retry); }
+/* the next step's name, for the learn card's button */
+function flowNextKind(ob){ if(ob.ret) return 'back'; if(!flowOn(ob)) return ''; if(ob.after&&ob.after.length) return 'learn'; const st=ob.flow[ob.fi+1]; return st?st.k:'check'; }
 /* ---------- round 2: the Activity Kit in steps 3 and 4 ---------- */
 function kitSetup(p){ try{ if(window.TLCORE&&window.TLCORE.joinActs&&!window.TLCORE.actsJoined) window.TLCORE.joinActs(); }catch(e){}   /* gap A6: never pick activities before the new kinds (CoreKitActs.html) have joined the kit */
   const ob=p.ob, b=ob.bite, K=window.OBK; ob.kitDo=[]; ob.kitYour=[]; ob.krec=[];
   if(K&&b.nf){ const ok=d=>{ const e=K.err(d,b.band); if(e) console.warn('OneBite: skipped an activity in '+p.id+': '+e); return !e; };
-    ob.kitYour=noTwice(b.play.filter(ok),'').slice(0,5); }
+    ob.flow=flowSteps(b); ob.kitYour=ob.flow?b.play.filter(ok).slice(0,5):noTwice(b.play.filter(ok),'').slice(0,5); }
   else if(K&&(isA(b.do)||isA(b.your))){ const ok=d=>{ const e=K.err(d,b.band); if(e) console.warn('OneBite: skipped an activity in '+p.id+': '+e); return !e; };
     ob.kitDo=(b.do||[]).filter(ok).slice(0,3); const last=ob.kitDo.length?ob.kitDo[ob.kitDo.length-1].type:'';
     ob.kitYour=noTwice((b.your||[]).filter(ok),last).slice(0,Math.max(3,8-ob.kitDo.length)); }
@@ -430,6 +647,7 @@ function actDone(p,ok){ const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s; s
 function kitNext(p){ const ob=p.ob, kit=ob.kit; if(!kit||!kit.s||!kit.s.over) return;
   if(kit.list==='learn'){ learnNext(p); return; }
   if(kit.list==='do'){ if(kit.i+1<kit.acts.length){ kit.i++; kit.s=OBK.init(kit.acts[kit.i],kctx(p)); return; } ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; }
+  if(kit.list==='your'&&flowOn(ob)){ flowNext(p); return; }
   if((!ob.bite.nf&&kit.streak>=3)||kit.i+1>=kit.acts.length){ toChecks(p); return; }
   kit.i++; kit.s=OBK.init(kit.acts[kit.i],kctx(p)); }
 function kitSay(d){ return String(d.q?d.q+'. ':'')+OBK.say(d); }
@@ -456,7 +674,10 @@ function howFade(p,d,s){ const ob=p.ob, kit=ob.kit, L=howLines(OBK.how(d)); if(!
   const guided=kctx(p).guided, nf=ob.bite.nf; let n;
   if(guided) n=L.length; else if(nf) n=kit.i===0?L.length:kit.i===1?1:0; else n=0;
   n=Math.max(n,(s.hn||0)+(s.help&&!s.hn?1:0),s.misses>0?Math.min(L.length,(s.misses||0)):0); return {L,n:Math.min(n,L.length)}; }
-function howBox(f,K2){ if(!f.n) return ''; return '<div class="obk-how ob-howfade"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
+/* KIT-WISHLIST 34 (phone: nothing under Check): on a phone the How to do it box waits behind its button until he opens it or slips, so the
+   work and its cards rise above the Check bar; a Chromebook shows it as before. */
+function howBox(f,K2,s){ if(!f.n) return ''; const open=!!(s&&(s.hopen||s.misses>0));
+  return (open?'':'<button type="button" class="ob-peek ob-hpeek" data-ob="hpeek">👀 How to do it</button>')+'<div class="obk-how ob-howfade'+(open?'':' ob-hfold')+'"><b>HOW TO DO IT</b><ol>'+f.L.slice(0,f.n).map(x=>'<li>'+K2(x)+'</li>').join('')+'</ol></div>'; }
 /* a long top line (4+ words) is the story: it is read, so it goes in READ; a short one ("368 + 254") stays with the work */
 function qIsStory(d){ return !d.story&&!!d.q&&String(d.q).trim().split(/\s+/).length>=4; }
 function findQ(d){ return d&&d.type!=='findall'&&typeof d.find==='string'?d.find:''; }   /* the question to find; a findall's find is its answer list, never shown */
@@ -464,8 +685,11 @@ function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=s
   const pic=d.pic&&d.type!=='count'&&d.type!=='label'?'<div class="ob-bigpic sm" aria-hidden="true">'+OBK.pic(d.pic)+'</div>':'';
   const mm=d.m?[].concat(d.m).map(model).join(''):'';   /* a picture model on a Try it (G2-MATH.MEAS: the rulers he reads) */
   if(!st&&!fd&&!extraTop&&!how&&!pic&&!mm) return ''; return '<section class="ob-read" aria-label="Read">'+(extraTop||'')+pic+st+mm+fd+(how||'')+'</section>'; }
+/* "tap the reason": the reasons in a shuffled order, the same for the whole activity, so the right one is not always first (data lists it first) */
+function whyOrder(s,n){ if(!s.whyOrd||s.whyOrd.length!==n){ const o=[]; for(let i=0;i<n;i++) o.push(i); for(let i=n-1;i>0;i--){ const r=Math.floor(Math.random()*(i+1)); const t=o[i]; o[i]=o[r]; o[r]=t; } s.whyOrd=o; } return s.whyOrd; }
+const OB_BIG=['blocks','tenframe','map','timeline','label','graph','fbar','barmodel','scene3d','area','sequence','coins','clock','balance','lines','polygon','partition','ruler','numberline','protractor','voice','edit','trace','combine','scoop'];   /* the big-moment kinds (tests/lib/obquality.js R2_BIG) */
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
-  const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
+  const qz=tlQuiet(), stars=guided||nf?'':qz?'<span class="obk-streak" aria-label="'+kit.streak+' of 3 right.">'+[0,1,2].map(k=>k<kit.streak?'●':'○').join('')+'</span>':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';   /* quiet mode: plain dots */
   const tag=nf?'Practice '+(kit.i+1)+' of '+kit.acts.length:guided?'With me '+(kit.i+1)+' of '+kit.acts.length:'Your turn';
   const f=howFade(p,d,s), hasMore=!s.over&&f.L.length>f.n;
   /* the strip: what to do now; after a slip, why; when right, the cheer */
@@ -475,18 +699,21 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   else strip=nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'',tag);
   let why='';
   if(s.phase==='why') why='<div class="obk-why"><h3 class="ob-q">'+E(d.why.q||'Why?')+'</h3><div class="ob-opts">'+
-    d.why.o.map((o,j)=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(o)+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
+    whyOrder(s,d.why.o.length).map(j=>'<button class="ob-opt'+(s.whyOff&&s.whyOff[j]?' miss':'')+'" data-obk="why" data-k="'+j+'"'+(s.whyOff&&s.whyOff[j]?' disabled':'')+'>'+E(d.why.o[j])+'</button>').join('')+'</div>'+(s.msg?'<p class="ob-soft">'+E(s.msg)+'</p>':'')+'</div>';
   /* How to do it is reading: it sits in READ, so the work keeps its room (a Chromebook screen never needs scrolling) */
-  const rd=readPanel(d,stars,howBox(f,nf?K:E));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
+  const rd=readPanel(d,stars,howBox(f,nf?K:E,s));   /* a Try it's picture m (his graph, a chart) is read: readPanel puts it in READ, once (it was drawn twice since the screen layout) */
   const work=(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+'<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+(s.phase==='why'?' obk-dim':'')+'">'+OBK.view(d,s,c)+'</div>'+why;
-  const inner='<div class="ob-zones'+(rd?'':' ob-solo')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
+  const big=nf&&ob.bite.style!=null&&OB_BIG.indexOf(d.type)>=0;   /* bright look: the big moment gets the whole width; what he reads is a band on top */
+  const inner='<div class="ob-zones'+(rd?'':' ob-solo')+(big?' ob-big':'')+'">'+rd+'<section class="ob-do" aria-label="Do">'+strip+'<div class="ob-work">'+work+'</div></section></div>';
   const peek=hasMore?'<button type="button" class="'+LKC()+' ob-help" data-obk="help">👀 Show me</button>':'';
+  const hc=kit.help&&kit.help.length&&!s.over&&kit.list==='your'?'<button type="button" class="'+LKC()+' ob-helpcard" data-ob="khelp">💡 Help'+(kit.help.length>1?' '+(kit.hk%kit.help.length+1)+'/'+kit.help.length:'')+'</button>':'';   /* a flow: learn cards as help inside the big moment */
   let btn='';
   if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
-    btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(lastDo?'Your turn':endYour?(!nf&&kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
+    const fk=!guided&&flowOn(ob)?((kit.help||[]).some(i=>(ob.lseen||[]).indexOf(i)<0)?'learn':(ob.flow[ob.fi+1]||{k:'check'}).k):'';
+    btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(fk?(fk==='check'?'Show me':'Next'):lastDo?'Your turn':endYour?(!nf&&kit.streak>=3&&!qz?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
   else if(OBK.isCheck(d)&&s.phase!=='why') btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
   if(s.msg&&!s.over) slipSay(p,kit.i+':'+s.msg,s.msg);
-  return shell(dot,inner,btn,kitSay(d),peek); }
+  return shell(dot,inner,btn,kitSay(d),hc+peek); }
 /* K-3 (HoS 2026-11-29): screens read themselves aloud (BANDS read: K1 and B23, autoSay); after a slip the reason is read too. Grades 4-8 tap the speaker */
 let saidKey='';
 function slipSay(p,key,t){ const b=p.ob.bite.band; if(b!=='K1'&&b!=='B23') return; const k=p.id+':'+p.ob.stage+':'+key; if(k===saidKey) return; saidKey=k;
@@ -504,7 +731,9 @@ const HOOK_OK=['Good thinking! Let\'s find out.','Nice guess! Let\'s see.','Hmm,
 function vHook(p){ const ob=p.ob, h=ob.bite.hook, sel=ob.hsel, hk=HOOKS[h.kind]||['🤔','Think'];
   const opts=(h.o||[]).map((o,k)=>'<button type="button" class="ob-opt ob-hopt'+(sel===k?' picked':'')+'" data-ob="hpick" data-k="'+k+'"'+(sel!=null?' disabled':'')+'>'+K(o)+'</button>').join('');
   let n=0; String(p.id).split('').forEach(ch=>{ n=(n*31+ch.charCodeAt(0))%997; });
-  const inner='<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook">'+(h.m&&h.m.type==='photo'?'':'<div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div>')+'<div class="ob-hooktxt">'+
+  const hero=ob.bite.style!=null&&h.m&&h.m.type==='photo'&&!!(h.m.file||(window.TL_PICS&&TL_PICS[h.m.id]));   /* bright look: a real opening picture fills the screen, the question sits on it */
+  const inner=hero?'<div class="ob-hero"><div class="ob-heroimg">'+model(h.m)+'</div><div class="ob-herotxt"><div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div>'+(h.t?'<p class="ob-hookt">'+K(h.t)+'</p>':'')+'<h1 class="ob-hookq">'+K(h.q)+'</h1>'+(opts?'<div class="ob-opts ob-hopts">'+opts+'</div>':'')+
+    (sel!=null?'<p class="ob-good" role="status">'+E(HOOK_OK[n%HOOK_OK.length])+'</p>':'')+'</div></div>':'<div class="ob-tag">'+hk[0]+' '+E(hk[1])+'</div><div class="ob-hook">'+(h.m&&h.m.type==='photo'?'':'<div class="ob-hookpic" aria-hidden="true">'+hookPic(h)+'</div>')+'<div class="ob-hooktxt">'+
     (h.t?'<p class="ob-hookt">'+K(h.t)+'</p>':'')+model(h.m)+'<h1 class="ob-hookq">'+K(h.q)+'</h1>'+(opts?'<div class="ob-opts ob-hopts">'+opts+'</div>':'')+
     (sel!=null?'<p class="ob-good" role="status">'+E(HOOK_OK[n%HOOK_OK.length])+'</p>':'')+'</div></div>';
   const ready=sel!=null||!(h.o&&h.o.length);
@@ -515,20 +744,25 @@ function learnCard(p){ const ob=p.ob, c=(ob.bite.learn||[])[ob.li]||{}; ob.kit=n
   if(c.act&&window.OBK&&!OBK.err(c.act,ob.bite.band)){ ob.kit={list:'learn',acts:[c.act],i:0,streak:0,n:0,s:null}; ob.kit.s=OBK.init(c.act,kctx(p)); } }
 /* phone: the new card comes into view just under the top bar (Chromebook: the page starts at the top) */
 function toCard(){ const n=document.querySelector('.ob-cardnew'), h=document.querySelector('.ob-head'); if(n&&innerWidth<900){ const y=n.getBoundingClientRect().top+scrollY-((h&&h.offsetHeight)||80)-12; scrollTo({top:Math.max(0,y),behavior:'auto'}); } else scrollTo({top:0,behavior:'auto'}); }
-function learnNext(p){ const ob=p.ob; ob.li++; if(ob.li>=(ob.bite.learn||[]).length){ ob.kit=null; ob.who=null; ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; } learnCard(p); }
+function learnNext(p){ const ob=p.ob; if(ob.ret){ ob.kit=ob.ret.kit; ob.ret=null; ob.who=null; ob.stage='your'; return; }   /* a help card (flow): back to his work, as he left it */
+  if(flowOn(ob)){ ob.kit=null; ob.who=null; flowNext(p); return; }
+  ob.li++; if(ob.li>=(ob.bite.learn||[]).length){ ob.kit=null; ob.who=null; ob.stage=needWiggle(ob)?'wiggle':startYour(p); return; } learnCard(p); }
 function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, last=i>=L.length-1;
-  const goTxt=last?'Let\'s try it!':'Next';
-  const old=i?'<aside class="ob-notes"><div class="ob-notes-t">So far</div><ol class="ob-cards">'+L.slice(0,i).map((x,k)=>'<li><b>'+(k+1)+'</b><span>'+K(cardText(x))+'</span></li>').join('')+'</ol></aside>':'';
+  const nk=flowNextKind(ob), goTxt=nk==='back'?'Back to my work':nk?(nk==='learn'?'Next':nk==='check'?'Show me':'Let\'s try it!'):last?'Let\'s try it!':'Next';
+  const seen=ob.flow&&ob.fi!=null?(ob.lseen=ob.lseen||[]):null; if(seen&&seen.indexOf(i)<0) seen.push(i);
+  const prev=seen?seen.filter(k=>k!==i).sort((x,y)=>x-y):L.slice(0,i).map((x,k)=>k);   /* a flow: the cards he has already seen (a help card he never opened is not "so far") */
+  const old=prev.length?'<aside class="ob-notes"><div class="ob-notes-t">So far</div><ol class="ob-cards">'+prev.map(k=>'<li><b>'+(k+1)+'</b><span>'+K(cardText(L[k]))+'</span></li>').join('')+'</ol></aside>':'';
   let body='', btn='', sayT='';
   if(ob.kit){ OBK.css(); const kit=ob.kit, d=kit.acts[0], s=kit.s, cx=kctx(p);
     let fb=''; if(s.over) fb=s.ok?'<p class="ob-good obk-msg" role="status">✓ '+E(s.cheer||'Yes!')+'</p>':'<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>'; else if(s.msg) fb='<p class="ob-soft obk-msg" role="status">'+E(s.msg)+'</p>';
     const lstrip=s.over&&s.ok?nowStrip('✓ '+E(s.cheer||'Yes!'),s.cheer||'Yes!','ok'):s.msg?nowStrip(E(s.msg),s.msg,'slip'):nowStrip(sayWords(OBK.say(d,s)),OBK.say(d,s),'');
     const lf=howFade(p,d,s), lread=(c.t?'<p class="ob-lt">'+K(c.t)+'</p>':'')+(c.m?model(c.m):'')+((d.story||qIsStory(d))?'<div class="ob-story'+(d.story?'':' obk-q')+'">'+K(d.story||d.q)+'</div>':'')+(findQ(d)?'<p class="ob-find">'+K(findQ(d))+'</p>':'');
-    const lhow=howBox(lf,K);
+    const lhow=howBox(lf,K,s);
     body='<div class="ob-cardcols ob-zones'+(lread?'':' ob-solo')+'">'+(lread?'<div class="ob-cardtxt ob-read">'+lread+lhow+'</div>':'')+'<div class="ob-cardact ob-do">'+lstrip+'<div class="ob-work">'+(d.q&&!qIsStory(d)?'<div class="obk-q">'+E(d.q)+'</div>':'')+(lread?'':lhow)+
       '<div class="obk obk-'+E(d.type)+(s.shake?' obk-shake':'')+'">'+OBK.view(d,s,cx)+'</div></div></div></div>';
     if(s.msg&&!s.over) slipSay(p,'L'+ob.li+':'+s.msg,s.msg);
     if(s.over) btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+goTxt+'</button>';
+    else if(ob.ret) btn='<button type="button" class="'+LKC()+' ob-help" data-ob="kback">Back to my work</button>'+(OBK.isCheck(d)?'<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>':'');   /* a help card he only wanted to peek at */
     else if(OBK.isCheck(d)) btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
     sayT=(c.t?c.t+' ':'')+OBK.say(d); }
   else if(c.who){ const w=c.who, sel=ob.wsel, a=+w.a;
@@ -621,9 +855,13 @@ body.ob-on .play.ob-play .phero, body.ob-on .play.ob-play .trail, body.ob-on .pl
 body.ob-on .play.ob-play .tbnudge, body.ob-on .play.ob-play .lf-help, body.ob-on .play.ob-play .keys, body.ob-on .play.ob-play .bossname, body.ob-on .play.ob-play .bosshp{ display:none !important; }
 body.ob-on.lf-on .play.ob-play .qcard .how, body.ob-on .play.ob-play .qcard .how{ display:block !important; }
 body.ob-on .play.ob-play .qcard.ob-fold .how{ display:none !important; }
+/* KIT-WISHLIST 32: on a phone, a question with a reading passage shows the question and its answers first; the passage follows right under them. */
+@media (max-width:700px){ body.ob-on .play.ob-play .stage.withp > .qcard{ order:-1; } }
+.ob-hpeek{ display:none !important; }
+@media (max-width:700px){ body.ob-on .ob-hpeek{ display:block !important; } body.ob-on .obk-how.ob-hfold{ display:none !important; } }
 .ob-peek{ display:block; margin:0 0 10px; background:#EEF3FD; color:#2A55B0; border:2px solid #C9D7F5; border-radius:999px; padding:8px 16px; font-weight:800; font-size:16px; cursor:pointer; min-height:44px; font-family:inherit; }
 .ob-rescue{ margin-top:12px; background:#FFF8E6; border:2px solid #F2D58A; border-radius:16px; padding:12px 14px; font-size:17px; line-height:1.45; } .ob-rescue ol{ margin:6px 0 0 20px; padding:0; }
-body.ob-on.ob-b-K1 .play.ob-play .qtext{ font-size:26px !important; } body.ob-on.ob-b-B23 .play.ob-play .qtext{ font-size:22px !important; }
+body.ob-on.ob-b-K1 .play.ob-play .qtext{ font-size:26px !important; } body.ob-on.ob-b-B23 .play.ob-play .qtext{ font-size:22px !important; } body.ob-on.ob-b-E45 .play.ob-play .qtext, body.ob-on.ob-b-M68 .play.ob-play .qtext{ font-size:22px !important; line-height:1.35; }   /* master prompt 4.4: a Grade 4-8 check question no longer pushes its How to do it box off a Chromebook screen */
 body.ob-on .play.ob-play .opt, body.ob-on .play.ob-play .tile{ min-height:52px; }
 body.ob-dys .ob, body.ob-dys .play.ob-play{ font-family:Verdana,Tahoma,'Trebuchet MS',sans-serif !important; letter-spacing:.06em; word-spacing:.16em; line-height:1.7; }
 body.ob-dys .ob-today, body.ob-dys .ob-q, body.ob-dys .play.ob-play .qtext{ font-weight:700; }
@@ -643,6 +881,7 @@ body.ob-dys .ob-today, body.ob-dys .ob-q, body.ob-dys .play.ob-play .qtext{ font
 .ob-hookpic{ font-size:104px; line-height:1.05; animation:obPop .6s ease; } .ob-hookpic .obk-bar,.ob-hookpic svg{ max-width:260px; }
 .ob-M68 .ob-hookpic{ font-size:72px; }
 .ob-hooktxt{ display:flex; flex-direction:column; gap:14px; align-items:center; width:100%; }
+.ob-hook .rp{ max-width:min(560px,100%,calc(17vh * 1.8)); margin:0 auto; }.ob-hook .rp figcaption{ font-size:13px; margin-top:2px; }   /* a real opening picture leaves the question and its buttons on a Chromebook screen (master prompt 4.3) */
 .ob-hookt{ font-size:calc(var(--fs) * 1.15); line-height:1.5; margin:0; color:#33405C; max-width:34ch; }
 .ob-hookq{ font-size:calc(var(--fs) * 1.45); line-height:1.25; margin:0; font-weight:900; max-width:24ch; }
 .ob-hopts{ grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); width:100%; max-width:620px; }
@@ -668,13 +907,13 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-story{ font-size:calc(var(--fs) * 1.2); line-height:1.55; font-weight:600; } .ob-story b{ font-weight:900; }
 .ob-find{ margin:0; padding-top:14px; border-top:2px solid #E6E9F0; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.3; }
 .ob-find::before{ content:'?'; display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#14203A; color:#fff; font-size:20px; margin-right:10px; vertical-align:2px; }
-.ob-do{ display:flex; flex-direction:column; overflow:hidden; }
+.ob-do{ display:flex; flex-direction:column; overflow:hidden; } @media (max-width:640px){ .ob-do{ overflow:clip; } body.ob-on{ overflow-x:clip !important; overflow-y:visible !important; } }   /* KIT-WISHLIST 34: clip (not hidden) keeps the round corners and no sideways scroll, but is no scroll box, so a card tray can stick above the Check bar on a phone */
 .ob-now{ display:flex; align-items:center; gap:12px; background:#E85A10; color:#fff; padding:12px 16px; }
 .ob-now .ob-noww{ flex:1; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.25; } .ob-now .ob-noww mark{ background:rgba(255,255,255,.25); color:#fff; border-radius:6px; padding:0 4px; }
 .ob-now .ob-nowsp{ flex:none; } .ob-nowtag{ flex:none; font-size:15px; font-weight:900; background:rgba(255,255,255,.22); padding:5px 11px; border-radius:999px; white-space:nowrap; }
 .ob-now.slip{ background:#FFF3D9; color:#14203A; border-bottom:2px solid #F0CD7A; } .ob-now.slip .ob-nowtag{ background:#F7E2B0; }
 .ob-now.ok{ background:#178553; } .ob-now .ob-noww.ob-soft,.ob-now .ob-noww.ob-good{ color:inherit; margin:0; }
-.ob-read .ob-story.obk-q{ font-size:calc(var(--fs) * 1.2); font-weight:600; text-align:left; letter-spacing:0; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
+.ob-read .ob-story.obk-q{ font-size:calc(var(--fs) * 1.2); font-weight:600; text-align:left; letter-spacing:0; overflow-wrap:anywhere; } @media (max-width:600px){ .ob-nowtag{ display:none; } .ob-now{ padding:10px 12px; } }
 .ob-work{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:18px; min-height:160px; }
 .ob-work > .obk{ margin:0; } .ob-work > .obk-q{ margin:0; }
 .ob-work{ position:relative; }
@@ -687,6 +926,7 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-card .ob-cardact.ob-do{ border:2px solid #E6E9F0; box-shadow:none; }
 .ob-foot{ background:rgba(255,255,255,.92) !important; border-top:1px solid #E6E9F0; }
 .ob-foot .ob-help{ flex:none; margin-right:auto; }
+.ob-foot .ob-helpcard{ flex:0 1 auto; min-width:0; white-space:normal; line-height:1.15; margin-right:auto; }   /* lesson flows: the Help card button shrinks, never pushes Check off a phone */
 .ob-zones:has(> .ob-read .ob-story) .cka-bm-storyrow{ display:none !important; }
 .ob-foot .ob-go[disabled]{ opacity:.4; }
 @media (min-width:900px){ .ob-lgrid:has(.ob-zones){ display:block !important; } .ob-lgrid:has(.ob-zones) > .ob-notes{ display:none !important; } }
@@ -703,6 +943,46 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-pay > span{ font-size:42px; } .ob-pay p{ margin:4px 0 0; font-size:var(--fs); line-height:1.45; } .ob-pay i{ font-style:normal; font-weight:800; }
 .ob-nf .ob-why,.ob-nf .obk-how p{ line-height:1.55; }
 @media (prefers-reduced-motion: reduce){ .ob-hookpic,.ob-card{ animation:none; } }
-`; document.head.appendChild(s); }
+
+/* ---------- the bright look (HoS 2026-11-30: "much better pictures ... much more simple for the kids to figure out what to do ... much sharper, much brighter, much more exciting to read"). Round 2 lessons only (body.ob-r2) ---------- */
+body.ob-on.ob-r2{ background:#FFF7EA !important; }
+body.ob-r2 .ob-hookq, body.ob-r2 .ob-now .ob-noww, body.ob-r2 .ob-card h2, body.ob-r2 .ob-done{ font-family:'Baloo 2','Nunito','Fredoka',system-ui,sans-serif; letter-spacing:0; }
+body.ob-r2 .ob-hookq{ font-size:calc(var(--fs) * 1.7); font-weight:800; line-height:1.05; max-width:22ch; }
+body.ob-r2 .ob-hookt{ font-size:calc(var(--fs) * 1.25); font-weight:700; color:#1F2A44; }
+body.ob-r2 .ob-now{ background:#F97316; padding:14px 20px; }
+body.ob-r2 .ob-now .ob-noww{ font-size:calc(var(--fs) * 1.5); font-weight:800; line-height:1.1; }
+body.ob-r2 .ob-now.ok{ background:#16A34A; }
+body.ob-r2 .ob-read, body.ob-r2 .ob-do{ border-radius:28px; box-shadow:0 12px 30px rgba(20,32,58,.10); }
+body.ob-r2 .ob-story{ font-size:calc(var(--fs) * 1.35); font-weight:700; line-height:1.45; } body.ob-r2 .ob-story b{ color:#C2410C; }
+/* the opening: a real picture fills the screen, the question on a bright card over it */
+.ob-hero{ position:relative; border-radius:28px; overflow:hidden; height:calc(100vh - 236px); min-height:340px; display:flex; align-items:flex-end; background:#0B1F3A; box-shadow:0 14px 34px rgba(20,32,58,.18); }
+.ob-heroimg{ position:absolute; inset:0; } .ob-heroimg .rp{ margin:0; height:100%; max-width:none !important; } .ob-heroimg .rpbox{ height:100%; aspect-ratio:auto !important; border-radius:0; }
+.ob-heroimg .rpbox img{ width:100%; height:100%; object-fit:cover; } .ob-heroimg figcaption{ display:none; }
+.ob-heroimg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(11,31,58,0) 45%,rgba(11,31,58,.55) 100%); pointer-events:none; }
+.ob-herotxt{ position:relative; margin:20px; max-width:720px; max-height:calc(100% - 40px); overflow:auto; background:rgba(255,255,255,.96); border-radius:24px; padding:18px 24px; display:flex; flex-direction:column; gap:10px; box-shadow:0 10px 26px rgba(0,0,0,.22); }
+.ob-herotxt .ob-tag{ margin:0; align-self:flex-start; } .ob-herotxt .ob-hookt{ margin:0; max-width:none; text-align:left; } .ob-herotxt .ob-hookq{ margin:0; text-align:left; }
+.ob-herotxt .ob-hopts{ justify-content:flex-start; }
+.ob:not(.ob-K1) .ob-hero{ height:calc((100vh - 236px) / var(--bw-z, 1)); min-height:calc(340px / var(--bw-z, 1)); }   /* the big-work zoom (src/BigWork.html) scales the lesson: the picture still fits the screen */
+@media (max-width:899px){ .ob-hero, .ob:not(.ob-K1) .ob-hero{ display:block; height:auto; min-height:0; background:none; box-shadow:none; overflow:visible; } .ob-heroimg{ position:relative; height:170px; border-radius:24px; overflow:hidden; } .ob-heroimg::after{ display:none; }
+  .ob-herotxt{ margin:12px 0 0; max-width:none; max-height:none; overflow:visible; box-shadow:0 8px 20px rgba(20,32,58,.08); padding:14px 16px; gap:8px; } }
+@media (max-width:600px){ body.ob-r2 .ob-hookq{ font-size:calc(var(--fs) * 1.3); } body.ob-r2 .ob-hookt{ font-size:var(--fs); } body.ob-r2 .ob-now .ob-noww{ font-size:calc(var(--fs) * 1.2); } }
+/* the big moment: what he reads is a band on top, the work gets the whole width */
+@media (min-width:900px){ .ob-zones.ob-big{ display:flex; flex-direction:column; gap:14px; }
+  .ob-zones.ob-big > .ob-read{ flex-direction:row; align-items:center; justify-content:flex-start; gap:22px; padding:14px 22px; }
+  .ob-zones.ob-big > .ob-read > .ob-story{ flex:1 1 auto; } .ob-zones.ob-big > .ob-read > .obk-how{ flex:0 1 420px; margin:0; } .ob-zones.ob-big > .ob-read > .ob-bigpic{ flex:none; } }
+/* the lesson book: a page turns, a chapter card sweeps in, a stamp on the last page */
+.ob-leaf{ position:fixed; inset:0; z-index:40; pointer-events:none; transform-origin:0 50%; background:linear-gradient(90deg,#E9DFC7 0%,#FFFDF7 9%,#FFFDF7 88%,#F1E8D3 100%); box-shadow:0 0 60px rgba(60,40,10,.35); animation:obLeaf .85s cubic-bezier(.45,.05,.3,1) forwards; backface-visibility:hidden; }
+@keyframes obLeaf{ 0%{ transform:perspective(2400px) rotateY(0deg); opacity:1; } 70%{ opacity:1; } 100%{ transform:perspective(2400px) rotateY(-120deg); opacity:0; } }
+.ob-turnin{ animation:obPageIn .7s ease-out both; } @keyframes obPageIn{ 0%{ opacity:.25; } 45%{ opacity:.25; } 100%{ opacity:1; } }
+.ob-chapter{ position:fixed; left:50%; top:42%; z-index:41; pointer-events:none; transform:translate(-50%,-50%); background:#FFFDF7; border:3px solid #E9DFC7; border-radius:28px; padding:22px 46px; text-align:center; box-shadow:0 18px 50px rgba(60,40,10,.3); animation:obChapter 1.8s ease both; }
+.ob-chapter small{ display:block; font-size:18px; font-weight:900; letter-spacing:.24em; text-transform:uppercase; color:#B45309; }
+.ob-chapter b{ display:block; font-family:'Baloo 2','Nunito',sans-serif; font-size:64px; font-weight:800; line-height:1; color:#1F2A44; }
+@keyframes obChapter{ 0%{ opacity:0; transform:translate(-50%,-40%) scale(.92); } 18%{ opacity:1; transform:translate(-50%,-50%) scale(1); } 75%{ opacity:1; } 100%{ opacity:0; transform:translate(-50%,-56%) scale(.98); } }
+.ob-stamp{ width:150px; height:150px; margin:4px auto 0; border-radius:50%; border:8px double #C2410C; color:#C2410C; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; padding:18px; box-sizing:border-box; background:rgba(255,247,234,.9); transform:rotate(-8deg); animation:obStamp .55s cubic-bezier(.2,1.6,.4,1) .25s both; }
+.ob-stamp span{ font-size:34px; line-height:1; } .ob-stamp b{ font-family:'Baloo 2','Nunito',sans-serif; font-size:16px; line-height:1.1; font-weight:800; } .ob-stamp i{ font-style:normal; font-weight:900; letter-spacing:.3em; font-size:13px; }
+@keyframes obStamp{ 0%{ opacity:0; transform:rotate(-8deg) scale(2.2); } 70%{ opacity:1; transform:rotate(-8deg) scale(.94); } 100%{ opacity:1; transform:rotate(-8deg) scale(1); } }
+@media (prefers-reduced-motion: reduce){ .ob-leaf,.ob-chapter{ display:none; } .ob-turnin,.ob-stamp{ animation:none; } }
+`; document.head.appendChild(s);
+  try{ if(!document.getElementById('ob-font')){ const l=document.createElement('link'); l.id='ob-font'; l.rel='stylesheet'; l.href='https:'+'/'+'/fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap'; document.head.appendChild(l); } }catch(e){} }
 })();
 </script>
