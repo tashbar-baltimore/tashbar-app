@@ -138,6 +138,8 @@ KNOWN TRAPS (each one cost a round in the first game):
  - Two look-alike answers that are both right; a meaning offered where a sound is asked.
  - Lines longer than 12 words; a word in a source comment that a test reads as money ("T$").
  - Slow on a Chromebook: too many lights, shadows on everything, new objects every frame.
+ - Words on 3D signs washed out by the glow (bloom): keep text materials tone-mapped and under the bloom threshold.
+ - 3D word signs too small to read on a phone: also give big kit buttons in the same left-to-right places.
 
 ======================================================================================================================
 PART 7 · NO OVERWORK: BUDGETS AND STOP RULES

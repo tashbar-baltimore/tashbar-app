@@ -5,6 +5,7 @@ The library's memory against repetition (HoS 2026-12-01: "I don't want AI to fal
 | # | Game | Skill | Genre | Core verb | Place | Camera | Palette | Music mood | Big moment | His reward | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Midbar Dash 3D | Kriah: letters, nekudos, blending, look-alikes, siddur words | Runner | Run through the right door | Desert midbar: oasis, canyon, rope bridge, dunes, springs, camp | Behind him, low | Gold, sand, sunset orange | Upbeat desert drums | Boulder chase, bridge collapse, dune slide, waterfall leap, night lantern run | His camp, camel treasures, trails of light, freed friends | Built, not live (recordings) |
+| 2 | Morning Express | Siddur fluency: reading a tefillah line in order, in word-groups, at pace | Train conductor | Throw the switch to couple the next word-car | Snowy mountain railway at night: pine forest, snow sheds, a trestle, mountain villages | High three-quarter beside the train, like a model railway | Deep night blue, silver snow, warm amber windows, rose-gold sunrise | Steady chug rhythm with soft bells and strings | Sunrise Trestle: the whole line word by word on the beat | His own train of tefillos (a lit car per line), the shul's minyan, lit stations | Design + slice 1 (round 1) |
 
 ## Genres still free (pick one, or invent a new one)
 
@@ -13,7 +14,6 @@ Each is matched to the kind of skill it teaches best. Running is taken.
 | Genre | Core verb | Best for |
 |---|---|---|
 | Kitchen / bakery sim | Prepare, sort, serve | Brachos on foods, kosher signs, fractions in recipes |
-| Train conductor | Switch the tracks, couple the cars in order | Sequence: siddur order, steps of a mitzvah, number order |
 | Sky delivery (glider or balloon) | Fly to the right landing place | Meaning and vocabulary, map skills |
 | Marble / physics run | Build the track so the marble reaches the goal | Building words from parts, place value, cause and effect |
 | Quest town | Walk, talk to people, bring the right thing | Chumash words, halacha cases, middos scenes |
