@@ -253,8 +253,9 @@ function vDone(){ const r=A.res, ob=OB.res||{}, b=ob.bite||{}, ok=r.outcome==='m
   else if(r.outcome==='retry'){ icon='💪'; title='Almost there!'; line=r.right+' of 3 on your own. A short practice round, then try the last 3 again.'; btn='<button type="button" class="'+GOC()+'" data-act="retry">Practice round</button>'; }
   else if(r.outcome==='checkin'){ icon='🤝'; title='Let\'s team up'; line='This one is tricky. Your rebbe or teacher will sit with you on it. Pick another bite for now.'; btn='<button type="button" class="'+GOC()+'" data-act="tohub">Back to my map</button>'; }
   else { icon='👍'; title='Good practice'; line='Practice keeps it strong.'; btn='<button type="button" class="'+GOC()+'" data-act="tohub">Back to my map</button>'; }
-  const party=ok&&b.band==='K1'?'<div class="ob-party" aria-hidden="true">'+['⭐','🎉','🌟','✨','🎈','⭐','🌟','🎉'].map((x,i)=>'<i style="--i:'+i+'">'+x+'</i>').join('')+'</div>':'';
-  const stars=ok&&r.stars?'<div class="ob-stars" aria-label="'+r.stars+' stars">'+'⭐'.repeat(r.stars)+'</div>':'';
+  const qz=ok&&b.quiet===true; if(qz){ icon=b.pic||'🕯️'; title='Lesson complete'; }   /* quiet mode: a calm end, no LEVEL CLEAR!, no stars, no party */
+  const party=ok&&b.band==='K1'&&!qz?'<div class="ob-party" aria-hidden="true">'+['⭐','🎉','🌟','✨','🎈','⭐','🌟','🎉'].map((x,i)=>'<i style="--i:'+i+'">'+x+'</i>').join('')+'</div>':'';
+  const stars=ok&&r.stars&&!qz?'<div class="ob-stars" aria-label="'+r.stars+' stars">'+'⭐'.repeat(r.stars)+'</div>':'';
   if(ok&&b.nf&&b.done) line=K(b.done);
   const pay=ok&&b.nf&&b.hook&&b.hook.pay?'<div class="ob-pay"><span aria-hidden="true">'+(HOOKS[b.hook.kind]||['🤔'])[0]+'</span><div><b>Remember?</b>'+(ob.guess!=null?' You guessed <i>'+E(noStar(ob.guess))+'</i>.':'')+'<p>'+K(b.hook.pay)+'</p></div></div>':'';
   const stamp=ok&&b.style!=null?'<div class="ob-stamp" aria-label="Stamp: '+E(noStar(b.today||b.title||'Done'))+'"><span aria-hidden="true">'+(HOOKS[(b.hook||{}).kind]||['⭐'])[0]+'</span><b>'+E(stampWords(b))+'</b><i>DONE</i></div>':'';   /* the lesson book: a stamp on the last page */
@@ -291,6 +292,37 @@ const _ov=overlay; overlay=function(inner){ const p=P(); if(p&&!/quit-yes/.test(
 /* calm: no confetti flying across the work during a bite (the right-answer sound and the green check stay) */
 if(typeof burst==='function'){ const _bu=burst; burst=function(){ if(P()||(A.view==='result'&&OB.res&&OB.res.live)) return; return _bu.apply(this,arguments); }; window.burst=burst; }
 
+/* ---------- QUIET MODE (HoS 2026-12-01, issue #469: "That's very sensitive, and it should be on quiet mode") ----------
+   A lesson turns it on with quiet:true in its ONE_BITE entry (the Holocaust; the Crusades and the Rhineland in 1096). While a quiet lesson
+   is on the screen (its activities, its questions, its Done screen, and 15 s after he leaves it, while the money arrives): no flying coins,
+   streak banners, confetti, FIRST TRY!, 3 in a row!, sky vault, paycheck, Olam Haba surges, finger trails, store fireworks, music or any other
+   celebration. The green check and the "right" sound stay. DISPLAY ONLY: the server still sets and pays every amount.
+   Other add-ons ask window.tlQuiet() (MoneyShow, OlamHaba, Music, StoreKid, ShMoney); the body gets the class tl-quiet, and the CSS below
+   hides every effect layer as a safety net. The wrappers go on when the first quiet lesson opens, so they sit outside every other add-on. */
+const QZ={until:0,on:false,hp:null,hooked:false};
+function quietId(id){ const b=window.ONE_BITE[String(id||'')]; return !!(b&&b.quiet===true); }
+function quietLive(){ try{ const p=A.play; if(A.view==='play'&&p&&(quietId(p.id)||(p.ob&&p.ob.bite&&p.ob.bite.quiet===true))) return true;
+  if(A.view==='result'&&A.res&&quietId(A.res.id)) return true; }catch(e){} return false; }
+function tlQuiet(){ if(quietLive()){ QZ.until=Date.now()+15000; return true; } return A.view!=='play'&&Date.now()<QZ.until; }
+window.tlQuiet=tlQuiet; OB.quietId=quietId;
+const QZ_CSS='body.tl-quiet #tlms,body.tl-quiet #tlms-fx,body.tl-quiet #fx>*,body.tl-quiet .floater,body.tl-quiet .svx,body.tl-quiet .hpcoin,body.tl-quiet .hpcash,'+
+  'body.tl-quiet .hpbanner,body.tl-quiet .hpflash,body.tl-quiet #hpjar,body.tl-quiet .obm-coin,body.tl-quiet .ohp,body.tl-quiet .ohbeam,body.tl-quiet .ohsay,'+
+  'body.tl-quiet .oh2c,body.tl-quiet .oh2t,body.tl-quiet .oh2link,body.tl-quiet .oh2ring,body.tl-quiet .oh2sun,body.tl-quiet .oh2mote,body.tl-quiet .oh2pearl,'+
+  'body.tl-quiet .rise,body.tl-quiet .stpop,body.tl-quiet .tlflame,body.tl-quiet .play .combo,body.tl-quiet .ob-party{display:none!important}';
+function quietHooks(){ if(QZ.hooked) return; QZ.hooked=true;
+  try{ const s=document.createElement('style'); s.id='tl-quiet-css'; s.textContent=QZ_CSS; document.head.appendChild(s); }catch(e){}
+  const hush=n=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(){ if(tlQuiet()) return; return f.apply(this,arguments); }; };
+  ['confetti','tlComboBonus','p3RunResult','tlSplash','p3Fanfare'].forEach(hush);   /* confetti, the combo bonus, level-up / quest / joke jar after the lesson, store taps and fireworks */
+  if(typeof burst==='function'){ const _b2=burst; burst=function(){ if(tlQuiet()) return; return _b2.apply(this,arguments); }; window.burst=burst; }
+  const fo=window.tlFxOff; window.tlFxOff=function(){ if(tlQuiet()) return true; try{ return typeof fo==='function'?fo.apply(this,arguments):false; }catch(e){ return false; } };   /* finger trails */
+  const pa=window.p3Ans; if(typeof pa==='function') window.p3Ans=function(p,it,ok){ const out=pa.apply(this,arguments);
+    try{ if(ok&&tlQuiet()&&p&&p.fb&&p.fb.ok&&p.tries===1) p.fb.cheer=CHEER.M68[(p.combo||0)%CHEER.M68.length]; }catch(e){} return out; };   /* never "On fire!" or a joke */
+  try{ if(typeof SND!=='undefined'&&SND) ['coin','win','level','boss','thunk'].forEach(n=>{ const f=SND[n]; if(typeof f==='function') SND[n]=function(){ if(tlQuiet()) return; return f.apply(this,arguments); }; }); }catch(e){}   /* right and wrong stay */
+}
+function quietSync(){ const q=tlQuiet(); if(q===QZ.on) return; QZ.on=q; document.body.classList.toggle('tl-quiet',q);
+  if(q){ quietHooks(); if('HP_FX' in window){ QZ.hp=[window.HP_FX]; window.HP_FX=false; } } else if(QZ.hp){ window.HP_FX=QZ.hp[0]; QZ.hp=null; } }   /* HomePlus: no sky vault, coin jar or payday show */
+OB.quietSync=quietSync; setInterval(()=>{ try{ quietSync(); }catch(e){} },250);
+
 /* ---------- drawing ---------- */
 let dysOn=LS.get('ob-dys')==='1';
 function bodyCls(on,p){ const bd=document.body; bd.classList.toggle('ob-on',!!on); bd.classList.toggle('ob-dys',!!on&&dysOn);
@@ -309,7 +341,7 @@ function bookTurn(p,key,dot,host){ if(!p||!p.ob||p.ob.bite.style==null) return; 
   bookDot=Math.max(bookDot,dot); }   /* a flow goes Learn, Try it, Learn ...: the chapter page shows only when he reaches a NEW chapter, never for a help card */
 const _r=render;
 render=function(){
-  const p=P();
+  const p=P(); try{ quietSync(); }catch(e){}
   if(p&&p.ob.stage!=='q'){ css(); const el=document.getElementById('app'); bodyCls(true,p);
     const st=p.ob.stage; if(st==='hook') document.querySelectorAll('.tlms-ban').forEach(b=>b.remove());   /* master prompt 4.3: no reward banner left over on the opening screen */
     el.innerHTML=st==='hook'?vHook(p):st==='learn'?vLearn(p):st==='today'?vToday(p):st==='ready'?vReady(p):st==='bridge'?vBridge(p):st==='wiggle'?vWiggle(p):(st==='do'||st==='your')?vKit(p):vWatch(p);
@@ -336,6 +368,12 @@ function dress(p){ const app=document.getElementById('app'), play=app&&app.query
   if(it.phase==='practice'){ const okN=p.results.filter((r,k)=>r&&r.ok&&r.first&&p.items[k]&&p.items[k].phase==='practice').length;
     if(okN>=2){ const card=play.querySelector('.qcard'); if(card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
       if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 Need the steps?</button>'); } } }
+  /* KIT-WISHLIST 32 (Show me: question first): on a phone, a Show me question opens with its question and answers in view; the
+     "How to do it" box waits behind its button instead of filling half the screen above them. */
+  if(it.phase==='check'){ let narrow=false; try{ narrow=window.matchMedia('(max-width: 700px)').matches; }catch(e){}
+    const card=play.querySelector('.qcard');
+    if(narrow&&card&&card.querySelector('.how')&&!card.classList.contains('ob-open')){ card.classList.add('ob-fold');
+      if(!card.querySelector('.ob-peek')) card.insertAdjacentHTML('afterbegin','<button class="ob-peek" data-ob="peek">👀 How to do it</button>'); } }
   if(p.fb&&!p.fb.ok&&it.phase!=='check'&&p.tries>=2){ const card=play.querySelector('.qcard'); if(card&&!card.querySelector('.ob-rescue')){ const L=howLines(it.h||it.how).slice(0,4);
     if(L.length){ const k=Math.min(p.ob.rk||0,L.length-1);
       card.insertAdjacentHTML('beforeend','<div class="ob-rescue" role="status"><b>One small step at a time</b><ol>'+L.slice(0,k+1).map(s=>'<li>'+E(s)+'</li>').join('')+'</ol>'+(k<L.length-1?'<button type="button" class="'+LKC()+'" data-ob="rstep">Next small step</button>':'<p class="ob-meta">Now try it.</p>')+'</div>'); } } } }
@@ -567,7 +605,7 @@ function readPanel(d,extraTop,how){ const sv=d.story||(qIsStory(d)?d.q:''), st=s
 function whyOrder(s,n){ if(!s.whyOrd||s.whyOrd.length!==n){ const o=[]; for(let i=0;i<n;i++) o.push(i); for(let i=n-1;i>0;i--){ const r=Math.floor(Math.random()*(i+1)); const t=o[i]; o[i]=o[r]; o[r]=t; } s.whyOrd=o; } return s.whyOrd; }
 const OB_BIG=['blocks','tenframe','map','timeline','label','graph','fbar','barmodel','scene3d','area','sequence','coins','clock','balance','lines','polygon','partition','ruler','numberline','protractor','voice','edit','trace','combine'];   /* the big-moment kinds (tests/lib/obquality.js R2_BIG) */
 function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s, c=kctx(p), guided=c.guided, nf=ob.bite.nf, dot=nf?2:guided?2:3;
-  const stars=guided||nf?'':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';
+  const qz=tlQuiet(), stars=guided||nf?'':qz?'<span class="obk-streak" aria-label="'+kit.streak+' of 3 right.">'+[0,1,2].map(k=>k<kit.streak?'●':'○').join('')+'</span>':'<span class="obk-streak" aria-label="'+kit.streak+' right in a row. 3 in a row and you are ready.">'+[0,1,2].map(k=>k<kit.streak?'⭐':'☆').join('')+'</span>';   /* quiet mode: plain dots */
   const tag=nf?'Practice '+(kit.i+1)+' of '+kit.acts.length:guided?'With me '+(kit.i+1)+' of '+kit.acts.length:'Your turn';
   const f=howFade(p,d,s), hasMore=!s.over&&f.L.length>f.n;
   /* the strip: what to do now; after a slip, why; when right, the cheer */
@@ -588,7 +626,7 @@ function vKit(p){ OBK.css(); const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit
   let btn='';
   if(s.over){ const lastDo=guided&&kit.i+1>=kit.acts.length, endYour=!guided&&((!nf&&kit.streak>=3)||kit.i+1>=kit.acts.length);
     const fk=!guided&&flowOn(ob)?((kit.help||[]).some(i=>(ob.lseen||[]).indexOf(i)<0)?'learn':(ob.flow[ob.fi+1]||{k:'check'}).k):'';
-    btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(fk?(fk==='check'?'Show me':'Next'):lastDo?'Your turn':endYour?(!nf&&kit.streak>=3?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
+    btn='<button type="button" class="'+GOC()+'" data-ob="knext">'+(fk?(fk==='check'?'Show me':'Next'):lastDo?'Your turn':endYour?(!nf&&kit.streak>=3&&!qz?'3 in a row! Show me':'Show me'):'Next')+'</button>'; }
   else if(OBK.isCheck(d)&&s.phase!=='why') btn='<button type="button" class="'+GOC()+'" data-obk="check"'+(OBK.ready(d,s)?'':' disabled')+'>Check ✓</button>';
   if(s.msg&&!s.over) slipSay(p,kit.i+':'+s.msg,s.msg);
   return shell(dot,inner,btn,kitSay(d),hc+peek); }
@@ -733,6 +771,8 @@ body.ob-on .play.ob-play .phero, body.ob-on .play.ob-play .trail, body.ob-on .pl
 body.ob-on .play.ob-play .tbnudge, body.ob-on .play.ob-play .lf-help, body.ob-on .play.ob-play .keys, body.ob-on .play.ob-play .bossname, body.ob-on .play.ob-play .bosshp{ display:none !important; }
 body.ob-on.lf-on .play.ob-play .qcard .how, body.ob-on .play.ob-play .qcard .how{ display:block !important; }
 body.ob-on .play.ob-play .qcard.ob-fold .how{ display:none !important; }
+/* KIT-WISHLIST 32: on a phone, a question with a reading passage shows the question and its answers first; the passage follows right under them. */
+@media (max-width:700px){ body.ob-on .play.ob-play .stage.withp > .qcard{ order:-1; } }
 .ob-hpeek{ display:none !important; }
 @media (max-width:700px){ body.ob-on .ob-hpeek{ display:block !important; } body.ob-on .obk-how.ob-hfold{ display:none !important; } }
 .ob-peek{ display:block; margin:0 0 10px; background:#EEF3FD; color:#2A55B0; border:2px solid #C9D7F5; border-radius:999px; padding:8px 16px; font-weight:800; font-size:16px; cursor:pointer; min-height:44px; font-family:inherit; }
@@ -783,7 +823,7 @@ body.ob-on{ background:linear-gradient(160deg,#FFF3E4,#EAF0FF) fixed !important;
 .ob-story{ font-size:calc(var(--fs) * 1.2); line-height:1.55; font-weight:600; } .ob-story b{ font-weight:900; }
 .ob-find{ margin:0; padding-top:14px; border-top:2px solid #E6E9F0; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.3; }
 .ob-find::before{ content:'?'; display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#14203A; color:#fff; font-size:20px; margin-right:10px; vertical-align:2px; }
-.ob-do{ display:flex; flex-direction:column; overflow:hidden; }
+.ob-do{ display:flex; flex-direction:column; overflow:hidden; } @media (max-width:640px){ .ob-do{ overflow:clip; } body.ob-on{ overflow-x:clip !important; overflow-y:visible !important; } }   /* KIT-WISHLIST 34: clip (not hidden) keeps the round corners and no sideways scroll, but is no scroll box, so a card tray can stick above the Check bar on a phone */
 .ob-now{ display:flex; align-items:center; gap:12px; background:#E85A10; color:#fff; padding:12px 16px; }
 .ob-now .ob-noww{ flex:1; font-size:calc(var(--fs) * 1.2); font-weight:900; line-height:1.25; } .ob-now .ob-noww mark{ background:rgba(255,255,255,.25); color:#fff; border-radius:6px; padding:0 4px; }
 .ob-now .ob-nowsp{ flex:none; } .ob-nowtag{ flex:none; font-size:15px; font-weight:900; background:rgba(255,255,255,.22); padding:5px 11px; border-radius:999px; white-space:nowrap; }

@@ -1,0 +1,90 @@
+<script>
+/* CoreDataFH5.html: Core Growth job F, Grade 1 LITTLE BOOKS, "Read with Shmuli" (HoS 2026-12-01: "start with grade 1 ... do it in the most
+   incredible way ... compare to the best books on the market"). Keep this file under 150 KB.
+   A Grade 1 boy gets games only (HoS 2026-11-22), so each little book is a K-1 game on the Grade 1 Reading path
+   (docs/core-growth/HOW-TO-ADD-A-K1-GAME.md), placed right after the phonics game whose sounds it uses. Its first piece is the BOOK
+   ({type:'story', self:true}, src/CoreK1.html): the boy reads it HIMSELF in the Reader, page by page, and hears a word only when he taps it
+   (no reading aloud by itself). Then the game's pieces ask about the book. The books are in texts/F/ (F.G1.01 ...), topic "Read with Shmuli"
+   (the Peretz family on Maple Street, docs/core-growth/F-map.md section 8). Plan and word lists: docs/core-growth/G1-LITTLE-BOOKS.md.
+   Every book is DECODABLE: only sounds taught on the path before it, plus the heart words he has; a real story with a problem, a turn and a
+   funny end; Hop the bunny hides in every picture. Rules kept on every game: 3 choices at most; spoken lines of 12 words or fewer; one
+   likely-mistake piece (mis:true); every "how" says how to think, never the answer; choices are words he reads where they can be. */
+(function () {
+  var LESSONS = {};
+  var K1G = [
+    { id:'READ.LIT.L02.02', grade:1, name:'Book: Hop!', pic:'🐰', after:'READ.PHON.L02.22', acts:[
+      {type:'story', text:'F.G1.01', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'Where was Hop the whole time?', o:['bag','box','hat'], a:'hat', say:'Where was Hop hiding? Read and tap.', how:'Think about the last page. What did a hop?'},
+      {type:'order', steps:['bag','box','pan','hat'], say:'Put the story in order.', how:'Picture each page. Where did Shmuli look first?'},
+      {type:'listen', hear:'hid', o:['had','hid','hop'], a:'hid', mis:true, say:'Listen. Which word did you hear? Read and tap.', how:'Listen to the middle sound. Then read each word.'},
+      {type:'findall', grid:['bag','box','pan','pet','cup','hat'], find:['bag','box','pan'], findSay:'place where Shmuli looked', say:'Tap every place Shmuli looked for Hop.', how:'Read each word. Did Shmuli look there?'},
+      {type:'tiles', w:['h','a','t'], extra:['o'], hear:'hat', say:'Build the word for where Hop hid.', how:'Say it slowly. Three sounds, one tile for each.'}]},
+
+    { id:'READ.LIT.L02.03', grade:1, name:'Book: Pita in the Mud', pic:'🫏', after:'READ.PHON.L02.01', acts:[
+      {type:'story', text:'F.G1.02', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'What went wrong at the start?', o:['Pita sat in the mud.','Pita had a fig.','Eli got a tub.'], a:'Pita sat in the mud.', say:'What was the problem? Read and tap.', how:'The problem is what went wrong at the start.'},
+      {type:'listen', hear:'What got Pita up?', o:['the tug','the fig','a nap'], a:'the fig', mis:true, say:'What got Pita up? Read and tap.', how:'They tried two things. Which one worked?'},
+      {type:'order', steps:['sat','tug','fig','mud'], say:'Put the story in order.', how:'Tell it to yourself: first, next, then, last.'},
+      {type:'match', pairs:[['ran','🏃'],['sat','🪑'],['tug','🪢']], say:'Read each word. Match it to its picture.', how:'Sound it out slowly. Then find the picture.'},
+      {type:'tiles', w:['t','u','g'], extra:['a'], hear:'tug', say:'Build the word for pulling hard.', how:'Say it slowly. Listen to the middle sound.'}]},
+
+    { id:'READ.LIT.L02.04', grade:1, name:'Book: The Ship in the Tub', pic:'⛵', after:'READ.PHON.L02.09', acts:[
+      {type:'story', text:'F.G1.03', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'Why did everyone get wet?', o:['Hop got on the ship.','Eli had a duck.','It was hot.'], a:'Hop got on the ship.', say:'Why did they all get wet? Read and tap.', how:'Think of the page right before they got wet.'},
+      {type:'sort', bins:['⛵ On the ship','🚫 Not on it'], cards:[['fish',0],['duck',0],['Hop',0],['Eli',1],['tub',1]], say:'What got on the ship? Read and sort.', how:'Picture the ship pages. Who climbed on?'},
+      {type:'listen', hear:'ship', o:['sip','ship','chip'], a:'ship', mis:true, say:'Listen. Which word did you hear? Read and tap.', how:'Listen to the very first sound. Then read each word.'},
+      {type:'findall', grid:['ship','bath','red','fish','wet','then'], find:['ship','bath','fish','then'], findSay:'word where two letters make one sound', say:'Tap every word where two letters make one sound.', how:'Look for two letters side by side that say one sound.'},
+      {type:'tiles', w:['sh','i','p'], extra:['ch'], hear:'ship', say:'Build ship. One tile has two letters.', how:'Say it slowly: three sounds. One sound is two letters.'}]},
+
+    { id:'READ.LIT.L02.05', grade:1, name:'Book: Where Is Pita?', pic:'🫏', after:'READ.PHON.L02.11', acts:[
+      {type:'story', text:'F.G1.04', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'Where was Pita the whole time?', o:['in the truck','at the back','in the pen'], a:'at the back', say:'Where was Pita all along? Read and tap.', how:'Think about the last page. Then look at the pictures again.'},
+      {type:'listen', hear:'What was in the truck?', o:['Pita','Hop','a fig'], a:'Hop', mis:true, say:'Think! What was in the truck? Read and tap.', how:'Read the truck page again in your head.'},
+      {type:'order', steps:['pen','shed','truck','fig'], say:'Put the story in order.', how:'Where did they look first? What came last?'},
+      {type:'findall', grid:['brick','truck','trot','fig','pen','got'], find:['brick','truck','trot'], findSay:'word that starts with two sounds blended', say:'Tap every word that starts with two sounds blended.', how:'Say the start slowly. Do you hear two sounds before the vowel?'},
+      {type:'tiles', w:['p','l','a','n'], extra:['o'], hear:'plan', say:'Build what Eli had.', how:'Say it slowly. Four sounds. Blend the first two.'}]},
+
+    { id:'READ.LIT.L02.06', grade:1, name:'Book: The Snack Stand', pic:'🏪', after:'READ.PHON.L02.13', acts:[
+      {type:'story', text:'F.G1.05', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'What was the problem at the snack stand?', o:['Gad and Tal ran past.','Eli had a plum.','Hop sat on it.'], a:'Gad and Tal ran past.', say:'What went wrong? Read and tap.', how:'The problem is what made Eli and Shmuli sad.'},
+      {type:'listen', hear:'What made the kids stop?', o:['a plum','Hop','the sun'], a:'Hop', mis:true, say:'What made the kids stop? Read and tap.', how:'Think of the page right before Gad ran back.'},
+      {type:'sort', bins:['🏪 At the stand','🏃 Ran past'], cards:[['Eli',0],['Shmuli',0],['Gad',1],['Tal',1],['Zev',1]], say:'Read each name. Where was he at the start?', how:'Read the page where kids ran past. Who ran?'},
+      {type:'match', pairs:[['plum','🟣'],['bun','🍞'],['pet','🐰']], say:'Read each word. Match it to its picture.', how:'Sound it out slowly. Then find the picture.'},
+      {type:'tiles', w:['s','t','a','n','d'], extra:['m'], hear:'stand', say:'Build stand. Blend the start and the end.', how:'Say it slowly: five sounds. Two at the start, two at the end.'}]},
+
+    { id:'READ.LIT.L02.07', grade:1, name:'Book: Ding, Ding!', pic:'🔔', after:'READ.PHON.L02.15', acts:[
+      {type:'story', text:'F.G1.06', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'Who played the trick?', o:['Zeidy','Pita','Eli'], a:'Pita', say:'Who played the trick? Read and tap.', how:'Think of the page where Eli spun.'},
+      {type:'listen', hear:'What did Pita get at the end?', o:['a big bell','a big lunch','a big hug'], a:'a big lunch', mis:true, say:'What did Pita get? Read and tap.', how:'Read the last page again in your head.'},
+      {type:'listen', hear:'ring', o:['rang','ring','rink'], a:'ring', say:'Listen. Which word did you hear? Read and tap.', how:'Listen to the middle sound and the end sound.'},
+      {type:'findall', grid:['ring','bell','hill','rang','lunch','trick'], find:['ring','rang'], findSay:'word that ends like sing', say:'Tap every word that ends like sing.', how:'Say each word. Listen to the very last sound.'},
+      {type:'tiles', w:['t','r','i','ck'], extra:['k'], hear:'trick', say:'Build what Shmuli said it was.', how:'Say it slowly. Two sounds at the start. One tile has two letters.'}]},
+
+    { id:'READ.LIT.L02.08', grade:1, name:'Book: The Cake Mistake', pic:'🎂', after:'READ.LV.L02.05', acts:[
+      {type:'story', text:'F.G1.07', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'What made the cake fall?', o:['Abba fell.','Hop made a jump.','Zeidy came in.'], a:'Hop made a jump.', say:'Why did the cake fall? Read and tap.', how:'Think of the page right before Bam.'},
+      {type:'listen', hear:'Who came in at the end?', o:['Eli','Zeidy','Dov'], a:'Zeidy', mis:true, say:'Who came in at the end? Read and tap.', how:'Read the page with the smile again in your head.'},
+      {type:'sort', bins:['🪄 Magic e','No e at the end'], cards:[['cake',0],['flat',1],['smile',0],['made',0],['mess',1]], say:'Read each word. Does it end in a magic e?', how:'Look at the end. Does an e make the vowel say its name?'},
+      {type:'listen', hear:'made', o:['mad','made','mud'], a:'made', say:'Listen. Which word did you hear? Read and tap.', how:'Listen: does the a say its name?'},
+      {type:'tiles', w:['c','a','k','e'], extra:['o'], hear:'cake', say:'Build cake. Do not forget the magic e.', how:'Say it slowly: three sounds, then the quiet e.'}]},
+
+    { id:'READ.LIT.L02.09', grade:1, name:'Book: Rain on the Sukkah', pic:'🌧️', after:'READ.LV.L02.23', acts:[
+      {type:'story', text:'F.G1.08', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'What was the problem?', o:['The chain fell.','The rain came.','Eli had a meal.'], a:'The rain came.', say:'What went wrong? Read and tap.', how:'Why did they have to wait?'},
+      {type:'order', steps:['chain','rain','rainbow','meal'], say:'Put the story in order.', how:'Tell it to yourself: first, next, then, last.'},
+      {type:'listen', hear:'Where did the last drip fall?', o:['on Abba','on Eli','on the chain'], a:'on Eli', mis:true, say:'Think! Where did the last drip fall? Read and tap.', how:'Read the last page again in your head.'},
+      {type:'findall', grid:['rain','wait','green','meal','drip','must'], find:['rain','wait','green','meal'], findSay:'word with two vowels on a team', say:'Tap every word with two vowels on a team.', how:'Find two vowels side by side. The first says its name.'},
+      {type:'tiles', w:['r','ai','n'], extra:['ay'], hear:'rain', say:'Build rain. One tile has two letters.', how:'Say it slowly: three sounds. The middle sound is a team.'}]},
+
+    { id:'READ.LIT.L02.10', grade:1, name:'Book: The Party in the Barn', pic:'🐐', after:'READ.PHON.L02.44', acts:[
+      {type:'story', text:'F.G1.09', self:true, say:'Read the book yourself. Tap a word to hear it.'},
+      {type:'listen', hear:'What was in the barn?', o:['a red car','a baby goat','a big drum'], a:'a baby goat', say:'What did they find in the barn? Read and tap.', how:'Think of the page about the corner.'},
+      {type:'listen', hear:'Why did Eli hold Shmuli?', o:['The barn was dark.','Eli had jam.','The goat was big.'], a:'The barn was dark.', mis:true, say:'Why did Eli hold Shmuli? Read and tap.', how:'Read the page where they went in the barn.'},
+      {type:'order', steps:['farm','corn','barn','goat'], say:'Put the story in order.', how:'Where did they go first? What did they find last?'},
+      {type:'findall', grid:['farm','corn','barn','dark','held','goat'], find:['farm','corn','barn','dark'], findSay:'word with a bossy r', say:'Tap every word with a bossy r.', how:'Look for a vowel with an r right after it.'},
+      {type:'tiles', w:['b','ar','n'], extra:['or'], hear:'barn', say:'Build barn. One tile is a vowel with its bossy r.', how:'Say it slowly: three sounds. The middle sound is bossy r.'}]}
+  ];
+  if (window.TLCORE) TLCORE.add('F', LESSONS, {});
+  if (window.TLCORE && TLCORE.k1) K1G.forEach(function (g) { TLCORE.k1.add(g); });
+})();
+</script>
