@@ -82,6 +82,8 @@
    opts:
      grade      the boy's grade (K = 0); sets the band (type size, read-aloud on its own for K-1, Back for Grade 3 and up). Default: the text's grade.
      exit       'home' (a full page: the house, top left) or 'x' (inside a lesson: the X, top left). Default 'home'.
+     self       true: HE reads it (a Grade 1 little book, HoS 2026-12-01): no page is read aloud by itself, even for K-1; a tapped word is
+                said; 🔊 reads the page when he asks; ‹ Back on every page after the first, as in a real book.
      page       start at this page (0 = first). Default: where he stopped last time.
      ask        "tap the sentence that proves it": { q: 'Which sentence shows Avi was surprised?', proof: [sentence numbers] or 'words in the sentence',
                 how: 'Find the words that tell how Avi felt.', look: 'how Avi felt', tries: misses he already used on this question (0-2) }. The whole text is the answer area.
@@ -175,7 +177,7 @@
     S.sheets = sheets; S.view = view; S.size = innerWidth + 'x' + innerHeight;
     S.q = keepQ != null ? sheetOf(keepQ) : Math.max(0, sheets.findIndex(function (x) { return x.p === S.p; }));
   }
-  function canBack() { return S.q > 0 && (S.g >= 3 || S.sheets[S.q - 1].p === S.p); }
+  function canBack() { return S.q > 0 && (S.g >= 3 || S.o.self || S.sheets[S.q - 1].p === S.p); }
   function sheetOf(i) { for (var q = 0; q < S.sheets.length; q++) if (i >= S.sheets[q].from && i < S.sheets[q].to) return q; return 0; }
   function turn(d) { S.q += d; S.p = S.sheets[S.q].p; draw(d); }
   function draw(dir) {
@@ -198,7 +200,7 @@
       m.appendChild(fl); var gone = function () { if (fl.parentNode) fl.remove(); }; fl.addEventListener('click', function (e) { e.stopPropagation(); gone(); }); fl.querySelector('.crd-leaf').addEventListener('animationend', gone); setTimeout(gone, 900);
     }
     if (S.view === 'page') { if (!S.ask) keep(S.t.id, S.p); if (S.ask && S.ask.marks) S.ask.marks.forEach(function (x) { var s = el.querySelector('[data-crds="' + x[0] + '"]'); if (s) s.classList.add(x[1]); });
-      if (S.ask && S.ask.shake != null) { var sh = el.querySelector('[data-crds="' + S.ask.shake + '"]'); if (sh) { if (!RM) sh.classList.add('no'); if (!S.ask.over) try { sh.focus({ preventScroll: true }); } catch (e) {} } S.ask.shake = null; } if (S.band === 'K1' && !S.ask) { var me = S, pg0 = S.p; setTimeout(function () { if (S === me && S.view === 'page' && S.p === pg0) readPage(); }, 400); } }
+      if (S.ask && S.ask.shake != null) { var sh = el.querySelector('[data-crds="' + S.ask.shake + '"]'); if (sh) { if (!RM) sh.classList.add('no'); if (!S.ask.over) try { sh.focus({ preventScroll: true }); } catch (e) {} } S.ask.shake = null; } if (S.band === 'K1' && !S.ask && !S.o.self) { var me = S, pg0 = S.p; setTimeout(function () { if (S === me && S.view === 'page' && S.p === pg0) readPage(); }, 400); } }
     var f = el.querySelector('.tlk-main'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
   }
 

@@ -1,0 +1,30 @@
+id: F.G1.01
+title: Hop!
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+---
+[pic: 🧒🐰]
+Shmuli has a pet. It is Hop.
+===
+[pic: 🐰🥖]
+Hop can hop. Hop, hop, hop!
+===
+[pic: 🐰❓]
+Hop hid. Hop is not on the mat.
+===
+[pic: 🛍️]
+Is Hop in the bag? No!
+===
+[pic: 📦]
+Is Hop in the box? No!
+===
+[pic: 🥯]
+Is Hop in the bun tin? No, no, no!
+===
+[pic: 🧔🎩]
+Shmuli is sad. Abba sat. His hat did a hop!
+===
+[pic: 🎩🐰]
+Hop is in the hat! Ha, ha, ha!
