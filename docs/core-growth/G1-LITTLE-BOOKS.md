@@ -52,10 +52,10 @@ Names (Shmuli, Eli, Abba, Pita, Zeidy, Hop) are taught by the cover and the firs
 
 ## Word lists (batch 2)
 - **Where Is Pita?** Zeidy, got, up, Pita, is, not, in, the, pen, where, said, Shmuli, at, brick, shed, no, truck, it, Hop, Eli, sad, then, had, a, plan, fig, trot, was, back, so, yum. Heart words: where, said, the, a, is, no, was, so.
-- **The Snack Stand:** Shmuli, and, Dov, set, up, a, snack, stand, had, big, plum, hot, bun, Gad, ran, past, Tal, Zev, not, kid, got, is, sad, then, Hop, sat, on, the, back, can, I, pet, said, yes, it, hit. Heart words: the, a, is, I, said.
+- **The Snack Stand:** Shmuli, and, Eli, set, up, a, snack, stand, had, big, plum, hot, bun, Gad, ran, past, Tal, Zev, not, kid, got, is, sad, then, Hop, sat, on, the, back, can, I, pet, said, yes, it, hit. Heart words: the, a, is, I, said.
 - **Ding, Ding!** Zeidy, hung, a, big, bell, it, can, ring, ding, lunch, Shmuli, and, Eli, ran, to, the, no, did, said, this, is, trick, then, spun, Pita, had, tug. Heart words: the, a, is, to, said, no.
 
 ## Word lists (batch 3)
 - **The Cake Mistake:** Shmuli, and, Abba, bake, a, cake, can, mix, Hop, sniff, it, is, big, Zeidy, will, like, then, made, jump, at, the, bam, fell, flat, no, said, mess, came, in, with, smile, I, pancake. Heart words: a, the, is, said, no, I.
 - **Rain on the Sukkah:** it, is, Sukkos, Shmuli, and, Eli, made, a, chain, the, green, red, they, hang, up, then, rain, came, drip, we, must, wait, said, Abba, did, not, like, at, last, no, rainbow, sat, in, sukkah (a story word, tap for its meaning), had, big, meal, fell, on, I, he. Heart words: the, a, is, they, we, said, no, I, he.
-- **The Party in the Barn:** Zeidy, had, a, party, at, the, farm, Shmuli, Eli, and, Dov, ran, to, corn, jam, for, all, go, in, barn, said, with, wink, was, dark, held, then, corner, goat, baby, can, pet, it, is, so, soft, this, best. Heart words: the, a, to, go, said, was, is, so.
+- **The Party in the Barn:** Zeidy, had, a, party, at, the, farm, Shmuli, Eli, and, Abba, ran, to, corn, jam, for, all, go, in, barn, said, with, wink, was, dark, held, then, corner, goat, baby, can, pet, it, is, so, soft, this, best. Heart words: the, a, to, go, said, was, is, so.
