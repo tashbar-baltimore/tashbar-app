@@ -7,7 +7,7 @@
 - Write judges tested in node: teach-back 25 right / 22 wrong, big moment 22 right / 20 wrong, 0 misjudged.
 
 ## Next
-- Fresh independent reviewer (master prompt section 8), fix, sheets linked by commit address, then the pull request "New Lessons G7-LANG.USE batch 1: ..." (delete this file in the last commit).
+- Review done (first look: correct 2); judge and screens fixed; second look by the same reviewer next.
 - When the 2 ordered pictures arrive, swap them in (hook, big moment).
 
 ## Problems
