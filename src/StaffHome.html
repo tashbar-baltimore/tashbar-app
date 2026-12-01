@@ -458,7 +458,7 @@ function scTime(c){ var P=(SC.d&&SC.d.periods)||{}, p=P[c.period]||{}, f=c.from|
 function scCard(c,open){ var B=c.sids.map(scBoy).sort(function(a,b){ return a.st-b.st||a.name.localeCompare(b.name); }), n={}, gs={};
   B.forEach(function(b){ n[b.st]=(n[b.st]||0)+1; if(b.g) gs[b.g]=(gs[b.g]||0)+1; });
   var g=Object.keys(gs).sort(function(a,b){ return gs[b]-gs[a]; })[0]||'', who=[SC.d.head&&!c.mine?c.staff:'',scTime(c)].filter(Boolean).join(' · ');
-  var tags=(c.subject?'<span class="skx-tag skx-pink">'+E(c.subject)+'</span>':'')+(g?'<span class="sc-gb">'+E(scGr(g))+'</span>':'')+'<span class="sc-n">'+B.length+' boy'+(B.length===1?'':'s')+'</span>'
+  var tags=(c.subject?'<span class="skx-tag skx-pink">'+E(c.subject)+'</span>':'')+(scGrades(c.sids)?'<span class="sc-gb">'+E(scGrades(c.sids))+'</span>':'')+'<span class="sc-n">'+B.length+' boy'+(B.length===1?'':'s')+'</span>'
     +SCST.map(function(x,i){ return n[i]?'<span class="skx-tag skx-'+x[0]+'">'+n[i]+' '+E(x[1].toLowerCase())+'</span>':''; }).join('');
   var body=open?(B.length?B.map(function(b){ var t=SCST[b.st], ln=b.nd&&b.nd.skill?'Stuck on '+skName(b.nd.skill):b.st===1?'Working now':b.st===2?'Worked today':'No answers yet today';
       return '<div class="sc-r"><span class="sc-m"><b>'+E(b.name)+'</b><small>'+E(ln)+(b.g?' · '+E(scGr(b.g)):'')+'</small></span><span class="skx-tag skx-'+t[0]+'">'+E(t[1])+'</span><button type="button" class="skx-btn" data-shb="'+E(b.id)+'">His page</button></div>'; }).join(''):'<p class="sc-e">No boys in this class yet.</p>')
@@ -468,6 +468,8 @@ function scCard(c,open){ var B=c.sids.map(scBoy).sort(function(a,b){ return a.st
     +'<button type="button" class="skx-circ sc-tog" data-sct="'+E(c.id)+'" aria-expanded="'+open+'" aria-label="'+(open?'Hide the boys in ':'Show the boys in ')+E(c.name)+'">'+SRCHEV+'</button></div><div class="sc-tags">'+tags+'</div>'+body+'</div>'; }
 function scHTML(){ var D=SC.d; if(SC.err&&!D) return '<div class="st-empty">Could not load the classes: '+E(SC.err)+'</div>'; if(!D) return '<div class="st-empty">Loading the classes…</div>';
   var C=D.classes||[], h='';
+  if(D.head&&C.length) h+='<div class="sc-sortbar"><button type="button" class="skx-btn" data-scsort="'+(SC.sort?'0':'1')+'" aria-pressed="'+SC.sort+'">'+(SC.sort?'Done sorting':'Sort boys into classes')+'</button>'+(SC.sort?'<small>Drag a boy to another class, or click him for more.</small>':'')+'</div>';
+  if(D.head&&SC.sort) return h+scBoard();
   if(D.head){ var T={}; C.forEach(function(c){ T[c.staff]=1; }); var ts=Object.keys(T).sort(); if(SC.t!=='all'&&!T[SC.t]) SC.t='all';
     if(ts.length>1) h+='<div class="sc-f" role="group" aria-label="Teacher">'+['all'].concat(ts).map(function(t){ return '<button type="button" class="chip'+(SC.t===t?' on':'')+'" data-scf="'+E(t)+'" aria-pressed="'+(SC.t===t)+'">'+E(t==='all'?'All teachers':t)+'</button>'; }).join('')+'</div>';
     C=C.filter(function(c){ return SC.t==='all'||c.staff===SC.t; }); }
@@ -487,6 +489,77 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
   if(t.dataset.scf){ SC.t=t.dataset.scf; SC.open=null; }
   if(t.dataset.scall) SC.all=true;
   scRedraw(false); });
+
+/* ================= SORTING BOYS INTO CLASSES (Moshe 2026-12-01, mock-up "Sorting boys into classes"; the Head of School only).
+   Students → Classes → "Sort boys into classes": one subject at a time (or All subjects); first column = boys in no class for that
+   subject (yellow), then a column per class (teacher, the grades it spans: classes mix grades, they are built on which boys get along).
+   Laptop first (Moshe: he uses a laptop): drag a boy to another column. Tap/click a boy for Move to / Also put in / Take out / Keep apart.
+   A boy who already has a class in that subject: it asks first (Move / Keep him in both / Cancel). Every change saves at once with Undo;
+   the teacher gets a note in his Messages (crSortBoy). Keep apart: a red tag when both boys are in one class; it never blocks. ================= */
+SC.sort=false; SC.subj=null; SC.menu=''; SC.ask=null; SC.undo=null; SC.busy2=false;
+var SCDOTS='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="3.5" r="1.5" fill="currentColor"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="8" cy="12.5" r="1.5" fill="currentColor"/></svg>';
+function scSk(c){ return String(c&&c.subject||'').trim().toLowerCase()||'other'; }
+function scById(id){ return ((SC.d&&SC.d.classes)||[]).filter(function(c){ return c.id===id; })[0]||null; }
+function scName(id){ var b=(SC.d&&SC.d.boys||{})[id]; return b?b[0]:id; }
+function scGrades(sids){ var o={}; sids.forEach(function(s){ var b=(SC.d.boys||{})[s]; if(b&&b[1]) o[b[1]]=1; }); var g=Object.keys(o).sort(function(a,b){ return (a==='K'?0:+a)-(b==='K'?0:+b); });
+  return !g.length?'':g.length===1?scGr(g[0]):'Grades '+(g[0]==='K'?'K':g[0])+'–'+g[g.length-1]; }
+function scSame(sid,sk,not){ return ((SC.d&&SC.d.classes)||[]).filter(function(c){ return c.id!==not&&scSk(c)===sk&&c.sids.indexOf(sid)>=0; }); }
+function scChip(sid,from){ var b=(SC.d.boys||{})[sid]||[sid,''], k=sid+'|'+from, open=SC.menu===k;
+  var h='<div class="sc-chip'+(open?' sel':'')+'" draggable="true" data-scdrag="'+E(k)+'"><span class="sc-cn">'+E(b[0])+'</span>'+(b[1]?'<span class="sc-gb">'+E(b[1]==='K'?'K':'Gr '+b[1])+'</span>':'')
+    +'<button type="button" class="skx-circ sc-dots" data-scm="'+E(k)+'" aria-expanded="'+open+'" aria-label="Choices for '+E(b[0])+'">'+SCDOTS+'</button></div>';
+  if(!open) return h;
+  var C=(SC.d.classes||[]).filter(function(c){ return c.id!==from&&(SC.subj==='all'||scSk(c)===SC.subj); }), mv=from?C:[], add=C.filter(function(c){ return c.sids.indexOf(sid)<0; });
+  var opt=function(op,c){ return '<button type="button" class="skx-btn" data-scop="'+op+'" data-sid="'+E(sid)+'" data-from="'+E(from)+'" data-to="'+E(c.id)+'">'+E(c.name+' ('+c.staff+')')+'</button>'; };
+  var ka=(SC.d.keepApart||[]).filter(function(p){ return p.indexOf(sid)>=0; }).map(function(p){ return p[0]===sid?p[1]:p[0]; });
+  var others=Object.keys(SC.d.boys||{}).filter(function(x){ return x!==sid&&ka.indexOf(x)<0; }).sort(function(a,b){ return scName(a).localeCompare(scName(b)); });
+  h+='<div class="sc-menu"><b>'+E(b[0])+'</b>'
+    +(mv.length?'<div class="sc-ml">Move to</div>'+mv.map(function(c){ return opt('move',c); }).join(''):'')
+    +(add.length?'<div class="sc-ml">'+(from?'Also put in':'Put in')+'</div>'+add.map(function(c){ return opt('add',c); }).join(''):'')
+    +(from?'<div class="sc-ml">Take out</div><button type="button" class="skx-btn" data-scop="remove" data-sid="'+E(sid)+'" data-from="'+E(from)+'" data-to="">Take him out of '+E((scById(from)||{}).name||'')+'</button>':'')
+    +'<div class="sc-ml">Keep apart</div>'+ka.map(function(o){ return '<div class="sc-kr"><span class="skx-tag skx-red">Keep apart</span><span>'+E(scName(o))+'</span><button type="button" class="skx-btn" data-scka="0" data-a="'+E(sid)+'" data-b="'+E(o)+'">Stop</button></div>'; }).join('')
+    +'<div class="sc-kr"><select class="sc-kasel" aria-label="Keep '+E(b[0])+' apart from"><option value="">Keep apart from…</option>'+others.map(function(o){ return '<option value="'+E(o)+'">'+E(scName(o))+'</option>'; }).join('')+'</select><button type="button" class="skx-btn" data-scka="1" data-a="'+E(sid)+'">Add</button></div>'
+    +'<button type="button" class="skx-btn" data-scm="'+E(k)+'">Close</button></div>';
+  return h; }
+function scWarn(sids){ return (SC.d.keepApart||[]).filter(function(p){ return sids.indexOf(p[0])>=0&&sids.indexOf(p[1])>=0; }).map(function(p){ return '<div class="sc-warn"><span class="skx-tag skx-red">Keep apart</span> '+E(scName(p[0]))+' and '+E(scName(p[1]))+'</div>'; }).join(''); }
+function scBoard(){ var D=SC.d, C=D.classes||[], subs={}; C.forEach(function(c){ var k=scSk(c); if(!subs[k]) subs[k]=c.subject||'Other'; });
+  var ks=Object.keys(subs).sort(); if(SC.subj===null||(SC.subj!=='all'&&!subs[SC.subj])) SC.subj=ks[0]||'all';
+  var h='<div class="sc-f" role="group" aria-label="Subject">'+ks.concat(['all']).map(function(k){ return '<button type="button" class="chip'+(SC.subj===k?' on':'')+'" data-scsub="'+E(k)+'" aria-pressed="'+(SC.subj===k)+'">'+E(k==='all'?'All subjects':subs[k])+'</button>'; }).join('')+'</div>';
+  if(SC.ask){ var A=SC.ask, nm=scName(A.sid), have=A.have.map(function(c){ return c.name+' ('+c.staff+')'; }).join(', '), to=scById(A.to)||{};
+    h+='<div class="sc-ask" role="alert"><b>'+E(nm)+' is already in a '+E(to.subject||'')+' class: '+E(have)+'.</b><small>Put him in '+E(to.name||'')+' instead, or keep him in both?</small><div class="sc-acts"><button type="button" class="skx-btn" data-scask="move">Move to '+E(to.name||'')+'</button><button type="button" class="skx-btn" data-scask="both">Keep him in both</button><button type="button" class="skx-btn" data-scask="no">Cancel</button></div></div>'; }
+  if(SC.undo) h+='<div class="sc-toast"><span>'+E(SC.undo.text)+'</span><button type="button" class="skx-btn" data-scundo="1">Undo</button></div>';
+  var cs=C.filter(function(c){ return SC.subj==='all'||scSk(c)===SC.subj; }), inC={}; cs.forEach(function(c){ c.sids.forEach(function(s){ inC[s]=1; }); });
+  var no=Object.keys(D.boys||{}).filter(function(s){ return !inC[s]; }).sort(function(a,b){ return scName(a).localeCompare(scName(b)); });
+  h+='<div class="sc-board"><div class="sc-col sc-colno" data-scdrop=""><h3>'+(SC.subj==='all'?'Not in a class':'Not in a '+E(subs[SC.subj])+' class')+' ('+no.length+')</h3><small>'+(no.length?'Waiting on you':'Every boy has one')+'</small>'+no.map(function(s){ return scChip(s,''); }).join('')+'</div>'
+    +cs.map(function(c){ var g=scGrades(c.sids); return '<div class="sc-col" data-scdrop="'+E(c.id)+'"><h3>'+E(c.name)+'</h3><small>'+E([c.staff,g,c.sids.length+' boy'+(c.sids.length===1?'':'s')].filter(Boolean).join(' · '))+'</small>'+scWarn(c.sids)+c.sids.slice().sort(function(a,b){ return scName(a).localeCompare(scName(b)); }).map(function(s){ return scChip(s,c.id); }).join('')+'</div>'; }).join('')+'</div>';
+  return h; }
+function scDo(op,sid,from,to,quiet){ if(SC.busy2) return; var D=SC.d, A=from?scById(from):null, B=to?scById(to):null; if(op==='move'&&from===to) return;
+  SC.busy2=true; SC.menu=''; SC.ask=null;
+  if(A&&op!=='add') A.sids=A.sids.filter(function(s){ return s!==sid; }); if(B&&op!=='remove'&&B.sids.indexOf(sid)<0) B.sids.push(sid);   /* show it at once */
+  var nm=scName(sid), txt=op==='move'?nm+' moved to '+B.name+'.':op==='add'?nm+' put in '+B.name+'.':nm+' taken out of '+A.name+'.';
+  var who=[B&&op!=='remove'?B:null,A&&op!=='add'?A:null].filter(function(c){ return c&&!c.mine; }).map(function(c){ return c.staff; });
+  if(who.length) txt+=' '+who.filter(function(x,i,a){ return a.indexOf(x)===i; }).join(' and ')+' will see a note.';
+  SC.undo=quiet?null:{text:txt,op:op==='move'?'move':op==='add'?'remove':'add',sid:sid,from:op==='move'?to:op==='add'?to:'',to:op==='move'?from:op==='remove'?from:''};
+  scRedraw(false);
+  srv('crSortBoy',[tok(),{op:op,sid:sid,from:from,to:to}]).then(function(){ SC.busy2=false; loadSC(true); }).catch(function(e){ SC.busy2=false; SC.undo=null; toast('Could not save: '+String(e&&e.message||e)); loadSC(true); }); }
+function scDrop(sid,from,to){ if(to===from) return; if(!to){ if(from) scDo('remove',sid,from,''); return; }
+  var B=scById(to), F=from?scById(from):null; if(!B) return;
+  if(F&&scSk(F)===scSk(B)) return scDo('move',sid,from,to);
+  var have=scSame(sid,scSk(B),to); if(have.length){ SC.ask={sid:sid,to:to,have:have}; SC.menu=''; return scRedraw(false); }
+  scDo('add',sid,'',to); }
+document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-scsort],[data-scsub],[data-scm],[data-scop],[data-scask],[data-scundo],[data-scka]'); if(!t) return; e.preventDefault(); var d=t.dataset;
+  if(d.scsort!=null){ SC.sort=d.scsort==='1'; SC.menu=''; SC.ask=null; SC.undo=null; return scRedraw(false); }
+  if(d.scsub){ SC.subj=d.scsub; SC.menu=''; SC.ask=null; return scRedraw(false); }
+  if(d.scm){ SC.menu=SC.menu===d.scm?'':d.scm; return scRedraw(false); }
+  if(d.scop) return scDo(d.scop,d.sid,d.from||'',d.to||'');
+  if(d.scask){ var A=SC.ask; if(!A) return; if(d.scask==='no'){ SC.ask=null; return scRedraw(false); } if(d.scask==='both') return scDo('add',A.sid,'',A.to); return scDo('move',A.sid,A.have[0].id,A.to); }
+  if(d.scundo){ var U=SC.undo; if(U) scDo(U.op,U.sid,U.from,U.to,true); return; }
+  if(d.scka!=null){ var b=d.b; if(d.scka==='1'){ var s=t.parentNode.querySelector('.sc-kasel'); b=s&&s.value; if(!b) return toast('Pick a boy first.'); }
+    srv('crKeepApart',[tok(),d.a,b,d.scka==='1']).then(function(l){ SC.d.keepApart=l||[]; scRedraw(false); }).catch(function(x){ toast(String(x&&x.message||x)); }); } });
+/* drag a boy to another column (laptop) */
+document.addEventListener('dragstart',function(e){ var c=e.target.closest&&e.target.closest('[data-scdrag]'); if(!c) return; try{ e.dataTransfer.setData('text/plain',c.dataset.scdrag); e.dataTransfer.effectAllowed='move'; }catch(x){} SC.drag=c.dataset.scdrag; c.classList.add('drag'); });
+document.addEventListener('dragend',function(){ SC.drag=null; document.querySelectorAll('.sc-col.over,.sc-chip.drag').forEach(function(x){ x.classList.remove('over','drag'); }); });
+document.addEventListener('dragover',function(e){ var c=SC.drag&&e.target.closest&&e.target.closest('[data-scdrop]'); if(!c) return; e.preventDefault(); document.querySelectorAll('.sc-col.over').forEach(function(x){ if(x!==c) x.classList.remove('over'); }); c.classList.add('over'); });
+document.addEventListener('drop',function(e){ var c=SC.drag&&e.target.closest&&e.target.closest('[data-scdrop]'); if(!c) return; e.preventDefault(); var k=String(SC.drag).split('|'); SC.drag=null; c.classList.remove('over'); scDrop(k[0],k[1]||'',c.dataset.scdrop); });
 
 /* ================= MY PROFILE (Moshe 2026-12-01, basic mock-up: "a basic profile page to do the basics"). Opened by the round
    initials button in the top bar. Only what the app already has: his name as the school wrote it, Head of School or staff, his classes
@@ -1062,6 +1135,26 @@ html body #app aside.skx-dr .sxpick button.on{background:#F3F4F6!important}
 #sh-page .sc-e{color:#4B5563;margin:4px 0 2px;font:500 13px/1.4 system-ui,'Segoe UI',sans-serif}
 #sh-page .sc-more,#sh-page .sc-foot{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
 #sh-page .sc-tog[aria-expanded=true] svg{transform:rotate(180deg)}
+#sh-page .sc-sortbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}#sh-page .sc-sortbar small{color:#4B5563;font:500 13px system-ui,'Segoe UI',sans-serif}
+#sh-page .sc-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-items:start}
+#sh-page .sc-col{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:10px 12px;min-height:120px}
+#sh-page .sc-col.over{border-color:var(--sk-navy);box-shadow:0 0 0 2px var(--sk-navy) inset}
+#sh-page .sc-colno{background:#FFFBEB;border-color:#F3D98B}
+#sh-page .sc-col h3{margin:0;font:700 15px/1.3 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink);text-transform:none;letter-spacing:0}
+#sh-page .sc-col>small{display:block;color:#4B5563;font:500 12px/1.4 system-ui,'Segoe UI',sans-serif;margin:2px 0 6px}
+#sh-page .sc-chip{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--sk-line);border-radius:8px;padding:4px 4px 4px 10px;margin:6px 0;cursor:grab;font:600 13px/1.3 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
+#sh-page .sc-chip.sel{border-color:var(--sk-navy);box-shadow:0 0 0 1px var(--sk-navy)}#sh-page .sc-chip.drag{opacity:.45}
+#sh-page .sc-chip .sc-cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sh-page .sc-chip .sc-dots{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
+#sh-page .sc-menu{border:1px solid var(--sk-line);border-radius:8px;background:#F9FAFB;padding:8px 10px;margin:-2px 0 8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#sh-page .sc-menu>b{font:700 13px system-ui,'Segoe UI',sans-serif}#sh-page .sc-ml{font:700 11px system-ui,'Segoe UI',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#4B5563;margin-top:6px}
+#sh-page .sc-menu .skx-btn{white-space:normal;text-align:left}
+#sh-page .sc-kr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#sh-page .sc-kasel{border:1px solid #D5DAE1;border-radius:8px;min-height:36px;padding:4px 8px;font:500 13px system-ui;background:#fff;max-width:170px}
+#sh-page .sc-warn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:500 12px system-ui;color:#B42318;margin:4px 0}
+#sh-page .sc-ask,#sh-page .sc-toast{background:#fff;border:1px solid var(--sk-line);border-radius:10px;padding:10px 14px;margin:0 0 12px;display:flex;flex-direction:column;gap:4px}
+#sh-page .sc-ask b{font:700 14px system-ui,'Segoe UI',sans-serif}#sh-page .sc-ask small{color:#4B5563;font:500 13px system-ui}
+#sh-page .sc-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#sh-page .sc-toast{flex-direction:row;align-items:center;justify-content:space-between;font:500 14px system-ui}
 @media (max-width:700px){#sh-page .sc-r{flex-wrap:wrap}#sh-page .sc-r .sc-m{flex:1 1 100%}}
 @media (max-width:700px){html body #sh-top{flex-wrap:nowrap!important} html body #sh-top .brand{min-width:0;overflow:hidden;text-overflow:ellipsis} html body #sh-top .sh-av{order:2;margin-left:0} html body #sh-top #skx-keyb,html body #sh-top [data-sh=out]{padding:6px 10px!important;margin-right:0!important}}
 /* Today: the live class */

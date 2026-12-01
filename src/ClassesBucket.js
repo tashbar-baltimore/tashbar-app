@@ -181,7 +181,7 @@ function sgClasses(token) {
   }).sort(function (a, b) { return (b.mine - a.mine) || a.staff.localeCompare(b.staff) || a.name.localeCompare(b.name); });
   var boys = {}, put = function (id) { boys[id] = [ros[id], grade[id] || '']; };
   if (head) Object.keys(ros).forEach(put); else classes.forEach(function (c) { c.sids.forEach(put); });
-  return { head: head, periods: S.periods, classes: classes, boys: boys };
+  return { head: head, periods: S.periods, classes: classes, boys: boys, keepApart: head && typeof crKeepApart_ === 'function' ? crKeepApart_() : [] };
 }
 function ycMyClass_(me, classId) {
   var c = crMyClasses_(me).filter(function (x) { return x.id === String(classId || ''); })[0];

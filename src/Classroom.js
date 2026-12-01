@@ -248,4 +248,40 @@ function crStaffSave(token, x) {
 }
 
 /* editor self-test: shapes only, no writes */
+/* ---------- Sorting boys into classes (Moshe 2026-12-01): the Head of School only ----------
+   op 'move' (from one class to another), 'add' (also put him in a class), 'remove' (take him out). A boy may be in two classes of one
+   subject, and classes mix grades (they are built on which boys get along). The teacher of each changed class gets a note in his
+   Messages (from "Head of School", no answer button). Keep-apart pairs only warn on the board; they never block. */
+var CR_KA = 'SG_KEEP_APART';
+function crHeadSort_(token) { var me = crMe_(token); if (!me.head) throw new Error('Only the Head of School can sort boys into classes.'); return me; }
+function crKeepApart_() { try { var l = JSON.parse(PropertiesService.getScriptProperties().getProperty(CR_KA) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+function crSortBoy(token, x) {
+  var me = crHeadSort_(token); x = x || {};
+  var op = String(x.op || ''), sid = String(x.sid || ''), from = String(x.from || ''), to = String(x.to || '');
+  if (['move', 'add', 'remove'].indexOf(op) < 0) throw new Error('Pick what to do.');
+  if (op === 'move' && from === to) return { ok: true };
+  var ros = {}; msRoster_().forEach(function (r) { ros[r.id] = r.name; }); if (!ros[sid]) throw new Error('That boy is not on the list.');
+  return sgLock_(function () {
+    var sh = crTab_(CR.CLS), rows = crRows_(CR.CLS), at = {};
+    rows.forEach(function (r, i) { if (crOn_(r[7])) at[String(r[0])] = i; });
+    var get = function (id) { if (at[id] === undefined) throw new Error('That class is not on the list.'); return crClassRow_(rows[at[id]]); };
+    var put = function (c, sids) { sh.getRange(at[c.id] + 2, 6).setValue(JSON.stringify(sids)); };
+    var note = function (c, text) { if (c.staffId === me.id) return; crTab_(CR.MSG).appendRow([Utilities.getUuid(), new Date().toISOString(), '', 'Head of School', c.staffId, c.staff, text, '']); };
+    var nm = ros[sid], A = op !== 'add' ? get(from) : null, B = op !== 'remove' ? get(to) : null;
+    if (A && A.sids.indexOf(sid) >= 0) { put(A, A.sids.filter(function (y) { return y !== sid; })); note(A, B ? nm + ' moved from ' + A.name + ' to ' + B.name + '.' : nm + ' was taken out of ' + A.name + '.'); }
+    if (B && B.sids.indexOf(sid) < 0) { put(B, B.sids.concat([sid])); note(B, 'New in ' + B.name + ': ' + nm + (A ? ' (moved from ' + A.name + ')' : '') + '.'); }
+    if (typeof acBump_ === 'function') acBump_();
+    return { ok: true };
+  });
+}
+function crKeepApart(token, a, b, on) {
+  crHeadSort_(token); a = String(a || ''); b = String(b || '');
+  if (!a || !b || a === b) throw new Error('Pick two different boys.');
+  var ros = {}; msRoster_().forEach(function (r) { ros[r.id] = 1; }); if (!ros[a] || !ros[b]) throw new Error('That boy is not on the list.');
+  return sgLock_(function () {
+    var k = [a, b].sort().join('|'), l = crKeepApart_().filter(function (p) { return p && p.length === 2 && [p[0], p[1]].sort().join('|') !== k; });
+    if (on) l.push([a, b].sort());
+    PropertiesService.getScriptProperties().setProperty(CR_KA, JSON.stringify(l)); return l;
+  });
+}
 function crSelfTest() { return { staff: crStaffAll_().length, tabs: [CR.MSG, CR.CLS, CR.LES].map(function (t) { return t + ':' + CR.H[t].length; }) }; }
