@@ -50,10 +50,10 @@ module.exports = async (browser) => {
       /* home: three choices */
       await pg.waitForFunction(() => window.KHOME, null, { timeout: 15000 });
       const hm = await pg.evaluate(() => [...document.querySelectorAll('.choice')].map(c => ({ go: c.dataset.go, name: c.querySelector('b').textContent, he: c.querySelector('b').getAttribute('lang'), bg: getComputedStyle(c).backgroundColor })));
-      if (hm.map(c => c.go).join() !== 'kodesh,yedios,timeline') fails.push('Keser home (' + tag + '): expected חומש, ידיעות כלליות and Timeline, got ' + hm.map(c => c.go));
+      if (hm.map(c => c.go).join() !== 'kodesh,yedios,gematria,timeline') fails.push('Keser home (' + tag + '): expected חומש, ידיעות כלליות, גימטריא and Timeline, got ' + hm.map(c => c.go));
       if (!hm[0] || hm[0].name !== 'חומש' || hm[0].he !== 'he') fails.push('Keser home (' + tag + '): חומש is not written in Hebrew');
       if (!hm[1] || hm[1].name !== 'ידיעות כלליות' || hm[1].he !== 'he') fails.push('Keser home (' + tag + '): ידיעות כלליות is not written in Hebrew');
-      const want = ['rgb(110, 20, 40)', 'rgb(31, 63, 158)', 'rgb(21, 94, 60)'];   /* burgundy, royal blue, green */
+      const want = ['rgb(110, 20, 40)', 'rgb(31, 63, 158)', 'rgb(75, 42, 133)', 'rgb(21, 94, 60)'];   /* burgundy, royal blue, Keser purple, green */
       hm.forEach((c, i) => { if (c.bg !== want[i]) fails.push('Keser home (' + tag + '): ' + c.go + ' is not in its Keser color (' + c.bg + ')'); });
       await pg.waitForTimeout(500);
       const pics = await pg.evaluate(() => Promise.all([...document.querySelectorAll('.choice .pic')].map(p => new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = getComputedStyle(p).backgroundImage.slice(5, -2); }))));
