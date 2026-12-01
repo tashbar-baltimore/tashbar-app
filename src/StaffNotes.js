@@ -29,7 +29,7 @@ function sgdCatalog_() {
   try { var L = sgpKodeshLessons_(); Object.keys(L.order).forEach(function (k) { L.order[k].forEach(function (id) { if (seen[id]) return; seen[id] = 1; out.push([id, L.names[id] || id, 'LK:' + k, plMathLevel_(id)]); }); }); } catch (e) {}
   return out;
 }
-function sgPickCatalog(token) { sgStaff_(token); return { lessons: sgdCatalog_(), tracks: SGP_TRACK_NAMES }; }
+function sgPickCatalog(token) { sgStaff_(token); return { lessons: sgdCatalog_().map(function (x) { return [x[0], plLessonLabel_(x[0], x[1]), x[2], x[3]]; }), tracks: SGP_TRACK_NAMES }; }   /* D7 item 2: the name, then the skill in plain words */
 function sgdLessonName_(id) { var hit = sgdCatalog_().filter(function (x) { return x[0] === id; })[0]; return hit ? hit[1] : ''; }
 
 /* ---------- 1. picks ---------- */
