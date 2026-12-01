@@ -168,3 +168,6 @@ Checked each against the order and the picture rules, zoomed on a coloured backg
 | 20 | dash-storm-near | in the library | 2048 × 512, 2 slices. Soft and see-through (greyish on a dark background). The band thins to almost nothing at the left and right ends, so a gap shows at the join when it repeats. |
 
 Also added to `ART` in data.js; the game uses each picture when its code draws it.
+
+## Order 8 (sent 2026-12-01, for the 3D game: "let's sink all of our focus into the 3D games") · status: SENT, waiting
+18 pictures: each boy's 16 moves for 3D (`dash-act-yehuda/ari/mendel/tzvi`: turning left and right, sliding, knocked back, sitting dazed, getting up, dusting off, pointing; running toward us, cheering, jumping for joy, waving, thumbs up, catching an orb, balancing on the bridge), `dash-act-zeidy` (lantern, welcome, pointing, clapping), seamless textures for the 3D world (`tex-sandstone`, `tex-redrock`, `tex-planks`, `tex-sand`, `tex-path`, and the doors `tex-door-wood`, `tex-door-stone`), `dash-ground-bits` (8 small things on the sand), and the big moments (`dash-bridge-break` 6 frames, `dash-lantern-night`, `dash-waterfall`, `dash-camp-gate`, `dash-light-burst`).
