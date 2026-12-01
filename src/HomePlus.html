@@ -273,14 +273,14 @@ vHub=function(){ const st=A.st; if(!on(st)) return HP._vHub.apply(this,arguments
  try{ css(); return home(st); }catch(e){ console.error('HomePlus',e); return HP._vHub.apply(this,arguments); } };
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-hp]'); if(!b) return; const a=b.dataset.hp;
  if(a==='close-bg'&&e.target!==b) return;
- if(a==='check'){ try{ SND.tap(); }catch(x){} if(typeof window.tlOpenCheck==='function') window.tlOpenCheck(b.dataset.s); return; }   /* v172 */
- if(a==='levels'){ try{ SND.tap(); }catch(x){} const P=(A.st&&A.st.place)||{}; const row=(k,s,ic,t,sub)=>`<button class="btn ${P[k]?'':'go'} big" data-hp="check" data-s="${sub}" style="width:100%;margin:6px 0">${ic} ${t}${P[k]?' · ✓ done, check again':''}</button>`;
+ if(a==='check'){ try{ if(!LX('open')) SND.tap(); }catch(x){} if(typeof window.tlOpenCheck==='function') window.tlOpenCheck(b.dataset.s); return; }   /* v172 */
+ if(a==='levels'){ try{ if(!LX('open')) SND.tap(); }catch(x){} const P=(A.st&&A.st.place)||{}; const row=(k,s,ic,t,sub)=>`<button class="btn ${P[k]?'':'go'} big" data-hp="check" data-s="${sub}" style="width:100%;margin:6px 0">${ic} ${t}${P[k]?' · ✓ done, check again':''}</button>`;
    overlay('<div class="oe">🧭</div><h2>Find my levels</h2><p>A short check for each subject finds where your own path starts. Not for marks.</p>'+row('MATH','MATH','🧭','Math','MATH')+row('READ','READ','📖','Reading','READ')+row('SOC','SS','🌍','Social Studies','SS')+(window.TLK?TLK.x('data-act="closeov"','tr'):'<button class="btn" data-act="closeov" style="margin-top:8px">Later</button>')); return; }
- if(a==='jokes'){ try{ SND.tap(); }catch(x){} if(typeof window.tlJokeBook==='function') window.tlJokeBook(); return; }   /* v164 */
+ if(a==='jokes'){ try{ if(!LX('open')) SND.tap(); }catch(x){} if(typeof window.tlJokeBook==='function') window.tlJokeBook(); return; }   /* v164 */
  if(a==='open'){ HP.open=b.dataset.k; }
  else if(a==='close'||a==='close-bg'){ HP.open=null; }
  else if(a==='tab'){ HP.tab=b.dataset.t; HP.open=null; }
- try{ SND.tap(); }catch(x){} render(); if(a==='tab'){ const t=document.querySelector('.hptabs'); if(t) t.scrollIntoView({block:'start',behavior:'smooth'}); } });
+ try{ if(!LX(a==='open'?'open':(a==='close'||a==='close-bg')?'close':a==='tab'?'tab':'tap')) SND.tap(); }catch(x){} render(); if(a==='tab'){ const t=document.querySelector('.hptabs'); if(t) t.scrollIntoView({block:'start',behavior:'smooth'}); } });
 /* a lesson or a game started from a drawer closes the drawer */
 const _sm=startMission; startMission=function(){ HP.open=null; return _sm.apply(this,arguments); };
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&HP.open){ HP.open=null; render(); } });
@@ -428,14 +428,15 @@ document.addEventListener('pointermove',e=>{ if(!hpTouchFx()||e.pointerType==='t
 document.addEventListener('touchstart',e=>{ if(!hpTouchFx()) return; BL.down=true; for(const t of e.changedTouches) SW['t'+t.identifier]={x:t.clientX,y:t.clientY}; },{capture:true,passive:true});
 document.addEventListener('touchmove',e=>{ if(!hpTouchFx()) return; try{ const t0=e.touches[0]; if(t0) bladeAdd(t0.clientX,t0.clientY); for(const t of e.changedTouches){ const p=SW['t'+t.identifier]; if(p) trailTo(p,t.clientX,t.clientY); } }catch(x){} },{capture:true,passive:true});
 ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{ for(const u of e.changedTouches) delete SW['t'+u.identifier]; if(!e.touches.length) BL.down=false; },{capture:true,passive:true}));
-/* sounds */
+/* sounds (2026-12-01 sound everywhere: each tries the shared library TLK.sfx first; the old sound is the fallback) */
+const LX=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
 function ac(){ try{ if(!SND.on) return null; SND.ctx=SND.ctx||new (window.AudioContext||window.webkitAudioContext)(); return SND.ctx; }catch(e){ return null; } }
-function chaSound(){ const c=ac(); if(!c) return; const t=c.currentTime;
+function chaSound(){ if(LX('coin')) return; const c=ac(); if(!c) return; const t=c.currentTime;
  const len=Math.floor(c.sampleRate*.09), buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0); for(let k=0;k<len;k++) d[k]=(Math.random()*2-1)*Math.pow(1-k/len,2);
  const n=c.createBufferSource(); n.buffer=buf; const hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=2500; const gn=c.createGain(); gn.gain.value=.35; n.connect(hp); hp.connect(gn); gn.connect(c.destination); n.start(t);
  [[2093,.10],[2637,.18],[3136,.26],[4186,.34]].forEach(([f,w])=>{ const o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t+w); g.gain.linearRampToValueAtTime(.16,t+w+.01); g.gain.exponentialRampToValueAtTime(.0008,t+w+.9); o.connect(g); g.connect(c.destination); o.start(t+w); o.stop(t+w+1); });
  for(let k=0;k<6;k++){ try{ SND.coin(k); }catch(e){} } }
-function clink(){ const c=ac(); if(!c) return; const t=c.currentTime; [[1568,0],[2349,.05]].forEach(([f,w])=>{ const o=c.createOscillator(), g=c.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(.12,t+w); g.gain.exponentialRampToValueAtTime(.0008,t+w+.25); o.connect(g); g.connect(c.destination); o.start(t+w); o.stop(t+w+.3); }); }
+function clink(){ if(LX('coin',{v:.6})) return; const c=ac(); if(!c) return; const t=c.currentTime; [[1568,0],[2349,.05]].forEach(([f,w])=>{ const o=c.createOscillator(), g=c.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(.12,t+w); g.gain.exponentialRampToValueAtTime(.0008,t+w+.25); o.connect(g); g.connect(c.destination); o.start(t+w); o.stop(t+w+.3); }); }
 function coinFly(fx,fy,tx,ty,n){ if(typeof RM!=='undefined'&&RM) return; for(let k=0;k<n;k++){ const e=document.createElement('i'); e.className='hpcoin'; e.textContent=(window.TL_CASH_EMOJI?TL_CASH_EMOJI():'🪙'); e.style.left=fx+'px'; e.style.top=fy+'px'; document.body.appendChild(e);
  const mx=(fx+tx)/2+(Math.random()-.5)*300, my=Math.min(fy,ty)-120-Math.random()*120;
  e.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:`translate(${mx-fx}px,${my-fy}px) scale(1.2) rotate(180deg)`,opacity:1,offset:.45},{transform:`translate(${tx-fx}px,${ty-fy}px) scale(.5) rotate(360deg)`,opacity:.9}],{duration:900+k*45,delay:k*55,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'}).onfinish=()=>e.remove(); } }
@@ -446,8 +447,8 @@ function money(n){ try{ return fmt(n); }catch(e){ return '$'+Number(n).toFixed(2
    big ($15+, a mastered skill, a badge, the treasure chest): PAYDAY! banner, coins and bills rain from the sky, slot-machine roll, fanfare, confetti. */
 function rmo(){ return typeof RM!=='undefined'&&RM; }
 function tone(f,w,d,vol,type){ const c=ac(); if(!c) return; const t=c.currentTime+w, o=c.createOscillator(), g=c.createGain(); o.type=type||'triangle'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.12,t+.01); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.05); }
-function cascade(n){ for(let k=0;k<n;k++){ tone(1400+k*60,k*.055,.18,.07,'square'); tone(2100+k*80,k*.055+.02,.14,.05,'sine'); } }
-function fanfare(){ [[523,0],[659,.12],[784,.24],[1047,.36],[1319,.52]].forEach(([f,w])=>{ tone(f,w,.5,.13,'triangle'); tone(f/2,w,.5,.07,'sawtooth'); }); tone(1568,.7,1.2,.12,'triangle'); tone(2093,.72,1.3,.09,'sine'); }
+function cascade(n){ if(LX('combo')) return; for(let k=0;k<n;k++){ tone(1400+k*60,k*.055,.18,.07,'square'); tone(2100+k*80,k*.055+.02,.14,.05,'sine'); } }
+function fanfare(){ if(LX('level')) return; [[523,0],[659,.12],[784,.24],[1047,.36],[1319,.52]].forEach(([f,w])=>{ tone(f,w,.5,.13,'triangle'); tone(f/2,w,.5,.07,'sawtooth'); }); tone(1568,.7,1.2,.12,'triangle'); tone(2093,.72,1.3,.09,'sine'); }
 function hpBankEl(){ const ms=document.getElementById('tlms'); if(ms&&ms.classList.contains('on')) return ms; const p=document.getElementById('tlcash'); if(p&&getComputedStyle(p).display!=='none') return p; return document.getElementById('wallet'); }   /* money badge (StoreKid) replaces the home bar: coins fly to it */
 function rain(n,emoji){ if(rmo()) return; const w=hpBankEl(); const r=w?w.getBoundingClientRect():{left:innerWidth-120,top:20,width:80,height:40};
  for(let k=0;k<n;k++){ const e=document.createElement('i'); e.className='hpcoin'; e.textContent=emoji&&k%3===0?emoji:(window.TL_CASH_EMOJI?TL_CASH_EMOJI():'🪙'); const x=Math.random()*innerWidth; e.style.left=x+'px'; e.style.top='-50px'; e.style.fontSize=(26+Math.random()*18)+'px'; document.body.appendChild(e);
@@ -525,11 +526,12 @@ function svBank(){ try{ if(window.TLMS&&TLMS.bank){ const b=TLMS.bank(); if(b) r
 function svEl(cls,html,x,y){ const e=document.createElement('div'); e.className='svx '+cls; e.innerHTML=html||''; e.style.transform=`translate(${x}px,${y}px)`; document.body.appendChild(e); return e; }
 function svCenter(e){ return [e.offsetWidth/2,e.offsetHeight/2]; }
 /* sounds (made here; quiet when sound is off) */
-function svClack(){ const c=ac(); if(!c) return; const t=c.currentTime; const len=Math.floor(c.sampleRate*.07), b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0); for(let k=0;k<len;k++) d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3); const n=c.createBufferSource(); n.buffer=b; const g=c.createGain(); g.gain.value=.35; n.connect(g); g.connect(c.destination); n.start(t); tone(140,0,.18,.25,'square'); tone(880,.03,.2,.08,'triangle'); }
-function svWhee(w){ const c=ac(); if(!c) return; const t=c.currentTime+(w||0), o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(1800,t); o.frequency.exponentialRampToValueAtTime(420,t+.55); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.06,t+.04); g.gain.exponentialRampToValueAtTime(.0008,t+.6); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.65); }
-function svPing(k){ tone(1320+k*90,0,.16,.07,'triangle'); tone(2640+k*120,.01,.12,.04,'sine'); }
-function svGulp(){ tone(220,0,.12,.2,'sine'); tone(330,.06,.14,.16,'sine'); tone(660,.12,.25,.12,'triangle'); }
-function svThunder(){ const c=ac(); if(!c) return; const t=c.currentTime, len=Math.floor(c.sampleRate*.8), b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0); for(let k=0;k<len;k++) d[k]=(Math.random()*2-1)*Math.pow(1-k/len,1.5); const n=c.createBufferSource(); n.buffer=b; const f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=380; const g=c.createGain(); g.gain.value=.5; n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); }
+function svClack(){ if(LX('thunk',{v:.7})) return; const c=ac(); if(!c) return; const t=c.currentTime; const len=Math.floor(c.sampleRate*.07), b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0); for(let k=0;k<len;k++) d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3); const n=c.createBufferSource(); n.buffer=b; const g=c.createGain(); g.gain.value=.35; n.connect(g); g.connect(c.destination); n.start(t); tone(140,0,.18,.25,'square'); tone(880,.03,.2,.08,'triangle'); }
+function svWhee(w){ if(window.TLK&&TLK.sfx){ setTimeout(()=>{ if(!LX('slide',{v:.6})) svWhee0(0); },(w||0)*1000); return; } svWhee0(w); }
+function svWhee0(w){ const c=ac(); if(!c) return; const t=c.currentTime+(w||0), o=c.createOscillator(), g=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(1800,t); o.frequency.exponentialRampToValueAtTime(420,t+.55); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.06,t+.04); g.gain.exponentialRampToValueAtTime(.0008,t+.6); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.65); }
+function svPing(k){ if(LX('coin',{v:.35,i:k})) return; tone(1320+k*90,0,.16,.07,'triangle'); tone(2640+k*120,.01,.12,.04,'sine'); }
+function svGulp(){ if(LX('pop')) return; tone(220,0,.12,.2,'sine'); tone(330,.06,.14,.16,'sine'); tone(660,.12,.25,.12,'triangle'); }
+function svThunder(){ if(LX('streak')) return; const c=ac(); if(!c) return; const t=c.currentTime, len=Math.floor(c.sampleRate*.8), b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0); for(let k=0;k<len;k++) d[k]=(Math.random()*2-1)*Math.pow(1-k/len,1.5); const n=c.createBufferSource(); n.buffer=b; const f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=380; const g=c.createGain(); g.gain.value=.5; n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); }
 /* one falling piece: from (x,y) at the top, flutter (bills) or drop (coins), then curve into the bank */
 function svDrop(el,x,y,bx,by,o){ const [cx,cy]=svCenter(el); x-=cx; y-=cy; bx-=cx; by-=cy; const mid=y+(by-y)*(o.mid||.55), sway=o.sway||0, D=o.dur||1100, sp=o.spin||0;
  const k=[{transform:`translate(${x}px,${y}px) rotate(0deg) rotateX(0deg) scale(${o.s0||.6})`,opacity:0}];

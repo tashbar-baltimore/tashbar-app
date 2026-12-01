@@ -159,9 +159,9 @@ function coinFly(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) r
 function sparks(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; const box=document.createElement('div'); box.className='sparks'; for(let i=0;i<14;i++){ const s=document.createElement('i'); s.textContent=['✨','⭐','💫'][i%3]; s.style.left='50%'; s.style.top='45%'; const a=i/14*6.28; s.style.setProperty('--dx',Math.cos(a)*180+'px'); s.style.setProperty('--dy',Math.sin(a)*140+'px'); box.appendChild(s); } document.body.appendChild(box); setTimeout(()=>box.remove(),1100); }
 /* what the last answer earned / how it went: shown once, after the server answers */
 function afterAnswer(v){ const L=[], say=[];
- if(v.paid&&v.paid.cents>0){ L.push({k:'coin',t:'+'+money(v.paid.cents-(v.paid.edgeCents||0))+(v.paid.dkn?' for being honest':' for a real try')}); ding(880,1320); coinFly(); }
+ if(v.paid&&v.paid.cents>0){ L.push({k:'coin',t:'+'+money(v.paid.cents-(v.paid.edgeCents||0))+(v.paid.dkn?' for being honest':' for a real try')}); if(!(window.TLK&&TLK.sfx&&TLK.sfx('coin'))) ding(880,1320); coinFly(); }
  if(v.paid&&v.paid.edge){ L.push({k:'edge',t:'Edge bonus! +'+money(v.paid.edgeCents)}); }
- if(v.spark){ L.push({k:'spark',t:v.spark+' in a row! ✨'}); sparks(); ding(660,990); }
+ if(v.spark){ L.push({k:'spark',t:v.spark+' in a row! ✨'}); sparks(); if(!(window.TLK&&TLK.sfx&&TLK.sfx('streak'))) ding(660,990); }
  if(v.cheer){ L.push({k:'cheer',t:v.cheer}); say.push(v.cheer); }
  if(L.length) toasts(L); if(v.young&&say.length) setTimeout(()=>speak(say.join(' ')),300); }
 function hudHTML(){ const v=P.v; if(!v.cur) return ''; const pw=Math.min(1,(v.power||0)/Math.max(10,(v.powerMax||35)*0.7));
@@ -288,7 +288,7 @@ function after(){ const v=P.v; if(!v) return;
  clearInterval(window.__brT); if(v.pause&&v.pause.kind==='stretch'){ let n=0; const w=$('bword'); window.__brT=setInterval(()=>{ n++; const b=$('bword'); if(b) b.textContent=(Math.floor(n/4)%2? 'Breathe out… ':'Breathe in… ')+(n%4+1); if(Date.now()>=v.pause.until&&!document.querySelector('[data-act="ready"]')) render(); },1000);
    if(lastSpokenId!=='stretch'+v.pause.until){ lastSpokenId='stretch'+v.pause.until; if(v.young) speak('Stretch break. Stand up, reach up high, and breathe with the circle.'); } }
  if(v.pause&&v.pause.kind==='slow'&&lastSpokenId!=='slow'+v.pause.until){ lastSpokenId='slow'+v.pause.until; if(v.young) speak('Let’s slow down. Take your time. Every question counts.'); }
- if(v.finished&&!v.cur&&lastSpokenId!=='fin'+v.finished.section){ lastSpokenId='fin'+v.finished.section; if(v.young) speak(v.finished.label+' done! '+(v.finished.coreDone?'You earned the Pathfinder badge. Your path is ready.':'You earned an explorer badge.')); }
+ if(v.finished&&!v.cur&&lastSpokenId!=='fin'+v.finished.section){ lastSpokenId='fin'+v.finished.section; try{ if(window.TLK&&TLK.sfx) TLK.sfx(v.finished.coreDone?'badge':'done'); }catch(e){} if(v.young) speak(v.finished.label+' done! '+(v.finished.coreDone?'You earned the Pathfinder badge. Your path is ready.':'You earned an explorer badge.')); }
  if(!v.practice&&!v.pause){ const i=P.pr?P.pr.i:0; if(lastSpokenId!=='P'+i){ lastSpokenId='P'+i; if(v.young||i===0) speak(PRAC[i].say); } if(PRAC[i].kind==='drag') bindDrag(); return; }
  if(v.v5&&!v.pause&&window.PF5UI){ PF5UI.after(v); return; }
  if(v.cur&&!v.pause&&v.cur.item.fmt==='ORDER') bindOrder();
