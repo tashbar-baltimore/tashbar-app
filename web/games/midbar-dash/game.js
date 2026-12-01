@@ -32,6 +32,9 @@
     water0: 'Water spilled!', waterOut: 'Out of water! The caravan rests. Try again!', waterSave: 'The camel saved your water!', waterCamp: 'You reached camp with water left!', shuffle: 'Watch out! The doors switch!',
     refill: 'Water refilled!', camelWait: 'Your camel waited for you!', riding: 'Riding! Don\u2019t miss!', chestRead: 'Grab the chest that says', chestRight: 'The right chest! +5 light', chestWrong: 'Empty! Look again next time.',
     sandFace: 'Pfff! A face full of sand!',
+    blocked: 'Bonk! Not this door.',
+    findRight: 'Find the right door to get through!',
+    gotThrough: 'That\'s it! Now you know it.',
     daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.', stormHit: 'The storm caught you! Shake it off!', storm1: 'A sandstorm is behind you! Read right to stay ahead!', quick: 'Quick Gate! Double light!',
     hear: 'Listen. Run through the one you hear.', hearW: 'Read it. Run through the one that says it.',
     look: 'Listen. Find it. Watch out for its look-alikes!',
@@ -792,6 +795,7 @@
     if (R.daily) vT *= 1.12; if (R.fix) vT = Math.min(vT, 4); if (R.ride > 0 && !R.paused && !R.ended) { vT *= 1.25; if (R.stormOn) R.storm = Math.max(0, R.storm - dt * 0.06); }   /* the Fix-It Tent: walking pace, time to look */ var gq = R.gates[0]; if (gq && !gq.crossed && gq.G.quick && !R.paused) vT *= 1.45;   /* a Quick Gate rushes in */
     /* the storm creeps up while he runs; right answers push it back (cross) */
     var hcUp = document.getElementById('howto'); if (R.stormOn && !R.paused && !R.ended && R.n > 0 && R.phase !== T.gold && R.phase !== T.boss && !(hcUp && hcUp.style.opacity !== '0')) { R.storm = Math.min(1, (R.storm || 0) + dt * 0.04); if (R.storm >= 1) stormHit(); var sk = Math.round(R.storm * 5); if (sk !== R.sk) { R.sk = sk; hud(); } }
+    var gb0 = R.gates[0]; if (gb0 && gb0.miss1 && !gb0.crossed) vT = gb0.back > 0 || R.fallT > 0 ? 0 : Math.min(vT, 3.4);   /* blocked: he picks himself up and walks back to the wall to find the right door */
     var g0 = R.gates[0]; if (R.focus && g0 && !g0.crossed && g0.rows[g0.row].z <= 8.5 && !R.go) { vT = 0; if (!R.waiting) { R.waiting = true; waitUi(true); } }
     R.v += (vT - R.v) * Math.min(1, dt * 4); var dz = R.v * dt; R.z += dz; R.dz = dz;
     /* STRETCHES of the way: every 20-50 steps the road bends a new way and the land changes: a thick grove, open desert, or a gust of wind */
@@ -800,6 +804,7 @@
         if (R.zone === 'wind' && R.areas && R.areas.length > 1 && R.n > 0 && R.gates.every(function (g) { return g.crossed; }) && nextArea(R) >= 0) { R.gustT = 1.6; R.swapped = false; } }
       V.bend += ((R.bendT || 0) - V.bend) * Math.min(1, dt * 0.45);
       /* a gust of sand: the world fades to sand, the next area appears behind it; the next gate waits until it has passed */
+      if (R.fallT > 0) R.fallT -= dt;
       if (R.gustT > 0) { R.gustT -= dt; R.gateT = Math.max(R.gateT, 0.5); if (!R.swapped && R.gustT <= 0.8) { R.swapped = true; var na = nextArea(R); if (na >= 0) { R.ai = na; setLook(R.areas[R.ai]); layout(); } } G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = Math.max(0, 0.85 * Math.sin(Math.max(0, Math.min(1, (1.6 - R.gustT) / 1.6)) * Math.PI)); } else { R.sandT = Math.max(0, (R.sandT || 0) - dt); G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = R.sandT > 0 ? Math.min(0.62, R.sandT * 0.7) : 0; }   /* sand in his face after a wrong door */
       if (R.zone === 'wind' && !reduce && Math.random() < dt * 40) G.P.add({ tex: TX.dust || TX.spark, x: -0.1 * V.w, y: V.hz + Math.random() * (V.h - V.hz), vx: 900 + Math.random() * 500, vy: -30 + Math.random() * 60, s0: 0.6, s1: 2.2, a: 0.28, life: 1.4 });
       if (R.chestDue && !R.gates.some(function (g) { return !g.crossed; }) && !R.ended) { R.chestDue = 0; chestRead(); }
@@ -812,7 +817,7 @@
     /* the next gate */
     var lg = R.gates[R.gates.length - 1], canNext = !R.gates.length || (R.gates.length === 1 && !R.lastMiss && !R.place && !R.focus && !R.fix && !lg.G.parts && !lg.crossed && lg.rows[lg.rows.length - 1].z < 13 && !R.pend);   /* back to back: the next gate appears while this one is still coming (review 3: twice the decisions) */
     if (canNext && !R.ended && !R.paused) { R.gateT -= dt; if (R.gateT <= 0) nextGate(); }
-    R.gates.forEach(function (g) { g.rows.forEach(function (r) { r.z -= dz; }); });
+    R.gates.forEach(function (g) { var bk = 0; if (g.back > 0) { bk = Math.min(g.back, dt * 10); g.back -= bk; } g.rows.forEach(function (r) { r.z += bk - dz; }); });   /* after a wrong door he is thrown back from the wall */
     R.gates.forEach(function (g) { if (g.crossed) return; var row = g.rows[g.row];
       if (g.shuf && !g.shufDone && row.z < 19 && !g.wobS) g.wobS = R.t;   /* the doors shiver first: a warning */
       if (g.shuf && !g.shufDone && g.wobS && R.t - g.wobS > 0.45 && row.z > 7) { g.shufDone = 1; var tr2 = row.tabs.filter(function (t) { return t.c.right; })[0], o2 = row.tabs.filter(function (t) { return t !== tr2; }), w2 = o2[Math.floor(Math.random() * o2.length)], l2 = tr2.lane; tr2.lane = w2.lane; w2.lane = l2; AU.whoosh(); if (!R.toldShuf) { R.toldShuf = 1; pop('🔀 ' + T.shuffle); } }
@@ -884,7 +889,8 @@
     if (R.stumbleT > 0) R.stumbleT -= dt; var land = R.land > 0 ? (R.land -= dt, 1 - R.land * 0.8) : 1;
     var lean = Math.max(-1, Math.min(1, (R.target * V.lane - R.x) / V.lane));
     if (bt.v2) { rs = Math.min(h * 0.3, w * 0.4) / bt.h; flip = 1;
-      if (R.cheerT > 0) { tex = bt.cheer; mk = bt.mk; } else if (R.stumbleT > 0) { tex = bt.stumble; mk = bt.mk; rot = Math.sin(t * 30) * 0.05; }
+      if (R.fallT > 0 && bt.fall) { tex = bt.fall[Math.min(bt.fall.length - 1, Math.floor((1.1 - R.fallT) / 1.1 * bt.fall.length))]; mk = bt.mk; } else if (R.fallT > 0) { tex = bt.land || bt.stumble; mk = bt.mk; rot = (R.fallT > 0.5 ? -0.55 : -0.55 * R.fallT / 0.5) * (R.target >= 0 ? 1 : -1); bob = R.fallT > 0.5 ? -h * 0.02 : 0; }   /* thrown down by the door, then up again (dash-fall-<runner> when it arrives) */
+      else if (R.cheerT > 0) { tex = bt.cheer; mk = bt.mk; } else if (R.stumbleT > 0) { tex = bt.stumble; mk = bt.mk; rot = Math.sin(t * 30) * 0.05; }
       else if (R.jy > 0) { tex = R.jt < 0.16 ? bt.take : bt.jump; mk = bt.mk; } else if (R.land > 0) { tex = bt.land; mk = bt.mk; }
       else if (run && Math.abs(lean) > 0.3) { tex = lean < 0 ? bt.leanL : bt.leanR; mk = bt.mk; }
       else if (run) { var ph = R.stride = (R.stride || 0) + dt * (R.v > 5 ? 1.8 : 1.2) * Math.min(1, R.v / 5 + 0.3), fi = Math.floor(ph * 10) % 10; tex = bt.run[fi]; bob = Math.abs(Math.sin(ph * Math.PI * 2)) * h * 0.006;
@@ -930,7 +936,7 @@
   function placeGate(g, dt) { var gi = RUN ? RUN.gates.indexOf(g) : 0, behind = gi > 0 && RUN.gates.slice(0, gi).some(function (o) { return !o.crossed; });   /* a gate behind another shows its doors only once he is through the first (they never show through each other) */ var n2 = g.rows[0].tabs.length === 2, minW = V.w < 560 ? V.w * (n2 ? 0.36 : 0.28) : Math.max(84, Math.min(170, V.w * (n2 ? 0.26 : 0.2))), w = V.w, capW = (V.w - 28) / (n2 ? 2 : 3) / 1.04;   /* every plaque stays on the screen, side by side */   /* a phone: the plaques fill the width, so words and nekudos stay big enough to read (audit 2026-12-01) */
     var zF = g.rows[0].z, s = V.f / Math.max(0.6, zF), alpha = Math.max(0, Math.min(1, (30 - zF) / 5));
     g.rows.forEach(function (row, k) { var z = Math.max(0.6, row.z), sc = V.f / z, tw = Math.min(capW, Math.max(0.95 * sc, k === g.row || z < 18 ? minW : minW * 0.6)), sp = Math.min(Math.max(V.lane * sc, tw * 1.08), V.w / 2 - tw / 2 - 8), cx = sx(0, z), y = sy(z) - tw * 0.6;   /* the door stands on the ground */
-      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done || k > g.row || behind ? 0 : a * (g.va == null ? 1 : g.va); t.visible = t.alpha > 0.01; var pop = 1;   /* carved into the gate: the plaques do not pop in (HoS 2026-12-01: "why are things dropping?") */ t.lf = t.lf == null ? t.lane : t.lf + (t.lane - t.lf) * Math.min(1, (dt || 0.016) * 7); t.rotation = g.wobS && !g.shufDone && !S.reduce ? Math.sin(RUN.t * 42) * 0.07 : 0; t.position.set(cx + t.lf * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); if (t.opening) t.op = Math.min(1, (t.op || 0) + (dt || 0.016) * 5); var opk = t.op || 0; t.scale.set(tw / 256 * (1 - 0.86 * opk), tw / 256); t.skew.y = opk * 0.32 * (t.lane >= 0 ? 1 : -1); if (t.thud > 0) { t.thud -= dt || 0.016; t.x += Math.sin(RUN.t * 70) * tw * 0.035 * t.thud / 0.45; }   /* the right door swings open; a wrong door shudders and holds */
+      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done || k > g.row || behind ? 0 : a * (g.va == null ? 1 : g.va); t.visible = t.alpha > 0.01; var pop = 1;   /* carved into the gate: the plaques do not pop in (HoS 2026-12-01: "why are things dropping?") */ t.lf = t.lf == null ? t.lane : t.lf + (t.lane - t.lf) * Math.min(1, (dt || 0.016) * 7); t.rotation = g.wobS && !g.shufDone && !S.reduce ? Math.sin(RUN.t * 42) * 0.07 : 0; t.position.set(cx + t.lf * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); if (t.opening) t.op = Math.min(1, (t.op || 0) + (dt || 0.016) * 5); else if (t.op > 0) t.op = Math.max(0, t.op - (dt || 0.016) * 4); if (t.shut && !t.shutK) { t.shutK = 1; if (t.children[1]) t.children[1].tint = 0x8C7A66; if (t.label) t.label.alpha = 0.4; } var opk = t.op || 0; t.scale.set(tw / 256 * (1 - 0.86 * opk), tw / 256); t.skew.y = opk * 0.32 * (t.lane >= 0 ? 1 : -1); if (t.thud > 0) { t.thud -= dt || 0.016; t.x += Math.sin(RUN.t * 70) * tw * 0.035 * t.thud / 0.45; }   /* the right door swings open; a wrong door shudders and holds */
         t.gl.visible = g.glow && t.c.right && !row.done; if (t.gl.visible) { t.gl.scale.set(1.25 + 0.08 * Math.sin(RUN.t * 6)); } }); });
     var zg = Math.max(0.6, g.rows[Math.min(g.row, g.rows.length - 1)].z),   /* the gate stands over the beat he is building now */ sg = V.f / zg, tw0 = Math.min(capW, Math.max(0.95 * sg, minW)), spg = Math.min(Math.max(V.lane * sg, tw0 * 1.08), V.w / 2 - tw0 / 2 - 8), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
     var tabTop = gb - tw0 * 1.22, lh = Math.max(0.5 * sg, Math.min(70, tw0 * 0.42)), gh = Math.max(2.2 * sg, gb - tabTop + lh * 0.25), pw = Math.max(0.3 * sg, Math.min(26, tw0 * 0.14));
@@ -967,6 +973,10 @@
       row.done = true; g.crossed = true; R.waiting = false; waitUi(false); tip(T.pickOne || 'Pick a door!'); say(T.pickOne || 'Pick a door!', { drop: 1 });
       var q = R.o.place ? null : R.o.run && R.o.run.q; if (q) q.splice(Math.min(1, q.length), 0, { item: g.G.item, step: g.G.step, phase: g.G.phase === 'boss' ? 'boss' : 'run', kind: g.G.kind });
       R.gateT = 1.6; return; }
+    if (g.miss1 && g.G.kind !== 'build') {   /* back at the wall after a wrong door: only the right door lets him through (HoS 2026-12-01: "until you go through the right door, you can't continue running") */
+      if (!ok || !pick) { bang(g, pick); return; }
+      row.done = true; g.crossed = true; if (g.pt) g.pt.visible = false; if (g.pg) g.pg.visible = false; R.waiting = false; waitUi(false); tip(''); R.fallT = 0;
+      AU.chime(); openGate(pick); hear(D.items[g.G.item].clip, { drop: 1 }); pop('✔️ ' + T.gotThrough); hud(); save(); R.lastMiss = true; R.gateT = 1.2; return; }
     row.done = true; var rt = row.tabs.filter(function (t) { return t.c.right; })[0];
     if (g.G.kind === 'build') { g.okAll = (g.okAll !== false) && ok; builtShow((document.getElementById('built') ? document.getElementById('built').textContent : '') + (D.items[g.G.item].kind === 'order' && g.row ? ' ' : '') + rt.c.he.replace('◌', ''));   /* siddur pieces keep their spaces */
       if (ok) { AU.chime(); openGate(pick); } else { thud(pick); }
@@ -992,7 +1002,12 @@
     if (!R.focus && !R.place && !S.reduce && R.phase !== T.gold && Math.random() < 0.6) rock();
     hud(); save(); R.lastMiss = !ok; R.gateT = ok ? 0.2 : 2.5;   /* on a streak, gates sometimes come back to back */
     if (R.focus && R.n % 5 === 0 && R.n > 0) { R.paused = true; setTimeout(function () { if (RUN === R) brk(); }, 900); }
-    setTimeout(function () { var b = document.getElementById('built'); if (b) b.remove(); }, 1500); }
+    setTimeout(function () { var b = document.getElementById('built'); if (b) b.remove(); }, 1500);
+    if (!ok && g.G.kind !== 'build' && pick && !R.ended) { g.miss1 = 1; row.done = false; g.crossed = false; if (g.pt) g.pt.visible = true; if (g.pg) g.pg.visible = true; bang(g, pick, true); } }
+  /* A WRONG DOOR HOLDS HIM (HoS 2026-12-01: "you bang, you fall over ... the screen should stop until you go through the right door"): the door opens onto a dark dusty room,
+     sand in his face, he falls over and is thrown back from the wall; that door swings shut and stays dim; the way on is only through the right door */
+  function bang(g, pick, first) { var R = RUN; if (!R) return; if (pick) { if (!first) thud(pick); pick.shut = 1; setTimeout(function () { if (pick && !pick.destroyed) pick.opening = 0; }, 700); }
+    R.fallT = 1.1; R.stumbleT = 1.1; R.v = 0; R.shake = 0.35; g.back = 3.6; R.slowT = 0; if (!first) { pop('😖 ' + T.blocked); if (R.stormOn) R.storm = Math.min(0.97, R.storm + 0.08); } tip(T.findRight); }
   function ev(G1, e) { var it = D.items[e.id]; post({ t: 'ev', skill: 'KRI.DASH.' + G1.world + '.' + e.id, item: G1.kind + ':' + (it.he || it.name), ok: !!e.ok, first: !!e.first }); }
   function builtShow(t) { var b = document.getElementById('built'); if (!b) { b = document.createElement('div'); b.id = 'built'; b.className = 'he'; b.dir = 'rtl'; UI.appendChild(b); } b.textContent = t; }
   function waitUi(on) { var g = document.getElementById('go'); if (on && !g) { var d = document.createElement('div'); d.id = 'go'; d.innerHTML = K.main('Go', 'data-md="go"'); UI.appendChild(d); tip(T.focusGo); if (RUN && RUN.gates[0]) { var G1 = RUN.gates[0].G; if (G1.prompt && G1.prompt.clip) hear(G1.prompt.clip); } }
