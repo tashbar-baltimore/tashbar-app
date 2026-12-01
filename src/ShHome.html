@@ -44,6 +44,7 @@ function css(){ if(document.getElementById('sh-home-css')) return; const s=docum
 #sh-home .sh-city{width:100%;min-height:120px;flex-direction:row;align-items:center;gap:16px;margin-top:18px}
 #sh-home .sh-city .shk-ic{width:80px;height:80px;flex:0 0 80px}
 .sh-line{margin:0 0 14px}
+#sh-home .sh-vort{margin:6px 0 0;font-size:15px;font-weight:700;color:#3B2F6B}#sh-home .sh-vort small{font-weight:600;opacity:.8}
 #sh-home .sh-name{white-space:nowrap}#sh-home .sh-goal{margin:6px 0 0;font-size:16px;font-weight:700}
 #sh-home .sh-goal .shm-goal{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
 #sh-home.sh-st-theme-space .sh-top .shk-plaque{box-shadow:0 0 0 3px rgba(129,140,248,.85),0 10px 30px rgba(79,70,229,.35)}
@@ -62,7 +63,7 @@ function homeHTML(){ const Q=K(), T=today(), kp=SHK.places('k').filter(d=>d.id!=
  const led=SHK.ledge({main:work?{icon:work.icon,emoji:work.emoji,cls:'sh-now',attrs:'data-shgo="work"',sub:work.name,name:T.next||"Today's work",pill:T.open?Q.pill('prog','Done for today'):Q.pill('now','Do this now'),go:T.open?'':'Start',goAttrs:(id=>id?`data-shnow="${esc(id)}"`:'data-shgo="work"')((SHK.workNow&&SHK.workNow())||T.id)}:null,
   tags:kp.map(d=>SHK.placeTag(d.id)).concat([{icon:'ycw-ic-calm',emoji:'🏰',label:'Free time',attrs:'data-shgo="city"',cls:'sh-city',badge:T.open?Q.pill('now','Open!'):''}])});
  const L=SHK.landed, ln=L&&L.id?(()=>{ try{ const S=state(); return (S&&S.name&&S.name(L.id))||(typeof BANK_ALL!=='undefined'&&BANK_ALL[L.id]&&BANK_ALL[L.id].name)||''; }catch(e){ return ''; } })():'';
- return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1><p>${ln?Q.pill('rank','Just finished: '+ln+' ✓')+' ':''}${T.line?Q.pill('prog',T.line):''}</p>${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}</div></div><div class="sh-me">${SHK.clock()}${SHK.cash()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}</div></div>
+ return `<div class="sh-top"><div class="shk-plaque"><div><h1>${helloHTML()}</h1><p>${ln?Q.pill('rank','Just finished: '+ln+' ✓')+' ':''}${T.line?Q.pill('prog',T.line):''}</p>${(g=>g?`<p class="sh-goal">${g}</p>`:'')(fnOf(SM().goalLine))}${(v=>v&&v.text?`<p class="sh-vort">✨ ${esc(v.text)}${v.src?` <small>${esc(v.src)}</small>`:''}</p>`:'')(fnOf(window.GM_VORT))}</div></div><div class="sh-me">${SHK.clock()}${SHK.cash()}${fnOf(SM().cannonHTML)}${Q.quiet('Sign out','data-gm="pfout"','tlk-small')}</div></div>
  ${led}`; }
 let sig='';
 function want(){ return live()&&!locked()&&A.view==='hub'&&!A.overlay&&window.GM&&GM.tab==='home'&&document.body.classList.contains('gm-on')&&!!K(); }

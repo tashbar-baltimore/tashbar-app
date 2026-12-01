@@ -1373,6 +1373,8 @@ body.gm-nav #pf-cf button.go{background:linear-gradient(180deg,#FFF06A,#FFC21A 5
  const today=()=>{ const d=new Date(); return d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5); };
  const S=()=>window.TL_SIMCHA||{};
  const pickDay=(L,k)=>L&&L.length?L[(today()+(k||0))%L.length]:null;
+ /* today's vort, for the new home's greeting (ShHome) */
+ window.GM_VORT=function(){ try{ const v=pickDay(S().vort); if(!v) return null; return typeof v==='string'?{text:v,src:''}:{text:v.text||'',src:v.src||''}; }catch(e){ return null; } };
  function music(){ const wait=(GM.themeEnd||0)-Date.now(); if(wait>0){ clearTimeout(GM.musicT); GM.musicT=setTimeout(music,wait); return; } try{ const Mu=window.TashbarMusic; if(!Mu||!A.st) return; if(Mu.state&&Mu.state.info&&Mu.state.info.off) return; const m=Mu.prefs();
   if(!m.joy){ m.joy=1; if(m.mood==='off') m.mood='mix'; try{ if(typeof saveStudent==='function') saveStudent(A.st); }catch(e){} }
   if(m.mood!=='off') Mu.play(false); }catch(e){} }
@@ -1502,13 +1504,8 @@ body.gm-nav #pf-cf button.go{background:linear-gradient(180deg,#FFF06A,#FFC21A 5
   else { const x=GM.nextLevel(); t=x.split(' · ')[0]; l=x.split(' · ')[1]||''; }
   const v=pickDay(S().vort);
   const needs=(S().need||[]).filter(x=>!/rebbe/i.test(x.label)), ci=needs.findIndex(x=>/chizuk/i.test(x.label));
-  if(shLive()){ const K=window.TLK; shCss(); const hello=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
-   overlay(`<div class="gmw shw">${SHK.scene('ycw-k-gate','k')}<div class="shk-plaque"><div>${K.pill('now',hello)}<h2>Welcome back, ${esc(first)}!</h2></div></div>`+
-    `<div class="shw-chips">${K.pill('rank','🔥 '+n+' day'+(n===1?'':'s')+' in a row')}${bank?K.pill('money',bank):''}</div>`+
-    (t?`<div class="shk-card shw-nx"><small>Your next level</small><b>${esc(t)}</b>${l?`<em>${esc(l)}</em>`:''}${K.main('Play','data-gmw="play"')}</div>`:'')+
-    `<div class="shw-row">${K.quiet('My home','data-act="closeov"')}${ci>=0?K.quiet('Some chizuk','data-act="sm-need" data-i="'+ci+'"'):''}</div>`+
-    (v?`<div class="shk-card shw-vort"><b>Today's vort:</b> ${esc(typeof v==='string'?v:v.text)}${v.src?`<small>${esc(v.src)}</small>`:''}</div>`:'')+`</div>`);
-   return; }
+  if(shLive()) return;   /* ONE DOOR (docs/ONE-DOOR.md): no welcome pop-up in front of the new home (it repeated the home: a second gold Play,
+     the money, the streak); today's vort is on the home itself (window.GM_VORT) */
   overlay(`<div class="gmw"><div class="k">⚡ ${hi}</div><h2>Welcome back, ${esc(first)}!</h2>`+
    `<div class="chips"><span>🔥 ${n} day${n===1?'':'s'} in a row</span>${bank?`<span>💵 ${esc(bank)}</span>`:''}</div>`+
    (t?`<div class="nx"><small>🎯 YOUR NEXT LEVEL</small><b>${esc(t)}</b>${l?`<em>${esc(l)}</em>`:''}</div><button type="button" class="go" data-gmw="play">▶ PLAY</button>`:'')+
