@@ -330,7 +330,7 @@ setInterval(sync,400);
 +'@media (prefers-reduced-motion: reduce){.w3orb i,.w3orb b,.w3tun i,.w3gy,.w3gy i,.w3gy b,html body.w3d-si .sg5card::before,html body.w3d-si .sg5cells i.on,html body.w3d-wel .wjname span,html body.w3d-wel .wjchip,html body.w3d-home #gm .gm-n.now,html body.w3d-home #gm .gm-n.now::before,html body.w3d-home #gm .gm-goal::after{animation:none!important}.w3gyw .w3gy,html body.w3d-wel .gmw *{animation:none!important}.w3tun i{opacity:1;transform:scale(calc(.4 + var(--i,0)*.15))}}';
 document.head.appendChild(s); })();
 /* ---------- THE GATE (Esti 2026-11-29, for every boy: "switch everyone to the bright kingdom gate") ----------
-   The keypad stands in front of the Mountain Kingdom's Gate (docs/WORLD.md): a bright, sharp picture (art: ycw-k-gate, three slices),
+   The keypad stands in front of the Mountain Kingdom's Gate (docs/WORLD.md): a bright, sharp picture (art: ycw-k-gate-hd-open-alt, three slices, order GATE-1; before 2026-12-01: ycw-k-gate),
    the logo on a carved wooden sign, the code pad on a warm parchment card, honey-gold keys. When the 4th number goes in, the camera
    moves slowly toward the Gate while his day opens. Looks only: every key, data-act, typing, A.busy / A.err are exactly as before.
    Drawn only when the page redraws (no timer); never catches a tap; reduce motion: no camera move. Off switch: window.TL_GATE = false. */
@@ -339,7 +339,7 @@ function gate(){ var b=document.body; if(!b) return; var si=false; try{ si=windo
  if(b.classList.contains('ycg-open')!==busy) b.classList.toggle('ycg-open',busy);
  var g=document.getElementById('ycg-bg');
  if(si&&!g){ g=document.createElement('div'); g.id='ycg-bg'; g.setAttribute('aria-hidden','true');
-  g.innerHTML='<div class="ycg-pic">'+[1,2,3].map(function(n){ return '<img src="/pics/ycw-k-gate-'+n+'.webp" alt="" draggable="false" decoding="async">'; }).join('')+'</div>'; b.insertBefore(g,b.firstChild); }
+  g.innerHTML='<div class="ycg-pic">'+[1,2,3].map(function(n){ return '<img src="/pics/ycw-k-gate-hd-open-alt-'+n+'.webp" alt="" draggable="false" decoding="async">'; }).join('')+'</div>'; b.insertBefore(g,b.firstChild); }
  if(!si&&g) g.remove();
  if(busy){ var t=document.querySelector('.sg5open b'); if(t&&t.textContent!=='The gate is opening…') t.textContent='The gate is opening…'; } }
 W3.gate=gate;
@@ -356,7 +356,7 @@ W3.gate=gate;
    The unlocking keeps its place if the page redraws (it runs on a clock, not from the start of each drawing). Sounds only when his sound
    is on (SND). "Reduce motion": no spinning or swinging, the doors fade. The greeting, the date and inspiring lines float in clouds.
    Same actions as before: data-act pin / del / signin, typing, the 4th number signs in by itself, A.busy / A.err. The keys keep the
-   class sg5keys (tests/lib/warp3d.js). New, sharper pictures are ordered (docs/art-orders/GATE-1.md).
+   class sg5keys (tests/lib/warp3d.js). The Gate behind them is the HD picture from order GATE-1 (docs/art-orders/GATE-1.md).
    Only with the Gate (TL_GATE !== false), only on the boy page. Off switch: window.TL_SIGNIN_SHELL = false (the old card). */
 var HEB=function(){ try{ return new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return ''; } };
 var siOn=function(){ try{ return window.TL_SIGNIN_SHELL!==false&&window.TL_GATE!==false&&A.view==='signin'&&!A.staffUrl&&!!window.TLK; }catch(e){ return false; } };
