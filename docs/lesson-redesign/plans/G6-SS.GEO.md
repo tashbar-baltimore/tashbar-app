@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| SKILL | I can find Eretz Yisroel’s neighbors and waters on a map |
+| SKILL | I can find Eretz Yisroel’s neighbors and waters |
 | BUILDS ON | SS.GEO.L05.02 Latitude and Longitude (Grade 4): a bigger latitude is farther north. (SkillFlowData.js has no social studies lane; L05.02 is the geography skill right below in the SS.GEO ladder, and the bank's own "skill underneath" line names it.) |
 | READY WHEN | He finds the neighbor in any compass direction from Eretz Yisroel, including the in-between ones (northeast: Syria); he follows the Jordan River south from the Kinneret to where it ends (the Dead Sea); he tells the very salty Dead Sea from the fresh Kinneret and Jordan River. |
 
