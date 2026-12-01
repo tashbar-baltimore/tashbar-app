@@ -42,6 +42,30 @@ module.exports = async (browser) => {
       if (K.views.join() !== 'chart,look,finals,flash,letters,words,odd,names,memory' || K.n !== 9) say('expected her nine stations, got ' + K.views + ' (' + K.n + ' on the screen)');
       if (K.letters !== 27) say('expected all 22 letters and the 5 final letters, got ' + K.letters);
       await fits('The Rashi Lab'); await pg.screenshot({ path: path.join(shots, 'keser-rashi-' + tag + '-1-home.png') });
+      /* Practice is locked until the three Learn steps are done (M. Heinemann 2026-12-01) */
+      const lockedN = () => pg.evaluate(() => document.querySelectorAll('.station.locked').length);
+      if ((await lockedN()) !== 6) say('the six Practice stations are not locked at the start (' + (await lockedN()) + ' locked)');
+      await pg.click('.station[data-go="letters"]', { force: true }); await pg.waitForTimeout(200);
+      if (await pg.$('#back')) say('tapping a locked Practice station opened it');
+      else if (!/Finish the 3 Learn steps first/.test(await pg.textContent('#locknote'))) say('tapping a locked station does not say to finish the Learn steps');
+      await pg.evaluate(() => { location.hash = 'letters'; }); await pg.waitForTimeout(200);
+      if (await pg.$('#back')) say('a locked Practice station opens from its address');
+      await pg.screenshot({ path: path.join(shots, 'keser-rashi-' + tag + '-0-locked.png'), fullPage: true });
+      await pg.evaluate(() => KRASHI.go('chart')); await pg.waitForTimeout(150); await pg.evaluate(() => KRASHI.go('')); await pg.waitForTimeout(150);
+      if ((await lockedN()) !== 6 || !(await pg.$('.station.learned[data-go="chart"]'))) say('after step 1 (Letter chart) it is not marked done, or Practice opened too soon');
+      await pg.evaluate(() => KRASHI.go('look')); await pg.click('#chk');
+      for (let i = 0; i < 6; i++) { await pg.waitForSelector('#act .choice:not([disabled])');
+        const want = (await pg.textContent('#act .ask .bl')).trim();
+        const i2 = await pg.evaluate(w => [...document.querySelectorAll('#act .choice')].findIndex(b => b.textContent.trim() === w), want);
+        if (i2 < 0) { say('Lookalikes quick check: no choice matches the letter asked'); break; }
+        await pg.click('#act .choice[data-i="' + i2 + '"]'); await pg.waitForTimeout(950); }
+      await pg.evaluate(() => KRASHI.go('')); await pg.waitForTimeout(150);
+      if ((await lockedN()) !== 6 || !(await pg.$('.station.learned[data-go="look"]'))) say('after step 2 (a Lookalikes quick check) it is not marked done, or Practice opened too soon');
+      await pg.evaluate(() => KRASHI.go('finals')); await pg.waitForSelector('[data-l]');
+      for (let i = 0; i < 5; i++) { const c = await pg.evaluate(() => document.querySelector('[data-l]:not([disabled])').dataset.l); await pg.click('[data-l="' + c + '"]'); await pg.click('[data-r="' + c + '"]'); }
+      await pg.evaluate(() => KRASHI.go('')); await pg.waitForTimeout(150);
+      if ((await lockedN()) !== 0) say('Practice did not open after the three Learn steps');
+      await fits('The Rashi Lab, Practice open'); await pg.screenshot({ path: path.join(shots, 'keser-rashi-' + tag + '-0-open.png'), fullPage: true });
       /* every station opens with something to do */
       for (const v of K.views) { await pg.evaluate(v => KRASHI.go(v), v); await pg.waitForTimeout(150);
         if (!(await pg.$('#back')) || !(await pg.evaluate(() => document.querySelector('#act').children.length))) say('the "' + v + '" station is empty'); await fits('The "' + v + '" station'); }

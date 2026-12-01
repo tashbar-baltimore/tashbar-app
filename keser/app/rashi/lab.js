@@ -69,7 +69,15 @@ const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
 const LESSON={look:"Rashi Lookalikes",finals:"Rashi Final letters",letters:"Rashi Letter match",memory:"Rashi Memory",words:"Rashi Word match",odd:"Rashi Odd one out",names:"Rashi Name tags"};
 const plainQ=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\s+/g," ").trim()};
 function gem(k,q,ok){try{if(window.KGIRL&&KGIRL.on)KGIRL.step(LESSON[k]||"Rashi Lab",q,ok)}catch(e){}}
-function finished(k){try{if(window.KGIRL&&KGIRL.on)KGIRL.done(LESSON[k]||"Rashi Lab")}catch(e){}}
+/* Practice stays locked until she has done the three Learn steps (M. Heinemann 2026-12-01: "make the practice locked until the student does
+   the three steps for learn"): she opens the Letter chart, finishes a Lookalikes quick check, and matches all the final letters.
+   Kept on this device for each girl who signs in (a girl who is not signed in shares one list on the device). */
+const LEARN=["chart","look","finals"];
+const who=()=>{try{const m=window.KGIRL&&KGIRL.me();return m&&m.id?m.id:"guest"}catch(e){return "guest"}};
+const learned=()=>store.get("learned:"+who(),[]).filter(x=>LEARN.includes(x));
+const unlocked=()=>learned().length===LEARN.length;
+function learnDone(k){const l=learned();if(!l.includes(k)){l.push(k);store.set("learned:"+who(),l)}}
+function finished(k){if(k==="look"||k==="finals")learnDone(k);try{if(window.KGIRL&&KGIRL.on)KGIRL.done(LESSON[k]||"Rashi Lab")}catch(e){}}
 
 /* ---------- header controls ---------- */
 function syncControls(){document.querySelectorAll("[data-lv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lv===level));$("#nik").setAttribute("aria-pressed",nik)}
@@ -98,7 +106,10 @@ const GOALS=[
 ];
 
 function home(){
-  const card=s=>`<button class="station" data-go="${s.id}"><span class="ic ${'rs'}" style="${s.ic.length>3?'font-size:1.05rem':s.ic.length>1?'font-size:1.5rem':''}" aria-hidden="true">${s.ic}</span><span><b>${s.t}</b><small>${s.d}</small>${s.star?`<span class="stars" aria-label="${stars(s.id)} of 3 stars">${starStr(stars(s.id))}</span>`:""}</span></button>`;
+  const L3=learned(), open=unlocked();
+  const card=s=>{const lk=s.sec==="practice"&&!open, step=LEARN.indexOf(s.id), ok=step>=0&&L3.includes(s.id);
+    return `<button class="station${lk?" locked":""}${ok?" learned":""}" data-go="${s.id}"${lk?' aria-disabled="true"':""}>${lk?'<span class="lock" aria-label="Locked">🔒</span>':ok?'<span class="tick" aria-label="Done">✓</span>':step>=0?`<span class="stepn">Step ${step+1}</span>`:""}`+card0(s)};
+  const card0=s=>`<span class="ic ${'rs'}" style="${s.ic.length>3?'font-size:1.05rem':s.ic.length>1?'font-size:1.5rem':''}" aria-hidden="true">${s.ic}</span><span><b>${s.t}</b><small>${s.d}</small>${s.star?`<span class="stars" aria-label="${stars(s.id)} of 3 stars">${starStr(stars(s.id))}</span>`:""}</span></button>`;
   const sec=(k)=>STATIONS.filter(s=>s.sec===k).map(card).join("");
   const g=store.get("goals",[]);
   app.innerHTML=`
@@ -118,11 +129,12 @@ function home(){
       <div class="row"><span class="lbl">Block letters</span>${B("שָׁלוֹם עֲלֵיכֶם")}</div>
     </div>
   </section>
-  <div class="section-h"><h2>Learn</h2><span>Start here</span></div><div class="grid">${sec("learn")}</div>
-  <div class="section-h"><h2>Practice</h2><span>Pick your shape at the top</span></div><div class="grid">${sec("practice")}</div>
+  <div class="section-h"><h2>Learn</h2><span>Start here: ${L3.length} of 3 steps done</span></div><div class="grid">${sec("learn")}</div>
+  <div class="section-h"><h2>Practice</h2><span>${open?"Pick your shape at the top":"🔒 Opens when you finish the 3 Learn steps"}</span></div><div class="grid${open?"":" lockgrid"}">${sec("practice")}</div>
+  <p class="locknote" id="locknote" aria-live="polite"></p>
   <div class="section-h"><h2>My Rashi goals</h2><span>Check off what you can do</span></div>
   <div class="goals">${GOALS.map((t,i)=>`<label class="goal"><input type="checkbox" id="goal${i}" data-g="${i}" ${g.includes(i)?"checked":""}>${t}</label>`).join("")}</div>`;
-  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{if(b.classList.contains("locked")){const n=$("#locknote");n.textContent="Finish the 3 Learn steps first: "+LEARN.filter(x=>!L3.includes(x)).map(x=>STATIONS.find(t=>t.id===x).t).join(", ")+".";n.classList.remove("shake");void n.offsetWidth;n.classList.add("shake");return}go(b.dataset.go)});
   app.querySelectorAll("[data-g]").forEach(c=>c.onchange=()=>{const s=new Set(store.get("goals",[]));c.checked?s.add(+c.dataset.g):s.delete(+c.dataset.g);store.set("goals",[...s])});
 }
 function shell(title,sub){
@@ -135,6 +147,7 @@ function bindChips(root,on){root.querySelectorAll("[data-chip]").forEach(b=>b.on
 
 /* ---------- Chart ---------- */
 function vChart(){
+  learnDone("chart");
   const a=shell("Letter chart","Big letter = Rashi script. Small letter = block. Tap a letter to see its name.");
   let colors=store.get("chartColors",true), hide=false;
   const draw=()=>{
@@ -349,8 +362,8 @@ function vMemory(){
 /* ---------- routing ---------- */
 const VIEWS={chart:vChart,look:vLook,finals:vFinals,flash:vFlash,letters:vLetters,words:vWords,odd:vOdd,names:vNames,memory:vMemory};
 function go(id){if(location.hash.slice(1)===id){route()}else{location.hash=id?id:"";if(!id)route()}}
-function route(){const id=location.hash.slice(1);(VIEWS[id]||home)();window.scrollTo(0,0)}
+function route(){let id=location.hash.slice(1);const st=STATIONS.find(s=>s.id===id);if(st&&st.sec==="practice"&&!unlocked()){history.replaceState(null,"",location.pathname+location.search);id=""}(VIEWS[id]||home)();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
-window.KRASHI={go,LETTERS,GROUPS,WORDS,ODD,NAMES,STATIONS,views:Object.keys(VIEWS),get level(){return level},get nik(){return nik}};
+window.KRASHI={go,LEARN,get learned(){return learned()},get unlocked(){return unlocked()},LETTERS,GROUPS,WORDS,ODD,NAMES,STATIONS,views:Object.keys(VIEWS),get level(){return level},get nik(){return nik}};
 route();
 })();
