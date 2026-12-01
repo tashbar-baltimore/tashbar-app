@@ -34,8 +34,8 @@ There are three problems. Each has its own fix below. Build them in this order: 
 So if Moshe is at Math Level 3 and has mastered the first four Level 3 lessons, "Math at his level" opens the fifth. Tomorrow, after he masters it, it opens the sixth. Nobody picks anything.
 
 **Three upgrades to that rule, so autopilot is safe to trust:**
-- **Review line.** Each day, one lesson he mastered 1-3 weeks ago comes back as a short review (spaced practice). If he has none yet, the line is left out.
-- **Stuck rule.** If he tried today's lesson twice and did not pass, the next day's line opens the lesson before it (a step back), and his row on the board (part 2) shows "stuck" for the teacher.
+- **Review line.** The app's existing spaced review (MasteryReview.html: every mastered lesson comes back after 1, 3, 7, 14, 30 and 60 days) gives a "Quick review" line on days when old lessons are due. With nothing due, the line is left out. (Built in #1154.)
+- **Stuck rule.** If he tried his lesson twice and did not pass, his row on the board (part 2) shows "stuck" with a "Move back?" button for the teacher. He stays on the lesson (the lesson itself already gives him help after two misses). A plain "step back to the lesson before" was dropped: that lesson is already mastered, so the line could never count as done.
 - **Level suggestions.** When he masters the last lesson of his level, or passes three lessons in a row on the first try, his row shows "Ready to move up?". After two stuck days in a row it shows "Move back a level?". One tap accepts. The app never changes a level by itself.
 
 **Where to build:** `ycBucketNow_` in `src/ClassesBucket.js` falls back to the default bucket when the boy has none (a school setting holds the default list, set by the Head of School). The review and stuck rules are new helpers next to `ycNowIds_`. The Independent Study screen (`src/ClassMode.html`) does not change.
