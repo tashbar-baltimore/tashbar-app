@@ -109,6 +109,19 @@
     /* a right answer: a bright chime on a soft low thump, with a shimmer; higher with each one in a row */
     hit: function (k) { var b = Math.pow(2, Math.min(k || 0, 8) / 24); this.tone(110, 0, 0.18, 0.22, 'sine'); this.tone(880 * b, 0, 0.3, 0.2); this.tone(1320 * b, 0.05, 0.4, 0.16); this.tone(1760 * b, 0.1, 0.5, 0.09); this.noise(0.5, 'highpass', 6000, 9000, 0.05, 0.04); },
     /* a miss: sand softly falling (never a buzzer) */
+    /* the world's sounds (HoS 2026-12-01: "sound effects literally everywhere"); made in code until the recorded library arrives */
+    step: function (k) { this.noise(0.07, 'bandpass', 900 + (k % 2) * 250, 500, 0.05); },   /* a footstep in the sand */
+    hoof: function (k) { this.tone(95 + (k % 2) * 15, 0, 0.09, 0.12, 'sine'); this.noise(0.05, 'bandpass', 1600, 900, 0.04); },
+    creak: function () { if (!this.ctx) return; var c = this.ctx, t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(140, t); o.frequency.linearRampToValueAtTime(260, t + 0.25); o.frequency.linearRampToValueAtTime(190, t + 0.5);
+      f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 6; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.55); o.connect(f); f.connect(g); g.connect(this.fx); o.start(t); o.stop(t + 0.6); },   /* an old door swinging */
+    blast: function () { this.noise(0.9, 'bandpass', 2600, 400, 0.2); this.tone(70, 0, 0.35, 0.22, 'sine'); },   /* sand in his face */
+    chest: function () { this.creak(); this.tone(1047, 0.25, 0.3, 0.12); this.tone(1568, 0.32, 0.4, 0.1); this.tone(2093, 0.4, 0.5, 0.07); },
+    bird: function () { var f = 2400 + Math.random() * 900; this.tone(f, 0, 0.07, 0.025); this.tone(f * 1.2, 0.09, 0.07, 0.02); },
+    click: function () { this.tone(1200, 0, 0.04, 0.05, 'triangle'); this.noise(0.03, 'highpass', 3000, 2000, 0.02); },
+    /* the wind: always there, louder as the storm closes in */
+    wind: function (lvl) { if (!this.ctx) return; var c = this.ctx; if (!this.wn) { var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.nz(2); s.loop = true; f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = 0.7; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(this.fx); s.start(); this.wn = { f: f, g: g }; }
+      var t = c.currentTime; this.wn.g.gain.setTargetAtTime(0.012 + 0.11 * lvl * lvl, t, 0.3); this.wn.f.frequency.setTargetAtTime(380 + 900 * lvl + 120 * Math.sin(t * 0.7), t, 0.3); },
+    windOff: function () { if (this.wn && this.ctx) this.wn.g.gain.setTargetAtTime(0, this.ctx.currentTime, 0.2); },
     crumble: function () { this.noise(0.6, 'bandpass', 1800, 500, 0.12); this.tone(180, 0, 0.25, 0.08, 'sine'); },
     /* a gate rising out of the sand: a low, soft rumble */
     rumble: function () { this.noise(0.9, 'lowpass', 320, 90, 0.18); },
@@ -201,7 +214,7 @@
     if (G.lifeT <= 0 && G.life.children.length < 14) { G.lifeT = 7 + Math.random() * 8; var BS = sheetT('dash-birds', 4, 512, 512), HK = sheetT('dash-hawk-fly', 6, 512, 512), dir = Math.random() < 0.5 ? 1 : -1, y = V.hz * (0.18 + Math.random() * 0.4);
       if (HK && Math.random() < 0.3) { var hk = new PX.Sprite(HK[0]); hk.anchor.set(0.5); hk.fr = HK; hk.kind = 'hawk'; hk.cx = w * (0.3 + Math.random() * 0.4); hk.cy = V.hz * 0.35; hk.r = w * 0.14; hk.a0 = Math.random() * 6; hk.life = 10; hk.size = Math.min(w, h) * 0.1; G.life.addChild(hk); }
       else if (BS && Math.random() < 0.5) { var fb = new PX.Sprite(BS[Math.floor(Math.random() * 4)]); fb.anchor.set(0.5); fb.kind = 'flock'; fb.vx = dir * w * 0.05; fb.x = dir > 0 ? -w * 0.15 : w * 1.15; fb.y = y; var fs = w * 0.16 / 512; fb.scale.set(fs * dir, fs); fb.life = 40; G.life.addChild(fb); }
-      else { var n = 3 + Math.floor(Math.random() * 5), sz = Math.min(w, h) * (0.02 + Math.random() * 0.012); for (var i = 0; i < n; i++) { var b = new PX.Sprite(birdTex(0)), kk = Math.ceil(i / 2), sd = i % 2 ? 1 : -1; b.anchor.set(0.5); b.kind = 'bird'; b.vx = dir * w * 0.06; b.x = (dir > 0 ? -w * 0.08 : w * 1.08) - dir * kk * sz * 1.3; b.y = y + sd * kk * sz * 0.5; b.ph = Math.random() * 6; b.scale.set(sz / 64); b.alpha = 0.8; b.life = 40; G.life.addChild(b); } } }
+      else { if (AU.bird) { AU.bird(); setTimeout(function () { AU.bird(); }, 350); } var n = 3 + Math.floor(Math.random() * 5), sz = Math.min(w, h) * (0.02 + Math.random() * 0.012); for (var i = 0; i < n; i++) { var b = new PX.Sprite(birdTex(0)), kk = Math.ceil(i / 2), sd = i % 2 ? 1 : -1; b.anchor.set(0.5); b.kind = 'bird'; b.vx = dir * w * 0.06; b.x = (dir > 0 ? -w * 0.08 : w * 1.08) - dir * kk * sz * 1.3; b.y = y + sd * kk * sz * 0.5; b.ph = Math.random() * 6; b.scale.set(sz / 64); b.alpha = 0.8; b.life = 40; G.life.addChild(b); } } }
     G.life.children.slice().forEach(function (b) { b.life -= dt; if (b.kind === 'hawk') { b.a0 += dt * 0.5; b.x = b.cx + Math.cos(b.a0) * b.r; b.y = b.cy + Math.sin(b.a0) * b.r * 0.3; b.texture = b.fr[Math.floor(t * 9) % b.fr.length]; b.scale.set(b.size / 512); b.alpha = Math.max(0, Math.min(1, b.life / 1.5, (10 - b.life) / 1.5)); }
       else { b.x += b.vx * dt; if (b.kind === 'bird') { b.texture = birdTex(Math.floor(t * 7 + b.ph) % 2); b.y += Math.sin(t * 2 + b.ph) * 0.12; } }
       if (b.life <= 0 || b.x < -w * 0.4 || b.x > w * 1.4) b.destroy(); });
@@ -503,8 +516,8 @@
     if (!red) P.add({ tex: G.FXA ? G.FXA.burst : TX.burst, add: 1, x: x, y: y, s0: s * 0.3, s1: s * (big ? 2.4 : 1.4), a: 0.9, vr: 1.4, life: 0.6 });
     for (i = 0; i < (red ? 6 : big ? 26 : 12); i++) { var a = Math.random() * Math.PI * 2, v = (220 + Math.random() * 420) * s; P.add({ tex: TX.spark, add: 1, x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140 * s, g: 520 * s, drag: 1.6, s0: (0.45 + Math.random() * 0.5) * s, s1: 0.05, life: 0.6 + Math.random() * 0.5 }); }
     if (big && !red) for (i = 0; i < 9; i++) P.add({ tex: TX.shard, x: x + (Math.random() - 0.5) * 120 * s, y: y, vx: (Math.random() - 0.5) * 500 * s, vy: -(260 + Math.random() * 360) * s, g: 1500 * s, vr: (Math.random() - 0.5) * 16, s0: (0.7 + Math.random() * 0.7) * s, life: 0.9 }); }
-  function openGate(t) { var s = t.scale.y; t.opening = 1; G.P.add({ tex: TX.glow, add: 1, x: t.x, y: t.y, s0: s * 1.6, s1: s * 3.2, a: 0.95, life: 0.55 }); goldBurst(t.x, t.y - s * 40, s * 0.7, false); }   /* golden light pours out as the door swings open */
-  function thud(t) { if (!t) return; t.opening = 1; t.tint = 0x5A3C22; puff(t.x, t.y, 14); var R = RUN; if (R) { R.v *= 0.25; R.shake = 0.3; R.stumbleT = 0.7; R.sandT = 1.1; if (R.stormOn) R.storm = Math.min(0.97, R.storm + 0.05); } pop('😖 ' + T.sandFace); if (AU.rumble) AU.rumble(); }   /* the wrong door swings open onto a dark dusty room: a blast of sand in his face, he stumbles and slows (HoS 2026-12-01: something slightly unpleasant) */
+  function openGate(t) { var s = t.scale.y; t.opening = 1; if (AU.creak) AU.creak(); G.P.add({ tex: TX.glow, add: 1, x: t.x, y: t.y, s0: s * 1.6, s1: s * 3.2, a: 0.95, life: 0.55 }); goldBurst(t.x, t.y - s * 40, s * 0.7, false); }   /* golden light pours out as the door swings open */
+  function thud(t) { if (!t) return; t.opening = 1; t.tint = 0x5A3C22; puff(t.x, t.y, 14); var R = RUN; if (R) { R.v *= 0.25; R.shake = 0.3; R.stumbleT = 0.7; R.sandT = 1.1; if (R.stormOn) R.storm = Math.min(0.97, R.storm + 0.05); } pop('😖 ' + T.sandFace); if (AU.creak) AU.creak(); if (AU.blast) AU.blast(); }   /* the wrong door swings open onto a dark dusty room: a blast of sand in his face, he stumbles and slows (HoS 2026-12-01: something slightly unpleasant) */
   function crumble(t) { var s = t.scale.x, P = G.P, i; plaqueGhost('stone', t, 1, 0.9, { vy: 70, life: 0.3 });
     for (i = 0; i < (S.reduce ? 10 : 34); i++) P.add({ tex: TX['sand' + (1 + i % 3)], x: t.x + (Math.random() - 0.5) * 230 * s, y: t.y + (Math.random() - 0.5) * 170 * s, vx: (Math.random() - 0.5) * 90 * s, vy: -Math.random() * 90 * s, g: 1300 * s, s0: (0.9 + Math.random() * 1.2) * s, s1: 0.5 * s, life: 0.7 + Math.random() * 0.5, fade: 0 });
     for (i = 0; i < 5; i++) P.add({ tex: TX.dust, x: t.x + (Math.random() - 0.5) * 160 * s, y: t.y + 60 * s, vx: (Math.random() - 0.5) * 60, vy: -20, s0: 1.2 * s, s1: 3.2 * s, a: 0.5, life: 0.8 }); }
@@ -597,7 +610,7 @@
     LOOK.sunset = L; BG.end = scene('sunset', 960, 540, who).toDataURL('image/jpeg', 0.85); return BG.end; }
 
   document.addEventListener('pointerdown', function () { S.acted = true; }, true); document.addEventListener('keydown', function () { S.acted = true; }, true);
-  UI.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-md]'); if (!b || b.disabled) return; AU.init(); AU.resume(); var a = b.getAttribute('data-md');
+  UI.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-md]'); if (!b || b.disabled) return; AU.init(); AU.resume(); if (AU.click) AU.click(); var a = b.getAttribute('data-md');
     if (a === 'snd') { S.sound = !S.sound; AU.mute(!S.sound); toolsDraw(); post({ t: 'sound', on: S.sound }); return; }
     if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; if (!S.p.r0) S.p.r0 = S.rn; save(); return title(); }
     if (a === 'trail') { var ot = openTrails(), ix = ot.map(function (t) { return t.id; }).indexOf(S.p.tr || 'gold'); S.p.tr = ot[(ix + 1) % ot.length].id; save(); AU.chime && AU.chime(); return title(); }
@@ -707,8 +720,8 @@
 
   /* ---------------- a run ---------------- */
   /* THE STORY: the first time he enters a world, Zeidy Shlomo tells him what this part of the journey is (2 short lines) */
-  function storyScreen(w, go, again) { var zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave'), sb = ({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W4: 'dash-w4-sky', W5: 'dash-w5-sky', W6: 'dash-w6-sky' })[w.id]; if (sb && !pics(sb)) { askPics([sb]); whenReady(sb, function () { if (S.screen === 'story' && S.storyGo === go) storyScreen(w, go, true); }); }
-    screen('<div class="md-scr" style="background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv(({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W4: 'dash-w4-sky', W5: 'dash-w5-sky', W6: 'dash-w6-sky' })[w.id] || 'dash-title', 'radial-gradient(ellipse at 50% 60%,rgba(255,230,180,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:40%" aria-hidden="true"></div>' + motes(10) +
+  function storyScreen(w, go, again) { var zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave'), op = 'dash-open-' + String(w.id).toLowerCase(), sb = D.art[op] ? op : ({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W4: 'dash-w4-sky', W5: 'dash-w5-sky', W6: 'dash-w6-sky' })[w.id];   /* each world opens on its own great picture (order 7) */ if (sb && !pics(sb)) { askPics([sb]); whenReady(sb, function () { if (S.screen === 'story' && S.storyGo === go) storyScreen(w, go, true); }); }
+    screen('<div class="md-scr" style="background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv((sb && pics(sb) ? sb : null) || ({ W2: 'dash-w2-sky', W3: 'dash-w3-sky', W4: 'dash-w4-sky', W5: 'dash-w5-sky', W6: 'dash-w6-sky' })[w.id] || 'dash-title', 'radial-gradient(ellipse at 50% 60%,rgba(255,230,180,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:40%" aria-hidden="true"></div>' + motes(10) +
       '<div class="md-card' + tabletStyle() + '">' + (zu ? '<img src="' + zu + '" alt="Zeidy Shlomo waves" style="width:min(170px,30vw);margin:-8px auto 0">' : '') + K.pill('subj', w.name) +
       w.story.map(function (l) { return '<p class="md-line">' + E(storyLine(l, w)) + '</p>'; }).join('') + '<div class="md-row">' + K.main(T.letsGo, 'data-md="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
     S.storyGo = go; if (!again) w.story.forEach(function (l) { say(storyLine(l, w), { drop: 1 }); }); }
@@ -809,7 +822,7 @@
   var ticking = false;
   function startTicker() { ticking = true; if (app) app.ticker.start(); }
   function stopTicker(hide) { ticking = false; if (app) app.ticker.stop(); if (hide && G.root) G.root.visible = false; }
-  function stopRun() { V.bend = 0; if (G.camelS) G.camelS.visible = false; G.pgap = 1.7; if (G.gust) G.gust.alpha = 0; AU.stop(); stopTicker(true); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
+  function stopRun() { if (AU.windOff) AU.windOff(); V.bend = 0; if (G.camelS) G.camelS.visible = false; G.pgap = 1.7; if (G.gust) G.gust.alpha = 0; AU.stop(); stopTicker(true); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
   function clearGates() { if (!G.gates) return; G.gates.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); G.tabs.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } G.P.clear(); G.PB.clear(); if (G.cA) { G.cA.c.destroy({ children: true }); G.cA = null; } G.edge.alpha = 0; G.goldG.alpha = 0; }
 
   /* ---- making a gate in the scene ---- */
@@ -922,7 +935,7 @@
     if (!RUN.toldRocks) { RUN.toldRocks = 1; tip(T.rocks); setTimeout(function () { var el = document.getElementById('tip'); if (el && el.textContent === T.rocks) tip(''); }, 1800); } }
   function rocksTick(dt, dz) { var R = RUN; if (!R.rocks) return;
     for (var i = R.rocks.length - 1; i >= 0; i--) { var k = R.rocks[i]; k.z -= dz; if (k.vx) { k.x += k.vx * dt; if (Math.abs(k.x) > V.lane * 1.2) k.vx = -k.vx; if (k.sp.body) k.sp.body.rotation += k.vx * dt * 3; } var s = V.f / Math.max(0.6, k.z), sc = 0.55 * s / k.th; k.sp.position.set(sx(k.x, k.z), sy(k.z)); k.sp.scale.set(sc); k.sp.gl.alpha = k.done ? 0 : 0.35 + 0.25 * Math.sin(R.t * 8); k.sp.ob.visible = !k.got; k.sp.ob.y = -k.th * (1.25 + 0.08 * Math.sin(R.t * 5)); k.sp.alpha = Math.min(1, (16 - k.z) / 2);
-      if (!k.done && k.kind === 'chest' && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < 0.6) { k.done = 1; R.rocks.forEach(function (o) { if (o.kind === 'chest' && Math.abs(o.z - k.z) < 1) o.done = 1; }); if (k.right !== false) { k.got = 1; R.pts += 5; hud(); AU.fanfare(); goldBurst(k.sp.x, k.sp.y - 40, 1.2, true); pop('🎁 ' + T.chestRight); } else { puff(k.sp.x, k.sp.y, 8); pop('🎁 ' + T.chestWrong); } k.sp.visible = false; tip(''); }
+      if (!k.done && k.kind === 'chest' && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < 0.6) { k.done = 1; R.rocks.forEach(function (o) { if (o.kind === 'chest' && Math.abs(o.z - k.z) < 1) o.done = 1; }); if (k.right !== false) { k.got = 1; R.pts += 5; hud(); AU.fanfare(); goldBurst(k.sp.x, k.sp.y - 40, 1.2, true); pop('🎁 ' + T.chestRight); if (AU.chest) AU.chest(); } else { puff(k.sp.x, k.sp.y, 8); pop('🎁 ' + T.chestWrong); } k.sp.visible = false; tip(''); }
       if (!k.done && k.kind !== 'chest' && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < (k.kind === 'gap' || k.kind === 'pool' ? 0.6 : 0.55)) { k.done = 1;
         if (R.jy > 0.3 || R.ride > 0) { k.got = 1; R.pts += 2; if (!S.reduce && R.jy > 0.3) R.slowmo = 0.22; hud(); AU.orb(3); goldBurst(k.sp.x, k.sp.y - k.th * k.sp.scale.y * 1.2, 0.6, false); }
         else { R.stumbleT = 0.35; R.slowT = Math.max(R.slowT, 0.5); if (R.stormOn) R.storm = Math.min(0.97, R.storm + 0.1); AU.crumble(); puff(k.sp.x, k.sp.y, 6); } }
@@ -970,6 +983,7 @@
     if (cam.visible) { R.rideIn = Math.min(1, (R.rideIn || 0) + dt * 3); var cph = Math.floor((R.t || 0) * 7) % 2, ck = Math.min(h * 0.36, w * 0.46) / 280 * (0.6 + 0.4 * R.rideIn); cam.texture = camelTex(cph); cam.scale.set(ck); cam.position.set(rx, sy(V.zR) - (cph ? h * 0.006 : 0)); ry -= 158 * ck; rs *= 0.72; }   /* he sits up on the hump, a little smaller than on foot */
     else R.rideIn = 0;
     G.runner.scale.set(rs * sqx * (2 - land) * flip, rs * sqy * land); G.runner.rotation = rot; G.runner.position.set(rx, ry);
+    var sp2 = Math.floor((R.stride || 0) * (R.ride > 0 ? 3 : 2)); if (sp2 !== R.sp2) { R.sp2 = sp2; if (R.v > 1 && !R.jy) { if (R.ride > 0) AU.hoof(sp2); else AU.step(sp2); } }   /* footsteps in the sand; hooves on the camel */
     var RA = R.ride > 0 ? rideArt(S.rn || 'ari') : null; if (RA) {   /* the painted camel and the boy riding it (order 6) */
       var chh = Math.min(h * 0.44, w * 0.52) * (0.6 + 0.4 * R.rideIn), cf = Math.floor((R.t || 0) * 11) % 6, ckk = chh / D.ride.camel[2]; cam.texture = RA.camel[cf]; cam.anchor.set(0.5, 1); cam.scale.set(ckk); cam.position.set(rx, sy(V.zR) + 4 - (cf % 3 === 1 ? h * 0.008 : 0));
       var rd = D.ride[S.rn || 'ari'] || D.ride.ari, rk = chh * 0.62 / rd[2], seatY = cam.y - chh * 0.70; G.runner.texture = RA.rider[R.cheerT > 0 ? 1 : 0]; G.runner.scale.set(rk); G.runner.rotation = Math.sin((R.t || 0) * 11) * 0.015; G.runner.position.set(rx, seatY + (1 - 0.58) * rd[2] * rk); }
@@ -986,7 +1000,7 @@
     R.kick = Math.max(0, (R.kick || 0) - dt * 2);
     var et = (cb >= 3 ? Math.min(0.55, 0.12 + cb * 0.04) : 0) + (gold ? 0.22 : 0); G.edge.alpha += (et * (1 + R.kick * 0.7) - G.edge.alpha) * Math.min(1, dt * 5);
     G.goldG.alpha += ((gold ? 0.6 : 0) - G.goldG.alpha) * Math.min(1, dt * 2.5);
-    var stA = R.stormOn ? Math.max(0, Math.min(1, (R.storm - 0.15) / 0.85)) : 0; G.storm.width = w; G.storm.height = h * (0.45 + 0.5 * stA); G.storm.y = h - G.storm.height; G.storm.alpha += (stA * 0.92 - G.storm.alpha) * Math.min(1, dt * 3);
+    var stA = R.stormOn ? Math.max(0, Math.min(1, (R.storm - 0.15) / 0.85)) : 0; G.storm.width = w; G.storm.height = h * (0.45 + 0.5 * stA); G.storm.y = h - G.storm.height; G.storm.alpha += (stA * 0.92 - G.storm.alpha) * Math.min(1, dt * 3); if (AU.wind) AU.wind(R.paused || R.ended ? 0 : Math.max(0.12, stA));
     if (!reduce && stA > 0.35 && dt && Math.random() < dt * 22 * stA) { var sxd = Math.random() < 0.5 ? -0.05 * w : 1.05 * w; G.P.add({ tex: TX.dust || TX.spark, x: sxd, y: h * (0.55 + Math.random() * 0.45), vx: (sxd < 0 ? 1 : -1) * (500 + Math.random() * 500), vy: -60 - Math.random() * 80, s0: 0.8, s1: 2.6, a: 0.35 * stA, life: 1.1 }); }
     /* gates and their choices (kept readable: never smaller than a set size, spread apart when far) */
     R.gates.forEach(function (g) { placeGate(g, dt); });
