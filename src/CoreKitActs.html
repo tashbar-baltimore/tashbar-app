@@ -1180,17 +1180,20 @@
     var trail = ''; for (var i = 0; i < at; i++) trail += s3Globe(g, s3GlLeg(R[i][0], R[i + 1][0]), false);   /* the legs he sailed: one bright line */
     if (trail) h += '<path class="s3g-trail" d="' + trail + '" fill="none" pointer-events="none"/>';
     var nx = at < R.length - 1 ? R[at + 1][0] : '';
-    s3GlPlaces(d).forEach(function (k) { var p = g.at(k), see = p[2] > 0.5, n = -1;   /* a dot is a target only on the front of the globe, away from its edge */
+    var pls = s3GlPlaces(d).filter(function (k) { return k !== nx; }).concat(nx ? [nx] : []), pos = {};   /* the next stop is drawn last: where two dots are close, it is the one on top */
+    pls.forEach(function (k) { pos[k] = g.at(k); });
+    pls.forEach(function (k) { var p = pos[k], see = p[2] > 0.5, n = -1, rr = 24;   /* a dot is a target only on the front of the globe, away from its edge */
+      pls.forEach(function (o) { var q = pos[o]; if (o !== k && q[2] > 0.5) rr = Math.min(rr, Math.max(23, Math.sqrt((p[0] - q[0]) * (p[0] - q[0]) + (p[1] - q[1]) * (p[1] - q[1])) / 2)); });   /* close dots share the room between them */
       for (var j = 1; j <= at; j++) if (R[j][0] === k) n = j;
       var cls = 's3g-pl' + (k === home ? ' home' : '') + (n > 0 || (k === home && at === 0) ? ' lit' : '') + (s.sel === k ? ' glow' : '') + (s.bad === k ? ' s3-bad' : '') + (c.hint && k === nx ? ' hint' : '') + (see ? '' : ' s3-back');
       h += '<g class="' + cls + '" transform="translate(' + s3F(p[0]) + ' ' + s3F(p[1]) + ')" data-obk="face" data-k="' + k + '" data-part="' + k + '" role="button" tabindex="' + (see ? 0 : -1) + '" aria-label="' + E(S3_GLP[k][2]) + '">' +
-        '<circle r="24" fill="transparent"/><circle class="s3g-dot" r="' + (k === home ? 9 : 7) + '"/>' + (n > 0 && k !== home ? '<text class="s3g-n" text-anchor="middle" y="-13">' + n + '</text>' : '') + '</g>'; });
+        '<circle r="' + s3F(rr) + '" fill="transparent"/><circle class="s3g-dot" r="' + (k === home ? 9 : 7) + '"/>' + (n > 0 && k !== home ? '<text class="s3g-n" text-anchor="middle" y="-13">' + n + '</text>' : '') + '</g>'; });
     var sp = g.at(R[at][0]); if (sp[2] > 0.12) h += '<g class="s3g-ship" pointer-events="none" transform="translate(' + s3F(sp[0]) + ' ' + s3F(sp[1] - 4) + ')"><path d="M-11 -2h22l-4 7h-14z"/><path d="M-1 -2v-14l9 10h-9z" class="sail"/></g>';   /* the ship, where it is now */
     return h; }
   function s3GlNext(d, s) { var R = d.route, at = s.at || 0; return at < R.length - 1 ? 'Sail west to *' + S3_GLP[R[at + 1][0]][2] + '*.' : ''; }
   S3.globe = function (d, s, c) { var z = s3Size(d), sh = s.inShown || { rx: s.rx, ry: s.ry }; s.inC = c;
     var svg = '<svg class="s3i s3g" data-s3i width="' + z.w + '" height="' + z.h + '" viewBox="' + (-z.w / 2) + ' ' + (-z.h / 2) + ' ' + z.w + ' ' + z.h + '" style="margin-left:' + (-z.w / 2) + 'px;margin-top:' + (-z.h / 2) + 'px" role="group" aria-label="The globe">' + s3GlDraw(d, s, c, sh.rx, sh.ry) + '</svg>';
-    return s3Stage(d, s, svg, 'The globe, with the ship’s stops', c, '', d.route[0][1] + ' ' + s3GlNext(d, s)); };
+    return s3Stage(d, s, svg, 'The globe, with the ship’s stops', c, '', (s.at ? '' : d.route[0][1] + ' ') + s3GlNext(d, s)); };   /* after a wrong tap: only where to sail next */
   S3.globeTap = function (d, s, a, k) { if (a !== 'face' || !S3_GLP[k] || s3GlPlaces(d).indexOf(k) < 0) return; var R = d.route, at = s.at || 0, nm = function (x) { return S3_GLP[x][2]; };
     if (at >= R.length - 1) return; var want = R[at + 1][0];
     if (k === want) { s.at = at + 1; s.sel = k; var ln = R[at + 1][1]; speakIt(S(ln).replace(/\*/g, ''));
@@ -1286,7 +1289,7 @@
       if (d.model === 'box') return d.task === 'faces' ? 'Tap a face. Then turn the box and find its twin.' : 'Open the box flat. Then find the twin.';
       if (d.model === 'volume') return 'Build a box of ' + d.v + ' cubes.';
       return 'Build ' + d.n + ' with hundreds, tens and ones.'; },
-    how: function (d) { if (d.model === 'globe') return 'Turn the globe with the arrows. Find the next stop, west of the ship. Tap its dot.';
+    how: function (d) { if (d.model === 'globe') return 'The right arrow spins the globe. West comes to you. Tap the next stop.';
       if (s3IsIn(d)) return d.task === 'explore' ? 'Turn it with the arrows. Tap Cut it open to see inside. Tap a ' + S3_IN[d.model].unit + ' and read about it.'
         : 'Start at the outside. Tap Cut it open. Then go one ' + S3_IN[d.model].unit + ' in each time.';
       if (s3IsSol(d)) return d.task === 'faces' ? 'A face is a flat side. Turn it to see the hidden faces.' + (S3_FACT[d.model] && S3_FACT[d.model].curved ? ' A curved side is not a face.' : '')

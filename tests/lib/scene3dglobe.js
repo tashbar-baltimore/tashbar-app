@@ -49,7 +49,7 @@ module.exports = async function (pg) {
         if (!out.did['turn' + innerWidth]) { const s = k.s, ry0 = s.ry; const b = app.querySelector('[data-obk=turn][data-k=l]'); if (!b) return tag + ': no turn arrow'; b.click(); await sleep(700);
           if (k.s.ry === ry0) return tag + ': the left arrow does not turn the globe'; const b2 = app.querySelector('[data-obk=turn][data-k=r]'); b2.click(); await sleep(700); out.did['turn' + innerWidth] = 1; out.did.turn = 1; }
         return ''; };
-      const finger = (d, s, k, tag) => { const sp = T.spot(app, d, s, k); if (!sp || !sp.front) return '';
+      const finger = (d, s, k, tag) => { const sp = T.spot(app, d, s, k); if (!sp || !sp.front) return tag + ': ' + k + ' is not at the front to tap';
         const el = app.querySelector('.s3g-pl[data-k="' + k + '"]'); if (!el) return tag + ': no dot for ' + k; const b = el.getBoundingClientRect();
         if (Math.min(b.width, b.height) < 44) return tag + ': the ' + k + ' dot target is under 44 px (' + Math.round(b.width) + ' x ' + Math.round(b.height) + ')';
         for (const [dx, dy] of [[0, 0], [0, 14], [14, 0]]) { const hit = document.elementFromPoint(sp.x + dx, sp.y + dy), h = hit && hit.closest && hit.closest('[data-part]');
@@ -65,8 +65,13 @@ module.exports = async function (pg) {
           const st = p.ob.stage;
           if (st === 'do' || st === 'your' || (st === 'learn' && p.ob.kit)) { const k = p.ob.kit, d = k.acts[k.i], key = st + k.i, s0 = k.s;
             if (d.type === 'scene3d' && key !== last) { last = key; await sleep(300); const e = await look(k, 'globe'); if (e) return e; }
-            if (d.type === 'scene3d' && !s0.over) { const nx = d.route[(s0.at || 0) + 1][0]; const f = finger(d, s0, nx, 'globe'); if (f) return f;
-              const sp = T.spot(app, d, s0, nx); if (sp && !sp.front) out.did.round = 1; }   /* a stop at the back: he turns the globe to reach it */
+            if (d.type === 'scene3d' && !s0.over && !(st === 'your' && !wrongs[key] && (s0.at || 0) >= 1)) { const nx = d.route[(s0.at || 0) + 1][0];
+              /* he turns the globe with the arrows only: the right arrow brings the west to him, up and down tip it; every stop must come to the front */
+              let clicks = 0; for (; clicks < 16; clicks++) { const sp = T.spot(app, d, k.s, nx); if (sp && sp.front) break; const f = T.globe(d).face(nx), dry = ((f.ry - k.s.ry) % 360 + 540) % 360 - 180;
+                const dir = Math.abs(dry) > 25 ? 'r' : k.s.rx < f.rx - 16 ? 'd' : k.s.rx > f.rx + 16 ? 'u' : 'r';
+                const b = app.querySelector('[data-obk=turn][data-k=' + dir + ']'); if (!b) return 'globe: no ' + dir + ' arrow'; b.click(); await sleep(620); }
+              if (clicks >= 16) return 'globe: the arrows never bring ' + nx + ' to the front'; if (clicks) out.did.round = 1;
+              const f = finger(d, k.s, nx, 'globe'); if (f) return f; if (nx === d.route[0][0]) out.did.home = 1; }
             const can = d.type === 'scene3d' && st === 'your' && !s0.over && !wrongs[key] && (s0.at || 0) >= 1 && d.route[(s0.at || 0) + 2] && d.route[(s0.at || 0) + 2][0] !== d.route[0][0];
             const m0 = s0.misses, at0 = s0.at || 0, a = step(can); if (/^no |unknown/.test(a)) return st + ' ' + (k.i + 1) + ' (' + d.type + '): ' + a;
             if (can) { wrongs[key] = 1; await sleep(10); if (s0.misses !== m0 + 1) return 'globe: the wrong tap was not a miss';
@@ -92,7 +97,7 @@ module.exports = async function (pg) {
     } finally { if (ss) ss.speak = realSpeak; }
   }, [require('./onebite.js').obkStep.toString(), MAG]).catch(e => ({ bad: ['crashed: ' + String(e).slice(0, 300)], did: {} }));
   r.bad.forEach(b => fails.push('scene3d globe: ' + b));
-  if (!r.bad.length) { const missing = ['turn', 'finger', 'round', 'miss', 'trail', 'done'].filter(k => !r.did[k]); if (missing.length) fails.push('scene3d globe: never checked: ' + missing.join(', ')); }
+  if (!r.bad.length) { const missing = ['turn', 'finger', 'round', 'home', 'miss', 'trail', 'done'].filter(k => !r.did[k]); if (missing.length) fails.push('scene3d globe: never checked: ' + missing.join(', ')); }
   if (!fails.length) oks.push('scene3d globe (KIT-WISHLIST 29): Magellan’s route sails west on every leg, at sea, round the world once; he turns the globe and taps each stop to "mastered"; a stop too far teaches; every dot a 44 px target under his finger; home comes back from the east; bad data refused by name');
   return { fails, oks };
 };
