@@ -1,6 +1,6 @@
 {
  "note": "Round 2 lessons already live on 2026-11-30 that broke the version 4.3 and 4.4 rules (tests/lib/obquality.js). Each is excused only from the rules listed for it. This list may only shrink: fix a lesson, take it off. Never add to it.",
- "frozen": 230,
+ "frozen": 218,
  "lessons": {
   "MATH.OPS.L03.01": [
    "realpic",
@@ -8,9 +8,7 @@
    "panel"
   ],
   "MATH.OPS.L05.02": [
-   "bigmoment",
-   "slotcap",
-   "panel"
+   "bigmoment"
   ],
   "MATH.FRAC.L05.01": [
    "short",
@@ -51,7 +49,6 @@
    "songrepeat"
   ],
   "MATH.MEAS.L03.03": [
-   "realpic",
    "panel"
   ],
   "MATH.NUM.L03.01": [
@@ -99,7 +96,6 @@
    "realpic"
   ],
   "MATH.OPS.L04.04": [
-   "realpic",
    "slotcap"
   ],
   "MATH.OPS.L04.05": [
@@ -308,10 +304,6 @@
   "MATH.ALG.L05.01": [
    "realpic"
   ],
-  "MATH.OPS.L05.04": [
-   "realpic",
-   "panel"
-  ],
   "MATH.PV.L05.02": [
    "realpic",
    "orgmix"
@@ -365,17 +357,14 @@
    "writemake"
   ],
   "READ.COMP.L06.06": [
-   "realpic",
    "panel"
   ],
   "READ.COMP.L06.07": [
-   "realpic",
    "bigmoment",
    "slotcap",
    "panel"
   ],
   "READ.COMP.L06.08": [
-   "realpic",
    "bigmoment",
    "slotcap",
    "panel"
@@ -385,17 +374,14 @@
    "panel"
   ],
   "READ.FLU.L06.01": [
-   "realpic",
    "bigmoment",
    "panel"
   ],
   "READ.COMP.L05.10": [
-   "realpic",
    "bigmoment",
    "slotcap"
   ],
   "READ.COMP.L05.11": [
-   "realpic",
    "bigmoment",
    "slotcap"
   ],
@@ -426,20 +412,14 @@
    "slotcap"
   ],
   "READ.LIT.L05.03": [
-   "realpic",
    "bigmoment",
    "slotcap",
    "panel"
   ],
-  "READ.LIT.L05.04": [
-   "realpic"
-  ],
   "READ.LIT.L05.05": [
-   "realpic",
    "bigmoment"
   ],
   "READ.LIT.L05.06": [
-   "realpic",
    "slotcap"
   ],
   "READ.LIT.L06.07": [
@@ -491,27 +471,15 @@
   "READ.LIT.L06.30": [
    "slotcap"
   ],
-  "READ.LIT.L06.31": [
-   "panel"
-  ],
   "READ.LIT.L06.32": [
    "slotcap",
-   "panel"
-  ],
-  "READ.LIT.L06.33": [
    "panel"
   ],
   "READ.LIT.L06.34": [
    "slotcap"
   ],
-  "READ.LIT.L06.35": [
-   "panel"
-  ],
   "READ.LIT.L06.36": [
    "slotcap",
-   "panel"
-  ],
-  "READ.LIT.L06.37": [
    "panel"
   ],
   "READ.LIT.L06.38": [
@@ -525,9 +493,6 @@
   "READ.LIT.L06.40": [
    "bigmoment",
    "slotcap",
-   "panel"
-  ],
-  "READ.LIT.L06.41": [
    "panel"
   ],
   "READ.PHON.L03.04": [
@@ -715,18 +680,12 @@
   "READ.FLU.L03.08": [
    "panel"
   ],
-  "READ.FLU.L03.14": [
-   "realpic"
-  ],
   "READ.FLU.L03.09": [
    "slotcap"
   ],
   "READ.FLU.L03.15": [
    "bigmoment",
    "slotcap"
-  ],
-  "READ.FLU.L03.12": [
-   "panel"
   ],
   "READ.FLU.L03.10": [
    "slotcap"
@@ -1175,10 +1134,6 @@
    "slotcap",
    "panel"
   ],
-  "WRIT.PARA.L05.07": [
-   "bigmoment",
-   "panel"
-  ],
   "WRIT.PARA.L05.08": [
    "bigmoment",
    "slotcap",
@@ -1200,16 +1155,10 @@
    "bigmoment",
    "slotcap"
   ],
-  "WRIT.ESSAY.L05.01": [
-   "realpic",
-   "bigmoment",
-   "slotcap"
-  ],
   "WRIT.ESSAY.L06.05": [
    "slotcap"
   ],
   "WRIT.ESSAY.L05.02": [
-   "realpic",
    "bigmoment",
    "slotcap"
   ],
@@ -1218,7 +1167,6 @@
    "slotcap"
   ],
   "WRIT.ESSAY.L05.03": [
-   "realpic",
    "bigmoment",
    "slotcap",
    "panel"

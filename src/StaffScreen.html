@@ -116,7 +116,8 @@ const money=c=>(c<0?'-':'')+'$'+(Math.abs(c)/100).toFixed(2).replace(/\B(?=(\d{3
 function sess(v){ try{ if(v===undefined) return JSON.parse(sessionStorage.getItem('tl-session')||'null'); v===null?sessionStorage.removeItem('tl-session'):sessionStorage.setItem('tl-session',JSON.stringify(v)); }catch(e){ return null; } }
 function seen(k,v){ try{ if(v) localStorage.setItem('sg-'+k,'1'); return localStorage.getItem('sg-'+k)==='1'; }catch(e){ return !!v; } }
 let tt; function toast(m){ let t=$('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>{t.hidden=true;},3000); }
-const nm=id=>((S.d&&S.d.names[id])||[id,''])[0];
+/* D7 item 3 (plain words): a lesson's name, never its code; names not in S.d.names come from the staff catalog (S.d.cat.list) */
+let NMC=null, NMF=null; const nm=id=>{ const n=S.d&&S.d.names[id]; if(n) return n[0]; const C=S.d&&S.d.cat; if(C&&C!==NMC){ NMC=C; NMF={}; Object.keys(C.list||{}).forEach(k=>(C.list[k]||[]).forEach(x=>{ if(x&&x[0]&&x[1]&&!NMF[x[0]]) NMF[x[0]]=x[1]; })); } return (NMF&&NMF[id])||id; };
 const subjName=k=>k==='LK'?'Limudei Kodesh':((S.d.subjects.find(s=>s[0]===k))||[k,k])[1];
 const boy=id=>S.d.boys.find(b=>b.id===id);
 const homeUrl=()=>S.d&&S.d.appUrl?S.d.appUrl:'';
@@ -225,7 +226,7 @@ function mapPage(){ const C=CAT(), keys=S.d.subjects.map(s=>s[0]);
     return `<details class="ml"><summary><span class="lt">Level ${l}</span><span class="lg">${esc(lvlName(k,l))}</span><span class="lb"><i style="width:${pct}%"></i></span><span class="ln">${b}/${it.length}</span></summary>${inBox(k,l,null)}</details>`; }).join('')}</div>`; }).join('');
  return pageWrap('Curriculum map',h); }
 function cellHTML(b,k){ const c=b.cells[k], sel=S.open&&S.open.id===b.id&&S.open.k===k;
- const P=prog(c), line1=c.level?`Level ${c.level}${P.all?` · ${P.done}/${P.all}`:''}`:'Not placed', line2=c.now?nm(c.now):(c.level&&P.all?'All ready skills done':'');
+ const P=prog(c), line1=c.level?`Level ${c.level}${P.all?` · ${P.done}/${P.all}`:''}`:'No level yet', line2=c.now?nm(c.now):(c.level&&P.all?'All ready skills done':'');
  return `<td><button class="sq ${c.status}${sel?' sel':''}" data-act="sq" data-id="${esc(b.id)}" data-k="${k}" aria-label="${esc(b.name)}, ${esc(subjName(k))}: ${STAT[c.status]}${c.dot?', stuck today':''}. ${esc(line1)}. ${esc(line2)}">${c.dot?'<i class="dot" aria-hidden="true"></i>':''}<b>${esc(line1)}</b>${line2?`<span>${esc(line2)}</span>`:''}${P.all?`<span class="pr" aria-hidden="true"><i style="width:${Math.round(P.done/P.all*100)}%"></i></span>`:''}${pfAsm(b,k)}</button></td>`; }
 /* PATHFINDER: status dot (grey not started, amber in progress, green core done / complete; red ring = alert) and the assessed level next to the current one */
 const PFT={none:'Not started',going:'In progress',core:'Core done',complete:'Complete'};
@@ -239,7 +240,7 @@ function hintHTML(){ if(seen('hint1')) return '';
  return `<div class="hint"><div><span>Tap a square to change a student’s work. Tap their name to see all their subjects.</span><button data-act="hintok">OK</button></div></div>`; }
 function sqPanel(){ const b=boy(S.open.id); if(!b) return ''; const k=S.open.k, c=b.cells[k], path=(k==='MATH'||k==='READ'), P=prog(c);
  const lv=levelsOf(k), nums=lv.length?lv:[1,2,3,4,5,6,7,8,9], view=S.open.view||c.level||nums[0];
- let body=`<p class="curr">${esc(CAT().curr[k]||'')}</p><div class="facts"><div><small>Where they are</small>${c.level?`Level ${c.level}${lvlName(k,c.level)?' · '+esc(lvlName(k,c.level)):''}`:'Not placed yet'}</div>`;
+ let body=`<p class="curr">${esc(CAT().curr[k]||'')}</p><div class="facts"><div><small>Where they are</small>${c.level?`Level ${c.level}${lvlName(k,c.level)?' · '+esc(lvlName(k,c.level)):''}`:'No level yet'}</div>`;
  if(c.level&&P.all) body+=`<div><small>Progress in this level</small>${P.done} of ${P.all} mastered · ${P.ready} lesson${P.ready===1?'':'s'} ready to play</div>`;
  if(path&&c.level){ body+=`<div><small>On now</small>${c.now?`${esc(nm(c.now))} <small style="display:inline">· ${esc(strandOf(k,c.now))}</small>`:'Every ready skill at their place is done'}</div><div><small>Next</small>${c.next?esc(nm(c.next)):'—'}</div>`; }
  body+=`<div><small>How it is going</small>${STAT[c.status]}${c.dot?' · stuck today':''}</div></div>`;
@@ -256,7 +257,7 @@ function sqPanel(){ const b=boy(S.open.id); if(!b) return ''; const k=S.open.k, 
  return `<div class="shade" data-act="close"></div><aside class="drawer" role="dialog" aria-label="${esc(b.name)}, ${esc(subjName(k))}"><div class="dh"><h2>${esc(b.name)}<br><span style="font-size:16px;color:var(--soft)">${esc(subjName(k))}</span></h2><button class="x" data-act="close" aria-label="Close">×</button></div>${body}<div class="err" role="alert">${esc(S.err)}</div></aside>`; }
 function cardPanel(){ const b=boy(S.card); if(!b) return '';
  let h=`<p class="curr">Tap a subject to see what is inside their level and to change their work.</p><div class="card">${S.d.subjects.map(s=>{ const k=s[0], c=b.cells[k], sw={green:'g',yellow:'y',red:'r',gray:'gr'}[c.status], P=prog(c), pct=P.all?Math.round(P.done/P.all*100):0;
-   return `<button class="subj" data-act="sq" data-id="${esc(b.id)}" data-k="${k}"><i class="sw ${sw}" aria-hidden="true"></i><span class="t"><b>${esc(s[1])}</b><small>${esc(CAT().curr[k]||'')}</small></span><span class="lvb">${c.level?'Level '+c.level:'Not placed'}<small>${esc(lvlName(k,c.level))}</small></span>${c.now?`<span class="nw"><small>On now:</small> <b>${esc(nm(c.now))}</b> <small>· ${esc(strandOf(k,c.now))}${P.all?` · ${P.done} of ${P.all} done in this level`:''}${c.dot?' · stuck today':''}</small></span>`:c.level&&P.all?`<span class="nw"><small>${P.done} of ${P.all} done in this level</small></span>`:''}${P.all?`<span class="pbar" aria-hidden="true"><i style="width:${pct}%"></i></span>`:''}</button>`; }).join('')}</div>`;
+   return `<button class="subj" data-act="sq" data-id="${esc(b.id)}" data-k="${k}"><i class="sw ${sw}" aria-hidden="true"></i><span class="t"><b>${esc(s[1])}</b><small>${esc(CAT().curr[k]||'')}</small></span><span class="lvb">${c.level?'Level '+c.level:'No level yet'}<small>${esc(lvlName(k,c.level))}</small></span>${c.now?`<span class="nw"><small>On now:</small> <b>${esc(nm(c.now))}</b> <small>· ${esc(strandOf(k,c.now))}${P.all?` · ${P.done} of ${P.all} done in this level`:''}${c.dot?' · stuck today':''}</small></span>`:c.level&&P.all?`<span class="nw"><small>${P.done} of ${P.all} done in this level</small></span>`:''}${P.all?`<span class="pbar" aria-hidden="true"><i style="width:${pct}%"></i></span>`:''}</button>`; }).join('')}</div>`;
  if(S.d.head){ const m=S.money;
   h+=`<div class="sec"><h3>Fix points</h3>${!m?'<p style="color:var(--soft)">Loading…</p>':`<div class="bal">${money(m.balanceCents)}</div>
   <div class="f"><label>Amount to add (use a minus sign to take away)<input id="fx-amt" inputmode="decimal" placeholder="e.g. 5.00 or -5.00" autocomplete="off"></label>
