@@ -1,0 +1,125 @@
+<script>
+/* U_G6_LANG_MECH.html: Grade 6 mechanics, LANG.MECH.L07 (Round 2): extra information with commas, dashes and parentheses (.01), spelling patterns with reasons (.02).
+   Built by https://claude.ai/code/session_01Ranvkmy5psGMsrkjXpFFHv. Plan: docs/lesson-redesign/plans/G6-LANG.MECH.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .01 Extra info (L.6.2a): set off extra information with commas, dashes or parentheses. The yeshiva's Sukkos newsletter. */
+  L('LANG.MECH.L07.01', {
+    band: 'M68', style: 'case', pic: '🌿',
+    today: 'Set off extra information with commas, dashes or parentheses',
+    why: 'The marks tell the reader which words are extra.',
+    hook: { kind: 'puzzle', pic: '🌿',
+      t: 'A: "Our sukkah the biggest on the block is ready." B: "Our sukkah, the biggest on the block, is ready."',
+      q: 'Which line is easier to read?',
+      o: ['Line A', 'Line B'],
+      pay: 'Line B! The *commas* fence off the *extra* part.' },
+    learn: [
+      { t: '*Extra info* can come out, and the sentence still works.',
+        act: { type: 'dictation', q: 'Listen to the newsletter line about Yehuda. Build it with its fence of commas.', hear: 'Yehuda, the tallest boy in class, held the lulav.',
+          w: ['Yehuda,', 'the', 'tallest', 'boy', 'in', 'class,', 'held', 'the', 'lulav.'], extra: ['Yehuda', 'class'],
+          say: 'Listen. Build the line with commas around the extra part.',
+          how: ['Find the part you could take out.', 'Like this: "Avi, my cousin, came." My cousin is extra.'] } },
+      { t: 'Three tools. *Commas* are calm. *Dashes* are loud. *Parentheses* are quiet.',
+        m: { type: 'tiles', w: ['Avi, my cousin, came.', 'The prize — a bike! — was mine.', 'The siyum (see page 3) was long.'], hi: [1] } },
+      { t: '*Teach it back*: how do you spot extra words?',
+        act: { type: 'write', q: 'Your friend asks how to tell if words are extra. Teach him the test.', what: 'sentence', sentence: false,
+          keys: [{ w: ['take', 'remove', 'cover', 'out', 'without', 'drop', 'leave', 'cross', 'skip', 'delete', 'ignore', 'hide'], neg: false, tip: 'Say what to do with the part first.' }, { w: ['works', 'work', 'sense', 'still', 'fine', 'complete', 'whole', 'same', 'sentence'], neg: false, tip: 'Then say what to check: does the sentence still work?' }],
+          caps: false, min: 5, max: 30, model: 'Take the part out. If the sentence still works, the part is extra.',
+          say: 'Write the test for a friend in your own words.',
+          how: ['First: what do you do with the words?', 'Then: what do you check? Like this: "Read what is left."'] } }
+    ],
+    play: [
+      { type: 'sort', q: 'Doniel\'s newsletter lines have gaps around the extra part. Which marks fit each line?', bins: ['Commas', 'Dashes', 'Parentheses'],
+        cards: [['Rabbi Stein _ our menahel _ spoke first.', 0], ['The siyum _ it ended at midnight! _ was amazing.', 1], ['The recipe _ see page 4 _ is from Bubby.', 2], ['Shmuel _ my chavrusa _ brought the cake.', 0], ['The guest _ a real sofer! _ came to class.', 1], ['The map _ see page 6 _ shows our route.', 2]],
+        say: 'Sort each line to the marks that fit its extra part.',
+        how: ['Read the extra part. Is it a calm fact, a shout, or a side note?', 'Like this: "The bus _ wow, so fast! _ left" shouts: dashes.'] },
+      { type: 'edit', q: 'Fix the newsletter marks. "Our rebbi" is a calm fact. The page note is a quiet side note.',
+        t: 'Rabbi Gold our rebbi hung the lights. The schach see page 2 came from the park.',
+        fix: [{ at: 'Gold', to: 'Gold,', o: ['Gold —', 'Gold ('], why: 'Our rebbi is a calm fact: commas.' },
+          { at: 'rebbi', to: 'rebbi,', o: ['rebbi —', 'rebbi)'], why: 'Close the fence with the same mark: a comma.' },
+          { at: 'see', to: '(see', o: ['— see', ', see'], why: 'A page note is a quiet side note: parentheses.' },
+          { at: '2', to: '2)', o: ['2 —', '2,'], why: 'Close with the same mark: a parenthesis.' }],
+        say: 'Find each extra part. Put the fence on both sides.',
+        how: ['Find words you could take out.', 'Put a mark before them and after them. Like this: "Dov, my friend, sang."'] },
+      { type: 'voice', q: 'Read Doniel\'s finished newsletter aloud. Pause at commas. Speak softly in parentheses.', focus: 'marks',
+        text: 'Rabbi Gold, our rebbi, hung the lights. The schach (see page two) came from the park. Shmuel, my chavrusa, brought the cake.',
+        say: 'Read the newsletter aloud, two times, the way the marks say.',
+        how: ['Listen to the reader first.', 'Like this: at a comma, a short pause; in parentheses, a softer voice.'], tell: 'Your voice followed the marks!' }
+    ],
+    done: 'Extra words get a fence: calm commas, loud dashes, quiet parentheses.'
+  });
+
+  /* .02 Spell it right (L.6.2b): ie / ei, doubling before -ing, soft c and g before -ous. Bubby's letter. */
+  L('LANG.MECH.L07.02', {
+    band: 'M68', style: 'levels', pic: '💌',
+    today: 'Spell with three patterns that have reasons',
+    why: 'Bubby will read your letter. Spelling with reasons gets it right.',
+    hook: { kind: 'challenge', pic: '💌',
+      t: 'Spell the word that means "get": rec _ _ ve.',
+      q: 'Is it i then e, or e then i?',
+      pay: 'After *c*, it is *ei*: receive. Spelling has *reasons*.' },
+    learn: [
+      { t: '*i before e, except after c*.',
+        act: { type: 'sort', q: 'Four words from Bubby\'s letter, with two letters missing', bins: ['ie', 'ei'],
+          cards: [['f _ _ ld (a grassy place)', 0], ['rec _ _ ve (to get)', 1], ['bel _ _ ve (to think it is true)', 0], ['c _ _ ling (the top of a room)', 1]],
+          say: 'Sort each word: ie or ei.',
+          how: ['Look at the letter before the gap. Is it c?', 'Like this: dec _ _ ve: after c, so ei.'] } },
+      { t: '*Rule breakers*: learn these by heart.',
+        m: { type: 'tiles', w: ['their', 'seize', 'either', 'neighbor'], hi: [1] } },
+      { who: { q: 'Explain becomes explaining. Who is right?',
+        o: [['Yaakov', 'explainning: the beat is last'], ['Ezra', 'explaining: two vowels before n']], a: 1,
+        why: 'Two *vowels* (a, i) before the n: no double.' } },
+      { t: '*Double* only if: beat last, one vowel, one consonant. *Teach it back*.',
+        m: { type: 'tiles', w: ['be-GIN: beat last', 'i + n: one vowel, one consonant', 'beginning'], hi: [2] },
+        act: { type: 'write', q: 'Begin becomes beginning. Open becomes opening. Teach a friend why.', what: 'sentence', sentence: false,
+          keys: [{ w: ['beat', 'stress', 'loud', 'louder', 'accent', 'strong', 'stressed'], neg: false, tip: 'Say where the beat falls in the word.' }, { w: ['last', 'end', 'final', 'second'], neg: false, tip: 'Say where the beat must be: at the end.' }, { w: ['double', 'doubles', 'twice', 'two'], neg: false, tip: 'Say when the last letter doubles.' }],
+          traps: [{ w: ['always double', 'double always'], tip: 'Not always. Only when the beat is last, with one vowel and one consonant.' }],
+          caps: false, min: 6, max: 30, model: 'Double the last letter when the beat is last, after one vowel.',
+          say: 'Write the doubling rule for a friend.',
+          how: ['Clap the words: be-GIN, O-pen.', 'Then say when the last letter doubles.'] } },
+      { t: '*Soft g* keeps its *e* before -ous or -able.',
+        m: { type: 'tiles', w: ['manage + able', '= manageable', '(the e keeps the g soft)'], hi: [1] } }
+    ],
+    play: [
+      { type: 'dictation', q: 'Level 1: your letter to Bubby starts with the trip. Listen and build it.', hear: 'We are planning our trip, and I am forgetting nothing.',
+        w: ['We', 'are', 'planning', 'our', 'trip,', 'and', 'I', 'am', 'forgetting', 'nothing.'], extra: ['planing', 'forgeting'],
+        say: 'Listen. Build the line with the right spellings.',
+        how: ['Plan has one beat, one vowel, one consonant: double.', 'Like this: for-GET: beat last, so forgetting.'] },
+      { type: 'edit', q: 'Level 2: your draft to Bubby has five spelling mistakes.',
+        t: 'I recieved your package. Our nieghbor helped me open it. I am gardenning with Zeidy. We are begining a new sefer. The mess was unmanagable.',
+        fix: [{ at: 'recieved', to: 'received', o: ['receved', 'reiceved'], why: 'After c, it is ei.' },
+          { at: 'nieghbor', to: 'neighbor', o: ['naybor', 'niebor'], why: 'Neighbor is a rule breaker: ei.' },
+          { at: 'gardenning', to: 'gardening', o: ['gardenin', 'gardining'], why: 'GAR-den: the beat is first, so no double.' },
+          { at: 'begining', to: 'beginning', o: ['begginning', 'beginnig'], why: 'be-GIN: beat last. Double the n.' },
+          { at: 'unmanagable', to: 'unmanageable', o: ['unmannageable', 'unmanagible'], why: 'Keep the e so the g stays soft.' }],
+        say: 'Find each misspelled word in your draft. Pick the fix.',
+        how: ['Check each word against the three patterns.', 'Like this: "decieve" breaks after c: deceive.'] },
+      { type: 'write', q: 'Level 3: tell Bubby the new zman starts soon. Use two words: one means "think it is true". One is begin + ing.', what: 'sentence',
+        keys: [{ w: ['believe', 'believed'], neg: false, tip: 'Use the word believe.' }, { w: ['beginning'], neg: false, tip: 'Use the word beginning.' }],
+        traps: [{ w: ['beleive', 'beleived', 'begining', 'beggining'], tip: 'Check the spelling: believe (ie), beginning (double n).' }],
+        caps: true, min: 5, max: 20, model: 'I believe the summer is beginning soon.',
+        say: 'Write a line for Bubby with both words.',
+        how: ['The think-it-is-true word: is there a c before the ie or ei?', 'Begin + ing: beat last, one vowel, one consonant?'] }
+    ],
+    done: 'Spelling has reasons: ei after c, double for a last beat, keep e for soft g.'
+  });
+
+  /* How to do it boxes for every check question: they show the way and never name the answer (src/AnswerGuard.html). */
+  HOW('LANG.MECH.L07.01', {
+    'Which sentence about Doniel sets off the extra part correctly?': 'Find the extra words: the part you could take out.\nA fence needs a mark on BOTH sides of the extra part.\nLike this: "Avi, my cousin, came" has a comma before and after.',
+    'Which part could you take out? my favorite Yom Tov, or Sukkos is coming?': 'Cover each part and read what is left.\nIf the sentence still works without it, that part is extra.\nLike this: "Avi, my cousin, came": cover my cousin, and Avi came still works.',
+    'Which marks make the extra part loud and exciting? Dashes, or parentheses?': 'Think of how each mark sounds.\nOne is a quiet whisper on the side. One makes the reader stop and notice.\nLike this: a page note sounds like a whisper.' });
+  HOW('LANG.MECH.L07.02', {
+    'Which word breaks the "i before e, except after c" rule?': 'Read each word. Is there a c right before the ie or ei?\nCheck if each word follows the rule. One does not.\nLike this: seize has ei with no c: a rule breaker.',
+    '"Benny is ___ his Bubby on Sunday." Which spelling is right?': 'Clap the word visit. Where is the beat?\nOnly double when the beat is at the end and one vowel sits before one consonant.\nLike this: OP-en becomes opening, with one n.',
+    '"Telling the truth was a ___ thing to do." Which spelling is right?': 'Start with the base word: courage.\nWhat keeps the g soft when you add -ous?\nLike this: outrage + ous keeps its e: outrageous.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
