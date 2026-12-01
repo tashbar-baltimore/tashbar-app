@@ -144,15 +144,17 @@ body.st-theme-gold{background:linear-gradient(160deg,#FEF3C7,#E9C46A 50%,#B08968
 @media (prefers-reduced-motion:reduce){.stpet,.st-frame-fire,.st-frame-rainbow{animation:none}}`; document.head.appendChild(s); } }catch(e){}
 
 /* ---------- sounds (small, made here; no files) ---------- */
+/* 2026-12-01 sound everywhere: register, printer, stamp and hooray try the shared library (TLK.sfx) first; the made-here sound is the fallback. The bought duck and drum sounds stay as they are. */
+const LX=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
 let AC=null; function ac(){ try{ if(typeof SND!=='undefined'&&SND&&SND.on===false) return null; AC=AC||new (window.AudioContext||window.webkitAudioContext)(); return AC; }catch(e){ return null; } }
 function tone(f,w,d,v,type){ const c=ac(); if(!c) return; const t=c.currentTime+w, o=c.createOscillator(), g=c.createGain(); o.type=type||'triangle'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||.12,t+.01); g.gain.exponentialRampToValueAtTime(.0008,t+d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+d+.05); }
 function noise(w,d,v,hz){ const c=ac(); if(!c) return; const t=c.currentTime+w, len=Math.floor(c.sampleRate*d), b=c.createBuffer(1,len,c.sampleRate), x=b.getChannelData(0); for(let k=0;k<len;k++) x[k]=(Math.random()*2-1)*Math.pow(1-k/len,2); const n=c.createBufferSource(); n.buffer=b; const f=c.createBiquadFilter(); f.type='highpass'; f.frequency.value=hz||2000; const g=c.createGain(); g.gain.value=v||.3; n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); }
 function quack(){ const c=ac(); if(!c) return; const t=c.currentTime, o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter(); o.type='sawtooth'; o.frequency.setValueAtTime(620,t); o.frequency.exponentialRampToValueAtTime(330,t+.18); f.type='bandpass'; f.frequency.value=1100; f.Q.value=3; g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.3,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.22); o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.25); }
 function drum(){ tone(110,0,.18,.35,'sine'); tone(160,.12,.16,.3,'sine'); noise(.24,.35,.25,4000); }
-function register(){ noise(0,.06,.35,1500); tone(1760,.06,.5,.12,'sine'); tone(2637,.12,.6,.1,'sine'); tone(3520,.2,.7,.08,'sine'); }
-function printer(n){ for(let k=0;k<n;k++) noise(k*.06,.04,.12,3000); }
-function thunk(){ tone(90,0,.25,.4,'sine'); noise(0,.08,.25,600); }
-function hooray(){ [[523,0],[659,.1],[784,.2],[1047,.32],[1319,.46],[1568,.6]].forEach(([f,w])=>{ tone(f,w,.45,.12,'triangle'); }); }
+function register(){ if(LX('coin')) return; noise(0,.06,.35,1500); tone(1760,.06,.5,.12,'sine'); tone(2637,.12,.6,.1,'sine'); tone(3520,.2,.7,.08,'sine'); }
+function printer(n){ if(LX('tick',{v:.7})) return; for(let k=0;k<n;k++) noise(k*.06,.04,.12,3000); }
+function thunk(){ if(LX('thunk')) return; tone(90,0,.25,.4,'sine'); noise(0,.08,.25,600); }
+function hooray(){ if(LX('done')) return; [[523,0],[659,.1],[784,.2],[1047,.32],[1319,.46],[1568,.6]].forEach(([f,w])=>{ tone(f,w,.45,.12,'triangle'); }); }
 
 /* ---------- flying money ---------- */
 function bills(){ return ST().wear&&ST().wear.coins==='gold-coins'?['🪙','🪙','💰','🥇']:['💵','💵','💵','💰']; }
@@ -315,7 +317,7 @@ function spendShow(x,amt){ const box=document.querySelector('.stconf .cb'), [tx,
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-st]'); if(!b) return; const a=b.dataset.st;
   if(a==='close'){ closeStore(); return; }
-  if(a==='open'){ e.preventDefault(); T.tab=b.dataset.t||T.tab||'fun'; openStore(true); return; }
+  if(a==='open'){ e.preventDefault(); T.tab=b.dataset.t||T.tab||'fun'; LX('enter'); openStore(true); return; }
   if(a==='tab'){ T.tab=b.dataset.t; T.err=''; draw(); return; }
   if(a==='buy'){ T.confirm={id:b.dataset.id}; draw(); return; }
   if(a==='yes'){ buy(T.confirm.id); return; }
@@ -359,10 +361,10 @@ render=function(){ const out=_r.apply(this,arguments); try{
 
 /* upgrades in play: buddy cheers, silly sounds, star trail */
 const _p3=window.p3Ans;
-window.p3Ans=function(p,it,ok){ try{ if(ok){ const w=ST().wear||{};
-  if(w.combo==='bonus-combo'&&p&&p.combo>0&&p.combo%3===0) setTimeout(fireworks,250);
+window.p3Ans=function(p,it,ok){ try{ if(ok){ const w=ST().wear||{}, calm=!!(window.tlCalm&&window.tlCalm());   /* COINS OFF THE LESSON (OneBite.html): no fireworks or pet over the lesson; the sounds stay */
+  if(w.combo==='bonus-combo'&&p&&p.combo>0&&p.combo%3===0&&!calm) setTimeout(fireworks,250);
   if(w.sound==='sound-duck') setTimeout(quack,140); if(w.sound==='sound-drum') setTimeout(drum,140);
-  const pet=w.pet&&item(w.pet); if(pet&&!rmo()){ const q=document.querySelector('.qcard'); const [x,y]=q?[q.getBoundingClientRect().right-40,q.getBoundingClientRect().top+10]:[innerWidth-90,120]; const e=document.createElement('i'); e.className='stpop'; e.textContent=pet.emoji; e.style.left=x+'px'; e.style.top=y+'px'; document.body.appendChild(e); e.animate([{transform:'translateY(30px) scale(.4)',opacity:0},{transform:'translateY(-20px) scale(1.2) rotate(-10deg)',opacity:1,offset:.4},{transform:'translateY(0) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>e.remove(); }
+  const pet=w.pet&&item(w.pet); if(pet&&!rmo()&&!calm){ const q=document.querySelector('.qcard'); const [x,y]=q?[q.getBoundingClientRect().right-40,q.getBoundingClientRect().top+10]:[innerWidth-90,120]; const e=document.createElement('i'); e.className='stpop'; e.textContent=pet.emoji; e.style.left=x+'px'; e.style.top=y+'px'; document.body.appendChild(e); e.animate([{transform:'translateY(30px) scale(.4)',opacity:0},{transform:'translateY(-20px) scale(1.2) rotate(-10deg)',opacity:1,offset:.4},{transform:'translateY(0) scale(1)',opacity:0}],{duration:1100}).onfinish=()=>e.remove(); }
 } }catch(e){} return _p3?_p3.apply(this,arguments):undefined; };
 /* ---------- 8. FUN SHOP 2 ---------- */
 const hasIt=id=>owned(id)||((ST().owned||[]).indexOf(id)>=0);

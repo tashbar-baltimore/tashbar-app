@@ -6,7 +6,10 @@
      2. in the Holocaust lesson, three right answers in a row (the real answer path: right sound, money show, sky vault, Olam Haba, store
         add-ons, cheers) plus confetti, a burst and the combo bonus show NOTHING on screen for 1.8 s, the cheer stays calm, the green check shows;
      3. its Done screen is calm: no LEVEL CLEAR!, no stars;
-     4. the lesson next to it (SS.JHIST.L08.03, not quiet) still gets the normal show (FIRST TRY!), so this test can see a show when there is one.
+     2b. and no "ching" (the coin sound) either: a quiet lesson is fully quiet;
+     4. the lesson next to it (SS.JHIST.L08.03, not quiet) still gets the normal reward, so this test can see one when there is one: since
+        "coins off the lesson" (HoS 2026-12-01, tests/lib/calmcoins.js) that is the ching and the money meter going up during the lesson,
+        and the coins raining into the meter on its Done screen.
    SOLEMN (HoS 2026-12-01: "The Holocaust lesson should move everything off the screen and should go into like a darker mode, and a quiet mode"):
      5. the Holocaust lesson is solemn (solemn:true), the Crusades lesson is NOT (quiet only), the control lesson is not;
      6. on every kind of screen the Holocaust lesson shows (Today, Ready, Watch me, each With me / Your turn activity, a Show me question after a
@@ -41,6 +44,7 @@ const run = pg => pg.evaluate(async ({ QUIET, LOUD }) => {
     const checks = p.items.map((it, i) => i).filter(i => p.items[i].t === 'mc' && p.items[i].correct != null);
     if (checks.length < 3) { bad(id + ': fewer than 3 tap questions to answer'); return out; }
     p.ob.stage = 'q'; let calm = true, check = true;
+    const S0 = SND.coin; let chings = 0; SND.coin = function () { chings++; return S0 && S0.apply(this, arguments); };
     const watching = watch(1800);
     for (const i of checks.slice(0, 3)) { p.i = i; p.fb = null; p.sel = null; p.tries = 0; p.cool = 0; p.shownAt = 0; render(); await sleep(20);
       answer(p.items[i].correct); await sleep(30);
@@ -50,7 +54,8 @@ const run = pg => pg.evaluate(async ({ QUIET, LOUD }) => {
       await sleep(260); }
     try { confetti(); } catch (e) {} try { burst(document.querySelector('#app') || document.body, ['#E0AE4F'], 20); } catch (e) {} try { if (window.tlComboBonus) tlComboBonus(5); } catch (e) {}
     try { TLMS.win({ x: 300, y: 300, first: true }); } catch (e) {}
-    const w = await watching;
+    const w = await watching; SND.coin = S0;
+    if (chings) bad(id + ': the coin sound played ' + chings + ' time(s) in a quiet lesson (it is fully quiet)');
     if (w.pieces.length) bad(id + ': a celebration showed in quiet mode: ' + w.pieces.join(', '));
     if (w.words) bad(id + ': "' + w.words + '" showed in quiet mode');
     if (!calm) bad(id + ': the cheer was not calm (want "Correct." or the like, never "On fire!")');
@@ -65,9 +70,12 @@ const run = pg => pg.evaluate(async ({ QUIET, LOUD }) => {
     A.view = 'hub'; A.res = null; render(); startMission(worldOf(LOUD), LOUD, 'skill'); await sleep(80); OB.quietSync();
     if (window.tlQuiet() || document.body.classList.contains('tl-quiet')) bad(LOUD + ': quiet mode is on in a lesson that is not quiet');
     if (hpWas && !window.HP_FX) bad(LOUD + ': the home and lesson shows (HP_FX) did not come back after the quiet lesson');
-    await sleep(300); TLMS.miss(); TLMS.win({ x: innerWidth / 2, y: innerHeight / 2, first: true });
-    const w2 = await watch(900);
-    if (!/FIRST TRY/i.test(w2.words) && !w2.pieces.filter(k => k !== '#tlms').length) bad(LOUD + ': no show at all in a normal lesson (this test could not see a show, so it proves nothing)');
+    await sleep(300); const S1 = SND.coin; let ch2 = 0; SND.coin = function () { ch2++; return S1 && S1.apply(this, arguments); };
+    const pile0 = TLMS.state.coins + TLMS.state.stars; TLMS.miss(); TLMS.win({ x: innerWidth / 2, y: innerHeight / 2, first: true }); await sleep(200); SND.coin = S1;
+    if (!ch2 || !(TLMS.state.coins + TLMS.state.stars > pile0)) bad(LOUD + ': no ching and no money meter going up in a normal lesson (this test could not see a reward, so it proves nothing)');
+    OB.res = { id: LOUD, bite: ONE_BITE[LOUD], live: true }; A.res = { id: LOUD, kind: 'skill', outcome: 'mastered', payout: [], stars: 3, right: 3 }; A.view = 'result'; render(); OB.quietSync();
+    const w2 = await watch(1500);
+    if (!w2.pieces.filter(k => k !== '#tlms').length) bad(LOUD + ': no show on the Done screen of a normal lesson (the celebration moved to Done)');
   } catch (e) { bad('crashed: ' + String(e && e.stack || e).slice(0, 240)); }
   finally { window.OB_LIVE = prev; A.play = null; A.res = null; A.overlay = null; A.view = 'hub'; try { render(); OB.quietSync(); } catch (e) {} }
   return out;
