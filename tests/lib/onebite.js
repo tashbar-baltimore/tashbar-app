@@ -141,6 +141,12 @@ function obkStep(wrong) {
         if (d.task === 'explore') { const pt = Object.keys(d.parts).find(x => !s.seen[x]); return click(q('[data-part="' + pt + '"]')) ? 'part' : 'no part ' + pt; }
         if (w && q('.s3-sf[data-k=side]')) return tap('face', 'side');
         const fk = [...app.querySelectorAll('.s3-sf[data-part=face], .s3-sf[data-part=base]')].map(e => e.dataset.k).find(x => !s.lit[x]); return tap('face', fk); }
+      if (d.model === 'globe') {   /* the globe (KIT-WISHLIST line 29): turn the globe to the next stop, tap its dot (a wrong try: the stop after it) */
+        const R = d.route, at = s.at || 0, nx = R[at + 1] && R[at + 1][0], far = R[at + 2] && R[at + 2][0] !== R[0][0] ? R[at + 2][0] : '';
+        if (!nx) return 'globe: no next stop';
+        const k = w && far ? far : nx, sp = OBK.types.scene3d.spot(app, d, s, k);
+        if (sp && !sp.front) { const f = OBK.types.scene3d.globe(d).face(k); s.rx = f.rx; s.ry = f.ry; if (s.inDraw) s.inDraw(); }   /* he turns the globe until the stop faces him */
+        return tap('face', k); }
       if (OBK.types.scene3d.inside && OBK.types.scene3d.inside(d)) {   /* see inside (KIT-WISHLIST line 4b): the outside first, Cut it open, then the layers inward (a wrong try: one too deep) */
         const O = OBK.types.scene3d.inside(d).order, nx = d.task === 'explore' ? O.find(x => d.parts[x] && !s.seen[x]) : O[s.found.length];
         if (nx !== O[0] && !s.cut) return tap('open');

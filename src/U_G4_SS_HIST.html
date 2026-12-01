@@ -49,7 +49,13 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { type: 'sort', story: 'Saba: "Columbus sailed with three ships, across one ocean, then home. Magellan himself died on the way. His crew sailed on, all the way home."', bins: ['Columbus', 'Magellan’s ships'],
         cards: [['1492', 0], ['three ships', 0], ['across one ocean, then home', 0], ['1519', 1], ['five ships', 1], ['all the way around the world', 1]],
         say: 'Sort each card to its explorer.', how: ['Check the years on your timeline.', 'Which trip went all the way around?'],
-        why: { q: 'Why do we say Magellan’s *ships*, not Magellan?', o: ['Magellan died on the way. His crew came home.', 'Magellan stayed home in Spain.', 'The ships sailed with nobody on them.'], a: 'Magellan died on the way. His crew came home.' } }],
+        why: { q: 'Why do we say Magellan’s *ships*, not Magellan?', o: ['Magellan died on the way. His crew came home.', 'Magellan stayed home in Spain.', 'The ships sailed with nobody on them.'], a: 'Magellan died on the way. His crew came home.' } },
+      { type: 'scene3d', model: 'globe', task: 'route',   /* the real round world (KIT-WISHLIST 29): west all the way, and home comes back from the east */
+        story: 'Saba: "Magellan’s ships sailed west from Spain. They never turned back. In 1522, one ship came home."',
+        route: [['spain', 'Magellan’s five ships left *Spain* in 1519.'], ['canary', 'They stopped at the *Canary Islands* for water.'], ['brazil', 'They crossed the ocean to *Brazil*.'],
+          ['strait', 'They found a way past *South America*.'], ['guam', 'They crossed the huge Pacific to *Guam*.'], ['philippines', 'Magellan died in the *Philippines*. His crew sailed on.'],
+          ['cape', 'One ship sailed round the tip of *Africa*.'], ['spain', 'In 1522, one ship came home to *Spain*.']],
+        say: 'Follow Magellan’s ships west around the globe.', how: ['Turn the globe with the arrows.', 'Find the next stop west of the ship. Tap it.'] }],
     done: 'In *1492*, Columbus sailed west. Spain forced the Jews out.' });
 
   /* ---------- .02 The Drive to Boston (mission: the family drive to Cousin Dovi's chasuna) ---------- */

@@ -193,6 +193,7 @@ async function page(pg, rep) {
   try { const sm = await require('./showmefirst.js')(pg); sm.fails.forEach(f => fails.push(f)); sm.oks.forEach(o => oks.push(o)); } catch (e) { fail('Show me first crashed: ' + String(e).slice(0, 200)); }
   try { const cs = await require('./calmshow.js')(pg); cs.fails.forEach(f => fails.push(f)); cs.oks.forEach(o => oks.push(o)); } catch (e) { fail('Calm celebrations crashed: ' + String(e).slice(0, 200)); }
   try { const hf = await require('./howfold.js')(pg); hf.fails.forEach(f => fails.push(f)); hf.oks.forEach(o => oks.push(o)); } catch (e) { fail('Phone How to do it fold crashed: ' + String(e).slice(0, 200)); }
+  try { const sz = pg.viewportSize(); for (const [w, h] of [[390, 844], [1366, 768]]) { await pg.setViewportSize({ width: w, height: h }); const gl = await require('./scene3dglobe.js')(pg); gl.fails.forEach(f => fails.push((w < 600 ? '390px: ' : '') + f)); if (w > 600) gl.oks.forEach(o => oks.push(o)); } if (sz) await pg.setViewportSize(sz); } catch (e) { fail('scene3d globe crashed: ' + String(e).slice(0, 200)); }   /* KIT-WISHLIST line 29, kit-2 */
   if (!fails.length) oks.push('core skills (page): ' + got.mine.length + ' core lesson(s) loaded, no clash' + (notYet.length ? '; listed, no lesson yet (hidden from boys): ' + notYet.length : ''));
   return { fails, oks };
 }
