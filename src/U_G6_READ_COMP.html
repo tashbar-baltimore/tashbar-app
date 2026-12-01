@@ -12,7 +12,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- READ.COMP.L07.01 Prove It (case: Dovid and Saba's new aron kodesh) ---------- */
   var ARON = 'Paragraph 1: Saba carved a new aron kodesh. Paragraph 2: He carved every evening for eight months. Paragraph 3: The shul made a kiddush.';
-  L('READ.COMP.L07.01', { style: 'case', band: 'M68', pic: '🔍', today: 'Prove a claim with the exact sentence',
+  L('READ.COMP.L07.01', { flow: 'case', style: 'case', band: 'M68', pic: '🔍', today: 'Prove a claim with the exact sentence',
     why: 'A claim with no proof is only a guess.',
     hook: { kind: 'mystery', pic: '🔍',
       m: { type: 'photo', id: 'old-shul-interior-wooden-benches', file: 'old-shul-interior-wooden-benches.webp', w: 1024, h: 561, alt: 'Inside an old shul: rows of wooden benches, white pillars and a balcony all around', cap: 'The shul gets a new aron kodesh' },
@@ -54,7 +54,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
 
   /* ---------- READ.COMP.L07.05 Said or Hinted? (discover: Ari waits for Zeidy) ---------- */
   var ARI = 'Ari looked out the window ten times. He set two plates by Zeidy’s chair. When a taxi stopped outside, he raced out in his socks.';
-  L('READ.COMP.L07.05', { style: 'discover', band: 'M68', pic: '🪟', today: 'Tell what is said outright from what is hinted',
+  L('READ.COMP.L07.05', { flow: 'discover', style: 'discover', band: 'M68', pic: '🪟', today: 'Tell what is said outright from what is hinted',
     why: 'The best part of a story is often what it never says.',
     hook: { kind: 'secret', pic: '🪟',
       m: { type: 'photo', id: 'empty-armchair-by-window', file: 'empty-armchair-by-window.webp', w: 896, h: 960, alt: 'An empty wooden armchair by a sunny window', cap: 'Ari’s seat by the window' },
@@ -91,9 +91,10 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: { q: 'Why not "The text says that"?', o: ['Those words are not in the text', 'The text has no clues', 'Benny never practiced'], a: 'Those words are not in the text' } }],
     done: '*Said outright*: the words are there. *Inferred*: clues hint it.' });
 
+  var AVI2 = 'Avi came home at five. He passed the kitchen without a word. His cocoa sat untouched. A note from his rebbe stuck out of his bag. At his desk, he reread one Mishnah line. He skipped supper.';
   /* ---------- READ.COMP.L07.06 Clue + What I Know (workshop: Avi's cold cocoa) ---------- */
 var AVI = 'Avi walked past Ima\'s kugel without a word. His cocoa sat full and cold. His rebbe\'s note said, "Know the mishnah by Thursday." Through the door, Eli heard him reread one line.';
-  L('READ.COMP.L07.06', { style: 'workshop', flow: 'workshop', band: 'M68', pic: '☕', today: 'Build an inference: a clue plus what you know',
+  L('READ.COMP.L07.06', { flow: 'workshop', style: 'workshop', flow: 'workshop', band: 'M68', pic: '☕', today: 'Build an inference: a clue plus what you know',
     why: 'Good readers figure out what the author leaves unsaid.',
     hook: { kind: 'predict', pic: '☕',
       m: { type: 'photo', id: 'hot-cocoa-glass-mug', file: 'hot-cocoa-glass-mug.webp', w: 1100, h: 733, alt: 'A glass mug of cocoa with pieces of chocolate next to it', cap: 'Avi’s cocoa, still full' },
@@ -103,34 +104,39 @@ var AVI = 'Avi walked past Ima\'s kugel without a word. His cocoa sat full and c
     learn: [
       { t: 'An *inference* is a clue plus what I know. Teach it back to a chavrusa.',
         m: { type: 'tiles', w: ['Clue: from the text', 'What I know: from my life', 'Inference: what I figure out'] } },
-      { t: 'Every inference rests on a *clue* in the text.',
-        act: { type: 'evidence', q: 'Inference: Avi was just outside in the rain. Tap the clue that shows it.',
-          p: ['Avi’s boots are muddy, and his jacket drips.', 'Avi has two brothers.', 'Avi likes cocoa.', 'It is a Tuesday.'], a: 0, look: 'a clue about outside and rain',
-          say: 'Tap the clue that leads to the inference.', how: ['Picture a boy who just came in from the rain.', 'Find the line that shows that boy.', 'Like this: "wet hair" shows rain; "blue hat" does not.'] } }],
+      { t: 'A *clue* leads to an inference.',
+        act: { type: 'combine', story: 'Avi’s cocoa is full and cold. He did not touch it.',
+          a: 'Avi’s cocoa is full and cold', b: 'something is bothering him.', o: ['so', 'but', 'or'], j: 'so',
+          r: 'Avi’s cocoa is full and cold, so something is bothering him.',
+          say: 'Join the clue to the inference.', how: ['Does the clue lead to the inference?', 'Like this: "The road is wet, so it rained."', 'Pick the word for a result.'] } }],
     play: [
-      { type: 'storymap', story: AVI,
-        slots: ['The clue', 'What I know', 'The inference'],
-        cards: ['His cocoa sat full and cold.', 'Upset boys often skip treats.', 'Avi is upset about something.'], extra: ['Avi does not like cocoa.'],
-        say: 'Put each part of the inference in its box.', how: ['The clue is a line from the story.', 'What I know is true for any boy.', 'Like this: clue "wet hair", I know "rain makes hair wet", so "he was outside".'],
-        why: { q: 'Why is "Avi does not like cocoa" weak?', o: ['It does not fit every clue', 'It is said in the story', 'It is what I know'], a: 'It does not fit every clue' } },
-      { type: 'edit', story: AVI,
-        t: 'Avi skipped the kugel because he was full. He left his cocoa because he hates cocoa. He reread one line because he was bored.',
-        fix: [{ at: 'full', to: 'worried', o: ['hungry', 'excited'], why: 'A hungry boy eats. An excited boy talks. Avi said nothing.' },
-          { at: 'hates', to: 'had his mind on the mishnah', o: ['spilled', 'wanted more'], why: 'The cup is full. He did not spill or finish it.' },
-          { at: 'bored', to: 'practicing for Thursday', o: ['done', 'lost his book'], why: 'The note says Thursday. He keeps reading, so he is not done.' }],
-        say: 'Fix Mendy\'s three inferences so each fits the clues.', how: ['Read one inference.', 'Test it against the clues in the story.', 'Like this: "he was done" fails, because he keeps rereading.'],
-        why: { q: 'What makes an inference strong?', o: ['It fits the clues', 'It is about food', 'It is the first idea'], a: 'It fits the clues' } },
-      { type: 'combine', story: AVI,
-        a: 'Avi is worried about Thursday', b: 'of his rebbe\'s note.', o: ['because', 'but', 'or'], j: 'because',
-        r: 'Avi is worried about Thursday because of his rebbe\'s note.',
-        say: 'Join the inference to its clue.', how: ['Find the part you figured out.', 'Find the part the story told you.', 'Like this: Dovi is late because of the snow.'],
-        why: { q: 'Which part is the clue from the story?', o: ['His rebbe\'s note', 'Avi is worried about Thursday', 'Worried boys often read'], a: 'His rebbe\'s note' } }],
+      { type: 'findall', story: AVI2,
+        grid: ['Avi came home at five.', 'He passed the kitchen without a word.', 'His cocoa sat untouched.', 'A note from his rebbe stuck out of his bag.', 'At his desk, he reread one Mishnah line.', 'He skipped supper.'],
+        find: ['A note from his rebbe stuck out of his bag.', 'At his desk, he reread one Mishnah line.'], findSay: 'clue about what is bothering him',
+        say: 'Tap the 2 clues about what is bothering Avi.', how: ['Some clues show how he feels. Two show why.', 'Look for what he is reading and holding.'],
+        why: { q: 'Why do those two clues go together?', o: ['Both point to the Mishnah', 'Both are about supper', 'Neither is a clue'], a: 'Both point to the Mishnah' } },
+      { type: 'storymap', story: AVI2, slots: ['The clue', 'What I know', 'The inference'],
+        cards: ['He reread one Mishnah line.', 'Rereading one line means it is hard.', 'Avi is worried about the Mishnah.'], extra: ['Avi does not like his rebbe.'],
+        say: 'Build one inference from the passage.', how: ['The clue is in the passage.', 'What you know is from your own life.'],
+        why: { q: 'Why is "Avi does not like his rebbe" weak?', o: ['It does not fit every clue', 'It has a clue in the passage', 'It is said outright'], a: 'It does not fit every clue' } },
+      { type: 'write', story: AVI2, q: 'Write two inferences about Avi. Tie each one to its clue.', what: 'answer',
+        keys: [{ w: ['upset', 'worried', 'sad', 'nervous', 'scared', 'unhappy', 'bothered'], tip: 'Say how Avi feels.' },
+          { w: ['cocoa', 'supper', 'kitchen', 'note', 'Mishnah', 'reread', 'line', 'word'], tip: 'Name the clue from the passage.' }],
+        min: 10, max: 40, model: 'Avi is upset, because his cocoa sat untouched. He is worried about the Mishnah, because he reread one line.',
+        say: 'Write two inferences, each with its clue.', how: ['Pick a clue from the passage.', 'Say what it shows, then: because, and the clue.'] },
+      { type: 'edit', story: AVI2 + ' Mendy wrote three inferences. All three are weak.',
+        t: 'Avi is sleepy. He hates cocoa. He forgot his Mishnah homework.',
+        fix: [{ at: 'sleepy.', to: 'upset.', o: ['hungry.'], why: 'He passed the kitchen without a word: he is upset.' },
+          { at: 'hates', to: 'is too upset for', o: ['loves'], why: 'An untouched cocoa fits a boy who is upset.' },
+          { at: 'forgot', to: 'is worried about', o: ['finished'], why: 'He reread one line: he is worried, not forgetful.' }],
+        say: 'Fix the three weak inferences in Mendy’s note.', how: ['Test each one against every clue.', 'Like this: "Avi was outside" fits the muddy boots.', 'Swap in an inference that fits them all.'],
+        why: { q: 'What makes an inference strong?', o: ['It fits every clue', 'It is the longest one', 'It uses big words'], a: 'It fits every clue' } }],
     done: '*Clue* + *what I know* = *inference*. A strong one fits every clue.' });
 
   /* ---------- READ.COMP.L07.07 The Best Quote (levels: Gavriel and the puzzle; Menachem and the bench) ---------- */
   var GAV = 'Gavriel helped little Shlomo with a 500-piece puzzle. Shlomo dropped a box of pieces. Gavriel calmly picked them up. For an hour, Gavriel tried each piece slowly until it fit. He checked each piece twice.';
   var BENCH = 'The broken bench stood by the shul door. Menachem worked from Maariv until midnight and told no one. When the gabbai thanked him, he said, "It was nothing."';
-  L('READ.COMP.L07.07', { style: 'levels', band: 'M68', pic: '🧩', today: 'Pick the quote that proves the whole claim',
+  L('READ.COMP.L07.07', { flow: 'levels', style: 'levels', band: 'M68', pic: '🧩', today: 'Pick the quote that proves the whole claim',
     why: 'Half a proof leaves half a claim unproven.',
     hook: { kind: 'compare', pic: '🧩',
       m: { type: 'photo', id: 'empty-classroom-desks', file: 'empty-classroom-desks.webp', w: 1100, h: 785, alt: 'An empty classroom with rows of desks and chairs facing the board', cap: 'The classroom where Gavriel and Shlomo did the puzzle' },
@@ -168,7 +174,7 @@ var AVI = 'Avi walked past Ima\'s kugel without a word. His cocoa sat full and c
 
   /* ---------- READ.COMP.L07.08 Read It Again, Closer (immersive: Tatty gives Dovi the old siddur) ---------- */
   var SIDDUR = 'Rain tapped the window. Tatty took the old siddur from the shelf. He wiped the cover slowly with his sleeve. He put it in Dovi’s hands and kept his own hand on top. "It was my Zeidy’s," he said. "Now it davens with you."';
-  L('READ.COMP.L07.08', { style: 'immersive', band: 'M68', pic: '📖', today: 'Reread one part closely to find what it shows',
+  L('READ.COMP.L07.08', { flow: 'immersive', style: 'immersive', band: 'M68', pic: '📖', today: 'Reread one part closely to find what it shows',
     why: 'A second read catches what a quick read missed.',
     hook: { kind: 'notice', pic: '📖',
       m: { type: 'photo', id: 'raindrops-on-window-glass', file: 'raindrops-on-window-glass.webp', w: 1100, h: 733, alt: 'Raindrops running down a window on a rainy day', cap: 'Rain on the window, the night Tatty gave Dovi a gift' },
