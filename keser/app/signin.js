@@ -9,7 +9,8 @@
 const $ = id => document.getElementById(id);
 const PRACTICE = '1234', OWN = 4, TEACHER = 6, GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8'];
 const S = { mode: 'in', code: '', first: '', grade: '', house: '', tries: 0, open: false, busy: false };
-const HOUSES = [['torah', 'Keser Torah', '#6E1428'], ['malchus', 'Keser Malchus', '#1E3F8F'], ['kehuna', 'Keser Kehuna', '#155E3C']];
+/* the house names in Hebrew with nekudos (M. Heinemann 2026-11-30) */
+const HOUSES = [['torah', 'Keser Torah', '#6E1428', 'כֶּתֶר תּוֹרָה'], ['malchus', 'Keser Malchus', '#1E3F8F', 'כֶּתֶר מַלְכוּת'], ['kehuna', 'Keser Kehuna', '#155E3C', 'כֶּתֶר כְּהֻנָּה']];
 const keys = $('keys');
 
 /* A CHIME FOR EVERY NUMBER (M. Heinemann 2026-11-30: "put sound in for when I put in my code ... for each different number to be like a different chime").
@@ -41,8 +42,8 @@ const sound = {
 GRADES.forEach(g => { const b = document.createElement('button'); b.type = 'button'; b.textContent = g; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', g === 'K' ? 'Kindergarten' : 'Grade ' + g);
   b.onclick = () => { S.grade = g; [...$('grades').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); bell(NOTE[g === 'K' ? '1' : g] || 0, 0, 0.05); }; $('grades').appendChild(b); });
 
-HOUSES.forEach(([k, n, c], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.h = k; b.style.setProperty('--c', c); b.setAttribute('aria-pressed', 'false');
-  b.innerHTML = '<small>Keser</small>' + n.replace('Keser ', ''); b.setAttribute('aria-label', n);
+HOUSES.forEach(([k, n, c, he], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.h = k; b.style.setProperty('--c', c); b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<span lang="he" dir="rtl">' + he + '</span>'; b.setAttribute('aria-label', n);
   b.onclick = () => { S.house = k; [...$('houses').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); bell([0, 4, 7][i] + 12, 0, 0.06); }; $('houses').appendChild(b); });
 const need = () => S.mode === 'teacher' ? TEACHER : OWN;
 const say = (m, bad) => { $('msg').textContent = m || ''; $('msg').classList.toggle('bad', !!bad); };

@@ -21,7 +21,7 @@ h1{ margin:0; font-size:clamp(36px,6vw,84px); line-height:1; }
 .house{ position:relative; border-radius:clamp(16px,2vw,28px); padding:clamp(8px,1.2vw,18px); background:var(--c); box-shadow:inset 0 0 0 2px rgba(246,227,176,.6), 0 20px 50px rgba(0,0,0,.45); transition:transform .6s ease; }
 .house img{ width:100%; height:clamp(110px,34vh,460px); object-fit:cover; object-position:center 30%; border-radius:clamp(10px,1.2vw,18px); display:block; box-shadow:0 8px 20px rgba(0,0,0,.4); }
 .house b{ display:block; margin-top:clamp(6px,1.2vh,14px); font:800 clamp(40px,7vw,110px)/1 var(--serif); color:var(--gold1); text-shadow:0 0 18px rgba(246,227,176,.5); }
-.house span{ display:block; margin-top:4px; font-size:clamp(14px,1.8vw,26px); font-weight:800; letter-spacing:.04em; }
+.house span{ display:block; margin-top:4px; font:700 clamp(18px,2.4vw,34px)/1.2 "Frank Ruhl Libre","David","Times New Roman",serif; }
 .house.lead{ transform:translateY(-14px); box-shadow:0 0 0 4px var(--gold1), 0 0 40px rgba(246,227,176,.6), 0 20px 50px rgba(0,0,0,.45); }
 .house.lead::before{ content:""; position:absolute; left:50%; top:clamp(-56px,-5vw,-30px); width:clamp(50px,6vw,96px); aspect-ratio:4/3; transform:translateX(-50%); background:url(/pics/keser-logo-mark.webp) center/contain no-repeat; filter:drop-shadow(0 0 14px rgba(246,227,176,.95)); animation:bob 2.6s ease-in-out infinite; }
 .house.up b{ animation:pop .9s ease; }
@@ -47,9 +47,9 @@ h1{ margin:0; font-size:clamp(36px,6vw,84px); line-height:1; }
 <script>
 (function () {
   var API = window.KESER_API || 'https://api-q26c275eaa-uk.a.run.app';
-  var H = [['torah', 'Keser Torah', '#6E1428', 'keser-keter-torah'], ['malchus', 'Keser Malchus', '#1E3F8F', 'keser-keter-malchut'], ['kehuna', 'Keser Kehuna', '#155E3C', 'keser-keter-kehuna']];
+  var H = [['torah', 'כֶּתֶר תּוֹרָה', '#6E1428', 'keser-keter-torah'], ['malchus', 'כֶּתֶר מַלְכוּת', '#1E3F8F', 'keser-keter-malchut'], ['kehuna', 'כֶּתֶר כְּהֻנָּה', '#155E3C', 'keser-keter-kehuna']];   /* Hebrew with nekudos (M. Heinemann 2026-11-30) */
   var box = document.getElementById('houses'), last = null;
-  box.innerHTML = H.map(function (h) { return '<div class="house" data-h="' + h[0] + '" style="--c:' + h[2] + '"><img src="/pics/' + h[3] + '.webp" alt=""><b>–</b><span>' + h[1] + '</span></div>'; }).join('');
+  box.innerHTML = H.map(function (h) { return '<div class="house" data-h="' + h[0] + '" style="--c:' + h[2] + '"><img src="/pics/' + h[3] + '.webp" alt=""><b>–</b><span lang="he" dir="rtl">' + h[1] + '</span></div>'; }).join('');
   function show(pts) { var top = Math.max(pts.torah || 0, pts.malchus || 0, pts.kehuna || 0);
     H.forEach(function (h) { var el = box.querySelector('[data-h="' + h[0] + '"]'), n = pts[h[0]] || 0;
       el.querySelector('b').textContent = n.toLocaleString('en-US'); el.classList.toggle('lead', top > 0 && n === top);

@@ -40,7 +40,7 @@ body.in .hud{ opacity:0; pointer-events:none; transform:translateY(20px); }
 #board .house{ position:relative; border-radius:18px; padding:12px 8px 14px; background:var(--c); box-shadow:inset 0 0 0 1.5px rgba(246,227,176,.55); }
 #board .house img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; display:block; box-shadow:0 6px 16px rgba(0,0,0,.4); }
 #board .house b{ display:block; margin-top:10px; font:800 clamp(28px,4vw,40px)/1 var(--serif); color:var(--gold1); }
-#board .house span{ display:block; margin-top:4px; font-size:13px; font-weight:700; }
+#board .house span{ display:block; margin-top:4px; font:700 17px/1.2 "Frank Ruhl Libre","David","Times New Roman",serif; }
 #board .house.lead::before{ content:""; position:absolute; left:50%; top:-22px; width:46px; height:36px; transform:translateX(-50%); background:url(/pics/keser-logo-mark.webp) center/contain no-repeat; filter:drop-shadow(0 0 10px rgba(246,227,176,.9)); }
 #board .house.mine{ box-shadow:0 0 0 3px var(--gold1), 0 0 22px rgba(246,227,176,.55); }
 #board .me{ margin:20px auto 0; max-width:460px; }
@@ -182,15 +182,15 @@ body.greeting .hud{ opacity:0; }
   var hi = document.getElementById('hi'), so = document.getElementById('signout'); hi.textContent = 'Hi, ' + me.first; hi.hidden = false; so.hidden = false;
   so.onclick = function () { K.signOut(); location.href = 'signin.html'; };
   /* her gems and the house points board */
-  var HOUSES = [['torah', 'Keser Torah', '#6E1428', 'keser-keter-torah'], ['malchus', 'Keser Malchus', '#1E3F8F', 'keser-keter-malchut'], ['kehuna', 'Keser Kehuna', '#155E3C', 'keser-keter-kehuna']];
+  var HOUSES = [['torah', 'כֶּתֶר תּוֹרָה', '#6E1428', 'keser-keter-torah'], ['malchus', 'כֶּתֶר מַלְכוּת', '#1E3F8F', 'keser-keter-malchut'], ['kehuna', 'כֶּתֶר כְּהֻנָּה', '#155E3C', 'keser-keter-kehuna']];   /* Hebrew with nekudos (M. Heinemann 2026-11-30) */
   var gb = document.getElementById('gems'), board = document.getElementById('board'), last = null;
   function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
   function load() { return K.gems().then(function (g) { last = g; document.getElementById('gemN').textContent = fmt(g.gems); gb.hidden = false; return g; }).catch(function () {}); }
   function draw(g) { var top = Math.max(g.houses.torah, g.houses.malchus, g.houses.kehuna);
     document.getElementById('bHouses').innerHTML = HOUSES.map(function (h) { var pts = g.houses[h[0]] || 0;
-      return '<div class="house' + (top > 0 && pts === top ? ' lead' : '') + (g.house === h[0] ? ' mine' : '') + '" style="--c:' + h[2] + '"><img src="/pics/' + h[3] + '.webp" alt=""><b>' + fmt(pts) + '</b><span>' + h[1] + '</span></div>'; }).join('');
+      return '<div class="house' + (top > 0 && pts === top ? ' lead' : '') + (g.house === h[0] ? ' mine' : '') + '" style="--c:' + h[2] + '"><img src="/pics/' + h[3] + '.webp" alt=""><b>' + fmt(pts) + '</b><span lang="he" dir="rtl">' + h[1] + '</span></div>'; }).join('');
     var hn = (HOUSES.filter(function (h) { return h[0] === g.house; })[0] || [])[1];
-    document.getElementById('bMe').innerHTML = 'You have <b>' + fmt(g.gems) + '</b> gems. ' + (hn ? fmt(g.toNext) + ' more to win a point for <b>' + hn + '</b>!' : 'Ask your teacher to set your house.');
+    document.getElementById('bMe').innerHTML = 'You have <b>' + fmt(g.gems) + '</b> gems. ' + (hn ? fmt(g.toNext) + ' more to win a point for <b lang="he" dir="rtl">' + hn + '</b>!' : 'Ask your teacher to set your house.');
     var bar = document.getElementById('bBar'); bar.style.width = '0'; setTimeout(function () { bar.style.width = Math.round((g.perPoint - g.toNext) / g.perPoint * 100) + '%'; }, 60); }
   var hb = document.getElementById('housebtn'); hb.hidden = false; hb.onclick = function () { gb.onclick(); };
   gb.onclick = function () { board.hidden = false; if (last) draw(last); load().then(function (g) { if (g) draw(g); }); document.getElementById('bClose').focus(); };
