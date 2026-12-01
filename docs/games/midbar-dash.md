@@ -148,6 +148,16 @@ A second fresh reviewer re-ran everything: fun 4, teaches 4, special ed 4, beaut
 - **Areas:** each world has more than one place. In a gust the screen fills with blowing sand and the next area appears behind it (only between gates; the next gate waits). Today: World 1 oasis and open dunes, World 4 dunes and oasis, World 5 springs and dunes, World 6 camp and dunes. Picture order 5 (sent) adds a second real area to every world: the date grove, the canyon narrows, the waterfall gorge, the twilight ridge, the palm stream, the road of tents; they are already in `LSET`/`AREAS` and switch on by themselves once their pictures are in `ART`.
 - **Each world's own obstacle**, drawn in code: a gap in the bridge planks (World 3), a tumbleweed rolling across the lanes (World 4), a water pool (World 5); rocks elsewhere. Obstacles now come between gates too.
 
+## For the boy who struggles: the Fix-It Tent (HoS 2026-12-01: "kids who struggle can use it as a serious opportunity to gain and regain a skill they suffer from bitterly")
+- The game remembers what he read each sound as when he missed it (Beis read as Kaf). The sounds he keeps missing (2+ misses, not yet strong) are listed on the title: "🛠️ Fix-It Tent · 3".
+- In the tent: each sound is re-taught on the tablet first; then at walking pace, with no storm, no Quick Gates and no time pressure, each is drilled three times: beside the very sound he mixes it up with (2 choices), then among 3, then the other way (hear it / name it). Help (the glowing door) comes after ONE miss here, not two.
+- A sound is fixed when he reads it right 3 times in a row: "🛠️ You fixed ב!" Its miss count and confusion are cleared.
+- After a hard run (under 60% right) the end screen invites him: "That was a hard one. The Fix-It Tent can help!"
+- With Calm run (the rebbe's switch), the re-teach after 2 misses, spacing over days, and the rebbe's view of what he keeps missing, this makes the game a real place to regain a skill, not only to practice one he has.
+
+## The camel ride (HoS 2026-12-01: "jump on a camel and ride")
+After 6 right in a row a camel runs up and he rides it for the next 6 gates: faster, smashing through rocks and obstacles (each worth light), double light on every right gate, the storm blown back. A miss ends the ride ("The camel stops to rest. Read on!"). Not in Calm run, the placement run or the Fix-It Tent. Drawn in code for now; the camel picture is ordered (order 6).
+
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).

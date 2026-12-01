@@ -26,6 +26,8 @@
     traced: 'Beautiful! Press Next.',
     lantern: 'Zeidy\u2019s lantern', water: 'water for the camp', home: 'everyone home', freedFriend: 'You freed {f}! He joins your caravan.', foundThing: 'You found {t}!', freedSound: 'You freed', scroll: 'Zeidy\u2019s scroll', missionNew: 'Free {n} new sounds and reach the next camp!', missionGo: 'Run to the next camp! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
     obGap: 'A gap in the planks! Jump it!', obTumble: 'A tumbleweed! Jump it or dodge it!', obPool: 'A water pool! Jump over it!', windT: 'A wind gust! Hold on!',
+    fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back to the tent soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
+    ride: 'Camel ride! Six right in a row!', rideEnd: 'Great riding! The camel needs a rest.', rideMiss: 'The camel stops to rest. Read on!',
     daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.', stormHit: 'The storm caught you! Shake it off!', storm1: 'A sandstorm is behind you! Read right to stay ahead!', quick: 'Quick Gate! Double light!',
     hear: 'Listen. Run through the one you hear.', hearW: 'Read it. Run through the one that says it.',
     look: 'Listen. Find it. Watch out for its look-alikes!',
@@ -169,6 +171,19 @@
   /* THE SANDSTORM behind him (HoS 2026-12-01: "where's the challenge?"): brown dust rising from the bottom and the sides */
   function stormTex() { var c = cv(128, 128), x = c.getContext('2d'), g = x.createLinearGradient(0, 128, 0, 0); g.addColorStop(0, 'rgba(120,72,30,0.95)'); g.addColorStop(0.35, 'rgba(160,104,52,0.6)'); g.addColorStop(0.75, 'rgba(190,140,80,0.12)'); g.addColorStop(1, 'rgba(190,140,80,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     ['l', 'r'].forEach(function (sd) { var h = x.createLinearGradient(sd === 'l' ? 0 : 128, 0, sd === 'l' ? 40 : 88, 0); h.addColorStop(0, 'rgba(130,80,35,0.7)'); h.addColorStop(1, 'rgba(130,80,35,0)'); x.fillStyle = h; x.fillRect(0, 0, 128, 128); }); return c; }
+  /* THE CAMEL (HoS 2026-12-01: "when you get a certain amount of right answers you can jump on a camel and ride"): seen from behind, drawn
+     in code until its pictures arrive: body, hump, a plain striped saddle blanket, galloping legs, the head held high */
+  function camelTex(ph) { G.camT = G.camT || {}; if (G.camT[ph]) return G.camT[ph]; var c = cv(256, 280), x = c.getContext('2d'), body = '#C98F52', dark = '#9A6534';
+    var leg = function (lx, up) { x.fillStyle = dark; x.beginPath(); x.roundRect ? x.roundRect(lx - 13, 165 - up, 26, 100 - (up ? 18 : 0), 12) : x.rect(lx - 13, 165 - up, 26, 100); x.fill(); x.fillStyle = '#6E4522'; x.fillRect(lx - 15, 255 - up - (up ? 18 : 0), 30, 12); };
+    leg(92, ph ? 22 : 0); leg(164, ph ? 0 : 22);
+    var bg2 = x.createRadialGradient(100, 125, 10, 128, 150, 100); bg2.addColorStop(0, '#E2AD6E'); bg2.addColorStop(0.7, body); bg2.addColorStop(1, '#8E5A2C'); x.fillStyle = bg2; x.beginPath(); x.ellipse(128, 150, 88, 54, 0, 0, Math.PI * 2); x.fill();
+    x.fillStyle = dark; x.beginPath(); x.moveTo(128, 196); x.quadraticCurveTo(122, 222, 132, 236); x.lineWidth = 6; x.strokeStyle = dark; x.stroke();
+    x.fillStyle = body; x.beginPath(); x.moveTo(112, 110); x.quadraticCurveTo(116, 40, 128, 18); x.quadraticCurveTo(142, 40, 146, 110); x.fill();
+    x.beginPath(); x.ellipse(129, 22, 17, 20, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = dark; x.beginPath(); x.ellipse(114, 16, 6, 9, -0.5, 0, Math.PI * 2); x.ellipse(144, 16, 6, 9, 0.5, 0, Math.PI * 2); x.fill();
+    var hg = x.createRadialGradient(112, 78, 6, 128, 100, 60); hg.addColorStop(0, '#EBB97C'); hg.addColorStop(1, body); x.fillStyle = hg; x.beginPath(); x.ellipse(128, 104, 54, 42, 0, Math.PI, 0); x.fill();
+    var st = ['#2E6FB0', '#F2C14E', '#C0392B', '#F2C14E', '#2E6FB0']; st.forEach(function (col, i) { x.fillStyle = col; x.fillRect(64, 104 + i * 9, 128, 9); });
+    x.fillStyle = 'rgba(255,240,210,.35)'; x.beginPath(); x.ellipse(110, 135, 50, 18, -0.3, 0, Math.PI * 2); x.fill();
+    return (G.camT[ph] = PX.Texture.from(c)); }
   function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function grad(x, y0, y1, stops) { var g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g; }
   var LOOK = {
@@ -263,7 +278,7 @@
     G.props = new PX.Container(); G.gates = new PX.Container(); G.shadow = sp(TX.shadow); G.behind = new PX.Container(); G.aura = sp(TX.glow); G.aura.blendMode = ADD; G.ring = sp(TX.ring); G.ring.blendMode = ADD;
     G.runner = sp(null, 0.5, 1); G.near = strip(); G.tabs = new PX.Container(); G.fxl = new PX.Container(); G.grade = new PX.Sprite(); G.grade.blendMode = ADD; G.goldG = new PX.Sprite(); G.goldG.blendMode = ADD; G.goldG.alpha = 0;
     G.vig = new PX.Sprite(TX.vig); G.storm = new PX.Sprite(PX.Texture.from(stormTex())); G.storm.alpha = 0; G.gust = new PX.Sprite(PX.Texture.WHITE); G.gust.tint = 0xE9C995; G.gust.alpha = 0; G.edge = new PX.Sprite(TX.vigGold); G.edge.blendMode = ADD; G.edge.alpha = 0; G.cele = new PX.Container();
-    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.friends = new PX.Container(), G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.storm, G.gust, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
+    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.friends = new PX.Container(), G.camelL = new PX.Container(), G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.storm, G.gust, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
     G.path = new LOOKS.Ground(PX, G.groundL, soft ? 96 : 64, !soft);   /* canvas: 96 thin bands, so the bridge's edges do not stair-step (fresh review 2026-11-30) */ G.P = new LOOKS.Particles(PX, G.fxl, soft ? 70 : 240); G.PB = new LOOKS.Particles(PX, G.behind, soft ? 24 : 90); G.PS = new LOOKS.Particles(PX, G.sky2, 40);
     [TX.cloud1, TX.cloud2, TX.cloud3].forEach(function (t, i) { var c = sp(t); c.k = i; G.clouds.addChild(c); }); G.pl = [];
     /* heat shimmer over the mountains (graphics chip only; never with Reduce motion) */
@@ -489,7 +504,7 @@
       '<div class="md-rays" aria-hidden="true"></div>' + motes(18) + (function () { var bn = cropUrl('dash-banner'); return bn ? '<div class="md-ban" style="background-image:url(' + bn + ')"><h1 class="md-title md-onban" data-t="Midbar Dash">Midbar Dash</h1></div>' : '<h1 class="md-title" data-t="Midbar Dash">Midbar Dash</h1>'; })() +   /* the golden banner (order 3; allowed by the HoS 2026-12-01) */
       '<div class="md-card"><p class="md-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="md-runners">' + tiles + '</div>' +
       '<div class="md-row">' + levelPills(lid) + (S.focus ? K.pill('now', 'Calm run is on') : '') + '</div>' +
-      '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (S.p.pl ? K.quiet('📜 Scroll', 'data-md="scroll"') : '') + (function () { var di = LE.dayInfo(S.p, Date.now()); return di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-md="daily"') : ''; })() + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
+      '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (S.p.pl ? K.quiet('📜 Scroll', 'data-md="scroll"') : '') + (function () { var fi = LE.fixInfo(S.p); return fi.n && ok ? K.quiet('🛠️ ' + T.fix + ' · ' + fi.n, 'data-md="fix"') : ''; })() + (function () { var di = LE.dayInfo(S.p, Date.now()); return di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-md="daily"') : ''; })() + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
     say(S.focus ? T.titleCalm : T.title, { drop: 1 });
     if (!rb) whenReady('dash-title', function () { if (S.screen === 'title') { var el = document.getElementById('md-title'); if (el) { el.style.background = ''; el.insertAdjacentHTML('afterbegin', bgDiv('dash-title')); } } });
     whenReady('dash-banner', function () { var h = S.screen === 'title' && !document.querySelector('.md-ban') && document.querySelector('#md-title h1.md-title'), bn = h && cropUrl('dash-banner'); if (bn) { var w = document.createElement('div'); w.className = 'md-ban'; w.style.backgroundImage = 'url(' + bn + ')'; h.parentNode.insertBefore(w, h); h.classList.add('md-onban'); w.appendChild(h); } });
@@ -517,6 +532,7 @@
     if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; if (!S.p.r0) S.p.r0 = S.rn; save(); return title(); }
     if (a === 'trail') { var ot = openTrails(), ix = ot.map(function (t) { return t.id; }).indexOf(S.p.tr || 'gold'); S.p.tr = ot[(ix + 1) % ot.length].id; save(); AU.chime && AU.chime(); return title(); }
     if (a === 'scroll') return scroll();
+    if (a === 'fix') { VQ.clear(); return startFix(); }
     if (a === 'daily') { VQ.clear(); return startDaily(); }
     if (a === 'calm') { S.focus = !S.focus; S.p.fm = S.focus ? 1 : 0; save(); return title(); }
     if (a === 'map') return map();
@@ -626,6 +642,8 @@
     if (wl && wl.story && (S.p.sw || '').indexOf(wl.id) < 0) { return storyScreen(wl, function () { S.p.sw = (S.p.sw || '') + wl.id; save(); startLevel(lid); }); }
     S.p.cur = lid; var now = Date.now(); if (!S.p.r0) S.p.r0 = S.rn || 'ari';
     var run = new LE.Run(S.p, lid, now, { focus: S.focus }); runScene({ run: run, lid: lid }); }
+  function startFix() { var lid = LE.current(S.p); if (!playable(lid)) return title(); if (RUN) stopRun(); say(T.fixGo, { drop: 1 });
+    var run = new LE.Run(S.p, lid, Date.now(), { focus: S.focus, fix: true }); if (!run.plan.queue.length) return title(); runScene({ run: run, lid: lid, fix: true }); }
   function startDaily() { var lid = LE.current(S.p); if (!playable(lid)) return title(); if (RUN) stopRun(); say(T.dailyGo, { drop: 1 });
     var run = new LE.Run(S.p, lid, Date.now(), { focus: S.focus, daily: true }); runScene({ run: run, lid: lid, daily: true }); }
   function runScene(o) {
@@ -633,12 +651,12 @@
     askPics(lsetPics(w.look).concat([(LSET[w.look] || LSET.oasis).path]).concat([ 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-run-' + (S.rn || 'ari'), 'dash-moves-' + (S.rn || 'ari'), 'dash-end', 'dash-map', 'dash-plaques', 'dash-fx', 'dash-sky-fx']).concat([].concat.apply([], freed().map(function (id) { return ['dash-run-' + id, 'dash-moves-' + id]; }))));
     var areas = (AREAS[wid] || [w.look]).filter(function (a) { return LSET[a]; }); if (areas.indexOf(w.look) < 0) areas.unshift(w.look); areas.slice(1).forEach(function (a) { askPics(lsetPics(a).filter(function (b) { return D.art && D.art[b]; })); });
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
-    RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, areas: areas, ai: 0, gustT: 0, storm: 0, stormOn: !(S.focus && !o.place) && !o.place };
+    RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, fix: !!o.fix, areas: areas, ai: 0, gustT: 0, storm: 0, stormOn: !(S.focus && !o.place) && !o.place && !o.fix };
     if (o.run) RUN.total = o.run.plan.queue.length;
     if (clipsReady(wid)) want(D.clipsFor(wid));
     var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker();
       var m = missionText(o); if (m && RUN) { RUN.gateT = 2.4; celebrate(m); tip(m); say(m, { drop: 1 }); } };   /* the mission banner comes before the first gate: nothing covers a gate */
-    if (o.run && o.run.plan.meet.length) { RUN.learned = o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
+    if (o.run && o.run.plan.meet.length) { RUN.learned = o.fix ? [] : o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
   /* THE CARAVAN: the friends he has freed run with him, just ahead and outside the lanes (never over a gate) */
   function friendsTick(dt, rs, run) { var R = RUN, fr = R.place ? [] : freed(), C = G.friends;
     while (C.children.length < fr.length) { var sp0 = new PX.Sprite(); sp0.anchor.set(0.5, 1); C.addChild(sp0); }
@@ -664,8 +682,8 @@
       return '<i class="' + (d ? 'd' : '') + (now ? ' n' : '') + (l.review ? ' r' : '') + '" title="' + E(l.title) + '"' + (now ? ' style="--p:' + Math.round(p * 100) + '%"' : '') + '></i>'; }).join('') + '</div>'; }
   function hud() { var h = document.getElementById('hud'); if (!h || !RUN) return; var lv = D.level(RUN.lid);
     var cur = RUN.gates[0] && !RUN.gates[0].crossed ? RUN.gates[0].G : null, sk = Math.round((RUN.storm || 0) * 5);
-    h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : RUN.daily ? '🔥 ' + T.daily : lv.title) + (RUN.phase && !RUN.daily ? K.pill('now', RUN.phase) : '') + (RUN.phase === T.boss ? K.pill('prog', 'Seals ' + (RUN.seals || 0) + ' of 7') : '') + (cur && cur.quick ? K.pill('now', '⚡ Quick Gate ×2') : '') +
-      (RUN.place || RUN.daily ? '' : camps()) + '</div><div class="md-hudr">' + (RUN.stormOn && RUN.n > 0 ? '<span class="tlk-pill tlk-prog md-storm" aria-label="The storm: ' + sk + ' of 5">🌪️ ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
+    h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : RUN.daily ? '🔥 ' + T.daily : RUN.fix ? '🛠️ ' + T.fix : lv.title) + (RUN.phase && !RUN.daily ? K.pill('now', RUN.phase) : '') + (RUN.phase === T.boss ? K.pill('prog', 'Seals ' + (RUN.seals || 0) + ' of 7') : '') + (cur && cur.quick ? K.pill('now', '⚡ Quick Gate ×2') : '') + (RUN.ride > 0 ? K.pill('now', '🐪 Camel ride · ' + RUN.ride) : '') +
+      (RUN.place || RUN.daily || RUN.fix ? '' : camps()) + '</div><div class="md-hudr">' + (RUN.stormOn && RUN.n > 0 ? '<span class="tlk-pill tlk-prog md-storm" aria-label="The storm: ' + sk + ' of 5">🌪️ ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
       (RUN.place ? '' : RUN.total && RUN.n >= RUN.total ? K.pill('now', 'Bonus gate ' + (RUN.n - RUN.total + 1)) : K.pill('prog', (RUN.n + 1) + ' of ' + Math.max(1, RUN.total))) + K.pill('rank', '✨ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
   function comboCol() { var k = Math.min(RUN.combo, 10) / 10; return 'hsl(' + Math.round(48 - k * 26) + ',95%,' + Math.round(80 - k * 18) + '%)'; }
   /* a quick word near the runner (never over a gate): Quick read!, Quick Gate!, the storm */
@@ -677,7 +695,7 @@
   var ticking = false;
   function startTicker() { ticking = true; if (app) app.ticker.start(); }
   function stopTicker(hide) { ticking = false; if (app) app.ticker.stop(); if (hide && G.root) G.root.visible = false; }
-  function stopRun() { V.bend = 0; G.pgap = 1.7; if (G.gust) G.gust.alpha = 0; AU.stop(); stopTicker(true); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
+  function stopRun() { V.bend = 0; if (G.camelS) G.camelS.visible = false; G.pgap = 1.7; if (G.gust) G.gust.alpha = 0; AU.stop(); stopTicker(true); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } RUN = null; clearGates(); if (G.root) { G.root.scale.set(1); G.root.pivot.set(0, 0); G.root.position.set(0, 0); } }
   function clearGates() { if (!G.gates) return; G.gates.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); G.tabs.removeChildren().forEach(function (c) { c.destroy({ children: true }); }); if (RUN && RUN.rocks) { RUN.rocks.forEach(function (k) { k.sp.destroy(); }); RUN.rocks = []; } G.P.clear(); G.PB.clear(); if (G.cA) { G.cA.c.destroy({ children: true }); G.cA = null; } G.edge.alpha = 0; G.goldG.alpha = 0; }
 
   /* ---- making a gate in the scene ---- */
@@ -719,7 +737,7 @@
   function tick() { if (!RUN || !ticking) return; var dt = Math.min(0.05, app.ticker.deltaMS / 1000) * SPEED; if (RUN && RUN.slowmo > 0) { RUN.slowmo -= dt; dt *= 0.32; } RUN.t += dt; var R = RUN, reduce = S.reduce;
     /* speed: run, walk in Focus Mode, a little faster in the Gold Rush, slower for 2 s after a miss, stopped while waiting */
     var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold || R.phase === T.boss ? 8.2 : 6 * (1 + 0.03 * Math.min(8, R.combo || 0));   /* fluency: the more he reads right in a row, the faster the gates come (up to a quarter faster); a miss resets it */ if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
-    if (R.daily) vT *= 1.12; var gq = R.gates[0]; if (gq && !gq.crossed && gq.G.quick && !R.paused) vT *= 1.45;   /* a Quick Gate rushes in */
+    if (R.daily) vT *= 1.12; if (R.fix) vT = Math.min(vT, 4); if (R.ride > 0 && !R.paused && !R.ended) { vT *= 1.25; if (R.stormOn) R.storm = Math.max(0, R.storm - dt * 0.06); }   /* the Fix-It Tent: walking pace, time to look */ var gq = R.gates[0]; if (gq && !gq.crossed && gq.G.quick && !R.paused) vT *= 1.45;   /* a Quick Gate rushes in */
     /* the storm creeps up while he runs; right answers push it back (cross) */
     if (R.stormOn && !R.paused && !R.ended && R.n > 0 && R.phase !== T.gold && R.phase !== T.boss) { R.storm = Math.min(1, (R.storm || 0) + dt * 0.04); if (R.storm >= 1) stormHit(); var sk = Math.round(R.storm * 5); if (sk !== R.sk) { R.sk = sk; hud(); } }
     var g0 = R.gates[0]; if (R.focus && g0 && !g0.crossed && g0.rows[g0.row].z <= 8.5 && !R.go) { vT = 0; if (!R.waiting) { R.waiting = true; waitUi(true); } }
@@ -779,7 +797,7 @@
   function rocksTick(dt, dz) { var R = RUN; if (!R.rocks) return;
     for (var i = R.rocks.length - 1; i >= 0; i--) { var k = R.rocks[i]; k.z -= dz; if (k.vx) { k.x += k.vx * dt; if (Math.abs(k.x) > V.lane * 1.2) k.vx = -k.vx; if (k.sp.body) k.sp.body.rotation += k.vx * dt * 3; } var s = V.f / Math.max(0.6, k.z), sc = 0.55 * s / k.th; k.sp.position.set(sx(k.x, k.z), sy(k.z)); k.sp.scale.set(sc); k.sp.gl.alpha = k.done ? 0 : 0.35 + 0.25 * Math.sin(R.t * 8); k.sp.ob.visible = !k.got; k.sp.ob.y = -k.th * (1.25 + 0.08 * Math.sin(R.t * 5)); k.sp.alpha = Math.min(1, (16 - k.z) / 2);
       if (!k.done && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < (k.kind === 'gap' || k.kind === 'pool' ? 0.6 : 0.55)) { k.done = 1;
-        if (R.jy > 0.3) { k.got = 1; R.pts++; hud(); AU.orb(3); goldBurst(k.sp.x, k.sp.y - k.th * k.sp.scale.y * 1.2, 0.6, false); }
+        if (R.jy > 0.3 || R.ride > 0) { k.got = 1; R.pts++; hud(); AU.orb(3); goldBurst(k.sp.x, k.sp.y - k.th * k.sp.scale.y * 1.2, 0.6, false); }
         else { R.stumbleT = 0.35; R.slowT = Math.max(R.slowT, 0.5); AU.crumble(); puff(k.sp.x, k.sp.y, 6); } }
       if (k.z < 1) { k.sp.destroy(); R.rocks.splice(i, 1); } } }
   /* his TRAIL of light (the newest one his light has opened) streams behind him while he runs */
@@ -817,8 +835,12 @@
         if (half !== R.half) { R.half = half; if (!reduce && G.L2) G.PB.add({ tex: TX[G.L2.dust], x: sx(R.x, V.zR) + flip * 10, y: sy(V.zR) - 4, vx: (Math.random() - 0.5) * 50, vy: 40 + Math.random() * 40, s0: 0.5, s1: 1.8, a: 0.5, life: 0.5, w: 1 }); } }
       else flip = 1; rot += lean * (reduce ? 0.06 : 0.16); }
     else { rs = Math.min(h * 0.37, w * 0.48) / 350; flip = 1; tex = R.cheerT > 0 ? bt.cheer : R.stumbleT > 0 ? bt.stumble : R.jy > 0 ? bt.jump : run && Math.floor(t * (R.v > 5 ? 9 : 5)) % 2 ? bt.runB : bt.runA; }
+    if (R.ride > 0 && bt.v2 && bt.cheer) { tex = bt.cheer; mk = bt.mk; rot = 0; }   /* on the camel: arms up */
     G.runner.texture = tex; rs *= mk;
     var rx = sx(R.x, V.zR), ry = sy(V.zR) - R.jy * h * 0.13 - bob;
+    var cam = G.camelS || (G.camelS = (function () { var c = new PX.Sprite(); c.anchor.set(0.5, 0.92); G.camelL.addChild(c); return c; })()); cam.visible = R.ride > 0;
+    if (cam.visible) { R.rideIn = Math.min(1, (R.rideIn || 0) + dt * 3); var cph = Math.floor((R.t || 0) * 7) % 2, ck = Math.min(h * 0.36, w * 0.46) / 280 * (0.6 + 0.4 * R.rideIn); cam.texture = camelTex(cph); cam.scale.set(ck); cam.position.set(rx, sy(V.zR) - (cph ? h * 0.006 : 0)); ry -= 158 * ck; rs *= 0.72; }   /* he sits up on the hump, a little smaller than on foot */
+    else R.rideIn = 0;
     G.runner.scale.set(rs * sqx * (2 - land) * flip, rs * sqy * land); G.runner.rotation = rot; G.runner.position.set(rx, ry);
     var rw = G.runner.width, rh = G.runner.height; rocksTick(dt, dz); trailTick(dt, rx, ry, rw, rh); friendsTick(dt, rs / (mk || 1), run);
     G.shadow.position.set(rx, sy(V.zR) + 2); G.shadow.scale.set(rw * 1.05 * (1 - R.jy * 0.35) / 128, rw * 0.7 * (1 - R.jy * 0.35) / 128 * 1.4); G.shadow.alpha = 0.85 * (1 - R.jy * 0.6);
@@ -872,8 +894,8 @@
   function nextGate() { var R = RUN, src = R.o.place || R.o.run, x = R.pend || src.next(Date.now()); R.pend = null;
     if (!x) { return finishRun(); }
     if (x.reteach) { var id = x.reteach; R.paused = true; tip(''); say(T.reteach); meetItems([id], function () { screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); R.paused = false; R.gateT = 0.6; startTicker(); }, 'Again'); return; }
-    var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : G1.phase === 'boss' ? T.boss : G1.phase === 'daily' ? T.daily : R.place ? '' : 'Run';
-    G1.quick = !R.focus && !R.place && (G1.phase === 'run' || G1.phase === 'daily') && !G1.glow && G1.step >= 2 && R.n >= 2 && Math.random() < 0.22;
+    var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : G1.phase === 'boss' ? T.boss : G1.phase === 'daily' ? T.daily : G1.phase === 'fix' ? T.fix : R.place ? '' : 'Run';
+    G1.quick = !R.focus && !R.place && !R.fix && (G1.phase === 'run' || G1.phase === 'daily') && !G1.glow && G1.step >= 2 && R.n >= 2 && Math.random() < 0.22;
     if (R.stormOn && R.n === 1 && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1, { drop: 1 }); }
     if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); var wB = D.worlds.filter(function (w) { return w.id === R.wid; })[0]; celebrate(ph === T.boss ? (rescueOf(R.wid).who ? 'Free ' + rescueOf(R.wid).name + '!' : wB && wB.bossName ? wB.bossName : ph) : ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
     howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.quick) { AU.whoosh(); pop('⚡ ' + T.quick); hud(); } if (G1.kind === 'build') builtShow('');
@@ -888,11 +910,13 @@
       if (ok) { AU.chime(); goldBurst(pick.x, pick.y, pick.scale.x * 0.8, false); } else { AU.crumble(); if (pick) crumble(pick); R.stumbleT = 0.45; }
       if (g.row < g.rows.length - 1) { g.row++; return; } ok = g.okAll; }
     g.crossed = true; R.waiting = false; waitUi(false); tip('');
-    var res = (R.o.place || R.o.run).answer(g.G, ok, Date.now(), helped && !R.place ? true : false);
+    var res = (R.o.place || R.o.run).answer(g.G, ok, Date.now(), helped && !R.place ? true : false, pick && pick.c && pick.c.id);
     if (g.G.kind === 'build' && ok) hear(D.items[g.G.item].clip);
     if (res && res.ev && !R.place) ev(g.G, res.ev);
     else if (R.place && !helped) ev(g.G, { id: g.G.item, ok: ok, first: ok });
-    R.n++; if (R.stormOn) R.storm = ok ? Math.max(0, R.storm - 0.24 - Math.min(0.1, R.combo * 0.01)) : Math.min(0.95, R.storm + 0.2);
+    R.n++; R.okN = (R.okN || 0) + (ok ? 1 : 0);
+    if (R.ride > 0) { if (ok) { R.pts++; R.ride--; if (!R.ride) pop('🐪 ' + T.rideEnd); } else { R.ride = 0; pop('🐪 ' + T.rideMiss); } }
+    else if (ok && !R.focus && !R.fix && !R.place && R.combo + 1 >= 6 && (R.combo + 1) % 6 === 0) { R.ride = 6; pop('🐪 ' + T.ride); AU.fanfare(); if (AU.goldRush) setTimeout(function () { if (RUN === R) AU.goldRush(); }, 300); } if (R.stormOn) R.storm = ok ? Math.max(0, R.storm - 0.24 - Math.min(0.1, R.combo * 0.01)) : Math.min(0.95, R.storm + 0.2);
     if (ok && !helped && !R.place) { var qr = g.rz != null && g.rz > V.zR + 8 && !R.focus, qg = !!g.G.quick; if (qr) { R.pts++; if (R.stormOn) R.storm = Math.max(0, R.storm - 0.08); } if (qg) R.pts++; if (qr || qg) pop(qg ? '⚡ Quick Gate! +2' : '⚡ Quick read! +1'); }
     if (ok && g.G.phase === 'boss') R.seals = (R.seals || 0) + 1; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
     else { R.combo = 0; if (g.G.kind !== 'build') { AU.crumble(); if (pick) crumble(pick); } R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
@@ -933,7 +957,7 @@
       say(T.placed, { drop: 1 }); return; }
     var fin = R.o.run.finish(now);
     /* the fun layer: his light adds up, his best streak on this level, and a new trail when his light reaches it */
-    var lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + (R.pts || 0)); S.p.bs = S.p.bs || {}; var best = R.best || 0, rec = !fin.daily && best >= 3 && best > (S.p.bs[R.lid] | 0); if (rec) S.p.bs[R.lid] = best;
+    var lt0 = S.p.lt || 0; S.p.lt = Math.min(99999, lt0 + (R.pts || 0)); S.p.bs = S.p.bs || {}; var best = R.best || 0, rec = !fin.daily && !fin.fix && best >= 3 && best > (S.p.bs[R.lid] | 0); if (rec) S.p.bs[R.lid] = best;
     var wc0 = S.p.wc || '';
     var lvB = D.level(R.lid), wdone = !!(lvB && lvB.boss && (R.focus ? fin.stars >= 2 : (R.seals || 0) >= 1));   /* Calm run has no Great Gate: 2 stars on the last level finish the world */ if (wdone && (S.p.wc || '').indexOf(lvB.world) < 0) S.p.wc = (S.p.wc || '') + lvB.world;
     var nextW = wdone ? D.worlds[D.worlds.map(function (w) { return w.id; }).indexOf(lvB.world) + 1] || (D.coming || [])[0] : null;
@@ -952,13 +976,13 @@
     var sg = cropUrl('dash-stars', [0, 0, 512, 512], 'star-gold'), so = sg && cropUrl('dash-stars', [512, 0, 512, 512], 'star-off');   /* the glossy gold star and the empty sandstone one (order 3); an emoji until the picture loads */
     var starRow = !st ? '' : '<div class="md-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map(function (k) { var on = k < st; return '<i class="' + (on ? '' : 'off') + (sg ? ' md-pic' : '') + '" style="animation-delay:' + (0.35 + k * 0.45) + 's' + (sg ? ';background-image:url(' + (on ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>'; }).join('') + '</div>';
     for (var sk = 0; sk < st; sk++) setTimeout(function (k) { return function () { if (S.screen === 'end') AU.hit(k * 3); }; }(sk), 380 + sk * 450);
-    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + (fin.daily ? '<p class="md-line md-unlock">🔥 ' + E(T.daily + ' done! ' + (fin.streak === 1 ? 'Day 1. Come back tomorrow!' : fin.streak + ' days in a row!')) + '</p>' : st ? '' : (function () { var its = D.level(lid2).items, mt = its.filter(function (i) { return LE.met(S.p, i); }).length;   /* no star yet: how far he got, and what the first star needs (audit 2026-12-01) */
+    screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + (fin.fix ? '<p class="md-line md-unlock">🛠️ ' + (fin.fixed.length ? E(T.fixDone) + ' ' + fin.fixed.map(function (i) { return '<span class="md-pophe" dir="rtl">' + E(D.items[i].kind === 'order' ? D.items[i].tiles[0] : D.items[i].he) + '</span>'; }).join(' ') + '!' : E(T.fixMore)) + '</p>' : '') + (fin.fix ? '' : fin.daily ? '<p class="md-line md-unlock">🔥 ' + E(T.daily + ' done! ' + (fin.streak === 1 ? 'Day 1. Come back tomorrow!' : fin.streak + ' days in a row!')) + '</p>' : st ? '' : (function () { var its = D.level(lid2).items, mt = its.filter(function (i) { return LE.met(S.p, i); }).length;   /* no star yet: how far he got, and what the first star needs (audit 2026-12-01) */
         return '<p class="md-line md-unlock">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! Meet them all for your first star.' : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>'; })()) + '<div class="md-row">' + (st ? K.pill('rank', stars(fin.stars)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(lid2).title) + K.pill('rank', '✨ +' + R.pts + ' light') + '</div>' +
       '<div class="md-row">' + (best >= 2 ? K.pill('subj', 'Best streak ' + best) : '') + (rec ? K.pill('now', T.record) : '') + (nextT ? K.pill('prog', (nextT.at - S.p.lt) + ' light to ' + nextT.name) : '') + '</div>' +
       (wdone ? '<p class="md-line md-unlock">🏆 ' + E(T.worldDone) + '</p><p class="md-line md-unlock">' + E((function (r) { return r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing); })(rescueOf(lvB.world))) + '</p>' + (nextW ? '<p class="md-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
       (newT ? '<p class="md-line md-unlock">✨ ' + E(T.trail) + ' ' + E(newT.name) + '</p>' : '') +
       (learned.length ? '<p class="md-line">' + E(sentence) + '</p><div class="md-learned">' + chips + '</div>' : reviewed) + tb +
-      '<div class="md-row">' + K.main('Play again', 'data-md="again"') + K.quiet('Pick a level', 'data-md="map"') + K.quiet(WORDS.close || 'Close', 'data-md="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
+      (!fin.fix && R.n >= 6 && R.okN != null && R.okN < 0.6 * R.n && LE.fixInfo(S.p).n ? '<p class="md-line">' + E(T.fixAsk) + '</p><div class="md-row">' + K.main('🛠️ ' + T.fix, 'data-md="fix"') + '</div>' : '') + '<div class="md-row">' + K.main('Play again', 'data-md="again"') + K.quiet('Pick a level', 'data-md="map"') + K.quiet(WORDS.close || 'Close', 'data-md="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
     say(T.end, { drop: 1 }); if (missed.length) teachWire(missed); if (newT || rec || wdone) setTimeout(function () { if (S.screen === 'end') AU.goldRush(); }, 1900); } }
   /* THE FINALE (fresh review 2026-11-30): the first time he finishes the last world. Zeidy Shlomo waits at the camp, the four runners cheer,
      every world he crossed is lit. The finale picture (order 4) goes behind it when it arrives; until then the camp at sunset. */

@@ -22,7 +22,7 @@
 
   /* ---------------- progress (saved on his record) ---------------- */
   function fresh() { return { v: 1, it: {}, lv: {}, cur: '', fm: 0, rn: '', pl: 0, n: 0, lt: 0, bs: {}, tr: '', sw: '', wc: '' }; }
-  function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.fd = +p.fd || 0; P.zb = +p.zb || 0; P.r0 = typeof p.r0 === 'string' ? p.r0.replace(/[^a-z]/g, '').slice(0, 12) : ''; P.st1 = p.st1 ? 1 : 0; P.dd = Math.max(0, +p.dd || 0); P.ds = Math.max(0, Math.min(9999, +p.ds || 0)); if (Array.isArray(p.cr) && p.cr.length === 4 && D.level(p.cr[0])) P.cr = [p.cr[0], p.cr[1] | 0, p.cr[2] | 0, p.cr[3] | 0]; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0;
+  function load(p) { var P = fresh(); if (p && typeof p === 'object' && p.v === 1) { ['it', 'lv'].forEach(function (k) { if (p[k] && typeof p[k] === 'object') P[k] = p[k]; }); ['cur', 'rn'].forEach(function (k) { if (typeof p[k] === 'string') P[k] = p[k]; }); P.fm = p.fm ? 1 : 0; P.fd = +p.fd || 0; P.zb = +p.zb || 0; if (p.cf && typeof p.cf === 'object') { P.cf = {}; Object.keys(p.cf).slice(-12).forEach(function (k) { if (D.items[k] && D.items[p.cf[k]]) P.cf[k] = p.cf[k]; }); } P.r0 = typeof p.r0 === 'string' ? p.r0.replace(/[^a-z]/g, '').slice(0, 12) : ''; P.st1 = p.st1 ? 1 : 0; P.dd = Math.max(0, +p.dd || 0); P.ds = Math.max(0, Math.min(9999, +p.ds || 0)); if (Array.isArray(p.cr) && p.cr.length === 4 && D.level(p.cr[0])) P.cr = [p.cr[0], p.cr[1] | 0, p.cr[2] | 0, p.cr[3] | 0]; P.pl = p.pl ? 1 : 0; P.n = +p.n || 0;
       /* the fun layer (part 2): light he has collected, his best streak on each level, the trail he runs with */
       P.sw = typeof p.sw === 'string' ? p.sw.replace(/[^W0-9]/g, '').slice(0, 24) : ''; P.wc = typeof p.wc === 'string' ? p.wc.replace(/[^W0-9]/g, '').slice(0, 24) : '';   /* worlds he has been told the story of, worlds he has finished */
       P.lt = Math.max(0, Math.min(99999, +p.lt || 0)); P.tr = typeof p.tr === 'string' ? p.tr.slice(0, 12) : ''; if (p.bs && typeof p.bs === 'object') { P.bs = {}; Object.keys(p.bs).forEach(function (k) { if (D.level(k)) P.bs[k] = Math.max(0, Math.min(999, p.bs[k] | 0)); }); } }
@@ -164,6 +164,7 @@
           if (/^[\u0591-\u05C7]/.test(piece)) piece = '◌' + piece; return { id: x, he: piece, right: rt }; }) }];
       g.prompt = { he: '', clip: it.clip, text: it.sound }; g.choices = g.parts[0].choices; return g; }
     var ch = pickChoices(P, lid, id, step, n, kind, R);
+    if (o.with && o.with !== id && D.items[o.with] && D.items[o.with].kind === it.kind && reachable(lid, o.with) && ch.indexOf(o.with) < 0 && ch.length >= 2 && !D.twins(id, o.with)) ch[ch.length - 1] = o.with;   /* the Fix-It Tent: the very one he mixes it up with */
     g.choices = shuffle(ch, R).map(function (x) { var X = D.items[x];
       var label = kind === 'mean' ? X.mean : kind === 'name' ? (X.kind === 'syl' || X.kind === 'word' ? X.sound : X.name) : ''; return { id: x, he: kind === 'name' || kind === 'mean' ? '' : X.he, label: label, right: x === id }; });
     if (kind === 'mean') { g.prompt = { he: it.he, clip: '', text: '' }; return g; }
@@ -189,9 +190,19 @@
     var pick = dueL.slice(0, 6); weak.concat(dueL.slice(6), rest).forEach(function (i) { if (pick.length < 12 && pick.indexOf(i) < 0) pick.push(i); });
     var q = shuffle(pick, R).map(function (i) { return { item: i, step: Math.min(6, Math.max(2, ladder(strength(P, i)) + 1)), phase: 'daily' }; });
     return { level: lid, meet: [], queue: q, focus: !!o.focus, daily: true }; }
+  /* THE FIX-IT TENT (HoS 2026-12-01: "a serious opportunity for boys who struggle to gain and regain a skill"): the sounds he keeps missing,
+     re-taught on the tablet, then drilled at walking pace against the very sound he mixes each one up with: 2 choices, then 3, then the other
+     direction; help after one miss. A sound is fixed when he gets it right 3 times in a row. */
+  function fixList(P) { return D.order.filter(function (i) { var x = st(P, i); return x.met && x.s < 3 && (x.miss >= 2 || (P.cf && P.cf[i])); })
+      .sort(function (a, b) { return st(P, b).miss - st(P, a).miss; }).slice(0, 4); }
+  function fixPlan(P, lid, now, o) { var R = o.R || Math.random, it = fixList(P).filter(function (i) { return reachable(lid, i); }), q = [];
+    var kinds = function (i) { var k = D.items[i].kind; return k === 'rule' ? ['rule', 'rule', 'rule'] : k === 'phrase' ? ['mean', 'mean', 'mean'] : k === 'order' ? ['build', 'build', 'build'] : ['hear', 'name', 'hear']; };
+    [0, 1, 2].forEach(function (r) { shuffle(it, R).forEach(function (i) { q.push({ item: i, step: r ? 3 : 2, phase: 'fix', two: r === 0 ? 1 : 0, with: P.cf && P.cf[i], kind: kinds(i)[r] }); }); });
+    return { level: lid, meet: it.slice(), queue: q, focus: !!o.focus, fix: true, items: it }; }
+  function fixInfo(P) { return { n: fixList(P).length }; }
   function dayInfo(P, now) { var t = dayOf(now), n = D.order.filter(function (i) { return met(P, i); }).length, last = P.dd | 0;
     return { ready: n >= 6, done: last === t, streak: last === t || last === t - 1 ? (P.ds | 0) : 0 }; }
-  function plan(P, lid, now, o) { o = o || {}; if (o.daily) return dailyPlan(P, lid, now, o); var R = o.R || Math.random, lv = D.level(lid), focus = !!o.focus;
+  function plan(P, lid, now, o) { o = o || {}; if (o.daily) return dailyPlan(P, lid, now, o); if (o.fix) return fixPlan(P, lid, now, o); var R = o.R || Math.random, lv = D.level(lid), focus = !!o.focus;
     var items = lv.items.filter(function (i) { return reachable(lid, i); });
     var learning = items.filter(function (i) { return met(P, i) && strength(P, i) <= 1; }).length;
     var nNew = Math.max(0, Math.min(NEW_MAX, 5 - learning));
@@ -233,25 +244,29 @@
         var k0 = kindsFor(this.q[0].item, this.q[0].step, D.level(this.lid).world), kq = kindsFor(this.q[qi].item, this.q[qi].step, D.level(this.lid).world);
         if (it0 && itq && k0.length === 1 && k0[0] === avoid && !(kq.length === 1 && kq[0] === avoid) && this.q[qi].phase === this.q[0].phase) swap = qi; } if (swap > 0) { var tmp = this.q[0]; this.q[0] = this.q[swap]; this.q[swap] = tmp; } }   /* Worlds 4-5: an item with only one kind of gate waits if another kind can come first */
     var self2 = this, bad = function (X) { return (X.parts ? X.parts : [X]).some(function (p) { return p.choices.length < 2; }); },
-      mk = function (q) { return gate(self2.P, self2.lid, q.item, q.step, { R: self2.R, focus: self2.plan.focus, phase: q.phase, hint: q.hint, avoid: avoid, kind: q.kind }); };
+      mk = function (q) { return gate(self2.P, self2.lid, q.item, q.step, { R: self2.R, focus: self2.plan.focus || !!q.two, phase: q.phase, hint: q.hint, avoid: avoid, kind: q.kind, with: q.with }); };
     /* the same kind a third time only if no gate waiting in this part of the run can be another kind */
     if (avoid) for (var qa = 0; qa < Math.min(4, this.q.length); qa++) { var cand = this.q[qa]; if (cand.phase !== this.q[0].phase) break; var GC = mk(cand);
       if (!bad(GC) && (GC.kind !== avoid || GC.kind === 'rule' || GC.kind === 'mean')) { this.q.splice(qa, 1); g = cand; G = GC; break; } }
     if (!G) do { g = this.q.shift(); if (!g) return null; G = mk(g); } while (bad(G));
     G.isNew = !!g.isNew; G.easy = !!g.easy; G.hint = !!g.hint; this.lastKinds.unshift(G.kind); this.lastKinds.length = 2; this.cur = G; return { gate: G }; };
   /* answer: ok true/false; helped: the glowing lane pulled him in (not right, not a miss). Returns what to show. */
-  Run.prototype.answer = function (G, ok, now, helped) { var id = G.item, P = this.P, out = { ok: ok, item: id, card: null, ev: null };
+  Run.prototype.answer = function (G, ok, now, helped, pick) { var id = G.item, P = this.P, out = { ok: ok, item: id, card: null, ev: null };
+    if (!ok && pick && pick !== id && D.items[pick] && D.items[pick].kind === D.items[id].kind) { P.cf = P.cf || {}; P.cf[id] = pick; var ks = Object.keys(P.cf); if (ks.length > 12) delete P.cf[ks[0]]; }   /* what he read it as: the Fix-It Tent drills that pair */
     if (helped) { this.helped[id] = 1; out.helped = true; this.log.push([id, 'help']); return out; }
     if (!G.glow && G.phase !== 'gold') { this.tot = (this.tot || 0) + 1; if (ok) this.rt = (this.rt || 0) + 1; }   /* his own answers on this level (not the guided first gates, not the Gold Rush) */
     if (ok) { right(P, id, now); this.miss[id] = 0; out.ev = { id: id, ok: true, first: !this.missed[id] }; }
     else { wrong(P, id, now); this.clean = false; this.missed[id] = 1; var m = this.miss[id] = (this.miss[id] || 0) + 1; out.card = card(G, id); out.ev = { id: id, ok: false, first: false };
       var room = this.done < (this.plan.focus ? 14 : 24);
-      if (m === 1 && room) this.q.splice(Math.min(2, this.q.length), 0, { item: id, step: Math.max(1, G.step), phase: 'run' });
+      if (m === 1 && this.o.fix) { this.q = this.q.filter(function (g) { return g.item !== id; }); this.q.unshift({ item: id, step: 1, phase: 'fix', hint: 1, two: 1 }); this.hintFor = id; }   /* the Fix-It Tent: help after one miss */
+      else if (m === 1 && room) this.q.splice(Math.min(2, this.q.length), 0, { item: id, step: Math.max(1, G.step), phase: 'run' });
       else if (m >= 2) { /* 2 misses: a hint (the right lane glows) comes next, then a calm re-teach, then an easier, errorless gate */
         this.q = this.q.filter(function (g) { return g.item !== id; }); this.q.unshift({ item: id, step: 1, phase: 'run', hint: 1 }); this.miss[id] = 0; this.hintFor = id; } }
     if (G.hint && this.hintFor === id) { this.reteach.push(id); this.q.splice(Math.min(1, this.q.length), 0, { item: id, step: 1, phase: 'run', easy: 1 }); this.hintFor = null; }
     this.done++; this.log.push([id, ok ? 1 : 0]); return out; };
   Run.prototype.finish = function (now) { var P = this.P, lid = this.lid, x = P.lv[lid] | 0;
+    if (this.o.fix) { var lg = this.log, fixed = (this.plan.items || []).filter(function (i) { var run = 0, best = 0; lg.forEach(function (e) { if (e[0] !== i) return; if (e[1] === 1) { run++; best = Math.max(best, run); } else run = 0; }); return best >= 3; });
+      if (P.cf) fixed.forEach(function (i) { delete P.cf[i]; }); fixed.forEach(function (i) { var x = st(P, i); x.miss = 0; put(P, i, x); }); P.n++; return { fix: true, fixed: fixed, stars: 0, level: lid }; }
     if (this.o.daily) { var t = dayOf(now || Date.now()), last = P.dd | 0; if (last !== t) { P.ds = last === t - 1 ? (P.ds | 0) + 1 : 1; P.dd = t; } P.n++; return { daily: true, streak: P.ds | 0, stars: 0, level: lid }; }
     if (this.clean && this.done >= 5) P.lv[lid] = x | 2; P.n++;
     /* his record on the level he is on: after 5 runs at 80% right or better it counts as done even if a sound or two is not strong yet;
@@ -309,7 +324,7 @@
 
   var LE = { MIN: MIN, DAY: DAY, GAP: GAP, MAX_SAVE: MAX_SAVE, NEW_MAX: NEW_MAX, fresh: fresh, load: load, st: st, met: met, strength: strength, meet: meet, right: right, wrong: wrong, due: due,
     stars: stars, open: open, current: current, done: done, allLevels: allLevels, reachable: reachable, ladder: ladder, gate: gate, fair: fair, plan: plan, Run: Run, Place: Place,
-    startLevel: startLevel, pack: pack, code: code, dayInfo: dayInfo, looksOf: looksOf, tellOf: tellOf, card: card, rng: rng, shuffle: shuffle, dayOf: dayOf, minOf: minOf, msOf: msOf, world: world, kindsFor: kindsFor, levelStepIndex: levelStepIndex, stepIndex: stepIndex };
+    startLevel: startLevel, pack: pack, code: code, dayInfo: dayInfo, fixInfo: fixInfo, fixList: fixList, looksOf: looksOf, tellOf: tellOf, card: card, rng: rng, shuffle: shuffle, dayOf: dayOf, minOf: minOf, msOf: msOf, world: world, kindsFor: kindsFor, levelStepIndex: levelStepIndex, stepIndex: stepIndex };
   root.MD_LEARN = LE;
   if (typeof module !== 'undefined' && module.exports) module.exports = LE;
 })(typeof window !== 'undefined' ? window : this);

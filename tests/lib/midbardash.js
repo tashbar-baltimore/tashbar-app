@@ -102,6 +102,23 @@ module.exports = function () {
       if (gs < 10) bad1.push(gs + ' gates'); streaks.push(run.finish(tt).streak); }
     if (bad1.length || streaks.join() !== '1,2,3,1') bad('the Daily Gate: ' + bad1.slice(0, 4).join('; ') + ' streaks ' + streaks.join());
     else oks.push('Midbar Dash: the Daily Gate gives 10-12 fair gates from sounds he has met, no new ones, no glow; its streak grows 1, 2, 3 and starts again after a missed day'); }
+  { /* THE FIX-IT TENT (HoS 2026-12-01: boys who struggle): a boy who keeps reading Beis as Kaf (and two more) gets those sounds re-taught,
+       drilled against the very one he mixes each up with, 2 choices first, help after ONE miss; 3 right in a row fixes a sound */
+    const R = LE.rng(4); let P = LE.fresh(); P.pl = 1; let t = Date.UTC(2026, 11, 1, 15); const ids = D.order.slice(0, 22);
+    ids.forEach(i => LE.meet(P, i, t)); const lid = LE.current(P); P.cur = lid;
+    const L = D.level(lid), sure = L ? L.items : ids; const tgt = ['beis', 'vav', 'ches'].filter(i => LE.reachable(LE.allLevels().slice(-1)[0].id, i));
+    const run0 = new LE.Run(P, 'W1.11', t, { R }); tgt.forEach(i => { for (let k = 0; k < 3; k++) run0.answer({ item: i, kind: 'hear', step: 2, choices: [] }, false, t, false, i === 'beis' ? 'kaf' : i === 'vav' ? 'zayin' : 'hei'); });
+    const fl = LE.fixList(P), bad2 = []; if (!tgt.every(i => fl.indexOf(i) >= 0)) bad2.push('fix list ' + fl.join());
+    const run = new LE.Run(P, 'W1.11', t + 60000, { R, fix: true }); if (run.plan.meet.length !== fl.length) bad2.push('not re-taught first');
+    let x, n = 0, pair = 0, two = 0, glowAfterOne = 0, miss1 = null;
+    while ((x = run.next(t + 60000)) && n < 80) { if (x.reteach) continue; n++; const G = x.gate, cs = G.choices.map(c => c.id); if (!LE.fair(G)) bad2.push('unfair');
+      if (G.item === 'beis' && cs.indexOf('kaf') >= 0) pair++; if (cs.length === 2) two++;
+      if (miss1 === G.item && G.glow) glowAfterOne++; miss1 = null;
+      const ok = !(n === 2); if (!ok) miss1 = G.item; run.answer(G, ok, t + 60000, false, ok ? null : cs.find(c => c !== G.item)); }
+    const fin = run.finish(t + 600000);
+    if (!pair) bad2.push('Beis never drilled beside Kaf'); if (!two) bad2.push('no 2-choice gates'); if (!glowAfterOne) bad2.push('no help after one miss'); if (!fin.fix || fin.fixed.length < 2) bad2.push('fixed ' + JSON.stringify(fin.fixed));
+    if (bad2.length) bad('the Fix-It Tent: ' + bad2.slice(0, 4).join('; '));
+    else oks.push('Midbar Dash: the Fix-It Tent re-teaches the sounds he keeps missing, drills each beside the one he mixes it up with (Beis beside Kaf), 2 choices first, help after one miss, and fixes a sound after 3 right in a row (' + fin.fixed.length + ' fixed)'); }
   /* ---- the bridge, the frame and the files ---- */
   const br = fs.readFileSync(path.join(ROOT, 'src', 'MidbarDash.html'), 'utf8');
   if (/\/\//.test(br.replace(/<\/?script>/g, ''))) bad('src/MidbarDash.html must have no double slash (add-on rule)');
