@@ -392,5 +392,31 @@
     b.done = 'You close the case: *claim*, best *reason*, *action*.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L07.03']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* The unit's real task (gap A3b): a whole argument essay for The Beacon, planned with POW and built the way this unit taught it. */
+  var PIECE = { id: 'W48.G6.P1', title: 'Make Your Case in The Beacon', grade: 6, kind: 'argument',
+    prompt: 'Write an argument essay for The Beacon. Pick one change you think your yeshiva, shul or neighborhood should make: a chesed club, a longer recess, a library open after Mincha, or your own idea. State your claim. Give two reasons, and back each one with evidence that is relevant and credible. Link your ideas with glue words, keep a formal voice, and close the case.',
+    strategy: { name: 'POW + Make Your Case',
+      steps: [['P', 'Pick my claim'], ['O', 'Organize my notes'], ['W', 'Write and say more']],
+      more: [['C', 'Claim: what should change'], ['R', 'Reasons: two or more'], ['E', 'Evidence: relevant and credible'], ['C', 'Close the case: claim, best reason, action']] },
+    plan: [ { k: 'claim', label: 'C · My claim', hint: 'Our yeshiva should start a chesed club.' },
+            { k: 'r1', label: 'R · Reason 1', hint: 'Boys could visit an old-age home every month.' },
+            { k: 'e1', label: 'E · Evidence for reason 1, and its source', hint: 'The home’s director says visitors cheer the residents.' },
+            { k: 'r2', label: 'R · Reason 2', hint: 'Boys learn to plan and lead.' },
+            { k: 'e2', label: 'E · Evidence for reason 2, and its source', hint: 'In our class survey, 40 of 60 boys want to help.' },
+            { k: 'close', label: 'C · Close the case: what should the reader do?', hint: 'Sign up at the office this week.' } ],
+    starters: ['Our yeshiva should', 'One reason is', 'For example,', 'This shows that', 'In addition,', 'For these reasons,'],
+    min: 150,
+    checks: [
+      { t: 'My first sentence states my claim.', first: 'claim' },
+      { t: 'I used glue words to link my reasons and proof.', any: ['in addition', 'furthermore', 'another reason', 'as a result', 'consequently', 'because of this', 'for example', 'for instance', 'this shows', 'this demonstrates'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'I kept a formal voice: no slang, no "you guys", no "!!!".', self: true },
+      { t: 'My ending closes the case: claim, best reason, and what to do. No new reason, no doubt.', self: true } ],
+    rubric: ['A clear claim people could argue about', 'Reasons with relevant, credible evidence', 'Glue words that link claim, reasons and proof', 'A formal voice', 'An ending that closes the case'],
+    pics: ['⚖️', '📰', '🏫', '✍️'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U61', pre: 'lessons', title: 'Make Your Case', c: 'WRIT', grade: 6,
+    skills: ['WRIT.ESSAY.L07.01', 'WRIT.ESSAY.L07.04', 'WRIT.ESSAY.L07.02', 'WRIT.PARA.L07.01', 'WRIT.PARA.L07.02', 'WRIT.PARA.L07.03'],
+    review: ['WRIT.ESSAY.L06.06', 'WRIT.PARA.L06.10', 'WRIT.PARA.L06.12'], n: 10, task: PIECE });
 })();
 </script>

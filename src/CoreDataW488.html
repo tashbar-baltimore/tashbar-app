@@ -374,5 +374,30 @@
     b.done = 'Your ending *lands*: it *ties back*, with no lecture.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L07.05']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* The unit's real task (gap A3b): a whole story for The Beacon, using every move this unit taught. */
+  var PIECE = { id: 'W48.G6.P2', title: 'A Story That Holds the Reader', grade: 6, kind: 'story',
+    prompt: 'Write a story for The Beacon, true or made up. Choose one: something went wrong just before Shabbos, a boy lost something on a class trip, or a hard job he finally finished. Open with a hook that orients the reader: who, where, and why care. Keep one point of view. Use one short flashback, and bring the reader back to now. End with a resolution or reflection that ties back to your opening.',
+    strategy: { name: 'POW + Hold the Reader',
+      steps: [['P', 'Pick my idea'], ['O', 'Organize my notes'], ['W', 'Write and say more']],
+      more: [['H', 'Hook and orient: who, where, why care'], ['V', 'View: pick I or he, and keep it'], ['F', 'Flashback: go back with "had", come back with "Now,"'], ['E', 'Ending that lands: tie back to the opening']] },
+    plan: [ { k: 'hook', label: 'Hook: the first moment', hint: 'The challah slid off the tray an hour before Shabbos.' },
+            { k: 'who', label: 'Orient: who and where', hint: 'Dovi, alone in the kitchen' },
+            { k: 'care', label: 'Why care: what he wants or could lose', hint: 'He promised his mother he would bring it to Bubby.' },
+            { k: 'back', label: 'Flashback: what had happened before', hint: 'That morning he had braided it himself.' },
+            { k: 'end', label: 'Ending: the opening image, changed', hint: 'A lopsided challah, the best one at the table' } ],
+    starters: ['Just before', 'He had', 'The night before,', 'Now,', 'By the time', 'In the end,'],
+    min: 150,
+    checks: [
+      { t: 'I wrote at least 10 sentences.', sentences: 10 },
+      { t: 'My flashback is signaled: an earlier time, and "had".', any: ['had', 'earlier', 'the night before', 'the day before'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'I kept one point of view all the way through.', self: true },
+      { t: 'My ending ties back to my opening, with no pasted-on lesson.', self: true } ],
+    rubric: ['An opening that hooks and orients', 'One point of view, kept', 'A clear flashback and a return to now', 'An ending that lands and ties back', 'Capitals, punctuation and spelling'],
+    pics: ['📖', '🍞', '📷', '🌧️'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U62', pre: 'lessons', title: 'Stories That Hold the Reader', c: 'WRIT', grade: 6,
+    skills: ['WRIT.ESSAY.L07.05', 'WRIT.ESSAY.L07.06', 'WRIT.ESSAY.L07.03', 'WRIT.PARA.L07.04', 'WRIT.SENT.L07.01', 'WRIT.PARA.L07.05'],
+    review: ['WRIT.PARA.L07.03', 'WRIT.PARA.L06.04', 'WRIT.PARA.L06.06'], n: 10, task: PIECE });
 })();
 </script>

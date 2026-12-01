@@ -300,5 +300,29 @@
         say:'Right, wrong point, or no source? Sort each line.', how:'Check the main point first. Then the brackets.'}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* The unit's real task (gap A3b): a short research report for The Beacon, from a narrow question to credited sources. */
+  var PIECE = { id: 'W48.G6.P4', title: 'A Beacon Research Report', grade: 6, kind: 'research',
+    prompt: 'Write a short research report for The Beacon. Pick a big topic: your shul, Shabbos food, the yeshiva bus, or the harbor. Narrow it to one question your sources can answer. Find facts in at least two sources: a library book, a trusted web page, or an interview with a grown-up who knows, like your father, your rebbe or a neighbor who does that job. Answer your question in three short body paragraphs. Paraphrase plain facts, quote only when the exact words matter, and credit every source with a signal phrase.',
+    strategy: { name: 'Research Desk',
+      steps: [['Q', 'Question: narrow it and test it'], ['N', 'Notes: quote or paraphrase'], ['C', 'Credit every source'], ['O', 'Outline: I, II, III']] },
+    plan: [ { k: 'question', label: 'Q · My question', hint: 'How does the yeshiva bus get every boy home safely?' },
+            { k: 'i', label: 'I · Main point 1 and its source', hint: 'The route is planned before the year (the driver)' },
+            { k: 'ii', label: 'II · Main point 2 and its source', hint: 'Safety checks every morning (state web page)' },
+            { k: 'iii', label: 'III · Main point 3 and its source', hint: 'Rules on the bus (school handbook)' },
+            { k: 'sources', label: 'My sources: the name or title of each', hint: 'Mr. Weiss the driver; the school handbook' } ],
+    starters: ['How does', 'According to', 'explains that', 'The handbook says,', 'In an interview,', 'In the end,'],
+    min: 160,
+    checks: [
+      { t: 'My first sentence tells the question my report answers.', first: 'question' },
+      { t: 'I credited my sources with a signal phrase.', any: ['according to', 'explains', 'says', 'said', 'reports', 'writes', 'told me'] },
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'I paraphrased plain facts and put quotation marks around exact words.', self: true } ],
+    rubric: ['A narrow question the report answers', 'Facts from two or more sources', 'Quotes and paraphrases used well', 'Every fact credited with a signal phrase', 'One main point per paragraph, in order'],
+    pics: ['🔍', '📚', '🚌', '🎤'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U64', pre: 'lessons', title: 'Research Desk', c: 'WRIT', grade: 6,
+    skills: ['WRIT.RES.L07.01', 'WRIT.RES.L07.02', 'WRIT.RES.L07.03', 'WRIT.RES.L07.04'],
+    review: ['WRIT.PARA.L07.06', 'WRIT.ESSAY.L07.04', 'WRIT.RES.L06.02'], n: 10, task: PIECE });
 })();
 </script>

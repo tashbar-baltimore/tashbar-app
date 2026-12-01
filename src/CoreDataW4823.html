@@ -300,5 +300,30 @@
         say:'Keep it, fix it, or cut it?', how:'Proof stays. Retelling gets fixed. Off the claim goes.'}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* The unit's real task (gap A3b): a whole reading response for The Beacon's Book Corner, a claim proved with RACE. */
+  var PIECE = { id: 'W48.G6.P5', title: 'Book Corner: A Claim About a Character', grade: 6, kind: 'response',
+    prompt: 'Write a reading response for The Beacon’s Book Corner. Write about “Show Me” or a story you read in class this year. Make a claim about a character: what he is like, or how he changes. Prove it in two body paragraphs. Each one cites a detail or a quote from the story and explains what it shows. Add one sentence about a choice the author made. Then reread: does every paragraph prove your claim?',
+    strategy: { name: 'Claim + RACE',
+      steps: [['R', 'Restate the question'], ['A', 'Answer it: my claim'], ['C', 'Cite the text: a detail or a quote'], ['E', 'Explain: what it shows']],
+      more: [['2', 'Two details prove a claim'], ['A', 'Author’s craft: why did he write it that way?'], ['R', 'Revise: every paragraph proves the claim']] },
+    plan: [ { k: 'claim', label: 'My claim about the character', hint: 'Shmuel changes from too proud to ask to ready to learn.' },
+            { k: 'd1', label: 'Detail 1 from the story', hint: 'He mutters, “I’ll do it myself.”' },
+            { k: 'd2', label: 'Detail 2 from the story', hint: 'He slides the sefer to the middle. “Show me.”' },
+            { k: 'craft', label: 'A choice the author made, and why', hint: 'The short ending, “Show me,” to show how hard it was to say' },
+            { k: 'end', label: 'My ending', hint: 'Asking for help takes courage.' } ],
+    starters: ['In the story,', 'The author writes,', 'This shows', 'At first,', 'By the end,', 'The author'],
+    min: 140,
+    checks: [
+      { t: 'My first sentence states my claim about the character.', first: 'claim' },
+      { t: 'I cited the story.', any: ['in the story', 'the story', 'the author', 'writes', 'says'] },
+      { t: 'I explained what each detail shows.', any: ['shows', 'means', 'proves'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'Every body paragraph proves my claim. I cut any retelling.', self: true } ],
+    rubric: ['A claim about a character, not a plot fact', 'Two details from the story that prove it', 'Each detail explained: what it shows', 'A sentence about the author’s craft', 'Every paragraph proves the claim'],
+    pics: ['📚', '💡', '📖', '🔖'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U65', pre: 'lessons', title: 'Writing About Reading', c: 'WRIT', grade: 6,
+    skills: ['WRIT.ESSAY.L07.09', 'WRIT.PARA.L07.09', 'WRIT.PARA.L07.10', 'WRIT.ESSAY.L07.10'],
+    review: ['WRIT.RES.L07.02', 'WRIT.RES.L07.03', 'WRIT.ESSAY.L07.02'], n: 10, task: PIECE });
 })();
 </script>
