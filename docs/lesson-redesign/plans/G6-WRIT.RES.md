@@ -21,71 +21,74 @@
 ## The check questions (fixed lists in CoreDataW4818.html; first option right) and which screen teaches each
 | Lesson | Check question | Right answer | Taught by |
 |---|---|---|---|
-| .01 | Benny: "What is everything about Pesach?" Which mistake? | too big | Learn 3 (sort: "Too big" bin, "What is everything about trains?"), Try 3 (edit: "all buses" → our yeshiva's) |
-| .01 | Eli: "What will the bus look like in 50 years?" Which mistake? | can't be found | Learn 2 (Who's right: "What will trains look like in 2300?"), Learn 3 (sort), Try 3 (a newspaper from next year) |
-| .01 | Order: The yeshiva library / Its new seforim / How does the library choose new seforim? | that order | Learn 1 (the zoom chain: Topic → One part → Question), Try 2 (storymap: snow → the city's snowplows → the question) |
-| .02 | Mr. Peretz: "Proofing is the time the dough rests and rises ..." Quote or paraphrase? | quote it | Learn 2 (organizer: "A water main is a big pipe under the street" goes in Quote it; the how names "a definition: quote it"), Try 3 (edit: the definition mark becomes quote) |
-| .02 | Benny: Mr. Peretz said, "The bakery opens at 5:00 ..." What is wrong? | a wasted quote | Learn 1 (model: a wasted quote next to a paraphrase), Try 2 (evidence: tap the wasted quote) |
-| .02 | Tiles: Mr. Peretz says / that before sunrise, / the bakers / light the ovens. | that order | Learn 1 (model: "Weiss explains that the lakes fill ..."), Try 1 (he writes a fact in his own words) |
-| .03 | Yoni: "According to the article, the sofer worked on it for a year." What kind of credit? | vague credit | Learn 2 (Who's right: "According to the article, the shul is a museum now"), Learn 3 (sort), Try 3 (edit: "The article says" → the web page's title) |
-| .03 | Eli: "In his book The Sofer's Craft, Rabbi Dovid Stein explains ..." What kind of credit? | full credit | Learn 1 (the signal-phrase chain), Learn 3 (sort: Full credit bin), Try 2 (he writes the full-credit sentence) |
-| .03 | Tiles: Rabbi Stein / explains in his book / that a sofer / writes with a quill. | that order | Learn 1 (who + verb, then the fact), Try 2 (write) |
-| .04 | Under "II. They lay the s'chach on top": "A. Each wall is a wood panel (Mr. Gross)." Which mistake? | under the wrong point | Learn 2 (names the three mistakes), Try 3 (timeline: each sub-point under its main point) |
-| .04 | Main point "III. The ushpizin picture hangs by the door." Which mistake? | a fact as a main point | Learn 1 (model: main points cover a paragraph), Learn 2 (the extra card "The oven is hot." fits no main-point box; chavrusa says why) |
-| .04 | Order: I. The boys put up the walls. / A. Wood panels (Mr. Gross). / II. They lay the s'chach. / A. Bamboo mats (Mr. Gross). | that order | Learn 1 (the I / A / II / A model), Learn 2 |
-All 12 read: one right answer each, nothing printed on the page, every term in the options is taught first. **No check-question fix needed.** Each has a new "How to do it" box (KEEP in the unit file): 2-3 steps with a worked example on other words.
+| .01 | Benny: "What is everything about Pesach?" Which mistake? | too big | Learn 3 (storymap: the extra card "What is everything about winter?", the how names "too big"), Try 2 (edit: "all buses" → our yeshiva's), Try 3 (write: a too-big question gets "That is too big") |
+| .01 | Eli: "What will the bus look like in 50 years?" Which mistake? | can't be found | Learn 2 (Who's right: "What will trains look like in 2300?"), Try 2 (edit: "How does our bus run in 3000?" → in winter) |
+| .01 | Order: The yeshiva library / Its new seforim / How does the library choose new seforim? | that order | Learn 1 (the zoom chain), Learn 3 (storymap: snow → the city's snowplows → the question), Try 3 (plan: topic → one food → question) |
+| .02 | Mr. Peretz: "Proofing is the time the dough rests and rises ..." Quote or paraphrase? | quote it | Learn 2 (organizer: "Turbidity means how cloudy the water is." goes in Quote it), Try 3 (edit: Haddad's lost definition put back in quotes) |
+| .02 | Benny: Mr. Peretz said, "The bakery opens at 5:00 ..." What is wrong? | a wasted quote | Learn 1 (model names a wasted quote and a lost phrase, with the fix), Try 3 (edit: "daily" in quote marks) |
+| .02 | Tiles: Mr. Peretz says / that before sunrise, / the bakers / light the ovens. | that order | Learn 1 ("Weiss explains that ..."), Try 2 (write: "Mr. Haddad says that" + his plain fact in his own words) |
+| .03 | Yoni: "According to the article, the sofer worked on it for a year." What kind of credit? | vague credit | Learn 2 (Who's right), Learn 3 (sort), Try 3 (edit: "The article says" → the web page's title) |
+| .03 | Eli: "In his book The Sofer's Craft, Rabbi Dovid Stein explains ..." What kind of credit? | full credit | Learn 1 (the signal-phrase chain), Learn 3 (sort: Full credit), Try 2 (storymap: source, verb, fact) |
+| .03 | Tiles: Rabbi Stein / explains in his book / that a sofer / writes with a quill. | that order | Learn 1, Try 2 (storymap: Mr. Halabi, a museum guide, / explains / that the shul has a mikveh.) |
+| .04 | Under "II. They lay the s'chach on top": "A. Each wall is a wood panel (Mr. Gross)." Which mistake? | under the wrong point | Learn 1 (model), Try 3 (organizer: each sub-point beside the main point it is about; a wrong row is sent back) |
+| .04 | Main point "III. The ushpizin picture hangs by the door." Which mistake? | a fact as a main point | Learn 2 (write: one fact is a sub-point; chavrusa says why), Try 2 (edit: "III. Egg makes it shine" → B.), Try 3 (extra card "The oven is hot.") |
+| .04 | Order: I. The boys put up the walls. / A. Wood panels (Mr. Gross). / II. They lay the s'chach. / A. Bamboo mats (Mr. Gross). | that order | Learn 1 (the I / A / II / A model), Try 2, Try 3 |
+All 12 read: one right answer each, nothing printed on the page, every term in the options is taught first. **No check-question fix needed.** Each has a "How to do it" box (KEEP in the unit file): 2-3 steps with a worked example on other words.
 
 ## The plan, screen by screen (H = opening, T = Try it, L = learn card, C = Show me)
 ### .01 Narrow the Question (style workshop; opening puzzle, photo `w48-g6u1-opener`)
 - H: Mr. Gross writes one word on the board: Trains. How can one word become a short report?
-- T1 REVIEW (write, photo `baltimore-skyline`): rewrite Yoni's "Is the harbor busy?" as a how or why question (Grade 4 skill).
+- T1 REVIEW (cloze, photo `baltimore-skyline`): "Is the harbor busy?" gets a yes; he picks How to start "___ do ships use the Baltimore harbor?" (Grade 4: how or why, not yes/no).
 - L1 I DO (drawn chain Topic → One part → Question, "zoom in" arrows): trains → the freight train past our yeshiva → How does that train carry goods to Baltimore?
 - L2 Who's right: "What will trains look like in 2300?" Eli: it can't be found.
-- L3 WE DO in learn (sort into Too big / Yes/no / Can't be found; chavrusa line).
-- T2 WE DO (storymap, photo `snow-covered-cars-street`): snow → the city's snowplows → How do the plows clear our street? (two wrong cards).
-- T3 YOU DO, BIG MOMENT (edit, 3 fixes): Benny's research plan for the yeshiva bus: too big, yes/no, can't be found.
+- L3 WE DO in learn (storymap): snow → the city's snowplows → How do the plows clear our street?; a too-big and a yes/no card are left out; chavrusa says why.
+- T2 WE DO (edit, 3 fixes, help showing): Benny's bus plan: "all buses" (too big), "Does our bus ..." (yes/no), "How does our bus run in 3000?" (can't be found).
+- T3 YOU DO, BIG MOMENT (write, photo `challah-on-shabbos-tray`): the topic Shabbos food; he zooms to one food and writes his own how or why question (plan: topic, one part, question). The only lesson of the four that ends on a write.
 ### .02 Quote or Paraphrase? (style build; opening notice, photo `w48-check-source`)
 - H: Gavriel's report is all quotes. Why does it sound like nobody wrote it?
-- T1 REVIEW (write, own words, photo `core-c45-p-tower`): one note card from the web page: the fact in his words, then Source: web page.
-- L1 I DO (drawn compare model): two plain facts, each as a wasted quote and as a paraphrase ("Weiss explains that ...").
-- L2 WE DO in learn (organizer compare: Quote it / Paraphrase it; Mr. Weiss's row shown, he places Mr. Haddad's definition and plain fact; chavrusa line).
-- T2 WE DO (evidence, photo `w48-best-evidence`): tap the sentence in Eli's draft with the wasted quote.
-- T3 YOU DO, BIG MOMENT (edit, 3 fixes): Gavriel's four notes, each marked quote or paraphrase; three marks are wrong (a plain fact, a strong phrase, a definition).
+- T1 REVIEW (evidence, photo `core-c45-p-tower`): three note cards for one web-page fact; he taps the one in his own words with its source (Grade 5 Note Cards).
+- L1 I DO (drawn model): a wasted quote and a lost phrase, each beside its fix ("Weiss explains that ...", "Weiss calls the reservoirs “the city's savings account of water.”").
+- L2 WE DO in learn (organizer Quote it / Paraphrase it; Mr. Weiss's row shown; he places Mr. Haddad's definition "Turbidity means how cloudy the water is." and his plain fact "We test the water every day."; chavrusa line). Each fact has one source in the whole lesson.
+- T2 WE DO (write, photo `w48-best-evidence`): "Mr. Haddad says that" + his plain fact in his own words (the check's tile sentence, practised).
+- T3 YOU DO, BIG MOMENT (edit, 3 fixes): Eli's real draft paragraph: a wasted quote ("daily" in quote marks), a lost phrase ("the city's storage" → “savings account of water”), a lost definition ("turbidity is dirt" → “how cloudy the water is”).
 ### .03 Credit the Source (style case; opening mystery, photo `lloyd-street-synagogue-baltimore`)
-- H: Benny writes, "A website says it was built in 1845." Which website? How can a reader check it?
-- T1 REVIEW (label on the Grade 5 drawing `g5-writ-res-sources-wide`): the magazine's name, the article's title, the article's author.
+One source per fact in the whole lesson: Azoulay's book = built in 1845; the web page *Lloyd Street Then and Now* = a museum today; Mr. Halabi the guide = the mikveh and the quote "Every brick tells a story."
+- H: Benny writes, "A website says this shul is a museum." Which website? How can a reader check it?
+- T1 REVIEW (write, photo `library-bookshelves-lamps`): the source-list line for Benny's book: Shuls of Old Baltimore, by Mordechai Azoulay (Grade 5 Source List).
 - L1 I DO (drawn chain: The source → Who + a verb → The fact): "In his book Shuls of Old Baltimore, / Mordechai Azoulay explains / that the shul was built in 1845."
 - L2 Who's right: "According to the article ..." is vague credit.
 - L3 WE DO in learn (sort Full / Vague / No credit, photo `w48-beacon-cast`; chavrusa line).
-- T2 WE DO (write with a starter, photo `library-bookshelves-lamps`): "In his book Shuls of Old Baltimore," + author + verb + the fact.
-- T3 YOU DO, BIG MOMENT (edit, 3 fixes): Benny's paragraph: "The article" → the web page's title; "A book" → book by Mordechai Azoulay; "Someone" → Mr. Halabi, a museum guide.
+- T2 WE DO (storymap, photo `w48-g8u1-opener`): he builds "Mr. Halabi, a museum guide, / explains / that the shul has a mikveh." ("Someone" and "According to people," are left out).
+- T3 YOU DO, BIG MOMENT (edit, 3 fixes): Benny's paragraph: "The article" → web page Lloyd Street Then and Now; "A book" → book by Mordechai Azoulay; "Someone" → Mr. Halabi, a museum guide.
 ### .04 Notes to Outline (style teachback; opening challenge, photo `bakery-bread-shelves`)
-- H: Akiva has nine note cards about the challah bakery. How do nine cards become one plan?
-- T1 REVIEW (sort, photo `bowl-of-flour`): his cards into Mixing / Braiding / Baking (Group It).
-- L1 I DO (drawn compare: Gavriel's water outline, I / II / III with A and its source).
-- L2 WE DO in learn (organizer: row I shown; he fills row II; the extra card "The oven is hot." is a fact, not a main point; chavrusa line).
-- T2 YOU DO (write, photo `core-math-meas0404-today`): the next sub-point under III from Mr. Sasson's interview, with (Mr. Sasson).
-- T3 YOU DO, BIG MOMENT (timeline): main point I is the start; he puts four sub-points under main point II (braid) and III (bake).
+- H: Akiva has six note cards about the challah bakery. How do six cards become one plan?
+- T1 REVIEW (sort, photo `core-f-flu0301-today`): Yoni's garden notes into Planting / Watering / Picking (Group It; other facts than the outline).
+- L1 I DO (drawn compare: Gavriel's water outline, I / II / III, each with a sub-point and its source in parentheses).
+- L2 WE DO in learn (write, photo `core-math-meas0404-today`): main point III is shown; from Mr. Sasson's words he writes one sub-point, "the fact, then the source in ( )", no letter needed; chavrusa says why it is not a main point.
+- T2 WE DO (edit, 3 fixes): Eli's copy of the outline: a sub-point with no source, a vague source "(online)", and a fact written as main point III (→ B.).
+- T3 YOU DO, BIG MOMENT (organizer shaped as the outline, 3 rows): row I shown; he places main points II and III in the order the challah is made and puts each sub-point (with its source) beside the right main point; "The oven is hot." fits nowhere (a fact with no source is not a main point).
 
-## Rules a computer counts (checked: `QUALITY_V5=1`, fails total 0)
-Who's right in .01 and .03 only (never two in a row, half the set). Organizer as an activity in .02 and .04 only (half). No lesson ends with write. Slot screens at most 2 per lesson. Big moment: an edit with 3 fixes (.01-.03), a timeline (.04); .03 also has a label. At least 3 library pictures per lesson (hook + two Try its; .03: hook, a learn card, a Try it).
+## Rules a computer counts (checked: qg.js QUALITY and QUALITY_V5=1, fails total 0 both)
+Who's right in .01 and .03 only. Organizer as an activity in .02 and .04 only. Only .01 ends on a write. Slot screens at most 2 per lesson. Every lesson has a big kind among its Try its (an edit with 3 fixes: .01 we do, .02 big moment, .03 big moment, .04 we do). At least 3 library pictures per lesson.
 
 ## Pictures
-- **Reused from the library (13):** w48-g6u1-opener, baltimore-skyline, snow-covered-cars-street, w48-check-source, core-c45-p-tower, w48-best-evidence, lloyd-street-synagogue-baltimore, w48-beacon-cast, library-bookshelves-lamps, g5-writ-res-sources-wide (label), bakery-bread-shelves, bowl-of-flour, core-math-meas0404-today.
-- **No picture on the big edits and the timeline:** with a picture in the reading band, the edit text and the timeline ran under the footer at 1366x768 (seen in the first look). They now fit; the lesson's pictures sit on the opening, the review and the we-do.
-- **Ordered (docs/art-orders/QUEUE.md, "NEW, to email"):** G6-WRIT.RES-1 (Gavriel interviews the engineer at the filtration plant, .02 opening), G6-WRIT.RES-2 (Akiva builds his outline on a corkboard, .04 learn 1), G6-WRIT.RES-3 (Benny and the guide inside the Lloyd Street shul, .03 Try 2).
+- **Reused from the library (13):** w48-g6u1-opener, baltimore-skyline, challah-on-shabbos-tray, w48-check-source, core-c45-p-tower, w48-best-evidence, lloyd-street-synagogue-baltimore, w48-beacon-cast, library-bookshelves-lamps, w48-g8u1-opener, bakery-bread-shelves, core-f-flu0301-today, core-math-meas0404-today.
+- **No picture on the edits and the outline organizer:** with a picture in the reading band they ran under the footer at 1366x768.
+- **Ordered (docs/art-orders/QUEUE.md):** G6-WRIT.RES-1 (Gavriel interviews the engineer, .02 opening), G6-WRIT.RES-2 (Akiva's outline on a corkboard, .04 learn 1), G6-WRIT.RES-3 (Benny and the guide in the Lloyd Street shul, .03).
 
-## The write screens (tested in the real checker, wrCheck through T.write.judge)
-- .01 T1: 4 fair (How do ships use the Baltimore harbor? / Why is the harbor so busy? / How do the boats unload at the harbor? / Why do so many ships come to our port?) all reach "check yours"; 3 wrong (Is the harbor busy today? / Does the harbor have many ships? / How do trains get to Baltimore?) each get their tip.
-- .02 T1: 4 fair (own words + Source: web page, also "(web page)") pass; copied words, no source, and a wrong fact each get their tip.
-- .03 T2: 4 fair (explains / writes / says / reports, also "Azulay" spelled short) pass; "the book says", no date, no author each get their tip.
-- .04 T2: 4 fair (Mr. Sasson / interview / baker as the source) pass; no source, a fact from another point, a fact about braiding each get their tip.
-Keys use neg:false (a "will" or "too" before them would cancel them otherwise). No key is a short word one letter from a common word ("gold" was dropped: it matched "good").
+## The write screens (tested in the real checker, T.write.judge)
+- .01 T3 (his own question): fair "How does a bakery braid challah for Shabbos?", "Why do people eat cholent on Shabbos day?", "How does the blech keep the soup hot?", "Why is gefilte fish served on Friday night?" pass; "Is challah sweet? How?" (order), "How is all the food in the world made?" (too big), "How will cholent taste in 3000?" (the future cancels the food: tip "as it is today"), "Does kugel taste good?" each get a tip. How/why is asked for in the say line and the plan.
+- .02 T2: 4 fair paraphrases after "Mr. Haddad says that" pass; his exact words, "do not test", and a wrong fact each get a tip.
+- .03 T1: 4 fair lines (with or without comma, period, "Azulay", surname only) pass; author first, title only get a tip. Known gap: "by Mordechai Azoulay, Shuls of Old Baltimore" passes (the checker reads a comma as a clause break, so order across it cannot be caught); the self-compare then shows the model line.
+- .04 L2: 4 fair sub-points pass; no source, "does not make it shine", a fact from another point each get a tip. "B. Egg ..." gets a soft note (one-letter words); the screen says "No letter needed".
 
 ## Accuracy notes
-- Lloyd Street Synagogue, Baltimore: built 1845 (catalog row); a mikveh was found in its basement; it is part of the Jewish Museum of Maryland today; its congregation's first rav (Rabbi Avraham Rice) came from Bavaria, Germany.
-- Challah: flour, water, eggs and yeast; the dough rises about an hour; six-strand braids are common; it bakes about 30 minutes; egg brushed on top makes it shine.
-- Water: rain and melting snow fill reservoirs; water mains run under streets; sand and gravel filter water at a plant; workers test it daily.
+- Lloyd Street Synagogue, Baltimore: built 1845; a mikveh was found in its basement; part of the Jewish Museum of Maryland today; its congregation's first rav (Rabbi Avraham Rice) came from Bavaria, Germany.
+- Challah: flour, water, eggs and yeast; yeast makes the dough rise; six-strand braids are common; it bakes about 30 minutes; egg brushed on top makes it shine.
+- Water: rain and melting snow fill reservoirs; turbidity is how cloudy water is; plants test water daily.
 
 ## The look test (audit.js at 1366x768 and 390x844)
-All 4 lessons mastered, 0 page errors at both sizes. Fixed after looking: the chain models said "Cause / So then / Effect" (now Topic / One part / Question and The source / Who + a verb / The fact); the .02 learn 1 model did not draw with one row (now two); the edit and timeline screens ran under the footer (pictures moved off them; the timeline holds two main points with point I as its start); the .03 label review ran under the footer (shorter how, no extra label); the .04 learn 2 organizer ran under the footer (two rows).
+All 4 lessons mastered, 0 page errors at both sizes; every sheet looked at. Fixed after looking: chain labels (were Cause / So then / Effect), the .02 model with one row did not draw, edits/label/outline organizer under the footer (pictures moved off; shorter cards; .04 outline starts with row I shown).
+
+## Review
+One fresh review (coordinator, 2026-12-01): no wrong answer key, three scores of 2. Main point: three big moments were "edit, 3 fixes" screens chosen to dodge the writelast count. Rebuilt: .01's big moment is now his own narrowed question (write); .02's is a real draft paragraph with a wasted quote, a lost phrase and a lost definition to fix; .03 keeps the credit edit (the real skill); .04's is a three-row outline he builds, with the outline mistakes practised in the edit before it. Only .01 ends on a write. Also fixed: .02 "copy." choice gone, the edit no longer repeats the organizer's notes, "lost phrase" is named on learn 1, "water main" gone, each fact has one source, the definition is a real term (turbidity), the "X says that" sentence is practised (Try 2); .03 we do uses a new fact and source (Mr. Halabi, the mikveh) and no "Gavriel's sentence", every fact keeps one source across the lesson, the review is the whole Source List skill (he writes the line); .04 "no letter needed", main point III shown, the timeline and the re-sorted review facts are gone (review is the garden), "nine" → six cards, "brackets" → parentheses ( ), no "A." on outline cards, "does not" trap; .01 the edit's lines all fail a test except Topic ("Three spots fail a test"), the can't-be-found fix sits on a question, the review is now a cloze (no how/what dispute). Scores of 3 or the re-review: not yet run on the rebuilt screens.
