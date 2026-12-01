@@ -1,6 +1,6 @@
 /* Staff screens on the REAL server code over a MADE-UP school (made-up teacher, made-up boys named "Made-up ...").
    Run: node tools/screens/staff.js OUT TAG [head|teacher] [steps]
-   Steps (comma list, default all): home, today, yc, assign, pick, bkt, acc, settings.
+   Steps (comma list, default all): home (the page as it opens: Today, since D7 item 1), today, yc, assign, pick, bkt, acc, settings.
    Saves OUT/TAG-<step>-cb.png (1366x768) and -ph.png (390x844). Nothing here is part of the app.
    Same made-up school as tests/lib/classesbucket.js: the server runs in node (server/runtime.js); the page's google.script.run calls it. */
 const path = require('path'), fs = require('fs'), vm = require('vm');
@@ -69,7 +69,7 @@ function school() {
     for (const a of ['students','today','curriculum','reports','school']) if (steps.includes(a)) { await click('#sh-top [data-sh=area][data-v=' + a + ']'); await pg.waitForTimeout(1500); await shot(a); if (a === 'curriculum') { await click('#wt [data-wt=sk]'); await pg.evaluate(() => { const d = document.querySelector('#wt .wt-det'); if (d) d.scrollIntoView({ block: 'center' }); }); await shot(a + '-skill'); } await pg.evaluate(() => window.scrollTo(0, 900)); await shot(a + '-2'); await pg.evaluate(() => window.scrollTo(0, 0)); }
     if (steps.includes('famall')) { await click('#sh-top [data-sh=area][data-v=school]'); await pg.waitForTimeout(800); await click('[data-sh=do][data-k=famall]'); await shot('famall'); await pg.evaluate(() => { const d = document.getElementById('sh-dlg'); if (d) d.remove(); }); }
     /* run:<key> opens one staff tool (a key of the A list in src/StaffHome.html: msg, staff, famall, store, canteen, classes, now, wk, gs, lkt ...) the way its card does, pictures it, then closes it */
-    for (const s of steps.filter(x => /^run:/.test(x))) { const k = s.slice(4); await click('#sh-top [data-sh=area][data-v=home]'); await pg.evaluate(k => window.SH && window.SH.run(k), k); await pg.waitForTimeout(1800); await shot('run-' + k);
+    for (const s of steps.filter(x => /^run:/.test(x))) { const k = s.slice(4); await click('#sh-top [data-sh=area][data-v=today]'); await pg.evaluate(k => window.SH && window.SH.run(k), k); await pg.waitForTimeout(1800); await shot('run-' + k);
       await pg.evaluate(() => { const d = document.querySelector('#app aside.drawer,#app .drawer'); if (d) d.scrollTop = 700; }); await shot('run-' + k + '-2');
       await pg.evaluate(() => { ['#app aside.drawer [data-act=close],#app aside.drawer [data-sy=close],#app aside.drawer .x', '#sh-dlg [data-st=close]', '[data-shfr]', '[data-gi=close]', '#acPanel .x,#acPanel [aria-label=Close]', '#sb .x,#sb [aria-label=Close]'].forEach(s => { const x = document.querySelector(s); if (x) x.click(); }); const d = document.getElementById('sh-dlg'); if (d) d.remove(); }); await pg.waitForTimeout(600); }
     if (steps.some(s => ['yc', 'assign', 'pick', 'bkt', 'acc', 'settings'].includes(s))) await click('#sh-top [data-sh=area][data-v=today]');

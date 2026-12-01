@@ -1,5 +1,7 @@
 # New Lessons: the design (HoS 2026-11-27)
 
+> **Master prompt 5 (HoS 2026-12-01) wins where this page disagrees:** every lesson states its skill and what it builds on, and teaches in the proven order (review, I do, we do, you do, check). "Every screen should look different" now means different content, tools and problems, not a different order. See `PROMPTS.md`.
+
 **What the HoS asked for, in his words:** "I am not loving the way the lessons flow. The boys still have a lot of repetitive clicking that does not encourage understanding and it is boring. Redo the way lessons are taught, add much better informative graphics and interactive lessons and fun different ways to learn, and teach it in simple, quick, super kid-friendly language." Text "should be easy and fun to read, lay on the screen nicely, and the words that matter should be highlighted and pop." Hooks: "a picture, puzzle, a cool hook ... shouldn't be repetitive and boring, and they shouldn't be like the same three things."
 
 **HoS decisions (2026-11-27):** fewer, deeper activities instead of the fixed 2 + 5 · the fixed six steps change · done in 1.0 · go live.
