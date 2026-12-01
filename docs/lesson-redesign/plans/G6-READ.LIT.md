@@ -38,3 +38,12 @@ All four are fair (one right answer each, nothing printed on the page).
 
 ## Lesson review (one fresh reviewer, master prompt 4.6) and fixes
 Found: one wrong answer (.31: "Mr. Dahan has the lost key" keyed GUESSED, but Akiva never lets it on the board), the .30 wrapper and chair spots too close, the .33 label re-using the same labels (names gave the spot away), the .33 opening paying off the reveal, the .31 timeline being recall not proof, .32's edit half-true (Tuesdays too), the storymap inference reaching too far, Akiva always right in Who's right, the .33 combine answer the same as .32's, How boxes repeated per lesson. All fixed as in the tables above; How boxes rewritten per question (the app's answer guard replaced one that named the answer).
+
+## Shipped version (after master prompt 4.7's program-wide check "overused", 2026-12-01)
+Main's new check refuses any kind already in more than a third of all Round 2 lessons (write, organizer, sort, storymap, edit), a button opening, and "Who's right?" (over a quarter). So the shipped lessons use none of them; this section replaces the tables above where they differ.
+- **.30 case:** read ch. 1; three kinds (picture); dictation rule + chavrusa | findall: every inferred idea; **label the archive plan with what each clue proves** (big moment); combine: inference *because* clue.
+- **.31 workshop (opening: story, no buttons):** read ch. 2; Akiva's board (picture); evidence: the one line the boys saw + chavrusa | dictation: Akiva's rule; findall: every line for PROVED (Mr. Dahan's name is a decoy); **timeline: when each piece of proof reached the board** (big moment).
+- **.32 teachback:** read ch. 3; three parts (picture); combine + chavrusa | match: each line to clue / what I know / inference; dictation: build the 1951-photo inference ("stole it" is a decoy); **timeline: Mr. Dahan's week** (big moment; teaches check 1).
+- **.33 story:** read ch. 4; web picture: every clue points one way; evidence: the line that proves the wrapper + chavrusa | combine: answer *because* proof; findall: every idea that is not supported; **label the chapter 1 room with chapter 4's lines** (big moment).
+- Slot screens per lesson: 1, 2, 1, 2. First Try kinds: findall, dictation, match, combine. Openings: mystery, story, puzzle, predict, none with buttons. No write, organizer activity, sort, storymap, edit or Who's right.
+- Flows (A4c): KIT-WISHLIST line 31 is not DONE, so these play in the old order; this batch was finished before 4.7 (B4: finish the batch you are in).
