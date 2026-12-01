@@ -91,14 +91,31 @@
    SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
    "Screen layout"). Round 2 lessons are ALSO checked by:
      nowline      every activity's say (the orange NOW strip on the work) starts with an action word (NOW_VERB) and is not a question
+   MASTER PROMPT 5 (HoS 2026-12-01: "very clear skill building, one on top of the next. What skill is being worked on right now? How
+   does this lesson help a kid learn the skill? Not this busy work"; "let's do this"). The rules that forced variety for its own sake are
+   retired (hookrepeat, hookmix, stylerepeat, stylemix, firstrepeat, orderrepeat, guessrepeat, flowmix, flowrepeat, overused): they forbade
+   the proven teaching order in most lessons. From V5_FROM, a new or changed Round 2 lesson is ALSO checked by:
+     skill        its today line (the opening's title and the DONE line) is the skill as he says it: it starts with "I can"
+     bridge       bridge names the lesson it builds on (another lesson that exists); a boy who misses the review can be sent there
+     review       one Try it is the review of that earlier skill (review:true); in the proven order it is Try it 1
+     picmin       at least 3 real pictures in the lesson (pictures from the art library on the opening, learn cards or Try its, or TL_PIC_MAP
+                  entries), HoS 2026-12-01: "pictures keep kids immersed"
+     explicit     Grades K-5 (bands K1, B23, E45): the proven order, flow 'explicit' or the same shape (hook, review Try it, every learn
+                  card, then the other Try its, then check): review, I do, we do, you do, check
+   and, across its unit:
+     explicitmix  Grades 6-8 (band M68) may open with a puzzle he tries first (any other flow) in at most half the lessons of a unit
+                  (HoS 2026-12-01: "keep it a little bit fun, different, spontaneous for 6 to 8")
+   Lessons live on main are excused from these (they are upgraded over time); only new or changed lessons are held to them.
    It cannot judge everything (is it really a game? is it warm? does it build from easy to hard?): that still needs a person or an independent
    reviewer looking at the pictures (CLAUDE.md, "Quality guardrails"). */
 const fs = require('fs'), path = require('path');
 const FILE = path.join(__dirname, '..', 'quality-baseline.json');
+/* master prompt 5: its new rules start here, so batches already under way when the HoS said yes can finish first */
+const V5_FROM = Date.parse('2026-12-02T12:00:00Z');
 
 /* version 4.3: the rules of SCAN, run on what is live right now (origin/main), so a lesson that went live before this test is never blamed
    for a version 4.3 rule; only new or changed lessons are. Needs git and network (both there on GitHub); returns null if main cannot be read. */
-async function liveV43(scan) {
+async function liveV43(scan, v5) {
   if (process.env.QUALITY_NO_MAIN) return null;
   const cp = require('child_process'), os = require('os'), R = path.join(__dirname, '..', '..'), wt = path.join(os.tmpdir(), 'tl-live-main-' + process.pid);
   let br = null;
@@ -114,14 +131,14 @@ async function liveV43(scan) {
     await p.goto('http://app.test/');
     await p.waitForFunction(() => window.TLT && typeof BANK_ALL !== 'undefined' && Object.keys(BANK_ALL).length > 500, null, { timeout: 180000 });
     await p.waitForTimeout(8000);
-    return (await p.evaluate(scan)).res;
+    return (await p.evaluate(scan, v5)).res;
   } catch (e) { return null; }
   finally { try { if (br) await br.close(); } catch (e) {} try { cp.execSync('git worktree remove --force ' + JSON.stringify(wt), { cwd: R, stdio: 'ignore' }); } catch (e) {} }
 }
 
 module.exports = async function (pg) {
   const out = { fails: [], oks: [], counts: {} };
-  const SCAN = () => {
+  const SCAN = (V5) => {
     const S = x => String(x == null ? '' : x), words = s => S(s).trim().split(/\s+/).filter(Boolean).length;
     const MIS = /mistake|wrong|flipped|forgot|dropped|oops|mixed up|look-?alike|sneaky|tricky|trap|not right|is it right|which (one )?is right|right or|fix it|find the error|silly|❌|✗|✘/i;
     const res = {}, sent = t => S(t).replace(/\*/g, '').split(/(?<=[.!?]["”']?)\s+/).filter(x => x.trim()), maxW = t => Math.max(0, ...sent(t).map(words));
@@ -177,7 +194,16 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         const R2_SLOT = ['organizer', 'storymap', 'sort', 'match', 'tiles', 'order', 'cloze', 'evidence', 'findall', 'parts'];
         if (!Y.some(a => a && R2_BIG.indexOf(a.type) >= 0)) v.push('bigmoment');
         { const bigs = Y.filter(a => a && R2_BIG.indexOf(a.type) >= 0); if (bigs.length && bigs.every(a => a.type === 'edit' && (a.fix || []).length < 3)) v.push('shortedit'); }   /* version 4.7 */
-        r2Info[id] = { kinds: [...new Set(all.map(ty).filter(Boolean))], buttons: !!(Array.isArray(h.o) && h.o.length), who: whos > 0 };
+        const shp = (window.OB && OB.flowShape) ? OB.flowShape(b) : 'classic', expl = /^H T( L)+( T(\+\d+)?)+ C$/.test(shp);
+        r2Info[id] = { expl, band: b.band };
+        if (V5) {   /* master prompt 5 (HoS 2026-12-01): the skill, what it builds on, a review, the proven order */
+          const known = x => !!x && x !== id && !!((window.ONE_BITE && ONE_BITE[x]) || (typeof BANK_ALL !== 'undefined' && BANK_ALL[x]) || (typeof GEN !== 'undefined' && GEN[x]));
+          if (!/^I can\b/i.test(S(b.today).replace(/\*/g, '').trim())) v.push('skill');
+          if (!known(b.bridge)) v.push('bridge');
+          if (!Y.some(a => a && a.review === true) || (expl && !(Y[0] && Y[0].review === true))) v.push('review');
+          if (b.band !== 'M68' && !expl) v.push('explicit');
+          const nPics = (JSON.stringify([h, L, Y]).match(/"file":"[^"]+\.(webp|png|jpe?g|svg)"/g) || []).length + Object.keys(pm).filter(k => k.indexOf(id + '|') === 0).length;
+          if (nPics < 3) v.push('picmin'); }   /* HoS 2026-12-01: "I wouldn't mind the steady stream of pictures just flooding the app" */
         if (all.filter(a => R2_SLOT.indexOf(ty(a)) >= 0).length > 2) v.push('slotcap');
         if (Y.some(a => { if (!a || a.m) return false; const sv = a.story || (a.q && words(a.q) >= 4 ? a.q : ''); return words(S(sv).replace(/\*/g, '')) < 8; })) v.push('panel');   /* version 4.3: a real opening picture, or one ordered (QUEUE.md, checked below) */
         if (!/^(WRIT|LANG)\./.test(id) && all.filter(a => ty(a) !== 'write' && R2_REAL.indexOf(ty(a)) >= 0).length < 2) v.push('writemake');   /* version 4.3: write is real making only where writing is the skill */
@@ -189,15 +215,6 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
         const set2 = id.replace(/\.\d+$/, ''); (r2Sets[set2] = r2Sets[set2] || []).push(id); }
       const set = id.replace(/\.\d+$/, ''); (nfSets[set] = nfSets[set] || []).push(id);
       if (v.length) res[id] = [...new Set(v)]; });
-    { const ids = Object.keys(r2Info), n = ids.length, kc = {}; let nb = 0, nw = 0;   /* version 4.7: overused, counted over every Round 2 lesson */
-      ids.forEach(id => { r2Info[id].kinds.forEach(k => { kc[k] = (kc[k] || 0) + 1; }); if (r2Info[id].buttons) nb++; if (r2Info[id].who) nw++; });
-      if (n >= 30) ids.forEach(id => { const I = r2Info[id], free = k => k === 'write' && /^(WRIT|LANG)\./.test(id);
-        if (I.kinds.some(k => !free(k) && kc[k] * 3 > n) || (I.buttons && nb * 3 > n) || (I.who && nw * 4 > n)) res[id] = (res[id] || []).concat('overused'); }); }
-    Object.keys(nfSets).forEach(set => { const ids = nfSets[set].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })), kinds = ids.map(id => ONE_BITE[id].hook.kind), cnt = {};
-      kinds.forEach(k => { cnt[k] = (cnt[k] || 0) + 1; });
-      ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
-        if (i && kinds[i] === kinds[i - 1]) add('hookrepeat');
-        if (ids.length >= 4 && cnt[kinds[i]] * 3 > ids.length && kinds.slice(0, i).filter(k => k === kinds[i]).length * 3 >= ids.length) add('hookmix'); }); });
     Object.keys(r2Sets).forEach(set => { const ids = r2Sets[set].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })), n = ids.length;
       const B = ids.map(id => ONE_BITE[id]), st = B.map(b => b.style), first = B.map(b => (b.play[0] || {}).type), seq = B.map(b => b.play.map(a => a && a.type).join(' '));
       const who = B.map(b => b.learn.some(c => c && c.who)), mis = B.map(b => b.play.some(a => a && a.mis === true)), txt = B.map(b => JSON.stringify(b.play) + JSON.stringify(b.learn));
@@ -208,26 +225,19 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
       const org = B.map(b => b.learn.concat(b.play).some(x => x && ((x.act && x.act.type === 'organizer') || x.type === 'organizer')));
       const wl = ids.map((id, i) => { let o = B[i].play; try { o = OB.kitOrder(id); } catch (e) {} const z = o[o.length - 1]; return !!(z && z.type === 'write'); });
       const song = B.map(b => /"type":"(chant|move)"/.test(JSON.stringify(b.learn)));
-      const shape = B.map(b => (window.OB && OB.flowKind) ? OB.flowKind(b) : 'classic'), nCls = shape.filter(x => x === 'classic').length;   /* KIT-WISHLIST 31 */
       const nOrg = org.filter(Boolean).length, nWl = wl.filter(Boolean).length;
       ids.forEach((id, i) => { const add = c => { res[id] = (res[id] || []).concat(c).filter((x, j, a) => a.indexOf(x) === j); };
-        if (i && st[i] === st[i - 1]) add('stylerepeat');
-        if (n >= 4 && new Set(st).size < 4) add('stylemix');
-        if (i && first[i] === first[i - 1]) add('firstrepeat');
-        if (seq.slice(0, i).indexOf(seq[i]) >= 0) add('orderrepeat');
         if (who[i] && ((i && who[i - 1]) || (n >= 2 && who.filter(Boolean).length * 2 > n))) add('whorepeat');
         if (mis[i] && n >= 2 && mis.filter(Boolean).length * 2 > n) add('mismix');
         if ((md[i] && md.filter(Boolean).length > 1) || (chal[i] && i && chal[i - 1])) add('phrase');
         if (i && hop[i] && hop[i - 1]) add('hoprepeat');
         if (ordr[i] && n >= 3 && ordr.filter(Boolean).length * 3 > n) add('ordermix');
-        if (i && guess[i] && guess[i - 1]) add('guessrepeat');
         if (i && chant[i] && chant[i - 1]) add('chantrepeat');
         if (org[i] && n >= 2 && nOrg * 2 > n) add('orgmix');
         if (wl[i] && nWl > Math.max(1, Math.floor(n / 4))) add('writelast');
         if (i && song[i] && song[i - 1]) add('songrepeat');
         if (B[i].hook.kind === 'whatswrong' && B.slice(0, i).some(b => b.hook.kind === 'whatswrong')) add('wrongmix');
-        if (shape[i] === 'classic' && nCls > Math.max(1, Math.floor(n / 4))) add('flowmix');
-        if (i && shape[i] === shape[i - 1]) add('flowrepeat'); }); });
+        if (V5 && B[i].band === 'M68' && !r2Info[id].expl && ids.filter(x => !r2Info[x].expl).length * 2 > n) add('explicitmix'); }); });
     Object.keys(window.ONE_BITE || {}).forEach(id => { const b = ONE_BITE[id]; if (!b || !(b.do || b.your) || (window.OB && OB.isNF && OB.isNF(b))) return;
       const D = b.do || [], Y = b.your || [], all = D.concat(Y), v = [];
       if (D.length !== 2 || Y.length !== 5) v.push('count');
@@ -249,13 +259,14 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
     const r2 = Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && ONE_BITE[id].style != null && window.OB && OB.isNF && OB.isNF(ONE_BITE[id])).length;
     return { res, nf, r2, total: Object.keys(ONE_BITE || {}).filter(id => ONE_BITE[id] && (ONE_BITE[id].do || ONE_BITE[id].your || (window.OB && OB.isNF && OB.isNF(ONE_BITE[id])))).length };
   };
-  const found = await pg.evaluate(SCAN);
+  const V5 = Date.now() >= V5_FROM || !!process.env.QUALITY_V5;   /* QUALITY_V5=1 tries the prompt-5 rules before they start */
+  const found = await pg.evaluate(SCAN, V5);
   let base = { frozen: 0, lessons: {} };
   try { base = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) {}
   const listed = base.lessons || {}, frozen = Number(base.frozen) || 0, listSize = Object.keys(listed).length;
   const now = found.res, bad = [];
   /* version 4.3 rules (HoS 2026-11-30): live lessons that broke them on the day they began are excused from those rules only */
-  const V47 = ['shortedit', 'overused', 'flowmix', 'flowrepeat'], V43 = V47.concat(['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel']), F43 = path.join(__dirname, '..', 'quality-v43-before.json');
+  const V47 = ['shortedit', 'skill', 'bridge', 'review', 'explicit', 'explicitmix', 'picmin'], V43 = V47.concat(['writemake', 'orgmix', 'writelast', 'songrepeat', 'realpic', 'wrongmix', 'wordy', 'short', 'bigmoment', 'slotcap', 'panel']), F43 = path.join(__dirname, '..', 'quality-v43-before.json');
   let b43 = null; try { b43 = JSON.parse(fs.readFileSync(F43, 'utf8')); } catch (e) {}
   if (!b43 && process.env.QUALITY_V43_WRITE) {
     const first = {}; Object.keys(now).forEach(id => { const c = now[id].filter(x => V43.indexOf(x) >= 0); if (c.length) first[id] = c; });
@@ -265,7 +276,7 @@ const NOW_VERB = /^(tap|put|drag|move|build|make|write|type|draw|shade|cut|color
   let queue = ''; try { queue = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'art-orders', 'QUEUE.md'), 'utf8'); } catch (e) {}
   Object.keys(now).forEach(id => { if (queue.indexOf(id) >= 0) now[id] = now[id].filter(c => c !== 'realpic'); if (!now[id].length) delete now[id]; });
   if (b43 && Object.keys(ex43).length > (Number(b43.frozen) || 0)) bad.push('tests/quality-v43-before.json lists more lessons than its frozen ' + b43.frozen + ': lessons may only come OFF that list');
-  const live = Object.keys(now).some(id => now[id].some(c => V43.indexOf(c) >= 0)) ? await liveV43(SCAN) : null;   /* only when there is something to excuse */
+  const live = Object.keys(now).some(id => now[id].some(c => V43.indexOf(c) >= 0)) ? await liveV43(SCAN, V5) : null;   /* only when there is something to excuse */
   Object.keys(now).forEach(id => { now[id] = now[id].filter(c => !(V43.indexOf(c) >= 0 && ((ex43[id] && ex43[id].indexOf(c) >= 0) || (live && live[id] && live[id].indexOf(c) >= 0)))); if (!now[id].length) delete now[id]; });
   if (!live) Object.keys(now).forEach(id => { now[id] = now[id].filter(c => V47.indexOf(c) < 0); if (!now[id].length) delete now[id]; });   /* 4.7 rules only when main can be read (they excuse what is live) */
   if (live) out.oks.push('version 4.3 rules: lessons already live on main are excused from the 4.3 rules they already break there (only new or changed lessons are held to them)');
