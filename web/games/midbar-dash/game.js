@@ -27,9 +27,11 @@
     lantern: 'Zeidy\u2019s lantern', water: 'water for the camp', home: 'everyone home', freedFriend: 'You freed {f}! He joins your caravan.', foundThing: 'You found {t}!', freedSound: 'You freed', scroll: 'Zeidy\u2019s scroll', missionNew: 'Free {n} new sounds and reach the next camp!', missionGo: 'Run to the next camp! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
     obGap: 'A gap in the planks! Jump it!', obTumble: 'A tumbleweed! Jump it or dodge it!', obPool: 'A water pool! Jump over it!', windT: 'A wind gust! Hold on!',
     fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back to the tent soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
-    ride: 'Camel ride! Six right in a row!', rideEnd: 'Great riding! The camel needs a rest.', rideMiss: 'The camel stops to rest. Read on!',
+    ride: 'Camel ride! Four right in a row!', rideEnd: 'Great riding! The camel needs a rest.', rideMiss: 'The camel stops to rest. Read on!',
     tent: 'Treasure Tent', tentLine: 'Spend the light you earned by reading!', chest: 'A treasure chest! +5 light!', owned: 'Yours', wear: 'Use it', wearing: 'Using it', buy: 'Get it',
     water0: 'Water spilled!', waterOut: 'Out of water! The caravan rests. Try again!', waterSave: 'The camel saved your water!', waterCamp: 'You reached camp with water left!', shuffle: 'Watch out! The doors switch!',
+    refill: 'Water refilled!', camelWait: 'Your camel waited for you!', riding: 'Riding! Don\u2019t miss!', chestRead: 'Grab the chest that says', chestRight: 'The right chest! +5 light', chestWrong: 'Empty! Look again next time.',
+    sandFace: 'Pfff! A face full of sand!',
     daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.', stormHit: 'The storm caught you! Shake it off!', storm1: 'A sandstorm is behind you! Read right to stay ahead!', quick: 'Quick Gate! Double light!',
     hear: 'Listen. Run through the one you hear.', hearW: 'Read it. Run through the one that says it.',
     look: 'Listen. Find it. Watch out for its look-alikes!',
@@ -186,6 +188,13 @@
     var bw = (D.treasures || []).filter(function (t) { return t.id === (S.p.eq && S.p.eq.b); })[0], st = bw ? bw.cols : ['#2E6FB0', '#F2C14E', '#C0392B', '#F2C14E', '#2E6FB0']; st.forEach(function (col, i) { x.fillStyle = col; x.fillRect(64, 104 + i * 9, 128, 9); });
     x.fillStyle = 'rgba(255,240,210,.35)'; x.beginPath(); x.ellipse(110, 135, 50, 18, -0.3, 0, Math.PI * 2); x.fill();
     return (G.camT[ph] = PX.Texture.from(c)); }
+  /* THE WALL (HoS 2026-12-01: "why of all places is there a gate here? ... a wall, so the only way through is a door"): sandstone blocks across
+     the whole way, battlements on top; the gate and its doors stand in it */
+  function wallTex() { if (G.wallT) return G.wallT; var c = cv(256, 128), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#E2B27A'); g.addColorStop(1, '#C48A52'); x.fillStyle = g; x.fillRect(0, 0, 256, 128);
+    x.strokeStyle = 'rgba(110,62,28,.55)'; x.lineWidth = 3; for (var r = 0; r < 4; r++) { var y = r * 32; x.beginPath(); x.moveTo(0, y); x.lineTo(256, y); x.stroke(); for (var b = 0; b < 4; b++) { var bx = b * 64 + (r % 2) * 32; x.beginPath(); x.moveTo(bx, y); x.lineTo(bx, y + 32); x.stroke(); } }
+    for (var k = 0; k < 40; k++) { x.fillStyle = 'rgba(255,240,210,' + (0.05 + Math.random() * 0.08) + ')'; x.fillRect(Math.random() * 256, Math.random() * 128, 6 + Math.random() * 18, 3); }
+    return (G.wallT = PX.Texture.from(c)); }
+  function crenTex() { if (G.crenT) return G.crenT; var c = cv(128, 64), x = c.getContext('2d'); x.fillStyle = '#D9A86E'; x.fillRect(0, 24, 128, 40); x.fillRect(8, 0, 48, 30); x.fillRect(72, 0, 48, 30); x.strokeStyle = 'rgba(110,62,28,.5)'; x.lineWidth = 3; x.strokeRect(8, 1, 48, 29); x.strokeRect(72, 1, 48, 29); x.beginPath(); x.moveTo(0, 30); x.lineTo(128, 30); x.stroke(); return (G.crenT = PX.Texture.from(c)); }
   function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function grad(x, y0, y1, stops) { var g = x.createLinearGradient(0, y0, 0, y1); stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g; }
   var LOOK = {
@@ -369,6 +378,13 @@
     G.mid.width = w; G.mid.height = h * 0.17; G.mid.y = V.hz - h * 0.14; G.mid.tileScale.set(h * 0.17 / 256);
     G.near.width = w; G.near.height = h * 0.08; G.near.y = h - h * 0.08; G.near.tileScale.set(h * 0.08 / 128); G.near.alpha = 0.95; }
   function sy(z) { return V.hz + V.f * V.camH / z; }
+  /* A CHEST READ (review 3: reading between gates): three chests across the lanes, each marked with a sound he has met; the rabbi says one
+     (or it is written); only the right chest pays. A wrong chest is just empty: nothing is lost. The next gate waits until he is past them. */
+  function chestRead() { var R = RUN, lv = D.level(R.lid), pool = (lv ? lv.items : []).concat(D.order).filter(function (i, k, a) { return a.indexOf(i) === k && LE.met(S.p, i) && LE.reachable(R.lid, i) && ['letter', 'syl', 'word'].indexOf(D.items[i].kind) >= 0; });
+    if (!pool.length) return; var id = pool[Math.floor(Math.random() * Math.min(pool.length, 12))], Gc = LE.gate(S.p, R.lid, id, 3, { kind: 'hear' }); if (!Gc.choices || Gc.choices.length < 3 || !LE.fair(Gc)) return;
+    var lanes = LE.shuffle([-1, 0, 1], Math.random); Gc.choices.forEach(function (c, i) { var tx = obTex('chest'), sp = new PX.Container(), body = new PX.Sprite(tx); body.anchor.set(0.5, 0.7); var lab = txt(D.items[c.id].he, true, 70, '#FFF6D8', 1); lab.y = -150; sp.addChild(body, lab); sp.body = body;
+      var gl = new PX.Sprite(TX.glow); gl.visible = false; var ob = new PX.Sprite(TX.glow); ob.visible = false; sp.gl = gl; sp.ob = ob; G.props.addChild(sp); R.rocks = R.rocks || []; R.rocks.push({ z: 15, x: lanes[i] * V.lane, sp: sp, th: 136, kind: 'chest', right: !!c.right, he: D.items[c.id].he }); });
+    var said = (Gc.prompt && Gc.prompt.text) || D.items[id].name; tip('🎁 ' + T.chestRead + ' ' + said + '!'); hear(Gc.prompt && Gc.prompt.clip); R.gateT = Math.max(R.gateT, 2.2); }
   /* his FRIEND OF LIGHT (Treasure Tent): a glowing companion that flies around him while he runs */
   function compTick(dt, rx, ry, rh) { var c = (D.treasures || []).filter(function (t) { return t.id === (S.p.eq && S.p.eq.c); })[0], sp = G.comp || (G.comp = (function () { var o = new PX.Sprite(TX.glow); o.anchor.set(0.5); o.blendMode = PX.BLEND_MODES.ADD; G.fxl.addChild(o); return o; })());
     sp.visible = !!c && !!RUN && !RUN.place; if (!sp.visible) return; var t = RUN.t || 0, k = rh / 256; sp.tint = c.col; sp.position.set(rx + Math.cos(t * 2.2) * rh * 0.42, ry - rh * 0.78 + Math.sin(t * 4.4) * rh * 0.08); sp.scale.set(k * (0.55 + 0.08 * Math.sin(t * 9)));
@@ -447,7 +463,8 @@
     if (!red) P.add({ tex: G.FXA ? G.FXA.burst : TX.burst, add: 1, x: x, y: y, s0: s * 0.3, s1: s * (big ? 2.4 : 1.4), a: 0.9, vr: 1.4, life: 0.6 });
     for (i = 0; i < (red ? 6 : big ? 26 : 12); i++) { var a = Math.random() * Math.PI * 2, v = (220 + Math.random() * 420) * s; P.add({ tex: TX.spark, add: 1, x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140 * s, g: 520 * s, drag: 1.6, s0: (0.45 + Math.random() * 0.5) * s, s1: 0.05, life: 0.6 + Math.random() * 0.5 }); }
     if (big && !red) for (i = 0; i < 9; i++) P.add({ tex: TX.shard, x: x + (Math.random() - 0.5) * 120 * s, y: y, vx: (Math.random() - 0.5) * 500 * s, vy: -(260 + Math.random() * 360) * s, g: 1500 * s, vr: (Math.random() - 0.5) * 16, s0: (0.7 + Math.random() * 0.7) * s, life: 0.9 }); }
-  function openGate(t) { var s = t.scale.x; plaqueGhost('gold', t, 1, 1.4, { life: 0.32 }); goldBurst(t.x, t.y, s, true); }
+  function openGate(t) { var s = t.scale.y; t.opening = 1; G.P.add({ tex: TX.glow, add: 1, x: t.x, y: t.y, s0: s * 1.6, s1: s * 3.2, a: 0.95, life: 0.55 }); goldBurst(t.x, t.y - s * 40, s * 0.7, false); }   /* golden light pours out as the door swings open */
+  function thud(t) { if (!t) return; t.opening = 1; t.tint = 0x5A3C22; puff(t.x, t.y, 14); var R = RUN; if (R) { R.v *= 0.25; R.shake = 0.3; R.stumbleT = 0.7; R.sandT = 1.1; if (R.stormOn) R.storm = Math.min(0.97, R.storm + 0.05); } pop('😖 ' + T.sandFace); if (AU.rumble) AU.rumble(); }   /* the wrong door swings open onto a dark dusty room: a blast of sand in his face, he stumbles and slows (HoS 2026-12-01: something slightly unpleasant) */
   function crumble(t) { var s = t.scale.x, P = G.P, i; plaqueGhost('stone', t, 1, 0.9, { vy: 70, life: 0.3 });
     for (i = 0; i < (S.reduce ? 10 : 34); i++) P.add({ tex: TX['sand' + (1 + i % 3)], x: t.x + (Math.random() - 0.5) * 230 * s, y: t.y + (Math.random() - 0.5) * 170 * s, vx: (Math.random() - 0.5) * 90 * s, vy: -Math.random() * 90 * s, g: 1300 * s, s0: (0.9 + Math.random() * 1.2) * s, s1: 0.5 * s, life: 0.7 + Math.random() * 0.5, fade: 0 });
     for (i = 0; i < 5; i++) P.add({ tex: TX.dust, x: t.x + (Math.random() - 0.5) * 160 * s, y: t.y + 60 * s, vx: (Math.random() - 0.5) * 60, vy: -20, s0: 1.2 * s, s1: 3.2 * s, a: 0.5, life: 0.8 }); }
@@ -669,9 +686,10 @@
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
     RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, fix: !!o.fix, water: (S.focus && !o.place) || o.place || o.fix ? null : 3, areas: areas, ai: 0, gustT: 0, storm: 0, stormOn: !(S.focus && !o.place) && !o.place && !o.fix };
     if (o.run) RUN.total = o.run.plan.queue.length;
+    if (S.camelNext && !RUN.focus && !RUN.fix && !RUN.place) { RUN.ride = 99; RUN.camelHi = 1; } S.camelNext = 0;
     if (clipsReady(wid)) want(D.clipsFor(wid));
     var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker();
-      var m = missionText(o); if (m && RUN) { RUN.gateT = 2.4; celebrate(m); tip(m); say(m, { drop: 1 }); } };   /* the mission banner comes before the first gate: nothing covers a gate */
+      var m = missionText(o); if (m && RUN) { RUN.gateT = 2.4; celebrate(m); tip(m); say(m, { drop: 1 }); } if (RUN && RUN.camelHi) { RUN.camelHi = 0; setTimeout(function () { pop('🐪 ' + T.camelWait); }, 800); } };   /* the mission banner comes before the first gate: nothing covers a gate */
     if (o.run && o.run.plan.meet.length) { RUN.learned = o.fix ? [] : o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
   /* THE CARAVAN: the friends he has freed run with him, just ahead and outside the lanes (never over a gate) */
   function friendsTick(dt, rs, run) { var R = RUN, fr = R.place ? [] : freed(), C = G.friends;
@@ -708,7 +726,7 @@
       return '<i class="' + (d ? 'd' : '') + (now ? ' n' : '') + (l.review ? ' r' : '') + '" title="' + E(l.title) + '"' + (now ? ' style="--p:' + Math.round(p * 100) + '%"' : '') + '></i>'; }).join('') + '</div>'; }
   function hud() { var h = document.getElementById('hud'); if (!h || !RUN) return; var lv = D.level(RUN.lid);
     var cur = RUN.gates[0] && !RUN.gates[0].crossed ? RUN.gates[0].G : null, sk = Math.round((RUN.storm || 0) * 5);
-    h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : RUN.daily ? '🔥 ' + T.daily : RUN.fix ? '🛠️ ' + T.fix : lv.title) + (RUN.phase && !RUN.daily ? K.pill('now', RUN.phase) : '') + (RUN.phase === T.boss ? K.pill('prog', 'Seals ' + (RUN.seals || 0) + ' of 7') : '') + (cur && cur.quick ? K.pill('now', '⚡ Quick Gate ×2') : '') + (RUN.ride > 0 ? K.pill('now', '🐪 Camel ride · ' + RUN.ride) : !RUN.focus && !RUN.fix && !RUN.place ? '<span class="tlk-pill tlk-prog md-cm" aria-label="Camel: ' + (RUN.combo % 6) + ' of 6">🐪 ' + '●'.repeat(RUN.combo % 6) + '<span style="opacity:.35">' + '●'.repeat(6 - RUN.combo % 6) + '</span></span>' : '') +
+    h.innerHTML = '<div class="md-hudl">' + K.pill('subj', RUN.place ? 'Finding your spot' : RUN.daily ? '🔥 ' + T.daily : RUN.fix ? '🛠️ ' + T.fix : lv.title) + (RUN.phase && !RUN.daily ? K.pill('now', RUN.phase) : '') + (RUN.phase === T.boss ? K.pill('prog', 'Seals ' + (RUN.seals || 0) + ' of 7') : '') + (cur && cur.quick ? K.pill('now', '⚡ Quick Gate ×2') : '') + (RUN.ride > 0 ? K.pill('now', '🐪 ' + T.riding) : !RUN.focus && !RUN.fix && !RUN.place ? '<span class="tlk-pill tlk-prog md-cm" aria-label="Camel: ' + (RUN.combo % 4) + ' of 4">🐪 ' + '●'.repeat(RUN.combo % 4) + '<span style="opacity:.35">' + '●'.repeat(4 - RUN.combo % 4) + '</span></span>' : '') +
       (RUN.place || RUN.daily || RUN.fix ? '' : camps()) + '</div><div class="md-hudr">' + (RUN.water != null ? '<span class="tlk-pill tlk-prog md-water" aria-label="Water: ' + RUN.water + ' of 3">' + '💧'.repeat(RUN.water) + '<span style="opacity:.3;filter:grayscale(1)">' + '💧'.repeat(3 - RUN.water) + '</span></span>' : '') + (RUN.stormOn && RUN.n > 0 ? '<span class="tlk-pill tlk-prog md-storm" aria-label="The storm: ' + sk + ' of 5">🌪️ ' + '●'.repeat(sk) + '<span style="opacity:.35">' + '●'.repeat(5 - sk) + '</span></span>' : '') +
       (RUN.place ? '' : RUN.total && RUN.n >= RUN.total ? K.pill('now', 'Bonus gate ' + (RUN.n - RUN.total + 1)) : K.pill('prog', (RUN.n + 1) + ' of ' + Math.max(1, RUN.total))) + '<span id="md-scrollc" class="tlk-pill tlk-rank">📜 ' + D.order.filter(function (i) { return LE.met(S.p, i); }).length + '</span>' + K.pill('rank', '✨ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
   function comboCol() { var k = Math.min(RUN.combo, 10) / 10; return 'hsl(' + Math.round(48 - k * 26) + ',95%,' + Math.round(80 - k * 18) + '%)'; }
@@ -720,8 +738,8 @@
   function stormHit() { var R = RUN; if (R.ride > 0) { R.ride = 0; R.storm = 0.35; pop('🐪 ' + T.waterSave); hud(); return; } if (R.water != null) spill(); R.storm = 0.35; R.combo = 0; R.slowT = 1.2; R.stumbleT = 0.5; R.shake = 0.3; if (AU.rumble) AU.rumble(); pop('🌪️ ' + T.stormHit); hud(); }
   /* WATER SKINS (HoS 2026-12-01: "there's nothing to lose"): 3 for the way; a miss or the storm spills one; out of water, the run stops short of the camp.
      Nothing he has banked is taken away; reaching the camp with water left earns more light. Not in Calm run, the placement run or the Fix-It Tent. */
-  function spill() { var R = RUN; if (R.water == null || R.water <= 0) return; R.water--; pop('💧 ' + (R.water ? T.water0 : T.waterOut)); if (AU.crumble) AU.crumble(); hud();
-    if (!R.water) { R.dry = 1; setTimeout(function () { if (RUN === R && !R.ended) finishRun(); }, 900); } }
+  function spill() { var R = RUN; if (R.water == null) return; if (R.water <= 0) { R.dry = 1; pop('💧 ' + T.waterOut); hud(); setTimeout(function () { if (RUN === R && !R.ended) finishRun(); }, 900); return; }
+    R.water--; pop('💧 ' + T.water0); if (AU.crumble) AU.crumble(); hud(); }   /* the storm catching him spills a skin; caught with none left, the run stops (review 3: a good reader should reach the camp) */
   function tip(t) { var el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
   var ticking = false;
   function startTicker() { ticking = true; if (app) app.ticker.start(); }
@@ -740,6 +758,7 @@
       /* the sand slab painted under the gateway fades into the path, so the gate stands IN the sand */ gx2.globalCompositeOperation = 'destination-out'; var gg2 = gx2.createLinearGradient(0, gc.height * 0.8, 0, gc.height); gg2.addColorStop(0, 'rgba(0,0,0,0)'); gg2.addColorStop(1, 'rgba(0,0,0,1)'); gx2.fillStyle = gg2; gx2.fillRect(0, 0, gc.width, gc.height);
       gt = G.gateT[gk] = PX.Texture.from(gc); } g.ns = new PX.NineSlicePlane(gt, 270, 370, 270, 60); g.frame.addChild(g.ns); }
     else { var pl = new PX.Sprite(G.tx.pillar), pr = new PX.Sprite(G.tx.pillar), li = new PX.Sprite(gold ? G.tx.lintelGold : G.tx.lintel); g.pl = pl; g.pr = pr; g.li = li; g.frame.addChild(pl, pr, li); }
+    g.wall = new PX.TilingSprite(wallTex(), 64, 64); g.cren = new PX.TilingSprite(crenTex(), 64, 32); g.frame.addChildAt(g.cren, 0); g.frame.addChildAt(g.wall, 0);
     /* the panel on the beam glows while its sound plays */
     if (G1.phase === 'boss') { g.bossR = new PX.Sprite(G.FXA ? G.FXA.burst : TX.burst); g.bossR.anchor.set(0.5); g.bossR.blendMode = PX.BLEND_MODES.ADD; g.frame.addChildAt(g.bossR, 0); }   /* THE GREAT GATE: a sun burst turning behind it */
     g.pg = new PX.Sprite(TX.glow); g.pg.anchor.set(0.5); g.pg.blendMode = PX.BLEND_MODES.ADD; g.frame.addChild(g.pg);
@@ -750,13 +769,12 @@
     var rows = G1.parts || [{ choices: G1.choices }];
     rows.forEach(function (r, k) { var row = { z: 30 + k * 11, tabs: [] },   /* each beat's pieces come into view after the last beat is built: room to read them */ n = r.choices.length, lanes = n === 2 ? [-1, 1] : [-1, 0, 1];
       r.choices.forEach(function (c, i) { var t = new PX.Container(), pk = gold ? 'gold' : g.glow && c.right ? 'glow' : 'stone', bg, gl = new PX.Sprite(G.tx.glow);
-        if (G.PLQ) { var pt = G.PLQ[pk]; bg = new PX.NineSlicePlane(pt, 120, 110, 120, 110); bg.scale.set(0.42); bg.width = 268 / 0.42; bg.height = 212 / 0.42; bg.position.set(-134, -106); } else { bg = new PX.Sprite(TX[pk === 'stone' ? 'plaque' : pk === 'gold' ? 'plaqueGold' : 'plaqueGlow']); bg.anchor.set(0.5); bg.scale.set(0.8); } gl.anchor.set(0.5); gl.blendMode = PX.BLEND_MODES.ADD; gl.visible = false;
+        if (G.PLQ) { var pt = G.PLQ[pk]; bg = new PX.NineSlicePlane(pt, 120, 110, 120, 110); bg.scale.set(0.42); bg.width = 268 / 0.42; bg.height = 300 / 0.42; bg.position.set(-134, -150);   /* a DOOR standing in the gate, the word carved on it (HoS 2026-12-01: doors that swing open, not rocks to smash) */ } else { bg = new PX.Sprite(TX[pk === 'stone' ? 'plaque' : pk === 'gold' ? 'plaqueGold' : 'plaqueGlow']); bg.anchor.set(0.5); bg.scale.set(0.8); } gl.anchor.set(0.5); gl.blendMode = PX.BLEND_MODES.ADD; gl.visible = false;
         var label = c.he ? txt(c.he, true, 110, gold ? '#5B2C00' : '#45220A', 1) : txt(c.label || '', false, c.label && c.label.length >= 12 ? 38 : c.label && c.label.length > 7 ? 44 : 56, gold ? '#5B2C00' : '#45220A', 1);
         if (!c.he && c.label && c.label.length >= 12) { label.style.wordWrap = true; label.style.wordWrapWidth = 236; label.style.lineHeight = 42; }   /* a rule (World 4) wraps onto two lines */ label.y = c.he ? 6 : 0; var lw = label.width, lh2 = label.height; if (lw > 224 || lh2 > 176) label.scale.set(Math.min(224 / lw, 176 / lh2));   /* a long sound (av-raw-hawm) shrinks to fit its plaque */ t.addChild(gl, bg, label); t.c = c; t.lane = lanes[i]; t.gl = gl; t.label = label; row.tabs.push(t); G.tabs.addChild(t); });
-      if (RUN && !RUN.place && row.tabs.length === 3) { var rtl = row.tabs.filter(function (t) { return t.c.right; })[0]; if (rtl && rtl.lane === RUN.target && Math.random() < 0.85) { var oth = row.tabs.filter(function (t) { return t !== rtl; })[Math.floor(Math.random() * 2)], l0 = rtl.lane; rtl.lane = oth.lane; oth.lane = l0; } }   /* standing still never wins: the right door is almost never in his lane (HoS 2026-12-01) */
       row.tabs.forEach(function (t) { t.lf = t.lane; });
       g.rows.push(row); });
-    g.shuf = !!(RUN && !RUN.place && !RUN.focus && !RUN.fix && !G1.glow && G1.step >= 3 && !G1.parts && rows.length === 1 && rows[0].choices.length === 3 && Math.random() < 0.4);   /* SHUFFLING DOORS: on harder gates two plaques swap places as it comes; he must follow the word, not the lane */
+    g.shuf = !!(RUN && !RUN.place && !RUN.focus && !RUN.fix && !G1.glow && G1.step >= 2 && !G1.parts && rows.length === 1 && rows[0].choices.length === 3 && Math.random() < 0.4);   /* SHUFFLING DOORS: on harder gates two plaques swap places as it comes; he must follow the word, not the lane */
     g.rowsData = rows; return g; }
   /* he can hear the rabbi's clip: the panel shows only 🔊. He cannot (sound off, muted, or the clip missing): the sound is written out, so the gate is still real reading, never a guess (audit 2026-12-01) */
   function needClipText(G1) { if (G1.prompt && G1.prompt.clip && BUF[G1.prompt.clip] && !AU.muted) return ''; return G1.prompt && G1.prompt.text || ''; }
@@ -773,7 +791,7 @@
     var vT = R.ended ? 0 : R.paused ? 0 : R.focus ? 3.2 : R.phase === T.gold || R.phase === T.boss ? 8.2 : 6.6 * (1 + 0.03 * Math.min(8, R.combo || 0));   /* fluency: the more he reads right in a row, the faster the gates come (up to a quarter faster); a miss resets it */ if (R.slowT > 0) { R.slowT -= dt; vT *= 0.5; }
     if (R.daily) vT *= 1.12; if (R.fix) vT = Math.min(vT, 4); if (R.ride > 0 && !R.paused && !R.ended) { vT *= 1.25; if (R.stormOn) R.storm = Math.max(0, R.storm - dt * 0.06); }   /* the Fix-It Tent: walking pace, time to look */ var gq = R.gates[0]; if (gq && !gq.crossed && gq.G.quick && !R.paused) vT *= 1.45;   /* a Quick Gate rushes in */
     /* the storm creeps up while he runs; right answers push it back (cross) */
-    if (R.stormOn && !R.paused && !R.ended && R.n > 0 && R.phase !== T.gold && R.phase !== T.boss) { R.storm = Math.min(1, (R.storm || 0) + dt * 0.04); if (R.storm >= 1) stormHit(); var sk = Math.round(R.storm * 5); if (sk !== R.sk) { R.sk = sk; hud(); } }
+    var hcUp = document.getElementById('howto'); if (R.stormOn && !R.paused && !R.ended && R.n > 0 && R.phase !== T.gold && R.phase !== T.boss && !(hcUp && hcUp.style.opacity !== '0')) { R.storm = Math.min(1, (R.storm || 0) + dt * 0.04); if (R.storm >= 1) stormHit(); var sk = Math.round(R.storm * 5); if (sk !== R.sk) { R.sk = sk; hud(); } }
     var g0 = R.gates[0]; if (R.focus && g0 && !g0.crossed && g0.rows[g0.row].z <= 8.5 && !R.go) { vT = 0; if (!R.waiting) { R.waiting = true; waitUi(true); } }
     R.v += (vT - R.v) * Math.min(1, dt * 4); var dz = R.v * dt; R.z += dz; R.dz = dz;
     /* STRETCHES of the way: every 20-50 steps the road bends a new way and the land changes: a thick grove, open desert, or a gust of wind */
@@ -782,8 +800,9 @@
         if (R.zone === 'wind' && R.areas && R.areas.length > 1 && R.n > 0 && R.gates.every(function (g) { return g.crossed; }) && nextArea(R) >= 0) { R.gustT = 1.6; R.swapped = false; } }
       V.bend += ((R.bendT || 0) - V.bend) * Math.min(1, dt * 0.45);
       /* a gust of sand: the world fades to sand, the next area appears behind it; the next gate waits until it has passed */
-      if (R.gustT > 0) { R.gustT -= dt; R.gateT = Math.max(R.gateT, 0.5); if (!R.swapped && R.gustT <= 0.8) { R.swapped = true; var na = nextArea(R); if (na >= 0) { R.ai = na; setLook(R.areas[R.ai]); layout(); } } G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = Math.max(0, 0.85 * Math.sin(Math.max(0, Math.min(1, (1.6 - R.gustT) / 1.6)) * Math.PI)); } else G.gust.alpha = 0;
+      if (R.gustT > 0) { R.gustT -= dt; R.gateT = Math.max(R.gateT, 0.5); if (!R.swapped && R.gustT <= 0.8) { R.swapped = true; var na = nextArea(R); if (na >= 0) { R.ai = na; setLook(R.areas[R.ai]); layout(); } } G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = Math.max(0, 0.85 * Math.sin(Math.max(0, Math.min(1, (1.6 - R.gustT) / 1.6)) * Math.PI)); } else { R.sandT = Math.max(0, (R.sandT || 0) - dt); G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = R.sandT > 0 ? Math.min(0.62, R.sandT * 0.7) : 0; }   /* sand in his face after a wrong door */
       if (R.zone === 'wind' && !reduce && Math.random() < dt * 40) G.P.add({ tex: TX.dust || TX.spark, x: -0.1 * V.w, y: V.hz + Math.random() * (V.h - V.hz), vx: 900 + Math.random() * 500, vy: -30 + Math.random() * 60, s0: 0.6, s1: 2.2, a: 0.28, life: 1.4 });
+      if (R.chestDue && !R.gates.some(function (g) { return !g.crossed; }) && !R.ended) { R.chestDue = 0; chestRead(); }
       var near0 = R.gates.some(function (g) { return !g.crossed && g.rows[g.row].z < 22; }); if (!R.focus && !near0 && R.n > 0 && !R.paused && !R.ended && Math.random() < dt * 0.22) rock(); }   /* something to jump between gates too */
     /* lane changes: about 120 ms with easing; buffered input */
     if (!R.paused && IN.buf.length && R.lt >= 0.7) { var a = IN.buf.shift(); if (a === 0) { if (R.jt < 0) { R.jt = 0; AU.whoosh(); } } else { var nt = Math.max(-1, Math.min(1, R.target + a)); if (nt !== R.target) { R.lx0 = R.x; R.target = nt; R.lt = 0; AU.whoosh(); } } }
@@ -791,10 +810,12 @@
     if (R.jt >= 0) { R.jt += dt / 0.55; R.jy = Math.sin(Math.min(1, R.jt) * Math.PI); if (R.jt >= 1) { R.jt = -1; R.jy = 0; R.land = 0.15; puff(sx(R.x, V.zR), sy(V.zR), 6); } }
     V.camX += (R.x * 0.55 - V.camX) * Math.min(1, dt * 6);
     /* the next gate */
-    if (!R.gates.length && !R.ended && !R.paused) { R.gateT -= dt; if (R.gateT <= 0) nextGate(); }
+    var lg = R.gates[R.gates.length - 1], canNext = !R.gates.length || (R.gates.length === 1 && !R.lastMiss && !R.place && !R.focus && !R.fix && !lg.G.parts && !lg.crossed && lg.rows[lg.rows.length - 1].z < 13 && !R.pend);   /* back to back: the next gate appears while this one is still coming (review 3: twice the decisions) */
+    if (canNext && !R.ended && !R.paused) { R.gateT -= dt; if (R.gateT <= 0) nextGate(); }
     R.gates.forEach(function (g) { g.rows.forEach(function (r) { r.z -= dz; }); });
     R.gates.forEach(function (g) { if (g.crossed) return; var row = g.rows[g.row];
-      if (g.shuf && !g.shufDone && row.z < 15 && row.z > 8) { g.shufDone = 1; var tr2 = row.tabs.filter(function (t) { return t.c.right; })[0], o2 = row.tabs.filter(function (t) { return t !== tr2; }), w2 = o2[Math.floor(Math.random() * o2.length)], l2 = tr2.lane; tr2.lane = w2.lane; w2.lane = l2; AU.whoosh(); if (!R.toldShuf) { R.toldShuf = 1; pop('🔀 ' + T.shuffle); } }
+      if (g.shuf && !g.shufDone && row.z < 19 && !g.wobS) g.wobS = R.t;   /* the doors shiver first: a warning */
+      if (g.shuf && !g.shufDone && g.wobS && R.t - g.wobS > 0.45 && row.z > 7) { g.shufDone = 1; var tr2 = row.tabs.filter(function (t) { return t.c.right; })[0], o2 = row.tabs.filter(function (t) { return t !== tr2; }), w2 = o2[Math.floor(Math.random() * o2.length)], l2 = tr2.lane; tr2.lane = w2.lane; w2.lane = l2; AU.whoosh(); if (!R.toldShuf) { R.toldShuf = 1; pop('🔀 ' + T.shuffle); } }
       if (!g.G.parts) { var rq = row.tabs.filter(function (t) { return t.c.right; })[0]; if (rq && R.target === rq.lane) { if (g.rz == null) g.rz = row.z; } else g.rz = null; }   /* when he settled in the right lane: early = he read it fast */
       if (g.G.magnet && row.z < V.zR + 3.2) { var rt = row.tabs.filter(function (t) { return t.c.right; })[0]; if (rt && R.target !== rt.lane) { g.helped = true; R.lx0 = R.x; R.target = rt.lane; R.lt = 0; } }
       if (row.z <= V.zR) cross(g); });
@@ -821,23 +842,23 @@
     else { var gp = x.createRadialGradient(128, 104, 10, 128, 104, 120); gp.addColorStop(0, 'rgba(120,220,240,.95)'); gp.addColorStop(0.7, 'rgba(40,150,200,.9)'); gp.addColorStop(1, 'rgba(40,150,200,0)'); x.fillStyle = gp; x.beginPath(); x.ellipse(128, 104, 124, 44, 0, 0, Math.PI * 2); x.fill();
       x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 3; x.beginPath(); x.ellipse(110, 98, 40, 10, 0, 0, Math.PI * 2); x.stroke(); }
     return (G.obT[kind] = PX.Texture.from(c)); }
-  function rock(force) { var wk = force || ({ W3: 'gap', W4: 'tumble', W5: 'pool' })[RUN.wid];
+  function rock(force, laneIn) { var wk = force || ({ W3: 'gap', W4: 'tumble', W5: 'pool' })[RUN.wid];
     if (wk && (force || Math.random() < 0.7)) { var tx = obTex(wk), sp1 = new PX.Container(), body = new PX.Sprite(tx); body.anchor.set(0.5, wk === 'tumble' ? 0.95 : 0.7); var gl1 = new PX.Sprite(TX.glow); gl1.anchor.set(0.5, 0.75); gl1.blendMode = PX.BLEND_MODES.ADD; gl1.width = 300; gl1.height = 200; gl1.alpha = 0.3;
       var ob1 = new PX.Sprite(G.FXA ? G.FXA.orb : G.tx.orb); ob1.anchor.set(0.5); if (G.FXA) ob1.blendMode = PX.BLEND_MODES.ADD; ob1.width = ob1.height = G.FXA ? 190 : 100; ob1.y = -170; sp1.addChild(gl1, body, ob1); sp1.gl = gl1; sp1.ob = ob1; sp1.body = body;
-      G.props.addChild(sp1); RUN.rocks = RUN.rocks || []; var lane0 = [-1, 0, 1][Math.floor(Math.random() * 3)];
+      G.props.addChild(sp1); RUN.rocks = RUN.rocks || []; var lane0 = laneIn != null ? laneIn : [-1, 0, 1][Math.floor(Math.random() * 3)];
       RUN.rocks.push({ z: 13 + Math.random() * 2, x: lane0 * V.lane, sp: sp1, th: 136, kind: wk, vx: wk === 'tumble' ? (lane0 > 0 ? -1 : lane0 < 0 ? 1 : (Math.random() < 0.5 ? -1 : 1)) * 0.9 : 0 });
       if (wk === 'chest') { RUN.rocks[RUN.rocks.length - 1].z = 11; sp1.ob.visible = false; return; }
       if (!RUN.toldOb) { RUN.toldOb = 1; var tl = ({ gap: T.obGap, tumble: T.obTumble, pool: T.obPool })[wk]; tip(tl); setTimeout(function () { var el = document.getElementById('tip'); if (el && el.textContent === tl) tip(''); }, 2000); } return; }
     var T0 = G.propT && G.propT.filter(function (p) { return p.rock; }); if (!T0 || !T0.length) return; var t = T0[Math.floor(Math.random() * T0.length)], sp = new PX.Container(), sh = new PX.Sprite(TX.shadow), gl = new PX.Sprite(TX.glow), rk = new PX.Sprite(t.tex);
     sh.anchor.set(0.5); gl.anchor.set(0.5, 0.75); gl.blendMode = PX.BLEND_MODES.ADD; rk.anchor.set(0.5, 0.95); sh.width = t.tex.width * 1.2; sh.height = t.tex.height * 0.35; gl.width = t.tex.width * 1.8; gl.height = t.tex.height * 1.6; gl.alpha = 0.45; var ob = new PX.Sprite(G.FXA ? G.FXA.orb : G.tx.orb); ob.anchor.set(0.5); if (G.FXA) ob.blendMode = PX.BLEND_MODES.ADD; ob.width = ob.height = t.tex.height * (G.FXA ? 1.4 : 0.7); ob.y = -t.tex.height * 1.25; sp.addChild(sh, gl, rk, ob); sp.gl = gl; sp.ob = ob;   /* a light orb floats over it: jump to catch it */   /* a shadow under it and a soft glow: "jump me" */
-    G.props.addChild(sp); RUN.rocks = RUN.rocks || []; RUN.rocks.push({ z: 13 + Math.random() * 2, x: [-1, 0, 1][Math.floor(Math.random() * 3)] * V.lane, sp: sp, th: t.tex.height });
+    G.props.addChild(sp); RUN.rocks = RUN.rocks || []; RUN.rocks.push({ z: laneIn != null ? 9 : 13 + Math.random() * 2, x: (laneIn != null ? laneIn : [-1, 0, 1][Math.floor(Math.random() * 3)]) * V.lane, sp: sp, th: t.tex.height });
     if (!RUN.toldRocks) { RUN.toldRocks = 1; tip(T.rocks); setTimeout(function () { var el = document.getElementById('tip'); if (el && el.textContent === T.rocks) tip(''); }, 1800); } }
   function rocksTick(dt, dz) { var R = RUN; if (!R.rocks) return;
     for (var i = R.rocks.length - 1; i >= 0; i--) { var k = R.rocks[i]; k.z -= dz; if (k.vx) { k.x += k.vx * dt; if (Math.abs(k.x) > V.lane * 1.2) k.vx = -k.vx; if (k.sp.body) k.sp.body.rotation += k.vx * dt * 3; } var s = V.f / Math.max(0.6, k.z), sc = 0.55 * s / k.th; k.sp.position.set(sx(k.x, k.z), sy(k.z)); k.sp.scale.set(sc); k.sp.gl.alpha = k.done ? 0 : 0.35 + 0.25 * Math.sin(R.t * 8); k.sp.ob.visible = !k.got; k.sp.ob.y = -k.th * (1.25 + 0.08 * Math.sin(R.t * 5)); k.sp.alpha = Math.min(1, (16 - k.z) / 2);
-      if (!k.done && k.kind === 'chest' && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < 0.6) { k.done = 1; k.got = 1; R.pts += 5; hud(); AU.fanfare(); goldBurst(k.sp.x, k.sp.y - 40, 1.2, true); pop('🎁 ' + T.chest); k.sp.visible = false; }
+      if (!k.done && k.kind === 'chest' && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < 0.6) { k.done = 1; R.rocks.forEach(function (o) { if (o.kind === 'chest' && Math.abs(o.z - k.z) < 1) o.done = 1; }); if (k.right !== false) { k.got = 1; R.pts += 5; hud(); AU.fanfare(); goldBurst(k.sp.x, k.sp.y - 40, 1.2, true); pop('🎁 ' + T.chestRight); } else { puff(k.sp.x, k.sp.y, 8); pop('🎁 ' + T.chestWrong); } k.sp.visible = false; tip(''); }
       if (!k.done && k.kind !== 'chest' && k.z <= V.zR + 0.25 && Math.abs(k.x - R.x) < (k.kind === 'gap' || k.kind === 'pool' ? 0.6 : 0.55)) { k.done = 1;
-        if (R.jy > 0.3 || R.ride > 0) { k.got = 1; R.pts++; hud(); AU.orb(3); goldBurst(k.sp.x, k.sp.y - k.th * k.sp.scale.y * 1.2, 0.6, false); }
-        else { R.stumbleT = 0.35; R.slowT = Math.max(R.slowT, 0.5); AU.crumble(); puff(k.sp.x, k.sp.y, 6); } }
+        if (R.jy > 0.3 || R.ride > 0) { k.got = 1; R.pts += 2; if (!S.reduce && R.jy > 0.3) R.slowmo = 0.22; hud(); AU.orb(3); goldBurst(k.sp.x, k.sp.y - k.th * k.sp.scale.y * 1.2, 0.6, false); }
+        else { R.stumbleT = 0.35; R.slowT = Math.max(R.slowT, 0.5); if (R.stormOn) R.storm = Math.min(0.97, R.storm + 0.1); AU.crumble(); puff(k.sp.x, k.sp.y, 6); } }
       if (k.z < 1) { k.sp.destroy(); R.rocks.splice(i, 1); } } }
   /* his TRAIL of light (the newest one his light has opened) streams behind him while he runs */
   function trailTick(dt, rx, ry, rw, rh) { var R = RUN; if (S.reduce || R.v < 0.5) return; var id = S.p.tr || 'gold'; G.trT = (G.trT || 0) + dt * (S.lite ? 7 : 14);
@@ -874,7 +895,7 @@
         if (half !== R.half) { R.half = half; if (!reduce && G.L2) G.PB.add({ tex: TX[G.L2.dust], x: sx(R.x, V.zR) + flip * 10, y: sy(V.zR) - 4, vx: (Math.random() - 0.5) * 50, vy: 40 + Math.random() * 40, s0: 0.5, s1: 1.8, a: 0.5, life: 0.5, w: 1 }); } }
       else flip = 1; rot += lean * (reduce ? 0.06 : 0.16); }
     else { rs = Math.min(h * 0.37, w * 0.48) / 350; flip = 1; tex = R.cheerT > 0 ? bt.cheer : R.stumbleT > 0 ? bt.stumble : R.jy > 0 ? bt.jump : run && Math.floor(t * (R.v > 5 ? 9 : 5)) % 2 ? bt.runB : bt.runA; }
-    if (R.ride > 0 && bt.v2 && bt.cheer) { tex = bt.cheer; mk = bt.mk; rot = 0; }   /* on the camel: arms up */
+    if (R.ride > 0 && bt.v2 && bt.land) { tex = R.cheerT > 0 ? bt.cheer : bt.land; mk = bt.mk; rot = 0; }   /* on the camel: sitting low, knees bent */
     G.runner.texture = tex; rs *= mk;
     var rx = sx(R.x, V.zR), ry = sy(V.zR) - R.jy * h * 0.13 - bob;
     var cam = G.camelS || (G.camelS = (function () { var c = new PX.Sprite(); c.anchor.set(0.5, 0.92); G.camelL.addChild(c); return c; })()); cam.visible = R.ride > 0;
@@ -906,23 +927,24 @@
     var shx = 0, shy = 0; if (R.shake > 0 && !reduce) { R.shake -= dt; shx = (Math.random() - 0.5) * 6; shy = (Math.random() - 0.5) * 4; }
     G.root.pivot.set(px, py); G.root.position.set(px + shx, py + shy); G.root.scale.set(1 + zk); }
   function hex(c) { return parseInt(String(c).replace('#', ''), 16); }
-  function placeGate(g, dt) { var n2 = g.rows[0].tabs.length === 2, minW = V.w < 560 ? V.w * (n2 ? 0.36 : 0.28) : Math.max(84, Math.min(170, V.w * (n2 ? 0.26 : 0.2))), w = V.w, capW = (V.w - 28) / (n2 ? 2 : 3) / 1.04;   /* every plaque stays on the screen, side by side */   /* a phone: the plaques fill the width, so words and nekudos stay big enough to read (audit 2026-12-01) */
+  function placeGate(g, dt) { var gi = RUN ? RUN.gates.indexOf(g) : 0, behind = gi > 0 && RUN.gates.slice(0, gi).some(function (o) { return !o.crossed; });   /* a gate behind another shows its doors only once he is through the first (they never show through each other) */ var n2 = g.rows[0].tabs.length === 2, minW = V.w < 560 ? V.w * (n2 ? 0.36 : 0.28) : Math.max(84, Math.min(170, V.w * (n2 ? 0.26 : 0.2))), w = V.w, capW = (V.w - 28) / (n2 ? 2 : 3) / 1.04;   /* every plaque stays on the screen, side by side */   /* a phone: the plaques fill the width, so words and nekudos stay big enough to read (audit 2026-12-01) */
     var zF = g.rows[0].z, s = V.f / Math.max(0.6, zF), alpha = Math.max(0, Math.min(1, (30 - zF) / 5));
-    g.rows.forEach(function (row, k) { var z = Math.max(0.6, row.z), sc = V.f / z, tw = Math.min(capW, Math.max(0.95 * sc, k === g.row || z < 18 ? minW : minW * 0.6)), sp = Math.min(Math.max(V.lane * sc, tw * 1.08), V.w / 2 - tw / 2 - 8), cx = sx(0, z), y = sy(z) - Math.max(0.95 * sc, tw * 0.62);
-      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done || k > g.row ? 0 : a; t.visible = t.alpha > 0.01; var pop = 1;   /* carved into the gate: the plaques do not pop in (HoS 2026-12-01: "why are things dropping?") */ t.lf = t.lf == null ? t.lane : t.lf + (t.lane - t.lf) * Math.min(1, (dt || 0.016) * 7); t.position.set(cx + t.lf * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); t.scale.set(tw / 256 * (0.25 + 0.75 * pop));
+    g.rows.forEach(function (row, k) { var z = Math.max(0.6, row.z), sc = V.f / z, tw = Math.min(capW, Math.max(0.95 * sc, k === g.row || z < 18 ? minW : minW * 0.6)), sp = Math.min(Math.max(V.lane * sc, tw * 1.08), V.w / 2 - tw / 2 - 8), cx = sx(0, z), y = sy(z) - tw * 0.6;   /* the door stands on the ground */
+      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done || k > g.row || behind ? 0 : a * (g.va == null ? 1 : g.va); t.visible = t.alpha > 0.01; var pop = 1;   /* carved into the gate: the plaques do not pop in (HoS 2026-12-01: "why are things dropping?") */ t.lf = t.lf == null ? t.lane : t.lf + (t.lane - t.lf) * Math.min(1, (dt || 0.016) * 7); t.rotation = g.wobS && !g.shufDone && !S.reduce ? Math.sin(RUN.t * 42) * 0.07 : 0; t.position.set(cx + t.lf * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); if (t.opening) t.op = Math.min(1, (t.op || 0) + (dt || 0.016) * 5); var opk = t.op || 0; t.scale.set(tw / 256 * (1 - 0.86 * opk), tw / 256); t.skew.y = opk * 0.32 * (t.lane >= 0 ? 1 : -1); if (t.thud > 0) { t.thud -= dt || 0.016; t.x += Math.sin(RUN.t * 70) * tw * 0.035 * t.thud / 0.45; }   /* the right door swings open; a wrong door shudders and holds */
         t.gl.visible = g.glow && t.c.right && !row.done; if (t.gl.visible) { t.gl.scale.set(1.25 + 0.08 * Math.sin(RUN.t * 6)); } }); });
     var zg = Math.max(0.6, g.rows[Math.min(g.row, g.rows.length - 1)].z),   /* the gate stands over the beat he is building now */ sg = V.f / zg, tw0 = Math.min(capW, Math.max(0.95 * sg, minW)), spg = Math.min(Math.max(V.lane * sg, tw0 * 1.08), V.w / 2 - tw0 / 2 - 8), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
-    var tabTop = gb - Math.max(0.95 * sg, tw0 * 0.62) - tw0 * 0.39, lh = Math.max(0.5 * sg, Math.min(70, tw0 * 0.42)), gh = Math.max(2.2 * sg, gb - tabTop + lh * 0.25), pw = Math.max(0.3 * sg, Math.min(26, tw0 * 0.14));
+    var tabTop = gb - tw0 * 1.22, lh = Math.max(0.5 * sg, Math.min(70, tw0 * 0.42)), gh = Math.max(2.2 * sg, gb - tabTop + lh * 0.25), pw = Math.max(0.3 * sg, Math.min(26, tw0 * 0.14));
     if (g.ns) { /* the painted gate: sized so the panel on its beam holds a big symbol; the beam sits just above the choices, the pillars outside them */
       var s = Math.max(0.08, Math.min(tw0 * 0.6, Math.max(60, tw0 * 0.42)) / 140), top = tabTop - 335 * s, GH = gb - top, GW = 2 * spg + tw0 * 1.1 + 2 * 250 * s;
       g.ns.scale.set(s); g.ns.width = GW / s; g.ns.height = Math.max(440, GH / s); g.ns.position.set(gx - GW / 2, top);
       g.pt.scale.set(Math.max(0.3, (140 * s * (g.G.prompt && g.G.prompt.he ? 1.05 : 0.66)) / 96)); g.pt.position.set(gx, top + 212 * s); var pw2 = GW * 0.62; if (g.pt.width > pw2) g.pt.scale.set(g.pt.scale.x * pw2 / g.pt.width); }   /* a symbol to READ fills the panel; a word to hear is smaller */
     else { g.pl.position.set(gx - half - pw / 2, gb - gh); g.pl.width = pw; g.pl.height = gh; g.pr.position.set(gx + half - pw / 2, gb - gh); g.pr.width = pw; g.pr.height = gh;
     g.li.position.set(gx - half - pw * 0.7, gb - gh - lh * 0.75); g.li.width = 2 * half + pw * 1.4; g.li.height = lh;
-    var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } if (g.crossed) g.ca = Math.max(0, (g.ca == null ? 1 : g.ca) - (dt || 0) * 2.6); g.frame.alpha = g.crossed ? Math.min(g.ca, Math.max(0, (zg - 0.9) / 1.2)) : Math.max(0, Math.min(1, (34 - zg) / 6)); 
+    var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } if (g.crossed) g.ca = Math.max(0, (g.ca == null ? 1 : g.ca) - (dt || 0) * 2.6); g.frame.alpha = g.crossed ? Math.min(g.ca, Math.max(0, (zg - 0.9) / 1.2)) : Math.max(0, Math.min(1, (34 - zg) / 6)); if (behind) { g.frame.alpha = 0; g.va = 0; } else if (!g.crossed) { g.va = Math.min(1, (g.va == null ? 1 : g.va) + (dt || 0.016) * 3); g.frame.alpha *= g.va; } if (g.pt) g.pt.visible = !behind && !g.crossed; 
     /* it rises out of the sand with a rumble and dust; the panel glows while its sound plays */
+    var gTop0 = g.ns ? top : gb - gh - lh * 0.75; if (g.wall) { var wTop = gTop0 + (gb - gTop0) * 0.2, bk = Math.max(0.05, sg / 220); g.wall.position.set(-40, wTop); g.wall.width = V.w + 80; g.wall.height = Math.max(4, gb - wTop + 2); g.wall.tileScale.set(bk); g.wall.tilePosition.set(gx, 0); var ch = 64 * bk * 0.9; g.cren.position.set(-40, wTop - ch * 0.85); g.cren.width = V.w + 80; g.cren.height = ch; g.cren.tileScale.set(bk * 0.9); g.cren.tilePosition.set(gx, 0); }
     var gTop = g.ns ? top : gb - gh - lh * 0.75, rise = 1,   /* the old stone gates stand on the path; he sees them far off in the haze and runs to them (they no longer rise or drop) */ e = S.reduce ? (rise > 0 ? 1 : 0) : easeBack(rise);
-    if (rise > 0 && !g.rose) { g.rose = 1; if (!S.reduce) { AU.rumble(); for (var q = 0; q < 10; q++) G.P.add({ tex: TX[(G.L2 && G.L2.dust) || 'dust'], x: gx + (Math.random() - 0.5) * (g.ns ? GW : 2 * half), y: gb, vx: (Math.random() - 0.5) * 50, vy: -20 - Math.random() * 30, s0: 0.6, s1: 2.6, a: 0.6, life: 1.1, w: 1 }); } }
+    if (rise > 0 && !g.rose) { g.rose = 1; if (false) { AU.rumble(); for (var q = 0; q < 10; q++) G.P.add({ tex: TX[(G.L2 && G.L2.dust) || 'dust'], x: gx + (Math.random() - 0.5) * (g.ns ? GW : 2 * half), y: gb, vx: (Math.random() - 0.5) * 50, vy: -20 - Math.random() * 30, s0: 0.6, s1: 2.6, a: 0.6, life: 1.1, w: 1 }); } }
     g.frame.y = (1 - e) * (gb - gTop) * 1.05;
     if (g.frame.mask) { if (e >= 1 && rise >= 1) { g.frame.mask = null; g.mask.visible = false; } else { g.mask.clear(); g.mask.beginFill(0xFFFFFF); g.mask.drawRect(-20, -4000, V.w + 40, gb + 4002); g.mask.endFill(); } }
     if (!g.crossed && rise > 0.6 && dt && rise < 1) { if (Math.random() < dt * 30 && !S.reduce) G.P.add({ tex: TX[(G.L2 && G.L2.dust) || 'dust'], x: gx + (Math.random() - 0.5) * (g.ns ? GW : 2 * half), y: gb, vy: -30, s0: 0.5, s1: 2, a: 0.5, life: 0.8 }); }
@@ -937,7 +959,8 @@
     G1.quick = !R.focus && !R.place && !R.fix && (G1.phase === 'run' || G1.phase === 'daily') && !G1.glow && G1.step >= 2 && R.n >= 2 && Math.random() < 0.22;
     if (R.stormOn && R.n === 1 && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1, { drop: 1 }); }
     if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); var wB = D.worlds.filter(function (w) { return w.id === R.wid; })[0]; celebrate(ph === T.boss ? (rescueOf(R.wid).who ? 'Free ' + rescueOf(R.wid).name + '!' : wB && wB.bossName ? wB.bossName : ph) : ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
-    howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.quick) { AU.whoosh(); pop('⚡ ' + T.quick); hud(); } if (G1.kind === 'build') builtShow('');
+    if (!R.focus && !R.fix && !R.place && R.n >= 1 && R.target === R.lastTarget) rock(null, R.target);   /* he has not moved since the last gate: a rock lands in his lane, so standing still never pays (the right door itself is a fair 1 in 3) */
+    R.lastTarget = R.target; howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.quick) { AU.whoosh(); pop('⚡ ' + T.quick); hud(); } if (G1.kind === 'build') builtShow('');
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
     if (!pick && g.G.kind !== 'build' && row.tabs.length === 2) {   /* a 2-choice gate and he stayed in the middle: not a miss, the gate just comes again (fresh review 2026-11-30) */
@@ -946,7 +969,7 @@
       R.gateT = 1.6; return; }
     row.done = true; var rt = row.tabs.filter(function (t) { return t.c.right; })[0];
     if (g.G.kind === 'build') { g.okAll = (g.okAll !== false) && ok; builtShow((document.getElementById('built') ? document.getElementById('built').textContent : '') + (D.items[g.G.item].kind === 'order' && g.row ? ' ' : '') + rt.c.he.replace('◌', ''));   /* siddur pieces keep their spaces */
-      if (ok) { AU.chime(); goldBurst(pick.x, pick.y, pick.scale.x * 0.8, false); } else { AU.crumble(); if (pick) crumble(pick); R.stumbleT = 0.45; }
+      if (ok) { AU.chime(); openGate(pick); } else { thud(pick); }
       if (g.row < g.rows.length - 1) { g.row++; return; } ok = g.okAll; }
     g.crossed = true; if (g.pt) g.pt.visible = false; if (g.pg) g.pg.visible = false; R.waiting = false; waitUi(false); tip('');   /* the gate's word goes with it (it used to hang in the sky) */
     var res = (R.o.place || R.o.run).answer(g.G, ok, Date.now(), helped && !R.place ? true : false, pick && pick.c && pick.c.id);
@@ -954,19 +977,20 @@
     if (res && res.ev && !R.place) ev(g.G, res.ev);
     else if (R.place && !helped) ev(g.G, { id: g.G.item, ok: ok, first: ok });
     R.n++; R.okN = (R.okN || 0) + (ok ? 1 : 0);
-    if (R.ride > 0) { if (ok) { R.pts++; R.ride--; if (!R.ride) pop('🐪 ' + T.rideEnd); } else { R.ride = 0; pop('🐪 ' + T.waterSave); } }   /* the camel takes the miss: no water lost */
-    else if (!ok && R.water != null) spill();
-    else if (ok && !R.focus && !R.fix && !R.place && R.combo + 1 >= 6 && (R.combo + 1) % 6 === 0) { R.ride = 6; pop('🐪 ' + T.ride); AU.fanfare(); if (AU.goldRush) setTimeout(function () { if (RUN === R) AU.goldRush(); }, 300); } if (R.stormOn) R.storm = ok ? Math.max(0, R.storm - 0.24 - Math.min(0.1, R.combo * 0.01)) : Math.min(0.95, R.storm + 0.2);
-    if (ok && !helped && !R.place) { var qr = g.rz != null && g.rz > V.zR + 8 && !R.focus, qg = !!g.G.quick; if (qr) { R.pts++; if (R.stormOn) R.storm = Math.max(0, R.storm - 0.08); } if (qg) R.pts++; if (qr || qg) pop(qg ? '⚡ Quick Gate! +2' : '⚡ Quick read! +1'); }
+    if (R.ride > 0) { if (ok) { R.pts++; } else { R.ride = 0; pop('🐪 ' + T.rideMiss); } }   /* he rides until a miss; light doubled */
+
+    else if (ok && !R.focus && !R.fix && !R.place && R.combo + 1 >= 4 && (R.combo + 1) % 4 === 0) { R.ride = 99; pop('🐪 ' + T.ride); AU.fanfare(); if (AU.goldRush) setTimeout(function () { if (RUN === R) AU.goldRush(); }, 300); } if (R.stormOn) R.storm = ok ? Math.max(0, R.storm - 0.24 - Math.min(0.1, R.combo * 0.01)) : Math.min(0.97, R.storm + 0.3);
+    if (ok && !helped && !R.place) { var qr = g.rz != null && g.rz > V.zR + 8 && !R.focus, qg = !!g.G.quick; if (qr) { R.pts++; R.rush = 1.8; R.kick = 1.4; if (R.stormOn) R.storm = Math.max(0, R.storm - 0.08); } if (qg) R.pts++; if (qr || qg) pop(qg ? '⚡ Quick Gate! +2' : '⚡ Quick read! +1'); }
     if (ok && pick && !R.place) { var itF = D.items[g.G.item]; flyRead(itF.kind === 'order' ? '' : itF.he, pick.x, pick.y); if (g.G.kind !== 'hear' && g.G.kind !== 'build') hear(itF.clip, { drop: 1 }); }   /* see it, hear it again, collect it */
-    if (ok && !R.focus && !R.fix && !R.place && R.combo + 1 >= 3 && !R.ride && Math.random() < 0.3) rock('chest');   /* reading right in a row: a treasure chest ahead */
+    if (ok && !R.focus && !R.fix && !R.place && R.combo + 1 >= 3 && Math.random() < 0.35) R.chestDue = 1;   /* reading right in a row: a chest read comes when the way is clear */
+    if (ok && R.water != null && R.water < 3 && R.combo + 1 >= 4 && (R.combo + 1) % 4 === 0) { R.water++; pop('💧 ' + T.refill); }   /* 4 right in a row fills a skin again */
     if (ok && g.G.phase === 'boss') R.seals = (R.seals || 0) + 1; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
-    else { R.combo = 0; if (g.G.kind !== 'build') { AU.crumble(); if (pick) crumble(pick); } R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
+    else { R.combo = 0; if (g.G.kind !== 'build') thud(pick); R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
     if (!R.place && ok && R.learned.indexOf(g.G.item) < 0 && g.G.isNew) R.learned.push(g.G.item);
     if (!R.place && ok && g.G.isNew) popHe(T.freedSound, D.items[g.G.item].kind === 'order' ? '' : D.items[g.G.item].he);   /* a sound set free from its gate goes into Zeidy's scroll */
     if (g.G.kind === 'look' && !ok) { var pk = pick && pick.c.id; if (pk && LE.looksOf(g.G.item).indexOf(pk) >= 0 && !(R.pairs || []).some(function (q) { return q[0] === g.G.item && q[1] === pk; })) R.pairs = (R.pairs || []).concat([[g.G.item, pk]]); }
     if (!R.focus && !R.place && !S.reduce && R.phase !== T.gold && Math.random() < 0.6) rock();
-    hud(); save(); R.gateT = ok ? (!R.focus && R.combo >= 3 && Math.random() < 0.35 ? 0.25 : 0.6) : 4.6;   /* on a streak, gates sometimes come back to back */
+    hud(); save(); R.lastMiss = !ok; R.gateT = ok ? 0.2 : 2.5;   /* on a streak, gates sometimes come back to back */
     if (R.focus && R.n % 5 === 0 && R.n > 0) { R.paused = true; setTimeout(function () { if (RUN === R) brk(); }, 900); }
     setTimeout(function () { var b = document.getElementById('built'); if (b) b.remove(); }, 1500); }
   function ev(G1, e) { var it = D.items[e.id]; post({ t: 'ev', skill: 'KRI.DASH.' + G1.world + '.' + e.id, item: G1.kind + ':' + (it.he || it.name), ok: !!e.ok, first: !!e.first }); }
@@ -997,6 +1021,7 @@
     if (R.place) { R.o.place.finish(); save(); stopRun(); var lid = LE.current(S.p); setLook(D.worlds.filter(function (w) { return w.id === worldOf(lid); })[0].look);
       screen('<div class="md-scr" style="background:url(' + titleBg() + ') center/cover"><div class="md-card"><p class="md-line">' + E(T.placed) + '</p><div class="md-row">' + levelPills(lid) + '</div><div class="md-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-md="placed"') : '') + K.quiet('Pick a level', 'data-md="map"') + '</div></div>' + toolsHtml() + '</div>', 'placed');
       say(T.placed, { drop: 1 }); return; }
+    if (R.ride > 0 && !R.dry) S.camelNext = 1;   /* his camel waits for him at the camp */
     var wb = !R.dry && R.water ? R.water * 3 : 0; if (wb) R.pts += wb;   /* water left at the camp: +3 light each */
     var fin = R.o.run.finish(now);
     /* the fun layer: his light adds up, his best streak on this level, and a new trail when his light reaches it */

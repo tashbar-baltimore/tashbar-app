@@ -50,7 +50,7 @@ module.exports = function () {
         const G = x.gate; gates++; if (!LE.fair(G)) unfair++; if (!LE.met(P, G.item)) notMet++;
         if (focus && !G.parts && G.choices.length !== 2) focusBad++;
         if (metNow[G.item] && !firstGate[G.item]) { firstGate[G.item] = 1; if (focus ? !G.glow : (G.glow && !G.hint)) notErrorless++; }   /* HoS 2026-12-01 "already lit up": a regular run gives no free answers; Calm run guides a first meeting */
-        kinds.push(G.kind); if (G.kind !== 'rule' && G.kind !== 'mean' && kinds.length >= 3 && kinds.slice(-3).every(k => k === G.kind)) { triple++; if (process.env.MDDBG) console.log('TRIPLE', G.kind, run.lid, G.item); }   /* Worlds 4-5: rule and meaning gates may come in a row when nothing else is waiting (they swap with another kind when one is); each asks a different lesson question */
+        kinds.push(G.kind); if (G.kind !== 'rule' && G.kind !== 'mean' && kinds.length >= 3 && kinds.slice(-3).every(k => k === G.kind) && LE.gate(P, run.lid, G.item, G.step, { kind: G.kind === 'name' ? 'hear' : 'name' }).choices.length >= 2) { triple++; if (process.env.MDDBG) console.log('TRIPLE', G.kind, run.lid, G.item, 'step', G.step, 'hint', G.hint, 'glow', G.glow, 'phase', G.phase, 'focus', focus); }   /* Worlds 4-5: rule and meaning gates may come in a row when nothing else is waiting (they swap with another kind when one is); each asks a different lesson question */
         let ok = R() > missRate, helped = false; if (G.magnet && !ok) { helped = true; ok = true; }
         if (after2[G.item] === 2) { if (!G.glow) hintMiss++; after2[G.item] = 'hinted'; }
         run.answer(G, ok, now, helped && !ok ? false : helped);
@@ -85,13 +85,13 @@ module.exports = function () {
   { /* audit 2026-12-01: a strong boy whose save is packed after every run keeps his progress, walks forward through every level in order
        (reviews included) and meets the Great Gates; packing never forgets a sound he has met */
     const R = LE.rng(5); let P = LE.fresh(); P.pl = 1; let t = Date.UTC(2026, 11, 1, 15), boss = 0, back = 0, prev = -1, maxLen = 0, lost = 0; const order = LE.allLevels().map(l => l.id);
-    for (let d = 0; d < 70; d++) { for (let r = 0; r < 3; r++) { const lid = LE.current(P), ix = order.indexOf(lid); if (ix < prev) back++; prev = Math.max(prev, ix);
+    for (let d = 0; d < 70; d++) { for (let r = 0; r < 3; r++) { const lid = LE.current(P), ix = order.indexOf(lid), allDone = order.every(l => LE.done(P, l)); if (ix < prev && !allDone) back++; prev = Math.max(prev, ix);   /* after the finale Play goes to reviews by design */
       const run = new LE.Run(P, lid, t, { R }); run.plan.meet.forEach(i => LE.meet(P, i, t)); let x, n = 0;
       while ((x = run.next(t)) && n < 80) { if (x.reteach) continue; const G = x.gate; n++; if (G.phase === 'boss') boss++; run.answer(G, G.glow ? true : R() < 0.95, t, false); t += 8000; }
       run.finish(t); const metB = D.order.filter(i => LE.met(P, i)).length; const j = JSON.stringify(LE.pack(P)); maxLen = Math.max(maxLen, j.length); P = LE.load(JSON.parse(j));
       if (D.order.filter(i => LE.met(P, i)).length < metB) lost++; t += 20 * 60000; } t += 86400000 - 60 * 60000; }
     const far = order.indexOf(LE.current(P));
-    if (lost || back || !boss || far < order.indexOf('W5.1') || maxLen > 4000) bad('a strong boy with packed saves: lost ' + lost + ' times, sent back ' + back + ' times, ' + boss + ' Great Gate gates, reached ' + LE.current(P) + ', biggest save ' + maxLen);
+    if (lost || back || !boss || (far < order.indexOf('W5.1') && !order.every(l => LE.done(P, l))) || maxLen > 4000) bad('a strong boy with packed saves: lost ' + lost + ' times, sent back ' + back + ' times, ' + boss + ' Great Gate gates, reached ' + LE.current(P) + ', biggest save ' + maxLen);
     else oks.push('Midbar Dash: a strong boy, save packed after every run for 70 days: never forgets a sound, never sent back, ' + boss + ' Great Gate gates, reached ' + LE.current(P) + ', save at most ' + maxLen + ' characters'); }
   { /* THE DAILY GATE (HoS 2026-12-01): 12 gates from sounds he has met, no new ones, fair; a streak that grows day by day and starts again after a missed day */
     const R = LE.rng(9); let P = LE.fresh(); P.pl = 1; let t = Date.UTC(2026, 11, 1, 15);

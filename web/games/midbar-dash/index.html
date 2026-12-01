@@ -64,16 +64,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F6D9A8;font-family:sy
 .md-camps i.n{width:22px;height:22px;background:linear-gradient(0deg,#FFC23A var(--p,0%),rgba(255,248,230,.8) var(--p,0%));border-color:#5B2C00;animation:mdCamp 1.2s ease-in-out infinite alternate}
 @keyframes mdCamp{to{box-shadow:0 0 12px rgba(255,200,60,.95)}}
 .md-storm{letter-spacing:1px}
+#hud .md-water,#hud .md-storm,#hud .md-cm{font-size:19px!important;padding:5px 12px!important}
 #tip{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:rgba(255,251,240,.92);border-radius:999px;padding:6px 16px;font-weight:800;font-size:clamp(15px,2vw,19px);box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 #built{position:fixed;left:50%;top:48px;transform:translateX(-50%);font-size:clamp(34px,5vw,52px);line-height:1.3;color:#3B1F0A;background:rgba(255,251,240,.9);border-radius:18px;padding:0 18px;min-width:60px;text-align:center;pointer-events:none}
 #tools{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
 #go{position:fixed;left:50%;bottom:18px;transform:translateX(-50%)}
-#howto{position:fixed;left:12px;bottom:12px;width:min(440px,48vw);background:linear-gradient(#FFF8E7,#F7E6C2);border-radius:20px;box-shadow:0 10px 30px rgba(60,30,0,.28);padding:12px 14px;box-sizing:border-box;display:flex;gap:12px;align-items:center;pointer-events:none;transition:opacity .25s}
+#howto{position:fixed;left:50%;transform:translateX(-50%);bottom:31%;width:min(560px,92vw);z-index:7;background:linear-gradient(#FFF8E7,#F7E6C2);border-radius:20px;box-shadow:0 10px 30px rgba(60,30,0,.28);padding:12px 14px;box-sizing:border-box;display:flex;gap:12px;align-items:center;pointer-events:none;transition:opacity .25s}
 #howto canvas{width:120px;height:120px;flex:none}
 #howto canvas.wide{width:180px;height:90px}
 #howto .md-hhe{flex:0 1 46%;font:700 26px/1.35 MDHeb,'Frank Ruhl Libre',serif;color:#3B1F0A;text-align:right;unicode-bidi:isolate}
 #howto .md-ord{margin:0;padding:0 26px 0 0;font-size:19px;line-height:1.3}#howto .md-ord li::marker{font:800 15px Nunito,sans-serif;color:#92400E}
-#howto p{margin:0;font-weight:800;font-size:19px;line-height:1.25}
+#howto p{margin:0;font-weight:800;font-size:22px;line-height:1.25}
 #howto small{display:block;font-weight:700;color:#92400E;font-size:14px;margin-bottom:2px}
 #banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(34px,6vw,64px);color:#fff;text-shadow:0 3px 0 #B45309,0 10px 30px rgba(120,53,15,.5);pointer-events:none;white-space:nowrap}
 .md-map{width:100%;max-width:900px;display:flex;flex-direction:column;gap:14px}
@@ -154,7 +155,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F6D9A8;font-family:sy
 @media (max-width:900px){ .md-zeidy{height:min(30vh,240px);right:0} }
 .md-scr>.md-card{position:relative;z-index:1}
 .md-zeidy~.md-card{background:rgba(255,251,240,.98)}
-@media (max-width:560px){ #md-title{padding-bottom:76px}  .md-runners{grid-template-columns:repeat(2,minmax(0,1fr))} #howto{width:calc(100vw - 24px);bottom:76px} #tip{top:auto;bottom:70px;font-size:14px} #built{top:auto;bottom:112px} #hud .tlk-pill{font-size:13px} }
+@media (max-width:560px){ #md-title{padding-bottom:76px}  .md-runners{grid-template-columns:repeat(2,minmax(0,1fr))} #howto{width:calc(100vw - 24px);bottom:76px} #tip{top:auto;bottom:70px;font-size:14px} #built{top:auto;bottom:112px} #hud .tlk-pill{font-size:13px} #hud .md-hudl{flex:1 1 0;min-width:0} #hud .md-hudr{flex:0 1 auto;min-width:0;max-width:44vw} #hud .md-water,#hud .md-storm,#hud .md-cm{font-size:15px!important;padding:3px 8px!important} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .md-mk,.md-stars i{opacity:1!important;transform:translate(-50%,-62%)!important} .md-stars i{transform:none!important} .md-trail .md-tp{stroke-dashoffset:0!important} }
 body.md-calm *{animation:none!important;transition:none!important} body.md-calm .md-pop{opacity:1} body.md-calm .md-mk{opacity:1;transform:translate(-50%,-62%)} body.md-calm .md-stars i{opacity:1;transform:none} body.md-calm .md-trail .md-tp{stroke-dashoffset:0}
 </style>

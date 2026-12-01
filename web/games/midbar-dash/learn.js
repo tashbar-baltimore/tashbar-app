@@ -94,6 +94,7 @@
     /* every gate is real reading (HoS 2026-11-30: "not match the aleph to the aleph"): he hears it and finds it, or sees it and says
        what it is, or builds it. "look" is never a shape-to-same-shape match: he HEARS it and must find it among its look-alikes. */
     if (step <= 2) return ['hear', 'name'];
+    if (step === 3 && it.kind === 'word' && it.tiles && k.indexOf('build') >= 0) return ['build', 'hear'];   /* World 3: building the word beat by beat from the third meeting (review 3) */
     if (step === 3) return hasLooks(item) ? ['look', 'hear'] : ['hear', 'name'];
     if (step === 4) return ['name', 'hear'];
     if (step === 5) return (it.kind === 'syl' || (it.kind === 'word' && it.tiles)) && k.indexOf('build') >= 0 ? ['build', 'name'] : (hasLooks(item) ? ['look', 'name'] : ['name', 'hear']);
@@ -146,6 +147,7 @@
     var g = { item: id, kind: kind, step: step, glow: !!o.hint || (!!o.focus && step <= 1), magnet: !!o.hint || (!!o.focus && step <= 1), phase: o.phase || 'run', world: wid };
     if (kind === 'build' && it.kind === 'syl' && pickChoices(P, lid, 'n.' + it.nek, 2, n, 'hear', R).length < 2) kind = 'name';
     if (kind === 'build' && it.kind === 'word' && wordParts(lid, it, n, R).some(function (r) { return r.length < 2; })) kind = 'name';   /* too few nekudos taught yet to build with */
+    if (o.avoid && kind === o.avoid && !o.kind && kind === 'name') kind = 'hear';   /* a build that cannot be built falls back to name: still never the same kind 3 times in a row */
     g.kind = kind;
     if (kind === 'rule') { var bins = it.bins.map(function (b, i) { return { id: 'b:' + i, label: b, he: '', right: i === it.bin }; });
       if (o.focus && bins.length > 2) bins = [bins[it.bin]].concat(shuffle(bins.filter(function (b) { return !b.right; }), R).slice(0, 1));
@@ -217,11 +219,11 @@
     var here = items.filter(function (i) { return met(P, i) && dues.indexOf(i) < 0 && warm.indexOf(i) < 0; }).sort(function (a, b) { return strength(P, a) - strength(P, b); });
     var q = [];
     warm.forEach(function (i) { q.push({ item: i, step: Math.min(2, ladder(strength(P, i))), phase: 'warm' }); });
-    var main = [], size = focus ? 6 : 10;
+    var main = [], size = focus ? 6 : 14;   /* about 14 gates a run (review 3: a run of 8 ended just as anything built up) */
     fresh.forEach(function (i) { main.push({ item: i, step: 1, phase: 'run', isNew: 1 }); });
     dues.concat(here).forEach(function (i) { if (main.length < size) main.push({ item: i, step: Math.min(5, ladder(strength(P, i))), phase: 'run' }); });
     fresh.forEach(function (i) { if (main.length < size + 2) main.push({ item: i, step: 2, phase: 'run' }); });
-    for (var pad = 0; main.length < (focus ? 5 : 8) && fresh.length && pad < 6; pad++) main.push({ item: fresh[pad % fresh.length], step: 2, phase: 'run' });
+    for (var pad = 0; main.length < (focus ? 5 : 12) && fresh.length && pad < 9; pad++) main.push({ item: fresh[pad % fresh.length], step: 2, phase: 'run' });
     /* spread the new items' second gate away from their first */
     var a = main.filter(function (g) { return g.isNew; }), rest = shuffle(main.filter(function (g) { return !g.isNew && !(g.step === 2 && fresh.indexOf(g.item) >= 0); }), R), seconds = main.filter(function (g) { return !g.isNew && g.step === 2 && fresh.indexOf(g.item) >= 0; });
     var m2 = []; a.forEach(function (g, k) { m2.push(g); if (rest.length) m2.push(rest.shift()); }); m2 = m2.concat(rest); seconds.forEach(function (g, k) { m2.splice(Math.min(m2.length, 3 + k * 3 + a.length), 0, g); });
@@ -247,7 +249,7 @@
     var self2 = this, bad = function (X) { return (X.parts ? X.parts : [X]).some(function (p) { return p.choices.length < 2; }); },
       mk = function (q) { return gate(self2.P, self2.lid, q.item, q.step, { R: self2.R, focus: self2.plan.focus || !!q.two, phase: q.phase, hint: q.hint, avoid: avoid, kind: q.kind, with: q.with }); };
     /* the same kind a third time only if no gate waiting in this part of the run can be another kind */
-    if (avoid) for (var qa = 0; qa < Math.min(4, this.q.length); qa++) { var cand = this.q[qa]; if (cand.phase !== this.q[0].phase) break; var GC = mk(cand);
+    if (avoid) for (var qa = 0; qa < Math.min(8, this.q.length); qa++) { var cand = this.q[qa]; if (cand.phase !== this.q[0].phase) break; var GC = mk(cand);
       if (!bad(GC) && (GC.kind !== avoid || GC.kind === 'rule' || GC.kind === 'mean')) { this.q.splice(qa, 1); g = cand; G = GC; break; } }
     if (!G) do { g = this.q.shift(); if (!g) return null; G = mk(g); } while (bad(G));
     G.isNew = !!g.isNew; G.easy = !!g.easy; G.hint = !!g.hint; this.lastKinds.unshift(G.kind); this.lastKinds.length = 2; this.cur = G; return { gate: G }; };
