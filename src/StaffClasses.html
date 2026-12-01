@@ -41,7 +41,7 @@ function page(){ const D=Y.d;
   if(!D) return wrap('🕐 Your classes & independent work','<p>Loading…</p>');
   if(Y.edit) return wrap(Y.edit.title,editForm());
   const P=D.settings.periods, live=D.settings.live;
-  let h=`<p class="soft" style="color:var(--soft);margin:0 0 6px">Monday to Thursday afternoons. In each Teacher Time a boy can open <b>only</b> what his teacher assigned for that day. If nothing is assigned, he goes to Independent Study.</p>
+  let h=`<p class="soft" style="color:var(--soft);margin:0 0 6px">Monday to Thursday afternoons. In each Teacher Time a boy can open only what his teacher assigned for that day. If nothing is assigned, he goes to Independent Study.</p>
   <div class="ycsum">${['T1','T2','IS'].map(k=>`<div><b>${PER[k]}</b>${h12(P[k].from)}–${h12(P[k].to)}</div>`).join('')}</div>
   <p style="margin:4px 0 10px;font-size:14px">${live==='on'?'✅ On for every boy who is in a class.':live==='test'?'🧪 On for test boys only (TEST- accounts). Real boys use the app as usual.':'⏸️ Switched off. Every boy uses the app as usual.'}${D.me.head?' <button class="q" data-yc="settings">Change times or switch</button>':''}</p>`;
   if(D.overrides.length) h+=`<div class="sec"><h3>Right now</h3>${D.overrides.map(o=>`<div class="fix"><span><b>${o.mode==='free'?'🎈 Free Play':'📚 Independent Study now'}</b>${o.cls?' · '+esc(o.cls):''} · ${o.sids.length} boy${o.sids.length===1?'':'s'} · until ${esc(clock(o.until))}<br><small style="color:var(--soft)">${o.sids.map(boyName).map(esc).join(', ')}</small></span><button data-yc="endov" data-id="${esc(o.id)}">End</button></div>`).join('')}</div>`;
