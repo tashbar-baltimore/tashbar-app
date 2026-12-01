@@ -1,0 +1,31 @@
+id: F.G1.02
+title: Pita in the Mud
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+pic: g1-pita-cover.webp
+---
+[pic: g1-pita-p1.webp]
+Pita sat in the mud.
+===
+[pic: g1-pita-p2.webp]
+Pita had fun. Mud, mud, mud!
+===
+[pic: g1-pita-p3.webp]
+"Get up, Pita!" Pita did not.
+===
+[pic: g1-pita-p4.webp]
+Tug, tug, tug! Pita sat.
+===
+[pic: g1-pita-p5.webp]
+Eli got a fig. "Pita! A fig!"
+===
+[pic: g1-pita-p6.webp]
+Pita got up. Pita ran to the fig!
+===
+[pic: g1-pita-p7.webp]
+Bam! Shmuli is in the mud!
+===
+[pic: g1-pita-p8.webp]
+Pita got the fig. Shmuli got the mud!
