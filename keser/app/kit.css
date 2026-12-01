@@ -65,3 +65,6 @@
 .k-chip:focus-visible{ outline:2px solid var(--gold1); outline-offset:3px; }
 .k-gem{ width:18px; height:18px; flex:none; display:inline-block; clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);
   background:linear-gradient(135deg,#fff 0 12%,#C9A6FF 22%,#7A44AA 55%,#3A1660 100%); filter:drop-shadow(0 0 4px rgba(201,166,255,.8)); }
+
+/* "hidden" always hides, even on a kit button with its own display (the gem counter, House Points and Sign out show only for a signed-in girl) */
+[hidden]{ display:none !important; }

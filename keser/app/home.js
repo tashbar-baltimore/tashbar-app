@@ -1,9 +1,7 @@
 /* HOME: three choices, each goes straight in (M. Heinemann 2026-11-26).
    קודש opens the Chumash Lab; Timeline opens the Timeline (M. Heinemann 2026-11-27: only these two). 
    The lab (kodesh/) is loaded only when she picks קודש or Timeline. window.KHOME is for the tests. */
-import { gematriaCard } from './places.js';
 const $ = id => document.getElementById(id), body = document.body;
-{ const p = $('gemPic'); if (p) p.style.backgroundImage = 'url(' + gematriaCard() + ')'; }
 let labLoading = null;
 function loadLab() {
   if (window.CLAB && window.CLAB.openLab) return Promise.resolve();

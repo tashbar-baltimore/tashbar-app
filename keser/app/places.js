@@ -28,7 +28,7 @@ export function gematriaCard() {
 export const PLACES = [
   { id: 'kodesh',   name: 'חומש', lang: 'he', label: 'Chumash', color: '#6E1428', hex: 0x8e1f35, note: 0, house: 'Keser Torah', girl: '/pics/keser-cast-ayelet-uniform.webp', portrait: true, art: '/pics/keser-place-chumash.webp', lab: 'hub', labName: 'Chumash Lab' },
   { id: 'yedios',   name: 'ידיעות כלליות', lang: 'he', label: 'Yedios Klalios', color: '#1E3F8F', hex: 0x2f5fd0, note: 4, house: 'Keser Malchus', girl: '/pics/keser-cast-rivky-uniform.webp', portrait: true, art: '/pics/keser-place-yomtov.webp', lab: null, labName: 'Coming soon' },
-  { id: 'gematria', name: 'גימטריא', lang: 'he', label: 'Gematria', color: '#4B2A85', hex: 0x7a44aa, note: 9, house: '', girl: '/pics/keser-cast-shira-uniform.webp', portrait: true, art: null, lab: 'gematria', labName: 'Gematria Lab' },
+  { id: 'gematria', name: 'גימטריא', lang: 'he', label: 'Gematria', color: '#4B2A85', hex: 0x7a44aa, note: 9, house: '', girl: '/pics/keser-cast-shira-uniform.webp', portrait: true, art: '/pics/keser-place-gematria.webp', lab: 'gematria', labName: 'Gematria Lab' },
   { id: 'timeline', name: 'Timeline', color: '#155E3C', hex: 0x1f8f5c, note: 7, house: 'Keser Kehuna', girl: '/pics/keser-cast-malka-uniform.webp', portrait: true, art: '/pics/keser-place-timeline-path.webp', lab: 'tl', labName: 'Which came first?' },
 ];
 export const DEMO = { kodesh: 0.85, yedios: 0, timeline: 0, gematria: 0 };
