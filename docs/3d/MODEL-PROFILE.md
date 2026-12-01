@@ -1,5 +1,7 @@
 # 3D models: the exact profile (what we need, how we make them, how we use them)
 
+> **Status (HoS 2026-12-01): parked; revisit in about a week (around 2026-12-08).** "Let's keep on identifying 3D benefits to this app." Until then nothing is bought or made. Any session that sees a place where 3D would help adds it to "3D benefits found" at the end of this file.
+
 HoS 2026-12-01: "build an exact profile of what you need, 3D wise ... 3D images throughout the app, maybe a personal guide, a 3D Rebbe that's on the screen ... I'm happy to record ... we would buy a month or two, and you would just get them perfect."
 
 ## How it works
@@ -58,3 +60,10 @@ Hebrew letters are never put inside a model; the app always writes them in code.
 1. The HoS buys one month of Meshy Pro and makes an API key; Claude asks for it with the secure form.
 2. Claude makes one test of each kind first (`rebbe-guide`, `boy-ari`, `camel`, `door-stone`, `palm-tall`), shows them to the HoS in a look link, and only then makes the rest.
 3. The models go into the art library and the 3D test run (Midbar Dash "B"); the rebbe guide becomes its own pull request for the whole app.
+
+## 3D benefits found (keep adding, one line each, with the screen)
+- The rebbe guide on every lesson start and end, and in "How to do it" (1.0, all grades).
+- Midbar Dash "B": a second Kriah game in a real 3D world, a different plot, the same skills.
+- The boys and camel in Midbar Dash moving smoothly in every direction (today: a few painted poses).
+- 3D trophies and treasure chests on reward screens (no T$ on staff screens).
+- Science and social studies units: objects he can turn around (a globe, a model of the Mishkan's vessels only if a rebbe approves, simple machines, the solar system).
