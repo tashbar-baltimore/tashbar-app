@@ -27,12 +27,13 @@
 #tp .pg-facts dd{margin:0;font-weight:600}
 #tp .pg-pn .p-btn{width:100%;margin:0 0 8px;justify-content:center}
 @media (max-width:700px){ #tp .pg-wrap{max-height:none} #tp .pg-bar .p-in{max-width:none;flex:1 1 100%} }
+@media print{body.pg-printing *{visibility:hidden!important}body.pg-printing .pg-wrap,body.pg-printing .pg-wrap *{visibility:visible!important}body.pg-printing .pg-wrap{position:absolute;left:0;top:0;max-height:none;overflow:visible;border:0}}
 </style>
 <script>
 (function wait(){
  if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
  var K=TL_PORTAL.kit, P=K.P, $=K.$, esc=K.esc, call=K.call, tok=K.tok;
- var G=P.G={tab:'today',grp:'',q:'',groups:null,gs:null,lk:null,today:null,err:''};
+ var G=P.G={tab:'today',grp:'',q:'',f:'',sort:'',groups:null,gs:null,lk:null,today:null,err:''};
  var STAT={green:'Mastered',yellow:'Working',red:'Stuck',gray:'Not started',none:'Nothing here yet'};
  var TABS=[['today','Today'],['gs','General Studies'],['lk','Limudei Kodesh']];
 
@@ -45,13 +46,25 @@
   call(t==='gs'?'sgLoad':t==='lk'?'sgKodeshGrid':'sgToday',tok()).then(function(r){ G[t]=r; if(P.view==='progress'&&$('tpDr').hidden) K.render(); }).catch(function(e){ G.err=String(e); K.render(); }); }
 
  function inGrp(id){ if(!G.grp) return true; var g=(G.groups||[]).filter(function(x){ return x.id===G.grp; })[0]; return !g||g.sids.indexOf(id)>=0; }
- function boys(list){ var w=G.q.toLowerCase(); return (list||[]).filter(function(b){ return !b.test&&inGrp(b.id)&&(!w||b.name.toLowerCase().indexOf(w)>=0); }); }
- function nameBtn(b){ return '<th class="pg-nm"><button data-pp="boy" data-id="'+esc(b.id)+'">'+esc(b.name)+'</button></th>'; }
+ /* ONE DOOR (docs/ONE-DOOR.md, STAFF-FEATURES rows 28, 29, 41): show only (stuck, no level, not working today) and sort (A–Z, most stuck, most active, quiet) */
+ function cellsOf(b){ return b.cells||{}; }
+ function stuckN(b){ var C=cellsOf(b); return Object.keys(C).filter(function(k){ return C[k]&&(C[k].status==='red'||C[k].dot); }).length; }
+ function levelN(b){ var C=cellsOf(b); return Object.keys(C).filter(function(k){ return C[k]&&C[k].level; }).length; }
+ function activeN(b){ return (b.answers||0)+(b.kAnswers||0)+(b.last?1:0); }
+ function keep(b){ if(!G.f) return true; if(G.f==='stuck') return G.tab==='today'?false:stuckN(b)>0; if(G.f==='nolevel') return G.tab==='gs'?levelN(b)===0:true; if(G.f==='quiet') return G.tab==='today'?!activeN(b):true; return true; }
+ function boys(list){ var w=G.q.toLowerCase(), L=(list||[]).filter(function(b){ return !b.test&&inGrp(b.id)&&(!w||b.name.toLowerCase().indexOf(w)>=0)&&keep(b); });
+  if(G.sort==='az') L.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  else if(G.sort==='stuck') L.sort(function(a,b){ return stuckN(b)-stuckN(a)||a.name.localeCompare(b.name); });
+  else if(G.sort==='active') L.sort(function(a,b){ return activeN(b)-activeN(a)||a.name.localeCompare(b.name); });
+  else if(G.sort==='quiet') L.sort(function(a,b){ return activeN(a)-activeN(b)||a.name.localeCompare(b.name); });
+  L.sorted=!!G.sort; return L; }
+ var PFT={going:'Pathfinder: in progress',core:'Pathfinder: core done',complete:'Pathfinder: complete'};   /* the classic grid's Pathfinder column (STAFF-FEATURES row 26), as a small line under his name */
+ function nameBtn(b){ var p=G.tab==='gs'&&b.pf&&PFT[b.pf.dot]; return '<th class="pg-nm"><button data-pp="boy" data-id="'+esc(b.id)+'">'+esc(b.name)+'</button>'+(p?'<small style="display:block;font-weight:600;color:var(--mut);font-size:12px">'+esc(p)+(b.pf.alert?' · needs a look':'')+'</small>':'')+'</th>'; }
  function ago(t){ if(!t) return '—'; var m=Math.round((Date.now()-t)/60000); return m<2?'now':m<60?m+' min ago':new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
  function pct(a,b){ return b?Math.round(a/b*100)+'%':'—'; }
 
  function todayTable(){ var d=G.today; if(!d) return null; var L=boys(d.boys);
-  L.sort(function(a,b){ return (b.last||0)-(a.last||0)||a.name.localeCompare(b.name); });
+  if(!L.sorted) L.sort(function(a,b){ return (b.last||0)-(a.last||0)||a.name.localeCompare(b.name); });
   var on=L.filter(function(b){ return b.last&&Date.now()-b.last<10*60000; }).length, any=L.filter(function(b){ return b.answers+b.kAnswers>0; }).length;
   return { sum:on+' working now · '+any+' of '+L.length+' have worked today',
    head:['Last seen','Answers','Right','Mastered','Kodesh answers','Kodesh right','Kodesh mastered'],
@@ -74,7 +87,10 @@
   h+='<div class="p-w p-band">'+(G.err?'<div class="p-note">'+esc(G.err)+'</div>':'');
   h+='<div class="p-pills" style="margin-bottom:12px">'+TABS.map(function(t){ return '<button class="p-pill'+(G.tab===t[0]?' p-sel':'')+'" data-pp="tab" data-t="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>';
   h+='<div class="pg-bar"><select class="p-in" id="pgG" data-pp-change="1"><option value="">All my boys</option>'+(G.groups||[]).map(function(g){ return '<option value="'+esc(g.id)+'"'+(G.grp===g.id?' selected':'')+'>'+esc(g.name)+' ('+g.sids.length+')</option>'; }).join('')+'</select>'
-   +'<input class="p-in" id="pgQ" value="'+esc(G.q)+'" placeholder="Find a boy…" autocomplete="off"><button class="p-btn p-light" data-pp="csv">Download</button></div>';
+   +'<input class="p-in" id="pgQ" value="'+esc(G.q)+'" placeholder="Find a boy…" autocomplete="off">'
+   +'<select class="p-in" id="pgF" aria-label="Show"><option value="">Show everyone</option>'+(G.tab==='today'?[['quiet','Not working today']]:G.tab==='gs'?[['stuck','Stuck'],['nolevel','No level yet']]:[['stuck','Stuck']]).map(function(o){ return '<option value="'+o[0]+'"'+(G.f===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select>'
+   +'<select class="p-in" id="pgS" aria-label="Sort"><option value="">Sort</option>'+[['az','A–Z'],['stuck','Most stuck'],['active','Most active'],['quiet','Quietest']].map(function(o){ return '<option value="'+o[0]+'"'+(G.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select>'
+   +'<button class="p-btn p-light" data-pp="csv">Download</button><button class="p-btn p-light" data-pp="print">Print</button></div>';
   var T=table();
   if(!T) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
   if(G.tab!=='today') h+='<div class="pg-leg">'+['green','yellow','red','gray'].map(function(k){ return '<span><i class="pg-c st-'+k+'" style="min-width:0;padding:0"></i>'+STAT[k]+'</span>'; }).join('')+'<span><i style="background:#fff;box-shadow:0 0 0 2px #c8323b"></i>Stuck today</span></div>';
@@ -97,13 +113,16 @@
   panel('<h2>'+esc(b.name)+'</h2><p class="p-lead" style="margin:0 0 10px">'+esc(t[1])+'</p><dl class="pg-facts"><dt>Done</dt><dd>'+(c.total?c.done+' of '+c.total:'—')+'</dd><dt>Level</dt><dd>'+(c.level?'Level '+c.level+(c.lvTotal?' ('+c.lvDone+' of '+c.lvTotal+')':''):'—')+'</dd>'
    +'<dt>On now</dt><dd>'+(c.now?esc(N[c.now]||c.now):c.total?'All done':'—')+'</dd><dt>Next</dt><dd>'+(c.next?esc(N[c.next]||c.next):'—')+'</dd><dt>How it is going</dt><dd>'+esc(STAT[c.status]||'')+(c.dot?' · stuck today':'')+'</dd></dl>'
    +(c.now?'<button class="p-btn" data-pp="pass" data-id="'+esc(id)+'" data-k="'+esc(k)+'" data-s="'+esc(c.now)+'">He passed the bechina on '+esc(N[c.now]||c.now)+'</button>':'')
-   +'<button class="p-btn p-light" data-pp="boy" data-id="'+esc(id)+'">Open his page (levels, notes, code)</button>'); }
+   +'<button class="p-btn p-light" data-pp="passed" data-id="'+esc(id)+'" data-k="'+esc(k)+'">Bechinos he passed (Undo)</button>'   +'<button class="p-btn p-light" data-pp="boy" data-id="'+esc(id)+'">Open his page (levels, notes, code)</button>'); }
 
  function csv(){ var T=table(); if(!T) return; var s=T.csv.map(function(r){ return r.map(function(x){ x=String(x==null?'':x); return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x; }).join(','); }).join('\n');
   var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'})); a.download='progress-'+G.tab+'-'+K.ymd(new Date())+'.csv'; document.body.appendChild(a); a.click(); a.remove(); }
 
  function click(d,b){
-  if(d.pp==='tab'){ G.tab=d.t; fetch(G.tab,false); return; }
+  if(d.pp==='tab'){ G.tab=d.t; G.f=''; fetch(G.tab,false); return; }
+  if(d.pp==='print'){ document.body.classList.add('pg-printing'); window.print(); setTimeout(function(){ document.body.classList.remove('pg-printing'); },500); return; }
+  if(d.pp==='passed'){ b.disabled=true; call('sgKodeshBoy',tok(),d.id,d.k).then(function(r){ var M=(r.lessons||[]).filter(function(x){ return x[4]; }); b.outerHTML='<div class="p-list">'+(M.length?M.map(function(x){ return '<div class="p-li"><b>'+esc(x[1])+'</b><small>Passed with '+esc(x[4])+(x[5]?' · '+esc(new Date(x[5]).toLocaleDateString()):'')+'</small><div class="p-acts"><button class="p-btn p-light" data-pp="unpass" data-id="'+esc(d.id)+'" data-k="'+esc(d.k)+'" data-s="'+esc(x[0])+'">Undo</button></div></div>'; }).join(''):'<p class="p-small2">No bechina marked in this track yet.</p>')+'</div>'; }).catch(function(x){ b.disabled=false; K.toast(String(x)); }); return; }
+  if(d.pp==='unpass'){ b.disabled=true; call('sgKodeshMark',tok(),d.id,d.s,'',true).then(function(){ return call('sgKodeshGrid',tok()); }).then(function(r){ G.lk=r; K.toast('Undone.'); K.render(); lkPanel(d.id,d.k); }).catch(function(x){ b.disabled=false; K.toast(String(x)); }); return; }
   if(d.pp==='csv'){ csv(); return; }
   if(d.pp==='boy'){ $('tpDr').hidden=true; K.openBoy(d.id); return; }
   if(d.pp==='gs'){ gsPanel(d.id,d.k); return; }
@@ -113,7 +132,7 @@
   if(d.pp==='pass'){ b.disabled=true; call('sgKodeshMark',tok(),d.id,d.s,'',false).then(function(){ return call('sgKodeshGrid',tok()); }).then(function(r){ G.lk=r; K.toast('Marked passed.'); K.render(); lkPanel(d.id,d.k); }).catch(function(x){ b.disabled=false; K.toast(String(x)); }); return; }
  }
  function input(e){ if(e.target.id!=='pgQ') return; G.q=e.target.value; clearTimeout(G.qt); G.qt=setTimeout(function(){ K.render(); var x=$('pgQ'); if(x){ x.focus(); x.setSelectionRange(x.value.length,x.value.length); } },150); }
- document.addEventListener('change',function(e){ if(e.target&&e.target.id==='pgG'){ G.grp=e.target.value; K.render(); } });
+ document.addEventListener('change',function(e){ var t=e.target; if(!t) return; if(t.id==='pgG'){ G.grp=t.value; K.render(); } if(t.id==='pgF'){ G.f=t.value; K.render(); } if(t.id==='pgS'){ G.sort=t.value; K.render(); } });
  TL_PORTAL.add('progress',{ load:load, html:html, click:click, input:input });
 })();
 </script>
