@@ -9,7 +9,7 @@ source: original
 pic: g2-badge-cover.webp
 ---
 [pic: g2-badge-c2p1.webp]
-Just then, Shmuli tripped on a stone. The badge flew out of his hand. It went over the edge of the bridge!
+Just then, Shmuli slipped on a stone. The badge flew out of his hand. It went over the edge of the bridge!
 ===
 [pic: g2-badge-c2p2.webp]
 The boys ran to look. The badge was on a little ledge, just above the water. It was too far down to catch.

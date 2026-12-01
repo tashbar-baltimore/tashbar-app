@@ -9,7 +9,7 @@ source: original
 pic: g2-turtle-cover.webp
 ---
 [pic: g2-turtle-c1p1.webp]
-It rained all night. In the morning, there were puddles all over the sidewalk. Eli put on his boots.
+It rained all night. In the morning, there were puddles all over the sidewalk. Big puddles and little puddles. Eli put on his boots.
 ===
 [pic: g2-turtle-c1p2.webp]
 Splash! Eli jumped in the biggest puddle. Then he stood still. Something in the puddle began to wiggle.
