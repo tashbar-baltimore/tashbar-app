@@ -11,6 +11,7 @@
    - Home is a hub: "At a glance" cards that open each tab (Moshe 2026-11-30);
    - Teach (Moshe 2026-12-01): a search that opens a skill at its grade, subject/grade/class pills, every skill with key tags and an
      Assign button, Assign work / Library / Play any lesson on top, and every old curriculum tool in the side boxes;
+   - Students (Moshe 2026-12-01): one even row per boy with a Today tag, subject boxes, a centered arrow that opens the row straight down, and the white Pick several bar;
    - on Students the grade keeps its white box with a thin gray border (no key color).
    Returns { fails: [...], oks: [...] }. */
 const H = require('./staffscreens.js');
@@ -83,6 +84,33 @@ module.exports = async function staffLook(browser) {
             else if (!sr.opened || !sr.cleared) fails.push(tag + ': tapping a search result should open that skill at its grade');
             else if (!sr.play) fails.push(tag + ': an opened skill should have "See it as a boy" as a plain button');
             await pg.evaluate(() => window.scrollTo(0, 0));
+          }
+        }
+        if (area === 'students') {   /* Students (Moshe 2026-12-01, mock-up 4): one even row per boy, a Today tag by his name, one line of subject boxes; rows with more open straight down */
+          await pg.waitForTimeout(800);
+          const sr = await pg.evaluate(async () => { const s = ms => new Promise(r => setTimeout(r, ms)); const rows = [...document.querySelectorAll('#st-list .sr')]; if (!rows.length) return null;
+            const h = rows.map(r => Math.round(r.getBoundingClientRect().height)), out = { n: rows.length, even: Math.max(...h) - Math.min(...h) <= 2,
+              tag: rows.filter(r => !r.querySelector('.sr-who .skx-tag')).length, box: [...document.querySelectorAll('#st-list .sr-box')].filter(b => !b.querySelector('.skx-pink')).length,
+              moreBtn: rows.filter(r => !r.classList.contains('more') && getComputedStyle(r.querySelector('.sr-all')).visibility === 'visible').length, dark: !!document.getElementById('sh-selbar') };
+            const m = document.querySelector('#st-list .sr.more'); out.more = !!m; if (!m) return out;
+            const t = m.querySelector('.sr-tog'), sv = t.querySelector('svg').getBoundingClientRect(), tb = t.getBoundingClientRect();
+            out.center = Math.abs(tb.x + tb.width / 2 - sv.x - sv.width / 2) < 1 && Math.abs(tb.y + tb.height / 2 - sv.y - sv.height / 2) < 1;
+            const h0 = m.getBoundingClientRect().height, vis0 = [...m.querySelectorAll('.sr-box')].filter(b => b.getBoundingClientRect().bottom <= m.querySelector('.sr-subs').getBoundingClientRect().bottom + 1).length;
+            t.click(); await s(100); const h1 = m.getBoundingClientRect().height, all = m.querySelectorAll('.sr-box').length, vis1 = [...m.querySelectorAll('.sr-box')].filter(b => b.getBoundingClientRect().bottom <= m.querySelector('.sr-subs').getBoundingClientRect().bottom + 1).length;
+            out.opened = m.classList.contains('op') && h1 > h0 && vis1 === all && vis0 < all && t.getAttribute('aria-expanded') === 'true' && /Show less/.test(m.querySelector('.sr-all').textContent);
+            m.querySelector('.sr-all').click(); await s(100); out.closed = !m.classList.contains('op') && Math.abs(m.getBoundingClientRect().height - h0) <= 1;
+            const pk = document.querySelector('[data-st=pickmode]'); pk.click(); await s(200); const ck = document.querySelector('#st-list .sr-ck[data-st=pick]'); if (ck) { ck.click(); await s(150); }
+            out.pickbar = !!document.querySelector('#sr-pickbar .sr-pb [data-st=lvmany].skx-btn') && !document.getElementById('sh-selbar');
+            const pk2 = document.querySelector('[data-st=pickmode]'); pk2.click(); await s(200); return out; });
+          if (!sr) fails.push(tag + ': no boy rows on Students');
+          else {
+            if (!sr.even) fails.push(tag + ': every closed boy row should be the same height');
+            if (sr.tag) fails.push(tag + ': ' + sr.tag + ' boy row(s) without a Today tag by his name');
+            if (sr.box) fails.push(tag + ': a subject box without its pink subject tag');
+            if (sr.moreBtn) fails.push(tag + ': "All N subjects" shows on a row that has nothing more');
+            if (!sr.more) fails.push(tag + ': the made-up boy with 5 subjects should have "All N subjects"');
+            else { if (!sr.center) fails.push(tag + ': the arrow is not centered in its circle'); if (!sr.opened) fails.push(tag + ': the arrow should open his row straight down to every subject'); if (!sr.closed) fails.push(tag + ': "Show less" should close his row back to one line'); }
+            if (!sr.pickbar) fails.push(tag + ': Pick several should show the white bar with plain buttons (not the dark bar)');
           }
         }
         if (area === 'students' && o.grade === false) fails.push(tag + ': the grade should keep its white box with a thin gray border');
