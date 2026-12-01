@@ -21,7 +21,7 @@ function rcSubj_(id) { var p = String(id || '').split('.'); if (p[0] === 'LK' &&
 function rcWeek_(ymd) { var p = ymd.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d.toISOString().slice(0, 10); }   /* weeks start on Sunday */
 /* a lesson's name in plain words (never a code on a staff screen); '' when there is no name */
 function rcName_(id, names) { var n = names && names[id] && names[id][0]; if (n) return n;
-  try { var K = (sgpKodeshLessons_() || {}).names || {}; if (K[id]) return K[id]; } catch (e) {}
+  try { if (!rcName_.k) rcName_.k = (sgpKodeshLessons_() || {}).names || {}; if (rcName_.k[id]) return rcName_.k[id]; } catch (e) {}   /* read the Kodesh names once */
   try { if (typeof CI_INDEX !== 'undefined' && CI_INDEX.sk && CI_INDEX.sk[id]) return CI_INDEX.sk[id][0]; } catch (e) {}
   return ''; }
 function rcMark_(pct) { return pct >= 90 ? 'Excellent' : pct >= 80 ? 'Very good' : pct >= 70 ? 'Good' : pct >= 60 ? 'Developing' : 'Needs support'; }
