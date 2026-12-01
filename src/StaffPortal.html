@@ -494,7 +494,8 @@
   var w=(B.q||'').toLowerCase(), L=B.list.filter(function(b){ return !w||b.name.toLowerCase().indexOf(w)>=0; });
   h+='<p class="p-small2" style="margin:10px 0">'+L.length+' of '+B.list.length+' boys</p><div class="p-blist">'+L.slice(0,150).map(function(b){ return '<button class="p-brow" data-boy="'+esc(b.id)+'"><b>'+esc(b.name)+'</b><span>'+esc([b.grade?(b.grade==='K'?'Kindergarten':'Grade '+b.grade):'No grade yet',b.school].filter(Boolean).join(' · '))+'</span></button>'; }).join('')+'</div>';
   return h+'</div>'+foot(); }
- function openBoy(sid){ P.view='boy'; P.rv=null; P.boy={sid:sid}; render(); var t=tok();
+ var BOYX=[];   /* add-ons to his page (src/PortalBoy.html): {load(sid), cards(b,C), click(btn,data)} */
+ function openBoy(sid){ P.view='boy'; P.rv=null; P.boy={sid:sid}; render(); var t=tok(); BOYX.forEach(function(x){ try{ x.load&&x.load(sid); }catch(e){} });
   Promise.all([call('slInfo',t,sid),call('sgBoy',t,sid),call('sgNotes',t,sid)]).then(function(r){ if(!P.boy||P.boy.sid!==sid) return; P.boy.info=r[0]; P.boy.row=r[1]; P.boy.notes=r[2]; render(); })
    .catch(function(e){ P.err=String(e); render(); }); }
  function card(title,body,wide){ return '<section class="p-stp'+(wide?' p-wide':'')+'"><h3>'+esc(title)+'</h3>'+body+'</section>'; }
@@ -524,8 +525,10 @@
   if(d.head) C.fix=card('Fix points','<div class="p-row2" style="grid-template-columns:1fr 2fr"><label class="p-f"><span>Amount ($)</span><input class="p-in" id="tpFa" inputmode="decimal" placeholder="-2.50 or 5"></label><label class="p-f"><span>Reason</span><input class="p-in" id="tpFr" maxlength="160" placeholder="Why"></label></div><div class="p-acts"><button class="p-btn p-light" data-bfix="1">Fix</button></div>');
   /* remove */
   C.rm=card('Remove him from the list',b.rm?'<p>Remove '+esc(i.name)+'? His work is kept.</p><div class="p-acts"><button class="p-btn p-red" data-brm2="1">Yes, remove him</button><button class="p-btn p-light" data-brm0="1">Keep him</button></div>':'<p class="p-small2">He leaves the list. His work is kept.</p><div class="p-acts"><button class="p-btn p-red" data-brm="1">Remove…</button></div>');
+  /* more cards from src/PortalBoy.html (TL_PORTAL.boy): his map, picks, written work, parent report, parents ... */
+  BOYX.forEach(function(x){ try{ var o=x.cards&&x.cards(b,C); if(o) Object.keys(o).forEach(function(k){ C[k]=o[k]; }); }catch(e){ console.error('PortalBoy',e); } });
   /* the everyday things first, the rare ones last */
-  h+=['notes','levels','pin','day','code','name','parents','fix','rm'].map(function(k){ return C[k]||''; }).join('');
+  h+=['notes','map','picks','levels','pin','day','work','report','code','name','parents','fix','rm'].map(function(k){ return C[k]||''; }).join('');
   return h+'</div></div>'+foot(); }
  function lessonName(id){ var L=((P.setup||{}).lessons||[]).filter(function(x){ return x[0]===id; })[0]; return L?L[1]:id; }
  function addBoyPage(){ var A=P.add||{}, h=head('Administration › Boys','Add a boy','His name, his grade, and a sign-in code (or let the app make one).');
@@ -543,7 +546,7 @@
  document.addEventListener('click',function(e){ var tp=$('tp'); if(!tp||tp.style.display==='none'||!tp.contains(e.target)) return;
   if(e.target.id==='tpDr'){ closeEd(); return; }
   var pb=e.target.closest('[data-pp]'); if(pb&&PAGES[P.view]&&PAGES[P.view].click){ e.preventDefault(); PAGES[P.view].click(pb.dataset,pb,e); return; }
-  var b=e.target.closest('[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
+  var b=e.target.closest('[data-pb],[data-atake],[data-agrp],[data-atick],[data-aclr],[data-awrm],[data-awadd],[data-adue],[data-ago],[data-anew],[data-aundo],[data-nk],[data-boy],[data-bcode],[data-bsave],[data-bnote],[data-bday],[data-bfix],[data-brm],[data-brm2],[data-brm0],[data-bpin],[data-addgo],[data-addmore],[data-unplay],[data-m],[data-go],[data-cur],[data-tool],[data-classic],[data-out],[data-wk],[data-new],[data-blk],[data-x],[data-save],[data-del],[data-start],[data-addl],[data-rml],[data-csel],[data-cnew],[data-cedit],[data-cwrm],[data-cwadd],[data-cmin],[data-cstart],[data-ctick],[data-csave],[data-cback],[data-cdel],[data-more],[data-end]');
   if(!b){ if(P.menu&&!e.target.closest('#tpMM')){ P.menu=null; nav(); } return; }
   e.preventDefault(); var d=b.dataset;
   if(d.unplay){ closePlay(); return; }
@@ -571,6 +574,7 @@
    call('sgNote',tok(),P.boy.sid,k2,tx,!!tb).then(function(r){ P.boy.notes=r; render(); toast(tb?'Saved. He will see it on his screen.':'Saved.'); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
   if(d.bday){ b.disabled=true; call('sgBoyDay',tok(),P.boy.sid).then(function(r){ P.boy.day=r; render(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
   if(d.bfix){ var amt=Math.round(Number(String($('tpFa').value).replace(/[$,\s]/g,''))*100); b.disabled=true; call('sgFixPoints',tok(),P.boy.sid,amt,$('tpFr').value).then(function(){ toast('Points fixed.'); $('tpFa').value=''; $('tpFr').value=''; b.disabled=false; }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
+  if(P.view==='boy'){ for(var bx2=0;bx2<BOYX.length;bx2++){ try{ if(BOYX[bx2].click&&BOYX[bx2].click(b,d)) return; }catch(e){ toast(String(e)); return; } } }
   if(d.brm){ P.boy.rm=true; render(); return; }
   if(d.brm0){ P.boy.rm=false; render(); return; }
   if(d.brm2){ b.disabled=true; call('sgArchive',tok(),P.boy.sid).then(function(){ toast('Removed. His work is kept.'); P.B&&(P.B.list=null); go('boys'); loadBoys(); }).catch(function(x){ b.disabled=false; toast(String(x)); }); return; }
@@ -625,7 +629,7 @@
 
  /* ---------- start: the portal is the staff front door once a staff member is signed in ---------- */
  function hide(){ $('tp').style.display='none'; $('tpBack').style.display='none'; P.shown=false; document.documentElement.classList.remove('tp-on'); }
- window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, kit:{ P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
+ window.TL_PORTAL={ add:function(k,d){ PAGES[k]=d; }, boy:function(x){ BOYX.push(x); }, kit:{ card:card, KINDS:KINDS, pickCat:pickCat, toolIx:toolIx, P:P, $:$, esc:esc, call:call, tok:tok, me:me, toast:toast, head:head, foot:foot, render:render, go:go, openBoy:openBoy, ymd:ymd }, play:play, closePlay:closePlay, warm:warm, unwarm:function(){}, show:function(){ try{ sessionStorage.removeItem('tl-portal'); }catch(e){} $('tpBack').style.display='none'; showPortal(); }, hide:hide };
  setInterval(function(){ var d=me(), on=false; try{ on=!!(typeof S!=='undefined'&&S.token); }catch(e){}   /* signed in (StaffScreen sets S.token at once): show at once, no flash of the classic screen */
   if(on&&P.shown&&P.view==='home'&&P.named!==(d.staffName||'')){ P.named=d.staffName||''; $('tpWho').textContent='Staff · '+P.named; render(); }
   if(on&&!P.shown&&$('tpBack').style.display!=='block'){ var classic=false; try{ classic=sessionStorage.getItem('tl-portal')==='classic'; }catch(e){} if(!classic){ $('tpWho').textContent='Staff · '+(d.staffName||''); showPortal(); } }
