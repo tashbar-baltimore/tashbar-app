@@ -207,11 +207,13 @@ function dress(){ if(!A.st) return; meter(); fx();
   place(); }
 
 /* ---------- sounds (the app's own sound maker; quiet when sound is off) ---------- */
+/* 2026-12-01 sound everywhere: each sound tries the shared library (TLK.sfx) first; the old one is the fallback */
+const LX=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
 function sndOn(){ return typeof SND!=='undefined'&&SND&&SND.on!==false; }
-function clink(i){ try{ if(sndOn()&&typeof SND.coin==='function') SND.coin(Math.min(i,10)); }catch(e){} }
+function clink(i){ try{ if(sndOn()&&LX('coin',{v:.45,i:i})) return; if(sndOn()&&typeof SND.coin==='function') SND.coin(Math.min(i,10)); }catch(e){} }
 function tune(notes,vol){ try{ if(!sndOn()||typeof SND.t!=='function') return; notes.forEach(([f,w,d])=>SND.t(f,d||.2,'triangle',w,vol||.13)); }catch(e){} }
-function fanfare(big){ tune(big?[[523,0],[659,.1],[784,.2],[1047,.32,.35],[784,.5],[1047,.6],[1319,.72,.6]]:[[659,0],[784,.09],[1047,.18,.3]]); }
-function chaChing(){ tune([[1568,0,.12],[2093,.07,.3]],.12); [0,60,120,180].forEach((w,k)=>setTimeout(()=>clink(6+k),w)); }
+function fanfare(big){ if(sndOn()&&LX(big?'streak':'combo')) return; tune(big?[[523,0],[659,.1],[784,.2],[1047,.32,.35],[784,.5],[1047,.6],[1319,.72,.6]]:[[659,0],[784,.09],[1047,.18,.3]]); }
+function chaChing(){ if(sndOn()&&LX('coin')) return; tune([[1568,0,.12],[2093,.07,.3]],.12); [0,60,120,180].forEach((w,k)=>setTimeout(()=>clink(6+k),w)); }
 
 /* ---------- the pieces of the show ---------- */
 /* KIT-WISHLIST 33 (calm celebrations, coordinator sweep 2026-12-01): in a lesson every piece of the show plays in the top bar only, by the
