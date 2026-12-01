@@ -225,6 +225,7 @@
  ['teachers','Check work','Workbook pages','Block Builders pages and pen work.','All staff','k:bb'],
  ['teachers','Check work','Bechina','Who is ready; one boy at a time.','All staff','page:bechina'],
  ['teachers','Track progress','Progress','Every boy, every subject: today, General Studies, Limudei Kodesh.','All staff','page:progress'],
+ ['teachers','Track progress','Report cards','Any boy, any period: attendance, levels, scores, how he works. Print it.','All staff','page:reportcards'],
  ['teachers','Track progress','Steps climbed','This week or month: who is moving, who is not, where boys get stuck.','All staff','page:reports'],
  ['teachers','Track progress','Forgot a skill','Mastered, then missed in review.','All staff','k:slip'],
  ['teachers','Track progress','Where boys get stuck','The questions boys miss most.','All staff','k:stuck'],
@@ -536,7 +537,7 @@
   /* more cards from src/PortalBoy.html (TL_PORTAL.boy): his map, picks, written work, parent report, parents ... */
   BOYX.forEach(function(x){ try{ var o=x.cards&&x.cards(b,C); if(o) Object.keys(o).forEach(function(k){ C[k]=o[k]; }); }catch(e){ console.error('PortalBoy',e); } });
   /* the everyday things first, the rare ones last */
-  h+=['notes','map','picks','levels','pin','day','work','report','code','name','parents','fix','rm'].map(function(k){ return C[k]||''; }).join('');
+  h+=['notes','map','picks','levels','pin','day','work','code','name','parents','fix','rm'].map(function(k){ return C[k]||''; }).join('');
   return h+'</div></div>'+foot(); }
  function lessonName(id){ var L=((P.setup||{}).lessons||[]).filter(function(x){ return x[0]===id; })[0]; return L?L[1]:id; }
  function addBoyPage(){ var A=P.add||{}, h=head('Administration › Boys','Add a boy','His name, his grade, and a sign-in code (or let the app make one).');

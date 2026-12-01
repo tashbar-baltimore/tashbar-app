@@ -50,6 +50,7 @@ module.exports = function () {
   chk(A && B, 'classes saved');
   chk(/which Teacher Time/.test(tryErr(() => call('ycAssign', 'yc-t1', A.id, '2026-11-30', [built[0]], []))), 'assigning before picking the period is refused');
   call('ycSetPeriod', 'yc-t1', A.id, 'T1'); call('ycSetPeriod', 'yc-t2', B.id, 'T2');
+  call('ycSaveSettings', 'yc-head', { auto: false });   /* the checks below are about lists teachers build; the standard list (autopilot) is checked at the end */
   chk(/your classes/.test(tryErr(() => call('ycSetPeriod', 'yc-t2', A.id, 'T2'))), "a teacher cannot set another teacher's class");
   chk(/your classes/.test(tryErr(() => call('ycAssign', 'yc-t2', A.id, '2026-11-30', [built[0]], []))), "a teacher cannot assign to another teacher's class");
   chk(/two weeks/.test(tryErr(() => call('ycAssign', 'yc-t1', A.id, '2026-12-30', [built[0]], []))), 'a day more than two weeks ahead is refused');
@@ -213,6 +214,30 @@ module.exports = function () {
   at(0, 15, 12); r = mine('TEST-YC01'); chk(r === null || (r.open && !r.yc), 'a rule that opens the whole app lifts the lock (after his core)');
   chk(mine('TEST-YC04') === null || mine('TEST-YC04').yc, 'the rule is only for boys in that class with their core done');
   call('ycAccess', 'yc-t1').rules.forEach(x => call('ycDeleteRule', 'yc-t1', x.id)); chk(!call('ycAccess', 'yc-t1').rules.length, 'rules can be removed');
+  /* AUTOPILOT (HoS 2026-12-01, docs/staff/INDEPENDENT-STUDY-PLAN.md): a boy the afternoon covers with no list of his own gets the standard
+     list: Math, Reading, Writing at his level and a review first; Science, Social Studies, Typing after; never Kodesh, Electives or Trades. */
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []);
+  at(0, 14, 40); chk(mine('TEST-YC04') === null, 'autopilot off: a boy with no list keeps the app as usual');
+  call('ycSaveSettings', 'yc-head', { auto: true });
+  r = mine('TEST-YC04');
+  const keysOf = a => (a || []).map(x => x.k);
+  chk(r && r.yc && r.yc.k === 'IS' && r.bucket && r.bucket.auto && r.bucket.core.length >= 1 && keysOf(r.bucket.core).every(k => ['MATH', 'READ', 'LANG', 'REVIEW'].indexOf(k) >= 0)
+    && keysOf(r.bucket.addons).every(k => ['SCI', 'SOC', 'COMP'].indexOf(k) >= 0), 'autopilot: a boy with no list gets the standard list (got ' + JSON.stringify(r && r.bucket).slice(0, 300) + ')');
+  chk(r && r.bucket.core.every(x => x.t === 'subj' && x.skill && x.name), 'each standard line opens his next lesson in that subject');
+  chk(!keysOf(r && r.bucket.core).concat(keysOf(r && r.bucket.addons)).some(k => /^K:|ELEC|VOC/.test(k)), 'the standard list never holds Kodesh, Electives or Trades');
+  chk(!keysOf(r && r.bucket.core).includes('REVIEW'), 'no review line when nothing is due');
+  const day = Math.floor(Date.UTC(2026, 10, 30) / 864e5), row = bk.tabs.MS_State.rows.find(x => x[0] === 'TEST-YC04');
+  row[1] = JSON.stringify({ id: 'TEST-YC04', skills: {}, mr: { [built[0]]: [1, day - 1, ''], [built[1]]: [0, day, ''], [built[2]]: [2, day + 5, ''] } });
+  r = mine('TEST-YC04'); const rv = r && r.bucket.core.find(x => x.t === 'review');
+  chk(rv && rv.skill === 'MR.REVIEW' && /^2 old lessons/.test(rv.lesson) && r.skills.indexOf('MR.REVIEW') >= 0, 'two old lessons due: a Quick review line (got ' + JSON.stringify(rv) + ')');
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'lesson', id: built[0] }], []);
+  r = mine('TEST-YC04'); chk(r && !r.bucket.auto && r.bucket.core.length === 1 && r.bucket.core[0].skill === built[0], "a teacher's own list wins over the standard list");
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []); r = mine('TEST-YC04'); chk(r && r.bucket.auto, 'taking his own list away brings back the standard list');
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [{ t: 'review' }], []); chk(call('ycBuckets', 'yc-t1').buckets['TEST-YC04'].core[0].t === 'review', 'a teacher can put the review line in a list too');
+  call('ycSaveBucket', 'yc-t2', ['TEST-YC04'], [], []);
+  call('ycSaveSettings', 'yc-head', { auto: false }); chk(mine('TEST-YC04') === null, 'the Head of School can switch the standard list off');
+  call('ycSaveSettings', 'yc-head', { auto: true });
+  if (!fails.length) oks.push('independent study autopilot: the standard list (Math, Reading, Writing, review; then Science, Social Studies, Typing; no Kodesh, Electives or Trades), a teacher\'s own list wins, the Quick review line when old lessons are due, the Head of School switch');
   if (!fails.length) oks.push('your classes & bucket (server): who gets what, when (rules open doors at set times, only after the core if asked, the whole app lifts the lock; take-aways hold all day, beat rules, come back by themselves; teachers only for their own boys); active sheets (write or upload, assign or bucket, only his to open, saves, hand in, teacher sees it and can reopen, closes after class); bucket list (core any order, add-ons open after, done = paid mastery, empty Teacher Time and Independent Study now open it); Mon-Thu 1:20/1:55/2:30/3:30, only the assigned work in each Teacher Time, empty = Independent Study, chosen boys only, K-1 and boys in no class untouched, Free Play / Independent Study now / live class (newest wins), class and one-day times, switch and school times Head of School only, teachers only their own classes');
   return { fails, oks };
 };
