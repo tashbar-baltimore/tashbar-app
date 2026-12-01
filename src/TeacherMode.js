@@ -42,7 +42,7 @@ function tmCatalog_() {
 }
 
 /* ---- staff ---- */
-function tmCatalog(token) { sgStaff_(token); return { subjects: TM.SUBJ, lessons: tmCatalog_() }; }
+function tmCatalog(token) { sgStaff_(token); return { subjects: TM.SUBJ, lessons: tmCatalog_().map(function (x) { return { id: x.id, name: plLessonLabel_(x.id, x.name), subj: x.subj, level: x.level }; }) }; }   /* D7 item 2: the name, then the skill in plain words */
 function tmList(token) { sgStaff_(token); return tmRead_().map(tmPublic_); }
 function tmStart(token, sids, skill, minutes) { tlGuard_(token, sids);
   var s = sgStaff_(token), who = sgWho_(s);
@@ -85,5 +85,5 @@ function tmMine(token) {
   if (!s) return deco(null);
   var skills = s.skills || [s.skill], lessons = [];   /* v128 (DECISION 2230): several lessons per class + teacher-made lessons (TCH.*) sent with their questions */
   skills.forEach(function (id) { if (/^TCH\./.test(id) && typeof crLessonBody_ === 'function') { var b = crLessonBody_(id); if (b) lessons.push(b); } });
-  return deco({ id: s.id, skill: s.skill, skills: skills, lessons: lessons, clsName: s.clsName || '', name: s.name, subj: s.subj, by: s.by, until: s.until, now: Date.now() });
+  return deco({ id: s.id, skill: s.skill, skills: skills, lessons: lessons, clsName: s.clsName || '', name: s.name, subj: s.subj, by: s.by, until: s.until, now: Date.now(), note: s.note || '' });   /* note: the teacher's expectation line (Calendar.js clsStart) */
 }

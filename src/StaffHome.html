@@ -267,7 +267,7 @@ var A={
  classes:['🎓','Grades and class lists','Each boy’s grade; move boys up a grade.','#giBtn'],
  groups:['👥','Same-step groups','Boys on the same step right now: teach them together.','[data-act=grp]','app'],
  mycls:['🧑‍🏫','My classes','The classes you teach: who is in each one.','[data-sx=cls]','app'],
- yc:['🕐','Your Classes & Bucket','Teacher Time, the work you assign, worksheets, and Independent Study buckets.','[data-yc=open]','app'],
+ yc:['🕐','Your classes & independent work','Teacher Time, the work you assign, worksheets, and each boy’s independent work.','[data-yc=open]','app'],
  now:['📱','Walk-around','Big, simple view of who needs you, for walking the room.','tab:now'],
  today:['📊','Today in detail','The full grid: every boy, every subject, today.','tab:today'],
  picks:['📌','Picked lessons','The lessons you picked for boys, and which are done.','tab:today'],
@@ -277,6 +277,7 @@ var A={
  points:['⭐','Tashbar Points','Daily sign-off: attendance, on time, work and middos for your class.','a.tb[href*="so=1"]'],
  tree:['🌳','Curriculum tree','Every skill from Kindergarten to 8th grade, step by step.','sf:ENGLISH'],
  see:['👀','See what the kids see','Play any lesson exactly the way a boy sees it.','[data-sb=see]'],
+ hub:['🧭','Tashbar Learning','The new staff portal: everything in the app, each in one place.','hub'],   /* HoS 2026-12-01: StaffPortal.html (falls back to the curriculum pages, StaffHub.html) */
  lib:['📚','Library & Assign','Find any lesson and assign it to boys or groups.','#lbx-btn'],
  dept:['🏫','Departments','Each department: its lessons, to-do list and boys.','#dp-btn'],
  cmap:['🗺️','Whole-school course map','Every subject, level and lesson, and the gaps.','[data-dmap=school]'],
@@ -311,9 +312,9 @@ function body(){ return document.body; }
 function setMode(page,feat){ body().classList.toggle('sh-page',!!page); body().classList.toggle('sh-feat',!!feat); }
 function slot(){ var bar=q('#slBar'), f=q('#sh-find'); if(bar&&f&&bar.parentNode!==f) f.appendChild(bar); }
 function top(){ var t=q('#sh-top'); if(!t){ t=document.createElement('div'); t.id='sh-top'; body().insertBefore(t,body().firstChild); var b=document.createElement('div'); b.id='sh-back'; t.parentNode.insertBefore(b,t.nextSibling); var p=document.createElement('div'); p.id='sh-page'; b.parentNode.insertBefore(p,b.nextSibling); }
-  t.style.display=''; t.innerHTML='<div class="brand">Tashbar · Staff</div><nav aria-label="Staff areas">'+AREAS.map(function(a){ return '<button type="button" data-sh="area" data-v="'+a[0]+'"'+(S.area===a[0]?' class="on" aria-current="page"':'')+'><i aria-hidden="true">'+a[1]+'</i> <span>'+a[2]+'</span></button>'; }).join('')+'</nav><button type="button" class="out" data-sh="out">Sign out</button>'; }
+  t.style.display=''; t.innerHTML='<div class="brand">Tashbar · Staff</div><nav aria-label="Staff areas">'+AREAS.map(function(a){ return '<button type="button" data-sh="area" data-v="'+a[0]+'"'+(S.area===a[0]?' class="on" aria-current="page"':'')+'><i aria-hidden="true">'+a[1]+'</i> <span>'+a[2]+'</span></button>'; }).join('')+'</nav><button type="button" class="out" data-sh="out">Sign out</button><button type="button" class="sh-av'+(S.area==='me'?' on':'')+'" data-sh="me" aria-label="My profile" title="My profile"'+(S.area==='me'?' aria-current="page"':'')+'>'+E(initials())+'</button>'; }
 /* a tool this staff member cannot use (head only, admins only ...) is not shown at all; it appears by itself once its own button exists */
-function avail(k){ var a=A[k]; if(!a) return false; var how=a[3]; if(how==='dlg:fam') return ['fam','access','schools'].some(avail); if(/^(sf|area|st|dlg|rv):/.test(how)||how==='ready') return true;
+function avail(k){ var a=A[k]; if(!a) return false; var how=a[3]; if(how==='dlg:fam') return ['fam','access','schools'].some(avail); if(/^(sf|area|st|dlg|rv):/.test(how)||how==='ready'||how==='hub') return true;
   if(/^tab:/.test(how)) return !!q('#app [data-sp=tab][data-t="'+how.slice(4)+'"]'); return !!q(how); }
 function hid(k){ return avail(k)?'':' hidden'; }
 function tile(k){ var a=A[k]; return '<button type="button" class="tile" data-sh="do" data-k="'+k+'"'+hid(k)+'><i>'+a[0]+'</i><span><b>'+E(a[1])+'</b><small>'+E(a[2])+'</small></span></button>'; }
@@ -338,14 +339,15 @@ function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar');
   } else if(S.area==='today'){ h=todayHTML();
   } else if(S.area==='reports'){ h=reportHTML();
   } else if(S.area==='school'){ h=schoolHTML();
+  } else if(S.area==='me'){ h=meHTML();
   } else if(S.area==='curriculum'&&window.TEACH){ var P0=PAGE.curriculum;   /* HoS 2026-11-21 simplify step 5: ONE view (StaffTeach.html) + See what the kids see; the other tools are a plain list under it */
     /* Moshe 2026-12-01 (Teach redo, mock-up v1): Assign work, Library and "Play any lesson as a boy" on top; the old tool list becomes three side boxes (Lessons, Maps, Departments), every tool kept */
     var tb=function(k,t){ return A[k]?'<button type="button" class="shb" data-sh="do" data-k="'+k+'"'+hid(k)+'>'+E(t)+'</button>':''; };
     var box=function(t,p,ks){ var l=toolList('',ks); return l?'<div class="wt-card"><h3>'+E(t)+'</h3><p>'+E(p)+'</p>'+l.replace(/^<h3 class="sh-tl"><\/h3>/,'')+'</div>':''; };
-    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+tb('yc','Assign work')+tb('lib','Library')+tb('see','Play any lesson as a boy')+'</div></div>'
-      +window.TEACH.html(box('Lessons','Find, write and give out lessons.',['lib','myles'])+box('Maps','The whole curriculum at a glance.',['map','cmap','lk'])+box('Departments','For department heads.',['dept']));
+    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+tb('yc','Assign work')+tb('lib','Library')+tb('see','Play any lesson as a boy')+tb('hub','🧭 Tashbar Learning')+'</div></div>'
+      +window.TEACH.html(box('Lessons','Find, write and give out lessons.',['lib','myles'])+box('Maps','The whole curriculum at a glance.',['hub','map','cmap','lk'])+box('Departments','For department heads.',['dept']));
   } else { var P=PAGE.curriculum; h+='<h1>'+E(P.t)+'</h1><p class="lead">'+E(P.lead)+'</p>'+toolList('Curriculum tools',['see','tree'].concat(P.more)); }   /* only if StaffTeach.html did not load */
-  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='today'){ loadNeeds(false); loadHub(false); } if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
+  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='today'){ loadNeeds(false); loadHub(false); } if(S.area==='me') loadHub(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students'&&ST.view==='cls') loadSC(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
 function num(sel){ var e=q(sel); if(!e) return 0; var m=String(e.textContent||'').match(/(\d+)/g); return m?Number(m[m.length-1]):0; }
 
 /* ================= MY CLASS: one "Show" choice for Students, Today and Reports. It is the staff screen's own class/group choice
@@ -434,10 +436,75 @@ function hubHTML(){
   side+='<h3 class="hub-k">Wins this week</h3>'+(R?(wins.length?wins.map(function(b){ return hRow('',hTag('green','Done')+' <button type="button" class="hub-nm" data-shb="'+E(b.id)+'">'+E(b.name)+'</button> <span class="hub-s">climbed '+b.steps.length+' step'+(b.steps.length===1?'':'s')+'</span>'); }).join(''):'<p class="hub-e">No steps climbed yet this week.</p>'):'<p class="hub-e">Loading…</p>');
   side+='<h3 class="hub-k">Coming up</h3>'+hRow('','This week: the Parsha, the Chumash page and each boy’s week',hBtn('wk','Open'));
   return '<div class="hub-g"><div class="hub-b"><h3 class="hub-k">My day</h3>'+md+'</div><div class="hub-b">'+side+'</div></div>'; }
-function redrawHub(){ if(S.area==='today'&&q('#td-body')&&!q('.td-now')&&HUB.yc) drawToday(); var x=q('#sh-hub'); if(!x||S.area!=='today') return; var html=hubHTML(); if(x.innerHTML!==html) x.innerHTML=html; }
+function redrawHub(){ if(S.area==='me'){ var mp=q('#sh-me'); if(mp){ var mh=meBody(); if(mp.innerHTML!==mh) mp.innerHTML=mh; } return; } if(S.area==='today'&&q('#td-body')&&!q('.td-now')&&HUB.yc) drawToday(); var x=q('#sh-hub'); if(!x||S.area!=='today') return; var html=hubHTML(); if(x.innerHTML!==html) x.innerHTML=html; }
 setInterval(function(){ if(S.area==='today'&&!document.hidden){ loadHub(false); redrawHub(); } },60000);
 function redrawNeeds(){ redrawHub(); var n=q('#sh-needs'); if(!n) return; var t=document.createElement('div'); t.innerHTML=needsHTML(ND.all?0:3); if(t.firstChild.innerHTML!==n.innerHTML) n.replaceWith(t.firstChild); }
 setInterval(function(){ if(S.area==='today'&&body().classList.contains('sh-page')) redrawNeeds(); },3000);
+/* ================= STUDENTS → CLASSES (Moshe 2026-12-01, mock-ups "Classes, the teacher's version" and "Classrooms for the Head of
+   School"). Pills Boys (the page as before) / Classes. A teacher: a card per class he teaches (times, subject, grade, boys, how the class
+   is doing today with the key tags, Assign work); the round arrow opens his boys straight down (the first class opens by itself), each
+   with his Today tag and His page. The Head of School: every class with its teacher, teacher filters, and "Boys in no class". Read only
+   (sgClasses); nothing is saved here. ================= */
+var SC={d:null,busy:false,err:'',open:null,t:'all',at:0,all:false};
+function loadSC(force){ var t=tok(); if(!t||SC.busy||(!force&&SC.at&&Date.now()-SC.at<120000)) return; SC.busy=true;
+  srv('sgClasses',[t]).then(function(r){ SC.d=r||{classes:[],boys:{}}; SC.err=''; SC.busy=false; SC.at=Date.now(); scRedraw(true); }).catch(function(e){ SC.busy=false; SC.err=String(e&&e.message||e); scRedraw(true); }); }
+function scRedraw(full){ if(S.area!=='students'||ST.view!=='cls') return; if(full){ var l=q('#sh-page .st-head .lead'); if(l&&SC.d) l.textContent=SC.d.head?'Every class with its teacher, and every boy.':'Your classes and the boys in them.'; }
+  var b=q('#sc-body'); if(!b) return; var h=scHTML(); if(b.innerHTML!==h) b.innerHTML=h; }
+setInterval(function(){ if(S.area==='students'&&ST.view==='cls'&&!document.hidden) scRedraw(false); },3000);
+var SCST=[['red','Needs help'],['blue','Working now'],['green','Done today'],['gray','Not started']];
+function scBoy(id){ var D=SC.d||{}, x=(D.boys||{})[id]||[id,''], T=srToday(id); return {id:id,name:x[0]||id,g:x[1],st:T.st,nd:T.nd}; }
+function scGr(g){ return g===''?'':g==='K'?'Kindergarten':'Grade '+g; }
+function scTime(c){ var P=(SC.d&&SC.d.periods)||{}, p=P[c.period]||{}, f=c.from||p.from, t=c.to||p.to; return c.period&&f?h12(f)+'–'+h12(t)+(p.name?' · '+p.name:''):''; }
+function scCard(c,open){ var B=c.sids.map(scBoy).sort(function(a,b){ return a.st-b.st||a.name.localeCompare(b.name); }), n={}, gs={};
+  B.forEach(function(b){ n[b.st]=(n[b.st]||0)+1; if(b.g) gs[b.g]=(gs[b.g]||0)+1; });
+  var g=Object.keys(gs).sort(function(a,b){ return gs[b]-gs[a]; })[0]||'', who=[SC.d.head&&!c.mine?c.staff:'',scTime(c)].filter(Boolean).join(' · ');
+  var tags=(c.subject?'<span class="skx-tag skx-pink">'+E(c.subject)+'</span>':'')+(g?'<span class="sc-gb">'+E(scGr(g))+'</span>':'')+'<span class="sc-n">'+B.length+' boy'+(B.length===1?'':'s')+'</span>'
+    +SCST.map(function(x,i){ return n[i]?'<span class="skx-tag skx-'+x[0]+'">'+n[i]+' '+E(x[1].toLowerCase())+'</span>':''; }).join('');
+  var body=open?(B.length?B.map(function(b){ var t=SCST[b.st], ln=b.nd&&b.nd.skill?'Stuck on '+skName(b.nd.skill):b.st===1?'Working now':b.st===2?'Worked today':'No answers yet today';
+      return '<div class="sc-r"><span class="sc-m"><b>'+E(b.name)+'</b><small>'+E(ln)+(b.g?' · '+E(scGr(b.g)):'')+'</small></span><span class="skx-tag skx-'+t[0]+'">'+E(t[1])+'</span><button type="button" class="skx-btn" data-shb="'+E(b.id)+'">His page</button></div>'; }).join(''):'<p class="sc-e">No boys in this class yet.</p>')
+    :(B.length?'<p class="sc-e">'+E(B.slice(0,6).map(function(b){ return b.name; }).join(', ')+(B.length>6?' +'+(B.length-6):''))+'</p>':'');
+  return '<div class="sc-c" data-scid="'+E(c.id)+'"><div class="sc-h"><span class="sc-t"><b>'+E(c.name)+'</b>'+(who?'<small>'+E(who)+'</small>':'')+'</span>'
+    +(c.mine&&A.yc?'<button type="button" class="skx-btn" data-sh="do" data-k="yc">Assign work</button>':'')
+    +'<button type="button" class="skx-circ sc-tog" data-sct="'+E(c.id)+'" aria-expanded="'+open+'" aria-label="'+(open?'Hide the boys in ':'Show the boys in ')+E(c.name)+'">'+SRCHEV+'</button></div><div class="sc-tags">'+tags+'</div>'+body+'</div>'; }
+function scHTML(){ var D=SC.d; if(SC.err&&!D) return '<div class="st-empty">Could not load the classes: '+E(SC.err)+'</div>'; if(!D) return '<div class="st-empty">Loading the classes…</div>';
+  var C=D.classes||[], h='';
+  if(D.head){ var T={}; C.forEach(function(c){ T[c.staff]=1; }); var ts=Object.keys(T).sort(); if(SC.t!=='all'&&!T[SC.t]) SC.t='all';
+    if(ts.length>1) h+='<div class="sc-f" role="group" aria-label="Teacher">'+['all'].concat(ts).map(function(t){ return '<button type="button" class="chip'+(SC.t===t?' on':'')+'" data-scf="'+E(t)+'" aria-pressed="'+(SC.t===t)+'">'+E(t==='all'?'All teachers':t)+'</button>'; }).join('')+'</div>';
+    C=C.filter(function(c){ return SC.t==='all'||c.staff===SC.t; }); }
+  if(SC.open===null) SC.open=C[0]?C[0].id:'';
+  h+=C.length?'<div class="sc-g">'+C.map(function(c){ return scCard(c,SC.open===c.id); }).join('')+'</div>':'<div class="st-empty">'+(D.head?'No classes yet. Teachers make their classes in Edit my classes.':'You have no classes yet.')+'</div>';
+  if(D.head&&SC.t==='all'){ var inC={}; (D.classes||[]).forEach(function(c){ c.sids.forEach(function(x){ inC[x]=1; }); });
+    var no=Object.keys(D.boys||{}).filter(function(x){ return !inC[x]; }).map(scBoy).sort(function(a,b){ return a.name.localeCompare(b.name); });
+    if(no.length) h+='<div class="sc-c sc-no"><div class="sc-h"><span class="sc-t"><b>Boys in no class ('+no.length+')</b><small>No teacher has these boys in a class in the app.</small></span><span class="skx-tag skx-yellow">Waiting on you</span></div>'
+      +no.slice(0,SC.all?no.length:12).map(function(b){ return '<div class="sc-r"><span class="sc-m"><b>'+E(b.name)+'</b><small>'+E(scGr(b.g)||'No grade')+'</small></span><button type="button" class="skx-btn" data-shb="'+E(b.id)+'">His page</button></div>'; }).join('')
+      +(no.length>12&&!SC.all?'<div class="sc-more"><button type="button" class="skx-btn" data-scall="1">All '+no.length+' boys</button></div>':'')+'</div>'; }
+  if(A.mycls) h+='<div class="sc-foot"><button type="button" class="skx-btn" data-sh="do" data-k="mycls"'+hid('mycls')+'>Edit my classes</button></div>';
+  return h; }
+document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-scv],[data-sct],[data-scf],[data-scall],[data-scsee]'); if(!t) return; e.preventDefault();
+  if(t.dataset.scv){ ST.view=t.dataset.scv==='cls'?'cls':'boys'; return area('students'); }
+  if(t.dataset.scsee){ ST.view='cls'; SC.open=t.dataset.scsee; SC.t='all'; return area('students'); }
+  if(t.dataset.sct){ SC.open=SC.open===t.dataset.sct?'':t.dataset.sct; }
+  if(t.dataset.scf){ SC.t=t.dataset.scf; SC.open=null; }
+  if(t.dataset.scall) SC.all=true;
+  scRedraw(false); });
+
+/* ================= MY PROFILE (Moshe 2026-12-01, basic mock-up: "a basic profile page to do the basics"). Opened by the round
+   initials button in the top bar. Only what the app already has: his name as the school wrote it, Head of School or staff, his classes
+   (ycMine, the same as Today "My day"), My lessons, Messages, and the boys he can see. Nothing new is saved; every button here also
+   stays where it was. ================= */
+function initials(){ var w=String(S0().staffName||'').trim().split(/\s+/).filter(Boolean); if(!w.length) return 'Me'; return ((w[0][0]||'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase(); }
+function meBody(){ var Y=HUB.yc, cls=(Y&&Y.classes)||[], P=(Y&&Y.settings&&Y.settings.periods)||{};
+  var c1=!Y?'<p class="hub-e">Loading your classes…</p>':!cls.length?'<p class="hub-e">You have no classes yet.</p>'+hBtn('mycls','Make a class'):cls.map(function(c){ var p=P[c.period]||{}, from=c.from||p.from, to=c.to||p.to;
+      return hRow('','<b>'+E(c.name)+'</b><br><span class="hub-s">'+(c.period&&from?E(h12(from)+'–'+h12(to))+' · ':'')+c.sids.length+' boy'+(c.sids.length===1?'':'s')+'</span>','<button type="button" class="skx-btn" data-scsee="'+E(c.id)+'">See class</button>'+hBtn('yc','Edit class')); }).join('');
+  var msgs=num('#app [data-sx=msg] .n'), boys=realBoys(), gs={}; boys.forEach(function(b){ var g=String(b.grade==null?'':b.grade).trim(); if(g) gs[g]=1; });
+  var gl=Object.keys(gs).sort(function(a,b){ var x=a==='K'?0:Number(a)||99, y=b==='K'?0:Number(b)||99; return x-y; }), gt=gl.length?(gl.length===1?'Grade ':'Grades ')+(gl.length>1?gl.slice(0,-1).join(', ')+' and '+gl[gl.length-1]:gl[0]):'';
+  var c2=hRow('','<b>My lessons</b><br><span class="hub-s">Lessons you wrote</span>',hBtn('myles','Open'))
+    +hRow('','<b>Messages</b>'+(msgs?' '+hTag('yellow',msgs+' new'):'')+'<br><span class="hub-s">From boys and staff</span>',hBtn('msg','Read'));
+  var c3=hRow('','<b>'+boys.length+' boy'+(boys.length===1?'':'s')+(gt?' · '+E(gt):'')+'</b><br><span class="hub-s">The Head of School sets which boys you see. If a boy is missing, ask him.</span>','');
+  return '<div class="hub-g"><div class="hub-b"><h3 class="hub-k">My classes</h3>'+c1+'</div><div class="hub-b"><h3 class="hub-k">My work</h3>'+c2+'<h3 class="hub-k">What I can see</h3>'+c3+'</div></div>'; }
+function meHTML(){ var nm=String(S0().staffName||'').trim()||'My profile';
+  return '<div class="st-head"><div class="me-top"><span class="sh-av big" aria-hidden="true">'+E(initials())+'</span><div><h1>'+E(nm)+'</h1><p class="lead" style="margin:0">'+(S0().head?'Head of School':'Staff')+'</p></div></div><div class="st-acts" style="align-self:center"><button type="button" class="skx-btn" data-sh="out">Sign out</button></div></div>'
+    +'<div id="sh-hub" data-me="1"><div id="sh-me">'+meBody()+'</div></div>'; }   /* inside #sh-hub so it uses Today's box and row look; redrawHub leaves it to meBody */
 function hello(){ var h=new Date().getHours(), nm=''; try{ nm=String(S0().staffName||'').split(' ')[0]; }catch(e){} return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:''); }
 function S0(){ try{ return (typeof window.S==='object'&&window.S&&window.S.d)||(new Function('try{ return S&&S.d; }catch(e){ return null; }'))()||{}; }catch(e){ return {}; } }
 
@@ -445,7 +512,7 @@ function S0(){ try{ return (typeof window.S==='object'&&window.S&&window.S.d)||(
 var LV=[['MATH','🔢','Math',1,16,1],['READ','📖','Reading',1,15,1],['LANG','✍️','Language Arts & Writing',1,9,1],['SCI','🔬','Science',1,15,1],['SOC','🌍','Social Studies',1,14,1],['COMP','💻','Computing, Life & Money',1,16,0],['HEB','🔤','Lashon Hakodesh',1,13,0],['ELEC','🛠️','Electives',3,16,0],
   ['K:KRI','📜','Kriyah',1,13,0],['K:CHU','📜','Chumash',1,13,0],['K:RAS','📜','Rashi',1,13,0],['K:MSH','📜','Mishnayos',1,13,0],['K:GEM','📜','Gemara',1,13,0]];   /* key, icon, name, lowest, highest (Placement.js PL.SUBJECTS, Library.js LIB.TRACKS), 1 = Level n is about Grade n-1 */
 var LVN={}; LV.forEach(function(x){ LVN[x[0]]=x; });
-var ST={list:null,q:'',f:'all',g:'all',sel:{},busy:false,err:'',dlg:null};
+var ST={list:null,q:'',f:'all',g:'all',sel:{},busy:false,err:'',dlg:null,view:'boys'};
 function tok(){ try{ var s=JSON.parse(sessionStorage.getItem('tl-session')||'null'); return s&&s.token; }catch(e){ return null; } }
 function srv(fn,args){ return new Promise(function(ok,no){ try{ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ no(e&&e.message?e.message:String(e)); }); r[fn].apply(r,args||[]); }catch(e){ no(String(e)); } }); }
 function gName(g){ return g==null||g===''?'':g===0?'K':'Gr '+g; }
@@ -456,7 +523,9 @@ function loadRoster(force){ if(ST.list&&!force) return drawStudents(); ST.err=''
 function shown(){ var q=ST.q.trim().toLowerCase(); return (ST.list||[]).filter(function(b){ if(q&&String(b.name).toLowerCase().indexOf(q)<0) return false; if(ST.f==='nolevel'&&!noLevel(b)) return false; if(ST.g!=='all'&&String(b.grade)!==ST.g) return false; if(!inG(b.id)) return false; return true; }); }
 function lvChips(b){ var out=[]; LV.forEach(function(x){ var p=b.place&&b.place[x[0]]; if(p&&p.lv>0) out.push('<span title="'+E(x[2])+'">'+x[1]+' '+E(x[2].split(' ')[0].replace(',',''))+' '+p.lv+'</span>'); });
   return noLevel(b)?'<span class="none">No Math or Reading level yet</span>'+out.join(''):out.join(''); }
-function studentsHTML(){ return '<div class="st-head"><div><h1>Students</h1><p class="lead sr-lead" style="margin:0" id="st-count">Loading the boys…</p></div><div class="st-acts">'+btn('add','shb')+(A.mycls?'<button type="button" class="shb alt" data-sh="do" data-k="mycls"'+hid('mycls')+'>Edit my classes</button>':'')+'</div></div>'
+function studentsHTML(){ var vw='<span class="sc-vw" role="group" aria-label="Show"><button type="button" class="chip'+(ST.view!=='cls'?' on':'')+'" data-scv="boys" aria-pressed="'+(ST.view!=='cls')+'">Boys</button><button type="button" class="chip'+(ST.view==='cls'?' on':'')+'" data-scv="cls" aria-pressed="'+(ST.view==='cls')+'">Classes</button></span>';
+  if(ST.view==='cls') return '<div class="st-head"><div><h1>Students</h1><p class="lead" style="margin:0">'+(SC.d&&SC.d.head?'Every class with its teacher, and every boy.':'Your classes and the boys in them.')+'</p></div><div class="st-acts">'+vw+'</div></div><div id="sc-body">'+scHTML()+'</div>'+'<h3>More for students</h3>'+tilesHTML(['levels','yc']);
+  return '<div class="st-head"><div><h1>Students</h1><p class="lead sr-lead" style="margin:0" id="st-count">Loading the boys…</p></div><div class="st-acts">'+vw+btn('add','shb')+(A.mycls?'<button type="button" class="shb alt" data-sh="do" data-k="mycls"'+hid('mycls')+'>Edit my classes</button>':'')+'</div></div>'
   +'<div class="st-tools sr-tools"><input id="st-q" type="search" placeholder="Search by name" aria-label="Search students" value="'+E(ST.q)+'">'+grpSlot()+'<select id="st-g" class="grp" aria-label="Grade"><option value="all">All grades</option>'+['0','1','2','3','4','5','6','7','8'].map(function(g){ return '<option value="'+g+'"'+(ST.g===g?' selected':'')+'>'+(g==='0'?'Kindergarten':'Grade '+g)+'</option>'; }).join('')+'</select><button type="button" class="chip'+(ST.f==='nolevel'?' on':'')+'" data-st="f" data-v="'+(ST.f==='nolevel'?'all':'nolevel')+'">No level yet<em id="st-nl"></em></button><span class="sr-sp"></span><button type="button" class="skx-btn sr-pk'+(ST.pick?' on':'')+'" data-st="pickmode" aria-pressed="'+(!!ST.pick)+'">'+(ST.pick?'Done picking':'Pick several')+'</button></div>'
   +'<div id="sr-pickbar"></div><div class="st-list sr-list" id="st-list"><div class="st-empty">Loading…</div></div>'
   +'<h3>More for students</h3>'+tilesHTML(['levels','yc']); }
@@ -727,6 +796,7 @@ function run(k){ var a=A[k]; if(!a) return; var how=a[3];
   if(/^sf:/.test(how)){ if(window.SF) window.SF.open(how.slice(3)); return; }
   if(/^area:/.test(how)) return area(how.slice(5));
   if(/^st:/.test(how)){ ST.f=how.slice(3); ST.q=''; ST.g='all'; area('students'); return; }
+  if(how==='hub'){ if(window.TL_PORTAL) return window.TL_PORTAL.show(); return frame(location.origin+'/?cp=1&hub=1','🧭 Tashbar Learning'); }
   if(how==='dlg:start') return startOpen();
   if(how==='dlg:fam') return famOpen();
   if(how==='rv:all') return press('data-rv','all');
@@ -744,7 +814,7 @@ function famOpen(){ var d=q('#sh-dlg'); if(!d){ d=document.createElement('div');
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-shfam]'); if(!b) return; e.preventDefault(); var d=q('#sh-dlg'); if(d) d.remove(); if(b.dataset.shfam!=='close') run(b.dataset.shfam); });
 function toast(m){ var t=document.createElement('div'); t.textContent=m; t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16202C;color:#fff;padding:10px 16px;border-radius:12px;font:700 14px system-ui,sans-serif;z-index:2147483600'; body().appendChild(t); setTimeout(function(){ t.remove(); },2600); }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-sh]'); if(!b) return; var a=b.dataset.sh; e.preventDefault();
-  if(a==='area'){ if(b.closest('#sh-top')){ ST.f='all'; TD.f='all'; } return area(b.dataset.v); } if(a==='do') return run(b.dataset.k); if(a==='back') return area(S.from||'today');
+  if(a==='area'){ if(b.closest('#sh-top')){ ST.f='all'; TD.f='all'; } return area(b.dataset.v); } if(a==='do') return run(b.dataset.k); if(a==='me') return area('me'); if(a==='back') return area(S.from||'today');
   if(a==='idle'||a==='needf'){ TD.f=a==='idle'?'none':'need'; TD.q=''; area('today'); after('#td-class',function(c){ c.scrollIntoView({block:'start'}); }); return; }
   if(a==='ndall'){ ND.all=true; return redrawNeeds(); }
   if(a==='tree'){ if(window.SF) window.SF.open(b.dataset.s,b.dataset.id); return; }
@@ -830,7 +900,7 @@ window.addEventListener('click',function(e){ if(!body().classList.contains('sh-o
    rewriting FireLinks.html does: window.open with this frame as the target), with a clear Back bar ================= */
 function leaves(u){ try{ var x=new URL(String(u),location.href); if(x.protocol!=='http:'&&x.protocol!=='https:') return false;
   return /[?&](so|canteen|pf|cp|pp|check)=1(&|$)/.test(x.search)||(/[?&]ms=1(&|$)/.test(x.search)&&/[?&]old=1(&|$)/.test(x.search)); }catch(e){ return false; } }
-function frTitle(u){ var s=String(u); return /[?&]so=1/.test(s)?'⭐ Tashbar Points (daily sign-off)':/[?&]canteen=1/.test(s)?'🍎 Canteen & menu':/[?&]pf=1/.test(s)?'🧭 Pathfinder report':/[?&]old=1/.test(s)?'✍️ Written work':/[?&]cp=1/.test(s)?'👀 See what the kids see':/[?&]pp=1/.test(s)?'👪 Parent page':'Page'; }
+function frTitle(u){ var s=String(u); return /[?&]so=1/.test(s)?'⭐ Tashbar Points (daily sign-off)':/[?&]canteen=1/.test(s)?'🍎 Canteen & menu':/[?&]pf=1/.test(s)?'🧭 Pathfinder report':/[?&]old=1/.test(s)?'✍️ Written work':/[?&]hub=1/.test(s)?'🧭 Tashbar Learning':/[?&]cp=1/.test(s)?'👀 See what the kids see':/[?&]pp=1/.test(s)?'👪 Parent page':'Page'; }
 var prevOpen=window.open;
 function frame(u,title){ var w=q('#sh-fr'); if(!w){ w=document.createElement('div'); w.id='sh-fr'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); body().appendChild(w); }
   title=title||frTitle(u); w.innerHTML='<div class="frb"><button type="button" data-shfr="x">← Back to the staff portal</button><span>'+E(title)+'</span></div><iframe name="sh-frame" title="'+E(title)+'"></iframe>';
@@ -967,6 +1037,33 @@ html body #app aside.skx-dr .sxpick button.on{background:#F3F4F6!important}
 #sh-hub .hub-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF0F3;font:500 14px/1.45 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}#sh-hub .hub-k+.hub-r{border-top:0}
 #sh-hub .hub-l{flex:none;width:86px;font-weight:700}#sh-hub .hub-m{flex:1;min-width:0}#sh-hub .hub-s{color:#4B5563}#sh-hub .hub-e{color:#4B5563;margin:4px 0 8px}
 #sh-hub .hub-nm{all:unset;cursor:pointer;font-weight:700;color:var(--sk-ink)}#sh-hub .hub-nm:hover{color:#1D4ED8}
+#sh-top .sh-av{order:3;flex:none;box-sizing:border-box;width:36px;height:36px;min-height:0;margin-left:8px;padding:0;border-radius:50%;border:1px solid var(--sk-line);background:#fff;color:var(--sk-ink);display:inline-flex;align-items:center;justify-content:center;font:700 13px/1 system-ui,'Segoe UI',sans-serif;cursor:pointer}
+#sh-top .sh-av:hover{background:#F3F4F6}
+#sh-top .sh-av.on{background:var(--sk-navy);border-color:var(--sk-navy);color:#fff}
+#sh-page .me-top{display:flex;align-items:center;gap:14px}
+#sh-page .sh-av.big{box-sizing:border-box;flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--sk-line);background:#fff;color:var(--sk-ink);display:inline-flex;align-items:center;justify-content:center;font:700 20px/1 system-ui,'Segoe UI',sans-serif}
+#sh-hub[data-me] .hub-g{margin-top:16px}
+#sh-page .sc-vw{display:inline-flex;gap:6px;margin-right:6px}
+#sh-page .sc-f{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+#sh-page .sc-g{display:flex;flex-direction:column;gap:12px}
+#sh-page .sc-c{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:12px 16px}
+#sh-page .sc-no{margin-top:12px}
+#sh-page .sc-h{display:flex;align-items:flex-start;gap:10px}
+#sh-page .sc-t{flex:1;min-width:0;display:flex;flex-direction:column}
+#sh-page .sc-t b{font:700 16px/1.3 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
+#sh-page .sc-t small{color:#4B5563;font:500 13px/1.4 system-ui,'Segoe UI',sans-serif}
+#sh-page .sc-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+#sh-page .sc-gb{background:#fff;border:1px solid #C9CED6;border-radius:4px;padding:1px 8px;font:600 12px/1.5 system-ui,'Segoe UI',sans-serif;color:#374151}
+#sh-page .sc-n{font:600 12px/1.5 system-ui,'Segoe UI',sans-serif;color:#4B5563}
+#sh-page .sc-r{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #EEF0F3}
+#sh-page .sc-m{flex:1;min-width:0;display:flex;flex-direction:column}
+#sh-page .sc-m b{font:600 14px/1.35 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
+#sh-page .sc-m small{color:#4B5563;font:500 13px/1.4 system-ui,'Segoe UI',sans-serif}
+#sh-page .sc-e{color:#4B5563;margin:4px 0 2px;font:500 13px/1.4 system-ui,'Segoe UI',sans-serif}
+#sh-page .sc-more,#sh-page .sc-foot{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
+#sh-page .sc-tog[aria-expanded=true] svg{transform:rotate(180deg)}
+@media (max-width:700px){#sh-page .sc-r{flex-wrap:wrap}#sh-page .sc-r .sc-m{flex:1 1 100%}}
+@media (max-width:700px){html body #sh-top{flex-wrap:nowrap!important} html body #sh-top .brand{min-width:0;overflow:hidden;text-overflow:ellipsis} html body #sh-top .sh-av{order:2;margin-left:0} html body #sh-top #skx-keyb,html body #sh-top [data-sh=out]{padding:6px 10px!important;margin-right:0!important}}
 /* Today: the live class */
 html body #sh-page .td-now{background:#fff;border:1px solid var(--sk-line2);border-radius:10px;padding:10px 14px;margin:0 0 12px;font:500 14px/1.6 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 html body #sh-page .td-now .hub-s{color:#4B5563}html body #sh-page .td-now .skx-btn{margin-left:6px}
@@ -1089,7 +1186,7 @@ document.querySelectorAll('#sh-top [data-sh=area]').forEach(b=>{ if(!b.dataset.s
 const out=document.querySelector('#sh-top [data-sh=out]'); if(out){ out.classList.add('skx-btn'); if(!document.getElementById('skx-keyb')){ const k=document.createElement('button'); k.id='skx-keyb'; k.type='button'; k.className='skx-btn'; k.textContent='Color key'; k.style.marginRight='8px'; out.parentNode.insertBefore(k,out); } }
 /* action buttons */
 document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle],#sh-needs .nd-more button').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
-document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib],[data-sh=do][data-k=mycls]').forEach(b=>{ if(!b.closest('.st-acts,#sh-hub')) b.classList.add('skx-big'); });
+document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib],[data-sh=do][data-k=mycls]').forEach(b=>{ if(!b.closest('.st-acts,#sh-hub,.sc-c,.sc-foot')) b.classList.add('skx-big'); });
 document.querySelectorAll('#td-class .td-row button:not(.nmb)').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
 document.querySelectorAll('#td-class .td-bc .td-go,.td-now [data-sh=do]').forEach(b=>b.classList.add('skx-btn'));
 /* names in "Needs me today" become small buttons */
