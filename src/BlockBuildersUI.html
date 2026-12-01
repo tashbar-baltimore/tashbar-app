@@ -493,10 +493,11 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
  function tryCheck(c,quiet){ const vals=X.vals[c.id]||{}; if(!filled(c,vals)){ if(!quiet) drawItem(c); return; }
   const r=checkItem(c,vals); X.bad=X.bad||{}; X.why=X.why||{};
   if(r.ok){ X.ok[c.id]=1; if(X.first[c.id]==null) X.first[c.id]=1; delete X.bad[c.id]; delete X.why[c.id]; cheer(); }
-  else { X.miss[c.id]=(X.miss[c.id]||0)+1; X.first[c.id]=0; X.bad[c.id]=r.bad; if(r.why) X.why[c.id]=r.why; else delete X.why[c.id]; }
+  else { X.miss[c.id]=(X.miss[c.id]||0)+1; X.first[c.id]=0; X.bad[c.id]=r.bad; if(r.why) X.why[c.id]=r.why; else delete X.why[c.id]; bbS('wrong'); }
   X.dirty=1; save(); if(!quiet) draw(); if(r.ok) maybeAllDone(); }
- function cheer(){ try{ const ac=X.ac||(X.ac=new (window.AudioContext||window.webkitAudioContext)()); const o=ac.createOscillator(), g=ac.createGain(); o.type='triangle'; o.frequency.setValueAtTime(660,ac.currentTime); o.frequency.setValueAtTime(880,ac.currentTime+.08); g.gain.setValueAtTime(.06,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+.26); }catch(e){} }
- function maybeAllDone(){ const g=X.cj.filter(c=>c.graded); if(g.length&&g.every(c=>X.ok[c.id])){ X.done=true; if(X.timer){ clearInterval(X.timer); X.timer=null; } save(true); setTimeout(()=>{ if(X.view==='page'){ X.view='done'; hush(); say('Job done, builder!'); draw(); } },700); } }
+ function bbS(n){ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n)); }catch(e){ return false; } }   /* the shared sound library (TLK.sfx) */
+ function cheer(){ if(bbS('right')) return; try{ const ac=X.ac||(X.ac=new (window.AudioContext||window.webkitAudioContext)()); const o=ac.createOscillator(), g=ac.createGain(); o.type='triangle'; o.frequency.setValueAtTime(660,ac.currentTime); o.frequency.setValueAtTime(880,ac.currentTime+.08); g.gain.setValueAtTime(.06,ac.currentTime); g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+.26); }catch(e){} }
+ function maybeAllDone(){ const g=X.cj.filter(c=>c.graded); if(g.length&&g.every(c=>X.ok[c.id])){ X.done=true; if(X.timer){ clearInterval(X.timer); X.timer=null; } save(true); setTimeout(()=>{ if(X.view==='page'){ X.view='done'; hush(); bbS('done'); say('Job done, builder!'); draw(); } },700); } }
 
  /* ---------------- pen layer ---------------- */
  function inkSize(){ const cv=document.getElementById('bbx-ink'), pp=document.getElementById('bbx-paper'); if(!cv||!pp) return; const d=window.devicePixelRatio||1; const w=pp.offsetWidth, h=pp.offsetHeight; cv.style.width=w+'px'; cv.style.height=h+'px'; cv.width=Math.round(w*d); cv.height=Math.round(h*d); inkDraw(); }
@@ -544,10 +545,10 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
   if(t.dataset.ci){ const c=X.cj.find(x=>x.id===t.dataset.ci); if(!c||X.ok[c.id]) return; const vals=(X.vals[c.id]=X.vals[c.id]||{}); vals[t.dataset.ck]=t.dataset.cv; if(X.bad&&X.bad[c.id]) X.bad[c.id]=X.bad[c.id].filter(k=>k!==t.dataset.ck); X.dirty=1; X.sel=null;
    const rest=orderOf(c).filter(k=>String(vals[k]||'')===''); if(c.it.t==='det'&&vals.w==='wrong'&&String(vals.f||'')===''){ X.sel={id:c.id,k:'f'}; draw(); return; }
    if(filled(c,vals)) tryCheck(c); else { if(rest.length){ X.sel={id:c.id,k:rest[0]}; } save(); draw(); } return; }
-  if(t.dataset.pc){ const c=X.cj.find(x=>x.id===t.dataset.pc); if(!c) return; const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st[t.dataset.pk]=!st[t.dataset.pk]; X.dirty=1; save(); drawItem(c); return; }
-  if(t.dataset.ring){ const c=X.cj.find(x=>x.id===t.dataset.ring); const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st.ring=!st.ring; save(); drawItem(c); return; }
+  if(t.dataset.pc){ const c=X.cj.find(x=>x.id===t.dataset.pc); if(!c) return; const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st[t.dataset.pk]=!st[t.dataset.pk]; bbS('tick'); X.dirty=1; save(); drawItem(c); return; }
+  if(t.dataset.ring){ const c=X.cj.find(x=>x.id===t.dataset.ring); const st=(X.picSt[c.id]=X.picSt[c.id]||{}); st.ring=!st.ring; bbS('pop'); save(); drawItem(c); return; }
   if(t.dataset.bd){ const c=X.cj.find(x=>x.id===t.dataset.bd); if(!c||X.ok[c.id]) return; const vals=(X.vals[c.id]=X.vals[c.id]||{}); const p=String(vals.b||'0,0').split(','); let tt=+p[0]||0, oo=+p[1]||0; const v=t.dataset.bv;
-   if(v==='ok'){ tryCheck(c); return; } if(v==='t+') tt=Math.min(12,tt+1); if(v==='o+') oo=Math.min(25,oo+1); if(v==='t-') tt=Math.max(0,tt-1); if(v==='o-') oo=Math.max(0,oo-1); vals.b=tt+','+oo; if(X.bad) delete X.bad[c.id]; save(); drawItem(c); return; }
+   if(v==='ok'){ tryCheck(c); return; } if(v==='t+') tt=Math.min(12,tt+1); if(v==='o+') oo=Math.min(25,oo+1); if(v==='t-') tt=Math.max(0,tt-1); if(v==='o-') oo=Math.max(0,oo-1); bbS(v==='t+'||v==='o+'?'place':'pop'); vals.b=tt+','+oo; if(X.bad) delete X.bad[c.id]; save(); drawItem(c); return; }
   if(t.dataset.teach){ const c=X.cj.find(x=>x.id===t.dataset.teach); const it=c.it; const op=it.op||'+'; X.wex={t:op==='-'?'borrow':'carry',a:it.a,b:it.b}; if(it.c!=null) X.wex={t:'text',lines:['Add the ones of all three numbers: '+[it.a,it.b,it.c].map(n=>n%10).join(' + ')+' = '+[it.a,it.b,it.c].reduce((s,n)=>s+n%10,0)+'.','Write the ones digit. Carry the tens of that number into the carry box.','Add all the tens and the carry.']}; X.wstep=0; X.view='watch'; X.sel=null; draw(); say(exLines(X.wex)[0]); return; }
   if(t.dataset.tool){ X.tool=t.dataset.tool; X.autoPen=0; X.sel=null; draw(); return; }
   if(t.dataset.color){ X.color=t.dataset.color; X.tool='pen'; X.autoPen=0; X.sel=null; draw(); return; }
@@ -566,8 +567,8 @@ body.bbx-open>:not(#bbx):not(script):not(style):not(#bbx-pad){visibility:hidden!
   if(a==='clear'){ if(X.strokes.length&&confirm('Clear all pen writing on this page?')){ X.strokes=[]; X.undo=[]; X.dirty=1; save(); inkDraw(); } return; }
   if(a==='pencil'){ X.pencil=!X.pencil; X.checked=false; X.tool=X.pencil?'pen':'tap'; X.sel=null; X.dirty=1; save(); draw(); return; }
   if(a==='pcheck'){ X.checked=true; X.done=true; if(X.timer){ clearInterval(X.timer); X.timer=null; } save(true); draw(); say('Look at each green answer next to yours. Fix any that do not match.'); const pp=document.getElementById('bbx-sc'); if(pp) pp.scrollTop=0; return; }
-  if(a==='pdone'){ X.view='done'; save(true); draw(); return; }
-  if(a==='finish'){ const g=X.cj.filter(c=>c.graded), left=g.filter(c=>!X.ok[c.id]); if(!left.length){ X.done=true; save(true); X.view='done'; draw(); return; }
+  if(a==='pdone'){ X.view='done'; save(true); bbS('done'); draw(); return; }
+  if(a==='finish'){ const g=X.cj.filter(c=>c.graded), left=g.filter(c=>!X.ok[c.id]); if(!left.length){ X.done=true; save(true); X.view='done'; bbS('done'); draw(); return; }
    const el=document.querySelector(`#bbx [data-it="${left[0].id}"]`); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('bad'); } say(left.length===1?'One more to go! Look at the box I showed you.':left.length+' more to go. You can do it!'); const b=t; b.textContent='✏️ '+left.length+' more to go'; setTimeout(()=>{ if(b.isConnected) b.textContent='✅ I finished this page'; },2500); return; }
  });
  document.addEventListener('pointerdown',penDown,true); document.addEventListener('pointermove',penMove,{capture:true,passive:false}); document.addEventListener('pointerup',penUp,true); document.addEventListener('pointercancel',penUp,true);

@@ -159,16 +159,25 @@ var EV={
   open:{f:['sfx-open-1','sfx-open-2'],v:.4,g:'ui'}, close:{f:['sfx-close-1','sfx-close-2'],v:.4,g:'ui'}, back:{f:['sfx-back'],v:.45,g:'ui'},
   page:{f:['sfx-page-1','sfx-whoosh'],v:.35,g:'ui'}, lesson:{f:['sfx-page-2'],v:.5,g:'ui'}, enter:{f:['sfx-enter'],v:.4,g:'ui'},
   type:{f:['sfx-type-1','sfx-type-2','sfx-type-3','sfx-type-4'],v:.22,g:'type'},
-  flip:{f:['sfx-flip-1','sfx-flip-2','sfx-flip-3'],v:.5,g:'fb'}, place:{f:['sfx-place-1','sfx-place-2'],v:.5,g:'fb'},
+  flip:{f:['sfx-flip-1','sfx-flip-2','sfx-flip-3'],v:.5,g:'fb'}, place:{f:['sfx-place-1','sfx-place-2','sfx-card-place-1','sfx-card-place-2'],v:.5,g:'fb'},
   pick:{f:['sfx-pick'],v:.35,g:'fb'}, drop:{f:['sfx-drop-1','sfx-drop-2','sfx-drop-3'],v:.5,g:'fb'}, snap:{f:['sfx-snap'],v:.45,g:'fb'},
   pop:{f:['sfx-pop-1','sfx-pop-2'],v:.4,g:'fb'}, thunk:{f:['sfx-thunk'],v:.45,g:'fb'}, locked:{f:['sfx-locked'],v:.4,g:'fb'},
   right:{f:['sfx-right-1','sfx-right-2','sfx-right-3','sfx-right-4'],v:.55,g:'fb'}, combo:{f:['sfx-combo-1','sfx-combo-2','sfx-combo-3'],v:.5,g:'fb'},
   wrong:{f:['sfx-wrong-1','sfx-wrong-2','sfx-wrong-3'],v:.4,g:'fb'},
   done:{f:['sfx-done-1','sfx-done-2','sfx-done-3','sfx-done-4'],v:.55,g:'fb',big:1}, mastered:{f:['sfx-mastered'],v:.5,g:'fb',big:1},
   level:{f:['sfx-level-1','sfx-level-2'],v:.5,g:'fb',big:1}, badge:{f:['sfx-badge-1','sfx-badge-2'],v:.5,g:'fb',big:1},
-  streak:{f:['sfx-streak-1','sfx-streak-2'],v:.5,g:'fb',big:1}, coin:{f:['sfx-coin-1','sfx-coin-2','sfx-coin-3'],v:.45,g:'fb'},
-  star:{f:['sfx-star-1','sfx-star-2','sfx-star-3'],v:.45,g:'fb'}, welcome:{f:['sfx-welcome'],v:.5,g:'fb',big:1}
+  streak:{f:['sfx-streak-1','sfx-streak-2'],v:.5,g:'fb',big:1}, coin:{f:['sfx-coin-1','sfx-coin-2','sfx-coin-3','sfx-coin-stack-1','sfx-coin-stack-2'],v:.45,g:'fb'},
+  star:{f:['sfx-star-1','sfx-star-2','sfx-star-3'],v:.45,g:'fb'}, welcome:{f:['sfx-welcome'],v:.5,g:'fb',big:1},
+  slide:{f:['sfx-slide-1','sfx-slide-2','sfx-slide-3'],v:.5,g:'fb'}, shuffle:{f:['sfx-shuffle','sfx-card-fan'],v:.45,g:'fb'},
+  dice:{f:['sfx-dice-1','sfx-dice-2'],v:.5,g:'fb'}, warp:{f:['sfx-warp-1','sfx-warp-2','sfx-door-slide'],v:.4,g:'fb'},
+  best:{f:['sfx-streak-2'],v:.5,g:'fb',big:1},
+  /* the voice (a man's voice, Kenney Voiceover Pack): said AFTER a big moment's tune (SAY below), and "Ready? Go!" before a timed round */
+  say:{f:['sfx-say-correct','sfx-say-congratulations','sfx-say-level-up','sfx-say-power-up','sfx-say-new-highscore','sfx-say-ready','sfx-say-go','sfx-say-mission-completed','sfx-say-objective-achieved','sfx-say-you-win'],v:.6,g:'voice'},
+  ready:{f:['sfx-say-ready'],v:.6,g:'voice'}, go:{f:['sfx-say-go'],v:.65,g:'voice'}
 };
+/* which words follow which big moment (one at random); the voice waits for the tune, never talks over read-aloud, and is off in the "quiet" read-aloud mode */
+var SAY={ done:['sfx-say-congratulations','sfx-say-mission-completed','sfx-say-objective-achieved'], mastered:['sfx-say-you-win','sfx-say-mission-completed'],
+  level:['sfx-say-level-up'], streak:['sfx-say-power-up'], combo:['sfx-say-correct'], best:['sfx-say-new-highscore'] };
 var BASE=/\.web\.app$|\.firebaseapp\.com$|^localhost$|^127\./.test(location.hostname)?'/sounds/':'https://tashbar-learning-live.web.app/sounds/';
 var EXT=(function(){ try{ var a=document.createElement('audio'); return a.canPlayType&&a.canPlayType('audio/ogg; codecs="vorbis"')?'.ogg':'.mp3'; }catch(e){ return '.mp3'; } })();
 function snd(){ try{ return typeof SND!=='undefined'&&SND?SND:null; }catch(e){ return null; } }
@@ -192,8 +201,11 @@ function sfx(name,o){ o=o||{}; var e=EV[name]; if(!e||!armed||!on(name)) return 
   var id=o.i!=null?e.f[Math.min(e.f.length-1,Math.max(0,o.i))]:e.f[Math.floor(Math.random()*e.f.length)], b=buf[id];
   if(!b){ load(id); return false; }
   try{ if(ctx.state==='suspended') ctx.resume(); var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=b; g.gain.value=e.v*(o.v==null?1:o.v)*(rm?.6:1)*(e.big&&rm?.7:1);
-    if(o.rate) s.playbackRate.value=o.rate; s.connect(g); g.connect(master); s.start(); return true; }catch(x){ return false; } }
-T.sfx=sfx; T.SFX=EV; T.sfxFiles=function(){ var a=[]; for(var n in EV) EV[n].f.forEach(function(f){ if(a.indexOf(f)<0) a.push(f); }); return a; };
+    if(o.rate) s.playbackRate.value=o.rate; s.connect(g); g.connect(master); s.start(); if(SAY[name]&&o.say!==false) voice(SAY[name],Math.min(b.duration,1.1)); return true; }catch(x){ return false; } }
+function talking(){ try{ return !!(window.speechSynthesis&&speechSynthesis.speaking); }catch(e){ return false; } }
+function voice(list,after){ var id=list[Math.floor(Math.random()*list.length)]; load(id);
+  setTimeout(function(){ var b=buf[id]; if(!b||!on('say')||vquiet()||talking()) return; try{ var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=b; g.gain.value=EV.say.v*(reduced()?.6:1); s.connect(g); g.connect(master); s.start(); }catch(e){} },after*1000); }
+T.sfx=sfx; T.SFX=EV; T.readyGo=function(){ if(sfx('ready')) setTimeout(function(){ sfx('go'); },850); }; T.sfxFiles=function(){ var a=[]; for(var n in EV) EV[n].f.forEach(function(f){ if(a.indexOf(f)<0) a.push(f); }); return a; };
 T.sfxOn=on; T.sfxMute=function(m){ mem(m?'off':'on'); var S=snd(); if(S) S.on=!m; };
 
 /* the app's old beeps (SND in QuestPage) now play the library; the mute switch (SND.on) is remembered on this device */

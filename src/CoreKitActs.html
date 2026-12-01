@@ -3922,6 +3922,19 @@ T.coins={ check:true,
     '@media (max-width:640px){.cksh-why{display:block}.cksh-tb{padding:4px 8px 6px;gap:4px}.obk .cksh-row .obk-btn{min-height:46px}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cksh-g{min-height:64px;padding:4px 6px}.cksh-gn{font-size:13px}.obk .cksh-pile{padding:4px 8px;gap:6px;justify-content:flex-start}.cksh-n{font-size:15px}.cksh-n b{font-size:19px}.obk .cksh-deal,.obk .cksh-tr{padding:4px 8px;font-size:15px}.cksh-a.x,.cksh-more,.cksh-w{display:none}.cksh-ws{display:inline;font-size:14px}.cksh-art{flex:none;overflow:visible}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}' +
     '@container (max-width:290px){.cksh-w{display:inline}.cksh-ws{display:none}.cksh-row{flex-wrap:wrap;gap:6px}.obk .cksh-pile{flex:1 1 100%;justify-content:flex-start}.obk .cksh-deal,.obk .cksh-tr{flex:1 1 0;min-width:0}.cksh-gs{grid-template-columns:repeat(3,minmax(0,1fr))}.cksh-hd .cksh-h{font-size:13px}.cksh-keys{gap:4px;max-width:310px}.cksh-keys .cka-bm-k{width:46px;min-width:46px;flex:none}}';
 
+  /* sounds (HoS 2026-12-01: "sound effects literally everywhere"): the player already plays right and "not yet" when a tap ends an activity
+     ('ok', 'miss', 'bump'). Every other tap inside these kinds gets one soft library sound (TLK.sfx): a gentle "not yet" when the tap left
+     him a note to fix, a snap for a drop, a tick for keys and turns, a click for a pick. Listening and reading buttons stay silent. */
+  var SFX_QUIET = /^(hear|vsay|readme|mine|self|stop|raw|go|next)/, SFX_TICK = /^(key|dot|down|at|pt|turn|zoom|mv|vtick|lw)$/;
+  function ckaSfx(n) { try { return !!(W.TLK && W.TLK.sfx && W.TLK.sfx(n)); } catch (e) { return false; } }
+  Object.keys(T).forEach(function (k) { var t = T[k]; if (!t || typeof t.tap !== 'function' || t.tap.__sfx) return; var tap0 = t.tap;
+    t.tap = function (d, s, a, kk, drop) { var was = s && s.over, m0 = s && s.msg, r = tap0.apply(this, arguments);
+      try { if (!was && r == null && s && !s.over && !SFX_QUIET.test(String(a || ''))) {
+        if (s.msg && s.msg !== m0) ckaSfx('wrong'); else if (drop) ckaSfx('snap'); else if (a === 'rnd') ckaSfx('dice') || ckaSfx('select');
+        else if (a === 'open' || a === 'deal') ckaSfx('flip'); else if (a === 'clear' || a === 'rm' || a === 'back' || a === 'out') ckaSfx('pop');
+        else ckaSfx(SFX_TICK.test(String(a || '')) ? 'tick' : 'select'); } } catch (e) {}
+      return r; };
+    t.tap.__sfx = 1; });
   W.TLCORE = W.TLCORE || {}; W.TLCORE.acts = T;
   /* join the kit as soon as it exists (OneBiteKit.html loads right after the core files).
      Gap A6 (2026-11-26): the parts loader (Speed.js) HOLDS every timer a piece starts until all pieces have run, then replays a boy's

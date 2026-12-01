@@ -101,7 +101,7 @@ function paint(){ const on=shown(); if(!on){ if(OH.sky) OH.sky.style.display='no
  k.querySelector('.tag').innerHTML=inK()?'Torah learning<br>shines brightest ✨':'Every try<br>adds light ✨'; try{ decorate(); }catch(e){} }
 function target(){ const c=OH.el&&OH.el.querySelector('.ohc'); if(!c) return null; const r=c.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; }
 function from(){ const el=document.querySelector('.opt.right')||document.querySelector('.opt.sel')||document.querySelector('.numin')||document.querySelector('.qcard'); if(el){ const r=el.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight) return {x:r.left+r.width/2,y:r.top+r.height/2}; } return {x:innerWidth/2,y:innerHeight*.6}; }
-function chime(big){ try{ if(typeof SND==='undefined'||!SND.on) return; const n=big?[784,988,1175,1568]:[1175,1568]; n.forEach((f,i)=>SND.t(f,big?.5:.25,'sine',i*.07,big?.05:.025)); }catch(e){} }
+function chime(big){ try{ if(typeof SND==='undefined'||!SND.on) return; if(window.TLK&&TLK.sfx&&TLK.sfx(big?'level':'open')) return; const n=big?[784,988,1175,1568]:[1175,1568]; n.forEach((f,i)=>SND.t(f,big?.5:.25,'sine',i*.07,big?.05:.025)); }catch(e){} }
 /* v197: a Kodesh surge sings a short niggun phrase (original, in the "freygish" mode of many niggunim) instead of a chime */
 const NG=[[440,.18],[466.2,.18],[440,.18],[392,.18],[370,.28],[392,.18],[440,.42]], NG2=[[293.7,.2],[370,.2],[440,.2],[466.2,.3],[440,.2],[392,.2],[370,.2],[293.7,.5]], NG3=[[587.3,.18],[523.3,.18],[466.2,.18],[440,.3],[392,.18],[440,.18],[466.2,.18],[440,.5]];
 function niggun(){ try{ if(typeof SND==='undefined'||!SND.on) return; const P=[NG,NG2,NG3][Math.floor(Math.random()*3)]; let w=0; P.forEach(([f,d])=>{ SND.t(f,d*1.1,'triangle',w,.045); SND.t(f*2,d,'sine',w,.012); w+=d; }); }catch(e){} }
@@ -247,7 +247,7 @@ function decorate(){ const k=OH.sky; if(!k) return; css2();
  if(!k.querySelector('.gate')){ const g=document.createElement('div'); g.className='gate'; g.innerHTML='<i></i><i></i>'; k.insertBefore(g,k.firstChild); const st=document.createElement('div'); st.className='stars'; k.insertBefore(st,k.firstChild); }
  const t=tier(), open=[1,.86,.7,.55,.4,.26][t]; k.querySelectorAll('.gate i').forEach(d=>d.style.transform=`scaleX(${open})`);
  const o=ohb(); const S=Math.min(90,(o&&o.S)||0), box=k.querySelector('.stars'); if(box&&box.childElementCount!==S){ let h=''; for(let i=0;i<S;i++){ const x=8+((i*37)%84), y=((i*53+i*i*7)%100); h+=`<i class="${i===S-1&&OH.newStar?'n':''}" style="left:${x}%;top:${y}%;animation-delay:-${(i*.37)%3}s"></i>`; } box.innerHTML=h; } }
-function harp(n){ try{ if(typeof SND==='undefined'||!SND.on) return; const P=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5]; const f=P[Math.min(P.length-1,n%P.length)]; SND.t(f,.6,'sine',0,.03); SND.t(f*1.5,.5,'sine',.04,.012); }catch(e){} }
+function harp(n){ try{ if(typeof SND==='undefined'||!SND.on) return; if(window.TLK&&TLK.sfx&&TLK.sfx('star',{v:.5,rate:1+Math.min(7,n)*.06})) return; const P=[523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5]; const f=P[Math.min(P.length-1,n%P.length)]; SND.t(f,.6,'sine',0,.03); SND.t(f*1.5,.5,'sine',.04,.012); }catch(e){} }
 let combo2=0, lastAt=0, lastSrc=null;
 function comet(k,ok,src){ const T=target(); if(!T||RM()||!shown()) return; const F=src||from(); css2();
  const n=k?(ok?3:2):1; const now=Date.now();
