@@ -15,25 +15,25 @@
     { id:'READ.LIT.L02.02', grade:1, name:'Book: Hop!', pic:'🐰', after:'READ.PHON.L02.22', acts:[
       {type:'story', text:'F.G1.01', self:true, say:'Read the book yourself. Tap a word to hear it.'},
       {type:'listen', hear:'Where was Hop the whole time?', o:['bag','box','hat'], a:'hat', say:'Where was Hop hiding? Read and tap.', how:'Think about the last page. What did a hop?'},
-      {type:'order', steps:['bag','box','bun tin','hat'], say:'Where did they look? Put it in order.', how:'Picture each page. Where did Shmuli look first?'},
-      {type:'listen', hear:'Was Hop in the bun tin?', o:['yes','no'], a:'no', mis:true, say:'Think! Was Hop in the bun tin?', how:'Read the bun tin page again in your head.'},
-      {type:'findall', grid:['bag','box','tin','pet','sad','hat'], find:['bag','box','tin'], findSay:'place where Shmuli looked', say:'Tap every place Shmuli looked for Hop.', how:'Read each word. Did Shmuli look there?'},
+      {type:'order', steps:['bag','box','pan','hat'], say:'Put the story in order.', how:'Picture each page. Where did Shmuli look first?'},
+      {type:'listen', hear:'hid', o:['had','hid','hop'], a:'hid', mis:true, say:'Listen. Which word did you hear? Read and tap.', how:'Listen to the middle sound. Then read each word.'},
+      {type:'findall', grid:['bag','box','pan','pet','mat','hat'], find:['bag','box','pan'], findSay:'place where Shmuli looked', say:'Tap every place Shmuli looked for Hop.', how:'Read each word. Did Shmuli look there?'},
       {type:'tiles', w:['h','a','t'], extra:['o'], hear:'hat', say:'Build the word for where Hop hid.', how:'Say it slowly. Three sounds, one tile for each.'}]},
 
     { id:'READ.LIT.L02.03', grade:1, name:'Book: Pita in the Mud', pic:'🫏', after:'READ.PHON.L02.01', acts:[
       {type:'story', text:'F.G1.02', self:true, say:'Read the book yourself. Tap a word to hear it.'},
-      {type:'listen', hear:'What went wrong at the start?', o:['Pita sat in the mud.','Pita had a fig.','Eli got wet.'], a:'Pita sat in the mud.', say:'What was the problem? Read and tap.', how:'The problem is what went wrong at the start.'},
+      {type:'listen', hear:'What went wrong at the start?', o:['Pita sat in the mud.','Pita had a fig.','Eli got a tub.'], a:'Pita sat in the mud.', say:'What was the problem? Read and tap.', how:'The problem is what went wrong at the start.'},
       {type:'listen', hear:'What got Pita up?', o:['the tug','the fig','a nap'], a:'the fig', mis:true, say:'What got Pita up? Read and tap.', how:'They tried two things. Which one worked?'},
-      {type:'order', steps:['mud','tug','fig','tub'], say:'Put the story in order.', how:'Tell it to yourself: first, next, then, last.'},
-      {type:'match', pairs:[['fig','🫐'],['mud','🟫'],['tub','🛁']], say:'Read each word. Match it to its picture.', how:'Sound it out slowly. Then find the picture.'},
+      {type:'order', steps:['sat','tug','fig','bam'], say:'Put the story in order.', how:'Tell it to yourself: first, next, then, last.'},
+      {type:'match', pairs:[['ran','🏃'],['sat','🪑'],['tug','🪢']], say:'Read each word. Match it to its picture.', how:'Sound it out slowly. Then find the picture.'},
       {type:'tiles', w:['t','u','g'], extra:['a'], hear:'tug', say:'Build the word for pulling hard.', how:'Say it slowly. Listen to the middle sound.'}]},
 
     { id:'READ.LIT.L02.04', grade:1, name:'Book: The Ship in the Tub', pic:'⛵', after:'READ.PHON.L02.09', acts:[
       {type:'story', text:'F.G1.03', self:true, say:'Read the book yourself. Tap a word to hear it.'},
       {type:'listen', hear:'Why did everyone get wet?', o:['Hop got on the ship.','Eli had a duck.','It was hot.'], a:'Hop got on the ship.', say:'Why did they all get wet? Read and tap.', how:'Think of the page right before they got wet.'},
-      {type:'sort', bins:['⛵ On the ship','🚫 Not on it'], cards:[['fish',0],['duck',0],['Hop',0],['Abba',1],['tub',1]], say:'What got on the ship? Read and sort.', how:'Picture the ship pages. Who climbed on?'},
-      {type:'listen', hear:'Did Hop stay dry?', o:['yes','no'], a:'no', mis:true, say:'Think! Did Hop stay dry?', how:'Read the wet page again in your head.'},
-      {type:'findall', grid:['ship','bath','duck','fish','wet','then'], find:['ship','bath','fish','then'], findSay:'word where two letters make one sound', say:'Tap every word where two letters make one sound.', how:'Look for s and h, or t and h, side by side.'},
+      {type:'sort', bins:['⛵ On the ship','🚫 Not on it'], cards:[['fish',0],['duck',0],['Hop',0],['Eli',1],['tub',1]], say:'What got on the ship? Read and sort.', how:'Picture the ship pages. Who climbed on?'},
+      {type:'listen', hear:'ship', o:['sip','ship','chip'], a:'ship', mis:true, say:'Listen. Which word did you hear? Read and tap.', how:'Listen to the very first sound. Then read each word.'},
+      {type:'findall', grid:['ship','bath','red','fish','wet','then'], find:['ship','bath','fish','then'], findSay:'word where two letters make one sound', say:'Tap every word where two letters make one sound.', how:'Look for two letters side by side that say one sound.'},
       {type:'tiles', w:['sh','i','p'], extra:['ch'], hear:'ship', say:'Build ship. One tile has two letters.', how:'Say it slowly: three sounds. One sound is two letters.'}]}
   ];
   if (window.TLCORE) TLCORE.add('F', LESSONS, {});

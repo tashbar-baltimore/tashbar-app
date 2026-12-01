@@ -44,6 +44,8 @@ The Peretz family on Maple Street (`docs/core-growth/F-map.md` section 8):
 Book 12 closes the year: Shmuli, who started with "Hop can hop", now reads a whole book to his little brother.
 
 ## Word lists (batch 1)
-- **Hop!** Shmuli, has, a, pet, it, is, Hop, can, hop, hid, not, on, the, mat, in, bag, no, box, bun, tin, sad, Abba, sat, his, hat, did, ha. Heart words: the, a, is, no, has, his.
-- **Pita in the Mud:** Pita, is, in, the, mud, sat, had, fun, get, up, said, Zeidy, did, not, Shmuli, can, tug, Eli, got, a, fig, ran, to, tub. Heart words: the, a, is, said, to.
-- **The Ship in the Tub:** it, is, so, hot, Abba, got, a, big, tub, Shmuli, has, ship, this, red, can, the, go, in, said, Eli, yes, zip, set, fish, on, duck, then, Hop, no, wet, had, bath, nap. Heart words: the, a, is, so, said, go, no, yes.
+Pages: at most 8 words in books 1-2 and at most 10 in book 3 (the HoS: "1, 2, 3, 4 words on each page" for the youngest; the pages grow with the path).
+- **Hop!** Shmuli, got, a, pet, it, is, Hop, can, hop, hid, not, on, the, mat, in, bag, no, box, pan, did, hat, up. Heart words: the, a, is, no.
+- **Pita in the Mud:** Pita, sat, in, the, mud, had, fun, get, up, did, not, tug, Eli, got, a, fig, ran, to, bam, is, Shmuli. Heart words: the, a, is, to.
+- **The Ship in the Tub:** it, is, hot, Abba, got, a, big, tub, Shmuli, red, ship, Hop, hid, can, go, in, the, said, Eli, yes, zip, set, fish, on, duck, then, no, wet, had, bath, nap. Heart words: the, a, is, said, go, no, yes.
+Names (Shmuli, Eli, Abba, Pita, Zeidy, Hop) are taught by the cover and the first picture.
