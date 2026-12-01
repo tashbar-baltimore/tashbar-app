@@ -248,13 +248,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: 'Tool 3: a *cliffhanger ending*. The chapter stops at the worst moment.',
         m: { type: 'tiles', w: ['Akiva reached the top of the attic stairs.', 'Then the light went out.', 'END OF CHAPTER 3'], hi: [1] } },
       { t: '*Teach it back*: give your chavrusa each clue.',
-        act: { type: 'write', q: 'Your chavrusa mixes up the three suspense tools. Teach him one clue for each.', what: 'sentence', sentence: false,
-          keys: [{ w: ['clock', 'time', 'minutes', 'hour', 'runs out', 'running out', 'hurry', 'late'], neg: false, tip: 'Give the clue for a ticking deadline.' },
-            { w: ['wait', 'waits', 'later', 'secret', 'answer', 'why', 'not tell', 'does not say', 'hidden', 'hides'], neg: false, tip: 'Give the clue for a question held back.' },
-            { w: ['end', 'ends', 'ending', 'stop', 'stops', 'worst', 'last line', 'chapter'], neg: false, tip: 'Give the clue for a cliffhanger ending.' }],
-          caps: false, min: 10, max: 40, model: 'A deadline has a time running out. A held-back question waits for its answer. A cliffhanger stops a chapter at the worst moment.',
-          say: 'Write one clue for each tool.',
-          how: ['Deadline: look for a time. Held back: an answer that waits.', 'Cliffhanger: where does the chapter stop?'] } }
+        act: { type: 'write', q: 'Your chavrusa mixes up the tools. Write three lines, in this order. Deadline: ... Held back: ... Cliffhanger: ...', what: 'sentence', sentence: false,
+          keys: [{ w: ['clock', 'time', 'minutes', 'hour', 'runs out', 'running out', 'hurry', 'late', 'soon', 'coming', 'counts down', 'countdown', 'almost', 'set time'], neg: false, tip: 'Deadline: what is running out?' },
+            { w: ['wait', 'waits', 'later', 'secret', 'answer', 'why', 'not tell', 'does not say', 'hidden', 'hides', 'mystery', 'keeps', 'kept', 'unknown'], neg: false, tip: 'Held back: what does the story make you wait for?' },
+            { w: ['end', 'ends', 'ending', 'stop', 'stops', 'worst', 'last line', 'chapter', 'hanging', 'scary', 'cut off'], neg: false, tip: 'Cliffhanger: where does the chapter stop?' }],
+          order: [0, 1, 2], orderTip: 'Keep the order: Deadline, then Held back, then Cliffhanger.',
+          caps: false, min: 10, max: 40, model: 'Deadline: a set time is running out. Held back: the answer waits for later. Cliffhanger: the chapter stops at the worst moment.',
+          say: 'Write a clue for each tool, in order.',
+          how: ['Deadline: what runs out? Held back: what waits?', 'Cliffhanger: where does the chapter stop?'] } }
     ],
     play: [
       { review: true, type: 'combine',
@@ -263,23 +264,24 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         a: 'Tuvia chose to stay late.', b: 'He saw the smoke and ran for help.', o: ['so', 'but', 'because', 'although'], j: 'so',
         r: 'Tuvia chose to stay late, so he saw the smoke and ran for help.',
         say: 'Join Tuvia\'s choice to what it led to.',
-        how: ['Which link is it? A choice changes the plot.', 'Ask: what if he went home on time?'] },
+        how: ['Ask: what did he decide?', 'What happened because of it?'],
+        why: { q: 'Which link is this?', o: ['a choice changes the plot', 'the setting shapes the problem', 'the plot changes the character'], a: 'a choice changes the plot' } },
       { type: 'organizer', shape: 'compare',
         m: { type: 'photo', id: 'w48-shabbos-prep', file: 'w48-shabbos-prep.webp', w: 800, h: 600, alt: 'Erev Shabbos: a boy polishes candlesticks, his father arranges flowers and two brothers set the table', cap: 'Erev Shabbos' },
-        story: 'Shabbos starts at 4:12. It is 3:50, and Zeidy\'s becher is gone. Zeidy only says, "It went missing once before." Then the basement light goes out.',
+        story: 'Shabbos starts at 4:12. It is 3:50, and Zeidy\'s becher is gone. Zeidy only says, "It went missing once before." Then the basement light goes out. END OF CHAPTER 2.',
         cols: ['A ticking deadline', 'A question held back', 'A cliffhanger ending'], rows: ['The line', 'You want to know'],
-        cards: ['"It is 3:50. Shabbos starts at 4:12."', '"It went missing once before."', '"Then the basement light goes out."', 'Will they find it in time?', 'What happened the first time?', 'What is in the dark basement?'],
+        cards: ['"Shabbos starts at 4:12. It is 3:50."', '"It went missing once before."', '"Then the basement light goes out."', 'Will they find it in time?', 'What happened the first time?', 'Will they find it in the dark?'],
         show: [0, 3],
         say: 'Build the chart: each tool, its line, and your question.',
         how: ['Find the line for each tool.', 'Under it, put what that line makes you want to know.'] },
       { type: 'edit', mode: 'weak',
         story: 'Mendy\'s paragraph is flat. Add a deadline, a held-back answer and a cliffhanger.',
         t: 'Mendy needed his lulav for shul sometime. Tatty told him why the shed was locked. Mendy unlocked it. He opened the lulav box. It was full.',
-        fix: [{ at: 'sometime.', to: 'by 7:00.', o: ['soon.', 'today.'], why: 'A set time that runs out: a ticking deadline.', hint: 'Which choice gives a time that can run out?' },
+        fix: [{ at: 'sometime.', to: 'by 7:00.', o: ['soon.', 'again.'], why: 'A set time that runs out: a ticking deadline.', hint: 'Which choice gives a time that can run out?' },
           { at: 'told', to: 'never told', o: ['showed', 'asked'], why: 'Now the reason waits: a question held back.', hint: 'Which choice keeps the answer for later?' },
           { at: 'full.', to: 'empty.', o: ['clean.', 'heavy.'], why: 'The page stops at the worst moment: a cliffhanger.', hint: 'Which last word makes you need the next page?' }],
         say: 'Tap three flat words. Swap each for a suspense tool.',
-        how: ['Find a vague time, a told answer, and a calm last word.', 'Swap each one so the reader must keep going.'] }
+        how: ['Find a time that is not set, a told answer, and a calm last word.', 'Swap each one so the reader must keep going.'] }
     ],
     done: 'A *ticking deadline*, a *question held back* and a *cliffhanger ending* keep you reading.'
   });
@@ -308,14 +310,14 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           say: 'Sort each card: topic, theme or summary.',
           how: ['A word or two is a topic. Who did what is a summary.', 'A lesson for anyone\'s life is a theme.'] } },
       { t: 'A *proof* is a moment that shows the theme. Take one from the beginning, middle and end.',
-        m: { type: 'table', head: ['Part', 'Proof of the theme'], rows: [['Beginning', 'Naftali rushes. The shtender tips over.'], ['Middle', 'He measures every board twice.'], ['End', 'His shtender stands strong in shul.']] } },
+        m: { type: 'table', head: ['Part', 'Proof of the theme'], rows: [['Beginning', 'Naftali rushes, and the shtender tips over. No patience, no good work.'], ['Middle', 'He measures every board twice.'], ['End', 'His shtender stands strong in shul.']] } },
       { who: { q: 'Gavi proves his theme with three lines, all from the last page. Is that enough?',
-        o: [['Shloimy', 'Yes, he has three proofs'], ['Naftali', 'No, spread them across the story']], a: 1,
+        o: [['Shloimy', 'Yes, he has three proofs'], ['Pinchas', 'No, spread them across the story']], a: 1,
         why: 'A theme fits the *whole story*. Prove it from start to end.' } },
       { t: '*Teach it back*: teach your chavrusa to prove a theme.',
         act: { type: 'write', q: 'Your chavrusa gave the topic "kindness" as his theme. Teach him the two steps.', what: 'sentence', sentence: false,
-          keys: [{ w: ['sentence', 'lesson', 'about life', 'teaches', 'not one word', 'whole sentence'], neg: false, tip: 'First: say what a theme must be.' },
-            { w: ['beginning', 'start', 'middle', 'end', 'three', 'across', 'whole story', 'each part'], neg: false, tip: 'Then: say where his proofs come from.' }],
+          keys: [{ w: ['sentence', 'lesson', 'about life', 'teaches', 'not one word', 'whole sentence', 'idea', 'full', 'message', 'life'], neg: false, tip: 'First: say what a theme must be.' },
+            { w: ['middle', 'end', 'three', 'across', 'whole story', 'each part'], neg: false, tip: 'Then: say where his proofs come from: all over the story.' }],
           caps: false, min: 8, max: 40, model: 'Write the theme as a lesson about life, in a sentence. Prove it from the beginning, middle and end.',
           say: 'Write the two steps for your chavrusa.',
           how: ['Step 1: a theme is a whole sentence about life.', 'Step 2: one proof from each part of the story.'] } }
@@ -323,27 +325,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     play: [
       { review: true, type: 'write',
         m: { type: 'photo', id: 'core-math-meas0404-today', file: 'core-math-meas0404-today.webp', w: 1100, h: 620, alt: 'A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles', cap: 'Racing the clock' },
-        q: 'A chapter ends: "Shabbos starts at 4:12. It is 3:55. The challah dough has not risen."', what: 'sentence',
+        q: 'Read: "Shabbos starts at 4:12. It is 3:55. The challah dough has not risen."', what: 'sentence',
         keys: [{ w: ['deadline', 'clock', 'time', 'running out', 'runs out', 'minutes', 'hurry', 'ticking'], neg: false, tip: 'Name the tool: what is running out?' },
-          { w: ['will', 'ready', 'in time', 'before', 'make it', 'finish', 'done', 'bake'], neg: false, tip: 'Then: what do you want to know?' }],
+          { w: ['will', 'ready', 'in time', 'before', 'make it', 'finish', 'done', 'bake', 'rise', 'rises', 'risen', 'find out', 'know', '4:12'], neg: false, tip: 'Then: what do you want to know?' }],
         caps: true, min: 6, max: 25, model: 'It is a ticking deadline: will the challah be ready in time?',
         say: 'Write the tool and the question it makes you ask.',
-        how: ['Is there a time, a secret, or a page that stops?', 'Then write what you need to find out.'] },
+        how: ['Is there a time running out, or an answer kept for later?', 'Then write what you need to find out.'] },
       { type: 'combine',
-        m: { type: 'photo', id: 'old-carpentry-workshop', file: 'old-carpentry-workshop.webp', w: 1100, h: 656, alt: 'An old carpentry workshop with workbenches, wood and tools', cap: 'Zeidy\'s workshop' },
-        story: 'Theme: good work takes patience. In the middle, Naftali measured every board twice. He sanded each edge until it was smooth.',
-        a: 'Good work takes patience.', b: 'Naftali measured every board twice.', o: ['For example,', 'However,', 'Instead,'], j: 'For example,',
-        r: 'Good work takes patience. For example, Naftali measured every board twice.',
+        m: { type: 'photo', id: 'old-carpentry-workshop', file: 'old-carpentry-workshop.webp', w: 1100, h: 656, alt: 'An old carpentry workshop with workbenches, wood and tools', cap: 'Naftali\'s workshop' },
+        story: 'Theme: sharing turns a classmate into a friend. Two lines from the middle: "Avi walked to school." "Avi lent Eli his notes before the test."',
+        a: 'Sharing turns a classmate into a friend.', b: 'Avi lent Eli his notes before the test.', o: ['For example,', 'However,', 'Instead,'], j: 'For example,',
+        r: 'Sharing turns a classmate into a friend. For example, Avi lent Eli his notes before the test.',
         say: 'Join the theme to its proof.',
-        how: ['The second line shows the first one is true.', 'Pick the words that bring in a proof.'] },
+        how: ['The second line shows the theme happening.', 'Pick the words that bring in a proof.'],
+        why: { q: 'Why is the notes line a proof, and the walk to school not?', o: ['It shows sharing', 'It happened first', 'It is the longest line'], a: 'It shows sharing' } },
       { type: 'storymap',
         m: { type: 'photo', id: 'w48-close-case', file: 'w48-close-case.webp', w: 800, h: 600, alt: 'A boy finishes a short speech to his class while classmates listen', cap: 'Shaul\'s siyum speech' },
         story: 'BEGINNING: Shaul was new. Each morning Dovid saved him a seat. MIDDLE: Shaul forgot his lunch. Dovid split his sandwich. END: Shaul\'s siyum speech: "Dovid made school my home."',
         slots: ['The theme', 'Proof from the beginning', 'Proof from the middle', 'Proof from the end'],
-        cards: ['Small kindnesses make someone feel at home.', 'Dovid saves Shaul a seat.', 'Dovid splits his sandwich.', '"Dovid made school my home."'],
-        extra: ['Shaul is new.', 'The class has a siyum.'],
+        cards: ['Kindness makes a new boy feel at home.', 'Dovid saves Shaul a seat.', 'Dovid splits his sandwich.', '"Dovid made school my home."'],
+        extra: ['Kindness.', 'Dovid helps a new boy.'],
         say: 'Build the theme map: the theme, then three proofs.',
-        how: ['Write the lesson first. Then find it in each part.', 'A proof shows the theme. A plain event does not.'] }
+        how: ['The theme is a lesson sentence, not a word or a summary.', 'Then find a moment that shows it in each part.'] }
     ],
     done: 'A *theme* is a sentence about life. Prove it from the *beginning*, the *middle* and the *end*.'
   });
@@ -374,18 +377,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   });
 
   HOW('READ.LIT.L08.11', {
-    '"The bus leaves at noon. Reuven still had to find his tefillin, and it was 11:40." What is this?':
-      'Look for a time in the lines.\nAsk: is that time running out?\nLike this: "Shabbos starts at 4:12. It is 3:40." You count the minutes with him.',
-    'On page 1 a stranger leaves a sealed box at the door. The book never says what is inside until the last chapter. What is this?':
-      'Ask: what do I want to know?\nDoes the story answer it now, or make me wait?\nLike this: Zeidy says, "I stopped the clock," and the reason waits five chapters.',
+    '"The bus goes at noon. Reuven still had to find his tefillin, and it was 11:40." What is this?':
+      'Check each clue: a time running out? An answer kept for later? A chapter that stops?\nWhich one is here?\nLike this: "The oven died at 3:40." It has a time. "He hid the letter." It keeps an answer. "Then the light went out. END." It stops.',
+    'On page 1 a stranger sets a sealed box at the door. The book never says what is inside until the last chapter. What is this?':
+      'Check each clue: a time running out? An answer kept for later? A chapter that stops?\nWhich one is here?\nLike this: "The oven died at 3:40." It has a time. "He hid the letter." It keeps an answer. "Then the light went out. END." It stops.',
     'A chapter ends: "Behind the locked cellar door, something heavy hit the floor." What is this?':
-      'Look at where the lines are: the end of a chapter.\nAsk: does it stop just before you find out?\nLike this: "Then the attic light went out." END OF CHAPTER.'
+      'Check each clue: a time running out? An answer kept for later? A chapter that stops?\nWhich one is here?\nLike this: "The oven died at 3:40." It has a time. "He hid the letter." It keeps an answer. "Then the light went out. END." It stops.'
   });
   HOW('READ.LIT.L08.12', {
     '"Friendship" is...':
-      'Count the words. Is it a whole sentence?\nOne or two words name what a story is about.\nLike this: "patience" names it. "Good work takes patience" teaches it.',
+      'Use the three-way rule: a word or two, a lesson sentence, or who did what?\nCount the words. Is there a lesson? Is there a who and a did?\nLike this: "Sharing turns a classmate into a friend" is a lesson sentence. Which kind is yours?',
     'Chaim\'s three proofs for his theme all come from chapter 1. Where should his proofs come from?':
-      'A theme is true for the whole story.\nSo where should you look for it?\nLike this: Naftali rushes at the start, measures in the middle, and his shtender stands at the end.',
+      'A theme is true for the whole story.\nSo where should you look for it?\nLike this: Naftali rushes at the start, measures in the middle, and his shtender stands at the end. Where were his proofs?',
     '"A true friend tells you the hard truth" is...':
       'Is it a whole sentence? Does it say who did what?\nOr does it teach a lesson for anyone\'s life?\nLike this: "Family helps you through hard times" teaches. "Two brothers fixed a bike" tells what happened.'
   });
@@ -395,6 +398,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   try {
     var BA = typeof BANK_ALL !== 'undefined' ? BANK_ALL : null, C09 = BA && BA['READ.LIT.L08.09'] && BA['READ.LIT.L08.09'].check;
     (C09 || []).forEach(function (c) { if (c && c.q === 'History: "The results were announced on April 12, 1955." Story: "That winter, the radio said the vaccine worked." What did the story author do?') c.q = 'History: "The results were announced on April 12, 1955." Story: "That winter, the radio said the vaccine worked." What did the story author do with the date?'; });
+  } catch (e) {}
+
+  /* .11 Show me, checks 1 and 2 (shared file src/CoreDataC68H8.html): the verb "leaves" drew a leaf picture tile beside the question.
+     The check list is the same object in BANK_ALL, and this file loads after it: the two questions use "goes" and "sets". */
+  try {
+    var C11 = BA && BA['READ.LIT.L08.11'] && BA['READ.LIT.L08.11'].check, Q11 = {};
+    Q11['"The bus leaves at noon. Reuven still had to find his tefillin, and it was 11:40." What is this?'] = '"The bus goes at noon. Reuven still had to find his tefillin, and it was 11:40." What is this?';
+    Q11['On page 1 a stranger leaves a sealed box at the door. The book never says what is inside until the last chapter. What is this?'] = 'On page 1 a stranger sets a sealed box at the door. The book never says what is inside until the last chapter. What is this?';
+    (C11 || []).forEach(function (c) { if (c && Q11[c.q]) c.q = Q11[c.q]; });
   } catch (e) {}
 
 })(window.ONE_BITE, window.TL_DO);
