@@ -1,7 +1,7 @@
 {
  "_note": "One door (docs/ONE-DOOR.md): what is left of the old screens. These numbers may only go DOWN. Never raise one.",
  "boy": {
-  "old button tour (TLTOUR / pftour)": 8,
+  "old button tour (TLTOUR / pftour)": 7,
   "old level check (tlOpenCheck)": 5,
   "old placement pages (tlFindLevel / tlFindReadLevel)": 5,
   "old level panels (tlFindLevelCard)": 4,
@@ -20,8 +20,8 @@
   "old Talk to my Rebbe (tlTalkRebbe)": 0
  },
  "staff": {
-  "portal tools that open the classic staff screen": 44,
-  "two portal doors to the same classic tool": 11,
+  "portal tools that open the classic staff screen": 36,
+  "two portal doors to the same classic tool": 10,
   "portal tools that are only a description (info)": 14,
   "\"Classic staff screen\" button": 1,
   "words about the app on the staff portal": 4

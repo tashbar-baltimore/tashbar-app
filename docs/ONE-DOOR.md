@@ -13,7 +13,7 @@
 ## How the tests hold it (`tests/lib/onedoor.js`)
 - They count what is left of the old screens: every use of an old screen in the boys' shell (`src/Sh*.html`, `src/ShellKit.html`), and on the staff portal (`src/StaffPortal.html`) every tool that opens the classic staff screen, two doors to the same classic tool, tools that are only a description, the "Classic staff screen" button, and words about the app.
 - Each count must be at or below its number in `tests/onedoor-baseline.json`. **The numbers may only go down.** When you remove a door, lower the number in the same pull request. Never raise a number; never add a new kind of old door.
-- Starting numbers (2026-12-01): boys' shell 60 uses of old screens; staff portal 44 tools that open the classic screen, 11 doubled doors, 14 description-only tools, 1 Classic button, 4 lines about the app.
+- Numbers on 2026-12-01 (after the boys' four-door home and #1132): boys' shell 59 uses of old screens; staff portal 36 tools that open the classic screen, 10 doubled doors, 14 description-only tools, 1 Classic button, 4 lines about the app.
 
 ## Where everything goes (decided 2026-12-01)
 
