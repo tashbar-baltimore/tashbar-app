@@ -145,7 +145,7 @@
     if (S.passed && !RM) try { if (typeof confetti === 'function') confetti(); } catch (e) {}
     var uid = S.u.id; if (MINE) MINE[uid] = Object.assign({}, MINE[uid] || {}, { passed: (MINE[uid] && MINE[uid].passed) || S.passed }); save(uid, 'check', { right: right, total: n, missed: S.missed });
   }
-  function save(uid, kind, res, n) { call('cuSave', uid, kind, res).then(function (r) { if (MINE && r && r.row) MINE[uid] = r.row; }).catch(function () { if ((n || 0) < 3) setTimeout(function () { save(uid, kind, res, (n || 0) + 1); }, 4000 * ((n || 0) + 1)); }); }
+  function save(uid, kind, res, n) { call('cuSave', uid, kind, res).then(function (r) { if (MINE && r && r.row) MINE[uid] = r.row; try { W.dispatchEvent(new CustomEvent('tl-cu-saved', { detail: { unit: uid, kind: kind, r: r } })); } catch (e) {} }).catch(function () { if ((n || 0) < 3) setTimeout(function () { save(uid, kind, res, (n || 0) + 1); }, 4000 * ((n || 0) + 1)); }); }
   function close(res) { if (!S) return; var r = S.resolve, el = S.el, out = res || { mode: S.mode, unit: S.u.id, done: S.view === 'end', passed: !!S.passed, shown: S.shown || [], missed: S.missed || [] }; S = null; document.removeEventListener('keydown', onKey, true); if (el) el.remove(); r(out); }
   function onKey(e) { if (S && e.key === 'Escape') { e.preventDefault(); close(); } }
   function onClick(e) {
