@@ -1,0 +1,57 @@
+[
+ {
+  "id": "SS.HIST.L05.02",
+  "taps": 32,
+  "think": 23,
+  "next": 9,
+  "screens": [],
+  "words": 0,
+  "mastered": true,
+  "band": "E45",
+  "pictures": 10
+ },
+ {
+  "id": "SCI.SKY.L05.04",
+  "taps": 45,
+  "think": 35,
+  "next": 10,
+  "screens": [],
+  "words": 0,
+  "mastered": true,
+  "band": "E45",
+  "pictures": 11
+ },
+ {
+  "id": "READ.FLU.L05.21",
+  "taps": 41,
+  "think": 31,
+  "next": 10,
+  "screens": [],
+  "words": 0,
+  "mastered": true,
+  "band": "E45",
+  "pictures": 10
+ },
+ {
+  "id": "READ.FLU.L05.24",
+  "taps": 46,
+  "think": 36,
+  "next": 10,
+  "screens": [],
+  "words": 0,
+  "mastered": true,
+  "band": "E45",
+  "pictures": 10
+ },
+ {
+  "id": "READ.FLU.L05.28",
+  "taps": 44,
+  "think": 34,
+  "next": 10,
+  "screens": [],
+  "words": 0,
+  "mastered": true,
+  "band": "E45",
+  "pictures": 10
+ }
+]
