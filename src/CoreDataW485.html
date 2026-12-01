@@ -371,5 +371,33 @@
     b.done = 'You *rank* evidence and lead with the *top rung*.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L09.02']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U81 = Grade 8, Unit 1 (docs/core-growth/HOW-TO-ADD-A-UNIT.md) */
+  /* The unit's real task (map: Gr 8 U1, Piece 1): an argument essay with a rebuttal, for The Beacon's opinion page. It opens from
+     "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G8.P1', title: 'An Argument That Holds Up', grade: 8, kind: 'argument',
+    prompt: 'Write an argument essay for The Beacon’s opinion page. Choose a real question: should our yeshiva join a debate tournament, should the boys elect The Beacon’s editor, should the eighth grade run a weekly chesed project, or a question of your own about school, shul or home. State your claim. Back it with evidence from the top rungs of the ladder. Bring in the fair and strongest counterclaim, then answer it with a rebuttal. End with a final word that follows from your argument.',
+    strategy: { name: 'STOP + DARE',
+      steps: [['S', 'Suspend judgment: list both sides'], ['T', 'Take a side'], ['O', 'Organize my ideas'], ['P', 'Plan more as I write']],
+      more: [['D', 'Develop my claim'], ['A', 'Add evidence: top rungs first'], ['R', 'Rebut the strongest counterclaim'], ['E', 'End with a final word']] },
+    plan: [ { k: 'claim', label: 'D · My claim', hint: 'Our yeshiva should join the debate tournament.' },
+            { k: 'e1', label: 'A · Reason 1 and its evidence', hint: 'A careful number or an expert, not one story' },
+            { k: 'e2', label: 'A · Reason 2 and its evidence' },
+            { k: 'counter', label: 'R · The fair and strongest counterclaim', hint: 'Some argue that…' },
+            { k: 'rebut', label: 'R · My rebuttal', hint: 'In fact… / The problem is small… / Yes, …, but…' },
+            { k: 'end', label: 'E · My final word', hint: 'What follows from all of it' } ],
+    starters: ['I believe', 'The strongest evidence is', 'Some argue that', 'In fact,', 'Yes, but', 'For these reasons,'],
+    min: 200,
+    checks: [
+      { t: 'My first sentence states my claim.', first: 'claim' },
+      { t: 'I brought in the other side with a signal like “Some argue”.', any: ['some', 'others', 'other side', 'opponents', 'critics', 'people who disagree', 'however', 'on the other hand'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'I wrote at least 10 sentences.', sentences: 10 },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'My evidence comes from the top rungs, and my reasoning has no weak links.', self: true } ],
+    rubric: ['A clear claim, kept all the way through', 'Strong evidence from the top rungs of the ladder', 'The fair and strongest counterclaim, answered with a rebuttal', 'Sound reasoning and a final word that follows from it', 'Capitals, end marks and spelling'],
+    pics: ['⚖️', '📰', '🗣️', '🧠'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U81', pre: 'lessons', title: 'Argument That Holds Up', c: 'WRIT', grade: 8,
+    skills: ['WRIT.ESSAY.L09.02', 'WRIT.ESSAY.L09.03', 'WRIT.PARA.L09.01', 'WRIT.PARA.L09.02'],
+    review: ['WRIT.PARA.L08.01', 'WRIT.PARA.L08.03', 'WRIT.PARA.L08.04'], n: 10, task: PIECE });
 })();
 </script>

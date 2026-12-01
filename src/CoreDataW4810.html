@@ -387,5 +387,32 @@
       say: 'Tap the sentence that says what the facts *mean*.', how: 'Look for "*This means*". Facts again are a summary.' };
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L09.05']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U82 = Grade 8, Unit 2 (docs/core-growth/HOW-TO-ADD-A-UNIT.md) */
+  /* The unit's real task (map: Gr 8 U2, Piece 3): an informative synthesis article from three sources, for The Beacon. It opens from
+     "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G8.P2', title: 'Many Sources, One Piece', grade: 8, kind: 'information',
+    prompt: 'Write an informative article for The Beacon from at least three sources: an interview, a count or record you make, and a book, newsletter or website. Choose a topic you can find out about: the busiest hour in your shul, how your yeshiva’s lunch room runs, a chesed project in Baltimore, or your own idea. Find the big idea all your sources share. Group the facts by category, not source by source. Choose telling facts, link the sources with transitions, and end with what it means and why it matters.',
+    strategy: { name: 'Big Idea, Many Parts',
+      steps: [['B', 'Big idea all my sources share'], ['C', 'Categories, not source by source'], ['T', 'Telling facts from different sources'], ['L', 'Link sources: agree, differ, add'], ['M', 'Meaning: what it means, why it matters']] },
+    plan: [ { k: 'src', label: 'My three sources', hint: 'an interview, my own count, the shul newsletter' },
+            { k: 'big', label: 'B · The big idea', hint: 'The early minyan has grown fast, and it needs more room.' },
+            { k: 'c1', label: 'C · Category 1 and its telling facts' },
+            { k: 'c2', label: 'C · Category 2 and its telling facts' },
+            { k: 'c3', label: 'C · Category 3 and its telling facts' },
+            { k: 'mean', label: 'M · What it means and why it matters', hint: 'This means… This matters because…' } ],
+    starters: ['According to', 'Similarly,', 'In contrast,', 'Building on this,', 'This means', 'This matters because'],
+    min: 200,
+    checks: [
+      { t: 'My first sentence tells the big idea.', first: 'big' },
+      { t: 'I linked my sources with transitions that show agree, differ or add.', any: ['similarly', 'in contrast', 'however', 'building on this', 'both', 'adds', 'likewise', 'on the other hand', 'also', 'but'] },
+      { t: 'My ending says what it means or why it matters.', any: ['this means', 'that means', 'which means', 'it means', 'this matters', 'matters because', 'this shows', 'that shows'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'Each paragraph is a category, and its facts come from more than one source.', self: true } ],
+    rubric: ['A clear big idea that all the sources share', 'Paragraphs by category, with telling facts from several sources', 'Varied transitions that show agree, differ or add', 'An ending that says what it means and why it matters', 'Capitals, end marks and spelling'],
+    pics: ['📚', '🔗', '📊', '📰'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U82', pre: 'lessons', title: 'Many Sources, One Piece', c: 'WRIT', grade: 8,
+    skills: ['WRIT.ESSAY.L09.04', 'WRIT.PARA.L09.03', 'WRIT.PARA.L09.04', 'WRIT.PARA.L09.05'],
+    review: ['WRIT.PARA.L09.02', 'WRIT.ESSAY.L09.03', 'WRIT.PARA.L08.07'], n: 10, task: PIECE });
 })();
 </script>

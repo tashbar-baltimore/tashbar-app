@@ -380,5 +380,32 @@
     b.learn[3].m.t = b.learn[3].m.t + ' Not too general: tie it to a real detail.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L09.08']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U83 = Grade 8, Unit 3 (docs/core-growth/HOW-TO-ADD-A-UNIT.md) */
+  /* The unit's real task (map: Gr 8 U3, Piece 5): a memoir for The Beacon's last issue, "A moment that changed me". It opens from
+     "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G8.P3', title: 'A Moment That Changed Me', grade: 8, kind: 'memoir',
+    prompt: 'Write a memoir for The Beacon’s last issue: “A moment that changed me.” Choose a few true minutes from your own life that changed how you think or act: with a grandparent, at the Shabbos table, in shul, learning with a chavrusa, or on Yom Tov. Zoom in on what you saw, heard and felt. Move between the boy then and the writer now, with a signal each time. Sound like yourself. End with an honest reflection from today.',
+    strategy: { name: 'Memoir Moment',
+      steps: [['M', 'Moment: small, true, it changed me'], ['Z', 'Zoom in: saw, heard, felt'], ['T', 'Two voices: then and now, with signals'], ['V', 'Voice: exact words, rhythm, my lens'], ['R', 'Reflection: then I thought, now I understand, today I still']] },
+    plan: [ { k: 'moment', label: 'M · My moment', hint: 'Zeidy taught me to hold his camera steady.' },
+            { k: 'scene', label: 'Z · What I saw, heard and felt', hint: 'The heavy camera, the smell of old leather' },
+            { k: 'turn', label: 'The turn: the second it changed', hint: 'He put his hand on mine and said, “Breathe out.”' },
+            { k: 'then', label: 'R · Back then I thought…' },
+            { k: 'now', label: 'R · Now I understand…' },
+            { k: 'still', label: 'R · Today I still…' } ],
+    starters: ['I was', 'That afternoon,', 'I did not know yet', 'Looking back,', 'Now I understand', 'Today I still'],
+    min: 200,
+    checks: [
+      { t: 'I wrote at least 12 sentences.', sentences: 12 },
+      { t: 'I cut to the writer now with a signal like “Today” or “Looking back”.', any: ['now', 'today', 'looking back', 'still', 'these days', 'since then'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'The boy then does not know what the writer now knows.', self: true },
+      { t: 'My reflection is honest, not too perfect, and tied to a detail.', self: true } ],
+    rubric: ['A small, true moment, zoomed in', 'Two voices, then and now, with clear signals', 'A real voice: exact words, rhythm and my own lens', 'An honest reflection tied to a detail', 'Capitals, end marks and spelling'],
+    pics: ['📷', '🌱', '✍️', '🕰️'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U83', pre: 'lessons', title: 'Voice and Reflection', c: 'WRIT', grade: 8,
+    skills: ['WRIT.ESSAY.L09.05', 'WRIT.PARA.L09.06', 'WRIT.PARA.L09.07', 'WRIT.PARA.L09.08'],
+    review: ['WRIT.PARA.L08.11', 'WRIT.PARA.L09.05', 'WRIT.PARA.L09.04'], n: 10, task: PIECE });
 })();
 </script>

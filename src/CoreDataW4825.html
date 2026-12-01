@@ -224,5 +224,35 @@
         say:'Match each problem to what the editor should do.', how:'Explain, put it back, or ask the writer.'}] }
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U85 = Grade 8, Unit 5 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). Skills: the older Business Letter
+     lesson WRIT.ESSAY.L09.01 (src/QuestPage.html), as the map puts it in this unit, then the new lessons of this file. */
+  /* The unit's real task (map: Gr 8 U5, Piece 10): a short speech for a real event, written for the ear, cut tight and revised.
+     A speech has no sign-off, so the caps line is safe. It opens from "Unit cleared!"; his teacher scores it in the writing inbox
+     (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G8.P5', title: 'A Speech That Moves', grade: 8, kind: 'speech',
+    prompt: 'Write a short speech, about two minutes, for a real event: the eighth-grade graduation, a siyum in your class, thanking your rebbeim, or a family simcha. Open with a hook. Say your key line right after it. Give three points, each with a signpost: First, Second, Finally. Keep every sentence short enough for one breath. Close by saying your key line again. Then cut the extra words, and read it out loud.',
+    strategy: { name: 'Speech That Moves',
+      steps: [['H', 'Hook the listener'], ['K', 'Key line, right after the hook'], ['S', 'Signposts: First, Second, Finally'], ['B', 'Breath test: about 15 words or fewer'], ['C', 'Close: say the key line again']],
+      more: [['C', 'Cut the extra: keep every fact'], ['E', 'Editor’s desk: read it as the listener']] },
+    plan: [ { k: 'hook', label: 'H · My hook', hint: 'Who remembers our first empty page?' },
+            { k: 'key', label: 'K · My key line', hint: 'Every page starts empty.' },
+            { k: 'p1', label: 'S · First point' },
+            { k: 'p2', label: 'S · Second point' },
+            { k: 'p3', label: 'S · Final point' },
+            { k: 'close', label: 'C · My close', hint: 'So, friends, every page starts empty.' } ],
+    starters: ['Who remembers', 'First,', 'Second,', 'Finally,', 'My last point is this.', 'So, friends,'],
+    min: 180,
+    checks: [
+      { t: 'My first sentence is my hook.', first: 'hook' },
+      { t: 'I marked my points with signposts like First, Second and Finally.', any: ['first', 'second', 'finally', 'third', 'next', 'my last point'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'I said my key line after the hook and again at the end.', self: true },
+      { t: 'Every sentence passes the breath test, and I cut the extra words.', self: true } ],
+    rubric: ['A hook and a key line the listener takes home', 'Three points, each with a signpost', 'Short sentences that pass the breath test, with no extra words', 'A close that says the key line again', 'Capitals, end marks and spelling'],
+    pics: ['🎤', '🎓', '✂️', '📝'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U85', pre: 'lessons', title: 'Writing for the Real World', c: 'WRIT', grade: 8,
+    skills: ['WRIT.ESSAY.L09.01', 'WRIT.ESSAY.L09.06', 'WRIT.PARA.L09.09', 'WRIT.ESSAY.L09.07'],
+    review: ['WRIT.RES.L09.04', 'WRIT.PARA.L09.07', 'WRIT.ESSAY.L08.07'], n: 10, task: PIECE });
 })();
 </script>
