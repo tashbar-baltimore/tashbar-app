@@ -62,7 +62,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   /* ---------- .02 One Fact, One Card (build: a snow day at the kitchen table) ---------- */
   L('WRIT.RES.L06.02', { style: 'build', band: 'E45', pic: '🗂️', today: 'Make note cards: one fact, your words, the source',
     why: 'One fact per card lets you sort your facts later. The source tells you where each came from.',
-    hook: { kind: 'challenge', pic: '🗂️', m: { type: 'photo', id: 'index-cards-stack', file: 'index-cards-stack.webp', w: 1100, h: 733, alt: 'A stack of white lined index cards on a wooden table', cap: 'Snow day: Yehuda and his brother Shimmy at the kitchen table' },
+    hook: { kind: 'challenge', pic: '🗂️', m: { type: 'photo', id: 'index-cards-stack', file: 'index-cards-stack.webp', w: 1100, h: 733, alt: 'A stack of white lined index cards on a wooden table', cap: 'Snow day: a stack of note cards at the kitchen table' },
       t: 'Snow day! Yehuda opens a pack of small cards. His report needs 12 facts.', q: 'How can cards this small hold a whole report?',
       pay: 'One fact per *note card*. Then he can sort them into paragraphs. Each card names its *source*.' },
     learn: [
@@ -74,24 +74,28 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           extra: ['Ice was packed in sawdust, and the iceman sold it.', 'The iceman sold the ice.'],
           say: 'Split Binyamin’s card into two good cards.', how: ['Each new card holds one fact.', 'Each new card still needs its source.'] } }],
     play: [
-      { type: 'evidence', story: 'Kessler: “Men sawed ice from frozen lakes.” Yehuda tried three ways to note it.', q: 'Three cards. Only one is a real note.',
-        p: ['Men sawed ice from frozen lakes.', 'Workers cut ice out of frozen lakes.', 'Lakes are very cold in winter.'], a: 1, look: 'the same fact in new words',
-        say: 'Tap the card that keeps the fact in new words.', how: ['Same words in the same order? That is copied.', 'Then check: does it keep Kessler’s fact?'],
-        why: { q: 'Why is the first card not a good note?', o: ['It copies Kessler’s exact words', 'It holds two facts', 'It is about winter'], a: 'It copies Kessler’s exact words' } },
-      { type: 'label', photo: 'g5-writ-res-icebox-wide',
-        story: 'Dahan: “Ice on top. Cold air sinks. A pan catches drips.”',
-        spots: [{ x: 50, y: 21.5, lx: 12, ly: 22, name: 'ice on top' },
-          { x: 57.8, y: 42.5, lx: 88, ly: 30, name: 'cold air sinks' },
-          { x: 50.1, y: 55.2, lx: 12, ly: 72, name: 'food below' },
-          { x: 50, y: 90, lx: 88, ly: 80, name: 'a drip pan' }],
-        say: 'Label the icebox with Yehuda’s one-fact cards.', how: ['Read one card. Find that part in the drawing.', 'Follow the blue arrows. Where does the air go?'],
-        why: { q: 'An old card said: ice on top, and the iceman came. Why can it not go on one part?', o: ['It holds two facts', 'It has no source', 'It copies Dahan'], a: 'It holds two facts' } },
-      { type: 'write', q: 'Shimmy’s card: “Ice packed in sawdust lasted into the summer.” No source! He finds those exact words in Kessler’s book.', what: 'note card', sentence: false,
-        keys: [{ w: ['sawdust'], tip: 'Keep the fact: what kept the ice cold?' }, { w: ['summer', 'warm', 'hot'], tip: 'Keep the fact: how long did the ice last?' },
-          { w: ['Kessler', 'Cold Without a Plug'], tip: 'Add the source at the bottom: the title or the author.' }],
-        traps: [{ w: ['packed in sawdust lasted', 'ice packed in sawdust'], tip: 'Those are Kessler’s exact words. Cover them. Say it your way.' }],
-        min: 6, max: 22, model: 'Sawdust kept the ice frozen until summer. Source: Cold Without a Plug, Kessler',
-        say: 'Write Shimmy’s card again: new words, plus the source.', how: ['Cover the sentence. What is the one fact?', 'Write it your way. Add the source at the bottom.'] }],
+      { type: 'write', q: 'Yehuda reads “Ice by Wagon,” by Mendez. His paragraph tells how an icebox worked.', what: 'note cards', sentence: false, own: true,
+        p: ['Ice came by wagon.', 'The iceman carried it in.', 'The block sat at the top.', 'Cold air sank, and drips fell into a pan.', 'Someone had to empty it.'],
+        plan: ['A fact + its source', 'A new fact + its source', 'One more fact + its source'],
+        keys: [{ w: ['top', 'upper', 'up high', 'highest', 'above'], tip: 'One card: where did the ice block sit in the icebox?' },
+          { w: ['air', 'cold sank', 'cold sinks', 'cold went down', 'cold moved down', 'cold dropped', 'cold fell'], tip: 'One card: what did the cold air do?' },
+          { w: ['pan', 'tray', 'dish', 'bowl', 'bucket', 'tub'], tip: 'One card: where did the drips go?' },
+          { w: ['Mendez', 'Ice by Wagon', 'Source Mendez', 'card Mendez'], tip: 'Put the source under each card: Mendez, or “Ice by Wagon.”' }],
+        traps: [{ w: ['sat at the top', 'drips fell into a pan', 'drips fell into'], tip: 'Those are Mendez’s exact words. Cover them. Say it your way.' }],
+        min: 12, max: 40, model: 'The ice block went up top. Source: Mendez. Cold air moved down to the food. Source: Mendez. A pan caught the melted water. Source: Mendez.',
+        say: 'Write three note cards about the icebox.', how: ['One fact per card. Like this: “Bees make honey and wax” makes two cards.', 'Cover the sentence. Write each fact your way.', 'Add the author under each card, like “Source: Levi.”'],
+        why: { q: 'Mendez’s fourth sentence became two cards. Why?', o: ['It holds two facts', 'It is the longest one', 'It names the source'], a: 'It holds two facts' } },
+      { type: 'sort', q: 'Yehuda spreads out his cards. He has two paragraphs: getting the ice, and the icebox.', bins: ['Getting the ice home', 'Inside the icebox'],
+        cards: [['Workers cut ice from frozen lakes.', 0], ['A pan caught the melted water.', 1], ['The iceman brought ice by wagon.', 0], ['Cold air moved down to the food.', 1], ['The ice block went up top.', 1]],
+        say: 'Sort each card into its paragraph.', how: ['Read the one fact. Like this: “Bees make wax” goes under building.', 'Ask: is it about the trip, or the icebox?'],
+        why: { q: 'Why can a two-fact card not go in one pile?', o: ['Its facts belong in two piles', 'It has no source', 'It is in his own words'], a: 'Its facts belong in two piles' } },
+      { type: 'edit', story: 'Yehuda’s little brother Shimmy made cards too. Kessler: lakes, root cellars. Dahan: springhouses.',
+        t: '1. Men cut lake ice. Source: library. 2. Springhouses kept milk cool. Source: Kessler. 3. Root cellars kept carrots cool.',
+        fix: [{ at: 'library.', to: 'Kessler.', o: ['Shimmy.', 'Tuesday.'], why: 'A source names the book, not the place.', hint: 'Which book told him about the lakes?' },
+          { at: 'Kessler.', to: 'Dahan.', o: ['Mendez.', 'Shimmy.'], why: 'The springhouse fact came from Dahan’s book.', hint: 'Where did he read about springhouses?' },
+          { at: 'cool.', n: 1, to: 'cool. Source: Kessler.', o: ['cool. Source: me.', 'cool and dark.'], why: 'Every card needs its source at the bottom.', hint: 'Look at the end of card 3. What is missing?' }],
+        say: 'Fix the three sources on Shimmy’s cards.', how: ['Like this: a fact from Busy Bees ends “Source: Busy Bees.”', 'Read each fact. Which book was it in?', 'Tap a wrong or missing source. Pick the fix.'],
+        why: { q: 'Why does every card need the right source?', o: ['So he knows where each fact came from', 'So the card looks full', 'So he can copy the book'], a: 'So he knows where each fact came from' } }],
     done: 'The snow melts. Every *card* is ready.' });
 
   /* ---------- .03 The Source List (mission: Friday, before the Gazette prints) ---------- */
@@ -145,7 +149,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
   KEEP('WRIT.RES.L06.02', { unit: 'U_G5_WRIT_RES', s: 'Check the card for three parts.\nOne fact, your own words, and the source at the bottom.', q: {
     'Binyamin’s card: “Ice was cut from lakes in winter, and the iceman brought it in a wagon. Source: Kitchens Long Ago, Dahan.” Which mistake is it?': 'Count the facts on the card. Look for and.\nLike this: “Milk was kept cool, and so were carrots” holds two facts.\nThen check the bottom for a source. Which part is wrong?',
     'Tzvi Hirsch’s card: “A springhouse sat over a cold stream.” Nothing else is on the card. Which mistake is it?': 'Check the card for three parts: one fact, own words, the source.\nLike this: “Sawdust kept ice cold. Source: Kessler” has all three.\nWhich of the three is missing here?',
-    'Put Tzvi Hirsch’s fix in order. Tap the sentences in order.': 'First say what is wrong with his card.\nLike this: Shimmy’s card had copied words, so he looked in Kessler’s book and wrote it again.\nThe last sentence says the card is complete. One does not belong.' } });
+    'Put Tzvi Hirsch’s fix in order. Tap the sentences in order.': 'First say what is wrong with his card.\nLike this, at home: the jar had no label, so Ima tasted it, then wrote Jam.\nThe last sentence says the card is complete. One does not belong.' } });
   KEEP('WRIT.RES.L06.03', { unit: 'U_G5_WRIT_RES', s: 'Book: Title, by Author.\nArticle: “Title,” by Author, in the magazine.\nEvery source on your cards gets one line.', q: {
     'Dovid used the book Machines at Home, by Avi Levitan. His list says only: “Machines at Home.” Which mistake is it?': 'A book line needs two parts: the title and the author.\nLike this: “Kitchens Long Ago, by Natan Dahan” has both.\nCheck Dovid’s line. Are both parts there?',
     'Tzvi Hirsch’s note cards come from three sources. His source list has two lines. Which mistake is it?': 'Count the sources on his note cards.\nThen count the lines on his list.\nLike this: cards from 4 sources need 4 lines. Do his numbers match?',
