@@ -714,11 +714,13 @@ if(typeof tlFindLevel==='function'){ var oldFind=tlFindLevel;
   if(d.done||d.close){ plClose(); if(d.done) { try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('done'))) SND.win(); }catch(x){} } } });
  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-pl="close"]'); if(b) plClose(); });
  /* v172: one window for every level check: MATH, READ (Reading) and SS (Social Studies) */
- window.tlOpenCheck=function(sub){ sub=PLN[sub]?sub:'MATH'; var u=window.TL_APP_URL;
+ /* HoS DECISION 2026-12-01: the level check is off everywhere ("instantly a kid can get right into the work"). With no tlOpenCheck, every
+    "Find my levels" door (home tile, reading tip, map) stays hidden. Staff still set levels (Independent Study board, Set level). */
+ if(window.TL_LEVEL_CHECK_ON) window.tlOpenCheck=function(sub){ sub=PLN[sub]?sub:'MATH'; var u=window.TL_APP_URL;
   if(!u){ /* HoS 2026-11-23: math opens the same in-app window as every other check (the old pop-up had no way out) */ run('msAppUrl').then(function(x){ window.TL_APP_URL=x; window.tlOpenCheck(sub); }).catch(function(){ try{ toast('Could not open the check. Try again.'); }catch(e){} }); return; }
   plSub=sub; try{ sessionStorage.setItem('tl-check',JSON.stringify({token:SRV.token,at:Date.now()})); }catch(e){}
   try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('open'))) SND.tap(); }catch(x){} plCss(); plClose(); if(A.overlay){ A.overlay=null; render(); } var nm=PLN[sub], title='Find your '+nm[1]+' level', d=document.createElement('div'); d.id='pl-ov';
   d.innerHTML='<div class="box" role="dialog" aria-label="'+title+'"><div class="bar"><span>'+nm[0]+' '+title+'</span>'+(window.TLK?TLK.x('data-pl="close"','',TLK.WORDS.close):'<button type="button" data-pl="close" aria-label="Close">\u2715</button>')+'</div><iframe src="'+esc(u+'?pl=1&check=1&embed=1'+(sub==='MATH'?'':'&s='+sub))+'" title="'+title+'"></iframe></div>';
   document.body.appendChild(d); };
- tlFindLevel=function(){ return window.tlOpenCheck('MATH'); }; }
+ if(window.TL_LEVEL_CHECK_ON) tlFindLevel=function(){ return window.tlOpenCheck('MATH'); }; else tlFindLevel=function(){}; }
 })();</script>

@@ -19,7 +19,8 @@
    (f) kmMapFor_ adds .lc to his map (it rides with sign-in): no extra trip to the server on the way home.
    Storage: PF_Passes (one row per check taken). Answers also go to PF_Answers (phase "level check"). */
 var PF_LC = {
-  ON: true,
+  ON: false,   /* HoS DECISION 2026-12-01: "turn off the level check everywhere ... instantly a kid can get right into the work". Off = no
+                  "Level check first" stop on his map, every lesson pays in full, nothing waits. Passes and skipped skills already saved still count. */
   SUBJ: ['MATH', 'READ'],
   CAP: 10,          /* questions at most */
   MIN: 3,           /* a level with fewer usable questions has no check (and so is never cut) */

@@ -1771,7 +1771,7 @@ function tlAdvance(st){ if(!st||!st.place) return; let moved=false;
 Object.keys(st.place).forEach(c=>{ const P=tlPath(st,c); if(!P) return; const win=tlWindow(st,c);
 if(st.boss[c]&&win.length&&win.every(id=>mastered(st,id))){ const i=P.indexOf(win[win.length-1])+1; if(i<P.length){ st.win[c]={stamp:st.place[c].stamp,start:P[i]}; st.boss[c]=false; st.builds=(st.builds||0)+1; moved=true; } } });
 if(moved){ saveStudent(st); toast('The road ahead is open! Your next skills are ready.'); } }
-function tlFindLevelCard(st){ if(!st||(st.place&&st.place.MATH)) return '';
+function tlFindLevelCard(st){ if(!st||(st.place&&st.place.MATH)||!window.TL_LEVEL_CHECK_ON) return '';   /* HoS 2026-12-01: no level check */
 return `<div class="tlfind"><span class="tli" aria-hidden="true">\u{1F9ED}</span><div class="tlt"><b>Find your math level</b><small>A quick check of a few questions. Then your own math lineup is ready.</small></div><button class="btn big" type="button" onclick="tlFindLevel()">Start</button></div>`; }
 function tlFindLevel(){ try{ sessionStorage.setItem('tl-check',JSON.stringify({token:SRV.token,at:Date.now()})); }catch(e){}
 run('msAppUrl').then(u=>{ overlay(`<div class="oe">\u{1F9ED}</div><h2>Find your math level</h2><p>A few questions to find where your math path starts.</p><a class="btn go big" target="_top" href="${esc(u+'?pl=1&check=1')}">Open the check</a>`); })
