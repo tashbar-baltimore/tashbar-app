@@ -127,3 +127,107 @@ Fixed: .17 cards in order with "again" back, plus a `tell` for the "Check" card 
 | Visuals | 4 | 4 | 4 | 3 | 4 |
 | Fun | 4 | 4 | 4 | 4 | 4 |
 Fit to ship: no wrong answer, nothing below 3. Fixed after round 3: the .18 voice help no longer names check Q3's answer (its example is "under the BED?"); .17 dictation is a new phrasing line, not the edit's sentences; .18 voice question names the speaker change (the voice kind has no speaker marks); .19 voice shows the sukkah photo, the hook asks "Which words make the wind's sound?", the edit's decoy is "snap." and its why choice "Snack is a shorter word"; .20 voice now ends "Look! / Do you see it?" (a question to practise, the next words in the passage). Checked again: gate 0, all taught, all five mastered at both sizes with 0 page errors, and the three card-in-box screens played by hand were judged right.
+
+## Batch 4 (.21-.25), as built
+"Read It 3 Times", pieces 11-15 (`texts/C45/C45.FL4.11`-`.15`), after review rounds 1-3. Each reader card is worded differently and followed by a different hands-on step; the read-aloud screens have no photo (a short story line instead), so the lines sit on screen. Openings are library photos; better scenes are ordered (`docs/art-orders/QUEUE.md`, G4-READ.FLU-6 to -10).
+| Id | Piece and skill | Style | Hook | Learn | Try it (first → last) | Real making |
+|---|---|---|---|---|---|---|
+| .21 | Counting the Thunder (poem): count evenly, wait at the dots, a voice for quoted words | discover | guess, 3 buttons, right one second (lightning photo) | read · dictation (Abba's "Now count!" line in scoops) | graph (bars First count / Hold tight! / CRASH! / Next flash: 5, 2, 1, 3; the count lines in the panel) → edit (Gedalya's recording: "threefive", "nineand" run together) → voice (four, three, two, CRASH!) | dictation, graph |
+| .22 | The Snow Day Phone Call (play): pass a message slowly | immersive | story, no buttons (snowy street photo) | read · organizer compare (Avrumi / Rabbi Feldman: how he feels, how he sounds) | edit (the rebbe's message in the panel; the Golds' rushed note: "todaystay", the time lost) → dictation (Avrumi's line, the way he says it) → voice (the rebbe's three points) | organizer, dictation |
+| .23 | Rules of the Trail (safety talk): every rule heard | mission | wouldyou, 3 buttons (forest path photo) | read · Who's right ("BEFORE you are thirsty") | findall (Shaul read rules one and two in one breath: where to pause) → combine (rule three and its reason: a breath before "because") → voice (rule four, slow and firm; "act right away") → storymap (a voice for the welcome, the rules, the goodbye) | combine, storymap |
+| .24 | Campfire Night (quiet poem): soft, with a few bright sparks | story | oddone, no buttons (bonfire photo) | read · label the bonfire photo (flames = quick and bright, lake = soft and still; extras loud all the way, fast and bouncy) | voice (the niggun, almost a whisper) → findall (Yoel read the whole poem: raced the end, loud at "ash and gray", rushed past the period; two right moves) → organizer mountain, 5 boxes named by voice only (calm / climbing / quick, bright / gentle / sleepy) | label, organizer |
+| .25 | Dear Zeidy, from Camp (letter): each feeling in the voice | workshop | predict, 3 buttons (flashlight photo) | read · combine ("The water was freezing, but I did not complain.") | storymap (the letter's own lines in the panel; a feeling for each part, "Scared" as the decoy) → edit (Tuvia read it aloud, his voice going the wrong way: "for what?" / "tomorrow.") → voice (homesick to proud) | combine, storymap |
+Unit checks: hook kinds differ lesson to lesson (notice → guess → story → wouldyou → oddone → predict) and buttons never two in a row; Who's right only in .23; dictation in .21 and .22 only; first Try it kinds graph, edit, findall, voice, storymap; at most 2 card-in-a-slot screens per lesson; a mistake screen in Try it 1-3 of each; new names added: Gedalya, Ariel, Yisroel, Shaul, Yoel, Tuvia (Avrumi, Rabbi Feldman, Reb Akiva come from the fixed passages).
+- **Which check question each part teaches.** .21: ! lines strong and excited (voice help), commas between counts (edit), quotation marks = the speaker's own voice (dictation). .22: count the numbered points (edit panel, voice), surprised and up at each question (dictation), excited and fast (compare chart). .23: stress the word that changes (Who's right), pause after the rule's number (findall), bright and friendly at the end (storymap why); "right away" (voice help). .24: quick and sudden, then still (label), softly, almost a whisper (label, voice), softly and slowly at the end (findall why). .25: proud and excited (storymap, voice), scared vs homesick (storymap decoy and help), plain with a little pause before a joke (edit why).
+Checks (final): quality gate 0 failures for this unit after merging origin/main; untaught audit 0; played as a TEST boy at 1366x768 and 390x844: all five mastered, 0 page errors; every sheet looked at; the four card-in-box screens (.22 compare, .23 storymap, .24 mountain, .25 storymap) played by hand, right card into each box, then Check: all judged right, and the mountain's peak is the "quick, bright" box. Still true: at 1366x768 the bottom of the graph and the charts need a short scroll (kit layout); on a phone the work sits under the reading panel and scrolls.
+
+### Batch 4 review round 1 and the bored-boy test
+| Point | .21 | .22 | .23 | .24 | .25 |
+|---|---|---|---|---|---|
+| Goal | 4 | 4 | 4 | 4 | 4 |
+| Method | 4 | 3 | 4 | 3 | 4 |
+| Progression | 4 | 4 | 4 | 4 | 4 |
+| Thinking | 3 | 3 | 3 | 3 | 3 |
+| Mistakes | 4 | 3 | 4 | 2 → fixed | 4 |
+| Age | 4 | 4 | 4 | 4 | 4 |
+| Taught | 4 | 4 | 5 | 4 | 3 |
+| Correct | 2 → fixed | 2 → fixed | 4 | 3 | 4 |
+| Warm | 5 | 5 | 5 | 5 | 5 |
+| Variety | 4 | 4 | 4 | 4 | 4 |
+| Visuals | 3 | 3 | 3 | 3 | 3 |
+| Fun | 4 | 4 | 4 | 4 | 4 |
+All 15 check answers right. Must-fixes done: .22 dictation no longer names its answer ("Build Avrumi's line, the way he says it." / "Listen to how each part ends."); .22 edit asks "What would have kept the message right?" and shows the slips a rush really causes (two points run together, "todaystay"; the time lost, "on the phone." → "at ten"); .21 graph bars are First count / Hold tight! / CRASH! / After CRASH (14-letter kit limit), the question is "Find each count in the poem." and the poem's count lines are in the panel; .24 has a find-and-fix in Try it 2 (Yoel: raced the end, loud at "ash and gray", no pause after "At last", plus two right moves).
+Should-fixes done: .21 voice help calls "Hold tight!" someone's own words; .21 check Q2 help example uses dots ("Ding... ding... ding"), no answer choice; .21 hook's right button is second; the 11-word sentences are split; .25 hook caption fits the photo ("A flashlight for writing in the dark"); the .25 storymap help says "Scared fits a scary moment. Missing home is softer." (storymap has no tell); the .24 dictation is gone (see below).
+Bored-boy fixes: the reader card is worded differently in each lesson and each is followed by a different hands-on step (.21 dictation, .22 compare chart of two voices, .23 Who's right, .24 label the campfire photo with its voices, .25 combine "freezing, but I did not complain"); dictation now only in .21 and .22; no "someone copies it" edit: .21 is Gedalya's recorded reading with the counts run together, .22 is the Golds' note after a rushed call, .25 is Tuvia reading aloud with his voice going the wrong way; why options are shuffled by the player (whyOrder in src/OneBite.html), and the right one is no longer first in the data; .23 has no Avrumi option and the voice line says "a hike leader"; the .22 phone chain (memory) is now a compare chart of the two voices (fluency); .24 ends on a story mountain of the night's voice (still → bright → soft → sleepy) instead of a second chart; the .22 read-aloud picture is ordered (G4-READ.FLU-11), the others fit their lines (rain on a window, mountains, the lake, envelopes). New names added in this batch: Gedalya, Ariel, Yisroel, Shaul, Yoel, Tuvia; Avrumi, Rabbi Feldman and Reb Akiva come from the fixed passages only.
+Checks after the fixes: gate 0 for this unit; untaught 0; all five mastered at 1366x768 and 390x844, 0 page errors; the four card-in-box screens (.22 compare chart, .23 storymap, .24 mountain, .25 storymap) hand-played right.
+
+### Batch 4 review round 2 (same reviewer)
+| Point | .21 | .22 | .23 | .24 | .25 |
+|---|---|---|---|---|---|
+| Goal | 4 | 4 | 4 | 4 | 4 |
+| Method | 4 | 4 | 3 | 3 | 4 |
+| Progression | 4 | 4 | 3 | 3 | 4 |
+| Thinking | 3 | 3 | 3 | 3 | 3 |
+| Mistakes | 4 | 4 | 4 | 3 | 4 |
+| Age | 4 | 4 | 4 | 4 | 4 |
+| Taught | 4 | 4 | 3 | 4 | 3 |
+| Correct | 4 | 4 | 3 | 2 → fixed | 3 |
+| Warm | 5 | 5 | 5 | 5 | 5 |
+| Variety | 4 | 4 | 4 | 4 | 4 |
+| Visuals | 3 | 3 | 3 | 2 → fixed | 3 |
+| Fun | 4 | 4 | 3 | 4 | 4 |
+All 15 answers right. Fixed: the .24 mountain has 5 boxes so the kit's peak (box 3) is "Top: bright" (Start: still / Climbing: we build / Top: bright / Down: soft / End: sleepy), played by hand and judged right, picture and judge agree; the .24 label has 3 spots (flames, lake, trees and sky) with "loud all the way" as the extra; the .24 find-and-fix says 'rushed past the period after "gray."'; the .23 timeline (memory, rule four not on screen) is gone: Try it is findall → combine (rule three and its reason, a breath before "because") → voice → storymap, and the voice help says "A lost boy must act right away."; the read-aloud screens of .21, .22, .23 and .25 have no photo now (a short story line instead), so the lines sit on screen at 1366 (order G4-READ.FLU-11 withdrawn); the .25 storymap panel quotes the letter's own lines and the .24 mountain panel quotes the poem's voice words; cards no longer repeat their box ("Eager, can't wait", "Bright and cheerful"; "Bright and friendly, the talk is done" moved to the .23 storymap's why).
+Checks: gate 0 for this unit; untaught 0; all five mastered at both sizes, 0 page errors; the four card-in-box screens hand-played right; every sheet looked at, .23 included.
+
+### Batch 4 review round 3 (the last, same reviewer)
+| Point | .21 | .22 | .23 | .24 | .25 |
+|---|---|---|---|---|---|
+| Goal | 4 | 4 | 4 | 4 | 4 |
+| Method | 4 | 4 | 3 | 3 | 4 |
+| Progression | 4 | 4 | 3 | 3 | 4 |
+| Thinking | 3 | 3 | 3 | 2 → fixed | 3 |
+| Mistakes | 4 | 3 | 4 | 3 | 4 |
+| Age | 4 | 4 | 3 | 4 | 4 |
+| Taught | 4 | 4 | 4 | 4 | 3 |
+| Correct | 2 → fixed | 2 → fixed | 4 | 2 → fixed | 3 |
+| Warm | 5 | 5 | 5 | 5 | 5 |
+| Variety | 4 | 4 | 4 | 4 | 4 |
+| Visuals | 3 | 3 | 3 | 3 | 3 |
+| Fun | 4 | 4 | 3 | 4 | 4 |
+All 15 answers right; the mountain picture and judge agree. Fixed: the .24 label has 2 spots (flames, lake) with the extras "loud all the way" and "fast and bouncy" (two soft labels fitted two spots); the .24 mountain boxes are named by voice only and the panel is a voice prompt that quotes no card (hand-played right again); the .21 bar "After CRASH" is "Next flash" and the panel ends "The next flash: three. Then five, then seven." (the poem: "three, five, then seven"); the .22 edit panel shows the rebbe's real message, so the note can be compared with it; the .25 storymap help asks "Scared fits a scary moment. Is anything in this letter scary?"; the .24 findall story says Yoel read the whole poem (its two right moves come from the middle); the 15-word sentences (.23 combine story, .24 findall story) are split; the .24 read-aloud photo is gone, as in the other four.
+
+## Batch 5 (.26-.29), as built
+"Read It 3 Times", pieces 16-19 (`texts/C45/C45.FL4.16`-`.19`), the last four lessons of the unit. Every lesson keeps batch 4's rules: the reader card worded differently and followed by a different hands-on step (storymap, dictation, parts, voice); read-aloud screens quote one continuous run of the piece (numbers as words: the voice kind cannot read digits) and carry no photo; a reader's real mistake to find and fix in Try it 1-3; at most 2 card-in-a-slot screens; new names Meir, Shimon, Nachum, Kalman.
+| Id | Piece and skill | Style | Hook | Learn | Try it (first → last) | Real making |
+|---|---|---|---|---|---|---|
+| .26 | Twelve Seconds (play): the narrator steady, the climb building, the characters excited | levels | fact, no buttons (the 1903 flight photo) | read · storymap (a voice for each speaker) | dictation (the narrator's climb in scoops) → findall (Meir shouted every line; each line shows its speaker) → voice ("Go, go, go!" to "It's really flying!", 21 words) | storymap, dictation |
+| .27 | If I Could Fly (poem): dreamy, faster in the wind, slow and soft to land | build | riddle, 3 buttons: "the first tiny light in the dusk sky" (The sun / A kite / The evening star) | read · dictation (the landing line, its commas as soft pauses) | organizer mountain (Start: dreamy / Rising: faster / Top: quick, strong / Down: slowing / End: soft and still) → edit (Shimon's reading notes: "Too fast!": calm → faster, Landing: louder → softer; "Start: soft and dreamy" is right) → voice ("Too fast!" to the landing, 28 words) | dictation, organizer |
+| .28 | Fourteen Years (history talk): years in two parts, names clear, a stop at the big moment | teachback | mystery, no buttons (Brooklyn Bridge photo) | read · parts (in + struct + ion) | edit (Nachum read "John Robbing", "May two-four", "one-eight-eight-three") → voice ("He led twenty-one elephants" to "It held.", 24 words) → organizer compare ("Was it really strong enough?" / "It held.": how it ends, why) | parts, organizer |
+| .29 | Bridges (poem): a soft beat, each bridge painted by the voice | discover | notice, no buttons (the stone arch photo: "What holds the heavy road up?") | read · label the arch photo (one round arch, heavy stones; extras cables, a simple beam) | findall (Kalman: some bridges lost their picture; three wrong moves, two right) → organizer compare (log, arch, long bridge × picture word, voice) → voice (the stone-arch stanza, the big moment) | label, organizer |
+Unit checks for the batch: hook kinds fact → riddle → mystery → notice, buttons only in .27 (never two in a row); styles levels, build, teachback, discover (after .25 workshop); first Try it kinds dictation, organizer, edit, findall (after .25 storymap); voice last in .26, .27 and .29 and in the middle of .28; dictation in .26 and .27 only; no Who's right, no combine, no "someone copies it" edit.
+- **Check-question fix:** `.27` q1 ("Which word is said twice?", not fluency) is now "Find the second line of the sled poem. How should it sound?" (Slow and steady / Faster and louder / Go up, like asking a question) in `src/CoreDataC45H5.html`; the rebbe's answer key there says so.
+- **Which check question each part teaches.** .26: the narrator plain and steady (storymap, findall why, done), Calm and careful, giving advice (storymap: Orville's camera advice), climbing words build up (dictation why, voice). .27: the words tell the pace, "slow and steady" (edit notes), faster and louder (voice, mountain top), slow down and soften (learn dictation, edit, done). .28: years in two parts (edit, voice), a question to the crowd goes up and a short last sentence lands with a stop (compare chart). .29: light and friendly (findall right move), heavy words make a heavy voice (timeline why, label tell), the sing-song mistake (findall why).
+- **Pictures:** the openings are library photos (first-airplane-flight-1903, crescent-moon-twilight-trees, brooklyn-bridge-stone-tower, s-u08-roman-stone-road); better scenes are ordered as G4-READ.FLU-11 to -14 in `docs/art-orders/QUEUE.md`.
+
+
+### Batch 5 review (one fresh reviewer, master prompt 4.6) and the bored-boy test
+Taken over at 02:10Z on 2026-12-01 from the earlier owner (quiet since 23:29). All 12 check answers right. First pass scores: .27 correct 1 (the riddle: the photo shows the moon, "The moon" a wrong button, the clue "I shine at dusk" fits it), .27 progression and taught-then-asked 2 (the read-aloud came before the pace map), .29 progression, thinking, mistakes, correct, visuals and variety 2 (no real big moment; a findall that contradicted itself; a timeline used as a sort). Read-aloud blocks of 31-40 words in .26, .27 and .28 (limit 30).
+Fixed: .27 riddle "I am the first tiny light in the dusk sky" (fits the photo and the ordered painting) (The sun / A kite / The evening star); .27 Try it mountain → edit → voice (the mountain first so .27 and .28 do not both open with an edit), the voice from "Too fast!" (28 words), the edit's right note "Start: soft and dreamy." with the poem's first line in the panel, "Rising: faster"; .27 check Q1 answer "Calm and even, one step at a time" (it was the poem's own words "Slow and steady"; rebbe's key updated in src/CoreDataC45H5.html); .26 voice from "Go, go, go!" with the speaker switches in the story, the findall lines carry their speakers; .28 voice from "He led twenty-one elephants" (24 words), parts in + struct + ion, 🔭 for 📅 (the emoji showed a wrong date), compare "why" cards that do not answer themselves; .29 hook a no-button notice with the arch in view, learn 2 the label, Try it findall (no contradiction) → compare chart of the three bridges → the stone-arch stanza read aloud as the big moment.
+Fix check (same reviewer): every item yes, no new wrong answer. Scores after the fixes:
+| Point | .26 | .27 | .28 | .29 |
+|---|---|---|---|---|
+| Goal | 4 | 4 | 5 | 4 |
+| Method | 4 | 3 | 4 | 4 |
+| Progression | 4 | 4 | 4 | 4 |
+| Thinking | 3 | 3 | 4 | 3 |
+| Mistakes | 4 | 3 | 5 | 4 |
+| Age and words | 3 | 3 | 3 | 4 |
+| Taught then asked | 4 | 4 | 4 | 3 |
+| Correct | 4 | 4 | 4 | 4 |
+| Warm | 4 | 4 | 4 | 4 |
+| Variety and making | 3 | 3 | 3 | 3 |
+| Visuals | 4 | 3 | 4 | 4 |
+| Simple | 4 | 3 | 4 | 3 |
+| Fun | 3 | 3 | 4 | 3 |
+What stays at 3, and why: words (Grade 4 boys meet propellers, narrator, Roebling, Chesapeake: names from the fixed passages); variety (every "Read It 3 Times" lesson keeps the same frame: the Reader, one skill, a read-aloud; .28 and .29 both have a compare chart, .27's mountain is close to .24's); simple (at 1366x768 the mountain and charts need a short scroll, a kit layout). Bored-boy list: the same lesson skeleton across 14 pieces; Show me is always three "How should it sound?" rows (fixed check lists in src/CoreDataC45*.html); edit with "Your fixes" in .19, .22, .25, .27, .28. Fixed in this batch: no "someone copies it" edit; voice now the last Try it where it is the big moment.
+Checks: played as a TEST boy at 1366x768 and 390x844, all four mastered, 0 page errors; sheets looked at.

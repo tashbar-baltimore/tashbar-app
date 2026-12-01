@@ -20,7 +20,7 @@ html,body{ margin:0; min-height:100%; color:#fff; font-family:system-ui,-apple-s
 h1{ margin:10px 16px 4px; text-align:center; font-family:var(--serif); font-weight:600; font-size:clamp(26px,3.4vw,38px); }
 .sub{ margin:0 16px 22px; text-align:center; color:rgba(255,255,255,.72); font-size:15px; }
 .rule{ width:64px; height:3px; margin:0 auto 22px; border-radius:2px; background:linear-gradient(90deg,var(--maroon),var(--emerald),var(--blue),var(--gold2)); }
-.choices{ display:grid; grid-template-columns:repeat(3,minmax(0,300px)); gap:22px; justify-content:center; padding:0 16px 32px; }
+.choices{ display:grid; grid-template-columns:repeat(4,minmax(0,260px)); gap:22px; justify-content:center; padding:0 16px 32px; }
 .choice{ appearance:none; border:0; padding:0; cursor:pointer; text-align:left; color:#fff; border-radius:18px; overflow:hidden; background:var(--c);
   box-shadow:0 10px 30px rgba(10,0,25,.35), inset 0 0 0 1px rgba(246,227,176,.35); display:flex; flex-direction:column; transition:transform .25s ease, box-shadow .25s ease; }
 .choice:hover{ transform:translateY(-4px); box-shadow:0 16px 36px rgba(10,0,25,.45), inset 0 0 0 1.5px var(--gold2); }
@@ -33,6 +33,7 @@ h1{ margin:10px 16px 4px; text-align:center; font-family:var(--serif); font-weig
 .choice b{ font-family:var(--serif); font-size:26px; font-weight:600; }
 .choice b[lang="he"]{ font-size:30px; }
 .choice span{ font-size:14px; color:rgba(255,255,255,.82); }
+@media (max-width:1150px){ .choices{ grid-template-columns:repeat(2,minmax(0,300px)); } }
 @media (max-width:760px){ .choices{ grid-template-columns:minmax(0,420px); gap:14px; } .choice{ flex-direction:row; } .choice .pic{ aspect-ratio:auto; width:42%; min-height:120px; border-bottom:0; border-right:3px solid var(--gold2); }
   .choice b{ font-size:22px; } }
 @media (prefers-reduced-motion: reduce){ .choice{ transition:none } }
@@ -48,6 +49,8 @@ h1{ margin:10px 16px 4px; text-align:center; font-family:var(--serif); font-weig
     <div class="txt"><b lang="he" dir="rtl">חומש</b><span>Chumash Lab</span></div></button>
   <button class="choice" data-go="yedios" style="--c:var(--blue)"><div class="pic" style="background-image:url(/pics/keser-place-yomtov.webp)"></div>
     <div class="txt"><b lang="he" dir="rtl">ידיעות כלליות</b><span id="yediosSoon">Lessons coming soon</span></div></button>
+  <button class="choice" data-go="gematria" style="--c:var(--keser2)"><div class="pic" style="background-image:url(/pics/keser-place-gematria.webp)"></div>
+    <div class="txt"><b lang="he" dir="rtl">גימטריא</b><span>Gematria Lab</span></div></button>
   <button class="choice" data-go="timeline" style="--c:var(--emerald)"><div class="pic" style="background-image:url(/pics/keser-place-timeline-path.webp)"></div>
     <div class="txt"><b>Timeline</b><span>Which came first?</span></div></button>
 </div>

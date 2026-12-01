@@ -103,7 +103,7 @@ async function page(pg, rep) {
       await pg.setViewportSize(vp);
       return pg.evaluate(async ([proof, wrong]) => {
         const out = { steps: [] }, Q = s => document.querySelector(s), tick = () => new Promise(r => setTimeout(r, 60));
-        const look = async name => { await new Promise(r => setTimeout(r, 380)); const el = Q('#crd'); const mains = el.querySelectorAll('.tlk-main').length, all = [...el.querySelectorAll('button')];
+        const look = async name => { await new Promise(r => setTimeout(r, 380)); for (let w = 0; w < 30 && document.getAnimations && document.getAnimations().some(a => a.playState === 'running' && isFinite((a.effect && a.effect.getComputedTiming().endTime) || 0)); w++) await new Promise(r => setTimeout(r, 100));   /* issue #680: measure after the page slide has finished (finite animations only, up to 3 s) */ const el = Q('#crd'); const mains = el.querySelectorAll('.tlk-main').length, all = [...el.querySelectorAll('button')];
           out.steps.push({ name, mains, ownButtons: all.filter(b => !b.classList.contains('tlk')).length, wide: el.scrollWidth > innerWidth + 1 || (Q('#crd .crd-main') && Q('#crd .crd-main').scrollWidth > innerWidth + 1), exitTL: !!el.querySelector('.tlk-home.tlk-at-tl,.tlk-x.tlk-at-tl') }); };
         if (!A.st) A.st = loadStudent({ id: 'TEST-01', name: 'Test Kid' });   /* the Reader keeps his page in his own state */
         try { if (A.st) delete (A.st.reads || {})['ZZTEST.KEY.01']; } catch (e) {}
@@ -190,6 +190,8 @@ async function page(pg, rep) {
     if (!u.bad.length) oks.push('TLCORE.upgrade: an existing skill gets a One Bite lesson with its questions untouched; a skill with no lesson, and a second upgrade, are refused and named');
   }
   try { const rk = await require('./corereadkinds.js')(pg); rk.fails.forEach(f => fails.push(f)); rk.oks.forEach(o => oks.push(o)); } catch (e) { fail('read and proof kinds crashed: ' + String(e).slice(0, 200)); }
+  try { const cs = await require('./calmshow.js')(pg); cs.fails.forEach(f => fails.push(f)); cs.oks.forEach(o => oks.push(o)); } catch (e) { fail('Calm celebrations crashed: ' + String(e).slice(0, 200)); }
+  try { const hf = await require('./howfold.js')(pg); hf.fails.forEach(f => fails.push(f)); hf.oks.forEach(o => oks.push(o)); } catch (e) { fail('Phone How to do it fold crashed: ' + String(e).slice(0, 200)); }
   if (!fails.length) oks.push('core skills (page): ' + got.mine.length + ' core lesson(s) loaded, no clash' + (notYet.length ? '; listed, no lesson yet (hidden from boys): ' + notYet.length : ''));
   return { fails, oks };
 }

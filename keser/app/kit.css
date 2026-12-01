@@ -58,3 +58,13 @@
   background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(246,227,176,.5); }
 .k-field::placeholder{ color:rgba(255,255,255,.6); font-weight:500; }
 .k-field:focus{ outline:none; box-shadow:inset 0 0 0 2px var(--gold1), 0 0 14px rgba(246,227,176,.35); }
+/* a small jeweled chip button (her gems in her world, M. Heinemann 2026-11-30) */
+.k-chip{ appearance:none; cursor:pointer; display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 14px 0 10px; border-radius:999px; border:1px solid rgba(255,241,184,.55);
+  font:800 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:#fff; background:rgba(42,22,80,.75); box-shadow:0 6px 18px rgba(10,0,25,.35); -webkit-tap-highlight-color:transparent; }
+.k-chip:hover{ background:rgba(75,42,133,.85); }
+.k-chip:focus-visible{ outline:2px solid var(--gold1); outline-offset:3px; }
+.k-gem{ width:18px; height:18px; flex:none; display:inline-block; clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);
+  background:linear-gradient(135deg,#fff 0 12%,#C9A6FF 22%,#7A44AA 55%,#3A1660 100%); filter:drop-shadow(0 0 4px rgba(201,166,255,.8)); }
+
+/* "hidden" always hides, even on a kit button with its own display (the gem counter, House Points and Sign out show only for a signed-in girl) */
+[hidden]{ display:none !important; }

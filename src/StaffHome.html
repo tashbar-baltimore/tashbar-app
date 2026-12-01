@@ -11,7 +11,8 @@
      and one quiet "More about him" link to a list page with everything else, one row per job (HoS 2026-11-21 simplify step 4). The old
      card is no longer a place anyone lands: each row opens only its own part of it. Every boy name, Open button, search result and grid name opens it. Each
      action opens the tool that already does it (same screens, same server calls); when that tool closes, his card comes back.
-   - Home = greeting, search, and ONE "Needs me today" list (also on Today). One "Start a class lesson". A tool you cannot use is not shown.
+   - ONE TODAY (HoS 2026-12-01, D7 item 1: "merge Home and Today"): greeting, search, three big buttons (Start a class lesson, Assign work,
+     My classes), "Needs me today", the class right now with a card per boy, then My day. There is no separate Home. A tool you cannot use is not shown.
    - Pages that used to leave the portal (sign-off, canteen, Pathfinder report, written work, lesson preview) open inside it in a full-screen
      frame with a "Back to the staff portal" bar. One "Show: my class" choice for Students, Today and Reports (the staff screen's own groups).
    No double slash in this file. */
@@ -301,11 +302,11 @@ var A={
  canteen:['🍎','Canteen & menu','The canteen kiosk and its menu.','a.tb[href*="canteen=1"]'],
  music:['🎵','Music for everyone','Turn the boys’ music on or off for the whole school.','[data-act=music]','app']
 };
-var AREAS=[['home','🏠','Home'],['students','🧑‍🎓','Students'],['today','📅','Today'],['curriculum','🌳','Teach'],['reports','📊','Reports'],['school','🏫','School']];
+var AREAS=[['today','📅','Today'],['students','🧑‍🎓','Students'],['curriculum','🌳','Teach'],['reports','📊','Reports'],['school','🏫','School']];
 var PAGE={
- curriculum:{t:'What we teach',lead:'Every skill we teach, by subject and grade, and where your boys are.',more:['lib','dept','myles','cmap','lk','map']}
+ curriculum:{t:'Teach',lead:'Find what to teach, see where your boys are, and give it to them.',more:['lib','dept','myles','cmap','lk','map']}
 };
-var S={area:'home', from:'home'};
+var S={area:'today', from:'today'};
 function body(){ return document.body; }
 function setMode(page,feat){ body().classList.toggle('sh-page',!!page); body().classList.toggle('sh-feat',!!feat); }
 function slot(){ var bar=q('#slBar'), f=q('#sh-find'); if(bar&&f&&bar.parentNode!==f) f.appendChild(bar); }
@@ -323,23 +324,28 @@ setInterval(function(){ document.querySelectorAll('#sh-page [data-sh=do][data-k]
 
 /* HoS 2026-11-20: "simple where everything is ... simple what everything means, next steps". Home: 3 steps, then where each area is and what it is for. */
 /* Esti 2026-11-29 ("make the staff page simpler and easier to use"): the home is a search, three big buttons and at most 3 to-dos */
-function bigHTML(){ return '<div class="sh-big">'+['start','yc','lib'].map(function(k){ var a=A[k], nm=k==='yc'?'My classes & buckets':k==='lib'?'Assign work':a[1]; return '<button type="button" data-sh="do" data-k="'+k+'"'+hid(k)+'><i aria-hidden="true">'+(k==='start'?'▶':a[0])+'</i><b>'+E(nm)+'</b></button>'; }).join('')+'</div>'; }
+/* HoS 2026-12-01 (D7 item 1): ONE Today with three big buttons: Start a class lesson, Assign work, My classes. Each opens one place, the same
+   place as every other button with that name: Assign work = Your Classes & Bucket (where a teacher picks the lessons and the boys and saves;
+   Teach's Assign work and each skill's Assign open it too), My classes = the class lists. The Library keeps its own name on Teach. */
+function bigHTML(){ return '<div class="sh-big">'+['start','yc','mycls'].map(function(k){ var a=A[k], nm=k==='yc'?'Assign work':k==='mycls'?'My classes':a[1]; return '<button type="button" data-sh="do" data-k="'+k+'"'+hid(k)+'><i aria-hidden="true">'+(k==='start'?'▶':a[0])+'</i><b>'+E(nm)+'</b></button>'; }).join('')+'</div>'; }
 function howHTML(){ return '<div class="sh-how"><span><b>1</b> Find a boy: his card has every action</span><span><b>2</b> Work down “Needs me today”</span><span><b>3</b> Teaching a class? 📅 Today → Start a class lesson</span></div>'; }
 var WHERE=[['students','🧑‍🎓','Students','Find a boy and set his level.'],['today','📅','Today','Who is working and who is stuck. Start a class lesson, or set your afternoon classes.'],['curriculum','🌳','What we teach','Every skill K–8: built or coming, and where the boys are.'],['reports','📊','Reports','Who is growing and who is slipping.'],['school','🏫','School','Store, canteen and accounts.']];
 function toolList(title,keys){ var k=(keys||[]).filter(function(x){ return !!A[x]; }); if(!k.length) return ''; return '<h3 class="sh-tl">'+E(title)+'</h3><div class="sh-tlist">'+k.map(function(x){ var a=A[x]; return '<button type="button" data-sh="do" data-k="'+x+'"'+hid(x)+'><i>'+a[0]+'</i><span><b>'+E(a[1])+'</b><small>'+E(a[2])+'</small></span><em>›</em></button>'; }).join('')+'</div>'; }
 function whereHTML(){ return '<h3 class="sh-wh">Where everything is</h3><div class="sh-where">'+WHERE.map(function(w){ return '<button type="button" data-sh="area" data-v="'+w[0]+'"><span class="i">'+w[1]+'</span><span class="t"><b>'+w[2]+'</b><small>'+w[3]+'</small></span><span class="go">Open ›</span></button>'; }).join('')+'</div>'; }
 function draw(){ top(); var p=q('#sh-page'); if(!p) return; var bar=q('#slBar'); if(bar&&p.contains(bar)) body().appendChild(bar);   /* keep the search bar: a redraw must not throw it away */
   setMode(true,false); var h='';
-  if(S.area==='home'){
-    h+='<div class="hello">'+E(hello())+'</div><h1>Today’s to-do</h1><div id="sh-find"></div>'+bigHTML()+'<div id="sh-hub">'+hubHTML()+'</div>'+needsHTML(3);   /* Moshe 2026-11-30: Home as a hub (docs/STAFF-LOOK-PLAN.md); everything that was here stays */
-  } else if(S.area==='students'){ h=studentsHTML();
+  if(S.area==='students'){ h=studentsHTML();
   } else if(S.area==='today'){ h=todayHTML();
   } else if(S.area==='reports'){ h=reportHTML();
   } else if(S.area==='school'){ h=schoolHTML();
   } else if(S.area==='curriculum'&&window.TEACH){ var P0=PAGE.curriculum;   /* HoS 2026-11-21 simplify step 5: ONE view (StaffTeach.html) + See what the kids see; the other tools are a plain list under it */
-    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+btn('see','shb')+'</div></div>'+window.TEACH.html()+toolList('Other curriculum tools',P0.more);
+    /* Moshe 2026-12-01 (Teach redo, mock-up v1): Assign work, Library and "Play any lesson as a boy" on top; the old tool list becomes three side boxes (Lessons, Maps, Departments), every tool kept */
+    var tb=function(k,t){ return A[k]?'<button type="button" class="shb" data-sh="do" data-k="'+k+'"'+hid(k)+'>'+E(t)+'</button>':''; };
+    var box=function(t,p,ks){ var l=toolList('',ks); return l?'<div class="wt-card"><h3>'+E(t)+'</h3><p>'+E(p)+'</p>'+l.replace(/^<h3 class="sh-tl"><\/h3>/,'')+'</div>':''; };
+    h+='<div class="st-head"><div><h1>'+E(P0.t)+'</h1><p class="lead" style="margin:0">'+E(P0.lead)+'</p></div><div class="st-acts">'+tb('yc','Assign work')+tb('lib','Library')+tb('see','Play any lesson as a boy')+'</div></div>'
+      +window.TEACH.html(box('Lessons','Find, write and give out lessons.',['lib','myles'])+box('Maps','The whole curriculum at a glance.',['map','cmap','lk'])+box('Departments','For department heads.',['dept']));
   } else { var P=PAGE.curriculum; h+='<h1>'+E(P.t)+'</h1><p class="lead">'+E(P.lead)+'</p>'+toolList('Curriculum tools',['see','tree'].concat(P.more)); }   /* only if StaffTeach.html did not load */
-  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='home'||S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='home'||S.area==='today') loadNeeds(false); if(S.area==='home'||S.area==='today') loadHub(false); if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
+  p.innerHTML=h; if(S.area==='curriculum'&&window.TEACH) try{ window.TEACH.mount(); }catch(x){} slot(); window.scrollTo(0,0); if(S0().boys&&(S.area==='students'||S.area==='today'||S.area==='curriculum'||S.area==='reports')) loadKM(false);   /* the Kodesh map only once the boys are loaded */ if(S.area==='today'){ loadNeeds(false); loadHub(false); } if(S.area==='today') loadToday(); if(S.area==='reports') loadReport(); if(S.area==='students') loadRoster(true); else { var sb=q('#sh-selbar'); if(sb) sb.remove(); } }
 function num(sel){ var e=q(sel); if(!e) return 0; var m=String(e.textContent||'').match(/(\d+)/g); return m?Number(m[m.length-1]):0; }
 
 /* ================= MY CLASS: one "Show" choice for Students, Today and Reports. It is the staff screen's own class/group choice
@@ -363,7 +369,7 @@ var ND={rv:null,rep:null,store:null,at:0,busy:false};
 function loadNeeds(force){ var t=tok(); if(!t||ND.busy||(!force&&ND.at&&Date.now()-ND.at<300000)) return; if(!ND.at&&!force&&!ND.ready) return; ND.busy=true;
   Promise.all([srv('sgReviewAll',[t]).catch(function(){ return null; }),srv('sgReports',[t]).catch(function(){ return null; }),srv('stStaffOrders',[t]).catch(function(){ return null; })])
    .then(function(r){ ND.rv=r[0]; ND.rep=r[1]; ND.store=r[2]; ND.at=Date.now(); ND.busy=false; redrawNeeds(); }); }
-setTimeout(function(){ ND.ready=true; if(S.area==='home'||S.area==='today') loadNeeds(true); },6000);
+setTimeout(function(){ ND.ready=true; if(S.area==='today') loadNeeds(true); },6000);
 function SS(){ try{ return (new Function('try{ return S; }catch(e){ return null; }'))()||{}; }catch(e){ return {}; } }
 function nowData(){ var s=SS(); return s&&s.now||null; }
 function todayData(){ try{ return window.SPX&&window.SPX.SP&&window.SPX.SP.today||null; }catch(e){ return null; } }
@@ -376,7 +382,7 @@ function needRows(){ var r=[], boys=realBoys().filter(function(b){ return inG(b.
   var N=nowData(), urg=((N&&N.list)||[]).filter(function(x){ return x.kind!=='idle'&&inG(x.sid); });
   urg.slice(0,6).forEach(function(x){ var w=NOWW[x.kind]||['❗',x.kind,function(){ return ''; }];
     r.push({hot:1,ic:w[0],t:nmBtn(x.sid,x.name)+' · '+E(w[1]),s:E(w[2](x.n))+(x.skill?' on “'+E(skName(x.skill))+'”':'')+(x.at?' · '+E(ago(x.at)):''),go:'Open his card',act:'data-shb="'+E(x.sid)+'"'}); });
-  if(urg.length>6) r.push({hot:1,ic:'🆘',t:(urg.length-6)+' more boys need help right now',s:'Every one of them is in Today.',go:'Open Today',act:'data-sh="area" data-v="today"'});
+  if(urg.length>6) r.push({hot:1,ic:'🆘',t:(urg.length-6)+' more boys need help right now',s:'Every one of them is in the class list below.',go:'See who',act:'data-sh="needf"'});
   var RD=spd('ready'); if(RD&&RD.ready){ var by={}; RD.ready.filter(function(x){ return inG(x.sid); }).forEach(function(x){ by[x.sid]=by[x.sid]||{id:x.sid,name:x.name}; }); var L=Object.keys(by).map(function(k){ return by[k]; });
     if(L.length) r.push({ic:'🎓',t:L.length+(L.length===1?' boy is':' boys are')+' ready for a level bechina',s:names(L)+' finished a whole Kodesh level in the app.',go:'Give the bechina',q:'Bechina: the rebbe’s own test on a whole Kodesh level, given in person.',act:'data-sh="do" data-k="ready"'}); }
   var DK=spd('desk'); if(DK&&DK.picks){ var P=DK.picks.filter(function(p){ return !p.done&&inG(p.sid); });
@@ -391,11 +397,10 @@ function needRows(){ var r=[], boys=realBoys().filter(function(b){ return inG(b.
   var rp=ND.rep&&ND.rep.reports?ND.rep.reports.length:0; if(rp) r.push({ic:'🚩',t:rp+' problem report'+(rp===1?'':'s')+' about a lesson',s:'A boy or a teacher said a question looks wrong. Check it, then mark it fixed.',go:'See the reports',act:'data-sh="do" data-k="rep"'});
   var nl=boys.filter(function(b){ var C=cellsOf(b.id); return !(C.MATH&&C.MATH.level)&&!(C.READ&&C.READ.level); });
   if(nl.length) r.push({ic:'🎯',t:nl.length+(nl.length===1?' boy has':' boys have')+' no level yet',s:names(nl)+' · until he has a Math or Reading level, the app cannot pick his lessons.',go:'Set levels',act:'data-sh="do" data-k="nolevel"'});
-  var T=todayData(); if(T&&T.boys){ var tI={}; T.boys.forEach(function(x){ tI[x.id]=x; }); var idle=boys.filter(function(b){ var t=tI[b.id]; return !t||!((t.answers||0)+(t.kAnswers||0)); });
-    if(idle.length) r.push({ic:'💤',t:idle.length+(idle.length===1?' boy has':' boys have')+' not worked today',s:names(idle)+' · a nudge may help.',go:'See who',act:'data-sh="idle"'}); }
+  /* boys who have not worked today: no row here any more (D7 item 1); Today's own numbers and its "Not started" filter show them */
   return r; }
 function needsHTML(max){ var r=needRows(), known=!!S0().boys, g=grpLabel(), more=max&&r.length>max?r.length-max:0; if(max) r=r.slice(0,max);
-  return '<div id="sh-needs"><h2>👉 Needs me today'+(g?' <small>· '+E(g)+'</small>':'')+'</h2>'+(r.length?r.map(function(x){ return '<div class="nd'+(x.hot?' hot':'')+'"><i>'+x.ic+'</i><span><b>'+x.t+'</b><small>'+x.s+'</small>'+(x.q?'<small class="sh-q"><b>?</b> '+E(x.q)+'</small>':'')+'</span><button type="button" class="go" '+x.act+'>'+E(x.go)+' →</button></div>'; }).join('')+(more?'<div class="nd-more"><button type="button" data-sh="area" data-v="today">'+more+' more on Today →</button></div>':'')
+  return '<div id="sh-needs"><h2>👉 Needs me today'+(g?' <small>· '+E(g)+'</small>':'')+'</h2>'+(r.length?r.map(function(x){ return '<div class="nd'+(x.hot?' hot':'')+'"><i>'+x.ic+'</i><span><b>'+x.t+'</b><small>'+x.s+'</small>'+(x.q?'<small class="sh-q"><b>?</b> '+E(x.q)+'</small>':'')+'</span><button type="button" class="go" '+x.act+'>'+E(x.go)+' →</button></div>'; }).join('')+(more?'<div class="nd-more"><button type="button" data-sh="ndall">Show '+more+' more →</button></div>':'')
     :(known?'<div class="okk">✅ All caught up. Nothing needs you right now.</div>':'<div class="nd"><i>⏳</i><span><b>Loading the boys…</b><small>This takes a few seconds.</small></span></div>'))+'</div>'; }
 /* ================= HOME AS A HUB (Moshe 2026-11-30, mock-up approved): "At a glance" (a card per tab with a live number), "My day"
    (his classes, their times, what is assigned), and Messages / To check / Wins this week / Coming up. Only adds; every button that
@@ -409,22 +414,11 @@ function hCard(area,title,n,small,tags){ return '<button type="button" class="hu
 function hRow(left,mid,btn){ return '<div class="hub-r">'+(left!==''?'<span class="hub-l">'+(left||'')+'</span>':'')+'<span class="hub-m">'+mid+'</span>'+(btn||'')+'</div>'; }
 function hBtn(k,t){ return A[k]&&avail(k)?'<button type="button" data-sh="do" data-k="'+k+'">'+E(t)+'</button>':''; }
 function h12(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); if(!m) return ''; return (((+m[1]+11)%12)+1)+':'+m[2]; }
-function hubHTML(){ var boys=realBoys().filter(function(b){ return inG(b.id); }), n=boys.length, now=Date.now();
-  var T={}, X=todayData(); ((X&&X.boys)||[]).forEach(function(x){ T[x.id]=x; });
-  var N=nowData(), stuck=((N&&N.list)||[]).filter(function(x){ return x.kind!=='idle'&&inG(x.sid); }).length;
-  var working=boys.filter(function(b){ var t=T[b.id]; return t&&t.last&&now-t.last<10*60000; }).length;
-  var nl=boys.filter(function(b){ var C=cellsOf(b.id); return !(C.MATH&&C.MATH.level)&&!(C.READ&&C.READ.level); }).length;
-  var Y=HUB.yc, cls=(Y&&Y.classes)||[], aft=cls.filter(function(c){ return c.period; }), dayOn=Y&&Y.settings&&(Y.settings.days||[]).indexOf(Y.dow)>=0;
+function hubHTML(){
+  var Y=HUB.yc, cls=(Y&&Y.classes)||[], dayOn=Y&&Y.settings&&(Y.settings.days||[]).indexOf(Y.dow)>=0;
   var asgToday=function(c){ return (c.assigned||[]).filter(function(a){ return a.date===Y.today; }); };
-  var withWork=aft.filter(function(c){ return asgToday(c).length; }).length;
-  var R=HUB.rp, rb=((R&&R.boys)||[]).filter(function(b){ return inG(b.id); }), steps=0, still=0; rb.forEach(function(b){ steps+=b.steps.length; if(!b.steps.length) still++; });
-  var store=num('#app [data-sy=open] .n')||(ND.store&&ND.store.waiting?ND.store.waiting.length:0), gr=num('#giBtn b');
-  var h='<h3 class="hub-k">At a glance</h3><div class="hub-cards">'
-   +hCard('today','Today',X?working+' <small>of '+n+' working</small>':'…','',(X?hTag('blue',working+' working now'):'')+(stuck?hTag('red',stuck+' need help'):''))
-   +hCard('students','Students',S0().boys?nl:'…','boys with no level yet',nl?hTag('yellow','Waiting on you'):hTag('green','Every boy has a level'))
-   +hCard('curriculum','Teach',Y?withWork+' <small>of '+aft.length+'</small>':'…','afternoon classes with work today',Y&&aft.length>withWork&&dayOn?hTag('yellow',(aft.length-withWork)+' nothing assigned'):'')
-   +hCard('reports','Reports',R?steps:'…','steps climbed this week',R&&still?hTag('gray',still+' not moving'):'')
-   +(avail('store')||avail('staff')?hCard('school','School',store+gr,'store orders and grades to confirm',store+gr?hTag('yellow','Waiting on you'):''):'')+'</div>';
+  var R=HUB.rp, rb=((R&&R.boys)||[]).filter(function(b){ return inG(b.id); });
+  /* "At a glance" (a card per tab) is gone (D7 item 1): each tab is in the top bar once, and Today's own numbers are on this page */
   /* My day */
   var md=''; if(!Y) md='<p class="hub-e">Loading your classes…</p>'; else if(!cls.length) md='<p class="hub-e">You have no classes yet.</p>'+hBtn('mycls','Make a class');
   else { var P=(Y.settings&&Y.settings.periods)||{}, order={T1:1,T2:2,'':3};
@@ -434,18 +428,16 @@ function hubHTML(){ var boys=realBoys().filter(function(b){ return inG(b.id); })
       return hRow(c.period&&from?E(h12(from)+'–'+h12(to)):null,' <b>'+E(c.name)+'</b> <span class="hub-s">· '+c.sids.length+' boy'+(c.sids.length===1?'':'s')+'</span><br>'+st,c.period&&dayOn&&!a.length?hBtn('yc','Assign work'):''); }).join('');
     var is=P.IS; if(is&&dayOn) md+=hRow(E(h12(is.from)+'–'+h12(is.to)),'<b>Independent Study</b><br><span class="hub-s">Each boy’s own list</span>',hBtn('yc','The lists')); }
   /* Messages, To check, Wins, Coming up */
-  var msgs=num('#app [data-sx=msg] .n'), rp=ND.rep&&ND.rep.reports?ND.rep.reports.length:0, DK=spd('desk'), picks=DK&&DK.picks?DK.picks.filter(function(p){ return !p.done&&inG(p.sid); }).length:0;
-  var side='<h3 class="hub-k">Messages</h3>'+hRow('',msgs?hTag('yellow',msgs+' new')+' <span class="hub-s">from boys or staff</span>':'<span class="hub-s">No new messages.</span>',hBtn('msg','Read'));
-  side+='<h3 class="hub-k">To check</h3>'+hRow('','Writing pieces the boys sent',hBtn('cw','Open'))+(picks?hRow('',hTag('yellow',String(picks))+' picked lessons not done yet',hBtn('picks','See')):'')+(rp?hRow('',hTag('yellow',String(rp))+' problem reports about a lesson',hBtn('rep','See')):'');
+  /* new messages, picked lessons, problem reports and bechinos are rows of "Needs me today" on this page, so they are not repeated here (D7 item 1) */
+  var side='<h3 class="hub-k">To check</h3>'+hRow('','Writing pieces the boys sent',hBtn('cw','Open'));
   var wins=rb.filter(function(b){ return b.steps.length; }).sort(function(a,b){ return b.steps.length-a.steps.length; }).slice(0,3);
   side+='<h3 class="hub-k">Wins this week</h3>'+(R?(wins.length?wins.map(function(b){ return hRow('',hTag('green','Done')+' <button type="button" class="hub-nm" data-shb="'+E(b.id)+'">'+E(b.name)+'</button> <span class="hub-s">climbed '+b.steps.length+' step'+(b.steps.length===1?'':'s')+'</span>'); }).join(''):'<p class="hub-e">No steps climbed yet this week.</p>'):'<p class="hub-e">Loading…</p>');
-  var RD=spd('ready'), ready=RD&&RD.ready?Object.keys(RD.ready.filter(function(x){ return inG(x.sid); }).reduce(function(o,x){ o[x.sid]=1; return o; },{})).length:0;
-  side+='<h3 class="hub-k">Coming up</h3>'+hRow('','This week: the Parsha, the Chumash page and each boy’s week',hBtn('wk','Open'))+(ready?hRow('',hTag('yellow',String(ready))+' ready for a level bechina',hBtn('ready','See')):'');
-  return h+'<div class="hub-g"><div class="hub-b"><h3 class="hub-k">My day</h3>'+md+'</div><div class="hub-b">'+side+'</div></div>'; }
-function redrawHub(){ if(S.area==='today'&&q('#td-body')&&!q('.td-now')&&HUB.yc) drawToday(); var x=q('#sh-hub'); if(!x||S.area!=='home') return; var html=hubHTML(); if(x.innerHTML!==html) x.innerHTML=html; }
-setInterval(function(){ if(S.area==='home'&&!document.hidden){ loadHub(false); redrawHub(); } },60000);
-function redrawNeeds(){ redrawHub(); var n=q('#sh-needs'); if(!n) return; var t=document.createElement('div'); t.innerHTML=needsHTML(S.area==='home'?3:0); if(t.firstChild.innerHTML!==n.innerHTML) n.replaceWith(t.firstChild); }
-setInterval(function(){ if((S.area==='home'||S.area==='today')&&body().classList.contains('sh-page')) redrawNeeds(); },3000);
+  side+='<h3 class="hub-k">Coming up</h3>'+hRow('','This week: the Parsha, the Chumash page and each boy’s week',hBtn('wk','Open'));
+  return '<div class="hub-g"><div class="hub-b"><h3 class="hub-k">My day</h3>'+md+'</div><div class="hub-b">'+side+'</div></div>'; }
+function redrawHub(){ if(S.area==='today'&&q('#td-body')&&!q('.td-now')&&HUB.yc) drawToday(); var x=q('#sh-hub'); if(!x||S.area!=='today') return; var html=hubHTML(); if(x.innerHTML!==html) x.innerHTML=html; }
+setInterval(function(){ if(S.area==='today'&&!document.hidden){ loadHub(false); redrawHub(); } },60000);
+function redrawNeeds(){ redrawHub(); var n=q('#sh-needs'); if(!n) return; var t=document.createElement('div'); t.innerHTML=needsHTML(ND.all?0:3); if(t.firstChild.innerHTML!==n.innerHTML) n.replaceWith(t.firstChild); }
+setInterval(function(){ if(S.area==='today'&&body().classList.contains('sh-page')) redrawNeeds(); },3000);
 function hello(){ var h=new Date().getHours(), nm=''; try{ nm=String(S0().staffName||'').split(' ')[0]; }catch(e){} return (h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(nm?', '+nm:''); }
 function S0(){ try{ return (typeof window.S==='object'&&window.S&&window.S.d)||(new Function('try{ return S&&S.d; }catch(e){ return null; }'))()||{}; }catch(e){ return {}; } }
 
@@ -464,21 +456,59 @@ function loadRoster(force){ if(ST.list&&!force) return drawStudents(); ST.err=''
 function shown(){ var q=ST.q.trim().toLowerCase(); return (ST.list||[]).filter(function(b){ if(q&&String(b.name).toLowerCase().indexOf(q)<0) return false; if(ST.f==='nolevel'&&!noLevel(b)) return false; if(ST.g!=='all'&&String(b.grade)!==ST.g) return false; if(!inG(b.id)) return false; return true; }); }
 function lvChips(b){ var out=[]; LV.forEach(function(x){ var p=b.place&&b.place[x[0]]; if(p&&p.lv>0) out.push('<span title="'+E(x[2])+'">'+x[1]+' '+E(x[2].split(' ')[0].replace(',',''))+' '+p.lv+'</span>'); });
   return noLevel(b)?'<span class="none">No Math or Reading level yet</span>'+out.join(''):out.join(''); }
-function studentsHTML(){ return '<div class="st-head"><div><h1>Students</h1><p class="why">Find a boy and set his level.</p><p class="lead" style="margin:0" id="st-count">Loading the boys…</p></div><div class="st-acts">'+btn('add','shb')+btn('mycls','shb alt')+'</div></div>'
-  +'<div class="st-tools"><input id="st-q" type="search" placeholder="Search by name…" aria-label="Search students" value="'+E(ST.q)+'">'+grpSlot()+'<button type="button" class="chip'+(ST.f==='nolevel'?' on':'')+'" data-st="f" data-v="'+(ST.f==='nolevel'?'all':'nolevel')+'">No level yet<em id="st-nl"></em></button><button type="button" class="chip'+(ST.pick?' on':'')+'" data-st="pickmode">☑ Pick several</button><select id="st-g" aria-label="Grade"><option value="all">All grades</option>'+['0','1','2','3','4','5','6','7','8'].map(function(g){ return '<option value="'+g+'"'+(ST.g===g?' selected':'')+'>'+(g==='0'?'Kindergarten':'Grade '+g)+'</option>'; }).join('')+'</select></div>'
-  +'<div class="st-list" id="st-list"><div class="st-empty">Loading…</div></div>'
-  +'<h3>More for students</h3>'+tilesHTML(['yc','levels']); }
+function studentsHTML(){ return '<div class="st-head"><div><h1>Students</h1><p class="lead sr-lead" style="margin:0" id="st-count">Loading the boys…</p></div><div class="st-acts">'+btn('add','shb')+(A.mycls?'<button type="button" class="shb alt" data-sh="do" data-k="mycls"'+hid('mycls')+'>Edit my classes</button>':'')+'</div></div>'
+  +'<div class="st-tools sr-tools"><input id="st-q" type="search" placeholder="Search by name" aria-label="Search students" value="'+E(ST.q)+'">'+grpSlot()+'<select id="st-g" class="grp" aria-label="Grade"><option value="all">All grades</option>'+['0','1','2','3','4','5','6','7','8'].map(function(g){ return '<option value="'+g+'"'+(ST.g===g?' selected':'')+'>'+(g==='0'?'Kindergarten':'Grade '+g)+'</option>'; }).join('')+'</select><button type="button" class="chip'+(ST.f==='nolevel'?' on':'')+'" data-st="f" data-v="'+(ST.f==='nolevel'?'all':'nolevel')+'">No level yet<em id="st-nl"></em></button><span class="sr-sp"></span><button type="button" class="skx-btn sr-pk'+(ST.pick?' on':'')+'" data-st="pickmode" aria-pressed="'+(!!ST.pick)+'">'+(ST.pick?'Done picking':'Pick several')+'</button></div>'
+  +'<div id="sr-pickbar"></div><div class="st-list sr-list" id="st-list"><div class="st-empty">Loading…</div></div>'
+  +'<h3>More for students</h3>'+tilesHTML(['levels','yc']); }
+/* Students (Moshe 2026-12-01, mock-up 4): one even row per boy. By his name: grade box and one Today tag (the same rule as Today:
+   needs help / working now / done today / not started; "Needs help in 2" when two subjects are stuck). Beside it ONE line of subject
+   boxes (as many as fit: 3 on a Chromebook, more on a wide laptop, 2 on a phone), the ones he needs help in first. "All N subjects"
+   and the round arrow open the row straight down to every subject (no animation); both show only when there is more to see. */
+var SR={open:{}};
+function srToday(id){ var N=nowData(), T=todayData(), nd=((N&&N.list)||[]).filter(function(x){ return x.sid===id&&x.kind!=='idle'; })[0];
+  var t=(T&&T.boys||[]).filter(function(y){ return y.id===id; })[0]||{}, a=(t.answers||0)+(t.kAnswers||0), live=t.last&&Date.now()-t.last<10*60000;
+  return {st:nd?0:live?1:a?2:3, nd:nd}; }
+function srSubjOf(sk){ var p=String(sk||'').split('.')[0]; return p==='WRIT'?'LANG':p; }
+function srSubjects(b){ var C=cellsOf(b.id), T=srToday(b.id), out=[];
+  SUBJ.forEach(function(x,i){ var c=C[x[0]]||null, lv=c&&c.level, mr=x[0]==='MATH'||x[0]==='READ'; if(!lv&&!mr) return;
+    var help=!!(c&&c.status==='red')||!!(T.nd&&T.nd.skill&&srSubjOf(T.nd.skill)===x[0]);
+    out.push({k:x[0],name:x[2],lv:lv||0,c:c,help:help,i:i}); });
+  out.sort(function(a,b){ var r=function(s){ return s.help?0:!s.lv?1:s.c&&s.c.now?2:3; }; return r(a)-r(b)||a.i-b.i; });
+  return {list:out,today:T}; }
+function srBox(s){ var tg='<span class="skx-tag skx-pink">'+E(s.name)+'</span>'+(s.lv?'<span class="skx-tag skx-violet">Level '+s.lv+'</span>':'<span class="skx-tag skx-yellow">No level yet</span>');
+  var ln=(s.help?'<span class="skx-tag skx-red">Needs help</span> ':'')+(!s.lv?'':s.c&&s.c.now?E(skName(s.c.now)):s.help?'':'<span class="skx-tag skx-green">Unit done</span>');
+  return '<div class="sr-box'+(s.help?' help':'')+'" title="'+E(s.name)+(s.lv?' Level '+s.lv:'')+'"><span class="sr-tg">'+tg+'</span><small>'+(ln||'&nbsp;')+'</small></div>'; }
+var SRCHEV='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function srRow(b){ var S2=srSubjects(b), L=S2.list, T=S2.today, op=!!SR.open[b.id], on=!!ST.sel[b.id], nh=L.filter(function(s){ return s.help; }).length;
+  var tg=['red','blue','green','gray'][T.st], tt=T.st===0||nh?(nh>1?'Needs help in '+nh:'Needs help'):['Needs help','Working now','Done today','Not started'][T.st]; if(nh&&T.st!==0) tg='red';
+  return '<div class="sr'+(op?' op':'')+(on?' sel':'')+'" data-sr="'+E(b.id)+'">'
+   +(ST.pick?'<input type="checkbox" class="sr-ck" data-st="pick" data-id="'+E(b.id)+'"'+(on?' checked':'')+' aria-label="Pick '+E(b.name)+'">':'<span class="sr-ck" aria-hidden="true"></span>')
+   +'<button type="button" class="skx-circ sr-tog" data-srt="'+E(b.id)+'" aria-expanded="'+op+'" aria-label="'+(op?'Show less for ':'Show every subject for ')+E(b.name)+'">'+SRCHEV+'</button>'
+   +'<div class="sr-who"><b>'+E(b.name)+'</b><span class="sr-wl"><span class="st-gr">'+E(gName(b.grade)||'No grade')+'</span><span class="skx-tag skx-'+tg+'">'+E(tt)+'</span></span></div>'
+   +'<div class="sr-subs">'+L.map(srBox).join('')+'</div>'
+   +'<div class="sr-more"><button type="button" class="skx-btn sr-all" data-srt="'+E(b.id)+'" aria-expanded="'+op+'">'+(op?'Show less':'All '+L.length+' subjects')+' '+SRCHEV+'</button></div>'
+   +'<div class="st-b"><button type="button" class="skx-btn" data-st="lv" data-id="'+E(b.id)+'">Set level</button><button type="button" class="skx-btn lvb" data-shb="'+E(b.id)+'">His page</button></div></div>'; }
+/* show the round arrow and "All N subjects" only on rows that have more than one line of subjects */
+function srFit(){ document.querySelectorAll('#st-list .sr').forEach(function(r){ var g=r.querySelector('.sr-subs'), bx=g&&g.children; if(!bx||!bx.length) return;
+  var tops={}; for(var i=0;i<bx.length;i++) tops[Math.round(bx[i].offsetTop/8)]=1; var more=Object.keys(tops).length>(window.innerWidth<=760?2:1);   /* lines of boxes: 1 shows closed (2 on a phone) */
+  r.classList.toggle('more',more||r.classList.contains('op')&&more); }); var L=q('#st-list'); if(L) L.classList.toggle('anymore',!!document.querySelector('#st-list .sr.more')); }
+setInterval(function(){ if(S.area==='students'&&ST.list&&!ST.dlg&&!(document.activeElement&&document.activeElement.id==='st-q')) drawStudents(); },60000);   /* the Today tags stay current (open rows and ticks are kept) */
+var srT=0; window.addEventListener('resize',function(){ clearTimeout(srT); srT=setTimeout(function(){ if(S.area==='students'){ document.querySelectorAll('#st-list .sr.op').forEach(function(r){ r.classList.remove('op'); }); srFit(); document.querySelectorAll('#st-list .sr').forEach(function(r){ if(SR.open[r.dataset.sr]) r.classList.add('op'); }); } },150); });
+function srToggle(id){ SR.open[id]=!SR.open[id]; var r=document.querySelector('#st-list .sr[data-sr="'+id+'"]'); if(!r) return; var op=SR.open[id]; r.classList.toggle('op',op);
+  r.querySelectorAll('[data-srt]').forEach(function(x){ x.setAttribute('aria-expanded',String(op)); }); var a=r.querySelector('.sr-all'); if(a){ var n=r.querySelectorAll('.sr-box').length; a.innerHTML=(op?'Show less':'All '+n+' subjects')+' '+SRCHEV; } var t=r.querySelector('.sr-tog'); if(t) t.setAttribute('aria-label',(op?'Show less for ':'Show every subject for ')+((r.querySelector('.sr-who b')||{}).textContent||'')); }
+document.addEventListener('click',function(e){ var t=e.target, b=t.closest&&t.closest('[data-srt]'); if(b){ e.preventDefault(); srToggle(b.dataset.srt); return; }
+  var r=t.closest&&t.closest('#st-list .sr.more'); if(r&&!t.closest('button,input,select,a')) srToggle(r.dataset.sr); });
 function drawStudents(){ var L=q('#st-list'); if(!L) return; var c=q('#st-count'), nl=q('#st-nl');
   if(ST.err){ L.innerHTML='<div class="st-empty">Could not load the boys: '+E(ST.err)+'</div>'; return; }
   if(!ST.list){ L.innerHTML='<div class="st-empty">Loading…</div>'; return; }
-  var all=ST.list, n=all.filter(noLevel).length; if(c) c.textContent=all.length+' boys'+(n?' · '+n+' still need a level':''); if(nl) nl.textContent=n?String(n):'';
+  var all=ST.list, n=all.filter(noLevel).length; if(c) c.textContent='Find a boy, see where he is, and set his level. · '+all.length+' boys'+(n?' · '+n+' still need a level':''); if(nl) nl.textContent=n?String(n):'';
   var a=shown(); if(!a.length){ L.innerHTML='<div class="st-empty">'+(all.length?'No boy matches.':'No students yet. Tap “Add a student”.')+'</div>'; selbar(); return; }
-  L.innerHTML=a.map(function(b){ var on=!!ST.sel[b.id]; return '<div class="st-row'+(on?' sel':'')+(ST.pick?'':' nopick')+'">'+(ST.pick?'<input type="checkbox" data-st="pick" data-id="'+E(b.id)+'"'+(on?' checked':'')+' aria-label="Pick '+E(b.name)+'">':'<span aria-hidden="true"></span>')+'<div class="st-nm"><button type="button" class="nmb" data-shb="'+E(b.id)+'">'+E(b.name)+'</button></div><span class="st-gr">'+E(gName(b.grade)||'No grade')+'</span><div class="st-lv mp">'+((S0().boys||[]).some(function(x){ return x.id===b.id; })?mapChips(b.id):lvChips(b))+'</div><div class="st-b"><button type="button" data-st="lv" data-id="'+E(b.id)+'">🎯 Set level</button><button type="button" class="lvb" data-shb="'+E(b.id)+'">Open ›</button></div></div>'; }).join('');
+  L.innerHTML=a.map(srRow).join(''); srFit(); requestAnimationFrame(srFit); setTimeout(srFit,400);
+  if(window.ResizeObserver&&!L.__ro){ L.__ro=new ResizeObserver(function(){ requestAnimationFrame(srFit); }); L.__ro.observe(L); }
   selbar(); }
-function selbar(){ var ids=Object.keys(ST.sel).filter(function(k){ return ST.sel[k]; }), bar=q('#sh-selbar');
-  if(!ids.length||S.area!=='students'){ if(bar) bar.remove(); return; }
-  if(!bar){ bar=document.createElement('div'); bar.id='sh-selbar'; body().appendChild(bar); }
-  bar.innerHTML='<span>'+ids.length+' picked</span><button type="button" data-st="lvmany">🎯 Set level for them</button><button type="button" class="x" data-st="clear">Clear</button>'; }
+function selbar(){ var ids=Object.keys(ST.sel).filter(function(k){ return ST.sel[k]; }), bar=q('#sr-pickbar'), old=q('#sh-selbar'); if(old) old.remove();
+  if(!bar) return; if(!ST.pick||S.area!=='students'){ bar.innerHTML=''; return; }
+  bar.innerHTML='<div class="sr-pb"><b>'+(ids.length?ids.length+' picked':'Tick the boys you want')+'</b>'+(ids.length?'<button type="button" class="skx-btn" data-st="lvmany">Set level for them</button><button type="button" class="skx-btn" data-st="clear">Clear</button>':'')+'</div>'; }
 function byId(id){ return (ST.list||[]).filter(function(b){ return b.id===id; })[0]; }
 function dlgOpen(ids){ ST.dlg={ids:ids,key:null,lv:0,err:'',busy:false}; dlgDraw(); }
 function refreshMap(){ loadKM(true); srv('sgLoad',[tok()]).then(function(d){ try{ (new Function('d','try{ S.d=d; }catch(e){}'))(d); }catch(e){} if(S.area==='students') drawStudents(); if(S.area==='today') drawToday(); if(ST.dlg&&ST.dlg.map) mapDraw(); }).catch(function(){}); }   /* the map lives in the staff screen's data (sgLoad cells) */
@@ -500,12 +530,12 @@ function toast2(m,undo){ var o=q('#sh-toast'); if(o) o.remove(); var t=document.
   t.innerHTML='<span>✓ '+E(m)+'</span>'+(undo?'<button type="button" style="border:0;border-radius:999px;padding:8px 14px;background:#FDE047;color:#16202C;font:900 14px system-ui,sans-serif;cursor:pointer">↩ Undo</button>':''); body().appendChild(t);
   if(undo) t.querySelector('button').onclick=function(){ t.remove(); undo(); }; setTimeout(function(){ if(t.parentNode) t.remove(); },10000); }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-st]'); if(!b) return; var a=b.dataset.st;
-  if(a==='pick'){ ST.sel[b.dataset.id]=b.checked; var row=b.closest('.st-row'); if(row) row.classList.toggle('sel',b.checked); selbar(); return; }
+  if(a==='pick'){ ST.sel[b.dataset.id]=b.checked; var row=b.closest('.st-row,.sr'); if(row) row.classList.toggle('sel',b.checked); selbar(); return; }
   e.preventDefault();
   if(a==='f'){ ST.f=b.dataset.v; b.classList.toggle('on',ST.f==='nolevel'); b.dataset.v=ST.f==='nolevel'?'all':'nolevel'; return drawStudents(); }
   if(a==='lv') return dlgOpen([b.dataset.id]); if(a==='lvmany') return dlgOpen(Object.keys(ST.sel).filter(function(k){ return ST.sel[k]; }));
   if(a==='clear'){ ST.sel={}; return drawStudents(); }
-  if(a==='pickmode'){ ST.pick=!ST.pick; if(!ST.pick) ST.sel={}; b.classList.toggle('on',ST.pick); return drawStudents(); }
+  if(a==='pickmode'){ ST.pick=!ST.pick; if(!ST.pick) ST.sel={}; b.classList.toggle('on',ST.pick); b.setAttribute('aria-pressed',String(ST.pick)); b.textContent=ST.pick?'Done picking':'Pick several'; return drawStudents(); }
   if(a==='open') return boyOpen(b.dataset.id);
   if(a==='key'){ ST.dlg.key=b.dataset.v; var bb=byId(ST.dlg.ids[0]); ST.dlg.lv=(ST.dlg.ids.length===1&&bb&&bb.place&&bb.place[ST.dlg.key]&&bb.place[ST.dlg.key].lv)||0; ST.dlg.err=''; return dlgDraw(); }
   if(a==='lvl'){ ST.dlg.lv=Number(b.dataset.v); return dlgDraw(); }
@@ -523,10 +553,14 @@ function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); retur
 function loadToday(){ var t=tok(); if(!t) return;
   var X=todayData(), N=nowData(); if(X&&N&&X.at&&Date.now()-X.at<120000&&N.at&&Date.now()-N.at<120000){ TD.today=X; TD.now=N; TD.at=Math.min(X.at,N.at); drawToday(); return; }   /* the staff screen already has today (sgToday) and who needs you (sgNow), refreshed every minute: no second call */
   Promise.all([srv('sgToday',[t]).catch(function(){ return null; }),srv('sgNow',[t]).catch(function(){ return null; })]).then(function(r){ TD.today=r[0]; TD.now=r[1]; TD.at=Date.now(); drawToday(); }); }
+/* ONE TODAY (HoS 2026-12-01, D7 item 1: "merge Home and Today ... into one Today with three big buttons"): what Home had (greeting, search,
+   the three big buttons, Needs me today, My day) and what Today had (the class now, the numbers, a card per boy), each once. */
 function todayHTML(){ var d=new Date(), day=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-  return '<div class="st-head"><div><h1>Today</h1><p class="why">Who is working now and who is stuck, and start a class lesson.</p><p class="lead" style="margin:0">'+E(day)+' · <span id="td-at">loading…</span></p></div><div class="st-acts">'+btn('start','shb')+btn('yc','shb alt')+btn('msg','shb alt')+btn('points','shb alt')+grpSlot()+'</div></div>'
+  return '<div class="hello">'+E(hello())+'</div><div class="st-head"><div><h1>Today</h1><p class="lead" style="margin:0">'+E(day)+' · <span id="td-at">loading…</span></p></div><div class="st-acts">'+grpSlot()+'</div></div>'
+   +'<div id="sh-find"></div>'+bigHTML()+needsHTML(ND.all?0:3)
    +'<div id="td-body"><div class="st-empty">Loading today…</div></div>'
-   +toolList('More for today',['yc','groups','wk','now','picks']); }
+   +'<div id="sh-hub">'+hubHTML()+'</div>'
+   +toolList('More for today',['msg','points','groups','now','picks']); }
 /* Today as the live class screen (Moshe 2026-11-30, mock-up approved): the class happening now on top, a card per boy
    (status tag, what he is doing, Help him for a stuck boy), filters with counts. The old list is one tap away (List). */
 var TDK=['red','blue','green','gray'], TDL=['Needs help','Working now','Done today','Not started'];
@@ -538,7 +572,7 @@ function boyCardHTML(x,nd){ var m=(x.t.mastered||0)+(x.t.kMastered||0), w=nd&&NO
 function nowClassHTML(){ var Y=HUB.yc; if(!Y||!Y.classes) return ''; var P=(Y.settings&&Y.settings.periods)||{}, d=new Date(), mins=d.getHours()*60+d.getMinutes(), dayOn=(Y.settings.days||[]).indexOf(Y.dow)>=0;
   var mm=function(t){ var m=/^(\d\d?):(\d\d)$/.exec(t||''); return m?+m[1]*60+(+m[2]):-1; };
   var c=dayOn?Y.classes.filter(function(c){ var p=P[c.period]||{}, tt=c.today||{}, f=mm(tt.from||c.from||p.from), t=mm(tt.to||c.to||p.to); return c.period&&f>=0&&mins>=f&&mins<t; })[0]:null;
-  if(!c) return '<div class="td-now"><b>No class right now.</b> <span class="hub-s">Your classes and their times are on Home, under My day.</span></div>';
+  if(!c) return '<div class="td-now"><b>No class right now.</b> <span class="hub-s">Your classes and their times are below, under My day.</span></div>';
   var p=P[c.period]||{}, tt=c.today||{}, nm=[]; (c.assigned||[]).filter(function(a){ return a.date===Y.today; }).forEach(function(a){ (a.skills||[]).forEach(function(k){ nm.push((a.names&&a.names[k])||skName(k)); }); });
   return '<div class="td-now"><span class="skx-tag skx-blue">Now · '+E(h12(tt.from||c.from||p.from)+'–'+h12(tt.to||c.to||p.to))+'</span> <b>'+E(c.name)+'</b> <span class="hub-s">· '+c.sids.length+' boys · '+(nm.length?'Assigned today: '+E(nm.join(', ')):'Nothing assigned today')+'</span>'+(nm.length?'':' <button type="button" data-sh="do" data-k="yc">Assign work</button>')+'</div>'; }
 function drawToday(){ var B=q('#td-body'); if(!B) return; var at=q('#td-at'); if(at) at.textContent=TD.at?'updated '+new Date(TD.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'loading…';
@@ -567,7 +601,7 @@ var SUBJ=[['MATH','🔢','Math','MATH'],['READ','📖','Reading','ENGLISH'],['LA
   ['K:KRI','🔤','Kriyah','KODESH'],['K:CHU','📜','Chumash','KODESH'],['K:RAS','✒️','Rashi','KODESH'],['K:MSH','📚','Mishnayos','KODESH'],['K:GEM','🏛️','Gemara','KODESH']];
 var KM={boys:{},names:{},at:0,busy:false};   /* Kodesh tracks, per boy (sgKodeshMap) */
 function loadKM(force){ if(KM.busy||(!force&&KM.at&&Date.now()-KM.at<300000)) return; KM.busy=true; srv('sgKodeshMap',[tok()]).then(function(r){ KM.boys=(r&&r.boys)||{}; KM.names=(r&&r.names)||{}; KM.at=Date.now(); KM.busy=false; redrawAll(); }).catch(function(){ KM.busy=false; }); }
-function redrawAll(){ if(S.area==='reports') drawReport(); if(S.area==='students') drawStudents(); if(S.area==='today') drawToday(); if(S.area==='home'){ var m=q('#sh-smap'); if(m){ var t=document.createElement('div'); t.innerHTML=schoolMapHTML(); m.replaceWith(t.firstChild); } } if(ST.dlg&&ST.dlg.map) mapDraw(); }
+function redrawAll(){ if(S.area==='reports') drawReport(); if(S.area==='students') drawStudents(); if(S.area==='today') drawToday(); if(S.area==='today'){ var m=q('#sh-smap'); if(m){ var t=document.createElement('div'); t.innerHTML=schoolMapHTML(); m.replaceWith(t.firstChild); } } if(ST.dlg&&ST.dlg.map) mapDraw(); }
 function cellsOf(id){ var b=(S0().boys||[]).filter(function(x){ return x.id===id; })[0]; return Object.assign({}, b&&b.cells||{}, KM.boys[id]||{}); }
 var STRAND={NUM:'Counting & Numbers',PV:'Place Value',OPS:'Operations',FRAC:'Fractions & Decimals',ALG:'Algebra & Patterns',FUNC:'Functions',MEAS:'Measurement',GEO:'Geometry',STAT:'Data & Statistics',
   PA:'Print & Sounds',PHON:'Phonics & Word Study',FLU:'Fluency',LV:'Leveled Reading',VOC:'Vocabulary',COMP:'Comprehension',LIT:'Literature',HAND:'Handwriting',GRAM:'Grammar',MECH:'Capitals & Punctuation',SENT:'Sentences',PARA:'Paragraphs',USE:'Word Choice',ESSAY:'Essays',RES:'Research',
@@ -710,8 +744,9 @@ function famOpen(){ var d=q('#sh-dlg'); if(!d){ d=document.createElement('div');
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-shfam]'); if(!b) return; e.preventDefault(); var d=q('#sh-dlg'); if(d) d.remove(); if(b.dataset.shfam!=='close') run(b.dataset.shfam); });
 function toast(m){ var t=document.createElement('div'); t.textContent=m; t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16202C;color:#fff;padding:10px 16px;border-radius:12px;font:700 14px system-ui,sans-serif;z-index:2147483600'; body().appendChild(t); setTimeout(function(){ t.remove(); },2600); }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-sh]'); if(!b) return; var a=b.dataset.sh; e.preventDefault();
-  if(a==='area'){ if(b.closest('#sh-top')){ ST.f='all'; TD.f='all'; } return area(b.dataset.v); } if(a==='do') return run(b.dataset.k); if(a==='back') return area(S.from||'home');
-  if(a==='idle'){ TD.f='none'; TD.q=''; area('today'); after('#td-class',function(c){ c.scrollIntoView({block:'start'}); }); return; }
+  if(a==='area'){ if(b.closest('#sh-top')){ ST.f='all'; TD.f='all'; } return area(b.dataset.v); } if(a==='do') return run(b.dataset.k); if(a==='back') return area(S.from||'today');
+  if(a==='idle'||a==='needf'){ TD.f=a==='idle'?'none':'need'; TD.q=''; area('today'); after('#td-class',function(c){ c.scrollIntoView({block:'start'}); }); return; }
+  if(a==='ndall'){ ND.all=true; return redrawNeeds(); }
   if(a==='tree'){ if(window.SF) window.SF.open(b.dataset.s,b.dataset.id); return; }
   if(a==='out'){ var o=q('#app [data-act=out]'); if(o) o.click(); } });
 
@@ -825,7 +860,7 @@ function boysOnAll(){ var o={}; (S0().boys||[]).forEach(function(b){ if(b.test) 
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-shlv]'); if(!b) return; var id=b.dataset.shlv, nm=b.dataset.shname||'';
   if(ST.list&&!byId(id)) ST.list.push({id:id,name:nm,grade:null,place:{}}); else if(!ST.list) ST.list=[{id:id,name:nm,grade:null,place:{}}];
   setTimeout(function(){ dlgOpen([id]); },150); },true);
-var drawerOpen=false; setInterval(function(){ var d=!!q('#app > aside.drawer'); if(drawerOpen&&!d){ refreshMap(); if(S.area==='students') loadRoster(true); if(S.area==='today') loadToday(); if(S.area==='school'||S.area==='home') draw(); } drawerOpen=d; },700);
+var drawerOpen=false; setInterval(function(){ var d=!!q('#app > aside.drawer'); if(drawerOpen&&!d){ refreshMap(); if(S.area==='students') loadRoster(true); if(S.area==='today'){ loadToday(); loadHub(true); } if(S.area==='school') draw(); } drawerOpen=d; },700);
 window.SH={ area:area, run:run, boysOn:boysOn, boysOnAll:boysOnAll, map:function(id){ boyOpen(id); }, boy:function(id){ boyOpen(id); }, frame:function(u,t){ frame(u,t); } };
 })();
 
@@ -942,6 +977,55 @@ html body #sh-page .td-bc.hot{border:2px solid #D92D20}
 html body #sh-page .td-bc .nmb{all:unset;cursor:pointer;font:700 15px system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 html body #sh-page .td-bc small{color:#4B5563;font:500 13px/1.35 system-ui,'Segoe UI',sans-serif;flex:1}
 html body #sh-page .td-bt{display:flex;flex-wrap:wrap;gap:4px}html body #sh-page .td-bc .skx-btn{align-self:flex-start;margin-top:4px}
+/* every other staff panel and pop-up (Messages, Staff accounts, Families, Store orders, Grades and class lists, Access, Schools ...) */
+html body .skx-gen{color:var(--sk-ink)}
+html body .skx-gen .skx-btn{margin:4px 6px 4px 0!important;width:auto!important;max-width:100%}
+html body .skx-gen select,html body .skx-gen input:not([type=checkbox]):not([type=radio]),html body .skx-gen textarea{border:1px solid var(--sk-line)!important;border-radius:8px!important;background:#fff!important;color:var(--sk-ink)!important;min-height:36px;box-shadow:none!important}
+html body .skx-gen .syo,html body .skx-gen .sykp div{border:1px solid var(--sk-line2)!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important}
+html body .skx-gen .sykp b{color:var(--sk-ink)!important}
+html body .skx-gen .sybtn .n,html body .sybtn .n{background:#FEF3C7!important;color:#92400E!important;border-radius:4px!important}
+html body.skx-noemoji .skx-gen .syo .em{display:none}
+html body #sh-dlg .box .opt{background:#fff!important;border:1px solid var(--sk-line2)!important;border-radius:10px!important;box-shadow:none!important}
+html body #sh-dlg .box .opt:hover{background:#F9FAFB!important;border-color:var(--sk-line)!important}
+html body.skx-noemoji #sh-dlg .box .opt>i{display:none!important}
+html body #sb .hd{background:#fff!important;color:var(--sk-ink)!important;border-bottom:1px solid var(--sk-line2)!important}html body #sb .hd *{color:var(--sk-ink)!important}
+html body #sb{background:var(--sk-bg)!important}html body #sb .new{border:2px dashed var(--sk-line)!important;background:#fff!important}html body #sb .new *{color:var(--sk-ink)!important}
+html body #giPg,html body #acPanel,html body #sb,html body #sh-dlg .box{border-radius:12px!important}
+/* the Back bar, and the bar over pages that open inside the portal (Canteen & menu ...) */
+html body #sh-back{background:#fff!important;border-bottom:1px solid var(--sk-line2)!important;box-shadow:none!important}html body #sh-back *{color:var(--sk-ink)}
+html body #sh-fr .frb{background:#fff!important;border-bottom:1px solid var(--sk-line2)!important;color:var(--sk-ink)!important}html body #sh-fr .frb span{color:var(--sk-ink)!important}
+/* Walk-around */
+html body .sl-now{max-width:900px;margin:10px auto 40px;padding:0 12px;display:grid;gap:12px;color:var(--sk-ink)}
+html body .sl-now h2{margin:4px 0;font:800 22px/1.2 system-ui,'Segoe UI',sans-serif}html body .sl-now .sub{color:#4B5563;font-size:14px;margin:0}
+html body .sl-sec{background:#fff!important;border:1px solid var(--sk-line2)!important;border-radius:10px!important;padding:12px 14px!important}
+html body .sl-sec.hot{border-left:4px solid #D92D20!important;background:#fff!important}
+html body .sl-sec h3{display:flex;gap:8px;align-items:center;margin:0 0 8px;font:700 15px system-ui,'Segoe UI',sans-serif}html body .sl-sec h3 small{color:#4B5563;font-weight:600;font-size:13px}
+html body .sl-b{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #EEF0F3}html body .sl-sec h3+.sl-b{border-top:0}
+html body .sl-b .nm{all:unset;box-sizing:border-box;flex:1;min-width:0;cursor:pointer;font:700 15px/1.35 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink);display:flex;flex-direction:column}
+html body .sl-b .nm:hover{color:#1D4ED8}html body .sl-b .nm small{font:500 13px/1.35 system-ui,'Segoe UI',sans-serif;color:#4B5563}
+html body .sl-tools{display:flex;flex-wrap:wrap;gap:8px}
+/* This week and the grids */
+body.sh-feat #app .sp-card{background:#fff!important;border:1px solid var(--sk-line2)!important;border-radius:10px!important;box-shadow:none!important}
+body.sh-feat #app .sd-shine div{background:#fff!important;border:1px solid var(--sk-line2)!important;border-radius:8px!important}
+html body.skx-noemoji #app .sd-shine div>span:first-child{display:none}
+body.sh-feat #app .sp-pills button.skx-btn{min-height:30px!important;padding:4px 10px!important;margin:2px 4px 2px 0!important;font-size:13px!important}
+body.sh-feat #app select,body.sh-feat #app input:not([type=checkbox]):not([type=radio]){border:1px solid var(--sk-line)!important;border-radius:8px!important;background:#fff!important;color:var(--sk-ink)!important;min-height:36px;padding:4px 10px;box-shadow:none!important}
+body.sh-feat #app .sq,body.sh-feat #app .sp-sq{border-radius:8px!important;box-shadow:none!important}
+body.sh-feat #app .sp-sq.green{background:#E7F6EE!important;border-color:#E7F6EE!important;color:#146C43!important}body.sh-feat #app .sp-sq.yellow{background:#E8F0FE!important;border-color:#E8F0FE!important;color:#1D4ED8!important}
+body.sh-feat #app .sp-sq.red{background:#FDECEC!important;border-color:#FDECEC!important;color:#B42318!important}body.sh-feat #app .sp-sq.gray{background:#F1F3F6!important;border-color:#F1F3F6!important;color:#4B5563!important}
+body.sh-feat #app .sw.g{background:#146C43!important}body.sh-feat #app .sw.y{background:#1D4ED8!important}body.sh-feat #app .sw.r{background:#D92D20!important}body.sh-feat #app .sw.gr{background:#9CA3AF!important}
+body.sh-feat #app .sp-chips button.skx-pill .n{background:none!important;color:inherit!important;font-weight:700;margin-left:4px}
+body.sh-feat #app .sp-kpi,body.sh-feat #app .scroll,body.sh-feat #app table{border-color:var(--sk-line2)!important}body.sh-feat #app .sp-kpi.hot{border-left:4px solid #D92D20!important}body.sh-feat #app .sq.sel{box-shadow:0 0 0 2px var(--sk-navy)!important}
+body.sh-feat #app .sq.green{background:#E7F6EE!important;border-color:#E7F6EE!important;color:#146C43!important}
+body.sh-feat #app .sq.yellow{background:#E8F0FE!important;border-color:#E8F0FE!important;color:#1D4ED8!important}
+body.sh-feat #app .sq.red{background:#FDECEC!important;border-color:#FDECEC!important;color:#B42318!important}
+body.sh-feat #app .sq.gray{background:#F1F3F6!important;border-color:#F1F3F6!important;color:#4B5563!important}
+body.sh-feat #app .sq .dot{background:#D92D20!important}
+body.sh-feat #app .sp-cnt i{border-radius:4px!important}
+body.sh-feat #app .sp-cnt i.r{background:#FDECEC!important;color:#B42318!important}body.sh-feat #app .sp-cnt i.y{background:#E8F0FE!important;color:#1D4ED8!important}
+body.sh-feat #app .sp-cnt i.g{background:#E7F6EE!important;color:#146C43!important}body.sh-feat #app .sp-cnt i.gr{background:#F1F3F6!important;color:#4B5563!important}
+body.sh-feat #app .sp-last.off{color:#4B5563!important}
+body.sh-feat #app .pfc{border:1px solid var(--sk-line)!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important}
 /* His page */
 #sh-dlg.boyp{top:64px;background:var(--sk-bg)!important;padding:0!important;display:block!important;z-index:2147483000!important}
 #sh-dlg.boyp .hp{max-width:1180px;margin:0 auto;padding:16px 16px 40px;color:var(--sk-ink);font:500 14px/1.45 system-ui,'Segoe UI',sans-serif}
@@ -963,6 +1047,34 @@ html body #sh-page .td-bt{display:flex;flex-wrap:wrap;gap:4px}html body #sh-page
 #sh-dlg.boyp .hp-path em{font-style:normal;color:#9CA3AF;margin:0 4px}#sh-dlg.boyp .hp-open .hp-r{border-top:0;padding:2px 0 0}
 #sh-dlg.boyp .hp-row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:8px 0;border-top:1px solid #EEF0F3}#sh-dlg.boyp h3+.hp-row{border-top:0}
 #sh-dlg.boyp .hp-row:hover b{color:#1D4ED8}#sh-dlg.boyp .hp-row span{flex:1}#sh-dlg.boyp .hp-row b{display:block;font-weight:600}#sh-dlg.boyp .hp-row small{display:block;color:#4B5563;font-size:12.5px}#sh-dlg.boyp .hp-row em{font-style:normal;color:#9CA3AF}
+/* Students rows (Moshe 2026-12-01, mock-up 4) */
+#sh-page .sr-lead{font-weight:400!important;color:#4B5563!important}
+#sh-page .sr-tools{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}#sh-page .sr-tools #st-q{flex:1 1 220px;min-width:0;min-height:36px;border:1px solid #D5DAE1;border-radius:8px;padding:6px 12px;font:14px system-ui,'Segoe UI',sans-serif}
+#sh-page .sr-sp{flex:1}
+html body #sh-page .sr-tools .spdd-b{border:1px solid #D5DAE1!important;border-radius:8px!important;min-height:36px!important;height:36px!important;padding:0 12px!important;font:600 14px system-ui,'Segoe UI',sans-serif!important;color:#111827!important;background:#fff!important;box-shadow:none!important}
+html body #sh-page .sr-tools select{border:1px solid #D5DAE1!important;border-radius:8px!important;min-height:36px!important;height:36px!important;padding:6px 10px!important;font:600 14px system-ui,'Segoe UI',sans-serif!important;background-color:#fff!important;color:#111827!important;box-shadow:none!important;width:auto!important}
+#sh-page .sr-pk.on{background:#F1F3F6!important}
+#sh-page .sr-pb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #D5DAE1;border-radius:10px;padding:8px 10px 8px 14px;margin:0 0 12px;font:600 14px system-ui,'Segoe UI',sans-serif;color:#111827}
+#sh-page .sr-list{background:#fff;border:1px solid #E3E6EB;border-radius:12px;overflow:hidden;display:block!important;padding:0!important}
+#sh-page .sr{display:grid;grid-template-columns:auto 30px 186px minmax(0,1fr) auto auto;gap:0 14px;align-items:center;padding:10px 16px;border-top:1px solid #EEF0F3;font:14px/1.4 system-ui,'Segoe UI',sans-serif;color:#111827}
+#sh-page .sr:first-child{border-top:0}#sh-page .sr.more{cursor:pointer}#sh-page .sr.more:hover,#sh-page .sr.op{background:#FAFBFC}#sh-page .sr.sel{background:#F5F7FB}
+#sh-page .sr.op{align-items:start}
+#sh-page .sr-ck{width:16px;height:16px;margin:0 4px 0 0;accent-color:#1F2A44}#sh-page span.sr-ck{width:0;margin:0}#sh-page .sr{column-gap:14px}#sh-page .sr>span.sr-ck+.sr-tog{margin-left:-14px}#sh-page .sr-list:not(.anymore) .sr .sr-tog{display:none!important}#sh-page .sr-list:not(.anymore) .sr{grid-template-columns:auto 0 186px minmax(0,1fr) auto auto}
+#sh-page .sr .sr-tog{visibility:hidden;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;line-height:0!important}
+#sh-page .sr.more .sr-tog{visibility:visible}#sh-page .sr .sr-tog svg,#sh-page .sr .sr-all svg{display:block;transition:none}#sh-page .sr.op .sr-tog svg,#sh-page .sr.op .sr-all svg{transform:rotate(180deg)}
+#sh-page .sr-who{min-width:0}#sh-page .sr-who b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sh-page .sr-wl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+#sh-page .sr-subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));grid-auto-rows:64px;gap:8px;max-height:64px;overflow:hidden;border-left:1px solid #EEF0F3;padding-left:14px}
+#sh-page .sr.op .sr-subs{max-height:none}
+#sh-page .sr-box{box-sizing:border-box;height:64px;border:1px solid #EEF0F3;border-radius:8px;padding:6px 8px;background:#FCFCFD;overflow:hidden}
+#sh-page .sr-box.help{border-color:#F5C2C0;background:#FFFBFB}
+#sh-page .sr-tg{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden}#sh-page .sr-box small{display:block;color:#4B5563;font-size:12.5px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:20px}#sh-page .sr-box small .skx-tag{margin-right:4px}
+#sh-page .sr-box .skx-tag{flex:none}
+#sh-page .sr-more{width:138px}#sh-page .sr .sr-all{visibility:hidden;gap:6px;min-height:32px!important;padding:4px 12px!important;font-size:13px!important}#sh-page .sr.more .sr-all{visibility:visible}
+#sh-page .sr .st-b{display:flex;flex-direction:column;gap:4px}#sh-page .sr .st-b .skx-btn{width:96px;justify-content:center}#sh-page .sr.op .st-b{align-self:start}#sh-page .sr .st-b .skx-btn{min-height:30px!important;height:30px;padding:0 12px!important;font-size:13px!important}
+@media (max-width:1100px){ #sh-page .sr{grid-template-columns:auto 30px 180px minmax(0,1fr) auto;grid-template-areas:"k t w s b" "k t w m b"} #sh-page .sr-ck{grid-area:k} #sh-page .sr .sr-tog{grid-area:t} #sh-page .sr-who{grid-area:w} #sh-page .sr-subs{grid-area:s} #sh-page .sr-more{grid-area:m;width:auto;padding:6px 0 0 15px;display:none} #sh-page .sr.more .sr-more{display:block} #sh-page .sr .st-b{grid-area:b;flex-direction:column} }
+@media (max-width:760px){ #sh-page .sr{grid-template-columns:auto 30px minmax(0,1fr) auto;grid-template-areas:"k t w w" "s s s s" "m m m b";gap:8px 10px;padding:12px 14px}
+ #sh-page .sr-subs{border-left:0;padding-left:0;grid-template-columns:minmax(0,1fr);max-height:136px} #sh-page .sr-more{padding:0;display:block!important;align-self:center} #sh-page .sr .st-b{flex-direction:row;align-self:center} #sh-page .sr .st-b .skx-btn{width:auto} #sh-page .sr .sr-all{padding:4px 10px!important} #sh-page .sr-tools #st-q{flex-basis:100%} #sh-page .sr-sp{display:none} }
 /* color key */
 #skx-key{position:fixed;top:56px;right:16px;z-index:99999;width:340px;background:#fff;border:1px solid var(--sk-line);border-radius:10px;box-shadow:0 12px 30px rgba(17,24,39,.14);padding:14px 16px;font:14px/1.4 system-ui,'Segoe UI',sans-serif;color:var(--sk-ink)}
 #skx-key h4{margin:0 0 10px;font-size:15px}#skx-key div{display:flex;align-items:center;gap:10px;margin:6px 0}#skx-key .skx-tag{min-width:112px;text-align:center}#skx-key .skx-ex .skx-tag{min-width:0}#skx-key .skx-ex .skx-tag{min-width:0}
@@ -976,8 +1088,8 @@ const words=b=>{ if(b.dataset.skx) return; b.dataset.skx=1; [...b.childNodes].fo
 document.querySelectorAll('#sh-top [data-sh=area]').forEach(b=>{ if(!b.dataset.skx){ b.dataset.skx=1; b.textContent=strip(b.textContent); } });
 const out=document.querySelector('#sh-top [data-sh=out]'); if(out){ out.classList.add('skx-btn'); if(!document.getElementById('skx-keyb')){ const k=document.createElement('button'); k.id='skx-keyb'; k.type='button'; k.className='skx-btn'; k.textContent='Color key'; k.style.marginRight='8px'; out.parentNode.insertBefore(k,out); } }
 /* action buttons */
-document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle]').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
-document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib]').forEach(b=>{ if(!b.closest('.st-acts,#sh-hub')) b.classList.add('skx-big'); });
+document.querySelectorAll('[data-sh=do].shb,[data-sh=do]:not(.sh-tlist button),.go,#td-class .td-row button:not(.nmb),[data-sh=idle],#sh-needs .nd-more button').forEach(b=>{ if(b.closest('.sh-tlist')) return; b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('[data-sh=do][data-k=start],[data-sh=do][data-k=yc],[data-sh=do][data-k=lib],[data-sh=do][data-k=mycls]').forEach(b=>{ if(!b.closest('.st-acts,#sh-hub')) b.classList.add('skx-big'); });
 document.querySelectorAll('#td-class .td-row button:not(.nmb)').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
 document.querySelectorAll('#td-class .td-bc .td-go,.td-now [data-sh=do]').forEach(b=>b.classList.add('skx-btn'));
 /* names in "Needs me today" become small buttons */
@@ -987,7 +1099,7 @@ document.querySelectorAll('#sh-needs .nd').forEach(n=>{ const b=n.querySelector(
 document.body.classList.toggle('skx-noemoji',NOEMOJI);
 document.querySelectorAll('.st-b button,.st-head button:not(.chip),[data-st=add]').forEach(b=>{ b.classList.add('skx-btn'); words(b); });
 document.querySelectorAll('.chip.skx-btn').forEach(b=>b.classList.remove('skx-btn'));
-document.querySelectorAll('.st-b .lvb').forEach(b=>{ if(b.textContent!=='Open') b.textContent='Open'; });
+document.querySelectorAll('.st-b .lvb').forEach(b=>{ const w=b.closest('.sr')?'His page':'Open'; if(b.textContent!==w) b.textContent=w; });
 /* pills */
 document.querySelectorAll('.chip').forEach(b=>{ b.classList.add('skx-pill'); words(b); });
 document.querySelectorAll('select.grp').forEach(s=>{ s.style.cssText='border:1px solid #D5DAE1;border-radius:8px;min-height:36px;padding:6px 10px;font:600 14px system-ui;background:#fff;color:#111827'; });
@@ -1020,6 +1132,26 @@ document.querySelectorAll('#app aside.drawer').forEach(d=>{ if(!(d.classList.con
   if(b.matches(SKXPILL)){ b.classList.add('skx-pill'); b.classList.remove('skx-btn'); const f=b.firstChild; if(NOEMOJI&&f&&f.nodeType===3) f.textContent=f.textContent.replace(/^[\s☀-➿️‍\u{1F000}-\u{1FAFF}]+/u,''); return; }
   b.classList.remove('big','a','b','c','q'); b.classList.add('skx-btn'); words(b); });
  d.querySelectorAll('h2,h4,label,.soft,p').forEach(h=>{ if(h.dataset.skx||!NOEMOJI) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); }); });
+/* every other staff panel and pop-up (Moshe 2026-12-01): ✕ is a circle; choices (tabs, toggles) are pills; every other button is the one plain button; emojis go with NOEMOJI.
+   Whole-row choices (the Families & access list, pickers) stay rows. Nothing is taken away. */
+document.querySelectorAll('#app aside.drawer:not(.skx-dr),#giPg,#acPanel,#sb,#sh-dlg:not(.boyp) .box').forEach(d=>{ d.classList.add('skx-gen');
+ d.querySelectorAll('button,a.btn,a.go').forEach(b=>{ if(b.closest('.sxpick,.ycpick,.opt')||b.classList.contains('opt')||b.classList.contains('skx-btn')&&b.dataset.skx||b.classList.contains('skx-circ')||b.classList.contains('skx-pill')&&b.dataset.skx) return;
+  const t=b.textContent.trim();
+  if(b.matches('.x,[data-act=close],[aria-label=Close],[aria-label=close]')||/^[✕×✖]$/.test(t)){ b.classList.add('skx-circ'); b.textContent='✕'; return; }
+  if(b.matches('.chip,.acTab,[role=tab],[aria-pressed]')){ b.classList.add('skx-pill'); if(b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true') b.classList.add('on'); words(b); return; }
+  b.classList.remove('big','a','b','c','q','ok','no','pri','primary','ghost'); b.classList.add('skx-btn'); words(b); }); });
+/* Walk-around, This week, the grids (Moshe 2026-12-01): every button the one plain button; ◀ ▶ circles; Torah moment / Shout-out next to each name
+   (circles with their icon, or their words when NOEMOJI is on); grid squares in the key colors (Mastered = Done green, Working = In progress blue,
+   Stuck = Needs help red, Not started = gray); the Back bars plain */
+document.querySelectorAll('#sh-back [data-sh=back],#sh-fr [data-shfr]').forEach(b=>{ b.classList.add('skx-btn'); b.removeAttribute('style'); });
+document.querySelectorAll('#app .sl-btn,#app .sd-btn,#app .spdd-b').forEach(b=>{ if(b.closest('aside.drawer')) return; b.classList.remove('gold','ghost'); b.classList.add('skx-btn'); words(b); });
+document.querySelectorAll('#app [data-sd=wkb]').forEach(b=>{ if(/^[◀▶]$/.test(b.textContent.trim())) b.classList.add('skx-circ'); else b.classList.add('skx-btn'); });
+document.querySelectorAll('#app .sl-b .q').forEach(b=>{ if(b.dataset.skx) return; b.dataset.skx=1; if(NOEMOJI){ b.textContent=b.getAttribute('aria-label')||b.textContent; b.classList.add('skx-btn'); } else b.classList.add('skx-circ'); });
+document.querySelectorAll('#app .sl-now .sub').forEach(p=>{ if(p.dataset.skx||!NOEMOJI) return; p.dataset.skx=1; if(/Torah moment/.test(p.textContent)) p.textContent='Tap a name to open his page. Torah moment and Shout-out are next to each name.'; });
+document.querySelectorAll('body.sh-feat #app .sp-pills button[data-act=card]').forEach(b=>b.classList.add('skx-btn'));
+document.querySelectorAll('#app .sl-sec h3,#app .sp-card h3').forEach(h=>{ if(h.dataset.skx) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent)+' '; });
+document.querySelectorAll('body.sh-feat #app .sp-chips button').forEach(b=>{ b.classList.add('skx-pill'); words(b); });
+if(NOEMOJI) document.querySelectorAll('#sh-back span,body.sh-feat #app b,body.sh-feat #app h4,body.sh-feat #app h3 small,#sh-fr .frb span').forEach(x=>{ if(x.dataset.skxe) return; x.dataset.skxe=1; [...x.childNodes].forEach(n=>{ if(n.nodeType===3) n.textContent=n.textContent.replace(/[☀-➿⬜\u{1F000}-\u{1FAFF}️]\s?/gu,''); }); });
 /* headings without emojis */
 document.querySelectorAll('h1,h2,h3').forEach(h=>{ if(h.dataset.skx) return; h.dataset.skx=1; const f=h.firstChild; if(f&&f.nodeType===3) f.textContent=strip(f.textContent); });
 /* color key panel (shown in the picture when SKX_KEY is set) */
