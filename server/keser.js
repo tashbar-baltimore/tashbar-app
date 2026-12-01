@@ -249,6 +249,14 @@ async function pointList(db, s) {
   const ord = r => r.ord || r.at * 1000; return rows.sort((a, b) => ord(b) - ord(a)).slice(0, POINT_LIST).map(r => ({ id: r.id, house: r.house, n: r.n, name: r.byName || '', at: r.at, undone: r.undone === true,
     mine: r.by === s.id, canUndo: r.undone !== true && (r.by === s.id || s.role === 'lead') })); }
 
+/* what this teacher gave today (M. Heinemann 2026-12-01: "each teacher sees how many points she has given today"): her own addings
+   on this school day that were not undone, in all and per house. Only her own; never another teacher's. */
+async function myToday(db, s) {
+  const day = schoolDay(now()), out = { total: 0 }; HOUSES.forEach(h => { out[h] = 0; });
+  (await db.collection('pointlog').where('at', '>=', now() - 36 * 36e5).get()).forEach(d => { const r = d.data();
+    if (r.by === s.id && r.undone !== true && schoolDay(r.at) === day && HOUSES.indexOf(r.house) >= 0) { out[r.house] += r.n; out.total += r.n; } });
+  return out; }
+
 /* ---------- the calls ---------- */
 const GIRL = {
   async signIn(db, ip, code) { const r = await signInWith(db, ip, code, 'girl'); return { token: r.token, me: girlOut(r.id, r.who) }; },
@@ -324,7 +332,7 @@ const STAFF = {
     return makeStaff(db, name, 'staff'); },
   /* THE HOUSE POINTS APP (M. Heinemann 2026-12-01): every teacher; +1, +5 or +10; Undo */
   async teacherPoints(db, ip, token) { const s = await session(db, token, 'staff');
-    return { houses: await housePoints(db), list: await pointList(db, s), steps: POINT_STEPS, me: { name: s.who.name, role: s.who.role } }; },
+    return { houses: await housePoints(db), list: await pointList(db, s), today: await myToday(db, s), steps: POINT_STEPS, me: { name: s.who.name, role: s.who.role } }; },
   async addPoints(db, ip, token, house, n) { const s = await session(db, token, 'staff');
     house = clean(house, 12).toLowerCase(); if (HOUSES.indexOf(house) < 0) no('Pick a house.');
     n = Number(n); if (POINT_STEPS.indexOf(n) < 0) no('Add 1, 5 or 10 points.');
@@ -334,7 +342,7 @@ const STAFF = {
       tx.set(cref, { n: cn + 1 }); tx.set(tref, { [house]: Math.max(0, Math.floor(Number(td[house]) || 0)) + n }, { merge: true });
       const at = now(); tx.set(lref, { house, n, by: s.id, byName: s.who.name || '', at, ord: at * 1000 + (pointSeq++ % 1000), undone: false }); return { ok: true }; });
     if (v.many) no('That is a lot of points for one day. Try again tomorrow.');
-    return { added: { id, house, n }, houses: await housePoints(db), list: await pointList(db, s) }; },
+    return { added: { id, house, n }, houses: await housePoints(db), list: await pointList(db, s), today: await myToday(db, s) }; },
   async undoPoints(db, ip, token, id) { const s = await session(db, token, 'staff');
     id = String(id == null ? '' : id); if (!/^p[A-Za-z0-9_-]{6,20}$/.test(id)) no('Pick one to undo.');
     const tref = db.collection('sys').doc('housepoints'), lref = db.collection('pointlog').doc(id);
@@ -343,7 +351,7 @@ const STAFF = {
       const td = t.exists ? t.data() : {}; tx.set(tref, { [e.house]: Math.max(0, Math.floor(Number(td[e.house]) || 0) - e.n) }, { merge: true });
       tx.set(lref, { undone: true, undoneBy: s.id, undoneAt: now() }, { merge: true }); return { ok: true }; });
     if (v.gone) no('Pick one to undo.'); if (v.already) no('That was already undone.'); if (v.notYours) no('Only the teacher who added it (or the lead) can undo it.');
-    return { undone: id, houses: await housePoints(db), list: await pointList(db, s) }; },
+    return { undone: id, houses: await housePoints(db), list: await pointList(db, s), today: await myToday(db, s) }; },
   async staffMe(db, ip, token) { const s = await session(db, token, 'staff'); return { name: s.who.name, role: s.who.role }; },
   /* THE VERY FIRST STAFF CODE (the lead), with no secret key: Rabbi Khaver types a setup word of his own into the "keser" database
      (collection sys, document setup, field word: at least 8 letters, or field hash: the word's sha256, written by the keser-setup job) in the Google Cloud console. The staff page's "First time" screen

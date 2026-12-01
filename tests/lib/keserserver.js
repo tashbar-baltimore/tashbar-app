@@ -144,11 +144,13 @@ module.exports = async function keserServer() {
           t((await call('houses', [])).result.houses.torah === base.torah + 5 && (await call('myGems', [T])).result.houses.torah === base.torah + 5, 'House Points app: the points go straight onto the classroom board and the girls\' House Points');
           await call('addPoints', [ST, 'kehuna', 10]); await call('addPoints', [T2, 'malchus', 1]);
           const tp = await call('teacherPoints', [T2]); t(tp.ok && tp.result.houses.kehuna === base.kehuna + 10 && tp.result.houses.malchus === base.malchus + 1 && tp.result.list.length === 3 && tp.result.list[0].house === 'malchus' && tp.result.steps.join() === '1,5,10', 'House Points app: every teacher sees the three totals and the latest addings, newest first');
+          t(tp.result.today && tp.result.today.total === 6 && tp.result.today.torah === 5 && tp.result.today.malchus === 1 && tp.result.today.kehuna === 0, 'House Points app: a teacher sees what she gave today (her own only, not the lead\'s 10): ' + JSON.stringify(tp.result.today));
           const leads = tp.result.list.find(x => x.house === 'kehuna'); t(leads && !leads.mine && !leads.canUndo, 'House Points app: a teacher cannot undo another teacher\'s points');
           t(/Only the teacher who added it/.test(err(await call('undoPoints', [T2, leads.id]))), 'House Points app: the server refuses undoing someone else\'s points (not the lead)');
           for (const [h, n] of [['torah', 3], ['torah', -5], ['torah', 1000], ['torah', '5x'], ['gryffin', 5], ['', 1]]) t(!(await call('addPoints', [T2, h, n])).ok, 'House Points app: refused: ' + JSON.stringify([h, n]));
           const mine = tp.result.list.find(x => x.house === 'malchus'); r = await call('undoPoints', [T2, mine.id]);
           t(r.ok && r.result.houses.malchus === base.malchus && r.result.list.find(x => x.id === mine.id).undone, 'House Points app: Undo takes her points back off the house');
+          t(r.result.today && r.result.today.total === 5 && r.result.today.malchus === 0, 'House Points app: undone points come off what she gave today');
           t(/already undone/.test(err(await call('undoPoints', [T2, mine.id]))), 'House Points app: the same points cannot be undone twice');
           const tid = tp.result.list.find(x => x.house === 'torah').id; t((await call('undoPoints', [ST, tid])).ok && (await call('houses', [])).result.houses.torah === base.torah, 'House Points app: the lead can undo any teacher\'s points');
           for (const [fn, args] of [['teacherPoints', [T]], ['addPoints', [T, 'torah', 10]], ['undoPoints', [T, leads.id]]]) t(/staff only/.test(err(await call(fn, args))), 'House Points app: a girl\'s session is refused on ' + fn);
