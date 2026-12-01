@@ -45,8 +45,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         why: 'Look for a verb. There is none. So it is a *phrase*.' } },
       { t: '*Teach it back*: give your chavrusa the two tests.',
         act: { type: 'write', q: 'Your chavrusa asks: "Is it a phrase or a clause? And which clause?" Teach him the two tests.', what: 'sentence', sentence: false,
-          keys: [{ w: ['subject', 'verb', 'doer', 'action'], neg: false, tip: 'Test 1: say what a clause has.' },
-            { w: ['alone', 'stand', 'stands', 'lean', 'leans', 'wait', 'waiting', 'whole thought', 'complete', 'by itself', 'on its own'], neg: false, tip: 'Test 2: say how to tell the two kinds of clause.' }],
+          keys: [{ w: ['subject', 'verb', 'doer', 'action', 'noun', 'action word'], neg: false, tip: 'Test 1: say what a clause has.' },
+            { w: ['alone', 'stand', 'stands', 'lean', 'leans', 'wait', 'waiting', 'whole thought', 'complete', 'by itself', 'on its own', 'full sentence', 'makes sense', 'sentence', 'starts with', 'leaning'], neg: false, tip: 'Test 2: say how to tell the two kinds of clause.' }],
           caps: false, min: 8, max: 40, model: 'Look for a subject and a verb: none means a phrase. Then read the clause alone: it stands or it leans.',
           say: 'Write the two tests for your chavrusa.',
           how: ['Test 1: what does a clause have?', 'Test 2: read the clause alone. Does it stand, or lean?'] } }
@@ -55,8 +55,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { review: true, type: 'write',
         m: P('old-shul-interior-wooden-benches', 1024, 561, 'Inside an old shul: rows of wooden benches, white pillars and a balcony all around', 'Where is the siddur?'),
         q: 'Ovadia looked all over the shul for his siddur. Add a phrase that tells where he found it.', what: 'sentence', start: 'Ovadia found his siddur',
-        keys: [{ w: ['under', 'on', 'behind', 'beside', 'near', 'by', 'next to', 'below', 'inside', 'in', 'between', 'at', 'beneath', 'on top of'], neg: false, tip: 'Start your phrase with a place word, like under or behind.' }],
-        caps: true, min: 3, max: 14, model: 'Ovadia found his siddur under the back bench.',
+        keys: [{ w: ['under', 'underneath', 'on', 'behind', 'beside', 'near', 'by', 'next to', 'below', 'inside', 'in', 'between', 'at', 'beneath', 'on top of', 'against', 'among', 'above', 'outside', 'across', 'around', 'along', 'over', 'atop'], neg: false, tip: 'Start your phrase with a place word, like under or behind.' }],
+        traps: [{ w: ['in the morning', 'in the afternoon', 'at night', 'on shabbos', 'after davening', 'before davening', 'this morning'], soft: true, tip: 'That tells when. Write a phrase that tells where.' }],
+        caps: true, min: 2, max: 14, model: 'Ovadia found his siddur under the back bench.',
         say: 'Write a phrase that tells where.',
         how: ['A phrase that tells where starts with a place word.', 'Like this: "Avi found his hat on the top shelf."'] },
       { type: 'organizer', shape: 'compare',
@@ -68,15 +69,15 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         say: 'Put each part in its column.',
         how: ['No subject and verb? It is a phrase.', 'A clause: read it alone. Stands, or leans?'] },
       { type: 'edit',
-        q: 'Avi\'s note about the park: three groups cannot stand alone.',
-        t: 'After the long game. Avi rested in the shade. Because the sun was hot. Zeidy brought cold drinks. The boys thanked him. While they drank. Nissim told a joke.',
-        fix: [{ at: 'game.', to: 'game,', o: ['game!', 'game;'], why: '"After the long game" is a phrase. It joins Avi\'s clause.', hint: 'No subject and no verb. Can it be a sentence?' },
+        q: 'Avi\'s park note: three groups cannot stand alone. Each joins the clause right after it.',
+        t: 'After the game. Avi rested in the shade. Because the sun was hot. Zeidy brought cold drinks. While the boys drank. Nissim told a joke.',
+        fix: [{ at: 'game.', to: 'game,', o: ['game!', 'game;'], why: '"After the game" is a phrase. It joins Avi\'s clause.', hint: 'No subject and no verb. Can it be a sentence?' },
           { at: 'hot.', to: 'hot,', o: ['hot!', 'hot;'], why: '"Because the sun was hot" leans. It joins the next clause.', hint: 'Read it alone. Does it leave you waiting?' },
-          { at: 'drank.', to: 'drank,', o: ['drank!', 'drank;'], why: '"While they drank" leans. It joins Nissim\'s clause.', hint: 'Read it alone. Does it stand?' }],
+          { at: 'drank.', to: 'drank,', o: ['drank!', 'drank;'], why: '"While the boys drank" leans. It joins Nissim\'s clause.', hint: 'Read it alone. Does it stand?' }],
         say: 'Find three groups that cannot stand alone. Make each period a comma.',
-        how: ['Read each group alone. Does it stand, or lean?', 'A group that leans joins the next clause with a comma.'] }
+        how: ['Read each group alone. Does it stand, or lean?', 'Here, each one joins the clause right after it, with a comma.'] }
     ],
-    done: 'A *clause* has a subject and a verb. *Independent* stands. *Dependent* leans. A *phrase* has no pair.'
+    done: 'A *clause* has a subject and a verb. *Independent* stands. *Dependent* leans. A *phrase* has no subject and verb.'
   });
 
   /* .01 Clause Builder (L.7.1b): simple, compound and complex sentences; build a complex one with a leaning word; the comma after an
@@ -91,17 +92,17 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     hook: { kind: 'notice',
       m: P('core-math-meas0501-today', 1100, 620, 'Boys and a father measure a long wooden board in a lumber store', 'Measure, then cut'),
       t: 'A: "Avi cut the board, and he measured it." B: "Before Avi cut the board, he measured it."',
-      q: 'Which one tells you what he did first?',
+      q: 'Which one makes clear he measured before he cut?',
       o: ['Sentence B', 'Sentence A'],
       pay: '*Before* makes one clause lean on the other. B is a *complex sentence*.' },
     learn: [
       { t: 'Count the clauses. Is it *simple*, *compound* or *complex*? And, but, or, so join two that stand.',
-        m: { type: 'table', head: ['Example', 'Kind: its clauses'],
+        m: { type: 'table', head: ['Example', 'What kind? Its clauses'],
           rows: [['Dov cut the board.', 'simple: one stands'], ['Dov cut the board, and Avi swept.', 'compound: two stand'], ['Before Dov cut the board, Avi measured it.', 'complex: one stands, one leans']],
           hi: [[2, 1]] } },
       { t: 'Step 1: put a *leaning word* before one clause.',
         m: { type: 'table', head: ['Leaning word', 'It tells'], rows: [['because, since', 'why'], ['when, before, after, while', 'when'], ['although', 'a surprise']] },
-        act: { type: 'cloze', t: '___ Dov cut the board, Avi measured it.', o: ['Before', 'And', 'But'], a: 'Before',
+        act: { type: 'cloze', t: '___ the saw was loud, Dov covered his ears.', o: ['Because', 'And', 'But'], a: 'Because',
           say: 'Pick the word that makes the first clause lean.',
           how: ['And and but join two clauses that both stand.', 'A *leaning word* makes one clause wait for the other.'] } },
       { t: 'Step 2: dependent clause first? A *comma* where it ends. Last? No comma.',
@@ -113,8 +114,8 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       { t: '*Teach it back* to your chavrusa.',
         m: P('hand-bell', 500, 439, 'A shiny metal hand bell with a handle', 'The bell'),
         act: { type: 'write', q: 'Your chavrusa wrote: "The bell rang, and we lined up." Teach him to make it complex.', what: 'sentence', sentence: false,
-          keys: [{ w: ['leaning', 'lean', 'leans', 'dependent', 'instead', 'change', 'replace', 'swap', 'take out', 'remove', 'drop', 'front', 'start', 'begin', 'first', 'although', 'since', 'before', 'after', 'if'], neg: false, tip: 'Say what to do with and. Which kind of word goes in?' },
-            { w: ['comma'], neg: false, tip: 'Say where the comma goes.' }],
+          keys: [{ w: ['leaning', 'lean', 'leans', 'dependent', 'instead', 'replace', 'swap', 'take out', 'remove', 'drop', 'cross out', 'although', 'since'], neg: false, tip: 'Say what happens to and: take it out, or use a leaning word instead.' },
+            { w: ['comma'], tip: 'Say where the comma goes.' }],
           caps: false, min: 8, max: 40, model: 'Use a leaning word, not and: When the bell rang, we lined up. The comma goes where the dependent clause ends.',
           say: 'Write the steps for your chavrusa.',
           how: ['Step 1: which word makes a clause lean?', 'Step 2: where does the comma go?'] } }
@@ -134,7 +135,7 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
         how: ['And and but keep both clauses standing: compound.', 'Pick the word that makes "Abba drilled the holes" lean and tells when.'] },
       { type: 'edit',
         q: 'Avi\'s sukkah report has three mistakes with commas.',
-        t: 'Before Avi cut the board he measured it. Dov held the square while, Avi drew a line. When the wall stood up the boys cheered. Abba smiled because it was straight.',
+        t: 'Before Avi cut the board he measured it. Dov held the ruler while, Avi drew a line. When the wall stood up the boys cheered. Abba smiled because it was straight.',
         fix: [{ at: 'board', to: 'board,', o: ['board.', 'board;'], why: 'The dependent clause comes first. A comma ends it.', hint: 'Where does the leaning clause end?' },
           { at: 'while,', to: 'while', o: ['while.', 'while;'], why: 'No comma inside a clause. "While Avi drew a line" stays whole.', hint: 'Does a comma belong inside one clause?' },
           { at: 'up', to: 'up,', o: ['up.', 'up;'], why: '"When the wall stood up" comes first. Comma after it.', hint: 'Where does the leaning clause end?' }],
@@ -159,11 +160,11 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
       t: '"Chirping on the fence post, Moshe saw a robin."',
       q: 'Who does the sentence say was chirping?',
       o: ['Moshe', 'The robin'],
-      pay: 'It says *Moshe*! A *modifier* describes the word right after the comma.' },
+      pay: 'It says *Moshe*! A *modifier* describes the doer right after the comma.' },
     learn: [
       { t: 'Step 1: "Running for the bus, Dovid\'s hat flew off." Find the *modifier*. Ask: who was running?',
         m: P('school-bus-drawing-side', 1100, 550, 'A drawing of a yellow bus from the side, with many windows and a green door', 'Running for the bus') },
-      { t: 'Step 2: look right after the comma. A hat cannot run! The modifier *dangles*.',
+      { t: 'Step 2: right after the comma is "Dovid\'s hat". The hat is the doer. A hat cannot run! The modifier *dangles*.',
         m: { type: 'tiles', w: ['Running for the bus,', 'Dovid\'s hat', 'flew off.'], hi: [1] },
         act: { type: 'tiles', q: 'Fix 1: the one who ran goes right after the comma.', w: ['Running for the bus,', 'Dovid', 'lost his hat.'], extra: ['his hat', 'flew off.'],
           say: 'Build it so the runner comes right after the comma.',
@@ -180,31 +181,33 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           how: ['Who is the only one? Put *only* right before him.', 'Like this: "Only Ari ate the kugel": no one else did.'] } },
       { t: '*Teach it back*: give your chavrusa the doer test.',
         act: { type: 'write', q: 'Your chavrusa wrote: "Walking into shul, the lights were off." Teach him how to fix it.', what: 'sentence', sentence: false,
-          keys: [{ w: ['who', 'doer', 'person', 'subject', 'someone'], neg: false, tip: 'Say what to ask about the opener.' },
-            { w: ['comma', 'right after', 'next to', 'after it', 'beside', 'clause', 'own subject'], neg: false, tip: 'Say where the doer must go.' }],
+          keys: [{ w: ['who', 'doer', 'person', 'subject', 'someone', 'cannot walk', 'did not walk', 'were not walking', 'lights cannot', 'we walked', 'we were', 'doing it', 'did it'], neg: false, tip: 'Say what to ask about the opener.' },
+            { w: ['comma', 'right after', 'next to', 'after it', 'beside', 'clause', 'own subject', 'we saw', 'we walked', 'as we'], neg: false, tip: 'Say where the doer must go.' }],
+          traps: [{ w: ['lights right after', 'keep it after', 'the lights is the doer', 'subject is the lights'], tip: 'The lights did not walk. Who did? Put that doer right after the comma.' }],
           caps: false, min: 8, max: 40, model: 'Ask who was walking. Put him right after the comma: Walking into shul, we saw the lights were off.',
           say: 'Write the test for your chavrusa.',
           how: ['First: what do you ask about the opener?', 'Then: where must that doer go?'] } }
     ],
     play: [
-      { review: true, type: 'combine',
+      { review: true, type: 'dictation',
         m: P('core-f-l0306-today', 1100, 618, 'A boy and his grandfather take a tray of cupcakes from the oven, with two challahs on the table', 'With Zeidy'),
-        story: 'Eli and Zeidy baked cupcakes for Shabbos. The cupcakes baked in the oven. At the same time, Eli washed the bowls.',
-        a: 'Eli washed the bowls.', b: 'The cupcakes baked.', o: ['while', 'and', 'but'], j: 'while',
-        say: 'Join them so one clause leans. Pick the leaning word.',
-        how: ['And and but keep both clauses standing.', 'Which word makes "the cupcakes baked" lean and tells when?'] },
+        q: 'Eli and Zeidy baked cupcakes for Shabbos. Listen to Eli\'s complex sentence.',
+        hear: 'While the cupcakes baked, Eli washed the bowls.',
+        w: ['While', 'the', 'cupcakes', 'baked,', 'Eli', 'washed', 'the', 'bowls.'], extra: ['baked', 'And'],
+        say: 'Listen. Build it with the comma where the leaning clause ends.',
+        how: ['The leaning clause starts with While.', 'It comes first, so a comma goes where it ends.'] },
       { type: 'sort',
-        m: P('brown-white-cow-field', 870, 699, 'A brown and white cow standing in a green field', 'The class farm trip'),
+        m: P('brown-goat-grass', 854, 960, 'A brown and white goat standing on the grass', 'The class farm trip'),
         q: 'Yehuda\'s notes from the class farm trip. Which openers dangle?',
         bins: ['Clear: the doer is right after the comma', 'Dangles: the wrong word is after the comma'],
         cards: [['Feeding the goats, Refael laughed.', 0], ['Feeding the goats, the bag ripped.', 1], ['Chewing its hay, the cow stared at us.', 0], ['Chewing its hay, we watched the cow.', 1], ['Tired from the walk, the boys sat down.', 0], ['Tired from the walk, the bus took us home.', 1]],
-        say: 'Sort each line. Check the word right after the comma.',
+        say: 'Sort each line. Check the doer right after the comma.',
         how: ['Ask who does the opener.', 'Then look right after the comma. Is that the doer?'] },
       { type: 'edit',
         q: 'Dov\'s sukkah note: three of the openers dangle.',
-        t: 'Climbing the ladder, the drill slipped. Holding the wall, Dov felt it shake. While carrying the schach, the rain began. Hanging the lantern, Abba smiled. Looking up, the moon lit the sky.',
+        t: 'Climbing the ladder, the drill slipped. Holding the wall, Dov felt it shake. Carrying the schach, the rain began. Hanging the lantern, Abba smiled. Looking up, the moon lit the sky.',
         fix: [{ at: 'Climbing', to: 'As Abba climbed', o: ['As the drill climbed', 'Climbed'], why: 'A drill cannot climb. The opener got its own subject.', hint: 'Who was climbing? It was not the drill.' },
-          { at: 'carrying', to: 'we carried', o: ['the rain carried', 'it carried'], why: 'Rain cannot carry schach. Now the clause says who did.', hint: 'Who carries schach? Not the rain.' },
+          { at: 'Carrying', to: 'As Dov carried', o: ['As the rain carried', 'Carried'], why: 'Rain cannot carry schach. Now the clause says who did.', hint: 'Who carries schach? Not the rain.' },
           { at: 'Looking', to: 'When Dov looked', o: ['When the moon looked', 'Looked'], why: 'The moon did not look up. Dov did.', hint: 'Who looked up? Not the moon.' }],
         say: 'Tap the first word of each opener that dangles. Fix it.',
         how: ['For each opener, ask: who is doing it?', 'Is the doer right after the comma? If not, give the opener a subject.'] }
@@ -223,16 +226,25 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'Clauses, on your own. Combine with "when": "The light turns green. The battery is charged."': 'Put when in front of the first sentence. Now that clause leans.\nFind where the leaning clause ends. The comma goes there, not inside it.\nLike this: "When the glue dried, Abba hung the shelf."',
     'Clauses, on your own. Which word starts a dependent clause?': 'Try each word in front of "it rained, we stayed in."\nDoes the first clause now lean, so it needs the rest?\nLike this: "Since it rained, we stayed in." Since makes it lean.'
   });
-  var Q3 = 'What is wrong with this sentence?', H3 = 'Find the opener before the comma. Who is doing it?\nLook at the word right after the comma. Is that the doer?\nLike this: "Running for the bus, Dovid\'s hat flew off." A hat cannot run.';
+  var Q3 = 'What is wrong with this sentence?', H3 = 'Find the opener before the comma. Who is doing it?\nLook at the doer right after the comma. Is that who did it?\nLike this: "Running for the bus, Dovid\'s hat flew off." A hat cannot run.';
   var H02 = {
-    'Which sentence is clear about who was eating?': 'Find the -ing opener. Ask: who is eating?\nLook at the word right after the comma. Can it eat?\nLike this: "Running for the bus, Dovid\'s hat flew off." A hat cannot run.',
-    'Which sentence says that nobody except Tova knew the answer?': 'Only limits the word right after it.\nIn each sentence, find the word after only.\nLike this: "Only Ari ate the kugel": no one else. "Ari ate only the kugel": nothing else.'
+    'Which sentence is clear about who was eating?': 'Find the -ing opener. Ask: who is eating?\nLook at the doer right after the comma. Can it eat?\nLike this: "Running for the bus, Dovid\'s hat flew off." A hat cannot run.',
+    'Which sentence says that nobody except Tuvia knew the answer?': 'Only limits the word right after it.\nIn each sentence, find the word after only.\nLike this: "Only Ari ate the kugel": no one else. "Ari ate only the kugel": nothing else.'
   };
   /* a check question that shows a sentence (pic) is looked up as 'question || first 60 letters of the sentence' first (src/Activities.html keyOf) */
   H02[Q3] = H3; H02[Q3 + ' || ' + 'Barking loudly, we watched the dog run by.'.slice(0, 60)] = H3;
   HOW('LANG.GRAM.L08.02', H02);
+  /* .02 Show me, check 2 (packs/ReadMore.html): it named Tova, a girl, in this boys' app. The check list is the same object in BANK_ALL
+     and this file loads after it: the question and its choices now name Tuvia. The shared pack is unchanged. Done again after a lesson is built. */
+  function boyName(L) { try {
+    var BA = typeof BANK_ALL !== 'undefined' ? BANK_ALL : null, C = L || (BA && BA['LANG.GRAM.L08.02'] && BA['LANG.GRAM.L08.02'].check);
+    (Array.isArray(C) ? C : []).forEach(function (c) { if (!c || !/\bTova\b/.test(String(c.q))) return;
+      var sw = function (x) { return typeof x === 'string' ? x.replace(/\bTova\b/g, 'Tuvia') : Array.isArray(x) ? x.map(sw) : x; };
+      Object.keys(c).forEach(function (k) { c[k] = sw(c[k]); }); });
+  } catch (e) {} }
+  boyName();
   try {
-    if (typeof buildMission === 'function') { var bm0 = buildMission; buildMission = function (id) { var r = bm0.apply(this, arguments); if (MINE[id]) put(id); return r; }; }
+    if (typeof buildMission === 'function') { var bm0 = buildMission; buildMission = function (id) { var g = id === 'LANG.GRAM.L08.02'; if (g) boyName(); var r = bm0.apply(this, arguments); if (g) { boyName(); boyName(r); } if (MINE[id]) put(id); return r; }; }
     if (typeof buildRetry === 'function') { var br0 = buildRetry; buildRetry = function (id) { var r = br0.apply(this, arguments); if (MINE[id]) put(id); return r; }; }
   } catch (e) {}
 
