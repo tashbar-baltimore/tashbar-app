@@ -1,0 +1,222 @@
+<script>
+/* U_G6_WRIT_RES.html: Grade 6 research writing, WRIT.RES.L07.01-.04 (Round 2, master prompt 5): narrow the question; quote or paraphrase;
+   credit the source; notes to outline. Built by claude.ai/code/session_015qUdtiwmiKCRasRRzBriUM. Plan: docs/lesson-redesign/plans/G6-WRIT.RES.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lessons. They replace the older versions in src/CoreDataW4818.html (this file loads after it),
+     so never edit a shared data file for a Round 2 lesson.
+   - KEEP(id, {...}): "How to do it" boxes for this unit's check questions (the check lists in CoreDataW4818.html), keyed by their fixed text.
+     packs (HowToDo) load after this file and may assign whole TL_DO entries, so each entry is a property whose setter keeps these steps
+     (as in U_G5_WRIT_RES.html).
+   Every lesson runs the proven order (flow 'explicit'): Try it 1 reviews the skill it builds on, the learn cards are the worked example
+   (I do), then we do, then you do with the big moment. Cast: The Beacon newsroom (Akiva, Eli, Gavriel, Yoni, Benny; Mr. Gross).
+   The sources are practice sources made up for these lessons. No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; delete b.watch; delete b.oops; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+  var P = window.TL_PICS = window.TL_PICS || {};   /* the Grade 5 drawn book and magazine (art/pics, catalog row), for the review label screen in .03 */
+  P['g5-writ-res-sources-wide'] = P['g5-writ-res-sources-wide'] || { file: 'g5-writ-res-sources-wide.webp', w: 1100, h: 300, alt: 'A drawing of a book cover and an open magazine on a desk, with the words drawn as plain bars' };
+  function pic(id, file, w, h, alt, cap) { var m = { type: 'photo', id: id, file: file, w: w, h: h, alt: alt }; if (cap) m.cap = cap; return m; }
+
+  /* ---------- .01 Narrow the Question (the Beacon newsroom: Mr. Gross gives one-word topics) ---------- */
+  L('WRIT.RES.L07.01', { style: 'workshop', flow: 'explicit', band: 'M68', pic: '🔍',
+    today: 'I can narrow a big topic to one question',
+    bridge: 'WRIT.RES.L05.01', bridgeName: 'Good Question',
+    why: 'A question the right size gets the report finished.',
+    hook: { kind: 'puzzle', pic: '🧩', m: pic('w48-g6u1-opener', 'w48-g6u1-opener.webp', 1100, 620, 'Five boys around a newsroom table covered in papers and photos, talking over which story to run', 'The Beacon newsroom'),
+      t: 'Mr. Gross writes one word on the board: Trains.', q: 'How can one word become a short report?',
+      pay: 'Zoom in: the *topic*, one *part*, then one *question*.' },
+    learn: [
+      { t: 'Zoom in: *topic*, one *part*, one *question*. Then test it.',
+        m: { type: 'organizer', shape: 'chain', title: 'Mr. Gross zooms in', slots: ['Topic', 'One part', 'Question'], join: 'zoom in', cards: ['Trains', 'The freight train past our yeshiva', 'How does that train carry goods to Baltimore?'] } },
+      { who: { q: 'Akiva asks: “What will trains look like in 2300?” Is it ready?',
+        o: [['Eli', 'No. No source knows the future. It *can’t be found*.'], ['Benny', 'Yes. It starts with What, so it is not yes/no.']], a: 0,
+        why: 'No book can know 2300. It *can’t be found*.' } },
+      { t: 'Now zoom with Gavriel. Skip a *too big* card and a *yes/no* card.',
+        act: { type: 'storymap', q: 'Mr. Gross gives Gavriel a topic: snow. Zoom in with him, one step at a time.',
+          slots: ['Topic', 'One part', 'Question'], cards: ['Snow', 'The city’s snowplows', 'How do the plows clear our street?'],
+          extra: ['Is snow cold?', 'What is everything about winter?'],
+          say: 'Put each card in its step: topic, part, question.',
+          how: ['The whole subject first. Then one piece of it.', 'Then a how question about that piece. A whole book? Too big. One-word answer? Yes/no.', 'Then tell your chavrusa why the two extra cards fail.'] } }],
+    play: [
+      { type: 'cloze', review: true, m: pic('baltimore-skyline', 'baltimore-skyline.webp', 960, 799, 'Tall city buildings lit up in the evening, reflected in harbor water', 'Baltimore’s harbor'),
+        q: 'Yoni asks: “Is the harbor busy?” One word answers it: yes.',
+        t: '___ ships come to the Baltimore harbor?', o: ['Why do', 'Do', 'Can'], a: 'Why do',
+        say: 'Pick the word that needs more than a yes.',
+        how: ['Do and Can get a yes or a no.', 'How and Why need a longer answer. Like this: “Why is the bus late?”'] },
+      { type: 'edit',
+        q: 'Benny’s plan for the yeshiva bus, with two draft questions. Three spots fail a test.',
+        t: 'Topic: buses. Part: all buses. Question 1: Does our bus stop safely? Question 2: How does our bus run in 3000?',
+        fix: [{ at: 'all', to: 'our yeshiva’s', o: ['most', 'the world’s'], why: 'All buses would fill a book. Zoom in to ours.', hint: 'Could a short report cover that much?' },
+          { at: 'Does', to: 'How does', o: ['Is', 'Can'], why: 'A how question needs more than one word.', hint: 'Can one word answer this question?' },
+          { at: '3000?', to: 'winter?', o: ['2500?', 'the future?'], why: 'No source knows the year 3000.', hint: 'Could any source know that year?' }],
+        say: 'Fix the three spots in Benny’s plan.',
+        how: ['Test each line: too big? Yes/no? Can’t be found?', 'Tap the word that breaks the test.', 'Pick the fix. Like this: “Is it cold?” becomes “Why is it cold?”'] },
+      { type: 'write', m: pic('challah-on-shabbos-tray', 'challah-on-shabbos-tray.webp', 930, 720, 'A big braided challah with sesame seeds on a silver challah tray, on a dining table', 'Your topic: Shabbos food'),
+        q: 'Mr. Gross gives you the topic: Shabbos food. Zoom in to one food.', what: 'question', lines: 2, sentence: false,
+        plan: ['Topic: Shabbos food', 'One part: one food', 'A how or why question about it'],
+        keys: [{ w: ['how', 'why'], tip: 'Start with How or Why. Then one word cannot answer it.', neg: false },
+          { w: ['eat', 'eats', 'eaten', 'ate', 'eating', 'food', 'foods', 'dish', 'dishes', 'bake', 'baked', 'bakes', 'baking', 'cook', 'cooked', 'cooks', 'cooking', 'made', 'make', 'makes', 'serve', 'served', 'serves', 'taste', 'tastes', 'bread', 'loaves', 'loaf', 'challah', 'challos', 'cholent', 'chamin', 'kugel', 'fish', 'soup', 'chicken', 'meat', 'salad', 'cake', 'dessert', 'wine', 'grape juice', 'eggs', 'potatoes', 'rice', 'beans', 'hummus', 'tzimmes', 'jachnun', 'schnitzel', 'lechem mishneh', 'blech', 'hot plate', 'crockpot', 'warm', 'hot', 'oven'], tip: 'Ask about food: how it is made, served or eaten.', neg: false }],
+        order: [0, 1], orderTip: 'Start with How or Why. Then ask about your one food.',
+        traps: [{ w: ['all food', 'every food', 'all the food', 'everything about', 'shabbos food', 'all foods', 'the whole world', 'all over the world', 'every country'], tip: 'That is too big. Zoom in to one food.' },
+          { w: ['in 3000', 'in 2300', 'in the future', 'years from now', 'next year', '100 years', 'one day be', 'will look', 'will taste', 'will change', 'will be in', 'will be like'], tip: 'No source knows the future. Ask about today: does, not will.' }],
+        min: 4, max: 18, model: 'How does a bakery braid challah for Shabbos?',
+        say: 'Write a how or why question about one Shabbos food.',
+        how: ['Pick one food. Like this: topic Pesach, part matzah.', 'Ask How or Why about it: “How is matzah baked so fast?”', 'Test it: not too big, not yes/no, can be found.'] }],
+    done: 'I can narrow a big topic to one question.' });
+
+  /* ---------- .02 Quote or Paraphrase? (Gavriel's water report: Mr. Weiss's book, the city web page, Mr. Haddad the engineer) ---------- */
+  L('WRIT.RES.L07.02', { style: 'build', flow: 'explicit', band: 'M68', pic: '💬',
+    today: 'I can choose to quote or paraphrase each note',
+    bridge: 'WRIT.RES.L06.02', bridgeName: 'Note Cards',
+    why: 'Your own words make the report yours. Quotes add power where it counts.',
+    hook: { kind: 'notice', pic: '🔎', m: pic('w48-check-source', 'w48-check-source.webp', 800, 600, 'A boy compares two open books and a printed page with a magnifying glass while a friend looks on', 'Gavriel’s notes for the water report'),
+      t: 'Gavriel’s report is all quotes, line after line.', q: 'Why does it sound like nobody wrote it?',
+      pay: 'He copied it all. *Paraphrase* plain facts. *Quote* only words that matter.' },
+    learn: [
+      { t: 'A *plain fact* in quotes is a *wasted quote*. Strong words made plain are a *lost phrase*.',
+        m: { type: 'organizer', shape: 'compare', title: 'Two mistakes in Eli’s draft, and the fix', cols: ['The mistake', 'The fix'], rows: ['A wasted quote', 'A lost phrase'],
+          cards: ['Weiss writes, “Rain and melting snow fill the reservoirs.”', 'Weiss explains that the lakes fill when it rains or snows.', 'Weiss says the reservoirs hold a lot of water.', 'Weiss calls the reservoirs “the city’s savings account of water.”'] } },
+      { t: '*Quote* when the exact words matter. A *definition* or a strong phrase.',
+        act: { type: 'organizer', shape: 'compare', q: 'Gavriel’s notes from Mr. Weiss’s book and from Mr. Haddad, the engineer.',
+          cols: ['Quote it', 'Paraphrase it'], rows: ['Mr. Weiss’s book', 'Mr. Haddad'],
+          cards: ['The reservoirs are the city’s savings account of water.', 'Rain and melting snow fill the reservoirs.', 'Turbidity means how cloudy the water is.', 'We test the water every day.'], show: [0, 1],
+          say: 'Put Mr. Haddad’s two notes where they belong.',
+          how: ['Look at Mr. Weiss’s row: the strong phrase is quoted.', 'Ask: would my own words lose something? A definition: quote it. A plain fact: paraphrase it.', 'Then tell your chavrusa why.'] } }],
+    play: [
+      { type: 'evidence', review: true, m: pic('core-c45-p-tower', 'core-c45-p-tower.webp', 1100, 620, 'A stone water tower on a hill with a cutaway pipe', 'Where the city’s water goes'),
+        q: 'Web page: “Big pipes carry lake water to the plant.” Gavriel tried three note cards.',
+        p: ['Big pipes carry lake water to the plant. Source: web page.', 'Lake water flows through huge tubes to the plant. Source: web page.', 'Lake water flows through huge tubes to the plant.'],
+        a: 1, look: 'the good note card',
+        say: 'Tap the card in his own words, with its source.',
+        how: ['Same words in the same order? That is copied.', 'Then check the end: does it name the source?'] },
+      { type: 'write', m: pic('w48-best-evidence', 'w48-best-evidence.webp', 800, 600, 'Two boys sort evidence cards: a folder with a chart on one side, a crumpled flyer on the other', 'Gavriel writes his report'),
+        q: 'Mr. Haddad told Gavriel a plain fact. Paraphrase it in Gavriel’s report.', p: ['We test the water every day.'],
+        start: 'Mr. Haddad says that', what: 'sentence', own: true,
+        keys: [{ w: ['test', 'tests', 'tested', 'testing', 'check', 'checks', 'checked', 'checking', 'sample', 'samples', 'examine', 'examines', 'inspect', 'inspects', 'make sure', 'makes sure'], tip: 'What do the workers do to the water?' },
+          { w: ['every day', 'each day', 'daily', 'all day', 'day'], tip: 'How often do they do it?' }],
+        traps: [{ w: ['we test the water every day'], tip: 'Those are his exact words. Say it your way.' }],
+        min: 4, max: 16, model: 'Mr. Haddad says that workers check the water each day.',
+        say: 'Finish the sentence: paraphrase Mr. Haddad’s plain fact.',
+        how: ['“Mr. Haddad says that” is written for you.', 'Say the fact your way. No quotation marks.', 'Like this: Rabbi Levi says that the shop opens early.'] },
+      { type: 'edit',
+        q: 'Eli’s draft paragraph. Fix his three quote choices.',
+        t: 'Mr. Haddad says workers test the water “daily.” Mr. Weiss calls the reservoirs the city’s storage. Mr. Haddad says turbidity is dirt.',
+        fix: [{ at: '“daily.”', to: 'every day.', o: ['“every day.”', '“each day.”'], why: 'A plain fact. Quote marks there are a wasted quote.', hint: 'Is this a plain fact anyone could say?' },
+          { at: 'storage.', to: '“savings account of water.”', o: ['lakes.', '“storage.”'], why: 'His strong phrase was lost. Quote it.', hint: 'What were Mr. Weiss’s exact, strong words?' },
+          { at: 'dirt.', to: '“how cloudy the water is.”', o: ['mud.', '“dirt.”'], why: 'A definition: keep his exact words.', hint: 'How did Mr. Haddad define turbidity?' }],
+        say: 'Fix Eli’s three quote choices.',
+        how: ['Plain fact in quote marks? Take them away.', 'Strong words or a definition made plain? Put his exact words back, in quotes.', 'Tap a word. Pick the fix.'] }],
+    done: 'I can choose to quote or paraphrase each note.' });
+
+  /* ---------- .03 Credit the Source (Benny's report on the Lloyd Street shul: Azoulay's book = 1845; the web page = a museum today; Mr. Halabi the guide = the mikveh and the quote) ---------- */
+  L('WRIT.RES.L07.03', { style: 'case', flow: 'explicit', band: 'M68', pic: '📣',
+    today: 'I can credit a source with a signal phrase',
+    bridge: 'WRIT.RES.L06.03', bridgeName: 'Source List',
+    why: 'Credit lets a reader check your facts and trust them.',
+    hook: { kind: 'mystery', pic: '🕵️', m: pic('lloyd-street-synagogue-baltimore', 'lloyd-street-synagogue-baltimore.jpg', 983, 687, 'The Lloyd Street Synagogue in Baltimore, built in 1845', 'The Lloyd Street shul in Baltimore'),
+      t: 'Benny writes, “A website says this shul is a museum.”', q: 'Which website? How can a reader check it?',
+      pay: 'He can’t, yet. Name the *source*: its title or its author.' },
+    learn: [
+      { t: 'A *signal phrase* names the source, plus a verb.',
+        m: { type: 'organizer', shape: 'chain', title: 'Benny’s sentence, in three parts', slots: ['The source', 'Who + a verb', 'The fact'], join: 'then', cards: ['In his book Shuls of Old Baltimore,', 'Mordechai Azoulay explains', 'that the shul was built in 1845.'] } },
+      { who: { q: 'Yoni writes: “According to the article, the shul is a museum now.” What kind of credit?',
+        o: [['Akiva', '*Vague credit*. Which article? A reader can’t find it.'], ['Eli', 'Full credit. It says “the article.”']], a: 0,
+        why: '“The article” names no title. That is *vague credit*.' } },
+      { t: 'Three kinds: *full credit*, vague credit, *no credit*.', m: pic('w48-beacon-cast', 'w48-beacon-cast.webp', 800, 600, 'Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book', 'Benny and the Beacon team'),
+        act: { type: 'sort', q: 'Every fact below came from one of Benny’s sources.', bins: ['Full credit', 'Vague credit', 'No credit'],
+          cards: [['The web page Lloyd Street Then and Now reports that the shul is a museum.', 0], ['Mr. Halabi, a museum guide, says the shul has a mikveh.', 0], ['A book says the shul was built in 1845.', 1], ['People online say the shul is very old.', 1], ['The shul has a mikveh downstairs.', 2], ['Its first rav came from Germany.', 2]],
+          say: 'Sort each sentence by the credit it gives.',
+          how: ['A title or an author’s name? Full credit.', 'Only “a book” or “people”? Vague. Nothing at all? No credit.', 'Then tell your chavrusa which ones a reader can check.'] } }],
+    play: [
+      { type: 'storymap', review: true, m: pic('library-bookshelves-lamps', 'library-bookshelves-lamps.webp', 1100, 1017, 'Long shelves full of books in a library, with lamps hanging above', 'Benny’s book'),
+        q: 'Last year you wrote source lists. Benny’s book: Shuls of Old Baltimore. Its author: Mordechai Azoulay.',
+        slots: ['The title', 'by the author'], cards: ['Shuls of Old Baltimore,', 'by Mordechai Azoulay'], extra: ['in 1845', 'from the library'],
+        say: 'Build the source-list line for Benny’s book.',
+        how: ['A book line: Title, by Author.', 'Like this: Birds of Maryland, by Avi Katz.'] },
+      { type: 'write', m: pic('w48-g8u1-opener', 'w48-g8u1-opener.webp', 1100, 620, 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', 'Benny’s report'),
+        q: 'Mr. Halabi, the museum guide, told Benny a fact. The shul has a mikveh downstairs.',
+        what: 'sentence',
+        keys: [{ w: ['Halabi'], tip: 'Name who said it: Mr. Halabi.', neg: false },
+          { w: ['explains', 'says', 'tells', 'told', 'reports', 'notes', 'shares', 'adds', 'mentions', 'describes', 'points out', 'explained', 'said', 'reported', 'writes', 'according to'], tip: 'Add a verb after his name, like explains.', neg: false },
+          { w: ['mikveh', 'mikvah', 'mikva', 'mikvaos'], tip: 'Give the fact: what is downstairs?', neg: false }],
+        traps: [{ w: ['someone says', 'someone said', 'people say', 'people said', 'according to someone', 'a man says', 'experts say'], tip: 'Name him. Who said it?' }],
+        min: 5, max: 20, model: 'Mr. Halabi, a museum guide, explains that the shul has a mikveh.',
+        say: 'Write Benny’s sentence with full credit: who, a verb, the fact.',
+        how: ['Who said it, by name. Not “someone.”', 'Then a verb, like explains.', 'Then the fact. Like this: Rabbi Levi says that the shop opens early.'] },
+      { type: 'edit',
+        q: 'Benny’s paragraph. The quote came from Mr. Halabi, the guide.',
+        t: 'The article says the shul is a museum today. A book says it was built in 1845. Someone says, “Every brick tells a story.”',
+        fix: [{ at: 'article', to: 'web page Lloyd Street Then and Now', o: ['website', 'big article'], why: 'Name its title, so a reader can find it.', hint: 'Which article? Name its title.' },
+          { at: 'book', to: 'book by Mordechai Azoulay', o: ['big book', 'book online'], why: 'Name the author, so a reader can check it.', hint: 'Who wrote that book?' },
+          { at: 'Someone', to: 'Mr. Halabi, a museum guide,', o: ['A man', 'People'], why: 'Name the person who said it.', hint: 'Who told The Beacon this?' }],
+        say: 'Fix the three vague credits in Benny’s paragraph.',
+        how: ['Find each borrowed fact or quote.', 'Ask: could a reader find this exact source?', 'Tap the vague word. Pick the credit that names it.'] }],
+    done: 'I can credit a source with a signal phrase.' });
+
+  /* ---------- .04 Notes to Outline (Akiva's report on the challah bakery: a book, a web page, Mr. Sasson the baker) ---------- */
+  L('WRIT.RES.L07.04', { style: 'teachback', flow: 'explicit', band: 'M68', pic: '🏛️',
+    today: 'I can turn notes into an outline with sources',
+    bridge: 'WRIT.ESSAY.L05.04', bridgeName: 'Group It',
+    why: 'An outline is the plan. Then the report almost writes itself.',
+    hook: { kind: 'challenge', pic: '🏆', m: pic('bakery-bread-shelves', 'bakery-bread-shelves.webp', 1100, 791, 'Wooden bakery shelves full of fresh loaves and rolls', 'Akiva’s report: the Shabbos challah'),
+      t: 'Akiva has six note cards about the challah bakery.', q: 'How do six cards become one plan?',
+      pay: 'An *outline*: *main points* in order, facts under each.' },
+    learn: [
+      { t: 'Each group becomes a *main point*. Its facts are *sub-points*, each with its source.',
+        m: { type: 'organizer', shape: 'compare', title: 'Gavriel’s outline: the water report', cols: ['Main point', 'Sub-point (source)'], rows: ['I.', 'II.', 'III.'],
+          cards: ['The reservoirs store the water.', 'A. Rain and snow fill them (book).', 'A plant cleans the water.', 'A. Sand and gravel filter it (web page).', 'Pipes carry it to our homes.', 'A. Mains run under the streets (web page).'] } },
+      { t: 'A *sub-point* is one fact. Its source goes in *parentheses* ( ).',
+        m: pic('core-math-meas0404-today', 'core-math-meas0404-today.webp', 1100, 620, 'A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles', 'Akiva’s interview notes'),
+        act: { type: 'write', q: 'Main point III: They bake the challah. Mr. Sasson, the baker: “We brush egg on top. It makes the challah shine.”',
+          what: 'sub-point', sentence: false,
+          keys: [{ w: ['egg', 'eggs'], tip: 'What goes on top?' },
+            { w: ['shine', 'shines', 'shiny', 'shining', 'glossy', 'golden', 'glow', 'glows'], tip: 'What does the egg do?' },
+            { w: ['Sasson', 'baker', 'interview'], tip: 'Add the source in parentheses: (Mr. Sasson).', neg: false }],
+          traps: [{ w: ['does not', 'doesn’t', 'doesnt', 'not shine', 'no shine', 'never'], tip: 'Read Mr. Sasson again: what does the egg do?' }],
+          min: 3, max: 14, model: 'Egg on top makes it shine (Mr. Sasson).',
+          say: 'Write a sub-point for III: no letter, just fact and source.',
+          how: ['No letter needed: just the fact, then the source in ( ).', 'Like this: Six strands make one braid (web page).', 'Then tell your chavrusa why it is not a main point.'] } }],
+    play: [
+      { type: 'sort', review: true, m: pic('core-f-flu0301-today', 'core-f-flu0301-today.webp', 1100, 618, 'Two boys in a backyard garden with corn, a hose and a big pumpkin, a sukkah frame behind them', 'Yoni’s report: the yeshiva garden'),
+        q: 'Yoni’s notes on the yeshiva garden. One group for each paragraph.', bins: ['Planting', 'Watering', 'Picking'],
+        cards: [['The boys dig small holes.', 0], ['Seeds go in straight rows.', 0], ['A hose runs to each bed.', 1], ['They water early in the morning.', 1], ['Tomatoes turn red when ripe.', 2], ['Herbs are cut with scissors.', 2]],
+        say: 'Sort each card into its group.',
+        how: ['Read the one fact on the card.', 'Ask: is it about planting, watering or picking?'] },
+      { type: 'edit',
+        q: 'Eli’s copy. The web page gave the 30 minutes.',
+        t: 'I. They mix the dough. A. It rises an hour. II. They braid it. III. They bake it. A. It bakes 30 minutes (online). IV. Egg makes it shine (Mr. Sasson).',
+        fix: [{ at: 'hour.', to: 'hour (book).', o: ['hour (me).', 'hour (a guess).'], why: 'Every sub-point needs its source.', hint: 'Where did this fact come from?' },
+          { at: '(online).', to: '(web page).', o: ['(Mr. Sasson).', '(book).'], why: 'Name the source you used, so you can credit it.', hint: 'Which source said 30 minutes?' },
+          { at: 'IV.', to: 'B.', o: ['V.', 'I.'], why: 'One fact can’t fill a paragraph. It is a sub-point under baking.', hint: 'Could one fact fill a whole paragraph?' }],
+        say: 'Fix the three spots in Eli’s outline.',
+        how: ['Is every main point big enough for a paragraph?', 'Does every sub-point end with a real source in ( )?', 'Tap a wrong spot. Pick the fix.'] },
+      { type: 'organizer', shape: 'compare', m: pic('core-c45-p-bakery', 'core-c45-p-bakery.webp', 1100, 620, 'Friday morning in a kosher bakery', 'Akiva’s report: the challah bakery'),
+        q: 'Akiva builds his whole outline. Row I is done. Put the next main points in order.',
+        cols: ['Main point', 'Sub-point (source)'], rows: ['I.', 'II.', 'III.'],
+        cards: ['They mix the dough.', 'Yeast makes it rise (book).', 'They braid it.', 'Six strands (web page).', 'They bake it.', 'Egg makes it shine (Mr. Sasson).'],
+        show: [0, 1], extra: ['The oven is hot.'],
+        say: 'Build the outline: each main point, then its sub-point.',
+        how: ['Main points in the order the challah is made.', 'Put each fact beside the main point it is about.', 'A fact with no source is not ready.'] }],
+    done: 'I can turn notes into an outline with sources.' });
+
+  /* ---------- "How to do it" for the check questions (2-3 steps, a worked example on other words, never the answer) ---------- */
+  KEEP('WRIT.RES.L07.01', { unit: 'U_G6_WRIT_RES', s: 'Write your big topic. Zoom in to one part.\nTurn that part into a how or why question.\nTest it: too big? Yes/no? Can’t be found?', q: {
+    'Benny wants to write about Pesach for The Beacon. His question: “What is everything about Pesach?” Which mistake is it?': 'Ask the three tests, one at a time.\nLike this: “What is everything about trains?” would fill a whole book.\nWhich test does Benny’s question fail?',
+    'Eli’s question for a report on the yeshiva’s new bus: “What will the bus look like in 50 years?” Which mistake is it?': 'Ask: could any book, web page or person know this today?\nLike this: “What will trains look like in 2300?” No source knows the future.\nName the test it fails.',
+    'Topic: the yeshiva library. Zoom in from topic to question. Tap the tiles in order.': 'Start with the whole topic.\nThen one part of it. Then the question about that part.\nLike this: snow, then the city’s plows, then “How do the plows clear our street?”' } });
+  KEEP('WRIT.RES.L07.02', { unit: 'U_G6_WRIT_RES', s: 'Ask: would my own words lose something?\nA plain fact: paraphrase it.\nA definition, a strong phrase or his own view: quote it.', q: {
+    'A report on a bakery. Mr. Peretz, the baker, explains: “Proofing is the time the dough rests and rises before it bakes.” Quote it or paraphrase it?': 'Ask: would my own words lose something?\nLike this: “Turbidity means how cloudy the water is” tells what a word means.\nDoes Mr. Peretz tell what a word means, or give a plain fact?',
+    'Same report. Benny writes: Mr. Peretz said, “The bakery opens at 5:00 in the morning.” What is wrong?': 'Look at the words inside the quotation marks.\nLike this: Weiss writes, “Rain and melting snow fill the reservoirs.” Anyone could say that.\nIs Benny’s quote a strong phrase, or a plain fact in quote marks?',
+    'Mr. Peretz said: “We light the ovens every morning before sunrise.” Paraphrase the plain fact. Tap the tiles in order.': 'Start with who said it, then the word that.\nLike this: Mr. Weiss explains that the lakes fill when it rains.\nThen when, then who does what.' } });
+  KEEP('WRIT.RES.L07.03', { unit: 'U_G6_WRIT_RES', s: 'Find every borrowed fact and quote.\nPut a signal phrase before it: who, plus a verb.\nName the author or the title, not just “the article.”', q: {
+    'A report on the yeshiva’s new sefer Torah. Yoni writes: “According to the article, the sofer worked on it for a year.” What kind of credit is this?': 'Look for a title or an author’s name.\nLike this: “A book says the shul is old” names no book. A reader cannot find it.\nDoes Yoni name the article, or just say “the article”?',
+    'Eli writes: “In his book The Sofer’s Craft, Rabbi Dovid Stein explains that a sofer writes with a quill.” What kind of credit is this?': 'Find the signal phrase: who, plus a verb.\nLike this: “In his book Shuls of Old Baltimore, Mordechai Azoulay explains…” names both.\nDoes Eli’s sentence name the book and the author?',
+    'Build a sentence that credits a paraphrased fact. Tap the tiles in order.': 'Who comes first, then the verb.\nLike this: Mr. Azoulay writes in his book that the shul is old.\nThe fact comes last.' } });
+  KEEP('WRIT.RES.L07.04', { unit: 'U_G6_WRIT_RES', s: 'Each group of notes is a main point: I, II, III.\nUnder it go its facts: A, B, C.\nEvery fact ends with its source in parentheses ( ).', q: {
+    'An outline on building the yeshiva sukkah. Under “II. They lay the s’chach on top,” Yoni wrote: “A. Each wall is a wood panel (Mr. Gross).” Which mistake is it?': 'Read the main point. Then read the fact under it.\nLike this: “Sand filters the water” does not belong under “Pipes carry it home.”\nIs Yoni’s fact about the s’chach? Does it have a source?',
+    'Same outline. Eli wrote main point “III. The ushpizin picture hangs by the door.” Which mistake is it?': 'A main point covers a whole paragraph.\nLike this: “The oven is hot” is one small fact. It cannot fill a paragraph.\nCould Eli’s line fill a whole paragraph?',
+    'Put the sukkah outline lines in order. Tap them in order.': 'Main point I first, then its fact.\nThen main point II, then its fact.\nLike this: I. They mix the dough. A. It rises an hour (book).' } });
+})(window.ONE_BITE, window.TL_DO);
+</script>

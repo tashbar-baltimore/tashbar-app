@@ -55,8 +55,10 @@ function confetti(id,n){ try{ if(RM()) return; const el=document.getElementById(
  for(let i=0;i<(n||60);i++){ const c=document.createElement('i'); c.className='cy-conf'; c.style.left=(Math.random()*100)+'%'; c.style.background=C[i%C.length]; c.style.animationDuration=(1.8+Math.random()*1.6)+'s'; c.style.animationDelay=(Math.random()*.5)+'s'; el.appendChild(c); setTimeout(()=>c.remove(),4000); } }catch(e){} }
 let AX=null; const sndOn=()=>{ try{ return typeof SND==='undefined'||SND.on!==false; }catch(e){ return true; } };
 function tone(f,w,d,v,ty){ try{ if(!sndOn()) return; AX=AX||new (window.AudioContext||window.webkitAudioContext)(); const t=AX.currentTime, o=AX.createOscillator(), g=AX.createGain(); o.type=ty||'triangle'; o.frequency.setValueAtTime(f,t+w); g.gain.setValueAtTime(0,t+w); g.gain.linearRampToValueAtTime(v,t+w+.01); g.gain.exponentialRampToValueAtTime(.0008,t+w+d); o.connect(g); g.connect(AX.destination); o.start(t+w); o.stop(t+w+d+.05); }catch(e){} }
-const FX={ ding(){ tone(880,0,.15,.08); tone(1320,.08,.25,.07); }, buzz(){ tone(170,0,.3,.08,'sawtooth'); }, tick(){ tone(660,0,.08,.05,'square'); }, go(){ tone(523,0,.12,.09); tone(784,.1,.3,.09); },
- them(){ tone(392,0,.1,.04); tone(523,.07,.12,.04); }, fan(){ [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.3,.08)); }, drum(){ for(let i=0;i<14;i++) tone(110+(i%2)*20,i*.07,.09,.1,'square'); }, stamp(){ tone(90,0,.25,.12,'square'); } };
+/* 2026-12-01 sound everywhere: each moment tries the shared library (TLK.sfx) first; the old tones stay as the fallback */
+const LX=(n,o)=>{ try{ return !!(window.TLK&&TLK.sfx&&TLK.sfx(n,o)); }catch(e){ return false; } };
+const FX={ ding(){ if(LX('right')) return; tone(880,0,.15,.08); tone(1320,.08,.25,.07); }, buzz(){ if(LX('wrong')) return; tone(170,0,.3,.08,'sawtooth'); }, tick(){ if(LX('tick')) return; tone(660,0,.08,.05,'square'); }, go(){ if(LX('level')) return; tone(523,0,.12,.09); tone(784,.1,.3,.09); },
+ them(){ if(LX('tile',{v:.6})) return; tone(392,0,.1,.04); tone(523,.07,.12,.04); }, fan(){ if(LX('done')) return; [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,.3,.08)); }, drum(){ if(LX('dice')) return; for(let i=0;i<14;i++) tone(110+(i%2)*20,i*.07,.09,.1,'square'); }, stamp(){ if(LX('thunk')) return; tone(90,0,.25,.12,'square'); } };
 /* an answer list: buttons while he can answer; after it, the same list as information (right one marked), never a button */
 function opts(q,attr,picked,hide){ const LT='ABCDEF';
  if(picked&&!picked.pending) return `<div class="cy-ops cy-done">${q.o.map((o,k)=>{ const r=k===picked.right, w=k===picked.c&&!picked.ok; return `<div class="cy-opi${r?' cy-r':''}${w?' cy-w':''}"><span class="cy-lt">${LT[k]}</span><span>${E(o)}</span>${r?P('prog','✓ Right answer'):w?P('lock','Your answer'):''}</div>`; }).join('')}</div>`;
@@ -111,7 +113,7 @@ const C=(fn,...a)=>{ const g=R.gen; return K.call(fn,...a).then(v=>g===R.gen?v:n
 function loadStats(){ C('arMyStats').then(s=>{ R.stats=s; if(R.v==='home') aDraw(); }).catch(()=>{}); }
 function cfLoad(){ C('arCfList').then(x=>{ R.cfl=x; if(R.v==='home') aDraw(); }).catch(()=>{}); }
 const ADEF={scene:'ycw-c-arena',title:'Chavrusa Arena',onBack:()=>aAct('home'),onClose:()=>{ stopAll(); R.gen++; R.m=null; R.g=null; }};
-function aOpen(){ if(!K.on()) return; ADEF.icon=icon('ycw-ic-arena','ycb-ic-duels'); if(!workDone()){ R.v='locked'; view('arena',ADEF,false,lockedH()); return; } reset(); aDraw(); loadStats(); cfLoad(); try{ SND.tap&&SND.tap(); }catch(e){} }
+function aOpen(){ if(!K.on()) return; ADEF.icon=icon('ycw-ic-arena','ycb-ic-duels'); if(!workDone()){ R.v='locked'; view('arena',ADEF,false,lockedH()); return; } reset(); aDraw(); loadStats(); cfLoad(); try{ if(LX('enter')) return; SND.tap&&SND.tap(); }catch(e){} }
 function aDraw(){ if(R.v==='locked') return; const v=R.v, inner=['home','play','count'].indexOf(v)<0;
  const H={home:homeH,subj:subjH,topic:topicH,wait:waitH,join:joinH,count:countH,play:playH,waitEnd:waitEndH,done:doneH,pp:ppH,class:classH,cf:cfH,cfdone:cfDoneH}[v]||homeH;
  const keep=(v==='topic'||v==='done'||v==='play')&&R.lastV===v; R.lastV=v;
