@@ -2,8 +2,8 @@
  "_note": "One door (docs/ONE-DOOR.md): what is left of the old screens. These numbers may only go DOWN. Never raise one.",
  "boy": {
   "old button tour (TLTOUR / pftour)": 0,
-  "old level check (tlOpenCheck)": 5,
-  "old placement pages (tlFindLevel / tlFindReadLevel)": 5,
+  "old level check (tlOpenCheck)": 0,
+  "old placement pages (tlFindLevel / tlFindReadLevel)": 0,
   "old level panels (tlFindLevelCard)": 4,
   "old Chumash page (tlChm)": 15,
   "old mastery review (tlMasteryQuick)": 2,

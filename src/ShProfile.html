@@ -157,10 +157,8 @@ function profileHTML(){ const s=st()||{}, nm0=String(s.name||'').trim(), ws=worl
  /* his levels: one row per subject on his map */
  const lv=ws.map(w=>{ const b=w.skills.filter(x=>x[1]), tot=b.length||w.skills.length, dn=(b.length?b:w.skills).filter(x=>done(x[0],S)).length, pc=tot?Math.round(100*dn/tot):0;
   return `<div class="shp-lv"><div class="r">${pill('subj',w.name)}${pill('rank','Level '+w.level)}<span class="n">${dn} of ${tot} steps</span></div><span class="shp-bar" role="img" aria-label="${dn} of ${tot} steps"><i style="width:${pc}%"></i></span></div>`; }).join('')
-  ||'<p class="shp-none">Your rebbe or teacher sets your levels. Until then, find your levels on My map.</p>';
- const P=s.place||{}, left=[['MATH','MATH','Math'],['READ','READ','Reading'],['SOC','SS','Social Studies']];
- const find=typeof window.tlOpenCheck==='function'&&left.some(x=>!P[x[0]])?`<div class="shp-row">${pill('now','Find my levels: a quick check each')}${left.map(x=>Q().quiet(x[2]+(P[x[0]]?' again':''),`data-shp="check" data-s="${x[1]}"`,'tlk-small')).join('')}</div>`:'';
- const levels=card(sec('My levels')+lv);   /* Find my levels lives on My map (My subjects) */
+  ||'<p class="shp-none">Your rebbe or teacher sets your levels.</p>';
+ const levels=card(sec('My levels')+lv);   /* no level check (HoS 2026-12-01): his rebbe or teacher sets his levels */
  const I=storeInfo(redrawProfile), items={}; ((I&&I.items)||[]).forEach(x=>{ items[x.id]=x; });
  const SW={waiting:'On its way',handed:'Got it',cancelled:'Money back'};
  const ord=((I&&I.orders)||[]).slice(0,5).map(o=>{ const it=items[o.item]||{}, kept=it.kind==='wear'||it.kind==='keep', w=o.status==='cancelled'?SW.cancelled:kept?'':(SW[o.status]||'Done');
@@ -372,7 +370,6 @@ document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.tar
  if(a==='fx'){ const s=st(); if(!s) return; if(window.tlSetEffects) window.tlSetEffects(s.fx==='off'); else { if(s.fx==='off') delete s.fx; else s.fx='off'; try{ saveStudent(s); }catch(x){ console.error('ShProfile fx',x); } } redrawProfile(); return; }   /* the effects switch (HomePlus.html tlEffectsOff; also in the corner menu and the lesson's top bar): every visual extra */
  if(a==='music'){ K.go('music'); return; }
  if(a==='out'){ K.closeAll(); try{ if(window.TL_MENU) TL_MENU.actions.signOut(); }catch(x){} return; }
- if(a==='check'){ K.closeAll(); try{ window.tlOpenCheck(b.getAttribute('data-s')); }catch(x){} return; }
  if(a==='how'){ howPop(); return; }
  if(a==='bank') return openBank();
  if(a==='shop') return openStore(b.getAttribute('data-t'));
