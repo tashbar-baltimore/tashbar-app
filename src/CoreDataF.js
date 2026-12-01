@@ -176,5 +176,8 @@ CORE_SKILLS.F = [
   ["READ.LIT.L02.10", "Book: The Party in the Barn", "Read a bossy-r book by himself and find the best part", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.11", "Book: Snow Day", "Read a book with -s and -ed endings by himself and solve its mystery", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
   ["READ.LIT.L02.12", "Book: Where Is the Tooth?", "Read a book with oo, ou and ow by himself and find where the tooth was", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }],
-  ["READ.LIT.L02.13", "Book: Shmuli Reads to Eli", "Read the last book of the year by himself and tell how it connects to the first", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }]
+  ["READ.LIT.L02.13", "Book: Shmuli Reads to Eli", "Read the last book of the year by himself and tell how it connects to the first", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L03.02", "Book: Shaul Can Draw", "Read a chapter book with aw, au and al by himself and prove what happened", { after: "READ.LV.L03.03", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.03", "Book: The Blue Clues", "Read a chapter book with ew, ue and ui by himself and put the clues in order", { after: "READ.LV.L03.04", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
+  ["READ.LIT.L03.04", "Book: The Bear on the Stairs", "Read a chapter book with air, are and ear by himself and tell who said what", { after: "READ.LV.L03.06", std: "RF.2.4", file: "CoreDataFH6", min: 12 }]
 ];

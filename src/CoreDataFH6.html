@@ -1,0 +1,85 @@
+<script>
+/* CoreDataFH6.html: Core Growth job F, Grade 2 CHAPTER BOOKS "Shmuli in Grade 2" (HoS 2026-12-01: "Start grade 2 books the same way.
+   Upgraded ... Very enjoyable, very age appropriate, skill appropriate, helpful."). Plan: docs/core-growth/G2-CHAPTER-BOOKS.md.
+   Each book is a lesson right after the phonics lesson whose pattern it uses: the lesson here is the engine copy (teach, practice, check);
+   the Round 2 lesson the boy plays is in src/U_G2_READ_BOOKS.html. The books are texts/F/F.G2.01.1-3, F.G2.02.1-3, F.G2.03.1-3.
+   Every answer below was checked against the exact chapter text. Keep this file under 150 KB. No double slash in this file. */
+(function () {
+  var LESSONS = {
+    'READ.LIT.L03.02':{name:'Book: Shaul Can Draw',
+      teach:[
+        {q:'In lawn, what sound do the letters aw make?', o:['aw','ow','oo'], how:'Say it slowly: l-aw-n. The aw team says aw.'},
+        {q:'In ball, what do the letters al say?', o:['aw','al as in pal','ay'], how:'Say b-all. The al in ball says aw.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['the lawn, the ball and the tall wall','a boat at sea','a bus in the snow'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Which team makes the aw sound in the word?', bins:[{id:'aw',label:'aw'},{id:'au',label:'au'},{id:'al',label:'al'}], items:[{label:'hawk',bin:'aw'},{label:'draw',bin:'aw'},{label:'Shaul',bin:'au'},{label:'August',bin:'au'},{label:'ball',bin:'al'},{label:'wall',bin:'al'}], h:'Look for the two letters that say aw.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['hawk','a big bird with sharp eyes'],['chalk','a soft stick to draw with'],['August','a summer month']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['Dov kicks the ball over the wall.','Shmuli sees Shaul draw a hawk.','Shaul gives the ball back.','Shaul kicks the ball over the wall.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word that has aw, au or al.', cells:[{label:'lawn',ok:true},{label:'tall',ok:true},{label:'Shaul',ok:true},{label:'Hop',ok:false},{label:'big',ok:false},{label:'wall',ok:true}], h:'Look for the aw sound in each word.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Shmuli','That was my best ball.'],['Dov','Let\'s call him.'],['Shaul','I am Shaul.']], h:'Think about who was talking.'},
+        {t:'spotall', q:'Tap every word that rhymes with ball.', cells:[{label:'tall',ok:true},{label:'wall',ok:true},{label:'small',ok:true},{label:'hawk',ok:false},{label:'lawn',ok:false},{label:'chalk',ok:false}], h:'Say each word. Does it end like ball?'}
+      ],
+      check:[
+        {q:'Where did Dov\'s big kick send the ball?', o:['over the tall wall','into a pond','under a bench']},
+        {q:'What was Shaul drawing on the path?', o:['a hawk','a ball','a wall']},
+        {t:'order', q:'Put the book in order.', tiles:['Dov kicks the ball over the wall.','Shmuli sees Shaul draw a hawk.','Shaul gives the ball back.','Shaul kicks the ball over the wall.'], h:'What happened first? What happened last?'}
+      ],
+      re:[
+        {q:'Which word has the letters au?', o:['August','lawn','tall']},
+        {q:'Why did Shaul say, "I know a boy who lives there"?', o:['The ball landed in his own yard.','He knew Hop.','He lost his chalk.']},
+        {q:'In chalk, what do the letters al say?', o:['aw','al as in pal','ay']}
+      ]},
+    'READ.LIT.L03.03':{name:'Book: The Blue Clues',
+      teach:[
+        {q:'In blue, what do the letters ue say?', o:['oo','ee','ay'], how:'Say bl-ue. The ue team says oo.'},
+        {q:'In fruit, what do the letters ui say?', o:['oo','ie','ay'], how:'Say fr-ui-t. The ui team says oo too.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['blue cards on plates at a farm','a bus in the snow','a boat at sea'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Which team says oo in the word?', bins:[{id:'ew',label:'ew'},{id:'ue',label:'ue'},{id:'ui',label:'ui'}], items:[{label:'new',bin:'ew'},{label:'chew',bin:'ew'},{label:'blue',bin:'ue'},{label:'clue',bin:'ue'},{label:'fruit',bin:'ui'},{label:'juice',bin:'ui'}], h:'Look for the two letters that say oo.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['clue','a hint that helps you find something'],['bale','a big tied block of hay'],['wagon','a cart with four wheels that you pull']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['The boys find blue cards under the plates.','Pita chews clue three.','The boys look in the shed and the truck.','Pita leads them to the red barn.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word with ew, ue or ui.', cells:[{label:'blue',ok:true},{label:'fruit',ok:true},{label:'few',ok:true},{label:'hay',ok:false},{label:'Pita',ok:false},{label:'juice',ok:true}], h:'Look for the oo sound in each word.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Eli','A clue hunt!'],['Shmuli','Clue one.'],['Zeidy','Surprise!']], h:'Think about who was talking.'},
+        {t:'spotall', q:'Tap every word that rhymes with new.', cells:[{label:'blue',ok:true},{label:'clue',ok:true},{label:'few',ok:true},{label:'fruit',ok:false},{label:'chew',ok:true},{label:'hay',ok:false}], h:'Say each word. Does it end like new?'}
+      ],
+      check:[
+        {q:'What was under each plate?', o:['a blue card','a plum','a spoon']},
+        {q:'What did Pita do to clue three?', o:['He chewed it.','He hid it.','He read it.']},
+        {t:'order', q:'Put the book in order.', tiles:['The boys find blue cards under the plates.','Pita chews clue three.','The boys look in the shed and the truck.','Pita leads them to the red barn.'], h:'What happened first? What happened last?'}
+      ],
+      re:[
+        {q:'Which word has the letters ui?', o:['juice','blue','new']},
+        {q:'What was inside the barn?', o:['a new blue wagon','a red tractor','a sack of hay']},
+        {q:'Who got the first ride in the wagon?', o:['Pita','Eli','Zeidy']}
+      ]},
+    'READ.LIT.L03.04':{name:'Book: The Bear on the Stairs',
+      teach:[
+        {q:'In pear, what do the letters ear say?', o:['air','eer','ar'], how:'Say p-ear. The ear in pear says air.'},
+        {q:'In chair and stared, which letters say air?', o:['air and are','ch and st','ir and ed'], how:'Say each word slowly. Listen for air.'},
+        {q:'Good readers picture the page. What do you picture for chapter 1?', o:['a dark house with a sound on the stairs','a sunny beach','a busy shul'], how:'Read a page, then close your eyes. What do you see?'}
+      ],
+      practice:[
+        {t:'sort', q:'Which team says air in the word?', bins:[{id:'air',label:'air'},{id:'are',label:'are'},{id:'ear',label:'ear'}], items:[{label:'chair',bin:'air'},{label:'stairs',bin:'air'},{label:'stared',bin:'are'},{label:'care',bin:'are'},{label:'bear',bin:'ear'},{label:'pear',bin:'ear'}], h:'Look for the letters that say air.'},
+        {t:'pairs', q:'Match each word from the book to what it means.', pairs:[['stairs','steps that go up from one floor to the next'],['giant','very, very big'],['slippers','soft shoes you wear in the house']], h:'Think back to the book.'},
+        {t:'order', q:'Put the story in order.', tiles:['Eli hears a creak on the stairs.','A big brown shape comes up.','Shmuli grabs the pear.','Abba clicks on the light.'], h:'What happened first? What happened last?'},
+        {t:'spotall', q:'Tap every word that has air, are or ear.', cells:[{label:'chair',ok:true},{label:'stared',ok:true},{label:'bear',ok:true},{label:'Hop',ok:false},{label:'door',ok:false},{label:'pear',ok:true}], h:'Look for the air sound in each word.'},
+        {t:'pairs', q:'Who said it in the book?', pairs:[['Eli','A bear on our stairs!'],['Shmuli','Who is there?'],['Abba','This bear is a surprise.']], h:'Think about who was talking.'},
+        {t:'spotall', q:'Tap every word that rhymes with chair.', cells:[{label:'pear',ok:true},{label:'bear',ok:true},{label:'there',ok:true},{label:'stared',ok:false},{label:'door',ok:false},{label:'bed',ok:false}], h:'Say each word. Does it end like chair?'}
+      ],
+      check:[
+        {q:'Why could Eli not sleep?', o:['Tomorrow was his birthday.','He was cold.','He was hungry.']},
+        {q:'What did Shmuli grab to give the bear?', o:['the pear','a chair','his glasses']},
+        {t:'order', q:'Put the book in order.', tiles:['Eli hears a creak on the stairs.','A big brown shape comes up.','Shmuli grabs the pear.','Abba clicks on the light.'], h:'What happened first? What happened last?'}
+      ],
+      re:[
+        {q:'Which word has the letters are?', o:['stared','chair','bear']},
+        {q:'Who was on the stairs with the giant bear?', o:['Abba','Zeidy','Dov']},
+        {q:'Where was Hop at the end?', o:['on top of the bear','behind a chair','in the pear']}
+      ]}
+  };
+  var TEACH = {}, HOWTO = {}, BITE = {};
+  if (window.TLCORE) TLCORE.add('F', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+})();
+</script>
