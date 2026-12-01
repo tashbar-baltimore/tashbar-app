@@ -42,7 +42,7 @@ function tmCatalog_() {
 }
 
 /* ---- staff ---- */
-function tmCatalog(token) { sgStaff_(token); return { subjects: TM.SUBJ, lessons: tmCatalog_() }; }
+function tmCatalog(token) { sgStaff_(token); return { subjects: TM.SUBJ, lessons: tmCatalog_().map(function (x) { return { id: x.id, name: plLessonLabel_(x.id, x.name), subj: x.subj, level: x.level }; }) }; }   /* D7 item 2: the name, then the skill in plain words */
 function tmList(token) { sgStaff_(token); return tmRead_().map(tmPublic_); }
 function tmStart(token, sids, skill, minutes) { tlGuard_(token, sids);
   var s = sgStaff_(token), who = sgWho_(s);

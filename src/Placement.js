@@ -523,6 +523,24 @@ var SS_K12 = [["SS.COMM.L01.01", "My Family", ""],
 /* Core Growth (job T, 2026-11-24): new skills listed in src/CoreData<Job>.js join these ladders here (CoreSkills.js), once. */
 function plCore_() { try { if (typeof coreMerge_ === 'function') coreMerge_(); } catch (e) {} }
 /* TL-041: one list per subject that has a skill-by-skill path (Math, Reading; Science added SCI-PAGE 2026-11-10). */
+/* A LESSON NAME THAT SAYS WHAT IT TEACHES (HoS 2026-12-01, D7 item 2: "the name, then the skill in plain words ('Round Up: rounding to 10
+   and 100'), in Assign work, Start a class lesson and every lesson list"). The skill words are the ladders' own third column (plList_:
+   Math, Reading, Writing and Language; for Science the unit's topic, the part before the dash). A lesson with no such words keeps its name
+   alone. Staff pickers only (crCatalog, tmCatalog, sgPickCatalog): what a boy sees is not changed. */
+var PL_SKILLTXT_ = null;
+function plSkillText_(id) {
+  if (!PL_SKILLTXT_) { PL_SKILLTXT_ = {};
+    ['MATH', 'READ', 'LANG', 'SCI', 'SOC'].forEach(function (k) { (plList_(k) || []).forEach(function (x) { var t = String(x[2] || ''); if (k === 'SCI') t = t.split(/\s+[\u2014-]\s+/)[0]; if (t && !PL_SKILLTXT_[x[0]]) PL_SKILLTXT_[x[0]] = t; }); }); }
+  id = String(id || ''); return PL_SKILLTXT_[id] || PL_SKILLTXT_[id.replace(/\.[a-z]$/, '')] || '';
+}
+function plLessonLabel_(id, name) {
+  var clean = function (t) { return String(t || '').replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').replace(/\s+/g, ' ').trim(); };
+  var nm = clean(name), sk = clean(plSkillText_(id)); if (!nm) nm = String(id || '');
+  if (!sk || nm.toLowerCase().indexOf(sk.toLowerCase()) >= 0 || sk.toLowerCase().indexOf(nm.toLowerCase()) >= 0) return nm;
+  var out = nm + ': ' + sk, MAX = 72;
+  if (out.length > MAX) { out = out.slice(0, MAX - 1); var cut = out.lastIndexOf(' '); if (cut > nm.length + 8) out = out.slice(0, cut); out = out.replace(/[\s,;:.\u2014-]+$/, '') + '\u2026'; }
+  return out;
+}
 function plList_(k) { plCore_(); return k === 'READ' ? READ_K8 : k === 'MATH' ? MATH_K8 : k === 'SCI' ? SCI_K8 : k === 'LANG' ? LANG_K8 : k === 'SOC' ? SS_K12 : (k === 'COMP' || k === 'HEB') ? plIdxList_(k) : null; }
 /* HoS 2026-11-20 ("a lot of screens don't go where they're supposed to"): Computing and Lashon Hakodesh have real lessons at every level
    (CurriculumIndex.js), and staff can place a boy in them, but they had no list here, so his map showed the subject with nothing to play
