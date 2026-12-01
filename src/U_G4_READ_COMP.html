@@ -432,12 +432,12 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done:'Ask *thin* and *thick* questions the *text* can answer.' });
 
   /* ---------- L05.19 Clarify It (mission; the lighthouse keeper) ---------- */
-  var LIGHT = ['Reb Shalom was the lighthouse keeper.', 'Each night, he climbed the spiral stairs.', 'He lit the lamp and polished the big lens.', 'The lens is curved glass that makes light shine far.', 'Ships used the light on unsafe, stormy nights.'];
+  var BEES = ['Zeidy keeps bees by the shul.', 'He wears a veil, a net over his face.', 'Avi visited the hive.', 'He handed Avi a jar.', 'The honey was unbelievably sweet.'];
   L('READ.COMP.L05.19', { style:'mission', band:'E45', pic:'🗼', today:'Get unstuck: reread, read on, or use word parts',
     why:'Every reader gets stuck. Good readers know how to get unstuck.',
     hook:{ kind:'riddle', pic:'🗼', m:{type:'photo', id:'lighthouse-on-rocky-island', file:'lighthouse-on-rocky-island.webp', w:1024, h:853, alt:'A white lighthouse on a rocky island in the sea', cap:'A lighthouse on a rocky island'},
-      t:'Moshe reads to his little brother. He gets stuck on "lens."', q:'What can he do?',
-      pay:'He can *read on*. The next sentence tells what a lens is.' },
+      t:'Moshe reads to his little brother. Suddenly, one word stops him.', q:'What can he do?',
+      pay:'He *notices* he is stuck, and he *fixes* it.' },
     learn:[
       { t:'Three *fix-ups* for a tricky spot.',
         m:{type:'organizer', shape:'compare', cols:['Tricky spot','Fix-up'], rows:['New word','Who is he?','Long word'], cards:['A new word, with clues after it','Read on','Who is he? What is it?','Reread the part before','A long word with parts','Look at the word parts']} },
@@ -449,19 +449,23 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
           why:'Reread the part before. It names Reb Shalom.' } } ],
     play:[
       {type:'voice', story:'Moshe reads the lighthouse page to his little brother. He taps each word that stops him.', q:'Read the page out loud, like Moshe.',
-        text:'He lit the lamp / and polished / the big lens. / The lens is curved glass / that makes light shine far.', focus:'words',
-        say:'Listen first. Then read the page out loud.', how:['Tap any word that stops you, and hear it.','Then reread its sentence.','Lens? Read on: the next line tells it.'],
+        text:'Each night, / he climbed / the spiral stairs. / He lit the lamp. / Ships used the light / on unsafe, / stormy nights.', focus:'words',
+        say:'Listen first. Then read the page out loud.', how:['Tap any word that stops you, and hear it.','Then reread its sentence.','Like this: "Who is he?" Look back for a name.'],
         tell:'Stuck? Reread, read on, or use word parts.'},
-      {type:'storymap', story:LIGHT.join(' '), q:'Moshe stops at "lighthouse". Fill his fix-up card.', slots:['Tricky word','My fix-up','What it means'],
-        cards:['lighthouse','Look at the word parts','a tower with a light for ships'], extra:['Read on','a house for lamps'],
-        say:'Fill Moshe\'s fix-up card.', how:['Is it made of two small words?','Put their meanings together, then check the story.'],
-        why:{q:'Why does "Look at the word parts" fit lighthouse?', o:['It is two small words: light and house','It is a name','The next sentence tells it'], a:'It is two small words: light and house'}},
-      {type:'write', story:LIGHT.join(' '), q:'Moshe\'s brother asks, "What is a lens?" Answer him from the page.',
-        keys:[{w:['glass','curved','shine','shines','light'], tip:'Read on: the sentence after "lens" tells what it is.'}],
-        traps:[{w:['boat','ship','stairs','lamp is','a keeper'], tip:'That is something else on the page. Find the sentence about the lens.'}],
-        sentence:false, min:3, max:15, model:'A lens is curved glass that makes light shine far.',
-        say:'Write what a lens is, from the page.', how:['Find the word lens on the page.','Read the next sentence: it tells what a lens is.','Put it in your own words.'],
-        why:{q:'Which fix-up did you just use?', o:['Read on','Look at the word parts','Reread the part before'], a:'Read on'}} ],
+      {type:'storymap', story:BEES.join(' ') + ' Avi got stuck three times on this page.', q:'Fill Avi\'s fix-up card: one fix-up for each stuck spot.',
+        slots:['"veil"','"He handed Avi a jar."','"unbelievably"'],
+        cards:['Read on','Reread the part before','Look at the word parts'], extra:['Skip it and keep going'],
+        say:'Put the best fix-up on each stuck spot.', how:['Read each stuck spot in the page.','Clue after it? A name before it? Parts you know?','Like this: "a kayak, a small boat" has its clue after kayak.'],
+        why:{q:'Why is "Skip it and keep going" never a fix-up?', o:['He still does not understand','It takes too long','The page is too short'], a:'He still does not understand'}},
+      {type:'write', story:BEES.join(' '), q:'Avi\'s little brother asks: What is a veil? Who handed Avi the jar? What does unbelievably mean?',
+        plan:['A veil is ...','The one who handed the jar is ...','Unbelievably sweet means ...'],
+        keys:[{w:['net','cover','covers','covering','mask','cloth','screen'], tip:'Veil: read on. The words right after it tell you.'},
+              {w:['Zeidy','grandfather','grandpa','zaidy','zayde'], tip:'He: reread the part before. Whose name comes first?'},
+              {w:['very','so','really','super','hard to believe','cannot believe','can\'t believe','could not believe','couldn\'t believe','amazingly','extremely'], tip:'Unbelievably: un + believe + able + ly. Put the parts together.'}],
+        traps:[{w:['Avi handed','Avi gave'], tip:'Avi got the jar. Reread: who handed it to him?'}],
+        own:true, min:10, max:40, model:'A veil is a net that covers his face. Zeidy handed Avi the jar. Unbelievably sweet means very, very sweet.',
+        say:'Write the three answers, in your own words.', how:['Veil: read on for the clue.','He: look back for the name.','Like this: "unkindly" is un + kind + ly: not in a kind way.'],
+        why:{q:'Which fix-up told you who handed the jar?', o:['Reread the part before','Read on','Look at the word parts'], a:'Reread the part before'}} ],
     done:'Stuck? *Reread*, *read on*, or look at the *word parts*.' });
 
   /* ---------- L05.20 The Best Summary (levels; the lost siddur) ---------- */
@@ -691,9 +695,9 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     '"How do the geese help each other on the long trip south?" Thin or thick?': 'Is the answer in one sentence, or in pieces from more places?',
     '"How many pets does the scientist have?" What kind of question is it?': 'Can the text answer it at all?' });
   HOW('READ.COMP.L05.19', {
-    'In the first part, "pendulum" is new to you. Which fix-up helps most?': 'Is it a new word? Do clues come after it?',
-    '"He was away at his grandson\'s bar mitzvah." Who is "he"? Which fix-up?': 'Who is he? Where would his name be?',
-    'You stop at the word "unhurried." Which fix-up helps most?': 'Is it a long word made of parts you know?' });
+    'In the first part, "pendulum" is new to you. Which fix-up helps most?': 'Can you break the word into parts you know? If not, look around it.\nWhere could a clue be: before it, or after it?\nLike this: "a kayak, a small boat for one": the clue follows kayak.',
+    '"He was away at his grandson\'s bar mitzvah." Who is "he"? Which fix-up?': 'He is a person. His name must be somewhere.\nHas the story named a man yet?\nLike this: "Rabbi Levi came in. He sat down." The name came first.',
+    'You stop at the word "unhurried." Which fix-up helps most?': 'Is the word long, with a front or an end you know?\nCover the front and the end. What is left?\nLike this: re + read + ing = reading again.' });
   HOW('READ.COMP.L05.20', {
     '"The boys built a soft snow fort, and it fell on Tzvi Hirsch." This summary is...': 'Does it tell all the main events, to the end?',
     '"Tzvi Hirsch wore a green hat with a pom-pom. The soft fort fell, and only his pom-pom stuck out. Dovid brushed off his gloves. They packed blocks into a bucket, and the twins clapped their mittens." It is...': 'Is it short, or full of small details?',
