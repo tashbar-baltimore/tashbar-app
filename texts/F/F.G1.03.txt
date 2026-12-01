@@ -4,27 +4,28 @@ grade: 1
 kind: story
 topic: Read with Shmuli
 source: original
+pic: g1-ship-cover.webp
 ---
-[pic: ☀️🛁]
+[pic: g1-ship-p1.webp]
 It is hot! Abba got a big tub.
 ===
-[pic: 🧒⛵]
+[pic: g1-ship-p2.webp]
 Shmuli got a red ship. Hop hid.
 ===
-[pic: 🧒❓]
+[pic: g1-ship-p3.webp]
 "Can it go in the tub?" said Eli.
 ===
-[pic: ⛵💧]
+[pic: g1-ship-p4.webp]
 "Yes!" The ship is in. Zip, zip!
 ===
-[pic: 🐟🦆]
+[pic: g1-ship-p5.webp]
 Shmuli set a fish on it. Eli set a duck.
 ===
-[pic: 🐰⛵]
+[pic: g1-ship-p6.webp]
 Then Hop got on the ship! "Hop! No!"
 ===
-[pic: 💦]
+[pic: g1-ship-p7.webp]
 Hop got wet. Eli got wet. Shmuli got wet!
 ===
-[pic: 🐰😴]
+[pic: g1-ship-p8.webp]
 Hop had a bath. Then Hop had a nap.
