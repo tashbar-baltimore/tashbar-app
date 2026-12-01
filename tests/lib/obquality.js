@@ -87,7 +87,8 @@
                   buttons and Who's right? are the same as on main is never blamed for it, even when main's shares moved while the test ran.
    These rules began on 2026-11-30. Round 2 lessons already live then that broke them are listed once in tests/quality-v43-before.json:
    a lesson there is excused only from the rules listed for it; that list may only shrink (fix a lesson, take it off). Never add to it.
-   Lessons keep going live while a test runs, so the gate ALSO loads what is live on main right now (liveV43) and excuses a lesson from a 4.3
+   Lessons keep going live while a test runs, so the gate ALSO loads main (liveV43; on GitHub, the main this pull request was merged onto when
+   its test began, so the two sides differ only by this pull request) and excuses a lesson from a 4.3
    rule it already breaks there: a pull request is blamed only for what it adds or changes. The list is the fallback when main cannot be read.
    SCREEN LAYOUT (HoS 2026-11-29: "every time I look at a page, I'm not going to wonder, what do they want from me here?"; DESIGN.md,
    "Screen layout"). Round 2 lessons are ALSO checked by:
@@ -105,7 +106,12 @@ async function liveV43(scan) {
   let br = null;
   try {
     const shallow = String(cp.execSync('git rev-parse --is-shallow-repository', { cwd: R })).trim() === 'true';   /* never make a full clone shallow */
-    cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin main', { cwd: R, stdio: 'ignore', timeout: 120000 });
+    /* on GitHub a pull request is tested as a merge commit whose first parent is main as it was when the test began: compare with THAT main,
+       not with main a half hour later (lessons that went live meanwhile were blamed for rules this pull request never touched) */
+    let base = 'main';
+    try { const ps = [...String(cp.execSync('git cat-file -p HEAD', { cwd: R })).matchAll(/^parent ([0-9a-f]{40})$/mg)].map(m => m[1]); if (process.env.GITHUB_ACTIONS && ps.length === 2) base = ps[0]; } catch (e) {}
+    try { cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin ' + base, { cwd: R, stdio: 'ignore', timeout: 120000 }); }
+    catch (e) { cp.execSync('git fetch -q ' + (shallow ? '--depth=1 ' : '') + 'origin main', { cwd: R, stdio: 'ignore', timeout: 120000 }); }
     cp.execSync('git worktree add -q --detach ' + JSON.stringify(wt) + ' FETCH_HEAD', { cwd: R, stdio: 'ignore' });
     try { fs.symlinkSync(path.join(R, 'node_modules'), path.join(wt, 'node_modules')); } catch (e) {}
     const { chromium } = require('playwright'), B = require(path.join(wt, 'tests/lib/build.js')), FAKE = require(path.join(wt, 'tools/audit/fake.js'));
