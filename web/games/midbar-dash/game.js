@@ -29,9 +29,10 @@
     fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back to the tent soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
     ride: 'Camel ride! Four right in a row!', rideEnd: 'Great riding! The camel needs a rest.', rideMiss: 'The camel stops to rest. Read on!',
     tent: 'Treasure Tent', tentLine: 'Spend the light you earned by reading!', chest: 'A treasure chest! +5 light!', owned: 'Yours', wear: 'Use it', wearing: 'Using it', buy: 'Get it',
-    water0: 'Water spilled!', waterOut: 'Out of water! The caravan rests. Try again!', waterSave: 'The camel saved your water!', waterCamp: 'You reached camp with water left!', shuffle: 'Watch out! The doors switch!',
+    stormBlew: 'The storm blew away {n} light!', water0: 'Water spilled!', waterOut: 'Out of water! The caravan rests. Try again!', waterSave: 'Your camel outran the storm!', waterCamp: 'You reached camp with water left!', shuffle: 'Watch out! The doors switch!',
     refill: 'Water refilled!', camelWait: 'Your camel waited for you!', riding: 'Riding! Don\u2019t miss!', chestRead: 'Grab the chest that says', chestRight: 'The right chest! +5 light', chestWrong: 'Empty! Look again next time.',
     sandFace: 'Pfff! A face full of sand!',
+    rulesH: 'How to get home', rule1h: 'Read the sign', rule1: 'The right door opens. A wrong door holds you back.', rule2h: 'The storm', rule2: 'It is right behind you. Right doors push it back.', rule3h: 'Your light', rule3: 'Gather light. If the storm catches you, it blows away.', rulesGo: 'Run!',
     blocked: 'Bonk! Not this door.',
     findRight: 'Find the right door to get through!',
     gotThrough: 'That\'s it! Now you know it.',
@@ -579,6 +580,7 @@
     if (a === 'next') return MEET && MEET.next();
     if (a === 'replay') { var g0 = RUN && RUN.gates[0]; if (g0 && !g0.crossed && g0.G.prompt && g0.G.prompt.clip) { g0.glowT = 2.2; hear(g0.G.prompt.clip, { drop: 1 }); } return; }
     if (a === 'go') return goNow();
+    if (a === 'rulesgo') { var rc = document.getElementById('md-rules'); if (rc) rc.remove(); if (RUN) RUN.paused = false; var rg = S.rulesGo; S.rulesGo = null; if (rg) rg(); return; }
     if (a === 'story') { VQ.clear(); var sg = S.storyGo; S.storyGo = null; if (sg) sg(); return; }
     if (a === 'fin') { var fg = S.finGo; S.finGo = null; if (fg) fg(); return; }
     if (a === 'again') { VQ.clear(); return startLevel(S.p.cur || LE.current(S.p)); }
@@ -687,12 +689,13 @@
     askPics(lsetPics(w.look).concat([(LSET[w.look] || LSET.oasis).path]).concat([ 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-run-' + (S.rn || 'ari'), 'dash-moves-' + (S.rn || 'ari'), 'dash-end', 'dash-map', 'dash-plaques', 'dash-fx', 'dash-sky-fx']).concat([].concat.apply([], freed().map(function (id) { return ['dash-run-' + id, 'dash-moves-' + id]; }))));
     var areas = (AREAS[wid] || [w.look]).filter(function (a) { return LSET[a]; }); if (areas.indexOf(w.look) < 0) areas.unshift(w.look); areas.slice(1).forEach(function (a) { askPics(lsetPics(a).filter(function (b) { return D.art && D.art[b]; })); });
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
-    RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, fix: !!o.fix, water: (S.focus && !o.place) || o.place || o.fix ? null : 3, areas: areas, ai: 0, gustT: 0, storm: 0, stormOn: !(S.focus && !o.place) && !o.place && !o.fix };
+    RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, fix: !!o.fix, water: null,   /* the water skins are gone (HoS 2026-12-01: 'the whole water thing seems very cheesy ... not clear'): the storm you can SEE is the danger */ areas: areas, ai: 0, gustT: 0, storm: 0, stormOn: !(S.focus && !o.place) && !o.place && !o.fix };
     if (o.run) RUN.total = o.run.plan.queue.length;
     if (S.camelNext && !RUN.focus && !RUN.fix && !RUN.place) { RUN.ride = 99; RUN.camelHi = 1; } S.camelNext = 0;
     if (clipsReady(wid)) want(D.clipsFor(wid));
     var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker();
-      var m = missionText(o); if (m && RUN) { RUN.gateT = 2.4; celebrate(m); tip(m); say(m, { drop: 1 }); } if (RUN && RUN.camelHi) { RUN.camelHi = 0; setTimeout(function () { pop('🐪 ' + T.camelWait); }, 800); } };   /* the mission banner comes before the first gate: nothing covers a gate */
+      if (RUN && RUN.stormOn && (S.p.ru || 0) < 3) { S.p.ru = (S.p.ru || 0) + 1; save(); RUN.paused = true; S.rulesGo = go2; rulesCard(); return; } go2(); },
+      go2 = function () { var m = missionText(o); if (m && RUN) { RUN.gateT = 2.4; celebrate(m); tip(m); say(m, { drop: 1 }); } if (RUN && RUN.camelHi) { RUN.camelHi = 0; setTimeout(function () { pop('🐪 ' + T.camelWait); }, 800); } };   /* the mission banner comes before the first gate: nothing covers a gate */
     if (o.run && o.run.plan.meet.length) { RUN.learned = o.fix ? [] : o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
   /* THE CARAVAN: the friends he has freed run with him, just ahead and outside the lanes (never over a gate) */
   function friendsTick(dt, rs, run) { var R = RUN, fr = R.place ? [] : freed(), C = G.friends;
@@ -720,6 +723,23 @@
       return '<div class="md-scw"><b>' + E(w.name) + '</b> <span class="md-scn">' + n + ' of ' + ids.length + '</span><div class="md-scl" dir="rtl">' + ch + '</div></div>'; }).join('');
     screen('<div class="md-scr" style="justify-content:flex-start;background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv('dash-map', 'linear-gradient(rgba(255,248,235,.55),rgba(255,248,235,.55))') + '<div class="md-card md-scroll' + tabletStyle() + '"><p class="md-line"><b>📜 ' + E(T.scroll) + '</b></p><div class="md-row">' + K.pill('rank', '✨ ' + got + ' of ' + tot + ' freed') + K.pill('now', '⭐ ' + gold + ' strong') + '</div>' + body + '<div class="md-row">' + K.main('Back', 'data-md="back"') + '</div></div>' + toolsHtml() + '</div>', 'scroll'); }
   /* what this run is for */
+  /* HOW A RUN WORKS, in pictures (HoS 2026-12-01: "it's not clear what the issue is ... much better graphics to illustrate the game's parts"): shown before his first 3 runs */
+  function rulesCard() { var B = D.boxes && D.boxes['dash-plaques'], plq = B && pics('dash-plaques') ? joined('dash-plaques') : null, fx = pics('dash-fx') ? joined('dash-fx') : null, stA = pics('dash-sandstorm') ? joined('dash-sandstorm') : null;
+    var pic = function (f) { var c = cv(400, 300), x = c.getContext('2d'); f(x); return c.toDataURL('image/png'); };
+    var door = pic(function (x) { x.fillStyle = x.createPattern(wallTex().baseTexture.resource.source, 'repeat'); x.fillRect(0, 0, 400, 300); x.fillStyle = x.createLinearGradient(0, 230, 0, 300); x.fillStyle = '#E9B877'; x.fillRect(0, 250, 400, 50);
+      [0, 1, 2].forEach(function (i) { var dx = 30 + i * 125, ok = i === 1; if (ok) { var g = x.createRadialGradient(dx + 55, 150, 10, dx + 55, 150, 120); g.addColorStop(0, 'rgba(255,230,120,.95)'); g.addColorStop(1, 'rgba(255,200,60,0)'); x.fillStyle = g; x.fillRect(dx - 60, 30, 230, 240); }
+        if (plq) { var b = B[ok ? 2 : 0]; x.drawImage(plq, b[0], b[1], b[2], b[3], dx, 80, 110, 170); } else { x.fillStyle = ok ? '#F2C14E' : '#C99A62'; x.fillRect(dx, 80, 110, 170); } });
+      x.font = 'bold 54px sans-serif'; x.textAlign = 'center'; x.fillStyle = '#2E7D32'; x.fillText('✓', 210, 60); });
+    var storm = pic(function (x) { var g = x.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, '#FFD89A'); g.addColorStop(1, '#E7A55E'); x.fillStyle = g; x.fillRect(0, 0, 400, 300);
+      if (stA) x.drawImage(stA, -60, 0, 460, 300); else for (var i = 0; i < 26; i++) { var r = 30 + Math.random() * 60, cx = Math.random() * 230 - 40, cy = 60 + Math.random() * 240, gg = x.createRadialGradient(cx, cy, 2, cx, cy, r); gg.addColorStop(0, 'rgba(120,72,30,.75)'); gg.addColorStop(1, 'rgba(150,100,50,0)'); x.fillStyle = gg; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
+      x.strokeStyle = 'rgba(255,240,210,.8)'; x.lineWidth = 5; x.lineCap = 'round'; for (var k = 0; k < 7; k++) { var y = 70 + k * 30; x.beginPath(); x.moveTo(170 + k * 8, y); x.lineTo(250 + k * 10, y - 6); x.stroke(); }
+      var bt = G.boys && G.boys[S.rn || 'ari'], im = bt && bt.runA && bt.runA.baseTexture.resource && bt.runA.baseTexture.resource.source; if (im) { var f0 = bt.runA.frame; x.drawImage(im, f0.x, f0.y, f0.width, f0.height, 280, 110, 100 * f0.width / f0.height * 1.6, 160); } });
+    var orb = pic(function (x) { var g = x.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, '#5B3A8C'); g.addColorStop(1, '#E9905A'); x.fillStyle = g; x.fillRect(0, 0, 400, 300); x.globalCompositeOperation = 'lighter';
+      [[200, 150, 1], [110, 110, 0.55], [300, 95, 0.5], [120, 220, 0.45], [295, 215, 0.6]].forEach(function (o) { if (fx) x.drawImage(fx, 1536, 0, 512, 512, o[0] - 120 * o[2], o[1] - 120 * o[2], 240 * o[2], 240 * o[2]); else { var gg = x.createRadialGradient(o[0], o[1], 2, o[0], o[1], 60 * o[2]); gg.addColorStop(0, '#FFF8D0'); gg.addColorStop(1, 'rgba(255,190,60,0)'); x.fillStyle = gg; x.fillRect(0, 0, 400, 300); } }); });
+    var tile = function (img, emo, h, p) { return '<div class="md-rule">' + (img ? '<img src="' + img + '" alt="">' : '<span class="md-rule-e" aria-hidden="true">' + emo + '</span>') + '<b>' + h + '</b><span>' + p + '</span></div>'; };
+    var d = document.createElement('div'); d.id = 'md-rules'; d.className = 'md-card';
+    d.innerHTML = '<h2>' + T.rulesH + '</h2><div class="md-rules">' + tile(door, '', T.rule1h, T.rule1) + tile(storm, '', T.rule2h, T.rule2) + tile(orb, '', T.rule3h, T.rule3) + '</div>' + K.main(T.rulesGo, 'data-md="rulesgo"');
+    UI.appendChild(d); say(T.rule1 + ' ' + T.rule2, { drop: 1 }); }
   function missionText(o) { if (o.place || o.daily) return ''; var lv = D.level(o.lid), r = rescueOf(worldOf(o.lid)), n = o.run ? o.run.plan.meet.length : 0;
     if (lv && lv.boss && !o.run.plan.focus) return r.who ? T.missionBoss.replace('{f}', r.name) : 'The Great Gate! Find ' + r.thing + '!';
     return n ? T.missionNew.replace('{n}', n) : T.missionGo; }
@@ -738,7 +758,12 @@
   function popAt(el) { var n = UI.querySelectorAll('.md-pop').length; el.style.marginBottom = (n * 48) + 'px'; }   /* pops at the same moment stack, never write over each other */
   function pop(t) { var el = document.createElement('div'); el.className = 'md-pop'; el.textContent = t; popAt(el); UI.appendChild(el); setTimeout(function () { el.remove(); }, 1300); }
   /* the storm catches him: he stumbles, his streak starts again, the storm falls back; nothing is taken away, it is never game over */
-  function stormHit() { var R = RUN; if (R.ride > 0) { R.ride = 0; R.storm = 0.35; pop('🐪 ' + T.waterSave); hud(); return; } if (R.water != null) spill(); R.storm = 0.35; R.combo = 0; R.slowT = 1.2; R.stumbleT = 0.5; R.shake = 0.3; if (AU.rumble) AU.rumble(); pop('🌪️ ' + T.stormHit); hud(); }
+  /* THE STORM CATCHES HIM: the sand swallows the screen, he is knocked down, and the light he gathered on this run blows away (what he banked before is safe).
+     The camel outruns it once. */
+  function stormHit() { var R = RUN; R.gust2 = 1.4; if (R.ride > 0) { R.ride = 0; R.storm = 0.35; pop('🐪 ' + T.waterSave); hud(); return; }
+    var lose = Math.min(R.pts, 5); R.pts -= lose; R.storm = 0.3; R.combo = 0; R.slowT = 1.2; R.fallT = 1.1; R.stumbleT = 1.1; R.shake = 0.4; if (AU.rumble) AU.rumble(); if (AU.whoosh) AU.whoosh();
+    for (var i = 0; i < lose * 4; i++) G.P.add({ tex: (G.FXA && G.FXA.orb) || TX.glow, add: 1, x: V.w * (0.4 + Math.random() * 0.2), y: V.h * (0.45 + Math.random() * 0.2), vx: -(500 + Math.random() * 700), vy: -200 + Math.random() * 300, s0: 0.12, s1: 0.04, a: 1, life: 1.2 });
+    pop('🌪️ ' + (lose ? T.stormBlew.replace('{n}', lose) : T.stormHit)); hud(); }
   /* WATER SKINS (HoS 2026-12-01: "there's nothing to lose"): 3 for the way; a miss or the storm spills one; out of water, the run stops short of the camp.
      Nothing he has banked is taken away; reaching the camp with water left earns more light. Not in Calm run, the placement run or the Fix-It Tent. */
   function spill() { var R = RUN; if (R.water == null) return; if (R.water <= 0) { R.dry = 1; pop('💧 ' + T.waterOut); hud(); setTimeout(function () { if (RUN === R && !R.ended) finishRun(); }, 900); return; }
@@ -805,7 +830,7 @@
       V.bend += ((R.bendT || 0) - V.bend) * Math.min(1, dt * 0.45);
       /* a gust of sand: the world fades to sand, the next area appears behind it; the next gate waits until it has passed */
       if (R.fallT > 0) R.fallT -= dt;
-      if (R.gustT > 0) { R.gustT -= dt; R.gateT = Math.max(R.gateT, 0.5); if (!R.swapped && R.gustT <= 0.8) { R.swapped = true; var na = nextArea(R); if (na >= 0) { R.ai = na; setLook(R.areas[R.ai]); layout(); } } G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = Math.max(0, 0.85 * Math.sin(Math.max(0, Math.min(1, (1.6 - R.gustT) / 1.6)) * Math.PI)); } else { R.sandT = Math.max(0, (R.sandT || 0) - dt); G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = R.sandT > 0 ? Math.min(0.62, R.sandT * 0.7) : 0; }   /* sand in his face after a wrong door */
+      if (R.gustT > 0) { R.gustT -= dt; R.gateT = Math.max(R.gateT, 0.5); if (!R.swapped && R.gustT <= 0.8) { R.swapped = true; var na = nextArea(R); if (na >= 0) { R.ai = na; setLook(R.areas[R.ai]); layout(); } } G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; G.gust.alpha = Math.max(0, 0.85 * Math.sin(Math.max(0, Math.min(1, (1.6 - R.gustT) / 1.6)) * Math.PI)); } else { R.sandT = Math.max(0, (R.sandT || 0) - dt); G.gust.position.set(-V.w * 0.03, -V.h * 0.03); G.gust.width = V.w * 1.06; G.gust.height = V.h * 1.06; R.gust2 = Math.max(0, (R.gust2 || 0) - dt); G.gust.alpha = Math.max(R.sandT > 0 ? Math.min(0.62, R.sandT * 0.7) : 0, R.gust2 > 0 ? Math.min(0.9, R.gust2 * 0.8) : 0); }   /* sand in his face after a wrong door */
       if (R.zone === 'wind' && !reduce && Math.random() < dt * 40) G.P.add({ tex: TX.dust || TX.spark, x: -0.1 * V.w, y: V.hz + Math.random() * (V.h - V.hz), vx: 900 + Math.random() * 500, vy: -30 + Math.random() * 60, s0: 0.6, s1: 2.2, a: 0.28, life: 1.4 });
       if (R.chestDue && !R.gates.some(function (g) { return !g.crossed; }) && !R.ended) { R.chestDue = 0; chestRead(); }
       var near0 = R.gates.some(function (g) { return !g.crossed && g.rows[g.row].z < 22; }); if (!R.focus && !near0 && R.n > 0 && !R.paused && !R.ended && Math.random() < dt * 0.22) rock(); }   /* something to jump between gates too */
