@@ -50,7 +50,7 @@ module.exports.page = async function (pg) {
       /* the five tiles: kit tiles with their class-lock doors */
       const want = { canteen: 'canteen', library: 'library', olamhaba: 'olamhaba', music: 'music', talk: 'talk' };
       o.tiles = Object.keys(want).map(id => { const t = document.createElement('div'); t.innerHTML = K.tile(id); const b = t.firstElementChild; return !!(b && b.classList.contains('tlk-tile') && b.getAttribute('data-shdoor') === want[id] && b.getAttribute('data-shgo') === id); });
-      o.listed = Object.keys(want).filter(id => id !== 'music').every(id => K.places().some(d => d.id === id)) && !K.places().some(d => d.id === 'music');   /* Music is a setting in My profile, not a Golden City tile (HoS 2026-12-01) */
+      o.listed = Object.keys(want).every(id => K.shown(id)) && !K.places().some(d => Object.keys(want).indexOf(d.id) >= 0);   /* one door (docs/ONE-DOOR.md): each lives inside one place (Canteen in My money; Library in My learning; Talk, Olam Haba, Music in Me), never on the home row */   /* Music is a setting in My profile, not a Golden City tile (HoS 2026-12-01) */
       await sleep(300); calls.length = 0;
 
       /* ---------- THE CANTEEN ---------- */
@@ -91,7 +91,7 @@ module.exports.page = async function (pg) {
       /* ---------- THE OLAM HABA SKY ---------- */
       const d = new Date(); A.st.ohb = { d: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), t: 12, k: 3, L: 250, S: 7, P: [0, 3] };
       K.go('olamhaba'); flyOff(); await sleep(60); o.oh = shape('olamhaba');
-      o.ohPearls = qa('olamhaba', '.shp-pearl:not(.no)').length === 2 && qa('olamhaba', '.shp-pearl.no').length === 6; o.ohStars = qa('olamhaba', '.shp-stars i').length === 7;
+      o.ohPearls = qa('olamhaba', '.shp-pearl:not(.no)').length === 2 && qa('olamhaba', '.shp-pearl.no').length === 0 && !/still waiting/.test((document.getElementById('shk-olamhaba') || {}).textContent || ''); o.ohStars = qa('olamhaba', '.shp-stars i').length === 7;
       o.ohWords = /My Olam Haba/.test(o.oh.text || '') && /the effort is what counts/.test(o.oh.text || '') && /Pirkei Avos 5:23/.test(o.oh.text || '');
       const kg = q('olamhaba', '.tlk-main'); o.ohGo = !!kg && kg.textContent === 'Keep going!'; kg && kg.click(); await sleep(60); flyOff(); await sleep(450); o.ohClosed = !document.getElementById('shk-olamhaba');
 
@@ -121,7 +121,7 @@ module.exports.page = async function (pg) {
       /* the house closes a page */
       const hs = q('talk', '.tlk-home'); hs && hs.click(); await sleep(80); flyOff(); await sleep(450); o.houseCloses = !document.getElementById('shk-talk');
       /* K-1: none of this */
-      window.TL_MAP = Object.assign({}, window.TL_MAP, { grade: 1 }); K.go('talk'); flyOff(); await sleep(60); o.k1 = !document.getElementById('shk-talk') && !K.places().some(d => Object.keys(want).indexOf(d.id) >= 0);
+      window.TL_MAP = Object.assign({}, window.TL_MAP, { grade: 1 }); K.go('talk'); flyOff(); await sleep(60); o.k1 = !document.getElementById('shk-talk') && !Object.keys(want).some(id => K.shown(id));
     } catch (e) { o.err = String(e && e.stack || e).slice(0, 400); }
     try { K.closeAll(); } catch (e) {} flyOff();
     if (D0) Object.defineProperty(window.google.script, 'run', D0); else window.google.script.run = G;
@@ -160,7 +160,7 @@ module.exports.page = async function (pg) {
   chk(o.lbShelf, 'a shelf shows its books on Earlier / Now / Next, never a level number');
   chk(o.lbLesson, 'a book opens its lesson through SHK.openLesson');
   page(o.oh, 'the Olam Haba sky');
-  chk(o.ohWords && o.ohPearls && o.ohStars, 'the Olam Haba sky shows My Olam Haba, how it works, his pearls (2 found, 6 waiting) and his stars');
+  chk(o.ohWords && o.ohPearls && o.ohStars, 'the Olam Haba sky shows My Olam Haba, how it works, his pearls (the 2 he found; no "still waiting" score) and his stars');
   chk(o.ohGo && o.ohClosed, '"Keep going!" is the kit main button and takes him home');
   page(o.mu, 'Music');
   chk(o.muInfo && o.muOff && o.muVol, 'Music asks msMusicInfo with his token, has "No music" and a volume');

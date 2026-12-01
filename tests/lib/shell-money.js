@@ -7,7 +7,7 @@
      open only through SHK.openLesson; inner pages have Back before the house;
    - the Store (reachable from My money, with Back): the 4 tabs (Give and the money week live in My money), Buy it with TLK.ask (main + Not now, no x), stBuy called with the right
      arguments, the balance shown is the server's, the savings goal and Use it / Stop using it save with msSave, send money to a friend,
-     a price he cannot pay cannot be bought, payday opens My money this week; the house closes the Store and My money together;
+     a price he cannot pay cannot be bought, payday opens My money history; the house closes the Store and My money together;
    - the paycheck: a pop-up with one round x top right and one main;
    - the money engine stays off while StoreKid.html is loaded (no double receipts), and its effect tables equal StoreKid's.
    Restores the page afterwards. */
@@ -52,8 +52,8 @@ module.exports.page = async function (pg) {
       /* registered, kit tiles with the Store door, grade 2 and up only */
       const tl = id => { const d = document.createElement('div'); d.innerHTML = K.tile(id); return d.firstElementChild; };
       o.tiles = ['bank', 'store'].every(id => { const b = tl(id); return b && b.classList.contains('tlk-tile') && b.getAttribute('data-shdoor') === 'store' && b.getAttribute('data-shgo') === id; });
-      window.TL_MAP = { sid: A.st.id, grade: 5 }; o.g5 = K.places('k').some(d => d.id === 'bank') && K.places('c').some(d => d.id === 'store');
-      window.TL_MAP = { sid: A.st.id, grade: 1 }; o.g1 = K.places().some(d => d.id === 'bank' || d.id === 'store');
+      window.TL_MAP = { sid: A.st.id, grade: 5 }; o.g5 = K.places('k').some(d => d.id === 'bank') && K.shown('store') && !K.places().some(d => d.id === 'store');   /* one door: the Store lives inside My money */
+      window.TL_MAP = { sid: A.st.id, grade: 1 }; o.g1 = K.shown('bank') || K.shown('store');
       window.TL_MAP = keep.map;
       /* MY MONEY */
       calls.length = 0; o.goBank = K.go('bank'); await sleep(200);
@@ -63,15 +63,13 @@ module.exports.page = async function (pg) {
         o.bankWords = /What can I do with my money\?/.test(bk.textContent) && /\$742\.50/.test(bk.textContent) && /\+\$6\.50 today/.test(bk.textContent);
         o.bankAsked = calls.some(c => c.fn === 'stInfo' && c.args[0] === SRV.token);
         /* one route to each thing (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): Spend, Give and his money week here; no Canteen tag, one name */
-        o.four = !!q('#shk-bank [data-shm="store"][data-t="fun"]') && !!q('#shk-bank [data-shm="view"][data-v="give"]') && !!q('#shk-bank [data-shm="view"][data-v="week"]') && !q('#shk-bank [data-t="canteen"],#shk-bank [data-t="give"],#shk-bank [data-t="mine"]') && !/Tashbar Bank|Things I bought/.test(bk.textContent);
-        shmTap('#shk-bank [data-shm="view"][data-v="story"]'); await sleep(60);
+        o.four = !!q('#shk-bank [data-shm="store"][data-t="fun"]') && !!q('#shk-bank [data-shm="view"][data-v="give"]') && !!q('#shk-bank [data-shm="view"][data-v="history"]') && !q('#shk-bank [data-shm="view"][data-v="week"],#shk-bank [data-shm="view"][data-v="story"],#shk-bank [data-shm="view"][data-v="statement"]') && !q('#shk-bank [data-t="canteen"],#shk-bank [data-t="give"],#shk-bank [data-t="mine"]') && !/Tashbar Bank|Things I bought/.test(bk.textContent);
+        shmTap('#shk-bank [data-shm="view"][data-v="history"]'); await sleep(60);
         o.storyTitle = title('bank'); o.storyBack = backFirst(q('#shk-bank')); o.storyRows = qa('#shk-bank .shm-rows .r:not(.none)').length;
         o.storyFirst = ((q('#shk-bank .shm-rows .r em') || {}).textContent || '');
         shmTap('#shk-bank [data-shm="story"][data-v="all"]'); await sleep(60); o.storyAll = qa('#shk-bank .shm-rows .r:not(.none)').length;
+        const sb = q('#shk-bank'); o.statement = /····M01/.test(sb.textContent) && /Total deposit/.test(sb.textContent) && /ribbis/.test(sb.textContent) && /Available balance/.test(sb.textContent) && /Earned this week/.test(sb.textContent);
         shmTap('#shk-bank .shk-top .tlk-back'); await sleep(60); o.backMain = title('bank') === 'My money' && !q('#shk-bank .shk-top .tlk-back');
-        shmTap('#shk-bank [data-shm="view"][data-v="statement"]'); await sleep(60);
-        const sb = q('#shk-bank'); o.statement = title('bank') === 'Bank statement' && /····M01/.test(sb.textContent) && /Total deposit/.test(sb.textContent) && /ribbis/.test(sb.textContent) && /Available balance/.test(sb.textContent);
-        shmTap('#shk-bank .shk-top .tlk-back'); await sleep(60);
         shmTap('#shk-bank [data-shm="view"][data-v="club"]'); await sleep(60); o.club = title('bank') === '$1,000 Club' && /\$742 of \$1,000/.test(q('#shk-bank').textContent);
         shmTap('#shk-bank .shk-top .tlk-back'); await sleep(60);
         shmTap('#shk-bank [data-shm="view"][data-v="learn"]'); await sleep(60);
@@ -125,8 +123,8 @@ module.exports.page = async function (pg) {
         calls.length = 0; shmTap('#shk-bank .shm-askov .tlk-main'); await sleep(250);
         const gc = calls.find(c => c.fn === 'stBuy'); o.giftArgs = !!(gc && gc.args[1] === 'gift' && gc.args[2].to === 'TEST-SHMF1' && gc.args[2].amount === 10);
         shmTap('#shk-bank .shm-askov .tlk-main'); await sleep(40);
-        shmTap('#shk-bank .shk-top .tlk-back'); await sleep(60); shmTap('#shk-bank [data-shm="view"][data-v="week"]'); await sleep(80);
-        o.week = title('bank') === 'My money this week' && /Earned this week/.test((q('#shk-bank') || {}).textContent || '');
+        shmTap('#shk-bank .shk-top .tlk-back'); await sleep(60); shmTap('#shk-bank [data-shm="view"][data-v="history"]'); await sleep(80);
+        o.week = title('bank') === 'My money history' && /Earned this week/.test((q('#shk-bank') || {}).textContent || '');
         shmTap('#shk-bank .shk-top .tlk-back'); await sleep(60); shmTap('#shk-bank [data-shm="store"][data-t="fun"]'); await sleep(2600); document.querySelectorAll('.shk-fly').forEach(f => f.remove());
         /* the canteen tab leads to the canteen */
         shmTap('#shk-store [data-shm="tab"][data-t="canteen"]'); await sleep(40); o.toCanteen = !!q('#shk-store [data-shgo="canteen"],#shk-store [data-cno="open"]');
@@ -135,7 +133,7 @@ module.exports.page = async function (pg) {
       }
       /* the Store straight from the home: no Back; payday opens My week */
       K.go('store'); await sleep(150); o.noBack = !!q('#shk-store') && !q('#shk-store .shk-top .tlk-back');
-      K.closeAll(); M.paydayShow(); await sleep(150); o.payday = !!q('#shk-bank') && /PAYDAY!/.test(q('#shk-bank').textContent) && title('bank') === 'My money this week';
+      K.closeAll(); M.paydayShow(); await sleep(150); o.payday = !!q('#shk-bank') && /PAYDAY!/.test(q('#shk-bank').textContent) && title('bank') === 'My money history';
       K.closeAll(); M.payday = false;
       /* the paycheck */
       o.rec = M.receipt([{ at: now, amt: 5, why: 'Made-up lesson mastered' }, { at: now, amt: 1, why: 'Right answer' }, { at: now, amt: 1, why: 'Right answer' }]); await sleep(60);
@@ -165,11 +163,11 @@ module.exports.page = async function (pg) {
     chk(o.g5 && !o.g1, 'My money and the Store are for grade 2 and up, never for a K-1 boy (got g5 ' + o.g5 + ', g1 ' + o.g1 + ')');
     chk(o.goBank && o.bank && o.bankTitle === 'My money', 'SHK.go("bank") opens My money');
     chk(o.bankHouse && o.bankKit && o.bankMains <= 1 && o.bankX === 0, 'My money has one house top left, only kit buttons, at most one main, no x');
-    chk(o.bankWords && o.four, 'My money shows his money, today, Spend, Give and My money this week, and no Canteen tag, Tashbar Bank or Things I bought (one route to each thing)');
+    chk(o.bankWords && o.four, 'My money shows his money, today, Spend, Give and ONE My money history (no separate week, story or statement), and no Canteen Cards tag, Tashbar Bank or Things I bought (one route to each thing)');
     chk(o.bankAsked, 'My money asks the server (stInfo with his token)');
-    chk(o.storyTitle === 'My money story' && o.storyBack && o.storyRows === 3 && o.storyFirst === '$742.50' && o.storyAll === 4, 'My money story: Back before the house, this week (3) and everything (4), the balance after each line (got ' + JSON.stringify([o.storyTitle, o.storyBack, o.storyRows, o.storyFirst, o.storyAll]) + ')');
+    chk(o.storyTitle === 'My money history' && o.storyBack && o.storyRows === 3 && o.storyFirst === '$742.50' && o.storyAll === 4, 'My money history (one door: the week, the statement and the story in one): Back before the house, this week (3) and everything (4), the balance after each line (got ' + JSON.stringify([o.storyTitle, o.storyBack, o.storyRows, o.storyFirst, o.storyAll]) + ')');
     chk(o.backMain, 'Back returns to My money');
-    chk(o.statement, 'the Bank statement: account, available balance, deposit slip, no-interest note');
+    chk(o.statement, 'My money history also holds the account, available balance, this week, the deposit slip and the no-interest note');
     chk(o.club, 'the $1,000 Club shows how far he is');
     chk(o.lessonTiles >= 1 && o.lessonKit && o.lessonOpened, 'a money lesson opens only through SHK.openLesson (got ' + o.lessonTiles + ' tiles)');
     chk(o.store && o.storeTitle === 'Store' && o.storeBack && o.storeHouse && o.storeAsked && o.storeX === 0, 'Spend opens the Store from My money, with Back and the house, and asks stInfo');
@@ -182,11 +180,11 @@ module.exports.page = async function (pg) {
     chk(o.wear, 'Use it / Stop using it changes what he wears');
     chk(o.giveTitle, 'Give opens in My money (with Back) and shows the Builders’ Wall');
     chk(o.search && o.sendWord && o.giftAsk && o.giftArgs, 'send money to a friend (in My money): search, pick, amount, Send, stBuy("gift", {to, amount})');
-    chk(o.week, 'My money this week opens in My money and shows what he earned this week');
+    chk(o.week, 'My money history opens in My money and shows what he earned this week');
     chk(o.toCanteen, 'the Canteen Cards tab leads to the canteen');
     chk(o.homeClosed, 'the house closes the Store and My money together');
     chk(o.noBack, 'the Store opened from the home has no Back');
-    chk(o.payday, 'payday opens My money this week with PAYDAY');
+    chk(o.payday, 'payday opens My money history with PAYDAY');
     chk(o.rec && o.recX && o.recMain && o.recLines && o.recClosed, 'the paycheck: one x top right, one main "Put it in my bank", its lines and total, and it closes');
     chk(o.engine, 'the money engine is off while StoreKid.html is loaded and on when it is gone');
     chk(o.fxSame, "the store items' effect tables in ShMoney equal StoreKid's (window.TL_STORE_FX)");

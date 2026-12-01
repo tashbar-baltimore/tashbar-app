@@ -270,7 +270,7 @@ function ohBody(){ const o=ohData();
   +card(`<h3>How it works</h3><p>Every time you try, light goes up into your cloud. Right answer or not: <b>the effort is what counts</b>. The pillar of light under the cloud grows all day as you work.</p>
    <p>📜 <b>Limudei Kodesh</b> fills it fastest: learning Torah is the greatest of all.<br>📚 General Studies learning adds light too.<br>💪 Trying again after a mistake makes it surge.<br>🏁 Finishing a lesson makes it shine.</p>
    <p>⭐ Every lesson you finish becomes a <b>star that shines forever</b> in your sky. 🚪 The <b>gate of light</b> opens wider as you grow: this world is the hallway, Olam Haba is the palace.</p>`)
-  +card(`<h3>My Pearls of Olam Haba</h3><div class="shp-pearls">${PEARLS.map((x,i)=>o.P.indexOf(i)>=0?`<div class="shp-pearl"><b lang="he">${x[0]}</b><span>${E(x[1])}</span><em>${E(x[2])}</em></div>`:`<div class="shp-pearl no">${K().pill('lock','A pearl still waiting for you. Keep learning!')}</div>`).join('')}</div>
+  +card(`${PEARLS.some((x,i)=>o.P.indexOf(i)>=0)?`<h3>My Pearls of Olam Haba</h3><div class="shp-pearls">${PEARLS.map((x,i)=>o.P.indexOf(i)>=0?`<div class="shp-pearl"><b lang="he">${x[0]}</b><span>${E(x[1])}</span><em>${E(x[2])}</em></div>`:'').join('')}</div>`:''}
    <span class="shp-q" lang="he">לְפוּם צַעֲרָא אַגְרָא: According to the effort is the reward.</span><small>Pirkei Avos 5:23</small>
    <span class="shp-q">We do not know the reward of each mitzvah.</span><small>Pirkei Avos 2:1 · Only Hashem knows how great it is. We just keep adding light.</small>`)
   +`<div class="shp-fixed">${K().main('Keep going!','data-shp="oh-go"')}</div>`; }

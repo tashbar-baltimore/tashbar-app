@@ -36,7 +36,7 @@ function scene(name,world,o){ const w=W(world); o=o||{};
  const place=name&&has(name)?`<div class="shk-l shk-drift">${pic(name)}</div>`:`<div class="shk-l">${pic('ycw-'+w+'-sky')}</div><div class="shk-l shk-drift">${pic('ycw-'+w+'-far')}</div><div class="shk-l shk-drift2">${pic('ycw-'+w+'-mid')}</div>`;
  const clouds=has('ycb-cloud-3')?`<div class="shk-l shk-clouds">${img('ycb-cloud-3','shk-cl shk-cl1')}${img('ycb-cloud-2','shk-cl shk-cl2')}</div>`:'';
  const light=w==='k'?(has('ycw-fx-rays')?`<div class="shk-l shk-rays">${pic('ycw-fx-rays')}</div>`:''):(has('ycb-sparkles')?`<div class="shk-l shk-glow">${img('ycb-sparkles','shk-sp')}</div>`:'');
- const drift=has('ycw-fx-'+(w==='k'?'petals':'glints'))?`<div class="shk-l shk-float">${pic('ycw-fx-'+(w==='k'?'petals':'glints'))}</div>`:'';   /* petals drift in the kingdom, gold sparkles in the city (CSS only) */
+ const drift='';   /* ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): no petals or sparkles drifting over the words */
  return `<div class="shk-bg shk-w-${w}" aria-hidden="true"><div class="shk-paint"></div>${place}${clouds}${light}${drift}<div class="shk-veil${o.veil===false?' shk-noveil':''}"></div></div>`; }
 function css(){ if(document.getElementById('shk-css')) return; const s=document.createElement('style'); s.id='shk-css'; s.textContent=`
 body:has(#sh-home) #tlmenu,body:has(.shk-page) #tlmenu{--cm-dot:#1E1B4B}
@@ -352,9 +352,16 @@ function place(d){ if(!d||!d.id) return; const i=PL.findIndex(x=>x.id===d.id); i
 const val=(f,d)=>{ try{ return typeof f==='function'?f():f; }catch(e){ return d; } };
 function unplace(id){ const i=PL.findIndex(x=>x.id===id); if(i>=0) PL.splice(i,1); }
 /* ONE ROUTE TO EACH THING (HoS 2026-12-01, docs/SHELL-ROUTES-AUDIT.md): these places open only from inside another place, never as their own
-   tile on the home or the Golden City (Trophy Hall and Music live in My profile). SHK.go(id) still opens them. */
-const INSIDE={trophies:'profile',music:'profile'};
+   tile on the home or the Golden City (Trophy Hall and Music live in My profile). SHK.go(id) still opens them.
+   ONE DOOR (HoS approval 2026-12-01, docs/ONE-DOOR.md): the home has ONE Start and four doors (My learning, My money, Me, Free time);
+   everything else lives inside one of them: Torah Tracks, My Library, the Workshop and the Arena in My learning ('map'); Talk to my Rebbe and
+   Olam Haba in Me ('profile'); the Store and the Canteen in My money ('bank'). The parent page draws them with SHK.inside(parent). */
+const INSIDE={trophies:'profile',music:'profile',passport:'map',library:'map',workshop:'map',arena:'map',talk:'profile',olamhaba:'profile',store:'bank',canteen:'bank'};
 function places(world){ return PL.filter(d=>(!world||W(d.world)===world)&&!INSIDE[d.id]&&val(d.show,true)!==false); }
+/* is this place there for this boy (wherever it lives: on the home or inside another place) */
+function shown(id){ const d=PL.find(x=>x.id===id); return !!d&&val(d.show,true)!==false; }
+/* the places that live inside this one (in their order), shown ones only; skip = ids the page already draws itself */
+function inside(parent,skip){ skip=skip||[]; return PL.filter(d=>INSIDE[d.id]===parent&&skip.indexOf(d.id)<0&&d.id!=='trophies'&&d.id!=='music'&&val(d.show,true)!==false); }
 function tile(id,extra){ const d=PL.find(x=>x.id===id); if(!d) return ''; const sub=val(d.sub,''), pl=val(d.pill,'');
  return `<button type="button" class="tlk tlk-tile shk-tile${extra?' '+extra:''}" data-shgo="${esc(d.id)}"${d.door?` data-shdoor="${esc(d.door)}"`:''}>${ic(d.icon||'⭐',d.emoji)}<b>${esc(d.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}${pl||''}</button>`; }
 function go(id){ const d=PL.find(x=>x.id===id); if(!d) return false; landed=null; const from=stack.length?(document.getElementById(stack[stack.length-1].id)||{}).className||'':'';
@@ -414,6 +421,6 @@ try{ if(typeof SND!=='undefined'&&SND&&typeof SND.t==='function'){
   f.frequency.setValueAtTime(320,t); f.frequency.exponentialRampToValueAtTime(1600,t+.45); f.frequency.exponentialRampToValueAtTime(520,t+.9); g.gain.value=.07; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); }catch(e){} };
  if(!SND.chime) SND.chime=function(){ try{ if(window.TLK&&TLK.sfx&&TLK.sfx('star')) return; }catch(e){} [784,1175,1568].forEach((f,i)=>this.t(f,.5,'sine',i*.07,.045)); };
 } }catch(e){}
-window.SHK={ledge,placeTag,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
+window.SHK={ledge,placeTag,inside,shown,cash,clock,chips,shatter,get landed(){ return landed; },ART,has,img,pic,scene,esc,page,pop,body,close,closeAll,fly,place,unplace,places,tile,go,mark,openLesson,on,grade,young,money,call,ic,workDone,get reduce(){ return REDUCE; },get open(){ return stack.map(s=>s.id.replace(/^shk-/,'')); }};
 })();
 </script>
