@@ -56,10 +56,11 @@ async function page(pg) {
   const r = await pg.evaluate(() => {
     const W = n => new Array(n).fill('word').join(' '), o = { bad: [], checks: 0, tried: 0 };
     const writes = id => { try { return buildMission(id).filter(x => x.t === 'write'); } catch (e) { return []; } };
-    /* real lessons: a Grade 4 practice write (min 0) and graded check pieces */
+    /* real lessons: a Grade 4 practice write (its own min: 3 details + an umbrella sentence) and graded check pieces */
     const pr = writes('WRIT.PARA.L05.06').filter(x => x.phase === 'practice')[0];
     if (!pr) o.bad.push('no practice write found in WRIT.PARA.L05.06');
-    else { o.tried++; if (checkAnswer(pr, '')) o.bad.push('WRIT.PARA.L05.06: a blank practice write passed'); if (!checkAnswer(pr, 'Our Shabbos table is long. Ima sets it. We sing.')) o.bad.push('WRIT.PARA.L05.06: a real practice answer did not pass'); }
+    else { o.tried++; if (checkAnswer(pr, '')) o.bad.push('WRIT.PARA.L05.06: a blank practice write passed'); if (checkAnswer(pr, 'Our Shabbos table is long.')) o.bad.push('WRIT.PARA.L05.06: one short sentence passed a box that asks for 3 details and an umbrella sentence');
+      if (!checkAnswer(pr, 'Ima sets the table. Abba makes Kiddush. We sing zemiros. Our Shabbos table is full and happy.')) o.bad.push('WRIT.PARA.L05.06: a real practice answer did not pass'); }
     const ck = writes('WRIT.PARA.L05.01').filter(x => x.phase === 'check')[0];
     if (!ck) o.bad.push('no check write found in WRIT.PARA.L05.01');
     else { o.tried++; if (checkAnswer(ck, '')) o.bad.push('WRIT.PARA.L05.01: a blank piece passed'); if (checkAnswer(ck, W(24))) o.bad.push('WRIT.PARA.L05.01: a 24-word piece passed'); if (!checkAnswer(ck, W(ck.min))) o.bad.push('WRIT.PARA.L05.01: a piece of ' + ck.min + ' words did not pass'); }
