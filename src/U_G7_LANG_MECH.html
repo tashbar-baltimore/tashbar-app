@@ -1,0 +1,151 @@
+<script>
+/* U_G7_LANG_MECH.html: Grade 7 mechanics, LANG.MECH.L08 (Round 2, master prompt 5): a comma between equal describers (.01), then tricky
+   endings (-able or -ible, -ance or -ence) and affect or effect (.02). Built by https://claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY.
+   Plan: docs/lesson-redesign/plans/G7-LANG.MECH.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions.
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  /* .01 Equal describers (L.7.2a): a comma between coordinate adjectives, found with the "and" test and the switch test; no comma after a
+     how-many word or inside a color shade. Proven order: review (the comma fence, LANG.MECH.L07.01), I do (Bubby's soft warm hat, step by step),
+     we do (build the sale line from word tiles), you do (Ezra's chesed sale flyer: the big moment). */
+  L('LANG.MECH.L08.01', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🧣',
+    today: 'I can put a comma between equal describers',
+    bridge: 'LANG.MECH.L07.01',
+    why: 'One small comma tells the reader both describers count the same.',
+    hook: { kind: 'puzzle', pic: '🥐',
+      m: { type: 'photo', id: 'g7mech-rugelach', file: 'core-math-ops0502-today.webp', w: 1100, h: 620, alt: 'A grandfather puts rugelach from a tray into small boxes while boys pack them', cap: 'Rugelach for the chesed sale' },
+      t: 'Ezra writes the chesed sale sign: "fresh warm rugelach."',
+      q: 'Where does the comma go?',
+      o: ['fresh, warm rugelach', 'fresh warm, rugelach'],
+      pay: 'Between the two *equal describers*. Never before the thing they describe.' },
+    learn: [
+      { t: 'Bubby knit a *soft warm hat*. Step 1: say *and* between the describers. "A soft and warm hat" sounds right.',
+        m: { type: 'tiles', w: ['a soft', 'and', 'warm hat'], hi: [1] } },
+      { t: 'Step 2: *switch* them: "a warm soft hat." Do both tests pass? Yes: "soft and warm" works, and they switch. Add a comma.',
+        m: { type: 'tiles', w: ['a soft,', 'warm', 'hat'], hi: [0] } },
+      { t: 'A *how-many word* (two, many, several) gets no comma. "Three and warm sweaters" sounds wrong.',
+        m: { type: 'tiles', w: ['three warm sweaters', 'many new pens', 'several old seforim'], hi: [0, 1, 2] },
+        act: { type: 'cloze', q: 'Use the and test on Dovi\'s packing list.', t: 'Dovi packed ___ warm sweaters.', o: ['two', 'two,'], a: 'two',
+          say: 'Pick the word that fits. Watch for the comma.',
+          how: ['Say it with and: "two and warm sweaters." Does it sound right?', 'Like this: "four big boxes": four is how many, so no comma.'] } },
+      { who: { q: 'Moshe describes Abba\'s new tie. A *color shade* is one describer. Who is right?',
+        o: [['Yosef', 'a dark, green tie'], ['Dovid', 'a dark green tie']], a: 1,
+        why: '*Dark* tells which green. "Dark and green" sounds wrong.' } },
+      { t: '*Teach it back*: your chavrusa needs the two tests.',
+        act: { type: 'write', q: 'Your chavrusa wrote "a long boring wait." Teach him how to know if it needs a comma.', what: 'sentence', sentence: false,
+          keys: [{ w: ['between', 'middle', 'in between', 'say long', 'try long', 'read long', 'say boring', 'try boring'], neg: false, tip: 'Name the first test: say and between the two describers.' },
+            { w: ['switch', 'swap', 'flip', 'reverse', 'trade', 'boring long', 'other way', 'turn around', 'change the order', 'switched', 'swapped', 'flipped'], neg: false, tip: 'Name the second test: switch the two describers.' },
+            { w: ['work', 'works', 'worked', 'sounds right', 'sound right', 'sounds good', 'sound good', 'makes sense', 'make sense', 'fine', 'correct', 'pass', 'passes', 'still right'], neg: false, tip: 'Say what you check: does it still sound right?' }],
+          caps: false, min: 6, max: 35, model: 'Say and between them, then switch them. If both work, add a comma: a long, boring wait.',
+          say: 'Write the two tests for your chavrusa.',
+          how: ['First: what word do you put between the describers?', 'Then: what do you do with their order? Like this: "big, red ball" becomes "red, big ball".'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze',
+        m: { type: 'photo', id: 'g7mech-menahel', file: 'core-math-num0701-today.webp', w: 1100, h: 620, alt: 'Teenage boys and their rebbe in winter coats outside the school on a frosty morning', cap: 'The menahel opens the sale' },
+        q: 'Ezra\'s flyer line has an extra part: "our menahel." Fence it off.', t: 'Rabbi ___ our menahel, opened the sale.', o: ['Levi,', 'Levi', 'Levi —'], a: 'Levi,',
+        say: 'Pick the word with the mark that starts the fence.',
+        how: ['Find the extra part. Look at the mark that closes it.', 'Open with the same mark. Like this: "Avi, my cousin, came."'] },
+      { type: 'dictation',
+        m: { type: 'photo', id: 'g7mech-coats', file: 'coats-on-hangers-rail.webp', w: 1100, h: 734, alt: 'Dark winter coats hanging on wooden hangers along a metal rail', cap: 'Coats for the chesed sale' },
+        q: 'Listen to Ezra\'s sale line. Build it with commas only where both tests pass.',
+        hear: 'Our sale has warm, heavy coats and three dark hats.',
+        w: ['Our', 'sale', 'has', 'warm,', 'heavy', 'coats', 'and', 'three', 'dark', 'hats.'], extra: ['warm', 'three,'],
+        say: 'Listen. Build the line. Test each pair with and.',
+        how: ['Warm and heavy coats? Heavy and warm? Both work: comma.', 'Three and dark hats? Wrong: three is how many. Like this: "two red mittens".'] },
+      { type: 'edit',
+        m: { type: 'photo', id: 'g7mech-flyer', file: 'w48-g4u1-opener.webp', w: 1100, h: 620, alt: 'Five boys around a kitchen table making a flyer with paper, pencils and a plate of rugelach', cap: 'Ezra\'s flyer team' },
+        story: 'Ezra\'s sale flyer has five comma mistakes: missing or extra.',
+        t: 'Come to our chesed sale! We have soft cozy blankets. Bubby baked fresh crunchy rugelach. Abba gave two, new sefarim. Buy a navy, blue tie. Our helpers give a warm friendly smile.',
+        fix: [{ at: 'soft', to: 'soft,', o: ['soft.', 'softer'], why: 'Soft and cozy: both tests pass. Comma.' },
+          { at: 'fresh', to: 'fresh,', o: ['fresh.', 'fresher'], why: 'Fresh and crunchy switch fine. Comma.' },
+          { at: 'two,', to: 'two', o: ['two.', 'too,'], why: 'Two is a how-many word. No comma.' },
+          { at: 'navy,', to: 'navy', o: ['navy.', 'navy!'], why: 'Navy tells which blue. A shade gets no comma.' },
+          { at: 'warm', to: 'warm,', o: ['warm.', 'warmer'], why: 'Warm and friendly: both tests pass. Comma.' }],
+        say: 'Find the five comma mistakes. Fix each one.',
+        how: ['At each pair of describers, say and, then switch them.', 'Both work: comma. Like this: "a long, hot day" but "two hot days".'] }
+    ],
+    done: 'Equal describers pass the and test and the switch test. Then add a comma.'
+  });
+
+  /* .02 Tricky endings (L.7.2b): -able on a whole word, -ible on a root that is not a word; -ance or -ence from a word in the family;
+     affect (a doing word) or effect (a thing). Proven order: review (keep the e for a soft c before -able, LANG.MECH.L07.02), I do (dependable,
+     audible, confidence, affect), we do (build Rabbi Katz's note from word tiles), you do (the Beacon's concert article: the big moment). */
+  L('LANG.MECH.L08.02', {
+    band: 'M68', style: 'workshop', flow: 'explicit', pic: '📰',
+    today: 'I can spell tricky endings and pick affect or effect',
+    bridge: 'LANG.MECH.L07.02',
+    why: 'Spell-check will not catch effect for affect. You need the pattern.',
+    hook: { kind: 'guess', pic: '📰',
+      m: { type: 'photo', id: 'g7mech-beacon', file: 'w48-beacon-cast.webp', w: 800, h: 600, alt: 'Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book', cap: 'The Beacon team' },
+      t: 'Yisroel types "readible" in his Beacon article.',
+      q: 'Which spelling is right?',
+      o: ['readable', 'readible'],
+      pay: '*Read* is a whole word. A whole word takes *-able*.' },
+    learn: [
+      { t: 'Step 1: is the start a *whole word*? Depend is a word, so depend*able*. Aud (hear) is not, so aud*ible*.',
+        m: { type: 'tiles', w: ['depend + able = dependable', 'aud + ible = audible'], hi: [0, 1] },
+        act: { type: 'parts', q: 'Build the word that means "able to be seen." Vis means see.', parts: ['vis', 'ible'], extra: ['able'], mean: 'able to be seen', roles: ['root', 'suffix'],
+          say: 'Build the word. Check if vis is a whole word.',
+          how: ['Vis is not a word by itself.', 'Like this: poss is not a word, so possible.'] } },
+      { t: 'Step 2: -ance or -ence? Use the *word family*. Confid*ent* gives confid*ence*. Import*ant* gives import*ance*.',
+        m: { type: 'tiles', w: ['confident → confidence', 'important → importance'], hi: [0, 1] } },
+      { t: 'Step 3: *affect* is a doing word. An *effect* is a thing, a result.',
+        m: { type: 'tiles', w: ['Noise can affect sleep.', 'Noise has an effect.'], hi: [0] } },
+      { t: '*Teach it back*: affect or effect?',
+        act: { type: 'write', q: 'Your chavrusa asks: "affect or effect?" Teach him how to choose.', what: 'sentence', sentence: false,
+          start: 'Affect is',
+          keys: [{ w: ['affect is doing', 'affect is verb', 'affect is action', 'affect is something you do', 'affect means do', 'affect means change', 'affect is word for doing', 'affect is the doing', 'affect is the verb', 'affect is the action', 'affect is when'], neg: false, tip: 'Say what kind of word affect is: a doing word.' },
+            { w: ['effect is thing', 'effect is noun', 'effect is result', 'effect is outcome', 'effect is the thing', 'effect is the noun', 'effect is the result', 'effect means result', 'effect means thing', 'effect is what happens'], neg: false, tip: 'Say what kind of word effect is: a thing, a result.' }],
+          traps: [{ w: ['affect is thing', 'affect is noun', 'affect is result', 'affect is the thing', 'affect is the noun', 'affect is the result', 'effect is doing', 'effect is verb', 'effect is action', 'effect is the doing', 'effect is the verb', 'effect is the action'], tip: 'Switched! Which one starts with a, like action?' }],
+          caps: false, min: 5, max: 35, model: 'Affect is a doing word. Effect is a thing, a result.',
+          say: 'Write the test for your chavrusa.',
+          how: ['First: which one is the doing word?', 'Then: which one is the thing? Like this: "The cold can ___ us. The cold had an ___."'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze',
+        m: { type: 'photo', id: 'g7mech-glasses', file: 'eyeglasses-wooden-frame.webp', w: 1100, h: 730, alt: 'A pair of eyeglasses lying on a wooden table', cap: 'Shlomo\'s new glasses' },
+        q: 'Shlomo has new glasses. Notice + able: which spelling is right?', t: 'His new glasses are very ___.', o: ['noticeable', 'noticable', 'noticible'], a: 'noticeable',
+        say: 'Pick the right spelling. Keep the c soft.',
+        how: ['A soft c says s. It needs its e before -able.', 'Like this: manage + able = manageable.'] },
+      { type: 'dictation',
+        m: { type: 'photo', id: 'g7mech-bus', file: 'city-bus-seats-inside.webp', w: 1100, h: 733, alt: 'Seats and yellow poles inside a city bus', cap: 'The class trip bus' },
+        q: 'Rabbi Katz writes a note about the trip. Listen and build it.',
+        hear: 'Rain may affect our trip, but the bus is dependable.',
+        w: ['Rain', 'may', 'affect', 'our', 'trip,', 'but', 'the', 'bus', 'is', 'dependable.'], extra: ['effect', 'dependible.'],
+        say: 'Listen. Build the note with the right spellings.',
+        how: ['May ___ our trip: is it a doing word or a thing?', 'Depend is a whole word. Like this: comfort + able = comfortable.'] },
+      { type: 'edit',
+        m: { type: 'photo', id: 'g7mech-proof', file: 'w48-g8u1-opener.webp', w: 1100, h: 620, alt: 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', cap: 'Checking the Beacon' },
+        story: 'Yisroel\'s Beacon article on the choir has five misspelled words.',
+        t: 'The choir sang at the Chanukah concert. Every word was understandible. The speakers were hardly visable. Clapping did not effect the singers. They sang with confidance. Practice made a big differance.',
+        fix: [{ at: 'understandible', to: 'understandable', o: ['understandeble', 'understandibel'], why: 'Understand is a whole word: -able.' },
+          { at: 'visable', to: 'visible', o: ['visibel', 'vissable'], why: 'Vis is not a word: -ible.' },
+          { at: 'effect', to: 'affect', o: ['effects', 'afect'], why: 'Did not ___ the singers: a doing word.' },
+          { at: 'confidance', to: 'confidence', o: ['confidense', 'confedence'], why: 'Confident has -ent. So confidence has -ence.' },
+          { at: 'differance', to: 'difference', o: ['diference', 'differince'], why: 'Different has -ent. So difference has -ence.' }],
+        say: 'Find the five misspelled words. Fix each one.',
+        how: ['Check each ending: whole word, root, or word family?', 'Then check affect or effect. Like this: "a strong effect" is a thing.'] }
+    ],
+    done: 'Whole word: -able. Root: -ible. Family: -ence or -ance. Doing word: affect.'
+  });
+
+  /* How to do it boxes for every check question: 2-3 steps and a worked example on other words; they never name the answer (src/AnswerGuard.html). */
+  HOW('LANG.MECH.L08.01', {
+    'Which phrase needs a comma between the adjectives?': 'Say "and" between the two describers in each phrase. Does it sound right?\nThen switch them. Only a pair that passes both tests gets a comma.\nLike this: "a tall, kind rebbe" passes: tall and kind, kind and tall.',
+    'Which phrase is punctuated correctly?': 'Look at each comma. Say "and" in its place.\nA how-many word or a color shade never gets the comma.\nLike this: "two, big dogs" is wrong: "two and big dogs" sounds wrong.',
+    'Does "a soft warm blanket" need a comma?': 'Say it with "and" between the describers. Does it sound right?\nNow switch the two describers. Does it still work?\nLike this: "a cold windy day" passes both tests, so it gets a comma.' });
+  HOW('LANG.MECH.L08.02', {
+    'Gavriel needs a word that means "able to be heard." Which spelling is right?': 'Find the start of the word. Is it a whole word by itself?\nA whole word takes -able. A root that is not a word takes -ible.\nLike this: vis (see) is not a word, so visible. Wash is a word, so washable.',
+    '"Different" helps you spell which word?': 'Look at the end of the word you know: -ant or -ent?\nThe new word keeps that letter: -ant makes -ance, -ent makes -ence.\nLike this: important becomes importance.',
+    '"The loud music will ___ Benny\'s sleep." Which word fits?': 'Look at the word before the gap. After will or can comes a doing word.\nRemember: A for Action. The doing word starts with a. The thing (a result) starts with e.\nLike this: "Cold can ___ the plants": an action, so the a word.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>
