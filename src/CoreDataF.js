@@ -164,5 +164,8 @@ CORE_SKILLS.F = [
   ["READ.PHON.L01.15", "Egg Sound", "Know the sound of e, the first sound in egg", { after: "READ.PHON.L01.14", std: "RF.K.3b", file: "CoreDataF2", min: 4 }],
   ["READ.PA.L01.11", "Middle Sound", "Hear the middle sound in a word", { after: "READ.PA.L01.10", std: "RF.K.2d", file: "CoreDataF2", min: 4 }],
   ["READ.FLU.L01.05", "Heart Words: we, he, me", "Read the heart words we, he and me by sight", { after: "READ.PHON.L01.15", std: "RF.K.3c", file: "CoreDataF2", min: 4 }],
-  ["WRIT.HAND.L01.08", "Write g, h, e", "Say it, trace it, write it: g, h and e", { after: "WRIT.HAND.L01.07", std: "L.K.1a", file: "CoreDataF2", min: 5 }]
+  ["WRIT.HAND.L01.08", "Write g, h, e", "Say it, trace it, write it: g, h and e", { after: "WRIT.HAND.L01.07", std: "L.K.1a", file: "CoreDataF2", min: 5 }],
+  ["READ.LIT.L02.02", "Book: Hop!", "Read a short-vowel book by himself and tell what happened", { after: "READ.LIT.L02.01", std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.03", "Book: Pita in the Mud", "Read a short-vowel book by himself and retell it in order", { std: "RF.1.4", file: "CoreDataFH5", min: 7 }],
+  ["READ.LIT.L02.04", "Book: The Ship in the Tub", "Read a book with sh, ch and th by himself and tell its funny end", { std: "RF.1.3", file: "CoreDataFH5", min: 7 }]
 ];
