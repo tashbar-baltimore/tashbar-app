@@ -164,6 +164,13 @@ After 6 right in a row a camel runs up and he rides it for the next 6 gates: fas
 - **Treasure chests:** after 3 right in a row a chest may appear ahead in a lane; run through it for +5 light.
 - **The Treasure Tent** (title screen): he spends the light he earned on things that are his: friends of light that fly beside him (Little star, Sky glow, Green spark, Rose light) and camel blankets. Light is the game's own points, never money; trails of light still open by themselves as his light grows.
 
+## Stakes and alertness (HoS 2026-12-01: "still boring ... nothing to lose ... without moving at all you drive right into the letter ... what does the camel give you?")
+- **Standing still never wins:** the right door is moved out of the lane he is in (85% of 3-door gates); measured: a made-up boy who never moves got 0 of 2 gates and ran dry.
+- **Shuffling doors:** on harder gates (step 3+, not a first meeting, not Calm run or the Fix-It Tent) 4 in 10 times two plaques slide and swap places as the gate comes (the right one always moves). He must follow the word, not the lane. "🔀 Watch out! The doors switch!"
+- **Water skins 💧💧💧:** a miss or the storm spills one; out of water, the run stops short of the camp ("Out of water! The caravan rests. Try again!") and the Fix-It Tent is offered. Reaching the camp with water left: +3 light a skin. Nothing banked is ever taken away. No water in Calm run, the placement run or the Fix-It Tent.
+- **What the camel gives:** it takes a miss or the storm for him (no water lost; the ride ends), pulls the light orbs to him, smashes through obstacles, runs faster and doubles light.
+- **Faster pace:** base speed 6.6 (was 6), the next gate 0.6 s after a right answer (was 0.9).
+
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).
