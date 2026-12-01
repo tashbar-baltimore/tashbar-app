@@ -281,6 +281,204 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     done: 'Go *back* with a signal and *had*. Come home with *Now*.'
   });
 
+  /* .05 Ending that lands (W.6.3e): end a story with a resolution (how the problem turns out) or a reflection (what he now understands),
+     tied back to the opening image, changed; never a pasted-on moral, never just stopping. Proven order: review (the ending grows out of
+     the story, WRIT.PARA.L06.08), I do (Gavriel's blurry photo: the three parts of a landing; the two mistakes; a tie-back fix),
+     we do (Avi's reflection, tiles), you do (Benny's resolution joined to his reflection: combine; Yehuda's bike story: he writes the ending). */
+  L('WRIT.PARA.L07.05', {
+    band: 'M68', style: 'levels', flow: 'explicit', pic: '🔁',
+    today: 'I can end a story so it lands and ties back',
+    bridge: 'WRIT.PARA.L06.08', bridgeName: 'It Follows',
+    why: 'The last lines are what the reader remembers. Make them count.',
+    hook: { kind: 'predict', pic: '🔮',
+      m: { type: 'photo', id: 'core-c45-b4-ch1-photo', file: 'core-c45-b4-ch1-photo.webp', w: 1100, h: 825, alt: 'Zeidy holds an old photograph on Chanukah night', cap: 'Zeidy\'s old photo' },
+      t: 'Yehuda\'s story opens: Zeidy holds an old, torn photo.',
+      q: 'Which ending ties back to that opening?',
+      o: ['Yehuda frames the photo, taped and whole.', 'Yehuda eats supper and goes to bed.', 'The lesson is: always respect your elders.'],
+      pay: 'The *photo* comes back, now *changed*. That ending *lands*.' },
+    learn: [
+      { t: 'Gavriel\'s story opens: "He hated his blurry siyum photo." Watch his *ending* land.',
+        m: { type: 'table', head: ['Part', 'Gavriel\'s ending'], rows: [['Resolution: how it turns out', 'The Beacon printed the blurry photo.'], ['Reflection: what he now understands', 'He saw the blur showed everyone dancing.'], ['Tie back: the opening, changed', 'He framed the photo he had hated.']] } },
+      { t: 'Two endings fail: a *moral*, or a sudden stop.',
+        m: { type: 'table', head: ['Mistake', 'Example', 'Why it fails'], rows: [['Pasted-on moral', 'The lesson is: be happy with what you have.', 'The writer lectures the reader.'], ['Just stops', 'Then everyone went home. The end.', 'Nothing is finished.']] } },
+      { t: 'A *tie-back* brings the opening image back, changed.',
+        act: { type: 'edit', t: 'Opening: Eli\'s notes were gone. Ending: Eli spoke well without his hat.',
+          fix: [{ at: 'hat.', to: 'notes.', o: ['shoes.', 'friends.'], why: 'Tie back: his notes, from the opening.' }],
+          say: 'Fix the ending so it ties back to the opening.',
+          how: ['Find the thing named in the opening.', 'Which word in the ending should be that thing?'] } },
+      { t: '*Teach it back*: help your chavrusa fix his ending.',
+        act: { type: 'write', q: 'Your chavrusa\'s story ends: "So always be brave." Teach him to make it land.', what: 'sentence', sentence: false,
+          keys: [{ w: ['moral', 'lecture', 'lesson', 'cut', 'drop', 'remove', 'delete', 'pasted', 'take out', 'preach', 'preaching'], neg: false, tip: 'First: say what is wrong with his last line.' },
+            { w: ['reflection', 'understand', 'understands', 'realized', 'realizes', 'thinks', 'resolution', 'turns out', 'tie', 'ties', 'opening', 'beginning', 'image', 'changed'], neg: false, tip: 'Then: say what a good ending shows instead.' }],
+          caps: false, min: 5, max: 35, model: 'Cut the moral. Show what he now understands, and tie back to the opening.',
+          say: 'Write the fix for your chavrusa.',
+          how: ['First: what kind of ending is "So always be brave"?', 'Then: what should it show instead? Look back at Gavriel\'s ending.'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze',
+        m: { type: 'photo', id: 'braided-challah-sesame', file: 'braided-challah-sesame.webp', w: 1100, h: 733, alt: 'A braided challah with sesame seeds', cap: 'Moshe\'s challah' },
+        q: 'Moshe practiced braiding challah with Abba all week.', t: 'On Friday, ___', o: ['Moshe braided a perfect challah for Shabbos.', 'a cat ran across the street.', 'Moshe won a new bike.'], a: 'Moshe braided a perfect challah for Shabbos.',
+        say: 'Pick the ending that grows out of the story.',
+        how: ['Ask: what was the whole story about?', 'Like this: a boy who trains to swim ends at the swim test.'] },
+      { type: 'tiles',
+        m: { type: 'photo', id: 'w48-close-case', file: 'w48-close-case.webp', w: 800, h: 600, alt: 'A boy finishes a short speech to his class while classmates listen', cap: 'Avi reads his poem' },
+        q: 'Avi was afraid to read his poem at the siyum. End with a reflection.',
+        w: ['Avi understood', 'that his shaky voice', 'had made everyone', 'listen closely.'], extra: ['The moral is', 'So, boys,'],
+        say: 'Build Avi\'s reflection ending from the tiles.',
+        how: ['Start with who and the thinking word.', 'Then what he now understands.'] },
+      { type: 'combine',
+        q: 'Benny lost his first story. He wrote it again from memory.',
+        a: 'Benny\'s new story ran on the front page.', b: 'He saw it was better than the one he lost.', o: ['That night,', 'The lesson is,', 'For example,'], j: 'That night,',
+        r: 'Benny\'s new story ran on the front page. That night, he saw it was better than the one he lost.',
+        say: 'Join Benny\'s resolution to his reflection.',
+        how: ['Line 1 is how it turned out. Line 2 is a thought.', 'Pick words that stay inside the story.'] },
+      { type: 'write',
+        m: { type: 'photo', id: 'old-bicycle-green-wall', file: 'old-bicycle-green-wall.webp', w: 819, h: 537, alt: 'An old bicycle leaning against a green wall', cap: 'Yehuda\'s old bike' },
+        q: 'Yehuda\'s camp story needs an ending.', what: 'ending', sentence: true, lines: 2, own: true,
+        p: ['Opening: On the first day of camp, Yehuda\'s old bike had a flat tire.', 'Middle: Zeidy helped him patch it.'],
+        keys: [{ w: ['bike', 'tire', 'tires', 'wheel', 'bicycle'], neg: false, tip: 'Tie back: bring the bike from the opening back.' },
+          { w: ['fixed', 'rode', 'ride', 'riding', 'pumped', 'proud', 'smiled', 'grinned', 'last day', 'end of camp', 'understood', 'realized', 'knew', 'saw', 'learned', 'thanked', 'full', 'strong', 'raced', 'flew', 'zoomed', 'pedaled', 'glad', 'happy'], neg: false, tip: 'Show it changed, or what Yehuda now understands.' }],
+        traps: [{ w: ['the lesson', 'moral', 'always remember', 'so remember', 'you should', 'the end'], tip: 'No lecture and no "The end". Stay inside the story.' }],
+        caps: true, min: 8, max: 35, model: 'On the last day of camp, Yehuda rode the same old bike home and thanked Zeidy.',
+        say: 'Write Yehuda\'s ending. Tie it back to the opening.',
+        how: ['Look at the opening: what thing is in it?', 'Bring it back, changed. Like this: a torn map at the start is framed at the end.'] }
+    ],
+    done: 'End inside the story: how it *turns out*, what he *understands*, and the opening *changed*.'
+  });
+
+  /* .06 Develop the point (W.6.2b): develop a body paragraph with three or more kinds of support, and name each: fact, definition,
+     concrete detail, quote, example; never one kind only. Proven order: review (back a reason with proof, WRIT.PARA.L06.10), I do (the chesed
+     club's Pesach paragraph: three kinds, then two more), sort by kind (the siyum), we do (an example sentence, tiles), you do (a concrete detail
+     about the bonfire, write; Ari's labeled Purim paragraph: the big moment). */
+  L('WRIT.PARA.L07.06', {
+    band: 'M68', style: 'build', flow: 'explicit', pic: '🧱',
+    today: 'I can develop a point with three kinds of support',
+    bridge: 'WRIT.PARA.L06.10', bridgeName: 'Proof from the Text',
+    why: 'One kind of support tells. Three kinds let the reader see, learn and believe.',
+    hook: { kind: 'compare', pic: '⚖️',
+      m: { type: 'photo', id: 'matzah-shmurah', file: 'matzah-shmurah.webp', w: 960, h: 840, alt: 'A round shmurah matzah', cap: 'Matzah for the chesed boxes' },
+      t: 'Two paragraphs say the chesed club is busy before Pesach.',
+      q: 'Which one lets you see it and learn more?',
+      o: ['A: three numbers in a row', 'B: a number, a picture in words, and a quote'],
+      pay: 'B! Different *kinds* of support *develop* the point.' },
+    learn: [
+      { t: 'Point: the chesed club is busy before Pesach. Here are three *kinds* of support.',
+        m: { type: 'table', head: ['Kind', 'Sentence'], rows: [['Fact: a number you could look up', 'The club packed 300 boxes last year.'], ['Definition: explains a hard word', 'A food drive collects food for families.'], ['Concrete detail: what you see or hear', 'Matzah boxes cover every table.']] } },
+      { t: 'Two more *kinds*: a quote and an example.',
+        m: { type: 'table', head: ['Kind', 'Sentence'], rows: [['Quote: someone\'s exact words', 'Rabbi Levi said, "Every box is a Yom Tov."'], ['Example: one case that shows it', 'For example, one family got two full boxes.']] } },
+      { t: 'Name the *kind* before you use it.',
+        act: { type: 'sort', q: 'Point: the siyum was joyful.', bins: ['Fact', 'Concrete detail', 'Definition'],
+          cards: [['Ninety people came to the siyum.', 0], ['The men danced in a circle.', 1], ['A siyum is a party for finishing a sefer.', 2], ['It lasted three hours.', 0], ['Singing filled the beis medrash.', 1]],
+          say: 'Sort each sentence by its kind of support.',
+          how: ['A number? A word explained? Something you see or hear?', 'Like this: "Ten tables were set" has a number.'] } },
+      { t: '*Teach it back*: help your chavrusa develop his point.',
+        act: { type: 'write', q: 'Your chavrusa\'s paragraph has three numbers in a row. Teach him to develop it.', what: 'sentence', sentence: false,
+          keys: [{ w: ['one kind', 'same kind', 'only numbers', 'only facts', 'all facts', 'all numbers', 'just numbers', 'just facts', 'too many numbers', 'too many facts'], neg: false, tip: 'First: say what is wrong with three numbers.' },
+            { w: ['detail', 'quote', 'definition', 'example', 'different kinds', 'other kinds', 'see', 'hear'], neg: false, tip: 'Then: name kinds he can add.' }],
+          caps: false, min: 6, max: 35, model: 'He has only facts. Add a concrete detail, a quote or an example, so there are three kinds.',
+          say: 'Write the fix for your chavrusa.',
+          how: ['First: how many kinds does he have?', 'Then: which kinds from the table could he add?'] } }
+    ],
+    play: [
+      { review: true, type: 'combine',
+        q: 'Ari gives a reason. He needs proof for it.',
+        a: 'The shul library helps boys learn.', b: 'Forty boys borrowed sefarim last week.', o: ['For example,', 'However,', 'In conclusion,'], j: 'For example,',
+        r: 'The shul library helps boys learn. For example, forty boys borrowed sefarim last week.',
+        say: 'Join Ari\'s reason to its proof.',
+        how: ['Line 2 proves line 1.', 'Pick the glue that brings in proof.'] },
+      { type: 'tiles',
+        m: { type: 'photo', id: 'core-math-ops0502-today', file: 'core-math-ops0502-today.webp', w: 1100, h: 620, alt: 'A grandfather puts rugelach from a tray into small boxes while boys help', cap: 'Packing boxes on Sunday' },
+        q: 'Point: the chesed club works hard. Add an example.',
+        w: ['For example,', 'Dovid\'s team', 'packed 60 boxes', 'on Sunday.'], extra: ['It works hard.', 'In conclusion,'],
+        say: 'Build an example sentence from the tiles.',
+        how: ['Start with the words that bring in one case.', 'Then who, what, and when.'] },
+      { type: 'write',
+        m: { type: 'photo', id: 'bonfire-by-lake', file: 'bonfire-by-lake.webp', w: 1100, h: 744, alt: 'A big bonfire burning at night beside a lake', cap: 'A Lag BaOmer bonfire' },
+        q: 'Point: the Lag BaOmer bonfire is exciting. Add a concrete detail.', what: 'sentence',
+        keys: [{ w: ['flames', 'flame', 'sparks', 'spark', 'crackle', 'crackles', 'crackled', 'crackling', 'smoke', 'glow', 'glows', 'glowing', 'orange', 'red', 'heat', 'hot', 'warm', 'singing', 'sing', 'sang', 'danced', 'dancing', 'dance', 'roar', 'roars', 'roared', 'pop', 'pops', 'popped', 'logs', 'smell', 'smells', 'shadows', 'light', 'lit', 'burn', 'burns', 'burning', 'faces', 'shine', 'shines', 'bright', 'jump', 'jumped', 'jumping', 'leap', 'leaps', 'rise', 'rose', 'fire'], neg: false, tip: 'Show what you would see, hear or smell there.' }],
+        traps: [{ w: ['exciting', 'fun', 'amazing', 'great', 'awesome'], tip: 'That says the point again. Show it instead.' },
+          { w: ['feet', 'hundred', 'thousand', 'minutes', 'hours'], soft: true, tip: 'A number is a fact. A detail paints the scene.' }],
+        caps: true, min: 5, max: 20, model: 'Orange sparks leap into the dark sky.',
+        say: 'Write one concrete detail about the bonfire.',
+        how: ['Picture yourself by the fire. What do you see or hear?', 'Like this, for a wedding: "The music shook the floor."'] },
+      { type: 'edit',
+        story: 'Ari\'s point: our Purim seudah is lively. He labeled each support. Three labels are wrong.',
+        t: 'Fact: Forty guests came to our seudah. Example: Mishloach manos are gifts of food. Definition: Groggers rattle under every chair. Fact: For example, Zeidy danced with the baby.',
+        fix: [{ at: 'Example:', to: 'Definition:', o: ['Quote:', 'Fact:'], why: 'It explains the words mishloach manos.' },
+          { at: 'Definition:', to: 'Detail:', o: ['Example:', 'Quote:'], why: 'No number, no word explained. You hear the groggers.' },
+          { at: 'Fact:', n: 1, to: 'Example:', o: ['Quote:', 'Definition:'], why: 'One case that shows the point.' }],
+        say: 'Find the three wrong labels. Fix each one.',
+        how: ['Name each sentence\'s kind yourself first.', 'Some labels are right. Leave those alone.'] }
+    ],
+    done: 'Develop a point with *three kinds*: fact, definition, detail, quote, example.'
+  });
+
+  /* .07 Smooth transitions (W.6.2c): begin a new paragraph with a bridge that points back to the last paragraph and forward to the new one;
+     never forward only (Next, Also) or back only. Builds on .01 (glue inside a paragraph). Proven order: review (result glue), I do (the Beacon
+     essay: point back, then point forward; Who's right on the two mistakes), we do (Dovi's Pesach bridge, tiles), you do (Shimon's challah bridge,
+     write; Chaim's Chanukah essay with three forward-only starts and one good bridge: the big moment). */
+  L('WRIT.PARA.L07.07', {
+    band: 'M68', style: 'workshop', flow: 'explicit', pic: '🌉',
+    today: 'I can start a paragraph with a bridge that points back and forward',
+    bridge: 'WRIT.PARA.L07.01', bridgeName: 'Glue Words',
+    why: 'A bridge carries the reader from one paragraph to the next without a bump.',
+    hook: { kind: 'whatswrong', pic: '🔍',
+      m: { type: 'photo', id: 'w48-g8u1-opener', file: 'w48-g8u1-opener.webp', w: 1100, h: 620, alt: 'Two boys check a page proof with red pens beside stacks of the finished school newspaper', cap: 'Yoni\'s essay about the Beacon' },
+      t: 'Paragraph 2 was about the writing. Paragraph 3 starts: "Also, there is a printer."',
+      q: 'What is missing from that first sentence?',
+      o: ['A link back to the writing', 'A longer word', 'An exclamation mark'],
+      pay: 'It never points *back*. A *bridge* points back and forward.' },
+    learn: [
+      { t: 'A *bridge* starts a new paragraph. Step 1: point back to the last one.',
+        m: { type: 'tiles', w: ['After the stories are written,', 'Akiva lays out the pages.'], hi: [0] } },
+      { t: 'Step 2: point forward to the new *topic*: the layout.',
+        m: { type: 'tiles', w: ['After the stories are written,', 'Akiva lays out the pages.'], hi: [1] } },
+      { who: { q: 'Paragraph 3 is about printing. Which first sentence is a *bridge*?',
+        o: [['Moshe', '"Next, the pages are printed."'], ['Refael', '"The layout took hours, as we said."'], ['Shlomo', '"Once the pages are laid out, they go to print."']], a: 2,
+        why: 'Moshe points *forward only*. Refael points *back only*.' } },
+      { t: '*Teach it back*: show your chavrusa a bridge.',
+        act: { type: 'write', q: 'Your chavrusa starts a paragraph with "Next, the printing." Teach him a bridge.', what: 'sentence', sentence: false,
+          keys: [{ w: ['back', 'last paragraph', 'before', 'previous', 'earlier', 'layout', 'laid out'], neg: false, tip: 'First: say what the bridge points back to.' },
+            { w: ['forward', 'new topic', 'new paragraph', 'ahead', 'coming'], neg: false, tip: 'Then: say what it points forward to.' }],
+          caps: false, min: 6, max: 35, model: 'Point back to the last paragraph, then forward to the new topic: Once the pages are laid out, they go to print.',
+          say: 'Write the two steps for your chavrusa.',
+          how: ['First: what does Next leave out?', 'Then: what two things must a bridge name?'] } }
+    ],
+    play: [
+      { review: true, type: 'cloze',
+        m: { type: 'photo', id: 'puddles-on-dirt-road', file: 'puddles-on-dirt-road.webp', w: 1100, h: 733, alt: 'Puddles of rain water on a dirt road between green bushes', cap: 'A rainy morning' },
+        q: 'It rained all morning on the day of the game.', t: 'The field flooded. ___ the game moved into the gym.', o: ['As a result,', 'However,', 'For example,'], a: 'As a result,',
+        say: 'Pick the glue that links the cause to its result.',
+        how: ['Ask: did line 2 happen because of line 1?', 'Like this: "The oven broke, so supper was late."'] },
+      { type: 'tiles',
+        m: { type: 'photo', id: 'matzah-shmurah', file: 'matzah-shmurah.webp', w: 960, h: 840, alt: 'A round shmurah matzah', cap: 'Getting ready for Pesach' },
+        q: 'Dovi\'s Pesach essay. Last paragraph: cleaning the kitchen. Next: the Seder table.',
+        w: ['Once the kitchen', 'is clean,', 'the family sets', 'the Seder table.'], extra: ['Also,', 'Next,'],
+        say: 'Build Dovi\'s bridge from the tiles.',
+        how: ['Point back to the kitchen first.', 'Then forward to the Seder table.'] },
+      { type: 'write',
+        m: { type: 'photo', id: 'core-math-meas0404-today', file: 'core-math-meas0404-today.webp', w: 1100, h: 620, alt: 'A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles', cap: 'Kneading the dough' },
+        q: 'Shimon\'s essay on baking challah needs a bridge.', what: 'sentence',
+        p: ['Paragraph 2: kneading the dough.', 'Paragraph 3: braiding the challah.'],
+        keys: [{ w: ['dough', 'knead', 'kneaded', 'kneading', 'rises', 'risen', 'rose', 'rising'], neg: false, tip: 'Point back: name the dough from paragraph 2.' },
+          { w: ['braid', 'braids', 'braiding', 'braided', 'strands', 'strand'], neg: false, tip: 'Point forward: name the braiding.' }],
+        traps: [{ w: ['as i said', 'as we said', 'like i said'], tip: 'That only points back. Point forward to the braiding too.' },
+          { w: ['also', 'next'], soft: true, tip: 'A one-word link does not point back. Name the dough.' }],
+        caps: true, min: 6, max: 20, model: 'Once the dough has risen, Shimon braids it into a challah.',
+        say: 'Write Shimon\'s bridge into paragraph 3.',
+        how: ['Name the dough first: that points back.', 'Like this, for soup: "Once the soup boils, Abba sets the table."'] },
+      { type: 'edit',
+        story: 'Chaim\'s essay on the Chanukah party. Paragraph 1 was about shopping.',
+        t: 'Paragraph 2: Next, we fry latkes. Paragraph 3: With latkes fried, we set tables. Paragraph 4: Also, we light the menorah. Paragraph 5: Then, guests arrive.',
+        fix: [{ at: 'Next,', to: 'After the shopping,', o: ['Also,', 'Then,'], why: 'Now it points back to the shopping.' },
+          { at: 'Also,', to: 'With tables set,', o: ['Next,', 'Finally,'], why: 'Now it points back to the tables.' },
+          { at: 'Then,', to: 'Once the menorah is lit,', o: ['Also,', 'Next,'], why: 'Now it points back to the menorah.' }],
+        say: 'Find the three starts that point forward only. Fix them.',
+        how: ['Does the first sentence name the last paragraph\'s topic?', 'One bridge already points back and forward. Leave it.'] }
+    ],
+    done: 'Start a new paragraph with a *bridge*: point *back*, then *forward*.'
+  });
+
   /* How to do it boxes for every check question: 2-3 steps and a worked example on other words; they never name the answer (src/AnswerGuard.html). */
   HOW('WRIT.PARA.L07.01', {
     '“The school bought new chairs. ___, the boys sit up straighter.” What should the glue show?': 'Read the first idea, then the second.\nAsk: is the second one more reason, proof, or something that happened because of the first?\nLike this: "The oven broke. ___, we ate cold kugel." Cold kugel came because of the oven.',
@@ -298,6 +496,18 @@ window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
     'A flashback about Eli’s first debate is over. Which sentence brings the reader back to the present?': 'A flashback uses had and an earlier time.\nLook for the line that starts with the return signal and has no had.\nLike this: "Now Moshe opened the door" is back in the present.',
     '“The week before, Akiva had argued with the printer.” This signal moves the story…': 'Read the signal at the start. Is it a time or a place?\nThen look at the verb. Had means it happened earlier.\nLike this: "Two days later," moves the clock ahead. "Across town," moves the place.',
     'Build a sentence that shifts back in time. Tap the tiles in order.': 'The signal of an earlier time goes first.\nThen who. Then had and what happened.\nLike this: "The night before, Moshe had lost his key."' });
+  HOW('WRIT.PARA.L07.05', {
+    'Ending: “Walking home, Yoni kept thinking about how close he had come to not asking his question at all.” Is it a reflection, a resolution, or a pasted-on moral?': 'Ask where the ending happens: in the world, in his head, or in a talk to the reader.\nSomething that happens shows how the problem turns out. A thought shows what he now understands. A lecture tells the reader what to do.\nLike this: "Dovid finally found the key" is something that happens.',
+    'A story opens: “Benny’s zeidy handed him an old fountain pen that leaked.” It ends: “Benny signed his first Beacon story with the leaky pen, ink on every finger.” Which describes this ending?': 'Read the first line, then the last line.\nLook for the same thing in both. Has it changed?\nLike this: a story that opens with a torn map and ends with the map taped and framed.',
+    'Build a reflection ending. Tap the tiles in order.': 'A reflection shows what the main boy now understands.\nStart with who and his thinking word. Then what he understood.\nLike this: "Now Moshe knew the long walk was worth it."' });
+  HOW('WRIT.PARA.L07.06', {
+    'Point: “Our shul’s new sukkah is big.” Support: “It seats 120 people. It is 30 feet long. It has 14 tables.” What is the problem?': 'Name the kind of each support sentence: number, word explained, picture in words, quote, or one case.\nCount how many different kinds there are.\nLike this: "It has 9 rooms. A bimah is a raised table. Light fills the hall." uses three kinds.',
+    'Point: “The bakery is busy before Shabbos.” Sentence: “Trays of warm challah crowd every shelf.” What kind of support is this?': 'Does it have a number you could look up? Does it explain a word?\nIs it one case that starts with a signal? Could you see or hear it if you stood there?\nLike this: "The shul opened in 1990" has a number you could look up.',
+    'Point: “Bakeries are busy before Shabbos.” Build an example sentence. Tap the tiles in order.': 'An example is one case that shows the point.\nStart with the words that bring in one case. Then who, what they did, and when.\nLike this: "To show it, last week our class collected 90 cans."' });
+  HOW('WRIT.PARA.L07.07', {
+    'An essay about building a sukkah. Last paragraph: the walls. New paragraph: the s’chach. “Once the walls are standing, it is time to lay the s’chach.” What is it?': 'Find the topic of the last paragraph and of the new one.\nDoes the first sentence name the last topic? Does it name the new topic?\nLike this: last paragraph about the soup, new one about the challah: look for both words.',
+    'Same essay. Last paragraph: the s’chach. New paragraph: the decorations. “Also, there are decorations.” What is it?': 'Does the first sentence name what the last paragraph was about?\nDoes it name what the new one is about?\nLike this: "After the soup, the challah came out" names both topics.',
+    'Build a bridge from the s’chach paragraph to the decorations paragraph. Tap the tiles in order.': 'Point back to the last paragraph first.\nThen point forward to the new one.\nLike this: "With the soup served, Abba brings the challah."' });
 
 })(window.ONE_BITE, window.TL_DO);
 </script>
