@@ -11,9 +11,9 @@
 |---|---|---|---|
 | **Style** | `workshop` | `discover` | `mission` |
 | **Setting** | Gavriel's thank-you letter to Zeidy after a fishing trip | Avi's Purim newsletter | the class guide for new boys |
-| **Hook** | `puzzle` (2 buttons) | `notice` | `whatswrong` (2 buttons) |
-| **Learn** | dictation + the cover-up test · Who's right (unclear he) · teach it back | sort intensive / reflexive · reflexive model + teach it back · dictation (Benny and I) | match person groups · cloze (every student ... his) · teach it back |
-| **Try it** | sort clear / unclear · write: whose hat · **edit the letter** (big) | tiles (Yossi himself) · **edit the newsletter** (big) · write a line with a -self word | **edit the guide: 4 shifts** (big) · write a rule for every boy · dictation |
+| **Hook** | `puzzle` (2 buttons) | `notice` (the menahel himself fixed the sink) | `whatswrong` (2 buttons) |
+| **Learn** | dictation + the cover-up test · Who's right (unclear he) · teach it back | intensive model (the gabbai himself) · reflexive model + teach it back · dictation (Benny and I) | match person groups · cloze (every student ... his) · teach it back |
+| **Try it** | sort clear / unclear · write: whose hat · **edit the letter** (big) | tiles (the boys themselves) · **Avi's whole Purim newsletter** (big, issue #1001): sort its 7 -self words intensive / reflexive / wrong · **edit**: fix the 3 wrong ones | **edit the guide: 4 shifts** (big) · write a rule for every boy · dictation |
 | **Slot screens** | 2 | 2 | 2 |
 
-Opening and big-moment pictures ordered: QUEUE.md G6-LANG.GRAM-1..6.
+Opening and big-moment pictures ordered: QUEUE.md G6-LANG.GRAM-1..6. Note (issue #1001): the .02 opening is now "The menahel himself fixed the sink" (the Zeidy challah line is check question 1), so order G6-LANG.GRAM-3 (Zeidy and the challah) no longer fits the opening and needs a new prompt: a menahel fixing a sink.
