@@ -612,7 +612,7 @@ function kitTap(a,k,drop){ const p=P(); if(!p||!p.ob.kit||!/^(do|your|learn)$/.t
   render(); }
 function actOk(p){ const kit=p.ob.kit, d=kit.acts[kit.i], s=kit.s; s.msg=''; try{ if(typeof SND!=='undefined') SND.right(1); }catch(e){}
   if(d.why&&!s.whyOk){ s.phase='why'; render(); return; } actDone(p,true); }
-function actMiss(p,msg,checkKind){ const kit=p.ob.kit, d=kit.acts[kit.i], s=kit.s; s.misses++; p.misses++; s.msg=msg||OBK.how(d); s.shake=true;
+function actMiss(p,msg,checkKind){ const kit=p.ob.kit, d=kit.acts[kit.i], s=kit.s; try{ if(typeof SND!=='undefined') SND.wrong(); }catch(e){} s.misses++; p.misses++; s.msg=msg||OBK.how(d); s.shake=true;
   if(checkKind&&s.misses>=2){ OBK.solve(d,s); s.msg='Here is how it looks. You will get the next one!'; return actDone(p,false); }
   render(); s.shake=false; }
 function actDone(p,ok){ const ob=p.ob, kit=ob.kit, d=kit.acts[kit.i], s=kit.s; s.over=true; s.ok=ok;
@@ -702,7 +702,7 @@ function vWiggle(p){ const M=['Stand up! Reach up high. Touch your toes. Sit dow
   const inner='<div class="ob-tag">🧍 WIGGLE BREAK</div><div class="ob-bigpic" aria-hidden="true">🤸</div>'+model({type:'move',t})+'<p class="ob-why">Your body is ready. Now your turn!</p>';
   return shell(p.ob.bite.nf?2:3,inner,'<button type="button" class="'+GOC()+'" data-ob="wiggled">I did it!</button>','Wiggle break! '+t); }
 OB.kitTap=kitTap;
-if(window.OBK) OBK.onDrop((src,dst)=>kitTap(src.a,src.k,dst));
+if(window.OBK) OBK.onDrop((src,dst)=>{ try{ if(window.TLK&&TLK.sfx) TLK.sfx('drop'); }catch(e){} return kitTap(src.a,src.k,dst); });   /* HoS 2026-12-01: sound everywhere (TLK.sfx, src/UiKit.html) */
 
 /* ---------- NEW LESSONS: the hook and the learn cards ---------- */
 function hookPic(h){ const x=h.pic||(HOOKS[h.kind]||['💡'])[0]; return window.OBK&&OBK.pic?OBK.pic(x):E(x); }
