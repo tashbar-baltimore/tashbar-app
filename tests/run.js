@@ -398,6 +398,8 @@ async function staffTests(browser) {
   try { const rc = require('./lib/reportcard.js')(); rc.fails.forEach(fail); if (!rc.fails.length) ok('report cards (src/ReportCard.js, made-up boy): the score is the average of weekly scores (strong last days do not lift it), too little data says so, only the chosen period counts, the basis is given, a boy cannot open one'); } catch (e) { fail('report card check crashed: ' + String(e).slice(0, 200)); }
   try { const l = require('./lib/levelpass.js')(); l.fails.forEach(fail); if (!l.fails.length) ok('level checks and the 🎫 Level Pass: 25% before the check, full pay after, known skills skipped and not paid, one check per level, staff placement wins, no check = never cut'); report.timings.levelCheckStartMs = l.ms.start; report.timings.levelCheckSaveMs = l.ms.save; }
   catch (e) { fail('level pass test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* BONUS TESTS (HoS 2026-12-01, src/BonusTests.js): $5 for taking a Level Check or a unit check, paid once by the server */
+  try { const bt = require('./lib/bonustests.js').server(); bt.fails.forEach(fail); bt.oks.forEach(ok); } catch (e) { fail('bonus tests (server) crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   await browser.close();
   const bp = path.join(__dirname, 'baseline.json'); const base = fs.existsSync(bp) ? JSON.parse(fs.readFileSync(bp, 'utf8')) : null;
   if (process.env.UPDATE || !base) { fs.writeFileSync(bp, JSON.stringify({ checkAnswersNeverTaught: report.counts.checkAnswersNeverTaught, lessons: report.counts.lessons }, null, 1) + '\n'); console.log('baseline written'); }
