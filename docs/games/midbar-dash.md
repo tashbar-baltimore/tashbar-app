@@ -134,6 +134,14 @@ A second fresh reviewer re-ran everything: fun 4, teaches 4, special ed 4, beaut
 - **The camps** of his world run along the top while he plays: lit when done, his own camp filling as the run goes.
 - **The Daily Gate** (title screen, once he has met 6 sounds): 12 gates mixed from every sound he has met (due ones first, then his weakest), a little faster, no new sounds, no glow; a 🔥 streak of days that starts again after a missed day.
 
+## The mission (HoS 2026-12-01: "no mission ... not earning, unlocking, saving or avoiding anything ... gates dropping from the sky are random ... is it the same game over and over?")
+- **The story:** a great storm swept the midbar. His three friends (the other Midbar Zoomers) are lost, and the letters are locked in the old stone gates. Reading a gate right sets its sound free. Each world's story says who or what he is going for.
+- **Saving someone:** a friend is trapped behind the Great Gate of World 1, 2 and 3 (in the order of the runners he did not choose first). Opening the gate frees him: "You freed Yehuda! He joins your caravan." A freed friend runs beside him in every run after that (outside the lanes, never over a gate) and can be his runner; friends still lost are greyed on the title.
+- **Finding things:** Zeidy's lantern in World 4, water for the camp in World 5, everyone home in World 6 (the finale).
+- **Each run has a mission**, shown before the first gate: "Free 3 new sounds and reach the next camp!", "The Great Gate! Free Mendel!", or "Run to the next camp! Stay ahead of the storm!"
+- **Collecting:** every sound he frees pops up ("You freed ב!") and goes into **Zeidy's scroll** (title screen): every sound of the game, world by world, faint while still locked in a gate, bright once freed, gold once strong.
+- **The gates stand on the path.** He sees them far off in the haze and runs to them; they no longer rise out of the sand or pop in.
+
 ## Not in this pull request (each its own pull request)
 - Worlds 3–6.
 - The rebbe's recordings (the tool is ready; the takes go to the developer2 inbox, which this builder cannot read: forward them).

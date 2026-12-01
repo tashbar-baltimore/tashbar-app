@@ -24,6 +24,7 @@
     say: 'Say it with me!',
     trace: 'Trace it with your finger.',
     traced: 'Beautiful! Press Next.',
+    lantern: 'Zeidy\u2019s lantern', water: 'water for the camp', home: 'everyone home', freedFriend: 'You freed {f}! He joins your caravan.', foundThing: 'You found {t}!', freedSound: 'You freed', scroll: 'Zeidy\u2019s scroll', missionNew: 'Free {n} new sounds and reach the next camp!', missionGo: 'Run to the next camp! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
     daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.', stormHit: 'The storm caught you! Shake it off!', storm1: 'A sandstorm is behind you! Read right to stay ahead!', quick: 'Quick Gate! Double light!',
     hear: 'Listen. Run through the one you hear.', hearW: 'Read it. Run through the one that says it.',
     look: 'Listen. Find it. Watch out for its look-alikes!',
@@ -261,7 +262,7 @@
     G.props = new PX.Container(); G.gates = new PX.Container(); G.shadow = sp(TX.shadow); G.behind = new PX.Container(); G.aura = sp(TX.glow); G.aura.blendMode = ADD; G.ring = sp(TX.ring); G.ring.blendMode = ADD;
     G.runner = sp(null, 0.5, 1); G.near = strip(); G.tabs = new PX.Container(); G.fxl = new PX.Container(); G.grade = new PX.Sprite(); G.grade.blendMode = ADD; G.goldG = new PX.Sprite(); G.goldG.blendMode = ADD; G.goldG.alpha = 0;
     G.vig = new PX.Sprite(TX.vig); G.storm = new PX.Sprite(PX.Texture.from(stormTex())); G.storm.alpha = 0; G.edge = new PX.Sprite(TX.vigGold); G.edge.blendMode = ADD; G.edge.alpha = 0; G.cele = new PX.Container();
-    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.storm, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
+    [G.sky, G.rays, G.lens, G.clouds, G.far, G.dunes, G.mid, G.sky2, G.gbg, G.groundL, G.ground, G.haze, G.props, G.gates, G.shadow, G.behind, G.friends = new PX.Container(), G.aura, G.ring, G.runner, G.near, G.tabs, G.fxl, G.grade, G.goldG, G.vig, G.storm, G.edge, G.cele].forEach(function (o) { G.root.addChild(o); });
     G.path = new LOOKS.Ground(PX, G.groundL, soft ? 96 : 64, !soft);   /* canvas: 96 thin bands, so the bridge's edges do not stair-step (fresh review 2026-11-30) */ G.P = new LOOKS.Particles(PX, G.fxl, soft ? 70 : 240); G.PB = new LOOKS.Particles(PX, G.behind, soft ? 24 : 90); G.PS = new LOOKS.Particles(PX, G.sky2, 40);
     [TX.cloud1, TX.cloud2, TX.cloud3].forEach(function (t, i) { var c = sp(t); c.k = i; G.clouds.addChild(c); }); G.pl = [];
     /* heat shimmer over the mountains (graphics chip only; never with Reduce motion) */
@@ -456,15 +457,25 @@
   function openTrails() { return D.trails.filter(function (t) { return t.at <= (S.p.lt || 0); }); }
   function levelPills(lid) { var lv = D.level(lid), w = D.worlds.filter(function (x) { return x.id === lv.world; })[0], tr = D.trails.filter(function (t) { return t.id === (S.p.tr || 'gold'); })[0];
     return K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', stars(LE.stars(S.p, lid))) + (S.p.lt ? K.pill('rank', '✨ ' + S.p.lt) : '') + (tr && S.p.lt ? (openTrails().length > 1 ? K.quiet('✨ ' + tr.name + ' ▸', 'data-md="trail" aria-label="Change your trail of light"') : K.pill('now', tr.name)) : '') + (playable(lid) ? '' : K.pill('lock', T.soon)); }
+  /* THE MISSION (HoS 2026-12-01: "no mission ... not saving anyone ... not unlocking anything"): a storm scattered the midbar. His three
+     friends are trapped behind the Great Gates of Worlds 1-3; Zeidy's lantern is lost in World 4; the camp needs water from World 5;
+     World 6 brings everyone home. A freed friend runs beside him and can be his runner. */
+  function friends() { var me = S.p.r0 || S.rn || 'ari'; return RUNNERS.filter(function (id) { return id !== me; }); }
+  function wDone(wid) { return (S.p.wc || '').indexOf(wid) >= 0; }
+  function freed() { return friends().filter(function (id, i) { return wDone('W' + (i + 1)); }); }
+  function rescueOf(wid) { var i = +String(wid).slice(1) - 1, f = friends(); return i < 3 ? { who: f[i], name: CAST[f[i]].name } : wid === 'W4' ? { thing: T.lantern } : wid === 'W5' ? { thing: T.water } : { thing: T.home }; }
+  function storyLine(l, w) { var r = rescueOf(w.id); return String(l).replace('{f}', r.name || ''); }
   function title() { stopRun(); G.root.visible = false; titleBg(); var lid = LE.current(S.p), first = !S.p.pl;
-    var tiles = RUNNERS.map(function (id) { var on = id === S.rn; return '<button type="button" class="tlk tlk-tile' + (on ? ' md-pick' : '') + '" data-md="rn" data-id="' + id + '" aria-pressed="' + on + '"><img alt="" src="' + (pics('dash-moves-' + id) || pics('dash-' + id + '-sheet') ? cheerImg(id) : (G.img && G.img[id] || '')) + '"><b>' + CAST[id].name + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
+    var lost = S.p.r0 ? friends().filter(function (id) { return freed().indexOf(id) < 0; }) : [];
+    var tiles = RUNNERS.map(function (id) { var on = id === S.rn, lk = lost.indexOf(id) >= 0, wi = friends().indexOf(id); if (lk) return '<button type="button" class="tlk tlk-tile md-lost" disabled aria-disabled="true" title="' + E(CAST[id].name + ' is lost in the storm: free him at the Great Gate of ' + D.worlds[wi].name) + '"><img alt="" src="' + (pics('dash-moves-' + id) || pics('dash-' + id + '-sheet') ? cheerImg(id) : (G.img && G.img[id] || '')) + '"><b>' + CAST[id].name + '</b>' + K.pill('lock', '🔒 Lost') + '</button>';
+      return '<button type="button" class="tlk tlk-tile' + (on ? ' md-pick' : '') + '" data-md="rn" data-id="' + id + '" aria-pressed="' + on + '"><img alt="" src="' + (pics('dash-moves-' + id) || pics('dash-' + id + '-sheet') ? cheerImg(id) : (G.img && G.img[id] || '')) + '"><b>' + CAST[id].name + '</b>' + (on ? K.pill('now', 'Your runner') : '') + '</button>'; }).join('');
     var ok = playable(lid);
     var rb = pics('dash-title') ? bgDiv('dash-title') : '';
     screen('<div class="md-scr" id="md-title" style="' + (rb ? '' : 'background:url(' + titleBg() + ') center/cover no-repeat') + '">' + rb +
       '<div class="md-rays" aria-hidden="true"></div>' + motes(18) + (function () { var bn = cropUrl('dash-banner'); return bn ? '<div class="md-ban" style="background-image:url(' + bn + ')"><h1 class="md-title md-onban" data-t="Midbar Dash">Midbar Dash</h1></div>' : '<h1 class="md-title" data-t="Midbar Dash">Midbar Dash</h1>'; })() +   /* the golden banner (order 3; allowed by the HoS 2026-12-01) */
       '<div class="md-card"><p class="md-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="md-runners">' + tiles + '</div>' +
       '<div class="md-row">' + levelPills(lid) + (S.focus ? K.pill('now', 'Calm run is on') : '') + '</div>' +
-      '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (function () { var di = LE.dayInfo(S.p, Date.now()); return di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-md="daily"') : ''; })() + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
+      '<div class="md-row">' + (ok ? K.main(WORDS.start || 'Start', 'data-md="start"') : '') + (S.p.pl ? K.quiet('📜 Scroll', 'data-md="scroll"') : '') + (function () { var di = LE.dayInfo(S.p, Date.now()); return di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-md="daily"') : ''; })() + (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-md="calm"')) + (first && !S.stand ? '' : K.quiet('Pick a level', 'data-md="map"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
     say(S.focus ? T.titleCalm : T.title, { drop: 1 });
     if (!rb) whenReady('dash-title', function () { if (S.screen === 'title') { var el = document.getElementById('md-title'); if (el) { el.style.background = ''; el.insertAdjacentHTML('afterbegin', bgDiv('dash-title')); } } });
     whenReady('dash-banner', function () { var h = S.screen === 'title' && !document.querySelector('.md-ban') && document.querySelector('#md-title h1.md-title'), bn = h && cropUrl('dash-banner'); if (bn) { var w = document.createElement('div'); w.className = 'md-ban'; w.style.backgroundImage = 'url(' + bn + ')'; h.parentNode.insertBefore(w, h); h.classList.add('md-onban'); w.appendChild(h); } });
@@ -489,8 +500,9 @@
   document.addEventListener('pointerdown', function () { S.acted = true; }, true); document.addEventListener('keydown', function () { S.acted = true; }, true);
   UI.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-md]'); if (!b || b.disabled) return; AU.init(); AU.resume(); var a = b.getAttribute('data-md');
     if (a === 'snd') { S.sound = !S.sound; AU.mute(!S.sound); toolsDraw(); post({ t: 'sound', on: S.sound }); return; }
-    if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; save(); return title(); }
+    if (a === 'rn') { S.rn = b.getAttribute('data-id'); S.p.rn = S.rn; if (!S.p.r0) S.p.r0 = S.rn; save(); return title(); }
     if (a === 'trail') { var ot = openTrails(), ix = ot.map(function (t) { return t.id; }).indexOf(S.p.tr || 'gold'); S.p.tr = ot[(ix + 1) % ot.length].id; save(); AU.chime && AU.chime(); return title(); }
+    if (a === 'scroll') return scroll();
     if (a === 'daily') { VQ.clear(); return startDaily(); }
     if (a === 'calm') { S.focus = !S.focus; S.p.fm = S.focus ? 1 : 0; save(); return title(); }
     if (a === 'map') return map();
@@ -594,23 +606,43 @@
   function storyScreen(w, go) { var zu = cropUrl('dash-zeidy', [512, 0, 512, 512], 'zeidy-wave');
     screen('<div class="md-scr" style="background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv(w.id === 'W2' ? 'dash-w2-sky' : 'dash-title', 'radial-gradient(ellipse at 50% 60%,rgba(255,230,180,.05),rgba(40,16,0,.45))') + '<div class="md-rays" style="left:50%;top:40%" aria-hidden="true"></div>' + motes(10) +
       '<div class="md-card' + tabletStyle() + '">' + (zu ? '<img src="' + zu + '" alt="Zeidy Shlomo waves" style="width:min(170px,30vw);margin:-8px auto 0">' : '') + K.pill('subj', w.name) +
-      w.story.map(function (l) { return '<p class="md-line">' + E(l) + '</p>'; }).join('') + '<div class="md-row">' + K.main(T.letsGo, 'data-md="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
-    S.storyGo = go; w.story.forEach(function (l) { say(l, { drop: 1 }); }); }
+      w.story.map(function (l) { return '<p class="md-line">' + E(storyLine(l, w)) + '</p>'; }).join('') + '<div class="md-row">' + K.main(T.letsGo, 'data-md="story"') + '</div></div>' + toolsHtml() + '</div>', 'story');
+    S.storyGo = go; w.story.forEach(function (l) { say(storyLine(l, w), { drop: 1 }); }); }
   function startLevel(lid) { if (!playable(lid)) return title(); if (RUN) stopRun(); var wl = D.worlds.filter(function (x) { return x.id === worldOf(lid); })[0];
     if (wl && wl.story && (S.p.sw || '').indexOf(wl.id) < 0) { return storyScreen(wl, function () { S.p.sw = (S.p.sw || '') + wl.id; save(); startLevel(lid); }); }
-    S.p.cur = lid; var now = Date.now();
+    S.p.cur = lid; var now = Date.now(); if (!S.p.r0) S.p.r0 = S.rn || 'ari';
     var run = new LE.Run(S.p, lid, now, { focus: S.focus }); runScene({ run: run, lid: lid }); }
   function startDaily() { var lid = LE.current(S.p); if (!playable(lid)) return title(); if (RUN) stopRun(); say(T.dailyGo, { drop: 1 });
     var run = new LE.Run(S.p, lid, Date.now(), { focus: S.focus, daily: true }); runScene({ run: run, lid: lid, daily: true }); }
   function runScene(o) {
     var lid = o.lid, wid = worldOf(lid), w = D.worlds.filter(function (x) { return x.id === wid; })[0];
-    askPics(lsetPics(w.look).concat([(LSET[w.look] || LSET.oasis).path]).concat([ 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-run-' + (S.rn || 'ari'), 'dash-moves-' + (S.rn || 'ari'), 'dash-end', 'dash-map', 'dash-plaques', 'dash-fx', 'dash-sky-fx']));
+    askPics(lsetPics(w.look).concat([(LSET[w.look] || LSET.oasis).path]).concat([ 'dash-' + (S.rn || 'ari') + '-sheet', 'dash-run-' + (S.rn || 'ari'), 'dash-moves-' + (S.rn || 'ari'), 'dash-end', 'dash-map', 'dash-plaques', 'dash-fx', 'dash-sky-fx']).concat([].concat.apply([], freed().map(function (id) { return ['dash-run-' + id, 'dash-moves-' + id]; }))));
     setLook(w.look); sceneArt(); G.root.visible = true; G.runner.texture = boyTex(S.rn || 'ari').runA;
     RUN = { o: o, lid: lid, wid: wid, z: 0, v: 0, lane: 0, target: 0, x: 0, lx0: 0, lt: 1, jy: 0, jt: -1, gates: [], orbs: [], fx: [], pts: 0, combo: 0, n: 0, total: 0, paused: false, waiting: false, slowT: 0, phase: '', seenKind: {}, learned: [], missed: [], gateT: 0.8, t: 0, ended: false, stumbleT: 0, cheerT: 0, focus: S.focus && !o.place, place: !!o.place, daily: !!o.daily, storm: 0, stormOn: !(S.focus && !o.place) && !o.place };
     if (o.run) RUN.total = o.run.plan.queue.length;
     if (clipsReady(wid)) want(D.clipsFor(wid));
-    var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker(); };
+    var start = function () { if (RUN) RUN.paused = false; screen('<div id="hud"></div><div id="tip" hidden></div>' + toolsHtml(true), 'run'); hud(); AU.play(RUN.focus); startTicker();
+      var m = missionText(o); if (m && RUN) { RUN.gateT = 2.4; celebrate(m); tip(m); say(m, { drop: 1 }); } };   /* the mission banner comes before the first gate: nothing covers a gate */
     if (o.run && o.run.plan.meet.length) { RUN.learned = o.run.plan.meet.slice(); meetItems(o.run.plan.meet, start); } else start(); }
+  /* THE CARAVAN: the friends he has freed run with him, just ahead and outside the lanes (never over a gate) */
+  function friendsTick(dt, rs, run) { var R = RUN, fr = R.place ? [] : freed(), C = G.friends;
+    while (C.children.length < fr.length) { var sp0 = new PX.Sprite(); sp0.anchor.set(0.5, 1); C.addChild(sp0); }
+    C.children.forEach(function (sp, i) { var id = fr[i], bt = id && boyTex(id); sp.visible = !!(bt && (bt.run || bt.runA)); if (!sp.visible) return;
+      var side = i % 2 ? 1 : -1, z = V.zR + 1.6 + Math.floor(i / 2) * 1.4, x = side * (1.5 * V.lane + 0.6) + Math.sin((R.t || 0) * 0.7 + i) * 0.12, ph = (R.stride || 0) + 0.31 * (i + 1);
+      sp.texture = R.cheerT > 0 && bt.cheer ? bt.cheer : run && bt.run ? bt.run[Math.floor(ph * 10) % 10] : run && bt.runB && Math.floor((R.t || 0) * 9 + i) % 2 ? bt.runB : bt.runA;
+      var k = rs * (bt.v2 && sp.texture !== bt.cheer ? 1 : (bt.mk || 1)) * V.zR / z * 0.95; sp.scale.set(k, k); sp.position.set(sx(x, z), sy(z) - (run ? Math.abs(Math.sin(ph * Math.PI * 2)) * V.h * 0.004 : 0)); sp.alpha = 1; }); }
+  /* ZEIDY'S SCROLL: every sound in the game, world by world: gold when strong, bright when freed, faint while still locked in a gate */
+  function scroll() { var tot = 0, got = 0, gold = 0;
+    var body = D.worlds.map(function (w) { var ids = []; w.levels.forEach(function (l) { l.items.forEach(function (i) { if (ids.indexOf(i) < 0) ids.push(i); }); });
+      var ch = ids.map(function (i) { var it = D.items[i], x = LE.st(S.p, i); tot++; if (x.met) got++; if (x.s >= 3) gold++; var he = it.kind === 'order' ? it.tiles[0] + ' …' : it.he;
+        return '<span class="md-sc ' + (x.s >= 3 ? 'g' : x.met ? 'm' : '') + '" title="' + E(x.met ? it.name : '?') + '">' + (x.met ? E(he) : '?') + '</span>'; }).join('');
+      var n = ids.filter(function (i) { return LE.met(S.p, i); }).length;
+      return '<div class="md-scw"><b>' + E(w.name) + '</b> <span class="md-scn">' + n + ' of ' + ids.length + '</span><div class="md-scl" dir="rtl">' + ch + '</div></div>'; }).join('');
+    screen('<div class="md-scr" style="justify-content:flex-start;background:linear-gradient(#FDE7C0,#F4C98C)">' + bgDiv('dash-map', 'linear-gradient(rgba(255,248,235,.55),rgba(255,248,235,.55))') + '<div class="md-card md-scroll' + tabletStyle() + '"><p class="md-line"><b>📜 ' + E(T.scroll) + '</b></p><div class="md-row">' + K.pill('rank', '✨ ' + got + ' of ' + tot + ' freed') + K.pill('now', '⭐ ' + gold + ' strong') + '</div>' + body + '<div class="md-row">' + K.main('Back', 'data-md="back"') + '</div></div>' + toolsHtml() + '</div>', 'scroll'); }
+  /* what this run is for */
+  function missionText(o) { if (o.place || o.daily) return ''; var lv = D.level(o.lid), r = rescueOf(worldOf(o.lid)), n = o.run ? o.run.plan.meet.length : 0;
+    if (lv && lv.boss && !o.run.plan.focus) return r.who ? T.missionBoss.replace('{f}', r.name) : 'The Great Gate! Find ' + r.thing + '!';
+    return n ? T.missionNew.replace('{n}', n) : T.missionGo; }
   /* THE CAMPS of this world along the top (HoS 2026-12-01): each level a camp; lit when done; his camp fills as the run goes */
   function camps() { var R = RUN, w = D.worlds.filter(function (x) { return x.id === R.wid; })[0]; if (!w) return ''; var p = R.total ? Math.min(1, R.n / R.total) : 0;
     return '<div class="md-camps" aria-label="' + E(w.name) + ': camps on the way">' + w.levels.map(function (l) { var d = LE.done(S.p, l.id), now = l.id === R.lid;
@@ -622,6 +654,7 @@
       (RUN.place ? '' : RUN.total && RUN.n >= RUN.total ? K.pill('now', 'Bonus gate ' + (RUN.n - RUN.total + 1)) : K.pill('prog', (RUN.n + 1) + ' of ' + Math.max(1, RUN.total))) + K.pill('rank', '✨ ' + RUN.pts) + (RUN.combo >= 2 ? '<span class="tlk-pill tlk-rank" style="background:' + comboCol() + ';color:#4A1D00">Combo ×' + RUN.combo + '</span>' : '') + '</div>'; }
   function comboCol() { var k = Math.min(RUN.combo, 10) / 10; return 'hsl(' + Math.round(48 - k * 26) + ',95%,' + Math.round(80 - k * 18) + '%)'; }
   /* a quick word near the runner (never over a gate): Quick read!, Quick Gate!, the storm */
+  function popHe(t, he) { var el = document.createElement('div'); el.className = 'md-pop'; el.innerHTML = E(t) + (he ? ' <span class="md-pophe" dir="rtl">' + E(he) + '</span>' : '') + '!'; UI.appendChild(el); setTimeout(function () { el.remove(); }, 1500); }
   function pop(t) { var el = document.createElement('div'); el.className = 'md-pop'; el.textContent = t; UI.appendChild(el); setTimeout(function () { el.remove(); }, 1300); }
   /* the storm catches him: he stumbles, his streak starts again, the storm falls back; nothing is taken away, it is never game over */
   function stormHit() { var R = RUN; R.storm = 0.35; R.combo = 0; R.slowT = 1.2; R.stumbleT = 0.5; R.shake = 0.3; if (AU.rumble) AU.rumble(); pop('🌪️ ' + T.stormHit); hud(); }
@@ -637,7 +670,7 @@
   function txt(s, he, size, col, carved) { var st = { fontFamily: he ? HEB : LAT, fontWeight: he ? '700' : '800', fontSize: size, fill: col || '#3B1F0A', padding: Math.round(size * 0.35), align: 'center' };
     if (carved) { st.dropShadow = true; st.dropShadowColor = '#FFF6DC'; st.dropShadowAngle = Math.PI / 2; st.dropShadowDistance = Math.max(2, Math.round(size * 0.03)); st.dropShadowBlur = 0; st.dropShadowAlpha = 0.9; }
     var t = new PX.Text(s, st); t.anchor.set(0.5); t.resolution = 1.5; return t; }
-  function spawn(G1) { sceneArt(); var g = { G: G1, z: 30, row: 0, rows: [], frame: new PX.Container(), done: false, crossed: false, glow: !!G1.glow, glowT: 2.6 }, gold = G1.phase === 'gold' || G1.phase === 'boss';
+  function spawn(G1) { sceneArt(); var g = { G: G1, z: 30, row: 0, rows: [], frame: new PX.Container(), done: false, crossed: false, rose: 1, glow: !!G1.glow, glowT: 2.6 }, gold = G1.phase === 'gold' || G1.phase === 'boss';
     var gp = pics(gold ? 'dash-gate-gold' : 'dash-gate');
     if (gp) { /* the painted gateway, stretched by its middle so the pillars keep their shape (nine-slice) */ var gk = gold ? 'gold' : 'stone', gt = (G.gateT = G.gateT || {})[gk]; if (!gt) { var im = gp[0], gc = LOOKS.cv(im.naturalWidth, im.naturalHeight), gx2 = gc.getContext('2d'); gx2.drawImage(im, 0, 0);
       /* the sand slab painted under the gateway fades into the path, so the gate stands IN the sand */ gx2.globalCompositeOperation = 'destination-out'; var gg2 = gx2.createLinearGradient(0, gc.height * 0.8, 0, gc.height); gg2.addColorStop(0, 'rgba(0,0,0,0)'); gg2.addColorStop(1, 'rgba(0,0,0,1)'); gx2.fillStyle = gg2; gx2.fillRect(0, 0, gc.width, gc.height);
@@ -749,7 +782,7 @@
     G.runner.texture = tex; rs *= mk;
     var rx = sx(R.x, V.zR), ry = sy(V.zR) - R.jy * h * 0.13 - bob;
     G.runner.scale.set(rs * sqx * (2 - land) * flip, rs * sqy * land); G.runner.rotation = rot; G.runner.position.set(rx, ry);
-    var rw = G.runner.width, rh = G.runner.height; rocksTick(dt, dz); trailTick(dt, rx, ry, rw, rh);
+    var rw = G.runner.width, rh = G.runner.height; rocksTick(dt, dz); trailTick(dt, rx, ry, rw, rh); friendsTick(dt, rs / (mk || 1), run);
     G.shadow.position.set(rx, sy(V.zR) + 2); G.shadow.scale.set(rw * 1.05 * (1 - R.jy * 0.35) / 128, rw * 0.7 * (1 - R.jy * 0.35) / 128 * 1.4); G.shadow.alpha = 0.85 * (1 - R.jy * 0.6);
     /* his light: a glow that grows with the combo, a ring of light from 5 in a row, sparkles streaming off him, speed lines in the Gold Rush */
     var cb = R.combo || 0, gold = R.phase === T.gold || R.phase === T.boss;
@@ -777,7 +810,7 @@
   function placeGate(g, dt) { var n2 = g.rows[0].tabs.length === 2, minW = V.w < 560 ? V.w * (n2 ? 0.36 : 0.28) : Math.max(84, Math.min(170, V.w * (n2 ? 0.26 : 0.2))), w = V.w, capW = (V.w - 28) / (n2 ? 2 : 3) / 1.04;   /* every plaque stays on the screen, side by side */   /* a phone: the plaques fill the width, so words and nekudos stay big enough to read (audit 2026-12-01) */
     var zF = g.rows[0].z, s = V.f / Math.max(0.6, zF), alpha = Math.max(0, Math.min(1, (30 - zF) / 5));
     g.rows.forEach(function (row, k) { var z = Math.max(0.6, row.z), sc = V.f / z, tw = Math.min(capW, Math.max(0.95 * sc, k === g.row || z < 18 ? minW : minW * 0.6)), sp = Math.min(Math.max(V.lane * sc, tw * 1.08), V.w / 2 - tw / 2 - 8), cx = sx(0, z), y = sy(z) - Math.max(0.95 * sc, tw * 0.62);
-      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done || k > g.row ? 0 : a; t.visible = t.alpha > 0.01; var pop = S.reduce ? 1 : easeBack((Math.min(1, Math.max(0, (33 - row.z) / 3.2)) - 0.45) / 0.55); t.position.set(cx + t.lane * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); t.scale.set(tw / 256 * (0.25 + 0.75 * pop));
+      row.tabs.forEach(function (t) { var a = row.z > V.zR + 0.01 ? Math.max(0, Math.min(1, (34 - row.z - k * 2) / 6)) : Math.max(0, (row.z - 0.9) / 1.5) * 0.9; t.alpha = row.done || k > g.row ? 0 : a; t.visible = t.alpha > 0.01; var pop = 1;   /* carved into the gate: the plaques do not pop in (HoS 2026-12-01: "why are things dropping?") */ t.position.set(cx + t.lane * sp, y - (S.reduce ? 0 : Math.sin(RUN.t * 2.2 + t.lane * 1.7) * tw * 0.018)); t.scale.set(tw / 256 * (0.25 + 0.75 * pop));
         t.gl.visible = g.glow && t.c.right && !row.done; if (t.gl.visible) { t.gl.scale.set(1.25 + 0.08 * Math.sin(RUN.t * 6)); } }); });
     var zg = Math.max(0.6, g.rows[Math.min(g.row, g.rows.length - 1)].z),   /* the gate stands over the beat he is building now */ sg = V.f / zg, tw0 = Math.min(capW, Math.max(0.95 * sg, minW)), spg = Math.min(Math.max(V.lane * sg, tw0 * 1.08), V.w / 2 - tw0 / 2 - 8), half = Math.max(1.5 * V.lane * sg + 0.45 * sg, 1.5 * spg + tw0 * 0.3), gx = sx(0, zg), gb = sy(zg);
     var tabTop = gb - Math.max(0.95 * sg, tw0 * 0.62) - tw0 * 0.39, lh = Math.max(0.5 * sg, Math.min(70, tw0 * 0.42)), gh = Math.max(2.2 * sg, gb - tabTop + lh * 0.25), pw = Math.max(0.3 * sg, Math.min(26, tw0 * 0.14));
@@ -789,7 +822,7 @@
     g.li.position.set(gx - half - pw * 0.7, gb - gh - lh * 0.75); g.li.width = 2 * half + pw * 1.4; g.li.height = lh;
     var ps = lh * 0.62 / 96; g.pt.scale.set(Math.max(ps, 0.3)); g.pt.position.set(gx, gb - gh - lh * 0.75 + lh * 0.5); } if (g.crossed) g.ca = Math.max(0, (g.ca == null ? 1 : g.ca) - (dt || 0) * 2.6); g.frame.alpha = g.crossed ? Math.min(g.ca, Math.max(0, (zg - 0.9) / 1.2)) : Math.max(0, Math.min(1, (34 - zg) / 6)); 
     /* it rises out of the sand with a rumble and dust; the panel glows while its sound plays */
-    var gTop = g.ns ? top : gb - gh - lh * 0.75, rise = Math.max(0, Math.min(1, (33 - zg) / 3.2)), e = S.reduce ? (rise > 0 ? 1 : 0) : easeBack(rise);
+    var gTop = g.ns ? top : gb - gh - lh * 0.75, rise = 1,   /* the old stone gates stand on the path; he sees them far off in the haze and runs to them (they no longer rise or drop) */ e = S.reduce ? (rise > 0 ? 1 : 0) : easeBack(rise);
     if (rise > 0 && !g.rose) { g.rose = 1; if (!S.reduce) { AU.rumble(); for (var q = 0; q < 10; q++) G.P.add({ tex: TX[(G.L2 && G.L2.dust) || 'dust'], x: gx + (Math.random() - 0.5) * (g.ns ? GW : 2 * half), y: gb, vx: (Math.random() - 0.5) * 50, vy: -20 - Math.random() * 30, s0: 0.6, s1: 2.6, a: 0.6, life: 1.1, w: 1 }); } }
     g.frame.y = (1 - e) * (gb - gTop) * 1.05;
     if (g.frame.mask) { if (e >= 1 && rise >= 1) { g.frame.mask = null; g.mask.visible = false; } else { g.mask.clear(); g.mask.beginFill(0xFFFFFF); g.mask.drawRect(-20, -4000, V.w + 40, gb + 4002); g.mask.endFill(); } }
@@ -804,7 +837,7 @@
     var G1 = x.gate; R.cur = G1; var ph = G1.phase === 'warm' ? T.warm : G1.phase === 'gold' ? T.gold : G1.phase === 'boss' ? T.boss : G1.phase === 'daily' ? T.daily : R.place ? '' : 'Run';
     G1.quick = !R.focus && !R.place && (G1.phase === 'run' || G1.phase === 'daily') && !G1.glow && G1.step >= 2 && R.n >= 2 && Math.random() < 0.22;
     if (R.stormOn && R.n === 1 && !S.p.st1) { S.p.st1 = 1; tip(T.storm1); say(T.storm1, { drop: 1 }); }
-    if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); var wB = D.worlds.filter(function (w) { return w.id === R.wid; })[0]; celebrate(ph === T.boss && wB && wB.bossName ? wB.bossName : ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
+    if (ph !== R.phase) { R.phase = ph; hud(); if (ph === T.gold || ph === T.boss) { howtoGone(); var wB = D.worlds.filter(function (w) { return w.id === R.wid; })[0]; celebrate(ph === T.boss ? (rescueOf(R.wid).who ? 'Free ' + rescueOf(R.wid).name + '!' : wB && wB.bossName ? wB.bossName : ph) : ph); AU.goldRush(); R.pend = x; R.gateT = 1.5; return; } }   /* the banner plays BEFORE the gate comes: nothing ever covers a gate */
     howtoGone(); var g = spawn(G1); R.gates.push(g); gateSpeak(G1, g); if (G1.quick) { AU.whoosh(); pop('⚡ ' + T.quick); hud(); } if (G1.kind === 'build') builtShow('');
     R.go = false; }
   function cross(g) { var R = RUN, row = g.rows[g.row], lane = R.target, pick = row.tabs.filter(function (t) { return t.lane === lane; })[0], ok = !!(pick && pick.c.right), helped = !!g.helped && ok;
@@ -826,6 +859,7 @@
     if (ok && g.G.phase === 'boss') R.seals = (R.seals || 0) + 1; if (ok) { R.pts++; R.combo++; R.best = Math.max(R.best || 0, R.combo); R.kick = 1; if (!S.reduce) { R.rush = 1; if (R.combo % 5 === 0 && !R.focus) { R.slowmo = 0.45; AU.whoosh(); } } AU.hit(R.combo); if (pick) openGate(pick); if (R.combo % 3 === 0) { AU.rise(R.combo); R.shake = 0.18; } }
     else { R.combo = 0; if (g.G.kind !== 'build') { AU.crumble(); if (pick) crumble(pick); } R.slowT = 2; R.stumbleT = 0.5; if (R.missed.indexOf(g.G.item) < 0 && R.missed.length < 4) R.missed.push(g.G.item); if (res && res.card && !R.place) howTo(res.card, g.G); else if (R.place) say(T.again, { drop: 1 }); }
     if (!R.place && ok && R.learned.indexOf(g.G.item) < 0 && g.G.isNew) R.learned.push(g.G.item);
+    if (!R.place && ok && g.G.isNew) popHe(T.freedSound, D.items[g.G.item].kind === 'order' ? '' : D.items[g.G.item].he);   /* a sound set free from its gate goes into Zeidy's scroll */
     if (g.G.kind === 'look' && !ok) { var pk = pick && pick.c.id; if (pk && LE.looksOf(g.G.item).indexOf(pk) >= 0 && !(R.pairs || []).some(function (q) { return q[0] === g.G.item && q[1] === pk; })) R.pairs = (R.pairs || []).concat([[g.G.item, pk]]); }
     if (!R.focus && !R.place && !S.reduce && R.phase !== T.gold && Math.random() < 0.6) rock();
     hud(); save(); R.gateT = ok ? (!R.focus && R.combo >= 3 && Math.random() < 0.35 ? 0.25 : 0.9) : 4.6;   /* on a streak, gates sometimes come back to back */
@@ -866,7 +900,7 @@
     var lvB = D.level(R.lid), wdone = !!(lvB && lvB.boss && (R.focus ? fin.stars >= 2 : (R.seals || 0) >= 1));   /* Calm run has no Great Gate: 2 stars on the last level finish the world */ if (wdone && (S.p.wc || '').indexOf(lvB.world) < 0) S.p.wc = (S.p.wc || '') + lvB.world;
     var nextW = wdone ? D.worlds[D.worlds.map(function (w) { return w.id; }).indexOf(lvB.world) + 1] || (D.coming || [])[0] : null;
     var newT = D.trails.filter(function (t) { return t.at > lt0 && t.at <= S.p.lt; }).pop(), nextT = D.trails.filter(function (t) { return t.at > S.p.lt; })[0]; if (newT) S.p.tr = newT.id; save(); var lid2 = R.lid, missed = R.missed.slice(0, 4), learned = R.learned.slice(0, 6), pairs = (R.pairs || []).slice(0, 2); stopRun();
-    var seenHe = {}; learned = learned.filter(function (i) { var h = D.items[i].he; if (seenHe[h]) return false; seenHe[h] = 1; return true; }); var sentence = 'Today you learned: ';
+    var seenHe = {}; learned = learned.filter(function (i) { var h = D.items[i].he; if (seenHe[h]) return false; seenHe[h] = 1; return true; }); var sentence = 'Today you freed: ';
     var chips = learned.map(function (i) { var it = D.items[i]; return K.quiet(it.kind === 'order' ? it.tiles[0] + ' …' : it.he, 'data-md="hearit" data-clip="' + (clipOf(it) || '') + '" aria-label="Hear ' + E(it.name) + '"', 'he'); }).join('') +
       '</div><div class="md-learned">' + pairs.map(function (p) { return '<span class="md-line" style="flex-basis:100%">the difference between ' + heSpan(D.items[p[0]].he) + ' and ' + heSpan(D.items[p[1]].he) + '</span>'; }).join('');
     var reviewed = !learned.length ? '<p class="md-line">You made your sounds stronger today.</p>' : '';
@@ -883,7 +917,7 @@
     screen('<div class="md-scr" style="' + (eb ? '' : 'background:url(' + endBg() + ') center/cover no-repeat') + '">' + eb + (zu ? '<div class="md-zeidy" role="img" aria-label="Zeidy Shlomo waves" style="background-image:url(' + zu + ')"></div>' : '') + motes(14) + '<div class="md-card">' + starRow + (fin.daily ? '<p class="md-line md-unlock">🔥 ' + E(T.daily + ' done! ' + (fin.streak === 1 ? 'Day 1. Come back tomorrow!' : fin.streak + ' days in a row!')) + '</p>' : st ? '' : (function () { var its = D.level(lid2).items, mt = its.filter(function (i) { return LE.met(S.p, i); }).length;   /* no star yet: how far he got, and what the first star needs (audit 2026-12-01) */
         return '<p class="md-line md-unlock">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! Meet them all for your first star.' : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>'; })()) + '<div class="md-row">' + (st ? K.pill('rank', stars(fin.stars)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(lid2).title) + K.pill('rank', '✨ +' + R.pts + ' light') + '</div>' +
       '<div class="md-row">' + (best >= 2 ? K.pill('subj', 'Best streak ' + best) : '') + (rec ? K.pill('now', T.record) : '') + (nextT ? K.pill('prog', (nextT.at - S.p.lt) + ' light to ' + nextT.name) : '') + '</div>' +
-      (wdone ? '<p class="md-line md-unlock">🏆 ' + E(T.worldDone) + '</p>' + (nextW ? '<p class="md-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
+      (wdone ? '<p class="md-line md-unlock">🏆 ' + E(T.worldDone) + '</p><p class="md-line md-unlock">' + E((function (r) { return r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing); })(rescueOf(lvB.world))) + '</p>' + (nextW ? '<p class="md-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
       (newT ? '<p class="md-line md-unlock">✨ ' + E(T.trail) + ' ' + E(newT.name) + '</p>' : '') +
       (learned.length ? '<p class="md-line">' + E(sentence) + '</p><div class="md-learned">' + chips + '</div>' : reviewed) + tb +
       '<div class="md-row">' + K.main('Play again', 'data-md="again"') + K.quiet('Pick a level', 'data-md="map"') + K.quiet(WORDS.close || 'Close', 'data-md="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');

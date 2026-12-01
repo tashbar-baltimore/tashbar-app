@@ -210,7 +210,7 @@
   /* ---- THE WORLDS AND LEVELS (PART 1.3), in the app's own Kriah order (TL_LK_ORDER; KriyahMore.html teaching order for nekudos) ---- */
   function ids(list) { return list; }
   var W = [
-    { id: 'W1', name: 'Aleph-Beis Oasis', look: 'oasis', story: ['The camp is far, across the whole midbar.', 'Read every gate to light the way!'], goal: 'Name every letter. Never mix up the look-alikes.', kinds: ['hear', 'look', 'name'],
+    { id: 'W1', name: 'Aleph-Beis Oasis', look: 'oasis', story: ['A great storm swept the midbar. Your friends are lost!', 'The letters are locked in the old stone gates.', 'Read each gate right to set its letter free.', '{f} is trapped behind the Great Gate. Go!'], goal: 'Name every letter. Never mix up the look-alikes.', kinds: ['hear', 'look', 'name'],
       levels: [
         { id: 'W1.1', step: 'LK.KRI.L01.01.a', title: 'Aleph to Hei', items: ids(['alef', 'beis', 'gimmel', 'daled', 'hei']) },
         { id: 'W1.2', step: 'LK.KRI.L01.01.b', title: 'Vav to Yud', items: ['vav', 'zayin', 'ches', 'tes', 'yud'] },
@@ -227,7 +227,7 @@
         { id: 'W1.11', step: 'LK.KRI.L01.05.c', title: 'Shin and Sin', items: ['sin'] },
         { id: 'W1.R3', review: true, boss: true, title: 'Review: Aleph-Beis Oasis', from: ['W1.7', 'W1.8', 'W1.9', 'W1.10', 'W1.11'] }
       ] },
-    { id: 'W2', name: 'Nekudos Canyon', look: 'canyon', story: ['In the canyon, letters and nekudos travel together.', 'Read them right, and the canyon gates open.'], goal: 'Sound any letter with any nekuda.', kinds: ['hear', 'look', 'name', 'build'],
+    { id: 'W2', name: 'Nekudos Canyon', look: 'canyon', story: ['{f} is trapped at the end of the canyon!', 'Here letters and nekudos travel together.', 'Free every sound, and race to save him!'], goal: 'Sound any letter with any nekuda.', kinds: ['hear', 'look', 'name', 'build'],
       levels: [
         { id: 'W2.1', step: 'LK.KRI.L01.06.a', title: 'Kometz', items: ['n.kometz'].concat(SYL.kometz) },
         { id: 'W2.2', step: 'LK.KRI.L01.06.b', title: 'Patach', items: ['n.patach'].concat(SYL.patach) },
@@ -243,7 +243,7 @@
         { id: 'W2.R3', review: true, boss: true, title: 'Review: Nekudos Canyon', from: ['W2.7', 'W2.8', 'W2.9'] }
       ] }
     ,
-    { id: 'W3', name: 'Blending Bridge', look: 'bridge', story: ['Beats join into words, and words build the bridge.', 'Blend them smoothly and race across!'], goal: 'Blend the beats into real words.', kinds: ['hear', 'look', 'name', 'build'],
+    { id: 'W3', name: 'Blending Bridge', look: 'bridge', story: ['The storm broke the bridge! {f} waits across the river.', 'Every word you blend lays a new plank.', 'Read smoothly and race across to free him!'], goal: 'Blend the beats into real words.', kinds: ['hear', 'look', 'name', 'build'],
       levels: [
         { id: 'W3.1', step: 'LK.KRI.L02.02.a', title: 'Closed beats', items: WORDS.closed },
         { id: 'W3.2', step: 'LK.KRI.L02.02.b', title: 'Two-beat words', items: WORDS.two },
@@ -255,7 +255,7 @@
         { id: 'W3.R2', review: true, boss: true, title: 'Review: Blending Bridge', from: ['W3.4', 'W3.5', 'W3.6'] }
       ] }
     ,
-    { id: 'W4', name: 'Tricky Dunes', look: 'dunes', story: ['Tricky spots hide in the dunes, like sneaky ah sounds.', 'Spot each trick and read it the right way!'], goal: 'Spot the tricky spots and read them right.', kinds: ['rule', 'hear', 'name'],
+    { id: 'W4', name: 'Tricky Dunes', look: 'dunes', story: ['Night is coming, and Zeidy\u2019s lantern is lost in the dunes.', 'Tricky spots hide here, like sneaky ah sounds.', 'Spot every trick to find the lantern!'], goal: 'Spot the tricky spots and read them right.', kinds: ['rule', 'hear', 'name'],
       levels: [
         { id: 'W4.1', step: 'LK.KRI.L03.02.a', title: 'The sneaky Patach', items: W4['0302'] },
         { id: 'W4.2', step: 'LK.KRI.L03.03.a', title: 'A Hei with a dot', items: W4['0303'] },
@@ -266,7 +266,7 @@
         { id: 'W4.R2', review: true, boss: true, title: 'Review: Tricky Dunes', from: ['W4.3', 'W4.4', 'W4.5'] }
       ] }
     ,
-    { id: 'W5', name: 'Siddur Springs', look: 'oasis', art: 'springs', story: ['The springs flow with the words of davening.', 'Read each phrase smoothly, and know what it means!'], goal: 'Read tefillah phrases smoothly and know what they mean.', kinds: ['rule', 'mean', 'build'],
+    { id: 'W5', name: 'Siddur Springs', look: 'oasis', art: 'springs', story: ['The camp is thirsty! Bring water from the springs.', 'The springs flow with the words of davening.', 'Read each phrase and know what it means!'], goal: 'Read tefillah phrases smoothly and know what they mean.', kinds: ['rule', 'mean', 'build'],
       levels: [
         { id: 'W5.1', step: 'LK.KRI.L03.07.a', title: 'Birchos Hashachar', items: W5['0307'] },
         { id: 'W5.2', step: 'LK.KRI.L03.08.a', title: 'Shema', items: W5['0308'] },
@@ -276,7 +276,7 @@
         { id: 'W5.R2', review: true, boss: true, title: 'Review: Siddur Springs', from: ['W5.3', 'W5.4'] }
       ] }
     ,
-    { id: 'W6', name: 'Chumash Camp', look: 'camp', bossName: 'The Gold Shoresh Gate!', story: ['The camp is close! Zeidy is waiting with the Chumash.', 'Read each word and know what it means.'], goal: 'Read Chumash words and know what they mean.', kinds: ['mean', 'rule'],
+    { id: 'W6', name: 'Chumash Camp', look: 'camp', bossName: 'The Gold Shoresh Gate!', story: ['The camp is close! Zeidy is waiting with the Chumash.', 'Read each word, know what it means,', 'and bring everyone home!'], goal: 'Read Chumash words and know what they mean.', kinds: ['mean', 'rule'],
       levels: [
         { id: 'W6.1', step: 'LK.CHU.L02.02', title: 'First Chumash words', items: W6.c0202 },
         { id: 'W6.2', step: 'LK.CHU.L02.03', title: 'The hook means and', items: W6.c0203 },
