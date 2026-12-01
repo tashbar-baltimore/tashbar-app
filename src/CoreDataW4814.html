@@ -401,5 +401,34 @@
       say: 'Build a line that shows a *before* and a *now*.', how: 'What he thought first. Then what he knows now.' };
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.11']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U73 = Grade 7, Unit 3 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). */
+  /* The unit's real task (map: Gr 7 piece 5): a story for The Beacon's fiction page that builds tension and ends by reflecting. It opens
+     from "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md).
+     No caps line: correct dialogue ("Hurry!" he said.) would fail it. Dialogue marks are his own tick and a rubric row. */
+  var PIECE = { id: 'W48.G7.P3', title: 'The Beacon Fiction Page', grade: 7, kind: 'story',
+    prompt: 'Write a story for The Beacon’s fiction page, true or made up, about a race against the clock: getting ready for Shabbos or Yom Tov, a bus that breaks down on the way to a simcha, or a job that must be done before Mincha. Give your hero something he could lose. Make each event raise the stakes, and let a clock tick. Put the most tense moment near the end. Show who your characters are by how they speak. Choose one telling detail for the big moment. End by showing what your hero understands now that he did not before.',
+    strategy: { name: 'Plot Plan',
+      steps: [['P', 'Problem: what he could lose'], ['R', 'Raise the stakes, event by event'], ['C', 'A clock that ticks'], ['P', 'Peak near the end'], ['R', 'Reflect: before and now']] },
+    plan: [ { k: 'hero', label: 'P · My hero and what he could lose', hint: 'Shimon could lose the first night in the sukkah.' },
+            { k: 'e1', label: 'R · Event 1', hint: 'The wind knocks the sukkah flat.' },
+            { k: 'e2', label: 'R · Event 2 (the stakes go up)', hint: 'The mats blow over the fence.' },
+            { k: 'clock', label: 'C · The ticking clock', hint: 'Ten minutes to candle lighting' },
+            { k: 'peak', label: 'P · The most tense moment', hint: 'A gust lifts the frame.' },
+            { k: 'voice', label: 'A line only one character would say', hint: '“Nu, slowly. Twice around, then pull.”' },
+            { k: 'change', label: 'R · Before and now', hint: 'I used to think… Now I know…' } ],
+    starters: ['Ten minutes left.', 'Just then,', '“Hurry,”', 'All week I had', 'Now I knew'],
+    min: 200,
+    checks: [
+      { t: 'I wrote at least 12 sentences.', sentences: 12 },
+      { t: 'My clock ticks: the reader knows how much time is left.', any: ['minute', 'hour', 'left', 'before', 'until', 'clock', 'soon', 'time', 'late'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'I wrote at least 200 words.', words: 200 },
+      { t: 'My dialogue has quotation marks, and each new speaker starts a new line.', self: true },
+      { t: 'My ending shows a change from before to now, earned by the story.', self: true } ],
+    rubric: ['A plot where each event raises the stakes, peaking near the end', 'Characters shown by how they speak', 'One telling detail at the big moment', 'A reflective ending earned by the story', 'Dialogue marks, capitals, end marks and spelling'],
+    pics: ['⏰', '🌬️', '🕯️', '🎯'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U73', pre: 'lessons', title: 'Story Architect', c: 'WRIT', grade: 7,
+    skills: ['WRIT.ESSAY.L08.05', 'WRIT.PARA.L08.08', 'WRIT.PARA.L08.10', 'WRIT.PARA.L08.11'],
+    review: ['WRIT.PARA.L08.05', 'WRIT.PARA.L07.04', 'WRIT.PARA.L07.05'], n: 10, task: PIECE });
 })();
 </script>

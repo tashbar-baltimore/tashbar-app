@@ -377,5 +377,35 @@
     b.done = 'Your claim is *as big as* your evidence. No bigger.';
     delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.04']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U<grade><unit>: W48.U71 = Grade 7, Unit 1 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). The older lesson WRIT.ESSAY.L08.02
+     (Answer a counterclaim, src/QuestPage.html) is in this unit too (docs/core-growth/W48-map.md, Gr 7 U1). */
+  /* The unit's real task (map: Gr 7 piece 1): an argument essay for The Beacon's opinion page, with the other side answered. It opens
+     from "Unit cleared!"; his teacher scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G7.P1', title: 'The Beacon Opinion Page', grade: 7, kind: 'argument',
+    prompt: 'Write an argument essay of four or five paragraphs for The Beacon’s opinion page. Choose your topic: should the yeshiva library stay open after Mincha, should The Beacon come out every week, should your class run a chesed club on Sundays, or a question about your shul, home or yeshiva that you care about. State a claim exactly as big as your evidence. Give two reasons, each a clear chain: a fact, a link, then “therefore”. Say where your evidence comes from. Bring in the strongest other side fairly, then answer it. End by saying your claim again with force.',
+    strategy: { name: 'STOP + DARE',
+      steps: [['S', 'Suspend judgment: list both sides'], ['T', 'Take a side'], ['O', 'Organize: strongest reason first'], ['P', 'Plan more as I write']],
+      more: [['D', 'Develop my claim'], ['A', 'Add reasons and evidence'], ['R', 'Reject the other side fairly'], ['E', 'End with force']] },
+    plan: [ { k: 'claim', label: 'D · My claim (the right size)', hint: 'Most boys would learn better if the library stayed open after Mincha.' },
+            { k: 'r1', label: 'A · Reason 1: fact, link, therefore', hint: 'Many boys have no quiet room at home, so…' },
+            { k: 'r2', label: 'A · Reason 2: fact, link, therefore' },
+            { k: 'source', label: 'A · Where my evidence comes from', hint: 'Who said it, and does a second source agree?' },
+            { k: 'other', label: 'R · The strongest other side', hint: 'Some people argue that…' },
+            { k: 'answer', label: 'R · My answer to it', hint: 'However, parent volunteers can…' },
+            { k: 'end', label: 'E · My ending', hint: 'My claim again, with force' } ],
+    starters: ['I believe', 'Therefore,', 'According to', 'Some people argue that', 'However,', 'For these reasons,'],
+    min: 180,
+    checks: [
+      { t: 'I wrote at least 10 sentences.', sentences: 10 },
+      { t: 'My claim comes first.', first: 'claim' },
+      { t: 'I brought in the other side with counter glue.', any: ['some people', 'others', 'although', 'while it is true', 'however', 'even so', 'it is true that'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'My claim is no bigger than my evidence: no "always" or "every boy" I cannot prove.', self: true } ],
+    rubric: ['A clear claim, exactly as big as the evidence', 'Reasons that follow logically, with no gaps', 'Evidence from sources that are checked and named', 'The strongest other side, said fairly and answered', 'Capitals, end marks and spelling'],
+    pics: ['📰', '⚖️', '📚', '🗣️'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U71', pre: 'lessons', title: 'Argument, Both Sides', c: 'WRIT', grade: 7,
+    skills: ['WRIT.ESSAY.L08.02', 'WRIT.PARA.L08.01', 'WRIT.PARA.L08.02', 'WRIT.PARA.L08.03', 'WRIT.PARA.L08.04'],
+    review: ['WRIT.ESSAY.L07.01', 'WRIT.PARA.L07.01', 'WRIT.PARA.L07.03'], n: 10, task: PIECE });
 })();
 </script>
