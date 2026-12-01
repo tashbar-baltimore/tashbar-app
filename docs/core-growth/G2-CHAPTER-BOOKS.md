@@ -41,9 +41,9 @@ The Grade 2 path runs: syllables (READ.PHON.L03.04-.06), then vowel teams (READ.
 | 5 | The Blue Clues | F.G2.02.1-3 | READ.LV.L03.04 Blue Moon Team | ew, ue, ui | written, pictures ordered |
 | 6 | The Rainbow Sailboat | F.G2.04.1-3 | READ.LV.L03.05 Teams in Long Words | rainbow, sailboat, seashell, weekend | written, reviewed, pictures ordered |
 | 7 | The Bear on the Stairs | F.G2.03.1-3 | READ.LV.L03.06 Chair, Share, Bear | air, are, ear | written, pictures ordered |
-| 8 | (planned) the turtle in the puddle | F.G2.08 | READ.PHON.L03.07 Table or Puddle? | turtle, puddle, giggle | planned |
-| 9 | (planned) the lost badge on the bridge | F.G2.09 | READ.PHON.L03.08 Catch the Bridge | bridge, badge, catch | planned |
-| 10 | (planned) the end-of-year book | F.G2.10 | READ.PHON.L03.18 Spell It Back | every Grade 2 pattern | planned |
+| 8 | The Turtle in the Puddle | F.G2.08.1-3 | READ.PHON.L03.07 Table or Puddle? | turtle, puddle, little, wiggle, pebbles, pickle, giggle, paddled | written; review next |
+| 9 | The Badge on the Ledge | F.G2.09.1-3 | READ.PHON.L03.08 Catch the Bridge | badge, bridge, edge, ledge, catch, stretched, sketch, kitchen | written; review next |
+| 10 | Shmuli's Story | F.G2.10.1-3 | READ.PHON.L03.18 Spell It Back | every Grade 2 pattern; calls back to every book of the year | written; review next |
 
 Shaul first appears in "Shaul Can Draw" (path 4), so the books before it use Dov; the red wagon of "The Lemon Wagon" becomes Zeidy's new blue wagon in "The Blue Clues".
 
